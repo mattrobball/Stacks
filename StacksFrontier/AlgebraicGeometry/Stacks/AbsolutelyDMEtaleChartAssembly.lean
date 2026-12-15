@@ -122,15 +122,17 @@ family assembly this file uses and so cannot name the implication (1) ⟹ (3). T
 * [Stacks Project, Tag 06PU](https://stacks.math.columbia.edu/tag/06PU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing Opposite
+open _root_.CategoryTheory _root_.IsLocalRing Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 075W at the structure morphism of the fibre, read on a representing algebraic
 space.** If the chart `f : U ⟶ 𝒳` is smooth then the morphism of algebraic spaces
@@ -145,13 +147,13 @@ which reads it on representing algebraic spaces. It is the input the affine éta
 `.exists_affine_chartGeometricPoint_hom_isClosed_isRegularLocalRing_finiteSeparable`. -/
 theorem isSmooth_fibreSpaceStructureMorphism (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : IsAlgebraicSpace B S hS U)
-    (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (toBase : Spec (.of k) ⟶ S)
+    (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (f : algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
     (g : schemeStack.{u, w} B S hS (fieldPointObject B S hS k hk toBase) ⟶ 𝒳)
     (Fsp : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hFsp : IsAlgebraicSpace B S hS Fsp)
     (eF : StacksRepresentableCFG.EquivalenceOver
       (fibreOverFieldPoint B S hS 𝒳 U hU k hk toBase f g).val.val.p
-      (presheafOfCategories (Fsp ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (Fsp ⋙ typeToCat)).p)
     (hfsm : AlgebraicStacks.IsSmooth B S hS f) :
     Space.IsSmooth B S hS
       (fibreSpaceStructureMorphism B S hS 𝒳 U hU k hk toBase f g Fsp eF) :=
@@ -161,7 +163,7 @@ theorem isSmooth_fibreSpaceStructureMorphism (𝒳 : AlgebraicStacks.{u, w} B S 
     (𝒴 := schemeStack.{u, w} B S hS (fieldPointObject B S hS k hk toBase))
     Fsp (yoneda.obj (fieldPointObject B S hS k hk toBase)) hFsp
     (isAlgebraicSpace_yoneda B S hS (fieldPointObject B S hS k hk toBase)) eF
-    (PresheafOfCategories.sliceElementsEquivalenceOver.{u} (fieldPointObject B S hS k hk toBase))
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver.{u} (fieldPointObject B S hS k hk toBase))
     (fibreStructureMorphism B S hS 𝒳 U hU k hk toBase f g)
     (isSmooth_fibreStructureMorphism B S hS 𝒳 U hU k hk toBase f g hfsm)
 
@@ -169,8 +171,8 @@ theorem isSmooth_fibreSpaceStructureMorphism (𝒳 : AlgebraicStacks.{u, w} B S 
 is represented by an algebraic space. -/
 private theorem isRepresentableByAlgebraicSpace_fibreOverFieldPoint
     (𝒳 : AlgebraicStacks.{u, w} B S hS) (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-    (hU : IsAlgebraicSpace B S hS U) (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-    (toBase : Spec (.of k) ⟶ S) (f : algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
+    (hU : IsAlgebraicSpace B S hS U) (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S) (f : algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
     (g : schemeStack.{u, w} B S hS (fieldPointObject B S hS k hk toBase) ⟶ 𝒳) :
     IsRepresentableByAlgebraicSpace B S hS
       (fibreOverFieldPoint B S hS 𝒳 U hU k hk toBase f g).val :=
@@ -195,7 +197,7 @@ whose image on points contains `x`, and with `size Z ≤ 2 ^ 2 ^ size U₀`.
 This is the local half of the chart construction of **Stacks 06N3**; see the module
 documentation for the seven steps and where each one is. -/
 theorem exists_isRelativelyEtale_chart_size_le_of_isFiniteTypePoint
-    (hZ : B.Contains (⊤_ Scheme.{u})) (𝒳 : AlgebraicStacks.{u, w} B S hS)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (h𝒳 : AlgebraicStacks.IsAbsolutelyDM B S hS hZ 𝒳)
     (U₀ : BigFppfOver B S hS) (a₀ : schemeStack.{u, w} B S hS U₀ ⟶ 𝒳)
     (ha₀sm : AlgebraicStacks.IsSmooth B S hS a₀) (ha₀surj : IsSurjective B S hS a₀)
@@ -204,15 +206,15 @@ theorem exists_isRelativelyEtale_chart_size_le_of_isFiniteTypePoint
     ∃ (Z : BigFppfOver B S hS) (c : schemeStack.{u, w} B S hS Z ⟶ 𝒳),
       IsRelativelyEtale B S hS c.hom ∧
       x ∈ Set.range (AlgebraicStacks.pointsMap B S hS c) ∧
-      ((BigFppfOver.toScheme B S hS).obj Z).size ≤
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Z)) ≤
         (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^
-          ((BigFppfOver.toScheme B S hS).obj U₀).size := by
+          (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U₀)) := by
   classical
   -- Step 1: Stacks 06FX, read as a chart by the algebraic space the scheme represents
   obtain ⟨Uc, φ, zc, hφsm, -, hφz, hUsize, hUaff⟩ :=
     exists_isClosed_smoothChart_size_le_of_isFiniteTypePoint.{u, w} B S hS 𝒳 U₀ a₀ ha₀sm
       ha₀surj x hx
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj Uc) := hUaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Uc) := hUaff
   have hUy : IsAlgebraicSpace B S hS (yoneda.obj Uc) := isAlgebraicSpace_yoneda B S hS Uc
   have hfsm : AlgebraicStacks.IsSmooth B S hS (algebraicSpaceStackChart.{u, w} B S hS Uc φ) :=
     isSmooth_algebraicSpaceStackChart.{u, w} B S hS Uc φ hφsm
@@ -232,7 +234,7 @@ theorem exists_isRelativelyEtale_chart_size_le_of_isFiniteTypePoint
         (algebraicSpaceStackChart.{u, w} B S hS Uc φ) g Fsp eF) :=
     isUnramified_fibreSpaceProjection_of_relativeProperty.{u, w} B S hS 𝒳 (yoneda.obj Uc) hUy
       k hk toBase (algebraicSpaceStackChart.{u, w} B S hS Uc φ) g Fsp hFsp eF hgunr
-  have hFreg : Space.HasEtaleLocalProperty B S hS Fsp (fun X : Scheme.{u} => IsRegular X) :=
+  have hFreg : Space.HasEtaleLocalProperty B S hS Fsp (fun X : AlgebraicGeometry.Scheme.{u} => IsRegular X) :=
     hasEtaleLocalProperty_isRegular_fibreSpace.{u, w} B S hS 𝒳 (yoneda.obj Uc) hUy k hk toBase
       (algebraicSpaceStackChart.{u, w} B S hS Uc φ) g Fsp hFsp eF hfsm
   -- the structure morphism of the fibre is smooth
@@ -258,7 +260,7 @@ theorem exists_isRelativelyEtale_chart_size_le_of_isFiniteTypePoint
       B S hS ⟨Fsp, hFsp⟩ (T := fieldPointObject B S hS k hk toBase) (k := k) rfl
       (fibreSpaceStructureMorphism B S hS 𝒳 (yoneda.obj Uc) hUy k hk toBase
         (algebraicSpaceStackChart.{u, w} B S hS Uc φ) g Fsp eF) hstrsm x₀
-  have : Smooth ((BigFppfOver.toScheme B S hS).map β) := hβsm
+  have : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map β) := hβsm
   -- Step 4: the slicing sequence among the global functions of the affine chart `Uc`
   have hsq : Vch.obj.hom ≫ (ObjectProperty.homMk
         (fibreSpaceProjection B S hS 𝒳 (yoneda.obj Uc) hUy k hk toBase
@@ -274,11 +276,11 @@ theorem exists_isRelativelyEtale_chart_size_le_of_isFiniteTypePoint
           (algebraicSpaceStackChart.{u, w} B S hS Uc φ) g Fsp eF))) :=
     Space.unramified_chartMap_of_isUnramified B S hS hprojunr Vch (Space.idChart B S hS Uc) _
       (hsq.trans (Category.comp_id _).symm)
-  have hplft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
+  have hplft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
       (yoneda.preimage (Vch.obj.hom ≫
         fibreSpaceProjection B S hS 𝒳 (yoneda.obj Uc) hUy k hk toBase
           (algebraicSpaceStackChart.{u, w} B S hS Uc φ) g Fsp eF))) := inferInstance
-  have : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
+  have : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
       (show (Space.SmallEtaleNeighborhood.ofChartGeometricPoint B S hS
             (⟨Fsp, hFsp⟩ : AlgebraicSpaces B S hS) Vch y).chart.obj.left ⟶ Uc from
         yoneda.preimage (Vch.obj.hom ≫
@@ -313,7 +315,7 @@ theorem exists_isRelativelyEtale_chart_size_le_of_isFiniteTypePoint
       g Fsp hFsp eF hflat hlfp (Space.geometricPointMap Vch.obj.hom y) hcsetale
   -- Step 5: the fibre of the slice is unramified near the sliced point
   subst hvpt
-  have : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map β) := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map β) := inferInstance
   have hpi : (BigFppfOver.toScheme B S hS).map β = π := by
     rw [hπ, eqToHom_refl, Category.comp_id]
   have hp : yoneda.map (yoneda.preimage (Vch.obj.hom ≫
@@ -511,7 +513,7 @@ surjective etale morphism from a scheme, (2) and (3) being the same condition by
 existsEtalePresentationOfIsAbsolutelyDM, the etale chart at each finite type point followed by \
 the disjoint union of the charts"]
 theorem isAbsolutelyDM_iff_isDeligneMumfordStack_unconditional
-    (hZ : B.Contains (⊤_ Scheme.{u})) (𝒳 : AlgebraicStacks.{u, w} B S hS) :
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (𝒳 : AlgebraicStacks.{u, w} B S hS) :
     AlgebraicStacks.IsAbsolutelyDM B S hS hZ 𝒳 ↔
       IsDeligneMumfordStack.{u, w} B S hS 𝒳.val.val :=
   ⟨existsEtalePresentationOfIsAbsolutelyDM.{u, w} B S hS hZ 𝒳,
@@ -520,3 +522,4 @@ theorem isAbsolutelyDM_iff_isDeligneMumfordStack_unconditional
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

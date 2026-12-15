@@ -37,11 +37,13 @@ a ringed site `X` is the case `R := X.ringSheaf`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe t a m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -92,3 +94,4 @@ theorem isKInjective_pi {A : DifferentialGradedAlgebra.{t, a} R} {T : Type m}
 end DifferentialGradedModule
 
 end SheafOfModules
+end Stacks

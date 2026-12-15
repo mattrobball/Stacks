@@ -58,6 +58,7 @@ additive structure is shared.  That is all the consumer needs, exactness of a se
 being a statement about the underlying additive groups.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -177,3 +178,4 @@ end
 end StacksDraft.BaseChangeCancellation
 
 end
+end Stacks

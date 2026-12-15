@@ -36,11 +36,13 @@ from these and `Module.Descent.exists_fin_invariant_span_eq_top`.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open TensorProduct
+open _root_.TensorProduct
 
 namespace Module.Descent
+open scoped _root_.Module
 
 /-! ### Modules over a quotient by a surjection -/
 
@@ -654,3 +656,4 @@ end Main
 end Module.Descent
 
 end
+end Stacks

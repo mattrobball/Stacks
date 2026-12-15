@@ -58,7 +58,7 @@ theorem exists_hom_of_cover_general (hA : HasPullbackNaturality.{u}) (hB : HasUn
       resOfLE (inf_le_left : U i ⊓ U j ≤ U i) (t i k) =
         (u : Γ((U i ⊓ U j : X.Opens).toScheme, ⊤)) *
           resOfLE (inf_le_right : U i ⊓ U j ≤ U j) (t j k)) :
-    ∃ g : X ⟶ projectiveSpaceAtUniverse.{u} n,
+    ∃ g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n,
       ∀ i, (U i).ι ≫ g = toProjectiveSpaceAtUniverse (t i) (ht i) := by
   have key : ∀ i j, X.homOfLE (inf_le_left : U i ⊓ U j ≤ U i) ≫
       toProjectiveSpaceAtUniverse (t i) (ht i) =

@@ -47,15 +47,17 @@ hypothesis and the second because a coproduct inclusion is a closed immersion (S
 * [Stacks Project, Tag 0F15](https://stacks.math.columbia.edu/tag/0F15)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -74,19 +76,19 @@ variable {I : Type u} {F : I → Sheaf (BigFppfOver.topology B S hS) (Type u)}
 `f : P ⟶ Y` along a coproduct decomposition of `P`: it is the base change of the leg `ι i`
 along the first projection. -/
 def cofanSelfProdInj (ι : ∀ i, F i ⟶ P) (f : P.obj ⟶ Y) (i : I) :
-    pullback ((ι i).hom ≫ f) f ⟶ pullback f f :=
+    Limits.pullback ((ι i).hom ≫ f) f ⟶ Limits.pullback f f :=
   pullback.lift (pullback.fst ((ι i).hom ≫ f) f ≫ (ι i).hom)
     (pullback.snd ((ι i).hom ≫ f) f) (by rw [Category.assoc]; exact pullback.condition)
 
 /-- The graph `F i ⟶ F i ×_Y P` of the leg `ι i`: the morphism whose first component is the
 identity and whose second component is `ι i`. -/
 def cofanGraph (ι : ∀ i, F i ⟶ P) (f : P.obj ⟶ Y) (i : I) :
-    (F i).obj ⟶ pullback ((ι i).hom ≫ f) f :=
+    (F i).obj ⟶ Limits.pullback ((ι i).hom ≫ f) f :=
   pullback.lift (𝟙 _) (ι i).hom (Category.id_comp _)
 
 /-- The base change `F i ×_Y F i ⟶ F i ×_Y P` of the leg `ι i` along the second projection. -/
 def cofanDiagonalPiece (ι : ∀ i, F i ⟶ P) (f : P.obj ⟶ Y) (i : I) :
-    pullback ((ι i).hom ≫ f) ((ι i).hom ≫ f) ⟶ pullback ((ι i).hom ≫ f) f :=
+    Limits.pullback ((ι i).hom ≫ f) ((ι i).hom ≫ f) ⟶ Limits.pullback ((ι i).hom ≫ f) f :=
   pullback.lift (pullback.fst ((ι i).hom ≫ f) ((ι i).hom ≫ f))
     (pullback.snd ((ι i).hom ≫ f) ((ι i).hom ≫ f) ≫ (ι i).hom)
     (by rw [Category.assoc]; exact pullback.condition)
@@ -141,7 +143,7 @@ theorem isClosedImmersion_cofanGraph (ι : ∀ i, F i ⟶ P) (f : P.obj ⟶ Y) (
   have hpiece : IsClosedImmersion B S hS (cofanDiagonalPiece B S hS ι f i) :=
     (MorphismProperty.relative_isStableUnderBaseChange
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))).of_isPullback
       (isPullback_cofanDiagonalPiece B S hS ι f i).flip hι
   rw [cofanGraph_eq B S hS ι f i]
@@ -171,14 +173,14 @@ theorem isSeparated_of_isColimit_cofan {I : Type u}
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y) (f : P.obj ⟶ Y)
     (hf : ∀ i, IsSeparated B S hS ((ι i).hom ≫ f)) :
     IsSeparated B S hS f := by
-  have hDalg : IsAlgebraicSpace B S hS (pullback f f) :=
+  have hDalg : IsAlgebraicSpace B S hS (Limits.pullback f f) :=
     isAlgebraicSpace_pullback B S hS f f hPalg hPalg hY
-  have hAalg : ∀ i, IsAlgebraicSpace B S hS (pullback ((ι i).hom ≫ f) f) := fun i =>
+  have hAalg : ∀ i, IsAlgebraicSpace B S hS (Limits.pullback ((ι i).hom ≫ f) f) := fun i =>
     isAlgebraicSpace_pullback B S hS ((ι i).hom ≫ f) f (hF i) hPalg hY
   -- the self-product and its pieces, read in the category of sheaves
-  let A : Sheaf (BigFppfOver.topology B S hS) (Type u) := ⟨pullback f f, hDalg.isSheaf⟩
+  let A : Sheaf (BigFppfOver.topology B S hS) (Type u) := ⟨Limits.pullback f f, hDalg.isSheaf⟩
   let As : I → Sheaf (BigFppfOver.topology B S hS) (Type u) := fun i =>
-    ⟨pullback ((ι i).hom ≫ f) f, (hAalg i).isSheaf⟩
+    ⟨Limits.pullback ((ι i).hom ≫ f) f, (hAalg i).isSheaf⟩
   let t : A ⟶ P := ⟨pullback.fst f f⟩
   let pr : ∀ i, As i ⟶ A := fun i => ⟨cofanSelfProdInj B S hS ι f i⟩
   let qr : ∀ i, As i ⟶ F i := fun i => ⟨pullback.fst ((ι i).hom ≫ f) f⟩
@@ -191,7 +193,7 @@ theorem isSeparated_of_isColimit_cofan {I : Type u}
     isZariskiCover_range_cofan_inj pr hcolim hAalg
   refine presheaf_of_zariskiCover_presheaf_pullback_snd B S hS
     (inferInstance :
-      IsZariskiLocalAtTarget (@_root_.AlgebraicGeometry.IsClosedImmersion.{u}))
+      AlgebraicGeometry.IsZariskiLocalAtTarget (@_root_.AlgebraicGeometry.IsClosedImmersion.{u}))
     hPalg hDalg hcover fun i => ?_
   have hmono : Mono (cofanSelfProdInj B S hS ι f i) :=
     Sheaf.mono_hom_cofan_inj pr hcolim i
@@ -201,7 +203,7 @@ theorem isSeparated_of_isColimit_cofan {I : Type u}
       (pullback.diagonal f)
       (Subfunctor.range (cofanSelfProdInj B S hS ι f i)).ι := by
     have h0 := (isPullback_cofanGraph B S hS ι f i).paste_vert
-      (IsPullback.of_vert_isIso (f := 𝟙 (pullback f f))
+      (IsPullback.of_vert_isIso (f := 𝟙 (Limits.pullback f f))
         (g := (Subfunctor.range (cofanSelfProdInj B S hS ι f i)).ι)
         ⟨by rw [Category.comp_id, Subfunctor.toRange_ι]⟩)
     rwa [Category.comp_id] at h0
@@ -239,3 +241,4 @@ end Pieces
 end AlgebraicGeometry.Space
 
 end
+end Stacks

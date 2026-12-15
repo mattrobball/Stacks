@@ -115,8 +115,8 @@ statement is not.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
-open AlgebraicGeometry.SheafOfModules
+open _root_.Stacks.RingedSpaceModuleAdjunction
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules
 open Stacks.RingedSpace
 
 universe u

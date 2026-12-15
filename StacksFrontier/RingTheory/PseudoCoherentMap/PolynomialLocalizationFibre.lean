@@ -55,15 +55,17 @@ map is the identity on the right factor and that it is compatible with the `P`-a
 * [The Stacks Project, Lemma 37.61.11 (069C)](https://stacks.math.columbia.edu/tag/069C)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
-open CategoryTheory
+open _root_.CategoryTheory
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- Global dimension does not grow under localization, for an arbitrary model of the
 localization. -/
@@ -118,3 +120,4 @@ public theorem polynomial_localization_fibre_globalDimension_le (A : Type u) [Co
 end RingHom
 
 end
+end Stacks

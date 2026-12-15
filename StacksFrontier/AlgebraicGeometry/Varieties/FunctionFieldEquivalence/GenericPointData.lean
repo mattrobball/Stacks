@@ -25,6 +25,7 @@ gives such a datum.
 * [Stacks Project, Tag 0BXN](https://stacks.math.columbia.edu/tag/0BXN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -32,11 +33,12 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An integral scheme has exactly one irreducible component, namely the whole space; this is
 the resulting indexing of its irreducible components by `Fin 1`. -/
-noncomputable def oneIrreducibleComponentEquiv (X : Scheme.{u})
-    [IsIntegral X] : Fin 1 ≃ {Z : Set X // Z ∈ irreducibleComponents X} := by
+noncomputable def oneIrreducibleComponentEquiv (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsIntegral X] : Fin 1 ≃ {Z : Set X // Z ∈ irreducibleComponents X} := by
   refine Equiv.ofBijective (fun (_ : Fin 1) ↦ ⟨Set.univ, ?_⟩) ⟨?_, ?_⟩
   · simp [irreducibleComponents_eq_singleton]
   · exact fun a b _ ↦ Subsingleton.elim a b
@@ -49,7 +51,7 @@ noncomputable def oneIrreducibleComponentEquiv (X : Scheme.{u})
 irreducible component `Set.univ`, whose generic point is the generic point of the scheme. -/
 noncomputable def varietyGenericPointMapContext {k : Type u} [Field k]
     (X Y : Variety k) : GenericPointMapContext.{u} where
-  S := Spec (.of k)
+  S := AlgebraicGeometry.Spec (.of k)
   X := X.toScheme
   Y := Y.toScheme
   toBaseSource := X.structureMap
@@ -66,7 +68,7 @@ morphisms in the sense of `AlgebraicGeometry.GenericPointMapContext.RationalMaps
 noncomputable def rationalMapOverData {k : Type u} [Field k]
     (X Y : Variety k) (f : X.Hom Y) :
     (varietyGenericPointMapContext X Y).RationalMapsOver := by
-  exact ⟨f.toRationalMap, Scheme.RationalMap.isOver_iff.mp f.isOver⟩
+  exact ⟨f.toRationalMap, AlgebraicGeometry.Scheme.RationalMap.isOver_iff.mp f.isOver⟩
 
 /-- The generic-point datum of a morphism of varieties over `k`: the image of the generic point
 together with the induced local homomorphism of generic stalks. -/
@@ -87,7 +89,7 @@ lemma rationalMapGenericData_point {k : Type u} [Field k]
   let C := varietyGenericPointMapContext X Y
   let q := rationalMapOverData X Y f
   let : f.toRationalMap.IsDominant := f.isDominant
-  let : LocallyOfFinitePresentation Y.structureMap :=
+  let : AlgebraicGeometry.LocallyOfFinitePresentation Y.structureMap :=
     varietyStructureMap_locallyOfFinitePresentation Y
   let g := Classical.choose (f.toRationalMap.exists_partialMap_over X.structureMap Y.structureMap)
   have hg := Classical.choose_spec
@@ -97,7 +99,7 @@ lemma rationalMapGenericData_point {k : Type u} [Field k]
   have hmem : genericPoint X.toScheme ∈ g.domain :=
     genericPoint_mem_of_dense g.domain g.dense_domain
   let : Nonempty g.domain := ⟨⟨genericPoint X.toScheme, hmem⟩⟩
-  let : IsDominant g.hom := by
+  let : AlgebraicGeometry.IsDominant g.hom := by
     have hr : g.toRationalMap.IsDominant := hrep ▸ f.isDominant
     exact (g.isDominant_toRationalMap_iff).mp hr
   let i : Fin C.numberOfComponents := ⟨0, by simp [C, varietyGenericPointMapContext]⟩
@@ -105,7 +107,7 @@ lemma rationalMapGenericData_point {k : Type u} [Field k]
       g.hom ⟨genericPoint X.toScheme, hmem⟩ :=
     C.genericPointMapForRationalMaps.map_point q g hrep hbase (fun _ ↦ hmem) i
   have hopen : (⟨genericPoint X.toScheme, hmem⟩ : g.domain) = genericPoint g.domain :=
-    Subtype.ext (genericPoint_eq_of_isOpenImmersion g.domain.ι).symm
+    Subtype.ext (AlgebraicGeometry.genericPoint_eq_of_isOpenImmersion g.domain.ι).symm
   change (C.genericPointMapForRationalMaps q i).point = genericPoint Y.toScheme
   rw [hpoint, hopen]
   exact map_genericPoint_of_isDominant g.hom
@@ -132,15 +134,15 @@ lemma rationalMapGenericData_id_stalkMap {k : Type u} [Field k]
     HEq (rationalMapGenericData X X (𝟙 X)).stalkMap
       (𝟙 X.toScheme.functionField) := by
   let C := varietyGenericPointMapContext X X
-  let p : X.toScheme.PartialMap X.toScheme := Scheme.PartialMap.id X.toScheme
+  let p : X.toScheme.PartialMap X.toScheme := AlgebraicGeometry.Scheme.PartialMap.id X.toScheme
   have hrepr : p.toRationalMap = (𝟙 X : X.Hom X).toRationalMap := rfl
   have hover : p.hom ≫ X.structureMap = p.domain.ι ≫ X.structureMap :=
-    (Scheme.Hom.isOver_toPartialMap (Category.id_comp X.structureMap)).over
+    (AlgebraicGeometry.Scheme.Hom.isOver_toPartialMap (Category.id_comp X.structureMap)).over
   have hmem : genericPoint X.toScheme ∈ p.domain := by
-    simp [p, Scheme.PartialMap.id]
+    simp [p, AlgebraicGeometry.Scheme.PartialMap.id]
   have htop : p.hom.stalkMap ⟨genericPoint X.toScheme, hmem⟩ =
       (p.domain.stalkIso ⟨genericPoint X.toScheme, hmem⟩).inv :=
-    (Scheme.Opens.stalkIso_inv p.domain ⟨genericPoint X.toScheme, hmem⟩).symm
+    (AlgebraicGeometry.Scheme.Opens.stalkIso_inv p.domain ⟨genericPoint X.toScheme, hmem⟩).symm
   refine (rationalMapGenericData_stalkMap X X (𝟙 X) p hrepr hover hmem).trans ?_
   rw [htop]
   exact heq_of_eq (p.domain.stalkIso ⟨genericPoint X.toScheme, hmem⟩).inv_hom_id
@@ -162,13 +164,13 @@ noncomputable def genericPointLocalMapOfFieldHom {k : Type u} [Field k]
   let pX := X.structureMap ηX
   have hbase : pY = pX := Subsingleton.elim _ _
   let c := eqToHom (congrArg (fun z : PrimeSpectrum k =>
-    (Spec (.of k)).presheaf.stalk z) hbase)
-  let RY := (Spec (.of k)).presheaf.stalk pY
-  let RX := (Spec (.of k)).presheaf.stalk pX
-  letI : Algebra k RY := StructureSheaf.stalkAlgebra k pY
-  letI : Algebra k RX := StructureSheaf.stalkAlgebra k pX
+    (AlgebraicGeometry.Spec (.of k)).presheaf.stalk z) hbase)
+  let RY := (AlgebraicGeometry.Spec (.of k)).presheaf.stalk pY
+  let RX := (AlgebraicGeometry.Spec (.of k)).presheaf.stalk pX
+  letI : Algebra k RY := AlgebraicGeometry.StructureSheaf.stalkAlgebra k pY
+  letI : Algebra k RX := AlgebraicGeometry.StructureSheaf.stalkAlgebra k pX
   have hsurj : Function.Surjective (algebraMap k RY) := by
-    change Function.Surjective (StructureSheaf.toStalk k pY).hom
+    change Function.Surjective (AlgebraicGeometry.StructureSheaf.toStalk k pY).hom
     exact fieldBaseStalkAlgebraMap_surjective (k := k) (Subsingleton.elim _ _)
   refine {
     point := ηY
@@ -177,8 +179,8 @@ noncomputable def genericPointLocalMapOfFieldHom {k : Type u} [Field k]
     isLocalHom := (inferInstance : IsLocalHom φ.toRingHom)
     commutes := ?_ }
   have hc : c.hom.comp (algebraMap k RY) = algebraMap k RX := by
-    change c.hom.comp (StructureSheaf.toStalk k pY).hom =
-      (StructureSheaf.toStalk k pX).hom
+    change c.hom.comp (AlgebraicGeometry.StructureSheaf.toStalk k pY).hom =
+      (AlgebraicGeometry.StructureSheaf.toStalk k pX).hom
     exact primeSpectrum_toStalk_congr (k := k) hbase
   apply CategoryTheory.ConcreteCategory.hom_ext
   intro x
@@ -191,3 +193,4 @@ noncomputable def genericPointLocalMapOfFieldHom {k : Type u} [Field k]
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -10,6 +10,7 @@ public import Mathlib.RingTheory.SimpleRing.DivisionRing
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 instance {n : ℕ} [NeZero n] (D : Type v) [DivisionRing D] :
@@ -23,3 +24,4 @@ lemma simple_mod_of_wedderburn (k A : Type*) [Field k] [Ring A] [Algebra k A] {n
     IsSimpleModule A (Fin n → D) := IsSimpleModule.obj_of_isEquivalence
   (ModuleCat.restrictScalarsEquivalenceOfRingEquiv wdb.toRingEquiv).functor
   (ModuleCat.of (Matrix (Fin n) (Fin n) D) (Fin n → D))
+end Stacks

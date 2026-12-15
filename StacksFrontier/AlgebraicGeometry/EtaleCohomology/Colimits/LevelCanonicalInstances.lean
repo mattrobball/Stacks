@@ -21,7 +21,7 @@ namespace Stacks.EtaleCohomology.AffineLimitCohomology
 
 universe v u
 
-open AlgebraicGeometry AlgebraicGeometry.Scheme CategoryTheory.Sites.InverseSystem
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme CategoryTheory.Sites.InverseSystem
   InverseSystemOfFiniteSites Stacks.WeakSites.ExtColimit Stacks.WeakSites.ColimitSiteCohomology
   Stacks.EtaleCohomology.TransitionBaseChange
 
@@ -43,8 +43,8 @@ theorem isContinuous_levelToLimit (i : (sys D c B hD hX hc).I) :
 
 /-- The functors from the levels to the raised site of the limit are morphisms of sites. -/
 theorem isMorphismOfSites_levelToLimit (i : (sys D c B hD hX hc).I) :
-    (levelToLimit (affineEtaleSiteColimit D c B hD hX hc) i).IsMorphismOfSites
-      ((sys D c B hD hX hc).J i) (limitPrecoverageRaised (c := c) (hX := hX)).toGrothendieck :=
+    (CategoryTheory.Functor.IsMorphismOfSites (levelToLimit (affineEtaleSiteColimit D c B hD hX hc) i)
+      ((sys D c B hD hX hc).J i) (limitPrecoverageRaised (c := c) (hX := hX)).toGrothendieck) :=
   Stacks.WeakSites.ColimitMorphismOfSites.isMorphismOfSites_toColimitSite (sys D c B hD hX hc)
     (toLimitSmall D c B hD hX hc)
     (toLimitSmall_transition D c B hD hX hc) (toLimitSmall_obj_descends D c B hD hX hc)
@@ -76,7 +76,7 @@ theorem isContinuous_asSmallDown :
   have : (AsSmall.down : limitSiteRaised (c := c) (hX := hX) ⥤ _).IsDenseSubsite
       (limitPrecoverageRaised (c := c) (hX := hX)).toGrothendieck
       (AlgebraicGeometry.SmallAffineEtale.topology B c.pt hX) :=
-    AsSmall.isDenseSubsite_down _
+    CategoryTheory.AsSmall.isDenseSubsite_down _
   infer_instance
 
 attribute [local instance] isContinuous_asSmallDown
@@ -108,7 +108,7 @@ theorem isDenseSubsite_down' :
     (AsSmall.down : limitSiteRaised (c := c) (hX := hX) ⥤ _).IsDenseSubsite
       (limitPrecoverageRaised (c := c) (hX := hX)).toGrothendieck
       (AlgebraicGeometry.SmallAffineEtale.topology B c.pt hX) :=
-  AsSmall.isDenseSubsite_down _
+  CategoryTheory.AsSmall.isDenseSubsite_down _
 
 attribute [local instance] isDenseSubsite_down'
 

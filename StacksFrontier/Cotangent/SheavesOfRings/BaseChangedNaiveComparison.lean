@@ -42,17 +42,19 @@ Tag 08SZ followed by the comparison `L_{D/A} ⟶ NL_{D/A}` is read on the naive 
 * [Stacks Project, Tag 08US](https://stacks.math.columbia.edu/tag/08US)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat
   CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 /-! ### Truncations in degrees `-1` and `0` -/
 
@@ -302,3 +304,4 @@ end Tower
 end CategoryTheory.Sheaf
 
 end
+end Stacks

@@ -166,12 +166,12 @@ end Stacks
 when the ring has Krull dimension zero: by Stacks 0EMA the weakly associated primes of a
 reduced ring are its minimal primes, and the maximal ideal of a local ring is minimal among the
 primes exactly when it is the only prime. -/
-theorem isWeaklyAssociatedPrime_maximalIdeal_self_iff_ringKrullDim_eq_zero
+theorem _root_.Stacks.isWeaklyAssociatedPrime_maximalIdeal_self_iff_ringKrullDim_eq_zero
     (R : Type*) [CommRing R] [IsLocalRing R] [IsReduced R] :
-    IsWeaklyAssociatedPrime R R (IsLocalRing.maximalIdeal R) ↔ ringKrullDim R = 0 := by
-  rw [show IsWeaklyAssociatedPrime R R (IsLocalRing.maximalIdeal R) ↔
-    IsLocalRing.maximalIdeal R ∈ weaklyAssociatedPrimes R R from Iff.rfl,
-    weakAss_eq_minimalPrimes0EMA]
+    Stacks.IsWeaklyAssociatedPrime R R (IsLocalRing.maximalIdeal R) ↔ ringKrullDim R = 0 := by
+  rw [show Stacks.IsWeaklyAssociatedPrime R R (IsLocalRing.maximalIdeal R) ↔
+    IsLocalRing.maximalIdeal R ∈ Stacks.weaklyAssociatedPrimes R R from Iff.rfl,
+    Stacks.weakAss_eq_minimalPrimes0EMA]
   constructor
   · intro hmin
     refine ringKrullDimZero_iff_ringKrullDim_eq_zero.mp (Ring.KrullDimLE.mk₀ fun I hI => ?_)
@@ -190,40 +190,40 @@ theorem isWeaklyAssociatedPrime_maximalIdeal_self_iff_ringKrullDim_eq_zero
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
 
 /-- **Stacks 0EN1.** The weakly associated points of a reduced algebraic space are exactly its
 points of codimension zero, that is the points whose local ring has Krull dimension zero. -/
 @[stacks 0EN1]
-theorem weaklyAssociatedPointsOfSpace_eq_setOf_localRingDimension_eq_zero
-    (hred : HasEtaleLocalProperty B S hS X.obj (fun Y : Scheme.{u} => IsReduced Y)) :
-    weaklyAssociatedPointsOfSpace B S hS X =
-      {x : points B S hS X.obj | localRingDimension B S hS x = 0} := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.weaklyAssociatedPointsOfSpace_eq_setOf_localRingDimension_eq_zero
+    (hred : Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS X.obj (fun Y : Scheme.{u} => IsReduced Y)) :
+    Stacks.AlgebraicGeometry.Space.weaklyAssociatedPointsOfSpace B S hS X =
+      {x : Stacks.AlgebraicGeometry.Space.points B S hS X.obj | Stacks.AlgebraicGeometry.Space.localRingDimension B S hS x = 0} := by
   ext x
-  refine (isWeaklyAssociatedPoint_iff_moduleStalkLarge B S hS X _ x).trans
+  refine (Stacks.AlgebraicGeometry.Space.isWeaklyAssociatedPoint_iff_moduleStalkLarge B S hS X _ x).trans
     (Iff.trans (exists_congr fun xbar => and_congr_right fun _ => ?_)
-      ((localRingDimension_eq_tfae X.property x 0).out 2 1))
-  have hloc : IsLocalRing (etaleLocalRing B S hS X.obj xbar) :=
-    isLocalRing_etaleLocalRing B S hS X.obj X.property xbar
-  have hred' : _root_.IsReduced (etaleLocalRing B S hS X.obj xbar) :=
-    (isReduced_etaleLocalRing_iff_hasLocalRingPropertyAtPoint X.property xbar).mpr
-      ((isReduced_iff_forall_localRing_isReduced B S hS X.obj X.property).mp hred xbar.image)
+      ((Stacks.AlgebraicGeometry.Space.localRingDimension_eq_tfae X.property x 0).out 2 1))
+  have hloc : IsLocalRing (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X.obj xbar) :=
+    Stacks.AlgebraicGeometry.Space.isLocalRing_etaleLocalRing B S hS X.obj X.property xbar
+  have hred' : _root_.IsReduced (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X.obj xbar) :=
+    (Stacks.AlgebraicGeometry.Space.isReduced_etaleLocalRing_iff_hasLocalRingPropertyAtPoint X.property xbar).mpr
+      ((Stacks.AlgebraicGeometry.Space.isReduced_iff_forall_localRing_isReduced B S hS X.obj X.property).mp hred xbar.image)
   have hlocFib : IsLocalRing
-      (((etaleSitePoint B S hS X.obj xbar X.property).presheafFiber (A := CommRingCat.{u})).obj
-        (smallEtaleRingedTopos B S hS X).O.obj) :=
-    (pointStalkRingEquiv B S hS X xbar).symm.isLocalRing
+      (((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property).presheafFiber (A := CommRingCat.{u})).obj
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj) :=
+    (Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS X xbar).symm.isLocalRing
   have hredFib : _root_.IsReduced
-      (((etaleSitePoint B S hS X.obj xbar X.property).presheafFiber (A := CommRingCat.{u})).obj
-        (smallEtaleRingedTopos B S hS X).O.obj) :=
-    isReduced_of_injective (pointStalkRingEquiv B S hS X xbar)
-      (pointStalkRingEquiv B S hS X xbar).injective
-  refine Iff.trans (isWeaklyAssociatedPrime_maximalIdeal_congr_semilinearEquiv (RingEquiv.refl _)
-    (Stacks.unitModuleStalkLargeEquiv (etaleSitePoint B S hS X.obj xbar X.property)
-        (smallEtaleRingedTopos B S hS X).O).toAddEquiv
-    (fun r z => (Stacks.unitModuleStalkLargeEquiv (etaleSitePoint B S hS X.obj xbar X.property)
-        (smallEtaleRingedTopos B S hS X).O).map_smul r z)) ?_
-  rw [isWeaklyAssociatedPrime_maximalIdeal_self_iff_ringKrullDim_eq_zero,
-    ringKrullDim_eq_of_ringEquiv (pointStalkRingEquiv B S hS X xbar)]
+      (((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property).presheafFiber (A := CommRingCat.{u})).obj
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj) :=
+    isReduced_of_injective (Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS X xbar)
+      (Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS X xbar).injective
+  refine Iff.trans (Stacks.isWeaklyAssociatedPrime_maximalIdeal_congr_semilinearEquiv (RingEquiv.refl _)
+    (Stacks.unitModuleStalkLargeEquiv (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O).toAddEquiv
+    (fun r z => (Stacks.unitModuleStalkLargeEquiv (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O).map_smul r z)) ?_
+  rw [Stacks.isWeaklyAssociatedPrime_maximalIdeal_self_iff_ringKrullDim_eq_zero,
+    ringKrullDim_eq_of_ringEquiv (Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS X xbar)]
   simp
 
 end AlgebraicGeometry.Space

@@ -40,9 +40,10 @@ the irreducible components of `Spec(A)` of dimension `d`.
 * [Stacks Project, Tag 0AWD](https://stacks.math.columbia.edu/tag/0AWD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Order PrimeSpectrum TopologicalSpace
+open _root_.CategoryTheory Order _root_.PrimeSpectrum _root_.TopologicalSpace
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -84,7 +85,7 @@ private theorem dimensionFunction_eq_ringKrullDim_quotient
     (δ : TopologicalSpace.DimensionFunction (PrimeSpectrum A))
     (hδm : δ ⟨IsLocalRing.maximalIdeal A,
       (IsLocalRing.maximalIdeal.isMaximal A).isPrime⟩ = 0)
-    (p : Ideal A) [p.IsPrime] (e : ℕ)
+    (p : _root_.Ideal A) [p.IsPrime] (e : ℕ)
     (he : ringKrullDim (A ⧸ p) = e) : δ ⟨p, inferInstance⟩ = (e : ℤ) := by
   have hδcat : IsDimensionFunctionForCatenary (δ : PrimeSpectrum A → ℤ) :=
     ⟨fun x y hxy hne => δ.strictAnti_specializes hxy hne, fun _ _ himm => δ.step_immediate himm⟩
@@ -118,7 +119,7 @@ localization at `p` is the dimension of `A/p`. -/
 theorem dualizingDimension_eq_ringKrullDim_quotient
     {A : Type u} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
     (K : DerivedCategory (ModuleCat.{u} A)) (hK : IsNormalizedDualizingComplex.{u, u} K)
-    (p : Ideal A) [p.IsPrime] (e : ℕ) (he : ringKrullDim (A ⧸ p) = (e : WithBot ℕ∞)) :
+    (p : _root_.Ideal A) [p.IsPrime] (e : ℕ) (he : ringKrullDim (A ⧸ p) = (e : WithBot ℕ∞)) :
     dualizingDimension.{u, u} K ⟨p, inferInstance⟩ = (e : ℤ) :=
   dimensionFunction_eq_ringKrullDim_quotient
     (dualizingDimensionFunction.{u, u} K hK.1)
@@ -129,7 +130,7 @@ shifted by `-dim(A/p)`, is a normalized dualizing complex over `A_p`. -/
 theorem isNormalizedDualizingComplex_localizationAtPrime_shift
     {A : Type u} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
     (K : DerivedCategory (ModuleCat.{u} A)) (hK : IsNormalizedDualizingComplex.{u, u} K)
-    (p : Ideal A) [p.IsPrime] (e : ℕ) (he : ringKrullDim (A ⧸ p) = (e : WithBot ℕ∞)) :
+    (p : _root_.Ideal A) [p.IsPrime] (e : ℕ) (he : ringKrullDim (A ⧸ p) = (e : WithBot ℕ∞)) :
     IsNormalizedDualizingComplex.{u, u}
       (((StacksDraft.PseudoCoherence.derivedExtensionScalars
         (algebraMap A (Localization.AtPrime p))).obj K)⟦-(e : ℤ)⟧) := by
@@ -140,7 +141,7 @@ theorem isNormalizedDualizingComplex_localizationAtPrime_shift
 theorem subsingleton_localizedHomology_neg_ringKrullDim
     {A : Type u} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
     (K : DerivedCategory (ModuleCat.{u} A)) (hK : IsNormalizedDualizingComplex.{u, u} K)
-    (p : Ideal A) [p.IsPrime] (d e h : ℕ)
+    (p : _root_.Ideal A) [p.IsPrime] (d e h : ℕ)
     (he : ringKrullDim (A ⧸ p) = (e : WithBot ℕ∞))
     (hh : ringKrullDim (Localization.AtPrime p) = (h : WithBot ℕ∞)) (hlt : e + h < d) :
     Subsingleton (LocalizedModule p.primeCompl
@@ -345,3 +346,4 @@ theorem support_canonicalModule
 end Dualizing
 
 end
+end Stacks

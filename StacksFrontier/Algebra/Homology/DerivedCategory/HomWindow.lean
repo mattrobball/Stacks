@@ -72,9 +72,9 @@ theorem HasHomWindow.of_mapDerivedCategory (F : C ⥤ C₂) [F.Additive] [Preser
   obtain ⟨a, b, hab, h⟩ := h
   refine ⟨a, b, hab, fun L hL hz => ?_⟩
   have hsub := h (F.mapDerivedCategory.obj L)
-    (fun i => Q₂.prop_of_iso ((F.mapDerivedCategoryHomologyIso i).app L).symm (hQ _ (hL i)))
+    (fun i => Q₂.prop_of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F i)).app L).symm (hQ _ (hL i)))
     (fun i hai hib => (F.map_isZero (hz i hai hib)).of_iso
-      ((F.mapDerivedCategoryHomologyIso i).app L))
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F i)).app L))
   exact ⟨fun x y => F.mapDerivedCategory.map_injective (Subsingleton.elim _ _)⟩
 
 /-- **The derived functor of an exact functor with an exact left inverse is faithful.**  If

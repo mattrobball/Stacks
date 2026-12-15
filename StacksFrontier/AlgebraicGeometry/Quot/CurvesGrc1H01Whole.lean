@@ -39,13 +39,15 @@ The result takes as hypotheses:
 * [Stacks Project, Tag 0E1J](https://stacks.math.columbia.edu/tag/0E1J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -65,12 +67,12 @@ of global functions on fibres over fields is an open condition, and implies `f_*
 universally), and `hR1`, `hR1bc` (`R¹f_*𝒪_X` is finite locally free and commutes with base change
 for families whose fibres have the residue fields as global functions). -/
 theorem curvesGrc1_le_curvesH01_isOpenSubstack_and_firstHigherDirectImage_of
-    (hconst : ∀ (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-      (X : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
-      (hX : IsAlgebraicSpace B (Spec (.of k)) hk X)
-      (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk)))), Space.IsProper B (Spec (.of k)) hk f →
+    (hconst : ∀ (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+      (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
+      (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X)
+      (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk)))), Space.IsProper B (AlgebraicGeometry.Spec (.of k)) hk f →
         Space.IsGeometricallyReduced k B hk X hX → Space.IsGeometricallyConnected B k hk X →
-        Function.Bijective (algebraMap k (Space.globalFunctions B (Spec (.of k)) hk X)))
+        Function.Bijective (algebraMap k (Space.globalFunctions B (AlgebraicGeometry.Spec (.of k)) hk X)))
     (hopen : IsOpenCurvesLocus B hZ (CurveFamily.HasBijectiveGlobalFunctionsOnFieldFibres B hZ))
     (hpush : ∀ X : CurveFamily B hZ, CurveFamily.HasBijectiveGlobalFunctionsOnFieldFibres B hZ X →
       HasUniversallyBijectiveGlobalFunctions B hZ X)
@@ -105,3 +107,4 @@ theorem curvesGrc1_le_curvesH01_isOpenSubstack_and_firstHigherDirectImage_of
 end AlgebraicGeometry
 
 end
+end Stacks

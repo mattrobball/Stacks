@@ -136,42 +136,44 @@ unconditionally: the Chow's lemma input it rests on is
 * [Stacks Project, Tag 01RG](https://stacks.math.columbia.edu/tag/01RG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Flatness of a projection under composition in the base -/
 
 /-- Flatness of a morphism is unchanged by precomposing with an isomorphism. -/
-private theorem flat_iso_hom_comp_iff {X Y W : Scheme.{u}} (e : X ≅ Y) (g : Y ⟶ W) :
-    Flat (e.hom ≫ g) ↔ Flat g :=
-  have : MorphismProperty.RespectsIso (@Flat.{u}) :=
+private theorem flat_iso_hom_comp_iff {X Y W : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y) (g : Y ⟶ W) :
+    AlgebraicGeometry.Flat (e.hom ≫ g) ↔ AlgebraicGeometry.Flat g :=
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  MorphismProperty.cancel_left_of_respectsIso @Flat e.hom g
+  MorphismProperty.cancel_left_of_respectsIso @AlgebraicGeometry.Flat e.hom g
 
 /-- Base changing along a composite `g' ≫ g` is base changing along `g` and then along `g'`:
 the projection of `X ×_Z W` to `W` is, up to the canonical isomorphism, the projection of
 `(X ×_Z Y) ×_Y W` to `W`. So the two flatness assertions agree. -/
-theorem flat_pullback_snd_comp_iff {X Y Z W : Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z) (g' : W ⟶ Y) :
-    Flat (pullback.snd f (g' ≫ g)) ↔ Flat (pullback.snd (pullback.snd f g) g') := by
+theorem flat_pullback_snd_comp_iff {X Y Z W : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z) (g' : W ⟶ Y) :
+    AlgebraicGeometry.Flat (pullback.snd f (g' ≫ g)) ↔ AlgebraicGeometry.Flat (pullback.snd (pullback.snd f g) g') := by
   rw [← flat_iso_hom_comp_iff (pullbackLeftPullbackSndIso f g g'),
     pullbackLeftPullbackSndIso_hom_snd]
 
 /-- If the projection `X ×_Z Y ⟶ Y` is flat then so is `X ×_Z W ⟶ W` for any `W ⟶ Y`: the
 latter is a base change of the former. -/
-theorem flat_pullback_snd_comp {X Y Z W : Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z) (g' : W ⟶ Y)
-    [Flat (pullback.snd f g)] : Flat (pullback.snd f (g' ≫ g)) :=
+theorem flat_pullback_snd_comp {X Y Z W : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z) (g' : W ⟶ Y)
+    [AlgebraicGeometry.Flat (pullback.snd f g)] : AlgebraicGeometry.Flat (pullback.snd f (g' ≫ g)) :=
   (flat_pullback_snd_comp_iff f g g').mpr inferInstance
 
 /-- If `p` is flat and the projection `X ×_Z Y ⟶ Y` is flat then so is the projection
 `W ×_Z Y ⟶ Y` for `p : W ⟶ X`: the latter factors through the former by a base change of
 `p`. -/
-theorem flat_pullback_snd_of_comp_left {W X Y Z : Scheme.{u}} (p : W ⟶ X) (f : X ⟶ Z)
-    (g : Y ⟶ Z) [Flat p] [Flat (pullback.snd f g)] : Flat (pullback.snd (p ≫ f) g) := by
+theorem flat_pullback_snd_of_comp_left {W X Y Z : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ X) (f : X ⟶ Z)
+    (g : Y ⟶ Z) [AlgebraicGeometry.Flat p] [AlgebraicGeometry.Flat (pullback.snd f g)] : AlgebraicGeometry.Flat (pullback.snd (p ≫ f) g) := by
   rw [← flat_iso_hom_comp_iff (pullbackRightPullbackFstIso f g p),
     pullbackRightPullbackFstIso_hom_snd]
   infer_instance
@@ -186,18 +188,18 @@ This is what the Stacks proof of 0ETR has after steps 4 and 5: `b` is the flatte
 Stacks 0815, `c_κ` is the strict transform of `a_κ` along it — flat by that theorem, locally of
 finite presentation by Stacks 081N — and joint surjectivity is the valuative argument of step 5,
 which lifts a point of `T'` along a valuation ring to a member of the family (Stacks 02JQ). -/
-def HasFlatFppfModification {T : Scheme.{u}} {K : Type v} {A : K → Scheme.{u}}
+def HasFlatFppfModification {T : AlgebraicGeometry.Scheme.{u}} {K : Type v} {A : K → AlgebraicGeometry.Scheme.{u}}
     (a : ∀ κ, A κ ⟶ T) : Prop :=
-  ∃ (T' : Scheme.{u}) (b : T' ⟶ T) (_ : IsProper b) (_ : Surjective b) (X' : K → Scheme.{u})
+  ∃ (T' : AlgebraicGeometry.Scheme.{u}) (b : T' ⟶ T) (_ : AlgebraicGeometry.IsProper b) (_ : AlgebraicGeometry.Surjective b) (X' : K → AlgebraicGeometry.Scheme.{u})
     (c : ∀ κ, X' κ ⟶ T') (d : ∀ κ, X' κ ⟶ A κ),
-    (∀ κ, Flat (c κ)) ∧ (∀ κ, LocallyOfFinitePresentation (c κ)) ∧
+    (∀ κ, AlgebraicGeometry.Flat (c κ)) ∧ (∀ κ, AlgebraicGeometry.LocallyOfFinitePresentation (c κ)) ∧
       (∀ κ, d κ ≫ a κ = c κ ≫ b) ∧ ∀ t : T', ∃ κ, t ∈ Set.range (c κ).base
 
 /-- A family which is itself flat, locally of finite presentation and jointly surjective has the
 identity of the base as a flattening modification. -/
-theorem HasFlatFppfModification.of_flat {T : Scheme.{u}} {K : Type v} {A : K → Scheme.{u}}
-    (a : ∀ κ, A κ ⟶ T) (hflat : ∀ κ, Flat (a κ))
-    (hfp : ∀ κ, LocallyOfFinitePresentation (a κ))
+theorem HasFlatFppfModification.of_flat {T : AlgebraicGeometry.Scheme.{u}} {K : Type v} {A : K → AlgebraicGeometry.Scheme.{u}}
+    (a : ∀ κ, A κ ⟶ T) (hflat : ∀ κ, AlgebraicGeometry.Flat (a κ))
+    (hfp : ∀ κ, AlgebraicGeometry.LocallyOfFinitePresentation (a κ))
     (hsurj : ∀ t : T, ∃ κ, t ∈ Set.range (a κ).base) : HasFlatFppfModification a :=
   ⟨T, 𝟙 T, inferInstance, inferInstance, A, a, fun κ ↦ 𝟙 _, hflat, hfp,
     fun κ ↦ by rw [Category.id_comp, Category.comp_id], hsurj⟩
@@ -213,20 +215,20 @@ compose to a ph covering of `T` by Stacks 0DBI part (2)
 (`AlgebraicGeometry.isPHCovering_bind`); and over the affine `T` a ph covering is refined by a
 standard ph covering (`AlgebraicGeometry.IsPHCovering.exists_standardPHCovering`). The
 refinement of the original family is by the morphisms `d_κ`. -/
-theorem exists_standardPHCovering_refinement_of_hasFlatFppfModification {T : Scheme.{u}}
-    (hT : IsAffine T) {K : Type u} {A : K → Scheme.{u}} (a : ∀ κ, A κ ⟶ T)
+theorem exists_standardPHCovering_refinement_of_hasFlatFppfModification {T : AlgebraicGeometry.Scheme.{u}}
+    (hT : AlgebraicGeometry.IsAffine T) {K : Type u} {A : K → AlgebraicGeometry.Scheme.{u}} (a : ∀ κ, A κ ⟶ T)
     (h : HasFlatFppfModification a) :
     ∃ 𝒱 : PreZeroHypercover.{u} T, @StandardPHCovering 𝒱.I₀ T hT 𝒱.X 𝒱.f ∧
       Nonempty (𝒱.Hom ({ I₀ := K, X := A, f := a } : PreZeroHypercover.{u} T)) := by
-  have _ : IsAffine T := hT
+  have _ : AlgebraicGeometry.IsAffine T := hT
   obtain ⟨T', b, hbproper, hbsurj, X', c, d, hcflat, hcfp, hd, hcsurj⟩ := h
-  have _ : IsProper b := hbproper
-  have _ : Surjective b := hbsurj
+  have _ : AlgebraicGeometry.IsProper b := hbproper
+  have _ : AlgebraicGeometry.Surjective b := hbsurj
   -- The modification is a ph covering of the base, and the flattened family one of `T'`.
   have hph1 : IsPHCovering (fun _ : Unit ↦ T') (fun _ ↦ b) := surjective_proper_isPHCovering b
   have hph2 : IsPHCovering X' c :=
     IsPHCovering.of_mem_fppfPrecoverage X' c
-      ((Scheme.ofArrows_mem_precoverage_iff (P := @Flat ⊓ @LocallyOfFinitePresentation)).mpr
+      ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)).mpr
         ⟨hcsurj, fun κ ↦ ⟨hcflat κ, hcfp κ⟩⟩)
   -- Their composite is a ph covering of the base, refining the given family.
   have hbind := isPHCovering_bind
@@ -249,16 +251,16 @@ which is Stacks 0DBT's main step. Unlike
 `AlgebraicGeometry.standardVCoveringHasPHRefinement_of_flat` this carries no hypothesis: that
 declaration predates the discharge of `AlgebraicGeometry.FppfHasFiniteDomination` at an affine
 base in `StacksFrontier.AlgebraicGeometry.Topologies.V.FppfAffineDomination`. -/
-theorem standardVCoveringHasPHRefinement_of_flat' (T : Scheme.{u}) (hT : IsAffine T)
-    (K : Type u) (hK : Finite K) (A : K → Scheme.{u}) (hA : ∀ κ, IsAffine (A κ))
-    (a : ∀ κ, A κ ⟶ T) (hflat : ∀ κ, Flat (a κ))
-    (hfp : ∀ κ, LocallyOfFinitePresentation (a κ))
+theorem standardVCoveringHasPHRefinement_of_flat' (T : AlgebraicGeometry.Scheme.{u}) (hT : AlgebraicGeometry.IsAffine T)
+    (K : Type u) (hK : Finite K) (A : K → AlgebraicGeometry.Scheme.{u}) (hA : ∀ κ, AlgebraicGeometry.IsAffine (A κ))
+    (a : ∀ κ, A κ ⟶ T) (hflat : ∀ κ, AlgebraicGeometry.Flat (a κ))
+    (hfp : ∀ κ, AlgebraicGeometry.LocallyOfFinitePresentation (a κ))
     (hstd : @IsStandardVCovering T hT K hK A hA a) :
     ∃ 𝒱 : PreZeroHypercover.{u} T, @StandardPHCovering 𝒱.I₀ T hT 𝒱.X 𝒱.f ∧
       Nonempty (𝒱.Hom ({ I₀ := K, X := A, f := a } : PreZeroHypercover.{u} T)) := by
-  have _ : IsAffine T := hT
+  have _ : AlgebraicGeometry.IsAffine T := hT
   have _ : Finite K := hK
-  have _ : ∀ κ, IsAffine (A κ) := hA
+  have _ : ∀ κ, AlgebraicGeometry.IsAffine (A κ) := hA
   exact exists_standardPHCovering_refinement_of_mem_fppfPrecoverage_of_isAffine A a
     (mem_fppfPrecoverage_of_isStandardVCovering A a hflat hfp hstd)
 
@@ -283,11 +285,11 @@ the whole of `AlgebraicGeometry.StandardVCoveringHasPHRefinement`, and
 `AlgebraicGeometry.standardVCoveringDenseFlatHasPHRefinement_of_flat` discharges it on the
 region where the family is flat over the whole base. -/
 def StandardVCoveringDenseFlatHasPHRefinement : Prop :=
-  ∀ (T : Scheme.{u}) (hT : IsAffine T) (K : Type u) (hK : Finite K) (A : K → Scheme.{u})
-    (hA : ∀ κ, IsAffine (A κ)) (a : ∀ κ, A κ ⟶ T), (∀ κ, LocallyOfFinitePresentation (a κ)) →
+  ∀ (T : AlgebraicGeometry.Scheme.{u}) (hT : AlgebraicGeometry.IsAffine T) (K : Type u) (hK : Finite K) (A : K → AlgebraicGeometry.Scheme.{u})
+    (hA : ∀ κ, AlgebraicGeometry.IsAffine (A κ)) (a : ∀ κ, A κ ⟶ T), (∀ κ, AlgebraicGeometry.LocallyOfFinitePresentation (a κ)) →
       @IsStandardVCovering T hT K hK A hA a →
-      ∀ (V : Scheme.{u}) (j : V ⟶ T) [IsOpenImmersion j] [QuasiCompact j]
-        [IsSchemeTheoreticallyDominant j], (∀ κ, Flat (pullback.snd (a κ) j)) →
+      ∀ (V : AlgebraicGeometry.Scheme.{u}) (j : V ⟶ T) [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.QuasiCompact j]
+        [AlgebraicGeometry.IsSchemeTheoreticallyDominant j], (∀ κ, AlgebraicGeometry.Flat (pullback.snd (a κ) j)) →
         ∃ 𝒱 : PreZeroHypercover.{u} T, @StandardPHCovering 𝒱.I₀ T hT 𝒱.X 𝒱.f ∧
           Nonempty (𝒱.Hom ({ I₀ := K, X := A, f := a } : PreZeroHypercover.{u} T))
 
@@ -295,13 +297,13 @@ def StandardVCoveringDenseFlatHasPHRefinement : Prop :=
 `AlgebraicGeometry.StandardVCoveringDenseFlatHasPHRefinement`, by
 `AlgebraicGeometry.standardVCoveringHasPHRefinement_of_flat'`: the flatness of each
 `X_κ ×_T V ⟶ V` is not used, the flatness of `a κ` itself being enough. -/
-theorem standardVCoveringDenseFlatHasPHRefinement_of_flat (T : Scheme.{u}) (hT : IsAffine T)
-    (K : Type u) (hK : Finite K) (A : K → Scheme.{u}) (hA : ∀ κ, IsAffine (A κ))
-    (a : ∀ κ, A κ ⟶ T) (hflat : ∀ κ, Flat (a κ))
-    (hfp : ∀ κ, LocallyOfFinitePresentation (a κ))
-    (hstd : @IsStandardVCovering T hT K hK A hA a) (V : Scheme.{u}) (j : V ⟶ T)
-    [IsOpenImmersion j] [QuasiCompact j] [IsSchemeTheoreticallyDominant j]
-    (_hflatV : ∀ κ, Flat (pullback.snd (a κ) j)) :
+theorem standardVCoveringDenseFlatHasPHRefinement_of_flat (T : AlgebraicGeometry.Scheme.{u}) (hT : AlgebraicGeometry.IsAffine T)
+    (K : Type u) (hK : Finite K) (A : K → AlgebraicGeometry.Scheme.{u}) (hA : ∀ κ, AlgebraicGeometry.IsAffine (A κ))
+    (a : ∀ κ, A κ ⟶ T) (hflat : ∀ κ, AlgebraicGeometry.Flat (a κ))
+    (hfp : ∀ κ, AlgebraicGeometry.LocallyOfFinitePresentation (a κ))
+    (hstd : @IsStandardVCovering T hT K hK A hA a) (V : AlgebraicGeometry.Scheme.{u}) (j : V ⟶ T)
+    [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.QuasiCompact j] [AlgebraicGeometry.IsSchemeTheoreticallyDominant j]
+    (_hflatV : ∀ κ, AlgebraicGeometry.Flat (pullback.snd (a κ) j)) :
     ∃ 𝒱 : PreZeroHypercover.{u} T, @StandardPHCovering 𝒱.I₀ T hT 𝒱.X 𝒱.f ∧
       Nonempty (𝒱.Hom ({ I₀ := K, X := A, f := a } : PreZeroHypercover.{u} T)) :=
   standardVCoveringHasPHRefinement_of_flat' T hT K hK A hA a hflat hfp hstd
@@ -328,30 +330,30 @@ theorem standardVCoveringHasPHRefinement_of_denseFlat
     (H : StandardVCoveringDenseFlatHasPHRefinement.{u}) :
     StandardVCoveringHasPHRefinement.{u} := by
   intro T hT K hK A hA a hlfp hstd
-  have _ : IsAffine T := hT
+  have _ : AlgebraicGeometry.IsAffine T := hT
   have _ : Finite K := hK
-  have _ : ∀ κ, IsAffine (A κ) := hA
-  have _ : ∀ κ, LocallyOfFinitePresentation (a κ) := hlfp
+  have _ : ∀ κ, AlgebraicGeometry.IsAffine (A κ) := hA
+  have _ : ∀ κ, AlgebraicGeometry.LocallyOfFinitePresentation (a κ) := hlfp
   -- The coproduct of the family is a morphism of finite presentation between affine schemes.
-  have _ : IsAffine (∐ A) := inferInstance
-  have hfp : FinitePresentation (Sigma.desc a) :=
-    ⟨HasRingHomProperty.instIsZariskiLocalAtSource.sigmaDesc fun κ ↦ hlfp κ,
+  have _ : AlgebraicGeometry.IsAffine (∐ A) := inferInstance
+  have hfp : FinitePresentation (Limits.Sigma.desc a) :=
+    ⟨AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource.sigmaDesc fun κ ↦ hlfp κ,
       inferInstance, inferInstance⟩
   -- Stratify the base by generic flatness.
   obtain ⟨t, Idl, hthick, hft, hmono, hlast, hflatstr⟩ :=
-    finitePresentationHasFlatStratification (Sigma.desc a) hfp
+    finitePresentationHasFlatStratification (Limits.Sigma.desc a) hfp
   -- Each stratum, replaced by its scheme-theoretic closure, is an affine closed subscheme of
   -- the base over which the hypothesis applies.
-  have key : ∀ i : Fin t, ∃ (Yi : Scheme.{u}) (yi : Yi ⟶ T) (_ : IsClosedImmersion yi)
-      (hai : IsAffine Yi),
+  have key : ∀ i : Fin t, ∃ (Yi : AlgebraicGeometry.Scheme.{u}) (yi : Yi ⟶ T) (_ : AlgebraicGeometry.IsClosedImmersion yi)
+      (hai : AlgebraicGeometry.IsAffine Yi),
       ((Idl i.castSucc).support : Set T) \ ((Idl i.succ).support : Set T) ⊆
           Set.range yi.base ∧
         ∃ 𝒲 : PreZeroHypercover.{u} Yi, @StandardPHCovering 𝒲.I₀ Yi hai 𝒲.X 𝒲.f ∧
           Nonempty (𝒲.Hom
             (({ I₀ := K, X := A, f := a } : PreZeroHypercover.{u} T).pullback₂ yi)) := by
     intro i
-    have hZaff : IsAffine (Idl i.castSucc).subscheme :=
-      isAffine_of_isAffineHom (Idl i.castSucc).subschemeι
+    have hZaff : AlgebraicGeometry.IsAffine (Idl i.castSucc).subscheme :=
+      AlgebraicGeometry.isAffine_of_isAffineHom (Idl i.castSucc).subschemeι
     set ζ : (Idl i.castSucc).subscheme ⟶ T := (Idl i.castSucc).subschemeι with hζ
     set Wo : (Idl i.castSucc).subscheme.Opens := ζ ⁻¹ᵁ (Idl i.succ).support.compl with hWodef
     -- The stratum is a quasi-compact open: it is the complement of the support of a finite
@@ -359,43 +361,43 @@ theorem standardVCoveringHasPHRefinement_of_denseFlat
     have hWcomp : IsCompact (Wo : Set (Idl i.castSucc).subscheme) := by
       refine isCompact_of_isFiniteType_of_support_eq_compl Wo ((Idl i.succ).comap ζ)
         ((hft i.succ).comap ζ) ?_
-      rw [Scheme.IdealSheafData.support_comap]
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
       simp [hWodef, Set.preimage_compl]
-    have _ : QuasiCompact Wo.ι := quasiCompact_ι_of_isCompact Wo hWcomp
+    have _ : AlgebraicGeometry.QuasiCompact Wo.ι := quasiCompact_ι_of_isCompact Wo hWcomp
     -- Its scheme-theoretic closure, a closed subscheme of the base.
-    have _ : IsOpenImmersion Wo.ι.toImage := isOpenImmersion_toImage Wo.ι (Or.inl ‹_›)
-    have _ : IsSchemeTheoreticallyDominant Wo.ι.toImage :=
+    have _ : AlgebraicGeometry.IsOpenImmersion Wo.ι.toImage := isOpenImmersion_toImage Wo.ι (Or.inl ‹_›)
+    have _ : AlgebraicGeometry.IsSchemeTheoreticallyDominant Wo.ι.toImage :=
       isSchemeTheoreticallyDominant_toImage_of_quasiCompact Wo.ι
-    have hyci : IsClosedImmersion (Wo.ι.imageι ≫ ζ) := inferInstance
-    have hyaff : IsAffine Wo.ι.image := isAffine_of_isAffineHom (Wo.ι.imageι ≫ ζ)
+    have hyci : AlgebraicGeometry.IsClosedImmersion (Wo.ι.imageι ≫ ζ) := inferInstance
+    have hyaff : AlgebraicGeometry.IsAffine Wo.ι.image := AlgebraicGeometry.isAffine_of_isAffineHom (Wo.ι.imageι ≫ ζ)
     have hjy : Wo.ι.toImage ≫ Wo.ι.imageι ≫ ζ = Wo.ι ≫ ζ := by
-      rw [← Category.assoc, Scheme.Hom.toImage_imageι]
+      rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι]
     refine ⟨Wo.ι.image, Wo.ι.imageι ≫ ζ, hyci, hyaff, ?_, ?_⟩
     · -- The range of the closure contains the stratum.
       have hsub : Set.range (Wo.ι ≫ ζ).base ⊆ Set.range (Wo.ι.imageι ≫ ζ).base := by
         rw [← hjy]
         rintro _ ⟨x, rfl⟩
-        exact ⟨Wo.ι.toImage x, (Scheme.Hom.comp_apply _ _ _).symm⟩
+        exact ⟨Wo.ι.toImage x, (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _).symm⟩
       refine subset_trans (le_of_eq ?_) hsub
       have hrange : Set.range (Wo.ι ≫ ζ).base = ζ.base '' (Wo : Set _) := by
-        rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, Scheme.Opens.range_ι]
+        rw [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, AlgebraicGeometry.Scheme.Opens.range_ι]
       have hWset : (Wo : Set (Idl i.castSucc).subscheme)
           = ζ.base ⁻¹' (((Idl i.succ).support : Set T)ᶜ) := rfl
       rw [hrange, hWset, Set.image_preimage_eq_inter_range, hζ,
-        Scheme.IdealSheafData.range_subschemeι, Set.sdiff_eq, Set.inter_comm]
+        AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, Set.sdiff_eq, Set.inter_comm]
     · -- The hypothesis applies to the base change of the family to the closure.
-      refine H Wo.ι.image hyaff K hK (fun κ ↦ pullback (a κ) (Wo.ι.imageι ≫ ζ))
+      refine H Wo.ι.image hyaff K hK (fun κ ↦ Limits.pullback (a κ) (Wo.ι.imageι ≫ ζ))
         (fun κ ↦ inferInstance) (fun κ ↦ pullback.snd (a κ) (Wo.ι.imageι ≫ ζ))
         (fun κ ↦ inferInstance)
         (isStandardVCovering_pullback A a (Wo.ι.imageι ≫ ζ) hstd) Wo.toScheme Wo.ι.toImage
         fun κ ↦ ?_
       rw [← flat_pullback_snd_comp_iff, hjy]
-      have h1 : Flat (pullback.snd (Sigma.desc a) (Wo.ι ≫ ζ)) := hflatstr i
-      have h2 := flat_pullback_snd_of_comp_left (Sigma.ι A κ) (Sigma.desc a) (Wo.ι ≫ ζ)
+      have h1 : AlgebraicGeometry.Flat (pullback.snd (Limits.Sigma.desc a) (Wo.ι ≫ ζ)) := hflatstr i
+      have h2 := flat_pullback_snd_of_comp_left (Sigma.ι A κ) (Limits.Sigma.desc a) (Wo.ι ≫ ζ)
       rwa [Sigma.ι_comp_desc] at h2
   choose Y y hyci hyaff hyrange 𝒲 h𝒲 hhom using key
-  have _ : ∀ i, IsClosedImmersion (y i) := hyci
-  have _ : ∀ i, IsAffine (Y i) := hyaff
+  have _ : ∀ i, AlgebraicGeometry.IsClosedImmersion (y i) := hyci
+  have _ : ∀ i, AlgebraicGeometry.IsAffine (Y i) := hyaff
   -- The closures of the strata cover the base, so they form a standard ph covering of it.
   have hcover : ⋃ i, Set.range (y i).base = Set.univ := by
     refine Set.eq_univ_iff_forall.mpr fun x ↦ ?_
@@ -424,12 +426,12 @@ theorem standardVCoveringHasPHRefinement_of_denseFlat
       simp
     obtain ⟨i, hi1, hi2⟩ := main t (Nat.lt_succ_self t) hlastx
     exact Set.mem_iUnion.mpr ⟨i, hyrange i ⟨hi1, hi2⟩⟩
-  have _ : ∀ i, IsProper (y i) := fun i ↦ inferInstance
+  have _ : ∀ i, AlgebraicGeometry.IsProper (y i) := fun i ↦ inferInstance
   have hE : StandardPHCovering y :=
-    StandardPHCovering.of_presentation y (fun i ↦ hyaff i) (Sigma.desc y) (Sigma.ι Y)
+    StandardPHCovering.of_presentation y (fun i ↦ hyaff i) (Limits.Sigma.desc y) (Sigma.ι Y)
       (isProper_sigmaDesc y)
       ((Stacks.AffineClosedUnion.surjective_sigmaDesc_iff y).mpr hcover)
-      (fun i ↦ inferInstance) (sigmaOpenCover Y).iUnion_range fun i ↦ Sigma.ι_comp_desc _ _
+      (fun i ↦ inferInstance) (AlgebraicGeometry.sigmaOpenCover Y).iUnion_range fun i ↦ Sigma.ι_comp_desc _ _
   -- Collapse the two stages by Stacks 0DBF part (2).
   obtain ⟨G, hG, ⟨δ⟩⟩ := exists_standardPHCovering_refinement_bind
     ({ I₀ := Fin t, X := Y, f := y } : PreZeroHypercover.{0} T) hE 𝒲 h𝒲
@@ -467,11 +469,11 @@ and 6, which bracket it, are
 `AlgebraicGeometry.standardVCoveringHasPHRefinement_of_denseFlat` and
 `AlgebraicGeometry.exists_standardPHCovering_refinement_of_hasFlatFppfModification`. -/
 def StandardVCoveringDenseFlatHasModification : Prop :=
-  ∀ (T : Scheme.{u}) (hT : IsAffine T) (K : Type u) (hK : Finite K) (A : K → Scheme.{u})
-    (hA : ∀ κ, IsAffine (A κ)) (a : ∀ κ, A κ ⟶ T), (∀ κ, LocallyOfFinitePresentation (a κ)) →
+  ∀ (T : AlgebraicGeometry.Scheme.{u}) (hT : AlgebraicGeometry.IsAffine T) (K : Type u) (hK : Finite K) (A : K → AlgebraicGeometry.Scheme.{u})
+    (hA : ∀ κ, AlgebraicGeometry.IsAffine (A κ)) (a : ∀ κ, A κ ⟶ T), (∀ κ, AlgebraicGeometry.LocallyOfFinitePresentation (a κ)) →
       @IsStandardVCovering T hT K hK A hA a →
-      ∀ (V : Scheme.{u}) (j : V ⟶ T) [IsOpenImmersion j] [QuasiCompact j]
-        [IsSchemeTheoreticallyDominant j], (∀ κ, Flat (pullback.snd (a κ) j)) →
+      ∀ (V : AlgebraicGeometry.Scheme.{u}) (j : V ⟶ T) [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.QuasiCompact j]
+        [AlgebraicGeometry.IsSchemeTheoreticallyDominant j], (∀ κ, AlgebraicGeometry.Flat (pullback.snd (a κ) j)) →
         HasFlatFppfModification a
 
 /-- A standard V covering which is already flat has a flattening modification, namely the
@@ -479,14 +481,14 @@ identity of the base: it is jointly surjective by
 `AlgebraicGeometry.IsStandardVCovering.exists_mem_range`. So
 `AlgebraicGeometry.StandardVCoveringDenseFlatHasModification` holds on the region where no
 blowup is needed. -/
-theorem standardVCoveringDenseFlatHasModification_of_flat (T : Scheme.{u}) (hT : IsAffine T)
-    (K : Type u) (hK : Finite K) (A : K → Scheme.{u}) (hA : ∀ κ, IsAffine (A κ))
-    (a : ∀ κ, A κ ⟶ T) (hflat : ∀ κ, Flat (a κ))
-    (hfp : ∀ κ, LocallyOfFinitePresentation (a κ))
+theorem standardVCoveringDenseFlatHasModification_of_flat (T : AlgebraicGeometry.Scheme.{u}) (hT : AlgebraicGeometry.IsAffine T)
+    (K : Type u) (hK : Finite K) (A : K → AlgebraicGeometry.Scheme.{u}) (hA : ∀ κ, AlgebraicGeometry.IsAffine (A κ))
+    (a : ∀ κ, A κ ⟶ T) (hflat : ∀ κ, AlgebraicGeometry.Flat (a κ))
+    (hfp : ∀ κ, AlgebraicGeometry.LocallyOfFinitePresentation (a κ))
     (hstd : @IsStandardVCovering T hT K hK A hA a) : HasFlatFppfModification a :=
-  have _ : IsAffine T := hT
+  have _ : AlgebraicGeometry.IsAffine T := hT
   have _ : Finite K := hK
-  have _ : ∀ κ, IsAffine (A κ) := hA
+  have _ : ∀ κ, AlgebraicGeometry.IsAffine (A κ) := hA
   HasFlatFppfModification.of_flat a hflat hfp fun t ↦ hstd.exists_mem_range t
 
 /-- Steps 4 and 5 of the Stacks proof of 0ETR imply the case the generic flatness reduction
@@ -513,3 +515,4 @@ theorem standardVCoveringHasPHRefinement_of_modification
 end AlgebraicGeometry
 
 end
+end Stacks

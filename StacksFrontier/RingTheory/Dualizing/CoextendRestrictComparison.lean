@@ -59,9 +59,10 @@ its total-derived unit gives Tag 0A71 with nothing assumed.
 * [Stacks Project, Tag 0A71](https://stacks.math.columbia.edu/tag/0A71)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v wA wB
 
@@ -101,7 +102,7 @@ theorem isIso_rightDerivedUnit_app_of_isKInjective {H : Type*} [Category H]
     [RG.IsRightDerivedFunctor γ (HomotopyCategory.quasiIso (ModuleCat.{max v u} A) (.up ℤ))]
     (I : CochainComplex (ModuleCat.{max v u} A) ℤ) (hI : I.IsKInjective) :
     IsIso (γ.app ((HomotopyCategory.quotient _ _).obj I)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective F
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective F
     (exists_quasiIso_isKInjective_moduleCat.{u, v})).2 DerivedCategory.Qh RG γ I hI
 
 /-- Module complexes admit K-injective resolutions, so the derived `A`-valued Hom functor
@@ -109,7 +110,7 @@ exists in any chosen model of the derived category of `A`-modules. -/
 instance homAlongToDerivedCategory_hasPointwiseRightDerivedFunctor (f : A →+* B) :
     (homAlongToDerivedCategory.{u, v, wA} f).HasPointwiseRightDerivedFunctor
       (HomotopyCategory.quasiIso (ModuleCat.{max v u} A) (.up ℤ)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       max v u, wA, max v u, max (u + 1) (v + 1), max (u + 1) (v + 1),
       max (u + 1) (v + 1)}
     (homAlongToDerivedCategory.{u, v, wA} f) (exists_quasiIso_isKInjective_moduleCat.{u, v})).1
@@ -161,3 +162,4 @@ end
 end Dualizing
 
 end
+end Stacks

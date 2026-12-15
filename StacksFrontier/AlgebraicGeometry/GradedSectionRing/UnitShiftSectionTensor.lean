@@ -46,7 +46,7 @@ motive written out.
 open CategoryTheory TopologicalSpace Opposite MonoidalCategory
 open AlgebraicGeometry
 open Stacks.SheafOfModules.TensorSheafification (structureSheaf)
-open AlgebraicGeometry.SheafOfModules (unitIso)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (unitIso)
 
 universe v u w
 
@@ -67,7 +67,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 /-- The localized left unitor at `Stacks.SheafInternalHom.monoidalCategory`, whose unit is the
 sheafification of the presheaf unit, is the one at `monoidalCategory`, whose unit is
 `SheafOfModules.unit`, followed by the comparison of the two units. -/
-theorem leftUnitor_inv_eq_sheafOfModulesMonoidal (M : SheafOfModules.{w} (structureSheaf O hO)) :
+theorem leftUnitor_inv_eq_sheafOfModulesMonoidal (M : SheafOfModules.{w} (TensorSheafification.structureSheaf O hO)) :
     (λ_ M).inv
       = (@MonoidalCategoryStruct.leftUnitor _ _
           (monoidalCategory O hO).toMonoidalCategoryStruct M).inv ≫
@@ -87,8 +87,8 @@ theorem leftUnitor_inv_eq_sheafOfModulesMonoidal (M : SheafOfModules.{w} (struct
 taken with the left unitor of `Stacks.SheafInternalHom.monoidalCategory`, is the fixed left unit
 constraint of the tensor product sheaf followed by the sheafified tensor product of `s` (read at
 the unit `SheafOfModules.unit`) with the identity. -/
-theorem leftUnitor_inv_whiskerRight_tensorObjIso (A M : SheafOfModules.{w} (structureSheaf O hO))
-    (s : 𝟙_ (SheafOfModules.{w} (structureSheaf O hO)) ⟶ A) :
+theorem leftUnitor_inv_whiskerRight_tensorObjIso (A M : SheafOfModules.{w} (TensorSheafification.structureSheaf O hO))
+    (s : 𝟙_ (SheafOfModules.{w} (TensorSheafification.structureSheaf O hO)) ⟶ A) :
     (λ_ M).inv ≫ (s ▷ M) ≫ (tensorObjIso O hO A M).hom
       = (Invertible.tensorProductLeftUnitor O hO M).inv ≫
           sheafifyTensorHom O hO ((unitIso O hO).inv ≫ s) (𝟙 M) := by
@@ -126,11 +126,11 @@ theorem leftUnitor_inv_whiskerRight_tensorObjIso (A M : SheafOfModules.{w} (stru
 
 /-- The inverse of the fixed left unit constraint of the tensor product sheaf sends a section `v`
 of `M` over `U` to its pure tensor with the unit section `1`. -/
-theorem tensorProductLeftUnitor_inv_val_app (M : SheafOfModules.{w} (structureSheaf O hO))
+theorem tensorProductLeftUnitor_inv_val_app (M : SheafOfModules.{w} (TensorSheafification.structureSheaf O hO))
     (U : Cᵒᵖ) (v : M.val.obj U) :
     (Invertible.tensorProductLeftUnitor O hO M).inv.val.app U v
       = tensorSectionsAt O hO U
-          (SheafOfModules.unit (structureSheaf O hO)) M (1 : O.obj U) v :=
+          (SheafOfModules.unit (TensorSheafification.structureSheaf O hO)) M (1 : O.obj U) v :=
   (congrArg
       ((Invertible.tensorProductLeftUnitor O hO M).inv.val.app U)
       (tensorSections_leftUnitorAt O hO U M v).symm).trans
@@ -144,8 +144,8 @@ theorem tensorProductLeftUnitor_inv_val_app (M : SheafOfModules.{w} (structureSh
 `Stacks.SheafInternalHom.monoidalCategory`, read on sections over `U` and transported along the
 comparison with the tensor product sheaf, is the section `tensorSectionsAt` of that sheaf
 determined by the local section of `s` and the given section of `M`. -/
-theorem tensorObjIso_hom_val_app_whiskerRight (A M : SheafOfModules.{w} (structureSheaf O hO))
-    (s : 𝟙_ (SheafOfModules.{w} (structureSheaf O hO)) ⟶ A) (U : Cᵒᵖ) (v : M.val.obj U) :
+theorem tensorObjIso_hom_val_app_whiskerRight (A M : SheafOfModules.{w} (TensorSheafification.structureSheaf O hO))
+    (s : 𝟙_ (SheafOfModules.{w} (TensorSheafification.structureSheaf O hO)) ⟶ A) (U : Cᵒᵖ) (v : M.val.obj U) :
     ((λ_ M).inv ≫ (s ▷ M) ≫ (tensorObjIso O hO A M).hom).val.app U v
       = tensorSectionsAt O hO U A M
           (((unitIso O hO).inv ≫ s).val.app U (1 : O.obj U)) v :=

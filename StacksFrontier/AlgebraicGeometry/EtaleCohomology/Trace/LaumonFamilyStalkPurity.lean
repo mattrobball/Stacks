@@ -48,7 +48,7 @@ The two inputs (b) and (c) are stated as propositions.
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.SmallEtale Matrix Stacks.Frobenius
+open CategoryTheory AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Matrix Stacks.Frobenius
 
 universe u
 
@@ -56,8 +56,8 @@ namespace Stacks.EtaleCohomology
 
 section Point
 
-variable {k' : Type u} [Field k'] {B : BigEtaleSite.{u}}
-  {hL : schemeSizeBelow B.cutoff (Spec (.of (Polynomial k')))} {V' : B.Scheme}
+variable {k' : Type u} [Field k'] {B : AlgebraicGeometry.BigEtaleSite.{u}}
+  {hL : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial k')))} {V' : B.Scheme}
   (jV' : V' ⟶ Stacks.ArtinSchreier.specObject (Polynomial k') B hL) (v : V'.obj)
 
 /-- **The evaluation `k'[t] → κ(v)` at a point `v` of `V' → 𝔸¹_{k'}`**: global sections of
@@ -132,31 +132,31 @@ coming from the actions of `O`). The existence is stated in continuation-passing
 `ℚ_ℓ`-linear form (with `Y` the fibre `U_w`) is
 `Stacks.EtaleCohomology.LAdicSheaf.higherDirectImageStalkInput_higherDirectImageShriek`. -/
 public def CoefficientHigherDirectImageStalkLinearInput : Prop :=
-  ∀ (B : BigEtaleSite.{u}) (ℓ : ℕ)
+  ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ)
     [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+        (topology B S.obj S.property)
+        (topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((topology B T.obj T.property).over V)
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+    [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))] [Fact ℓ.Prime]
-    (k : Type u) [Field k] [Fintype k] (U W : B.Scheme) [IsNoetherian U.obj] [IsNoetherian W.obj]
+    (k : Type u) [Field k] [Fintype k] (U W : B.Scheme) [AlgebraicGeometry.IsNoetherian U.obj] [AlgebraicGeometry.IsNoetherian W.obj]
     (g : U ⟶ W) [LocallyOfFiniteType (B.inclusion.map g)] [QuasiCompact (B.inclusion.map g)]
-    [IsSeparated (B.inclusion.map g)] (jg : CompactificationOf (Over.mk (B.inclusion.map g)))
+    [IsSeparated (B.inclusion.map g)] (jg : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g)))
     (fW : W.obj ⟶ Spec (.of k)) [LocallyOfFiniteType fW] (w : closedPoints W.obj)
     [Fintype (W.obj.residueField w.val)] (kbar : Type u) [Field kbar]
     [Algebra (W.obj.residueField w.val) kbar] [IsAlgClosure (W.obj.residueField w.val)
         kbar] (p n : ℕ)
     [Fact p.Prime] [CharP (W.obj.residueField w.val) p]
     (hcard : Fintype.card (W.obj.residueField w.val) = p ^ n) (C : Prop),
-    (∀ (Y : B.Scheme) [IsNoetherian Y.obj] (i : Y ⟶ U)
+    (∀ (Y : B.Scheme) [AlgebraicGeometry.IsNoetherian Y.obj] (i : Y ⟶ U)
         (fY : Y.obj ⟶ Spec (.of (W.obj.residueField w.val)))
       [LocallyOfFiniteType fY] [QuasiCompact fY] [IsSeparated fY],
       IsPullback (B.inclusion.map i) fY (B.inclusion.map g) (W.obj.fromSpecResidueField w.val) →
-      ∀ jY : CompactificationOf (Over.mk fY),
+      ∀ jY : AlgebraicGeometry.CompactificationOf (Over.mk fY),
       (∀ {O : Type} [CommRing O] [Algebra ℤ_[ℓ] O] (F : LAdicSheaf.CoefficientSheaf B U ℓ O)
         (r : ℕ) (E : Type) [Field E] [Algebra ℚ_[ℓ] E] [Algebra O E]
         [IsLocalization (Submonoid.powers (ℓ : O)) E]
@@ -201,69 +201,69 @@ twisted sheaf `ℱ_σ ⊗ L_ψ''(s xⁿ⁰ + (c s) x)` of `Stacks.EtaleCohomolog
 (a geometric point `x̄'` of `𝔸¹_{κ(v)}` over `x̄`, a point of the Artin–Schreier cover, a
 compactification of `𝔸¹_{κ(v)}`). Stated in continuation-passing form. -/
 public def LaumonFamilyFibreLinearInput : Prop :=
-  ∀ (B : BigEtaleSite.{u}) (ℓ : ℕ)
+  ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ)
     [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+        (topology B S.obj S.property)
+        (topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((topology B T.obj T.property).over V)
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+    [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))] [Fact ℓ.Prime]
-    (k : Type u) [Field k] [Fintype k] (U : B.Scheme) [ConnectedSpace U.obj] [IsNoetherian U.obj]
-    (e : U.obj ⟶ Spec (.of (Polynomial k))) [IsIso e] (x : GeometricPoint U.obj)
+    (k : Type u) [Field k] [Fintype k] (U : B.Scheme) [ConnectedSpace U.obj] [AlgebraicGeometry.IsNoetherian U.obj]
+    (e : U.obj ⟶ Spec (.of (Polynomial k))) [IsIso e] (x : AlgebraicGeometry.GeometricPoint U.obj)
     (E : Type) [Field E] [Algebra ℚ_[ℓ] E] [FiniteDimensional ℚ_[ℓ] E] {d : ℕ}
-    (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ} (σ : EtaleFundamentalGroup U.obj x →* GL (Fin m) E)
+    (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ} (σ : AlgebraicGeometry.EtaleFundamentalGroup U.obj x →* GL (Fin m) E)
     (ψ : AddChar k E) (n₀ : ℕ) (k' : Type u) [Field k'] [Fintype k'] [Algebra k k'] (c : k')
-    (hS : schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
-    (hL : schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
-    (z : GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
+    (hS : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
+    (hL : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
+    (z : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
     (hz : (z.map (laumonFamilyPr₁ k')).map (Spec.map (CommRingCat.ofHom
-      (Polynomial.mapRingHom (algebraMap k k'))) ≫ inv e) = x)
-    (p₀ : (finiteEtaleFiberFunctor z).obj
+      (Polynomial.mapRingHom (algebraMap k k'))) ≫ CategoryTheory.inv e) = x)
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor z).obj
       (Stacks.ArtinSchreier.cover k' (Polynomial (Polynomial k')) (laumonKernel k' n₀ c)))
-    (hσ₁ : Continuous (restrictScalarsRep b (σ.comp (hz ▸ (etaleFundamentalGroupMap
-      (Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k k'))) ≫ inv e)
+    (hσ₁ : Continuous (restrictScalarsRep b (σ.comp (hz ▸ (AlgebraicGeometry.etaleFundamentalGroupMap
+      (Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k k'))) ≫ CategoryTheory.inv e)
         (z.map (laumonFamilyPr₁ k'))).toMonoidHom))))
-    (V' U' : B.Scheme) [IsNoetherian V'.obj] [IsNoetherian U'.obj]
+    (V' U' : B.Scheme) [AlgebraicGeometry.IsNoetherian V'.obj] [AlgebraicGeometry.IsNoetherian U'.obj]
     (jV' : V' ⟶ Stacks.ArtinSchreier.specObject (Polynomial k') B hL)
     (jU : U' ⟶ Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS) (g' : U' ⟶ V'),
     IsOpenImmersion (B.inclusion.map jV') →
     IsPullback (B.inclusion.map jU) (B.inclusion.map g')
       (B.inclusion.map (laumonFamilyProjection k' B hS hL)) (B.inclusion.map jV') →
-    ∀ (v : V'.obj) [Fintype (V'.obj.residueField v)] (Y : B.Scheme) [IsNoetherian
+    ∀ (v : V'.obj) [Fintype (V'.obj.residueField v)] (Y : B.Scheme) [AlgebraicGeometry.IsNoetherian
         Y.obj] (i : Y ⟶ U')
       (fY : Y.obj ⟶ Spec (.of (V'.obj.residueField v))) [LocallyOfFiniteType fY] [QuasiCompact fY]
       [IsSeparated fY],
     IsPullback (B.inclusion.map i) fY (B.inclusion.map g') (V'.obj.fromSpecResidueField v) →
-    ∀ (jY : CompactificationOf (Over.mk fY)) (kbar : Type u) [Field kbar]
+    ∀ (jY : AlgebraicGeometry.CompactificationOf (Over.mk fY)) (kbar : Type u) [Field kbar]
       [Algebra (V'.obj.residueField v) kbar] [IsAlgClosure (V'.obj.residueField v) kbar] (p n : ℕ)
       [Fact p.Prime] [CharP (V'.obj.residueField v) p]
       (hcard : Fintype.card (V'.obj.residueField v) = p ^ n),
-    haveI : IsNoetherian (Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS).obj :=
-      inferInstanceAs (IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
+    haveI : AlgebraicGeometry.IsNoetherian (Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS).obj :=
+      inferInstanceAs (AlgebraicGeometry.IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
     letI K := LAdicSheaf.CoefficientSheaf.inverseImage i
       (LAdicSheaf.CoefficientSheaf.inverseImage jU (laumonFamilySheaf k' B hS b
         (ψ.compAddMonoidHom (Algebra.trace k k').toAddMonoidHom) n₀ c z p₀ _ hσ₁))
     letI := laumonPointAlgebra jV' v k
     ∀ [FiniteDimensional ℚ_[ℓ] (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B Y ℓ fY
         jY kbar K.toLAdicSheaf 1)] (C : Prop),
-    (∀ (hX' : schemeSizeBelow B.cutoff (Spec (.of (Polynomial (V'.obj.residueField v)))))
-      [IsNoetherian (Spec (.of (Polynomial (V'.obj.residueField v))))]
+    (∀ (hX' : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial (V'.obj.residueField v)))))
+      [AlgebraicGeometry.IsNoetherian (Spec (.of (Polynomial (V'.obj.residueField v))))]
       [ConnectedSpace (Spec (.of (Polynomial (V'.obj.residueField v))))]
-      (x' : GeometricPoint (Spec (.of (Polynomial (V'.obj.residueField v)))))
+      (x' : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial (V'.obj.residueField v)))))
       (hx' : x'.map (Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom
-        (algebraMap k (V'.obj.residueField v)))) ≫ inv e) = x)
-      (p₀' : (finiteEtaleFiberFunctor x').obj (Stacks.ArtinSchreier.cover (V'.obj.residueField v)
+        (algebraMap k (V'.obj.residueField v)))) ≫ CategoryTheory.inv e) = x)
+      (p₀' : (AlgebraicGeometry.finiteEtaleFiberFunctor x').obj (Stacks.ArtinSchreier.cover (V'.obj.residueField v)
         (Polynomial (V'.obj.residueField v))
         (Polynomial.C (laumonPointRingHom jV' v Polynomial.X) * Polynomial.X ^ n₀ +
           Polynomial.C (laumonPointRingHom jV' v (Polynomial.C c) *
             laumonPointRingHom jV' v Polynomial.X) * Polynomial.X)))
       (hτ : Continuous (restrictScalarsRep b (characterTwist
-        (σ.comp (hx' ▸ (etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom
-          (Polynomial.mapRingHom (algebraMap k (V'.obj.residueField v)))) ≫ inv e) x').toMonoidHom))
+        (σ.comp (hx' ▸ (AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom
+          (Polynomial.mapRingHom (algebraMap k (V'.obj.residueField v)))) ≫ CategoryTheory.inv e) x').toMonoidHom))
         (Stacks.ArtinSchreier.artinSchreierCharacter (V'.obj.residueField v)
           (Polynomial (V'.obj.residueField v))
           (Polynomial.C (laumonPointRingHom jV' v Polynomial.X) * Polynomial.X ^ n₀ +
@@ -276,7 +276,7 @@ public def LaumonFamilyFibreLinearInput : Prop :=
         (algebraMap (V'.obj.residueField v) (Polynomial (V'.obj.residueField v)))))]
       [IsSeparated (Spec.map (CommRingCat.ofHom
         (algebraMap (V'.obj.residueField v) (Polynomial (V'.obj.residueField v)))))]
-      (j' : CompactificationOf (Over.mk (Spec.map (CommRingCat.ofHom
+      (j' : AlgebraicGeometry.CompactificationOf (Over.mk (Spec.map (CommRingCat.ofHom
         (algebraMap (V'.obj.residueField v) (Polynomial (V'.obj.residueField v)))))))
       (hV : FiniteDimensional ℚ_[ℓ] (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B
         (Stacks.ArtinSchreier.specObject (Polynomial (V'.obj.residueField v)) B hX') ℓ
@@ -323,36 +323,36 @@ public def LaumonFamilyFibreLinearInput : Prop :=
 
 section Reduction
 
-variable (k' : Type u) [Field k'] [Fintype k'] (B : BigEtaleSite.{u})
-  (hS : schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
+variable (k' : Type u) [Field k'] [Fintype k'] (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (hS : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
   (ℓ : ℕ) [Fact ℓ.Prime] {E : Type} [Field E] [Algebra ℚ_[ℓ] E] {d : ℕ}
   (b : Module.Basis (Fin d) ℚ_[ℓ] E) (ψ' : AddChar k' E) (n₀ : ℕ) (c : k')
-  (z : GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
-  (p₀ : (finiteEtaleFiberFunctor z).obj
+  (z : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor z).obj
     (Stacks.ArtinSchreier.cover k' (Polynomial (Polynomial k')) (laumonKernel k' n₀ c))) {m : ℕ}
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
 /-- **`G_V = R¹g'_!(K|_{U'})`**: the higher direct image with compact support of the restriction
 of the family sheaf `K` (`Stacks.EtaleCohomology.laumonFamilySheaf`) to `U' ⟶ Spec k'[x][t]`,
 along `g' : U' ⟶ V'`, with the induced action of the integral part of `E`. -/
 public abbrev laumonFamilyRestrictedHigherDirectImage
-    (σ₁ : EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
+    (σ₁ : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
       GL (Fin m) E) (hσ₁ : Continuous (restrictScalarsRep b σ₁)) {V' U' : B.Scheme}
-    [IsNoetherian V'.obj] [IsNoetherian U'.obj]
+    [AlgebraicGeometry.IsNoetherian V'.obj] [AlgebraicGeometry.IsNoetherian U'.obj]
     (jU : U' ⟶ Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS) (g' : U' ⟶ V')
     [LocallyOfFiniteType (B.inclusion.map g')] [QuasiCompact (B.inclusion.map g')]
-    [IsSeparated (B.inclusion.map g')] (jg' : CompactificationOf (Over.mk (B.inclusion.map g'))) :=
-  haveI : IsNoetherian (Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS).obj :=
-    inferInstanceAs (IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
+    [IsSeparated (B.inclusion.map g')] (jg' : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g'))) :=
+  haveI : AlgebraicGeometry.IsNoetherian (Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS).obj :=
+    inferInstanceAs (AlgebraicGeometry.IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
   (LAdicSheaf.CoefficientSheaf.inverseImage jU
     (laumonFamilySheaf k' B hS b ψ' n₀ c z p₀ σ₁ hσ₁)).higherDirectImageShriek B ℓ g' jg' 1
 
@@ -373,50 +373,50 @@ the fibres of the family (`Stacks.EtaleCohomology.LaumonFamilyFibreLinearInput`)
 public theorem laumonFamily_isPure_restrictScalarsRep
     (hb : CoefficientHigherDirectImageStalkLinearInput.{u})
     (hc : LaumonFamilyFibreLinearInput.{u})
-    (B : BigEtaleSite.{u}) (ℓ : ℕ)
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ)
     [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+        (topology B S.obj S.property)
+        (topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((topology B T.obj T.property).over V)
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+    [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))] [Fact ℓ.Prime]
-    (k : Type u) [Field k] [Finite k] (U : B.Scheme) [ConnectedSpace U.obj] [IsNoetherian U.obj]
-    (e : U.obj ⟶ Spec (.of (Polynomial k))) [IsIso e] (x : GeometricPoint U.obj)
+    (k : Type u) [Field k] [Finite k] (U : B.Scheme) [ConnectedSpace U.obj] [AlgebraicGeometry.IsNoetherian U.obj]
+    (e : U.obj ⟶ Spec (.of (Polynomial k))) [IsIso e] (x : AlgebraicGeometry.GeometricPoint U.obj)
     (E : Type) [Field E] [Algebra ℚ_[ℓ] E] [FiniteDimensional ℚ_[ℓ] E] {d : ℕ}
-    (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ} (σ : EtaleFundamentalGroup U.obj x →* GL (Fin m) E)
+    (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ} (σ : AlgebraicGeometry.EtaleFundamentalGroup U.obj x →* GL (Fin m) E)
     (ι' : E →+* ℂ) (β : ℤ) (ψ : AddChar k E) (n₀ : ℕ) (D : MvPolynomial (Fin 2) k)
     (hfib : LaumonFibrePure B U ℓ k e x E b σ ι' β ψ n₀ D)
     (k' : Type u) [Field k'] [Fintype k'] [Algebra k k'] (c : k')
-    (hS : schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
-    (hL : schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
-    (z : GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
+    (hS : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
+    (hL : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
+    (z : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
     (hz : (z.map (laumonFamilyPr₁ k')).map (Spec.map (CommRingCat.ofHom
-      (Polynomial.mapRingHom (algebraMap k k'))) ≫ inv e) = x)
-    (p₀ : (finiteEtaleFiberFunctor z).obj
+      (Polynomial.mapRingHom (algebraMap k k'))) ≫ CategoryTheory.inv e) = x)
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor z).obj
       (Stacks.ArtinSchreier.cover k' (Polynomial (Polynomial k')) (laumonKernel k' n₀ c)))
-    (hσ₁ : Continuous (restrictScalarsRep b (σ.comp (hz ▸ (etaleFundamentalGroupMap
-      (Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k k'))) ≫ inv e)
+    (hσ₁ : Continuous (restrictScalarsRep b (σ.comp (hz ▸ (AlgebraicGeometry.etaleFundamentalGroupMap
+      (Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k k'))) ≫ CategoryTheory.inv e)
         (z.map (laumonFamilyPr₁ k'))).toMonoidHom))))
     (f : Polynomial k')
     (hDf :
       MvPolynomial.aeval ![(Polynomial.X : Polynomial k'), Polynomial.C c * Polynomial.X] D ∣ f)
-    (V' U' : B.Scheme) [IsNoetherian V'.obj] [IsNoetherian U'.obj] [ConnectedSpace V'.obj]
+    (V' U' : B.Scheme) [AlgebraicGeometry.IsNoetherian V'.obj] [AlgebraicGeometry.IsNoetherian U'.obj] [ConnectedSpace V'.obj]
     (jV' : V' ⟶ Stacks.ArtinSchreier.specObject (Polynomial k') B hL)
     (jU : U' ⟶ Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS) (g' : U' ⟶ V')
     [LocallyOfFiniteType (B.inclusion.map g')] [QuasiCompact (B.inclusion.map g')]
-    [IsSeparated (B.inclusion.map g')] (jg' : CompactificationOf (Over.mk (B.inclusion.map g')))
+    [IsSeparated (B.inclusion.map g')] (jg' : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g')))
     (hjV' : IsOpenImmersion (B.inclusion.map jV'))
     (hrange : Set.range (B.inclusion.map jV') ⊆
       (PrimeSpectrum.basicOpen f : Set (PrimeSpectrum (Polynomial k'))))
     (hpb : IsPullback (B.inclusion.map jU) (B.inclusion.map g')
       (B.inclusion.map (laumonFamilyProjection k' B hS hL)) (B.inclusion.map jV'))
     (fV : V'.obj ⟶ Spec (.of k')) [LocallyOfFiniteType fV] (p n' : ℕ) [Fact p.Prime] [CharP k' p]
-    (hcard' : Fintype.card k' = p ^ n') (xV : GeometricPoint V'.obj) {r : ℕ}
-    (ρ : EtaleFundamentalGroup V'.obj xV →* GL (Fin r) ℚ_[ℓ]) (hρ : Continuous ρ)
+    (hcard' : Fintype.card k' = p ^ n') (xV : AlgebraicGeometry.GeometricPoint V'.obj) {r : ℕ}
+    (ρ : AlgebraicGeometry.EtaleFundamentalGroup V'.obj xV →* GL (Fin r) ℚ_[ℓ]) (hρ : Continuous ρ)
     (φ : (laumonFamilyRestrictedHigherDirectImage k' B hS ℓ b
         (ψ.compAddMonoidHom (Algebra.trace k k').toAddMonoidHom) n₀ c z p₀ _ hσ₁ jU g'
           jg').toLAdicSheaf ⟶ LAdicSheaf.representationSheaf B V' xV ρ hρ)
@@ -425,7 +425,7 @@ public theorem laumonFamily_isPure_restrictScalarsRep
         (ψ.compAddMonoidHom (Algebra.trace k k').toAddMonoidHom) n₀ c z p₀ _ hσ₁ jU g'
           jg').toLAdicSheaf) (N : ℕ)
     (hφψ : φ ≫ ψ₀ = (ℓ ^ N) • 𝟙 _) (hψφ : ψ₀ ≫ φ = (ℓ ^ N) • 𝟙 _) {mτ : ℕ}
-    (τ : EtaleFundamentalGroup V'.obj xV →* GL (Fin mτ) E)
+    (τ : AlgebraicGeometry.EtaleFundamentalGroup V'.obj xV →* GL (Fin mτ) E)
     (P : Matrix (Fin r) (Fin (mτ * d)) ℚ_[ℓ]) (Q : Matrix (Fin (mτ * d)) (Fin r) ℚ_[ℓ])
     (hPQ : P * Q = 1)
     (hα : ∀ e' : E, Q * isogenyCoefficientAlgHom B V' xV
@@ -433,8 +433,8 @@ public theorem laumonFamily_isPure_restrictScalarsRep
         (ψ.compAddMonoidHom (Algebra.trace k k').toAddMonoidHom) n₀ c z p₀ _ hσ₁ jU g' jg')
       ρ hρ φ ψ₀ N E hφψ hψφ (algebraMap_conjIntegralSubring_algebraMap _ _) e' * P =
         restrictScalarsMatrix b (Matrix.scalar (Fin mτ) e'))
-    (hτ : ∀ g : EtaleFundamentalGroup V'.obj xV,
-      haveI := compactSpace_etaleFundamentalGroup V'.obj xV
+    (hτ : ∀ g : AlgebraicGeometry.EtaleFundamentalGroup V'.obj xV,
+      haveI := AlgebraicGeometry.compactSpace_etaleFundamentalGroup V'.obj xV
       Q * (Matrix.GeneralLinearGroup.map (PadicInt.Coe.ringHom (p := ℓ))
         (integralModel ρ hρ g)).val * P = (restrictScalarsRep b τ g).val)
     (hQP : Q * P = 1) :
@@ -457,8 +457,8 @@ public theorem laumonFamily_isPure_restrictScalarsRep
   refine hb B ℓ k' U' V' g' jg' fV v (AlgebraicClosure (V'.obj.residueField v.val)) p
     (n' * residueDegree fV v.val) hcardv _ ?_
   intro Y _ i fY _ _ _ hpbY jY hY
-  have : IsNoetherian (Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS).obj :=
-    inferInstanceAs (IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
+  have : AlgebraicGeometry.IsNoetherian (Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS).obj :=
+    inferInstanceAs (AlgebraicGeometry.IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
   obtain ⟨hfinY, heqb⟩ := hY (LAdicSheaf.CoefficientSheaf.inverseImage jU
     (laumonFamilySheaf k' B hS b (ψ.compAddMonoidHom (Algebra.trace k k').toAddMonoidHom) n₀ c z
       p₀ _ hσ₁)) 1 E (algebraMap_conjIntegralSubring_algebraMap _ _)

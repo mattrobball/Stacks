@@ -38,17 +38,19 @@ isomorphisms. All chases are generic lemmas with every object a variable: the ca
 modules occur here in several spellings with different instance terms.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Duality.TwistedInverseImageDuality
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom.DiagonalOpen
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S X' S' : Scheme.{u}} {f : X ⟶ S} {f' : X' ⟶ S'}
+variable {X S X' S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {f' : X' ⟶ S'}
 
 /-! ### Normalised identifications -/
 
@@ -83,7 +85,7 @@ theorem normDiagIso_congr {D : DiagonalOpen f} {D' : DiagonalOpen f'} {w w' : D'
 
 section Three
 
-variable {X₁ X₂ X₃ S₁ S₂ S₃ : Scheme.{u}} {f₁ : X₁ ⟶ S₁} {f₂ : X₂ ⟶ S₂} {f₃ : X₃ ⟶ S₃}
+variable {X₁ X₂ X₃ S₁ S₂ S₃ : AlgebraicGeometry.Scheme.{u}} {f₁ : X₁ ⟶ S₁} {f₂ : X₂ ⟶ S₂} {f₃ : X₃ ⟶ S₃}
   {D₁ : DiagonalOpen f₁} {D₂ : DiagonalOpen f₂} {D₃ : DiagonalOpen f₃}
 
 /-- Identifications compose along stacked diagonal squares. -/
@@ -139,7 +141,7 @@ theorem normTransport_congr (D : DiagonalOpen f) (D' : DiagonalOpen f') (g' : X'
   rfl
 
 /-- **Transport is functorial under pasting of diagonal squares.** -/
-theorem normTransport_normTransport {X₁ X₂ X₃ S₁ S₂ S₃ : Scheme.{u}} {f₁ : X₁ ⟶ S₁}
+theorem normTransport_normTransport {X₁ X₂ X₃ S₁ S₂ S₃ : AlgebraicGeometry.Scheme.{u}} {f₁ : X₁ ⟶ S₁}
     {f₂ : X₂ ⟶ S₂} {f₃ : X₃ ⟶ S₃} (D₁ : DiagonalOpen f₁) (D₂ : DiagonalOpen f₂)
     (D₃ : DiagonalOpen f₃) (g₂₁ : X₂ ⟶ X₁) (g₃₂ : X₃ ⟶ X₂) (g₃₁ : X₃ ⟶ X₁)
     (hg : g₃₂ ≫ g₂₁ = g₃₁) (w₂₁ : D₂.W ⟶ D₁.W) (w₃₂ : D₃.W ⟶ D₂.W) (w₃₁ : D₃.W ⟶ D₁.W)
@@ -157,6 +159,7 @@ theorem normTransport_normTransport {X₁ X₂ X₃ S₁ S₂ S₃ : Scheme.{u}}
 end AlgebraicGeometry.Scheme.Hom.DiagonalOpen
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance] DiagonalOpen.isOpenImmersion DiagonalOpen.isClosedImmersion
 
@@ -192,7 +195,7 @@ theorem comp_map_inv_of_comp_map_hom {𝒞 ℰ : Type*} [Category 𝒞] [Categor
   rw [← h, Category.assoc, ← P.map_comp, a.hom_inv_id, P.map_id, Category.comp_id]
 
 /-- **The comparison of `L(𝟙)^* ∘ La^*` with `La^*` is the unit isomorphism of `L(𝟙)^*`.** -/
-theorem schemeFactorIso_id_hom_app {Y Z : Scheme.{u}} (a : Y ⟶ Z) (h : 𝟙 Y ≫ a = a)
+theorem schemeFactorIso_id_hom_app {Y Z : AlgebraicGeometry.Scheme.{u}} (a : Y ⟶ Z) (h : 𝟙 Y ≫ a = a)
     (M : Std Z) :
     letI := stdSR[Y.toRingedSpace]
     (Stacks.DerivedPullback.schemeFactorIso (𝟙 Y) a a h).hom.app M =
@@ -206,7 +209,7 @@ theorem schemeFactorIso_id_hom_app {Y Z : Scheme.{u}} (a : Y ⟶ Z) (h : 𝟙 Y 
   exact Category.comp_id _
 
 /-- Conjugating `L(𝟙)^*φ` by the comparisons of `L(𝟙)^* ∘ L(-)^*` with `L(-)^*` gives `φ`. -/
-theorem schemeFactorIso_id_conj {Y Z Z' : Scheme.{u}} (a : Y ⟶ Z) (b : Y ⟶ Z')
+theorem schemeFactorIso_id_conj {Y Z Z' : AlgebraicGeometry.Scheme.{u}} (a : Y ⟶ Z) (b : Y ⟶ Z')
     (ha : 𝟙 Y ≫ a = a) (hb : 𝟙 Y ≫ b = b) {K : Std Z} {L : Std Z'}
     (φ : (pull a).obj K ⟶ (pull b).obj L) :
     (Stacks.DerivedPullback.schemeFactorIso (𝟙 Y) a a ha).hom.app K ≫ φ =
@@ -217,7 +220,7 @@ theorem schemeFactorIso_id_conj {Y Z Z' : Scheme.{u}} (a : Y ⟶ Z) (b : Y ⟶ Z
 
 /-- `L(𝟙_Y)^* ≅ 𝟭`, the identification of the derived pullback along the identity entering the
 unit laws of the composition isomorphisms (`derivedPullbackCompIsoCanonical_id_comp`). -/
-abbrev pullIdIso (Y : Scheme.{u}) :
+abbrev pullIdIso (Y : AlgebraicGeometry.Scheme.{u}) :
     letI := stdSR[Y.toRingedSpace]
     derivedPullback (𝟙 Y.toRingedSpace) ≅
       𝟭 (DerivedCategory (SheafOfModules.{u} (structureSheafRing Y.toRingedSpace))) :=
@@ -225,7 +228,7 @@ abbrev pullIdIso (Y : Scheme.{u}) :
   Stacks.Cohomology.DerivedPushforwardAssociativity.derivedPullbackIdIso Y.toRingedSpace
 
 /-- **The comparison of `La^* ∘ L(𝟙)^*` with `La^*` is `La^*` of the unit isomorphism.** -/
-theorem schemeFactorIso_comp_id_hom_app {Y Z : Scheme.{u}} (a : Y ⟶ Z) (h : a ≫ 𝟙 Z = a)
+theorem schemeFactorIso_comp_id_hom_app {Y Z : AlgebraicGeometry.Scheme.{u}} (a : Y ⟶ Z) (h : a ≫ 𝟙 Z = a)
     (M : Std Z) :
     (Stacks.DerivedPullback.schemeFactorIso a (𝟙 Z) a h).hom.app M =
       (pull a).map ((pullIdIso Z).hom.app M) := by
@@ -240,7 +243,7 @@ theorem schemeFactorIso_comp_id_hom_app {Y Z : Scheme.{u}} (a : Y ⟶ Z) (h : a 
 
 section Opens
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) [Flat f]
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f]
 
 /-- The diagonal open of `f` attached to an open `O` of its coborder diagonal open containing
 the diagonal. -/
@@ -248,7 +251,7 @@ abbrev coborderOpen (O : (DiagonalOpen.coborder f).W.Opens)
     (hO : Set.range (DiagonalOpen.coborder f).diag ⊆ O) : DiagonalOpen f :=
   (DiagonalOpen.coborder f).restrictOpen O hO
 
-omit [Flat f] in
+omit [AlgebraicGeometry.Flat f] in
 /-- The inclusion of `O` is compatible with the first projections. -/
 theorem coborderOpen_ι_proj (O : (DiagonalOpen.coborder f).W.Opens)
     (hO : Set.range (DiagonalOpen.coborder f).diag ⊆ O) :
@@ -256,7 +259,7 @@ theorem coborderOpen_ι_proj (O : (DiagonalOpen.coborder f).W.Opens)
   rw [Category.comp_id]
   rfl
 
-omit [Flat f] in
+omit [AlgebraicGeometry.Flat f] in
 /-- The inclusion of `O` lies over the identity of `X ×_S X`. -/
 theorem coborderOpen_ι_fac (O : (DiagonalOpen.coborder f).W.Opens)
     (hO : Set.range (DiagonalOpen.coborder f).diag ⊆ O) :
@@ -276,14 +279,14 @@ theorem hasDiagIso_coborderOpen (O : (DiagonalOpen.coborder f).W.Opens)
 /-- **The restriction of the chosen pair of `f` to `O`** (transport along the identity square
 through the normalised identification). -/
 def coborderOpenXi (O : (DiagonalOpen.coborder f).W.Opens)
-    (hO : Set.range (DiagonalOpen.coborder f).diag ⊆ O) [LocallyOfFinitePresentation f] :
+    (hO : Set.range (DiagonalOpen.coborder f).diag ⊆ O) [AlgebraicGeometry.LocallyOfFinitePresentation f] :
     ((coborderOpen f O hO).diagonalObject : Std (coborderOpen f O hO).W) ⟶
       (pull (coborderOpen f O hO).proj).obj ((pull (𝟙 X)).obj (relDualizingComplex f)) :=
   (DiagonalOpen.coborder f).normTransport (coborderOpen f O hO) (𝟙 X) O.ι
     (coborderOpen_ι_proj f O hO) (hasDiagIso_coborderOpen f O hO) _ (relDualizingMap f)
 
 /-- The restriction of the chosen pair of `f` to `O` is a relative dualizing complex. -/
-theorem isRelativeDualizingComplex_coborderOpenXi [LocallyOfFinitePresentation f]
+theorem isRelativeDualizingComplex_coborderOpenXi [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (O : (DiagonalOpen.coborder f).W.Opens)
     (hO : Set.range (DiagonalOpen.coborder f).diag ⊆ O) :
     letI := stdᴰ[RingedSpace.inverseImage S.toRingedSpace f.base]
@@ -304,11 +307,11 @@ end Opens
 
 section Square
 
-variable {X S X' S' : Scheme.{u}} {f : X ⟶ S} {f' : X' ⟶ S'}
+variable {X S X' S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {f' : X' ⟶ S'}
 
 /-- `g' × g' : X' ×_{S'} X' ⟶ X ×_S X` for a commutative square `g' ≫ f = f' ≫ g`. -/
 abbrev squareProd (f : X ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X) (g : S' ⟶ S)
-    (comm : g' ≫ f = f' ≫ g) : pullback f' f' ⟶ pullback f f :=
+    (comm : g' ≫ f = f' ≫ g) : Limits.pullback f' f' ⟶ Limits.pullback f f :=
   pullback.map f' f' f f g' g' g comm.symm comm.symm
 
 /-- A morphism of diagonal opens over `g' × g'` is compatible with the first projections. -/
@@ -330,7 +333,7 @@ private theorem normTransport_comp_map_eq_of_comp_map_eq (D : DiagonalOpen f)
   subst hξ
   exact (D.normTransport_comp_map D' g' w hw h ξ φ).symm
 
-variable [Flat f] [LocallyOfFinitePresentation f] [Flat f'] [LocallyOfFinitePresentation f']
+variable [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.Flat f'] [AlgebraicGeometry.LocallyOfFinitePresentation f']
 
 /-- **The transition relation on an open `O`** of the coborder diagonal open of `f'`, mapped by
 `w` (the restriction of `g' × g'`) into the coborder diagonal open of `f`: `α` carries the
@@ -420,7 +423,7 @@ theorem proj_restrict_chase {C : Type*} [Category C] {A B Q P Y : C} (ρ : A ⟶
   rw [Category.comp_id, ← h]
   simp only [Category.assoc]
 
-omit [Flat f] [LocallyOfFinitePresentation f] [Flat f'] [LocallyOfFinitePresentation f'] in
+omit [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.Flat f'] [AlgebraicGeometry.LocallyOfFinitePresentation f'] in
 /-- The restriction of `w` to a smaller open is again over `g' × g'`. -/
 theorem homOfLE_comp_fac {g' : X' ⟶ X} {g : S' ⟶ S} {comm : g' ≫ f = f' ≫ g}
     {O O' : (DiagonalOpen.coborder f').W.Opens}
@@ -433,7 +436,7 @@ theorem homOfLE_comp_fac {g' : X' ⟶ X} {g : S' ⟶ S} {comm : g' ≫ f = f' �
   have h1 : (DiagonalOpen.coborder f').W.homOfLE hle ≫ (coborderOpen f' O hO).ι =
       (coborderOpen f' O' hO').ι := by
     change _ ≫ O.ι ≫ _ = O'.ι ≫ _
-    rw [← Category.assoc, Scheme.homOfLE_ι]
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι]
   exact comp_fac_chase _ w _ _ _ _ hw h1
 
 /-- **The transition relation restricts to smaller opens.** -/
@@ -450,7 +453,7 @@ theorem IsRelDualizingTransitionOn.restrict {g' : X' ⟶ X} {g : S' ⟶ S}
       (homOfLE_comp_fac hO hO' hle hw) α := by
   obtain ⟨h, hrel⟩ := hα
   let ρ := (DiagonalOpen.coborder f').W.homOfLE hle
-  have hρι : ρ ≫ O.ι = O'.ι := Scheme.homOfLE_ι _ _
+  have hρι : ρ ≫ O.ι = O'.ι := AlgebraicGeometry.Scheme.homOfLE_ι _ _
   have hρ : ρ ≫ (coborderOpen f' O hO).proj = (coborderOpen f' O' hO').proj ≫ 𝟙 X' :=
     proj_restrict_chase ρ O.ι O'.ι (DiagonalOpen.coborder f').ι (pullback.fst f' f') hρι
   have hasρ : HasDiagIso (coborderOpen f' O hO) (coborderOpen f' O' hO') ρ :=
@@ -565,7 +568,7 @@ end Square
 /-! ### Pasting transitions -/
 
 /-- The diagonal is compatible with a morphism of diagonal opens over `g' × g'`. -/
-theorem DiagonalOpen.diag_comp_of_squareProd {X S X' S' : Scheme.{u}} {f : X ⟶ S}
+theorem DiagonalOpen.diag_comp_of_squareProd {X S X' S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     {f' : X' ⟶ S'} {D : DiagonalOpen f} {D' : DiagonalOpen f'} {g' : X' ⟶ X} {g : S' ⟶ S}
     {comm : g' ≫ f = f' ≫ g} {w : D'.W ⟶ D.W}
     (hw : w ≫ D.ι = D'.ι ≫ squareProd f f' g' g comm) : D'.diag ≫ w = g' ≫ D.diag := by
@@ -573,7 +576,7 @@ theorem DiagonalOpen.diag_comp_of_squareProd {X S X' S' : Scheme.{u}} {f : X ⟶
   apply pullback.hom_ext <;> simp
 
 /-- `g' × g'` of a pasted square is the composite of the two `g' × g'`. -/
-theorem squareProd_comp {X₁ X₂ X₃ S₁ S₂ S₃ : Scheme.{u}} {f₁ : X₁ ⟶ S₁} {f₂ : X₂ ⟶ S₂}
+theorem squareProd_comp {X₁ X₂ X₃ S₁ S₂ S₃ : AlgebraicGeometry.Scheme.{u}} {f₁ : X₁ ⟶ S₁} {f₂ : X₂ ⟶ S₂}
     {f₃ : X₃ ⟶ S₃} {g₁' : X₂ ⟶ X₁} {g₁ : S₂ ⟶ S₁} (comm₁ : g₁' ≫ f₁ = f₂ ≫ g₁)
     {g₂' : X₃ ⟶ X₂} {g₂ : S₃ ⟶ S₂} (comm₂ : g₂' ≫ f₂ = f₃ ≫ g₂)
     (comm : (g₂' ≫ g₁') ≫ f₁ = f₃ ≫ g₂ ≫ g₁) :
@@ -582,7 +585,7 @@ theorem squareProd_comp {X₁ X₂ X₃ S₁ S₂ S₃ : Scheme.{u}} {f₁ : X�
   apply pullback.hom_ext <;> simp
 
 /-- The commutativity of a pasted square. -/
-theorem comm_paste {X₁ X₂ X₃ S₁ S₂ S₃ : Scheme.{u}} {f₁ : X₁ ⟶ S₁} {f₂ : X₂ ⟶ S₂}
+theorem comm_paste {X₁ X₂ X₃ S₁ S₂ S₃ : AlgebraicGeometry.Scheme.{u}} {f₁ : X₁ ⟶ S₁} {f₂ : X₂ ⟶ S₂}
     {f₃ : X₃ ⟶ S₃} {g₁' : X₂ ⟶ X₁} {g₁ : S₂ ⟶ S₁} (comm₁ : g₁' ≫ f₁ = f₂ ≫ g₁)
     {g₂' : X₃ ⟶ X₂} {g₂ : S₃ ⟶ S₂} (comm₂ : g₂' ≫ f₂ = f₃ ≫ g₂) :
     (g₂' ≫ g₁') ≫ f₁ = f₃ ≫ g₂ ≫ g₁ := by
@@ -590,9 +593,9 @@ theorem comm_paste {X₁ X₂ X₃ S₁ S₂ S₃ : Scheme.{u}} {f₁ : X₁ ⟶
 
 section Paste
 
-variable {X₁ X₂ X₃ S₁ S₂ S₃ : Scheme.{u}} {f₁ : X₁ ⟶ S₁} {f₂ : X₂ ⟶ S₂} {f₃ : X₃ ⟶ S₃}
-  [Flat f₁] [LocallyOfFinitePresentation f₁] [Flat f₂] [LocallyOfFinitePresentation f₂]
-  [Flat f₃] [LocallyOfFinitePresentation f₃]
+variable {X₁ X₂ X₃ S₁ S₂ S₃ : AlgebraicGeometry.Scheme.{u}} {f₁ : X₁ ⟶ S₁} {f₂ : X₂ ⟶ S₂} {f₃ : X₃ ⟶ S₃}
+  [AlgebraicGeometry.Flat f₁] [AlgebraicGeometry.LocallyOfFinitePresentation f₁] [AlgebraicGeometry.Flat f₂] [AlgebraicGeometry.LocallyOfFinitePresentation f₂]
+  [AlgebraicGeometry.Flat f₃] [AlgebraicGeometry.LocallyOfFinitePresentation f₃]
   {g₂' : X₃ ⟶ X₂} {g₂ : S₃ ⟶ S₂} {comm₂ : g₂' ≫ f₂ = f₃ ≫ g₂}
 
 /-- The open of `O₂` mapped by `w₂` into `O₁`, as an open of the coborder diagonal open of
@@ -603,15 +606,15 @@ def pasteOpen {O₂ : (DiagonalOpen.coborder f₃).W.Opens}
     (O₁ : (DiagonalOpen.coborder f₂).W.Opens) : (DiagonalOpen.coborder f₃).W.Opens :=
   O₂.ι ''ᵁ (w₂ ⁻¹ᵁ O₁)
 
-omit [Flat f₂] [LocallyOfFinitePresentation f₂] [Flat f₃] [LocallyOfFinitePresentation f₃] in
+omit [AlgebraicGeometry.Flat f₂] [AlgebraicGeometry.LocallyOfFinitePresentation f₂] [AlgebraicGeometry.Flat f₃] [AlgebraicGeometry.LocallyOfFinitePresentation f₃] in
 /-- `pasteOpen` is contained in `O₂`. -/
 theorem pasteOpen_le {O₂ : (DiagonalOpen.coborder f₃).W.Opens}
     (hO₂ : Set.range (DiagonalOpen.coborder f₃).diag ⊆ O₂)
     (w₂ : (coborderOpen f₃ O₂ hO₂).W ⟶ (DiagonalOpen.coborder f₂).W)
     (O₁ : (DiagonalOpen.coborder f₂).W.Opens) : pasteOpen hO₂ w₂ O₁ ≤ O₂ :=
-  Scheme.Opens.ι_image_le _ _
+  AlgebraicGeometry.Scheme.Opens.ι_image_le _ _
 
-omit [Flat f₂] [LocallyOfFinitePresentation f₂] [Flat f₃] [LocallyOfFinitePresentation f₃] in
+omit [AlgebraicGeometry.Flat f₂] [AlgebraicGeometry.LocallyOfFinitePresentation f₂] [AlgebraicGeometry.Flat f₃] [AlgebraicGeometry.LocallyOfFinitePresentation f₃] in
 /-- `pasteOpen` contains the diagonal. -/
 theorem range_diag_subset_pasteOpen {O₂ : (DiagonalOpen.coborder f₃).W.Opens}
     (hO₂ : Set.range (DiagonalOpen.coborder f₃).diag ⊆ O₂)
@@ -624,13 +627,13 @@ theorem range_diag_subset_pasteOpen {O₂ : (DiagonalOpen.coborder f₃).W.Opens
   rintro _ ⟨x, rfl⟩
   refine ⟨(coborderOpen f₃ O₂ hO₂).diag x, ?_, ?_⟩
   · change w₂ ((coborderOpen f₃ O₂ hO₂).diag x) ∈ O₁
-    rw [← Scheme.Hom.comp_apply, DiagonalOpen.diag_comp_of_squareProd hw₂,
-      Scheme.Hom.comp_apply]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, DiagonalOpen.diag_comp_of_squareProd hw₂,
+      AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact hO₁ ⟨_, rfl⟩
   · change O₂.ι ((coborderOpen f₃ O₂ hO₂).diag x) = (DiagonalOpen.coborder f₃).diag x
-    have hl := IsOpenImmersion.lift_fac O₂.ι (DiagonalOpen.coborder f₃).diag
+    have hl := AlgebraicGeometry.IsOpenImmersion.lift_fac O₂.ι (DiagonalOpen.coborder f₃).diag
       (by simpa using hO₂)
-    exact (Scheme.Hom.comp_apply (coborderOpen f₃ O₂ hO₂).diag O₂.ι x).symm.trans
+    exact (AlgebraicGeometry.Scheme.Hom.comp_apply (coborderOpen f₃ O₂ hO₂).diag O₂.ι x).symm.trans
       (congrArg (fun m : X₃ ⟶ (DiagonalOpen.coborder f₃).W => m x) hl)
 
 /-- The restriction of `w₂` to `pasteOpen`, as a morphism into the restriction of the coborder
@@ -639,23 +642,23 @@ def pasteW {O₂ : (DiagonalOpen.coborder f₃).W.Opens}
     (hO₂ : Set.range (DiagonalOpen.coborder f₃).diag ⊆ O₂)
     (w₂ : (coborderOpen f₃ O₂ hO₂).W ⟶ (DiagonalOpen.coborder f₂).W)
     (O₁ : (DiagonalOpen.coborder f₂).W.Opens) :
-    (pasteOpen hO₂ w₂ O₁ : Scheme.{u}) ⟶ (O₁ : Scheme.{u}) :=
-  IsOpenImmersion.lift O₁.ι
+    (pasteOpen hO₂ w₂ O₁ : AlgebraicGeometry.Scheme.{u}) ⟶ (O₁ : AlgebraicGeometry.Scheme.{u}) :=
+  AlgebraicGeometry.IsOpenImmersion.lift O₁.ι
     ((DiagonalOpen.coborder f₃).W.homOfLE (pasteOpen_le hO₂ w₂ O₁) ≫ w₂) (by
       rintro _ ⟨z, rfl⟩
-      rw [Scheme.Opens.range_ι]
+      rw [AlgebraicGeometry.Scheme.Opens.range_ι]
       obtain ⟨y, hy, hyz⟩ := (show z.val ∈
         (pasteOpen hO₂ w₂ O₁ : Set (DiagonalOpen.coborder f₃).W) from z.property)
       have e : y = (DiagonalOpen.coborder f₃).W.homOfLE (pasteOpen_le hO₂ w₂ O₁) z := by
         apply O₂.ι.isOpenEmbedding.injective
-        rwa [← Scheme.Hom.comp_apply, Scheme.homOfLE_ι]
+        rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.homOfLE_ι]
       have hc : ((DiagonalOpen.coborder f₃).W.homOfLE (pasteOpen_le hO₂ w₂ O₁) ≫ w₂) z =
           w₂ ((DiagonalOpen.coborder f₃).W.homOfLE (pasteOpen_le hO₂ w₂ O₁) z) :=
-        Scheme.Hom.comp_apply _ _ z
+        AlgebraicGeometry.Scheme.Hom.comp_apply _ _ z
       rw [hc, ← e]
       exact hy)
 
-omit [Flat f₂] [LocallyOfFinitePresentation f₂] [Flat f₃] [LocallyOfFinitePresentation f₃] in
+omit [AlgebraicGeometry.Flat f₂] [AlgebraicGeometry.LocallyOfFinitePresentation f₂] [AlgebraicGeometry.Flat f₃] [AlgebraicGeometry.LocallyOfFinitePresentation f₃] in
 /-- `pasteW` followed by the inclusion of `O₁` is the restriction of `w₂`. -/
 theorem pasteW_ι {O₂ : (DiagonalOpen.coborder f₃).W.Opens}
     (hO₂ : Set.range (DiagonalOpen.coborder f₃).diag ⊆ O₂)
@@ -663,7 +666,7 @@ theorem pasteW_ι {O₂ : (DiagonalOpen.coborder f₃).W.Opens}
     (O₁ : (DiagonalOpen.coborder f₂).W.Opens) :
     pasteW hO₂ w₂ O₁ ≫ O₁.ι =
       (DiagonalOpen.coborder f₃).W.homOfLE (pasteOpen_le hO₂ w₂ O₁) ≫ w₂ :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 /-- The chase behind `pasteW_comp_fac`, with every object a variable. -/
 theorem paste_fac_chase {C : Type*} [Category C] {A'' A₁ A₂ E₁ E₂ E₃ P₁ P₂ P₃ : C}
@@ -725,7 +728,7 @@ theorem IsRelDualizingTransition.comp {g₁' : X₂ ⟶ X₁} {g₁ : S₂ ⟶ S
       (pasteW hO₂ w₂ O₁) :=
     HasDiagIso.of_comp (hasDiagIso_coborderOpen f₂ O₁ hO₁) hρw hp
   have hρι : (DiagonalOpen.coborder f₃).W.homOfLE hle ≫ O₂.ι = (pasteOpen hO₂ w₂ O₁).ι :=
-    Scheme.homOfLE_ι _ _
+    AlgebraicGeometry.Scheme.homOfLE_ι _ _
   have hpfac : pasteW hO₂ w₂ O₁ ≫ (coborderOpen f₂ O₁ hO₁).ι =
       (coborderOpen f₃ (pasteOpen hO₂ w₂ O₁) hO).ι ≫ squareProd f₂ f₃ g₂' g₂ comm₂ :=
     paste_fac_chase' _ O₁.ι (DiagonalOpen.coborder f₂).ι _ w₂ O₂.ι
@@ -767,8 +770,8 @@ end Paste
 
 section Transition
 
-variable {X S X' S' : Scheme.{u}} {f : X ⟶ S} {f' : X' ⟶ S'}
-  [Flat f] [LocallyOfFinitePresentation f] [Flat f'] [LocallyOfFinitePresentation f']
+variable {X S X' S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {f' : X' ⟶ S'}
+  [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.Flat f'] [AlgebraicGeometry.LocallyOfFinitePresentation f']
 
 /-- The square `(g', g)` has a transition isomorphism. -/
 def HasRelDualizingTransition (g' : X' ⟶ X) (g : S' ⟶ S) (comm : g' ≫ f = f' ≫ g) : Prop :=
@@ -811,7 +814,7 @@ end Transition
 
 section TransitionId
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [LocallyOfFinitePresentation f]
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
 
 /-- The identity square has a transition isomorphism. -/
 theorem hasRelDualizingTransition_id :
@@ -828,9 +831,9 @@ end TransitionId
 
 section TransitionComp
 
-variable {X₁ X₂ X₃ S₁ S₂ S₃ : Scheme.{u}} {f₁ : X₁ ⟶ S₁} {f₂ : X₂ ⟶ S₂} {f₃ : X₃ ⟶ S₃}
-  [Flat f₁] [LocallyOfFinitePresentation f₁] [Flat f₂] [LocallyOfFinitePresentation f₂]
-  [Flat f₃] [LocallyOfFinitePresentation f₃]
+variable {X₁ X₂ X₃ S₁ S₂ S₃ : AlgebraicGeometry.Scheme.{u}} {f₁ : X₁ ⟶ S₁} {f₂ : X₂ ⟶ S₂} {f₃ : X₃ ⟶ S₃}
+  [AlgebraicGeometry.Flat f₁] [AlgebraicGeometry.LocallyOfFinitePresentation f₁] [AlgebraicGeometry.Flat f₂] [AlgebraicGeometry.LocallyOfFinitePresentation f₂]
+  [AlgebraicGeometry.Flat f₃] [AlgebraicGeometry.LocallyOfFinitePresentation f₃]
   {g₁' : X₂ ⟶ X₁} {g₁ : S₂ ⟶ S₁} {comm₁ : g₁' ≫ f₁ = f₂ ≫ g₁}
   {g₂' : X₃ ⟶ X₂} {g₂ : S₃ ⟶ S₂} {comm₂ : g₂' ≫ f₂ = f₃ ≫ g₂}
 
@@ -859,3 +862,4 @@ end TransitionComp
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

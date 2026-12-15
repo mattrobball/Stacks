@@ -69,18 +69,20 @@ using that the restriction of a limit cone to a tail is still a limit cone.
 * [Stacks Project, Tag 0CPA](https://stacks.math.columbia.edu/tag/0CPA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace NoetherianLimitSystem
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
     [IsDirectedOrder I] (D : NoetherianLimitSystem B S hS hZ I)
 
 /-- A space over `B` is an algebraic space, quasi-separated and of finite type over `B`. -/
@@ -140,7 +142,7 @@ def EventuallyEq (F F' : TailHom P Q) : Prop :=
     ∀ (i : I) (hi : k ≤ i), F.app i (hF.trans hi) = F'.app i (hF'.trans hi)
 
 /-- Agreeing at all late stages is an equivalence relation, by directedness of the index set. -/
-theorem eventuallyEq_equivalence : Equivalence (EventuallyEq (P := P) (Q := Q)) where
+theorem eventuallyEq_equivalence : _root_.Equivalence (EventuallyEq (P := P) (Q := Q)) where
   refl F := ⟨F.index, le_rfl, le_rfl, fun _ _ => rfl⟩
   symm := fun ⟨k, hF, hF', h⟩ => ⟨k, hF', hF, fun i hi => (h i hi).symm⟩
   trans := fun ⟨k, hF, hF', h⟩ ⟨k', hG, hG', h'⟩ => by
@@ -236,7 +238,7 @@ of scheme-theoretic images produced by diagrams as in Stacks 0CP8, and its morph
 morphisms of inverse systems over `(B_i)` defined on a tail of the index set, up to shrinking the
 index set: two are identified when they agree at every sufficiently late stage. -/
 noncomputable instance category : Category (LimitDescription D) where
-  Hom P Q := Quotient (TailHom.setoid P Q)
+  Hom P Q := _root_.Quotient (TailHom.setoid P Q)
   id P := ⟦TailHom.id P⟧
   comp := Quotient.map₂ TailHom.comp fun _ _ hF _ _ hG => TailHom.comp_congr hF hG
   id_comp := by
@@ -546,3 +548,4 @@ end NoetherianLimitSystem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

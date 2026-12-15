@@ -87,9 +87,10 @@ through `CategoryTheory.toSkeleton_eq_toSkeleton_iff`.
 * [Stacks Project, Tag 05P2](https://stacks.math.columbia.edu/tag/05P2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory MonoidalCategory
 open Stacks.AlgebraicGeometry.ReflexiveModules (IsReflexive reflexiveHull dualSheaf unitModule
   toDoubleDual)
 open Stacks.AlgebraicGeometry.ReflexiveHull (CoherentModules CoherentReflexiveModules inclusion)
@@ -98,6 +99,7 @@ open Stacks.SheafOfModules.TensorStalkRingedSpace (tensorStalkIso)
 universe u
 
 namespace AlgebraicGeometry.CoherentReflexive
+open scoped _root_.AlgebraicGeometry
 
 -- The stalk module of a tensor product is indexed by `Stacks.SheafOfModules.Tensor.ringSheaf`,
 -- which agrees with `structureSheafRing` only after it unfolds; instance search works at
@@ -108,7 +110,7 @@ attribute [local instance_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 /-- The sheafified tensor product of two `𝒪_X`-modules on a scheme, read as an `𝒪_X`-module.
 This is a transport of spelling: the two types are definitionally equal. -/
-noncomputable abbrev tensorModules {X : Scheme.{u}} (F G : X.Modules) : X.Modules :=
+noncomputable abbrev tensorModules {X : AlgebraicGeometry.Scheme.{u}} (F G : X.Modules) : X.Modules :=
   (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
     ((X.toRingedSpace)).IsSheaf⟩).obj (F)).obj (G))
 
@@ -116,7 +118,7 @@ noncomputable abbrev tensorModules {X : Scheme.{u}} (F G : X.Modules) : X.Module
 stalks are free.  The three module structures on the stalks are parameters, so that the scalar
 action of [Stacks, Tag 01CB] — for which the comparison `(ℱ ⊗ 𝒢)_x ≅ ℱ_x ⊗ 𝒢_x` is linear — can
 be substituted for Mathlib's. -/
-theorem finrank_stalk_tensorSheaf {X : Scheme.{u}} (F G : X.Modules) (x : X)
+theorem finrank_stalk_tensorSheaf {X : AlgebraicGeometry.Scheme.{u}} (F G : X.Modules) (x : X)
     (iF : Module (X.presheaf.stalk x) (F.presheaf.stalk x))
     (iG : Module (X.presheaf.stalk x) (G.presheaf.stalk x))
     (iT : Module (X.presheaf.stalk x)
@@ -146,7 +148,7 @@ theorem finrank_stalk_tensorSheaf {X : Scheme.{u}} (F G : X.Modules) (x : X)
 /-- **The fibre rank at the generic point is multiplicative under the tensor product.**  On an
 integral scheme the local ring at the generic point is a field, so both stalks are free there
 and the comparison `(ℱ ⊗ 𝒢)_η ≅ ℱ_η ⊗ 𝒢_η` of [Stacks, Tag 01CB] computes the rank. -/
-theorem fiberRank_genericPoint_tensorSheaf {X : Scheme.{u}} [IsIntegral X] (F G : X.Modules)
+theorem fiberRank_genericPoint_tensorSheaf {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (F G : X.Modules)
     [F.IsFiniteType] [G.IsFiniteType] [(tensorModules F G).IsFiniteType] :
     Scheme.Modules.fiberRank (tensorModules F G) (genericPoint X) =
       Scheme.Modules.fiberRank F (genericPoint X) *
@@ -162,7 +164,7 @@ theorem fiberRank_genericPoint_tensorSheaf {X : Scheme.{u}} [IsIntegral X] (F G 
 
 /-! ### Rank one coherent reflexive modules -/
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]
 
 /-- A coherent reflexive module has **rank one** when its fibre rank at the generic point is
 one.  This is the rank function of [Stacks, Tag 05P2], measured at the generic point. -/
@@ -172,9 +174,9 @@ def HasRankOne (F : CoherentReflexiveModules X) : Prop :=
 /-- **The structure sheaf has rank one.**  Its stalk at the generic point is the local ring
 there, a one dimensional vector space over itself. -/
 @[sga "6 I 6.0" "(iii), special case"]
-theorem hasRankOne_unitObj (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian X] :
+theorem hasRankOne_unitObj (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X] :
     HasRankOne (unitObj X) := by
-  have hft : (unitModule X).IsFiniteType := _root_.IsCoherent.toIsFiniteType _
+  have hft : (unitModule X).IsFiniteType := IsCoherent.toIsFiniteType _
   have h := Scheme.Modules.fiberRank_genericPoint_eq_finrank_stalk (unitModule X)
   refine h.trans ?_
   have e : (X.presheaf.stalk (genericPoint X)) ≃ₗ[X.presheaf.stalk (genericPoint X)]
@@ -187,19 +189,19 @@ multiplicative under the tensor product, and taking the reflexive hull does not 
 because the stalk at the generic point is free over a field. -/
 theorem hasRankOne_tensorObj {F G : CoherentReflexiveModules X}
     (hF : HasRankOne F) (hG : HasRankOne G) : HasRankOne (tensorObj F G) := by
-  have hFc : _root_.SheafOfModules.IsCoherent F.obj.obj := F.obj.property
-  have hGc : _root_.SheafOfModules.IsCoherent G.obj.obj := G.obj.property
+  have hFc : Root.SheafOfModules.IsCoherent F.obj.obj := F.obj.property
+  have hGc : Root.SheafOfModules.IsCoherent G.obj.obj := G.obj.property
   set E : X.Modules := (ordinaryTensor F G).obj with hE
-  have hEc : _root_.SheafOfModules.IsCoherent E := (ordinaryTensor F G).property
-  have hEft : E.IsFiniteType := _root_.IsCoherent.toIsFiniteType E
-  have hEfp : E.IsFinitePresentation := _root_.isFinitePresentation_of_isCoherent E
+  have hEc : Root.SheafOfModules.IsCoherent E := (ordinaryTensor F G).property
+  have hEft : E.IsFiniteType := IsCoherent.toIsFiniteType E
+  have hEfp : E.IsFinitePresentation := isFinitePresentation_of_isCoherent E
   have hdfp : (dualSheaf E).IsFinitePresentation :=
     Stacks.AlgebraicGeometry.ReflexiveModules.isFinitePresentation_dualSheaf E
-  have hhc : _root_.SheafOfModules.IsCoherent (reflexiveHull E) :=
+  have hhc : Root.SheafOfModules.IsCoherent (reflexiveHull E) :=
     Stacks.AlgebraicGeometry.ReflexiveEquivalence.isCoherent_doubleDual E
-  have hhft : (reflexiveHull E).IsFiniteType := _root_.IsCoherent.toIsFiniteType _
-  have hFft : F.obj.obj.IsFiniteType := _root_.IsCoherent.toIsFiniteType _
-  have hGft : G.obj.obj.IsFiniteType := _root_.IsCoherent.toIsFiniteType _
+  have hhft : (reflexiveHull E).IsFiniteType := IsCoherent.toIsFiniteType _
+  have hFft : F.obj.obj.IsFiniteType := IsCoherent.toIsFiniteType _
+  have hGft : G.obj.obj.IsFiniteType := IsCoherent.toIsFiniteType _
   have hhull : Scheme.Modules.fiberRank (reflexiveHull E) (genericPoint X) =
       Scheme.Modules.fiberRank E (genericPoint X) :=
     Scheme.Modules.fiberRank_reflexiveHull_eq_of_free_stalk E (genericPoint X)
@@ -213,7 +215,7 @@ theorem hasRankOne_tensorObj {F G : CoherentReflexiveModules X}
 
 /-- The rank one coherent reflexive `𝒪_X`-modules, as a full subcategory of the coherent
 reflexive modules. -/
-abbrev RankOneReflexiveModules (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian X] :=
+abbrev RankOneReflexiveModules (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X] :=
   ObjectProperty.FullSubcategory (fun F : CoherentReflexiveModules X => HasRankOne F)
 
 /-! ### The structure sheaf is a unit for the hull tensor product -/
@@ -258,7 +260,7 @@ noncomputable def rankOneTensorObj (F G : RankOneReflexiveModules X) :
   ⟨tensorObj F.obj G.obj, hasRankOne_tensorObj F.property G.property⟩
 
 /-- The structure sheaf, as a rank one coherent reflexive module. -/
-noncomputable def rankOneUnitObj (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian X] :
+noncomputable def rankOneUnitObj (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X] :
     RankOneReflexiveModules X :=
   ⟨unitObj X, hasRankOne_unitObj X⟩
 
@@ -356,8 +358,8 @@ Noetherian scheme the rule `ℱ, 𝒢 ↦ (ℱ ⊗_{𝒪_X} 𝒢)^∨∨` is a c
 isomorphism classes of rank one coherent reflexive `𝒪_X`-modules, with the class of the
 structure sheaf as its unit.  Inverses are not provided; see the implementation notes. -/
 @[instance_reducible, stacks 0EBL "commutative monoid law on rank 1 coherent reflexive classes"]
-noncomputable def rankOneSkeletonCommMonoid (X : Scheme.{u}) [IsIntegral X]
-    [IsLocallyNoetherian X] : CommMonoid (Skeleton (RankOneReflexiveModules X)) where
+noncomputable def rankOneSkeletonCommMonoid (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsLocallyNoetherian X] : CommMonoid (Skeleton (RankOneReflexiveModules X)) where
   mul := rankOneSkeletonMul
   one := rankOneSkeletonOne
   mul_assoc := rankOneSkeleton_mul_assoc
@@ -368,3 +370,4 @@ noncomputable def rankOneSkeletonCommMonoid (X : Scheme.{u}) [IsIntegral X]
 end AlgebraicGeometry.CoherentReflexive
 
 end
+end Stacks

@@ -31,18 +31,20 @@ typeclass inference at every use site.
 
 @[expose] public section
 
-open CategoryTheory StrictlyPerfect
+namespace Stacks
+open _root_.CategoryTheory StrictlyPerfect
 
 universe u d
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0F8S.** The standing situation of a perfect derived object on a
 scheme together with an effective Cartier divisor on that scheme. -/
 @[stacks 0F8S]
 structure ComplexAndDivisorSituation where
   /-- The scheme. -/
-  X : Scheme.{u}
+  X : AlgebraicGeometry.Scheme.{u}
   /-- The effective Cartier divisor, given by its ideal sheaf. -/
   D : X.IdealSheafData
   /-- The divisor is effective Cartier. -/
@@ -57,3 +59,4 @@ structure ComplexAndDivisorSituation where
 attribute [instance] ComplexAndDivisorSituation.hasDerivedCategory
 
 end AlgebraicGeometry
+end Stacks

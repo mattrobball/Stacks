@@ -53,9 +53,11 @@ and `f'` its restriction to the flat-fppf sites.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.SheafOfModules
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -67,20 +69,20 @@ of `M` to the slice at `F z`: the slice `𝒵/z ⥤ 𝒳/F z` is an equivalence 
 (**Stacks 06W0**), and reindexing along an equivalence of sites reflects global presentations
 at any module universe (`Stacks.SheafOfModules.hasGlobalPresentation_of_reindex'`). This is
 `AlgebraicGeometry.Stack.hasGlobalPresentation_of_modulePullback` one module universe up. -/
-theorem hasGlobalPresentation_over_of_modulePullbackSucc (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem hasGlobalPresentation_over_of_modulePullbackSucc (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {𝒵 : Type (u + 1)} [Category.{u} 𝒵] {𝒳 : Type (u + 1)} [Category.{u} 𝒳]
     (p : 𝒵 ⥤ BigFppfOver B S hS) (q : 𝒳 ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (F : 𝒵 ⥤ 𝒳) (hF : F ⋙ q = p)
     (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
     (M : SheafOfModules.{u + 1} (ringStructureSheafCore B S hS q hq τ hτ)) (z : 𝒵)
-    (h : (((modulePullback.{u, u + 1, u, u + 1, u + 1, u} B S hS p q hp hq F hF τ hτ).obj
-      M).over z).HasGlobalPresentation) :
-    (M.over (F.obj z)).HasGlobalPresentation := by
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation (((modulePullback.{u, u + 1, u, u + 1, u + 1, u} B S hS p q hp hq F hF τ hτ).obj
+      M).over z))) :
+    (Stacks.SheafOfModules.HasGlobalPresentation (M.over (F.obj z))) := by
   subst hF
   have hfibq : q.IsFibered := hq.isFibered
   have hfibp : (F ⋙ q).IsFibered := hp.isFibered
-  have hone : (F ⋙ q).IsFibredOneMorphism q F := hq.isFibredOneMorphism rfl
+  have hone : (CategoryTheory.Functor.IsFibredOneMorphism (F ⋙ q) q F) := hq.isFibredOneMorphism rfl
   obtain ⟨hcont, hcocont⟩ : F.IsContinuous (associatedTopology B S hS (F ⋙ q) τ)
       (associatedTopology B S hS q τ) ∧ F.IsCocontinuous (associatedTopology B S hS (F ⋙ q) τ)
       (associatedTopology B S hS q τ) :=
@@ -97,7 +99,7 @@ theorem hasGlobalPresentation_over_of_modulePullbackSucc (B : BigFppfSite.{u}) (
   let e : Over z ≌ Over (F.obj z) := (Over.post (X := z) F).asEquivalence
   have hec : e.functor.IsContinuous ((associatedTopology B S hS (F ⋙ q) τ).over z)
       ((associatedTopology B S hS q τ).over (F.obj z)) :=
-    Functor.isContinuous_overPost _ _ F z
+    CategoryTheory.Functor.isContinuous_overPost _ _ F z
   have hecc : e.functor.IsCocontinuous ((associatedTopology B S hS (F ⋙ q) τ).over z)
       ((associatedTopology B S hS q τ).over (F.obj z)) :=
     inferInstanceAs ((Over.post (X := z) F).IsCocontinuous
@@ -113,15 +115,15 @@ theorem hasGlobalPresentation_over_of_modulePullbackSucc (B : BigFppfSite.{u}) (
 
 namespace FlatFppf
 
-attribute [local instance] GrothendieckTopology.hasSheafify_addCommGrpCat
-  GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat
+attribute [local instance] CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat
   isContinuous_inclusion_topology isCocontinuous_inclusion_topology
   AlgebraicGeometry.Stack.instHasPointwiseRightKanExtensionRingCat
   AlgebraicGeometry.Stack.instHasPointwiseRightKanExtensionAddCommGrpCat
 
 section BaseChange
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
   (hf : AlgebraicStacks.IsFlat B S hS f)
 
@@ -151,20 +153,20 @@ end BaseChange
 
 section Presentation
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 /-- The chosen cartesian arrow from the image of the final object `U/U` under the 1-morphism
 `y : (Sch/U) ⟶ 𝒳` to `y` lies over the identity of `U`, hence is an isomorphism. -/
 theorem isIso_primedSiteFunctorTerminalHom_hom (z : FlatFppf B S hS 𝒳) :
     IsIso (primedSiteFunctorTerminalHom B S hS 𝒳 z).hom := by
-  change IsIso (Functor.TwoYoneda.chosenLift 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
+  change IsIso (CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
     (𝒳.val.val.p.obj z.obj) (Functor.Fiber.mk (a := z.obj) rfl) (Over.mk (𝟙 _))).φ
   have : IsIso (Over.mk (𝟙 (𝒳.val.val.p.obj z.obj))).hom :=
     inferInstanceAs (IsIso (𝟙 (𝒳.val.val.p.obj z.obj)))
   exact Functor.IsStronglyCartesian.isIso_of_base_isIso 𝒳.val.val.p
     (f := (Over.mk (𝟙 (𝒳.val.val.p.obj z.obj))).hom)
-    (Functor.TwoYoneda.chosenLift 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
+    (CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
       (𝒳.val.val.p.obj z.obj) (Functor.Fiber.mk (a := z.obj) rfl) (Over.mk (𝟙 _))).φ
 
 /-- **`g_!ℋ` has a global presentation over every flat object over which `ℋ` has one**, at
@@ -175,23 +177,23 @@ of `(Sch/U)`; that module is `f^{-1}g_!ℋ`; and its presentation over `U/U` is 
 `f(U/U) ≅ z`. -/
 theorem hasGlobalPresentation_over_moduleLowerShriekSucc (z : FlatFppf B S hS 𝒳)
     (H : SheafOfModules.{u + 1} (subsiteRingStructureSheaf B S hS 𝒳))
-    (hH : (H.over z).HasGlobalPresentation) :
-    (((moduleLowerShriekSucc B S hS 𝒳).obj H).over z.obj).HasGlobalPresentation := by
+    (hH : (Stacks.SheafOfModules.HasGlobalPresentation (H.over z))) :
+    (Stacks.SheafOfModules.HasGlobalPresentation (((moduleLowerShriekSucc B S hS 𝒳).obj H).over z.obj)) := by
   let f := objectStackMap B S hS 𝒳 z.obj
   have hf : AlgebraicStacks.IsFlat B S hS f := z.property
   let T := 𝒳.val.val.p.obj z.obj
   let 𝒯 := schemeStack.{u, w} B S hS T
   let e' : FlatFppf B S hS 𝒯 := ⟨Over.mk (𝟙 T), flatObject_schemeStack_id.{u, w} B S hS T⟩
   have he' : IsTerminal e' := isTerminalFlatObjectSchemeStackId.{u, w} B S hS T
-  have hC : ((moduleSubsiteInverseImage B S hS f hf).obj H).HasGlobalPresentation := by
+  have hC : (Stacks.SheafOfModules.HasGlobalPresentation ((moduleSubsiteInverseImage B S hS f hf).obj H)) := by
     have := isContinuous_subsiteFunctor_topology B S hS f hf
     have := isCocontinuous_subsiteFunctor_topology B S hS f hf
     exact Stacks.SheafOfModules.hasGlobalPresentation_pushforward_of_isTerminal_succ
       (subsiteRingStructureSheaf B S hS 𝒳) he' (primedSiteFunctor B S hS f hf) z
       (primedSiteFunctorTerminalHom B S hS 𝒳 z)
       (eqToHom (subsiteRingStructureSheaf_inverseImageRing B S hS f hf).symm) H hH
-  have hD : ((moduleLowerShriekSucc B S hS 𝒯).obj
-      ((moduleSubsiteInverseImage B S hS f hf).obj H)).HasGlobalPresentation := by
+  have hD : (Stacks.SheafOfModules.HasGlobalPresentation ((moduleLowerShriekSucc B S hS 𝒯).obj
+      ((moduleSubsiteInverseImage B S hS f hf).obj H))) := by
     have := isContinuous_inclusion_topology B S hS 𝒯
     have := isCocontinuous_inclusion_topology B S hS 𝒯
     have : EssentiallySmall.{u} 𝒯.val.val.obj := essentiallySmall_obj_algebraicStack B S hS 𝒯
@@ -206,10 +208,10 @@ theorem hasGlobalPresentation_over_moduleLowerShriekSucc (z : FlatFppf B S hS �
     exact Stacks.SheafOfModules.hasGlobalPresentation_lowerShriek_of_isTerminal
       (topology B S hS 𝒯) (associatedTopology B S hS 𝒯.val.val.p B.topology)
       (objectProperty B S hS 𝒯).ι (ambientRingStructureSheaf B S hS 𝒯) he' Over.mkIdTerminal _ hC
-  have hE : ((AlgebraicGeometry.Stack.modulePullback.{u, u + 1, u, u + 1, u + 1, u} B S hS
+  have hE : (Stacks.SheafOfModules.HasGlobalPresentation ((AlgebraicGeometry.Stack.modulePullback.{u, u + 1, u, u + 1, u + 1, u} B S hS
       𝒯.val.val.p 𝒳.val.val.p 𝒯.val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
       f.hom.hom.toFunctor f.hom.hom.w B.topology le_rfl).obj
-        ((moduleLowerShriekSucc B S hS 𝒳).obj H)).HasGlobalPresentation :=
+        ((moduleLowerShriekSucc B S hS 𝒳).obj H))) :=
     SheafOfModules.HasGlobalPresentation.of_iso
       ((moduleLowerShriekSuccBaseChangeIso B S hS f hf).app H).symm hD
   have := isIso_primedSiteFunctorTerminalHom_hom B S hS 𝒳 z
@@ -231,11 +233,11 @@ and over each of them `g_!ℋ` is globally presented
 (`AlgebraicGeometry.Stack.FlatFppf.hasGlobalPresentation_over_moduleLowerShriekSucc`). -/
 theorem isQuasicoherentOnSite_moduleLowerShriekSucc
     (H : SheafOfModules.{u + 1} (subsiteRingStructureSheaf B S hS 𝒳))
-    (hH : H.IsQuasicoherentOnSite) :
-    ((moduleLowerShriekSucc B S hS 𝒳).obj H).IsQuasicoherentOnSite := by
+    (hH : (IsQuasicoherentOnSite H)) :
+    (IsQuasicoherentOnSite ((moduleLowerShriekSucc B S hS 𝒳).obj H)) := by
   let M := (moduleLowerShriekSucc B S hS 𝒳).obj H
   let P : 𝒳.val.val.obj → Prop := fun z =>
-    ∃ hz : flatObject B S hS 𝒳.val z, (H.over ⟨z, hz⟩).HasGlobalPresentation
+    ∃ hz : flatObject B S hS 𝒳.val z, (Stacks.SheafOfModules.HasGlobalPresentation (H.over ⟨z, hz⟩))
   have hP : ∀ x, flatObject B S hS 𝒳.val x →
       Sieve.ofObjects (fun z : {z // flatObject B S hS 𝒳.val z ∧ P z} => z.val) x ∈
         AlgebraicGeometry.Stack.fppfTopology B S hS 𝒳.val x := by
@@ -265,3 +267,4 @@ theorem isQuasicoherentOnSite_moduleLowerShriekSucc
 end Presentation
 
 end AlgebraicGeometry.Stack.FlatFppf
+end Stacks

@@ -32,15 +32,17 @@ of `X`, so the hypothesis is item (3) of
 * [Stacks Project, Tag 081W](https://stacks.math.columbia.edu/tag/081W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The chart hypothesis: the base change of `π` along every affine étale chart `V ⟶ X` is
 represented by an affine scheme `W`, with `p : W ⟶ F` and `q : W ⟶ V` forming a cartesian square
@@ -70,3 +72,4 @@ theorem isAffineHom_of_affineChart {X : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -79,36 +79,38 @@ Nothing else of Stacks 0AQI is hypothesised.
 * [Stacks Project, Tag 0APT](https://stacks.math.columbia.edu/tag/0APT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 section CountablyIndexed
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A closed immersion of fppf sheaves is representable and affine: a closed immersion of
 schemes is affine, and the relative property only has to be compared stage by stage. -/
 private theorem relative_isAffineHom_of_isClosedImmersion {X Y : FppfSheaf B S hS} (f : Y ⟶ X)
     (hf : IsClosedImmersion B S hS f) :
-    (MorphismProperty.inverseImage (@IsAffineHom.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) f := by
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) f := by
   have hle : MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS) ≤
-      MorphismProperty.inverseImage (@IsAffineHom.{u} : MorphismProperty Scheme.{u})
+      MorphismProperty.inverseImage (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS) := by
     intro U V g hg
     change AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map g) at hg
-    change IsAffineHom ((BigFppfOver.toScheme B S hS).map g)
-    exact (isClosedImmersion_iff_isAffineHom.mp hg).1
+    change AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map g)
+    exact (AlgebraicGeometry.isClosedImmersion_iff_isAffineHom.mp hg).1
   exact MorphismProperty.relative_monotone
-    (F := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) hle f
+    (F := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) hle f
     (isClosedImmersionInto_of_isClosedImmersion B S hS f hf)
 
 /-- **Stacks 0AQI**, the first conclusion. The source of a closed immersion of fppf sheaves over
@@ -128,7 +130,7 @@ end CountablyIndexed
 
 section Correspondence
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Conjugating a closed immersion of fppf sheaves by isomorphisms of its source and target
 leaves a closed immersion: the conjugate is a base change of the original along an isomorphism,
@@ -179,7 +181,7 @@ end Correspondence
 
 section Quotient
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A C : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
   [CommRing C] [TopologicalSpace C] [IsTopologicalRing C] [IsLinearTopology C C]
 
@@ -214,7 +216,7 @@ end Quotient
 
 section Combined
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] sheaf_hasColimits
 
@@ -267,3 +269,4 @@ end Combined
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

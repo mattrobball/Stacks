@@ -57,15 +57,17 @@ uses of `IsUnit c`.
 * [Stacks Project, Tag 02SL](https://stacks.math.columbia.edu/tag/02SL)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TensorProduct
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] chartMeromorphicAlgebra
 attribute [local instance] meromorphicSectionModuleRingedSiteModule
@@ -73,7 +75,7 @@ attribute [local instance] tensorChartModule
 attribute [local instance] tensorChartMeromorphicAlgebra
 attribute [local instance] tensorChartMeromorphicSectionModule
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hwa : ∀ z ∈ weaklyAssociatedPointsOfSpace B S hS (⟨X, hX⟩ : AlgebraicSpaces B S hS),
       localRingDimension B S hS z = 0)
@@ -122,8 +124,8 @@ restriction maps of the meromorphic sections carry a pure tensor to the tensor o
 restrictions.  The affine charts over `V` cover it, so the two sides agree.
 
 No freeness of `e` or of `f` is used, and `V` need not be affine. -/
-theorem eval_meromorphicSectionTensor_eq_tmul (hLqc : L.IsQuasicoherentOnSite)
-    (hNqc : N.IsQuasicoherentOnSite) (V : SmallEtale B S hS X)
+theorem eval_meromorphicSectionTensor_eq_tmul (hLqc : (SheafOfModules.IsQuasicoherentOnSite L))
+    (hNqc : (SheafOfModules.IsQuasicoherentOnSite N)) (V : SmallEtale B S hS X)
     (e : (W : SmallEtale B S hS X) → (W ⟶ V) → L.val.obj (op W))
     (f : (W : SmallEtale B S hS X) → (W ⟶ V) → N.val.obj (op W))
     (hecompat : ∀ (W W' : SmallEtale B S hS X) (k : W ⟶ V) (g : W' ⟶ W),
@@ -235,7 +237,7 @@ restricted generator is still free, so the coefficients `r · a · b` agree ther
 (`AlgebraicGeometry.Space.mul_right_cancel_of_isRegularMeromorphicSection`).  Separatedness of
 `𝒦_X` gives the equality over the chart. -/
 theorem injective_smul_eval_meromorphicSectionTensor_of_generators
-    (hLqc : L.IsQuasicoherentOnSite) (hNqc : N.IsQuasicoherentOnSite)
+    (hLqc : (SheafOfModules.IsQuasicoherentOnSite L)) (hNqc : (SheafOfModules.IsQuasicoherentOnSite N))
     (hsreg : IsRegularMeromorphicSection.{u, u} B S hS X hX L s)
     (htreg : IsRegularMeromorphicSection.{u, u} B S hS X hX N t)
     (V : SmallEtale B S hS X)
@@ -356,7 +358,7 @@ the two covering sieves is still a covering sieve.  Injectivity over the members
 sieve gives injectivity over the chart
 (`AlgebraicGeometry.Space.injective_smul_eval_of_sieve`). -/
 theorem isRegularMeromorphicSection_meromorphicSectionTensor
-    (hLqc : L.IsQuasicoherentOnSite) (hNqc : N.IsQuasicoherentOnSite)
+    (hLqc : (SheafOfModules.IsQuasicoherentOnSite L)) (hNqc : (SheafOfModules.IsQuasicoherentOnSite N))
     (hL : IsInvertibleModule (B := B) ⟨X, hX⟩ L)
     (hNinv : IsInvertibleModule (B := B) ⟨X, hX⟩ N)
     (hsreg : IsRegularMeromorphicSection.{u, u} B S hS X hX L s)
@@ -391,3 +393,4 @@ theorem isRegularMeromorphicSection_meromorphicSectionTensor
 end AlgebraicGeometry.Space
 
 end
+end Stacks

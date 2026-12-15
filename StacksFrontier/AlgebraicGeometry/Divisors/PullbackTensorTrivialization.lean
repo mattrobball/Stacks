@@ -85,12 +85,12 @@ The restriction map in the definition of `AlgebraicGeometry.Scheme.Modules.pullb
 the identity there, so the scheme-level pullback of a section agrees with the ringed-space
 `Stacks.RingedSpace.pullbackUnit` that the canonicality clause of [Stacks, Tag 01CD] is stated
 for. -/
-theorem pullbackSectionHom_preimage_self {T Y : Scheme.{u}} (q : T ⟶ Y) (M : Y.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.pullbackSectionHom_preimage_self {T Y : Scheme.{u}} (q : T ⟶ Y) (M : Y.Modules)
     (V : Y.Opens) (a : Γ(M, V)) :
-    pullbackSectionHom q M V (q ⁻¹ᵁ V) le_rfl a =
+    Stacks.AlgebraicGeometry.pullbackSectionHom q M V (q ⁻¹ᵁ V) le_rfl a =
       Stacks.RingedSpace.pullbackUnit q.toLRSHom.toShHom M (op V) a := by
-  change Scheme.Modules.pullbackSection q M V (q ⁻¹ᵁ V) le_rfl a = _
-  unfold Scheme.Modules.pullbackSection
+  change Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection q M V (q ⁻¹ᵁ V) le_rfl a = _
+  unfold Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection
   have hid : (homOfLE (le_refl (q ⁻¹ᵁ V))).op = 𝟙 (op (q ⁻¹ᵁ V)) := Subsingleton.elim _ _
   rw [hid]
   simp
@@ -112,16 +112,16 @@ theorem pullbackTensorSection_resTop (w : Γ(Stacks.Divisors.tensorModules A B, 
         (pullbackTensorSection q A B w) =
       Scheme.Modules.Hom.app
         (Stacks.AlgebraicGeometry.ModuleLimits.pullbackTensorIso q A B).hom (q ⁻¹ᵁ V)
-        (pullbackSectionHom q (Stacks.Divisors.tensorModules A B) V (q ⁻¹ᵁ V) le_rfl
+        (AlgebraicGeometry.pullbackSectionHom q (Stacks.Divisors.tensorModules A B) V (q ⁻¹ᵁ V) le_rfl
           ((Stacks.Divisors.tensorModules A B).presheaf.map (homOfLE le_top).op w)) :=
   (PresheafOfModules.naturality_apply
         (Stacks.AlgebraicGeometry.ModuleLimits.pullbackTensorIso q A B).hom.val
         (homOfLE (le_top : q ⁻¹ᵁ V ≤ ⊤)).op
-        (pullbackGlobalSections q (Stacks.Divisors.tensorModules A B) w)).symm.trans
+        (AlgebraicGeometry.pullbackGlobalSections q (Stacks.Divisors.tensorModules A B) w)).symm.trans
     (congrArg
       (fun z => Scheme.Modules.Hom.app
         (Stacks.AlgebraicGeometry.ModuleLimits.pullbackTensorIso q A B).hom (q ⁻¹ᵁ V) z)
-      (pullbackSectionHom_resTop q (Stacks.Divisors.tensorModules A B) V w).symm)
+      (AlgebraicGeometry.pullbackSectionHom_resTop q (Stacks.Divisors.tensorModules A B) V w).symm)
 
 /-- **The comparison of [Stacks, Tag 01CD] carries the pullback of a product of two sections
 over an open to the product of their pullbacks.** This is
@@ -133,16 +133,16 @@ ringed-space one. -/
 theorem pullbackSectionHom_tensorSectionsAt (a : Γ(A, V)) (b : Γ(B, V)) :
     Scheme.Modules.Hom.app
         (Stacks.AlgebraicGeometry.ModuleLimits.pullbackTensorIso q A B).hom (q ⁻¹ᵁ V)
-        (pullbackSectionHom q (Stacks.Divisors.tensorModules A B) V (q ⁻¹ᵁ V) le_rfl
+        (AlgebraicGeometry.pullbackSectionHom q (Stacks.Divisors.tensorModules A B) V (q ⁻¹ᵁ V) le_rfl
           (Stacks.Divisors.tensorSection A B V a b)) =
       Stacks.Divisors.tensorSection ((Scheme.Modules.pullback q).obj A)
         ((Scheme.Modules.pullback q).obj B) (q ⁻¹ᵁ V)
-        (pullbackSectionHom q A V (q ⁻¹ᵁ V) le_rfl a)
-        (pullbackSectionHom q B V (q ⁻¹ᵁ V) le_rfl b) := by
+        (AlgebraicGeometry.pullbackSectionHom q A V (q ⁻¹ᵁ V) le_rfl a)
+        (AlgebraicGeometry.pullbackSectionHom q B V (q ⁻¹ᵁ V) le_rfl b) := by
   have key : ∀ (M : Y.Modules) (x : Γ(M, V)),
-      pullbackSectionHom q M V (q ⁻¹ᵁ V) le_rfl x =
+      AlgebraicGeometry.pullbackSectionHom q M V (q ⁻¹ᵁ V) le_rfl x =
         Stacks.RingedSpace.pullbackUnit q.toLRSHom.toShHom M (op V) x :=
-    fun M x => pullbackSectionHom_preimage_self q M V x
+    fun M x => AlgebraicGeometry.pullbackSectionHom_preimage_self q M V x
   rw [key A a, key B b]
   exact (congrArg
       (fun z => PresheafOfModules.Hom.app
@@ -191,16 +191,16 @@ theorem exists_pullbackTensorTrivialization
     have h := eq_smul_symm_one (tensorTrivialization L₁ L₂ hV u₁ u₂)
       ((tensorModules L₁ L₂).presheaf.map (homOfLE le_top).op s)
     rwa [tensorTrivialization_symm_apply, one_smul] at h
-  have hpb : pullbackSectionHom q (tensorModules L₁ L₂) V (q ⁻¹ᵁ V) le_rfl
+  have hpb : AlgebraicGeometry.pullbackSectionHom q (tensorModules L₁ L₂) V (q ⁻¹ᵁ V) le_rfl
         ((tensorModules L₁ L₂).presheaf.map (homOfLE le_top).op s) =
       (q.appLE V (q ⁻¹ᵁ V) le_rfl).hom
           (tensorTrivialization L₁ L₂ hV u₁ u₂
             ((tensorModules L₁ L₂).presheaf.map (homOfLE le_top).op s)) •
-        pullbackSectionHom q (tensorModules L₁ L₂) V (q ⁻¹ᵁ V) le_rfl
+        AlgebraicGeometry.pullbackSectionHom q (tensorModules L₁ L₂) V (q ⁻¹ᵁ V) le_rfl
           (tensorSection L₁ L₂ V (u₁.symm 1) (u₂.symm 1)) :=
     (congrArg
-        (fun z => pullbackSectionHom q (tensorModules L₁ L₂) V (q ⁻¹ᵁ V) le_rfl z) hs).trans
-      (pullbackSectionHom_smul q (tensorModules L₁ L₂) V (q ⁻¹ᵁ V) le_rfl _ _)
+        (fun z => AlgebraicGeometry.pullbackSectionHom q (tensorModules L₁ L₂) V (q ⁻¹ᵁ V) le_rfl z) hs).trans
+      (AlgebraicGeometry.pullbackSectionHom_smul q (tensorModules L₁ L₂) V (q ⁻¹ᵁ V) le_rfl _ _)
   refine (Stacks.PullbackTensorIso.pullbackTensorSection_resTop q L₁ L₂ V s).trans ?_
   refine (congrArg
       (fun z => Scheme.Modules.Hom.app

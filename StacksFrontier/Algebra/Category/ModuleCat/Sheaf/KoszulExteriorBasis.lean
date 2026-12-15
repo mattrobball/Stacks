@@ -99,7 +99,7 @@ variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) Comm
 `ULift (Fin r)` because `SheafOfModules.free` takes its index type in the module universe. -/
 noncomputable abbrev koszulFreeSheaf (Osharp : Sheaf (Opens.grothendieckTopology ↥X)
     CommRingCat.{u}) (r : ℕ) :
-    SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp) :=
+    SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) :=
   SheafOfModules.free (ULift.{u} (Fin r))
 
 variable {r : ℕ}

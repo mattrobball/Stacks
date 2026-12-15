@@ -58,7 +58,7 @@ callers actually use.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Functor Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

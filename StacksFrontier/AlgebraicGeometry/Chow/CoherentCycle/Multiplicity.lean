@@ -76,7 +76,7 @@ delta-dimension at most `k` has finite length over the local ring of the scheme.
 the point is the generic point of an irreducible component, and off the support the stalk is
 zero. -/
 theorem isFiniteLength_stalk_of_relativeDimension_eq (C : ChowSituation.{u}) (f : X ⟶ C.S)
-    [LocallyOfFiniteType f] (F : X.Modules) [F.IsCoherent] {k : ℤ}
+    [LocallyOfFiniteType f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] {k : ℤ}
     (hFk : schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ f) ≤ (k : EInt)) {x : X}
     (hx : relativeDimension C.dimensionFunction f x = k) :
     IsFiniteLength (X.presheaf.stalk x) (F.presheaf.stalk x) := by

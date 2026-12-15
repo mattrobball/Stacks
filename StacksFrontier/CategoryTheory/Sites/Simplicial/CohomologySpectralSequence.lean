@@ -118,9 +118,10 @@ carries the `@[stacks 09WJ]` attributes.
 * [Stacks Project, Tag 0132](https://stacks.math.columbia.edu/tag/0132)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped Simplicial
 
 universe u
@@ -200,7 +201,7 @@ abbrev sectionsDoubleComplex :
 /-- **The spectral sequence of the double complex `A^{q,p} = Γ(C_p, Z^q_p)`**: the spectral
 sequence of the filtration of its total complex by the second, simplicial, coordinate. -/
 abbrev sectionsSpectralSequence : CohomologicalSpectralSequence Ab.{u} 0 :=
-  (S.sectionsDoubleComplex Z).spectralSequence₂
+  (HomologicalComplex₂.spectralSequence₂ (S.sectionsDoubleComplex Z))
 
 /-- **The first page of the spectral sequence is the cohomology of the columns**, `E_1^{p,q} =
 H^q(A^{•,p})`. This is Stacks 0130 (4) for the double complex `A^{q,p} = Γ(C_p, Z^q_p)`. -/
@@ -315,8 +316,8 @@ theorem sectionsSpectralSequence_abutsTo_total (hZ : ∀ q : ℤ, q < 0 → IsZe
     SpectralSequence.AbutsTo (S.sectionsSpectralSequence Z)
       (fun n => ((S.sectionsDoubleComplex Z).total (ComplexShape.up ℤ)).homology n) :=
   CochainComplex.Filtered.abutsTo_of_isDegreewiseFinite
-    (S.sectionsDoubleComplex Z).totalFiltration₂
-    (fun p n => (S.sectionsDoubleComplex Z).stepSubobject (fun (_ : ℤ) j => j) p n)
+    (HomologicalComplex₂.totalFiltration₂ (S.sectionsDoubleComplex Z))
+    (fun p n => (HomologicalComplex₂.stepSubobject (S.sectionsDoubleComplex Z) (fun (_ : ℤ) j => j) p n))
     (fun _ _ => (Subobject.mk_arrow _).symm) _ (fun _ _ _ => rfl) _ (fun _ _ _ => rfl) _
     (HomologicalComplex₂.pageIso₂ _)
     (HomologicalComplex₂.isDegreewiseFinite_totalFiltration₂ _
@@ -347,7 +348,7 @@ theorem sectionsProductDoubleComplex_X_X (p : ℕ) (q : ℤ) :
 /-- **The product totalization `Tot_π(A^{•,•})` of `A^{p,q} = Γ(C_p, Z^q_p)`**, with
 `Tot_π^n = ∏_{p + q = n} Γ(C_p, Z^q_p)`: the complex of Stacks 0H0V. -/
 abbrev sectionsProductTotal : CochainComplex Ab.{u} ℤ :=
-  (S.sectionsProductDoubleComplex Z).productTotal
+  (HomologicalComplex₂.productTotal (S.sectionsProductDoubleComplex Z))
 
 /-- **Stacks 0H0V**, the spectral sequence. For a cochain complex `Z^•` of abelian sheaves on
 the total site of a simplicial-site situation, with no boundedness hypothesis, the filtration
@@ -360,7 +361,7 @@ spectral sequence the source constructs; as in the source, no convergence is ass
 product totalization, for a complex that is not bounded below; the identification of the first
 page with `H^q(C_p, K_p)` is not carried"]
 def sectionsProductSpectralSequence : CohomologicalSpectralSequence Ab.{u} 0 :=
-  (S.sectionsProductDoubleComplex Z).productTotalColumnSpectralSequence
+  (HomologicalComplex₂.productTotalColumnSpectralSequence (S.sectionsProductDoubleComplex Z))
 
 /-- **`E_0^{p,q} = Γ(C_p, Z^q_p)`**: the zeroth page of the spectral sequence of Stacks 0H0V is
 the complex of sections over `C_p` of the restriction of `Z^q`.
@@ -372,7 +373,7 @@ The isomorphism is pinned by
 def sectionsProductSpectralSequenceZeroPageIso (p : ℕ) (q : ℤ) :
     ((S.sectionsProductSpectralSequence Z).page 0 le_rfl).X ((p : ℤ), q) ≅
       (S.componentSectionsFunctor ⦋p⦌).obj (Z.X q) :=
-  (S.sectionsProductDoubleComplex Z).productTotalColumnZeroPageIso p q
+  (HomologicalComplex₂.productTotalColumnZeroPageIso (S.sectionsProductDoubleComplex Z) p q)
 
 /-- **`E_1^{p,q} = H^q(Γ(C_p, Z^•_p))`**: the first page of the spectral sequence of Stacks 0H0V
 is the `q`-th cohomology of the complex of sections over `C_p` of the restriction of `Z^•`,
@@ -382,10 +383,11 @@ def sectionsProductSpectralSequenceOnePageIso (p : ℕ) (q : ℤ) :
     ((S.sectionsProductSpectralSequence Z).page 1 zero_le_one).X ((p : ℤ), q) ≅
       (((S.componentSectionsFunctor ⦋p⦌).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj Z).homology q :=
-  (S.sectionsProductDoubleComplex Z).productTotalColumnOnePageIso p q
+  (HomologicalComplex₂.productTotalColumnOnePageIso (S.sectionsProductDoubleComplex Z) p q)
 
 end Unbounded
 
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

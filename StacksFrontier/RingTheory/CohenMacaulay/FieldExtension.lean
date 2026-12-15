@@ -95,7 +95,7 @@ open scoped TensorProduct
 
 namespace Stacks.CohenMacaulayTensor
 
-open Module RingTheory.Sequence
+open _root_.Module _root_.RingTheory.Sequence
 
 /-- A ring all of whose local rings `R_𝔭` are Cohen–Macaulay in the sense of Definition 00NF,
 `depth_{𝔭R_𝔭}(R_𝔭) = dim R_𝔭`, is a Cohen–Macaulay ring in the sense of Definition 0AAH, that is
@@ -123,7 +123,7 @@ private alias depth_bot := Module.depth_bot_eq_zero
 
 /-- A field is a Cohen–Macaulay local ring: both its depth and its dimension are `0`. -/
 private alias isMaximalCohenMacaulay_self_of_isField :=
-  _root_.isMaximalCohenMacaulay_self_of_isField
+  Stacks.isMaximalCohenMacaulay_self_of_isField
 
 /-- Along an integral algebra map the height of a prime is at most the height of its contraction:
 `Spec` of an integral algebra is strictly monotone on prime spectra, by
@@ -410,10 +410,10 @@ is of finite type as a field extension. Then `K ⊗[k] L` is a Noetherian Cohen�
 of the ring (Definition 00NC) is `Module.IsCohenMacaulay R R` for `R = K ⊗[k] L`, the notion of
 tag 0AAH for `R` over itself, which at each prime is Cohen-Macaulayness of `R_𝔭`. See the module
 docstring.", ega "IV 6.7.1.1"]
-public theorem Algebra.TensorProduct.isNoetherianRing_and_isCohenMacaulay_of_essFiniteType
+public theorem _root_.Stacks.Algebra.TensorProduct.isNoetherianRing_and_isCohenMacaulay_of_essFiniteType
     (k K L : Type*) [Field k] [Field K] [Field L] [Algebra k K] [Algebra k L]
     (h : Algebra.EssFiniteType k K ∨ Algebra.EssFiniteType k L) :
-    IsNoetherianRing (K ⊗[k] L) ∧ Module.IsCohenMacaulay (K ⊗[k] L) (K ⊗[k] L) :=
+    IsNoetherianRing (K ⊗[k] L) ∧ Stacks.Module.IsCohenMacaulay (K ⊗[k] L) (K ⊗[k] L) :=
   Stacks.CohenMacaulayTensor.solution k K L h
 
 
@@ -475,9 +475,9 @@ through the `S`-algebra form `Ideal.Fiber.algEquivAux₂` rather than the `S_�
 
 namespace Stacks.CohenMacaulay.BaseFieldExtension
 
-open IsLocalRing RingTheory.Sequence
+open _root_.IsLocalRing _root_.RingTheory.Sequence
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 attribute [local instance] Localization.AtPrime.algebraOfLiesOver
@@ -504,11 +504,11 @@ lemma depth_eq_depth_map {A B : Type*} [CommRing A] [CommRing B] {f : A →+* B}
     (hf : Function.Surjective f) (I : Ideal A) {M N : Type*} [AddCommGroup M] [Module A M]
     [AddCommGroup N] [Module B N] (l : M ≃+ N) (hl : ∀ (a : A) (x : M), l (a • x) = f a • l x) :
     Module.depth A I M = Module.depth B (I.map f) N := by
-  have hreg : ∀ rs : List A, IsRegular M rs ↔ IsRegular N (rs.map f) := fun rs =>
+  have hreg : ∀ rs : List A, RingTheory.Sequence.IsRegular M rs ↔ RingTheory.Sequence.IsRegular N (rs.map f) := fun rs =>
     l.isRegular_congr <| List.forall₂_map_right_iff.mpr <|
       List.forall₂_same.mpr fun a _ x => hl a x
-  have hset : List.map f '' {rs : List A | (∀ r ∈ rs, r ∈ I) ∧ IsRegular M rs}
-      = {ss : List B | (∀ s ∈ ss, s ∈ I.map f) ∧ IsRegular N ss} := by
+  have hset : List.map f '' {rs : List A | (∀ r ∈ rs, r ∈ I) ∧ RingTheory.Sequence.IsRegular M rs}
+      = {ss : List B | (∀ s ∈ ss, s ∈ I.map f) ∧ RingTheory.Sequence.IsRegular N ss} := by
     ext ss
     simp only [Set.mem_image, Set.mem_ofPred_eq]
     refine ⟨?_, fun ⟨hI, hss⟩ => ?_⟩
@@ -780,7 +780,7 @@ it along `s ↦ 1 ⊗ s`. Then the local ring `S_𝔮` is Cohen–Macaulay, that
   along `Algebra.TensorProduct.includeRight`, there being no `Algebra S (K ⊗[k] S)` instance; \
   and `IsNoetherianRing (K ⊗[k] S)` is not assumed, being a consequence by Tag 045I. See the \
   module docstring.", ega "IV 6.7.1" "(i), CM, affine", ega "IV 6.7.1.1" "more general"]
-public theorem Algebra.TensorProduct.isMaximalCohenMacaulay_self_iff_of_essFiniteType
+public theorem _root_.Stacks.Algebra.TensorProduct.isMaximalCohenMacaulay_self_iff_of_essFiniteType
     {k S : Type*} [Field k] [CommRing S] [Algebra k S] [IsNoetherianRing S]
     {K : Type*} [Field K] [Algebra k K] [Algebra.EssFiniteType k K]
     (q : Ideal S) [q.IsPrime] (qK : Ideal (K ⊗[k] S)) [qK.IsPrime]
@@ -788,6 +788,6 @@ public theorem Algebra.TensorProduct.isMaximalCohenMacaulay_self_iff_of_essFinit
     (Sq : Type*) [CommRing Sq] [Algebra S Sq] [IsLocalization.AtPrime Sq q] [IsLocalRing Sq]
     (SKqK : Type*) [CommRing SKqK] [Algebra (K ⊗[k] S) SKqK]
     [IsLocalization.AtPrime SKqK qK] [IsLocalRing SKqK] :
-    Module.IsMaximalCohenMacaulay Sq Sq ↔ Module.IsMaximalCohenMacaulay SKqK SKqK :=
+    Stacks.Module.IsMaximalCohenMacaulay Sq Sq ↔ Stacks.Module.IsMaximalCohenMacaulay SKqK SKqK :=
   Stacks.CohenMacaulay.BaseFieldExtension.solution (K := K) (S := S) (k := k) q qK hqK Sq SKqK
 

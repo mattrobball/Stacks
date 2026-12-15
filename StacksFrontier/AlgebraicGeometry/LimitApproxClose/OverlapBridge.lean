@@ -70,17 +70,19 @@ The index category is free — objects in `w`, morphisms in `v`, schemes in `u`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe v w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Moving a cone along a morphism of the vertex -/
 
 /-- A cone re-based along a morphism into its vertex. -/
-noncomputable def coneExtend {J : Type w} [Category.{v} J] {D : J ⥤ Scheme.{u}} (c : Cone D)
-    {X : Scheme.{u}} (e : X ⟶ c.pt) : (Functor.const J).obj X ⟶ D where
+noncomputable def coneExtend {J : Type w} [Category.{v} J] {D : J ⥤ AlgebraicGeometry.Scheme.{u}} (c : Cone D)
+    {X : AlgebraicGeometry.Scheme.{u}} (e : X ⟶ c.pt) : (Functor.const J).obj X ⟶ D where
   app j := e ≫ c.π.app j
   naturality {j k} u := by
     refine (Category.id_comp _).trans ?_
@@ -90,26 +92,27 @@ noncomputable def coneExtend {J : Type w} [Category.{v} J] {D : J ⥤ Scheme.{u}
 /-- The leg of the re-based cone `AlgebraicGeometry.coneExtend c e` at `j` is `e` followed by the
 leg of `c` at `j`. -/
 @[simp]
-lemma coneExtend_app {J : Type w} [Category.{v} J] {D : J ⥤ Scheme.{u}} (c : Cone D)
-    {X : Scheme.{u}} (e : X ⟶ c.pt) (j : J) : (coneExtend c e).app j = e ≫ c.π.app j := rfl
+lemma coneExtend_app {J : Type w} [Category.{v} J] {D : J ⥤ AlgebraicGeometry.Scheme.{u}} (c : Cone D)
+    {X : AlgebraicGeometry.Scheme.{u}} (e : X ⟶ c.pt) (j : J) : (coneExtend c e).app j = e ≫ c.π.app j := rfl
 
 /-- A cone re-based along an isomorphism of the vertex is limiting if the original was. -/
-noncomputable def isLimitConeExtend {J : Type w} [Category.{v} J] {D : J ⥤ Scheme.{u}}
-    {c : Cone D} (hc : IsLimit c) {X : Scheme.{u}} (e : X ≅ c.pt) :
+noncomputable def isLimitConeExtend {J : Type w} [Category.{v} J] {D : J ⥤ AlgebraicGeometry.Scheme.{u}}
+    {c : Cone D} (hc : IsLimit c) {X : AlgebraicGeometry.Scheme.{u}} (e : X ≅ c.pt) :
     IsLimit (Cone.mk X (coneExtend c e.hom)) :=
   IsLimit.ofIsoLimit hc (Cone.ext e.symm fun _ ↦ (Iso.inv_hom_id_assoc e _).symm)
 
 /-! ### The two guises of the overlap -/
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
-variable (S : Scheme.{u})
+variable (S : AlgebraicGeometry.Scheme.{u})
 
 /-- The action of `AlgebraicGeometry.Scheme.homOfLE` on the underlying point, at the spelling the
 pointwise arguments below meet. -/
-lemma homOfLE_coe {U V : S.Opens} (e : U ≤ V) (x : (U : Scheme.{u})) :
+lemma homOfLE_coe {U V : S.Opens} (e : U ≤ V) (x : (U : AlgebraicGeometry.Scheme.{u})) :
     ((S.homOfLE e) x).val = x.val :=
-  congrArg (fun k : (U : Scheme.{u}) ⟶ S ↦ k x) (S.homOfLE_ι e)
+  congrArg (fun k : (U : AlgebraicGeometry.Scheme.{u}) ⟶ S ↦ k x) (S.homOfLE_ι e)
 
 /-- The image of `S.homOfLE e` for `e : U ≤ V` is the inverse image of `Y` when `U ⊆ Y` and `U`
 is exactly the part of `V` inside `Y`. -/
@@ -118,9 +121,9 @@ private lemma opensRange_homOfLE_eq_preimage {U V Y : S.Opens} (e : U ≤ V) (hY
   refine le_antisymm (fun x hx ↦ ?_) (fun x hx ↦ ?_)
   · obtain ⟨z, rfl⟩ := hx
     change ((S.homOfLE e) z).val ∈ Y
-    rw [S.homOfLE_coe]
+    rw [(AlgebraicGeometry.Scheme.homOfLE_coe S)]
     exact hY z.property
-  · exact ⟨⟨x.val, h _ x.property hx⟩, Subtype.ext (S.homOfLE_coe _ _)⟩
+  · exact ⟨⟨x.val, h _ x.property hx⟩, Subtype.ext ((AlgebraicGeometry.Scheme.homOfLE_coe S _ _))⟩
 
 variable (V Y : S.Opens)
 
@@ -139,18 +142,18 @@ lemma opensRange_homOfLE_inf_right :
 /-- **The overlap in its two guises.**  The intersection `V ⊓ Y`, an open of the ambient scheme,
 is isomorphic to `V.ι ⁻¹ᵁ Y`, an open of the scheme `V`. -/
 noncomputable def overlapIso :
-    ((V ⊓ Y : S.Opens) : Scheme.{u}) ≅ ((V.ι ⁻¹ᵁ Y : (V : Scheme.{u}).Opens) : Scheme.{u}) :=
+    ((V ⊓ Y : S.Opens) : AlgebraicGeometry.Scheme.{u}) ≅ ((V.ι ⁻¹ᵁ Y : (V : AlgebraicGeometry.Scheme.{u}).Opens) : AlgebraicGeometry.Scheme.{u}) :=
   (S.homOfLE (inf_le_left : V ⊓ Y ≤ V)).isoOpensRange ≪≫
-    (V : Scheme.{u}).isoOfEq (opensRange_homOfLE_inf_left S V Y)
+    (V : AlgebraicGeometry.Scheme.{u}).isoOfEq (opensRange_homOfLE_inf_left S V Y)
 
 /-- **The one equation the overlap isomorphism is used through.**  Composed with the inclusion of
 the overlap into `V`, it is the inclusion of `V ⊓ Y` into `V`. -/
 @[reassoc]
 lemma overlapIso_hom_ι :
-    (overlapIso S V Y).hom ≫ (V.ι ⁻¹ᵁ Y : (V : Scheme.{u}).Opens).ι =
+    (overlapIso S V Y).hom ≫ (V.ι ⁻¹ᵁ Y : (V : AlgebraicGeometry.Scheme.{u}).Opens).ι =
       S.homOfLE (inf_le_left : V ⊓ Y ≤ V) := by
-  rw [overlapIso, Iso.trans_hom, Category.assoc, Scheme.isoOfEq_hom_ι,
-    Scheme.Hom.isoOpensRange_hom_ι]
+  rw [overlapIso, Iso.trans_hom, Category.assoc, AlgebraicGeometry.Scheme.isoOfEq_hom_ι,
+    AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι]
 
 end Scheme
 
@@ -158,22 +161,22 @@ end Scheme
 
 section OverlapCone
 
-variable {S : Scheme.{u}} (V Y : S.Opens) {J : Type w} [Category.{v} J] {D : J ⥤ Scheme.{u}}
-  (p : (Functor.const J).obj ((V : Scheme.{u})) ⟶ D) (W : ∀ j, (D.obj j).Opens)
+variable {S : AlgebraicGeometry.Scheme.{u}} (V Y : S.Opens) {J : Type w} [Category.{v} J] {D : J ⥤ AlgebraicGeometry.Scheme.{u}}
+  (p : (Functor.const J).obj ((V : AlgebraicGeometry.Scheme.{u})) ⟶ D) (W : ∀ j, (D.obj j).Opens)
   (hW : ∀ ⦃j k : J⦄ (u : j ⟶ k), D.map u ⁻¹ᵁ W k = W j)
-  (hT : ∀ j, (Cone.mk ((V : Scheme.{u})) p).π.app j ⁻¹ᵁ W j = V.ι ⁻¹ᵁ Y)
+  (hT : ∀ j, (Cone.mk ((V : AlgebraicGeometry.Scheme.{u})) p).π.app j ⁻¹ᵁ W j = V.ι ⁻¹ᵁ Y)
 
 /-- **The cone over the overlap models, with vertex the overlap read as an open of the ambient
 scheme.** -/
 noncomputable def overlapCone :
-    (Functor.const J).obj ((V ⊓ Y : S.Opens) : Scheme.{u}) ⟶ compatibleOpensDiagram D W hW :=
-  coneExtend (compatibleOpensCone D (Cone.mk ((V : Scheme.{u})) p) W hW _ hT)
+    (Functor.const J).obj ((V ⊓ Y : S.Opens) : AlgebraicGeometry.Scheme.{u}) ⟶ compatibleOpensDiagram D W hW :=
+  coneExtend (compatibleOpensCone D (Cone.mk ((V : AlgebraicGeometry.Scheme.{u})) p) W hW _ hT)
     (Scheme.overlapIso S V Y).hom
 
 /-- The re-based overlap cone is limiting if the restricted cone was. -/
 noncomputable def isLimitOverlapCone
-    (hlim : IsLimit (compatibleOpensCone D (Cone.mk ((V : Scheme.{u})) p) W hW _ hT)) :
-    IsLimit (Cone.mk (((V ⊓ Y : S.Opens) : Scheme.{u})) (overlapCone V Y p W hW hT)) :=
+    (hlim : IsLimit (compatibleOpensCone D (Cone.mk ((V : AlgebraicGeometry.Scheme.{u})) p) W hW _ hT)) :
+    IsLimit (Cone.mk (((V ⊓ Y : S.Opens) : AlgebraicGeometry.Scheme.{u})) (overlapCone V Y p W hW hT)) :=
   isLimitConeExtend hlim (Scheme.overlapIso S V Y)
 
 /-- **The re-based overlap cone is compatible with the inclusion of the overlap into `V`.**  This
@@ -183,10 +186,11 @@ lemma overlapCone_app_comp_ι (j : J) :
       S.homOfLE (inf_le_left : V ⊓ Y ≤ V) ≫ p.app j := by
   refine (Category.assoc _ _ _).trans ?_
   refine (congrArg (fun m ↦ (Scheme.overlapIso S V Y).hom ≫ m)
-    (Scheme.Hom.resLE_comp_ι (p.app j) (hT j).ge)).trans ?_
+    (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι (p.app j) (hT j).ge)).trans ?_
   refine (Category.assoc _ _ _).symm.trans ?_
   exact congrArg (fun m ↦ m ≫ p.app j) (Scheme.overlapIso_hom_ι S V Y)
 
 end OverlapCone
 
 end AlgebraicGeometry
+end Stacks

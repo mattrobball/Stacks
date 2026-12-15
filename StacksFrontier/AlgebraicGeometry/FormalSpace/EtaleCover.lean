@@ -48,31 +48,33 @@ algebraic spaces take values in `Type (u + 1)`.
 * [Stacks Project, Tag 0AJ1](https://stacks.math.columbia.edu/tag/0AJ1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Étale morphisms of schemes are stable under base change along a morphism of the big fppf
 site of `S`, since that site's structure functor to schemes preserves fibre products. -/
 public instance inverseImage_etale_isStableUnderBaseChange :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
   ⟨fun hs hg ↦ MorphismProperty.IsStableUnderBaseChange.of_isPullback
-    (P := @Etale.{u}) (hs.map (BigFppfOver.toScheme B S hS)) hg⟩
+    (P := @AlgebraicGeometry.Etale.{u}) (hs.map (BigFppfOver.toScheme B S hS)) hg⟩
 
 /-- Surjective morphisms of schemes are stable under base change along a morphism of the big
 fppf site of `S`. -/
 public instance inverseImage_surjective_isStableUnderBaseChange :
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
   ⟨fun hs hg ↦ MorphismProperty.IsStableUnderBaseChange.of_isPullback
-    (P := @Surjective.{u}) (hs.map (BigFppfOver.toScheme B S hS)) hg⟩
+    (P := @AlgebraicGeometry.Surjective.{u}) (hs.map (BigFppfOver.toScheme B S hS)) hg⟩
 
 /-- Étaleness of morphisms of fppf sheaves with values in a larger universe is stable under
 composition. -/
@@ -94,7 +96,7 @@ public theorem isEtaleULift_precomp_iso
     {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)} (e : F ≅ G) (f : G ⟶ H)
     (hf : Space.IsEtaleULift.{u + 1} B S hS f) :
     Space.IsEtaleULift.{u + 1} B S hS (e.hom ≫ f) := by
-  let P := (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  let P := (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1})
   intro U φ hφ
   simpa only [Category.assoc] using
@@ -120,19 +122,19 @@ morphism of the site: this is Stacks 02KM applied after base change. -/
 private theorem relative_etale_of_comp_surjective_etale
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)}
     {U V : BigFppfOver B S hS} (χ : U ⟶ V)
-    [Surjective ((BigFppfOver.toScheme B S hS).map χ)]
-    [Etale ((BigFppfOver.toScheme B S hS).map χ)]
+    [AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map χ)]
+    [AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map χ)]
     (φ : (uliftYoneda.{u + 1}).obj V ⟶ X)
     (hrep : (uliftYoneda.{u + 1}).relativelyRepresentable φ)
-    (hφ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hφ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1})
         ((uliftYoneda.{u + 1}).map χ ≫ φ)) :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1}) φ := by
   classical
   let C := BigFppfOver B S hS
   let q := BigFppfOver.toScheme B S hS
-  let P := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) q
+  let P := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) q
   let _ : HasBinaryProducts C := hasBinaryProducts_of_hasTerminal_and_pullbacks C
   apply MorphismProperty.relative_of_snd (P := P) hrep
   intro A g
@@ -145,13 +147,13 @@ private theorem relative_etale_of_comp_surjective_etale
       ((uliftYoneda.{u + 1}).map χ ≫ φ) g :=
     (hpb.map (uliftYoneda.{u + 1})).flip.paste_vert
       (by rw [hrep.map_fst' g]; exact hrep.isPullback g)
-  let _ : Surjective (q.map (pullback.fst d χ)) :=
+  let _ : AlgebraicGeometry.Surjective (q.map (pullback.fst d χ)) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback (hpb.map q).flip
-      (show Surjective (q.map χ) from inferInstance)
-  let _ : Etale (q.map (pullback.fst d χ)) :=
-    Etale.etale_isStableUnderBaseChange.of_isPullback (hpb.map q).flip
-      (show Etale (q.map χ) from inferInstance)
-  let _ : Etale (q.map (pullback.fst d χ) ≫ q.map s) := q.map_comp _ _ ▸
+      (show AlgebraicGeometry.Surjective (q.map χ) from inferInstance)
+  let _ : AlgebraicGeometry.Etale (q.map (pullback.fst d χ)) :=
+    AlgebraicGeometry.Etale.etale_isStableUnderBaseChange.of_isPullback (hpb.map q).flip
+      (show AlgebraicGeometry.Etale (q.map χ) from inferInstance)
+  let _ : AlgebraicGeometry.Etale (q.map (pullback.fst d χ) ≫ q.map s) := q.map_comp _ _ ▸
     hφ.property g ((uliftYoneda.{u + 1}).map (pullback.snd d χ)) (pullback.fst d χ ≫ s) hcompPB
   exact Stacks.Etale.etale_of_comp_surjective_etale (q.map (pullback.fst d χ)) (q.map s)
 
@@ -165,16 +167,16 @@ private theorem isEtaleULift_of_targetChart
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)}
     (hG : Space.IsAlgebraicSpaceULift.{u + 1} B S hS G)
     (f : F ⟶ G) (V : BigFppfOver B S hS) (q : (uliftYoneda.{u + 1}).obj V ⟶ G)
-    (hqS : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hqS : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1}) q)
-    (hqE : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hqE : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1}) q)
     (hpb : Space.IsEtaleULift.{u + 1} B S hS (pullback.fst q f)) :
     Space.IsEtaleULift.{u + 1} B S hS f := by
   let Tsch := BigFppfOver.toScheme B S hS
-  let P := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) Tsch
+  let P := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Tsch
   let PP := P.relative (uliftYoneda.{u + 1})
-  let Q := MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u}) Tsch
+  let Q := MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Tsch
   let QQ := Q.relative (uliftYoneda.{u + 1})
   let _ : PP.IsStableUnderBaseChange := MorphismProperty.relative_isStableUnderBaseChange P
   let _ : QQ.IsStableUnderBaseChange := MorphismProperty.relative_isStableUnderBaseChange Q
@@ -193,8 +195,8 @@ private theorem isEtaleULift_of_targetChart
   let η := hχrep.fst φ
   have hW : IsPullback η ((uliftYoneda.{u + 1}).map χ) (pullback.snd q f) φ :=
     hχrep.isPullback φ
-  have _ : Surjective (Tsch.map χ) := hfstSurj.2 φ η χ hW
-  have _ : Etale (Tsch.map χ) := hfst.2 φ η χ hW
+  have _ : AlgebraicGeometry.Surjective (Tsch.map χ) := hfstSurj.2 φ η χ hW
+  have _ : AlgebraicGeometry.Etale (Tsch.map χ) := hfst.2 φ η χ hW
   have hηg : PP (η ≫ pullback.fst q f) :=
     hpb _ η (MorphismProperty.IsStableUnderBaseChange.of_isPullback hW.flip hφ)
   have hdesc : PP ((uliftYoneda.{u + 1}).map χ ≫ (φ ≫ f)) := by
@@ -302,3 +304,4 @@ theorem isEtaleULift_pullback_fst_comp
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

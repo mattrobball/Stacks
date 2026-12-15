@@ -68,7 +68,7 @@ def coyonedaFreeYonedaSheafIso (V : C) :
 /-- The free abelian sheaf on `h_V` is the one `CategoryTheory.Presheaf.freeAbelianSheaf`
 produces from `yoneda.obj V`, the spelling in which Stacks 01GE is stated. -/
 lemma freeYonedaSheaf_eq_freeAbelianSheaf_yoneda (V : C) :
-    freeYonedaSheaf J V = (Presheaf.freeAbelianSheaf J).obj (yoneda.obj V) :=
+    freeYonedaSheaf J V = (CategoryTheory.Presheaf.freeAbelianSheaf J).obj (yoneda.obj V) :=
   rfl
 
 end Stacks.Cohomology.CohomologyPresheaf
@@ -86,11 +86,11 @@ sections over `V`, and a complex of abelian sheaves with acyclic sections is acy
 
 This is the form of `CochainComplex.acyclic_of_acyclic_coyonedaComplex` which needs only the
 objects of the site, not every abelian sheaf. -/
-theorem acyclic_of_acyclic_coyonedaComplex_freeYoneda
+theorem _root_.Stacks.CategoryTheory.Sheaf.acyclic_of_acyclic_coyonedaComplex_freeYoneda
     (X : CochainComplex (Sheaf J AddCommGrpCat.{u}) ℤ)
-    (h : ∀ V : C, (CochainComplex.coyonedaComplex (freeYonedaSheaf J V) X).Acyclic) :
+    (h : ∀ V : C, (Stacks.CochainComplex.coyonedaComplex (freeYonedaSheaf J V) X).Acyclic) :
     X.Acyclic :=
-  acyclic_of_sectionwise J X fun U n =>
+  Stacks.CategoryTheory.Sheaf.acyclic_of_sectionwise J X fun U n =>
     (h U.unop n).of_iso ((NatIso.mapHomologicalComplex
       (coyonedaFreeYonedaSheafIso J U.unop) (ComplexShape.up ℤ)).app X)
 

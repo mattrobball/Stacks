@@ -123,7 +123,7 @@ public theorem ChartsCartesian.of_isPullback
       MorphismProperty.of_isPullback (hzero h) inferInstance
     have h₁ := AlgebraicGeometry.Proj.isOpenImmersion_map (hirr h) (hcharts h)
     rw [AlgebraicGeometry.Proj.opensRange_map (hirr h) (hcharts h),
-      IsOpenImmersion.opensRange_eq_preimage_opensRange (hzero h), chartToOpen_eq,
+      AlgebraicGeometry.IsOpenImmersion.opensRange_eq_preimage_opensRange (hzero h), chartToOpen_eq,
       Scheme.Hom.comp_preimage]
 
 /-! ### Tag 01NO for every situation, from the chart descent -/

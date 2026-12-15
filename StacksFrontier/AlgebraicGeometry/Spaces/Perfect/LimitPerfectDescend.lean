@@ -55,6 +55,7 @@ Stacks 07SF implies it, and the second form of the statement assumes that bound 
 * [Stacks Project, Lemma 75.10.8 (Tag 08HB)](https://stacks.math.columbia.edu/tag/08HB)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -64,19 +65,20 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 3000] Abelian.toPreadditive
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace DescentSituation
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : DescentSituation B S hS hZ I)
 
 /-- The condition on an algebraic space `y : Y ⟶ X₀` that `Y` is quasi-compact and
@@ -86,7 +88,7 @@ def PerfectObjectsDescendOver (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (y : Y ⟶ (D.stage D.base).obj) : Prop :=
   IsQuasiCompactSpace B S hS Y ∧ IsAbsolutelyQuasiSeparated B S hS hZ Y ∧
     ∀ (hY : IsAlgebraicSpace B S hS Y)
-      (Sys : PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) ⟨Y, hY⟩ D.Stages),
+      (Sys : CategoryTheory.PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) ⟨Y, hY⟩ D.Stages),
       D.BaseChangeData (ObjectProperty.homMk y) Sys → PerfectObjectsDescend Sys.proj
 
 /-- **Perfect objects descend over `X₀` itself**: `X₀` satisfies
@@ -157,3 +159,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

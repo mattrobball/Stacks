@@ -114,7 +114,7 @@ So the existence half of `hmodel` is not a hypothesis of anything: only the base
 is. -/
 theorem exists_pullback_rightDerived_iso_of_baseChangeIso (d : ℕ)
     (hbciso : ∀ (X₀ S₀ X' Y' : Scheme.{u}) (g₀ : X₀ ⟶ S₀), IsProper g₀ → IsAffine S₀ →
-      IsNoetherian S₀ → (∀ s : S₀, topologicalKrullDim (g₀.fiber s) ≤ (d : WithBot ℕ∞)) →
+      AlgebraicGeometry.IsNoetherian S₀ → (∀ s : S₀, topologicalKrullDim (g₀.fiber s) ≤ (d : WithBot ℕ∞)) →
       ∀ G₀ : X₀.Modules, G₀.IsFinitePresentation →
       ∀ (g' : X' ⟶ Y') (p : X' ⟶ X₀) (v : Y' ⟶ S₀), IsAffine Y' → IsPullback p g' g₀ v →
         Nonempty ((Scheme.Modules.pullback v).obj
@@ -172,9 +172,9 @@ theorem isFinitePresentation_rightDerived_of_topDegreeBaseChange
     (d : ℕ) (hdim : ∀ y : Y, topologicalKrullDim (f.fiber y) ≤ (d : WithBot ℕ∞))
     (F : X.Modules) [F.IsFinitePresentation]
     (hbc : ∀ (X₀ S₀ X' Y' : Scheme.{u}) (g₀ : X₀ ⟶ S₀), IsProper g₀ → IsAffine S₀ →
-      IsNoetherian S₀ → ∀ G₀ : X₀.Modules, G₀.IsFinitePresentation →
+      AlgebraicGeometry.IsNoetherian S₀ → ∀ G₀ : X₀.Modules, G₀.IsFinitePresentation →
       (∀ j : ℤ, (d : ℤ) < j → ∀ G' : X₀.Modules, G'.IsQuasicoherent →
-        IsZero (((Scheme.Modules.pushforward g₀).rightDerivedPlus j).obj G')) →
+        IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g₀) j)).obj G')) →
       ∀ (g' : X' ⟶ Y') (p : X' ⟶ X₀) (v : Y' ⟶ S₀), IsAffine Y' → IsPullback p g' g₀ v →
         (((Scheme.Modules.pushforward g').rightDerived d).obj
           ((Scheme.Modules.pullback p).obj G₀)).IsFinitePresentation) :

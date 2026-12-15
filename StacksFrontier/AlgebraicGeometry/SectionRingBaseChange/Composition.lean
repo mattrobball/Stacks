@@ -51,7 +51,7 @@ sheaf of the underlying ringed space, agree definitionally but not at the transp
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry TopologicalSpace Opposite
-open Stacks.TensorPowerPullback RingedSpaceModuleAdjunction
+open Stacks.TensorPowerPullback _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf.LaurentCongr (congrIso)
 open Stacks.AmpleProjectiveImmersion (tensorPowerModule)
 open Stacks.AlgebraicGeometry.ProjChartRatioPullbackLocalMul (hom_app_inv_app)

@@ -126,15 +126,17 @@ see `AtlasChartCountablyIndexed.lean`).
 * [Stacks Project, Tag 0CBA](https://stacks.math.columbia.edu/tag/0CBA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] sheaf_hasColimits
 
@@ -293,9 +295,9 @@ theorem isCompletedEtaleFiniteCoverOfChartMap_of_presentation
       formalSpectrumMap hRwa gprod := by
     rw [hgc, ← formalSpectrumMap_comp_eq hprodwa hRwa chOf gprod, ← Category.assoc, hiso,
       Category.id_comp]
-  have hls : Sheaf.IsLocallySurjective (Sigma.desc fun s ↦ p s ≫ eU.hom) := by
+  have hls : Sheaf.IsLocallySurjective (Limits.Sigma.desc fun s ↦ p s ≫ eU.hom) := by
     have := hWcover.2.2
-    have heq : (Sigma.desc fun s ↦ p s ≫ eU.hom) = Sigma.desc p ≫ eU.hom :=
+    have heq : (Limits.Sigma.desc fun s ↦ p s ≫ eU.hom) = Limits.Sigma.desc p ≫ eU.hom :=
       Sigma.hom_ext _ _ fun s ↦ by simp
     rw [heq]
     infer_instance
@@ -427,3 +429,4 @@ theorem exists_finite_affineEtaleRefinement_completedEtaleCover_of_sourceCover
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

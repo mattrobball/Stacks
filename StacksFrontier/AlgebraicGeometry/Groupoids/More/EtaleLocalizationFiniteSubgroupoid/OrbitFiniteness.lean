@@ -44,7 +44,8 @@ No new public definitions are introduced.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -791,3 +792,4 @@ lemma isIso_coprod_desc_sigma_option {ι : Type*} [Small.{u} ι] [Small.{u} (Opt
   infer_instance
 
 end AlgebraicGeometry.GroupoidScheme
+end Stacks

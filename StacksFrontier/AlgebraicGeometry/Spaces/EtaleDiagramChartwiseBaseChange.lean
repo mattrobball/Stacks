@@ -34,6 +34,7 @@ geometric point of `X'` comes from the affine quadruple of a chart of a surjecti
   lift to the affine quadruples of the charts of a surjective diagram.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
@@ -50,13 +51,14 @@ attribute [-instance] SheafOfModules.hasBinBiprod
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section ChartPoints
 
@@ -71,13 +73,13 @@ theorem incU'_apply_mem_range_chartQuadrupleι'
     (ch : BaseChangeChart ((BigFppfOver.toScheme B S hS).map f₀)
       ((BigFppfOver.toScheme B S hS).map g₀) ((BigFppfOver.toScheme B S hS).map f₀')
       ((BigFppfOver.toScheme B S hS).map g₀'))
-    (hpb : IsPullback g₀' f₀' f₀ g₀) (y : Spec ch.A') :
+    (hpb : IsPullback g₀' f₀' f₀ g₀) (y : AlgebraicGeometry.Spec ch.A') :
     ch.incU' y ∈ Set.range ((BigFppfOver.toScheme B S hS).map (chartQuadrupleι' ch hpb)) := by
   have e : (chartQuadrupleWhole ch).incU' ≫
       (BigFppfOver.toScheme B S hS).map (chartQuadrupleι' ch hpb) = ch.incU' :=
     eq_of_heq (congr_arg_heq BaseChangeChart.incU' (chartQuadrupleWhole_mapSquare ch hpb))
   rw [← e]
-  exact ⟨(chartQuadrupleWhole ch).incU' y, (Scheme.Hom.comp_apply _ _ y).symm⟩
+  exact ⟨(chartQuadrupleWhole ch).incU' y, (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ y).symm⟩
 
 /-- **A geometric point of `X'` lifts to the affine quadruple of a chart.** For an étale diagram
 of schemes over a cartesian square of algebraic spaces with `a' : U' ⟶ X'` surjective, every
@@ -99,7 +101,7 @@ theorem exists_baseChangeChart_geometricPoint_lift {X Y X' Y' : AlgebraicSpaces 
     ∃ (ch : BaseChangeChart ((BigFppfOver.toScheme B S hS).map f₀)
         ((BigFppfOver.toScheme B S hS).map g₀) ((BigFppfOver.toScheme B S hS).map f₀')
         ((BigFppfOver.toScheme B S hS).map g₀'))
-      (x : GeometricPoint B S hS (yoneda.obj (pullback (chartQuadrupleF ch) (chartQuadrupleG ch)))),
+      (x : GeometricPoint B S hS (yoneda.obj (Limits.pullback (chartQuadrupleF ch) (chartQuadrupleG ch)))),
       geometricPointMap (representedSpaceMap B S hS (chartQuadrupleι' ch hpb) ≫ a').hom x = x' := by
   have := preservesLimitsOfShape_walkingCospan_toScheme B S hS
   obtain ⟨u, hu⟩ := hs x'.image
@@ -250,10 +252,10 @@ theorem isIso_affineQuadrupleChart_comparison_iff_forall_isIso_geometricStalkBas
     (K' : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X')))
     (hK' : QcohDerived B S hS X' K')
     (φ : (smallEtaleDerivedModulePullback B S hS g').obj K ⟶ K')
-    {U V V' U' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+    {U V V' U' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
     (a : (⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ : AlgebraicSpaces B S hS) ⟶ X)
     (b : (⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ : AlgebraicSpaces B S hS) ⟶ Y)
     (c : (⟨yoneda.obj V', isAlgebraicSpace_yoneda B S hS V'⟩ : AlgebraicSpaces B S hS) ⟶ Y')
@@ -300,3 +302,4 @@ end Conditions
 end AlgebraicGeometry.Space
 
 end
+end Stacks

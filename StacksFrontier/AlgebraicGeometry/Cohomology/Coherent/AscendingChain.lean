@@ -42,7 +42,8 @@ stalks.
 
 public section
 
-open CategoryTheory AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -90,7 +91,7 @@ private noncomputable def restrictSubobject {X Y : Scheme.{u}} (f : Y ⟶ X) [Is
 
 /-- A finite module over a Noetherian ring satisfies the ascending chain condition on
 subobjects. -/
-theorem _root_.ModuleCat.wellFoundedGT_subobject {R : Type u} [Ring R] [IsNoetherianRing R]
+theorem _root_.Stacks.ModuleCat.wellFoundedGT_subobject {R : Type u} [Ring R] [IsNoetherianRing R]
     (M : ModuleCat.{u} R) [Module.Finite R M] : WellFoundedGT (Subobject M) := by
   rw [wellFoundedGT_iff_monotone_chain_condition]
   intro a
@@ -155,7 +156,7 @@ private theorem acc_quasicoherentSubobjects_of_finiteTilde
   exact (Subobject.eq_of_comm ((ObjectProperty.ι QY).mapIso i) hcomm).symm
 
 private theorem acc_quasicoherentSubobjects_on_affineChart
-    {X : Scheme.{u}} [IsNoetherian X] (F : X.Modules) [F.IsCoherent]
+    {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (G : ℕ → Subobject F) (hG : ∀ n, (G n : X.Modules).IsQuasicoherent)
     (hmono : Monotone G) {Y : Scheme.{u}} [IsAffine Y] (f : Y ⟶ X)
     [IsOpenImmersion f] (M : ModuleCat.{u} (CommRingCat.of Γ(X, f.opensRange)))
@@ -268,7 +269,7 @@ private lemma subobject_eq_of_restrictSubobject_eq
 sheaf on a Noetherian scheme eventually stabilizes. -/
 @[stacks 01Y8]
 public theorem exists_eventually_constant_quasicoherentSubobjects
-    (X : Scheme.{u}) [IsNoetherian X] (F : X.Modules) [F.IsCoherent]
+    (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (G : ℕ → Subobject F) (hG : ∀ n, (G n : X.Modules).IsQuasicoherent)
     (hmono : Monotone G) :
     ∃ n, ∀ m, n ≤ m → G m = G n := by
@@ -291,3 +292,4 @@ public theorem exists_eventually_constant_quasicoherentSubobjects
   exact (hN i m ((hN₀ i).trans hm)).trans (hN i _ (hN₀ i)).symm
 
 end AlgebraicGeometry
+end Stacks

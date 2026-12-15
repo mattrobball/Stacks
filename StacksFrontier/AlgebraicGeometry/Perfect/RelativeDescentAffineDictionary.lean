@@ -13,10 +13,11 @@ induced by further derived pullback and by further derived extension of scalars;
 the composition cocycle `AlgebraicGeometry.StandardModel.cmp_comp`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry RingedSpaceModuleAdjunction
 open CochainComplex.DerivedExtensionScalars
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
@@ -181,3 +182,4 @@ end Schemes
 end AlgebraicGeometry.StandardModel
 
 end
+end Stacks

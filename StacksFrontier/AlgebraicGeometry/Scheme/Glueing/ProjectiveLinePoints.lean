@@ -47,13 +47,15 @@ line over a field is infinite.
 * [Stacks Project, Tag 02RU](https://stacks.math.columbia.edu/tag/02RU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The overlap of the two charts -/
 
@@ -64,7 +66,7 @@ variable (k : Type u) [CommRing k]
 /-- The overlap `U₁₂` of the two charts of the projective line, seen in the first chart, is
 `D(x)`, the locus where the coordinate is invertible. -/
 @[stacks 01JE "projective_line_overlap"]
-theorem mem_range_projectiveLinePuncturedChart_iff (y : Spec (.of (Polynomial k))) :
+theorem mem_range_projectiveLinePuncturedChart_iff (y : AlgebraicGeometry.Spec (.of (Polynomial k))) :
     y ∈ Set.range (projectiveLinePuncturedChart k).base ↔
       (Polynomial.X : Polynomial k) ∉ y.asIdeal := by
   have hr := PrimeSpectrum.localization_away_comap_range (R := Polynomial k)
@@ -78,14 +80,14 @@ theorem mem_range_projectiveLinePuncturedChart_iff (y : Spec (.of (Polynomial k)
 /-- The overlap `U₂₁` of the two charts of the projective line, seen in the second chart, is
 `D(y)`, the locus where the coordinate of that chart is invertible. -/
 @[stacks 01JE "projective_line_overlap"]
-theorem mem_range_projectiveLineOverlapYInclusion_iff (y : Spec (.of (Polynomial k))) :
+theorem mem_range_projectiveLineOverlapYInclusion_iff (y : AlgebraicGeometry.Spec (.of (Polynomial k))) :
     y ∈ Set.range (projectiveLineOverlapYInclusion k).base ↔
       (Polynomial.X : Polynomial k) ∉ y.asIdeal := by
   rw [← mem_range_projectiveLinePuncturedChart_iff k y,
     show projectiveLineOverlapYInclusion k =
       (projectiveLineInversionIso k).hom ≫ projectiveLinePuncturedChart k from
     (projectiveLineInversionIso_hom_comp_puncturedChart k).symm]
-  rw [Scheme.Hom.comp_base, TopCat.coe_comp,
+  rw [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp,
     ((projectiveLineInversionIso k).hom.surjective).range_comp]
 
 end CommRing
@@ -104,7 +106,7 @@ private theorem exists_monic_irreducible_associated {q : Polynomial k} (hq : Irr
 /-- The complement of the overlap in a chart is the single point `0` of that chart: the only
 point of the affine line over a field at which the coordinate vanishes is the origin. -/
 @[stacks 01JE "projective_line_overlap"]
-theorem eq_affineLineOrigin_of_X_mem (y : Spec (.of (Polynomial k)))
+theorem eq_affineLineOrigin_of_X_mem (y : AlgebraicGeometry.Spec (.of (Polynomial k)))
     (hy : (Polynomial.X : Polynomial k) ∈ y.asIdeal) : y = affineLineOrigin k := by
   refine PrimeSpectrum.ext ?_
   have hmax : (Ideal.span {(Polynomial.X : Polynomial k)}).IsMaximal := by
@@ -117,7 +119,7 @@ theorem eq_affineLineOrigin_of_X_mem (y : Spec (.of (Polynomial k)))
 
 /-- Every point of the affine line over a field other than the generic point is cut out by a
 monic irreducible polynomial. -/
-theorem exists_monic_irreducible_asIdeal_eq_span (y : Spec (.of (Polynomial k)))
+theorem exists_monic_irreducible_asIdeal_eq_span (y : AlgebraicGeometry.Spec (.of (Polynomial k)))
     (hy : y.asIdeal ≠ ⊥) :
     ∃ p : Polynomial k, p.Monic ∧ Irreducible p ∧ y.asIdeal = Ideal.span {p} := by
   obtain ⟨q, hq⟩ := (IsPrincipalIdealRing.principal y.asIdeal).principal
@@ -133,12 +135,12 @@ theorem exists_monic_irreducible_asIdeal_eq_span (y : Spec (.of (Polynomial k)))
 open scoped Classical in
 /-- The monic irreducible polynomial cutting out a point of the affine line over a field, and
 zero at the generic point. -/
-noncomputable def affineLineGenerator (y : Spec (.of (Polynomial k))) : Polynomial k :=
+noncomputable def affineLineGenerator (y : AlgebraicGeometry.Spec (.of (Polynomial k))) : Polynomial k :=
   if h : y.asIdeal = ⊥ then 0 else (exists_monic_irreducible_asIdeal_eq_span y h).choose
 
 /-- Away from the generic point, `AlgebraicGeometry.affineLineGenerator` is a monic irreducible
 generator of the prime ideal of the point. -/
-theorem affineLineGenerator_spec (y : Spec (.of (Polynomial k))) (hy : y.asIdeal ≠ ⊥) :
+theorem affineLineGenerator_spec (y : AlgebraicGeometry.Spec (.of (Polynomial k))) (hy : y.asIdeal ≠ ⊥) :
     (affineLineGenerator y).Monic ∧ Irreducible (affineLineGenerator y) ∧
       y.asIdeal = Ideal.span {affineLineGenerator y} := by
   classical
@@ -158,13 +160,13 @@ theorem bijOn_affineLineGenerator :
     refine ⟨⟨Ideal.span {p}, (Ideal.span_singleton_prime hpi.ne_zero).2 hpi.prime⟩, ?_, ?_⟩
     · exact fun h ↦ hpi.ne_zero (Ideal.span_singleton_eq_bot.1 h)
     · have hne : (⟨Ideal.span {p}, (Ideal.span_singleton_prime hpi.ne_zero).2 hpi.prime⟩ :
-          Spec (.of (Polynomial k))).asIdeal ≠ ⊥ :=
+          AlgebraicGeometry.Spec (.of (Polynomial k))).asIdeal ≠ ⊥ :=
         fun h ↦ hpi.ne_zero (Ideal.span_singleton_eq_bot.1 h)
       obtain ⟨hgm, -, hgspan⟩ := affineLineGenerator_spec _ hne
       have hspan : Ideal.span {p} =
           Ideal.span {affineLineGenerator
                         (⟨Ideal.span {p}, (Ideal.span_singleton_prime hpi.ne_zero).2 hpi.prime⟩ :
-                          Spec (.of (Polynomial k)))} := hgspan
+                          AlgebraicGeometry.Spec (.of (Polynomial k)))} := hgspan
       refine Polynomial.eq_of_monic_of_associated hgm hpm (associated_of_dvd_dvd ?_ ?_)
       · exact Ideal.span_singleton_le_span_singleton.1 hspan.le
       · exact Ideal.span_singleton_le_span_singleton.1 hspan.ge
@@ -194,14 +196,14 @@ theorem mem_range_projectiveLineXChart_or_eq_infinity (x : projectiveLine k) :
 /-- The first chart of the projective line sends the generic point of `Spec k[X]` to the generic
 point of the projective line. -/
 theorem projectiveLineXChart_genericPoint_eq :
-    (projectiveLineXChart k).base (genericPoint (Spec (.of (Polynomial k)))) =
+    (projectiveLineXChart k).base (genericPoint (AlgebraicGeometry.Spec (.of (Polynomial k)))) =
       genericPoint (projectiveLine k) :=
-  genericPoint_eq_of_isOpenImmersion (projectiveLineXChart k)
+  AlgebraicGeometry.genericPoint_eq_of_isOpenImmersion (projectiveLineXChart k)
 
 /-- A point of the affine line over a field whose prime ideal is zero is its generic point. -/
-theorem eq_genericPoint_of_asIdeal_eq_bot (y : Spec (.of (Polynomial k)))
-    (hy : y.asIdeal = ⊥) : y = genericPoint (Spec (.of (Polynomial k))) := by
-  rw [genericPoint_eq_bot_of_affine]
+theorem eq_genericPoint_of_asIdeal_eq_bot (y : AlgebraicGeometry.Spec (.of (Polynomial k)))
+    (hy : y.asIdeal = ⊥) : y = genericPoint (AlgebraicGeometry.Spec (.of (Polynomial k))) := by
+  rw [AlgebraicGeometry.genericPoint_eq_bot_of_affine]
   exact PrimeSpectrum.ext (by simpa using hy)
 
 /-- The base map of the first chart of the projective line is injective. -/
@@ -250,8 +252,8 @@ theorem infinite_setOf_monic_irreducible (k : Type u) [Field k] :
   exact hq (hfin.mem_toFinset.mpr ⟨hqm, hqi⟩)
 
 /-- The affine line over a field is infinite. -/
-theorem infinite_affineLine (k : Type u) [Field k] : Infinite (Spec (.of (Polynomial k))) := by
-  have h1 : {y : Spec (.of (Polynomial k)) | y.asIdeal ≠ ⊥}.Infinite := by
+theorem infinite_affineLine (k : Type u) [Field k] : Infinite (AlgebraicGeometry.Spec (.of (Polynomial k))) := by
+  have h1 : {y : AlgebraicGeometry.Spec (.of (Polynomial k)) | y.asIdeal ≠ ⊥}.Infinite := by
     intro hfin
     refine infinite_setOf_monic_irreducible k ?_
     rw [← bijOn_affineLineGenerator.image_eq]
@@ -267,3 +269,4 @@ instance infinite_projectiveLine (k : Type u) [Field k] : Infinite (projectiveLi
 end AlgebraicGeometry
 
 end
+end Stacks

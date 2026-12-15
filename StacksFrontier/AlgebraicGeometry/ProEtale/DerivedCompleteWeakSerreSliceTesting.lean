@@ -51,10 +51,11 @@ source; Noetherianity is not needed for the weak Serre property itself.
 * [Stacks Project, Tag 099Q](https://stacks.math.columbia.edu/tag/099Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry AlgebraicGeometry.RingedSite
-open CategoryTheory.GrothendieckTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry AlgebraicGeometry.RingedSite
+open _root_.CategoryTheory.GrothendieckTopology
 open scoped ZeroObject
 open scoped IsMulCommutative
 
@@ -74,7 +75,7 @@ theorem derivedCompleteSheaves_isWeakSerreClass_of_sliceTestingFamily
     (B : Stacks.WeaklyContractible.SliceTestingFamily.{max u v w} X.C X.J)
     (I : SheafOfModules.Submodule
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
-    ObjectProperty.IsWeakSerreClass
+    CategoryTheory.ObjectProperty.IsWeakSerreClass
       (fun F : SheafOfModules.{max u v w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) =>
         AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, v, max u v w, max u v w} X I
           ((DerivedCategory.singleFunctor
@@ -87,7 +88,7 @@ theorem derivedCompleteSheaves_isWeakSerreClass_of_sliceTestingFamily
         (SheafOfModules.{max u v w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) 0).obj F)
   let : Abelian (SheafOfModules.{max u v w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :=
     inferInstance
-  rw [ObjectProperty.isWeakSerreClass_iff_prop_obj₂_of_exact]
+  rw [CategoryTheory.ObjectProperty.isWeakSerreClass_iff_prop_obj₂_of_exact]
   refine ⟨⟨(0 : SheafOfModules.{max u v w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)),
     (isDerivedComplete_iff_derivedSections_of_sliceTestingFamily X B I
       ((DerivedCategory.singleFunctor
@@ -134,7 +135,7 @@ theorem derivedCompleteSheaves_isWeakSerreClass_of_sliceTestingFamily
     let : PreservesFiniteColimits G := hColim
     let : HasProductsOfShape ℕ (DerivedCategory (ModuleCat R)) := hProd
     let Q : ObjectProperty (ModuleCat R) := fun M => IsDerivedCompleteModule J M
-    let : Q.IsWeakSerreClass :=
+    let : (CategoryTheory.ObjectProperty.IsWeakSerreClass Q) :=
       (AdicWeakSerre.derivedCompleteModules_isWeakSerreClass_and_homology_iff R J).1
     have hQ (i : Fin 5) (hi : P (T.obj' i)) : Q (G.obj (T.obj' i)) := fun f hf =>
       (isIso_oneSubSmulShift_congr ((G.mapDerivedCategorySingleFunctor 0).app (T.obj' i)) f).mp
@@ -149,10 +150,11 @@ theorem derivedCompleteSheaves_isWeakSerreClass_of_sliceTestingFamily
       fun i hi => evaluation_map_exact_of_sliceTestingFamily X B U hU
         (T.sc' hT.toIsComplex i (i + 1) (i + 2)) (hT.exact i hi)⟩
     have hmod : IsDerivedCompleteModule J (G.obj (T.obj' 2)) :=
-      Q.prop_obj₂_of_exact T' hExact (hQ 0 h₀) (hQ 1 h₁) (hQ 3 h₃) (hQ 4 h₄)
+      (CategoryTheory.ObjectProperty.prop_obj₂_of_exact Q T' hExact (hQ 0 h₀) (hQ 1 h₁) (hQ 3 h₃) (hQ 4 h₄))
     exact ⟨hAdd, hLim, hColim, hProd, fun f hf => (isIso_oneSubSmulShift_congr
       ((G.mapDerivedCategorySingleFunctor 0).app (T.obj' 2)) f).mpr (hmod f hf)⟩
 
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

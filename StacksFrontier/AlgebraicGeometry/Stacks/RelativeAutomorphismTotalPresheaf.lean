@@ -40,15 +40,17 @@ algebraic space.
 * [Stacks Project, Tag 06PP](https://stacks.math.columbia.edu/tag/06PP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w v₁ w₁
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hZ : IsAlgebraicSpace B S hS Z)
 variable {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 
@@ -58,17 +60,17 @@ through the projection of the category of elements of `Z`, is equivalent over th
 category represented by an algebraic space. -/
 theorem isAlgebraicSpace_elementsTotalPresheaf
     {D : Type w₁} [Category.{v₁} D] {q : D ⥤ BigFppfOver B S hS}
-    (F : ((presheafOfCategories (Z ⋙ typeToCat)).obj)ᵒᵖ ⥤ Type u)
+    (F : ((CategoryTheory.presheafOfCategories (Z ⋙ typeToCat)).obj)ᵒᵖ ⥤ Type u)
     (e : StacksRepresentableCFG.EquivalenceOver
-      (PresheafOfCategories.discreteProjection F ⋙ (presheafOfCategories (Z ⋙ typeToCat)).p) q)
+      (CategoryTheory.PresheafOfCategories.discreteProjection F ⋙ (CategoryTheory.presheafOfCategories (Z ⋙ typeToCat)).p) q)
     (hq : ∃ G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u, IsAlgebraicSpace B S hS G ∧
       Nonempty (StacksRepresentableCFG.EquivalenceOver q
-        (presheafOfCategories (G ⋙ typeToCat)).p)) :
-    IsAlgebraicSpace B S hS (PresheafOfCategories.elementsTotalPresheaf Z F) := by
+        (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)) :
+    IsAlgebraicSpace B S hS (CategoryTheory.PresheafOfCategories.elementsTotalPresheaf Z F) := by
   obtain ⟨G, hG, ⟨eG⟩⟩ := hq
-  obtain ⟨i⟩ := (PresheafOfCategories.nonempty_equivalenceOver_iff
-    (PresheafOfCategories.elementsTotalPresheaf Z F) G).mp
-    ⟨(PresheafOfCategories.totalElementsEquivalenceOver Z F).symm.trans (e.trans eG)⟩
+  obtain ⟨i⟩ := (CategoryTheory.PresheafOfCategories.nonempty_equivalenceOver_iff
+    (CategoryTheory.PresheafOfCategories.elementsTotalPresheaf Z F) G).mp
+    ⟨(CategoryTheory.PresheafOfCategories.totalElementsEquivalenceOver Z F).symm.trans (e.trans eG)⟩
   let e' (P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) : P ⋙ uliftFunctor.{u, u} ≅ P :=
     Functor.isoWhiskerLeft P uliftFunctorTrivial ≪≫ Functor.rightUnitor P
   exact AlgebraicGeometry.isAlgebraicSpace_of_iso B S hS ((e' _).symm ≪≫ i ≪≫ e' G) hG
@@ -81,14 +83,14 @@ the category of elements of `Z`. -/
 noncomputable abbrev relativeAutomorphismTotalPresheaf (f : 𝒳 ⟶ 𝒴)
     (x : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒳) :
     (BigFppfOver B S hS)ᵒᵖ ⥤ Type u :=
-  PresheafOfCategories.elementsTotalPresheaf Z (relativeAutomorphismPresheaf B S hS Z hZ f x)
+  CategoryTheory.PresheafOfCategories.elementsTotalPresheaf Z (relativeAutomorphismPresheaf B S hS Z hZ f x)
 
 /-- `Isom_{𝒳/𝒴}(x, x)` as an object over `Z`: the presheaf
 `AlgebraicGeometry.Stack.relativeAutomorphismTotalPresheaf` together with its structure morphism
 to `Z`, which reads off the point of `Z` that a relative automorphism sits over. -/
 noncomputable abbrev relativeAutomorphismSpaceOver (f : 𝒳 ⟶ 𝒴)
     (x : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒳) : Over Z :=
-  Over.mk (PresheafOfCategories.elementsTotalProj Z
+  Over.mk (CategoryTheory.PresheafOfCategories.elementsTotalProj Z
     (relativeAutomorphismPresheaf B S hS Z hZ f x))
 
 /-- The category of elements of the presheaf of relative automorphisms, viewed over the big fppf
@@ -96,7 +98,7 @@ site of `S`, is equivalent over that site to the 2-fibre product `Z ×_{x, 𝒳}
 theorem nonempty_equivalenceOver_relativeAutomorphismPresheaf_site (f : 𝒳 ⟶ 𝒴)
     (x : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒳) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (PresheafOfCategories.discreteProjection (relativeAutomorphismPresheaf B S hS Z hZ f x) ⋙
+      (CategoryTheory.PresheafOfCategories.discreteProjection (relativeAutomorphismPresheaf B S hS Z hZ f x) ⋙
         (algebraicSpaceStack.{u, w} B S hS Z hZ).val.val.p)
       (relativeAutomorphismSpaceOverSpace B S hS Z hZ f x).val.p) :=
   (RelativeAutomorphismSpace.nonempty_equivalenceOver_comparison B S hS Z hZ f x).map
@@ -127,3 +129,4 @@ theorem isAlgebraicSpace_relativeAutomorphismSpaceOver_left (f : 𝒳 ⟶ 𝒴)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

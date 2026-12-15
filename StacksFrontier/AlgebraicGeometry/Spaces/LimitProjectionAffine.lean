@@ -45,17 +45,19 @@ has size below the cutoff.
 * [Stacks Project, Tag 07SU](https://stacks.math.columbia.edu/tag/07SU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Global functions are separated for the big fppf topology over `S`: a global function on an
 object of the site which vanishes on the members of a covering sieve vanishes. -/
@@ -74,12 +76,12 @@ theorem eq_zero_of_forall_mem_sieve {T : BigFppfOver B S hS} {R : Sieve T}
 section Limit
 
 variable {J : Type u} [Category.{u} J] [IsCofiltered J]
-  (W : J ⥤ BigFppfOver B S hS) [hW : ∀ k, IsAffine ((toScheme B S hS).obj (W.obj k))]
+  (W : J ⥤ BigFppfOver B S hS) [hW : ∀ k, AlgebraicGeometry.IsAffine ((toScheme B S hS).obj (W.obj k))]
   {c : Cone (W ⋙ yoneda)} (hc : IsLimit c)
 
 /-- The cofiltered diagram of the affine schemes of `W` has a limit among schemes. -/
 instance : HasLimit (W ⋙ toScheme B S hS) :=
-  have : ∀ k, IsAffine ((W ⋙ toScheme B S hS).obj k) := hW
+  have : ∀ k, AlgebraicGeometry.IsAffine ((W ⋙ toScheme B S hS).obj k) := hW
   CofilteredLimit.hasLimit_of_isAffine _
 
 /-- The cone over the schemes of `W` with vertex an object `T` of the site induced by a
@@ -142,9 +144,9 @@ theorem limit_π_comp_hom (k k' : J) :
   rw [key (IsCofiltered.minToLeft k k'), key (IsCofiltered.minToRight k k')]
 
 /-- The limit of the affine schemes of `W` is affine. -/
-instance : IsAffine (limit (W ⋙ toScheme B S hS)) :=
-  have : ∀ k, IsAffine ((W ⋙ toScheme B S hS).obj k) := hW
-  Scheme.isAffine_of_isLimit _ (limit.isLimit _)
+instance : AlgebraicGeometry.IsAffine (limit (W ⋙ toScheme B S hS)) :=
+  have : ∀ k, AlgebraicGeometry.IsAffine ((W ⋙ toScheme B S hS).obj k) := hW
+  AlgebraicGeometry.Scheme.isAffine_of_isLimit _ (limit.isLimit _)
 
 section Cover
 
@@ -165,33 +167,33 @@ noncomputable abbrev coverQuot : Γ(limit (W ⋙ toScheme B S hS), ⊤) ⟶ cove
 
 omit [IsCofiltered J] in
 /-- `Spec (Γ(L) / K)` is an object of the site: its ring injects into `Γ(V)`. -/
-theorem contains_spec_coverRing : B.Contains (Spec (coverRing W s)) :=
+theorem contains_spec_coverRing : B.Contains (AlgebraicGeometry.Spec (coverRing W s)) :=
   Scheme.size_Spec_lt_of_injective_sections B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
     (p := CommRingCat.ofHom (RingHom.kerLift (limitPoint W s).appTop.hom))
     (RingHom.kerLift_injective _) V.left.property
 
 /-- The closed immersion `Spec (Γ(L) / K) ⟶ L`. -/
-noncomputable def coverι : Spec (coverRing W s) ⟶ limit (W ⋙ toScheme B S hS) :=
-  Spec.map (coverQuot W s) ≫ (limit (W ⋙ toScheme B S hS)).isoSpec.inv
+noncomputable def coverι : AlgebraicGeometry.Spec (coverRing W s) ⟶ limit (W ⋙ toScheme B S hS) :=
+  AlgebraicGeometry.Spec.map (coverQuot W s) ≫ (limit (W ⋙ toScheme B S hS)).isoSpec.inv
 
 /-- `coverι` is a closed immersion. -/
-instance : IsClosedImmersion (coverι W s) := by
-  have : IsClosedImmersion (Spec.map (coverQuot W s)) :=
-    IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
+instance : AlgebraicGeometry.IsClosedImmersion (coverι W s) := by
+  have : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (coverQuot W s)) :=
+    AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
   rw [coverι]
   infer_instance
 
 /-- `coverι` is a monomorphism. -/
 instance : Mono (coverι W s) := by
-  have : IsClosedImmersion (Spec.map (coverQuot W s)) :=
-    IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
+  have : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (coverQuot W s)) :=
+    AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
   exact mono_comp _ _
 
 /-- A chosen index of the cofiltered category `J`. -/
 noncomputable def someIndex : J := (IsCofiltered.nonempty (C := J)).some
 
 /-- The structure morphism to `S` of `Spec (Γ(L) / K)`. -/
-noncomputable def coverStr : Spec (coverRing W s) ⟶ S :=
+noncomputable def coverStr : AlgebraicGeometry.Spec (coverRing W s) ⟶ S :=
   coverι W s ≫ limit.π (W ⋙ toScheme B S hS) someIndex ≫
     B.inclusion.map (W.obj someIndex).hom
 
@@ -248,27 +250,27 @@ theorem limitPoint_appTop_eq_zero {T : BigFppfOver B S hS} (x : yoneda.obj T ⟶
     rw [← limitPoint_comp, ← limitPoint_comp, hx]
   have e2 := congrArg (fun g : (toScheme B S hS).obj T' ⟶ limit (W ⋙ toScheme B S hS) =>
     g.appTop a) e1
-  simp only [Scheme.Hom.comp_appTop, CommRingCat.comp_apply] at e2
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply] at e2
   rw [e2, show (limitPoint W s).appTop a = 0 from ha, map_zero]
 
 /-- The factorization through `Spec (Γ(L) / K)` of the morphism to `L` induced by a point of
 `c.pt` with values in the site. -/
 noncomputable def coverLift {T : BigFppfOver B S hS} (x : yoneda.obj T ⟶ c.pt) :
-    (toScheme B S hS).obj T ⟶ Spec (coverRing W s) :=
-  ((toScheme B S hS).obj T).toSpecΓ ≫ Spec.map (CommRingCat.ofHom
+    (toScheme B S hS).obj T ⟶ AlgebraicGeometry.Spec (coverRing W s) :=
+  ((toScheme B S hS).obj T).toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (Ideal.Quotient.lift _ (limitPoint W x).appTop.hom (limitPoint_appTop_eq_zero W hs x)))
 
 omit [IsCofiltered J] in
 /-- `coverLift W hs x` composed with `coverι` is `limitPoint W x`. -/
 theorem coverLift_ι {T : BigFppfOver B S hS} (x : yoneda.obj T ⟶ c.pt) :
     coverLift W hs x ≫ coverι W s = limitPoint W x := by
-  rw [coverLift, coverι, Category.assoc, ← Category.assoc (Spec.map _), ← Spec.map_comp]
+  rw [coverLift, coverι, Category.assoc, ← Category.assoc (AlgebraicGeometry.Spec.map _), ← AlgebraicGeometry.Spec.map_comp]
   have : coverQuot W s ≫ CommRingCat.ofHom (Ideal.Quotient.lift _ (limitPoint W x).appTop.hom
       (limitPoint_appTop_eq_zero W hs x)) = (limitPoint W x).appTop := by
     ext a
     rfl
-  rw [this, ← Category.assoc, ← Scheme.toSpecΓ_naturality, Category.assoc,
-    Scheme.toSpecΓ_isoSpec_inv, Category.comp_id]
+  rw [this, ← Category.assoc, ← AlgebraicGeometry.Scheme.toSpecΓ_naturality, Category.assoc,
+    AlgebraicGeometry.Scheme.toSpecΓ_isoSpec_inv, Category.comp_id]
 
 omit hs [IsCofiltered J] in
 include hc in
@@ -296,7 +298,7 @@ noncomputable def isLimitCoverCone : IsLimit (coverCone W s) where
     rw [← Category.assoc, coverLift_ι, limitPoint_lift_π W hc]
   uniq e m hm := by
     apply (toScheme B S hS).map_injective
-    let mm : (toScheme B S hS).obj e.pt ⟶ Spec (coverRing W s) := (toScheme B S hS).map m
+    let mm : (toScheme B S hS).obj e.pt ⟶ AlgebraicGeometry.Spec (coverRing W s) := (toScheme B S hS).map m
     have hmm : ∀ k, mm ≫ coverι W s ≫ limit.π (W ⋙ toScheme B S hS) k =
         (toScheme B S hS).map (e.π.app k) := fun k => by
       rw [← hm k, Functor.map_comp]
@@ -322,8 +324,8 @@ in an object of the site lifts, locally, through `V`, so the corresponding morph
 `K` locally and hence, global functions being separated for the fppf topology, kills `K`: the
 closed subscheme is the limit in the site. -/
 theorem exists_isLimit_isAffine_of_isLocallySurjective :
-    ∃ d : Cone W, IsAffine ((toScheme B S hS).obj d.pt) ∧ Nonempty (IsLimit d) :=
-  ⟨coverCone W s, isAffine_Spec (coverRing W s),
+    ∃ d : Cone W, AlgebraicGeometry.IsAffine ((toScheme B S hS).obj d.pt) ∧ Nonempty (IsLimit d) :=
+  ⟨coverCone W s, AlgebraicGeometry.isAffine_Spec (coverRing W s),
     ⟨isLimitCoverCone W hc hs⟩⟩
 
 end Cover
@@ -334,7 +336,7 @@ end BigFppfOver
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 07SF, part (1), with no condition on the index.**  Let `D` be a cofiltered inverse
 system of presheaves on the big fppf site of `S` with affine transition morphisms, and let `c` be
@@ -356,7 +358,7 @@ theorem isAffineHom_π_of_isAlgebraicSpace {I : Type u} [Category.{u} I] [IsCofi
   set E := (Over.post (X := i) D ⋙ Over.pullback g) ⋙
     Over.forget (yoneda.obj ((BigAffineFppf.inclusion B S hS).obj Z))
   have hbase : IsLimit ((Over.forget _).mapCone ((Over.pullback g).mapCone (c.overPost i))) := by
-    have : IsConnected (Over i) := IsCofiltered.isConnected _
+    have : CategoryTheory.IsConnected (Over i) := IsCofiltered.isConnected _
     exact isLimitOfPreserves (Over.forget _) (isLimitOfPreserves (Over.pullback g) (hc.overPost i))
   have hess : ∀ k : Over i,
       (BigAffineFppf.inclusion B S hS ⋙ yoneda).essImage (E.obj k) := by
@@ -367,7 +369,7 @@ theorem isAffineHom_π_of_isAlgebraicSpace {I : Type u} [Category.{u} I] [IsCofi
   set W := Functor.essImage.liftFunctor E F hess
   have hiso : W ⋙ F ≅ E := Functor.essImage.liftFunctorCompIso E F hess
   set W' := W ⋙ BigAffineFppf.inclusion B S hS
-  have : ∀ k : Over i, IsAffine ((BigFppfOver.toScheme B S hS).obj (W'.obj k)) :=
+  have : ∀ k : Over i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (W'.obj k)) :=
     fun k => (W.obj k).property
   have hP := (IsLimit.postcomposeInvEquiv hiso _).symm hbase
   have hPalg : IsAlgebraicSpace B S hS (pullback (c.π.app i) g) :=
@@ -393,7 +395,7 @@ transition morphisms whose limit is `X` — then every projection `X ⟶ X_j` is
 This is Stacks 07SF, part (1), in the form
 `AlgebraicGeometry.Space.isAffineHom_π_of_isAlgebraicSpace`, which needs no condition on the
 size of the index set. -/
-theorem NoetherianApproximation.isAffineHom_π {hZ : B.Contains (⊤_ Scheme.{u})}
+theorem NoetherianApproximation.isAffineHom_π {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (A : NoetherianApproximation B S hS hZ X)
     (hX : IsAlgebraicSpace B S hS X) (j : letI := A.preorder; (A.I)ᵒᵖ) :
     letI := A.preorder
@@ -410,3 +412,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

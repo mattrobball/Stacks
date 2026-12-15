@@ -65,13 +65,15 @@ applying `· ⊗_𝒪 𝒪'` in each degree; so no bridge is needed between it a
 * [Stacks Project, Tag 06YU](https://stacks.math.columbia.edu/tag/06YU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Sheaves.FlatNeighbourhood (RestrictedRingModule tensorUnitMap tensorUnitComplexMap)
 
@@ -161,7 +163,7 @@ def derivedTensorSingleRestrictedRingModuleIso
 
 end Flat
 
-variable {r : ℕ} (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+variable {r : ℕ} (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- **[Stacks, Tag 099H] as an isomorphism of `D(𝒪)`.** Under the hypotheses of that tag —
 `φ` flat, an isomorphism `𝒪/ℐ ≅ 𝒪'/ℐ𝒪'` compatible with the projections, and `ℐ` locally
@@ -215,3 +217,4 @@ end DerivedTensor
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -133,15 +133,17 @@ equation about it that step 1 of the route consumes.
   of a closed subspace as the kernel of the structure map.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y Bb : AlgebraicSpaces B S hS}
 
 /-- **The second arrow of Stacks 05ZA has the characterizing property of Stacks 04CX.**  For
@@ -322,3 +324,4 @@ theorem conormalSequenceFirstMap_comp_pullbackDifferentialsMap_eq_zero
 end AlgebraicGeometry.Space
 
 end
+end Stacks

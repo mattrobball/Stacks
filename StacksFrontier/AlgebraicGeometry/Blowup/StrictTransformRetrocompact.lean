@@ -129,7 +129,7 @@ hypothesis discharged, so it is the equality that tag 080D's definition asserts.
 @[stacks 080D "the defining ideal of the strict transform of a scheme, with no hypothesis"]
 theorem ideal_strictTransformIdeal (U : (blowUpPullback f ℐ).affineOpens) :
     (strictTransformIdeal f ℐ).ideal U =
-      (SheafOfModules.supportedSectionsSubmodule (exceptionalPullbackSet f ℐ)
+      (AlgebraicGeometry.SheafOfModules.supportedSectionsSubmodule (exceptionalPullbackSet f ℐ)
         (SheafOfModules.unit (blowUpPullback f ℐ).ringCatSheaf)).toSubmodule.obj
           (Opposite.op U.val) :=
   ideal_strictTransformIdeal_of_quasiCompact f ℐ U

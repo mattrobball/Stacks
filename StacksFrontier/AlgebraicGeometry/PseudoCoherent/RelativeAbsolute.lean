@@ -87,10 +87,11 @@ same declaration.
 * [The Stacks Project, Lemma 76.45.4 (0DII)](https://stacks.math.columbia.edu/tag/0DII)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -99,6 +100,7 @@ namespace AlgebraicGeometry
 attribute [local instance] HasDerivedCategory.standard
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- **The side condition of Stacks 09VA at a closed immersion into an affine space over an affine
 open of the base.** Let `p : P ⟶ S` be pseudo-coherent, let `U ⊆ p ⁻¹ᵁ V` be a compatible pair of
@@ -116,16 +118,16 @@ at `j`. From there
 condition as `m`-pseudo-coherence of `j_*` of the restriction of `𝒪_P` to `U`, the restriction is
 identified with `𝒪_U` by `AlgebraicGeometry.Scheme.Modules.restrictUnitIso`, and
 `AlgebraicGeometry.RingedSpace.isPseudoCoherent_of_forall` assembles the degrees. -/
-public theorem isPseudoCoherent_pushforward_unit_of_pseudoCoherent {P S : Scheme.{u}} (p : P ⟶ S)
-    [PseudoCoherent p] {U : P.Opens} (hU : IsAffineOpen U) {V : S.Opens} (hV : IsAffineOpen V)
+public theorem isPseudoCoherent_pushforward_unit_of_pseudoCoherent {P S : AlgebraicGeometry.Scheme.{u}} (p : P ⟶ S)
+    [PseudoCoherent p] {U : P.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
     (e : U ≤ p ⁻¹ᵁ V) {n : ℕ}
-    (j : U.toScheme ⟶ AffineSpace (ULift.{u} (Fin n)) V.toScheme) [IsClosedImmersion j]
-    (hj : j ≫ (AffineSpace.over (ULift.{u} (Fin n)) V.toScheme).hom = p.resLE V U e) :
+    (j : U.toScheme ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) V.toScheme) [AlgebraicGeometry.IsClosedImmersion j]
+    (hj : j ≫ (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin n)) V.toScheme).hom = p.resLE V U e) :
     RingedSpace.IsPseudoCoherent
-      (X := (AffineSpace (ULift.{u} (Fin n)) V.toScheme).toRingedSpace)
+      (X := (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) V.toScheme).toRingedSpace)
       ((DerivedCategory.singleFunctor
-            (AffineSpace (ULift.{u} (Fin n)) V.toScheme).Modules 0).obj
-        ((pushforward j).obj (SheafOfModules.unit U.toScheme.ringCatSheaf))) := by
+            (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) V.toScheme).Modules 0).obj
+        ((AlgebraicGeometry.Scheme.Modules.pushforward j).obj (SheafOfModules.unit U.toScheme.ringCatSheaf))) := by
   let : Algebra Γ(S, V) Γ(P, U) := (p.appLE V U e).hom.toAlgebra
   have : Algebra.FiniteType Γ(S, V) Γ(P, U) := algebraFiniteType_appLE p U hU V hV e
   have hrel : PseudoCoherence.IsModuleRelativelyPseudoCoherent
@@ -135,18 +137,19 @@ public theorem isPseudoCoherent_pushforward_unit_of_pseudoCoherent {P S : Scheme
   refine RingedSpace.isPseudoCoherent_of_forall.{u} _ fun m => ?_
   obtain ⟨α, hα, hiff⟩ :=
     exists_algHom_isPseudoCoherentFromAfterPushforward_iff p hU hV e rfl j hj m
-  have eU := (Functor.mapDerivedCategorySingleFunctor (restrictFunctor U.ι) 0).app
+  have eU := (Functor.mapDerivedCategorySingleFunctor (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι) 0).app
       (SheafOfModules.unit P.ringCatSheaf) ≪≫
-    (DerivedCategory.singleFunctor U.toScheme.Modules 0).mapIso (restrictUnitIso U.ι)
+    (DerivedCategory.singleFunctor U.toScheme.Modules 0).mapIso (AlgebraicGeometry.Scheme.Modules.restrictUnitIso U.ι)
   exact RingedSpace.IsPseudoCoherentFrom.of_iso
-    (X := (AffineSpace (ULift.{u} (Fin n)) V.toScheme).toRingedSpace)
+    (X := (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) V.toScheme).toRingedSpace)
     ((isPseudoCoherentFromAfterPushforward_iff j _ m).mp
       ((isPseudoCoherentFromAfterPushforward_iff_of_iso j eU m).mp (hiff.mpr (hrel m n α hα))))
-    (((pushforward j).mapDerivedCategorySingleFunctor 0).app _)
+    (((AlgebraicGeometry.Scheme.Modules.pushforward j).mapDerivedCategorySingleFunctor 0).app _)
 
 end Scheme.Modules
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- **Relative and absolute `m`-pseudo-coherence agree over a pseudo-coherent morphism.** Let
 `p : P ⟶ S` be a pseudo-coherent morphism of schemes, let `F` be an object of `D(𝒪_P)` and let `m`
@@ -166,9 +169,9 @@ is `m`-pseudo-coherent by
 `AlgebraicGeometry.RingedSpace.isPseudoCoherentFrom_derivedRestrictModules`, and the forward half
 of Stacks 09VA pushes that forward with the same side condition. -/
 @[sga "6 III 1.11" "(b), special case"]
-public theorem isPseudoCoherentFrom_iff_of_pseudoCoherent {P S : Scheme.{u}} (p : P ⟶ S)
+public theorem isPseudoCoherentFrom_iff_of_pseudoCoherent {P S : AlgebraicGeometry.Scheme.{u}} (p : P ⟶ S)
     [PseudoCoherent p] (F : DerivedCategory P.Modules) (m : ℤ) :
-    p.IsPseudoCoherentFrom F m ↔
+    (IsPseudoCoherentFrom p F m) ↔
       RingedSpace.IsPseudoCoherentFrom (X := P.toRingedSpace) F m := by
   constructor
   · rintro ⟨ι, V, hVcov, hV⟩
@@ -210,12 +213,12 @@ This is `AlgebraicGeometry.Scheme.Hom.isPseudoCoherentFrom_iff_of_pseudoCoherent
 beyond its being an object of `D(𝒪_P)` is used, and in particular no hypothesis on `i` is
 needed. -/
 @[stacks 09UU "the equivalence of clauses (2) and (3)"]
-public theorem derivedPushforwardRelative_iff_pseudoCoherentFrom {X P S : Scheme.{u}} (i : X ⟶ P)
-    (p : P ⟶ S) [Flat p] [LocallyOfFinitePresentation p] (E : DerivedCategory X.Modules)
+public theorem derivedPushforwardRelative_iff_pseudoCoherentFrom {X P S : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ P)
+    (p : P ⟶ S) [AlgebraicGeometry.Flat p] [AlgebraicGeometry.LocallyOfFinitePresentation p] (E : DerivedCategory X.Modules)
     (m : ℤ) :
-    p.IsPseudoCoherentFrom
+    (IsPseudoCoherentFrom p
         ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
-          i.toLRSHom.toShHom).obj E) m ↔
+          i.toLRSHom.toShHom).obj E) m) ↔
       RingedSpace.IsPseudoCoherentFrom (X := P.toRingedSpace)
         ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
           i.toLRSHom.toShHom).obj E) m :=
@@ -226,9 +229,9 @@ finite presentation and let `E` be an object of `D(𝒪_X)`. Then `E` is pseudo-
 `Y` in the sense of Stacks 09UI if and only if `E` is pseudo-coherent on `X` in the sheaf-level
 sense of Stacks 08CB. -/
 @[stacks 0DII "the case of schemes"]
-public theorem isPseudoCoherent_iff_of_flat_of_locallyOfFinitePresentation {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [Flat f] [LocallyOfFinitePresentation f] (E : DerivedCategory X.Modules) :
-    f.IsPseudoCoherent E ↔ RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E := by
+public theorem isPseudoCoherent_iff_of_flat_of_locallyOfFinitePresentation {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] (E : DerivedCategory X.Modules) :
+    (IsPseudoCoherent f E) ↔ RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E := by
   refine ⟨fun h => RingedSpace.isPseudoCoherent_of_forall E fun m =>
       (isPseudoCoherentFrom_iff_of_pseudoCoherent f E m).mp (h m), fun h m => ?_⟩
   obtain ⟨K, hK, e⟩ := h
@@ -239,3 +242,4 @@ end Scheme.Hom
 end AlgebraicGeometry
 
 end
+end Stacks

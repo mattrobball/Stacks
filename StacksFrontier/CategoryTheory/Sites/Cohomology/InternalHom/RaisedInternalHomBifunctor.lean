@@ -59,9 +59,10 @@ the universes freed, so at the collapsed universes the two are the same term.
 * [Stacks Project, Tag 0A8X](https://stacks.math.columbia.edu/tag/0A8X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
 
 universe m t u v w
 
@@ -156,3 +157,4 @@ theorem sheafHomComplexBifunctor_eq (Y : RingedSite.{u, u, u}) :
 end AlgebraicGeometry.RingedSite.Raised
 
 end
+end Stacks

@@ -96,6 +96,7 @@ term of `AlgebraicGeometry.PresheafedSpace.congr_app` — are isomorphisms and a
 * [Stacks Project, Tag 0AIE](https://stacks.math.columbia.edu/tag/0AIE)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
@@ -103,6 +104,7 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open TopologicalRing
 
@@ -128,8 +130,8 @@ theorem app_comp_of_natTrans {κ : Cardinal.{u}} {X Y : FormalScheme.{u}}
 /-- The inclusion of an open subspace of a locally topologically ringed space is an open
 immersion of presheafed spaces. -/
 instance isOpenImmersion_ofRestrict (X : LTRS.{u}) (V : Opens X) :
-    PresheafedSpace.IsOpenImmersion (X.ofRestrict V).toHom :=
-  PresheafedSpace.IsOpenImmersion.ofRestrict _ _
+    AlgebraicGeometry.PresheafedSpace.IsOpenImmersion (X.ofRestrict V).toHom :=
+  AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.ofRestrict _ _
 
 /-! ### Lifting a morphism into an open subspace -/
 
@@ -141,11 +143,11 @@ noncomputable def ltrsIsoOfPresheafedSpaceIso {X Y : LTRS.{u}}
   hom :=
     { toHom := ee.hom
       isLocalHom x := @TopCommRingCat.isLocalHom_val_of_isIso _ _ _
-        (PresheafedSpace.IsOpenImmersion.stalk_iso ee.hom x) }
+        (AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.stalk_iso ee.hom x) }
   inv :=
     { toHom := ee.inv
       isLocalHom x := @TopCommRingCat.isLocalHom_val_of_isIso _ _ _
-        (PresheafedSpace.IsOpenImmersion.stalk_iso ee.inv x) }
+        (AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.stalk_iso ee.inv x) }
   hom_inv_id := LocallyTopologicallyRingedSpace.Hom.ext' ee.hom_inv_id
   inv_hom_id := LocallyTopologicallyRingedSpace.Hom.ext' ee.inv_hom_id
 
@@ -155,16 +157,16 @@ factors through that open subspace. The factorisation is
 stalk maps of the inclusion of the open subspace are isomorphisms. -/
 noncomputable def liftToRestrict {Z X : LTRS.{u}} (V : Opens X) (g : Z ⟶ X)
     (hg : Set.range g.toHom.base ⊆ Set.range (X.ofRestrict V).toHom.base) : Z ⟶ X.restrict V :=
-  { toHom := PresheafedSpace.IsOpenImmersion.lift (X.ofRestrict V).toHom g.toHom hg
+  { toHom := AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.lift (X.ofRestrict V).toHom g.toHom hg
     isLocalHom := by
       intro q
       set j := (X.ofRestrict V).toHom with hj
-      set l := PresheafedSpace.IsOpenImmersion.lift j g.toHom hg with hl
-      have hfac : l ≫ j = g.toHom := PresheafedSpace.IsOpenImmersion.lift_fac _ _ _
+      set l := AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.lift j g.toHom hg with hl
+      have hfac : l ≫ j = g.toHom := AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.lift_fac _ _ _
       have h1 : IsLocalHom ((l ≫ j).stalkMap q).val := by
         rw [hfac]; exact g.isLocalHom q
-      rw [PresheafedSpace.stalkMap.comp] at h1
-      have : IsIso (j.stalkMap (l.base q)) := PresheafedSpace.IsOpenImmersion.stalk_iso j _
+      rw [AlgebraicGeometry.PresheafedSpace.stalkMap.comp] at h1
+      have : IsIso (j.stalkMap (l.base q)) := AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.stalk_iso j _
       have h2 : IsLocalHom (inv (j.stalkMap (l.base q))).val :=
         TopCommRingCat.isLocalHom_val_of_isIso _
       have h3 : l.stalkMap q
@@ -178,7 +180,7 @@ theorem liftToRestrict_comp_ofRestrict {Z X : LTRS.{u}} (V : Opens X) (g : Z ⟶
     (hg : Set.range g.toHom.base ⊆ Set.range (X.ofRestrict V).toHom.base) :
     liftToRestrict V g hg ≫ X.ofRestrict V = g :=
   LocallyTopologicallyRingedSpace.Hom.ext'
-    (PresheafedSpace.IsOpenImmersion.lift_fac (X.ofRestrict V).toHom g.toHom hg)
+    (AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.lift_fac (X.ofRestrict V).toHom g.toHom hg)
 
 /-! ### Separation along the chart points over an open inside a chart -/
 
@@ -252,13 +254,13 @@ variable {X : LTRS.{u}} (U : Opens X) (A : Type u) [CommRing A] [TopologicalSpac
 /-- The preimage in `Spec (A/I)` of an open `𝔙` of `𝔛` under the chart point attached to an
 affine formal chart `𝔛|_𝔘 ≅ Spf A`. -/
 noncomputable def chartPointPreimage (I : IdealsOfDefinition A) :
-    Opens ↥(schemeToLTRSObj (Spec (spfQuotient A I))) :=
+    Opens ↥(schemeToLTRSObj (AlgebraicGeometry.Spec (spfQuotient A I))) :=
   (Opens.map (formalChartPointOn U A e I).toHom.base).obj V
 
 /-- The chart point restricted to the preimage of `𝔙`, read as a morphism into `𝔛`. -/
 noncomputable def chartPointOn (I : IdealsOfDefinition A) :
-    (schemeToLTRSObj (Spec (spfQuotient A I))).restrict (chartPointPreimage U A e V I) ⟶ X :=
-  (schemeToLTRSObj (Spec (spfQuotientOn A I))).ofRestrict (chartPointPreimage U A e V I)
+    (schemeToLTRSObj (AlgebraicGeometry.Spec (spfQuotient A I))).restrict (chartPointPreimage U A e V I) ⟶ X :=
+  (schemeToLTRSObj (AlgebraicGeometry.Spec (spfQuotientOn A I))).ofRestrict (chartPointPreimage U A e V I)
     ≫ formalChartPointOn U A e I
 
 /-- The chart point restricted to the preimage of `𝔙` has image inside `𝔙`. -/
@@ -270,21 +272,21 @@ theorem range_chartPointOn (I : IdealsOfDefinition A) :
 
 /-- **The chart point of `𝔛` over the preimage of an open `𝔙`, as a morphism into `𝔛|_𝔙`.** -/
 noncomputable def chartPointRestrict (I : IdealsOfDefinition A) :
-    (schemeToLTRSObj (Spec (spfQuotient A I))).restrict (chartPointPreimage U A e V I)
+    (schemeToLTRSObj (AlgebraicGeometry.Spec (spfQuotient A I))).restrict (chartPointPreimage U A e V I)
       ⟶ X.restrict V :=
-  { toHom := PresheafedSpace.IsOpenImmersion.lift (X.ofRestrict V).toHom
+  { toHom := AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.lift (X.ofRestrict V).toHom
       (chartPointOn U A e V I).toHom (range_chartPointOn U A e V I)
     isLocalHom := by
       intro q
       set j := (X.ofRestrict V).toHom with hj
-      set l := PresheafedSpace.IsOpenImmersion.lift j (chartPointOn U A e V I).toHom
+      set l := AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.lift j (chartPointOn U A e V I).toHom
         (range_chartPointOn U A e V I) with hl
       have hfac : l ≫ j = (chartPointOn U A e V I).toHom :=
-        PresheafedSpace.IsOpenImmersion.lift_fac _ _ _
+        AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.lift_fac _ _ _
       have h1 : IsLocalHom ((l ≫ j).stalkMap q).val := by
         rw [hfac]; exact (chartPointOn U A e V I).isLocalHom q
-      rw [PresheafedSpace.stalkMap.comp] at h1
-      have : IsIso (j.stalkMap (l.base q)) := PresheafedSpace.IsOpenImmersion.stalk_iso j _
+      rw [AlgebraicGeometry.PresheafedSpace.stalkMap.comp] at h1
+      have : IsIso (j.stalkMap (l.base q)) := AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.stalk_iso j _
       have h2 : IsLocalHom (inv (j.stalkMap (l.base q))).val :=
         TopCommRingCat.isLocalHom_val_of_isIso _
       have h3 : l.stalkMap q
@@ -297,7 +299,7 @@ noncomputable def chartPointRestrict (I : IdealsOfDefinition A) :
 theorem chartPointRestrict_comp_ofRestrict (I : IdealsOfDefinition A) :
     chartPointRestrict U A e V I ≫ X.ofRestrict V = chartPointOn U A e V I :=
   LocallyTopologicallyRingedSpace.Hom.ext'
-    (PresheafedSpace.IsOpenImmersion.lift_fac (X.ofRestrict V).toHom
+    (AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.lift_fac (X.ofRestrict V).toHom
       (chartPointOn U A e V I).toHom (range_chartPointOn U A e V I))
 
 /-- The comparison map of the inclusion of an open subspace of a locally topologically ringed
@@ -317,7 +319,7 @@ theorem exists_chartPointRestrict_base_eq (hVU : V ≤ U) (I : IdealsOfDefinitio
     change (formalChartPointOn U A e I).toHom.base y ∈ V
     rw [hy]; exact x.property
   refine ⟨⟨y, hyQ⟩, Subtype.ext ?_⟩
-  have hbase := congrArg (fun m : (schemeToLTRSObj (Spec (spfQuotientOn A I))).restrict
+  have hbase := congrArg (fun m : (schemeToLTRSObj (AlgebraicGeometry.Spec (spfQuotientOn A I))).restrict
       (chartPointPreimage U A e V I) ⟶ X => m.toHom.base)
     (chartPointRestrict_comp_ofRestrict U A e V I)
   exact (congrFun (congrArg (fun k => (ConcreteCategory.hom k : _ → _)) hbase) ⟨y, hyQ⟩).trans hy
@@ -348,7 +350,7 @@ theorem restrict_hom_ext_of_chart (hA : IsPreAdmissible A) (hVU : V ≤ U) {Y : 
   have : IsIso m1 := by rw [hm1]; infer_instance
   refine (cancel_mono (m1 ≫ inv ((X.ofRestrict V).toHom.c.app (op WX)))).1 ?_
   refine formalChartPoint_hom_ext_of_le U A e (hWXV.trans hVU) fun I => ?_
-  set m3 := ((schemeToLTRSObj (Spec (spfQuotientOn A I))).ofRestrict
+  set m3 := ((schemeToLTRSObj (AlgebraicGeometry.Spec (spfQuotientOn A I))).ofRestrict
       (chartPointPreimage U A e V I)).toHom.c.app
       (op ((Opens.map (formalChartPointOn U A e I).toHom.base).obj WX)) with hm3
   have : IsIso m3 := by
@@ -356,15 +358,15 @@ theorem restrict_hom_ext_of_chart (hA : IsPreAdmissible A) (hVU : V ≤ U) {Y : 
     exact isIso_ofRestrict_toHom_c_app (chartPointPreimage U A e V I) fun z hz => hWXV hz
   have hop : (Opens.map (chartPointOn U A e V I).toHom.base).obj WX
       = (Opens.map (chartPointRestrict U A e V I ≫ X.ofRestrict V).toHom.base).obj WX :=
-    congrArg (fun m : (schemeToLTRSObj (Spec (spfQuotientOn A I))).restrict
+    congrArg (fun m : (schemeToLTRSObj (AlgebraicGeometry.Spec (spfQuotientOn A I))).restrict
         (chartPointPreimage U A e V I) ⟶ X => (Opens.map m.toHom.base).obj WX)
       (chartPointRestrict_comp_ofRestrict U A e V I).symm
-  set mm := ((schemeToLTRSObj (Spec (spfQuotientOn A I))).restrict
+  set mm := ((schemeToLTRSObj (AlgebraicGeometry.Spec (spfQuotientOn A I))).restrict
       (chartPointPreimage U A e V I)).presheaf.map (eqToHom (congrArg op hop)) with hmm
   have : IsIso mm := by rw [hmm]; infer_instance
   have keyc : (chartPointRestrict U A e V I ≫ X.ofRestrict V).toHom.c.app (op WX)
       = (chartPointOn U A e V I).toHom.c.app (op WX) ≫ mm :=
-    PresheafedSpace.congr_app (congrArg LocallyTopologicallyRingedSpace.Hom.toHom
+    AlgebraicGeometry.PresheafedSpace.congr_app (congrArg LocallyTopologicallyRingedSpace.Hom.toHom
       (chartPointRestrict_comp_ofRestrict U A e V I)) (op WX)
   have hnat := (chartPointRestrict U A e V I).toHom.c.naturality
     (eqToHom (congrArg op hW.symm))
@@ -403,14 +405,14 @@ variable (A : Type u) [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
 
 /-- The point `Spec (A/I) → Spf A` of the formal spectrum, as a morphism of formal schemes. -/
 noncomputable def spfFormalSchemePoint (I : IdealsOfDefinition A) :
-    schemeToFormalScheme.obj (Spec (spfQuotient A I)) ⟶ spfFormalScheme A hA :=
+    schemeToFormalScheme.obj (AlgebraicGeometry.Spec (spfQuotient A I)) ⟶ spfFormalScheme A hA :=
   ObjectProperty.homMk (spfQuotientPointOn A (preAdmissibleSpfIndex A hA.1) I)
 
 /-- The points of the formal spectrum are compatible with the transition maps of the system of
 quotients. -/
 theorem schemeToFormalScheme_map_comp_spfFormalSchemePoint {I J : IdealsOfDefinition A}
     (h : I.val ≤ J.val) :
-    schemeToFormalScheme.map (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)))
+    schemeToFormalScheme.map (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)))
           ≫ spfFormalSchemePoint A hA I
       = spfFormalSchemePoint A hA J :=
   InducedCategory.hom_ext
@@ -419,10 +421,10 @@ theorem schemeToFormalScheme_map_comp_spfFormalSchemePoint {I J : IdealsOfDefini
 /-- The formal spectrum of an admissible topological ring satisfies the size condition of
 Stacks 0AI1 as soon as all the schemes `Spec (A/I_λ)` do: it is its own affine formal chart. -/
 theorem isSizeBoundedFormalScheme_spfLTRS {κ : Cardinal.{u}}
-    (hsize : ∀ I : IdealsOfDefinition A, (Spec (spfQuotient A I)).size < κ) :
+    (hsize : ∀ I : IdealsOfDefinition A, (Scheme.size (AlgebraicGeometry.Spec (spfQuotient A I))) < κ) :
     IsSizeBoundedFormalScheme κ (spfLTRS A hA.1) := fun _ =>
   ⟨⊤, trivial, TopCommRingCat.of A, inferInstance, hA, hsize,
-    ⟨PresheafedSpace.restrictTopIso _⟩⟩
+    ⟨AlgebraicGeometry.PresheafedSpace.restrictTopIso _⟩⟩
 
 /-! ### Fullness for a formal spectrum -/
 
@@ -430,38 +432,38 @@ variable {κ : Cardinal.{u}} {Y : FormalScheme.{u}}
 
 /-- The quotient `Spec (A/I)` as an object of the cutoff category `Sch_κ`. -/
 noncomputable def spfCutoffQuotient
-    (hsize : ∀ I : IdealsOfDefinition A, (Spec (spfQuotient A I)).size < κ)
+    (hsize : ∀ I : IdealsOfDefinition A, (Scheme.size (AlgebraicGeometry.Spec (spfQuotient A I))) < κ)
     (I : IdealsOfDefinition A) : (schemeCutoff κ).FullSubcategory :=
-  ⟨Spec (spfQuotientOn A I), hsize I⟩
+  ⟨AlgebraicGeometry.Spec (spfQuotientOn A I), hsize I⟩
 
 /-- The morphism `Spec (A/I) → 𝔜` that a transformation of functors of points attaches to the
 point `Spec (A/I) → Spf A`. -/
 noncomputable def spfTransValue
-    (hsize : ∀ I : IdealsOfDefinition A, (Spec (spfQuotient A I)).size < κ)
+    (hsize : ∀ I : IdealsOfDefinition A, (Scheme.size (AlgebraicGeometry.Spec (spfQuotient A I))) < κ)
     (φ : (formalSchemeFunctorOfPoints κ).obj (spfFormalScheme A hA) ⟶
       (formalSchemeFunctorOfPoints κ).obj Y) (I : IdealsOfDefinition A) :
-    schemeToFormalScheme.obj (Spec (spfQuotient A I)) ⟶ Y :=
+    schemeToFormalScheme.obj (AlgebraicGeometry.Spec (spfQuotient A I)) ⟶ Y :=
   φ.app (op (spfCutoffQuotient A hsize I)) (spfFormalSchemePoint A hA I)
 
 /-- The morphisms a transformation of functors of points attaches to the points
 `Spec (A/I) → Spf A` form a family compatible with the transition maps of the system of
 quotients: this is the naturality of the transformation at those transition maps. -/
 theorem spfQuotientTransition_comp_spfTransValue
-    (hsize : ∀ I : IdealsOfDefinition A, (Spec (spfQuotient A I)).size < κ)
+    (hsize : ∀ I : IdealsOfDefinition A, (Scheme.size (AlgebraicGeometry.Spec (spfQuotient A I))) < κ)
     (φ : (formalSchemeFunctorOfPoints κ).obj (spfFormalScheme A hA) ⟶
       (formalSchemeFunctorOfPoints κ).obj Y)
     (I J : IdealsOfDefinition A) (h : I.val ≤ J.val) :
     spfQuotientTransition A h ≫ (spfTransValue A hA hsize φ I).hom
       = (spfTransValue A hA hsize φ J).hom := by
-  have key : schemeToFormalScheme.map (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)))
+  have key : schemeToFormalScheme.map (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)))
         ≫ spfTransValue A hA hsize φ I = spfTransValue A hA hsize φ J := by
-    change schemeToFormalScheme.map (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)))
+    change schemeToFormalScheme.map (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)))
         ≫ φ.app (op (spfCutoffQuotient A hsize I)) (spfFormalSchemePoint A hA I)
       = φ.app (op (spfCutoffQuotient A hsize J)) (spfFormalSchemePoint A hA J)
     rw [← schemeToFormalScheme_map_comp_spfFormalSchemePoint A hA h]
     exact (app_comp_of_natTrans φ (S := spfCutoffQuotient A hsize J)
       (T := spfCutoffQuotient A hsize I)
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)))
       (spfFormalSchemePoint A hA I)).symm
   exact congrArg InducedCategory.Hom.hom key
 
@@ -469,7 +471,7 @@ theorem spfQuotientTransition_comp_spfTransValue
 of the functor of points of `Spf A` is induced by a morphism of formal schemes `Spf A → 𝔜`,
 provided all the schemes `Spec (A/I_λ)` are objects of `Sch_κ`. -/
 theorem exists_formalSchemeFunctorOfPoints_map_eq_spf
-    (hsize : ∀ I : IdealsOfDefinition A, (Spec (spfQuotient A I)).size < κ)
+    (hsize : ∀ I : IdealsOfDefinition A, (Scheme.size (AlgebraicGeometry.Spec (spfQuotient A I))) < κ)
     (φ : (formalSchemeFunctorOfPoints κ).obj (spfFormalScheme A hA) ⟶
       (formalSchemeFunctorOfPoints κ).obj Y) :
     ∃ f : spfFormalScheme A hA ⟶ Y, (formalSchemeFunctorOfPoints κ).map f = φ := by
@@ -487,8 +489,8 @@ theorem exists_formalSchemeFunctorOfPoints_map_eq_spf
   change s ≫ f = φ.app (op S) s
   set V : S.obj.affineCover.I₀ → S.obj.Opens := fun i => (S.obj.affineCover.f i).opensRange
   have hV : iSup V = ⊤ := S.obj.affineCover.iSup_opensRange
-  have hVaff : ∀ i, IsAffine (V i).toScheme := fun i =>
-    isAffineOpen_opensRange (S.obj.affineCover.f i)
+  have hVaff : ∀ i, AlgebraicGeometry.IsAffine (V i).toScheme := fun i =>
+    AlgebraicGeometry.isAffineOpen_opensRange (S.obj.affineCover.f i)
   have hVsize : ∀ i, schemeCutoff κ (V i).toScheme := fun i =>
     Scheme.size_lt_of_isOpenImmersion (V i).ι S.property
   refine (isSheafFor_opensCover_formalSchemePoints Y V hV).isSeparatedFor.ext ?_
@@ -526,7 +528,7 @@ over an object of `Sch_κ`. -/
 theorem exists_hom_restrict_of_chart {κ : Cardinal.{u}} {X Y : FormalScheme.{u}}
     (U : Opens X.obj) (A : Type u) [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
     [IsLinearTopology A A] (hA : IsAdmissible A)
-    (hsize : ∀ I : IdealsOfDefinition A, (Spec (spfQuotient A I)).size < κ)
+    (hsize : ∀ I : IdealsOfDefinition A, (Scheme.size (AlgebraicGeometry.Spec (spfQuotient A I))) < κ)
     (e : X.obj.toPresheafedSpace.restrict (f := U.inclusion') U.isOpenEmbedding' ≅ Spf A)
     (φ : (formalSchemeFunctorOfPoints κ).obj X ⟶ (formalSchemeFunctorOfPoints κ).obj Y) :
     ∃ fU : X.obj.restrict U ⟶ Y.obj, ∀ (S : (schemeCutoff κ).FullSubcategory)
@@ -583,11 +585,11 @@ theorem exists_formalSchemeFunctorOfPoints_map_eq {κ : Cardinal.{u}} {X Y : For
     have := hlin x
     refine restrict_hom_ext_of_chart (U x) (A x).α (hdata x).2.2.some (U x ⊓ U y)
       (hdata x).1.1 inf_le_left fun I => ?_
-    set O : (Spec (spfQuotientOn (A x).α I)).Opens :=
+    set O : (AlgebraicGeometry.Spec (spfQuotientOn (A x).α I)).Opens :=
       chartPointPreimage (U x) (A x).α (hdata x).2.2.some (U x ⊓ U y) I with hO
     have hOsize : schemeCutoff κ O.toScheme :=
       Scheme.size_lt_of_isOpenImmersion O.ι ((hdata x).2.1 I)
-    set iso := schemeToLTRSRestrictIso (Spec (spfQuotientOn (A x).α I)) O with hiso
+    set iso := schemeToLTRSRestrictIso (AlgebraicGeometry.Spec (spfQuotientOn (A x).α I)) O with hiso
     set cpr := chartPointRestrict (U x) (A x).α (hdata x).2.2.some (U x ⊓ U y) I with hcpr
     have side : ∀ (z : ↥X.obj) (h : U x ⊓ U y ≤ U z),
         (iso.hom ≫ cpr) ≫ X.obj.resLE h ≫ fU z = (φ.app (op ⟨O.toScheme, hOsize⟩)
@@ -658,3 +660,4 @@ theorem bijective_formalSchemeFunctorOfPoints_map {κ : Cardinal.{u}} {X Y : For
 end AlgebraicGeometry
 
 end
+end Stacks

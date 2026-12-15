@@ -36,9 +36,10 @@ places, so every dead cell enters the window at a later stage. The gluing is
   [Tag 09SN](https://stacks.math.columbia.edu/tag/09SN).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe w v' u'
 
@@ -402,3 +403,4 @@ theorem exists_isHomotopyColimit_isCompactObject_of_countable_hom
 end CategoryTheory.Pretriangulated.CountableCells
 
 end
+end Stacks

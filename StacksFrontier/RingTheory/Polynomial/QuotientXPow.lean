@@ -35,9 +35,11 @@ The quotient is an `abbrev`, so that goals stated with the explicit quotient of
 * [Stacks Project, Tag 01ML](https://stacks.math.columbia.edu/tag/01ML)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Polynomial
+open scoped _root_.Polynomial
 
 variable (R : Type*) [CommRing R] (n : ℕ)
 
@@ -84,3 +86,4 @@ end QuotientXPow
 end Polynomial
 
 end
+end Stacks

@@ -43,7 +43,8 @@ The proof is the source's.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -56,14 +57,14 @@ equidimensional of dimension one, which is a local complete intersection over `k
 from finitely many points, is the special fibre of a flat projective family over `Spec k⟦t⟧` with
 smooth generic fibre: the formal smoothing tower algebraizes. -/
 theorem exists_flat_isProjective_smoothing_of_equidimensional {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] (hf : IsLocalCompleteIntersectionOverField f)
+    (f : X ⟶ Spec (.of k)) [IsProper f] (hf : AlgebraicGeometry.IsLocalCompleteIntersectionOverField f)
     (hfin : (f.smoothLocus : Set X)ᶜ.Finite) (hequi : TopologicalSpace.Equidimensional X)
     (hdim : topologicalKrullDim X = 1) :
     ∃ (Y : Scheme.{u}) (g : Y ⟶ Spec (.of (PowerSeries k))),
       Flat g ∧ AlgebraicGeometry.IsProjective g ∧
       Smooth (g.fiberToSpecResidueField
         (⟨⊥, inferInstance⟩ : PrimeSpectrum (PowerSeries k))) ∧
-      ∃ e : X ≅ pullback g
+      ∃ e : X ≅ Limits.pullback g
           (Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k)))),
         e.hom ≫ pullback.snd g
             (Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k)))) = f := by
@@ -72,8 +73,8 @@ theorem exists_flat_isProjective_smoothing_of_equidimensional {X : Scheme.{u}}
   have hq0 : q 0 = (e0.inv ≫ f) ≫ (specBottomIso k).hom := by
     rw [← he0, ← specBottomIso_inv]; simp
   have hprop : IsProper (q 0) := by rw [hq0]; infer_instance
-  have hCM0 : IsCohenMacaulay (Xn 0) :=
-    (isCohenMacaulay_iff_of_iso e0).mp (isCohenMacaulay_of_syntomic_over_field f hf)
+  have hCM0 : AlgebraicGeometry.IsCohenMacaulay (Xn 0) :=
+    (AlgebraicGeometry.isCohenMacaulay_iff_of_iso e0).mp (AlgebraicGeometry.isCohenMacaulay_of_syntomic_over_field f hf)
   have hequi0 : TopologicalSpace.Equidimensional (Xn 0) :=
     TopologicalSpace.Equidimensional.of_homeomorph (Scheme.homeoOfIso e0).symm hequi
   have hdim0 : topologicalKrullDim (Xn 0) = 1 := by
@@ -102,19 +103,19 @@ and the isomorphism with `X` is one of schemes over `Spec k`. Projectivity is
 `AlgebraicGeometry.IsProjective`, [Stacks, Tag 01W8]. -/
 @[stacks 0E7Y]
 theorem exists_flat_isProjective_smoothing_of_isProper {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [IsProper f] (hf : IsLocalCompleteIntersectionOverField f) (hdim : topologicalKrullDim X ≤ 1)
+    [IsProper f] (hf : AlgebraicGeometry.IsLocalCompleteIntersectionOverField f) (hdim : topologicalKrullDim X ≤ 1)
     (hfin : (f.smoothLocus : Set X)ᶜ.Finite) :
     ∃ (Y : Scheme.{u}) (g : Y ⟶ Spec (.of (PowerSeries k))),
       Flat g ∧ AlgebraicGeometry.IsProjective g ∧
       Smooth (g.fiberToSpecResidueField
         (⟨⊥, inferInstance⟩ : PrimeSpectrum (PowerSeries k))) ∧
-      ∃ e : X ≅ pullback g
+      ∃ e : X ≅ Limits.pullback g
           (Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k)))),
         e.hom ≫ pullback.snd g
             (Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k)))) = f := by
   obtain ⟨U, V, hUV, -, hVci, hU0, hVequi, hVdim⟩ :=
     exists_isCompl_zeroDimensional_equidimensional k f hdim
-  have hsyn : ∀ W : X.Opens, IsLocalCompleteIntersectionOverField (W.ι ≫ f) :=
+  have hsyn : ∀ W : X.Opens, AlgebraicGeometry.IsLocalCompleteIntersectionOverField (W.ι ≫ f) :=
     isLocalCompleteIntersectionOverField_ι_comp k f hf
   have hcl : ∀ {A B : X.Opens}, IsCompl A B → IsClosed (A : Set X) := fun {A B} h => by
     have : IsCompl (A : Set X) B := ⟨Opens.coe_disjoint.mpr h.disjoint,
@@ -129,7 +130,7 @@ theorem exists_flat_isProjective_smoothing_of_isProper {X : Scheme.{u}} (f : X �
         Smooth (g.fiberToSpecResidueField
           (⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum (PowerSeries k))) ∧
         ∃ e : W.toScheme ≅
-            pullback g (Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k)))),
+            Limits.pullback g (Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k)))),
           e.hom ≫ pullback.snd g
               (Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k)))) = W.ι ≫ f := by
     intro W hW hW0
@@ -140,7 +141,7 @@ theorem exists_flat_isProjective_smoothing_of_isProper {X : Scheme.{u}} (f : X �
     exact ⟨Y, g, hproj, hg, hsm, e, he⟩
   obtain ⟨Y, g, hproj, hg, hsm, e, he⟩ := exists_smoothing_of_isCompl k f hUV
     (fun _ _ g => AlgebraicGeometry.IsProjective g)
-    (fun g₁ g₂ h₁ h₂ => isProjective_coprod_desc_of_isAffine g₁ g₂ h₁ h₂)
+    (fun g₁ g₂ h₁ h₂ => AlgebraicGeometry.isProjective_coprod_desc_of_isAffine g₁ g₂ h₁ h₂)
     (zero U (hcl hUV) hU0) (by
       by_cases hV : IsEmpty V
       · exact zero V (hcl hUV.symm) ((topologicalKrullDim_eq_bot_iff_isEmpty V).mpr hV ▸ bot_le)
@@ -153,3 +154,4 @@ theorem exists_flat_isProjective_smoothing_of_isProper {X : Scheme.{u}} (f : X �
   exact ⟨Y, g, hg, hproj, hsm, e, he⟩
 
 end Deformation.Examples.Smoothing
+end Stacks

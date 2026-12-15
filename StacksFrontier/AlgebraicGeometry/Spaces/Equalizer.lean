@@ -65,15 +65,17 @@ representable morphism — is used to pass between them. Representability of
 * [Stacks Project, Tag 04T9](https://stacks.math.columbia.edu/tag/04T9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 04T9** for an equalizer: the equalizer of two morphisms of algebraic spaces over
@@ -102,11 +104,11 @@ latter. -/
 theorem relative_locallyOfFiniteType_equalizer_ι (hY : IsAlgebraicSpace B S hS Y)
     (f g : X ⟶ Y) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (equalizer.ι f g) :=
   (MorphismProperty.relative_isStableUnderBaseChange
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))).of_isPullback
     (isPullback_equalizer_prod f g).flip
     (presheaf_locallyOfFiniteType_diag B S hS Y hY)
@@ -117,7 +119,7 @@ theorem isLocallyOfFiniteType_equalizer_ι (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (f g : X ⟶ Y) :
     IsLocallyOfFiniteType B S hS (equalizer.ι f g) :=
   (holdsOnEveryEtaleChart_iff_relative B S hS
-    (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget
     (isAlgebraicSpace_equalizer B S hS hX hY f g) hX (equalizer.ι f g)
     (relative_locallyOfFiniteType_equalizer_ι B S hS hY f g).rep).2
@@ -126,3 +128,4 @@ theorem isLocallyOfFiniteType_equalizer_ι (hX : IsAlgebraicSpace B S hS X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -100,15 +100,17 @@ proves is the affine-chart step of that argument, which is not the tag's asserti
 * [Stacks Project, Tag 03WM](https://stacks.math.columbia.edu/tag/03WM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
     {a c v : BigFppfOver B S hS} {h : yoneda.obj a ⟶ Y} {q : c ⟶ a} {w : v ⟶ c}
 
@@ -129,17 +131,17 @@ This is `AlgebraicGeometry.Space.exists_site_object_of_isPushout_appTop` with th
 itself, and the size bound passes through
 `AlgebraicGeometry.Scheme.mk_sections_le_two_pow_size`. -/
 theorem exists_affineHullSiteObject_of_isPushout_appTop
-    (ha : IsAffine ((BigFppfOver.toScheme B S hS).obj a))
-    (hc : IsAffine ((BigFppfOver.toScheme B S hS).obj c))
+    (ha : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj a))
+    (hc : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c))
     {C : CommRingCat.{u}} {k : Γ((BigFppfOver.toScheme B S hS).obj a, ⊤) ⟶ C}
     {p : C ⟶ Γ((BigFppfOver.toScheme B S hS).obj v, ⊤)}
     (hpinj : Function.Injective p.hom)
     (hpo : IsPushout ((BigFppfOver.toScheme B S hS).map q).appTop k
       ((BigFppfOver.toScheme B S hS).map w).appTop p) :
     ∃ (o : BigFppfOver B S hS) (n : o ⟶ a) (t : v ⟶ o)
-      (τ : Spec Γ((BigFppfOver.toScheme B S hS).obj v, ⊤) ⟶
+      (τ : AlgebraicGeometry.Spec Γ((BigFppfOver.toScheme B S hS).obj v, ⊤) ⟶
         (BigFppfOver.toScheme B S hS).obj o),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj o) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj o) ∧
       _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map n) ∧
       IsPullback (specΓToBase ((BigFppfOver.toScheme B S hS).map w)) τ
         ((BigFppfOver.toScheme B S hS).map q) ((BigFppfOver.toScheme B S hS).map n) ∧
@@ -149,30 +151,30 @@ theorem exists_affineHullSiteObject_of_isPushout_appTop
         p ≫ ((BigFppfOver.toScheme B S hS).map g₁).appTop =
           p ≫ ((BigFppfOver.toScheme B S hS).map g₂).appTop → g₁ ≫ t = g₂ ≫ t := by
   have := ha; have := hc
-  have hmk : Cardinal.mk C ≤ 2 ^ ((BigFppfOver.toScheme B S hS).obj v).size :=
+  have hmk : Cardinal.mk C ≤ 2 ^ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj v)) :=
     (Cardinal.mk_le_of_injective hpinj).trans
       (Scheme.mk_sections_le_two_pow_size ((BigFppfOver.toScheme B S hS).obj v) ⊤)
-  have hCsize : B.Contains (Spec C) :=
+  have hCsize : B.Contains (AlgebraicGeometry.Spec C) :=
     (Scheme.size_Spec C).trans_lt
       (max_lt B.aleph0_lt_cutoff (hmk.trans_lt (B.cutoff_isStrongPrelimit v.left.property)))
   have hsep : ∀ {Z : BigFppfOver B S hS} (g₁ g₂ : Z ⟶ v),
       p ≫ ((BigFppfOver.toScheme B S hS).map g₁).appTop =
         p ≫ ((BigFppfOver.toScheme B S hS).map g₂).appTop →
       (BigFppfOver.toScheme B S hS).map g₁ ≫
-          (((BigFppfOver.toScheme B S hS).obj v).toSpecΓ ≫ Spec.map p) =
+          (((BigFppfOver.toScheme B S hS).obj v).toSpecΓ ≫ AlgebraicGeometry.Spec.map p) =
         (BigFppfOver.toScheme B S hS).map g₂ ≫
-          (((BigFppfOver.toScheme B S hS).obj v).toSpecΓ ≫ Spec.map p) := by
+          (((BigFppfOver.toScheme B S hS).obj v).toSpecΓ ≫ AlgebraicGeometry.Spec.map p) := by
     intro Z g₁ g₂ hg
-    rw [Scheme.toSpecΓ_naturality_assoc, Scheme.toSpecΓ_naturality_assoc,
-      ← Spec.map_comp, ← Spec.map_comp, hg]
-  have sqSpec : IsPullback (specΓToBase ((BigFppfOver.toScheme B S hS).map w)) (Spec.map p)
+    rw [AlgebraicGeometry.Scheme.toSpecΓ_naturality_assoc, AlgebraicGeometry.Scheme.toSpecΓ_naturality_assoc,
+      ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, hg]
+  have sqSpec : IsPullback (specΓToBase ((BigFppfOver.toScheme B S hS).map w)) (AlgebraicGeometry.Spec.map p)
       ((BigFppfOver.toScheme B S hS).map q)
-      (Spec.map k ≫ ((BigFppfOver.toScheme B S hS).obj a).isoSpec.inv) := by
-    refine (hpo.op.map Scheme.Spec).flip.of_iso'
-      (Iso.refl (Spec Γ((BigFppfOver.toScheme B S hS).obj v, ⊤)))
-      ((BigFppfOver.toScheme B S hS).obj c).isoSpec (Iso.refl (Spec C))
+      (AlgebraicGeometry.Spec.map k ≫ ((BigFppfOver.toScheme B S hS).obj a).isoSpec.inv) := by
+    refine (hpo.op.map AlgebraicGeometry.Scheme.Spec).flip.of_iso'
+      (Iso.refl (AlgebraicGeometry.Spec Γ((BigFppfOver.toScheme B S hS).obj v, ⊤)))
+      ((BigFppfOver.toScheme B S hS).obj c).isoSpec (Iso.refl (AlgebraicGeometry.Spec C))
       ((BigFppfOver.toScheme B S hS).obj a).isoSpec ?_ ?_
-      (Scheme.isoSpec_hom_naturality ((BigFppfOver.toScheme B S hS).map q)) ?_
+      (AlgebraicGeometry.Scheme.isoSpec_hom_naturality ((BigFppfOver.toScheme B S hS).map q)) ?_
     · rw [Iso.refl_hom, Category.id_comp, specΓToBase, Category.assoc, Iso.inv_hom_id,
         Category.comp_id]
       rfl
@@ -182,21 +184,21 @@ theorem exists_affineHullSiteObject_of_isPushout_appTop
       rfl
   obtain ⟨n, hn⟩ := BigFppfOver.exists_hom_of_comp_eq B S hS
     (X := BigFppfOver.mk B S hS hCsize
-      ((Spec.map k ≫ ((BigFppfOver.toScheme B S hS).obj a).isoSpec.inv) ≫
+      ((AlgebraicGeometry.Spec.map k ≫ ((BigFppfOver.toScheme B S hS).obj a).isoSpec.inv) ≫
         B.inclusion.map a.hom))
-    (Y := a) (Spec.map k ≫ ((BigFppfOver.toScheme B S hS).obj a).isoSpec.inv) rfl
-  have hwt : (((BigFppfOver.toScheme B S hS).obj v).toSpecΓ ≫ Spec.map p) ≫
-      ((Spec.map k ≫ ((BigFppfOver.toScheme B S hS).obj a).isoSpec.inv) ≫
+    (Y := a) (AlgebraicGeometry.Spec.map k ≫ ((BigFppfOver.toScheme B S hS).obj a).isoSpec.inv) rfl
+  have hwt : (((BigFppfOver.toScheme B S hS).obj v).toSpecΓ ≫ AlgebraicGeometry.Spec.map p) ≫
+      ((AlgebraicGeometry.Spec.map k ≫ ((BigFppfOver.toScheme B S hS).obj a).isoSpec.inv) ≫
         B.inclusion.map a.hom) = B.inclusion.map v.hom := by
-    rw [Category.assoc, ← Category.assoc (Spec.map p), ← sqSpec.w, Category.assoc,
+    rw [Category.assoc, ← Category.assoc (AlgebraicGeometry.Spec.map p), ← sqSpec.w, Category.assoc,
       BigFppfOver.toScheme_map_comp_hom q, ← Category.assoc,
       toSpecΓ_specΓToBase ((BigFppfOver.toScheme B S hS).map w),
       BigFppfOver.toScheme_map_comp_hom w]
-  have hoaff : IsAffine ((BigFppfOver.toScheme B S hS).obj (BigFppfOver.mk B S hS hCsize
-      ((Spec.map k ≫ ((BigFppfOver.toScheme B S hS).obj a).isoSpec.inv) ≫
-        B.inclusion.map a.hom))) := inferInstanceAs (IsAffine (Spec C))
+  have hoaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (BigFppfOver.mk B S hS hCsize
+      ((AlgebraicGeometry.Spec.map k ≫ ((BigFppfOver.toScheme B S hS).obj a).isoSpec.inv) ≫
+        B.inclusion.map a.hom))) := inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec C))
   refine ⟨_, n, BigFppfOver.homMk B S hS hCsize _
-    (((BigFppfOver.toScheme B S hS).obj v).toSpecΓ ≫ Spec.map p) hwt, Spec.map p,
+    (((BigFppfOver.toScheme B S hS).obj v).toSpecΓ ≫ AlgebraicGeometry.Spec.map p) hwt, AlgebraicGeometry.Spec.map p,
     hoaff, ?_, ?_, ?_, ?_⟩
   · rw [hn]
     exact _root_.AlgebraicGeometry.isAffineHom_of_isAffine _
@@ -227,20 +229,20 @@ action acts trivially on it. What remains of 0247 is the open subscheme of `o` c
 quasi-compact open immersion `v ⟶ Spec Γ(v)` of Stacks 01SM part (4). -/
 theorem exists_affineHullSiteObject_of_isQuasiAffineHom
     (sq : IsPullback m r f (yoneda.map q ≫ h))
-    (hr : (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.IsQuasiAffineHom.{u})
+    (hr : (MorphismProperty.inverseImage (@AlgebraicGeometry.IsQuasiAffineHom.{u})
       (BigFppfOver.toScheme B S hS)).presheaf r)
-    (ha : IsAffine ((BigFppfOver.toScheme B S hS).obj a))
-    (hc : IsAffine ((BigFppfOver.toScheme B S hS).obj c))
-    (hqs : Surjective ((BigFppfOver.toScheme B S hS).map q))
-    (hqf : Flat ((BigFppfOver.toScheme B S hS).map q)) :
+    (ha : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj a))
+    (hc : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c))
+    (hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q))
+    (hqf : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map q)) :
     ∃ (v : BigFppfOver B S hS) (w : v ⟶ c) (e : A₀ ≅ yoneda.obj v),
-      Scheme.IsQuasiAffine ((BigFppfOver.toScheme B S hS).obj v) ∧
-      _root_.AlgebraicGeometry.IsQuasiAffineHom ((BigFppfOver.toScheme B S hS).map w) ∧
+      AlgebraicGeometry.Scheme.IsQuasiAffine ((BigFppfOver.toScheme B S hS).obj v) ∧
+      AlgebraicGeometry.IsQuasiAffineHom ((BigFppfOver.toScheme B S hS).map w) ∧
       e.hom ≫ yoneda.map w = r ∧
       ∃ (o : BigFppfOver B S hS) (n : o ⟶ a) (t : v ⟶ o)
-        (τ : Spec Γ((BigFppfOver.toScheme B S hS).obj v, ⊤) ⟶
+        (τ : AlgebraicGeometry.Spec Γ((BigFppfOver.toScheme B S hS).obj v, ⊤) ⟶
           (BigFppfOver.toScheme B S hS).obj o),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj o) ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj o) ∧
         _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map n) ∧
         IsPullback (specΓToBase ((BigFppfOver.toScheme B S hS).map w)) τ
           ((BigFppfOver.toScheme B S hS).map q) ((BigFppfOver.toScheme B S hS).map n) ∧
@@ -260,6 +262,7 @@ theorem exists_affineHullSiteObject_of_isQuasiAffineHom
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The open subscheme of the descended object cut out by the datum -/
 
@@ -283,7 +286,7 @@ morphism over `Zo`, and over the given point of `Zc`, because it lies over the f
 The two morphisms into `Zh` are then identified by the universal property of the Cartesian
 square, so the range of `σ` already contains the preimage. -/
 theorem preimage_image_range_eq_range_of_action
-    {Za Zc Zv Zo Zh W : Scheme.{u}} {mq : Zc ⟶ Za} {mw : Zv ⟶ Zc} {mn : Zo ⟶ Za} {mt : Zv ⟶ Zo}
+    {Za Zc Zv Zo Zh W : AlgebraicGeometry.Scheme.{u}} {mq : Zc ⟶ Za} {mw : Zv ⟶ Zc} {mn : Zo ⟶ Za} {mt : Zv ⟶ Zo}
     {σ : Zv ⟶ Zh} {τc : Zh ⟶ Zc} {τ : Zh ⟶ Zo}
     (sqτ : IsPullback τc τ mq mn) (hσc : σ ≫ τc = mw) (hστ : σ ≫ τ = mt)
     {mρ₁ : W ⟶ Zc} {mρ₂ ms : W ⟶ Zv}
@@ -318,10 +321,11 @@ theorem preimage_image_range_eq_range_of_action
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Effective descent for quasi-affine morphisms -/
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
     {a c : BigFppfOver B S hS} {h : yoneda.obj a ⟶ Y} {q : c ⟶ a}
 
@@ -348,17 +352,17 @@ quasi-compactness coming from the surjectivity of `v ⟶ b`. -/
 theorem presheaf_pullback_snd_isQuasiAffineHom_of_isPullback
     (hX : Presheaf.IsSheaf (BigFppfOver.topology B S hS) X)
     (hY : Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y)
-    (ha : IsAffine ((BigFppfOver.toScheme B S hS).obj a))
-    (hc : IsAffine ((BigFppfOver.toScheme B S hS).obj c))
-    (hqs : Surjective ((BigFppfOver.toScheme B S hS).map q))
-    (hqe : Etale ((BigFppfOver.toScheme B S hS).map q))
+    (ha : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj a))
+    (hc : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c))
+    (hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q))
+    (hqe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q))
     {A₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {m : A₀ ⟶ X} {r : A₀ ⟶ yoneda.obj c}
     (sq : IsPullback m r f (yoneda.map q ≫ h))
-    (hr : (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.IsQuasiAffineHom.{u})
+    (hr : (MorphismProperty.inverseImage (@AlgebraicGeometry.IsQuasiAffineHom.{u})
       (BigFppfOver.toScheme B S hS)).presheaf r) :
-    (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.IsQuasiAffineHom.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.IsQuasiAffineHom.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f h) := by
-  obtain ⟨hqf, -, -⟩ := Etale.iff_flat_and_formallyUnramified.1 hqe
+  obtain ⟨hqf, -, -⟩ := AlgebraicGeometry.Etale.iff_flat_and_formallyUnramified.1 hqe
   obtain ⟨v, w, e, hvqa, hwqa, hew, o, n, t, τ, hoaff, hnaff, sqτ, hτt,
     P₂, ρ₁, ρ₂, s, sq₂, hs₁, hs₂, hst⟩ :=
     exists_affineHullSiteObject_of_isQuasiAffineHom sq hr ha hc hqs hqf
@@ -377,11 +381,11 @@ theorem presheaf_pullback_snd_isQuasiAffineHom_of_isPullback
   have hsat := preimage_image_range_eq_range_of_action sqτ
     (toSpecΓ_specΓToBase ((BigFppfOver.toScheme B S hS).map w)) hτt msq₂ mhs₁ mhst
   -- the image is open, and carries an open subscheme `b` of `o`
-  have hτe : Etale τ := MorphismProperty.of_isPullback sqτ hqe
+  have hτe : AlgebraicGeometry.Etale τ := MorphismProperty.of_isPullback sqτ hqe
   have _ := hτe
   have hVopen : IsOpen (τ.base ''
       Set.range ((BigFppfOver.toScheme B S hS).obj v).toSpecΓ.base) :=
-    τ.isOpenMap _ (IsOpenImmersion.isOpen_range _)
+    τ.isOpenMap _ (AlgebraicGeometry.IsOpenImmersion.isOpen_range _)
   obtain ⟨b, i, hioi, hirange, -⟩ := exists_restrict_bigFppfOver o ⟨_, hVopen⟩
   have _ := hioi
   -- the base change of `b` to the affine hull of `v` is the image of `v`
@@ -397,11 +401,11 @@ theorem presheaf_pullback_snd_isQuasiAffineHom_of_isPullback
         Set.range ((BigFppfOver.toScheme B S hS).map i).base =
           τ.base '' Set.range ((BigFppfOver.toScheme B S hS).obj v).toSpecΓ.base from hirange]
     exact hsat.symm
-  set ε := IsOpenImmersion.isoOfRangeEq ((BigFppfOver.toScheme B S hS).obj v).toSpecΓ
+  set ε := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq ((BigFppfOver.toScheme B S hS).obj v).toSpecΓ
     (pullback.fst τ ((BigFppfOver.toScheme B S hS).map i)) hj₁range with hε
   have hεfac : ε.hom ≫ pullback.fst τ ((BigFppfOver.toScheme B S hS).map i) =
       ((BigFppfOver.toScheme B S hS).obj v).toSpecΓ :=
-    IsOpenImmersion.isoOfRangeEq_hom_fac _ _ hj₁range
+    AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac _ _ hj₁range
   have hεt : (ε.hom ≫ pullback.snd τ ((BigFppfOver.toScheme B S hS).map i)) ≫
       (BigFppfOver.toScheme B S hS).map i = (BigFppfOver.toScheme B S hS).map t := by
     rw [Category.assoc, ← pullback.condition, ← Category.assoc, hεfac, hτt]
@@ -422,18 +426,18 @@ theorem presheaf_pullback_snd_isQuasiAffineHom_of_isPullback
     · rw [Iso.refl_hom, Iso.refl_hom, Category.id_comp, Category.comp_id]
     · rw [Iso.refl_hom, Iso.refl_hom, Category.id_comp, Category.comp_id, Functor.map_comp]
   -- `b` is quasi-compact, being the image of `v`
-  have ht'surj : Surjective ((BigFppfOver.toScheme B S hS).map t') :=
+  have ht'surj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map t') :=
     MorphismProperty.of_isPullback sqb hqs
   have _ := ht'surj
   have hbcpt : CompactSpace ((BigFppfOver.toScheme B S hS).obj b) := by
     refine ⟨?_⟩
     have hcpt := isCompact_range ((BigFppfOver.toScheme B S hS).map t').base.hom.continuous
-    rwa [(Surjective.surj (f := (BigFppfOver.toScheme B S hS).map t')).range_eq] at hcpt
+    rwa [(AlgebraicGeometry.Surjective.surj (f := (BigFppfOver.toScheme B S hS).map t')).range_eq] at hcpt
   have _ := hbcpt
-  have hinqa : _root_.AlgebraicGeometry.IsQuasiAffineHom
+  have hinqa : AlgebraicGeometry.IsQuasiAffineHom
       ((BigFppfOver.toScheme B S hS).map (i ≫ n)) :=
     (isQuasiAffineHom_iff_isQuasiAffine _).2
-      (Scheme.IsQuasiAffine.of_isImmersion ((BigFppfOver.toScheme B S hS).map i))
+      (AlgebraicGeometry.Scheme.IsQuasiAffine.of_isImmersion ((BigFppfOver.toScheme B S hS).map i))
   -- the action is a morphism over `b`
   have hmonoi : Mono i := (BigFppfOver.toScheme B S hS).mono_of_mono_map
     (inferInstanceAs (Mono ((BigFppfOver.toScheme B S hS).map i)))
@@ -448,3 +452,4 @@ theorem presheaf_pullback_snd_isQuasiAffineHom_of_isPullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

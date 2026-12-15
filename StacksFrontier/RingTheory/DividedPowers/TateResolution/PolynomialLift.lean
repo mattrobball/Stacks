@@ -43,6 +43,7 @@ ideal `I` lands in `I • ⊤` (`eval_mul_mem_smul_top`).
 * [Stacks Project, Tag 09PT](https://stacks.math.columbia.edu/tag/09PT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace DividedPowers.TateResolution
@@ -169,3 +170,4 @@ public theorem eval_mul_mem_smul_top
 end DividedPowers.TateResolution
 
 end
+end Stacks

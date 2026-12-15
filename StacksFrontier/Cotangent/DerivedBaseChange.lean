@@ -37,13 +37,15 @@ chosen.
 * [Stacks Project, Tag 064K](https://stacks.math.columbia.edu/tag/064K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v wB wC
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-- The term of the cotangent complex in cohomological degree `-n` is a free `B`-module, on the
 variables of the `n`th polynomial algebra of the standard resolution. -/
@@ -97,3 +99,4 @@ theorem nonempty_derivedExtensionScalars_cotangentComplex_iso (A : Type u) [Comm
 end CommAlgCat
 
 end
+end Stacks

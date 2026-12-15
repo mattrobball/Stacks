@@ -50,33 +50,35 @@ The elided prefix is `AlgebraicGeometry`.
 * [Stacks Project, Tag 02SP](https://stacks.math.columbia.edu/tag/02SP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 open Stacks.Chow Stacks.Divisors
 open Stacks.SheafOfModules (sectionsOfTop sectionsOfTop_eval_top)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [IsProper p]
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p]
 
 /-! ### Global sections across an isomorphism -/
 
 /-- **An isomorphism of `𝒪_X`-modules is inverted on global sections**: `e.hom (e.inv y) = y` for
 a global section `y`. -/
-theorem moduleIso_app_inv_hom {Y : Scheme.{u}} {F G : Y.Modules} (e : F ≅ G) (y : Γ(G, ⊤)) :
-    Scheme.Modules.Hom.app e.hom ⊤ (Scheme.Modules.Hom.app e.inv ⊤ y) = y :=
+theorem moduleIso_app_inv_hom {Y : AlgebraicGeometry.Scheme.{u}} {F G : Y.Modules} (e : F ≅ G) (y : Γ(G, ⊤)) :
+    AlgebraicGeometry.Scheme.Modules.Hom.app e.hom ⊤ (AlgebraicGeometry.Scheme.Modules.Hom.app e.inv ⊤ y) = y :=
   (ConcreteCategory.congr_hom
-    (congrArg (fun t => Scheme.Modules.Hom.app t ⊤) (Iso.inv_hom_id e)) y).trans
+    (congrArg (fun t => AlgebraicGeometry.Scheme.Modules.Hom.app t ⊤) (Iso.inv_hom_id e)) y).trans
     (CategoryTheory.id_apply y)
 
 /-! ### Equation 0BRY from a nonzero global section -/
 
 /-- **Equation [Stacks, Tag 0BRY] for an invertible module with a nonzero global section on a
 proper integral scheme of dimension at most one**: `deg(ℒ) = deg(c₁(ℒ) ∩ [X]_1)`. -/
-theorem curveDegree_one_eq_curveChernDegree_of_eval_top_ne_zero [IsIntegral X]
+theorem curveDegree_one_eq_curveChernDegree_of_eval_top_ne_zero [AlgebraicGeometry.IsIntegral X]
     (hdim : topologicalKrullDim X ≤ 1) (M : X.Modules)
     [hM : SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property M]
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M 1]
@@ -84,11 +86,11 @@ theorem curveDegree_one_eq_curveChernDegree_of_eval_top_ne_zero [IsIntegral X]
     curveDegree k p hdim M 1 =
       curveChernDegree k p hdim (firstChernComponentCycleRule (fieldChowSituation k) p 0 M) := by
   have : SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
-      ((Scheme.Modules.pullback (𝟙 X)).obj M) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback (𝟙 X)).obj M) :=
     Stacks.RingedSpace.modulePullback_isInvertible_algebraicGeometry
-      (Scheme.Hom.toLRSHom (𝟙 X)).toShHom M hM
-  obtain ⟨t, ht⟩ : ∃ t : ((Scheme.Modules.pullback (𝟙 X)).obj M).sections,
-      t.eval (op ⊤) = Scheme.Modules.Hom.app ((Scheme.Modules.pullbackId X).app M).inv ⊤
+      (AlgebraicGeometry.Scheme.Hom.toLRSHom (𝟙 X)).toShHom M hM
+  obtain ⟨t, ht⟩ : ∃ t : ((AlgebraicGeometry.Scheme.Modules.pullback (𝟙 X)).obj M).sections,
+      t.eval (op ⊤) = AlgebraicGeometry.Scheme.Modules.Hom.app ((AlgebraicGeometry.Scheme.Modules.pullbackId X).app M).inv ⊤
         (s.eval (op ⊤)) :=
     ⟨sectionsOfTop (X := X.toRingedSpace) _ _, sectionsOfTop_eval_top (X := X.toRingedSpace) _ _⟩
   exact curveDegree_one_eq_curveChernDegree_of_isIntegral k p hdim M s hs t
@@ -161,7 +163,7 @@ theorem curveDegree_one_eq_curveChernDegree_of_isCurve [IsCurve k p]
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1] :
     curveDegree k p hdim L 1 =
       curveChernDegree k p hdim (firstChernComponentCycleRule (fieldChowSituation k) p 0 L) := by
-  have : IsNoetherian X :=
+  have : AlgebraicGeometry.IsNoetherian X :=
     Stacks.HQuasiProjectiveDimensionOne.isNoetherian_of_finiteType_over_field p
   have : X.IsSeparated :=
     Stacks.HQuasiProjectiveDimensionOne.isSeparated_of_isSeparated_over_field p
@@ -210,8 +212,8 @@ curve**:
 theorem eulerCharacteristic_eq_curveChernDegree_add_of_isCurve [IsCurve k p]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1] [L.IsCoherent]
-    [(SheafOfModules.unit X.ringCatSheaf).IsCoherent] :
+    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1] [(Root.SheafOfModules.IsCoherent L)]
+    [(Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf))] :
     eulerCharacteristic k p L =
       curveChernDegree k p hdim (firstChernComponentCycleRule (fieldChowSituation k) p 0 L) +
         eulerCharacteristic k p (SheafOfModules.unit X.ringCatSheaf) :=
@@ -223,3 +225,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

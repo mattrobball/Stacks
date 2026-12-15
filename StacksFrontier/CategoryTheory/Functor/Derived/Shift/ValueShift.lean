@@ -51,6 +51,7 @@ and invariant under isomorphisms of objects ([Stacks, Tag 05SU]).
 * [Stacks, Tag 05SU](https://stacks.math.columbia.edu/tag/05SU)
 -/
 
+namespace Stacks
 section
 
 @[expose] public section
@@ -99,7 +100,7 @@ returned as genuine `Iso` *data* by the `noncomputable def`s `rightDerived_value
 `leftDerived_value_shift_iso`.
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
 
 universe v v' u u'
 
@@ -107,7 +108,7 @@ namespace StacksDerivedShift
 
 /-- A saturated multiplicative system contains all isomorphisms. -/
 theorem isSaturated_mem_of_isIso {D : Type u} [Category.{v} D]
-    {S : MorphismProperty D} (hSsat : S.IsSaturatedMultiplicative) {X Y : D} (f : X ⟶ Y) [IsIso f] :
+    {S : MorphismProperty D} (hSsat : (CategoryTheory.MorphismProperty.IsSaturatedMultiplicative S)) {X Y : D} (f : X ⟶ Y) [IsIso f] :
     S f := by
   have h1 : S (inv f ≫ f) := by rw [IsIso.inv_hom_id]; exact hSsat.id_mem Y
   have h2 : S (f ≫ inv f) := by rw [IsIso.hom_inv_id]; exact hSsat.id_mem X
@@ -115,7 +116,7 @@ theorem isSaturated_mem_of_isIso {D : Type u} [Category.{v} D]
 
 /-- A saturated multiplicative system respects isomorphisms. -/
 theorem isSaturated_respectsIso {D : Type u} [Category.{v} D]
-    {S : MorphismProperty D} (hSsat : S.IsSaturatedMultiplicative) : S.RespectsIso := by
+    {S : MorphismProperty D} (hSsat : (CategoryTheory.MorphismProperty.IsSaturatedMultiplicative S)) : S.RespectsIso := by
   have hL : S.RespectsLeft (CategoryTheory.MorphismProperty.isomorphisms D) :=
     ⟨fun i hi f hf => by
       have : IsIso i := hi
@@ -246,9 +247,9 @@ noncomputable def overDiagramIso (X : D) :
 
 /-- `RF` is defined at `X` iff the diagram on `RightFractionCat S X` is essentially constant. -/
 theorem exists_isRightDerivedValueAt_iff_rightDiagram (X : D) :
-    (∃ c, F.IsRightDerivedValueAt S X c) ↔
-      EssentiallyConstantInd.IsEssentiallyConstantInd (rightDiagram F S X) := by
-  rw [Functor.exists_isRightDerivedValueAt_iff]
+    (∃ c, (CategoryTheory.Functor.IsRightDerivedValueAt F S X c)) ↔
+      CategoryTheory.EssentiallyConstantInd.IsEssentiallyConstantInd (rightDiagram F S X) := by
+  rw [CategoryTheory.Functor.exists_isRightDerivedValueAt_iff]
   exact ⟨fun h => h.of_equivalence (rightFractionCatEquiv S X).functor (𝟭 D')
       (rightDiagramIso S F X ≪≫ Functor.isoWhiskerLeft _ (Functor.rightUnitor _).symm),
     fun h => h.of_equivalence (rightFractionCatEquiv S X).inverse (𝟭 D')
@@ -256,9 +257,9 @@ theorem exists_isRightDerivedValueAt_iff_rightDiagram (X : D) :
 
 /-- `LF` is defined at `X` iff the diagram on `LeftFractionCat S X` is essentially constant. -/
 theorem exists_isLeftDerivedValueAt_iff_leftDiagram (X : D) :
-    (∃ c, F.IsLeftDerivedValueAt S X c) ↔
-      EssentiallyConstantPro.IsEssentiallyConstantPro (leftDiagram F S X) := by
-  rw [Functor.exists_isLeftDerivedValueAt_iff]
+    (∃ c, (CategoryTheory.Functor.IsLeftDerivedValueAt F S X c)) ↔
+      CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantPro (leftDiagram F S X) := by
+  rw [CategoryTheory.Functor.exists_isLeftDerivedValueAt_iff]
   exact ⟨fun h => h.of_equivalence (leftFractionCatEquiv S X).functor (𝟭 D')
       (Functor.isoWhiskerLeft _ (Functor.rightUnitor _) ≪≫ leftDiagramIso S F X),
     fun h => h.of_equivalence (leftFractionCatEquiv S X).inverse (𝟭 D')
@@ -291,7 +292,7 @@ variable {D' : Type u'} [Category.{v'} D'] [Preadditive D'] [HasZeroObject D']
   [HasShift D' ℤ] [∀ n : ℤ, (shiftFunctor D' n).Additive] [Pretriangulated D']
 variable (F : D ⥤ D') [F.Additive] [F.CommShift ℤ] [F.IsTriangulated]
 variable (S : MorphismProperty D) [S.IsMultiplicative] [S.IsCompatibleWithShift ℤ]
-variable (hSsat : S.IsSaturatedMultiplicative) (hS : S.IsCompatibleWithTriangulation)
+variable (hSsat : (CategoryTheory.MorphismProperty.IsSaturatedMultiplicative S)) (hS : S.IsCompatibleWithTriangulation)
 
 include hSsat hS
 
@@ -416,9 +417,9 @@ autoequivalence `[n]` carries the ind-object at `X` (up to the natural isomorphi
 `F.CommShift`) to the ind-object at `X[n]`, and essential constancy is carried along. -/
 theorem isRightDerivedValueAt_shiftCocone (X : D) (n : ℤ)
     {c : Cocone (MorphismProperty.Under.forget S ⊤ X ⋙ Under.forget X ⋙ F)}
-    (hc : F.IsRightDerivedValueAt S X c) :
-    F.IsRightDerivedValueAt S (X⟦n⟧) (shiftCocone F S hSsat X n c) := by
-  rw [Functor.isRightDerivedValueAt_iff] at hc ⊢
+    (hc : (CategoryTheory.Functor.IsRightDerivedValueAt F S X c)) :
+    (CategoryTheory.Functor.IsRightDerivedValueAt F S (X⟦n⟧) (shiftCocone F S hSsat X n c)) := by
+  rw [CategoryTheory.Functor.isRightDerivedValueAt_iff] at hc ⊢
   obtain ⟨i, r, h⟩ := hc
   exact ⟨_, _, ((((((h.whisker_of_essSurj _).precompose (rightDiagramIso S F X)).map
     (shiftFunctor D' n)).whisker_of_essSurj _).precompose
@@ -491,7 +492,7 @@ omit [HasZeroObject D] [∀ (n : ℤ), (shiftFunctor D n).Additive] [Pretriangul
 /-- **Definedness is invariant under an iso of the base object.**
 If `φ : X' ≅ X` and `RF` is defined at `X'`, then `RF` is defined at `X`. -/
 theorem rightDerived_definedAt_of_iso {X' X : D} (φ : X' ≅ X)
-    (h : ∃ c, F.IsRightDerivedValueAt S X' c) : ∃ c, F.IsRightDerivedValueAt S X c := by
+    (h : ∃ c, (CategoryTheory.Functor.IsRightDerivedValueAt F S X' c)) : ∃ c, (CategoryTheory.Functor.IsRightDerivedValueAt F S X c) := by
   rw [exists_isRightDerivedValueAt_iff_rightDiagram] at h ⊢
   exact h.of_equivalence (rightFractionCat_isoEquiv S hSsat φ).symm.functor (𝟭 D')
     ((rightDiagram_iso_natIso F S hSsat φ).symm ≪≫
@@ -504,8 +505,8 @@ omit [HasZeroObject D] [∀ (n : ℤ), (shiftFunctor D n).Additive] [Pretriangul
 `RF` is defined at `X` if and only if `RF` is defined at `X[n]`. -/
 @[stacks 05SU "(1)"]
 theorem rightDerived_definedAt_iff_shift (X : D) (n : ℤ) :
-    (∃ c, F.IsRightDerivedValueAt S X c) ↔ ∃ c, F.IsRightDerivedValueAt S (X⟦n⟧) c := by
-  exact iff_shift_of_shift_of_iso (fun X => ∃ c, F.IsRightDerivedValueAt S X c)
+    (∃ c, (CategoryTheory.Functor.IsRightDerivedValueAt F S X c)) ↔ ∃ c, (CategoryTheory.Functor.IsRightDerivedValueAt F S (X⟦n⟧) c) := by
+  exact iff_shift_of_shift_of_iso (fun X => ∃ c, (CategoryTheory.Functor.IsRightDerivedValueAt F S X c))
     (fun X n ⟨_, hc⟩ => ⟨_, isRightDerivedValueAt_shiftCocone F S hSsat X n hc⟩)
     (rightDerived_definedAt_of_iso F S hSsat) X n
 
@@ -520,9 +521,9 @@ comparison of the two colimit cocones. -/
 @[stacks 05SU "(1)"]
 noncomputable def rightDerived_value_shift_iso (X : D) (n : ℤ)
     {c : Cocone (MorphismProperty.Under.forget S ⊤ X ⋙ Under.forget X ⋙ F)}
-    (hc : F.IsRightDerivedValueAt S X c)
+    (hc : (CategoryTheory.Functor.IsRightDerivedValueAt F S X c))
     {d : Cocone (MorphismProperty.Under.forget S ⊤ (X⟦n⟧) ⋙ Under.forget (X⟦n⟧) ⋙ F)}
-    (hd : F.IsRightDerivedValueAt S (X⟦n⟧) d) :
+    (hd : (CategoryTheory.Functor.IsRightDerivedValueAt F S (X⟦n⟧) d)) :
     c.pt⟦n⟧ ≅ d.pt :=
   (isRightDerivedValueAt_shiftCocone F S hSsat X n hc).isColimit.coconePointUniqueUpToIso
     hd.isColimit
@@ -620,9 +621,9 @@ value of `LF` at `X`, then `shiftCone` exhibits `c.pt⟦n⟧` as a value of `LF`
 `isRightDerivedValueAt_shiftCocone`. -/
 theorem isLeftDerivedValueAt_shiftCone (X : D) (n : ℤ)
     {c : Cone (MorphismProperty.Over.forget S ⊤ X ⋙ Over.forget X ⋙ F)}
-    (hc : F.IsLeftDerivedValueAt S X c) :
-    F.IsLeftDerivedValueAt S (X⟦n⟧) (shiftCone F S hSsat X n c) := by
-  rw [Functor.isLeftDerivedValueAt_iff] at hc ⊢
+    (hc : (CategoryTheory.Functor.IsLeftDerivedValueAt F S X c)) :
+    (CategoryTheory.Functor.IsLeftDerivedValueAt F S (X⟦n⟧) (shiftCone F S hSsat X n c)) := by
+  rw [CategoryTheory.Functor.isLeftDerivedValueAt_iff] at hc ⊢
   obtain ⟨i, r, h⟩ := hc
   exact ⟨_, _, ((((((h.whisker_of_essSurj _).postcompose (leftDiagramIso S F X)).map
     (shiftFunctor D' n)).whisker_of_essSurj _).postcompose
@@ -679,7 +680,7 @@ omit [HasZeroObject D] [∀ (n : ℤ), (shiftFunctor D n).Additive] [Pretriangul
 If `φ : X' ≅ X` and `LF` is defined at `X'`, then `LF` is defined at `X`.  Dual to
 `rightDerived_definedAt_of_iso`; on objects the two diagrams agree on the nose. -/
 theorem leftDerived_definedAt_of_iso {X' X : D} (φ : X' ≅ X)
-    (h : ∃ c, F.IsLeftDerivedValueAt S X' c) : ∃ c, F.IsLeftDerivedValueAt S X c := by
+    (h : ∃ c, (CategoryTheory.Functor.IsLeftDerivedValueAt F S X' c)) : ∃ c, (CategoryTheory.Functor.IsLeftDerivedValueAt F S X c) := by
   rw [exists_isLeftDerivedValueAt_iff_leftDiagram] at h ⊢
   refine h.of_equivalence (leftFractionCat_isoEquiv S hSsat φ).symm.functor (𝟭 D')
     (Functor.isoWhiskerLeft _ (Functor.rightUnitor _) ≪≫ NatIso.ofComponents (fun A => Iso.refl _)
@@ -695,8 +696,8 @@ omit [HasZeroObject D] [∀ (n : ℤ), (shiftFunctor D n).Additive] [Pretriangul
 `LF` is defined at `X` if and only if `LF` is defined at `X[n]`. -/
 @[stacks 05SU "(2)"]
 theorem leftDerived_definedAt_iff_shift (X : D) (n : ℤ) :
-    (∃ c, F.IsLeftDerivedValueAt S X c) ↔ ∃ c, F.IsLeftDerivedValueAt S (X⟦n⟧) c := by
-  exact iff_shift_of_shift_of_iso (fun X => ∃ c, F.IsLeftDerivedValueAt S X c)
+    (∃ c, (CategoryTheory.Functor.IsLeftDerivedValueAt F S X c)) ↔ ∃ c, (CategoryTheory.Functor.IsLeftDerivedValueAt F S (X⟦n⟧) c) := by
+  exact iff_shift_of_shift_of_iso (fun X => ∃ c, (CategoryTheory.Functor.IsLeftDerivedValueAt F S X c))
     (fun X n ⟨_, hc⟩ => ⟨_, isLeftDerivedValueAt_shiftCone F S hSsat X n hc⟩)
     (leftDerived_definedAt_of_iso F S hSsat) X n
 
@@ -710,9 +711,9 @@ limit cone, and the isomorphism is the comparison of the two limit cones. -/
 @[stacks 05SU "(2)"]
 noncomputable def leftDerived_value_shift_iso (X : D) (n : ℤ)
     {c : Cone (MorphismProperty.Over.forget S ⊤ X ⋙ Over.forget X ⋙ F)}
-    (hc : F.IsLeftDerivedValueAt S X c)
+    (hc : (CategoryTheory.Functor.IsLeftDerivedValueAt F S X c))
     {d : Cone (MorphismProperty.Over.forget S ⊤ (X⟦n⟧) ⋙ Over.forget (X⟦n⟧) ⋙ F)}
-    (hd : F.IsLeftDerivedValueAt S (X⟦n⟧) d) :
+    (hd : (CategoryTheory.Functor.IsLeftDerivedValueAt F S (X⟦n⟧) d)) :
     c.pt⟦n⟧ ≅ d.pt :=
   (isLeftDerivedValueAt_shiftCone F S hSsat X n hc).isLimit.conePointUniqueUpToIso hd.isLimit
 
@@ -723,3 +724,4 @@ end StacksDerivedShift
 end
 
 end
+end Stacks

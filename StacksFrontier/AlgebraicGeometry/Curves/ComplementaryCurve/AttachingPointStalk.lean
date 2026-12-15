@@ -56,9 +56,10 @@ API applies to `complementaryCurveι` with no transport.
 * [Stacks Project, Tag 00ET](https://stacks.math.columbia.edu/tag/00ET)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.TopologicalSpace
 
 universe u
 
@@ -198,3 +199,4 @@ theorem stalk_sup_stalk_complementaryCurveIdeal_eq_maximalIdeal
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -21,9 +21,10 @@ then `s` vanishes at some point of `T`.
   point of every closed subscheme which is smooth of positive relative dimension at a point.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
 
 universe u
 
@@ -70,3 +71,4 @@ theorem exists_mem_support_zeroScheme_of_subschemeSmoothAt (k : Type u) [Field k
 end AlgebraicGeometry.GoodNeighbourhood
 
 end
+end Stacks

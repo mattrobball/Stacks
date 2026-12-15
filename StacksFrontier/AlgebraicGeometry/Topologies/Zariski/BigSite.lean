@@ -67,18 +67,20 @@ are compared.
 
 @[expose] public section
 
-open Cardinal CategoryTheory
+namespace Stacks
+open _root_.Cardinal _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A covering family in a cutoff category of schemes is Zariski if its image in schemes
 belongs to Mathlib's Zariski pretopology. -/
 public def IsZariskiCovering {κ : Cardinal.{u}}
     (𝒰 : Covering.{u + 1, u, u + 1} (AlgebraicGeometry.SchemeBelow κ)) : Prop :=
   (𝒰.2.map (AlgebraicGeometry.schemeBelowInclusion κ)).presieve₀ ∈
-    Scheme.zariskiPretopology 𝒰.1.obj
+    AlgebraicGeometry.Scheme.zariskiPretopology 𝒰.1.obj
 
 /-- **Stacks 020S.** A big Zariski site consists of an initial set of schemes and initial
 Zariski covering families, a sufficiently large cutoff category containing those schemes,
@@ -89,7 +91,7 @@ Zariski covering family has a combinatorially equivalent selected representative
 @[stacks 020S]
 public structure BigZariskiSite where
   /-- The initially chosen set `S₀` of schemes. -/
-  initialSchemes : Set Scheme.{u}
+  initialSchemes : Set AlgebraicGeometry.Scheme.{u}
   /-- The initial collection is set-sized at the universe of the underlying scheme data. -/
   initialSchemes_small : Small.{u} initialSchemes
   /-- The cardinal defining the cutoff category. -/
@@ -101,7 +103,7 @@ public structure BigZariskiSite where
   /-- The cutoff cardinal has uncountable cofinality. -/
   aleph0_lt_schemeCardinal_cof : ℵ₀ < schemeCardinal.ord.cof
   /-- Every initially chosen scheme belongs to the cutoff category. -/
-  initialSchemes_size_lt : ∀ S ∈ initialSchemes, S.size < schemeCardinal
+  initialSchemes_size_lt : ∀ S ∈ initialSchemes, (AlgebraicGeometry.Scheme.size S) < schemeCardinal
   /-- The initially chosen Zariski covering families `Cov₀`. -/
   initialCoverings :
     Set (Covering (AlgebraicGeometry.SchemeBelow schemeCardinal))
@@ -138,12 +140,12 @@ public abbrev Schemes (𝒮 : BigZariskiSite.{u}) :=
   AlgebraicGeometry.SchemeBelow 𝒮.schemeCardinal
 
 /-- The inclusion of the underlying cutoff category into all schemes. -/
-public abbrev inclusion (𝒮 : BigZariskiSite.{u}) : 𝒮.Schemes ⥤ Scheme.{u} :=
+public abbrev inclusion (𝒮 : BigZariskiSite.{u}) : 𝒮.Schemes ⥤ AlgebraicGeometry.Scheme.{u} :=
   AlgebraicGeometry.schemeBelowInclusion 𝒮.schemeCardinal
 
 /-- A scheme is contained in a big Zariski site when it lies below its size cutoff. -/
-public abbrev Contains (𝒮 : BigZariskiSite.{u}) (X : Scheme.{u}) : Prop :=
-  X.size < 𝒮.schemeCardinal
+public abbrev Contains (𝒮 : BigZariskiSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) : Prop :=
+  (AlgebraicGeometry.Scheme.size X) < 𝒮.schemeCardinal
 
 /-- The distinguished covering families of a big Zariski site. -/
 public abbrev IsCovering (𝒮 : BigZariskiSite.{u}) : Covering 𝒮.Schemes → Prop :=
@@ -173,10 +175,10 @@ public theorem exists_isCovering_tautologicallyEquivalent_openCover
     (U : (B.inclusion.obj T).OpenCover.{v}) :
     ∃ V : PreZeroHypercover.{u + 1} T,
       B.IsCovering ⟨T, V⟩ ∧
-        PreZeroHypercover.TautologicallyEquivalent U.toPreZeroHypercover
+        CategoryTheory.PreZeroHypercover.TautologicallyEquivalent U.toPreZeroHypercover
           (V.map B.inclusion) := by
   let S := U.toPreZeroHypercover.shrink
-  have hS_open (i : S.I₀) : IsOpenImmersion (S.f i) := U.mem₀.2 i.property
+  have hS_open (i : S.I₀) : AlgebraicGeometry.IsOpenImmersion (S.f i) := U.mem₀.2 i.property
   let E : PreZeroHypercover.{u + 1} T :=
     { I₀ := S.I₀
       X := fun i ↦
@@ -188,9 +190,9 @@ public theorem exists_isCovering_tautologicallyEquivalent_openCover
     exact U.mem_pretopology
   obtain ⟨⟨T', V⟩, hV, hT, hcomb⟩ := B.covering_representative ⟨T, E⟩ hE
   cases hT
-  change E.CombinatoriallyEquivalent V at hcomb
+  change (CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent E V) at hcomb
   refine ⟨V, hV, ?_⟩
-  apply PreZeroHypercover.tautologicallyEquivalent_trans _ S _
+  apply CategoryTheory.PreZeroHypercover.tautologicallyEquivalent_trans _ S _
   · refine ⟨⟨U.toPreZeroHypercover.toShrink.s₀, fun i ↦ ?_⟩,
       U.toPreZeroHypercover.fromShrink.s₀, fun i ↦ ?_⟩
     · exact ⟨Iso.refl _, U.toPreZeroHypercover.toShrink.w₀ i⟩
@@ -210,3 +212,4 @@ public theorem exists_isCovering_tautologicallyEquivalent_openCover
 end BigZariskiSite
 
 end AlgebraicGeometry
+end Stacks

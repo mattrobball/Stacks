@@ -96,12 +96,14 @@ replaces `ℰ` by `⋃_{i ∈ ℤ} ℰ[i]` only *after* assuming (1).
 
 @[expose] public section
 
+namespace Stacks
 universe w v u
 
 open CategoryTheory Limits Opposite
 open CategoryTheory.Pretriangulated.Opposite
 
 namespace CategoryTheory.Pretriangulated
+open scoped _root_.CategoryTheory.Pretriangulated
 
 section Evaluation
 
@@ -127,7 +129,7 @@ private lemma map_op_sub_eq_zero [Preadditive D] [H.Additive] {X Y : D} {f g : X
 private lemma exists_map_op_eq_of_distTriang [Preadditive D] [HasZeroObject D] [HasShift D ℤ]
     [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D] [H.IsHomological]
     {X Y Z : D} (f : X ⟶ Y) (g : Y ⟶ Z) (h : Z ⟶ X⟦(1 : ℤ)⟧)
-    (hT : Triangle.mk f g h ∈ distTriang D) (y : H.obj (op Y)) (hy : H.map f.op y = 0) :
+    (hT : Pretriangulated.Triangle.mk f g h ∈ distTriang D) (y : H.obj (op Y)) (hy : H.map f.op y = 0) :
     ∃ z : H.obj (op Z), H.map g.op z = y :=
   (ShortComplex.ab_exact_iff _).1 (H.map_distinguished_op_exact _ hT) y hy
 
@@ -225,21 +227,21 @@ private lemma isIso_of_bijective_on_generators
     (hE : ∀ X : D, ¬ IsZero X → ∃ (i : ι) (f : E i ⟶ X), f ≠ 0)
     {X Y : D} (f : X ⟶ Y)
     (hf : ∀ i, Function.Bijective (fun g : E i ⟶ X ↦ g ≫ f)) : IsIso f := by
-  obtain ⟨Z, q, d, hT⟩ := distinguished_cocone_triangle f
-  apply (Triangle.isZero₃_iff_isIso₁ _ hT).1
+  obtain ⟨Z, q, d, hT⟩ := Pretriangulated.distinguished_cocone_triangle f
+  apply (Pretriangulated.Triangle.isZero₃_iff_isIso₁ _ hT).1
   by_contra hz
   obtain ⟨i, g, hg⟩ := hE Z hz
   apply hg
   have hgd : g ≫ d = 0 := by
     apply comp_shift_eq_zero E hshift f
       (fun j β hβ ↦ (hf j).1 (by simpa using hβ)) i (g ≫ d)
-    have hdf : d ≫ f⟦1⟧' = 0 := comp_distTriang_mor_zero₃₁ _ hT
+    have hdf : d ≫ f⟦1⟧' = 0 := Pretriangulated.comp_distTriang_mor_zero₃₁ _ hT
     simp [hdf]
-  obtain ⟨β, hβ⟩ := Triangle.coyoneda_exact₃ _ hT g hgd
+  obtain ⟨β, hβ⟩ := Pretriangulated.Triangle.coyoneda_exact₃ _ hT g hgd
   obtain ⟨γ, hγ⟩ := (hf i).2 β
   dsimp only at hγ
-  have hfq : f ≫ q = 0 := comp_distTriang_mor_zero₁₂ _ hT
-  dsimp only [Triangle.mk_mor₂] at hβ
+  have hfq : f ≫ q = 0 := Pretriangulated.comp_distTriang_mor_zero₁₂ _ hT
+  dsimp only [Pretriangulated.Triangle.mk_mor₂] at hβ
   rw [hβ, ← hγ, Category.assoc, hfq, comp_zero]
 
 end ShiftDetection
@@ -292,16 +294,16 @@ private lemma opCoproductIsoProduct_naturality (X Y : J → D) (f : ∀ j, X j �
   intro j
   simp [← op_comp]
 
-private lemma sigma_coyoneda_exact (T : J → Triangle D)
+private lemma sigma_coyoneda_exact (T : J → Pretriangulated.Triangle D)
     (hT : ∀ j, T j ∈ distTriang D) {A : D}
     (f : A ⟶ ∐ fun j ↦ (T j).obj₂)
     (hf : f ≫ Limits.Sigma.map (fun j ↦ (T j).mor₂) = 0) :
     ∃ g : A ⟶ ∐ fun j ↦ (T j).obj₁,
       g ≫ Limits.Sigma.map (fun j ↦ (T j).mor₁) = f := by
-  let T' : J → Triangle Dᵒᵖ := fun j ↦ (triangleOpEquivalence D).functor.obj (op (T j))
-  have hT' : ∀ j, T' j ∈ distTriang Dᵒᵖ := fun j ↦ op_distinguished _ (hT j)
-  let P := productTriangle T'
-  have hP : P ∈ distTriang Dᵒᵖ := productTriangle_distinguished T' hT'
+  let T' : J → Pretriangulated.Triangle Dᵒᵖ := fun j ↦ (Pretriangulated.triangleOpEquivalence D).functor.obj (op (T j))
+  have hT' : ∀ j, T' j ∈ distTriang Dᵒᵖ := fun j ↦ Pretriangulated.op_distinguished _ (hT j)
+  let P := Pretriangulated.productTriangle T'
+  have hP : P ∈ distTriang Dᵒᵖ := Pretriangulated.productTriangle_distinguished T' hT'
   let e₁ : op (∐ fun j ↦ (T j).obj₁) ≅ P.obj₃ := opCoproductIsoProduct (fun j ↦ (T j).obj₁)
   let e₂ : op (∐ fun j ↦ (T j).obj₂) ≅ P.obj₂ := opCoproductIsoProduct (fun j ↦ (T j).obj₂)
   let e₃ : op (∐ fun j ↦ (T j).obj₃) ≅ P.obj₁ := opCoproductIsoProduct (fun j ↦ (T j).obj₃)
@@ -315,7 +317,7 @@ private lemma sigma_coyoneda_exact (T : J → Triangle D)
     apply (cancel_epi e₃.hom).1
     rw [← Category.assoc e₃.hom P.mor₁, he₂]
     simp [← op_comp, hf]
-  obtain ⟨g, hg⟩ := Triangle.yoneda_exact₂ P hP (e₂.inv ≫ f.op) hz
+  obtain ⟨g, hg⟩ := Pretriangulated.Triangle.yoneda_exact₂ P hP (e₂.inv ≫ f.op) hz
   refine ⟨(e₁.hom ≫ g).unop, Quiver.Hom.op_inj ?_⟩
   rw [op_comp, Quiver.Hom.op_unop, ← Category.assoc, ← he₁, Category.assoc, ← hg,
     Iso.hom_inv_id_assoc]
@@ -340,11 +342,11 @@ private lemma sigma_desc_kills_kernel
     (hg : ∀ n i (f : E i ⟶ P n), f ≫ q n = 0 → f ≫ g n = 0)
     (i : ι) (α : E i ⟶ ∐ P) (hα : α ≫ Limits.Sigma.map q = 0) :
     α ≫ Sigma.desc g = 0 := by
-  choose K k d hT using fun n ↦ distinguished_cocone_triangle₁ (q n)
+  choose K k d hT using fun n ↦ Pretriangulated.distinguished_cocone_triangle₁ (q n)
   obtain ⟨β, hβ⟩ := sigma_coyoneda_exact
-    (fun n ↦ Triangle.mk (k n) (q n) (d n)) hT α hα
+    (fun n ↦ Pretriangulated.Triangle.mk (k n) (q n) (d n)) hT α hα
   obtain ⟨j, f, γ, rfl⟩ := hE' K i β
-  dsimp only [Triangle.mk_mor₁] at hβ
+  dsimp only [Pretriangulated.Triangle.mk_mor₁] at hβ
   rw [← hβ, Category.assoc, Category.assoc]
   have hz : Limits.Sigma.map f ≫ Limits.Sigma.map k ≫ Sigma.desc g = 0 := by
     apply Sigma.hom_ext
@@ -352,7 +354,7 @@ private lemma sigma_desc_kills_kernel
     simp only [Limits.Sigma.ι_map_assoc, Sigma.ι_comp_desc, comp_zero]
     rw [← Category.assoc]
     apply hg n (j n) (f n ≫ k n)
-    have hz : k n ≫ q n = 0 := comp_distTriang_mor_zero₁₂ _ (hT n)
+    have hz : k n ≫ q n = 0 := Pretriangulated.comp_distTriang_mor_zero₁₂ _ (hT n)
     simp [hz]
   rw [hz, comp_zero]
 
@@ -390,10 +392,10 @@ private lemma exists_kernel_killing_extension (X : D) (a : H.obj (op X)) :
     dsimp only
     simp only [map_zero, ← ConcreteCategory.comp_apply, ← H.map_comp, ← op_comp]
     simpa [k] using j.2.property
-  obtain ⟨Y, t, d, hT⟩ := distinguished_cocone_triangle k
+  obtain ⟨Y, t, d, hT⟩ := Pretriangulated.distinguished_cocone_triangle k
   obtain ⟨b, hb⟩ := exists_map_op_eq_of_distTriang H _ _ _ hT a hk
   refine ⟨Y, t, b, hb, fun i f hf ↦ ?_⟩
-  have hkt := comp_distTriang_mor_zero₁₂ _ hT
+  have hkt := Pretriangulated.comp_distTriang_mor_zero₁₂ _ hT
   have h := congrArg (fun z ↦ Sigma.ι K ⟨i, f, hf⟩ ≫ z) hkt
   simpa [k] using h
 
@@ -532,14 +534,14 @@ private lemma telescope_evaluation_bijective
     (hua : ∀ n, H.map (u n).op (a n) = aB)
     (huz : ∀ n i (f : E i ⟶ B), H.map f.op aB = 0 → f ≫ u n = 0)
     (Y : D) (q : ∐ X ⟶ Y) (d : Y ⟶ (∐ X)⟦(1 : ℤ)⟧) (b : H.obj (op Y))
-    (hT : Triangle.mk (𝟙 (∐ X) - Sigma.desc (fun n ↦ t n ≫ Sigma.ι X (n + 1))) q d
+    (hT : Pretriangulated.Triangle.mk (𝟙 (∐ X) - Sigma.desc (fun n ↦ t n ≫ Sigma.ι X (n + 1))) q d
       ∈ distTriang D)
     (hb : ∀ n, H.map (Sigma.ι X n ≫ q).op b = a n)
     (hshift : ∀ i (f : E i ⟶ (∐ X)⟦(1 : ℤ)⟧),
       f ≫ (𝟙 (∐ X) - Sigma.desc (fun n ↦ t n ≫ Sigma.ι X (n + 1)))⟦1⟧' = 0 → f = 0)
     (i : ι) : Function.Bijective (fun f : E i ⟶ Y ↦ H.map f.op b) := by
   have hq (n : ℕ) : t n ≫ Sigma.ι X (n + 1) ≫ q = Sigma.ι X n ≫ q := by
-    have hz := congrArg (fun f ↦ Sigma.ι X n ≫ f) (comp_distTriang_mor_zero₁₂ _ hT)
+    have hz := congrArg (fun f ↦ Sigma.ι X n ≫ f) (Pretriangulated.comp_distTriang_mor_zero₁₂ _ hT)
     have hz' : Sigma.ι X n ≫ q - t n ≫ Sigma.ι X (n + 1) ≫ q = 0 := by
       simpa [Preadditive.comp_sub, Preadditive.sub_comp] using hz
     exact (sub_eq_zero.mp hz').symm
@@ -555,11 +557,11 @@ private lemma telescope_evaluation_bijective
   have hfactor (f : E i ⟶ Y) : ∃ g : E i ⟶ B, g ≫ r = f := by
     have hfd : f ≫ d = 0 := by
       apply hshift i (f ≫ d)
-      have hz := comp_distTriang_mor_zero₃₁ _ hT
-      dsimp only [Triangle.mk_mor₃, Triangle.mk_mor₁] at hz
+      have hz := Pretriangulated.comp_distTriang_mor_zero₃₁ _ hT
+      dsimp only [Pretriangulated.Triangle.mk_mor₃, Pretriangulated.Triangle.mk_mor₁] at hz
       simpa only [Category.assoc, comp_zero] using congrArg (fun z ↦ f ≫ z) hz
-    obtain ⟨α, hα⟩ := Triangle.coyoneda_exact₃ _ hT f hfd
-    dsimp only [Triangle.mk_mor₂] at hα
+    obtain ⟨α, hα⟩ := Pretriangulated.Triangle.coyoneda_exact₃ _ hT f hfd
+    dsimp only [Pretriangulated.Triangle.mk_mor₂] at hα
     obtain ⟨j, β, γ, hγ⟩ := hE' X i α
     choose δ hδ using fun n ↦ hB (j n) (H.map (β n).op (a n))
     have hβ (n : ℕ) : β n ≫ t n = (δ n ≫ u n) ≫ t n := by
@@ -601,7 +603,7 @@ private lemma exists_telescope_element
     (X : ℕ → D) (t : ∀ n, X n ⟶ X (n + 1)) (a : ∀ n, H.obj (op (X n)))
     (ha : ∀ n, H.map (t n).op (a (n + 1)) = a n) :
     ∃ (Y : D) (q : ∐ X ⟶ Y) (d : Y ⟶ (∐ X)⟦(1 : ℤ)⟧) (b : H.obj (op Y)),
-      Triangle.mk (𝟙 (∐ X) - Sigma.desc (fun n ↦ t n ≫ Sigma.ι X (n + 1))) q d
+      Pretriangulated.Triangle.mk (𝟙 (∐ X) - Sigma.desc (fun n ↦ t n ≫ Sigma.ι X (n + 1))) q d
         ∈ distTriang D ∧
       ∀ n, H.map (Sigma.ι X n ≫ q).op b = a n := by
   obtain ⟨c, hc⟩ := (coproduct_elements_bijective H X).2 a
@@ -615,7 +617,7 @@ private lemma exists_telescope_element
     dsimp only
     rw [map_zero, ← H.map_comp_apply, ← op_comp, hι, map_op_sub_apply, op_comp,
       H.map_comp_apply, hc', hc', ha, sub_self]
-  obtain ⟨Y, q, d, hT⟩ := distinguished_cocone_triangle τ
+  obtain ⟨Y, q, d, hT⟩ := Pretriangulated.distinguished_cocone_triangle τ
   obtain ⟨b, hb⟩ := exists_map_op_eq_of_distTriang H _ _ _ hT c hτ
   refine ⟨Y, q, d, b, hT, fun n ↦ ?_⟩
   rw [op_comp, H.map_comp_apply, hb, hc']
@@ -739,11 +741,11 @@ private lemma exists_representing_element_of_shift_closed
     have hs : H.map (w ≫ r).op b = aZ := by rw [map_op_comp_apply, hr, hw]
     exact ⟨Y, r, b, hr, hs, isIso_of_generator_evaluations E H hE hshift aZ b hZ hY _ hs⟩
   have hzero (f : X ⟶ Z) (hf : H.map f.op aZ = 0) : f = 0 := by
-    obtain ⟨C, t, d, hT⟩ := distinguished_cocone_triangle f
+    obtain ⟨C, t, d, hT⟩ := Pretriangulated.distinguished_cocone_triangle f
     obtain ⟨c, hc⟩ := exists_map_op_eq_of_distTriang H _ _ _ hT aZ hf
     obtain ⟨Y, r, b, -, -, hI⟩ := key t c hc
     apply (cancel_mono (t ≫ r)).1
-    have hft : f ≫ t = 0 := comp_distTriang_mor_zero₁₂ _ hT
+    have hft : f ≫ t = 0 := Pretriangulated.comp_distTriang_mor_zero₁₂ _ hT
     simp [← Category.assoc, hft]
   constructor
   · intro f g h
@@ -832,3 +834,4 @@ public theorem exists_iso_preadditiveYoneda_of_generating_of_factorsThroughSigma
   exact ⟨Z, exists_iso_of_representing_element H Z a ha⟩
 
 end CategoryTheory.Pretriangulated
+end Stacks

@@ -30,17 +30,19 @@ corresponding morphism modules.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory.Limits
 
 namespace CategoryTheory.GradedCategory
+open scoped _root_.CategoryTheory
 
 universe w v u
 
 /-- A chosen binary biproduct in a category graded over `R` whose inclusions and projections are
 all homogeneous of degree zero. -/
 @[stacks 09P2]
-structure GradedBinaryBiproductData (R : Type w) [Ring R] {C : Type u} [Category.{v} C]
-    [Preadditive C] [GradedCategory R C] (X Y : C) extends BinaryBiproductData X Y where
+structure GradedBinaryBiproductData (R : Type w) [Ring R] {C : Type u} [CategoryTheory.Category.{v} C]
+    [CategoryTheory.Preadditive C] [GradedCategory R C] (X Y : C) extends BinaryBiproductData X Y where
   /-- The inclusion of the first summand is homogeneous of degree zero. -/
   inl_mem : bicone.inl ∈ GradedCategory.grade (R := R) X bicone.pt 0
   /-- The inclusion of the second summand is homogeneous of degree zero. -/
@@ -51,3 +53,4 @@ structure GradedBinaryBiproductData (R : Type w) [Ring R] {C : Type u} [Category
   snd_mem : bicone.snd ∈ GradedCategory.grade (R := R) bicone.pt Y 0
 
 end CategoryTheory.GradedCategory
+end Stacks

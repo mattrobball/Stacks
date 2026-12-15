@@ -49,13 +49,15 @@ and the restricted families are objects of `𝓜̄_g` over `Wᵢ`
 * [Stacks Project, Tag 0E78](https://stacks.math.columbia.edu/tag/0E78)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -72,11 +74,11 @@ theorem locallySmall_moduliStableCurvesOfGenus (g : ℕ) :
 the schemes, as a category fibred in groupoids over the big fppf site of `Spec(ℤ)`. It is
 equivalent over the site to `𝓜̄_g`. -/
 noncomputable def moduliStableCurvesOfGenusSmall (g : ℕ) :
-    CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
+    CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
   letI := locallySmall_moduliStableCurvesOfGenus B hZ g
-  ⟨(moduliStableCurvesOfGenus B hZ g).val.shrinkHoms.{u},
+  ⟨(CategoryTheory.BasedCategory.shrinkHoms.{u} (moduliStableCurvesOfGenus B hZ g).val),
     StacksRepresentableCFG.isFiberedInGroupoids_of_equivalenceOver
-      (BasedCategory.shrinkHomsEquivalenceOver (moduliStableCurvesOfGenus B hZ g).val).symm
+      (CategoryTheory.BasedCategory.shrinkHomsEquivalenceOver (moduliStableCurvesOfGenus B hZ g).val).symm
       (moduliStableCurvesOfGenus B hZ g).property⟩
 
 variable {B hZ} in
@@ -86,12 +88,12 @@ field of the point which is a stable curve of genus `g`, in the sense of part (2
 Stacks 0E78. -/
 theorem exists_hom_curveFamilyOfScheme_of_fieldValuedPoint {g : ℕ} (hg : 2 ≤ g)
     (p : Stack.FieldValuedPoint B integerBase hZ (moduliStableCurvesOfGenusSmall B hZ g).val) :
-    ∃ (hK : B.Contains (Spec (.of p.carrier))) (X : Over (Spec (.of p.carrier)))
-      (_ : IsProper X.hom) (hdim : topologicalKrullDim X.left ≤ 1),
+    ∃ (hK : B.Contains (AlgebraicGeometry.Spec (.of p.carrier))) (X : Over (AlgebraicGeometry.Spec (.of p.carrier)))
+      (_ : AlgebraicGeometry.IsProper X.hom) (hdim : topologicalKrullDim X.left ≤ 1),
       IsStableCurveOfGenusOverField p.carrier X.hom g ∧
         Nonempty ((ShrinkHoms.fromShrinkHoms p.obj).obj ⟶ curveFamilyOfScheme X B hZ hK hdim) := by
-  have hK : B.Contains (Spec (.of p.carrier)) := by
-    have hb : ((BigFppfOver.toScheme B integerBase hZ).obj p.base).size < B.cutoff :=
+  have hK : B.Contains (AlgebraicGeometry.Spec (.of p.carrier)) := by
+    have hb : (Scheme.size ((BigFppfOver.toScheme B integerBase hZ).obj p.base)) < B.cutoff :=
       p.base.left.property
     rwa [Scheme.size_congr p.isSpec] at hb
   let F₀ := (ShrinkHoms.fromShrinkHoms p.obj).obj
@@ -99,7 +101,7 @@ theorem exists_hom_curveFamilyOfScheme_of_fieldValuedPoint {g : ℕ} (hg : 2 ≤
   have hb : F₀.base = p.base := p.over
   let e₀ : B.obj hK ≅ p.base.left := B.inclusion.preimageIso p.isSpec.symm
   let θ : integerSiteObject B hZ hK ≅ p.base :=
-    Over.isoMk e₀ (ObjectProperty.hom_ext _ (specULiftZIsTerminal.hom_ext _ _))
+    Over.isoMk e₀ (ObjectProperty.hom_ext _ (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _))
   let θ' : integerSiteObject B hZ hK ⟶ F₀.base := θ.hom ≫ eqToHom hb.symm
   obtain ⟨F₁, φ, hφ⟩ := (curvesFiberedCategory B hZ).property.exists_lift θ' F₀ rfl
   have := hφ
@@ -132,22 +134,22 @@ theorem compactSpace_points_moduliStableCurvesOfGenusSmall (g : ℕ) (hg : 2 ≤
   obtain ⟨t, T, Z, π, himm, hT, hfl, hpr, hbd⟩ :=
     Stacks.UniversalForms.exists_flat_families_of_forms_isImmersion.{u} (5 * g - 6)
       ((5 * g - 6 + 1 + m - 1).choose m) m
-  have hCoeff : B.Contains (Spec (.of (Stacks.UniversalForms.CoeffRing.{u} (5 * g - 6)
+  have hCoeff : B.Contains (AlgebraicGeometry.Spec (.of (Stacks.UniversalForms.CoeffRing.{u} (5 * g - 6)
       ((5 * g - 6 + 1 + m - 1).choose m) m))) := by
-    have : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ)
+    have : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ)
         (Stacks.UniversalForms.CoeffRing.{u} (5 * g - 6) ((5 * g - 6 + 1 + m - 1).choose m) m)))) :=
-      HasRingHomProperty.Spec_iff.mpr (RingHom.finiteType_algebraMap.mpr inferInstance)
-    exact Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (Spec.map (CommRingCat.ofHom
+      AlgebraicGeometry.HasRingHomProperty.Spec_iff.mpr (RingHom.finiteType_algebraMap.mpr inferInstance)
+    exact Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap (ULift.{u} ℤ) (Stacks.UniversalForms.CoeffRing.{u} (5 * g - 6)
         ((5 * g - 6 + 1 + m - 1).choose m) m)))) hZ
   have hTc : ∀ i, B.Contains (T i) := fun i => by
     obtain ⟨j, hj⟩ := himm i
     exact Space.contains_of_isImmersion B hCoeff j
-  have : ∀ i, LocallyOfFinitePresentation (π i) := fun i =>
-    LocallyOfFinitePresentation.iff_locallyOfFiniteType.mpr inferInstance
-  have hWex : ∀ i, ∃ W : (T i).Opens, ∀ (K : Type u) [Field K] (V : Scheme.{u})
-      (y : Spec (CommRingCat.of K) ⟶ T i) (q : V ⟶ Z i) (fV : V ⟶ Spec (CommRingCat.of K))
-      [IsProper fV], IsPullback q fV (π i) y →
+  have : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation (π i) := fun i =>
+    AlgebraicGeometry.LocallyOfFinitePresentation.iff_locallyOfFiniteType.mpr inferInstance
+  have hWex : ∀ i, ∃ W : (T i).Opens, ∀ (K : Type u) [Field K] (V : AlgebraicGeometry.Scheme.{u})
+      (y : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ T i) (q : V ⟶ Z i) (fV : V ⟶ AlgebraicGeometry.Spec (CommRingCat.of K))
+      [AlgebraicGeometry.IsProper fV], IsPullback q fV (π i) y →
       (y (IsLocalRing.closedPoint K) ∈ W ↔ IsStableCurveOfGenusOverField K fV g) := fun i => by
     exact exists_opens_forall_mem_iff_isStableCurveOfGenusOverField (π i) g
   choose W hW using hWex
@@ -157,7 +159,7 @@ theorem compactSpace_points_moduliStableCurvesOfGenusSmall (g : ℕ) (hg : 2 ≤
       (π i ∣_ W i) (hWc i) := fun i => by
     refine isCurveFamilyOfSchemesWith_isStableCurveFamilyOfFibreGenus hg (π i ∣_ W i) (hWc i)
       fun K _ V y q fV _ sq => ?_
-    have hpaste := sq.paste_horiz (isPullback_morphismRestrict (π i) (W i)).flip
+    have hpaste := sq.paste_horiz (AlgebraicGeometry.isPullback_morphismRestrict (π i) (W i)).flip
     exact (hW i K V (y ≫ (W i).ι) (q ≫ (π i ⁻¹ᵁ W i).ι) fV hpaste).mp
       (y (IsLocalRing.closedPoint K)).property
   choose hflatW hproperW hlfpW hfibW hPW using hst
@@ -179,9 +181,9 @@ theorem compactSpace_points_moduliStableCurvesOfGenusSmall (g : ℕ) (hg : 2 ≤
   obtain ⟨hK, X, hXp, hdim, hc, ⟨χ⟩⟩ := exists_hom_curveFamilyOfScheme_of_fieldValuedPoint hg p
   have hc' := hc
   obtain ⟨hnodal, hdim1, hH0, hgen, hamp⟩ := hc'
-  let : X.left.Over (Spec (.of p.carrier)) := ⟨X.hom⟩
-  have : IsProper (X.left ↘ Spec (.of p.carrier)) := hXp
-  have : IsIso ((Scheme.ΓSpecIso (.of p.carrier)).inv ≫ (X.left ↘ Spec (.of p.carrier)).appTop) :=
+  let : X.left.Over (AlgebraicGeometry.Spec (.of p.carrier)) := ⟨X.hom⟩
+  have : AlgebraicGeometry.IsProper (X.left ↘ AlgebraicGeometry.Spec (.of p.carrier)) := hXp
+  have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of p.carrier)).inv ≫ (X.left ↘ AlgebraicGeometry.Spec (.of p.carrier)).appTop) :=
     hH0
   obtain ⟨s, hs, eP, heP⟩ := hm p.carrier X.left hdim1 hgen hnodal hamp
   obtain ⟨i, xpt, q, hq⟩ := hbd p.carrier s hs
@@ -207,3 +209,4 @@ theorem compactSpace_points_moduliStableCurvesOfGenusSmall (g : ℕ) (hg : 2 ≤
 end AlgebraicGeometry
 
 end
+end Stacks

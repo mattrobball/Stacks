@@ -44,7 +44,7 @@ variable {R A : Type u} [CommRing R] [CommRing A] [Algebra R A] (𝒜 : ℕ → 
   [_root_.GradedAlgebra 𝒜]
 
 /-- The structure morphism `L ⟶ Spec R` of the cone. -/
-abbrev baseL : AlgebraicGeometry.Proj (grading 𝒜) ⟶ Spec (CommRingCat.of R) :=
+abbrev baseL : AlgebraicGeometry.Proj (Truncation.grading 𝒜) ⟶ Spec (CommRingCat.of R) :=
   Stacks.AlgebraicGeometry.ProjAndSpec.toSpecA (truncationConeData 𝒜) ≫
     Spec.map (CommRingCat.ofHom (algebraMap R A))
 
@@ -75,26 +75,26 @@ theorem baseP_appLE {g : A} {d : ℕ} (hg : g ∈ 𝒜 d) (hd : 0 < d) (e) :
 /-- The structure morphism `L ⟶ Spec A` on a standard open `D₊(ψ g)`. -/
 theorem toSpecA_appLE {g : A} {d : ℕ} (hg : g ∈ 𝒜 d) (hd : 0 < d) (e) :
     (Stacks.AlgebraicGeometry.ProjAndSpec.toSpecA (truncationConeData 𝒜)).appLE ⊤
-        (AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (psi 𝒜 g)) e =
+        (AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (psi 𝒜 g)) e =
       (Scheme.ΓSpecIso (CommRingCat.of A)).hom ≫
-        CommRingCat.ofHom (((sigma 𝒜 : A ≃+* grading 𝒜 0) : A →+* grading 𝒜 0)) ≫
-          CommRingCat.ofHom (fromZeroRingHom (grading 𝒜) (Submonoid.powers (psi 𝒜 g))) ≫
-            AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (psi 𝒜 g) := by
-  have hψ : psi 𝒜 g ∈ grading 𝒜 d := (psi 𝒜).map_mem hg
+        CommRingCat.ofHom (((sigma 𝒜 : A ≃+* Truncation.grading 𝒜 0) : A →+* Truncation.grading 𝒜 0)) ≫
+          CommRingCat.ofHom (fromZeroRingHom (Truncation.grading 𝒜) (Submonoid.powers (psi 𝒜 g))) ≫
+            AlgebraicGeometry.Proj.awayToSection (Truncation.grading 𝒜) (psi 𝒜 g) := by
+  have hψ : psi 𝒜 g ∈ Truncation.grading 𝒜 d := (psi 𝒜).map_mem hg
   rw [Stacks.AlgebraicGeometry.ProjAndSpec.toSpecA,
     ← Scheme.Hom.appLE_comp_appLE _ _ ⊤ ⊤ _ (by simp) (by simp)]
   refine (congrArg₂ (fun a b => a ≫ b) (specMap_appLE_top _ _)
-    (Stacks.BaseSectionDictionary.toSpecZero_appLE_basicOpen (grading 𝒜) hψ hd _)).trans ?_
+    (Stacks.BaseSectionDictionary.toSpecZero_appLE_basicOpen (Truncation.grading 𝒜) hψ hd _)).trans ?_
   simp only [Category.assoc, Iso.inv_hom_id_assoc]
   rfl
 
 /-- **The structure morphism of `L` on a standard open**: through `B₍ψ g₎ ≅ Γ(L, D₊(ψ g))` it is
 the `R`-algebra structure of `B₍ψ g₎`. -/
 theorem baseL_appLE {g : A} {d : ℕ} (hg : g ∈ 𝒜 d) (hd : 0 < d) (e) :
-    (baseL 𝒜).appLE ⊤ (AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (psi 𝒜 g)) e =
+    (baseL 𝒜).appLE ⊤ (AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (psi 𝒜 g)) e =
       (Scheme.ΓSpecIso (CommRingCat.of R)).hom ≫
-        CommRingCat.ofHom (algebraMap R (Away (grading 𝒜) (psi 𝒜 g))) ≫
-          AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (psi 𝒜 g) := by
+        CommRingCat.ofHom (algebraMap R (Away (Truncation.grading 𝒜) (psi 𝒜 g))) ≫
+          AlgebraicGeometry.Proj.awayToSection (Truncation.grading 𝒜) (psi 𝒜 g) := by
   rw [← Scheme.Hom.appLE_comp_appLE _ _ ⊤ ⊤ _ (by simp) (by simp)]
   refine (congrArg₂ (fun a b => a ≫ b) (specMap_appLE_top _ _) (toSpecA_appLE hg hd _)).trans ?_
   simp only [Category.assoc, Iso.inv_hom_id_assoc]
@@ -112,7 +112,7 @@ def transportedForms {V : X.Opens} (hV : IsAffineOpen V) {C : Type u} [CommRing 
     (e : C ≃+* Γ(X, V))
     (h : ∀ l, q.appLE ⊤ V (Stacks.AlgebraicGeometry.SectionsBaseChange.le_preimage_top q V) l =
       e (algebraMap R C ((Scheme.ΓSpecIso (CommRingCat.of R)).commRingCatIsoToRingEquiv l)))
-    (p : ℕ) (ω : Γ(Scheme.Hom.relativeDifferentialForms q (p : ℤ), V)) :
+    (p : ℕ) (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms q (p : ℤ), V)) :
     ⋀[C]^p (Ω[C⁄R]) :=
   KaehlerDifferential.formsTransport _ _ e h p
     (AlgebraicGeometry.DeRhamKatzOdaCech.formsEquiv q hV p ω)
@@ -153,9 +153,9 @@ theorem transportedForms_restrict {V V' : X.Opens} (hV : IsAffineOpen V)
     (hV' : IsAffineOpen V') (hle : V' ≤ V) {C₁ C₂ : Type u} [CommRing C₁] [CommRing C₂]
     [Algebra R C₁] [Algebra R C₂] (e₁ : C₁ ≃+* Γ(X, V)) (e₂ : C₂ ≃+* Γ(X, V')) (h₁) (h₂)
     (ρ : C₁ →ₐ[R] C₂) (hρ : ∀ c, e₂ (ρ c) = X.presheaf.map (homOfLE hle).op (e₁ c)) (p : ℕ)
-    (ω : Γ(Scheme.Hom.relativeDifferentialForms q (p : ℤ), V)) :
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms q (p : ℤ), V)) :
     transportedForms q hV' e₂ h₂ p
-        ((Scheme.Hom.relativeDifferentialForms q (p : ℤ)).presheaf.map (homOfLE hle).op ω) =
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms q (p : ℤ)).presheaf.map (homOfLE hle).op ω) =
       KaehlerDifferential.formsₛₗ ρ p (transportedForms q hV e₁ h₁ p ω) := by
   unfold transportedForms
   rw [AlgebraicGeometry.DeRhamKatzOdaCech.formsEquiv_restrict q hV hV' hle p ω]
@@ -168,9 +168,9 @@ theorem transportedForms_pullback {X' : Scheme.{u}} (f : X' ⟶ X) {U : X.Opens}
     (hU : IsAffineOpen U) (hU' : IsAffineOpen (f ⁻¹ᵁ U)) {C E : Type u} [CommRing C] [CommRing E]
     [Algebra R C] [Algebra R E] (eC : C ≃+* Γ(X, U)) (eE : E ≃+* Γ(X', f ⁻¹ᵁ U)) (hC) (hE)
     (ε : C →ₐ[R] E) (hε : ∀ c, eE (ε c) = f.app U (eC c)) (p : ℕ)
-    (ω : Γ(Scheme.Hom.relativeDifferentialForms q (p : ℤ), U)) :
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms q (p : ℤ), U)) :
     transportedForms (f ≫ q) hU' eE hE p
-        (((Scheme.Hom.deRhamFormsPushforwardHom f q (f ≫ q) (𝟙 _)
+        (((AlgebraicGeometry.Scheme.Hom.deRhamFormsPushforwardHom f q (f ≫ q) (𝟙 _)
           (Category.comp_id _).symm).app (p : ℤ)).val.app (op U) ω) =
       KaehlerDifferential.formsₛₗ ε p (transportedForms q hU eC hC p ω) := by
   have h0 := Stacks.AlgebraicGeometry.AffineOpenDeRham.formsSectionsIso_deRhamFormsPushforwardHom
@@ -207,25 +207,25 @@ abbrev baseRingEquiv : Γ(Spec (CommRingCat.of R), ⊤) ≃+* R :=
 
 /-- The identification `B₍ψ g₎ ≅ Γ(L, D₊(ψ g))`. -/
 abbrev chartRingEquiv {g : A} {d : ℕ} (hg : g ∈ 𝒜 d) (hd : 0 < d) :
-    Away (grading 𝒜) (psi 𝒜 g) ≃+*
-      Γ(AlgebraicGeometry.Proj (grading 𝒜),
-        AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (psi 𝒜 g)) :=
-  (AlgebraicGeometry.Proj.basicOpenIsoAway (grading 𝒜) (psi 𝒜 g) ((psi 𝒜).map_mem hg)
+    Away (Truncation.grading 𝒜) (psi 𝒜 g) ≃+*
+      Γ(AlgebraicGeometry.Proj (Truncation.grading 𝒜),
+        AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (psi 𝒜 g)) :=
+  (AlgebraicGeometry.Proj.basicOpenIsoAway (Truncation.grading 𝒜) (psi 𝒜 g) ((psi 𝒜).map_mem hg)
     hd).commRingCatIsoToRingEquiv
 
 variable {𝒜}
 
 /-- The identification `B₍ψ g₎ ≅ Γ(L, D₊(ψ g))` is `Proj.awayToSection`. -/
 theorem chartRingEquiv_apply {g : A} {d : ℕ} (hg : g ∈ 𝒜 d) (hd : 0 < d)
-    (c : Away (grading 𝒜) (psi 𝒜 g)) :
-    chartRingEquiv 𝒜 hg hd c = AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (psi 𝒜 g) c :=
+    (c : Away (Truncation.grading 𝒜) (psi 𝒜 g)) :
+    chartRingEquiv 𝒜 hg hd c = AlgebraicGeometry.Proj.awayToSection (Truncation.grading 𝒜) (psi 𝒜 g) c :=
   rfl
 
 /-- The structure map of `L` over `D₊(ψ g)` is the `R`-algebra structure of `B₍ψ g₎`. -/
-theorem chart_hyp (sL : AlgebraicGeometry.Proj (grading 𝒜) ⟶ Spec (CommRingCat.of R))
+theorem chart_hyp (sL : AlgebraicGeometry.Proj (Truncation.grading 𝒜) ⟶ Spec (CommRingCat.of R))
     (hsL : sL = baseL 𝒜) {g : A} {d : ℕ} (hg : g ∈ 𝒜 d) (hd : 0 < d) (e) (l) :
-    sL.appLE ⊤ (AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (psi 𝒜 g)) e l =
-      chartRingEquiv 𝒜 hg hd (algebraMap R (Away (grading 𝒜) (psi 𝒜 g))
+    sL.appLE ⊤ (AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (psi 𝒜 g)) e l =
+      chartRingEquiv 𝒜 hg hd (algebraMap R (Away (Truncation.grading 𝒜) (psi 𝒜 g))
         (baseRingEquiv l)) := by
   subst hsL
   rw [baseL_appLE hg hd e]
@@ -233,30 +233,30 @@ theorem chart_hyp (sL : AlgebraicGeometry.Proj (grading 𝒜) ⟶ Spec (CommRing
 
 /-- The chart `D₊(ψ g)` is affine. -/
 theorem isAffineOpen_chart {g : A} {d : ℕ} (hg : g ∈ 𝒜 d) (hd : 0 < d) :
-    IsAffineOpen (AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (psi 𝒜 g)) :=
-  AlgebraicGeometry.Proj.isAffineOpen_basicOpen (grading 𝒜) (psi 𝒜 g) ((psi 𝒜).map_mem hg) hd
+    IsAffineOpen (AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (psi 𝒜 g)) :=
+  AlgebraicGeometry.Proj.isAffineOpen_basicOpen (Truncation.grading 𝒜) (psi 𝒜 g) ((psi 𝒜).map_mem hg) hd
 
 /-- **The relative forms of `L` over `D₊(ψ g)` are the Kähler forms of `B₍ψ g₎` over `R`**: the
 identification of the forms over an affine open with Kähler forms, followed by the transport along
 `Γ(Spec R, ⊤) ≅ R` and `B₍ψ g₎ ≅ Γ(L, D₊(ψ g))`. -/
-abbrev chartForms (sL : AlgebraicGeometry.Proj (grading 𝒜) ⟶ Spec (CommRingCat.of R))
+abbrev chartForms (sL : AlgebraicGeometry.Proj (Truncation.grading 𝒜) ⟶ Spec (CommRingCat.of R))
     (hsL : sL = baseL 𝒜) {g : A} {d : ℕ} (hg : g ∈ 𝒜 d) (hd : 0 < d) (p : ℕ) :
-    Γ(Scheme.Hom.relativeDifferentialForms sL (p : ℤ),
-        AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (psi 𝒜 g)) →
-      ⋀[Away (grading 𝒜) (psi 𝒜 g)]^p (Ω[Away (grading 𝒜) (psi 𝒜 g)⁄R]) :=
+    Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms sL (p : ℤ),
+        AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (psi 𝒜 g)) →
+      ⋀[Away (Truncation.grading 𝒜) (psi 𝒜 g)]^p (Ω[Away (Truncation.grading 𝒜) (psi 𝒜 g)⁄R]) :=
   transportedForms sL (isAffineOpen_chart hg hd) (chartRingEquiv 𝒜 hg hd)
     (chart_hyp sL hsL hg hd _) p
 
 /-- The restriction `B₍ψ g₎ → B₍ψ (g c)₎` of functions on the cone, as a map of `R`-algebras. -/
 def chartAwayMap {g c g' : A} {dc : ℕ} (hc : c ∈ 𝒜 dc) (hx : g' = g * c) :
-    Away (grading 𝒜) (psi 𝒜 g) →ₐ[R] Away (grading 𝒜) (psi 𝒜 g') where
-  __ := awayMap (grading 𝒜) ((psi 𝒜).map_mem hc) (by rw [hx, map_mul]; rfl)
+    Away (Truncation.grading 𝒜) (psi 𝒜 g) →ₐ[R] Away (Truncation.grading 𝒜) (psi 𝒜 g') where
+  __ := awayMap (Truncation.grading 𝒜) ((psi 𝒜).map_mem hc) (by rw [hx, map_mul]; rfl)
   commutes' r := awayMap_fromZeroRingHom _ _ _ _
 
 /-- The map `chartAwayMap` is the map `awayMap` of homogeneous localizations. -/
 theorem chartAwayMap_apply {g c g' : A} {dc : ℕ} (hc : c ∈ 𝒜 dc) (hx : g' = g * c)
-    (z : Away (grading 𝒜) (psi 𝒜 g)) :
-    chartAwayMap hc hx z = awayMap (grading 𝒜) ((psi 𝒜).map_mem hc) (by rw [hx, map_mul]; rfl) z :=
+    (z : Away (Truncation.grading 𝒜) (psi 𝒜 g)) :
+    chartAwayMap hc hx z = awayMap (Truncation.grading 𝒜) ((psi 𝒜).map_mem hc) (by rw [hx, map_mul]; rfl) z :=
   rfl
 
 /-- The localization map `A_g → A_{g'}` for `g ∣ g'`, as a map of `R`-algebras. -/
@@ -278,7 +278,7 @@ theorem locMap_algebraMap {g g' : A} (hdiv : g ∣ g') (a : A) :
 `B₍ψ g₎ → B₍ψ (gc)₎` followed by `B₍ψ (gc)₎ → A_{gc}` is `B₍ψ g₎ → A_g → A_{gc}`. -/
 theorem restrictAlg_chartAwayMap {g c g' : A} {d dc d' : ℕ} (hgd : g ∈ 𝒜 (d + 1))
     (hc : c ∈ 𝒜 dc) (hgd' : g' ∈ 𝒜 (d' + 1)) (hx : g' = g * c)
-    (z : Away (grading 𝒜) (psi 𝒜 g)) :
+    (z : Away (Truncation.grading 𝒜) (psi 𝒜 g)) :
     Stacks.Truncation.Chart.restrictAlg hgd' (chartAwayMap hc hx z) =
       locMap (R := R) ⟨c, hx⟩ (Stacks.Truncation.Chart.restrictAlg hgd z) := by
   rw [Stacks.Truncation.Chart.restrictAlg_apply, Stacks.Truncation.Chart.restrictAlg_apply,
@@ -304,14 +304,14 @@ theorem restrictAlg_chartAwayMap {g c g' : A} {d dc d' : ℕ} (hgd : g ∈ 𝒜 
 /-- The chart identification commutes with restriction of functions. -/
 theorem chartRingEquiv_chartAwayMap {g c g' : A} {d dc d' : ℕ} (hg : g ∈ 𝒜 d) (hd : 0 < d)
     (hc : c ∈ 𝒜 dc) (hg' : g' ∈ 𝒜 d') (hd' : 0 < d') (hx : g' = g * c)
-    (hle : AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (psi 𝒜 g') ≤
-      AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (psi 𝒜 g))
-    (z : Away (grading 𝒜) (psi 𝒜 g)) :
+    (hle : AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (psi 𝒜 g') ≤
+      AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (psi 𝒜 g))
+    (z : Away (Truncation.grading 𝒜) (psi 𝒜 g)) :
     chartRingEquiv 𝒜 hg' hd' (chartAwayMap hc hx z) =
-      (AlgebraicGeometry.Proj (grading 𝒜)).presheaf.map (homOfLE hle).op
+      (AlgebraicGeometry.Proj (Truncation.grading 𝒜)).presheaf.map (homOfLE hle).op
         (chartRingEquiv 𝒜 hg hd z) := by
   rw [chartRingEquiv_apply, chartRingEquiv_apply, chartAwayMap_apply]
-  have h := AlgebraicGeometry.Proj.awayMap_awayToSection (grading 𝒜) ((psi 𝒜).map_mem hc)
+  have h := AlgebraicGeometry.Proj.awayMap_awayToSection (Truncation.grading 𝒜) ((psi 𝒜).map_mem hc)
     (f := psi 𝒜 g) (x := psi 𝒜 g') (by rw [hx, map_mul]; rfl)
   have h' := ConcreteCategory.congr_hom h z
   simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at h'
@@ -319,15 +319,15 @@ theorem chartRingEquiv_chartAwayMap {g c g' : A} {d dc d' : ℕ} (hg : g ∈ �
 
 /-- **The chart identification of the forms commutes with restriction** to a smaller standard
 open. -/
-theorem chartForms_restrict (sL : AlgebraicGeometry.Proj (grading 𝒜) ⟶ Spec (CommRingCat.of R))
+theorem chartForms_restrict (sL : AlgebraicGeometry.Proj (Truncation.grading 𝒜) ⟶ Spec (CommRingCat.of R))
     (hsL : sL = baseL 𝒜) {g c g' : A} {d dc d' : ℕ} (hg : g ∈ 𝒜 d) (hd : 0 < d) (hc : c ∈ 𝒜 dc)
     (hg' : g' ∈ 𝒜 d') (hd' : 0 < d') (hx : g' = g * c)
-    (hle : AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (psi 𝒜 g') ≤
-      AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (psi 𝒜 g)) (p : ℕ)
-    (ω : Γ(Scheme.Hom.relativeDifferentialForms sL (p : ℤ),
-      AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (psi 𝒜 g))) :
+    (hle : AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (psi 𝒜 g') ≤
+      AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (psi 𝒜 g)) (p : ℕ)
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms sL (p : ℤ),
+      AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (psi 𝒜 g))) :
     chartForms sL hsL hg' hd' p
-        ((Scheme.Hom.relativeDifferentialForms sL (p : ℤ)).presheaf.map (homOfLE hle).op ω) =
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms sL (p : ℤ)).presheaf.map (homOfLE hle).op ω) =
       KaehlerDifferential.formsₛₗ (chartAwayMap hc hx) p (chartForms sL hsL hg hd p ω) :=
   transportedForms_restrict sL (isAffineOpen_chart hg hd) (isAffineOpen_chart hg' hd')
     hle (chartRingEquiv 𝒜 hg hd) (chartRingEquiv 𝒜 hg' hd') _ _ (chartAwayMap hc hx)
@@ -336,7 +336,7 @@ theorem chartForms_restrict (sL : AlgebraicGeometry.Proj (grading 𝒜) ⟶ Spec
 /-! ### The zero section on a chart -/
 
 /-- The zero section, as Mathlib's morphism of `Proj` induced by `τ`. -/
-abbrev zeroMap : AlgebraicGeometry.Proj 𝒜 ⟶ AlgebraicGeometry.Proj (grading 𝒜) :=
+abbrev zeroMap : AlgebraicGeometry.Proj 𝒜 ⟶ AlgebraicGeometry.Proj (Truncation.grading 𝒜) :=
   AlgebraicGeometry.Proj.map (truncationConeData 𝒜).tau
     (Stacks.AlgebraicGeometry.ProjAndSpec.irrelevant_le_map_tau (truncationConeData 𝒜))
 
@@ -370,7 +370,7 @@ abbrev zeroRingEquiv {g : A} {d : ℕ} (hg : g ∈ 𝒜 d) (hd : 0 < d) :
 /-- Sections over equal standard opens, read through `HomogeneousLocalization.map τ`. -/
 theorem awayToSection_map_tau {g y : A} (hy : y = g)
     (h₁ : Submonoid.powers (psi 𝒜 g) ≤ (Submonoid.powers y).comap (tau 𝒜))
-    (c : Away (grading 𝒜) (psi 𝒜 g)) :
+    (c : Away (Truncation.grading 𝒜) (psi 𝒜 g)) :
     AlgebraicGeometry.Proj.awayToSection 𝒜 y (HomogeneousLocalization.map (tau 𝒜) h₁ c) =
       (AlgebraicGeometry.Proj 𝒜).presheaf.map (eqToHom (by rw [hy])).op
         (AlgebraicGeometry.Proj.awayToSection 𝒜 g (Stacks.Truncation.Chart.zeroHom g c)) := by
@@ -380,9 +380,9 @@ theorem awayToSection_map_tau {g y : A} (hy : y = g)
 
 /-- **The zero section on functions is the restriction `B₍ψ g₎ → A₍g₎` induced by `τ`.** -/
 theorem zeroRingEquiv_zeroAlg {g : A} {d : ℕ} (hg : g ∈ 𝒜 (d + 1))
-    (c : Away (grading 𝒜) (psi 𝒜 g)) :
+    (c : Away (Truncation.grading 𝒜) (psi 𝒜 g)) :
     zeroRingEquiv hg (Nat.succ_pos d) (Stacks.Truncation.Chart.zeroAlg hg c) =
-      (zeroMap (𝒜 := 𝒜)).app (AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (psi 𝒜 g))
+      (zeroMap (𝒜 := 𝒜)).app (AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (psi 𝒜 g))
         (chartRingEquiv 𝒜 hg (Nat.succ_pos d) c) := by
   have h := AlgebraicGeometry.Proj.awayToSection_comp_appLE (truncationConeData 𝒜).tau
     (Stacks.AlgebraicGeometry.ProjAndSpec.irrelevant_le_map_tau (truncationConeData 𝒜))
@@ -393,7 +393,7 @@ theorem zeroRingEquiv_zeroAlg {g : A} {d : ℕ} (hg : g ∈ 𝒜 (d + 1))
   exact (awayToSection_map_tau (tau_psi_apply 𝒜 g) _ c).symm.trans h'.symm
 
 /-- The structure morphism of `P` over `D₊(τ (ψ g))`, through `zeroRingEquiv`. -/
-theorem zero_hyp (sL : AlgebraicGeometry.Proj (grading 𝒜) ⟶ Spec (CommRingCat.of R))
+theorem zero_hyp (sL : AlgebraicGeometry.Proj (Truncation.grading 𝒜) ⟶ Spec (CommRingCat.of R))
     (hsL : sL = baseL 𝒜) {g : A} {d : ℕ} (hg : g ∈ 𝒜 d) (hd : 0 < d) (e) (l) :
     (zeroMap (𝒜 := 𝒜) ≫ sL).appLE ⊤ (AlgebraicGeometry.Proj.basicOpen 𝒜
         ((truncationConeData 𝒜).tau ((truncationConeData 𝒜).psi g))) e l =
@@ -410,22 +410,22 @@ theorem zero_hyp (sL : AlgebraicGeometry.Proj (grading 𝒜) ⟶ Spec (CommRingC
 /-- The preimage of the chart `D₊(ψ g)` under the zero section is affine. -/
 private theorem isAffineOpen_zeroMap_preimage {g : A} {d : ℕ} (hg : g ∈ 𝒜 (d + 1)) :
     IsAffineOpen ((zeroMap (𝒜 := 𝒜)) ⁻¹ᵁ
-      AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (psi 𝒜 g)) :=
+      AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (psi 𝒜 g)) :=
   AlgebraicGeometry.Proj.isAffineOpen_basicOpen 𝒜 _
     ((truncationConeData 𝒜).tau.map_mem ((truncationConeData 𝒜).psi.map_mem hg)) (Nat.succ_pos d)
 
 /-- Transported forms on `P` of the pullback along the zero section are the Kähler forms of
 `zeroAlg` applied to the transported forms on the cone. -/
 private theorem transportedForms_zeroMap
-    (sL : AlgebraicGeometry.Proj (grading 𝒜) ⟶ Spec (CommRingCat.of R))
+    (sL : AlgebraicGeometry.Proj (Truncation.grading 𝒜) ⟶ Spec (CommRingCat.of R))
     (hsL : sL = baseL 𝒜) {g : A} {d : ℕ} (hg : g ∈ 𝒜 (d + 1)) (p : ℕ)
-    (ω : Γ(Scheme.Hom.relativeDifferentialForms sL (p : ℤ),
-      AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (psi 𝒜 g))) :
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms sL (p : ℤ),
+      AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (psi 𝒜 g))) :
     transportedForms (zeroMap ≫ sL) (isAffineOpen_zeroMap_preimage hg)
         (zeroRingEquiv hg (Nat.succ_pos d)) (zero_hyp sL hsL hg (Nat.succ_pos d) _) p
-        (((Scheme.Hom.deRhamFormsPushforwardHom (zeroMap (𝒜 := 𝒜)) sL (zeroMap ≫ sL) (𝟙 _)
+        (((AlgebraicGeometry.Scheme.Hom.deRhamFormsPushforwardHom (zeroMap (𝒜 := 𝒜)) sL (zeroMap ≫ sL) (𝟙 _)
           (Category.comp_id _).symm).app (p : ℤ)).val.app
-            (op (AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (psi 𝒜 g))) ω) =
+            (op (AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (psi 𝒜 g))) ω) =
       KaehlerDifferential.formsₛₗ (Stacks.Truncation.Chart.zeroAlg hg) p
         (chartForms sL hsL hg (Nat.succ_pos d) p ω) :=
   transportedForms_pullback sL (zeroMap (𝒜 := 𝒜))
@@ -438,13 +438,13 @@ private theorem transportedForms_zeroMap
 Kähler forms along `B₍ψ g₎ → A₍g₎`.** In particular it vanishes exactly when that map kills the
 form. -/
 theorem pushforwardHom_zeroMap_eq_zero_iff
-    (sL : AlgebraicGeometry.Proj (grading 𝒜) ⟶ Spec (CommRingCat.of R))
+    (sL : AlgebraicGeometry.Proj (Truncation.grading 𝒜) ⟶ Spec (CommRingCat.of R))
     (hsL : sL = baseL 𝒜) {g : A} {d : ℕ} (hg : g ∈ 𝒜 (d + 1)) (p : ℕ)
-    (ω : Γ(Scheme.Hom.relativeDifferentialForms sL (p : ℤ),
-      AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (psi 𝒜 g))) :
-    ((Scheme.Hom.deRhamFormsPushforwardHom (zeroMap (𝒜 := 𝒜)) sL (zeroMap ≫ sL) (𝟙 _)
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms sL (p : ℤ),
+      AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (psi 𝒜 g))) :
+    ((AlgebraicGeometry.Scheme.Hom.deRhamFormsPushforwardHom (zeroMap (𝒜 := 𝒜)) sL (zeroMap ≫ sL) (𝟙 _)
         (Category.comp_id _).symm).app (p : ℤ)).val.app
-          (op (AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (psi 𝒜 g))) ω = 0 ↔
+          (op (AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (psi 𝒜 g))) ω = 0 ↔
       KaehlerDifferential.formsₛₗ (Stacks.Truncation.Chart.zeroAlg hg) p
         (chartForms sL hsL hg (Nat.succ_pos d) p ω) = 0 := by
   rw [← transportedForms_zeroMap sL hsL hg p ω]
@@ -453,13 +453,13 @@ theorem pushforwardHom_zeroMap_eq_zero_iff
 /-- `pushforwardHom_zeroMap_eq_zero_iff` for the canonical map `Ω^p_{L/S} ⟶ 0_*Ω^p_{P/S}` of any
 morphism equal to the zero section. -/
 theorem formsDirectImageComparison_app_eq_zero_iff
-    (sL : AlgebraicGeometry.Proj (grading 𝒜) ⟶ Spec (CommRingCat.of R))
-    (hsL : sL = baseL 𝒜) (z : AlgebraicGeometry.Proj 𝒜 ⟶ AlgebraicGeometry.Proj (grading 𝒜))
+    (sL : AlgebraicGeometry.Proj (Truncation.grading 𝒜) ⟶ Spec (CommRingCat.of R))
+    (hsL : sL = baseL 𝒜) (z : AlgebraicGeometry.Proj 𝒜 ⟶ AlgebraicGeometry.Proj (Truncation.grading 𝒜))
     (hz : z = zeroMap) {g : A} {d : ℕ} (hg : g ∈ 𝒜 (d + 1)) (p : ℕ)
-    (ω : Γ(Scheme.Hom.relativeDifferentialForms sL (p : ℤ),
-      AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (psi 𝒜 g))) :
-    (Scheme.Hom.formsDirectImageComparison z sL (p : ℤ)).app
-        (AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (psi 𝒜 g)) ω = 0 ↔
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms sL (p : ℤ),
+      AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (psi 𝒜 g))) :
+    (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison z sL (p : ℤ)).app
+        (AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (psi 𝒜 g)) ω = 0 ↔
       KaehlerDifferential.formsₛₗ (Stacks.Truncation.Chart.zeroAlg hg) p
         (chartForms sL hsL hg (Nat.succ_pos d) p ω) = 0 := by
   subst hz
@@ -468,13 +468,13 @@ theorem formsDirectImageComparison_app_eq_zero_iff
 
 /-- `formsDirectImageComparison_app_eq_zero_iff` for the zero section of the cone data itself. -/
 theorem formsDirectImageComparison_zeroSection_app_eq_zero_iff
-    (sL : AlgebraicGeometry.Proj (grading 𝒜) ⟶ Spec (CommRingCat.of R))
+    (sL : AlgebraicGeometry.Proj (Truncation.grading 𝒜) ⟶ Spec (CommRingCat.of R))
     (hsL : sL = baseL 𝒜) {g : A} {d : ℕ} (hg : g ∈ 𝒜 (d + 1)) (p : ℕ)
-    (ω : Γ(Scheme.Hom.relativeDifferentialForms sL (p : ℤ),
-      AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (psi 𝒜 g))) :
-    (Scheme.Hom.formsDirectImageComparison
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms sL (p : ℤ),
+      AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (psi 𝒜 g))) :
+    (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison
         (Stacks.AlgebraicGeometry.ProjAndSpec.zeroSection (truncationConeData 𝒜)) sL (p : ℤ)).app
-        (AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (psi 𝒜 g)) ω = 0 ↔
+        (AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (psi 𝒜 g)) ω = 0 ↔
       KaehlerDifferential.formsₛₗ (Stacks.Truncation.Chart.zeroAlg hg) p
         (chartForms sL hsL hg (Nat.succ_pos d) p ω) = 0 :=
   formsDirectImageComparison_app_eq_zero_iff sL hsL _
@@ -482,17 +482,17 @@ theorem formsDirectImageComparison_zeroSection_app_eq_zero_iff
 
 variable (𝒜) in
 /-- The standard open `D₊(ψ g)` of the cone over which `chartForms` is stated. -/
-abbrev chartOpen (g : A) : (AlgebraicGeometry.Proj (grading 𝒜)).Opens :=
-  AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (psi 𝒜 g)
+abbrev chartOpen (g : A) : (AlgebraicGeometry.Proj (Truncation.grading 𝒜)).Opens :=
+  AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (psi 𝒜 g)
 
 section ChartFormsMaps
 
-variable (sL : AlgebraicGeometry.Proj (grading 𝒜) ⟶ Spec (CommRingCat.of R)) (hsL : sL = baseL 𝒜)
+variable (sL : AlgebraicGeometry.Proj (Truncation.grading 𝒜) ⟶ Spec (CommRingCat.of R)) (hsL : sL = baseL 𝒜)
   {g : A} {d : ℕ} (hg : g ∈ 𝒜 d) (hd : 0 < d) (p : ℕ)
 
 /-- The identification `chartForms` of forms over `D₊(ψ g)` is additive. -/
-theorem chartForms_add (ω ω' : Γ(Scheme.Hom.relativeDifferentialForms sL (p : ℤ),
-      AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (psi 𝒜 g))) :
+theorem chartForms_add (ω ω' : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms sL (p : ℤ),
+      AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (psi 𝒜 g))) :
     chartForms sL hsL hg hd p (ω + ω') =
       chartForms sL hsL hg hd p ω + chartForms sL hsL hg hd p ω' :=
   transportedForms_add _ _ _ _ p ω ω'
@@ -511,7 +511,7 @@ end ChartFormsMaps
 `B₍ψ g₎ → B₍ψ (gc)₎ → A_{gc}` is `B₍ψ g₎ → A_g → A_{gc}` on forms. -/
 theorem formsₛₗ_restrictAlg_chartAwayMap {g c g' : A} {d dc d' : ℕ} (hgd : g ∈ 𝒜 (d + 1))
     (hc : c ∈ 𝒜 dc) (hgd' : g' ∈ 𝒜 (d' + 1)) (hx : g' = g * c) (p : ℕ)
-    (w : ⋀[Away (grading 𝒜) (psi 𝒜 g)]^p (Ω[Away (grading 𝒜) (psi 𝒜 g)⁄R])) :
+    (w : ⋀[Away (Truncation.grading 𝒜) (psi 𝒜 g)]^p (Ω[Away (Truncation.grading 𝒜) (psi 𝒜 g)⁄R])) :
     KaehlerDifferential.formsₛₗ (Stacks.Truncation.Chart.restrictAlg hgd') p
         (KaehlerDifferential.formsₛₗ (chartAwayMap hc hx) p w) =
       KaehlerDifferential.formsₛₗ (locMap (R := R) ⟨c, hx⟩) p
@@ -527,12 +527,12 @@ theorem formsₛₗ_restrictAlg_chartAwayMap {g c g' : A} {d dc d' : ℕ} (hgd :
 `g = u h`, `u` of degree one: a form on `D₊(g) ⊆ P` is the restriction of its pullback along
 `A₍g₎ → A₍g₎[X] = B₍ψ g₎`. -/
 theorem surjective_pushforwardHom_zeroMap
-    (sL : AlgebraicGeometry.Proj (grading 𝒜) ⟶ Spec (CommRingCat.of R))
+    (sL : AlgebraicGeometry.Proj (Truncation.grading 𝒜) ⟶ Spec (CommRingCat.of R))
     (hsL : sL = baseL 𝒜) {u h g : A} {d : ℕ} (hu : u ∈ 𝒜 1) (hh : h ∈ 𝒜 d) (hg : u * h = g)
     (p : ℕ) :
-    Function.Surjective (((Scheme.Hom.deRhamFormsPushforwardHom (zeroMap (𝒜 := 𝒜)) sL
+    Function.Surjective (((AlgebraicGeometry.Scheme.Hom.deRhamFormsPushforwardHom (zeroMap (𝒜 := 𝒜)) sL
         (zeroMap ≫ sL) (𝟙 _) (Category.comp_id _).symm).app (p : ℤ)).val.app
-          (op (AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (psi 𝒜 g)))) := by
+          (op (AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (psi 𝒜 g)))) := by
   have hgd := Stacks.GradedLaurent.mem_of_mul_eq 𝒜 hu hh hg
   have hinc : (Stacks.Truncation.Chart.zeroAlg hgd).comp
       ((Stacks.Truncation.Chart.polyAlgEquiv hu hh hg : Polynomial (Away 𝒜 g) →ₐ[R] _).comp
@@ -559,12 +559,12 @@ theorem surjective_pushforwardHom_zeroMap
 /-- `surjective_pushforwardHom_zeroMap` for the comparison map of the zero section of the cone
 data. -/
 theorem surjective_formsDirectImageComparison_zeroSection_app
-    (sL : AlgebraicGeometry.Proj (grading 𝒜) ⟶ Spec (CommRingCat.of R))
+    (sL : AlgebraicGeometry.Proj (Truncation.grading 𝒜) ⟶ Spec (CommRingCat.of R))
     (hsL : sL = baseL 𝒜) {u h g : A} {d : ℕ} (hu : u ∈ 𝒜 1) (hh : h ∈ 𝒜 d) (hg : u * h = g)
     (p : ℕ) :
-    Function.Surjective ((Scheme.Hom.formsDirectImageComparison
+    Function.Surjective ((AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison
         (Stacks.AlgebraicGeometry.ProjAndSpec.zeroSection (truncationConeData 𝒜)) sL (p : ℤ)).app
-        (AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (psi 𝒜 g))) := by
+        (AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (psi 𝒜 g))) := by
   rw [Stacks.AlgebraicGeometry.ProjAndSpec.zeroSection_eq_projMap,
     Stacks.DeRham.BlowupTriangle.formsDirectImageComparison_eq]
   exact surjective_pushforwardHom_zeroMap sL hsL hu hh hg p

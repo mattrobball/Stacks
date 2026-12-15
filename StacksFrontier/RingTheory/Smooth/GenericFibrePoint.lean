@@ -52,13 +52,15 @@ it contains every prime containing `rB`, including those contracting to primes s
 * [Stacks Project, Tag 00QD](https://stacks.math.columbia.edu/tag/00QD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
 namespace Ideal
+open scoped _root_.Ideal
 
 variable {R B : Type u} [CommRing R] [CommRing B] [Algebra R B]
 
@@ -132,3 +134,4 @@ public theorem isGenericPoint_map_of_smooth_of_geometricallyIrreducible [Algebra
 end Ideal
 
 end
+end Stacks

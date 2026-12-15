@@ -95,7 +95,7 @@ functor by `Stacks.Perfect.CechAugmentation.nonempty_obj_iso_rightDerivedFunctor
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.SupportedComplexes
 open Stacks.Perfect.ExtendedAlternatingCech
 open Stacks.SheafOfModules.SupportedSections
@@ -126,7 +126,7 @@ public theorem nonempty_rightDerived_obj_single_iso
       DerivedCategory.Qh ⋙ RG)
     (hcomp : ∀ I : CochainComplex A ℤ, I.IsKInjective →
       IsIso (β.app ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I)))
-    (M : A) (hacyclic : G.rightAcyclic M) :
+    (M : A) (hacyclic : (CategoryTheory.Functor.rightAcyclic G M)) :
     Nonempty (RG.obj ((DerivedCategory.singleFunctor A 0).obj M) ≅
       (DerivedCategory.singleFunctor B 0).obj (G.obj M)) := by
   let E : DerivedCategory.Plus A := (DerivedCategory.Plus.singleFunctor A 0).obj M
@@ -150,9 +150,9 @@ public theorem nonempty_rightDerived_obj_single_iso
     infer_instance
   let eRF : G.rightDerivedFunctorPlus.obj E ≅
       (DerivedCategory.Plus.singleFunctor B 0).obj (G.obj M) :=
-    G.rightDerivedFunctorPlus.mapIso ((Functor.singleFunctorPlusIsoCompQh (A := A) 0).app M) ≪≫
+    G.rightDerivedFunctorPlus.mapIso ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).app M) ≪≫
       (asIso (G.rightDerivedFunctorPlusUnith.app J)).symm ≪≫
-      (Functor.mapSingleFunctorCompQhIso G).app M
+      (CategoryTheory.Functor.mapSingleFunctorCompQhIso G).app M
   exact ⟨RG.mapIso eE.symm ≪≫ eR ≪≫ DerivedCategory.Plus.ι.mapIso eRF ≪≫
     (DerivedCategory.Plus.singleFunctorιIso B 0).app (G.obj M)⟩
 
@@ -312,7 +312,7 @@ public theorem isZero_obj_single_restrictedModule (F : X.Modules) [F.IsQuasicohe
         (HomotopyCategory.quasiIso (SheafOfModules.{u}
           (structureSheafRing (X.toRingedSpace.restrict (equationsOpen f p s).isOpenEmbedding)))
           (ComplexShape.up ℤ)) :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       u, u + 1, u + 1, u + 1, u + 1, u + 1} _ hres).1
   let Rj := (j.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh).totalRightDerived
     DerivedCategory.Qh (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ))
@@ -330,7 +330,7 @@ public theorem isZero_obj_single_restrictedModule (F : X.Modules) [F.IsQuasicohe
       (HomotopyCategory.Plus.quasiIso _) :=
     Functor.hasRightDerivedFunctor_of_hasPointwiseRightDerivedFunctor _ _
   obtain ⟨eK⟩ := nonempty_rightDerived_obj_single_iso j Rj αj hcompj M
-    (((j.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus M).2 inferInstance).2 fun i hi =>
+    ((((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus j M)).2 inferInstance).2 fun i hi =>
       Stacks.Cohomology.Affine.isZero_rightDerived_pushforward_of_isAffineHom
         (equationsOpen f p s).ι M i hi)
   -- Stacks 0G73: `R𝓗_Z` kills a derived direct image from an open disjoint from `Z`

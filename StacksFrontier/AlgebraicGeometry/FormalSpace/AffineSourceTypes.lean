@@ -106,17 +106,19 @@ of this tag and item (6) of Stacks 0AIK.
 * [Stacks Project, Tag 0GXI](https://stacks.math.columbia.edu/tag/0GXI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] sheaf_hasColimits
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The passage from geometry to algebra for a representable affine morphism whose target is
 countably indexed.** Let `f : X ⟶ Y` be representable and affine with `Y` a countably indexed
@@ -132,9 +134,9 @@ and that property is carried from `f` to the formal spectrum map by the two isom
 theorem exists_isTaut_presentingRing_of_relative_isAffineHom
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (hf : (MorphismProperty.relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
       (MorphismProperty.inverseImage
-        (@IsAffineHom.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) f)
     (hY : IsAffineFormalAlgebraicSpace B S hS Y)
     (hYc : IsCountablyIndexed B S hS Y)
@@ -172,9 +174,9 @@ space has some surjective presentation. -/
 private theorem hasSomeSurjectivePresentation_of_relative_isAffineHom
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (hf : (MorphismProperty.relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
       (MorphismProperty.inverseImage
-        (@IsAffineHom.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) f)
     (hY : IsAffineFormalAlgebraicSpace B S hS Y) (hYc : IsCountablyIndexed B S hS Y) :
     HasSomeSurjectivePresentation B S hS X :=
@@ -194,9 +196,9 @@ source is complete and separated, being weakly admissible. -/
 theorem isCountablyIndexedAndClassical_of_relative_isAffineHom
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (hf : (MorphismProperty.relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
       (MorphismProperty.inverseImage
-        (@IsAffineHom.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) f)
     (hY : IsCountablyIndexed B S hS Y ∧ IsClassical B S hS Y) :
     IsCountablyIndexed B S hS X ∧ IsClassical B S hS X := by
@@ -220,9 +222,9 @@ source is complete and separated, being weakly admissible. -/
 theorem isWeaklyAdic_of_relative_isAffineHom
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (hf : (MorphismProperty.relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
       (MorphismProperty.inverseImage
-        (@IsAffineHom.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) f)
     (hY : IsWeaklyAdic B S hS Y) :
     IsWeaklyAdic B S hS X := by
@@ -252,9 +254,9 @@ ring is pre-adic. -/
 theorem isAdicStar_of_relative_isAffineHom
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (hf : (MorphismProperty.relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
       (MorphismProperty.inverseImage
-        (@IsAffineHom.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) f)
     (hY : IsAdicStar B S hS Y) :
     IsAdicStar B S hS X := by
@@ -291,9 +293,9 @@ zero by tautness, so `J` contains the closure `J(I)` of `I C` for a weak ideal o
 theorem isNoetherian_of_relative_isAffineHom
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (hf : (MorphismProperty.relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
       (MorphismProperty.inverseImage
-        (@IsAffineHom.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) f)
     (hft : IsLocallyOfFiniteType B S hS f)
     (hY : IsNoetherian B S hS Y) :
@@ -352,3 +354,4 @@ theorem isNoetherian_of_relative_isAffineHom
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -22,9 +22,10 @@ the conormal module of `Y₀ ⊆ Y`, of the function `c` on `Y = Spec(lim Rₙ)`
 * [Stacks Project, Tag 0D3X](https://stacks.math.columbia.edu/tag/0D3X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
@@ -43,11 +44,12 @@ theorem comp_inv_eq_of_eq_trans_trans_trans {C : Type*} [Category C] {U P Q Q' Q
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {T T' : BigFppfOver B S hS} (j : T ⟶ T')
   (hj : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map j))
-  (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+  (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
   {X : AlgebraicSpaces B S hS} (q : X ⟶ schemeSpace T)
 
 /-- Through `AlgebraicGeometry.Space.conormalModuleRangePullbackIso` and
@@ -69,28 +71,29 @@ theorem baseRingTensorSection_rangeConormalBaseElement_conormalModuleRangePullba
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.ProperFlatFibre
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (ξ : ℕ ⥤ CartesianProperFlatSpaces B S hS)
   {Λ : Type u} [CommRing Λ] {R : ℕᵒᵖ ⥤ CommAlgCat.{u} Λ}
   (hsurj : ∀ {i j : ℕᵒᵖ} (f : i ⟶ j), Function.Surjective (R.map f).hom)
   (hsq : ∀ {i j : ℕᵒᵖ} (f : i ⟶ j), RingHom.ker (R.map f).hom.toRingHom ^ 2 = ⊥)
   (e : ∀ n : ℕ, (BigFppfOver.toScheme B S hS).obj (towerBase ξ n) ≅
-    Spec (.of (R.obj (.op n))))
+    AlgebraicGeometry.Spec (.of (R.obj (.op n))))
   (he : ∀ {i j : ℕ} (f : i ⟶ j),
     (BigFppfOver.toScheme B S hS).map ((ξ ⋙ cartesianProperFlatProjection B S hS).map f) ≫
-      (e j).hom = (e i).hom ≫ Scheme.Spec.map (CommRingCat.ofHom (R.map f.op).hom.toRingHom).op)
+      (e j).hom = (e i).hom ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (R.map f.op).hom.toRingHom).op)
   (cR : Cone R) (hcR : IsLimit cR) (c : Cocone (ξ ⋙ cartesianProperFlatProjection B S hS))
-  (eLimit : (BigFppfOver.toScheme B S hS).obj c.pt ≅ Spec (.of cR.pt))
+  (eLimit : (BigFppfOver.toScheme B S hS).obj c.pt ≅ AlgebraicGeometry.Spec (.of cR.pt))
   (hc : ∀ n : ℕ, (BigFppfOver.toScheme B S hS).map (c.ι.app n) ≫ eLimit.hom =
-    (e n).hom ≫ Scheme.Spec.map (CommRingCat.ofHom (cR.π.app (.op n)).hom.toRingHom).op)
+    (e n).hom ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (cR.π.app (.op n)).hom.toRingHom).op)
 
 /-- The function on `Y = Spec(lim Rₙ)` vanishing on `Y₀` that corresponds to `m ∈ lim Iₙ`,
 through `Ker(Γ(Y) → Γ(Y₀)) ≅ lim Iₙ` (`AlgebraicGeometry.ProperFlatFibre.towerLimitKernelIso`). -/
 def towerLimitKernelFunction (m : ↑(limit (towerBaseKernelSystem ξ hsurj hsq e))) :
     Space.closedSubspaceBaseIdeal B S hS (limitBaseSubspace ξ hsurj hsq e cR hcR c eLimit hc) :=
   ⟨((towerLimitKernelIso ξ hsurj hsq e cR hcR c eLimit hc).inv.hom m :
-      RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (c.ι.app 0)).op).hom).val, by
+      RingHom.ker (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (c.ι.app 0)).op).hom).val, by
     rw [Space.closedSubspaceBaseIdeal_rangeSubspace]
     exact ((towerLimitKernelIso ξ hsurj hsq e cR hcR c eLimit hc).inv.hom m).property⟩
 
@@ -112,7 +115,7 @@ theorem towerProblemKernelIso_eq_trans :
             (isSquareZeroClosedImmersion_limitBase ξ hsurj hsq e cR hcR c eLimit hc).1) ≪≫
         Space.conormalModuleRangePullbackIso B S hS (c.ι.app 0)
           (isSquareZeroClosedImmersion_limitBase ξ hsurj hsq e cR hcR c eLimit hc).1
-          (IsAffine.of_isIso eLimit.hom) (towerStructureMap ξ 0) ≪≫
+          (AlgebraicGeometry.IsAffine.of_isIso eLimit.hom) (towerStructureMap ξ 0) ≪≫
         (Space.baseRingTensorModule B S hS (towerSpace ξ 0)
           (Space.baseRingHomOfMap (towerStructureMap ξ 0))).mapIso
           (Space.rangeConormalBaseModuleIso B S hS (c.ι.app 0)
@@ -196,7 +199,7 @@ theorem baseRingTensorSection_towerProblemKernelIso_inv
           (towerLimitKernelFunction ξ hsurj hsq e cR hcR c eLimit hc m)) ≫
         (Space.conormalModuleRangePullbackIso B S hS (c.ι.app 0)
           (isSquareZeroClosedImmersion_limitBase ξ hsurj hsq e cR hcR c eLimit hc).1
-          (IsAffine.of_isIso eLimit.hom) (towerStructureMap ξ 0)).inv =
+          (AlgebraicGeometry.IsAffine.of_isIso eLimit.hom) (towerStructureMap ξ 0)).inv =
       Space.modulePullbackGlobalSection B S hS (towerStructureMap ξ 0 ≫
           (Space.rangeSpaceIso B S hS (c.ι.app 0)
             (isSquareZeroClosedImmersion_limitBase ξ hsurj hsq e cR hcR c eLimit hc).1).hom)
@@ -205,7 +208,7 @@ theorem baseRingTensorSection_towerProblemKernelIso_inv
           (towerLimitKernelFunction ξ hsurj hsq e cR hcR c eLimit hc m)) :=
     Space.baseRingTensorSection_rangeConormalBaseElement_conormalModuleRangePullbackIso_inv
       B S hS (c.ι.app 0) (isSquareZeroClosedImmersion_limitBase ξ hsurj hsq e cR hcR c eLimit hc).1
-      (IsAffine.of_isIso eLimit.hom) (towerStructureMap ξ 0)
+      (AlgebraicGeometry.IsAffine.of_isIso eLimit.hom) (towerStructureMap ξ 0)
       (towerLimitKernelFunction ξ hsurj hsq e cR hcR c eLimit hc m)
   have h3 := Space.modulePullbackGlobalSection_comp_modulePullbackCompIso_app_inv B S hS
     (towerStructureMap ξ 0) (Space.rangeSpaceIso B S hS (c.ι.app 0)
@@ -227,7 +230,7 @@ theorem baseRingTensorSection_towerProblemKernelIso_inv
         (isSquareZeroClosedImmersion_limitBase ξ hsurj hsq e cR hcR c eLimit hc).1))
     (Space.conormalModuleRangePullbackIso B S hS (c.ι.app 0)
       (isSquareZeroClosedImmersion_limitBase ξ hsurj hsq e cR hcR c eLimit hc).1
-      (IsAffine.of_isIso eLimit.hom) (towerStructureMap ξ 0))
+      (AlgebraicGeometry.IsAffine.of_isIso eLimit.hom) (towerStructureMap ξ 0))
     ((Space.baseRingTensorModule B S hS (towerSpace ξ 0)
       (Space.baseRingHomOfMap (towerStructureMap ξ 0))).mapIso
       (Space.rangeConormalBaseModuleIso B S hS (c.ι.app 0)
@@ -240,3 +243,4 @@ theorem baseRingTensorSection_towerProblemKernelIso_inv
 end AlgebraicGeometry.ProperFlatFibre
 
 end
+end Stacks

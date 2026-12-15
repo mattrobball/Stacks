@@ -96,7 +96,7 @@ public theorem essSurj_finiteEtaleBaseChange_of_formallySmoothNAdic (A B : Type 
     (hV₁ : ∀ q : PrimeSpectrum B, q.asIdeal.comap (algebraMap A B) ≠ maximalIdeal A → q ∈ V)
     (hV₂ : ∀ q : PrimeSpectrum B,
       q.asIdeal = Ideal.map (algebraMap A B) (maximalIdeal A) → q ∈ V) :
-    (finiteEtaleBaseChange V.ι).EssSurj := by
+    (AlgebraicGeometry.finiteEtaleBaseChange V.ι).EssSurj := by
   have hflat := flat_of_formallySmoothNAdic A B hsmooth
   let : WithIdeal A := ⟨maximalIdeal A⟩
   let : WithIdeal B := ⟨maximalIdeal B⟩
@@ -108,7 +108,7 @@ public theorem essSurj_finiteEtaleBaseChange_of_formallySmoothNAdic (A B : Type 
   have : IsLocalRing (Completion B) := isLocalRing_uniformCompletion hBfg
   let a : A →+* Completion A := Completion.coeRingHom
   let b : B →+* Completion B := Completion.coeRingHom
-  have hcont := (algebraMap A B).continuous_adic_of_isLocalHom
+  have hcont := (RingHom.continuous_adic_of_isLocalHom (algebraMap A B))
   let fhat : Completion A →+* Completion B := Completion.mapRingHom (algebraMap A B) hcont
   let : Algebra (Completion A) (Completion B) := fhat.toAlgebra
   have : IsLocalHom (algebraMap (Completion A) (Completion B)) :=
@@ -204,7 +204,7 @@ public theorem isEquivalence_finiteEtaleBaseChange_of_formallySmoothNAdic_of_dep
     (hV₁ : ∀ q : PrimeSpectrum B, q.asIdeal.comap (algebraMap A B) ≠ maximalIdeal A → q ∈ V)
     (hV₂ : ∀ q : PrimeSpectrum B,
       q.asIdeal = Ideal.map (algebraMap A B) (maximalIdeal A) → q ∈ V) :
-    (finiteEtaleBaseChange V.ι).IsEquivalence :=
+    (AlgebraicGeometry.finiteEtaleBaseChange V.ι).IsEquivalence :=
   have hflat := flat_of_formallySmoothNAdic A B hsmooth
   isEquivalence_finiteEtaleBaseChange_of_formallySmoothNAdic A B hdepth hsmooth hdim V hV₁ hV₂
     hflat (essSurj_finiteEtaleBaseChange_of_formallySmoothNAdic A B hdepth hsmooth V hV₁ hV₂)
@@ -226,7 +226,7 @@ public theorem hasPurity_of_formallySmoothNAdic (A B : Type u) [CommRing A] [Com
     (hdepth : (2 : ℕ∞) ≤ Module.depth A (maximalIdeal A) A)
     (hsmooth : RingHom.FormallySmoothNAdic.{u} (algebraMap A B) (maximalIdeal B))
     (hdim : ringKrullDim A < ringKrullDim B) :
-    HasPurity B :=
+    AlgebraicGeometry.HasPurity B :=
   essSurj_finiteEtaleBaseChange_of_formallySmoothNAdic A B hdepth hsmooth
     (Stacks.puncturedSpectrum B)
     (mem_puncturedSpectrum_of_comap_ne_maximalIdeal_of_isLocalHom A B)

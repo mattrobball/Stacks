@@ -60,10 +60,11 @@ needs base change of the obstruction map, at the localization squares.
 * [Stacks Project, Tag 05EC](https://stacks.math.columbia.edu/tag/05EC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CochainComplex.DerivedExtensionScalars
-open scoped TensorProduct
+open _root_.CategoryTheory CochainComplex.DerivedExtensionScalars
+open scoped _root_.TensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
@@ -395,3 +396,4 @@ theorem exists_flat_lift_iff_exists_flat_lift_baseChange
 end Deformation
 
 end
+end Stacks

@@ -40,13 +40,14 @@ comparison `Lf^* K ⟶ f^* K` do not depend on the models.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u v w₁ w₂ w₃ w₄
@@ -193,10 +194,11 @@ model**, the latter being `Stacks.Duality.derivedPullback`, compared through
 abbrev schemeDerivedPullbackStandardModelEquivIso {X Y : Scheme.{u}} (f : X ⟶ Y) :
     @derivedPullback X.toRingedSpace Y.toRingedSpace f.toLRSHom.toShHom
           (HasDerivedCategory.standard _) (HasDerivedCategory.standard _) inferInstance ⋙
-        (Scheme.Modules.derivedModelEquiv X).functor ≅
-      (Scheme.Modules.derivedModelEquiv Y).functor ⋙ Stacks.Duality.derivedPullback f :=
+        (AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X).functor ≅
+      (AlgebraicGeometry.Scheme.Modules.derivedModelEquiv Y).functor ⋙ Stacks.Duality.derivedPullback f :=
   derivedPullbackModelEquivIso f.toLRSHom.toShHom _ _ _ _
 
 end StacksDraft.DerivedModel
 
 end
+end Stacks

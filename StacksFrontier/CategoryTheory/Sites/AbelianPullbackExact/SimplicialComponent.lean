@@ -61,16 +61,16 @@ universe uA u
 
 namespace Stacks.Sites.AbelianPullback
 
-variable (Cs : CocontinuousSimplicialSite.{u}) (n : SimplexCategory)
+variable (Cs : CategoryTheory.CocontinuousSimplicialSite.{u}) (n : SimplexCategory)
   (A : Type uA) [Category.{u} A] [Abelian A] [HasColimitsOfSize.{u, u} A] [AB5OfSize.{u, u} A]
-  [HasSheafify (⟨Sum.inr Cs⟩ : SimplicialSiteSituation.{u}).totalTopology A]
+  [HasSheafify (⟨Sum.inr Cs⟩ : CategoryTheory.SimplicialSiteSituation.{u}).totalTopology A]
 
 /-- The comma categories of the component inclusion in case (B) satisfy the two conditions of
 Stacks 002X after passing to opposites: each is a disjoint union, over the morphisms of the
 simplex category concerned, of categories with an initial object. -/
 theorem spanAndCoequalizerOp_componentFunctor_cocontinuous :
-    SpanAndCoequalizerOp (SimplicialSiteSituation.componentFunctor
-      (⟨Sum.inr Cs⟩ : SimplicialSiteSituation.{u}) n) :=
+    SpanAndCoequalizerOp (CategoryTheory.SimplicialSiteSituation.componentFunctor
+      (⟨Sum.inr Cs⟩ : CategoryTheory.SimplicialSiteSituation.{u}) n) :=
   forall_and.1 fun _ => span_and_coequalizer_op_of_weaklyInitial fun x =>
     weaklyInitial_structuredArrow_fibreInclusion (F := Cs.underlying) (b := op n) x
 
@@ -80,10 +80,10 @@ the total site preserves finite limits, when the simplicial-site situation is th
 one. -/
 theorem preservesFiniteLimits_sheafPullback_componentFunctor_cocontinuous :
     PreservesFiniteLimits
-      ((SimplicialSiteSituation.componentFunctor
-            (⟨Sum.inr Cs⟩ : SimplicialSiteSituation.{u}) n).sheafPullback A
-        ((⟨Sum.inr Cs⟩ : SimplicialSiteSituation.{u}).componentTopology n)
-        (⟨Sum.inr Cs⟩ : SimplicialSiteSituation.{u}).totalTopology) :=
+      ((CategoryTheory.SimplicialSiteSituation.componentFunctor
+            (⟨Sum.inr Cs⟩ : CategoryTheory.SimplicialSiteSituation.{u}) n).sheafPullback A
+        ((⟨Sum.inr Cs⟩ : CategoryTheory.SimplicialSiteSituation.{u}).componentTopology n)
+        (⟨Sum.inr Cs⟩ : CategoryTheory.SimplicialSiteSituation.{u}).totalTopology) :=
   preservesFiniteLimits_sheafPullback_of_span_and_coequalizer _ A _ _
     (spanAndCoequalizerOp_componentFunctor_cocontinuous Cs n)
 
@@ -91,10 +91,10 @@ theorem preservesFiniteLimits_sheafPullback_componentFunctor_cocontinuous :
 inclusion of a simplicial component into the total site preserves monomorphisms, when the
 simplicial-site situation is the cocontinuous one. -/
 theorem preservesMonomorphisms_sheafPullback_componentFunctor_cocontinuous :
-    ((SimplicialSiteSituation.componentFunctor
-          (⟨Sum.inr Cs⟩ : SimplicialSiteSituation.{u}) n).sheafPullback A
-        ((⟨Sum.inr Cs⟩ : SimplicialSiteSituation.{u}).componentTopology n)
-        (⟨Sum.inr Cs⟩ : SimplicialSiteSituation.{u}).totalTopology).PreservesMonomorphisms := by
+    ((CategoryTheory.SimplicialSiteSituation.componentFunctor
+          (⟨Sum.inr Cs⟩ : CategoryTheory.SimplicialSiteSituation.{u}) n).sheafPullback A
+        ((⟨Sum.inr Cs⟩ : CategoryTheory.SimplicialSiteSituation.{u}).componentTopology n)
+        (⟨Sum.inr Cs⟩ : CategoryTheory.SimplicialSiteSituation.{u}).totalTopology).PreservesMonomorphisms := by
   have := preservesFiniteLimits_sheafPullback_componentFunctor_cocontinuous Cs n A
   infer_instance
 

@@ -346,13 +346,13 @@ theorem smoothOfRelativeDimension_specMap_polynomial :
 
 /-- **`𝔸¹_k` is a curve over `k`.** -/
 theorem isCurve_specMap_polynomial :
-    IsCurve k (Spec.map (CommRingCat.ofHom (algebraMap k k[X]))) := by
+    AlgebraicGeometry.IsCurve k (Spec.map (CommRingCat.ofHom (algebraMap k k[X]))) := by
   have := smoothOfRelativeDimension_specMap_polynomial k
   have : Smooth (Spec.map (CommRingCat.ofHom (algebraMap k k[X]))) :=
     SmoothOfRelativeDimension.smooth 1 _
-  have hdim := topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1
+  have hdim := AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1
     (Spec.map (CommRingCat.ofHom (algebraMap k k[X])))
-  refine (isCurve_iff k _).2 ⟨
+  refine (AlgebraicGeometry.isCurve_iff k _).2 ⟨
     { toIsIntegral := inferInstance
       toIsSeparated := inferInstance
       toLocallyOfFiniteType := inferInstance

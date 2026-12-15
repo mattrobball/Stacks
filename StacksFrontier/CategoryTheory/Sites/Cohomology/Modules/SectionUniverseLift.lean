@@ -110,7 +110,7 @@ def rightDerivedGlobalSectionsUliftIso (q : ℕ) :
   have : U.Additive := ⟨fun {_ _ _ _} ↦ by ext; rfl⟩
   have : (ModuleCat.uliftFunctor.{max u v r t} (RingCat.sectionsSubring R.obj)).PreservesHomology :=
     Functor.preservesHomologyOfExact _
-  exact Functor.rightDerivedIsoOfSquare U _ _ _ (globalSectionsUliftIso.{max u v r t} R) q
+  exact CategoryTheory.Functor.rightDerivedIsoOfSquare U _ _ _ (globalSectionsUliftIso.{max u v r t} R) q
 
 end Derived
 

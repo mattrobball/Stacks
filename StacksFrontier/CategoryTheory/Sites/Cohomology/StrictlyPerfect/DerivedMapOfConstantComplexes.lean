@@ -77,7 +77,7 @@ generalization.
 * [Stacks Project, Tag 093S](https://stacks.math.columbia.edu/tag/093S)
 -/
 
-attribute [local instance] AlgebraicGeometry.RingedSite.additive_constantFunctorOver_general
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.additive_constantFunctorOver_general
 attribute [local instance] Stacks.ConstantRingModules.isLocallyInjective_constantRingedSiteRingMap
 attribute [local instance] Stacks.ConstantRingModules.isLocallySurjective_constantRingedSiteRingMap
 

@@ -53,13 +53,15 @@ maximal pro-`ℓ` subgroup `H ⊆ Gal(Ω/K)`.
 * [Stacks Project, Tag 0DV9](https://stacks.math.columbia.edu/tag/0DV9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IntermediateField
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IntermediateField
 
 universe u
 
 namespace AlgebraicGeometry.ValuationRingFractionField
+open scoped _root_.AlgebraicGeometry
 
 section Hensel
 
@@ -415,6 +417,7 @@ end FixedField
 end AlgebraicGeometry.ValuationRingFractionField
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 attribute [local instance high]
   Stacks.EtaleCohomology.ConstantTransport.hasExt_sheaf_smallEtaleTopology
@@ -427,7 +430,7 @@ theorem subsingleton_sheafH_fractionRing_of_valuationRing_of_prime {ℓ : ℕ} (
     (hℓV : IsUnit (ℓ : V)) {r : ℕ}
     (hrank : Module.rank ℤ (Additive (ValuationRing.ValueGroup V (FractionRing V))ˣ) ≤ r)
     (q : ℕ) (hq : r + 1 ≤ q)
-    (G : Sheaf (Spec (.of (FractionRing V))).smallEtaleTopology AddCommGrpCat.{u + 1})
+    (G : Sheaf (AlgebraicGeometry.Spec (.of (FractionRing V))).smallEtaleTopology AddCommGrpCat.{u + 1})
     (hG : ℓ • 𝟙 G = 0) : Subsingleton (Sheaf.H.{u + 1} G q) := by
   set K := FractionRing V
   set Ω := SeparableClosure K
@@ -459,11 +462,11 @@ theorem subsingleton_sheafH_fractionRing_of_valuationRing_of_prime {ℓ : ℕ} (
     (fun x hx ↦ ValuationRingFractionField.exists_pow_eq_of_valuation_eq_one V K Ω hℓV hx) d L
     hpro hζL hS₀ hLd
   -- `H^{r+1}_ét(Spec L, ℤ/ℓℤ) = 0`
-  set Z : Sheaf (Spec (.of L)).smallEtaleTopology AddCommGrpCat.{u + 1} :=
-    (constantSheaf (Spec (.of L)).smallEtaleTopology AddCommGrpCat.{u + 1}).obj
+  set Z : Sheaf (AlgebraicGeometry.Spec (.of L)).smallEtaleTopology AddCommGrpCat.{u + 1} :=
+    (constantSheaf (AlgebraicGeometry.Spec (.of L)).smallEtaleTopology AddCommGrpCat.{u + 1}).obj
       (AddCommGrpCat.of (ULift.{u + 1} (ZMod ℓ))) with hZ
   have hZℓ : ℓ • 𝟙 Z = 0 := by
-    have : (constantSheaf (Spec (.of L)).smallEtaleTopology AddCommGrpCat.{u + 1}).Additive :=
+    have : (constantSheaf (AlgebraicGeometry.Spec (.of L)).smallEtaleTopology AddCommGrpCat.{u + 1}).Additive :=
       Functor.additive_of_preserves_binary_products _
     refine nsmul_id_obj_eq_zero _ ?_
     ext x
@@ -481,7 +484,7 @@ theorem subsingleton_sheafH_fractionRing_of_valuationRing_of_prime {ℓ : ℕ} (
 theorem subsingleton_sheafH_fractionRing_of_valuationRing (n : ℕ) (hn : IsUnit (n : V)) {r : ℕ}
     (hrank : Module.rank ℤ (Additive (ValuationRing.ValueGroup V (FractionRing V))ˣ) ≤ r)
     (q : ℕ) (hq : r + 1 ≤ q)
-    (G : Sheaf (Spec (.of (FractionRing V))).smallEtaleTopology AddCommGrpCat.{u + 1})
+    (G : Sheaf (AlgebraicGeometry.Spec (.of (FractionRing V))).smallEtaleTopology AddCommGrpCat.{u + 1})
     (hG : n • 𝟙 G = 0) : Subsingleton (Sheaf.H.{u + 1} G q) := by
   induction n using Nat.strong_induction_on generalizing G with
   | _ n ih =>
@@ -502,7 +505,7 @@ theorem subsingleton_sheafH_fractionRing_of_valuationRing (n : ℕ) (hn : IsUnit
     have hℓV : IsUnit (ℓ : V) := isUnit_of_mul_isUnit_left hnV
     have hmV : IsUnit (m : V) := isUnit_of_mul_isUnit_right hnV
     set φ : G ⟶ G := ℓ • 𝟙 G with hφ
-    let S : ShortComplex (Sheaf (Spec (.of (FractionRing V))).smallEtaleTopology
+    let S : ShortComplex (Sheaf (AlgebraicGeometry.Spec (.of (FractionRing V))).smallEtaleTopology
         AddCommGrpCat.{u + 1}) :=
       ShortComplex.mk (kernel.ι φ) (cokernel.π (kernel.ι φ)) (cokernel.condition _)
     have hS : S.ShortExact := ShortComplex.ShortExact.mk'
@@ -535,7 +538,7 @@ Gabber XVIII-A, closing Remark: Gabber's Zariski–Riemann proof of Corollary 1.
 theorem isTorsionVanishingBound_spec_fractionRing_of_valuationRing {n r : ℕ}
     (hn : IsUnit (n : V))
     (hrank : Module.rank ℤ (Additive (ValuationRing.ValueGroup V (FractionRing V))ˣ) ≤ r) :
-    IsTorsionVanishingBound (Spec (.of (FractionRing V))) n r := by
+    IsTorsionVanishingBound (AlgebraicGeometry.Spec (.of (FractionRing V))) n r := by
   intro G hG p hp
   have hp' : r + 1 ≤ p := by
     have : ((r : ℕ) : WithBot ℕ∞) < (p : WithBot ℕ∞) := hp
@@ -547,3 +550,4 @@ theorem isTorsionVanishingBound_spec_fractionRing_of_valuationRing {n r : ℕ}
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

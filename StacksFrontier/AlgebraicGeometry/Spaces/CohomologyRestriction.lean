@@ -54,6 +54,7 @@ Facts about their surjectivity:
 * [Stacks Project, Tag 08GW](https://stacks.math.columbia.edu/tag/08GW)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_pushforwardGlobalSectionsAb
 attribute [local instance] AlgebraicGeometry.Space.isEquivalence_modulePullback_id
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
@@ -61,11 +62,12 @@ attribute [local instance] AlgebraicGeometry.Space.reflectsIsomorphisms_modulePu
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
@@ -73,7 +75,7 @@ attribute [local instance] etaleModulePullback_additive
   smallEtaleRingedSite_hasSheafify_addCommGrpCat
   smallEtaleRingedSite_wEqualsLocallyBijective_addCommGrpCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The right derived transformation of an invertible natural transformation is invertible at
 every object. -/
@@ -207,7 +209,7 @@ theorem isIso_etaleModulePullbackAdjunction_unit_of_isIso :
       IsIso ((etaleModulePullbackAdjunction B S hS e he).unit.app M) :=
     isIso_of_isIso_map_etaleModulePullback_id B S hS (isEtale_of_isIso B S hS _) _
       (isIso_map_etaleModulePullback_id_of_isIso B S hS e he (isEtale_of_isIso B S hS _) _ _
-        (Adjunction.isIso_map_unit_app_of_isIso_counit _ M))
+        (CategoryTheory.Adjunction.isIso_map_unit_app_of_isIso_counit _ M))
   exact NatIso.isIso_of_isIso_app _
 
 /-- Restriction of cohomology along an isomorphism of algebraic spaces is invertible, at the
@@ -240,11 +242,11 @@ theorem etaleModulePullbackAdjunction_unit_app_comp (M : Modules.{u, u} B S hS Z
       (etaleModulePullbackAdjunction B S hS g hg).unit.app M ≫
         (modulePushforward B S hS g).map ((etaleModulePullbackAdjunction B S hS f hf).unit.app
           ((etaleModulePullback.{u, u} B S hS g hg).obj M)) ≫
-        (Adjunction.compUnitComparisonIso
+        (CategoryTheory.Adjunction.compUnitComparisonIso
           (etaleModulePullbackAdjunction B S hS g hg) (etaleModulePullbackAdjunction B S hS f hf)
           (etaleModulePullbackAdjunction B S hS k hk')
           (etaleModulePullbackFactorIso B S hS f g hf hg hk hk')).hom.app M :=
-  Adjunction.unit_app_eq_comp_compUnitComparisonIso _ _ _ _ M
+  CategoryTheory.Adjunction.unit_app_eq_comp_compUnitComparisonIso _ _ _ _ M
 
 /-- For a factorization `k = f ≫ g` of étale morphisms, the
 restriction of global sections along `k` is the restriction along `g`, followed by the
@@ -256,7 +258,7 @@ theorem globalSectionsAbRestriction_comp :
         Functor.whiskerRight (Functor.whiskerLeft (etaleModulePullback.{u, u} B S hS g hg)
           (Functor.whiskerRight (etaleModulePullbackAdjunction B S hS f hf).unit
             (modulePushforward B S hS g))) (globalSectionsAb B S hS Z) ≫
-        Functor.whiskerRight (Adjunction.compUnitComparisonIso
+        Functor.whiskerRight (CategoryTheory.Adjunction.compUnitComparisonIso
           (etaleModulePullbackAdjunction B S hS g hg) (etaleModulePullbackAdjunction B S hS f hf)
           (etaleModulePullbackAdjunction B S hS k hk')
           (etaleModulePullbackFactorIso B S hS f g hf hg hk hk')).hom
@@ -266,7 +268,7 @@ theorem globalSectionsAbRestriction_comp :
         Functor.whiskerLeft (etaleModulePullback.{u, u} B S hS g hg)
           (Functor.whiskerRight (etaleModulePullbackAdjunction B S hS f hf).unit
             (modulePushforward B S hS g)) ≫
-        (Adjunction.compUnitComparisonIso
+        (CategoryTheory.Adjunction.compUnitComparisonIso
           (etaleModulePullbackAdjunction B S hS g hg) (etaleModulePullbackAdjunction B S hS f hf)
           (etaleModulePullbackAdjunction B S hS k hk')
           (etaleModulePullbackFactorIso B S hS f g hf hg hk hk')).hom)
@@ -324,9 +326,9 @@ theorem epi_rightDerived_whiskerLeft_of_epi (M : Modules.{u, u} B S hS Z.obj Z.p
     infer_instance
   have key := Stacks.RightDerivedComp.objIso_hom_natTrans
     (etaleModulePullback.{u, u} B S hS g hg) (injectiveResolution M)
-    (fun m hm => Functor.isZero_rightDerived_of_exact _ M m hm) α n
+    (fun m hm => CategoryTheory.Functor.isZero_rightDerived_of_exact _ M m hm) α n
   have h3 : Epi ((Stacks.RightDerivedComp.objIso (etaleModulePullback.{u, u} B S hS g hg)
-      (injectiveResolution M) (fun m hm => Functor.isZero_rightDerived_of_exact _ M m hm) _ n).hom ≫
+      (injectiveResolution M) (fun m hm => CategoryTheory.Functor.isZero_rightDerived_of_exact _ M m hm) _ n).hom ≫
       (NatTrans.rightDerived α n).app ((etaleModulePullback.{u, u} B S hS g hg).obj M)) :=
     inferInstance
   rw [key] at h3
@@ -337,7 +339,7 @@ theorem epi_rightDerived_whiskerLeft_of_epi (M : Modules.{u, u} B S hS Z.obj Z.p
 invertible. -/
 private theorem isIso_rightDerived_whiskerRight_compUnitComparisonIso
     (M : Modules.{u, u} B S hS Z.obj Z.property) (n : ℕ) :
-    IsIso ((NatTrans.rightDerived (Functor.whiskerRight (Adjunction.compUnitComparisonIso
+    IsIso ((NatTrans.rightDerived (Functor.whiskerRight (CategoryTheory.Adjunction.compUnitComparisonIso
       (etaleModulePullbackAdjunction B S hS g hg) (etaleModulePullbackAdjunction B S hS f hf)
       (etaleModulePullbackAdjunction B S hS k hk')
       (etaleModulePullbackFactorIso B S hS f g hf hg hk hk')).hom
@@ -376,12 +378,12 @@ theorem eq_whiskerLeft_comp_of_unit_comp (hgo : IsOpenImmersion B S hS g.hom)
       (etaleModulePullbackAdjunction B S hS k hk').unit) :
     ρ = Functor.whiskerLeft (etaleModulePullback.{u, u} B S hS g hg)
         (Functor.whiskerRight (etaleModulePullbackAdjunction B S hS f hf).unit
-          (modulePushforward B S hS g)) ≫ (Adjunction.compUnitComparisonIso
+          (modulePushforward B S hS g)) ≫ (CategoryTheory.Adjunction.compUnitComparisonIso
           (etaleModulePullbackAdjunction B S hS g hg) (etaleModulePullbackAdjunction B S hS f hf)
           (etaleModulePullbackAdjunction B S hS k hk')
           (etaleModulePullbackFactorIso B S hS f g hf hg hk hk')).hom := by
   have := isIso_etaleModulePullbackAdjunction_counit_of_isOpenImmersion B S hS g hg hgo
-  refine Adjunction.natTrans_ext_of_unit_comp (etaleModulePullbackAdjunction B S hS g hg) ?_ ?_
+  refine CategoryTheory.Adjunction.natTrans_ext_of_unit_comp (etaleModulePullbackAdjunction B S hS g hg) ?_ ?_
   · intro M N φ hφ
     have := isIso_map_etaleModulePullback_of_isIso_map_comp B S hS f g hf hg hk hk' φ hφ
     exact inferInstanceAs (IsIso ((modulePushforward B S hS k).map
@@ -399,7 +401,7 @@ theorem epi_rightDerived_whiskerRight_whiskerLeft_comp (M : Modules.{u, u} B S h
     Epi ((NatTrans.rightDerived (Functor.whiskerRight
       (Functor.whiskerLeft (etaleModulePullback.{u, u} B S hS g hg)
         (Functor.whiskerRight (etaleModulePullbackAdjunction B S hS f hf).unit
-          (modulePushforward B S hS g)) ≫ (Adjunction.compUnitComparisonIso
+          (modulePushforward B S hS g)) ≫ (CategoryTheory.Adjunction.compUnitComparisonIso
           (etaleModulePullbackAdjunction B S hS g hg) (etaleModulePullbackAdjunction B S hS f hf)
           (etaleModulePullbackAdjunction B S hS k hk')
           (etaleModulePullbackFactorIso B S hS f g hf hg hk hk')).hom)
@@ -448,7 +450,7 @@ theorem edsAdjEtale_unit_comp_conjugateEquiv :
         ((edsAdjInter B S hS hsq).comp (edsLowerShriekAdjInter B S hS hsq))
         (edsShriekEtaleComparison B S hS hsq (edsLowerShriekAdjEtale B S hS hsq)
           (edsLowerShriekAdjInter B S hS hsq)) = (edsAdjInter B S hS hsq).unit :=
-  Adjunction.unit_comp_conjugateEquiv_comp _ _ _ _ _
+  CategoryTheory.Adjunction.unit_comp_conjugateEquiv_comp _ _ _ _ _
     (edsShriekEtaleComparison_comp_counit B S hS hsq _ _)
 
 /-- Let `(U ⊆ W, j_V : V ⟶ W)` be an
@@ -515,3 +517,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

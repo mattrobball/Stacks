@@ -77,13 +77,15 @@ adjunction, and hence that instance — is `private`.
 * [Stacks Project, Tag 0E2A](https://stacks.math.columbia.edu/tag/0E2A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Functor
 open CochainComplex.DerivedExtensionScalars
 open scoped TensorProduct ChangeOfRings
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 universe uR uA uRp uAp v
 
@@ -275,14 +277,14 @@ private theorem restrictSquare_unit_comp_complex
     (K : CochainComplex (ModuleCat.{max v uR uA uRp uAp} A) ℤ) :
     ((ModuleCat.restrictScalars.{max v uR uA uRp uAp} f).mapHomologicalComplex
             (ComplexShape.up ℤ)).map
-          (((ModuleCat.extendRestrictScalarsAdj.{max v uR uA uRp, uA, uAp}
-            h).mapHomologicalComplex (ComplexShape.up ℤ)).unit.app K) ≫
+          (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max v uR uA uRp, uA, uAp}
+            h) (ComplexShape.up ℤ))).unit.app K) ≫
         (NatTrans.mapHomologicalComplex
           (restrictSquareIso.{uR, uA, uRp, uAp, v} f g h i sq).hom (ComplexShape.up ℤ)).app
           (((ModuleCat.extendScalars.{uA, uAp, max v uR uA uRp uAp} h).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj K) =
-      ((ModuleCat.extendRestrictScalarsAdj.{max v uR uA uAp, uR, uRp} g).mapHomologicalComplex
-            (ComplexShape.up ℤ)).unit.app
+      ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max v uR uA uAp, uR, uRp} g)
+            (ComplexShape.up ℤ))).unit.app
           (((ModuleCat.restrictScalars.{max v uR uA uRp uAp} f).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj K) ≫
         ((ModuleCat.restrictScalars.{max v uR uA uRp uAp} g).mapHomologicalComplex
@@ -328,8 +330,8 @@ theorem derivedBaseChangeMate_eq :
   rw [restrictSquareDerivedIso_hom_app_q_obj']
   have hf := (ModuleCat.restrictScalars.{max v uR uA uRp uAp}
       f).mapDerivedCategoryFactors.hom.naturality
-    (((ModuleCat.extendRestrictScalarsAdj.{max v uR uA uRp, uA, uAp} h).mapHomologicalComplex
-      (ComplexShape.up ℤ)).unit.app K)
+    (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max v uR uA uRp, uA, uAp} h)
+      (ComplexShape.up ℤ))).unit.app K)
   simp only [Functor.comp_map, Functor.comp_obj] at hf
   slice_lhs 1 2 => rw [hf]
   rw [CategoryTheory.Functor.map_comp]
@@ -349,8 +351,8 @@ theorem derivedBaseChangeMate_eq :
     restrictSquare_unit_comp_complex.{uR, uA, uRp, uAp, v} f g h i sq L_g L_h alpha_g alpha_h K,
     CategoryTheory.Functor.map_comp, Category.assoc]
   exact congrArg (fun z => DerivedCategory.Q.map
-    (((ModuleCat.extendRestrictScalarsAdj.{max v uR uA uAp, uR, uRp} g).mapHomologicalComplex
-      (ComplexShape.up ℤ)).unit.app
+    (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max v uR uA uAp, uR, uRp} g)
+      (ComplexShape.up ℤ))).unit.app
       (((ModuleCat.restrictScalars.{max v uR uA uRp uAp} f).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj K)) ≫ z) hgn
 
@@ -383,3 +385,4 @@ end Derived
 end RingTheory.TorIndependence
 
 end
+end Stacks

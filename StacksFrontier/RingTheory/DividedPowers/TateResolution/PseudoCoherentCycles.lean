@@ -48,11 +48,13 @@ Noetherianness of `P` by "a submodule of a finitely generated module".
 * [Stacks Project, Tag 0BZ9](https://stacks.math.columbia.edu/tag/0BZ9)
 -/
 
-open CategoryTheory CategoryTheory.Limits StacksDraft.PseudoCoherence
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits StacksDraft.PseudoCoherence
 
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w
 
@@ -349,7 +351,7 @@ public theorem finite_homology_augmentedChainComplex [HasDerivedCategory (Module
         (DerivedCategory.Q.obj (augmentedCochainComplex Aᵢ d h0 M ε hε))) := fun i hi =>
     (isZero_homology_augmentedCochainComplex Aᵢ d h0 M ε hε n hex hi).of_iso
       (bridgeIso (augmentedCochainComplex Aᵢ d h0 M ε hε) i)
-  have hQ := _root_.PseudoCoherence.finite_homology_of_isPseudoCoherentFrom
+  have hQ := PseudoCoherence.finite_homology_of_isPseudoCoherentFrom
     (DerivedCategory.Q.obj (augmentedCochainComplex Aᵢ d h0 M ε hε))
     (-((n + 2 : ℕ) : ℤ)) hpcf hvanish
   have hL : Module.Finite P
@@ -424,3 +426,4 @@ end PseudoCoherent
 end DividedPowers.TateResolution
 
 end
+end Stacks

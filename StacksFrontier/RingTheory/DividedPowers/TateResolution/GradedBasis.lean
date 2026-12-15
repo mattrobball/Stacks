@@ -88,9 +88,11 @@ variable set. The subtype appears only in `gradeEquiv`, where
 * [Stacks Project, Tag 09PQ](https://stacks.math.columbia.edu/tag/09PQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w
 
@@ -1099,3 +1101,4 @@ end GradedDividedPowerPolynomial
 end DividedPowers.TateResolution
 
 end
+end Stacks

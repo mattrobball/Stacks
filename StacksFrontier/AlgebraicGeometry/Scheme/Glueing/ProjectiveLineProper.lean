@@ -37,15 +37,17 @@ proper as well, and properness is stable under base change, so the relative proj
 * [Stacks Project, Tag 01JE](https://stacks.math.columbia.edu/tag/01JE)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [CommRing k]
 
@@ -54,7 +56,7 @@ variable (k : Type u) [CommRing k]
 
 /-- The terminal morphism of `Spec (ULift ℤ)` is an isomorphism, since that scheme is itself
 terminal. -/
-theorem isIso_terminalFrom_specULiftZ : IsIso (terminal.from (Spec (.of (ULift.{u} ℤ)))) := by
+theorem isIso_terminalFrom_specULiftZ : IsIso (terminal.from (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))) := by
   have h := (terminalIsTerminal.uniqueUpToIso
     (AlgebraicGeometry.specULiftZIsTerminal.{u})).isIso_inv
   convert h using 1
@@ -62,21 +64,21 @@ theorem isIso_terminalFrom_specULiftZ : IsIso (terminal.from (Spec (.of (ULift.{
 
 /-- The projective line over the integers is proper over the terminal scheme. -/
 theorem isProper_terminalFrom_projectiveLine :
-    IsProper (terminal.from (projectiveLine (ULift.{u} ℤ))) := by
-  rw [← terminal.comp_from (projectiveLine (ULift.{u} ℤ) ↘ Spec (.of (ULift.{u} ℤ)))]
+    AlgebraicGeometry.IsProper (terminal.from (projectiveLine (ULift.{u} ℤ))) := by
+  rw [← terminal.comp_from (projectiveLine (ULift.{u} ℤ) ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))]
   have := projectiveLine_isProper (ULift.{u} ℤ)
   have := isIso_terminalFrom_specULiftZ.{u}
-  have : MorphismProperty.ContainsIdentities (@IsProper) :=
+  have : MorphismProperty.ContainsIdentities (@AlgebraicGeometry.IsProper) :=
     MorphismProperty.IsMultiplicative.toContainsIdentities
-  have : IsProper (terminal.from (Spec (.of (ULift.{u} ℤ)))) :=
-    MorphismProperty.of_isIso @IsProper _
+  have : AlgebraicGeometry.IsProper (terminal.from (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))) :=
+    MorphismProperty.of_isIso @AlgebraicGeometry.IsProper _
   infer_instance
 
 /-- The relative projective line is proper over its base: the first projection of
 `pullback (terminal.from S) (terminal.from (projectiveLine (ULift ℤ)))` is proper. For the
 relative projective line of Tag 02S5 this is, by definition, its structure morphism. -/
-instance isProper_pullback_fst_terminalFrom_projectiveLine (S : Scheme.{u}) :
-    IsProper (pullback.fst (terminal.from S) (terminal.from (projectiveLine (ULift.{u} ℤ)))) :=
+instance isProper_pullback_fst_terminalFrom_projectiveLine (S : AlgebraicGeometry.Scheme.{u}) :
+    AlgebraicGeometry.IsProper (pullback.fst (terminal.from S) (terminal.from (projectiveLine (ULift.{u} ℤ)))) :=
   have := isProper_terminalFrom_projectiveLine.{u}
   inferInstance
 
@@ -85,3 +87,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

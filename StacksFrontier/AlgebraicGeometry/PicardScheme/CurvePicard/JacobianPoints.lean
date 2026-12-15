@@ -26,11 +26,11 @@ universe u
 
 namespace Stacks.PicardFunctor
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk)
-  [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
+  [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
   [Smooth (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
-  [IsProjectiveVariety k (B.inclusion.map f)]
+  [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 _)
   [(picardFunctor B hX hk f).IsRepresentable]
   (K : Type u) [Field K] [Algebra k K] (hK : B.Contains (Spec (.of K)))
@@ -38,13 +38,13 @@ variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.C
 /-- The Picard group of `Spec K`, regarded as an object of the site over `Spec k`, is trivial. -/
 instance subsingleton_picardAt_fieldObj :
     Subsingleton (Stacks.Picard.ofScheme
-      ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj (fieldObj B hk K hK))) :=
+      ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj (fieldObj B hk K hK))) :=
   AlgebraicGeometry.subsingleton_picardGroup_spec_field K
 
 /-- `Pic_{X/k}(Spec K) ≅ Pic(X_K)`, in the spelling of `AlgebraicGeometry.picardDegree`. -/
 def picardFieldAddEquiv :
     (picardFunctor B hX hk f).obj (op (fieldObj B hk K hK)) ≃+
-      schemePicard (baseChange B hX hk f (fieldObj B hk K hK)) :=
+      AlgebraicGeometry.schemePicard (baseChange B hX hk f (fieldObj B hk K hK)) :=
   (picardAddEquivOfSubsingleton B hX hk f σ hσ (isIso_c_of_isCurve B hX hk f σ hσ)
     (fieldObj B hk K hK)).symm.trans
     (Stacks.GluePicard.picardModelAddEquiv
@@ -54,9 +54,9 @@ omit [(picardFunctor B hX hk f).IsRepresentable] in
 /-- The fibre degree of a point `ξ` of the Picard functor at `Spec K` equals the degree on `X_K` of
 the corresponding line bundle under `picardFieldAddEquiv`. -/
 theorem curveFibreDegree_fieldObj (ξ : (picardFunctor B hX hk f).obj (op (fieldObj B hk K hK)))
-    (t : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj (fieldObj B hk K hK)) :
+    (t : (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj (fieldObj B hk K hK)) :
     curveFibreDegree B hX hk f σ hσ (fieldObj B hk K hK) ξ t =
-      picardDegree K (fieldCurve B hX hk f K hK) (topologicalKrullDim_fieldCurve_le B hX hk f K hK)
+      AlgebraicGeometry.picardDegree K (fieldCurve B hX hk f K hK) (topologicalKrullDim_fieldCurve_le B hX hk f K hK)
         (picardFieldAddEquiv B hX hk f σ hσ K hK ξ) := by
   obtain ⟨x, rfl⟩ := (bijective_toPicardFunctorHom_of_subsingleton B hX hk f σ hσ
     (isIso_c_of_isCurve B hX hk f σ hσ) (fieldObj B hk K hK)).2 ξ
@@ -69,10 +69,10 @@ theorem curveFibreDegree_fieldObj (ξ : (picardFunctor B hX hk f).obj (op (field
 /-- **The degree-zero points of the Picard functor at `Spec K` are `Pic^0(X_K)`.** -/
 def degreeZeroFieldAddEquiv :
     degreeZeroAddSubgroup B hX hk f σ hσ (fieldObj B hk K hK) ≃+
-      picardDegreeZero K (fieldCurve B hX hk f K hK)
+      AlgebraicGeometry.picardDegreeZero K (fieldCurve B hX hk f K hK)
         (topologicalKrullDim_fieldCurve_le B hX hk f K hK) where
   toFun ξ := ⟨picardFieldAddEquiv B hX hk f σ hσ K hK ξ.val, by
-    have hne : Nonempty ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj (fieldObj B hk K hK)) :=
+    have hne : Nonempty ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj (fieldObj B hk K hK)) :=
       inferInstanceAs (Nonempty (Spec (.of K)))
     exact (curveFibreDegree_fieldObj B hX hk f σ hσ K hK ξ.val hne.some).symm.trans
       (ξ.property hne.some)⟩

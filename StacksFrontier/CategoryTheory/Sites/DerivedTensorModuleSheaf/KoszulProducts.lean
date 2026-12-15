@@ -27,7 +27,7 @@ countable products.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated MonoidalCategory
-  CochainComplex.KFlatBifunctor
+  _root_.Stacks.CochainComplex.KFlatBifunctor
 
 universe t w v u
 

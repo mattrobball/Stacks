@@ -107,9 +107,10 @@ records for [Stacks, Tag 0A1H].
 * [Stacks Project, Tag 01BG](https://stacks.math.columbia.edu/tag/01BG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 open Stacks.Cohomology.DerivedPullbackTensor (pullbackComplex)
 open Stacks.SheafOfModules (derivedSheafHom)
@@ -117,6 +118,7 @@ open Stacks.SheafOfModules (derivedSheafHom)
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -164,7 +166,7 @@ internal hom that does not line up with the one the comparison map is written at
 proper-support hypothesis on the complex is carried in the bundle and is not used by this half, \
 the source's base-change argument not appealing to it"]
 public theorem isIso_sheafHomFlatBaseChangeMap_of_finitePresentation
-    {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
+    {X X' S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
     (hsq : IsPullback g' f' f g)
     (sq : g'.toLRSHom.toShHom ≫ f.toLRSHom.toShHom =
       f'.toLRSHom.toShHom ≫ g.toLRSHom.toShHom)
@@ -172,7 +174,7 @@ public theorem isIso_sheafHomFlatBaseChangeMap_of_finitePresentation
     (E : DerivedCategory X.Modules)
     (hEperfect : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) E)
     (G : CochainComplex X.Modules ℤ)
-    (hG : letI : LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
+    (hG : letI : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
       FlatProperSupportFinitelyPresented f G)
     (hK : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X.Modules n).obj
       (((derivedSheafHom X.sheaf).obj (op E)).obj
@@ -183,7 +185,7 @@ public theorem isIso_sheafHomFlatBaseChangeMap_of_finitePresentation
         (DerivedCategory.Q.obj
           ((pullbackComplex g'.toLRSHom.toShHom).obj G)))).IsQuasicoherent) :
     IsIso (sheafHomFlatBaseChangeMap f g f' g' sq E G) :=
-  letI : LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
+  letI : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
   isIso_sheafHomFlatBaseChangeMap_of_perfect f g f' g' hsq
     hf.quasiCompact hf.quasiSeparated hsq.w sq E hEperfect G hG.minus hG.isQuasicoherent
     hG.isFlatOver hK hK'
@@ -191,3 +193,4 @@ public theorem isIso_sheafHomFlatBaseChangeMap_of_finitePresentation
 end AlgebraicGeometry
 
 end
+end Stacks

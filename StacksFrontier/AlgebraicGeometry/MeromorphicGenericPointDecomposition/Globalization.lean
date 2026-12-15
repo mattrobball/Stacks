@@ -96,7 +96,8 @@ tensor product is expensive, and stating them generically pays for it once.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite _root_.TensorProduct
 open Stacks.AlgebraicGeometry.GenericPointDecomposition
   (genericPointStalkModuleOf meromorphicSections)
 
@@ -105,6 +106,7 @@ universe u
 noncomputable section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Two statements about localizations of modules, at abstract types -/
 
@@ -156,7 +158,7 @@ theorem changeOfRings_unitHom_eq {C : Type*} [Category C] {O₁ O₂ : Cᵒᵖ �
   rw [h4, Stacks.PresheafOfModules.ChangeOfRings.unitApp_apply]
   rfl
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The sections of the sheaf of total quotient rings on an affine open -/
 
@@ -166,7 +168,7 @@ presheaf-level comparison, which is bijective there, and that comparison is an i
 theorem bijective_toSheafify_totalQuotientPresheaf_app
     (hass : Stacks.Divisors.schemeWeaklyAssociatedPoints X ⊆ genericPoints X)
     (hfinite : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite)
-    {U : X.Opens} (hU : IsAffineOpen U) :
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
     Function.Bijective ((toSheafify (Opens.grothendieckTopology X)
       X.presheaf.totalQuotientPresheaf).app (op U)).hom := by
   have hcomp := bijective_toGenericPointStalkProductPresheaf_app hass hfinite hU
@@ -187,25 +189,25 @@ at its nonzerodivisors. -/
 theorem isLocalization_totalQuotientSheaf_obj
     (hass : Stacks.Divisors.schemeWeaklyAssociatedPoints X ⊆ genericPoints X)
     (hfinite : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite)
-    {U : X.Opens} (hU : IsAffineOpen U) :
-    letI : Algebra Γ(X, U) (X.totalQuotientSheaf.obj.obj (op U)) :=
-      (X.toTotalQuotientSheaf.hom.app (op U)).hom.toAlgebra
-    IsLocalization (nonZeroDivisors Γ(X, U)) (X.totalQuotientSheaf.obj.obj (op U)) := by
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
+    letI : Algebra Γ(X, U) ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).obj.obj (op U)) :=
+      ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom.toAlgebra
+    IsLocalization (nonZeroDivisors Γ(X, U)) ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).obj.obj (op U)) := by
   let _ : Algebra Γ(X, U) (X.presheaf.totalQuotientPresheaf.obj (op U)) :=
     (X.presheaf.toTotalQuotientPresheaf.app (op U)).hom.toAlgebra
-  let _ : Algebra Γ(X, U) (X.totalQuotientSheaf.obj.obj (op U)) :=
-    (X.toTotalQuotientSheaf.hom.app (op U)).hom.toAlgebra
+  let _ : Algebra Γ(X, U) ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).obj.obj (op U)) :=
+    ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom.toAlgebra
   have hpre : IsLocalization (nonZeroDivisors Γ(X, U))
       (X.presheaf.totalQuotientPresheaf.obj (op U)) :=
-    hU.isLocalization_totalQuotientPresheaf_obj
+    (AlgebraicGeometry.IsAffineOpen.isLocalization_totalQuotientPresheaf_obj hU)
   have hb := bijective_toSheafify_totalQuotientPresheaf_app hass hfinite hU
   let e : X.presheaf.totalQuotientPresheaf.obj (op U) ≃ₐ[Γ(X, U)]
-      X.totalQuotientSheaf.obj.obj (op U) :=
+      (AlgebraicGeometry.Scheme.totalQuotientSheaf X).obj.obj (op U) :=
     AlgEquiv.ofCommutes (RingEquiv.ofBijective _ hb) (fun a => by
       change ((toSheafify (Opens.grothendieckTopology X)
           X.presheaf.totalQuotientPresheaf).app (op U)).hom
           ((X.presheaf.toTotalQuotientPresheaf.app (op U)).hom a) =
-        (X.toTotalQuotientSheaf.hom.app (op U)).hom a
+        ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom a
       rw [Scheme.toTotalQuotientSheaf_hom]
       rfl)
   exact IsLocalization.isLocalization_of_algEquiv _ e
@@ -214,21 +216,21 @@ theorem isLocalization_totalQuotientSheaf_obj
 
 /-- The sectionwise extension of scalars `U ↦ K_X(U) ⊗_{𝒪_X(U)} F(U)`, as a presheaf of
 `K_X`-modules. Its sheafification is the sheaf `K_X(F)` of meromorphic sections of `F`. -/
-abbrev meromorphicSectionPresheaf (X : Scheme.{u}) (F : X.Modules) :
-    Stacks.PresheafOfModules.ChangeOfRings.PMod X.totalQuotientSheaf.obj :=
-  (Stacks.PresheafOfModules.ChangeOfRings.changeOfRings X.toTotalQuotientSheaf.hom).obj F.val
+abbrev meromorphicSectionPresheaf (X : AlgebraicGeometry.Scheme.{u}) (F : X.Modules) :
+    Stacks.PresheafOfModules.ChangeOfRings.PMod (AlgebraicGeometry.Scheme.totalQuotientSheaf X).obj :=
+  (Stacks.PresheafOfModules.ChangeOfRings.changeOfRings (AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom).obj F.val
 
 /-- The sectionwise extension of scalars, read as a presheaf of `𝒪_X`-modules. -/
-abbrev meromorphicSectionPresheafAsModule (X : Scheme.{u}) (F : X.Modules) :
+abbrev meromorphicSectionPresheafAsModule (X : AlgebraicGeometry.Scheme.{u}) (F : X.Modules) :
     Stacks.PresheafOfModules.ChangeOfRings.PMod X.sheaf.obj :=
-  (Stacks.PresheafOfModules.ChangeOfRings.restrictScalars X.toTotalQuotientSheaf.hom).obj
+  (Stacks.PresheafOfModules.ChangeOfRings.restrictScalars (AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom).obj
     (meromorphicSectionPresheaf X F)
 
 /-- The canonical `𝒪_X`-linear map `F ⟶ K_X ⊗_{𝒪_X} F` of presheaves, sending a section `x` to
 `1 ⊗ x`. -/
 def toMeromorphicSectionPresheaf (F : X.Modules) :
     F.val ⟶ meromorphicSectionPresheafAsModule X F :=
-  Stacks.PresheafOfModules.ChangeOfRings.unitHom X.toTotalQuotientSheaf.hom (𝟙
+  Stacks.PresheafOfModules.ChangeOfRings.unitHom (AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom (𝟙
     (meromorphicSectionPresheaf X F))
 
 /-- The `Γ(X, U)`-module structure on the sections of the sectionwise extension of scalars, at
@@ -242,26 +244,26 @@ def meromorphicSectionPresheafSectionsModule (F : X.Modules) (U : X.Opens) :
 read at the `𝒪_X`-module spelling of the presheaf. -/
 @[instance_reducible]
 def meromorphicSectionPresheafSectionsKModule (F : X.Modules) (U : X.Opens) :
-    Module (X.totalQuotientSheaf.obj.obj (op U))
+    Module ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).obj.obj (op U))
       ((meromorphicSectionPresheafAsModule X F).obj (op U)) :=
   ((meromorphicSectionPresheaf X F).obj (op U)).isModule
 
 /-- The two module structures on the sections of the sectionwise extension of scalars form a
 scalar tower over the canonical map `Γ(X, U) ⟶ Γ(K_X, U)`. -/
 theorem meromorphicSectionPresheafSectionsIsScalarTower (F : X.Modules) (U : X.Opens) :
-    letI : Algebra Γ(X, U) (X.totalQuotientSheaf.obj.obj (op U)) :=
-      (X.toTotalQuotientSheaf.hom.app (op U)).hom.toAlgebra
+    letI : Algebra Γ(X, U) ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).obj.obj (op U)) :=
+      ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom.toAlgebra
     letI := meromorphicSectionPresheafSectionsModule F U
     letI := meromorphicSectionPresheafSectionsKModule F U
-    IsScalarTower Γ(X, U) (X.totalQuotientSheaf.obj.obj (op U))
+    IsScalarTower Γ(X, U) ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).obj.obj (op U))
       ((meromorphicSectionPresheafAsModule X F).obj (op U)) := by
-  let _ : Algebra Γ(X, U) (X.totalQuotientSheaf.obj.obj (op U)) :=
-    (X.toTotalQuotientSheaf.hom.app (op U)).hom.toAlgebra
+  let _ : Algebra Γ(X, U) ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).obj.obj (op U)) :=
+    ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom.toAlgebra
   let _ := meromorphicSectionPresheafSectionsModule F U
   let _ := meromorphicSectionPresheafSectionsKModule F U
   constructor
   intro r b n
-  change (((X.toTotalQuotientSheaf.hom.app (op U)).hom r) * b) • n = _
+  change ((((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom r) * b) • n = _
   rw [mul_smul]
   rfl
 
@@ -273,31 +275,31 @@ def toMeromorphicSectionPresheafSections (F : X.Modules) (U : X.Opens) :
 
 /-- The canonical map on sections sends `x` to `1 ⊗ₜ x`. -/
 theorem toMeromorphicSectionPresheafSections_apply (F : X.Modules) (U : X.Opens) (x : Γ(F, U)) :
-    letI : Algebra Γ(X, U) (X.totalQuotientSheaf.obj.obj (op U)) :=
-      (X.toTotalQuotientSheaf.hom.app (op U)).hom.toAlgebra
+    letI : Algebra Γ(X, U) ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).obj.obj (op U)) :=
+      ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom.toAlgebra
     letI := meromorphicSectionPresheafSectionsModule F U
     (toMeromorphicSectionPresheafSections F U x :
-        TensorProduct Γ(X, U) (X.totalQuotientSheaf.obj.obj (op U)) Γ(F, U)) =
-      (1 : X.totalQuotientSheaf.obj.obj (op U)) ⊗ₜ[Γ(X, U)] x :=
-  Stacks.PresheafOfModules.ChangeOfRings.unitApp_apply X.toTotalQuotientSheaf.hom
+        TensorProduct Γ(X, U) ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).obj.obj (op U)) Γ(F, U)) =
+      (1 : (AlgebraicGeometry.Scheme.totalQuotientSheaf X).obj.obj (op U)) ⊗ₜ[Γ(X, U)] x :=
+  Stacks.PresheafOfModules.ChangeOfRings.unitApp_apply (AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom
     (𝟙 (meromorphicSectionPresheaf X F)) (op U) x
 
 /-- On sections over `U`, the canonical map exhibits the sections of the meromorphic section
 presheaf as the base change of `Γ(F, U)` to the sections of the sheaf of total quotient rings. -/
 theorem isBaseChange_toMeromorphicSectionPresheafSections (F : X.Modules) (U : X.Opens) :
-    letI : Algebra Γ(X, U) (X.totalQuotientSheaf.obj.obj (op U)) :=
-      (X.toTotalQuotientSheaf.hom.app (op U)).hom.toAlgebra
+    letI : Algebra Γ(X, U) ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).obj.obj (op U)) :=
+      ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom.toAlgebra
     letI := meromorphicSectionPresheafSectionsModule F U
     letI := meromorphicSectionPresheafSectionsKModule F U
     letI := meromorphicSectionPresheafSectionsIsScalarTower F U
-    IsBaseChange (X.totalQuotientSheaf.obj.obj (op U))
+    IsBaseChange ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).obj.obj (op U))
       (toMeromorphicSectionPresheafSections F U) := by
-  let _ : Algebra Γ(X, U) (X.totalQuotientSheaf.obj.obj (op U)) :=
-    (X.toTotalQuotientSheaf.hom.app (op U)).hom.toAlgebra
+  let _ : Algebra Γ(X, U) ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).obj.obj (op U)) :=
+    ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom.toAlgebra
   let hm := meromorphicSectionPresheafSectionsModule F U
   let hk := meromorphicSectionPresheafSectionsKModule F U
   let ht := meromorphicSectionPresheafSectionsIsScalarTower F U
-  exact @isBaseChange_of_tmul_one Γ(X, U) (X.totalQuotientSheaf.obj.obj (op U)) Γ(F, U)
+  exact @isBaseChange_of_tmul_one Γ(X, U) ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).obj.obj (op U)) Γ(F, U)
     ((meromorphicSectionPresheafAsModule X F).obj (op U)) _ _ _ _ _ _ hk hm ht
     (toMeromorphicSectionPresheafSections F U) (LinearEquiv.refl _ _)
     (fun m => toMeromorphicSectionPresheafSections_apply F U m)
@@ -308,17 +310,17 @@ nonzerodivisors of `Γ(X, U)`. -/
 theorem isLocalizedModule_toMeromorphicSectionPresheafSections
     (hass : Stacks.Divisors.schemeWeaklyAssociatedPoints X ⊆ genericPoints X)
     (hfinite : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite)
-    (F : X.Modules) {U : X.Opens} (hU : IsAffineOpen U) :
+    (F : X.Modules) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
     letI := meromorphicSectionPresheafSectionsModule F U
     IsLocalizedModule (nonZeroDivisors Γ(X, U))
       (toMeromorphicSectionPresheafSections F U) := by
-  let _ : Algebra Γ(X, U) (X.totalQuotientSheaf.obj.obj (op U)) :=
-    (X.toTotalQuotientSheaf.hom.app (op U)).hom.toAlgebra
+  let _ : Algebra Γ(X, U) ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).obj.obj (op U)) :=
+    ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom.toAlgebra
   let hm := meromorphicSectionPresheafSectionsModule F U
   let hk := meromorphicSectionPresheafSectionsKModule F U
   let ht := meromorphicSectionPresheafSectionsIsScalarTower F U
   exact (@isLocalizedModule_iff_isBaseChange _ _ (nonZeroDivisors Γ(X, U))
-    (X.totalQuotientSheaf.obj.obj (op U)) _ _
+    ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).obj.obj (op U)) _ _
     (isLocalization_totalQuotientSheaf_obj hass hfinite hU) _ _ _ _ _ hm hk ht
     (toMeromorphicSectionPresheafSections F U)).mpr
     (isBaseChange_toMeromorphicSectionPresheafSections F U)
@@ -328,22 +330,22 @@ theorem isLocalizedModule_toMeromorphicSectionPresheafSections
 /-- The unit of `j_η^* ⊣ j_{η, *}` on presheaves, read into the spelling in which the target
 carries a `K_X`-action. -/
 def toGenericPointStalkKModuleUnit (F : X.Modules) (η : genericPoints X) :
-    F.val ⟶ (Stacks.PresheafOfModules.ChangeOfRings.restrictScalars X.toTotalQuotientSheaf.hom).obj
+    F.val ⟶ (Stacks.PresheafOfModules.ChangeOfRings.restrictScalars (AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom).obj
       ((genericPointStalkKModule F η).val) :=
-  ((Scheme.Modules.pullbackPushforwardAdjunction (X.fromSpecStalk η.val)).unit.app F ≫
+  ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (X.fromSpecStalk η.val)).unit.app F ≫
     eqToHom (restrictScalars_genericPointStalkKModule F η).symm).val
 
 /-- The presheaf-level comparison `K_X ⊗_{𝒪_X} F ⟶ j_{η, *} j_η^* F`, as presheaves of
 `K_X`-modules: the `K_X`-linear extension of the unit of `j_η^* ⊣ j_{η, *}`. -/
 def genericPointComparisonKPresheaf (F : X.Modules) (η : genericPoints X) :
     meromorphicSectionPresheaf X F ⟶ (genericPointStalkKModule F η).val :=
-  Stacks.PresheafOfModules.ChangeOfRings.counitHom X.toTotalQuotientSheaf.hom
+  Stacks.PresheafOfModules.ChangeOfRings.counitHom (AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom
     (toGenericPointStalkKModuleUnit F η)
 
 /-- The presheaf-level comparison, as presheaves of `𝒪_X`-modules. -/
 def genericPointComparisonPresheaf (F : X.Modules) (η : genericPoints X) :
     meromorphicSectionPresheafAsModule X F ⟶ (genericPointStalkModuleOf X F η).val :=
-  (Stacks.PresheafOfModules.ChangeOfRings.restrictScalars X.toTotalQuotientSheaf.hom).map
+  (Stacks.PresheafOfModules.ChangeOfRings.restrictScalars (AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom).map
       (genericPointComparisonKPresheaf F η) ≫
     (eqToHom (restrictScalars_genericPointStalkKModule F η)).val
 
@@ -352,33 +354,33 @@ gives the unit of `j_η^* ⊣ j_{η, *}`. -/
 theorem toMeromorphicSectionPresheaf_comp_genericPointComparisonPresheaf
     (F : X.Modules) (η : genericPoints X) :
     toMeromorphicSectionPresheaf F ≫ genericPointComparisonPresheaf F η =
-      ((Scheme.Modules.pullbackPushforwardAdjunction (X.fromSpecStalk η.val)).unit.app F).val := by
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (X.fromSpecStalk η.val)).unit.app F).val := by
   have h1 : toMeromorphicSectionPresheaf F ≫
-      (Stacks.PresheafOfModules.ChangeOfRings.restrictScalars X.toTotalQuotientSheaf.hom).map
+      (Stacks.PresheafOfModules.ChangeOfRings.restrictScalars (AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom).map
         (genericPointComparisonKPresheaf F η) = toGenericPointStalkKModuleUnit F η :=
-    ((changeOfRings_unitHom_eq X.toTotalQuotientSheaf.hom
+    ((changeOfRings_unitHom_eq (AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom
         (genericPointComparisonKPresheaf F η)).symm.trans
-      ((Stacks.PresheafOfModules.ChangeOfRings.homEquivCore X.toTotalQuotientSheaf.hom F.val
+      ((Stacks.PresheafOfModules.ChangeOfRings.homEquivCore (AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom F.val
         ((genericPointStalkKModule F η).val)).right_inv
           (toGenericPointStalkKModuleUnit F η)))
   have h2 : toMeromorphicSectionPresheaf F ≫ genericPointComparisonPresheaf F η =
       (toMeromorphicSectionPresheaf F ≫
-        (Stacks.PresheafOfModules.ChangeOfRings.restrictScalars X.toTotalQuotientSheaf.hom).map
+        (Stacks.PresheafOfModules.ChangeOfRings.restrictScalars (AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom).map
           (genericPointComparisonKPresheaf F η)) ≫
         (eqToHom (restrictScalars_genericPointStalkKModule F η)).val :=
     (Category.assoc _ _ _).symm
-  have h4 : (Scheme.Modules.pullbackPushforwardAdjunction (X.fromSpecStalk η.val)).unit.app F ≫
+  have h4 : (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (X.fromSpecStalk η.val)).unit.app F ≫
       eqToHom (restrictScalars_genericPointStalkKModule F η).symm ≫
       eqToHom (restrictScalars_genericPointStalkKModule F η) =
-      (Scheme.Modules.pullbackPushforwardAdjunction (X.fromSpecStalk η.val)).unit.app F :=
-    (congrArg (fun t => (Scheme.Modules.pullbackPushforwardAdjunction
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (X.fromSpecStalk η.val)).unit.app F :=
+    (congrArg (fun t => (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
         (X.fromSpecStalk η.val)).unit.app F ≫ t)
       ((eqToHom_trans (restrictScalars_genericPointStalkKModule F η).symm
         (restrictScalars_genericPointStalkKModule F η)).trans
           (eqToHom_refl _ _))).trans (Category.comp_id _)
   have h5 : toGenericPointStalkKModuleUnit F η ≫
       (eqToHom (restrictScalars_genericPointStalkKModule F η)).val =
-      ((Scheme.Modules.pullbackPushforwardAdjunction (X.fromSpecStalk η.val)).unit.app F ≫
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (X.fromSpecStalk η.val)).unit.app F ≫
         eqToHom (restrictScalars_genericPointStalkKModule F η).symm ≫
         eqToHom (restrictScalars_genericPointStalkKModule F η)).val := rfl
   exact h2.trans ((congrArg (fun t => t ≫
@@ -391,7 +393,7 @@ def genericPointComparisonKSheaf (F : X.Modules) (η : genericPoints X) :
     meromorphicSectionSheaf X.sheaf F ⟶ genericPointStalkKModule F η :=
   (PresheafOfModules.sheafificationHomEquiv
     (𝟙 (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
-      X.totalQuotientSheaf).obj)).symm (genericPointComparisonKPresheaf F η)
+      (AlgebraicGeometry.Scheme.totalQuotientSheaf X)).obj)).symm (genericPointComparisonKPresheaf F η)
 
 /-- **The comparison `K_X(F) ⟶ j_{η, *} j_η^* F` of `𝒪_X`-modules.** -/
 def genericPointComparison (F : X.Modules) (η : genericPoints X) :
@@ -417,21 +419,21 @@ theorem toAb_genericPointComparison (F : X.Modules) (η : genericPoints X) :
         (ExtensionByZeroModules.toAb X.ringCatSheaf).map (genericPointComparison F η) := by
   have hdef := PresheafOfModules.toPresheaf_map_sheafificationHomEquiv_def
     (𝟙 (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
-      X.totalQuotientSheaf).obj) (genericPointComparisonKSheaf F η)
+      (AlgebraicGeometry.Scheme.totalQuotientSheaf X)).obj) (genericPointComparisonKSheaf F η)
   rw [show PresheafOfModules.sheafificationHomEquiv
       (𝟙 (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
-        X.totalQuotientSheaf).obj) (genericPointComparisonKSheaf F η) =
+        (AlgebraicGeometry.Scheme.totalQuotientSheaf X)).obj) (genericPointComparisonKSheaf F η) =
       genericPointComparisonKPresheaf F η from Equiv.apply_symm_apply _ _] at hdef
   have hL : (PresheafOfModules.toPresheaf X.ringCatSheaf.obj).map
       (genericPointComparisonPresheaf F η) =
       (PresheafOfModules.toPresheaf (Stacks.Sheaves.Differentials.ringSheaf
-          (J := Opens.grothendieckTopology X) X.totalQuotientSheaf).obj).map
+          (J := Opens.grothendieckTopology X) (AlgebraicGeometry.Scheme.totalQuotientSheaf X)).obj).map
         (genericPointComparisonKPresheaf F η) ≫
       (PresheafOfModules.toPresheaf X.ringCatSheaf.obj).map
         ((eqToHom (restrictScalars_genericPointStalkKModule F η)).val) := rfl
   have hR : (ExtensionByZeroModules.toAb X.ringCatSheaf).map (genericPointComparison F η) =
       (PresheafOfModules.toPresheaf (Stacks.Sheaves.Differentials.ringSheaf
-          (J := Opens.grothendieckTopology X) X.totalQuotientSheaf).obj).map
+          (J := Opens.grothendieckTopology X) (AlgebraicGeometry.Scheme.totalQuotientSheaf X)).obj).map
         (genericPointComparisonKSheaf F η).val ≫
       (PresheafOfModules.toPresheaf X.ringCatSheaf.obj).map
         ((eqToHom (restrictScalars_genericPointStalkKModule F η)).val) := rfl
@@ -467,7 +469,7 @@ theorem genericPointComparisonPresheaf_app_apply_toMeromorphicSectionPresheaf_ap
     (F : X.Modules) (η : genericPoints X) (U : X.Opens) (x : F.val.obj (op U)) :
     ((genericPointComparisonPresheaf F η).app (op U)).hom
         (((toMeromorphicSectionPresheaf F).app (op U)).hom x) =
-      (((Scheme.Modules.pullbackPushforwardAdjunction (X.fromSpecStalk η.val)).unit.app
+      (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (X.fromSpecStalk η.val)).unit.app
         F).val.app (op U)).hom x :=
   ConcreteCategory.congr_hom (congrArg
     (fun n : F.val ⟶ (genericPointStalkModuleOf X F η).val => n.app (op U))
@@ -489,7 +491,7 @@ nonzerodivisors of `Γ(X, U)`. -/
 theorem bijective_genericPointComparisonSectionsPi
     (hass : Stacks.Divisors.schemeWeaklyAssociatedPoints X ⊆ genericPoints X)
     (hfinite : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite)
-    (F : X.Modules) [F.IsQuasicoherent] {U : X.Opens} (hU : IsAffineOpen U) :
+    (F : X.Modules) [F.IsQuasicoherent] {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
     letI := meromorphicSectionPresheafSectionsModule F U
     Function.Bijective (genericPointComparisonSectionsPi F U) :=
   @bijective_of_isLocalizedModule_comp Γ(X, U) Γ(F, U)
@@ -564,7 +566,7 @@ presheaf-level comparison, which is bijective there. -/
 theorem bijective_genericPointComparisonAbPresheaf_app
     (hass : Stacks.Divisors.schemeWeaklyAssociatedPoints X ⊆ genericPoints X)
     (hfinite : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite)
-    (F : X.Modules) [F.IsQuasicoherent] {U : X.Opens} (hU : IsAffineOpen U) :
+    (F : X.Modules) [F.IsQuasicoherent] {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
     Function.Bijective ((genericPointComparisonAbPresheaf F).app (op U)).hom := by
   have h := bijective_genericPointComparisonSectionsPi hass hfinite F hU
   have hcomp : (modulesSectionsPiEquiv
@@ -664,7 +666,7 @@ quasi-coherent module is the product over the generic points of the irreducible 
 the generic-point contributions. -/
 @[stacks 02OW "part (2), product"]
 theorem nonempty_meromorphicSections_iso_product_genericPointStalks_of_isReduced
-    (X : Scheme.{u}) [IsReduced X]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hfinite : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (F : X.Modules) [F.IsQuasicoherent] :
     Nonempty (meromorphicSections X F ≅
@@ -675,7 +677,7 @@ theorem nonempty_meromorphicSections_iso_product_genericPointStalks_of_isReduced
 /-- **Stacks 02OW, part (2), direct-sum decomposition.** -/
 @[stacks 02OW "part (2), direct sum"]
 theorem nonempty_meromorphicSections_iso_coproduct_genericPointStalks_of_isReduced
-    (X : Scheme.{u}) [IsReduced X]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hfinite : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (F : X.Modules) [F.IsQuasicoherent] :
     Nonempty (meromorphicSections X F ≅
@@ -686,7 +688,7 @@ theorem nonempty_meromorphicSections_iso_coproduct_genericPointStalks_of_isReduc
 /-- **Stacks 02OW, part (2), quasi-coherence.** -/
 @[stacks 02OW "part (2), quasi-coherence"]
 theorem meromorphicSections_isQuasicoherent_of_isReduced
-    (X : Scheme.{u}) [IsReduced X]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hfinite : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (F : X.Modules) [F.IsQuasicoherent] :
     (meromorphicSections X F).IsQuasicoherent :=
@@ -699,12 +701,12 @@ quasi-compact opens have finitely many irreducible components, the sections `K_X
 localization at its nonzerodivisors. -/
 @[stacks 02OW "part (5)"]
 theorem isLocalization_totalQuotientSheaf_obj_of_isReduced
-    (X : Scheme.{u}) [IsReduced X]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hfinite : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
-    {U : X.Opens} (hU : IsAffineOpen U) :
-    letI : Algebra Γ(X, U) (X.totalQuotientSheaf.obj.obj (op U)) :=
-      (X.toTotalQuotientSheaf.hom.app (op U)).hom.toAlgebra
-    IsLocalization (nonZeroDivisors Γ(X, U)) (X.totalQuotientSheaf.obj.obj (op U)) :=
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
+    letI : Algebra Γ(X, U) ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).obj.obj (op U)) :=
+      ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom.toAlgebra
+    IsLocalization (nonZeroDivisors Γ(X, U)) ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).obj.obj (op U)) :=
   isLocalization_totalQuotientSheaf_obj
     (weaklyAssociatedPointsOfScheme_eq_genericPoints X).subset hfinite hU
 
@@ -712,7 +714,7 @@ theorem isLocalization_totalQuotientSheaf_obj_of_isReduced
 One clause of [Stacks, Tag 0EMH]; the complete statement is
 `AlgebraicGeometry.genericPointDecomposition_of_hasNoEmbeddedPoints`. -/
 theorem nonempty_meromorphicSections_iso_product_genericPointStalks_of_hasNoEmbeddedPoints
-    (X : Scheme.{u}) [IsLocallyNoetherian X] (hX : HasNoEmbeddedPoints X)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] (hX : HasNoEmbeddedPoints X)
     (F : X.Modules) [F.IsQuasicoherent] :
     Nonempty (meromorphicSections X F ≅
       ∏ᶜ fun η : genericPoints X ↦ genericPointStalkModuleOf X F η) :=
@@ -724,7 +726,7 @@ theorem nonempty_meromorphicSections_iso_product_genericPointStalks_of_hasNoEmbe
 One clause of [Stacks, Tag 0EMH]; the complete statement is
 `AlgebraicGeometry.genericPointDecomposition_of_hasNoEmbeddedPoints`. -/
 theorem nonempty_meromorphicSections_iso_coproduct_genericPointStalks_of_hasNoEmbeddedPoints
-    (X : Scheme.{u}) [IsLocallyNoetherian X] (hX : HasNoEmbeddedPoints X)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] (hX : HasNoEmbeddedPoints X)
     (F : X.Modules) [F.IsQuasicoherent] :
     Nonempty (meromorphicSections X F ≅
       ∐ fun η : genericPoints X ↦ genericPointStalkModuleOf X F η) :=
@@ -736,7 +738,7 @@ theorem nonempty_meromorphicSections_iso_coproduct_genericPointStalks_of_hasNoEm
 One clause of [Stacks, Tag 0EMH]; the complete statement is
 `AlgebraicGeometry.genericPointDecomposition_of_hasNoEmbeddedPoints`. -/
 theorem meromorphicSections_isQuasicoherent_of_hasNoEmbeddedPoints
-    (X : Scheme.{u}) [IsLocallyNoetherian X] (hX : HasNoEmbeddedPoints X)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] (hX : HasNoEmbeddedPoints X)
     (F : X.Modules) [F.IsQuasicoherent] :
     (meromorphicSections X F).IsQuasicoherent :=
   meromorphicSections_isQuasicoherent_of_genericHypotheses
@@ -744,3 +746,5 @@ theorem meromorphicSections_isQuasicoherent_of_hasNoEmbeddedPoints
     (finite_irreducibleComponents_of_isCompact X) F
 
 end AlgebraicGeometry
+end
+end Stacks

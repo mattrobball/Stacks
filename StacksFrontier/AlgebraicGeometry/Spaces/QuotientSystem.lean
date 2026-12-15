@@ -169,9 +169,10 @@ is quasi-separated.
 * [Stacks Project, Tag 040Y](https://stacks.math.columbia.edu/tag/040Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.OverShriek Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.OverShriek Opposite
 
 universe u
 
@@ -243,11 +244,12 @@ theorem isPullback_limit_π_limMap {I C : Type*} [Category* I] [Category* C]
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Groupoids
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -274,29 +276,29 @@ noncomputable abbrev viewChartOverIntegers
 
 /-- The relocalized chart satisfies a base-change stable property `P` when the chart does. -/
 private theorem presheaf_viewChartOverIntegers
-    (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange]
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {U : BigFppfOver B S hS} {q : yoneda.obj U ⟶ F}
     (hq : (MorphismProperty.presheaf (MorphismProperty.inverseImage P
       (BigFppfOver.toScheme B S hS))) q) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage P
-      (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)))
+      (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)))
       (viewChartOverIntegers B S hS hZ q) :=
   MorphismProperty.RespectsIso.precomp _
     ((relocalizeYonedaIso (integersMap B S hS hZ)).app U).inv _
     (@presheaf_map_relocalize _ _ _ _ (integersMap B S hS hZ)
       (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS))
-      (MorphismProperty.inverseImage P (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ))
+      (MorphismProperty.inverseImage P (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ))
       (MorphismProperty.RespectsIso.inverseImage _ _) (fun _ hk => hk) _ _ _ hq)
 
 /-- The relocalized chart is surjective when the chart is. -/
 theorem presheaf_surjective_viewChartOverIntegers
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {U : BigFppfOver B S hS} {q : yoneda.obj U ⟶ F}
     (hq : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) q) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)))
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)))
       (viewChartOverIntegers B S hS hZ q) :=
   presheaf_viewChartOverIntegers B S hS hZ _ hq
 
@@ -304,11 +306,11 @@ theorem presheaf_surjective_viewChartOverIntegers
 theorem presheaf_etale_viewChartOverIntegers
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {U : BigFppfOver B S hS} {q : yoneda.obj U ⟶ F}
     (hq : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) q) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)))
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)))
       (viewChartOverIntegers B S hS hZ q) :=
   presheaf_viewChartOverIntegers B S hS hZ _ hq
 
@@ -318,26 +320,26 @@ the relocalized chart has the same underlying scheme as the given one. -/
 theorem isQuasiCompactSpace_viewOverIntegers_of_chart
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {U : BigFppfOver B S hS} {q : yoneda.obj U ⟶ F}
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) q)
     (hetale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) q)
     (hU : CompactSpace ((BigFppfOver.toScheme B S hS).obj U)) :
-    IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ F) :=
+    IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ F) :=
   ⟨(Over.map (integersMap B S hS hZ)).obj U, viewChartOverIntegers B S hS hZ q, hU,
     presheaf_surjective_viewChartOverIntegers B S hS hZ hsurj,
-    isEtale_of_presheaf_etale B (⊤_ Scheme.{u}) hZ
+    isEtale_of_presheaf_etale B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
       (presheaf_etale_viewChartOverIntegers B S hS hZ hetale)⟩
 
 /-- The object of the big fppf site of `Spec ℤ` given by the identity of the base. -/
-private noncomputable abbrev integersBase : BigFppfOver B (⊤_ Scheme.{u}) hZ :=
+private noncomputable abbrev integersBase : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ :=
   Over.mk (𝟙 (B.obj hZ))
 
 /-- The presheaf it represents is terminal: the identity is a terminal object of the slice
 category, and the Yoneda embedding preserves terminal objects. -/
 private noncomputable def integersBaseIso :
-    yoneda.obj (integersBase B hZ) ≅ ⊤_ ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) :=
+    yoneda.obj (integersBase B hZ) ≅ ⊤_ ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) :=
   ((Over.mkIdTerminal (X := B.obj hZ)).isTerminalObj yoneda _).uniqueUpToIso terminalIsTerminal
 
 /-- **The structure morphism of a representable presheaf over `Spec ℤ` is locally of finite type
@@ -349,18 +351,18 @@ with the presheaf represented by the base, and being locally of finite type may 
 cancelled across that isomorphism and read on schemes with
 `AlgebraicGeometry.Space.isLocallyOfFiniteType_yoneda_map_iff`. -/
 theorem isLocallyOfFiniteType_terminal_yoneda
-    (A : BigFppfOver B (⊤_ Scheme.{u}) hZ)
-    (hA : LocallyOfFiniteType
-      (terminal.from ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj A))) :
-    IsLocallyOfFiniteType B (⊤_ Scheme.{u}) hZ (terminal.from (yoneda.obj A)) := by
+    (A : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
+    (hA : AlgebraicGeometry.LocallyOfFiniteType
+      (terminal.from ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj A))) :
+    IsLocallyOfFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (terminal.from (yoneda.obj A)) := by
   let h : A ⟶ integersBase B hZ := Over.homMk A.hom
-  have hmap : (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map h = terminal.from _ :=
+  have hmap : (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map h = terminal.from _ :=
     terminal.hom_ext _ _
-  have hlft : IsLocallyOfFiniteType B (⊤_ Scheme.{u}) hZ (yoneda.map h) :=
-    (isLocallyOfFiniteType_yoneda_map_iff B (⊤_ Scheme.{u}) hZ h).2 (by rwa [hmap])
-  let P : MorphismProperty ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) :=
-    fun _ _ f => IsLocallyOfFiniteType B (⊤_ Scheme.{u}) hZ f
-  have _ : P.RespectsIso := isLocallyOfFiniteType_respectsIso B (⊤_ Scheme.{u}) hZ
+  have hlft : IsLocallyOfFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (yoneda.map h) :=
+    (isLocallyOfFiniteType_yoneda_map_iff B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ h).2 (by rwa [hmap])
+  let P : MorphismProperty ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) :=
+    fun _ _ f => IsLocallyOfFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f
+  have _ : P.RespectsIso := isLocallyOfFiniteType_respectsIso B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
   have heq : terminal.from (yoneda.obj A) = yoneda.map h ≫ (integersBaseIso B hZ).hom :=
     terminal.hom_ext _ _
   rw [heq]
@@ -379,30 +381,30 @@ theorem isFiniteType_viewOverIntegers_of_chart
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     {U : BigFppfOver B S hS} {q : yoneda.obj U ⟶ F}
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) q)
     (hetale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) q)
     (hUqc : CompactSpace ((BigFppfOver.toScheme B S hS).obj U))
-    (hUft : LocallyOfFiniteType
+    (hUft : AlgebraicGeometry.LocallyOfFiniteType
       (terminal.from ((BigFppfOver.toScheme B S hS).obj U))) :
-    IsFiniteType B (⊤_ Scheme.{u}) hZ
+    IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
       (terminal.from (viewOverIntegers B S hS hZ F)) := by
-  have hview : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ F) :=
+  have hview : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ F) :=
     isAlgebraicSpace_relocalize B (B.obj hS) (B.obj hZ) (integersMap B S hS hZ) F hF
   refine ⟨?_, ?_⟩
-  · refine ((isLocallyOfFiniteType_tfae B (⊤_ Scheme.{u}) hZ hview
-      (isAlgebraicSpace_terminal B (⊤_ Scheme.{u}) hZ) _).out 6 1).mp ?_
+  · refine ((isLocallyOfFiniteType_tfae B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hview
+      (isAlgebraicSpace_terminal B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) _).out 6 1).mp ?_
     refine ⟨(Over.map (integersMap B S hS hZ)).obj U, viewChartOverIntegers B S hS hZ q,
-      (presheafSurjective_iff_isSurjective_yoneda B (⊤_ Scheme.{u}) hZ _ hview _ _).1
+      (presheafSurjective_iff_isSurjective_yoneda B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ hview _ _).1
         (presheaf_surjective_viewChartOverIntegers B S hS hZ hsurj),
-      isEtale_of_presheaf_etale B (⊤_ Scheme.{u}) hZ
+      isEtale_of_presheaf_etale B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
         (presheaf_etale_viewChartOverIntegers B S hS hZ hetale), ?_⟩
     rw [terminal.comp_from]
     exact isLocallyOfFiniteType_terminal_yoneda B hZ _ hUft
-  · exact isQuasiCompact_of_isQuasiCompactSpace B (⊤_ Scheme.{u}) hZ hZ
-      (isAlgebraicSpace_terminal B (⊤_ Scheme.{u}) hZ)
+  · exact isQuasiCompact_of_isQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ
+      (isAlgebraicSpace_terminal B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
       (GluedEtaleQuotient.isAbsolutelyQuasiSeparated_terminal (B := B) (hZ := hZ))
       (isQuasiCompactSpace_viewOverIntegers_of_chart B S hS hZ hsurj hetale hUqc) _
 
@@ -438,19 +440,19 @@ The kernel pair of the quotient map is the relation, by Stacks 02WV, so the proj
 from `yoneda.map s` by the canonical isomorphism with the chosen pullback. -/
 private theorem presheaf_quasiCompact_pullback_snd_quotientMap
     [IsEtaleEquivalenceRelation (relation B S hS s t)]
-    (hs : QuasiCompact ((BigFppfOver.toScheme B S hS).map s)) :
+    (hs : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map s)) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@QuasiCompact.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)))
       (pullback.snd (quotientMap B S hS s t) (quotientMap B S hS s t)) := by
   have hrespects : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@QuasiCompact.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).RespectsIso :=
     (MorphismProperty.relative_isStableUnderBaseChange (F := yoneda) _).respectsIso
   have hpb := quotientMap_isPullback B S hS s t
   refine (MorphismProperty.cancel_left_of_respectsIso _ hpb.isoPullback.hom _).1 ?_
   rw [hpb.isoPullback_hom_snd]
-  exact presheaf_yoneda_map_of_inverseImage B S hS (P := @QuasiCompact.{u}) inferInstance s hs
+  exact presheaf_yoneda_map_of_inverseImage B S hS (P := @AlgebraicGeometry.QuasiCompact.{u}) inferInstance s hs
 
 /-- **A quotient is absolutely quasi-separated when its presenting scheme is and its source
 map is quasi-compact.**  Let `s, t : R ⟶ U` be an étale equivalence relation on an object of
@@ -463,7 +465,7 @@ This is Stacks 07S4 applied to the quotient map, whose kernel pair is the relati
 theorem isAbsolutelyQuasiSeparated_quotient_of_quasiCompact_source
     [IsEtaleEquivalenceRelation (relation B S hS s t)]
     (hU : QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj U))
-    (hs : QuasiCompact ((BigFppfOver.toScheme B S hS).map s)) :
+    (hs : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map s)) :
     IsAbsolutelyQuasiSeparated B S hS hZ (relationQuotient B S hS s t) :=
   isQuasiSeparated_of_etaleAtlas_quasiCompact_projection B S hS hZ _
     (isAlgebraicSpace_quotient_unconditional B S hS s t)
@@ -479,8 +481,8 @@ view of `U/R` over `Spec ℤ` is of finite type over `Spec ℤ`. -/
 theorem isFiniteType_viewOverIntegers_quotient
     [IsEtaleEquivalenceRelation (relation B S hS s t)]
     (hUqc : CompactSpace ((BigFppfOver.toScheme B S hS).obj U))
-    (hUft : LocallyOfFiniteType (terminal.from ((BigFppfOver.toScheme B S hS).obj U))) :
-    IsFiniteType B (⊤_ Scheme.{u}) hZ
+    (hUft : AlgebraicGeometry.LocallyOfFiniteType (terminal.from ((BigFppfOver.toScheme B S hS).obj U))) :
+    IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
       (terminal.from (viewOverIntegers B S hS hZ (relationQuotient B S hS s t))) :=
   isFiniteType_viewOverIntegers_of_chart B S hS hZ
     (isAlgebraicSpace_quotient_unconditional B S hS s t)
@@ -622,7 +624,7 @@ theorem isAlgebraicSpace_quotientSystem_obj (j : Jᵒᵖ) :
 (Stacks 02WW). -/
 theorem quotientSystemπ_app_surjective (j : Jᵒᵖ) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) ((quotientSystemπ B S hS s t).app j) :=
   quotientMap_surjective_unconditional B S hS (s.app j) (t.app j)
 
@@ -630,7 +632,7 @@ theorem quotientSystemπ_app_surjective (j : Jᵒᵖ) :
 (Stacks 02WW). -/
 theorem quotientSystemπ_app_etale (j : Jᵒᵖ) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) ((quotientSystemπ B S hS s t).app j) :=
   quotientMap_etale_unconditional B S hS (s.app j) (t.app j)
 
@@ -699,7 +701,7 @@ theorem isAffineHom_quotientSystem_map {j j' : Jᵒᵖ} (f : j ⟶ j')
 presenting scheme is quasi-separated and its source map is quasi-compact (Stacks 07S4). -/
 theorem isAbsolutelyQuasiSeparated_quotientSystem_obj (j : Jᵒᵖ)
     (hV : QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj (V.obj j)))
-    (hs : QuasiCompact ((BigFppfOver.toScheme B S hS).map (s.app j))) :
+    (hs : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map (s.app j))) :
     IsAbsolutelyQuasiSeparated B S hS hZ ((relationQuotientSystem B S hS s t).obj j) :=
   isAbsolutelyQuasiSeparated_quotient_of_quasiCompact_source B S hS hZ (s.app j) (t.app j) hV hs
 
@@ -707,8 +709,8 @@ theorem isAbsolutelyQuasiSeparated_quotientSystem_obj (j : Jᵒᵖ)
 presenting scheme is quasi-compact and locally of finite type over the integers. -/
 theorem isFiniteType_viewOverIntegers_quotientSystem_obj (j : Jᵒᵖ)
     (hVqc : CompactSpace ((BigFppfOver.toScheme B S hS).obj (V.obj j)))
-    (hVft : LocallyOfFiniteType (terminal.from ((BigFppfOver.toScheme B S hS).obj (V.obj j)))) :
-    IsFiniteType B (⊤_ Scheme.{u}) hZ
+    (hVft : AlgebraicGeometry.LocallyOfFiniteType (terminal.from ((BigFppfOver.toScheme B S hS).obj (V.obj j)))) :
+    IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
       (terminal.from (viewOverIntegers B S hS hZ ((relationQuotientSystem B S hS s t).obj j))) :=
   isFiniteType_viewOverIntegers_quotient B S hS hZ (s.app j) (t.app j) hVqc hVft
 
@@ -726,8 +728,9 @@ theorem isPullback_limit_π_limMap_quotientSystemπ
     (j : Jᵒᵖ) :
     IsPullback (limit.π (V ⋙ yoneda) j) (limMap (quotientSystemπ B S hS s t))
       ((quotientSystemπ B S hS s t).app j) (limit.π (relationQuotientSystem B S hS s t) j) :=
-  isPullback_limit_π_limMap _ (fun _ _ f => isPullback_quotientSystemπ B S hS s t f (hcart f)) j
+  CategoryTheory.Limits.isPullback_limit_π_limMap _ (fun _ _ f => isPullback_quotientSystemπ B S hS s t f (hcart f)) j
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

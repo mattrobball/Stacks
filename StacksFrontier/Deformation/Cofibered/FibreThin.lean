@@ -18,12 +18,13 @@ of one fibre injectively to those of the other.
   groupoids over `A` is thin, then so is its fibre over `B`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe v₁ v₂ u₁ u₂
 
 variable {F : Type u₁} [Category.{v₁} F] {C : Type u₂} [Category.{v₂} C]
@@ -73,3 +74,4 @@ end
 end Deformation
 
 end
+end Stacks

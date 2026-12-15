@@ -45,13 +45,15 @@ pullbacks, and the transport preserves identities, composites, sums and zero.
 * [Stacks Project, Tag 0FRJ](https://stacks.math.columbia.edu/tag/0FRJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t a a' m m' v u v' u'
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace GradedModule
 
@@ -237,9 +239,9 @@ noncomputable def gradedShiftMap (k : ℤ)
 theorem gradedShiftMap_unit (k : ℤ)
     (g : (forgetToGradedModule A').obj W ⟶ ((forgetToGradedModule A').obj Z).shift k) (i : ℤ)
     (V : C'ᵒᵖ) (x : (((forgetToGradedModule A').obj W).piece i).val.obj V) :
-    homSections ((PD.gradedShiftMap k g).app i) (u.op.obj V) ((PD.unit W).app i V x) =
-      (PD.unit Z).app (i + k) V (homSections (g.app i) V x) := by
-  have hfac : homSections (((PD.isPullback W).desc
+    Root.SheafOfModules.homSections ((PD.gradedShiftMap k g).app i) (u.op.obj V) ((PD.unit W).app i V x) =
+      (PD.unit Z).app (i + k) V (Root.SheafOfModules.homSections (g.app i) V x) := by
+  have hfac : Root.SheafOfModules.homSections (((PD.isPullback W).desc
           ((PD.shiftUnitCofree k).precomp
             (Cofree.liftDgHom (((forgetToGradedModule A').obj Z).shift k) g))
             ).toHomologicalComplex.f i)
@@ -251,7 +253,7 @@ theorem gradedShiftMap_unit (k : ℤ)
       ((PD.isPullback W).fac ((PD.shiftUnitCofree k).precomp
         (Cofree.liftDgHom (((forgetToGradedModule A').obj Z).shift k) g)))
   change Cofree.coordFst (((forgetToGradedModule A).obj (PD.obj Z)).shift k) i (u.op.obj V)
-      (homSections (((PD.isPullback W).desc
+      (Root.SheafOfModules.homSections (((PD.isPullback W).desc
           ((PD.shiftUnitCofree k).precomp
             (Cofree.liftDgHom (((forgetToGradedModule A').obj Z).shift k) g))
             ).toHomologicalComplex.f i)
@@ -259,7 +261,7 @@ theorem gradedShiftMap_unit (k : ℤ)
   rw [hfac]
   change Cofree.coordFst (((forgetToGradedModule A).obj (PD.obj Z)).shift k) i (u.op.obj V)
       (Cofree.gradedSemilinearApp (fun n V => (PD.unit Z).gradedApp (n + k) V) i V
-        (homSections (Cofree.liftHom (((forgetToGradedModule A').obj Z).shift k) g i) V x)) = _
+        (Root.SheafOfModules.homSections (Cofree.liftHom (((forgetToGradedModule A').obj Z).shift k) g i) V x)) = _
   rw [Cofree.coordFst_gradedSemilinearApp, Cofree.coordFst_liftHom]
   rfl
 
@@ -275,17 +277,17 @@ theorem gradedShiftMap_shiftComp {k l j : ℤ} (hj : k + l = j)
   refine Eq.trans (PD.gradedShiftMap_unit j (GradedModule.shiftComp hj g g') i V x) ?_
   refine Eq.trans (congrArg ((PD.unit Y).app (i + j) V)
     (degCastHom_val_app ((forgetToGradedModule A').obj Y).piece hd V
-      (homSections (g'.app (i + k)) V (homSections (g.app i) V x)))) ?_
+      (Root.SheafOfModules.homSections (g'.app (i + k)) V (Root.SheafOfModules.homSections (g.app i) V x)))) ?_
   refine Eq.trans (SemilinearHom.app_castHom (PD.unit Y) hd V _) ?_
   refine Eq.trans ?_ (degCastHom_val_app ((forgetToGradedModule A).obj (PD.obj Y)).piece hd
-    (u.op.obj V) (homSections ((PD.gradedShiftMap l g').app (i + k)) (u.op.obj V)
-      (homSections ((PD.gradedShiftMap k g).app i) (u.op.obj V)
+    (u.op.obj V) (Root.SheafOfModules.homSections ((PD.gradedShiftMap l g').app (i + k)) (u.op.obj V)
+      (Root.SheafOfModules.homSections ((PD.gradedShiftMap k g).app i) (u.op.obj V)
         ((PD.unit W).app i V x)))).symm
   refine congrArg (castHom ((forgetToGradedModule A).obj (PD.obj Y)).piece hd (u.op.obj V)) ?_
   refine Eq.trans ?_
-    (congrArg (homSections ((PD.gradedShiftMap l g').app (i + k)) (u.op.obj V))
+    (congrArg (Root.SheafOfModules.homSections ((PD.gradedShiftMap l g').app (i + k)) (u.op.obj V))
       (PD.gradedShiftMap_unit k g i V x).symm)
-  exact (PD.gradedShiftMap_unit l g' (i + k) V (homSections (g.app i) V x)).symm
+  exact (PD.gradedShiftMap_unit l g' (i + k) V (Root.SheafOfModules.homSections (g.app i) V x)).symm
 
 /-- The transport of the degree-zero family of a morphism of right differential graded modules
 is the degree-zero family of its pullback. -/
@@ -299,13 +301,13 @@ theorem gradedShiftMap_shiftOfHom (h : W ⟶ Z) :
     (GradedModule.shiftOfHom ((forgetToGradedModule A').map h)) i V x) ?_
   refine Eq.trans (congrArg ((PD.unit Z).app (i + 0) V)
     (degCastHom_val_app ((forgetToGradedModule A').obj Z).piece hd V
-      (homSections (h.toHomologicalComplex.f i) V x))) ?_
+      (Root.SheafOfModules.homSections (h.toHomologicalComplex.f i) V x))) ?_
   refine Eq.trans (SemilinearHom.app_castHom (PD.unit Z) hd V _) ?_
   refine Eq.trans (congrArg (castHom (PD.obj Z).complex.X hd (u.op.obj V))
     (congrArg (fun ϑ : SemilinearHom φ W (PD.obj Z) => ϑ.app i V x)
       (PD.unit_postcomp_map h)).symm) ?_
   exact (degCastHom_val_app ((forgetToGradedModule A).obj (PD.obj Z)).piece hd (u.op.obj V)
-    (homSections ((PD.map h).toHomologicalComplex.f i) (u.op.obj V)
+    (Root.SheafOfModules.homSections ((PD.map h).toHomologicalComplex.f i) (u.op.obj V)
       ((PD.unit W).app i V x))).symm
 
 /-- The transport of the zero family is zero. -/
@@ -341,3 +343,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

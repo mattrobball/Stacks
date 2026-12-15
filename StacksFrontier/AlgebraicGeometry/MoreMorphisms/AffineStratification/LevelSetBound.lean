@@ -38,6 +38,7 @@ reads `≤ n` rather than `≤ n - 1`.
 * [Stacks Project, Tag 0F2V](https://stacks.math.columbia.edu/tag/0F2V)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace
@@ -46,6 +47,7 @@ open Stacks.ZariskiAndSeparation.ReducedInducedLocallyClosed
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A level set of a lower semicontinuous integer-valued function is locally closed: it is the
 intersection of the open set where the function exceeds `d - 1` with the closed set where it is
@@ -61,9 +63,9 @@ theorem isLocallyClosed_levelSet_of_lowerSemicontinuous {T : Type*} [Topological
   exact (hF.isOpen_preimage _).isLocallyClosed.inter (hF.isClosed_preimage _).isLocallyClosed
 
 /-- The reduced induced scheme on the empty subset of a scheme is affine, being empty. -/
-theorem isAffine_reducedInduced_empty (Y : Scheme.{u})
+theorem isAffine_reducedInduced_empty (Y : AlgebraicGeometry.Scheme.{u})
     (h : IsLocallyClosed (∅ : Set Y)) :
-    IsAffine (reducedInducedScheme (∅ : Set Y) h) := by
+    AlgebraicGeometry.IsAffine (reducedInducedScheme (∅ : Set Y) h) := by
   have : IsEmpty (reducedInducedScheme (∅ : Set Y) h) :=
     ⟨fun x ↦ (range_reducedInducedInclusion (∅ : Set Y) h).subset ⟨x, rfl⟩⟩
   infer_instance
@@ -76,9 +78,9 @@ is at most the number of values.
 
 See [Stacks, Tag 0F2V]. -/
 theorem affineStratificationNumber_le_ncard_of_isAffine_levelSet
-    {Y : Scheme.{u}} [Y.IsSeparated] (F : Y → ℤ)
+    {Y : AlgebraicGeometry.Scheme.{u}} [Y.IsSeparated] (F : Y → ℤ)
     (hfinite : (Set.range F).Finite) (hF : LowerSemicontinuous F)
-    (haffine : ∀ d, IsAffine (reducedInducedScheme {y | F y = d}
+    (haffine : ∀ d, AlgebraicGeometry.IsAffine (reducedInducedScheme {y | F y = d}
       (isLocallyClosed_levelSet_of_lowerSemicontinuous hF d))) :
     affineStratificationNumber Y ≤ (Set.range F).ncard := by
   classical
@@ -116,7 +118,7 @@ theorem affineStratificationNumber_le_ncard_of_isAffine_levelSet
             (fun _ (h : _ ∈ strata j.succ) ↦ h.le) hy)
         exact Set.mem_iUnion.mpr ⟨k.succ,
           Set.mem_iUnion.mpr ⟨Fin.succ_le_succ_iff.mpr hkj, hk.symm⟩⟩
-  have haffine' : ∀ i, IsAffine (reducedInducedScheme (strata i) (hLC i)) := by
+  have haffine' : ∀ i, AlgebraicGeometry.IsAffine (reducedInducedScheme (strata i) (hLC i)) := by
     intro i
     refine Fin.cases ?_ (fun j ↦ ?_) i
     · exact isAffine_reducedInduced_empty Y _
@@ -134,3 +136,4 @@ theorem affineStratificationNumber_le_ncard_of_isAffine_levelSet
 end AlgebraicGeometry
 
 end
+end Stacks

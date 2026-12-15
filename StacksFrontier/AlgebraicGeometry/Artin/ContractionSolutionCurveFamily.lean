@@ -49,15 +49,17 @@ space is a scheme then so is `X`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace FormalSpace
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Having at most one point is invariant under isomorphism of sheaves. -/
 theorem HasAtMostOnePoint.of_iso {W W' : FppfSheaf B S hS} (e : W ≅ W')
@@ -77,7 +79,7 @@ namespace Artin.ContractionSituation.Solution
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {c : ContractionSituation B S hS} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A morphism of presheaves preceded by an isomorphism is surjective on points as soon as the
@@ -102,7 +104,7 @@ theorem exists_curveFamily_of_isFlat (hZ : B.Contains integerBase) (s : c.Soluti
     (hU : Set.range (Space.pointsMap B S hS s.U.toFunctor s.U.ι) = s.Tᶜ)
     (hl : LimitPreserving.{u, u, u, u, u + 1, u} (BigFppfOver.toScheme B S hS) X)
     {Zo : BigFppfOver B S hS} (eZ : c.X' ≅ yoneda.obj Zo)
-    (hZp : IsProper (B.inclusion.map Zo.hom))
+    (hZp : AlgebraicGeometry.IsProper (B.inclusion.map Zo.hom))
     (hZd : ∀ z : (BigFppfOver.toScheme B S hS).obj Zo,
       topologicalKrullDimAt ((B.inclusion.map Zo.hom).fiber (B.inclusion.map Zo.hom z))
         ((B.inclusion.map Zo.hom).asFiber z) ≤ 1)
@@ -160,12 +162,12 @@ with `|U| = |X| ∖ T` and limit preserving target, such that
 Then `X ⟶ S` is a family of curves (Stacks 0D4Z): there is a family of curves over `S` whose
 total space is `X` read over `Spec ℤ` (Stacks 04SG), with structure morphism the morphism of `X`
 to `S`; and if that total space is a scheme, then `X` is a scheme over `S`. -/
-theorem exists_curveFamily_of_solution (hZ : B.Contains integerBase) [IsAffine S]
+theorem exists_curveFamily_of_solution (hZ : B.Contains integerBase) [AlgebraicGeometry.IsAffine S]
     [IsDomain Γ(S, ⊤)] [IsDedekindDomain Γ(S, ⊤)] (s : c.Solution X)
     (hU : Set.range (Space.pointsMap B S hS s.U.toFunctor s.U.ι) = s.Tᶜ)
     (hl : LimitPreserving.{u, u, u, u, u + 1, u} (BigFppfOver.toScheme B S hS) X)
     {Zo : BigFppfOver B S hS} (eZ : c.X' ≅ yoneda.obj Zo)
-    (hZp : IsProper (B.inclusion.map Zo.hom)) (hZf : Flat (B.inclusion.map Zo.hom))
+    (hZp : AlgebraicGeometry.IsProper (B.inclusion.map Zo.hom)) (hZf : AlgebraicGeometry.Flat (B.inclusion.map Zo.hom))
     (hZd : ∀ z : (BigFppfOver.toScheme B S hS).obj Zo,
       topologicalKrullDimAt ((B.inclusion.map Zo.hom).fiber (B.inclusion.map Zo.hom z))
         ((B.inclusion.map Zo.hom).asFiber z) ≤ 1)
@@ -174,7 +176,7 @@ theorem exists_curveFamily_of_solution (hZ : B.Contains integerBase) [IsAffine S
     (hAc : IsAdicComplete (IsLocalRing.maximalIdeal A) A)
     [IsAlgClosed (IsLocalRing.ResidueField A)]
     (hAt : ∀ r : Γ(S, ⊤), r ≠ 0 → IsSMulRegular A r)
-    (hA : B.Contains (Spec (.of A)))
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
     (eW : c.W ≅ Space.completionSheaf B S hS
       (yoneda.obj (Space.specOver B S hS S.isoSpec.inv A hA))
       {(Space.schemePointsHomeomorph B S hS (Space.specOver B S hS S.isoSpec.inv A hA)).symm
@@ -218,12 +220,12 @@ closed point**, `A` being made a `Γ(S)`-algebra by its structure morphism `σ :
 is `AlgebraicGeometry.Artin.ContractionSituation.Solution.exists_curveFamily_of_solution` with `W`
 presented as the completion of the object `Spec A ⟶ S` of the site
 (`AlgebraicGeometry.FormalSpace.affineOver`) along the preimage of the closed point. -/
-theorem exists_curveFamily_of_solution_of_affineOver (hZ : B.Contains integerBase) [IsAffine S]
+theorem exists_curveFamily_of_solution_of_affineOver (hZ : B.Contains integerBase) [AlgebraicGeometry.IsAffine S]
     [IsDomain Γ(S, ⊤)] [IsDedekindDomain Γ(S, ⊤)] (s : c.Solution X)
     (hU : Set.range (Space.pointsMap B S hS s.U.toFunctor s.U.ι) = s.Tᶜ)
     (hl : LimitPreserving.{u, u, u, u, u + 1, u} (BigFppfOver.toScheme B S hS) X)
     {Zo : BigFppfOver B S hS} (eZ : c.X' ≅ yoneda.obj Zo)
-    (hZp : IsProper (B.inclusion.map Zo.hom)) (hZf : Flat (B.inclusion.map Zo.hom))
+    (hZp : AlgebraicGeometry.IsProper (B.inclusion.map Zo.hom)) (hZf : AlgebraicGeometry.Flat (B.inclusion.map Zo.hom))
     (hZd : ∀ z : (BigFppfOver.toScheme B S hS).obj Zo,
       topologicalKrullDimAt ((B.inclusion.map Zo.hom).fiber (B.inclusion.map Zo.hom z))
         ((B.inclusion.map Zo.hom).asFiber z) ≤ 1)
@@ -231,9 +233,9 @@ theorem exists_curveFamily_of_solution_of_affineOver (hZ : B.Contains integerBas
     {A : Type u} [CommRing A] [IsLocalRing A]
     (hAc : IsAdicComplete (IsLocalRing.maximalIdeal A) A)
     [IsAlgClosed (IsLocalRing.ResidueField A)]
-    (hA : B.Contains (Spec (.of A))) (σ : Spec (.of A) ⟶ S)
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (σ : AlgebraicGeometry.Spec (.of A) ⟶ S)
     (hAt : ∀ r : Γ(S, ⊤), r ≠ 0 →
-      IsSMulRegular A ((σ.appTop ≫ (Scheme.ΓSpecIso (.of A)).hom) r))
+      IsSMulRegular A ((σ.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).hom) r))
     (eW : c.W ≅ Space.completionSheaf B S hS (yoneda.obj (FormalSpace.affineOver B S hS hA σ))
       (Space.pointsToScheme B S hS (FormalSpace.affineOver B S hS hA σ) ⁻¹'
         {(IsLocalRing.closedPoint A : PrimeSpectrum A)})) :
@@ -243,19 +245,19 @@ theorem exists_curveFamily_of_solution_of_affineOver (hZ : B.Contains integerBas
           F.toBase.hom ≫ eqToHom (congrArg yoneda.obj hb) ∧
         ((∃ V : BigFppfOver B integerBase hZ, Nonempty (F.total ≅ schemeSpace V)) →
           ∃ U : BigFppfOver B S hS, Nonempty (X ≅ yoneda.obj U)) := by
-  let : Algebra Γ(S, ⊤) A := (σ.appTop ≫ (Scheme.ΓSpecIso (.of A)).hom).hom.toAlgebra
-  have hσ : Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤) A)) ≫ S.isoSpec.inv = σ := by
-    have h := Scheme.isoSpec_inv_naturality σ
-    calc Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤) A)) ≫ S.isoSpec.inv
-        = Spec.map (σ.appTop ≫ (Scheme.ΓSpecIso (.of A)).hom) ≫ S.isoSpec.inv := rfl
-      _ = Spec.map (Scheme.ΓSpecIso (.of A)).hom ≫ Spec.map σ.appTop ≫ S.isoSpec.inv := by
-          rw [Spec.map_comp, Category.assoc]
-      _ = (Spec (.of A)).isoSpec.hom ≫ (Spec (.of A)).isoSpec.inv ≫ σ := by
-          rw [h, Scheme.isoSpec_Spec_hom]
+  let : Algebra Γ(S, ⊤) A := (σ.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).hom).hom.toAlgebra
+  have hσ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤) A)) ≫ S.isoSpec.inv = σ := by
+    have h := AlgebraicGeometry.Scheme.isoSpec_inv_naturality σ
+    calc AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤) A)) ≫ S.isoSpec.inv
+        = AlgebraicGeometry.Spec.map (σ.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).hom) ≫ S.isoSpec.inv := rfl
+      _ = AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).hom ≫ AlgebraicGeometry.Spec.map σ.appTop ≫ S.isoSpec.inv := by
+          rw [AlgebraicGeometry.Spec.map_comp, Category.assoc]
+      _ = (AlgebraicGeometry.Spec (.of A)).isoSpec.hom ≫ (AlgebraicGeometry.Spec (.of A)).isoSpec.inv ≫ σ := by
+          rw [h, AlgebraicGeometry.Scheme.isoSpec_Spec_hom]
       _ = σ := Iso.hom_inv_id_assoc _ _
   let eO : FormalSpace.affineOver B S hS hA σ ≅ Space.specOver B S hS S.isoSpec.inv A hA :=
     Over.isoMk (Iso.refl _) (ObjectProperty.hom_ext _ (by
-      change 𝟙 _ ≫ (Spec.map _ ≫ S.isoSpec.inv) = σ
+      change 𝟙 _ ≫ (AlgebraicGeometry.Spec.map _ ≫ S.isoSpec.inv) = σ
       rw [Category.id_comp]; exact hσ))
   have hT : Space.pointsToScheme B S hS (FormalSpace.affineOver B S hS hA σ) ⁻¹'
       {(IsLocalRing.closedPoint A : PrimeSpectrum A)} =
@@ -282,3 +284,4 @@ theorem exists_curveFamily_of_solution_of_affineOver (hZ : B.Contains integerBas
 end Artin.ContractionSituation.Solution
 
 end AlgebraicGeometry
+end Stacks

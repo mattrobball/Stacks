@@ -62,13 +62,15 @@ that construction.
 * [Stacks Project, Tag 099E](https://stacks.math.columbia.edu/tag/099E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u})
   (I : SheafOfModules.Submodule
@@ -90,7 +92,7 @@ theorem exists_coversTop_eq_idealOfGlobalSections_overIdeal
     (hI : PresheafOfModules.IsFiniteType X.J I.toSheafOfModules.val) :
     ∃ (ι : Type u) (V : ι → X.C), X.J.CoversTop V ∧
       ∀ i : ι, ∃ (n : ℕ) (gens : Fin n →
-          Presheaf.globalSections ((X.over (V i)).O.obj ⋙ forget CommRingCat.{u})),
+          CategoryTheory.Presheaf.globalSections ((X.over (V i)).O.obj ⋙ forget CommRingCat.{u})),
         overIdeal I (V i) = idealOfGlobalSections (X.over (V i)) gens := by
   obtain ⟨ι, V, hV, hgen⟩ := hI.exists_generators
   refine ⟨ι, V, hV, fun i => ?_⟩
@@ -105,7 +107,7 @@ theorem exists_coversTop_eq_idealOfGlobalSections_overIdeal_of_isFiniteType
     [I.toSheafOfModules.IsFiniteType] :
     ∃ (ι : Type u) (V : ι → X.C), X.J.CoversTop V ∧
       ∀ i : ι, ∃ (n : ℕ) (gens : Fin n →
-          Presheaf.globalSections ((X.over (V i)).O.obj ⋙ forget CommRingCat.{u})),
+          CategoryTheory.Presheaf.globalSections ((X.over (V i)).O.obj ⋙ forget CommRingCat.{u})),
         overIdeal I (V i) = idealOfGlobalSections (X.over (V i)) gens :=
   exists_coversTop_eq_idealOfGlobalSections_overIdeal X I
     (Stacks.SheafOfModules.presheaf_isFiniteType_of_isFiniteType I.toSheafOfModules inferInstance)
@@ -113,3 +115,4 @@ theorem exists_coversTop_eq_idealOfGlobalSections_overIdeal_of_isFiniteType
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

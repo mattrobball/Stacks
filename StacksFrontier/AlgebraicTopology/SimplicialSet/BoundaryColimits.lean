@@ -34,11 +34,13 @@ empty subcomplex; the two codimension-two face lemmas that drive the general cas
 it asks for holds because a morphism out of the initial subcomplex is unique.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace SSet
+open scoped _root_.SSet
 
 open CategoryTheory Opposite Limits
 
@@ -48,19 +50,20 @@ open scoped Simplicial
 theorem Subcomplex.hom_ext_of_eq_bot {X Z : SSet.{u}} {A : X.Subcomplex} (hA : A = ⊥)
     (f g : (A : SSet.{u}) ⟶ Z) : f = g := by
   subst hA
-  exact Subcomplex.isInitialBot.hom_ext f g
+  exact _root_.SSet.Subcomplex.isInitialBot.hom_ext f g
 
 namespace boundary
+open scoped _root_.SSet.boundary
 
 /-- **The boundary is the union of the codimension-one faces, glued along the codimension-two
 faces.** -/
 lemma multicoequalizerDiagram (n : ℕ) :
-    Subcomplex.MulticoequalizerDiagram (∂Δ[n] : (Δ[n] : SSet.{u}).Subcomplex)
-      (fun j : Fin (n + 1) ↦ stdSimplex.face {j}ᶜ)
-      (fun j k : Fin (n + 1) ↦ stdSimplex.face {j, k}ᶜ) where
-  iSup_eq := (boundary_eq_iSup n).symm
+    _root_.SSet.Subcomplex.MulticoequalizerDiagram (∂Δ[n] : (Δ[n] : SSet.{u}).Subcomplex)
+      (fun j : Fin (n + 1) ↦ _root_.SSet.stdSimplex.face {j}ᶜ)
+      (fun j k : Fin (n + 1) ↦ _root_.SSet.stdSimplex.face {j, k}ᶜ) where
+  iSup_eq := (_root_.SSet.boundary_eq_iSup n).symm
   eq_inf j k := by
-    rw [stdSimplex.face_inter_face]
+    rw [_root_.SSet.stdSimplex.face_inter_face]
     congr 1
     ext x
     simp
@@ -68,7 +71,7 @@ lemma multicoequalizerDiagram (n : ℕ) :
 /-- **The boundary is a multicoequalizer of the codimension-one faces.** -/
 noncomputable def isColimit (n : ℕ) :
     IsColimit ((multicoequalizerDiagram.{u} n).multicofork.toLinearOrder.map
-      Subcomplex.toSSetFunctor) :=
+      _root_.SSet.Subcomplex.toSSetFunctor) :=
   (multicoequalizerDiagram n).isColimit'
 
 variable {X : SSet.{u}} {n : ℕ}
@@ -79,8 +82,8 @@ protected def IsCompatible (f : ∀ _ : Fin (n + 2), (Δ[n] : SSet.{u}) ⟶ X) :
   match n with
   | 0 => True
   | _ + 1 => ∀ (j k : Fin _) (hjk : j < k),
-      stdSimplex.δ (k.pred (Fin.ne_zero_of_lt hjk)) ≫ f j =
-        stdSimplex.δ (j.castPred (Fin.ne_last_of_lt hjk)) ≫ f k
+      _root_.SSet.stdSimplex.δ (k.pred (Fin.ne_zero_of_lt hjk)) ≫ f j =
+        _root_.SSet.stdSimplex.δ (j.castPred (Fin.ne_last_of_lt hjk)) ≫ f k
 
 /-- Every family of two morphisms `Δ[0] ⟶ X` is compatible. -/
 @[simp]
@@ -94,14 +97,14 @@ morphism restricted to its `j.castPred`-th face. -/
 lemma isCompatible_succ_iff (f : ∀ _ : Fin (n + 3), (Δ[n + 1] : SSet.{u}) ⟶ X) :
     boundary.IsCompatible f ↔
       ∀ (j k : Fin (n + 3)) (hjk : j < k),
-        stdSimplex.δ (k.pred (Fin.ne_zero_of_lt hjk)) ≫ f j =
-          stdSimplex.δ (j.castPred (Fin.ne_last_of_lt hjk)) ≫ f k := Iff.rfl
+        _root_.SSet.stdSimplex.δ (k.pred (Fin.ne_zero_of_lt hjk)) ≫ f j =
+          _root_.SSet.stdSimplex.δ (j.castPred (Fin.ne_last_of_lt hjk)) ≫ f k := Iff.rfl
 
 namespace IsCompatible
 
 /-- The faces `boundary.ι j ≫ g` of a morphism `g : ∂Δ[n + 1] ⟶ X` form a compatible family. -/
 lemma of_hom (g : (∂Δ[n + 1] : SSet.{u}) ⟶ X) :
-    boundary.IsCompatible (fun j ↦ boundary.ι j ≫ g) := by
+    boundary.IsCompatible (fun j ↦ _root_.SSet.boundary.ι j ≫ g) := by
   obtain _ | n := n
   · simp
   · simp only [isCompatible_succ_iff, ← Category.assoc]
@@ -109,18 +112,18 @@ lemma of_hom (g : (∂Δ[n + 1] : SSet.{u}) ⟶ X) :
     congr 1
     obtain ⟨j, rfl⟩ := j.eq_castSucc_of_ne_last (Fin.ne_last_of_lt hjk)
     obtain ⟨k, rfl⟩ := k.eq_succ_of_ne_zero (Fin.ne_zero_of_lt hjk)
-    rw [← cancel_mono (Subcomplex.ι _), Category.assoc, Category.assoc, ι_ι, ι_ι,
-      Fin.pred_succ, Fin.castPred_castSucc, stdSimplex.δ_comp_δ (by grind)]
+    rw [← cancel_mono (_root_.SSet.Subcomplex.ι _), Category.assoc, Category.assoc, _root_.SSet.boundary.ι_ι, _root_.SSet.boundary.ι_ι,
+      Fin.pred_succ, Fin.castPred_castSucc, _root_.SSet.stdSimplex.δ_comp_δ (by grind)]
 
 variable {f : ∀ _ : Fin (n + 2), (Δ[n] : SSet.{u}) ⟶ X}
 
-open stdSimplex in
+open _root_.SSet.stdSimplex in
 /-- The relation satisfied by the faces of a compatible family on a codimension-two face. -/
 private theorem homOfLE_comp (hf : boundary.IsCompatible f) (a b : Fin (n + 2)) (hab : a < b) :
-    Subcomplex.homOfLE
+    _root_.SSet.Subcomplex.homOfLE
         (show face ({a, b}ᶜ) ≤ face ({a}ᶜ) by simp [face_le_face_iff]) ≫
       (faceSingletonComplIso a).inv ≫ f a =
-    Subcomplex.homOfLE
+    _root_.SSet.Subcomplex.homOfLE
         (show face ({a, b}ᶜ) ≤ face ({b}ᶜ) by simp [face_le_face_iff]) ≫
       (faceSingletonComplIso b).inv ≫ f b := by
   obtain _ | n := n
@@ -135,19 +138,19 @@ private theorem homOfLE_comp (hf : boundary.IsCompatible f) (a b : Fin (n + 2)) 
 /-- The multicofork with vertex `X` whose component on the `j`-th face is `f j`. -/
 private def multicofork (hf : boundary.IsCompatible f) :
     Multicofork ((multicoequalizerDiagram.{u} (n + 1)).multispanIndex.toLinearOrder.map
-      Subcomplex.toSSetFunctor) :=
-  Multicofork.ofπ _ X (fun j ↦ (stdSimplex.faceSingletonComplIso j).inv ≫ f j)
+      _root_.SSet.Subcomplex.toSSetFunctor) :=
+  Multicofork.ofπ _ X (fun j ↦ (_root_.SSet.stdSimplex.faceSingletonComplIso j).inv ≫ f j)
     (fun r ↦ hf.homOfLE_comp r.val.1 r.val.2 r.property)
 
 /-- A compatible family `f` admits a morphism `φ : ∂Δ[n + 1] ⟶ X` with `boundary.ι j ≫ φ = f j`
 for every `j`. -/
 lemma exists_desc (hf : boundary.IsCompatible f) :
-    ∃ φ : (∂Δ[n + 1] : SSet.{u}) ⟶ X, ∀ j : Fin (n + 2), boundary.ι j ≫ φ = f j :=
+    ∃ φ : (∂Δ[n + 1] : SSet.{u}) ⟶ X, ∀ j : Fin (n + 2), _root_.SSet.boundary.ι j ≫ φ = f j :=
   ⟨(boundary.isColimit.{u} (n + 1)).desc hf.multicofork, fun j ↦
-    (cancel_epi (stdSimplex.faceSingletonComplIso j).inv).1
+    (cancel_epi (_root_.SSet.stdSimplex.faceSingletonComplIso j).inv).1
       (((Category.assoc _ _ _).symm.trans
         (congrArg (fun z ↦ z ≫ (boundary.isColimit.{u} (n + 1)).desc hf.multicofork)
-          (faceSingletonComplIso_inv_ι j))).trans
+          (_root_.SSet.boundary.faceSingletonComplIso_inv_ι j))).trans
         ((boundary.isColimit.{u} (n + 1)).fac hf.multicofork (.right j)))⟩
 
 /-- **A compatible family of faces glues to a morphism out of the boundary.** -/
@@ -158,7 +161,7 @@ noncomputable def desc (hf : boundary.IsCompatible f) : (∂Δ[n + 1] : SSet.{u}
 /-- The `j`-th face of `SSet.boundary.IsCompatible.desc` is the `j`-th member of the family. -/
 @[reassoc (attr := simp)]
 lemma ι_desc (hf : boundary.IsCompatible f) (j : Fin (n + 2)) :
-    boundary.ι j ≫ hf.desc = f j :=
+    _root_.SSet.boundary.ι j ≫ hf.desc = f j :=
   hf.exists_desc.choose_spec j
 
 end IsCompatible
@@ -168,3 +171,4 @@ end boundary
 end SSet
 
 end
+end Stacks

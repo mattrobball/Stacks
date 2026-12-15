@@ -29,9 +29,10 @@ plane cubic they define is the morphism given by the pulled-back sections.
 * [Stacks, Tag 072T](https://stacks.math.columbia.edu/tag/072T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.TensorPowers (natTensorPow)
 open Stacks.ProjectiveFromSections
 open Stacks.AmplePullbackPart1 (natTensorPowCongr)
@@ -146,3 +147,4 @@ theorem isIso_of_isIso_fibre
 end AlgebraicGeometry.ModuliEllipticCurves.Weierstrass
 
 end
+end Stacks

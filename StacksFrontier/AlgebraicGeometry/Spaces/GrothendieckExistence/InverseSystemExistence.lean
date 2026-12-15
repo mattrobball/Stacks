@@ -43,14 +43,16 @@ All names below are in the namespace `AlgebraicGeometry.Space`.
 * [Stacks Project, Tag 0CX4](https://stacks.math.columbia.edu/tag/0CX4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -122,9 +124,9 @@ theorem exists_algebraizationData_of_isExistenceNeighbourhood
         Set.range (pointsMap D.toInverseSystemExistenceSituation.B
           (limitBase D.toInverseSystemExistenceSituation.system)
           D.toInverseSystemExistenceSituation.containsLimitBase W'.obj j.hom) ∧
-      ((modulePullback D.toInverseSystemExistenceSituation.B
+      (SheafOfModules.IsFinitePresentationOnSite ((modulePullback D.toInverseSystemExistenceSituation.B
         (limitBase D.toInverseSystemExistenceSituation.system)
-        D.toInverseSystemExistenceSituation.containsLimitBase j).obj H).IsFinitePresentationOnSite ∧
+        D.toInverseSystemExistenceSituation.containsLimitBase j).obj H)) ∧
       ∃ β : ∀ n : ℕ, (modulePullback D.toInverseSystemExistenceSituation.B
           (limitBase D.toInverseSystemExistenceSituation.system)
           D.toInverseSystemExistenceSituation.containsLimitBase
@@ -187,3 +189,4 @@ end InverseSystemExistenceSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

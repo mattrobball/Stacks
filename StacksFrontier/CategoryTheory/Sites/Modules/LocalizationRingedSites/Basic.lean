@@ -52,10 +52,10 @@ Restriction of modules is likewise Mathlib's `SheafOfModules.overFunctor`.
 
 namespace AlgebraicGeometry.RingedSite
 
-add_to_stacks 04IX "localized_ringed_site" AlgebraicGeometry.RingedSite.over
-add_to_stacks 04IX "localization_morphism" AlgebraicGeometry.RingedSite.localizationMorphism
+add_to_stacks 04IX "localized_ringed_site" Stacks.AlgebraicGeometry.RingedSite.over
+add_to_stacks 04IX "localization_morphism" Stacks.AlgebraicGeometry.RingedSite.localizationMorphism
 add_to_stacks 04IX "localization_direct_image"
-  AlgebraicGeometry.RingedSite.localizationDirectImage
+  Stacks.AlgebraicGeometry.RingedSite.localizationDirectImage
 add_to_stacks 04IX "extension_by_zero" SheafOfModules.pullback
 add_to_stacks 04IX "extension_by_zero" SheafOfModules.pullbackPushforwardAdjunction
 add_to_stacks 04IX "extension_by_zero" Stacks.Sites.ExtensionByZero.extensionByZero_exact

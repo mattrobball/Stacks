@@ -412,7 +412,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 variable (ksep : Type u) [Field ksep] {Xbar : Scheme.{u}} (fbar : Xbar ⟶ Spec (.of ksep))
   [LocallyOfFiniteType fbar] [QuasiCompact fbar] [IsSeparated fbar]
-  (jbar : CompactificationOf (Over.mk fbar))
+  (jbar : AlgebraicGeometry.CompactificationOf (Over.mk fbar))
   (Λ : Type r) [Ring Λ] (F : EtaleModules.{u, r} Λ Xbar)
 
 /-- The degree-two compactly supported cohomology module of a sheaf of `Λ`-modules on the
@@ -429,7 +429,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 variable {k : Type u} [Field k] (ksep : Type u) [Field ksep] [Algebra k ksep] [IsSepClosed ksep]
   {X Xbar : Scheme.{u}} (fX : X ⟶ Spec (.of k)) [ConnectedSpace X]
-  (fbar : Xbar ⟶ Spec (.of ksep)) (jbar : CompactificationOf (Over.mk fbar))
+  (fbar : Xbar ⟶ Spec (.of ksep)) (jbar : AlgebraicGeometry.CompactificationOf (Over.mk fbar))
   (Λ : Type r) [Ring Λ] (F : EtaleModules.{u, r} Λ Xbar)
   (n : ℕ) [NeZero n] [NeZero (n : ksep)] [Algebra (ZMod n) Λ]
   {M : Type w} [AddCommGroup M] [Module Λ M]
@@ -472,15 +472,15 @@ proved is that these inputs produce the twisted equivariant isomorphism: the Tat
 Galois equivariance of the identification"]
 public theorem compactlySupportedCohomologyTwo_galoisIso_tateTwistCoinvariants
     [LocallyOfFiniteType fbar] [QuasiCompact fbar] [IsSeparated fbar]
-    [IsCurve k fX] [Smooth fX] [GeometricallyConnected fX]
+    [AlgebraicGeometry.IsCurve k fX] [Smooth fX] [GeometricallyConnected fX]
     (gbar : Xbar ⟶ X)
     (hbase : ∃ e : Xbar ≅ pullback fX (Spec.map (CommRingCat.ofHom (algebraMap k ksep))),
       gbar = e.hom ≫ pullback.fst fX (Spec.map (CommRingCat.ofHom (algebraMap k ksep))) ∧
         fbar = e.hom ≫ pullback.snd fX (Spec.map (CommRingCat.ofHom (algebraMap k ksep))))
     (etabar : AlgebraicGeometry.GeometricPoint X)
-    (ρ : Representation Λ (EtaleFundamentalGroup X etabar) M)
-    (N : Subgroup (EtaleFundamentalGroup X etabar)) [N.Normal]
-    (φ : EtaleFundamentalGroup X etabar ⧸ N ≃* (ksep ≃ₐ[k] ksep))
+    (ρ : Representation Λ (AlgebraicGeometry.EtaleFundamentalGroup X etabar) M)
+    (N : Subgroup (AlgebraicGeometry.EtaleFundamentalGroup X etabar)) [N.Normal]
+    (φ : AlgebraicGeometry.EtaleFundamentalGroup X etabar ⧸ N ≃* (ksep ≃ₐ[k] ksep))
     (galois : Representation Λ (ksep ≃ₐ[k] ksep)
       (compactlySupportedCohomologyTwo.{u, r} ksep fbar jbar Λ F))
     (pair : Additive (rootsOfUnity n ksep) →+

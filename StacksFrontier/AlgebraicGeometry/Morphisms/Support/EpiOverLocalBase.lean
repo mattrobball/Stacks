@@ -43,25 +43,27 @@ cokernel, and the cokernel of an epimorphism is zero.
 * [Stacks Project, Tag 0B64](https://stacks.math.columbia.edu/tag/0B64)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
-variable {A : Type u} [CommRing A] [IsLocalRing A] {X E : Scheme.{u}}
+variable {A : Type u} [CommRing A] [IsLocalRing A] {X E : AlgebraicGeometry.Scheme.{u}}
 
 /-- **A module of finite type whose restriction to the closed fibre vanishes, vanishes.** Were
 its support nonempty, the image of the support would be a closed subset of `Spec(A)` containing
 the specialization of one of its points, hence containing the closed point; a point of the
 support over the closed point lies in the image of `i`, and the support of the restriction is
 the inverse image of the support. -/
-public theorem isZero_of_isZero_pullback_of_range_eq_fibre (f : X ⟶ Spec (.of A))
-    [UniversallyClosed f] (i : E ⟶ X)
+public theorem isZero_of_isZero_pullback_of_range_eq_fibre (f : X ⟶ AlgebraicGeometry.Spec (.of A))
+    [AlgebraicGeometry.UniversallyClosed f] (i : E ⟶ X)
     (hi : Set.range i.base = f.base ⁻¹' {IsLocalRing.closedPoint A}) (M : X.Modules)
-    (hM : M.IsFiniteType) (h : IsZero ((Scheme.Modules.pullback i).obj M)) : IsZero M := by
+    (hM : M.IsFiniteType) (h : IsZero ((AlgebraicGeometry.Scheme.Modules.pullback i).obj M)) : IsZero M := by
   have hM' := hM
   refine Stacks.AlgebraicGeometry.DevissageNoetherian.isZero_of_supp_eq_empty M
     (Set.eq_empty_iff_forall_notMem.mpr fun x hx => ?_)
@@ -72,22 +74,22 @@ public theorem isZero_of_isZero_pullback_of_range_eq_fibre (f : X ⟶ Spec (.of 
   obtain ⟨y, hy, hyf⟩ := hmem
   obtain ⟨z, rfl⟩ : y ∈ Set.range i.base := by rw [hi]; exact hyf
   have hz : z ∈ i.base ⁻¹' SheafOfModules.supp M := hy
-  rw [← SheafOfModules.supp_pullback i M, _root_.SheafOfModules.supp_eq_empty_of_isZero h] at hz
+  rw [← SheafOfModules.supp_pullback i M, SheafOfModules.supp_eq_empty_of_isZero h] at hz
   exact hz
 
 /-- **An epimorphism is detected on the closed fibre.** The cokernel of the restriction is the
 restriction of the cokernel, because pullback is a left adjoint; so the cokernel has vanishing
 restriction and is of finite type, hence vanishes. -/
-public theorem epi_of_epi_pullback_of_range_eq_fibre (f : X ⟶ Spec (.of A))
-    [UniversallyClosed f] (i : E ⟶ X)
+public theorem epi_of_epi_pullback_of_range_eq_fibre (f : X ⟶ AlgebraicGeometry.Spec (.of A))
+    [AlgebraicGeometry.UniversallyClosed f] (i : E ⟶ X)
     (hi : Set.range i.base = f.base ⁻¹' {IsLocalRing.closedPoint A}) {M N : X.Modules}
-    (φ : M ⟶ N) (hN : N.IsFiniteType) (h : Epi ((Scheme.Modules.pullback i).map φ)) : Epi φ := by
-  let : PreservesColimitsOfSize.{u, u} (Scheme.Modules.pullback i) :=
-    (Scheme.Modules.pullbackPushforwardAdjunction i).leftAdjoint_preservesColimits
+    (φ : M ⟶ N) (hN : N.IsFiniteType) (h : Epi ((AlgebraicGeometry.Scheme.Modules.pullback i).map φ)) : Epi φ := by
+  let : PreservesColimitsOfSize.{u, u} (AlgebraicGeometry.Scheme.Modules.pullback i) :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction i).leftAdjoint_preservesColimits
   have h' := h
-  have hz : IsZero ((Scheme.Modules.pullback i).obj (cokernel φ)) :=
-    (isZero_cokernel_of_epi ((Scheme.Modules.pullback i).map φ)).of_iso
-      (PreservesCokernel.iso (Scheme.Modules.pullback i) φ)
+  have hz : IsZero ((AlgebraicGeometry.Scheme.Modules.pullback i).obj (cokernel φ)) :=
+    (isZero_cokernel_of_epi ((AlgebraicGeometry.Scheme.Modules.pullback i).map φ)).of_iso
+      (PreservesCokernel.iso (AlgebraicGeometry.Scheme.Modules.pullback i) φ)
   have hc := isZero_of_isZero_pullback_of_range_eq_fibre f i hi (cokernel φ)
     (isFiniteType_cokernel φ hN) hz
   exact Abelian.epi_of_cokernel_π_eq_zero φ (hc.eq_of_tgt _ _)
@@ -95,3 +97,4 @@ public theorem epi_of_epi_pullback_of_range_eq_fibre (f : X ⟶ Spec (.of A))
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

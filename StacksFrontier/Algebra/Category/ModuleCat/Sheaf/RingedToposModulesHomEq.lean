@@ -91,7 +91,7 @@ universe v u w v' u' w'
 
 namespace AlgebraicGeometry.RingedToposHom
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}} {Y : Stacks.AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{w})]
   [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -103,7 +103,7 @@ the adjunctness field is a proposition, so what has to be compared are the two f
 structure map: the direct-image forms agree by
 `AlgebraicGeometry.RingedToposHom.ringFsharp_eq_structureRingMap`, and the inverse-image forms
 are their adjuncts under `f⁻¹ ⊣ f_*` for sheaves of rings. -/
-theorem toRingedToposModulesHom_eq_toModulesHom (f : RingedToposHom X Y) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.toRingedToposModulesHom_eq_toModulesHom (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) :
     f.toRingedToposModulesHom = f.toModulesHom := by
   have hinv : f.ringFsharpInverseImage = f.fSharpInverseImageRing :=
     ((((ringImageAdjunction f.toToposHom).homEquiv (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
@@ -113,7 +113,7 @@ theorem toRingedToposModulesHom_eq_toModulesHom (f : RingedToposHom X Y) :
           (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
           (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).symm f.ringFsharp_eq_structureRingMap)
   have hdir : f.ringFsharp = f.fSharpRing := f.ringFsharp_eq_structureRingMap
-  unfold toRingedToposModulesHom toModulesHom
+  unfold Stacks.AlgebraicGeometry.RingedToposHom.toRingedToposModulesHom Stacks.AlgebraicGeometry.RingedToposHom.toModulesHom
   congr 1
 
 variable [X.J.HasSheafCompose (forget AddCommGrpCat.{w})]
@@ -130,7 +130,7 @@ that one goes on: `AlgebraicGeometry.RingedToposHom.pullbackModules` *is* the pu
 second reading by definition, whereas `AlgebraicGeometry.RingedToposHom.pushforwardModules` is a
 different construction, agreeing with this one only up to the isomorphism
 `AlgebraicGeometry.RingedToposHom.toModulesPushforwardIso`. -/
-theorem pushforwardModules_toRingedToposModulesHom (f : RingedToposHom X Y) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules_toRingedToposModulesHom (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) :
     Stacks.Sheaves.RingedToposModules.pushforwardModules f.toRingedToposModulesHom =
       Stacks.Sheaves.RingedToposModules.pushforwardModules f.toModulesHom :=
   congrArg (fun g ↦ Stacks.Sheaves.RingedToposModules.pushforwardModules g)
@@ -143,7 +143,7 @@ omit [X.J.HasSheafCompose (forget AddCommGrpCat)] in
 `AlgebraicGeometry.RingedToposHom.toRingedToposModulesHom` is
 `AlgebraicGeometry.RingedToposHom.pullbackModules`: the two readings of the morphism are equal,
 and the second pullback is the pullback of the other reading by definition. -/
-theorem pullbackModules_toRingedToposModulesHom (f : RingedToposHom X Y) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.pullbackModules_toRingedToposModulesHom (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) :
     Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules f.toRingedToposModulesHom =
       f.toModulesHom.pullbackModules := by
   rw [f.toRingedToposModulesHom_eq_toModulesHom]
@@ -181,7 +181,7 @@ theorem homEquiv_pullbackAdjPushforwardModules_of_eq
               h)).hom.app G ≫ u) ≫
         (eqToIso (congrArg (fun k ↦ pushforwardModules k) h)).hom.app F :=
   ((Iso.eq_comp_inv ((eqToIso (congrArg (fun k ↦ pushforwardModules k) h)).app F)).mp
-    (Adjunction.homEquiv_eqToIso_hom_app_comp_of_eq
+    (CategoryTheory.Adjunction.homEquiv_eqToIso_hom_app_comp_of_eq
       (fun k ↦ pullbackAdjPushforwardModules k) h G F u)).symm
 
 /-- **The Stacks 03D7 adjunction transposes back the same way at two equal four-field morphisms
@@ -199,7 +199,7 @@ theorem homEquiv_symm_pullbackAdjPushforwardModules_of_eq
   (Iso.eq_inv_comp ((eqToIso (congrArg
       (fun k ↦ Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules k)
       h)).app G)).mpr
-    (Adjunction.homEquiv_symm_eqToIso_inv_app_comp_of_eq
+    (CategoryTheory.Adjunction.homEquiv_symm_eqToIso_inv_app_comp_of_eq
       (fun k ↦ pullbackAdjPushforwardModules k) h G F v).symm
 
 /-- **The Stacks 03D7 adjunction transposes the same way at two equal four-field morphisms of
@@ -220,7 +220,7 @@ theorem homEquiv_eqToIso_inv_app_comp_pullbackAdjPushforwardModules_of_eq
             h)).inv.app G ≫ k) =
       (pullbackAdjPushforwardModules g).homEquiv G F k ≫
         (eqToIso (congrArg (fun k ↦ pushforwardModules k) h)).hom.app F :=
-  Adjunction.homEquiv_eqToIso_inv_app_comp_of_eq
+  CategoryTheory.Adjunction.homEquiv_eqToIso_inv_app_comp_of_eq
     (fun k ↦ pullbackAdjPushforwardModules k) h G F k
 
 end Stacks.Sheaves.RingedToposModules
@@ -239,7 +239,7 @@ images, along which the second spelling turns its right adjoint. -/
 
 section Bridge
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}} {Y : Stacks.AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{w})]
   [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -247,7 +247,7 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget AddCommGrpCat.{w})]
   [Y.J.HasSheafCompose (forget AddCommGrpCat.{w'})]
   [HasWeakSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-  (f : RingedToposHom X Y) (G : SheafOfModules.{w'} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
+  (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) (G : SheafOfModules.{w'} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
   (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
 
 /-- Transposing along the Stacks 03D7 adjunction for the two-field morphism of ringed topoi is
@@ -259,9 +259,9 @@ the adjunction.
 The morphism is handed to the general lemma at the *four-field* spelling of its type. Leaving the
 two spellings to the unifier, which has to find the implicit objects through them, exhausts its
 heartbeats. -/
-theorem homEquiv_pullbackAdjPushforwardModules_toModulesHom
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.homEquiv_pullbackAdjPushforwardModules_toModulesHom
     (u : (f.toModulesHom.pullbackModules).obj G ⟶ F) :
-    (pullbackAdjPushforwardModules f).homEquiv G F u =
+    (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f).homEquiv G F u =
       (Stacks.Sheaves.RingedToposModules.pullbackAdjPushforwardModules
           f.toModulesHom).homEquiv G F u ≫ f.toModulesPushforwardIso.hom.app F :=
   Adjunction.homEquiv_ofNatIsoRight_apply
@@ -273,21 +273,21 @@ theorem homEquiv_pullbackAdjPushforwardModules_toModulesHom
 /-- Transposing back along the Stacks 03D7 adjunction for the two-field morphism of ringed
 topoi, through the four-field spelling at
 `AlgebraicGeometry.RingedToposHom.toModulesHom`. -/
-theorem homEquiv_symm_pullbackAdjPushforwardModules_toModulesHom
-    (v : G ⟶ (pushforwardModules f).obj F) :
-    ((pullbackAdjPushforwardModules f).homEquiv G F).symm v =
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.homEquiv_symm_pullbackAdjPushforwardModules_toModulesHom
+    (v : G ⟶ (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f).obj F) :
+    ((Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f).homEquiv G F).symm v =
       ((Stacks.Sheaves.RingedToposModules.pullbackAdjPushforwardModules
           f.toModulesHom).homEquiv G F).symm (v ≫ f.toModulesPushforwardIso.inv.app F) :=
   Adjunction.homEquiv_ofNatIsoRight_symm_apply
     (Stacks.Sheaves.RingedToposModules.pullbackAdjPushforwardModules f.toModulesHom)
-    f.toModulesPushforwardIso (show G ⟶ (pushforwardModules f).obj F from v)
+    f.toModulesPushforwardIso (show G ⟶ (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f).obj F from v)
 
 /-- The inverse transposition of the modules development crosses the equality of the two
 readings of the morphism of ringed topoi. This is
 `Stacks.Sheaves.RingedToposModules.homEquiv_symm_pullbackAdjPushforwardModules_of_eq` at the two
 readings, stated for a variable morphism out of the direct image: instantiating it at a
 composite inside a longer chain exhausts the elaborator, and at a variable it does not. -/
-theorem homEquiv_symm_pullbackAdjPushforwardModules_toRingedToposModulesHom
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.homEquiv_symm_pullbackAdjPushforwardModules_toRingedToposModulesHom
     (v : G ⟶ (Stacks.Sheaves.RingedToposModules.pushforwardModules f.toModulesHom).obj F) :
     ((Stacks.Sheaves.RingedToposModules.pullbackAdjPushforwardModules
         f.toModulesHom).homEquiv G F).symm v =
@@ -312,8 +312,8 @@ direct images.
 
 This is the bridge between the two formalizations of Stacks 03D7: it carries a transposition
 computed over either spelling to the other. -/
-theorem homEquiv_pullbackAdjPushforwardModules (u : (f.toModulesHom.pullbackModules).obj G ⟶ F) :
-    (pullbackAdjPushforwardModules f).homEquiv G F u =
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.homEquiv_pullbackAdjPushforwardModules (u : (f.toModulesHom.pullbackModules).obj G ⟶ F) :
+    (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f).homEquiv G F u =
       (Stacks.Sheaves.RingedToposModules.pullbackAdjPushforwardModules
             f.toRingedToposModulesHom).homEquiv G F
           ((eqToIso (congrArg
@@ -323,7 +323,7 @@ theorem homEquiv_pullbackAdjPushforwardModules (u : (f.toModulesHom.pullbackModu
             (fun k ↦ Stacks.Sheaves.RingedToposModules.pushforwardModules k)
             f.toRingedToposModulesHom_eq_toModulesHom)).hom.app F ≫
           f.toModulesPushforwardIso.hom.app F :=
-  (homEquiv_pullbackAdjPushforwardModules_toModulesHom f G F u).trans
+  (Stacks.AlgebraicGeometry.RingedToposHom.homEquiv_pullbackAdjPushforwardModules_toModulesHom f G F u).trans
     ((congrArg (fun z ↦ z ≫ f.toModulesPushforwardIso.hom.app F)
       (Stacks.Sheaves.RingedToposModules.homEquiv_pullbackAdjPushforwardModules_of_eq
         f.toRingedToposModulesHom_eq_toModulesHom G F
@@ -343,9 +343,9 @@ theorem homEquiv_pullbackAdjPushforwardModules (u : (f.toModulesHom.pullbackModu
 /-- **The two spellings of the Stacks 03D7 adjunction transpose back the same way**, the
 statement of `AlgebraicGeometry.RingedToposHom.homEquiv_pullbackAdjPushforwardModules` for the
 inverse transposition. -/
-theorem homEquiv_symm_pullbackAdjPushforwardModules
-    (v : G ⟶ (pushforwardModules f).obj F) :
-    ((pullbackAdjPushforwardModules f).homEquiv G F).symm v =
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.homEquiv_symm_pullbackAdjPushforwardModules
+    (v : G ⟶ (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f).obj F) :
+    ((Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f).homEquiv G F).symm v =
       (eqToIso (congrArg
           (fun k ↦ Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules k)
           f.toRingedToposModulesHom_eq_toModulesHom)).inv.app G ≫
@@ -355,14 +355,14 @@ theorem homEquiv_symm_pullbackAdjPushforwardModules
             (eqToIso (congrArg
               (fun k ↦ Stacks.Sheaves.RingedToposModules.pushforwardModules k)
               f.toRingedToposModulesHom_eq_toModulesHom)).inv.app F) :=
-  (homEquiv_symm_pullbackAdjPushforwardModules_toModulesHom f G F v).trans
-    (homEquiv_symm_pullbackAdjPushforwardModules_toRingedToposModulesHom f G F
+  (Stacks.AlgebraicGeometry.RingedToposHom.homEquiv_symm_pullbackAdjPushforwardModules_toModulesHom f G F v).trans
+    (Stacks.AlgebraicGeometry.RingedToposHom.homEquiv_symm_pullbackAdjPushforwardModules_toRingedToposModulesHom f G F
       (v ≫ f.toModulesPushforwardIso.inv.app F))
 
 /-- The unit of the Stacks 03D7 adjunction for the two-field morphism of ringed topoi, as a
 transposition of the identity read through the four-field spelling. -/
-private theorem unit_app_pullbackAdjPushforwardModules_homEquiv_id :
-    (pullbackAdjPushforwardModules f).unit.app G =
+private theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.unit_app_pullbackAdjPushforwardModules_homEquiv_id :
+    (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f).unit.app G =
       (Stacks.Sheaves.RingedToposModules.pullbackAdjPushforwardModules
             f.toRingedToposModulesHom).homEquiv G
           ((Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules f.toModulesHom).obj G)
@@ -380,14 +380,14 @@ private theorem unit_app_pullbackAdjPushforwardModules_homEquiv_id :
           f.toModulesPushforwardIso.hom.app
             ((Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules
                 f.toModulesHom).obj G) :=
-  (Adjunction.homEquiv_id (pullbackAdjPushforwardModules f) G).symm.trans
-    (homEquiv_pullbackAdjPushforwardModules f G
+  (Adjunction.homEquiv_id (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f) G).symm.trans
+    (Stacks.AlgebraicGeometry.RingedToposHom.homEquiv_pullbackAdjPushforwardModules f G
       ((Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules f.toModulesHom).obj G)
       (CategoryStruct.id _))
 
 /-- That transposition of the identity, computed: the identity drops out and what is left is the
 unit of the four-field adjunction followed by its direct image of the transport. -/
-private theorem homEquiv_eqToIso_hom_app_comp_id :
+private theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.homEquiv_eqToIso_hom_app_comp_id :
     (Stacks.Sheaves.RingedToposModules.pullbackAdjPushforwardModules
           f.toRingedToposModulesHom).homEquiv G
         ((Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules f.toModulesHom).obj G)
@@ -423,8 +423,8 @@ the four-field spelling.** It is the unit of the modules development's adjunctio
 `AlgebraicGeometry.RingedToposHom.toRingedToposModulesHom`, followed by the direct image of the
 transport of the left adjoints and then by the transport of the right adjoints and the
 comparison of the two direct images. -/
-theorem unit_app_pullbackAdjPushforwardModules :
-    (pullbackAdjPushforwardModules f).unit.app G =
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.unit_app_pullbackAdjPushforwardModules :
+    (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f).unit.app G =
       (Stacks.Sheaves.RingedToposModules.pullbackAdjPushforwardModules
           f.toRingedToposModulesHom).unit.app G ≫
         (Stacks.Sheaves.RingedToposModules.pushforwardModules
@@ -440,7 +440,7 @@ theorem unit_app_pullbackAdjPushforwardModules :
           f.toModulesPushforwardIso.hom.app
             ((Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules
                 f.toModulesHom).obj G) :=
-  (unit_app_pullbackAdjPushforwardModules_homEquiv_id f G).trans
+  (Stacks.AlgebraicGeometry.RingedToposHom.unit_app_pullbackAdjPushforwardModules_homEquiv_id f G).trans
     ((congrArg
         (fun z ↦ z ≫ (eqToIso (congrArg
               (fun k ↦ Stacks.Sheaves.RingedToposModules.pushforwardModules k)
@@ -450,7 +450,7 @@ theorem unit_app_pullbackAdjPushforwardModules :
             f.toModulesPushforwardIso.hom.app
               ((Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules
                   f.toModulesHom).obj G))
-        (homEquiv_eqToIso_hom_app_comp_id f G)).trans
+        (Stacks.AlgebraicGeometry.RingedToposHom.homEquiv_eqToIso_hom_app_comp_id f G)).trans
       (Category.assoc
         ((Stacks.Sheaves.RingedToposModules.pullbackAdjPushforwardModules
           f.toRingedToposModulesHom).unit.app G)

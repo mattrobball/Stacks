@@ -112,7 +112,7 @@ theorem supportOfFamily_baseChangeFamily_subset {X S S' : Scheme.{u}} (f : X ⟶
       pullback.fst f g ⁻¹' supportOfFamily f α := by
   intro x hx
   obtain ⟨t, y, hy, rfl⟩ := (mem_supportOfFamily _ _ _).1 hx
-  let m := restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t
+  let m := AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t
   have hsupport : Function.support
       (⇑(baseChangeFamily f g r α t : AlgebraicCycle ((pullback.snd f g).fiber t) ℤ)) ⊆
       m ⁻¹' tsupport (α (g t) : AlgebraicCycle (f.fiber (g t)) ℤ) := by
@@ -124,7 +124,7 @@ theorem supportOfFamily_baseChangeFamily_subset {X S S' : Scheme.{u}} (f : X ⟶
   exact (mem_supportOfFamily f α _).2 ⟨g t, m y,
     closure_minimal hsupport ((isClosed_tsupport _).preimage m.continuous) hy,
     congrArg (fun q : (pullback.snd f g).fiber t ⟶ X => q y)
-      (restrictedFiberMap_fiberι f (pullback.snd f g) (pullback.fst f g) g pullback.condition t)⟩
+      (AlgebraicGeometry.restrictedFiberMap_fiberι f (pullback.snd f g) (pullback.fst f g) g pullback.condition t)⟩
 
 /-! ### Proper relative cycles -/
 
@@ -134,13 +134,13 @@ relative `r`-cycle with this property is a *proper relative cycle*. -/
 @[stacks 0H61 "the predicate"]
 def IsProperRelativeCycle {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (r : ℕ)
     (α : FamilyOfCycles f r) : Prop :=
-  ∃ W : Closeds X, supportOfFamily f α ⊆ (W : Set X) ∧ IsProperOver f W
+  ∃ W : Closeds X, supportOfFamily f α ⊆ (W : Set X) ∧ AlgebraicGeometry.IsProperOver f W
 
 /-- The zero family is a proper relative cycle: its support is empty, and the empty closed
 subset is proper over the base. -/
 theorem isProperRelativeCycle_zero {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
     (r : ℕ) : IsProperRelativeCycle f r (0 : FamilyOfCycles f r) :=
-  ⟨⊥, by simp, isProperOver_bot f⟩
+  ⟨⊥, by simp, AlgebraicGeometry.isProperOver_bot f⟩
 
 /-- A sum of two families with proper support has proper support: the support of the sum lies in
 the union of the two supports, and a union of two closed subsets proper over the base is proper
@@ -150,7 +150,7 @@ theorem isProperRelativeCycle_add {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFin
     (hβ : IsProperRelativeCycle f r β) : IsProperRelativeCycle f r (α + β) := by
   obtain ⟨W, hW, hWproper⟩ := hα
   obtain ⟨V, hV, hVproper⟩ := hβ
-  refine ⟨W ⊔ V, ?_, isProperOver_sup f W V hWproper hVproper⟩
+  refine ⟨W ⊔ V, ?_, AlgebraicGeometry.isProperOver_sup f W V hWproper hVproper⟩
   refine (supportOfFamily_add_subset f α β).trans ?_
   exact Set.union_subset_union hW hV
 
@@ -201,7 +201,7 @@ theorem isProperRelativeCycle_baseChangeFamily_of_isProperRelativeCycle {X S S' 
   obtain ⟨W, hW, hWproper⟩ := hα
   refine ⟨W.preimage (pullback.fst f g).continuous, ?_, ?_⟩
   · exact (supportOfFamily_baseChangeFamily_subset f g r α).trans (Set.preimage_mono hW)
-  · exact isProperOver_preimage_baseChange (pullback.fst f g) (pullback.snd f g) f g
+  · exact AlgebraicGeometry.isProperOver_preimage_baseChange (pullback.fst f g) (pullback.snd f g) f g
       (IsPullback.of_hasPullback f g) W hWproper
 
 /-- **Stacks Project, Lemma 0H62.** Let `S` be locally Noetherian, let `f : X ⟶ S` be locally of

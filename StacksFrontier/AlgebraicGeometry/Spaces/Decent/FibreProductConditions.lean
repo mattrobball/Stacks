@@ -59,15 +59,17 @@ the reasonable case of Stacks 0ABY,
 * [Stacks Project, Tag 0ABZ](https://stacks.math.columbia.edu/tag/0ABZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Conditions (1) and (4) of Stacks 03JU at a point -/
 
@@ -100,7 +102,7 @@ of `Z ×_Y X` by Stacks 0ABY. -/
 theorem isDecentSpace_pullback (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (hZ : IsAlgebraicSpace B S hS Z) (f : X ⟶ Y) (g : Z ⟶ Y)
     (hXdec : IsDecentSpace B S hS X) (hZdec : IsDecentSpace B S hS Z) :
-    IsDecentSpace B S hS (pullback f g) :=
+    IsDecentSpace B S hS (Limits.pullback f g) :=
   isDecentSpace_of_iso B S hS (pullbackSymmetry g f)
     (isDecentSpace_of_isDecent B S hS (isAlgebraicSpace_pullback B S hS g f hZ hX hY) hZ
       (pullback.fst g f) hZdec
@@ -116,7 +118,7 @@ the base change gives reasonableness of `Z ×_Y X` by Stacks 0ABY. -/
 theorem isReasonableSpace_pullback (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (hZ : IsAlgebraicSpace B S hS Z) (f : X ⟶ Y) (g : Z ⟶ Y)
     (hXr : IsReasonableSpace B S hS X) (hZr : IsReasonableSpace B S hS Z) :
-    IsReasonableSpace B S hS (pullback f g) :=
+    IsReasonableSpace B S hS (Limits.pullback f g) :=
   isReasonableSpace_of_iso B S hS (pullbackSymmetry g f)
     (isReasonableSpace_of_isReasonable B S hS
       (isAlgebraicSpace_pullback B S hS g f hZ hX hY) hZ (pullback.fst g f) hZr
@@ -134,8 +136,8 @@ theorem hasFiniteRelationFibersAtEveryPoint_pullback (hX : IsAlgebraicSpace B S 
     (hY : IsAlgebraicSpace B S hS Y) (hZ : IsAlgebraicSpace B S hS Z) (f : X ⟶ Y) (g : Z ⟶ Y)
     (hXβ : HasFiniteRelationFibersAtEveryPoint B S hS X)
     (hZβ : HasFiniteRelationFibersAtEveryPoint B S hS Z) :
-    HasFiniteRelationFibersAtEveryPoint B S hS (pullback f g) := by
-  have hP : IsAlgebraicSpace B S hS (pullback g f) :=
+    HasFiniteRelationFibersAtEveryPoint B S hS (Limits.pullback f g) := by
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback g f) :=
     isAlgebraicSpace_pullback B S hS g f hZ hX hY
   -- Stacks 0ABX: `f` has property `(β)`, and Stacks 03L0: so does its base change to `Z`.
   have hbc : HasPropertyBeta B S hS (pullback.fst g f) :=
@@ -144,8 +146,8 @@ theorem hasFiniteRelationFibersAtEveryPoint_pullback (hX : IsAlgebraicSpace B S 
         (hasFiniteRelationFiberAt_iff_hasMonomorphicFieldRepresentative B S hS hX x).mp
           (hXβ x))
   -- Stacks 0ABY, in the form of condition (4) of Stacks 03JU on `Z` and on the base changes.
-  have hmono : ∀ w : points B S hS (pullback g f),
-      HasMonomorphicFieldRepresentative B S hS (pullback g f) w :=
+  have hmono : ∀ w : points B S hS (Limits.pullback g f),
+      HasMonomorphicFieldRepresentative B S hS (Limits.pullback g f) w :=
     hasMonomorphicFieldRepresentative_of_target_of_baseChange B S hS (pullback.fst g f)
       (fun z ↦ (hasFiniteRelationFiberAt_iff_hasMonomorphicFieldRepresentative B S hS hZ z).mp
         (hZβ z))
@@ -160,3 +162,4 @@ end FibreProduct
 end AlgebraicGeometry.Space
 
 end
+end Stacks

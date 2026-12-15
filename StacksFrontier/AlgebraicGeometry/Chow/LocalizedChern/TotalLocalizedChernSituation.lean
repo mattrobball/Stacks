@@ -40,7 +40,7 @@ classes of Remark 0GUK.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory StrictlyPerfect
+open AlgebraicGeometry CategoryTheory _root_.Stacks.StrictlyPerfect
 
 universe u
 

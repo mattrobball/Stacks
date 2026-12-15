@@ -62,21 +62,23 @@ The module universe is pinned to the universe of the schemes because that is whe
 * [Stacks Project, Tag 03BZ](https://stacks.math.columbia.edu/tag/03BZ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 attribute [local instance] AlgebraicGeometry.Space.pointTopology
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-! ### The support of a section lies over the support of the module -/
 
@@ -183,7 +185,7 @@ and its inclusion is quasi-compact, `X` being Noetherian; `𝒢'` is then cohere
 and `𝒢` by Stacks 07UC. -/
 @[stacks 07UP]
 theorem exists_shortExact_coherent_supportOfSheaf_subset
-    (hTop : B.Contains (⊤_ Scheme.{u})) (hN : IsNoetherian B S hS hTop X.obj)
+    (hTop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hN : IsNoetherian B S hS hTop X.obj)
     (F : Modules.{u, u} B S hS X.obj X.property) (hF : IsCoherent B S hS X.obj X.property F)
     (Z Z' : Set (points B S hS X.obj)) (hZ : IsClosed Z) (hZ' : IsClosed Z')
     (hsupp : supportOfSheaf B S hS X.obj (moduleAddSheaf B S hS X.obj X.property F) = Z ∪ Z') :
@@ -193,7 +195,7 @@ theorem exists_shortExact_coherent_supportOfSheaf_subset
         supportOfSheaf B S hS X.obj (moduleAddSheaf B S hS X.obj X.property G') ⊆ Z' ∧
         supportOfSheaf B S hS X.obj (moduleAddSheaf B S hS X.obj X.property G) ⊆ Z := by
   have : Fact (HasEtaleLocalProperty B S hS X.obj
-    (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨hN.2.2⟩
+    (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨hN.2.2⟩
   have hO : IsOpenSubspace B S hS (openSubspaceOfPoints B S hS X.obj Z'ᶜ) :=
     isOpenSubspace_openSubspaceOfPoints B S hS X.property Z'ᶜ hZ'.isOpen_compl
   have hqc := isQuasicoherentOnSite_supportedSectionsSubmodule B S hS X.property F
@@ -217,3 +219,4 @@ theorem exists_shortExact_coherent_supportOfSheaf_subset
 end AlgebraicGeometry.Space
 
 end
+end Stacks

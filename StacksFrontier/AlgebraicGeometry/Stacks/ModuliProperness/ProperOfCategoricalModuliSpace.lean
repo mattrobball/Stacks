@@ -21,15 +21,17 @@ Theorem 0DUT", is read for every categorical moduli space of `𝒳`.
   the induced morphism `M ⟶ Y` is proper, as soon as `p` is.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Properness of `M ⟶ Y` for every categorical moduli space, from one that is a universal
 homeomorphism.** Let `p : 𝒳 ⟶ Y` be a proper 1-morphism from an algebraic stack to an algebraic
@@ -69,3 +71,4 @@ theorem isProper_of_isCategoricalModuliSpace_of_isProper_comp
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

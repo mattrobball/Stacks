@@ -27,9 +27,10 @@ All in the namespace `AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTw
 * [Stacks Project, Tag 0D2Z](https://stacks.math.columbia.edu/tag/0D2Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 
 universe u m
@@ -38,13 +39,14 @@ attribute [local instance 5000] AlgebraicGeometry.Space.SmallEtale.instHasSheafi
   AlgebraicGeometry.Space.SmallEtale.instWEqualsLocallyBijective
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
+open scoped _root_.AlgebraicGeometry
 
 section Generic
 
 /-- The degree-`n` components of `pointPsi` over sites `B₁` and `B₂ = B₁` are heterogeneously equal
 for heterogeneously equal data. -/
 theorem pointPsi_app_heq_of_site {B₁ B₂ : BigFppfSite.{u}} (hB : B₁ = B₂)
-    {S₁ S₂ : Scheme.{u}} (hSS : S₁ = S₂) {hS₁ : B₁.Contains S₁} {hS₂ : B₂.Contains S₂}
+    {S₁ S₂ : AlgebraicGeometry.Scheme.{u}} (hSS : S₁ = S₂) {hS₁ : B₁.Contains S₁} {hS₂ : B₂.Contains S₂}
     {X₁ Y₁ : AlgebraicSpaces B₁ S₁ hS₁} {f₁ : X₁ ⟶ Y₁}
     {A₁ : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B₁ S₁ hS₁ Y₁)}
     {L₁ : SheafOfModules.{u}
@@ -88,7 +90,7 @@ theorem pointPsi_app_heq_of_site {B₁ B₂ : BigFppfSite.{u}} (hB : B₁ = B₂
 sites `B₁` and `B₂ = B₁` are heterogeneously equal for heterogeneously equal object, source, target
 and `g`. -/
 theorem quasicoherentHomMk_heq_of_site {B₁ B₂ : BigFppfSite.{u}} (hB : B₁ = B₂)
-    {S₁ S₂ : Scheme.{u}} (hSS : S₁ = S₂) {hS₁ : B₁.Contains S₁} {hS₂ : B₂.Contains S₂}
+    {S₁ S₂ : AlgebraicGeometry.Scheme.{u}} (hSS : S₁ = S₂) {hS₁ : B₁.Contains S₁} {hS₂ : B₂.Contains S₂}
     {T₁ : BigFppfOver B₁ S₁ hS₁} {T₂ : BigFppfOver B₂ S₂ hS₂}
     {M₁ N₁ : (SheafOfModules.isQuasicoherent
       ((BigFppfOver.toScheme B₁ S₁ hS₁).obj T₁).ringCatSheaf).FullSubcategory}
@@ -158,3 +160,4 @@ theorem clauseOnePoint_of_overSitePointSquare (hcomp : _) (hsite : _) (hTZ : _) 
 end AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
 
 end
+end Stacks

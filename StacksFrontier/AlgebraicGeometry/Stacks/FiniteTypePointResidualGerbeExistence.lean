@@ -79,11 +79,13 @@ factorization statement asks for is the identity.
 * [Stacks Project, Tag 06Q2](https://stacks.math.columbia.edu/tag/06Q2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -91,7 +93,7 @@ attribute [local instance] Space.isFlat_isStableUnderBaseChange
   Space.isLocallyOfFinitePresentation_isStableUnderBaseChange
   Space.isLocallyOfFiniteType_isStableUnderBaseChange
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The quotient presentation of a locally-of-finite-type field-valued point, proved.** Every
 1-morphism `u` to an algebraic stack over `S` from the algebraic stack of the spectrum of a field
@@ -190,3 +192,4 @@ theorem isFiniteTypePoint_tfae_unconditional (𝒳 : AlgebraicStacks.{u, w} B S 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -39,12 +39,12 @@ universe u
 namespace Stacks.RigidifiedPicard
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [SmoothOfRelativeDimension 1 f] [IsProper f] [GeometricallyIrreducible f]
+  [SmoothOfRelativeDimension 1 f] [IsProper f] [AlgebraicGeometry.GeometricallyIrreducible f]
   {B₀ : Over (Spec (.of k))} (L₀ : (bc f B₀).Modules)
   (hL₀ : Stacks.SheafOfModules.IsInvertible (bc f B₀).presheaf (bc f B₀).ringCatSheaf.property L₀)
   {n : ℕ} (e : Fin n → Γ(L₀, ⊤)) {V : B₀.left.Opens} (hbasis : IsSectionBasis f L₀ e V)
 
-omit [SmoothOfRelativeDimension 1 f] [IsProper f] [GeometricallyIrreducible f] in
+omit [SmoothOfRelativeDimension 1 f] [IsProper f] [AlgebraicGeometry.GeometricallyIrreducible f] in
 /-- `∑ (u cᵢ) eᵢ = u · ∑ cᵢ eᵢ`. -/
 theorem abelSection_smul {T : Over (Spec (.of k))} (v : T ⟶ B₀) (c : Fin n → Γ(T.left, ⊤))
     (a : Γ(T.left, ⊤)) :
@@ -61,7 +61,7 @@ namespace Stacks.RigidifiedPicard
 open Stacks.Picard
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [SmoothOfRelativeDimension 1 f] [IsProper f] [GeometricallyIrreducible f]
+  [SmoothOfRelativeDimension 1 f] [IsProper f] [AlgebraicGeometry.GeometricallyIrreducible f]
   {B₀ : Over (Spec (.of k))} (L₀ : (bc f B₀).Modules)
   (hL₀ : Stacks.SheafOfModules.IsInvertible (bc f B₀).presheaf (bc f B₀).ringCatSheaf.property L₀)
   {n : ℕ} (e : Fin n → Γ(L₀, ⊤)) {V : B₀.left.Opens} (hbasis : IsSectionBasis f L₀ e V)
@@ -85,7 +85,7 @@ private theorem isInvertible_sheaf_pullback
   (Stacks.InvertiblePullback.stacksIsInvertible_iff_algebraicGeometryIsInvertible _ _ _).mp
     (Stacks.RingedSpace.modulePullback_isInvertible_of (bcMap f v).toLRSHom.toShHom L₀ hL₀)
 
-omit [SmoothOfRelativeDimension 1 f] [IsProper f] [GeometricallyIrreducible f] in
+omit [SmoothOfRelativeDimension 1 f] [IsProper f] [AlgebraicGeometry.GeometricallyIrreducible f] in
 include hbasis in
 /-- **A divisor of the class of `v^*L₀` is the zero scheme of some `∑ cᵢ eᵢ`**, the `cᵢ` having no
 common zero, over an affine `T` mapping into `V`. -/
@@ -111,14 +111,14 @@ theorem exists_abelSection_zeroScheme_eq {T : Over (Spec (.of k))} [IsAffine T.l
     hcl.trans (pullbackClass_classOf (bcMap f v).toLRSHom.toShHom L₀ hL₀)
   obtain ⟨φ⟩ := (Stacks.SheafOfModules.picardClass_eq_iff _ _ _ _
     (Stacks.Divisors.isInvertible_invertibleSheaf_picard D) hM).1 hclM
-  obtain ⟨s, -, hsZ⟩ := exists_isRegularSection_zeroScheme_eq D M φ
+  obtain ⟨s, -, hsZ⟩ := AlgebraicGeometry.exists_isRegularSection_zeroScheme_eq D M φ
   obtain ⟨c, hc⟩ := (hbasis v.left hv (bcProj f T) (bcMap f v) (bcMap_isPullback_proj f v)).2
     (s.eval (op ⊤))
   have hcs : abelSection f L₀ e v c = s.eval (op ⊤) := hc
   refine ⟨c, fun t => ?_, hcs ▸ hsZ⟩
   by_contra h
   push Not at h
-  have hne0 : pullbackGlobalSections ((bcProj f T).fiberι t) M (s.eval (op ⊤)) ≠ 0 := by
+  have hne0 : AlgebraicGeometry.pullbackGlobalSections ((bcProj f T).fiberι t) M (s.eval (op ⊤)) ≠ 0 := by
     have := hne t
     refine Stacks.Divisors.ne_zero_of_isEffectiveCartierDivisor_zeroScheme _ _ ?_
     convert hfib t using 2
@@ -134,7 +134,7 @@ theorem exists_abelSection_zeroScheme_eq {T : Over (Spec (.of k))} [IsAffine T.l
   simp only [hzero, map_zero, zero_smul, Finset.sum_const_zero] at hsum
   have hinj : Function.Injective (Scheme.Modules.Hom.app
       ((Scheme.Modules.pullbackComp ((bcProj f T).fiberι t) (bcMap f v)).hom.app L₀) ⊤) :=
-    Function.LeftInverse.injective (Scheme.Modules.app_inv_app
+    Function.LeftInverse.injective (AlgebraicGeometry.Scheme.Modules.app_inv_app
       ((Scheme.Modules.pullbackComp ((bcProj f T).fiberι t) (bcMap f v)).app L₀) ⊤)
   exact hinj (hsum.trans (map_zero _).symm)
 
@@ -145,7 +145,7 @@ namespace Stacks.RigidifiedPicard
 open Stacks.Picard
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [SmoothOfRelativeDimension 1 f] [IsProper f] [GeometricallyIrreducible f]
+  [SmoothOfRelativeDimension 1 f] [IsProper f] [AlgebraicGeometry.GeometricallyIrreducible f]
   {B₀ : Over (Spec (.of k))} (L₀ : (bc f B₀).Modules)
   (hL₀ : Stacks.SheafOfModules.IsInvertible (bc f B₀).presheaf (bc f B₀).ringCatSheaf.property L₀)
   {n : ℕ} (e : Fin n → Γ(L₀, ⊤)) {V : B₀.left.Opens} (hbasis : IsSectionBasis f L₀ e V)
@@ -180,7 +180,7 @@ include hL₀ hbasis in
 theorem isRegularSection_abelSection {T : Over (Spec (.of k))} (v : T ⟶ B₀)
     (hv : Set.range v.left ⊆ V) (c : Fin n → Γ(T.left, ⊤))
     (hc : ∀ t, ∃ i, t ∈ T.left.basicOpen (c i)) :
-    IsRegularSection (bc f T).sheaf.obj (bc f T).ringCatSheaf.property
+    AlgebraicGeometry.IsRegularSection (bc f T).sheaf.obj (bc f T).ringCatSheaf.property
       (Stacks.Divisors.sectionsOfTop _ (abelSection f L₀ e v c)) := by
   have := isInvertible_sheaf_of_stacks f L₀ hL₀
   have := isInvertible_sheaf_pullback f L₀ hL₀ v
@@ -188,9 +188,9 @@ theorem isRegularSection_abelSection {T : Over (Spec (.of k))} (v : T ⟶ B₀)
   have : SmoothOfRelativeDimension 1 (bcProj f T) :=
     (smoothOfRelativeDimension_isStableUnderBaseChange 1).of_isPullback
       (IsPullback.of_hasPullback f T.hom) inferInstance
-  refine (isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection _ _ _).1 ?_
+  refine (AlgebraicGeometry.isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection _ _ _).1 ?_
   rw [Stacks.Divisors.sectionsOfTop_eval_top]
-  exact (isRelativeEffectiveCartierDivisor_zeroScheme_of_ne_zero (bcProj f T)
+  exact (AlgebraicGeometry.isRelativeEffectiveCartierDivisor_zeroScheme_of_ne_zero (bcProj f T)
     (isIntegral_curveFibre f T) _ _
     (pullbackGlobalSections_fiberι_abelSection_ne_zero f L₀ e hbasis v hv c hc)).1
 
@@ -205,12 +205,12 @@ theorem exists_app_top_eq_bcProj_appTop_smul {T : Over (Spec (.of k))} [IsAffine
       (structureSheafRing (bc f T).toRingedSpace).property
       ((Scheme.Modules.pullback (bcMap f v)).obj L₀) :=
     Stacks.RingedSpace.modulePullback_isInvertible_of (bcMap f v).toLRSHom.toShHom L₀ hL₀
-  obtain ⟨r, hr⟩ := exists_app_top_eq_smul_of_isInvertible _ φ
+  obtain ⟨r, hr⟩ := AlgebraicGeometry.exists_app_top_eq_smul_of_isInvertible _ φ
   have : Smooth f := SmoothOfRelativeDimension.smooth 1 f
-  have : GeometricallyReduced f := geometricallyReduced_of_smooth f
-  have : GeometricallyIntegral f :=
+  have : AlgebraicGeometry.GeometricallyReduced f := AlgebraicGeometry.geometricallyReduced_of_smooth f
+  have : AlgebraicGeometry.GeometricallyIntegral f :=
     GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible f
-  have := isIso_appTop_snd_of_geometricallyIntegral k f T.hom
+  have := AlgebraicGeometry.isIso_appTop_snd_of_geometricallyIntegral k f T.hom
     (IsPullback.of_hasPullback f T.hom)
   obtain ⟨a, rfl⟩ := (ConcreteCategory.bijective_of_isIso (bcProj f T).appTop).2 r
   exact ⟨a, hr⟩
@@ -231,9 +231,9 @@ theorem exists_unit_of_zeroScheme_abelSection_eq {T : Over (Spec (.of k))} [IsAf
   have := isInvertible_sheaf_of_stacks f L₀ hL₀
   set M := (Scheme.Modules.pullback (bcMap f v)).obj L₀
   have := isInvertible_sheaf_pullback f L₀ hL₀ v
-  let P : RegularSectionPair (bc f T) :=
+  let P : AlgebraicGeometry.RegularSectionPair (bc f T) :=
     ⟨M, inferInstance, _, isRegularSection_abelSection f L₀ hL₀ e hbasis v hv c hc⟩
-  let Q : RegularSectionPair (bc f T) :=
+  let Q : AlgebraicGeometry.RegularSectionPair (bc f T) :=
     ⟨M, inferInstance, _, isRegularSection_abelSection f L₀ hL₀ e hbasis v hv c' hc'⟩
   have hz : P.zeroScheme = Q.zeroScheme := by
     change Stacks.Divisors.zeroScheme _ M
@@ -242,9 +242,9 @@ theorem exists_unit_of_zeroScheme_abelSection_eq {T : Over (Spec (.of k))} [IsAf
         ((Stacks.Divisors.sectionsOfTop M (abelSection f L₀ e v c')).eval (op ⊤))
     rwa [Stacks.Divisors.sectionsOfTop_eval_top, Stacks.Divisors.sectionsOfTop_eval_top]
   have hPQ : P.classOf = Q.classOf :=
-    (effectiveCartierDivisor_equiv_regularSectionClass _).symm.injective (Subtype.ext hz)
+    (AlgebraicGeometry.effectiveCartierDivisor_equiv_regularSectionClass _).symm.injective (Subtype.ext hz)
   obtain ⟨β, hβ⟩ : P.IsIsomorphic Q := Quotient.exact hPQ
-  have hβs := (Scheme.Modules.unitHomEquiv_symm_comp_eq_iff P.s Q.s β.hom).mp hβ
+  have hβs := (AlgebraicGeometry.Scheme.Modules.unitHomEquiv_symm_comp_eq_iff P.s Q.s β.hom).mp hβ
   have hβtop : Scheme.Modules.Hom.app β.hom ⊤ (abelSection f L₀ e v c) =
       abelSection f L₀ e v c' := by
     have := congrArg (fun z : M.sections => z.eval (op ⊤)) hβs
@@ -262,7 +262,7 @@ theorem exists_unit_of_zeroScheme_abelSection_eq {T : Over (Spec (.of k))} [IsAf
   have hceq : c = fun i => a' * c' i := by
     refine hinj ?_
     change abelSection f L₀ e v c = abelSection f L₀ e v (fun i => a' * c' i)
-    rw [abelSection_smul, ← hr', ← hβtop, Scheme.Modules.app_inv_app]
+    rw [abelSection_smul, ← hr', ← hβtop, AlgebraicGeometry.Scheme.Modules.app_inv_app]
   have hone : a' * a = 1 := eq_one_of_forall_mul_eq_self_of_span_eq_top
     (span_range_eq_top_of_forall_mem_basicOpen c hc) fun i => by
       have hi := congrFun hceq i
@@ -302,10 +302,10 @@ theorem zeroScheme_abelSection_comp {T T' : Over (Spec (.of k))} (a : T' ⟶ T) 
   have key : ∀ (b₁ b₂ : bc f T' ⟶ bc f B₀) (_ : b₁ = b₂),
       Stacks.Divisors.zeroScheme (bc f T') ((Scheme.Modules.pullback b₁).obj L₀)
         (∑ i, ((bcProj f T').appTop (a.left.appTop (c i)) : Γ(bc f T', ⊤)) •
-          pullbackGlobalSections b₁ L₀ (e i)) =
+          AlgebraicGeometry.pullbackGlobalSections b₁ L₀ (e i)) =
       Stacks.Divisors.zeroScheme (bc f T') ((Scheme.Modules.pullback b₂).obj L₀)
         (∑ i, ((bcProj f T').appTop (a.left.appTop (c i)) : Γ(bc f T', ⊤)) •
-          pullbackGlobalSections b₂ L₀ (e i)) := by
+          AlgebraicGeometry.pullbackGlobalSections b₂ L₀ (e i)) := by
     rintro _ _ rfl
     rfl
   refine (key _ _ (bcMap_comp f a v)).trans ?_

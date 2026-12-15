@@ -66,12 +66,14 @@ resolution `U ↦ ULift (P'_n(U))`, the comparison map being inverted by sheafif
 * [Stacks Project, Tag 08T2](https://stacks.math.columbia.edu/tag/08T2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
-open AlgebraicGeometry.SheafOfModules (commRingCatULift)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (commRingCatULift)
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe u v w w'
 
@@ -567,28 +569,30 @@ end Lift
 end CategoryTheory.Sheaf
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 universe u
 
 /-- The universe lift of sheaves of `𝒪_X`-modules on the Zariski site of a scheme, to sections
 in the next universe, is additive. -/
-theorem liftTargetModules_zariski_additive (X : Scheme.{u}) :
+theorem liftTargetModules_zariski_additive (X : AlgebraicGeometry.Scheme.{u}) :
     (CategoryTheory.Sheaf.liftTargetModules.{u, u, u, u + 1} (Opens.grothendieckTopology ↥X)
-      X.zariskiRingedTopos.O).Additive :=
+      (zariskiRingedTopos X).O).Additive :=
   CategoryTheory.Sheaf.liftTargetModules_additive.{u, u, u, u + 1} _ _
 
 attribute [local instance] AlgebraicGeometry.Scheme.liftTargetModules_zariski_additive
 
 namespace Hom
+open scoped _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- **The lift of the cotangent complex of a morphism of schemes.** For a morphism of schemes
 `f : X ⟶ Y`, raising the universe of the sections of the cotangent complex `L_{X/Y}` of Tag 08T2
 by one gives the cotangent complex, on the Zariski site of `X`, of the structure map
 `f⁻¹𝒪_Y ⟶ 𝒪_X` with its sections raised to the next universe. -/
-noncomputable def cotangentComplexULiftIso {X Y : Scheme.{u}} (f : X ⟶ Y) :
+noncomputable def cotangentComplexULiftIso {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
     ((CategoryTheory.Sheaf.liftTargetModules.{u, u, u, u + 1} (Opens.grothendieckTopology ↥X)
-        X.zariskiRingedTopos.O).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-          f.cotangentComplex ≅
+        (zariskiRingedTopos X).O).mapHomologicalComplex (ComplexShape.up ℤ)).obj
+          (cotangentComplex f) ≅
       CategoryTheory.Sheaf.cotangentComplex.{u, u, u + 1} (Opens.grothendieckTopology ↥X)
         ((sheafCompose (Opens.grothendieckTopology ↥X) commRingCatULift.{u, u + 1}).map
           (zariskiRingedToposHom f).fSharpInverseImage) :=
@@ -600,3 +604,4 @@ end Hom
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

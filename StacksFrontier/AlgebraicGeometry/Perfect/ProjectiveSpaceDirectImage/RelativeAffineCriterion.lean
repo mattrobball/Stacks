@@ -28,13 +28,15 @@ sheafification of that complex.
 * [Stacks Project, Tag 06Z0](https://stacks.math.columbia.edu/tag/06Z0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -47,22 +49,23 @@ sheafification of `RΓ(Spec R, E)`; representing the latter by a bounded above c
 finite free modules, `E` is isomorphic to the termwise sheafification of `N`, which is
 pseudo-coherent by [Stacks, Tag 08E7]. -/
 theorem isPseudoCoherent_of_isPseudoCoherent_derivedGlobalSectionsOver_spec
-    (R : CommRingCat.{u}) (E : DerivedCategory (Spec R).Modules)
-    (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor (Spec R).Modules i).obj E).IsQuasicoherent)
+    (R : CommRingCat.{u}) (E : DerivedCategory (AlgebraicGeometry.Spec R).Modules)
+    (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules i).obj E).IsQuasicoherent)
     (h : StacksDraft.PseudoCoherence.IsPseudoCoherent
-      ((derivedGlobalSectionsOver (𝟙 (Spec R))).obj E)) :
-    RingedSpace.IsPseudoCoherent (X := (Spec R).toRingedSpace) E := by
+      ((derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec R))).obj E)) :
+    RingedSpace.IsPseudoCoherent (X := (AlgebraicGeometry.Spec R).toRingedSpace) E := by
   obtain ⟨N, hN, ⟨e⟩⟩ := h
   have hcounit := derivedTildeGlobalSectionsAdjunction_counit_isIso R ⟨E, hE⟩
-  have hpc : RingedSpace.IsPseudoCoherent (X := (Spec R).toRingedSpace)
+  have hpc : RingedSpace.IsPseudoCoherent (X := (AlgebraicGeometry.Spec R).toRingedSpace)
       (DerivedCategory.Q.obj (Stacks.AffineTilde.tildeComplex N)) :=
     Stacks.AffineTilde.isPseudoCoherent_tildeComplex N ⟨N, hN, ⟨Iso.refl _⟩⟩
-  refine RingedSpace.IsPseudoCoherent.of_iso (X := (Spec R).toRingedSpace) hpc ?_
+  refine RingedSpace.IsPseudoCoherent.of_iso (X := (AlgebraicGeometry.Spec R).toRingedSpace) hpc ?_
   exact ((derivedTildeFactors R).app N).symm ≪≫
-    (derivedTilde R ⋙ (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-      (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι).mapIso e ≪≫
+    (derivedTilde R ⋙ (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+      (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).ι).mapIso e ≪≫
     @asIso _ _ _ _ ((derivedTildeGlobalSectionsAdjunction R).val.counit.app E) hcounit
 
 end AlgebraicGeometry
 
 end
+end Stacks

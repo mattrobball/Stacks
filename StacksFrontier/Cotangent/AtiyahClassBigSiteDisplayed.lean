@@ -97,16 +97,18 @@ defined with it, are in `StacksFrontier/Cotangent/AtiyahClassBigSiteCanonical.le
 * [Stacks Project, Tag 064K](https://stacks.math.columbia.edu/tag/064K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory.Pretriangulated
 open CochainComplex.DerivedTensor
 open Stacks.ChaoticSite.ModuleValued
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 attribute [local instance 2000] HasDerivedCategory.standard
 
@@ -168,7 +170,7 @@ being K-flat. This is the step the source calls "the flatness of the terms of `L
 the coefficients of the site's own ringed point. -/
 theorem nonempty_moduleLiftCotangentComplexDerivedTensorModule_iso :
     Nonempty (atiyahDisplayedObj₁ A B M ≅
-      DerivedCategory.Q.obj (tensorObj (atiyahModuleSingleComplex A B M)
+      DerivedCategory.Q.obj (MonoidalCategory.tensorObj (atiyahModuleSingleComplex A B M)
         (moduleLiftCotangentComplex A B))) :=
   (Stacks.DerivedTensor.nonempty_derivedTensor_iso_tensor_of_kFlat_right
       (ULift.{u + 1} (B : Type u)) (atiyahModuleSingleComplex A B M)
@@ -283,3 +285,4 @@ theorem exists_atiyahDisplayedClass_mem_distinguished :
 end CommAlgCat
 
 end
+end Stacks

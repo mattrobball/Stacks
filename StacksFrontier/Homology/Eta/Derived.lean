@@ -124,7 +124,7 @@ end HomologyColimit
 
 /-- Every cochain complex of `R`-modules receives a quasi-isomorphism from a cochain
 complex all of whose terms are flat. -/
-theorem exists_flatTerms_resolution {R : Type ur} [CommRing R]
+theorem _root_.Stacks.EtaFlatResolution.exists_flatTerms_resolution {R : Type ur} [CommRing R]
     (M : CochainComplex (ModuleCat.{max ur ux} R) ℤ) :
     ∃ (K : CochainComplex (ModuleCat.{max ur ux} R) ℤ) (f : K ⟶ M),
       (∀ n : ℤ, Module.Flat R (K.X n)) ∧ QuasiIso f := by
@@ -137,7 +137,7 @@ theorem exists_flatTerms_resolution {R : Type ur} [CommRing R]
       (p : Y ⟶ X), Epi p :=
     fun X => ⟨Projective.over X, inferInstance, Projective.π X, inferInstance⟩
   obtain ⟨Q, q, g, hq, hepi, hle, hflat, -, hladder⟩ :=
-    CochainComplex.exists_sequence_quasiIso_truncLE P hsum hcover M
+    Stacks.CochainComplex.exists_sequence_quasiIso_truncLE P hsum hcover M
   let Dseq := Functor.ofSequence g
   let c := colimit.cocone Dseq
   have hc : IsColimit c := colimit.isColimit Dseq
@@ -153,11 +153,11 @@ theorem exists_flatTerms_resolution {R : Type ur} [CommRing R]
     have : HasExactColimitsOfShape ℕ (ModuleCat.{max ur ux} R) :=
       HasExactColimitsOfShape.domain_of_functor ℕ
         (forget₂ (ModuleCat.{max ur ux} R) AddCommGrpCat.{max ur ux})
-    StacksDraft.UnboundedLeftDerivedFunctor.quasiIso_of_isColimit_of_quasiIso_truncLE q hq hc α hα
+    Stacks.StacksDraft.UnboundedLeftDerivedFunctor.quasiIso_of_isColimit_of_quasiIso_truncLE q hq hc α hα
   have hterms : ∀ i : ℤ, Module.Flat R (c.pt.X i) := by
     intro i
     have ht : Module.Flat R (colimit (Dseq ⋙ HomologicalComplex.eval _ _ i) : ModuleCat R) :=
-      CochainComplex.KFlat.flat_colimit.{ur, ux} _ (fun n => by
+      Stacks.CochainComplex.KFlat.flat_colimit.{ur, ux} _ (fun n => by
         change Module.Flat R ((Q n).X i)
         have : Projective ((Q n).X i) := hflat n i
         infer_instance)
@@ -171,7 +171,7 @@ end EtaFlatResolution
 
 namespace Stacks.Eta.DerivedFunctor
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open EtaPow
 
 variable {A : Type u} [CommRing A]
@@ -699,7 +699,7 @@ noncomputable def etaCounterexampleMap (f : A) (hf : f ∈ nonZeroDivisors A) :
 
 section Counterexample
 
-open HomologicalComplex
+open _root_.HomologicalComplex
 
 private theorem eta_isZero_X (f : A)
     (M : CochainComplex (FTorsionFreeModule.{u, v} f) ℤ) (i : ℤ)
@@ -929,7 +929,7 @@ end Stacks.Eta.DerivedFunctor
 
 namespace Stacks.Eta.QuasiIsoPreservation
 
-open CategoryTheory Stacks.Eta.DerivedFunctor EtaPow
+open _root_.CategoryTheory Stacks.Eta.DerivedFunctor EtaPow
 open scoped nonZeroDivisors
 
 private noncomputable def cycleClass {R : Type*} [Ring R]
@@ -1177,7 +1177,7 @@ end Stacks.Eta.QuasiIsoPreservation
 
 namespace Stacks.Eta.DerivedDescent
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Eta.DerivedFunctor
 
 /-- The homotopy category of complexes of `f`-torsion-free modules, included into the
@@ -1231,7 +1231,7 @@ lemma isLocalization_homotopyInclusion {A : Type u} [CommRing A]
   let : P.IsTriangulated := by dsimp [P]; infer_instance
   let Φ : LocalizerMorphism (W.inverseImage P.ι) W :=
     { functor := P.ι, map := le_rfl }
-  have hW : W.IsSaturated :=
+  have hW : (CategoryTheory.MorphismProperty.IsSaturated W) :=
     (HomotopyCategory.isSaturated_subcategoryAcyclic_and_quasiIso_and_kernel_eq
       (DerivedCategory.Qh (C := ModuleCat.{max u v} A))).2.1.1
   let : W.IsCompatibleWithTriangulation := by
@@ -1257,8 +1257,8 @@ lemma isLocalization_homotopyInclusion {A : Type u} [CommRing A]
         he
         ((HomotopyCategory.quotient_map_mem_quasiIso_iff q).2 hq)⟩⟩
   have hΦ :=
-    (P.isSaturated_and_isCompatibleWithTriangulation_inverseImage_ι_and_isLocalizedEquivalence
-      W hW).2.2
+    ((CategoryTheory.ObjectProperty.isSaturated_and_isCompatibleWithTriangulation_inverseImage_ι_and_isLocalizedEquivalence P
+      W hW)).2.2
   let : Φ.IsLocalizedEquivalence := hΦ inferInstance
   let : (P.ι ⋙ DerivedCategory.Qh).IsLocalization (W.inverseImage P.ι) := by
     change (Φ.functor ⋙ DerivedCategory.Qh).IsLocalization (W.inverseImage P.ι)

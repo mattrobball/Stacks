@@ -27,16 +27,18 @@ of the diagonal along that point.
 * `AlgebraicGeometry.Stack.isLocallyOfFinitePresentation_relVertHomPresheaf`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.TensorProduct
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section RelDiag
 
@@ -88,7 +90,7 @@ theorem isLocallyOfFinitePresentation_relVertHomPresheaf
       (AlgebraicStacks.relativeDiagonal B S hS f))
     (U : BigFppfOver B S hS)
     (Y : BigFppfOver B U.left.obj U.left.property ⥤
-      TwoFibreProductOver 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor
+      CategoryTheory.TwoFibreProductOver 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor
         f.hom.hom.toFunctor)
     (hY : Y ⋙ RelProdP 𝒳.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor = Over.map U.hom) :
     Space.IsLocallyOfFinitePresentation B U.left.obj U.left.property
@@ -104,7 +106,7 @@ theorem isLocallyOfFinitePresentation_relVertHomPresheaf
     (AlgebraicStacks.twoFibreProduct B S hS f f).property _ hrep).1 hsome
   obtain ⟨G, hG, ⟨eG⟩⟩ := isAlgebraicSpace_relVertHomPresheaf_of_isAlgebraicStack.{u, u, u + 1}
     B S hS 𝒳.val 𝒴.val f.hom 𝒳.property 𝒴.property U Y hY
-  have hE := (nonempty_equivalenceOver_fst_iff 𝒴.val.isFiberedInGroupoids
+  have hE := (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.nonempty_equivalenceOver_fst_iff 𝒴.val.isFiberedInGroupoids
     𝒳.val.isFiberedInGroupoids hY f.hom.hom.w G).mpr ⟨eG⟩
   have h := hrel U Y hY G hG hE
   have h3 := (spaceProperty_algebraicSpaceMap_iff_terminal B S hS U G hG).mp h
@@ -128,7 +130,7 @@ theorem isLocallyOfFinitePresentation_terminal_of_iso
 
 section RelPair
 
-variable {B S hS} {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B S hS} {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   {Z : BigFppfOver B S hS} (F : 𝒳.val.obj ⥤ (schemeFibredCategory B S hS Z).val.obj)
   (hF : F ⋙ (schemeFibredCategory B S hS Z).val.p = 𝒳.val.p)
 
@@ -160,12 +162,12 @@ variable [𝒳.val.p.IsFibered] {V : BigFppfOver B S hS} (x₀ x₁ : 𝒳.val.p
 /-- The chosen-pullback functor of `x` on the big fppf site of `V`. -/
 noncomputable abbrev relPairCmp (x : 𝒳.val.p.Fiber V) :
     BigFppfOver B V.left.obj V.left.property ⥤ 𝒳.val.obj :=
-  Over.iteratedSliceBackward V ⋙ Functor.pullbackSliceFunctor 𝒳.val.p x
+  Over.iteratedSliceBackward V ⋙ CategoryTheory.Functor.pullbackSliceFunctor 𝒳.val.p x
 
 /-- The chosen-pullback functor of `x` lies over the forgetful functor `Over.map V.hom`. -/
 theorem relPairCmp_comp (x : 𝒳.val.p.Fiber V) :
     relPairCmp x ⋙ 𝒳.val.p = Over.map V.hom :=
-  Functor.backward_pullbackSliceFunctor_comp 𝒳.val.p V x
+  CategoryTheory.Functor.backward_pullbackSliceFunctor_comp 𝒳.val.p V x
 
 /-- The structure morphism to `Z` of the image of the chosen pullback of `x` along `a` is the
 composite of `a` with the structure morphism of the image of `x`. -/
@@ -245,8 +247,8 @@ noncomputable def relPair (hα : SameImage F hF x₀ x₁) :
           (relPairIso F hF hα a).hom.left ≫ (F.map ((relPairCmp x₁).map g)).left
         rw [e0, e1, g0, g1, relPairIso_hom_left, relPairIso_hom_left]
         simp }
-  map_id a := TwoFibreProductOver.Hom.ext' ((relPairCmp x₀).map_id a) ((relPairCmp x₁).map_id a)
-  map_comp f g := TwoFibreProductOver.Hom.ext' ((relPairCmp x₀).map_comp f g)
+  map_id a := CategoryTheory.TwoFibreProductOver.Hom.ext' ((relPairCmp x₀).map_id a) ((relPairCmp x₁).map_id a)
+  map_comp f g := CategoryTheory.TwoFibreProductOver.Hom.ext' ((relPairCmp x₀).map_comp f g)
     ((relPairCmp x₁).map_comp f g)
 
 /-- The point `relPair F hF hα` lies over `Over.map V.hom`. -/
@@ -261,7 +263,7 @@ isomorphism, so the presheaf of vertical morphisms over `α` is the isomorphism 
 noncomputable def relPairRelVertHomIso (hα : SameImage F hF x₀ x₁) :
     relVertHomPresheaf (schemeFibredCategory B S hS Z).isFiberedInGroupoids
         𝒳.isFiberedInGroupoids (relPair_comp F hF hα) hF ≅
-      (Over.iteratedSliceBackward V).op ⋙ 𝒳.val.p.isomPresheaf x₀ x₁ :=
+      (Over.iteratedSliceBackward V).op ⋙ (CategoryTheory.Functor.isomPresheaf 𝒳.val.p x₀ x₁) :=
   (NatIso.ofComponents (fun a => Equiv.toIso
       { toFun := fun (m : RelVertHom _ _ _) => m.val
         invFun := fun m => ⟨m, by
@@ -279,9 +281,9 @@ noncomputable def relPairRelVertHomIso (hα : SameImage F hF x₀ x₁) :
     (fun _ => rfl) : relVertHomPresheaf (schemeFibredCategory B S hS Z).isFiberedInGroupoids
         𝒳.isFiberedInGroupoids (relPair_comp F hF hα) hF ≅
       VertHom.presheaf 𝒳.isFiberedInGroupoids
-        (Functor.backward_pullbackSliceFunctor_comp 𝒳.val.p V x₀)
-        (Functor.backward_pullbackSliceFunctor_comp 𝒳.val.p V x₁)) ≪≫
-    Functor.vertHomPresheafIsoIsomPresheaf 𝒳.val.p V x₀ x₁ 𝒳.isFiberedInGroupoids
+        (CategoryTheory.Functor.backward_pullbackSliceFunctor_comp 𝒳.val.p V x₀)
+        (CategoryTheory.Functor.backward_pullbackSliceFunctor_comp 𝒳.val.p V x₁)) ≪≫
+    CategoryTheory.Functor.vertHomPresheafIsoIsomPresheaf 𝒳.val.p V x₀ x₁ 𝒳.isFiberedInGroupoids
 
 end RelPair
 
@@ -293,8 +295,8 @@ namespace GroupoidLift
 
 open AlgebraicGeometry.Space.ChartDescent
 
-variable {B S hS} {T' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
-  {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B S hS} {T' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+  {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   {U₀ : BigFppfOver B S hS} (a : schemeFibredCategory B S hS U₀ ⟶ 𝒳)
   {P : SmallAlg (ringOf B S hS T') B.cutoff} (ι : specOver P ⟶ U₀)
 
@@ -317,7 +319,7 @@ theorem isLocallyOfFinitePresentation_arrSpace_of_diagonal
     (hΔ : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS
       (AlgebraicStacks.relativeDiagonal B S hS f))
     (hα : SameImage f.hom.hom.toFunctor f.hom.hom.w (pairObj₀ a ι) (pairObj₁ a ι)) :
-    Space.IsLocallyOfFinitePresentation B S hS (OverShriek.presheafToYoneda (pairIsom a ι)) := by
+    Space.IsLocallyOfFinitePresentation B S hS (CategoryTheory.OverShriek.presheafToYoneda (pairIsom a ι)) := by
   set V := specOver (pairAlg P)
   have hL := isLocallyOfFinitePresentation_relVertHomPresheaf B S hS f hΔ V
     (relPair f.hom.hom.toFunctor f.hom.hom.w hα) (relPair_comp f.hom.hom.toFunctor f.hom.hom.w hα)
@@ -335,15 +337,15 @@ theorem isLocallyOfFinitePresentation_arrSpace_of_diagonal
   have h3 := (spaceProperty_algebraicSpaceMap_iff_terminal B S hS V G' hG'alg).mpr hG'
   let E := (Over.iteratedSliceEquiv V).op.congrLeft (E := Type u)
   let e'' : E.inverse.obj G' ≅ pairIsom a ι := (E.unitIso.app _).symm
-  have hcomp : OverShriek.presheafToYoneda (E.inverse.obj G') =
-      (OverShriek.presheafFunctor.map e''.hom) ≫ OverShriek.presheafToYoneda (pairIsom a ι) := by
+  have hcomp : CategoryTheory.OverShriek.presheafToYoneda (E.inverse.obj G') =
+      (CategoryTheory.OverShriek.presheafFunctor.map e''.hom) ≫ CategoryTheory.OverShriek.presheafToYoneda (pairIsom a ι) := by
     ext W x
     rfl
   have h4 : Space.IsLocallyOfFinitePresentation B S hS
-      (OverShriek.presheafToYoneda (E.inverse.obj G')) := h3
+      (CategoryTheory.OverShriek.presheafToYoneda (E.inverse.obj G')) := h3
   rw [hcomp] at h4
   exact (isLocallyOfFinitePresentation_iso_comp_iff B S hS
-    (OverShriek.presheafFunctor.mapIso e'') _).mp h4
+    (CategoryTheory.OverShriek.presheafFunctor.mapIso e'') _).mp h4
 
 /-- **The space of arrows of the groupoid of a chart is locally of finite presentation over
 `Spec (P ⊗ P)`**, when `𝒳` is locally of finite presentation over a scheme `Z` and the two objects
@@ -354,7 +356,7 @@ theorem isLocallyOfFinitePresentation_arrSpace (h𝒳 : IsAlgebraicStack.{u, t} 
     (hf : HasPropertyOnEverySmoothDiagram B S hS
       (fun _ _ g => Space.IsLocallyOfFinitePresentation B S hS g) f)
     (hα : SameImage f.hom.toFunctor f.hom.w (pairObj₀ a ι) (pairObj₁ a ι)) :
-    Space.IsLocallyOfFinitePresentation B S hS (OverShriek.presheafToYoneda (pairIsom a ι)) := by
+    Space.IsLocallyOfFinitePresentation B S hS (CategoryTheory.OverShriek.presheafToYoneda (pairIsom a ι)) := by
   let 𝒳' : AlgebraicStacks.{u, t} B S hS := ⟨𝒳, h𝒳⟩
   let 𝒵 : AlgebraicStacks.{u, t} B S hS :=
     ⟨schemeFibredCategory B S hS Z, isAlgebraicStack_schemeFibredCategory B S hS Z⟩
@@ -375,41 +377,41 @@ algebra over `A'`, as soon as the space of arrows is locally of finite presentat
 `Spec (P ⊗ P)`. -/
 theorem finitePresentation_sectionsAlg_of_isLocallyOfFinitePresentation
     (hlfp : Space.IsLocallyOfFinitePresentation B S hS
-      (OverShriek.presheafToYoneda (pairIsom a ι)))
+      (CategoryTheory.OverShriek.presheafToYoneda (pairIsom a ι)))
     [Algebra.FinitePresentation (ringOf B S hS T') P.obj]
-    {U₁ : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U₁)]
+    {U₁ : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₁)]
     (ξ : (arrSpace a ι).obj (op U₁))
-    (hξ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hξ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yonedaEquiv.symm ξ)) :
     Algebra.FinitePresentation (ringOf B S hS T')
       (sectionsAlg U₁ ((arrSpaceToBase a ι).app (op U₁) ξ)).obj := by
   set j₁ := (arrSpaceToBase a ι).app (op U₁) ξ
   set ψ : U₁ ⟶ specOver (pairAlg P) := ξ.1
   have hsq : yoneda.map ψ ≫ 𝟙 _ = yonedaEquiv.symm ξ ≫
-      OverShriek.presheafToYoneda (pairIsom a ι) := by
+      CategoryTheory.OverShriek.presheafToYoneda (pairIsom a ι) := by
     ext W g
     rfl
-  have hid : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hid : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (𝟙 (yoneda.obj (specOver (pairAlg P)))) := by
     rw [← yoneda.map_id]
-    exact (Space.presheaf_yoneda_map_iff B S hS (P := @Etale.{u}) inferInstance _).mpr
+    exact (Space.presheaf_yoneda_map_iff B S hS (P := @AlgebraicGeometry.Etale.{u}) inferInstance _).mpr
       (by rw [CategoryTheory.Functor.map_id]; infer_instance)
-  have hψ : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map ψ) :=
+  have hψ : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map ψ) :=
     hlfp U₁ (specOver (pairAlg P)) (yonedaEquiv.symm ξ) (𝟙 _) ψ hξ hid hsq
   have hPP : Algebra.FinitePresentation (ringOf B S hS T') (pairAlg P).obj :=
     Algebra.FinitePresentation.trans (ringOf B S hS T') P.obj (P.obj ⊗[ringOf B S hS T'] P.obj)
-  have hbase : LocallyOfFinitePresentation
+  have hbase : AlgebraicGeometry.LocallyOfFinitePresentation
       ((BigFppfOver.toScheme B S hS).map (specOverToBase (pairAlg P))) := by
-    change LocallyOfFinitePresentation (specToBase (pairAlg P))
+    change AlgebraicGeometry.LocallyOfFinitePresentation (specToBase (pairAlg P))
     rw [specToBase]
-    have : LocallyOfFinitePresentation
-        (Spec.map (CommRingCat.ofHom (algebraMap (ringOf B S hS T') (pairAlg P).obj))) :=
-      HasRingHomProperty.Spec_iff.mpr (RingHom.finitePresentation_algebraMap.mpr hPP)
+    have : AlgebraicGeometry.LocallyOfFinitePresentation
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (ringOf B S hS T') (pairAlg P).obj))) :=
+      AlgebraicGeometry.HasRingHomProperty.Spec_iff.mpr (RingHom.finitePresentation_algebraMap.mpr hPP)
     infer_instance
-  have hj₁ : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map j₁) := by
+  have hj₁ : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map j₁) := by
     rw [show j₁ = ψ ≫ specOverToBase (pairAlg P) from rfl, Functor.map_comp]
     infer_instance
-  exact RingHom.finitePresentation_algebraMap.mp (HasRingHomProperty.iff_of_isAffine.mp hj₁)
+  exact RingHom.finitePresentation_algebraMap.mp (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine.mp hj₁)
 
 /-- The sections of an affine scheme étale over the space of arrows form a finitely presented
 algebra over `A'`. -/
@@ -419,9 +421,9 @@ theorem finitePresentation_sectionsAlg (h𝒳 : IsAlgebraicStack.{u, t} B S hS �
       (fun _ _ g => Space.IsLocallyOfFinitePresentation B S hS g) f)
     (hα : SameImage f.hom.toFunctor f.hom.w (pairObj₀ a ι) (pairObj₁ a ι))
     [Algebra.FinitePresentation (ringOf B S hS T') P.obj]
-    {U₁ : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U₁)]
+    {U₁ : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₁)]
     (ξ : (arrSpace a ι).obj (op U₁))
-    (hξ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hξ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yonedaEquiv.symm ξ)) :
     Algebra.FinitePresentation (ringOf B S hS T')
       (sectionsAlg U₁ ((arrSpaceToBase a ι).app (op U₁) ξ)).obj :=
@@ -430,12 +432,12 @@ theorem finitePresentation_sectionsAlg (h𝒳 : IsAlgebraicStack.{u, t} B S hS �
 
 private theorem exists_arrowChart_finitePresentation_aux (h𝒳 : IsAlgebraicStack.{u, t} B S hS 𝒳.val)
     (hlfp : Space.IsLocallyOfFinitePresentation B S hS
-      (OverShriek.presheafToYoneda (pairIsom a ι)))
+      (CategoryTheory.OverShriek.presheafToYoneda (pairIsom a ι)))
     [Algebra.FinitePresentation (ringOf B S hS T') P.obj]
     {C : SmallAlg (ringOf B S hS T') B.cutoff} (w : P.obj →ₐ[ringOf B S hS T'] C.obj) :
     ∃ (C₁ : SmallAlg (ringOf B S hS T') B.cutoff) (f : C ⟶ C₁)
-      (_ : Surjective ((BigFppfOver.toScheme B S hS).map (specOverMap f)))
-      (_ : Etale ((BigFppfOver.toScheme B S hS).map (specOverMap f)))
+      (_ : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (specOverMap f)))
+      (_ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (specOverMap f)))
       (Q : SmallAlg (ringOf B S hS T') B.cutoff)
       (_ : Algebra.FinitePresentation (ringOf B S hS T') Q.obj)
       (b : Chart (stackArr a ι) Q.obj)
@@ -454,17 +456,17 @@ private theorem exists_arrowChart_finitePresentation_aux (h𝒳 : IsAlgebraicSta
   set hrep := haS.rep
   set q : hrep.pullback g ⟶ specOver C := hrep.snd g
   set k : hrep.pullback g ⟶ U := hrep.fst' g
-  have hqs : Surjective ((BigFppfOver.toScheme B S hS).map q) := haS.property_snd g
-  have hqe : Etale ((BigFppfOver.toScheme B S hS).map q) :=
+  have hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) := haS.property_snd g
+  have hqe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) :=
     haE.2 g (hrep.fst g) q (hrep.isPullback g)
   obtain ⟨c, U₁, r, s, m, hc, hU₁, hrs, hre, hse, hms⟩ :=
     BigFppfOver.exists_affine_surjective_etale_refinement_factor inferInstance q hqs hqe k
   set ξ : X.obj (op U₁) := aU.app (op U₁) s
-  have hξ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hξ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yonedaEquiv.symm ξ) := by
     rw [yonedaEquiv_symm_app_eq]
     exact MorphismProperty.comp_mem _ _ _
-      ((Space.presheaf_yoneda_map_iff B S hS (P := @Etale.{u}) inferInstance _).mpr hse) haE
+      ((Space.presheaf_yoneda_map_iff B S hS (P := @AlgebraicGeometry.Etale.{u}) inferInstance _).mpr hse) haE
   set j₁ : U₁ ⟶ T' := π.app (op U₁) ξ
   set Q := sectionsAlg U₁ j₁
   set qQ := sectionsPoint π ξ
@@ -517,12 +519,12 @@ presentation over `A'`, when the space of arrows is locally of finite presentati
 theorem exists_arrowChart_finitePresentation_of_isLocallyOfFinitePresentation
     (h𝒳 : IsAlgebraicStack.{u, t} B S hS 𝒳.val)
     (hlfp : Space.IsLocallyOfFinitePresentation B S hS
-      (OverShriek.presheafToYoneda (pairIsom a ι)))
+      (CategoryTheory.OverShriek.presheafToYoneda (pairIsom a ι)))
     [Algebra.FinitePresentation (ringOf B S hS T') P.obj]
     {C : SmallAlg (ringOf B S hS T') B.cutoff} (w : P.obj →ₐ[ringOf B S hS T'] C.obj) :
     ∃ (C₁ : SmallAlg (ringOf B S hS T') B.cutoff) (f : C ⟶ C₁)
-      (_ : Surjective ((BigFppfOver.toScheme B S hS).map (specOverMap f)))
-      (_ : Etale ((BigFppfOver.toScheme B S hS).map (specOverMap f)))
+      (_ : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (specOverMap f)))
+      (_ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (specOverMap f)))
       (Q : SmallAlg (ringOf B S hS T') B.cutoff)
       (_ : Algebra.FinitePresentation (ringOf B S hS T') Q.obj)
       (_ : Module.FinitePresentation Q.obj Ω[Q.obj⁄ringOf B S hS T'])
@@ -550,8 +552,8 @@ theorem exists_arrowChart_finitePresentation (h𝒳 : IsAlgebraicStack.{u, t} B 
     [Algebra.FinitePresentation (ringOf B S hS T') P.obj]
     {C : SmallAlg (ringOf B S hS T') B.cutoff} (w : P.obj →ₐ[ringOf B S hS T'] C.obj) :
     ∃ (C₁ : SmallAlg (ringOf B S hS T') B.cutoff) (f : C ⟶ C₁)
-      (_ : Surjective ((BigFppfOver.toScheme B S hS).map (specOverMap f)))
-      (_ : Etale ((BigFppfOver.toScheme B S hS).map (specOverMap f)))
+      (_ : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (specOverMap f)))
+      (_ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (specOverMap f)))
       (Q : SmallAlg (ringOf B S hS T') B.cutoff)
       (_ : Algebra.FinitePresentation (ringOf B S hS T') Q.obj)
       (_ : Module.FinitePresentation Q.obj Ω[Q.obj⁄ringOf B S hS T'])
@@ -570,3 +572,4 @@ end GroupoidLift
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

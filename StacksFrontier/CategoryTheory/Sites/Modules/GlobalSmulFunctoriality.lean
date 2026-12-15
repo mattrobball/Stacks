@@ -57,7 +57,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 `ψ : R →+* Γ(C, O)`**: `r` acts by multiplication by the global section `ψ(r)`. -/
 @[instance_reducible]
 def linearOver (ψ : R →+* GlobalSectionRing O) : Linear R (_root_.SheafOfModules.{m} O) :=
-  Linear.ofRingHom (D := _root_.SheafOfModules.{m} O) ψ
+  CategoryTheory.Linear.ofRingHom (D := _root_.SheafOfModules.{m} O) ψ
 
 /-- For the linear structure `linearOver O ψ`, `a • 𝟙 M` is multiplication by the global section
 `ψ a`. -/
@@ -109,9 +109,9 @@ theorem map_globalSmul_of_adjunction
     (h : ∀ M, G.map (globalSmul O a M) = globalSmul O' b (G.obj M))
     (N : _root_.SheafOfModules.{m} O') :
     L.map (globalSmul O' b N) = globalSmul O a (L.obj N) :=
-  adj.map_endOfId (a := globalSectionToEnd O' ⟨b.val, b.property⟩) (b :=
+  (CategoryTheory.Adjunction.map_endOfId adj (a := globalSectionToEnd O' ⟨b.val, b.property⟩) (b :=
       globalSectionToEnd O ⟨a.val, a.property⟩)
-    h N
+    h N)
 
 variable {R : Type*} [CommRing R]
 

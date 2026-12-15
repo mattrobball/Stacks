@@ -46,6 +46,7 @@ Everything below lives in the namespace `Crystalline.GlobalCrystallineSituation.
 * [Stacks Project, Tag 03CG](https://stacks.math.columbia.edu/tag/03CG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -55,7 +56,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory CategoryTheory.Abelian _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -74,18 +75,18 @@ the generic `WEqualsLocallyBijective` instance), so that the abelian structures 
 elaborated form; use it by name only where a term is wanted. -/
 theorem instHasSheafifyAffine :
     HasSheafify (affineTopology S) AddCommGrpCat.{u + 1} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
 
 /-- Abelian sheaves on the affine crystalline site are locally `(u + 1)`-small. -/
 instance instLocallySmallAffine :
     LocallySmall.{u + 1} (Sheaf (affineTopology S) AddCommGrpCat.{u + 1}) :=
-  Sheaf.locallySmall_of_small.{u + 1, u + 1, u, u + 1, u + 2} (affineTopology S)
+  CategoryTheory.Sheaf.locallySmall_of_small.{u + 1, u + 1, u, u + 1, u + 2} (affineTopology S)
     AddCommGrpCat.{u + 1}
 
 /-- **Abelian sheaves on the affine crystalline site have enough injectives.** -/
 instance instEnoughInjectivesAffine :
     EnoughInjectives (Sheaf (affineTopology S) AddCommGrpCat.{u + 1}) :=
-  Sheaf.enoughInjectives_of_small.{u + 1, u + 1, u, u + 1, u + 2} (affineTopology S)
+  CategoryTheory.Sheaf.enoughInjectives_of_small.{u + 1, u + 1, u, u + 1, u + 2} (affineTopology S)
     AddCommGrpCat.{u + 1}
 
 /-- **`Ext`-groups of abelian sheaves on the affine crystalline site exist in `Type (u + 1)`**. -/
@@ -164,3 +165,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

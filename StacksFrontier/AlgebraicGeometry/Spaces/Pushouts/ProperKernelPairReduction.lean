@@ -50,17 +50,19 @@ coequalizer, by the arguments of the source:
 * [Stacks Project, Tag 082Z](https://stacks.math.columbia.edu/tag/082Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -193,14 +195,14 @@ theorem universallyInjective_toTarget_of_isSurjective (D : KernelPairCoequalizer
   set q := D.toTarget.hom
   have hfac : p ≫ q = g.hom := D.π_hom_comp_toTarget_hom
   -- `Y ×_X Y ⟶ X' ×_X Y`, a base change of `π`
-  let m₁ : pullback g.hom g.hom ⟶ pullback q g.hom :=
+  let m₁ : Limits.pullback g.hom g.hom ⟶ Limits.pullback q g.hom :=
     pullback.lift (pullback.fst _ _ ≫ p) (pullback.snd _ _)
       (by rw [Category.assoc, hfac, pullback.condition])
   have hm₁ : IsPullback (pullback.fst g.hom g.hom) m₁ p (pullback.fst q g.hom) :=
     isPullback_of_lift hfac (IsPullback.of_hasPullback g.hom g.hom)
       (IsPullback.of_hasPullback q g.hom) (pullback.lift_fst _ _ _) (pullback.lift_snd _ _ _)
   -- `X' ×_X Y ⟶ X' ×_X X'`, a base change of `π`
-  let m₂ : pullback q g.hom ⟶ pullback q q :=
+  let m₂ : Limits.pullback q g.hom ⟶ Limits.pullback q q :=
     pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ p)
       (by rw [Category.assoc, hfac, pullback.condition])
   have hm₂ : IsPullback (pullback.snd q g.hom) m₂ p (pullback.snd q q) :=
@@ -233,19 +235,19 @@ Stacks 04NX, clause (3) from the universal property, clause (4) by Stacks 040X, 
 by `AlgebraicGeometry.Space.properKernelPairCoequalizers_of_core`. -/
 theorem properKernelPairCoequalizers_of_exists_isFinite
     (h : ∀ {X Y : AlgebraicSpaces B S hS} (g : Y ⟶ X),
-      HasEtaleLocalProperty B S hS X.obj (fun W : Scheme.{u} => IsLocallyNoetherian W) →
+      HasEtaleLocalProperty B S hS X.obj (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian W) →
       IsProper B S hS g.hom →
       ∃ D : KernelPairCoequalizer B S hS g, IsFinite B S hS D.toTarget.hom) :
     ProperKernelPairCoequalizers B S hS := by
   have hfin : ∀ {X Y : AlgebraicSpaces B S hS} (g : Y ⟶ X),
-      HasEtaleLocalProperty B S hS X.obj (fun W : Scheme.{u} => IsLocallyNoetherian W) →
+      HasEtaleLocalProperty B S hS X.obj (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian W) →
       IsProper B S hS g.hom → ∀ D : KernelPairCoequalizer B S hS g,
         IsFinite B S hS D.toTarget.hom := by
     intro X Y g hN hp D
     obtain ⟨D', hD'⟩ := h g hN hp
     exact D.isFinite_toTarget_of_isFinite D' hD'
   have hprop : ∀ {X Y : AlgebraicSpaces B S hS} (g : Y ⟶ X),
-      HasEtaleLocalProperty B S hS X.obj (fun W : Scheme.{u} => IsLocallyNoetherian W) →
+      HasEtaleLocalProperty B S hS X.obj (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian W) →
       IsProper B S hS g.hom → ∀ D : KernelPairCoequalizer B S hS g,
         IsProper B S hS D.π.hom :=
     fun g hN hp D => D.isProper_π_of_isFinite hp (hfin g hN hp D)
@@ -261,3 +263,4 @@ theorem properKernelPairCoequalizers_of_exists_isFinite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

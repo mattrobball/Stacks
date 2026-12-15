@@ -45,9 +45,10 @@ involved are made `implicit_reducible` locally.
 * [Stacks Project, Tag 0E8H](https://stacks.math.columbia.edu/tag/0E8H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 namespace AlgebraicGeometry.RingedSite.Raised
@@ -320,3 +321,4 @@ lemma sheafHomRestrictionComplexIso_natural
 end AlgebraicGeometry.RingedSite.Raised
 
 end
+end Stacks

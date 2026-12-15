@@ -60,13 +60,15 @@ that `E` is nonempty and that `Γ(E, 𝒪_E)` is a field.
 * [Stacks Project, Tag 09MQ](https://stacks.math.columbia.edu/tag/09MQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Finite type over an affine Noetherian base descends along a contraction.** If
 `b : X ⟶ X'` contracts an ideal sheaf on `X` and `X` is locally of finite type over `Spec R`
@@ -78,40 +80,40 @@ isomorphism, so the base morphism there is a composition of an open immersion wi
 (`AlgebraicGeometry.contraction_restrict`) and the affine case
 `AlgebraicGeometry.locallyOfFiniteType_of_contraction_of_isAffine` applies. -/
 public theorem locallyOfFiniteType_of_isContractionOfExceptionalCurve
-    {R : Type u} [CommRing R] [IsNoetherianRing R] {X X' : Scheme.{u}}
+    {R : Type u} [CommRing R] [IsNoetherianRing R] {X X' : AlgebraicGeometry.Scheme.{u}}
     {D : X.IdealSheafData} {b : X ⟶ X'} (hb : IsContractionOfExceptionalCurve D b)
-    (f' : X' ⟶ Spec (.of R)) [LocallyOfFiniteType (b ≫ f')] :
-    LocallyOfFiniteType f' := by
+    (f' : X' ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.LocallyOfFiniteType (b ≫ f')] :
+    AlgebraicGeometry.LocallyOfFiniteType f' := by
   have := hb.isNoetherian
-  have : MorphismProperty.RespectsIso (@LocallyOfFiniteType.{u}) :=
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.LocallyOfFiniteType.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   obtain ⟨z, hz, hreg, hdim, hD, ε, hε⟩ := hb.exists_blowUp_iso
   obtain ⟨U, hUaff, hzU, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := X') (U := ⊤) (x := z) trivial
-  have : IsAffine U.toScheme := hUaff
-  have hres : ∀ V : X'.Opens, LocallyOfFiniteType ((b ∣_ V) ≫ V.ι ≫ f') := fun V => by
-    rw [← Category.assoc, morphismRestrict_ι, Category.assoc]
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := X') (U := ⊤) (x := z) trivial
+  have : AlgebraicGeometry.IsAffine U.toScheme := hUaff
+  have hres : ∀ V : X'.Opens, AlgebraicGeometry.LocallyOfFiniteType ((b ∣_ V) ≫ V.ι ≫ f') := fun V => by
+    rw [← Category.assoc, AlgebraicGeometry.morphismRestrict_ι, Category.assoc]
     infer_instance
   have := hres U
-  have hU : LocallyOfFiniteType (U.ι ≫ f') :=
+  have hU : AlgebraicGeometry.LocallyOfFiniteType (U.ι ≫ f') :=
     locallyOfFiniteType_of_contraction_of_isAffine
       (contraction_restrict D b z hz hreg hdim hD ε hε U hzU) (U.ι ≫ f')
   let W : X'.Opens := ⟨({z} : Set X')ᶜ, hz.isOpen_compl⟩
-  have hW : LocallyOfFiniteType (W.ι ≫ f') := by
+  have hW : AlgebraicGeometry.LocallyOfFiniteType (W.ι ≫ f') := by
     have : IsIso (b ∣_ W) :=
       isIso_morphismRestrict_compl_of_blowUp_iso _ z hz
-        (Scheme.IdealSheafData.coe_support_vanishingIdeal _) ε hε
+        (AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal _) ε hε
     exact (MorphismProperty.cancel_left_of_respectsIso
-      (@LocallyOfFiniteType.{u}) (b ∣_ W) (W.ι ≫ f')).mp (hres W)
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u}) (b ∣_ W) (W.ι ≫ f')).mp (hres W)
   let C : Bool → X'.Opens := fun t => if t then U else W
   have hcover : iSup C = ⊤ := by
     refine top_le_iff.mp fun y _ => Opens.mem_iSup.mpr ?_
     by_cases hy : y = z
     · exact ⟨true, hy ▸ hzU⟩
     · exact ⟨false, hy⟩
-  have : IsZariskiLocalAtSource (@LocallyOfFiniteType.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FiniteType)
-  exact IsZariskiLocalAtSource.of_iSup_eq_top (P := @LocallyOfFiniteType.{u}) C hcover fun
+  have : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyOfFiniteType.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FiniteType)
+  exact AlgebraicGeometry.IsZariskiLocalAtSource.of_iSup_eq_top (P := @AlgebraicGeometry.LocallyOfFiniteType.{u}) C hcover fun
     | false => hW
     | true => hU
 
@@ -125,24 +127,24 @@ closedness descends by `AlgebraicGeometry.UniversallyClosed.of_comp_surjective`,
 by [Stacks, Tag 09MQ] and finite type by
 `AlgebraicGeometry.locallyOfFiniteType_of_isContractionOfExceptionalCurve`. -/
 public theorem isProper_of_isContractionOfExceptionalCurve
-    {R : Type u} [CommRing R] [IsNoetherianRing R] {X X' : Scheme.{u}}
+    {R : Type u} [CommRing R] [IsNoetherianRing R] {X X' : AlgebraicGeometry.Scheme.{u}}
     (D : X.IdealSheafData) (k : Type u) [Field k]
     (e : projectiveLineProj k ≅ D.subscheme)
     {b : X ⟶ X'} (hb : IsContractionOfExceptionalCurve D b)
-    (f' : X' ⟶ Spec (.of R)) (hf : IsProper (b ≫ f')) :
-    IsProper f' := by
+    (f' : X' ⟶ AlgebraicGeometry.Spec (.of R)) (hf : AlgebraicGeometry.IsProper (b ≫ f')) :
+    AlgebraicGeometry.IsProper f' := by
   have := hf
   have := hb.isProper
-  have : Surjective b := ⟨surjective_of_isContractionOfExceptionalCurve D k e b hb⟩
-  have hUC : UniversallyClosed f' := UniversallyClosed.of_comp_surjective b f'
-  have hsep : IsSeparated f' := by
-    let g : (Over.mk (b ≫ f') : Over (Spec (.of R))) ⟶ Over.mk f' := Over.homMk b rfl
-    have : Surjective g.left := inferInstanceAs (Surjective b)
-    have : UniversallyClosed g.left := inferInstanceAs (UniversallyClosed b)
-    have : IsSeparated (Over.mk (b ≫ f') : Over (Spec (.of R))).hom :=
-      inferInstanceAs (IsSeparated (b ≫ f'))
+  have : AlgebraicGeometry.Surjective b := ⟨surjective_of_isContractionOfExceptionalCurve D k e b hb⟩
+  have hUC : AlgebraicGeometry.UniversallyClosed f' := AlgebraicGeometry.UniversallyClosed.of_comp_surjective b f'
+  have hsep : AlgebraicGeometry.IsSeparated f' := by
+    let g : (Over.mk (b ≫ f') : Over (AlgebraicGeometry.Spec (.of R))) ⟶ Over.mk f' := Over.homMk b rfl
+    have : AlgebraicGeometry.Surjective g.left := inferInstanceAs (AlgebraicGeometry.Surjective b)
+    have : AlgebraicGeometry.UniversallyClosed g.left := inferInstanceAs (AlgebraicGeometry.UniversallyClosed b)
+    have : AlgebraicGeometry.IsSeparated (Over.mk (b ≫ f') : Over (AlgebraicGeometry.Spec (.of R))).hom :=
+      inferInstanceAs (AlgebraicGeometry.IsSeparated (b ≫ f'))
     exact isSeparated_of_surjective_universallyClosed g
-  exact (isProper_iff f').2
+  exact (AlgebraicGeometry.isProper_iff f').2
     ⟨hsep, hUC, locallyOfFiniteType_of_isContractionOfExceptionalCurve hb f'⟩
 
 /-- **[Stacks, Tag 0C2M] assertion (2).** Let `R` be a Noetherian ring, let `f : X ⟶ Spec R` be
@@ -155,15 +157,15 @@ The factorisation exists because `f` carries `E` to a single point of `Spec R`, 
 `Γ(E, 𝒪_E) = k` being a field, so the universal property of the contraction ([Stacks, Tag
 0C5J]) applies; it is unique by that same universal property. -/
 public theorem exists_isProper_comp_eq_of_isContractionOfExceptionalCurve
-    {R : Type u} [CommRing R] [IsNoetherianRing R] {X X' : Scheme.{u}}
+    {R : Type u} [CommRing R] [IsNoetherianRing R] {X X' : AlgebraicGeometry.Scheme.{u}}
     (D : X.IdealSheafData) (k : Type u) [Field k]
     (e : projectiveLineProj k ≅ D.subscheme)
     (b : X ⟶ X') (hb : IsContractionOfExceptionalCurve D b)
-    (f : X ⟶ Spec (.of R)) (hf : IsProper f) :
-    ∃ f' : X' ⟶ Spec (.of R), b ≫ f' = f ∧ IsProper f' := by
+    (f : X ⟶ AlgebraicGeometry.Spec (.of R)) (hf : AlgebraicGeometry.IsProper f) :
+    ∃ f' : X' ⟶ AlgebraicGeometry.Spec (.of R), b ≫ f' = f ∧ AlgebraicGeometry.IsProper f' := by
   have := isIntegral_subscheme_of_iso_projectiveLineProj D k e
   obtain ⟨d₀⟩ : Nonempty D.subscheme := inferInstance
-  have : Nonempty (Spec (CommRingCat.of R)) := ⟨f (D.subschemeι d₀)⟩
+  have : Nonempty (AlgebraicGeometry.Spec (CommRingCat.of R)) := ⟨f (D.subschemeι d₀)⟩
   obtain ⟨f', hcomp, -⟩ := existsUnique_comp_eq_of_isContractionOfExceptionalCurve D b hb f
     (exists_const_on_exceptionalCurve D k e f)
   exact ⟨f', hcomp, isProper_of_isContractionOfExceptionalCurve D k e hb f' (by rwa [hcomp])⟩
@@ -171,3 +173,4 @@ public theorem exists_isProper_comp_eq_of_isContractionOfExceptionalCurve
 end AlgebraicGeometry
 
 end
+end Stacks

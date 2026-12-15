@@ -34,24 +34,26 @@ morphisms between the relative Hom functors `i ↦ Hom((κ i)^*M, (κ i)^*N)` of
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 /-- Conjugation by a comparison commutes with composition with the images of fixed morphisms. -/
 theorem Functor.conjHom_map_comp_comp {C D₁ D₂ : Type*} [Category* C] [Category* D₁]
     [Category* D₂] {P₁ : C ⥤ D₁} {P₂ : C ⥤ D₂} {L : D₁ ⥤ D₂} (e : P₂ ≅ P₁ ⋙ L)
     {M' M N N' : C} (u : M' ⟶ M) (v : N ⟶ N') (α : P₁.obj M ⟶ P₁.obj N) :
     Functor.conjHom e (P₁.map u ≫ α ≫ P₁.map v) = P₂.map u ≫ Functor.conjHom e α ≫ P₂.map v := by
-  simp only [Functor.conjHom, Functor.map_comp, Category.assoc]
+  simp only [Functor.conjHom, CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc]
   have h₁ := e.hom.naturality u
   have h₂ := e.inv.naturality v
-  simp only [Functor.comp_map] at h₁ h₂
+  simp only [CategoryTheory.Functor.comp_map] at h₁ h₂
   rw [← h₂, ← reassoc_of% h₁]
 
 namespace PullbackData
 
 universe v₁ u₁ v₂ u₂
 
-variable {A : Type u₁} [Category.{v₁} A] {D : A → Type u₂} [∀ a, Category.{v₂} (D a)]
+variable {A : Type u₁} [CategoryTheory.Category.{v₁} A] {D : A → Type u₂} [∀ a, CategoryTheory.Category.{v₂} (D a)]
   (P : PullbackData A D)
 
 /-- **A family of maps of Hom sets compatible with the comparison triangles.**  For each morphism
@@ -106,7 +108,7 @@ def relHomFunctorConeMap (hP : P.IsCoherent) {π₁ π₂ : I ⥤ A} (κ₁ : Co
     have hnat : φ.app j.unop ≫ π₂.map g.unop = π₁.map g.unop ≫ φ.app i.unop :=
       (φ.naturality g.unop).symm
     have hkr : (π₁.map g.unop ≫ φ.app i.unop) ≫ κ₂.leg i.unop = κ₁.leg j.unop := by
-      rw [Category.assoc, hφ, κ₁.w]
+      rw [CategoryTheory.Category.assoc, hφ, κ₁.w]
     change Functor.conjHom (P.triangle (hφ j.unop)) (Functor.conjHom (P.triangle (κ₂.w g.unop)) β) =
       Functor.conjHom (P.triangle (κ₁.w g.unop)) (Functor.conjHom (P.triangle (hφ i.unop)) β)
     exact (P.conjHom_triangle_comp hP hnat (κ₂.w g.unop) (hφ j.unop) hkr β).trans
@@ -124,3 +126,4 @@ theorem relHomFunctorConeMap_app (hP : P.IsCoherent) {π₁ π₂ : I ⥤ A} (κ
 end PullbackData
 
 end CategoryTheory
+end Stacks

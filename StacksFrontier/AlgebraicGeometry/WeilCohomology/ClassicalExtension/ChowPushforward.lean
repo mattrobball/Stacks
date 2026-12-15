@@ -108,13 +108,13 @@ theorem chowGroupRestrict_totalChow (r : ℤ) (β : codimensionChowGroup k Z.obj
 variable {Z d}
 
 /-- For `Z` of constant relative dimension `d`, the inclusion of the part `Z_d` is surjective. -/
-theorem surjective_dimPart_ι (hZ : RelativeDimension Z.obj.hom d) :
+theorem surjective_dimPart_ι (hZ : AlgebraicGeometry.RelativeDimension Z.obj.hom d) :
     Function.Surjective (dimPart Z.obj.hom d).ι.base :=
   fun z ↦ ⟨⟨z, by rw [dimPart_self_eq_top Z.obj.hom hZ]; trivial⟩, rfl⟩
 
 /-- For `Z` of constant relative dimension `d`, `totalChow Z d r β = x` when the component `β d`
 is the restriction of `x` to the part `Z_d`. -/
-theorem totalChow_chowGroupRestrict (hZ : RelativeDimension Z.obj.hom d) (r : ℤ)
+theorem totalChow_chowGroupRestrict (hZ : AlgebraicGeometry.RelativeDimension Z.obj.hom d) (r : ℤ)
     (x : chowGroup (fieldChowSituation k) Z.obj.hom (d - r))
     (β : codimensionChowGroup k Z.obj.hom r)
     (hβ : β d = chowGroupRestrict (fieldChowSituation k) Z.obj.hom (partBase Z.obj.hom d)
@@ -125,7 +125,7 @@ theorem totalChow_chowGroupRestrict (hZ : RelativeDimension Z.obj.hom d) (r : �
     _ _
 
 /-- **`CH^r(Z) ⟶ CH_{d-r}(Z)` is injective** for `Z` of constant relative dimension `d`. -/
-theorem totalChow_injective (hZ : RelativeDimension Z.obj.hom d) (r : ℤ) :
+theorem totalChow_injective (hZ : AlgebraicGeometry.RelativeDimension Z.obj.hom d) (r : ℤ) :
     Function.Injective (totalChow Z d r) := by
   intro β β' h
   funext d'
@@ -160,7 +160,7 @@ private theorem properChowPushforward_heq_of_degree_eq {A B : Scheme.{u}}
 /-- **The pushforward between equidimensional schemes is proper pushforward of cycles**, read
 through `CH^r ≅ CH_{d-r}`. -/
 theorem totalChow_equidimensionalPushforward {X Y : (SmoothProjectiveScheme k).FullSubcategory}
-    (f : X ⟶ Y) {d e : ℕ} (hY : RelativeDimension Y.obj.hom e) (p q : ℤ) (h : q = p + e - d)
+    (f : X ⟶ Y) {d e : ℕ} (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom e) (p q : ℤ) (h : q = p + e - d)
     (α : codimensionChowGroup k X.obj.hom p) :
     totalChow Y e q (equidimensionalPushforward f d e p q h α) =
       chowGroupDegreeEquiv _ _ (by omega)
@@ -187,7 +187,7 @@ theorem totalChow_equidimensionalPushforward {X Y : (SmoothProjectiveScheme k).F
 `CH^r ≅ CH_{d-r}`. -/
 theorem totalChow_codimensionGysin_of_isOpenImmersion
     {U Z : (SmoothProjectiveScheme k).FullSubcategory}
-    (j : U ⟶ Z) [IsOpenImmersion j.hom.left] {d : ℕ} (hU : RelativeDimension U.obj.hom d)
+    (j : U ⟶ Z) [IsOpenImmersion j.hom.left] {d : ℕ} (hU : AlgebraicGeometry.RelativeDimension U.obj.hom d)
     (r : ℤ) (β : codimensionChowGroup k Z.obj.hom r) :
     totalChow U d r (codimensionGysin U.obj.hom Z.obj.hom (Over.w j.hom) r β) =
       chowGroupRestrict (fieldChowSituation k) Z.obj.hom U.obj.hom j.hom.left (Over.w j.hom)
@@ -222,9 +222,9 @@ theorem sum_properChowPushforward_chowGroupRestrict_compOpens
           (compOpens X c).ι rfl n x) = x := by
   have hdec : IsClopenDecomposition fun c : Components X ↦ (compOpens X c).ι.opensRange := by
     simp only [Scheme.Opens.opensRange_ι]
-    exact ⟨fun c c' h ↦ X.obj.left.disjoint_connectedComponentOpens h,
-      X.obj.left.iSup_connectedComponentOpens⟩
-  have hdisj : Pairwise fun c c' : Components X ↦
+    exact ⟨fun c c' h ↦ (AlgebraicGeometry.Scheme.disjoint_connectedComponentOpens X.obj.left h),
+      (AlgebraicGeometry.Scheme.iSup_connectedComponentOpens X.obj.left)⟩
+  have hdisj : _root_.Pairwise fun c c' : Components X ↦
       Disjoint (Set.range (compOpens X c).ι.base) (Set.range (compOpens X c').ι.base) := by
     intro c c' h
     simp only [Scheme.Opens.range_ι]
@@ -242,9 +242,9 @@ variable {X Y : (SmoothProjectiveScheme k).FullSubcategory}
 
 /-- A connected component `X_i` of `X` of constant relative dimension `d` has constant relative
 dimension `d`. -/
-theorem relativeDimension_compAt {d : ℕ} (hX : RelativeDimension X.obj.hom d) (i : Idx X) :
-    RelativeDimension ((SmoothProjective.toSchemeCat k).obj (compAt X i)).obj.hom d :=
-  RelativeDimension.comp_isOpenImmersion _ _ hX
+theorem relativeDimension_compAt {d : ℕ} (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) (i : Idx X) :
+    AlgebraicGeometry.RelativeDimension ((SmoothProjective.toSchemeCat k).obj (compAt X i)).obj.hom d :=
+  AlgebraicGeometry.RelativeDimension.comp_isOpenImmersion _ _ hX
 
 variable (X) in
 /-- **Pushforward `ι_{i,*} : CH^p(X_i) ⟶ CH^p(X)`** along the inclusion of a component, for `X`
@@ -256,7 +256,7 @@ def compPushforward (d : ℕ) (i : Idx X) (p : ℤ) :
 
 /-- **`ι_{i,*}` is proper pushforward of cycles** along the inclusion of a component, read through
 `CH^p ≅ CH_{d-p}`. -/
-theorem totalChow_compPushforward {d : ℕ} (hX : RelativeDimension X.obj.hom d) (i : Idx X) (p : ℤ)
+theorem totalChow_compPushforward {d : ℕ} (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) (i : Idx X) (p : ℤ)
     (β : codimensionChowGroup k ((SmoothProjective.toSchemeCat k).obj (compAt X i)).obj.hom p) :
     totalChow X d p (compPushforward X d i p β) =
       properChowPushforward (fieldChowSituation k) _ X.obj.hom (compAtι X i).hom.left
@@ -265,7 +265,7 @@ theorem totalChow_compPushforward {d : ℕ} (hX : RelativeDimension X.obj.hom d)
   totalChow_equidimensionalPushforward (compAtι X i) hX p p (by ring) β
 
 /-- **`α = ∑_i ι_{i,*}(α|_{X_i})`** for `X` of constant relative dimension. -/
-theorem sum_compPushforward_restrictChow {d : ℕ} (hX : RelativeDimension X.obj.hom d) (p : ℤ)
+theorem sum_compPushforward_restrictChow {d : ℕ} (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) (p : ℤ)
     (α : codimensionChowGroup k X.obj.hom p) :
     ∑ i, compPushforward X d i p (restrictChow X i p α) = α := by
   refine totalChow_injective hX p ?_
@@ -281,7 +281,7 @@ theorem sum_compPushforward_restrictChow {d : ℕ} (hX : RelativeDimension X.obj
       (compOpens X c).ι rfl (d - p) (totalChow X d p α)))
 
 /-- To show `(ι_{i,*}β)|_{Y_{i'}} = x`, compare the images under `totalChow`. -/
-private theorem restrictChow_compPushforward_eq {e : ℕ} (hY : RelativeDimension Y.obj.hom e)
+private theorem restrictChow_compPushforward_eq {e : ℕ} (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom e)
     (i i' : Idx Y) (q : ℤ)
     (β : codimensionChowGroup k ((SmoothProjective.toSchemeCat k).obj (compAt Y i)).obj.hom q)
     (x : codimensionChowGroup k ((SmoothProjective.toSchemeCat k).obj (compAt Y i')).obj.hom q)
@@ -298,7 +298,7 @@ private theorem restrictChow_compPushforward_eq {e : ℕ} (hY : RelativeDimensio
     totalChow_compPushforward hY, h]
 
 /-- **`(ι_{i,*}β)|_{Y_i} = β`.** -/
-theorem restrictChow_compPushforward_self {e : ℕ} (hY : RelativeDimension Y.obj.hom e) (i : Idx Y)
+theorem restrictChow_compPushforward_self {e : ℕ} (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom e) (i : Idx Y)
     (q : ℤ)
     (β : codimensionChowGroup k ((SmoothProjective.toSchemeCat k).obj (compAt Y i)).obj.hom q) :
     restrictChow Y i q (compPushforward Y e i q β) = β :=
@@ -306,7 +306,7 @@ theorem restrictChow_compPushforward_self {e : ℕ} (hY : RelativeDimension Y.ob
     (chowGroupRestrict_properChowPushforward_self _ _ _ _ _ _ _ _)
 
 /-- **`(ι_{i,*}β)|_{Y_{i'}} = 0`** for `i' ≠ i`. -/
-theorem restrictChow_compPushforward_of_ne {e : ℕ} (hY : RelativeDimension Y.obj.hom e)
+theorem restrictChow_compPushforward_of_ne {e : ℕ} (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom e)
     {i i' : Idx Y} (h : i ≠ i') (q : ℤ)
     (β : codimensionChowGroup k ((SmoothProjective.toSchemeCat k).obj (compAt Y i)).obj.hom q) :
     restrictChow Y i' q (compPushforward Y e i q β) = 0 := by
@@ -320,7 +320,7 @@ theorem restrictChow_compPushforward_of_ne {e : ℕ} (hY : RelativeDimension Y.o
 
 /-- **`f_*(ι_{i,*}β) = ι_{j,*}(f_{i,*}β)`** for the restriction `f_i : X_i ⟶ Y_j` of `f`. -/
 theorem equidimensionalPushforward_compPushforward (f : X ⟶ Y) {d e : ℕ}
-    (hX : RelativeDimension X.obj.hom d) (hY : RelativeDimension Y.obj.hom e) (i : Idx X)
+    (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom e) (i : Idx X)
     (p q : ℤ) (h : q = p + e - d)
     (β : codimensionChowGroup k ((SmoothProjective.toSchemeCat k).obj (compAt X i)).obj.hom p) :
     equidimensionalPushforward f d e p q h (compPushforward X d i p β) =

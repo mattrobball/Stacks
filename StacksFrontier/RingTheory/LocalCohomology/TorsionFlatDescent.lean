@@ -52,7 +52,7 @@ derived objects only through their cohomology.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open CochainComplex.DerivedExtensionScalars
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
 open scoped ChangeOfRings
 
 attribute [local instance] HasDerivedCategory.standard

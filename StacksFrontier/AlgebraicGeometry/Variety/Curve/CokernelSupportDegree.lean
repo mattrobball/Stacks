@@ -53,20 +53,22 @@ nonzero finite-dimensional vector space has positive dimension, which gives the 
 * [Stacks Project, Tag 0AYT](https://stacks.math.columbia.edu/tag/0AYT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.ModuleStalk
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Counting the points of a zero-dimensional support -/
 
 section Count
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
 
 /-- A surjection from a finite-dimensional space onto a finite product of nontrivial modules
 has at least as many dimensions as there are factors. -/
@@ -87,30 +89,30 @@ private theorem card_le_finrank_of_surjective_pi {K G ι : Type*} [Field K] [Add
 
 /-- **A coherent module with zero-dimensional support on a proper scheme over a field has at
 most `dim_k H⁰` points in its support.** -/
-theorem encard_supp_le_finrank_cohomologyOverField_zero (F : X.Modules) [F.IsCoherent]
-    (hF : topologicalKrullDim (_root_.SheafOfModules.supp F) ≤ 0) :
-    (_root_.SheafOfModules.supp F).encard ≤
+theorem encard_supp_le_finrank_cohomologyOverField_zero (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    (hF : topologicalKrullDim (SheafOfModules.supp F) ≤ 0) :
+    (SheafOfModules.supp F).encard ≤
       (Module.finrank k (cohomologyOverField k f F 0) : ℕ∞) := by
   classical
-  let : Fintype ↥(_root_.SheafOfModules.supp F) :=
+  let : Fintype ↥(SheafOfModules.supp F) :=
     (finite_supp_of_supp_le_zero k f F hF).fintype
-  let hmod : ∀ x : ↥(_root_.SheafOfModules.supp F),
+  let hmod : ∀ x : ↥(SheafOfModules.supp F),
       Module k (TopCat.Presheaf.stalk (C := Ab.{u}) F.presheaf x.val) :=
     fun x => Module.compHom _ (baseToStalk f x.val)
-  let G := (ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom).obj
-    ((SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).obj F)
+  let G := (ModuleCat.restrictScalars ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom).obj
+    ((_root_.SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).obj F)
   let e := cohomologyOverFieldZeroIsoSections k f F
   have : FiniteDimensional k (cohomologyOverField k f F 0) :=
     finiteDimensional_cohomologyOverField_of_isProper k f F 0
   have : FiniteDimensional k G := LinearEquiv.finiteDimensional e.toLinearEquiv
-  let L : G →ₗ[k] ∀ x : ↥(_root_.SheafOfModules.supp F),
+  let L : G →ₗ[k] ∀ x : ↥(SheafOfModules.supp F),
       TopCat.Presheaf.stalk (C := Ab.{u}) F.presheaf x.val :=
     { toFun := fun s x => (F.presheaf.Γgerm x.val).hom s
       map_add' := fun s t => funext fun x => map_add _ s t
       map_smul' := fun c s => funext fun x =>
-        (Γgerm_smul F x.val (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom c)
+        (Γgerm_smul F x.val (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom c)
           (show Γ(F, ⊤) from s) :) }
-  have : ∀ x : ↥(_root_.SheafOfModules.supp F),
+  have : ∀ x : ↥(SheafOfModules.supp F),
       Nontrivial (TopCat.Presheaf.stalk (C := Ab.{u}) F.presheaf x.val) := fun x => by
     obtain ⟨a, ha⟩ := x.property
     exact ⟨⟨a, 0, ha⟩⟩
@@ -126,18 +128,18 @@ end Count
 
 section Integral
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- An invertible module on a locally Noetherian scheme is coherent, at the invertibility
 spelling `SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2`. -/
-theorem isCoherent_of_isInvertible' [IsLocallyNoetherian X] (N : X.Modules)
-    [hN : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property N] : N.IsCoherent :=
+theorem isCoherent_of_isInvertible' [AlgebraicGeometry.IsLocallyNoetherian X] (N : X.Modules)
+    [hN : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property N] : (Root.SheafOfModules.IsCoherent N) :=
   have hN' : SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N := hN
   have := Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry _ _ _ hN'
   Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isInvertible X N
 
 /-- An invertible module on a locally Noetherian scheme is quasi-coherent. -/
-private theorem isQuasicoherent_of_isInvertible' [IsLocallyNoetherian X] (N : X.Modules)
+private theorem isQuasicoherent_of_isInvertible' [AlgebraicGeometry.IsLocallyNoetherian X] (N : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property N] : N.IsQuasicoherent :=
   have := isCoherent_of_isInvertible' N
   isQuasicoherent_of_isCoherent N
@@ -151,7 +153,7 @@ private theorem mapFun_zero_apply {M N : X.Modules} (x : X)
 
 /-- **A morphism into `𝒪_X` on an integral scheme is determined by its stalk at the generic
 point.** -/
-theorem eq_zero_of_mapFun_genericPoint_eq_zero [IsIntegral X] {N : X.Modules}
+theorem eq_zero_of_mapFun_genericPoint_eq_zero [AlgebraicGeometry.IsIntegral X] {N : X.Modules}
     (φ : N ⟶ Stacks.UnitStalk.unitModule X)
     (h : ∀ a, mapFun φ (genericPoint X) a = 0) : φ = 0 := by
   apply SheafOfModules.hom_ext
@@ -167,16 +169,16 @@ theorem eq_zero_of_mapFun_genericPoint_eq_zero [IsIntegral X] {N : X.Modules}
     have h2 := (Stacks.UnitStalk.unitStalkLinearEquiv X (genericPoint X)).injective
       (((Stacks.UnitStalk.unitStalkLinearEquiv_germ X (genericPoint X) V.unop hη _).trans
         h1).trans (map_zero _).symm)
-    exact germ_injective_of_isIntegral X (genericPoint X) hη (h2.trans (map_zero _).symm)
+    exact AlgebraicGeometry.germ_injective_of_isIntegral X (genericPoint X) hη (h2.trans (map_zero _).symm)
   · let underlying : TopCat.Sheaf Ab.{u} X.toTopCat :=
-      ⟨Scheme.Modules.presheaf (Stacks.UnitStalk.unitModule X),
-        Scheme.Modules.isSheaf (Stacks.UnitStalk.unitModule X)⟩
+      ⟨AlgebraicGeometry.Scheme.Modules.presheaf (Stacks.UnitStalk.unitModule X),
+        AlgebraicGeometry.Scheme.Modules.isSheaf (Stacks.UnitStalk.unitModule X)⟩
     exact TopCat.Presheaf.section_ext underlying V.unop (φ.val.app V t) 0 fun x hx =>
       False.elim (hV ⟨⟨x, hx⟩⟩)
 
 /-- **A nonzero morphism from an invertible module to `𝒪_X` on an integral locally Noetherian
 scheme is a monomorphism.** -/
-theorem mono_of_ne_zero_toUnit [IsIntegral X] [IsLocallyNoetherian X] {N : X.Modules}
+theorem mono_of_ne_zero_toUnit [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X] {N : X.Modules}
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property N]
     (φ : N ⟶ Stacks.UnitStalk.unitModule X) (hφ : φ ≠ 0) : Mono φ := by
   refine Preadditive.mono_of_kernel_zero ?_
@@ -207,16 +209,16 @@ end Integral
 
 section Cokernel
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
-  [IsIntegral X] (hdim : topologicalKrullDim X ≤ 1) {N : X.Modules}
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
+  [AlgebraicGeometry.IsIntegral X] (hdim : topologicalKrullDim X ≤ 1) {N : X.Modules}
   [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property N]
   (θ : N ⟶ Stacks.UnitStalk.unitModule X)
 
-omit [IsIntegral X] in
+omit [AlgebraicGeometry.IsIntegral X] in
 include f in
 /-- **The cokernel of a morphism into `𝒪_X` is coherent.** -/
-theorem isCoherent_cokernel_toUnit : (cokernel θ).IsCoherent :=
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+theorem isCoherent_cokernel_toUnit : (Root.SheafOfModules.IsCoherent (cokernel θ)) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   have := isQuasicoherent_of_isInvertible' N
   have : (cokernel θ).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_cokernel θ
@@ -230,8 +232,8 @@ include f hdim in
 zero-dimensional support.** -/
 theorem topologicalKrullDim_supp_cokernel_toUnit_le_zero (hθ : θ ≠ 0) :
     topologicalKrullDim (SheafOfModules.supp (cokernel θ)) ≤ 0 := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
   have := isCoherent_cokernel_toUnit k f θ
   have hU : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
       (SheafOfModules.unit X.ringCatSheaf) :=
@@ -242,7 +244,7 @@ theorem topologicalKrullDim_supp_cokernel_toUnit_le_zero (hθ : θ ≠ 0) :
     exact hθ (eq_zero_of_mapFun_genericPoint_eq_zero θ fun a => by
       simpa using hall a)
   exact topologicalKrullDim_supp_le_zero_of_genericPoint_notMem hdim _
-    (@_root_.SheafOfModules.IsCoherent.isFiniteType _ _ _ _ ‹_›)
+    (@Root.SheafOfModules.IsCoherent.isFiniteType _ _ _ _ ‹_›)
     (genericPoint_notMem_supp_cokernel_of_genericPoint_mem_supp θ (𝟙 _) hne)
 
 include hdim in
@@ -251,18 +253,18 @@ include hdim in
 theorem eulerCharacteristic_cokernel_toUnit (hθ : θ ≠ 0) :
     @eulerCharacteristic k _ X f _ (cokernel θ) (isCoherent_cokernel_toUnit k f θ) =
       -invertibleCurveDegree k f hdim N := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   have := mono_of_ne_zero_toUnit θ hθ
-  have := isCoherent_cokernel_toUnit k f θ
-  have : N.IsCoherent := isCoherent_of_isInvertible' N
-  have : (SheafOfModules.unit X.ringCatSheaf : X.Modules).IsCoherent :=
+  have hQ := isCoherent_cokernel_toUnit k f θ
+  have hN : Root.SheafOfModules.IsCoherent N := isCoherent_of_isInvertible' N
+  have hO : Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf : X.Modules) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
   have hS : (ShortComplex.mk θ (cokernel.π θ) (cokernel.condition θ)).ShortExact :=
     ShortComplex.ShortExact.mk' (ShortComplex.exact_cokernel θ) inferInstance inferInstance
-  have hadd := eulerCharacteristic_add_of_shortExact k f hS
+  have hadd := @eulerCharacteristic_add_of_shortExact k _ X f _ _ hS hN hO hQ
   have hdeg := invertibleCurveDegree_eq_eulerCharacteristic_sub k f hdim N
-  change eulerCharacteristic k f (SheafOfModules.unit X.ringCatSheaf) =
-    eulerCharacteristic k f N + eulerCharacteristic k f (cokernel θ) at hadd
+  change @eulerCharacteristic k _ X f _ (SheafOfModules.unit X.ringCatSheaf) hO =
+    @eulerCharacteristic k _ X f _ N hN + @eulerCharacteristic k _ X f _ (cokernel θ) hQ at hadd
   linarith
 
 include hdim in
@@ -273,14 +275,14 @@ theorem encard_supp_cokernel_toUnit_le (hθ : θ ≠ 0) :
     0 ≤ -invertibleCurveDegree k f hdim N ∧
       (SheafOfModules.supp (cokernel θ)).encard ≤
         ((-invertibleCurveDegree k f hdim N).toNat : ℕ∞) := by
-  have := isCoherent_cokernel_toUnit k f θ
+  have hQ := isCoherent_cokernel_toUnit k f θ
   have hsupp := topologicalKrullDim_supp_cokernel_toUnit_le_zero k f hdim θ hθ
   have hχ := eulerCharacteristic_cokernel_toUnit k f hdim θ hθ
-  rw [eulerCharacteristic_eq_finrank_cohomologyOverField_zero_of_supp_le_zero k f (cokernel θ)
-    hsupp] at hχ
+  rw [@eulerCharacteristic_eq_finrank_cohomologyOverField_zero_of_supp_le_zero
+    k _ X f _ (cokernel θ) hQ hsupp] at hχ
   refine ⟨hχ ▸ Int.natCast_nonneg _, ?_⟩
   rw [← hχ, Int.toNat_natCast]
-  exact encard_supp_le_finrank_cohomologyOverField_zero k f (cokernel θ) hsupp
+  exact @encard_supp_le_finrank_cohomologyOverField_zero k _ X f _ (cokernel θ) hQ hsupp
 
 end Cokernel
 
@@ -288,7 +290,7 @@ end Cokernel
 
 section Support
 
-variable {X : Scheme.{u}} {N : X.Modules} (θ : N ⟶ Stacks.UnitStalk.unitModule X)
+variable {X : AlgebraicGeometry.Scheme.{u}} {N : X.Modules} (θ : N ⟶ Stacks.UnitStalk.unitModule X)
 
 /-- **A point lies in the support of the cokernel of `θ : 𝒩 ⟶ 𝒪_X` exactly when the stalk of `θ`
 there is not surjective.** -/
@@ -317,3 +319,4 @@ end Support
 end AlgebraicGeometry
 
 end
+end Stacks

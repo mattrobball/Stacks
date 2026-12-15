@@ -102,11 +102,13 @@ have.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-! ## Transferring bijectivity of a map of local rings down a specialization -/
 
@@ -315,3 +317,4 @@ theorem exists_faithfullyFlat_indEtale_of_weaklyEtale (A B : Type u) [CommRing A
     StacksDraft.indEtale_comp hindC (indEtale_of_isIndZariski _ _ hzCD)⟩
 
 end AlgebraicGeometry.ProEtale
+end Stacks

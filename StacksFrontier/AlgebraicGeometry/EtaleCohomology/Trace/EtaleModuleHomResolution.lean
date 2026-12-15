@@ -161,7 +161,7 @@ lemma exists_shortExact_homSheafPrecompC [IsNoetherianRing R] {Y : Scheme.{u}}
   let g : freeModuleU.{u} R k ⟶ N := ModuleCat.ofHom (π ∘ₗ
     (LinearEquiv.piCongrRight fun _ : Fin k => ULift.moduleEquiv (R := R) (M := R)).toLinearMap)
   have hg : Epi g := (ModuleCat.epi_iff_surjective _).2 (hπ.comp (LinearEquiv.surjective _))
-  have : IsNoetherian R (freeModuleU.{u} R k) := inferInstance
+  have : _root_.IsNoetherian R (freeModuleU.{u} R k) := inferInstance
   refine ⟨k, g, hg, Module.Finite.of_injective (kernel.ι g).hom
     ((ModuleCat.mono_iff_injective _).1 inferInstance), ?_⟩
   let SR : ShortComplex (ModuleCat.{u + 1} R) := ShortComplex.mk (kernel.ι g) g (kernel.condition g)

@@ -67,24 +67,26 @@ separated, hence effective along `w`.
 * [Stacks Project, Tag 0BTP](https://stacks.math.columbia.edu/tag/0BTP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace DescentData.PullbackFunctor
 
-variable {S S' X X' : Scheme.{u}} {a : X ⟶ S} {a' : X' ⟶ S'} {hS : S' ⟶ S} {p : X' ⟶ X}
+variable {S S' X X' : AlgebraicGeometry.Scheme.{u}} {a : X ⟶ S} {a' : X' ⟶ S'} {hS : S' ⟶ S} {p : X' ⟶ X}
   {comm : p ≫ a = a' ≫ hS} (P : DescentData.PullbackFunctor a a' hS p comm)
   (D : DescentData (fun _ : Unit ↦ a))
 
 /-- **The gluing action of the pullback of a datum along a commutative square, read in the datum
 coordinate**: it is the gluing action of the datum itself, on the datum coordinate of the point
 acted on and along the image under the square's top map of the acting point. -/
-lemma act_comp_objIso_fst {Z : Scheme.{u}} (κ : Z ⟶ ((P.functor.obj D).obj ()).left)
+lemma act_comp_objIso_fst {Z : AlgebraicGeometry.Scheme.{u}} (κ : Z ⟶ ((P.functor.obj D).obj ()).left)
     (y : Z ⟶ X') (hκ : κ ≫ ((P.functor.obj D).obj ()).hom ≫ a' = y ≫ a')
     (ν : Z ⟶ (D.obj ()).left) (x : Z ⟶ X)
     (hν : κ ≫ (P.objIso D).hom.left ≫ pullback.fst (D.obj ()).hom p = ν)
@@ -107,7 +109,7 @@ namespace DescentDatum
 
 section ChangeAct
 
-variable {S X T : Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f) (g : T ⟶ S)
+variable {S X T : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f) (g : T ⟶ S)
 
 /-- The comparison of the underlying scheme of the base change with the chosen base change is
 the identity. -/
@@ -128,8 +130,8 @@ lemma changeDatum_actOn_comp_changeNu :
 variable {D g}
 
 /-- The lift along the source map of the pullback functor of a point named by its coordinates. -/
-lemma changePt_lift_comp_sourceMap {Z : Scheme.{u}} (ν : Z ⟶ D.over.left) (t : Z ⟶ T)
-    (x : Z ⟶ X) (y : Z ⟶ pullback f g) (hyf : y ≫ pullback.fst f g = x)
+lemma changePt_lift_comp_sourceMap {Z : AlgebraicGeometry.Scheme.{u}} (ν : Z ⟶ D.over.left) (t : Z ⟶ T)
+    (x : Z ⟶ X) (y : Z ⟶ Limits.pullback f g) (hyf : y ≫ pullback.fst f g = x)
     (h : ν ≫ D.over.hom ≫ f = t ≫ g) (hx : ν ≫ D.over.hom ≫ f = x ≫ f)
     (h' : D.changePt g ν t h ≫ (D.changeDatum g).over.hom ≫ pullback.snd f g =
       y ≫ pullback.snd f g) :
@@ -143,8 +145,8 @@ lemma changePt_lift_comp_sourceMap {Z : Scheme.{u}} (ν : Z ⟶ D.over.left) (t 
       pullback.lift_snd_assoc, hyf]
 
 /-- A point of the base change whose coordinates are known is the point named by them. -/
-private lemma eq_changePt_of_comp_over_hom {Z : Scheme.{u}}
-    (κ : Z ⟶ (D.changeDatum g).over.left) {ν : Z ⟶ D.over.left} {y : Z ⟶ pullback f g}
+private lemma eq_changePt_of_comp_over_hom {Z : AlgebraicGeometry.Scheme.{u}}
+    (κ : Z ⟶ (D.changeDatum g).over.left) {ν : Z ⟶ D.over.left} {y : Z ⟶ Limits.pullback f g}
     {t : Z ⟶ T} (hν : κ ≫ D.changeNu g = ν) (hy : κ ≫ (D.changeDatum g).over.hom = y)
     (ht : y ≫ pullback.snd f g = t) (h : ν ≫ D.over.hom ≫ f = t ≫ g) :
     κ = D.changePt g ν t h :=
@@ -154,8 +156,8 @@ private lemma eq_changePt_of_comp_over_hom {Z : Scheme.{u}}
 /-- **The gluing action of a base-changed datum at a point named by its coordinates.** The
 datum coordinate is acted on by the gluing action of the datum itself, along the first
 coordinate of the acting point of `X ×_S T`, and the base coordinate is unchanged. -/
-lemma changeDatum_act_changePt {Z : Scheme.{u}} (ν : Z ⟶ D.over.left) (t : Z ⟶ T)
-    (x : Z ⟶ X) (y : Z ⟶ pullback f g) (hyf : y ≫ pullback.fst f g = x)
+lemma changeDatum_act_changePt {Z : AlgebraicGeometry.Scheme.{u}} (ν : Z ⟶ D.over.left) (t : Z ⟶ T)
+    (x : Z ⟶ X) (y : Z ⟶ Limits.pullback f g) (hyf : y ≫ pullback.fst f g = x)
     (hys : y ≫ pullback.snd f g = t)
     (h : ν ≫ D.over.hom ≫ f = t ≫ g) (hx : ν ≫ D.over.hom ≫ f = x ≫ f)
     (h' : D.changePt g ν t h ≫ (D.changeDatum g).over.hom ≫ pullback.snd f g =
@@ -175,8 +177,8 @@ lemma changeDatum_act_changePt {Z : Scheme.{u}} (ν : Z ⟶ D.over.left) (t : Z 
 
 /-- **The projection of a scheme descending a base-changed datum is invariant under the gluing
 action**, read at a point named by a point of the underlying scheme and a point of `X ×_S T`. -/
-lemma act_comp_proj (Q : (D.changeDatum g).Descended) {Z : Scheme.{u}}
-    (κ : Z ⟶ (D.changeDatum g).over.left) (y : Z ⟶ pullback f g)
+lemma act_comp_proj (Q : (D.changeDatum g).Descended) {Z : AlgebraicGeometry.Scheme.{u}}
+    (κ : Z ⟶ (D.changeDatum g).over.left) (y : Z ⟶ Limits.pullback f g)
     (h : κ ≫ (D.changeDatum g).over.hom ≫ pullback.snd f g = y ≫ pullback.snd f g) :
     DescentData.act (D.changeDatum g) κ y h ≫ Q.proj = κ ≫ Q.proj := by
   rw [show DescentData.act (D.changeDatum g) κ y h =
@@ -189,15 +191,15 @@ lemma act_comp_proj (Q : (D.changeDatum g).Descended) {Z : Scheme.{u}}
 
 /-- **The projection of a scheme descending a base-changed datum does not see the gluing action
 on the datum coordinate.** -/
-lemma changePt_act_comp_proj (Q : (D.changeDatum g).Descended) {Z : Scheme.{u}}
+lemma changePt_act_comp_proj (Q : (D.changeDatum g).Descended) {Z : AlgebraicGeometry.Scheme.{u}}
     (ν : Z ⟶ D.over.left) (t : Z ⟶ T) (x : Z ⟶ X)
     (hx : ν ≫ D.over.hom ≫ f = x ≫ f) (h : ν ≫ D.over.hom ≫ f = t ≫ g)
     (h₂ : DescentData.act D ν x hx ≫ D.over.hom ≫ f = t ≫ g) :
     D.changePt g (DescentData.act D ν x hx) t h₂ ≫ Q.proj =
       D.changePt g ν t h ≫ Q.proj := by
-  have hy : (pullback.lift x t (hx.symm.trans h) : Z ⟶ pullback f g) ≫
+  have hy : (pullback.lift x t (hx.symm.trans h) : Z ⟶ Limits.pullback f g) ≫
       pullback.fst f g = x := pullback.lift_fst _ _ _
-  have hy' : (pullback.lift x t (hx.symm.trans h) : Z ⟶ pullback f g) ≫
+  have hy' : (pullback.lift x t (hx.symm.trans h) : Z ⟶ Limits.pullback f g) ≫
       pullback.snd f g = t := pullback.lift_snd _ _ _
   have h' : D.changePt g ν t h ≫ (D.changeDatum g).over.hom ≫ pullback.snd f g =
       pullback.lift x t (hx.symm.trans h) ≫ pullback.snd f g := by
@@ -212,7 +214,7 @@ end ChangeAct
 
 section ChangeBaseAct
 
-variable {S X T : Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f) (g : T ⟶ S)
+variable {S X T : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f) (g : T ⟶ S)
 
 /-- The base coordinate of a point of the base change lies over the point of `S` the point
 itself lies over. -/
@@ -223,8 +225,8 @@ lemma changeBase_comp_eq :
 
 /-- **The gluing action of the datum relative to the composite, in the datum coordinate**, is
 the gluing action of the datum itself along the `X`-coordinate of the acting point. -/
-lemma changeBase_act_comp_changeNu {Z : Scheme.{u}}
-    (κ : Z ⟶ (D.changeDatum g).over.left) (y : Z ⟶ pullback f g)
+lemma changeBase_act_comp_changeNu {Z : AlgebraicGeometry.Scheme.{u}}
+    (κ : Z ⟶ (D.changeDatum g).over.left) (y : Z ⟶ Limits.pullback f g)
     (hκ : κ ≫ (D.changeDatum g).over.hom ≫ (pullback.fst f g ≫ f) =
       y ≫ (pullback.fst f g ≫ f))
     (hc : (κ ≫ D.changeNu g) ≫ D.over.hom ≫ f = (y ≫ pullback.fst f g) ≫ f) :
@@ -235,8 +237,8 @@ lemma changeBase_act_comp_changeNu {Z : Scheme.{u}}
     (κ ≫ D.changeNu g) (y ≫ pullback.fst f g) rfl rfl hc
 
 /-- The gluing action of the datum relative to the composite lands over the acting point. -/
-lemma changeBase_act_comp_over_hom {Z : Scheme.{u}}
-    (κ : Z ⟶ (D.changeDatum g).over.left) (y : Z ⟶ pullback f g)
+lemma changeBase_act_comp_over_hom {Z : AlgebraicGeometry.Scheme.{u}}
+    (κ : Z ⟶ (D.changeDatum g).over.left) (y : Z ⟶ Limits.pullback f g)
     (hκ : κ ≫ (D.changeDatum g).over.hom ≫ (pullback.fst f g ≫ f) =
       y ≫ (pullback.fst f g ≫ f)) :
     DescentData.act (pullbackSquareDatum (changeBasePullbackFunctor f g) D) κ y hκ ≫
@@ -269,18 +271,18 @@ namespace Descended
 
 section BaseFpqc
 
-variable {S X W : Scheme.{u}} {f : X ⟶ S} [Surjective f] [IsIntegralHom f]
-  {D : DescentDatum f} {w : W ⟶ S} (Q : (D.changeDatum w).Descended) [Etale Q.base.hom]
+variable {S X W : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.IsIntegralHom f]
+  {D : DescentDatum f} {w : W ⟶ S} (Q : (D.changeDatum w).Descended) [AlgebraicGeometry.Etale Q.base.hom]
   (hff : (etaleDescentFunctor (pullback.snd f (pullback.fst w w ≫ w))).FullyFaithful)
 
-omit [Surjective f] [IsIntegralHom f] in
+omit [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.IsIntegralHom f] in
 /-- **A morphism out of the descended scheme which is invariant for the gluing isomorphism over
 the base kills its action.** The invariance is the hypothesis `hρ`, in the shape of the
 `proj_invariant` field of a scheme descending the datum relative to `w`. -/
-lemma actPullback_comp_of_proj_invariant {B : Scheme.{u}} (ρ : Q.base.left ⟶ B)
+lemma actPullback_comp_of_proj_invariant {B : AlgebraicGeometry.Scheme.{u}} (ρ : Q.base.left ⟶ B)
     (hρ : (baseGluingPullbackIso Q hff).hom ≫ pullback.snd w (Q.base.hom ≫ w) ≫ ρ =
       pullback.fst (Q.base.hom ≫ w) w ≫ ρ)
-    {Z : Scheme.{u}} (v : Z ⟶ Q.base.left) (x : Z ⟶ W)
+    {Z : AlgebraicGeometry.Scheme.{u}} (v : Z ⟶ Q.base.left) (x : Z ⟶ W)
     (h : v ≫ Q.base.hom ≫ w = x ≫ w) :
     actPullback Q.base (baseGluingPullbackIso Q hff).hom v x h ≫ ρ = v ≫ ρ := by
   rw [show actPullback Q.base (baseGluingPullbackIso Q hff).hom v x h =
@@ -289,12 +291,12 @@ lemma actPullback_comp_of_proj_invariant {B : Scheme.{u}} (ρ : Q.base.left ⟶ 
   simp only [Category.assoc]
   rw [hρ, pullback.lift_fst_assoc]
 
-omit [Surjective f] [IsIntegralHom f] in
+omit [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.IsIntegralHom f] in
 /-- **The composite projection to the scheme over `S` does not see the base coordinate.** -/
-lemma changePt_comp_proj_comp {B : Scheme.{u}} (ρ : Q.base.left ⟶ B)
+lemma changePt_comp_proj_comp {B : AlgebraicGeometry.Scheme.{u}} (ρ : Q.base.left ⟶ B)
     (hρ : (baseGluingPullbackIso Q hff).hom ≫ pullback.snd w (Q.base.hom ≫ w) ≫ ρ =
       pullback.fst (Q.base.hom ≫ w) w ≫ ρ)
-    {Z : Scheme.{u}} (ν : Z ⟶ D.over.left) (u₁ u₂ : Z ⟶ W)
+    {Z : AlgebraicGeometry.Scheme.{u}} (ν : Z ⟶ D.over.left) (u₁ u₂ : Z ⟶ W)
     (h₁ : ν ≫ D.over.hom ≫ f = u₁ ≫ w) (h₂ : ν ≫ D.over.hom ≫ f = u₂ ≫ w) :
     D.changePt w ν u₁ h₁ ≫ Q.proj ≫ ρ = D.changePt w ν u₂ h₂ ≫ Q.proj ≫ ρ := by
   have hc : (D.changePt w ν u₁ h₁ ≫ Q.proj) ≫ Q.base.hom ≫ w = u₂ ≫ w := by
@@ -310,19 +312,19 @@ lemma changePt_comp_proj_comp {B : Scheme.{u}} (ρ : Q.base.left ⟶ B)
     _ = (D.changePt w ν u₂ h₂ ≫ Q.proj) ≫ ρ := by rw [hmv]
     _ = D.changePt w ν u₂ h₂ ≫ Q.proj ≫ ρ := Category.assoc _ _ _
 
-omit [IsIntegralHom f] in
+omit [AlgebraicGeometry.IsIntegralHom f] in
 /-- The gluing isomorphism over the base read off the datum relative to `w`. -/
-lemma baseDescentDatum_transitionPullbackIso_hom [IsSeparated Q.base.hom] :
+lemma baseDescentDatum_transitionPullbackIso_hom [AlgebraicGeometry.IsSeparated Q.base.hom] :
     (baseDescentDatum Q hff).transitionPullbackIso.hom =
       (baseGluingPullbackIso Q hff).hom :=
   DescentDatum.ofPullbackIso_gluingPullbackIso_hom Q.base (baseGluingPullbackIso Q hff)
     (baseGluingPullbackIso_hom_fst Q hff) (baseGluingPullbackIso_hom_snd Q hff)
     (actPullbackLaw_baseGluingPullbackIso Q hff (baseGluingMovesBase Q hff))
 
-omit [IsIntegralHom f] in
+omit [AlgebraicGeometry.IsIntegralHom f] in
 /-- The invariance of the projection of a scheme descending the datum relative to `w`, read on
 the gluing isomorphism over the base. -/
-lemma baseDescended_proj_invariant [IsSeparated Q.base.hom]
+lemma baseDescended_proj_invariant [AlgebraicGeometry.IsSeparated Q.base.hom]
     (R : (baseDescentDatum Q hff).Descended) :
     (baseGluingPullbackIso Q hff).hom ≫
         pullback.snd w (Q.base.hom ≫ w) ≫ (R.proj : Q.base.left ⟶ R.base.left) =
@@ -330,14 +332,14 @@ lemma baseDescended_proj_invariant [IsSeparated Q.base.hom]
   rw [← baseDescentDatum_transitionPullbackIso_hom Q hff]
   exact R.proj_invariant
 
-omit [Surjective f] [IsIntegralHom f] in
+omit [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.IsIntegralHom f] in
 /-- **The projection of the datum relative to the composite `X ×_S W ⟶ S` is invariant under
 that datum's gluing action**, at a point named by its coordinates, for any `ρ` invariant for the
 gluing isomorphism over the base. -/
-lemma changeBase_act_comp_proj_comp {B : Scheme.{u}} (ρ : Q.base.left ⟶ B)
+lemma changeBase_act_comp_proj_comp {B : AlgebraicGeometry.Scheme.{u}} (ρ : Q.base.left ⟶ B)
     (hρ : (baseGluingPullbackIso Q hff).hom ≫ pullback.snd w (Q.base.hom ≫ w) ≫ ρ =
       pullback.fst (Q.base.hom ≫ w) w ≫ ρ)
-    {Z : Scheme.{u}} (κ : Z ⟶ (D.changeDatum w).over.left) (y : Z ⟶ pullback f w)
+    {Z : AlgebraicGeometry.Scheme.{u}} (κ : Z ⟶ (D.changeDatum w).over.left) (y : Z ⟶ Limits.pullback f w)
     (hκ : κ ≫ (D.changeDatum w).over.hom ≫ (pullback.fst f w ≫ f) =
       y ≫ (pullback.fst f w ≫ f)) :
     DescentData.act (pullbackSquareDatum (changeBasePullbackFunctor f w) D) κ y hκ ≫
@@ -379,7 +381,7 @@ lemma changeBase_act_comp_proj_comp {B : Scheme.{u}} (ρ : Q.base.left ⟶ B)
 /-- **The scheme over `S` descending the datum relative to the composite `X ×_S W ⟶ S`.** Its
 base is the scheme over `S` descending the datum relative to `w` carried by `Q.base`, and its
 projection is the composite of the two projections. -/
-def changeBaseDescended [IsSeparated Q.base.hom] (R : (baseDescentDatum Q hff).Descended) :
+def changeBaseDescended [AlgebraicGeometry.IsSeparated Q.base.hom] (R : (baseDescentDatum Q hff).Descended) :
     (pullbackSquareDatum (changeBasePullbackFunctor f w) D).Descended where
   base := R.base
   proj := Q.proj ≫ (R.proj : Q.base.left ⟶ R.base.left)
@@ -395,10 +397,10 @@ def changeBaseDescended [IsSeparated Q.base.hom] (R : (baseDescentDatum Q hff).D
         (changeBase_act_comp_proj_comp Q hff (R.proj : Q.base.left ⟶ R.base.left)
           (baseDescended_proj_invariant Q hff R) _ _ pullback.condition))
 
-omit [IsIntegralHom f] in
+omit [AlgebraicGeometry.IsIntegralHom f] in
 /-- The base of `changeBaseDescended Q hff R` is the base of `R`. -/
 @[simp]
-lemma changeBaseDescended_base [IsSeparated Q.base.hom]
+lemma changeBaseDescended_base [AlgebraicGeometry.IsSeparated Q.base.hom]
     (R : (baseDescentDatum Q hff).Descended) :
     (changeBaseDescended Q hff R).base = R.base := rfl
 
@@ -412,25 +414,25 @@ end Descended
 integral morphism is fpqc-local in the base.** If the base change of the datum along a flat
 surjective quasi-compact `w : W ⟶ S` is étale effective, so is the datum itself. -/
 @[sga "1 IX 4.2" "special case"]
-theorem isEtaleEffective_of_isEtaleEffective_changeDatum {S X W : Scheme.{u}} (f : X ⟶ S)
-    [Surjective f] [IsIntegralHom f] (w : W ⟶ S) [Flat w] [Surjective w] [QuasiCompact w]
-    (D : DescentDatum f) [Etale D.over.hom] (hqc : QuasiCompact D.over.hom)
-    (hsep : IsSeparated D.over.hom) (h : (D.changeDatum w).IsEtaleEffective) :
+theorem isEtaleEffective_of_isEtaleEffective_changeDatum {S X W : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.IsIntegralHom f] (w : W ⟶ S) [AlgebraicGeometry.Flat w] [AlgebraicGeometry.Surjective w] [AlgebraicGeometry.QuasiCompact w]
+    (D : DescentDatum f) [AlgebraicGeometry.Etale D.over.hom] (hqc : AlgebraicGeometry.QuasiCompact D.over.hom)
+    (hsep : AlgebraicGeometry.IsSeparated D.over.hom) (h : (D.changeDatum w).IsEtaleEffective) :
     D.IsEtaleEffective := by
   obtain ⟨Q, hQ⟩ := exists_descended_etale_of_isEtaleEffective (D.changeDatum w) h
   obtain ⟨hff⟩ :=
     Descended.nonempty_fullyFaithful_etaleDescentFunctor_baseSelfProduct f w
-  have hqc' : QuasiCompact (D.changeDatum w).over.hom :=
+  have hqc' : AlgebraicGeometry.QuasiCompact (D.changeDatum w).over.hom :=
     quasiCompact_changeDatum_over_hom D w hqc
-  have hsep' : IsSeparated (D.changeDatum w).over.hom :=
+  have hsep' : AlgebraicGeometry.IsSeparated (D.changeDatum w).over.hom :=
     isSeparated_changeDatum_over_hom D w hsep
-  have hQqc : QuasiCompact Q.base.hom := Q.quasiCompact_base_hom hqc'
-  have hQsep : IsSeparated Q.base.hom := Q.isSeparated_base_hom hsep'
+  have hQqc : AlgebraicGeometry.QuasiCompact Q.base.hom := Q.quasiCompact_base_hom hqc'
+  have hQsep : AlgebraicGeometry.IsSeparated Q.base.hom := Q.isSeparated_base_hom hsep'
   obtain ⟨R, hR⟩ :=
     qcSepEtaleEffective_of_flat w (Descended.baseDescentDatum Q hff) hQ hQqc hQsep
-  have hD' : Etale (pullbackSquareDatum (changeBasePullbackFunctor f w) D).over.hom :=
-    property_pullbackSquare_over_hom (changeBasePullbackFunctor f w) @Etale D ‹Etale D.over.hom›
-  have hbase : Etale (Descended.changeBaseDescended Q hff R).base.hom := hR
+  have hD' : AlgebraicGeometry.Etale (pullbackSquareDatum (changeBasePullbackFunctor f w) D).over.hom :=
+    property_pullbackSquare_over_hom (changeBasePullbackFunctor f w) @AlgebraicGeometry.Etale D ‹AlgebraicGeometry.Etale D.over.hom›
+  have hbase : AlgebraicGeometry.Etale (Descended.changeBaseDescended Q hff R).base.hom := hR
   exact isEtaleEffective_of_isEtaleEffective_changeBase f w D
     (Descended.changeBaseDescended Q hff R).isEtaleEffective
 
@@ -439,3 +441,4 @@ end DescentDatum
 end AlgebraicGeometry
 
 end
+end Stacks

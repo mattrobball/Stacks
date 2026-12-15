@@ -48,17 +48,19 @@ All in the namespace `AlgebraicGeometry.Space.SimplicialSpacesEtaleSite`:
 * [Stacks Project, Tag 0DHC](https://stacks.math.columbia.edu/tag/0DHC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial Stacks.CategoryTheory.Hypercovering
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial Stacks.CategoryTheory.Hypercovering
 
 universe u
 
 attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preservesFilteredColimits
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {T : BigFppfSpaceSite S} {U : SimplicialObject T.Spaces} {X : T.Spaces}
+variable {S : AlgebraicGeometry.Scheme.{u}} {T : BigFppfSpaceSite S} {U : SimplicialObject T.Spaces} {X : T.Spaces}
   {a : U ⟶ (SimplicialObject.const T.Spaces).obj X}
 
 section FullyFaithful
@@ -69,14 +71,14 @@ private theorem bijective_bigFppfTotalRingedHom_pullbackModules_map
     (G : SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1}
         (J := (ringedSite U).J) (ringedSite U).O))
-    [G.IsQuasicoherentOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite G)]
     (P : SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1}
         (J := (ringedSite U).J) (ringedSite U).O)) :
     Function.Bijective (fun f : P ⟶ G ↦
       (Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules.{u + 1, u + 1, u + 1,
           u + 1, u + 1, u + 1} (bigFppfTotalRingedHom a).toModulesHom).map f) :=
-  (((bigFppfTotalRingedHom a).pullbackAdjPushforwardModules.isIso_unit_app_iff_bijective_map G).1
+  (((CategoryTheory.Adjunction.isIso_unit_app_iff_bijective_map (bigFppfTotalRingedHom a).pullbackAdjPushforwardModules G)).1
     (isIso_bigFppfTotalRingedHom_unit_app a G)) P
 
 variable (h : IsHypercoveringAugmentation T.pretopologyBigFppfPretopology U a)
@@ -91,7 +93,7 @@ theorem bijective_augmentationRingedToposHom_pullbackModules_map
     (F : SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1}
       (J := (SpacesEtale.topology T.schemeSite S T.scheme_mem X))
       (SpacesEtale.structureSheaf T.schemeSite S T.scheme_mem X)))
-    [hF : F.IsQuasicoherentOnSite]
+    [hF : (SheafOfModules.IsQuasicoherentOnSite F)]
     (Y : SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1}
       (J := (SpacesEtale.topology T.schemeSite S T.scheme_mem X))
       (SpacesEtale.structureSheaf T.schemeSite S T.scheme_mem X))) :
@@ -100,20 +102,20 @@ theorem bijective_augmentationRingedToposHom_pullbackModules_map
           u + 1, u + 1, u + 1}
         (augmentationRingedToposHom a).toModulesHom).map φ) := by
   have hX := ((BigFppfSpaceSite.fppfToSpacesEtaleRingedHom T X).pullbackAdjPushforwardModules
-    |>.isIso_unit_app_iff_bijective_map F).1
+    |>(CategoryTheory.Adjunction.isIso_unit_app_iff_bijective_map (adj := ·) F)).1
       (BigFppfSpaceSite.isIso_fppfToSpacesEtaleRingedHom_unit_app_bigFppfModuleUnitTopos F) Y
   have hff := (nonempty_fullyFaithful_bigFppfAugmentation_pullbackModules h).some
-  have h1 := (Functor.bijective_comp_map_iff_unitIsoMapBijective (hff.map_bijective _ _)).2 hX
-  have h2 := (Functor.bijective_map_iff_of_natIso_unitIsoMapBijective
+  have h1 := (CategoryTheory.Functor.bijective_comp_map_iff_unitIsoMapBijective (hff.map_bijective _ _)).2 hX
+  have h2 := (CategoryTheory.Functor.bijective_map_iff_of_natIso_unitIsoMapBijective
     (RingedToposHom.pullbackModulesCompIso (bigFppfAugmentationRingedHom a)
       (BigFppfSpaceSite.fppfToSpacesEtaleRingedHom T X)) Y F).2 h1
-  have h3 := (Functor.bijective_map_iff_of_natIso_unitIsoMapBijective
+  have h3 := (CategoryTheory.Functor.bijective_map_iff_of_natIso_unitIsoMapBijective
     (bigFppfAugmentationSquareTwoIso a).pullbackModulesIso Y F).2 h2
-  have h4 := (Functor.bijective_map_iff_of_natIso_unitIsoMapBijective
+  have h4 := (CategoryTheory.Functor.bijective_map_iff_of_natIso_unitIsoMapBijective
     (RingedToposHom.pullbackModulesCompIso (bigFppfTotalRingedHom a)
       (augmentationRingedToposHom a)) Y F).1 h3
   have hA := isQuasicoherentOnSite_augmentationRingedToposHom_pullbackModules_obj a F
-  exact (Functor.bijective_comp_map_iff_unitIsoMapBijective
+  exact (CategoryTheory.Functor.bijective_comp_map_iff_unitIsoMapBijective
     (@bijective_bigFppfTotalRingedHom_pullbackModules_map _ _ _ _ a _ hA _)).1 h4
 
 /-- **The unit `F ⟶ a_*a^*F` is an isomorphism for a quasi-coherent `𝒪_X`-module `F`.** -/
@@ -121,11 +123,11 @@ theorem isIso_augmentationRingedToposHom_unit_app
     (F : SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1}
       (J := (SpacesEtale.topology T.schemeSite S T.scheme_mem X))
       (SpacesEtale.structureSheaf T.schemeSite S T.scheme_mem X)))
-    [F.IsQuasicoherentOnSite] :
+    [(SheafOfModules.IsQuasicoherentOnSite F)] :
     IsIso ((RingedToposHom.pullbackAdjPushforwardModules.{u + 1, u + 1, u + 1, u + 1, u + 1, u + 1}
       (augmentationRingedToposHom a)).unit.app F) :=
-  ((RingedToposHom.pullbackAdjPushforwardModules.{u + 1, u + 1, u + 1, u + 1, u + 1, u + 1}
-      (augmentationRingedToposHom a)).isIso_unit_app_iff_bijective_map F).2
+  ((CategoryTheory.Adjunction.isIso_unit_app_iff_bijective_map (RingedToposHom.pullbackAdjPushforwardModules.{u + 1, u + 1, u + 1, u + 1, u + 1, u + 1}
+      (augmentationRingedToposHom a)) F)).2
     (bijective_augmentationRingedToposHom_pullbackModules_map h F)
 
 end FullyFaithful
@@ -135,7 +137,7 @@ section EssentiallySurjective
 variable (a) in
 /-- Every object `V/U_n` of `(Spaces/U)_{fppf,total}` maps to the image under `u` of the final
 object `U_n/U_n` of `(U_n)_{spaces,étale}`. -/
-theorem nonempty_hom_toBigFppfTotal_obj (A : Grothendieck (SimplicialOver.slices U)) :
+theorem nonempty_hom_toBigFppfTotal_obj (A : Grothendieck (CategoryTheory.SimplicialOver.slices U)) :
     ∃ V : SimplicialSpacesEtaleSite T.schemeSite S T.scheme_mem U,
       Nonempty (A ⟶ (bigFppfTotalRingedSiteHom a).u.obj V) :=
   ⟨(degreeInclusion U A.base.unop).obj
@@ -149,10 +151,10 @@ theorem isQuasicoherentOnSite_bigFppfTotalRingedHom_pullbackModules_obj
     (G : SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1}
         (J := (ringedSite U).J) (ringedSite U).O))
-    [hG : G.IsQuasicoherentOnSite] :
-    ((Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules.{u + 1, u + 1, u + 1,
+    [hG : (SheafOfModules.IsQuasicoherentOnSite G)] :
+    (SheafOfModules.IsQuasicoherentOnSite ((Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules.{u + 1, u + 1, u + 1,
         u + 1, u + 1, u + 1}
-      (bigFppfTotalRingedHom a).toModulesHom).obj G).IsQuasicoherentOnSite := by
+      (bigFppfTotalRingedHom a).toModulesHom).obj G)) := by
   rw [bigFppfTotalRingedHom_eq_ringedToposHom]
   have hq := Stacks.Sheaves.LocalizedPullback.isQuasicoherentOnSite_pullbackTopos_ofHom
     (bigFppfTotalRingedSiteHom a) (nonempty_hom_toBigFppfTotal_obj a) hG
@@ -170,14 +172,14 @@ scalars along isomorphisms of structure sheaves. -/
 theorem isQuasicoherentOnSite_restrictionModules_of_bigFppfAugmentation
     (H : SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1}
       (J := (BigFppfSpaceOver.topology T X)) (BigFppfSpaceSite.structureSheaf T X)))
-    (hH : ((Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules.{u + 1, u + 1, u + 1,
+    (hH : (SheafOfModules.IsQuasicoherentOnSite ((Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules.{u + 1, u + 1, u + 1,
         u + 1, u + 1, u + 1}
-      (bigFppfAugmentationRingedHom a).toModulesHom).obj H).IsQuasicoherentOnSite) :
-    ((Stacks.Sheaves.ToposPullback.restrictionModules (SimplicialOver.totalTopology T.topology U)
-      (BigFppfSpaceOver.topology T X) (SimplicialOver.augmentationFunctor U a)
+      (bigFppfAugmentationRingedHom a).toModulesHom).obj H))) :
+    (SheafOfModules.IsQuasicoherentOnSite ((Stacks.Sheaves.ToposPullback.restrictionModules (CategoryTheory.SimplicialOver.totalTopology T.topology U)
+      (BigFppfSpaceOver.topology T X) (CategoryTheory.SimplicialOver.augmentationFunctor U a)
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1}
         (J := (BigFppfSpaceOver.topology T X))
-        (BigFppfSpaceSite.structureSheaf T X))).obj H).IsQuasicoherentOnSite := by
+        (BigFppfSpaceSite.structureSheaf T X))).obj H)) := by
   have := isIso_bigFppfAugmentationRingedHom_fSharpInverseImage a
   have e :=
     ((Stacks.Sheaves.RingedToposModules.RingedToposHom.extendScalarsFSharpIsoRestrictScalarsOfIsIso
@@ -185,8 +187,8 @@ theorem isQuasicoherentOnSite_restrictionModules_of_bigFppfAugmentation
     (Stacks.Sheaves.RingedToposModules.extendScalarsFSharp
       (bigFppfAugmentationRingedHom a).toModulesHom).mapIso
         ((Stacks.Sheaves.ToposPullback.restrictionModuleIso
-          (SimplicialOver.totalTopology T.topology U) (BigFppfSpaceOver.topology T X)
-          (SimplicialOver.augmentationFunctor U a)
+          (CategoryTheory.SimplicialOver.totalTopology T.topology U) (BigFppfSpaceOver.topology T X)
+          (CategoryTheory.SimplicialOver.augmentationFunctor U a)
           (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1}
             (J := (BigFppfSpaceOver.topology T X))
             (BigFppfSpaceSite.structureSheaf T X))).app H).symm
@@ -195,8 +197,8 @@ theorem isQuasicoherentOnSite_restrictionModules_of_bigFppfAugmentation
   have h2 := isQuasicoherentOnSite_of_restrictScalars_of_isIso_quasicoherenceOverMapDescent _ _ h3
   open Stacks.SheafOfModules in
   exact isQuasicoherentOnSite_of_restrictScalars_of_isIso_quasicoherenceOverMapDescent
-    (Stacks.Sheaves.ToposPullback.restrictionRingIso (SimplicialOver.totalTopology T.topology U)
-      (BigFppfSpaceOver.topology T X) (SimplicialOver.augmentationFunctor U a)
+    (Stacks.Sheaves.ToposPullback.restrictionRingIso (CategoryTheory.SimplicialOver.totalTopology T.topology U)
+      (BigFppfSpaceOver.topology T X) (CategoryTheory.SimplicialOver.augmentationFunctor U a)
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1}
         (J := (BigFppfSpaceOver.topology T X)) (BigFppfSpaceSite.structureSheaf T X))).hom _ h2
 
@@ -211,26 +213,26 @@ fppf covering (Stacks 03DN). -/
 theorem isQuasicoherentOnSite_of_bigFppfAugmentation_pullbackModules_obj
     (H : SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1}
       (J := (BigFppfSpaceOver.topology T X)) (BigFppfSpaceSite.structureSheaf T X)))
-    (hH : ((Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules.{u + 1, u + 1, u + 1,
+    (hH : (SheafOfModules.IsQuasicoherentOnSite ((Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules.{u + 1, u + 1, u + 1,
         u + 1, u + 1, u + 1}
-      (bigFppfAugmentationRingedHom a).toModulesHom).obj H).IsQuasicoherentOnSite) :
-    H.IsQuasicoherentOnSite := by
+      (bigFppfAugmentationRingedHom a).toModulesHom).obj H))) :
+    (SheafOfModules.IsQuasicoherentOnSite H) := by
   have hR := isQuasicoherentOnSite_restrictionModules_of_bigFppfAugmentation a H hH
   have : ∀ V : Over (U.obj (op ⦋0⦌)), (Over.post (X := V) (slicesι U ⦋0⦌)).IsContinuous
       ((BigFppfSpaceOver.topology T (U.obj (op ⦋0⦌))).over V)
-      ((SimplicialOver.totalTopology T.topology U).over ((slicesι U ⦋0⦌).obj V)) :=
-    fun V ↦ Functor.isContinuous_overPost _ _ _ V
+      ((CategoryTheory.SimplicialOver.totalTopology T.topology U).over ((slicesι U ⦋0⦌).obj V)) :=
+    fun V ↦ CategoryTheory.Functor.isContinuous_overPost _ _ _ V
   have h0 := Stacks.SheafOfModules.SiteTransport.isQuasicoherentOnSite_pushforward_ofUniv.{u + 1,
-    u + 1, u + 1, u + 1, u + 1, u + 1} (J := SimplicialOver.totalTopology T.topology U)
+    u + 1, u + 1, u + 1, u + 1, u + 1} (J := CategoryTheory.SimplicialOver.totalTopology T.topology U)
     (K := BigFppfSpaceOver.topology T (U.obj (op ⦋0⦌))) (slicesι U ⦋0⦌) (𝟙 _) (IsIso.id _) _ hR
-  have hEq : slicesι U ⦋0⦌ ⋙ SimplicialOver.augmentationFunctor U a =
+  have hEq : slicesι U ⦋0⦌ ⋙ CategoryTheory.SimplicialOver.augmentationFunctor U a =
       Over.map (a.app (op ⦋0⦌)) :=
-    SimplicialOver.ι_comp_augmentationFunctor U a (op ⦋0⦌)
+    CategoryTheory.SimplicialOver.ι_comp_augmentationFunctor U a (op ⦋0⦌)
   have h1 :=
     Stacks.SheafOfModules.isQuasicoherentOnSite_pushforward_of_comp_eq_quasicoherenceOverMapDescent
     (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1}
       (J := (BigFppfSpaceOver.topology T X)) (BigFppfSpaceSite.structureSheaf T X))
-    (slicesι U ⦋0⦌) (SimplicialOver.augmentationFunctor U a) (Over.map (a.app (op ⦋0⦌))) hEq H
+    (slicesι U ⦋0⦌) (CategoryTheory.SimplicialOver.augmentationFunctor U a) (Over.map (a.app (op ⦋0⦌))) hEq H
     h0
   have hcov : Sieve.generate (Presieve.singleton (a.app (op ⦋0⦌))) ∈ T.topology X := by
     rw [← T.toGrothendieck_pretopology_bigFppfPretopology]
@@ -250,10 +252,10 @@ quasi-coherent module `H` on `(Spaces/X)_fppf` is `a_X^*F` for a quasi-coherent 
 theorem exists_fppfToSpacesEtaleRingedHom_pullbackModules_obj_iso
     (H : SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1}
       (J := (BigFppfSpaceOver.topology T X)) (BigFppfSpaceSite.structureSheaf T X)))
-    [hH : H.IsQuasicoherentOnSite] :
+    [hH : (SheafOfModules.IsQuasicoherentOnSite H)] :
     ∃ F : SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1}
       (J := (SpacesEtale.topology T.schemeSite S T.scheme_mem X))
-      (SpacesEtale.structureSheaf T.schemeSite S T.scheme_mem X)), F.IsQuasicoherentOnSite ∧
+      (SpacesEtale.structureSheaf T.schemeSite S T.scheme_mem X)), (SheafOfModules.IsQuasicoherentOnSite F) ∧
       Nonempty ((Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules.{u + 1, u + 1,
           u + 1, u + 1, u + 1, u + 1}
         (BigFppfSpaceSite.fppfToSpacesEtaleRingedHom T X).toModulesHom).obj F ≅ H) := by
@@ -280,10 +282,10 @@ theorem exists_isQuasicoherentOnSite_augmentation_pullbackModules_obj_iso
     (G : SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1}
         (J := (ringedSite U).J) (ringedSite U).O))
-    [hG : G.IsQuasicoherentOnSite] :
+    [hG : (SheafOfModules.IsQuasicoherentOnSite G)] :
     ∃ F : SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1}
       (J := (SpacesEtale.topology T.schemeSite S T.scheme_mem X))
-      (SpacesEtale.structureSheaf T.schemeSite S T.scheme_mem X)), F.IsQuasicoherentOnSite ∧
+      (SpacesEtale.structureSheaf T.schemeSite S T.scheme_mem X)), (SheafOfModules.IsQuasicoherentOnSite F) ∧
       Nonempty ((Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules.{u + 1, u + 1,
           u + 1, u + 1, u + 1, u + 1}
           (augmentationRingedToposHom a).toModulesHom).obj F ≅ G) := by
@@ -291,7 +293,7 @@ theorem exists_isQuasicoherentOnSite_augmentation_pullbackModules_obj_iso
   open CategoryTheory.SimplicialSiteSituation in
   have hcart :=
     ((isQuasicoherentOnSite_iff_isCartesianModule_and_isQuasicoherentOnSite_componentModule
-      (SimplicialOver.situation T.topology U) (bigFppfTotalStructureSheaf a) _).1 hM).1
+      (CategoryTheory.SimplicialOver.situation T.topology U) (bigFppfTotalStructureSheaf a) _).1 hM).1
   obtain ⟨H, ⟨e⟩⟩ := (bigFppfAugmentation_pullbackModules_essImage_iff h _).2 hcart
   have hH := isQuasicoherentOnSite_of_bigFppfAugmentation_pullbackModules_obj h H
     (SheafOfModules.IsQuasicoherentOnSite.of_iso e.symm hM)
@@ -306,7 +308,7 @@ theorem exists_isQuasicoherentOnSite_augmentation_pullbackModules_obj_iso
     (Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules.{u + 1, u + 1, u + 1,
         u + 1, u + 1, u + 1}
         (bigFppfAugmentationRingedHom a).toModulesHom).mapIso eF ≪≫ e
-  exact Functor.nonempty_iso_of_bijective_map_unitIsoMapBijective _
+  exact CategoryTheory.Functor.nonempty_iso_of_bijective_map_unitIsoMapBijective _
     (@bijective_bigFppfTotalRingedHom_pullbackModules_map _ _ _ _ a _ hA)
     (bijective_bigFppfTotalRingedHom_pullbackModules_map (a := a) _) iso1
 
@@ -323,12 +325,12 @@ theorem isIso_augmentationRingedToposHom_counit_app
     (G : SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1}
         (J := (ringedSite U).J) (ringedSite U).O))
-    [G.IsQuasicoherentOnSite] :
+    [(SheafOfModules.IsQuasicoherentOnSite G)] :
     IsIso ((RingedToposHom.pullbackAdjPushforwardModules.{u + 1, u + 1, u + 1, u + 1, u + 1, u + 1}
         (augmentationRingedToposHom a)).counit.app G) := by
   obtain ⟨F, hF, ⟨e⟩⟩ := exists_isQuasicoherentOnSite_augmentation_pullbackModules_obj_iso h G
   have := @isIso_augmentationRingedToposHom_unit_app _ _ _ _ _ h F hF
-  exact Adjunction.isIso_counit_app_of_isIso_unit_app_representedZariskiModuleAdjunction
+  exact CategoryTheory.Adjunction.isIso_counit_app_of_isIso_unit_app_representedZariskiModuleAdjunction
     (RingedToposHom.pullbackAdjPushforwardModules.{u + 1, u + 1, u + 1, u + 1, u + 1, u + 1}
       (augmentationRingedToposHom a)) e
 
@@ -337,9 +339,9 @@ theorem isQuasicoherentOnSite_augmentationRingedToposHom_pushforwardModules_obj
     (G : SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1}
         (J := (ringedSite U).J) (ringedSite U).O))
-    [G.IsQuasicoherentOnSite] :
-    ((RingedToposHom.pushforwardModules.{u + 1, u + 1, u + 1, u + 1, u + 1, u + 1}
-        (augmentationRingedToposHom a)).obj G).IsQuasicoherentOnSite := by
+    [(SheafOfModules.IsQuasicoherentOnSite G)] :
+    (SheafOfModules.IsQuasicoherentOnSite ((RingedToposHom.pushforwardModules.{u + 1, u + 1, u + 1, u + 1, u + 1, u + 1}
+        (augmentationRingedToposHom a)).obj G)) := by
   obtain ⟨F, hF, ⟨e⟩⟩ := exists_isQuasicoherentOnSite_augmentation_pullbackModules_obj_iso h G
   have := @isIso_augmentationRingedToposHom_unit_app _ _ _ _ _ h F hF
   exact SheafOfModules.IsQuasicoherentOnSite.of_iso
@@ -357,26 +359,26 @@ isomorphisms for quasi-coherent `F` and `G`. -/
 theorem descent_quasicoherent_of_isHypercoveringAugmentation :
     (∀ F : SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1}
       (J := (SpacesEtale.topology T.schemeSite S T.scheme_mem X))
-      (SpacesEtale.structureSheaf T.schemeSite S T.scheme_mem X)), F.IsQuasicoherentOnSite →
-      ((Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules.{u + 1, u + 1, u + 1,
+      (SpacesEtale.structureSheaf T.schemeSite S T.scheme_mem X)), (SheafOfModules.IsQuasicoherentOnSite F) →
+      (SheafOfModules.IsQuasicoherentOnSite ((Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules.{u + 1, u + 1, u + 1,
           u + 1, u + 1, u + 1}
-          (augmentationRingedToposHom a).toModulesHom).obj F).IsQuasicoherentOnSite) ∧
+          (augmentationRingedToposHom a).toModulesHom).obj F))) ∧
     (∀ G : SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1}
         (J := (ringedSite U).J) (ringedSite U).O),
-      G.IsQuasicoherentOnSite →
-      ((RingedToposHom.pushforwardModules.{u + 1, u + 1, u + 1, u + 1, u + 1, u + 1}
-          (augmentationRingedToposHom a)).obj G).IsQuasicoherentOnSite) ∧
+      (SheafOfModules.IsQuasicoherentOnSite G) →
+      (SheafOfModules.IsQuasicoherentOnSite ((RingedToposHom.pushforwardModules.{u + 1, u + 1, u + 1, u + 1, u + 1, u + 1}
+          (augmentationRingedToposHom a)).obj G))) ∧
     (∀ F : SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1}
       (J := (SpacesEtale.topology T.schemeSite S T.scheme_mem X))
-      (SpacesEtale.structureSheaf T.schemeSite S T.scheme_mem X)), F.IsQuasicoherentOnSite →
+      (SpacesEtale.structureSheaf T.schemeSite S T.scheme_mem X)), (SheafOfModules.IsQuasicoherentOnSite F) →
       IsIso
         ((RingedToposHom.pullbackAdjPushforwardModules.{u + 1, u + 1, u + 1, u + 1, u + 1, u + 1}
           (augmentationRingedToposHom a)).unit.app F)) ∧
     (∀ G : SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1}
         (J := (ringedSite U).J) (ringedSite U).O),
-      G.IsQuasicoherentOnSite →
+      (SheafOfModules.IsQuasicoherentOnSite G) →
       IsIso
         ((RingedToposHom.pullbackAdjPushforwardModules.{u + 1, u + 1, u + 1, u + 1, u + 1, u + 1}
           (augmentationRingedToposHom a)).counit.app G)) :=
@@ -397,8 +399,8 @@ def quasicoherentDescentEquivalence :
       (SheafOfModules.isQuasicoherentOnSite.{u + 1}
         (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1}
           (J := (ringedSite U).J) (ringedSite U).O)).FullSubcategory :=
-  (RingedToposHom.pullbackAdjPushforwardModules.{u + 1, u + 1, u + 1, u + 1, u + 1, u + 1}
-      (augmentationRingedToposHom a)).restrictEquivalence
+  (CategoryTheory.Adjunction.restrictEquivalence (RingedToposHom.pullbackAdjPushforwardModules.{u + 1, u + 1, u + 1, u + 1, u + 1, u + 1}
+      (augmentationRingedToposHom a)))
     (descent_quasicoherent_of_isHypercoveringAugmentation h).1
     (descent_quasicoherent_of_isHypercoveringAugmentation h).2.1
     (descent_quasicoherent_of_isHypercoveringAugmentation h).2.2.1
@@ -430,3 +432,4 @@ end Descent
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
 
 end
+end Stacks

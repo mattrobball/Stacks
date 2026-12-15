@@ -251,15 +251,15 @@ and the maps to the vertex are the pullbacks along the projections of the limiti
 the index set in the universe of the schemes",
   ega "IV 8.5.4" "special case",
   sga "3 VIB 10.0" "(i), special case"]
-theorem isStagesColimit_appTop_of_isAffine_of_isLimit_of_directed :
+theorem _root_.Stacks.AlgebraicGeometry.isStagesColimit_appTop_of_isAffine_of_isLimit_of_directed :
     Stacks.IsStagesColimit (G := fun a : α => (Γ(E.obj (op a), ⊤) : Type u))
       (T := (Γ(c.pt, ⊤) : Type u))
       (fun (a b : α) (h : a ≤ b) x => (E.map (homOfLE h).op).appTop.hom x)
       (fun (a : α) x => (c.π.app (op a)).appTop.hom x) :=
   Stacks.isStagesColimit_iff_ring.2
     ⟨fun a b h x => by rw [← elementwise_of% Scheme.Hom.comp_appTop, c.w (homOfLE h).op],
-      exists_appTop_eq_of_isAffine_of_isLimit_of_directed E c hc,
-      exists_ge_appTop_map_eq_zero_of_isAffine_of_isLimit_of_directed E c hc⟩
+      Stacks.AlgebraicGeometry.exists_appTop_eq_of_isAffine_of_isLimit_of_directed E c hc,
+      Stacks.AlgebraicGeometry.exists_ge_appTop_map_eq_zero_of_isAffine_of_isLimit_of_directed E c hc⟩
 
 end AffineStructureSheaf
 
@@ -281,7 +281,7 @@ vertex are the pullbacks along the projections of the limiting cone. -/
 @[stacks 01Z0 "for the structure sheaf over a directed inverse system of quasi-compact \
 quasi-separated schemes with affine transition morphisms, with the index set in the universe \
 of the schemes", ega "IV 8.5.4" "structure sheaf"]
-theorem isStagesColimit_appTop_of_isLimit_of_directed :
+theorem _root_.Stacks.AlgebraicGeometry.isStagesColimit_appTop_of_isLimit_of_directed :
     Stacks.IsStagesColimit (G := fun a : α => (Γ(E.obj (op a), ⊤) : Type u))
       (T := (Γ(c.pt, ⊤) : Type u))
       (fun (a b : α) (h : a ≤ b) x => (E.map (homOfLE h).op).appTop.hom x)
@@ -305,69 +305,69 @@ namespace AlgebraicGeometry.Space
 
 /-! ### Inverse image of a global section of a module -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **The inverse image of a global section of an `𝒪`-module along a morphism of algebraic
 spaces.** A global section of `M` is a morphism `𝒪_Y ⟶ M` (`SheafOfModules.unitHomEquiv`); its
 inverse image is the composite `𝒪_X ≅ f^*𝒪_Y ⟶ f^*M`, where the first map is the inverse of
 `AlgebraicGeometry.Space.modulePullbackUnitIso`, read back as a global section of `f^*M`. -/
-def modulePullbackSections {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
-    (M : Modules.{u, u} B S hS Y.obj Y.property) (s : M.sections) :
-    ((modulePullback B S hS f).obj M).sections :=
+def _root_.Stacks.AlgebraicGeometry.Space.modulePullbackSections {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y)
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property) (s : M.sections) :
+    ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj M).sections :=
   SheafOfModules.unitHomEquiv _
-    ((modulePullbackUnitIso B S hS f).inv ≫
-      (modulePullback B S hS f).map ((SheafOfModules.unitHomEquiv M).symm s))
+    ((Stacks.AlgebraicGeometry.Space.modulePullbackUnitIso B S hS f).inv ≫
+      (Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).map ((SheafOfModules.unitHomEquiv M).symm s))
 
 /-- **The comparison of an iterated inverse image with the inverse image along a composite**, for
 `f ≫ g = k`: the comparison `AlgebraicGeometry.Space.modulePullbackCompIso` of Stacks 03LU
 followed by the identification of the inverse images along `f ≫ g` and `k`. -/
-def modulePullbackCompComparison {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y ⟶ Z)
-    (k : X ⟶ Z) (w : f ≫ g = k) (M : Modules.{u, u} B S hS Z.obj Z.property) :
-    (modulePullback B S hS f).obj ((modulePullback B S hS g).obj M) ⟶
-      (modulePullback B S hS k).obj M :=
-  (modulePullbackCompIso B S hS f g).hom.app M ≫
-    eqToHom (congrArg (fun k => (modulePullback B S hS k).obj M) w)
+def _root_.Stacks.AlgebraicGeometry.Space.modulePullbackCompComparison {X Y Z : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y ⟶ Z)
+    (k : X ⟶ Z) (w : f ≫ g = k) (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Z.obj Z.property) :
+    (Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS g).obj M) ⟶
+      (Stacks.AlgebraicGeometry.Space.modulePullback B S hS k).obj M :=
+  (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS f g).hom.app M ≫
+    eqToHom (congrArg (fun k => (Stacks.AlgebraicGeometry.Space.modulePullback B S hS k).obj M) w)
 
 /-! ### Situation 084R in the category of algebraic spaces -/
 
 namespace LimitSituation
 
 variable {B S hS} {hZ : B.Contains (⊤_ Scheme.{u})}
-  {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (A : LimitSituation B S hS hZ X)
+  {X : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (A : Stacks.AlgebraicGeometry.Space.LimitSituation B S hS hZ X)
 
 /-- The stages of a limit situation at or beyond its chosen index, as a preorder. -/
-abbrev Stages := {i : A.I // A.base ≤ i}
+abbrev _root_.Stacks.AlgebraicGeometry.Space.LimitSituation.Stages := {i : A.I // A.base ≤ i}
 
 /-- The stages of a limit situation at or beyond its chosen index are nonempty. -/
-instance : Nonempty A.Stages := ⟨⟨A.base, le_refl _⟩⟩
+instance _root_.Stacks.AlgebraicGeometry.Space.LimitSituation.instNonemptyStages : Nonempty A.Stages := ⟨⟨A.base, le_refl _⟩⟩
 
 /-- The stages of a limit situation at or beyond its chosen index are directed. -/
-instance : IsDirected A.Stages (· ≤ ·) where
+instance _root_.Stacks.AlgebraicGeometry.Space.LimitSituation.instIsDirectedStagesLe : IsDirected A.Stages (· ≤ ·) where
   directed i j := by
     obtain ⟨k, hik, hjk⟩ := A.isDirected.directed i.val j.val
     exact ⟨⟨k, i.property.trans hik⟩, hik, hjk⟩
 
 /-- The stage `Xᵢ` of a limit situation, as an object of the category of algebraic spaces over
 the base. -/
-def stage (i : A.I) : AlgebraicSpaces B S hS := ⟨A.system.obj (op i), A.isAlgebraicSpace i⟩
+def _root_.Stacks.AlgebraicGeometry.Space.LimitSituation.stage (i : A.I) : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS := ⟨A.system.obj (op i), A.isAlgebraicSpace i⟩
 
 /-- The limit `X` of a limit situation, as an object of the category of algebraic spaces over the
 base, given that it is an algebraic space. -/
-def limitSpace (hX : IsAlgebraicSpace B S hS X) : AlgebraicSpaces B S hS := ⟨A.cone.pt, hX⟩
+def _root_.Stacks.AlgebraicGeometry.Space.LimitSituation.limitSpace (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS := ⟨A.cone.pt, hX⟩
 
 /-- The transition morphism `f_{ji} : Xⱼ ⟶ Xᵢ` of a limit situation, for `i ≤ j`, in the category
 of algebraic spaces over the base. -/
-def transition {i j : A.I} (h : i ≤ j) : A.stage j ⟶ A.stage i :=
+def _root_.Stacks.AlgebraicGeometry.Space.LimitSituation.transition {i j : A.I} (h : i ≤ j) : A.stage j ⟶ A.stage i :=
   ObjectProperty.homMk (A.system.map (homOfLE h).op)
 
 /-- The projection `fᵢ : X ⟶ Xᵢ` from the limit of a limit situation to one of its stages, in the
 category of algebraic spaces over the base. -/
-def projection (hX : IsAlgebraicSpace B S hS X) (i : A.I) : A.limitSpace hX ⟶ A.stage i :=
+def _root_.Stacks.AlgebraicGeometry.Space.LimitSituation.projection (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) (i : A.I) : A.limitSpace hX ⟶ A.stage i :=
   ObjectProperty.homMk (A.π.app (op i))
 
 /-- **The transition morphisms of a limit situation compose**: `f_{kj} ≫ f_{ji} = f_{ki}` for
 `i ≤ j ≤ k`. -/
-theorem transition_comp {i j k : A.I} (hij : i ≤ j) (hjk : j ≤ k) (hik : i ≤ k) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.LimitSituation.transition_comp {i j k : A.I} (hij : i ≤ j) (hjk : j ≤ k) (hik : i ≤ k) :
     A.transition hjk ≫ A.transition hij = A.transition hik := by
   apply ObjectProperty.hom_ext
   change A.system.map (homOfLE hjk).op ≫ A.system.map (homOfLE hij).op
@@ -377,7 +377,7 @@ theorem transition_comp {i j k : A.I} (hij : i ≤ j) (hjk : j ≤ k) (hik : i �
 
 /-- **A projection of a limit situation followed by a transition morphism is a projection**:
 `fⱼ ≫ f_{ji} = fᵢ` for `i ≤ j`. -/
-theorem projection_comp_transition (hX : IsAlgebraicSpace B S hS X) {i j : A.I} (h : i ≤ j) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.LimitSituation.projection_comp_transition (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) {i j : A.I} (h : i ≤ j) :
     A.projection hX j ≫ A.transition h = A.projection hX i := by
   apply ObjectProperty.hom_ext
   change A.π.app (op j) ≫ A.system.map (homOfLE h).op = A.π.app (op i)
@@ -385,32 +385,32 @@ theorem projection_comp_transition (hX : IsAlgebraicSpace B S hS X) {i j : A.I} 
 
 /-! ### The modules and the groups of global sections of Stacks 07SI -/
 
-variable (F₀ : Modules.{u, u} B S hS (A.stage A.base).obj (A.stage A.base).property)
+variable (F₀ : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (A.stage A.base).obj (A.stage A.base).property)
 
 /-- **The module `ℱᵢ = f_{0i}^*ℱ₀` of Stacks 07SI**: the inverse image of a module on the chosen
 stage to a later stage. -/
-def stageModule (i : A.Stages) :
-    Modules.{u, u} B S hS (A.stage i.val).obj (A.stage i.val).property :=
-  (modulePullback B S hS (A.transition i.property)).obj F₀
+def _root_.Stacks.AlgebraicGeometry.Space.LimitSituation.stageModule (i : A.Stages) :
+    Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (A.stage i.val).obj (A.stage i.val).property :=
+  (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (A.transition i.property)).obj F₀
 
 /-- **The module `ℱ = f_0^*ℱ₀` of Stacks 07SI**: the inverse image to the limit of a module on
 the chosen stage. -/
-def limitModule (hX : IsAlgebraicSpace B S hS X) :
-    Modules.{u, u} B S hS (A.limitSpace hX).obj (A.limitSpace hX).property :=
-  (modulePullback B S hS (A.projection hX A.base)).obj F₀
+def _root_.Stacks.AlgebraicGeometry.Space.LimitSituation.limitModule (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) :
+    Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (A.limitSpace hX).obj (A.limitSpace hX).property :=
+  (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (A.projection hX A.base)).obj F₀
 
 /-- **The group `Γ(Xᵢ, ℱᵢ)` of Stacks 07SI.** -/
-abbrev stageSections (i : A.Stages) := (A.stageModule F₀ i).sections
+abbrev _root_.Stacks.AlgebraicGeometry.Space.LimitSituation.stageSections (i : A.Stages) := (A.stageModule F₀ i).sections
 
 /-- **The group `Γ(X, ℱ)` of Stacks 07SI.** -/
-abbrev limitSections (hX : IsAlgebraicSpace B S hS X) := (A.limitModule F₀ hX).sections
+abbrev _root_.Stacks.AlgebraicGeometry.Space.LimitSituation.limitSections (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) := (A.limitModule F₀ hX).sections
 
 /-- **The comparison `f_{ji}^*ℱᵢ ⟶ ℱⱼ`**: the comparison
 `AlgebraicGeometry.Space.modulePullbackCompIso` of the iterated inverse image with the inverse
 image along the composite `f_{ji} ≫ f_{0i} = f_{0j}`. -/
-def stageTransitionComparison (i j : A.Stages) (h : i ≤ j) :
-    (modulePullback B S hS (A.transition h)).obj (A.stageModule F₀ i) ⟶ A.stageModule F₀ j :=
-  modulePullbackCompComparison B S hS (A.transition h) (A.transition i.property) (A.transition
+def _root_.Stacks.AlgebraicGeometry.Space.LimitSituation.stageTransitionComparison (i j : A.Stages) (h : i ≤ j) :
+    (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (A.transition h)).obj (A.stageModule F₀ i) ⟶ A.stageModule F₀ j :=
+  Stacks.AlgebraicGeometry.Space.modulePullbackCompComparison B S hS (A.transition h) (A.transition i.property) (A.transition
       j.property)
     (A.transition_comp i.property h j.property) F₀
 
@@ -418,42 +418,42 @@ def stageTransitionComparison (i j : A.Stages) (h : i ≤ j) :
 section along `f_{ji}`, read through the comparison
 `AlgebraicGeometry.Space.modulePullbackCompIso` of the iterated inverse image with the inverse
 image along the composite `f_{ji} ≫ f_{0i} = f_{0j}`. -/
-def stageTransition (i j : A.Stages) (h : i ≤ j) :
+def _root_.Stacks.AlgebraicGeometry.Space.LimitSituation.stageTransition (i j : A.Stages) (h : i ≤ j) :
     A.stageSections F₀ i → A.stageSections F₀ j := fun s =>
   SheafOfModules.sectionsMap (A.stageTransitionComparison F₀ i j h)
-    (modulePullbackSections B S hS (A.transition h) (A.stageModule F₀ i) s)
+    (Stacks.AlgebraicGeometry.Space.modulePullbackSections B S hS (A.transition h) (A.stageModule F₀ i) s)
 
 /-- The transition map `Γ(Xᵢ, ℱᵢ) → Γ(Xⱼ, ℱⱼ)`, unfolded. -/
-theorem stageTransition_eq (i j : A.Stages) (h : i ≤ j) (s : A.stageSections F₀ i) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.LimitSituation.stageTransition_eq (i j : A.Stages) (h : i ≤ j) (s : A.stageSections F₀ i) :
     A.stageTransition F₀ i j h s
       = SheafOfModules.sectionsMap (A.stageTransitionComparison F₀ i j h)
-        (modulePullbackSections B S hS (A.transition h) (A.stageModule F₀ i) s) :=
+        (Stacks.AlgebraicGeometry.Space.modulePullbackSections B S hS (A.transition h) (A.stageModule F₀ i) s) :=
   rfl
 
 /-- **The comparison `fᵢ^*ℱᵢ ⟶ ℱ`**: the comparison
 `AlgebraicGeometry.Space.modulePullbackCompIso` of the iterated inverse image with the inverse
 image along the composite `fᵢ ≫ f_{0i} = f_0`. -/
-def stageProjectionComparison (hX : IsAlgebraicSpace B S hS X) (i : A.Stages) :
-    (modulePullback B S hS (A.projection hX i.val)).obj (A.stageModule F₀ i) ⟶
+def _root_.Stacks.AlgebraicGeometry.Space.LimitSituation.stageProjectionComparison (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) (i : A.Stages) :
+    (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (A.projection hX i.val)).obj (A.stageModule F₀ i) ⟶
       A.limitModule F₀ hX :=
-  modulePullbackCompComparison B S hS (A.projection hX i.val) (A.transition i.property)
+  Stacks.AlgebraicGeometry.Space.modulePullbackCompComparison B S hS (A.projection hX i.val) (A.transition i.property)
     (A.projection hX A.base) (A.projection_comp_transition hX i.property) F₀
 
 /-- **The map `Γ(Xᵢ, ℱᵢ) → Γ(X, ℱ)` of Stacks 07SI**: the inverse image of a global section along
 the projection `fᵢ`, read through the comparison
 `AlgebraicGeometry.Space.modulePullbackCompIso` of the iterated inverse image with the inverse
 image along the composite `fᵢ ≫ f_{0i} = f_0`. -/
-def stageProjection (hX : IsAlgebraicSpace B S hS X) (i : A.Stages) :
+def _root_.Stacks.AlgebraicGeometry.Space.LimitSituation.stageProjection (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) (i : A.Stages) :
     A.stageSections F₀ i → A.limitSections F₀ hX := fun s =>
   SheafOfModules.sectionsMap (A.stageProjectionComparison F₀ hX i)
-    (modulePullbackSections B S hS (A.projection hX i.val) (A.stageModule F₀ i) s)
+    (Stacks.AlgebraicGeometry.Space.modulePullbackSections B S hS (A.projection hX i.val) (A.stageModule F₀ i) s)
 
 /-- The map `Γ(Xᵢ, ℱᵢ) → Γ(X, ℱ)`, unfolded. -/
-theorem stageProjection_eq (hX : IsAlgebraicSpace B S hS X) (i : A.Stages)
+theorem _root_.Stacks.AlgebraicGeometry.Space.LimitSituation.stageProjection_eq (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) (i : A.Stages)
     (s : A.stageSections F₀ i) :
     A.stageProjection F₀ hX i s
       = SheafOfModules.sectionsMap (A.stageProjectionComparison F₀ hX i)
-        (modulePullbackSections B S hS (A.projection hX i.val) (A.stageModule F₀ i) s) :=
+        (Stacks.AlgebraicGeometry.Space.modulePullbackSections B S hS (A.projection hX i.val) (A.stageModule F₀ i) s) :=
   rfl
 
 /-- **The assertion of Stacks 07SI**: in Situation 084R, the global sections of the inverse image
@@ -465,7 +465,7 @@ maps `AlgebraicGeometry.Space.LimitSituation.stageTransition` and
 
 Stacks 07SI asserts this for a *quasi-coherent* `ℱ₀`; quasi-coherence is a hypothesis of the tag
 and not part of this assertion, which is stated for every module and is false in general. -/
-def IsSectionsColimit (hX : IsAlgebraicSpace B S hS X) : Prop :=
+def _root_.Stacks.AlgebraicGeometry.Space.LimitSituation.IsSectionsColimit (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) : Prop :=
   Stacks.IsStagesColimit (A.stageTransition F₀) (A.stageProjection F₀ hX)
 
 /-- **The assertion of Stacks 07SI follows from a colimit assertion for any stagewise model of
@@ -473,7 +473,7 @@ its groups of global sections.** If a system of types `G` with vertex `T` is a f
 and is identified stagewise with the groups `Γ(Xᵢ, ℱᵢ)` and `Γ(X, ℱ)`, compatibly with the
 transition maps and the maps to the limit, then `Γ(X, ℱ)` is the filtered colimit of the
 `Γ(Xᵢ, ℱᵢ)`. -/
-theorem isSectionsColimit_of_equiv (hX : IsAlgebraicSpace B S hS X)
+theorem _root_.Stacks.AlgebraicGeometry.Space.LimitSituation.isSectionsColimit_of_equiv (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X)
     {G : A.Stages → Type w₁} {T : Type w₂}
     (trans : ∀ i j : A.Stages, i ≤ j → G i → G j) (ι : ∀ i : A.Stages, G i → T)
     (e : ∀ i : A.Stages, A.stageSections F₀ i ≃ G i) (eT : A.limitSections F₀ hX ≃ T)
@@ -491,7 +491,7 @@ the maps to the vertices `CU'` and `CR'`, and suppose `CU'` is the filtered coli
 and `CR'` of the `CR i`. If `Γ(Xᵢ, ℱᵢ)` is in bijection with the equalizer of `p i` and `q i`,
 and `Γ(X, ℱ)` with the equalizer of `p'` and `q'`, compatibly with the transition maps and the
 maps to the limit, then `Γ(X, ℱ)` is the filtered colimit of the `Γ(Xᵢ, ℱᵢ)`. -/
-theorem isSectionsColimit_of_equalizerPresentation (hX : IsAlgebraicSpace B S hS X)
+theorem _root_.Stacks.AlgebraicGeometry.Space.LimitSituation.isSectionsColimit_of_equalizerPresentation (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X)
     {CU : A.Stages → Type w₁} {CU' : Type w₂} {CR : A.Stages → Type w₃} {CR' : Type w₄}
     {transU : ∀ i j : A.Stages, i ≤ j → CU i → CU j} {ιU : ∀ i : A.Stages, CU i → CU'}
     {transR : ∀ i j : A.Stages, i ≤ j → CR i → CR j} {ιR : ∀ i : A.Stages, CR i → CR'}
@@ -523,8 +523,8 @@ transition maps and with the maps to the limits. If `Γ(Xᵢ, ℱᵢ)` is in bij
 equalizer of `p i` and `q i`, and `Γ(X, ℱ)` with the equalizer of `p'` and `q'`, compatibly with
 the transition maps and the projections, then `Γ(X, ℱ)` is the filtered colimit of the
 `Γ(Xᵢ, ℱᵢ)`. -/
-theorem isSectionsColimit_of_equalizerPresentation_of_isAffine
-    (hX : IsAlgebraicSpace B S hS X) (EU ER : (A.Stages)ᵒᵖ ⥤ Scheme.{u})
+theorem _root_.Stacks.AlgebraicGeometry.Space.LimitSituation.isSectionsColimit_of_equalizerPresentation_of_isAffine
+    (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) (EU ER : (A.Stages)ᵒᵖ ⥤ Scheme.{u})
     [∀ a, IsAffine (EU.obj a)] [∀ a, IsAffine (ER.obj a)]
     {cU : Cone EU} (hcU : IsLimit cU) {cR : Cone ER} (hcR : IsLimit cR)
     {p q : ∀ i : A.Stages, (Γ(EU.obj (op i), ⊤) : Type u) → (Γ(ER.obj (op i), ⊤) : Type u)}
@@ -549,8 +549,8 @@ theorem isSectionsColimit_of_equalizerPresentation_of_isAffine
       (eT (A.stageProjection F₀ hX i s)).val = (cU.π.app (op i)).appTop.hom (e i s).val) :
     A.IsSectionsColimit F₀ hX :=
   A.isSectionsColimit_of_equalizerPresentation F₀ hX hpt hqt hpi hqi e eT he heT
-    (isStagesColimit_appTop_of_isAffine_of_isLimit_of_directed EU cU hcU)
-    (isStagesColimit_appTop_of_isAffine_of_isLimit_of_directed ER cR hcR)
+    (Stacks.AlgebraicGeometry.isStagesColimit_appTop_of_isAffine_of_isLimit_of_directed EU cU hcU)
+    (Stacks.AlgebraicGeometry.isStagesColimit_appTop_of_isAffine_of_isLimit_of_directed ER cR hcR)
 
 /-- **The assertion of Stacks 07SI follows from equalizer presentations of its groups of global
 sections over an affine chart system and a quasi-compact quasi-separated relation system, with
@@ -562,8 +562,8 @@ the `EU` to those of the `ER`, compatible with the transition maps and with the 
 limits. If `Γ(Xᵢ, ℱᵢ)` is in bijection with the equalizer of `p i` and `q i`, and `Γ(X, ℱ)` with
 the equalizer of `p'` and `q'`, compatibly with the transition maps and the projections, then
 `Γ(X, ℱ)` is the filtered colimit of the `Γ(Xᵢ, ℱᵢ)`. -/
-theorem isSectionsColimit_of_equalizerPresentation_of_qcqs
-    (hX : IsAlgebraicSpace B S hS X) (EU ER : (A.Stages)ᵒᵖ ⥤ Scheme.{u})
+theorem _root_.Stacks.AlgebraicGeometry.Space.LimitSituation.isSectionsColimit_of_equalizerPresentation_of_qcqs
+    (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) (EU ER : (A.Stages)ᵒᵖ ⥤ Scheme.{u})
     [∀ a, IsAffine (EU.obj a)]
     [∀ {a b : (A.Stages)ᵒᵖ} (g : a ⟶ b), _root_.AlgebraicGeometry.IsAffineHom (ER.map g)]
     [∀ a, CompactSpace (ER.obj a)] [∀ a, QuasiSeparatedSpace (ER.obj a)]
@@ -590,8 +590,8 @@ theorem isSectionsColimit_of_equalizerPresentation_of_qcqs
       (eT (A.stageProjection F₀ hX i s)).val = (cU.π.app (op i)).appTop.hom (e i s).val) :
     A.IsSectionsColimit F₀ hX :=
   A.isSectionsColimit_of_equalizerPresentation F₀ hX hpt hqt hpi hqi e eT he heT
-    (isStagesColimit_appTop_of_isAffine_of_isLimit_of_directed EU cU hcU)
-    (isStagesColimit_appTop_of_isLimit_of_directed ER cR hcR)
+    (Stacks.AlgebraicGeometry.isStagesColimit_appTop_of_isAffine_of_isLimit_of_directed EU cU hcU)
+    (Stacks.AlgebraicGeometry.isStagesColimit_appTop_of_isLimit_of_directed ER cR hcR)
 
 end LimitSituation
 

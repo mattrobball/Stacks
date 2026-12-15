@@ -42,11 +42,12 @@ ring, so `B` and `C` are taken in one universe.  The proof is the source's:
 * [Stacks Project, Tag 00S2](https://stacks.math.columbia.edu/tag/00S2), Lemma 10.134.4.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w u₁ u
 
-open Algebra CategoryTheory Function TensorProduct
+open _root_.Algebra _root_.CategoryTheory Function TensorProduct
 
 namespace NaiveCotangent
 
@@ -125,3 +126,4 @@ noncomputable def h1BaseChangeEquivOfTor {T : Type u} [CommRing T] [Algebra S T]
 end NaiveCotangent
 
 end
+end Stacks

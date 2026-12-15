@@ -37,9 +37,11 @@ the thickenings `X_n = Spec(A/Iⁿ) ×_{Spec A} X`, and the conclusion is flatne
 
 @[expose] public section
 
-open scoped TensorProduct
+namespace Stacks
+open scoped _root_.TensorProduct
 
 namespace Module.Flat
+open scoped _root_.Module _root_.Module.Flat
 
 /-- Flatness of the base change `(A/I) ⊗_A M` over `A/I` is flatness of the quotient `M/IM`. -/
 theorem quotient_of_flat_tensor {A M : Type*} [CommRing A] [AddCommGroup M] [Module A M]
@@ -57,7 +59,7 @@ theorem quotient_of_flat_tensor {A M : Type*} [CommRing A] [AddCommGroup M] [Mod
 
 /-- A flat algebra `D` over a ring `C`, where `D` is local and `C` is a quotient of a local ring
 `T` with `T → D` local, is faithfully flat. -/
-theorem _root_.Module.FaithfullyFlat.of_flat_of_surjective_of_isLocalHom
+theorem _root_.Stacks.Module.FaithfullyFlat.of_flat_of_surjective_of_isLocalHom
     {T C D : Type*} [CommRing T] [CommRing C] [CommRing D] [Algebra T C] [Algebra C D]
     [Algebra T D] [IsScalarTower T C D] [IsLocalRing T] [IsLocalRing D]
     (hα : Function.Surjective (algebraMap T C)) [IsLocalHom (algebraMap T D)]
@@ -171,3 +173,4 @@ theorem of_flat_quotient_tensor_pow_of_weaklyEtale
   exact flat_of_flat_of_mul_flat A R (Algebra.WeaklyEtale.flat_lmul' A R) M hA
 
 end Module.Flat
+end Stacks

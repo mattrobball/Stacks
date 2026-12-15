@@ -48,20 +48,22 @@ where the maps are the module-level `SymPow.cauchyφ` and `SymPow.cauchyα` of
 * [Stacks Project, Tag 0FEJ](https://stacks.math.columbia.edu/tag/0FEJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite TopologicalSpace
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite _root_.TopologicalSpace
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace SheafOfModules.SymSquareTensor
+open scoped _root_.SheafOfModules
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
 
 /-- The category of sheaves of `O♯`-modules, at the spelling `toRingCat` of the sheaf of rings. -/
 abbrev Mods (Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}) :=
-  SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)
+  SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)
 
 /-- The tensor product of two sheaves of modules, typed at the spelling `toRingCat` of the sheaf of
 rings so that the preadditive and abelian structures are found. -/
@@ -86,8 +88,8 @@ private theorem congr_map_apply_eq {R M N M' N' M₀ N₀ P Q : Type*} [CommRing
 
 section Square
 
-variable {M : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  {A : GradedAlgebra.{u, u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+variable {M : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {A : GradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
   (ι : M ⟶ A.piece 1) (hA : GradedAlgebra.IsSymmetricAlgebra A ι)
 
 /-- The composite `𝟙 ℳ ≫ 0 : ℳ ⟶ ℳ` is zero. -/
@@ -148,8 +150,8 @@ end Square
 
 section Wedge
 
-variable {M : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  {A : GradedAlgebra.{u, u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+variable {M : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {A : GradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
   (κ : M ⟶ A.piece 1) (hA : GradedAlgebra.IsExteriorAlgebra A κ)
 
 /-- The exterior generator on the germ of a local section. -/
@@ -237,7 +239,7 @@ end Wedge
 /-! ### Module-level lemmas -/
 
 /-- `Sym² h` commutes with the square maps: `Sym² h (sqMul u) = sqMul ((h ⊗ h) u)`. -/
-theorem _root_.SymPow.symMap_sqMul {S N P : Type*} [CommRing S] [AddCommGroup N] [Module S N]
+theorem _root_.Stacks.SymPow.symMap_sqMul {S N P : Type*} [CommRing S] [AddCommGroup N] [Module S N]
     [AddCommGroup P] [Module S P] (h : N →ₗ[S] P) (u : N ⊗[S] N) :
     SymPow.symMap (1 + 1) h (SymPow.sqMul LinearMap.id u) =
       SymPow.sqMul LinearMap.id (TensorProduct.map h h u) := by
@@ -251,7 +253,7 @@ theorem _root_.SymPow.symMap_sqMul {S N P : Type*} [CommRing S] [AddCommGroup N]
 
 section Stalk
 
-variable {M N : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+variable {M N : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
 /-- The stalk of a difference of morphisms is the difference of their stalks. -/
 theorem stalkMapL_sub (a b : M ⟶ N) (x : ↥X) (t : ↑(TopCat.Presheaf.stalk M.val.presheaf x)) :
@@ -269,7 +271,7 @@ theorem stalkMapL_sub (a b : M ⟶ N) (x : ↥X) (t : ↑(TopCat.Presheaf.stalk 
 arbitrary sheaves, so that applying it to morphisms between tensor product sheaves never compares
 their sections with the `restrictScalars` spelling of `SheafOfModules.SymPresentation.valHom`. -/
 theorem stalkMapL_comp_val {P : SheafOfModules.{u}
-      (toRingCat (Opens.grothendieckTopology ↥X) Osharp)} (u : M ⟶ N) (v : N ⟶ P) (x : ↥X)
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)} (u : M ⟶ N) (v : N ⟶ P) (x : ↥X)
     (t : ↑(TopCat.Presheaf.stalk M.val.presheaf x)) :
     PresheafOfModules.stalkMapL x (SymPresentation.valHom (u ≫ v)) t =
       PresheafOfModules.stalkMapL x v.val (PresheafOfModules.stalkMapL x u.val t) :=
@@ -288,13 +290,13 @@ theorem stalkMapL_valHom (f : M ⟶ N) (x : ↥X) (t : ↑(TopCat.Presheaf.stalk
 theorem stalkFunctor_map_apply (f : M ⟶ N) (x : ↥X)
     (t : ↑(TopCat.Presheaf.stalk M.val.presheaf x)) :
     ((AlgebraicGeometry.SheafOfModules.stalkFunctor
-        (toRingCat (Opens.grothendieckTopology ↥X) Osharp) x).map f).hom t =
+        (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) x).map f).hom t =
       PresheafOfModules.stalkMapL x (SymPresentation.valHom f) t :=
   rfl
 
 /-- A composite of morphisms of sheaves of modules vanishes once it vanishes on every stalk. -/
 theorem comp_eq_zero_of_stalkMapL {P : SheafOfModules.{u}
-      (toRingCat (Opens.grothendieckTopology ↥X) Osharp)} (p : M ⟶ N) (φ : N ⟶ P)
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)} (p : M ⟶ N) (φ : N ⟶ P)
     (h : ∀ (x : ↥X) (t : ↑(TopCat.Presheaf.stalk M.val.presheaf x)),
       PresheafOfModules.stalkMapL x (SymPresentation.valHom φ)
         (PresheafOfModules.stalkMapL x (SymPresentation.valHom p) t) = 0) :
@@ -304,7 +306,7 @@ theorem comp_eq_zero_of_stalkMapL {P : SheafOfModules.{u}
       ((h x t).trans (SymSquareFiltration.stalkMapL_zero x t).symm)
 
 /-- If `p ≫ φ = Φ`, then on every stalk the stalk of `φ` after that of `p` is the stalk of `Φ`. -/
-theorem stalkMapL_of_comp_eq {P : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X)
+theorem stalkMapL_of_comp_eq {P : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X)
     Osharp)} (p : M ⟶ N) (φ : N ⟶ P) (Φ : M ⟶ P) (h : p ≫ φ = Φ) (x : ↥X)
     (t : ↑(TopCat.Presheaf.stalk M.val.presheaf x)) :
     PresheafOfModules.stalkMapL x (SymPresentation.valHom φ)
@@ -332,8 +334,8 @@ section Cauchy
 
 open SheafOfModules.TensorStalkMaps
 
-variable {E F : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  {AE AF AW BE BF : GradedAlgebra.{u, u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+variable {E F : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {AE AF AW BE BF : GradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
   (ιE : E ⟶ AE.piece 1) (hE : GradedAlgebra.IsSymmetricAlgebra AE ιE)
   (ιF : F ⟶ AF.piece 1) (hF : GradedAlgebra.IsSymmetricAlgebra AF ιF)
   (ιW : ((tens E F)) ⟶ AW.piece 1) (hW : GradedAlgebra.IsSymmetricAlgebra AW ιW)
@@ -717,3 +719,4 @@ end Cauchy
 end SheafOfModules.SymSquareTensor
 
 end
+end Stacks

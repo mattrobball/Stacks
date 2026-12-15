@@ -63,7 +63,7 @@ attribute [local instance] Sheaf.monoidalCategory isMonoidal_W_etaleModules
   HasDerivedCategory.standard
 
 /-- Local constancy with values in `Q` implies local constancy with values in any weaker `Q'`. -/
-theorem isLocallyConstantWith_of_imp (Λ : Type) [Ring Λ] {X : Scheme.{u}}
+theorem isLocallyConstantWith_of_imp (Λ : Type) [_root_.Ring Λ] {X : Scheme.{u}}
     {Q Q' : ModuleCat.{u + 1} Λ → Prop} (hQ : ∀ E, Q E → Q' E) {G : EtaleModules.{u, 0} Λ X}
     (hG : Stacks.ConstantSheaf.IsLocallyConstantWith Λ X.smallEtaleTopology Q G) :
     Stacks.ConstantSheaf.IsLocallyConstantWith Λ X.smallEtaleTopology Q' G := by
@@ -75,7 +75,7 @@ theorem isLocallyConstantWith_of_imp (Λ : Type) [Ring Λ] {X : Scheme.{u}}
 value a simple `Λ`-module vanishes. For a locally constant `N` on a connected scheme this says
 that the monodromy module of `N` has no simple quotient with trivial action, i.e. that its
 coinvariants vanish. -/
-def HasNoConstantSimpleQuotient (Λ : Type) [Ring Λ] {C : Scheme.{u}}
+def HasNoConstantSimpleQuotient (Λ : Type) [_root_.Ring Λ] {C : Scheme.{u}}
     (N : EtaleModules.{u, 0} Λ C) : Prop :=
   ∀ (E : ModuleCat.{u + 1} Λ), IsSimpleModule Λ E →
     ∀ φ : N ⟶ (constantSheaf C.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj E, φ = 0
@@ -94,7 +94,7 @@ def AffineLineOpenTopCohomologyVanishingInput : Prop :=
       Stacks.ConstantSheaf.IsLocallyConstantWith Λ C.smallEtaleTopology
         (fun E => Module.Finite Λ E) N →
       HasNoConstantSimpleQuotient Λ N →
-      ∀ jc : CompactificationOf (Over.mk (ι ≫ f)),
+      ∀ jc : AlgebraicGeometry.CompactificationOf (Over.mk (ι ≫ f)),
         IsZero ((DerivedCategory.Plus.homologyFunctor _ 2).obj
           ((derivedLowerShriek.{u, 0} (ι ≫ f) jc Λ).obj
             ((DerivedCategory.Plus.singleFunctor _ 0).obj N)))
@@ -110,8 +110,8 @@ finite ring `Λ`, so that the residue characters of `ψ` are nontrivial and the 
 `L_ψ(x s)` modulo a maximal ideal are pairwise non-isomorphic on `V_Ω`. -/
 def FourierTwistNoConstantQuotientInput : Prop :=
   ∀ (k : Type u) [Field k] [Fintype k] (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ)
-    (B : BigEtaleSite.{u})
-    (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k)).obj
+    (B : AlgebraicGeometry.BigEtaleSite.{u})
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k)).obj
       (cover k (Polynomial k) Polynomial.X)),
     ∑ a : k, ψ a = 0 → IsUnit (Fintype.card k : Λ) →
     ∀ {V : Scheme.{u}} (jV : V ⟶ Spec (.of (Polynomial k))) [IsOpenImmersion jV] [Nonempty V]
@@ -122,12 +122,12 @@ def FourierTwistNoConstantQuotientInput : Prop :=
         ∀ y : U, HasNoConstantSimpleQuotient Λ
           ((etaleModuleInverseImage.{u, 0} Λ
               (pullback.snd (pullback.fst (pullback.snd (𝔸f k) (𝔸f k))
-                ((GeometricPoint.ofPoint U y).hom ≫ jU) ≫ pullback.fst (𝔸f k) (𝔸f k)) jV)).obj M ⊗
+                ((AlgebraicGeometry.GeometricPoint.ofPoint U y).hom ≫ jU) ≫ pullback.fst (𝔸f k) (𝔸f k)) jV)).obj M ⊗
             (etaleModuleInverseImage.{u, 0} Λ
               (pullback.fst (pullback.fst (pullback.snd (𝔸f k) (𝔸f k))
-                  ((GeometricPoint.ofPoint U y).hom ≫ jU) ≫ pullback.fst (𝔸f k) (𝔸f k)) jV ≫
+                  ((AlgebraicGeometry.GeometricPoint.ofPoint U y).hom ≫ jU) ≫ pullback.fst (𝔸f k) (𝔸f k)) jV ≫
                 pullback.fst (pullback.snd (𝔸f k) (𝔸f k))
-                  ((GeometricPoint.ofPoint U y).hom ≫ jU))).obj
+                  ((AlgebraicGeometry.GeometricPoint.ofPoint U y).hom ≫ jU))).obj
               ((etaleModuleInverseImage.{u, 0} Λ (affineLineMul k)).obj
                 (affineLineArtinSchreierSheaf k Λ ψ B p₀)))
 
@@ -144,8 +144,8 @@ theorem fourierFibreCoinvariantVanishingInput_of_halves
   refine ⟨U, jU, hU, hUne, fun y jc => ?_⟩
   let pr₁ := pullback.fst (𝔸f k) (𝔸f k)
   let pr₂ := pullback.snd (𝔸f k) (𝔸f k)
-  let s := (GeometricPoint.ofPoint U y).hom ≫ jU
-  let Ω := (GeometricPoint.ofPoint U y).residueField
+  let s := (AlgebraicGeometry.GeometricPoint.ofPoint U y).hom ≫ jU
+  let Ω := (AlgebraicGeometry.GeometricPoint.ofPoint U y).residueField
   let f' := pullback.snd pr₂ s
   let u' := pullback.fst pr₂ s
   let w := u' ≫ pr₁
@@ -157,7 +157,7 @@ theorem fourierFibreCoinvariantVanishingInput_of_halves
   have : Surjective (s ≫ 𝔸f k) :=
     ⟨fun x => ⟨(default : Spec (.of Ω)), Subsingleton.elim _ _⟩⟩
   have hw : Surjective w := MorphismProperty.of_isPullback (P := @Surjective) hsq.flip inferInstance
-  have : Nonempty ↥(pullback w jV : Scheme.{u}) := by
+  have : Nonempty ↥(Limits.pullback w jV : Scheme.{u}) := by
     obtain ⟨v⟩ := ‹Nonempty V›
     obtain ⟨z, hz⟩ := hw.surj (jV v)
     obtain ⟨c, -⟩ : z ∈ Set.range ι.base := by

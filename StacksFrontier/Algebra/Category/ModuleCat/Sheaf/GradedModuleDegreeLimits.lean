@@ -40,13 +40,15 @@ diagrams small relative to `m`.
 * [Stacks Project, Tag 0FR0](https://stacks.math.columbia.edu/tag/0FR0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe t a m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace GradedModule
 
@@ -77,3 +79,4 @@ end GradedModule
 end SheafOfModules
 
 end
+end Stacks

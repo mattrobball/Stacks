@@ -77,10 +77,11 @@ naturality it leaves open is not owed by anything.
   sheaves of modules, which is what is transported.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
-open AlgebraicGeometry.SheafOfModules (moduleOfDifferentialsOfSite)
+open _root_.CategoryTheory Opposite
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleOfDifferentialsOfSite)
 open Stacks.Sheaves.Differentials (restrictedCommRing restrictedModules)
 open Stacks.SheafOfModules.TensorTransitivity (sheafTensorRightFactorIso
   sheafTensorRightRestrictScalarsIso)
@@ -90,6 +91,7 @@ open Stacks.SimplicialModules (projectionTopology fibreInclusion projection)
 universe u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [SmallCategory C] (J : GrothendieckTopology C)
   [(projection C).IsCocontinuous (projectionTopology C J) J]
@@ -142,3 +144,4 @@ def fibrePrincipalPartsX₁DegreeIso (F : SheafOfModules.{u} (targetRing J (B :=
 end CategoryTheory.Sheaf
 
 end
+end Stacks

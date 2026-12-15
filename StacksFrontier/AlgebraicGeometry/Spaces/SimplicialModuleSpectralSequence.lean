@@ -60,6 +60,7 @@ sections of the underlying abelian sheaf, `AlgebraicGeometry.RingedSite.moduleGl
 * [Stacks Project, Tag 0DHH](https://stacks.math.columbia.edu/tag/0DHH)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -72,7 +73,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 open scoped Simplicial
 
 universe u
@@ -91,7 +92,7 @@ def moduleSpectralSequence :
     SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
         (spacesEtaleRingedTopos B S hS X).O) ⥤
       CohomologicalSpectralSequence AddCommGrpCat.{u + 1} 1 :=
-  SimplicialSiteSituation.ringedToposHomPullbackSpectralSequence (strictSituation U)
+  CategoryTheory.SimplicialSiteSituation.ringedToposHomPullbackSpectralSequence (strictSituation U)
     (strictStructureSheaf U) (strictAugmentationRingedToposHom a)
 
 /-- **The augmentation read on a strict component is the augmentation of that degree**:
@@ -133,7 +134,7 @@ def moduleSpectralSequencePageOneIso (p q : ℕ) :
           HomologicalComplex.eval AddCommGrpCat.{u + 1} _ ((p : ℤ), (q : ℤ))) ≅
       (spacesEtaleRingedToposHom (Z₂ := X) (a.app (op ⦋p⦌))).toModulesHom.pullbackModules ⋙
         (spacesEtaleRingedTopos B S hS (U.obj (op ⦋p⦌))).moduleGlobalSections.rightDerived q :=
-  SimplicialSiteSituation.ringedToposHomPullbackSpectralSequencePageOneIso (strictSituation U)
+  CategoryTheory.SimplicialSiteSituation.ringedToposHomPullbackSpectralSequencePageOneIso (strictSituation U)
       (strictStructureSheaf U) (strictAugmentationRingedToposHom a) p q ≪≫
     Functor.isoWhiskerLeft _
       (RingedToposHom.rightDerivedModuleGlobalSectionsPullbackIsoOfIsEquivalence
@@ -154,7 +155,7 @@ theorem isZero_moduleSpectralSequence_pageOne
       (spacesEtaleRingedTopos B S hS X).O))
     (p q : ℤ) (h : p < 0 ∨ q < 0) :
     IsZero ((((moduleSpectralSequence a).obj F).page 1 le_rfl).X (p, q)) :=
-  SimplicialSiteSituation.isZero_ringedToposHomPullbackSpectralSequence_page_one
+  CategoryTheory.SimplicialSiteSituation.isZero_ringedToposHomPullbackSpectralSequence_page_one
     (strictSituation U) (strictStructureSheaf U) (strictAugmentationRingedToposHom a) F p q h
 
 /-- **`H^n_ét(U, a^*𝓕)` is the cohomology of the pullback of `𝓕` to the strict total site**:
@@ -191,7 +192,7 @@ theorem moduleSpectralSequence_abutsTo_of_isIso_unit
       (fun n => if 0 ≤ n then
         ((spacesEtaleRingedTopos B S hS X).moduleGlobalSections.rightDerived n.toNat).obj F
         else AddCommGrpCat.of PUnit.{u + 2}) :=
-  (SimplicialSiteSituation.abutsTo_ringedToposHomPullbackSpectralSequence_total
+  (CategoryTheory.SimplicialSiteSituation.abutsTo_ringedToposHomPullbackSpectralSequence_total
     (strictSituation U) (strictStructureSheaf U) (strictAugmentationRingedToposHom a)
     F).of_nonempty_iso fun n => by
     split_ifs
@@ -203,3 +204,4 @@ theorem moduleSpectralSequence_abutsTo_of_isIso_unit
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
 
 end
+end Stacks

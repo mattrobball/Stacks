@@ -51,8 +51,8 @@ attribute [local instance] Sheaf.monoidalCategory isMonoidal_W_etaleModules
   etaleModuleInverseImageSheafPullbackMonoidal hasSheafify_etaleModules_fourierKernel
 
 variable (k : Type u) [Field k] [Fintype k] (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ)
-  (B : BigEtaleSite.{u})
-  (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
+  (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
 
 /-- **A bad point makes bad every point of an algebraically closed field over it**: if `y` is a
 point of an open `U` of the `t`-line whose geometric point gives a twisted sheaf with a constant
@@ -64,7 +64,7 @@ theorem not_hasNoConstantSimpleQuotient_specMap {V : Scheme.{u}} (jV : V ⟶ Spe
     (y : U) {Ω : Type u} [Field Ω] [IsAlgClosed Ω] (ρ : k[X] →+* Ω)
     (hρ : RingHom.ker ρ = (jU.base y).asIdeal)
     (h : ¬ HasNoConstantSimpleQuotient Λ (fourierTwistSheaf k Λ ψ B p₀ jV M
-      ((GeometricPoint.ofPoint U y).hom ≫ jU))) :
+      ((AlgebraicGeometry.GeometricPoint.ofPoint U y).hom ≫ jU))) :
     ¬ HasNoConstantSimpleQuotient Λ (fourierTwistSheaf k Λ ψ B p₀ jV M
       (Spec.map (CommRingCat.ofHom ρ))) := by
   let s := Spec.map (CommRingCat.ofHom ρ)
@@ -88,7 +88,7 @@ theorem not_hasNoConstantSimpleQuotient_specMap {V : Scheme.{u}} (jV : V ⟶ Spe
   let τ : AlgebraicClosure (U.residueField y') →ₐ[U.residueField y'] Ω := IsAlgClosed.lift
   have : Surjective (Spec.map (CommRingCat.ofHom τ.toRingHom)) :=
     ⟨fun _ => ⟨(default : Spec (.of Ω)), Subsingleton.elim _ _⟩⟩
-  have hτ : Spec.map (CommRingCat.ofHom τ.toRingHom) ≫ (GeometricPoint.ofPoint U y').hom ≫ jU =
+  have hτ : Spec.map (CommRingCat.ofHom τ.toRingHom) ≫ (AlgebraicGeometry.GeometricPoint.ofPoint U y').hom ≫ jU =
       s := by
     rw [← hg, ← hφ]
     change Spec.map _ ≫ (Spec.map (CommRingCat.ofHom (algebraMap (U.residueField y')
@@ -98,7 +98,7 @@ theorem not_hasNoConstantSimpleQuotient_specMap {V : Scheme.{u}} (jV : V ⟶ Spe
     ext a
     exact τ.commutes a
   have h' := not_hasNoConstantSimpleQuotient_comp k Λ ψ B p₀ jV M
-    ((GeometricPoint.ofPoint U y').hom ≫ jU) (Spec.map (CommRingCat.ofHom τ.toRingHom)) h
+    ((AlgebraicGeometry.GeometricPoint.ofPoint U y').hom ≫ jU) (Spec.map (CommRingCat.ofHom τ.toRingHom)) h
   have key : ∀ t (_ : t = s),
       ¬ HasNoConstantSimpleQuotient Λ (fourierTwistSheaf k Λ ψ B p₀ jV M t) →
       ¬ HasNoConstantSimpleQuotient Λ (fourierTwistSheaf k Λ ψ B p₀ jV M s) := by
@@ -109,8 +109,8 @@ theorem not_hasNoConstantSimpleQuotient_specMap {V : Scheme.{u}} (jV : V ⟶ Spe
 omit [Fintype k] in
 /-- **`\overline{k(t)}` is below every cutoff**: it is countable. -/
 theorem schemeSizeBelow_spec_algebraicClosure_fractionRing [Finite k] :
-    schemeSizeBelow B.cutoff (Spec (.of (AlgebraicClosure (FractionRing k[X])))) := by
-  refine (schemeSizeBelow_spec_iff B.aleph0_lt_cutoff _).2 ?_
+    AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (AlgebraicClosure (FractionRing k[X])))) := by
+  refine (AlgebraicGeometry.schemeSizeBelow_spec_iff B.aleph0_lt_cutoff _).2 ?_
   have h1 : Cardinal.mk k[X] ≤ Cardinal.aleph0 :=
     Polynomial.cardinalMk_le_max.trans (max_le Cardinal.mk_le_aleph0 le_rfl)
   have : Countable k[X] := Cardinal.mk_le_aleph0_iff.1 h1

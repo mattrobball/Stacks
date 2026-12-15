@@ -59,7 +59,7 @@ namespace AlgebraicGeometry.Scheme.Modules
 schemes and `G` an `𝒪_T`-module whose pushforward along `h` is quasi-coherent. Then two morphisms
 `h⁺ P ⟶ G` whose composites with the unit of the pullback–pushforward adjunction agree on global
 sections are equal. -/
-public theorem hom_ext_of_unit_app_top {Y T : Scheme.{u}} [IsAffine Y] (h : T ⟶ Y)
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.hom_ext_of_unit_app_top {Y T : Scheme.{u}} [IsAffine Y] (h : T ⟶ Y)
     (P : Y.Modules) [P.IsQuasicoherent] (G : T.Modules)
     [((Scheme.Modules.pushforward h).obj G).IsQuasicoherent]
     {χ χ' : (Scheme.Modules.pullback h).obj P ⟶ G}
@@ -93,8 +93,8 @@ public theorem unit_comp_pushforward_map_app_top {S : Scheme.{u}} (F : S.Modules
       (Scheme.Modules.pushforward g.left).map
         (((Scheme.Modules.pullbackComp g.left Y.hom).hom.app F ≫
           (Scheme.Modules.pullbackCongr (Over.w g)).hom.app F) ≫ χ)).app ⊤ m =
-    χ.app ⊤ (pullbackSectionsMap F g m) := by
-  have hunfold : pullbackSectionsMap F g =
+    χ.app ⊤ (AlgebraicGeometry.pullbackSectionsMap F g m) := by
+  have hunfold : AlgebraicGeometry.pullbackSectionsMap F g =
       ((Scheme.Modules.pullbackPushforwardAdjunction g.left).unit.app
           ((Scheme.Modules.pullback Y.hom).obj F) ≫
         (Scheme.Modules.pushforward g.left).map
@@ -102,7 +102,7 @@ public theorem unit_comp_pushforward_map_app_top {S : Scheme.{u}} (F : S.Modules
             (Scheme.Modules.pullbackCongr (Over.w g)).hom.app F)).app ⊤ ≫
       ((Scheme.Modules.pullback X.hom).obj F).presheaf.map
         (eqToHom (show (⊤ : X.left.Opens) = g.left ⁻¹ᵁ ⊤ by simp)).op := rfl
-  rw [hunfold, Scheme.Modules.presheaf_map_top_eq_id g.left _ _]
+  rw [hunfold, AlgebraicGeometry.Scheme.Modules.presheaf_map_top_eq_id g.left _ _]
   rfl
 
 /-! ### The affine-local half of fullness -/
@@ -148,7 +148,7 @@ public theorem exists_hom_associatedModuleMap_app_eq_of_isAffine [IsAffine S]
       (Scheme.Modules.pullbackCongr (Over.w (toOver.map f))).hom.app M with hα
     have hiso : IsIso α := by rw [hα]; infer_instance
     refine (cancel_epi α).mp ?_
-    refine Scheme.Modules.hom_ext_of_unit_app_top (toOver.map f).left _ _ (fun m => ?_)
+    refine AlgebraicGeometry.Scheme.Modules.hom_ext_of_unit_app_top (toOver.map f).left _ _ (fun m => ?_)
     rw [hα, unit_comp_pushforward_map_app_top M (toOver.map f) ψX m,
       unit_comp_pushforward_map_app_top M (toOver.map f)
         ((Scheme.Modules.pullback (toOver.obj X).hom).map φ) m, hψX]

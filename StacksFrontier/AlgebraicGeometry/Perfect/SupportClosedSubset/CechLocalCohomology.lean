@@ -79,9 +79,9 @@ derived-category cohomology of a complex with its own homology.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open AlgebraicGeometry.ExtendedAlternatingCech (data augmentation)
-open AlgebraicGeometry.SheafOfModules (stalkFunctor stalkShortComplex)
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.AlgebraicGeometry.ExtendedAlternatingCech (data augmentation)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (stalkFunctor stalkShortComplex)
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.SupportedComplexes
 open Stacks.Perfect.CechDerivedSupport (equationsClosedSet isClosed_equationsClosedSet)
 open scoped AlgebraicGeometry
@@ -212,8 +212,8 @@ def pushforwardLocalCohomologyIso [F.IsQuasicoherent] (n : ℕ) :
       ((DerivedCategory.homologyFunctor _ (n : ℤ)).mapIso
         (asIso ((derivedSupportedSectionsOnClosed X.toRingedSpace (equationsClosedSet f)
           (isClosed_equationsClosedSet f)).map (augmentation f F)))).symm ≪≫
-    (((modulePushforward (closedSubsetInclusion X.toRingedSpace
-        (equationsClosedSet f))).mapDerivedCategoryHomologyFunctorIso (n : ℤ)).app _).symm ≪≫
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (modulePushforward (closedSubsetInclusion X.toRingedSpace
+        (equationsClosedSet f))) (n : ℤ))).app _).symm ≪≫
     (DerivedCategory.homologyFunctor X.Modules (n : ℤ)).mapIso
       (derivedPushforwardSupportedSectionsIso X.toRingedSpace (equationsClosedSet f)
         (isClosed_equationsClosedSet f) _ (cohomologySupportedOn_extendedAlternatingCech f F)) ≪≫

@@ -43,8 +43,8 @@ every sheaf satisfies the statements (`Stacks.EtaleCohomology.curveStatements_of
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -81,37 +81,37 @@ theorem isConstructibleOnEveryBigSite_constantSheaf (S : Scheme.{u})
       ((constantSheaf S.smallEtaleTopology AddCommGrpCat.{u + 1}).obj M) := by
   intro B hS _ _
   have : ∀ T : (S.Etale)ᵒᵖ, HasLimitsOfShape
-      (StructuredArrow T (SmallEtale.toEtaleSite B S hS).op) AddCommGrpCat.{u + 1} :=
+      (StructuredArrow T (AlgebraicGeometry.SmallEtale.toEtaleSite B S hS).op) AddCommGrpCat.{u + 1} :=
     fun _ ↦ hasLimitsOfShape_of_essentiallySmall.{u} _ _
   have : MorphismProperty.ContainsIdentities (@Etale : MorphismProperty Scheme.{u}) :=
     ⟨fun _ ↦ inferInstance⟩
-  have hT' : IsTerminal ((SmallEtale.toEtaleSite B S hS).obj (SmallEtale.final B S hS)) :=
+  have hT' : IsTerminal ((AlgebraicGeometry.SmallEtale.toEtaleSite B S hS).obj (AlgebraicGeometry.SmallEtale.final B S hS)) :=
     MorphismProperty.Over.mkIdTerminal _ _
-  have e := (equivCommuteConstant' (SmallEtale.topology B S hS) AddCommGrpCat.{u + 1}
-    S.smallEtaleTopology (SmallEtale.toEtaleSite B S hS) (SmallEtale.finalIsTerminal B S hS)
+  have e := (equivCommuteConstant' (AlgebraicGeometry.SmallEtale.topology B S hS) AddCommGrpCat.{u + 1}
+    S.smallEtaleTopology (AlgebraicGeometry.SmallEtale.toEtaleSite B S hS) (AlgebraicGeometry.SmallEtale.finalIsTerminal B S hS)
     hT').app M
   have : Stacks.ConstantSheaf.IsFiniteLocallyConstant
-      (SmallEtale.topology B (B.obj S hS).obj (B.obj S hS).property)
-      ((SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}).inverse.obj
+      (AlgebraicGeometry.SmallEtale.topology B (B.obj S hS).obj (B.obj S hS).property)
+      ((AlgebraicGeometry.SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}).inverse.obj
         ((constantSheaf S.smallEtaleTopology AddCommGrpCat.{u + 1}).obj M)) :=
     Stacks.ConstantSheaf.IsFiniteLocallyConstant.of_iso _ e
-      (isFiniteLocallyConstant_constantSheaf (SmallEtale.topology B S hS) M)
-  exact isConstructibleAbelianSheaf_of_isFiniteLocallyConstant B (B.obj S hS) _
+      (isFiniteLocallyConstant_constantSheaf (AlgebraicGeometry.SmallEtale.topology B S hS) M)
+  exact AlgebraicGeometry.isConstructibleAbelianSheaf_of_isFiniteLocallyConstant B (B.obj S hS) _
 
 section Components
 
 /-- **A normal Noetherian scheme is a finite disjoint union of integral open and closed
 subschemes** (Tag 033M): a finite family of pairwise disjoint opens, each integral, each with an
 open complement, covering the scheme. -/
-theorem exists_integral_isCompl_cover (X : Scheme.{u}) [IsNoetherian X] [IsNormal X] :
+theorem exists_integral_isCompl_cover (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNormal X] :
     ∃ (ι : Type u) (_ : Finite ι) (Z W : ι → X.Opens),
-      (∀ i, IsIntegral (Z i : Scheme.{u})) ∧ (∀ i, IsCompl (Z i) (W i)) ∧
-      (Pairwise fun i j ↦ Disjoint (Z i) (Z j)) ∧ (∀ x : X, ∃ i, x ∈ Z i) := by
+      (∀ i, AlgebraicGeometry.IsIntegral (Z i : Scheme.{u})) ∧ (∀ i, IsCompl (Z i) (W i)) ∧
+      (_root_.Pairwise fun i j ↦ Disjoint (Z i) (Z j)) ∧ (∀ x : X, ∃ i, x ∈ Z i) := by
   classical
-  obtain ⟨ι, hι, Y, _, hY, ⟨e⟩⟩ := (isNormal_iff_exists_iso_finite_coproduct_integral_normal X).1
+  obtain ⟨ι, hι, Y, _, hY, ⟨e⟩⟩ := (AlgebraicGeometry.isNormal_iff_exists_iso_finite_coproduct_integral_normal X).1
     inferInstance
   let Z : ι → X.Opens := fun i ↦ (Sigma.ι Y i ≫ e.inv).opensRange
-  have hdisj : Pairwise fun i j ↦ Disjoint (Z i) (Z j) := fun i j hij ↦ by
+  have hdisj : _root_.Pairwise fun i j ↦ Disjoint (Z i) (Z j) := fun i j hij ↦ by
     change Disjoint (Z i) (Z j)
     rw [disjoint_iff]
     ext x
@@ -219,7 +219,7 @@ def extensionByZeroConstantSheafIso :
 /-- **The extension by zero of a finite constant sheaf from an open of a Noetherian scheme is
 constructible**, with respect to every ambient big étale site (Tags 03S8 (2) and 095M, remark (b)
 of the proof of Tag 0GJA). -/
-theorem isConstructibleOnEveryBigSite_extensionByZero_constantSheaf [IsNoetherian S] [Finite E] :
+theorem isConstructibleOnEveryBigSite_extensionByZero_constantSheaf [AlgebraicGeometry.IsNoetherian S] [Finite E] :
     IsConstructibleOnEveryBigSite ((extensionByZero.{u, 0} j).obj
       ((constantSheaf V.smallEtaleTopology AddCommGrpCat.{u + 1}).obj E)) :=
   IsConstructibleOnEveryBigSite.of_iso (extensionByZeroConstantSheafIso j E).symm
@@ -240,7 +240,7 @@ def inverseImageExtensionByZeroConstantSheafIso {Y : Scheme.{u}} (f : Y ⟶ S) :
     (etaleAbelianInverseImage.{u, 0} f).obj ((extensionByZero.{u, 0} j).obj
         ((constantSheaf V.smallEtaleTopology AddCommGrpCat.{u + 1}).obj E)) ≅
       (extensionByZero.{u, 0} (pullback.snd j f)).obj
-        ((constantSheaf (pullback j f).smallEtaleTopology AddCommGrpCat.{u + 1}).obj E) :=
+        ((constantSheaf (Limits.pullback j f).smallEtaleTopology AddCommGrpCat.{u + 1}).obj E) :=
   ((extensionByZeroBaseChangeIso.{u, 0} j f).app _).symm ≪≫
     (extensionByZero.{u, 0} (pullback.snd j f)).mapIso
       ((etaleAbelianInverseImageConstantIso.{u, 0} (pullback.fst j f)).app E)
@@ -257,14 +257,14 @@ variable (k) in
 0A52 hold for the constant sheaf with value `E` on every smooth curve over `k`. Lemma 03SG and
 everything after it in the proof of Theorem 03SC are deduced from it. -/
 def CurveStatementsConstantOnSmoothCurves : Prop :=
-  ∀ (C : Scheme.{u}) (g : C ⟶ Spec (.of k)) [IsCurve k g] [Smooth g],
+  ∀ (C : Scheme.{u}) (g : C ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g] [Smooth g],
     CurveStatements.{u, 0, u + 1} g
       ((constantSheaf C.smallEtaleTopology AddCommGrpCat.{u + 1}).obj E)
 
 /-- A scheme quasi-compact and locally of finite type over a field is Noetherian. -/
 private theorem isNoetherian_of_locallyOfFiniteType_of_quasiCompact {X : Scheme.{u}}
     {k : Type u} [Field k] (π : X ⟶ Spec (.of k)) [LocallyOfFiniteType π] [QuasiCompact π] :
-    IsNoetherian X :=
+    AlgebraicGeometry.IsNoetherian X :=
   have := LocallyOfFiniteType.isLocallyNoetherian π
   have := QuasiCompact.compactSpace_of_compactSpace π
   ⟨⟩
@@ -290,10 +290,10 @@ theorem curveStatements_extensionByZero_constantSheaf_of_irreducible {X V : Sche
   have : NeZero ℓ := ⟨hℓ.ne_zero⟩
   have := finite_of_nonempty_addEquiv_zmod hℓ hE
   by_cases h1 : (1 : WithBot ℕ∞) ≤ topologicalKrullDim X
-  · have : IsReduced X := isReduced_of_smooth_of_isAffine π
-    have : IsIntegral X := isIntegral_of_irreducibleSpace_of_isReduced X
-    have : IsVariety k π := ⟨⟩
-    have : IsCurve k π := ⟨le_antisymm hdim h1⟩
+  · have : AlgebraicGeometry.IsReduced X := AlgebraicGeometry.isReduced_of_smooth_of_isAffine π
+    have : AlgebraicGeometry.IsIntegral X := isIntegral_of_irreducibleSpace_of_isReduced X
+    have : AlgebraicGeometry.IsVariety k π := ⟨⟩
+    have : AlgebraicGeometry.IsCurve k π := ⟨le_antisymm hdim h1⟩
     rcases isEmpty_or_nonempty V with hV | hV
     · exact CurveStatements.of_isZero π (isZero_extensionByZero_of_isEmpty j _)
     have hj : Dense (Set.range j.base) :=
@@ -328,11 +328,11 @@ theorem curveStatements_extensionByZero_constantSheaf_of_smooth {X V : Scheme.{u
   have := isNoetherian_of_locallyOfFiniteType_of_quasiCompact π
   have : NeZero ℓ := ⟨hℓ.ne_zero⟩
   have := finite_of_nonempty_addEquiv_zmod hℓ hE
-  have : IsNormal (Spec (.of k)) :=
-    isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed k)
-  have : IsNormal X := isNormal_of_smooth π
+  have : AlgebraicGeometry.IsNormal (Spec (.of k)) :=
+    AlgebraicGeometry.isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed k)
+  have : AlgebraicGeometry.IsNormal X := AlgebraicGeometry.isNormal_of_smooth π
   obtain ⟨ι, _, Z, W, hint, hZW, hdisj, hcov⟩ := exists_integral_isCompl_cover X
-  have hnoeth : ∀ i, IsNoetherian (Z i : Scheme.{u}) := fun i ↦
+  have hnoeth : ∀ i, AlgebraicGeometry.IsNoetherian (Z i : Scheme.{u}) := fun i ↦
     have : TopologicalSpace.NoetherianSpace (Z i : Scheme.{u}) :=
       TopologicalSpace.NoetherianSpace.set (Z i : Set X)
     ⟨⟩

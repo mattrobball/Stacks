@@ -117,11 +117,13 @@ equivalent over it, and the image of the first projection is exactly the relativ
 * [Stacks Project, Tag 0D51](https://stacks.math.columbia.edu/tag/0D51)
 * [Stacks Project, Tag 0D5B](https://stacks.math.columbia.edu/tag/0D5B)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -130,29 +132,29 @@ variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 /-- Limits of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance (priority := high) hasLimits_presheaf_CurveFamiliesFibered
-    {S : Scheme.{u}} {hS : B.Contains S} :
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasLimitsOfSize.{u, u} ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 /-- Limits of small (universe `0`) shape of presheaves on the big fppf site. -/
 local instance (priority := high) hasLimitsOfSizeZero_presheaf_CurveFamiliesFibered
-    {S : Scheme.{u}} {hS : B.Contains S} :
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasLimitsOfSize.{0, 0} ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   hasLimitsOfSizeShrink.{0, 0, u, u} _
 
 /-- Discrete limits of universe-`0` shape of presheaves on the big fppf site. -/
 local instance (priority := high) hasLimitsOfShapeDiscrete_presheaf_CurveFamiliesFibered
-    {S : Scheme.{u}} {hS : B.Contains S} (J : Type) :
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (J : Type) :
     HasLimitsOfShape (Discrete J) ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   HasLimitsOfSize.has_limits_of_shape.{0, 0} _
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_CurveFamiliesFibered
-    {S : Scheme.{u}} {hS : B.Contains S} :
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 local instance (priority := high) hasPullback_presheaf_CurveFamiliesFibered
-    {S : Scheme.{u}} {hS : B.Contains S}
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -172,19 +174,19 @@ private theorem comp_hom_eq_hom {X Y : BigFppfOver B integerBase hZ} (f : X.left
     f ≫ Y.hom = X.hom := by
   apply B.inclusion.map_injective
   change B.inclusion.map f ≫ B.inclusion.map Y.hom = B.inclusion.map X.hom
-  exact specULiftZIsTerminal.hom_ext _ _
+  exact AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _
 
 /-- **Stacks 0D51.** The category of families of curves is fibred in groupoids over the big fppf
 site of schemes. -/
 @[stacks 0D51]
 theorem curvesProjection_isFiberedInGroupoids :
-    (curvesProjection B hZ).IsFiberedInGroupoids := by
+    (CategoryTheory.Functor.IsFiberedInGroupoids (curvesProjection B hZ)) := by
   constructor
   · intro V U f X hX
     let V₀ : BigFppfOver B integerBase hZ :=
       Over.mk (B.inclusion.preimage (X := V) (Y := B.obj hZ)
         (show B.inclusion.obj V ⟶ B.inclusion.obj (B.obj hZ) from
-          specULiftZIsTerminal.from V.obj))
+          AlgebraicGeometry.specULiftZIsTerminal.from V.obj))
     let f₀ : V ⟶ X.base.left := f ≫ eqToHom hX.symm
     let g : V₀ ⟶ X.base := Over.homMk f₀ (comp_hom_eq_hom B hZ (X := V₀) f₀)
     let QX := X.toCartesianProperFlat
@@ -321,21 +323,21 @@ def curvesProjectionOver : CurveFamily B hZ ⥤ BigFppfOver B integerBase hZ whe
 /-- The category of families of curves as an object of the 2-category of categories fibred in
 groupoids over the big fppf site of `Spec(ℤ)`. -/
 def curvesFiberedCategory :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
-  CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (curvesProjectionOver B hZ))
-    (Functor.IsFiberedInGroupoids.of_comp_over (B.obj hZ) (curvesProjection B hZ)
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
+  CategoryTheory.CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (curvesProjectionOver B hZ))
+    (CategoryTheory.Functor.IsFiberedInGroupoids.of_comp_over (B.obj hZ) (curvesProjection B hZ)
       (curvesProjectionOver B hZ) rfl (curvesProjection_isFiberedInGroupoids B hZ))
 
 section ProperFlatFibered
 
-variable (S : Scheme.{u}) (hS : B.Contains S)
+variable (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The category of finitely presented, flat and proper families of algebraic spaces over
 varying base schemes as an object of the 2-category of categories fibred in groupoids over the
 big fppf site of `S`. -/
 def cartesianProperFlatFiberedCategory :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (cartesianProperFlatProjection B S hS))
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (cartesianProperFlatProjection B S hS))
     (cartesianProperFlatProjection_isFiberedInGroupoids B S hS)
 
 end ProperFlatFibered
@@ -475,7 +477,7 @@ section Locus
 
 attribute [local instance] Space.pointTopology
 
-variable (S : Scheme.{u}) (hS : B.Contains S)
+variable (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Having relative dimension at most one is the bound by one on the dimension of every fibre. -/
 private theorem hasRelativeDimensionLE_one_iff
@@ -536,19 +538,19 @@ private theorem exists_opens_fiberDimension_le_one (U : BigFppfOver B S hS)
 
 /-- A morphism of schemes factors through an open subscheme of its target exactly when its image
 is contained in that open subscheme. -/
-private theorem exists_factorisation_opens_iff {X Y : Scheme.{u}} (V : Y.Opens) (f : X ⟶ Y) :
+private theorem exists_factorisation_opens_iff {X Y : AlgebraicGeometry.Scheme.{u}} (V : Y.Opens) (f : X ⟶ Y) :
     (∃ g : X ⟶ V, g ≫ V.ι = f) ↔ Set.range f.base ⊆ (V : Set Y) := by
   constructor
   · rintro ⟨g, hg⟩
     have hpoint (x : X) : V.ι (g x) = f x := by
-      simpa only [Scheme.Hom.comp_apply] using congrArg (fun k : X ⟶ Y => k x) hg
+      simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun k : X ⟶ Y => k x) hg
     rintro x ⟨x, rfl⟩
     rw [← hpoint x]
     exact (g x).property
   · intro hf
     have hf' : Set.range f ⊆ Set.range V.ι := by
-      simpa only [Scheme.Opens.range_ι] using hf
-    exact ⟨IsOpenImmersion.lift V.ι f hf', IsOpenImmersion.lift_fac V.ι f hf'⟩
+      simpa only [AlgebraicGeometry.Scheme.Opens.range_ι] using hf
+    exact ⟨AlgebraicGeometry.IsOpenImmersion.lift V.ι f hf', AlgebraicGeometry.IsOpenImmersion.lift_fac V.ι f hf'⟩
 
 /-- Relative dimension at most one for a base change is the fibre-dimension bound along the
 base-change morphism, by base-change invariance of the fibre dimension. -/
@@ -634,7 +636,7 @@ private theorem hasRelativeDimensionLE_one_iff_forall_fiberDimension_base
   have hQr := isAlgebraicSpace_yoneda B S hS Q.obj.obj.right
   have hft : Space.IsFiniteType B S hS Q.obj.obj.hom := Q.obj.property.2.2.2.1
   have hpull : IsAlgebraicSpace B S hS
-      (pullback Q.obj.obj.hom (yoneda.map m.hom.hom.right)) :=
+      (Limits.pullback Q.obj.obj.hom (yoneda.map m.hom.hom.right)) :=
     isAlgebraicSpace_pullback B S hS Q.obj.obj.hom (yoneda.map m.hom.hom.right) hQ hPr hQr
   have hftpull : Space.IsFiniteType B S hS
       (pullback.snd Q.obj.obj.hom (yoneda.map m.hom.hom.right)) :=
@@ -675,10 +677,10 @@ end Locus
 /-- A clopen subscheme is the source of both an open and a closed immersion into the ambient
 scheme. -/
 @[ega "IV 4.9.6" "more general"]
-private theorem isOpenImmersion_and_isClosedImmersion_opens_ι {X : Scheme.{u}} (V : X.Opens)
-    (hV : IsClosed (V : Set X)) : IsOpenImmersion V.ι ∧ IsClosedImmersion V.ι :=
-  ⟨inferInstance, IsClosedImmersion.of_isPreimmersion V.ι
-    (by simpa only [Scheme.Opens.range_ι] using hV)⟩
+private theorem isOpenImmersion_and_isClosedImmersion_opens_ι {X : AlgebraicGeometry.Scheme.{u}} (V : X.Opens)
+    (hV : IsClosed (V : Set X)) : AlgebraicGeometry.IsOpenImmersion V.ι ∧ AlgebraicGeometry.IsClosedImmersion V.ι :=
+  ⟨inferInstance, AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion V.ι
+    (by simpa only [AlgebraicGeometry.Scheme.Opens.range_ι] using hV)⟩
 
 /-- The clopen subscheme of `U` cut out by the relative-dimension bound: for a scheme-valued
 point of the category of finitely presented, flat and proper families of algebraic spaces over
@@ -687,7 +689,7 @@ private theorem exists_curveLocus (U : BigFppfOver B integerBase hZ)
     (y : BigFppfOver B U.left.obj U.left.property ⥤ CartesianProperFlatSpaces B integerBase hZ)
     (hy : y ⋙ cartesianProperFlatProjection B integerBase hZ = Over.map U.hom) :
     ∃ V : BigFppfOver B U.left.obj U.left.property,
-      IsOpenImmersion V.hom.hom ∧ IsClosedImmersion V.hom.hom ∧
+      AlgebraicGeometry.IsOpenImmersion V.hom.hom ∧ AlgebraicGeometry.IsClosedImmersion V.hom.hom ∧
         ∀ T : BigFppfOver B U.left.obj U.left.property, Nonempty (T ⟶ V) ↔
           Space.HasRelativeDimensionLE 1 B integerBase hZ (y.obj T).obj.obj.hom := by
   let T₀ : BigFppfOver B U.left.obj U.left.property := Over.mk (𝟙 U.left)
@@ -695,7 +697,7 @@ private theorem exists_curveLocus (U : BigFppfOver B integerBase hZ)
   obtain ⟨O, hOclosed, hOmem⟩ := exists_opens_fiberDimension_le_one B integerBase hZ
     Q.obj.obj.right Q.obj.obj.hom Q.obj.obj.left.property Q.obj.property.2.2
     Q.obj.property.2.1 Q.obj.property.1
-  have hOsize : B.Contains (O : Scheme.{u}) :=
+  have hOsize : B.Contains (O : AlgebraicGeometry.Scheme.{u}) :=
     (Scheme.size_coe_opens_le _ O).trans_lt Q.obj.obj.right.left.property
   let W : Over Q.obj.obj.right.left :=
     Over.mk (B.inclusion.preimage (X := B.obj hOsize) (Y := Q.obj.obj.right.left) O.ι)
@@ -778,9 +780,9 @@ leg is: a morphism of the 2-fibre product is determined by its first component. 
 private theorem twoFibreProduct_fst_faithful {C A D E : Type*} [Category C] [Category A]
     [Category D] [Category E] (p : A ⥤ C) (q : D ⥤ C) (r : E ⥤ C)
     (F : A ⥤ E) (G : D ⥤ E) [G.Faithful] :
-    (TwoFibreProductOver.fst p q r F G).Faithful where
+    (CategoryTheory.TwoFibreProductOver.fst p q r F G).Faithful where
   map_injective {X Y} f g h := by
-    apply TwoFibreProductOver.Hom.ext' h
+    apply CategoryTheory.TwoFibreProductOver.Hom.ext' h
     apply G.map_injective
     apply (cancel_epi X.iso.hom).mp
     rw [← f.w, ← g.w]
@@ -791,7 +793,7 @@ fully faithful. -/
 private theorem twoFibreProduct_fst_full {C A D E : Type*} [Category C] [Category A]
     [Category D] [Category E] (p : A ⥤ C) (q : D ⥤ C) (r : E ⥤ C)
     (F : A ⥤ E) (G : D ⥤ E) (hF : F ⋙ r = p) (hG : G ⋙ r = q)
-    [G.Full] [G.Faithful] : (TwoFibreProductOver.fst p q r F G).Full where
+    [G.Full] [G.Faithful] : (CategoryTheory.TwoFibreProductOver.fst p q r F G).Full where
   map_surjective {X Y} a := by
     subst p q
     change X.x ⟶ Y.x at a
@@ -807,7 +809,7 @@ private theorem twoFibreProduct_fst_full {C A D E : Type*} [Category C] [Categor
       dsimp [b]
       rw [G.map_preimage, r.map_comp, r.map_comp, hXm, hYm]
       simp
-    refine ⟨TwoFibreProductOver.Hom.mk' a b hbase ?_, rfl⟩
+    refine ⟨CategoryTheory.TwoFibreProductOver.Hom.mk' a b hbase ?_, rfl⟩
     dsimp [b]
     simp
 
@@ -858,7 +860,7 @@ attribute [local implicit_reducible] Functor.toPseudofunctor' pseudofunctorOfIsL
 
 /-- The projection from the category of elements of a presheaf of sets is faithful. -/
 private theorem presheafProjection_faithful {C : Type*} [Category C]
-    (F : Cᵒᵖ ⥤ Type*) : (presheafOfCategories (F ⋙ typeToCat)).p.Faithful where
+    (F : Cᵒᵖ ⥤ Type*) : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p.Faithful where
   map_injective {X Y} f g h := by
     apply Pseudofunctor.CoGrothendieck.Hom.ext _ _ h
     exact @Subsingleton.elim (Discrete.mk X.fiber.as ⟶
@@ -867,7 +869,7 @@ private theorem presheafProjection_faithful {C : Type*} [Category C]
 /-- The projection from the category of elements of a subsingleton-valued presheaf is full. -/
 private theorem presheafProjection_full {C : Type*} [Category C]
     (F : Cᵒᵖ ⥤ Type*) (hF : ∀ X, Subsingleton (F.obj X)) :
-    (presheafOfCategories (F ⋙ typeToCat)).p.Full where
+    (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p.Full where
   map_surjective {X Y} f := by
     refine ⟨⟨f, ?_⟩, rfl⟩
     exact eqToHom (by
@@ -878,7 +880,7 @@ private theorem presheafProjection_full {C : Type*} [Category C]
 presheaf exactly when the presheaf has a section over it. -/
 private theorem presheafProjection_image {C : Type*} [Category C]
     (F : Cᵒᵖ ⥤ Type*) (X : C) :
-    (∃ a, (presheafOfCategories (F ⋙ typeToCat)).p.obj a = X) ↔
+    (∃ a, (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p.obj a = X) ↔
       Nonempty (F.obj (Opposite.op X)) := by
   constructor
   · rintro ⟨a, rfl⟩
@@ -888,13 +890,13 @@ private theorem presheafProjection_image {C : Type*} [Category C]
 
 /-- A presheaf whose category of elements has full projection takes subsingleton values. -/
 private theorem subsingleton_of_presheafProjection_full {C : Type*} [Category C]
-    (F : Cᵒᵖ ⥤ Type*) [(presheafOfCategories (F ⋙ typeToCat)).p.Full]
+    (F : Cᵒᵖ ⥤ Type*) [(CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p.Full]
     (X : Cᵒᵖ) : Subsingleton (F.obj X) := by
   constructor
   intro a b
-  let A : (presheafOfCategories (F ⋙ typeToCat)).obj := ⟨X.unop, Discrete.mk a⟩
-  let D : (presheafOfCategories (F ⋙ typeToCat)).obj := ⟨X.unop, Discrete.mk b⟩
-  obtain ⟨m, hm⟩ := (presheafOfCategories (F ⋙ typeToCat)).p.map_surjective
+  let A : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj := ⟨X.unop, Discrete.mk a⟩
+  let D : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj := ⟨X.unop, Discrete.mk b⟩
+  obtain ⟨m, hm⟩ := (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p.map_surjective
     (X := A) (Y := D) (𝟙 X.unop)
   have he : a = F.map m.base.op b := Discrete.eq_of_hom m.fiber
   change m.base = 𝟙 X.unop at hm
@@ -966,7 +968,7 @@ private theorem curveFiber_image (U : BigFppfOver B integerBase hZ)
     (y : BigFppfOver B U.left.obj U.left.property ⥤ CartesianProperFlatSpaces B integerBase hZ)
     (hy : y ⋙ cartesianProperFlatProjection B integerBase hZ = Over.map U.hom)
     (T : BigFppfOver B U.left.obj U.left.property) :
-    (∃ a, (TwoFibreProductOver.fst (Over.map U.hom) (curvesProjectionOver B hZ)
+    (∃ a, (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) (curvesProjectionOver B hZ)
       (cartesianProperFlatProjection B integerBase hZ) y
       (curvesToCartesianProperFlat B hZ)).obj a = T) ↔
       Space.HasRelativeDimensionLE 1 B integerBase hZ (y.obj T).obj.obj.hom := by
@@ -995,9 +997,9 @@ private theorem curveFiber_image (U : BigFppfOver B integerBase hZ)
 /-- There is at most one morphism to the clopen locus, its structure morphism being a
 monomorphism. -/
 private theorem curveLocus_subsingleton (U : BigFppfOver B integerBase hZ)
-    (V : BigFppfOver B U.left.obj U.left.property) (hV : IsOpenImmersion V.hom.hom)
+    (V : BigFppfOver B U.left.obj U.left.property) (hV : AlgebraicGeometry.IsOpenImmersion V.hom.hom)
     (T : BigFppfOver B U.left.obj U.left.property) : Subsingleton (T ⟶ V) := by
-  have : IsOpenImmersion V.hom.hom := hV
+  have : AlgebraicGeometry.IsOpenImmersion V.hom.hom := hV
   have : Mono V.hom := B.inclusion.mono_of_mono_map (by
     change Mono V.hom.hom
     infer_instance)
@@ -1013,11 +1015,11 @@ private theorem exists_curveLocus_presheafIso (U : BigFppfOver B integerBase hZ)
     (hy : y ⋙ cartesianProperFlatProjection B integerBase hZ = Over.map U.hom)
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (e : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) (curvesProjectionOver B hZ)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) (curvesProjectionOver B hZ)
         (cartesianProperFlatProjection B integerBase hZ) y (curvesToCartesianProperFlat B hZ))
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     ∃ V : BigFppfOver B U.left.obj U.left.property,
-      IsOpenImmersion V.hom.hom ∧ IsClosedImmersion V.hom.hom ∧
+      AlgebraicGeometry.IsOpenImmersion V.hom.hom ∧ AlgebraicGeometry.IsClosedImmersion V.hom.hom ∧
         Nonempty (F ≅ yoneda.obj V) := by
   obtain ⟨V, hVo, hVc, hV⟩ := exists_curveLocus B hZ U y hy
   have := curvesToCartesianProperFlat_full B hZ
@@ -1037,7 +1039,7 @@ private theorem exists_curveLocus_presheafIso (U : BigFppfOver B integerBase hZ)
 the presheaf represented by the pushforward of the representing object. -/
 private def relocalizeYonedaHom {C : Type u} [Category.{v} C]
     {U S : C} (g : U ⟶ S) (V : Over U) :
-    (OverShriek.relocalizePresheafFunctor g).obj (yoneda.obj V) ⟶
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj (yoneda.obj V) ⟶
       yoneda.obj ((Over.map g).obj V) where
   app W := ↾fun s => Over.homMk s.val.2.left (by
     change s.val.2.left ≫ (V.hom ≫ g) = W.unop.hom
@@ -1049,7 +1051,7 @@ private def relocalizeYonedaHom {C : Type u} [Category.{v} C]
 pushforward of the representing object. -/
 private def relocalizeYonedaIso {C : Type u} [Category.{v} C]
     {U S : C} (g : U ⟶ S) (V : Over U) :
-    (OverShriek.relocalizePresheafFunctor g).obj (yoneda.obj V) ≅
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj (yoneda.obj V) ≅
       yoneda.obj ((Over.map g).obj V) := by
   refine NatIso.ofComponents (fun W => Equiv.toIso {
     toFun := (relocalizeYonedaHom g V).app W
@@ -1064,7 +1066,7 @@ private def relocalizeYonedaIso {C : Type u} [Category.{v} C]
     apply Subtype.ext
     change (⟨a.left ≫ V.hom, Over.homMk a.left rfl⟩ :
       Σ ψ : W.unop.left ⟶ U, (Over.mk ψ ⟶ V)) = ⟨ψ, a⟩
-    have hh := OverShriek.sigmaMk_eq (yoneda.obj V) (𝟙 V)
+    have hh := CategoryTheory.OverShriek.sigmaMk_eq (yoneda.obj V) (𝟙 V)
       (Over.homMk a.left rfl : Over.mk (a.left ≫ V.hom) ⟶ V) a rfl
     change (⟨a.left ≫ V.hom, (Over.homMk a.left rfl : Over.mk (a.left ≫ V.hom) ⟶ V) ≫ 𝟙 V⟩ :
       Σ ψ : W.unop.left ⟶ U, (Over.mk ψ ⟶ V)) = ⟨ψ, a ≫ 𝟙 V⟩ at hh
@@ -1079,7 +1081,7 @@ private def relocalizeYonedaIso {C : Type u} [Category.{v} C]
 off the factorization through the slice object. -/
 private def relocalizeStructureMap {C : Type u} [Category.{v} C]
     {U S : C} (g : U ⟶ S) (F : (Over U)ᵒᵖ ⥤ Type v) :
-    (OverShriek.relocalizePresheafFunctor g).obj F ⟶ yoneda.obj (Over.mk g) where
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F ⟶ yoneda.obj (Over.mk g) where
   app W := ↾fun s => Over.homMk s.val.1 s.property
   naturality _ _ _ := by ext s; rfl
 
@@ -1087,7 +1089,7 @@ private def relocalizeStructureMap {C : Type u} [Category.{v} C]
 object. -/
 private theorem relocalizeMap_structure {C : Type u} [Category.{v} C]
     {U S : C} (g : U ⟶ S) {F G : (Over U)ᵒᵖ ⥤ Type v} (a : F ⟶ G) :
-    (OverShriek.relocalizePresheafFunctor g).map a ≫ relocalizeStructureMap g G =
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map a ≫ relocalizeStructureMap g G =
       relocalizeStructureMap g F := by
   ext W s
   rfl
@@ -1105,12 +1107,12 @@ private theorem relocalizeYonedaIso_structure {C : Type u} [Category.{v} C]
 
 /-- An algebraic space over `U` isomorphic to a clopen subscheme of `U`, read over the base `S`,
 has open and closed immersion structural morphism. -/
-private theorem smallerBase_structureMap_immersion (S : Scheme.{u}) (hS : B.Contains S)
+private theorem smallerBase_structureMap_immersion (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : BigFppfOver B S hS)
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B U.left.obj U.left.property F)
     (V : BigFppfOver B U.left.obj U.left.property) (e : F ≅ yoneda.obj V)
-    (hVo : IsOpenImmersion V.hom.hom) (hVc : IsClosedImmersion V.hom.hom) :
+    (hVo : AlgebraicGeometry.IsOpenImmersion V.hom.hom) (hVc : AlgebraicGeometry.IsClosedImmersion V.hom.hom) :
     Space.IsOpenImmersion B S hS
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
             ⟨F, hF⟩).obj.hom ∧
@@ -1120,7 +1122,7 @@ private theorem smallerBase_structureMap_immersion (S : Scheme.{u}) (hS : B.Cont
   let H := (spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩
   let i := (spacesOverSmallerBaseFunctorForgetIso B U.left.obj S U.left.property hS
       U.hom).app ⟨F, hF⟩
-  let L := OverShriek.relocalizePresheafFunctor U.hom
+  let L := CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom
   let j : H.obj.left ≅ yoneda.obj ((Over.map U.hom).obj V) :=
     i ≪≫ L.mapIso e ≪≫ relocalizeYonedaIso U.hom V
   let k : (Over.map U.hom).obj V ⟶ Over.mk U.hom := Over.homMk V.hom rfl
@@ -1136,11 +1138,11 @@ private theorem smallerBase_structureMap_immersion (S : Scheme.{u}) (hS : B.Cont
     rw [← hi, Iso.hom_inv_id_assoc]
   have : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS) :=
     comp_preservesLimitsOfShape _ _
-  have key (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange] [P.RespectsIso]
+  have key (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange] [P.RespectsIso]
       (hP : P V.hom.hom) :
       (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf
         (j.hom ≫ yoneda.map k) := by
-    have := MorphismProperty.inverseImage_isStableUnderBaseChange
+    have := CategoryTheory.MorphismProperty.inverseImage_isStableUnderBaseChange
       (BigFppfOver.toScheme B S hS) P
     exact (MorphismProperty.cancel_left_of_respectsIso _ j.hom (yoneda.map k)).mpr
       (MorphismProperty.relative_map (P := MorphismProperty.inverseImage P
@@ -1163,12 +1165,12 @@ theorem isRepresentableByAlgebraicSpaces_curvesToCartesianProperFlat :
     curvesToCartesianProperFlat_full B hZ
   have hGfaithful : (curvesToCartesianProperFlatHom B hZ).hom.toFunctor.Faithful :=
     curvesToCartesianProperFlat_faithful B hZ
-  have hfull : (TwoFibreProductOver.fst (Over.map U.hom)
+  have hfull : (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom)
       (curvesFiberedCategory B hZ).val.p
       (cartesianProperFlatFiberedCategory B integerBase hZ).val.p y
       (curvesToCartesianProperFlatHom B hZ).hom.toFunctor).Full :=
     twoFibreProduct_fst_full _ _ _ _ _ hy rfl
-  have hfaithful : (TwoFibreProductOver.fst (Over.map U.hom)
+  have hfaithful : (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom)
       (curvesFiberedCategory B hZ).val.p
       (cartesianProperFlatFiberedCategory B integerBase hZ).val.p y
       (curvesToCartesianProperFlatHom B hZ).hom.toFunctor).Faithful :=
@@ -1179,7 +1181,7 @@ theorem isRepresentableByAlgebraicSpaces_curvesToCartesianProperFlat :
   refine ⟨yoneda.obj V, isAlgebraicSpace_yoneda B U.left.obj U.left.property V,
     nonempty_equivalenceOver_of_fullyFaithful _ _ ?_⟩
   intro T
-  have hfib : (∃ a, (TwoFibreProductOver.fst (Over.map U.hom)
+  have hfib : (∃ a, (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom)
         (curvesFiberedCategory B hZ).val.p
         (cartesianProperFlatFiberedCategory B integerBase hZ).val.p y
         (curvesToCartesianProperFlatHom B hZ).hom.toFunctor).obj a = T) ↔
@@ -1215,3 +1217,4 @@ end Immersion
 end AlgebraicGeometry
 
 end
+end Stacks

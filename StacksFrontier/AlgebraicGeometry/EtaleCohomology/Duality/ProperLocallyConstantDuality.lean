@@ -45,7 +45,7 @@ variable {ℓ : ℕ} [Fact ℓ.Prime]
 theorem subsingleton_ext_unitSheaf_of_proper {k : Type u} [Field k] [IsSepClosed k]
     {T : Scheme.{u}} (g : T ⟶ Spec (.of k)) [IsProper g] (d : ℕ)
     (hdim : topologicalKrullDim T ≤ d) (K : EtaleModules.{u, 0} (ZMod ℓ) T) (q : ℕ)
-    (hq : 2 * d < q) : Subsingleton (Ext (unitSheaf (X := T) ℓ) K q) := by
+    (hq : 2 * d < q) : Subsingleton (Abelian.Ext (unitSheaf (X := T) ℓ) K q) := by
   have h : Subsingleton (Sheaf.H.{u + 1} ((etaleModuleUnderlyingAbelian T (ZMod ℓ)).obj K) q) :=
     properSeparablyClosedSheafHVanishingStatement_of_properDirectImageVanishingStatement
       properDirectImageVanishingStatement k g d hdim _
@@ -62,9 +62,9 @@ include f in
 most `d`. -/
 theorem subsingleton_ext_unitSheaf_of_finiteEtale_proper (hdim : topologicalKrullDim X ≤ d)
     {T : Scheme.{u}} (π : T ⟶ X) [IsFinite π] [Etale π] (K : EtaleModules.{u, 0} (ZMod ℓ) T)
-    (q : ℕ) (hq : 2 * d < q) : Subsingleton (Ext (unitSheaf (X := T) ℓ) K q) :=
+    (q : ℕ) (hq : 2 * d < q) : Subsingleton (Abelian.Ext (unitSheaf (X := T) ℓ) K q) :=
   subsingleton_ext_unitSheaf_of_proper (π ≫ f) d
-    ((topologicalKrullDim_le_of_etale π).trans hdim) K q hq
+    ((AlgebraicGeometry.topologicalKrullDim_le_of_etale π).trans hdim) K q hq
 
 include f in
 /-- **Poincaré duality for finite type locally constant `ℤ/ℓ`-coefficients on a connected scheme
@@ -76,17 +76,17 @@ holds at `ℤ/ℓ_T` for every injective trace, then the Yoneda pairing
 `F`. -/
 theorem isDualityPerfect_of_isFiniteTypeLocallyConstant_of_proper [ConnectedSpace X]
     (hdim : topologicalKrullDim X ≤ d)
-    (t : Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) (2 * d) →+ ZMod ℓ) (ht : Function.Injective t)
+    (t : Abelian.Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) (2 * d) →+ ZMod ℓ) (ht : Function.Injective t)
     (hcard : ∀ (T : Scheme.{u}) (π : T ⟶ X) [IsFinite π] [Etale π] [ConnectedSpace T],
-      Finite (Ext (unitSheaf (X := T) ℓ) (unitSheaf (X := T) ℓ) (2 * d)) ∧
-        Nat.card (Ext (unitSheaf (X := T) ℓ) (unitSheaf (X := T) ℓ) (2 * d)) =
-          Nat.card (Ext (unitSheaf (X := X) ℓ) (unitSheaf (X := X) ℓ) (2 * d)))
+      Finite (Abelian.Ext (unitSheaf (X := T) ℓ) (unitSheaf (X := T) ℓ) (2 * d)) ∧
+        Nat.card (Abelian.Ext (unitSheaf (X := T) ℓ) (unitSheaf (X := T) ℓ) (2 * d)) =
+          Nat.card (Abelian.Ext (unitSheaf (X := X) ℓ) (unitSheaf (X := X) ℓ) (2 * d)))
     (hconst : ∀ (T : Scheme.{u}) (π : T ⟶ X) [IsFinite π] [Etale π] [ConnectedSpace T]
-      (t' : Ext (unitSheaf (X := T) ℓ) (unitSheaf ℓ) (2 * d) →+ ZMod ℓ), Function.Injective t' →
-        Ext.IsDualityPerfect (unitSheaf (X := T) ℓ) (unitSheaf ℓ) (2 * d) t' (unitSheaf ℓ))
+      (t' : Abelian.Ext (unitSheaf (X := T) ℓ) (unitSheaf ℓ) (2 * d) →+ ZMod ℓ), Function.Injective t' →
+        CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := T) ℓ) (unitSheaf ℓ) (2 * d) t' (unitSheaf ℓ))
     (F : EtaleModules.{u, 0} (ZMod ℓ) X)
     (hF : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod ℓ) X.smallEtaleTopology F) :
-    Ext.IsDualityPerfect (unitSheaf (X := X) ℓ) (unitSheaf ℓ) (2 * d) t F := by
+    CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := X) ℓ) (unitSheaf ℓ) (2 * d) t F := by
   refine isDualityPerfect_of_isFiniteTypeLocallyConstant (2 * d) t
     (fun T π _ _ K => subsingleton_ext_unitSheaf_of_finiteEtale_proper f d hdim π K _
       (by omega)) (fun T π _ _ _ => ?_) F hF

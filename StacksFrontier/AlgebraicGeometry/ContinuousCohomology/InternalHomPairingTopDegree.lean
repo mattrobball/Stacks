@@ -52,7 +52,7 @@ variable {C : Type*} [Category* C] [Preadditive C] [CategoryWithHomology C]
 /-- **The effect on `H^0` of a cohomology class of the Hom complex**: `[z] ↦ H^0(z̃)`, where
 `z̃ : K ⟶ L[n]` is the morphism of complexes of the cocycle `z`. Well defined since coboundaries
 give null-homotopic morphisms. -/
-def homologyEval (n : ℤ) : CohomologyClass K L n →+ (K.homology 0 ⟶ (L⟦n⟧).homology 0) :=
+def _root_.Stacks.CochainComplex.HomComplex.CohomologyClass.homologyEval (n : ℤ) : CohomologyClass K L n →+ (K.homology 0 ⟶ (L⟦n⟧).homology 0) :=
   descAddMonoidHom
     { toFun z := HomologicalComplex.homologyMap (Cocycle.equivHomShift.symm z) 0
       map_zero' := by simp
@@ -64,35 +64,35 @@ def homologyEval (n : ℤ) : CohomologyClass K L n →+ (K.homology 0 ⟶ (L⟦n
 
 /-- The evaluation on `H^0` of the class of a cocycle `z` is `H^0(z̃)`, where `z̃ : K ⟶ L[n]` is
 the morphism of complexes of `z`. -/
-lemma homologyEval_mk (n : ℤ) (z : Cocycle K L n) :
-    homologyEval n (mk z) = HomologicalComplex.homologyMap (Cocycle.equivHomShift.symm z) 0 :=
+lemma _root_.Stacks.CochainComplex.HomComplex.CohomologyClass.homologyEval_mk (n : ℤ) (z : Cocycle K L n) :
+    Stacks.CochainComplex.HomComplex.CohomologyClass.homologyEval n (mk z) = HomologicalComplex.homologyMap (Cocycle.equivHomShift.symm z) 0 :=
   rfl
 
 end Eval
 
 /-- **The evaluation on `H^0` is injective** when `L` is a K-injective resolution of an injective
 object `W` placed in degree `d`. -/
-theorem homologyEval_injective {C : Type*} [Category* C] [Abelian C] [HasDerivedCategory C]
+theorem _root_.Stacks.CochainComplex.HomComplex.CohomologyClass.homologyEval_injective {C : Type*} [Category* C] [Abelian C] [HasDerivedCategory C]
     {K L : CochainComplex C ℤ} (W : C) [Injective W] (d : ℤ)
     (ι : (CochainComplex.singleFunctor C d).obj W ⟶ L) [QuasiIso ι] [(L⟦d⟧).IsKInjective] :
-    Function.Injective (homologyEval (K := K) (L := L) d) := by
+    Function.Injective (Stacks.CochainComplex.HomComplex.CohomologyClass.homologyEval (K := K) (L := L) d) := by
   refine (injective_iff_map_eq_zero _).2 fun x hx => ?_
   obtain ⟨z, rfl⟩ := x.mk_surjective
-  exact (mk_eq_zero_iff z).2 (mem_coboundaries_of_homologyMap_eq_zero W d ι z hx)
+  exact (mk_eq_zero_iff z).2 (Stacks.CochainComplex.HomComplex.mem_coboundaries_of_homologyMap_eq_zero W d ι z hx)
 
 section Homology
 
 variable {C : Type*} [Category* C] [Preadditive C] (K L : CochainComplex C ℤ) (n : ℤ)
 
 /-- The cocycle underlying a cycle of the Hom complex is its image in the cochains. -/
-lemma coe_leftHomologyData_cyclesIso_hom (w : (HomComplex K L).cycles n) :
+lemma _root_.Stacks.CochainComplex.HomComplex.CohomologyClass.coe_leftHomologyData_cyclesIso_hom (w : (HomComplex K L).cycles n) :
     Cocycle.toCochainAddMonoidHom K L n ((leftHomologyData K L n).cyclesIso.hom w) =
       (HomComplex K L).iCycles n w :=
   ConcreteCategory.congr_hom (leftHomologyData K L n).cyclesIso_hom_comp_i w
 
 /-- The identification of the homology of the Hom complex with cohomology classes sends the class
 of a cycle to the class of the corresponding cocycle. -/
-lemma homologyAddEquiv_homologyπ (w : (HomComplex K L).cycles n) :
+lemma _root_.Stacks.CochainComplex.HomComplex.CohomologyClass.homologyAddEquiv_homologyπ (w : (HomComplex K L).cycles n) :
     homologyAddEquiv K L n ((HomComplex K L).homologyπ n w) =
       mk ((leftHomologyData K L n).cyclesIso.hom w : Cocycle K L n) :=
   ConcreteCategory.congr_hom (leftHomologyData K L n).homologyπ_comp_homologyIso_hom w
@@ -103,7 +103,7 @@ end CochainComplex.HomComplex.CohomologyClass
 
 namespace Stacks.ContinuousCohomology
 
-open CochainComplex.HomComplex InternalHomCochain Stacks.GroupHomology
+open _root_.CochainComplex.HomComplex InternalHomCochain Stacks.GroupHomology
 
 section HomComplexMap
 
@@ -183,7 +183,7 @@ evaluation of cohomology classes of the Hom complex on `H^0`. On cocycles it is
 def ComplexPairing.topDegreePairing (P : ComplexPairing R φ A E G) (d : ℤ) :
     (underlyingAb S A).homology d →+
       ((underlyingAb R E).homology 0 ⟶ ((underlyingAb ℤ G)⟦d⟧).homology 0) :=
-  (CohomologyClass.homologyEval d).comp
+  (Stacks.CochainComplex.HomComplex.CohomologyClass.homologyEval d).comp
     ((CochainComplex.HomComplex.homologyAddEquiv _ _ d).toAddMonoidHom.comp
       (HomologicalComplex.homologyMap P.homComplexMap d).hom)
 
@@ -206,12 +206,12 @@ lemma ComplexPairing.topDegreePairing_homologyπ (P : ComplexPairing R φ A E G)
   let c : Cocycle (underlyingAb R E) (underlyingAb ℤ G) d :=
     (leftHomologyData (underlyingAb R E) (underlyingAb ℤ G) d).cyclesIso.hom w
   have hc : (c : Cochain _ _ d) = P.homComplexMap.f d ((underlyingAb S A).iCycles d x) :=
-    (CohomologyClass.coe_leftHomologyData_cyclesIso_hom _ _ d w).trans
+    (Stacks.CochainComplex.HomComplex.CohomologyClass.coe_leftHomologyData_cyclesIso_hom _ _ d w).trans
       (ConcreteCategory.congr_hom (HomologicalComplex.cyclesMap_i P.homComplexMap d) x)
-  change CohomologyClass.homologyEval d (CochainComplex.HomComplex.homologyAddEquiv _ _ d
+  change Stacks.CochainComplex.HomComplex.CohomologyClass.homologyEval d (CochainComplex.HomComplex.homologyAddEquiv _ _ d
       (HomologicalComplex.homologyMap P.homComplexMap d ((underlyingAb S A).homologyπ d x)))
         ((underlyingAb R E).homologyπ 0 y) = _
-  rw [h1, CohomologyClass.homologyAddEquiv_homologyπ]
+  rw [h1, Stacks.CochainComplex.HomComplex.CohomologyClass.homologyAddEquiv_homologyπ]
   change (HomologicalComplex.homologyMap (Cocycle.equivHomShift.symm c) 0)
       ((underlyingAb R E).homologyπ 0 y) = _
   refine (ConcreteCategory.congr_hom
@@ -263,12 +263,12 @@ theorem isIso_homologyMap_internalHomComplexOfPairing_of_bijective (d : ℤ)
     (h : Function.Bijective (P.topDegreePairing d)) :
     IsIso (HomologicalComplex.homologyMap (internalHomComplexOfPairing P) d) := by
   let := HasDerivedCategory.standard AddCommGrpCat.{max v w}
-  have hev := CohomologyClass.homologyEval_injective (K := underlyingAb R E)
+  have hev := Stacks.CochainComplex.HomComplex.CohomologyClass.homologyEval_injective (K := underlyingAb R E)
     ((forgetAb ℤ Q).obj (ratCircle.{v, w} Q)) d (underlyingTraceTargetι.{v, w} (Q := Q) d)
   rw [P.isIso_homologyMap_iff, ConcreteCategory.isIso_iff_bijective]
   refine ⟨fun x y hxy => h.1 (by simp [ComplexPairing.topDegreePairing, hxy]), fun c => ?_⟩
   obtain ⟨x, hx⟩ := h.2
-    (CohomologyClass.homologyEval d (CochainComplex.HomComplex.homologyAddEquiv _ _ d c))
+    (Stacks.CochainComplex.HomComplex.CohomologyClass.homologyEval d (CochainComplex.HomComplex.homologyAddEquiv _ _ d c))
   exact ⟨x, (CochainComplex.HomComplex.homologyAddEquiv _ _ d).injective (hev hx)⟩
 
 end TopDegree

@@ -79,9 +79,10 @@ geometric point; a product of surjections is surjective.
 * [Stacks Project, Tag 05T7](https://stacks.math.columbia.edu/tag/05T7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u w r v₁ v₂
 
@@ -256,7 +257,7 @@ attribute [local instance] hasLimitsOfSizeModuleShriek
   SmallEtale.hasSheafify_moduleCat
   SheafOfModules.hasSheafify_commRingCat
   SheafOfModules.wEqualsLocallyBijective_commRingCat
-  GrothendieckTopology.hasSheafify_addCommGrpCat
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
   SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
 
 variable [∀ (S T : B.Scheme) (g : T ⟶ S),
@@ -284,7 +285,7 @@ public theorem isFlat_sigma_moduleShriekConstant
         (∐ fun a => moduleShriekConstant.{u, r, w} B X Λ (U a))) :=
   Stacks.isFlat_of_forall_isFlatModuleStalk
     (constantCoefficientSheaf.{u, max (u + 1) r w, r} B X Λ) _
-    (fun x : ↥X.obj => (geometricSitePoint B X (.ofPoint X.obj x)).ulift.{max (u + 1) r w})
+    (fun x : ↥X.obj => (CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r w} (geometricSitePoint B X (.ofPoint X.obj x))))
     (isConservativeFamilyOfPoints_uliftGeometricSitePoint.{u, max r w} B X)
     (fun _x => isFlatModuleStalk_of_flat_etaleModuleStalk.{u, max (u + 1) r w, r} B X Λ _ _
       (flat_etaleModuleStalk_sigma B X Λ _ _
@@ -395,3 +396,4 @@ end Resolution
 end AlgebraicGeometry
 
 end
+end Stacks

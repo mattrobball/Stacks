@@ -48,6 +48,7 @@ Everything is in the namespace `Crystalline.GlobalCrystallineSituation`.
 * [Stacks Project, Tag 01I9](https://stacks.math.columbia.edu/tag/01I9)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -57,8 +58,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -150,7 +151,7 @@ theorem isIso_moduleComparisonSheaf_of_isIso_affineComparisonAlong
             (Thickening.ringRestrictionSheafStructureIso A)).counit.app
             (Thickening.moduleRestrictionSheaf M A)) ≫
         Thickening.moduleComparisonSheaf M g :=
-    (Adjunction.leftAdjointUniq_hom_app_homEquiv_symm (crysPullbackAdjunctionAlong g)
+    (CategoryTheory.Adjunction.leftAdjointUniq_hom_app_homEquiv_symm (crysPullbackAdjunctionAlong g)
         (ambientPullbackAdjunctionAlong g) _).trans
       (crysPullbackAdjunctionAlong_homEquiv_symm_moduleFMapSheaf M g)
   have hcomp := IsIso.comp_isIso' hU h
@@ -368,7 +369,7 @@ locally quasi-coherent and a crystal, and such a sheaf is quasi-coherent by
 theorem isQuasicoherentOnSite_of_bijective_extensionSectionsMapAlong
     (h : ∀ {A A' : Thickening S} (g : A' ⟶ A), IsAffine A'.thickening.target.scheme →
       IsAffine A.thickening.target.scheme → Function.Bijective (extensionSectionsMapAlong M g)) :
-    M.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite M) :=
   isQuasicoherentOnSite_of_isLocallyQuasiCoherent
     (isLocallyQuasiCoherent_of_bijective_extensionSectionsMapAlong M h)
     (isSheafCrystal_of_bijective_extensionSectionsMapAlong M h)
@@ -376,7 +377,7 @@ theorem isQuasicoherentOnSite_of_bijective_extensionSectionsMapAlong
 /-- **A sheaf of `𝒪_{X/S}`-modules on `CRIS(X/S)` is quasi-coherent exactly when its base change
 of sections along every morphism between objects with affine ambient schemes is bijective.** -/
 theorem isQuasicoherentOnSite_iff_bijective_extensionSectionsMapAlong :
-    M.IsQuasicoherentOnSite ↔
+    (SheafOfModules.IsQuasicoherentOnSite M) ↔
       ∀ {A A' : Thickening S} (g : A' ⟶ A), IsAffine A'.thickening.target.scheme →
         IsAffine A.thickening.target.scheme →
           Function.Bijective (extensionSectionsMapAlong M g) :=
@@ -386,3 +387,5 @@ theorem isQuasicoherentOnSite_iff_bijective_extensionSectionsMapAlong :
 end Crystalline.GlobalCrystallineSituation
 
 end
+end
+end Stacks

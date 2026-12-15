@@ -21,7 +21,7 @@ the map `θ♮ : S^♮ → R^♮` induced by restriction of scalars twisted by m
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.FilteredDerived
+open CategoryTheory _root_.Stacks.CategoryTheory.FilteredDerived
 
 universe u
 

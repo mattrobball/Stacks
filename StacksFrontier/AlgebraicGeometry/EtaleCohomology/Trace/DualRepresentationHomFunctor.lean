@@ -28,13 +28,15 @@ projective `Λ`-modules. This is the functor `Φ'` of Step 7 of the proof of
 * `MonoidAlgebra.homFunctorRegularEquiv`: `Hom_{A[H]}(N^∨, A[H]) ≅ N` as `Λ`-modules.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Finset
+open _root_.CategoryTheory _root_.Finset
 
 universe w
 
 namespace MonoidAlgebra
+open scoped _root_.MonoidAlgebra
 
 variable {A : Type} [CommRing A] {H : Type} [Group H] [Fintype H] {Λ : Type} [Ring Λ]
   [Algebra A Λ] {N : Type w} [AddCommGroup N] [Module Λ N] [Module A N] [IsScalarTower A Λ N]
@@ -78,8 +80,8 @@ def dualRepRightMul (l : Λ) :
     | single h a =>
       apply (DualRep.equiv (restrictRep (A := A) ρ)).injective
       ext y
-      change DualRep.equiv _ (single h a • φ) (l • y) =
-        DualRep.equiv _ (single h a •
+      change DualRep.equiv _ (MonoidAlgebra.single h a • φ) (l • y) =
+        DualRep.equiv _ (MonoidAlgebra.single h a •
           (DualRep.equiv _).symm ((DualRep.equiv _ φ).comp (lsmulA (A := A) (N := N) l))) y
       rw [single_smul_dualRep, single_smul_dualRep]
       change a * DualRep.equiv _ φ ((ρ h⁻¹) (l • y)) = a * DualRep.equiv _ φ (l • (ρ h⁻¹) y)
@@ -139,14 +141,14 @@ def homFunctorRegularMap :
       (dualRepHom (restrictRep (A := A) ρ) y))
   map_add' y y' := by
     refine ModuleCat.hom_ext (LinearMap.ext fun φ => ULift.ext ?_)
-    change ∑ g : H, single g (DualRep.equiv _ φ ((ρ g) (y + y'))) =
-      ∑ g : H, single g (DualRep.equiv _ φ ((ρ g) y)) +
-        ∑ g : H, single g (DualRep.equiv _ φ ((ρ g) y'))
-    simp only [map_add, single_add, sum_add_distrib]
+    change ∑ g : H, MonoidAlgebra.single g (DualRep.equiv _ φ ((ρ g) (y + y'))) =
+      ∑ g : H, MonoidAlgebra.single g (DualRep.equiv _ φ ((ρ g) y)) +
+        ∑ g : H, MonoidAlgebra.single g (DualRep.equiv _ φ ((ρ g) y'))
+    simp only [map_add, MonoidAlgebra.single_add, sum_add_distrib]
   map_smul' l y := by
     refine ModuleCat.hom_ext (LinearMap.ext fun φ => ULift.ext ?_)
-    change ∑ g : H, single g (DualRep.equiv _ φ ((ρ g) (l • y))) =
-      ∑ g : H, single g (DualRep.equiv _ (dualRepRightMul (A := A) ρ l φ) ((ρ g) y))
+    change ∑ g : H, MonoidAlgebra.single g (DualRep.equiv _ φ ((ρ g) (l • y))) =
+      ∑ g : H, MonoidAlgebra.single g (DualRep.equiv _ (dualRepRightMul (A := A) ρ l φ) ((ρ g) y))
     simp only [dualRepRightMul_apply, map_smul]
 
 /-- **`Hom_{A[H]}(N^∨, A[H]) ≅ N` as `Λ`-modules**, for `A = ℤ/n` and `N` finite. -/
@@ -242,7 +244,7 @@ theorem dualRepRightAction_algebraMap (a : A) :
   ext y
   change DualRep.equiv _ φ (algebraMap A Λ a • y) =
     DualRep.equiv (restrictRep (A := A) ρ)
-      (single (1 : H) a • (φ : DualRep (restrictRep (A := A) ρ))) y
+      (MonoidAlgebra.single (1 : H) a • (φ : DualRep (restrictRep (A := A) ρ))) y
   refine Eq.trans ?_ (single_smul_dualRep (restrictRep (A := A) ρ) (1 : H) a
     (show DualRep (restrictRep (A := A) ρ) from φ) y).symm
   rw [inv_one, map_one, one_apply_eq_self, algebraMap_smul, map_smul, smul_eq_mul]
@@ -270,3 +272,4 @@ theorem moduleFinite_dualRepModule {n : ℕ} [NeZero n] {Λ : Type} [Ring Λ] [A
 end MonoidAlgebra
 
 end
+end Stacks

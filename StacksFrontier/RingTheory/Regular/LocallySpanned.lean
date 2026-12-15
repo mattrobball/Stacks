@@ -43,9 +43,11 @@ list-based one, the form used for ideal sheaves.
 * [Stacks Project, Definition 10.69.1 (Tag 07CV)](https://stacks.math.columbia.edu/tag/07CV)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Ideal
+open scoped _root_.Ideal
 
 universe u
 
@@ -67,13 +69,13 @@ def IsLocallySpannedBy (Seq : ∀ {A : Type u} [CommRing A] {r : ℕ}, (Fin r �
 /-- **Part (2) of Stacks tag 07CV is an instance of the scheme.** A Koszul-regular ideal is one
 locally spanned by a Koszul-regular family. -/
 theorem isKoszulRegular_iff_isLocallySpannedBy (I : Ideal R) :
-    I.IsKoszulRegular ↔ I.IsLocallySpannedBy (fun f => Koszul.IsKoszulRegular f) :=
+    (IsKoszulRegular I) ↔ (Stacks.Ideal.IsLocallySpannedBy (I := I) (fun f => Koszul.IsKoszulRegular f)) :=
   Iff.rfl
 
 /-- **Part (3) of Stacks tag 07CV is an instance of the scheme.** An `H₁`-regular ideal is one
 locally spanned by an `H₁`-regular family. -/
 theorem isH1Regular_iff_isLocallySpannedBy (I : Ideal R) :
-    I.IsH1Regular ↔ I.IsLocallySpannedBy (fun f => Koszul.IsH1Regular f) :=
+    (IsH1Regular I) ↔ (Stacks.Ideal.IsLocallySpannedBy (I := I) (fun f => Koszul.IsH1Regular f)) :=
   Iff.rfl
 
 /-- **Part (4) of Stacks tag 07CV is an instance of the scheme.** A quasi-regular ideal is one
@@ -82,8 +84,8 @@ quasi-regularity of a finite family agree by
 `Quasiregular.isQuasiregularSeq_iff_isQuasiRegular`. -/
 theorem isQuasiregularIdeal_iff_isLocallySpannedBy (I : Ideal R) :
     Quasiregular.IsQuasiregularIdeal I ↔
-      I.IsLocallySpannedBy
-        (fun {A} _ _ f => RingTheory.Sequence.IsQuasiRegular A (List.ofFn f)) := by
+      (Stacks.Ideal.IsLocallySpannedBy (I := I)
+        (fun {A} _ _ f => RingTheory.Sequence.IsQuasiRegular A (List.ofFn f))) := by
   refine forall_congr' fun p => imp_congr_right fun _ => ?_
   exact exists_congr fun g => and_congr_right fun _ => exists_congr fun r =>
     exists_congr fun f =>
@@ -92,3 +94,4 @@ theorem isQuasiregularIdeal_iff_isLocallySpannedBy (I : Ideal R) :
 end Ideal
 
 end
+end Stacks

@@ -96,17 +96,19 @@ Tag 03BS part (4) — it is supplied by
 * [Stacks Project, Tag 06NH](https://stacks.math.columbia.edu/tag/06NH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S`, given directly: instance search for
 them times out under Lean v4.35.0. -/
@@ -170,7 +172,7 @@ theorem codimensionZero_mem_schematicLocus_of_affineQuasiCompactEtaleAtlas
   obtain ⟨A, q, hAaff, hqc, hqsurj, hqetale⟩ := hatlas
   have hA : IsAlgebraicSpace B S hS (yoneda.obj A) := isAlgebraicSpace_yoneda B S hS A
   have hq : IsEtale B S hS q := (isEtale_iff_presheaf_of_yoneda B S hS q).mpr hqetale
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj A) := hAaff
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A) := hAaff
   -- `q` is quasi-separated and of finite type
   have hqqs : IsQuasiSeparated B S hS q :=
     isQuasiSeparated_of_isSeparated B S hS
@@ -179,7 +181,7 @@ theorem codimensionZero_mem_schematicLocus_of_affineQuasiCompactEtaleAtlas
   -- the field fibre of `q` above `x` is finite, `q` being locally quasi-finite
   obtain ⟨p, hp⟩ := Quot.exists_rep x
   have hfield : Set.Finite (Set.univ : Set (points B S hS
-      (pullback q (yonedaEquiv.symm p.value)))) :=
+      (Limits.pullback q (yonedaEquiv.symm p.value)))) :=
     (finite_fieldFiber_iff_quasiFiniteAt_fiber B S hS hA hX q hqqs hqft x p hp).mpr
       fun w _ ↦ isQuasiFiniteAt_of_isLocallyQuasiFinite B S hS hA
         (isLocallyQuasiFinite_of_isEtale B S hS hX hq) w
@@ -199,9 +201,9 @@ theorem codimensionZero_mem_schematicLocus_of_affineQuasiCompactEtaleAtlas
       ((BigFppfOver.toScheme B S hS).map t)
   -- the chart is finite, étale and surjective
   have hNalg : IsAlgebraicSpace B S hS (yoneda.obj N) := isAlgebraicSpace_yoneda B S hS N
-  have hPalg : IsAlgebraicSpace B S hS (pullback q V.ι) :=
+  have hPalg : IsAlgebraicSpace B S hS (Limits.pullback q V.ι) :=
     isAlgebraicSpace_pullback B S hS q V.ι hA hV.1 hX
-  let e : yoneda.obj N ≅ pullback q V.ι :=
+  let e : yoneda.obj N ≅ Limits.pullback q V.ι :=
     sq.flip.isoIsPullback _ _ (IsPullback.of_hasPullback q V.ι)
   have hea : e.hom ≫ pullback.snd q V.ι = a :=
     sq.flip.isoIsPullback_hom_snd _ _ (IsPullback.of_hasPullback q V.ι)
@@ -212,11 +214,11 @@ theorem codimensionZero_mem_schematicLocus_of_affineQuasiCompactEtaleAtlas
     rw [hea] at ha
     exact ⟨ha.rep, ha⟩
   have hEbc : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   have hSbc : (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   have haetale : IsEtale B S hS a :=
@@ -285,7 +287,7 @@ containment `hZ` of the terminal scheme in the site is the argument of that abso
 holds in every big fppf site, by `AlgebraicGeometry.BigFppfSite.contains_terminal`. -/
 @[stacks 06NH]
 theorem exists_denseRange_isRepresentable_isOpenSubspace_codimensionZero
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (hqs : IsAbsolutelyZariskiLocallyQuasiSeparated B S hS hZ F) :
     ∃ G : Subfunctor F, IsOpenSubspace B S hS G ∧ G.toFunctor.IsRepresentable ∧
@@ -307,7 +309,7 @@ the codimension-zero clause of Tag 06NH which carries such a generic point into 
 locus is `codimensionZero_mem_schematicLocus_of_isZariskiLocallyQuasiSeparated` above. -/
 @[stacks 0ADC "the final statement"]
 theorem exists_isRepresentable_isOpenSubspace_mem_range_of_mem_genericPoints
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ F)
     (x : points B S hS F) (hx : x ∈ genericPoints (points B S hS F)) :
@@ -324,3 +326,4 @@ theorem exists_isRepresentable_isOpenSubspace_mem_range_of_mem_genericPoints
 end AlgebraicGeometry.Space
 
 end
+end Stacks

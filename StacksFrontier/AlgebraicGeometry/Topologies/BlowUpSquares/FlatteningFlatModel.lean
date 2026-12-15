@@ -76,9 +76,10 @@ quasi-compact open — rather than over the models of one particular pair `(f, V
 * [Stacks Project, Tag 0EVF](https://stacks.math.columbia.edu/tag/0EVF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -92,23 +93,24 @@ private theorem CategoryTheory.IsPullback.lift_of_comp_eq {C : Type*} [Category 
   rwa [pullback.lift_snd, hst]
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The source of a morphism of finite presentation to a Noetherian scheme is Noetherian. -/
-private theorem isNoetherian_of_finitePresentation {X Y : Scheme.{u}} [IsNoetherian Y] (f : X ⟶ Y)
-    (hf : FinitePresentation f) : IsNoetherian X := by
+private theorem isNoetherian_of_finitePresentation {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y)
+    (hf : FinitePresentation f) : AlgebraicGeometry.IsNoetherian X := by
   have := hf.locallyOfFinitePresentation
   have := hf.quasiCompact
-  have := LocallyOfFiniteType.isLocallyNoetherian f
-  have := QuasiCompact.compactSpace_of_compactSpace f
+  have := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
   exact ⟨⟩
 
 /-- A base-change-stable property of the projection out of `X ×_Y V` holds for `f ∣_ V`. -/
-private theorem morphismRestrict_of_pullback_snd {P : MorphismProperty Scheme.{u}}
-    [P.IsStableUnderBaseChange] {X Y : Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens)
+private theorem morphismRestrict_of_pullback_snd {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    [P.IsStableUnderBaseChange] {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens)
     (h : P (pullback.snd f V.ι)) : P (f ∣_ V) := by
   have := MorphismProperty.IsStableUnderBaseChange.respectsIso (P := P)
-  rwa [← MorphismProperty.cancel_left_of_respectsIso P (pullbackRestrictIsoRestrict f V).hom,
-    pullbackRestrictIsoRestrict_hom_morphismRestrict]
+  rwa [← MorphismProperty.cancel_left_of_respectsIso P (AlgebraicGeometry.pullbackRestrictIsoRestrict f V).hom,
+    AlgebraicGeometry.pullbackRestrictIsoRestrict_hom_morphismRestrict]
 
 /-- **The affine case of the flatness assertion of Stacks tag 0815, over a Noetherian base.**
 For every Noetherian scheme `Y₀`, every morphism of finite presentation `f₀ : X₀ ⟶ Y₀` and every
@@ -120,9 +122,9 @@ induction on the maximum fibre-support dimension takes place over affines, and `
 finite presentation and flat over `V₀` are two of the five hypotheses it consumes — so carrying
 this is carrying that case, and nothing more. -/
 def NoetherianAffineChartFlatteningCentre : Prop :=
-  ∀ {X₀ Y₀ : Scheme.{u}} (f₀ : X₀ ⟶ Y₀) (V₀ : Y₀.Opens), IsNoetherian Y₀ →
-    FinitePresentation f₀ → IsCompact (V₀ : Set Y₀) → Flat (f₀ ∣_ V₀) →
-      AffineChartFlatteningCentre f₀ X₀.unitModule V₀
+  ∀ {X₀ Y₀ : AlgebraicGeometry.Scheme.{u}} (f₀ : X₀ ⟶ Y₀) (V₀ : Y₀.Opens), AlgebraicGeometry.IsNoetherian Y₀ →
+    FinitePresentation f₀ → IsCompact (V₀ : Set Y₀) → AlgebraicGeometry.Flat (f₀ ∣_ V₀) →
+      AffineChartFlatteningCentre f₀ (AlgebraicGeometry.Scheme.unitModule X₀) V₀
 
 /-- **Absolute Noetherian approximation of a finitely presented morphism flat over a
 quasi-compact open.** A morphism of finite presentation `f : X ⟶ Y` over a quasi-compact and
@@ -135,41 +137,41 @@ These are steps (3)-(6) of the Stacks proof of tag 0EVC. Steps (3)-(5) are
 moves the model to a later stage of the inverse system: step (6) is Stacks tag 04AI, in the form
 `AlgebraicGeometry.exists_flat_morphismRestrict_of_limit`, which descends the flatness of
 `f ∣_ V` to some stage later than the one at which `f` and `V` first descend. -/
-theorem exists_isNoetherian_model_of_finitePresentation_of_flat {X Y : Scheme.{u}}
+theorem exists_isNoetherian_model_of_finitePresentation_of_flat {X Y : AlgebraicGeometry.Scheme.{u}}
     [CompactSpace Y] [QuasiSeparatedSpace Y] (f : X ⟶ Y) (hf : FinitePresentation f)
-    (V : Y.Opens) (hV : IsCompact (V : Set Y)) (hflat : Flat (f ∣_ V)) :
-    ∃ (Y₀ X₀ : Scheme.{u}) (f₀ : X₀ ⟶ Y₀) (V₀ : Y₀.Opens) (p : Y ⟶ Y₀) (x : X ⟶ X₀),
-      IsNoetherian Y₀ ∧ FinitePresentation f₀ ∧ IsCompact (V₀ : Set Y₀) ∧
-        IsPullback x f f₀ p ∧ p ⁻¹ᵁ V₀ = V ∧ Flat (f₀ ∣_ V₀) := by
+    (V : Y.Opens) (hV : IsCompact (V : Set Y)) (hflat : AlgebraicGeometry.Flat (f ∣_ V)) :
+    ∃ (Y₀ X₀ : AlgebraicGeometry.Scheme.{u}) (f₀ : X₀ ⟶ Y₀) (V₀ : Y₀.Opens) (p : Y ⟶ Y₀) (x : X ⟶ X₀),
+      AlgebraicGeometry.IsNoetherian Y₀ ∧ FinitePresentation f₀ ∧ IsCompact (V₀ : Set Y₀) ∧
+        IsPullback x f f₀ p ∧ p ⁻¹ᵁ V₀ = V ∧ AlgebraicGeometry.Flat (f₀ ∣_ V₀) := by
   obtain ⟨I, hI, hIne, hIdir, D, c, haff, hlft, hqc, ⟨hc⟩, hpt⟩ := exists_isLimit_finiteType Y
   let _ := hI
   have := hIne
   have := hIdir
   subst hpt
-  have : ∀ {i j : Iᵒᵖ} (v : i ⟶ j), IsAffineHom (D.map v) := haff
-  have hnoeth : ∀ i : Iᵒᵖ, IsNoetherian (D.obj i) := fun i ↦
+  have : ∀ {i j : Iᵒᵖ} (v : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map v) := haff
+  have hnoeth : ∀ i : Iᵒᵖ, AlgebraicGeometry.IsNoetherian (D.obj i) := fun i ↦
     isNoetherian_of_locallyOfFiniteType_terminalFrom (D.obj i) (hlft i) (hqc i)
   have : ∀ i : Iᵒᵖ, CompactSpace (D.obj i) := fun i ↦ have := hnoeth i; inferInstance
   have : ∀ i : Iᵒᵖ, QuasiSeparatedSpace (D.obj i) := fun i ↦ have := hnoeth i; inferInstance
   obtain ⟨i₀, Z₀, p₀, g₀, hfp₀, hpb₀⟩ :=
     LimitDescent.exists_isPullback_of_finitePresentation_of_essentiallySmall D c hc f hf
-  obtain ⟨i₁, V₁, -, hV₁⟩ := exists_preimage_eq D c hc V hV
+  obtain ⟨i₁, V₁, -, hV₁⟩ := AlgebraicGeometry.exists_preimage_eq D c hc V hV
   obtain ⟨k, u, v, -⟩ := IsCofilteredOrEmpty.cone_objs i₀ i₁
   have hnk := hnoeth k
   -- The model of `(f, V)` at the common stage `k`, as in steps (3)-(5).
   have hwk : (f ≫ c.π.app k) ≫ D.map u = g₀ ≫ p₀ := by rw [Category.assoc, c.w u, hpb₀.w]
   have hsqk : IsPullback (pullback.lift (f ≫ c.π.app k) g₀ hwk) f
       (pullback.fst (D.map u) p₀) (c.π.app k) :=
-    hpb₀.lift_of_comp_eq (c.w u) hwk
+    (CategoryTheory.IsPullback.lift_of_comp_eq hpb₀ (c.w u) hwk)
   have hprek : c.π.app k ⁻¹ᵁ (D.map v ⁻¹ᵁ V₁) = V := by
     rwa [show c.π.app k ⁻¹ᵁ D.map v ⁻¹ᵁ V₁ = c.π.app i₁ ⁻¹ᵁ V₁ from congr($(c.w v) ⁻¹ᵁ V₁)]
   have hfpk : FinitePresentation (pullback.fst (D.map u) p₀) :=
     finitePresentation_pullback_fst p₀ (D.map u) hfp₀
   -- The stage `k` is Noetherian, so the model and the two opens are Noetherian too; this is what
   -- tag 04AI asks of its data.
-  have : LocallyOfFinitePresentation (pullback.fst (D.map u) p₀) :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (pullback.fst (D.map u) p₀) :=
     hfpk.locallyOfFinitePresentation
-  have : IsNoetherian (pullback (D.map u) p₀) :=
+  have : AlgebraicGeometry.IsNoetherian (Limits.pullback (D.map u) p₀) :=
     isNoetherian_of_finitePresentation (pullback.fst (D.map u) p₀) hfpk
   have : CompactSpace (pullback.fst (D.map u) p₀ ⁻¹ᵁ (D.map v ⁻¹ᵁ V₁)).toScheme :=
     isCompact_iff_compactSpace.mp (NoetherianSpace.isCompact _)
@@ -182,11 +184,11 @@ theorem exists_isNoetherian_model_of_finitePresentation_of_flat {X Y : Scheme.{u
   have hwi : (f ≫ c.π.app i) ≫ D.map g =
       pullback.lift (f ≫ c.π.app k) g₀ hwk ≫ pullback.fst (D.map u) p₀ := by
     rw [Category.assoc, c.w g, pullback.lift_fst]
-  refine ⟨D.obj i, pullback (D.map g) (pullback.fst (D.map u) p₀),
+  refine ⟨D.obj i, Limits.pullback (D.map g) (pullback.fst (D.map u) p₀),
     pullback.fst (D.map g) (pullback.fst (D.map u) p₀), D.map g ⁻¹ᵁ (D.map v ⁻¹ᵁ V₁),
     c.π.app i, pullback.lift (f ≫ c.π.app i) (pullback.lift (f ≫ c.π.app k) g₀ hwk) hwi,
     hni, finitePresentation_pullback_fst (pullback.fst (D.map u) p₀) (D.map g) hfpk,
-    NoetherianSpace.isCompact _, hsqk.lift_of_comp_eq (c.w g) hwi, ?_, hgflat⟩
+    NoetherianSpace.isCompact _, (CategoryTheory.IsPullback.lift_of_comp_eq hsqk (c.w g) hwi), ?_, hgflat⟩
   rwa [show c.π.app i ⁻¹ᵁ D.map g ⁻¹ᵁ (D.map v ⁻¹ᵁ V₁) = c.π.app k ⁻¹ᵁ (D.map v ⁻¹ᵁ V₁) from
     congr($(c.w g) ⁻¹ᵁ (D.map v ⁻¹ᵁ V₁))]
 
@@ -211,9 +213,9 @@ argument `AlgebraicGeometry.NoetherianAffineChartFlatteningCentre`;
 `AlgebraicGeometry.hasFlatAlmostBlowUpSquarePair_of_affineCase` is this statement with that proof
 supplied.
 -/
-theorem hasFlatAlmostBlowUpSquarePair_of_flat_of_noetherianAffineChart {X Y : Scheme.{u}}
+theorem hasFlatAlmostBlowUpSquarePair_of_flat_of_noetherianAffineChart {X Y : AlgebraicGeometry.Scheme.{u}}
     [CompactSpace Y] [QuasiSeparatedSpace Y] (f : X ⟶ Y) (hf : FinitePresentation f) (V : Y.Opens)
-    (hV : IsCompact (V : Set Y)) (hflat : Flat (f ∣_ V))
+    (hV : IsCompact (V : Set Y)) (hflat : AlgebraicGeometry.Flat (f ∣_ V))
     (H : NoetherianAffineChartFlatteningCentre.{u}) :
     HasFlatAlmostBlowUpSquarePair f V := by
   obtain ⟨Y₀, X₀, f₀, V₀, p, x, hnoeth, hfp₀, hV₀, hsq, rfl, hflat₀⟩ :=
@@ -229,13 +231,13 @@ the restriction `f ∣_ V`. The two agree up to the isomorphism
 
 This is the shape in which the converse direction of Stacks tag 0EVF asks for the tag; see
 `AlgebraicGeometry.FinitePresentationHasAlmostBlowUpFlattening`. -/
-theorem hasFlatAlmostBlowUpSquarePair_of_flat_pullback {X Y : Scheme.{u}} [CompactSpace Y]
+theorem hasFlatAlmostBlowUpSquarePair_of_flat_pullback {X Y : AlgebraicGeometry.Scheme.{u}} [CompactSpace Y]
     [QuasiSeparatedSpace Y] (f : X ⟶ Y) (hf : FinitePresentation f) (V : Y.Opens)
-    (hV : IsCompact (V : Set Y)) (hflat : Flat (pullback.snd f V.ι))
+    (hV : IsCompact (V : Set Y)) (hflat : AlgebraicGeometry.Flat (pullback.snd f V.ι))
     (H : NoetherianAffineChartFlatteningCentre.{u}) :
     HasFlatAlmostBlowUpSquarePair f V := by
   exact hasFlatAlmostBlowUpSquarePair_of_flat_of_noetherianAffineChart f hf V hV
-    (morphismRestrict_of_pullback_snd (P := @Flat) f V hflat) H
+    (morphismRestrict_of_pullback_snd (P := @AlgebraicGeometry.Flat) f V hflat) H
 
 /-- **The affine case of [Stacks, Tag 0815] gives its Noetherian form.**
 `AlgebraicGeometry.NoetherianAffineChartFlatteningCentre` asks for the hypothesis-free
@@ -255,7 +257,7 @@ theorem NoetherianAffineChartFlatteningCentre.of_affineCase :
   have := hfp.locallyOfFinitePresentation
   have := hfp.quasiCompact
   exact AffineChartFlatteningCentre.of_affineCase f₀ V₀ hV₀ hflat
-    (morphismRestrict_of_pullback_snd (P := @LocallyOfFinitePresentation) f₀ V₀ inferInstance)
+    (morphismRestrict_of_pullback_snd (P := @AlgebraicGeometry.LocallyOfFinitePresentation) f₀ V₀ inferInstance)
 
 /-- **Stacks Project, Tag 0EVC.** Let `Y` be a quasi-compact and quasi-separated scheme, let
 `f : X ⟶ Y` be of finite presentation and let `V ⊆ Y` be a quasi-compact open such that
@@ -280,9 +282,9 @@ applied at the model at all, its own hypothesis (5) being exactly that flatness.
 
 The tag is registered on `AlgebraicGeometry.hasFlatAlmostBlowUpSquarePair_of_flat`, which proves
 the same statement with the flatness read for the projection `X ×_Y V ⟶ V`. -/
-theorem hasFlatAlmostBlowUpSquarePair_of_affineCase {X Y : Scheme.{u}} [CompactSpace Y]
+theorem hasFlatAlmostBlowUpSquarePair_of_affineCase {X Y : AlgebraicGeometry.Scheme.{u}} [CompactSpace Y]
     [QuasiSeparatedSpace Y] (f : X ⟶ Y) (hf : FinitePresentation f) (V : Y.Opens)
-    (hV : IsCompact (V : Set Y)) (hflat : Flat (f ∣_ V)) :
+    (hV : IsCompact (V : Set Y)) (hflat : AlgebraicGeometry.Flat (f ∣_ V)) :
     HasFlatAlmostBlowUpSquarePair f V :=
   hasFlatAlmostBlowUpSquarePair_of_flat_of_noetherianAffineChart f hf V hV hflat
     NoetherianAffineChartFlatteningCentre.of_affineCase
@@ -290,3 +292,4 @@ theorem hasFlatAlmostBlowUpSquarePair_of_affineCase {X Y : Scheme.{u}} [CompactS
 end AlgebraicGeometry
 
 end
+end Stacks

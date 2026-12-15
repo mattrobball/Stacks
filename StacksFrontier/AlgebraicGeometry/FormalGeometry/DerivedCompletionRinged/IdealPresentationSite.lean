@@ -103,13 +103,15 @@ generators, not that map.
 * [Stacks Project, Tag 099D](https://stacks.math.columbia.edu/tag/099D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 section SpanAt
 
@@ -119,14 +121,14 @@ variable {X : RingedSite.{u, v, w}}
 at an arrow `p : V ⟶ U`.** This is `AlgebraicGeometry.RingedSite.sectionSpan` on the slice site
 over `U`, at the object `p`, with its type written as an ideal of `𝒪(V)`. -/
 def spanAt {U : X.C} {r : ℕ}
-    (gen : Fin r → Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{w}))
+    (gen : Fin r → CategoryTheory.Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{w}))
     {V : X.C} (p : V ⟶ U) : Ideal (X.O.obj.obj (op V)) :=
   Ideal.span (Set.range fun i ↦ globalSectionVal (gen i) (op (Over.mk p)))
 
 /-- `AlgebraicGeometry.RingedSite.spanAt gen p` is `AlgebraicGeometry.RingedSite.sectionSpan gen`
 on the slice site over `U`, at the object `p`. -/
 theorem spanAt_eq_sectionSpan {U : X.C} {r : ℕ}
-    (gen : Fin r → Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{w}))
+    (gen : Fin r → CategoryTheory.Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{w}))
     {V : X.C} (p : V ⟶ U) :
     spanAt gen p = sectionSpan (X := X.over U) gen (op (Over.mk p)) := rfl
 
@@ -139,7 +141,7 @@ theorem overMap_obj_mk {U W V : X.C} (p : W ⟶ U) (a : V ⟶ W) :
 span of `AlgebraicGeometry.RingedSite.overGlobalSectionRestrict p ∘ gen` at `a` is the span of
 `gen` at `a ≫ p`. -/
 theorem spanAt_overGlobalSectionRestrict {U W : X.C} {r : ℕ}
-    (gen : Fin r → Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{w}))
+    (gen : Fin r → CategoryTheory.Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{w}))
     (p : W ⟶ U) {V : X.C} (a : V ⟶ W) :
     spanAt (fun i ↦ overGlobalSectionRestrict p (gen i)) a = spanAt gen (a ≫ p) := by
   unfold spanAt
@@ -150,7 +152,7 @@ theorem spanAt_overGlobalSectionRestrict {U W : X.C} {r : ℕ}
 `AlgebraicGeometry.RingedSite.sectionSpan_map_eq` on the slice site over `U`, read through
 `AlgebraicGeometry.RingedSite.spanAt`. -/
 theorem spanAt_comp {U : X.C} {r : ℕ}
-    (gen : Fin r → Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{w}))
+    (gen : Fin r → CategoryTheory.Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{w}))
     {V V' : X.C} (b : V ⟶ U) (a : V' ⟶ V) :
     spanAt gen (a ≫ b) = Ideal.map (X.O.obj.map a.op).hom (spanAt gen b) :=
   sectionSpan_map_eq (X := X.over U) gen
@@ -160,7 +162,7 @@ theorem spanAt_comp {U : X.C} {r : ℕ}
 `AlgebraicGeometry.RingedSite.sectionSpan_map_eq` on the slice site over `U`, read through
 `AlgebraicGeometry.RingedSite.spanAt`. -/
 theorem spanAt_eq_map_spanAt {U : X.C} {r : ℕ}
-    (gen : Fin r → Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{w}))
+    (gen : Fin r → CategoryTheory.Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{w}))
     {V : X.C} (p : V ⟶ U) :
     spanAt gen p = Ideal.map (X.O.obj.map p.op).hom (spanAt gen (𝟙 U)) :=
   sectionSpan_map_eq (X := X.over U) gen
@@ -186,7 +188,7 @@ structure IdealPres where
   /-- The number of generators. -/
   r : ℕ
   /-- The generators, as global sections of the structure sheaf of the slice site. -/
-  gen : Fin r → Presheaf.globalSections ((X.over obj).O.obj ⋙ forget CommRingCat.{w})
+  gen : Fin r → CategoryTheory.Presheaf.globalSections ((X.over obj).O.obj ⋙ forget CommRingCat.{w})
   /-- They generate `ℐ|_U`. -/
   spec : overIdeal 𝓘 obj = generatedIdealSheaf gen
 
@@ -308,7 +310,7 @@ theorem exists_sieve_spanAt_eq (P Q : IdealPres 𝓘) (h : P.obj ⟶ Q.obj) :
     ∃ S : Sieve P.obj, S ∈ X.J P.obj ∧
       ∀ ⦃V : X.C⦄ (b : V ⟶ P.obj), S.arrows b → spanAt P.gen b = spanAt Q.gen (b ≫ h) := by
   classical
-  let g : Fin Q.r → Presheaf.globalSections ((X.over P.obj).O.obj ⋙ forget CommRingCat.{w}) :=
+  let g : Fin Q.r → CategoryTheory.Presheaf.globalSections ((X.over P.obj).O.obj ⋙ forget CommRingCat.{w}) :=
     fun i ↦ overGlobalSectionRestrict h (Q.gen i)
   have heq : generatedIdealSheaf P.gen = generatedIdealSheaf g :=
     P.spec.symm.trans (overIdeal_eq_generatedIdealSheaf_overGlobalSectionRestrict 𝓘 h Q.spec)
@@ -511,3 +513,4 @@ end Slice
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

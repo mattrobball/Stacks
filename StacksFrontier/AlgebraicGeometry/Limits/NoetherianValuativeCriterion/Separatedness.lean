@@ -61,29 +61,31 @@ elaboration has to see all of them at once.
 * [Stacks Project, Tag 0207](https://stacks.math.columbia.edu/tag/0207)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- At a point of an integral scheme other than the generic point the local ring is not a
 field: otherwise the canonical map from the local ring to the function field would carry the
 closed point of the function field to that point as well as to the generic point. -/
 private theorem not_isField_stalk_of_ne_genericPoint
-    {Z : Scheme.{u}} [IsIntegral Z] (y : Z) (hy : y ≠ genericPoint Z) :
+    {Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Z] (y : Z) (hy : y ≠ genericPoint Z) :
     ¬ IsField (Z.presheaf.stalk y) := by
   intro hfield
   let R := Z.presheaf.stalk y
   let K := Z.functionField
   let : Field R := hfield.toField
-  have hspec := Scheme.SpecMap_stalkSpecializes_fromSpecStalk
+  have hspec := AlgebraicGeometry.Scheme.SpecMap_stalkSpecializes_fromSpecStalk
     (X := Z) ((genericPoint_spec Z).specializes (Set.mem_univ y))
   have heval := congrArg
-    (fun g : Spec (.of K) ⟶ Z => g (IsLocalRing.closedPoint K)) hspec
-  have hmap : Spec.map (CommRingCat.ofHom (algebraMap R K))
+    (fun g : AlgebraicGeometry.Spec (.of K) ⟶ Z => g (IsLocalRing.closedPoint K)) hspec
+  have hmap : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K))
       (IsLocalRing.closedPoint K) = IsLocalRing.closedPoint R := by
     apply PrimeSpectrum.ext
     change (IsLocalRing.maximalIdeal K).comap (algebraMap R K) =
@@ -92,26 +94,26 @@ private theorem not_isField_stalk_of_ne_genericPoint
       IsLocalRing.isField_iff_maximalIdeal_eq.mp hfield]
     simp
   change Z.fromSpecStalk y
-    (Spec.map (CommRingCat.ofHom (algebraMap R K)) (IsLocalRing.closedPoint K)) =
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) (IsLocalRing.closedPoint K)) =
       Z.fromSpecStalk (genericPoint Z) (IsLocalRing.closedPoint K) at heval
-  rw [hmap, Scheme.fromSpecStalk_closedPoint, Scheme.fromSpecStalk_closedPoint] at heval
+  rw [hmap, AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint, AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint] at heval
   exact hy heval
 
 /-- The local ring at a non-generic point of an integral locally Noetherian scheme is dominated
 by a discrete valuation subring of the function field, and the spectrum of that subring maps to
 the scheme compatibly with the canonical map out of the spectrum of the local ring. -/
 private theorem exists_isDiscreteValuationRing_subalgebra_of_ne_genericPoint
-    {Z : Scheme.{u}} [IsIntegral Z] [IsLocallyNoetherian Z] (y : Z)
+    {Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Z] [AlgebraicGeometry.IsLocallyNoetherian Z] (y : Z)
     (hy : y ≠ genericPoint Z) :
     ∃ (A : Subalgebra (Z.presheaf.stalk y) Z.functionField),
       ∃ (hA : IsDiscreteValuationRing A),
         IsFractionRing A Z.functionField ∧
           IsLocalHom (algebraMap (Z.presheaf.stalk y) A) ∧
-          ∃ (i : Spec (.of A) ⟶ Z),
+          ∃ (i : AlgebraicGeometry.Spec (.of A) ⟶ Z),
             i (@IsLocalRing.closedPoint A _
                 (@IsDiscreteValuationRing.toIsLocalRing A _ _ hA)) = y ∧
-            Spec.map (CommRingCat.ofHom A.subtype) ≫ i =
-              Spec.map (CommRingCat.ofHom (algebraMap
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom A.subtype) ≫ i =
+              AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap
                 (Z.presheaf.stalk y) Z.functionField)) ≫ Z.fromSpecStalk y := by
   obtain ⟨A, hA, hAK, hlocal⟩ : ∃ A : Subalgebra (Z.presheaf.stalk y) Z.functionField,
       IsDiscreteValuationRing A ∧ IsFractionRing A Z.functionField ∧
@@ -120,8 +122,8 @@ private theorem exists_isDiscreteValuationRing_subalgebra_of_ne_genericPoint
       (not_isField_stalk_of_ne_genericPoint y hy)
   have : IsDiscreteValuationRing A := hA
   have : IsLocalHom (algebraMap (Z.presheaf.stalk y) A) := hlocal
-  let i : Spec (.of A) ⟶ Z :=
-    Spec.map (CommRingCat.ofHom (algebraMap (Z.presheaf.stalk y) A)) ≫
+  let i : AlgebraicGeometry.Spec (.of A) ⟶ Z :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (Z.presheaf.stalk y) A)) ≫
       Z.fromSpecStalk y
   let : IsLocalRing A := @IsDiscreteValuationRing.toIsLocalRing A _ _ hA
   have hclosed : i (IsLocalRing.closedPoint A) = y := by
@@ -129,31 +131,31 @@ private theorem exists_isDiscreteValuationRing_subalgebra_of_ne_genericPoint
       (PrimeSpectrum.comap (algebraMap (Z.presheaf.stalk y) A)
         (IsLocalRing.closedPoint A)) = y
     rw [IsLocalRing.comap_closedPoint (algebraMap (Z.presheaf.stalk y) A),
-      Scheme.fromSpecStalk_closedPoint]
+      AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint]
   refine ⟨A, hA, hAK, hlocal, i, hclosed, ?_⟩
   dsimp [i]
-  rw [← Category.assoc, ← Spec.map_comp]
+  rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
   congr 1
 
 /-- A nontrivial specialization in a locally Noetherian scheme is realized by an integral closed
 subscheme whose generic point lies over the specializing point. -/
 private theorem exists_integral_closedImmersion_of_specializes
-    {Y : Scheme.{u}} [IsLocallyNoetherian Y] {t y : Y} (hty : t ⤳ y)
+    {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian Y] {t y : Y} (hty : t ⤳ y)
     (hne : t ≠ y) :
-    ∃ (Z : Scheme) (j : Z ⟶ Y), IsClosedImmersion j ∧ IsIntegral Z ∧
-      IsLocallyNoetherian Z ∧ ∃ (zt zy : Z), j zt = t ∧ j zy = y ∧
+    ∃ (Z : AlgebraicGeometry.Scheme) (j : Z ⟶ Y), AlgebraicGeometry.IsClosedImmersion j ∧ AlgebraicGeometry.IsIntegral Z ∧
+      AlgebraicGeometry.IsLocallyNoetherian Z ∧ ∃ (zt zy : Z), j zt = t ∧ j zy = y ∧
         IsGenericPoint zt Set.univ ∧ zy ≠ zt := by
   classical
   let T : Closeds Y := .closure ({t} : Set Y)
   have hT : IsIrreducible (T : Set Y) := isIrreducible_singleton.closure
   have htT : t ∈ (T : Set Y) := subset_closure (Set.mem_singleton t)
   have hyT : y ∈ (T : Set Y) := specializes_iff_mem_closure.mp hty
-  let I : Y.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal T
-  let Z : Scheme := I.subscheme
+  let I : Y.IdealSheafData := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T
+  let Z : AlgebraicGeometry.Scheme := I.subscheme
   let j : Z ⟶ Y := I.subschemeι
   have hrange : Set.range j = (T : Set Y) := by
-    rw [Scheme.IdealSheafData.range_subschemeι,
-      Scheme.IdealSheafData.coe_support_vanishingIdeal]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι,
+      AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
   obtain ⟨zt, hzt⟩ : t ∈ Set.range j := hrange ▸ htT
   obtain ⟨zy, hzy⟩ : y ∈ Set.range j := hrange ▸ hyT
   let e : Z ≃ₜ T :=
@@ -161,9 +163,9 @@ private theorem exists_integral_closedImmersion_of_specializes
       (j.isClosedEmbedding.isEmbedding.homeomorphImage Set.univ)).trans
       (Homeomorph.setCongr (by simpa only [Set.image_univ] using hrange))
   have : IrreducibleSpace Z := e.irreducibleSpace_iff.mpr (Subtype.irreducibleSpace hT)
-  have : IsReduced Z := Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal T
-  have : IsIntegral Z := isIntegral_of_irreducibleSpace_of_isReduced Z
-  have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian j
+  have : AlgebraicGeometry.IsReduced Z := Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal T
+  have : AlgebraicGeometry.IsIntegral Z := AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced Z
+  have : AlgebraicGeometry.IsLocallyNoetherian Z := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian j
   have hztI : IsGenericPoint zt Set.univ := by
     rw [isGenericPoint_def]
     refine Set.eq_univ_iff_forall.mpr fun w => ?_
@@ -178,31 +180,31 @@ private theorem exists_integral_closedImmersion_of_specializes
 the fraction field are equal. -/
 private theorem eq_of_isAffine_of_specMap_comp_eq
     {A K : Type u} [CommRing A] [Field K] [Algebra A K] [IsFractionRing A K]
-    {U : Scheme.{u}} [IsAffine U] (f g : Spec (.of A) ⟶ U)
-    (hgeneric : Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ f =
-      Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ g) : f = g := by
+    {U : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine U] (f g : AlgebraicGeometry.Spec (.of A) ⟶ U)
+    (hgeneric : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ f =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ g) : f = g := by
   let fS := f ≫ U.isoSpec.hom
   let gS := g ≫ U.isoSpec.hom
-  let φ := Spec.preimage fS
-  let ψ := Spec.preimage gS
-  have hfS : Spec.map φ = fS := Spec.map_preimage fS
-  have hgS : Spec.map ψ = gS := Spec.map_preimage gS
+  let φ := AlgebraicGeometry.Spec.preimage fS
+  let ψ := AlgebraicGeometry.Spec.preimage gS
+  have hfS : AlgebraicGeometry.Spec.map φ = fS := AlgebraicGeometry.Spec.map_preimage fS
+  have hgS : AlgebraicGeometry.Spec.map ψ = gS := AlgebraicGeometry.Spec.map_preimage gS
   have hφψ : φ = ψ := by
     ext r
     have hcomp : φ ≫ CommRingCat.ofHom (algebraMap A K) =
         ψ ≫ CommRingCat.ofHom (algebraMap A K) := by
-      apply Spec.map_injective
+      apply AlgebraicGeometry.Spec.map_injective
       calc
-        Spec.map (φ ≫ CommRingCat.ofHom (algebraMap A K)) =
-            Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ fS := by
-              rw [Spec.map_comp, hfS]
-        _ = Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ gS := by
+        AlgebraicGeometry.Spec.map (φ ≫ CommRingCat.ofHom (algebraMap A K)) =
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ fS := by
+              rw [AlgebraicGeometry.Spec.map_comp, hfS]
+        _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ gS := by
               simpa only [Category.assoc] using congrArg (· ≫ U.isoSpec.hom) hgeneric
-        _ = Spec.map (ψ ≫ CommRingCat.ofHom (algebraMap A K)) := by
-              rw [Spec.map_comp, hgS]
+        _ = AlgebraicGeometry.Spec.map (ψ ≫ CommRingCat.ofHom (algebraMap A K)) := by
+              rw [AlgebraicGeometry.Spec.map_comp, hgS]
     exact IsFractionRing.injective A K
       (congrArg (fun h => h r) (CommRingCat.hom_ext_iff.mp hcomp))
-  exact (cancel_mono U.isoSpec.hom).mp (hfS.symm.trans ((congrArg Spec.map hφψ).trans hgS))
+  exact (cancel_mono U.isoSpec.hom).mp (hfS.symm.trans ((congrArg AlgebraicGeometry.Spec.map hφψ).trans hgS))
 
 /-- Two morphisms out of the spectrum of a local domain which agree at the closed point and
 agree after restriction to the fraction field are equal: both factor through one affine open
@@ -211,37 +213,37 @@ maps, and those agree because the fraction field embedding is injective. -/
 private theorem eq_of_closedPoint_eq_of_specMap_comp_eq
     {A K : Type u} [CommRing A] [IsDomain A] [IsLocalRing A]
     [Field K] [Algebra A K] [IsFractionRing A K]
-    {X : Scheme.{u}} (f g : Spec (.of A) ⟶ X)
+    {X : AlgebraicGeometry.Scheme.{u}} (f g : AlgebraicGeometry.Spec (.of A) ⟶ X)
     (hclosed : f (IsLocalRing.closedPoint A) = g (IsLocalRing.closedPoint A))
-    (hgeneric : Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ f =
-      Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ g) : f = g := by
+    (hgeneric : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ f =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ g) : f = g := by
   classical
   let x := f (IsLocalRing.closedPoint A)
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ := X.isBasis_affineOpens.exists_subset_of_mem_open
     (Set.mem_univ x) isOpen_univ
-  have hrange (k : Spec (.of A) ⟶ X) (hk : k (IsLocalRing.closedPoint A) = x) :
-      Set.range k ⊆ Set.range (Scheme.Opens.ι U) := by
+  have hrange (k : AlgebraicGeometry.Spec (.of A) ⟶ X) (hk : k (IsLocalRing.closedPoint A) = x) :
+      Set.range k ⊆ Set.range (AlgebraicGeometry.Scheme.Opens.ι U) := by
     rintro z ⟨p, rfl⟩
     have hs := (IsLocalRing.specializes_closedPoint p).map k.continuous
     rw [hk] at hs
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     exact hs.mem_open U.is_open' hxU
-  let fU : Spec (.of A) ⟶ Scheme.Opens.toScheme U :=
-    IsOpenImmersion.lift (Scheme.Opens.ι U) f (hrange f rfl)
-  let gU : Spec (.of A) ⟶ Scheme.Opens.toScheme U :=
-    IsOpenImmersion.lift (Scheme.Opens.ι U) g (hrange g hclosed.symm)
-  have : IsAffine (Scheme.Opens.toScheme U) := hU
+  let fU : AlgebraicGeometry.Spec (.of A) ⟶ AlgebraicGeometry.Scheme.Opens.toScheme U :=
+    AlgebraicGeometry.IsOpenImmersion.lift (AlgebraicGeometry.Scheme.Opens.ι U) f (hrange f rfl)
+  let gU : AlgebraicGeometry.Spec (.of A) ⟶ AlgebraicGeometry.Scheme.Opens.toScheme U :=
+    AlgebraicGeometry.IsOpenImmersion.lift (AlgebraicGeometry.Scheme.Opens.ι U) g (hrange g hclosed.symm)
+  have : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Scheme.Opens.toScheme U) := hU
   have hUeq : fU = gU := by
     refine eq_of_isAffine_of_specMap_comp_eq (K := K) fU gU ?_
-    apply (cancel_mono (Scheme.Opens.ι U)).mp
+    apply (cancel_mono (AlgebraicGeometry.Scheme.Opens.ι U)).mp
     calc
-      _ = Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ f := by
+      _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ f := by
         simp [fU]
-      _ = Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ g := hgeneric
+      _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ g := hgeneric
       _ = _ := by simp [gU]
   calc
-    f = fU ≫ Scheme.Opens.ι U := by simp [fU]
-    _ = gU ≫ Scheme.Opens.ι U := by rw [hUeq]
+    f = fU ≫ AlgebraicGeometry.Scheme.Opens.ι U := by simp [fU]
+    _ = gU ≫ AlgebraicGeometry.Scheme.Opens.ι U := by rw [hUeq]
     _ = g := by simp [gU]
 
 /-- Two morphisms out of the spectrum of a local domain which agree at the closed point and
@@ -263,48 +265,48 @@ alias isIso_residueFieldMap_of_isClosedImmersion := residueFieldMap_isIso_of_isC
 
 /-- An open immersion induces an isomorphism on residue fields, because it induces one on
 stalks. -/
-private theorem isIso_residueFieldMap_of_isOpenImmersion {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [IsOpenImmersion f] (x : X) : IsIso (f.residueFieldMap x) :=
+private theorem isIso_residueFieldMap_of_isOpenImmersion {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion f] (x : X) : IsIso (f.residueFieldMap x) :=
   (IsLocalRing.ResidueField.mapEquiv
     (asIso (f.stalkMap x)).commRingCatIsoToRingEquiv).toCommRingCatIso.isIso_hom
 
 /-- An immersion induces an isomorphism on residue fields: it factors as a closed immersion into
 its coborder followed by the open immersion of the coborder. -/
-theorem isIso_residueFieldMap_of_isImmersion {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [IsImmersion f] (x : X) : IsIso (f.residueFieldMap x) := by
+theorem isIso_residueFieldMap_of_isImmersion {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.IsImmersion f] (x : X) : IsIso (f.residueFieldMap x) := by
   have : IsIso (f.liftCoborder.residueFieldMap x) :=
     AlgebraicGeometry.residueFieldMap_isIso_of_isClosedImmersion _ x
   have : IsIso (f.coborderRange.ι.residueFieldMap (f.liftCoborder x)) :=
     isIso_residueFieldMap_of_isOpenImmersion _ _
-  rw [← f.liftCoborder_ι, Scheme.residueFieldMap_comp]
+  rw [← f.liftCoborder_ι, AlgebraicGeometry.Scheme.residueFieldMap_comp]
   exact CategoryTheory.IsIso.comp_isIso' ‹_› ‹_›
 
 end ResidueFieldMap
 
 section FunctionFieldEquiv
 
-variable {Z X Y : Scheme.{u}}
+variable {Z X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- The residue field map of a closed immersion, as a ring equivalence. -/
 private noncomputable def residueFieldEquivOfIsClosedImmersion (j : Z ⟶ Y)
-    [IsClosedImmersion j] (z : Z) :
+    [AlgebraicGeometry.IsClosedImmersion j] (z : Z) :
     Y.residueField (j z) ≃+* Z.residueField z :=
   have : IsIso (j.residueFieldMap z) :=
     AlgebraicGeometry.residueFieldMap_isIso_of_isClosedImmersion j z
   (asIso (j.residueFieldMap z)).commRingCatIsoToRingEquiv
 
 private lemma residueFieldEquivOfIsClosedImmersion_toRingHom (j : Z ⟶ Y)
-    [IsClosedImmersion j] (z : Z) :
+    [AlgebraicGeometry.IsClosedImmersion j] (z : Z) :
     (residueFieldEquivOfIsClosedImmersion j z).toRingHom =
       (j.residueFieldMap z).hom := rfl
 
 /-- The residue field map of an immersion, as a ring equivalence. -/
-private noncomputable def residueFieldEquivOfIsImmersion (g : X ⟶ Y) [IsImmersion g] (x : X) :
+private noncomputable def residueFieldEquivOfIsImmersion (g : X ⟶ Y) [AlgebraicGeometry.IsImmersion g] (x : X) :
     Y.residueField (g x) ≃+* X.residueField x :=
   have : IsIso (g.residueFieldMap x) := isIso_residueFieldMap_of_isImmersion g x
   (asIso (g.residueFieldMap x)).commRingCatIsoToRingEquiv
 
-variable [IsIntegral Z]
+variable [AlgebraicGeometry.IsIntegral Z]
 
 /-- The function field of an integral scheme is its residue field at the generic point: the
 local ring there is already a field, so the residue map is bijective. -/
@@ -320,11 +322,11 @@ private noncomputable def functionFieldEquivResidueField :
       IsLocalRing.residue_surjective⟩
 
 private lemma specMap_functionFieldEquivResidueField :
-    Spec.map (CommRingCat.ofHom (functionFieldEquivResidueField (Z := Z)).toRingHom) ≫
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (functionFieldEquivResidueField (Z := Z)).toRingHom) ≫
         Z.fromSpecStalk (genericPoint Z) =
       Z.fromSpecResidueField (genericPoint Z) := rfl
 
-variable (j : Z ⟶ Y) [IsClosedImmersion j] (g : X ⟶ Y) (η : X)
+variable (j : Z ⟶ Y) [AlgebraicGeometry.IsClosedImmersion j] (g : X ⟶ Y) (η : X)
 variable (hz : j (genericPoint Z) = g η)
 
 /-- The residue field of the ambient scheme at the common image point, identified with the
@@ -337,10 +339,10 @@ private noncomputable def ambientEquivGenericResidueField :
 /-- The ambient scheme's canonical map out of the residue field at the common image point,
 pulled back along `j`. -/
 private lemma specMap_ambientEquivGenericResidueField_symm :
-    Spec.map (CommRingCat.ofHom (ambientEquivGenericResidueField j g η hz).symm.toRingHom) ≫
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ambientEquivGenericResidueField j g η hz).symm.toRingHom) ≫
         Z.fromSpecResidueField (genericPoint Z) ≫ j =
       Y.fromSpecResidueField (g η) := by
-  have hJraw : Spec.map (CommRingCat.ofHom
+  have hJraw : AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (residueFieldEquivOfIsClosedImmersion j (genericPoint Z)).toRingHom) ≫
       Y.fromSpecResidueField (j (genericPoint Z)) =
         Z.fromSpecResidueField (genericPoint Z) ≫ j := by
@@ -357,21 +359,21 @@ private lemma specMap_ambientEquivGenericResidueField_symm :
       (Y.residueFieldCongr hz).commRingCatIsoToRingEquiv x
     simp only [RingEquiv.symm_trans_apply, RingEquiv.symm_apply_apply, RingEquiv.symm_symm]
   calc
-    Spec.map (CommRingCat.ofHom (ambientEquivGenericResidueField j g η hz).symm.toRingHom) ≫
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ambientEquivGenericResidueField j g η hz).symm.toRingHom) ≫
         Z.fromSpecResidueField (genericPoint Z) ≫ j =
-        Spec.map (CommRingCat.ofHom
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
             (ambientEquivGenericResidueField j g η hz).symm.toRingHom) ≫
-          (Spec.map (CommRingCat.ofHom
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
               (residueFieldEquivOfIsClosedImmersion j (genericPoint Z)).toRingHom) ≫
             Y.fromSpecResidueField (j (genericPoint Z))) := by rw [← hJraw]
-    _ = Spec.map (CommRingCat.ofHom
+    _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (Y.residueFieldCongr hz).commRingCatIsoToRingEquiv.toRingHom) ≫
         Y.fromSpecResidueField (j (genericPoint Z)) := by
-          rw [← Category.assoc, ← Spec.map_comp]
-          exact congrArg (fun k => Spec.map k ≫ Y.fromSpecResidueField _) hring
+          rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
+          exact congrArg (fun k => AlgebraicGeometry.Spec.map k ≫ Y.fromSpecResidueField _) hring
     _ = Y.fromSpecResidueField (g η) := Y.residueFieldCongr_fromSpecResidueField hz
 
-variable [IsImmersion g]
+variable [AlgebraicGeometry.IsImmersion g]
 
 /-- The function field of `Z` is the residue field of `X` at `η`, when the generic point of `Z`
 and `η` have the same image in `Y`.  Both are identified with the residue field of `Y` at that
@@ -387,16 +389,16 @@ canonical maps into `Y`: the one out of the spectrum of the local ring at the ge
 `Z`, composed with `j`, and the one out of the spectrum of the residue field at `η`, composed
 with `g`. -/
 private theorem specMap_functionFieldEquivOfGenericImmersion_comp :
-    Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (functionFieldEquivOfGenericImmersion j g η hz).toRingHom) ≫
         Z.fromSpecStalk (genericPoint Z) ≫ j =
       X.fromSpecResidueField η ≫ g := by
-  have hD : Spec.map (CommRingCat.ofHom
+  have hD : AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (residueFieldEquivOfIsImmersion g η).toRingHom) ≫
       Y.fromSpecResidueField (g η) = X.fromSpecResidueField η ≫ g :=
     g.SpecMap_residueFieldMap_fromSpecResidueField η
   simp only [functionFieldEquivOfGenericImmersion, RingEquiv.toRingHom_trans',
-    CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc]
+    CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_comp, Category.assoc]
   rw [reassoc_of% specMap_functionFieldEquivResidueField,
     specMap_ambientEquivGenericResidueField_symm, hD]
 
@@ -428,14 +430,14 @@ for the criterion for properness, which needs the same construction. -/
   ega "IV 15.5.2.2" "1°",
   sga "3 XV 3.3" "partial"]
 theorem exists_isDiscreteValuationRing_subring_of_specializes_of_isImmersion
-    {Xs Yamb : Scheme.{u}} [IsLocallyNoetherian Yamb] (gi : Xs ⟶ Yamb) [IsImmersion gi]
+    {Xs Yamb : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian Yamb] (gi : Xs ⟶ Yamb) [AlgebraicGeometry.IsImmersion gi]
     (η : Xs) {y : Yamb} (hspec : gi η ⤳ y) (hne : gi η ≠ y)
     {L : Type u} [Field L] (τ : (Xs.residueField η : Type u) ≃+* L) :
     ∃ (B : Subring L) (hB : IsDiscreteValuationRing B),
       IsFractionRing B L ∧
-        ∃ m : Spec (.of B) ⟶ Yamb,
-          Spec.map (CommRingCat.ofHom B.subtype) ≫ m =
-              Spec.map (CommRingCat.ofHom τ.toRingHom) ≫ Xs.fromSpecResidueField η ≫ gi ∧
+        ∃ m : AlgebraicGeometry.Spec (.of B) ⟶ Yamb,
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom B.subtype) ≫ m =
+              AlgebraicGeometry.Spec.map (CommRingCat.ofHom τ.toRingHom) ≫ Xs.fromSpecResidueField η ≫ gi ∧
             m (@IsLocalRing.closedPoint B _
                 (@IsDiscreteValuationRing.toIsLocalRing B _ _ hB)) = y := by
   classical
@@ -460,21 +462,21 @@ theorem exists_isDiscreteValuationRing_subring_of_specializes_of_isImmersion
       intro b
       change (b : L) = e ((eAB.symm b : A) : K₀)
       exact congrArg (fun x : B => (x : L)) (eAB.apply_symm_apply b).symm)
-  let vB : Spec (.of B) ⟶ Spec (.of A) := Spec.map (CommRingCat.ofHom eAB.toRingHom)
-  have hv : Spec.map (CommRingCat.ofHom B.subtype) ≫ vB =
-      Spec.map (CommRingCat.ofHom e.toRingHom) ≫ Spec.map (CommRingCat.ofHom A.subtype) := by
+  let vB : AlgebraicGeometry.Spec (.of B) ⟶ AlgebraicGeometry.Spec (.of A) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom eAB.toRingHom)
+  have hv : AlgebraicGeometry.Spec.map (CommRingCat.ofHom B.subtype) ≫ vB =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingHom) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom A.subtype) := by
     dsimp only [vB]
-    rw [← Spec.map_comp, ← Spec.map_comp]
+    rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
     rfl
-  have hAtoZ : Spec.map (CommRingCat.ofHom A.subtype) ≫ iz =
+  have hAtoZ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom A.subtype) ≫ iz =
       Z.fromSpecStalk (genericPoint Z) := by
     rw [hgeneric]
-    exact Scheme.SpecMap_stalkSpecializes_fromSpecStalk
+    exact AlgebraicGeometry.Scheme.SpecMap_stalkSpecializes_fromSpecStalk
       ((genericPoint_spec Z).specializes (Set.mem_univ zy))
-  have hmap : Spec.map (CommRingCat.ofHom e.toRingHom) =
-      Spec.map (CommRingCat.ofHom τ.toRingHom) ≫
-        Spec.map (CommRingCat.ofHom e₀.toRingHom) := by
-    rw [← Spec.map_comp]
+  have hmap : AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingHom) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom τ.toRingHom) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom e₀.toRingHom) := by
+    rw [← AlgebraicGeometry.Spec.map_comp]
     rfl
   refine ⟨B, hBdvr, hBfrac, vB ≫ iz ≫ j, ?_, ?_⟩
   · rw [reassoc_of% hv, reassoc_of% hAtoZ, hmap]
@@ -492,7 +494,7 @@ end DiscreteValuationSubring
 
 section Tfae
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- The restricted criterion of
 `AlgebraicGeometry.isSeparated_tfae_of_locallyOfFiniteType`, written out so that the
@@ -502,51 +504,51 @@ private def RestrictedValuativeUniqueness : Prop :=
     ∀ (A : Subring (X.residueField η)),
       IsDiscreteValuationRing A →
         IsFractionRing A (X.residueField η) →
-          ∀ (i₂ : Spec (.of A) ⟶ S)
+          ∀ (i₂ : AlgebraicGeometry.Spec (.of A) ⟶ S)
             (sq : CommSq (X.fromSpecResidueField η)
-              (Spec.map (CommRingCat.ofHom A.subtype)) f i₂),
+              (AlgebraicGeometry.Spec.map (CommRingCat.ofHom A.subtype)) f i₂),
             Subsingleton sq.LiftStruct
 
 /-- Given two dotted arrows of a valuative square, the image of the closed point under the
 induced morphism to `X ×_S X` is a specialization of the image under the diagonal of the
 image of the generic point. -/
-private theorem diagonal_specializes_pullbackLift_closedPoint (D : ValuativeCommSq f)
-    (l₁ l₂ : Spec (.of D.R) ⟶ X)
-    (hl₁ : Spec.map (CommRingCat.ofHom (algebraMap D.R D.K)) ≫ l₁ = D.i₁)
-    (hl₂ : Spec.map (CommRingCat.ofHom (algebraMap D.R D.K)) ≫ l₂ = D.i₁)
+private theorem diagonal_specializes_pullbackLift_closedPoint (D : AlgebraicGeometry.ValuativeCommSq f)
+    (l₁ l₂ : AlgebraicGeometry.Spec (.of D.R) ⟶ X)
+    (hl₁ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D.R D.K)) ≫ l₁ = D.i₁)
+    (hl₂ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D.R D.K)) ≫ l₂ = D.i₁)
     (hw : l₁ ≫ f = l₂ ≫ f) :
     Limits.pullback.diagonal f (D.i₁ (IsLocalRing.closedPoint D.K)) ⤳
       Limits.pullback.lift l₁ l₂ hw (IsLocalRing.closedPoint D.R) := by
-  let Y : Scheme := Limits.pullback f f
+  let Y : AlgebraicGeometry.Scheme := Limits.pullback f f
   let d : X ⟶ Y := Limits.pullback.diagonal f
-  let q : Spec (.of D.R) ⟶ Y := Limits.pullback.lift l₁ l₂ hw
-  let qK : Spec (.of D.K) ⟶ Y := D.i₁ ≫ d
-  have hqgen : Spec.map (CommRingCat.ofHom (algebraMap D.R D.K)) ≫ q = qK := by
+  let q : AlgebraicGeometry.Spec (.of D.R) ⟶ Y := Limits.pullback.lift l₁ l₂ hw
+  let qK : AlgebraicGeometry.Spec (.of D.K) ⟶ Y := D.i₁ ≫ d
+  have hqgen : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D.R D.K)) ≫ q = qK := by
     refine Limits.pullback.hom_ext ?_ ?_
     · simp only [q, qK, d, Category.assoc, Limits.pullback.lift_fst,
         Limits.pullback.diagonal_fst, Category.comp_id, hl₁]
     · simp only [q, qK, d, Category.assoc, Limits.pullback.lift_snd,
         Limits.pullback.diagonal_snd, Category.comp_id, hl₂]
-  have hmapcp : Spec.map (CommRingCat.ofHom (algebraMap D.R D.K))
-      (IsLocalRing.closedPoint D.K) = genericPoint (Spec (.of D.R)) := by
+  have hmapcp : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D.R D.K))
+      (IsLocalRing.closedPoint D.K) = genericPoint (AlgebraicGeometry.Spec (.of D.R)) := by
     apply PrimeSpectrum.ext
-    rw [genericPoint_eq_bot_of_affine]
+    rw [AlgebraicGeometry.genericPoint_eq_bot_of_affine]
     change (IsLocalRing.maximalIdeal D.K).comap (algebraMap D.R D.K) = ⊥
     rw [IsLocalRing.isField_iff_maximalIdeal_eq.mp (Field.toIsField D.K)]
     exact (RingHom.injective_iff_ker_eq_bot _).1 (IsFractionRing.injective D.R D.K)
   let p : X := D.i₁ (IsLocalRing.closedPoint D.K)
   let t : Y := qK (IsLocalRing.closedPoint D.K)
   let y : Y := q (IsLocalRing.closedPoint D.R)
-  have hqPoint : q (genericPoint (Spec (.of D.R))) = t := by
+  have hqPoint : q (genericPoint (AlgebraicGeometry.Spec (.of D.R))) = t := by
     rw [← hmapcp]
-    change (Spec.map (CommRingCat.ofHom (algebraMap D.R D.K)) ≫ q)
+    change (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D.R D.K)) ≫ q)
       (IsLocalRing.closedPoint D.K) = _
     rw [hqgen]
   have hspec : t ⤳ y := by
-    have hgen := (genericPoint_spec (Spec (.of D.R))).specializes
+    have hgen := (genericPoint_spec (AlgebraicGeometry.Spec (.of D.R))).specializes
       (Set.mem_univ (IsLocalRing.closedPoint D.R))
     have h := hgen.map q.continuous
-    change q (genericPoint (Spec (.of D.R))) ⤳ q (IsLocalRing.closedPoint D.R) at h
+    change q (genericPoint (AlgebraicGeometry.Spec (.of D.R))) ⤳ q (IsLocalRing.closedPoint D.R) at h
     simpa only [hqPoint, y] using h
   have htp : d p = t := by
     rfl
@@ -559,18 +561,18 @@ specialization of the image of the diagonal, so an integral closed subscheme of 
 realizes it, and the discrete valuation ring produced inside the residue field of a generic
 point of `X` yields two lifts of one square in the restricted criterion. -/
 private theorem closedPoint_eq_of_restrictedValuativeUniqueness
-    [IsLocallyNoetherian S] [LocallyOfFiniteType f] [IsLocallyNoetherian X]
-    (h4 : RestrictedValuativeUniqueness f) (D : ValuativeCommSq f)
-    (l₁ l₂ : Spec (.of D.R) ⟶ X)
-    (hl₁ : Spec.map (CommRingCat.ofHom (algebraMap D.R D.K)) ≫ l₁ = D.i₁)
+    [AlgebraicGeometry.IsLocallyNoetherian S] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.IsLocallyNoetherian X]
+    (h4 : RestrictedValuativeUniqueness f) (D : AlgebraicGeometry.ValuativeCommSq f)
+    (l₁ l₂ : AlgebraicGeometry.Spec (.of D.R) ⟶ X)
+    (hl₁ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D.R D.K)) ≫ l₁ = D.i₁)
     (hl₁' : l₁ ≫ f = D.i₂)
-    (hl₂ : Spec.map (CommRingCat.ofHom (algebraMap D.R D.K)) ≫ l₂ = D.i₁)
+    (hl₂ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D.R D.K)) ≫ l₂ = D.i₁)
     (hl₂' : l₂ ≫ f = D.i₂) :
     l₁ (IsLocalRing.closedPoint D.R) = l₂ (IsLocalRing.closedPoint D.R) := by
   classical
-  let Y : Scheme := Limits.pullback f f
+  let Y : AlgebraicGeometry.Scheme := Limits.pullback f f
   let d : X ⟶ Y := Limits.pullback.diagonal f
-  let q : Spec (.of D.R) ⟶ Y := Limits.pullback.lift l₁ l₂ (hl₁'.trans hl₂'.symm)
+  let q : AlgebraicGeometry.Spec (.of D.R) ⟶ Y := Limits.pullback.lift l₁ l₂ (hl₁'.trans hl₂'.symm)
   have hqfst : q ≫ Limits.pullback.fst f f = l₁ := Limits.pullback.lift_fst _ _ _
   have hqsnd : q ≫ Limits.pullback.snd f f = l₂ := Limits.pullback.lift_snd _ _ _
   let y : Y := q (IsLocalRing.closedPoint D.R)
@@ -583,18 +585,18 @@ private theorem closedPoint_eq_of_restrictedValuativeUniqueness
   · rw [← hne]
     change (d ≫ Limits.pullback.fst f f) η = (d ≫ Limits.pullback.snd f f) η
     rw [Limits.pullback.diagonal_fst, Limits.pullback.diagonal_snd]
-  · have : IsLocallyNoetherian Y :=
-      LocallyOfFiniteType.isLocallyNoetherian (Limits.pullback.fst f f ≫ f)
+  · have : AlgebraicGeometry.IsLocallyNoetherian Y :=
+      AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (Limits.pullback.fst f f ≫ f)
     obtain ⟨B, hB, hBfrac, m, hm, hmcp⟩ :=
       exists_isDiscreteValuationRing_subring_of_specializes_of_isImmersion d η hty hne
         (RingEquiv.refl _)
-    have hfield₁ : Spec.map (CommRingCat.ofHom B.subtype) ≫ m ≫ Limits.pullback.fst f f =
+    have hfield₁ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom B.subtype) ≫ m ≫ Limits.pullback.fst f f =
         X.fromSpecResidueField η := by
-      simp [reassoc_of% hm, d, CommRingCat.ofHom_id, Spec.map_id]
-    have hfield₂ : Spec.map (CommRingCat.ofHom B.subtype) ≫ m ≫ Limits.pullback.snd f f =
+      simp [reassoc_of% hm, d, CommRingCat.ofHom_id, AlgebraicGeometry.Spec.map_id]
+    have hfield₂ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom B.subtype) ≫ m ≫ Limits.pullback.snd f f =
         X.fromSpecResidueField η := by
-      simp [reassoc_of% hm, d, CommRingCat.ofHom_id, Spec.map_id]
-    let sq : CommSq (X.fromSpecResidueField η) (Spec.map (CommRingCat.ofHom B.subtype)) f
+      simp [reassoc_of% hm, d, CommRingCat.ofHom_id, AlgebraicGeometry.Spec.map_id]
+    let sq : CommSq (X.fromSpecResidueField η) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom B.subtype)) f
         ((m ≫ Limits.pullback.fst f f) ≫ f) := ⟨by
           rw [← hfield₁]
           rfl⟩
@@ -609,10 +611,10 @@ private theorem closedPoint_eq_of_restrictedValuativeUniqueness
 /-- The restricted criterion implies separatedness.  This is the only nontrivial implication of
 `AlgebraicGeometry.isSeparated_tfae_of_locallyOfFiniteType`. -/
 private theorem isSeparated_of_restrictedValuativeUniqueness
-    [IsLocallyNoetherian S] [LocallyOfFiniteType f]
-    (h4 : RestrictedValuativeUniqueness f) : IsSeparated f := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  refine IsSeparated.of_valuativeCriterion f fun D => ⟨?_⟩
+    [AlgebraicGeometry.IsLocallyNoetherian S] [AlgebraicGeometry.LocallyOfFiniteType f]
+    (h4 : RestrictedValuativeUniqueness f) : AlgebraicGeometry.IsSeparated f := by
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  refine AlgebraicGeometry.IsSeparated.of_valuativeCriterion f fun D => ⟨?_⟩
   rintro ⟨l₁, hl₁, hl₁'⟩ ⟨l₂, hl₂, hl₂'⟩
   exact CommSq.LiftStruct.ext (eq_of_closedPoint_eq_of_specMap_comp_eq l₁ l₂
     (closedPoint_eq_of_restrictedValuativeUniqueness f h4 D l₁ l₂ hl₁ hl₁' hl₂ hl₂')
@@ -623,22 +625,22 @@ Noetherian scheme, separatedness is equivalent to uniqueness in the valuative cr
 suffices to use discrete valuation rings, and even the discrete valuation subrings of the
 function fields of the irreducible components of the source. -/
 @[stacks 0207, ega "II 7.2.3" "Noetherian/DVR case"]
-theorem isSeparated_tfae_of_locallyOfFiniteType {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsLocallyNoetherian S] [LocallyOfFiniteType f] :
+theorem isSeparated_tfae_of_locallyOfFiniteType {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsLocallyNoetherian S] [AlgebraicGeometry.LocallyOfFiniteType f] :
     List.TFAE
-      [ IsSeparated f,
-        ValuativeCriterion.Uniqueness f,
-        ∀ (D : ValuativeCommSq f),
+      [ AlgebraicGeometry.IsSeparated f,
+        AlgebraicGeometry.ValuativeCriterion.Uniqueness f,
+        ∀ (D : AlgebraicGeometry.ValuativeCommSq f),
           IsDiscreteValuationRing D.R → Subsingleton D.commSq.LiftStruct,
         ∀ (η : X), η ∈ genericPoints X →
           ∀ (A : Subring (X.residueField η)),
             IsDiscreteValuationRing A →
               IsFractionRing A (X.residueField η) →
-                ∀ (i₂ : Spec (.of A) ⟶ S)
+                ∀ (i₂ : AlgebraicGeometry.Spec (.of A) ⟶ S)
                   (sq : CommSq (X.fromSpecResidueField η)
-                    (Spec.map (CommRingCat.ofHom A.subtype)) f i₂),
+                    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom A.subtype)) f i₂),
                   Subsingleton sq.LiftStruct ] := by
-  tfae_have 1 → 2 := fun _ D => IsSeparated.valuativeCriterion f D
+  tfae_have 1 → 2 := fun _ D => AlgebraicGeometry.IsSeparated.valuativeCriterion f D
   tfae_have 2 → 3 := fun hf D _ => hf D
   tfae_have 3 → 4 := fun hf η _ A hA _ i₂ sq =>
     hf { R := A, K := X.residueField η, i₁ := X.fromSpecResidueField η, i₂, commSq := sq } hA
@@ -650,3 +652,4 @@ end Tfae
 end AlgebraicGeometry
 
 end
+end Stacks

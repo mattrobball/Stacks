@@ -42,13 +42,15 @@ for them alone.
 * [Stacks Project, Tag 09YC](https://stacks.math.columbia.edu/tag/09YC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 09YC, part (1) from part (2).** Suppose that every quasi-compact
 quasi-separated algebraic space over `S` has a surjective, finite morphism of finite
@@ -59,8 +61,8 @@ has a surjective, finite morphism of finite presentation from a scheme.
 Refine along the identity of the space, which is a surjective étale cover of it, and forget
 the local factorizations. -/
 theorem exists_finite_surjective_scheme_cover_of_etale_refinement
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (H : ∀ X U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u,
       IsAlgebraicSpace B S hS X → IsAlgebraicSpace B S hS U →
       IsQuasiCompactSpace B S hS X → IsAbsolutelyQuasiSeparated B S hS hZ X →
@@ -86,3 +88,4 @@ theorem exists_finite_surjective_scheme_cover_of_etale_refinement
 end AlgebraicGeometry.Space
 
 end
+end Stacks

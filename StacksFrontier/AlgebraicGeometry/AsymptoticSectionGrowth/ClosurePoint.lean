@@ -39,14 +39,16 @@ the different spellings of a scheme's structure sheaf of rings.
 * [Stacks Project, Tag 0BJ8](https://stacks.math.columbia.edu/tag/0BJ8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Set TopologicalSpace
+open _root_.CategoryTheory _root_.Set _root_.TopologicalSpace
 open Stacks.SheafOfModules.Invertible (tensorPower)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -55,7 +57,7 @@ closed immersion with range `closure {x}`. For every ample invertible `𝒪_Z`-m
 `c : ℕ`, the dimension over `k` of the global sections of `M^{⊗ n}` is at least `c` for all large
 `n`. -/
 public theorem exists_forall_le_finrank_globalSections_of_range_eq_closure (k : Type u) [Field k]
-    {X Z : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] (i : Z ⟶ X) [IsClosedImmersion i]
+    {X Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
     {x : X} (hx : ¬ IsClosed ({x} : Set X)) (hrange : Set.range i.base = closure ({x} : Set X))
     (M : Z.Modules) [SheafOfModules.IsInvertible Z.presheaf Z.ringCatSheaf.property M]
     (hM : Scheme.Modules.IsAmple Z M) (c : ℕ) :
@@ -75,20 +77,20 @@ public theorem exists_forall_le_finrank_globalSections_of_range_eq_closure (k : 
 every `c : ℕ` the dimension over `k` of the global sections of `(L|_Z)^{⊗ n}` is at least `c` for
 all large `n`. -/
 public theorem exists_forall_le_finrank_globalSections_subscheme_closure (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] (L : X.Modules)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hL : Scheme.Modules.IsAmple X L) (x : X) (hx : ¬ IsClosed ({x} : Set X)) (c : ℕ) :
     letI I : X.IdealSheafData :=
-      Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X))
+      AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X))
     letI : SheafOfModules.IsInvertible I.subscheme.presheaf I.subscheme.ringCatSheaf.property
-        ((Scheme.Modules.pullback I.subschemeι).obj L) := inferInstance
+        ((AlgebraicGeometry.Scheme.Modules.pullback I.subschemeι).obj L) := inferInstance
     ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n → c ≤ Module.finrank k (globalSectionsOverField k
       (I.subschemeι ≫ f) (tensorPower I.subscheme.presheaf I.subscheme.ringCatSheaf.property
-        ((Scheme.Modules.pullback I.subschemeι).obj L) (n : ℤ))) := by
+        ((AlgebraicGeometry.Scheme.Modules.pullback I.subschemeι).obj L) (n : ℤ))) := by
   set I : X.IdealSheafData :=
-    Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X)) with hI
+    AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X)) with hI
   have hMample : Scheme.Modules.IsAmple I.subscheme
-      ((Scheme.Modules.pullback I.subschemeι).obj L) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback I.subschemeι).obj L) :=
     Stacks.PowerFamilyBridge.modulesIsAmple_of_isAmple _ _
       (Stacks.AmplePullbackCovering.isAmple_modulePullback_of_immersion_or_isEmbedding
         I.subschemeι L (Stacks.PowerFamilyBridge.isAmple_of_modulesIsAmple X L hL)
@@ -100,3 +102,4 @@ public theorem exists_forall_le_finrank_globalSections_subscheme_closure (k : Ty
 end AlgebraicGeometry
 
 end
+end Stacks

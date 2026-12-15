@@ -30,6 +30,7 @@ cofinal, so the two completions of `A[1/f]` they produce are isomorphic as `A`-a
 * [Stacks Project, Tag 0GGE](https://stacks.math.columbia.edu/tag/0GGE)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig
@@ -89,3 +90,4 @@ end
 end Rig
 
 end
+end Stacks

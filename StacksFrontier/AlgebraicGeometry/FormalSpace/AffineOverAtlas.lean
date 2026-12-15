@@ -50,9 +50,10 @@ and it is what the sheaf-level statement is proved *from*, through
 * [Stacks Project, Tag 03FR](https://stacks.math.columbia.edu/tag/03FR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -152,3 +153,4 @@ end Atlas
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

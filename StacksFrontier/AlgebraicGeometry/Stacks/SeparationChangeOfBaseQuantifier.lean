@@ -109,15 +109,17 @@ source performs inside the proofs of Stacks 050L and 050N rather than a lemma of
 * [Stacks Project, Tag 050N](https://stacks.math.columbia.edu/tag/050N)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS ⟶ B.obj hS')
 
 /-! ### The condition of Stacks 04XB at the three properties, and Construction A -/
@@ -131,66 +133,66 @@ The quantifications over scheme-valued points and over representing algebraic sp
 in `AlgebraicGeometry.Stack.holdsOnEveryEtaleChart_changeBaseHom_iff`; what is left is
 `AlgebraicGeometry.Space.isQuasiCompact_spacesOverSmallerBaseFunctor_iff`. -/
 theorem isQuasiCompact_changeBaseHom_iff
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴) :
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴) :
     IsQuasiCompact B S' hS' (changeBaseHom B S S' hS hS' g f) ↔ IsQuasiCompact B S hS f := by
   constructor
   · rintro hbig U y hy F hF ⟨E⟩
     exact (Space.isQuasiCompact_spacesOverSmallerBaseFunctor_iff B U.left.obj S U.left.property hS
       U.hom S' hS' g (U.hom ≫ g) rfl F hF).1 <| hbig ((Over.map g).obj U) y
         (comp_changeBase_p_eq_map B S S' hS hS' g 𝒴.val U y hy) F hF
-        ⟨TwoFibreProductOver.unrelocalizeFstEquivalenceOver_trans g hy f.hom.w E⟩
+        ⟨CategoryTheory.TwoFibreProductOver.unrelocalizeFstEquivalenceOver_trans g hy f.hom.w E⟩
   · rintro hsmall U' y hy' F hF ⟨E'⟩
     obtain ⟨h₀, hy, hg⟩ := exists_comp_p_eq_map_of_changeBase B S S' hS hS' g 𝒴.val U' y hy'
     rw [← hg, Over.mapComp_eq] at E'
     exact (Space.isQuasiCompact_spacesOverSmallerBaseFunctor_iff B U'.left.obj S U'.left.property
       hS h₀ S' hS' g U'.hom hg F hF).2 <| hsmall (Over.mk h₀) y hy F hF
-        ⟨TwoFibreProductOver.fstEquivalenceOver_trans g hy f.hom.w E'⟩
+        ⟨CategoryTheory.TwoFibreProductOver.fstEquivalenceOver_trans g hy f.hom.w E'⟩
 
 /-- **Quasi-separatedness in the sense of Stacks 04XB is unchanged by Construction A.** The
 argument of `AlgebraicGeometry.Stack.isQuasiCompact_changeBaseHom_iff` with
 `AlgebraicGeometry.Space.isQuasiSeparated_spacesOverSmallerBaseFunctor_iff` in place of its
 space-level ingredient. -/
 theorem isQuasiSeparated_changeBaseHom_iff
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴) :
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴) :
     IsQuasiSeparated B S' hS' (changeBaseHom B S S' hS hS' g f) ↔ IsQuasiSeparated B S hS f := by
   constructor
   · rintro hbig U y hy F hF ⟨E⟩
     exact (Space.isQuasiSeparated_spacesOverSmallerBaseFunctor_iff B U.left.obj S U.left.property hS
       U.hom S' hS' g (U.hom ≫ g) rfl F hF).1 <| hbig ((Over.map g).obj U) y
         (comp_changeBase_p_eq_map B S S' hS hS' g 𝒴.val U y hy) F hF
-        ⟨TwoFibreProductOver.unrelocalizeFstEquivalenceOver_trans g hy f.hom.w E⟩
+        ⟨CategoryTheory.TwoFibreProductOver.unrelocalizeFstEquivalenceOver_trans g hy f.hom.w E⟩
   · rintro hsmall U' y hy' F hF ⟨E'⟩
     obtain ⟨h₀, hy, hg⟩ := exists_comp_p_eq_map_of_changeBase B S S' hS hS' g 𝒴.val U' y hy'
     rw [← hg, Over.mapComp_eq] at E'
     exact (Space.isQuasiSeparated_spacesOverSmallerBaseFunctor_iff B U'.left.obj S U'.left.property
       hS h₀ S' hS' g U'.hom hg F hF).2 <| hsmall (Over.mk h₀) y hy F hF
-        ⟨TwoFibreProductOver.fstEquivalenceOver_trans g hy f.hom.w E'⟩
+        ⟨CategoryTheory.TwoFibreProductOver.fstEquivalenceOver_trans g hy f.hom.w E'⟩
 
 /-- **Properness in the sense of Stacks 04XB is unchanged by Construction A.** The argument of
 `AlgebraicGeometry.Stack.isQuasiCompact_changeBaseHom_iff` with
 `AlgebraicGeometry.Space.isProper_spacesOverSmallerBaseFunctor_iff` in place of its space-level
 ingredient. -/
 theorem isProper_changeBaseHom_iff
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴) :
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴) :
     IsProper B S' hS' (changeBaseHom B S S' hS hS' g f) ↔ IsProper B S hS f := by
   constructor
   · rintro hbig U y hy F hF ⟨E⟩
     exact (Space.isProper_spacesOverSmallerBaseFunctor_iff B U.left.obj S U.left.property hS
       U.hom S' hS' g (U.hom ≫ g) rfl F hF).1 <| hbig ((Over.map g).obj U) y
         (comp_changeBase_p_eq_map B S S' hS hS' g 𝒴.val U y hy) F hF
-        ⟨TwoFibreProductOver.unrelocalizeFstEquivalenceOver_trans g hy f.hom.w E⟩
+        ⟨CategoryTheory.TwoFibreProductOver.unrelocalizeFstEquivalenceOver_trans g hy f.hom.w E⟩
   · rintro hsmall U' y hy' F hF ⟨E'⟩
     obtain ⟨h₀, hy, hg⟩ := exists_comp_p_eq_map_of_changeBase B S S' hS hS' g 𝒴.val U' y hy'
     rw [← hg, Over.mapComp_eq] at E'
     exact (Space.isProper_spacesOverSmallerBaseFunctor_iff B U'.left.obj S U'.left.property
       hS h₀ S' hS' g U'.hom hg F hF).2 <| hsmall (Over.mk h₀) y hy F hF
-        ⟨TwoFibreProductOver.fstEquivalenceOver_trans g hy f.hom.w E'⟩
+        ⟨CategoryTheory.TwoFibreProductOver.fstEquivalenceOver_trans g hy f.hom.w E'⟩
 
 /-! ### Transfer along the relative diagonal -/
 
 section RelativeDiagonal
 
-variable (𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) (f : 𝒳 ⟶ 𝒴)
+variable (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) (f : 𝒳 ⟶ 𝒴)
 
 /-- **Quasi-compactness of Stacks 04XB passes from the relative diagonal of the view of `f` over
 `S'` to the relative diagonal of `f`.**
@@ -373,3 +375,4 @@ end RelativeDiagonal
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

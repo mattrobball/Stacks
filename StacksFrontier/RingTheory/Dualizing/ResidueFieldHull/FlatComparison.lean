@@ -29,7 +29,8 @@ It was split from `StacksFrontier.RingTheory.Dualizing.ResidueFieldHull`, which 
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -281,3 +282,4 @@ attribute [instance] ModuleCat.abelian
 end FlatComparison
 
 end Dualizing
+end Stacks

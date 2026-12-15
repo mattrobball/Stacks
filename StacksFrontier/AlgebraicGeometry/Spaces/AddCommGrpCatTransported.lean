@@ -20,14 +20,16 @@ than instances, since a global monoidal instance on a category with finite produ
 the cartesian one; a consumer enables them with `attribute [local instance]`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped CategoryTheory.MonoidalCategory CategoryTheory.MonoidalClosed
 
 universe v
 
 namespace AddCommGrpCat
+open scoped _root_.AddCommGrpCat
 
 section TransportedStructure
 
@@ -68,3 +70,4 @@ end TransportedStructure
 end AddCommGrpCat
 
 end
+end Stacks

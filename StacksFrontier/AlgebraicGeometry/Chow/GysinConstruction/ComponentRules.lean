@@ -58,10 +58,10 @@ to every integral closed subscheme `W ⊆ X` of delta-dimension `k + 1` it assig
 `Y` whose support lies over `W`. -/
 structure IntegralComponentRule where
   /-- The `k`-cycle on `Y` attached to an integral closed subscheme of delta-dimension `k + 1`. -/
-  cycle : ∀ W : X.IdealSheafData, IsIntegral W.subscheme →
+  cycle : ∀ W : X.IdealSheafData, AlgebraicGeometry.IsIntegral W.subscheme →
     schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt) → CycleGroup C q k
   /-- The cycle attached to `W` is supported over `W`. -/
-  support_subset : ∀ (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+  support_subset : ∀ (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)),
     Function.support (cycle W hW hDim).val ⊆ g.base ⁻¹' (W.support : Set X)
 
@@ -72,26 +72,26 @@ variable {C p q g k} (R : IntegralComponentRule C p q g k)
 /-- The rule extended by zero to every quasi-coherent ideal sheaf of `X`. -/
 def totalize (W : X.IdealSheafData) : AlgebraicCycle Y ℤ :=
   open Classical in
-  if h : IsIntegral W.subscheme ∧
+  if h : AlgebraicGeometry.IsIntegral W.subscheme ∧
       schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt) then
     (R.cycle W h.1 h.2).val
   else 0
 
 /-- On an integral closed subscheme of delta-dimension `k + 1` the totalized rule is the rule. -/
-theorem totalize_eq (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+theorem totalize_eq (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)) :
     R.totalize W = (R.cycle W hW hDim).val := by
   classical
-  rw [totalize, dite_eq_left (⟨hW, hDim⟩ : IsIntegral W.subscheme ∧ _)]
+  rw [totalize, dite_eq_left (⟨hW, hDim⟩ : AlgebraicGeometry.IsIntegral W.subscheme ∧ _)]
 
 /-- A property of cycles holding for `0` and for every cycle of the rule holds for the totalized
 rule. -/
 private theorem totalize_induction (W : X.IdealSheafData) {P : AlgebraicCycle Y ℤ → Prop}
-    (h0 : P 0) (h : ∀ (hW : IsIntegral W.subscheme)
+    (h0 : P 0) (h : ∀ (hW : AlgebraicGeometry.IsIntegral W.subscheme)
       (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)),
       P (R.cycle W hW hDim).val) : P (R.totalize W) := by
   classical
-  by_cases hc : IsIntegral W.subscheme ∧
+  by_cases hc : AlgebraicGeometry.IsIntegral W.subscheme ∧
       schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)
   · rw [R.totalize_eq W hc.1 hc.2]
     exact h _ _
@@ -121,7 +121,7 @@ def toComponentRule : ComponentRule g.base where
 /-- The cycle the induced rule on points attaches to the generic point of an integral closed
 subscheme of delta-dimension `k + 1` is the cycle the original rule attaches to it. -/
 theorem toComponentRule_cycle_genericPointOf (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)) :
     R.toComponentRule.cycle (genericPointOf W hW) = (R.cycle W hW hDim).val := by
   change R.totalize (integralComponentAt (genericPointOf W hW)) = _
@@ -162,7 +162,7 @@ by integral closed subschemes of delta-dimension `k + 1`, the extension of a rul
 components is the locally finite sum of the cycles the rule attaches to the `W_j`, weighted by
 the coefficients `n_j`. -/
 theorem extendCycleGroup_apply_of_presentation {J : Type u} (W : J → X.IdealSheafData)
-    (hW : ∀ j, IsIntegral (W j).subscheme)
+    (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (hDim : ∀ j, schemeDeltaDimension C ((W j).subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (hLocal : LocallyFinite fun j ↦ ((W j).support : Set X)) (n : J → ℤ)
     (α : CycleGroup C p (k + 1))
@@ -191,7 +191,7 @@ theorem extendCycleGroup_apply_of_presentation {J : Type u} (W : J → X.IdealSh
 single integral closed subscheme of delta-dimension `k + 1` is the cycle the rule attaches to
 it. -/
 theorem extendCycleGroup_cycleAssociatedToClosedSubscheme (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)) :
     R.extendCycleGroup (cycleAssociatedToClosedSubscheme C p W.subschemeι (k + 1)) =
       R.cycle W hW hDim := by

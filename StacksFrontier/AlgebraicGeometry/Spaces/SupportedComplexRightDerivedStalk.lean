@@ -77,15 +77,17 @@ depends on it.
 * [Stacks Project, Tag 08BJ](https://stacks.math.columbia.edu/tag/08BJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits ZeroObject
 
 universe w₁ w₂ w₃ w₄ u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X Y Z W : AlgebraicSpaces B S hS}
 
@@ -240,7 +242,7 @@ theorem hasRightDerivedFunctor_smallEtaleAbelianDirectImage
     ((smallEtaleAbelianDirectImage B S hS f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         DerivedCategory.Qh).HasRightDerivedFunctor
       (HomotopyCategory.quasiIso (abelianSheaves.{u + 1} B S hS Y) (ComplexShape.up ℤ)) := by
-  have := (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  have := (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
     u + 1, w₁, 0, u + 2, u + 2, 0}
     ((smallEtaleAbelianDirectImage B S hS f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
       DerivedCategory.Qh)
@@ -342,9 +344,9 @@ def stalkRightDerivedDirectImageIsoOnSupported (f : Y ⟶ X) (i : Z ⟶ X)
     Functor.isoWhiskerLeft (P.ι ⋙ V.mapDerivedCategory)
       ((Functor.associator _ _ _).symm ≪≫
         Functor.isoWhiskerRight eL Sx.mapDerivedCategory ≪≫
-        Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl (H ⋙ Sx)) ≪≫
-        Functor.mapDerivedCategoryCongr Φ ≪≫
-        (Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl (Pi' ⋙ Sy))).symm) ≪≫
+        CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl (H ⋙ Sx)) ≪≫
+        CategoryTheory.Functor.mapDerivedCategoryCongr Φ ≪≫
+        (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl (Pi' ⋙ Sy))).symm) ≪≫
     (Functor.isoWhiskerRight η Sy.mapDerivedCategory).symm
 
 /-- **Stacks 0AEQ.** Let `f : Y ⟶ X` be a morphism of algebraic spaces over a scheme `S`, let
@@ -409,3 +411,4 @@ end Main
 end AlgebraicGeometry.Space
 
 end
+end Stacks

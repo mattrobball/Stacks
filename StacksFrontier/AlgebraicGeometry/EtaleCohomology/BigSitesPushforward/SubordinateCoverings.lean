@@ -43,7 +43,8 @@ to contain the open immersions.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MorphismProperty
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits MorphismProperty
 
 universe u v
 
@@ -194,3 +195,4 @@ public theorem exists_etaleCovering_subordinate_to_closedImmersion
     exact (Scheme.ofArrows_mem_precoverage_iff (P := @Etale.{u})).mpr ⟨hcover, hq⟩
 
 end AlgebraicGeometry
+end Stacks

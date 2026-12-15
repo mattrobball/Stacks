@@ -43,13 +43,15 @@ condition on the degree of the cover, and vice versa.
 * [Stacks Project, Tag 0BND](https://stacks.math.columbia.edu/tag/0BND)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.PreGaloisCategory
+open _root_.CategoryTheory CategoryTheory.PreGaloisCategory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The left action on a coset space of a normal subgroup is multiplication -/
 
@@ -61,7 +63,7 @@ theorem smul_quotient_eq_mul {G : Type*} [Group G] (V : Subgroup G) [V.Normal] (
 
 namespace EtaleFundamentalGroup
 
-variable {X : Scheme.{u}} [ConnectedSpace X] (x : GeometricPoint X)
+variable {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X] (x : GeometricPoint X)
 
 /-- The action of the automorphism group of a finite étale cover on its geometric fibre is the
 functorial action of the geometric fibre functor; the `FintypeCat`-valued and `Type`-valued fibre
@@ -128,7 +130,7 @@ This is the dictionary between the two ways the prime-to-`p` condition of [Stack
 stated: "the Galois group has order prime to `p`" and "the cover has degree prime to `p`". The
 Galois group in question is the group of
 `AlgebraicGeometry.FiniteEtaleGaloisCover.ofIsGalois`, namely `Aut A`. -/
-theorem card_aut_eq_card_fiber_of_isGalois (A : FiniteEtaleOver X) [IsGalois A] :
+theorem card_aut_eq_card_fiber_of_isGalois (A : FiniteEtaleOver X) [PreGaloisCategory.IsGalois A] :
     Nat.card (Aut A) = Nat.card ((finiteEtaleFiberFunctor x).obj A) := by
   obtain ⟨a⟩ := nonempty_fiber_of_isConnected (finiteEtaleFiberFintypeFunctor X x) A
   exact Nat.card_eq_of_bijective (fun φ : Aut A ↦ (finiteEtaleFiberFunctor x).map φ.asIso.hom a)
@@ -152,7 +154,7 @@ theorem exists_isGalois_card_fiber_eq_index_stabilizer_eq_of_isOpen
     (V : Subgroup (EtaleFundamentalGroup X x)) (hVnorm : V.Normal)
     (hV : IsOpen (V : Set (EtaleFundamentalGroup X x))) :
     ∃ (Y : FiniteEtaleOver X) (y : (finiteEtaleFiberFunctor x).obj Y),
-      IsGalois Y ∧ Nat.card ((finiteEtaleFiberFunctor x).obj Y) = V.index ∧
+      PreGaloisCategory.IsGalois Y ∧ Nat.card ((finiteEtaleFiberFunctor x).obj Y) = V.index ∧
         MulAction.stabilizer (EtaleFundamentalGroup X x) y = V := by
   have := hVnorm
   have : ∀ Y, Finite ((finiteEtaleFiberFunctor x).obj Y) := finite_finiteEtaleFiber x
@@ -187,3 +189,4 @@ end EtaleFundamentalGroup
 end AlgebraicGeometry
 
 end
+end Stacks

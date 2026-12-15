@@ -39,6 +39,7 @@ supremum in `ℕ∞`, and non-refinability of a chain is the covering relation `
 
 @[expose] public section
 
+namespace Stacks
 /-- Splicing an element into an `LTSeries` leaves its first term unchanged. -/
 lemma LTSeries.head_insertNth {α : Type*} [Preorder α] (p : LTSeries α) (i : Fin p.length)
     (a : α) (h₁ : p i.castSucc < a) (h₂ : a < p i.succ) :
@@ -56,6 +57,7 @@ lemma LTSeries.last_insertNth {α : Type*} [Preorder α] (p : LTSeries α) (i : 
   simp [Fin.last]
 
 namespace TopologicalSpace
+open scoped _root_.TopologicalSpace
 
 /-- A chain of irreducible closed subsets from `T` to `T'`: a strictly increasing
 list `c` (under `⊂`) of irreducible closed sets with first element `T` and last
@@ -74,7 +76,7 @@ def IsIrreducibleChain.IsMaximal {X : Type*} [TopologicalSpace X]
 
 end TopologicalSpace
 
-open TopologicalSpace
+open TopologicalSpace _root_.TopologicalSpace
 
 namespace IrreducibleClosedsCodim
 
@@ -337,3 +339,4 @@ theorem isCatenarySpace_iff_isIrreducibleChain :
     exact le_antisymm (length_le_topCodim Y Y' p hmax.1 hmax.2.1) (by rw [hplen]; exact hle)
 
 end IrreducibleClosedsCodim
+end Stacks

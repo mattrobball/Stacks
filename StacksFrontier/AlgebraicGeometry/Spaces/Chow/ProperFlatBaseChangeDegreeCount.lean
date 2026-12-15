@@ -129,13 +129,15 @@ directly; it asks nothing of the module.
 * [Stacks Project, Tag 0EPB](https://stacks.math.columbia.edu/tag/0EPB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.BaseChangeDegreeCount
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -291,7 +293,7 @@ theorem isPullback_closedSubspacePreimage (sq : IsPullback g' f' f g)
   IsPullback.paste_vert
     (isPullback_homMk D.site D.base D.base_mem hZs.1 hX'.1 hX.1
       (isClosedSubspace_preimage D.site D.base D.base_mem g' Zs hX.1 hX'.1 hZs).1
-      (Subfunctor.isPullback_preimage g' Zs))
+      (CategoryTheory.Subfunctor.isPullback_preimage g' Zs))
     (isPullback_homMk D.site D.base D.base_mem hX.1 hY'.1 hY.1 hX'.1 sq)
 
 /-- The composite `Z → X → Y` of the inclusion of a closed subspace and a proper morphism is
@@ -313,11 +315,11 @@ quasi-coherent. -/
 private theorem isQuasicoherentOnSite_closedSubspaceDirectImageStructureSheaf
     (hfproper : IsProper D.site D.base D.base_mem f)
     (Zs : Subfunctor X) (hZs : IsClosedSubspace D.site D.base D.base_mem Zs) :
-    (closedSubspaceDirectImageStructureSheaf D sX hX sY hY f Zs hZs).IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite (closedSubspaceDirectImageStructureSheaf D sX hX sY hY f Zs hZs)) := by
   have hb := isProper_closedSubspaceHom_comp D sX hX sY hY hfproper Zs hZs
   exact isQuasicoherentOnSite_modulePushforward_of_qcqs D.site D.base D.base_mem _ hb.2.1.2
     (isQuasiSeparated_of_isSeparated D.site D.base D.base_mem hb.1) _
-    (SheafOfModules.isQuasicoherentOnSite_unit _)
+    (Root.SheafOfModules.isQuasicoherentOnSite_unit _)
 
 /-- **Flat base change in degree zero for the direct image of the structure sheaf of a closed
 subspace.**  For a closed subspace `Z ⊆ X` of a cartesian square as above with `g` flat and `f`
@@ -345,7 +347,7 @@ theorem nonempty_modulePullbackIso_closedSubspaceDirectImageStructureSheaf
     (isProper_closedSubspaceHom_comp D sX hX sY hY hfproper Zs hZs).2.1.2
     (isQuasiSeparated_of_isSeparated D.site D.base D.base_mem
       (isProper_closedSubspaceHom_comp D sX hX sY hY hfproper Zs hZs).1)
-    hgflat (SheafOfModules.unit _) (SheafOfModules.isQuasicoherentOnSite_unit _)
+    hgflat (SheafOfModules.unit _) (Root.SheafOfModules.isQuasicoherentOnSite_unit _)
   have e1 := @asIso _ _ _ _ _ hiso
   have e2 := (modulePushforward D.site D.base D.base_mem
       (closedSubspaceHom D.site D.base D.base_mem hX'.1 (Zs.preimage g')
@@ -602,3 +604,4 @@ end Comparison
 end AlgebraicGeometry.Space.BaseChangeDegreeCount
 
 end
+end Stacks

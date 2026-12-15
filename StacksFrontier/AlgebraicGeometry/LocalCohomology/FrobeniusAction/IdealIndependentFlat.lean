@@ -32,6 +32,7 @@ and specializes to the source's finite family.
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 /-- The image of an element of the span of a family under a ring map lies in the span of the
@@ -106,3 +107,4 @@ lemma isIdealIndependent_map_of_flat
     | add u v hu hv =>
         simpa only [map_add, Finsupp.add_apply] using Ideal.add_mem _ hu hv
   simpa [hu, t] using hu_mem u
+end Stacks

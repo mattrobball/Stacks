@@ -52,15 +52,17 @@ presentation, being a base change of `Y ⟶ T`.
 * [Stacks Project, Tag 04S6](https://stacks.math.columbia.edu/tag/04S6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space.Descent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {ι : Type v} {X : ι → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : ∀ i, X i ⟶ T}
     {hT : IsAlgebraicSpace B S hS T} {hX : ∀ i, IsAlgebraicSpace B S hS (X i)}
@@ -69,7 +71,7 @@ variable (f hT hX) in
 /-- The morphism from the coproduct, in sheaves, of the members of a family to its target. -/
 def sigmaDesc [Small.{u} ι] :
     (∐ fun i ↦ spaceSheaf (X i) (hX i)) ⟶ spaceSheaf T hT :=
-  Sigma.desc fun i ↦ ObjectProperty.homMk (f i)
+  Limits.Sigma.desc fun i ↦ ObjectProperty.homMk (f i)
 
 /-- The `i`-th summand inclusion followed by `sigmaDesc f hT hX` is the member `f i`, as a map of
 presheaves. -/
@@ -150,7 +152,7 @@ theorem isAlgebraicSpace_of_isPullback_of_isAlgebraicSpace_sigma [Small.{u} ι]
   let Fs : Sheaf J (Type u) := ⟨F, hF⟩
   let gG : Fs ⟶ spaceSheaf T hT := ObjectProperty.homMk π
   have : HasPullback gG σ := HasLimitsOfShape.has_limit (C := Sheaf J (Type u)) _
-  let A := pullback gG σ
+  let A := Limits.pullback gG σ
   have hA : IsPullback (pullback.fst gG σ).hom (pullback.snd gG σ).hom π σ.hom :=
     (IsPullback.of_hasPullback gG σ).map (sheafToPresheaf J (Type u))
   let p : ∀ i, Zs i ⟶ A := fun i ↦ pullback.lift (ObjectProperty.homMk (z i))
@@ -227,3 +229,4 @@ end DescentData
 end AlgebraicGeometry.Space.Descent
 
 end
+end Stacks

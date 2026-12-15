@@ -75,18 +75,18 @@ This is the first field of `SheafOfModules.IsCoherent`, restated for a
 `AlgebraicGeometry.Scheme.Modules`. Instance search cannot supply it there: the ring sheaf of a
 scheme is written through `TopCat.Sheaf`, and matching that against the implicit arguments of
 `SheafOfModules.IsFiniteType` needs an unfolding that instance search does not perform. -/
-theorem isFiniteType_of_isCoherent (F : X.Modules) [F.IsCoherent] : F.IsFiniteType :=
-  SheafOfModules.IsCoherent.isFiniteType
+theorem isFiniteType_of_isCoherent (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] : F.IsFiniteType :=
+  Root.SheafOfModules.IsCoherent.isFiniteType
 
 /-- **Stacks 01J3.** The canonical reduced closed subscheme of `X` whose underlying closed set is
 the support of a coherent sheaf. -/
-noncomputable def reducedSupport (F : X.Modules) [F.IsCoherent] : X.IdealSheafData :=
+noncomputable def reducedSupport (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] : X.IdealSheafData :=
   have := isFiniteType_of_isCoherent F
   Scheme.IdealSheafData.vanishingIdeal ⟨SheafOfModules.supp F, SheafOfModules.isClosed_supp F⟩
 
 /-- The closed subscheme `Stacks.Chow.reducedSupport` is carried by the support of the sheaf. -/
 @[simp]
-theorem coe_support_reducedSupport (F : X.Modules) [F.IsCoherent] :
+theorem coe_support_reducedSupport (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     ((reducedSupport F).support : Set X) = SheafOfModules.supp F := by
   simp [reducedSupport]
 
@@ -94,12 +94,12 @@ theorem coe_support_reducedSupport (F : X.Modules) [F.IsCoherent] :
 locally Noetherian scheme form a locally finite family. -/
 @[stacks 02QW "part (1): local finiteness"]
 theorem locallyFinite_irreducibleComponents_supp [IsLocallyNoetherian X] (F : X.Modules)
-    [F.IsCoherent] :
+    [(Root.SheafOfModules.IsCoherent F)] :
     LocallyFinite fun Z : irreducibleComponents (SheafOfModules.supp F : Set X) ↦
       (Subtype.val '' Z.val : Set X) :=
   have := isFiniteType_of_isCoherent F
-  locallyFinite_image_irreducibleComponents_of_isLocallyNoetherianSpace
-    (isLocallyNoetherianSpace_of_isLocallyNoetherian X) Subtype.val
+  AlgebraicGeometry.locallyFinite_image_irreducibleComponents_of_isLocallyNoetherianSpace
+    (AlgebraicGeometry.isLocallyNoetherianSpace_of_isLocallyNoetherian X) Subtype.val
     (SheafOfModules.isClosed_supp F).isClosedEmbedding_subtypeVal
 
 /-- A point of a subspace `T` generizing the generic point of an irreducible component of `T` is
@@ -140,7 +140,7 @@ theorem mem_supp_fromSpecStalk_of_mem_support (F : X.Modules) [F.IsQuasicoherent
   have hU : IsAffineOpen U := hU'
   have hηU : η ∈ U := hηξ.mem_open U.isOpen hξU
   have hnot : hU.primeIdealOf ⟨η, hηU⟩ ∉ Module.support Γ(X, U) Γ(F, U) := by
-    rw [Scheme.Modules.mem_support_sections_iff_mem_supp F ⟨U, hU⟩ η hηU]
+    rw [AlgebraicGeometry.Scheme.Modules.mem_support_sections_iff_mem_supp F ⟨U, hU⟩ η hηU]
     exact hmem
   obtain ⟨a, ha, has⟩ := Module.notMem_support_iff'.mp hnot s
   have hηa : η ∈ X.basicOpen a := by
@@ -163,14 +163,14 @@ theorem mem_supp_fromSpecStalk_of_mem_support (F : X.Modules) [F.IsQuasicoherent
 /-- The stalk of a coherent sheaf at `x` has finite length if every prime of `𝒪_{X,x}` in its
 support is carried by `fromSpecStalk` to `x` itself and the stalk is nonzero. -/
 private theorem isFiniteLength_stalk_of_fromSpecStalk_eq [IsLocallyNoetherian X]
-    (F : X.Modules) [F.IsCoherent] (x : X) [Nontrivial (F.presheaf.stalk x)]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (x : X) [Nontrivial (F.presheaf.stalk x)]
     (h : ∀ p ∈ Module.support (X.presheaf.stalk x) (F.presheaf.stalk x),
       X.fromSpecStalk x p = x) :
     IsFiniteLength (X.presheaf.stalk x) (F.presheaf.stalk x) := by
   have := isFiniteType_of_isCoherent F
   have : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
   have hfin : Module.Finite (X.presheaf.stalk x) (F.presheaf.stalk x) :=
-    _root_.SheafOfModules.finite_stalk X.sheaf F x
+    SheafOfModules.finite_stalk X.sheaf F x
   refine (support_point (R := X.presheaf.stalk x) (M := F.presheaf.stalk x)).mp
     (Set.Subset.antisymm (fun p hp ↦ ?_) (fun p hp ↦ ?_))
   · refine Set.mem_singleton_iff.mpr ((X.fromSpecStalk x).isEmbedding.injective ?_)
@@ -184,7 +184,7 @@ stalk of a coherent sheaf on a locally Noetherian scheme has finite length over 
 of the scheme. -/
 @[stacks 02QW "part (2): finite stalk length", ega "IV 4.7.7" "partial", sga "6 X 1.1.2" "partial"]
 theorem isFiniteLength_stalk_of_isGenericPoint_component_supp [IsLocallyNoetherian X]
-    (F : X.Modules) [F.IsCoherent]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (Z : irreducibleComponents (SheafOfModules.supp F : Set X)) (ξ : X)
     (hξ : IsGenericPoint ξ (Subtype.val '' Z.val : Set X)) :
     IsFiniteLength (X.presheaf.stalk ξ) (F.presheaf.stalk ξ) := by
@@ -209,7 +209,7 @@ the support of the stalk is carried to a point of the support of the sheaf, henc
 which is the image of the closed point. -/
 @[ega "IV 4.7.7" "special case", sga "6 X 1.1.2" "special case"]
 theorem isFiniteLength_stalk_of_supp_subset_singleton [IsLocallyNoetherian X] (F : X.Modules)
-    [F.IsCoherent] (x : X) (hsupp : (SheafOfModules.supp F : Set X) ⊆ {x}) :
+    [(Root.SheafOfModules.IsCoherent F)] (x : X) (hsupp : (SheafOfModules.supp F : Set X) ⊆ {x}) :
     IsFiniteLength (X.presheaf.stalk x) (F.presheaf.stalk x) := by
   have : F.IsQuasicoherent := have := isFiniteType_of_isCoherent F; isQuasicoherent_of_isCoherent F
   rcases subsingleton_or_nontrivial (F.presheaf.stalk x) with _ | _
@@ -220,7 +220,7 @@ theorem isFiniteLength_stalk_of_supp_subset_singleton [IsLocallyNoetherian X] (F
 /-- `Stacks.Chow.isFiniteLength_stalk_of_supp_subset_singleton` with the support hypothesis in the
 pointwise form in which it usually arrives: every stalk away from `x` vanishes. -/
 theorem isFiniteLength_stalk_of_subsingleton_stalk_ne [IsLocallyNoetherian X] (F : X.Modules)
-    [F.IsCoherent] (x : X) (hsupp : ∀ y : X, y ≠ x → Subsingleton (F.presheaf.stalk y)) :
+    [(Root.SheafOfModules.IsCoherent F)] (x : X) (hsupp : ∀ y : X, y ≠ x → Subsingleton (F.presheaf.stalk y)) :
     IsFiniteLength (X.presheaf.stalk x) (F.presheaf.stalk x) :=
   isFiniteLength_stalk_of_supp_subset_singleton F x fun y hy ↦ by
     by_contra hne
@@ -232,7 +232,7 @@ a point of the support of delta-dimension `k` is the generic point of an irreduc
 the support. -/
 @[stacks 02QW "part (3): maximal-dimension generic points"]
 theorem isGenericPoint_component_supp_of_relativeDimension_eq (C : ChowSituation.{u})
-    (f : X ⟶ C.S) [LocallyOfFiniteType f] (F : X.Modules) [F.IsCoherent] (k : ℤ) (ξ : X)
+    (f : X ⟶ C.S) [LocallyOfFiniteType f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (k : ℤ) (ξ : X)
     (hFk : schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ f) ≤ (k : EInt))
     (hξ : ξ ∈ SheafOfModules.supp F)
     (hδ : relativeDimension C.dimensionFunction f ξ = k) :

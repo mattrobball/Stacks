@@ -37,9 +37,10 @@ All names are in the namespace `RingedSpaceModuleAdjunction.ClosedQuotientMorphi
 * [Stacks Project, Tag 0B4B](https://stacks.math.columbia.edu/tag/0B4B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules (derivedSheafHom ringedSite)
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -53,8 +54,8 @@ the sheaf of rings that the internal Hom complex of a ringed space uses. The two
 `structureSheafRing W` unfolded. -/
 instance isKInjective_structureSheafSpelling (W : AlgebraicGeometry.RingedSpace.{u, u})
     (I : CochainComplex (SheafOfModules.{u} (structureSheafRing W)) ℤ) [hI : I.IsKInjective] :
-    CochainComplex.IsKInjective (C := SheafOfModules.{u} (_root_.structureSheaf W.sheaf))
-      (show CochainComplex (SheafOfModules.{u} (_root_.structureSheaf W.sheaf)) ℤ from I) :=
+    CochainComplex.IsKInjective (C := SheafOfModules.{u} (structureSheaf W.sheaf))
+      (show CochainComplex (SheafOfModules.{u} (structureSheaf W.sheaf)) ℤ from I) :=
   hI
 
 variable (S : ClosedQuotientMorphismOfRingedSpaces.{u})
@@ -68,35 +69,35 @@ section `AlgebraicGeometry.RingedSite.structureSheafHomEvaluation`. -/
 theorem derivedStructureSheafHomIso_exactSupport_kInjective
     (I : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ) [I.IsKInjective] :
     (Stacks.SheafOfModules.derivedSheafHomComparison S.Z.sheaf
-          (RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))
+          (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))
           ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)).inv ≫
         ((derivedSheafHom S.Z.sheaf).obj
-              (op (RingedSite.derivedStructureSheaf (ringedSite S.Z.sheaf)))).map
+              (op (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite S.Z.sheaf)))).map
             (S.derivedSheafHomExactSupportKInjectiveIso I).inv ≫
-          (RingedSite.derivedStructureSheafHomNatIso (ringedSite S.Z.sheaf)).hom.app
+          (AlgebraicGeometry.RingedSite.derivedStructureSheafHomNatIso (ringedSite S.Z.sheaf)).hom.app
               (S.derivedSheafHomExactSupport.obj (DerivedCategory.Q.obj I)) ≫
             (S.derivedSheafHomExactSupportKInjectiveIso I).hom =
-      DerivedCategory.Q.map (RingedSite.structureSheafHomEvaluation (ringedSite S.Z.sheaf)
+      DerivedCategory.Q.map (AlgebraicGeometry.RingedSite.structureSheafHomEvaluation (ringedSite S.Z.sheaf)
         ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)) := by
-  have h1 := RingedSite.derivedStructureSheafHomIso_naturality (ringedSite S.Z.sheaf)
+  have h1 := AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso_naturality (ringedSite S.Z.sheaf)
     (S.derivedSheafHomExactSupportKInjectiveIso I).inv
-  have hmodel := @RingedSite.derivedStructureSheafHomIso_model (ringedSite S.Z.sheaf) _
+  have hmodel := @AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso_model (ringedSite S.Z.sheaf) _
     ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)
     (S.isKInjective_sheafHomExactSupport I)
   have key : ((derivedSheafHom S.Z.sheaf).obj
-            (op (RingedSite.derivedStructureSheaf (ringedSite S.Z.sheaf)))).map
+            (op (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite S.Z.sheaf)))).map
           (S.derivedSheafHomExactSupportKInjectiveIso I).inv ≫
-        (RingedSite.derivedStructureSheafHomNatIso (ringedSite S.Z.sheaf)).hom.app
+        (AlgebraicGeometry.RingedSite.derivedStructureSheafHomNatIso (ringedSite S.Z.sheaf)).hom.app
             (S.derivedSheafHomExactSupport.obj (DerivedCategory.Q.obj I)) ≫
           (S.derivedSheafHomExactSupportKInjectiveIso I).hom =
-      (RingedSite.derivedStructureSheafHomIso (ringedSite S.Z.sheaf)
+      (AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso (ringedSite S.Z.sheaf)
         (DerivedCategory.Q.obj
           ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I))).hom :=
     (Category.assoc _ _ _).symm.trans
       ((congrArg (fun t ↦ t ≫ (S.derivedSheafHomExactSupportKInjectiveIso I).hom) h1).trans
         ((Category.assoc _ _ _).trans
           ((congrArg
-              (fun t ↦ (RingedSite.derivedStructureSheafHomIso (ringedSite S.Z.sheaf)
+              (fun t ↦ (AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso (ringedSite S.Z.sheaf)
                 (DerivedCategory.Q.obj
                   ((S.sheafHomExactSupport.mapHomologicalComplex
                     (ComplexShape.up ℤ)).obj I))).hom ≫ t)
@@ -104,13 +105,13 @@ theorem derivedStructureSheafHomIso_exactSupport_kInjective
             (Category.comp_id _))))
   refine (congrArg
     (fun t ↦ (Stacks.SheafOfModules.derivedSheafHomComparison S.Z.sheaf
-        (RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))
+        (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))
         ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)).inv ≫ t)
     (key.trans hmodel)).trans ?_
   exact (Stacks.SheafOfModules.derivedSheafHomComparison S.Z.sheaf
-    (RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))
+    (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))
     ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)).inv_hom_id_assoc
-      (DerivedCategory.Q.map (RingedSite.structureSheafHomEvaluation (ringedSite S.Z.sheaf)
+      (DerivedCategory.Q.map (AlgebraicGeometry.RingedSite.structureSheafHomEvaluation (ringedSite S.Z.sheaf)
         ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)))
 
 /-- **The trivialisation of `R ℰom_X(𝒪_X[0], -)` at the class of a K-injective complex** is the
@@ -118,13 +119,13 @@ K-injective model comparison `Stacks.SheafOfModules.derivedSheafHomComparison` f
 class of evaluation at the unit section. -/
 theorem derivedStructureSheafHomNatIso_hom_app_Q (W : AlgebraicGeometry.RingedSpace.{u, u})
     (I : CochainComplex (SheafOfModules.{u} (structureSheafRing W)) ℤ) [I.IsKInjective] :
-    (RingedSite.derivedStructureSheafHomNatIso (ringedSite W.sheaf)).hom.app
+    (AlgebraicGeometry.RingedSite.derivedStructureSheafHomNatIso (ringedSite W.sheaf)).hom.app
         (DerivedCategory.Q.obj I) =
       (Stacks.SheafOfModules.derivedSheafHomComparison W.sheaf
-          (RingedSite.structureSheafComplex (ringedSite W.sheaf)) I).hom ≫
+          (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite W.sheaf)) I).hom ≫
         DerivedCategory.Q.map
-          (RingedSite.structureSheafHomEvaluation (ringedSite W.sheaf) I) :=
-  @RingedSite.derivedStructureSheafHomIso_model (ringedSite W.sheaf) _ I ‹_›
+          (AlgebraicGeometry.RingedSite.structureSheafHomEvaluation (ringedSite W.sheaf) I) :=
+  @AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso_model (ringedSite W.sheaf) _ I ‹_›
 
 /-- **The `X`-side of the derived identity of [Stacks, Tag 0E2I] at the source `𝒪_Z[0]`.**
 
@@ -135,55 +136,55 @@ of a K-injective complex, is: the first factor of `…derivedSheafHomPushforward
 second factor, then the class of restriction along `cu` followed by evaluation at the unit
 section. -/
 theorem derivedStructureSheafHomNatIso_restrict_eq
-    (cu : RingedSite.structureSheafComplex (ringedSite S.X.sheaf) ⟶
+    (cu : AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.X.sheaf) ⟶
       ((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-        (RingedSite.structureSheafComplex (ringedSite S.Z.sheaf)))
-    (u : RingedSite.derivedStructureSheaf (ringedSite S.X.sheaf) ⟶
+        (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.Z.sheaf)))
+    (u : AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite S.X.sheaf) ⟶
       (modulePushforward S.i).mapDerivedCategory.obj
-        (RingedSite.derivedStructureSheaf (ringedSite S.Z.sheaf)))
+        (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite S.Z.sheaf)))
     (hu : u ≫ (modulePushforward S.i).mapDerivedCategoryFactors.hom.app
-          (RingedSite.structureSheafComplex (ringedSite S.Z.sheaf)) =
+          (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.Z.sheaf)) =
         DerivedCategory.Q.map cu)
     (I : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ) [I.IsKInjective] :
     ((derivedSheafHom S.X.sheaf).map u.op).app (DerivedCategory.Q.obj I) ≫
-        (RingedSite.derivedStructureSheafHomNatIso (ringedSite S.X.sheaf)).hom.app
+        (AlgebraicGeometry.RingedSite.derivedStructureSheafHomNatIso (ringedSite S.X.sheaf)).hom.app
           (DerivedCategory.Q.obj I) =
       ((derivedSheafHom S.X.sheaf).map
             (Quiver.Hom.op ((modulePushforward S.i).mapDerivedCategoryFactors.inv.app
-              (RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))))).app
+              (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))))).app
           (DerivedCategory.Q.obj I) ≫
         (Stacks.SheafOfModules.derivedSheafHomComparison S.X.sheaf
             (((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-              (RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))) I).hom ≫
+              (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))) I).hom ≫
           DerivedCategory.Q.map
             (sheafHomComplexHomMap S.X cu (𝟙 I) ≫
-              RingedSite.structureSheafHomEvaluation (ringedSite S.X.sheaf) I) := by
+              AlgebraicGeometry.RingedSite.structureSheafHomEvaluation (ringedSite S.X.sheaf) I) := by
   have hu' : u = DerivedCategory.Q.map cu ≫
       (modulePushforward S.i).mapDerivedCategoryFactors.inv.app
-        (RingedSite.structureSheafComplex (ringedSite S.Z.sheaf)) :=
+        (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.Z.sheaf)) :=
     ((Category.comp_id u).symm.trans
       (congrArg (fun t ↦ u ≫ t)
         ((modulePushforward S.i).mapDerivedCategoryFactors.hom_inv_id_app
-          (RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))).symm)).trans
+          (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))).symm)).trans
       ((Category.assoc _ _ _).symm.trans
         (congrArg (fun t ↦ t ≫
           (modulePushforward S.i).mapDerivedCategoryFactors.inv.app
-            (RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))) hu))
-  refine Eq.trans (congrArg (fun t ↦ t ≫ (RingedSite.derivedStructureSheafHomNatIso
+            (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))) hu))
+  refine Eq.trans (congrArg (fun t ↦ t ≫ (AlgebraicGeometry.RingedSite.derivedStructureSheafHomNatIso
     (ringedSite S.X.sheaf)).hom.app (DerivedCategory.Q.obj I))
     ((congrArg (fun t ↦ ((derivedSheafHom S.X.sheaf).map
           (Quiver.Hom.op t)).app (DerivedCategory.Q.obj I)) hu').trans
       (NatTrans.congr_app
         ((derivedSheafHom S.X.sheaf).map_comp
           (Quiver.Hom.op ((modulePushforward S.i).mapDerivedCategoryFactors.inv.app
-            (RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))))
+            (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))))
           (Quiver.Hom.op (DerivedCategory.Q.map cu))) (DerivedCategory.Q.obj I)))) ?_
   refine Eq.trans (congrArg (fun t ↦ _ ≫ t)
     (derivedStructureSheafHomNatIso_hom_app_Q S.X I)) ?_
   refine Eq.trans (Category.assoc _ _ _) ?_
   refine Eq.trans (congrArg (fun t ↦ _ ≫ t) ((Category.assoc _ _ _).symm.trans
     ((congrArg (fun t ↦ t ≫ DerivedCategory.Q.map
-        (RingedSite.structureSheafHomEvaluation (ringedSite S.X.sheaf) I))
+        (AlgebraicGeometry.RingedSite.structureSheafHomEvaluation (ringedSite S.X.sheaf) I))
       (derivedSheafHomComparison_naturality_source S.X cu I)).trans
       (Category.assoc _ _ _)))) ?_
   exact congrArg (fun t ↦ _ ≫ _ ≫ t) (DerivedCategory.Q.map_comp _ _).symm
@@ -195,11 +196,11 @@ theorem derivedSheafHom_map_mapDerivedCategoryFactors_symm_op
     (I : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ) :
     (((derivedSheafHom S.X.sheaf).mapIso
         ((modulePushforward S.i).mapDerivedCategoryFactors.app
-          (RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))).symm.op).app
+          (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))).symm.op).app
         (DerivedCategory.Q.obj I)).hom =
       ((derivedSheafHom S.X.sheaf).map
         (Quiver.Hom.op ((modulePushforward S.i).mapDerivedCategoryFactors.inv.app
-          (RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))))).app
+          (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))))).app
         (DerivedCategory.Q.obj I) :=
   rfl
 
@@ -210,93 +211,93 @@ theorem pushforward_derivedStructureSheafHomIso_exactSupport_kInjective
     (I : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ) [I.IsKInjective] :
     (modulePushforward S.i).mapDerivedCategoryFactors.inv.app
           (Stacks.SheafOfModules.sheafHomComplex S.Z.sheaf
-            (RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))
+            (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))
             ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)).obj ≫
         (modulePushforward S.i).mapDerivedCategory.map
           ((Stacks.SheafOfModules.derivedSheafHomComparison S.Z.sheaf
-            (RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))
+            (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))
             ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)).inv ≫
           ((derivedSheafHom S.Z.sheaf).obj
-                (op (RingedSite.derivedStructureSheaf (ringedSite S.Z.sheaf)))).map
+                (op (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite S.Z.sheaf)))).map
               (S.derivedSheafHomExactSupportKInjectiveIso I).inv ≫
-            (RingedSite.derivedStructureSheafHomNatIso (ringedSite S.Z.sheaf)).hom.app
+            (AlgebraicGeometry.RingedSite.derivedStructureSheafHomNatIso (ringedSite S.Z.sheaf)).hom.app
                 (S.derivedSheafHomExactSupport.obj (DerivedCategory.Q.obj I)) ≫
               (S.derivedSheafHomExactSupportKInjectiveIso I).hom) ≫
           (modulePushforward S.i).mapDerivedCategoryFactors.hom.app
               ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I) ≫
             DerivedCategory.Q.map
-              ((Adjunction.mapHomologicalComplexAdjunction
+              ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
                 S.modulePushforwardSheafHomExactSupportAdjunction
                   (ComplexShape.up ℤ)).counit.app I) =
       DerivedCategory.Q.map
         (((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map
-            (RingedSite.structureSheafHomEvaluation (ringedSite S.Z.sheaf)
+            (AlgebraicGeometry.RingedSite.structureSheafHomEvaluation (ringedSite S.Z.sheaf)
               ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)) ≫
-          (Adjunction.mapHomologicalComplexAdjunction
+          (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
             S.modulePushforwardSheafHomExactSupportAdjunction
               (ComplexShape.up ℤ)).counit.app I) := by
   have hnat := (modulePushforward S.i).mapDerivedCategoryFactors_hom_naturality
-    (RingedSite.structureSheafHomEvaluation (ringedSite S.Z.sheaf)
+    (AlgebraicGeometry.RingedSite.structureSheafHomEvaluation (ringedSite S.Z.sheaf)
       ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I))
   have hkey := S.derivedStructureSheafHomIso_exactSupport_kInjective I
   have hstep :
       (modulePushforward S.i).mapDerivedCategoryFactors.inv.app
             (Stacks.SheafOfModules.sheafHomComplex S.Z.sheaf
-              (RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))
+              (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))
               ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)).obj ≫
           (modulePushforward S.i).mapDerivedCategory.map
               (DerivedCategory.Q.map
-                (RingedSite.structureSheafHomEvaluation (ringedSite S.Z.sheaf)
+                (AlgebraicGeometry.RingedSite.structureSheafHomEvaluation (ringedSite S.Z.sheaf)
                   ((S.sheafHomExactSupport.mapHomologicalComplex
                     (ComplexShape.up ℤ)).obj I))) ≫
             (modulePushforward S.i).mapDerivedCategoryFactors.hom.app
                 ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I) ≫
               DerivedCategory.Q.map
-                ((Adjunction.mapHomologicalComplexAdjunction
+                ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
                   S.modulePushforwardSheafHomExactSupportAdjunction
                     (ComplexShape.up ℤ)).counit.app I) =
         DerivedCategory.Q.map
           (((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map
-              (RingedSite.structureSheafHomEvaluation (ringedSite S.Z.sheaf)
+              (AlgebraicGeometry.RingedSite.structureSheafHomEvaluation (ringedSite S.Z.sheaf)
                 ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)) ≫
-            (Adjunction.mapHomologicalComplexAdjunction
+            (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
               S.modulePushforwardSheafHomExactSupportAdjunction
                 (ComplexShape.up ℤ)).counit.app I) := by
     refine Eq.trans (congrArg
       (fun t ↦ (modulePushforward S.i).mapDerivedCategoryFactors.inv.app
         (Stacks.SheafOfModules.sheafHomComplex S.Z.sheaf
-          (RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))
+          (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))
           ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)).obj ≫ t)
       ((Category.assoc _ _ _).symm.trans
         ((congrArg (fun t ↦ t ≫ DerivedCategory.Q.map
-            ((Adjunction.mapHomologicalComplexAdjunction
+            ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
               S.modulePushforwardSheafHomExactSupportAdjunction
                 (ComplexShape.up ℤ)).counit.app I)) hnat).trans
           (Category.assoc _ _ _)))) ?_
     refine Eq.trans ((Category.assoc _ _ _).symm.trans (congrArg
       (fun t ↦ t ≫ DerivedCategory.Q.map
           (((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map
-            (RingedSite.structureSheafHomEvaluation (ringedSite S.Z.sheaf)
+            (AlgebraicGeometry.RingedSite.structureSheafHomEvaluation (ringedSite S.Z.sheaf)
               ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I))) ≫
         DerivedCategory.Q.map
-          ((Adjunction.mapHomologicalComplexAdjunction
+          ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
             S.modulePushforwardSheafHomExactSupportAdjunction
               (ComplexShape.up ℤ)).counit.app I))
       ((modulePushforward S.i).mapDerivedCategoryFactors.inv_hom_id_app
         (Stacks.SheafOfModules.sheafHomComplex S.Z.sheaf
-          (RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))
+          (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))
           ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)).obj))) ?_
     exact (Category.id_comp _).trans (DerivedCategory.Q.map_comp _ _).symm
   exact (congrArg
         (fun t ↦ (modulePushforward S.i).mapDerivedCategoryFactors.inv.app
             (Stacks.SheafOfModules.sheafHomComplex S.Z.sheaf
-              (RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))
+              (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))
               ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)).obj ≫
           (modulePushforward S.i).mapDerivedCategory.map t ≫
             (modulePushforward S.i).mapDerivedCategoryFactors.hom.app
                 ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I) ≫
               DerivedCategory.Q.map
-                ((Adjunction.mapHomologicalComplexAdjunction
+                ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
                   S.modulePushforwardSheafHomExactSupportAdjunction
                     (ComplexShape.up ℤ)).counit.app I))
     hkey).trans hstep
@@ -311,27 +312,27 @@ evaluation at the unit section on `Z`, and the degreewise trace of [Stacks, Tag 
 theorem derivedSheafHomPushforwardModelIso_structureSheaf_comp
     (I : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ) [I.IsKInjective] :
     (S.derivedSheafHomPushforwardModelIso
-          (RingedSite.structureSheafComplex (ringedSite S.Z.sheaf)) I).hom ≫
+          (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.Z.sheaf)) I).hom ≫
         (modulePushforward S.i).mapDerivedCategory.map
-            ((RingedSite.derivedStructureSheafHomNatIso (ringedSite S.Z.sheaf)).hom.app
+            ((AlgebraicGeometry.RingedSite.derivedStructureSheafHomNatIso (ringedSite S.Z.sheaf)).hom.app
               (S.derivedSheafHomExactSupport.obj (DerivedCategory.Q.obj I))) ≫
           S.derivedModulePushforwardSheafHomExactSupportAdjunction.counit.app
             (DerivedCategory.Q.obj I) =
       ((derivedSheafHom S.X.sheaf).map
             (Quiver.Hom.op ((modulePushforward S.i).mapDerivedCategoryFactors.inv.app
-              (RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))))).app
+              (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))))).app
           (DerivedCategory.Q.obj I) ≫
         (Stacks.SheafOfModules.derivedSheafHomComparison S.X.sheaf
             (((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-              (RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))) I).hom ≫
+              (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))) I).hom ≫
           DerivedCategory.Q.map
             ((S.pushforwardSheafHomComplex.iso
-                  (RingedSite.structureSheafComplex (ringedSite S.Z.sheaf)) I).inv ≫
+                  (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.Z.sheaf)) I).inv ≫
               ((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map
-                  (RingedSite.structureSheafHomEvaluation (ringedSite S.Z.sheaf)
+                  (AlgebraicGeometry.RingedSite.structureSheafHomEvaluation (ringedSite S.Z.sheaf)
                     ((S.sheafHomExactSupport.mapHomologicalComplex
                       (ComplexShape.up ℤ)).obj I)) ≫
-                (Adjunction.mapHomologicalComplexAdjunction
+                (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
                   S.modulePushforwardSheafHomExactSupportAdjunction
                     (ComplexShape.up ℤ)).counit.app I) := by
   have composeMappedChain {sourceCategory targetCategory : Type (u + 1)}
@@ -378,33 +379,33 @@ the unit section on `X`, then restriction along `u` followed by the trivialisati
 by the trivialisation of `R ℰom_Z(𝒪_Z[0], -)` pushed forward and by the trace of
 [Stacks, Tag 0A76]. -/
 theorem derivedCore_of_cochainCore
-    (cu : RingedSite.structureSheafComplex (ringedSite S.X.sheaf) ⟶
+    (cu : AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.X.sheaf) ⟶
       ((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-        (RingedSite.structureSheafComplex (ringedSite S.Z.sheaf)))
-    (u : RingedSite.derivedStructureSheaf (ringedSite S.X.sheaf) ⟶
+        (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.Z.sheaf)))
+    (u : AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite S.X.sheaf) ⟶
       (modulePushforward S.i).mapDerivedCategory.obj
-        (RingedSite.derivedStructureSheaf (ringedSite S.Z.sheaf)))
+        (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite S.Z.sheaf)))
     (hu : u ≫ (modulePushforward S.i).mapDerivedCategoryFactors.hom.app
-          (RingedSite.structureSheafComplex (ringedSite S.Z.sheaf)) =
+          (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.Z.sheaf)) =
         DerivedCategory.Q.map cu)
     (I : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ) [I.IsKInjective]
     (hc : (S.pushforwardSheafHomComplex.iso
-            (RingedSite.structureSheafComplex (ringedSite S.Z.sheaf)) I).inv ≫
+            (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.Z.sheaf)) I).inv ≫
           ((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map
-              (RingedSite.structureSheafHomEvaluation (ringedSite S.Z.sheaf)
+              (AlgebraicGeometry.RingedSite.structureSheafHomEvaluation (ringedSite S.Z.sheaf)
                 ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)) ≫
-            (Adjunction.mapHomologicalComplexAdjunction
+            (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
               S.modulePushforwardSheafHomExactSupportAdjunction
                 (ComplexShape.up ℤ)).counit.app I =
         sheafHomComplexHomMap S.X cu (𝟙 I) ≫
-          RingedSite.structureSheafHomEvaluation (ringedSite S.X.sheaf) I) :
+          AlgebraicGeometry.RingedSite.structureSheafHomEvaluation (ringedSite S.X.sheaf) I) :
     ((derivedSheafHom S.X.sheaf).map u.op).app (DerivedCategory.Q.obj I) ≫
-        (RingedSite.derivedStructureSheafHomNatIso (ringedSite S.X.sheaf)).hom.app
+        (AlgebraicGeometry.RingedSite.derivedStructureSheafHomNatIso (ringedSite S.X.sheaf)).hom.app
           (DerivedCategory.Q.obj I) =
       (S.derivedSheafHomPushforwardModelIso
-            (RingedSite.structureSheafComplex (ringedSite S.Z.sheaf)) I).hom ≫
+            (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.Z.sheaf)) I).hom ≫
         (modulePushforward S.i).mapDerivedCategory.map
-            ((RingedSite.derivedStructureSheafHomNatIso (ringedSite S.Z.sheaf)).hom.app
+            ((AlgebraicGeometry.RingedSite.derivedStructureSheafHomNatIso (ringedSite S.Z.sheaf)).hom.app
               (S.derivedSheafHomExactSupport.obj (DerivedCategory.Q.obj I))) ≫
           S.derivedModulePushforwardSheafHomExactSupportAdjunction.counit.app
             (DerivedCategory.Q.obj I) :=
@@ -412,14 +413,15 @@ theorem derivedCore_of_cochainCore
     ((congrArg
         (fun t ↦ ((derivedSheafHom S.X.sheaf).map
               (Quiver.Hom.op ((modulePushforward S.i).mapDerivedCategoryFactors.inv.app
-                (RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))))).app
+                (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))))).app
             (DerivedCategory.Q.obj I) ≫
           (Stacks.SheafOfModules.derivedSheafHomComparison S.X.sheaf
               (((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-                (RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))) I).hom ≫
+                (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))) I).hom ≫
             DerivedCategory.Q.map t) hc).symm.trans
       (S.derivedSheafHomPushforwardModelIso_structureSheaf_comp I).symm)
 
 end RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces
 
 end
+end Stacks

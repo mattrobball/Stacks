@@ -90,6 +90,7 @@ relating the two comparisons.
 * [Stacks Project, Lemma 60.21.1, Tag 07LF](https://stacks.math.columbia.edu/tag/07LF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -303,3 +304,4 @@ end Naturality
 end Crystalline
 
 end
+end Stacks

@@ -28,11 +28,13 @@ induced by `Ψ.map`.
   computed objectwise, as functors on the index category.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {I : Type*} [Category* I] {A : Type*} [Category* A] [Abelian A]
   [HasInjectiveResolutions A] {B : Type*} [Category* B] [Abelian B]
@@ -56,13 +58,13 @@ noncomputable def rightDerivedFamily (Ψ : I ⥤ A ⥤ B) [∀ i, (Ψ.obj i).Add
 /-- The member at `i` of `Ψ.rightDerivedFamily n` is `(Ψ.obj i).rightDerived n`. -/
 @[simp]
 lemma rightDerivedFamily_obj (Ψ : I ⥤ A ⥤ B) [∀ i, (Ψ.obj i).Additive] (n : ℕ) (i : I) :
-    (Ψ.rightDerivedFamily n).obj i = (Ψ.obj i).rightDerived n := rfl
+    ((Functor.rightDerivedFamily Ψ n)).obj i = (Ψ.obj i).rightDerived n := rfl
 
 /-- The action of `Ψ.rightDerivedFamily n` on a morphism `φ` is the morphism of right derived
 functors `NatTrans.rightDerived (Ψ.map φ) n`. -/
 @[simp]
 lemma rightDerivedFamily_map (Ψ : I ⥤ A ⥤ B) [∀ i, (Ψ.obj i).Additive] (n : ℕ) {i j : I}
-    (φ : i ⟶ j) : (Ψ.rightDerivedFamily n).map φ = NatTrans.rightDerived (Ψ.map φ) n := rfl
+    (φ : i ⟶ j) : ((Functor.rightDerivedFamily Ψ n)).map φ = NatTrans.rightDerived (Ψ.map φ) n := rfl
 
 /-- A family of additive functors, flipped, is an additive functor into the functor category. -/
 instance additive_flip (Ψ : I ⥤ A ⥤ B) [∀ i, (Ψ.obj i).Additive] : Ψ.flip.Additive where
@@ -89,7 +91,7 @@ right derived functors induced by `Ψ.map`. -/
 @[sga "4 V 2.4.2" "more general"]
 noncomputable def rightDerivedFlipObjIso (Ψ : I ⥤ A ⥤ B) [∀ i, (Ψ.obj i).Additive] (n : ℕ)
     (X : A) :
-    (Ψ.flip.rightDerived n).obj X ≅ (Ψ.rightDerivedFamily n).flip.obj X :=
+    (Ψ.flip.rightDerived n).obj X ≅ ((Functor.rightDerivedFamily Ψ n)).flip.obj X :=
   NatIso.ofComponents (rightDerivedFlipObjObjIso Ψ n X) (by
     intro i j φ
     let C := (injectiveResolution X).cocomplex
@@ -120,3 +122,4 @@ noncomputable def rightDerivedFlipObjIso (Ψ : I ⥤ A ⥤ B) [∀ i, (Ψ.obj i)
 end CategoryTheory.Functor
 
 end
+end Stacks

@@ -118,15 +118,17 @@ the 2-category of algebraic stacks (**Stacks 03YP**).
 * [Stacks Project, Tag 0DQL](https://stacks.math.columbia.edu/tag/0DQL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w v₁ v₂ v₃ u₁ u₂ u₃
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The absolute diagonal and the product of two 1-morphisms -/
 
@@ -141,7 +143,7 @@ on an object `(x₁, x₂)` it is `(f₁ x₁, f₂ x₂)`. -/
 def productMap {𝒳₁ 𝒳₂ 𝒴₁ 𝒴₂ : Stack.AlgebraicStacks.{u, w} B S hS}
     (f₁ : 𝒳₁ ⟶ 𝒴₁) (f₂ : 𝒳₂ ⟶ 𝒴₂) :
     product B S hS 𝒳₁ 𝒳₂ ⟶ product B S hS 𝒴₁ 𝒴₂ :=
-  Bicategory.InducedBicategory.mkHom (CatFiberedInGroupoids.productMap f₁.hom f₂.hom)
+  Bicategory.InducedBicategory.mkHom (CategoryTheory.CatFiberedInGroupoids.productMap f₁.hom f₂.hom)
 
 variable {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
 
@@ -162,7 +164,7 @@ theorem relativeDiagonal_comp_diagonalComparison (f : 𝒳 ⟶ 𝒴) :
 `c : 𝒳 ×_𝒴 𝒳 ⟶ 𝒳 × 𝒳` and the second projection followed by `f`, over the cospan
 `(f × f, Δ_𝒴)`. -/
 noncomputable def diagonalComparisonSquare (f : 𝒳 ⟶ 𝒴) :
-    Bicategory.TwoCommSq (productMap B S hS f f) (diagonal B S hS 𝒴) where
+    CategoryTheory.Bicategory.TwoCommSq (productMap B S hS f f) (diagonal B S hS 𝒴) where
   pt := twoFibreProduct B S hS f f
   fst := diagonalComparison B S hS f
   snd := Bicategory.InducedBicategory.mkHom
@@ -173,8 +175,8 @@ noncomputable def diagonalComparisonSquare (f : 𝒳 ⟶ 𝒴) :
 /-- `𝒳 ×_𝒴 𝒳` is a 2-fibre product of `f × f` and `Δ_𝒴` in the 2-category of algebraic stacks,
 by the square `AlgebraicGeometry.Stack.AlgebraicStacks.diagonalComparisonSquare`. -/
 noncomputable def isTwoFibreProduct_diagonalComparisonSquare (f : 𝒳 ⟶ 𝒴) :
-    Bicategory.IsTwoFibreProduct (diagonalComparisonSquare B S hS f) :=
-  Bicategory.isTwoFibreProduct_of_underlying
+    CategoryTheory.Bicategory.IsTwoFibreProduct (diagonalComparisonSquare B S hS f) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_of_underlying
     (Stack.isTwoFibreProduct_relativeDiagonalSquare.{u, u, u} B S hS 𝒳.val 𝒳.val 𝒴.val
       f.hom f.hom)
 
@@ -186,14 +188,14 @@ comparison isomorphism of the target. -/
 private def diagonalHomMk {C : Type u₁} [Category.{v₁} C] {X : Type u₂} [Category.{v₂} X]
     {Y : Type u₃} [Category.{v₃} Y] {pX : X ⥤ C} {pY : Y ⥤ C} {F : X ⥤ Y}
     (hF : F ⋙ pY = pX)
-    {Q : TwoFibreProductOver pX pX pY F F} {x₁ x₂ : X} {R T : C} (g : R ⟶ T)
+    {Q : CategoryTheory.TwoFibreProductOver pX pX pY F F} {x₁ x₂ : X} {R T : C} (g : R ⟶ T)
     (ξ : x₁ ⟶ Q.x) (ξ' : x₂ ⟶ Q.y) (a : x₁ ⟶ x₂)
     (hξ : pX.IsHomLift g ξ) (hb : pX.IsHomLift g (a ≫ ξ'))
     (hsq : F.map a ≫ F.map ξ' = F.map ξ ≫ Q.iso.hom) :
-    (TwoFibreProductOver.diagonal hF).obj x₁ ⟶ Q := by
+    (CategoryTheory.TwoFibreProductOver.diagonal hF).obj x₁ ⟶ Q := by
   have := hξ
   have := hb
-  refine TwoFibreProductOver.Hom.mk' ξ (a ≫ ξ') ?_ ?_
+  refine CategoryTheory.TwoFibreProductOver.Hom.mk' ξ (a ≫ ξ') ?_ ?_
   · change eqToHom rfl ≫ pX.map (a ≫ ξ') ≫ eqToHom Q.hy
       = eqToHom rfl ≫ pX.map ξ ≫ eqToHom Q.hx
     rw [IsHomLift.fac' pX g ξ, IsHomLift.fac' pX g (a ≫ ξ')]
@@ -206,13 +208,13 @@ morphism of the base. -/
 private theorem isHomLift_diagonalHomMk {C : Type u₁} [Category.{v₁} C] {X : Type u₂}
     [Category.{v₂} X] {Y : Type u₃} [Category.{v₃} Y] {pX : X ⥤ C} {pY : Y ⥤ C} {F : X ⥤ Y}
     (hF : F ⋙ pY = pX)
-    {Q : TwoFibreProductOver pX pX pY F F} {x₁ x₂ : X} {R T : C} (g : R ⟶ T)
+    {Q : CategoryTheory.TwoFibreProductOver pX pX pY F F} {x₁ x₂ : X} {R T : C} (g : R ⟶ T)
     (ξ : x₁ ⟶ Q.x) (ξ' : x₂ ⟶ Q.y) (a : x₁ ⟶ x₂)
     (hξ : pX.IsHomLift g ξ) (hb : pX.IsHomLift g (a ≫ ξ'))
     (hsq : F.map a ≫ F.map ξ' = F.map ξ ≫ Q.iso.hom) :
-    (TwoFibreProductOver.structureFunctor pX pX pY F F).IsHomLift g
+    (CategoryTheory.TwoFibreProductOver.structureFunctor pX pX pY F F).IsHomLift g
       (diagonalHomMk hF g ξ ξ' a hξ hb hsq) :=
-  TwoFibreProductOver.structureFunctor_isHomLift _ g hξ
+  CategoryTheory.TwoFibreProductOver.structureFunctor_isHomLift _ g hξ
 
 /-- The relative diagonal of a gerbe 1-morphism of algebraic stacks over `S` is surjective, at
 the canonical `AlgebraicGeometry.Stack.AlgebraicStacks.twoFibreProduct` model. The same
@@ -229,7 +231,7 @@ theorem isSurjective_relativeDiagonal_twoFibreProduct_of_isGerbeOver (f : 𝒳 �
   obtain ⟨R, hR, hcov⟩ := hf.locally_full (U := U) Q.iso.hom hvert
   obtain ⟨V, g, hV, hgR⟩ := Stack.exists_isFieldObject_arrow_of_mem_topology B S hS hU hR
   obtain ⟨x₁, x₂, ξ, ξ', a, hξ, hξ', ha, hsq⟩ := hcov g hgR
-  rw [CatFiberedInGroupoids.homFunctor_comp_p f.hom] at hξ hξ' ha
+  rw [CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom] at hξ hξ' ha
   have hbp : 𝒳.val.val.p.IsHomLift g (a ≫ ξ') := by
     simpa using IsHomLift.comp 𝒳.val.val.p (𝟙 V) g a ξ'
   exact ⟨V, hV, g, x₁, IsHomLift.domain_eq 𝒳.val.val.p g ξ,
@@ -244,19 +246,19 @@ theorem isSurjective_relativeDiagonal_twoFibreProduct_of_isGerbeOver (f : 𝒳 �
 noncomputable def stackMapFibreObject (A : BigFppfOver B S hS)
     (g : Stack.schemeStack.{u, w} B S hS A ⟶ 𝒴) :
     𝒴.val.val.p.Fiber A :=
-  (Functor.twoYonedaEvaluation 𝒴.val.val.p A).obj g.hom.hom
+  (CategoryTheory.Functor.twoYonedaEvaluation 𝒴.val.val.p A).obj g.hom.hom
 
 /-- A 1-morphism out of the algebraic stack of an object `A` of the site is 2-isomorphic to the
 1-morphism named by the object of the fibre it evaluates to. -/
 noncomputable def fibreObjectStackMapEvaluationIso (A : BigFppfOver B S hS)
     (g : Stack.schemeStack.{u, w} B S hS A ⟶ 𝒴) :
     Stack.fibreObjectStackMap B S hS 𝒴 A (stackMapFibreObject B S hS A g) ≅ g := by
-  have hfull := Functor.twoYonedaEvaluation_full 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids A
-  have hfaith := Functor.twoYonedaEvaluation_faithful 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids A
+  have hfull := CategoryTheory.Functor.twoYonedaEvaluation_full 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids A
+  have hfaith := CategoryTheory.Functor.twoYonedaEvaluation_faithful 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids A
   exact Bicategory.InducedBicategory.isoMk (Bicategory.InducedBicategory.isoMk
     ((Functor.FullyFaithful.ofFullyFaithful
-        (Functor.twoYonedaEvaluation 𝒴.val.val.p A)).preimageIso
-      (Functor.TwoYoneda.liftBasedEvaluationIso 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids A
+        (CategoryTheory.Functor.twoYonedaEvaluation 𝒴.val.val.p A)).preimageIso
+      (CategoryTheory.Functor.TwoYoneda.liftBasedEvaluationIso 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids A
         (stackMapFibreObject B S hS A g))))
 
 /-- A morphism of `𝒴` from the `f`-image of an object of `𝒳` over `V` to an object over `A`,
@@ -264,52 +266,52 @@ lying over `v : V ⟶ A`, factors the 1-morphism named by the first through `v` 
 named by the second. -/
 noncomputable def fibreObjectStackMapFactorIso (f : 𝒳 ⟶ 𝒴) {A V : BigFppfOver B S hS}
     (v : V ⟶ A) (x : 𝒳.val.val.p.Fiber V) (y : 𝒴.val.val.p.Fiber A)
-    (ψ : (CatFiberedInGroupoids.homFunctor f.hom).obj x.val ⟶ y.val)
+    (ψ : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj x.val ⟶ y.val)
     (hψ : 𝒴.val.val.p.IsHomLift v ψ) :
     Stack.fibreObjectStackMap B S hS 𝒳 V x ≫ f ≅
       Stack.schemeStackMap B S hS v ≫ Stack.fibreObjectStackMap B S hS 𝒴 A y := by
-  have hw : CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p = 𝒳.val.val.p := f.hom.hom.w
-  let ex := Functor.TwoYoneda.liftBasedEvaluationIso 𝒳.val.val.p
+  have hw : CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p = 𝒳.val.val.p := f.hom.hom.w
+  let ex := CategoryTheory.Functor.TwoYoneda.liftBasedEvaluationIso 𝒳.val.val.p
     𝒳.val.isFiberedInGroupoids V x
-  let ey := Functor.TwoYoneda.liftBasedEvaluationIso 𝒴.val.val.p
+  let ey := CategoryTheory.Functor.TwoYoneda.liftBasedEvaluationIso 𝒴.val.val.p
     𝒴.val.isFiberedInGroupoids A y
   have i1 : 𝒴.val.val.p.IsHomLift (𝟙 V)
-      ((CatFiberedInGroupoids.homFunctor f.hom).map
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map
         (Functor.Fiber.fiberInclusion.map ex.hom)) :=
-    PresheafOfCategories.isHomLift_map_of_comp hw (𝟙 V) _ inferInstance
+    CategoryTheory.PresheafOfCategories.isHomLift_map_of_comp hw (𝟙 V) _ inferInstance
   have i0 : 𝒴.val.val.p.IsHomLift (𝟙 A) (Functor.Fiber.fiberInclusion.map ey.inv) :=
     ey.inv.property
   have i2 : 𝒴.val.val.p.IsHomLift v (ψ ≫ Functor.Fiber.fiberInclusion.map ey.inv) :=
     @IsHomLift.comp_lift_id_right' _ _ _ _ 𝒴.val.val.p _ _ _ _ _ v ψ hψ A
       (Functor.Fiber.fiberInclusion.map ey.inv) i0
   have hm : 𝒴.val.val.p.IsHomLift v
-      ((CatFiberedInGroupoids.homFunctor f.hom).map
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map
           (Functor.Fiber.fiberInclusion.map ex.hom) ≫
         ψ ≫ Functor.Fiber.fiberInclusion.map ey.inv) :=
     @IsHomLift.comp_lift_id_left' _ _ _ _ 𝒴.val.val.p _ _ _ V
-      ((CatFiberedInGroupoids.homFunctor f.hom).map
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map
         (Functor.Fiber.fiberInclusion.map ex.hom)) i1 _ _ v
       (ψ ≫ Functor.Fiber.fiberInclusion.map ey.inv) i2
-  have hfull := Functor.twoYonedaEvaluation_full 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids V
-  have hfaith := Functor.twoYonedaEvaluation_faithful 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids V
-  let mm := Functor.TwoYoneda.unitHomOverBase 𝒴.val.val.p v 𝒴.val.isFiberedInGroupoids
+  have hfull := CategoryTheory.Functor.twoYonedaEvaluation_full 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids V
+  have hfaith := CategoryTheory.Functor.twoYonedaEvaluation_faithful 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids V
+  let mm := CategoryTheory.Functor.TwoYoneda.unitHomOverBase 𝒴.val.val.p v 𝒴.val.isFiberedInGroupoids
     (G := (Stack.fibreObjectStackMap B S hS 𝒳 V x ≫ f).hom.hom)
-    (H := Functor.TwoYoneda.liftBased 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids A y)
-    ((CatFiberedInGroupoids.homFunctor f.hom).map
+    (H := CategoryTheory.Functor.TwoYoneda.liftBased 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids A y)
+    ((CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map
         (Functor.Fiber.fiberInclusion.map ex.hom) ≫
       ψ ≫ Functor.Fiber.fiberInclusion.map ey.inv) hm
   have hmm : 𝒴.val.val.p.IsHomLift (𝟙 V) mm :=
-    Functor.TwoYoneda.isHomLift_unitHomOverBase 𝒴.val.val.p v
+    CategoryTheory.Functor.TwoYoneda.isHomLift_unitHomOverBase 𝒴.val.val.p v
       𝒴.val.isFiberedInGroupoids _ hm
-  let e : (Functor.twoYonedaEvaluation 𝒴.val.val.p V).obj
+  let e : (CategoryTheory.Functor.twoYonedaEvaluation 𝒴.val.val.p V).obj
         (Stack.fibreObjectStackMap B S hS 𝒳 V x ≫ f).hom.hom ≅
-      (Functor.twoYonedaEvaluation 𝒴.val.val.p V).obj
+      (CategoryTheory.Functor.twoYonedaEvaluation 𝒴.val.val.p V).obj
         (Stack.schemeStackMap B S hS v ≫
           Stack.fibreObjectStackMap B S hS 𝒴 A y).hom.hom :=
     Stack.fiberIsoOfHomLift B S hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids V mm hmm
   exact Bicategory.InducedBicategory.isoMk (Bicategory.InducedBicategory.isoMk
     ((Functor.FullyFaithful.ofFullyFaithful
-      (Functor.twoYonedaEvaluation 𝒴.val.val.p V)).preimageIso e))
+      (CategoryTheory.Functor.twoYonedaEvaluation 𝒴.val.val.p V)).preimageIso e))
 
 /-- A 1-morphism to a product is the pair of its two components: if `ℓ₁ ≫ f` and `ℓ₂ ≫ f`
 are 2-isomorphic to the two projections of `g : 𝒲 ⟶ 𝒴 × 𝒴`, then `(ℓ₁, ℓ₂)` followed by `f × f`
@@ -320,11 +322,11 @@ noncomputable def pairProductMapIso {𝒲 : Stack.AlgebraicStacks.{u, w} B S hS}
     (θ₂ : ℓ₂ ≫ f ≅ g ≫ (productSquare B S hS 𝒴 𝒴).snd) :
     (diagonal B S hS 𝒲 ≫ productMap B S hS ℓ₁ ℓ₂) ≫ productMap B S hS f f ≅ g :=
   Bicategory.InducedBicategory.isoMk (Bicategory.InducedBicategory.isoMk
-    (CatFiberedInGroupoids.productNatIso _ _
-      (CatFiberedInGroupoids.underlyingIso (Bicategory.InducedBicategory.isoHom θ₁))
-      (CatFiberedInGroupoids.underlyingIso (Bicategory.InducedBicategory.isoHom θ₂))
-      (fun x => (Bicategory.InducedBicategory.isoHom θ₁).hom.hom.isHomLift' x)
-      (fun x => (Bicategory.InducedBicategory.isoHom θ₂).hom.hom.isHomLift' x)))
+    (CategoryTheory.CatFiberedInGroupoids.productNatIso _ _
+      (CategoryTheory.CatFiberedInGroupoids.underlyingIso (CategoryTheory.Bicategory.InducedBicategory.isoHom θ₁))
+      (CategoryTheory.CatFiberedInGroupoids.underlyingIso (CategoryTheory.Bicategory.InducedBicategory.isoHom θ₂))
+      (fun x => (CategoryTheory.Bicategory.InducedBicategory.isoHom θ₁).hom.hom.isHomLift' x)
+      (fun x => (CategoryTheory.Bicategory.InducedBicategory.isoHom θ₂).hom.hom.isHomLift' x)))
 
 /-- A lift `ψ` over `v : V ⟶ A` of the object of the fibre named by `u ≫ π`, from the `f`-image of
 an object `x` of `𝒳`, yields an object of the fibre over `V` whose named 1-morphism followed by `f`
@@ -332,7 +334,7 @@ is 2-isomorphic to `(schemeStackMap v ≫ u) ≫ π`. -/
 private theorem exists_fibreObjectStackMap_comp_iso {𝒲 : Stack.AlgebraicStacks.{u, w} B S hS}
     (f : 𝒳 ⟶ 𝒴) {A V : BigFppfOver B S hS} (v : V ⟶ A)
     (u : Stack.schemeStack.{u, w} B S hS A ⟶ 𝒲) (π : 𝒲 ⟶ 𝒴) {x}
-    (ψ : (CatFiberedInGroupoids.homFunctor f.hom).obj x ⟶
+    (ψ : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj x ⟶
       (stackMapFibreObject B S hS A (u ≫ π)).val)
     (hψ : 𝒴.val.val.p.IsHomLift v ψ) :
     ∃ y : 𝒳.val.val.p.Fiber V, Nonempty (Stack.fibreObjectStackMap B S hS 𝒳 V y ≫ f ≅
@@ -360,7 +362,7 @@ projection of `𝒵 × 𝒴` and by `f`: its second leg is the second projection
 filler is the identity because the product of 1-morphisms commutes with the second projection on
 the nose. -/
 noncomputable def productMapIdLeftSquare (f : 𝒳 ⟶ 𝒴) :
-    Bicategory.TwoCommSq (productSquare B S hS 𝒵 𝒴).snd f where
+    CategoryTheory.Bicategory.TwoCommSq (productSquare B S hS 𝒵 𝒴).snd f where
   pt := product B S hS 𝒵 𝒳
   fst := productMap B S hS (𝟙 𝒵) f
   snd := (productSquare B S hS 𝒵 𝒳).snd
@@ -370,7 +372,7 @@ noncomputable def productMapIdLeftSquare (f : 𝒳 ⟶ 𝒴) :
 `(𝒵 × 𝒴) ×_{pr₂, 𝒴, f} 𝒳`, read as a square over the cospan of structure 1-morphisms of `𝒵` and
 `𝒳` to the final object. -/
 noncomputable def productCancelSquare (f : 𝒳 ⟶ 𝒴) :
-    Bicategory.TwoCommSq (toTerminalStack B S hS 𝒵) (toTerminalStack B S hS 𝒳) :=
+    CategoryTheory.Bicategory.TwoCommSq (toTerminalStack B S hS 𝒵) (toTerminalStack B S hS 𝒳) :=
   Stack.cancelSndSquareAlgebraicStacks B S hS (toTerminalStack B S hS 𝒵)
     (toTerminalStack B S hS 𝒴) f (toTerminalStack B S hS 𝒳)
     (toTerminalStackCompIso B S hS f)
@@ -378,7 +380,7 @@ noncomputable def productCancelSquare (f : 𝒳 ⟶ 𝒴) :
 /-- The comparison of `AlgebraicGeometry.Stack.AlgebraicStacks.productCancelSquare` with the
 canonical 2-fibre product square of the same cospan, whose apex is `𝒵 × 𝒳`. -/
 noncomputable def productCancelPreHom (f : 𝒳 ⟶ 𝒴) :
-    Bicategory.TwoCommSq.PreHom (productCancelSquare B S hS 𝒵 f)
+    CategoryTheory.Bicategory.TwoCommSq.PreHom (productCancelSquare B S hS 𝒵 f)
       (Stack.twoFibreProductSquareAlgebraicStacks B S hS (toTerminalStack B S hS 𝒵)
         (toTerminalStack B S hS 𝒳)) :=
   Stack.canonicalPreHomAlgebraicStacks B S hS _ _ (productCancelSquare B S hS 𝒵 f)
@@ -403,29 +405,29 @@ noncomputable def productMapIdLeftIsoFst (f : 𝒳 ⟶ 𝒴) :
         (productSquare B S hS 𝒵 𝒴).snd f).fst ≅
       (productCancelPreHom B S hS 𝒵 f).hom ≫ (productMapIdLeftSquare B S hS 𝒵 f).fst :=
   Bicategory.InducedBicategory.isoMk (Bicategory.InducedBicategory.isoMk
-    (CatFiberedInGroupoids.productNatIso (𝒳 := 𝒵.val) (𝒴 := 𝒴.val)
+    (CategoryTheory.CatFiberedInGroupoids.productNatIso (𝒳 := 𝒵.val) (𝒴 := 𝒴.val)
       (Stack.twoFibreProductSquareAlgebraicStacks B S hS
         (productSquare B S hS 𝒵 𝒴).snd f).fst.hom.hom
       ((productCancelPreHom B S hS 𝒵 f).hom ≫
         (productMapIdLeftSquare B S hS 𝒵 f).fst).hom.hom
       (Iso.refl _)
-      (CatFiberedInGroupoids.underlyingIso (Bicategory.InducedBicategory.isoHom
+      (CategoryTheory.CatFiberedInGroupoids.underlyingIso (CategoryTheory.Bicategory.InducedBicategory.isoHom
         (Stack.twoFibreProductSquareAlgebraicStacks B S hS
           (productSquare B S hS 𝒵 𝒴).snd f).iso))
       (fun x => IsHomLift.id (BasedFunctor.w_obj
         (BasedFunctor.comp (Stack.twoFibreProductSquareAlgebraicStacks B S hS
             (productSquare B S hS 𝒵 𝒴).snd f).fst.hom.hom
-          ⟨TwoFibreProductOver.fst 𝒵.val.val.p 𝒴.val.val.p
+          ⟨CategoryTheory.TwoFibreProductOver.fst 𝒵.val.val.p 𝒴.val.val.p
             (𝟭 (BigFppfOver B S hS)) 𝒵.val.val.p 𝒴.val.val.p,
-            TwoFibreProductOver.fst_comp_eq⟩) x))
-      (fun x => (Bicategory.InducedBicategory.isoHom
+            CategoryTheory.TwoFibreProductOver.fst_comp_eq⟩) x))
+      (fun x => (CategoryTheory.Bicategory.InducedBicategory.isoHom
         (Stack.twoFibreProductSquareAlgebraicStacks B S hS
           (productSquare B S hS 𝒵 𝒴).snd f).iso).hom.hom.isHomLift' x)))
 
 /-- The comparison of the canonical 2-fibre product square of the cospan `(pr₂, f)` with
 `AlgebraicGeometry.Stack.AlgebraicStacks.productMapIdLeftSquare`. -/
 noncomputable def productMapIdLeftPreHom (f : 𝒳 ⟶ 𝒴) :
-    Bicategory.TwoCommSq.PreHom
+    CategoryTheory.Bicategory.TwoCommSq.PreHom
       (Stack.twoFibreProductSquareAlgebraicStacks B S hS
         (productSquare B S hS 𝒵 𝒴).snd f)
       (productMapIdLeftSquare B S hS 𝒵 f) where
@@ -449,19 +451,19 @@ noncomputable def productMapIdLeftPreHom (f : 𝒳 ⟶ 𝒴) :
 `AlgebraicGeometry.Stack.AlgebraicStacks.productMapIdLeftSquare` is a 2-fibre product of the
 cospan given by the second projection of `𝒵 × 𝒴` and by `f`. -/
 noncomputable def isTwoFibreProduct_productMapIdLeftSquare (f : 𝒳 ⟶ 𝒴) :
-    Bicategory.IsTwoFibreProduct (productMapIdLeftSquare B S hS 𝒵 f) :=
-  Bicategory.isTwoFibreProduct_of_underlying
-    (Bicategory.isTwoFibreProduct_of_isEquivalence_from
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    CategoryTheory.Bicategory.IsTwoFibreProduct (productMapIdLeftSquare B S hS 𝒵 f) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_of_underlying
+    (CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_from
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         (productSquare B S hS 𝒵 𝒴).snd.hom f.hom)
-      (Bicategory.TwoCommSq.PreHom.underlying (productMapIdLeftPreHom B S hS 𝒵 f))
+      (CategoryTheory.Bicategory.TwoCommSq.PreHom.underlying (productMapIdLeftPreHom B S hS 𝒵 f))
       (isEquivalence_productCancelPreHom B S hS 𝒵 f))
 
 /-- The product of an identity with a surjective 1-morphism is surjective. -/
 theorem isSurjective_productMap_id_left (f : 𝒳 ⟶ 𝒴) (hf : Stack.IsSurjective B S hS f) :
     Stack.IsSurjective B S hS (productMap B S hS (𝟙 𝒵) f) :=
   Stack.isSurjective_of_isTwoFibreProduct B S hS (productMapIdLeftSquare B S hS 𝒵 f).swap
-    (Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_productMapIdLeftSquare B S hS 𝒵 f)) hf
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_productMapIdLeftSquare B S hS 𝒵 f)) hf
 
 /-- The product of an identity with a flat 1-morphism is flat. -/
 theorem isFlat_productMap_id_left (f : 𝒳 ⟶ 𝒴) (hf : IsFlat B S hS f) :
@@ -531,16 +533,16 @@ theorem isQuasiCompactMorphism_diagonal_of_isGerbeOver (f : 𝒳 ⟶ 𝒴)
     productMap B S hS (Stack.fibreObjectStackMap B S hS 𝒳 (V i) y₁)
       (Stack.fibreObjectStackMap B S hS 𝒳 (V i) y₂)
   have hqc1 := Stack.isQuasiCompactStack_of_isTwoFibreProduct B S hS
-    (Bicategory.isTwoFibreProduct_swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
       (Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS ℓ
         (diagonalComparison B S hS f)))
     (Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS
       (diagonalComparison B S hS f) ℓ) (hc _ ℓ h𝒱)
   exact Stack.isQuasiCompactStack_of_isTwoFibreProduct B S hS
-    (Bicategory.isTwoFibreProduct_swap
-      (Bicategory.isTwoFibreProduct_reindexSnd ι
-        (Bicategory.isTwoFibreProduct_paste
-          (Bicategory.isTwoFibreProduct_swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.Bicategory.isTwoFibreProduct_reindexSnd ι
+        (CategoryTheory.Bicategory.isTwoFibreProduct_paste
+          (CategoryTheory.Bicategory.isTwoFibreProduct_swap
             (isTwoFibreProduct_diagonalComparisonSquare B S hS f))
           (Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS
             (diagonalComparison B S hS f) ℓ))))
@@ -550,3 +552,4 @@ theorem isQuasiCompactMorphism_diagonal_of_isGerbeOver (f : 𝒳 ⟶ 𝒴)
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

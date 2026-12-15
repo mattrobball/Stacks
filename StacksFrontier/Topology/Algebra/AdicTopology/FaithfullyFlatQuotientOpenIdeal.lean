@@ -39,11 +39,13 @@ hand out of `Ideal.Quotient.lift`, with bijectivity read off a two-sided inverse
 through a double-quotient equivalence for ideals, which Mathlib does not carry.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace RingHom
+open scoped _root_.RingHom
 
 variable {A C : Type u} [CommRing A] [CommRing C]
 
@@ -161,3 +163,4 @@ public theorem faithfullyFlat_quotientMap_closure_of_le (φ : A →+* C) {I₀ I
 end RingHom
 
 end
+end Stacks

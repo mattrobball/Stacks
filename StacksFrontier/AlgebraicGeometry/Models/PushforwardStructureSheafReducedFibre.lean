@@ -89,7 +89,7 @@ theorem bijective_of_bijective_localization_away (φ : A →+* B) (s : A)
     exact sub_eq_zero.mp (hφs _ h0)
 
 /-- In a ring `A` with `A/(s)` reduced, the radical of `(s)` is `(s)`. -/
-theorem mem_span_singleton_of_mem_radical {s a : A} (hred : IsReduced (A ⧸ Ideal.span {s}))
+theorem mem_span_singleton_of_mem_radical {s a : A} (hred : _root_.IsReduced (A ⧸ Ideal.span {s}))
     (ha : a ∈ (Ideal.span {s}).radical) : ∃ a', a = s * a' := by
   obtain ⟨n, hn⟩ := ha
   have hnil : IsNilpotent (Ideal.Quotient.mk (Ideal.span {s}) a) :=
@@ -116,9 +116,9 @@ theorem isIso_unitToPushforwardObjUnit_of_isReduced_quotient [QuasiCompact f] [Q
       W.presheaf.map (homOfLE le_top).op (f.appTop s) * b = 0 → b = 0)
     (hiso : IsIso (f ∣_ X.basicOpen s))
     (hred : ∀ U : X.affineOpens,
-      IsReduced (Γ(X, U) ⧸ Ideal.span {X.presheaf.map (homOfLE le_top).op s})) :
+      _root_.IsReduced (Γ(X, U) ⧸ Ideal.span {X.presheaf.map (homOfLE le_top).op s})) :
     IsIso (SheafOfModules.unitToPushforwardObjUnit f.toRingCatSheafHom) := by
-  refine Scheme.Modules.isIso_of_isIso_app_affineOpens _ fun U => ?_
+  refine AlgebraicGeometry.Scheme.Modules.isIso_of_isIso_app_affineOpens _ fun U => ?_
   set sU : Γ(X, U.val) := X.presheaf.map (homOfLE le_top).op s with hsU
   set φ : Γ(X, U.val) →+* Γ(W, f ⁻¹ᵁ U.val) := (f.app U.val).hom with hφ
   have hφs : φ sU = W.presheaf.map (homOfLE le_top).op (f.appTop s) := by

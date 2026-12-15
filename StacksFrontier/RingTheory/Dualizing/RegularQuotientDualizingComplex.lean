@@ -72,9 +72,10 @@ about, so no comparison of scalar actions is needed.
 * [Stacks Project, Tag 0AX0](https://stacks.math.columbia.edu/tag/0AX0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated TensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -338,3 +339,4 @@ end Main
 end Dualizing
 
 end
+end Stacks

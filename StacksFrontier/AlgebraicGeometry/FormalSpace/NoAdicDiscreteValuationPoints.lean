@@ -59,6 +59,7 @@ source although the argument does not use it.
 * [Stacks Project, Tag 0GBR](https://stacks.math.columbia.edu/tag/0GBR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AlgebraicGeometry.FormalSpace
@@ -111,7 +112,7 @@ theorem not_isAdic_of_forall_exists_pow {A : Type*} [CommRing A] [TopologicalSpa
     [IsTopologicalRing A] {τ : A} (hA : _root_.IsAdic (Ideal.span {τ}))
     (hτ : ∀ n : ℕ, n ≠ 0 → ∃ s : A, s ^ n = τ) {R : Type*} [CommRing R] [IsDomain R]
     [IsDiscreteValuationRing R] [TopologicalSpace R] [IsTopologicalRing R]
-    (hR : _root_.IsAdic (IsLocalRing.maximalIdeal R)) (φ : A →+* R) : ¬ φ.IsAdic := by
+    (hR : _root_.IsAdic (IsLocalRing.maximalIdeal R)) (φ : A →+* R) : ¬ (RingHom.IsAdic φ) := by
   rintro ⟨I, hI, hIR⟩
   obtain ⟨m, hm⟩ := exists_pow_le_of_isAdic hA hI
   obtain ⟨nI, hnI⟩ := exists_pow_le_of_isAdic hI hA
@@ -211,7 +212,7 @@ theorem not_isAdic_toDiscreteValuationRing [TopologicalSpace (Completion k)]
     (hA : _root_.IsAdic (Ideal.span {completionGenerator k})) (R : Type*) [CommRing R]
     [IsDomain R] [IsDiscreteValuationRing R] [TopologicalSpace R] [IsTopologicalRing R]
     [IsAdicComplete (IsLocalRing.maximalIdeal R) R]
-    (hR : _root_.IsAdic (IsLocalRing.maximalIdeal R)) (φ : Completion k →+* R) : ¬ φ.IsAdic :=
+    (hR : _root_.IsAdic (IsLocalRing.maximalIdeal R)) (φ : Completion k →+* R) : ¬ (RingHom.IsAdic φ) :=
   not_isAdic_of_forall_exists_pow hA
     (fun _ hn => exists_pow_eq_completionGenerator k hn) hR φ
 
@@ -220,3 +221,4 @@ end FractionalPowers
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

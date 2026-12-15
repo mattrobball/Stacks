@@ -129,44 +129,44 @@ lemma ratioFun_mul (n m : ℤ) {W : Opens (ProjectiveSpectrum.top 𝒮)}
 /-- The multiplication map `𝒪(a) ⊗ 𝒪(b) → 𝒪(a+b)` sends the image of a pure tensor of honest
 sections to the section whose value at each point is the product of the two local values. -/
 lemma twistMultiplicationMap_tmul (a b : ℤ) (W : Opens (ProjectiveSpectrum.top 𝒮))
-    (ς : ProjectiveSpectrum.Proj.moduleSections 𝒮 (twistGrading (S := S) 𝒮 a) W)
-    (τ : ProjectiveSpectrum.Proj.moduleSections 𝒮 (twistGrading (S := S) 𝒮 b) W) (x : W) :
+    (ς : ProjectiveSpectrum.Proj.moduleSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 a) W)
+    (τ : ProjectiveSpectrum.Proj.moduleSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 b) W) (x : W) :
     ((((twistMultiplicationMap 𝒮 a b).val.app (op W)).hom
       (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection (AlgebraicGeometry.Proj
         𝒮).toRingedSpace
-        (twistingSheaf 𝒮 a) (twistingSheaf 𝒮 b) (op W) (ς ⊗ₜ[_] τ))).val x)
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 a) (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 b) (op W) (ς ⊗ₜ[_] τ))).val x)
       = ς.val x * τ.val x := by
-  let _ := tensorGrading_decomposition (S := S) 𝒮 (twistGrading (S := S) 𝒮 a)
-    (twistGrading (S := S) 𝒮 b)
-  let _ := tensorGrading_gradedSMul (S := S) 𝒮 (twistGrading (S := S) 𝒮 a)
-    (twistGrading (S := S) 𝒮 b)
+  let _ := tensorGrading_decomposition (S := S) 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 a)
+    (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 b)
+  let _ := tensorGrading_gradedSMul (S := S) 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 a)
+    (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 b)
   have hcomp : ((twistMultiplicationMap 𝒮 a b).val.app (op W)).hom
       (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection (AlgebraicGeometry.Proj
         𝒮).toRingedSpace
-        (twistingSheaf 𝒮 a) (twistingSheaf 𝒮 b) (op W) (ς ⊗ₜ[_] τ))
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 a) (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 b) (op W) (ς ⊗ₜ[_] τ))
       = ((associatedModuleSheafMap 𝒮
-          (Stacks.GradedModule.tensorGrading (S := S) (twistGrading (S := S) 𝒮 a)
-            (twistGrading (S := S) 𝒮 b))
-          (twistGrading (S := S) 𝒮 (a + b)) (TensorProduct.lid S S).toLinearMap
+          (Stacks.GradedModule.tensorGrading (S := S) (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 a)
+            (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 b))
+          (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (a + b)) (TensorProduct.lid S S).toLinearMap
           (twistMultiplication_preserves_grading 𝒮 a b)).val.app (op W)).hom
-        (((associatedModuleSheafTensorMap 𝒮 (twistGrading (S := S) 𝒮 a)
-            (twistGrading (S := S) 𝒮 b)).val.app (op W)).hom
+        (((associatedModuleSheafTensorMap 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 a)
+            (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 b)).val.app (op W)).hom
           (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection (AlgebraicGeometry.Proj
             𝒮).toRingedSpace
-            (twistingSheaf 𝒮 a) (twistingSheaf 𝒮 b) (op W) (ς ⊗ₜ[_] τ))) := rfl
+            (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 a) (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 b) (op W) (ς ⊗ₜ[_] τ))) := rfl
   have hstep : ((twistMultiplicationMap 𝒮 a b).val.app (op W)).hom
       (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection (AlgebraicGeometry.Proj
         𝒮).toRingedSpace
-        (twistingSheaf 𝒮 a) (twistingSheaf 𝒮 b) (op W) (ς ⊗ₜ[_] τ))
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 a) (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 b) (op W) (ς ⊗ₜ[_] τ))
       = ((associatedModuleSheafMap 𝒮
-          (Stacks.GradedModule.tensorGrading (S := S) (twistGrading (S := S) 𝒮 a)
-            (twistGrading (S := S) 𝒮 b))
-          (twistGrading (S := S) 𝒮 (a + b)) (TensorProduct.lid S S).toLinearMap
+          (Stacks.GradedModule.tensorGrading (S := S) (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 a)
+            (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 b))
+          (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (a + b)) (TensorProduct.lid S S).toLinearMap
           (twistMultiplication_preserves_grading 𝒮 a b)).val.app (op W)).hom
-        (tensorModuleSectionsAddHom 𝒮 (twistGrading (S := S) 𝒮 a)
-          (twistGrading (S := S) 𝒮 b) W (ς ⊗ₜ[_] τ)) :=
+        (tensorModuleSectionsAddHom 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 a)
+          (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 b) W (ς ⊗ₜ[_] τ)) :=
     hcomp.trans (congrArg _ (associatedModuleSheafTensorMap_app_toTensorSheafSection 𝒮
-      (twistGrading (S := S) 𝒮 a) (twistGrading (S := S) 𝒮 b) (op W) _))
+      (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 a) (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 b) (op W) _))
   rw [hstep, tensorModuleSectionsAddHom_tmul]
   exact map_lid_tensorLocalization _ _ _
 
@@ -191,7 +191,7 @@ lemma bijective_twistMultiplicationMap_toTensorSheafSection
     Function.Bijective (fun z => ((twistMultiplicationMap 𝒮 a b).val.app (op W)).hom
       (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection (AlgebraicGeometry.Proj
         𝒮).toRingedSpace
-        (twistingSheaf 𝒮 a) (twistingSheaf 𝒮 b) (op W) z)) := by
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 a) (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 b) (op W) z)) := by
   have hab : (n + m : ℤ) * d = a + b := by rw [← ha, ← hb]; ring
   refine bijective_of_tmul_generators (ratioEquiv 𝒮 hp hq ha hW) (ratioEquiv 𝒮 hp hq hb hW)
     (ratioEquiv 𝒮 hp hq hab hW) _ (fun r x y => ?_) ?_
@@ -239,7 +239,7 @@ noncomputable def twistUnitAb (a b : ℤ) :=
       (⟨(AlgebraicGeometry.Proj 𝒮).toRingedSpace.presheaf,
         (AlgebraicGeometry.Proj 𝒮).toRingedSpace.IsSheaf⟩ : Sheaf _ CommRingCat.{u})).unit.app
       (PresheafOfModules.tensorObj (O := (AlgebraicGeometry.Proj 𝒮).toRingedSpace.presheaf)
-        (twistingSheaf 𝒮 a).val (twistingSheaf 𝒮 b).val))
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 a).val (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 b).val))
 
 /-- The multiplication map `𝒪(a) ⊗ 𝒪(b) → 𝒪(a+b)`, read on the underlying presheaves of abelian
 groups. -/

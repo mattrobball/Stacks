@@ -12,6 +12,7 @@ field and localizes correctly at each prime above `t`.
 
 @[expose] public section
 
+namespace Stacks
 open scoped Pointwise
 
 universe u v w
@@ -796,3 +797,4 @@ lemma exists_finite_glued_subalgebra
     shrink_local_residue A D c M N hMM hc hTfinite hTinj
   exact ⟨T, hTfinite, hTinj, hTlocal, hTlocalHom, hTresidue,
     exists_pow_torsion_of_fg t T hTfg, ℓ, hloc⟩
+end Stacks

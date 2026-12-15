@@ -37,6 +37,7 @@ are homomorphisms of differential graded modules.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u v w
@@ -263,3 +264,4 @@ theorem Hom.comp_cokernelπ (f : Hom M N) : f ≫ f.cokernelπ = 0 := by
   exact ⟨x, rfl⟩
 
 end DifferentialGradedModule
+end Stacks

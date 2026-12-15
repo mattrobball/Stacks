@@ -26,8 +26,9 @@ Let `R → A` be a flat ring map of finite presentation. Any two relative dualiz
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory Limits
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory MonoidalCategory Limits
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -83,3 +84,4 @@ theorem IsRelativeDualizingComplex.nonempty_iso {R A : Type u} [CommRing R] [Com
     fL.symm ≪≫ eL.symm⟩
 
 end Dualizing
+end Stacks

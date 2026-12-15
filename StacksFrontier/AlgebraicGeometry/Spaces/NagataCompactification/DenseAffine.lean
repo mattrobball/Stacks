@@ -48,30 +48,32 @@ Being of finite type over `Spec ℤ` is read, as in
 * [Stacks Project, Tag 09YA](https://stacks.math.columbia.edu/tag/09YA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **An algebraic space of finite type over `Spec ℤ` is locally of finite type over `S`.** The
 view over `Spec ℤ` of the structure morphism to `S` is followed by a morphism to the terminal
 presheaf with locally-of-finite-type composite, so it is locally of finite type, and local
 finite type is unchanged by the view. -/
-theorem isLocallyOfFiniteType_of_isFiniteType_viewOverIntegers (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isLocallyOfFiniteType_of_isFiniteType_viewOverIntegers (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
-    (h : IsFiniteType B (⊤_ Scheme.{u}) hZ (terminal.from (viewOverIntegers B S hS hZ Y)))
+    (h : IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (terminal.from (viewOverIntegers B S hS hZ Y)))
     (t : Y ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS)))) : IsLocallyOfFiniteType B S hS t := by
   let k : B.obj hS ⟶ B.obj hZ := ⟨terminal.from S⟩
-  rw [← isLocallyOfFiniteType_relocalize_iff B S hS (⊤_ Scheme.{u}) hZ k t]
+  rw [← isLocallyOfFiniteType_relocalize_iff B S hS (⊤_ AlgebraicGeometry.Scheme.{u}) hZ k t]
   refine isLocallyOfFiniteType_of_comp B _ hZ (isAlgebraicSpace_viewOver B S _ hS hZ k Y hY)
     (isAlgebraicSpace_viewOver B S _ hS hZ k _ (isAlgebraicSpace_yoneda B S hS _))
     (isAlgebraicSpace_terminal B _ hZ) _ (terminal.from _) ?_
-  rw [terminal.hom_ext ((OverShriek.relocalizePresheafFunctor k).map t ≫ terminal.from _)
+  rw [terminal.hom_ext ((CategoryTheory.OverShriek.relocalizePresheafFunctor k).map t ≫ terminal.from _)
     (terminal.from (viewOverIntegers B S hS hZ Y))]
   exact h.1
 
@@ -79,11 +81,11 @@ theorem isLocallyOfFiniteType_of_isFiniteType_viewOverIntegers (hZ : B.Contains 
 compactifiable over it.** Let `Y` be a quasi-compact and quasi-separated algebraic space of finite
 type over `Spec ℤ`, and let `v : V ⟶ Y` be a morphism locally of finite type from an affine
 scheme. Then `v` has a compactification. -/
-theorem hasCompactification_yoneda_of_isLocallyOfFiniteType (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem hasCompactification_yoneda_of_isLocallyOfFiniteType (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
     (hYqc : IsQuasiCompactSpace B S hS Y) (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y)
-    (hYft : IsFiniteType B (⊤_ Scheme.{u}) hZ (terminal.from (viewOverIntegers B S hS hZ Y)))
-    (V : BigFppfOver B S hS) (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hYft : IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (terminal.from (viewOverIntegers B S hS hZ Y)))
+    (V : BigFppfOver B S hS) (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (v : yoneda.obj V ⟶ Y) (hv : IsLocallyOfFiniteType B S hS v) :
     HasCompactification B S hS v := by
   refine hasCompactification_yoneda_of_isAffine hZ hY hYqc hYqs V hV ?_ v
@@ -104,14 +106,14 @@ and has a compactification over `Y`.
 
 The dense open affine is Stacks 06NH, 0BA8 and 01ZV,
 `AlgebraicGeometry.Space.exists_dense_affine_openImmersion_self`. -/
-theorem exists_dense_affine_openImmersion_hasCompactification (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_dense_affine_openImmersion_hasCompactification (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hXN : IsNoetherian B S hS hZ X) (hY : IsAlgebraicSpace B S hS Y)
     (hYqc : IsQuasiCompactSpace B S hS Y) (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y)
-    (hYft : IsFiniteType B (⊤_ Scheme.{u}) hZ (terminal.from (viewOverIntegers B S hS hZ Y)))
+    (hYft : IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (terminal.from (viewOverIntegers B S hS hZ Y)))
     (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f) :
     ∃ (D : BigFppfOver B S hS) (u : yoneda.obj D ⟶ X),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj D) ∧ IsOpenImmersion B S hS u ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj D) ∧ IsOpenImmersion B S hS u ∧
         DenseRange (pointsMap B S hS (yoneda.obj D) u) ∧ HasCompactification B S hS (u ≫ f) := by
   obtain ⟨D, u, hD, hu, hdense⟩ := exists_dense_affine_openImmersion_self B S hS hZ X hX hXN
   exact ⟨D, u, hD, hu, hdense, hasCompactification_yoneda_of_isLocallyOfFiniteType hZ hY hYqc hYqs
@@ -122,3 +124,4 @@ theorem exists_dense_affine_openImmersion_hasCompactification (hZ : B.Contains (
 end AlgebraicGeometry.Space
 
 end
+end Stacks

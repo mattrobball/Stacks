@@ -61,17 +61,19 @@ consumer, and keeping `j` opaque is what makes the statement elaborate.
 * [Stacks Project, Tag 04KA](https://stacks.math.columbia.edu/tag/04KA)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -85,7 +87,7 @@ A section of `M|_V` over a chart `W` of `V` *is* a section of `M` over the compo
 being supported on `|h|⁻¹T` there is being supported on `T` here, by
 `AlgebraicGeometry.Space.sectionSupportedIn_etaleModulePullback_iff`. -/
 theorem hasNoSectionsSupportedIn_etaleModulePullback
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {V X : AlgebraicSpaces B S hS} (h : V ⟶ X) (hh : IsEtale B S hS h.hom)
     (T : Set (points B S hS X.obj)) (M : Modules.{u, u} B S hS X.obj X.property)
     (hM : HasNoSectionsSupportedIn B S hS X T M) :
@@ -98,7 +100,7 @@ theorem hasNoSectionsSupportedIn_etaleModulePullback
 modules**, being the case of
 `AlgebraicGeometry.Space.hasNoSectionsSupportedIn_of_injective` at an isomorphism. -/
 theorem hasNoSectionsSupportedIn_of_iso
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : AlgebraicSpaces B S hS} (T : Set (points B S hS X.obj))
     {M N : Modules.{u, u} B S hS X.obj X.property} (ψ : M ≅ N)
     (hN : HasNoSectionsSupportedIn B S hS X T N) :
@@ -118,7 +120,7 @@ Both étale pullbacks are compared with the pullback of Stacks 03LU by Stacks 03
 `AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback`, and in between the two
 pullbacks compose by `AlgebraicGeometry.Space.modulePullbackCompIso`. -/
 def etaleModulePullbackModulePullbackIso
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {V Q X : AlgebraicSpaces B S hS} (j : V ⟶ Q) (hj : IsEtale B S hS j.hom) (q : Q ⟶ X)
     (hjq : IsEtale B S hS (j ≫ q).hom) (M : Modules.{u, u} B S hS X.obj X.property) :
     (etaleModulePullback B S hS j hj).obj ((modulePullback B S hS q).obj M) ≅
@@ -136,7 +138,7 @@ nonzero local section supported on `|j|⁻¹|q|⁻¹T`.
 This is `AlgebraicGeometry.Space.hasNoSectionsSupportedIn_etaleModulePullback` along `j ≫ q`,
 carried across `AlgebraicGeometry.Space.etaleModulePullbackModulePullbackIso`. -/
 theorem hasNoSectionsSupportedIn_etaleModulePullback_modulePullback
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {V Q X : AlgebraicSpaces B S hS} (j : V ⟶ Q) (hj : IsEtale B S hS j.hom) (q : Q ⟶ X)
     (hjq : IsEtale B S hS (j ≫ q).hom) (T : Set (points B S hS X.obj))
     (M : Modules.{u, u} B S hS X.obj X.property) (hM : HasNoSectionsSupportedIn B S hS X T M) :
@@ -170,7 +172,7 @@ support lies in `T₁ ∪ T₂` and the chart misses `T₂` — hence is zero by
 This is the space-level counterpart of the scheme-level
 `AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule_union_eq`. -/
 theorem supportedSectionsSubmodule_union_eq_of_isEtale
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {V X : AlgebraicSpaces B S hS} (j : V ⟶ X) (hj : IsEtale B S hS j.hom) [Mono j.hom]
     (T₁ T₂ : Set (points B S hS X.obj)) (hT₂ : IsClosed T₂)
     (hfac : ∀ (A : BigFppfOver B S hS) (f : yoneda.obj A ⟶ X.obj),
@@ -228,7 +230,7 @@ whose source lies over `T`.**  A section of the submodule over a chart of `V` is
 `N` supported on `T` over the composite chart, and no point of that chart lies over `T`, so its
 support is empty and it is zero. -/
 theorem etaleModulePullback_map_supportedSections_ι_eq_zero
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Vb P₁ : AlgebraicSpaces B S hS} (h : Vb ⟶ P₁) (hh : IsEtale B S hS h.hom)
     (T : Set (points B S hS P₁.obj)) (N : Modules.{u, u} B S hS P₁.obj P₁.property)
     (hempty : pointsMap B S hS Vb.obj h.hom ⁻¹' T = ∅) :
@@ -260,7 +262,7 @@ pullback of the projection is the cokernel projection of a zero morphism, which 
 the statement is then carried to the composite of the two pullbacks across Stacks 03LW and
 `AlgebraicGeometry.Space.modulePullbackCompIso`. -/
 theorem isIso_etaleModulePullback_map_modulePullback_map_cokernelProjection
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Vb Q P₁ : AlgebraicSpaces B S hS} (j : Vb ⟶ Q) (hj : IsEtale B S hS j.hom)
     (q : Q ⟶ P₁) (hjq : IsEtale B S hS (j ≫ q).hom)
     (T : Set (points B S hS P₁.obj)) (N : Modules.{u, u} B S hS P₁.obj P₁.property)
@@ -296,7 +298,7 @@ theorem isIso_etaleModulePullback_map_modulePullback_map_cokernelProjection
 
 section AvoidingCharts
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- The chart point-map sends the scheme point of `x` to the point of `F` under `x`. -/
@@ -317,7 +319,7 @@ private theorem mem_range_pointsMap_openChartInclusion_iff (V : SmallEtale B S h
     pointsToScheme B S hS ((SmallEtale.toOver B S hS F).obj V) x ∈ (O : Set (chartScheme V)) := by
   rw [range_pointsMap_yoneda_eq_preimage,
     toScheme_map_toOver_map_openChartInclusion, Set.mem_preimage]
-  exact Set.ext_iff.mp (Scheme.Opens.range_ι O) _
+  exact Set.ext_iff.mp (AlgebraicGeometry.Scheme.Opens.range_ι O) _
 
 /-- **Enlarging the supported set by a set carrying no sections.**  Let `T ⊆ |F|` be closed and
 `W ⊆ |F|` arbitrary, and suppose every section of `G` over an étale chart whose points avoid `T`
@@ -389,3 +391,4 @@ end AvoidingCharts
 end AlgebraicGeometry.Space
 
 end
+end Stacks

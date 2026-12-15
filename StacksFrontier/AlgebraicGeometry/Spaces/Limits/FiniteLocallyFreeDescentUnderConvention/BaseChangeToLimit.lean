@@ -55,15 +55,17 @@ stages, and the descent of regular functions on it to a stage.
 
 /-! ## The base changes of the charts of a stage to the limit -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Limits Cardinal
+open _root_.CategoryTheory Opposite Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 variable (B S hS)
 variable {I : Type u} [Category.{u} I] [IsCofiltered I]
@@ -313,7 +315,7 @@ theorem Conv.limChartIso_comp (s : Over j) :
 
 section Descent
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
   (hQc : ∀ i, IsQuasiCompactSpace B S hS (D.obj i))
   (hQs : ∀ i, IsAbsolutelyQuasiSeparated B S hS hZ (D.obj i))
   (hTqc : IsQuasiCompactSpace B S hS (yoneda.obj T.obj.left))
@@ -444,3 +446,4 @@ end Descent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

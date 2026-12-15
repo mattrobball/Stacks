@@ -35,11 +35,13 @@ product `1` is a nonzerodivisor as well.
   regular system of parameters
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace IsRegularLocalRing
+open scoped _root_.IsRegularLocalRing
 
 /-- **The product of an initial segment of a regular system of parameters is a nonzerodivisor.**
 Let `h₁, …, h_d` be a system of parameters of a regular local ring `R` generating the maximal
@@ -62,3 +64,4 @@ theorem mem_nonZeroDivisors_prod_take_of_ofList_eq_maximalIdeal {R : Type u} [Co
 end IsRegularLocalRing
 
 end
+end Stacks

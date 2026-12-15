@@ -49,7 +49,7 @@ open CategoryTheory CategoryTheory.Limits
 
 namespace Stacks.Models
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 universe u
 

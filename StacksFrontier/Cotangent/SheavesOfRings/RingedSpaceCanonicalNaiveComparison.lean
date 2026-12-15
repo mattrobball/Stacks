@@ -60,7 +60,7 @@ rings `f⁻¹𝒪_S ⟶ 𝒪_X`. -/
 `AlgebraicGeometry.RingedSpace.naiveCotangentComplex` of Tag 08TN; the special case of the map of
 Tag 08US"]
 noncomputable def canonicalNaiveComparison (f : X ⟶ S) :
-    cotangentComplex f ⟶ RingedSpace.naiveCotangentComplex f :=
+    cotangentComplex f ⟶ AlgebraicGeometry.RingedSpace.naiveCotangentComplex f :=
   CategoryTheory.Sheaf.canonicalNaiveComparison (Opens.grothendieckTopology X.carrier)
     (inverseImageStructureMap f)
 

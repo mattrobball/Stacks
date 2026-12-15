@@ -34,13 +34,15 @@ and that is `PresheafOfModules.isIso_of_forall_isIso_app` together with the fact
 map of modules is invertible.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u} [Category.{v} C] {R : Cᵒᵖ ⥤ RingCat.{w}}
 
@@ -82,3 +84,4 @@ theorem quasiIso_of_forall_quasiIso_evaluation {ι : Type*} {cs : ComplexShape �
 end PresheafOfModules
 
 end
+end Stacks

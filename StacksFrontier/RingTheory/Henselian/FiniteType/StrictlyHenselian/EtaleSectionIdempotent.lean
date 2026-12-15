@@ -63,6 +63,7 @@ extension, and the resulting idempotents `e ∉ q` cutting out a finite corner a
 at which `R → S` is quasi-finite; the finiteness of the set of such primes over `m`.
 -/
 
+namespace Stacks
 section
 
 universe u
@@ -835,3 +836,4 @@ theorem finite_setOf_quasiFiniteAt_liesOver_maximalIdeal (R : Type) [CommRing R]
 
 end
 end
+end Stacks

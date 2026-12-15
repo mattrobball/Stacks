@@ -132,15 +132,17 @@ lemmas of its coherence, not a covering set for it.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {P X Z Y T : AlgebraicSpaces B S hS}
 
@@ -653,3 +655,4 @@ theorem headSquareInv_app (μ : P ⟶ X) (t : X ⟶ T) (w : T ⟶ Y) (t' : P ⟶
 end AlgebraicGeometry.Space
 
 end
+end Stacks

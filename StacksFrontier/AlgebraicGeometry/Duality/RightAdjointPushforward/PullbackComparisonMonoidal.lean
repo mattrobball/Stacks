@@ -32,7 +32,7 @@ abstract ones of `CategoryTheory.MonoidalProjectionFormula`, for which [Stacks, 
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -54,7 +54,7 @@ def pullbackCotensorator :
     quasiCoherentDerivedTensorSwap Y ⋙ quasiCoherentDerivedPullback' f ⟶
       (quasiCoherentDerivedPullback' f).prod (quasiCoherentDerivedPullback' f) ⋙
         quasiCoherentDerivedTensorSwap X :=
-  @MonoidalProjectionFormula.oplaxSwap _ _ _ _ (quasiCoherentDerivedMonoidal Y)
+  @CategoryTheory.MonoidalProjectionFormula.oplaxSwap _ _ _ _ (quasiCoherentDerivedMonoidal Y)
     (quasiCoherentDerivedMonoidal X) (quasiCoherentDerivedPullback' f)
     (quasiCoherentDerivedPullbackMonoidal f)
 
@@ -69,7 +69,7 @@ monoidal functor `Lf^*` and the adjunction `Lf^* ⊣ Rf_*`. -/
 theorem projectionFormulaMap_pullbackCotensorator (E : quasiCoherentDerivedCategory X)
     (K : quasiCoherentDerivedCategory Y) :
     projectionFormulaMap f hpush (pullbackCotensorator f) E K =
-      @MonoidalProjectionFormula.projectionFormulaMap _ _ _ _ (quasiCoherentDerivedMonoidal Y)
+      @CategoryTheory.MonoidalProjectionFormula.projectionFormulaMap _ _ _ _ (quasiCoherentDerivedMonoidal Y)
         (quasiCoherentDerivedMonoidal X) _ (quasiCoherentDerivedPullbackMonoidal f) _
         (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f) hpush)
         E K :=
@@ -85,7 +85,7 @@ abstract comparison map** `CategoryTheory.MonoidalProjectionFormula.comparisonUn
 monoidal functor `Lf^*` and the adjunctions `Lf^* ⊣ Rf_* ⊣ a`. -/
 theorem compareWithPullback_pullbackCotensorator (K : quasiCoherentDerivedCategory Y) :
     compareWithPullback f hpush (pullbackCotensorator f) adj quasiCoherentRightUnitor K =
-      (@MonoidalProjectionFormula.comparisonUnit _ _ _ _ (quasiCoherentDerivedMonoidal Y)
+      (@CategoryTheory.MonoidalProjectionFormula.comparisonUnit _ _ _ _ (quasiCoherentDerivedMonoidal Y)
         (quasiCoherentDerivedMonoidal X) _ (quasiCoherentDerivedPullbackMonoidal f) _
         (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f) hpush)
         _ adj (by assumption)).app K :=

@@ -124,7 +124,7 @@ namespace Stacks.EtaleCohomology
 of its target: integrality makes it universally closed, hence a closed map, and universal
 injectivity makes it injective on points. -/
 private theorem isClosedEmbedding_of_isIntegralHom_of_universallyInjective
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] [UniversallyInjective f] :
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] [AlgebraicGeometry.UniversallyInjective f] :
     Topology.IsClosedEmbedding f.base :=
   Topology.IsClosedEmbedding.of_continuous_injective_isClosedMap f.continuous f.injective
     (Scheme.Hom.isClosedMap f)
@@ -133,7 +133,7 @@ private theorem isClosedEmbedding_of_isIntegralHom_of_universallyInjective
 over the source is dominated, by a surjection over the source, by the base change of a scheme
 étale over the target. -/
 private theorem hasPropertyC_of_isIntegralHom_of_universallyInjective
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] [UniversallyInjective f] :
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] [AlgebraicGeometry.UniversallyInjective f] :
     HasPropertyC f :=
   hasPropertyC_of_isIntegralHom_of_isClosedEmbedding f
     (isClosedEmbedding_of_isIntegralHom_of_universallyInjective f)
@@ -145,7 +145,7 @@ particular a closed map; universal injectivity of `f` applied to the pullback sq
 projection injective on points. Hence it too is a homeomorphism onto a closed subset, and property
 (C) follows as for `f` itself. -/
 private theorem hasPropertyC_pullback_snd_of_isIntegralHom_of_universallyInjective
-    {X Y V : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] [UniversallyInjective f] (v : V ⟶ Y) :
+    {X Y V : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] [AlgebraicGeometry.UniversallyInjective f] (v : V ⟶ Y) :
     HasPropertyC (pullback.snd f v) :=
   hasPropertyC_of_isIntegralHom_of_isClosedEmbedding (pullback.snd f v)
     (Topology.IsClosedEmbedding.of_continuous_injective_isClosedMap (pullback.snd f v).continuous
@@ -164,7 +164,7 @@ Every étale base change of `f` has property (C) and is a closed map, which is t
 @[stacks 04DX "(7) almost cocontinuous"]
 public theorem
     smallEtaleBaseChange_isAlmostCocontinuous_of_isIntegralHom_of_universallyInjective
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] [UniversallyInjective f] :
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] [AlgebraicGeometry.UniversallyInjective f] :
     IsAlmostCocontinuous (smallEtaleBaseChange f) (smallEtaleTopology Y) (smallEtaleTopology X) :=
   smallEtaleBaseChange_isAlmostCocontinuous f
     (fun v _ => hasPropertyC_pullback_snd_of_isIntegralHom_of_universallyInjective f v)
@@ -180,7 +180,7 @@ This is property (C) fed to [Stacks, Tag 04DT]. -/
 @[stacks 04DX "(1) reflects injections"]
 public theorem
     smallEtalePushforward_reflectsMonomorphisms_of_isIntegralHom_of_universallyInjective
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] [UniversallyInjective f] :
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] [AlgebraicGeometry.UniversallyInjective f] :
     ((smallEtaleBaseChange f).sheafPushforwardContinuous (Type v) (smallEtaleTopology Y)
       (smallEtaleTopology X)).ReflectsMonomorphisms :=
   smallEtalePushforward_reflectsMonomorphisms_of_hasPropertyC f
@@ -194,7 +194,7 @@ This is property (C) fed to [Stacks, Tag 04DT]. -/
 @[stacks 04DX "(1) reflects surjections"]
 public theorem
     smallEtalePushforward_reflectsEpimorphisms_of_isIntegralHom_of_universallyInjective
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] [UniversallyInjective f] :
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] [AlgebraicGeometry.UniversallyInjective f] :
     ((smallEtaleBaseChange f).sheafPushforwardContinuous (Type v) (smallEtaleTopology Y)
       (smallEtaleTopology X)).ReflectsEpimorphisms :=
   smallEtalePushforward_reflectsEpimorphisms_of_hasPropertyC f
@@ -211,15 +211,15 @@ This is almost cocontinuity of the base-change functor fed to [Stacks, Tag 04BA]
 @[stacks 04DX "(2) finite connected colimits"]
 public theorem
     smallEtalePushforward_preservesConnectedColimits_of_isIntegralHom_of_universallyInjective
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] [UniversallyInjective f]
-    (I : Type) [SmallCategory I] [IsConnected I]
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] [AlgebraicGeometry.UniversallyInjective f]
+    (I : Type) [SmallCategory I] [CategoryTheory.IsConnected I]
     [HasColimitsOfShape I (Type (max (u + 1) v))] :
     PreservesColimitsOfShape I
       ((smallEtaleBaseChange f).sheafPushforwardContinuous (Type (max (u + 1) v))
         (smallEtaleTopology Y) (smallEtaleTopology X)) :=
   have : (smallEtaleTopology X).WEqualsLocallyBijective (Type (max (u + 1) v)) :=
-    wEqualsLocallyBijective_smallEtaleTopology_type.{v, u} X
-  Functor.preservesColimitsOfShape_sheafPushforwardContinuous_of_isAlmostCocontinuous.{
+    AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology_type.{v, u} X
+  CategoryTheory.Functor.preservesColimitsOfShape_sheafPushforwardContinuous_of_isAlmostCocontinuous.{
       max (u + 1) v}
     (smallEtaleBaseChange f) (smallEtaleTopology Y) (smallEtaleTopology X)
     (smallEtaleBaseChange_isAlmostCocontinuous_of_isIntegralHom_of_universallyInjective f) I
@@ -235,7 +235,7 @@ hypothesis of [Stacks, Tag 04DO]. -/
 @[stacks 04DX "(3) preserves surjections"]
 public theorem
     smallEtalePushforward_preservesEpimorphisms_of_isIntegralHom_of_universallyInjective
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] [UniversallyInjective f] :
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] [AlgebraicGeometry.UniversallyInjective f] :
     ((smallEtaleBaseChange f).sheafPushforwardContinuous (Type v) (smallEtaleTopology Y)
       (smallEtaleTopology X)).PreservesEpimorphisms :=
   smallEtalePushforward_preservesEpimorphisms_of_hasPropertyB f (hasPropertyB_of_isIntegralHom f)
@@ -251,14 +251,14 @@ reduces to its set-valued counterpart. -/
 @[stacks 04DX "(3) preserves surjections"]
 public theorem
     smallEtalePushforwardAb_preservesEpimorphisms_of_isIntegralHom_of_universallyInjective
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] [UniversallyInjective f] :
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] [AlgebraicGeometry.UniversallyInjective f] :
     (smallEtalePushforwardAb f).PreservesEpimorphisms := by
   refine ⟨fun {F G} φ hφ => ?_⟩
   have : Sheaf.IsLocallySurjective φ := (Sheaf.isLocallySurjective_iff_epi' Ab.{u + 1} φ).2 hφ
-  have hforget : Epi ((sheafCompose (smallEtaleTopology Y) (forget Ab.{u + 1})).map
+  have hforget : Epi ((sheafCompose (smallEtaleTopology Y) (CategoryTheory.forget Ab.{u + 1})).map
       ((smallEtalePushforwardAb f).map φ)) :=
     (smallEtalePushforward_preservesEpimorphisms_of_isIntegralHom_of_universallyInjective
-      f).preserves ((sheafCompose (smallEtaleTopology X) (forget Ab.{u + 1})).map φ)
+      f).preserves ((sheafCompose (smallEtaleTopology X) (CategoryTheory.forget Ab.{u + 1})).map φ)
   have : Sheaf.IsLocallySurjective ((smallEtalePushforwardAb f).map φ) :=
     (Presheaf.isLocallySurjective_iff_whisker_forget (smallEtaleTopology Y) _).2
       ((Sheaf.isLocallySurjective_iff_epi _).2 hforget)
@@ -274,7 +274,7 @@ A right adjoint which reflects surjections has surjective counit, by [Stacks, Ta
 image reflects surjections by part (1). -/
 @[stacks 04DX "(4) surjective counit"]
 public theorem smallEtaleAdjunction_counit_epi_of_isIntegralHom_of_universallyInjective
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] [UniversallyInjective f]
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] [AlgebraicGeometry.UniversallyInjective f]
     (F : Sheaf (smallEtaleTopology X) (Type (max (u + 1) v))) :
     Epi ((Functor.sheafAdjunctionContinuous (smallEtaleBaseChange f) (Type (max (u + 1) v))
       (smallEtaleTopology Y) (smallEtaleTopology X)).counit.app F) :=
@@ -291,11 +291,11 @@ Integrality alone gives property (A), from which this is one of the conclusions 
 [Stacks, Tag 04DK]. -/
 @[stacks 04DX "(4) surjective counit"]
 public theorem smallEtaleAdjunctionAb_counit_epi_of_isIntegralHom_of_universallyInjective
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] [UniversallyInjective f]
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] [AlgebraicGeometry.UniversallyInjective f]
     (F : Sheaf (smallEtaleTopology X) Ab.{u + 1}) :
     Epi ((smallEtaleAdjunctionAb f).counit.app F) :=
   (smallEtalePushforwardAb_properties_of_hasPropertyA f
-    (hasPropertyA_of_isIntegralHom f)).2.2.1 F
+    (AlgebraicGeometry.hasPropertyA_of_isIntegralHom f)).2.2.1 F
 
 /-- **Stacks Project, Tag 04DX, part (5).** For an integral universally injective morphism of
 schemes `f : X ⟶ Y`, direct image `f_{small, *} : Sh(X_étale) ⥤ Sh(Y_étale)` on sheaves of sets is
@@ -305,7 +305,7 @@ A right adjoint with surjective counit is faithful, by [Stacks, Tag 04D6]; the c
 by part (4). -/
 @[stacks 04DX "(5) faithful"]
 public theorem smallEtalePushforward_faithful_of_isIntegralHom_of_universallyInjective
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] [UniversallyInjective f] :
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] [AlgebraicGeometry.UniversallyInjective f] :
     ((smallEtaleBaseChange f).sheafPushforwardContinuous (Type (max (u + 1) v))
       (smallEtaleTopology Y) (smallEtaleTopology X)).Faithful :=
   (exactness_properties_bundled
@@ -321,9 +321,9 @@ Integrality alone gives property (A), from which this is one of the conclusions 
 [Stacks, Tag 04DK]. -/
 @[stacks 04DX "(5) faithful"]
 public theorem smallEtalePushforwardAb_faithful_of_isIntegralHom_of_universallyInjective
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] [UniversallyInjective f] :
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] [AlgebraicGeometry.UniversallyInjective f] :
     (smallEtalePushforwardAb f).Faithful :=
-  (smallEtalePushforwardAb_properties_of_hasPropertyA f (hasPropertyA_of_isIntegralHom f)).2.2.2
+  (smallEtalePushforwardAb_properties_of_hasPropertyA f (AlgebraicGeometry.hasPropertyA_of_isIntegralHom f)).2.2.2
 
 /-! ### Exactness on abelian sheaves -/
 
@@ -335,7 +335,7 @@ preserves epimorphisms by part (3); and an additive functor between abelian cate
 preserves finite limits and epimorphisms preserves finite colimits as well. -/
 @[stacks 04DX "(6) exact on abelian sheaves"]
 public theorem smallEtalePushforwardAb_exact_of_isIntegralHom_of_universallyInjective
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] [UniversallyInjective f] :
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] [AlgebraicGeometry.UniversallyInjective f] :
     exactFunctor (Sheaf (smallEtaleTopology X) Ab.{u + 1})
       (Sheaf (smallEtaleTopology Y) Ab.{u + 1}) (smallEtalePushforwardAb f) := by
   have : (smallEtalePushforwardAb f).IsRightAdjoint := ⟨_, ⟨smallEtaleAdjunctionAb f⟩⟩

@@ -43,18 +43,20 @@ rings ([Stacks, Tag 0BMA] (1)).
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The local rings along a regular effective Cartier divisor are regular.** If `D ⊆ X` is an
 effective Cartier divisor of a locally Noetherian scheme and the local ring of `D` at a point
 `x ∈ D` is regular, then so is `𝒪_{X, x}`: the local ring `𝒪_{D, x}` is the quotient of
 `𝒪_{X, x}` by a nonzerodivisor. -/
-theorem isRegularLocalRing_stalk_of_isEffectiveCartierDivisor_of_stalk {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (D : X.IdealSheafData)
+theorem isRegularLocalRing_stalk_of_isEffectiveCartierDivisor_of_stalk {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] (D : X.IdealSheafData)
     (hD : Stacks.Divisors.IsEffectiveCartierDivisor D) (x : X) (hx : x ∈ D.support)
     (hreg : IsRegularLocalRing
       (D.subscheme.presheaf.stalk (IdealSheafData.subschemePoint D x hx))) :
@@ -74,3 +76,4 @@ theorem isRegularLocalRing_stalk_of_isEffectiveCartierDivisor_of_stalk {X : Sche
     (IsRegularLocalRing.of_ringEquiv σ.symm)
 
 end AlgebraicGeometry
+end Stacks

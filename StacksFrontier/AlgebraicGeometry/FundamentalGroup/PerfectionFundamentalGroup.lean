@@ -40,13 +40,15 @@ connectedness instance they need is the first half of the statement.
 * [Stacks Project, Tag 0BQN](https://stacks.math.columbia.edu/tag/0BQN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0BTW.** Let `k` be a field with perfection `kperf` and let `X` be a
 connected scheme over `k`. Then `X_{kperf} = X ×_{Spec k} Spec kperf` is connected, and for every
@@ -56,10 +58,10 @@ projection is an isomorphism of topological groups. -/
 `π₁(X_{k^{perf}}) → π₁(X)` is an isomorphism of topological groups"]
 theorem connectedSpace_and_etaleFundamentalGroupMap_perfectClosure (k kperf : Type u) [Field k]
     [Field kperf] [Algebra k kperf] (p : ℕ) [ExpChar k p] [ExpChar kperf p]
-    [PerfectRing kperf p] [IsPerfectClosure (algebraMap k kperf) p] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [ConnectedSpace ↥X] :
-    ConnectedSpace ↥(pullback f (Spec.map (CommRingCat.ofHom (algebraMap k kperf)))) ∧
-      ∀ x : GeometricPoint (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k kperf)))),
+    [PerfectRing kperf p] [IsPerfectClosure (algebraMap k kperf) p] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [ConnectedSpace ↥X] :
+    ConnectedSpace ↥(Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kperf)))) ∧
+      ∀ x : GeometricPoint (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kperf)))),
         haveI := connectedSpace_pullback_specMap_algebraMap_perfectClosure k kperf p f
         ∃ e : EtaleFundamentalGroup _ x ≃ₜ*
             EtaleFundamentalGroup X (x.map (pullback.fst f _)),
@@ -68,9 +70,9 @@ theorem connectedSpace_and_etaleFundamentalGroupMap_perfectClosure (k kperf : Ty
   have hc := connectedSpace_pullback_specMap_algebraMap_perfectClosure k kperf p f
   refine ⟨hc, fun x ↦ ?_⟩
   have : UniversalHomeomorphism
-      (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k kperf)))) :=
+      (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kperf)))) :=
     ⟨(MorphismProperty.universally_isStableUnderBaseChange
-        (topologically @IsHomeomorph)).of_isPullback (IsPullback.of_hasPullback f _).flip
+        (AlgebraicGeometry.topologically @IsHomeomorph)).of_isPullback (IsPullback.of_hasPullback f _).flip
       (universalHomeomorphism_specMap_algebraMap k kperf).universally_isHomeomorph⟩
   obtain ⟨e, he⟩ := fundamentalGroupContinuousMulEquivOfUniversalHomeomorphism (pullback.fst f _) x
   exact ⟨e, he⟩
@@ -78,3 +80,4 @@ theorem connectedSpace_and_etaleFundamentalGroupMap_perfectClosure (k kperf : Ty
 end AlgebraicGeometry
 
 end
+end Stacks

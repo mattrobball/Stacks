@@ -115,11 +115,11 @@ image of a unit module with a unit module does nothing: that identification is t
 sections. -/
 lemma moduleSheafFunctor_map_pullbackModuleUnitIso_symm_hom_comp
     (O' : Sheaf K RingCat.{w'}) {T : Sheaf J (Type w)}
-    (m : (Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O')).obj
+    (m : (CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O')).obj
         (SheafOfModules.unit (inverseImageRingSheaf f O')) ⟶ T) :
-    (Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O')).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O')).map
         (pullbackModuleUnitIso J f.inverseImage O').symm.hom ≫ m = m :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 /-- The comparison behind `restrictScalarsRingCounitCompDirectImageIso`, for variable rings and
 maps: for a finite-product-preserving functor `Φ` between categories of sheaves of sets, a
@@ -132,12 +132,12 @@ private lemma moduleSheafFunctor_map_pullbackModuleFunctorRestrictScalarsIso_tra
     {S S' : Sheaf J RingCat.{w}} (α : S' ⟶ S) {R : Sheaf K RingCat.{w'}}
     (u : R ⟶ pullbackRingSheaf K Φ S') {v : R ⟶ pullbackRingSheaf K Φ S}
     (h : u ≫ pullbackRingSheafMap K Φ α = v) (M : SheafOfModules.{w} S) :
-    (Sheaf.moduleSheafFunctor R).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor R).map
       ((Functor.isoWhiskerRight (pullbackModuleFunctorRestrictScalarsIso K Φ α).symm
           (SheafOfModules.restrictScalars u) ≪≫
         Functor.isoWhiskerLeft (pullbackModuleFunctor K Φ S)
           (SheafOfModules.restrictScalarsCongr h)).hom.app M) = 𝟙 _ :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 variable [HasWeakSheafify J AddCommGrpCat.{w}] [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 
@@ -147,7 +147,7 @@ Stacks 03D1 is the identity on underlying sheaves of sets: both sides apply `f_*
 sets underlying the module, and only the two scalar actions differ. -/
 lemma moduleSheafFunctor_map_restrictScalarsRingCounitCompDirectImageIso_hom_app
     (M : SheafOfModules.{w} O) :
-    (Sheaf.moduleSheafFunctor (pushforwardRingSheaf f O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (pushforwardRingSheaf f O)).map
         ((restrictScalarsRingCounitCompDirectImageIso f O).hom.app M) = 𝟙 _ :=
   moduleSheafFunctor_map_pullbackModuleFunctorRestrictScalarsIso_trans_hom_app f.pushforward
     (ringCounit f O) (ringUnit f (pushforwardRingSheaf f O))
@@ -176,9 +176,9 @@ private lemma homEquiv_comp_restrictScalarsRingCounitCompDirectImageIso_hom_app_
     (m : (inverseImageModules f (pushforwardRingSheaf f O)).obj
         (SheafOfModules.unit (pushforwardRingSheaf f O)) ⟶
       (SheafOfModules.restrictScalars.{w} (ringCounit f O)).obj (SheafOfModules.unit O))
-    (hm : (Sheaf.moduleSheafFunctor
+    (hm : (CategoryTheory.Sheaf.moduleSheafFunctor
           (inverseImageRingSheaf f (pushforwardRingSheaf f O))).map m =
-        f.adj.counit.app (Sheaf.ringSheaf O)) :
+        f.adj.counit.app (CategoryTheory.Sheaf.ringSheaf O)) :
     (inverseImageAdjDirectImageModules f (pushforwardRingSheaf f O)).homEquiv
           (SheafOfModules.unit (pushforwardRingSheaf f O))
           ((SheafOfModules.restrictScalars.{w} (ringCounit f O)).obj
@@ -191,8 +191,8 @@ private lemma homEquiv_comp_restrictScalarsRingCounitCompDirectImageIso_hom_app_
     moduleSheafFunctor_map_restrictScalarsRingCounitCompDirectImageIso_hom_app,
     moduleSheafFunctor_map_inverseImageAdjDirectImageModules_unit_app,
     moduleSheafFunctor_map_directImageModules_map, hm]
-  exact (f.adj.right_triangle_components (Sheaf.ringSheaf O)).trans
-    ((Sheaf.moduleSheafFunctor (pushforwardRingSheaf f O)).map_id
+  exact (f.adj.right_triangle_components (CategoryTheory.Sheaf.ringSheaf O)).trans
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (pushforwardRingSheaf f O)).map_id
       (SheafOfModules.unit (pushforwardRingSheaf f O))).symm
 
 omit [J.HasSheafCompose (forget AddCommGrpCat.{w})] in
@@ -219,11 +219,11 @@ omit [HasWeakSheafify J AddCommGrpCat.{w}] [J.WEqualsLocallyBijective AddCommGrp
 canonical map to the restriction of scalars along the counit is the counit of `f⁻¹ ⊣ f_*`
 at `O`. -/
 private lemma moduleSheafFunctor_map_pullbackModuleUnitIso_unitToRestrictScalarsUnit :
-    (Sheaf.moduleSheafFunctor
+    (CategoryTheory.Sheaf.moduleSheafFunctor
         (inverseImageRingSheaf f (pushforwardRingSheaf f O))).map
         ((pullbackModuleUnitIso J f.inverseImage (pushforwardRingSheaf f O)).symm.hom ≫
           Stacks.SheafOfModules.ChangeOfRings.unitToRestrictScalarsUnit (ringCounit f O)) =
-      f.adj.counit.app (Sheaf.ringSheaf O) := by
+      f.adj.counit.app (CategoryTheory.Sheaf.ringSheaf O) := by
   refine (CategoryTheory.Functor.map_comp _ _ _).trans ?_
   rw [moduleSheafFunctor_map_pullbackModuleUnitIso_symm_hom_comp]
   exact (Stacks.SheafOfModules.ChangeOfRings.moduleSheafFunctor_map_unitToRestrictScalarsUnit
@@ -272,8 +272,8 @@ open Stacks.Sheaves.RingedToposModules
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {Y X : AlgebraicSpaces B S hS}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {Y X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- **The unit of the adjunction of Stacks 03D4 for algebraic spaces is invertible at the
 direct-image algebra.**  For an arbitrary morphism `f : Y ⟶ X` of algebraic spaces and
@@ -287,26 +287,26 @@ small étale ringed topoi of Stacks 03G8, and the space-level analogue of
 `𝒜`-module — the second assertion of Stacks 08AI applied to the first assertion of Stacks 07U8 —
 it is a genuine instance of the hypothesis `hunit` of
 `AlgebraicGeometry.Space.affineDirectImageEquivalence_of_isIso_unit_counit`. -/
-theorem isIso_directImageAlgebraPullbackAdjunction_unit_app_unit (f : Y ⟶ X) :
-    IsIso ((directImageAlgebraPullbackAdjunction B S hS f).unit.app
-      (SheafOfModules.unit (structureRingSheafDirectImage B S hS f))) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_directImageAlgebraPullbackAdjunction_unit_app_unit (f : Y ⟶ X) :
+    IsIso ((Stacks.AlgebraicGeometry.Space.directImageAlgebraPullbackAdjunction B S hS f).unit.app
+      (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImage B S hS f))) :=
   isIso_tensorInverseImageAdjPushforwardModuleFunctor_unit_app_unit
-    (smallEtaleRingedToposModulesHom B S hS f).toToposHom (structureRingSheaf B S hS Y)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS f).toToposHom (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y)
 
 /-- **Invertibility of the unit at `𝒢` gives invertibility of the counit at
 `𝒪_Y ⊗_{f⁻¹𝒜} f⁻¹𝒢`.**  This is the triangle identity of
 `AlgebraicGeometry.Space.directImageAlgebraPullbackAdjunction` and uses nothing about `f` or
 `𝒢`. -/
-theorem isIso_directImageAlgebraPullbackAdjunction_counit_app_pullback (f : Y ⟶ X)
-    (G : SheafOfModules.{u} (structureRingSheafDirectImage B S hS f))
-    (h : IsIso ((directImageAlgebraPullbackAdjunction B S hS f).unit.app G)) :
-    IsIso ((directImageAlgebraPullbackAdjunction B S hS f).counit.app
-      ((directImageAlgebraPullback B S hS f).obj G)) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_directImageAlgebraPullbackAdjunction_counit_app_pullback (f : Y ⟶ X)
+    (G : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImage B S hS f))
+    (h : IsIso ((Stacks.AlgebraicGeometry.Space.directImageAlgebraPullbackAdjunction B S hS f).unit.app G)) :
+    IsIso ((Stacks.AlgebraicGeometry.Space.directImageAlgebraPullbackAdjunction B S hS f).counit.app
+      ((Stacks.AlgebraicGeometry.Space.directImageAlgebraPullback B S hS f).obj G)) :=
   @IsIso.of_isIso_fac_left _ _ _ _ _ _ _ _
-    (@Functor.map_isIso _ _ _ _ _ _ (directImageAlgebraPullback B S hS f)
-      ((directImageAlgebraPullbackAdjunction B S hS f).unit.app G) h)
+    (@Functor.map_isIso _ _ _ _ _ _ (Stacks.AlgebraicGeometry.Space.directImageAlgebraPullback B S hS f)
+      ((Stacks.AlgebraicGeometry.Space.directImageAlgebraPullbackAdjunction B S hS f).unit.app G) h)
     (IsIso.id _)
-    ((directImageAlgebraPullbackAdjunction B S hS f).left_triangle_components G)
+    ((Stacks.AlgebraicGeometry.Space.directImageAlgebraPullbackAdjunction B S hS f).left_triangle_components G)
 
 /-- **The counit of the adjunction of Stacks 03D4 for algebraic spaces is invertible at the
 structure sheaf.**  For an arbitrary morphism `f : Y ⟶ X` of algebraic spaces, the counit of
@@ -318,21 +318,21 @@ The counit is invertible at `𝒪_Y ⊗_{f⁻¹𝒜} f⁻¹𝒜` by
 `AlgebraicGeometry.Space.directImageAlgebraPullbackObjUnitIso` identifies that module with
 `𝒪_Y`; naturality of the counit transports the conclusion.  This is the space-level analogue of
 `Stacks.AlgebraicGeometry.QcohUnitCounit.isIso_counit_app_unit`. -/
-theorem isIso_directImageAlgebraPullbackAdjunction_counit_app_unit (f : Y ⟶ X) :
-    IsIso ((directImageAlgebraPullbackAdjunction B S hS f).counit.app
-      (SheafOfModules.unit (structureRingSheaf B S hS Y))) := by
-  have : IsIso (directImageAlgebraPullbackObjUnitIso B S hS f).hom :=
-    (directImageAlgebraPullbackObjUnitIso B S hS f).isIso_hom
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_directImageAlgebraPullbackAdjunction_counit_app_unit (f : Y ⟶ X) :
+    IsIso ((Stacks.AlgebraicGeometry.Space.directImageAlgebraPullbackAdjunction B S hS f).counit.app
+      (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y))) := by
+  have : IsIso (Stacks.AlgebraicGeometry.Space.directImageAlgebraPullbackObjUnitIso B S hS f).hom :=
+    (Stacks.AlgebraicGeometry.Space.directImageAlgebraPullbackObjUnitIso B S hS f).isIso_hom
   exact @IsIso.of_isIso_fac_left _ _ _ _ _ _ _ _
-    (Functor.map_isIso (moduleDirectImage B S hS f ⋙ directImageAlgebraPullback B S hS f)
-      (directImageAlgebraPullbackObjUnitIso B S hS f).hom)
+    (Functor.map_isIso (Stacks.AlgebraicGeometry.Space.moduleDirectImage B S hS f ⋙ Stacks.AlgebraicGeometry.Space.directImageAlgebraPullback B S hS f)
+      (Stacks.AlgebraicGeometry.Space.directImageAlgebraPullbackObjUnitIso B S hS f).hom)
     (@IsIso.comp_isIso _ _ _ _ _ _ _
-      (isIso_directImageAlgebraPullbackAdjunction_counit_app_pullback B S hS f _
-        (isIso_directImageAlgebraPullbackAdjunction_unit_app_unit B S hS f))
-      (Functor.map_isIso (𝟭 (Modules.{u, u} B S hS Y.obj Y.property))
-        (directImageAlgebraPullbackObjUnitIso B S hS f).hom))
-    ((directImageAlgebraPullbackAdjunction B S hS f).counit.naturality
-      (directImageAlgebraPullbackObjUnitIso B S hS f).hom)
+      (Stacks.AlgebraicGeometry.Space.isIso_directImageAlgebraPullbackAdjunction_counit_app_pullback B S hS f _
+        (Stacks.AlgebraicGeometry.Space.isIso_directImageAlgebraPullbackAdjunction_unit_app_unit B S hS f))
+      (Functor.map_isIso (𝟭 (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property))
+        (Stacks.AlgebraicGeometry.Space.directImageAlgebraPullbackObjUnitIso B S hS f).hom))
+    ((Stacks.AlgebraicGeometry.Space.directImageAlgebraPullbackAdjunction B S hS f).counit.naturality
+      (Stacks.AlgebraicGeometry.Space.directImageAlgebraPullbackObjUnitIso B S hS f).hom)
 
 end AlgebraicGeometry.Space
 

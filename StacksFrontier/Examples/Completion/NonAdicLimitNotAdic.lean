@@ -55,7 +55,7 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
 open Stacks.Algebraization TopologicalSpace
 open scoped AlgebraicGeometry
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 /-! The scalar action on sections is declared over `X.ringCatSheaf.obj.obj U`, and instance
 search cannot cross the `TopCat.Sheaf` definition to see that as `Γ(X, U)`. The bridges are the

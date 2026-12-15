@@ -62,7 +62,8 @@ the induced fibre product of rings of global sections.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u u₁ u₂ u₃ v₁
 
@@ -70,7 +71,7 @@ universe u u₁ u₂ u₃ v₁
 
 namespace Deformation.Artin
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 attribute [local implicit_reducible] Functor.Fiber Functor.Fiber.fiberInclusion
 
@@ -165,7 +166,7 @@ private theorem spec_mem_bigFppfSite
   have hf := spec_finiteType_of_point A S iΛ hfinite hqc
   have : LocallyOfFiniteType f := hf.1
   have : QuasiCompact f := hf.2
-  exact Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact f hS
+  exact AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact f hS
 
 /-- The concrete fibre product of Artinian local algebras along a surjection is a fibre
 product of the underlying commutative rings. -/
@@ -700,7 +701,7 @@ private abbrev PushoutFiberComparisonIsEquivalence
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) {𝒳 : Type u₁} [Category.{v₁} 𝒳]
     (p : 𝒳 ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
     (iΛ : Spec (.of Λ) ⟶ S)
     {A₁ A₂ A : ArtinianLocalAlgCat.{u, u, u} Λ k}
@@ -721,7 +722,7 @@ private abbrev PushoutFiberComparisonIsEquivalence
     let hQ := ArtinianLocalAlgCat.pullbackSnd_of_surjective
       f₁ f₂ (Or.inr hf₂)
     let hPsite := spec_mem_bigFppfSite B S hS iΛ P hfinite hqc
-    (fiberSquareComparison p p.chosenPullbacks
+    (fiberSquareComparison p (CategoryTheory.Functor.chosenPullbacks p)
       (specOverMap B S hS iΛ hA₁ hA f₁)
       (specOverMap B S hS iΛ hA₂ hA f₂)
       (specOverMap B S hS iΛ hPsite hA₁ hP)
@@ -775,7 +776,7 @@ private theorem specArtinianPushoutComparison_isEquivalence_of_residue
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) {𝒳 : Type u₁} [Category.{v₁} 𝒳]
     (p : 𝒳 ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hRS : SatisfiesRSOfResidue B S hS p hp)
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
     (iΛ : Spec (.of Λ) ⟶ S)
@@ -870,7 +871,7 @@ private theorem specSquareZeroComparison_isEquivalence
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) {𝒳 : Type u₁} [Category.{v₁} 𝒳]
     (p : 𝒳 ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hRS : SatisfiesRSStar B S hS p hp)
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
     (iΛ : Spec (.of Λ) ⟶ S)
@@ -893,13 +894,13 @@ private theorem specSquareZeroComparison_isEquivalence
   let hPsite := spec_mem_bigFppfSite B S hS iΛ P hfinite hqc
   let hP := ArtinianLocalAlgCat.pullbackFst_of_surjective f₁ f₂ (Or.inr hf₂)
   let hQ := ArtinianLocalAlgCat.pullbackSnd_of_surjective f₁ f₂ (Or.inr hf₂)
-  let U : BigAffineFppf B S hS :=
+  let U : AlgebraicGeometry.BigAffineFppf B S hS :=
     ⟨specOver B S hS iΛ A hA, (specOver_isArtinianLocal B S hS iΛ A hA).1⟩
-  let V : BigAffineFppf B S hS :=
+  let V : AlgebraicGeometry.BigAffineFppf B S hS :=
     ⟨specOver B S hS iΛ A₁ hA₁, (specOver_isArtinianLocal B S hS iΛ A₁ hA₁).1⟩
-  let W : BigAffineFppf B S hS :=
+  let W : AlgebraicGeometry.BigAffineFppf B S hS :=
     ⟨specOver B S hS iΛ A₂ hA₂, (specOver_isArtinianLocal B S hS iΛ A₂ hA₂).1⟩
-  let Z : BigAffineFppf B S hS :=
+  let Z : AlgebraicGeometry.BigAffineFppf B S hS :=
     ⟨specOver B S hS iΛ P hPsite, (specOver_isArtinianLocal B S hS iΛ P hPsite).1⟩
   let f : U ⟶ V := ObjectProperty.homMk (specOverMap B S hS iΛ hA₁ hA f₁)
   let g : U ⟶ W := ObjectProperty.homMk (specOverMap B S hS iΛ hA₂ hA f₂)
@@ -913,35 +914,35 @@ private theorem specSquareZeroComparison_isEquivalence
       specOverMap_comp B S hS iΛ hPsite hA₂ hA hQ f₂]
     exact congrArg (fun q => specOverMap B S hS iΛ hPsite hA q)
       (ArtinianLocalAlgCat.isPullback_of_surjective f₁ f₂ (Or.inr hf₂)).w
-  have hmapf : (BigAffineFppf.toScheme B S hS).map f =
+  have hmapf : (AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map f =
       Spec.map (CommRingCat.ofHom f₁.hom.toRingHom) :=
     specOverMap_left_map B S hS iΛ hA₁ hA f₁
-  have hmapg : (BigAffineFppf.toScheme B S hS).map g =
+  have hmapg : (AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g =
       Spec.map (CommRingCat.ofHom f₂.hom.toRingHom) :=
     specOverMap_left_map B S hS iΛ hA₂ hA f₂
-  have hmapi : (BigAffineFppf.toScheme B S hS).map i =
+  have hmapi : (AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map i =
       Spec.map (CommRingCat.ofHom hP.hom.toRingHom) :=
     specOverMap_left_map B S hS iΛ hPsite hA₁ hP
-  have hmapj : (BigAffineFppf.toScheme B S hS).map j =
+  have hmapj : (AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map j =
       Spec.map (CommRingCat.ofHom hQ.hom.toRingHom) :=
     specOverMap_left_map B S hS iΛ hPsite hA₂ hQ
-  have hpb : IsPullback ((BigAffineFppf.toScheme B S hS).map i).appTop
-      ((BigAffineFppf.toScheme B S hS).map j).appTop
-      ((BigAffineFppf.toScheme B S hS).map f).appTop
-      ((BigAffineFppf.toScheme B S hS).map g).appTop := by
+  have hpb : IsPullback ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map i).appTop
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map j).appTop
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map f).appTop
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g).appTop := by
     rw [hmapf, hmapg, hmapi, hmapj]
     exact specOverAffine_isPullback_appTop f₁ f₂ hf₂
   have hsurj : Function.Surjective
-      ((BigAffineFppf.toScheme B S hS).map g).appTop.hom := by
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g).appTop.hom := by
     rw [hmapg]
     exact specMap_appTop_surjective _ hf₂
   have hsqz : RingHom.ker
-      ((BigAffineFppf.toScheme B S hS).map g).appTop.hom ^ 2 = ⊥ := by
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g).appTop.hom ^ 2 = ⊥ := by
     rw [hmapg]
     exact Stacks.Smooth.ker_specMap_appTop_pow_eq_bot _ hker
   exact hRS U V W Z f g i j h hpb hsurj hsqz
 
-attribute [local implicit_reducible] Functor.ChoiceOfPullbacks.pullbackFunctor
+attribute [local implicit_reducible] CategoryTheory.Functor.ChoiceOfPullbacks.pullbackFunctor
   CategoricalPullback.CatCommSqOver.toFunctorToCategoricalPullback
   CategoricalPullback.π₁ CategoricalPullback.π₂
 
@@ -954,7 +955,7 @@ private theorem exists_pullbackCone_of_comparison
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {𝒳 : Type u₁} [Category.{v₁} 𝒳]
     (p : 𝒳 ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
     (iΛ : Spec (.of Λ) ⟶ S)
     (x₀ : 𝒳)
@@ -981,7 +982,7 @@ private theorem exists_pullbackCone_of_comparison
   let := D.category
   intro x₁ x₂ x f₁ f₂ hf₂ hQg
   have : p.IsFibered := hp.isFibered
-  let c := p.chosenPullbacks
+  let c := (CategoryTheory.Functor.chosenPullbacks p)
   let d₁ := D.objects x₁
   let d₂ := D.objects x₂
   let d := D.objects x
@@ -1004,7 +1005,7 @@ private theorem exists_pullbackCone_of_comparison
   have hK : B.Contains (Spec (.of k)) := by
     let := hfinite
     let := hqc
-    exact Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact
+    exact AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact
       (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hS
   let a₁ := specOverMap B S hS iΛ hA₁ hA m₁.ringHom
   let a₂ := specOverMap B S hS iΛ hA₂ hA m₂.ringHom
@@ -1025,21 +1026,21 @@ private theorem exists_pullbackCone_of_comparison
     deformationMorphism_isHomLift B S hS p iΛ x₀ hx₀ hA₂ hA m₂
   have : p.IsStronglyCartesian a₁ m₁.arrow := hp.isStronglyCartesian_homLift _ _
   have : p.IsStronglyCartesian a₂ m₂.arrow := hp.isStronglyCartesian_homLift _ _
-  let e₁ : df ≅ c.obj a₁ d₁f := Functor.fiberIsoOfCartesian a₁ m₁.arrow
+  let e₁ : df ≅ c.obj a₁ d₁f := CategoryTheory.Functor.fiberIsoOfCartesian a₁ m₁.arrow
     (c.map a₁ d₁f)
     (Functor.IsStronglyCartesian.isCartesian_of_isStronglyCartesian p a₁ m₁.arrow)
     (Functor.IsStronglyCartesian.isCartesian_of_isStronglyCartesian p a₁ (c.map a₁ d₁f))
-  let e₂ : df ≅ c.obj a₂ d₂f := Functor.fiberIsoOfCartesian a₂ m₂.arrow
+  let e₂ : df ≅ c.obj a₂ d₂f := CategoryTheory.Functor.fiberIsoOfCartesian a₂ m₂.arrow
     (c.map a₂ d₂f)
     (Functor.IsStronglyCartesian.isCartesian_of_isStronglyCartesian p a₂ m₂.arrow)
     (Functor.IsStronglyCartesian.isCartesian_of_isStronglyCartesian p a₂ (c.map a₂ d₂f))
   have he₁ : e₁.hom.val ≫ c.map a₁ d₁f = m₁.arrow :=
-    Functor.fiberIsoOfCartesian_hom_fac (p := p) (z := df) (z' := c.obj a₁ d₁f)
+    CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac (p := p) (z := df) (z' := c.obj a₁ d₁f)
       a₁ m₁.arrow (c.map a₁ d₁f)
       (Functor.IsStronglyCartesian.isCartesian_of_isStronglyCartesian p a₁ m₁.arrow)
       (Functor.IsStronglyCartesian.isCartesian_of_isStronglyCartesian p a₁ (c.map a₁ d₁f))
   have he₂ : e₂.hom.val ≫ c.map a₂ d₂f = m₂.arrow :=
-    Functor.fiberIsoOfCartesian_hom_fac (p := p) (z := df) (z' := c.obj a₂ d₂f)
+    CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac (p := p) (z := df) (z' := c.obj a₂ d₂f)
       a₂ m₂.arrow (c.map a₂ d₂f)
       (Functor.IsStronglyCartesian.isCartesian_of_isStronglyCartesian p a₂ m₂.arrow)
       (Functor.IsStronglyCartesian.isCartesian_of_isStronglyCartesian p a₂ (c.map a₂ d₂f))
@@ -1185,7 +1186,7 @@ public theorem isDeformationCategory_predeformationCategory
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {𝒳 : Type u₁} [Category.{v₁} 𝒳]
     (p : 𝒳 ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hRS : SatisfiesRS B S hS p hp)
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
     (iΛ : Spec (.of Λ) ⟶ S)
@@ -1222,7 +1223,7 @@ public theorem isDeformationCategory_predeformationCategory_of_satisfiesRSStar
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {𝒳 : Type u₁} [Category.{v₁} 𝒳]
     (p : 𝒳 ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hRS : SatisfiesRSStar B S hS p hp)
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
     (iΛ : Spec (.of Λ) ⟶ S)
@@ -1262,7 +1263,7 @@ public theorem isDeformationCategory_predeformationCategory_of_satisfiesRSOfResi
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {𝒳 : Type u₁} [Category.{v₁} 𝒳]
     (p : 𝒳 ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hRS : SatisfiesRSOfResidue B S hS p hp)
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
     (iΛ : Spec (.of Λ) ⟶ S)
@@ -1291,3 +1292,4 @@ public theorem isDeformationCategory_predeformationCategory_of_satisfiesRSOfResi
     f₁ f₂ hf₂ trivial
 
 end Deformation.Artin
+end Stacks

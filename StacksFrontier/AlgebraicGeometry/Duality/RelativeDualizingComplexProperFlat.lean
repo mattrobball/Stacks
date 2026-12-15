@@ -57,8 +57,8 @@ comparison of `R ℰom(𝒪_X, -)`, of `L pr₁^*`, of `𝒪_X[0]` and of `a(�
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -72,7 +72,7 @@ namespace AlgebraicGeometry.Scheme.Hom.DiagonalOpen
 /-- **The diagonal open of a separated morphism**: `W = X ×_S X`, through which the relative
 diagonal factors as the closed immersion `Δ_{X/S}` itself. -/
 @[simps]
-def ofIsSeparated {X S : Scheme.{u}} (f : X ⟶ S) [IsSeparated f] : DiagonalOpen f where
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.ofIsSeparated {X S : Scheme.{u}} (f : X ⟶ S) [IsSeparated f] : Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen f where
   W := pullback f f
   ι := 𝟙 _
   isOpenImmersion := inferInstance
@@ -88,34 +88,34 @@ namespace Stacks.Duality
 `pr₁ ∘ Δ = id`, `pr₁` is flat and locally of finite presentation, hence pseudo-coherent, and
 [Stacks, Tag 0683] cancels it. -/
 theorem pseudoCoherent_pullbackDiagonal {X S : Scheme.{u}} (f : X ⟶ S) [Flat f]
-    [LocallyOfFinitePresentation f] : PseudoCoherent (pullback.diagonal f) := by
-  have : PseudoCoherent (pullback.diagonal f ≫ pullback.fst f f) := by
+    [LocallyOfFinitePresentation f] : AlgebraicGeometry.PseudoCoherent (pullback.diagonal f) := by
+  have : AlgebraicGeometry.PseudoCoherent (pullback.diagonal f ≫ pullback.fst f f) := by
     rw [pullback.diagonal_fst]; infer_instance
-  exact pseudoCoherent_of_comp _ (pullback.fst f f)
+  exact AlgebraicGeometry.pseudoCoherent_of_comp _ (pullback.fst f f)
 
 section LocallySmall
 
 variable {X S : Scheme.{u}} (f : X ⟶ S) [CompactSpace S] [QuasiSeparatedSpace S] [IsProper f]
   [Flat f] [LocallyOfFinitePresentation f] [CompactSpace X] [QuasiSeparatedSpace X]
-  [CompactSpace (pullback f f : Scheme.{u})] [QuasiSeparatedSpace (pullback f f : Scheme.{u})]
+  [CompactSpace (Limits.pullback f f : Scheme.{u})] [QuasiSeparatedSpace (Limits.pullback f f : Scheme.{u})]
 
 /-- `L pr₁^*ω_{X/S}^•` in `D_QCoh(𝒪_{X ×_S X})`, at the locally small model, for
 `ω_{X/S}^• = a(𝒪_S)` the relative dualizing complex of [Stacks, Remark 0B6S]. -/
 abbrev pullbackFstRelativeDualizingComplex :
-    quasiCoherentDerivedCategory (pullback f f : Scheme.{u}) :=
+    quasiCoherentDerivedCategory (Limits.pullback f f : Scheme.{u}) :=
   (quasiCoherentDerivedPullback' (pullback.fst f f)).obj
     ((twistedInverseImage f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).obj
       (derivedStructureSheaf S))
 
-omit [CompactSpace (pullback f f : Scheme.{u})]
-  [QuasiSeparatedSpace (pullback f f : Scheme.{u})] in
+omit [CompactSpace (Limits.pullback f f : Scheme.{u})]
+  [QuasiSeparatedSpace (Limits.pullback f f : Scheme.{u})] in
 /-- **`L pr₁^*ω_{X/S}^•` is bounded below.** By flat base change ([Stacks, Tag 0AAB]) it is
 `a'(𝒪_X)` for `a'` the right adjoint for `pr₂`, and `a'` preserves `D^+` ([Stacks, Tag 0A9I]). -/
 theorem isBoundedBelow_pullbackFstRelativeDualizingComplex :
     DerivedCategoryB.IsBoundedBelow (pullbackFstRelativeDualizingComplex f).obj := by
-  have : CompactSpace (pullback f f : Scheme.{u}) :=
+  have : CompactSpace (Limits.pullback f f : Scheme.{u}) :=
     QuasiCompact.compactSpace_of_compactSpace (pullback.snd f f)
-  have : QuasiSeparatedSpace (pullback f f : Scheme.{u}) :=
+  have : QuasiSeparatedSpace (Limits.pullback f f : Scheme.{u}) :=
     quasiSeparatedSpace_of_quasiSeparated (pullback.snd f f)
   have e := twistedInverseImageStructureSheafBaseChangeIso (IsPullback.of_hasPullback f f)
   have hO : DerivedCategoryB.IsBoundedBelow (derivedStructureSheaf X).obj :=
@@ -163,58 +163,58 @@ section Standard
 
 variable {X S : Scheme.{u}} (f : X ⟶ S) [CompactSpace S] [QuasiSeparatedSpace S] [IsProper f]
   [Flat f] [LocallyOfFinitePresentation f] [CompactSpace X] [QuasiSeparatedSpace X]
-  [CompactSpace (pullback f f : Scheme.{u})] [QuasiSeparatedSpace (pullback f f : Scheme.{u})]
+  [CompactSpace (Limits.pullback f f : Scheme.{u})] [QuasiSeparatedSpace (Limits.pullback f f : Scheme.{u})]
 
 omit [CompactSpace S] [QuasiSeparatedSpace S] [IsProper f] [Flat f]
   [LocallyOfFinitePresentation f] [CompactSpace X] [QuasiSeparatedSpace X]
-  [CompactSpace (pullback f f : Scheme.{u})] [QuasiSeparatedSpace (pullback f f : Scheme.{u})] in
+  [CompactSpace (Limits.pullback f f : Scheme.{u})] [QuasiSeparatedSpace (Limits.pullback f f : Scheme.{u})] in
 /-- **`R ℰom(𝒪_X, L pr₁^* -)` at the two models.** For `K` in `D(𝒪_X)` at the standard model,
 the comparison equivalence carries `R ℰom(𝒪_X, L pr₁^*K)` (computed at the standard model) to
 `R ℰom(𝒪_X, L pr₁^*K)` computed at the locally small model on the image of `K`. -/
 def diagonalExactSupportModelIso [IsSeparated f]
     (K : @DerivedCategory X.Modules _ _ (HasDerivedCategory.standard _)) :
-    (Scheme.Modules.derivedModelEquiv X).functor.obj
-        ((Scheme.Hom.DiagonalOpen.ofIsSeparated f).diagonalExactSupport K) ≅
+    (AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X).functor.obj
+        ((AlgebraicGeometry.Scheme.Hom.DiagonalOpen.ofIsSeparated f).diagonalExactSupport K) ≅
       (LocallySmall.derivedSheafHomExactSupport (pullback.diagonal f)).obj
         ((derivedPullback (pullback.fst f f)).obj
-          ((Scheme.Modules.derivedModelEquiv X).functor.obj K)) :=
+          ((AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X).functor.obj K)) :=
   (AnyModel.derivedSheafHomExactSupportModelIso
-      (Scheme.Hom.DiagonalOpen.ofIsSeparated f).diagQuotient
+      (AlgebraicGeometry.Scheme.Hom.DiagonalOpen.ofIsSeparated f).diagQuotient
       (HasDerivedCategory.standard _) (HasDerivedCategory.standard _)
       (SheafOfModules.hasDerivedCategory _) (SheafOfModules.hasDerivedCategory _)).app
-      ((Scheme.Hom.DiagonalOpen.ofIsSeparated f).derivedPullbackProj K) ≪≫
+      ((AlgebraicGeometry.Scheme.Hom.DiagonalOpen.ofIsSeparated f).derivedPullbackProj K) ≪≫
     (LocallySmall.derivedSheafHomExactSupport (pullback.diagonal f)).mapIso
       ((StacksDraft.DerivedModel.schemeDerivedPullbackStandardModelEquivIso
           (𝟙 _ ≫ pullback.fst f f)).app K ≪≫
         eqToIso (congrArg (fun g => (derivedPullback g).obj
-          ((Scheme.Modules.derivedModelEquiv X).functor.obj K)) (Category.id_comp _)))
+          ((AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X).functor.obj K)) (Category.id_comp _)))
 
 /-- **[Stacks, Tag 0E2Q] at the model of relative dualizing complexes**:
 `R ℰom(𝒪_X, L pr₁^*ω_{X/S}^•) ≅ 𝒪_X[0]` in `D(𝒪_X)` at the standard model, for
 `ω_{X/S}^• = a(𝒪_S)` (`Stacks.Duality.StandardModel.relativeDualizingComplex`). It is
 `Stacks.Duality.structureSheafIsoExactSupportPullbackFst` carried across the model comparison. -/
 def diagonalExactSupportRelativeDualizingComplexIso :
-    (Scheme.Hom.DiagonalOpen.ofIsSeparated f).diagonalExactSupport
+    (AlgebraicGeometry.Scheme.Hom.DiagonalOpen.ofIsSeparated f).diagonalExactSupport
         (StandardModel.relativeDualizingComplex f).obj ≅
-      Scheme.structureSingle X :=
-  (Scheme.Modules.derivedModelEquiv X).fullyFaithfulFunctor.preimageIso
+      AlgebraicGeometry.Scheme.structureSingle X :=
+  (AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X).fullyFaithfulFunctor.preimageIso
     (diagonalExactSupportModelIso f (StandardModel.relativeDualizingComplex f).obj ≪≫
       (LocallySmall.derivedSheafHomExactSupport (pullback.diagonal f)).mapIso
         ((derivedPullback (pullback.fst f f)).mapIso
           ((ObjectProperty.ι _).mapIso (StandardModel.relativeDualizingComplexModelIso f))) ≪≫
       (structureSheafIsoExactSupportPullbackFst f).symm ≪≫
       ((StacksDraft.DerivedModel.modelSingleFunctorIso (HasDerivedCategory.standard X.Modules)
-        (Scheme.Modules.hasDerivedCategory X) 0).app (SheafOfModules.unit X.ringCatSheaf)).symm)
+        (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) 0).app (SheafOfModules.unit X.ringCatSheaf)).symm)
 
 /-- **The map `ξ : Δ_*𝒪_X ⟶ L pr₁^*ω_{X/S}^•` of [Stacks, Tag 0E2Z]**, on `W = X ×_S X`: the
 adjoint, under `Δ_* ⊣ R ℰom(𝒪_X, -)` ([Stacks, Tag 0A76]), of the isomorphism
 `𝒪_X ≅ R ℰom(𝒪_X, L pr₁^*ω_{X/S}^•)` of [Stacks, Tag 0E2Q]
 (`Stacks.Duality.diagonalExactSupportRelativeDualizingComplexIso`). -/
 def relativeDualizingComplexDiagonalMap :
-    (Scheme.Hom.DiagonalOpen.ofIsSeparated f).diagonalObject ⟶
-      (Scheme.Hom.DiagonalOpen.ofIsSeparated f).derivedPullbackProj
+    (AlgebraicGeometry.Scheme.Hom.DiagonalOpen.ofIsSeparated f).diagonalObject ⟶
+      (AlgebraicGeometry.Scheme.Hom.DiagonalOpen.ofIsSeparated f).derivedPullbackProj
         (StandardModel.relativeDualizingComplex f).obj :=
-  (Scheme.Hom.DiagonalOpen.ofIsSeparated f).diagonalGenerator _
+  (AlgebraicGeometry.Scheme.Hom.DiagonalOpen.ofIsSeparated f).diagonalGenerator _
     (diagonalExactSupportRelativeDualizingComplexIso f)
 
 end Standard

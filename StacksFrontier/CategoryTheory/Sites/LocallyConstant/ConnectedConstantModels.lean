@@ -140,8 +140,8 @@ private noncomputable def constantSheafFiberNatIso
     {C : Type u} [SmallCategory C] (J : GrothendieckTopology C)
     (Λ : Type u) [CommRing Λ] (p : J.Point.{u}) :
     constantSheaf J (ModuleCat.{u} Λ) ⋙ p.sheafFiber ≅ 𝟭 (ModuleCat.{u} Λ) :=
-  NatIso.ofComponents (fun M => Sites.constantSheafFiberIso p M)
-    (fun f => (Sites.constantSheafFiberIso_naturality p f).symm)
+  NatIso.ofComponents (fun M => CategoryTheory.Sites.constantSheafFiberIso p M)
+    (fun f => (CategoryTheory.Sites.constantSheafFiberIso_naturality p f).symm)
 
 /-- The derived fibre at a point of the site of the constant complex attached to a complex of
 `Λ`-modules is that complex. -/
@@ -598,23 +598,23 @@ is natural in the value. -/
 private lemma constantPresheafFiberIso_naturality {C : Type*} [Category* C]
     {J : GrothendieckTopology C} {D : Type u₂} [Category.{v₂} D] [HasColimitsOfSize.{w, w} D]
     (Φ : J.Point.{w}) {A B : D} (f : A ⟶ B) :
-    (Sites.constantPresheafFiberIso Φ A).hom ≫ f =
+    (CategoryTheory.Sites.constantPresheafFiberIso Φ A).hom ≫ f =
       Φ.presheafFiber.map ((Functor.const Cᵒᵖ).map f) ≫
-        (Sites.constantPresheafFiberIso Φ B).hom := by
+        (CategoryTheory.Sites.constantPresheafFiberIso Φ B).hom := by
   apply Φ.presheafFiber_hom_ext
   intro V q
   calc Φ.toPresheafFiber V q ((Functor.const Cᵒᵖ).obj A) ≫
-          (Sites.constantPresheafFiberIso Φ A).hom ≫ f
+          (CategoryTheory.Sites.constantPresheafFiberIso Φ A).hom ≫ f
       = (Φ.toPresheafFiber V q ((Functor.const Cᵒᵖ).obj A) ≫
-          (Sites.constantPresheafFiberIso Φ A).hom) ≫ f := by rw [Category.assoc]
+          (CategoryTheory.Sites.constantPresheafFiberIso Φ A).hom) ≫ f := by rw [Category.assoc]
     _ = ((Functor.const Cᵒᵖ).map f).app (op V) ≫
           (Φ.toPresheafFiber V q ((Functor.const Cᵒᵖ).obj B) ≫
-            (Sites.constantPresheafFiberIso Φ B).hom) := by
-          rw [Sites.constantPresheafFiberIso_ι, Sites.constantPresheafFiberIso_ι]
+            (CategoryTheory.Sites.constantPresheafFiberIso Φ B).hom) := by
+          rw [CategoryTheory.Sites.constantPresheafFiberIso_ι, CategoryTheory.Sites.constantPresheafFiberIso_ι]
           simp
     _ = Φ.toPresheafFiber V q ((Functor.const Cᵒᵖ).obj A) ≫
           Φ.presheafFiber.map ((Functor.const Cᵒᵖ).map f) ≫
-            (Sites.constantPresheafFiberIso Φ B).hom := by
+            (CategoryTheory.Sites.constantPresheafFiberIso Φ B).hom := by
           rw [← Category.assoc, ← Φ.toPresheafFiber_naturality, Category.assoc]
 
 /-- The fibre at a point of the site of a constant presheaf is its value, naturally in the
@@ -623,7 +623,7 @@ private noncomputable def constantPresheafFiberNatIso {C : Type*} [Category* C]
     {J : GrothendieckTopology C} {D : Type u₂} [Category.{v₂} D] [HasColimitsOfSize.{w, w} D]
     (Φ : J.Point.{w}) :
     (Functor.const Cᵒᵖ : D ⥤ _) ⋙ Φ.presheafFiber ≅ 𝟭 D :=
-  NatIso.ofComponents (fun M => Sites.constantPresheafFiberIso Φ M)
+  NatIso.ofComponents (fun M => CategoryTheory.Sites.constantPresheafFiberIso Φ M)
     (fun f => (constantPresheafFiberIso_naturality Φ f).symm)
 
 /-- The fibre at a point of the site of a constant sheaf with values in a category having products

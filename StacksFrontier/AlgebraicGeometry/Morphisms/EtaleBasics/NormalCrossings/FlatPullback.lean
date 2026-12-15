@@ -83,7 +83,7 @@ private theorem pullback_stalk_isSystemOfParameters_of_flat {X Y : Scheme.{u}}
   refine ⟨hB', rs.map (algebraMap A B) ++ ts, r, hparams, hgens, hr, ?_, ?_⟩
   · simpa only [List.length_append, List.length_map] using
       hrle.trans (Nat.le_add_right rs.length ts.length)
-  · rw [ker_stalkMap_pullback_fst]
+  · rw [AlgebraicGeometry.ker_stalkMap_pullback_fst]
     change Ideal.map (algebraMap A B) (RingHom.ker t.hom) = _
     rw [hk, Ideal.map_span, Set.image_singleton]
     congr 1
@@ -110,7 +110,7 @@ theorem isStrictNormalCrossingsDivisor_comap_of_flat
         Ideal.ofList rs = IsLocalRing.maximalIdeal (Y.presheaf.stalk ((e ≫ g) y)) ∧
         1 ≤ r ∧ r ≤ rs.length ∧
         RingHom.ker ((e ≫ g).stalkMap y).hom = Ideal.span {(rs.take r).prod} := by
-    rw [ker_stalkMap_comp_of_isIso]
+    rw [AlgebraicGeometry.ker_stalkMap_comp_of_isIso]
     exact H
   have he : e ≫ g = (D.comap f).subschemeι := D.comapIso_hom_fst f
   rw [he] at H'

@@ -34,29 +34,31 @@ immersion of a smooth curve, with `X̄ ∖ X = {x₀, …, x_{r'}}`. We describe
 * [Stacks Project, Tag 0BE9](https://stacks.math.columbia.edu/tag/0BE9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Order Opposite AlgebraicGeometry.OpenWeilRestriction
+open _root_.CategoryTheory _root_.Order Opposite AlgebraicGeometry.OpenWeilRestriction
 
 universe u
 
 attribute [local instance] AlgebraicGeometry.SmallEtale.zariskiPicardAddCommGroup
 
 namespace AlgebraicGeometry.AffineCurveRankData
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Smooth curves: normality, factorial stalks, `Pic = Cl` -/
 
 section SmoothCurve
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f]
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] [AlgebraicGeometry.Smooth f]
 
 include f in
-omit [Smooth f] in
+omit [AlgebraicGeometry.Smooth f] in
 /-- A smooth curve over a field is locally Noetherian. -/
-theorem isLocallyNoetherian : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+theorem isLocallyNoetherian : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
 
 include f in
-omit [Smooth f] in
+omit [AlgebraicGeometry.Smooth f] in
 /-- A smooth curve over a field has topological Krull dimension at most one. -/
 theorem topologicalKrullDim_le_one : topologicalKrullDim X ≤ 1 :=
   (IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)).le
@@ -65,12 +67,12 @@ include f in
 omit [IsCurve k f] in
 /-- A smooth curve is normal ([Stacks, Tag 033C]). -/
 theorem isNormal : IsNormal X := by
-  have : IsNormal (Spec (.of k)) :=
+  have : IsNormal (AlgebraicGeometry.Spec (.of k)) :=
     isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed k)
   exact isNormal_of_smooth f
 
 include f in
-omit [Smooth f] in
+omit [AlgebraicGeometry.Smooth f] in
 /-- Every point of a smooth curve over a field has coheight at most one. -/
 theorem coheight_le_one (x : X) : coheight x ≤ 1 := by
   have h : ((coheight x : ℕ∞) : WithBot ℕ∞) ≤ ((1 : ℕ∞) : WithBot ℕ∞) := by
@@ -88,7 +90,7 @@ theorem uniqueFactorizationMonoid_stalk (x : X) :
   have := isPrincipalIdealRing_stalk_of_normal_curve X (topologicalKrullDim_le_one k f) x
   infer_instance
 
-variable [IsLocallyNoetherian X]
+variable [AlgebraicGeometry.IsLocallyNoetherian X]
 
 /-- **`Pic(X) ≅ Cl(X)` for a smooth curve** ([Stacks, Tag 0BE9]). -/
 def picardEquivClass : schemePicard X ≃+ weilDivisorClassGroup X :=
@@ -120,15 +122,15 @@ end SmoothCurve
 
 section Point
 
-variable (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [IsNoetherian X]
+variable (k : Type u) [Field k] [IsAlgClosed k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+  [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsNoetherian X]
 
 /-- **`𝒪_X(x) ↦ [x]`.** For a closed point `x` of a smooth curve, the isomorphism `Pic = Cl`
 sends the class of the divisor `x` to the class of the prime divisor `[x]`. -/
 theorem picardEquivClass_pointClass {x : X} (hx : IsClosed ({x} : Set X))
     (hx1 : coheight x = 1) :
     letI := isEffectiveCartierDivisor_ker_pointOfClosedPoint k f hx
-    picardEquivClass k f (divisorSchemePicardClass (pointOfClosedPoint f x hx).ker) =
+    picardEquivClass k f (divisorSchemePicardClass (AlgebraicGeometry.pointOfClosedPoint f x hx).ker) =
       ((primeWeil (PrimeDivisor.ofCoheightOne x hx1) : WeilDivisor X) :
         weilDivisorClassGroup X) := by
   let := isEffectiveCartierDivisor_ker_pointOfClosedPoint k f hx
@@ -142,7 +144,7 @@ theorem picardEquivClass_pointClass {x : X} (hx : IsClosed ({x} : Set X))
   rw [primeWeil_apply]
   split_ifs with hZ
   · subst hZ
-    have hst : IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal
+    have hst : IdealSheafData.stalk (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (TopologicalSpace.Closeds.closure ({x} : Set X)))
           (PrimeDivisor.ofCoheightOne x hx1).genericPoint =
         IsLocalRing.maximalIdeal
@@ -158,9 +160,9 @@ theorem picardEquivClass_pointClass {x : X} (hx : IsClosed ({x} : Set X))
       apply PrimeDivisor.genericPoint_injective
       rw [h, PrimeDivisor.genericPoint_ofCoheightOne]
     have hns : Z.genericPoint ∉
-        (Scheme.IdealSheafData.vanishingIdeal
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           (TopologicalSpace.Closeds.closure ({x} : Set X))).support := by
-      rw [← SetLike.mem_coe, Scheme.IdealSheafData.coe_support_vanishingIdeal]
+      rw [← SetLike.mem_coe, AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
       change Z.genericPoint ∉ closure ({x} : Set X)
       rwa [hx.closure_eq]
     have hst := IdealSheafData.stalk_eq_top_of_notMem_support _ hns
@@ -175,10 +177,10 @@ end Point
 
 section Points
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f]
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] [AlgebraicGeometry.Smooth f]
 
 include f in
-omit [Smooth f] in
+omit [AlgebraicGeometry.Smooth f] in
 /-- **A point of a curve other than the generic point is a closed point of coheight one.** -/
 theorem coheight_eq_one_and_isClosed {x : X} (hx : x ≠ genericPoint X) :
     coheight x = 1 ∧ IsClosed ({x} : Set X) := by
@@ -200,11 +202,11 @@ theorem coheight_eq_one_and_isClosed {x : X} (hx : x ≠ genericPoint X) :
   exact absurd (h2.trans (coheight_le_one k f z)) (by norm_num)
 
 include f in
-omit [Smooth f] in
+omit [AlgebraicGeometry.Smooth f] in
 /-- A smooth curve over a field whose spectrum is compact is Noetherian. -/
-theorem isNoetherian [CompactSpace (Spec (.of k))] : IsNoetherian X :=
+theorem isNoetherian [CompactSpace (AlgebraicGeometry.Spec (.of k))] : AlgebraicGeometry.IsNoetherian X :=
   have := isLocallyNoetherian k f
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
   { }
 
 end Points
@@ -213,22 +215,22 @@ end Points
 
 section Punctured
 
-variable (k : Type u) [Field k] [IsAlgClosed k] {X Xbar : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  (fbar : Xbar ⟶ Spec (.of k)) [IsCurve k f] [Smooth f] [IsCurve k fbar] [Smooth fbar]
-  [IsNoetherian X] [IsNoetherian Xbar]
-  (j : X ⟶ Xbar) [IsOpenImmersion j] {r' : ℕ} (x : Fin (r' + 1) → Xbar)
+variable (k : Type u) [Field k] [IsAlgClosed k] {X Xbar : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+  (fbar : Xbar ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] [AlgebraicGeometry.Smooth f] [IsCurve k fbar] [AlgebraicGeometry.Smooth fbar]
+  [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Xbar]
+  (j : X ⟶ Xbar) [AlgebraicGeometry.IsOpenImmersion j] {r' : ℕ} (x : Fin (r' + 1) → Xbar)
   (hxinj : Function.Injective x) (hxS : ∀ y, y ∉ Set.range j.base ↔ y ∈ Set.range x)
 
 include f in
-omit [IsAlgClosed k] [Smooth f] [Smooth fbar] [IsNoetherian X] [IsNoetherian Xbar] in
+omit [IsAlgClosed k] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.Smooth fbar] [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Xbar] in
 /-- The generic point of `X̄` lies in the image of the open immersion `j : X ⟶ X̄`. -/
 theorem genericPoint_mem_range : genericPoint Xbar ∈ Set.range j.base := by
-  have : IsDominant j := isDominant_of_isOpenImmersion_of_isIntegral j
-  rw [← genericPoint_eq_of_isOpenImmersion j]
+  have : AlgebraicGeometry.IsDominant j := isDominant_of_isOpenImmersion_of_isIntegral j
+  rw [← AlgebraicGeometry.genericPoint_eq_of_isOpenImmersion j]
   exact ⟨_, rfl⟩
 
 include f hxS in
-omit [IsAlgClosed k] [Smooth f] [Smooth fbar] [IsNoetherian X] [IsNoetherian Xbar] in
+omit [IsAlgClosed k] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.Smooth fbar] [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Xbar] in
 /-- No puncture `xᵢ` is the generic point of `X̄`. -/
 theorem ne_genericPoint (i : Fin (r' + 1)) : x i ≠ genericPoint Xbar := by
   intro h
@@ -236,7 +238,7 @@ theorem ne_genericPoint (i : Fin (r' + 1)) : x i ≠ genericPoint Xbar := by
   rw [h] at this
   exact this (genericPoint_mem_range k f fbar j)
 
-omit [IsAlgClosed k] [Smooth fbar] [IsNoetherian Xbar] in
+omit [IsAlgClosed k] [AlgebraicGeometry.Smooth fbar] [AlgebraicGeometry.IsNoetherian Xbar] in
 /-- A puncture `xᵢ` other than the generic point of `X̄` has coheight one. -/
 theorem coheight_x (i : Fin (r' + 1)) (hi : x i ≠ genericPoint Xbar) : coheight (x i) = 1 :=
   (coheight_eq_one_and_isClosed k fbar hi).1
@@ -249,7 +251,7 @@ def Zp (h : ∀ i, x i ≠ genericPoint Xbar) (i : Fin (r' + 1)) : PrimeDivisor 
 def cls (h : ∀ i, x i ≠ genericPoint Xbar) (i : Fin (r' + 1)) : schemePicard Xbar :=
   letI := isEffectiveCartierDivisor_ker_pointOfClosedPoint k fbar
     (coheight_eq_one_and_isClosed k fbar (h i)).2
-  divisorSchemePicardClass (pointOfClosedPoint fbar (x i)
+  divisorSchemePicardClass (AlgebraicGeometry.pointOfClosedPoint fbar (x i)
     (coheight_eq_one_and_isClosed k fbar (h i)).2).ker
 
 /-- The isomorphism `Pic = Cl` sends `cᵢ = [𝒪(xᵢ)]` to the class of the prime divisor `[xᵢ]`. -/
@@ -258,14 +260,14 @@ theorem picardEquivClass_cls (h : ∀ i, x i ≠ genericPoint Xbar) (i : Fin (r'
       ((primeWeil (Zp k fbar x h i) : WeilDivisor Xbar) : weilDivisorClassGroup Xbar) :=
   picardEquivClass_pointClass k fbar _ _
 
-omit [IsNoetherian Xbar] in
+omit [AlgebraicGeometry.IsNoetherian Xbar] in
 /-- On a proper curve, each class `cᵢ = [𝒪(xᵢ)]` has degree one. -/
-theorem picardDegree_cls [IsProper fbar] (h : ∀ i, x i ≠ genericPoint Xbar) (i : Fin (r' + 1)) :
+theorem picardDegree_cls [AlgebraicGeometry.IsProper fbar] (h : ∀ i, x i ≠ genericPoint Xbar) (i : Fin (r' + 1)) :
     picardDegree k fbar (topologicalKrullDim_le_one k fbar) (cls k fbar x h i) = 1 :=
   picardDegree_divisorSchemePicardClass_pointOfClosedPoint_eq_one k fbar _ _
 
 include hxinj in
-omit [IsAlgClosed k] [Smooth fbar] [IsNoetherian Xbar] in
+omit [IsAlgClosed k] [AlgebraicGeometry.Smooth fbar] [AlgebraicGeometry.IsNoetherian Xbar] in
 /-- Distinct punctures give distinct prime divisors. -/
 theorem Zp_injective (h : ∀ i, x i ≠ genericPoint Xbar) : Function.Injective (Zp k fbar x h) :=
   fun a b hab => hxinj (by
@@ -273,7 +275,7 @@ theorem Zp_injective (h : ∀ i, x i ≠ genericPoint Xbar) : Function.Injective
       congrArg PrimeDivisor.genericPoint hab)
 
 include hxS in
-omit [IsAlgClosed k] [Smooth fbar] [IsNoetherian X] [IsNoetherian Xbar] in
+omit [IsAlgClosed k] [AlgebraicGeometry.Smooth fbar] [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Xbar] in
 /-- A prime divisor of `X̄` does not meet `X` if and only if it is one of the punctures. -/
 theorem notMem_range_primeDivisorMap_iff (h : ∀ i, x i ≠ genericPoint Xbar)
     (Z' : PrimeDivisor Xbar) :
@@ -286,7 +288,7 @@ theorem notMem_range_primeDivisorMap_iff (h : ∀ i, x i ≠ genericPoint Xbar)
   · rintro ⟨i, rfl⟩
     exact ⟨i, by simp [Zp, PrimeDivisor.genericPoint_ofCoheightOne]⟩
 
-variable [IsDominant j]
+variable [AlgebraicGeometry.IsDominant j]
 
 /-- **The restriction `ρ : Pic(X̄) ↠ Pic(X)`**, read through `Cl`. -/
 def restrictPicard : schemePicard Xbar →+ schemePicard X :=
@@ -328,7 +330,7 @@ section Hartogs
 
 /-- **A rational function of order zero at every point of codimension one of a normal integral
 scheme is a global unit.** -/
-theorem exists_unit_of_forall_ord_eq_zero {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+theorem exists_unit_of_forall_ord_eq_zero {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]
     [IsNormal X] {z : X.functionField} (hz : z ≠ 0)
     (h0 : ∀ y : X, coheight y = 1 → X.ord z y = 0) :
     ∃ a : Γ(X, ⊤)ˣ, X.presheaf.germ ⊤ (genericPoint X) trivial a.val = z := by
@@ -336,8 +338,8 @@ theorem exists_unit_of_forall_ord_eq_zero {X : Scheme.{u}} [IsIntegral X] [IsLoc
     Stacks.AlgebraicGeometry.UnitsNormalProper.exists_globalSection_of_forall_ord_eq_zero hz h0
   obtain ⟨b, hb⟩ :=
     Stacks.AlgebraicGeometry.UnitsNormalProper.exists_globalSection_of_forall_ord_eq_zero
-      (inv_ne_zero hz) fun y hy => by rw [Scheme.ord_inv, h0 y hy, neg_zero]
-  have hab : a * b = 1 := germ_injective_of_isIntegral (X := X) (U := ⊤) (genericPoint X) trivial
+      (inv_ne_zero hz) fun y hy => by rw [AlgebraicGeometry.Scheme.ord_inv, h0 y hy, neg_zero]
+  have hab : a * b = 1 := AlgebraicGeometry.germ_injective_of_isIntegral (X := X) (U := ⊤) (genericPoint X) trivial
     (by rw [map_mul, ha, hb, map_one, mul_inv_cancel₀ hz])
   exact ⟨⟨a, b, hab, (mul_comm b a).trans hab⟩, ha⟩
 
@@ -347,20 +349,20 @@ end Hartogs
 
 section UnitsBasic
 
-variable {X Xbar : Scheme.{u}} [IsIntegral X] [IsIntegral Xbar] [IsNoetherian X] [IsNoetherian Xbar]
-  (j : X ⟶ Xbar) [IsOpenImmersion j] [IsDominant j] {r' : ℕ} (x : Fin (r' + 1) → Xbar)
+variable {X Xbar : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Xbar] [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Xbar]
+  (j : X ⟶ Xbar) [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsDominant j] {r' : ℕ} (x : Fin (r' + 1) → Xbar)
 
 /-- A global unit of `X` as a rational function on `X̄`. -/
 def unitFn (u : Γ(X, ⊤)ˣ) : Xbar.functionField :=
   (Stacks.Chow.functionFieldEquiv_openImmersion j).symm
     (X.presheaf.germ ⊤ (genericPoint X) trivial u.val)
 
-omit [IsNoetherian X] [IsNoetherian Xbar] in
+omit [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Xbar] in
 /-- The rational function of a global unit of `X` is nonzero. -/
 theorem unitFn_ne_zero (u : Γ(X, ⊤)ˣ) : unitFn j u ≠ 0 := by
   simpa [unitFn] using (u.isUnit.map (X.presheaf.germ ⊤ (genericPoint X) trivial).hom).ne_zero
 
-omit [IsNoetherian X] [IsNoetherian Xbar] in
+omit [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Xbar] in
 /-- The rational function of a product of global units is the product of their rational
 functions. -/
 theorem unitFn_mul (u v : Γ(X, ⊤)ˣ) : unitFn j (u * v) = unitFn j u * unitFn j v := by
@@ -372,33 +374,33 @@ theorem ord_unitFn_primeDivisorMap (u : Γ(X, ⊤)ˣ) (W : PrimeDivisor X) :
   rw [genericPoint_primeDivisorMap, ← Stacks.Chow.ord_functionFieldEquiv_openImmersion j,
     unitFn, RingEquiv.apply_symm_apply]
   have : Nonempty (⊤ : X.Opens) := ⟨⟨genericPoint X, trivial⟩⟩
-  exact Scheme.ord_of_isUnit (U := ⊤) u.isUnit trivial
+  exact AlgebraicGeometry.Scheme.ord_of_isUnit (U := ⊤) u.isUnit trivial
 
 /-- **The orders at the punctures** of the units of `X`. -/
 def ordHom : Additive Γ(X, ⊤)ˣ →+ (Fin (r' + 1) → ℤ) where
   toFun u i := Xbar.ord (unitFn j u.toMul) (x i)
   map_zero' := funext fun i => by
     change Xbar.ord (unitFn j 1) (x i) = 0
-    rw [show unitFn j (1 : Γ(X, ⊤)ˣ) = 1 by simp [unitFn], Scheme.ord_one, Pi.zero_apply]
+    rw [show unitFn j (1 : Γ(X, ⊤)ˣ) = 1 by simp [unitFn], AlgebraicGeometry.Scheme.ord_one, Pi.zero_apply]
   map_add' u v := funext fun i => by
     change Xbar.ord (unitFn j (u.toMul * v.toMul)) (x i) = _
     rw [unitFn_mul]
     exact Xbar.ord_mul (unitFn_ne_zero j _) (unitFn_ne_zero j _)
 
-omit [IsNoetherian X] in
+omit [AlgebraicGeometry.IsNoetherian X] in
 /-- The `i`-th coordinate of `ordHom j x u` is the order of `u` at the puncture `xᵢ`. -/
 theorem ordHom_apply (u : Additive Γ(X, ⊤)ˣ) (i : Fin (r' + 1)) :
     ordHom j x u i = Xbar.ord (unitFn j u.toMul) (x i) := rfl
 
 /-- A nonzero rational function as an invertible rational function. -/
-def toRat {Y : Scheme.{u}} [IsIntegral Y] (z : Y.functionField) (hz : z ≠ 0) :
+def toRat {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] (z : Y.functionField) (hz : z ≠ 0) :
     (Stacks.Chow.rationalFunctions Y)ˣ :=
   Units.map (Stacks.Chow.rationalFunctionsEquivFunctionField Y).val.symm.toMonoidHom
     (Units.mk0 z hz)
 
 /-- The multiplicity of a prime divisor `Z` in the principal divisor of a nonzero rational
 function `z` is the order of `z` at the generic point of `Z`. -/
-theorem principalDivisor_toRat_apply {Y : Scheme.{u}} [IsIntegral Y] [IsLocallyNoetherian Y]
+theorem principalDivisor_toRat_apply {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsLocallyNoetherian Y]
     (z : Y.functionField) (hz : z ≠ 0) (Z : PrimeDivisor Y) :
     (principalDivisor Y (toRat z hz)).val Z = Y.ord z Z.genericPoint := by
   rw [principalDivisor_apply]
@@ -408,10 +410,10 @@ end UnitsBasic
 
 section Units
 
-variable (k : Type u) [Field k] [IsAlgClosed k] {X Xbar : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  (fbar : Xbar ⟶ Spec (.of k)) [IsCurve k f] [Smooth f] [IsCurve k fbar] [Smooth fbar]
-  [IsNoetherian X] [IsNoetherian Xbar]
-  (j : X ⟶ Xbar) [IsOpenImmersion j] [IsDominant j] {r' : ℕ} (x : Fin (r' + 1) → Xbar)
+variable (k : Type u) [Field k] [IsAlgClosed k] {X Xbar : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+  (fbar : Xbar ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] [AlgebraicGeometry.Smooth f] [IsCurve k fbar] [AlgebraicGeometry.Smooth fbar]
+  [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Xbar]
+  (j : X ⟶ Xbar) [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsDominant j] {r' : ℕ} (x : Fin (r' + 1) → Xbar)
   (hxinj : Function.Injective x) (hxS : ∀ y, y ∉ Set.range j.base ↔ y ∈ Set.range x)
   (h : ∀ i, x i ≠ genericPoint Xbar)
 
@@ -428,7 +430,7 @@ def wsum (d : Fin (r' + 1) → ℤ) : WeilDivisor Xbar :=
   ∑ i, d i • primeWeil (Zp k fbar x h i)
 
 include hxinj in
-omit [IsAlgClosed k] [Smooth fbar] in
+omit [IsAlgClosed k] [AlgebraicGeometry.Smooth fbar] in
 /-- The multiplicity of the puncture `[xᵢ]` in `∑ dᵢ [xᵢ]` is `dᵢ`. -/
 theorem wsum_apply_Zp (d : Fin (r' + 1) → ℤ) (i₀ : Fin (r' + 1)) :
     (wsum k fbar x h d).val (Zp k fbar x h i₀) = d i₀ := by
@@ -440,7 +442,7 @@ theorem wsum_apply_Zp (d : Fin (r' + 1) → ℤ) (i₀ : Fin (r' + 1)) :
   · simp
 
 include hxS in
-omit [IsAlgClosed k] [Smooth fbar] [IsNoetherian X] [IsDominant j] in
+omit [IsAlgClosed k] [AlgebraicGeometry.Smooth fbar] [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsDominant j] in
 /-- A prime divisor of `X̄` meeting `X` has multiplicity zero in `∑ dᵢ [xᵢ]`. -/
 theorem wsum_apply_primeDivisorMap (d : Fin (r' + 1) → ℤ) (W : PrimeDivisor X) :
     (wsum k fbar x h d).val (primeDivisorMap j W) = 0 := by
@@ -457,13 +459,13 @@ theorem picardEquivClass_sum_cls (d : Fin (r' + 1) → ℤ) :
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [map_zsmul, picardEquivClass_cls, QuotientAddGroup.mk_zsmul]
 
-omit [IsAlgClosed k] [Smooth fbar] [IsNoetherian Xbar] in
+omit [IsAlgClosed k] [AlgebraicGeometry.Smooth fbar] [AlgebraicGeometry.IsNoetherian Xbar] in
 /-- The generic point of the prime divisor `[xᵢ]` is `xᵢ`. -/
 theorem genericPoint_Zp (i : Fin (r' + 1)) : (Zp k fbar x h i).genericPoint = x i :=
   PrimeDivisor.genericPoint_ofCoheightOne _ _
 
 include hxS in
-omit [IsAlgClosed k] [Smooth fbar] [IsNoetherian X] [IsNoetherian Xbar] [IsDominant j] in
+omit [IsAlgClosed k] [AlgebraicGeometry.Smooth fbar] [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Xbar] [AlgebraicGeometry.IsDominant j] in
 /-- Every prime divisor of `X̄` is a puncture or meets `X`. -/
 theorem primeDivisor_cases (Z : PrimeDivisor Xbar) :
     (∃ W, primeDivisorMap j W = Z) ∨ ∃ i, Zp k fbar x h i = Z := by
@@ -472,7 +474,7 @@ theorem primeDivisor_cases (Z : PrimeDivisor Xbar) :
   · exact Or.inr ((notMem_range_primeDivisorMap_iff k fbar j x hxS h Z).1 hZ)
 
 include hxinj hxS in
-omit [IsAlgClosed k] [Smooth f] [Smooth fbar] in
+omit [IsAlgClosed k] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.Smooth fbar] in
 /-- **The divisor of a unit of `X` is supported on the punctures**: `div(u) = ∑ ordᵢ(u) [xᵢ]`. -/
 theorem principalDivisor_unitFn (u : Additive Γ(X, ⊤)ˣ) :
     principalDivisor Xbar (toRat (unitFn j u.toMul) (unitFn_ne_zero j _)) =
@@ -516,10 +518,10 @@ theorem mem_range_ordHom_iff (d : Fin (r' + 1) → ℤ) :
       ← genericPoint_Zp k fbar x h i, hzZ, wsum_apply_Zp k fbar x hxinj h]
 
 include hxinj hxS h in
-omit [Smooth f] in
+omit [AlgebraicGeometry.Smooth f] in
 /-- **A unit of `X` with all its orders at the punctures zero is an `n`-th power**: it is a
 constant (Hartogs on `X̄` and [Stacks, Tag 04L2]), and `k` is algebraically closed. -/
-theorem exists_nsmul_eq_of_ordHom_eq_zero [IsProper fbar] {n : ℕ} (hn : 0 < n)
+theorem exists_nsmul_eq_of_ordHom_eq_zero [AlgebraicGeometry.IsProper fbar] {n : ℕ} (hn : 0 < n)
     (u : Additive Γ(X, ⊤)ˣ) (hu : ordHom j x u = 0) : ∃ v, u = n • v := by
   have := isNormal k fbar
   have : IsProperVariety k fbar := {}
@@ -547,7 +549,7 @@ theorem exists_nsmul_eq_of_ordHom_eq_zero [IsProper fbar] {n : ℕ} (hn : 0 < n)
   apply Additive.toMul.injective
   rw [toMul_nsmul, toMul_ofMul]
   apply Units.ext
-  apply germ_injective_of_isIntegral (X := X) (U := ⊤) (genericPoint X) trivial
+  apply AlgebraicGeometry.germ_injective_of_isIntegral (X := X) (U := ⊤) (genericPoint X) trivial
   have : Nonempty (⊤ : X.Opens) := ⟨⟨genericPoint X, trivial⟩⟩
   have : Nonempty (⊤ : Xbar.Opens) := ⟨⟨genericPoint Xbar, trivial⟩⟩
   have hgerm := dominantFunctionFieldMap_germToFunctionField_of_mem j (genericPoint X) ⊤ trivial
@@ -567,3 +569,4 @@ end Units
 end AlgebraicGeometry.AffineCurveRankData
 
 end
+end Stacks

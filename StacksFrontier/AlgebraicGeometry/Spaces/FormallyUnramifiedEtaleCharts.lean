@@ -87,24 +87,26 @@ bare tag.
 * [Stacks Project, Tag 04G8](https://stacks.math.columbia.edu/tag/04G8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The site-level half -/
 
 /-- An étale morphism of presheaves on the big fppf site of `S` is formally unramified: it
 is unramified by [Stacks Project, Tag 02G8], hence formally unramified by
 [Stacks Project, Tag 04AL]. -/
-theorem formallyUnramified_of_etale (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem formallyUnramified_of_etale (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : F ⟶ G)
     (ha : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a) :
     FormallyUnramified a :=
   formallyUnramified_of_unramified B S hS a
@@ -120,13 +122,13 @@ The chart `a` is formally unramified by `AlgebraicGeometry.Space.formallyUnramif
 so `a ≫ f` is by [Stacks Project, Tag 049T], and `yoneda.map ψ ≫ b` is the same morphism;
 since `b` is formally unramified, [Stacks Project, Tag 04G5] leaves `yoneda.map ψ`
 formally unramified. No algebraicity hypothesis on the source or target is used. -/
-theorem formallyUnramified_of_etaleSquare (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem formallyUnramified_of_etaleSquare (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     (hf : FormallyUnramified f) {U V : BigFppfOver B S hS}
     (a : yoneda.obj U ⟶ X) (b : yoneda.obj V ⟶ Y) (ψ : U ⟶ V)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (hb : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hb : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (hdiag : yoneda.map ψ ≫ b = a ≫ f) :
     FormallyUnramified (yoneda.map ψ) :=
@@ -138,7 +140,7 @@ theorem formallyUnramified_of_etaleSquare (B : BigFppfSite.{u}) (S : Scheme.{u})
 
 /-- A morphism of the big fppf category over `S`, read as a morphism of schemes, commutes with
 the structure morphisms to `S`. -/
-private theorem map_comp_inclusion_hom_eq (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem map_comp_inclusion_hom_eq (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {P Q : BigFppfOver B S hS} (ψ : P ⟶ Q) :
     (BigFppfOver.toScheme B S hS).map ψ ≫ B.inclusion.map Q.hom = B.inclusion.map P.hom := by
   change B.inclusion.map (Over.Hom.left ψ) ≫ B.inclusion.map Q.hom = _
@@ -146,7 +148,7 @@ private theorem map_comp_inclusion_hom_eq (B : BigFppfSite.{u}) (S : Scheme.{u})
 
 /-- Two morphisms of the big fppf category over `S` are equal when their underlying morphisms
 of schemes are. -/
-private theorem over_hom_ext_of_inclusion_map (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem over_hom_ext_of_inclusion_map (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {P Q : BigFppfOver B S hS} {f g : P ⟶ Q}
     (h : B.inclusion.map f.left = B.inclusion.map g.left) : f = g :=
   Over.OverMorphism.ext (B.inclusion.map_injective h)
@@ -161,11 +163,11 @@ This is the site-level lifting condition read as a cancellation law for morphism
 schemes: the thickening is transported into the slice over `S` along the full and faithful
 inclusion of the site, with structure morphisms obtained from those of `P` and `Q`. -/
 private theorem formallyUnramified_hom_ext_of_contains
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {P Q : BigFppfOver B S hS} (ψ : P ⟶ Q)
     (hψ : FormallyUnramified (yoneda.map ψ))
-    {Z Z' : Scheme.{u}} (hZ : B.Contains Z) (hZ' : B.Contains Z')
-    (hZaff : IsAffine Z) (hZ'aff : IsAffine Z')
+    {Z Z' : AlgebraicGeometry.Scheme.{u}} (hZ : B.Contains Z) (hZ' : B.Contains Z')
+    (hZaff : AlgebraicGeometry.IsAffine Z) (hZ'aff : AlgebraicGeometry.IsAffine Z')
     (i : Z ⟶ Z') (hi : _root_.AlgebraicGeometry.IsClosedImmersion i) (hker : i.ker ^ 2 = ⊥)
     (z₁ z₂ : Z' ⟶ (BigFppfOver.toScheme B S hS).obj P)
     (hiz : i ≫ z₁ = i ≫ z₂)
@@ -190,8 +192,8 @@ private theorem formallyUnramified_hom_ext_of_contains
     rw [hMapZ, hMapZ, ← htop, ← Category.assoc, ← Category.assoc, hcomm]
   let zB₂ : T' ⟶ P := Over.homMk (zL z₂) hz₂
   have hmapiB : G.map iB = i := hMapI
-  have hAffT : IsAffine (G.obj T) := hZaff
-  have hAffT' : IsAffine (G.obj T') := hZ'aff
+  have hAffT : AlgebraicGeometry.IsAffine (G.obj T) := hZaff
+  have hAffT' : AlgebraicGeometry.IsAffine (G.obj T') := hZ'aff
   have hSq : IsSquareZeroClosedImmersion B S hS iB := by
     change _root_.AlgebraicGeometry.IsClosedImmersion (G.map iB) ∧ (G.map iB).ker ^ 2 = ⊥
     rw [hmapiB]
@@ -239,40 +241,40 @@ private theorem ker_sq_kerSquareLift (R A : Type u) [CommRing R] [CommRing A]
 spectrum of `A` by a closed immersion, since the multiplication map is surjective. -/
 private theorem isClosedImmersion_specMap_kerSquareLift (R A : Type u) [CommRing R]
     [CommRing A] [Algebra R A] :
-    _root_.AlgebraicGeometry.IsClosedImmersion (Spec.map (CommRingCat.ofHom
+    _root_.AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Algebra.TensorProduct.lmul' R (S := A)).kerSquareLift.toRingHom)) :=
-  IsClosedImmersion.spec_of_surjective _ (surjective_kerSquareLift R A)
+  AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ (surjective_kerSquareLift R A)
 
 /-- The kernel ideal sheaf of the closed immersion `Spec A ⟶ Spec C` attached to a
 surjective ring map `φ : C →+* A` with square-zero kernel is itself square zero. -/
 private theorem ker_sq_specMap_of_ker_sq {C A : Type u} [CommRing C] [CommRing A]
     (φ : C →+* A) (hsurj : Function.Surjective φ) (hker : RingHom.ker φ ^ 2 = ⊥) :
-    (Spec.map (CommRingCat.ofHom φ)).ker ^ 2 = ⊥ := by
-  have hiA : Function.Injective (Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom :=
-    (Scheme.ΓSpecIso (CommRingCat.of A)).commRingCatIsoToRingEquiv.injective
-  have hiC : Function.Injective (Scheme.ΓSpecIso (CommRingCat.of C)).hom.hom :=
-    (Scheme.ΓSpecIso (CommRingCat.of C)).commRingCatIsoToRingEquiv.injective
-  have hNat : (Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom.comp
-      (Spec.map (CommRingCat.ofHom φ)).appTop.hom =
-      φ.comp (Scheme.ΓSpecIso (CommRingCat.of C)).hom.hom := by
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).ker ^ 2 = ⊥ := by
+  have hiA : Function.Injective (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom :=
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).commRingCatIsoToRingEquiv.injective
+  have hiC : Function.Injective (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of C)).hom.hom :=
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of C)).commRingCatIsoToRingEquiv.injective
+  have hNat : (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom.comp
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).appTop.hom =
+      φ.comp (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of C)).hom.hom := by
     simpa only [CommRingCat.hom_comp, CommRingCat.hom_ofHom] using
-      congrArg CommRingCat.Hom.hom (Scheme.ΓSpecIso_naturality (CommRingCat.ofHom φ))
-  have hci : _root_.AlgebraicGeometry.IsClosedImmersion (Spec.map (CommRingCat.ofHom φ)) :=
-    IsClosedImmersion.spec_of_surjective (CommRingCat.ofHom φ) hsurj
-  have hkerApp : RingHom.ker (Spec.map (CommRingCat.ofHom φ)).appTop.hom ^ 2 = ⊥ := by
+      congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.ΓSpecIso_naturality (CommRingCat.ofHom φ))
+  have hci : _root_.AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) :=
+    AlgebraicGeometry.IsClosedImmersion.spec_of_surjective (CommRingCat.ofHom φ) hsurj
+  have hkerApp : RingHom.ker (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).appTop.hom ^ 2 = ⊥ := by
     rw [← RingHom.ker_comp_of_injective _ hiA, hNat]
-    have hcomp : RingHom.ker (φ.comp (Scheme.ΓSpecIso (CommRingCat.of C)).hom.hom) =
-        Ideal.comap (Scheme.ΓSpecIso (CommRingCat.of C)).hom.hom (RingHom.ker φ) := by
+    have hcomp : RingHom.ker (φ.comp (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of C)).hom.hom) =
+        Ideal.comap (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of C)).hom.hom (RingHom.ker φ) := by
       ext x
       simp only [RingHom.mem_ker, RingHom.coe_comp, Function.comp_apply, Ideal.mem_comap]
     rw [hcomp]
     refine le_antisymm ((Ideal.le_comap_pow _ _).trans ?_) bot_le
     rw [hker, ← RingHom.ker_eq_comap_bot]
     exact le_of_eq ((RingHom.injective_iff_ker_eq_bot _).mp hiC)
-  apply Scheme.IdealSheafData.ext_of_isAffine
-  change _ ^ 2 = (⊥ : Scheme.IdealSheafData (Spec (CommRingCat.of C))).ideal
-    ⟨⊤, isAffineOpen_top _⟩
-  rwa [Scheme.Hom.ker_apply]
+  apply AlgebraicGeometry.Scheme.IdealSheafData.ext_of_isAffine
+  change _ ^ 2 = (⊥ : AlgebraicGeometry.Scheme.IdealSheafData (AlgebraicGeometry.Spec (CommRingCat.of C))).ideal
+    ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
+  rwa [AlgebraicGeometry.Scheme.Hom.ker_apply]
 
 /-- Any quotient of `A ⊗[R] A` has cardinality at most the maximum of `ℵ₀`, `#A` and `#R`:
 the tensor product is spanned over `R` by the elementary tensors, which are indexed by
@@ -309,14 +311,14 @@ private theorem mk_tensorQuotient_le (R A : Type u) [CommRing R] [CommRing A]
 
 /-- A ring whose cardinality is bounded by the sections of two affine schemes of the big
 fppf site has spectrum again in the site, by `AlgebraicGeometry.Scheme.size_Spec`. -/
-private theorem contains_Spec_of_mk_le (B : BigFppfSite.{u}) {X Y : Scheme.{u}}
-    [IsAffine X] [IsAffine Y] (hX : B.Contains X) (hY : B.Contains Y) (C : Type u)
+private theorem contains_Spec_of_mk_le (B : BigFppfSite.{u}) {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (hX : B.Contains X) (hY : B.Contains Y) (C : Type u)
     [CommRing C]
     (h : Cardinal.mk C ≤ max Cardinal.aleph0 (max (Cardinal.mk Γ(X, ⊤)) (Cardinal.mk Γ(Y, ⊤)))) :
-    B.Contains (Spec (CommRingCat.of C)) := by
-  have hXc : Cardinal.mk Γ(X, ⊤) ≤ X.size := X.mk_sections_le_size ⟨⊤, isAffineOpen_top _⟩
-  have hYc : Cardinal.mk Γ(Y, ⊤) ≤ Y.size := Y.mk_sections_le_size ⟨⊤, isAffineOpen_top _⟩
-  change (Spec (CommRingCat.of C)).size < B.cutoff
+    B.Contains (AlgebraicGeometry.Spec (CommRingCat.of C)) := by
+  have hXc : Cardinal.mk Γ(X, ⊤) ≤ (AlgebraicGeometry.Scheme.size X) := (AlgebraicGeometry.Scheme.mk_sections_le_size X ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩)
+  have hYc : Cardinal.mk Γ(Y, ⊤) ≤ (AlgebraicGeometry.Scheme.size Y) := (AlgebraicGeometry.Scheme.mk_sections_le_size Y ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩)
+  change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of C))) < B.cutoff
   rw [Scheme.size_Spec (CommRingCat.of C)]
   exact max_lt B.aleph0_lt_cutoff (h.trans_lt (max_lt B.aleph0_lt_cutoff
     (max_lt (hXc.trans_lt hX) (hYc.trans_lt hY))))
@@ -350,14 +352,14 @@ of schemes attached to a pair of sections, and
 `AlgebraicGeometry.Space.formallyUnramified_of_subsingleton_sections` turns uniqueness of
 sections into triviality of `Ω[A⁄R]`. -/
 private theorem algebra_formallyUnramified_of_formallyUnramified
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {P Q : BigFppfOver B S hS} (ψ : P ⟶ Q)
-    (hP : IsAffine ((BigFppfOver.toScheme B S hS).obj P))
-    (hQ : IsAffine ((BigFppfOver.toScheme B S hS).obj Q))
+    (hP : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P))
+    (hQ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Q))
     (hψ : FormallyUnramified (yoneda.map ψ))
     (R A : Type u) [CommRing R] [CommRing A] [Algebra R A]
-    (eX : Spec (CommRingCat.of A) ≅ (BigFppfOver.toScheme B S hS).obj P)
-    (eY : (BigFppfOver.toScheme B S hS).obj Q ≅ Spec (CommRingCat.of R))
+    (eX : AlgebraicGeometry.Spec (CommRingCat.of A) ≅ (BigFppfOver.toScheme B S hS).obj P)
+    (eY : (BigFppfOver.toScheme B S hS).obj Q ≅ AlgebraicGeometry.Spec (CommRingCat.of R))
     (hA : Cardinal.mk A ≤ max Cardinal.aleph0
       (max (Cardinal.mk Γ((BigFppfOver.toScheme B S hS).obj P, ⊤))
         (Cardinal.mk Γ((BigFppfOver.toScheme B S hS).obj Q, ⊤))))
@@ -365,18 +367,18 @@ private theorem algebra_formallyUnramified_of_formallyUnramified
       (max (Cardinal.mk Γ((BigFppfOver.toScheme B S hS).obj P, ⊤))
         (Cardinal.mk Γ((BigFppfOver.toScheme B S hS).obj Q, ⊤))))
     (hf : eX.hom ≫ (BigFppfOver.toScheme B S hS).map ψ ≫ eY.hom =
-      Spec.map (CommRingCat.ofHom (algebraMap R A))) :
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))) :
     Algebra.FormallyUnramified R A := by
-  have hPi : IsAffine ((BigFppfOver.toScheme B S hS).obj P) := hP
-  have hQi : IsAffine ((BigFppfOver.toScheme B S hS).obj Q) := hQ
+  have hPi : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P) := hP
+  have hQi : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Q) := hQ
   have hPsize : B.Contains ((BigFppfOver.toScheme B S hS).obj P) := P.left.property
   have hQsize : B.Contains ((BigFppfOver.toScheme B S hS).obj Q) := Q.left.property
   -- the two morphisms of schemes attached to a section can be cancelled
-  have H : ∀ z₁ z₂ : Spec (CommRingCat.of ((A ⊗[R] A) ⧸
+  have H : ∀ z₁ z₂ : AlgebraicGeometry.Spec (CommRingCat.of ((A ⊗[R] A) ⧸
         (KaehlerDifferential.ideal R A) ^ 2)) ⟶ (BigFppfOver.toScheme B S hS).obj P,
-      Spec.map (CommRingCat.ofHom
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (Algebra.TensorProduct.lmul' R (S := A)).kerSquareLift.toRingHom) ≫ z₁ =
-        Spec.map (CommRingCat.ofHom
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (Algebra.TensorProduct.lmul' R (S := A)).kerSquareLift.toRingHom) ≫ z₂ →
       z₁ ≫ (BigFppfOver.toScheme B S hS).map ψ =
         z₂ ≫ (BigFppfOver.toScheme B S hS).map ψ → z₁ = z₂ := by
@@ -392,25 +394,25 @@ private theorem algebra_formallyUnramified_of_formallyUnramified
       z₁ z₂ hiz hcomm
   refine formallyUnramified_of_subsingleton_sections R A ⟨fun s c => Subtype.ext ?_⟩
   have key : ∀ (g : A →ₐ[R] ((A ⊗[R] A) ⧸ (KaehlerDifferential.ideal R A) ^ 2)),
-      (Spec.map (CommRingCat.ofHom g.toRingHom) ≫ eX.hom) ≫
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom g.toRingHom) ≫ eX.hom) ≫
           (BigFppfOver.toScheme B S hS).map ψ ≫ eY.hom =
-        Spec.map (CommRingCat.ofHom (algebraMap R
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R
           ((A ⊗[R] A) ⧸ (KaehlerDifferential.ideal R A) ^ 2))) := by
     intro g
-    calc (Spec.map (CommRingCat.ofHom g.toRingHom) ≫ eX.hom) ≫
+    calc (AlgebraicGeometry.Spec.map (CommRingCat.ofHom g.toRingHom) ≫ eX.hom) ≫
             (BigFppfOver.toScheme B S hS).map ψ ≫ eY.hom
-        = Spec.map (CommRingCat.ofHom g.toRingHom) ≫ eX.hom ≫
+        = AlgebraicGeometry.Spec.map (CommRingCat.ofHom g.toRingHom) ≫ eX.hom ≫
             (BigFppfOver.toScheme B S hS).map ψ ≫ eY.hom := by rw [Category.assoc]
-      _ = Spec.map (CommRingCat.ofHom g.toRingHom) ≫
-            Spec.map (CommRingCat.ofHom (algebraMap R A)) := by rw [hf]
-      _ = Spec.map (CommRingCat.ofHom (algebraMap R A) ≫
-            CommRingCat.ofHom g.toRingHom) := (Spec.map_comp _ _).symm
-      _ = _ := congrArg Spec.map (CommRingCat.hom_ext (RingHom.ext g.commutes))
+      _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom g.toRingHom) ≫
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) := by rw [hf]
+      _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A) ≫
+            CommRingCat.ofHom g.toRingHom) := (AlgebraicGeometry.Spec.map_comp _ _).symm
+      _ = _ := congrArg AlgebraicGeometry.Spec.map (CommRingCat.hom_ext (RingHom.ext g.commutes))
   have hsec : ∀ (t : { g // (Algebra.TensorProduct.lmul' R (S := A)).kerSquareLift.comp g
         = AlgHom.id R A }),
-      Spec.map (CommRingCat.ofHom
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (Algebra.TensorProduct.lmul' R (S := A)).kerSquareLift.toRingHom) ≫
-        (Spec.map (CommRingCat.ofHom t.val.toRingHom) ≫ eX.hom) = eX.hom := by
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom t.val.toRingHom) ≫ eX.hom) = eX.hom := by
     intro t
     have hid : CommRingCat.ofHom t.val.toRingHom ≫ CommRingCat.ofHom
         (Algebra.TensorProduct.lmul' R (S := A)).kerSquareLift.toRingHom =
@@ -423,15 +425,15 @@ private theorem algebra_formallyUnramified_of_formallyUnramified
                 t.val).toRingHom := rfl
           _ = (AlgHom.id R A).toRingHom := congrArg AlgHom.toRingHom t.property
           _ = RingHom.id A := rfl)
-    calc Spec.map (CommRingCat.ofHom
+    calc AlgebraicGeometry.Spec.map (CommRingCat.ofHom
             (Algebra.TensorProduct.lmul' R (S := A)).kerSquareLift.toRingHom) ≫
-          (Spec.map (CommRingCat.ofHom t.val.toRingHom) ≫ eX.hom)
-        = Spec.map (CommRingCat.ofHom t.val.toRingHom ≫ CommRingCat.ofHom
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom t.val.toRingHom) ≫ eX.hom)
+        = AlgebraicGeometry.Spec.map (CommRingCat.ofHom t.val.toRingHom ≫ CommRingCat.ofHom
             (Algebra.TensorProduct.lmul' R (S := A)).kerSquareLift.toRingHom) ≫ eX.hom := by
-          rw [Spec.map_comp, Category.assoc]
-      _ = eX.hom := by rw [hid, Spec.map_id, Category.id_comp]
-  have hz := H (Spec.map (CommRingCat.ofHom s.val.toRingHom) ≫ eX.hom)
-    (Spec.map (CommRingCat.ofHom c.val.toRingHom) ≫ eX.hom)
+          rw [AlgebraicGeometry.Spec.map_comp, Category.assoc]
+      _ = eX.hom := by rw [hid, AlgebraicGeometry.Spec.map_id, Category.id_comp]
+  have hz := H (AlgebraicGeometry.Spec.map (CommRingCat.ofHom s.val.toRingHom) ≫ eX.hom)
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom c.val.toRingHom) ≫ eX.hom)
     ((hsec s).trans (hsec c).symm)
     (by
       have h1 := key s.val
@@ -439,10 +441,10 @@ private theorem algebra_formallyUnramified_of_formallyUnramified
       refine (cancel_mono eY.hom).1 ?_
       simp only [Category.assoc] at h1 h2 ⊢
       rw [h1, h2])
-  have hSpec : Spec.map (CommRingCat.ofHom s.val.toRingHom) =
-      Spec.map (CommRingCat.ofHom c.val.toRingHom) := (cancel_mono eX.hom).1 hz
+  have hSpec : AlgebraicGeometry.Spec.map (CommRingCat.ofHom s.val.toRingHom) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom c.val.toRingHom) := (cancel_mono eX.hom).1 hz
   have hRing : CommRingCat.ofHom s.val.toRingHom = CommRingCat.ofHom c.val.toRingHom :=
-    congrArg Opposite.unop (Scheme.Spec.map_injective hSpec)
+    congrArg Opposite.unop (AlgebraicGeometry.Scheme.Spec.map_injective hSpec)
   exact AlgHom.ext fun a =>
     congrArg (fun k : A →+* _ => k a) (congrArg CommRingCat.Hom.hom hRing)
 
@@ -450,14 +452,14 @@ private theorem algebra_formallyUnramified_of_formallyUnramified
 between objects with affine underlying schemes, whose Yoneda image is formally unramified,
 the induced ring map on global sections is formally unramified. -/
 private theorem formallyUnramified_appTop_of_isAffine
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {P Q : BigFppfOver B S hS} (ψ : P ⟶ Q)
-    (hP : IsAffine ((BigFppfOver.toScheme B S hS).obj P))
-    (hQ : IsAffine ((BigFppfOver.toScheme B S hS).obj Q))
+    (hP : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P))
+    (hQ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Q))
     (hψ : FormallyUnramified (yoneda.map ψ)) :
     ((BigFppfOver.toScheme B S hS).map ψ).appTop.hom.FormallyUnramified := by
-  have hPi : IsAffine ((BigFppfOver.toScheme B S hS).obj P) := hP
-  have hQi : IsAffine ((BigFppfOver.toScheme B S hS).obj Q) := hQ
+  have hPi : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P) := hP
+  have hQi : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Q) := hQ
   exact @algebra_formallyUnramified_of_formallyUnramified B S hS P Q ψ hP hQ hψ
     ↑Γ((BigFppfOver.toScheme B S hS).obj Q, ⊤)
     ↑Γ((BigFppfOver.toScheme B S hS).obj P, ⊤) _ _
@@ -467,7 +469,7 @@ private theorem formallyUnramified_appTop_of_isAffine
     (le_max_of_le_right (le_max_left _ _))
     (le_max_of_le_right (le_max_right _ _))
     (by
-      have hn := Scheme.isoSpec_hom_naturality ((BigFppfOver.toScheme B S hS).map ψ)
+      have hn := AlgebraicGeometry.Scheme.isoSpec_hom_naturality ((BigFppfOver.toScheme B S hS).map ψ)
       rw [RingHom.algebraMap_toAlgebra, CommRingCat.ofHom_hom, Iso.symm_hom, ← hn,
         Iso.inv_hom_id_assoc])
 
@@ -484,7 +486,7 @@ objects of the site form a square of étale charts over `ψ`, so
 `AlgebraicGeometry.Space.formallyUnramified_of_etaleSquare` carries the hypothesis to the
 restricted morphism, and the affine case applies to it. -/
 theorem formallyUnramified_map_of_formallyUnramified
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {P Q : BigFppfOver B S hS} (ψ : P ⟶ Q)
     (hψ : FormallyUnramified (yoneda.map ψ)) :
     _root_.AlgebraicGeometry.FormallyUnramified
@@ -494,9 +496,9 @@ theorem formallyUnramified_map_of_formallyUnramified
     exact RingHom.FormallyUnramified.respectsIso
   refine ⟨fun {U} hU {V} hV hVU => ?_⟩
   have hmV : Mono V.ι := inferInstance
-  have hfV : LocallyOfFinitePresentation V.ι := inferInstance
+  have hfV : AlgebraicGeometry.LocallyOfFinitePresentation V.ι := inferInstance
   have hmU : Mono U.ι := inferInstance
-  have hfU : LocallyOfFinitePresentation U.ι := inferInstance
+  have hfU : AlgebraicGeometry.LocallyOfFinitePresentation U.ι := inferInstance
   let Vobj : B.Schemes := B.obj (lt_of_le_of_lt
     (Scheme.size_le_of_mono_locallyOfFinitePresentation V.ι) P.left.property)
   let Uobj : B.Schemes := B.obj (lt_of_le_of_lt
@@ -511,7 +513,7 @@ theorem formallyUnramified_map_of_formallyUnramified
   let b : Q' ⟶ Q := Over.homMk uBase rfl
   have hres : ((BigFppfOver.toScheme B S hS).map ψ).resLE U V hVU ≫ U.ι =
       V.ι ≫ (BigFppfOver.toScheme B S hS).map ψ :=
-    Scheme.Hom.resLE_comp_ι _ hVU
+    AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ hVU
   have htop := map_comp_inclusion_hom_eq B S hS ψ
   let fBase : P'.left ⟶ Q'.left :=
     B.inclusion.preimage (((BigFppfOver.toScheme B S hS).map ψ).resLE U V hVU)
@@ -524,13 +526,13 @@ theorem formallyUnramified_map_of_formallyUnramified
     rw [hMapF, hMapU, hMapV, ← Category.assoc, hres, Category.assoc, htop])
   have hMapψOpen : (BigFppfOver.toScheme B S hS).map ψOpen =
       ((BigFppfOver.toScheme B S hS).map ψ).resLE U V hVU := hMapF
-  have hchart : ∀ {X Y : BigFppfOver B S hS} (c : X ⟶ Y), Etale (B.inclusion.map c.left) →
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hchart : ∀ {X Y : BigFppfOver B S hS} (c : X ⟶ Y), AlgebraicGeometry.Etale (B.inclusion.map c.left) →
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map c) := fun c hc =>
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
-      (@Etale.{u} : MorphismProperty Scheme.{u}) c).mpr hc
-  have ha := hchart a (by change Etale (B.inclusion.map vBase); rw [hMapV]; infer_instance)
-  have hb := hchart b (by change Etale (B.inclusion.map uBase); rw [hMapU]; infer_instance)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) c).mpr hc
+  have ha := hchart a (by change AlgebraicGeometry.Etale (B.inclusion.map vBase); rw [hMapV]; infer_instance)
+  have hb := hchart b (by change AlgebraicGeometry.Etale (B.inclusion.map uBase); rw [hMapU]; infer_instance)
   have hdiag : yoneda.map ψOpen ≫ yoneda.map b = yoneda.map a ≫ yoneda.map ψ := by
     rw [← Functor.map_comp, ← Functor.map_comp]
     refine congrArg yoneda.map (over_hom_ext_of_inclusion_map B S hS ?_)
@@ -541,14 +543,14 @@ theorem formallyUnramified_map_of_formallyUnramified
   have hψOpen : FormallyUnramified (yoneda.map ψOpen) :=
     formallyUnramified_of_etaleSquare B S hS (yoneda.map ψ) hψ (yoneda.map a) (yoneda.map b)
       ψOpen ha hb hdiag
-  have hPaff : IsAffine ((BigFppfOver.toScheme B S hS).obj P') := hV
-  have hQaff : IsAffine ((BigFppfOver.toScheme B S hS).obj Q') := hU
+  have hPaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P') := hV
+  have hQaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Q') := hU
   have hOpen : ((BigFppfOver.toScheme B S hS).map ψOpen).appTop.hom.FormallyUnramified :=
     formallyUnramified_appTop_of_isAffine B S hS ψOpen hPaff hQaff hψOpen
   rw [hMapψOpen] at hOpen
   exact (MorphismProperty.arrow_mk_iso_iff
     (RingHom.toMorphismProperty RingHom.FormallyUnramified)
-    (arrowResLEAppIso ((BigFppfOver.toScheme B S hS).map ψ) U V hVU)).mp hOpen
+    (AlgebraicGeometry.arrowResLEAppIso ((BigFppfOver.toScheme B S hS).map ψ) U V hVU)).mp hOpen
 
 /-! ### The two implications of Tag 04G8 -/
 
@@ -558,11 +560,11 @@ presheaves on the big fppf site of `S` is formally unramified on every commuting
 
 No algebraicity hypothesis on the source or target is needed, and none is imposed. -/
 @[stacks 04G8 "condition (1) implies condition (2)"]
-theorem holdsOnEveryEtaleChart_of_formallyUnramified (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem holdsOnEveryEtaleChart_of_formallyUnramified (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     (hf : FormallyUnramified f) :
     HoldsOnEveryEtaleChart B S hS
-      (@_root_.AlgebraicGeometry.FormallyUnramified.{u} : MorphismProperty Scheme.{u}) f :=
+      (@_root_.AlgebraicGeometry.FormallyUnramified.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) f :=
   fun _U _V a b h ha hb hdiag =>
     formallyUnramified_map_of_formallyUnramified B S hS h
       (formallyUnramified_of_etaleSquare B S hS f hf a b h ha hb hdiag)
@@ -576,18 +578,18 @@ The square is produced from a surjective étale chart of the target, which exist
 [Stacks Project, Tag 02X1]. -/
 @[stacks 04G8 "condition (2) implies condition (3)"]
 theorem exists_surjectiveEtaleChart_of_holdsOnEveryEtaleChart (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (hall : HoldsOnEveryEtaleChart B S hS
-      (@_root_.AlgebraicGeometry.FormallyUnramified.{u} : MorphismProperty Scheme.{u}) f) :
+      (@_root_.AlgebraicGeometry.FormallyUnramified.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) f) :
     ∃ (U V : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X) (b : yoneda.obj V ⟶ Y) (h : U ⟶ V),
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf a ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf b ∧
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf a ∧
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf b ∧
       yoneda.map h ≫ b = a ≫ f ∧
       _root_.AlgebraicGeometry.FormallyUnramified
@@ -601,3 +603,4 @@ theorem exists_surjectiveEtaleChart_of_holdsOnEveryEtaleChart (B : BigFppfSite.{
 end AlgebraicGeometry.Space
 
 end
+end Stacks

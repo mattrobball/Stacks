@@ -64,13 +64,15 @@ hypothesis of a merely *local* bound, while the statement below asks for a globa
 * [Stacks Project, Tag 08IK](https://stacks.math.columbia.edu/tag/08IK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u v w d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, v, w})
 variable [HasSheafify X.J AddCommGrpCat.{w}]
@@ -244,3 +246,4 @@ theorem isPseudoCoherentFrom_of_homology_of_boundedAbove_general
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

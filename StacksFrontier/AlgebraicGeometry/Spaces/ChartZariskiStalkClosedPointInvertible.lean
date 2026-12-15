@@ -41,15 +41,17 @@ which carries the Stacks 05VP citation, at a particular kind of point.
 * [Stacks Project, Tag 05VP](https://stacks.math.columbia.edu/tag/05VP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The sections over the whole chart of the chart restriction of an invertible module are
 free of rank one**, at an étale scheme chart carrying a point with no proper open
@@ -67,3 +69,4 @@ theorem nonempty_linearEquiv_chartRestrictionTop_of_isInvertibleModule
 end AlgebraicGeometry.Space
 
 end
+end Stacks

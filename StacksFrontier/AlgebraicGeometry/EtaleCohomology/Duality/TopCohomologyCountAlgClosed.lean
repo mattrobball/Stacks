@@ -46,8 +46,8 @@ smooth irreducible of relative dimension `e` over `k`, noetherian, through any c
 theorem nonempty_ext_top_addEquiv_zmod_of_isAlgClosed (N : ℕ) [NeZero N] (hN : IsUnit (N : k))
     (e : ℕ) (W : Scheme.{u}) (p : W ⟶ Spec (.of k)) [SmoothOfRelativeDimension e p]
     [TopologicalSpace.NoetherianSpace W] [IrreducibleSpace W]
-    (jc : CompactificationOf (Over.mk p)) :
-    Nonempty (Ext (unitSheaf (X := jc.space) N)
+    (jc : AlgebraicGeometry.CompactificationOf (Over.mk p)) :
+    Nonempty (Abelian.Ext (unitSheaf (X := jc.space) N)
       ((etaleModuleExtensionByZero.{u, 0} (ZMod N) jc.immersion).obj (unitSheaf (X := W) N))
         (2 * e) ≃+ ZMod N) :=
   nonempty_ext_top_addEquiv_zmod N hN
@@ -59,7 +59,7 @@ proper over an algebraically closed field `k` in which the prime `ℓ` is invert
 theorem nonempty_ext_unitSheaf_top_addEquiv_zmod_pow (ℓ : ℕ) [Fact ℓ.Prime]
     (hℓ : IsUnit (ℓ : k)) {Y : Scheme.{u}} (g : Y ⟶ Spec (.of k)) [IsProper g] (d : ℕ)
     [SmoothOfRelativeDimension d g] [ConnectedSpace Y] (m : ℕ) :
-    Nonempty (Ext (unitSheaf (X := Y) (ℓ ^ (m + 1))) (unitSheaf (ℓ ^ (m + 1))) (2 * d) ≃+
+    Nonempty (Abelian.Ext (unitSheaf (X := Y) (ℓ ^ (m + 1))) (unitSheaf (ℓ ^ (m + 1))) (2 * d) ≃+
       ZMod (ℓ ^ (m + 1))) :=
   have : NeZero (ℓ ^ (m + 1)) := ⟨pow_ne_zero _ (Fact.out : ℓ.Prime).ne_zero⟩
   natCard_ext_unitSheaf_top_pow ℓ hℓ g d m

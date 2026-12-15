@@ -170,7 +170,7 @@ section Descent
 
 open Stacks.Coherent
 
-variable {Y : Scheme.{u}} [IsNoetherian Y] (B : Type u) [CommRing B] [IsNoetherianRing B]
+variable {Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] (B : Type u) [CommRing B] [IsNoetherianRing B]
   (I : Ideal B) (e : Y ≅ Spec (.of B)) {𝒥 : Y.IdealSheafData}
   (h : (adicIdealSheaf B I).comap e.hom = 𝒥)
 
@@ -234,7 +234,7 @@ public theorem pullback_map_injective_of_coherentIdealPowerTorsion_adicCompletio
     ObjectProperty.hom_ext _ huv
   exact congrArg (fun k : M' ⟶ N' => k.hom) (L.map_injective key)
 
-variable {X' : Scheme.{u}} [IsNoetherian X'] (p : X' ⟶ Y) [IsProper p]
+variable {X' : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X'] (p : X' ⟶ Y) [IsProper p]
   (𝓕 : AlgebraicGeometry.SheafOfModules.CoherentModules X'.ringCatSheaf)
   (G : CoherentAdicSystems 𝒥)
   (β : (coherentAdicPullback p 𝒥).obj G ≅ (completionFunctor X' (𝒥.comap p)).obj 𝓕)
@@ -302,7 +302,7 @@ public abbrev affineOpenAdicCompletionChart {X : Scheme.{u}} (J : X.IdealSheafDa
     Spec (.of (AdicCompletion (J.ideal V) ↥Γ(X, V.val))) ⟶ V.val.toScheme :=
   adicCompletionChart ↥Γ(X, V.val) (J.ideal V) V.property.isoSpec
 
-variable {X' X : Scheme.{u}} [IsNoetherian X'] [IsNoetherian X] (π : X' ⟶ X) [IsProper π]
+variable {X' X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X'] [AlgebraicGeometry.IsNoetherian X] (π : X' ⟶ X) [IsProper π]
   (J : X.IdealSheafData) (G : CoherentAdicSystems J)
   (𝓕 : AlgebraicGeometry.SheafOfModules.CoherentModules X'.ringCatSheaf)
   (β : (coherentAdicPullback π J).obj G ≅ (completionFunctor X' (J.comap π)).obj 𝓕)
@@ -409,7 +409,7 @@ annihilation clause is the sheafification of
 No `stacks` attribute is attached: this is a reduction of a hypothesis, not a statement of the
 source. -/
 public theorem hasAffineLocalDirectImageSolution_of_adicCompletionChart
-    (h : ∀ {X' X : Scheme.{u}} [IsNoetherian X'] [IsNoetherian X] (π : X' ⟶ X) [IsProper π]
+    (h : ∀ {X' X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X'] [AlgebraicGeometry.IsNoetherian X] (π : X' ⟶ X) [IsProper π]
       (J K : X.IdealSheafData) (G : CoherentAdicSystems J)
       (𝓕 : AlgebraicGeometry.SheafOfModules.CoherentModules X'.ringCatSheaf)
       (β : (coherentAdicPullback π J).obj G ≅ (completionFunctor X' (J.comap π)).obj 𝓕),
@@ -503,7 +503,7 @@ No `stacks` attribute is attached: the affine-base form of Stacks 088B is alread
 `Stacks.Algebraization.exists_isKernelCokernelAnnihilatedByPower_properDirectImage_of_isAffine`,
 and this is that statement at a particular base. -/
 public theorem exists_isDirectImageCharacterized_isKernelCokernel_adicCompletionChartBase
-    {X'' : Scheme.{u}} [IsNoetherian X'']
+    {X'' : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X'']
     (π' : X'' ⟶ Spec (.of (AdicCompletion I B))) [IsProper π']
     (𝒦 : (Spec (.of (AdicCompletion I B))).IdealSheafData)
     (𝓕' : AlgebraicGeometry.SheafOfModules.CoherentModules X''.ringCatSheaf)
@@ -537,10 +537,10 @@ section ChartSquares
 
 open Stacks.Coherent
 
-variable {Y : Scheme.{u}} [IsNoetherian Y] (B : Type u) [CommRing B] [IsNoetherianRing B]
+variable {Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] (B : Type u) [CommRing B] [IsNoetherianRing B]
   (I : Ideal B) (e : Y ≅ Spec (.of B)) {𝒥 : Y.IdealSheafData}
   (h : (adicIdealSheaf B I).comap e.hom = 𝒥)
-  {X' : Scheme.{u}} [IsNoetherian X'] (p : X' ⟶ Y) [IsProper p]
+  {X' : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X'] (p : X' ⟶ Y) [IsProper p]
   (𝓕 : AlgebraicGeometry.SheafOfModules.CoherentModules X'.ringCatSheaf)
   (G : CoherentAdicSystems 𝒥)
   (β : (coherentAdicPullback p 𝒥).obj G ≅ (completionFunctor X' (𝒥.comap p)).obj 𝓕)
@@ -589,7 +589,7 @@ provable there and `hγ` is the single live obstruction.
 No `stacks` attribute is attached: this is the assembly of a hypothesis out of two squares, not a
 statement of the source. -/
 public theorem exists_pullbackCharacterization_of_adicCompletionChartSquares
-    {X'' : Scheme.{u}} [IsNoetherian X'']
+    {X'' : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X'']
     (π' : X'' ⟶ Spec (.of (AdicCompletion I B))) [IsProper π']
     (𝓕' : AlgebraicGeometry.SheafOfModules.CoherentModules X''.ringCatSheaf)
     (β' : (coherentAdicPullback π' (𝒥.comap (adicCompletionChart B I e))).obj
@@ -659,7 +659,7 @@ section AffineOpenSquares
 
 open Stacks.Coherent
 
-variable {X' X : Scheme.{u}} [IsNoetherian X'] [IsNoetherian X] (π : X' ⟶ X) [IsProper π]
+variable {X' X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X'] [AlgebraicGeometry.IsNoetherian X] (π : X' ⟶ X) [IsProper π]
   (J : X.IdealSheafData) (G : CoherentAdicSystems J)
   (𝓕 : AlgebraicGeometry.SheafOfModules.CoherentModules X'.ringCatSheaf)
   (β : (coherentAdicPullback π J).obj G ≅ (completionFunctor X' (J.comap π)).obj 𝓕)
@@ -688,7 +688,7 @@ the chart does not remove it: see the docstring of
 No `stacks` attribute is attached: this is the assembly of a hypothesis, not a statement of the
 source. -/
 public theorem exists_pullbackCharacterization_morphismRestrict_of_adicCompletionChartSquares
-    {X'' : Scheme.{u}} [IsNoetherian X'']
+    {X'' : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X'']
     (π' : X'' ⟶ Spec (.of (AdicCompletion (J.ideal V) ↥Γ(X, V.val)))) [IsProper π']
     (𝓕' : AlgebraicGeometry.SheafOfModules.CoherentModules X''.ringCatSheaf)
     (β' : (coherentAdicPullback π'

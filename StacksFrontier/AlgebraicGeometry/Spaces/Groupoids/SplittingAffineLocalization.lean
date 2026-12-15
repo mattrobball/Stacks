@@ -92,97 +92,97 @@ universe u
 
 /-- Pullbacks of presheaves on the big fppf site over `S`, given directly: instance search for
 them times out under Lean v4.35.0. -/
-local instance (priority := high) hasPullbacks_presheaf_splittingAffineLocalization
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S} :
-    HasPullbacks ((BigFppfOver C S hS)ᵒᵖ ⥤ Type u) :=
+local instance (priority := high) _root_.Stacks.hasPullbacks_presheaf_splittingAffineLocalization
+    {C : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S} :
+    HasPullbacks ((Stacks.AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
-local instance (priority := high) hasPullback_presheaf_splittingAffineLocalization
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
-    {X Y Z : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
+local instance (priority := high) _root_.Stacks.hasPullback_presheaf_splittingAffineLocalization
+    {C : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {X Y Z : (Stacks.AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
-  hasPullbacks_presheaf_splittingAffineLocalization.has_limit _
+  Stacks.hasPullbacks_presheaf_splittingAffineLocalization.has_limit _
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
-  {B : AlgebraicSpaces C S hS} {G : GroupoidInAlgebraicSpaces C S hS B}
-  {U₁ U₂ : AlgebraicSpaces C S hS} (E : U₁ ≅ U₂) {g : U₂ ⟶ G.objects}
-  (R : Restriction G g) (R' : Restriction G (E.hom ≫ g))
+variable {C : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+  {B : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS} {G : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces C S hS B}
+  {U₁ U₂ : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS} (E : U₁ ≅ U₂) {g : U₂ ⟶ G.objects}
+  (R : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction G g) (R' : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction G (E.hom ≫ g))
 
 /-! ### Transporting a splitting across the comparison of two restrictions -/
 
 /-- The comparison of the stabilizers of the two restrictions: the point of the stabilizer of the
 restriction along `g` with the image arrow and the image base point. -/
-def stabilizerCompMap : (stabilizer R'.groupoid).left ⟶ (stabilizer R.groupoid).left :=
+def _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizerCompMap : (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizer R'.groupoid).left ⟶ (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizer R.groupoid).left :=
   pullback.lift
-    (stabilizerArrow R'.groupoid ≫ (Restriction.arrowsCompIso E R R').hom.hom)
-    ((stabilizer R'.groupoid).hom ≫ (Restriction.objectsCompHom E R R').hom)
-    (stabilizerArrow_condition R.groupoid _ _
-      (by rw [Category.assoc, Restriction.arrowsCompIso_hom_hom_comp_source,
-        ← Category.assoc, stabilizerArrow_source])
-      (by rw [Category.assoc, Restriction.arrowsCompIso_hom_hom_comp_target,
-        ← Category.assoc, stabilizerArrow_target]))
+    (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizerArrow R'.groupoid ≫ (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction.arrowsCompIso E R R').hom.hom)
+    ((Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizer R'.groupoid).hom ≫ (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction.objectsCompHom E R R').hom)
+    (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizerArrow_condition R.groupoid _ _
+      (by rw [Category.assoc, Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction.arrowsCompIso_hom_hom_comp_source,
+        ← Category.assoc, Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizerArrow_source])
+      (by rw [Category.assoc, Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction.arrowsCompIso_hom_hom_comp_target,
+        ← Category.assoc, Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizerArrow_target]))
 
 /-- The arrow underlying the image of a point of the stabilizer is the image of its arrow. -/
-theorem stabilizerCompMap_comp_stabilizerArrow :
-    stabilizerCompMap E R R' ≫ stabilizerArrow R.groupoid =
-      stabilizerArrow R'.groupoid ≫ (Restriction.arrowsCompIso E R R').hom.hom :=
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizerCompMap_comp_stabilizerArrow :
+    Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizerCompMap E R R' ≫ Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizerArrow R.groupoid =
+      Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizerArrow R'.groupoid ≫ (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction.arrowsCompIso E R R').hom.hom :=
   pullback.lift_fst _ _ _
 
 /-- The image of a point of the stabilizer lies over the image of the point it lies over. -/
-theorem stabilizerCompMap_comp_hom :
-    stabilizerCompMap E R R' ≫ (stabilizer R.groupoid).hom =
-      (stabilizer R'.groupoid).hom ≫ (Restriction.objectsCompHom E R R').hom :=
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizerCompMap_comp_hom :
+    Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizerCompMap E R R' ≫ (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizer R.groupoid).hom =
+      (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizer R'.groupoid).hom ≫ (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction.objectsCompHom E R R').hom :=
   pullback.lift_snd _ _ _
 
 /-- **A splitting, pulled back along the comparison.**  The preimage of a splitting at a point of
 the object space of a realization of the restriction along `g` is a splitting at any point of the
 object space of a realization of the restriction along `E.hom ≫ g` which the comparison of the
 object spaces carries to it. -/
-def Splitting.compIso {u : Space.points C S hS R.groupoid.objects.obj}
-    (P : Splitting R.groupoid u)
-    (u' : Space.points C S hS R'.groupoid.objects.obj)
-    (hu : Space.pointsMap C S hS R'.groupoid.objects.obj
-      (Restriction.objectsCompHom E R R').hom u' = u) :
-    Splitting R'.groupoid u' :=
-  { OpenFiniteSubgroupoid.compIso E R R' P.toOpenFiniteSubgroupoid with
+def _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Splitting.compIso {u : Stacks.AlgebraicGeometry.Space.points C S hS R.groupoid.objects.obj}
+    (P : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Splitting R.groupoid u)
+    (u' : Stacks.AlgebraicGeometry.Space.points C S hS R'.groupoid.objects.obj)
+    (hu : Stacks.AlgebraicGeometry.Space.pointsMap C S hS R'.groupoid.objects.obj
+      (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction.objectsCompHom E R R').hom u' = u) :
+    Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Splitting R'.groupoid u' :=
+  { Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid.compIso E R R' P.toOpenFiniteSubgroupoid with
     contains_stabilizer := by
       intro h hh
-      have hhom : Space.pointsMap C S hS (stabilizer R.groupoid).left
-          (stabilizer R.groupoid).hom
-          (Space.pointsMap C S hS (stabilizer R'.groupoid).left
-            (stabilizerCompMap E R R') h) = u := by
-        rw [← Space.pointsMap_comp_apply, stabilizerCompMap_comp_hom,
-          Space.pointsMap_comp_apply, hh]
+      have hhom : Stacks.AlgebraicGeometry.Space.pointsMap C S hS (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizer R.groupoid).left
+          (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizer R.groupoid).hom
+          (Stacks.AlgebraicGeometry.Space.pointsMap C S hS (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizer R'.groupoid).left
+            (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizerCompMap E R R') h) = u := by
+        rw [← Stacks.AlgebraicGeometry.Space.pointsMap_comp_apply, Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizerCompMap_comp_hom,
+          Stacks.AlgebraicGeometry.Space.pointsMap_comp_apply, hh]
         exact hu
-      obtain ⟨q, hq⟩ := P.contains_stabilizer (Space.pointsMap C S hS
-        (stabilizer R'.groupoid).left (stabilizerCompMap E R R') h) hhom
-      obtain ⟨q', hq'⟩ := OpenFiniteSubgroupoid.exists_pointsMap_compIso E R R'
+      obtain ⟨q, hq⟩ := P.contains_stabilizer (Stacks.AlgebraicGeometry.Space.pointsMap C S hS
+        (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizer R'.groupoid).left (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizerCompMap E R R') h) hhom
+      obtain ⟨q', hq'⟩ := Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid.exists_pointsMap_compIso E R R'
         P.toOpenFiniteSubgroupoid q
       refine ⟨q', ?_⟩
-      refine pointsMap_injective_of_isIso (Restriction.arrowsCompIso E R R').hom.hom ?_
-      change Space.pointsMap C S hS R'.groupoid.arrows.obj
-          (Restriction.arrowsCompIso E R R').hom.hom
-          (Space.pointsMap C S hS
-            (P.arrows.preimage (Restriction.arrowsCompIso E R R').hom.hom).toFunctor
-            (P.arrows.preimage (Restriction.arrowsCompIso E R R').hom.hom).ι q') = _
-      rw [← Space.pointsMap_comp_apply, hq', hq, ← Space.pointsMap_comp_apply,
-        stabilizerCompMap_comp_stabilizerArrow, Space.pointsMap_comp_apply] }
+      refine Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.pointsMap_injective_of_isIso (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction.arrowsCompIso E R R').hom.hom ?_
+      change Stacks.AlgebraicGeometry.Space.pointsMap C S hS R'.groupoid.arrows.obj
+          (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction.arrowsCompIso E R R').hom.hom
+          (Stacks.AlgebraicGeometry.Space.pointsMap C S hS
+            (P.arrows.preimage (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction.arrowsCompIso E R R').hom.hom).toFunctor
+            (P.arrows.preimage (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction.arrowsCompIso E R R').hom.hom).ι q') = _
+      rw [← Stacks.AlgebraicGeometry.Space.pointsMap_comp_apply, hq', hq, ← Stacks.AlgebraicGeometry.Space.pointsMap_comp_apply,
+        Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizerCompMap_comp_stabilizerArrow, Stacks.AlgebraicGeometry.Space.pointsMap_comp_apply] }
 
 /-- **A splitting across an equality of restricting morphisms.**  A splitting of a realization of
 the restriction along `g` gives one of a realization of the restriction along any morphism equal
 to `g` precomposed with an isomorphism. -/
-theorem nonempty_splitting_of_eq {U₁ U₂ : AlgebraicSpaces C S hS} (E : U₁ ≅ U₂)
-    {g : U₂ ⟶ G.objects} (R : Restriction G g)
-    {u : Space.points C S hS R.groupoid.objects.obj} (Q : Splitting R.groupoid u)
-    (m : U₁ ⟶ G.objects) (hm : E.hom ≫ g = m) (Rm : Restriction G m)
-    (u' : Space.points C S hS Rm.groupoid.objects.obj)
-    (hu' : Space.pointsMap C S hS Rm.groupoid.objects.obj
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.nonempty_splitting_of_eq {U₁ U₂ : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS} (E : U₁ ≅ U₂)
+    {g : U₂ ⟶ G.objects} (R : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction G g)
+    {u : Stacks.AlgebraicGeometry.Space.points C S hS R.groupoid.objects.obj} (Q : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Splitting R.groupoid u)
+    (m : U₁ ⟶ G.objects) (hm : E.hom ≫ g = m) (Rm : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction G m)
+    (u' : Stacks.AlgebraicGeometry.Space.points C S hS Rm.groupoid.objects.obj)
+    (hu' : Stacks.AlgebraicGeometry.Space.pointsMap C S hS Rm.groupoid.objects.obj
       (eqToHom Rm.objects_eq ≫ E.hom ≫ eqToHom R.objects_eq.symm).hom u' = u) :
-    Nonempty (Splitting Rm.groupoid u') := by
+    Nonempty (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Splitting Rm.groupoid u') := by
   subst hm
-  exact ⟨Splitting.compIso E R Rm Q u' hu'⟩
+  exact ⟨Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Splitting.compIso E R Rm Q u' hu'⟩
 
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
@@ -244,7 +244,7 @@ private theorem base_stabilizerArrow_of_fst_comp_eq (G : GroupoidScheme S)
     f.left.base ((AlgebraicGeometry.stabilizerArrow G).base g) =
       (AlgebraicGeometry.stabilizer G).hom.base g := by
   have h := congrArg
-    (fun k : pullback (AlgebraicGeometry.sourceTarget G) (AlgebraicGeometry.diagonal G) ⟶
+    (fun k : Limits.pullback (AlgebraicGeometry.sourceTarget G) (AlgebraicGeometry.diagonal G) ⟶
       G.objects => k.left.base g) hf
   simp only [Over.comp_left, Scheme.Hom.comp_apply] at h
   exact h
@@ -363,9 +363,9 @@ open AlgebraicGeometry.Space
 
 /-- The map on points of a morphism of schemes of the site, read through the identification of
 the points of a represented presheaf with the points of the representing scheme. -/
-theorem pointsMap_yoneda_pointsEquivScheme_symm (C : BigFppfSite.{u}) (hS : C.Contains S)
+theorem pointsMap_yoneda_pointsEquivScheme_symm (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S)
     {Y Z : Over S} (hY : C.Contains Y.left) (hZ : C.Contains Z.left) (f : Y ⟶ Z) (z : Y.left) :
-    Space.pointsMap C S hS (yoneda.obj (schemeSiteObject C hS hY))
+    pointsMap C S hS (yoneda.obj (schemeSiteObject C hS hY))
         (yoneda.map (schemeSiteMap C hS hY hZ f))
         ((pointsEquivScheme C S hS (schemeSiteObject C hS hY)).symm z) =
       (pointsEquivScheme C S hS (schemeSiteObject C hS hZ)).symm (f.left.base z) := by
@@ -377,16 +377,16 @@ theorem pointsMap_yoneda_pointsEquivScheme_symm (C : BigFppfSite.{u}) (hS : C.Co
   exact congrArg f.left.base
     (pointsToScheme_pointsEquivScheme_symm C hS (schemeSiteObject C hS hY) z)
 
-variable (G : GroupoidScheme S) (C : BigFppfSite.{u}) (hS : C.Contains S)
+variable (G : GroupoidScheme S) (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S)
   (hU : C.Contains G.objects.left) (hR : C.Contains G.arrows.left)
-  (hP : C.Contains (pullback G.source G.target).left)
+  (hP : C.Contains (Limits.pullback G.source G.target).left)
   {X : Over S} (hX : C.Contains X.left) (p : X ⟶ G.objects)
-  (hA : C.Contains (pullback p G.target).left)
-  (hB : C.Contains (pullback G.source p).left)
+  (hA : C.Contains (Limits.pullback p G.target).left)
+  (hB : C.Contains (Limits.pullback G.source p).left)
   (hRA : C.Contains (AlgebraicGeometry.restrictionArrows G p).left)
-  (Rs : GroupoidInAlgebraicSpaces.Restriction (G.realization C hS hU hR hP)
+  (Rs : AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction (G.realization C hS hU hR hP)
     (realizationMap G C hS hU hR hP hX p))
-  (Q : GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid Rs.groupoid)
+  (Q : AlgebraicGeometry.GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid Rs.groupoid)
   (hCP : C.Contains (restrictionComposablePairs G p).left)
   (Gr : AlgebraicGeometry.GroupoidScheme.Restriction G p)
 
@@ -414,15 +414,15 @@ being the images of that point under the two projections of the stabilizer; the 
 applies to it, and membership in the open cut out by the splitting is membership of the
 corresponding point of the arrow space in the arrows of the splitting. -/
 theorem isSplitAt_of_contains_stabilizer (x : Gr.groupoid.objects.left)
-    (hcontains : ∀ h : Space.points C S hS
-        (GroupoidInAlgebraicSpaces.stabilizer Rs.groupoid).left,
-      Space.pointsMap C S hS (GroupoidInAlgebraicSpaces.stabilizer Rs.groupoid).left
-          (GroupoidInAlgebraicSpaces.stabilizer Rs.groupoid).hom h =
+    (hcontains : ∀ h : AlgebraicGeometry.Space.points C S hS
+        (AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizer Rs.groupoid).left,
+      pointsMap C S hS (AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizer Rs.groupoid).left
+          (AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizer Rs.groupoid).hom h =
         derealizedObjectPoint G C hS hU hR hP hX p Rs Gr x →
-      ∃ q : Space.points C S hS Q.arrows.toFunctor,
-        Space.pointsMap C S hS Q.arrows.toFunctor Q.arrows.ι q =
-          Space.pointsMap C S hS (GroupoidInAlgebraicSpaces.stabilizer Rs.groupoid).left
-            (GroupoidInAlgebraicSpaces.stabilizerArrow Rs.groupoid) h) :
+      ∃ q : AlgebraicGeometry.Space.points C S hS Q.arrows.toFunctor,
+        pointsMap C S hS Q.arrows.toFunctor Q.arrows.ι q =
+          pointsMap C S hS (AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizer Rs.groupoid).left
+            (AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizerArrow Rs.groupoid) h) :
     IsSplitAt Gr.groupoid x := by
   have hSt : C.Contains (AlgebraicGeometry.stabilizerOverBase Gr.groupoid).left :=
     contains_stabilizerOverBase G C hX p hRA Gr
@@ -459,50 +459,50 @@ theorem isSplitAt_of_contains_stabilizer (x : Gr.groupoid.objects.left)
       stabilizerFst_comp_target]
   -- the de-realized point of the stabilizer of the realized restriction
   obtain ⟨Θ, hΘa, hΘo⟩ : ∃ Θ : yoneda.obj (schemeSiteObject C hS hSt) ⟶
-      (GroupoidInAlgebraicSpaces.stabilizer Rs.groupoid).left,
-      Θ ≫ GroupoidInAlgebraicSpaces.stabilizerArrow Rs.groupoid =
+      (AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizer Rs.groupoid).left,
+      Θ ≫ AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizerArrow Rs.groupoid =
           yoneda.map (schemeSiteMap C hS hSt hRA
             (pullback.fst (AlgebraicGeometry.sourceTarget Gr.groupoid)
               (AlgebraicGeometry.diagonal Gr.groupoid) ≫ eqToHom Gr.arrows_eq)) ≫
             (restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs).hom ∧
-        Θ ≫ (GroupoidInAlgebraicSpaces.stabilizer Rs.groupoid).hom =
+        Θ ≫ (AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizer Rs.groupoid).hom =
           yoneda.map (schemeSiteMap C hS hSt hX
             (pullback.snd (AlgebraicGeometry.sourceTarget Gr.groupoid)
               (AlgebraicGeometry.diagonal Gr.groupoid) ≫ eqToHom Gr.objects_eq)) ≫
             eqToHom (restrictionObjectsObj_eq G C hS hU hR hP hX p Rs).symm :=
-    ⟨pullback.lift _ _ (GroupoidInAlgebraicSpaces.stabilizerArrow_condition Rs.groupoid _ _
+    ⟨pullback.lift _ _ (AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizerArrow_condition Rs.groupoid _ _
         hsrc htgt),
       pullback.lift_fst _ _ _, pullback.lift_snd _ _ _⟩
   refine ⟨{ splittingOpenFiniteSubgroupoid G C hS hU hR hP hX p hA hB hRA Rs Q hCP Gr with
     contains_stabilizer := ?_ }⟩
   intro g hg
   -- the de-realized point of the stabilizer lies over the de-realized point of the object scheme
-  have hΘobase : Space.pointsMap C S hS (GroupoidInAlgebraicSpaces.stabilizer Rs.groupoid).left
-      (GroupoidInAlgebraicSpaces.stabilizer Rs.groupoid).hom
-      (Space.pointsMap C S hS (yoneda.obj (schemeSiteObject C hS hSt)) Θ
+  have hΘobase : pointsMap C S hS (AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizer Rs.groupoid).left
+      (AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizer Rs.groupoid).hom
+      (pointsMap C S hS (yoneda.obj (schemeSiteObject C hS hSt)) Θ
         ((pointsEquivScheme C S hS (schemeSiteObject C hS hSt)).symm g)) =
       derealizedObjectPoint G C hS hU hR hP hX p Rs Gr x := by
-    rw [← Space.pointsMap_comp_apply, hΘo, Space.pointsMap_comp_apply,
+    rw [← pointsMap_comp_apply, hΘo, pointsMap_comp_apply,
       pointsMap_yoneda_pointsEquivScheme_symm]
-    refine congrArg (fun z => Space.pointsMap C S hS
+    refine congrArg (fun z => pointsMap C S hS
       (yoneda.obj (schemeSiteObject C hS hX))
       (eqToHom (restrictionObjectsObj_eq G C hS hU hR hP hX p Rs).symm)
       ((pointsEquivScheme C S hS (schemeSiteObject C hS hX)).symm z)) ?_
     rw [Over.comp_left, Scheme.Hom.comp_apply]
     exact congrArg (fun z : Gr.groupoid.objects.left => (eqToHom Gr.objects_eq).left.base z) hg
   -- and its arrow is the point of the arrow space carried by the arrow of `g`
-  have hΘabase : Space.pointsMap C S hS (GroupoidInAlgebraicSpaces.stabilizer Rs.groupoid).left
-      (GroupoidInAlgebraicSpaces.stabilizerArrow Rs.groupoid)
-      (Space.pointsMap C S hS (yoneda.obj (schemeSiteObject C hS hSt)) Θ
+  have hΘabase : pointsMap C S hS (AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizer Rs.groupoid).left
+      (AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizerArrow Rs.groupoid)
+      (pointsMap C S hS (yoneda.obj (schemeSiteObject C hS hSt)) Θ
         ((pointsEquivScheme C S hS (schemeSiteObject C hS hSt)).symm g)) =
-      Space.pointsMap C S hS (yoneda.obj (schemeSiteObject C hS hRA))
+      pointsMap C S hS (yoneda.obj (schemeSiteObject C hS hRA))
         (restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs).hom
         ((pointsEquivScheme C S hS (schemeSiteObject C hS hRA)).symm
           ((eqToHom Gr.arrows_eq).left.base
             ((AlgebraicGeometry.stabilizerArrow Gr.groupoid).base g))) := by
-    rw [← Space.pointsMap_comp_apply, hΘa, Space.pointsMap_comp_apply,
+    rw [← pointsMap_comp_apply, hΘa, pointsMap_comp_apply,
       pointsMap_yoneda_pointsEquivScheme_symm]
-    refine congrArg (fun z => Space.pointsMap C S hS
+    refine congrArg (fun z => pointsMap C S hS
       (yoneda.obj (schemeSiteObject C hS hRA))
       (restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs).hom
       ((pointsEquivScheme C S hS (schemeSiteObject C hS hRA)).symm z)) ?_
@@ -537,12 +537,12 @@ section Derealized
 
 open AlgebraicGeometry.Space
 
-variable (G : GroupoidScheme S) (C : BigFppfSite.{u}) (hS : C.Contains S)
+variable (G : GroupoidScheme S) (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S)
   (hU : C.Contains G.objects.left) (hR : C.Contains G.arrows.left)
-  (hP : C.Contains (pullback G.source G.target).left)
+  (hP : C.Contains (Limits.pullback G.source G.target).left)
   {Y : Over S} (hY : C.Contains Y.left) (q : Y ⟶ G.objects) (u : G.objects.left)
   (hK : C.Contains (Spec (G.objects.left.residueField u)))
-  {U' : AlgebraicSpaces C S hS} (e : yoneda.obj (schemeSiteObject C hS hY) ≅ U'.obj)
+  {U' : AlgebraicGeometry.AlgebraicSpaces C S hS} (e : yoneda.obj (schemeSiteObject C hS hY) ≅ U'.obj)
   (v : U'.obj.obj (Opposite.op (schemeSiteObject C hS (X := residueOver G u) hK)))
 
 /-- **A splitting de-realized.**  A splitting of a realization of the restriction of the
@@ -553,34 +553,34 @@ carried by `y`.
 The splitting is first transported along the identification of `U'` with the presheaf
 represented by `Y`, and then de-realized. -/
 theorem isSplitAt_of_derealize
-    (hA : C.Contains (pullback q G.target).left)
-    (hB : C.Contains (pullback G.source q).left)
+    (hA : C.Contains (Limits.pullback q G.target).left)
+    (hB : C.Contains (Limits.pullback G.source q).left)
     (hRA : C.Contains (AlgebraicGeometry.restrictionArrows G q).left)
     (hCP : C.Contains (restrictionComposablePairs G q).left)
     (g : U' ⟶ (G.realization C hS hU hR hP).objects)
     (he : e.hom ≫ g.hom = yoneda.map (schemeSiteMap C hS hY hU q))
-    (hsplit : GroupoidInAlgebraicSpaces.IsSplitAt
-      (GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP) g).groupoid
+    (hsplit : AlgebraicGeometry.GroupoidInAlgebraicSpaces.IsSplitAt
+      (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP) g).groupoid
       ((residueSectionValuedPoint G C hS u hK U' v).class C S hS U'.obj))
     (Gr : AlgebraicGeometry.GroupoidScheme.Restriction G q) (y : Y.left)
     (hy : y = (derealizeResiduePoint G C hS hY e u hK v).left.base
       (IsLocalRing.closedPoint (G.objects.left.residueField u))) :
     IsSplitAt Gr.groupoid ((eqToHom Gr.objects_eq.symm).left.base y) := by
   obtain ⟨Q⟩ := hsplit
-  have hfix : ∀ w : Space.points C S hS U'.obj,
+  have hfix : ∀ w : AlgebraicGeometry.Space.points C S hS U'.obj,
       pointsMap C S hS U'.obj
-        (eqToHom (GroupoidInAlgebraicSpaces.restrict
+        (eqToHom (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict
           (G.realization C hS hU hR hP) g).objects_eq.symm).hom w = w :=
     fun w => congrFun (pointsMap_id C S hS U'.obj) w
-  obtain ⟨Q'⟩ := GroupoidInAlgebraicSpaces.nonempty_splitting_of_eq
+  obtain ⟨Q'⟩ := AlgebraicGeometry.GroupoidInAlgebraicSpaces.nonempty_splitting_of_eq
     (derealizeSpaceIso C hS hY e)
-    (GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP) g) Q
+    (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP) g) Q
     (realizationMap G C hS hU hR hP hY q)
     (derealizeSpaceIso_hom_comp G C hS hU hR hP hY q e g he)
-    (GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP)
+    (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP)
       (realizationMap G C hS hU hR hP hY q))
     (derealizedObjectPoint G C hS hU hR hP hY q
-      (GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP)
+      (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP)
         (realizationMap G C hS hU hR hP hY q)) Gr
       ((eqToHom Gr.objects_eq.symm).left.base y))
     ((pointsMap_derealizedObjectPoint_eq G C hS hU hR hP hY q u hK e v g _ _ Gr y hy).trans
@@ -597,9 +597,9 @@ Stacks 0DTB, with the source flat and locally of finite presentation, there are 
 point of its object scheme carried by `y`. -/
 theorem exists_etale_separated_scheme_isSplitAt_scheme
     (D : AlgebraicGeometry.Space.SplittingSituation.{u})
-    (C : BigFppfSite.{u}) (hS : C.Contains D.S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains D.S)
     (hU : C.Contains D.groupoid.objects.left) (hR : C.Contains D.groupoid.arrows.left)
-    (hP : C.Contains (pullback D.groupoid.source D.groupoid.target).left)
+    (hP : C.Contains (Limits.pullback D.groupoid.source D.groupoid.target).left)
     (hK : C.Contains (Spec (D.groupoid.objects.left.residueField D.u)))
     (hflat : AlgebraicGeometry.Flat D.groupoid.source.left)
     (hfp : AlgebraicGeometry.LocallyOfFinitePresentation D.groupoid.source.left) :
@@ -612,9 +612,9 @@ theorem exists_etale_separated_scheme_isSplitAt_scheme
     exists_etale_separated_scheme_split D C hS hU hR hP hK hflat hfp
   obtain ⟨Y, hY, q, e, hqet, he⟩ :=
     exists_etale_scheme_of_isRepresentable D.groupoid C hS hU hR hP U' hrep g hetale
-  have hA : C.Contains (pullback q D.groupoid.target).left :=
+  have hA : C.Contains (Limits.pullback q D.groupoid.target).left :=
     C.contains_pullback_left q D.groupoid.target hY hR
-  have hB : C.Contains (pullback D.groupoid.source q).left :=
+  have hB : C.Contains (Limits.pullback D.groupoid.source q).left :=
     C.contains_pullback_left D.groupoid.source q hR hY
   have hRA : C.Contains (AlgebraicGeometry.restrictionArrows D.groupoid q).left :=
     C.contains_pullback_left (pullback.snd q D.groupoid.target)
@@ -731,7 +731,7 @@ theorem nonempty_etaleSplitting_scheme
     (D : AlgebraicGeometry.Space.SplittingSituation.{u})
     (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains D.S)
     (hU : C.Contains D.groupoid.objects.left) (hR : C.Contains D.groupoid.arrows.left)
-    (hP : C.Contains (pullback D.groupoid.source D.groupoid.target).left)
+    (hP : C.Contains (Limits.pullback D.groupoid.source D.groupoid.target).left)
     (hK : C.Contains (Spec (D.groupoid.objects.left.residueField D.u)))
     (hflat : AlgebraicGeometry.Flat D.groupoid.source.left)
     (hfp : AlgebraicGeometry.LocallyOfFinitePresentation D.groupoid.source.left) :
@@ -790,7 +790,7 @@ theorem exists_isAffine_isSplitAt
     (D : AlgebraicGeometry.Space.SplittingSituation.{u})
     (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains D.S)
     (hU : C.Contains D.groupoid.objects.left) (hR : C.Contains D.groupoid.arrows.left)
-    (hP : C.Contains (pullback D.groupoid.source D.groupoid.target).left)
+    (hP : C.Contains (Limits.pullback D.groupoid.source D.groupoid.target).left)
     (hK : C.Contains (Spec (D.groupoid.objects.left.residueField D.u)))
     [IsAffine D.groupoid.objects.left]
     [Flat D.groupoid.source.left] [LocallyOfFinitePresentation D.groupoid.source.left]

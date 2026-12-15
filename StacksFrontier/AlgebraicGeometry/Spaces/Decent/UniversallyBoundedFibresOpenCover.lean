@@ -44,36 +44,38 @@ dimension by the sum of their dimensions.
 * [Stacks Project, Tag 03JL](https://stacks.math.columbia.edu/tag/03JL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Morphisms
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Morphisms
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A scheme that is finite locally free of some rank over the spectrum of a field is a finite
 discrete space: its ring of global sections is a finite-dimensional algebra over that field,
 hence an Artinian ring of dimension zero. -/
 @[ega "I 6.2.2" "special case", ega "I 6.4.4" "(e) ⇒ (c′) and (b)"]
 private theorem finite_and_discreteTopology_of_isFiniteLocallyFreeOfRank {K : Type u} [Field K]
-    {Z : Scheme.{u}} (p : Z ⟶ Spec (.of K)) (r : ℕ)
+    {Z : AlgebraicGeometry.Scheme.{u}} (p : Z ⟶ AlgebraicGeometry.Spec (.of K)) (r : ℕ)
     (h : IsFiniteLocallyFreeOfRank p r) : Finite Z ∧ DiscreteTopology Z := by
-  have : IsAffineHom p := h.toIsAffineHom
-  have : IsAffine Z := isAffine_of_isAffineHom p
-  let _ : Algebra K ↑Γ(Z, ⊤) := ((Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop).hom.toAlgebra
+  have : AlgebraicGeometry.IsAffineHom p := h.toIsAffineHom
+  have : AlgebraicGeometry.IsAffine Z := AlgebraicGeometry.isAffine_of_isAffineHom p
+  let _ : Algebra K ↑Γ(Z, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop).hom.toAlgebra
   obtain ⟨-, hfin, -⟩ := (isFiniteLocallyFreeOfRank_iff_finrank_sections_eq p r).mp h
   have : IsArtinianRing ↑Γ(Z, ⊤) := IsArtinianRing.of_finite K ↑Γ(Z, ⊤)
   have hdim : Ring.KrullDimLE 0 ↑Γ(Z, ⊤) :=
     Ring.krullDimLE_zero_iff.mpr fun I hI ↦ (IsArtinianRing.isPrime_iff_isMaximal I).mp hI
   have hdisc : DiscreteTopology (PrimeSpectrum ↑Γ(Z, ⊤)) :=
     PrimeSpectrum.discreteTopology_iff_finite_and_krullDimLE_zero.mpr ⟨inferInstance, hdim⟩
-  have : Finite (Spec Γ(Z, ⊤) : Scheme.{u}) := inferInstanceAs (Finite (PrimeSpectrum ↑Γ(Z, ⊤)))
+  have : Finite (AlgebraicGeometry.Spec Γ(Z, ⊤) : AlgebraicGeometry.Scheme.{u}) := inferInstanceAs (Finite (PrimeSpectrum ↑Γ(Z, ⊤)))
   exact ⟨Finite.of_equiv _ Z.isoSpec.hom.homeomorph.toEquiv.symm,
     Z.isoSpec.hom.homeomorph.discreteTopology_iff.mpr hdisc⟩
 
 /-- A scheme with a finite open cover by finite discrete subspaces is finite and discrete. -/
-private theorem finite_and_discreteTopology_of_openCover {Z : Scheme.{u}} (𝒱 : Z.OpenCover)
+private theorem finite_and_discreteTopology_of_openCover {Z : AlgebraicGeometry.Scheme.{u}} (𝒱 : Z.OpenCover)
     [Finite 𝒱.I₀] (hfin : ∀ i, Finite (𝒱.X i)) (hdisc : ∀ i, DiscreteTopology (𝒱.X i)) :
     Finite Z ∧ DiscreteTopology Z := by
   refine ⟨?_, ⟨eq_bot_of_singletons_open fun z ↦ ?_⟩⟩
@@ -88,7 +90,7 @@ private theorem finite_and_discreteTopology_of_openCover {Z : Scheme.{u}} (𝒱 
 
 /-- The dimension of the ring of global sections of a scheme is at most the sum of the
 dimensions over a finite open cover: a global section is determined by its restrictions. -/
-private theorem finite_and_finrank_le_sum_of_openCover {K : Type u} [Field K] {Z : Scheme.{u}}
+private theorem finite_and_finrank_le_sum_of_openCover {K : Type u} [Field K] {Z : AlgebraicGeometry.Scheme.{u}}
     (𝒱 : Z.OpenCover) [Fintype 𝒱.I₀] [Module K ↑Γ(Z, ⊤)] [∀ i, Module K ↑Γ(𝒱.X i, ⊤)]
     (m : 𝒱.I₀ → ℕ) (hfinite : ∀ i, Module.Finite K ↑Γ(𝒱.X i, ⊤))
     (hbound : ∀ i, Module.finrank K ↑Γ(𝒱.X i, ⊤) ≤ m i)
@@ -110,7 +112,7 @@ private theorem finite_and_finrank_le_sum_of_openCover {K : Type u} [Field K] {Z
 
 /-- Bounds on the degrees of the fibres over the members of a finite open cover of the source of
 a morphism of schemes add up to a bound on the degrees of its fibres. -/
-theorem boundsFiberDegrees_of_openCover {X Y : Scheme.{u}} (f : X ⟶ Y) (𝒰 : X.OpenCover)
+theorem boundsFiberDegrees_of_openCover {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (𝒰 : X.OpenCover)
     [hUfin : Fintype 𝒰.I₀] (m : 𝒰.I₀ → ℕ)
     (hbnd : ∀ i, BoundsFiberDegrees (𝒰.f i ≫ f) (m i : ℤ)) :
     BoundsFiberDegrees f ((∑ i, m i : ℕ) : ℤ) := by
@@ -118,9 +120,9 @@ theorem boundsFiberDegrees_of_openCover {X Y : Scheme.{u}} (f : X ⟶ Y) (𝒰 :
   let K := Y.residueField y
   let q := Y.fromSpecResidueField y
   let p := f.fiberToSpecResidueField y
-  let 𝒱 : (f.fiber y).OpenCover := Scheme.Pullback.openCoverOfLeft 𝒰 f q
+  let 𝒱 : (f.fiber y).OpenCover := AlgebraicGeometry.Scheme.Pullback.openCoverOfLeft 𝒰 f q
   have hVfin : Fintype 𝒱.I₀ := ‹Fintype 𝒰.I₀›
-  let pi : ∀ i : 𝒱.I₀, 𝒱.X i ⟶ Spec K := fun i ↦ (𝒰.f i ≫ f).fiberToSpecResidueField y
+  let pi : ∀ i : 𝒱.I₀, 𝒱.X i ⟶ AlgebraicGeometry.Spec K := fun i ↦ (𝒰.f i ≫ f).fiberToSpecResidueField y
   have hproj : ∀ i : 𝒱.I₀, 𝒱.f i ≫ p = pi i := by
     intro i
     change pullback.map (𝒰.f i ≫ f) q f q (𝒰.f i) (𝟙 _) (𝟙 _) (by simp) (by simp) ≫
@@ -135,12 +137,12 @@ theorem boundsFiberDegrees_of_openCover {X Y : Scheme.{u}} (f : X ⟶ Y) (𝒰 :
     finite_and_discreteTopology_of_openCover 𝒱 (fun i ↦ (hfd i).1) fun i ↦ (hfd i).2
   have _ : Finite ↥(f.fiber y) := hZfinite
   have _ : DiscreteTopology ↥(f.fiber y) := hZdisc
-  have _ : IsAffine (f.fiber y) := inferInstance
-  have hpaff : IsAffineHom p := inferInstance
+  have _ : AlgebraicGeometry.IsAffine (f.fiber y) := inferInstance
+  have hpaff : AlgebraicGeometry.IsAffineHom p := inferInstance
   -- The degree of the fibre is the dimension of its ring of global sections.
-  let _ : Algebra ↑K ↑Γ(f.fiber y, ⊤) := ((Scheme.ΓSpecIso K).inv ≫ p.appTop).hom.toAlgebra
+  let _ : Algebra ↑K ↑Γ(f.fiber y, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso K).inv ≫ p.appTop).hom.toAlgebra
   let _ : ∀ i : 𝒱.I₀, Algebra ↑K ↑Γ(𝒱.X i, ⊤) := fun i ↦
-    ((Scheme.ΓSpecIso K).inv ≫ (pi i).appTop).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso K).inv ≫ (pi i).appTop).hom.toAlgebra
   have hdim : ∀ i : 𝒱.I₀, Module.Finite ↑K ↑Γ(𝒱.X i, ⊤) ∧
       Module.finrank ↑K ↑Γ(𝒱.X i, ⊤) ≤ m i := by
     intro i
@@ -151,13 +153,13 @@ theorem boundsFiberDegrees_of_openCover {X Y : Scheme.{u}} (f : X ⟶ Y) (𝒰 :
   have hcompat : ∀ (i : 𝒱.I₀) (a : ↑K) (s : ↑Γ(f.fiber y, ⊤)),
       (𝒱.f i).appTop (a • s) = a • (𝒱.f i).appTop s := by
     intro i a s
-    have harrow : (Scheme.ΓSpecIso K).inv ≫ p.appTop ≫ (𝒱.f i).appTop =
-        (Scheme.ΓSpecIso K).inv ≫ (pi i).appTop := by
-      rw [← Scheme.Hom.comp_appTop, hproj i]
+    have harrow : (AlgebraicGeometry.Scheme.ΓSpecIso K).inv ≫ p.appTop ≫ (𝒱.f i).appTop =
+        (AlgebraicGeometry.Scheme.ΓSpecIso K).inv ≫ (pi i).appTop := by
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, hproj i]
     have hring := congrArg CommRingCat.Hom.hom harrow
     have ha := congrFun (congrArg (fun φ : K →+* Γ(𝒱.X i, ⊤) ↦ (φ : K → Γ(𝒱.X i, ⊤))) hring) a
-    change (𝒱.f i).appTop.hom (((Scheme.ΓSpecIso K).inv ≫ p.appTop).hom a * s) =
-      ((Scheme.ΓSpecIso K).inv ≫ (pi i).appTop).hom a * (𝒱.f i).appTop.hom s
+    change (𝒱.f i).appTop.hom (((AlgebraicGeometry.Scheme.ΓSpecIso K).inv ≫ p.appTop).hom a * s) =
+      ((AlgebraicGeometry.Scheme.ΓSpecIso K).inv ≫ (pi i).appTop).hom a * (𝒱.f i).appTop.hom s
     rw [map_mul]
     exact congrArg (· * (𝒱.f i).appTop.hom s) (by simpa using ha)
   obtain ⟨hfin, hle⟩ := finite_and_finrank_le_sum_of_openCover 𝒱 m
@@ -170,7 +172,7 @@ theorem boundsFiberDegrees_of_openCover {X Y : Scheme.{u}} (f : X ⟶ Y) (𝒰 :
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 000R (3)** in the site: an open subscheme of the scheme underlying an object of the
 big fppf site of `S` is again an object of the site, with the structure morphism inherited. -/
@@ -205,7 +207,7 @@ theorem hasUniversallyBoundedFibers_of_finite_openCover
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {W : BigFppfOver B S hS}
     (Ψ : yoneda.obj W ⟶ X) (hΨ : yoneda.relativelyRepresentable Ψ)
     {L : Type u} [Finite L] (V : L → BigFppfOver B S hS) (σ : ∀ l, V l ⟶ W)
-    (hopen : ∀ l, IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (σ l)))
+    (hopen : ∀ l, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (σ l)))
     (hsurj : ∀ w : (BigFppfOver.toScheme B S hS).obj W,
       ∃ (l : L) (z : (BigFppfOver.toScheme B S hS).obj (V l)),
         (BigFppfOver.toScheme B S hS).map (σ l) z = w)
@@ -222,17 +224,17 @@ theorem hasUniversallyBoundedFibers_of_finite_openCover
   -- The pieces of the fibre: base change the family along the fibre's map to `W`.
   have hRsq : ∀ l, IsPullback (Limits.pullback.fst (σ l) cQ) (Limits.pullback.snd (σ l) cQ)
       (σ l) cQ := fun l ↦ IsPullback.of_hasPullback _ _
-  have hbopen : ∀ l, IsOpenImmersion (Fs.map (Limits.pullback.snd (σ l) cQ)) := fun l ↦
+  have hbopen : ∀ l, AlgebraicGeometry.IsOpenImmersion (Fs.map (Limits.pullback.snd (σ l) cQ)) := fun l ↦
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (P := @IsOpenImmersion) ((hRsq l).map Fs) (hopen l)
+      (P := @AlgebraicGeometry.IsOpenImmersion) ((hRsq l).map Fs) (hopen l)
   have hbsurj : ∀ x : Fs.obj (hΨ.pullback ξ),
       ∃ l z, Fs.map (Limits.pullback.snd (σ l) cQ) z = x := by
     intro x
     obtain ⟨l, z, hz⟩ := hsurj (Fs.map cQ x)
-    obtain ⟨w, -, hw⟩ := Scheme.exists_preimage_of_isPullback ((hRsq l).map Fs) z x hz
+    obtain ⟨w, -, hw⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback ((hRsq l).map Fs) z x hz
     exact ⟨l, w, hw⟩
   let 𝒬 : (Fs.obj (hΨ.pullback ξ)).OpenCover :=
-    Scheme.Cover.mkOfCovers L (fun l ↦ Fs.obj (Limits.pullback (σ l) cQ))
+    AlgebraicGeometry.Scheme.Cover.mkOfCovers L (fun l ↦ Fs.obj (Limits.pullback (σ l) cQ))
       (fun l ↦ Fs.map (Limits.pullback.snd (σ l) cQ)) hbsurj fun l ↦ hbopen l
   have hQfin : Fintype 𝒬.I₀ := hLfin
   -- Each piece of the fibre is a fibre of the corresponding member of the family.
@@ -286,3 +288,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

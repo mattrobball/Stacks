@@ -36,11 +36,13 @@ inclusion it is separately proving -- and deriving them here would need `D` to s
 than the statement gives it.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace IsLocalization
+open scoped _root_.IsLocalization
 
 variable {A B Bf : Type u} [CommRing A] [CommRing B] [CommRing Bf]
   [Algebra A B] [Algebra B Bf] [Algebra A Bf] [IsScalarTower A B Bf]
@@ -81,3 +83,4 @@ theorem Away.of_subalgebra (r : A) [IsLocalization.Away (algebraMap A B r) Bf]
 end IsLocalization
 
 end
+end Stacks

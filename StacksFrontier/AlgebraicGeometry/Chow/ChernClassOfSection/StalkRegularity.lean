@@ -91,23 +91,23 @@ theorem injective_stalk_unitHomEquiv_symm_of_ker_eq_span {X : Scheme.{u}} (L : X
     exact Stacks.ChernCap42.germ_restrict_eq_smul L (σ.eval (op ⊤)) hxU eΓ
   change Function.Injective (LocallyFreeRank.stalkLMap (L.unitHomEquiv.symm σ).val x)
   intro r t hrt
-  rw [stalkLMap_unitHomEquiv_symm_apply L σ x r, stalkLMap_unitHomEquiv_symm_apply L σ x t,
+  rw [AlgebraicGeometry.stalkLMap_unitHomEquiv_symm_apply L σ x r, AlgebraicGeometry.stalkLMap_unitHomEquiv_symm_apply L σ x t,
     hσx] at hrt
-  have h1 : (structureSheafStalkLinearEquiv X x r * (X.presheaf.germ U.val x hxU).hom b) •
+  have h1 : (AlgebraicGeometry.structureSheafStalkLinearEquiv X x r * (X.presheaf.germ U.val x hxU).hom b) •
         L.presheaf.germ U.val x hxU (eΓ.symm 1) =
-      (structureSheafStalkLinearEquiv X x t * (X.presheaf.germ U.val x hxU).hom b) •
+      (AlgebraicGeometry.structureSheafStalkLinearEquiv X x t * (X.presheaf.germ U.val x hxU).hom b) •
         L.presheaf.germ U.val x hxU (eΓ.symm 1) := by
     rw [mul_smul, mul_smul]
     exact hrt
   replace h1 := hbasis.injective h1
-  have h2 : structureSheafStalkLinearEquiv X x r = structureSheafStalkLinearEquiv X x t := by
+  have h2 : AlgebraicGeometry.structureSheafStalkLinearEquiv X x r = AlgebraicGeometry.structureSheafStalkLinearEquiv X x t := by
     refine hbreg ?_
-    change (X.presheaf.germ U.val x hxU).hom b * structureSheafStalkLinearEquiv X x r =
-      (X.presheaf.germ U.val x hxU).hom b * structureSheafStalkLinearEquiv X x t
-    rw [mul_comm _ (structureSheafStalkLinearEquiv X x r),
-      mul_comm _ (structureSheafStalkLinearEquiv X x t)]
+    change (X.presheaf.germ U.val x hxU).hom b * AlgebraicGeometry.structureSheafStalkLinearEquiv X x r =
+      (X.presheaf.germ U.val x hxU).hom b * AlgebraicGeometry.structureSheafStalkLinearEquiv X x t
+    rw [mul_comm _ (AlgebraicGeometry.structureSheafStalkLinearEquiv X x r),
+      mul_comm _ (AlgebraicGeometry.structureSheafStalkLinearEquiv X x t)]
     exact h1
-  exact (structureSheafStalkLinearEquiv X x).injective h2
+  exact (AlgebraicGeometry.structureSheafStalkLinearEquiv X x).injective h2
 
 /-! ### Regular sequences along a flat morphism -/
 
@@ -118,10 +118,10 @@ the stalk of `g⁻¹ I` at `y`: the images of the members of the sequence. -/
 theorem exists_isRegular_stalk_comap_of_flat {X Y : Scheme.{u}} (I : X.IdealSheafData)
     (g : Y ⟶ X) [Flat g] (y : Y) (rs : List (X.presheaf.stalk (g y)))
     (hreg : RingTheory.Sequence.IsRegular (X.presheaf.stalk (g y)) rs)
-    (hspan : Ideal.ofList rs = IdealSheafData.stalk I (g y)) :
+    (hspan : Ideal.ofList rs = AlgebraicGeometry.IdealSheafData.stalk I (g y)) :
     ∃ rs' : List (Y.presheaf.stalk y), rs'.length = rs.length ∧
       RingTheory.Sequence.IsRegular (Y.presheaf.stalk y) rs' ∧
-      Ideal.ofList rs' = IdealSheafData.stalk (I.comap g) y := by
+      Ideal.ofList rs' = AlgebraicGeometry.IdealSheafData.stalk (I.comap g) y := by
   let : Algebra (X.presheaf.stalk (g y)) (Y.presheaf.stalk y) := (g.stalkMap y).hom.toAlgebra
   have : Module.Flat (X.presheaf.stalk (g y)) (Y.presheaf.stalk y) :=
     AlgebraicGeometry.Flat.stalkMap g y

@@ -59,6 +59,7 @@ epimorphism of sheaves of modules is locally surjective
 * [Stacks Project, Tag 0CYU](https://stacks.math.columbia.edu/tag/0CYU)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -66,12 +67,13 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Behaviour of the stalkwise support under epimorphisms and monomorphisms -/
 
 /-- An epimorphism of sheaves of modules does not enlarge the support: the stalk maps are
 surjective, so a nonzero stalk downstairs comes from a nonzero stalk upstairs. -/
-private theorem supp_subset_of_epi {X : Scheme.{u}}
+private theorem supp_subset_of_epi {X : AlgebraicGeometry.Scheme.{u}}
     {M N : SheafOfModules X.ringCatSheaf} (q : M ⟶ N) [Epi q] :
     SheafOfModules.supp N ⊆ SheafOfModules.supp M := by
   rintro x ⟨b, hb⟩
@@ -89,7 +91,7 @@ private theorem supp_subset_of_epi {X : Scheme.{u}}
 /-- A monomorphism of sheaves of modules has monomorphic stalk maps. This is the short complex
 `0 ⟶ M ⟶ N` read stalkwise, using that exactness of a short complex of sheaves of modules is a
 stalkwise condition. -/
-private lemma mono_stalkAddCommGroupFunctor_map_of_mono {X : Scheme.{u}}
+private lemma mono_stalkAddCommGroupFunctor_map_of_mono {X : AlgebraicGeometry.Scheme.{u}}
     {M N : SheafOfModules.{u} X.ringCatSheaf} (i : M ⟶ N) [Mono i] (x : X) :
     Mono ((SheafOfModules.stalkAddCommGroupFunctor X.ringCatSheaf x).map i) := by
   let F := SheafOfModules.stalkAddCommGroupFunctor X.ringCatSheaf x
@@ -101,7 +103,7 @@ private lemma mono_stalkAddCommGroupFunctor_map_of_mono {X : Scheme.{u}}
   exact ((S.map F).exact_iff_mono (F.map_zero M M)).1 hmap
 
 /-- A monomorphism of sheaves of modules does not shrink the support. -/
-private theorem supp_subset_of_mono {X : Scheme.{u}}
+private theorem supp_subset_of_mono {X : AlgebraicGeometry.Scheme.{u}}
     {M N : SheafOfModules X.ringCatSheaf} (i : M ⟶ N) [Mono i] :
     SheafOfModules.supp M ⊆ SheafOfModules.supp N := by
   rintro x ⟨a, ha⟩
@@ -115,7 +117,7 @@ private theorem supp_subset_of_mono {X : Scheme.{u}}
 
 /-- The support of the middle term of an exact short complex is contained in the union of the
 supports of the two outer terms. -/
-private theorem supp_middle_subset_of_exact {X : Scheme.{u}}
+private theorem supp_middle_subset_of_exact {X : AlgebraicGeometry.Scheme.{u}}
     (E : ShortComplex X.Modules) (hE : E.Exact) :
     SheafOfModules.supp E.X₂ ⊆ SheafOfModules.supp E.X₁ ∪ SheafOfModules.supp E.X₃ := by
   let S : ShortComplex (_root_.SheafOfModules.{u} X.ringCatSheaf) := E
@@ -148,8 +150,8 @@ private theorem supp_middle_subset_of_exact {X : Scheme.{u}}
 
 /-- A module whose support is closed and contained in a closed subset proper over the base has
 support proper over the base. -/
-private theorem exists_proper_support_of_supp_subset {X S : Scheme.{u}}
-    (f : X ⟶ S) [LocallyOfFiniteType f] (M : X.Modules)
+private theorem exists_proper_support_of_supp_subset {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (M : X.Modules)
     (Z : Closeds X) (hZ : IsProperOver f Z)
     (hclosed : IsClosed (SheafOfModules.supp M))
     (hsub : SheafOfModules.supp M ⊆ (Z : Set X)) :
@@ -157,20 +159,20 @@ private theorem exists_proper_support_of_supp_subset {X S : Scheme.{u}}
   ⟨⟨SheafOfModules.supp M, hclosed⟩, rfl, isProperOver_of_le f hsub hZ⟩
 
 /-- A quotient of a finite type module with proper support has proper support. -/
-private theorem exists_proper_support_of_epi {X S : Scheme.{u}}
-    (f : X ⟶ S) [LocallyOfFiniteType f] {F Q : X.Modules}
+private theorem exists_proper_support_of_epi {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] {F Q : X.Modules}
     [F.IsFiniteType] (q : F ⟶ Q) [Epi q]
     (hF : ∃ Z : Closeds X, ((Z : Set X) = SheafOfModules.supp F ∧ IsProperOver f Z)) :
     ∃ Z : Closeds X, ((Z : Set X) = SheafOfModules.supp Q ∧ IsProperOver f Z) := by
   obtain ⟨Z, hZ, hproper⟩ := hF
   have : Q.IsFiniteType := Scheme.Modules.isFiniteType_of_epi q
   exact exists_proper_support_of_supp_subset f Q Z hproper
-    (_root_.SheafOfModules.isClosed_supp Q) ((@supp_subset_of_epi X F Q q ‹Epi q›).trans hZ.ge)
+    (Stacks.SheafOfModules.isClosed_supp Q) ((@supp_subset_of_epi X F Q q ‹Epi q›).trans hZ.ge)
 
 /-- The middle term of a short exact sequence whose outer terms have proper support has proper
 support. -/
-private theorem exists_proper_support_of_shortExact {X S : Scheme.{u}}
-    (f : X ⟶ S) [LocallyOfFiniteType f] (E : ShortComplex X.Modules)
+private theorem exists_proper_support_of_shortExact {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (E : ShortComplex X.Modules)
     (hE : E.ShortExact)
     (hF : ∃ Z : Closeds X, ((Z : Set X) = SheafOfModules.supp E.X₁ ∧ IsProperOver f Z))
     (hG : ∃ Z : Closeds X, ((Z : Set X) = SheafOfModules.supp E.X₃ ∧ IsProperOver f Z)) :
@@ -188,8 +190,8 @@ private theorem exists_proper_support_of_shortExact {X S : Scheme.{u}}
 /-- The direct sum of two sheaves with proper support
 has proper support. -/
 @[stacks 0CYU "sheaf_operations"]
-theorem isProperOver_biprod_support {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (F G : X.Modules)
+theorem isProperOver_biprod_support {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (F G : X.Modules)
     (b : BinaryBicone F G) (hb : b.IsBilimit)
     (hF : ∃ Z : Closeds X, ((Z : Set X) = SheafOfModules.supp F ∧
       IsProperOver f Z))
@@ -207,8 +209,8 @@ theorem isProperOver_biprod_support {X S : Scheme.{u}} (f : X ⟶ S)
 /-- A short exact extension of sheaves with proper
 support has proper support. -/
 @[stacks 0CYU "sheaf_operations"]
-theorem isProperOver_extension_support {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (E : ShortComplex X.Modules) (hE : E.ShortExact)
+theorem isProperOver_extension_support {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (E : ShortComplex X.Modules) (hE : E.ShortExact)
     (hF : ∃ Z : Closeds X, ((Z : Set X) = SheafOfModules.supp E.X₁ ∧
       IsProperOver f Z))
     (hG : ∃ Z : Closeds X, ((Z : Set X) = SheafOfModules.supp E.X₃ ∧
@@ -220,8 +222,8 @@ theorem isProperOver_extension_support {X S : Scheme.{u}} (f : X ⟶ S)
 /-- The image of a morphism from a finite type sheaf with proper
 support to an arbitrary sheaf of modules has proper support. -/
 @[stacks 0CYU "sheaf_operations"]
-theorem isProperOver_image_support {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (F G : X.Modules)
+theorem isProperOver_image_support {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (F G : X.Modules)
     [F.IsFiniteType]
     (u : F ⟶ G)
     (hF : ∃ Z : Closeds X, ((Z : Set X) = SheafOfModules.supp F ∧
@@ -234,8 +236,8 @@ theorem isProperOver_image_support {X S : Scheme.{u}} (f : X ⟶ S)
 /-- The cokernel of a morphism from an arbitrary sheaf of modules to a finite type
 sheaf with proper support has proper support. -/
 @[stacks 0CYU "sheaf_operations"]
-theorem isProperOver_cokernel_support {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (F G : X.Modules)
+theorem isProperOver_cokernel_support {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (F G : X.Modules)
     [G.IsFiniteType]
     (u : F ⟶ G)
     (hG : ∃ Z : Closeds X, ((Z : Set X) = SheafOfModules.supp G ∧
@@ -247,8 +249,8 @@ theorem isProperOver_cokernel_support {X S : Scheme.{u}} (f : X ⟶ S)
 /-- A quotient of a finite type sheaf with proper
 support has proper support. -/
 @[stacks 0CYU "sheaf_operations"]
-theorem isProperOver_quotient_support {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (F Q : X.Modules)
+theorem isProperOver_quotient_support {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (F Q : X.Modules)
     [F.IsFiniteType]
     (q : F ⟶ Q) [Epi q]
     (hF : ∃ Z : Closeds X, ((Z : Set X) = SheafOfModules.supp F ∧
@@ -260,3 +262,4 @@ theorem isProperOver_quotient_support {X S : Scheme.{u}} (f : X ⟶ S)
 end AlgebraicGeometry
 
 end
+end Stacks

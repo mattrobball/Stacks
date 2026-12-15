@@ -32,6 +32,7 @@ has kernel and cokernel annihilated by `q^{i + 1}`.
 * [Stacks Project, Lemma 60.26.3, Tag 07Q9](https://stacks.math.columbia.edu/tag/07Q9)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -44,13 +45,14 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe w w' u
 
 noncomputable section
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
 variable (T : GlobalCrystallineSituation.{u}) {X' : Scheme.{u}} (f : X' ⟶ T.X)
 
@@ -60,7 +62,7 @@ variable (T : GlobalCrystallineSituation.{u}) {X' : Scheme.{u}} (f : X' ⟶ T.X)
 cokernel of `f^* : H^i(Cris(X/S), ℱ) ⟶ H^i(Cris(X'/S), f_cris^*ℱ)` are annihilated by
 `q^{i + 1}`. -/
 theorem annihilated_ker_coker_crisModuleCohomologyMap_of_annihilation07Q9
-    (hf : IsIteratedAlphaPCover T.p f) (F : SheafOfModules.{u} (structureSheaf T))
+    (hf : AlgebraicGeometry.IsIteratedAlphaPCover T.p f) (F : SheafOfModules.{u} (structureSheaf T))
     (hF : IsQuasiCoherentCrystal T F) (q : ℕ)
     [HasDerivedCategory.{w} (Sheaf (smallTopology (overSituation T f)) AddCommGrpCat.{u + 1})]
     [HasDerivedCategory.{w} (Sheaf (smallTopology T) AddCommGrpCat.{u + 1})]
@@ -94,7 +96,7 @@ are annihilated by `q^{i + 1}`: every class killed by `f^*` is killed by `q^{i +
 @[stacks 07QA "f^* : H^i(Cris(X/S), F) → H^i(Cris(X'/S), F') has kernel and cokernel \
 annihilated by q^(i+1)"]
 theorem annihilated_ker_coker_crisModuleCohomologyMap_of_isIteratedAlphaPCover
-    (q : ℕ) (hf : IsIteratedAlphaPCover T.p f) (hq : HasConstantDegree f q)
+    (q : ℕ) (hf : AlgebraicGeometry.IsIteratedAlphaPCover T.p f) (hq : AlgebraicGeometry.HasConstantDegree f q)
     (F : SheafOfModules.{u} (structureSheaf T)) (hF : IsQuasiCoherentCrystal T F)
     [HasDerivedCategory.{w} (Sheaf (smallTopology (overSituation T f)) AddCommGrpCat.{u + 1})]
     [HasDerivedCategory.{w} (Sheaf (smallTopology T) AddCommGrpCat.{u + 1})]
@@ -116,3 +118,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

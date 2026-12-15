@@ -82,7 +82,7 @@ Gysin system of the first Chern class rule.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ReflexiveModules
 
 universe u
@@ -182,7 +182,7 @@ theorem comp_componentNeighbourhood_ι_eq :
 /-- For a cartesian square `Z' = Z ×_X X'` whose base `X' ⟶ X` factors through the open `U_a` of
 a connected component `Z_a` of `Z`, the projection `Z' ⟶ Z_a`: since `Z ×_X U_a = Z_a`, the
 square factors through `Z_a ⟶ U_a`. -/
-def componentSquareProjection : Z' ⟶ (Z.connectedComponentOpens a : Scheme.{u}) :=
+def componentSquareProjection : Z' ⟶ ((AlgebraicGeometry.Scheme.connectedComponentOpens Z a) : Scheme.{u}) :=
   (isPullback_componentRestriction i a).lift (i' ≫ h) g (comp_componentNeighbourhood_ι_eq sq a hh)
 
 omit [IsClosedImmersion i'] in
@@ -190,7 +190,7 @@ omit [IsClosedImmersion i'] in
 `Z_a ⟶ Z` is `g`. -/
 @[reassoc (attr := simp)]
 theorem componentSquareProjection_ι :
-    componentSquareProjection sq a hh ≫ (Z.connectedComponentOpens a).ι = g :=
+    componentSquareProjection sq a hh ≫ ((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι = g :=
   IsPullback.lift_snd _ _ _ _
 
 omit [IsClosedImmersion i'] in
@@ -214,7 +214,7 @@ theorem isPullback_componentSquareProjection :
 over `Z_a ⟶ U_a`, pasted with the square of the construction. -/
 theorem VirtualNormalBundle.baseChange_eq_paste (𝒩 : VirtualNormalBundle i) :
     𝒩.baseChange i i' g f sq =
-      𝒩.baseChange i i' (componentSquareProjection sq a hh ≫ (Z.connectedComponentOpens a).ι)
+      𝒩.baseChange i i' (componentSquareProjection sq a hh ≫ ((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι)
         (h ≫ (componentNeighbourhood i a).ι)
         ((isPullback_componentSquareProjection sq a hh).paste_vert
           (isPullback_componentRestriction i a)) :=
@@ -225,25 +225,25 @@ include hh in
 `𝒩` on that component**: it is the pullback of `𝒩|_{Z_a}` along `Z' ⟶ Z_a`. -/
 theorem isFiniteLocallyFreeOfRank_baseChange_of_componentNeighbourhood
     (𝒩 : VirtualNormalBundle i) (r : ℕ) (hr : componentRank 𝒩.bundle a = r) :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.baseChange i i' g f sq).bundle r := by
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.baseChange i i' g f sq).bundle r := by
   subst hr
-  have h₁ : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  have h₁ : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((modulePullback (componentSquareProjection sq a hh).toLRSHom.toShHom).obj
-        ((modulePullback (Z.connectedComponentOpens a).ι.toLRSHom.toShHom).obj 𝒩.bundle))
+        ((modulePullback ((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι.toLRSHom.toShHom).obj 𝒩.bundle))
       (componentRank 𝒩.bundle a) :=
     isFiniteLocallyFreeOfRank_modulePullback (componentSquareProjection sq a hh)
       (𝒩.toComponent i a).bundle (componentRank 𝒩.bundle a) inferInstance
   have hg : (componentSquareProjection sq a hh).toLRSHom.toShHom ≫
-      (Z.connectedComponentOpens a).ι.toLRSHom.toShHom = g.toLRSHom.toShHom := by
+      ((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι.toLRSHom.toShHom = g.toLRSHom.toShHom := by
     conv_rhs => rw [← componentSquareProjection_ι sq a hh]
     rfl
   have e : (modulePullback (componentSquareProjection sq a hh).toLRSHom.toShHom).obj
-        ((modulePullback (Z.connectedComponentOpens a).ι.toLRSHom.toShHom).obj 𝒩.bundle) ≅
+        ((modulePullback ((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι.toLRSHom.toShHom).obj 𝒩.bundle) ≅
       (modulePullback g.toLRSHom.toShHom).obj 𝒩.bundle :=
     ((modulePullbackComp (componentSquareProjection sq a hh).toLRSHom.toShHom
-      (Z.connectedComponentOpens a).ι.toLRSHom.toShHom).app 𝒩.bundle).symm ≪≫
+      ((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι.toLRSHom.toShHom).app 𝒩.bundle).symm ≪≫
       (modulePullbackCongr hg).app 𝒩.bundle
-  exact SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u} e h₁
+  exact AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u} e h₁
 
 end ComponentSquare
 
@@ -264,7 +264,7 @@ over the `Z_a` (Stacks 0FDZ), and the piece over `Z_a` lies in `Z ×_X t⁻¹(W_
 operation is that of the restriction of `c` along `W_a ⟶ X` (Stacks 0B76 (2)). -/
 theorem BivariantClass.eq_of_bivariantRestriction_eq {n : ℤ}
     (W : _root_.ConnectedComponents Z → X.Opens)
-    (hW : ∀ a, Z.connectedComponentOpens a ≤ f ⁻¹ᵁ W a)
+    (hW : ∀ a, (AlgebraicGeometry.Scheme.connectedComponentOpens Z a) ≤ f ⁻¹ᵁ W a)
     {c d : BivariantClass C (gysinSystemOfInvertible C) sZ sX f hf n}
     (h : ∀ a, bivariantRestriction C (gysinSystemOfInvertible C) sZ sX f hf (W a).ι n
         (gysinSystemOfInvertible_isNaturalUnderBaseChangeIso C) c =
@@ -273,13 +273,13 @@ theorem BivariantClass.eq_of_bivariantRestriction_eq {n : ℤ}
     c = d := by
   refine BivariantClass.ext C _ _ _ _ _ _ fun {T} t _ k β ↦ ?_
   have hdec := IsClopenDecomposition.preimage
-    (Scheme.isClopenDecomposition_connectedComponentOpens Z) (pullback.fst f t)
+    (AlgebraicGeometry.Scheme.isClopenDecomposition_connectedComponentOpens Z) (pullback.fst f t)
   apply (chowGroupClopenEquiv C (pullback.fst f t ≫ sZ) hdec (k - n)
     (rationalEquivalenceDecomposes_of_isClopenDecomposition C _ hdec (k - n))).injective
   funext a
   rw [chowGroupClopenEquiv_apply, chowGroupClopenEquiv_apply,
     chowGroupClopenRestrict_eq_chowGroupRestrict, chowGroupClopenRestrict_eq_chowGroupRestrict]
-  set O := pullback.fst f t ⁻¹ᵁ Z.connectedComponentOpens a
+  set O := pullback.fst f t ⁻¹ᵁ (AlgebraicGeometry.Scheme.connectedComponentOpens Z) a
   set V := t ⁻¹ᵁ W a
   -- the caps of `c` and `d` agree on test schemes over `W_a`
   have hcap : ∀ {S : Scheme.{u}} (s : S ⟶ (W a : Scheme.{u})) [LocallyOfFiniteType s] (m : S ⟶ X)
@@ -353,7 +353,7 @@ theorem virtualNormalGysinClass_cap_congr_structure (C : ChowSituation.{u}) {Z X
     (sZ : Z ⟶ C.S) [LocallyOfFiniteType sZ] {s s' : X ⟶ C.S} [LocallyOfFiniteType s]
     [LocallyOfFiniteType s'] (e : s = s') (i : Z ⟶ X) [IsClosedImmersion i] (h₁ : i ≫ s = sZ)
     (h₂ : i ≫ s' = sZ) (N : VirtualNormalBundle i) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N.bundle r] {T : Scheme.{u}} (t : T ⟶ X)
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N.bundle r] {T : Scheme.{u}} (t : T ⟶ X)
     [LocallyOfFiniteType t] (k : ℤ) (α : chowGroup C (t ≫ s) k) :
     (virtualNormalBundleClass C sZ s i h₁ N r).cap t k α =
       (virtualNormalBundleClass C sZ s' i h₂ N r).cap t k
@@ -437,7 +437,7 @@ theorem bivariantTransport_bivariantRestriction_completedVirtualNormalGysinClass
   have := isFiniteLocallyFreeOfRank_baseChange_of_componentNeighbourhood sq a hh 𝒩 r hr
   subst hr
   have sqa := isPullback_componentSquareProjection sq a hh
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((𝒩.toComponent i a).baseChange (componentRestriction i a) i'
         (componentSquareProjection sq a hh) h sqa).bundle (componentRank 𝒩.bundle a) :=
     isFiniteLocallyFreeOfRank_modulePullback _ _ _ inferInstance
@@ -448,17 +448,17 @@ theorem bivariantTransport_bivariantRestriction_completedVirtualNormalGysinClass
         ((𝒩.toComponent i a).baseChange (componentRestriction i a) i'
           (componentSquareProjection sq a hh) h sqa) (componentRank 𝒩.bundle a) := by
     have key : ∀ (N : VirtualNormalBundle i') (_ : N = 𝒩.baseChange i i'
-        (componentSquareProjection sq a hh ≫ (Z.connectedComponentOpens a).ι)
+        (componentSquareProjection sq a hh ≫ ((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι)
         (h ≫ (componentNeighbourhood i a).ι) (sqa.paste_vert (isPullback_componentRestriction i a)))
-        [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N.bundle (componentRank 𝒩.bundle a)],
+        [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N.bundle (componentRank 𝒩.bundle a)],
         virtualNormalBundleClass C sZ' (f ≫ sX) i' hi' N (componentRank 𝒩.bundle a) =
           virtualNormalBundleClass C sZ' (f ≫ sX) i' hi'
             ((𝒩.toComponent i a).baseChange (componentRestriction i a) i'
               (componentSquareProjection sq a hh) h sqa) (componentRank 𝒩.bundle a) := by
       intro N hN _
       subst hN
-      have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-          ((𝒩.baseChange i (componentRestriction i a) (Z.connectedComponentOpens a).ι
+      have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+          ((𝒩.baseChange i (componentRestriction i a) ((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι
             (componentNeighbourhood i a).ι (isPullback_componentRestriction i a)).baseChange
               (componentRestriction i a) i' (componentSquareProjection sq a hh) h sqa).bundle
           (componentRank 𝒩.bundle a) := this
@@ -481,7 +481,7 @@ theorem bivariantTransport_bivariantRestriction_completedVirtualNormalGysinClass
   have hi'a : i' ≫ (h ≫ ((componentNeighbourhood i a).ι ≫ sX)) = sZ' := by rwa [← he]
   have ht : (t ≫ h) ≫ (componentNeighbourhood i a).ι = t ≫ f := by rw [Category.assoc, hh]
   rw [virtualNormalGysinClass_cap_congr_structure C sZ' he i' hi' hi'a _ _ t k α,
-    virtualNormalGysinClass_cap_baseChange C ((Z.connectedComponentOpens a).ι ≫ sZ)
+    virtualNormalGysinClass_cap_baseChange C (((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι ≫ sZ)
       ((componentNeighbourhood i a).ι ≫ sX) (componentRestriction i a)
       (componentRestriction_comp_structureMorphism C sZ sX i hi a) i'
       (componentSquareProjection sq a hh) h sqa (𝒩.toComponent i a) (componentRank 𝒩.bundle a)
@@ -504,7 +504,7 @@ theorem bivariantTransport_bivariantRestriction_completedVirtualNormalGysinClass
     · simp only [Category.assoc]
       rw [subschemeTestBaseChangeIso_hom_fst, componentTestIso_hom_fst]
       have hfst := subschemeTestBaseChangeIso_hom_fst_assoc (componentRestriction i a) i'
-        (componentSquareProjection sq a hh) h sqa t (Z.connectedComponentOpens a).ι
+        (componentSquareProjection sq a hh) h sqa t ((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι
       rw [componentSquareProjection_ι] at hfst
       exact hfst
   · simp only [Category.assoc, subschemeTestBaseChangeIso_hom_snd, componentTestIso_hom_snd]
@@ -517,7 +517,7 @@ restriction (Stacks 0F9Z) of `c(Z ⟶ X, 𝒩) ∈ A^*(Z ⟶ X)^∧` along `f` i
 `c(Z ×_X X' ⟶ X', g^*𝒩) ∈ A^r`, read as a completed class. -/
 theorem completedBivariantRestriction_completedVirtualNormalGysinClass_of_le_componentNeighbourhood
     (r : ℕ) (hr : componentRank 𝒩.bundle a = r) [IsLocallyNoetherian X']
-    [IsLocallyNoetherian (pullback i f)] :
+    [IsLocallyNoetherian (Limits.pullback i f)] :
     haveI := isFiniteLocallyFreeOfRank_baseChange_of_componentNeighbourhood
       (isPullback_pullbackSnd i f) a hh 𝒩 r hr
     completedBivariantRestrictionViaSequence C sZ sX i hi f
@@ -642,13 +642,13 @@ abbrev compositionNeighbourhood [LocallyConnectedSpace Z] [LocallyConnectedSpace
 /-- The open `W_a` contains the image of the connected component `Z_a`. -/
 theorem le_preimage_compositionNeighbourhood [LocallyConnectedSpace Z]
     [LocallyConnectedSpace Y] [LocallyConnectedSpace X] (a : _root_.ConnectedComponents Z) :
-    Z.connectedComponentOpens a ≤ (i ≫ j) ⁻¹ᵁ compositionNeighbourhood (i := i) (j := j) a := by
+    (AlgebraicGeometry.Scheme.connectedComponentOpens Z a) ≤ (i ≫ j) ⁻¹ᵁ compositionNeighbourhood (i := i) (j := j) a := by
   intro x hx
   refine ⟨?_, ?_⟩
   · have := (preimage_componentNeighbourhood (i ≫ j) a).ge hx
     exact this
   · have hy := (preimage_componentNeighbourhood j (i.continuous.connectedComponentsMap a)).ge
-      (i.connectedComponentOpens_le_preimage a hx)
+      ((AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage i a hx))
     exact hy
 
 /-- The base change `Y ×_X W_a ⟶ Y` lands in the component neighbourhood of `Z_a` in `Y`. -/
@@ -699,11 +699,11 @@ theorem bivariantRestriction_compositionNeighbourhood_eq_of_cases
   set g := W.ι
   set b := i.continuous.connectedComponentsMap a
   have : IsLocallyNoetherian W := LocallyOfFiniteType.isLocallyNoetherian (g ≫ sX)
-  have : IsLocallyNoetherian (pullback j g) :=
+  have : IsLocallyNoetherian (Limits.pullback j g) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.fst j g ≫ sY)
-  have : IsLocallyNoetherian (pullback (i ≫ j) g) :=
+  have : IsLocallyNoetherian (Limits.pullback (i ≫ j) g) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.fst (i ≫ j) g ≫ sZ)
-  have : IsLocallyNoetherian (pullback i (pullback.fst j g)) :=
+  have : IsLocallyNoetherian (Limits.pullback i (pullback.fst j g)) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.fst i (pullback.fst j g) ≫ sZ)
   -- the factorizations through the component neighbourhoods
   have hU : X.homOfLE (inf_le_left : W ≤ componentNeighbourhood (i ≫ j) a) ≫
@@ -717,11 +717,11 @@ theorem bivariantRestriction_compositionNeighbourhood_eq_of_cases
   -- the ranks over `W_a`
   set p := componentRank D.bundleZY.bundle a
   set q := componentRank D.bundleYX.bundle b
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (testBaseChange D g).bundleZY.bundle p :=
     isFiniteLocallyFreeOfRank_baseChange_of_componentNeighbourhood
       (isPullback_pullbackSnd i (pullback.fst j g)) a hYf D.bundleZY p rfl
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (testBaseChange D g).bundleYX.bundle q :=
     isFiniteLocallyFreeOfRank_baseChange_of_componentNeighbourhood
       (isPullback_pullbackSnd j g) b hV D.bundleYX q rfl
@@ -730,16 +730,16 @@ theorem bivariantRestriction_compositionNeighbourhood_eq_of_cases
   have hr : componentRank D.bundleZX.bundle a = p + q := by
     have h₁ := isFiniteLocallyFreeOfRank_baseChange_of_componentNeighbourhood sqP a hU D.bundleZX
       _ rfl
-    have h₂ : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    have h₂ : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
         (testBaseChange D g).bundleZX.bundle (p + q) := inferInstance
     obtain ⟨x₀, hx₀⟩ := _root_.ConnectedComponents.surjective_coe a
-    have hxa : x₀ ∈ Z.connectedComponentOpens a := (Scheme.mem_connectedComponentOpens Z).2 hx₀
+    have hxa : x₀ ∈ (AlgebraicGeometry.Scheme.connectedComponentOpens Z a) := (AlgebraicGeometry.Scheme.mem_connectedComponentOpens Z).2 hx₀
     have hxW := le_preimage_compositionNeighbourhood (i := i) (j := j) a hxa
     obtain ⟨y, hy₁, -⟩ := Scheme.Pullback.exists_preimage_pullback (f := j) (g := g) (i x₀)
       ⟨(i ≫ j) x₀, hxW⟩ rfl
     obtain ⟨z, -, -⟩ := Scheme.Pullback.exists_preimage_pullback (f := i)
       (g := pullback.fst j g) x₀ y hy₁.symm
-    exact Scheme.Modules.isFiniteLocallyFreeOfRank_unique _ h₁ h₂ z
+    exact AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_unique _ h₁ h₂ z
   -- the right-hand side over `W_a`: the composite of the two restricted classes
   conv_rhs => rw [← completedBivariantSequenceOfInvertible_completedBivariantRestriction,
     completedBivariantRestriction_completedBivariantCompositeOfInvertible,

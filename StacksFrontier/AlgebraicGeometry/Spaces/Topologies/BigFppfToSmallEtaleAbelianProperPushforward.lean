@@ -47,19 +47,21 @@ and the square of direct images is invertible. So the mate is invertible at `F` 
 * [Stacks Project, Tag 0DGF](https://stacks.math.columbia.edu/tag/0DGF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
 -- `BigEtaleSpaceSite.bigToSmallAbelianInverseImage_additive` is a `local instance` of
 -- `BigSmallEtaleCohomology.lean`, so the attribute is re-enabled here.
 attribute [local instance] BigEtaleSpaceSite.bigToSmallAbelianInverseImage_additive
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
   (h : T.schemeSite = E.fppfSite) {X Y : T.Spaces} (f : Y ⟶ X)
 
 /-- The canonical base change map `f_{small,*} ⋙ a_X⁻¹ ⟶ a_Y⁻¹ ⋙ f_{big,fppf,*}` on abelian
@@ -134,3 +136,4 @@ def fppfToSmallEtalePushforwardIsosOfIsProper
 end AlgebraicGeometry.BigFppfSpaceSite
 
 end
+end Stacks

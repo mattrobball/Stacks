@@ -4,6 +4,7 @@ public import StacksFrontier.Homology.ExtendScalars.Flat
 public import StacksFrontier.Homology.KFlat.ScalarBaseChange
 public import StacksFrontier.Homology.Tor.DerivedExtensionScalars
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-!
@@ -58,11 +59,12 @@ binders, one for each of the three rings involved, and the cocycle condition tak
 * [The Stacks Project, Tag 06Y5](https://stacks.math.columbia.edu/tag/06Y5)
 -/
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v wA wB wC wD
 
 namespace CochainComplex.DerivedExtensionScalars
+open scoped _root_.CochainComplex
 
 variable {A B C D : Type u} [CommRing A] [CommRing B] [CommRing C] [CommRing D]
 
@@ -227,7 +229,7 @@ K-flat complex and every object is the image of one. -/
 private lemma isIso_compHom_app (f : A →+* B) (g : B →+* C)
     (X : DerivedCategory (ModuleCat.{max u v} A)) :
     IsIso ((compHom.{u, v} f g).app X) := by
-  have hα (P : CochainComplex (ModuleCat.{max u v} A) ℤ) (hP : P.KFlat) :
+  have hα (P : CochainComplex (ModuleCat.{max u v} A) ℤ) (hP : (KFlat P)) :
       IsIso ((compHom.{u, v} f g).app (DerivedCategory.Q.obj P)) := by
     have hD := (totalDerivedExtensionScalars.{u, u, v} (g.comp f)).comparison_isIso_of_kFlat P hP
     have hfP := (totalDerivedExtensionScalars.{u, u, v} f).comparison_isIso_of_kFlat P hP
@@ -541,3 +543,4 @@ end Unit
 end CochainComplex.DerivedExtensionScalars
 
 end
+end Stacks

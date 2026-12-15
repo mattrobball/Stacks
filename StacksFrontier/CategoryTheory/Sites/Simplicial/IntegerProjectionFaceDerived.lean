@@ -42,9 +42,10 @@ identity of transformations `(g_p^{-1} ⋙ f_φ^{-1}) ⋙ g_{q!} ⟶ g_{p!}ℤ �
 * [Stacks Project, Tag 0D9K](https://stacks.math.columbia.edu/tag/0D9K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.DerivedTensor.AbelianSheaves
 open scoped Simplicial
 
@@ -180,3 +181,4 @@ end Standard
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

@@ -42,12 +42,12 @@ variable {k : Type u} [Field k]
 dimension `d`. -/
 theorem relativeDimension_of_hom_of_inv {X Y : (SmoothProjectiveScheme k).FullSubcategory}
     (f : X ⟶ Y) (g : Y ⟶ X) (hfg : f ≫ g = 𝟙 X) (hgf : g ≫ f = 𝟙 Y) {d : ℕ}
-    (hY : RelativeDimension Y.obj.hom d) : RelativeDimension X.obj.hom d := by
+    (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom d) : AlgebraicGeometry.RelativeDimension X.obj.hom d := by
   have : IsIso f.hom.left :=
     ⟨⟨g.hom.left, by simpa using congrArg (fun φ ↦ φ.hom.left) hfg,
       by simpa using congrArg (fun φ ↦ φ.hom.left) hgf⟩⟩
   exact relativeDimension_of_eq (Over.w f.hom)
-    (RelativeDimension.comp_isOpenImmersion f.hom.left Y.obj.hom hY)
+    (AlgebraicGeometry.RelativeDimension.comp_isOpenImmersion f.hom.left Y.obj.hom hY)
 
 namespace WeilChernData
 
@@ -67,7 +67,7 @@ theorem pushforwardCompatible_bundleProj (X : (SmoothProjectiveScheme k).FullSub
 /-- `γ` commutes with pushforward along the projection `towerHom s hp m E r hE hm` of a tower of
 `m` projective bundles over `Y`. -/
 theorem pushforwardCompatible_towerHom (m : ℕ) {Y : Scheme.{u}} (s : Y ⟶ Spec (.of k))
-    [Smooth s] (hp : IsProjective s) (E : Y.Modules)
+    [Smooth s] (hp : AlgebraicGeometry.IsProjective s) (E : Y.Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] (r : ℕ)
     (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r) (hm : m ≤ r) :
     𝔚.toWeilData.PushforwardCompatible 𝔚.perfectPairing (towerHom s hp m E r hE hm) := by
@@ -86,9 +86,9 @@ theorem pushforwardCompatible_towerHom (m : ℕ) {Y : Scheme.{u}} (s : Y ⟶ Spe
       (r + 1)
     have := locallyOfFiniteType_bundleProj E r
     have := smooth_bundleProj E r
-    have hdimP : ∀ c : ℕ, RelativeDimension s c →
-        RelativeDimension (bundleProj E ≫ s) (r + c) := fun c hc ↦
-      RelativeDimension.comp_of_flat (bundleProj E) s (relativeDimension_bundleProj E r) hc
+    have hdimP : ∀ c : ℕ, AlgebraicGeometry.RelativeDimension s c →
+        AlgebraicGeometry.RelativeDimension (Chow.bundleProj E ≫ s) (r + c) := fun c hc ↦
+      AlgebraicGeometry.RelativeDimension.comp_of_flat (Chow.bundleProj E) s (relativeDimension_bundleProj E r) hc
     have hlast : 𝔚.toWeilData.PushforwardCompatible 𝔚.perfectPairing
         (bundleBaseHom s hp E r ≫
           SmoothProjectiveScheme.bundleProj (SmoothProjectiveScheme.mk s inferInstance hp) E r) :=
@@ -106,7 +106,7 @@ theorem pushforwardCompatible_towerHom (m : ℕ) {Y : Scheme.{u}} (s : Y ⟶ Spe
         hK.nonempty.elim fun y ↦ ⟨(kernelTowerHom s hp m E r hm).hom.left y⟩,
         hdimP c hX.relativeDimension⟩) (𝔚.cycleClass_congr _) ?_ hlast
       have := smooth_bundleProj_comp_spec s hp E r
-      exact @ih _ (bundleProj E ≫ s) _ (isProjective_bundleProj_comp_spec s hp E r)
+      exact @ih _ (Chow.bundleProj E ≫ s) _ (isProjective_bundleProj_comp_spec s hp E r)
         (kernel (bundleTautological E)) (isFiniteLocallyFree_kernel_bundleTautological E) r
         (isFiniteLocallyFreeOfRank_kernel_bundleTautological E r hE) (by omega)
     exact WeilData.PushforwardCompatible.comp_of_forall (fun d _ hS _ ↦ ⟨d, hS.nonempty.elim
@@ -135,9 +135,9 @@ theorem pushforwardCompatible_fst_grassmannian {l n : ℕ} (hln : l < n)
   set G := SmoothProjectiveScheme.grassmannian k l n
   have := isFiniteLocallyFree_universalQuotient l n X'
   have := isFiniteLocallyFree_freeModule n X'
-  set sG := (Grassmannian.schemeOver.over l n X').hom ≫ X.obj.hom
-  have hpG : IsProjective sG := SmoothProjectiveScheme.isProjective (grassmannianOver X l n)
-  have hpX : IsProjective X.obj.hom := SmoothProjectiveScheme.isProjective X
+  set sG := (AlgebraicGeometry.Grassmannian.schemeOver.over l n X').hom ≫ X.obj.hom
+  have hpG : AlgebraicGeometry.IsProjective sG := SmoothProjectiveScheme.isProjective (grassmannianOver X l n)
+  have hpX : AlgebraicGeometry.IsProjective X.obj.hom := SmoothProjectiveScheme.isProjective X
   set A := towerObj sG hpG (n - l) (universalQuotient l n X').target (n - l)
     (rank_universalQuotient l n X') le_rfl
   set hA := towerHom sG hpG (n - l) (universalQuotient l n X').target (n - l)
@@ -151,11 +151,11 @@ theorem pushforwardCompatible_fst_grassmannian {l n : ℕ} (hln : l < n)
   let ι' : X ⟶ SmoothProjectiveScheme.mk X.obj.hom inferInstance hpX :=
     SmoothProjectiveScheme.homMk (𝟙 _) (Category.id_comp _)
   have e1 : (flagTowerIso l n X' hln).hom ≫ (towerB l n X').2 ≫ X.obj.hom =
-      (towerA l n X').2 ≫ (Grassmannian.schemeOver.over l n X').hom ≫ X.obj.hom := by
+      (towerA l n X').2 ≫ (AlgebraicGeometry.Grassmannian.schemeOver.over l n X').hom ≫ X.obj.hom := by
     rw [← Category.assoc, flagTowerIso_hom_comp]
     exact Category.assoc _ _ _
   have e2 : (flagTowerIso l n X' hln).inv ≫ (towerA l n X').2 ≫
-      (Grassmannian.schemeOver.over l n X').hom ≫ X.obj.hom = (towerB l n X').2 ≫ X.obj.hom := by
+      (AlgebraicGeometry.Grassmannian.schemeOver.over l n X').hom ≫ X.obj.hom = (towerB l n X').2 ≫ X.obj.hom := by
     rw [← e1, Iso.inv_hom_id_assoc]
   let ψ : A ⟶ B := SmoothProjectiveScheme.homMk (flagTowerIso l n X' hln).hom e1
   let ψ' : B ⟶ A := SmoothProjectiveScheme.homMk (flagTowerIso l n X' hln).inv e2
@@ -192,16 +192,16 @@ theorem pushforwardCompatible_fst_grassmannian {l n : ℕ} (hln : l < n)
       (rank_freeModule n X') (Nat.sub_le n l) hX.relativeDimension
     exact ⟨e, hY.nonempty.elim fun y ↦ ⟨ψ.hom.left y⟩, he⟩
   refine WeilData.PushforwardCompatible.of_comp (fun d c hP hX ↦ ?_) hu huv
-  have hGX : RelativeDimension sG d :=
+  have hGX : AlgebraicGeometry.RelativeDimension sG d :=
     relativeDimension_of_hom_of_inv _ _ (grassmannianOverHom_inv X l n)
       (grassmannianOverInv_hom X l n) hP.relativeDimension
   obtain ⟨e, he⟩ := exists_relativeDimension_towerObj sG hpG (n - l)
     (universalQuotient l n X').target (n - l) (rank_universalQuotient l n X') le_rfl hGX
-  have hP' : LocallyOfFiniteType (prod X G).obj.hom := inferInstance
+  have hP' : LocallyOfFiniteType (WeilCohomology.SmoothProjectiveScheme.prod X G).obj.hom := inferInstance
   have hA' : LocallyOfFiniteType A.obj.hom := inferInstance
   exact ⟨e, he, fun p q h ↦ equidimensionalPushforward_surjective _ he hP.relativeDimension p q h
     (@properChowPushforward_towerA_productGrassmannian_surjective k _ X l n (fieldChowSituation k)
-      (prod X G).obj.hom hP' A.obj.hom hA' (Over.w (hA ≫ grassmannianOverHom X l n).hom) _)⟩
+      (WeilCohomology.SmoothProjectiveScheme.prod X G).obj.hom hP' A.obj.hom hA' (Over.w (hA ≫ grassmannianOverHom X l n).hom) _)⟩
 
 end WeilChernData
 

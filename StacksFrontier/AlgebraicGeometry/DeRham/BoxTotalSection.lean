@@ -118,7 +118,7 @@ differential operators; no identification of two tensorators is involved.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
+open _root_.Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
 
 universe u
 
@@ -135,17 +135,17 @@ section says explicitly that, contrary to a later section, the nonderived produc
 @[stacks 0G4A "the display `F ⊠ G = p^*F ⊗_{O_{X ×_S Y}} q^*G` that opens the section, including \
 that the tensor product is the nonderived one; the bifunctoriality of `⊠` is Tag 0G46, \
 `AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxProductFunctor`"]
-theorem boxProductObj_module (F : FiniteOrderDifferentialOperatorCategory a)
-    (G : FiniteOrderDifferentialOperatorCategory b) :
+theorem boxProductObj_module (F : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a)
+    (G : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) :
     (boxProductObj F G).module =
       (((Stacks.SheafOfModules.Tensor.sheafTensor
-          ⟨(((pullback a b).toRingedSpace)).presheaf, (((pullback a b).toRingedSpace)).IsSheaf⟩).obj
+          ⟨(((Limits.pullback a b).toRingedSpace)).presheaf, (((Limits.pullback a b).toRingedSpace)).IsSheaf⟩).obj
             (((Scheme.Modules.pullback (pullback.fst a b)).obj F.module))).obj
         (((Scheme.Modules.pullback (pullback.snd a b)).obj G.module))) :=
   rfl
 
-variable (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-  (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ)
+variable (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+  (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ)
 
 /-! ### The double complex `𝓕^i ⊠ 𝓖^j` -/
 
@@ -161,7 +161,7 @@ of finite-order differential operators on `X ×_S Y / S`.  No boundedness is nee
 double complex itself; its total complex, `Stacks.Cohomology.BoxKunneth.boxTotal`, needs both \
 factors strictly bounded below"]
 abbrev boxDoubleComplex :
-    HomologicalComplex₂ (FiniteOrderDifferentialOperatorCategory (pullback.fst a b ≫ a))
+    HomologicalComplex₂ (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory (pullback.fst a b ≫ a))
       (ComplexShape.up ℤ) (ComplexShape.up ℤ) :=
   (((boxProductCurried a b).mapBifunctorHomologicalComplex
     (ComplexShape.up ℤ) (ComplexShape.up ℤ)).obj K).obj L
@@ -234,7 +234,7 @@ of `X ×_S Y / S`. -/
 @[stacks 0G4A "the assertion that the differentials of `Tot(F^• ⊠ G^•)` are differential \
 operators of finite order on `X ×_S Y / S`"]
 theorem exists_isGlobalDiffOpOfOrder_boxTotal_d (n m : ℤ) :
-    ∃ k, DiffOp.IsGlobalDiffOpOfOrder (pullback.fst a b ≫ a).relativeStructureSheafMap k
+    ∃ k, DiffOp.IsGlobalDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (pullback.fst a b ≫ a)) k
       ((boxTotal a b K L n₁ n₂).d n m).val :=
   ((boxTotal a b K L n₁ n₂).d n m).property
 

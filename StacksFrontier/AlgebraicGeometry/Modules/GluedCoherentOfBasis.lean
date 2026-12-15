@@ -68,7 +68,7 @@ public theorem exists_coherent_glued_of_basisComparison {Y : Scheme.{u}} [IsLoca
       (s : Γ(N i, W k)), e k j m hj hm (e k i j hi hj s) = e k i m hi hm s) :
     ∃ (M : Y.Modules)
       (c : ∀ (i : ι) (V : Y.Opens), V ≤ U i → (Γ(M, V) ≃ₗ[Γ(Y, V)] Γ(N i, V))),
-      M.IsQuasicoherent ∧ _root_.SheafOfModules.IsCoherent M ∧
+      M.IsQuasicoherent ∧ Root.SheafOfModules.IsCoherent M ∧
         (∀ (i : ι) (V V' : Y.Opens) (hV : V ≤ U i) (h : V' ≤ V) (s : Γ(M, V)),
           c i V' (h.trans hV) (M.presheaf.map (homOfLE h).op s) =
             (N i).presheaf.map (homOfLE h).op (c i V hV s)) ∧

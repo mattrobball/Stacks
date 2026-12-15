@@ -54,6 +54,7 @@ right exactness of the tensor product, `lTensor_exact`, applied to
 * [Stacks Project, Tag 05PE](https://stacks.math.columbia.edu/tag/05PE)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -61,6 +62,7 @@ open scoped TensorProduct
 universe u v v' x
 
 namespace Module
+open scoped _root_.Module
 
 variable {A : Type u} [CommRing A] {M : Type v} {N : Type v'} [AddCommGroup M] [Module A M]
   [AddCommGroup N] [Module A N]
@@ -161,3 +163,4 @@ theorem bijective_rTensor_iff_map_kerCoeffIdeal_eq_bot [Module.Projective A M] {
 end Module
 
 end
+end Stacks

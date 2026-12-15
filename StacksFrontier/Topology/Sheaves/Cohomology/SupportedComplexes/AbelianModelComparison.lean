@@ -128,8 +128,8 @@ is not carried out here.  Nothing here mentions a Čech complex, a cokernel, a c
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -170,7 +170,7 @@ public def abelianPushHomologyIso (c : ℤ)
           ((derivedAbelianSupportedSectionsOnClosed X Z hZ).obj K)) :=
   letI := abelianClosedPushforward_preservesFiniteLimits X Z hZ
   letI := abelianClosedPushforward_preservesFiniteColimits X Z hZ
-  ((abelianClosedPushforward Z).mapDerivedCategoryHomologyFunctorIso c).app
+  ((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (abelianClosedPushforward Z) c)).app
     ((derivedAbelianSupportedSectionsOnClosed X Z hZ).obj K)
 
 /-- The comparison of [Stacks, Tag 0G74] part (2) on abelian sheaves is natural in the
@@ -189,7 +189,7 @@ public lemma abelianPushHomologyIso_hom_naturality (c : ℤ)
             ((derivedAbelianSupportedSectionsOnClosed X Z hZ).map g)) :=
   let := abelianClosedPushforward_preservesFiniteLimits X Z hZ
   let := abelianClosedPushforward_preservesFiniteColimits X Z hZ
-  ((abelianClosedPushforward Z).mapDerivedCategoryHomologyFunctorIso c).hom.naturality
+  ((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (abelianClosedPushforward Z) c)).hom.naturality
     ((derivedAbelianSupportedSectionsOnClosed X Z hZ).map g)
 
 /-- **[Stacks, Tag 0G74] part (2) for the exact direct image, as a natural isomorphism of

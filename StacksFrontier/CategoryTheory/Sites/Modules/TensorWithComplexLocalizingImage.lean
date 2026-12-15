@@ -27,15 +27,17 @@ triangulated subcategory of `D(O)` which is closed under direct sums and contain
 * [Stacks Project, Tag 0FQE](https://stacks.math.columbia.edu/tag/0FQE)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open DifferentialGradedModule
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u v w t s
 
@@ -120,7 +122,7 @@ theorem tensorWithComplexDerived_obj_mem_of_isTriangulated
 
 /-- The standard model of the derived category of `𝒪_Y`-modules on the site of opens of a scheme,
 the one on which `- ⊗_E^𝐋 K` is defined. -/
-abbrev schemeStandardDerivedCategory (Y : Scheme.{u}) :
+abbrev schemeStandardDerivedCategory (Y : AlgebraicGeometry.Scheme.{u}) :
     HasDerivedCategory.{u + 1} (SheafOfModules.{u} Y.ringCatSheaf) :=
   HasDerivedCategory.standard _
 
@@ -130,7 +132,7 @@ are quasi-coherent and supported on `T`. Then for every object `M` of `D(E, d)`,
 `(E, d) = Hom(K, K)`, the cohomology sheaves of `M ⊗_E^𝐋 K` are quasi-coherent and supported on
 `T`: the functor `- ⊗_E^𝐋 K` takes values in `D_{QCoh,T}(𝒪_Y)`. The derived category of
 `𝒪_Y`-modules is the standard model `schemeStandardDerivedCategory Y`. -/
-theorem tensorWithComplexDerived_obj_quasiCoherentSupported_scheme (Y : Scheme.{u}) (T : Set Y)
+theorem tensorWithComplexDerived_obj_quasiCoherentSupported_scheme (Y : AlgebraicGeometry.Scheme.{u}) (T : Set Y)
     (K : CochainComplex (ModO.{u, u, u, u}
       (Stacks.AlgebraicGeometry.ReflexiveModules.schemeRingedSite Y)) ℤ)
     (hK : @Stacks.Duality.quasiCoherentSupported Y T (schemeStandardDerivedCategory Y)
@@ -153,3 +155,4 @@ theorem tensorWithComplexDerived_obj_quasiCoherentSupported_scheme (Y : Scheme.{
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

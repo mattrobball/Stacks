@@ -43,6 +43,7 @@ the source's proof.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry.PolynomialRetract
 
 open Cardinal
@@ -183,3 +184,4 @@ theorem exists_evaluationPrime_mem_and_projectionKernel_localization_ne_bot
   exact hyLocal (by rwa [hbot, Ideal.mem_bot] at hymap)
 
 end AlgebraicGeometry.PolynomialRetract
+end Stacks

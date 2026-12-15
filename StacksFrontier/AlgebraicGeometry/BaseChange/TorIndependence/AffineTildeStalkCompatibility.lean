@@ -90,14 +90,16 @@ fit together, not a clause of any of them.
 * [Stacks Project, Tag 08DW](https://stacks.math.columbia.edu/tag/08DW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open scoped ChangeOfRings
 
 universe u uR uS uT w
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- **Extension of scalars applied to a morphism, on a doubly unital tensor, with the inner value
 named.** The three rings and both ring homomorphisms are binders, in the order
@@ -159,25 +161,26 @@ public theorem extendScalars2_comp4_eq_comp3 {R : Type uR} {S : Type uS} {T : Ty
 end ModuleCat
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.ModuleSkyscraper
 
-variable (A : CommRingCat.{u}) (y : (Spec A).carrier) (M : ModuleCat.{u} A)
+variable (A : CommRingCat.{u}) (y : (AlgebraicGeometry.Spec A).carrier) (M : ModuleCat.{u} A)
 
 /-- **Stacks 01HV read backwards on a unital tensor.** The inverse of
 `AlgebraicGeometry.tildeModulesStalkIso` carries `1 ⊗ m` to the germ at `y` of the global section
 of `M̃` attached to `m`. -/
 public theorem tildeModulesStalkIso_inv_app_one_tmul (m : M) :
     ((tildeModulesStalkIso A y).inv.app M).hom
-        ((1 : ToType ((Spec A).presheaf.stalk y)) ⊗ₜ[A, specGermRingHom A y] m) =
-      (TopCat.Presheaf.germ ((tilde.functor A).obj M).val.presheaf ⊤ y trivial).hom
-        ((tilde.toOpen M ⊤).hom m) :=
+        ((1 : ToType ((AlgebraicGeometry.Spec A).presheaf.stalk y)) ⊗ₜ[A, specGermRingHom A y] m) =
+      (TopCat.Presheaf.germ ((AlgebraicGeometry.tilde.functor A).obj M).val.presheaf ⊤ y trivial).hom
+        ((AlgebraicGeometry.tilde.toOpen M ⊤).hom m) :=
   Eq.trans
     (congrArg (((tildeModulesStalkIso A y).inv.app M).hom)
       (tildeModulesStalkIso_hom_app_germ_toOpen A y M m).symm)
     (congr($((tildeModulesStalkIso A y).hom_inv_id_app M).hom
-      ((TopCat.Presheaf.germ ((tilde.functor A).obj M).val.presheaf ⊤ y trivial).hom
-        ((tilde.toOpen M ⊤).hom m))))
+      ((TopCat.Presheaf.germ ((AlgebraicGeometry.tilde.functor A).obj M).val.presheaf ⊤ y trivial).hom
+        ((AlgebraicGeometry.tilde.toOpen M ⊤).hom m))))
 
 /-- **Stacks 01HV, 01I9 and 0098 agree at a module.** For a ring homomorphism `c : A ⟶ A'`, a
 point `y` of `Spec A'` with image `x` in `Spec A` and an `A`-module `M`, the identification
@@ -193,38 +196,38 @@ Both sides are morphisms out of the value of a composite of two extension-of-sca
 they are determined by their value on `1 ⊗ (1 ⊗ m)`; `ModuleCat.extendScalars2_comp4_eq_comp3`
 chases each side there, one factor at a time. -/
 public theorem affineTildeStalkCompatibility {A A' : CommRingCat.{u}} (c : A ⟶ A')
-    (y : (Spec A').carrier) (M : ModuleCat.{u} A) :
-    (ModuleCat.extendScalars.{u, u, u} ((Spec.map c).stalkMap y).hom).map
-          ((tildeModulesStalkIso A ((Spec.map c).base y)).inv.app M) ≫
-        (pullbackStalkIso (Spec.map c) y).hom.app ((tilde.functor A).obj M) ≫
-        (modulesStalkFunctor (Spec A') y).map ((pullbackTildeIso A A' c).hom.app M) ≫
+    (y : (AlgebraicGeometry.Spec A').carrier) (M : ModuleCat.{u} A) :
+    (ModuleCat.extendScalars.{u, u, u} ((AlgebraicGeometry.Spec.map c).stalkMap y).hom).map
+          ((tildeModulesStalkIso A ((AlgebraicGeometry.Spec.map c).base y)).inv.app M) ≫
+        (pullbackStalkIso (AlgebraicGeometry.Spec.map c) y).hom.app ((AlgebraicGeometry.tilde.functor A).obj M) ≫
+        (modulesStalkFunctor (AlgebraicGeometry.Spec A') y).map ((pullbackTildeIso A A' c).hom.app M) ≫
         (tildeModulesStalkIso A' y).hom.app ((ModuleCat.extendScalars.{u, u, u} c.hom).obj M) =
-      (ModuleCat.extendScalarsComp.{u, u} (specGermRingHom A ((Spec.map c).base y))
-            ((Spec.map c).stalkMap y).hom).inv.app M ≫
+      (ModuleCat.extendScalarsComp.{u, u} (specGermRingHom A ((AlgebraicGeometry.Spec.map c).base y))
+            ((AlgebraicGeometry.Spec.map c).stalkMap y).hom).inv.app M ≫
         (ModuleCat.extendScalarsFunctorCongr.{u} (specGermRingHom_stalkMap c y)).hom.app M ≫
         (ModuleCat.extendScalarsComp.{u, u} c.hom (specGermRingHom A' y)).hom.app M :=
-  ModuleCat.extendScalars2_comp4_eq_comp3 (specGermRingHom A ((Spec.map c).base y))
-    ((Spec.map c).stalkMap y).hom _ _ _ _ _ _ _ _ _ _ _ _ _
+  ModuleCat.extendScalars2_comp4_eq_comp3 (specGermRingHom A ((AlgebraicGeometry.Spec.map c).base y))
+    ((AlgebraicGeometry.Spec.map c).stalkMap y).hom _ _ _ _ _ _ _ _ _ _ _ _ _
     (fun m => ModuleCat.extendScalars_map_one_tmul_one_tmul_of_eq
-      (specGermRingHom A ((Spec.map c).base y)) ((Spec.map c).stalkMap y).hom
-      ((tildeModulesStalkIso A ((Spec.map c).base y)).inv.app M) m _
-      (tildeModulesStalkIso_inv_app_one_tmul A ((Spec.map c).base y) M m))
-    (fun m => pullbackStalkIso_hom_app_one_tmul_germ (Spec.map c) y ((tilde.functor A).obj M) ⊤
-      trivial ((tilde.toOpen M ⊤).hom m))
+      (specGermRingHom A ((AlgebraicGeometry.Spec.map c).base y)) ((AlgebraicGeometry.Spec.map c).stalkMap y).hom
+      ((tildeModulesStalkIso A ((AlgebraicGeometry.Spec.map c).base y)).inv.app M) m _
+      (tildeModulesStalkIso_inv_app_one_tmul A ((AlgebraicGeometry.Spec.map c).base y) M m))
+    (fun m => pullbackStalkIso_hom_app_one_tmul_germ (AlgebraicGeometry.Spec.map c) y ((AlgebraicGeometry.tilde.functor A).obj M) ⊤
+      trivial ((AlgebraicGeometry.tilde.toOpen M ⊤).hom m))
     (fun m => Eq.trans
       (Stacks.Algebraization.modulesStalkFunctor_map_germ ((pullbackTildeIso A A' c).hom.app M) y
-        ((Spec.map c) ⁻¹ᵁ ⊤) trivial
-        ((((Scheme.Modules.pullbackPushforwardAdjunction (Spec.map c)).unit.app
-          ((tilde.functor A).obj M)).val.app (op ⊤)).hom ((tilde.toOpen M ⊤).hom m)))
+        ((AlgebraicGeometry.Spec.map c) ⁻¹ᵁ ⊤) trivial
+        ((((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (AlgebraicGeometry.Spec.map c)).unit.app
+          ((AlgebraicGeometry.tilde.functor A).obj M)).val.app (op ⊤)).hom ((AlgebraicGeometry.tilde.toOpen M ⊤).hom m)))
       (congrArg
-        (fun t => (((tilde.functor A').obj
+        (fun t => (((AlgebraicGeometry.tilde.functor A').obj
             ((ModuleCat.extendScalars.{u, u, u} c.hom).obj M)).presheaf.germ ⊤ y trivial).hom t)
         (pullbackTildeIso_hom_app_unit_toOpen A A' c M m)))
     (fun m => tildeModulesStalkIso_hom_app_germ_toOpen A' y
       ((ModuleCat.extendScalars.{u, u, u} c.hom).obj M) ((1 : A') ⊗ₜ[A, c.hom] m))
     (fun m => by
-      have h := MilnorPatching.comp_inv_tmul (specGermRingHom A ((Spec.map c).base y))
-        ((Spec.map c).stalkMap y).hom M 1 1 m
+      have h := MilnorPatching.comp_inv_tmul (specGermRingHom A ((AlgebraicGeometry.Spec.map c).base y))
+        ((AlgebraicGeometry.Spec.map c).stalkMap y).hom M 1 1 m
       simp only [map_one, one_mul] at h
       exact h)
     (fun m => ModuleCat.extendScalarsFunctorCongr_hom_app_one_tmul
@@ -234,3 +237,4 @@ public theorem affineTildeStalkCompatibility {A A' : CommRingCat.{u}} (c : A ⟶
 end AlgebraicGeometry
 
 end
+end Stacks

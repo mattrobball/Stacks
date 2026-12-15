@@ -12,9 +12,10 @@ Declarations built on `StacksFrontier.RingTheory.Dualizing.DerivedHomothety.Coex
 * `exists_quasiIso_homothety_derivedHom_shift`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open StacksDraft.DerivedHom
 
 attribute [local instance] HasDerivedCategory.standard
@@ -115,3 +116,4 @@ end Perfect07VI
 end Dualizing
 
 end
+end Stacks

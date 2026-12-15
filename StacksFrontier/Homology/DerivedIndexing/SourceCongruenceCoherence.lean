@@ -157,7 +157,7 @@ theorem singleCompDerivedCompHomologyIsoRightDerived_sourceCongr
     (n : ℕ) :
     Stacks.DerivedFunctor.singleCompDerivedCompHomologyIsoRightDerived S R α hres n =
       Stacks.DerivedFunctor.singleCompDerivedCompHomologyIsoRightDerived S' R α' hres n ≪≫
-        Functor.rightDerivedIsoOfNatIso e n :=
+        CategoryTheory.Functor.rightDerivedIsoOfNatIso e n :=
   Iso.ext (NatTrans.ext (funext fun X =>
     singleCompDerivedCompHomologyIsoRightDerived_sourceCongr_app S' S e R α' α hres hα n X))
 

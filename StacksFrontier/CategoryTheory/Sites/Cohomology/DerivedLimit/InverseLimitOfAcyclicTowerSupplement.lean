@@ -39,7 +39,7 @@ Declarations extending the module above, kept in their own module.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.Stacks.AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open Opposite
 
 universe u v w z g
@@ -85,7 +85,7 @@ is a product of the `Mₙ` placed in degree zero in the derived category: the or
 sheaves is the derived product. -/
 theorem preservesLimit_singleFunctor_of_acyclic_cover
     (M : ℕ → SheafOfModules.{z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-    (B : ObjectProperty X.C) (hB : X.J.HasEnoughObjects B)
+    (B : ObjectProperty X.C) (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects X.J B))
     (hcoh : ∀ U, B U →
       letI : (SheafOfModules.evaluation.{z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
           (op U)).Additive :=

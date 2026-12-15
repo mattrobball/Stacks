@@ -57,18 +57,20 @@ sheaf of rings on an open subspace and modules on the restricted ringed space.
 * [Stacks Project, Lemma 20.46.12 (08DN)](https://stacks.math.columbia.edu/tag/08DN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace StrictlyPerfect
 
 attribute [local instance] AlgebraicGeometry.RingedSpace.overToRestricted_additive
   AlgebraicGeometry.RingedSpace.overToRestricted_isEquivalence
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 universe u d
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- A direct summand of a finite free `𝒪_X`-module is a retract of a free sheaf of modules on a
 finite index type. -/
@@ -101,7 +103,7 @@ theorem nonempty_isColimit_cokernelCofork_homologyπ
 
 /-- Restricting a module to `X|_U` and identifying the result back with a module on the slice
 site over `U` gives the restriction of the module to that slice site. -/
-def overEquivRestrictedUnitIso (X : RingedSpace.{u, u}) (U : Opens X.carrier)
+def overEquivRestrictedUnitIso (X : AlgebraicGeometry.RingedSpace.{u, u}) (U : Opens X.carrier)
     (M : OXMod.{u, u} X) :
     (PseudoCoherence.sheafOfModulesEquivRestrict X U).inverse.obj
         ((restrictModules X U).obj M) ≅ M.over U :=
@@ -109,7 +111,7 @@ def overEquivRestrictedUnitIso (X : RingedSpace.{u, u}) (U : Opens X.carrier)
 
 /-- The identification of modules on the slice site with modules on the restricted space sends
 the structure sheaf to the structure sheaf. -/
-def overEquivRestrictedUnitModuleIso (X : RingedSpace.{u, u}) (U : Opens X.carrier) :
+def overEquivRestrictedUnitModuleIso (X : AlgebraicGeometry.RingedSpace.{u, u}) (U : Opens X.carrier) :
     SheafOfModules.unit ((structureSheafOfRings X).over U) ≅
       (PseudoCoherence.sheafOfModulesEquivRestrict X U).inverse.obj
         (structureModule (X.restrict U.isOpenEmbedding)) :=
@@ -138,3 +140,4 @@ theorem coversTop_of_mem (V : X.carrier → Opens X.carrier) (hV : ∀ x, x ∈ 
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

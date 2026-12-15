@@ -58,15 +58,17 @@ identification of the two functors.
 * [Stacks Project, Tag 0D00](https://stacks.math.columbia.edu/tag/0D00)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -118,8 +120,8 @@ takes as the hypothesis `hchart`, is supplied here from
 theorem isFinitePresentationOnSite_pushforwardStructureSheaf_hilbertFamily_unconditional
     (f : X ⟶ Y) (hf : IsFinitePresentation B S hS f.hom) (T : SchemesOverPresheaf B S hS Y)
     (z : HilbertFamily f T) :
-    (pushforwardStructureSheaf B S hS (schemeBaseChangeSpace f T)
-      ⟨z.Z, z.closed⟩).IsFinitePresentationOnSite :=
+    (SheafOfModules.IsFinitePresentationOnSite (pushforwardStructureSheaf B S hS (schemeBaseChangeSpace f T)
+      ⟨z.Z, z.closed⟩)) :=
   isFinitePresentationOnSite_pushforwardStructureSheaf_of_isFinitePresentation B S hS
     (schemeBaseChangeSpace f T) ⟨z.Z, z.closed⟩
     (ObjectProperty.homMk (pullback.snd f.hom T.hom) :
@@ -146,18 +148,18 @@ theorem isFinitePresentationOnSite_pushforwardStructureSheaf_hilbertFamily (f : 
     (z : HilbertFamily f T)
     (hchart : ∀ (V : BigFppfOver B S hS) (b : yoneda.obj V ⟶ schemeBaseChange f T),
       (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf b →
       (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf b →
       (SheafOfModules.IsFiniteTypeOnSite (kernelIdealSheaf B S hS
             (subspaceInclusion B S hS (schemeBaseChangeSpace f T)
               ⟨z.Z, z.closed⟩)).toSheafOfModules ↔
         ∀ A : ((BigFppfOver.toScheme B S hS).obj V).affineOpens,
           (((BigFppfOver.toScheme B S hS).map (z.closed.2.rep.snd b)).ker.ideal A).FG)) :
-    (pushforwardStructureSheaf B S hS (schemeBaseChangeSpace f T)
-      ⟨z.Z, z.closed⟩).IsFinitePresentationOnSite :=
+    (SheafOfModules.IsFinitePresentationOnSite (pushforwardStructureSheaf B S hS (schemeBaseChangeSpace f T)
+      ⟨z.Z, z.closed⟩)) :=
   isFinitePresentationOnSite_pushforwardStructureSheaf_of_isFinitePresentation B S hS
     (schemeBaseChangeSpace f T) ⟨z.Z, z.closed⟩
     (ObjectProperty.homMk (pullback.snd f.hom T.hom) :
@@ -167,3 +169,4 @@ theorem isFinitePresentationOnSite_pushforwardStructureSheaf_hilbertFamily (f : 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

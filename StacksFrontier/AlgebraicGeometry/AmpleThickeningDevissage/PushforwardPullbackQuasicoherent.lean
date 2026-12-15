@@ -81,7 +81,7 @@ family of modules, and the attributes for those sit where they are proved.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.RingedSpace Stacks.RelativeSpec
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace Stacks.RelativeSpec
 
 universe u
 
@@ -161,13 +161,13 @@ At an invertible `L` the pieces are the tensor powers `L^{⊗ m}`
 theorem isQuasicoherent_gradedAlgebraSheaf_pushforwardPullback_symmetricAlgebra
     [IsClosedImmersion v] (L : X.Modules) [L.IsQuasicoherent] :
     AlgebraSheaf.IsQuasicoherent (gradedAlgebraSheaf X
-      (pushforwardPullbackGradedAlgebra v (Scheme.Modules.symmetricAlgebra X L))
-      (pushforwardPullbackGradedAlgebra_mul_comm v (Scheme.Modules.symmetricAlgebra X L)
-        (Scheme.Modules.symmetricAlgebra_mul_comm X L))) :=
-  isQuasicoherent_gradedAlgebraSheaf_pushforwardPullback v (Scheme.Modules.symmetricAlgebra X L)
-    (Scheme.Modules.symmetricAlgebra_mul_comm X L)
-    (fun n => Scheme.Modules.isQuasicoherent_symmetricAlgebra_piece X L n)
-    (fun n hn => Scheme.Modules.isZero_symmetricAlgebra_piece X L n hn)
+      (pushforwardPullbackGradedAlgebra v (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X L))
+      (pushforwardPullbackGradedAlgebra_mul_comm v (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X L)
+        (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra_mul_comm X L))) :=
+  isQuasicoherent_gradedAlgebraSheaf_pushforwardPullback v (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X L)
+    (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra_mul_comm X L)
+    (fun n => AlgebraicGeometry.Scheme.Modules.isQuasicoherent_symmetricAlgebra_piece X L n)
+    (fun n hn => AlgebraicGeometry.Scheme.Modules.isZero_symmetricAlgebra_piece X L n hn)
 
 end Stacks.AmpleThickeningDevissage
 

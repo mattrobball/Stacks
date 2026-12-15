@@ -47,11 +47,13 @@ connected étale covers which are reducible.
 
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace Topology
+open scoped _root_.Topology
 
 /-- **A point lying on exactly one of finitely many irreducible components has an open
 neighbourhood inside that component**: the complement of the union of the other components. -/
@@ -107,15 +109,16 @@ public theorem irreducibleSpace_of_connectedSpace_of_forall_exists_isIrreducible
 end Topology
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A generic point of an irreducible component of a scheme étale over an irreducible scheme
 lies over the generic point.** An étale morphism is generalizing, so the generic point of the base
 lifts to a generalization of the point, which is the point itself by maximality. -/
 @[ega "IV 18.10.6" "(i), (ii)"]
-public theorem map_eq_genericPoint_of_mem_irreducibleComponents {W X : Scheme.{u}} (f : W ⟶ X)
-    [Flat f] [IrreducibleSpace X] {Z : Set W} (hZ : Z ∈ irreducibleComponents W) {ξ : W}
+public theorem map_eq_genericPoint_of_mem_irreducibleComponents {W X : AlgebraicGeometry.Scheme.{u}} (f : W ⟶ X)
+    [AlgebraicGeometry.Flat f] [IrreducibleSpace X] {Z : Set W} (hZ : Z ∈ irreducibleComponents W) {ξ : W}
     (hξ : IsGenericPoint ξ Z) : f.base ξ = genericPoint X := by
-  obtain ⟨ξ', hξ'ξ, hfξ'⟩ := Flat.generalizingMap f (genericPoint_specializes (f.base ξ))
+  obtain ⟨ξ', hξ'ξ, hfξ'⟩ := AlgebraicGeometry.Flat.generalizingMap f (genericPoint_specializes (f.base ξ))
   have hξ'Z : ξ' ∈ Z := Topology.subset_of_mem_closure_of_isGenericPoint hZ hξ
     isIrreducible_singleton hξ'ξ.mem_closure rfl
   have : ξ' = ξ := (hξ'ξ.antisymm (hξ.specializes hξ'Z)).eq
@@ -125,10 +128,10 @@ public theorem map_eq_genericPoint_of_mem_irreducibleComponents {W X : Scheme.{u
 components**: their generic points lie over the generic point of the base, and the fibre over it
 of a quasi-compact locally quasi-finite morphism is finite. -/
 @[sga "7 VIII 5.2" "special case"]
-public theorem finite_irreducibleComponents_of_etale_of_quasiCompact {W X : Scheme.{u}}
-    (f : W ⟶ X) [Etale f] [QuasiCompact f] [IrreducibleSpace X] :
+public theorem finite_irreducibleComponents_of_etale_of_quasiCompact {W X : AlgebraicGeometry.Scheme.{u}}
+    (f : W ⟶ X) [AlgebraicGeometry.Etale f] [AlgebraicGeometry.QuasiCompact f] [IrreducibleSpace X] :
     (irreducibleComponents W).Finite := by
-  have : LocallyQuasiFinite f := (locallyQuasiFinite_of_etale f).2
+  have : AlgebraicGeometry.LocallyQuasiFinite f := (locallyQuasiFinite_of_etale f).2
   have hfin := f.finite_preimage_singleton (genericPoint X)
   have hgen : ∀ Z ∈ irreducibleComponents W, ∃ ξ : W, IsGenericPoint ξ Z := fun Z hZ ↦
     QuasiSober.sober hZ.1 (isClosed_of_mem_irreducibleComponents Z hZ)
@@ -147,22 +150,22 @@ public theorem finite_irreducibleComponents_of_etale_of_quasiCompact {W X : Sche
 irreducible**: every point has an irreducible open neighbourhood. -/
 @[sga "3 X 5.14.0" "partial"]
 public theorem exists_isOpen_isPreirreducible_of_etale_of_isGeometricallyUnibranch
-    {W X : Scheme.{u}} (f : W ⟶ X) [Etale f] [IrreducibleSpace X]
+    {W X : AlgebraicGeometry.Scheme.{u}} (f : W ⟶ X) [AlgebraicGeometry.Etale f] [IrreducibleSpace X]
     (hX : IsGeometricallyUnibranch X) (w : W) :
     ∃ U : Set W, IsOpen U ∧ w ∈ U ∧ IsPreirreducible U := by
   obtain ⟨X₀, hX₀, hwX₀, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := X) (x := f.base w) (U := ⊤) (by simp)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := X) (x := f.base w) (U := ⊤) (by simp)
   obtain ⟨W₀, hW₀, hwW₀, hW₀le⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := W) (x := w) (U := f ⁻¹ᵁ X₀) hwX₀
-  have : IsAffine W₀ := hW₀
-  have : IsAffine X₀ := hX₀
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := W) (x := w) (U := f ⁻¹ᵁ X₀) hwX₀
+  have : AlgebraicGeometry.IsAffine W₀ := hW₀
+  have : AlgebraicGeometry.IsAffine X₀ := hX₀
   have : IrreducibleSpace X₀ := Subtype.irreducibleSpace
     ⟨⟨f.base w, hwX₀⟩, (IrreducibleSpace.isIrreducible_univ X).2.open_subset X₀.is_open'
       (Set.subset_univ _)⟩
-  have : Etale (f.resLE X₀ W₀ hW₀le) :=
-    MorphismProperty.of_postcomp @Etale (W' := @Etale) (f.resLE X₀ W₀ hW₀le) X₀.ι
-      (inferInstanceAs (Etale X₀.ι))
-      ((Scheme.Hom.resLE_comp_ι f hW₀le).symm ▸ inferInstanceAs (Etale (W₀.ι ≫ f)))
+  have : AlgebraicGeometry.Etale (f.resLE X₀ W₀ hW₀le) :=
+    MorphismProperty.of_postcomp @AlgebraicGeometry.Etale (W' := @AlgebraicGeometry.Etale) (f.resLE X₀ W₀ hW₀le) X₀.ι
+      (inferInstanceAs (AlgebraicGeometry.Etale X₀.ι))
+      ((AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hW₀le).symm ▸ inferInstanceAs (AlgebraicGeometry.Etale (W₀.ι ≫ f)))
   let N : EtaleNeighborhood X (f.base w) :=
     { scheme := W₀
       point := ⟨w, hwW₀⟩
@@ -179,10 +182,11 @@ public theorem exists_isOpen_isPreirreducible_of_etale_of_isGeometricallyUnibran
 /-- **A connected scheme étale over an irreducible, geometrically unibranch scheme is
 irreducible.** -/
 @[sga "3 X 5.14.0" "partial", sga "7 XVIII 6.1.5" "more general"]
-public theorem irreducibleSpace_of_etale_of_isGeometricallyUnibranch {W X : Scheme.{u}}
-    (f : W ⟶ X) [Etale f] [IrreducibleSpace X] (hX : IsGeometricallyUnibranch X)
+public theorem irreducibleSpace_of_etale_of_isGeometricallyUnibranch {W X : AlgebraicGeometry.Scheme.{u}}
+    (f : W ⟶ X) [AlgebraicGeometry.Etale f] [IrreducibleSpace X] (hX : IsGeometricallyUnibranch X)
     [ConnectedSpace W] : IrreducibleSpace W :=
   Topology.irreducibleSpace_of_connectedSpace_of_forall_exists_isIrreducible
     (exists_isOpen_isPreirreducible_of_etale_of_isGeometricallyUnibranch f hX)
 
 end AlgebraicGeometry
+end Stacks

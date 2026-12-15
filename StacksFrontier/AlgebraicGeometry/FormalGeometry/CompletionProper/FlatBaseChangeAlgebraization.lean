@@ -154,7 +154,7 @@ open scoped AlgebraicGeometry TensorProduct
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 /-! The zero morphism out of a sheaf of modules presented without
 `AlgebraicGeometry.Scheme.Modules` is supplied by this `local instance`, reactivated here rather
@@ -301,7 +301,7 @@ public def coherentIdealPowerTorsionPullback {X Y : Scheme.{u}} [IsLocallyNoethe
   ObjectProperty.lift _ (ObjectProperty.ι _ ⋙ Scheme.Modules.pullback f)
     (fun M => by
       obtain ⟨n, hcoh, hann⟩ := M.property
-      have : M.obj.IsCoherent := hcoh
+      have : (Root.SheafOfModules.IsCoherent M.obj) := hcoh
       exact ⟨n, AlgebraicGeometry.isCoherent_pullback f M.obj,
         Stacks.Coherent.idealPowerMultiple_eq_bot_pullback f J (n + 1) M.obj hann⟩)
 
@@ -389,15 +389,15 @@ module.** The level-`n` target is `π_*(𝓕 / ℐ ⁿ⁺¹𝓕)`, which is cohe
 (Stacks 02O5) and annihilated by `𝒥 ⁿ⁺¹` by
 `Stacks.Algebraization.idealPowerMultiple_eq_bot_pushforward`. -/
 public theorem coherentIdealPowerTorsion_pushforward_idealPowerQuotient {X Y : Scheme.{u}}
-    [IsNoetherian X] [IsNoetherian Y] (f : X ⟶ Y) [IsProper f] (J : Y.IdealSheafData) (n : ℕ)
+    [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y) [IsProper f] (J : Y.IdealSheafData) (n : ℕ)
     (F : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf) :
     Stacks.Coherent.coherentIdealPowerTorsion J
       ((Scheme.Modules.pushforward f).obj
         (idealPowerQuotient (J.comap f) (n + 1) F.obj)) := by
-  have : F.obj.IsCoherent := F.property
+  have : (Root.SheafOfModules.IsCoherent F.obj) := F.property
   obtain ⟨hcoh, hann⟩ :=
     Stacks.Coherent.coherentAnnihilatedBy_idealPowerQuotient (J.comap f) n F.obj F.property
-  have : (idealPowerQuotient (J.comap f) (n + 1) F.obj).IsCoherent := hcoh
+  have : (Root.SheafOfModules.IsCoherent (idealPowerQuotient (J.comap f) (n + 1) F.obj)) := hcoh
   exact ⟨n, AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f _,
     idealPowerMultiple_eq_bot_pushforward f J (n + 1) _ hann⟩
 
@@ -412,7 +412,7 @@ along `Spec B ^∧ ⟶ Spec B` is injective on morphisms between such modules
 (`Stacks.Algebraization.pullback_map_injective_of_coherentIdealPowerTorsion`). -/
 public theorem isDirectImageCharacterized_of_pullback_adicCompletionSpecMap (B : Type u)
     [CommRing B] [IsNoetherianRing B] (J : Ideal B)
-    {X' : Scheme.{u}} [IsNoetherian X'] (π : X' ⟶ Spec (.of B)) [IsProper π]
+    {X' : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X'] (π : X' ⟶ Spec (.of B)) [IsProper π]
     (𝓕 : AlgebraicGeometry.SheafOfModules.CoherentModules X'.ringCatSheaf)
     (G : Stacks.Coherent.CoherentAdicSystems (adicIdealSheaf B J))
     (β : (Stacks.Coherent.coherentAdicPullback π (adicIdealSheaf B J)).obj G ≅
@@ -462,7 +462,7 @@ ideal sheaf a binder constrained to equal `Stacks.Cohomology.FormalFunctions.bas
 so that it can be applied at an ideal sheaf arising as the inverse image of another one. -/
 public theorem exists_isDirectImageCharacterized_isKernelCokernel_of_eq_baseIdealSheaf
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A]
-    {X' X : Scheme.{u}} [IsNoetherian X'] [IsNoetherian X]
+    {X' X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X'] [AlgebraicGeometry.IsNoetherian X]
     (f : X ⟶ Spec (.of A)) (π : X' ⟶ X) [IsProper π] [IsProper f] [IsAffine X]
     (𝒥 : X.IdealSheafData)
     (h𝒥 : 𝒥 = Stacks.Cohomology.FormalFunctions.baseIdealSheaf A I f)
@@ -506,7 +506,7 @@ No `stacks` attribute is attached: the affine-base form of Stacks 088B is alread
 and this is that statement at a particular base, not coverage of a further part of the source. -/
 public theorem exists_isDirectImageCharacterized_isKernelCokernel_adicCompletionBase
     (B : Type u) [CommRing B] [IsNoetherianRing B] (J : Ideal B)
-    {X' : Scheme.{u}} [IsNoetherian X']
+    {X' : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X']
     (π : X' ⟶ Spec (.of (AdicCompletion J B))) [IsProper π]
     (𝒦 : (Spec (.of (AdicCompletion J B))).IdealSheafData)
     (𝓕 : AlgebraicGeometry.SheafOfModules.CoherentModules X'.ringCatSheaf)
@@ -655,7 +655,7 @@ the compatibility of that comparison with the quotient maps that `δ` and `γ` a
 geometry, not the commutative algebra, is what remains. -/
 public theorem exists_isDirectImageCharacterized_of_adicCompletionPullback
     (B : Type u) [CommRing B] [IsNoetherianRing B] (J : Ideal B)
-    {X' : Scheme.{u}} [IsNoetherian X'] (π : X' ⟶ Spec (.of B)) [IsProper π]
+    {X' : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X'] (π : X' ⟶ Spec (.of B)) [IsProper π]
     (𝓕 : AlgebraicGeometry.SheafOfModules.CoherentModules X'.ringCatSheaf)
     (G : CoherentAdicSystems (adicIdealSheaf B J))
     (β : (coherentAdicPullback π (adicIdealSheaf B J)).obj G ≅
@@ -729,12 +729,12 @@ is the torsion-submodule clause of More on Algebra 05EC
 levelwise kernels and cokernels, which is a separate assembly. -/
 public theorem exists_isDirectImageCharacterized_of_baseChangeComparison
     (B : Type u) [CommRing B] [IsNoetherianRing B] (J : Ideal B)
-    {X' : Scheme.{u}} [IsNoetherian X'] (π : X' ⟶ Spec (.of B)) [IsProper π]
+    {X' : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X'] (π : X' ⟶ Spec (.of B)) [IsProper π]
     (𝓕 : AlgebraicGeometry.SheafOfModules.CoherentModules X'.ringCatSheaf)
     (G : CoherentAdicSystems (adicIdealSheaf B J))
     (β : (coherentAdicPullback π (adicIdealSheaf B J)).obj G ≅
       (completionFunctor X' ((adicIdealSheaf B J).comap π)).obj 𝓕)
-    {X'' : Scheme.{u}} [IsNoetherian X'']
+    {X'' : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X'']
     (π' : X'' ⟶ Spec (.of (AdicCompletion J B))) [IsProper π']
     (𝓕' : AlgebraicGeometry.SheafOfModules.CoherentModules X''.ringCatSheaf)
     (β' : (coherentAdicPullback π'

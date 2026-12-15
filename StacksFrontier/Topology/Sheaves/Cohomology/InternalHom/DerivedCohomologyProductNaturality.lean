@@ -454,7 +454,7 @@ theorem kFlatTensorHomology_naturality_derived
           (derivedTensorMap Rc γ δ) := by
     refine Square.map_eq_map_comp
       (DerivedCategory.homologyFunctor (StructureSheafModules Rc) (i + j)) ?_
-    rw (transparency := .default) [RingedSite.derivedTensorMap_comp, hsg, hth]
+    rw (transparency := .default) [AlgebraicGeometry.RingedSite.derivedTensorMap_comp, hsg, hth]
   exact Square.of_isIso_edge
     ((DerivedCategory.homologyFunctor (StructureSheafModules Rc) i).map
         (DerivedCategory.Q.map s) ⊗ₘ
@@ -504,8 +504,8 @@ theorem derivedTensorKFlatRepresentativeIso_inv
         derivedTensorMap Rc (kFlatRepresentativeIso Rc K).hom
           (kFlatRepresentativeIso Rc L).hom =
       𝟙 (((derivedTensor Rc).obj K).obj L) := by
-    rw (transparency := .default) [RingedSite.derivedTensorMap_comp, Iso.inv_hom_id,
-      Iso.inv_hom_id, RingedSite.derivedTensorMap_id]
+    rw (transparency := .default) [AlgebraicGeometry.RingedSite.derivedTensorMap_comp, Iso.inv_hom_id,
+      Iso.inv_hom_id, AlgebraicGeometry.RingedSite.derivedTensorMap_id]
   exact Square.iso_inv_eq _ _ hhom hid
 
 /-- **The cohomology product of a derived tensor product is the K-flat pairing of the chosen
@@ -593,8 +593,8 @@ theorem derivedCohomologyTensorProduct_naturality
           ((kFlatRepresentativeIso Rc L).hom ≫ l ≫ (kFlatRepresentativeIso Rc L').inv) ≫
         derivedTensorMap Rc (kFlatRepresentativeIso Rc K').hom
           (kFlatRepresentativeIso Rc L').hom := by
-    rw (transparency := .default) [RingedSite.derivedTensorMap_comp,
-      RingedSite.derivedTensorMap_comp,
+    rw (transparency := .default) [AlgebraicGeometry.RingedSite.derivedTensorMap_comp,
+      AlgebraicGeometry.RingedSite.derivedTensorMap_comp,
       Square.assoc_comp_inv_comp_hom (kFlatRepresentativeIso Rc K') k
         (kFlatRepresentativeIso Rc K).hom,
       Square.assoc_comp_inv_comp_hom (kFlatRepresentativeIso Rc L') l
@@ -615,8 +615,8 @@ theorem derivedCohomologyTensorProduct_naturality
 section ExtProduct
 
 variable (K L M : CochainComplex (StructureSheafModules Rc) ℤ)
-  [(RingedSite.sheafHomComplex (ringedSite Rc) L M).obj.IsKInjective]
-  [(RingedSite.sheafHomComplex (ringedSite Rc) K L).obj.IsKInjective]
+  [(AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) L M).obj.IsKInjective]
+  [(AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) K L).obj.IsKInjective]
 
 /-- **The composition product on Ext sheaves is the cycle-level composition pairing of internal
 Hom complexes.** For complexes `K`, `L`, `M` of `O_X`-modules the composition product
@@ -646,26 +646,26 @@ be invertible for the statement to hold, strict perfectness entering only when o
 it as an identification of the two products. -/
 theorem homologyComposition_strictlyPerfectHomComparison (i j : ℤ) :
     ((((DerivedCategory.homologyFunctorFactors (StructureSheafModules Rc) i).app
-            (RingedSite.sheafHomComplex (ringedSite Rc) L M).obj) ⊗ᵢ
+            (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) L M).obj) ⊗ᵢ
           ((DerivedCategory.homologyFunctorFactors (StructureSheafModules Rc) j).app
-            (RingedSite.sheafHomComplex (ringedSite Rc) K L).obj)).hom) ≫
+            (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) K L).obj)).hom) ≫
         homologyComposition Rc K L M i j ≫
           ((DerivedCategory.homologyFunctorFactors (StructureSheafModules Rc) (i + j)).app
-            (RingedSite.sheafHomComplex (ringedSite Rc) K M).obj).inv ≫
+            (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) K M).obj).inv ≫
           (DerivedCategory.homologyFunctor (StructureSheafModules Rc) (i + j)).map
-            (RingedSite.strictlyPerfectHomComparison (ringedSite Rc)
+            (AlgebraicGeometry.RingedSite.strictlyPerfectHomComparison (ringedSite Rc)
               (derivedInternalHom Rc) K M) =
       ((DerivedCategory.homologyFunctor (StructureSheafModules Rc) i).map
-            (RingedSite.strictlyPerfectHomComparison (ringedSite Rc)
+            (AlgebraicGeometry.RingedSite.strictlyPerfectHomComparison (ringedSite Rc)
               (derivedInternalHom Rc) L M) ⊗ₘ
           (DerivedCategory.homologyFunctor (StructureSheafModules Rc) j).map
-            (RingedSite.strictlyPerfectHomComparison (ringedSite Rc)
+            (AlgebraicGeometry.RingedSite.strictlyPerfectHomComparison (ringedSite Rc)
               (derivedInternalHom Rc) K L)) ≫
         sheafExtProduct Rc (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)
           (DerivedCategory.Q.obj M) i j := by
   have hnat := derivedCohomologyTensorProduct_naturality Rc
-    (RingedSite.strictlyPerfectHomComparison (ringedSite Rc) (derivedInternalHom Rc) L M)
-    (RingedSite.strictlyPerfectHomComparison (ringedSite Rc) (derivedInternalHom Rc) K L) i j
+    (AlgebraicGeometry.RingedSite.strictlyPerfectHomComparison (ringedSite Rc) (derivedInternalHom Rc) L M)
+    (AlgebraicGeometry.RingedSite.strictlyPerfectHomComparison (ringedSite Rc) (derivedInternalHom Rc) K L) i j
   have hcomp := strictlyPerfectHomComparison_derivedSheafExtComposition Rc K L M (i + j)
   have hcyc := homologyComposition_eq_derived_of_isKInjective Rc K L M i j
   exact (Square.conj_cancel _ _ hcyc).trans (Square.comp_two hnat hcomp).symm

@@ -71,13 +71,15 @@ is a step of **Stacks 06MF**, not the whole tag.
 * [Stacks Project, Tag 06MF](https://stacks.math.columbia.edu/tag/06MF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The slicing step of the chart construction of Stacks 06MF.**  Let `a, b : R ⟶ U` with `b`
 smooth and let `r₀ : R` be a point at which the double fibre of `(a, b)` is isolated.  Then there
@@ -87,27 +89,27 @@ in the maximal ideal, and an affine open neighbourhood `jW : W ⟶ R` of `r₀` 
 flat and locally of finite presentation over `U` along `b`.  If moreover `r₀` is closed in its
 fibre under `b`, that zero scheme is **quasi-finite over `U` along `b`** at every point of it
 lying over the chosen point of `W`. -/
-theorem exists_isOpenImmersion_flat_zeroScheme_pullback_of_smooth {R U : Scheme.{u}}
-    (a b : R ⟶ U) [Smooth b] (r₀ : R)
+theorem exists_isOpenImmersion_flat_zeroScheme_pullback_of_smooth {R U : AlgebraicGeometry.Scheme.{u}}
+    (a b : R ⟶ U) [AlgebraicGeometry.Smooth b] (r₀ : R)
     (hiso : IsIsolatedPoint ((b.fiberι (b r₀) ≫ a).asFiber (b.asFiber r₀))) :
     ∃ (d : ℕ) (V : U.Opens) (hrV : a r₀ ∈ V) (s : Fin d → Γ(U, V)),
-      IsAffineOpen V ∧
+      AlgebraicGeometry.IsAffineOpen V ∧
         (∀ i, U.presheaf.germ V (a r₀) hrV (s i) ∈
           maximalIdeal (U.presheaf.stalk (a r₀))) ∧
-        ∃ (W : Scheme.{u}) (jW : W ⟶ R) (_ : IsOpenImmersion jW) (w : W)
+        ∃ (W : AlgebraicGeometry.Scheme.{u}) (jW : W ⟶ R) (_ : AlgebraicGeometry.IsOpenImmersion jW) (w : W)
             (hWV : (⊤ : W.Opens) ≤ (jW ≫ a) ⁻¹ᵁ V) (c : Fin d → Γ(W, ⊤)),
-          IsAffine W ∧ jW w = r₀ ∧
+          AlgebraicGeometry.IsAffine W ∧ jW w = r₀ ∧
             (∀ i, c i = ((jW ≫ a).appLE V ⊤ hWV).hom (s i)) ∧
-            Flat ((Scheme.IdealSheafData.ofIdealTop
+            AlgebraicGeometry.Flat ((AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
                 (Ideal.ofList (List.ofFn c))).subschemeι ≫ jW ≫ b) ∧
-            LocallyOfFinitePresentation ((Scheme.IdealSheafData.ofIdealTop
+            AlgebraicGeometry.LocallyOfFinitePresentation ((AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
                 (Ideal.ofList (List.ofFn c))).subschemeι ≫ jW ≫ b) ∧
             (IsClosed ({b.asFiber r₀} : Set (b.fiber (b r₀))) →
-              ∀ t₀ : (Scheme.IdealSheafData.ofIdealTop
+              ∀ t₀ : (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
                   (Ideal.ofList (List.ofFn c))).subscheme,
-                (Scheme.IdealSheafData.ofIdealTop
+                (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
                   (Ideal.ofList (List.ofFn c))).subschemeι t₀ = w →
-                quasiFiniteAt ((Scheme.IdealSheafData.ofIdealTop
+                quasiFiniteAt ((AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
                   (Ideal.ofList (List.ofFn c))).subschemeι ≫ jW ≫ b) t₀) := by
   classical
   obtain ⟨d, t, hmem, hdim, hreg⟩ :=
@@ -125,12 +127,12 @@ theorem exists_isOpenImmersion_flat_zeroScheme_pullback_of_smooth {R U : Scheme.
       = (ι'.stalkMap r₀').hom ((a.stalkMap r₀).hom (t i)) := by
     intro i
     have h2 : (U.presheaf.germ V ((ι' ≫ a) r₀') hrV) (s i) = t i := hs i
-    have hgs := Scheme.Hom.germ_stalkMap_apply (ι' ≫ a) V r₀' hrV (s i)
+    have hgs := AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply (ι' ≫ a) V r₀' hrV (s i)
     have hres := (a ⁻¹ᵁ V).toScheme.presheaf.germ_res_apply (homOfLE hle) r₀' trivial
       ((ι' ≫ a).app V (s i))
     have hfinal : ((ι' ≫ a).stalkMap r₀').hom (t i)
         = (ι'.stalkMap r₀').hom ((a.stalkMap r₀).hom (t i)) := by
-      rw [Scheme.Hom.stalkMap_comp]
+      rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
       rfl
     calc (a ⁻¹ᵁ V).toScheme.presheaf.germ ⊤ r₀' trivial (c₀ i)
         = (a ⁻¹ᵁ V).toScheme.presheaf.germ ((ι' ≫ a) ⁻¹ᵁ V) r₀' hrV
@@ -144,7 +146,7 @@ theorem exists_isOpenImmersion_flat_zeroScheme_pullback_of_smooth {R U : Scheme.
     (fun i => (a.stalkMap r₀).hom (t i)) hreg
   -- cut the slice
   have hflatAt : IsFlatAt (ι' ≫ b).toLRSHom.toShHom r₀' :=
-    (Flat.iff_flat_stalkMap (ι' ≫ b)).1 inferInstance r₀'
+    (AlgebraicGeometry.Flat.iff_flat_stalkMap (ι' ≫ b)).1 inferInstance r₀'
   obtain ⟨W, j, hj, w, hWaff, hjw, hflat, hlfp⟩ :=
     Stacks.AlgebraicGeometry.exists_affineOpenImmersion_flat_zeroScheme_of_isRegular_fiber
       (ι' ≫ b) r₀' c₀ hflatAt
@@ -153,7 +155,7 @@ theorem exists_isOpenImmersion_flat_zeroScheme_pullback_of_smooth {R U : Scheme.
         rw [hgerm i])
   have _ := hj
   set cW : Fin d → Γ(W, ⊤) := fun i => j.appTop (c₀ i) with hcW
-  set D : W.IdealSheafData := Scheme.IdealSheafData.ofIdealTop (Ideal.ofList (List.ofFn cW))
+  set D : W.IdealSheafData := AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (Ideal.ofList (List.ofFn cW))
     with hDdef
   have hWV : (⊤ : W.Opens) ≤ ((j ≫ ι') ≫ a) ⁻¹ᵁ V := fun x _ => hle (x := j x) trivial
   have hjw' : (j ≫ ι') w = r₀ := by
@@ -162,25 +164,25 @@ theorem exists_isOpenImmersion_flat_zeroScheme_pullback_of_smooth {R U : Scheme.
     rfl
   refine ⟨d, V, hrV, s, hV, fun i => hs i ▸ hmem i, W, j ≫ ι', inferInstance, w, hWV,
     cW, hWaff, hjw', fun i => ?_, ?_, ?_, ?_⟩
-  · rw [hcW, hc₀, Scheme.Hom.appTop, Scheme.Hom.app_eq_appLE]
+  · rw [hcW, hc₀, AlgebraicGeometry.Scheme.Hom.appTop, AlgebraicGeometry.Scheme.Hom.app_eq_appLE]
     exact DFunLike.congr_fun (congrArg CommRingCat.Hom.hom
-      (Scheme.Hom.appLE_comp_appLE j (ι' ≫ a) V ⊤ (j ⁻¹ᵁ ⊤) hle le_rfl)) (s i)
+      (AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE j (ι' ≫ a) V ⊤ (j ⁻¹ᵁ ⊤) hle le_rfl)) (s i)
   · rw [Category.assoc]
     exact hflat
   · rw [Category.assoc]
     exact hlfp
   -- the slice is quasi-finite over `U` along `b` at the point above `w`
   · intro hclosed t₀ ht₀
-    have : IsAffine W := hWaff
+    have : AlgebraicGeometry.IsAffine W := hWaff
     have hx : (D.subschemeι ≫ j ≫ ι') t₀ = r₀ := by
       change (j ≫ ι') (D.subschemeι t₀) = r₀
       rw [ht₀]
       exact hjw'
     rw [show D.subschemeι ≫ (j ≫ ι') ≫ b = (D.subschemeι ≫ j ≫ ι') ≫ b from
       (Category.assoc _ _ _).symm]
-    have : LocallyOfFinitePresentation ((D.subschemeι ≫ j ≫ ι') ≫ b) := by
+    have : AlgebraicGeometry.LocallyOfFinitePresentation ((D.subschemeι ≫ j ≫ ι') ≫ b) := by
       simpa only [Category.assoc] using hlfp
-    have : LocallyOfFiniteType ((D.subschemeι ≫ j ≫ ι') ≫ b) := inferInstance
+    have : AlgebraicGeometry.LocallyOfFiniteType ((D.subschemeι ≫ j ≫ ι') ≫ b) := inferInstance
     refine Stacks.AlgebraicGeometry.quasiFiniteAt_comp_of_isRegular_fiberStalk
       (D.subschemeι ≫ j ≫ ι') b t₀ r₀ hx (fun k => (a.stalkMap r₀).hom (t k)) ?_ hreg hdim
       hclosed
@@ -217,3 +219,4 @@ theorem exists_isOpenImmersion_flat_zeroScheme_pullback_of_smooth {R U : Scheme.
 end AlgebraicGeometry
 
 end
+end Stacks

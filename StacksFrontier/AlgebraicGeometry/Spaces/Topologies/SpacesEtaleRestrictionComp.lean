@@ -41,15 +41,17 @@ to the second.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {U V W : AlgebraicSpaces B S hS}
 
 /-- **Postcomposition is compatible with composition.** On the spaces-étale sites,
@@ -81,27 +83,27 @@ theorem conjugateEquiv_spacesEtalePostcompComp (h : U ⟶ V) (hh : IsEtale B S h
         (spacesEtalePostcompComp B S hS h hh k hk).hom =
       (spacesBaseChange_comp B S hS h k).inv := by
   refine NatTrans.ext (funext fun T ↦ ObjectProperty.hom_ext _ ?_)
-  have key := conjugateEquiv_of_counit_comm_app
+  have key := CategoryTheory.conjugateEquiv_of_counit_comm_app
     (Over.mapPullbackAdj (h ≫ k))
     ((Over.mapPullbackAdj h).comp (Over.mapPullbackAdj k))
     (spacesEtalePostcompBaseChangeAdjunction B S hS (h ≫ k) (isEtale_comp B S hS hh hk))
     ((spacesEtalePostcompBaseChangeAdjunction B S hS h hh).comp
       (spacesEtalePostcompBaseChangeAdjunction B S hS k hk))
     (ObjectProperty.liftCompιIso _ _ _).symm (ObjectProperty.liftCompιIso _ _ _).symm
-    (commIsoComp (ObjectProperty.liftCompιIso _ _ _).symm
+    (CategoryTheory.commIsoComp (ObjectProperty.liftCompιIso _ _ _).symm
       (ObjectProperty.liftCompιIso _ _ _).symm)
-    (commIsoComp (ObjectProperty.liftCompιIso _ _ _).symm
+    (CategoryTheory.commIsoComp (ObjectProperty.liftCompιIso _ _ _).symm
       (ObjectProperty.liftCompιIso _ _ _).symm)
-    (counit_comm_restrictFullyFaithful _ _ _ _ _)
-    (counit_comm_comp _ _ _ _ _ _ _ _
-      (counit_comm_restrictFullyFaithful _ _ _ _ _)
-      (counit_comm_restrictFullyFaithful _ _ _ _ _))
+    (CategoryTheory.counit_comm_restrictFullyFaithful _ _ _ _ _)
+    (CategoryTheory.counit_comm_comp _ _ _ _ _ _ _ _
+      (CategoryTheory.counit_comm_restrictFullyFaithful _ _ _ _ _)
+      (CategoryTheory.counit_comm_restrictFullyFaithful _ _ _ _ _))
     (Over.mapComp h k).inv (spacesEtalePostcompComp B S hS h hh k hk).hom
     (fun X ↦ by
-      simp [spacesEtalePostcompComp, commIsoComp, ObjectProperty.liftCompιIso, Iso.app,
+      simp [spacesEtalePostcompComp, CategoryTheory.commIsoComp, ObjectProperty.liftCompιIso, Iso.app,
         ObjectProperty.isoMk, ObjectProperty.homMk, spacesEtalePostcomp,
         ObjectProperty.lift]) T
-  simp only [ObjectProperty.liftCompιIso, commIsoComp, Iso.app, Iso.symm_hom, Iso.refl_inv,
+  simp only [ObjectProperty.liftCompιIso, CategoryTheory.commIsoComp, Iso.app, Iso.symm_hom, Iso.refl_inv,
     NatTrans.id_app, NatIso.ofComponents_hom_app, Functor.mapIso_hom, Iso.trans_hom,
     Functor.comp_obj, ObjectProperty.ι_obj_lift_obj] at key
   have aux : ∀ {X Y : Over U} (f : X ⟶ Y) (u v : Y ⟶ Y), u = 𝟙 Y → v = 𝟙 Y →
@@ -144,14 +146,14 @@ theorem conjugateEquiv_spacesEtalePostcompSheafComp (h : U ⟶ V) (hh : IsEtale 
   have := Functor.isContinuous_comp (spacesBaseChange B S hS k).functor
     (spacesBaseChange B S hS h).functor (SpacesEtale.topology B S hS W)
     (SpacesEtale.topology B S hS V) (SpacesEtale.topology B S hS U)
-  have ht := conjugateEquiv_sheafPushforwardContinuousNatTrans
+  have ht := CategoryTheory.conjugateEquiv_sheafPushforwardContinuousNatTrans
     ((spacesEtalePostcompBaseChangeAdjunction B S hS h hh).comp
       (spacesEtalePostcompBaseChangeAdjunction B S hS k hk))
     (spacesEtalePostcompBaseChangeAdjunction B S hS (h ≫ k) (isEtale_comp B S hS hh hk))
     (Type (u + 1)) (SpacesEtale.topology B S hS U) (SpacesEtale.topology B S hS W)
     (spacesEtalePostcompComp B S hS h hh k hk).hom
   rw [conjugateEquiv_spacesEtalePostcompComp B S hS h hh k hk,
-    Adjunction.sheafPushforwardContinuous_comp
+    CategoryTheory.Adjunction.sheafPushforwardContinuous_comp
       (spacesEtalePostcompBaseChangeAdjunction B S hS h hh)
       (spacesEtalePostcompBaseChangeAdjunction B S hS k hk) (Type (u + 1))
       (SpacesEtale.topology B S hS U) (SpacesEtale.topology B S hS V)
@@ -199,8 +201,9 @@ theorem spacesToposMorphism_inverseImageIso_comp (h : U ⟶ V) (hh : IsEtale B S
     (spacesEtaleInverseImage_comp B S hS h k).hom
     (spacesEtalePostcompSheafComp B S hS h hh k hk).inv
     (hA.trans (conjugateEquiv_spacesEtalePostcompSheafComp B S hS h hh k hk).symm)
-  rwa [Adjunction.leftAdjointUniq_comp] at hnat
+  rwa [CategoryTheory.Adjunction.leftAdjointUniq_comp] at hnat
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

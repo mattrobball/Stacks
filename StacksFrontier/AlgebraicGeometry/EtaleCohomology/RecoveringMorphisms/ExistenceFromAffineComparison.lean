@@ -39,15 +39,17 @@ topoi is 2-isomorphic to `(g, g^♯)`.
 * [Stacks Project, Tag 04I6](https://stacks.math.columbia.edu/tag/04I6)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSiteHom_u_isContinuous
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme}
   (g : RingedToposHom
@@ -113,3 +115,4 @@ theorem existsUnique_schemeHom_twoIso_of_affineRepresentableComparison
 end AlgebraicGeometry
 
 end
+end Stacks

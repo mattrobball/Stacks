@@ -71,9 +71,10 @@ needs the internal hom to be a value of a bifunctor, let alone an adjoint.
 * [Stacks Project, Tag 0A7F](https://stacks.math.columbia.edu/tag/0A7F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory MonoidalCategory
 
 namespace CategoryTheory.MonoidalCategory
 
@@ -181,3 +182,4 @@ theorem isIso_of_whiskerRight_comp_eq_leftUnitor_of_iso_tensorUnit {K A : C} (c 
 end CategoryTheory.MonoidalCategory
 
 end
+end Stacks

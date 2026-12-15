@@ -56,15 +56,17 @@ canonical adjoint of that isomorphism, so neither side is the definition of the 
 * [Stacks Project, Tag 0F70](https://stacks.math.columbia.edu/tag/0F70)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) (U : SmallEtale B X hX)
+variable (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X) (U : SmallEtale B X hX)
 
 /-- The image of a geometric point of `X` whose image lies in the open subscheme `U` is
 contained in the image of the open immersion: the source of a geometric point has a single
@@ -79,17 +81,17 @@ public theorem range_subset_of_mem_range (x : GeometricPoint X)
 
 /-- The canonical lift to `U` of a geometric point of `X` whose image lies in the open
 subscheme `U`, given by the lifting property of the open immersion. -/
-public def geometricPointLiftOfMemRange [IsOpenImmersion (B.inclusion.map U.obj.hom)]
+public def geometricPointLiftOfMemRange [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map U.obj.hom)]
     (x : GeometricPoint X)
     (hx : x.hom default ∈ Set.range (B.inclusion.map U.obj.hom).base) :
     geometricPointLifts B X hX U x :=
-  ⟨IsOpenImmersion.lift (B.inclusion.map U.obj.hom) x.hom
+  ⟨AlgebraicGeometry.IsOpenImmersion.lift (B.inclusion.map U.obj.hom) x.hom
       (range_subset_of_mem_range B X hX U x hx),
-    IsOpenImmersion.lift_fac _ _ _⟩
+    AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩
 
 /-- A geometric point of `X` whose image lies in the open subscheme `U` lifts to `U`. -/
 public theorem nonempty_geometricPointLifts_of_mem_range
-    [IsOpenImmersion (B.inclusion.map U.obj.hom)] (x : GeometricPoint X)
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map U.obj.hom)] (x : GeometricPoint X)
     (hx : x.hom default ∈ Set.range (B.inclusion.map U.obj.hom).base) :
     Nonempty (geometricPointLifts B X hX U x) :=
   ⟨geometricPointLiftOfMemRange B X hX U x hx⟩
@@ -131,7 +133,7 @@ private instance liftNeighborhoods_faithful (p : GeometricPoint U.obj.left.obj) 
     Functor.Elements.hom_ext ((smallEtalePostcompose B X hX U).map_injective
       (congrArg Functor.Elements.Hom.hom h))
 
-private instance liftNeighborhoods_full [IsOpenImmersion (B.inclusion.map U.obj.hom)]
+private instance liftNeighborhoods_full [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map U.obj.hom)]
     (p : GeometricPoint U.obj.left.obj) : (liftNeighborhoods B X hX U p).Full where
   map_surjective {W W'} f := by
     have : Mono U.obj.hom := B.inclusion.mono_of_mono_map inferInstance
@@ -144,7 +146,7 @@ private instance liftNeighborhoods_full [IsOpenImmersion (B.inclusion.map U.obj.
 refined by its base change to `U`: the lift and the neighbourhood's own lift agree over `X`, so
 they define a lift to the fibre product, which is étale over `U`. -/
 private theorem exists_liftNeighborhoods_refinement
-    [IsOpenImmersion (B.inclusion.map U.obj.hom)] (p : GeometricPoint U.obj.left.obj)
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map U.obj.hom)] (p : GeometricPoint U.obj.left.obj)
     (V : (geometricPointFiber B X hX (p.map (B.inclusion.map U.obj.hom))).Elements) :
     ∃ W, Nonempty ((liftNeighborhoods B X hX U p).obj W ⟶ V) := by
   let _ := hasPullbacks_bigEtaleSite B
@@ -162,7 +164,7 @@ private theorem exists_liftNeighborhoods_refinement
 /-- Composition with an open immersion is an initial functor on étale neighbourhoods: it is
 fully faithful, the neighbourhoods of a geometric point are cofiltered, and every neighbourhood
 of the image point is refined by one coming from `U`. -/
-public theorem liftNeighborhoods_initial [IsOpenImmersion (B.inclusion.map U.obj.hom)]
+public theorem liftNeighborhoods_initial [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map U.obj.hom)]
     (p : GeometricPoint U.obj.left.obj) : (liftNeighborhoods B X hX U p).Initial :=
   Functor.initial_of_exists_of_isCofiltered_of_fullyFaithful _
     (exists_liftNeighborhoods_refinement B X hX U p)
@@ -171,7 +173,7 @@ public theorem liftNeighborhoods_initial [IsOpenImmersion (B.inclusion.map U.obj
 étale site of `X` is the stalk of that presheaf at the image of `p`: restriction is
 precomposition with composition by `U ⟶ X`, and that functor is initial on neighbourhoods, so
 the two colimits agree. -/
-public def postcomposeStalkIso [IsOpenImmersion (B.inclusion.map U.obj.hom)]
+public def postcomposeStalkIso [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map U.obj.hom)]
     (p : GeometricPoint U.obj.left.obj) :
     (Functor.whiskeringLeft _ _ AddCommGrpCat.{u + 1}).obj
           (smallEtalePostcompose B X hX U).op ⋙
@@ -186,7 +188,7 @@ public def postcomposeStalkIso [IsOpenImmersion (B.inclusion.map U.obj.hom)]
     (Functor.Final.colimIso (liftNeighborhoods B X hX U p).op)
 
 /-- The stalk of a restriction, as a natural isomorphism of functors on abelian sheaves. -/
-public def abelianRestrictionStalkIso [IsOpenImmersion (B.inclusion.map U.obj.hom)]
+public def abelianRestrictionStalkIso [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map U.obj.hom)]
     (p : GeometricPoint U.obj.left.obj) :
     abelianRestriction B X hX U ⋙
         sheafToPresheaf (SmallEtale.topology B U.obj.left.obj U.obj.left.property)
@@ -203,7 +205,7 @@ public def abelianRestrictionStalkIso [IsOpenImmersion (B.inclusion.map U.obj.ho
 isomorphism: composing it with the unit of the extension-by-zero adjunction returns that
 identification, and the unit is an isomorphism along an open immersion. -/
 public theorem abelianRestriction_map_homEquiv_symm_isIso
-    [IsOpenImmersion (B.inclusion.map U.obj.hom)]
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map U.obj.hom)]
     (F : Sheaf (SmallEtale.topology B U.obj.left.obj U.obj.left.property) AddCommGrpCat.{u + 1})
     (G : Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u + 1})
     (e : F ≅ (abelianRestriction B X hX U).obj G) :
@@ -224,7 +226,7 @@ identification is an isomorphism. Together with the vanishing of the stalks of `
 `U` this is the uniqueness assertion of the source. -/
 @[stacks 0F70 "extension_by_zero_characterization: uniqueness"]
 public theorem abelianExtensionByZeroAdjunction_hom_isIso_of_stalk_isZero
-    [IsOpenImmersion (B.inclusion.map U.obj.hom)]
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map U.obj.hom)]
     (F : Sheaf (SmallEtale.topology B U.obj.left.obj U.obj.left.property) AddCommGrpCat.{u + 1})
     (G : Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u + 1})
     (e : F ≅ (abelianRestriction B X hX U).obj G)
@@ -266,3 +268,4 @@ public theorem abelianExtensionByZeroAdjunction_hom_isIso_of_stalk_isZero
 end AlgebraicGeometry
 
 end
+end Stacks

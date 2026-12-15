@@ -45,13 +45,15 @@ unchanged; only its location is pro-étale.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The inclusion of the big affine Zariski category of `S` into its big Zariski category
 creates fibre products. -/
@@ -78,3 +80,4 @@ public instance preservesPullbacks_smallAffineZariskiInclusion :
   infer_instance
 
 end AlgebraicGeometry
+end Stacks

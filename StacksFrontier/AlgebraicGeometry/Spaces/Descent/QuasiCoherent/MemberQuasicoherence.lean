@@ -46,15 +46,17 @@ charts of `X`.
 * [Stacks Project, Tag 04W6](https://stacks.math.columbia.edu/tag/04W6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {I : Type v} {X : AlgebraicSpaces B S hS} (Yi : I → AlgebraicSpaces B S hS)
   (f : ∀ i, Yi i ⟶ X) (hf : ∀ i, IsEtale B S hS (f i).hom)
 
@@ -67,11 +69,11 @@ QUASI-COHERENT.**  This is the clause of Stacks 03M0 relating conditions (1) and
 of étale morphisms whose charts are cover dense, in place of a single surjective one. -/
 theorem isQuasicoherentOnSite_of_forall_etaleModulePullback
     (M : Modules.{u, u} B S hS X.obj X.property)
-    (h : ∀ i, ((etaleModulePullback.{u, u} B S hS (f i) (hf i)).obj M).IsQuasicoherentOnSite) :
-    M.IsQuasicoherentOnSite := by
+    (h : ∀ i, (SheafOfModules.IsQuasicoherentOnSite ((etaleModulePullback.{u, u} B S hS (f i) (hf i)).obj M))) :
+    (SheafOfModules.IsQuasicoherentOnSite M) := by
   refine (Stacks.SheafOfModules.isQuasicoherentOnSite_iff_exists_cover_hasGlobalPresentation
-    M).2 ⟨{Z : (smallEtaleRingedSite B S hS X.obj X.property).C // (M.over
-        Z).HasGlobalPresentation},
+    M).2 ⟨{Z : (smallEtaleRingedSite B S hS X.obj X.property).C // (SheafOfModules.HasGlobalPresentation (M.over
+        Z))},
       fun z => z.val, fun W => ?_, fun z => z.property⟩
   refine (smallEtaleRingedSite B S hS X.obj X.property).J.transitive
     ((memberFunctor B S hS Yi f hf).is_cover_of_isCoverDense
@@ -85,7 +87,7 @@ theorem isQuasicoherentOnSite_of_forall_etaleModulePullback
   have hle : Sieve.functorPushforward (ringedSitePostcomp B S hS (f p.1) (hf p.1))
       (Sieve.ofArrows W₁ g₁) ≤
       Sieve.ofObjects (fun z : {Z : (smallEtaleRingedSite B S hS X.obj X.property).C //
-        (M.over Z).HasGlobalPresentation} => z.val)
+        (SheafOfModules.HasGlobalPresentation (M.over Z))} => z.val)
         ((ringedSitePostcomp B S hS (f p.1) (hf p.1)).obj
           ((SmallEtale.postcompOverInverse B S hS (f p.1) (hf p.1) p.2).obj
             (Over.mk a)).left) := by
@@ -106,3 +108,4 @@ end CoverDense
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 end
+end Stacks

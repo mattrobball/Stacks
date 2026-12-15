@@ -107,13 +107,13 @@ about. The crossing between the two restriction functors on derived categories i
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open CategoryTheory.ObjectProperty ExtensionByZeroModules
+open CategoryTheory.ObjectProperty _root_.Stacks.ExtensionByZeroModules
 open Stacks.Cohomology
 open Stacks.DerivedQCoh.AnyModel
 open Stacks.Koszul.Truncation (koszulObject openComplement)
@@ -166,18 +166,18 @@ theorem cohomologySupportedOn_koszulObjectOn :
       (Subtype.val ⁻¹' ((U : Set X)ᶜ)) (koszulObjectOn V e f) := by
   have hE : IsZero ((@Functor.mapDerivedCategory _ _ _ _ _ _ _ _
       (jStar (V.ι ⁻¹ᵁ U) V.toScheme.ringCatSheaf)
-      (RingedSpace.restrictModules_additive V.toScheme.toRingedSpace (V.ι ⁻¹ᵁ U))
-      (RingedSpace.restrictModules_preservesFiniteLimits V.toScheme.toRingedSpace (V.ι ⁻¹ᵁ U))
-      (RingedSpace.restrictModules_preservesFiniteColimits V.toScheme.toRingedSpace
+      (AlgebraicGeometry.RingedSpace.restrictModules_additive V.toScheme.toRingedSpace (V.ι ⁻¹ᵁ U))
+      (AlgebraicGeometry.RingedSpace.restrictModules_preservesFiniteLimits V.toScheme.toRingedSpace (V.ι ⁻¹ᵁ U))
+      (AlgebraicGeometry.RingedSpace.restrictModules_preservesFiniteColimits V.toScheme.toRingedSpace
         (V.ι ⁻¹ᵁ U))).obj (koszulObjectOn V e f)) :=
     (isZero_restrict_koszulObjectOn U V e f hf).of_iso
       ((derivedJStarIsoRestrictFunctor V.toScheme (V.ι ⁻¹ᵁ U)).app (koszulObjectOn V e f))
   refine Stacks.DerivedQCoh.cohomologySupportedOn_mono _ ?_
     (@Stacks.DerivedQCoh.cohomologySupportedOn_compl_of_isZero_restrict _
       V.toScheme.ringCatSheaf (V.ι ⁻¹ᵁ U) (koszulObjectOn V e f)
-      (RingedSpace.restrictModules_additive V.toScheme.toRingedSpace (V.ι ⁻¹ᵁ U))
-      (RingedSpace.restrictModules_preservesFiniteLimits V.toScheme.toRingedSpace (V.ι ⁻¹ᵁ U))
-      (RingedSpace.restrictModules_preservesFiniteColimits V.toScheme.toRingedSpace
+      (AlgebraicGeometry.RingedSpace.restrictModules_additive V.toScheme.toRingedSpace (V.ι ⁻¹ᵁ U))
+      (AlgebraicGeometry.RingedSpace.restrictModules_preservesFiniteLimits V.toScheme.toRingedSpace (V.ι ⁻¹ᵁ U))
+      (AlgebraicGeometry.RingedSpace.restrictModules_preservesFiniteColimits V.toScheme.toRingedSpace
         (V.ι ⁻¹ᵁ U)) hE)
   intro y hy
   exact hy
@@ -200,7 +200,7 @@ theorem isZero_derivedRestrict_derivedPushforward_koszulObjectOn :
   have hpre := @Stacks.DerivedQCoh.cohomologySupportedOn_derivedRestriction _ X.ringCatSheaf U
     ((U : Set X)ᶜ) (Scheme.Modules.restrictFunctor U.ι)
     (Stacks.Duality.OpenImmersion.jStar_eq_restrictFunctor X U).symm
-    (Scheme.Modules.restrictFunctor_additive U.ι) hL hC _ hsupp
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor_additive U.ι) hL hC _ hsupp
   exact Stacks.DerivedQCoh.isZero_of_cohomologySupportedOn_empty _ _
     fun i y _ => hpre i y fun h => h y.property
 
@@ -265,7 +265,7 @@ theorem isZero_of_rightOrthogonal_derivedPushforward_koszulObjectOn (hUV : U ⊔
     (hM : DerivedCategoryB.derivedCategoryB (A := X.Modules)
       (SheafOfModules.isQuasicoherent X.ringCatSheaf) M)
     (hMU : IsZero ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj M))
-    (hortho : ((singleton ((Stacks.Duality.derivedPushforward V.ι).obj
+    (hortho : ((ObjectProperty.singleton ((Stacks.Duality.derivedPushforward V.ι).obj
       (koszulObjectOn V e f))).shiftClosure ℤ).rightOrthogonal M) :
     IsZero M := by
   have hcover : ∀ x : X, x ∈ U ∨ x ∈ V := by
@@ -284,7 +284,7 @@ theorem isZero_of_rightOrthogonal_derivedPushforward_koszulObjectOn (hUV : U ⊔
   refine isZero_of_isZero_derivedRestrict_of_cover U V hcover hMU ?_
   exact isZero_of_forall_hom_koszulObjectOn_eq_zero U V e f hf _
     (Stacks.Duality.OpenImmersion.derivedCategoryB_derivedRestrict V.ι M hM) hMVres
-    ((rightOrthogonal_shiftClosure_singleton_iff_forall_hom_eq_zero _ _).1 hMV)
+    ((CategoryTheory.ObjectProperty.rightOrthogonal_shiftClosure_singleton_iff_forall_hom_eq_zero _ _).1 hMV)
 
 end Stacks.Koszul.TwoOpens
 

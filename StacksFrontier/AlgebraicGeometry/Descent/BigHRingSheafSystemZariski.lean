@@ -35,15 +35,17 @@ Zariski family generates the same sieve as the inclusions of the images of its m
 * [Stacks Project, Tag 0EXE](https://stacks.math.columbia.edu/tag/0EXE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.BigHOver.RingSheafSystem
+open scoped _root_.AlgebraicGeometry
 
 universe t u
 
-variable {B : BigHSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {𝓡 : RingSheafSystem B S hS}
+variable {B : BigHSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {𝓡 : RingSheafSystem B S hS}
 
 /-- **The pseudofunctor of modules of a system with the restriction property is a stack for every
 covering family of opens.** -/
@@ -68,3 +70,4 @@ theorem isStackFor_of_mem_zariskiPrecoverage (h𝓡 : 𝓡.UnitBijective) {U : B
 end AlgebraicGeometry.BigHOver.RingSheafSystem
 
 end
+end Stacks

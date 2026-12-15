@@ -17,21 +17,23 @@ in the Mayer–Vietoris sequence
 * `AlgebraicGeometry.Space.isZero_of_isZero_derivedRestrict_eds`: the derived statement.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_etaleModuleLowerShriek
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] smallEtaleRingedSite_hasSheafify_addCommGrpCat
   smallEtaleRingedSite_wEqualsLocallyBijective_addCommGrpCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {W : AlgebraicSpaces B S hS} {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {Uo : Subfunctor W.obj} {fV : V ⟶ W.obj}
@@ -68,12 +70,13 @@ theorem isZero_of_isZero_derivedRestrict_eds (E : DerivedCategory
   rw [DerivedCategory.isZero_iff_forall_isZero_homology]
   exact fun n => isZero_of_isZero_restrict_eds B S hS hsq _
     (((DerivedCategory.homologyFunctor _ n).map_isZero hU).of_iso
-      (((etaleModulePullback.{u, u} B S hS (edsOpenHom B S hS hsq)
-        (isEtale_edsOpenHom B S hS hsq)).mapDerivedCategoryHomologyIso n).app E).symm)
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModulePullback.{u, u} B S hS (edsOpenHom B S hS hsq)
+        (isEtale_edsOpenHom B S hS hsq)) n)).app E).symm)
     (((DerivedCategory.homologyFunctor _ n).map_isZero hV).of_iso
-      (((etaleModulePullback.{u, u} B S hS (edsEtaleHom B S hS hsq)
-        (isEtale_edsEtaleHom B S hS hsq)).mapDerivedCategoryHomologyIso n).app E).symm)
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModulePullback.{u, u} B S hS (edsEtaleHom B S hS hsq)
+        (isEtale_edsEtaleHom B S hS hsq)) n)).app E).symm)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

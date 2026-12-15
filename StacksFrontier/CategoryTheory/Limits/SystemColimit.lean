@@ -39,9 +39,11 @@ uniquely through it. When `T` is a functor this is the universal property of a c
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace CategoryTheory.Limits
+open scoped _root_.CategoryTheory.Limits
 
 universe w₁ w₂ v u
 
@@ -166,7 +168,7 @@ and maps `γ i : C i ⟶ 𝒞'`, and suppose that `V` is a cokernel of `U`. Then
 colimit of the third system.
 
 No exactness of the colimits is involved: the argument only uses the two universal properties. -/
-theorem of_cokernel [HasZeroMorphisms 𝒞] {A B C : K → 𝒞}
+theorem of_cokernel [Limits.HasZeroMorphisms 𝒞] {A B C : K → 𝒞}
     {TA : ∀ {i j : K}, (i ⟶ j) → (A j ⟶ A i)} {TB : ∀ {i j : K}, (i ⟶ j) → (B j ⟶ B i)}
     {TC : ∀ {i j : K}, (i ⟶ j) → (C j ⟶ C i)}
     (u : ∀ i, A i ⟶ B i) (v : ∀ i, B i ⟶ C i)
@@ -176,30 +178,30 @@ theorem of_cokernel [HasZeroMorphisms 𝒞] {A B C : K → 𝒞}
     (hA : IsSystemColimit A TA 𝒜 α) (hB : IsSystemColimit B TB ℬ β)
     (U : 𝒜 ⟶ ℬ) (V : ℬ ⟶ 𝒞') (hU : ∀ i, α i ≫ U = u i ≫ β i)
     (hV : ∀ i, β i ≫ V = v i ≫ γ i) {hUV : U ≫ V = 0}
-    (hcok : IsColimit (CokernelCofork.ofπ V hUV)) :
+    (hcok : Limits.IsColimit (Limits.CokernelCofork.ofπ V hUV)) :
     IsSystemColimit C TC 𝒞' γ := by
   intro G τ hτ
   -- the composite family `v i ≫ τ i` is compatible, hence factors through `ℬ`
   obtain ⟨χ', hχ', hu'⟩ := hB G (fun i => v i ≫ τ i) (comp_compat hvT hτ)
   -- it kills the image of `𝒜`
   have hz : U ≫ χ' = 0 := by
-    obtain ⟨_, -, hu0⟩ := hA G (fun _ => 0) (fun _ => comp_zero)
-    refine (hu0 _ fun i => ?_).trans (hu0 0 fun i => comp_zero).symm
-    rw [← Category.assoc, hU i, Category.assoc, hχ' i, ← Category.assoc, huv i, zero_comp]
-  set χ := hcok.desc (CokernelCofork.ofπ χ' hz) with hχdef
-  have hVχ : V ≫ χ = χ' := hcok.fac (CokernelCofork.ofπ χ' hz) WalkingParallelPair.one
+    obtain ⟨_, -, hu0⟩ := hA G (fun _ => 0) (fun _ => Limits.comp_zero)
+    refine (hu0 _ fun i => ?_).trans (hu0 0 fun i => Limits.comp_zero).symm
+    rw [← Category.assoc, hU i, Category.assoc, hχ' i, ← Category.assoc, huv i, Limits.zero_comp]
+  set χ := hcok.desc (Limits.CokernelCofork.ofπ χ' hz) with hχdef
+  have hVχ : V ≫ χ = χ' := hcok.fac (Limits.CokernelCofork.ofπ χ' hz) Limits.WalkingParallelPair.one
   refine ⟨χ, fun i => ?_, fun χ₁ hχ₁ => ?_⟩
   · rw [← cancel_epi (v i), ← Category.assoc, ← hV i, Category.assoc, hVχ, hχ' i]
   · have hV₁ : V ≫ χ₁ = χ' := hu' _ fun i => by
       rw [← Category.assoc, hV i, Category.assoc, hχ₁ i]
-    have hepi : Epi V := epi_of_isColimit_cofork hcok
+    have hepi : Epi V := Limits.epi_of_isColimit_cofork hcok
     rw [← cancel_epi V, hV₁, hVχ]
 
 /-- **A colimit of a system of zero objects is zero.** -/
-theorem isZero [HasZeroMorphisms 𝒞] (h : IsSystemColimit A T B ψ) (hA : ∀ i, IsZero (A i)) :
-    IsZero B := by
-  obtain ⟨χ, -, hu⟩ := h B (fun _ => 0) (fun _ => comp_zero)
-  rw [IsZero.iff_id_eq_zero]
+theorem isZero [Limits.HasZeroMorphisms 𝒞] (h : IsSystemColimit A T B ψ) (hA : ∀ i, Limits.IsZero (A i)) :
+    Limits.IsZero B := by
+  obtain ⟨χ, -, hu⟩ := h B (fun _ => 0) (fun _ => Limits.comp_zero)
+  rw [Limits.IsZero.iff_id_eq_zero]
   exact (hu (𝟙 B) fun i => (hA i).eq_of_src _ _).trans
     (hu 0 fun i => (hA i).eq_of_src _ _).symm
 
@@ -207,44 +209,44 @@ end IsSystemColimit
 
 section Existence
 
-variable [HasCoproductsOfShape K 𝒞] [HasCoproductsOfShape (Σ i j : K, i ⟶ j) 𝒞]
-  [HasCoequalizers 𝒞] (A : K → 𝒞) (T : ∀ {i j : K}, (i ⟶ j) → (A j ⟶ A i))
+variable [Limits.HasCoproductsOfShape K 𝒞] [Limits.HasCoproductsOfShape (Σ i j : K, i ⟶ j) 𝒞]
+  [Limits.HasCoequalizers 𝒞] (A : K → 𝒞) (T : ∀ {i j : K}, (i ⟶ j) → (A j ⟶ A i))
 
 /-- The first of the two maps whose coequalizer is the colimit of a system: on the summand of an
 arrow `a : i ⟶ j` it is the transition map followed by the inclusion of `A i`. -/
 noncomputable def systemColimitLeft : (∐ fun x : Σ i j : K, i ⟶ j => A x.2.1) ⟶ ∐ A :=
-  Sigma.desc fun x => T x.2.2 ≫ Sigma.ι A x.1
+  Limits.Sigma.desc fun x => T x.2.2 ≫ Limits.Sigma.ι A x.1
 
 /-- The second of the two maps whose coequalizer is the colimit of a system: on the summand of an
 arrow `a : i ⟶ j` it is the inclusion of `A j`. -/
 noncomputable def systemColimitRight : (∐ fun x : Σ i j : K, i ⟶ j => A x.2.1) ⟶ ∐ A :=
-  Sigma.desc fun x => Sigma.ι A x.2.1
+  Limits.Sigma.desc fun x => Limits.Sigma.ι A x.2.1
 
 /-- **The colimit of a system**, as a coequalizer of two maps between coproducts. -/
 noncomputable def systemColimit : 𝒞 :=
-  coequalizer (systemColimitLeft A T) (systemColimitRight A)
+  Limits.coequalizer (systemColimitLeft A T) (systemColimitRight A)
 
 /-- The legs of the colimit of a system. -/
 noncomputable def systemColimitι (i : K) : A i ⟶ systemColimit A T :=
-  Sigma.ι A i ≫ coequalizer.π _ _
+  Limits.Sigma.ι A i ≫ Limits.coequalizer.π _ _
 
 /-- The legs of the colimit of a system are compatible with the transition maps. -/
 theorem systemColimitι_compatible {i j : K} (a : i ⟶ j) :
     T a ≫ systemColimitι A T i = systemColimitι A T j := by
-  have h := congrArg (Sigma.ι (fun x : Σ i j : K, i ⟶ j => A x.2.1) ⟨i, j, a⟩ ≫ ·)
-    (coequalizer.condition (systemColimitLeft A T) (systemColimitRight A))
+  have h := congrArg (Limits.Sigma.ι (fun x : Σ i j : K, i ⟶ j => A x.2.1) ⟨i, j, a⟩ ≫ ·)
+    (Limits.coequalizer.condition (systemColimitLeft A T) (systemColimitRight A))
   simpa [systemColimitLeft, systemColimitRight, systemColimitι, systemColimit] using h
 
 /-- **Colimits of systems exist** in a category with the relevant coproducts and coequalizers. -/
 theorem isSystemColimit_systemColimit :
     IsSystemColimit A T (systemColimit A T) (systemColimitι A T) := by
   intro G τ hτ
-  have hc : systemColimitLeft A T ≫ Sigma.desc τ = systemColimitRight A ≫ Sigma.desc τ := by
-    refine Sigma.hom_ext _ _ fun x => ?_
+  have hc : systemColimitLeft A T ≫ Limits.Sigma.desc τ = systemColimitRight A ≫ Limits.Sigma.desc τ := by
+    refine Limits.Sigma.hom_ext _ _ fun x => ?_
     simp [systemColimitLeft, systemColimitRight, hτ]
-  refine ⟨coequalizer.desc (Sigma.desc τ) hc, fun i => by
+  refine ⟨Limits.coequalizer.desc (Limits.Sigma.desc τ) hc, fun i => by
     simp [systemColimitι, systemColimit], fun χ hχ => ?_⟩
-  refine coequalizer.hom_ext (Sigma.hom_ext _ _ fun i => ?_)
+  refine Limits.coequalizer.hom_ext (Limits.Sigma.hom_ext _ _ fun i => ?_)
   simpa [systemColimitι, systemColimit] using (Category.assoc _ _ _).symm.trans (hχ i)
 
 end Existence
@@ -278,3 +280,4 @@ theorem IsSystemColimit.of_isIso (hψ : ∀ {i j : Iᵒᵖ} (a : i ⟶ j), T a �
 end Iso
 
 end CategoryTheory.Limits
+end Stacks

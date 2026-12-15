@@ -67,23 +67,25 @@ and the identity of `X` is its own modification.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Stacks 01VS for the trivial invertible sheaf.** Every affine scheme locally of finite type
 over `S` admits an immersion into a projective space over `S`, over `S`.
 
 This is the only consequence of ampleness that the Stacks proof of Chow's lemma over a
 Noetherian base uses. -/
-def HasAffineProjectiveChart (S : Scheme.{u}) : Prop :=
-  ∀ (U : Scheme.{u}) [IsAffine U] (g : U ⟶ S) [LocallyOfFiniteType g],
+def HasAffineProjectiveChart (S : AlgebraicGeometry.Scheme.{u}) : Prop :=
+  ∀ (U : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine U] (g : U ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType g],
     ∃ (n : ℕ) (i : U ⟶ ProjectiveSpace n S),
-      IsImmersion i ∧ i ≫ (ProjectiveSpace n S ↘ S) = g
+      AlgebraicGeometry.IsImmersion i ∧ i ≫ (ProjectiveSpace n S ↘ S) = g
 
 /-- **The full conclusion of Chow's lemma, Stacks 0200**: a proper surjective `π : X' ⟶ X` with
 `X'` immersed in a projective space over `S` compatibly with the maps to `S`, which is moreover
@@ -91,8 +93,8 @@ an isomorphism over a dense open subscheme of `X`.
 
 This strengthens `AlgebraicGeometry.HasChowModification` by the last clause. -/
 def HasDenseChowModification (f : X ⟶ S) : Prop :=
-  ∃ (n : ℕ) (X' : Scheme.{u}) (π : X' ⟶ X) (i : X' ⟶ ProjectiveSpace n S) (U : X.Opens),
-    IsProper π ∧ Surjective π ∧ IsImmersion i ∧ π ≫ f = i ≫ (ProjectiveSpace n S ↘ S) ∧
+  ∃ (n : ℕ) (X' : AlgebraicGeometry.Scheme.{u}) (π : X' ⟶ X) (i : X' ⟶ ProjectiveSpace n S) (U : X.Opens),
+    AlgebraicGeometry.IsProper π ∧ AlgebraicGeometry.Surjective π ∧ AlgebraicGeometry.IsImmersion i ∧ π ≫ f = i ≫ (ProjectiveSpace n S ↘ S) ∧
       Dense (U : Set X) ∧ IsIso (π ∣_ U)
 
 /-- Forgetting the dense open. -/
@@ -109,12 +111,12 @@ modification immersed in a projective space over the base, which is an isomorphi
 open subscheme of the source. -/
 theorem hasDenseChowModification_of_hasAffineProjectiveChart
     (hchart : HasAffineProjectiveChart S) (hsegre : HasSegreEmbedding S) (f : X ⟶ S)
-    [IsNoetherian S] [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f] :
+    [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] :
     HasDenseChowModification f := by
   classical
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : CompactSpace X := (quasiCompact_iff_compactSpace f).mp inferInstance
-  have : IsNoetherian X := ⟨⟩
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace X := (AlgebraicGeometry.quasiCompact_iff_compactSpace f).mp inferInstance
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   obtain ⟨F, U, hAffine, hcover, hSubset, hdense⟩ := exists_finite_dense_affine_open_cover (X := X)
   have : NoetherianSpace U.toScheme := U.ι.isOpenEmbedding.isInducing.noetherianSpace
   by_cases hF : F.Nonempty
@@ -126,33 +128,33 @@ theorem hasDenseChowModification_of_hasAffineProjectiveChart
       fun V => V.val.ι.isOpenEmbedding.isInducing.noetherianSpace
     -- a projective chart for each member of the cover, by Stacks 01VS over `S`
     have hcharts (V : I) : ∃ (n : ℕ) (i : V.val.toScheme ⟶ ProjectiveSpace n S),
-        IsImmersion i ∧ i ≫ (ProjectiveSpace n S ↘ S) = V.val.ι ≫ f := by
-      have : IsAffine V.val.toScheme := hAffine V.val V.property
+        AlgebraicGeometry.IsImmersion i ∧ i ≫ (ProjectiveSpace n S ↘ S) = V.val.ι ≫ f := by
+      have : AlgebraicGeometry.IsAffine V.val.toScheme := hAffine V.val V.property
       exact hchart V.val.toScheme (V.val.ι ≫ f)
     choose n j hj hcomm using hcharts
-    have hjI : ∀ V, IsImmersion (j V) := hj
+    have hjI : ∀ V, AlgebraicGeometry.IsImmersion (j V) := hj
     -- their restrictions to `U` are charts of `U` over `S`
-    have hAimm (V : I) : IsImmersion (X.homOfLE (hSubset V.val V.property) ≫ j V) := by
+    have hAimm (V : I) : AlgebraicGeometry.IsImmersion (X.homOfLE (hSubset V.val V.property) ≫ j V) := by
       infer_instance
     have hAcomm (V : I) :
         (X.homOfLE (hSubset V.val V.property) ≫ j V) ≫ (ProjectiveSpace (n V) S ↘ S) =
           U.ι ≫ f := by
-      rw [Category.assoc, hcomm, Scheme.homOfLE_ι_assoc]
+      rw [Category.assoc, hcomm, AlgebraicGeometry.Scheme.homOfLE_ι_assoc]
     -- all the charts of `U` factor through one scheme projective over `S`, by Segre
     obtain ⟨P, q, N, c, a, hc, hcq, ha, haq, hr⟩ :=
       exists_chartEnvelope_of_finite hsegre (f := U.ι ≫ f) n
         (fun V => X.homOfLE (hSubset V.val V.property) ≫ j V) hAimm hAcomm
-    have : IsClosedImmersion c := hc
-    have : IsImmersion a := ha
-    have hqproper : IsProper q := by rw [← hcq]; infer_instance
-    have : IsSchemeTheoreticallyDominant a.toImage := isSchemeTheoreticallyDominant_toImage a
+    have : AlgebraicGeometry.IsClosedImmersion c := hc
+    have : AlgebraicGeometry.IsImmersion a := ha
+    have hqproper : AlgebraicGeometry.IsProper q := by rw [← hcq]; infer_instance
+    have : AlgebraicGeometry.IsSchemeTheoreticallyDominant a.toImage := isSchemeTheoreticallyDominant_toImage a
     -- a proper chart over each member of the cover
     choose r hrq har using hr
     have hlocal (V : I) := exists_chart_of_image f q U V.val (hSubset V.val V.property) a (n V)
       (j V) (hcomm V) (r V) (hrq V) (har V)
     choose W k p s hk hp hsk hsp hkbase using hlocal
-    have : ∀ V, IsOpenImmersion (k V) := hk
-    have : ∀ V, IsProper (p V) := hp
+    have : ∀ V, AlgebraicGeometry.IsOpenImmersion (k V) := hk
+    have : ∀ V, AlgebraicGeometry.IsProper (p V) := hp
     -- glue them
     obtain ⟨Y, i, π, t, hi, hπ, hiq, hti, htπ, hiso⟩ :=
       exists_modification_of_dense_charts f (a.imageι ≫ q) U a.toImage
@@ -161,17 +163,17 @@ theorem hasDenseChowModification_of_hasAffineProjectiveChart
           obtain ⟨V, hV, hxV⟩ := hcover x
           exact ⟨⟨V, hV⟩, hxV⟩)
         (fun V => hSubset V.val V.property) W k p s hsk hsp hkbase
-    have : IsOpenImmersion i := hi
-    have : IsProper π := hπ
+    have : AlgebraicGeometry.IsOpenImmersion i := hi
+    have : AlgebraicGeometry.IsProper π := hπ
     refine ⟨N, Y, π, i ≫ a.imageι ≫ c, U, hπ,
       surjective_of_isProper_of_dense_section π U t htπ hdense, inferInstance, ?_, hdense, hiso⟩
     rw [← hiq, Category.assoc, Category.assoc, hcq]
   · have : IsEmpty X := ⟨fun x => by
       obtain ⟨V, hV, -⟩ := hcover x
       exact hF ⟨V, hV⟩⟩
-    have : IsAffine X := inferInstance
+    have : AlgebraicGeometry.IsAffine X := inferInstance
     obtain ⟨m, e, he, hecomm⟩ := hchart X f
-    have : IsImmersion e := he
+    have : AlgebraicGeometry.IsImmersion e := he
     refine ⟨m, X, 𝟙 X, e, ⊤, inferInstance, ⟨fun x => ⟨x, rfl⟩⟩, he, ?_, by simp, ?_⟩
     · rw [Category.id_comp, hecomm]
     · infer_instance
@@ -182,8 +184,9 @@ the structure sheaf and the Segre embedding over `S`, a separated morphism of fi
 Noetherian base has a Chow modification. -/
 theorem hasChowModification_of_hasAffineProjectiveChart
     (hchart : HasAffineProjectiveChart S) (hsegre : HasSegreEmbedding S) (f : X ⟶ S)
-    [IsNoetherian S] [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f] :
+    [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] :
     HasChowModification f :=
   (hasDenseChowModification_of_hasAffineProjectiveChart hchart hsegre f).hasChowModification
 
 end AlgebraicGeometry
+end Stacks

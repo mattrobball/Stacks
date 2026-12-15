@@ -62,7 +62,7 @@ variable (Z : RingedSpace.{u, u})
   [(Opens.grothendieckTopology Z.carrier).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 /-- Derived tensor products of morphisms compose factorwise. -/
-theorem tensorMap_comp {A A' A'' B B' B'' : DerivedCategory (Mod Z.sheaf)} (x : A ⟶ A')
+theorem tensorMap_comp {A A' A'' B B' B'' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)} (x : A ⟶ A')
     (x' : A' ⟶ A'') (y : B ⟶ B') (y' : B' ⟶ B'') :
     tensorMap Z x y ≫ tensorMap Z x' y' = tensorMap Z (x ≫ x') (y ≫ y') :=
   (CategoryTheory.bifunctor_map_comp_both (Functor.uncurry.obj
@@ -76,7 +76,7 @@ theorem tensorMap_comp {A A' A'' B B' B'' : DerivedCategory (Mod Z.sheaf)} (x : 
 is the image of `x` under the tensor–internal-hom bijection of [Stacks, Tag 08DI], up to the
 comparison `Stacks.Cohomology.DerivedKunnethExt.tensorBridge` of the two derived tensor
 products. -/
-theorem tensorMap_id_comp_sheafHomEval (A B C : DerivedCategory (Mod Z.sheaf))
+theorem tensorMap_id_comp_sheafHomEval (A B C : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf))
     (x : C ⟶ sheafHomObj Z A B) :
     tensorMap Z x (𝟙 A) ≫ sheafHomEval Z A B =
       ((tensorBridge Z).inv.app C).app A ≫
@@ -129,8 +129,8 @@ variable {S X Y W : RingedSpace.{u, u}} (a : X ⟶ S) (b : Y ⟶ S) (p : W ⟶ X
 is the monoidality isomorphism of [Stacks, Tag 079U] for `Lf^*` at `(Z₁, Z₂)`, followed by the
 derived tensor product on `W` of `Lf^*s` and of `Lf^*t`, each followed by the counit leg of its
 side. -/
-theorem homEquiv_symm_kunnethMap {Z₁ Z₂ : DerivedCategory (Mod S.sheaf)}
-    (K : DerivedCategory (Mod X.sheaf)) (M : DerivedCategory (Mod Y.sheaf))
+theorem homEquiv_symm_kunnethMap {Z₁ Z₂ : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod S.sheaf)}
+    (K : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod X.sheaf)) (M : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Y.sheaf))
     (s : Z₁ ⟶ (derivedPushforwardFunctor a).obj K)
     (t : Z₂ ⟶ (derivedPushforwardFunctor b).obj M) :
     ((derivedAdjunction f).homEquiv _ _).symm
@@ -156,8 +156,8 @@ theorem homEquiv_symm_kunnethMap {Z₁ Z₂ : DerivedCategory (Mod S.sheaf)}
 is the monoidality isomorphism of [Stacks, Tag 079U] for `Lf^*` at `(Z₁, Z₂)`, followed by the
 derived tensor product on `W` of `Lf^*s` and of `Lf^*t` — each followed by the counit leg of its
 side — followed by `Stacks.Cohomology.DerivedKunnethExt.boxSheafHomMap`. -/
-theorem homEquiv_symm_kunnethExtMap {Z₁ Z₂ : DerivedCategory (Mod S.sheaf)}
-    (K K' : DerivedCategory (Mod X.sheaf)) (M M' : DerivedCategory (Mod Y.sheaf))
+theorem homEquiv_symm_kunnethExtMap {Z₁ Z₂ : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod S.sheaf)}
+    (K K' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod X.sheaf)) (M M' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Y.sheaf))
     (s : Z₁ ⟶ (derivedPushforwardFunctor a).obj (sheafHomObj X K K'))
     (t : Z₂ ⟶ (derivedPushforwardFunctor b).obj (sheafHomObj Y M M')) :
     ((derivedAdjunction f).homEquiv _ _).symm

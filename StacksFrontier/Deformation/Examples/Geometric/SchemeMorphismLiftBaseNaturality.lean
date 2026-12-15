@@ -64,9 +64,10 @@ data alone (`Stacks.Thickenings.DerivationSectionsCorrespond`), so it holds at e
 * [Stacks Project, Tag 0E3V](https://stacks.math.columbia.edu/tag/0E3V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -383,7 +384,7 @@ include hf in
 structure `AlgebraicGeometry.modulesLinear k (Over.mk (f ≫ pY))`, the endomorphism `c • 𝟙` acts on
 sections over `U` as multiplication by the function `c` determines on `U`. -/
 theorem smul_id_app_apply (c : k) (M : X.Modules) (U : X.Opens) (s : Γ(M, U)) :
-    letI : Linear k X.Modules := modulesLinear k (Over.mk (f ≫ pY))
+    letI : Linear k X.Modules := AlgebraicGeometry.modulesLinear k (Over.mk (f ≫ pY))
     (Scheme.Modules.Hom.app (c • 𝟙 M) U).hom s = baseSection pX c U • s := by
   subst hf
   rfl
@@ -437,10 +438,10 @@ theorem liftActionTransport_crossScaling (c : k)
         (firstOrderPushforwardCross_base QX).symm)))
     (θ : Stacks.Smooth.pullbackCotangentSheaf pY f ⟶
       Stacks.Thickenings.conormalModules (firstOrderPushforwardCross QX).specialMap) :
-    letI : Linear k X.Modules := modulesLinear k (Over.mk (f ≫ pY))
+    letI : Linear k X.Modules := AlgebraicGeometry.modulesLinear k (Over.mk (f ≫ pY))
     liftActionTransport f pX pY hf (crossScaling QX c) (crossScaling QY c)
       (crossScaling_base_comp pX pY QX QY c) hm hm ℓ₁ θ = c • θ := by
-  let : Linear k X.Modules := modulesLinear k (Over.mk (f ≫ pY))
+  let : Linear k X.Modules := AlgebraicGeometry.modulesLinear k (Over.mk (f ≫ pY))
   have hsq := ker_specialMap_pow_two_eq_bot (firstOrderPushforwardCross QX) hm
   have hc : Stacks.Thickenings.IsConormalMapOver hsq hsq (crossScaling QX c).special_compat
       (c • 𝟙 (Stacks.Thickenings.conormalModules (firstOrderPushforwardCross QX).specialMap :
@@ -476,3 +477,4 @@ end Scaling
 end Deformation.Examples
 
 end
+end Stacks

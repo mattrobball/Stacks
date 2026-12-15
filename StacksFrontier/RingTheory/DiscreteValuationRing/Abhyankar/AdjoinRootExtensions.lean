@@ -23,15 +23,17 @@ extensions in which a given element, in particular the uniformizer, becomes an `
 
 @[expose] public section
 
+namespace Stacks
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 section
 
 universe u v w x y z
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
-open Polynomial
+open _root_.Polynomial
 
 private theorem etale_adjoinRoot_of_monic_of_separable
     {R : Type*} [CommRing R] {f : R[X]} (hf : f.Monic) (hs : f.Separable) :
@@ -732,3 +734,4 @@ theorem exists_finite_separable_extension_uniformizer_pow_eq
 end
 
 end IsDiscreteValuationRing
+end Stacks

@@ -15,6 +15,7 @@ representing it.
   pseudo-coherent, Stacks 064Q (4).
 -/
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 @[expose] public section
@@ -55,3 +56,4 @@ public theorem isModulePseudoCoherent_of_isFiniteFree {M : ModuleCat.{v} R}
 end StacksDraft.PseudoCoherence
 
 end
+end Stacks

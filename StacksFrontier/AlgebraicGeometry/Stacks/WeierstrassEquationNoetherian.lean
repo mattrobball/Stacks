@@ -26,9 +26,10 @@ is near the image of `y` a restriction of the Weierstrass family.
 * `AlgebraicGeometry.ModuliEllipticCurves.Weierstrass.hasLocalComparison_of_cubicSections`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.TensorPowers (natTensorPow)
 open Stacks.ProjectiveFromSections
 open Stacks.AlgebraicGeometry.ProjChartFromRatios (mulSections)
@@ -244,7 +245,7 @@ private theorem isProper_pullback_map {S T : Scheme.{u}} (E : PointedFamily S) [
 `Ideal.ResidueField`.** The fibre over the residue field `κ(x)` of the scheme `Spec A` is the base
 change of the fibre over `x.asIdeal.ResidueField` along the canonical isomorphism of the two
 fields. -/
-theorem _root_.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.isGenusOneAt_iff_residueField
+theorem _root_.Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.isGenusOneAt_iff_residueField
     {A : Type u} [CommRing A] (E : PointedFamily (Spec (.of A))) [IsProper E.map]
     (p : Ideal A) [p.IsPrime] :
     E.IsGenusOneAt (show Spec (.of A) from ⟨p, ‹_›⟩) ↔
@@ -424,3 +425,4 @@ theorem localWeierstrassNoetherian : LocalWeierstrassNoetherian.{u} :=
 end AlgebraicGeometry.ModuliEllipticCurves.Weierstrass
 
 end
+end Stacks

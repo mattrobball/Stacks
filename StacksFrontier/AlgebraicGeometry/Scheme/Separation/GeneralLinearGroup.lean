@@ -38,7 +38,9 @@ coordinate ring, so their basic opens cover `GL₂`.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -82,3 +84,4 @@ public lemma iSup_basicOpen_firstRow_eq_top :
   PrimeSpectrum.iSup_basicOpen_eq_top_iff.mpr (span_firstRow_eq_top k)
 
 end AlgebraicGeometry
+end Stacks

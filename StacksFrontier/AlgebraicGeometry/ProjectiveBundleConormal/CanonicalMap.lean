@@ -106,7 +106,7 @@ the map, not that it is an isomorphism, and the latter is not proved here.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MonoidalCategory
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafInternalHom (isSheaf_structureRingPresheaf)
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.ProjectiveBundleSplitting
@@ -121,7 +121,7 @@ tensor product sheaf of Tag 01CA and whose unit is the structure sheaf, both def
 Deliberately local: `AlgebraicGeometry.Scheme.Modules` carries more than one. -/
 @[instance_reducible] local instance monoidalSheafTensor (X : Scheme.{u}) :
     MonoidalCategory X.Modules :=
-  _root_.SheafOfModules.monoidalCategorySheafTensor X.toRingedSpace.sheaf
+  SheafOfModules.monoidalCategorySheafTensor X.toRingedSpace.sheaf
 
 /-! ### Tag 01CD and the structure-sheaf unit, ascribed at the scheme spelling -/
 
@@ -330,7 +330,7 @@ theorem pullback_kernelTautologicalMapTwisted_eq_zero :
         pullbackTensorComparison σ (tautologicalTwist E (symPieces E))
           (inverseTautologicalTwist E) = 0 := by
       have : MonoidalPreadditive X.Modules :=
-        _root_.SheafOfModules.monoidalPreadditiveSheafTensor X.toRingedSpace.sheaf
+        SheafOfModules.monoidalPreadditiveSheafTensor X.toRingedSpace.sheaf
       rw [← hnat, hv, MonoidalPreadditive.zero_whiskerRight, comp_zero]
     exact (Preadditive.IsIso.comp_right_eq_zero _ _).mp h2
   rw [kernelTautologicalMapTwisted, Functor.map_comp, hwhisker, zero_comp]

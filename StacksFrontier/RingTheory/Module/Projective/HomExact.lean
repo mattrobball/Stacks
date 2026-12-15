@@ -48,11 +48,13 @@ The modules range over a universe `max u v` containing that of `R`, so that the 
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
-open CategoryTheory Limits Opposite
+open _root_.CategoryTheory Limits Opposite
 
 namespace Module
+open scoped _root_.Module
 
 section Ring
 
@@ -72,11 +74,11 @@ theorem projective_iff_homLeft_shortExact :
         Function.Surjective (LinearMap.compRight (M := P) ℕ g) := by
   refine ⟨fun _ N₁ N₂ N₃ _ _ _ _ _ _ f g hf hfg hg ↦ ?_, fun h ↦ ?_⟩
   · obtain ⟨hinj, hex⟩ := (LinearMap.exact_iff_homLeft f g).1 ⟨hf, hfg⟩ P
-    exact ⟨hinj, hex, fun k ↦ projective_lifting_property g k hg⟩
+    exact ⟨hinj, hex, fun k ↦ Module.projective_lifting_property g k hg⟩
   · have hπ := Finsupp.linearCombination_id_surjective R P
     obtain ⟨-, -, hsurj⟩ := h _ _ _ _ _ (LinearMap.ker _).injective_subtype
       (LinearMap.exact_subtype_ker_map _) hπ
-    exact projective_def'.2 (hsurj LinearMap.id)
+    exact Module.projective_def'.2 (hsurj LinearMap.id)
 
 end Ring
 
@@ -103,7 +105,7 @@ theorem projective_iff_shortExact_map_linearCoyoneda :
       exact fun a b hab ↦ (cancel_mono S.f).1 hab
     · rw [ModuleCat.epi_iff_surjective]
       intro k
-      obtain ⟨l, hl⟩ := projective_lifting_property S.g.hom k.hom
+      obtain ⟨l, hl⟩ := Module.projective_lifting_property S.g.hom k.hom
         ((ModuleCat.epi_iff_surjective _).1 hS.epi_g)
       exact ⟨ModuleCat.ofHom l, ModuleCat.hom_ext (by
         rw [← hl]
@@ -112,7 +114,7 @@ theorem projective_iff_shortExact_map_linearCoyoneda :
     have hepi := (h _ (LinearMap.shortExact_shortComplexKer hπ)).epi_g
     rw [ModuleCat.epi_iff_surjective] at hepi
     obtain ⟨s, hs⟩ := hepi (𝟙 (ModuleCat.of R P))
-    exact projective_def'.2 ⟨s.hom, congrArg ModuleCat.Hom.hom hs⟩
+    exact Module.projective_def'.2 ⟨s.hom, congrArg ModuleCat.Hom.hom hs⟩
 
 /-- An `R`-module `P` is projective if and only if the functor
 `Hom_R(P, -) : ModuleCat R ⥤ ModuleCat R` is exact, in the sense that it preserves finite
@@ -129,3 +131,4 @@ theorem projective_iff_preservesFiniteLimits_and_preservesFiniteColimits_linearC
 end CommRing
 
 end Module
+end Stacks

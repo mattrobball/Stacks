@@ -86,9 +86,10 @@ are in `StacksFrontier.AlgebraicGeometry.Stacks.CoherenceConditionsEquivalence`.
 * [Stacks Project, Tag 0GR5](https://stacks.math.columbia.edu/tag/0GR5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u m t
 
@@ -116,7 +117,7 @@ noncomputable abbrev spaceChartRestriction (𝒳 : AlgebraicStacks.{u, t} B S hS
     (algebraicSpaceStack.{u, t} B S hS F hF).val.isFiberedInGroupoids
     𝒳.val.isFiberedInGroupoids
     (StacksRepresentableCFG.EquivalenceOver.refl _)
-    (CatFiberedInGroupoids.homFunctor f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
     (BigFppfOver.isFibredOneMorphism_homFunctor B S hS f.hom)
     (FibredSite.restrictSiteModules B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .etale M)
 
@@ -129,7 +130,7 @@ Local Noetherianity of `U` is the étale-local property of Stacks 03E6 at
 abbrev IsCoherentOnNoetherianSpaceCharts (𝒳 : AlgebraicStacks.{u, t} B S hS)
     (M : SheafOfModules.{m} (ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids B.topology le_rfl)) : Prop :=
-  M.IsQuasicoherentOnSite ∧
+  (SheafOfModules.IsQuasicoherentOnSite M) ∧
     ∀ (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
       (f : algebraicSpaceStack.{u, t} B S hS F hF ⟶ 𝒳),
       Space.HasEtaleLocalProperty B S hS F (fun Z : Scheme.{u} ↦ IsLocallyNoetherian Z) →
@@ -142,7 +143,7 @@ space `U` which is locally of finite type, flat and surjective and along which t
 abbrev IsCoherentOnSomeFlatSpaceChart (𝒳 : AlgebraicStacks.{u, t} B S hS)
     (M : SheafOfModules.{m} (ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids B.topology le_rfl)) : Prop :=
-  M.IsQuasicoherentOnSite ∧
+  (SheafOfModules.IsQuasicoherentOnSite M) ∧
     ∃ (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
       (f : algebraicSpaceStack.{u, t} B S hS F hF ⟶ 𝒳),
       AlgebraicStacks.IsLocallyOfFiniteType B S hS f ∧ AlgebraicStacks.IsFlat B S hS f ∧
@@ -185,3 +186,4 @@ theorem isCoherentOnSomeFlatSpaceChart_of_isCoherentOnNoetherianSpaceCharts
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -36,13 +36,15 @@ components of `d` read in `𝒳`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 06XH** (2) in the family form: along a surjective smooth 1-morphism of algebraic
 stacks, an object of the base lifts over every member of some étale jointly surjective family of
@@ -53,9 +55,9 @@ theorem exists_etaleFamily_fibre_lift {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS
     (hsmooth : AlgebraicStacks.IsSmooth B S hS f)
     (U : BigFppfOver B S hS) (y : 𝒴.val.val.p.Fiber U) :
     ∃ (I : Type (u + 1)) (W : I → B.Schemes) (e : ∀ i, W i ⟶ U.left),
-      (∀ i, Etale (B.inclusion.map (e i))) ∧
+      (∀ i, AlgebraicGeometry.Etale (B.inclusion.map (e i))) ∧
       (∀ t : B.inclusion.obj U.left, ∃ i, t ∈ Set.range (B.inclusion.map (e i))) ∧
-      ∀ i, ∃ (x : 𝒳.val.val.obj) (α : (CatFiberedInGroupoids.homFunctor f.hom).obj x ⟶ y.val),
+      ∀ i, ∃ (x : 𝒳.val.val.obj) (α : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj x ⟶ y.val),
         𝒴.val.val.p.IsHomLift
           (Over.homMk (e i) : (Over.mk (e i ≫ U.hom) : BigFppfOver B S hS) ⟶ U) α := by
   obtain ⟨T, m, hmsm, hmsurj, z, φ, hφ⟩ :=
@@ -69,16 +71,16 @@ theorem exists_etaleFamily_fibre_lift {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS
   set hm : (Over.mk (m ≫ U.hom) : BigFppfOver B S hS) ⟶ U := Over.homMk m rfl with hmdef
   have hb : b ≫ hm = (Over.homMk (e i) : (Over.mk (e i ≫ U.hom) : BigFppfOver B S hS) ⟶ U) :=
     Over.OverMorphism.ext (by simp [hbdef, hmdef, hc])
-  have hw : CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p = 𝒳.val.val.p := f.hom.hom.w
+  have hw : CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p = 𝒳.val.val.p := f.hom.hom.w
   have hzbase : 𝒳.val.val.p.obj z = Over.mk (m ≫ U.hom) := by
     rw [← hw]
     exact IsHomLift.domain_eq 𝒴.val.val.p hm φ
   obtain ⟨z', ρ, hρ⟩ := 𝒳.val.isFiberedInGroupoids.exists_lift b z hzbase
-  refine ⟨z', (CatFiberedInGroupoids.homFunctor f.hom).map ρ ≫ φ, ?_⟩
+  refine ⟨z', (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map ρ ≫ φ, ?_⟩
   rw [← hb]
-  have h₁ : 𝒴.val.val.p.IsHomLift b ((CatFiberedInGroupoids.homFunctor f.hom).map ρ) :=
-    PresheafOfCategories.isHomLift_map_of_comp hw b ρ hρ
-  exact IsHomLift.comp 𝒴.val.val.p b hm ((CatFiberedInGroupoids.homFunctor f.hom).map ρ) φ
+  have h₁ : 𝒴.val.val.p.IsHomLift b ((CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map ρ) :=
+    CategoryTheory.PresheafOfCategories.isHomLift_map_of_comp hw b ρ hρ
+  exact IsHomLift.comp 𝒴.val.val.p b hm ((CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map ρ) φ
 
 /-- **Arrows between flat objects factor étale-locally through flat arrows.**  For flat objects
 `y`, `x` of an algebraic stack `𝒳` and an arbitrary arrow `φ : y ⟶ x`, there is an étale jointly
@@ -90,14 +92,14 @@ theorem exists_flat_factorization (𝒳 : AlgebraicStacks.{u, w} B S hS)
     {y x : 𝒳.val.val.obj} (hy : flatObject B S hS 𝒳.val y) (hx : flatObject B S hS 𝒳.val x)
     (φ : y ⟶ x) :
     ∃ (I : Type (u + 1)) (W : I → B.Schemes) (e : ∀ i, W i ⟶ (𝒳.val.val.p.obj y).left),
-      (∀ i, Etale (B.inclusion.map (e i))) ∧
+      (∀ i, AlgebraicGeometry.Etale (B.inclusion.map (e i))) ∧
       (∀ t : B.inclusion.obj (𝒳.val.val.p.obj y).left,
         ∃ i, t ∈ Set.range (B.inclusion.map (e i))) ∧
       ∀ i, ∃ (y' w : 𝒳.val.val.obj) (κ : y' ⟶ y) (χ : y' ⟶ w) (π₁ : w ⟶ y) (π₂ : w ⟶ x),
           𝒳.val.val.p.IsHomLift (Over.homMk (e i) : (Over.mk (e i ≫ (𝒳.val.val.p.obj y).hom) :
             BigFppfOver B S hS) ⟶ 𝒳.val.val.p.obj y) κ ∧
-          Flat (B.inclusion.map (𝒳.val.val.p.map π₁).left) ∧
-          Flat (B.inclusion.map (𝒳.val.val.p.map π₂).left) ∧
+          AlgebraicGeometry.Flat (B.inclusion.map (𝒳.val.val.p.map π₁).left) ∧
+          AlgebraicGeometry.Flat (B.inclusion.map (𝒳.val.val.p.map π₂).left) ∧
           χ ≫ π₁ = κ ∧ χ ≫ π₂ = κ ≫ φ := by
   set p := 𝒳.val.val.p with hp
   have hfib := 𝒳.val.isFiberedInGroupoids
@@ -112,18 +114,18 @@ theorem exists_flat_factorization (𝒳 : AlgebraicStacks.{u, w} B S hS)
   let yF₀ : p.Fiber V := Functor.Fiber.mk (a := y) rfl
   let F := c.sliceFunctor yF₀
   let G := f₁.hom.hom.toFunctor
-  have hG : G = Functor.TwoYoneda.liftFunctor p hfib U xF := rfl
+  have hG : G = CategoryTheory.Functor.TwoYoneda.liftFunctor p hfib U xF := rfl
   -- the lift of `x` along an object `a` of `Over U`, and its strongly cartesian arrow to `x`
   let φL : ∀ a : Over U, G.obj a ⟶ x := fun a =>
-    (Functor.TwoYoneda.chosenLift p hfib U xF a).φ
+    (CategoryTheory.Functor.TwoYoneda.chosenLift p hfib U xF a).φ
   have hφL : ∀ a : Over U, p.IsStronglyCartesian a.hom (φL a) := fun a =>
-    (Functor.TwoYoneda.chosenLift p hfib U xF a).isStronglyCartesian
+    (CategoryTheory.Functor.TwoYoneda.chosenLift p hfib U xF a).isStronglyCartesian
   have hGφ : ∀ {a a' : Over U} (g : a ⟶ a'), G.map g ≫ φL a' = φL a := fun {a a'} g =>
     Functor.IsStronglyCartesian.fac p a'.hom (φL a') (Over.w g).symm (φL a)
   -- the 2-fibre product and its primed atlas
   set T := ambientSquare B S hS f₁ yF with hT
   obtain ⟨U₀, a₀, ha₀sm, ha₀surj, hP⟩ := exists_primed_atlas B S hS f₁ yF
-  let d := (CatFiberedInGroupoids.homFunctor a₀.hom).obj (Over.mk (𝟙 U₀))
+  let d := (CategoryTheory.CatFiberedInGroupoids.homFunctor a₀.hom).obj (Over.mk (𝟙 U₀))
   -- the object `s` of the 2-fibre product named by `φ`
   let g : V ⟶ U := p.map φ
   have hφg : p.IsHomLift g φ := inferInstance
@@ -164,30 +166,30 @@ theorem exists_flat_factorization (𝒳 : AlgebraicStacks.{u, w} B S hS)
     AlgebraicStacks.isFlat_baseChange B S hS f₁ (ambientSliceMorphism B S hS yF) T
       (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS
         (ambientSliceMorphism B S hS yF) f₁) hf₁
-  have hdx : Flat ((BigFppfOver.toScheme B S hS).map d.x.hom) :=
+  have hdx : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map d.x.hom) :=
     (flatObject_schemeStack_iff.{u, w} B S hS V d.x).1
       (flatObject_map B S hS T.fst hfst ⟨d, hdflat⟩)
-  have hdy : Flat ((BigFppfOver.toScheme B S hS).map d.y.hom) :=
+  have hdy : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map d.y.hom) :=
     (flatObject_schemeStack_iff.{u, w} B S hS U d.y).1 hP
   -- an arrow lying over a flat morphism of schemes is flat
   have hflat : ∀ {a b : 𝒳.val.val.obj} {A A' : BigFppfOver B S hS} (h : A ⟶ A') (π : a ⟶ b),
-      p.IsHomLift h π → Flat ((BigFppfOver.toScheme B S hS).map h) →
-        Flat (B.inclusion.map (p.map π).left) := fun h π _ hh => by
-    change Flat ((BigFppfOver.toScheme B S hS).map _)
+      p.IsHomLift h π → AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map h) →
+        AlgebraicGeometry.Flat (B.inclusion.map (p.map π).left) := fun h π _ hh => by
+    change AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map _)
     rw [IsHomLift.fac' p h π]
     simp only [Functor.map_comp]
     infer_instance
   -- the lifted object `s'` and its arrow `e` to the atlas object
-  let s' := (CatFiberedInGroupoids.homFunctor a₀.hom).obj x₀
-  let eA : s' ⟶ d := (CatFiberedInGroupoids.homFunctor a₀.hom).map
+  let s' := (CategoryTheory.CatFiberedInGroupoids.homFunctor a₀.hom).obj x₀
+  let eA : s' ⟶ d := (CategoryTheory.CatFiberedInGroupoids.homFunctor a₀.hom).map
     (Over.homMk x₀.hom (Category.comp_id _) : x₀ ⟶ Over.mk (𝟙 U₀))
   obtain ⟨π₁, hπ₁⟩ : ∃ π₁ : F.obj d.x ⟶ y, π₁ = c.map d.x.hom yF₀ :=
     ⟨_, rfl⟩
   obtain ⟨π₂, hπ₂⟩ : ∃ π₂ : F.obj d.x ⟶ x, π₂ = d.iso.hom ≫ φL d.y := ⟨_, rfl⟩
   refine ⟨F.obj s'.x, F.obj d.x, F.map α.a ≫ θ, F.map eA.a, π₁, π₂, ?_, ?_, ?_, ?_, ?_⟩
-  · have h₁ : (Over.forget V).IsHomLift k α.a := TwoFibreProductOver.isHomLift_a α k hα
+  · have h₁ : (Over.forget V).IsHomLift k α.a := CategoryTheory.TwoFibreProductOver.isHomLift_a α k hα
     have : p.IsHomLift k (F.map α.a) :=
-      Functor.isHomLift_map_of_comp_eq (Functor.ChoiceOfPullbacks.sliceFunctor_comp c _) k α.a
+      CategoryTheory.Functor.isHomLift_map_of_comp_eq (CategoryTheory.Functor.ChoiceOfPullbacks.sliceFunctor_comp c _) k α.a
     exact @CategoryTheory.IsHomLift.comp_lift_id_right _ _ _ _ p _ _ _ _ _ k (F.map α.a) this θ
       hcV
   · have : p.IsHomLift d.x.hom π₁ := hπ₁ ▸
@@ -203,9 +205,9 @@ theorem exists_flat_factorization (𝒳 : AlgebraicStacks.{u, w} B S hS)
         d.iso.hom hv
     exact hflat _ π₂ this hdy
   · rw [hπ₁, hθ]
-    have h₁ := Functor.ChoiceOfPullbacks.sliceFunctor_map_fac c
+    have h₁ := CategoryTheory.Functor.ChoiceOfPullbacks.sliceFunctor_map_fac c
       yF₀ α.a
-    have h₂ := Functor.ChoiceOfPullbacks.sliceFunctor_map_fac c
+    have h₂ := CategoryTheory.Functor.ChoiceOfPullbacks.sliceFunctor_map_fac c
       yF₀ eA.a
     simp only at h₁
     exact h₂.trans h₁.symm
@@ -222,3 +224,4 @@ theorem exists_flat_factorization (𝒳 : AlgebraicStacks.{u, w} B S hS)
     exact e₁.trans e₂.symm
 
 end AlgebraicGeometry.Stack.FlatFppf
+end Stacks

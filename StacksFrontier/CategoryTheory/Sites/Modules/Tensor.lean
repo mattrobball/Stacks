@@ -59,7 +59,8 @@ injectivity and surjectivity of `unitTypes` are supplied as the bridging instanc
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory MonoidalCategory
 
 universe v u w w'
 
@@ -300,3 +301,4 @@ lemma sheafification_map_unit
     ((PresheafOfModules.sheafificationAdjunction α).unit.naturality f)).symm
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks

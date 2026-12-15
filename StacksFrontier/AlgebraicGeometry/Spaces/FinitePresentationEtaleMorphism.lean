@@ -64,16 +64,18 @@ content of Stacks 03DM and 03DN rather than of 03M0.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.SheafOfModules.FinitePresentationTransport
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- A finite global presentation is carried by a pushforward-of-modules functor that preserves
@@ -85,8 +87,8 @@ private theorem hasFiniteGlobalPresentation_pushforward {C D : Type (u + 1)} [Ca
     (e : (SheafOfModules.pushforward.{u} φ).obj (SheafOfModules.unit R) ≅ SheafOfModules.unit R')
     (hF : PreservesColimitsOfSize.{u + 1, u + 1} (SheafOfModules.pushforward.{u + 1} φ))
     (hF₀ : (SheafOfModules.pushforward.{u + 1} φ).PreservesZeroMorphisms)
-    (M : SheafOfModules.{u} R) (h : M.HasFiniteGlobalPresentation) :
-    ((SheafOfModules.pushforward.{u} φ).obj M).HasFiniteGlobalPresentation :=
+    (M : SheafOfModules.{u} R) (h : (Stacks.SheafOfModules.HasFiniteGlobalPresentation M)) :
+    (Stacks.SheafOfModules.HasFiniteGlobalPresentation ((SheafOfModules.pushforward.{u} φ).obj M)) :=
   hasFiniteGlobalPresentation_of_functor.{u + 1, u, u} M _ hF hF₀
     (Stacks.SheafOfModules.pushforwardUliftIso.{u + 1, u, u, u, u + 1} φ (SheafOfModules.unit R)
       ≪≫ SheafOfModules.uliftForPresentationMapIso e)
@@ -104,8 +106,8 @@ across the slice equivalence
 theorem hasFiniteGlobalPresentation_over_postcomp_iff (f : Y ⟶ X) (hf : IsEtale B S hS f.hom)
     (M : Modules.{u, u} B S hS X.obj X.property)
     (V : (smallEtaleRingedSite B S hS Y.obj Y.property).C) :
-    (((etaleModulePullback B S hS f hf).obj M).over V).HasFiniteGlobalPresentation ↔
-      (M.over ((ringedSitePostcomp B S hS f hf).obj V)).HasFiniteGlobalPresentation := by
+    (Stacks.SheafOfModules.HasFiniteGlobalPresentation (((etaleModulePullback B S hS f hf).obj M).over V)) ↔
+      (Stacks.SheafOfModules.HasFiniteGlobalPresentation (M.over ((ringedSitePostcomp B S hS f hf).obj V))) := by
   let E : Over V ≌ Over ((ringedSitePostcomp B S hS f hf).obj V) :=
     SmallEtale.postcompOverEquivalence B S hS f hf V
   have hc1 : E.functor.IsContinuous ((smallEtaleRingedSite B S hS Y.obj Y.property).J.over V)
@@ -179,8 +181,8 @@ composites of the charts of `Y`, which carry finite global presentations by hypo
 theorem isFinitePresentationOnSite_etaleModulePullback_iff (f : Y ⟶ X)
     (hf : IsEtale B S hS f.hom) (hsurj : IsSurjective B S hS f.hom)
     (M : Modules.{u, u} B S hS X.obj X.property) :
-    M.IsFinitePresentationOnSite ↔
-      ((etaleModulePullback B S hS f hf).obj M).IsFinitePresentationOnSite := by
+    (Stacks.SheafOfModules.IsFinitePresentationOnSite M) ↔
+      (Stacks.SheafOfModules.IsFinitePresentationOnSite ((etaleModulePullback B S hS f hf).obj M)) := by
   constructor
   · intro hM
     refine ⟨fun V => ?_⟩
@@ -212,7 +214,7 @@ theorem isFinitePresentationOnSite_etaleModulePullback_iff (f : Y ⟶ X)
         (isSurjective_smallEtalePostcomp_obj_hom B S hS f hf hsurj V₀ hV₀)
     refine SheafOfModules.isFinitePresentationOnSite_of_coversTop_hasFiniteGlobalPresentation
       M (K := {Z : (smallEtaleRingedSite B S hS X.obj X.property).C //
-        (M.over Z).HasFiniteGlobalPresentation}) (fun z => z.val) (fun W => ?_) (fun z =>
+        (Stacks.SheafOfModules.HasFiniteGlobalPresentation (M.over Z))}) (fun z => z.val) (fun W => ?_) (fun z =>
             z.property)
     refine (smallEtaleRingedSite B S hS X.obj X.property).J.transitive (hcovU₀ W) _ ?_
     intro W' g hg
@@ -223,7 +225,7 @@ theorem isFinitePresentationOnSite_etaleModulePullback_iff (f : Y ⟶ X)
     have hle : Sieve.functorPushforward (ringedSitePostcomp B S hS f hf)
         (Sieve.ofArrows W₁ g₁) ≤
         Sieve.ofObjects (fun z : {Z : (smallEtaleRingedSite B S hS X.obj X.property).C //
-          (M.over Z).HasFiniteGlobalPresentation} => z.val)
+          (Stacks.SheafOfModules.HasFiniteGlobalPresentation (M.over Z))} => z.val)
           ((ringedSitePostcomp B S hS f hf).obj
             ((SmallEtale.postcompOverInverse B S hS f hf V₀).obj (Over.mk a)).left) := by
       rintro T p ⟨Z₀, p₀, q, hp₀, rfl⟩
@@ -248,10 +250,10 @@ precomposing an étale chart with it returns the chart, and surjective on points
 `AlgebraicGeometry.Space.pointsMap_id` is the identity. -/
 theorem isFinitePresentationOnSite_iff_exists_etale_surjective
     (M : Modules.{u, u} B S hS X.obj X.property) :
-    M.IsFinitePresentationOnSite ↔
+    (Stacks.SheafOfModules.IsFinitePresentationOnSite M) ↔
       ∃ (Z : AlgebraicSpaces B S hS) (f : Z ⟶ X) (hf : IsEtale B S hS f.hom),
         IsSurjective B S hS f.hom ∧
-          ((etaleModulePullback B S hS f hf).obj M).IsFinitePresentationOnSite := by
+          (Stacks.SheafOfModules.IsFinitePresentationOnSite ((etaleModulePullback B S hS f hf).obj M)) := by
   have hidE : IsEtale B S hS (𝟙 X.obj) := fun _ _ hφ => by simpa using hφ
   have hidS : IsSurjective B S hS (𝟙 X.obj) := by
     rw [IsSurjective, pointsMap_id]
@@ -264,3 +266,4 @@ theorem isFinitePresentationOnSite_iff_exists_etale_surjective
 end AlgebraicGeometry.Space
 
 end
+end Stacks

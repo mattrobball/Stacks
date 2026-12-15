@@ -73,13 +73,15 @@ of the larger open, which is a monomorphism on every stalk by Stacks 0F6S part (
 * [Stacks Project, Tag 0F6S](https://stacks.math.columbia.edu/tag/0F6S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale.OpenCoverShriek
+open scoped _root_.AlgebraicGeometry
 
 section FiberPoints
 
@@ -102,11 +104,11 @@ public theorem exists_openFiberPoint_of_mem_opens (V : (B.inclusion.obj X).Opens
     (y : GeometricFiberPoint B f s) (hy : y.val.base default ∈ V) :
     ∃ x, openFiberPoint B (openSchemeι B V) f s x = y := by
   have hr : Set.range y.val.base ⊆ Set.range V.ι.base := by
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     rintro _ ⟨z, rfl⟩
     rwa [Subsingleton.elim z default]
-  let g : s.source ⟶ V.toScheme := IsOpenImmersion.lift V.ι y.val hr
-  have hfac : g ≫ V.ι = y.val := IsOpenImmersion.lift_fac _ _ hr
+  let g : s.source ⟶ V.toScheme := AlgebraicGeometry.IsOpenImmersion.lift V.ι y.val hr
+  have hfac : g ≫ V.ι = y.val := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ hr
   refine ⟨⟨g, ?_⟩, Subtype.ext hfac⟩
   change g ≫ V.ι ≫ B.inclusion.map f = s.hom
   rw [← Category.assoc, hfac]
@@ -173,7 +175,7 @@ end Reindex
 section FaceMapOnStalks
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
 /-- **The Čech face map is determined on stalks by the covariance maps.** A map of stalks which
 composes with the covariance map of the larger open to the covariance map of the smaller one is
@@ -208,7 +210,7 @@ end FaceMapOnStalks
 section Assembly
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   {I : Type (max (u + 1) v)} (U : I → (B.inclusion.obj X).Opens)
 
 /-- The indices of the opens of the covering which contain a given point of the geometric
@@ -266,3 +268,4 @@ end Assembly
 end AlgebraicGeometry.SmallEtale.OpenCoverShriek
 
 end
+end Stacks

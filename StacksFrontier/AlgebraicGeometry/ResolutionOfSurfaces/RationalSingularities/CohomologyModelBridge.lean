@@ -74,25 +74,27 @@ cohomology theories is [Stacks, Tag 03FD], which is carried by the results compo
 * [Stacks Project, Tag 0B4N](https://stacks.math.columbia.edu/tag/0B4N)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The two models of the cohomology of the structure sheaf vanish together**, in every degree.
 On the left is Mathlib's `CategoryTheory.Sheaf.H` of the abelian sheaf underlying `𝒪_X`, on the
 right the degree-`n` right derived functor of module-valued global sections applied to the unit
 module. -/
-theorem subsingleton_sheafH_unit_iff_isZero_rightDerived_evaluation (X : Scheme.{u})
+theorem subsingleton_sheafH_unit_iff_isZero_rightDerived_evaluation (X : AlgebraicGeometry.Scheme.{u})
     [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})] (n : ℕ) :
     Subsingleton (Sheaf.H.{u, u, u, u}
         ((SheafOfModules.toSheaf X.ringCatSheaf).obj (SheafOfModules.unit X.ringCatSheaf)) n) ↔
-      IsZero (((SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : Opens X))).rightDerived n).obj
+      IsZero (((_root_.SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : Opens X))).rightDerived n).obj
         (SheafOfModules.unit X.ringCatSheaf)) :=
   ((Stacks.Cohomology.ModuleComparison.isZero_rightDerived_evaluation_iff_isZero_hgroup
       X.ringCatSheaf (⊤ : Opens X) n (SheafOfModules.unit X.ringCatSheaf)).trans
@@ -104,9 +106,9 @@ spelling.** The left-hand side is the vanishing asserted by
 `AlgebraicGeometry.DefinesRationalSingularity`; the right-hand side is the first right derived
 functor of module-valued global sections, which is what the boundedness and base-change results
 of this development compute with. -/
-theorem isZeroFirstStructureSheafCohomology_iff_isZero_rightDerived (X : Scheme.{u}) :
+theorem isZeroFirstStructureSheafCohomology_iff_isZero_rightDerived (X : AlgebraicGeometry.Scheme.{u}) :
     IsZeroFirstStructureSheafCohomology X ↔
-      IsZero (((SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : Opens X))).rightDerived 1).obj
+      IsZero (((_root_.SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : Opens X))).rightDerived 1).obj
         (SheafOfModules.unit X.ringCatSheaf)) := by
   let : EnoughInjectives (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) :=
     IsGrothendieckAbelian.enoughInjectives
@@ -119,11 +121,11 @@ is `AlgebraicGeometry.isZeroFirstStructureSheafCohomology_iff_isZero_rightDerive
 module-valued side read as `AlgebraicGeometry.firstCohomologyAsBaseModule`, the `A`-module whose
 lengths [Stacks, Tag 0B4N] bounds; restricting the scalars along `A ⟶ Γ(X, 𝒪_X)` does not change
 the carrier, so it does not change whether the carrier is a subsingleton. -/
-theorem subsingleton_firstCohomologyAsBaseModule_iff {A : Type u} [CommRing A] (X : Scheme.{u})
-    (f : X ⟶ Spec (.of A)) :
+theorem subsingleton_firstCohomologyAsBaseModule_iff {A : Type u} [CommRing A] (X : AlgebraicGeometry.Scheme.{u})
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) :
     Subsingleton (firstCohomologyAsBaseModule X f) ↔ IsZeroFirstStructureSheafCohomology X :=
   (ModuleCat.isZero_iff_subsingleton (M :=
-      ((SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : Opens X))).rightDerived 1).obj
+      ((_root_.SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : Opens X))).rightDerived 1).obj
         (SheafOfModules.unit X.ringCatSheaf))).symm.trans
     (isZeroFirstStructureSheafCohomology_iff_isZero_rightDerived X).symm
 
@@ -138,7 +140,7 @@ higher direct images of the `Stacks.AlgebraicGeometry.TopDegreeBaseChange` names
 for `CategoryTheory.Functor.rightDerivedPlus`, so this is the form in which they meet
 `AlgebraicGeometry.DefinesRationalSingularity`. -/
 theorem isZeroFirstStructureSheafCohomology_iff_isZero_firstCohomologyStructureSheaf
-    (X : Scheme.{u}) :
+    (X : AlgebraicGeometry.Scheme.{u}) :
     IsZeroFirstStructureSheafCohomology X ↔
       IsZero (Stacks.AlgebraicGeometry.TopDegreeBaseChange.firstCohomologyStructureSheaf X) :=
   (isZeroFirstStructureSheafCohomology_iff_isZero_rightDerived X).trans
@@ -160,7 +162,7 @@ singularity supplies — the hypothesis of
 theorem definesRationalSingularity_iff_subsingleton_firstCohomologyAsBaseModule (A : Type u)
     [CommRing A] [IsDomain A] :
     DefinesRationalSingularity A ↔
-      ∀ (X : Scheme.{u}) [IsNormal X] (f : X ⟶ Spec (.of A)), IsModification f →
+      ∀ (X : AlgebraicGeometry.Scheme.{u}) [IsNormal X] (f : X ⟶ AlgebraicGeometry.Spec (.of A)), IsModification f →
         Subsingleton (firstCohomologyAsBaseModule X f) :=
   ⟨fun h X _ f hf => (subsingleton_firstCohomologyAsBaseModule_iff X f).2 (h X f hf),
    fun h X _ f hf => (subsingleton_firstCohomologyAsBaseModule_iff X f).1 (h X f hf)⟩
@@ -170,3 +172,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

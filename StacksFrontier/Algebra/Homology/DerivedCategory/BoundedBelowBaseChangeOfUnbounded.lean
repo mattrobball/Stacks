@@ -69,15 +69,15 @@ def boundedBelowBaseChangeIsoOfUnbounded
     (hS : ∀ K : CochainComplex S ℤ, ∃ (I : CochainComplex S ℤ) (q : K ⟶ I),
       I.IsKInjective ∧ QuasiIso q)
     (e : Rg ⋙ π'.mapDerivedCategory ≅ π.mapDerivedCategory ⋙ RG) :
-    g.rightDerivedFunctorPlus ⋙ π'.mapDerivedCategoryPlus ≅
-      π.mapDerivedCategoryPlus ⋙ G.rightDerivedFunctorPlus :=
+    g.rightDerivedFunctorPlus ⋙ (CategoryTheory.Functor.mapDerivedCategoryPlus π') ≅
+      (CategoryTheory.Functor.mapDerivedCategoryPlus π) ⋙ G.rightDerivedFunctorPlus :=
   (DerivedCategory.TStructure.t.plus.fullyFaithfulι.whiskeringRight _).preimageIso
     (Functor.associator _ _ _ ≪≫
-      Functor.isoWhiskerRight (g.boundedDerivedIso Rg αg hA) π'.mapDerivedCategory ≪≫
+      Functor.isoWhiskerRight ((CategoryTheory.Functor.boundedDerivedIso g Rg αg hA)) π'.mapDerivedCategory ≪≫
       Functor.associator _ _ _ ≪≫
       Functor.isoWhiskerLeft DerivedCategory.Plus.ι e ≪≫
       (Functor.associator _ _ _).symm ≪≫
-      Functor.isoWhiskerLeft π.mapDerivedCategoryPlus (G.boundedDerivedIso RG αG hS).symm ≪≫
+      Functor.isoWhiskerLeft (CategoryTheory.Functor.mapDerivedCategoryPlus π) ((CategoryTheory.Functor.boundedDerivedIso G RG αG hS)).symm ≪≫
       (Functor.associator _ _ _).symm)
 
 variable (F : T ⥤ T') [F.Additive]
@@ -97,16 +97,16 @@ def boundedBelowBaseChangeIsoOfUnboundedTransport
     (hS : ∀ K : CochainComplex S ℤ, ∃ (I : CochainComplex S ℤ) (q : K ⟶ I),
       I.IsKInjective ∧ QuasiIso q)
     (e : Rg ⋙ π'.mapDerivedCategory ≅ π.mapDerivedCategory ⋙ RG)
-    (eF : eS ⋙ F ≅ G ⋙ eS') (hacyclic : ∀ I : S, Injective I → F.rightAcyclic (eS.obj I)) :
-    g.rightDerivedFunctorPlus ⋙ (π' ⋙ eS').mapDerivedCategoryPlus ≅
-      (π ⋙ eS).mapDerivedCategoryPlus ⋙ F.rightDerivedFunctorPlus :=
+    (eF : eS ⋙ F ≅ G ⋙ eS') (hacyclic : ∀ I : S, Injective I → (CategoryTheory.Functor.rightAcyclic F (eS.obj I))) :
+    g.rightDerivedFunctorPlus ⋙ (CategoryTheory.Functor.mapDerivedCategoryPlus (π' ⋙ eS')) ≅
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (π ⋙ eS)) ⋙ F.rightDerivedFunctorPlus :=
   Functor.isoWhiskerLeft g.rightDerivedFunctorPlus (mapDerivedCategoryPlusCompIso π' eS').symm ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight
       (boundedBelowBaseChangeIsoOfUnbounded g G π π' Rg αg RG αG hA hS e)
-      eS'.mapDerivedCategoryPlus ≪≫
+      (CategoryTheory.Functor.mapDerivedCategoryPlus eS') ≪≫
     Functor.associator _ _ _ ≪≫
-    Functor.isoWhiskerLeft π.mapDerivedCategoryPlus
+    Functor.isoWhiskerLeft (CategoryTheory.Functor.mapDerivedCategoryPlus π)
       (Stacks.Cohomology.BoundedBelowComplexes.derivedBaseChangePlusIso eS eS' G F eF
         hacyclic).symm ≪≫
     (Functor.associator _ _ _).symm ≪≫

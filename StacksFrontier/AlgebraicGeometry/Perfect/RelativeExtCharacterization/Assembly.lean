@@ -25,7 +25,7 @@ open MonoidalCategory AlgebraicGeometry
 
 universe u
 
-attribute [local implicit_reducible] structureSheafRing
+attribute [local implicit_reducible] Stacks.structureSheafRing
 
 namespace Stacks.AlgebraicGeometry.RelativeExtCharacterization
 
@@ -58,11 +58,11 @@ that the projection formula map is invertible at `(R𝓗om(Kₙ, E), N)` for eve
 of bounded below objects. Then a single morphism `η : K ⟶ E ⊗^L Lf^*L` induces bijections
 `Hom(L, N) ≃ Hom(K, E ⊗^L Lf^*N)` for every `N ∈ P`. -/
 theorem exists_unit_bijective (FK : ℕ ⥤ DStd X) [HasCoproduct FK.obj] {K : DStd X}
-    {c : ∀ n, FK.obj n ⟶ K} (hK : IsHomotopyColimitWith FK K c)
+    {c : ∀ n, FK.obj n ⟶ K} (hK : CategoryTheory.Pretriangulated.IsHomotopyColimitWith FK K c)
     (hFK : ∀ n, IsPerfectSite (FK.obj n)) (hM : ∀ n, IsPerfectSite (stageM f E (FK.obj n)))
     [HasCoproduct (dualSystem (pushforwardSheafHomSystem f FK E)).obj] {L : DStd S}
     {d : ∀ n, (dualSystem (pushforwardSheafHomSystem f FK E)).obj n ⟶ L}
-    (hL : IsHomotopyColimitWith (dualSystem (pushforwardSheafHomSystem f FK E)) L d)
+    (hL : CategoryTheory.Pretriangulated.IsHomotopyColimitWith (dualSystem (pushforwardSheafHomSystem f FK E)) L d)
     (hstage : ∀ k : ℤ, ∃ n, IsIso (((tStd X).truncGE k).map (c n)) ∧
       IsIso (((tStd S).truncGE k).map (d n)))
     (a : ℤ) (hΦ : ∀ (N : DStd S) (m : ℤ), (tStd S).IsGE N m →

@@ -17,6 +17,7 @@ public import StacksFrontier.Homology.KFlat.Flat
 public import StacksFrontier.Homology.KFlat.Iso
 public import StacksCore.Tactic.StacksAttribute
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -38,13 +39,14 @@ graded pieces are free modules and K-flat complexes.
 -/
 
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 open Stacks.HomologyColimit
 
 open Stacks.Injectives (filteredMappingCone filteredMappingConeInr)
 
 namespace CochainComplex.KFlat
+open scoped _root_.CochainComplex
 
 universe u
 
@@ -137,7 +139,7 @@ private noncomputable def weightedFreeComplex (R : Type u) [Ring R] {B : ℤ →
     freeZeroComplexMap_mono (R := R)
       (fun n => (Subtype.val : stepSet (w n) i.unop → B n))
       (fun _ => Subtype.val_injective)
-  exact ⟨freeZeroComplex R B, Filtration.ofDiagram _ (weightedFreeInclusion R w)⟩
+  exact ⟨freeZeroComplex R B, CategoryTheory.Filtration.ofDiagram _ (weightedFreeInclusion R w)⟩
 
 private theorem weightedFreeComplex_free (R : Type u) [Ring R] {B : ℤ → Type u}
     (w : ∀ n, B n → Option ℤ) (n : ℤ) :
@@ -157,7 +159,7 @@ private abbrev gradedStep (i : ℤ) : op (i + 1) ⟶ op i :=
 
 private theorem weightedFreeComplex_gradedPiece_free (R : Type u) [Ring R]
     {B : ℤ → Type u} (w : ∀ n, B n → Option ℤ) (i n : ℤ) :
-    Module.Free R (((FilteredObject.gr i).obj (weightedFreeComplex R w)).X n) := by
+    Module.Free R (((CategoryTheory.FilteredObject.gr i).obj (weightedFreeComplex R w)).X n) := by
   let a := gradedStep i
   let e := Limits.PreservesCokernel.iso
     (HomologicalComplex.eval (ModuleCat.{u} R) (ComplexShape.up ℤ) n)
@@ -377,9 +379,9 @@ private noncomputable def cokernelMappingConeMapIso {C : Type*} [Category C] [Ab
 private theorem filteredMappingCone_gradedPiece_free {R : Type u} [Ring R]
     {A B : FilteredObject (CochainComplex (ModuleCat.{u} R) ℤ) ℤᵒᵖ}
     (g : A ⟶ B)
-    (hA : ∀ i n, Module.Free R (((FilteredObject.gr i).obj A).X n))
-    (hB : ∀ i n, Module.Free R (((FilteredObject.gr i).obj B).X n)) (i n : ℤ) :
-    Module.Free R (((FilteredObject.gr i).obj (filteredMappingCone g)).X n) := by
+    (hA : ∀ i n, Module.Free R (((CategoryTheory.FilteredObject.gr i).obj A).X n))
+    (hB : ∀ i n, Module.Free R (((CategoryTheory.FilteredObject.gr i).obj B).X n)) (i n : ℤ) :
+    Module.Free R (((CategoryTheory.FilteredObject.gr i).obj (filteredMappingCone g)).X n) := by
   let a := gradedStep i
   let E := HomologicalComplex.eval (ModuleCat.{u} R) (ComplexShape.up ℤ) n
   let E' := HomologicalComplex.eval (ModuleCat.{u} R) (ComplexShape.up ℤ) (n + 1)
@@ -782,7 +784,7 @@ private noncomputable def filteredColimit (D : ℕ ⥤ FilteredObject C I) :
     NatTrans.mono_of_mono_app _
   have (i : I) : Mono ((colimitFiltrationInclusion D).app i) :=
     inferInstanceAs (Mono (colim.map (filtrationDiagramInclusion D i)))
-  exact ⟨colimit (underlyingDiagram D), Filtration.ofDiagram _ (colimitFiltrationInclusion D)⟩
+  exact ⟨colimit (underlyingDiagram D), CategoryTheory.Filtration.ofDiagram _ (colimitFiltrationInclusion D)⟩
 
 private noncomputable def filteredColimitι (D : ℕ ⥤ FilteredObject C I) (m : ℕ) :
     D.obj m ⟶ filteredColimit D :=
@@ -828,7 +830,7 @@ private theorem resolutionStage_free {R : Type u} [Ring R]
     (∀ n, Module.Free R ((resolutionStage K m).left.X.X n)) ∧
     (∀ i n, Module.Free R (((resolutionStage K m).left.filtration.obj (op i)).X n)) ∧
     (∀ i n, Module.Free R
-      (((FilteredObject.gr i).obj (resolutionStage K m).left).X n)) := by
+      (((CategoryTheory.FilteredObject.gr i).obj (resolutionStage K m).left).X n)) := by
   induction m with
   | zero =>
       exact ⟨weightedFreeComplex_free R _, weightedFreeComplex_filtration_free R _,
@@ -958,13 +960,13 @@ private theorem quasiIso_gradedPiece_of_quasiIso_filtration
     {P K : FilteredObject (CochainComplex C ℤ) ℤᵒᵖ} (f : P ⟶ K) (i : ℤ)
     (hi : QuasiIso (f.natTrans.app (op i)))
     (hi' : QuasiIso (f.natTrans.app (op (i + 1)))) :
-    QuasiIso ((FilteredObject.gr i).map f) := by
+    QuasiIso ((CategoryTheory.FilteredObject.gr i).map f) := by
   let a := gradedStep i
   let φ : ShortComplex.cokernelSequence (P.filtration.diagram.map a) ⟶
       ShortComplex.cokernelSequence (K.filtration.diagram.map a) :=
     { τ₁ := f.natTrans.app (op (i + 1))
       τ₂ := f.natTrans.app (op i)
-      τ₃ := (FilteredObject.gr i).map f
+      τ₃ := (CategoryTheory.FilteredObject.gr i).map f
       comm₁₂ := (f.natTrans.naturality a).symm
       comm₂₃ := (Limits.cokernel.π_desc _ _ _).symm }
   exact HomologicalComplex.HomologySequence.quasiIso_τ₃ φ
@@ -973,10 +975,10 @@ private theorem quasiIso_gradedPiece_of_quasiIso_filtration
 private theorem kFlat_gradedPiece_of_kFlat_filtration
     {R : Type u} [CommRing R]
     (P : FilteredObject (CochainComplex (ModuleCat.{u} R) ℤ) ℤᵒᵖ) (i : ℤ)
-    (hflat : ∀ n : ℤ, Module.Flat R (((FilteredObject.gr i).obj P).X n))
-    (hi : (P.filtration.obj (op i)).KFlat)
-    (hi' : (P.filtration.obj (op (i + 1))).KFlat) :
-    ((FilteredObject.gr i).obj P).KFlat := by
+    (hflat : ∀ n : ℤ, Module.Flat R (((CategoryTheory.FilteredObject.gr i).obj P).X n))
+    (hi : (Stacks.CochainComplex.KFlat (P.filtration.obj (op i))))
+    (hi' : (Stacks.CochainComplex.KFlat (P.filtration.obj (op (i + 1))))) :
+    (Stacks.CochainComplex.KFlat ((CategoryTheory.FilteredObject.gr i).obj P)) := by
   let a := gradedStep i
   exact (KFlatTwoOutOfThree.kFlat_two_out_of_three
     (ShortComplex.cokernelSequence (P.filtration.diagram.map a))
@@ -1001,9 +1003,9 @@ private theorem cokernelMappingConeMapIso_π {C : Type*} [Category C] [Abelian C
 
 private noncomputable def filteredMappingConeGradedIso {C : Type*} [Category C] [Abelian C]
     {A B : FilteredObject (CochainComplex C ℤ) ℤᵒᵖ} (g : A ⟶ B) (i n : ℤ) :
-    ((FilteredObject.gr i).obj (filteredMappingCone g)).X n ≅
-      Limits.biprod (((FilteredObject.gr i).obj A).X (n + 1))
-        (((FilteredObject.gr i).obj B).X n) := by
+    ((CategoryTheory.FilteredObject.gr i).obj (filteredMappingCone g)).X n ≅
+      Limits.biprod (((CategoryTheory.FilteredObject.gr i).obj A).X (n + 1))
+        (((CategoryTheory.FilteredObject.gr i).obj B).X n) := by
   let a := gradedStep i
   let E := HomologicalComplex.eval C (ComplexShape.up ℤ) n
   let E' := HomologicalComplex.eval C (ComplexShape.up ℤ) (n + 1)
@@ -1015,20 +1017,20 @@ private noncomputable def filteredMappingConeGradedIso {C : Type*} [Category C] 
 
 private theorem filteredMappingConeGradedIso_inr {C : Type*} [Category C] [Abelian C]
     {A B : FilteredObject (CochainComplex C ℤ) ℤᵒᵖ} (g : A ⟶ B) (i n : ℤ) :
-    ((FilteredObject.gr i).map (filteredMappingConeInr g)).f n ≫
+    ((CategoryTheory.FilteredObject.gr i).map (filteredMappingConeInr g)).f n ≫
         (filteredMappingConeGradedIso g i n).hom = Limits.biprod.inr := by
   let a := gradedStep i
   let E := HomologicalComplex.eval C (ComplexShape.up ℤ) n
   apply (cancel_epi (E.map (Limits.cokernel.π (B.filtration.diagram.map a)))).mp
   have hp₀ : Limits.cokernel.π (B.filtration.diagram.map a) ≫
-      (FilteredObject.gr i).map (filteredMappingConeInr g) =
+      (CategoryTheory.FilteredObject.gr i).map (filteredMappingConeInr g) =
         (filteredMappingConeInr g).natTrans.app (op i) ≫
           Limits.cokernel.π ((filteredMappingCone g).filtration.diagram.map a) :=
     Limits.cokernel.π_desc _ _ _
   have hp := congrArg E.map hp₀
   simp only [Functor.map_comp] at hp
   change E.map (Limits.cokernel.π (B.filtration.diagram.map a)) ≫
-    E.map ((FilteredObject.gr i).map (filteredMappingConeInr g)) ≫ _ = _
+    E.map ((CategoryTheory.FilteredObject.gr i).map (filteredMappingConeInr g)) ≫ _ = _
   rw [← Category.assoc, hp, Category.assoc]
   dsimp only [filteredMappingConeGradedIso, Iso.trans_hom]
   rw [Limits.PreservesCokernel.π_iso_hom_assoc]
@@ -1071,11 +1073,11 @@ private theorem filteredMappingConeGradedIso_inr {C : Type*} [Category C] [Abeli
 private noncomputable def gradedPieceColimitIso {C : Type*} [Category C] [Abelian C]
     [Limits.HasColimitsOfShape ℕ C] [HasExactColimitsOfShape ℕ C]
     (D : ℕ ⥤ FilteredObject C ℤᵒᵖ) (i : ℤ) :
-    (FilteredObject.gr (C := C) i).obj (filteredColimit D) ≅
-      Limits.colimit (D ⋙ FilteredObject.gr (C := C) i) := by
+    (CategoryTheory.FilteredObject.gr (C := C) i).obj (filteredColimit D) ≅
+      Limits.colimit (D ⋙ CategoryTheory.FilteredObject.gr (C := C) i) := by
   let a := gradedStep i
   let α := (filtrationDiagrams D).map a
-  let e : Limits.cokernel α ≅ D ⋙ FilteredObject.gr (C := C) i :=
+  let e : Limits.cokernel α ≅ D ⋙ CategoryTheory.FilteredObject.gr (C := C) i :=
     NatIso.ofComponents
       (fun m => Limits.PreservesCokernel.iso ((evaluation ℕ C).obj m) α)
       (by
@@ -1139,7 +1141,7 @@ private theorem resolutionMap_filtration_quasiIso {R : Type u} [Ring R]
 
 private theorem resolutionMap_gradedPiece_quasiIso {R : Type u} [Ring R]
     (K : FilteredObject (CochainComplex (ModuleCat.{u} R) ℤ) ℤᵒᵖ) (i : ℤ) :
-    QuasiIso ((FilteredObject.gr i).map (resolutionMap K)) :=
+    QuasiIso ((CategoryTheory.FilteredObject.gr i).map (resolutionMap K)) :=
   quasiIso_gradedPiece_of_quasiIso_filtration _ _
     (resolutionMap_filtration_quasiIso K i) (resolutionMap_filtration_quasiIso K (i + 1))
 
@@ -1229,31 +1231,31 @@ private theorem resolution_filtration_free {R : Type u} [Ring R]
 private noncomputable def filteredMappingConeGradedProductEquiv {R : Type u} [Ring R]
     {A B : FilteredObject (CochainComplex (ModuleCat.{u} R) ℤ) ℤᵒᵖ}
     (g : A ⟶ B) (i n : ℤ) :
-    (((FilteredObject.gr i).obj A).X (n + 1) ×
-      ((FilteredObject.gr i).obj B).X n) ≃ₗ[R]
-        ((FilteredObject.gr i).obj (filteredMappingCone g)).X n :=
+    (((CategoryTheory.FilteredObject.gr i).obj A).X (n + 1) ×
+      ((CategoryTheory.FilteredObject.gr i).obj B).X n) ≃ₗ[R]
+        ((CategoryTheory.FilteredObject.gr i).obj (filteredMappingCone g)).X n :=
   (filteredMappingConeGradedIso g i n ≪≫ ModuleCat.biprodIsoProd _ _).toLinearEquiv.symm
 
 private theorem filteredMappingConeGradedProductEquiv_inr {R : Type u} [Ring R]
     {A B : FilteredObject (CochainComplex (ModuleCat.{u} R) ℤ) ℤᵒᵖ}
-    (g : A ⟶ B) (i n : ℤ) (x : ((FilteredObject.gr i).obj B).X n) :
+    (g : A ⟶ B) (i n : ℤ) (x : ((CategoryTheory.FilteredObject.gr i).obj B).X n) :
     filteredMappingConeGradedProductEquiv g i n (0, x) =
-      ((FilteredObject.gr i).map (filteredMappingConeInr g)).f n x := by
+      ((CategoryTheory.FilteredObject.gr i).map (filteredMappingConeInr g)).f n x := by
   apply (filteredMappingConeGradedProductEquiv g i n).symm.injective
   rw [LinearEquiv.symm_apply_apply]
-  change ((0 : ((FilteredObject.gr i).obj A).X (n + 1)), x) =
-    (((FilteredObject.gr i).map (filteredMappingConeInr g)).f n ≫
+  change ((0 : ((CategoryTheory.FilteredObject.gr i).obj A).X (n + 1)), x) =
+    (((CategoryTheory.FilteredObject.gr i).map (filteredMappingConeInr g)).f n ≫
       (filteredMappingConeGradedIso g i n).hom ≫ (ModuleCat.biprodIsoProd _ _).hom) x
   rw [← Category.assoc, filteredMappingConeGradedIso_inr, biprod_inr_isoProd]
   rfl
 
 private theorem resolution_gradedPiece_free {R : Type u} [Ring R]
     (K : FilteredObject (CochainComplex (ModuleCat.{u} R) ℤ) ℤᵒᵖ) (i n : ℤ) :
-    Module.Free R (((FilteredObject.gr i).obj (resolution K)).X n) := by
+    Module.Free R (((CategoryTheory.FilteredObject.gr i).obj (resolution K)).X n) := by
   let E := HomologicalComplex.eval (ModuleCat.{u} R) (ComplexShape.up ℤ) n
-  let D := resolutionDiagram K ⋙ FilteredObject.gr i ⋙ E
+  let D := resolutionDiagram K ⋙ CategoryTheory.FilteredObject.gr i ⋙ E
   let Q (m : ℕ) : ModuleCat.{u} R :=
-    ((FilteredObject.gr i).obj
+    ((CategoryTheory.FilteredObject.gr i).obj
       (weightedFreeComplex R (boundaryWeight (resolutionStage K m).hom))).X (n + 1)
   have : Module.Free R (D.obj 0) :=
     weightedFreeComplex_gradedPiece_free R (cycleWeight K) i n
@@ -1264,14 +1266,14 @@ private theorem resolution_gradedPiece_free {R : Type u} [Ring R]
       (boundaryAugmentation (resolutionStage K m).hom) i n)
     (by
       intro m x
-      change _ = ((FilteredObject.gr i).map
+      change _ = ((CategoryTheory.FilteredObject.gr i).map
         ((resolutionDiagram K).map (homOfLE (Nat.le_succ m)))).f n x
       rw [resolutionDiagram_map_succ]
       exact filteredMappingConeGradedProductEquiv_inr _ i n x)
   exact Module.Free.of_equiv' hf
     (E.mapIso (gradedPieceColimitIso (resolutionDiagram K) i) ≪≫
       preservesColimitIso E
-        (resolutionDiagram K ⋙ FilteredObject.gr i)).toLinearEquiv.symm
+        (resolutionDiagram K ⋙ CategoryTheory.FilteredObject.gr i)).toLinearEquiv.symm
 
 private noncomputable def freeZeroTruncDiagram (R : Type u) [Ring R] (B : ℤ → Type u) :
     ℕ ⥤ CochainComplex (ModuleCat.{u} R) ℤ where
@@ -1321,8 +1323,8 @@ private theorem freeZeroTrunc_strictlyLE (R : Type u) [Ring R] (B : ℤ → Type
     (inferInstanceAs (Subsingleton ({b : B n // n ≤ (m : ℤ)} →₀ R)))
 
 private theorem freeZeroComplex_kFlat (R : Type u) [CommRing R] (B : ℤ → Type u) :
-    (freeZeroComplex R B).KFlat := by
-  have h (m : ℕ) : ((freeZeroTruncDiagram R B).obj m).KFlat := by
+    (Stacks.CochainComplex.KFlat (freeZeroComplex R B)) := by
+  have h (m : ℕ) : (Stacks.CochainComplex.KFlat ((freeZeroTruncDiagram R B).obj m)) := by
     have := freeZeroTrunc_strictlyLE R B m
     have (n : ℤ) : Module.Flat R (((freeZeroTruncDiagram R B).obj m).X n) :=
       inferInstanceAs (Module.Flat R ({b : B n // n ≤ (m : ℤ)} →₀ R))
@@ -1340,22 +1342,22 @@ private noncomputable def freeZeroComplexShiftIso (R : Type u) [Ring R]
 
 private theorem mappingCone_freeZero_kFlat {R : Type u} [CommRing R]
     {B : ℤ → Type u} {P : CochainComplex (ModuleCat.{u} R) ℤ}
-    (g : freeZeroComplex R B ⟶ P) (hP : P.KFlat) :
-    (CochainComplex.mappingCone g).KFlat := by
+    (g : freeZeroComplex R B ⟶ P) (hP : (Stacks.CochainComplex.KFlat P)) :
+    (Stacks.CochainComplex.KFlat (CochainComplex.mappingCone g)) := by
   let S := CochainComplex.mappingCone.triangleRotateShortComplex g
   have hS : S.ShortExact := HomologicalComplex.shortExact_of_degreewise_shortExact S
     (fun n => (CochainComplex.mappingCone.triangleRotateShortComplexSplitting g n).shortExact)
   have hflat (n : ℤ) : Module.Flat R (S.X₃.X n) :=
     inferInstanceAs (Module.Flat R (B (n + 1) →₀ R))
-  have hQ : S.X₃.KFlat := of_iso (freeZeroComplexShiftIso R B 1).symm
+  have hQ : (Stacks.CochainComplex.KFlat S.X₃) := of_iso (freeZeroComplexShiftIso R B 1).symm
     (freeZeroComplex_kFlat R (fun n => B (n + 1)))
   exact (KFlatTwoOutOfThree.kFlat_two_out_of_three S hS hflat
     (Or.inr (Or.inl ⟨hP, hQ⟩))).2.1
 
 private theorem resolutionStage_kFlat {R : Type u} [CommRing R]
     (K : FilteredObject (CochainComplex (ModuleCat.{u} R) ℤ) ℤᵒᵖ) (m : ℕ) :
-    (resolutionStage K m).left.X.KFlat ∧
-      ∀ i : ℤ, ((resolutionStage K m).left.filtration.obj (op i)).KFlat := by
+    (Stacks.CochainComplex.KFlat (resolutionStage K m).left.X) ∧
+      ∀ i : ℤ, (Stacks.CochainComplex.KFlat ((resolutionStage K m).left.filtration.obj (op i))) := by
   induction m with
   | zero => exact ⟨freeZeroComplex_kFlat R _, fun i => freeZeroComplex_kFlat R _⟩
   | succ m hm =>
@@ -1365,7 +1367,7 @@ private theorem resolutionStage_kFlat {R : Type u} [CommRing R]
 
 private theorem resolution_kFlat {R : Type u} [CommRing R]
     (K : FilteredObject (CochainComplex (ModuleCat.{u} R) ℤ) ℤᵒᵖ) :
-    (resolution K).X.KFlat ∧ ∀ i : ℤ, ((resolution K).filtration.obj (op i)).KFlat :=
+    (Stacks.CochainComplex.KFlat (resolution K).X) ∧ ∀ i : ℤ, (Stacks.CochainComplex.KFlat ((resolution K).filtration.obj (op i))) :=
   ⟨kFlat_colimit.{u, 0, 0, u} (underlyingDiagram (resolutionDiagram K))
       (fun m => (resolutionStage_kFlat K m).1),
     fun i => kFlat_colimit.{u, 0, 0, u}
@@ -1384,13 +1386,13 @@ public theorem exists_free_kFlat_filtered_resolution
       (∀ n : ℤ, Module.Free R (P.X.X n)) ∧
       (∀ i n : ℤ, Module.Free R ((P.filtration.obj (op i)).X n)) ∧
       (∀ i n : ℤ,
-        Module.Free R (((FilteredObject.gr i).obj P).X n)) ∧
-      P.X.KFlat ∧
-      (∀ i : ℤ, (P.filtration.obj (op i)).KFlat) ∧
-      (∀ i : ℤ, ((FilteredObject.gr i).obj P).KFlat) ∧
+        Module.Free R (((CategoryTheory.FilteredObject.gr i).obj P).X n)) ∧
+      (Stacks.CochainComplex.KFlat P.X) ∧
+      (∀ i : ℤ, (Stacks.CochainComplex.KFlat (P.filtration.obj (op i)))) ∧
+      (∀ i : ℤ, (Stacks.CochainComplex.KFlat ((CategoryTheory.FilteredObject.gr i).obj P))) ∧
       QuasiIso f.hom ∧
       (∀ i : ℤ, QuasiIso (f.natTrans.app (op i))) ∧
-      (∀ i : ℤ, QuasiIso ((FilteredObject.gr i).map f)) := by
+      (∀ i : ℤ, QuasiIso ((CategoryTheory.FilteredObject.gr i).map f)) := by
   refine ⟨resolution K, resolutionMap K, resolution_free K, resolution_filtration_free K,
     resolution_gradedPiece_free K, (resolution_kFlat K).1, (resolution_kFlat K).2, ?_,
     resolutionMap_quasiIso K, resolutionMap_filtration_quasiIso K,
@@ -1402,3 +1404,4 @@ public theorem exists_free_kFlat_filtered_resolution
 end CochainComplex.KFlat
 
 end
+end Stacks

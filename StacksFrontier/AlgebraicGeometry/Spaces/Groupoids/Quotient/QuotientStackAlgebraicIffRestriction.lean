@@ -52,15 +52,17 @@ groupoids, rather than the canonical restriction of Stacks 044B, is
 * [Stacks Project, Tag 06PJ](https://stacks.math.columbia.edu/tag/06PJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w t
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- **The saturation map of the canonical restriction is that of `g`.** The object map of the
@@ -235,8 +237,8 @@ theorem isAlgebraicStack_quotientStack_of_isAlgebraicStack_restrict
         ((GroupoidInAlgebraicSpaces.restrict G g).evaluation_fullyFaithful T).some),
         isLocallySurjective_saturation_restrict G g hsat⟩
   exact (isAlgebraicStack_iff_of_equivalence C S hS
-    (StacksRepresentableCFG.EquivalenceOver.ofFunctorIsEquivalenceOver
-      (quotientStackMap (GroupoidInAlgebraicSpaces.restrict G g).hom).w E).toBasedEquivalence).mp h
+    (CategoryTheory.StacksRepresentableCFG.EquivalenceOver.toBasedEquivalence (StacksRepresentableCFG.EquivalenceOver.ofFunctorIsEquivalenceOver
+      (quotientStackMap (GroupoidInAlgebraicSpaces.restrict G g).hom).w E))).mp h
 
 /-- **The forward implication of Stacks 06PJ.** Let `g : U' ⟶ U` be a morphism of algebraic
 spaces whose saturation map `U' ×_{g, U, t} R ⟶ R ⟶ U` is a surjection of fppf sheaves and whose
@@ -311,3 +313,4 @@ theorem isAlgebraicStack_quotientStack_iff_restrictionAlong
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

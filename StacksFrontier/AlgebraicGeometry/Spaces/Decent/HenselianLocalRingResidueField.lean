@@ -36,27 +36,29 @@ spectrum representing the point.
 * [Stacks Project, Tag 0EN0](https://stacks.math.columbia.edu/tag/0EN0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- The homomorphism of fields whose spectrum is a given morphism of the site objects of two
 field-valued points. -/
 def fieldValuedPointHom (p q : FieldValuedPoint B S hS X)
     (g : p.siteObject B S hS X ⟶ q.siteObject B S hS X) : q.carrier →+* p.carrier :=
-  ((Spec.fullyFaithful.preimage (B.inclusion.map g.left)).unop).hom
+  ((AlgebraicGeometry.Spec.fullyFaithful.preimage (B.inclusion.map g.left)).unop).hom
 
 /-- The spectrum of the homomorphism underlying a morphism of site objects is that morphism. -/
 theorem spec_fieldValuedPointHom (p q : FieldValuedPoint B S hS X)
     (g : p.siteObject B S hS X ⟶ q.siteObject B S hS X) :
-    Spec.map (CommRingCat.ofHom (fieldValuedPointHom B S hS X p q g)) =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (fieldValuedPointHom B S hS X p q g)) =
       B.inclusion.map g.left := by
   dsimp [fieldValuedPointHom]
   simp
@@ -75,8 +77,8 @@ theorem fieldValuedPointHom_comp (p q r : FieldValuedPoint B S hS X)
   have key : CommRingCat.ofHom (fieldValuedPointHom B S hS X p r (g ≫ h)) =
       CommRingCat.ofHom ((fieldValuedPointHom B S hS X p q g).comp
         (fieldValuedPointHom B S hS X q r h)) := by
-    apply Spec.map_injective
-    rw [spec_fieldValuedPointHom, hof, Spec.map_comp, spec_fieldValuedPointHom,
+    apply AlgebraicGeometry.Spec.map_injective
+    rw [spec_fieldValuedPointHom, hof, AlgebraicGeometry.Spec.map_comp, spec_fieldValuedPointHom,
       spec_fieldValuedPointHom]
     simp
   exact congrArg CommRingCat.Hom.hom key
@@ -99,9 +101,9 @@ theorem fieldValuedPointHom_neighborhoodResidueFieldMap
     (neighborhoodFieldPoint B S hS X hX x U) (neighborhoodResidueFieldMap B S hS X hX x f)
   have h₂ : B.inclusion.map
         (Over.Hom.left (neighborhoodResidueFieldMap B S hS X hX x f)) =
-      Spec.map ((U.scheme.left.obj.residueFieldCongr f.map_point).inv ≫
+      AlgebraicGeometry.Spec.map ((U.scheme.left.obj.residueFieldCongr f.map_point).inv ≫
         f.hom.left.hom.residueFieldMap V.point) := rfl
-  exact congrArg CommRingCat.Hom.hom (Spec.map_injective (h₁.trans h₂))
+  exact congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Spec.map_injective (h₁.trans h₂))
 
 /-- The homomorphism of residue fields induced by a morphism of elementary étale neighborhoods
 carries the class of a germ to the class of its image in the stalk of the finer
@@ -117,8 +119,8 @@ theorem residue_fieldValuedPointHom_neighborhoodResidueFieldMap
         ((U.scheme.left.obj.residueFieldCongr f.map_point).inv ≫
           f.hom.left.hom.residueFieldMap V.point) =
       neighborhoodStalkMap B S hS X hX x f ≫ V.scheme.left.obj.residue V.point := by
-    rw [Scheme.residueFieldCongr_inv, ← Category.assoc, Scheme.residue_residueFieldCongr,
-      Category.assoc, Scheme.residue_residueFieldMap, neighborhoodStalkMap, Category.assoc]
+    rw [AlgebraicGeometry.Scheme.residueFieldCongr_inv, ← Category.assoc, AlgebraicGeometry.Scheme.residue_residueFieldCongr,
+      Category.assoc, AlgebraicGeometry.Scheme.residue_residueFieldMap, neighborhoodStalkMap, Category.assoc]
   rw [fieldValuedPointHom_neighborhoodResidueFieldMap B S hS X hX x f]
   exact ConcreteCategory.congr_hom hcat r
 
@@ -183,12 +185,12 @@ theorem exists_ringEquiv_residueField_neighborhood (hDecent : IsDecentSpace B S 
     infer_instance
   have hspec := spec_fieldValuedPointHom B S hS X p q e.hom
   rw [← hspec] at hleftIso
-  have hop : IsIso (Scheme.Spec.map
+  have hop : IsIso (AlgebraicGeometry.Scheme.Spec.map
       (CommRingCat.ofHom (fieldValuedPointHom B S hS X p q e.hom)).op) := by
-    simpa [Scheme.Spec] using hleftIso
+    simpa [AlgebraicGeometry.Scheme.Spec] using hleftIso
   have hiso : IsIso (CommRingCat.ofHom (fieldValuedPointHom B S hS X p q e.hom)) :=
     (isIso_op_iff _).mp
-      ((Functor.FullyFaithful.ofFullyFaithful Scheme.Spec).isIso_of_isIso_map _)
+      ((Functor.FullyFaithful.ofFullyFaithful AlgebraicGeometry.Scheme.Spec).isIso_of_isIso_map _)
   exact ⟨(asIso (CommRingCat.ofHom
     (fieldValuedPointHom B S hS X p q e.hom))).commRingCatIsoToRingEquiv, e.hom, rfl, hover⟩
 
@@ -393,3 +395,4 @@ theorem nonempty_residueFieldEquiv_residueField (hDecent : IsDecentSpace B S hS 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

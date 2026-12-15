@@ -139,9 +139,10 @@ Decency is `AlgebraicGeometry.Space.IsDecentSpace`, condition (4) of Stacks 03JV
 * [Stacks Project, Tag 07TW](https://stacks.math.columbia.edu/tag/07TW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Morphisms
 
 universe u
@@ -379,7 +380,7 @@ theorem hasUniversallyBoundedFibers_of_rank_lt
   rw [← Functor.map_comp] at hpaste
   have hsq : IsPullback (yoneda.map (Limits.pullback.snd fstS ιV))
       (yoneda.map (Limits.pullback.fst fstS ιV ≫ hrep.snd (ξ ≫ X'.ι))) ψ ξ := by
-    refine isPullback_of_comp_mono X'.ι ?_
+    refine CategoryTheory.isPullback_of_comp_mono X'.ι ?_
     rw [hψ]
     exact hpaste
   have hoi : _root_.AlgebraicGeometry.IsOpenImmersion
@@ -914,7 +915,7 @@ theorem isOpenImmersion_of_comp_mono {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Typ
     IsOpenImmersion B S hS f :=
   MorphismProperty.relative.of_exists fun _ g =>
     ⟨hcomp.rep.pullback (g ≫ m), hcomp.rep.fst (g ≫ m), hcomp.rep.snd (g ≫ m),
-      isPullback_of_comp_mono m (hcomp.rep.isPullback (g ≫ m)),
+      CategoryTheory.isPullback_of_comp_mono m (hcomp.rep.isPullback (g ≫ m)),
       hcomp.property_snd (g ≫ m)⟩
 
 /-- If `Y` is an open subspace of `X` and `H` is a representable open subspace of `Y`, then `X` has
@@ -1239,3 +1240,4 @@ theorem exists_isAffineOpen_disjoint_or_exists_antitone_isAffineOpen
 end AlgebraicGeometry
 
 end
+end Stacks

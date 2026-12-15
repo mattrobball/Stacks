@@ -55,6 +55,7 @@ instance, is imported from `StacksFrontier.AlgebraicGeometry.Descent.FpqcPlumbin
 * [Stacks Project, Tag 02L1](https://stacks.math.columbia.edu/tag/02L1)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory MorphismProperty
@@ -62,66 +63,68 @@ open CategoryTheory MorphismProperty
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Separated morphisms satisfy fpqc descent: if the base change of `g` along a surjective flat
 quasi-compact morphism is separated, then so is `g`. -/
 @[ega "IV 2.7.1" "(i)", sga "1 VIII 4.8" "partial", sga "4 IV 8.5.5" "partial"]
 theorem isSeparated_descendsAlong_surjective_inf_flat_inf_quasiCompact :
-    MorphismProperty.DescendsAlong (@IsSeparated : MorphismProperty Scheme.{u})
-      (@Surjective ⊓ @Flat ⊓ @QuasiCompact) := by
+    MorphismProperty.DescendsAlong (@AlgebraicGeometry.IsSeparated : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.QuasiCompact) := by
   have := Stacks.Descent.isStableUnderBaseChange_surjective_inf_flat_inf_quasiCompact.{u}
-  rw [IsSeparated.isSeparated_eq_diagonal_isClosedImmersion]
+  rw [AlgebraicGeometry.IsSeparated.isSeparated_eq_diagonal_isClosedImmersion]
   exact instDescendsAlongDiagonalOfRespectsIsoOfIsStableUnderBaseChange
-    @IsClosedImmersion (@Surjective ⊓ @Flat ⊓ @QuasiCompact)
+    @AlgebraicGeometry.IsClosedImmersion (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.QuasiCompact)
 
 /-- Proper morphisms satisfy fpqc descent: if the base change of `g` along a surjective flat
 quasi-compact morphism is proper, then so is `g`. -/
 @[ega "IV 2.7.1" "(vii)", sga "1 VIII 4.8" "partial", sga "4 IV 8.5.5" "Target"]
 theorem isProper_descendsAlong_surjective_inf_flat_inf_quasiCompact :
-    MorphismProperty.DescendsAlong (@IsProper : MorphismProperty Scheme.{u})
-      (@Surjective ⊓ @Flat ⊓ @QuasiCompact) := by
+    MorphismProperty.DescendsAlong (@AlgebraicGeometry.IsProper : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.QuasiCompact) := by
   have := isSeparated_descendsAlong_surjective_inf_flat_inf_quasiCompact.{u}
   have : MorphismProperty.DescendsAlong
-      (@IsSeparated ⊓ @UniversallyClosed : MorphismProperty Scheme.{u})
-      (@Surjective ⊓ @Flat ⊓ @QuasiCompact) := DescendsAlong.inf
+      (@AlgebraicGeometry.IsSeparated ⊓ @AlgebraicGeometry.UniversallyClosed : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.QuasiCompact) := DescendsAlong.inf
   have h : MorphismProperty.DescendsAlong
-      ((@IsSeparated ⊓ @UniversallyClosed : MorphismProperty Scheme.{u}) ⊓ @LocallyOfFiniteType)
-      (@Surjective ⊓ @Flat ⊓ @QuasiCompact) := DescendsAlong.inf
-  rw [isProper_eq]
+      ((@AlgebraicGeometry.IsSeparated ⊓ @AlgebraicGeometry.UniversallyClosed : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓ @AlgebraicGeometry.LocallyOfFiniteType)
+      (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.QuasiCompact) := DescendsAlong.inf
+  rw [AlgebraicGeometry.isProper_eq]
   exact h
 
 /-- **Stacks Project, Tag 02KS.** Universal closedness of morphisms of schemes is fpqc local on
 the target. -/
 @[stacks 02KS, ega "IV 2.6.4" "more general"]
 instance universallyClosed_isLocalAtTarget_fpqc :
-    MorphismProperty.IsLocalAtTarget (@UniversallyClosed : MorphismProperty Scheme.{u})
-      Scheme.fpqcPrecoverage :=
+    MorphismProperty.IsLocalAtTarget (@AlgebraicGeometry.UniversallyClosed : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.fpqcPrecoverage :=
   have := Stacks.Descent.isStableUnderFlatBaseChange_of_isStableUnderBaseChange
-    (@UniversallyClosed : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.UniversallyClosed : MorphismProperty AlgebraicGeometry.Scheme.{u})
   Stacks.Descent.isLocalAtTarget_fpqcPrecoverage _
 
 /-- **Stacks Project, Tag 02KU.** Separatedness of morphisms of schemes is fpqc local on the
 target. -/
 @[stacks 02KU, ega "IV 2.7.1" "more general", sga "1 VIII 4.8" "more general", sga "4 IV 8.5.5"]
 instance isSeparated_isLocalAtTarget_fpqc :
-    MorphismProperty.IsLocalAtTarget (@IsSeparated : MorphismProperty Scheme.{u})
-      Scheme.fpqcPrecoverage :=
+    MorphismProperty.IsLocalAtTarget (@AlgebraicGeometry.IsSeparated : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.fpqcPrecoverage :=
   have := isSeparated_descendsAlong_surjective_inf_flat_inf_quasiCompact.{u}
   have := Stacks.Descent.isStableUnderFlatBaseChange_of_isStableUnderBaseChange
-    (@IsSeparated : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.IsSeparated : MorphismProperty AlgebraicGeometry.Scheme.{u})
   Stacks.Descent.isLocalAtTarget_fpqcPrecoverage _
 
 /-- **Stacks Project, Tag 02L1.** Properness of morphisms of schemes is fpqc local on the
 target. -/
 @[stacks 02L1, ega "IV 2.7.1" "more general", sga "1 VIII 4.8" "more general", sga "4 IV 8.5.5"]
 instance isProper_isLocalAtTarget_fpqc :
-    MorphismProperty.IsLocalAtTarget (@IsProper : MorphismProperty Scheme.{u})
-      Scheme.fpqcPrecoverage :=
+    MorphismProperty.IsLocalAtTarget (@AlgebraicGeometry.IsProper : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.fpqcPrecoverage :=
   have := isProper_descendsAlong_surjective_inf_flat_inf_quasiCompact.{u}
   have := Stacks.Descent.isStableUnderFlatBaseChange_of_isStableUnderBaseChange
-    (@IsProper : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.IsProper : MorphismProperty AlgebraicGeometry.Scheme.{u})
   Stacks.Descent.isLocalAtTarget_fpqcPrecoverage _
 
 end AlgebraicGeometry
 
 end
+end Stacks

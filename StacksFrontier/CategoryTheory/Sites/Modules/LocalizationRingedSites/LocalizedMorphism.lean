@@ -81,9 +81,10 @@ field `f.isMorphismOfSites`.
 * [Stacks Project, Tag 04J0](https://stacks.math.columbia.edu/tag/04J0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
@@ -125,7 +126,7 @@ theorem Hom.forgetFSharp_ringedToposHom :
   rw [CategoryTheory.Functor.map_comp, restrictionCommRingIso_inv_forget]
   exact Category.comp_id _
 
-attribute [local instance] Functor.isContinuous_overPost_of_isContinuous
+attribute [local instance] CategoryTheory.Functor.isContinuous_overPost_of_isContinuous
 
 /-- The localized morphism of ringed *topoi* `(f', (f')♯) : (Sh(C/U), O_U) ⟶ (Sh(D/V), O'_V)`,
 with `U = u(V)`. -/
@@ -144,7 +145,7 @@ theorem Hom.overPullback_comp_localizedPushforward (V : Y.C) :
         (f.localizedRingedToposHom V).toToposHom.pushforward =
       f.ringedToposHom.toToposHom.pushforward ⋙
         (Y.localizationRingedToposHom V).toToposHom.inverseImage :=
-  sheafPushforwardContinuous_overPost_eq Y.J X.J f.u V (Type u)
+  CategoryTheory.sheafPushforwardContinuous_overPost_eq Y.J X.J f.u V (Type u)
 
 /-- The structure map of the localization morphism of ringed topoi, on underlying sheaves of
 sets, is the unit of `j_T^{-1} ⊣ j_{T,*}` at the structure sheaf. This is
@@ -236,7 +237,7 @@ theorem Hom.unit_localizedRingedSquareComparison (V : Y.C) :
       f.toposHom.pushforward.map
         ((X.overMorphismOfTopoi (f.u.obj V)).adj.unit.app
           ((ringedTopos X).forgetRing.obj X.O)) := by
-  have := Functor.isContinuous_overPost_of_isContinuous Y.J X.J f.u V
+  have := CategoryTheory.Functor.isContinuous_overPost_of_isContinuous Y.J X.J f.u V
   have hA : (((Y.overMorphismOfTopoi V).adj.comp (f.localized V).toposHom.adj).homEquiv
           (f.toposHom.pushforward.obj ((ringedTopos X).forgetRing.obj X.O))
           ((X.J.overPullback (Type u) (f.u.obj V)).obj
@@ -296,14 +297,14 @@ theorem Hom.unit_localizedRingedSquareComparison (V : Y.C) :
           ((ringedTopos X).forgetRing.obj X.O)) ≫ z)
       ((X.overMorphismOfTopoi (f.u.obj V)).adj.left_triangle_components _)).trans
       (Category.comp_id _)
-  have hmate := SliceTopos.overPullbackCompSheafPullbackOverPostIso_hom_app_comp_counit
+  have hmate := CategoryTheory.SliceTopos.overPullbackCompSheafPullbackOverPostIso_hom_app_comp_counit
     Y.J X.J f.u V f.isMorphismOfSites ((ringedTopos X).forgetRing.obj X.O)
   refine ((AlgebraicGeometry.RingedToposHom.comp (X := ringedTopos (X.over (f.u.obj V)))
     (Y := ringedTopos X) (Z := ringedTopos Y) f.ringedToposHom
     (X.localizationRingedToposHom (f.u.obj V))).toToposHom.adj.homEquiv _ _).symm.injective ?_
-  refine Eq.trans (Adjunction.homEquiv_symm_comp_rightAdjointUniq_hom_app _ _ _ _) ?_
+  refine Eq.trans (CategoryTheory.Adjunction.homEquiv_symm_comp_rightAdjointUniq_hom_app _ _ _ _) ?_
   refine Eq.trans (congrArg (fun z =>
-    (SliceTopos.overPullbackCompSheafPullbackOverPostIso Y.J X.J f.u V
+    (CategoryTheory.SliceTopos.overPullbackCompSheafPullbackOverPostIso Y.J X.J f.u V
         f.isMorphismOfSites).inv.app
       (f.toposHom.pushforward.obj ((ringedTopos X).forgetRing.obj X.O)) ≫ z) hA) ?_
   refine Eq.trans ?_ hB.symm
@@ -343,3 +344,4 @@ noncomputable def Hom.localizedRingedSquare (V : Y.C) :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

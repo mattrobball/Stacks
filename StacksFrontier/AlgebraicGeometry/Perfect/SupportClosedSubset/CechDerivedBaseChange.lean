@@ -116,11 +116,11 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open Stacks.Perfect.ExtendedAlternatingCech (cplx)
 open Stacks.Perfect.ExtendedAlternatingCech.Augmentation (augmentation augmentationComplex)
 open Stacks.Perfect.CechBaseChange (cplxBaseChange cplxBaseChange_f_zero extendBaseChange)
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DerivedPullback.Composition (derivedPullbackComparisonOnComplex)
-open StacksDraft.UnitPullbackComposition (derivedPullbackComparisonOnComplex_naturality)
-open AlgebraicGeometry.RingedSpaceThickening (derivedPullbackSingleObj)
+open _root_.Stacks.StacksDraft.UnitPullbackComposition (derivedPullbackComparisonOnComplex_naturality)
+open _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening (derivedPullbackSingleObj)
 open Stacks.Perfect.SupportedFraction (supportPush cechToDerivedSupport)
 open Stacks.Perfect.CechDerivedSupport (equationsClosedSet isClosed_equationsClosedSet)
 open Stacks.Perfect.SupportedDerivedBaseChange (derivedBaseChangeSquare supportedPullbackRoute

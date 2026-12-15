@@ -41,9 +41,11 @@ quasi-compact base; the spectrum of a field is quasi-compact.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -56,14 +58,14 @@ add_to_sga "4 VI 1.14" "(i), special case"
 add_to_sga "4 VIII 5.1" "partial" AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace
 
 variable (k ksep : Type u) [Field k] [Field ksep] [Algebra k ksep]
-  [IsSepClosure k ksep] (X : Over (Spec (.of k)))
+  [IsSepClosure k ksep] (X : Over (AlgebraicGeometry.Spec (.of k)))
 
 omit [IsSepClosure k ksep] in
 /-- The geometric base change of a quasi-compact scheme is quasi-compact. -/
 public theorem compactSpace_galoisActionOnBaseChange [CompactSpace X.left] :
     CompactSpace (galoisActionOnBaseChange k ksep X).V := by
   change CompactSpace (SchemeOver.baseChange k ksep X)
-  exact QuasiCompact.compactSpace_of_compactSpace (pullback.fst X.hom (spectrumMap k ksep))
+  exact AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (pullback.fst X.hom (spectrumMap k ksep))
 
 omit [IsSepClosure k ksep] in
 /-- The Galois action on the base change is the endomorphism determined by its two
@@ -73,7 +75,7 @@ public theorem galoisActionOnBaseChange_ρ_eq_of_fst_snd (g : MulOpposite (ksep 
     (hfst : a ≫ pullback.fst X.hom (spectrumMap k ksep) = pullback.fst X.hom (spectrumMap k ksep))
     (hsnd : a ≫ pullback.snd X.hom (spectrumMap k ksep) =
       pullback.snd X.hom (spectrumMap k ksep) ≫
-        Spec.map (CommRingCat.ofHom g.unop.toRingEquiv.toRingHom)) :
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom g.unop.toRingEquiv.toRingHom)) :
     ((galoisActionOnBaseChange k ksep X).ρ g).asHom = a := by
   apply pullback.hom_ext
   · change
@@ -90,7 +92,7 @@ public theorem galoisActionOnBaseChange_ρ_eq_of_fst_snd (g : MulOpposite (ksep 
           pullback.snd X.hom (spectrumMap k ksep) = _
     simp only [Category.comp_id, pullback.lift_snd]
     change pullback.snd X.hom (spectrumMap k ksep) ≫
-        Spec.map (CommRingCat.ofHom g.unop.toRingEquiv.toRingHom) = _
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom g.unop.toRingEquiv.toRingHom) = _
     exact hsnd.symm
 
 omit [IsSepClosure k ksep] in
@@ -136,7 +138,7 @@ public theorem continuous_galoisActionOnGeometricConnectedComponents
     obtain ⟨x, rfl⟩ :
         ∃ x : (galoisActionOnBaseChange k ksep X).V,
           ConnectedComponents.mk x = T := ConnectedComponents.surjective_coe T
-    let V : (pullback (C := Scheme) X.hom (spectrumMap k ksep)).Opens :=
+    let V : (pullback (C := AlgebraicGeometry.Scheme) X.hom (spectrumMap k ksep)).Opens :=
       ⟨connectedComponent x, hopen x⟩
     obtain ⟨H, hHopen, hfix⟩ := exists_open_subgroup_fixing_isCompact_open X.left X.hom V
       isClosed_connectedComponent.isCompact
@@ -166,17 +168,17 @@ omit [IsSepClosure k ksep] in
 /-- The geometric connected components of a scheme of finite type over a field are open. -/
 @[stacks 038E "finite type implies assumption (2)"]
 public theorem isOpen_geometricConnectedComponent_of_finiteType
-    [LocallyOfFiniteType X.hom] [QuasiCompact X.hom]
+    [AlgebraicGeometry.LocallyOfFiniteType X.hom] [AlgebraicGeometry.QuasiCompact X.hom]
     (x : (galoisActionOnBaseChange k ksep X).V) :
     IsOpen (connectedComponent x) := by
-  let g := Spec.map (CommRingCat.ofHom (algebraMap k ksep))
-  let Z : Over (Spec (.of ksep)) := (Over.pullback g).obj X
+  let g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k ksep))
+  let Z : Over (AlgebraicGeometry.Spec (.of ksep)) := (Over.pullback g).obj X
   let Y := Z.left
-  have : LocallyOfFiniteType Z.hom := inferInstanceAs (LocallyOfFiniteType (pullback.snd X.hom g))
-  have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian Z.hom
-  have : QuasiCompact Z.hom := inferInstanceAs (QuasiCompact (pullback.snd X.hom g))
-  have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace Z.hom
-  have : IsNoetherian Y := { }
+  have : AlgebraicGeometry.LocallyOfFiniteType Z.hom := inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (pullback.snd X.hom g))
+  have : AlgebraicGeometry.IsLocallyNoetherian Y := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian Z.hom
+  have : AlgebraicGeometry.QuasiCompact Z.hom := inferInstanceAs (AlgebraicGeometry.QuasiCompact (pullback.snd X.hom g))
+  have : CompactSpace Y := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace Z.hom
+  have : AlgebraicGeometry.IsNoetherian Y := { }
   have : Finite (ConnectedComponents (galoisActionOnBaseChange k ksep X).V) := by
     change Finite (ConnectedComponents (↥Y))
     exact TopologicalSpace.NoetherianSpace.finite_connectedComponents (↥Y)
@@ -184,3 +186,4 @@ public theorem isOpen_geometricConnectedComponent_of_finiteType
   exact (TopologicalSpace.isClopen_connectedComponent_of_finite_connectedComponents (x : ↥Y)).2
 
 end AlgebraicGeometry
+end Stacks

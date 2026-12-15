@@ -68,12 +68,12 @@ proved elsewhere, as `…TopDegreeBaseChange.isIso_topDirectImageBaseChangeMap`
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedSectionsLeray
 open Stacks.EdgeCompat
 open Stacks.Cohomology.HypercohomologyEdge.HomologyComparison (derivedHomologyComparison)
-open StacksDraft.DerivedCategoryHomology
+open _root_.Stacks.StacksDraft.DerivedCategoryHomology
 
 universe u
 

@@ -158,7 +158,7 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules)
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules)
 open Stacks.Cohomology.KFlatDerivedPullback (derivedPullback_commShift)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
@@ -398,7 +398,7 @@ theorem leftSecondObligationAssocRightLeg_commShift (h : DerivedToTensorCommShif
             (derivedPullback f)).hom ≫
           Functor.whiskerLeft ((tensorComplexBifunctor (Y := Y)).obj K)
             (derivedPullbackNatTrans f))) ℤ) :=
-  NatTrans.commShift_comp_of_eq_data _ _
+  CategoryTheory.NatTrans.commShift_comp_of_eq_data _ _
     (leftSecondObligation_commShift f K h) (leftSecondAssocRightLeg_commShift f K)
 
 /-- **The second-variable component of `leftComparison f`, at the pinned spelling, is
@@ -411,7 +411,7 @@ theorem leftComparisonPinnedApp_commShift (h : DerivedToTensorCommShift₂ Y) :
     (letI := curriedComplexesPullbackOfTensor_commShift₂Int f
     letI := curriedComplexesTotalPullback_commShift₂Int f
     NatTrans.CommShift (leftComparisonPinnedApp f K) ℤ) :=
-  NatTrans.commShift_comp_of_eq_data _ _ (leftSecondAssocLeft_commShift f K)
+  CategoryTheory.NatTrans.commShift_comp_of_eq_data _ _ (leftSecondAssocLeft_commShift f K)
     (leftSecondObligationAssocRightLeg_commShift f K h)
 
 /-! ### The chain *is* the component of the curried comparison -/
@@ -475,7 +475,7 @@ theorem leftComparisonCurryApp_commShift (h : DerivedToTensorCommShift₂ Y) :
   let := Functor.CommShift.ofIso_compatibility ((curryComplexesPullbackOfTensorIso f).app K) ℤ
   let := Functor.CommShift.ofIso_compatibility ((curryComplexesTotalPullbackIso f).app K) ℤ
   let := leftComparisonPinnedApp_commShift f K h
-  exact NatTrans.commShift_of_eq
+  exact CategoryTheory.NatTrans.commShift_of_eq
     (eq_inv_comp_comp_hom ((curryComplexesPullbackOfTensorIso f).app K)
       ((curryComplexesTotalPullbackIso f).app K) (leftComparisonPinnedApp_eq_curryApp f K))
 

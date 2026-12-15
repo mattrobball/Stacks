@@ -57,7 +57,8 @@ descent data occur.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
@@ -72,14 +73,14 @@ schemes below `ψ` gives `γ : w₀ ⟶ z` with `ψ = ι ≫ g(γ)` for an isomo
 arrow `ι` lies over an identity, and `𝒳` is fibred in groupoids. -/
 theorem exists_iso_homFunctor_obj_comp_map {𝒵 𝒳 : AlgebraicStacks.{u, w} B S hS} (g : 𝒵 ⟶ 𝒳)
     {x : 𝒳.val.val.obj} {z : 𝒵.val.val.obj}
-    (ψ : x ⟶ (CatFiberedInGroupoids.homFunctor g.hom).obj z) :
+    (ψ : x ⟶ (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).obj z) :
     ∃ (w₀ : 𝒵.val.val.obj) (γ : w₀ ⟶ z)
-      (ι : x ≅ (CatFiberedInGroupoids.homFunctor g.hom).obj w₀),
-      ι.hom ≫ (CatFiberedInGroupoids.homFunctor g.hom).map γ = ψ := by
+      (ι : x ≅ (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).obj w₀),
+      ι.hom ≫ (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).map γ = ψ := by
   set p := 𝒳.val.val.p with hpdef
   have hfib := 𝒳.val.isFiberedInGroupoids
   have : p.IsFibered := hfib.isFibered
-  let G := CatFiberedInGroupoids.homFunctor g.hom
+  let G := CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom
   let q := G ⋙ p
   have : q.IsFibered := (isFiberedInGroupoids_homFunctor_comp B S hS g.hom).isFibered
   let k := p.map ψ
@@ -109,13 +110,13 @@ theorem locallyQuasicoherentSheafFlatBaseChangeFppfModules_of_fppfLocal_image
     {J : Type v} {𝒵 : J → AlgebraicStacks.{u, w} B S hS} {𝒳 : AlgebraicStacks.{u, w} B S hS}
     (f : ∀ j, 𝒵 j ⟶ 𝒳) (F : fppfModules B S hS 𝒳)
     (hlqc : ∀ j, IsLocallyQuasicoherentWithSheafFlatBaseChange.{u, _, _, u} B E h S hS
-      (CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS (f j).hom)
       ((stackModulePresheafPullback.{u, w, u} B S hS (f j)).obj F.val))
     (hcov : ∀ x : 𝒳.val.val.obj, ∃ R : Sieve x,
       R ∈ BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf x ∧
         ∀ ⦃z : 𝒳.val.val.obj⦄ (g : z ⟶ x), R g → ∃ (j : J) (w₀ : (𝒵 j).val.val.obj),
-          Nonempty (z ⟶ (CatFiberedInGroupoids.homFunctor (f j).hom).obj w₀)) :
+          Nonempty (z ⟶ (CategoryTheory.CatFiberedInGroupoids.homFunctor (f j).hom).obj w₀)) :
     lqcohSheafFbcFppfModules.{u, _, u} B E h S hS 𝒳 F := by
   classical
   set p := 𝒳.val.val.p with hpdef
@@ -126,7 +127,7 @@ theorem locallyQuasicoherentSheafFlatBaseChangeFppfModules_of_fppfLocal_image
   have hFet : Presheaf.IsSheaf (associatedTopology B S hS p (etaleTopology B)) F.val.presheaf :=
     F.isSheaf.of_le (BigFppfOver.associatedTopology_le_fppf B S hS _ .etale)
   let good : 𝒳.val.val.obj → Prop := fun x => ∃ (j : J) (z : (𝒵 j).val.val.obj),
-    Nonempty (x ⟶ (CatFiberedInGroupoids.homFunctor (f j).hom).obj z)
+    Nonempty (x ⟶ (CategoryTheory.CatFiberedInGroupoids.homFunctor (f j).hom).obj z)
   have hgood : ∀ ⦃z y : 𝒳.val.val.obj⦄ (_ : z ⟶ y), good y → good z :=
     fun _ _ a ⟨j, w₀, ⟨b⟩⟩ => ⟨j, w₀, ⟨a ≫ b⟩⟩
   have hcart : ∀ ⦃x₁ x₂ : 𝒳.val.val.obj⦄ (e : x₁ ⟶ x₂), good x₂ →
@@ -138,7 +139,7 @@ theorem locallyQuasicoherentSheafFlatBaseChangeFppfModules_of_fppfLocal_image
         (commRestrictModule B S hS p hp (etaleTopology B) (etaleTopology_le_topology B) F.val)
         e.op) := by
     rintro x₁ x₂ e ⟨j, z, ⟨α⟩⟩ h₁ h₂ he
-    let G := CatFiberedInGroupoids.homFunctor (f j).hom
+    let G := CategoryTheory.CatFiberedInGroupoids.homFunctor (f j).hom
     obtain ⟨w₂, -, ι₂, -⟩ := exists_iso_homFunctor_obj_comp_map B S hS (f j) α
     obtain ⟨w₁, δ, ι₁, hδ⟩ := exists_iso_homFunctor_obj_comp_map B S hS (f j) (e ≫ ι₂.hom)
     have hGδ : G.map δ = ι₁.inv ≫ e ≫ ι₂.hom := by
@@ -222,7 +223,7 @@ theorem locallyQuasicoherentSheafFlatBaseChangeFppfModules_of_isFlat_isLfp_joint
       ⋃ j, Set.range (AlgebraicStacks.pointsMap B S hS (f j)))
     (F : fppfModules B S hS 𝒳)
     (hlqc : ∀ j, IsLocallyQuasicoherentWithSheafFlatBaseChange.{u, _, _, u} B E h S hS
-      (CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS (f j).hom)
       ((stackModulePresheafPullback.{u, w, u} B S hS (f j)).obj F.val)) :
     lqcohSheafFbcFppfModules.{u, _, u} B E h S hS 𝒳 F := by
@@ -235,7 +236,7 @@ theorem locallyQuasicoherentSheafFlatBaseChangeFppfModules_of_isFlat_isLfp_joint
   obtain ⟨I, W, m, a, hflat', hlfp', hcov, hl⟩ :=
     exists_fppfCovering_family_fibre_lift B S hS f hflat hlfp hjs (p.obj x)
       (Functor.Fiber.mk rfl)
-  refine ⟨_, Functor.functorPullback_mem_inheritedTopology p (B.topology.over (B.obj hS)) x
+  refine ⟨_, CategoryTheory.Functor.functorPullback_mem_inheritedTopology p (B.topology.over (B.obj hS)) x
     (mem_topology_of_family B S hS W m hflat' hlfp' hcov), ?_⟩
   intro y g hg
   obtain ⟨i, v, hv⟩ := (Sieve.mem_ofArrows_iff _ _ _).mp hg
@@ -251,16 +252,16 @@ variable (𝒳 : AlgebraicStacks.{u, w} B S hS)
 map to `x`: they are the chosen lifts of `x`. -/
 theorem nonempty_homFunctor_objectStackMap_obj_hom (x : 𝒳.val.val.obj)
     (z : (schemeStack.{u, w} B S hS (𝒳.val.val.p.obj x)).val.val.obj) :
-    Nonempty ((CatFiberedInGroupoids.homFunctor (objectStackMap B S hS 𝒳 x).hom).obj z ⟶ x) :=
-  ⟨(Functor.TwoYoneda.chosenLift 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (𝒳.val.val.p.obj x)
+    Nonempty ((CategoryTheory.CatFiberedInGroupoids.homFunctor (objectStackMap B S hS 𝒳 x).hom).obj z ⟶ x) :=
+  ⟨(CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (𝒳.val.val.p.obj x)
     (Functor.Fiber.mk (a := x) rfl) z).φ⟩
 
 /-- An object `x` maps to the image under its 1-morphism `x : (Sch/U) → 𝒳` of the final object
 `U / U`: the chosen lift there lies over an identity, hence is an isomorphism onto `x`. -/
 theorem nonempty_hom_homFunctor_objectStackMap_obj (x : 𝒳.val.val.obj) :
-    Nonempty (x ⟶ (CatFiberedInGroupoids.homFunctor (objectStackMap B S hS 𝒳 x).hom).obj
+    Nonempty (x ⟶ (CategoryTheory.CatFiberedInGroupoids.homFunctor (objectStackMap B S hS 𝒳 x).hom).obj
       (Over.mk (𝟙 (𝒳.val.val.p.obj x)))) := by
-  let L := Functor.TwoYoneda.chosenLift 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
+  let L := CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
     (𝒳.val.val.p.obj x) (Functor.Fiber.mk (a := x) rfl) (Over.mk (𝟙 (𝒳.val.val.p.obj x)))
   have : IsIso (Over.mk (𝟙 (𝒳.val.val.p.obj x))).hom := by
     change IsIso (𝟙 _)
@@ -290,7 +291,7 @@ theorem locallyQuasicoherentSheafFlatBaseChangeFppfModules_of_flatLfp_cover_of_a
     (hjs : ∀ t, ∃ j s, (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map (g j)) s = t)
     (F : fppfModules B S hS 𝒳)
     (hF : ∀ j, IsLocallyQuasicoherentWithSheafFlatBaseChange.{u, _, _, u} B E h S hS
-      (CatFiberedInGroupoids.homFunctor (objectStackMap B S hS 𝒳 (y j)).hom ⋙ 𝒳.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (objectStackMap B S hS 𝒳 (y j)).hom ⋙ 𝒳.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS _)
       ((stackModulePresheafPullback.{u, w, u} B S hS (objectStackMap B S hS 𝒳 (y j))).obj
         F.val)) :
@@ -314,7 +315,7 @@ theorem locallyQuasicoherentSheafFlatBaseChangeFppfModules_of_flatLfp_cover_of_a
         ∀ ⦃d : 𝒳.val.val.obj⦄ (k : d ⟶ c), R k → ∃ j, Nonempty (d ⟶ y j) := by
     intro c β
     refine ⟨_, GrothendieckTopology.pullback_stable _ β
-      (Functor.functorPullback_mem_inheritedTopology p (B.topology.over (B.obj hS)) x₀ hdown),
+      (CategoryTheory.Functor.functorPullback_mem_inheritedTopology p (B.topology.over (B.obj hS)) x₀ hdown),
       fun d k hk => ?_⟩
     obtain ⟨j, v, hv⟩ := (Sieve.mem_ofArrows_iff _ _ _).mp hk
     exact ⟨j, nonempty_hom_of_isHomLift_of_map_eq B S hS 𝒳 (g j) (p.map (g j)) inferInstance
@@ -333,12 +334,12 @@ theorem locallyQuasicoherentSheafFlatBaseChangeFppfModules_of_flatLfp_cover_of_a
   let R : Sieve x :=
     { arrows := fun z _ => ∃ (j : J) (w₀ : (schemeStack.{u, w} B S hS
           (p.obj (y j))).val.val.obj),
-        Nonempty (z ⟶ (CatFiberedInGroupoids.homFunctor (objectStackMap B S hS 𝒳 (y j)).hom).obj
+        Nonempty (z ⟶ (CategoryTheory.CatFiberedInGroupoids.homFunctor (objectStackMap B S hS 𝒳 (y j)).hom).obj
           w₀)
       downward_closed := fun {_ _ _} ⟨j, w₀, ⟨b⟩⟩ k => ⟨j, w₀, ⟨k ≫ b⟩⟩ }
   refine ⟨R, ?_, fun _ _ hg => hg⟩
   refine (BigFppfOver.associatedTopology B S hS p .fppf).transitive
-    (Functor.functorPullback_mem_inheritedTopology p (B.topology.over (B.obj hS)) x
+    (CategoryTheory.Functor.functorPullback_mem_inheritedTopology p (B.topology.over (B.obj hS)) x
       (mem_topology_of_family B S hS W e (fun i => by have := hetale i; infer_instance)
         (fun i => by have := hetale i; infer_instance) hcovW)) _ ?_
   intro c gc hgc
@@ -355,3 +356,4 @@ theorem locallyQuasicoherentSheafFlatBaseChangeFppfModules_of_flatLfp_cover_of_a
 end Atlas
 
 end AlgebraicGeometry.Stack
+end Stacks

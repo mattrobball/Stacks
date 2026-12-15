@@ -89,17 +89,19 @@ already carried elsewhere.
 * [Stacks Project, Tag 0CHS](https://stacks.math.columbia.edu/tag/0CHS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without this
 shortcut). -/
@@ -134,10 +136,10 @@ theorem isAffineHom_of_etaleChart {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     {T : BigFppfOver B S hS} {a : yoneda.obj T ⟶ Y}
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hetale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (h : IsAffineHom B S hS (pullback.snd f a)) :
     IsAffineHom B S hS f := by
@@ -153,10 +155,10 @@ category of algebraic spaces. -/
 theorem affineMorphismProperty_of_pullbackSnd_atlas {X Y : AlgebraicSpaces B S hS} (k : X ⟶ Y)
     {T : BigFppfOver B S hS} {a : yoneda.obj T ⟶ Y.obj}
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hetale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (h : affineMorphismProperty B S hS (pullback.snd k (ObjectProperty.homMk a :
       (⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩ : AlgebraicSpaces B S hS) ⟶ Y))) :
@@ -168,7 +170,7 @@ end Space
 
 namespace Stack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 045C at affineness in the sense of Stacks 04XB.** In a 2-fibre product square over a
 cospan `g : 𝒵 ⟶ 𝒴`, `f : 𝒳 ⟶ 𝒴` of categories fibred in groupoids over the big fppf site of `S`,
@@ -177,10 +179,10 @@ the projection to `𝒵` is affine as soon as `f` is.
 No hypothesis on affineness of morphisms of algebraic spaces is used: the algebraic space tested
 at a scheme-valued point of `𝒵` is one of those tested at the transported point of `𝒴`. -/
 theorem isAffineHom_baseChange
-    (𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
+    (𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
       (BigFppfOver B S hS))
     (f : 𝒳 ⟶ 𝒴) (g : 𝒵 ⟶ 𝒴)
-    (R : Bicategory.TwoCommSq g f) (hR : Bicategory.IsTwoFibreProduct R)
+    (R : CategoryTheory.Bicategory.TwoCommSq g f) (hR : CategoryTheory.Bicategory.IsTwoFibreProduct R)
     (hf : Stack.IsAffineHom B S hS f) :
     Stack.IsAffineHom B S hS R.fst := by
   intro U z hz F hF he
@@ -193,18 +195,18 @@ theorem isAffineHom_baseChange
 canonical 2-fibre product square over a cospan `(g, f)` of categories fibred in groupoids is
 affine in the sense of Stacks 04XB as soon as `g` is. -/
 theorem isAffineHom_twoFibreProductSnd
-    {𝒵 𝒴 𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒵 𝒴 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (g : 𝒵 ⟶ 𝒴) (f : 𝒳 ⟶ 𝒴) (hg : Stack.IsAffineHom B S hS g) :
     Stack.IsAffineHom B S hS
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).snd :=
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).snd :=
   relativeProperty_of_forall_nonempty_equivalenceOver_fst B S hS
     (Space.affineMorphismProperty B S hS)
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).fst
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).snd
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).fst
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).snd
     (nonempty_equivalenceOver_twoFibreProductSnd B S hS g f)
     (isAffineHom_baseChange.{u, u, u + 1} B S hS 𝒵 𝒴 𝒳 g f
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g)
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f g) hg)
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g)
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f g) hg)
 
 /-- **Stacks 045B at affineness in the sense of Stacks 04XB.** A composite of two 1-morphisms of
 categories fibred in groupoids over the big fppf site of `S` which are representable by algebraic
@@ -215,7 +217,7 @@ locality hypothesis is descent along a surjective étale scheme chart, at affine
 is the implication (4) ⇒ (2) of Stacks 03WG and composition-stability is Stacks 03WH, so the
 statement carries no hypothesis on the property. -/
 theorem isAffineHom_comp
-    {𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+    {𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
     (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
     (hg : IsRepresentableByAlgebraicSpaces B S hS g.hom)
@@ -237,11 +239,11 @@ product of the cospan `(g, f)` in the 2-category of algebraic stacks, then so is
 The statement is obtained at the canonical square and transported to `P` along the comparison
 1-morphism by Stacks 0457 for the relative property. -/
 theorem isAffineHom_snd_of_isTwoFibreProduct
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hg : Stack.IsAffineHom B S hS g.hom) :
     Stack.IsAffineHom B S hS P.snd.hom := by
   have hQ := isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS g f
-  let d : Bicategory.TwoCommSq.PreHom P (twoFibreProductSquareAlgebraicStacks B S hS g f) :=
+  let d : CategoryTheory.Bicategory.TwoCommSq.PreHom P (twoFibreProductSquareAlgebraicStacks B S hS g f) :=
     Quotient.out (hQ.from P)
   have hd : Functor.IsEquivalence d.hom.hom.hom.toFunctor :=
     isEquivalence_of_isTwoFibreProductAlgebraicStacks B S hS hP hQ d
@@ -265,7 +267,7 @@ to any square a consumer has already exhibited as a 2-fibre product rather than 
 canonical one of Stacks 04T2. -/
 @[stacks 0CHR]
 theorem isAffineHom_snd_of_isTwoFibreProduct
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hg : IsAffineHom B S hS g) :
     IsAffineHom B S hS P.snd :=
   ⟨isRepresentableByAlgebraicSpaces_snd_of_isTwoFibreProduct B S hS P hP hg.1,
@@ -296,3 +298,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

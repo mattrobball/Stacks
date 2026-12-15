@@ -29,7 +29,7 @@ derived base change map of [Stacks, Tag 08HY].
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces Stacks.Cohomology.DerivedPullbackUnit
 
 universe u
@@ -122,11 +122,11 @@ theorem exists_structureUnit_eq :
       ((derivedPullback f).mapIso ((DerivedCategory.singleFunctorIsoCompQh
         (SheafOfModules.{u} (structureSheafRing Y)) 0).app
           (SheafOfModules.unit (structureSheafRing Y)))).symm ≪≫ derivedPullbackUnitIso f, ?_⟩
-  refine ((derivedAdjunction f).unit_app_comp_map_eq_of_iso
+  refine ((CategoryTheory.Adjunction.unit_app_comp_map_eq_of_iso (derivedAdjunction f)
     ((DerivedCategory.singleFunctorIsoCompQh (SheafOfModules.{u} (structureSheafRing Y)) 0).app
       (SheafOfModules.unit (structureSheafRing Y)))
     ((derivedPullbackComparison f).app (unitComplex Y))
-    (derivedAdjunction_unit_fac f (unitComplex Y)) (derivedPullbackUnitIso f).hom).trans ?_
+    (derivedAdjunction_unit_fac f (unitComplex Y)) (derivedPullbackUnitIso f).hom)).trans ?_
   simp only [Category.assoc]
   rfl
 
@@ -179,7 +179,7 @@ comparison `cmp : Lf'(Lg A) ⟶ Lg'(Lf A)`, and invertible at `B`. Then for iden
 `ψ : Lg A ≅ A'`, `ν : Lf A ≅ B`, `ν' : Lf' A' ≅ B'` the image under `Lg` of
 `η_A ≫ Rf(ν) : A ⟶ Rf B` is, up to an isomorphism `Lg(Rf B) ≅ Rf' B'`, the morphism
 `ψ ≫ η'_{A'} ≫ Rf'(ν')`. -/
-theorem _root_.CategoryTheory.Adjunction.exists_map_unit_comp_map_eq_of_baseChange
+theorem _root_.Stacks.CategoryTheory.Adjunction.exists_map_unit_comp_map_eq_of_baseChange
     {C D C' D' : Type*} [Category C] [Category D] [Category C'] [Category D']
     {Lf : C ⥤ D} {Rf : D ⥤ C} (adjf : Lf ⊣ Rf) {Lf' : C' ⥤ D'} {Rf' : D' ⥤ C'}
     (adjf' : Lf' ⊣ Rf') (Lg : C ⥤ C') (Lg' : D ⥤ D')
@@ -217,13 +217,13 @@ theorem exists_derivedPullback_map_structureUnit_eq {X' X S' S : RingedSpace.{u,
             (SheafOfModules.unit (structureSheafRing X'))),
       (derivedPullback g).map (structureUnit f) ≫ β.hom =
         (derivedPullbackUnitIso g).hom ≫ structureUnit f' :=
-  (derivedAdjunction f).exists_map_unit_comp_map_eq_of_baseChange (derivedAdjunction f')
+  (CategoryTheory.Adjunction.exists_map_unit_comp_map_eq_of_baseChange (derivedAdjunction f) (derivedAdjunction f')
     (derivedPullback g) (derivedPullback g') (DerivedBaseChange.derivedBaseChangeMap g' f' f g sq)
     (fun u => DerivedBaseChange.derivedBaseChangeMap_naturality g' f' f g sq u)
     (derivedPullbackUnitIso g) (derivedPullbackUnitIso f) (derivedPullbackUnitIso f')
     ((DerivedBaseChange.derivedPullbackCompIsoLeft g' f' f g sq).hom.app _ ≫
       (Stacks.DerivedPullback.Composition.derivedPullbackCompIsoCanonical g' f).inv.app _)
-    (derivedBaseChangeMap_unit g' f' f g sq _)
+    (derivedBaseChangeMap_unit g' f' f g sq _))
 
 end Stacks.Cohomology.DerivedStructureUnit
 

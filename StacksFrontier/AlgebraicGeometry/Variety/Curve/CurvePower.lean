@@ -167,23 +167,23 @@ instance isProper_power_hom [IsProper C.hom] : (m : ℕ) → IsProper (power C m
 
 section Variety
 
-variable {k : Type u} [Field k] [IsAlgClosed k] (C : Over (Spec (.of k))) [IsVariety k C.hom]
+variable {k : Type u} [Field k] [IsAlgClosed k] (C : Over (Spec (.of k))) [AlgebraicGeometry.IsVariety k C.hom]
 
 /-- **The powers of a variety over an algebraically closed field are varieties**, of dimension
 `m · dim C` ([Stacks, Tag 0AZM]). -/
 theorem isVariety_power_and_topologicalKrullDim : (m : ℕ) →
-    IsVariety k (power C m).hom ∧
+    AlgebraicGeometry.IsVariety k (power C m).hom ∧
       topologicalKrullDim (power C m).left = m * topologicalKrullDim C.left
   | 0 => by
     refine ⟨?_, ?_⟩
-    · change IsVariety k (𝟙 (Spec (.of k)))
+    · change AlgebraicGeometry.IsVariety k (𝟙 (Spec (.of k)))
       constructor
     · change topologicalKrullDim (PrimeSpectrum k) = _
       rw [PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim, ringKrullDim_eq_zero_of_field]
       simp
   | m + 1 => by
     obtain ⟨hv, hd⟩ := isVariety_power_and_topologicalKrullDim m
-    obtain ⟨hv', hd'⟩ := isVariety_and_topologicalKrullDim_pullback k C.hom (power C m).hom
+    obtain ⟨hv', hd'⟩ := AlgebraicGeometry.isVariety_and_topologicalKrullDim_pullback k C.hom (power C m).hom
     refine ⟨hv', ?_⟩
     change topologicalKrullDim ↑(Limits.pullback C.hom (power C m).hom) = _
     rw [hd', hd]
@@ -191,7 +191,7 @@ theorem isVariety_power_and_topologicalKrullDim : (m : ℕ) →
     rw [add_mul, one_mul, add_comm]
 
 /-- The powers of a variety over an algebraically closed field are varieties. -/
-instance isVariety_power (m : ℕ) : IsVariety k (power C m).hom :=
+instance isVariety_power (m : ℕ) : AlgebraicGeometry.IsVariety k (power C m).hom :=
   (isVariety_power_and_topologicalKrullDim C m).1
 
 end Variety

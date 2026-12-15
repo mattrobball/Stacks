@@ -69,15 +69,17 @@ the site is insensitive to it.
 * [Stacks Project, Tag 04SG](https://stacks.math.columbia.edu/tag/04SG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Chow's lemma over an affine object of the site, with the H-quasi-projectivity of the
 cover.** An algebraic space `Q` over `S` which is proper over an affine object `U` of the site
@@ -91,20 +93,20 @@ of **Stacks 04SG**, Chow's lemma (**Stacks 089J**) is applied there, and the res
 carried back to `S` by the lower-shriek extension of **Stacks 03I5** part (2). -/
 theorem exists_properSurjective_hQuasiProjective_schemeCover_of_isProper_toAffine
     (U : BigFppfOver B S hS)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     {Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hQ : IsAlgebraicSpace B S hS Q)
     (q : Q ⟶ yoneda.obj U) (hq : IsProper B S hS q) :
     ∃ (V : BigFppfOver B S hS) (ρ : yoneda.obj V ⟶ Q),
       IsProper B S hS ρ ∧ IsSurjective B S hS ρ ∧
-        ∃ (T : Scheme.{u}) (t : (BigFppfOver.toScheme B S hS).obj V ⟶ T),
-          IsAffine T ∧ IsHQuasiProjective t := by
+        ∃ (T : AlgebraicGeometry.Scheme.{u}) (t : (BigFppfOver.toScheme B S hS).obj V ⟶ T),
+          AlgebraicGeometry.IsAffine T ∧ IsHQuasiProjective t := by
   classical
-  let : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+  let : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
   -- An isomorphic object of the site whose underlying scheme is literally a `Spec`.
   let A : CommRingCat.{u} := Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)
-  let eT : Spec A ≅ (BigFppfOver.toScheme B S hS).obj U :=
+  let eT : AlgebraicGeometry.Spec A ≅ (BigFppfOver.toScheme B S hS).obj U :=
     ((BigFppfOver.toScheme B S hS).obj U).isoSpec.symm
-  have hA : B.Contains (Spec A) := (Scheme.size_congr eT).trans_lt U.left.property
+  have hA : B.Contains (AlgebraicGeometry.Spec A) := (Scheme.size_congr eT).trans_lt U.left.property
   let εiso : B.obj hA ≅ U.left := B.inclusion.preimageIso eT
   let g₀ : B.obj hA ⟶ B.obj hS := εiso.hom ≫ U.hom
   let U' : BigFppfOver B S hS := Over.mk g₀
@@ -116,64 +118,64 @@ theorem exists_properSurjective_hQuasiProjective_schemeCover_of_isProper_toAffin
   let P₀ : ObjectProperty
       (Over (yoneda.obj U' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)) :=
     fun Z => IsAlgebraicSpace B S hS Z.left
-  let Qobj : SpacesOverSmallerBase B (Spec A) S hA hS g₀ := ⟨Over.mk q', hQ⟩
-  let eqv := spacesOverSmallerBaseEquivalence B (Spec A) S hA hS g₀
-  let Qt : AlgebraicSpaces B (Spec A) hA := eqv.inverse.obj Qobj
-  let cIso : (spacesOverSmallerBaseFunctor B (Spec A) S hA hS g₀).obj Qt ≅ Qobj :=
+  let Qobj : SpacesOverSmallerBase B (AlgebraicGeometry.Spec A) S hA hS g₀ := ⟨Over.mk q', hQ⟩
+  let eqv := spacesOverSmallerBaseEquivalence B (AlgebraicGeometry.Spec A) S hA hS g₀
+  let Qt : AlgebraicSpaces B (AlgebraicGeometry.Spec A) hA := eqv.inverse.obj Qobj
+  let cIso : (spacesOverSmallerBaseFunctor B (AlgebraicGeometry.Spec A) S hA hS g₀).obj Qt ≅ Qobj :=
     eqv.counitIso.app Qobj
-  let cOver : ((spacesOverSmallerBaseFunctor B (Spec A) S hA hS g₀).obj Qt).obj ≅ (Over.mk q' :
+  let cOver : ((spacesOverSmallerBaseFunctor B (AlgebraicGeometry.Spec A) S hA hS g₀).obj Qt).obj ≅ (Over.mk q' :
       Over (yoneda.obj U' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)) :=
     (ObjectProperty.ι P₀).mapIso cIso
-  let cLeft : ((spacesOverSmallerBaseFunctor B (Spec A) S hA hS g₀).obj Qt).obj.left ≅ Q :=
+  let cLeft : ((spacesOverSmallerBaseFunctor B (AlgebraicGeometry.Spec A) S hA hS g₀).obj Qt).obj.left ≅ Q :=
     (Over.forget (yoneda.obj U' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)).mapIso cOver
   have hcw : cLeft.hom ≫ q' =
-      ((spacesOverSmallerBaseFunctor B (Spec A) S hA hS g₀).obj Qt).obj.hom := Over.w cOver.hom
+      ((spacesOverSmallerBaseFunctor B (AlgebraicGeometry.Spec A) S hA hS g₀).obj Qt).obj.hom := Over.w cOver.hom
   -- The lower-shriek extension along `g₀`, and the comparison of `Λ Q̃` with `Q`.
-  let fIso : (OverShriek.relocalizePresheafFunctor g₀).obj Qt.obj ≅
-      ((spacesOverSmallerBaseFunctor B (Spec A) S hA hS g₀).obj Qt).obj.left :=
-    ((spacesOverSmallerBaseFunctorForgetIso B (Spec A) S hA hS g₀).app Qt).symm
-  let lam : (OverShriek.relocalizePresheafFunctor g₀).obj Qt.obj ⟶ Q := (fIso ≪≫ cLeft).hom
+  let fIso : (CategoryTheory.OverShriek.relocalizePresheafFunctor g₀).obj Qt.obj ≅
+      ((spacesOverSmallerBaseFunctor B (AlgebraicGeometry.Spec A) S hA hS g₀).obj Qt).obj.left :=
+    ((spacesOverSmallerBaseFunctorForgetIso B (AlgebraicGeometry.Spec A) S hA hS g₀).app Qt).symm
+  let lam : (CategoryTheory.OverShriek.relocalizePresheafFunctor g₀).obj Qt.obj ⟶ Q := (fIso ≪≫ cLeft).hom
   have : IsIso lam := (fIso ≪≫ cLeft).isIso_hom
-  have hlam : lam ≫ q' = OverShriek.relocalizeToYoneda g₀ Qt.obj :=
+  have hlam : lam ≫ q' = CategoryTheory.OverShriek.relocalizeToYoneda g₀ Qt.obj :=
     (Category.assoc fIso.hom cLeft.hom q').trans
       ((congrArg (fun z ↦ fIso.hom ≫ z) hcw).trans
-        (relocalizeToYoneda_eq B (Spec A) S hA hS g₀ Qt))
+        (relocalizeToYoneda_eq B (AlgebraicGeometry.Spec A) S hA hS g₀ Qt))
   -- Properness of the structural morphism of `Q̃` over the smaller base.
-  have hstructS : IsProper B S hS (OverShriek.relocalizeToYoneda g₀ Qt.obj) := by
+  have hstructS : IsProper B S hS (CategoryTheory.OverShriek.relocalizeToYoneda g₀ Qt.obj) := by
     rw [← hlam]
     exact (isProper_isIso_comp_iff B S hS lam q').mpr hq'
-  have : IsIso (OverShriek.relocalizeToYoneda g₀
-      (yoneda.obj (Over.mk (𝟙 (B.obj hA))) : (BigFppfOver B (Spec A) hA)ᵒᵖ ⥤ Type u)) :=
-    isIso_relocalizeToYoneda_yonedaId B (Spec A) S hA hS g₀
-  have hstruct : IsProper B (Spec A) hA (toYonedaId B (Spec A) hA Qt.obj) := by
-    refine (isProper_relocalize_iff B (Spec A) hA S hS g₀ Qt.property
-      (isAlgebraicSpace_yoneda B (Spec A) hA (Over.mk (𝟙 (B.obj hA))))
-      (toYonedaId B (Spec A) hA Qt.obj)).mp ?_
+  have : IsIso (CategoryTheory.OverShriek.relocalizeToYoneda g₀
+      (yoneda.obj (Over.mk (𝟙 (B.obj hA))) : (BigFppfOver B (AlgebraicGeometry.Spec A) hA)ᵒᵖ ⥤ Type u)) :=
+    isIso_relocalizeToYoneda_yonedaId B (AlgebraicGeometry.Spec A) S hA hS g₀
+  have hstruct : IsProper B (AlgebraicGeometry.Spec A) hA (toYonedaId B (AlgebraicGeometry.Spec A) hA Qt.obj) := by
+    refine (isProper_relocalize_iff B (AlgebraicGeometry.Spec A) hA S hS g₀ Qt.property
+      (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec A) hA (Over.mk (𝟙 (B.obj hA))))
+      (toYonedaId B (AlgebraicGeometry.Spec A) hA Qt.obj)).mp ?_
     refine (isProper_comp_isIso_iff B S hS
-      ((OverShriek.relocalizePresheafFunctor g₀).map (toYonedaId B (Spec A) hA Qt.obj))
-      (OverShriek.relocalizeToYoneda g₀
-        (yoneda.obj (Over.mk (𝟙 (B.obj hA))) : (BigFppfOver B (Spec A) hA)ᵒᵖ ⥤ Type u))).mp ?_
-    rw [relocalizeToYoneda_eq_map_toYonedaId B (Spec A) S hA hS g₀ Qt.obj]
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g₀).map (toYonedaId B (AlgebraicGeometry.Spec A) hA Qt.obj))
+      (CategoryTheory.OverShriek.relocalizeToYoneda g₀
+        (yoneda.obj (Over.mk (𝟙 (B.obj hA))) : (BigFppfOver B (AlgebraicGeometry.Spec A) hA)ᵒᵖ ⥤ Type u))).mp ?_
+    rw [relocalizeToYoneda_eq_map_toYonedaId B (AlgebraicGeometry.Spec A) S hA hS g₀ Qt.obj]
     exact hstructS
   -- Chow's lemma over `Spec A`.
   obtain ⟨V', p, hpProper, hpSurj, hpHqp⟩ :=
     hasChowSchemeCover_of_isSeparated_isFiniteType B A hA Qt.obj Qt.property
-      (toYonedaId B (Spec A) hA Qt.obj) hstruct.1 hstruct.2.1
+      (toYonedaId B (AlgebraicGeometry.Spec A) hA Qt.obj) hstruct.1 hstruct.2.1
   -- Carry the cover back to the base `S`.
   let yIso := relocalizedYonedaIso B (B.obj hA) (B.obj hS) g₀ V'
   refine ⟨(Over.map g₀).obj V',
-    yIso.inv ≫ (OverShriek.relocalizePresheafFunctor g₀).map p ≫ lam, ?_, ?_,
-    ⟨Spec A, B.inclusion.map V'.hom, inferInstance, hpHqp⟩⟩
-  · have h1 : IsProper B S hS ((OverShriek.relocalizePresheafFunctor g₀).map p) :=
-      (isProper_relocalize_iff B (Spec A) hA S hS g₀
-        (isAlgebraicSpace_yoneda B (Spec A) hA V') Qt.property p).mpr hpProper
-    have h2 : IsProper B S hS ((OverShriek.relocalizePresheafFunctor g₀).map p ≫ lam) :=
+    yIso.inv ≫ (CategoryTheory.OverShriek.relocalizePresheafFunctor g₀).map p ≫ lam, ?_, ?_,
+    ⟨AlgebraicGeometry.Spec A, B.inclusion.map V'.hom, inferInstance, hpHqp⟩⟩
+  · have h1 : IsProper B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g₀).map p) :=
+      (isProper_relocalize_iff B (AlgebraicGeometry.Spec A) hA S hS g₀
+        (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec A) hA V') Qt.property p).mpr hpProper
+    have h2 : IsProper B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g₀).map p ≫ lam) :=
       (isProper_comp_isIso_iff B S hS
-        ((OverShriek.relocalizePresheafFunctor g₀).map p) lam).mpr h1
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor g₀).map p) lam).mpr h1
     exact (isProper_isIso_comp_iff B S hS yIso.inv
-      ((OverShriek.relocalizePresheafFunctor g₀).map p ≫ lam)).mpr h2
-  · have h1 : IsSurjective B S hS ((OverShriek.relocalizePresheafFunctor g₀).map p) :=
-      isSurjective_relocalize B (Spec A) hA S hS g₀ p hpSurj
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g₀).map p ≫ lam)).mpr h2
+  · have h1 : IsSurjective B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g₀).map p) :=
+      isSurjective_relocalize B (AlgebraicGeometry.Spec A) hA S hS g₀ p hpSurj
     exact isSurjective_comp B S hS (isSurjective_of_isIso B S hS yIso.inv)
       (isSurjective_comp B S hS h1 (isSurjective_of_isIso B S hS lam))
 
@@ -187,7 +189,7 @@ of **Stacks 04SG**, Chow's lemma (**Stacks 089J**) is applied there, and the res
 carried back to `S` by the lower-shriek extension of **Stacks 03I5** part (2). -/
 theorem exists_properSurjective_schemeCover_of_isProper_toAffine
     (U : BigFppfOver B S hS)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     {Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hQ : IsAlgebraicSpace B S hS Q)
     (q : Q ⟶ yoneda.obj U) (hq : IsProper B S hS q) :
     ∃ (V : BigFppfOver B S hS) (ρ : yoneda.obj V ⟶ Q),
@@ -214,7 +216,7 @@ theorem isPHCovering_of_isProper_isSurjective
   classical
   refine ⟨hX, fun _ ↦ hX', fun _ ↦ hp.2.1.1, ?_⟩
   intro U hU a
-  let : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+  let : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
   -- The pullback of `f` along `a`, proper and surjective over `h_U`.
   let Xs : AlgebraicSpaces B S hS := ⟨X, hX⟩
   let Xs' : AlgebraicSpaces B S hS := ⟨X', hX'⟩
@@ -244,7 +246,7 @@ theorem isPHCovering_of_isProper_isSurjective
       ρ (pullback.snd f a) hρProper hqProper
   have hcompSurj : IsSurjective B S hS (ρ ≫ pullback.snd f a) :=
     isSurjective_comp B S hS hρSurj hqSurj
-  have hmOf (P : MorphismProperty Scheme.{u})
+  have hmOf (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (hpre : (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf
         (yoneda.map m)) : P ((BigFppfOver.toScheme B S hS).map m) :=
   by
@@ -266,9 +268,9 @@ theorem isPHCovering_of_isProper_isSurjective
   -- A finite affine open covering of `V` is a standard ph covering of `U`.
   let : _root_.AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B S hS).map m) := hmProper
   let : CompactSpace ((BigFppfOver.toScheme B S hS).obj V) :=
-    (quasiCompact_iff_compactSpace ((BigFppfOver.toScheme B S hS).map m)).mp inferInstance
+    (AlgebraicGeometry.quasiCompact_iff_compactSpace ((BigFppfOver.toScheme B S hS).map m)).mp inferInstance
   let VA := ((BigFppfOver.toScheme B S hS).obj V).affineCover.finiteSubcover
-  have hVAff (i : VA.I₀) : IsAffine (VA.X i) := inferInstance
+  have hVAff (i : VA.I₀) : AlgebraicGeometry.IsAffine (VA.X i) := inferInstance
   have hVOpen (i : VA.I₀) : _root_.AlgebraicGeometry.IsOpenImmersion (VA.f i) := inferInstance
   have hVContained (i : VA.I₀) : B.Contains (VA.X i) :=
     Scheme.size_lt_of_isOpenImmersion (VA.f i) V.left.property
@@ -310,3 +312,4 @@ theorem isPHCovering_of_isProper_isSurjective
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -36,9 +36,10 @@ fields: a derivation kills `1` because the Leibniz rule gives `δ 1 = δ 1 + δ 
 * [Stacks Project, Tag 08U8](https://stacks.math.columbia.edu/tag/08U8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u w
 
@@ -208,3 +209,4 @@ end
 end Deformation.ToposThickening
 
 end
+end Stacks

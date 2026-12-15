@@ -147,9 +147,9 @@ theorem topology_eq_trivial :
     s.fibredSituation.topology = GrothendieckTopology.trivial s.C := by
   rw [GrothendieckTopology.trivial_eq_bot]
   apply le_antisymm
-  · change (s.fibredSituation.p.inheritedTopology s.fibredSituation.base.J) ≤
+  · change ((CategoryTheory.Functor.inheritedTopology s.fibredSituation.p s.fibredSituation.base.J)) ≤
       (⊥ : GrothendieckTopology s.fibredSituation.C)
-    rw [Functor.inheritedTopology_eq]
+    rw [CategoryTheory.Functor.inheritedTopology_eq]
     apply (Precoverage.toGrothendieck_le_iff_le_toPrecoverage).2
     intro X R hR
     change Sieve.generate R ∈ (⊥ : GrothendieckTopology s.fibredSituation.C) X

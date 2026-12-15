@@ -41,14 +41,14 @@ At the projection `f_i : X ⟶ X_i` of a cone it has the same definition as
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry AlgebraicGeometry.Scheme
-open CochainComplex (plusDerivedObj)
+open _root_.Stacks.CochainComplex (plusDerivedObj)
 
 universe v u
 
@@ -70,7 +70,7 @@ def smallEtaleComplexPullbackComparison {X Y : Scheme.{u}} (f : X ⟶ Y)
     (ι : ((smallEtalePullbackAb f).mapHomologicalComplex (ComplexShape.up ℤ)).obj F ⟶ G) :
     (derivedPullbackAb f).obj (plusDerivedObj a F) ⟶ plusDerivedObj a G :=
   letI : IsIso (smallEtalePullbackAb f).rightDerivedFunctorPlusUnith :=
-    (smallEtalePullbackAb f).isIso_rightDerivedFunctorPlusUnit_of_preservesHomology
+    (CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology (smallEtalePullbackAb f))
   letI : IsIso ((smallEtalePullbackAb f).rightDerivedFunctorPlusUnith.app
       (CochainComplex.plusHomotopyObj a F)) :=
     NatIso.isIso_app_of_isIso _ _
@@ -87,7 +87,7 @@ theorem smallEtaleComplexPullbackComparison_eq {X Y : Scheme.{u}} (f : X ⟶ Y)
     (G : CochainComplex (Sheaf (smallEtaleTopology X) Ab.{u + 1}) ℤ) [G.IsStrictlyGE a]
     (ι : ((smallEtalePullbackAb f).mapHomologicalComplex (ComplexShape.up ℤ)).obj F ⟶ G) :
     letI : IsIso (smallEtalePullbackAb f).rightDerivedFunctorPlusUnith :=
-      (smallEtalePullbackAb f).isIso_rightDerivedFunctorPlusUnit_of_preservesHomology
+      (CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology (smallEtalePullbackAb f))
     smallEtaleComplexPullbackComparison a f F G ι =
       (asIso (smallEtalePullbackAb f).rightDerivedFunctorPlusUnith).inv.app
           (CochainComplex.plusHomotopyObj a F) ≫
@@ -119,12 +119,12 @@ theorem smallEtaleComplexPullbackComparison_paste {X₀ X₁ X₂ : Scheme.{u}} 
         (derivedPullbackAb f₂).map (smallEtaleComplexPullbackComparison a f₁ F₀ F₁ ι₁) ≫
           smallEtaleComplexPullbackComparison a f₂ F₁ F₂ ι₂ := by
   let : IsIso (smallEtalePullbackAb f).rightDerivedFunctorPlusUnith :=
-    (smallEtalePullbackAb f).isIso_rightDerivedFunctorPlusUnit_of_preservesHomology
+    (CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology (smallEtalePullbackAb f))
   let : IsIso (smallEtalePullbackAb f₁).rightDerivedFunctorPlusUnith :=
-    (smallEtalePullbackAb f₁).isIso_rightDerivedFunctorPlusUnit_of_preservesHomology
+    (CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology (smallEtalePullbackAb f₁))
   let : IsIso (smallEtalePullbackAb f₂).rightDerivedFunctorPlusUnith :=
-    (smallEtalePullbackAb f₂).isIso_rightDerivedFunctorPlusUnit_of_preservesHomology
-  have key := Functor.rightDerivedFunctorPlusCompIsoOfExact_inv_app (smallEtalePullbackAb f₁)
+    (CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology (smallEtalePullbackAb f₂))
+  have key := CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact_inv_app (smallEtalePullbackAb f₁)
     (smallEtalePullbackAb f₂) (smallEtalePullbackAb f) (smallEtalePullbackAbComp' f₂ f₁ f hf)
     (CochainComplex.plusHomotopyObj a F₀)
   have hnat := (asIso (smallEtalePullbackAb f₂).rightDerivedFunctorPlusUnith).inv.naturality
@@ -181,7 +181,7 @@ theorem derivedBaseChangeHomologyMap_smallEtaleComplexPullbackComparison_homolog
     (hr : ∀ n, (smallEtalePullbackAb e).map (σ n).r ≫ ψ.τ₁.f n = ψ.τ₂.f n ≫ (σ' n).r)
     (n₀ n₁ : ℤ) (hn : n₀ + 1 = n₁) :
     letI : IsIso (smallEtalePullbackAb e).rightDerivedFunctorPlusUnith :=
-      (smallEtalePullbackAb e).isIso_rightDerivedFunctorPlusUnit_of_preservesHomology
+      (CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology (smallEtalePullbackAb e))
     derivedBaseChangeHomologyMap f' g h e w n₀ (plusDerivedObj a 𝒮.X₃) (plusDerivedObj a 𝒮'.X₃)
         (smallEtaleComplexPullbackComparison a e 𝒮.X₃ 𝒮'.X₃ ψ.τ₃) ≫
       (DerivedCategory.Plus.homologyFunctor _ 0).homologySequenceδ
@@ -196,7 +196,7 @@ theorem derivedBaseChangeHomologyMap_smallEtaleComplexPullbackComparison_homolog
         derivedBaseChangeHomologyMap f' g h e w n₁ (plusDerivedObj a 𝒮.X₁)
           (plusDerivedObj a 𝒮'.X₁) (smallEtaleComplexPullbackComparison a e 𝒮.X₁ 𝒮'.X₁ ψ.τ₁) := by
   let : IsIso (smallEtalePullbackAb e).rightDerivedFunctorPlusUnith :=
-    (smallEtalePullbackAb e).isIso_rightDerivedFunctorPlusUnit_of_preservesHomology
+    (CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology (smallEtalePullbackAb e))
   have key := derivedBaseChangeHomologyMap_homologySequenceδ f' g h e w _ _
     (CochainComplex.rightDerivedFunctorPlusTriangleOfDegreewiseSplitHom (smallEtalePullbackAb e) a
       σ σ' ψ hs hr) n₀ n₁ hn

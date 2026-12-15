@@ -79,16 +79,18 @@ Stacks 04CJ, part (3) that is *not* proved, so tagging anything here would claim
 * [Stacks Project, Tag 08KS](https://stacks.math.columbia.edu/tag/08KS)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- **A categorical criterion for the unit of an adjunction to be an epimorphism.**  In an
 abelian category, if the unit of `L ⊣ R` is an isomorphism at the image of `η_A`, then `η_A` is
@@ -104,8 +106,9 @@ alias epi_unit_app_of_isIso_unit_app_image :=
 end CategoryTheory.Adjunction
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z X : AlgebraicSpaces B S hS}
 
 /-- **Annihilation by the ideal cutting out a closed subspace passes to submodules**, and more
@@ -135,7 +138,7 @@ theorem epi_modulePullbackAdjunction_unit_of_essImage_image (i : Z ⟶ X)
     Epi ((modulePullbackAdjunction B S hS i).unit.app G) :=
   have := (fullyFaithfulModulePushforward B S hS i hi).full
   have := (fullyFaithfulModulePushforward B S hS i hi).faithful
-  Adjunction.epi_unit_app_of_isIso_unit_app_image (modulePullbackAdjunction B S hS i) G
+  CategoryTheory.Adjunction.epi_unit_app_of_isIso_unit_app_image (modulePullbackAdjunction B S hS i) G
     ((modulePullbackAdjunction B S hS i).isIso_unit_app_iff_mem_essImage.2 h)
 
 /-- **The reduction.**  If every `𝒪_X`-module annihilated by the ideal `𝓘 = ker(i^♯)` cutting out
@@ -163,3 +166,4 @@ theorem epi_modulePullbackAdjunction_unit_of_essImage_of_annihilated (i : Z ⟶ 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

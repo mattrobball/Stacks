@@ -49,22 +49,22 @@ end Stacks.ConstantSheaf
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] moduleCat_hasLimitsOfSize
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
 /-- **The constant sheaf on a finite module over a Noetherian ring is constructible**, on a
 quasi-compact quasi-separated scheme of a big étale site: its transport to the small étale site of
 Stacks 021B is the constant sheaf there, which is locally constant of finite type. -/
-theorem isConstructibleEtaleModule_constantSheaf_of_finite (B : BigEtaleSite.{u}) (X : B.Scheme)
+theorem isConstructibleEtaleModule_constantSheaf_of_finite (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
     [CompactSpace X.obj] [QuasiSeparatedSpace X.obj] (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
     (M : ModuleCat.{max (u + 1) r} Λ) (hM : Module.Finite Λ M) :
     IsBigSiteConstructibleEtaleModule B X Λ
       ((constantSheaf X.obj.smallEtaleTopology (ModuleCat.{max (u + 1) r} Λ)).obj M) :=
-  isConstructibleModuleSheaf_congr B Λ X
+  AlgebraicGeometry.isConstructibleModuleSheaf_congr B Λ X
     ((Stacks.Cohomology.DenseSubsiteGlobal.constantSheafRestrictionIso
-      (SmallEtale.topology B X.obj X.property) X.obj.smallEtaleTopology
-      (SmallEtale.toEtaleSite B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)).app M).symm
-    (isConstructibleModuleSheaf_of_isFiniteTypeLocallyConstant B X Λ _
+      (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) X.obj.smallEtaleTopology
+      (AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)).app M).symm
+    (AlgebraicGeometry.isConstructibleModuleSheaf_of_isFiniteTypeLocallyConstant B X Λ _
       (Stacks.ConstantSheaf.isFiniteTypeLocallyConstant_constantSheaf _ M hM))
 
 /-- **Over a torsion ring every sheaf of modules is torsion**: if `m > 0` vanishes in `Λ`, then

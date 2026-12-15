@@ -103,41 +103,41 @@ variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
 multiplication of the inverse image, restricted along the inverse image of the morphism of sheaves
 of rings. -/
 theorem moduleSMulHom_pullbackModuleObj_restrictScalars (M : SheafOfModules.{w'} R) :
-    Sheaf.moduleSMulHom (pullbackRingSheaf J Φ S)
+    CategoryTheory.Sheaf.moduleSMulHom (pullbackRingSheaf J Φ S)
         (pullbackModuleObj J Φ S ((SheafOfModules.restrictScalars α).obj M)) =
       Limits.prod.map ((sheafCompose J (forget RingCat.{w})).map (pullbackRingSheafMap J Φ α))
-          (𝟙 (Φ.obj (Sheaf.moduleSheaf R M))) ≫
-        Sheaf.moduleSMulHom (pullbackRingSheaf J Φ R) (pullbackModuleObj J Φ R M) := by
-  have hsrc : Φ.map (Sheaf.moduleSMulHom S ((SheafOfModules.restrictScalars α).obj M)) =
-      prodComparison Φ (Sheaf.ringSheaf S) (Sheaf.moduleSheaf R M) ≫
-        Sheaf.moduleSMulHom (pullbackRingSheaf J Φ S)
+          (𝟙 (Φ.obj (CategoryTheory.Sheaf.moduleSheaf R M))) ≫
+        CategoryTheory.Sheaf.moduleSMulHom (pullbackRingSheaf J Φ R) (pullbackModuleObj J Φ R M) := by
+  have hsrc : Φ.map (CategoryTheory.Sheaf.moduleSMulHom S ((SheafOfModules.restrictScalars α).obj M)) =
+      prodComparison Φ (CategoryTheory.Sheaf.ringSheaf S) (CategoryTheory.Sheaf.moduleSheaf R M) ≫
+        CategoryTheory.Sheaf.moduleSMulHom (pullbackRingSheaf J Φ S)
           (pullbackModuleObj J Φ S ((SheafOfModules.restrictScalars α).obj M)) :=
     moduleSMul_map_aux' J Φ S ((SheafOfModules.restrictScalars α).obj M)
-  have htgt : Φ.map (Sheaf.moduleSMulHom R M) =
-      prodComparison Φ (Sheaf.ringSheaf R) (Sheaf.moduleSheaf R M) ≫
-        Sheaf.moduleSMulHom (pullbackRingSheaf J Φ R) (pullbackModuleObj J Φ R M) :=
+  have htgt : Φ.map (CategoryTheory.Sheaf.moduleSMulHom R M) =
+      prodComparison Φ (CategoryTheory.Sheaf.ringSheaf R) (CategoryTheory.Sheaf.moduleSheaf R M) ≫
+        CategoryTheory.Sheaf.moduleSMulHom (pullbackRingSheaf J Φ R) (pullbackModuleObj J Φ R M) :=
     moduleSMul_map_aux' J Φ R M
-  have hres : Sheaf.moduleSMulHom S ((SheafOfModules.restrictScalars α).obj M) =
+  have hres : CategoryTheory.Sheaf.moduleSMulHom S ((SheafOfModules.restrictScalars α).obj M) =
       Limits.prod.map ((sheafCompose K (forget RingCat.{w'})).map α)
-          (𝟙 (Sheaf.moduleSheaf S ((SheafOfModules.restrictScalars α).obj M))) ≫
-        Sheaf.moduleSMulHom R M := moduleSMulHom_restrictScalars α M
+          (𝟙 (CategoryTheory.Sheaf.moduleSheaf S ((SheafOfModules.restrictScalars α).obj M))) ≫
+        CategoryTheory.Sheaf.moduleSMulHom R M := moduleSMulHom_restrictScalars α M
   have hnat : Φ.map (Limits.prod.map ((sheafCompose K (forget RingCat.{w'})).map α)
-        (𝟙 (Sheaf.moduleSheaf R M))) ≫
-        prodComparison Φ (Sheaf.ringSheaf R) (Sheaf.moduleSheaf R M) =
-      prodComparison Φ (Sheaf.ringSheaf S) (Sheaf.moduleSheaf R M) ≫
+        (𝟙 (CategoryTheory.Sheaf.moduleSheaf R M))) ≫
+        prodComparison Φ (CategoryTheory.Sheaf.ringSheaf R) (CategoryTheory.Sheaf.moduleSheaf R M) =
+      prodComparison Φ (CategoryTheory.Sheaf.ringSheaf S) (CategoryTheory.Sheaf.moduleSheaf R M) ≫
         Limits.prod.map ((sheafCompose J (forget RingCat.{w})).map (pullbackRingSheafMap J Φ α))
-          (𝟙 (Φ.obj (Sheaf.moduleSheaf R M))) := by
+          (𝟙 (Φ.obj (CategoryTheory.Sheaf.moduleSheaf R M))) := by
     rw [prodComparison_natural, ringSheafMap_pullbackRingSheafMap,
       CategoryTheory.Functor.map_id]
     rfl
-  refine (cancel_epi (prodComparison Φ (Sheaf.ringSheaf S) (Sheaf.moduleSheaf R M))).mp ?_
+  refine (cancel_epi (prodComparison Φ (CategoryTheory.Sheaf.ringSheaf S) (CategoryTheory.Sheaf.moduleSheaf R M))).mp ?_
   refine hsrc.symm.trans ?_
   refine ((congrArg Φ.map hres).trans (Φ.map_comp _ _)).trans ?_
   refine (congrArg (fun m => Φ.map (Limits.prod.map
     ((sheafCompose K (forget RingCat.{w'})).map α)
-    (𝟙 (Sheaf.moduleSheaf R M))) ≫ m) htgt).trans ?_
+    (𝟙 (CategoryTheory.Sheaf.moduleSheaf R M))) ≫ m) htgt).trans ?_
   exact ((Category.assoc _ _ _).symm.trans
-    (congrArg (fun m => m ≫ Sheaf.moduleSMulHom (pullbackRingSheaf J Φ R)
+    (congrArg (fun m => m ≫ CategoryTheory.Sheaf.moduleSMulHom (pullbackRingSheaf J Φ R)
       (pullbackModuleObj J Φ R M)) hnat)).trans (Category.assoc _ _ _)
 
 /-- The comparison of the inverse image of a restriction of scalars with the restriction of
@@ -147,37 +147,37 @@ noncomputable def pullbackRestrictScalarsHom (M : SheafOfModules.{w'} R) :
     (pullbackModuleFunctor J Φ S).obj ((SheafOfModules.restrictScalars α).obj M) ⟶
       (SheafOfModules.restrictScalars (pullbackRingSheafMap J Φ α)).obj
         ((pullbackModuleFunctor J Φ R).obj M) :=
-  homEquivSubtype.symm ⟨𝟙 (Φ.obj (Sheaf.moduleSheaf R M)),
-    (Category.comp_id (Sheaf.moduleAddHom (pullbackRingSheaf J Φ S)
+  homEquivSubtype.symm ⟨𝟙 (Φ.obj (CategoryTheory.Sheaf.moduleSheaf R M)),
+    (Category.comp_id (CategoryTheory.Sheaf.moduleAddHom (pullbackRingSheaf J Φ S)
         (pullbackModuleObj J Φ S ((SheafOfModules.restrictScalars α).obj M)))).trans
-      ((Category.id_comp (Sheaf.moduleAddHom (pullbackRingSheaf J Φ S)
+      ((Category.id_comp (CategoryTheory.Sheaf.moduleAddHom (pullbackRingSheaf J Φ S)
             ((SheafOfModules.restrictScalars (pullbackRingSheafMap J Φ α)).obj
               (pullbackModuleObj J Φ R M)))).symm.trans
-        (congrArg (fun m => m ≫ Sheaf.moduleAddHom (pullbackRingSheaf J Φ S)
+        (congrArg (fun m => m ≫ CategoryTheory.Sheaf.moduleAddHom (pullbackRingSheaf J Φ S)
             ((SheafOfModules.restrictScalars (pullbackRingSheafMap J Φ α)).obj
               (pullbackModuleObj J Φ R M)))
-          (Limits.prod.map_id_id (X := Φ.obj (Sheaf.moduleSheaf R M))
-            (Y := Φ.obj (Sheaf.moduleSheaf R M))).symm)),
-    (Category.comp_id (Sheaf.moduleSMulHom (pullbackRingSheaf J Φ S)
+          (Limits.prod.map_id_id (X := Φ.obj (CategoryTheory.Sheaf.moduleSheaf R M))
+            (Y := Φ.obj (CategoryTheory.Sheaf.moduleSheaf R M))).symm)),
+    (Category.comp_id (CategoryTheory.Sheaf.moduleSMulHom (pullbackRingSheaf J Φ S)
         (pullbackModuleObj J Φ S ((SheafOfModules.restrictScalars α).obj M)))).trans
       ((moduleSMulHom_pullbackModuleObj_restrictScalars Φ α M).trans
         (prodMap_moduleSMulHom_restrictScalars
           (M := pullbackModuleObj J Φ S ((SheafOfModules.restrictScalars α).obj M))
           (N' := pullbackModuleObj J Φ R M) (pullbackRingSheafMap J Φ α)
-          (𝟙 (Φ.obj (Sheaf.moduleSheaf R M)))).symm)⟩
+          (𝟙 (Φ.obj (CategoryTheory.Sheaf.moduleSheaf R M)))).symm)⟩
 
 /-- The comparison is an isomorphism: its underlying morphism of sheaves of sets is the identity,
 and the underlying-sheaf functor on sheaves of modules reflects isomorphisms. -/
 instance isIso_pullbackRestrictScalarsHom (M : SheafOfModules.{w'} R) :
     IsIso (pullbackRestrictScalarsHom Φ α M) := by
-  have h : IsIso ((Sheaf.moduleSheafFunctor (pullbackRingSheaf J Φ S)).map
+  have h : IsIso ((CategoryTheory.Sheaf.moduleSheafFunctor (pullbackRingSheaf J Φ S)).map
       (pullbackRestrictScalarsHom Φ α M)) := by
-    have hid : (Sheaf.moduleSheafFunctor (pullbackRingSheaf J Φ S)).map
-        (pullbackRestrictScalarsHom Φ α M) = 𝟙 (Φ.obj (Sheaf.moduleSheaf R M)) := rfl
+    have hid : (CategoryTheory.Sheaf.moduleSheafFunctor (pullbackRingSheaf J Φ S)).map
+        (pullbackRestrictScalarsHom Φ α M) = 𝟙 (Φ.obj (CategoryTheory.Sheaf.moduleSheaf R M)) := rfl
     rw [hid]
     exact IsIso.id _
   exact isIso_of_reflects_iso (pullbackRestrictScalarsHom Φ α M)
-    (Sheaf.moduleSheafFunctor (pullbackRingSheaf J Φ S))
+    (CategoryTheory.Sheaf.moduleSheafFunctor (pullbackRingSheaf J Φ S))
 
 /-- **The inverse image of sheaves of modules commutes with restriction of scalars.** The two
 functors agree on underlying sheaves of sets, on addition, on negation and on the zero section;
@@ -189,21 +189,21 @@ noncomputable def pullbackRestrictScalarsIso :
         SheafOfModules.restrictScalars (pullbackRingSheafMap J Φ α) :=
   NatIso.ofComponents (fun M => asIso (pullbackRestrictScalarsHom Φ α M))
     (fun {_M _N} _φ => hom_ext_moduleSheafFunctor
-      ((((Sheaf.moduleSheafFunctor (pullbackRingSheaf J Φ S)).map_comp _ _).trans
+      ((((CategoryTheory.Sheaf.moduleSheafFunctor (pullbackRingSheaf J Φ S)).map_comp _ _).trans
         (Category.comp_id _)).trans
         ((Category.id_comp _).trans
-          (((Sheaf.moduleSheafFunctor (pullbackRingSheaf J Φ S)).map_comp _ _).symm))))
+          (((CategoryTheory.Sheaf.moduleSheafFunctor (pullbackRingSheaf J Φ S)).map_comp _ _).symm))))
 
 end Stacks.Sheaves.ToposPullback
 
 namespace AlgebraicGeometry.RingedToposHom
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}} {Y : Stacks.AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{w})]
   [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
-  (f : RingedToposHom X Y)
+  (f : Stacks.AlgebraicGeometry.RingedToposHom X Y)
 
 /-- **The two ring-level direct-image forms of the structure map agree.** One is the adjunct, under
 the adjunction `f⁻¹ ⊣ f_*` for sheaves of rings, of the inverse-image form of the structure map;
@@ -212,19 +212,19 @@ commutativity carries the adjunction for sheaves of commutative rings to the one
 rings.
 
 This is not a definitional identity, not even on sections. -/
-theorem ringFsharp_eq_structureRingMap : f.ringFsharp = f.structureRingMap := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.ringFsharp_eq_structureRingMap : f.ringFsharp = f.structureRingMap := by
   refine (sheafCompose Y.J (forget RingCat.{w'})).map_injective ?_
   have hadjunct : f.toToposHom.adj.homEquiv (Y.forgetRing.obj Y.O) (X.forgetRing.obj X.O)
       ((sheafCompose X.J (forget RingCat.{w})).map f.ringFsharpInverseImage) =
       Y.forgetRing.map f.fSharp :=
     (congrArg (f.toToposHom.adj.homEquiv (Y.forgetRing.obj Y.O) (X.forgetRing.obj X.O))
-      (fSharpInverseImage_forget_homEquiv f)).trans (Equiv.apply_symm_apply _ _)
-  exact (ringSheafMap_ringFsharp f).trans hadjunct
+      (Stacks.AlgebraicGeometry.RingedToposHom.fSharpInverseImage_forget_homEquiv f)).trans (Equiv.apply_symm_apply _ _)
+  exact (Stacks.AlgebraicGeometry.RingedToposHom.ringSheafMap_ringFsharp f).trans hadjunct
 
 /-- The composite of the unit `O_D ⟶ f_*f⁻¹O_D` with the direct image of the inverse-image form
 of the structure map is the direct-image form of the structure map, at the level of sheaves of
 rings. -/
-theorem ringUnit_comp_pullbackRingSheafMap_ringFsharpInverseImage :
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.ringUnit_comp_pullbackRingSheafMap_ringFsharpInverseImage :
     ringUnit f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) ≫
         pullbackRingSheafMap Y.J f.toToposHom.pushforward f.ringFsharpInverseImage =
       f.structureRingMap :=
@@ -241,7 +241,7 @@ image of the inverse-image form of the structure map and then along the unit `O_
 `AlgebraicGeometry.RingedToposHom.pushforwardModules`: restriction of scalars composes
 contravariantly on the nose, and the composite of the two morphisms of sheaves of rings is the
 structure map. -/
-theorem pushforwardModules_eq :
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules_eq :
     (pullbackModuleFunctor Y.J f.toToposHom.pushforward
           (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⋙
           SheafOfModules.restrictScalars
@@ -264,7 +264,7 @@ theorem pushforwardModules_eq :
 /-- **The comparison of the two formalizations of Stacks 03D6 part (1).** The direct image on
 sheaves of modules built for the four-field morphism of ringed topoi of the modules development is
 isomorphic to the one built for the two-field morphism of Stacks 01D3 part (2). -/
-noncomputable def pushforwardModulesIso :
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModulesIso :
     Stacks.Sheaves.RingedToposModules.pushforwardModules f.toRingedToposModulesHom ≅
       f.pushforwardModules :=
   CategoryTheory.Functor.isoWhiskerRight
@@ -284,7 +284,7 @@ This states 03D7 through the *four*-field hom `toRingedToposModulesHom`, where
 `AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules` states it through the two-field
 `toModulesHom`. The two are provably but not definitionally equal, so they are kept as separate
 declarations rather than identified by a bridging lemma. -/
-noncomputable def pullbackAdjPushforwardModulesViaComparison
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModulesViaComparison
     [HasWeakSheafify X.J AddCommGrpCat.{w}]
     [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}] :
     f.toRingedToposModulesHom.pullbackModules ⊣

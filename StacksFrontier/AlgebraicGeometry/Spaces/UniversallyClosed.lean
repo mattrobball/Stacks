@@ -96,19 +96,21 @@ whatever algebraicity hypotheses the predicate carries alongside it.
 * [Stacks Project, Tag 03ZM](https://stacks.math.columbia.edu/tag/03ZM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Closed, universally closed and proper morphisms -/
 
 section Defs
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A morphism of algebraic spaces over `S` is *closed* when the map it induces on points is a
@@ -140,7 +142,7 @@ section Comparisons
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The map on points induced by an isomorphism of presheaves on the big fppf site of `S` is
 a closed map: it is a bijection whose inverse is the map on points of the inverse morphism,
@@ -198,7 +200,7 @@ end Comparisons
 
 section Permanence
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A composition of closed morphisms of algebraic spaces is closed: the map on points of a
@@ -231,3 +233,4 @@ end Permanence
 end AlgebraicGeometry.Space
 
 end
+end Stacks

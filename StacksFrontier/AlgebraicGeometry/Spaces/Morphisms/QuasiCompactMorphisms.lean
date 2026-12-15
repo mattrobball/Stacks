@@ -30,8 +30,8 @@ absolutely quasi-separated target. The section tag is registered on these three 
 @[expose] public section
 
 add_to_stacks 03HC "quasi-compact morphisms of algebraic spaces"
-  AlgebraicGeometry.Space.IsQuasiCompact
+  Stacks.AlgebraicGeometry.Space.IsQuasiCompact
 add_to_stacks 03HC "agreement with the notion for representable morphisms"
-  AlgebraicGeometry.Space.presheaf_quasiCompact_iff_isQuasiCompact
+  Stacks.AlgebraicGeometry.Space.presheaf_quasiCompact_iff_isQuasiCompact
 add_to_stacks 03HC "a morphism from a quasi-compact space to a quasi-separated one is
-  quasi-compact" AlgebraicGeometry.Space.isQuasiCompact_of_isQuasiCompactSpace
+  quasi-compact" Stacks.AlgebraicGeometry.Space.isQuasiCompact_of_isQuasiCompactSpace

@@ -43,15 +43,17 @@ base change to `W` is represented by a scheme proper over `W`.
 * [Stacks Project, Tag 0DPB](https://stacks.math.columbia.edu/tag/0DPB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.QuotSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : QuotSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (D : QuotSituation B S hS)
   {Y' : AlgebraicSpaces B S hS} (p : Y' ⟶ D.Y) (Q : Subfunctor D.quotSitePresheaf)
 
 /-- **`Q ×_B B'`**: the subfunctor of the Quot presheaf of the base-changed situation `F'/X'/B'`
@@ -133,7 +135,7 @@ as soon as, for every object `W` of the site with affine underlying scheme and e
 theorem isProperAlgebraicSpaceOver_of_represented
     (hQ : Presheaf.IsSheaf (BigFppfOver.topology B S hS) Q.toFunctor)
     (h : ∀ (W : BigFppfOver B S hS) (ξ : yoneda.obj W ⟶ D.Y.obj),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) →
         ∃ (Z : BigFppfOver B S hS) (q : Z ⟶ W)
           (e : yoneda.obj Z ⋙ uliftFunctor.{u + 1, u} ≅
             (D.baseChangeSubfunctor (ObjectProperty.homMk (Y := D.Y) (X := schemeSpace W) ξ)
@@ -153,3 +155,4 @@ theorem isProperAlgebraicSpaceOver_of_represented
 end AlgebraicGeometry.Space.QuotSituation
 
 end
+end Stacks

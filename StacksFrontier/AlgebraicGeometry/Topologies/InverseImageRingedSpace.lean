@@ -52,6 +52,7 @@ the implementation notes of `StacksFrontier/Topology/Sheaves/Functors/Module/Rin
 * [Stacks Project, Tag 008C](https://stacks.math.columbia.edu/tag/008C)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory RingedSpaceModuleAdjunction
@@ -59,13 +60,14 @@ open CategoryTheory RingedSpaceModuleAdjunction
 universe u
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
-variable (X : RingedSpace.{u, u}) {Z : TopCat.{u}} (i : Z ⟶ X.carrier)
+variable (X : AlgebraicGeometry.RingedSpace.{u, u}) {Z : TopCat.{u}} (i : Z ⟶ X.carrier)
 
 /-- The **inverse-image ringed space** `(Z, i⁻¹𝒪_X)` of a ringed space `(X, 𝒪_X)` along a
 continuous map `i : Z ⟶ X`: the space `Z`, equipped with the inverse image of the structure
 sheaf of `X`. -/
-noncomputable def inverseImage : RingedSpace.{u, u} where
+noncomputable def inverseImage : AlgebraicGeometry.RingedSpace.{u, u} where
   carrier := Z
   presheaf := ((TopCat.Sheaf.pullback CommRingCat.{u} i).obj X.sheaf).obj
   IsSheaf := ((TopCat.Sheaf.pullback CommRingCat.{u} i).obj X.sheaf).property
@@ -128,3 +130,4 @@ noncomputable def inverseImageModuleAdjunction :
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

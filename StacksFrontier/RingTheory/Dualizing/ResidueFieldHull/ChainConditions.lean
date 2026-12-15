@@ -49,7 +49,8 @@ available.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -423,3 +424,4 @@ public lemma powerTorsion_and_finiteSocle_iff_exists_finite_copresentation
 end ChainConditions
 
 end Dualizing
+end Stacks

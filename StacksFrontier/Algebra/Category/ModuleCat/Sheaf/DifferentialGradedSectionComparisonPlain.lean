@@ -42,13 +42,15 @@ quasi-isomorphism.
 * [Stacks Project, Tag 0BYX](https://stacks.math.columbia.edu/tag/0BYX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf
 
 universe t m v u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 attribute [local instance] GradedAlgebra.sectionsGOne GradedAlgebra.sectionsGMul
   GradedAlgebra.sectionsGRing Stacks.uliftIntAlgebra
@@ -74,14 +76,14 @@ theorem sectionComparison_eq_plain (M : DifferentialGradedModule.{t, m, m} A) {U
     sectionComparison M a =
       (DifferentialGraded.Bimodule.derivedTensorFunctorCounit
           (DifferentialGraded.Bimodule.regular (A.sectionRestriction a))).app
-          ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra V)).obj
+          ((Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra V)).obj
             (M.sectionModule V)) ≫
-        (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q.map
+        (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q.map
           ((DifferentialGraded.Bimodule.tensorCompFunctor_quotient
             (DifferentialGraded.Bimodule.regular (A.sectionRestriction a))).inv.app
               (M.sectionModule V)) ≫
-        (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q.map
-          ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).map
+        (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q.map
+          ((Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).map
             (plainSectionComparison M a)) :=
   DifferentialGraded.Bimodule.derivedTranspose_eq _ _
 
@@ -89,16 +91,16 @@ theorem sectionComparison_eq_plain (M : DifferentialGradedModule.{t, m, m} A) {U
 comparison map is invertible exactly when the plain one is a quasi-isomorphism.** -/
 theorem isIso_sectionComparison_iff_quasiIso (M : DifferentialGradedModule.{t, m, m} A)
     {U V : Cᵒᵖ} (a : V ⟶ U)
-    (hM : (_root_.DifferentialGradedModule.acyclic' (A.sectionAlgebra V)).leftOrthogonal
-      ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra V)).obj
+    (hM : (Stacks.DifferentialGradedModule.acyclic' (A.sectionAlgebra V)).leftOrthogonal
+      ((Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra V)).obj
         (M.sectionModule V))) :
     IsIso (sectionComparison M a) ↔
-      QuasiIso ((_root_.DifferentialGradedModule.forgetToCochainComplex (A.sectionAlgebra U)).map
+      QuasiIso ((Stacks.DifferentialGradedModule.forgetToCochainComplex (A.sectionAlgebra U)).map
         (plainSectionComparison M a)) := by
   have h₁ := DifferentialGraded.Bimodule.isIso_derivedTensorFunctorCounit_app_of_leftOrthogonal
     (DifferentialGraded.Bimodule.regular (A.sectionRestriction a)) _ hM
   rw [sectionComparison_eq_plain, isIso_comp_left_iff, isIso_comp_left_iff,
-    _root_.DifferentialGradedModule.isIso_q_map_toHomotopyCategory_map_iff]
+    Stacks.DifferentialGradedModule.isIso_q_map_toHomotopyCategory_map_iff]
 
 end Chaotic
 
@@ -128,22 +130,22 @@ theorem sectionComparison_sectionDatum_toDerivedCategory (M : DifferentialGraded
   have key : (derivedSectionsIso A V).hom.app M ≫ Chaotic.derivedSectionRestriction M a =
       (derivedRestrictionMap A a).app
           ((toDerivedCategory.{t, m, m} A).obj ((HomotopyCategory.quotient A).obj M)) ≫
-        (_root_.DifferentialGradedModule.derivedRestriction (A.sectionRestriction a)).map
+        (Stacks.DifferentialGradedModule.derivedRestriction (A.sectionRestriction a)).map
           ((derivedSectionsIso A U).hom.app M) := by
-    have hid : (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra V)).Q.map
-        ((_root_.DifferentialGradedModule.restrictScalarsHomotopyFunctorIso
+    have hid : (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra V)).Q.map
+        ((Stacks.DifferentialGradedModule.restrictScalarsHomotopyFunctorIso
           (A.sectionRestriction a)).inv.app (M.sectionModule U)) = 𝟙 _ :=
       CategoryTheory.Functor.map_id _ _
     calc _ = ((derivedSectionsIso A V).hom.app M ≫
-          (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra V)).Q.map
-            ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra V)).map
+          (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra V)).Q.map
+            ((Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra V)).map
               (M.sectionModuleRestriction a))) ≫
-          (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra V)).Q.map
-            ((_root_.DifferentialGradedModule.restrictScalarsHomotopyFunctorIso
+          (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra V)).Q.map
+            ((Stacks.DifferentialGradedModule.restrictScalarsHomotopyFunctorIso
               (A.sectionRestriction a)).inv.app (M.sectionModule U)) ≫
-          (_root_.DifferentialGradedModule.derivedRestrictionFactorization
+          (Stacks.DifferentialGradedModule.derivedRestrictionFactorization
               (A.sectionRestriction a)).inv.app
-            ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
+            ((Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
               (M.sectionModule U)) := (Category.assoc _ _ _).symm
       _ = _ := by
         rw [derivedRestrictionMap_app_toDerivedCategory A a M]
@@ -151,7 +153,7 @@ theorem sectionComparison_sectionDatum_toDerivedCategory (M : DifferentialGraded
         refine (congrArg (fun k => _ ≫ k) (Category.id_comp _)).trans ?_
         exact (Category.assoc _ _ _).trans (congrArg (fun k => _ ≫ k)
           ((Category.assoc _ _ _).trans ((congrArg (fun k => _ ≫ k)
-            (Iso.hom_inv_id_app (_root_.DifferentialGradedModule.derivedRestrictionFactorization
+            (Iso.hom_inv_id_app (Stacks.DifferentialGradedModule.derivedRestrictionFactorization
               (A.sectionRestriction a)) _)).trans (Category.comp_id _))))
   change (Chaotic.sectionBaseChange A a).map ((derivedSectionsIso A V).hom.app M) ≫
       ((Chaotic.sectionBaseChangeAdj A a).homEquiv _ _).symm
@@ -186,3 +188,4 @@ end SectionDatum
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

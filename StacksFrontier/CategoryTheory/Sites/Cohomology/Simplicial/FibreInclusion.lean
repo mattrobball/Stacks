@@ -175,8 +175,8 @@ the second projection: it is strictly over `C`, since `i_d ⋙ π = 𝟭 C`, and
 morphism of `C` to one whose first component is the identity, which is strongly cartesian for
 the second projection by `CategoryTheory.Prod.snd_isStronglyCartesian_id`. -/
 lemma isFibredOneMorphism_prodSectionSnd (d : D) :
-    (𝟭 C).IsFibredOneMorphism (CategoryTheory.Prod.snd D C)
-      (Functor.prodSectionSnd d) where
+    (CategoryTheory.Functor.IsFibredOneMorphism (𝟭 C) (CategoryTheory.Prod.snd D C)
+      (CategoryTheory.Functor.prodSectionSnd d)) where
   comp_eq := rfl
   map_isStronglyCartesian := by
     intro R T f a b φ hφ
@@ -196,11 +196,11 @@ A morphism of structured arrows is the identity in the `D` coordinate, so it can
 first component; and a morphism out of the displayed object is determined by its structure
 equation in the `C` coordinate. -/
 theorem weaklyInitial_structuredArrow_prodSectionSnd (d : D) (V : D × C)
-    (x : StructuredArrow V (Functor.prodSectionSnd d)) :
-    ∃ W : StructuredArrow V (Functor.prodSectionSnd (C := C) d),
-      (∀ {y : StructuredArrow V (Functor.prodSectionSnd (C := C) d)}, (y ⟶ x) →
+    (x : StructuredArrow V (CategoryTheory.Functor.prodSectionSnd d)) :
+    ∃ W : StructuredArrow V (CategoryTheory.Functor.prodSectionSnd (C := C) d),
+      (∀ {y : StructuredArrow V (CategoryTheory.Functor.prodSectionSnd (C := C) d)}, (y ⟶ x) →
           Nonempty (W ⟶ y)) ∧
-        ∀ {y : StructuredArrow V (Functor.prodSectionSnd (C := C) d)} (q q' : W ⟶ y), q = q' := by
+        ∀ {y : StructuredArrow V (CategoryTheory.Functor.prodSectionSnd (C := C) d)} (q q' : W ⟶ y), q = q' := by
   refine ⟨StructuredArrow.mk (Y := V.2)
     (CategoryTheory.Prod.mkHom x.hom.1 (𝟙 V.2)), ?_, ?_⟩
   · intro y g
@@ -225,7 +225,7 @@ variable (C : Type u) [SmallCategory C] (J : GrothendieckTopology C)
 /-- The fibre inclusion `i_n : C ⥤ Δ × C`, `U ↦ (n, U)`, of the simplicial site of
 Stacks 09D0: the coordinate section of the projection `π` in degree `n`. -/
 abbrev fibreInclusion (n : SimplexCategory) : C ⥤ SimplexCategory × C :=
-  Functor.prodSectionSnd n
+  CategoryTheory.Functor.prodSectionSnd n
 
 /-- The composite of the fibre inclusion with the projection is the identity. -/
 theorem fibreInclusion_comp_projection (n : SimplexCategory) :
@@ -489,13 +489,13 @@ section Situation
 
 variable (B : AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify B.J AddCommGrpCat.{u}]
-  [HasSheafify ((CategoryTheory.Prod.snd SimplexCategory B.C).inheritedTopology B.J)
+  [HasSheafify ((CategoryTheory.Functor.inheritedTopology (CategoryTheory.Prod.snd SimplexCategory B.C) B.J))
     AddCommGrpCat.{u}]
   [HasExt.{u} (Sheaf B.J AddCommGrpCat.{u})]
-  [HasExt.{u} (Sheaf ((CategoryTheory.Prod.snd SimplexCategory B.C).inheritedTopology B.J)
+  [HasExt.{u} (Sheaf ((CategoryTheory.Functor.inheritedTopology (CategoryTheory.Prod.snd SimplexCategory B.C) B.J))
     AddCommGrpCat.{u})]
   [EnoughInjectives (Sheaf B.J AddCommGrpCat.{u})]
-  [EnoughInjectives (Sheaf ((CategoryTheory.Prod.snd SimplexCategory B.C).inheritedTopology B.J)
+  [EnoughInjectives (Sheaf ((CategoryTheory.Functor.inheritedTopology (CategoryTheory.Prod.snd SimplexCategory B.C) B.J))
     AddCommGrpCat.{u})]
 
 /-- **The acyclicity statement of Stacks 07AC for the simplicial situation.** The same statement

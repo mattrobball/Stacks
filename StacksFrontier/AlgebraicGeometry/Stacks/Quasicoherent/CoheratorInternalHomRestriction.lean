@@ -41,15 +41,17 @@ presentation of it.
 * [Stacks Project, Tag 0GQN](https://stacks.math.columbia.edu/tag/0GQN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
   (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : IsAlgebraicSpace B S hS U)
   (f : algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
@@ -102,7 +104,7 @@ object of Stacks 0GQN. -/
 @[stacks 0GQT]
 def spaceChartRestrictionCoheratorInternalHomIso (hf : AlgebraicStacks.IsFlat B S hS f)
     (F G : _root_.SheafOfModules.{u} (ambientRingStructureSheaf B S hS 𝒳))
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     spaceChartRestriction B S hS 𝒳 U hU f (coheratorInternalHom B S hS 𝒳 F G) ≅
       Space.smallEtaleInternalHomSmall B S hS U hU (spaceChartRestriction B S hS 𝒳 U hU f F)
         (spaceChartRestriction B S hS 𝒳 U hU f G) :=
@@ -116,3 +118,4 @@ def spaceChartRestrictionCoheratorInternalHomIso (hf : AlgebraicStacks.IsFlat B 
 end AlgebraicGeometry.Stack.FlatFppf
 
 end
+end Stacks

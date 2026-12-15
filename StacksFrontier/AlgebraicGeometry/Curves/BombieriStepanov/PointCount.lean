@@ -46,9 +46,9 @@ theorem residueDegree_eq_residueDegree (x : X) :
   rw [Stacks.Chow.residueDegree_eq_finrank_residueField k p x]
   rfl
 
-variable [IsIntegral X] [IsLocallyNoetherian X]
+variable [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
   (hdvr : ∀ x : X, coheight x = 1 → IsDiscreteValuationRing (X.presheaf.stalk x))
-  [IsProper p] [IsCurve k p]
+  [IsProper p] [AlgebraicGeometry.IsCurve k p]
 
 include hdvr in
 /-- **The Bombieri–Stepanov bound for the number of points of a curve.** Let `X` be a proper curve
@@ -59,7 +59,7 @@ over the finite field `k`, regular at its closed points, with a closed point `P�
 theorem exists_natCard_fieldValuedPoints_le [Fintype k] (pr : ℕ) [Fact pr.Prime] [CharP k pr]
     (P₀ : CurvePlace X) (hcl : IsClosed ({P₀.val} : Set X)) (hP₀ : curveDeg k p P₀ = 1)
     (hsurj : Function.Surjective fun c : k =>
-      IsLocalRing.residue (X.presheaf.stalk P₀.val) ((fieldToStalk p P₀.val).hom c)) :
+      IsLocalRing.residue (X.presheaf.stalk P₀.val) ((AlgebraicGeometry.fieldToStalk p P₀.val).hom c)) :
     ∃ γ : ℕ, ∀ (e : ℕ) (K : Type u) [Field K] [Algebra k K] [Finite K],
       Fintype.card k ^ Module.finrank k K = pr ^ e * pr ^ e → γ ^ 2 + 3 * γ + 1 < pr ^ e →
         Nat.card (Stacks.EtaleCohomology.fieldValuedPoints p K) ≤
@@ -72,7 +72,7 @@ theorem exists_natCard_fieldValuedPoints_le [Fintype k] (pr : ℕ) [Fact pr.Prim
   set T := (Stacks.EtaleCohomology.closedPointsDegreeLE p ν).filter
     (fun x => Stacks.EtaleCohomology.residueDegree p x.val ∣ ν)
   let φ : closedPoints X ↪ CurvePlace X :=
-    ⟨fun x => ⟨x.val, coheight_eq_one_of_isCurve k p x.property⟩, fun _ _ h =>
+    ⟨fun x => ⟨x.val, AlgebraicGeometry.coheight_eq_one_of_isCurve k p x.property⟩, fun _ _ h =>
       Subtype.ext (congrArg (fun P : CurvePlace X => P.val) h)⟩
   have hsum : ∑ x ∈ T, Stacks.EtaleCohomology.residueDegree p x.val =
       ∑ P ∈ T.map φ, curveDeg k p P := by
@@ -100,7 +100,7 @@ every even `m ≥ m₀`. -/
 theorem exists_upper_bound_even [Fintype k] (pr : ℕ) [Fact pr.Prime] [CharP k pr]
     (P₀ : CurvePlace X) (hcl : IsClosed ({P₀.val} : Set X)) (hP₀ : curveDeg k p P₀ = 1)
     (hsurj : Function.Surjective fun c : k =>
-      IsLocalRing.residue (X.presheaf.stalk P₀.val) ((fieldToStalk p P₀.val).hom c))
+      IsLocalRing.residue (X.presheaf.stalk P₀.val) ((AlgebraicGeometry.fieldToStalk p P₀.val).hom c))
     (N : ℕ → ℕ) (hNcard : ∀ m : ℕ, m ≠ 0 → ∀ (K : Type u) [Field K] [Algebra k K] [Finite K],
       Module.finrank k K = m → Nat.card (Stacks.EtaleCohomology.fieldValuedPoints p K) = N m) :
     ∃ (C : ℝ) (m₀ : ℕ), ∀ m : ℕ, m₀ ≤ m → 2 ∣ m →
@@ -145,7 +145,7 @@ the pairing `α_i α_j = q`. Then `‖α_i‖ = √q`. The upper bound comes fro
 theorem norm_eq_sqrt_of_lower_bound [Fintype k] (pr : ℕ) [Fact pr.Prime] [CharP k pr]
     (P₀ : CurvePlace X) (hcl : IsClosed ({P₀.val} : Set X)) (hP₀ : curveDeg k p P₀ = 1)
     (hsurj : Function.Surjective fun c : k =>
-      IsLocalRing.residue (X.presheaf.stalk P₀.val) ((fieldToStalk p P₀.val).hom c))
+      IsLocalRing.residue (X.presheaf.stalk P₀.val) ((AlgebraicGeometry.fieldToStalk p P₀.val).hom c))
     (N : ℕ → ℕ) (hNcard : ∀ m : ℕ, m ≠ 0 → ∀ (K : Type u) [Field K] [Algebra k K] [Finite K],
       Module.finrank k K = m → Nat.card (Stacks.EtaleCohomology.fieldValuedPoints p K) = N m)
     {ι : Type*} [Fintype ι] (α : ι → ℂ)

@@ -19,6 +19,7 @@ that needs them.
   summands.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -67,3 +68,4 @@ noncomputable def cofanHomEquiv
 end CategoryTheory.Limits
 
 end
+end Stacks

@@ -52,23 +52,25 @@ of sections, only on the object of `ModuleCat B` whose carrier that type is.
 * [Stacks Project, Tag 05I0](https://stacks.math.columbia.edu/tag/05I0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The prime of `Γ(Spec B, ⊤)` attached to a point of `Spec B` is the contraction of the
 corresponding prime of `B` along `AlgebraicGeometry.Scheme.ΓSpecIso`, because the canonical
 isomorphism of `Spec B` with the spectrum of its functions is `Spec.map` of that
 isomorphism. -/
 theorem asIdeal_isoSpec_hom_spec {B : Type u} [CommRing B] (q : PrimeSpectrum B) :
-    ((Spec (CommRingCat.of B)).isoSpec.hom q).asIdeal
-      = Ideal.comap (Scheme.ΓSpecIso (CommRingCat.of B)).commRingCatIsoToRingEquiv.toRingHom
+    ((AlgebraicGeometry.Spec (CommRingCat.of B)).isoSpec.hom q).asIdeal
+      = Ideal.comap (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of B)).commRingCatIsoToRingEquiv.toRingHom
         q.asIdeal := by
-  rw [Scheme.isoSpec_Spec_hom]
+  rw [AlgebraicGeometry.Scheme.isoSpec_Spec_hom]
   rfl
 
 /-- **Stacks Project, Tag 05I0 (2)**, in the direction the source uses and in the form stated for
@@ -86,42 +88,42 @@ theorem geometricCompleteDevissageAtGivesAlgebraic :
   intro A B _ _ _ _ N _ _ _ q hD
   obtain ⟨D⟩ := hD
   have hqp : q.asIdeal.IsPrime := q.isPrime
-  set X : Scheme.{u} := Spec (CommRingCat.of B)
-  set S : Scheme.{u} := Spec (CommRingCat.of A)
+  set X : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (CommRingCat.of B)
+  set S : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (CommRingCat.of A)
   set M : ModuleCat.{u} (CommRingCat.of B) := ModuleCat.of B N
-  set f : X ⟶ S := Spec.map (CommRingCat.ofHom (algebraMap A B))
-  set F : X.Modules := tilde M
-  have hl : LocallyOfFiniteType f := locallyOfFiniteType_specMap_algebraMap A B
+  set f : X ⟶ S := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))
+  set F : X.Modules := AlgebraicGeometry.tilde M
+  have hl : AlgebraicGeometry.LocallyOfFiniteType f := locallyOfFiniteType_specMap_algebraMap A B
   have ht : F.IsFiniteType := (tilde_isFiniteType_iff M).2 inferInstance
   have hQp : ((X.isoSpec.hom q).asIdeal).IsPrime := (X.isoSpec.hom q).isPrime
   -- Stacks 05I0 (2) on global sections.
   have key := @Module.nonempty_completeDevissageAt_of_completeDevissageAt X S _ _ f F q hl _ ht
     (X.isoSpec.hom q).asIdeal hQp rfl D
   -- The three isomorphisms identifying the global sections with the original data.
-  let eR : ↥Γ(S, ⊤) ≃+* A := (Scheme.ΓSpecIso (CommRingCat.of A)).commRingCatIsoToRingEquiv
-  let eS : ↥Γ(X, ⊤) ≃+* B := (Scheme.ΓSpecIso (CommRingCat.of B)).commRingCatIsoToRingEquiv
-  let eN : ↥Γ(F, (⊤ : X.Opens)) ≃+ N := (tilde.isoTop M).toLinearEquiv.symm.toAddEquiv
-  let algΓ : Algebra ↥Γ(S, ⊤) ↥Γ(X, ⊤) := (Scheme.Hom.appTop f).hom.toAlgebra
+  let eR : ↥Γ(S, ⊤) ≃+* A := (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).commRingCatIsoToRingEquiv
+  let eS : ↥Γ(X, ⊤) ≃+* B := (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of B)).commRingCatIsoToRingEquiv
+  let eN : ↥Γ(F, (⊤ : X.Opens)) ≃+ N := (AlgebraicGeometry.tilde.isoTop M).toLinearEquiv.symm.toAddEquiv
+  let algΓ : Algebra ↥Γ(S, ⊤) ↥Γ(X, ⊤) := (AlgebraicGeometry.Scheme.Hom.appTop f).hom.toAlgebra
   let ftΓ : Algebra.FiniteType ↥Γ(S, ⊤) ↥Γ(X, ⊤) :=
-    HasRingHomProperty.appTop (P := @LocallyOfFiniteType) f hl
+    AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.LocallyOfFiniteType) f hl
   let finΓ : Module.Finite ↥Γ(X, ⊤) ↥Γ(F, (⊤ : X.Opens)) :=
-    Stacks.AlgebraicGeometry.CoherentFinite.finite_sections F (isAffineOpen_top X)
+    Stacks.AlgebraicGeometry.CoherentFinite.finite_sections F (AlgebraicGeometry.isAffineOpen_top X)
   let instB : Module B ↥Γ(F, (⊤ : X.Opens)) :=
-    inferInstanceAs (Module ↥(CommRingCat.of B) ↥(moduleSpecΓFunctor.obj F))
+    inferInstanceAs (Module ↥(CommRingCat.of B) ↥(AlgebraicGeometry.moduleSpecΓFunctor.obj F))
   have halg : ∀ x : ↥Γ(S, ⊤), algebraMap A B (eR x) = eS (algebraMap ↥Γ(S, ⊤) ↥Γ(X, ⊤) x) :=
     fun x => (congrArg (fun k : Γ(S, ⊤) ⟶ CommRingCat.of B => k.hom x)
-      (Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (algebraMap A B)))).symm
+      (AlgebraicGeometry.Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (algebraMap A B)))).symm
   have hinv : ∀ s : ↥Γ(X, ⊤),
-      (Scheme.ΓSpecIso (CommRingCat.of B)).inv.hom (eS s) = s := fun s =>
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of B)).inv.hom (eS s) = s := fun s =>
     congrArg (fun k : Γ(X, ⊤) ⟶ Γ(X, ⊤) => k.hom s)
-      (Scheme.ΓSpecIso (CommRingCat.of B)).hom_inv_id
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of B)).hom_inv_id
   have hsmul : ∀ (s : ↥Γ(X, ⊤)) (n : ↥Γ(F, (⊤ : X.Opens))), eN (s • n) = eS s • eN n := by
     intro s n
     have hact : (eS s) • n = s • n := by
-      change ((Scheme.ΓSpecIso (CommRingCat.of B)).inv.hom (eS s)) • n = s • n
+      change ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of B)).inv.hom (eS s)) • n = s • n
       rw [hinv]
     rw [← hact]
-    exact (tilde.isoTop M).toLinearEquiv.symm.map_smul (eS s) n
+    exact (AlgebraicGeometry.tilde.isoTop M).toLinearEquiv.symm.map_smul (eS s) n
   have hprime : (X.isoSpec.hom q).asIdeal = Ideal.comap eS.toRingHom q.asIdeal :=
     asIdeal_isoSpec_hom_spec q
   exact Module.nonempty_completeDevissageAt_ofRingEquiv eR eS eN halg hsmul hprime key
@@ -129,3 +131,4 @@ theorem geometricCompleteDevissageAtGivesAlgebraic :
 end AlgebraicGeometry
 
 end
+end Stacks

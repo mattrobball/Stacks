@@ -42,6 +42,7 @@ global sections and evaluation at the point. Transcendence degree is Mathlib's c
 * [Stacks Project, Tag 0A21](https://stacks.math.columbia.edu/tag/0A21)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CommRingCat
@@ -49,17 +50,18 @@ open CategoryTheory CommRingCat
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The residue field of `Spec k` at a point is a finitely generated extension of `k`. -/
 theorem spec_residueField_essFiniteType (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (x : X) :
-    letI : Algebra k ((Spec (.of k)).residueField (f x)) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ (Spec (.of k)).Γevaluation (f x)).hom.toAlgebra
-    Algebra.EssFiniteType k ((Spec (.of k)).residueField (f x)) := by
-  let : Algebra k ((Spec (.of k)).residueField (f x)) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ (Spec (.of k)).Γevaluation (f x)).hom.toAlgebra
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X) :
+    letI : Algebra k ((AlgebraicGeometry.Spec (.of k)).residueField (f x)) :=
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (AlgebraicGeometry.Spec (.of k)).Γevaluation (f x)).hom.toAlgebra
+    Algebra.EssFiniteType k ((AlgebraicGeometry.Spec (.of k)).residueField (f x)) := by
+  let : Algebra k ((AlgebraicGeometry.Spec (.of k)).residueField (f x)) :=
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (AlgebraicGeometry.Spec (.of k)).Γevaluation (f x)).hom.toAlgebra
   let q := (f x).asIdeal
-  let e := Scheme.Spec.residueFieldIso (.of k) (f x)
+  let e := AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of k) (f x)
   let : q.IsPrime := (f x).isPrime
   let : q.IsMaximal := by
     simpa [q.eq_bot_of_prime] using (Ideal.bot_isMaximal : (⊥ : Ideal k).IsMaximal)
@@ -69,108 +71,108 @@ theorem spec_residueField_essFiniteType (k : Type u) [Field k]
     (algebraMap k q.ResidueField) e.symm.commRingCatIsoToRingEquiv hq'
   rw [← RingHom.essFiniteType_algebraMap]
   convert h
-  change ((Scheme.ΓSpecIso (.of k)).inv ≫ (Spec (.of k)).Γevaluation (f x)).hom =
+  change ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (AlgebraicGeometry.Spec (.of k)).Γevaluation (f x)).hom =
     e.inv.hom.comp (algebraMap k q.ResidueField)
-  simpa [e, q, Scheme.Γevaluation, Scheme.evaluation, RingHom.comp_assoc] using
+  simpa [e, q, AlgebraicGeometry.Scheme.Γevaluation, AlgebraicGeometry.Scheme.evaluation, RingHom.comp_assoc] using
     (congrArg CommRingCat.Hom.hom
-      (Scheme.Spec.algebraMap_residueFieldIso_inv (.of k) (f x))).symm
+      (AlgebraicGeometry.Scheme.Spec.algebraMap_residueFieldIso_inv (.of k) (f x))).symm
 
 /-- Evaluating sections at `g y` and then mapping residue fields is evaluating the pulled-back
 sections at `y`. -/
-private theorem comp_Γevaluation_comp_residueFieldMap {X Y : Scheme.{u}} (g : Y ⟶ X) (y : Y)
+private theorem comp_Γevaluation_comp_residueFieldMap {X Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X) (y : Y)
     {R : CommRingCat.{u}} (φ : R ⟶ Γ(X, ⊤)) :
     φ ≫ X.Γevaluation (g y) ≫ g.residueFieldMap y = φ ≫ g.appTop ≫ Y.Γevaluation y := by
-  rw [Scheme.Γevaluation_naturality g y]
+  rw [AlgebraicGeometry.Scheme.Γevaluation_naturality g y]
 
 /-- The `k`-algebra structure on the residue field of `X` at `x` factors through the residue
 field of `Spec k` at `f x`. -/
 theorem residueField_isScalarTower (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (x : X) :
-    letI : Algebra k ((Spec (.of k)).residueField (f x)) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ (Spec (.of k)).Γevaluation (f x)).hom.toAlgebra
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X) :
+    letI : Algebra k ((AlgebraicGeometry.Spec (.of k)).residueField (f x)) :=
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (AlgebraicGeometry.Spec (.of k)).Γevaluation (f x)).hom.toAlgebra
     letI : Algebra k (X.residueField x) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
-    letI : Algebra ((Spec (.of k)).residueField (f x)) (X.residueField x) :=
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+    letI : Algebra ((AlgebraicGeometry.Spec (.of k)).residueField (f x)) (X.residueField x) :=
       (f.residueFieldMap x).hom.toAlgebra
-    IsScalarTower k ((Spec (.of k)).residueField (f x)) (X.residueField x) := by
-  let : Algebra k ((Spec (.of k)).residueField (f x)) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ (Spec (.of k)).Γevaluation (f x)).hom.toAlgebra
+    IsScalarTower k ((AlgebraicGeometry.Spec (.of k)).residueField (f x)) (X.residueField x) := by
+  let : Algebra k ((AlgebraicGeometry.Spec (.of k)).residueField (f x)) :=
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (AlgebraicGeometry.Spec (.of k)).Γevaluation (f x)).hom.toAlgebra
   let : Algebra k (X.residueField x) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
-  let : Algebra ((Spec (.of k)).residueField (f x)) (X.residueField x) :=
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+  let : Algebra ((AlgebraicGeometry.Spec (.of k)).residueField (f x)) (X.residueField x) :=
     (f.residueFieldMap x).hom.toAlgebra
   apply IsScalarTower.of_algebraMap_eq'
   exact (congrArg CommRingCat.Hom.hom
-    (comp_Γevaluation_comp_residueFieldMap f x (Scheme.ΓSpecIso (.of k)).inv)).symm
+    (comp_Γevaluation_comp_residueFieldMap f x (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv)).symm
 
 /-- For a morphism locally of finite type to the spectrum of a field, every residue field is a
 finitely generated extension of that field. -/
 theorem residueField_essFiniteType (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (x : X) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) :
     letI : Algebra k (X.residueField x) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
     Algebra.EssFiniteType k (X.residueField x) := by
-  let : Algebra k ((Spec (.of k)).residueField (f x)) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ (Spec (.of k)).Γevaluation (f x)).hom.toAlgebra
+  let : Algebra k ((AlgebraicGeometry.Spec (.of k)).residueField (f x)) :=
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (AlgebraicGeometry.Spec (.of k)).Γevaluation (f x)).hom.toAlgebra
   let : Algebra k (X.residueField x) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
-  let : Algebra.EssFiniteType k ((Spec (.of k)).residueField (f x)) :=
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+  let : Algebra.EssFiniteType k ((AlgebraicGeometry.Spec (.of k)).residueField (f x)) :=
     spec_residueField_essFiniteType k f x
-  let : Algebra ((Spec (.of k)).residueField (f x)) (X.residueField x) :=
+  let : Algebra ((AlgebraicGeometry.Spec (.of k)).residueField (f x)) (X.residueField x) :=
     (f.residueFieldMap x).hom.toAlgebra
-  let : IsScalarTower k ((Spec (.of k)).residueField (f x)) (X.residueField x) :=
+  let : IsScalarTower k ((AlgebraicGeometry.Spec (.of k)).residueField (f x)) (X.residueField x) :=
     residueField_isScalarTower k f x
-  let : Algebra.EssFiniteType ((Spec (.of k)).residueField (f x)) (X.residueField x) :=
+  let : Algebra.EssFiniteType ((AlgebraicGeometry.Spec (.of k)).residueField (f x)) (X.residueField x) :=
     residueField_essFiniteType_of_locallyOfFiniteType f x
-  exact Algebra.EssFiniteType.comp k ((Spec (.of k)).residueField (f x)) _
+  exact Algebra.EssFiniteType.comp k ((AlgebraicGeometry.Spec (.of k)).residueField (f x)) _
 
 /-- For a morphism locally of finite type to the spectrum of a field, every residue field has
 finite transcendence degree over that field. -/
 theorem residueField_finTrdeg (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (x : X) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) :
     letI : Algebra k (X.residueField x) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
     FinTrdeg k (X.residueField x) := by
   let : Algebra k (X.residueField x) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
   let : Algebra.EssFiniteType k (X.residueField x) := residueField_essFiniteType k f x
   infer_instance
 
 /-- A morphism which is surjective on stalks induces an isomorphism of residue fields, so the
 transcendence degrees of the residue fields at a point and at its image agree. -/
 theorem trdeg_residueField_of_surjectiveOnStalks
-    (k : Type u) [Field k] {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    (i : Y ⟶ X) [SurjectiveOnStalks i] (y : Y) :
+    (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (i : Y ⟶ X) [AlgebraicGeometry.SurjectiveOnStalks i] (y : Y) :
     letI : Algebra k (X.residueField (i y)) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (i y)).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (i y)).hom.toAlgebra
     letI : Algebra k (Y.residueField y) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ (i ≫ f).appTop ≫ Y.Γevaluation y).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (i ≫ f).appTop ≫ Y.Γevaluation y).hom.toAlgebra
     Algebra.trdeg k (X.residueField (i y)) = Algebra.trdeg k (Y.residueField y) := by
   let : Algebra k (X.residueField (i y)) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (i y)).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (i y)).hom.toAlgebra
   let : Algebra k (Y.residueField y) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ (i ≫ f).appTop ≫ Y.Γevaluation y).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (i ≫ f).appTop ≫ Y.Γevaluation y).hom.toAlgebra
   have hs : Function.Surjective (i.residueFieldMap y).hom := by
     have h := (Y.residue_surjective y).comp (i.stalkMap_surjective y)
     change Function.Surjective (i.stalkMap y ≫ Y.residue y).hom at h
-    rw [← Scheme.residue_residueFieldMap i y] at h
+    rw [← AlgebraicGeometry.Scheme.residue_residueFieldMap i y] at h
     exact Function.Surjective.of_comp (g := (X.residue (i y)).hom) h
   let e : X.residueField (i y) ≃ₐ[k] Y.residueField y :=
     AlgEquiv.ofCommutes (RingEquiv.ofBijective (i.residueFieldMap y).hom
         ⟨(i.residueFieldMap y).hom.injective, hs⟩) fun a ↦ by
       have := congrArg CommRingCat.Hom.hom (comp_Γevaluation_comp_residueFieldMap i y
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop))
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop))
       change (i.residueFieldMap y).hom
-        (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (i y)).hom a) =
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ (i ≫ f).appTop ≫ Y.Γevaluation y).hom a
-      rw [Scheme.Hom.comp_appTop]
+        (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (i y)).hom a) =
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (i ≫ f).appTop ≫ Y.Γevaluation y).hom a
+      rw [AlgebraicGeometry.Scheme.Hom.comp_appTop]
       exact congr($this a)
   exact e.trdeg_eq
 
 /-- On an affine open neighbourhood of `x`, the Krull dimension of the stalk at `x` is the
 height of the prime of the section ring corresponding to `x`. -/
 theorem IsAffineOpen.ringKrullDim_stalk_eq_height
-    {X : Scheme} {U : X.Opens} (hU : IsAffineOpen U) (x : X) (hx : x ∈ U) :
+    {X : AlgebraicGeometry.Scheme} {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (x : X) (hx : x ∈ U) :
     ringKrullDim (X.presheaf.stalk x) = (hU.primeIdealOf ⟨x, hx⟩).asIdeal.height :=
   let _ := X.presheaf.algebra_section_stalk ⟨x, hx⟩
   (hU.isLocalization_stalk ⟨x, hx⟩).ringKrullDim_eq_height
@@ -178,3 +180,4 @@ theorem IsAffineOpen.ringKrullDim_stalk_eq_height
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -43,6 +43,7 @@ unfolds the restriction functors before `CategoryTheory.Functor.comp`; for abstr
 same identifications are immediate.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -171,3 +172,4 @@ end Desc
 end CategoryTheory.GlueSquare
 
 end
+end Stacks

@@ -30,7 +30,7 @@ normal sheaf. Consequently an object `ω` of `D(𝒪_X)` with `ω ⊗ᴸ ∧^d �
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -55,41 +55,41 @@ theorem isFiniteLocallyFreeOfRank_conormalSheaf_diagonal :
 relative dimension `d`, where `𝒩_Δ` is the normal sheaf and `𝒞_Δ` the conormal sheaf of the
 diagonal. -/
 def exteriorPowerNormalTensorConormalDiagonalIso :
-    Scheme.Modules.tensorObjRingedSpace X
-        (Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf (pullback.diagonal f)) d)
-        (Scheme.Modules.exteriorPower (Stacks.Conormal.conormalSheaf (pullback.diagonal f)) d) ≅
+    AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace X
+        (AlgebraicGeometry.Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf (pullback.diagonal f)) d)
+        (AlgebraicGeometry.Scheme.Modules.exteriorPower (Stacks.Conormal.conormalSheaf (pullback.diagonal f)) d) ≅
       SheafOfModules.unit X.ringCatSheaf :=
   haveI : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (R := Sheaf.toRingCat (Opens.grothendieckTopology X) X.sheaf)
+      (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X) X.sheaf)
       (Stacks.Conormal.conormalSheaf (pullback.diagonal f)) d :=
     isFiniteLocallyFreeOfRank_conormalSheaf_diagonal f d
   @asIso _ _ _ _ (detDualPairing (X := X) (Osharp := X.sheaf)
-    (_root_.SheafOfModules.algebras _ (Stacks.Duality.dualMod (X := X) (Osharp := X.sheaf)
+    (SheafOfModules.algebras _ (Stacks.Duality.dualMod (X := X) (Osharp := X.sheaf)
       (Stacks.Conormal.conormalSheaf (pullback.diagonal f))))
-    (_root_.SheafOfModules.algebras _ (Stacks.Conormal.conormalSheaf (pullback.diagonal f))) d)
+    (SheafOfModules.algebras _ (Stacks.Conormal.conormalSheaf (pullback.diagonal f))) d)
     (isIso_detDualPairing _ _ d)
 
 /-- For `f` smooth of relative dimension `d`, an object `ω` of `D(𝒪_X)` with
 `ω ⊗ᴸ ∧^d 𝒩_Δ[-d] ≅ 𝒪_X` is `∧^d Ω_{X/S}[d]`. -/
 def isoSingleFunctorExteriorPowerOfDerivedTensorIso (ω : DerivedCategory X.Modules)
     (h : ((derivedTensor X).obj ω).obj ((DerivedCategory.singleFunctor X.Modules d).obj
-        (Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf (pullback.diagonal f)) d)) ≅
+        (AlgebraicGeometry.Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf (pullback.diagonal f)) d)) ≅
       (DerivedCategory.singleFunctor X.Modules 0).obj (SheafOfModules.unit X.ringCatSheaf)) :
     ω ≅ (DerivedCategory.singleFunctor X.Modules (-d)).obj
-      (Scheme.Modules.exteriorPower (Scheme.Hom.relativeDifferentials f) d) :=
+      (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) d) :=
   haveI := isFiniteLocallyFreeOfRank_conormalSheaf_diagonal f d
   have hrank : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (Scheme.Modules.exteriorPower (Stacks.Conormal.conormalSheaf (pullback.diagonal f)) d) 1 := by
+      (AlgebraicGeometry.Scheme.Modules.exteriorPower (Stacks.Conormal.conormalSheaf (pullback.diagonal f)) d) 1 := by
     simpa only [Nat.choose_self] using
-      Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower _ d d
+      AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower _ d d
   have hfree : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf)
-      (Scheme.Modules.exteriorPower (Stacks.Conormal.conormalSheaf (pullback.diagonal f)) d) :=
+      (AlgebraicGeometry.Scheme.Modules.exteriorPower (Stacks.Conormal.conormalSheaf (pullback.diagonal f)) d) :=
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree
       (R := X.ringCatSheaf) _ 1 (hM := hrank)
   isoSingleFunctorOfDerivedTensorIso ω _ _ hfree
       (exteriorPowerNormalTensorConormalDiagonalIso f d) d h ≪≫
     (DerivedCategory.singleFunctor X.Modules (-d)).mapIso
-      ((Scheme.Modules.exteriorPowerFunctor X d).mapIso
+      ((AlgebraicGeometry.Scheme.Modules.exteriorPowerFunctor X d).mapIso
         (Stacks.Tag08S2Assembly.relativeDifferentialsIsoDiagonalConormal f).symm)
 
 end Stacks.Duality

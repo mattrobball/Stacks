@@ -48,13 +48,15 @@ are the rational points, which is why 0AEM reduces to that case.
 * [Stacks Project, Tag 0AEM](https://stacks.math.columbia.edu/tag/0AEM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Noetherian and Jacobson point spaces -/
 
@@ -65,25 +67,25 @@ that of a field as a ring. -/
   ega "IV 10.4.9" "over a field",
   ega "IV 10.7.1" "1° over a field",
   sga "4 VIII 3.13" "partial"]
-theorem jacobsonSpace_of_locallyOfFiniteType_over_field {X : Scheme.{u}} {k : Type u} [Field k]
-    (f : X ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType f] : JacobsonSpace X :=
-  LocallyOfFiniteType.jacobsonSpace f
+theorem jacobsonSpace_of_locallyOfFiniteType_over_field {X : AlgebraicGeometry.Scheme.{u}} {k : Type u} [Field k]
+    (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] : JacobsonSpace X :=
+  AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace f
 
 /-- **A scheme proper over a field is a Noetherian space.**  Properness gives both halves of
 `AlgebraicGeometry.IsNoetherian`: local finite type over a field makes the scheme locally
 Noetherian, and quasi-compactness over the one-point space `Spec k` makes it compact. -/
-theorem noetherianSpace_of_isProper_over_field {X : Scheme.{u}} {k : Type u} [Field k]
-    (f : X ⟶ Spec (CommRingCat.of k)) [IsProper f] : NoetherianSpace X := by
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : IsNoetherian X := ⟨⟩
+theorem noetherianSpace_of_isProper_over_field {X : AlgebraicGeometry.Scheme.{u}} {k : Type u} [Field k]
+    (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) [AlgebraicGeometry.IsProper f] : NoetherianSpace X := by
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   infer_instance
 
 namespace Space
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Transporting the point space along an isomorphism or a representation -/
 
@@ -139,7 +141,7 @@ theorem exists_isIrreducible_mapsTo_of_infinite_fibre
   have hclosed : IsClosed {x : points B S hS X | pointsMap B S hS X g x = y} :=
     hfibre ▸ hy.preimage (continuous_pointsMap B S hS g)
   obtain ⟨C, x₁, x₂, hCS, hCclosed, hCirr, hx₁, hx₂, hx₁c, hx₂c, hne⟩ :=
-    hinf.exists_pair_ne_mem_closedPoints_of_isClosed hclosed
+    (Stacks.Set.Infinite.exists_pair_ne_mem_closedPoints_of_isClosed (hinf := hinf) hclosed)
   exact ⟨C, x₁, x₂, hCclosed, hCirr, fun x hx ↦ hCS hx, hx₁, hx₂, hx₁c, hx₂c, hne⟩
 
 /-- The reduced closed subspace on a closed set of points carried by `g` into a single point of
@@ -162,3 +164,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

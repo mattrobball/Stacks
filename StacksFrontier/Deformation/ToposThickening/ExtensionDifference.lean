@@ -67,10 +67,11 @@ local sections; that is the displayed commutative square of the source.
 
 * [Stacks Project, Tag 08MD](https://stacks.math.columbia.edu/tag/08MD)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits TensorProduct
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
 universe v u w v' u' w' e
@@ -423,7 +424,7 @@ section Ext
 /-- A degree-zero Yoneda extension is a short exact sequence. -/
 lemma yonedaExtension_shortExact
     {𝒜 : Type*} [Category 𝒜] [Abelian 𝒜] {B A : 𝒜}
-    (E : Abelian.YonedaExtension B A 0) :
+    (E : CategoryTheory.Abelian.YonedaExtension B A 0) :
     (ShortComplex.mk E.f E.g (yonedaExtension_comp_zero E)).ShortExact := by
   apply ShortComplex.ShortExact.mk'
   · apply (ShortComplex.exact_iff_exact_toComposableArrows _).2
@@ -527,3 +528,4 @@ noncomputable def differenceRelation (D : TwoExtensions i) :
 end Deformation.ToposThickening
 
 end
+end Stacks

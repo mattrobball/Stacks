@@ -101,7 +101,8 @@ for four independent choices.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe w v u
 
@@ -155,6 +156,7 @@ theorem isPullback_fibreProduct_baseChange {C : Type*} [Category C]
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The fibre product of three closed immersions.** Given a cartesian square of schemes with
 morphisms `b : Y² ⟶ Y⁴` and `a : Y³ ⟶ Y⁴`, closed immersions of the three corners into schemes
@@ -162,29 +164,29 @@ morphisms `b : Y² ⟶ Y⁴` and `a : Y³ ⟶ Y⁴`, closed immersions of the th
 `P³` over `P⁴`, the induced morphism from the first corner to `R` is a closed immersion. -/
 @[ega "I 4.3.1" "more general"]
 theorem isClosedImmersion_fibreProduct_baseChange
-    {Y₁ Y₂ Y₃ Y₄ P₂ P₃ P₄ R : Scheme.{u}}
+    {Y₁ Y₂ Y₃ Y₄ P₂ P₃ P₄ R : AlgebraicGeometry.Scheme.{u}}
     {y₂ : Y₁ ⟶ Y₂} {y₃ : Y₁ ⟶ Y₃} {β : Y₂ ⟶ Y₄} {α : Y₃ ⟶ Y₄}
     {c₂ : Y₂ ⟶ P₂} {c₃ : Y₃ ⟶ P₃} {c₄ : Y₄ ⟶ P₄}
     {β' : P₂ ⟶ P₄} {α' : P₃ ⟶ P₄} {r₂ : R ⟶ P₂} {r₃ : R ⟶ P₃} {u : Y₁ ⟶ R}
-    [IsClosedImmersion c₂] [IsClosedImmersion c₃] [IsClosedImmersion c₄]
+    [AlgebraicGeometry.IsClosedImmersion c₂] [AlgebraicGeometry.IsClosedImmersion c₃] [AlgebraicGeometry.IsClosedImmersion c₄]
     (hY : IsPullback y₂ y₃ β α) (hR : IsPullback r₂ r₃ β' α')
     (hb : β ≫ c₄ = c₂ ≫ β') (ha : α ≫ c₄ = c₃ ≫ α')
     (hu₂ : u ≫ r₂ = y₂ ≫ c₂) (hu₃ : u ≫ r₃ = y₃ ≫ c₃) :
-    IsClosedImmersion u := by
+    AlgebraicGeometry.IsClosedImmersion u := by
   have hY' : IsPullback y₂ y₃ (c₂ ≫ β') (c₃ ≫ α') := by
     rw [← hb, ← ha]
-    exact isPullback_comp_right_mono hY c₄
+    exact CategoryTheory.Limits.isPullback_comp_right_mono hY c₄
   have hcond : (pullback.fst (c₂ ≫ β') (c₃ ≫ α') ≫ c₂) ≫ β' =
       (pullback.snd (c₂ ≫ β') (c₃ ≫ α') ≫ c₃) ≫ α' := by
     rw [Category.assoc, Category.assoc]
     exact pullback.condition
-  have : MorphismProperty.IsStableUnderComposition (@IsClosedImmersion) :=
+  have : MorphismProperty.IsStableUnderComposition (@AlgebraicGeometry.IsClosedImmersion) :=
     (inferInstance :
-      MorphismProperty.IsMultiplicative @IsClosedImmersion).toIsStableUnderComposition
-  have hm : IsClosedImmersion (pullback.lift
+      MorphismProperty.IsMultiplicative @AlgebraicGeometry.IsClosedImmersion).toIsStableUnderComposition
+  have hm : AlgebraicGeometry.IsClosedImmersion (pullback.lift
       (pullback.fst (c₂ ≫ β') (c₃ ≫ α') ≫ c₂)
       (pullback.snd (c₂ ≫ β') (c₃ ≫ α') ≫ c₃) hcond) :=
-    MorphismProperty.pullbackMap (P := @IsClosedImmersion) inferInstance inferInstance rfl rfl
+    MorphismProperty.pullbackMap (P := @AlgebraicGeometry.IsClosedImmersion) inferInstance inferInstance rfl rfl
   have key : u ≫ hR.isoPullback.hom =
       hY'.isoPullback.hom ≫ pullback.lift
         (pullback.fst (c₂ ≫ β') (c₃ ≫ α') ≫ c₂)
@@ -212,10 +214,10 @@ variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
 `g : Y ⟶ S`, whose model maps to the model of `G` compatibly with a morphism `u : X ⟶ Y`. This
 is the shape the Stacks proof of 0CNW needs the three models of a cartesian square to have
 before their fibre product can be formed. -/
-structure ModelOver {X Y : Scheme.{u}} {g : Y ⟶ D.limitScheme} (G : GoodDiagram D g)
+structure ModelOver {X Y : AlgebraicGeometry.Scheme.{u}} {g : Y ⟶ D.limitScheme} (G : GoodDiagram D g)
     (u : X ⟶ Y) (f : X ⟶ D.limitScheme) where
   /-- The model, over the stage of `G`. -/
-  W : Scheme.{u}
+  W : AlgebraicGeometry.Scheme.{u}
   /-- The morphism to the model of `G`. -/
   toBase : W ⟶ G.W
   /-- The structure morphism of the model over the stage of `G`. It is recorded separately from
@@ -231,15 +233,15 @@ structure ModelOver {X Y : Scheme.{u}} {g : Y ⟶ D.limitScheme} (G : GoodDiagra
   /-- The morphism to the model of `G` is compatible with `u`. -/
   compat : toModel ≫ toBase = u ≫ G.toModel
   /-- The model is locally of finite type over the stage. -/
-  locallyOfFiniteType : LocallyOfFiniteType modelMap
+  locallyOfFiniteType : AlgebraicGeometry.LocallyOfFiniteType modelMap
   /-- The model morphism is quasi-compact, so it is of finite type. -/
-  quasiCompact : QuasiCompact modelMap
+  quasiCompact : AlgebraicGeometry.QuasiCompact modelMap
   /-- The induced morphism from `X` to the base change of the model is a closed immersion. -/
-  isClosedImmersion : IsClosedImmersion (pullback.lift f toModel commutes)
+  isClosedImmersion : AlgebraicGeometry.IsClosedImmersion (pullback.lift f toModel commutes)
 
 namespace ModelOver
 
-variable {X Y : Scheme.{u}} {g : Y ⟶ D.limitScheme} {G : GoodDiagram D g} {u : X ⟶ Y}
+variable {X Y : AlgebraicGeometry.Scheme.{u}} {g : Y ⟶ D.limitScheme} {G : GoodDiagram D g} {u : X ⟶ Y}
   {f : X ⟶ D.limitScheme}
 
 /-- A model over the model of a good diagram is a good diagram.
@@ -278,23 +280,23 @@ lemma toGoodDiagram_toModel (M : ModelOver G u f) : M.toGoodDiagram.toModel = M.
 
 /-- The model of a model over a good diagram is Noetherian, being of finite type over the
 Noetherian stage scheme. -/
-instance isNoetherian (M : ModelOver G u f) : IsNoetherian M.W :=
+instance isNoetherian (M : ModelOver G u f) : AlgebraicGeometry.IsNoetherian M.W :=
   have := M.locallyOfFiniteType
   have := M.quasiCompact
-  have : IsNoetherian (D.system.obj (op G.index)) := D.noetherian G.index
+  have : AlgebraicGeometry.IsNoetherian (D.system.obj (op G.index)) := D.noetherian G.index
   isNoetherian_of_locallyOfFiniteType M.modelMap
 
 /-- The morphism from the model to the model of the given good diagram is locally of finite
 type, since its composite with the structure morphism of that model is (Stacks 01T8). -/
-instance locallyOfFiniteType_toBase (M : ModelOver G u f) : LocallyOfFiniteType M.toBase :=
-  have : LocallyOfFiniteType (M.toBase ≫ G.modelMap) := M.modelMap_eq ▸ M.locallyOfFiniteType
-  locallyOfFiniteType_of_comp M.toBase G.modelMap
+instance locallyOfFiniteType_toBase (M : ModelOver G u f) : AlgebraicGeometry.LocallyOfFiniteType M.toBase :=
+  have : AlgebraicGeometry.LocallyOfFiniteType (M.toBase ≫ G.modelMap) := M.modelMap_eq ▸ M.locallyOfFiniteType
+  AlgebraicGeometry.locallyOfFiniteType_of_comp M.toBase G.modelMap
 
 end ModelOver
 
 section FibreProduct
 
-variable {X₁ X₂ X₃ X₄ : Scheme.{u}} {s₁ : X₁ ⟶ D.limitScheme} {s₂ : X₂ ⟶ D.limitScheme}
+variable {X₁ X₂ X₃ X₄ : AlgebraicGeometry.Scheme.{u}} {s₁ : X₁ ⟶ D.limitScheme} {s₂ : X₂ ⟶ D.limitScheme}
   {s₃ : X₃ ⟶ D.limitScheme} {s₄ : X₄ ⟶ D.limitScheme}
   {p : X₁ ⟶ X₃} {q : X₁ ⟶ X₂} {a : X₃ ⟶ X₄} {b : X₂ ⟶ X₄}
   (G₄ : GoodDiagram D s₄) (M₂ : G₄.ModelOver b s₂) (M₃ : G₄.ModelOver a s₃)
@@ -329,13 +331,13 @@ theorem fibreProductModel_commutes (hsq : IsPullback q p b a) (hq : q ≫ s₂ =
 /-- The fibre product of the two models is locally of finite type over the stage: the projection
 to `W²` is the base change of `W³ ⟶ W⁴`. -/
 instance locallyOfFiniteType_fibreProductModelMap :
-    LocallyOfFiniteType (pullback.fst M₂.toBase M₃.toBase ≫ M₂.modelMap) :=
+    AlgebraicGeometry.LocallyOfFiniteType (pullback.fst M₂.toBase M₃.toBase ≫ M₂.modelMap) :=
   have := M₂.locallyOfFiniteType
   inferInstance
 
 /-- The fibre product of the two models is quasi-compact over the stage. -/
 instance quasiCompact_fibreProductModelMap :
-    QuasiCompact (pullback.fst M₂.toBase M₃.toBase ≫ M₂.modelMap) :=
+    AlgebraicGeometry.QuasiCompact (pullback.fst M₂.toBase M₃.toBase ≫ M₂.modelMap) :=
   have := M₂.quasiCompact
   inferInstance
 
@@ -344,9 +346,9 @@ square embeds as a closed subscheme of the base change of the fibre product of t
 other three corners. -/
 theorem isClosedImmersion_fibreProductInduced (hsq : IsPullback q p b a) (hq : q ≫ s₂ = s₁)
     (hb : b ≫ s₄ = s₂) (ha : a ≫ s₄ = s₃) :
-    IsClosedImmersion (pullback.lift _ _ (fibreProductModel_commutes G₄ M₂ M₃ hsq hq)) := by
+    AlgebraicGeometry.IsClosedImmersion (pullback.lift _ _ (fibreProductModel_commutes G₄ M₂ M₃ hsq hq)) := by
   have hW₂ := fibreProductModelMap_eq G₄ M₂ M₃
-  have hcond : ∀ {A B : Scheme.{u}} (t : A ⟶ B) (n : B ⟶ D.system.obj (op G₄.index))
+  have hcond : ∀ {A B : AlgebraicGeometry.Scheme.{u}} (t : A ⟶ B) (n : B ⟶ D.system.obj (op G₄.index))
       (m : A ⟶ D.system.obj (op G₄.index)), t ≫ n = m →
       pullback.fst (D.limitCone.π.app (op G₄.index)) m ≫ D.limitCone.π.app (op G₄.index) =
         (pullback.snd (D.limitCone.π.app (op G₄.index)) m ≫ t) ≫ n := by
@@ -359,7 +361,7 @@ theorem isClosedImmersion_fibreProductInduced (hsq : IsPullback q p b a) (hq : q
   have hrcond₃ := hcond (pullback.snd M₂.toBase M₃.toBase) M₃.modelMap _ hW₂
   have hRpb : IsPullback (pullback.lift _ _ hrcond₂) (pullback.lift _ _ hrcond₃)
       (pullback.lift _ _ hbcond) (pullback.lift _ _ hacond) :=
-    isPullback_fibreProduct_baseChange (IsPullback.of_hasPullback _ _)
+    CategoryTheory.Limits.isPullback_fibreProduct_baseChange (IsPullback.of_hasPullback _ _)
       (IsPullback.of_hasPullback _ _) (IsPullback.of_hasPullback _ _)
       (IsPullback.of_hasPullback _ _) (IsPullback.of_hasPullback _ _)
       M₂.modelMap_eq M₃.modelMap_eq hW₂
@@ -367,9 +369,9 @@ theorem isClosedImmersion_fibreProductInduced (hsq : IsPullback q p b a) (hq : q
       (pullback.lift_fst _ _ _) (pullback.lift_snd _ _ _)
       (pullback.lift_fst _ _ _) (pullback.lift_snd _ _ _)
       (pullback.lift_fst _ _ _) (pullback.lift_snd _ _ _)
-  have hc₂ : IsClosedImmersion (pullback.lift _ _ M₂.commutes) := M₂.isClosedImmersion
-  have hc₃ : IsClosedImmersion (pullback.lift _ _ M₃.commutes) := M₃.isClosedImmersion
-  have hc₄ : IsClosedImmersion (pullback.lift _ _ G₄.commutes) := G₄.isClosedImmersion
+  have hc₂ : AlgebraicGeometry.IsClosedImmersion (pullback.lift _ _ M₂.commutes) := M₂.isClosedImmersion
+  have hc₃ : AlgebraicGeometry.IsClosedImmersion (pullback.lift _ _ M₃.commutes) := M₃.isClosedImmersion
+  have hc₄ : AlgebraicGeometry.IsClosedImmersion (pullback.lift _ _ G₄.commutes) := G₄.isClosedImmersion
   refine isClosedImmersion_fibreProduct_baseChange (c₂ := pullback.lift _ _ M₂.commutes)
     (c₃ := pullback.lift _ _ M₃.commutes) (c₄ := pullback.lift _ _ G₄.commutes)
     hsq hRpb ?_ ?_ ?_ ?_
@@ -520,3 +522,4 @@ end GoodDiagram
 end LimitNoetherianSituation
 
 end AlgebraicGeometry
+end Stacks

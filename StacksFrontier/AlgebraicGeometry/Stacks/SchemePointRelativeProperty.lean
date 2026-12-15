@@ -63,15 +63,17 @@ them, which is the claim of the running text.
 * [Stacks Project, Tag 042B](https://stacks.math.columbia.edu/tag/042B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks, Section 03YJ.** If the diagonal of a category fibred in groupoids `𝒳` over the
 big fppf site of `S` is representable by algebraic spaces, then every 1-morphism
@@ -80,7 +82,7 @@ by algebraic spaces. This is condition (3) of Stacks 045G obtained from conditio
 @[stacks 03YJ "in the situation of Lemma 045G, every 1-morphism x : (Sch/U)_fppf -> X is \
 representable by algebraic spaces, so that saying x has P makes sense"]
 theorem isRepresentableByAlgebraicSpaces_schemePoint
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : HasRepresentableDiagonal B S hS 𝒳) {U : BigFppfOver B S hS}
     (x : schemeFibredCategory B S hS U ⟶ 𝒳) :
     IsRepresentableByAlgebraicSpaces B S hS x.hom :=
@@ -99,7 +101,7 @@ abbrev SchemePointHasRelativeProperty
     (P : MorphismProperty (AlgebraicSpaces B S hS))
     [P.IsStableUnderBaseChange]
     [P.IsLocalAtTarget (Space.Topology.fppf.precoverage B S hS)]
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : HasRepresentableDiagonal B S hS 𝒳) {U : BigFppfOver B S hS}
     (x : schemeFibredCategory B S hS U ⟶ 𝒳) : Prop :=
   HasRelativeProperty B S hS P x (isRepresentableByAlgebraicSpaces_schemePoint B S hS 𝒳 h𝒳 x)
@@ -124,3 +126,4 @@ theorem surjective_smooth_etale_relativePropertyHypotheses :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

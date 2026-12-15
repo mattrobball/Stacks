@@ -57,9 +57,10 @@ its initiality by name.
 * [Stacks Project, Tag 07KH](https://stacks.math.columbia.edu/tag/07KH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u v w
 
@@ -272,3 +273,4 @@ public lemma finiteLevel_initial
 end Crystalline
 
 end
+end Stacks

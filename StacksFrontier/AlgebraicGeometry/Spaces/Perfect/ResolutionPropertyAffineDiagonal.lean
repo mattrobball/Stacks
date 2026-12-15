@@ -68,15 +68,17 @@ images of modules used by Stacks 0GUU are defined.
 * [Stacks Project, Tag 07VT](https://stacks.math.columbia.edu/tag/07VT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A functor preserving the binary product `T ⨯ T` sends the diagonal of `T` to the diagonal of
 `F.obj T`, up to the comparison isomorphism. -/
@@ -92,19 +94,19 @@ private theorem map_diag_comp_preservesLimitPair_iso_hom {C D : Type*} [Category
 /-- **A scheme with affine diagonal represents a presheaf with affine diagonal over `Spec ℤ`.**
 The diagonal of the represented presheaf is the image under Yoneda of the diagonal in the site,
 whose underlying morphism of schemes is the diagonal `T ⟶ T ×_ℤ T`. -/
-theorem isAffineHom_diag_yoneda_of_isAffineHom_diagonal (hZ : B.Contains (⊤_ Scheme.{u}))
-    (T : BigFppfOver B (⊤_ Scheme.{u}) hZ)
+theorem isAffineHom_diag_yoneda_of_isAffineHom_diagonal (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+    (T : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
     (hT : _root_.AlgebraicGeometry.IsAffineHom (pullback.diagonal
-      (terminal.from ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj T)))) :
-    IsAffineHom B (⊤_ Scheme.{u}) hZ (diag (yoneda.obj T)) := by
-  let Z := (⊤_ Scheme.{u})
+      (terminal.from ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj T)))) :
+    IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (diag (yoneda.obj T)) := by
+  let Z := (⊤_ AlgebraicGeometry.Scheme.{u})
   let q := BigFppfOver.toScheme B Z hZ
   let : HasPullbacks (BigFppfOver B Z hZ) := inferInstance
   let : HasTerminal (BigFppfOver B Z hZ) :=
     (Over.mkIdTerminal : IsTerminal (Over.mk (𝟙 (B.obj hZ)))).hasTerminal
   let : HasBinaryProducts (BigFppfOver B Z hZ) :=
     hasBinaryProducts_of_hasTerminal_and_pullbacks _
-  have hqTerminal : q.obj (⊤_ (BigFppfOver B Z hZ)) ≅ ⊤_ Scheme := by
+  have hqTerminal : q.obj (⊤_ (BigFppfOver B Z hZ)) ≅ ⊤_ AlgebraicGeometry.Scheme := by
     let Tz : BigFppfOver B Z hZ := Over.mk (𝟙 (B.obj hZ))
     let hTz : IsTerminal Tz := (Over.mkIdTerminal : IsTerminal Tz)
     let e := hTz.uniqueUpToIso
@@ -137,12 +139,12 @@ scheme `S` with the resolution property.  Then `X` has affine diagonal over `ℤ
 `X` viewed as an algebraic space over `Spec ℤ` is an affine morphism. -/
 @[stacks 0GV3]
 theorem isAffineHom_viewOverIntegers_diag_of_hasResolutionProperty
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
     (hXqc : IsQuasiCompactSpace B S hS X)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X)
     (hXres : HasResolutionProperty.{u, u} B S hS X hX) :
-    IsAffineHom B (⊤_ Scheme.{u}) hZ (diag (viewOverIntegers B S hS hZ X)) := by
+    IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (diag (viewOverIntegers B S hS hZ X)) := by
   -- A scheme `Y` with a surjective integral morphism to `X` (Stacks 09YB).
   obtain ⟨Y, f, hfsurj, hfint⟩ :=
     (existsIntegralSurjectiveSchemeCover_and_refining B S hS hZ X hX hXqc hXqs).1
@@ -159,35 +161,35 @@ theorem isAffineHom_viewOverIntegers_diag_of_hasResolutionProperty
   have hYdiag := HasResolutionProperty.isAffineHom_diagonal ((BigFppfOver.toScheme B S hS).obj Y)
   -- Pass to the big fppf site of `Spec ℤ`.
   let k : B.obj hS ⟶ B.obj hZ := ⟨terminal.from S⟩
-  let Λ := OverShriek.relocalizePresheafFunctor k
+  let Λ := CategoryTheory.OverShriek.relocalizePresheafFunctor k
   let X' := viewOverIntegers B S hS hZ X
-  have hX' : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ X' :=
+  have hX' : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X' :=
     isAlgebraicSpace_relocalize B (B.obj hS) (B.obj hZ) k X hX
   let Y'' := Λ.obj (yoneda.obj Y)
-  have hY'' : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ Y'' :=
+  have hY'' : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Y'' :=
     isAlgebraicSpace_relocalize B (B.obj hS) (B.obj hZ) k _ hYalg
   let f' : Y'' ⟶ X' := Λ.map f
-  have hf'aff : IsAffineHom B (⊤_ Scheme.{u}) hZ f' := isAffineHom_relocalize B S hS hZ k hfaff
-  have hf'surj : IsSurjective B (⊤_ Scheme.{u}) hZ f' :=
-    isSurjective_relocalize B S hS (⊤_ Scheme.{u}) hZ k f hfsurj
-  have hf'uc : UniversallyClosed B (⊤_ Scheme.{u}) hZ f' :=
-    (universallyClosed_relocalize_iff B S hS (⊤_ Scheme.{u}) hZ k hYalg hX f).2
+  have hf'aff : IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f' := isAffineHom_relocalize B S hS hZ k hfaff
+  have hf'surj : IsSurjective B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f' :=
+    isSurjective_relocalize B S hS (⊤_ AlgebraicGeometry.Scheme.{u}) hZ k f hfsurj
+  have hf'uc : UniversallyClosed B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f' :=
+    (universallyClosed_relocalize_iff B S hS (⊤_ AlgebraicGeometry.Scheme.{u}) hZ k hYalg hX f).2
       ((isIntegralHom_iff_isAffineHom_and_universallyClosed B S hS hYalg hX f).1 hfint).2
   -- The diagonal of `Y` over `Spec ℤ` is affine.
-  let Y' : BigFppfOver B (⊤_ Scheme.{u}) hZ := (Over.map k).obj Y
-  let e : Y'' ≅ yoneda.obj Y' := (OverShriek.relocalizeYonedaIso k).app Y
-  have hY'diag : IsAffineHom B (⊤_ Scheme.{u}) hZ (diag (yoneda.obj Y')) :=
+  let Y' : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ := (Over.map k).obj Y
+  let e : Y'' ≅ yoneda.obj Y' := (CategoryTheory.OverShriek.relocalizeYonedaIso k).app Y
+  have hY'diag : IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (diag (yoneda.obj Y')) :=
     isAffineHom_diag_yoneda_of_isAffineHom_diagonal hZ Y' hYdiag
-  have hY''diag : IsAffineHom B (⊤_ Scheme.{u}) hZ (diag Y'') := by
+  have hY''diag : IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (diag Y'') := by
     have h : diag Y'' = e.hom ≫ diag (yoneda.obj Y') ≫ prod.map e.inv e.inv := by
       apply prod.hom_ext <;> simp
     rw [h]
     exact isAffineHom_iso_comp e.hom (isAffineHom_comp_iso (prod.map e.inv e.inv) hY'diag)
   -- The product `f' × f'` is affine, hence so is `Y ⟶ X ⟶ X × X`.
-  have hprod : IsAffineHom B (⊤_ Scheme.{u}) hZ (prod.map f' f') := by
-    have h1 : IsAffineHom B (⊤_ Scheme.{u}) hZ (prod.map f' (𝟙 Y'')) :=
+  have hprod : IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (prod.map f' f') := by
+    have h1 : IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (prod.map f' (𝟙 Y'')) :=
       isAffineHom_of_isPullback (IsPullback.of_prod_fst_with_id f' Y'') hf'aff
-    have h2 : IsAffineHom B (⊤_ Scheme.{u}) hZ (prod.map (𝟙 X') f') := by
+    have h2 : IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (prod.map (𝟙 X') f') := by
       have h : prod.map (𝟙 X') f' =
           (prod.braiding X' Y'').hom ≫ prod.map f' (𝟙 X') ≫ (prod.braiding X' X').hom := by
         apply prod.hom_ext <;> simp
@@ -197,12 +199,12 @@ theorem isAffineHom_viewOverIntegers_diag_of_hasResolutionProperty
     have h : prod.map f' f' = prod.map f' (𝟙 Y'') ≫ prod.map (𝟙 X') f' := by
       apply prod.hom_ext <;> simp
     rw [h]
-    exact isAffineHom_comp B (⊤_ Scheme.{u}) hZ _ _ h1 h2
-  have hcomp : IsAffineHom B (⊤_ Scheme.{u}) hZ (f' ≫ diag X') := by
+    exact isAffineHom_comp B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ _ h1 h2
+  have hcomp : IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (f' ≫ diag X') := by
     have h : f' ≫ diag X' = diag Y'' ≫ prod.map f' f' := by
       apply prod.hom_ext <;> simp
     rw [h]
-    exact isAffineHom_comp B (⊤_ Scheme.{u}) hZ _ _ hY''diag hprod
+    exact isAffineHom_comp B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ _ hY''diag hprod
   -- The base change of the diagonal of `X` to an affine scheme `W`.
   intro W g
   have hrep := hX'.diagonal_representable
@@ -212,27 +214,28 @@ theorem isAffineHom_viewOverIntegers_diag_of_hasResolutionProperty
       (pullback.fst (hrep.fst g) f' ≫ yoneda.map (hrep.snd g)) (f' ≫ diag X') g :=
     (IsPullback.of_hasPullback (hrep.fst g) f').flip.paste_vert hP
   obtain ⟨W', p', q', hpq⟩ := hcomp W g
-  let eQ : pullback (hrep.fst g) f' ≅ yoneda.obj ((BigAffineFppf.inclusion _ _ _).obj W') :=
+  let eQ : Limits.pullback (hrep.fst g) f' ≅ yoneda.obj ((BigAffineFppf.inclusion _ _ _).obj W') :=
     hQ.isoIsPullback _ _ hpq
-  have hQaff : IsAffineSpace B (⊤_ Scheme.{u}) hZ (pullback (hrep.fst g) f') :=
+  have hQaff : IsAffineSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (Limits.pullback (hrep.fst g) f') :=
     ⟨_, W'.property, ⟨eQ⟩⟩
-  have hQalg : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ (pullback (hrep.fst g) f') :=
-    isAlgebraicSpace_of_iso B (⊤_ Scheme.{u}) hZ eQ.symm
-      (AlgebraicGeometry.isAlgebraicSpace_yoneda B (⊤_ Scheme.{u}) hZ _)
-  have hP₀alg := AlgebraicGeometry.isAlgebraicSpace_yoneda B (⊤_ Scheme.{u}) hZ P₀
-  have hsurj : IsSurjective B (⊤_ Scheme.{u}) hZ (pullback.fst (hrep.fst g) f') :=
-    isSurjective_pullback_fst B (⊤_ Scheme.{u}) hZ hP₀alg hX' hY'' _ _ hf'surj
-  have huc : UniversallyClosed B (⊤_ Scheme.{u}) hZ (pullback.fst (hrep.fst g) f') :=
-    fun Z _ w => isClosedMap_pointsMap_pullback_fst_pullback_fst B (⊤_ Scheme.{u}) hZ f'
+  have hQalg : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (Limits.pullback (hrep.fst g) f') :=
+    isAlgebraicSpace_of_iso B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ eQ.symm
+      (AlgebraicGeometry.isAlgebraicSpace_yoneda B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _)
+  have hP₀alg := AlgebraicGeometry.isAlgebraicSpace_yoneda B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ P₀
+  have hsurj : IsSurjective B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (pullback.fst (hrep.fst g) f') :=
+    isSurjective_pullback_fst B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hP₀alg hX' hY'' _ _ hf'surj
+  have huc : UniversallyClosed B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (pullback.fst (hrep.fst g) f') :=
+    fun Z _ w => isClosedMap_pointsMap_pullback_fst_pullback_fst B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f'
       (hrep.fst g) w (hf'uc Z ‹_› (w ≫ hrep.fst g))
   obtain ⟨T, hT, ⟨eT⟩⟩ := isAffineSpace_of_isSurjective_of_universallyClosed_of_isAffineSpace
-    B (⊤_ Scheme.{u}) hZ (pullback.fst (hrep.fst g) f') hQalg hP₀alg hsurj huc hQaff
-  have hP₀aff : IsAffine ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj P₀) := by
+    B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (pullback.fst (hrep.fst g) f') hQalg hP₀alg hsurj huc hQaff
+  have hP₀aff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj P₀) := by
     let e₀ : P₀ ≅ T := Yoneda.fullyFaithful.preimageIso eT
-    have : IsAffine ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj T) := hT
-    exact IsAffine.of_isIso ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map e₀.hom)
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj T) := hT
+    exact AlgebraicGeometry.IsAffine.of_isIso ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map e₀.hom)
   exact ⟨⟨P₀, hP₀aff⟩, hrep.fst g, hrep.snd g, hP⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

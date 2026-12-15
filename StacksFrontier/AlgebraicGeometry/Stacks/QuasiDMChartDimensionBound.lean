@@ -38,15 +38,17 @@ of `T` the relative dimension of `x₁` of **Stacks 0DRG** is at most the dimens
 * [Stacks Project, Tag 0DS5](https://stacks.math.columbia.edu/tag/0DS5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A base change of an algebraic space to a field spectrum over a field spectrum has the
 dimension of the space at the image point.** Let `Spec k` and `Spec κ` be the recorded bases of
@@ -64,7 +66,7 @@ theorem dimensionAtPoint_representingMap_twoFibreProduct_eq_dimensionAtPoint
     (Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hQ : IsAlgebraicSpace B S hS Q)
     (eQ : StacksRepresentableCFG.EquivalenceOver
       (AlgebraicStacks.twoFibreProduct B S hS a b).val.val.p
-      (presheafOfCategories (Q ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (Q ⋙ typeToCat)).p)
     (y : Space.points B S hS Q) :
     Space.dimensionAtPoint B S hS Q hQ y =
       Space.dimensionAtPoint B S hS T hT
@@ -76,7 +78,7 @@ theorem dimensionAtPoint_representingMap_twoFibreProduct_eq_dimensionAtPoint
   have hga := isLocallyOfFiniteType_representingMap.{u, w} B S hS T (yoneda.obj ν.base) hT
     (isAlgebraicSpace_yoneda B S hS ν.base)
     (StacksRepresentableCFG.EquivalenceOver.refl (fibredCategory B S hS T).val.p)
-    (PresheafOfCategories.sliceElementsEquivalenceOver ν.base) a ha
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver ν.base) a ha
   have hfib : (twoFibreProductStructureFunctor B S hS (fibredCategory B S hS T)
       (schemeFibredCategory B S hS π.base) (schemeFibredCategory B S hS ν.base)
       a.hom b.hom).IsFibered :=
@@ -85,8 +87,8 @@ theorem dimensionAtPoint_representingMap_twoFibreProduct_eq_dimensionAtPoint
     (fibredCategory B S hS T) (schemeFibredCategory B S hS π.base)
     (schemeFibredCategory B S hS ν.base) T (yoneda.obj π.base) (yoneda.obj ν.base)
     (StacksRepresentableCFG.EquivalenceOver.refl (fibredCategory B S hS T).val.p)
-    (PresheafOfCategories.sliceElementsEquivalenceOver π.base)
-    (PresheafOfCategories.sliceElementsEquivalenceOver ν.base) a.hom b.hom Q eQ).flip
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver π.base)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver ν.base) a.hom b.hom Q eQ).flip
   exact dimensionAtPoint_eq_dimensionAtPoint_of_isPullback_fieldSpectra' B S hS π ν hsq hQ hT
     hga y
 
@@ -119,12 +121,12 @@ theorem relativeDimensionAt_le_dimensionAtPoint_of_isQuasiDM
     AlgebraicStacks.isLocallyOfFiniteType_comp B S hS x₁ h hx₁ hh
   have hsnd := AlgebraicStacks.isLocallyOfFiniteType_baseChange B S hS (x₁ ≫ h) (x₂ ≫ h)
     (AlgebraicStacks.twoFibreProductSquare B S hS (x₁ ≫ h) (x₂ ≫ h)).swap
-    (Bicategory.isTwoFibreProduct_swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
       (AlgebraicStacks.isTwoFibreProduct_twoFibreProductSquare B S hS (x₁ ≫ h) (x₂ ≫ h)))
     hcomp
   have hgQ0 := isLocallyOfFiniteType_representingMap.{u, w} B S hS Q (yoneda.obj π.base) hQ
     (isAlgebraicSpace_yoneda B S hS π.base) eQ
-    (PresheafOfCategories.sliceElementsEquivalenceOver π.base)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver π.base)
     (AlgebraicStacks.twoFibreProductSquare B S hS (x₁ ≫ h) (x₂ ≫ h)).snd hsnd
   have hgQ := Space.isLocallyOfFiniteType_comp' B S hS _ (baseSpectrumIso B S hS π).hom
     (isAlgebraicSpace_yoneda B S hS π.base) (isAlgebraicSpace_yoneda B S hS _) hgQ0
@@ -179,3 +181,4 @@ theorem relativeDimensionAt_le_dimensionAtPoint_of_isQuasiDM
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

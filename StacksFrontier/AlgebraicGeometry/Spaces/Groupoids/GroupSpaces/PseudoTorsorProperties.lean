@@ -51,9 +51,10 @@ quasi-finiteness of `G ⟶ B` already contains being locally of finite type, so 
 * [Stacks Project, Tag 0DSK](https://stacks.math.columbia.edu/tag/0DSK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open MonoidalCategory CartesianMonoidalCategory MonObj
 
 universe u
@@ -135,7 +136,7 @@ theorem isUnramified_of_isPseudoTorsor (𝒞 : BigFppfSite.{u}) (S : Scheme.{u})
   have hbc : P.IsStableUnderBaseChange := MorphismProperty.relative_isStableUnderBaseChange _
   have hOne : IsOpenImmersion 𝒞 S hS (η[G.obj.X]).left :=
     hbc.of_isPullback
-      (isPullback_section_diagonal G.obj.X.hom (η[G.obj.X]).left (by simp))
+      (CategoryTheory.Limits.isPullback_section_diagonal G.obj.X.hom (η[G.obj.X]).left (by simp))
       (isOpenImmersion_diagonal_of_isUnramified 𝒞 S hS G.property hB G.obj.X.hom hG)
   have hUnit : IsOpenImmersion 𝒞 S hS
       (lift (1 : X ⟶ G.obj.X) (𝟙 X) : X ⟶ G.obj.X ⊗ X).left :=
@@ -262,3 +263,4 @@ theorem isLocallyQuasiFinite_of_isPseudoTorsor (𝒞 : BigFppfSite.{u}) (S : Sch
 end AlgebraicGeometry.Space
 
 end
+end Stacks

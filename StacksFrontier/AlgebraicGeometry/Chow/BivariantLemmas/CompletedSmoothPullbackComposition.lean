@@ -37,9 +37,9 @@ universe u
 
 /-- A morphism with nonempty source has at most one relative dimension: the fibre through a point
 of the source is nonempty, and its dimension is both values. -/
-theorem AlgebraicGeometry.RelativeDimension.eq_of_nonempty {X S : Scheme.{u}} {f : X ⟶ S}
-    [LocallyOfFiniteType f] [Nonempty X] {d d' : ℕ} (hd : RelativeDimension f d)
-    (hd' : RelativeDimension f d') : d = d' := by
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDimension.eq_of_nonempty {X S : Scheme.{u}} {f : X ⟶ S}
+    [LocallyOfFiniteType f] [Nonempty X] {d d' : ℕ} (hd : Stacks.AlgebraicGeometry.RelativeDimension f d)
+    (hd' : Stacks.AlgebraicGeometry.RelativeDimension f d') : d = d' := by
   obtain ⟨x⟩ := ‹Nonempty X›
   have hne : Nonempty (f.fiber (f x)) := ⟨f.asFiber x⟩
   have h := (hd (f x) hne).2.symm.trans (hd' (f x) hne).2
@@ -49,7 +49,7 @@ namespace Stacks.Chow
 
 /-- A connected component of a locally Noetherian scheme is nonempty. -/
 instance nonempty_connectedComponentOpens {P : Scheme.{u}} [IsLocallyNoetherian P]
-    (a : _root_.ConnectedComponents P) : Nonempty (P.connectedComponentOpens a) := by
+    (a : _root_.ConnectedComponents P) : Nonempty ((AlgebraicGeometry.Scheme.connectedComponentOpens P a)) := by
   obtain ⟨x, rfl⟩ := _root_.ConnectedComponents.surjective_coe a
   exact ⟨⟨x, rfl⟩⟩
 
@@ -58,10 +58,10 @@ to that identification and of equal relative dimensions, are the same class. -/
 theorem flatPullbackBivariantClass_heq_of_component (C : ChowSituation.{u}) {V Y : Scheme.{u}}
     (sV : V ⟶ C.S) [LocallyOfFiniteType sV] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY]
     [IsLocallyNoetherian Y] {j₁ j₂ : _root_.ConnectedComponents Y} (hj : j₁ = j₂)
-    (φ₁ : V ⟶ (Y.connectedComponentOpens j₁ : Scheme.{u})) [LocallyOfFiniteType φ₁] [Flat φ₁]
-    (φ₂ : V ⟶ (Y.connectedComponentOpens j₂ : Scheme.{u})) [LocallyOfFiniteType φ₂] [Flat φ₂]
-    (hφ : φ₁ ≍ φ₂) (hφ₁ : φ₁ ≫ ((Y.connectedComponentOpens j₁).ι ≫ sY) = sV)
-    (hφ₂ : φ₂ ≫ ((Y.connectedComponentOpens j₂).ι ≫ sY) = sV) {r₁ r₂ : ℕ} (hr : r₁ = r₂)
+    (φ₁ : V ⟶ ((AlgebraicGeometry.Scheme.connectedComponentOpens Y j₁) : Scheme.{u})) [LocallyOfFiniteType φ₁] [Flat φ₁]
+    (φ₂ : V ⟶ ((AlgebraicGeometry.Scheme.connectedComponentOpens Y j₂) : Scheme.{u})) [LocallyOfFiniteType φ₂] [Flat φ₂]
+    (hφ : φ₁ ≍ φ₂) (hφ₁ : φ₁ ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens Y j₁)).ι ≫ sY) = sV)
+    (hφ₂ : φ₂ ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens Y j₂)).ι ≫ sY) = sV) {r₁ r₂ : ℕ} (hr : r₁ = r₂)
     (h₁ : AlgebraicGeometry.RelativeDimension φ₁ r₁)
     (h₂ : AlgebraicGeometry.RelativeDimension φ₂ r₂) :
     flatPullbackBivariantClassOfInvertible C sV _ φ₁ hφ₁ r₁ h₁ ≍
@@ -80,8 +80,8 @@ variable (C : ChowSituation.{u}) {P' P Y : Scheme.{u}} (sP' : P' ⟶ C.S) [Local
 connected components. -/
 theorem relativeDimension_of_heq_component {V Y : Scheme.{u}} [IsLocallyNoetherian Y]
     {j₁ j₂ : _root_.ConnectedComponents Y} (hj : j₁ = j₂)
-    (φ₁ : V ⟶ (Y.connectedComponentOpens j₁ : Scheme.{u})) [LocallyOfFiniteType φ₁]
-    (φ₂ : V ⟶ (Y.connectedComponentOpens j₂ : Scheme.{u})) [LocallyOfFiniteType φ₂]
+    (φ₁ : V ⟶ ((AlgebraicGeometry.Scheme.connectedComponentOpens Y j₁) : Scheme.{u})) [LocallyOfFiniteType φ₁]
+    (φ₂ : V ⟶ ((AlgebraicGeometry.Scheme.connectedComponentOpens Y j₂) : Scheme.{u})) [LocallyOfFiniteType φ₂]
     (hφ : φ₁ ≍ φ₂) {d : ℕ} (h : AlgebraicGeometry.RelativeDimension φ₂ d) :
     AlgebraicGeometry.RelativeDimension φ₁ d := by
   subst hj
@@ -98,36 +98,36 @@ theorem smoothComponentRelativeDimension_comp (w : _root_.ConnectedComponents P'
   have hcomp := AlgebraicGeometry.RelativeDimension.comp_of_flat _ _
     (relativeDimension_smoothComponentRelativeDimension p w)
     (relativeDimension_smoothComponentRelativeDimension g (p.continuous.connectedComponentsMap w))
-  have hres := relativeDimension_of_heq_component (Scheme.Hom.connectedComponentsMap_comp p g w)
-    _ _ (Scheme.Hom.heq_resConnectedComponent_comp p g w) hcomp
+  have hres := relativeDimension_of_heq_component (AlgebraicGeometry.Scheme.Hom.connectedComponentsMap_comp p g w)
+    _ _ (AlgebraicGeometry.Scheme.Hom.heq_resConnectedComponent_comp p g w) hcomp
   exact (relativeDimension_smoothComponentRelativeDimension (p ≫ g) w).eq_of_nonempty hres
 
 /-- **Stacks 02RD on a connected component.** On a connected component `P'_w` of `P'`, the
 composite of the flat-pullback classes of the restrictions of `p` and `g` is the flat-pullback
 class of the restriction of `p ≫ g`, up to the identification of the two restrictions. -/
 theorem flatPullbackBivariantClass_resConnectedComponent_comp (w : _root_.ConnectedComponents P') :
-    bivariantCompositeOfInvertible C _ _ _ (p.resConnectedComponent w)
-        (g.resConnectedComponent (p.continuous.connectedComponentsMap w))
-        (p.resConnectedComponent_comp_ι_comp hp w)
-        (g.resConnectedComponent_comp_ι_comp hg (p.continuous.connectedComponentsMap w))
+    bivariantCompositeOfInvertible C _ _ _ ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent p w))
+        ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent g (p.continuous.connectedComponentsMap w)))
+        ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp p) hp w)
+        ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp g) hg (p.continuous.connectedComponentsMap w))
         (-(smoothComponentRelativeDimension p w : ℤ))
         (-(smoothComponentRelativeDimension g (p.continuous.connectedComponentsMap w) : ℤ))
-        (flatPullbackBivariantClassOfInvertible C _ _ (p.resConnectedComponent w)
-            (p.resConnectedComponent_comp_ι_comp hp w) (smoothComponentRelativeDimension p w)
+        (flatPullbackBivariantClassOfInvertible C _ _ ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent p w))
+            ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp p) hp w) (smoothComponentRelativeDimension p w)
             (relativeDimension_smoothComponentRelativeDimension p w))
         (flatPullbackBivariantClassOfInvertible C _ _
-            (g.resConnectedComponent (p.continuous.connectedComponentsMap w))
-            (g.resConnectedComponent_comp_ι_comp hg (p.continuous.connectedComponentsMap w))
+            ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent g (p.continuous.connectedComponentsMap w)))
+            ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp g) hg (p.continuous.connectedComponentsMap w))
             (smoothComponentRelativeDimension g (p.continuous.connectedComponentsMap w))
             (relativeDimension_smoothComponentRelativeDimension g _)) ≍
-      flatPullbackBivariantClassOfInvertible C _ _ ((p ≫ g).resConnectedComponent w)
-          ((p ≫ g).resConnectedComponent_comp_ι_comp (comp_comp_structureMorphism_eq hp hg) w)
+      flatPullbackBivariantClassOfInvertible C _ _ ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent (p ≫ g) w))
+          ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp (p ≫ g)) (comp_comp_structureMorphism_eq hp hg) w)
           (smoothComponentRelativeDimension (p ≫ g) w)
           (relativeDimension_smoothComponentRelativeDimension (p ≫ g) w) :=
   (bivariantCompositeOfInvertible_flatPullbackBivariantClass C _ _ _ _ _ _ _ _ _ _ _).trans
     (flatPullbackBivariantClass_heq_of_component C _ sY
-      (Scheme.Hom.connectedComponentsMap_comp p g w).symm _ _
-      (Scheme.Hom.heq_resConnectedComponent_comp p g w).symm _ _
+      (AlgebraicGeometry.Scheme.Hom.connectedComponentsMap_comp p g w).symm _ _
+      (AlgebraicGeometry.Scheme.Hom.heq_resConnectedComponent_comp p g w).symm _ _
       (smoothComponentRelativeDimension_comp p g w).symm _ _)
 
 /-- **Stacks 02RD on completions, for smooth morphisms.** For smooth morphisms `p : P' ⟶ P` and

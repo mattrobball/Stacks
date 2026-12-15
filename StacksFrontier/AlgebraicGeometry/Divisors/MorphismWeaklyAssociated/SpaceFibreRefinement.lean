@@ -46,15 +46,17 @@ The module universe is that of the structure rings, since Stacks 0CUU is availab
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -75,8 +77,8 @@ variable {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 it is a morphism of schemes over the spectrum of a field. -/
 theorem flat_toScheme_map_siteObject {p q : FieldValuedPoint B S hS F}
     (κ : q.siteObject ⟶ p.siteObject) :
-    Flat ((BigFppfOver.toScheme B S hS).map κ) := by
-  have h : Flat (show Spec (CommRingCat.of q.carrier) ⟶ Spec (CommRingCat.of p.carrier) from
+    AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map κ) := by
+  have h : AlgebraicGeometry.Flat (show AlgebraicGeometry.Spec (CommRingCat.of q.carrier) ⟶ AlgebraicGeometry.Spec (CommRingCat.of p.carrier) from
     (BigFppfOver.toScheme B S hS).map κ) := inferInstance
   exact h
 
@@ -85,10 +87,10 @@ surjective: the spectrum of a field is a one-point space and the spectrum of a f
 nonempty. -/
 theorem surjective_toScheme_map_siteObject {p q : FieldValuedPoint B S hS F}
     (κ : q.siteObject ⟶ p.siteObject) :
-    Surjective ((BigFppfOver.toScheme B S hS).map κ) := by
+    AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map κ) := by
   have := subsingleton_toScheme_siteObject B S hS F p
   have hne : Nonempty ((BigFppfOver.toScheme B S hS).obj q.siteObject) := by
-    change Nonempty ↥(Spec (CommRingCat.of q.carrier))
+    change Nonempty ↥(AlgebraicGeometry.Spec (CommRingCat.of q.carrier))
     infer_instance
   exact ⟨fun _ ↦ ⟨hne.some, Subsingleton.elim _ _⟩⟩
 
@@ -132,7 +134,7 @@ The fibre over `q` is the base change of the fibre over `p` along the morphism o
 underlying the refinement, which is flat and surjective. -/
 theorem isWeaklyAssociatedOnFibre_of_refines (f : X ⟶
     Y) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) {p q : FieldValuedPoint B S hS Y.obj}
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) {p q : FieldValuedPoint B S hS Y.obj}
     (κ : q.siteObject ⟶ p.siteObject)
     (hκ : yoneda.map κ ≫ fieldMorphism B S hS Y.obj p = fieldMorphism B S hS Y.obj q)
     {x : points B S hS X.obj} (h : IsWeaklyAssociatedOnFibre B S hS f F p x) :
@@ -175,30 +177,30 @@ theorem exists_fieldValuedPoint_refining (g : Y' ⟶ Y) (p : FieldValuedPoint B 
           fieldMorphism B S hS Y.obj (FieldValuedPoint.map B S hS Y'.obj g.hom q) := by
   obtain ⟨η, hη⟩ := exists_point_fibre_of_pointsMap_eq_class B S hS g hy'
   obtain ⟨ρ, hρ⟩ := Quot.exists_rep η
-  refine ⟨FieldValuedPoint.map B S hS (pullback g.hom (fieldMorphism B S hS Y.obj p))
+  refine ⟨FieldValuedPoint.map B S hS (Limits.pullback g.hom (fieldMorphism B S hS Y.obj p))
       (pullback.fst g.hom (fieldMorphism B S hS Y.obj p)) ρ,
-    (FieldValuedPoint.map B S hS (pullback g.hom (fieldMorphism B S hS Y.obj p))
+    (FieldValuedPoint.map B S hS (Limits.pullback g.hom (fieldMorphism B S hS Y.obj p))
       (pullback.snd g.hom (fieldMorphism B S hS Y.obj p)) ρ).siteHom, ?_, ?_⟩
   · rw [← pointsMap_class]
-    change pointsMap B S hS (pullback g.hom (fieldMorphism B S hS Y.obj p))
+    change pointsMap B S hS (Limits.pullback g.hom (fieldMorphism B S hS Y.obj p))
       (fibreAtFieldValuedPointProjection B S hS g p).hom (Quot.mk _ ρ) = y'
     rw [hρ]
     exact hη
   · have hsnd : yoneda.map (FieldValuedPoint.map B S hS
-          (pullback g.hom (fieldMorphism B S hS Y.obj p))
+          (Limits.pullback g.hom (fieldMorphism B S hS Y.obj p))
           (pullback.snd g.hom (fieldMorphism B S hS Y.obj p)) ρ).siteHom =
-        fieldMorphism B S hS (pullback g.hom (fieldMorphism B S hS Y.obj p)) ρ ≫
+        fieldMorphism B S hS (Limits.pullback g.hom (fieldMorphism B S hS Y.obj p)) ρ ≫
           pullback.snd g.hom (fieldMorphism B S hS Y.obj p) :=
       (fieldMorphism_yoneda B S hS _).symm.trans
-        (fieldMorphism_map B S hS (pullback g.hom (fieldMorphism B S hS Y.obj p)) _ ρ)
+        (fieldMorphism_map B S hS (Limits.pullback g.hom (fieldMorphism B S hS Y.obj p)) _ ρ)
     have hfst : fieldMorphism B S hS Y.obj (FieldValuedPoint.map B S hS Y'.obj g.hom
-          (FieldValuedPoint.map B S hS (pullback g.hom (fieldMorphism B S hS Y.obj p))
+          (FieldValuedPoint.map B S hS (Limits.pullback g.hom (fieldMorphism B S hS Y.obj p))
             (pullback.fst g.hom (fieldMorphism B S hS Y.obj p)) ρ)) =
-        (fieldMorphism B S hS (pullback g.hom (fieldMorphism B S hS Y.obj p)) ρ ≫
+        (fieldMorphism B S hS (Limits.pullback g.hom (fieldMorphism B S hS Y.obj p)) ρ ≫
           pullback.fst g.hom (fieldMorphism B S hS Y.obj p)) ≫ g.hom :=
       (fieldMorphism_map B S hS Y'.obj g.hom _).trans
         (congrArg (· ≫ g.hom)
-          (fieldMorphism_map B S hS (pullback g.hom (fieldMorphism B S hS Y.obj p)) _ ρ))
+          (fieldMorphism_map B S hS (Limits.pullback g.hom (fieldMorphism B S hS Y.obj p)) _ ρ))
     refine Eq.trans (congrArg (· ≫ fieldMorphism B S hS Y.obj p) hsnd) ?_
     rw [hfst]
     simp only [Category.assoc]
@@ -208,3 +210,4 @@ theorem exists_fieldValuedPoint_refining (g : Y' ⟶ Y) (p : FieldValuedPoint B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

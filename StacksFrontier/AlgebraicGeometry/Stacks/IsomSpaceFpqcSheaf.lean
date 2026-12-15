@@ -54,25 +54,27 @@ algebraic space.
 * [Stacks Project, Tag 0APL](https://stacks.math.columbia.edu/tag/0APL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The isomorphism presheaves of an algebraic stack are algebraic spaces, in any universes. -/
 private theorem isAlgebraicSpaceIsomPresheaf_of_isAlgebraicStack_aux.{v, t}
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, t} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, t} (BigFppfOver B S hS))
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val) :
     IsAlgebraicSpaceIsomPresheaf B S hS 𝒳 := by
   obtain ⟨hg, -, hdiag, -⟩ := h𝒳
   rw [← hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf,
     hasRepresentableDiagonal_iff]
-  have he : CatFiberedInGroupoids.mk 𝒳.val hg = 𝒳 := Subtype.ext rfl
+  have he : CategoryTheory.CatFiberedInGroupoids.mk 𝒳.val hg = 𝒳 := Subtype.ext rfl
   rw [← he]
   exact hdiag
 
@@ -80,7 +82,7 @@ private theorem isAlgebraicSpaceIsomPresheaf_of_isAlgebraicStack_aux.{v, t}
 condition (2) of Stacks 045G, which holds for an algebraic stack because its diagonal is
 representable by algebraic spaces. -/
 theorem isAlgebraicSpaceIsomPresheaf_of_isAlgebraicStack
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val) :
     IsAlgebraicSpaceIsomPresheaf B S hS 𝒳 := by
   exact isAlgebraicSpaceIsomPresheaf_of_isAlgebraicStack_aux B S hS 𝒳 h𝒳
@@ -94,7 +96,7 @@ fibred in groupoids over the big fppf site of `S` whose total category has arbit
 object universes, such as a stackification. This is condition (2) of Stacks 045G, which holds for
 an algebraic stack because its diagonal is representable by algebraic spaces. -/
 theorem isAlgebraicSpaceIsomPresheaf_of_isAlgebraicStack_univ
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, t} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, t} (BigFppfOver B S hS))
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val) :
     IsAlgebraicSpaceIsomPresheaf B S hS 𝒳 := by
   exact isAlgebraicSpaceIsomPresheaf_of_isAlgebraicStack_aux B S hS 𝒳 h𝒳
@@ -105,11 +107,11 @@ end Univ
 objects `x`, `y` of the fibre of an algebraic stack over a scheme `U`, the presheaf `Isom(x, y)`
 on the big fppf site of `U` satisfies the sheaf condition for every fpqc covering. -/
 theorem isSheaf_fpqc_isomSpace_of_isAlgebraicStack
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (U : BigFppfOver B S hS) (x y : 𝒳.val.p.Fiber U) :
     Presheaf.IsSheaf
-      ((Scheme.fpqcPrecoverage.comap
+      ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap
         (BigFppfOver.toScheme B U.left.obj U.left.property)).toGrothendieck)
       (isomSpace B S hS 𝒳 U x y) := by
   obtain ⟨F, hF, ⟨i⟩⟩ := isAlgebraicSpaceIsomPresheaf_of_isAlgebraicStack B S hS 𝒳 h𝒳 U x y
@@ -129,33 +131,34 @@ topology on the localization at `U`. -/
   quasi-affine diagonal of the source and the ind-quasi-affine diagonal of its footnote are both
   dropped. The essential-surjectivity half, effectivity of fpqc descent data, is not formalized."]
 theorem isMorSheaf_fpqc_of_isAlgebraicStack
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (U : BigFppfOver B S hS) (x y : 𝒳.val.p.Fiber U) :
     haveI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
-    𝒳.val.p.IsMorSheaf
-      ((Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) U x y := by
+    (CategoryTheory.Functor.IsMorSheaf 𝒳.val.p
+      ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) U x y) := by
   have hfib : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   have hiso := isSheaf_fpqc_isomSpace_of_isAlgebraicStack B S hS 𝒳 h𝒳 U x y
   rw [BigFppfOver.fpqcTopology_eq_over] at hiso
-  rw [Functor.IsMorSheaf, BigFppfOver.fpqcTopology_eq_over,
+  rw [CategoryTheory.Functor.IsMorSheaf, BigFppfOver.fpqcTopology_eq_over,
     ← Presheaf.isSheaf_of_iso_iff
       (isomPresheafIsoMorPresheaf 𝒳.val.p 𝒳.isFiberedInGroupoids x y),
     ← Presheaf.isSheaf_of_iso_iff
       ((Functor.associator (Over.iteratedSliceForward U).op
-          (Over.iteratedSliceBackward U).op (𝒳.val.p.isomPresheaf x y)).symm ≪≫
+          (Over.iteratedSliceBackward U).op ((CategoryTheory.Functor.isomPresheaf 𝒳.val.p x y))).symm ≪≫
         Functor.isoWhiskerRight (NatIso.op (Over.iteratedSliceEquiv U).unitIso)
-          (𝒳.val.p.isomPresheaf x y) ≪≫
-        (𝒳.val.p.isomPresheaf x y).leftUnitor)]
+          ((CategoryTheory.Functor.isomPresheaf 𝒳.val.p x y)) ≪≫
+        ((CategoryTheory.Functor.isomPresheaf 𝒳.val.p x y)).leftUnitor)]
   have : (Over.iteratedSliceForward U).IsContinuous
-      (((Scheme.fpqcPrecoverage.comap B.inclusion).toGrothendieck.over (B.obj hS)).over U)
-      ((Scheme.fpqcPrecoverage.comap B.inclusion).toGrothendieck.over
+      (((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap B.inclusion).toGrothendieck.over (B.obj hS)).over U)
+      ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap B.inclusion).toGrothendieck.over
         (B.obj (X := U.left.obj) U.left.property)) :=
     inferInstanceAs ((Over.iteratedSliceForward U).IsContinuous
-      (((Scheme.fpqcPrecoverage.comap B.inclusion).toGrothendieck.over (B.obj hS)).over U)
-      ((Scheme.fpqcPrecoverage.comap B.inclusion).toGrothendieck.over U.left))
+      (((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap B.inclusion).toGrothendieck.over (B.obj hS)).over U)
+      ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap B.inclusion).toGrothendieck.over U.left))
   exact (Over.iteratedSliceForward U).op_comp_isSheaf_of_isSheaf _ _ _ hiso
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

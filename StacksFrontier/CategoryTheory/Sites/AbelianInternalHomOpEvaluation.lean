@@ -45,7 +45,7 @@ def homOpComponent (n p q : ℤ) (h : p + n = q) (U : Cᵒᵖ)
 def homOpEval (n p q : ℤ) (h : p + n = q) (U : Cᵒᵖ) :
     (L.X n).obj.obj U →+ (homOpComplexX K L M p).obj.obj U →+ (M.X q).obj.obj U where
   toFun a :=
-    { toFun e := ((homOpComponent K L M n p q h U e).app (op (Over.mk (𝟙 U.unop)))).hom a
+    { toFun e := ((homOpComponent K L M n p q h U e).app (Opposite.op (Over.mk (𝟙 U.unop)))).hom a
       map_zero' := by
         unfold homOpComponent
         rw [map_zero]
@@ -65,7 +65,7 @@ def homOpEval (n p q : ℤ) (h : p + n = q) (U : Cᵒᵖ) :
 lemma homOpEval_apply (n p q : ℤ) (h : p + n = q) (U : Cᵒᵖ) (a : (L.X n).obj.obj U)
     (e : (homOpComplexX K L M p).obj.obj U) :
     homOpEval K L M n p q h U a e =
-      ((homOpComponent K L M n p q h U e).app (op (Over.mk (𝟙 U.unop)))).hom a := by
+      ((homOpComponent K L M n p q h U e).app (Opposite.op (Over.mk (𝟙 U.unop)))).hom a := by
   simp only [homOpEval, AddMonoidHom.coe_mk, ZeroHom.coe_mk]
 
 /-- The component of a restricted section is the restricted component. -/
@@ -134,7 +134,7 @@ lemma homOpEval_precomp {L' : CochainComplex (Sheaf K (ModuleCat.{max u v} Λ)) 
   unfold homOpComponent
   change _ = ((((homOpComplexPrecompX (M := M) f p ≫ homOpComplexπ K L' M p
     (⟨(n, q), by simp only; omega⟩ : HomOpIndex p)).hom.app U).hom e).app
-      (op (Over.mk (𝟙 U.unop)))).hom a
+      (Opposite.op (Over.mk (𝟙 U.unop)))).hom a
   rw [h1]
   rfl
 

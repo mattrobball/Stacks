@@ -83,14 +83,16 @@ underivedness of a lower shriek at a site with an initial object,
 * [Stacks Project, Tag 08QG](https://stacks.math.columbia.edu/tag/08QG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial AlgebraicTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial _root_.AlgebraicTopology
 open Stacks.CategoryHomology
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -331,3 +333,4 @@ end Chain
 end CommAlgCat
 
 end
+end Stacks

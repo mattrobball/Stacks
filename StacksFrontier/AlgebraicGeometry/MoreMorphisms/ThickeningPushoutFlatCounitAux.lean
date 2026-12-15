@@ -298,7 +298,7 @@ theorem gluingCounit_isAffine {X X' Y : Scheme.{u}}
     infer_instance
   have hIso : IsIso ((Over.pullback a).map c).left :=
     baseChange_counit_inr_scheme_isIso i f hi W'
-  let e : pullback G.hom a ≅ pullback W'.hom a := asIso ((Over.pullback a).map c).left
+  let e : Limits.pullback G.hom a ≅ Limits.pullback W'.hom a := asIso ((Over.pullback a).map c).left
   have hcomm : j ≫ c.left = e.hom ≫ k :=
     (pullback.lift_fst _ _ _ :
       ((Over.pullback a).map c).left ≫ pullback.fst W'.hom a = _).symm

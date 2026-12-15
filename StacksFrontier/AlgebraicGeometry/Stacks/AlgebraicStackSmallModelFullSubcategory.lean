@@ -42,15 +42,17 @@ equivalence.
 * [Stacks Project, Tag 04YM](https://stacks.math.columbia.edu/tag/04YM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : BasedCategory.{v, u + 1} (BigFppfOver B S hS)}
 
 /-- **The property of the objects of the small model attached to a property `Q` of the objects of
@@ -99,3 +101,4 @@ def OpenSubstack.equivalenceOverFullSubcategory (h𝒳 : IsAlgebraicStack.{u, w}
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

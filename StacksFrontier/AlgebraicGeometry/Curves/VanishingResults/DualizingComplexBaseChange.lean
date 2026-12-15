@@ -33,7 +33,7 @@ dualizing sheaf of [Stacks, Tag 0BS2] for `X' ⟶ Spec K`.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -49,12 +49,12 @@ open DerivedPushforward
 def quasiCoherentDerivedPullbackDerivedStructureSheafIsoOfFlat {X Y : Scheme.{u}} (g : X ⟶ Y)
     [Flat g] :
     (quasiCoherentDerivedPullback' g).obj (derivedStructureSheaf Y) ≅ derivedStructureSheaf X :=
-  haveI := preservesFiniteLimits_modulesPullback_of_flat g
+  haveI := AlgebraicGeometry.preservesFiniteLimits_modulesPullback_of_flat g
   (DerivedCategoryB.derivedCategoryB (A := X.Modules)
     (SheafOfModules.isQuasicoherent X.ringCatSheaf)).isoMk
     (AlgebraicGeometry.DerivedAffinePushforward.derivedPullbackSingleIsoOfExact g
         (SheafOfModules.unit Y.ringCatSheaf) ≪≫
-      (DerivedCategory.singleFunctor X.Modules 0).mapIso (Scheme.Modules.pullbackUnitIso g))
+      (DerivedCategory.singleFunctor X.Modules 0).mapIso (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g))
 
 section FieldExtension
 
@@ -66,16 +66,16 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K] {X X' : Scheme.{u}}
 along a field extension `K/k`: the pullback of the dualizing complex `f^×(𝒪_{Spec k})` of
 [Stacks, Tag 0BS2] is the dualizing complex of `X' ⟶ Spec K`. -/
 def dualizingComplexOverFieldBaseChangeIso :
-    haveI := isProper_of_isPullback_specMapAlgebraMap k K g' f' f h
+    haveI := AlgebraicGeometry.isProper_of_isPullback_specMapAlgebraMap k K g' f' f h
     (quasiCoherentDerivedPullback' g').obj (dualizingComplexOverField f) ≅
       dualizingComplexOverField f' := by
-  haveI := isProper_of_isPullback_specMapAlgebraMap k K g' f' f h
+  haveI := AlgebraicGeometry.isProper_of_isPullback_specMapAlgebraMap k K g' f' f h
   haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   haveI : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
   haveI : CompactSpace X' := QuasiCompact.compactSpace_of_compactSpace f'
   haveI : QuasiSeparatedSpace X' := quasiSeparatedSpace_of_quasiSeparated f'
-  have hTor : TorIndependent f (Spec.map (CommRingCat.ofHom (algebraMap k K))) :=
-    torIndependent_of_flat_right _ _
+  have hTor : AlgebraicGeometry.TorIndependent f (Spec.map (CommRingCat.ofHom (algebraMap k K))) :=
+    AlgebraicGeometry.torIndependent_of_flat_right _ _
   haveI := isIso_twistedInverseImagePushforwardBaseChange_of_torIndependent h hTor
   exact @asIso _ _ _ _ _
       (isIso_twistedInverseImageBaseChangeMap_app_of_flat h hTor (derivedStructureSheaf _)) ≪≫
@@ -86,11 +86,11 @@ def dualizingComplexOverFieldBaseChangeIso :
 a field extension `K/k`: the pullback of the dualizing sheaf `ω_X = H^{-1}(ω_X^•)` of
 [Stacks, Tag 0BS2] is the dualizing sheaf of `X' ⟶ Spec K`. -/
 def dualizingSheafOverFieldBaseChangeIso :
-    haveI := isProper_of_isPullback_specMapAlgebraMap k K g' f' f h
+    haveI := AlgebraicGeometry.isProper_of_isPullback_specMapAlgebraMap k K g' f' f h
     (Scheme.Modules.pullback g').obj (dualizingSheafOverField f) ≅ dualizingSheafOverField f' :=
-  haveI := isProper_of_isPullback_specMapAlgebraMap k K g' f' f h
+  haveI := AlgebraicGeometry.isProper_of_isPullback_specMapAlgebraMap k K g' f' f h
   haveI : Flat g' := MorphismProperty.of_isPullback h.flip inferInstance
-  haveI := preservesFiniteLimits_modulesPullback_of_flat g'
+  haveI := AlgebraicGeometry.preservesFiniteLimits_modulesPullback_of_flat g'
   homologyDerivedPullbackIso g' _ (-1) ≪≫
     (DerivedCategory.homologyFunctor X'.Modules (-1)).mapIso
       ((ObjectProperty.ι _).mapIso (dualizingComplexOverFieldBaseChangeIso f g' f' h))
@@ -101,7 +101,7 @@ dualizing complex and the dualizing sheaf of [Stacks, Tag 0BS2] for `X' ⟶ Spec
 `L(g')^*ω_X^• ≅ ω_{X'}^•` and `(g')^*ω_X ≅ ω_{X'}`. No hypothesis on `dim X` is needed. -/
 @[stacks 0E32 "part (2)"]
 theorem nonempty_dualizingComplexOverField_baseChange_iso :
-    haveI := isProper_of_isPullback_specMapAlgebraMap k K g' f' f h
+    haveI := AlgebraicGeometry.isProper_of_isPullback_specMapAlgebraMap k K g' f' f h
     Nonempty ((quasiCoherentDerivedPullback' g').obj (dualizingComplexOverField f) ≅
         dualizingComplexOverField f') ∧
       Nonempty ((Scheme.Modules.pullback g').obj (dualizingSheafOverField f) ≅

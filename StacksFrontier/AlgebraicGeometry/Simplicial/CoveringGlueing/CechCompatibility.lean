@@ -21,13 +21,15 @@ isomorphisms attached to the overlaps.
 * `AlgebraicGeometry.RingedSite.CoveringGlueing.exists_iso_of_cech`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- For a functor isomorphic to the identity, the image of the morphism obtained by conjugating
 `R : F A ⟶ F B` with the isomorphism is `R`. -/
@@ -59,6 +61,7 @@ theorem overlap_chase {𝒞 : Type*} [Category 𝒞] {a b a' b' : 𝒞} (x : a' 
 end CategoryTheory
 
 namespace AlgebraicGeometry.RingedSite.CoveringGlueing
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -109,7 +112,7 @@ theorem restrictAlong_cechVertexSection {i : ι}
     hy θ.hom).trans ?_
   refine (congrArg (fun z => (derivedOverMapComp.{0} X hh).hom.app (E' i) ≫
     (derivedOverMap.{0} X h).map z ≫ (derivedOverMapComp.{0} X hh).inv.app (E i))
-      (Functor.map_conj_eq _ (X.derivedOverMapIdIso (U i)) _).symm).trans ?_
+      (CategoryTheory.Functor.map_conj_eq _ (X.derivedOverMapIdIso (U i)) _).symm).trans ?_
   exact restrictAlong_map (𝟙 (U i)) h hh (cechVertexIso f i θ).hom
 
 /-- A morphism equal to a composite with the section of the summand of degree `0` is a section
@@ -165,7 +168,7 @@ theorem cechVertexIso_compatible (hρ : IsCocycle f ρ) (hρ' : IsCocycle f ρ')
     ((indexRhoBase_comm_iff f ρ ρ' (cechEdgeFace f i j 1) _ _).1 (h₁ i j)) (cechEdgeLift f i j)
     hz₁ hx pullback.condition.symm
   rw [← overlapIso_fst_snd f ρ, ← overlapIso_fst_snd f ρ']
-  exact overlap_chase _ _ _ _ _ _ _ _ _ _ _
+  exact CategoryTheory.overlap_chase _ _ _ _ _ _ _ _ _ _ _
     (restrictAlong_eq_map_cechVertexIso f (θ₀ i) _ (cechEdgeLift_comp_face_zero f i j) hz₀)
     (restrictAlong_eq_map_cechVertexIso f (θ₀ j) _ (cechEdgeLift_comp_face_one f i j) hz₁)
     r₀ (overlapIso_self f ρ hρ _ _) (overlapIso_self f ρ' hρ' _ _) r₁
@@ -190,3 +193,4 @@ theorem derivedOverMap_cechVertex_map_injective {i : ι} {A B : LocalDerivedCate
 end AlgebraicGeometry.RingedSite.CoveringGlueing
 
 end
+end Stacks

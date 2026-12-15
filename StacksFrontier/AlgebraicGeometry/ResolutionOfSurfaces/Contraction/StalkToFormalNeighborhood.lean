@@ -30,17 +30,20 @@ into the ring of compatible functions
   projection-kernel filtration.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {T Y : Scheme.{u}} (h : T ⟶ Y) (y : Y) (hy : ∀ t : T, h.base t = y)
+variable {T Y : AlgebraicGeometry.Scheme.{u}} (h : T ⟶ Y) (y : Y) (hy : ∀ t : T, h.base t = y)
 
 include hy in
 /-- A scheme all of whose points go to `y` lies over every open neighbourhood of `y`. -/
@@ -78,19 +81,20 @@ public theorem stalkToΓ_germ (U : Y.Opens) (hU : y ∈ U) (s : Γ(Y, U)) :
 
 /-- **Naturality of `stalkToΓ` in the source**: precomposing `h` with `φ : T' ⟶ T` composes the
 map with the pullback `φ^# : Γ(T, 𝒪_T) ⟶ Γ(T', 𝒪_{T'})`. -/
-public theorem stalkToΓ_comp {T' : Scheme.{u}} (φ : T' ⟶ T)
+public theorem stalkToΓ_comp {T' : AlgebraicGeometry.Scheme.{u}} (φ : T' ⟶ T)
     (hy' : ∀ t : T', (φ ≫ h).base t = y) :
     stalkToΓ (φ ≫ h) y hy' = stalkToΓ h y hy ≫ φ.appTop := by
   refine TopCat.Presheaf.stalk_hom_ext _ fun U hU ↦ ?_
   have htop : φ.appTop = φ.appLE ⊤ ⊤ (by simp) := φ.appLE_eq_app.symm
   rw [germ_stalkToΓ (φ ≫ h) y hy', ← Category.assoc, germ_stalkToΓ h y hy, htop]
-  exact (Scheme.Hom.appLE_comp_appLE φ h U ⊤ ⊤ _ _).symm
+  exact (AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE φ h U ⊤ ⊤ _ _).symm
 
 end Scheme.Hom
 
 namespace Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X Y : Scheme.{u}} (D : X.IdealSheafData) (f : X ⟶ Y) (y : Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData) (f : X ⟶ Y) (y : Y)
   (hmaps : ∀ x ∈ (D.support : Set X), f.base x = y)
 
 include hmaps in
@@ -99,8 +103,8 @@ public theorem base_thickening_eq (n : ℕ) (t : thickening D n) :
     ((D ^ (n + 1)).subschemeι ≫ f).base t = y := by
   refine hmaps _ ?_
   have : (D ^ (n + 1)).subschemeι.base t ∈ (D ^ (n + 1)).support :=
-    (range_subschemeι (D ^ (n + 1))).le ⟨t, rfl⟩
-  rwa [support_pow_succ] at this
+    (AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι (D ^ (n + 1))).le ⟨t, rfl⟩
+  rwa [AlgebraicGeometry.Scheme.IdealSheafData.support_pow_succ] at this
 
 /-- The pullback of germs at `y` to the `(n + 1)`-st thickening of `D`. -/
 public def stalkToThickening (n : ℕ) : Y.presheaf.stalk y ⟶ Γ(thickening D n, ⊤) :=
@@ -111,18 +115,18 @@ public theorem thickeningRestriction_stalkToThickening (n : ℕ) (a : Y.presheaf
     thickeningRestriction D n ((stalkToThickening D f y hmaps (n + 1)).hom a) =
       (stalkToThickening D f y hmaps n).hom a := by
   have hle : D ^ (n + 2) ≤ D ^ (n + 1) :=
-    le_def.mpr (fun U ↦ by
-      simp only [ideal_pow]
+    AlgebraicGeometry.Scheme.IdealSheafData.le_def.mpr (fun U ↦ by
+      simp only [AlgebraicGeometry.Scheme.IdealSheafData.ideal_pow]
       exact Ideal.pow_le_pow_right (by omega))
   have key : stalkToThickening D f y hmaps n =
-      stalkToThickening D f y hmaps (n + 1) ≫ (inclusion hle).appTop := by
+      stalkToThickening D f y hmaps (n + 1) ≫ (AlgebraicGeometry.Scheme.IdealSheafData.inclusion hle).appTop := by
     unfold stalkToThickening
-    rw [← Scheme.Hom.stalkToΓ_comp _ _ (base_thickening_eq D f y hmaps (n + 1)) (inclusion hle)
+    rw [← Scheme.Hom.stalkToΓ_comp _ _ (base_thickening_eq D f y hmaps (n + 1)) (AlgebraicGeometry.Scheme.IdealSheafData.inclusion hle)
       (fun t ↦ by
-        rw [← Category.assoc, inclusion_subschemeι]
+        rw [← Category.assoc, AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι]
         exact base_thickening_eq D f y hmaps n t)]
     congr 1
-    rw [← Category.assoc, inclusion_subschemeι]
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι]
   rw [key]
   rfl
 
@@ -149,24 +153,24 @@ public theorem formalNeighborhoodProjection_stalkToFormalNeighborhood (n : ℕ)
 reduced, the image of the maximal ideal of `𝒪_{Y, y}` lies in the first step of the
 projection-kernel filtration: the pullback of such a germ vanishes at every point of the
 subscheme, and on a reduced scheme a function vanishing at every point is zero. -/
-public theorem stalkToFormalNeighborhood_mem_filtration_one [IsReduced D.subscheme]
+public theorem stalkToFormalNeighborhood_mem_filtration_one [AlgebraicGeometry.IsReduced D.subscheme]
     {a : Y.presheaf.stalk y} (ha : a ∈ IsLocalRing.maximalIdeal (Y.presheaf.stalk y)) :
     stalkToFormalNeighborhood D f y hmaps a ∈ formalNeighborhoodFiltration D 1 := by
   rw [mem_formalNeighborhoodFiltration_succ_iff]
   obtain ⟨U, hU, s, rfl⟩ := TopCat.Presheaf.exists_germ_eq _ a
   have hyU : y ∉ Y.basicOpen s := by
-    rw [Scheme.mem_basicOpen]
+    rw [AlgebraicGeometry.Scheme.mem_basicOpen]
     exact ha
   have hsub : D ^ (0 + 1) = D := pow_one D
   change (stalkToThickening D f y hmaps 0).hom (Y.presheaf.germ U y hU s) = 0
   unfold stalkToThickening
   rw [Scheme.Hom.stalkToΓ_germ]
-  have : IsReduced (thickening D 0) := by
-    change IsReduced (D ^ (0 + 1)).subscheme
+  have : AlgebraicGeometry.IsReduced (thickening D 0) := by
+    change AlgebraicGeometry.IsReduced (D ^ (0 + 1)).subscheme
     rw [hsub]
     infer_instance
-  refine eq_zero_of_basicOpen_eq_bot _ ?_
-  rw [Scheme.basicOpen_appLE]
+  refine AlgebraicGeometry.eq_zero_of_basicOpen_eq_bot _ ?_
+  rw [AlgebraicGeometry.Scheme.basicOpen_appLE]
   refine eq_bot_iff.mpr fun t ht ↦ hyU ?_
   have ht' : t ∈ ((D ^ (0 + 1)).subschemeι ≫ f) ⁻¹ᵁ Y.basicOpen s := ht.2
   have := base_thickening_eq D f y hmaps 0 t
@@ -175,7 +179,7 @@ public theorem stalkToFormalNeighborhood_mem_filtration_one [IsReduced D.subsche
 
 /-- **The image of `𝔪_y ^ n` lies in the `n`-th step of the filtration**, for `D` with reduced
 subscheme: the first step contains the image of `𝔪_y`, and the filtration is multiplicative. -/
-public theorem map_maximalIdeal_pow_le_formalNeighborhoodFiltration [IsReduced D.subscheme]
+public theorem map_maximalIdeal_pow_le_formalNeighborhoodFiltration [AlgebraicGeometry.IsReduced D.subscheme]
     (n : ℕ) :
     Ideal.map (stalkToFormalNeighborhood D f y hmaps)
       (IsLocalRing.maximalIdeal (Y.presheaf.stalk y) ^ n) ≤ formalNeighborhoodFiltration D n := by
@@ -190,7 +194,7 @@ public theorem map_maximalIdeal_pow_le_formalNeighborhoodFiltration [IsReduced D
 
 /-- Elementwise form of
 `AlgebraicGeometry.Scheme.IdealSheafData.map_maximalIdeal_pow_le_formalNeighborhoodFiltration`. -/
-public theorem stalkToFormalNeighborhood_mem_filtration [IsReduced D.subscheme] (n : ℕ)
+public theorem stalkToFormalNeighborhood_mem_filtration [AlgebraicGeometry.IsReduced D.subscheme] (n : ℕ)
     {a : Y.presheaf.stalk y}
     (ha : a ∈ IsLocalRing.maximalIdeal (Y.presheaf.stalk y) ^ n) :
     stalkToFormalNeighborhood D f y hmaps a ∈ formalNeighborhoodFiltration D n :=
@@ -201,3 +205,4 @@ end Scheme.IdealSheafData
 end AlgebraicGeometry
 
 end
+end Stacks

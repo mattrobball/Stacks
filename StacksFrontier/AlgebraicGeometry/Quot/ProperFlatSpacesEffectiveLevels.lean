@@ -40,17 +40,19 @@ module on the algebraization `Y` to every infinitesimal deformation of `x₀`.
 * [Stacks Project, Tag 07X7](https://stacks.math.columbia.edu/tag/07X7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Space Deformation.Artin
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Isomorphisms of total spaces -/
 
@@ -68,17 +70,17 @@ theorem isIso_hom_left_of_isIso_hom_right {x y : CartesianProperFlatSpaces B S h
 /-! ### The maps from the levels to the algebraization -/
 
 /-- The lower-shriek extension of a composite is the composite of the extensions. -/
-theorem relocalizeHom_comp_eq (B : BigFppfSite.{u}) {T S : Scheme.{u}} (hT : B.Contains T)
+theorem relocalizeHom_comp_eq (B : BigFppfSite.{u}) {T S : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T)
     (hS : B.Contains S) (g : B.obj hT ⟶ B.obj hS) {X Y Z : AlgebraicSpaces B T hT} (φ : X ⟶ Y)
     (ψ : Y ⟶ Z) :
     Space.relocalizeHom B hT hS g (φ ≫ ψ) =
       Space.relocalizeHom B hT hS g φ ≫ Space.relocalizeHom B hT hS g ψ :=
-  ObjectProperty.hom_ext _ ((OverShriek.relocalizePresheafFunctor g).map_comp φ.hom ψ.hom)
+  ObjectProperty.hom_ext _ ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map_comp φ.hom ψ.hom)
 
 section Levels
 
 variable {ξ : FormalObject B S hS (cartesianProperFlatProjection B S hS)}
-  {hA : B.Contains (Spec (.of ξ.base.R))} {Y : AlgebraicSpaces B (Spec (.of ξ.base.R)) hA}
+  {hA : B.Contains (AlgebraicGeometry.Spec (.of ξ.base.R))} {Y : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of ξ.base.R)) hA}
   {fY : Y ⟶ schemeSpace (baseObject ξ.base.R B hA)}
   (e : ∀ n, Space.relocalizeSpace B hA hS (formalBaseHom hS ξ.base hA)
       (adicFibreSpaceOf ξ.base.R (maximalIdeal ξ.base.R) B hA Y fY n) ≅ (ξ.level n).obj.obj.left)
@@ -132,12 +134,12 @@ section Predeformation
 
 attribute [local instance] PredeformationConstruction.category
 
-variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S)
+variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S)
   (x₀ : CartesianProperFlatSpaces B S hS)
   (hx₀ : (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion).obj x₀ =
-    Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
-  (hfinite : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) ∧
-    QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+    Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+  (hfinite : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) ∧
+    AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
   (η : Deformation.FormalObject (predeformationCategory iΛ
     (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion) x₀ hx₀).projection)
 
@@ -163,7 +165,7 @@ theorem arrow_comp_eq_arrow_zero_comp {T : AlgebraicSpaces B S hS}
 
 /-- The residue map of the first adic truncation `R / 𝔪` of a complete local algebra is
 bijective. -/
-theorem _root_.Deformation.Artin.residueMap_obj_zero_bijective
+theorem _root_.Stacks.Deformation.Artin.residueMap_obj_zero_bijective
     (R : Deformation.CompleteLocalAlgCat.{u, u, u} Λ k) :
     Function.Bijective (residueMap (Deformation.AdicTruncation.obj R 0)) := by
   refine ⟨fun x y hxy => ?_, fun z => ?_⟩
@@ -244,3 +246,4 @@ end Predeformation
 end AlgebraicGeometry
 
 end
+end Stacks

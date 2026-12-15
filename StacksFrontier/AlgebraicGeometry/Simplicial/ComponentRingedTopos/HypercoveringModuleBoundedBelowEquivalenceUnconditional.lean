@@ -88,7 +88,7 @@ universe u
 
 namespace CategoryTheory.SimplicialSiteSituation
 
-variable (S : SimplicialSiteSituation.{u}) (O : Sheaf S.totalTopology CommRingCat.{u})
+variable (S : Stacks.CategoryTheory.SimplicialSiteSituation.{u}) (O : Sheaf S.totalTopology CommRingCat.{u})
 
 /-- **The two spellings of the cartesian condition of Stacks 07TF (2) agree.** A sheaf of
 `O`-modules on the total site has invertible transitions through the component 2-morphism
@@ -96,9 +96,9 @@ variable (S : SimplicialSiteSituation.{u}) (O : Sheaf S.totalTopology CommRingCa
 (`IsCartesianModule`): the two transitions differ by the identifications of the two
 presentations of restriction to a component, by
 `CategoryTheory.SimplicialSiteSituation.moduleFiberTransition_comp_restrictionIso`. -/
-theorem isModuleFiberTransitionIso_iff_isCartesianModule
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.isModuleFiberTransitionIso_iff_isCartesianModule
     (M : SheafOfModules.{u} (S.totalRingSheaf O)) :
-    S.IsModuleFiberTransitionIso O M ↔ IsCartesianModule S O M := by
+    S.IsModuleFiberTransitionIso O M ↔ Stacks.CategoryTheory.SimplicialSiteSituation.IsCartesianModule S O M := by
   refine ⟨fun h m n φ ↦ ?_, fun h m n φ ↦ ?_⟩
   · have := h φ
     exact S.isIso_fiberTransitionModules_of_isIso_moduleFiberTransition O φ M
@@ -113,12 +113,12 @@ theorem isModuleFiberTransitionIso_iff_isCartesianModule
     exact (isIso_comp_right_iff _ e₂.hom).1 ((isIso_comp_left_iff e₁.hom _).1 h₁)
 
 /-- The two spellings of the cartesian condition on sheaves of modules are the same class. -/
-theorem isModuleFiberTransitionIso_eq_isCartesianModule :
-    S.IsModuleFiberTransitionIso O = IsCartesianModule S O :=
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.isModuleFiberTransitionIso_eq_isCartesianModule :
+    S.IsModuleFiberTransitionIso O = Stacks.CategoryTheory.SimplicialSiteSituation.IsCartesianModule S O :=
   funext fun M ↦ propext (S.isModuleFiberTransitionIso_iff_isCartesianModule O M)
 
-attribute [local instance] hasSheafifyTotalModule wEqualsLocallyBijectiveTotalModule
-  hasSheafifyComponentModule wEqualsLocallyBijectiveComponentModule
+attribute [local instance] Stacks.CategoryTheory.SimplicialSiteSituation.hasSheafifyTotalModule Stacks.CategoryTheory.SimplicialSiteSituation.wEqualsLocallyBijectiveTotalModule
+  Stacks.CategoryTheory.SimplicialSiteSituation.hasSheafifyComponentModule Stacks.CategoryTheory.SimplicialSiteSituation.wEqualsLocallyBijectiveComponentModule
 
 /-- **Over a cartesian structure sheaf, the cartesian modules form a weak Serre subcategory of
 `Mod(O)`.** If the underlying sheaf of sets of `O` is cartesian, the structure maps of the
@@ -127,20 +127,20 @@ transition morphisms of ringed topoi are invertible
 pullback of modules along each face transition is left exact, which is the hypothesis in which
 this library's Stacks 0D7J (2), `isCartesianModule_isWeakSerreClass`, takes the flatness of the
 faces. -/
-theorem isModuleFiberTransitionIso_isWeakSerreClass
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.isModuleFiberTransitionIso_isWeakSerreClass
     (hO : S.IsCartesianSheaf ((sheafCompose S.totalTopology (forget CommRingCat.{u})).obj O)) :
-    ObjectProperty.IsWeakSerreClass (S.IsModuleFiberTransitionIso O) := by
+    Stacks.CategoryTheory.ObjectProperty.IsWeakSerreClass (S.IsModuleFiberTransitionIso O) := by
   rw [S.isModuleFiberTransitionIso_eq_isCartesianModule O]
   refine S.isCartesianModule_isWeakSerreClass O fun k i ↦ ?_
   have := S.isIso_transitionRingedToposHom_fSharpInverseImage O hO (SimplexCategory.δ i)
-  exact RingedToposHom.pullbackModules_preservesFiniteLimits_of_isIso_fSharp
+  exact Stacks.AlgebraicGeometry.RingedToposHom.pullbackModules_preservesFiniteLimits_of_isIso_fSharp
     (S.transitionRingedToposHom O (SimplexCategory.δ i))
 
 end CategoryTheory.SimplicialSiteSituation
 
 namespace Stacks.CategoryTheory.Hypercovering
 
-open CategoryTheory.SimplicialSiteSituation CategoryTheory.SimplicialSemiRepresentable
+open _root_.CategoryTheory.SimplicialSiteSituation CategoryTheory.SimplicialSemiRepresentable
 
 variable {C : Type u} [SmallCategory C] [HasEqualizers C] [HasPullbacks C] (J : Pretopology C)
   (H : HypercoveringOfTerminal.{u, u} J) (OC : Sheaf J.toGrothendieck CommRingCat.{u})
@@ -156,30 +156,30 @@ attribute [local instance] isClosedUnderIsomorphisms_hypercoveringCartesianModul
 subcategory of `Mod(O)`**, the observation with which the proof of Stacks 0DA2 opens: Stacks
 0D7J (2), whose hypothesis holds because `O = a⁻¹O_C` is cartesian (Stacks 0D9W). -/
 theorem isWeakSerreClass_hypercoveringCartesianModules :
-    (hypercoveringCartesianModules J H OC).IsWeakSerreClass :=
+    (ObjectProperty.IsWeakSerreClass (hypercoveringCartesianModules J H OC)) :=
   (hypercoveringSituation J H).isModuleFiberTransitionIso_isWeakSerreClass _
-    (RingedAugmentation.isCartesianSheaf_underlyingO (hypercoveringRingedAugmentation J H OC))
+    (CategoryTheory.SimplicialSiteSituation.RingedAugmentation.isCartesianSheaf_underlyingO (hypercoveringRingedAugmentation J H OC))
 
 /-- **Stacks 0D8E (1), essential image, at the spelling `hypercoveringSituation J H`**: every
 cartesian sheaf of sets on the total site of a hypercovering is an inverse image `a⁻¹F`. -/
 theorem essImage_hypercoveringTotalInverseImage_of_isCartesianSheaf :
     ∀ E : Sheaf (hypercoveringSituation J H).totalTopology (Type u),
       (hypercoveringSituation J H).IsCartesianSheaf E →
-      (Augmentation.totalMorphismOfTopoi (hypercoveringSituation J H) (Cat.of C) J.toGrothendieck
+      (CategoryTheory.SimplicialSiteSituation.Augmentation.totalMorphismOfTopoi (hypercoveringSituation J H) (Cat.of C) J.toGrothendieck
         (hypercoveringAugmentation J H)).inverseImage.essImage E :=
   essImage_situationTotalInverseImage_of_isCartesianSheaf J H
 
 /-- **Stacks 0D8E (1), fullness, at the spelling `hypercoveringSituation J H`**: the inverse
 image `a⁻¹` of sheaves of sets along the augmentation of a hypercovering is full. -/
 theorem full_hypercoveringTotalInverseImage :
-    (Augmentation.totalMorphismOfTopoi (hypercoveringSituation J H) (Cat.of C)
+    (CategoryTheory.SimplicialSiteSituation.Augmentation.totalMorphismOfTopoi (hypercoveringSituation J H) (Cat.of C)
       J.toGrothendieck (hypercoveringAugmentation J H)).inverseImage.Full :=
   full_situationTotalInverseImage J H
 
 /-- **Stacks 0D8E (1), faithfulness, at the spelling `hypercoveringSituation J H`**: the inverse
 image `a⁻¹` of sheaves of sets along the augmentation of a hypercovering is faithful. -/
 theorem faithful_hypercoveringTotalInverseImage :
-    (Augmentation.totalMorphismOfTopoi (hypercoveringSituation J H) (Cat.of C)
+    (CategoryTheory.SimplicialSiteSituation.Augmentation.totalMorphismOfTopoi (hypercoveringSituation J H) (Cat.of C)
       J.toGrothendieck (hypercoveringAugmentation J H)).inverseImage.Faithful :=
   faithful_situationTotalInverseImage J H
 
@@ -195,7 +195,7 @@ theorem essImage_pullbackModules_of_hypercoveringCartesianModules :
           (hypercoveringRingedAugmentation J H OC).O)
         (Y := (hypercoveringRingedAugmentation J H OC).augmentationRingedTopos)
         (hypercoveringRingedAugmentation J H OC).totalRingedHom.toModulesHom).essImage M :=
-  fun _ hM ↦ RingedAugmentation.essImage_pullbackModules_of_isCartesianModule
+  fun _ hM ↦ CategoryTheory.SimplicialSiteSituation.RingedAugmentation.essImage_pullbackModules_of_isCartesianModule
     (hypercoveringRingedAugmentation J H OC) (full_hypercoveringTotalInverseImage J H)
     (faithful_hypercoveringTotalInverseImage J H)
     (essImage_hypercoveringTotalInverseImage_of_isCartesianSheaf J H) hM
@@ -230,7 +230,7 @@ bounded below objects of `D(O_C)`, and `D⁺_𝒜(O)` that of bounded below obje
 whose cohomology modules are cartesian. Nothing is assumed beyond the hypotheses of the source. -/
 @[stacks 0DA2 "cartesian O-modules are weak Serre; La^* : D⁺(O_C) ≌ D⁺_𝒜(O), inverse Ra_*"]
 theorem exists_derivedPullbackEquivalence_hypercoveringOfTerminal :
-    (hypercoveringCartesianModules J H OC).IsWeakSerreClass ∧
+    (ObjectProperty.IsWeakSerreClass (hypercoveringCartesianModules J H OC)) ∧
       ∃ e : (AlgebraicGeometry.RingedToposHom.derivedPlusTarget
           (Y := (hypercoveringRingedAugmentation J H OC).augmentationRingedTopos)).FullSubcategory ≌
         (AlgebraicGeometry.RingedToposHom.derivedPlusProperty

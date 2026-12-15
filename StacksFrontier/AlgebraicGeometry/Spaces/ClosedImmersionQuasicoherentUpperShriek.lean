@@ -38,15 +38,17 @@ functor of Stacks 04CJ, part (3).
 * [Stacks Project, Tag 04CK](https://stacks.math.columbia.edu/tag/04CK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z X : AlgebraicSpaces B S hS}
 
 /-- **Stacks 04CL.**  Let `S` be a scheme and let `i : Z ⟶ X` be a closed immersion of algebraic
@@ -82,3 +84,4 @@ def quasicoherentDirectImageAdjunction (i : Z ⟶ X) (hi : IsClosedImmersion B S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

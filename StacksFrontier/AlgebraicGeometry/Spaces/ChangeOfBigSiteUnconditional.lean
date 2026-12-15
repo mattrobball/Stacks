@@ -86,9 +86,10 @@ quotient-stack construction, neither of which is a consequence of the statements
 * [Stacks Project, Tag 02W8](https://stacks.math.columbia.edu/tag/02W8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -240,3 +241,4 @@ theorem mem_essentialImage_changeBigSite_iff
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -29,11 +29,13 @@ two extended orders agree.
 * [Stacks Project, Tag 02MD](https://stacks.math.columbia.edu/tag/02MD)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped nonZeroDivisors
 
 namespace Ring
+open scoped _root_.Ring
 
 variable {R R' : Type*} [CommRing R] [CommRing R'] (σ : R ≃+* R')
 
@@ -44,11 +46,11 @@ theorem mem_nonZeroDivisors_ringEquiv_iff {r : R} : σ r ∈ R'⁰ ↔ r ∈ R�
 
 /-- The `ℤᵐ⁰`-valued order of vanishing is invariant under ring isomorphisms. -/
 theorem ordMonoidWithZeroHom_ringEquiv [Nontrivial R] [Nontrivial R'] (r : R) :
-    ordMonoidWithZeroHom R' (σ r) = ordMonoidWithZeroHom R r := by
+    Ring.ordMonoidWithZeroHom R' (σ r) = Ring.ordMonoidWithZeroHom R r := by
   by_cases hr : r ∈ R⁰
-  · rw [ordMonoidWithZeroHom_eq_ord hr,
-      ordMonoidWithZeroHom_eq_ord ((mem_nonZeroDivisors_ringEquiv_iff σ).2 hr), ← ord_ringEquiv]
-  · simp only [ordMonoidWithZeroHom, MonoidWithZeroHom.coe_mk, ZeroHom.coe_mk,
+  · rw [Ring.ordMonoidWithZeroHom_eq_ord hr,
+      Ring.ordMonoidWithZeroHom_eq_ord ((mem_nonZeroDivisors_ringEquiv_iff σ).2 hr), ← ord_ringEquiv]
+  · simp only [Ring.ordMonoidWithZeroHom, MonoidWithZeroHom.coe_mk, ZeroHom.coe_mk,
       mem_nonZeroDivisors_ringEquiv_iff, hr, ↓reduceIte]
 
 variable [IsNoetherianRing R] [Ring.KrullDimLE 1 R] [Nontrivial R]
@@ -63,8 +65,8 @@ noncomputable abbrev totalFracRingEquiv : K ≃+* K' :=
 
 /-- Clearing denominators: `ord (a / b) * ord b = ord a`. -/
 private theorem ordTotalFrac_mk'_mul_ord (a : R) (b : R⁰) :
-    ordTotalFrac R (IsLocalization.mk' K a b) * ordMonoidWithZeroHom R (b : R) =
-      ordMonoidWithZeroHom R a := by
+    ordTotalFrac R (IsLocalization.mk' K a b) * Ring.ordMonoidWithZeroHom R (b : R) =
+      Ring.ordMonoidWithZeroHom R a := by
   rw [← ordTotalFrac_algebraMap R (K := K), ← ordTotalFrac_algebraMap R (K := K), ← map_mul,
     IsLocalization.mk'_spec]
 
@@ -72,7 +74,7 @@ private theorem ordTotalFrac_mk'_mul_ord (a : R) (b : R⁰) :
 theorem ordTotalFrac_ringEquiv (k : K) :
     ordTotalFrac R' (totalFracRingEquiv σ (K := K) (K' := K') k) = ordTotalFrac R k := by
   obtain ⟨⟨a, b⟩, rfl⟩ := IsLocalization.mk'_surjective R⁰ k
-  have hb : ordMonoidWithZeroHom R (b : R) ≠ 0 := by
+  have hb : Ring.ordMonoidWithZeroHom R (b : R) ≠ 0 := by
     rw [← ordTotalFrac_algebraMap R (K := K)]
     exact ((IsLocalization.map_units K b).map (ordTotalFrac R (K := K))).ne_zero
   have h₁ := ordTotalFrac_mk'_mul_ord (K := K) a b
@@ -96,3 +98,4 @@ theorem ordTotalFracInt_ringEquiv (k : K) (hk : IsUnit k)
 end Ring
 
 end
+end Stacks

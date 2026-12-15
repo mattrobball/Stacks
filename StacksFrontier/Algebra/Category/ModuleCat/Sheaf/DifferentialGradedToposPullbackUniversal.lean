@@ -56,14 +56,16 @@ on a small site live.
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory MonoidalCategory CategoryTheory.Sheaf
+open _root_.CategoryTheory MonoidalCategory _root_.CategoryTheory.Sheaf
 open Stacks.Sheaves.RingedToposModules
 
 universe w v₁ u₁ v₂ u₂
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 section Universal
 
@@ -86,7 +88,7 @@ variable (f : RingedToposHom X Y)
 spelling of the two sheaves of rings; it is `Stacks.Sheaves.RingedToposModules.pullbackModules`. -/
 @[elab_without_expected_type]
 noncomputable def toposInverseImageModules :
-    SheafOfModules.{w} (toRingCat Y.J Y.O) ⥤ SheafOfModules.{w} (toRingCat X.J X.O) :=
+    SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat Y.J Y.O) ⥤ SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat X.J X.O) :=
   f.pullbackModules
 
 /-- The pullback of sheaves of modules along a morphism of ringed topoi is additive. -/
@@ -110,12 +112,12 @@ instance toposInverseImageAdjunction_isMonoidal :
     (toposInverseImageAdjunction f).IsMonoidal :=
   (toposInverseImageAdjunction f).instIsMonoidal
 
-variable (A : DifferentialGradedAlgebra.{w, w} (toRingCat Y.J Y.O))
+variable (A : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat Y.J Y.O))
 
 /-- **The pullback `f^*A` of a sheaf of differential graded algebras**, the transport of `A` along
 the monoidal pullback of sheaves of modules. -/
 @[elab_without_expected_type]
-noncomputable abbrev toposPullbackAlgebra : DifferentialGradedAlgebra.{w, w} (toRingCat X.J X.O) :=
+noncomputable abbrev toposPullbackAlgebra : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat X.J X.O) :=
   DifferentialGradedAlgebra.transport (toposInverseImageModules f)
     (Stacks.SheafOfModules.TensorEncodings.isSheaf_structureRingPresheaf Y.O)
     (Stacks.SheafOfModules.TensorEncodings.isSheaf_structureRingPresheaf X.O) A
@@ -158,7 +160,7 @@ noncomputable def toposPullbackCorepresentableBy (P : DifferentialGradedModule.{
   transportCorepresentableBy (toposInverseImageAdjunction f) _ _ P
 
 /-- **The adjoint transpose of a homomorphism `φ : f^*A ⟶ B` is the unit followed by `f_*φ`.** -/
-theorem transportHomForward_eq_comp {B : DifferentialGradedAlgebra.{w, w} (toRingCat X.J X.O)}
+theorem transportHomForward_eq_comp {B : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
     (φ : toposPullbackAlgebra f A ⟶ B) :
     DifferentialGradedAlgebra.transportHomForward (toposInverseImageAdjunction f)
         (Stacks.SheafOfModules.TensorEncodings.isSheaf_structureRingPresheaf X.O)
@@ -185,15 +187,15 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
-variable {L : SheafOfModules.{w} (toRingCat K Psharp) ⥤ SheafOfModules.{w} (toRingCat J Osharp)}
-  {G : SheafOfModules.{w} (toRingCat J Osharp) ⥤ SheafOfModules.{w} (toRingCat K Psharp)}
+variable {L : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat K Psharp) ⥤ SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
+  {G : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) ⥤ SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat K Psharp)}
   (adj : L ⊣ G) [L.Monoidal] [G.LaxMonoidal] [adj.IsMonoidal] [L.Additive] [G.Additive]
   (hO : Presheaf.IsSheaf J
     (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf Osharp.obj))
   (hP : Presheaf.IsSheaf K
     (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf Psharp.obj))
-  {A : DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)}
-  {B : DifferentialGradedAlgebra.{w, w} (toRingCat K Psharp)}
+  {A : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
+  {B : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat K Psharp)}
 
 /-- **A homomorphism `L(B) ⟶ A` whose adjoint transpose is unital is unital.** -/
 theorem isUnital_of_isUnital_transportHomForward
@@ -207,9 +209,9 @@ theorem isUnital_of_isUnital_transportHomForward
   have eG : GradedAlgebra.oneHom (DifferentialGradedAlgebra.transport G hO hP A).toGradedAlgebra =
       Stacks.MonoidalGraded.mapOne G (GradedAlgebra.oneHom A.toGradedAlgebra) :=
     GradedAlgebra.oneHom_transport G A.toGradedAlgebra hO hP
-  let oneA : 𝟙_ (SheafOfModules.{w} (toRingCat J Osharp)) ⟶ A.complex.X 0 :=
+  let oneA : 𝟙_ (SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) ⟶ A.complex.X 0 :=
     GradedAlgebra.oneHom A.toGradedAlgebra
-  let oneB : 𝟙_ (SheafOfModules.{w} (toRingCat K Psharp)) ⟶ B.complex.X 0 :=
+  let oneB : 𝟙_ (SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat K Psharp)) ⟶ B.complex.X 0 :=
     GradedAlgebra.oneHom B.toGradedAlgebra
   have e1 : oneB ≫ adj.homEquiv _ _ (φ.toHomologicalComplex.f 0) =
       adj.homEquiv _ _ (L.map oneB ≫ φ.toHomologicalComplex.f 0) :=
@@ -245,8 +247,8 @@ variable {Y : AlgebraicGeometry.RingedSite.{u₂, v₂, max u₁ v₁}}
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
 variable (f : RingedToposHom X Y)
-  {A : DifferentialGradedAlgebra.{max u₁ v₁, max u₁ v₁} (toRingCat Y.J Y.O)}
-  {B : DifferentialGradedAlgebra.{max u₁ v₁, max u₁ v₁} (toRingCat X.J X.O)}
+  {A : DifferentialGradedAlgebra.{max u₁ v₁, max u₁ v₁} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
+  {B : DifferentialGradedAlgebra.{max u₁ v₁, max u₁ v₁} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
   (ψ : A ⟶ toposPushforwardAlgebra (toposDirectImageModules f) B) (hψ : ψ.IsUnital)
 
 /-- The adjoint transpose `f^*A ⟶ B` of `ψ : A ⟶ f_*B`. -/
@@ -345,3 +347,4 @@ end BaseChange
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

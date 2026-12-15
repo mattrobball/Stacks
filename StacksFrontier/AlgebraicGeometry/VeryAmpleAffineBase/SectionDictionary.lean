@@ -72,13 +72,13 @@ abbrev pullbackTwistOne : X.Modules :=
 /-- The global section of `α⁎𝒪(1)` attached to a degree-one element of `A`: the inverse image
 along `α` of the global section of `𝒪(1)` of [Stacks, Tag 01MP]. -/
 def coordSection (y : 𝒜 1) : Γ(pullbackTwistOne 𝒜 α, ⊤) :=
-  pullbackSectionHom α (O1 𝒜) ⊤ ⊤ (by simp) (degreeSection 𝒜 1 y)
+  AlgebraicGeometry.pullbackSectionHom α (O1 𝒜) ⊤ ⊤ (by simp) (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 1 y)
 
 /-- The degree-one section of `p`, restricted to the standard open `D₊(q)`. -/
 def coordSectionOn (q : A) (p : 𝒜 1) :
     Γ(O1 𝒜, AlgebraicGeometry.Proj.basicOpen 𝒜 q) :=
   (O1 𝒜).val.map (homOfLE (le_top (a := AlgebraicGeometry.Proj.basicOpen 𝒜 q))).op
-    (degreeSection 𝒜 1 p)
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 1 p)
 
 /-- The degree-zero fraction `p / q` of `A_{(q)}`, for `p` and `q` homogeneous of degree one. -/
 def awayCoord {q : A} (hq : q ∈ 𝒜 1) (p : 𝒜 1) : Away 𝒜 q :=
@@ -106,12 +106,12 @@ degree-one section of `y` read over `D₊(q)`. -/
 theorem resM_coordSection {q : A} {W : X.Opens}
     (hle : W ≤ α ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 q) (y : 𝒜 1) :
     resM (le_top : W ≤ ⊤) (coordSection 𝒜 α y) =
-      pullbackSectionHom α (O1 𝒜) (AlgebraicGeometry.Proj.basicOpen 𝒜 q) W hle
+      AlgebraicGeometry.pullbackSectionHom α (O1 𝒜) (AlgebraicGeometry.Proj.basicOpen 𝒜 q) W hle
         (coordSectionOn 𝒜 q y) := by
   rw [coordSectionOn, AlgebraicGeometry.pullbackSectionHom_map α (O1 𝒜) ⊤
-    (AlgebraicGeometry.Proj.basicOpen 𝒜 q) le_top W hle (by simp) (degreeSection 𝒜 1 y)]
+    (AlgebraicGeometry.Proj.basicOpen 𝒜 q) le_top W hle (by simp) (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 1 y)]
   exact Stacks.AlgebraicGeometry.ProjChartRatioPullback.map_pullbackSectionHom α
-    (O1 𝒜) ⊤ ⊤ W (homOfLE le_top) (by simp) (by simp) (degreeSection 𝒜 1 y)
+    (O1 𝒜) ⊤ ⊤ W (homOfLE le_top) (by simp) (by simp) (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 1 y)
 
 /-- `(α⁎p)|_W = α^♯(p/q) · (α⁎q)|_W` on any open `W` inside `α⁻¹(D₊(q))`. -/
 theorem resM_coordSection_eq_smul {q : A} (hq : q ∈ 𝒜 1) {W : X.Opens}
@@ -145,7 +145,7 @@ theorem resO_ratio_eq_pullbackAwayCoord {ι : Type*} (e : pullbackTwistOne 𝒜 
     (i k : ι) {W : X.Opens} (hW : W ≤ nvCover s i)
     (hle : W ≤ α ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 (y i : A)) :
     resO hW (ratio s i k) = pullbackAwayCoord 𝒜 α (y i).property hle (y k) := by
-  refine (eq_of_smul_eq_smul (s i) hW ?_).symm
+  refine (ProjectiveFromSections.eq_of_smul_eq_smul (s i) hW ?_).symm
   rw [resO_ratio_smul s hW k]
   have h : ∀ j, resT W (s j) = e.hom.app W (resM (le_top : W ≤ ⊤) (coordSection 𝒜 α (y j))) :=
     fun j => by rw [hs j]; exact resM_app e.hom _ W

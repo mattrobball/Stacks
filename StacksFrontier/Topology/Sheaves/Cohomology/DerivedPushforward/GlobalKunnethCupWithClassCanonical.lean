@@ -94,7 +94,7 @@ construction, and it is the unique constraint with this property
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedSectionsLeftAdjoint
 open Stacks.Cohomology.DerivedSectionsOnAPoint
@@ -149,7 +149,7 @@ the source uses: the associativity constraint of Tag 0FPB on the one-point ringe
 def baseAssociator (P Q Z : DerivedCategory (ModuleCat.{u} (baseRing S))) :
     ((tensorBase S).obj (((tensorBase S).obj P).obj Q)).obj Z ⟶
       ((tensorBase S).obj P).obj (((tensorBase S).obj Q).obj Z) :=
-  transportedAssociator (baseToPointFullyFaithful S) (Functor.uncurry.obj (tensorBase S))
+  CategoryTheory.transportedAssociator (baseToPointFullyFaithful S) (Functor.uncurry.obj (tensorBase S))
     (Functor.uncurry.obj (derivedTensorProductFunctor (basePoint S).sheaf))
     (baseTensorComparisonIso S) (derivedAssociator (basePoint S)) P Q Z
 
@@ -162,23 +162,23 @@ theorem baseAssociator_naturality
       baseAssociator S P Q Z ≫
         (Functor.uncurry.obj (tensorBase S)).map
           (k ×ₘ (Functor.uncurry.obj (tensorBase S)).map (l ×ₘ m)) :=
-  transportedAssociator_naturality (baseToPointFullyFaithful S) _ _ _ _
+  CategoryTheory.transportedAssociator_naturality (baseToPointFullyFaithful S) _ _ _ _
     (fun u v w => derivedAssociator_naturality (basePoint S) u v w) k l m
 
 /-- The tensor comparison of the one-point identification is compatible with the associativity
 constraints. -/
 theorem comparisonAssociative_baseTensorComparison :
-    ComparisonAssociative (Functor.uncurry.obj (tensorBase S))
+    CategoryTheory.ComparisonAssociative (Functor.uncurry.obj (tensorBase S))
       (Functor.uncurry.obj (derivedTensorProductFunctor (basePoint S).sheaf))
       (baseTensorComparison S) (baseAssociator S) (derivedAssociator (basePoint S)) :=
-  comparisonAssociative_transportedAssociator (baseToPointFullyFaithful S) _ _
+  CategoryTheory.comparisonAssociative_transportedAssociator (baseToPointFullyFaithful S) _ _
     (baseTensorComparisonIso S) _
 
 /-- **The canonical one-point comparison is associative**: the comparison
 `L(x ⊗^𝐋_A y) ⟶ Lx ⊗^𝐋_{𝒪_S} Ly` of the left adjoint of `RΓ(S, -)` carries the associativity
 constraint over `A` to that of Tag 0FPB on `D(𝒪_S)`. -/
 theorem comparisonAssociative_onePointComparisonCanonical :
-    ComparisonAssociative (L := (onePointComparisonCanonical S).pullback)
+    CategoryTheory.ComparisonAssociative (L := (onePointComparisonCanonical S).pullback)
       (Functor.uncurry.obj (tensorBase S))
       (Functor.uncurry.obj (derivedTensorProductFunctor S.sheaf))
       (onePointComparisonCanonical S).tensorComparison (baseAssociator S)
@@ -206,7 +206,7 @@ def sectionsOverBaseComparison (c : V ⟶ S) : SectionsOverBaseComparison c wher
 
 /-- The comparison of `sectionsOverBaseComparison c` is associative. -/
 theorem comparisonAssociative_sectionsOverBaseComparison (c : V ⟶ S) :
-    ComparisonAssociative (L := (sectionsOverBaseComparison c).pullback)
+    CategoryTheory.ComparisonAssociative (L := (sectionsOverBaseComparison c).pullback)
       (Functor.uncurry.obj (tensorBase S))
       (Functor.uncurry.obj (derivedTensorProductFunctor V.sheaf))
       (sectionsOverBaseComparison c).tensorComparison (baseAssociator S)

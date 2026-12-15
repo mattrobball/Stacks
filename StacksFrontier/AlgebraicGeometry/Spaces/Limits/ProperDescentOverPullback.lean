@@ -44,15 +44,17 @@ ring `A` below the cutoff, which need not meet that bound.
 * [Stacks Project, Tag 08K1](https://stacks.math.columbia.edu/tag/08K1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Base change of a morphism over a base, in two forms, for properness.** Let `f : X ⟶ Y` be
 a morphism of presheaves over `T` and `g : T' ⟶ T`. The base change
@@ -64,7 +66,7 @@ theorem isProper_overPullback_map_iff_isProper_pullbackLift
     IsProper B S hS ((Over.pullback g).map f).left ↔
       IsProper B S hS (pullback.lift (pullback.fst g X.hom) (pullback.snd g X.hom ≫ f.left)
         (by rw [pullback.condition, Category.assoc, Over.w f]) :
-          pullback g X.hom ⟶ pullback g Y.hom) := by
+          Limits.pullback g X.hom ⟶ Limits.pullback g Y.hom) := by
   have h : ((Over.pullback g).map f).left = (pullbackSymmetry X.hom g).hom ≫
       pullback.lift (pullback.fst g X.hom) (pullback.snd g X.hom ≫ f.left)
         (by rw [pullback.condition, Category.assoc, Over.w f]) ≫
@@ -94,7 +96,7 @@ The hypothesis `h08K1` is Stacks 08K1 for a situation of Stacks 084W,
 the situation with base `D`, distinguished stage `i` and morphism `f`; the limit of `D` is an
 algebraic space by Stacks 07SF under the convention
 (`AlgebraicGeometry.Space.isAlgebraicSpace_limit_of_chartLimitsInSite`). -/
-theorem exists_isProper_overPullback_map_of_chartLimitsInSite (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_isProper_overPullback_map_of_chartLimitsInSite (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (h08K1 : ∀ {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
       (D : MorphismDescentSituation B S hS hZ I),
       SiteContainsBaseChangeLimits B S hS D.base → IsProper B S hS D.mapLimit →
@@ -155,7 +157,7 @@ convention 07SD**. This is
 hypothesis `h08K1` discharged by Stacks 08K1 for a situation of Stacks 084W under the convention,
 `MorphismDescentSituation.exists_isProper_mapAt_of_siteContainsBaseChangeLimits`. -/
 theorem exists_isProper_overPullback_map_of_chartLimitsInSite_properInSite
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {J : Type u} [Preorder J] [IsDirected J (· ≤ ·)]
     (D : Jᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hconv : ∀ (i : Jᵒᵖ) (Z : BigAffineFppf B S hS)
@@ -185,3 +187,4 @@ theorem exists_isProper_overPullback_map_of_chartLimitsInSite_properInSite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -79,15 +79,17 @@ limit. The index `n` is fixed throughout: the statements are about a single stag
 * [Stacks Project, Tag 0CXU](https://stacks.math.columbia.edu/tag/0CXU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The closed subspace cut out by a square-zero closed immersion of the site.**  For a closed
 immersion `i : T ⟶ T'` of objects of the big fppf site whose kernel ideal squares to zero, the
@@ -239,3 +241,4 @@ theorem definingIdealSheafPullbackConormalIso_inv
 end AlgebraicGeometry.Space
 
 end
+end Stacks

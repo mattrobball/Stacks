@@ -35,6 +35,7 @@ on `R`-modules. This functor is exact, and the evaluation map `M → (M^∨)^∨
 * [Stacks Project, Tag 08WQ](https://stacks.math.columbia.edu/tag/08WQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -42,10 +43,11 @@ open CategoryTheory
 universe u v
 
 namespace CharacterModule
+open scoped _root_.CharacterModule
 
 /-- Character duality fixes the identity: `(id_M)^∨ = id_{M^∨}`. -/
 theorem dual_id (R : Type u) [CommRing R] (M : Type v) [AddCommGroup M] [Module R M] :
-    dual (LinearMap.id : M →ₗ[R] M) = LinearMap.id := by
+    _root_.CharacterModule.dual (LinearMap.id : M →ₗ[R] M) = LinearMap.id := by
   ext
   rfl
 
@@ -55,7 +57,7 @@ acting on a linear map by precomposition (`CharacterModule.dual`). -/
 noncomputable def dualFunctor (R : Type u) [CommRing R] :
     (ModuleCat.{u} R)ᵒᵖ ⥤ ModuleCat.{u} R where
   obj M := ModuleCat.of R (CharacterModule (M.unop : Type u))
-  map f := ModuleCat.ofHom (dual (ConcreteCategory.hom f.unop))
+  map f := ModuleCat.ofHom (_root_.CharacterModule.dual (ConcreteCategory.hom f.unop))
   map_id M := by
     apply ModuleCat.hom_ext
     ext c x
@@ -74,13 +76,13 @@ theorem dualFunctor_obj (R : Type u) [CommRing R] (M : (ModuleCat.{u} R)ᵒᵖ) 
 /-- `CharacterModule.dualFunctor` sends a linear map `f` to its dual `f^∨`. -/
 @[simp]
 theorem dualFunctor_map {R : Type u} [CommRing R] {M N : (ModuleCat.{u} R)ᵒᵖ} (f : M ⟶ N) :
-    (dualFunctor R).map f = ModuleCat.ofHom (dual f.unop.hom) :=
+    (dualFunctor R).map f = ModuleCat.ofHom (_root_.CharacterModule.dual f.unop.hom) :=
   rfl
 
 /-- On underlying linear maps, `CharacterModule.dualFunctor` acts by `CharacterModule.dual`,
 that is, by precomposition of characters. -/
 theorem dualFunctor_map_hom {R : Type u} [CommRing R] {M N : (ModuleCat.{u} R)ᵒᵖ}
-    (f : M ⟶ N) : ((dualFunctor R).map f).hom = dual f.unop.hom :=
+    (f : M ⟶ N) : ((dualFunctor R).map f).hom = _root_.CharacterModule.dual f.unop.hom :=
   rfl
 
 /-- Character duality is exact on linear maps: if `f` and `g` are exact then so are their
@@ -89,7 +91,7 @@ theorem dual_exact {R : Type u} [CommRing R]
     {A B C : Type u} [AddCommGroup A] [AddCommGroup B] [AddCommGroup C]
     [Module R A] [Module R B] [Module R C]
     (f : A →ₗ[R] B) (g : B →ₗ[R] C) (h : Function.Exact f g) :
-    Function.Exact (dual (R := R) g) (dual (R := R) f) := by
+    Function.Exact (_root_.CharacterModule.dual (R := R) g) (_root_.CharacterModule.dual (R := R) f) := by
   rw [LinearMap.exact_iff]
   apply le_antisymm
   · intro χ hχ
@@ -110,8 +112,8 @@ theorem dual_exact {R : Type u} [CommRing R]
     exact gr.liftOfRightInverse_comp_apply (Function.surjInv hgr)
       (Function.rightInverse_surjInv hgr) ⟨χ, hker⟩ b
   · rintro ψ ⟨χ, rfl⟩
-    rw [LinearMap.mem_ker, ← LinearMap.comp_apply, ← dual_comp, h.linearMap_comp_eq_zero,
-      dual_zero, LinearMap.zero_apply]
+    rw [LinearMap.mem_ker, ← LinearMap.comp_apply, ← _root_.CharacterModule.dual_comp, h.linearMap_comp_eq_zero,
+      _root_.CharacterModule.dual_zero, LinearMap.zero_apply]
 
 /-- The contravariant character-dual functor on modules over a commutative ring is exact. -/
 @[stacks 01DA]
@@ -140,7 +142,7 @@ module is injective. -/
 theorem eval_injective (M : Type u) [AddCommGroup M] :
     Function.Injective (AddMonoidHom.eval : M →+ CharacterModule (CharacterModule M)) :=
   (injective_iff_map_eq_zero _).mpr fun _ hx ↦
-    eq_zero_of_character_apply fun c ↦ DFunLike.congr_fun hx c
+    _root_.CharacterModule.eq_zero_of_character_apply fun c ↦ DFunLike.congr_fun hx c
 
 /-- The evaluation map `ev : M → (M^∨)^∨`, `x ↦ (φ ↦ φ x)`, as an `R`-linear map. -/
 noncomputable def evalₗ (R : Type u) [CommRing R] (M : Type v) [AddCommGroup M] [Module R M] :
@@ -164,10 +166,11 @@ theorem evalₗ_injective (R : Type u) [CommRing R] (M : Type v) [AddCommGroup M
 /-- Evaluation is natural: `ev_N ∘ f = (f^∨)^∨ ∘ ev_M` for a linear map `f : M → N`. -/
 theorem evalₗ_naturality {R : Type u} [CommRing R] {M N : Type v}
     [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] (f : M →ₗ[R] N) :
-    (evalₗ R N).comp f = (dual (dual f)).comp (evalₗ R M) := by
+    (evalₗ R N).comp f = (_root_.CharacterModule.dual (_root_.CharacterModule.dual f)).comp (evalₗ R M) := by
   ext x φ
   rfl
 
 end CharacterModule
 
 end
+end Stacks

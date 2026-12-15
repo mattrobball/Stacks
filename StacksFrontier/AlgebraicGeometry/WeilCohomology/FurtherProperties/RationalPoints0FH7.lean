@@ -42,7 +42,7 @@ theorem exists_finiteSeparable_rationalPointChowClass_sub_eq_zsmul_of_claim
     (hex : ∀ (K : Type u) [Field K] [IsAlgClosed K], CohomologyLocusDivisorExistence K)
     (hun : ∀ (K : Type u) [Field K] [IsAlgClosed K], CohomologyLocusDivisorUniqueness K)
     (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ (fieldChowSituation k).S) [Smooth f]
-    [GeometricallyIrreducible f] (hproj : IsProjectiveMorphism f)
+    [AlgebraicGeometry.GeometricallyIrreducible f] (hproj : AlgebraicGeometry.IsProjectiveMorphism f)
     (n : ℤ) (hn : IsUnit ((n : ℤ) : k)) (x x' : (fieldChowSituation k).S ⟶ X)
     (hx : x ≫ f = 𝟙 _) (hx' : x' ≫ f = 𝟙 _) :
     ∃ (K : Type u) (_ : Field K) (_ : Algebra k K) (_ : FiniteDimensional k K)
@@ -67,7 +67,7 @@ is divisible by `n` in `CH_0(X_K)`. -/
 @[stacks 0FH7]
 theorem exists_finiteSeparable_rationalPointChowClass_sub_eq_zsmul_of_isProjectiveMorphism
     (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ (fieldChowSituation k).S) [Smooth f]
-    [GeometricallyIrreducible f] (hproj : IsProjectiveMorphism f)
+    [AlgebraicGeometry.GeometricallyIrreducible f] (hproj : AlgebraicGeometry.IsProjectiveMorphism f)
     (n : ℤ) (hn : IsUnit ((n : ℤ) : k)) (x x' : (fieldChowSituation k).S ⟶ X)
     (hx : x ≫ f = 𝟙 _) (hx' : x' ≫ f = 𝟙 _) :
     ∃ (K : Type u) (_ : Field K) (_ : Algebra k K) (_ : FiniteDimensional k K)

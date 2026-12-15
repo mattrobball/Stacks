@@ -67,16 +67,18 @@ stated at the standard model.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄ u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C : Type u₁} [Category.{v₁} C] {C' : Type u₂} [Category.{v₂} C']
   {D : Type u₃} [Category.{v₃} D] {D' : Type u₄} [Category.{v₄} D']
@@ -110,7 +112,7 @@ noncomputable def rightAdjointIsoOfSquare (eR : C ≌ C') (eS : D ≌ D')
       _ ≅ (eS.inverse ⋙ Res) ⋙ 𝟭 _ :=
           Functor.isoWhiskerLeft (eS.inverse ⋙ Res) eR.unitIso.symm
       _ ≅ eS.inverse ⋙ Res := Functor.rightUnitor _
-  rightAdjointUniq ((adjP.comp eR.symm.toAdjunction).ofNatIsoLeft leftIso)
+  Adjunction.rightAdjointUniq ((adjP.comp eR.symm.toAdjunction).ofNatIsoLeft leftIso)
     (eS.symm.toAdjunction.comp adjRes)
 
 /-- **A functor conjugate to a left adjoint is a left adjoint, with the conjugate right adjoint.**
@@ -141,6 +143,7 @@ noncomputable def ofSquare (eR : C ≌ C') (eS : D ≌ D')
 end CategoryTheory.Adjunction
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The right adjoint of derived pushforward between affine schemes.** Let `φ : R ⟶ S` be a
 homomorphism of commutative rings. Suppose derived sheafification is an equivalence
@@ -154,23 +157,24 @@ This is the "hence" of [Stacks, Tag 0A9F]; see the implementation notes of this 
 attribute is attached. -/
 noncomputable def derivedTilde_comp_rightAdjointIso {R S : CommRingCat.{u}} (φ : R ⟶ S)
     [(derivedTilde R).IsEquivalence] [(derivedTilde S).IsEquivalence]
-    {P : (DerivedCategoryB.derivedCategoryB (A := (Spec S).Modules)
-        (SheafOfModules.isQuasicoherent (Spec S).ringCatSheaf)).FullSubcategory ⥤
-      (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-        (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory}
-    {a : (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-        (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory ⥤
-      (DerivedCategoryB.derivedCategoryB (A := (Spec S).Modules)
-        (SheafOfModules.isQuasicoherent (Spec S).ringCatSheaf)).FullSubcategory}
+    {P : (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec S).Modules)
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec S).ringCatSheaf)).FullSubcategory ⥤
+      (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).FullSubcategory}
+    {a : (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).FullSubcategory ⥤
+      (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec S).Modules)
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec S).ringCatSheaf)).FullSubcategory}
     (adjP : P ⊣ a)
     (hP : derivedTilde S ⋙ P ≅
       (ModuleCat.restrictScalars.{u} φ.hom).mapDerivedCategory ⋙ derivedTilde R)
     {RH : DerivedCategory (ModuleCat.{u} R) ⥤ DerivedCategory (ModuleCat.{u} S)}
     (adjRes : (ModuleCat.restrictScalars.{u} φ.hom).mapDerivedCategory ⊣ RH) :
     derivedTilde R ⋙ a ≅ RH ⋙ derivedTilde S :=
-  Adjunction.rightAdjointIsoOfSquare (derivedTilde R).asEquivalence
+  CategoryTheory.Adjunction.rightAdjointIsoOfSquare (derivedTilde R).asEquivalence
     (derivedTilde S).asEquivalence adjP adjRes hP
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -2,7 +2,9 @@ module
 
 public import StacksFrontier.AlgebraicGeometry.Spaces.PullbackIdealChartGeneration
 
+namespace Stacks
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 
 /-!
@@ -29,14 +31,15 @@ membership in an ideal of regular functions on an affine chart descends along an
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry.Space.C1573
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+open _root_.Stacks.AlgebraicGeometry.Space.C1573
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : yoneda.relativelyRepresentable f.hom)
   (I : (SheafOfModules.unit (smallEtaleRingSheaf B S hS X.obj X.property)).Submodule)
 
@@ -59,9 +62,9 @@ extension of `I(Q)` along `𝒪_X(Q) ⟶ 𝒪_Y(Q ×_X Y) ⟶ 𝒪_Y(V)`. -/
 theorem C1573.pullbackIdealSubsheaf_obj_of_isAffine
     (hI : IsCartesianOnAffineCharts (hF := X.property) I.toSheafOfModules)
     (Q : SmallEtale B S hS X.obj)
-    (hQ : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj Q))
+    (hQ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj Q))
     (V : SmallEtale B S hS Y.obj) (v : V ⟶ (smallBaseChange B S hS f hf).obj Q)
-    (hV : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj V)) :
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj V)) :
     chartSectionsIdeal B S hS Y (pullbackIdealSubsheaf B S hS f hf I) V =
       Ideal.map (chartSectionsRestrict B S hS Y v)
         (Ideal.map (chartIdealPullbackHom B S hS f hf Q) (chartSectionsIdeal B S hS X I Q)) := by
@@ -75,3 +78,4 @@ theorem C1573.pullbackIdealSubsheaf_obj_of_isAffine
 end AlgebraicGeometry.Space
 
 end
+end Stacks

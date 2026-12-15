@@ -62,9 +62,10 @@ functionals into its own vanishing, which is formal unramifiedness of the stalk 
 * [Stacks Project, Tag 02G4](https://stacks.math.columbia.edu/tag/02G4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TensorProduct
+open _root_.CategoryTheory _root_.TensorProduct
 
 universe u v
 
@@ -91,18 +92,19 @@ private theorem subsingleton_linearMap_residueField_iff {A : Type u} [CommRing A
     IsLocalRing.subsingleton_tensorProduct]
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The relative tangent space at a point detects unramifiedness there.** For a morphism
 locally of finite type, the tangent vectors of `X` over `S` at `x` are the functionals on the
 stalk of relative differentials, which is a finite module over the local ring at `x`; so they
 all vanish exactly when that stalk does, that is, exactly when `f` is unramified at `x`. -/
-theorem subsingleton_dottedTangentArrow_iff_unramifiedAt {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (x : X) :
+theorem subsingleton_dottedTangentArrow_iff_unramifiedAt {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) :
     Subsingleton (DottedTangentArrow f x) ↔ UnramifiedAt f x := by
   classical
   have hess : Algebra.EssFiniteType (ToType (S.presheaf.stalk (f.base x)))
       (ToType (X.presheaf.stalk x)) :=
-    RingHom.essFiniteType_algebraMap.mpr (LocallyOfFiniteType.stalkMap f x)
+    RingHom.essFiniteType_algebraMap.mpr (AlgebraicGeometry.LocallyOfFiniteType.stalkMap f x)
   have e1 : DottedTangentArrow f x ≃
       Derivation (S.presheaf.stalk (f.base x)) (X.presheaf.stalk x) (X.residueField x) :=
     ((dottedDerivationLinearEquiv f x).trans (tangentDerivationsEquiv f x)).toEquiv
@@ -117,7 +119,7 @@ theorem subsingleton_dottedTangentArrow_iff_unramifiedAt {X S : Scheme.{u}} (f :
 
 section Kernel
 
-variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (p : X ⟶ S) (q : Y ⟶ S) (x : X)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (p : X ⟶ S) (q : Y ⟶ S) (x : X)
 
 /-- The dual-number base point at `x` of `X` over `Y`, read in `S`, is the dual-number base
 point at `x` of `X` over `S`. -/
@@ -125,10 +127,10 @@ lemma dualNumberBasePoint_comp (h : f ≫ q = p) :
     dualNumberBasePoint f x ≫ q = dualNumberBasePoint p x := by
   dsimp only [dualNumberBasePoint]
   simp only [Category.assoc]
-  rw [← Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField q (f.base x)]
-  simp only [← Spec.map_comp_assoc]
+  rw [← AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField q (f.base x)]
+  simp only [← AlgebraicGeometry.Spec.map_comp_assoc]
   rw [← h]
-  simp only [Scheme.residueFieldMap_comp]
+  simp only [AlgebraicGeometry.Scheme.residueFieldMap_comp]
   rfl
 
 /-- A tangent vector of `X` over `Y` at `x` is in particular a tangent vector of `X` over `S`
@@ -157,10 +159,10 @@ lemma tangentMap_eq_zero_iff (h : f ≫ q = p) [IsIso (f.residueFieldMap x)]
       TrivSqZeroExt.snd (α w) = (inv (f.residueFieldMap x)).hom (TrivSqZeroExt.snd w) := by
     cases w with
     | mk c d => rfl
-  have hbase : Spec.map (CommRingCat.ofHom α.toRingHom) ≫ dualNumberBasePoint f x =
+  have hbase : AlgebraicGeometry.Spec.map (CommRingCat.ofHom α.toRingHom) ≫ dualNumberBasePoint f x =
       dualNumberToBase (Y.residueField (f.base x)) ≫ Y.fromSpecResidueField (f.base x) := by
     dsimp only [dualNumberBasePoint, dualNumberToBase]
-    rw [← Spec.map_comp_assoc, ← Spec.map_comp_assoc]
+    rw [← AlgebraicGeometry.Spec.map_comp_assoc, ← AlgebraicGeometry.Spec.map_comp_assoc]
     congr 2
     refine CommRingCat.hom_ext (RingHom.ext fun z => ?_)
     refine TrivSqZeroExt.ext ?_ ?_
@@ -175,15 +177,15 @@ lemma tangentMap_eq_zero_iff (h : f ≫ q = p) [IsIso (f.residueFieldMap x)]
   have happly := tangentMap_apply f p q h x θ α.toRingHom hα₀ hα₁
   have hzero := (dottedTangentArrowModule q (f.base x)).zero_apply
   refine ⟨fun ht => ?_, fun ht => Subtype.ext ?_⟩
-  · have hv : Spec.map (CommRingCat.ofHom α.toRingHom) ≫ θ.val ≫ f =
-        Spec.map (CommRingCat.ofHom α.toRingHom) ≫ dualNumberBasePoint f x := by
+  · have hv : AlgebraicGeometry.Spec.map (CommRingCat.ofHom α.toRingHom) ≫ θ.val ≫ f =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom α.toRingHom) ≫ dualNumberBasePoint f x := by
       rw [hbase, ← happly, ← hzero, ht]
-    have : IsIso (Spec.map (CommRingCat.ofHom α.toRingHom)) := by
+    have : IsIso (AlgebraicGeometry.Spec.map (CommRingCat.ofHom α.toRingHom)) := by
       have : IsIso (CommRingCat.ofHom α.toRingHom) :=
         ⟨CommRingCat.ofHom α.symm.toRingHom, ofHom_dualNumberCongr_comp_symm e,
           ofHom_dualNumberCongr_symm_comp e⟩
       infer_instance
-    exact (cancel_epi (Spec.map (CommRingCat.ofHom α.toRingHom))).mp hv
+    exact (cancel_epi (AlgebraicGeometry.Spec.map (CommRingCat.ofHom α.toRingHom))).mp hv
   · rw [happly, hzero, ht, hbase]
 
 /-- **The kernel of the tangent map of `f` at `x` is the relative tangent space of `X` over `Y`
@@ -209,7 +211,7 @@ finite type, and let `x` be a point of `X` whose residue field agrees with that 
 the tangent map `d f : T_{X/S, x} ⟶ T_{Y/S, f x}` is injective if and only if `f` is unramified
 at `x`. -/
 @[stacks 0B2G]
-theorem injective_tangentMap_iff_unramifiedAt (h : f ≫ q = p) [LocallyOfFiniteType f]
+theorem injective_tangentMap_iff_unramifiedAt (h : f ≫ q = p) [AlgebraicGeometry.LocallyOfFiniteType f]
     [IsIso (f.residueFieldMap x)] :
     Function.Injective (tangentMap f p q h x) ↔ UnramifiedAt f x :=
   (injective_tangentMap_iff_subsingleton f p q x h).trans
@@ -221,10 +223,10 @@ the residue field is unchanged if and only if `f` is unramified there. Local fin
 itself is Tag 01T8. -/
 @[stacks 0B2G "with the source locally of finite type over the base"]
 theorem injective_tangentMap_iff_unramifiedAt_of_locallyOfFiniteType_base (h : f ≫ q = p)
-    [LocallyOfFiniteType p] [IsIso (f.residueFieldMap x)] :
+    [AlgebraicGeometry.LocallyOfFiniteType p] [IsIso (f.residueFieldMap x)] :
     Function.Injective (tangentMap f p q h x) ↔ UnramifiedAt f x :=
-  have : LocallyOfFiniteType (f ≫ q) := h ▸ inferInstance
-  have : LocallyOfFiniteType f := LocallyOfFiniteType.of_comp this
+  have : AlgebraicGeometry.LocallyOfFiniteType (f ≫ q) := h ▸ inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType f := LocallyOfFiniteType.of_comp this
   injective_tangentMap_iff_unramifiedAt f p q x h
 
 end Kernel
@@ -232,3 +234,4 @@ end Kernel
 end AlgebraicGeometry
 
 end
+end Stacks

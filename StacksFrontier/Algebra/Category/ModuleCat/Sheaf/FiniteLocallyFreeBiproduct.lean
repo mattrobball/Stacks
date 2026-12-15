@@ -68,7 +68,7 @@ namespace CategoryTheory.Sieve
 /-- **Covering families compose.**  If `V i ⟶ U` is a covering family of `U` and, for each `i`,
 `W i j ⟶ V i` is a covering family of `V i`, then the composites `W i j ⟶ V i ⟶ U` form a
 covering family of `U`. -/
-theorem ofArrows_sigma_comp_mem {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
+theorem _root_.Stacks.CategoryTheory.Sieve.ofArrows_sigma_comp_mem {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
     {U : C} {I : Type*} {V : I → C} {f : ∀ i, V i ⟶ U} (hf : Sieve.ofArrows V f ∈ J U)
     {I' : I → Type*} {W : ∀ i, I' i → C} {g : ∀ i j, W i j ⟶ V i}
     (hg : ∀ i, Sieve.ofArrows (W i) (g i) ∈ J (V i)) :
@@ -127,10 +127,10 @@ noncomputable def isColimitCofanBiprod {D : Type*} [Category D] [Preadditive D] 
 03DE (2) for a biproduct; the rank of the biproduct is the sum of the two ranks. -/
 theorem isFiniteFree_biprod {R : Sheaf J RingCat.{w}} (A B : _root_.SheafOfModules.{w} R)
     [HasBinaryBiproduct A B]
-    (hA : _root_.SheafOfModules.IsFiniteFree R A)
-    (hB : _root_.SheafOfModules.IsFiniteFree R B) :
-    _root_.SheafOfModules.IsFiniteFree R (A ⊞ B) := by
-  rw [_root_.SheafOfModules.isFiniteFree_iff_exists_isColimit] at hA hB ⊢
+    (hA : IsFiniteFree R A)
+    (hB : IsFiniteFree R B) :
+    IsFiniteFree R (A ⊞ B) := by
+  rw [isFiniteFree_iff_exists_isColimit] at hA hB ⊢
   obtain ⟨n, ι, ⟨hcA⟩⟩ := hA
   obtain ⟨m, κ, ⟨hcB⟩⟩ := hB
   exact ⟨n + m, _, ⟨isColimitCofanBiprod ι κ hcA hcB⟩⟩
@@ -146,17 +146,17 @@ is finite free by `Stacks.SheafOfModules.isFiniteFree_biprod`, and it is the res
 biproduct because restriction to a slice is additive. -/
 theorem isFiniteLocallyFreeOnSite_biprod {R : Sheaf J RingCat.{w}}
     (A B : _root_.SheafOfModules.{w} R) [HasBinaryBiproduct A B]
-    (hA : _root_.SheafOfModules.IsFiniteLocallyFreeOnSite A)
-    (hB : _root_.SheafOfModules.IsFiniteLocallyFreeOnSite B) :
-    _root_.SheafOfModules.IsFiniteLocallyFreeOnSite (A ⊞ B) := fun U => by
+    (hA : IsFiniteLocallyFreeOnSite A)
+    (hB : IsFiniteLocallyFreeOnSite B) :
+    IsFiniteLocallyFreeOnSite (A ⊞ B) := fun U => by
   obtain ⟨I, V, f, hf, hAV⟩ := hA U
   choose I' W g hg hBW using fun i => hB (V i)
   refine ⟨Σ i, I' i, fun p => W p.1 p.2, fun p => g p.1 p.2 ≫ f p.1,
-    Sieve.ofArrows_sigma_comp_mem J hf hg, fun p => ?_⟩
-  have hAW : _root_.SheafOfModules.IsFiniteFree (R.over (W p.1 p.2)) (A.over (W p.1 p.2)) :=
-    (_root_.SheafOfModules.isFiniteFree_iff_exists_isColimit _ _).mpr
+    CategoryTheory.Sieve.ofArrows_sigma_comp_mem J hf hg, fun p => ?_⟩
+  have hAW : IsFiniteFree (R.over (W p.1 p.2)) (A.over (W p.1 p.2)) :=
+    (isFiniteFree_iff_exists_isColimit _ _).mpr
       (exists_isColimitCofan_over_of_le A (g p.1 p.2)
-        ((_root_.SheafOfModules.isFiniteFree_iff_exists_isColimit _ _).mp (hAV p.1)))
+        ((isFiniteFree_iff_exists_isColimit _ _).mp (hAV p.1)))
   have := preservesBinaryBiproduct_of_preservesBiproduct
     (_root_.SheafOfModules.overFunctor R (W p.1 p.2)) A B
   exact Intrinsic.isFiniteFree_of_iso

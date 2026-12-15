@@ -70,10 +70,10 @@ theorem isIso_residueFieldMap_of_isClosedImmersion {X W : Scheme.{u}} (g : W ⟶
 
 section Surface
 
-variable [IsNoetherian Y] (hreg : IsRegular Y) (hdim : topologicalKrullDim Y = 2)
+variable [AlgebraicGeometry.IsNoetherian Y] (hreg : AlgebraicGeometry.IsRegular Y) (hdim : topologicalKrullDim Y = 2)
   (hydim : ringKrullDim (Y.presheaf.stalk y) = 2) {Y₀ : Y.IdealSheafData}
-  [IsIntegral Y₀.subscheme] (hY₀C : IsEffectiveCartierDivisor Y₀)
-  (hY₀reg : IsRegular Y₀.subscheme) (hyY₀ : y ∈ (Y₀.support : Set Y))
+  [AlgebraicGeometry.IsIntegral Y₀.subscheme] (hY₀C : IsEffectiveCartierDivisor Y₀)
+  (hY₀reg : AlgebraicGeometry.IsRegular Y₀.subscheme) (hyY₀ : y ∈ (Y₀.support : Set Y))
 
 include hreg hdim hydim hY₀C hY₀reg hyY₀
 
@@ -96,7 +96,7 @@ theorem exists_strictTransform_inter_exceptional (t : Γ(Y, ⊤))
         pointBlowupToBase y hy ((strictTransformIdeal y hy Y₀).subschemeι q) = y → q = p) ∧
       IsIso (((strictTransformIdeal y hy Y₀).subschemeι ≫ pointBlowupToBase y hy).residueFieldMap
         p) ∧
-      (exceptionalIdeal (pointIdeal y hy)).comap (strictTransformIdeal y hy Y₀).subschemeι =
+      (AlgebraicGeometry.exceptionalIdeal (pointIdeal y hy)).comap (strictTransformIdeal y hy Y₀).subschemeι =
         Scheme.IdealSheafData.vanishingIdeal ⟨{p}, hp⟩ ∧
       ∀ n : ℕ, Nonempty ((Scheme.Modules.pullback (strictTransformIdeal y hy Y₀).subschemeι).obj
         (Stacks.Divisors.negativeTwist (strictTransformIdeal y hy Y₀ ^ (n + 1))) ≅
@@ -104,7 +104,7 @@ theorem exists_strictTransform_inter_exceptional (t : Γ(Y, ⊤))
             (Scheme.IdealSheafData.vanishingIdeal ⟨{p}, hp⟩ ^ (n + 1))) := by
   classical
   set π := pointBlowupToBase y hy with hπ
-  set E := exceptionalIdeal (pointIdeal y hy) with hEdef
+  set E := AlgebraicGeometry.exceptionalIdeal (pointIdeal y hy) with hEdef
   set C := strictTransformIdeal y hy Y₀ with hCdef
   set ι := C.subschemeι with hιdef
   set φ := strictTransformToFibre y hy Y₀ with hφdef
@@ -131,22 +131,22 @@ theorem exists_strictTransform_inter_exceptional (t : Γ(Y, ⊤))
     rw [← Scheme.IdealSheafData.comap_comp, ← Scheme.IdealSheafData.comap_comp, hcomm]
   have h1 : (pointIdeal y hy).comap Y₀.subschemeι =
       Scheme.IdealSheafData.vanishingIdeal ⟨{y₀}, hy₀closed⟩ := by
-    have hc : pointIdeal y hy = centerIdeal (Y₀.subschemeι y₀) (hy₀ ▸ hy) := by
+    have hc : pointIdeal y hy = AlgebraicGeometry.centerIdeal (Y₀.subschemeι y₀) (hy₀ ▸ hy) := by
       subst hy₀
       rfl
     rw [hc]
-    exact comap_centerIdeal_of_isClosedImmersion Y₀.subschemeι y₀ hy₀closed _
+    exact AlgebraicGeometry.comap_centerIdeal_of_isClosedImmersion Y₀.subschemeι y₀ hy₀closed _
   have h2 : (Scheme.IdealSheafData.vanishingIdeal ⟨{y₀}, hy₀closed⟩).comap φ =
       Scheme.IdealSheafData.vanishingIdeal ⟨{p}, hp⟩ := by
     have hc : Scheme.IdealSheafData.vanishingIdeal ⟨{y₀}, hy₀closed⟩ =
-        centerIdeal (φ p) (hφp ▸ hy₀closed) := by
-      unfold centerIdeal
+        AlgebraicGeometry.centerIdeal (φ p) (hφp ▸ hy₀closed) := by
+      unfold AlgebraicGeometry.centerIdeal
       congr 1
       refine Closeds.ext ?_
       change ({y₀} : Set Y₀.subscheme) = {φ p}
       rw [hφp]
     rw [hc]
-    exact comap_centerIdeal_of_isClosedImmersion φ p hp _
+    exact AlgebraicGeometry.comap_centerIdeal_of_isClosedImmersion φ p hp _
   have hcomap : E.comap ι = Scheme.IdealSheafData.vanishingIdeal ⟨{p}, hp⟩ := by
     rw [hEι, h1, h2]
   have hπι : ∀ q : C.subscheme, π (ι q) = Y₀.subschemeι (φ q) := fun q =>
@@ -176,24 +176,24 @@ theorem exists_strictTransform_inter_exceptional (t : Γ(Y, ⊤))
     set f : Γ(pointBlowup y hy, ⊤) := π.appTop.hom t with hf
     set s := Stacks.FreeSheafMatrix.unitSection f with hs
     let L : (pointBlowup y hy).Modules := SheafOfModules.unit (pointBlowup y hy).ringCatSheaf
-    have hzero : zeroScheme (pointBlowup y hy) L (s.eval (op ⊤)) = E * C := by
+    have hzero : AlgebraicGeometry.zeroScheme (pointBlowup y hy) L (s.eval (op ⊤)) = E * C := by
       have hTeq : Y₀.comap π = Scheme.IdealSheafData.ofIdealTop (Ideal.span {f}) := by
         rw [hY₀t, Stacks.IdealSheaf.comap_ofIdealTop, Ideal.map_span, Set.image_singleton]
       rw [hEC, hTeq]
       refine Scheme.IdealSheafData.ext ?_
       funext V
       rw [Stacks.Divisors.ideal_ofIdealTop_span_singleton]
-      refine zeroScheme_ideal_of_trivialization (pointBlowup y hy) L (s.eval (op ⊤)) V
+      refine AlgebraicGeometry.zeroScheme_ideal_of_trivialization (pointBlowup y hy) L (s.eval (op ⊤)) V
         (LinearEquiv.refl _ _) _ ?_
       change (pointBlowup y hy).presheaf.map _ ((pointBlowup y hy).presheaf.map _ f) = _
       rw [← ConcreteCategory.comp_apply, ← Functor.map_comp]
       rfl
-    have hregs : IsRegularSection (pointBlowup y hy).sheaf.obj
+    have hregs : AlgebraicGeometry.IsRegularSection (pointBlowup y hy).sheaf.obj
         (pointBlowup y hy).ringCatSheaf.property s :=
-      (isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection (pointBlowup y hy)
+      (AlgebraicGeometry.isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection (pointBlowup y hy)
         (SheafOfModules.unit (pointBlowup y hy).ringCatSheaf) s).mp
         (hzero ▸ (inferInstance : IsEffectiveCartierDivisor (E * C)))
-    obtain ⟨e, -, -⟩ := existsUnique_invertibleSheafIso_zeroScheme (pointBlowup y hy)
+    obtain ⟨e, -, -⟩ := AlgebraicGeometry.existsUnique_invertibleSheafIso_zeroScheme (pointBlowup y hy)
       (SheafOfModules.unit (pointBlowup y hy).ringCatSheaf) s hregs
     have e' : Stacks.Divisors.invertibleSheaf' (E * C) ≅
         _root_.SheafOfModules.unit (Stacks.SheafOfModules.TensorSheafification.structureSheaf
@@ -208,7 +208,7 @@ theorem exists_strictTransform_inter_exceptional (t : Γ(Y, ⊤))
   have hEιC : IsEffectiveCartierDivisor (E.comap ι) := by
     rw [hEι]
     exact Stacks.Divisors.isPullbackDefined_of_flat φ _
-      (comap_centerIdeal_isEffectiveCartierDivisor Y₀
+      (AlgebraicGeometry.comap_centerIdeal_isEffectiveCartierDivisor Y₀
         (topologicalKrullDim_fibre y hdim hydim hY₀C hY₀reg hyY₀) y hy y₀ hy₀
         (hY₀reg.isRegularLocalRing_stalk y₀))
   have hV : IsEffectiveCartierDivisor (Scheme.IdealSheafData.vanishingIdeal ⟨{p}, hp⟩) :=

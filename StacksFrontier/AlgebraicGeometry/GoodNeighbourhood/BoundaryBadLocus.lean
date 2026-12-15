@@ -29,9 +29,10 @@ image of the complement of the good locus.
   dimension at most `d - 2`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace Stacks.Chow
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.Opposite _root_.TopologicalSpace Stacks.Chow
 
 universe u
 
@@ -81,7 +82,7 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k))
 /-- **The boundary of a nonempty smooth open of an integral scheme has dimension at most
 `d - 1`.** -/
 theorem relativeDimension_add_one_le_of_mem_support_vanishingIdeal [LocallyOfFiniteType p]
-    [IsIntegral X] (W : X.Opens) [Nonempty W] (d : ℕ) [SmoothOfRelativeDimension d (W.ι ≫ p)]
+    [AlgebraicGeometry.IsIntegral X] (W : X.Opens) [Nonempty W] (d : ℕ) [SmoothOfRelativeDimension d (W.ι ≫ p)]
     {z : X} (hz : z ∈ (Scheme.IdealSheafData.vanishingIdeal
       ⟨(W : Set X)ᶜ, W.isOpen.isClosed_compl⟩).support) :
     relativeDimension (fieldChowSituation k).dimensionFunction p z + 1 ≤ d := by
@@ -106,7 +107,7 @@ field, every point of the reduced boundary of a nonempty open of an integral sch
 relative dimension `d`, at which the boundary is not smooth of relative dimension `d - 1`, has
 dimension at most `d - 2`. -/
 theorem relativeDimension_add_two_le_of_not_subschemeSmoothAt_vanishingIdeal [IsAlgClosed k]
-    [LocallyOfFiniteType p] [IsIntegral X] (W : X.Opens) [Nonempty W] (d : ℕ)
+    [LocallyOfFiniteType p] [AlgebraicGeometry.IsIntegral X] (W : X.Opens) [Nonempty W] (d : ℕ)
     [SmoothOfRelativeDimension d (W.ι ≫ p)] {z : X}
     (hzY : z ∈ (Scheme.IdealSheafData.vanishingIdeal
       ⟨(W : Set X)ᶜ, W.isOpen.isClosed_compl⟩).support)
@@ -132,7 +133,7 @@ theorem relativeDimension_add_two_le_of_not_subschemeSmoothAt_vanishingIdeal [Is
         (fun h => hne (Y.subschemeι.isClosedEmbedding.injective h).symm)
     have := hY _ ((mem_support_iff_exists_subschemeι_eq Y).2 ⟨η, rfl⟩)
     omega
-  have : IsReduced Y.subscheme := Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
+  have : AlgebraicGeometry.IsReduced Y.subscheme := Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
   have hcomp : closure ({s} : Set Y.subscheme) ∈ irreducibleComponents Y.subscheme := by
     obtain ⟨η, hη⟩ := QuasiSober.sober (isIrreducible_irreducibleComponent (x := s))
       isClosed_irreducibleComponent
@@ -154,3 +155,4 @@ theorem relativeDimension_add_two_le_of_not_subschemeSmoothAt_vanishingIdeal [Is
 end AlgebraicGeometry.GoodNeighbourhood
 
 end
+end Stacks

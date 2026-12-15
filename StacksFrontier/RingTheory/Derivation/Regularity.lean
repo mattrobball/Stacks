@@ -199,7 +199,7 @@ section
 
 open IsLocalRing
 
-private theorem derivation_mem_of_mem_sq {A : Type*} [CommRing A] [IsLocalRing A]
+private theorem _root_.Stacks.derivation_mem_of_mem_sq {A : Type*} [CommRing A] [IsLocalRing A]
     (D : Derivation ℤ A A) {x : A} (hx : x ∈ maximalIdeal A ^ 2) :
     D x ∈ maximalIdeal A := by
   rw [pow_two] at hx
@@ -209,7 +209,7 @@ private theorem derivation_mem_of_mem_sq {A : Type*} [CommRing A] [IsLocalRing A
       exact add_mem (Ideal.mul_mem_right _ _ ha) (Ideal.mul_mem_right _ _ hb)
   | add x y hx hy ihx ihy => simpa using add_mem ihx ihy
 
-private theorem nontrivial_quotient_span_singleton {A : Type*} [CommRing A] [IsLocalRing A]
+private theorem _root_.Stacks.nontrivial_quotient_span_singleton {A : Type*} [CommRing A] [IsLocalRing A]
     {x : A} (hx : x ∈ maximalIdeal A) : Nontrivial (A ⧸ Ideal.span {x}) :=
   Submodule.Quotient.nontrivial_iff.mpr fun h =>
     (mem_maximalIdeal x).mp hx (Ideal.span_singleton_eq_top.mp h)
@@ -217,7 +217,7 @@ private theorem nontrivial_quotient_span_singleton {A : Type*} [CommRing A] [IsL
 
 /-- Localizing `R ⧸ I` at a prime `q` is the quotient of the localization of `R` at the preimage
 of `q` by the extension of `I`. -/
-private theorem nonempty_ringEquiv_localization_quotient {R : Type*} [CommRing R] (I : Ideal R)
+private theorem _root_.Stacks.nonempty_ringEquiv_localization_quotient {R : Type*} [CommRing R] (I : Ideal R)
     (q : Ideal (R ⧸ I)) [q.IsPrime] :
     Nonempty ((Localization.AtPrime (q.comap (Ideal.Quotient.mk I)) ⧸
       I.map (algebraMap R (Localization.AtPrime (q.comap (Ideal.Quotient.mk I))))) ≃+*
@@ -246,7 +246,7 @@ private theorem nonempty_ringEquiv_localization_quotient {R : Type*} [CommRing R
 /-- The Jacobian criterion for hypersurfaces: if some derivation sends `f` to a
 unit modulo `(f)`, then the quotient of a regular ring by `(f)` is regular. -/
 @[stacks 07PF]
-public theorem isRegularRing_quotient_span_singleton_of_isUnit_derivation
+public theorem _root_.Stacks.isRegularRing_quotient_span_singleton_of_isUnit_derivation
     {R : Type*} [CommRing R] [IsRegularRing R] (f : R) (D : Derivation ℤ R R)
     (hD : IsUnit (Ideal.Quotient.mk (Ideal.span {f}) (D f))) :
     IsRegularRing (R ⧸ Ideal.span {f}) := by
@@ -272,14 +272,14 @@ public theorem isRegularRing_quotient_span_singleton_of_isUnit_derivation
     IsLocalization.map_units A (⟨D f, hDf⟩ : p.primeCompl)
   have hx2 : x ∉ maximalIdeal A ^ 2 := fun hxsq =>
     (mem_maximalIdeal _).mp ((Stacks.DerivationExtension.locDeriv_algebraMap D p.primeCompl A f) ▸
-      derivation_mem_of_mem_sq DA hxsq) hunit
+      Stacks.derivation_mem_of_mem_sq DA hxsq) hunit
   let J : Ideal A := I.map (algebraMap R A)
   have hJ : J = Ideal.span {x} := by
     simp [J, I, x, Ideal.map_span]
   have hreg : IsRegularLocalRing (A ⧸ J) := by
     rw [hJ]
     exact Stacks.RegularLocalRing.DirectedColimit.isRegularLocalRing_quotient_span_singleton hx hx2
-  obtain ⟨e⟩ := nonempty_ringEquiv_localization_quotient I q
+  obtain ⟨e⟩ := Stacks.nonempty_ringEquiv_localization_quotient I q
   exact IsRegularLocalRing.of_ringEquiv e
 
 end
@@ -295,7 +295,7 @@ section
 open IsLocalRing Module Submodule
 open Stacks.RegularLocalRing.SpanFinrank
 
-private noncomputable def derivationCotangent
+private noncomputable def _root_.Stacks.derivationCotangent
     {R : Type*} [CommRing R] [IsLocalRing R] (D : Derivation ℤ R R) :
     CotangentSpace R →ₗ[R ⧸ maximalIdeal R] R ⧸ maximalIdeal R := by
   let g : maximalIdeal R →ₗ[R] R ⧸ maximalIdeal R :=
@@ -316,16 +316,16 @@ private noncomputable def derivationCotangent
     simp
   exact g'.extendScalarsOfSurjective Ideal.Quotient.mk_surjective
 
-@[simp] private lemma derivationCotangent_toCotangent
+@[simp] private lemma _root_.Stacks.derivationCotangent_toCotangent
     {R : Type*} [CommRing R] [IsLocalRing R] (D : Derivation ℤ R R) (x : maximalIdeal R) :
-    derivationCotangent D ((maximalIdeal R).toCotangent x) =
+    Stacks.derivationCotangent D ((maximalIdeal R).toCotangent x) =
       Ideal.Quotient.mk (maximalIdeal R) (D x) := rfl
 
 /-- A finite family in the maximal ideal of a regular local ring is a regular sequence and has
 regular local quotient if its values under a family of derivations form a matrix with unit
 determinant. -/
 @[stacks 0GEE]
-public theorem isRegularLocalRing_quotient_span_range_and_isRegular_of_isUnit_det_derivation
+public theorem _root_.Stacks.isRegularLocalRing_quotient_span_range_and_isRegular_of_isUnit_det_derivation
     {R : Type*} [CommRing R] [IsRegularLocalRing R] {m : ℕ} (f : Fin m → R)
     (hf : ∀ i, f i ∈ IsLocalRing.maximalIdeal R) (D : Fin m → Derivation ℤ R R)
     (hD : IsUnit (Matrix.det fun i j => D i (f j))) :
@@ -342,7 +342,7 @@ public theorem isRegularLocalRing_quotient_span_range_and_isRegular_of_isUnit_de
   have hli : LinearIndependent (ResidueField R)
       (fun i => (maximalIdeal R).toCotangent (fm i)) := by
     let δ : Fin m → CotangentSpace R →ₗ[ResidueField R] ResidueField R :=
-      fun i => derivationCotangent (D i)
+      fun i => Stacks.derivationCotangent (D i)
     refine LinearIndependent.of_comp (LinearMap.pi δ) ?_
     rw [show ((LinearMap.pi δ) ∘
         fun j => (maximalIdeal R).toCotangent (fm j)) = A.col from rfl]
@@ -380,11 +380,11 @@ public theorem isRegularLocalRing_quotient_span_range_and_isRegular_of_isUnit_de
     rw [spanFinrank_maximalIdeal_eq_finrank_cotangentSpace]
     exact Nat.add_sub_of_le (by simpa using hli.fintype_card_le_finrank)
   obtain ⟨hreg, hquot⟩ :=
-    (IsRegularLocalRing.isRegular_and_isRegularLocalRing_quotient_and_isMaximalCohenMacaulay
+    (Stacks.IsRegularLocalRing.isRegular_and_isRegularLocalRing_quotient_and_isMaximalCohenMacaulay
       R).1 xs hxs hlen
   have htake : xs.take m = List.ofFn f := by simp [xs]
-  rw [← Ideal.ofList_ofFn]
-  exact ⟨htake ▸ (hquot m (by simp [xs])).1, htake ▸ isRegular_take xs hreg m⟩
+  rw [← Stacks.Ideal.ofList_ofFn]
+  exact ⟨htake ▸ (hquot m (by simp [xs])).1, htake ▸ Stacks.isRegular_take xs hreg m⟩
 
 end
 
@@ -396,7 +396,7 @@ section
 
 section
 
-private noncomputable def mapCoeffsDerivation {R : Type*} [CommRing R]
+private noncomputable def _root_.Stacks.mapCoeffsDerivation {R : Type*} [CommRing R]
     (D : Derivation ℤ R R) : Derivation ℤ (Polynomial R) (Polynomial R) :=
   let E := PolynomialModule.equivPolynomialSelf.compDer D.mapCoeffs
   Derivation.mk' E.toLinearMap E.leibniz
@@ -405,24 +405,24 @@ private noncomputable def mapCoeffsDerivation {R : Type*} [CommRing R]
 the polynomial ring by `p(X) - f` is regular for every integer polynomial `p`.
 In particular, this applies to `p = X ^ n` for every positive integer `n`. -/
 @[stacks 07PG]
-public theorem isRegularRing_quotient_polynomial_sub_C_of_isUnit_derivation
+public theorem _root_.Stacks.isRegularRing_quotient_polynomial_sub_C_of_isUnit_derivation
     {R : Type*} [CommRing R] [IsRegularRing R] (f : R) (D : Derivation ℤ R R)
     (hD : IsUnit (D f)) (p : Polynomial ℤ) :
     IsRegularRing
       (Polynomial R ⧸ Ideal.span
         {p.map (algebraMap ℤ R) - Polynomial.C f}) := by
-  apply isRegularRing_quotient_span_singleton_of_isUnit_derivation
-    (p.map (algebraMap ℤ R) - Polynomial.C f) (mapCoeffsDerivation D)
-  have hp : mapCoeffsDerivation D (p.map (algebraMap ℤ R)) = 0 := by
+  apply Stacks.isRegularRing_quotient_span_singleton_of_isUnit_derivation
+    (p.map (algebraMap ℤ R) - Polynomial.C f) (Stacks.mapCoeffsDerivation D)
+  have hp : Stacks.mapCoeffsDerivation D (p.map (algebraMap ℤ R)) = 0 := by
     ext n
     change D ((p.map (algebraMap ℤ R)).coeff n) = 0
     simp
-  have hf : mapCoeffsDerivation D (Polynomial.C f) = Polynomial.C (D f) := by
+  have hf : Stacks.mapCoeffsDerivation D (Polynomial.C f) = Polynomial.C (D f) := by
     ext n
-    simp [mapCoeffsDerivation]
-  have hg : mapCoeffsDerivation D
+    simp [Stacks.mapCoeffsDerivation]
+  have hg : Stacks.mapCoeffsDerivation D
       (p.map (algebraMap ℤ R) - Polynomial.C f) = -Polynomial.C (D f) := by
-    rw [(mapCoeffsDerivation D).map_sub, hp, hf, zero_sub]
+    rw [(Stacks.mapCoeffsDerivation D).map_sub, hp, hf, zero_sub]
   exact hg ▸ (hD.map Polynomial.C).neg.map
     (Ideal.Quotient.mk (Ideal.span {p.map (algebraMap ℤ R) - Polynomial.C f}))
 
@@ -440,7 +440,7 @@ section
 
 universe u
 
-private theorem exists_smul_range_of_finite
+private theorem _root_.Stacks.exists_smul_range_of_finite
     {B K M : Type*} [CommRing B] [IsDomain B] [Field K]
     [Algebra B K] [IsFractionRing B K]
     [AddCommGroup M] [Module B M] [Module.Finite B M] (l : M →ₗ[B] K) :
@@ -463,7 +463,7 @@ private theorem exists_smul_range_of_finite
     simpa only [map_mul, hb, map_smul, Algebra.smul_def] using
       mul_left_comm (algebraMap B K a) (algebraMap B K g) (l y)
 
-private theorem exists_derivation_of_range
+private theorem _root_.Stacks.exists_derivation_of_range
     {B K : Type*} [CommRing B] [IsDomain B] [Field K]
     [Algebra B K] [IsFractionRing B K] (D : Derivation ℤ B K)
     (hD : ∀ b, D b ∈ Set.range (algebraMap B K)) :
@@ -483,17 +483,17 @@ private theorem exists_derivation_of_range
       simp only [map_add, map_mul, hd, D.leibniz, Algebra.smul_def])
     }, hd⟩
 
-private theorem exists_derivation_apply_ne_zero_of_finiteType
+private theorem _root_.Stacks.exists_derivation_apply_ne_zero_of_finiteType
     {A B K : Type*} [CommRing A] [CommRing B] [IsDomain B]
     [Field K] [Algebra A B] [Algebra B K] [IsFractionRing B K]
     [Algebra A K] [IsScalarTower A B K] [Algebra.FiniteType A B]
     (D : Derivation A B K) (f : B) (hf : D f ≠ 0) :
     ∃ d : Derivation ℤ B B, d f ≠ 0 := by
-  obtain ⟨g, hg, h⟩ := exists_smul_range_of_finite D.liftKaehlerDifferential
+  obtain ⟨g, hg, h⟩ := Stacks.exists_smul_range_of_finite D.liftKaehlerDifferential
   have h' : ∀ b : B, (g • D.restrictScalars ℤ) b ∈ Set.range (algebraMap B K) := by
     intro b
     simpa using h (KaehlerDifferential.D A B b)
-  obtain ⟨d, hd⟩ := exists_derivation_of_range (g • D.restrictScalars ℤ) h'
+  obtain ⟨d, hd⟩ := Stacks.exists_derivation_of_range (g • D.restrictScalars ℤ) h'
   refine ⟨d, fun hz => ?_⟩
   have hgf := hd f
   simp only [hz, map_zero, smul_apply, Derivation.restrictScalars_apply,
@@ -501,7 +501,7 @@ private theorem exists_derivation_apply_ne_zero_of_finiteType
   exact (mul_ne_zero
     ((map_ne_zero_iff (algebraMap B K) (IsFractionRing.injective B K)).2 hg) hf) hgf.symm
 
-private theorem exists_derivation_apply_ne_zero_of_vanishes
+private theorem _root_.Stacks.exists_derivation_apply_ne_zero_of_vanishes
     {A B L : Type*} [CommRing A] [CommRing B] [IsDomain B]
     [Field L] [Algebra A B] [Algebra B L] [IsFractionRing B L]
     [Algebra A L] [IsScalarTower A B L] [Algebra.FiniteType A B]
@@ -521,9 +521,9 @@ private theorem exists_derivation_apply_ne_zero_of_vanishes
       intros
       simp only [LinearMap.coe_mk, AddHom.coe_mk, map_mul, D.leibniz,
         Algebra.smul_def, Algebra.algebraMap_self, RingHom.id_apply] }
-  exact exists_derivation_apply_ne_zero_of_finiteType E f hf
+  exact Stacks.exists_derivation_apply_ne_zero_of_finiteType E f hf
 
-private theorem exists_derivation_apply_ne_zero_of_iInf
+private theorem _root_.Stacks.exists_derivation_apply_ne_zero_of_iInf
     {p : ℕ} [Fact p.Prime] {L : Type*} [Field L] [CharP L p]
     [Algebra (ZMod p) L] {I : Type*} (F : I → IntermediateField (ZMod p) L)
     (hpow : ∀ i, (frobenius L p).fieldRange ≤ (F i).toSubfield)
@@ -533,9 +533,9 @@ private theorem exists_derivation_apply_ne_zero_of_iInf
     ∃ i, ∃ D : Derivation (F i) L L, D f ≠ 0 := by
   classical
   have hdf : KaehlerDifferential.D (ZMod p) L f ≠ 0 := fun h =>
-    hf (((KaehlerDifferential.D_eq_zero_iff_exists_pow_eq p f).mp h).imp fun _ => Eq.symm)
+    hf (((Stacks.KaehlerDifferential.D_eq_zero_iff_exists_pow_eq p f).mp h).imp fun _ => Eq.symm)
   have hker :=
-    (iInf_ker_kaehlerDifferentialMap_eq_bot_and_frobeniusFieldRange_eq_iInf.{_, _, 0}
+    (Stacks.iInf_ker_kaehlerDifferentialMap_eq_bot_and_frobeniusFieldRange_eq_iInf.{_, _, 0}
       F hpow hiInf hdir).1
   have hex : ∃ i, KaehlerDifferential.D (F i) L f ≠ 0 := by
     by_contra! h
@@ -550,7 +550,7 @@ private theorem exists_derivation_apply_ne_zero_of_iInf
   obtain ⟨l, hl⟩ := Module.Projective.exists_dual_ne_zero L hi
   exact ⟨i, l.compDer (KaehlerDifferential.D (F i) L), hl⟩
 
-private theorem exists_derivation_apply_ne_zero_of_finite_extension
+private theorem _root_.Stacks.exists_derivation_apply_ne_zero_of_finite_extension
     {p : ℕ} [Fact p.Prime] {K L : Type*} [Field K] [Field L]
     [CharP K p] [CharP L p] [Algebra (ZMod p) K] [Algebra (ZMod p) L]
     [Algebra K L] [FiniteDimensional K L] [IsScalarTower (ZMod p) K L]
@@ -571,7 +571,7 @@ private theorem exists_derivation_apply_ne_zero_of_finite_extension
   have hGpow : ∀ i, (frobenius L p).fieldRange ≤ (G i).toSubfield :=
     fun _ => le_sup_left
   have hGinf : (frobenius L p).fieldRange = ⨅ i, (G i).toSubfield :=
-    (iInf_ker_kaehlerDifferentialMap_eq_bot_and_frobeniusFieldRange_eq_iInf
+    (Stacks.iInf_ker_kaehlerDifferentialMap_eq_bot_and_frobeniusFieldRange_eq_iInf
       F hpow hiInf hdir).2 L
   have hGdir : ∀ i j, ∃ k, G k ≤ G i ⊓ G j := by
     intro i j
@@ -587,13 +587,13 @@ private theorem exists_derivation_apply_ne_zero_of_finite_extension
       rintro _ ⟨x, hx, rfl⟩
       exact (show (F j).toSubfield.map (algebraMap K L) ≤ S j from le_sup_right)
         ⟨x, (hk hx).2, rfl⟩
-  obtain ⟨i, D, hD⟩ := exists_derivation_apply_ne_zero_of_iInf G hGpow hGinf hGdir f hf
+  obtain ⟨i, D, hD⟩ := Stacks.exists_derivation_apply_ne_zero_of_iInf G hGpow hGinf hGdir f hf
   refine ⟨i, D.restrictScalars ℤ, hD, fun x hx => ?_⟩
   have hm : algebraMap K L x ∈ G i :=
     (le_sup_right : (F i).toSubfield.map (algebraMap K L) ≤ S i) ⟨x, hx, rfl⟩
   exact D.map_algebraMap ⟨algebraMap K L x, hm⟩
 
-private theorem exists_derivation_apply_ne_zero_of_subring_family
+private theorem _root_.Stacks.exists_derivation_apply_ne_zero_of_subring_family
     {p : ℕ} [Fact p.Prime] {A B K L : Type*}
     [CommRing A] [CommRing B] [IsDomain B] [Field K] [Field L]
     [CharP K p] [CharP L p] [Algebra (ZMod p) K] [Algebra (ZMod p) L]
@@ -609,7 +609,7 @@ private theorem exists_derivation_apply_ne_zero_of_subring_family
     (f : B) (hf : ¬ ∃ x : L, algebraMap B L f = x ^ p) :
     ∃ d : Derivation ℤ B B, d f ≠ 0 := by
   obtain ⟨i, D, hDf, hD⟩ :=
-    exists_derivation_apply_ne_zero_of_finite_extension F hpow hiInf hdir
+    Stacks.exists_derivation_apply_ne_zero_of_finite_extension F hpow hiInf hdir
       (algebraMap B L f) hf
   let : Algebra (S i) B := ((algebraMap A B).comp (S i).subtype).toAlgebra
   let : Algebra (S i) L := ((algebraMap B L).comp (algebraMap (S i) B)).toAlgebra
@@ -618,13 +618,13 @@ private theorem exists_derivation_apply_ne_zero_of_subring_family
   have : Module.Finite (S i) A := hfin i
   have : Algebra.FiniteType (S i) B :=
     .trans (inferInstance : Algebra.FiniteType (S i) A) inferInstance
-  refine exists_derivation_apply_ne_zero_of_vanishes (A := S i) D ?_ f hDf
+  refine Stacks.exists_derivation_apply_ne_zero_of_vanishes (A := S i) D ?_ f hDf
   intro a
   change D (algebraMap B L (algebraMap A B (a : A))) = 0
   rw [← IsScalarTower.algebraMap_apply A B L, IsScalarTower.algebraMap_apply A K L]
   exact hD _ (hmem i a a.property)
 
-private theorem isFractionRing_of_pow_smul_mem
+private theorem _root_.Stacks.isFractionRing_of_pow_smul_mem
     {R B L : Type*} [CommRing R] [CommRing B] [IsDomain B] [Field L]
     [Algebra R B] [Algebra B L] [IsFractionRing B L]
     (S : Subalgebra R B) (g : R) (hg : algebraMap R B g ≠ 0)
@@ -650,7 +650,7 @@ private theorem isFractionRing_of_pow_smul_mem
     Algebra.smul_def, map_mul, map_pow]
   rw [mul_div_mul_left _ _ (pow_ne_zero _ hgl)]
 
-private theorem finiteDimensional_of_finite_fractionRing
+private theorem _root_.Stacks.finiteDimensional_of_finite_fractionRing
     {A B K L : Type*} [CommRing A] [CommRing B] [Field K] [Field L]
     [Algebra A B] [Module.Finite A B] [Algebra A K] [Algebra B L]
     [IsFractionRing B L] [Algebra A L] [Algebra K L]
@@ -667,14 +667,14 @@ variable {p : ℕ} [Fact p.Prime] (k : Type*) [Field k] [CharP k p] (n m : ℕ)
 
 local notation "A" => MvPolynomial (Fin m) (MvPowerSeries (Fin n) k)
 
-private theorem exists_derivation_apply_ne_zero_of_powerSeries_polynomial
+private theorem _root_.Stacks.exists_derivation_apply_ne_zero_of_powerSeries_polynomial
     {B L : Type*} [CommRing B] [IsDomain B] [Field L]
     [Algebra A B] [Algebra B L] [IsFractionRing B L] [Algebra.FiniteType A B]
     [Algebra A L] [IsScalarTower A B L]
     [Algebra (FractionRing A) L] [FiniteDimensional (FractionRing A) L]
     [IsScalarTower A (FractionRing A) L]
     [Algebra (ZMod p) k] (T : Set k)
-    (hT : _root_.PBasis (ZMod p) (Subtype.val : T → k) p)
+    (hT : Stacks.PBasis (ZMod p) (Subtype.val : T → k) p)
     (f : B) (hf : ¬ ∃ x : L, algebraMap B L f = x ^ p) :
     ∃ d : Derivation ℤ B B, d f ≠ 0 := by
   have : IsDomain A := NoZeroDivisors.to_isDomain A
@@ -693,12 +693,12 @@ private theorem exists_derivation_apply_ne_zero_of_powerSeries_polynomial
   let AJ : Finset T → Subring A := fun J => (toA J).range
   let KJ : Finset T → IntermediateField (ZMod p) (FractionRing A) := fun J =>
     IntermediateField.adjoin (ZMod p) (algebraMap A (FractionRing A) '' (AJ J : Set A))
-  have h := fractionFields_powerSeries_polynomial_subrings
+  have h := Stacks.fractionFields_powerSeries_polynomial_subrings
     (p := p) (Subtype.val : T → k) hT n m
   change (∀ J, (frobenius (FractionRing A) p).fieldRange ≤ (KJ J).toSubfield) ∧
     (frobenius (FractionRing A) p).fieldRange = ⨅ J, (KJ J).toSubfield ∧
     (∀ J J', ∃ J'', KJ J'' ≤ KJ J ⊓ KJ J') ∧ ∀ J, Module.Finite (AJ J) A at h
-  exact exists_derivation_apply_ne_zero_of_subring_family AJ KJ h.2.2.2
+  exact Stacks.exists_derivation_apply_ne_zero_of_subring_family AJ KJ h.2.2.2
     (fun J a ha => IntermediateField.subset_adjoin (ZMod p) _ ⟨a, ha, rfl⟩)
     h.1 h.2.1 h.2.2.1 f hf
 
@@ -708,20 +708,20 @@ section PowerSeriesReduction
 
 variable {p : ℕ} [Fact p.Prime] (k : Type*) [Field k] [CharP k p] (n : ℕ)
 
-private theorem exists_derivation_apply_ne_zero_of_finiteType_powerSeries
+private theorem _root_.Stacks.exists_derivation_apply_ne_zero_of_finiteType_powerSeries
     {B L : Type*} [CommRing B] [IsDomain B] [Field L]
     [Algebra (MvPowerSeries (Fin n) k) B]
     [FaithfulSMul (MvPowerSeries (Fin n) k) B]
     [Algebra.FiniteType (MvPowerSeries (Fin n) k) B]
     [Algebra B L] [IsFractionRing B L]
     [Algebra (ZMod p) k] (T : Set k)
-    (hT : _root_.PBasis (ZMod p) (Subtype.val : T → k) p)
+    (hT : Stacks.PBasis (ZMod p) (Subtype.val : T → k) p)
     (f : B) (hf : ¬ ∃ x : L, algebraMap B L f = x ^ p) :
     ∃ d : Derivation ℤ B B, d f ≠ 0 := by
   let R := MvPowerSeries (Fin n) k
   have : IsDomain R := NoZeroDivisors.to_isDomain R
   obtain ⟨m, S, y, g, hg, hy, hfin, hS⟩ :=
-    exists_subalgebra_finite_inj_aeval_pow_smul_mem R B
+    Stacks.exists_subalgebra_finite_inj_aeval_pow_smul_mem R B
   let A := MvPolynomial (Fin m) R
   let e : A →+* B := S.val.toRingHom.comp (MvPolynomial.aeval y).toRingHom
   let : Algebra A S := (MvPolynomial.aeval y).toRingHom.toAlgebra
@@ -735,33 +735,33 @@ private theorem exists_derivation_apply_ne_zero_of_finiteType_powerSeries
     simp
   have : Algebra.FiniteType A B := .of_restrictScalars_finiteType R A B
   have : Module.Finite A S := hfin
-  have : IsFractionRing S L := isFractionRing_of_pow_smul_mem S g
+  have : IsFractionRing S L := Stacks.isFractionRing_of_pow_smul_mem S g
     ((map_ne_zero_iff _ (FaithfulSMul.algebraMap_injective R B)).2 hg) hS
   have hi : Function.Injective (algebraMap A L) :=
     (IsFractionRing.injective B L).comp (Subtype.val_injective.comp hy)
   have : FaithfulSMul A L := (faithfulSMul_iff_algebraMap_injective A L).2 hi
   let : Algebra (FractionRing A) L := FractionRing.liftAlgebra A L
   have : FiniteDimensional (FractionRing A) L :=
-    finiteDimensional_of_finite_fractionRing (A := A) (B := S)
-  exact exists_derivation_apply_ne_zero_of_powerSeries_polynomial k n m T hT f hf
+    Stacks.finiteDimensional_of_finite_fractionRing (A := A) (B := S)
+  exact Stacks.exists_derivation_apply_ne_zero_of_powerSeries_polynomial k n m T hT f hf
 
 end PowerSeriesReduction
 
-private theorem exists_injective_finite_mvPowerSeries_field
+private theorem _root_.Stacks.exists_injective_finite_mvPowerSeries_field
     {p : ℕ} [Fact p.Prime] {R : Type u} [CommRing R] [IsDomain R]
     [CharP R p] [IsNoetherianRing R] [IsLocalRing R]
     [IsAdicComplete (IsLocalRing.maximalIdeal R) R] :
     ∃ (k : Type u) (_ : Field k) (_ : CharP k p) (n : ℕ)
       (e : MvPowerSeries (Fin n) k →+* R), Function.Injective e ∧ e.Finite := by
   obtain ⟨n, k, _, _, hk, _, _, e, he, hfin, _⟩ :=
-    IsLocalRing.exists_injective_finite_mvPowerSeries R
+    Stacks.IsLocalRing.exists_injective_finite_mvPowerSeries R
   have : CharP k p := ⟨fun a => by
     rw [← CharP.cast_eq_zero_iff R p a,
       ← map_natCast (e.comp MvPowerSeries.C),
       map_eq_zero_iff (e.comp MvPowerSeries.C) (he.comp MvPowerSeries.C_injective)]⟩
   have hk' : IsField k := hk.resolve_right fun hcohen => by
-    have : IsCohenRing k := hcohen
-    obtain ⟨q, hq, hmax⟩ := IsCohenRing.uniformizer_prime hcohen
+    have : Stacks.IsCohenRing k := hcohen
+    obtain ⟨q, hq, hmax⟩ := Stacks.IsCohenRing.uniformizer_prime hcohen
     have hqu : ¬ IsUnit (q : k) := fun h =>
       IsLocalRing.notMem_maximalIdeal.mpr h (hmax ▸ Ideal.mem_span_singleton_self _)
     have hpq : p ∣ q := not_not.mp ((CharP.isUnit_natCast_iff (R := k) Fact.out).not.mp hqu)
@@ -772,7 +772,7 @@ private theorem exists_injective_finite_mvPowerSeries_field
   let : Field k := hk'.toField
   exact ⟨k, inferInstance, inferInstance, n, e, he, hfin⟩
 
-private theorem isAdicComplete_quotient_local
+private theorem _root_.Stacks.isAdicComplete_quotient_local
     {R : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
     [IsPrecomplete (IsLocalRing.maximalIdeal R) R]
     (I : Ideal R) [IsLocalRing (R ⧸ I)] :
@@ -792,7 +792,7 @@ private theorem isAdicComplete_quotient_local
     exact IsPrecomplete.map_algebraMap_iff.mpr hpre
   exact ⟨⟩
 
-private theorem exists_derivation_apply_ne_zero_of_finiteType_complete_domain
+private theorem _root_.Stacks.exists_derivation_apply_ne_zero_of_finiteType_complete_domain
     {p : ℕ} [Fact p.Prime] {R : Type u} {B K : Type*}
     [CommRing R] [IsDomain R] [CharP R p] [IsNoetherianRing R] [IsLocalRing R]
     [IsAdicComplete (IsLocalRing.maximalIdeal R) R]
@@ -801,7 +801,7 @@ private theorem exists_derivation_apply_ne_zero_of_finiteType_complete_domain
     (f : B) (hf : ¬ ∃ x : K, algebraMap B K f = x ^ p) :
     ∃ D : Derivation ℤ B B, D f ≠ 0 := by
   obtain ⟨k, _, _, n, e, he, hfin⟩ :=
-    exists_injective_finite_mvPowerSeries_field (p := p) (R := R)
+    Stacks.exists_injective_finite_mvPowerSeries_field (p := p) (R := R)
   let A := MvPowerSeries (Fin n) k
   let : Algebra A R := e.toAlgebra
   let : Algebra A B := ((algebraMap R B).comp e).toAlgebra
@@ -812,14 +812,14 @@ private theorem exists_derivation_apply_ne_zero_of_finiteType_complete_domain
   have : FaithfulSMul A B := (faithfulSMul_iff_algebraMap_injective A B).2
     ((FaithfulSMul.algebraMap_injective R B).comp he)
   let : Algebra (ZMod p) k := ZMod.algebra k p
-  obtain ⟨T, hT⟩ := exists_pBasis (k := ZMod p) (K := k) p
-  exact exists_derivation_apply_ne_zero_of_finiteType_powerSeries k n T hT f hf
+  obtain ⟨T, hT⟩ := Stacks.exists_pBasis (k := ZMod p) (K := k) p
+  exact Stacks.exists_derivation_apply_ne_zero_of_finiteType_powerSeries k n T hT f hf
 
 /-- If a domain `B` of prime characteristic is of finite type over a Noetherian complete local
 ring, then every element of `B` that is not a p-th power in its fraction field is detected by an
 ordinary derivation of `B`. -/
 @[stacks 07PH]
-public theorem exists_derivation_apply_ne_zero_of_not_pow_fractionRing
+public theorem _root_.Stacks.exists_derivation_apply_ne_zero_of_not_pow_fractionRing
     {p : ℕ} [Fact p.Prime] {R B K : Type*}
     [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
     [IsAdicComplete (IsLocalRing.maximalIdeal R) R]
@@ -840,8 +840,8 @@ public theorem exists_derivation_apply_ne_zero_of_not_pow_fractionRing
   have : CharP Q p := e.charP he p
   have : Algebra.FiniteType Q B := .of_restrictScalars_finiteType R Q B
   have : IsAdicComplete (IsLocalRing.maximalIdeal Q) Q :=
-    isAdicComplete_quotient_local I
-  exact exists_derivation_apply_ne_zero_of_finiteType_complete_domain (R := Q) f hf
+    Stacks.isAdicComplete_quotient_local I
+  exact Stacks.exists_derivation_apply_ne_zero_of_finiteType_complete_domain (R := Q) f hf
 
 end
 
@@ -858,34 +858,34 @@ section
 universe u
 
 /-- A regular local ring is J-0. -/
-private theorem isJ0_of_isRegularLocalRing (A : Type*) [CommRing A]
-    [IsRegularLocalRing A] : IsJ0 A := by
-  have : IsRegularRing A := (IsLocalRing.isRegularRing_tfae (R := A)).out 1 3 |>.mp
+private theorem _root_.Stacks.isJ0_of_isRegularLocalRing (A : Type*) [CommRing A]
+    [IsRegularLocalRing A] : Stacks.IsJ0 A := by
+  have : IsRegularRing A := (Stacks.IsLocalRing.isRegularRing_tfae (R := A)).out 1 3 |>.mp
     (inferInstance : IsRegularLocalRing A)
-  exact isJ0_of_isRegularRing A
+  exact Stacks.isJ0_of_isRegularRing A
 
 /-- A finite extension of a J-0 domain with separable fraction fields is J-0. -/
-private theorem isJ0_of_finite_of_isSeparable_fractionRing
+private theorem _root_.Stacks.isJ0_of_finite_of_isSeparable_fractionRing
     (A B : Type*) [CommRing A] [IsNoetherianRing A] [IsDomain A]
     [CommRing B] [IsDomain B] [Algebra A B] [Module.Finite A B]
-    [FaithfulSMul A B] (hA : IsJ0 A)
+    [FaithfulSMul A B] (hA : Stacks.IsJ0 A)
     (hsep : letI := FractionRing.liftAlgebra A (FractionRing B)
-      Algebra.IsSeparable (FractionRing A) (FractionRing B)) : IsJ0 B := by
-  apply isJ0_of_finiteType_injective_of_isSeparable_fractionRing A B hA
+      Algebra.IsSeparable (FractionRing A) (FractionRing B)) : Stacks.IsJ0 B := by
+  apply Stacks.isJ0_of_finiteType_injective_of_isSeparable_fractionRing A B hA
     (FaithfulSMul.algebraMap_injective A B)
   let := FractionRing.liftAlgebra A (FractionRing B)
   let := hsep
   have : Algebra.FormallyEtale (FractionRing A) (FractionRing B) :=
     Algebra.FormallyEtale.of_isSeparable _ _
-  exact (Algebra.FormallySmooth.iff_isTranscendentalSeparable _ _).mp inferInstance
+  exact (Stacks.Algebra.FormallySmooth.iff_isTranscendentalSeparable _ _).mp inferInstance
 
 /-- In characteristic zero the finite regular subring has separable fraction field extension. -/
-private theorem isJ0_of_isPrecomplete_maximalIdeal_of_charZero
+private theorem _root_.Stacks.isJ0_of_isPrecomplete_maximalIdeal_of_charZero
     (R : Type u) [CommRing R] [IsNoetherianRing R] [IsLocalRing R] [IsDomain R]
-    [IsPrecomplete (IsLocalRing.maximalIdeal R) R] [CharZero R] : IsJ0 R := by
+    [IsPrecomplete (IsLocalRing.maximalIdeal R) R] [CharZero R] : Stacks.IsJ0 R := by
   have : IsAdicComplete (IsLocalRing.maximalIdeal R) R := ⟨⟩
   obtain ⟨d, Λ, _, _, _, hreg, _, f, hinj, hfin, _⟩ :=
-    IsLocalRing.exists_injective_finite_mvPowerSeries R
+    Stacks.IsLocalRing.exists_injective_finite_mvPowerSeries R
   let A := MvPowerSeries (Fin d) Λ
   have : IsDomain A := Function.Injective.isDomain f hinj
   let : Algebra A R := f.toAlgebra
@@ -893,7 +893,7 @@ private theorem isJ0_of_isPrecomplete_maximalIdeal_of_charZero
   have : FaithfulSMul A R := (faithfulSMul_iff_algebraMap_injective A R).mpr hinj
   have : IsRegularLocalRing A := hreg
   have : CharZero A := f.charZero
-  apply isJ0_of_finite_of_isSeparable_fractionRing A R (isJ0_of_isRegularLocalRing A)
+  apply Stacks.isJ0_of_finite_of_isSeparable_fractionRing A R (Stacks.isJ0_of_isRegularLocalRing A)
   let := FractionRing.liftAlgebra A (FractionRing R)
   have : IsScalarTower A (FractionRing A) (FractionRing R) :=
     FractionRing.isScalarTower_liftAlgebra A (FractionRing R)
@@ -903,11 +903,11 @@ private theorem isJ0_of_isPrecomplete_maximalIdeal_of_charZero
 
 /-- A derivation which does not vanish on a hypersurface equation modulo that equation
 exhibits a nonempty regular open subset of the hypersurface. -/
-private theorem isJ0_quotient_span_singleton_of_derivation
+private theorem _root_.Stacks.isJ0_quotient_span_singleton_of_derivation
     {R : Type*} [CommRing R] [IsRegularRing R] (f : R)
     [IsDomain (R ⧸ Ideal.span {f})] (D : Derivation ℤ R R)
     (hD : Ideal.Quotient.mk (Ideal.span {f}) (D f) ≠ 0) :
-    IsJ0 (R ⧸ Ideal.span {f}) := by
+    Stacks.IsJ0 (R ⧸ Ideal.span {f}) := by
   let I : Ideal R := Ideal.span {f}
   let B := R ⧸ I
   let π : R →+* B := Ideal.Quotient.mk I
@@ -922,36 +922,36 @@ private theorem isJ0_quotient_span_singleton_of_derivation
     rw [Stacks.DerivationExtension.locDeriv_algebraMap]
     exact IsLocalization.map_units A (⟨D f, hq⟩ : p.primeCompl)
   have : IsRegularRing A :=
-    (IsLocalRing.isRegularRing_tfae (R := A)).out 1 3 |>.mp
+    (Stacks.IsLocalRing.isRegularRing_tfae (R := A)).out 1 3 |>.mp
       (inferInstance : IsRegularLocalRing A)
   let J : Ideal A := I.map (algebraMap R A)
   have hJ : J = Ideal.span {x} := by simp [J, I, x, Ideal.map_span]
   have hreg : IsRegularRing (A ⧸ J) := by
     rw [hJ]
-    exact isRegularRing_quotient_span_singleton_of_isUnit_derivation x DA
+    exact Stacks.isRegularRing_quotient_span_singleton_of_isUnit_derivation x DA
       (hunit.map (Ideal.Quotient.mk _))
-  obtain ⟨e⟩ := nonempty_ringEquiv_localization_quotient I q.asIdeal
+  obtain ⟨e⟩ := Stacks.nonempty_ringEquiv_localization_quotient I q.asIdeal
   have : IsLocalRing (A ⧸ J) := e.symm.isLocalRing
   have : IsRegularLocalRing (A ⧸ J) := IsRegularLocalRing.of_isRegularRing_of_isLocalRing _
   exact IsRegularLocalRing.of_ringEquiv e
 
-private theorem coeff_mapCoeffsDerivation {R : Type*} [CommRing R]
+private theorem _root_.Stacks.coeff_mapCoeffsDerivation {R : Type*} [CommRing R]
     (D : Derivation ℤ R R) (f : Polynomial R) (n : ℕ) :
-    (mapCoeffsDerivation D f).coeff n = D (f.coeff n) := rfl
+    (Stacks.mapCoeffsDerivation D f).coeff n = D (f.coeff n) := rfl
 
 /-- Applying a derivation to the coefficients of a monic polynomial lowers its degree. -/
-private theorem degree_mapCoeffsDerivation_lt {R : Type*} [CommRing R] [Nontrivial R]
+private theorem _root_.Stacks.degree_mapCoeffsDerivation_lt {R : Type*} [CommRing R] [Nontrivial R]
     (D : Derivation ℤ R R) {f : Polynomial R} (hf : f.Monic) :
-    (mapCoeffsDerivation D f).degree < f.degree := by
+    (Stacks.mapCoeffsDerivation D f).degree < f.degree := by
   rw [Polynomial.degree_eq_natDegree hf.ne_zero, Polynomial.degree_lt_iff_coeff_zero]
   intro n hn
-  rw [coeff_mapCoeffsDerivation]
+  rw [Stacks.coeff_mapCoeffsDerivation]
   rcases eq_or_lt_of_le hn with rfl | hn
   · rw [Polynomial.coeff_natDegree, hf.leadingCoeff, D.map_one_eq_zero]
   · rw [Polynomial.coeff_eq_zero_of_natDegree_lt hn, map_zero]
 
 /-- An irreducible inseparable polynomial has a coefficient which is not a p-th power. -/
-private theorem exists_coeff_not_pow_of_irreducible_derivative_eq_zero
+private theorem _root_.Stacks.exists_coeff_not_pow_of_irreducible_derivative_eq_zero
     {K : Type*} [Field K] {p : ℕ} [Fact p.Prime] [CharP K p]
     {f : Polynomial K} (hf : Irreducible f) (hd : f.derivative = 0) :
     ∃ n : ℕ, ¬ ∃ a : K, f.coeff n = a ^ p := by
@@ -972,7 +972,7 @@ private theorem exists_coeff_not_pow_of_irreducible_derivative_eq_zero
   exact not_irreducible_pow hp.ne_one hf
 
 /-- A nonzero polynomial of degree below a monic equation stays nonzero in its quotient. -/
-private theorem quotient_mk_ne_zero_of_degree_lt {B : Type*} [CommRing B] [IsDomain B]
+private theorem _root_.Stacks.quotient_mk_ne_zero_of_degree_lt {B : Type*} [CommRing B] [IsDomain B]
     {f g : Polynomial B} (hg : g ≠ 0) (hdeg : g.degree < f.degree) :
     Ideal.Quotient.mk (Ideal.span {f}) g ≠ 0 := by
   intro h
@@ -980,8 +980,8 @@ private theorem quotient_mk_ne_zero_of_degree_lt {B : Type*} [CommRing B] [IsDom
   exact (not_le_of_gt hdeg) (Polynomial.degree_le_of_dvd hdvd hg)
 
 /-- Ring isomorphisms preserve the existence of a regular open subset. -/
-private theorem isJ0_of_ringEquiv {R S : Type*} [CommRing R] [CommRing S]
-    (e : R ≃+* S) (hR : IsJ0 R) : IsJ0 S := by
+private theorem _root_.Stacks.isJ0_of_ringEquiv {R S : Type*} [CommRing R] [CommRing S]
+    (e : R ≃+* S) (hR : Stacks.IsJ0 R) : Stacks.IsJ0 S := by
   obtain ⟨U, hU, hne, hreg⟩ := hR
   let h := PrimeSpectrum.homeomorphOfRingEquiv e
   refine ⟨h.symm ⁻¹' U, hU.preimage h.symm.continuous, ?_, ?_⟩
@@ -994,7 +994,7 @@ private theorem isJ0_of_ringEquiv {R S : Type*} [CommRing R] [CommRing S]
 
 /-- A monogenic integral domain over a regular algebra over a complete local ring is J-0
 in prime characteristic. -/
-private theorem isJ0_of_isRegularRing_adjoin_eq_top
+private theorem _root_.Stacks.isJ0_of_isRegularRing_adjoin_eq_top
     {T B S : Type*} [CommRing T] [IsNoetherianRing T] [IsLocalRing T]
     [IsAdicComplete (IsLocalRing.maximalIdeal T) T]
     [CommRing B] [IsDomain B] [IsRegularRing B]
@@ -1002,14 +1002,14 @@ private theorem isJ0_of_isRegularRing_adjoin_eq_top
     {p : ℕ} [Fact p.Prime] [CharP B p]
     [CommRing S] [IsDomain S] [Algebra B S] [FaithfulSMul B S]
     (x : S) (hx : IsIntegral B x) (hgen : Algebra.adjoin B {x} = ⊤) :
-    IsJ0 S := by
-  have : IsIntegrallyClosed B := IsRegularRing.isIntegrallyClosed B
+    Stacks.IsJ0 S := by
+  have : IsIntegrallyClosed B := Stacks.IsRegularRing.isIntegrallyClosed B
   let f := minpoly B x
   let H := IsAdjoinRootMonic.mkOfAdjoinEqTop hx hgen
   let e : (Polynomial B ⧸ Ideal.span {f}) ≃ₐ[B] S := H.toIsAdjoinRoot.adjoinRootAlgEquiv
   have : IsDomain (Polynomial B ⧸ Ideal.span {f}) :=
     Function.Injective.isDomain e.toRingHom e.injective
-  apply isJ0_of_ringEquiv e.toRingEquiv
+  apply Stacks.isJ0_of_ringEquiv e.toRingEquiv
   by_cases hd : f.derivative = 0
   · let := FractionRing.liftAlgebra B (FractionRing S)
     have : IsScalarTower B (FractionRing B) (FractionRing S) :=
@@ -1021,19 +1021,19 @@ private theorem isJ0_of_isRegularRing_adjoin_eq_top
       exact minpoly.irreducible hxf
     have hfd : (f.map (algebraMap B (FractionRing B))).derivative = 0 := by
       rw [Polynomial.derivative_map, hd, Polynomial.map_zero]
-    obtain ⟨n, hn⟩ := exists_coeff_not_pow_of_irreducible_derivative_eq_zero hfm hfd
+    obtain ⟨n, hn⟩ := Stacks.exists_coeff_not_pow_of_irreducible_derivative_eq_zero hfm hfd
     obtain ⟨D, hD⟩ :=
-      exists_derivation_apply_ne_zero_of_not_pow_fractionRing
+      Stacks.exists_derivation_apply_ne_zero_of_not_pow_fractionRing
         (R := T) (K := FractionRing B) (f.coeff n) (by simpa using hn)
-    apply isJ0_quotient_span_singleton_of_derivation f (mapCoeffsDerivation D)
-    refine quotient_mk_ne_zero_of_degree_lt (fun h => hD ?_)
-      (degree_mapCoeffsDerivation_lt D (minpoly.monic hx))
+    apply Stacks.isJ0_quotient_span_singleton_of_derivation f (Stacks.mapCoeffsDerivation D)
+    refine Stacks.quotient_mk_ne_zero_of_degree_lt (fun h => hD ?_)
+      (Stacks.degree_mapCoeffsDerivation_lt D (minpoly.monic hx))
     exact (congrArg (·.coeff n) h).trans (Polynomial.coeff_zero n)
-  · exact isJ0_quotient_span_singleton_of_derivation f (Polynomial.derivative'.restrictScalars ℤ)
-      (quotient_mk_ne_zero_of_degree_lt hd (Polynomial.degree_derivative_lt (minpoly.ne_zero hx)))
+  · exact Stacks.isJ0_quotient_span_singleton_of_derivation f (Polynomial.derivative'.restrictScalars ℤ)
+      (Stacks.quotient_mk_ne_zero_of_degree_lt hd (Polynomial.degree_derivative_lt (minpoly.ne_zero hx)))
 
 /-- Localizing the base of a monogenic algebra preserves its generator. -/
-private theorem adjoin_eq_top_of_isLocalizationAway
+private theorem _root_.Stacks.adjoin_eq_top_of_isLocalizationAway
     {B S Bf Sf : Type*} [CommRing B] [CommRing S] [CommRing Bf] [CommRing Sf]
     [Algebra B S] [Algebra B Bf] [Algebra S Sf] [Algebra B Sf] [Algebra Bf Sf]
     [IsScalarTower B S Sf] [IsScalarTower B Bf Sf]
@@ -1062,17 +1062,17 @@ private theorem adjoin_eq_top_of_isLocalizationAway
 
 /-- The J-0 property ascends through a monogenic integral extension of algebras over a
 complete local ring in prime characteristic. -/
-private theorem isJ0_of_adjoin_eq_top
+private theorem _root_.Stacks.isJ0_of_adjoin_eq_top
     {T B S : Type*} [CommRing T] [IsNoetherianRing T] [IsLocalRing T]
     [IsAdicComplete (IsLocalRing.maximalIdeal T) T]
     [CommRing B] [IsDomain B] [IsNoetherianRing B]
     [Algebra T B] [Algebra.FiniteType T B]
     {p : ℕ} [Fact p.Prime] [CharP B p]
     [CommRing S] [IsDomain S] [Algebra B S] [FaithfulSMul B S]
-    (hB : IsJ0 B)
+    (hB : Stacks.IsJ0 B)
     (x : S) (hx : IsIntegral B x) (hgen : Algebra.adjoin B {x} = ⊤) :
-    IsJ0 S := by
-  obtain ⟨f, hf, hreg⟩ := exists_regular_localizationAway B hB
+    Stacks.IsJ0 S := by
+  obtain ⟨f, hf, hreg⟩ := Stacks.exists_regular_localizationAway B hB
   let Bf := Localization.Away f
   let g : S := algebraMap B S f
   let Sf := Localization.Away g
@@ -1104,20 +1104,20 @@ private theorem isJ0_of_adjoin_eq_top
     (IsLocalization.injective Bf (powers_le_nonZeroDivisors_of_noZeroDivisors hf)) p
   have hxf : IsIntegral Bf (algebraMap S Sf x) :=
     (hx.map (IsScalarTower.toAlgHom B S Sf)).tower_top
-  exact isJ0_of_isLocalizationAway S Sf g
-    (isJ0_of_isRegularRing_adjoin_eq_top (T := T) (p := p)
-      (algebraMap S Sf x) hxf (adjoin_eq_top_of_isLocalizationAway f x hgen))
+  exact Stacks.isJ0_of_isLocalizationAway S Sf g
+    (Stacks.isJ0_of_isRegularRing_adjoin_eq_top (T := T) (p := p)
+      (algebraMap S Sf x) hxf (Stacks.adjoin_eq_top_of_isLocalizationAway f x hgen))
 
 /-- Finite domain extensions of a J-0 complete local domain are J-0 in prime characteristic. -/
-private theorem isJ0_of_finite_of_charP
+private theorem _root_.Stacks.isJ0_of_finite_of_charP
     {B S : Type*} [CommRing B] [IsNoetherianRing B] [IsLocalRing B]
     [IsAdicComplete (IsLocalRing.maximalIdeal B) B]
     [CommRing S] [IsDomain S] [Algebra B S] [Module.Finite B S]
     [FaithfulSMul B S] {p : ℕ} [Fact p.Prime] [CharP S p]
-    (hB : IsJ0 B) : IsJ0 S := by
-  have hsub : ∀ C : Subalgebra B S, IsJ0 C := by
+    (hB : Stacks.IsJ0 B) : Stacks.IsJ0 S := by
+  have hsub : ∀ C : Subalgebra B S, Stacks.IsJ0 C := by
     apply Subalgebra.induction_on_adjoin
-    · exact isJ0_of_ringEquiv (Algebra.botEquivOfInjective
+    · exact Stacks.isJ0_of_ringEquiv (Algebra.botEquivOfInjective
         (FaithfulSMul.algebraMap_injective B S)).symm.toRingEquiv hB
     · intro C x hC
       have : Module.Finite B C := Module.Finite.of_injective C.val.toLinearMap
@@ -1146,31 +1146,31 @@ private theorem isJ0_of_finite_of_charP
         obtain ⟨a, ha, he⟩ := hle z.property
         obtain rfl : a = z := Subtype.ext he
         exact ha
-      exact isJ0_of_adjoin_eq_top (T := B) (p := p) hC y hy hgen
-  exact isJ0_of_ringEquiv (Subalgebra.topEquiv : (⊤ : Subalgebra B S) ≃ₐ[B] S).toRingEquiv
+      exact Stacks.isJ0_of_adjoin_eq_top (T := B) (p := p) hC y hy hgen
+  exact Stacks.isJ0_of_ringEquiv (Subalgebra.topEquiv : (⊤ : Subalgebra B S) ≃ₐ[B] S).toRingEquiv
     (hsub ⊤)
 
 /-- **Stacks 07PI.** A Noetherian local domain complete for its maximal-ideal-adic topology is
 J-0. -/
 @[stacks 07PI]
-public theorem isJ0_of_isPrecomplete_maximalIdeal
+public theorem _root_.Stacks.isJ0_of_isPrecomplete_maximalIdeal
     (R : Type u) [CommRing R] [IsNoetherianRing R] [IsLocalRing R] [IsDomain R]
-    [IsPrecomplete (IsLocalRing.maximalIdeal R) R] : IsJ0 R := by
+    [IsPrecomplete (IsLocalRing.maximalIdeal R) R] : Stacks.IsJ0 R := by
   have : IsAdicComplete (IsLocalRing.maximalIdeal R) R := ⟨⟩
   obtain ⟨p, _⟩ := CharP.exists R
   rcases CharP.char_is_prime_or_zero R p with hp | rfl
   · have : Fact p.Prime := ⟨hp⟩
     obtain ⟨d, Λ, _, _, _, hreg, hcomplete, f, hinj, hfin, _⟩ :=
-      IsLocalRing.exists_injective_finite_mvPowerSeries R
+      Stacks.IsLocalRing.exists_injective_finite_mvPowerSeries R
     let B := MvPowerSeries (Fin d) Λ
     let : Algebra B R := f.toAlgebra
     have : Module.Finite B R := hfin
     have : FaithfulSMul B R := (faithfulSMul_iff_algebraMap_injective B R).mpr hinj
     have : IsRegularLocalRing B := hreg
     have : IsAdicComplete (IsLocalRing.maximalIdeal B) B := hcomplete
-    exact isJ0_of_finite_of_charP (p := p) (isJ0_of_isRegularLocalRing B)
+    exact Stacks.isJ0_of_finite_of_charP (p := p) (Stacks.isJ0_of_isRegularLocalRing B)
   · have : CharZero R := CharP.charP_to_charZero R
-    exact isJ0_of_isPrecomplete_maximalIdeal_of_charZero R
+    exact Stacks.isJ0_of_isPrecomplete_maximalIdeal_of_charZero R
 
 end
 
@@ -1184,19 +1184,19 @@ section
 
 universe u v
 
-private lemma isJ0_of_isRegularRing_07pj (R : Type*) [CommRing R] [IsRegularRing R]
-    [Nontrivial R] : IsJ0 R :=
+private lemma _root_.Stacks.isJ0_of_isRegularRing_07pj (R : Type*) [CommRing R] [IsRegularRing R]
+    [Nontrivial R] : Stacks.IsJ0 R :=
   ⟨Set.univ, isOpen_univ, Set.univ_nonempty, fun p _ =>
     IsRegularRing.isRegularLocalRing_localization p.asIdeal⟩
 
-private lemma isJ2_of_field (K : Type u) [Field K] : IsJ2 K := by
-  apply ((isJ2_tfae K).out 3 1).mp
+private lemma _root_.Stacks.isJ2_of_field (K : Type u) [Field K] : Stacks.IsJ2 K := by
+  apply ((Stacks.isJ2_tfae K).out 3 1).mp
   intro S _ _ _
   have : IsArtinianRing S := IsArtinianRing.of_finite K S
   exact isOpen_discrete _
 
-private lemma isJ0_of_finite_primeSpectrum (R : Type*) [CommRing R] [IsDomain R]
-    [Finite (PrimeSpectrum R)] : IsJ0 R := by
+private lemma _root_.Stacks.isJ0_of_finite_primeSpectrum (R : Type*) [CommRing R] [IsDomain R]
+    [Finite (PrimeSpectrum R)] : Stacks.IsJ0 R := by
   let p : PrimeSpectrum R := ⟨⊥, inferInstance⟩
   have hp : IsOpen ({p} : Set (PrimeSpectrum R)) := by
     rw [isOpen_iff_forall_specializes]
@@ -1213,21 +1213,21 @@ private lemma isJ0_of_finite_primeSpectrum (R : Type*) [CommRing R] [IsDomain R]
   let : Field (Localization.AtPrime (⊥ : Ideal R)) := IsFractionRing.toField R
   infer_instance
 
-private lemma isJ2_of_finite_primeSpectrum (R : Type u) [CommRing R] [IsNoetherianRing R]
-    [Finite (PrimeSpectrum R)] : IsJ2 R := by
-  apply ((isJ2_tfae R).out 3 1).mp
+private lemma _root_.Stacks.isJ2_of_finite_primeSpectrum (R : Type u) [CommRing R] [IsNoetherianRing R]
+    [Finite (PrimeSpectrum R)] : Stacks.IsJ2 R := by
+  apply ((Stacks.isJ2_tfae R).out 3 1).mp
   intro S _ _ _
   have : IsNoetherianRing S := IsNoetherianRing.of_finite R S
   have : Finite (PrimeSpectrum S) := Algebra.QuasiFinite.finite_primeSpectrum R S
-  apply isJ1_of_forall_quotient_isJ0
+  apply Stacks.isJ1_of_forall_quotient_isJ0
   intro p
   have : Finite (PrimeSpectrum (S ⧸ p.asIdeal)) :=
     Finite.of_injective _ (PrimeSpectrum.comap_injective_of_surjective
       (Ideal.Quotient.mk p.asIdeal) Ideal.Quotient.mk_surjective)
-  exact isJ0_of_finite_primeSpectrum _
+  exact Stacks.isJ0_of_finite_primeSpectrum _
 
-private lemma isJ2_of_isLocalRing_of_krullDimLE_one (R : Type u) [CommRing R]
-    [IsNoetherianRing R] [IsLocalRing R] [Ring.KrullDimLE 1 R] : IsJ2 R := by
+private lemma _root_.Stacks.isJ2_of_isLocalRing_of_krullDimLE_one (R : Type u) [CommRing R]
+    [IsNoetherianRing R] [IsLocalRing R] [Ring.KrullDimLE 1 R] : Stacks.IsJ2 R := by
   have hfinite : (Set.univ : Set (PrimeSpectrum R)).Finite := by
     apply Set.Finite.subset
       ((PrimeSpectrum.finite_setOfPred_isMin R).union
@@ -1237,7 +1237,7 @@ private lemma isJ2_of_isLocalRing_of_krullDimLE_one (R : Type u) [CommRing R]
     · exact Or.inl (PrimeSpectrum.isMin_iff.mpr hp)
     · exact Or.inr (PrimeSpectrum.ext (IsLocalRing.eq_maximalIdeal hp))
   have : Finite (PrimeSpectrum R) := Set.finite_univ_iff.mp hfinite
-  exact isJ2_of_finite_primeSpectrum R
+  exact Stacks.isJ2_of_finite_primeSpectrum R
 
 /-- **Stacks 07PJ.** A Nagata ring of Krull dimension at most one is J-2.
 
@@ -1245,10 +1245,10 @@ This is the Nagata case of `isJ2_of_standard_classes_and_finiteType`, stated wit
 `Ring.KrullDimLE 1` instead of `ringKrullDim R = 1`.  That is what the proof gives, and it is
 the form a scheme of dimension one needs: the section ring of an affine open of a
 one-dimensional scheme has Krull dimension *at most* one, and may well have dimension zero. -/
-public lemma isJ2_of_isNagataRing_of_krullDimLE_one (R : Type u) [CommRing R]
-    (hR : IsNagataRing R) [Ring.KrullDimLE 1 R] : IsJ2 R := by
+public lemma _root_.Stacks.isJ2_of_isNagataRing_of_krullDimLE_one (R : Type u) [CommRing R]
+    (hR : Stacks.IsNagataRing R) [Ring.KrullDimLE 1 R] : Stacks.IsJ2 R := by
   have : IsNoetherianRing R := hR.isNoetherianRing
-  apply ((isJ2_tfae R).out 4 1).mp
+  apply ((Stacks.isJ2_tfae R).out 4 1).mp
   intro p L _ _ _ _
   let : Algebra R L := ((algebraMap p.asIdeal.ResidueField L).comp
     (algebraMap R p.asIdeal.ResidueField)).toAlgebra
@@ -1264,7 +1264,7 @@ public lemma isJ2_of_isNagataRing_of_krullDimLE_one (R : Type u) [CommRing R]
     rw [IsScalarTower.algebraMap_apply R A K]
   let B := integralClosure A L
   have : Module.Finite A B :=
-    module_finite_integralClosure_of_isJapaneseRing (hR.isJapaneseRing_quotient p.asIdeal) K L
+    Stacks.module_finite_integralClosure_of_isJapaneseRing (hR.isJapaneseRing_quotient p.asIdeal) K L
   have : IsNoetherianRing B := IsNoetherianRing.of_finite A B
   have : Ring.KrullDimLE 1 A := Ring.krullDimLE_iff.mpr
     ((ringKrullDim_quotient_le p.asIdeal).trans (Ring.krullDimLE_iff.mp ‹Ring.KrullDimLE 1 R›))
@@ -1276,18 +1276,18 @@ public lemma isJ2_of_isNagataRing_of_krullDimLE_one (R : Type u) [CommRing R]
   refine ⟨C, ?_, ?_, ?_⟩
   · change Module.Finite R B
     exact Module.Finite.trans A B
-  · change IsJ0 B
-    exact isJ0_of_isRegularRing_07pj B
+  · change Stacks.IsJ0 B
+    exact Stacks.isJ0_of_isRegularRing_07pj B
   · change IsFractionRing B L
     exact integralClosure.isFractionRing_of_finite_extension K L
 
 @[ega "IV 6.12.6" "clause (i), affine case",
   ega "IV 7.8.4" "partial",
   sga "5 I 3.1.1" "special case"]
-private lemma isJ2_of_isDedekindDomain_of_charZero (R : Type u) [CommRing R]
-    [IsDedekindDomain R] [CharZero R] : IsJ2 R := by
+private lemma _root_.Stacks.isJ2_of_isDedekindDomain_of_charZero (R : Type u) [CommRing R]
+    [IsDedekindDomain R] [CharZero R] : Stacks.IsJ2 R := by
   classical
-  apply ((isJ2_tfae R).out 4 1).mp
+  apply ((Stacks.isJ2_tfae R).out 4 1).mp
   intro p L _ _ _ _
   let K := p.asIdeal.ResidueField
   let : Algebra R L := ((algebraMap K L).comp (algebraMap R K)).toAlgebra
@@ -1306,7 +1306,7 @@ private lemma isJ2_of_isDedekindDomain_of_charZero (R : Type u) [CommRing R]
     let f : C ≃ₐ[R] R := Algebra.botEquivOfInjective (IsFractionRing.injective R L)
     have : Module.Finite R C := Module.Finite.equiv f.symm.toLinearEquiv
     have : IsRegularRing C := IsRegularRing.of_ringEquiv f.symm.toRingEquiv
-    refine ⟨C, inferInstance, isJ0_of_isRegularRing_07pj C, ?_⟩
+    refine ⟨C, inferInstance, Stacks.isJ0_of_isRegularRing_07pj C, ?_⟩
     apply IsFractionRing.of_ringEquiv_left f.toRingEquiv
     intro x
     obtain ⟨r, rfl⟩ := f.symm.surjective x
@@ -1321,10 +1321,10 @@ private lemma isJ2_of_isDedekindDomain_of_charZero (R : Type u) [CommRing R]
     let e : C ≃ₐ[R] L := Subalgebra.topEquiv
     have : Module.Finite R C := Module.Finite.equiv e.symm.toLinearEquiv
     have : IsRegularRing C := IsRegularRing.of_ringEquiv e.symm.toRingEquiv
-    refine ⟨C, inferInstance, isJ0_of_isRegularRing_07pj C, ?_⟩
+    refine ⟨C, inferInstance, Stacks.isJ0_of_isRegularRing_07pj C, ?_⟩
     exact IsFractionRing.of_ringEquiv_left e.toRingEquiv fun _ => rfl
 
-private lemma exists_ringEquiv_factor_of_isDomain {R : Type*} [CommRing R] [IsDomain R]
+private lemma _root_.Stacks.exists_ringEquiv_factor_of_isDomain {R : Type*} [CommRing R] [IsDomain R]
     {ι : Type*} (S : ι → Type*) [∀ i, CommRing (S i)] [∀ i, Nontrivial (S i)]
     (e : R ≃+* ∀ i, S i) : ∃ i, Nonempty (R ≃+* S i) := by
   classical
@@ -1349,23 +1349,23 @@ private lemma exists_ringEquiv_factor_of_isDomain {R : Type*} [CommRing R] [IsDo
   let : Unique ι := ⟨⟨i⟩, hi⟩
   exact ⟨i, ⟨e.trans (RingEquiv.piUnique S)⟩⟩
 
-private lemma isJ2_of_isPrecomplete_maximalIdeal (R : Type u) [CommRing R]
+private lemma _root_.Stacks.isJ2_of_isPrecomplete_maximalIdeal (R : Type u) [CommRing R]
     [IsNoetherianRing R] [IsLocalRing R] [IsPrecomplete (IsLocalRing.maximalIdeal R) R] :
-    IsJ2 R := by
-  apply ((isJ2_tfae R).out 3 1).mp
+    Stacks.IsJ2 R := by
+  apply ((Stacks.isJ2_tfae R).out 3 1).mp
   intro S _ _ _
   have : IsNoetherianRing S := IsNoetherianRing.of_finite R S
-  apply isJ1_of_forall_quotient_isJ0
+  apply Stacks.isJ1_of_forall_quotient_isJ0
   intro p
   let A := S ⧸ p.asIdeal
   have : Module.Finite R A := Module.Finite.trans S A
-  have hR : IsNoetherianCompleteLocalRing R :=
+  have hR : Stacks.IsNoetherianCompleteLocalRing R :=
     ⟨inferInstance, inferInstance, IsAdicComplete.mk⟩
   obtain ⟨n, T, hT, hcomplete, ⟨e⟩⟩ :=
-    finite_isProduct_isNoetherianCompleteLocalRing (S := A) hR
+    Stacks.finite_isProduct_isNoetherianCompleteLocalRing (S := A) hR
   let := hT
   have (i : Fin n) : IsLocalRing (T i) := (hcomplete i).isLocal
-  obtain ⟨i, ⟨f⟩⟩ := exists_ringEquiv_factor_of_isDomain T e
+  obtain ⟨i, ⟨f⟩⟩ := Stacks.exists_ringEquiv_factor_of_isDomain T e
   have : IsLocalRing A := RingEquiv.isLocalRing f.symm
   have : IsPrecomplete (IsLocalRing.maximalIdeal (T i)) (T i) :=
     (hcomplete i).isComplete.toIsPrecomplete
@@ -1373,11 +1373,11 @@ private lemma isJ2_of_isPrecomplete_maximalIdeal (R : Type u) [CommRing R]
     apply (IsPrecomplete.congr_ringEquiv _ f).mp
     rw [IsLocalRing.map_ringEquiv_maximalIdeal]
     infer_instance
-  exact isJ0_of_isPrecomplete_maximalIdeal A
+  exact Stacks.isJ0_of_isPrecomplete_maximalIdeal A
 
 /-- Being J-1 is invariant under ring isomorphisms. -/
-public lemma isJ1_of_ringEquiv {R S : Type*} [CommRing R] [CommRing S]
-    (e : R ≃+* S) (h : IsJ1 R) : IsJ1 S := by
+public lemma _root_.Stacks.isJ1_of_ringEquiv {R S : Type*} [CommRing R] [CommRing S]
+    (e : R ≃+* S) (h : Stacks.IsJ1 R) : Stacks.IsJ1 S := by
   have hopen := h.preimage (PrimeSpectrum.continuous_comap e.toRingHom)
   change IsOpen {p : PrimeSpectrum S | IsRegularLocalRing (Localization.AtPrime p.asIdeal)}
   convert hopen using 1
@@ -1390,8 +1390,8 @@ public lemma isJ1_of_ringEquiv {R S : Type*} [CommRing R] [CommRing S]
   exact ⟨fun _ => IsRegularLocalRing.of_ringEquiv f.symm,
     fun _ => IsRegularLocalRing.of_ringEquiv f⟩
 
-private lemma isJ2_of_finiteType (R : Type u) (S : Type v) [CommRing R] [CommRing S]
-    [Algebra R S] [Algebra.FiniteType R S] (h : IsJ2 R) : IsJ2 S := by
+private lemma _root_.Stacks.isJ2_of_finiteType (R : Type u) (S : Type v) [CommRing R] [CommRing S]
+    [Algebra R S] [Algebra.FiniteType R S] (h : Stacks.IsJ2 R) : Stacks.IsJ2 S := by
   intro T _ _ _
   let : Algebra R T := ((algebraMap S T).comp (algebraMap R S)).toAlgebra
   have : IsScalarTower R S T := IsScalarTower.of_algebraMap_eq fun _ => rfl
@@ -1400,34 +1400,34 @@ private lemma isJ2_of_finiteType (R : Type u) (S : Type v) [CommRing R] [CommRin
   have : Small.{u} T := Algebra.FiniteType.small (R := R)
   have : Algebra.FiniteType R (Shrink.{u} T) :=
     Algebra.FiniteType.equiv inferInstance (Shrink.algEquiv R T).symm
-  exact isJ1_of_ringEquiv (Shrink.algEquiv R T).toRingEquiv (h (Shrink.{u} T))
+  exact Stacks.isJ1_of_ringEquiv (Shrink.algEquiv R T).toRingEquiv (h (Shrink.{u} T))
 
 /-- **Stacks 07PJ.** Fields, Noetherian complete local rings, the integers, one-dimensional
 Noetherian local rings, one-dimensional Nagata rings, and characteristic-zero Dedekind domains
 are J-2; moreover, every finite type algebra over a J-2 ring is J-2. -/
 @[stacks 07PJ, ega "0 22.7.6", ega "IV 6.12.6" "(i)", sga "5 I 3.1.1" "affine case"]
-public theorem isJ2_of_standard_classes_and_finiteType :
-    (∀ (K : Type u) [Field K], IsJ2 K) ∧
+public theorem _root_.Stacks.isJ2_of_standard_classes_and_finiteType :
+    (∀ (K : Type u) [Field K], Stacks.IsJ2 K) ∧
     (∀ (R : Type u) [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
-      [IsPrecomplete (IsLocalRing.maximalIdeal R) R], IsJ2 R) ∧
-    IsJ2 ℤ ∧
+      [IsPrecomplete (IsLocalRing.maximalIdeal R) R], Stacks.IsJ2 R) ∧
+    Stacks.IsJ2 ℤ ∧
     (∀ (R : Type u) [CommRing R] [IsNoetherianRing R] [IsLocalRing R],
-      ringKrullDim R = 1 → IsJ2 R) ∧
+      ringKrullDim R = 1 → Stacks.IsJ2 R) ∧
     (∀ (R : Type u) [CommRing R],
-      IsNagataRing R → ringKrullDim R = 1 → IsJ2 R) ∧
+      Stacks.IsNagataRing R → ringKrullDim R = 1 → Stacks.IsJ2 R) ∧
     (∀ (R : Type u) [CommRing R] [IsDedekindDomain R] [CharZero R],
-      IsJ2 R) ∧
+      Stacks.IsJ2 R) ∧
     (∀ (R : Type u) (S : Type v) [CommRing R] [CommRing S] [Algebra R S]
-      [Algebra.FiniteType R S], IsJ2 R → IsJ2 S) := by
-  refine ⟨isJ2_of_field, isJ2_of_isPrecomplete_maximalIdeal,
-    isJ2_of_isDedekindDomain_of_charZero ℤ, ?_, ?_,
-    isJ2_of_isDedekindDomain_of_charZero, isJ2_of_finiteType⟩
+      [Algebra.FiniteType R S], Stacks.IsJ2 R → Stacks.IsJ2 S) := by
+  refine ⟨Stacks.isJ2_of_field, Stacks.isJ2_of_isPrecomplete_maximalIdeal,
+    Stacks.isJ2_of_isDedekindDomain_of_charZero ℤ, ?_, ?_,
+    Stacks.isJ2_of_isDedekindDomain_of_charZero, Stacks.isJ2_of_finiteType⟩
   · intro R _ _ _ hdim
     have : Ring.KrullDimLE 1 R := Ring.krullDimLE_iff.mpr (by simp [hdim])
-    exact isJ2_of_isLocalRing_of_krullDimLE_one R
+    exact Stacks.isJ2_of_isLocalRing_of_krullDimLE_one R
   · intro R _ hR hdim
     have : Ring.KrullDimLE 1 R := Ring.krullDimLE_iff.mpr (by simp [hdim])
-    exact isJ2_of_isNagataRing_of_krullDimLE_one R hR
+    exact Stacks.isJ2_of_isNagataRing_of_krullDimLE_one R hR
 
 end
 

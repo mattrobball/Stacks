@@ -46,14 +46,14 @@ transfers the ring-level depth and `(S₂)` statements of [Stacks, Tag 0E9R] to 
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 attribute [local instance 5000] HasDerivedCategory.standard
-attribute [local instance 10000] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance 10000] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 universe u w
 
@@ -100,8 +100,8 @@ theorem nonempty_modulesStalk_homology_iso_extendScalars {X : Scheme.{u}}
   let G := ModuleCat.extendScalars.{u, u, u} g
   let I : F.mapDerivedCategory.obj K ≅ G.mapDerivedCategory.obj ω :=
     (F.mapDerivedCategory.mapIso e₀).symm ≪≫ F.mapDerivedCategoryFactors.app E₀ ≪≫ dS
-  exact ⟨((F.mapDerivedCategoryHomologyIso i).app K).symm ≪≫
-    (DerivedCategory.homologyFunctor _ i).mapIso I ≪≫ (G.mapDerivedCategoryHomologyIso i).app ω⟩
+  exact ⟨(((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F i)).app K).symm ≪≫
+    (DerivedCategory.homologyFunctor _ i).mapIso I ≪≫ ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G i)).app ω⟩
 
 end StalkHomology
 
@@ -157,7 +157,7 @@ section Shriek
 
 open DerivedPushforward
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
   (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
 
 /-- **The chart data of [Stacks, Tag 0E9V].** Under the hypotheses of the tag, `x` has an affine

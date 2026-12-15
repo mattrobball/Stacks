@@ -544,7 +544,7 @@ def derivedAbelianLowerShriekSingleComparison
     S.derivedAbelianLowerShriekComparison.app ((HomotopyCategory.singleFunctor
       (Sheaf S.sourceTopology AddCommGrpCat.{max w u₀ u₁ u₂ v₀ v₁ v₂}) 0).obj F') ≫
     DerivedCategory.Qh.map
-      ((S.abelianLowerShriek.mapHomotopyCategorySingleFunctor 0).hom.app F') ≫
+      (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor S.abelianLowerShriek 0)).hom.app F') ≫
     (DerivedCategory.singleFunctorIsoCompQh
       (Sheaf S.totalTopology AddCommGrpCat.{max w u₀ u₁ u₂ v₀ v₁ v₂}) 0).inv.app
         (S.abelianLowerShriek.obj F')

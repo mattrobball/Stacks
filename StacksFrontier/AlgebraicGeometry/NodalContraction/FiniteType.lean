@@ -27,13 +27,15 @@ of [Stacks, Tag 0CDF].
 * [Stacks Project, Tag 0805](https://stacks.math.columbia.edu/tag/0805)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### `A` as the filtered colimit of its finitely generated subalgebras -/
 
@@ -66,29 +68,29 @@ private def finiteSubalgebraIsColimit (R A : Type u) [CommRing R] [CommRing A] [
 whose source is locally of finite type over `Spec R` is already proper over the spectrum of a
 finitely generated `R`-subalgebra of `A`. This is a case of [Stacks, Tag 0EX1]. -/
 private theorem exists_isProper_over_finiteSubalgebra (R A : Type u) [CommRing R] [CommRing A]
-    [Algebra R A] {Y : Scheme.{u}} (f : Y ⟶ Spec (.of A)) [IsProper f]
-    [LocallyOfFiniteType (f ≫ Spec.map (CommRingCat.ofHom (algebraMap R A)))] :
-    ∃ s : Finset A, IsProper (f ≫ Spec.map (CommRingCat.ofHom
+    [Algebra R A] {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsProper f]
+    [AlgebraicGeometry.LocallyOfFiniteType (f ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)))] :
+    ∃ s : Finset A, AlgebraicGeometry.IsProper (f ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Algebra.adjoin R (s : Set A)).val.toRingHom)) := by
-  let Dg := (finiteSubalgebraDiagram R A).op ⋙ Scheme.Spec
-  let c := Scheme.Spec.mapCone (finiteSubalgebraCocone R A).op
-  let t : Dg ⟶ (Functor.const (Finset A)ᵒᵖ).obj (Spec (.of R)) :=
-    { app := fun s ↦ Spec.map (CommRingCat.ofHom
+  let Dg := (finiteSubalgebraDiagram R A).op ⋙ AlgebraicGeometry.Scheme.Spec
+  let c := AlgebraicGeometry.Scheme.Spec.mapCone (finiteSubalgebraCocone R A).op
+  let t : Dg ⟶ (Functor.const (Finset A)ᵒᵖ).obj (AlgebraicGeometry.Spec (.of R)) :=
+    { app := fun s ↦ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap R (Algebra.adjoin R (s.unop : Set A))))
       naturality := by
         intro i j g
         dsimp [Dg, finiteSubalgebraDiagram]
-        rw [← Spec.map_comp]
+        rw [← AlgebraicGeometry.Spec.map_comp]
         rfl }
-  have hc : IsLimit c := isLimitOfPreserves Scheme.Spec (finiteSubalgebraIsColimit R A).op
-  let p := Spec.map (CommRingCat.ofHom (algebraMap R A))
+  have hc : IsLimit c := isLimitOfPreserves AlgebraicGeometry.Scheme.Spec (finiteSubalgebraIsColimit R A).op
+  let p := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))
   have hp : c.π ≫ t = (Functor.const (Finset A)ᵒᵖ).map p := by
     ext s
-    change Spec.map (CommRingCat.ofHom (Algebra.adjoin R (s.unop : Set A)).val.toRingHom) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap R (Algebra.adjoin R (s.unop : Set A)))) = p
-    rw [← Spec.map_comp]
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Algebra.adjoin R (s.unop : Set A)).val.toRingHom) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R (Algebra.adjoin R (s.unop : Set A)))) = p
+    rw [← AlgebraicGeometry.Spec.map_comp]
     rfl
-  let : ∀ {i j : (Finset A)ᵒᵖ} (g : i ⟶ j), IsAffineHom (Dg.map g) := by
+  let : ∀ {i j : (Finset A)ᵒᵖ} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (Dg.map g) := by
     intro i j g
     dsimp [Dg]
     infer_instance
@@ -100,7 +102,7 @@ private theorem exists_isProper_over_finiteSubalgebra (R A : Type u) [CommRing R
     intro i
     change QuasiSeparatedSpace (PrimeSpectrum (Algebra.adjoin R (i.unop : Set A)))
     infer_instance
-  have : IsProper (show Y ⟶ c.pt from f) := inferInstanceAs (IsProper f)
+  have : AlgebraicGeometry.IsProper (show Y ⟶ c.pt from f) := inferInstanceAs (AlgebraicGeometry.IsProper f)
   obtain ⟨s, hs⟩ :=
     eventually_isProper_comp_π_app_of_isLimit Dg t c hc p hp (f ≫ p) f rfl
   exact ⟨s.unop, hs s (𝟙 s)⟩
@@ -111,38 +113,38 @@ private theorem exists_isProper_over_finiteSubalgebra (R A : Type u) [CommRing R
 curve, `X'` is affine and `X` is locally of finite type over `Spec R` through `b`, then `X'` is
 locally of finite type over `Spec R`. -/
 private theorem locallyOfFiniteType_of_contraction_of_isAffine
-    {R : Type u} [CommRing R] [IsNoetherianRing R] {X X' : Scheme.{u}} [IsAffine X']
+    {R : Type u} [CommRing R] [IsNoetherianRing R] {X X' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X']
     {D : X.IdealSheafData} {b : X ⟶ X'} (hb : IsContractionOfExceptionalCurve D b)
-    (f : X' ⟶ Spec (.of R)) [LocallyOfFiniteType (b ≫ f)] :
-    LocallyOfFiniteType f := by
-  let φ : CommRingCat.of R ⟶ Γ(X', ⊤) := (Scheme.ΓSpecIso (.of R)).inv ≫ f.appTop
+    (f : X' ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.LocallyOfFiniteType (b ≫ f)] :
+    AlgebraicGeometry.LocallyOfFiniteType f := by
+  let φ : CommRingCat.of R ⟶ Γ(X', ⊤) := (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫ f.appTop
   let : Algebra R Γ(X', ⊤) := φ.hom.toAlgebra
-  have hf : X'.toSpecΓ ≫ Spec.map φ = f := by
-    apply ext_to_Spec
-    change (Scheme.ΓSpecIso (.of R)).inv ≫ (X'.toSpecΓ ≫ Spec.map φ).appTop = φ
-    rw [Scheme.Hom.comp_appTop, Scheme.toSpecΓ_appTop, ← Category.assoc,
-      ← Scheme.ΓSpecIso_inv_naturality, Category.assoc, Iso.inv_hom_id, Category.comp_id]
-  have : IsProper b := hb.isProper
+  have hf : X'.toSpecΓ ≫ AlgebraicGeometry.Spec.map φ = f := by
+    apply AlgebraicGeometry.ext_to_Spec
+    change (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫ (X'.toSpecΓ ≫ AlgebraicGeometry.Spec.map φ).appTop = φ
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.toSpecΓ_appTop, ← Category.assoc,
+      ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality, Category.assoc, Iso.inv_hom_id, Category.comp_id]
+  have : AlgebraicGeometry.IsProper b := hb.isProper
   have : IsIso b.appTop := isIso_appTop_of_isContractionOfExceptionalCurve hb
-  let : LocallyOfFiniteType ((b ≫ X'.toSpecΓ) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap R Γ(X', ⊤)))) := by
-    change LocallyOfFiniteType ((b ≫ X'.toSpecΓ) ≫ Spec.map φ)
-    simpa only [Category.assoc, hf] using inferInstanceAs (LocallyOfFiniteType (b ≫ f))
+  let : AlgebraicGeometry.LocallyOfFiniteType ((b ≫ X'.toSpecΓ) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R Γ(X', ⊤)))) := by
+    change AlgebraicGeometry.LocallyOfFiniteType ((b ≫ X'.toSpecΓ) ≫ AlgebraicGeometry.Spec.map φ)
+    simpa only [Category.assoc, hf] using inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (b ≫ f))
   obtain ⟨s, hs⟩ := exists_isProper_over_finiteSubalgebra R Γ(X', ⊤) (b ≫ X'.toSpecΓ)
   set B := Algebra.adjoin R (s : Set Γ(X', ⊤)) with hBdef
   set ψ : CommRingCat.of B ⟶ Γ(X', ⊤) := CommRingCat.ofHom B.val.toRingHom with hψdef
   let : Algebra.FiniteType R B := Algebra.FiniteType.adjoin_of_finite s.finite_toSet
   have : IsNoetherianRing B := Algebra.FiniteType.isNoetherianRing R B
-  have hfin := finiteGlobalSectionsOfProper B inferInstance ((b ≫ X'.toSpecΓ) ≫ Spec.map ψ) hs
-  have hkey : (Scheme.ΓSpecIso (CommRingCat.of B)).inv ≫
-      ((b ≫ X'.toSpecΓ) ≫ Spec.map ψ).appTop = ψ ≫ b.appTop := by
-    rw [Scheme.Hom.comp_appTop, Scheme.Hom.comp_appTop, Scheme.toSpecΓ_appTop,
-      ← Category.assoc, ← Scheme.ΓSpecIso_inv_naturality, Category.assoc,
+  have hfin := finiteGlobalSectionsOfProper B inferInstance ((b ≫ X'.toSpecΓ) ≫ AlgebraicGeometry.Spec.map ψ) hs
+  have hkey : (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of B)).inv ≫
+      ((b ≫ X'.toSpecΓ) ≫ AlgebraicGeometry.Spec.map ψ).appTop = ψ ≫ b.appTop := by
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.toSpecΓ_appTop,
+      ← Category.assoc, ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality, Category.assoc,
       Iso.inv_hom_id_assoc]
   have h1 : (ψ ≫ b.appTop).hom.Finite := by
     rw [← hkey]
     exact hfin.comp (RingHom.Finite.of_surjective _
-      (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (CommRingCat.of B)).inv).2)
+      (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of B)).inv).2)
   have h2 : ψ.hom.Finite := by
     rw [show ψ = (ψ ≫ b.appTop) ≫ CategoryTheory.inv b.appTop by
       rw [Category.assoc, IsIso.hom_inv_id, Category.comp_id]]
@@ -153,27 +155,27 @@ private theorem locallyOfFiniteType_of_contraction_of_isAffine
       ((RingHom.finiteType_algebraMap (A := R) (B := ↥B)).mpr inferInstance)
     rwa [show ψ.hom.comp (algebraMap R B) = algebraMap R Γ(X', ⊤) from
       B.val.comp_algebraMap] at h3
-  have : LocallyOfFiniteType (Spec.map φ) :=
-    (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType.{u})).mpr hft
-  have : MorphismProperty.RespectsIso (@LocallyOfFiniteType.{u}) :=
+  have : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map φ) :=
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType.{u})).mpr hft
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.LocallyOfFiniteType.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   rw [← hf]
-  exact (MorphismProperty.cancel_left_of_respectsIso (@LocallyOfFiniteType.{u}) X'.toSpecΓ
-    (Spec.map φ)).mpr inferInstance
+  exact (MorphismProperty.cancel_left_of_respectsIso (@AlgebraicGeometry.LocallyOfFiniteType.{u}) X'.toSpecΓ
+    (AlgebraicGeometry.Spec.map φ)).mpr inferInstance
 
 /-! ### Restricting a contraction to an open neighbourhood of its centre -/
 
 /-- **A contraction restricts to a contraction.** On an open `U` containing the centre, the
 restriction of a contraction contracts the restricted ideal sheaf. This uses that blowing up
 commutes with the flat base change `U ⟶ X'` ([Stacks, Tag 0805]). -/
-private theorem contraction_restrict {X X' : Scheme.{u}} (D : X.IdealSheafData) (b : X ⟶ X')
-    (z : X') (hz : IsClosed ({z} : Set X')) [IsNoetherian X']
+private theorem contraction_restrict {X X' : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData) (b : X ⟶ X')
+    (z : X') (hz : IsClosed ({z} : Set X')) [AlgebraicGeometry.IsNoetherian X']
     (hreg : IsRegularLocalRing (X'.presheaf.stalk z))
     (hdim : ringKrullDim (X'.presheaf.stalk z) = 2)
-    (hD : D = (Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X')).comap b)
-    (ε : X ≅ blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X')))
+    (hD : D = (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X')).comap b)
+    (ε : X ≅ blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X')))
     (hε : ε.hom ≫
-      blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X')) = b)
+      blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X')) = b)
     (U : X'.Opens) (hzU : z ∈ U) :
     IsContractionOfExceptionalCurve (D.comap (b ⁻¹ᵁ U).ι) (b ∣_ U) := by
   let zU : U := ⟨z, hzU⟩
@@ -183,27 +185,27 @@ private theorem contraction_restrict {X X' : Scheme.{u}} (D : X.IdealSheafData) 
       change (y : X') = z ↔ y = zU
       exact ⟨fun h => Subtype.ext h, fun h => congrArg Subtype.val h⟩
     exact hpre ▸ hz.preimage continuous_subtypeVal
-  let I := Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X')
-  let J := Scheme.IdealSheafData.vanishingIdeal (⟨{zU}, hz'⟩ : Closeds U)
+  let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X')
+  let J := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{zU}, hz'⟩ : Closeds U)
   have hIJ : I.comap U.ι = J := pointIdeal_comap_open z hz U hzU hz'
   have : IsRegularLocalRing (U.toScheme.presheaf.stalk zU) := by
     let := hreg
     exact IsRegularLocalRing.of_ringEquiv (U.stalkIso zU).commRingCatIsoToRingEquiv.symm
-  have : NoetherianSpace X' := IsNoetherian.noetherianSpace
+  have : NoetherianSpace X' := AlgebraicGeometry.IsNoetherian.noetherianSpace
   have : NoetherianSpace {x : X' // x ∈ U} := NoetherianSpace.set _
   have : CompactSpace U.toScheme := by
     change CompactSpace {x : X' // x ∈ U}
     exact NoetherianSpace.compactSpace _
-  have : IsNoetherian U.toScheme := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian U.toScheme := ⟨⟩
   refine ⟨inferInstance, zU, hz', inferInstance, ?_, ?_, ?_⟩
   · rw [(U.stalkIso zU).commRingCatIsoToRingEquiv.ringKrullDim]
     exact hdim
   · change D.comap (b ⁻¹ᵁ U).ι = J.comap (b ∣_ U)
-    rw [hD, ← Scheme.IdealSheafData.comap_comp, ← hIJ, ← Scheme.IdealSheafData.comap_comp,
-      morphismRestrict_ι]
+    rw [hD, ← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, ← hIJ, ← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp,
+      AlgebraicGeometry.morphismRestrict_ι]
   · obtain ⟨h, hh⟩ := exists_isPullback_blowUpToBase_comap U.ι I
     have hlocal : IsPullback (b ∣_ U) ((b ⁻¹ᵁ U).ι ≫ ε.hom) U.ι (blowUpToBase I) :=
-      (isPullback_morphismRestrict b U).of_iso (Iso.refl _) (Iso.refl _) ε (Iso.refl _)
+      (AlgebraicGeometry.isPullback_morphismRestrict b U).of_iso (Iso.refl _) (Iso.refl _) ε (Iso.refl _)
         (by simp) (by simp) (by simp) (by simpa using hε.symm)
     let eU := hlocal.isoPullback ≪≫ hh.isoPullback.symm
     have hcomm : eU.hom ≫ blowUpToBase (I.comap U.ι) = b ∣_ U := by
@@ -221,28 +223,28 @@ relative dimension one over a Noetherian ring `R`. Then `X' ⟶ Spec R` is local
 presentation. -/
 public theorem locallyOfFinitePresentation_of_isContractionOfExceptionalCurve
     {R : Type u} [CommRing R] [IsNoetherianRing R]
-    {X X' : Scheme.{u}} (D : X.IdealSheafData) (k : Type u) [Field k]
+    {X X' : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData) (k : Type u) [Field k]
     (e : projectiveLineProj k ≅ D.subscheme)
     (b : X ⟶ X') (hb : IsContractionOfExceptionalCurve D b)
-    (f' : X' ⟶ Spec (.of R))
+    (f' : X' ⟶ AlgebraicGeometry.Spec (.of R))
     (hf : IsAtWorstNodalOfRelativeDimensionOne (b ≫ f')) :
-    LocallyOfFinitePresentation f' := by
+    AlgebraicGeometry.LocallyOfFinitePresentation f' := by
   have _ : projectiveLineProj k ≅ D.subscheme := e
-  have : LocallyOfFinitePresentation (b ≫ f') := locallyOfFinitePresentation hf.1.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (b ≫ f') := locallyOfFinitePresentation hf.1.1
   have := hb.isNoetherian
   obtain ⟨z, hz, hreg, hdim, hD, ε, hε⟩ := hb.exists_blowUp_iso
   obtain ⟨U, hUaff, hzU, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := X') (U := ⊤) (x := z) trivial
-  have : IsAffine U.toScheme := hUaff
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := X') (U := ⊤) (x := z) trivial
+  have : AlgebraicGeometry.IsAffine U.toScheme := hUaff
   have hc : IsContractionOfExceptionalCurve (D.comap (b ⁻¹ᵁ U).ι) (b ∣_ U) :=
     contraction_restrict D b z hz hreg hdim hD ε hε U hzU
-  have : LocallyOfFiniteType ((b ∣_ U) ≫ U.ι ≫ f') := by
-    rw [← Category.assoc, morphismRestrict_ι, Category.assoc]
+  have : AlgebraicGeometry.LocallyOfFiniteType ((b ∣_ U) ≫ U.ι ≫ f') := by
+    rw [← Category.assoc, AlgebraicGeometry.morphismRestrict_ι, Category.assoc]
     infer_instance
-  have hU : LocallyOfFiniteType (U.ι ≫ f') :=
+  have hU : AlgebraicGeometry.LocallyOfFiniteType (U.ι ≫ f') :=
     locallyOfFiniteType_of_contraction_of_isAffine hc (U.ι ≫ f')
   let W : X'.Opens := ⟨({z} : Set X')ᶜ, hz.isOpen_compl⟩
-  have hW : LocallyOfFiniteType (W.ι ≫ f') := by
+  have hW : AlgebraicGeometry.LocallyOfFiniteType (W.ι ≫ f') := by
     have := locallyOfFinitePresentation (nodal_on_compl_centre b z hz ε hε f' hf).1.1
     infer_instance
   let C : Bool → X'.Opens := fun t => if t then U else W
@@ -251,10 +253,10 @@ public theorem locallyOfFinitePresentation_of_isContractionOfExceptionalCurve
     by_cases hy : y = z
     · exact ⟨true, hy ▸ hzU⟩
     · exact ⟨false, hy⟩
-  have : IsZariskiLocalAtSource (@LocallyOfFiniteType.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FiniteType)
-  have : LocallyOfFiniteType f' :=
-    IsZariskiLocalAtSource.of_iSup_eq_top (P := @LocallyOfFiniteType.{u}) C hcover
+  have : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyOfFiniteType.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FiniteType)
+  have : AlgebraicGeometry.LocallyOfFiniteType f' :=
+    AlgebraicGeometry.IsZariskiLocalAtSource.of_iSup_eq_top (P := @AlgebraicGeometry.LocallyOfFiniteType.{u}) C hcover
       (fun t => by cases t with
         | false => exact hW
         | true => exact hU)
@@ -263,3 +265,4 @@ public theorem locallyOfFinitePresentation_of_isContractionOfExceptionalCurve
 end AlgebraicGeometry
 
 end
+end Stacks

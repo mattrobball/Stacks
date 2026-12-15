@@ -22,15 +22,17 @@ uniformizer of the base is, up to a unit, a suitable power in the extension.
 
 @[expose] public section
 
+namespace Stacks
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 section
 
 universe u v w x y z
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
-open Polynomial
+open _root_.Polynomial
 
 theorem isMaximal_comap_of_integral_square
     (A B C D : Type*) [CommRing A] [CommRing B] [CommRing C] [CommRing D]
@@ -645,3 +647,4 @@ theorem formallySmoothNAdic_of_uniformizer_pow_eq
 end
 
 end IsDiscreteValuationRing
+end Stacks

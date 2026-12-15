@@ -50,18 +50,18 @@ universe u
 
 namespace Stacks.AbelMap
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk)
-  [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
+  [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
   [Smooth (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
-  [IsProjectiveVariety k (B.inclusion.map f)]
+  [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 _)
   {d : ℕ} {P : Subfunctor (picardFunctor B hX hk f)}
   (hP : IsDegreeComponent B hX hk f d P)
-  (H : BigFppfOver B (Spec (.of k)) hk)
+  (H : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
   (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk (B.inclusion.map f))
     (Over.mk (B.inclusion.map H.hom)) d)
-  {Pd : BigFppfOver B (Spec (.of k)) hk} (R : P.toFunctor.RepresentableBy Pd)
+  {Pd : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (R : P.toFunctor.RepresentableBy Pd)
 
 /-- The class on `H` that the smoothness argument trivializes locally: the pullback along the
 section of the class of `𝒪(D_univ)` of the universal family. -/
@@ -69,11 +69,11 @@ abbrev universalSectionClass : Stacks.Picard.ofScheme (B.inclusion.obj H.left) :
   Stacks.Picard.schemePullbackClass (baseChangeSection B hX hk f σ hσ H)
     (hH.family (𝟙 _)).picardClass
 
-omit [GeometricallyIrreducible (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
-  [IsProjectiveVariety k (B.inclusion.map f)] in
+omit [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
+  [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)] in
 /-- **The pullback along the section of the class of a family that a point of `H` classifies** is
 the pullback of `universalSectionClass` along that point. -/
-theorem schemePullbackClass_baseChangeSection_family {T : BigFppfOver B (Spec (.of k)) hk}
+theorem schemePullbackClass_baseChangeSection_family {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk}
     (v : T ⟶ H) :
     Stacks.Picard.schemePullbackClass (baseChangeSection B hX hk f σ hσ T)
         (hH.family (testMap B hk v)).picardClass =
@@ -91,7 +91,7 @@ private theorem isLocallyNoetherian_inclusion_obj
     inferInstanceAs (IsLocallyNoetherian (Spec (.of k)))
   exact LocallyOfFiniteType.isLocallyNoetherian (B.inclusion.map Pd.hom)
 
-omit [IsProjectiveVariety k (B.inclusion.map f)] in
+omit [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)] in
 include hP in
 /-- **The Abel map is locally of finite presentation** when `Pic^d` is locally of finite type
 over `k`. -/
@@ -114,14 +114,14 @@ include hP σ hσ in
 `h : T' ⟶ Pd` satisfy `v ≫ γ_d = ι ≫ h` and the universal section class pulls back to zero along
 `v`, then `h` is the class of a normalized invertible module `ℒ` on `X_{T'}` whose restriction to
 `X_T` is the class of the family classified by `v`. -/
-private theorem exists_isInvertible_picardMap_eq {T T' : BigFppfOver B (Spec (.of k)) hk}
+private theorem exists_isInvertible_picardMap_eq {T T' : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk}
     (ι : T ⟶ T') (v : T ⟶ H) (h : T' ⟶ Pd) (hvh : v ≫ abelMap B hX hk f hP H hH R = ι ≫ h)
     (hv : Stacks.Picard.schemePullbackClass (B.inclusion.map v.left)
       (universalSectionClass B hX hk f σ hσ H hH) = 0) :
-    ∃ (L : (baseChange B hX hk f T').Modules)
-      (hL : Stacks.SheafOfModules.IsInvertible (baseChange B hX hk f T').presheaf
-        (Stacks.RingedSpace.structureIsSheaf (baseChange B hX hk f T').toRingedSpace) L),
-      HasFibreEuler B hX hk f T' L (d + 1 - genus (B.inclusion.map f)) ∧
+    ∃ (L : (PicardFunctor.baseChange B hX hk f T').Modules)
+      (hL : Stacks.SheafOfModules.IsInvertible (PicardFunctor.baseChange B hX hk f T').presheaf
+        (Stacks.RingedSpace.structureIsSheaf (PicardFunctor.baseChange B hX hk f T').toRingedSpace) L),
+      HasFibreEuler B hX hk f T' L (d + 1 - AlgebraicGeometry.genus (B.inclusion.map f)) ∧
       toPicardFunctorHom B hX hk f T' (Stacks.SheafOfModules.picardClass _ _ L hL) =
         (R.homEquiv h).val ∧
       picardMap B hX hk f ι (Stacks.SheafOfModules.picardClass _ _ L hL) =
@@ -151,14 +151,14 @@ private theorem exists_isInvertible_picardMap_eq {T T' : BigFppfOver B (Spec (.o
     exact map_zero (Stacks.Picard.schemePullbackClassHom _)
   · rwa [schemePullbackClass_baseChangeSection_family B hX hk f σ hσ H hH v]
 
-omit [GeometricallyIrreducible (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
-  [IsProjectiveVariety k (B.inclusion.map f)] in
+omit [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
+  [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)] in
 /-- **`𝒪(D₀) ≅ ℒ|_{X_T}`** for a family `D₀` on `X_T` whose class is the restriction of the class
 of an invertible module `ℒ` on `X_{T'}`. -/
-private theorem nonempty_divisorSheaf_iso_of_picardMap_eq {T T' : BigFppfOver B (Spec (.of k)) hk}
-    (ι : T ⟶ T') (L : (baseChange B hX hk f T').Modules)
-    (hL : Stacks.SheafOfModules.IsInvertible (baseChange B hX hk f T').presheaf
-      (Stacks.RingedSpace.structureIsSheaf (baseChange B hX hk f T').toRingedSpace) L)
+private theorem nonempty_divisorSheaf_iso_of_picardMap_eq {T T' : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk}
+    (ι : T ⟶ T') (L : (PicardFunctor.baseChange B hX hk f T').Modules)
+    (hL : Stacks.SheafOfModules.IsInvertible (PicardFunctor.baseChange B hX hk f T').presheaf
+      (Stacks.RingedSpace.structureIsSheaf (PicardFunctor.baseChange B hX hk f T').toRingedSpace) L)
     (D₀ : Stacks.Hilbert.HilbertFamily (Over.mk (B.inclusion.map f))
       (Over.mk (B.inclusion.map T.hom)) d)
     (hD₀ : picardMap B hX hk f ι (Stacks.SheafOfModules.picardClass _ _ L hL) = D₀.picardClass) :
@@ -173,14 +173,14 @@ private theorem nonempty_divisorSheaf_iso_of_picardMap_eq {T T' : BigFppfOver B 
   rw [show Stacks.Picard.schemePullbackClass (baseChangeMap B hX hk f ι) _ = _ from hD₀] at e₂
   exact ⟨e₁.symm ≪≫ e₂ ≪≫ (Scheme.Modules.pullback _).mapIso e₃⟩
 
-omit [IsProjectiveVariety k (B.inclusion.map f)] in
+omit [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)] in
 /-- **A family on `X_{T'}` lifting the family of `v : T ⟶ H` along `ι : T ⟶ T'`, with `𝒪(D) ≅ ℒ`
 for a module `ℒ` of class `h : T' ⟶ Pd`, is a point `b : T' ⟶ H` with `ι ≫ b = v` and
 `b ≫ γ_d = h`.** -/
-private theorem exists_hom_of_hilbertFamily_lift {T T' : BigFppfOver B (Spec (.of k)) hk}
-    (ι : T ⟶ T') (v : T ⟶ H) (h : T' ⟶ Pd) (L : (baseChange B hX hk f T').Modules)
-    (hL : Stacks.SheafOfModules.IsInvertible (baseChange B hX hk f T').presheaf
-      (Stacks.RingedSpace.structureIsSheaf (baseChange B hX hk f T').toRingedSpace) L)
+private theorem exists_hom_of_hilbertFamily_lift {T T' : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk}
+    (ι : T ⟶ T') (v : T ⟶ H) (h : T' ⟶ Pd) (L : (PicardFunctor.baseChange B hX hk f T').Modules)
+    (hL : Stacks.SheafOfModules.IsInvertible (PicardFunctor.baseChange B hX hk f T').presheaf
+      (Stacks.RingedSpace.structureIsSheaf (PicardFunctor.baseChange B hX hk f T').toRingedSpace) L)
     (hLh : toPicardFunctorHom B hX hk f T' (Stacks.SheafOfModules.picardClass _ _ L hL) =
       (R.homEquiv h).val)
     (D : Stacks.Hilbert.HilbertFamily (Over.mk (B.inclusion.map f))
@@ -235,10 +235,10 @@ include hP σ hσ in
 `H` on which `universalSectionClass` is trivial, a first order thickening `Spec Γ(V) ⟶ Spec C` over
 `Pic^d` lifts to `Spec C ⟶ H`. -/
 private theorem exists_lift_abelMap [LocallyOfFiniteType (B.inclusion.map Pd.hom)]
-    (hvan : ∀ (T : BigFppfOver B (Spec (.of k)) hk) (L : (baseChange B hX hk f T).Modules),
-      Stacks.SheafOfModules.IsInvertible (baseChange B hX hk f T).presheaf
-        (Stacks.RingedSpace.structureIsSheaf (baseChange B hX hk f T).toRingedSpace) L →
-      HasFibreEuler B hX hk f T L (d + 1 - genus (B.inclusion.map f)) →
+    (hvan : ∀ (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) (L : (PicardFunctor.baseChange B hX hk f T).Modules),
+      Stacks.SheafOfModules.IsInvertible (PicardFunctor.baseChange B hX hk f T).presheaf
+        (Stacks.RingedSpace.structureIsSheaf (PicardFunctor.baseChange B hX hk f T).toRingedSpace) L →
+      HasFibreEuler B hX hk f T L (d + 1 - AlgebraicGeometry.genus (B.inclusion.map f)) →
       ∀ t, Module.finrank ((B.inclusion.obj T.left).residueField t)
         (fibreCohomology (pullback.snd (B.inclusion.map f) (B.inclusion.map T.hom)) L t 1) = 0)
     (U : (B.inclusion.obj Pd.left).Opens) (V : (B.inclusion.obj H.left).Opens)
@@ -254,19 +254,19 @@ private theorem exists_lift_abelMap [LocallyOfFiniteType (B.inclusion.map Pd.hom
   classical
   set γ := B.inclusion.map (abelMap B hX hk f hP H hH R).left with hγ
   have hΓU : B.Contains (Spec Γ(B.inclusion.obj Pd.left, U)) :=
-    Scheme.size_lt_of_isOpenImmersion hU.fromSpec Pd.left.property
+    AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion hU.fromSpec Pd.left.property
   have hΓV : B.Contains (Spec Γ(B.inclusion.obj H.left, V)) :=
-    Scheme.size_lt_of_isOpenImmersion hV.fromSpec H.left.property
+    AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion hV.fromSpec H.left.property
   have : LocallyOfFiniteType (Spec.map α) := HasRingHomProperty.Spec_iff.2 hα
-  have hC : B.Contains (Spec C) := Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact
+  have hC : B.Contains (Spec C) := AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact
     (Spec.map α) hΓU
   let q : Spec C ⟶ Spec (.of k) := Spec.map α ≫ hU.fromSpec ≫ B.inclusion.map Pd.hom
   have hq : Spec.map φ ≫ q = hV.fromSpec ≫ B.inclusion.map H.hom := by
     simp only [q, ← Spec.map_comp_assoc, hαφ]
     rw [IsAffineOpen.SpecMap_appLE_fromSpec_assoc γ hU hV e, hγ, ← Functor.map_comp, Over.w]
-  let T' : BigFppfOver B (Spec (.of k)) hk :=
+  let T' : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk :=
     Over.mk (ObjectProperty.homMk q : B.obj hC ⟶ B.obj hk)
-  let T : BigFppfOver B (Spec (.of k)) hk :=
+  let T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk :=
     Over.mk (ObjectProperty.homMk (Spec.map φ ≫ q) : B.obj hΓV ⟶ B.obj hk)
   let ι : T ⟶ T' := Over.homMk (ObjectProperty.homMk (Spec.map φ)) rfl
   let v : T ⟶ H :=
@@ -288,10 +288,10 @@ private theorem exists_lift_abelMap [LocallyOfFiniteType (B.inclusion.map Pd.hom
   have he := nonempty_divisorSheaf_iso_of_picardMap_eq B hX hk f ι Ln hLn D₀ hres
   have := isNoetherianRing_of_finiteType_sections B hk hU α hα
   have hLn' : AlgebraicGeometry.SheafOfModules.IsInvertible
-      (baseChange B hX hk f T').presheaf (baseChange B hX hk f T').ringCatSheaf.property Ln :=
+      (PicardFunctor.baseChange B hX hk f T').presheaf (PicardFunctor.baseChange B hX hk f T').ringCatSheaf.property Ln :=
     (Stacks.InvertiblePullback.stacksIsInvertible_iff_algebraicGeometryIsInvertible _ _ _).mp hLn
   have : AlgebraicGeometry.SheafOfModules.IsInvertible
-      (pullback (B.inclusion.map f) q).sheaf.obj (pullback (B.inclusion.map f)
+      (Limits.pullback (B.inclusion.map f) q).sheaf.obj (Limits.pullback (B.inclusion.map f)
           q).ringCatSheaf.property
       Ln := hLn'
   obtain ⟨D, hDc, ⟨e'⟩⟩ := exists_hilbertFamily_lift (B.inclusion.map f) φ.hom q hφ hφ2 Ln
@@ -311,10 +311,10 @@ locally of finite type over `k`, representing the degree-`d` component of its Pi
 `H¹` vanishes on every fibre of every invertible module on a base change of `X` whose fibres have
 Euler characteristic `d + 1 - g`, then `γ_d : H ⟶ Pic^d` is smooth. -/
 theorem smooth_abelMap_of_fibreVanishing [LocallyOfFiniteType (B.inclusion.map Pd.hom)]
-    (hvan : ∀ (T : BigFppfOver B (Spec (.of k)) hk) (L : (baseChange B hX hk f T).Modules),
-      Stacks.SheafOfModules.IsInvertible (baseChange B hX hk f T).presheaf
-        (Stacks.RingedSpace.structureIsSheaf (baseChange B hX hk f T).toRingedSpace) L →
-      HasFibreEuler B hX hk f T L (d + 1 - genus (B.inclusion.map f)) →
+    (hvan : ∀ (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) (L : (PicardFunctor.baseChange B hX hk f T).Modules),
+      Stacks.SheafOfModules.IsInvertible (PicardFunctor.baseChange B hX hk f T).presheaf
+        (Stacks.RingedSpace.structureIsSheaf (PicardFunctor.baseChange B hX hk f T).toRingedSpace) L →
+      HasFibreEuler B hX hk f T L (d + 1 - AlgebraicGeometry.genus (B.inclusion.map f)) →
       ∀ t, Module.finrank ((B.inclusion.obj T.left).residueField t)
         (fibreCohomology (pullback.snd (B.inclusion.map f) (B.inclusion.map T.hom)) L t 1) = 0) :
     AlgebraicGeometry.Smooth (B.inclusion.map (abelMap B hX hk f hP H hH R).left) := by
@@ -332,7 +332,7 @@ theorem smooth_abelMap_of_fibreVanishing [LocallyOfFiniteType (B.inclusion.map P
 section FibreVanishing
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [IsCurve k f] [GeometricallyIrreducible f] [Smooth f] [IsProper f]
+  [AlgebraicGeometry.IsCurve k f] [AlgebraicGeometry.GeometricallyIrreducible f] [Smooth f] [IsProper f]
 
 /-- **`H¹` vanishes on the fibre of an invertible module of fibre degree at least `2g - 1`.**
 Let `L` be an invertible module on a base change `X_T` of a geometrically irreducible smooth
@@ -342,27 +342,27 @@ fibre is a proper curve of genus `g` and `L` has degree `d` there, so the vanish
 [Stacks, Tag 0B90], supplied as `hvan1`. -/
 theorem finrank_fibreCohomology_one_eq_zero
     (hvan1 : ∀ (K : Type u) [Field K] [IsAlgClosed K] {Z : Scheme.{u}} (fZ : Z ⟶ Spec (.of K))
-      [IsProper fZ] [IsCurve K fZ] (M : Z.Modules)
+      [IsProper fZ] [AlgebraicGeometry.IsCurve K fZ] (M : Z.Modules)
       (hM : SheafOfModules.IsInvertible Z.sheaf.obj Z.ringCatSheaf.property M),
-      2 * (genus fZ : ℤ) - 1 ≤ @invertibleCurveDegree K _ Z fZ _
-        (IsCurve.topologicalKrullDim_eq_one (k := K) (f := fZ)).le M hM →
-      IsZero (cohomologyOverField K fZ M 1))
-    {T : Scheme.{u}} (a : T ⟶ Spec (.of k)) (L : (pullback f a).Modules)
-    [SheafOfModules.IsInvertible (pullback f a).sheaf.obj (pullback f a).ringCatSheaf.property L]
-    {d : ℕ} (hd : 2 * (genus f : ℤ) - 1 ≤ d) (t : T)
+      2 * (AlgebraicGeometry.genus fZ : ℤ) - 1 ≤ @AlgebraicGeometry.invertibleCurveDegree K _ Z fZ _
+        (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := K) (f := fZ)).le M hM →
+      IsZero (AlgebraicGeometry.cohomologyOverField K fZ M 1))
+    {T : Scheme.{u}} (a : T ⟶ Spec (.of k)) (L : (Limits.pullback f a).Modules)
+    [SheafOfModules.IsInvertible (Limits.pullback f a).sheaf.obj (Limits.pullback f a).ringCatSheaf.property L]
+    {d : ℕ} (hd : 2 * (AlgebraicGeometry.genus f : ℤ) - 1 ≤ d) (t : T)
     (hχ : (Module.finrank (T.residueField t) (fibreCohomology (pullback.snd f a) L t 0) : ℤ) -
       Module.finrank (T.residueField t) (fibreCohomology (pullback.snd f a) L t 1) =
-        d + 1 - genus f) :
+        d + 1 - AlgebraicGeometry.genus f) :
     Module.finrank (T.residueField t) (fibreCohomology (pullback.snd f a) L t 1) = 0 := by
   let K := AlgebraicClosure (T.residueField t)
   let φ : T.residueField t ⟶ CommRingCat.of K :=
     CommRingCat.ofHom (algebraMap (T.residueField t) K)
   let fY := pullback.snd f a
   have : IsProper fY := MorphismProperty.of_isPullback (IsPullback.of_hasPullback f a) ‹_›
-  have : L.IsQuasicoherent := isQuasicoherent_of_isInvertible L
+  have : L.IsQuasicoherent := AlgebraicGeometry.isQuasicoherent_of_isInvertible L
   let b := Spec.map φ ≫ T.fromSpecResidueField t
   let gZ := pullback.fst fY b
-  let fZ : pullback fY b ⟶ Spec (.of K) := pullback.snd fY b
+  let fZ : Limits.pullback fY b ⟶ Spec (.of K) := pullback.snd fY b
   have hZ : IsPullback gZ fZ fY b := IsPullback.of_hasPullback _ _
   let M := (Scheme.Modules.pullback gZ).obj L
   have e0 := Stacks.FibreCohomology.finrank_eq_of_isPullback fY L t φ gZ fZ hZ M (Iso.refl _) 0
@@ -374,22 +374,22 @@ theorem finrank_fibreCohomology_one_eq_zero
     rw [hb]
     exact hZ.paste_horiz (IsPullback.of_hasPullback f a)
   have : IsProper fZ := isProper_of_isPullback f _ fZ hZX
-  have : IsIntegral (pullback fY b) := isIntegral_of_isPullback f _ fZ hZX
+  have : AlgebraicGeometry.IsIntegral (Limits.pullback fY b) := isIntegral_of_isPullback f _ fZ hZX
   have : IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ fZ.appTop) :=
     isIso_globalSections_of_isPullback f _ fZ hZX
-  have h1 : topologicalKrullDim (pullback fY b : Scheme.{u}) = 1 :=
+  have h1 : topologicalKrullDim (Limits.pullback fY b : Scheme.{u}) = 1 :=
     topologicalKrullDim_eq_one_of_isPullback f _ fZ hZX
-  have : IsCurve K fZ := isCurve_of_topologicalKrullDim_eq_one K fZ h1
-  have hgen : genus fZ = genus f := genus_baseChange k K _ fZ f hZX
-  have hM : SheafOfModules.IsInvertible (pullback fY b).sheaf.obj
-      (pullback fY b).ringCatSheaf.property M := Stacks.Divisors.pullback_isInvertible gZ L
-  have hdim : topologicalKrullDim (pullback fY b : Scheme.{u}) ≤ 1 := h1.le
-  have hdeg : @invertibleCurveDegree K _ _ fZ _ hdim M hM = d := by
-    rw [@invertibleCurveDegree_eq_sub_of_isZero K _ _ fZ _ hdim M hM
-      (isZero_cohomologyOverField_of_two_le' K fZ hdim M)
-      (isZero_cohomologyOverField_of_two_le' K fZ hdim _),
-      finrank_cohomologyOverField_unit_zero_eq_one fZ,
-      ← genus_eq_finrank_cohomologyOverField_unit_one' K fZ, hgen, e0, e1, hχ]
+  have : AlgebraicGeometry.IsCurve K fZ := AlgebraicGeometry.isCurve_of_topologicalKrullDim_eq_one K fZ h1
+  have hgen : AlgebraicGeometry.genus fZ = AlgebraicGeometry.genus f := AlgebraicGeometry.genus_baseChange k K _ fZ f hZX
+  have hM : SheafOfModules.IsInvertible (Limits.pullback fY b).sheaf.obj
+      (Limits.pullback fY b).ringCatSheaf.property M := Stacks.Divisors.pullback_isInvertible gZ L
+  have hdim : topologicalKrullDim (Limits.pullback fY b : Scheme.{u}) ≤ 1 := h1.le
+  have hdeg : @AlgebraicGeometry.invertibleCurveDegree K _ _ fZ _ hdim M hM = d := by
+    rw [@AlgebraicGeometry.invertibleCurveDegree_eq_sub_of_isZero K _ _ fZ _ hdim M hM
+      (AlgebraicGeometry.isZero_cohomologyOverField_of_two_le' K fZ hdim M)
+      (AlgebraicGeometry.isZero_cohomologyOverField_of_two_le' K fZ hdim _),
+      AlgebraicGeometry.finrank_cohomologyOverField_unit_zero_eq_one fZ,
+      ← AlgebraicGeometry.genus_eq_finrank_cohomologyOverField_unit_one' K fZ, hgen, e0, e1, hχ]
     ring
   have hvan := hvan1 K fZ M hM (by rw [hgen]; exact hdeg ▸ hd)
   rw [← e1]
@@ -404,20 +404,20 @@ the vanishing of [Stacks, Tag 0B90] on curves over algebraically closed fields s
 `hvan1`. -/
 theorem smooth_abelMap_of_vanishing [LocallyOfFiniteType (B.inclusion.map Pd.hom)]
     (hvan1 : ∀ (K : Type u) [Field K] [IsAlgClosed K] {Z : Scheme.{u}} (fZ : Z ⟶ Spec (.of K))
-      [IsProper fZ] [IsCurve K fZ] (M : Z.Modules)
+      [IsProper fZ] [AlgebraicGeometry.IsCurve K fZ] (M : Z.Modules)
       (hM : SheafOfModules.IsInvertible Z.sheaf.obj Z.ringCatSheaf.property M),
-      2 * (genus fZ : ℤ) - 1 ≤ @invertibleCurveDegree K _ Z fZ _
-        (IsCurve.topologicalKrullDim_eq_one (k := K) (f := fZ)).le M hM →
-      IsZero (cohomologyOverField K fZ M 1))
-    (hd : 2 * (genus (B.inclusion.map f) : ℤ) - 1 ≤ d) :
+      2 * (AlgebraicGeometry.genus fZ : ℤ) - 1 ≤ @AlgebraicGeometry.invertibleCurveDegree K _ Z fZ _
+        (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := K) (f := fZ)).le M hM →
+      IsZero (AlgebraicGeometry.cohomologyOverField K fZ M 1))
+    (hd : 2 * (AlgebraicGeometry.genus (B.inclusion.map f) : ℤ) - 1 ≤ d) :
     AlgebraicGeometry.Smooth (B.inclusion.map (abelMap B hX hk f hP H hH R).left) := by
   refine smooth_abelMap_of_fibreVanishing B hX hk f σ hσ hP H hH R fun T L hL hχ t => ?_
   have hL' : AlgebraicGeometry.SheafOfModules.IsInvertible
-      (baseChange B hX hk f T).presheaf (baseChange B hX hk f T).ringCatSheaf.property L :=
+      (PicardFunctor.baseChange B hX hk f T).presheaf (PicardFunctor.baseChange B hX hk f T).ringCatSheaf.property L :=
     (Stacks.InvertiblePullback.stacksIsInvertible_iff_algebraicGeometryIsInvertible _ _ _).mp hL
   have : AlgebraicGeometry.SheafOfModules.IsInvertible
-      (pullback (B.inclusion.map f) (B.inclusion.map T.hom)).sheaf.obj
-      (pullback (B.inclusion.map f) (B.inclusion.map T.hom)).ringCatSheaf.property L := hL'
+      (Limits.pullback (B.inclusion.map f) (B.inclusion.map T.hom)).sheaf.obj
+      (Limits.pullback (B.inclusion.map f) (B.inclusion.map T.hom)).ringCatSheaf.property L := hL'
   exact finrank_fibreCohomology_one_eq_zero (B.inclusion.map f) hvan1 (B.inclusion.map T.hom) L
     hd t (hχ t)
 

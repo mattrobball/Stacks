@@ -384,7 +384,7 @@ theorem coe_interChartAddEquiv_twistScalarSheafMap (R : Type u) [CommRing R] (n 
           ((interChartAddEquiv R n d x hx u :
             twistChart R n d (Set.range (chartIndices x))) : (Fin (n + 1) → ℤ) →₀ R) := by
   have hA := res_app
-    (abSections (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d))
+    (abSections (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d))
     ((PresheafOfModules.toPresheaf _).map
       (twistScalarSheafMap (polyGrading R n) i d e hk
         ⟨polyOfLaurent (f : (Fin (n + 1) → ℤ) →₀ R), polyOfLaurent_mem f.property⟩).val)
@@ -392,7 +392,7 @@ theorem coe_interChartAddEquiv_twistScalarSheafMap (R : Type u) [CommRing R] (n 
   have hMain := chartSectionsAddEquivTwistChart_twistScalarSheafMap R n f hde hk
     (Finset.image (chartIndices x) Finset.univ) (image_univ_nonempty (chartIndices x))
     (res
-      (abSections (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d))
+      (abSections (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d))
       (inter_eq_basicOpen_chartDenom R n p x hx).ge u)
   exact (congrArg (fun z : chartSheafSections R n e
         (Finset.image (chartIndices x) Finset.univ) =>

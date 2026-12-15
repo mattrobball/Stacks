@@ -33,9 +33,11 @@ criterion.
 * [Stacks Project, Tag 0978](https://stacks.math.columbia.edu/tag/0978)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- A ring map identifying local rings preserves profiniteness of prime spectra.
 
@@ -67,3 +69,4 @@ theorem isProfiniteStacks_primeSpectrum_of_identifiesLocalRings'
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

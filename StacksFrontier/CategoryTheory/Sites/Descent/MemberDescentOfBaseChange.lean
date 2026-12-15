@@ -26,23 +26,26 @@ through `f i₀` has a member with a section, so descent along it is effective b
 Nothing here carries a Stacks attribute: this is category-theoretic substrate for Stacks 0GFX.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe t v' u' v u
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 namespace Pseudofunctor
+open scoped _root_.CategoryTheory.Pseudofunctor
 
-variable {C : Type u} [Category.{v} C] [HasPullbacks C]
-  (F : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{v', u'})
+variable {C : Type u} [CategoryTheory.Category.{v} C] [HasPullbacks C]
+  (F : CategoryTheory.Pseudofunctor (CategoryTheory.LocallyDiscrete Cᵒᵖ) CategoryTheory.Cat.{v', u'})
 
 /-- **Effective descent along a family with a member having `P`.** Let `P` be stable under base
 change, with descent effective along each one-member family `{h}` with `P h`. Then descent is
 effective along every family one member of which has `P`. -/
-theorem isEquivalence_toDescentData_of_mem (P : MorphismProperty C)
+theorem isEquivalence_toDescentData_of_mem (P : CategoryTheory.MorphismProperty C)
     [P.IsStableUnderBaseChange]
     (hP : ∀ ⦃X Y : C⦄ (h : X ⟶ Y), P h → (F.toDescentData (fun _ : Unit ↦ h)).IsEquivalence)
     {ι : Type t} {Y : C} {X : ι → C} (f : ∀ i, X i ⟶ Y) (i₀ : ι) (h₀ : P (f i₀)) :
@@ -51,7 +54,7 @@ theorem isEquivalence_toDescentData_of_mem (P : MorphismProperty C)
     (hP _ h₀)
     (fun T t ↦ ?_)
     (fun _ ↦ DescentData.isEquivalence_toDescentData_pullback_snd_of_fac F f _ i₀ (𝟙 _)
-      (Category.id_comp _))
+      (CategoryTheory.Category.id_comp _))
     (fun _ _ ↦ ?_) (fun j k l _ _ x y hxy ↦ ?_)
   · have := hP _ (P.pullback_fst t (f i₀) h₀)
     exact ⟨.ofFullyFaithful _⟩
@@ -67,3 +70,4 @@ end Pseudofunctor
 end CategoryTheory
 
 end
+end Stacks

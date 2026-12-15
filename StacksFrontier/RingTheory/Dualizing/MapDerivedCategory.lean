@@ -36,6 +36,7 @@ The derived-category universes are instance hypotheses rather than inherited fro
 category use these at its own universes.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -151,3 +152,4 @@ def mapDerivedCategoryIdIso {B : Type u} [CommRing B]
 end Dualizing
 
 end
+end Stacks

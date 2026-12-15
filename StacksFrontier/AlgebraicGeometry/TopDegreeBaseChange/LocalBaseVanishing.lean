@@ -214,13 +214,13 @@ theorem isQuasicoherent_kernel_factorThruImage_idealMultiples (X : Scheme.{u})
 theorem isZero_rightDerived_of_forall_isCoherent (X : Scheme.{u}) [IsLocallyNoetherian X]
     [CompactSpace (X : Type u)] [QuasiSeparatedSpace (X : Type u)] (q : ℕ) (F : X.Modules)
     [F.IsQuasicoherent]
-    (h : ∀ G : X.Modules, G.IsCoherent →
-      IsZero (((moduleGlobalSections X).rightDerived q).obj G)) :
-    IsZero (((moduleGlobalSections X).rightDerived q).obj F) :=
-  (Stacks.DerivedIndexing.isZero_rightDerived_obj_iff (moduleGlobalSections X) q F).2
+    (h : ∀ G : X.Modules, (Root.SheafOfModules.IsCoherent G) →
+      IsZero (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived q).obj G)) :
+    IsZero (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived q).obj F) :=
+  (Stacks.DerivedIndexing.isZero_rightDerived_obj_iff (Cohomology.AffineBase.moduleGlobalSections X) q F).2
     (isZero_rightDerivedPlus_moduleGlobalSections_of_forall_isCoherent X ((q : ℕ) : ℤ)
       (Int.natCast_nonneg q) F fun G hG =>
-        (Stacks.DerivedIndexing.isZero_rightDerived_obj_iff (moduleGlobalSections X) q G).1
+        (Stacks.DerivedIndexing.isZero_rightDerived_obj_iff (Cohomology.AffineBase.moduleGlobalSections X) q G).1
           (h G hG))
 
 /-! ### The Nakayama step over the base ring -/
@@ -243,15 +243,15 @@ theorem isZero_rightDerived_of_isZero_cokernel_baseRing {X : Scheme.{u}}
     (F : X.Modules) (p : ℕ)
     (hfin : Module.Finite A ↥((ModuleCat.restrictScalars
         ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
-      (((moduleGlobalSections X).rightDerived p).obj F)))
-    (hcoker : IsZero (((moduleGlobalSections X).rightDerived p).obj
+      (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).obj F)))
+    (hcoker : IsZero (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).obj
       (cokernel (idealMultiples X (baseMaximalIdeal f) F))))
-    (hker : IsZero (((moduleGlobalSections X).rightDerived (p + 1)).obj
+    (hker : IsZero (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived (p + 1)).obj
       (kernel (Abelian.factorThruImage (idealMultiples X (baseMaximalIdeal f) F))))) :
-    IsZero (((moduleGlobalSections X).rightDerived p).obj F) := by
+    IsZero (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).obj F) := by
   have hle := top_le_smul_top_rightDerived X (baseMaximalIdeal f) F p hcoker hker
   set φ : A →+* ↥Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom with hφ
-  set H := ((moduleGlobalSections X).rightDerived p).obj F with hHdef
+  set H := ((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).obj F with hHdef
   let : Module A ↥H := ((ModuleCat.restrictScalars φ).obj H).isModule
   have : Module.Finite A ↥H := hfin
   have hcompat : ∀ (a : A) (x : ↥H), a • x = φ a • x := fun _ _ => rfl
@@ -288,7 +288,7 @@ theorem isZero_rightDerived_of_closedFibre_dim_le {X : Scheme.{u}} (f : X ⟶ Sp
     [IsProper f] {d : ℕ}
     (hdim : topologicalKrullDim (f.fiber (IsLocalRing.closedPoint A)) ≤ (d : WithBot ℕ∞))
     (p : ℕ) (hp : d < p) (F : X.Modules) (hF : F.IsQuasicoherent) :
-    IsZero (((moduleGlobalSections X).rightDerived p).obj F) := by
+    IsZero (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).obj F) := by
   have : IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   have : CompactSpace (X : Type u) := QuasiCompact.compactSpace_of_compactSpace f
   have : QuasiSeparatedSpace (X : Type u) := quasiSeparatedSpace_of_quasiSeparated f
@@ -299,7 +299,7 @@ theorem isZero_rightDerived_of_closedFibre_dim_le {X : Scheme.{u}} (f : X ⟶ Sp
   obtain ⟨N, hN⟩ :=
     AlgebraicGeometry.exists_isZero_rightDerived_moduleGlobalSections_of_isProper A f
   have key : ∀ k q : ℕ, N ≤ q + k → d < q → ∀ G : X.Modules, G.IsQuasicoherent →
-      IsZero (((moduleGlobalSections X).rightDerived q).obj G) := by
+      IsZero (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived q).obj G) := by
     intro k
     induction k with
     | zero => exact fun q hq _ G hG => hN G hG q (by omega)
@@ -308,15 +308,15 @@ theorem isZero_rightDerived_of_closedFibre_dim_le {X : Scheme.{u}} (f : X ⟶ Sp
       have := hG
       refine isZero_rightDerived_of_forall_isCoherent X q G fun Gc hGc => ?_
       have := hGc
-      have : Gc.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent Gc
+      have : Gc.IsQuasicoherent := isQuasicoherent_of_isCoherent Gc
       have hfin : Module.Finite A ↥((ModuleCat.restrictScalars
           ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
-          (((moduleGlobalSections X).rightDerived q).obj Gc)) :=
+          (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived q).obj Gc)) :=
         have _ := AlgebraicGeometry.ProperCoherenceWitness.moduleFinite_cohomology f Gc q
         Stacks.AlgebraicGeometry.ProperCohomologyFinite.moduleFinite_compHom_of_surjective
           (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom hsurj
           ((ModuleCat.restrictScalars f.appTop.hom).obj
-            (((moduleGlobalSections X).rightDerived q).obj Gc))
+            (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived q).obj Gc))
       have hcoker :=
         isZero_rightDerived_cokernel_idealMultiples_baseMaximalIdeal f Gc hdim hdq
       have hker := ih (q + 1) (by omega) (by omega)
@@ -331,9 +331,9 @@ theorem isZero_rightDerivedPlus_of_closedFibre_dim_le {X : Scheme.{u}} (f : X �
     [IsProper f] {d : ℕ}
     (hdim : topologicalKrullDim (f.fiber (IsLocalRing.closedPoint A)) ≤ (d : WithBot ℕ∞))
     (i : ℤ) (hi : (d : ℤ) < i) (F : X.Modules) (hF : F.IsQuasicoherent) :
-    IsZero (((moduleGlobalSections X).rightDerivedPlus i).obj F) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X) i)).obj F) := by
   obtain ⟨q, rfl⟩ := Int.eq_ofNat_of_zero_le (show (0 : ℤ) ≤ i by omega)
-  exact (Stacks.DerivedIndexing.isZero_rightDerivedPlus_obj_iff (moduleGlobalSections X)
+  exact (Stacks.DerivedIndexing.isZero_rightDerivedPlus_obj_iff (Cohomology.AffineBase.moduleGlobalSections X)
     (rfl : ((q : ℕ) : ℤ) = (q : ℕ)) F).2
     (isZero_rightDerived_of_closedFibre_dim_le f hdim q (by omega) F hF)
 
@@ -346,7 +346,7 @@ theorem isZero_rightDerivedPlus_of_closedFibre_dim_le_one {X : Scheme.{u}}
     (f : X ⟶ Spec (.of A)) [IsProper f]
     (hdim : topologicalKrullDim (f.fiber (IsLocalRing.closedPoint A)) ≤ ((1 : ℕ) : WithBot ℕ∞))
     (i : ℤ) (hi : 1 < i) (F : X.Modules) (hF : F.IsQuasicoherent) :
-    IsZero (((moduleGlobalSections X).rightDerivedPlus i).obj F) :=
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X) i)).obj F) :=
   isZero_rightDerivedPlus_of_closedFibre_dim_le f hdim i (by exact_mod_cast hi) F hF
 
 end LocalBase

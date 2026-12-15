@@ -48,9 +48,10 @@ bifunctor is assumed.
 * [Bhatt--Scholze, *Projectivity of the Witt vector affine Grassmannian*][BS]
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open CochainComplex.DerivedTensor
 
 attribute [local instance] HasDerivedCategory.standard
@@ -98,7 +99,7 @@ private lemma smul_id_comp_comm {C : Type*} [Category C] [Preadditive C] [Linear
 private lemma tensor_map_smul_id_representatives
     (T : DerivedTensorProductGeneral.{u, u} A)
     (P Q : CochainComplex (ModuleCat.{u} A) ℤ)
-    (hP : P.KFlat) (hQ : Q.KFlat) (a : A) :
+    (hP : (Stacks.CochainComplex.KFlat P)) (hQ : (Stacks.CochainComplex.KFlat Q)) (a : A) :
     (T.tensor.obj (DerivedCategory.Q.obj P)).map (a • 𝟙 (DerivedCategory.Q.obj Q)) =
       a • 𝟙 ((T.tensor.obj (DerivedCategory.Q.obj P)).obj (DerivedCategory.Q.obj Q)) := by
   have h := T.comparison_naturality (𝟙 P) (a • 𝟙 Q) hP hP hQ hQ
@@ -138,7 +139,7 @@ theorem isDerivedComplete_of_isDerivedLimit_tensor (I : Ideal A)
       a ^ e • 𝟙 (Ksys.obj ⟨n⟩) = (0 : Ksys.obj ⟨n⟩ ⟶ Ksys.obj ⟨n⟩))
     (T : DerivedTensorProductGeneral.{u, u} A)
     (K K' : DerivedCategory (ModuleCat.{u} A))
-    (hRlim : IsDerivedLimit (Ksys ⋙ T.tensor.obj K) K') :
+    (hRlim : CategoryTheory.Pretriangulated.IsDerivedLimit (Ksys ⋙ T.tensor.obj K) K') :
     IsDerivedComplete I K' := by
   intro a ha
   obtain ⟨p, δ, hT⟩ := hRlim
@@ -248,7 +249,7 @@ theorem rlim_derivedTensor_koszulPowers_isDerivedComplete
         Koszul.seqComplex (fun i ↦ f i ^ (n + 1)))
     (T : DerivedTensorProduct A)
     (K K' : DerivedCategory (ModuleCat.{u} A))
-    (hRlim : IsDerivedLimit (koszulPowerSystem f τ ⋙ T.tensor.obj K) K') :
+    (hRlim : CategoryTheory.Pretriangulated.IsDerivedLimit (koszulPowerSystem f τ ⋙ T.tensor.obj K) K') :
     IsDerivedComplete (Ideal.span (Set.range f)) K' := by
   apply isDerivedComplete_of_isDerivedLimit_tensor
     (Ideal.span (Set.range f)) (koszulPowerSystem f τ) ?_ T.toGeneral K K' hRlim
@@ -259,3 +260,4 @@ theorem rlim_derivedTensor_koszulPowers_isDerivedComplete
 end AdicKoszul
 
 end
+end Stacks

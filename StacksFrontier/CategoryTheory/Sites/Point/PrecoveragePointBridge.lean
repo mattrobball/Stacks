@@ -32,7 +32,8 @@ is cofiltered, although this is not among the conditions of Stacks 00Y5.
 
 @[expose] public section
 
-open CategoryTheory Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory Limits Opposite
 
 universe u
 
@@ -43,7 +44,7 @@ variable {C : Type u} [SmallCategory C] {K : Precoverage C} [K.HasPullbacks]
 /-- The fibre functor of a point of the Grothendieck topology `K.toGrothendieck`, in Mathlib's
 sense, is a point of the site `(C, K)` in the sense of Stacks 00Y5. -/
 noncomputable def GrothendieckTopology.Point.toPrecoveragePoint
-    (Φ : K.toGrothendieck.Point.{u}) : K.Point where
+    (Φ : K.toGrothendieck.Point.{u}) : (Precoverage.Point K) where
   fiber := Φ.fiber
   jointly_surjective R hR x := by
     obtain ⟨Y, g, ⟨Z, h, f, hf, rfl⟩, y, hy⟩ :=
@@ -52,7 +53,7 @@ noncomputable def GrothendieckTopology.Point.toPrecoveragePoint
   pullback_bijective R hR Y Z f hf g := by
     have := K.hasPullbacks_of_mem g hR
     have := Presieve.hasPullback g hf
-    have hb := Φ.fiber_pullbackComparison_bijective f g
+    have hb := (fiber_pullbackComparison_bijective Φ f g)
     have hi : Function.Bijective
         (Types.pullbackIsoPullback (Φ.fiber.map f) (Φ.fiber.map g)).hom :=
       (isIso_iff_bijective _).mp inferInstance
@@ -64,18 +65,19 @@ noncomputable def GrothendieckTopology.Point.toPrecoveragePoint
       exact (ConcreteCategory.congr_hom (pullbackComparison_comp_fst Φ.fiber f g) w).symm
     · simp only [Function.comp_apply, Types.pullbackIsoPullback_hom_snd]
       exact (ConcreteCategory.congr_hom (pullbackComparison_comp_snd Φ.fiber f g) w).symm
-  preservesFiniteLimits_sheafStalk := Φ.sheafFiber_leftExact
+  preservesFiniteLimits_sheafStalk := (sheafFiber_leftExact Φ)
 
 /-- The stalk functor of `Φ.toPrecoveragePoint` on sheaves is Mathlib's stalk functor
 `Φ.sheafFiber`. -/
 theorem GrothendieckTopology.Point.toPrecoveragePoint_sheafStalk
     (Φ : K.toGrothendieck.Point.{u}) :
-    Φ.toPrecoveragePoint.sheafStalk = Φ.sheafFiber (A := Type u) :=
+    (toPrecoveragePoint Φ).sheafStalk = Φ.sheafFiber (A := Type u) :=
   rfl
 
 namespace Precoverage.Point
+open scoped _root_.CategoryTheory.Precoverage
 
-variable [K.IsStableUnderBaseChange] (p : K.Point)
+variable [K.IsStableUnderBaseChange] (p : (Point K))
 
 /-- **Stacks 00YA (1).** The skyscraper functor `u^s` and the stalk functor of a point `p` of the
 site are a morphism of topoi `Sh(pt) → Sh(C)`. -/
@@ -113,3 +115,4 @@ noncomputable def toGrothendieckPointFiberIso : p.toGrothendieckPoint.fiber ≅ 
 end Precoverage.Point
 
 end CategoryTheory
+end Stacks

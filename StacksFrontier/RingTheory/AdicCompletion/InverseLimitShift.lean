@@ -51,6 +51,7 @@ used.
 * [Stacks Project, Proposition 60.21.1, Tag 07JN](https://stacks.math.columbia.edu/tag/07JN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u w
@@ -373,3 +374,4 @@ end Shift
 end Crystalline
 
 end
+end Stacks

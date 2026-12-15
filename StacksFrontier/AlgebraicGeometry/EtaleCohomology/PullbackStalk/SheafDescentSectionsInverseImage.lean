@@ -25,13 +25,15 @@ the sheaf condition is deduced from descent for it.
   sheaf condition along one arrow from effective descent for the explicit pseudofunctor.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
 
@@ -102,3 +104,4 @@ public theorem isSheafFor_smallEtaleInverseImage_singleton_of_inverseImageDescen
 end AlgebraicGeometry
 
 end
+end Stacks

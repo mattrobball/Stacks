@@ -29,17 +29,19 @@ vanishes. If every `F i` receives a nonzero morphism from `N`, the family is fin
   `X`-scheme is simple.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.PreGaloisCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.PreGaloisCategory Opposite
 
 universe u r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Zero
 
-variable {X : Scheme.{u}} [ConnectedSpace X] {x : GeometricPoint X} {Λ : Type r} [Ring Λ]
+variable {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X] {x : GeometricPoint X} {Λ : Type r} [Ring Λ]
 
 /-- **The monodromy module functor sends the zero morphism to zero.** -/
 theorem monodromyAction_map_zero_hom (F G : (X.Etale)ᵒᵖ ⥤ ModuleCat.{max (u + 1) r} Λ) :
@@ -54,7 +56,7 @@ end Zero
 
 section Finite
 
-variable {X : Scheme.{u}} [IrreducibleSpace X] (hX : IsGeometricallyUnibranch X)
+variable {X : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace X] (hX : IsGeometricallyUnibranch X)
   (x : GeometricPoint X) {Λ : Type r} [CommRing Λ]
 
 include hX in
@@ -177,3 +179,4 @@ end Finite
 end AlgebraicGeometry
 
 end
+end Stacks

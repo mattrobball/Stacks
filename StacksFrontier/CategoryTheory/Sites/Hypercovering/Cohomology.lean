@@ -143,7 +143,7 @@ open CategoryTheory CategoryTheory.Limits
 namespace CategoryTheory
 
 /-- Two successive universe lifts of type-valued functors compose to a single one. -/
-def uliftFunctorCompIso.{s, t, r} :
+def _root_.Stacks.CategoryTheory.uliftFunctorCompIso.{s, t, r} :
     CategoryTheory.uliftFunctor.{s, r} ⋙ CategoryTheory.uliftFunctor.{t, max s r} ≅
       CategoryTheory.uliftFunctor.{max s t, r} := by
   refine NatIso.ofComponents (fun α => Equiv.toIso ?_) ?_
@@ -166,27 +166,27 @@ surjective, its degree-zero homology sheaf is already the free abelian sheaf on 
 augmentation points.  Only the comparison with the first coskeleton is used, and the unit of the
 coskeleton adjunction is an isomorphism in the degrees `≤ 1` on which degree-zero homology
 depends. -/
-noncomputable def sheafHomologyZeroIso_of_isLocallySurjective_lowDegrees.{w', v', u'}
+noncomputable def _root_.Stacks.CategoryTheory.SimplicialObject.Augmented.sheafHomologyZeroIso_of_isLocallySurjective_lowDegrees.{w', v', u'}
     {C : Type u'} [Category.{v'} C] (J : GrothendieckTopology C)
     [HasSheafify J AddCommGrpCat.{w'}]
     (K : SimplicialObject.Augmented (Cᵒᵖ ⥤ Type w'))
     (h₀ : Presheaf.IsLocallySurjective J
       (K.hom.app (Opposite.op (SimplexCategory.mk 0))))
-    (h₁ : Presheaf.IsLocallySurjective J (edgesToFiberProduct K)) :
-    SimplicialObject.sheafHomology J K.left 0 ≅
+    (h₁ : Presheaf.IsLocallySurjective J (Stacks.CategoryTheory.SimplicialObject.Augmented.edgesToFiberProduct K)) :
+    Stacks.CategoryTheory.SimplicialObject.sheafHomology J K.left 0 ≅
       (presheafToSheaf J AddCommGrpCat.{w'}).obj (K.right ⋙ AddCommGrpCat.free) := by
-  letI : SimplicialObject.HasCosk₁ (Cᵒᵖ ⥤ Type w') := ⟨fun _ => inferInstance⟩
-  have hη : IsIso ((SimplicialObject.sheafHomologyFunctor J 0).map
+  letI : Stacks.CategoryTheory.SimplicialObject.HasCosk₁ (Cᵒᵖ ⥤ Type w') := ⟨fun _ => inferInstance⟩
+  have hη : IsIso ((Stacks.CategoryTheory.SimplicialObject.sheafHomologyFunctor J 0).map
       ((SimplicialObject.coskAdj 1).unit.app K.left)) := by
-    apply SimplicialObject.isIso_sheafHomologyFunctor_map_of_isIso_lowDegrees
+    apply Stacks.CategoryTheory.SimplicialObject.isIso_sheafHomologyFunctor_map_of_isIso_lowDegrees
     intro j hj
-    exact SimplicialObject.isIso_coskAdj_unit_app_app_of_le K.left 1 j hj
-  have hc : IsIso ((SimplicialObject.sheafHomologyFunctor J 0).map
-      (coskOneToCechNerve K)) :=
-    isIso_sheafHomologyFunctor_map_coskOneToCechNerve J K h₁ 0
-  have hf : IsIso (Presheaf.cechNerveSheafHomologyZeroAugmentation J
+    exact Stacks.CategoryTheory.SimplicialObject.isIso_coskAdj_unit_app_app_of_le K.left 1 j hj
+  have hc : IsIso ((Stacks.CategoryTheory.SimplicialObject.sheafHomologyFunctor J 0).map
+      (Stacks.CategoryTheory.SimplicialObject.Augmented.coskOneToCechNerve K)) :=
+    Stacks.CategoryTheory.SimplicialObject.Augmented.isIso_sheafHomologyFunctor_map_coskOneToCechNerve J K h₁ 0
+  have hf : IsIso (Stacks.CategoryTheory.Presheaf.cechNerveSheafHomologyZeroAugmentation J
       (K.hom.app (Opposite.op (SimplexCategory.mk 0)))) :=
-    Presheaf.isIso_cechNerveSheafHomologyZeroAugmentation J
+    Stacks.CategoryTheory.Presheaf.isIso_cechNerveSheafHomologyZeroAugmentation J
       (K.hom.app (Opposite.op (SimplexCategory.mk 0))) h₀
   exact (@asIso _ _ _ _ _ hη).trans <| (@asIso _ _ _ _ _ hc).trans (@asIso _ _ _ _ _ hf)
 
@@ -196,7 +196,7 @@ namespace Stacks.CategoryTheory.Hypercovering
 
 universe q w v u
 
-open CategoryTheory CategoryTheory.Limits
+open CategoryTheory _root_.CategoryTheory.Limits
 
 /-- Presheaves of abelian groups valued in any universe at least as large as that of the site
 admit sheafification, by transporting along a small model of the site. -/
@@ -408,7 +408,7 @@ sheaf of abelian groups, that is the cohomology of the alternating coface comple
 evaluating the sheaf on the underlying simplicial semi-representable object. -/
 @[sga "4 V 2.4.4" "more general"]
 noncomputable abbrev cechCohomology (J : Pretopology C)
-    (G : Functor Cᵒᵖ (Type q)) (K : HypercoveringOf.{q, w} J G)
+    (G : CategoryTheory.Functor Cᵒᵖ (Type q)) (K : HypercoveringOf.{q, w} J G)
     (F : Sheaf J.toGrothendieck AddCommGrpCat.{max (max u v) (max q w)}) (p : ℕ) :
     AddCommGrpCat.{max (max u v) (max q w)} :=
   ((FormalCoproduct.cochainComplexFunctor K.toSimplicialObject).obj F.obj).homology p
@@ -418,7 +418,7 @@ groups `F`.
 
 By the pointwise free–forgetful adjunction, its underlying group consists of the natural
 transformations from `G` to the underlying presheaf of `F`. -/
-noncomputable abbrev presheafCohomologyZero (J : Pretopology C) (G : Functor Cᵒᵖ (Type q))
+noncomputable abbrev presheafCohomologyZero (J : Pretopology C) (G : CategoryTheory.Functor Cᵒᵖ (Type q))
     (F : Sheaf J.toGrothendieck AddCommGrpCat.{max (max u v) (max q w)}) :
     AddCommGrpCat.{max (max u v) (max q w)} :=
   AddCommGrpCat.of
@@ -432,7 +432,7 @@ the identification of the degree-zero cohomology of the latter with `Hom` out of
 homology, the degree-zero acyclicity of a locally covering augmented simplicial presheaf
 (Tag 01GE), and the sheafification adjunction. -/
 noncomputable def cechCohomologyZeroIso (J : Pretopology C)
-    (G : Functor Cᵒᵖ (Type q)) (K : HypercoveringOf.{q, w} J G)
+    (G : CategoryTheory.Functor Cᵒᵖ (Type q)) (K : HypercoveringOf.{q, w} J G)
     (F : Sheaf J.toGrothendieck AddCommGrpCat.{max (max u v) (max q w)}) :
     cechCohomology J G K F 0 ≅ presheafCohomologyZero J G F := by
   let J' := J.toGrothendieck
@@ -525,7 +525,7 @@ The source asserts an identification; the isomorphism realising it is `cechCohom
 of which this is the existence statement. -/
 @[stacks 09VV]
 theorem nonempty_cechCohomologyZeroIso (J : Pretopology C)
-    (G : Functor Cᵒᵖ (Type q)) (K : HypercoveringOf.{q, w} J G)
+    (G : CategoryTheory.Functor Cᵒᵖ (Type q)) (K : HypercoveringOf.{q, w} J G)
     (F : Sheaf J.toGrothendieck AddCommGrpCat.{max (max u v) (max q w)}) :
     Nonempty (cechCohomology J G K F 0 ≅ presheafCohomologyZero J G F) :=
   ⟨cechCohomologyZeroIso J G K F⟩

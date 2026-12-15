@@ -127,13 +127,15 @@ presents a cap product as a sum of Stacks 0EQ6, part (1).
 * [Stacks Project, Tag 0EQY](https://stacks.math.columbia.edu/tag/0EQY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -615,3 +617,4 @@ end Tag
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -42,9 +42,10 @@ may be used as *the* closed fibre.
 * [Stacks Project, Tag 07ME](https://stacks.math.columbia.edu/tag/07ME)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -114,3 +115,4 @@ end Map
 end Crystalline.DividedPowerScheme
 
 end
+end Stacks

@@ -76,23 +76,23 @@ namespace AlgebraicGeometry
 
 /-- **The base change of a geometrically connected smooth curve to an extension field is a
 curve.** -/
-public theorem isCurve_pullback_snd_specAlgebraMap {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f] [GeometricallyConnected f] (K : Type u)
+public theorem _root_.Stacks.AlgebraicGeometry.isCurve_pullback_snd_specAlgebraMap {k : Type u} [Field k] {X : Scheme.{u}}
+    (f : X ⟶ Spec (.of k)) [Stacks.AlgebraicGeometry.IsCurve k f] [Smooth f] [GeometricallyConnected f] (K : Type u)
     [Field K] [Algebra k K] :
-    IsCurve K (pullback.snd f (specAlgebraMap k K)) := by
+    Stacks.AlgebraicGeometry.IsCurve K (pullback.snd f (specAlgebraMap k K)) := by
   have : ConnectedSpace (pullback f (specAlgebraMap k K) : Scheme.{u}) :=
     GeometricallyConnected.connectedSpace_of_subsingleton
       (f := pullback.snd f (specAlgebraMap k K))
   have : IsIntegral (pullback f (specAlgebraMap k K)) :=
     Stacks.Chow.isIntegral_of_connectedSpace_of_smooth (pullback.snd f (specAlgebraMap k K))
-  have : SmoothOfRelativeDimension 1 f := smoothOfRelativeDimension_one_of_isCurve k f
+  have : SmoothOfRelativeDimension 1 f := Stacks.AlgebraicGeometry.smoothOfRelativeDimension_one_of_isCurve k f
   have : SmoothOfRelativeDimension 1 (pullback.snd f (specAlgebraMap k K)) :=
     (smoothOfRelativeDimension_isStableUnderBaseChange 1).of_isPullback
       (IsPullback.of_hasPullback f (specAlgebraMap k K)) inferInstance
   exact
     { toIsIntegral := inferInstance
       topologicalKrullDim_eq_one := by
-        simpa using topologicalKrullDim_eq_of_smoothOfRelativeDimension
+        simpa using Stacks.AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension
           (pullback.snd f (specAlgebraMap k K)) 1 }
 
 end AlgebraicGeometry
@@ -106,7 +106,7 @@ attribute [local instance] HasDerivedCategory.standard
 section Square
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 variable (Λ : Type r) [Ring Λ]
 
@@ -115,13 +115,13 @@ zero: the complex `(j_! F[0])|_{X̄_k̄}` is `((j_! F)|_{X̄_k̄})[0]`. -/
 public def galoisCompactSupportSingleIso (F : EtaleModules.{u, r} Λ X) (i : ℤ) :
     galoisCompactSupportCohomologyGroup.{u, r} Λ f j kbar
         ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj F) i ≅
-      ((etaleModuleGlobalSections.{u, r} Λ
-          (pullback j.toBase (specAlgebraMap k kbar))).rightDerivedPlus i).obj
+      ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, r} Λ
+          (Limits.pullback j.toBase (specAlgebraMap k kbar))) i)).obj
         ((etaleModuleInverseImage.{u, r} Λ (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
           ((etaleModuleExtensionByZero.{u, r} Λ j.immersion).obj F)) :=
   (DerivedCategory.Plus.homologyFunctor (ModuleCat.{max (u + 1) r} Λ) i).mapIso
     ((etaleModuleDerivedGlobalSections.{u, r} Λ
-        (pullback j.toBase (specAlgebraMap k kbar))).mapIso
+        (Limits.pullback j.toBase (specAlgebraMap k kbar))).mapIso
       (DerivedCategory.Plus.Q.mapIso
         ((etaleModuleInverseImage.{u, r} Λ
             (pullback.fst j.toBase (specAlgebraMap k kbar))).mapCochainComplexPlus.mapIso
@@ -143,9 +143,9 @@ variable (Λ : Type r) [Ring Λ] {A B : Scheme.{u}} (g : A ⟶ B) [IsIntegralHom
 instance: `g_*` is exact (Tag 04C2), so `R g_*(H[0]) = (g_* H)[0]`, and
 `RΓ(A, -) = RΓ(B, -) ∘ R g_*`. -/
 public def integralDirectImageCohomologyIso (H : EtaleModules.{u, r} Λ A) (i : ℤ) :
-    ((etaleModuleGlobalSections.{u, r} Λ B).rightDerivedPlus i).obj
+    ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, r} Λ B) i)).obj
         ((etaleModuleDirectImage.{u, r} Λ g).obj H) ≅
-      ((etaleModuleGlobalSections.{u, r} Λ A).rightDerivedPlus i).obj H :=
+      ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, r} Λ A) i)).obj H :=
   (DerivedCategory.Plus.homologyFunctor (ModuleCat.{max (u + 1) r} Λ) i).mapIso
     ((etaleModuleDerivedGlobalSections.{u, r} Λ B).mapIso
         ((Stacks.DerivedFunctor.exactSingleFunctorRightDerivedPlusIso
@@ -192,7 +192,7 @@ variable {Y : Scheme.{u}} (g : Y ⟶ Spec (.of k))
 /-- **The comparison `Y_L ⟶ Y_K`** for a tower of fields `k ⊆ K ⊆ L` and a scheme `Y` over `k`:
 the identity of `Y` times `Spec L ⟶ Spec K`. -/
 public def fieldTowerBaseChangeMap :
-    pullback g (specAlgebraMap k L) ⟶ pullback g (specAlgebraMap k K) :=
+    Limits.pullback g (specAlgebraMap k L) ⟶ Limits.pullback g (specAlgebraMap k K) :=
   pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ specAlgebraMap K L)
     (by rw [pullback.condition, Category.assoc, specAlgebraMap_comp_specAlgebraMap])
 
@@ -220,7 +220,7 @@ public theorem isPullback_fieldTowerBaseChangeMap :
   rw [fieldTowerBaseChangeMap_fst, specAlgebraMap_comp_specAlgebraMap]
   exact IsPullback.of_hasPullback g _
 
-variable {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f))
+variable {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- The base changes `X_L ⟶ X̄_L` and `X_K ⟶ X̄_K` of the compactification commute with the
 comparison maps along `Spec L ⟶ Spec K`. -/
@@ -247,16 +247,16 @@ end Tower
 
 section SmoothModel
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f]
-  [GeometricallyConnected f] (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
+variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] [Smooth f]
+  [GeometricallyConnected f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar]
 
 /-- The base change `X_k̄` is a curve over `k̄`. -/
-instance : IsCurve kbar (pullback.snd f (specAlgebraMap k kbar)) :=
-  isCurve_pullback_snd_specAlgebraMap f kbar
+instance : AlgebraicGeometry.IsCurve kbar (pullback.snd f (specAlgebraMap k kbar)) :=
+  AlgebraicGeometry.isCurve_pullback_snd_specAlgebraMap f kbar
 
 /-- The base change `X_k̄` is connected. -/
-instance : ConnectedSpace (pullback f (specAlgebraMap k kbar) : Scheme.{u}) :=
+instance : ConnectedSpace (Limits.pullback f (specAlgebraMap k kbar) : Scheme.{u}) :=
   GeometricallyConnected.connectedSpace_of_subsingleton
     (f := pullback.snd f (specAlgebraMap k kbar))
 
@@ -266,26 +266,26 @@ smooth curve `X_{k'}`, over the base change `X̄_{k'}` of the compactification. 
 `k`-automorphism of `k̄` fixes `k'`, so its base change `C' ×_{k'} k̄` carries the Galois
 action. -/
 public def perfectClosureSmoothModel :
-    CoverCompactification (perfectClosure k kbar)
+    AlgebraicGeometry.CoverCompactification (perfectClosure k kbar)
       (pullback.snd j.toBase (specAlgebraMap k (perfectClosure k kbar)))
       (compactificationFieldBaseChangeImmersion f j (perfectClosure k kbar))
-      (𝟙 (pullback f (specAlgebraMap k (perfectClosure k kbar)))) :=
-  haveI := isCurve_pullback_snd_specAlgebraMap f (perfectClosure k kbar)
-  haveI : ConnectedSpace (pullback f (specAlgebraMap k (perfectClosure k kbar)) : Scheme.{u}) :=
+      (𝟙 (Limits.pullback f (specAlgebraMap k (perfectClosure k kbar)))) :=
+  haveI := AlgebraicGeometry.isCurve_pullback_snd_specAlgebraMap f (perfectClosure k kbar)
+  haveI : ConnectedSpace (Limits.pullback f (specAlgebraMap k (perfectClosure k kbar)) : Scheme.{u}) :=
     GeometricallyConnected.connectedSpace_of_subsingleton
       (f := pullback.snd f (specAlgebraMap k (perfectClosure k kbar)))
-  (nonempty_coverCompactification (perfectClosure k kbar)
+  (AlgebraicGeometry.nonempty_coverCompactification (perfectClosure k kbar)
     (pullback.snd f (specAlgebraMap k (perfectClosure k kbar)))
     (pullback.snd j.toBase (specAlgebraMap k (perfectClosure k kbar)))
     (compactificationFieldBaseChangeImmersion f j (perfectClosure k kbar))
     (compactificationFieldBaseChange_immersion_comp_snd f j (perfectClosure k kbar))
-    (𝟙 (pullback f (specAlgebraMap k (perfectClosure k kbar))))).some
+    (𝟙 (Limits.pullback f (specAlgebraMap k (perfectClosure k kbar))))).some
 
 /-- The open immersion `X_k̄ ⟶ C' ×_{X̄_{k'}} X̄_k̄`, with components `X_k̄ ⟶ X_{k'} ⟶ C'` and
 `X_k̄ ⟶ X̄_k̄`. -/
 public def geometricSmoothModelImmersion :
-    pullback f (specAlgebraMap k kbar) ⟶
-      pullback (perfectClosureSmoothModel f j kbar).fb
+    Limits.pullback f (specAlgebraMap k kbar) ⟶
+      Limits.pullback (perfectClosureSmoothModel f j kbar).fb
         (fieldTowerBaseChangeMap (perfectClosure k kbar) kbar j.toBase) :=
   pullback.lift
     (fieldTowerBaseChangeMap (perfectClosure k kbar) kbar f ≫
@@ -397,14 +397,14 @@ public lemma dense_range_geometricSmoothModelImmersion :
 
 /-- `C' ×_{X̄_{k'}} X̄_k̄` is connected. -/
 instance connectedSpace_geometricSmoothModel :
-    ConnectedSpace (pullback (perfectClosureSmoothModel f j kbar).fb
+    ConnectedSpace (Limits.pullback (perfectClosureSmoothModel f j kbar).fb
       (fieldTowerBaseChangeMap (perfectClosure k kbar) kbar j.toBase) : Scheme.{u}) := by
   rw [connectedSpace_iff_univ, ← (dense_range_geometricSmoothModelImmersion f j kbar).closure_eq]
   exact (isConnected_range (geometricSmoothModelImmersion f j kbar).continuous).closure
 
 /-- `C' ×_{X̄_{k'}} X̄_k̄` is integral. -/
 instance isIntegral_geometricSmoothModel :
-    IsIntegral (pullback (perfectClosureSmoothModel f j kbar).fb
+    AlgebraicGeometry.IsIntegral (Limits.pullback (perfectClosureSmoothModel f j kbar).fb
       (fieldTowerBaseChangeMap (perfectClosure k kbar) kbar j.toBase)) :=
   Stacks.Chow.isIntegral_of_connectedSpace_of_smooth
     (pullback.snd (perfectClosureSmoothModel f j kbar).fb
@@ -419,42 +419,42 @@ instance isIntegral_geometricSmoothModel :
 perfect closure `k'` of `k` in `k̄` (`Stacks.EtaleCohomology.perfectClosureSmoothModel`), so that
 `id_{C'} × Spec σ` acts on it for every `σ ∈ Aut_k(k̄)`. -/
 public def geometricSmoothModel :
-    CoverCompactification kbar (pullback.snd j.toBase (specAlgebraMap k kbar))
+    AlgebraicGeometry.CoverCompactification kbar (pullback.snd j.toBase (specAlgebraMap k kbar))
       (compactificationFieldBaseChangeImmersion f j kbar)
-      (𝟙 (pullback f (specAlgebraMap k kbar))) :=
-  haveI hcurve : IsCurve kbar (pullback.snd (perfectClosureSmoothModel f j kbar).fb
+      (𝟙 (Limits.pullback f (specAlgebraMap k kbar))) :=
+  haveI hcurve : AlgebraicGeometry.IsCurve kbar (pullback.snd (perfectClosureSmoothModel f j kbar).fb
         (fieldTowerBaseChangeMap (perfectClosure k kbar) kbar j.toBase) ≫
       pullback.snd j.toBase (specAlgebraMap k kbar)) :=
     { toIsIntegral := inferInstance
       topologicalKrullDim_eq_one := by
-        simpa using topologicalKrullDim_eq_of_smoothOfRelativeDimension
+        simpa using AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension
           (pullback.snd (perfectClosureSmoothModel f j kbar).fb
             (fieldTowerBaseChangeMap (perfectClosure k kbar) kbar j.toBase) ≫
           pullback.snd j.toBase (specAlgebraMap k kbar)) 1 }
-  haveI : IsLocallyNoetherian (pullback (perfectClosureSmoothModel f j kbar).fb
+  haveI : IsLocallyNoetherian (Limits.pullback (perfectClosureSmoothModel f j kbar).fb
       (fieldTowerBaseChangeMap (perfectClosure k kbar) kbar j.toBase)) :=
     LocallyOfFiniteType.isLocallyNoetherian
       (pullback.snd (perfectClosureSmoothModel f j kbar).fb
         (fieldTowerBaseChangeMap (perfectClosure k kbar) kbar j.toBase) ≫
       pullback.snd j.toBase (specAlgebraMap k kbar))
-  haveI : CompactSpace (pullback (perfectClosureSmoothModel f j kbar).fb
+  haveI : CompactSpace (Limits.pullback (perfectClosureSmoothModel f j kbar).fb
       (fieldTowerBaseChangeMap (perfectClosure k kbar) kbar j.toBase) : Scheme.{u}) :=
     QuasiCompact.compactSpace_of_compactSpace
       (pullback.snd (perfectClosureSmoothModel f j kbar).fb
         (fieldTowerBaseChangeMap (perfectClosure k kbar) kbar j.toBase) ≫
       pullback.snd j.toBase (specAlgebraMap k kbar))
-  haveI : IsNoetherian (pullback (perfectClosureSmoothModel f j kbar).fb
+  haveI : AlgebraicGeometry.IsNoetherian (Limits.pullback (perfectClosureSmoothModel f j kbar).fb
       (fieldTowerBaseChangeMap (perfectClosure k kbar) kbar j.toBase)) := ⟨⟩
   have hcompl := Stacks.CurveProjectiveCompletion.finite_compl_of_genericPoints_subset
     (geometricSmoothModelImmersion f j kbar).isOpenEmbedding.isOpen_range
-    (IsCurve.topologicalKrullDim_eq_one (k := kbar)
+    (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := kbar)
       (pullback.snd (perfectClosureSmoothModel f j kbar).fb
           (fieldTowerBaseChangeMap (perfectClosure k kbar) kbar j.toBase) ≫
         pullback.snd j.toBase (specAlgebraMap k kbar))).le
     (fun _ hx => TopologicalSpace.NoetherianSpace.mem_of_mem_genericPoints_of_dense
       (geometricSmoothModelImmersion f j kbar).isOpenEmbedding.isOpen_range
       (dense_range_geometricSmoothModelImmersion f j kbar) hx)
-  { Vb := pullback (perfectClosureSmoothModel f j kbar).fb
+  { Vb := Limits.pullback (perfectClosureSmoothModel f j kbar).fb
       (fieldTowerBaseChangeMap (perfectClosure k kbar) kbar j.toBase)
     q := pullback.snd (perfectClosureSmoothModel f j kbar).fb
         (fieldTowerBaseChangeMap (perfectClosure k kbar) kbar j.toBase) ≫
@@ -531,7 +531,7 @@ variable (Λ : Type) [Ring Λ]
 `j' : X_k̄ ⟶ X̄_k̄` is the direct image along the finite `f̄ : C ⟶ X̄_k̄` of the extension by zero
 along `j_C : X_k̄ ⟶ C`. -/
 public def extensionByZeroGeometricSmoothModelIso
-    (G : EtaleModules.{u, 0} Λ (pullback f (specAlgebraMap k kbar))) :
+    (G : EtaleModules.{u, 0} Λ (Limits.pullback f (specAlgebraMap k kbar))) :
     (etaleModuleExtensionByZero.{u, 0} Λ
         (compactificationFieldBaseChangeImmersion f j kbar)).obj G ≅
       (etaleModuleDirectImage.{u, 0} Λ (geometricSmoothModel f j kbar).fb).obj
@@ -558,17 +558,17 @@ the smooth projective model `C` of `X_k̄`. -/
 public def galoisCompactSupportSmoothModelIso (F : EtaleModules.{u, 0} Λ X) (i : ℤ) :
     galoisCompactSupportCohomologyGroup.{u, 0} Λ f j kbar
         ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj F) i ≅
-      ((etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb).rightDerivedPlus
-          i).obj
+      ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb)
+          i)).obj
         ((etaleModuleExtensionByZero.{u, 0} Λ (geometricSmoothModel f j kbar).j).obj
           ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst f (specAlgebraMap k kbar))).obj F)) :=
   galoisCompactSupportSingleIso f j kbar Λ F i ≪≫
-    ((etaleModuleGlobalSections.{u, 0} Λ
-        (pullback j.toBase (specAlgebraMap k kbar))).rightDerivedPlus i).mapIso
+    ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ
+        (Limits.pullback j.toBase (specAlgebraMap k kbar))) i)).mapIso
       ((etaleModuleInverseImageExtensionByZeroIso.{u, 0} Λ
         (isPullback_compactificationFieldBaseChange f j kbar)).app F).symm ≪≫
-    ((etaleModuleGlobalSections.{u, 0} Λ
-        (pullback j.toBase (specAlgebraMap k kbar))).rightDerivedPlus i).mapIso
+    ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ
+        (Limits.pullback j.toBase (specAlgebraMap k kbar))) i)).mapIso
       (extensionByZeroGeometricSmoothModelIso f j kbar Λ _) ≪≫
     integralDirectImageCohomologyIso Λ (geometricSmoothModel f j kbar).fb _ i
 

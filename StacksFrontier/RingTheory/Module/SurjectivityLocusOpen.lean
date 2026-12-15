@@ -30,9 +30,11 @@ of `Q` (`LocalizedModule.subsingleton_iff_disjoint`).
 surjective locus, support, open subset, localization
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace LinearMap
+open scoped _root_.LinearMap
 
 variable {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 
@@ -43,7 +45,7 @@ theorem setOf_localizedMap_atPrime_surjective_eq_compl_support (φ : M →ₗ[R]
       (Module.support R (N ⧸ φ.range))ᶜ := by
   ext p
   simp only [Set.mem_ofPred_eq, Set.mem_compl_iff,
-    localizedMap_surjective_iff_subsingleton_localized_coker, Module.notMem_support_iff]
+    LinearMap.localizedMap_surjective_iff_subsingleton_localized_coker, Module.notMem_support_iff]
 
 /-- If the cokernel of `φ` is finite, the set of primes at which the localization of `φ` is
 surjective is open. -/
@@ -59,7 +61,7 @@ theorem localizedMap_away_surjective_of_basicOpen_subset (φ : M →ₗ[R] N) {f
     (hf : (PrimeSpectrum.basicOpen f : Set (PrimeSpectrum R)) ⊆
       {p | Function.Surjective (LocalizedModule.map p.asIdeal.primeCompl φ)}) :
     Function.Surjective (LocalizedModule.map (Submonoid.powers f) φ) := by
-  rw [localizedMap_surjective_iff_subsingleton_localized_coker]
+  rw [LinearMap.localizedMap_surjective_iff_subsingleton_localized_coker]
   refine LocalizedModule.subsingleton_iff_disjoint.mpr ?_
   rw [setOf_localizedMap_atPrime_surjective_eq_compl_support] at hf
   exact Set.subset_compl_iff_disjoint_right.mp hf
@@ -85,3 +87,4 @@ theorem surjectivityLocus_eq_and_isOpen_and_surjective_away (φ : M →ₗ[R] N)
 end LinearMap
 
 end
+end Stacks

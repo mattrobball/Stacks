@@ -235,9 +235,9 @@ theorem isIso_homologyMap_sigmaComparison_of_isIso_obj₃ (hT : ∀ k, T k ∈ d
     IsIso ((DerivedCategory.homologyFunctor B q).map
       (sigmaComparison Ψ fun k ↦ (T k).obj₂)) :=
   isIso_homologyMap_hom₂_of_isIso_hom₃
-    (coproductMapTriangle_mem_distTriang Ψ T hT)
-    (Ψ.map_distinguished _ (coproductTriangle_distinguished T hT))
-    (coproductMapTriangleHom Ψ T) q hz hz' hw hw' h
+    (CategoryTheory.Pretriangulated.coproductMapTriangle_mem_distTriang Ψ T hT)
+    (Ψ.map_distinguished _ (CategoryTheory.Pretriangulated.coproductTriangle_distinguished T hT))
+    (CategoryTheory.Pretriangulated.coproductMapTriangleHom Ψ T) q hz hz' hw hw' h
 
 /-- **Cutting away the third vertices.** For a family of distinguished triangles whose third
 vertices `Ψ` carries to objects with no cohomology in degrees `q` and `q - 1`, both separately
@@ -255,9 +255,9 @@ theorem isIso_homologyMap_sigmaComparison_of_isIso_obj₁ (hT : ∀ k, T k ∈ d
     IsIso ((DerivedCategory.homologyFunctor B q).map
       (sigmaComparison Ψ fun k ↦ (T k).obj₂)) :=
   isIso_homologyMap_hom₂_of_isIso_hom₁
-    (coproductMapTriangle_mem_distTriang Ψ T hT)
-    (Ψ.map_distinguished _ (coproductTriangle_distinguished T hT))
-    (coproductMapTriangleHom Ψ T) q hz hz' hw hw' h
+    (CategoryTheory.Pretriangulated.coproductMapTriangle_mem_distTriang Ψ T hT)
+    (Ψ.map_distinguished _ (CategoryTheory.Pretriangulated.coproductTriangle_distinguished T hT))
+    (CategoryTheory.Pretriangulated.coproductMapTriangleHom Ψ T) q hz hz' hw hw' h
 
 end Cut
 
@@ -325,7 +325,7 @@ private theorem isIso_sigmaComparison_comp_of_isIso {C : Type*} [Category C] {D 
     [HasCoproduct X] [HasCoproduct fun j ↦ R.obj (X j)]
     [HasCoproduct fun j ↦ S.obj (R.obj (X j))] (hR : IsIso (sigmaComparison R X))
     (hS : IsIso (sigmaComparison S fun j ↦ R.obj (X j))) : IsIso (sigmaComparison (R ⋙ S) X) := by
-  rw [sigmaComparison_comp]
+  rw [CategoryTheory.Limits.sigmaComparison_comp]
   infer_instance
 
 /-! ### The two cuts, and the statement over an affine open of the target -/
@@ -371,7 +371,7 @@ theorem isIso_homologyMap_sigmaComparison_of_isGE {α : Type u}
     have hRj : IsIso (sigmaComparison (derivedPullbackOpen j)
         (fun k ↦ (Stacks.Duality.derivedPushforward f).obj
           ((DerivedCategory.TStructure.t.truncLE q).obj (Z k)))) :=
-      isIso_sigmaComparison_of_preservesColimit _ _
+      CategoryTheory.Limits.isIso_sigmaComparison_of_preservesColimit _ _
         (preservesColimitsOfShape_discrete_derivedPullbackOpen j α).preservesColimit
     have := isIso_sigmaComparison_comp_of_isIso _ _ _ hb hRj
     infer_instance
@@ -458,12 +458,12 @@ theorem isIso_sigmaComparison_of_isQuasicoherent {α : Type u}
   have hloc := isIso_homologyMap_sigmaComparison_pullback f (U : S.Opens).ι E hqc q
   have hRj : IsIso (sigmaComparison (derivedPullbackOpen (U : S.Opens).ι)
       (fun k ↦ (Stacks.Duality.derivedPushforward f).obj (E k))) :=
-    isIso_sigmaComparison_of_preservesColimit _ _
+    CategoryTheory.Limits.isIso_sigmaComparison_of_preservesColimit _ _
       (preservesColimitsOfShape_discrete_derivedPullbackOpen (U : S.Opens).ι α).preservesColimit
   have hstep : IsIso ((DerivedCategory.homologyFunctor (U : S.Opens).toScheme.Modules q).map
       ((derivedPullbackOpen (U : S.Opens).ι).map
         (sigmaComparison (Stacks.Duality.derivedPushforward f) E))) := by
-    rw [sigmaComparison_comp, Functor.map_comp] at hloc
+    rw [CategoryTheory.Limits.sigmaComparison_comp, Functor.map_comp] at hloc
     have := hRj
     exact IsIso.of_isIso_comp_left
       ((DerivedCategory.homologyFunctor (U : S.Opens).toScheme.Modules q).map
@@ -512,7 +512,7 @@ theorem preservesColimitsOfShape_discrete_quasiCoherentDerivedPushforward
       (Stacks.Duality.quasiCoherentDerivedPushforward f hpush) := by
   have hclX := isClosedUnderCoproducts_derivedQuasicoherent X α
   have hclS := isClosedUnderCoproducts_derivedQuasicoherent S α
-  refine preservesColimitsOfShape_discrete_of_isIso_sigmaComparison _ fun Ê ↦ ?_
+  refine CategoryTheory.Limits.preservesColimitsOfShape_discrete_of_isIso_sigmaComparison _ fun Ê ↦ ?_
   have hiX : PreservesColimitsOfShape (Discrete α)
       (ObjectProperty.ι (DerivedCategoryB.derivedCategoryB (A := X.Modules)
         (SheafOfModules.isQuasicoherent X.ringCatSheaf))) := inferInstance
@@ -526,13 +526,13 @@ theorem preservesColimitsOfShape_discrete_quasiCoherentDerivedPushforward
   have hiXc : IsIso (sigmaComparison (ObjectProperty.ι
       (DerivedCategoryB.derivedCategoryB (A := X.Modules)
         (SheafOfModules.isQuasicoherent X.ringCatSheaf))) Ê) :=
-    isIso_sigmaComparison_of_preservesColimit _ Ê hiX.preservesColimit
+    CategoryTheory.Limits.isIso_sigmaComparison_of_preservesColimit _ Ê hiX.preservesColimit
   have hiSc : IsIso (sigmaComparison (ObjectProperty.ι
       (DerivedCategoryB.derivedCategoryB (A := S.Modules)
         (SheafOfModules.isQuasicoherent S.ringCatSheaf)))
       (fun k ↦ (Stacks.Duality.quasiCoherentDerivedPushforward f hpush).obj (Ê k))) :=
-    isIso_sigmaComparison_of_preservesColimit _ _ hiS.preservesColimit
-  exact isIso_sigmaComparison_of_isIso_comp
+    CategoryTheory.Limits.isIso_sigmaComparison_of_preservesColimit _ _ hiS.preservesColimit
+  exact CategoryTheory.Limits.isIso_sigmaComparison_of_isIso_comp
     (Stacks.Duality.quasiCoherentDerivedPushforward f hpush)
     (ObjectProperty.ι (DerivedCategoryB.derivedCategoryB (A := S.Modules)
       (SheafOfModules.isQuasicoherent S.ringCatSheaf))) Ê inferInstance

@@ -56,53 +56,53 @@ variable {F : Type v} [Field F] {A : Type w} [Ring A] [Algebra F A] (𝒜 : ℤ 
 
 omit [GradedAlgebra 𝒜] in
 /-- Homogeneous elements of equal degrees with equal values are heterogeneously equal. -/
-theorem heq_of_coe_eq {i j : ℤ} (h : i = j) {a : 𝒜 i} {b : 𝒜 j} (hab : (a : A) = b) :
+theorem _root_.Stacks.ExternallyGradedAlgebra.heq_of_coe_eq {i j : ℤ} (h : i = j) {a : 𝒜 i} {b : 𝒜 j} (hab : (a : A) = b) :
     a ≍ b := by
   subst h
   exact heq_of_eq (Subtype.ext hab)
 
 /-- The externally graded algebra `n ↦ 𝒜 n` of the pieces of a graded algebra `𝒜`. -/
-abbrev ofGradedAlgebra : ExternallyGradedAlgebra.{v, w} F where
+abbrev _root_.Stacks.ExternallyGradedAlgebra.ofGradedAlgebra : Stacks.ExternallyGradedAlgebra.{v, w} F where
   piece n := 𝒜 n
   mul _ _ := LinearMap.mk₂ F (fun a b ↦ ⟨a * b, SetLike.GradedMul.mul_mem a.property b.property⟩)
     (fun _ _ _ ↦ Subtype.ext (add_mul _ _ _)) (fun _ _ _ ↦ Subtype.ext (smul_mul_assoc _ _ _))
     (fun _ _ _ ↦ Subtype.ext (mul_add _ _ _)) (fun _ _ _ ↦ Subtype.ext (mul_smul_comm _ _ _))
   one := ⟨1, SetLike.GradedOne.one_mem⟩
-  mul_assoc i j l a b c := heq_of_coe_eq 𝒜 (add_assoc i j l) (_root_.mul_assoc (a : A) b c)
-  one_mul i a := heq_of_coe_eq 𝒜 (zero_add i) (_root_.one_mul (a : A))
-  mul_one i a := heq_of_coe_eq 𝒜 (add_zero i) (_root_.mul_one (a : A))
+  mul_assoc i j l a b c := Stacks.ExternallyGradedAlgebra.heq_of_coe_eq 𝒜 (add_assoc i j l) (_root_.mul_assoc (a : A) b c)
+  one_mul i a := Stacks.ExternallyGradedAlgebra.heq_of_coe_eq 𝒜 (zero_add i) (_root_.one_mul (a : A))
+  mul_one i a := Stacks.ExternallyGradedAlgebra.heq_of_coe_eq 𝒜 (add_zero i) (_root_.mul_one (a : A))
 
 variable {𝒜}
 
 /-- The product in `ofGradedAlgebra 𝒜` is the product in `A`. -/
 @[simp]
-theorem coe_ofGradedAlgebra_mul {i j : ℤ} (a : 𝒜 i) (b : 𝒜 j) :
-    (((ofGradedAlgebra 𝒜).mul i j a b : 𝒜 (i + j)) : A) = a * b :=
+theorem _root_.Stacks.ExternallyGradedAlgebra.coe_ofGradedAlgebra_mul {i j : ℤ} (a : 𝒜 i) (b : 𝒜 j) :
+    (((Stacks.ExternallyGradedAlgebra.ofGradedAlgebra 𝒜).mul i j a b : 𝒜 (i + j)) : A) = a * b :=
   rfl
 
 /-- The unit of `ofGradedAlgebra 𝒜` is the unit `1` of `A`. -/
 @[simp]
-theorem coe_ofGradedAlgebra_one : (((ofGradedAlgebra 𝒜).one : 𝒜 0) : A) = 1 :=
+theorem _root_.Stacks.ExternallyGradedAlgebra.coe_ofGradedAlgebra_one : (((Stacks.ExternallyGradedAlgebra.ofGradedAlgebra 𝒜).one : 𝒜 0) : A) = 1 :=
   rfl
 
 omit [GradedAlgebra 𝒜] in
 /-- Transport between pieces of equal degree does not change the underlying element. -/
 @[simp]
-theorem coe_degreeCast {i j : ℤ} (h : i = j) (a : 𝒜 i) :
-    ((ExternallyGraded.degreeCast (R := F) (X := fun n ↦ 𝒜 n) h a : 𝒜 j) : A) = a := by
+theorem _root_.Stacks.ExternallyGradedAlgebra.coe_degreeCast {i j : ℤ} (h : i = j) (a : 𝒜 i) :
+    ((Stacks.ExternallyGraded.degreeCast (R := F) (X := fun n ↦ 𝒜 n) h a : 𝒜 j) : A) = a := by
   subst h
   rfl
 
 /-- The externally graded algebra of a graded algebra satisfying the Koszul sign rule is graded
 commutative. -/
-theorem ofGradedAlgebra_isGradedCommutative
+theorem _root_.Stacks.ExternallyGradedAlgebra.ofGradedAlgebra_isGradedCommutative
     (h : ∀ (i j : ℤ) (a b : A), a ∈ 𝒜 i → b ∈ 𝒜 j → a * b = (Int.negOnePow (i * j) : ℤ) • (b * a)) :
-    (ofGradedAlgebra 𝒜).IsGradedCommutative where
+    (Stacks.ExternallyGradedAlgebra.ofGradedAlgebra 𝒜).IsGradedCommutative where
   graded_comm i j a b := by
-    refine heq_of_coe_eq 𝒜 (add_comm i j) ?_
-    rw [Submodule.coe_smul, coe_ofGradedAlgebra_mul, coe_ofGradedAlgebra_mul,
+    refine Stacks.ExternallyGradedAlgebra.heq_of_coe_eq 𝒜 (add_comm i j) ?_
+    rw [Submodule.coe_smul, Stacks.ExternallyGradedAlgebra.coe_ofGradedAlgebra_mul, Stacks.ExternallyGradedAlgebra.coe_ofGradedAlgebra_mul,
         h i j a b a.property b.property,
-      ← DifferentialGraded.intCast_negOnePow, Int.cast_smul_eq_zsmul]
+      ← Stacks.DifferentialGraded.intCast_negOnePow, Int.cast_smul_eq_zsmul]
 
 end ExternallyGradedAlgebra
 
@@ -117,18 +117,18 @@ variable {k : Type u} [Field k]
 /-- The dimension of a smooth projective variety: its structure morphism, smooth with irreducible
 source, has pure relative dimension, which is the dimension of the underlying space. -/
 def dim (X : (SmoothProjective k).FullSubcategory) : ℕ :=
-  (exists_relativeDimension_of_smooth_of_preconnectedSpace X.obj.hom).choose
+  (AlgebraicGeometry.exists_relativeDimension_of_smooth_of_preconnectedSpace X.obj.hom).choose
 
 /-- The structure morphism of a smooth projective variety `X` has pure relative dimension
 `dim X`. -/
 theorem relativeDimension_dim (X : (SmoothProjective k).FullSubcategory) :
-    RelativeDimension X.obj.hom (dim X) :=
-  (exists_relativeDimension_of_smooth_of_preconnectedSpace X.obj.hom).choose_spec
+    AlgebraicGeometry.RelativeDimension X.obj.hom (dim X) :=
+  (AlgebraicGeometry.exists_relativeDimension_of_smooth_of_preconnectedSpace X.obj.hom).choose_spec
 
 /-- The Krull dimension of the underlying space of a smooth projective variety `X` is `dim X`. -/
 theorem topologicalKrullDim_eq_dim (X : (SmoothProjective k).FullSubcategory) :
     topologicalKrullDim X.obj.left = (dim X : WithBot ℕ∞) :=
-  topologicalKrullDim_eq_of_relativeDimension X.obj.hom (relativeDimension_dim X)
+  AlgebraicGeometry.topologicalKrullDim_eq_of_relativeDimension X.obj.hom (relativeDimension_dim X)
 
 /-- A smooth projective variety `X` is nonempty and equidimensional of dimension `dim X`. -/
 theorem isNonemptyEquidimensional_dim (X : (SmoothProjective k).FullSubcategory) :

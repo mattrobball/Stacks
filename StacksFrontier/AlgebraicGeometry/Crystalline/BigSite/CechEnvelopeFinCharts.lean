@@ -18,6 +18,7 @@ images (`CechEnvelope.SmoothLift.restrict`).
 * `CechEnvelope.exists_fin_cover_smoothLift_etaleCoordinates`
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -30,7 +31,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -64,3 +65,5 @@ theorem exists_fin_cover_smoothLift_etaleCoordinates [IsAffine S.S.scheme] [Comp
     exact ⟨_, d, t', ht'⟩
 
 end Crystalline.GlobalCrystallineSituation.CechEnvelope
+end
+end Stacks

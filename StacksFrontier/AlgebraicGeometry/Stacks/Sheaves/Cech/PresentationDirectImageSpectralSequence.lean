@@ -50,9 +50,10 @@ is faithful, `𝒰` has equalizers, and the image of `f` covers `𝒳` locally b
 * [Stacks Project, Tag 06XH](https://stacks.math.columbia.edu/tag/06XH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
 
@@ -79,20 +80,20 @@ covers every object of the target by a singleton for the topology `τ`, along a 
 private theorem exists_moduleDirectImageSpectralSequence_of_cover (τ : SiteKind)
     (hrep : Stack.IsRepresentableByAlgebraicSpaces B S hS f.hom.hom)
     (hcover : ∀ x : 𝒳.val.val.obj,
-      ∃ (z : 𝒰.val.val.obj) (α : (CatFiberedInGroupoids.homFunctor f.hom).obj z ⟶ x),
+      ∃ (z : 𝒰.val.val.obj) (α : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj z ⟶ x),
         Sieve.generate (Presieve.singleton α) ∈
           BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ x)
     (𝓕 : SheafOfModules.{max (u + 1) a}
       (Stacks.RelativeCech.moduleRingSheaf B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids τ)) :
     Nonempty (Stacks.RelativeCech.ModulePushforwardSpectralSequenceData.{u, u + 1, u + 1, u + 1,
       u, u, u, a} B S hS 𝒰.val.val.p 𝒳.val.val.p 𝒴.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor g.hom) τ
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) τ
       𝒰.val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-      (Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
+      (CategoryTheory.Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
         f.hom.hom.w)
-      (Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
+      (CategoryTheory.Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
         g.hom.hom.w) 𝓕) := by
-  have : (CatFiberedInGroupoids.homFunctor f.hom).Faithful :=
+  have : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).Faithful :=
     faithful_homFunctor_of_isRepresentableByAlgebraicSpaces B S hS f hrep
   refine Stacks.RelativeCech.exists_modulePushforwardSpectralSequenceData.{u, u + 1, u + 1,
       u + 1, u, u, u, a} B S hS _ _ _ _ _ τ _ _ _ _ _ ?_
@@ -126,8 +127,8 @@ theorem exists_etaleDirectImageSpectralSequence
     (𝓕 : Sheaf (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p SiteKind.etale)
       AddCommGrpCat.{max (u + 1) a}) :
     Nonempty (Stacks.RelativeCech.PushforwardSpectralSequenceData B S hS 𝒳.val.val.p
-      𝒴.val.val.p (CatFiberedInGroupoids.homFunctor f.hom)
-      (CatFiberedInGroupoids.homFunctor g.hom) SiteKind.etale 𝓕) :=
+      𝒴.val.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) SiteKind.etale 𝓕) :=
   exists_etaleDirectImageSpectralSequenceData.{u, w, a} B S hS f g hrep hsurj hsmooth 𝓕
 
 /-- Let `f : 𝒰 ⟶ 𝒳` and `g : 𝒳 ⟶ 𝒴` be composable `1`-morphisms of algebraic stacks and assume `f`
@@ -148,12 +149,12 @@ theorem exists_etaleModuleDirectImageSpectralSequence
       𝒳.val.val.p 𝒳.val.isFiberedInGroupoids SiteKind.etale)) :
     Nonempty (Stacks.RelativeCech.ModulePushforwardSpectralSequenceData.{u, u + 1, u + 1, u + 1,
       u, u, u, a} B S hS 𝒰.val.val.p 𝒳.val.val.p 𝒴.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor g.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom)
       SiteKind.etale 𝒰.val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
       𝒴.val.isFiberedInGroupoids
-      (Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
+      (CategoryTheory.Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
         f.hom.hom.w)
-      (Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
+      (CategoryTheory.Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
         g.hom.hom.w) 𝓕) :=
   exists_moduleDirectImageSpectralSequence_of_cover.{u, w, a} B S hS f g SiteKind.etale hrep
     (fun x => Stack.exists_etaleLocalLift B S hS f hsurj hsmooth x) 𝓕
@@ -182,8 +183,8 @@ theorem exists_fppfDirectImageSpectralSequence
     (𝓕 : Sheaf (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p SiteKind.fppf)
       AddCommGrpCat.{max (u + 1) a}) :
     Nonempty (Stacks.RelativeCech.PushforwardSpectralSequenceData B S hS 𝒳.val.val.p
-      𝒴.val.val.p (CatFiberedInGroupoids.homFunctor f.hom)
-      (CatFiberedInGroupoids.homFunctor g.hom) SiteKind.fppf 𝓕) :=
+      𝒴.val.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) SiteKind.fppf 𝓕) :=
   exists_fppfDirectImageSpectralSequenceData.{u, w, a} B S hS f g hrep hsurj hflat hlfp 𝓕
 
 /-- Let `f : 𝒰 ⟶ 𝒳` and `g : 𝒳 ⟶ 𝒴` be composable `1`-morphisms of algebraic stacks and assume `f`
@@ -205,12 +206,12 @@ theorem exists_fppfModuleDirectImageSpectralSequence
       𝒳.val.val.p 𝒳.val.isFiberedInGroupoids SiteKind.fppf)) :
     Nonempty (Stacks.RelativeCech.ModulePushforwardSpectralSequenceData.{u, u + 1, u + 1, u + 1,
       u, u, u, a} B S hS 𝒰.val.val.p 𝒳.val.val.p 𝒴.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor g.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom)
       SiteKind.fppf 𝒰.val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
       𝒴.val.isFiberedInGroupoids
-      (Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
+      (CategoryTheory.Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
         f.hom.hom.w)
-      (Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
+      (CategoryTheory.Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
         g.hom.hom.w) 𝓕) :=
   exists_moduleDirectImageSpectralSequence_of_cover.{u, w, a} B S hS f g SiteKind.fppf hrep
     (exists_fppfLocalLift_of_isFlat B S hS f hsurj hflat hlfp) 𝓕
@@ -220,3 +221,4 @@ end Fppf
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

@@ -43,7 +43,7 @@ namespace Stacks.Sheaves.RingedToposModules
 
 section Identity
 
-variable (X : RingedSite.{u, v, w})
+variable (X : AlgebraicGeometry.RingedSite.{u, v, w})
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (forget RingCat.{w})]
 
@@ -75,7 +75,7 @@ end Identity
 
 section Comparison
 
-variable {X : RingedSite.{u, v, w}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [X.J.HasSheafCompose (forget AddCommGrpCat.{w})]
   (f : RingedToposHom X X)
@@ -84,106 +84,106 @@ variable {X : RingedSite.{u, v, w}}
 /-- A comparison `σ : f_* ⟶ 𝟭` of the geometric direct image with the identity, read as a morphism
 from the underlying sheaf of sets of `f_*M` to that of `M`. -/
 abbrev pushforwardIdComparisonSheafHom (σ : f.toToposHom.pushforward ⟶ 𝟭 X.Topos) :
-    Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((pushforwardModules f).obj M) ⟶
-      Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M :=
-  σ.app (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)
+    CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((pushforwardModules f).obj M) ⟶
+      CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M :=
+  σ.app (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)
 
 /-- A comparison `σ : 𝟭 ⟶ f_*`, read as a morphism from the underlying sheaf of sets of `M` to
 that of `f_*M`. -/
 abbrev pushforwardIdComparisonSheafHomSymm (σ : 𝟭 X.Topos ⟶ f.toToposHom.pushforward) :
-    Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M ⟶
-      Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+    CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M ⟶
+      CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
         ((pushforwardModules f).obj M) :=
-  σ.app (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)
+  σ.app (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)
 
 /-- A comparison `f_* ⟶ 𝟭` of geometric direct images is additive on sections. -/
 lemma sectionsFunctor_map_pushforwardIdComparison_add (V : X.Cᵒᵖ)
     (σ : f.toToposHom.pushforward ⟶ 𝟭 X.Topos)
-    (x y : (Sheaf.sectionsFunctor X.J V).obj
-      (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+    (x y : (CategoryTheory.Sheaf.sectionsFunctor X.J V).obj
+      (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
         ((pushforwardModules f).obj M))) :
-    (Sheaf.sectionsFunctor X.J V).map (pushforwardIdComparisonSheafHom f M σ) (x + y) =
-      (Sheaf.sectionsFunctor X.J V).map (pushforwardIdComparisonSheafHom f M σ) x +
-        (Sheaf.sectionsFunctor X.J V).map (pushforwardIdComparisonSheafHom f M σ) y := by
-  have hnat := Sheaf.moduleAddObj_naturality (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M
-    (Functor.whiskerRight σ (Sheaf.sectionsFunctor X.J V)) x y
+    (CategoryTheory.Sheaf.sectionsFunctor X.J V).map (pushforwardIdComparisonSheafHom f M σ) (x + y) =
+      (CategoryTheory.Sheaf.sectionsFunctor X.J V).map (pushforwardIdComparisonSheafHom f M σ) x +
+        (CategoryTheory.Sheaf.sectionsFunctor X.J V).map (pushforwardIdComparisonSheafHom f M σ) y := by
+  have hnat := CategoryTheory.Sheaf.moduleAddObj_naturality (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M
+    (Functor.whiskerRight σ (CategoryTheory.Sheaf.sectionsFunctor X.J V)) x y
   rw [pushforwardModules_add f M V x y]
-  exact hnat.trans (Sheaf.sectionsFunctor_map_moduleAddHom
+  exact hnat.trans (CategoryTheory.Sheaf.sectionsFunctor_map_moduleAddHom
     (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (G := M) V _ _)
 
 /-- A comparison `f_* ⟶ 𝟭` of geometric direct images which carries the structure map of `f` to
 the identity is linear on sections. -/
 lemma sectionsFunctor_map_pushforwardIdComparison_smul (V : X.Cᵒᵖ)
     (σ : f.toToposHom.pushforward ⟶ 𝟭 X.Topos)
-    (hσ : fSharpSet f ≫ σ.app (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) =
+    (hσ : fSharpSet f ≫ σ.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) =
       𝟙 _)
-    (r : (Sheaf.sectionsFunctor X.J V).obj
-      (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (x : (Sheaf.sectionsFunctor X.J V).obj
-      (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+    (r : (CategoryTheory.Sheaf.sectionsFunctor X.J V).obj
+      (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
+    (x : (CategoryTheory.Sheaf.sectionsFunctor X.J V).obj
+      (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
         ((pushforwardModules f).obj M))) :
-    (Sheaf.sectionsFunctor X.J V).map (pushforwardIdComparisonSheafHom f M σ) (r • x) =
-      r • (Sheaf.sectionsFunctor X.J V).map (pushforwardIdComparisonSheafHom f M σ) x := by
-  have hnat := Sheaf.moduleSMulObj_naturality (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M
-    (Functor.whiskerRight σ (Sheaf.sectionsFunctor X.J V))
-    ((Sheaf.sectionsFunctor X.J V).map (fSharpSet f) r) x
-  have hscal : (Sheaf.sectionsFunctor X.J V).map
-        (σ.app (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-        ((Sheaf.sectionsFunctor X.J V).map (fSharpSet f) r) = r :=
-    ((Sheaf.sectionsFunctor X.J V).map_comp_apply (fSharpSet f)
-        (σ.app (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) r).symm.trans
-      ((congrArg (fun m ↦ (Sheaf.sectionsFunctor X.J V).map m r) hσ).trans
-        ((Sheaf.sectionsFunctor X.J V).map_id_apply _ r))
+    (CategoryTheory.Sheaf.sectionsFunctor X.J V).map (pushforwardIdComparisonSheafHom f M σ) (r • x) =
+      r • (CategoryTheory.Sheaf.sectionsFunctor X.J V).map (pushforwardIdComparisonSheafHom f M σ) x := by
+  have hnat := CategoryTheory.Sheaf.moduleSMulObj_naturality (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M
+    (Functor.whiskerRight σ (CategoryTheory.Sheaf.sectionsFunctor X.J V))
+    ((CategoryTheory.Sheaf.sectionsFunctor X.J V).map (fSharpSet f) r) x
+  have hscal : (CategoryTheory.Sheaf.sectionsFunctor X.J V).map
+        (σ.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
+        ((CategoryTheory.Sheaf.sectionsFunctor X.J V).map (fSharpSet f) r) = r :=
+    ((CategoryTheory.Sheaf.sectionsFunctor X.J V).map_comp_apply (fSharpSet f)
+        (σ.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) r).symm.trans
+      ((congrArg (fun m ↦ (CategoryTheory.Sheaf.sectionsFunctor X.J V).map m r) hσ).trans
+        ((CategoryTheory.Sheaf.sectionsFunctor X.J V).map_id_apply _ r))
   rw [pushforwardModules_smul_fSharpSet f M V r x]
   refine hnat.trans ?_
   rw [Functor.whiskerRight_app, hscal]
-  exact Sheaf.sectionsFunctor_map_moduleSMulHom (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+  exact CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
     (G := M) V _ _
 
 /-- A comparison `𝟭 ⟶ f_*` of geometric direct images is additive on sections. -/
 lemma sectionsFunctor_map_pushforwardIdComparisonSymm_add (V : X.Cᵒᵖ)
     (σ : 𝟭 X.Topos ⟶ f.toToposHom.pushforward)
-    (x y : (Sheaf.sectionsFunctor X.J V).obj
-      (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)) :
-    (Sheaf.sectionsFunctor X.J V).map (pushforwardIdComparisonSheafHomSymm f M σ) (x + y) =
-      (Sheaf.sectionsFunctor X.J V).map (pushforwardIdComparisonSheafHomSymm f M σ) x +
-        (Sheaf.sectionsFunctor X.J V).map (pushforwardIdComparisonSheafHomSymm f M σ) y := by
-  have hnat := Sheaf.moduleAddObj_naturality (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M
-    (Functor.whiskerRight σ (Sheaf.sectionsFunctor X.J V)) x y
+    (x y : (CategoryTheory.Sheaf.sectionsFunctor X.J V).obj
+      (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)) :
+    (CategoryTheory.Sheaf.sectionsFunctor X.J V).map (pushforwardIdComparisonSheafHomSymm f M σ) (x + y) =
+      (CategoryTheory.Sheaf.sectionsFunctor X.J V).map (pushforwardIdComparisonSheafHomSymm f M σ) x +
+        (CategoryTheory.Sheaf.sectionsFunctor X.J V).map (pushforwardIdComparisonSheafHomSymm f M σ) y := by
+  have hnat := CategoryTheory.Sheaf.moduleAddObj_naturality (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M
+    (Functor.whiskerRight σ (CategoryTheory.Sheaf.sectionsFunctor X.J V)) x y
   rw [pushforwardModules_add f M V]
-  exact (congrArg ((Sheaf.sectionsFunctor X.J V).map (pushforwardIdComparisonSheafHomSymm f M σ))
-    (Sheaf.sectionsFunctor_map_moduleAddHom (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+  exact (congrArg ((CategoryTheory.Sheaf.sectionsFunctor X.J V).map (pushforwardIdComparisonSheafHomSymm f M σ))
+    (CategoryTheory.Sheaf.sectionsFunctor_map_moduleAddHom (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
       (G := M) V x y).symm).trans hnat
 
 /-- A comparison `𝟭 ⟶ f_*` of geometric direct images which carries the identity to the structure
 map of `f` is linear on sections. -/
 lemma sectionsFunctor_map_pushforwardIdComparisonSymm_smul (V : X.Cᵒᵖ)
     (σ : 𝟭 X.Topos ⟶ f.toToposHom.pushforward)
-    (hσ : σ.app (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = fSharpSet f)
-    (r : (Sheaf.sectionsFunctor X.J V).obj
-      (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (x : (Sheaf.sectionsFunctor X.J V).obj
-      (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)) :
-    (Sheaf.sectionsFunctor X.J V).map (pushforwardIdComparisonSheafHomSymm f M σ) (r • x) =
-      r • (Sheaf.sectionsFunctor X.J V).map (pushforwardIdComparisonSheafHomSymm f M σ) x := by
-  have hnat := Sheaf.moduleSMulObj_naturality (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M
-    (Functor.whiskerRight σ (Sheaf.sectionsFunctor X.J V)) r x
+    (hσ : σ.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = fSharpSet f)
+    (r : (CategoryTheory.Sheaf.sectionsFunctor X.J V).obj
+      (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
+    (x : (CategoryTheory.Sheaf.sectionsFunctor X.J V).obj
+      (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)) :
+    (CategoryTheory.Sheaf.sectionsFunctor X.J V).map (pushforwardIdComparisonSheafHomSymm f M σ) (r • x) =
+      r • (CategoryTheory.Sheaf.sectionsFunctor X.J V).map (pushforwardIdComparisonSheafHomSymm f M σ) x := by
+  have hnat := CategoryTheory.Sheaf.moduleSMulObj_naturality (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M
+    (Functor.whiskerRight σ (CategoryTheory.Sheaf.sectionsFunctor X.J V)) r x
   rw [pushforwardModules_smul_fSharpSet f M V, ← hσ]
-  exact (congrArg ((Sheaf.sectionsFunctor X.J V).map (pushforwardIdComparisonSheafHomSymm f M σ))
-    (Sheaf.sectionsFunctor_map_moduleSMulHom (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+  exact (congrArg ((CategoryTheory.Sheaf.sectionsFunctor X.J V).map (pushforwardIdComparisonSheafHomSymm f M σ))
+    (CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
       (G := M) V r x).symm).trans hnat
 
 variable (τ : f.toToposHom.pushforward ≅ 𝟭 X.Topos)
   (hτ : fSharpSet f ≫
-    τ.hom.app (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = 𝟙 _)
+    τ.hom.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = 𝟙 _)
 
 omit [X.J.HasSheafCompose (forget AddCommGrpCat)] in
 include hτ in
 /-- The inverse of the comparison carries the identity to the structure map. -/
 theorem inv_app_ringSheaf_eq_fSharpSet :
-    τ.inv.app (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = fSharpSet f :=
+    τ.inv.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = fSharpSet f :=
   ((Iso.comp_hom_eq_id
-    (τ.app (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))).1 hτ).symm
+    (τ.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))).1 hτ).symm
 
 /-- The comparison `f_*M ≅ M` of sheaves of modules attached to a comparison `τ : f_* ≅ 𝟭` of the
 geometric direct image with the identity carrying the structure map of `f` to the identity. -/
@@ -207,7 +207,7 @@ def pushforwardModulesIsoOfComparisonApp :
 
 /-- The comparison `f_*M ≅ M` is `τ` on underlying sheaves of sets. -/
 theorem moduleSheafFunctor_map_pushforwardModulesIsoOfComparisonApp_hom :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
         (pushforwardModulesIsoOfComparisonApp f M τ hτ).hom =
       pushforwardIdComparisonSheafHom f M τ.hom :=
   rfl
@@ -226,12 +226,12 @@ def pushforwardModulesIsoOfComparison :
       rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp]
       exact (congrArg (· ≫ _) (moduleSheafFunctor_map_pushforwardModules_map f α)).trans
         (τ.hom.naturality
-          ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map α))))
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map α))))
 
 /-- The comparison `f_* ≅ 𝟭` is `τ` on underlying sheaves of sets. -/
 theorem moduleSheafFunctor_map_pushforwardModulesIsoOfComparison_hom_app
     (M : _root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
         ((pushforwardModulesIsoOfComparison f τ hτ).hom.app M) =
       pushforwardIdComparisonSheafHom f M τ.hom :=
   rfl
@@ -252,27 +252,27 @@ end Generic
 
 section Monoidal
 
-variable {X : RingedSite.{u, v, w}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [X.J.HasSheafCompose (forget AddCommGrpCat.{w})]
   [HasWeakSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   (f : RingedToposHom X X) (τ : f.toToposHom.pushforward ≅ 𝟭 X.Topos)
   (hτ : fSharpSet f ≫
-    τ.hom.app (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = 𝟙 _)
+    τ.hom.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = 𝟙 _)
 
 /-- The tensorator followed by the comparison, on the canonical pairing read through the product
 comparison: `τ` followed by the canonical pairing. -/
 theorem prodComparison_comp_tensorPairing_comp_μ_comp_pushforwardModulesIsoOfComparison
     (M N : _root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     prodComparison f.toToposHom.pushforward
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N) ≫
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N) ≫
       tensorPairing ((pushforwardModules f).obj M) ((pushforwardModules f).obj N) ≫
-        (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
+        (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
           (Functor.LaxMonoidal.μ (pushforwardModules f) M N ≫
             (pushforwardModulesIsoOfComparison f τ hτ).hom.app (M ⊗ N)) =
-      τ.hom.app (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M ⨯
-          Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N) ≫
+      τ.hom.app (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M ⨯
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N) ≫
         tensorPairing M N := by
   rw [CategoryTheory.Functor.map_comp,
     moduleSheafFunctor_map_pushforwardModulesIsoOfComparison_hom_app]
@@ -284,14 +284,14 @@ comparison: `τ` followed by the canonical pairing. -/
 theorem prodComparison_comp_tensorPairing_comp_pushforwardModulesIsoOfComparison_tensorHom
     (M N : _root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     prodComparison f.toToposHom.pushforward
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N) ≫
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N) ≫
       tensorPairing ((pushforwardModules f).obj M) ((pushforwardModules f).obj N) ≫
-        (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
+        (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
           ((pushforwardModulesIsoOfComparison f τ hτ).hom.app M ⊗ₘ
             (pushforwardModulesIsoOfComparison f τ hτ).hom.app N) =
-      τ.hom.app (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M ⨯
-          Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N) ≫
+      τ.hom.app (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M ⨯
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N) ≫
         tensorPairing M N := by
   have h₂ := tensorPairing_comp_tensorHom ((pushforwardModulesIsoOfComparison f τ hτ).hom.app M)
     ((pushforwardModulesIsoOfComparison f τ hτ).hom.app N)
@@ -308,8 +308,8 @@ theorem pushforwardModulesIsoOfComparison_μ
         (pushforwardModulesIsoOfComparison f τ hτ).hom.app N := by
   have := f.toToposHom.adj.rightAdjoint_preservesLimits
   refine hom_ext_tensorPairing ((cancel_epi (prodComparison f.toToposHom.pushforward
-    (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)
-    (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N))).1 ?_)
+    (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)
+    (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N))).1 ?_)
   exact (prodComparison_comp_tensorPairing_comp_μ_comp_pushforwardModulesIsoOfComparison f τ hτ
     M N).trans
       (prodComparison_comp_tensorPairing_comp_pushforwardModulesIsoOfComparison_tensorHom f τ hτ
@@ -341,7 +341,7 @@ end Monoidal
 
 section IdentityPushforward
 
-variable (X : RingedSite.{u, v, w})
+variable (X : AlgebraicGeometry.RingedSite.{u, v, w})
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [X.J.HasSheafCompose (forget AddCommGrpCat.{w})]
 
@@ -355,7 +355,7 @@ the structure map to the identity. -/
 theorem fSharpSet_id_comp_idToposPushforwardIso :
     fSharpSet (RingedToposHom.id X) ≫
         (idToposPushforwardIso X).hom.app
-          (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = 𝟙 _ :=
+          (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = 𝟙 _ :=
   Category.comp_id _
 
 /-- **The direct image of sheaves of modules along the identity morphism of a ringed topos is the
@@ -369,7 +369,7 @@ def pushforwardModulesIdIso :
 /-- The comparison `id_* ≅ 𝟭` is the identity on underlying sheaves of sets. -/
 theorem moduleSheafFunctor_map_pushforwardModulesIdIso_hom_app
     (M : _root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
         ((pushforwardModulesIdIso X).hom.app M) =
       pushforwardIdComparisonSheafHom (RingedToposHom.id X) M (idToposPushforwardIso X).hom :=
   rfl

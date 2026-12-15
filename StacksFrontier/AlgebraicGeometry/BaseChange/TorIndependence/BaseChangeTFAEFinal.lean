@@ -30,11 +30,12 @@ equivalence.
 * [Stacks Project, Tag 0DJ8](https://stacks.math.columbia.edu/tag/0DJ8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
-open scoped TensorProduct ChangeOfRings
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
+open scoped _root_.TensorProduct ChangeOfRings
 
 universe u
 
@@ -46,6 +47,7 @@ attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- `extendScalarsComp f g` sends `z ⊗ m` to `z • (1 ⊗ (1 ⊗ m))`. -/
 private theorem extendScalarsComp_app_hom_tmul {A B C : Type u} [CommRing A] [CommRing B]
@@ -60,7 +62,7 @@ private theorem extendScalarsComp_app_hom_tmul {A B C : Type u} [CommRing A] [Co
 
 namespace BaseChangeChart
 
-variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
 
 /-- **The source bridge's map is a bijection.** Each of its five factors is: the two
 cancellations of the iterated extension of scalars and the transport along
@@ -68,9 +70,9 @@ cancellations of the iterated extension of scalars and the transport along
 equivalence, and the source identification is invertible by
 `bijective_extendScalarsTranspose_localRingsSourceMap`. -/
 public theorem bijective_sourceBridgeMap (ch : BaseChangeChart f g f' g')
-    (y : Spec ch.A') (w : g' ≫ f = f' ≫ g) (K : DerivedCategory X.Modules)
+    (y : AlgebraicGeometry.Spec ch.A') (w : g' ≫ f = f' ≫ g) (K : DerivedCategory X.Modules)
     (hK : ∀ m : ℤ, ((DerivedCategory.homologyFunctor X.Modules m).obj K).IsQuasicoherent)
-    (n : ℤ) (ε' : (Spec ch.A').presheaf.stalk y →+* X'.presheaf.stalk (ch.incU' y))
+    (n : ℤ) (ε' : (AlgebraicGeometry.Spec ch.A').presheaf.stalk y →+* X'.presheaf.stalk (ch.incU' y))
     (h₁ : ∀ x, ε' ((ch.incU'.stalkMap y).hom x) = x)
     (h₂ : ∀ z, (ch.incU'.stalkMap y).hom (ε' z) = z) :
     letI := ch.a.hom.toAlgebra
@@ -220,12 +222,12 @@ the two cohomology comparisons, and
 `AlgebraicGeometry.BaseChangeChart.cohomologyComparisonMap_localRingsSourceMap` identifies
 them. -/
 public theorem baseChangeCohomologyMap_sourceBridgeMap (ch : BaseChangeChart f g f' g')
-    (y : Spec ch.A') (w : g' ≫ f = f' ≫ g) (K : DerivedCategory X.Modules)
+    (y : AlgebraicGeometry.Spec ch.A') (w : g' ≫ f = f' ≫ g) (K : DerivedCategory X.Modules)
     (K' : DerivedCategory X'.Modules)
     (hK : ∀ m : ℤ, ((DerivedCategory.homologyFunctor X.Modules m).obj K).IsQuasicoherent)
     (hK' : ∀ m : ℤ, ((DerivedCategory.homologyFunctor X'.Modules m).obj K').IsQuasicoherent)
     (φ : (Stacks.Duality.derivedPullback g').obj K ⟶ K') (n : ℤ)
-    (ε' : (Spec ch.A').presheaf.stalk y →+* X'.presheaf.stalk (ch.incU' y))
+    (ε' : (AlgebraicGeometry.Spec ch.A').presheaf.stalk y →+* X'.presheaf.stalk (ch.incU' y))
     (h₁ : ∀ x, ε' ((ch.incU'.stalkMap y).hom x) = x)
     (h₂ : ∀ z, (ch.incU'.stalkMap y).hom (ε' z) = z) :
     letI := ch.a.hom.toAlgebra
@@ -323,9 +325,9 @@ public theorem baseChangeCohomologyMap_sourceBridgeMap (ch : BaseChangeChart f g
   have hdef : ∀ t, ch.sourceBridgeMap y w K hK n ε' h₁ h₂ t =
       th5.hom (th4.hom (th3.hom (th2 (th1.hom t)))) := fun _ => rfl
   have hc1 : ∀ m₀ : (HH : Type u),
-      th1.hom ((1 : ToType ((Spec ch.A').presheaf.stalk y)) ⊗ₜ[ch.A', pp]
+      th1.hom ((1 : ToType ((AlgebraicGeometry.Spec ch.A').presheaf.stalk y)) ⊗ₜ[ch.A', pp]
           ((1 : ch.A') ⊗ₜ[ch.A ⊗[ch.R] ch.R', kc] m₀)) =
-        (1 : ToType ((Spec ch.A').presheaf.stalk y)) ⊗ₜ[ch.A ⊗[ch.R] ch.R', pp.comp kc] m₀ :=
+        (1 : ToType ((AlgebraicGeometry.Spec ch.A').presheaf.stalk y)) ⊗ₜ[ch.A ⊗[ch.R] ch.R', pp.comp kc] m₀ :=
     fun m₀ =>
       Eq.trans (congrArg th1.hom
           (ModuleCat.extendScalarsComp_hom_app_one_tmul kc pp HH m₀).symm)
@@ -334,7 +336,7 @@ public theorem baseChangeCohomologyMap_sourceBridgeMap (ch : BaseChangeChart f g
     (R := ToType (S.presheaf.stalk (f (g' (ch.incU' y)))))
     (R' := ToType (S'.presheaf.stalk (f' (ch.incU' y))))
     ((derivedStalkFunctor (g' (ch.incU' y))).obj K) n
-  have hthgen : ∀ (z : ToType ((Spec ch.A').presheaf.stalk y)) (m₀ : (HH : Type u)),
+  have hthgen : ∀ (z : ToType ((AlgebraicGeometry.Spec ch.A').presheaf.stalk y)) (m₀ : (HH : Type u)),
       ch.sourceBridgeMap y w K hK n ε' h₁ h₂
           (z ⊗ₜ[ch.A', pp] ((1 : ch.A') ⊗ₜ[ch.A ⊗[ch.R] ch.R', kc] m₀)) =
         ε' z • (show (ModuleCat.extendScalars.{u, u, u} kl).obj HL from
@@ -349,7 +351,7 @@ public theorem baseChangeCohomologyMap_sourceBridgeMap (ch : BaseChangeChart f g
       refine Eq.trans (th1.hom.map_smul z _) ?_
       refine Eq.trans (congrArg (fun t => z • t) (hc1 m₀)) ?_
       exact (ModuleCat.ExtendScalars.smul_tmul (pp.comp kc) z 1 m₀).trans
-        (congrArg (fun c : ToType ((Spec ch.A').presheaf.stalk y) =>
+        (congrArg (fun c : ToType ((AlgebraicGeometry.Spec ch.A').presheaf.stalk y) =>
           c ⊗ₜ[ch.A ⊗[ch.R] ch.R', pp.comp kc] m₀) (mul_one z))
     have s2 : th2 (z ⊗ₜ[ch.A ⊗[ch.R] ch.R', pp.comp kc] m₀) =
         ε' z ⊗ₜ[ch.A ⊗[ch.R] ch.R', ε'.comp (pp.comp kc)] m₀ :=
@@ -405,10 +407,10 @@ public theorem baseChangeCohomologyMap_sourceBridgeMap (ch : BaseChangeChart f g
   let BC := baseChangeCohomologyMap f g f' g' w K K' φ (ch.incU' y) n
   have hfac1 : ∀ m₀ : (HH : Type u),
       CCl.hom (ch.localRingsSourceMap y w K hK n m₀) =
-        RI.hom.hom ((1 : ToType ((Spec ch.A').presheaf.stalk y)) ⊗ₜ[ch.A', pp]
+        RI.hom.hom ((1 : ToType ((AlgebraicGeometry.Spec ch.A').presheaf.stalk y)) ⊗ₜ[ch.A', pp]
           CCc.hom m₀) :=
     ch.cohomologyComparisonMap_localRingsSourceMap y w K K' hK hK' φ ε' h₁ h₂ n
-  have hgen : ∀ (z : ToType ((Spec ch.A').presheaf.stalk y)) (m₀ : (HH : Type u)),
+  have hgen : ∀ (z : ToType ((AlgebraicGeometry.Spec ch.A').presheaf.stalk y)) (m₀ : (HH : Type u)),
       BC.hom (ch.sourceBridgeMap y w K hK n ε' h₁ h₂
           (z ⊗ₜ[ch.A', pp] ((1 : ch.A') ⊗ₜ[ch.A ⊗[ch.R] ch.R', kc] m₀))) =
         RI.hom.hom (((ModuleCat.extendScalars.{u, u, u} pp).map RBC).hom
@@ -416,7 +418,7 @@ public theorem baseChangeCohomologyMap_sourceBridgeMap (ch : BaseChangeChart f g
     intro z m₀
     have hR : RI.hom.hom (((ModuleCat.extendScalars.{u, u, u} pp).map RBC).hom
           (z ⊗ₜ[ch.A', pp] ((1 : ch.A') ⊗ₜ[ch.A ⊗[ch.R] ch.R', kc] m₀))) =
-        ε' z • RI.hom.hom ((1 : ToType ((Spec ch.A').presheaf.stalk y)) ⊗ₜ[ch.A', pp]
+        ε' z • RI.hom.hom ((1 : ToType ((AlgebraicGeometry.Spec ch.A').presheaf.stalk y)) ⊗ₜ[ch.A', pp]
           CCc.hom m₀) := by
       refine Eq.trans (congrArg RI.hom.hom
         (ModuleCat.ExtendScalars.map_tmul pp RBC z _)) ?_
@@ -456,7 +458,7 @@ public theorem baseChangeCohomologyMap_sourceBridgeMap (ch : BaseChangeChart f g
     intro v
     refine TensorProduct.inductionOn (motive := fun t => P (io.hom.hom t)) v ?_ ?_
     · intro c m₀
-      let cc : ToType ((Spec ch.A').presheaf.stalk y) := c
+      let cc : ToType ((AlgebraicGeometry.Spec ch.A').presheaf.stalk y) := c
       refine Eq.mpr (congrArg P ?_) (hgen cc m₀)
       refine Eq.trans (extendScalarsComp_app_hom_tmul kc pp HH cc m₀) ?_
       exact (ModuleCat.extendScalars_tmul_eq_smul_one_tmul pp
@@ -489,7 +491,7 @@ bijection of the two maps' sources — `AlgebraicGeometry.BaseChangeChart.biject
 — commuting with them through the identification of their targets, by
 `AlgebraicGeometry.BaseChangeChart.baseChangeCohomologyMap_sourceBridgeMap`. -/
 @[stacks 0DJ8]
-public theorem baseChange_tfae {X X' S S' : Scheme.{u}}
+public theorem baseChange_tfae {X X' S S' : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X) (sq : IsPullback g' f' f g)
     (K : DerivedCategory X.Modules) (K' : DerivedCategory X'.Modules)
     (hK : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X.Modules n).obj K).IsQuasicoherent)
@@ -500,7 +502,7 @@ public theorem baseChange_tfae {X X' S S' : Scheme.{u}}
        ∀ ch : BaseChangeChart f g f' g', IsIso (ch.comparison K K' φ),
        ∃ 𝒞 : Set (BaseChangeChart f g f' g'),
          (∀ ch ∈ 𝒞, IsIso (ch.comparison K K' φ)) ∧
-           ∀ x' : X', ∃ ch ∈ 𝒞, ∃ y : Spec ch.A', ch.incU' y = x'] := by
+           ∀ x' : X', ∃ ch ∈ 𝒞, ∃ y : AlgebraicGeometry.Spec ch.A', ch.incU' y = x'] := by
   refine baseChange_tfae_of_sourceBridge f g f' g' sq K K' hK' φ fun ch => ?_
   let := ch.a.hom.toAlgebra
   let := ch.b.hom.toAlgebra
@@ -518,3 +520,4 @@ public theorem baseChange_tfae {X X' S S' : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

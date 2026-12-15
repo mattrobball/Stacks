@@ -77,9 +77,10 @@ with the restriction maps of the site, and that `L_{B/A}` is the sheafification 
 * [Stacks Project, Tag 0G5M](https://stacks.math.columbia.edu/tag/0G5M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 namespace CategoryTheory
 
@@ -191,10 +192,10 @@ variable {A : Type u₁} [Category.{v₁} A] {B : Type u₂} [Category.{v₂} B]
 /-- A comparison `H ⋙ G' ⟶ G ⋙ H` of commuting endofunctors, iterated `n` times. Unlike
 `CategoryTheory.Functor.iterateCompIso` the comparison is not assumed invertible. -/
 def Functor.iterateLaxHom {G : A ⥤ A} {G' : B ⥤ B} {H : A ⥤ B}
-    (l : H ⋙ G' ⟶ G ⋙ H) : (n : ℕ) → (H ⋙ G'.iterate n ⟶ G.iterate n ⋙ H)
+    (l : H ⋙ G' ⟶ G ⋙ H) : (n : ℕ) → (H ⋙ (iterate G' n) ⟶ (iterate G n) ⋙ H)
   | 0 => 𝟙 H
   | n + 1 => Functor.whiskerRight (Functor.iterateLaxHom l n) G' ≫
-      Functor.whiskerLeft (G.iterate n) l
+      Functor.whiskerLeft ((iterate G n)) l
 
 /-- The first iterate of a comparison is the comparison itself. -/
 @[simp]
@@ -216,18 +217,18 @@ theorem Functor.iterateLaxHom_godementFace {G : A ⥤ A} {G' : B ⥤ B} {H : A �
   | succ n ih =>
     refine Fin.cases ?_ (fun j => ?_) j
     · simp only [Godement.Prep.face_zero, Functor.whiskerLeft_app]
-      change ε'.app ((G'.iterate (n + 1)).obj (H.obj X)) ≫ _ =
+      change ε'.app (((iterate G' (n + 1))).obj (H.obj X)) ≫ _ =
         (G'.map ((Functor.iterateLaxHom l (n + 1)).app X) ≫
-          l.app ((G.iterate (n + 1)).obj X)) ≫ _
-      rw [Category.assoc, hε ((G.iterate (n + 1)).obj X)]
+          l.app (((iterate G (n + 1))).obj X)) ≫ _
+      rw [Category.assoc, hε (((iterate G (n + 1))).obj X)]
       have hn := ε'.naturality ((Functor.iterateLaxHom l (n + 1)).app X)
       dsimp only [Functor.id_map, Functor.comp_obj] at hn
       exact hn.symm
     · simp only [Godement.Prep.face_succ, Functor.whiskerRight_app]
       change G'.map ((Godement.face ε' n j).app (H.obj X)) ≫
-          (G'.map ((Functor.iterateLaxHom l n).app X) ≫ l.app ((G.iterate n).obj X)) =
+          (G'.map ((Functor.iterateLaxHom l n).app X) ≫ l.app (((iterate G n)).obj X)) =
         (G'.map ((Functor.iterateLaxHom l (n + 1)).app X) ≫
-            l.app ((G.iterate (n + 1)).obj X)) ≫
+            l.app (((iterate G (n + 1))).obj X)) ≫
           H.map (G.map ((Godement.face ε n j).app X))
       rw [← Category.assoc, ← G'.map_comp, ih j, G'.map_comp, Category.assoc,
         Category.assoc]
@@ -250,25 +251,25 @@ theorem Functor.iterateLaxHom_godementDegeneracy {G : A ⥤ A} {G' : B ⥤ B} {H
   | succ n ih =>
     refine Fin.cases ?_ (fun j => ?_) j
     · simp only [Godement.Prep.degeneracy_zero, Functor.whiskerLeft_app]
-      change δ'.app ((G'.iterate (n + 1)).obj (H.obj X)) ≫
+      change δ'.app (((iterate G' (n + 1))).obj (H.obj X)) ≫
           (G'.map (G'.map ((Functor.iterateLaxHom l (n + 1)).app X) ≫
-            l.app ((G.iterate (n + 1)).obj X)) ≫
-              l.app (G.obj ((G.iterate (n + 1)).obj X))) =
+            l.app (((iterate G (n + 1))).obj X)) ≫
+              l.app (G.obj (((iterate G (n + 1))).obj X))) =
         (G'.map ((Functor.iterateLaxHom l (n + 1)).app X) ≫
-            l.app ((G.iterate (n + 1)).obj X)) ≫ _
+            l.app (((iterate G (n + 1))).obj X)) ≫ _
       have hn := δ'.naturality ((Functor.iterateLaxHom l (n + 1)).app X)
       dsimp only [Functor.comp_map, Functor.comp_obj] at hn
       rw [G'.map_comp]
       simp only [Category.assoc]
       rw [← Category.assoc, ← hn]
       simp only [Category.assoc]
-      rw [hδ ((G.iterate (n + 1)).obj X)]
+      rw [hδ (((iterate G (n + 1))).obj X)]
     · simp only [Godement.Prep.degeneracy_succ, Functor.whiskerRight_app]
       change G'.map ((Godement.degeneracy δ' n j).app (H.obj X)) ≫
           (G'.map ((Functor.iterateLaxHom l (n + 2)).app X) ≫
-            l.app ((G.iterate (n + 2)).obj X)) =
+            l.app (((iterate G (n + 2))).obj X)) =
         (G'.map ((Functor.iterateLaxHom l (n + 1)).app X) ≫
-            l.app ((G.iterate (n + 1)).obj X)) ≫
+            l.app (((iterate G (n + 1))).obj X)) ≫
           H.map (G.map ((Godement.degeneracy δ n j).app X))
       rw [← Category.assoc, ← G'.map_comp, ih j, G'.map_comp, Category.assoc,
         Category.assoc]
@@ -367,6 +368,7 @@ end SimplicialConst
 end CategoryTheory
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 universe u₇ v₇
 
@@ -455,6 +457,7 @@ theorem cotangentTermDesc_differential (A : Type u₇) [CommRing A]
 end CommAlgCat
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe u v w
 
@@ -929,3 +932,4 @@ theorem sectionsCotangentComplexComparison_f (U : Cᵒᵖ) (n : ℕ) :
 end CategoryTheory.Sheaf
 
 end
+end Stacks

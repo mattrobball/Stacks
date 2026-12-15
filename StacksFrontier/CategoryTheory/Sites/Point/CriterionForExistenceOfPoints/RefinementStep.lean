@@ -518,7 +518,7 @@ of `u(Y k)` for one of the members `g k : Y k ⟶ W` of the covering. -/
 @[stacks 00YO "The inductive step of Deligne's criterion: a cofiltered system can be refined so as
   to keep two germs of a separated presheaf distinct while a given section of `u'(W)` becomes
   covered by a given finite covering of `W`.", sga "4 VI 9.3"]
-public theorem exists_refinement_of_ne {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
+public theorem _root_.Stacks.CategoryTheory.GrothendieckTopology.exists_refinement_of_ne {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
     {F : Cᵒᵖ ⥤ Type w} (hF : Presieve.IsSeparated J F) {N : Type u₁} [SmallCategory N]
     [IsCofiltered N] (p : N ⥤ C) (j₀ : N) (a a' : F.obj (op (p.obj j₀)))
     (haa' : ∀ (j : N) (φ : j ⟶ j₀), F.map (p.map φ).op a ≠ F.map (p.map φ).op a') {W : C}

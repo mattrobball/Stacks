@@ -51,17 +51,19 @@ imports and re-exports.
 * [Stacks Project, Tag 03IQ](https://stacks.math.columbia.edu/tag/03IQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **The reduced closed subspace of an algebraic space on a closed set of points is a closed
@@ -93,9 +95,10 @@ theorem existsUnique_reducedClosedSubspace' (hX : IsAlgebraicSpace B S hS X)
     ∃! Z : Subfunctor X,
       IsClosedSubspace B S hS Z ∧
         Set.range (pointsMap B S hS Z.toFunctor Z.ι) = T ∧
-          HasEtaleLocalProperty B S hS Z.toFunctor (fun Y : Scheme.{u} => IsReduced Y) :=
+          HasEtaleLocalProperty B S hS Z.toFunctor (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) :=
   existsUnique_reducedClosedSubspace B S hS X hX T hT
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

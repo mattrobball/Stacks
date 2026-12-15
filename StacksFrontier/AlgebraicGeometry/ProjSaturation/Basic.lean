@@ -58,12 +58,14 @@ ideal (`Ideal.exists_pow_le_of_le_radical_of_fg`). Finally every element of `ùí
 * [Stacks Project, Tag 0BXK](https://stacks.math.columbia.edu/tag/0BXK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite DirectSum
+open _root_.CategoryTheory TopologicalSpace Opposite DirectSum
 open Stacks.AlgebraicGeometry.ProjStalkGlobalSections
 
 namespace AlgebraicGeometry.ProjectiveSpectrum.Proj
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.ProjectiveSpectrum _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 
 universe u w
@@ -299,3 +301,4 @@ theorem degreeSection_eq_zero_iff_exists_irrelevant_pow_le_annihilator [IsNoethe
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 end
+end Stacks

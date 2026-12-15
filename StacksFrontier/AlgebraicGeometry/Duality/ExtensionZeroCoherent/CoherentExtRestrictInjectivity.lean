@@ -140,15 +140,15 @@ diagram chase of the injectivity half of the core case of [Stacks, Tag 0G2H], is
 geometry; the special case `z = 0` is
 `Stacks.ExtEffacement.mk₀_τ₃_comp_extClass_comp_eq_zero`. -/
 theorem mk₀_τ₃_comp_extClass_comp_eq_zero_of_eq {S₁ S₂ : ShortComplex C} (h₁ : S₁.ShortExact)
-    (h₂ : S₂.ShortExact) (φ : S₁ ⟶ S₂) {T : C} {i : ℕ} (ξ' : Ext.{w} S₂.X₁ T i)
-    (z : Ext.{w} S₁.X₂ T i)
+    (h₂ : S₂.ShortExact) (φ : S₁ ⟶ S₂) {T : C} {i : ℕ} (ξ' : CategoryTheory.Abelian.Ext.{w} S₂.X₁ T i)
+    (z : CategoryTheory.Abelian.Ext.{w} S₁.X₂ T i)
     (hz : (Ext.mk₀ φ.τ₁).comp ξ' (zero_add i) = (Ext.mk₀ S₁.f).comp z (zero_add i)) :
     (Ext.mk₀ φ.τ₃).comp (h₂.extClass.comp ξ' (Nat.add_comm 1 i)) (zero_add (i + 1)) = 0 := by
   rw [mk₀_τ₃_comp_extClass_comp h₁ h₂ φ (Nat.add_comm 1 i) ξ', hz]
   exact h₁.extClass_comp_assoc z
 
 /-- Precomposition by a degree-zero class is additive in the second argument. -/
-theorem mk₀_comp_sub {A B T : C} (a : A ⟶ B) {i : ℕ} (θ η : Ext.{w} B T i) :
+theorem mk₀_comp_sub {A B T : C} (a : A ⟶ B) {i : ℕ} (θ η : CategoryTheory.Abelian.Ext.{w} B T i) :
     (Ext.mk₀ a).comp (θ - η) (zero_add i) =
       (Ext.mk₀ a).comp θ (zero_add i) - (Ext.mk₀ a).comp η (zero_add i) := by
   rw [sub_eq_add_neg, Ext.comp_add, Ext.comp_neg, ← sub_eq_add_neg]
@@ -159,7 +159,7 @@ theorem mk₀_comp_sub {A B T : C} (a : A ⟶ B) {i : ℕ} (θ η : Ext.{w} B T 
 explicit equation rather than by defeq. -/
 theorem mk₀_comp_eq_of_sub_eq_zero {V W K P T : C} (c : V ⟶ W) (g₁ : W ⟶ K) (g₂ : W ⟶ P)
     (d₁ : V ⟶ K) (d₂ : V ⟶ P) (hd₁ : c ≫ g₁ = d₁) (hd₂ : c ≫ g₂ = d₂) {i : ℕ}
-    (ξ' : Ext.{w} K T i) (ζ : Ext.{w} P T i)
+    (ξ' : CategoryTheory.Abelian.Ext.{w} K T i) (ζ : CategoryTheory.Abelian.Ext.{w} P T i)
     (h : (Ext.mk₀ c).comp ((Ext.mk₀ g₁).comp ξ' (zero_add i) -
       (Ext.mk₀ g₂).comp ζ (zero_add i)) (zero_add i) = 0) :
     (Ext.mk₀ d₁).comp ξ' (zero_add i) = (Ext.mk₀ d₂).comp ζ (zero_add i) := by
@@ -173,7 +173,7 @@ from `Q`** as soon as `l ≫ g₂` factors as `f ≫ r`. This is the shape the c
 `g₂` are the two inclusions of `𝓘^n 𝓔 ⊓ ker α`, `l` is the inclusion of `ker(𝓘^n 𝓔 ⟶ 𝓘^n 𝓐)`
 into it, and `f` is the inclusion of that kernel into `𝓘^n 𝓔`. -/
 theorem mk₀_comp_eq_mk₀_comp_of_eq {V₀ V K P Q T : C} (l : V₀ ⟶ V) (g₁ : V ⟶ K) (g₂ : V ⟶ P)
-    (f : V₀ ⟶ Q) (r : Q ⟶ P) {i : ℕ} (ξ' : Ext.{w} K T i) (ζ : Ext.{w} P T i)
+    (f : V₀ ⟶ Q) (r : Q ⟶ P) {i : ℕ} (ξ' : CategoryTheory.Abelian.Ext.{w} K T i) (ζ : CategoryTheory.Abelian.Ext.{w} P T i)
     (hfac : l ≫ g₂ = f ≫ r)
     (h : (Ext.mk₀ g₁).comp ξ' (zero_add i) = (Ext.mk₀ g₂).comp ζ (zero_add i)) :
     (Ext.mk₀ (l ≫ g₁)).comp ξ' (zero_add i) =
@@ -197,8 +197,8 @@ In the chase `R` is restriction to `U`, `K = ker α`, `P = 𝓘^k 𝓔`, and the
 inclusion of that intersection. -/
 theorem mapExactFunctor_sub_eq_zero (R : C ⥤ D) [R.Additive] [PreservesFiniteLimits R]
     [PreservesFiniteColimits R] {W K P E T : C} (g₁ : W ⟶ K) (k : K ⟶ E) (g₂ : W ⟶ P)
-    (c : P ⟶ E) (hcomm : g₁ ≫ k = g₂ ≫ c) {i : ℕ} (θ : Ext.{w'} (R.obj E) (R.obj T) i)
-    (ξ' : Ext.{w} K T i) (ζ : Ext.{w} P T i)
+    (c : P ⟶ E) (hcomm : g₁ ≫ k = g₂ ≫ c) {i : ℕ} (θ : CategoryTheory.Abelian.Ext.{w'} (R.obj E) (R.obj T) i)
+    (ξ' : CategoryTheory.Abelian.Ext.{w} K T i) (ζ : CategoryTheory.Abelian.Ext.{w} P T i)
     (hξ' : Ext.mapExactFunctor R ξ' = (Ext.mk₀ (R.map k)).comp θ (zero_add i))
     (hζ : Ext.mapExactFunctor R ζ = (Ext.mk₀ (R.map c)).comp θ (zero_add i)) :
     Ext.mapExactFunctor R ((Ext.mk₀ g₁).comp ξ' (zero_add i) -
@@ -242,7 +242,7 @@ theorem isQuasicoherent_idealPowerMultiple_inf_ker {E A : X.Modules} [E.IsQuasic
     (subMod (Stacks.Algebraization.idealPowerMultiple I k E ⊓
       SheafOfModules.Submodule.ker α)).IsQuasicoherent := by
   rw [ker_eq_kernelSubmodule]
-  exact _root_.AlgebraicGeometry.isQuasicoherent_inf_kernelSubmodule _ inferInstance α
+  exact isQuasicoherent_inf_kernelSubmodule _ inferInstance α
 
 /-- **`𝓘^k 𝓔 ⊓ ker α` is coherent** when `𝓔` and `𝓐` are, on a locally Noetherian scheme: it is a
 quasi-coherent submodule of the coherent module `𝓔`. This is what lets the degree-`i` injectivity
@@ -250,11 +250,11 @@ statement be applied to it, which is the one place the induction step needs the 
 be a coherent module in its own right. -/
 @[ega "0 5.3.4" "kernel clause"]
 theorem isCoherent_idealPowerMultiple_inf_ker [_root_.AlgebraicGeometry.IsLocallyNoetherian X]
-    {E A : X.Modules} [E.IsCoherent] [A.IsCoherent] (I : X.IdealSheafData) (k : ℕ) (α : E ⟶ A) :
-    (subMod (Stacks.Algebraization.idealPowerMultiple I k E ⊓
-      SheafOfModules.Submodule.ker α)).IsCoherent :=
-  have : E.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent E
-  have : A.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent A
+    {E A : X.Modules} [(Root.SheafOfModules.IsCoherent E)] [(Root.SheafOfModules.IsCoherent A)] (I : X.IdealSheafData) (k : ℕ) (α : E ⟶ A) :
+    (Root.SheafOfModules.IsCoherent (subMod (Stacks.Algebraization.idealPowerMultiple I k E ⊓
+      SheafOfModules.Submodule.ker α))) :=
+  have : E.IsQuasicoherent := isQuasicoherent_of_isCoherent E
+  have : A.IsQuasicoherent := isQuasicoherent_of_isCoherent A
   have := isQuasicoherent_idealPowerMultiple_inf_ker I k α
   Stacks.AlgebraicGeometry.CoherentTFAE.isCoherent_of_mono_of_isQuasicoherent
     (submoduleι (Stacks.Algebraization.idealPowerMultiple I k E ⊓
@@ -264,9 +264,9 @@ theorem isCoherent_idealPowerMultiple_inf_ker [_root_.AlgebraicGeometry.IsLocall
 submodule of `𝓜`. The monomorphism is supplied explicitly, since instance search does not find
 `Mono (submoduleι (𝓘^n 𝓜))`; see the implementation notes. -/
 theorem isCoherent_idealPowSmul [_root_.AlgebraicGeometry.IsLocallyNoetherian X]
-    (I : X.IdealSheafData) (n : ℕ) (M : X.Modules) [M.IsCoherent] :
-    (idealPowSmul I n M).IsCoherent :=
-  have : M.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent M
+    (I : X.IdealSheafData) (n : ℕ) (M : X.Modules) [(Root.SheafOfModules.IsCoherent M)] :
+    (Root.SheafOfModules.IsCoherent (idealPowSmul I n M)) :=
+  have : M.IsQuasicoherent := isQuasicoherent_of_isCoherent M
   @Stacks.AlgebraicGeometry.CoherentTFAE.isCoherent_of_mono_of_isQuasicoherent X _ M
     (idealPowSmul I n M) _ _ (submoduleι (Stacks.Algebraization.idealPowerMultiple I n M))
     (mono_submoduleι _)
@@ -331,8 +331,8 @@ theorem mk₀_submoduleι_comp_extClass_comp_eq_zero_of_eq [HasExt.{w} X.Modules
     (I : X.IdealSheafData) (n : ℕ) {E A : X.Modules} (hE : E.IsQuasicoherent)
     (hA : A.IsQuasicoherent) (α : E ⟶ A) (hα : Epi α) {G : X.Modules}
     (hS : (ShortComplex.mk (kerInclusion α) α (kerInclusion_comp α)).ShortExact) {i : ℕ}
-    (ξ' : Ext.{w} (kerMod α) G i) {P : E.Submodule}
-    (hP : Stacks.Algebraization.idealPowerMultiple I n E ≤ P) (ζ : Ext.{w} (subMod P) G i)
+    (ξ' : CategoryTheory.Abelian.Ext.{w} (kerMod α) G i) {P : E.Submodule}
+    (hP : Stacks.Algebraization.idealPowerMultiple I n E ≤ P) (ζ : CategoryTheory.Abelian.Ext.{w} (subMod P) G i)
     (h : (Ext.mk₀ (Stacks.AlgebraicGeometry.IdealPowerColimit.submoduleHomOfLE
           (inf_le_right : Stacks.Algebraization.idealPowerMultiple I n E ⊓
             SheafOfModules.Submodule.ker α ≤ SheafOfModules.Submodule.ker α))).comp ξ'
@@ -369,7 +369,7 @@ the base case of the induction on the degree. -/
 theorem exists_mk₀_submoduleι_comp_eq_zero_of_degreeZero
     [_root_.AlgebraicGeometry.IsNoetherian X] [HasExt.{w} X.Modules] (I : X.IdealSheafData)
     (U : X.Opens) (hU : U = I.support.compl) [HasExt.{w'} U.toScheme.Modules] (F : X.Modules)
-    [F.IsQuasicoherent] (A : X.Modules) [A.IsCoherent] (ξ : Ext.{w} A F 0)
+    [F.IsQuasicoherent] (A : X.Modules) [(Root.SheafOfModules.IsCoherent A)] (ξ : CategoryTheory.Abelian.Ext.{w} A F 0)
     (hξ : extRestrict.{w, w'} U ξ = 0) :
     ∃ n : ℕ, (Ext.mk₀ (submoduleι
       (Stacks.Algebraization.idealPowerMultiple I n A))).comp ξ (zero_add 0) = 0 := by
@@ -401,12 +401,12 @@ the coherent intersection `𝓘^k 𝓔 ⊓ ker α`, Artin-Rees, and
 `Stacks.AlgebraicGeometry.IdealPowerColimit.mk₀_submoduleι_comp_extClass_comp_eq_zero_of_eq`. -/
 theorem exists_mk₀_submoduleι_comp_eq_zero_of_succ [_root_.AlgebraicGeometry.IsNoetherian X]
     [HasExt.{w} X.Modules] (I : X.IdealSheafData) (U : X.Opens) (hU : U = I.support.compl)
-    [HasExt.{w'} U.toScheme.Modules] (F : X.Modules) [F.IsCoherent] {i : ℕ}
-    (ih : ∀ B : X.Modules, B.IsCoherent → ∀ η : Ext.{w} B F i,
+    [HasExt.{w'} U.toScheme.Modules] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] {i : ℕ}
+    (ih : ∀ B : X.Modules, (Root.SheafOfModules.IsCoherent B) → ∀ η : CategoryTheory.Abelian.Ext.{w} B F i,
       extRestrict.{w, w'} U η = 0 →
         ∃ n : ℕ, (Ext.mk₀ (submoduleι
           (Stacks.Algebraization.idealPowerMultiple I n B))).comp η (zero_add i) = 0)
-    (A : X.Modules) (hA : A.IsCoherent) (ξ : Ext.{w} A F (i + 1))
+    (A : X.Modules) (hA : (Root.SheafOfModules.IsCoherent A)) (ξ : CategoryTheory.Abelian.Ext.{w} A F (i + 1))
     (hξ : extRestrict.{w, w'} U ξ = 0) :
     ∃ n : ℕ, (Ext.mk₀ (submoduleι
       (Stacks.Algebraization.idealPowerMultiple I n A))).comp ξ (zero_add (i + 1)) = 0 := by
@@ -416,8 +416,8 @@ theorem exists_mk₀_submoduleι_comp_eq_zero_of_succ [_root_.AlgebraicGeometry.
   have := hE
   have := hα
   have := hker
-  have hEq : E.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent E
-  have hAq : A.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent A
+  have hEq : E.IsQuasicoherent := isQuasicoherent_of_isCoherent E
+  have hAq : A.IsQuasicoherent := isQuasicoherent_of_isCoherent A
   have h0 : ((hS.map_of_exact (Scheme.Modules.restrictFunctor U.ι)).extClass).comp
       (extRestrict.{w, w'} U ξ') (Nat.add_comm 1 i) = 0 := by
     rw [← extRestrict_extClass U hS, ← extRestrict_comp, hξ', hξ]
@@ -503,15 +503,15 @@ that the statement runs over *all* coherent `𝓐` at once: the induction step a
 theorem exists_mk₀_submoduleι_comp_eq_zero_of_isCoherent
     [_root_.AlgebraicGeometry.IsNoetherian X] [HasExt.{w} X.Modules] (I : X.IdealSheafData)
     (U : X.Opens) (hU : U = I.support.compl) [HasExt.{w'} U.toScheme.Modules] (F : X.Modules)
-    [F.IsCoherent] (i : ℕ) :
-    ∀ A : X.Modules, A.IsCoherent → ∀ ξ : Ext.{w} A F i, extRestrict.{w, w'} U ξ = 0 →
+    [(Root.SheafOfModules.IsCoherent F)] (i : ℕ) :
+    ∀ A : X.Modules, (Root.SheafOfModules.IsCoherent A) → ∀ ξ : CategoryTheory.Abelian.Ext.{w} A F i, extRestrict.{w, w'} U ξ = 0 →
       ∃ n : ℕ, (Ext.mk₀ (submoduleι
         (Stacks.Algebraization.idealPowerMultiple I n A))).comp ξ (zero_add i) = 0 := by
   induction i with
   | zero =>
       intro A hA ξ hξ
       have := hA
-      have : F.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent F
+      have : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
       exact exists_mk₀_submoduleι_comp_eq_zero_of_degreeZero I U hU F A ξ hξ
   | succ i ih =>
       intro A hA ξ hξ
@@ -529,11 +529,11 @@ for the coherent module `𝓘^n 𝓖`, with the conclusion converted back to the
 theorem exists_mk₀_idealPowSmulMap_comp_eq_zero_of_isCoherent
     [_root_.AlgebraicGeometry.IsNoetherian X] [HasExt.{w} X.Modules] (I : X.IdealSheafData)
     (U : X.Opens) (hU : U = I.support.compl) [HasExt.{w'} U.toScheme.Modules] {G F : X.Modules}
-    [G.IsCoherent] [F.IsCoherent] {i n : ℕ} (ζ : Ext.{w} (idealPowSmul I n G) F i)
+    [(Root.SheafOfModules.IsCoherent G)] [(Root.SheafOfModules.IsCoherent F)] {i n : ℕ} (ζ : CategoryTheory.Abelian.Ext.{w} (idealPowSmul I n G) F i)
     (hζ : extIdealPowRestrict.{w, w'} I U (disjoint_support_of_eq_supportCompl hU) ζ = 0) :
     ∃ N : ℕ, (Ext.mk₀ (idealPowSmulMap I G (Nat.le_add_right n N))).comp ζ (zero_add i) = 0 := by
-  have : G.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent G
-  have : (idealPowSmul I n G).IsCoherent := isCoherent_idealPowSmul I n G
+  have : G.IsQuasicoherent := isQuasicoherent_of_isCoherent G
+  have : (Root.SheafOfModules.IsCoherent (idealPowSmul I n G)) := isCoherent_idealPowSmul I n G
   have hres : extRestrict.{w, w'} U ζ = 0 :=
     (Stacks.ExtEffacement.eq_mk₀_hom_comp
       (restrictIdealPowSmulIso I U (disjoint_support_of_eq_supportCompl hU) n G)

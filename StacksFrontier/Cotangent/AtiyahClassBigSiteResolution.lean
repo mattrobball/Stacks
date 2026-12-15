@@ -58,14 +58,16 @@ terminal (or an initial) object -- here the augmentation `A → B`, by
 * [Stacks Project, Tag 09DD](https://stacks.math.columbia.edu/tag/09DD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 open Stacks.CategoryHomology
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-! ### The terminal object of `CommAlgCat.atiyahSite` -/
 
@@ -179,3 +181,4 @@ end Tag08QE
 end CommAlgCat
 
 end
+end Stacks

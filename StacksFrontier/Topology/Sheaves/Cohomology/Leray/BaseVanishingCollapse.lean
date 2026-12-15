@@ -76,7 +76,7 @@ stated with `CategoryTheory.Functor.rightDerived`.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe v v' u u'
 
@@ -101,7 +101,7 @@ variable {C : Type u} {D : Type u'} [Category.{v} C] [Category.{v'} D] [Abelian 
 /-- Right acyclicity, read in Mathlib's `ℕ`-indexed right derived functors: part (2) of
 [Stacks, Tag 015C] followed by the comparison of the two indexings. -/
 private lemma rightAcyclic_iff_isZero_rightDerived (A : C) :
-    G.rightAcyclic A ↔ ∀ n : ℕ, 0 < n → IsZero ((G.rightDerived n).obj A) := by
+    (CategoryTheory.Functor.rightAcyclic G A) ↔ ∀ n : ℕ, 0 < n → IsZero ((G.rightDerived n).obj A) := by
   rw [Stacks.AcyclicQuasiIso.rightAcyclic_iff_isZero G A]
   refine ⟨fun h n hn => (Stacks.DerivedIndexing.isZero_rightDerived_obj_iff G n A).2
     (h n (by exact_mod_cast hn)), fun h i hi => ?_⟩

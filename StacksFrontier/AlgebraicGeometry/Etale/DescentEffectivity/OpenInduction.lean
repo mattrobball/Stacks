@@ -35,19 +35,21 @@ or two-member glueing step is required.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
-variable {S X : Scheme.{u}}
+variable {S X : AlgebraicGeometry.Scheme.{u}}
 
 namespace DescentDatum
 
-variable {f : X ⟶ S} [Surjective f] [IsIntegralHom f] (D : DescentDatum f) [Etale D.over.hom]
+variable {f : X ⟶ S} [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.IsIntegralHom f] (D : DescentDatum f) [AlgebraicGeometry.Etale D.over.hom]
 
 /-- **The supremum of a family of opens over which an étale descent datum is effective is again
 such an open.** The restriction of the datum to the supremum is effective over the preimages of
@@ -64,10 +66,10 @@ theorem isEtaleEffective_baseDatum_iSup {ι : Type v} (U : ι → S.Opens)
       (pullback.snd f W.ι) (W.ι ⁻¹ᵁ U i ⊓ W.ι ⁻¹ᵁ U j).ι)
     (fun i j k ↦ (fullyFaithful_etaleDescentFunctor_baseChange_of_isIntegralHom
       (pullback.snd f W.ι) (W.ι ⁻¹ᵁ U i ⊓ W.ι ⁻¹ᵁ U j ⊓ W.ι ⁻¹ᵁ U k).ι).faithful)
-  rw [← Scheme.Hom.preimage_iSup, ← hW]
+  rw [← AlgebraicGeometry.Scheme.Hom.preimage_iSup, ← hW]
   exact W.ι_preimage_self
 
-omit [Surjective f] [IsIntegralHom f] in
+omit [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.IsIntegralHom f] in
 /-- **Étale effectivity over an open of the base passes to smaller opens.** -/
 theorem isEtaleEffective_baseDatum_of_le {U W : S.Opens} (hUW : U ≤ W)
     (h : (D.baseDatum W).IsEtaleEffective) : (D.baseDatum U).IsEtaleEffective :=
@@ -82,9 +84,9 @@ enlarge any proper effective open.** Given a quasi-compact separated étale datu
 contained in `U₀`: applying this to the supremum of all effective opens, which is itself
 effective, shows that supremum to be everything, and the family of all effective opens is then
 an open cover to which Tag 0BTM applies. -/
-theorem qcSepEtaleEffective_of_exists_not_le (f : X ⟶ S) [Surjective f] [IsIntegralHom f]
-    (H : ∀ (D : DescentDatum f) (_ : Etale D.over.hom), QuasiCompact D.over.hom →
-      IsSeparated D.over.hom → ∀ U₀ : S.Opens, (D.baseDatum U₀).IsEtaleEffective → U₀ ≠ ⊤ →
+theorem qcSepEtaleEffective_of_exists_not_le (f : X ⟶ S) [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.IsIntegralHom f]
+    (H : ∀ (D : DescentDatum f) (_ : AlgebraicGeometry.Etale D.over.hom), AlgebraicGeometry.QuasiCompact D.over.hom →
+      AlgebraicGeometry.IsSeparated D.over.hom → ∀ U₀ : S.Opens, (D.baseDatum U₀).IsEtaleEffective → U₀ ≠ ⊤ →
         ∃ T : S.Opens, (D.baseDatum T).IsEtaleEffective ∧ ¬ T ≤ U₀) :
     QcSepEtaleEffective f := by
   refine qcSepEtaleEffective_of_isEtaleEffective fun D hD hqc hsep ↦ ?_
@@ -104,3 +106,4 @@ theorem qcSepEtaleEffective_of_exists_not_le (f : X ⟶ S) [Surjective f] [IsInt
 end AlgebraicGeometry
 
 end
+end Stacks

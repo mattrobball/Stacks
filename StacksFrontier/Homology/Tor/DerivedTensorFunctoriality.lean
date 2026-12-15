@@ -56,13 +56,15 @@ two rings exchanging places in the first slot.
 * [The Stacks Project, Tag 0BYK](https://stacks.math.columbia.edu/tag/0BYK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe uR uA v
 
 namespace CochainComplex.DerivedTensor
+open scoped _root_.CochainComplex
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -235,3 +237,4 @@ public theorem exists_derivedTensorNatTrans_isIso_of_quasiIso_sameUniverse
 end CochainComplex.DerivedTensor
 
 end
+end Stacks

@@ -52,15 +52,17 @@ sheaves, local on the test object by
 * [Stacks Project, Tag 0AF4](https://stacks.math.columbia.edu/tag/0AF4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Equalities of morphisms into a sheaf are local on a representable base.** Let
 `p : P ⟶ yoneda.obj W` be a presheaf over a representable and `a b : P ⟶ E` two morphisms into a
@@ -94,12 +96,13 @@ theorem eq_of_isSeparatedFor_of_isPullback {W : BigFppfOver B S hS} {R : Sieve W
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.FormalGlueingSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullback_presheaf_FormalGlueingSpacesHomSheaf
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   (Limits.functorCategoryHasLimitsOfShape :
@@ -107,7 +110,7 @@ local instance (priority := high) hasPullback_presheaf_FormalGlueingSpacesHomShe
 
 /-- Pullbacks in presheaves on `BigFppfOver B S hS`, given directly (see above). -/
 local instance (priority := high) hasPullbacks_presheaf_FormalGlueingSpacesHomSheaf
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
@@ -358,7 +361,7 @@ theorem commaHom_w_of_local {W : BigFppfOver B S hS} {R : Sieve W}
     (Over.pullback (D.U.fromPreimage D.f)).map φl ≫ G.obj.hom =
       ((restrictionDiagram D).obj (Over.mk b)).hom ≫ (Over.pullback D.V.ι).map φr := by
   have hE : Presheaf.IsSheaf (BigFppfOver.topology B S hS)
-      (pullback G.obj.right.hom D.V.ι) :=
+      (Limits.pullback G.obj.right.hom D.V.ι) :=
     (isAlgebraicSpace_pullback B S hS G.obj.right.hom D.V.ι G.property.2.2
       (isOpenSubspace_V D).1 D.algebraicSpace_Y).isSheaf
   refine Over.OverMorphism.ext ?_
@@ -396,8 +399,8 @@ theorem commaHom_w_of_local {W : BigFppfOver B S hS} {R : Sieve W}
 along `g` is, up to rewriting its first component, a morphism of glueing data at `g ≫ b`
 whose legs are the restrictions of the two given morphisms. -/
 theorem glueSections.exists_of_toRel_eq_restrict {W W' : BigFppfOver B S hS} (g : W' ⟶ W)
-    {b : yoneda.obj W ⟶ D.X} {mU : pullback b D.U.ι ⟶ G.obj.left.left}
-    {mY : pullback b D.f ⟶ G.obj.right.left} (cU cY)
+    {b : yoneda.obj W ⟶ D.X} {mU : Limits.pullback b D.U.ι ⟶ G.obj.left.left}
+    {mY : Limits.pullback b D.f ⟶ G.obj.right.left} (cU cY)
     (hcU : mU ≫ G.obj.left.hom = pullback.snd b D.U.ι)
     (hcY : mY ≫ G.obj.right.hom = pullback.snd b D.f)
     (s : glueSections D G W')
@@ -471,8 +474,8 @@ theorem isSheaf_homPresheaf :
       (pullback.fst bY D.f) _ _ fun W' g hg => ?_
     refine ⟨_, pullback.map (yoneda.map g ≫ bY) D.f bY D.f (yoneda.map g) (𝟙 _) (𝟙 _)
       (by simp) (by simp), pullback.fst _ _, ?_, ?_⟩
-    · rw [pullback.map_id_eq_mapFst]
-      exact (pullback.isPullback_mapFst _ _ _).flip
+    · rw [CategoryTheory.Limits.pullback.map_id_eq_mapFst]
+      exact (CategoryTheory.Limits.pullback.isPullback_mapFst _ _ _).flip
     · have hP : ((equivShrink (glueSections D G W')).symm (x g hg)).toRelY.morphism ≫
           G.obj.right.hom = pullback.snd
             ((equivShrink (glueSections D G W')).symm (x g hg)).toRelY.base D.f :=
@@ -512,3 +515,4 @@ theorem isSheaf_homPresheaf :
 end AlgebraicGeometry.Space.FormalGlueingSituation
 
 end
+end Stacks

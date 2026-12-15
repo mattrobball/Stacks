@@ -171,7 +171,7 @@ section Approximation
 variable (Λ : Type u) [CommRing Λ] [IsNoetherianRing Λ] (𝔪 : Ideal Λ) [𝔪.IsMaximal]
   (H : Type u) [CommRing H] [IsLocalRing H] [Algebra Λ H] [Algebra (Localization.AtPrime 𝔪) H]
   [IsScalarTower Λ (Localization.AtPrime 𝔪) H]
-  [IsHenselization (Localization.AtPrime 𝔪) (ResidueField (Localization.AtPrime 𝔪)) H]
+  [IsLocalRing.IsHenselization (Localization.AtPrime 𝔪) (ResidueField (Localization.AtPrime 𝔪)) H]
 
 /-- The approximation property of `H`, given an isomorphism of the completions of `Λ_𝔪` and of
 `H` over `Λ_𝔪`. -/
@@ -187,18 +187,18 @@ private theorem hasApproximationProperty_of_ringEquiv
         (Localization.AtPrime 𝔪)) r) =
         algebraMap H (AdicCompletion (maximalIdeal H) H)
           (algebraMap (Localization.AtPrime 𝔪) H r)) :
-    HasApproximationProperty H := by
+    IsLocalRing.HasApproximationProperty H := by
   classical
   intro n m f x hx
   let L := Localization.AtPrime 𝔪
   let R := AdicCompletion (maximalIdeal L) L
   let Hc := AdicCompletion (maximalIdeal H) H
-  have : HenselianLocalRing H := IsHenselization.henselian L (ResidueField L) (Rh := H)
-  have : IsLocalHom (algebraMap L H) := IsHenselization.isLocalHom (L := ResidueField L)
+  have : HenselianLocalRing H := IsLocalRing.IsHenselization.henselian L (ResidueField L) (Rh := H)
+  have : IsLocalHom (algebraMap L H) := IsLocalRing.IsHenselization.isLocalHom (L := ResidueField L)
   -- An étale stage `φ : E → H` containing every coefficient of the system.
   let T : Finset H := Finset.univ.biUnion fun j => (f j).coeffs
   obtain ⟨E, _, _, hE, g, φ, hgφ⟩ := Rig.ind_etale_factorization
-    (IsHenselization.ind_etale_of_universe_le.{u, u, u} (R := L) (ResidueField L) (Rh := H))
+    (IsLocalRing.IsHenselization.ind_etale_of_universe_le.{u, u, u} (R := L) (ResidueField L) (Rh := H))
     (MvPolynomial T L) (aeval fun t : T => (t : H))
   have hTφ : ∀ c ∈ T, c ∈ Set.range φ := fun c hc =>
     ⟨g (X ⟨c, hc⟩), by rw [← AlgHom.comp_apply, hgφ, aeval_X]⟩
@@ -228,7 +228,7 @@ private theorem hasApproximationProperty_of_ringEquiv
   -- Generators `γ_l` of `𝔪`; they also generate the maximal ideal of `H`.
   obtain ⟨Γ, hΓ⟩ : 𝔪.FG := IsNoetherian.noetherian 𝔪
   have hmH : maximalIdeal H = Ideal.span (Set.range fun l : Γ => algebraMap Λ H l) := by
-    rw [← IsHenselization.map_maximalIdeal (R := L) (L := ResidueField L) (Rh := H),
+    rw [← IsLocalRing.IsHenselization.map_maximalIdeal (R := L) (L := ResidueField L) (Rh := H),
       ← Localization.AtPrime.map_eq_maximalIdeal, Ideal.map_map,
       ← IsScalarTower.algebraMap_eq, ← hΓ, Ideal.map_span]
     congr 1
@@ -237,7 +237,7 @@ private theorem hasApproximationProperty_of_ringEquiv
   -- Lifts `a_k ∈ Λ` of the residues of the `y_k`, and `y_k - a_k = Σ_l z_{kl} γ_l`.
   have hres : ∀ k, ∃ a : Λ, y k - algebraMap Λ H a ∈ maximalIdeal H := by
     intro k
-    obtain ⟨z, hz⟩ := (IsHenselization.residueField_map_bijective (R := L) (Rh := H)).2
+    obtain ⟨z, hz⟩ := (IsLocalRing.IsHenselization.residueField_map_bijective (R := L) (Rh := H)).2
       (residue H (y k))
     obtain ⟨a, ha⟩ := 𝔪.algebraMap_residueField_surjective z
     refine ⟨a, ?_⟩
@@ -400,7 +400,7 @@ private theorem isRegularRingHom_of_ind_etale {A B : Type u} [CommRing A] [CommR
       have : Algebra.Etale A (pres.diag.obj (F.obj i)) := hpres (F.obj i)
       change Algebra.Smooth A (pres.diag.obj (F.obj i))
       infer_instance)
-    (fun p _ => p.isNoetherianRing_fiber B)
+    (fun p _ => (Stacks.Ideal.isNoetherianRing_fiber p B))
 
 /-- **A local ring whose henselization is a G-ring is a G-ring** (the last step of Stacks 07XI;
 compare Stacks 07QR for the converse). Let `A` be a Noetherian local ring and let `A^h` be its
@@ -412,17 +412,17 @@ theorem isGRing_of_isGRing_isHenselization {A : Type u} [CommRing A] [IsLocalRin
   have : IsNoetherianRing Ah := h.1
   let Ahc := AdicCompletion (maximalIdeal Ah) Ah
   have hAAh : IsRegularRingHom (algebraMap A Ah) := isRegularRingHom_of_ind_etale
-    (IsHenselization.ind_etale_of_universe_le.{u, u, u} (R := A) (ResidueField A) (Rh := Ah))
+    (IsLocalRing.IsHenselization.ind_etale_of_universe_le.{u, u, u} (R := A) (ResidueField A) (Rh := Ah))
   have hcomp := isRegularRingHom_comp (algebraMap A Ah) (algebraMap Ah Ahc) hAAh
-    ((_root_.isGRing_iff_isRegularRingHom_completion Ah).mp h) fun p _ => by
+    ((isGRing_iff_isRegularRingHom_completion Ah).mp h) fun p _ => by
       let : Algebra A Ahc := ((algebraMap Ah Ahc).comp (algebraMap A Ah)).toAlgebra
-      exact p.isNoetherianRing_fiber Ahc
+      exact (Stacks.Ideal.isNoetherianRing_fiber p Ahc)
   obtain ⟨e, he⟩ := StacksDraft.exists_adicCompletion_ringEquiv_of_isHenselization
     (R := A) (H := Ah)
   have heq : e.symm.toRingHom.comp ((algebraMap Ah Ahc).comp (algebraMap A Ah)) =
       algebraMap A (AdicCompletion (maximalIdeal A) A) :=
     RingHom.ext fun r => e.symm_apply_eq.mpr (he r).symm
-  exact (_root_.isGRing_iff_isRegularRingHom_completion A).mpr (heq ▸ hcomp.comp_ringEquiv e.symm)
+  exact (isGRing_iff_isRegularRingHom_completion A).mpr (heq ▸ hcomp.comp_ringEquiv e.symm)
 
 /-- **The local ring `Λ_𝔪` is a G-ring if its henselization is** (the last step of Stacks 07XI,
 in the setting of that example). Let `Λ` be a Noetherian ring, let `𝔪` be a maximal ideal of `Λ`,
@@ -431,7 +431,7 @@ and let `H` be a henselization of `Λ_𝔪`. If `H` is a G-ring, then so is `Λ_
 theorem isGRing_atPrime_of_isGRing_isHenselization (Λ : Type u) [CommRing Λ]
     [IsNoetherianRing Λ] (𝔪 : Ideal Λ) [𝔪.IsMaximal] (H : Type u) [CommRing H] [IsLocalRing H]
     [Algebra (Localization.AtPrime 𝔪) H]
-    [IsHenselization (Localization.AtPrime 𝔪) (ResidueField (Localization.AtPrime 𝔪)) H]
+    [IsLocalRing.IsHenselization (Localization.AtPrime 𝔪) (ResidueField (Localization.AtPrime 𝔪)) H]
     (h : IsGRing H) : IsGRing (Localization.AtPrime 𝔪) :=
   isGRing_of_isGRing_isHenselization h
 

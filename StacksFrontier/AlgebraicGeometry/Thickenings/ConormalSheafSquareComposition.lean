@@ -108,10 +108,10 @@ namespace RingedSpaceModuleAdjunction
 first.**  `AlgebraicGeometry.Space.whiskerLeft_inv_hom_cancel` read at the inverse isomorphism;
 it is a declaration of its own only because the two spellings `e.symm.inv` and `e.hom` are
 convertible but not syntactically equal, so that lemma cannot be rewritten with. -/
-theorem whiskerLeft_hom_inv_assoc {C D E : Type*} [Category C] [Category D] [Category E]
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.whiskerLeft_hom_inv_assoc {C D E : Type*} [Category C] [Category D] [Category E]
     (F : C ⥤ D) {G H : D ⥤ E} (e : G ≅ H) {T : C ⥤ E} (h : F ⋙ G ⟶ T) :
     Functor.whiskerLeft F e.hom ≫ Functor.whiskerLeft F e.inv ≫ h = h :=
-  AlgebraicGeometry.Space.whiskerLeft_inv_hom_cancel F e.symm h
+  Stacks.AlgebraicGeometry.Space.whiskerLeft_inv_hom_cancel F e.symm h
 
 section Coherence
 
@@ -126,65 +126,65 @@ It is named because `CategoryTheory.eqToHom` of this equality, unlike an identit
 the two *different* spellings as its recorded source and target, which is what lets a composite
 pass from one to the other while staying type-correct at the transparency level at which the
 tactics check their motives.  The module documentation records the measurement. -/
-theorem modulePullback_eqToHom_assoc (a : A ⟶ B) (b : B ⟶ C) (c : C ⟶ D) :
-    eqToHom (congrArg modulePullback (Category.assoc a b c)) =
-      𝟙 (modulePullback ((a ≫ b) ≫ c)) :=
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.modulePullback_eqToHom_assoc (a : A ⟶ B) (b : B ⟶ C) (c : C ⟶ D) :
+    eqToHom (congrArg Stacks.RingedSpaceModuleAdjunction.modulePullback (Category.assoc a b c)) =
+      𝟙 (Stacks.RingedSpaceModuleAdjunction.modulePullback ((a ≫ b) ≫ c)) :=
   eqToHom_refl _ _
 
 /-- `RingedSpaceModuleAdjunction.modulePullback_eqToHom_assoc` for the associativity read
 backwards. -/
-theorem modulePullback_eqToHom_assoc_symm (a : A ⟶ B) (b : B ⟶ C) (c : C ⟶ D) :
-    eqToHom (congrArg modulePullback (Category.assoc a b c).symm) =
-      𝟙 (modulePullback (a ≫ b ≫ c)) :=
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.modulePullback_eqToHom_assoc_symm (a : A ⟶ B) (b : B ⟶ C) (c : C ⟶ D) :
+    eqToHom (congrArg Stacks.RingedSpaceModuleAdjunction.modulePullback (Category.assoc a b c).symm) =
+      𝟙 (Stacks.RingedSpaceModuleAdjunction.modulePullback (a ≫ b ≫ c)) :=
   eqToHom_refl _ _
 
 /-- **The associativity coherence of the pullback composition comparison, at the level of natural
 transformations.**  `RingedSpaceModuleAdjunction.modulePullbackComp_assoc`, which is stated at one
 module, read as an equality of natural transformations. -/
-theorem modulePullbackComp_assoc_hom (a : A ⟶ B) (b : B ⟶ C) (c : C ⟶ D) :
-    (modulePullbackComp a (b ≫ c)).hom ≫
-        Functor.whiskerRight (modulePullbackComp b c).hom (modulePullback a) =
-      (modulePullbackComp (a ≫ b) c).hom ≫
-        Functor.whiskerLeft (modulePullback c) (modulePullbackComp a b).hom := by
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.modulePullbackComp_assoc_hom (a : A ⟶ B) (b : B ⟶ C) (c : C ⟶ D) :
+    (Stacks.RingedSpaceModuleAdjunction.modulePullbackComp a (b ≫ c)).hom ≫
+        Functor.whiskerRight (Stacks.RingedSpaceModuleAdjunction.modulePullbackComp b c).hom (Stacks.RingedSpaceModuleAdjunction.modulePullback a) =
+      (Stacks.RingedSpaceModuleAdjunction.modulePullbackComp (a ≫ b) c).hom ≫
+        Functor.whiskerLeft (Stacks.RingedSpaceModuleAdjunction.modulePullback c) (Stacks.RingedSpaceModuleAdjunction.modulePullbackComp a b).hom := by
   refine NatTrans.ext (funext fun M => ?_)
-  simpa using modulePullbackComp_assoc a b c M
+  simpa using Stacks.RingedSpaceModuleAdjunction.modulePullbackComp_assoc a b c M
 
 /-- **`RingedSpaceModuleAdjunction.modulePullbackComp_assoc_hom` with the two bracketings of the
 triple composite joined by an explicit transport.**  This is the form a rewrite can use; see the
 module documentation. -/
 @[reassoc]
-theorem modulePullbackComp_assoc_hom_eqToHom (a : A ⟶ B) (b : B ⟶ C) (c : C ⟶ D) :
-    (modulePullbackComp a (b ≫ c)).hom ≫
-        Functor.whiskerRight (modulePullbackComp b c).hom (modulePullback a) =
-      eqToHom (congrArg modulePullback (Category.assoc a b c).symm) ≫
-        (modulePullbackComp (a ≫ b) c).hom ≫
-          Functor.whiskerLeft (modulePullback c) (modulePullbackComp a b).hom :=
-  (modulePullbackComp_assoc_hom a b c).trans
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.modulePullbackComp_assoc_hom_eqToHom (a : A ⟶ B) (b : B ⟶ C) (c : C ⟶ D) :
+    (Stacks.RingedSpaceModuleAdjunction.modulePullbackComp a (b ≫ c)).hom ≫
+        Functor.whiskerRight (Stacks.RingedSpaceModuleAdjunction.modulePullbackComp b c).hom (Stacks.RingedSpaceModuleAdjunction.modulePullback a) =
+      eqToHom (congrArg Stacks.RingedSpaceModuleAdjunction.modulePullback (Category.assoc a b c).symm) ≫
+        (Stacks.RingedSpaceModuleAdjunction.modulePullbackComp (a ≫ b) c).hom ≫
+          Functor.whiskerLeft (Stacks.RingedSpaceModuleAdjunction.modulePullback c) (Stacks.RingedSpaceModuleAdjunction.modulePullbackComp a b).hom :=
+  (Stacks.RingedSpaceModuleAdjunction.modulePullbackComp_assoc_hom a b c).trans
     (Category.id_comp _).symm
 
 /-- Whiskering the two directions of the pullback composition comparison by a further inverse
 image cancels. -/
-theorem whiskerRight_modulePullbackComp_hom_inv (a : A ⟶ B) (b : B ⟶ C) (c : C ⟶ D) :
-    Functor.whiskerRight (modulePullbackComp b c).hom (modulePullback a) ≫
-        Functor.whiskerRight (modulePullbackComp b c).inv (modulePullback a) =
-      𝟙 (modulePullback (b ≫ c) ⋙ modulePullback a) := by
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.whiskerRight_modulePullbackComp_hom_inv (a : A ⟶ B) (b : B ⟶ C) (c : C ⟶ D) :
+    Functor.whiskerRight (Stacks.RingedSpaceModuleAdjunction.modulePullbackComp b c).hom (Stacks.RingedSpaceModuleAdjunction.modulePullback a) ≫
+        Functor.whiskerRight (Stacks.RingedSpaceModuleAdjunction.modulePullbackComp b c).inv (Stacks.RingedSpaceModuleAdjunction.modulePullback a) =
+      𝟙 (Stacks.RingedSpaceModuleAdjunction.modulePullback (b ≫ c) ⋙ Stacks.RingedSpaceModuleAdjunction.modulePullback a) := by
   rw [← Functor.whiskerRight_comp, Iso.hom_inv_id, Functor.whiskerRight_id']
 
 /-- The associativity coherence with the comparison along the inner pair inverted: the comparison
 along the outer pair, followed by the inverse image along `c` of the comparison of `a` and `b` and
 then by the inverse of the comparison of `b` and `c`, is the comparison of `a` with `b ≫ c`. -/
-theorem modulePullbackComp_hom_whiskerLeft_whiskerRight_inv (a : A ⟶ B) (b : B ⟶ C) (c : C ⟶ D) :
-    (modulePullbackComp (a ≫ b) c).hom ≫
-        Functor.whiskerLeft (modulePullback c) (modulePullbackComp a b).hom ≫
-          Functor.whiskerRight (modulePullbackComp b c).inv (modulePullback a) =
-      (modulePullbackComp a (b ≫ c)).hom :=
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.modulePullbackComp_hom_whiskerLeft_whiskerRight_inv (a : A ⟶ B) (b : B ⟶ C) (c : C ⟶ D) :
+    (Stacks.RingedSpaceModuleAdjunction.modulePullbackComp (a ≫ b) c).hom ≫
+        Functor.whiskerLeft (Stacks.RingedSpaceModuleAdjunction.modulePullback c) (Stacks.RingedSpaceModuleAdjunction.modulePullbackComp a b).hom ≫
+          Functor.whiskerRight (Stacks.RingedSpaceModuleAdjunction.modulePullbackComp b c).inv (Stacks.RingedSpaceModuleAdjunction.modulePullback a) =
+      (Stacks.RingedSpaceModuleAdjunction.modulePullbackComp a (b ≫ c)).hom :=
   (Category.assoc _ _ _).symm.trans
     ((congrArg
-          (fun t => t ≫ Functor.whiskerRight (modulePullbackComp b c).inv (modulePullback a))
-          (modulePullbackComp_assoc_hom a b c)).symm.trans
+          (fun t => t ≫ Functor.whiskerRight (Stacks.RingedSpaceModuleAdjunction.modulePullbackComp b c).inv (Stacks.RingedSpaceModuleAdjunction.modulePullback a))
+          (Stacks.RingedSpaceModuleAdjunction.modulePullbackComp_assoc_hom a b c)).symm.trans
       ((Category.assoc _ _ _).trans
-        ((congrArg (fun t => (modulePullbackComp a (b ≫ c)).hom ≫ t)
-            (whiskerRight_modulePullbackComp_hom_inv a b c)).trans
+        ((congrArg (fun t => (Stacks.RingedSpaceModuleAdjunction.modulePullbackComp a (b ≫ c)).hom ≫ t)
+            (Stacks.RingedSpaceModuleAdjunction.whiskerRight_modulePullbackComp_hom_inv a b c)).trans
           (Category.comp_id _))))
 
 /-- **The composite of the comparison of `a` and `b` with the inverse of the comparison of `b` and
@@ -195,37 +195,37 @@ This is the ringed-space mirror of
 `AlgebraicGeometry.Space.modulePullbackCompIso_inv_comp_whiskerRight_hom`, and it is the step of
 the pasting that turns the lower square's comparison into the outer rectangle's. -/
 @[reassoc]
-theorem modulePullbackComp_whiskerLeft_hom_comp_whiskerRight_inv
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.modulePullbackComp_whiskerLeft_hom_comp_whiskerRight_inv
     (a : A ⟶ B) (b : B ⟶ C) (c : C ⟶ D) :
-    Functor.whiskerLeft (modulePullback c) (modulePullbackComp a b).hom ≫
-        Functor.whiskerRight (modulePullbackComp b c).inv (modulePullback a) =
-      (modulePullbackComp (a ≫ b) c).inv ≫
-        eqToHom (congrArg modulePullback (Category.assoc a b c)) ≫
-          (modulePullbackComp a (b ≫ c)).hom :=
-  ((modulePullbackComp (a ≫ b) c).inv_hom_id_assoc
-        (Functor.whiskerLeft (modulePullback c) (modulePullbackComp a b).hom ≫
-          Functor.whiskerRight (modulePullbackComp b c).inv (modulePullback a))).symm.trans
-    (congrArg (fun t => (modulePullbackComp (a ≫ b) c).inv ≫ t)
-      ((modulePullbackComp_hom_whiskerLeft_whiskerRight_inv a b c).trans
+    Functor.whiskerLeft (Stacks.RingedSpaceModuleAdjunction.modulePullback c) (Stacks.RingedSpaceModuleAdjunction.modulePullbackComp a b).hom ≫
+        Functor.whiskerRight (Stacks.RingedSpaceModuleAdjunction.modulePullbackComp b c).inv (Stacks.RingedSpaceModuleAdjunction.modulePullback a) =
+      (Stacks.RingedSpaceModuleAdjunction.modulePullbackComp (a ≫ b) c).inv ≫
+        eqToHom (congrArg Stacks.RingedSpaceModuleAdjunction.modulePullback (Category.assoc a b c)) ≫
+          (Stacks.RingedSpaceModuleAdjunction.modulePullbackComp a (b ≫ c)).hom :=
+  ((Stacks.RingedSpaceModuleAdjunction.modulePullbackComp (a ≫ b) c).inv_hom_id_assoc
+        (Functor.whiskerLeft (Stacks.RingedSpaceModuleAdjunction.modulePullback c) (Stacks.RingedSpaceModuleAdjunction.modulePullbackComp a b).hom ≫
+          Functor.whiskerRight (Stacks.RingedSpaceModuleAdjunction.modulePullbackComp b c).inv (Stacks.RingedSpaceModuleAdjunction.modulePullback a))).symm.trans
+    (congrArg (fun t => (Stacks.RingedSpaceModuleAdjunction.modulePullbackComp (a ≫ b) c).inv ≫ t)
+      ((Stacks.RingedSpaceModuleAdjunction.modulePullbackComp_hom_whiskerLeft_whiskerRight_inv a b c).trans
         (Category.id_comp _).symm))
 
 /-- The pullback composition comparison transported along an equality of the inner morphism. -/
 @[reassoc]
-theorem modulePullbackComp_hom_whiskerRight_eqToHom (a : A ⟶ B) {b b' : B ⟶ D} (p : b = b') :
-    (modulePullbackComp a b).hom ≫
-        Functor.whiskerRight (eqToHom (congrArg modulePullback p)) (modulePullback a) =
-      eqToHom (congrArg modulePullback (congrArg (fun h : B ⟶ D => a ≫ h) p)) ≫
-        (modulePullbackComp a b').hom := by
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.modulePullbackComp_hom_whiskerRight_eqToHom (a : A ⟶ B) {b b' : B ⟶ D} (p : b = b') :
+    (Stacks.RingedSpaceModuleAdjunction.modulePullbackComp a b).hom ≫
+        Functor.whiskerRight (eqToHom (congrArg Stacks.RingedSpaceModuleAdjunction.modulePullback p)) (Stacks.RingedSpaceModuleAdjunction.modulePullback a) =
+      eqToHom (congrArg Stacks.RingedSpaceModuleAdjunction.modulePullback (congrArg (fun h : B ⟶ D => a ≫ h) p)) ≫
+        (Stacks.RingedSpaceModuleAdjunction.modulePullbackComp a b').hom := by
   subst p
   simp
 
 /-- The pullback composition comparison transported along an equality of the outer morphism. -/
 @[reassoc]
-theorem modulePullbackComp_hom_whiskerLeft_eqToHom {a a' : A ⟶ B} (p : a = a') (b : B ⟶ D) :
-    (modulePullbackComp a b).hom ≫
-        Functor.whiskerLeft (modulePullback b) (eqToHom (congrArg modulePullback p)) =
-      eqToHom (congrArg modulePullback (congrArg (fun h : A ⟶ B => h ≫ b) p)) ≫
-        (modulePullbackComp a' b).hom := by
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.modulePullbackComp_hom_whiskerLeft_eqToHom {a a' : A ⟶ B} (p : a = a') (b : B ⟶ D) :
+    (Stacks.RingedSpaceModuleAdjunction.modulePullbackComp a b).hom ≫
+        Functor.whiskerLeft (Stacks.RingedSpaceModuleAdjunction.modulePullback b) (eqToHom (congrArg Stacks.RingedSpaceModuleAdjunction.modulePullback p)) =
+      eqToHom (congrArg Stacks.RingedSpaceModuleAdjunction.modulePullback (congrArg (fun h : A ⟶ B => h ≫ b) p)) ≫
+        (Stacks.RingedSpaceModuleAdjunction.modulePullbackComp a' b).hom := by
   subst p
   simp
 
@@ -249,26 +249,26 @@ arbitrary morphisms of ringed spaces.
 This is the hypothesis `hpaste` of `Stacks.CategoryTheory.square_map_comp` at the geometric
 instance, and the ringed-space counterpart of
 `AlgebraicGeometry.Space.squarePullbackCompIso_paste`. -/
-theorem modulePullbackSquareIso_paste (commA : i₀ ≫ k₁ = f₁ ≫ i₁) (commB : i₁ ≫ k₂ = f₂ ≫ i₂)
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.modulePullbackSquareIso_paste (commA : i₀ ≫ k₁ = f₁ ≫ i₁) (commB : i₁ ≫ k₂ = f₂ ≫ i₂)
     (comm : i₀ ≫ k₁ ≫ k₂ = (f₁ ≫ f₂) ≫ i₂) :
-    (modulePullbackSquareIso (f₁ ≫ f₂) (k₁ ≫ k₂) i₀ i₂ comm).inv ≫
-        Functor.whiskerRight (modulePullbackComp k₁ k₂).hom (modulePullback i₀) =
-      Functor.whiskerLeft (modulePullback i₂) (modulePullbackComp f₁ f₂).hom ≫
-        Functor.whiskerRight (modulePullbackSquareIso f₂ k₂ i₁ i₂ commB).inv
-            (modulePullback f₁) ≫
-          Functor.whiskerLeft (modulePullback k₂)
-            (modulePullbackSquareIso f₁ k₁ i₀ i₁ commA).inv := by
-  rw [modulePullbackSquareIso_inv, modulePullbackSquareIso_inv, modulePullbackSquareIso_inv,
+    (Stacks.RingedSpaceModuleAdjunction.modulePullbackSquareIso (f₁ ≫ f₂) (k₁ ≫ k₂) i₀ i₂ comm).inv ≫
+        Functor.whiskerRight (Stacks.RingedSpaceModuleAdjunction.modulePullbackComp k₁ k₂).hom (Stacks.RingedSpaceModuleAdjunction.modulePullback i₀) =
+      Functor.whiskerLeft (Stacks.RingedSpaceModuleAdjunction.modulePullback i₂) (Stacks.RingedSpaceModuleAdjunction.modulePullbackComp f₁ f₂).hom ≫
+        Functor.whiskerRight (Stacks.RingedSpaceModuleAdjunction.modulePullbackSquareIso f₂ k₂ i₁ i₂ commB).inv
+            (Stacks.RingedSpaceModuleAdjunction.modulePullback f₁) ≫
+          Functor.whiskerLeft (Stacks.RingedSpaceModuleAdjunction.modulePullback k₂)
+            (Stacks.RingedSpaceModuleAdjunction.modulePullbackSquareIso f₁ k₁ i₀ i₁ commA).inv := by
+  rw [Stacks.RingedSpaceModuleAdjunction.modulePullbackSquareIso_inv, Stacks.RingedSpaceModuleAdjunction.modulePullbackSquareIso_inv, Stacks.RingedSpaceModuleAdjunction.modulePullbackSquareIso_inv,
     Functor.whiskerRight_comp, Functor.whiskerRight_comp, Functor.whiskerLeft_comp,
     Functor.whiskerLeft_comp]
-  simp only [Category.assoc, modulePullbackCongr, eqToIso.hom]
+  simp only [Category.assoc, Stacks.RingedSpaceModuleAdjunction.modulePullbackCongr, eqToIso.hom]
   conv_rhs =>
-    rw [modulePullbackComp_whiskerLeft_hom_comp_whiskerRight_inv_assoc f₁ f₂ i₂,
-      modulePullbackComp_hom_whiskerRight_eqToHom_assoc f₁ commB.symm,
-      modulePullbackComp_assoc_hom_eqToHom_assoc f₁ i₁ k₂,
-      whiskerLeft_hom_inv_assoc,
-      modulePullbackComp_hom_whiskerLeft_eqToHom_assoc commA.symm k₂]
-  conv_lhs => rw [modulePullbackComp_assoc_hom_eqToHom i₀ k₁ k₂]
+    rw [Stacks.RingedSpaceModuleAdjunction.modulePullbackComp_whiskerLeft_hom_comp_whiskerRight_inv_assoc f₁ f₂ i₂,
+      Stacks.RingedSpaceModuleAdjunction.modulePullbackComp_hom_whiskerRight_eqToHom_assoc f₁ commB.symm,
+      Stacks.RingedSpaceModuleAdjunction.modulePullbackComp_assoc_hom_eqToHom_assoc f₁ i₁ k₂,
+      Stacks.RingedSpaceModuleAdjunction.whiskerLeft_hom_inv_assoc,
+      Stacks.RingedSpaceModuleAdjunction.modulePullbackComp_hom_whiskerLeft_eqToHom_assoc commA.symm k₂]
+  conv_lhs => rw [Stacks.RingedSpaceModuleAdjunction.modulePullbackComp_assoc_hom_eqToHom i₀ k₁ k₂]
   simp only [eqToHom_trans_assoc]
 
 end Paste
@@ -277,7 +277,7 @@ end RingedSpaceModuleAdjunction
 
 namespace Stacks.ClosedImmersion
 
-open RingedSpaceModuleAdjunction
+open _root_.RingedSpaceModuleAdjunction
 
 /-- **The conormal maps of two vertically stacked commutative squares of ringed spaces compose.**
 For the outer rectangle the map is the comparison of inverse images of `f₁` and `f₂`, followed by
@@ -305,17 +305,17 @@ theorem conormalSheafMap_comp {A₀ A₁ A₂ B₀ B₁ B₂ : RingedSpace.{u, u
     (commA : i₀ ≫ k₁ = f₁ ≫ i₁) (commB : i₁ ≫ k₂ = f₂ ≫ i₂)
     (comm : i₀ ≫ k₁ ≫ k₂ = (f₁ ≫ f₂) ≫ i₂) :
     conormalSheafMap comm =
-      (modulePullbackComp f₁ f₂).hom.app (conormalSheaf i₂) ≫
-        (modulePullback f₁).map (conormalSheafMap commB) ≫ conormalSheafMap commA :=
-  Stacks.CategoryTheory.square_map_comp (modulePullback i₀) (modulePullback i₁)
-    (modulePullback i₂) (modulePullback f₁) (modulePullback f₂)
-    (modulePullback (f₁ ≫ f₂)) (modulePullback k₁) (modulePullback k₂)
-    (modulePullback (k₁ ≫ k₂))
-    (modulePullbackSquareIso f₁ k₁ i₀ i₁ commA).symm
-    (modulePullbackSquareIso f₂ k₂ i₁ i₂ commB).symm
-    (modulePullbackSquareIso (f₁ ≫ f₂) (k₁ ≫ k₂) i₀ i₂ comm).symm
-    (modulePullbackComp f₁ f₂).symm (modulePullbackComp k₁ k₂).symm
-    (modulePullbackSquareIso_paste commA commB comm)
+      (RingedSpaceModuleAdjunction.modulePullbackComp f₁ f₂).hom.app (conormalSheaf i₂) ≫
+        (RingedSpaceModuleAdjunction.modulePullback f₁).map (conormalSheafMap commB) ≫ conormalSheafMap commA :=
+  Stacks.CategoryTheory.square_map_comp (RingedSpaceModuleAdjunction.modulePullback i₀) (RingedSpaceModuleAdjunction.modulePullback i₁)
+    (RingedSpaceModuleAdjunction.modulePullback i₂) (RingedSpaceModuleAdjunction.modulePullback f₁) (RingedSpaceModuleAdjunction.modulePullback f₂)
+    (RingedSpaceModuleAdjunction.modulePullback (f₁ ≫ f₂)) (RingedSpaceModuleAdjunction.modulePullback k₁) (RingedSpaceModuleAdjunction.modulePullback k₂)
+    (RingedSpaceModuleAdjunction.modulePullback (k₁ ≫ k₂))
+    (RingedSpaceModuleAdjunction.modulePullbackSquareIso f₁ k₁ i₀ i₁ commA).symm
+    (RingedSpaceModuleAdjunction.modulePullbackSquareIso f₂ k₂ i₁ i₂ commB).symm
+    (RingedSpaceModuleAdjunction.modulePullbackSquareIso (f₁ ≫ f₂) (k₁ ≫ k₂) i₀ i₂ comm).symm
+    (RingedSpaceModuleAdjunction.modulePullbackComp f₁ f₂).symm (RingedSpaceModuleAdjunction.modulePullbackComp k₁ k₂).symm
+    (RingedSpaceModuleAdjunction.modulePullbackSquareIso_paste commA commB comm)
     (idealSheafMap commA) (idealSheafMap commB) (idealSheafMap comm)
     (idealSheafMap_comp commA commB comm)
     (conormalSheafMap_eq comm) (conormalSheafMap_eq commA) (conormalSheafMap_eq commB)

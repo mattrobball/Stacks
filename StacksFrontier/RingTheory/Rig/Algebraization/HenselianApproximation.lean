@@ -24,9 +24,10 @@ if `μ : W → D^∧` is a ring map which is `A₀`-linear modulo `𝔡ⁿ` with
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe u
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Rig
 
@@ -146,3 +147,4 @@ theorem exists_ringHom_henselization_approx {A₀ : Type u} [CommRing A₀]
   exact hIC.symm
 
 end Rig
+end Stacks

@@ -98,17 +98,19 @@ As in Situation [Stacks, Tag 0CTC], the index `n : ℕ` stands for the level `n 
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 open StacksDraft.DerivedInverseLimit
 
 universe u
 
 namespace AlgebraicGeometry.GrothendieckExistence
+open scoped _root_.AlgebraicGeometry
 
 namespace ExistenceSituation
 
@@ -173,7 +175,7 @@ public structure PerfectTwistData where
   K : DerivedCategory S.X.left.Modules
   /-- `K` is a derived limit of the system `(iₙ,* ℱₙ)` in `D(𝒪_X)`, which is what
   [Stacks, Tag 0CTD] says about it. -/
-  isDerivedLimit_K : IsDerivedLimit S.derivedPushforwardSystem K
+  isDerivedLimit_K : CategoryTheory.Pretriangulated.IsDerivedLimit S.derivedPushforwardSystem K
 
 /-! ### Towers over the rings of the situation -/
 
@@ -246,3 +248,4 @@ end ExistenceSituation
 end AlgebraicGeometry.GrothendieckExistence
 
 end
+end Stacks

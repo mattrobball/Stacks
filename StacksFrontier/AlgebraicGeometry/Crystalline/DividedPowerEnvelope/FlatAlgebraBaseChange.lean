@@ -33,13 +33,14 @@ particular envelopes commute with localization.
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 universe u
 
 namespace Crystalline
 
-open DividedPowers CategoryTheory
+open _root_.DividedPowers _root_.CategoryTheory
 
 section Copy
 
@@ -201,3 +202,4 @@ theorem bijective_structureMap_envelope_self
 end Coordinates
 
 end Crystalline
+end Stacks

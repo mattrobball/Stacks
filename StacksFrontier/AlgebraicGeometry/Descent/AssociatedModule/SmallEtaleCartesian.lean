@@ -46,17 +46,19 @@ categories, is `AlgebraicGeometry.SmallEtale.isEquivalence_associatedModuleQcohO
 * [Stacks Project, Tag 021B](https://stacks.math.columbia.edu/tag/021B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v m
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.PresheafOfModules
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The rings of the affine objects of the small étale site -/
 
@@ -75,28 +77,28 @@ theorem affineChartRings_map {U V : SmallAffineEtale B S hS} (f : U ⟶ V) :
 /-- The underlying morphism of schemes of a morphism of affine objects of the small étale site is
 étale, both objects being étale over `S`. -/
 theorem etale_smallAffineEtale_toScheme_map {U V : SmallAffineEtale B S hS} (f : U ⟶ V) :
-    Etale ((SmallAffineEtale.toScheme B S hS).map f) :=
-  inferInstanceAs (Etale ((toScheme B S hS).map ((SmallAffineEtale.inclusion B S hS).map f)))
+    AlgebraicGeometry.Etale ((SmallAffineEtale.toScheme B S hS).map f) :=
+  inferInstanceAs (AlgebraicGeometry.Etale ((toScheme B S hS).map ((SmallAffineEtale.inclusion B S hS).map f)))
 
 /-- The underlying morphism of schemes of a morphism of affine objects of the small étale site is
 flat, an étale morphism of schemes being flat. -/
 theorem flat_smallAffineEtale_toScheme_map {U V : SmallAffineEtale B S hS} (f : U ⟶ V) :
-    Flat ((SmallAffineEtale.toScheme B S hS).map f) :=
-  (Etale.iff_flat_and_formallyUnramified.mp
+    AlgebraicGeometry.Flat ((SmallAffineEtale.toScheme B S hS).map f) :=
+  (AlgebraicGeometry.Etale.iff_flat_and_formallyUnramified.mp
     (etale_smallAffineEtale_toScheme_map B S hS f)).1
 
 /-- The chart rings are flat along every morphism of the small affine étale site. -/
 theorem flat_affineChartRings_map {U V : SmallAffineEtale B S hS} (f : U ⟶ V) :
     ((affineChartRings B S hS).map f.op).hom.Flat := by
   rw [affineChartRings_map]
-  exact HasRingHomProperty.appTop (P := @Flat) _ (flat_smallAffineEtale_toScheme_map B S hS f)
+  exact AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.Flat) _ (flat_smallAffineEtale_toScheme_map B S hS f)
 
 /-- A finite covering family of affine objects of the small étale site is faithfully flat on
 chart rings. -/
 theorem faithfullyFlat_pi_affineChartRings {U : SmallAffineEtale B S hS}
     {I : Type v} [Finite I] (V : I → SmallAffineEtale B S hS) (g : ∀ i, V i ⟶ U)
     (hcover : ∀ x, ∃ i, x ∈ Set.range ((SmallAffineEtale.toScheme B S hS).map (g i)))
-    (hflat : ∀ i, Flat ((SmallAffineEtale.toScheme B S hS).map (g i))) :
+    (hflat : ∀ i, AlgebraicGeometry.Flat ((SmallAffineEtale.toScheme B S hS).map (g i))) :
     (RingHom.pi
       (fun i => ((affineChartRings B S hS).map (g i).op).hom)).FaithfullyFlat := by
   have _ := hflat
@@ -144,11 +146,11 @@ affine object is a flat covering. -/
 private theorem presieve₀_map_mem_precoverage_flat {U : SmallAffineEtale B S hS}
     (E : PreZeroHypercover U) (hE : SmallAffineEtale.IsCovering B S hS ⟨U, E⟩) :
     (E.map (SmallAffineEtale.toScheme B S hS)).presieve₀ ∈
-      Scheme.precoverage @Flat ((SmallAffineEtale.toScheme B S hS).obj U) := by
+      AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Flat ((SmallAffineEtale.toScheme B S hS).obj U) := by
   have _ := hE.2
-  obtain ⟨hs, het⟩ := (Scheme.presieve₀_mem_precoverage_iff
+  obtain ⟨hs, het⟩ := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff
     (E.map (SmallAffineEtale.toScheme B S hS))).mp (BigEtaleSite.IsCovering.etale hE.1)
-  exact (Scheme.presieve₀_mem_precoverage_iff _).mpr
+  exact (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff _).mpr
     ⟨hs, fun i => by have := het i; infer_instance⟩
 
 /-- The covering families of the small affine étale site of `S` are finite, and on the underlying
@@ -156,7 +158,7 @@ schemes they are flat coverings of affine schemes. -/
 theorem smallAffineEtale_covering_finite_flat {U : SmallAffineEtale B S hS} (P : Presieve U)
     (hP : P ∈ SmallAffineEtale.precoverage B S hS U) :
     P.uncurry.Finite ∧ P.map (SmallAffineEtale.toScheme B S hS) ∈
-      Scheme.precoverage @Flat ((SmallAffineEtale.toScheme B S hS).obj U) := by
+      AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Flat ((SmallAffineEtale.toScheme B S hS).obj U) := by
   obtain ⟨E, rfl, hE⟩ := hP
   have _ := hE.2
   refine ⟨Precoverage.ofArrows_mem_finite _ _, ?_⟩
@@ -178,7 +180,7 @@ theorem isSheaf_of_cartesian_affineChart
     (SmallAffineEtale.precoverage B S hS) ?_
   · intro U E hfin hE
     have _ := hfin
-    obtain ⟨hcov, hfl⟩ := (Scheme.presieve₀_mem_precoverage_iff
+    obtain ⟨hcov, hfl⟩ := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff
       (E.map (SmallAffineEtale.toScheme B S hS))).mp hE
     exact faithfullyFlat_pi_affineChartRings B S hS E.X E.f hcov hfl
   · intro _ _ _ _ _ _ _ _ h
@@ -204,7 +206,7 @@ theorem isSheaf_of_cartesian_affineChart_over (U : SmallAffineEtale B S hS)
     ((Over.forget U).op ⋙ affineChartRings B S hS) ?_ ?_ M hM _ ?_
   · intro V E hfin hE
     have _ := hfin
-    obtain ⟨hcov, hfl⟩ := (Scheme.presieve₀_mem_precoverage_iff
+    obtain ⟨hcov, hfl⟩ := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff
       (E.map (Over.forget U ⋙ SmallAffineEtale.toScheme B S hS))).mp hE
     exact faithfullyFlat_pi_affineChartRings B S hS (fun k => (E.X k).left)
       (fun k => (E.f k).left) hcov hfl
@@ -225,7 +227,7 @@ theorem isIso_restrictionBaseChange_chart_over_of_hasGlobalPresentation
     (M : SheafOfModules.{max m (u + 1)}
       (⟨affineChartRings B S hS ⋙ forget₂ CommRingCat RingCat, hRing⟩ :
         Sheaf (SmallAffineEtale.topology B S hS) RingCat.{u}))
-    (U : SmallAffineEtale B S hS) (hM : (M.over U).HasGlobalPresentation)
+    (U : SmallAffineEtale B S hS) (hM : (Stacks.SheafOfModules.HasGlobalPresentation (M.over U)))
     {X Y : (Over U)ᵒᵖ} (f : X ⟶ Y) :
     IsIso (restrictionBaseChange.{u + 1, u, u, max m (u + 1)}
       (R := (Over.forget U).op ⋙ affineChartRings B S hS) (M.over U).val f) := by
@@ -290,7 +292,7 @@ theorem isIso_restrictionBaseChange_affineChart_of_isQuasicoherentOnSite
     (M : SheafOfModules.{max m (u + 1)}
       (⟨affineChartRings B S hS ⋙ forget₂ CommRingCat RingCat, hRing⟩ :
         Sheaf (SmallAffineEtale.topology B S hS) RingCat.{u}))
-    (hM : M.IsQuasicoherentOnSite)
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M))
     {U V : SmallAffineEtale B S hS} (f : U ⟶ V) :
     IsIso (restrictionBaseChange.{u + 1, u, u, max m (u + 1)} M.val f.op) := by
   classical
@@ -320,7 +322,7 @@ This is a step of Stacks 03DX (2) at `τ = étale`, whose statement as an equiva
 is `AlgebraicGeometry.SmallEtale.isEquivalence_associatedModuleQcohOnSite'`; being a step and not
 the clause, it carries no `stacks` attribute. -/
 theorem bijective_restrictionBaseChange_of_isQuasicoherentOnSite
-    (G : SheafOfModules.{u} (structureSheaf B S hS)) (hG : G.IsQuasicoherentOnSite)
+    (G : SheafOfModules.{u} (structureSheaf B S hS)) (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G))
     {T T' : SmallEtale B S hS}
     (hT : AlgebraicGeometry.IsAffine ((toScheme B S hS).obj T))
     (hT' : AlgebraicGeometry.IsAffine ((toScheme B S hS).obj T'))
@@ -345,7 +347,7 @@ theorem bijective_restrictionBaseChange_of_isQuasicoherentOnSite
   have h₁ := Stacks.SheafOfModules.isQuasicoherentOnSite_restriction
     (J := topology B S hS) (K := SmallAffineEtale.topology B S hS)
     (SmallAffineEtale.inclusion B S hS) (structureSheaf B S hS) G hG
-  have h₂ := _root_.SheafOfModules.isQuasicoherentOnSite_uliftForPresentation h₁
+  have h₂ := Stacks.SheafOfModules.isQuasicoherentOnSite_uliftForPresentation h₁
   have h₃ := isIso_restrictionBaseChange_affineChart_of_isQuasicoherentOnSite.{u, u}
     B S hS _ _ h₂
     ((SmallAffineEtale.inclusion B S hS).preimage
@@ -360,3 +362,4 @@ theorem bijective_restrictionBaseChange_of_isQuasicoherentOnSite
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

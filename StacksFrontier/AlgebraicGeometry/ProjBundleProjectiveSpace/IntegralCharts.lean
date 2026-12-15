@@ -75,7 +75,7 @@ namespace Stacks.AlgebraicGeometry.RelativeProjIsProjectiveSpace
 
 universe u
 
-variable {S : Scheme.{u}} (𝒜 : GradedAlgebra S) (n : ℕ)
+variable {S : Scheme.{u}} (𝒜 : RelativeProj.GradedAlgebra S) (n : ℕ)
 
 /-- **A compatible family of morphisms from the charts of `Proj_S(𝒜)` to the integral model of
 projective `n`-space.** This is all the data `ProjectiveSpaceCharts` needs. -/
@@ -145,7 +145,7 @@ public def toProjectiveSpaceCharts (hiso : ∀ U : S.AffineZariskiSite, IsIso (h
 /-- **`Proj_S(𝒜) ≅ ℙⁿ_S` over `S`**, from a compatible family of morphisms to the integral model
 each of which induces an isomorphism onto the relative projective space over its affine open. -/
 public theorem exists_schemeIso (hiso : ∀ U : S.AffineZariskiSite, IsIso (hd.chart U)) :
-    ∃ e : relativeProj 𝒜 ≅ projectiveSpaceOver n S,
+    ∃ e : RelativeProjGlue.relativeProj 𝒜 ≅ projectiveSpaceOver n S,
       e.hom ≫ pullback.fst (terminal.from S)
         (terminal.from (projectiveSpaceAtUniverse.{u} n)) = relativeProjToBase 𝒜 :=
   ⟨(hd.toProjectiveSpaceCharts hiso).schemeIso,

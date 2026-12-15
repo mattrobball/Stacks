@@ -39,18 +39,20 @@ the Quot presheaf has a canonical model in the universe of the site.
 * [Stacks Project, Tag 079B](https://stacks.math.columbia.edu/tag/079B)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The subobjects of an `𝒪`-module on an algebraic space form a small set.**  The
 `𝒪`-modules form a Grothendieck abelian category, the small étale site being essentially small,
@@ -103,3 +105,4 @@ end QuotSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

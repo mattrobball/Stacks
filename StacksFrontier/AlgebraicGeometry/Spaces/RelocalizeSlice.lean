@@ -35,6 +35,7 @@ corresponding module on `X_T` is so over `T`.
   corresponding module on `X_T` is so over `T`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
@@ -43,40 +44,41 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The relocalized base -/
 
 section RelocalizeBase
 
-variable (B : BigFppfSite.{u}) {T S : Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {T S : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
   (g : B.obj hT ⟶ B.obj hS)
 
 /-- The lower-shriek extension along `g : T ⟶ S` of the final object of the site over `T` is
 the scheme `T` over `S`: the structure morphism `Λ h_T ⟶ h_{(T, g)}`. -/
 def relocalizeBaseHom :
     relocalizeSpace B hT hS g (schemeSpace (Over.mk (𝟙 (B.obj hT)))) ⟶ schemeSpace (Over.mk g) :=
-  ObjectProperty.homMk (OverShriek.viewStructureMap g (yoneda.obj (Over.mk (𝟙 (B.obj hT)))))
+  ObjectProperty.homMk (CategoryTheory.OverShriek.viewStructureMap g (yoneda.obj (Over.mk (𝟙 (B.obj hT)))))
 
 /-- The structure morphism `Λ h_T ⟶ h_{(T, g)}` is an isomorphism. -/
 instance : IsIso (relocalizeBaseHom B hT hS g) := by
-  have (W : (BigFppfOver B S hS)ᵒᵖ) : IsIso ((OverShriek.viewStructureMap g
+  have (W : (BigFppfOver B S hS)ᵒᵖ) : IsIso ((CategoryTheory.OverShriek.viewStructureMap g
       (yoneda.obj (Over.mk (𝟙 (B.obj hT))))).app W) := by
     rw [isIso_iff_bijective]
     refine ⟨fun x y hxy => ?_, fun α => ?_⟩
     · obtain ⟨⟨ψ, t⟩, hψ⟩ := x
       obtain ⟨⟨ψ', t'⟩, hψ'⟩ := y
       obtain rfl : ψ = ψ' := congrArg CommaMorphism.left hxy
-      obtain rfl : t = t' := (OverShriek.subsingleton_yoneda_obj_mkId _).elim _ _
+      obtain rfl : t = t' := (CategoryTheory.OverShriek.subsingleton_yoneda_obj_mkId _).elim _ _
       rfl
     · exact ⟨⟨⟨α.left, Over.homMk α.left (Category.comp_id _)⟩, Over.w α⟩,
         Over.OverMorphism.ext rfl⟩
   have : IsIso ((ObjectProperty.ι _).map (relocalizeBaseHom B hT hS g)) :=
-    NatIso.isIso_of_isIso_app (OverShriek.viewStructureMap g (yoneda.obj (Over.mk (𝟙 (B.obj hT)))))
+    NatIso.isIso_of_isIso_app (CategoryTheory.OverShriek.viewStructureMap g (yoneda.obj (Over.mk (𝟙 (B.obj hT)))))
   exact isIso_of_reflects_iso _ (ObjectProperty.ι _)
 
 variable {X : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B T hT X)
@@ -85,7 +87,7 @@ variable {X : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B T 
 theorem relocalizeHom_comp_relocalizeBaseHom
     (f : (⟨X, hX⟩ : AlgebraicSpaces B T hT) ⟶ schemeSpace (Over.mk (𝟙 (B.obj hT)))) :
     (relocalizeHom B hT hS g f ≫ relocalizeBaseHom B hT hS g).hom =
-      OverShriek.viewStructureMap g X := by
+      CategoryTheory.OverShriek.viewStructureMap g X := by
   ext W x
   rfl
 
@@ -95,17 +97,17 @@ end RelocalizeBase
 of the product with the base. -/
 theorem OverShriek.relocalizeRestrictIsoProduct_hom_fst {C : Type*} [Category.{u} C] {U V : C}
     (f : V ⟶ U) (F : (Over U)ᵒᵖ ⥤ Type u) :
-    (OverShriek.relocalizeRestrictIsoProduct f F).hom ≫ prod.fst =
-      OverShriek.viewStructureMap f ((OverShriek.relocalizeRestrict f).obj F) := by
+    (CategoryTheory.OverShriek.relocalizeRestrictIsoProduct f F).hom ≫ prod.fst =
+      CategoryTheory.OverShriek.viewStructureMap f ((CategoryTheory.OverShriek.relocalizeRestrict f).obj F) := by
   ext W x
-  simp [OverShriek.relocalizeRestrictIsoProduct, OverShriek.viewStructureMap]
+  simp [CategoryTheory.OverShriek.relocalizeRestrictIsoProduct, CategoryTheory.OverShriek.viewStructureMap]
   rfl
 
 /-- `Λ` of a morphism commutes with the structure morphisms. -/
 theorem OverShriek.relocalize_map_viewStructureMap {C : Type*} [Category.{u} C] {U V : C}
     (f : V ⟶ U) {F G : (Over V)ᵒᵖ ⥤ Type u} (α : F ⟶ G) :
-    (OverShriek.relocalizePresheafFunctor f).map α ≫ OverShriek.viewStructureMap f G =
-      OverShriek.viewStructureMap f F := by
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor f).map α ≫ CategoryTheory.OverShriek.viewStructureMap f G =
+      CategoryTheory.OverShriek.viewStructureMap f F := by
   ext W x
   rfl
 
@@ -114,12 +116,12 @@ theorem OverShriek.relocalize_map_viewStructureMap {C : Type*} [Category.{u} C] 
 
 section Slice
 
-variable (B : BigFppfSite.{u}) {T S : Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {T S : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
   (g : B.obj hT ⟶ B.obj hS)
 
 /-- The structure morphism of an algebraic space over `T` to the final object `h_T`. -/
 abbrev toFinalHom (X : AlgebraicSpaces B T hT) : X ⟶ schemeSpace (Over.mk (𝟙 (B.obj hT))) :=
-  ObjectProperty.homMk (OverShriek.toYonedaMkId X.obj)
+  ObjectProperty.homMk (CategoryTheory.OverShriek.toYonedaMkId X.obj)
 
 /-- An algebraic space `X` over `S` with a morphism `f : X ⟶ h_{(T, g)}` is the lower-shriek
 extension of an algebraic space `X_T` over `T`, by an isomorphism carrying `f` to `Λ` of the
@@ -146,7 +148,7 @@ theorem arrowIso_of_relocalizeSpace_iso :
 /-- Under `Λ X_T ≅ X`, an étale chart property holds for `f` exactly when it holds for the
 structure morphism of `X_T`. -/
 private theorem holdsOnEveryEtaleChart_iff_of_relocalizeSpace_iso
-    (Q : MorphismProperty Scheme.{u})
+    (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (w : (ObjectProperty.ι _).map e.hom ≫ f.hom =
       (relocalizeHom B hT hS g fT).hom ≫ (ObjectProperty.ι _).map (relocalizeBaseHom B hT hS g)) :
     HoldsOnEveryEtaleChart B S hS Q f.hom ↔ HoldsOnEveryEtaleChart B T hT Q fT.hom := by
@@ -251,3 +253,6 @@ theorem coefficientConditions_iff_of_relocalizeSpace_iso (hf : IsLocallyOfFinite
 end Slice
 
 end AlgebraicGeometry.Space
+end
+end
+end Stacks

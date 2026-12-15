@@ -133,13 +133,15 @@ module universe; direct sums of sheaves of modules exist only for shapes small r
 * [Stacks Project, Tag 0FRJ](https://stacks.math.columbia.edu/tag/0FRJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe t m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 /-- Coproducts of sheaves of modules, indexed in the module universe. Instance search times out
 looking for them through the `Discrete` shape, so they are taken from `HasColimitsOfSize`. -/
@@ -160,7 +162,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J
 epimorphism. This is the sectionwise half of
 `Stacks.SheafOfModules.EpiMono.epi_iff_isLocallySurjective`. -/
 theorem epi_of_surjective_sections {X Y : SheafOfModules.{m} R} (f : X ⟶ Y)
-    (hf : ∀ (U : Cᵒᵖ) (y : Y.val.obj U), ∃ x : X.val.obj U, homSections f U x = y) : Epi f :=
+    (hf : ∀ (U : Cᵒᵖ) (y : Y.val.obj U), ∃ x : X.val.obj U, Root.SheafOfModules.homSections f U x = y) : Epi f :=
   Stacks.SheafOfModules.EpiMono.epi_of_isLocallySurjective f
     (Presheaf.isLocallySurjective_of_surjective J _ fun U y ↦ hf U y)
 
@@ -168,7 +170,7 @@ theorem epi_of_surjective_sections {X Y : SheafOfModules.{m} R} (f : X ⟶ Y)
 under `h`. -/
 private theorem homSections_homSections_of_comp_eq {X Y Z : SheafOfModules.{m} R}
     {f : X ⟶ Y} {g : Y ⟶ Z} {h : X ⟶ Z} (e : f ≫ g = h) (U : Cᵒᵖ) (x : X.val.obj U) :
-    homSections g U (homSections f U x) = homSections h U x := by
+    Root.SheafOfModules.homSections g U (Root.SheafOfModules.homSections f U x) = Root.SheafOfModules.homSections h U x := by
   rw [← homSections_comp, e]
 
 end Epi
@@ -176,7 +178,7 @@ end Epi
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})] {Osharp : Sheaf J CommRingCat.{t}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{m}] [HasSheafify J AddCommGrpCat.{m}]
-  {A : DifferentialGradedAlgebra.{t, m} (toRingCat J Osharp)}
+  {A : DifferentialGradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   {M : DifferentialGradedModule.{t, m, m} A} {ι : Type m}
   {P : ι → DifferentialGradedModule.{t, m, m} A}
 
@@ -195,9 +197,9 @@ theorem directSumι_comp_resolutionOfFamilyHom (ψ : ∀ i, P i ⟶ M) (i : ι) 
 `resolutionOfFamilyHom`, on sections. -/
 theorem homSections_resolutionOfFamilyHom_directSumι (ψ : ∀ i, P i ⟶ M) (i : ι) (n : ℤ)
     (U : Cᵒᵖ) (y : ((P i).complex.X n).val.obj U) :
-    homSections ((resolutionOfFamilyHom ψ).toHomologicalComplex.f n) U
-        (homSections ((directSumι P i).toHomologicalComplex.f n) U y) =
-      homSections ((ψ i).toHomologicalComplex.f n) U y :=
+    Root.SheafOfModules.homSections ((resolutionOfFamilyHom ψ).toHomologicalComplex.f n) U
+        (Root.SheafOfModules.homSections ((directSumι P i).toHomologicalComplex.f n) U y) =
+      Root.SheafOfModules.homSections ((ψ i).toHomologicalComplex.f n) U y :=
   homSections_homSections_of_comp_eq
     (by rw [← comp_f, directSumι_comp_resolutionOfFamilyHom]) U y
 
@@ -214,7 +216,7 @@ are flat has flat underlying graded module. -/
 theorem isGradedFlat_directSum
     (hP : ∀ i, RelativeTensor.IsGradedFlat (GradedModule.ofDifferentialGraded (P i))) :
     RelativeTensor.IsGradedFlat (GradedModule.ofDifferentialGraded (directSum P)) := by
-  have := ab4OfSize.{t, m} (toRingCat J Osharp)
+  have := ab4OfSize.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)
   have h := RelativeTensor.isGradedFlat_of_isColimit
     (K := Discrete.functor P ⋙ forgetToGradedModule A)
     (c := (forgetToGradedModule A).mapCocone (Cofan.mk (directSum P) (directSumι P)))
@@ -240,11 +242,11 @@ epimorphism of sheaves of modules, for every `n`. -/
 theorem epi_resolutionOfFamilyHom (ψ : ∀ i, P i ⟶ M)
     (hsurj : ∀ (n : ℤ) (U : Cᵒᵖ) (x : (M.complex.X n).val.obj U), ∃ (i : ι)
       (y : ((P i).complex.X n).val.obj U),
-        homSections ((ψ i).toHomologicalComplex.f n) U y = x)
+        Root.SheafOfModules.homSections ((ψ i).toHomologicalComplex.f n) U y = x)
     (n : ℤ) : Epi ((resolutionOfFamilyHom ψ).toHomologicalComplex.f n) := by
   refine epi_of_surjective_sections _ fun U x ↦ ?_
   obtain ⟨i, y, hy⟩ := hsurj n U x
-  exact ⟨homSections ((directSumι P i).toHomologicalComplex.f n) U y,
+  exact ⟨Root.SheafOfModules.homSections ((directSumι P i).toHomologicalComplex.f n) U y,
     (homSections_resolutionOfFamilyHom_directSumι ψ i n U y).trans hy⟩
 
 /-! ### Clause (2): surjectivity on the kernels of the differentials -/
@@ -255,17 +257,17 @@ image of a section of one of the pieces killed by the differential, then the sam
 that `Ker(d_P) → Ker(d_M)` is surjective. -/
 theorem exists_closed_preimage_resolutionOfFamily (ψ : ∀ i, P i ⟶ M)
     (hclosed : ∀ (n : ℤ) (U : Cᵒᵖ) (x : (M.complex.X n).val.obj U),
-      homSections (M.complex.d n (n + 1)) U x = 0 → ∃ (i : ι)
+      Root.SheafOfModules.homSections (M.complex.d n (n + 1)) U x = 0 → ∃ (i : ι)
         (y : ((P i).complex.X n).val.obj U),
-          homSections ((P i).complex.d n (n + 1)) U y = 0 ∧
-            homSections ((ψ i).toHomologicalComplex.f n) U y = x)
+          Root.SheafOfModules.homSections ((P i).complex.d n (n + 1)) U y = 0 ∧
+            Root.SheafOfModules.homSections ((ψ i).toHomologicalComplex.f n) U y = x)
     (n : ℤ) (U : Cᵒᵖ) (x : (M.complex.X n).val.obj U)
-    (hx : homSections (M.complex.d n (n + 1)) U x = 0) :
+    (hx : Root.SheafOfModules.homSections (M.complex.d n (n + 1)) U x = 0) :
     ∃ z : ((directSum P).complex.X n).val.obj U,
-      homSections ((directSum P).complex.d n (n + 1)) U z = 0 ∧
-        homSections ((resolutionOfFamilyHom ψ).toHomologicalComplex.f n) U z = x := by
+      Root.SheafOfModules.homSections ((directSum P).complex.d n (n + 1)) U z = 0 ∧
+        Root.SheafOfModules.homSections ((resolutionOfFamilyHom ψ).toHomologicalComplex.f n) U z = x := by
   obtain ⟨i, y, hdy, hy⟩ := hclosed n U x hx
-  refine ⟨homSections ((directSumι P i).toHomologicalComplex.f n) U y, ?_,
+  refine ⟨Root.SheafOfModules.homSections ((directSumι P i).toHomologicalComplex.f n) U y, ?_,
     (homSections_resolutionOfFamilyHom_directSumι ψ i n U y).trans hy⟩
   rw [homSections_homSections_of_comp_eq ((directSumι P i).toHomologicalComplex.comm n (n + 1)),
     homSections_comp, hdy, map_zero]
@@ -288,19 +290,19 @@ theorem exists_resolution_of_generatingFamily (M : DifferentialGradedModule.{t, 
       RelativeTensor.IsKFlat (P i))
     (hsurj : ∀ (n : ℤ) (U : Cᵒᵖ) (x : (M.complex.X n).val.obj U), ∃ (i : ι)
       (y : ((P i).complex.X n).val.obj U),
-        homSections ((ψ i).toHomologicalComplex.f n) U y = x)
+        Root.SheafOfModules.homSections ((ψ i).toHomologicalComplex.f n) U y = x)
     (hclosed : ∀ (n : ℤ) (U : Cᵒᵖ) (x : (M.complex.X n).val.obj U),
-      homSections (M.complex.d n (n + 1)) U x = 0 → ∃ (i : ι)
+      Root.SheafOfModules.homSections (M.complex.d n (n + 1)) U x = 0 → ∃ (i : ι)
         (y : ((P i).complex.X n).val.obj U),
-          homSections ((P i).complex.d n (n + 1)) U y = 0 ∧
-            homSections ((ψ i).toHomologicalComplex.f n) U y = x) :
+          Root.SheafOfModules.homSections ((P i).complex.d n (n + 1)) U y = 0 ∧
+            Root.SheafOfModules.homSections ((ψ i).toHomologicalComplex.f n) U y = x) :
     ∃ (Q : DifferentialGradedModule.{t, m, m} A) (π : Q ⟶ M),
       (∀ n : ℤ, Epi (π.toHomologicalComplex.f n)) ∧
         (∀ (n : ℤ) (U : Cᵒᵖ) (x : (M.complex.X n).val.obj U),
-          homSections (M.complex.d n (n + 1)) U x = 0 →
+          Root.SheafOfModules.homSections (M.complex.d n (n + 1)) U x = 0 →
             ∃ z : (Q.complex.X n).val.obj U,
-              homSections (Q.complex.d n (n + 1)) U z = 0 ∧
-                homSections (π.toHomologicalComplex.f n) U z = x) ∧
+              Root.SheafOfModules.homSections (Q.complex.d n (n + 1)) U z = 0 ∧
+                Root.SheafOfModules.homSections (π.toHomologicalComplex.f n) U z = x) ∧
           RelativeTensor.IsGradedFlat (GradedModule.ofDifferentialGraded Q) ∧
             RelativeTensor.IsKFlat Q :=
   ⟨directSum P, resolutionOfFamilyHom ψ, epi_resolutionOfFamilyHom ψ hsurj,
@@ -313,3 +315,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

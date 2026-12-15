@@ -257,7 +257,7 @@ theorem isIso_homEquiv_symm_arrowSectionsRes {U V : Y.affineOpens} (h : (V : Y.O
     IsIso (((extendRestrictScalarsArrowAdj (Y.presheaf.map (homOfLE h).op).hom).homEquiv _ _).symm
       (arrowSectionsRes f h)) := by
   refine @NatIso.isIso_of_isIso_app _ _ _ _ _ _ _ fun i => ?_
-  rw [extendRestrictScalarsArrowAdj, Adjunction.whiskerRight_homEquiv_symm_app]
+  rw [extendRestrictScalarsArrowAdj, CategoryTheory.Adjunction.whiskerRight_homEquiv_symm_app]
   fin_cases i
   · exact isIso_homEquiv_symm_of_isBaseChangeAlong _ _
       ((AffineSystem.ofQuasicoherent F').isBaseChange h)
@@ -391,7 +391,7 @@ the restrictions. -/
 def derivedAffineSystem (hΦ : Φ.HasFlatBaseChange) (j : ℕ) : AffineSystem Y where
   obj U := (arrowSectionsResolution Y f U).derivedHomology (Φ.obj Γ(Y, U)) j
   map {U V} h := Φ.derivedSemilinearMap (Y.presheaf.map (homOfLE h).op)
-    (Scheme.flat_presheaf_map_of_isAffineOpen V.property U.property h) (arrowSectionsRes f h) _ _ j
+    (AlgebraicGeometry.Scheme.flat_presheaf_map_of_isAffineOpen V.property U.property h) (arrowSectionsRes f h) _ _ j
   map_id U x := by
     rw [Φ.derivedSemilinearMap_apply_of_eq_id _
       (by rw [show (homOfLE (le_refl (U : Y.Opens))).op = 𝟙 _ from rfl, Y.presheaf.map_id]),
@@ -415,7 +415,7 @@ lemma derivedAffineSystem_obj (hΦ : Φ.HasFlatBaseChange) (j : ℕ) (U : Y.affi
 lemma derivedAffineSystem_map (hΦ : Φ.HasFlatBaseChange) (j : ℕ) {U V : Y.affineOpens}
     (h : (V : Y.Opens) ≤ U) :
     (Φ.derivedAffineSystem f hΦ j).map h = Φ.derivedSemilinearMap (Y.presheaf.map (homOfLE h).op)
-      (Scheme.flat_presheaf_map_of_isAffineOpen V.property U.property h) (arrowSectionsRes f
+      (AlgebraicGeometry.Scheme.flat_presheaf_map_of_isAffineOpen V.property U.property h) (arrowSectionsRes f
           h) _ _ j :=
   rfl
 
@@ -449,7 +449,7 @@ def derivedAffineSystemMap (α : Φ ⟶ Ψ) (hΦ : Φ.HasFlatBaseChange) (hΨ : 
   app U := (derivedHomologyMap (α.app Γ(Y, U)) (arrowSectionsResolution Y f U) j).hom
   naturality {U V} h x := (congrArg (fun t => t.hom x)
     (Φ.derivedHomologyMap_comp_derivedMap (Y.presheaf.map (homOfLE h).op)
-      (Scheme.flat_presheaf_map_of_isAffineOpen V.property U.property h) α (arrowSectionsRes f h)
+      (AlgebraicGeometry.Scheme.flat_presheaf_map_of_isAffineOpen V.property U.property h) α (arrowSectionsRes f h)
       (arrowSectionsResolution Y f U) (arrowSectionsResolution Y f V) j)).symm
 
 /-- **The morphism `Lⱼ Φ(f) ⟶ Lⱼ Ψ(f)` induced by a morphism `α : Φ ⟶ Ψ` of semilinear
@@ -489,7 +489,7 @@ def derivedAffineSystemMapOfSquare (hΦ : Φ.HasFlatBaseChange) (a : F' ⟶ G') 
   app U := (SimplicialProjectiveResolution.derivedMap (Φ.obj Γ(Y, U)) (arrowSectionsMap a b w U)
     (arrowSectionsResolution Y f U) (arrowSectionsResolution Y g U) j).hom
   naturality {U V} h x := by
-    have hρ := Scheme.flat_presheaf_map_of_isAffineOpen V.property U.property h
+    have hρ := AlgebraicGeometry.Scheme.flat_presheaf_map_of_isAffineOpen V.property U.property h
     refine (congrArg (fun t => t.hom x) (Φ.derivedMap_comp_map_derivedMap
       (Y.presheaf.map (homOfLE h).op) hρ (arrowSectionsRes f h) (arrowSectionsResolution Y f U)
       (arrowSectionsResolution Y f V) (arrowSectionsMap a b w V)
@@ -547,7 +547,7 @@ def derivedAffineSystemδ (h : ShortExact α β) (hΦ₁ : Φ₁.HasFlatBaseChan
     Φ₃.derivedAffineSystem f hΦ₃ (j + 1) ⟶ Φ₁.derivedAffineSystem f hΦ₁ j where
   app U := ((h.shortExactOnProjectives Γ(Y, U)).derivedδ (arrowSectionsResolution Y f U) j).hom
   naturality {U V} h' x := (h.derivedSemilinearMap_derivedδ (Y.presheaf.map (homOfLE h').op)
-    (Scheme.flat_presheaf_map_of_isAffineOpen V.property U.property h') (arrowSectionsRes f h')
+    (AlgebraicGeometry.Scheme.flat_presheaf_map_of_isAffineOpen V.property U.property h') (arrowSectionsRes f h')
     (arrowSectionsResolution Y f U) (arrowSectionsResolution Y f V) j x).symm
 
 variable (f) in
@@ -651,7 +651,7 @@ theorem isCoherent_derivedSheaf [IsLocallyNoetherian Y] [F'.IsFiniteType] [F.IsF
       ∀ (X : ComposableArrows (ModuleCat.{u} A) 1), Module.Finite A X.left →
         Module.Finite A X.right → ∀ P : SimplicialProjectiveResolution X,
           Module.Finite A (P.derivedHomology (D := ModuleCat.{u} A) (Φ.obj A) j)) :
-    _root_.SheafOfModules.IsCoherent (Φ.derivedSheaf f hΦ j) :=
+    Root.SheafOfModules.IsCoherent (Φ.derivedSheaf f hΦ j) :=
   isCoherent_sheaf _ fun U => hfin _ (IsLocallyNoetherian.component_noetherian U) _
     (AlgebraicGeometry.CoherentFinite.finite_sections F' U.property)
     (AlgebraicGeometry.CoherentFinite.finite_sections F U.property) _

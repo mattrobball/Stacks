@@ -199,8 +199,8 @@ public def NeighbourhoodAmplePowerSectionsCompleteFromDepth : Prop :=
   ∀ (k : Type u) [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsProper g]
     (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L],
     AlgebraicGeometry.Scheme.Modules.IsAmple X L →
-    ∀ s : Γ(L, ⊤), DepthAddDimGtOneOutsideSupport X (zeroScheme X L s) →
-      NeighbourhoodSectionsCompleteAmplePowers (zeroScheme X L s)
+    ∀ s : Γ(L, ⊤), DepthAddDimGtOneOutsideSupport X (AlgebraicGeometry.zeroScheme X L s) →
+      NeighbourhoodSectionsCompleteAmplePowers (AlgebraicGeometry.zeroScheme X L s)
 
 /-- **The essential-surjectivity half of [Stacks, Tag 0EL7], composed with the construction in
 the proof of [Stacks, Tag 0EK1]**, as a statement about general objects: under the depth
@@ -227,12 +227,12 @@ public def FiniteEtaleAlgebraizationFromDepth : Prop :=
   ∀ (k : Type u) [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsProper g]
     (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L],
     AlgebraicGeometry.Scheme.Modules.IsAmple X L →
-    ∀ s : Γ(L, ⊤), DepthAddDimGtTwoOutsideSupport X (zeroScheme X L s) →
-    ∀ A : FiniteEtaleOver (zeroScheme X L s).subscheme,
-      ∃ (W : Neighborhood X (zeroScheme X L s))
-        (U : FiniteEtaleOver (Neighborhood.open X (zeroScheme X L s) W).toScheme),
-        Nonempty ((finiteEtaleBaseChange
-          (Neighborhood.toSchemeHom X (zeroScheme X L s) W)).obj U ≅ A)
+    ∀ s : Γ(L, ⊤), DepthAddDimGtTwoOutsideSupport X (AlgebraicGeometry.zeroScheme X L s) →
+    ∀ A : AlgebraicGeometry.FiniteEtaleOver (AlgebraicGeometry.zeroScheme X L s).subscheme,
+      ∃ (W : Neighborhood X (AlgebraicGeometry.zeroScheme X L s))
+        (U : AlgebraicGeometry.FiniteEtaleOver (Neighborhood.open X (AlgebraicGeometry.zeroScheme X L s) W).toScheme),
+        Nonempty ((AlgebraicGeometry.finiteEtaleBaseChange
+          (Neighborhood.toSchemeHom X (AlgebraicGeometry.zeroScheme X L s) W)).obj U ≅ A)
 
 end Stacks.FundamentalGroup
 

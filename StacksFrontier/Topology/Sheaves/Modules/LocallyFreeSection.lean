@@ -70,15 +70,15 @@ add_to_ega "0 5.4.1" "more general" SheafOfModules.IsLocallyFree
 add_to_ega "III 7.9.1" SheafOfModules.IsLocallyFree
 add_to_ega "IV 21.5.3" "partial" SheafOfModules.IsLocallyFree
 add_to_stacks 01C5 "section tag; 01C6 (2), finite locally free"
-  AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree
+  Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree
 add_to_stacks 01C5 "section tag; 01C6 (3), of rank r"
-  AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank
+  Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank
 add_to_stacks 01C5 "section tag; 01C7, locally free ⇒ quasi-coherent"
   SheafOfModules.instIsQuasicoherentOfIsLocallyFree
-add_to_stacks 01C5 "section tag; 01C8, pullback is locally free" pullback_isLocallyFree
+add_to_stacks 01C5 "section tag; 01C8, pullback is locally free" Stacks.pullback_isLocallyFree
 add_to_stacks 01C5 "section tag; 01C9, locally constant rank"
-  LocallyFreeRank.exists_locallyConstant_rank
+  Stacks.LocallyFreeRank.exists_locallyConstant_rank
 add_to_stacks 01C5 "section tag; 089Q, iso iff surjective in equal rank"
   Stacks.SheafOfModules.isIso_iff_epi_of_isFiniteLocallyFreeOfRank
 add_to_stacks 01C5 "section tag; 0BCI, summand of finite locally free"
-  AlgebraicGeometry.SheafOfModules.isFiniteLocallyFree_of_retract
+  Stacks.AlgebraicGeometry.SheafOfModules.isFiniteLocallyFree_of_retract

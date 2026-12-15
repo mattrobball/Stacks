@@ -70,8 +70,8 @@ namespace Stacks.PuncturedSpectrumArtinian
 
 /-- **A scheme with discrete underlying space has trivial Picard group.** -/
 theorem subsingleton_picardGroup_of_discreteTopology (Z : Scheme.{u})
-    [DiscreteTopology (Z : Type u)] : Subsingleton Z.picardGroup := by
-  refine Z.subsingleton_picardGroup fun L hL => ?_
+    [DiscreteTopology (Z : Type u)] : Subsingleton (AlgebraicGeometry.Scheme.picardGroup Z) := by
+  refine (AlgebraicGeometry.Scheme.subsingleton_picardGroup Z) fun L hL => ?_
   exact Stacks.SheafOfModules.nonempty_iso_unit_of_discreteTopology Z L
 
 /-- **An open of the spectrum of a Noetherian local ring of Krull dimension at most one missing
@@ -105,7 +105,7 @@ theorem discreteTopology_of_notMem_closedPoint (R : CommRingCat.{u}) [IsLocalRin
 at most one is trivial.** -/
 theorem subsingleton_picardGroup_puncturedSpectrum (A : Type u) [CommRing A] [IsLocalRing A]
     [IsNoetherianRing A] [Ring.KrullDimLE 1 A] :
-    Subsingleton (Stacks.Divisors.puncturedSpectrum A).toScheme.picardGroup := by
+    Subsingleton (AlgebraicGeometry.Scheme.picardGroup (Stacks.Divisors.puncturedSpectrum A).toScheme) := by
   have : DiscreteTopology ((Stacks.Divisors.puncturedSpectrum A : (Spec (.of A)).Opens) :
       Type u) :=
     discreteTopology_of_notMem_closedPoint (.of A) _ (fun h => h rfl)

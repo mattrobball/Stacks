@@ -71,7 +71,7 @@ project's own constructions of one isomorphism and states no numbered result of 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.SupportedComplexes
 open Stacks.Perfect.SupportedEndoForgetEndofunctor (supportCohomologySheafFunctorEndoIso)
 open Stacks.Perfect.SupportedQuasicoherent (derivedSupportedPushforward

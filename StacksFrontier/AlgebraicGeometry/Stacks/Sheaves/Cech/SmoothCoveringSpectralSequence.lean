@@ -82,9 +82,10 @@ instances supplied.
 * [Stacks Project, Tag 06XH](https://stacks.math.columbia.edu/tag/06XH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
 
@@ -105,7 +106,7 @@ theorem exists_fppfLocalLift_singleton
     (hflat : IsFlat B S hS f)
     (hlfp : IsLocallyOfFinitePresentation B S hS f)
     (x : 𝒳.val.val.obj) :
-    ∃ (z : 𝒰.val.val.obj) (α : (CatFiberedInGroupoids.homFunctor f.hom).obj z ⟶ x),
+    ∃ (z : 𝒰.val.val.obj) (α : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj z ⟶ x),
       Sieve.generate (Presieve.singleton α) ∈
         BigFppfOver.associatedTopology B S hS 𝒳.val.val.p SiteKind.fppf x := by
   obtain ⟨T, m, hm, hm', hm'', z, α, hα⟩ :=
@@ -113,7 +114,7 @@ theorem exists_fppfLocalLift_singleton
       (𝒳.val.val.p.obj x) (Functor.Fiber.mk rfl)
   have : 𝒳.val.val.p.IsFibered := 𝒳.val.isFiberedInGroupoids.isFibered
   refine ⟨z, α, ?_⟩
-  refine Functor.generate_singleton_mem_inheritedTopology_of_isHomLift 𝒳.val.val.p
+  refine CategoryTheory.Functor.generate_singleton_mem_inheritedTopology_of_isHomLift 𝒳.val.val.p
     (BigFppfOver.baseOverTopology B S hS .fppf) α
     (𝒳.val.isFiberedInGroupoids.isStronglyCartesian α) _ hα
     (mem_topology_of_family B S hS (I := PUnit.{u + 2}) (fun _ => T) (fun _ => m)
@@ -140,11 +141,11 @@ variable (hrep : Stack.IsRepresentableByAlgebraicSpaces B S hS f.hom.hom)
     AddCommGrpCat.{max (u + 1) a})]
   [∀ n : ℕ, HasSheafify (BigFppfOver.associatedTopology B S hS
     (Stacks.RelativeCech.Tuple.projection 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom) n ⋙ 𝒳.val.val.p) τ)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) n ⋙ 𝒳.val.val.p) τ)
     AddCommGrpCat.{max (u + 1) a}]
   [∀ n : ℕ, HasExt.{b} (Sheaf (BigFppfOver.associatedTopology B S hS
     (Stacks.RelativeCech.Tuple.projection 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom) n ⋙ 𝒳.val.val.p) τ)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) n ⋙ 𝒳.val.val.p) τ)
     AddCommGrpCat.{max (u + 1) a})]
 
 include hrep in
@@ -154,19 +155,19 @@ of the target by a singleton for the topology `τ`; the source has equalizers, b
 stack. -/
 private theorem exists_spectralSequenceData_of_cover
     (hcover : ∀ x : 𝒳.val.val.obj,
-      ∃ (z : 𝒰.val.val.obj) (α : (CatFiberedInGroupoids.homFunctor f.hom).obj z ⟶ x),
+      ∃ (z : 𝒰.val.val.obj) (α : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj z ⟶ x),
         Sieve.generate (Presieve.singleton α) ∈
           BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ x)
     (𝓕 : Sheaf (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ)
       AddCommGrpCat.{max (u + 1) a}) :
     Nonempty (Stacks.RelativeCech.SpectralSequenceData B S hS 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom) τ 𝓕) := by
-  have : (CatFiberedInGroupoids.homFunctor f.hom).Faithful :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) τ 𝓕) := by
+  have : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).Faithful :=
     AlgebraicStacks.faithful_homFunctor_of_isRepresentableByAlgebraicSpaces B S hS f hrep
   refine Stacks.RelativeCech.exists_spectralSequenceData.{u, u + 1, u + 1, u, u, a, b}
-    B S hS 𝒰.val.val.p 𝒳.val.val.p (CatFiberedInGroupoids.homFunctor f.hom) τ
+    B S hS 𝒰.val.val.p 𝒳.val.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) τ
     𝒰.val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
-    (Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
+    (CategoryTheory.Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
       f.hom.hom.w) (exists_presieve_of_singleton_cover _ hcover) 𝓕
 
 end
@@ -182,11 +183,11 @@ variable {𝒰 𝒳 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒰 ⟶ 𝒳)
     AddCommGrpCat.{max (u + 1) a})]
   [∀ n : ℕ, HasSheafify (BigFppfOver.associatedTopology B S hS
     (Stacks.RelativeCech.Tuple.projection 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom) n ⋙ 𝒳.val.val.p) SiteKind.etale)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) n ⋙ 𝒳.val.val.p) SiteKind.etale)
     AddCommGrpCat.{max (u + 1) a}]
   [∀ n : ℕ, HasExt.{b} (Sheaf (BigFppfOver.associatedTopology B S hS
     (Stacks.RelativeCech.Tuple.projection 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom) n ⋙ 𝒳.val.val.p) SiteKind.etale)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) n ⋙ 𝒳.val.val.p) SiteKind.etale)
     AddCommGrpCat.{max (u + 1) a})]
 
 include hrep hsurj hsmooth in
@@ -202,7 +203,7 @@ theorem exists_etaleSpectralSequenceData
     (𝓕 : Sheaf (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p SiteKind.etale)
       AddCommGrpCat.{max (u + 1) a}) :
     Nonempty (Stacks.RelativeCech.SpectralSequenceData B S hS 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom) SiteKind.etale 𝓕) :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) SiteKind.etale 𝓕) :=
   exists_spectralSequenceData_of_cover.{u, w, a, b} B S hS f hrep SiteKind.etale
     (fun x => Stack.exists_etaleLocalLift B S hS f hsurj hsmooth x) 𝓕
 
@@ -220,11 +221,11 @@ variable {𝒰 𝒳 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒰 ⟶ 𝒳)
     AddCommGrpCat.{max (u + 1) a})]
   [∀ n : ℕ, HasSheafify (BigFppfOver.associatedTopology B S hS
     (Stacks.RelativeCech.Tuple.projection 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom) n ⋙ 𝒳.val.val.p) SiteKind.fppf)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) n ⋙ 𝒳.val.val.p) SiteKind.fppf)
     AddCommGrpCat.{max (u + 1) a}]
   [∀ n : ℕ, HasExt.{b} (Sheaf (BigFppfOver.associatedTopology B S hS
     (Stacks.RelativeCech.Tuple.projection 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom) n ⋙ 𝒳.val.val.p) SiteKind.fppf)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) n ⋙ 𝒳.val.val.p) SiteKind.fppf)
     AddCommGrpCat.{max (u + 1) a})]
 
 include hrep hsurj hflat hlfp in
@@ -240,7 +241,7 @@ theorem exists_fppfSpectralSequenceData
     (𝓕 : Sheaf (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p SiteKind.fppf)
       AddCommGrpCat.{max (u + 1) a}) :
     Nonempty (Stacks.RelativeCech.SpectralSequenceData B S hS 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom) SiteKind.fppf 𝓕) :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) SiteKind.fppf 𝓕) :=
   exists_spectralSequenceData_of_cover.{u, w, a, b} B S hS f hrep SiteKind.fppf
     (exists_fppfLocalLift_singleton B S hS f hsurj hflat hlfp) 𝓕
 
@@ -269,7 +270,7 @@ theorem exists_etaleCechSpectralSequence
     (𝓕 : Sheaf (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p SiteKind.etale)
       AddCommGrpCat.{max (u + 1) a}) :
     Nonempty (Stacks.RelativeCech.SpectralSequenceData B S hS 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom) SiteKind.etale 𝓕) :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) SiteKind.etale 𝓕) :=
   exists_etaleSpectralSequenceData.{u, w, a, max (u + 1) a} B S hS f hrep hsurj hsmooth 𝓕
 
 /-- **Stacks 06XJ, part (2).** Let `f : 𝒰 ⟶ 𝒳` be a `1`-morphism of algebraic stacks which is
@@ -289,7 +290,7 @@ theorem exists_fppfCechSpectralSequence
     (𝓕 : Sheaf (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p SiteKind.fppf)
       AddCommGrpCat.{max (u + 1) a}) :
     Nonempty (Stacks.RelativeCech.SpectralSequenceData B S hS 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom) SiteKind.fppf 𝓕) :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) SiteKind.fppf 𝓕) :=
   exists_fppfSpectralSequenceData.{u, w, a, max (u + 1) a} B S hS f hrep hsurj hflat hlfp 𝓕
 
 end Cohomology
@@ -305,15 +306,15 @@ variable {𝒰 𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒰 ⟶ �
     AddCommGrpCat.{max (u + 1) a}]
   [∀ n : ℕ, HasSheafify (BigFppfOver.associatedTopology B S hS
     (Stacks.RelativeCech.Tuple.projection 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom) n ⋙ 𝒳.val.val.p) τ)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) n ⋙ 𝒳.val.val.p) τ)
     AddCommGrpCat.{max (u + 1) a}]
   [∀ P : 𝒳.val.val.objᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) a},
-    (CatFiberedInGroupoids.homFunctor g.hom).op.HasPointwiseRightKanExtension P]
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).op.HasPointwiseRightKanExtension P]
   [∀ (n : ℕ) (P : (Stacks.RelativeCech.Tuple 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom) n)ᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) a}),
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) n)ᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) a}),
     (Stacks.RelativeCech.Tuple.projection 𝒳.val.val.p
-        (CatFiberedInGroupoids.homFunctor f.hom) n ⋙
-      CatFiberedInGroupoids.homFunctor g.hom).op.HasPointwiseRightKanExtension P]
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) n ⋙
+      CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).op.HasPointwiseRightKanExtension P]
 
 include hrep in
 /-- The relative Čech spectral sequence for higher direct images of Tag 072D, for a `1`-morphism
@@ -322,24 +323,24 @@ equalizers and whose image covers every object of `𝒳` by a singleton for the 
 further `1`-morphism `g : 𝒳 ⟶ 𝒴` along which the direct images are taken. -/
 private theorem exists_pushforwardSpectralSequenceData_of_cover
     (hcover : ∀ x : 𝒳.val.val.obj,
-      ∃ (z : 𝒰.val.val.obj) (α : (CatFiberedInGroupoids.homFunctor f.hom).obj z ⟶ x),
+      ∃ (z : 𝒰.val.val.obj) (α : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj z ⟶ x),
         Sieve.generate (Presieve.singleton α) ∈
           BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ x)
     (𝓕 : Sheaf (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ)
       AddCommGrpCat.{max (u + 1) a}) :
     Nonempty (Stacks.RelativeCech.PushforwardSpectralSequenceData B S hS 𝒳.val.val.p
-      𝒴.val.val.p (CatFiberedInGroupoids.homFunctor f.hom)
-      (CatFiberedInGroupoids.homFunctor g.hom) τ 𝓕) := by
-  have : (CatFiberedInGroupoids.homFunctor f.hom).Faithful :=
+      𝒴.val.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) τ 𝓕) := by
+  have : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).Faithful :=
     AlgebraicStacks.faithful_homFunctor_of_isRepresentableByAlgebraicSpaces B S hS f hrep
   refine Stacks.RelativeCech.exists_pushforwardSpectralSequenceData.{u, u + 1, u + 1, u + 1,
       u, u, u, a}
     B S hS 𝒰.val.val.p 𝒳.val.val.p 𝒴.val.val.p
-    (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor g.hom) τ
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) τ
     𝒰.val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-    (Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
+    (CategoryTheory.Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
       f.hom.hom.w)
-    (Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
+    (CategoryTheory.Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
       g.hom.hom.w) (exists_presieve_of_singleton_cover _ hcover) 𝓕
 
 end DirectImage
@@ -355,15 +356,15 @@ variable {𝒰 𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒰 ⟶ �
     AddCommGrpCat.{max (u + 1) a}]
   [∀ n : ℕ, HasSheafify (BigFppfOver.associatedTopology B S hS
     (Stacks.RelativeCech.Tuple.projection 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom) n ⋙ 𝒳.val.val.p) SiteKind.etale)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) n ⋙ 𝒳.val.val.p) SiteKind.etale)
     AddCommGrpCat.{max (u + 1) a}]
   [∀ P : 𝒳.val.val.objᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) a},
-    (CatFiberedInGroupoids.homFunctor g.hom).op.HasPointwiseRightKanExtension P]
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).op.HasPointwiseRightKanExtension P]
   [∀ (n : ℕ) (P : (Stacks.RelativeCech.Tuple 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom) n)ᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) a}),
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) n)ᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) a}),
     (Stacks.RelativeCech.Tuple.projection 𝒳.val.val.p
-        (CatFiberedInGroupoids.homFunctor f.hom) n ⋙
-      CatFiberedInGroupoids.homFunctor g.hom).op.HasPointwiseRightKanExtension P]
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) n ⋙
+      CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).op.HasPointwiseRightKanExtension P]
 
 include hrep hsurj hsmooth in
 /-- **Stacks 072G, part (1)(a).** Let `f : 𝒰 ⟶ 𝒳` and `g : 𝒳 ⟶ 𝒴` be composable `1`-morphisms of
@@ -380,8 +381,8 @@ theorem exists_etaleDirectImageSpectralSequenceData
     (𝓕 : Sheaf (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p SiteKind.etale)
       AddCommGrpCat.{max (u + 1) a}) :
     Nonempty (Stacks.RelativeCech.PushforwardSpectralSequenceData B S hS 𝒳.val.val.p
-      𝒴.val.val.p (CatFiberedInGroupoids.homFunctor f.hom)
-      (CatFiberedInGroupoids.homFunctor g.hom) SiteKind.etale 𝓕) :=
+      𝒴.val.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) SiteKind.etale 𝓕) :=
   exists_pushforwardSpectralSequenceData_of_cover.{u, w, a} B S hS f g hrep SiteKind.etale
     (fun x => Stack.exists_etaleLocalLift B S hS f hsurj hsmooth x) 𝓕
 
@@ -399,15 +400,15 @@ variable {𝒰 𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒰 ⟶ �
     AddCommGrpCat.{max (u + 1) a}]
   [∀ n : ℕ, HasSheafify (BigFppfOver.associatedTopology B S hS
     (Stacks.RelativeCech.Tuple.projection 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom) n ⋙ 𝒳.val.val.p) SiteKind.fppf)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) n ⋙ 𝒳.val.val.p) SiteKind.fppf)
     AddCommGrpCat.{max (u + 1) a}]
   [∀ P : 𝒳.val.val.objᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) a},
-    (CatFiberedInGroupoids.homFunctor g.hom).op.HasPointwiseRightKanExtension P]
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).op.HasPointwiseRightKanExtension P]
   [∀ (n : ℕ) (P : (Stacks.RelativeCech.Tuple 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom) n)ᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) a}),
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) n)ᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) a}),
     (Stacks.RelativeCech.Tuple.projection 𝒳.val.val.p
-        (CatFiberedInGroupoids.homFunctor f.hom) n ⋙
-      CatFiberedInGroupoids.homFunctor g.hom).op.HasPointwiseRightKanExtension P]
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) n ⋙
+      CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).op.HasPointwiseRightKanExtension P]
 
 include hrep hsurj hflat hlfp in
 /-- **Stacks 072G, part (2)(a).** Let `f : 𝒰 ⟶ 𝒳` and `g : 𝒳 ⟶ 𝒴` be composable `1`-morphisms of
@@ -424,8 +425,8 @@ theorem exists_fppfDirectImageSpectralSequenceData
     (𝓕 : Sheaf (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p SiteKind.fppf)
       AddCommGrpCat.{max (u + 1) a}) :
     Nonempty (Stacks.RelativeCech.PushforwardSpectralSequenceData B S hS 𝒳.val.val.p
-      𝒴.val.val.p (CatFiberedInGroupoids.homFunctor f.hom)
-      (CatFiberedInGroupoids.homFunctor g.hom) SiteKind.fppf 𝓕) :=
+      𝒴.val.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) SiteKind.fppf 𝓕) :=
   exists_pushforwardSpectralSequenceData_of_cover.{u, w, a} B S hS f g hrep SiteKind.fppf
     (exists_fppfLocalLift_singleton B S hS f hsurj hflat hlfp) 𝓕
 
@@ -434,3 +435,4 @@ end FppfDirectImage
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

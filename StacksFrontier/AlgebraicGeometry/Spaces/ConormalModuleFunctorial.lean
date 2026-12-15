@@ -114,15 +114,17 @@ construction consumes either.
 * [Stacks Project, Tag 06BH](https://stacks.math.columbia.edu/tag/06BH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X X' : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
     (Z' : ClosedSubspaces B S hS X'.obj) (g : X ⟶ X')
     (f : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS) ⟶
@@ -155,10 +157,10 @@ theorem mem_definingIdealAt_chartDiagramPullback
     (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS) Z'
     (subspaceInclusion B S hS X Z ≫ g) f hsq.symm d.V
     (Z.property.2.rep.snd d.U.obj.hom ≫ d.g) (Z.property.2.rep.fst d.U.obj.hom) hy hs
-  have hsplit : Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  have hsplit : AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         (Z.property.2.rep.snd d.U.obj.hom ≫ d.g)).op =
-      Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op ≫
-        Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd d.U.obj.hom)).op := by
+      AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op ≫
+        AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd d.U.obj.hom)).op := by
     rw [Functor.map_comp, op_comp, Functor.map_comp]
   have hker := RingHom.mem_ker.mp key
   rw [hsplit] at hker
@@ -180,11 +182,11 @@ noncomputable def idealSheafFMap
   app d s := ⟨chartDiagramPullback B S hS g d s.val,
     mem_definingIdealAt_chartDiagramPullback B S hS Z Z' g f hsq d s.val s.property⟩
   naturality d d' i j hij s := by
-    have hcomm : Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+    have hcomm : AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
           ((SmallEtale.toOver B S hS X'.obj).map j)).op ≫
-          Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d'.g).op =
-        Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op ≫
-          Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+          AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d'.g).op =
+        AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op ≫
+          AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
             ((SmallEtale.toOver B S hS X.obj).map i)).op := by
       rw [← Functor.map_comp, ← Functor.map_comp, ← op_comp, ← op_comp, ← Functor.map_comp,
         ← Functor.map_comp, hij]
@@ -321,3 +323,4 @@ theorem isIso_conormalMap_of_isIso_idealSheafMap
 end AlgebraicGeometry.Space
 
 end
+end Stacks

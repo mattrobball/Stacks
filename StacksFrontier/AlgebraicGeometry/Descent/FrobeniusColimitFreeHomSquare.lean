@@ -99,62 +99,62 @@ variable (p : ℕ) [Fact p.Prime]
 transition functor of Stacks Tag 0EXE carries free modules to free modules, and
 `Stacks.SheafOfModules.pullbackFreeHom` is its action on a morphism of free modules, conjugated
 by that identification. -/
-noncomputable def frobeniusColimitFreeHomRestrict {X Y : Scheme.{u}} (f : X ⟶ Y)
+noncomputable def _root_.Stacks.AlgebraicGeometry.frobeniusColimitFreeHomRestrict {X Y : Scheme.{u}} (f : X ⟶ Y)
     (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p) (I L : Type u) :
-    (SheafOfModules.free (R := frobeniusColimitRingSheaf Y p hY) I ⟶
-        SheafOfModules.free (R := frobeniusColimitRingSheaf Y p hY) L) ⟶
-      (SheafOfModules.free (R := frobeniusColimitRingSheaf X p hX) I ⟶
-        SheafOfModules.free (R := frobeniusColimitRingSheaf X p hX) L) :=
-  ↾(Stacks.SheafOfModules.pullbackFreeHom (frobeniusColimitStructureSheafHom p f hX hY) I L)
+    (SheafOfModules.free (R := Stacks.AlgebraicGeometry.frobeniusColimitRingSheaf Y p hY) I ⟶
+        SheafOfModules.free (R := Stacks.AlgebraicGeometry.frobeniusColimitRingSheaf Y p hY) L) ⟶
+      (SheafOfModules.free (R := Stacks.AlgebraicGeometry.frobeniusColimitRingSheaf X p hX) I ⟶
+        SheafOfModules.free (R := Stacks.AlgebraicGeometry.frobeniusColimitRingSheaf X p hX) L) :=
+  ↾(Stacks.SheafOfModules.pullbackFreeHom (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p f hX hY) I L)
 
 /-- **The transition map acts entrywise on the matrix of a morphism of free modules.** The
 `(i, k)` entry of the matrix of the transition of `g` is the restriction along `f` of the
 `(i, k)` entry of the matrix of `g`. -/
-theorem frobeniusColimitFreeHomMatrixEquiv_pullbackFreeHom {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.frobeniusColimitFreeHomMatrixEquiv_pullbackFreeHom {X Y : Scheme.{u}} (f : X ⟶ Y)
     (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p)
     (I L : Type u) [Fintype L] [DecidableEq L]
-    (g : SheafOfModules.free (R := frobeniusColimitRingSheaf Y p hY) I ⟶
-      SheafOfModules.free (R := frobeniusColimitRingSheaf Y p hY) L) (i : I) (k : L) :
-    frobeniusColimitFreeHomMatrixEquiv X p hX I L
+    (g : SheafOfModules.free (R := Stacks.AlgebraicGeometry.frobeniusColimitRingSheaf Y p hY) I ⟶
+      SheafOfModules.free (R := Stacks.AlgebraicGeometry.frobeniusColimitRingSheaf Y p hY) L) (i : I) (k : L) :
+    Stacks.AlgebraicGeometry.frobeniusColimitFreeHomMatrixEquiv X p hX I L
         (Stacks.SheafOfModules.pullbackFreeHom
-          (frobeniusColimitStructureSheafHom p f hX hY) I L g) i k =
-      frobeniusColimitSectionsRestrict p f hX hY
-        (frobeniusColimitFreeHomMatrixEquiv Y p hY I L g i k) := by
-  simp only [frobeniusColimitFreeHomMatrixEquiv,
+          (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p f hX hY) I L g) i k =
+      Stacks.AlgebraicGeometry.frobeniusColimitSectionsRestrict p f hX hY
+        (Stacks.AlgebraicGeometry.frobeniusColimitFreeHomMatrixEquiv Y p hY I L g i k) := by
+  simp only [Stacks.AlgebraicGeometry.frobeniusColimitFreeHomMatrixEquiv,
     Stacks.SheafOfModules.freeHomMatrixEquiv_apply]
   exact Stacks.SheafOfModules.freeCoord_pullbackFreeHom
-    (frobeniusColimitStructureSheafHom p f hX hY) I L g i k ⊤
+    (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p f hX hY) I L g i k ⊤
 
 /-- **The matrix description of the Hom-set of free `colim_F 𝒪_X`-modules, as an isomorphism of
 types**, in the direction a cartesian square of matrices is transported along. -/
-noncomputable def frobeniusColimitFreeHomMatrixIso (X : Scheme.{u})
+noncomputable def _root_.Stacks.AlgebraicGeometry.frobeniusColimitFreeHomMatrixIso (X : Scheme.{u})
     (hX : IsInCharacteristic X p) (I L : Type u) [Fintype L] [DecidableEq L] :
-    (I → L → ToType ((frobeniusColimitRingSheaf X p hX).obj.obj (op ⊤))) ≅
-      (SheafOfModules.free (R := frobeniusColimitRingSheaf X p hX) I ⟶
-        SheafOfModules.free (R := frobeniusColimitRingSheaf X p hX) L) :=
-  (frobeniusColimitFreeHomMatrixEquiv X p hX I L).symm.toIso
+    (I → L → ToType ((Stacks.AlgebraicGeometry.frobeniusColimitRingSheaf X p hX).obj.obj (op ⊤))) ≅
+      (SheafOfModules.free (R := Stacks.AlgebraicGeometry.frobeniusColimitRingSheaf X p hX) I ⟶
+        SheafOfModules.free (R := Stacks.AlgebraicGeometry.frobeniusColimitRingSheaf X p hX) L) :=
+  (Stacks.AlgebraicGeometry.frobeniusColimitFreeHomMatrixEquiv X p hX I L).symm.toIso
 
 /-- **The matrix description is compatible with the transition maps.** Restricting a matrix
 entrywise and then reading it as a morphism of free modules is reading it as a morphism of free
 modules and then applying the transition map. This is
 `AlgebraicGeometry.frobeniusColimitFreeHomMatrixEquiv_pullbackFreeHom` read as an equation of
 morphisms of types. -/
-theorem frobeniusColimitFreeHomMatrixIso_naturality {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.frobeniusColimitFreeHomMatrixIso_naturality {X Y : Scheme.{u}} (f : X ⟶ Y)
     (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p)
     (I L : Type u) [Fintype L] [DecidableEq L] :
-    (↾fun (M : I → L → ToType ((frobeniusColimitRingSheaf Y p hY).obj.obj (op ⊤)))
-          (i : I) (k : L) => frobeniusColimitSectionsRestrictHom p f hX hY (M i k)) ≫
-        (frobeniusColimitFreeHomMatrixIso p X hX I L).hom =
-      (frobeniusColimitFreeHomMatrixIso p Y hY I L).hom ≫
-        frobeniusColimitFreeHomRestrict p f hX hY I L := by
-  have key : ∀ M : I → L → ToType ((frobeniusColimitRingSheaf Y p hY).obj.obj (op ⊤)),
-      (frobeniusColimitFreeHomMatrixEquiv X p hX I L).symm
-          (fun i k => frobeniusColimitSectionsRestrict p f hX hY (M i k)) =
+    (↾fun (M : I → L → ToType ((Stacks.AlgebraicGeometry.frobeniusColimitRingSheaf Y p hY).obj.obj (op ⊤)))
+          (i : I) (k : L) => Stacks.AlgebraicGeometry.frobeniusColimitSectionsRestrictHom p f hX hY (M i k)) ≫
+        (Stacks.AlgebraicGeometry.frobeniusColimitFreeHomMatrixIso p X hX I L).hom =
+      (Stacks.AlgebraicGeometry.frobeniusColimitFreeHomMatrixIso p Y hY I L).hom ≫
+        Stacks.AlgebraicGeometry.frobeniusColimitFreeHomRestrict p f hX hY I L := by
+  have key : ∀ M : I → L → ToType ((Stacks.AlgebraicGeometry.frobeniusColimitRingSheaf Y p hY).obj.obj (op ⊤)),
+      (Stacks.AlgebraicGeometry.frobeniusColimitFreeHomMatrixEquiv X p hX I L).symm
+          (fun i k => Stacks.AlgebraicGeometry.frobeniusColimitSectionsRestrict p f hX hY (M i k)) =
         Stacks.SheafOfModules.pullbackFreeHom
-          (frobeniusColimitStructureSheafHom p f hX hY) I L
-          ((frobeniusColimitFreeHomMatrixEquiv Y p hY I L).symm M) := fun M =>
+          (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p f hX hY) I L
+          ((Stacks.AlgebraicGeometry.frobeniusColimitFreeHomMatrixEquiv Y p hY I L).symm M) := fun M =>
     (Equiv.symm_apply_eq _).2 <| funext₂ fun i k => by
-      rw [frobeniusColimitFreeHomMatrixEquiv_pullbackFreeHom p f hX hY I L _ i k,
+      rw [Stacks.AlgebraicGeometry.frobeniusColimitFreeHomMatrixEquiv_pullbackFreeHom p f hX hY I L _ i k,
         Equiv.apply_symm_apply]
   ext : 2
   funext M
@@ -167,29 +167,29 @@ preserves cartesian squares of types.
 
 The statement is made for an arbitrary square of schemes in characteristic `p`, so that nothing
 about almost blowup squares enters; the instance it is used at is the square of Example 0EVH. -/
-theorem isPullback_frobeniusColimitFreeHomRestrict_of_isPullback {X X' Z E : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.isPullback_frobeniusColimitFreeHomRestrict_of_isPullback {X X' Z E : Scheme.{u}}
     (b : X' ⟶ X) (z : Z ⟶ X) (d : E ⟶ X') (e : E ⟶ Z)
     (hX : IsInCharacteristic X p) (hX' : IsInCharacteristic X' p)
     (hZ : IsInCharacteristic Z p) (hE : IsInCharacteristic E p)
     (I L : Type u) [Finite L]
-    (h : IsPullback (frobeniusColimitSectionsRestrictHom p z hZ hX)
-      (frobeniusColimitSectionsRestrictHom p b hX' hX)
-      (frobeniusColimitSectionsRestrictHom p e hE hZ)
-      (frobeniusColimitSectionsRestrictHom p d hE hX')) :
-    IsPullback (frobeniusColimitFreeHomRestrict p z hZ hX I L)
-      (frobeniusColimitFreeHomRestrict p b hX' hX I L)
-      (frobeniusColimitFreeHomRestrict p e hE hZ I L)
-      (frobeniusColimitFreeHomRestrict p d hE hX' I L) := by
+    (h : IsPullback (Stacks.AlgebraicGeometry.frobeniusColimitSectionsRestrictHom p z hZ hX)
+      (Stacks.AlgebraicGeometry.frobeniusColimitSectionsRestrictHom p b hX' hX)
+      (Stacks.AlgebraicGeometry.frobeniusColimitSectionsRestrictHom p e hE hZ)
+      (Stacks.AlgebraicGeometry.frobeniusColimitSectionsRestrictHom p d hE hX')) :
+    IsPullback (Stacks.AlgebraicGeometry.frobeniusColimitFreeHomRestrict p z hZ hX I L)
+      (Stacks.AlgebraicGeometry.frobeniusColimitFreeHomRestrict p b hX' hX I L)
+      (Stacks.AlgebraicGeometry.frobeniusColimitFreeHomRestrict p e hE hZ I L)
+      (Stacks.AlgebraicGeometry.frobeniusColimitFreeHomRestrict p d hE hX' I L) := by
   classical
   let := Fintype.ofFinite L
-  exact (Types.isPullback_matrix h I L).of_iso
-    (frobeniusColimitFreeHomMatrixIso p X hX I L) (frobeniusColimitFreeHomMatrixIso p Z hZ I L)
-    (frobeniusColimitFreeHomMatrixIso p X' hX' I L)
-    (frobeniusColimitFreeHomMatrixIso p E hE I L)
-    (frobeniusColimitFreeHomMatrixIso_naturality p z hZ hX I L)
-    (frobeniusColimitFreeHomMatrixIso_naturality p b hX' hX I L)
-    (frobeniusColimitFreeHomMatrixIso_naturality p e hE hZ I L)
-    (frobeniusColimitFreeHomMatrixIso_naturality p d hE hX' I L)
+  exact (Stacks.CategoryTheory.Limits.Types.isPullback_matrix h I L).of_iso
+    (Stacks.AlgebraicGeometry.frobeniusColimitFreeHomMatrixIso p X hX I L) (Stacks.AlgebraicGeometry.frobeniusColimitFreeHomMatrixIso p Z hZ I L)
+    (Stacks.AlgebraicGeometry.frobeniusColimitFreeHomMatrixIso p X' hX' I L)
+    (Stacks.AlgebraicGeometry.frobeniusColimitFreeHomMatrixIso p E hE I L)
+    (Stacks.AlgebraicGeometry.frobeniusColimitFreeHomMatrixIso_naturality p z hZ hX I L)
+    (Stacks.AlgebraicGeometry.frobeniusColimitFreeHomMatrixIso_naturality p b hX' hX I L)
+    (Stacks.AlgebraicGeometry.frobeniusColimitFreeHomMatrixIso_naturality p e hE hZ I L)
+    (Stacks.AlgebraicGeometry.frobeniusColimitFreeHomMatrixIso_naturality p d hE hX' I L)
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -202,50 +202,50 @@ the centre and over the modification which agree over the exceptional corner. Th
 exactly those of Example 0EVH — a ring `A`, elements `f₁, f₂` of it and a prime `p` with
 `p = 0` in `A` — and they are not vacuous: they hold for `A = ZMod 2`, `f₁ = f₂ = 0` and
 `p = 2`. -/
-theorem isPullback_frobeniusColimitFreeHom_twoGenerator (hp : p.Prime)
+theorem _root_.Stacks.AlgebraicGeometry.isPullback_frobeniusColimitFreeHom_twoGenerator (hp : p.Prime)
     (A : Type u) [CommRing A] (f₁ f₂ : A) (hpA : (p : A) = 0)
     (I L : Type u) [Finite L] :
     letI := (twoGeneratorSquare A f₁ f₂).modificationGraded
     IsPullback
-      (frobeniusColimitFreeHomRestrict p (centerToBase A f₁ f₂)
-        (isInCharacteristic_twoGeneratorCenter A f₁ f₂ p hpA)
-        (isInCharacteristic_spec A p hpA) I L)
-      (frobeniusColimitFreeHomRestrict p (modificationToBase A f₁ f₂)
-        (isInCharacteristic_twoGeneratorModification A f₁ f₂ p hpA)
-        (isInCharacteristic_spec A p hpA) I L)
-      (frobeniusColimitFreeHomRestrict p (exceptionalToCenter A f₁ f₂)
-        (isInCharacteristic_twoGeneratorExceptional A f₁ f₂ p hpA)
-        (isInCharacteristic_twoGeneratorCenter A f₁ f₂ p hpA) I L)
-      (frobeniusColimitFreeHomRestrict p (exceptionalToModification A f₁ f₂)
-        (isInCharacteristic_twoGeneratorExceptional A f₁ f₂ p hpA)
-        (isInCharacteristic_twoGeneratorModification A f₁ f₂ p hpA) I L) := by
+      (Stacks.AlgebraicGeometry.frobeniusColimitFreeHomRestrict p (centerToBase A f₁ f₂)
+        (Stacks.AlgebraicGeometry.isInCharacteristic_twoGeneratorCenter A f₁ f₂ p hpA)
+        (Stacks.AlgebraicGeometry.isInCharacteristic_spec A p hpA) I L)
+      (Stacks.AlgebraicGeometry.frobeniusColimitFreeHomRestrict p (modificationToBase A f₁ f₂)
+        (Stacks.AlgebraicGeometry.isInCharacteristic_twoGeneratorModification A f₁ f₂ p hpA)
+        (Stacks.AlgebraicGeometry.isInCharacteristic_spec A p hpA) I L)
+      (Stacks.AlgebraicGeometry.frobeniusColimitFreeHomRestrict p (exceptionalToCenter A f₁ f₂)
+        (Stacks.AlgebraicGeometry.isInCharacteristic_twoGeneratorExceptional A f₁ f₂ p hpA)
+        (Stacks.AlgebraicGeometry.isInCharacteristic_twoGeneratorCenter A f₁ f₂ p hpA) I L)
+      (Stacks.AlgebraicGeometry.frobeniusColimitFreeHomRestrict p (exceptionalToModification A f₁ f₂)
+        (Stacks.AlgebraicGeometry.isInCharacteristic_twoGeneratorExceptional A f₁ f₂ p hpA)
+        (Stacks.AlgebraicGeometry.isInCharacteristic_twoGeneratorModification A f₁ f₂ p hpA) I L) := by
   let := (twoGeneratorSquare A f₁ f₂).modificationGraded
-  exact isPullback_frobeniusColimitFreeHomRestrict_of_isPullback p (modificationToBase A f₁ f₂)
+  exact Stacks.AlgebraicGeometry.isPullback_frobeniusColimitFreeHomRestrict_of_isPullback p (modificationToBase A f₁ f₂)
     (centerToBase A f₁ f₂) (exceptionalToModification A f₁ f₂) (exceptionalToCenter A f₁ f₂)
-    _ _ _ _ I L (isPullback_frobeniusColimitSections_twoGenerator p hp A f₁ f₂ hpA)
+    _ _ _ _ I L (Stacks.AlgebraicGeometry.isPullback_frobeniusColimitSections_twoGenerator p hp A f₁ f₂ hpA)
 
 /-- **The hypotheses of the previous theorem are inhabited**, so that it is not vacuously true:
 they hold for `A = ZMod 2`, `f₁ = f₂ = 0` and `p = 2`, at one-dimensional free modules. -/
-theorem isPullback_frobeniusColimitFreeHom_twoGenerator_zmodTwo :
+theorem _root_.Stacks.AlgebraicGeometry.isPullback_frobeniusColimitFreeHom_twoGenerator_zmodTwo :
     letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
     letI := (twoGeneratorSquare (ZMod 2) 0 0).modificationGraded
     IsPullback
-      (frobeniusColimitFreeHomRestrict 2 (centerToBase (ZMod 2) 0 0)
-        (isInCharacteristic_twoGeneratorCenter (ZMod 2) 0 0 2 (by decide))
-        (isInCharacteristic_spec (ZMod 2) 2 (by decide)) (Fin 1) (Fin 1))
-      (frobeniusColimitFreeHomRestrict 2 (modificationToBase (ZMod 2) 0 0)
-        (isInCharacteristic_twoGeneratorModification (ZMod 2) 0 0 2 (by decide))
-        (isInCharacteristic_spec (ZMod 2) 2 (by decide)) (Fin 1) (Fin 1))
-      (frobeniusColimitFreeHomRestrict 2 (exceptionalToCenter (ZMod 2) 0 0)
-        (isInCharacteristic_twoGeneratorExceptional (ZMod 2) 0 0 2 (by decide))
-        (isInCharacteristic_twoGeneratorCenter (ZMod 2) 0 0 2 (by decide)) (Fin 1) (Fin 1))
-      (frobeniusColimitFreeHomRestrict 2 (exceptionalToModification (ZMod 2) 0 0)
-        (isInCharacteristic_twoGeneratorExceptional (ZMod 2) 0 0 2 (by decide))
-        (isInCharacteristic_twoGeneratorModification (ZMod 2) 0 0 2 (by decide))
+      (Stacks.AlgebraicGeometry.frobeniusColimitFreeHomRestrict 2 (centerToBase (ZMod 2) 0 0)
+        (Stacks.AlgebraicGeometry.isInCharacteristic_twoGeneratorCenter (ZMod 2) 0 0 2 (by decide))
+        (Stacks.AlgebraicGeometry.isInCharacteristic_spec (ZMod 2) 2 (by decide)) (Fin 1) (Fin 1))
+      (Stacks.AlgebraicGeometry.frobeniusColimitFreeHomRestrict 2 (modificationToBase (ZMod 2) 0 0)
+        (Stacks.AlgebraicGeometry.isInCharacteristic_twoGeneratorModification (ZMod 2) 0 0 2 (by decide))
+        (Stacks.AlgebraicGeometry.isInCharacteristic_spec (ZMod 2) 2 (by decide)) (Fin 1) (Fin 1))
+      (Stacks.AlgebraicGeometry.frobeniusColimitFreeHomRestrict 2 (exceptionalToCenter (ZMod 2) 0 0)
+        (Stacks.AlgebraicGeometry.isInCharacteristic_twoGeneratorExceptional (ZMod 2) 0 0 2 (by decide))
+        (Stacks.AlgebraicGeometry.isInCharacteristic_twoGeneratorCenter (ZMod 2) 0 0 2 (by decide)) (Fin 1) (Fin 1))
+      (Stacks.AlgebraicGeometry.frobeniusColimitFreeHomRestrict 2 (exceptionalToModification (ZMod 2) 0 0)
+        (Stacks.AlgebraicGeometry.isInCharacteristic_twoGeneratorExceptional (ZMod 2) 0 0 2 (by decide))
+        (Stacks.AlgebraicGeometry.isInCharacteristic_twoGeneratorModification (ZMod 2) 0 0 2 (by decide))
         (Fin 1) (Fin 1)) := by
   have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   let := (twoGeneratorSquare (ZMod 2) 0 0).modificationGraded
-  exact isPullback_frobeniusColimitFreeHom_twoGenerator 2 Nat.prime_two (ZMod 2) 0 0
+  exact Stacks.AlgebraicGeometry.isPullback_frobeniusColimitFreeHom_twoGenerator 2 Nat.prime_two (ZMod 2) 0 0
     (by decide) (Fin 1) (Fin 1)
 
 end AlgebraicGeometry

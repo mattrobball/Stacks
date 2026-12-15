@@ -124,15 +124,17 @@ forward with no hypothesis at all, and it is what the proof below calls.
 * [Stacks Project, Tag 0607](https://stacks.math.columbia.edu/tag/0607)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z' W' : AlgebraicSpaces B S hS} {Z : Subfunctor Z'.obj} {W : Subfunctor W'.obj}
     {p : Z' ⟶ X} {q : W' ⟶ Y}
 
@@ -170,3 +172,4 @@ theorem epi_thickeningConormalFirstMap (g : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

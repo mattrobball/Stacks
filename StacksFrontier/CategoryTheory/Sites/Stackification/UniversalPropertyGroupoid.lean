@@ -46,9 +46,12 @@ covering sieve, in the essential image of the functor on fibres.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 namespace Stackification
 
@@ -56,18 +59,18 @@ section Groupoid
 
 universe vb v v₄ u₁ u₂ u₃ u₄
 
-variable {𝒞 : Type u₁} [Category.{vb} 𝒞] {𝒮 : Type u₂} [Category.{v} 𝒮] {𝒮' : Type u₃}
-  [Category.{v} 𝒮'] {𝒳 : Type u₄} [Category.{v₄} 𝒳] {J : GrothendieckTopology 𝒞}
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{vb} 𝒞] {𝒮 : Type u₂} [CategoryTheory.Category.{v} 𝒮] {𝒮' : Type u₃}
+  [CategoryTheory.Category.{v} 𝒮'] {𝒳 : Type u₄} [CategoryTheory.Category.{v₄} 𝒳] {J : CategoryTheory.GrothendieckTopology 𝒞}
   {p : 𝒮 ⥤ 𝒞} {p' : 𝒮' ⥤ 𝒞} {q : 𝒳 ⥤ 𝒞} {G : 𝒮 ⥤ 𝒮'} {F : 𝒮 ⥤ 𝒳}
-  (hp : p.IsFiberedInGroupoids) (hp' : p'.IsFiberedInGroupoids) (hsp' : p'.IsStack J)
-  (hq : q.IsFiberedInGroupoids) (hsq : q.IsStack J)
+  (hp : (IsFiberedInGroupoids p)) (hp' : (IsFiberedInGroupoids p')) (hsp' : (IsStack p' J))
+  (hq : (IsFiberedInGroupoids q)) (hsq : (IsStack q J))
   (hG : G ⋙ p' = p) (hF : F ⋙ q = p)
   (hmor : haveI : p.IsFibered := hp.isFibered
     haveI : p'.IsFibered := hsp'.isFibered
     ∀ (U : 𝒞) (x y : p.Fiber U),
-      Presheaf.IsLocallyInjective (J.over U)
+      CategoryTheory.Presheaf.IsLocallyInjective (J.over U)
           ((hp'.isFibredOneMorphism hG).morPresheafMap x y) ∧
-        Presheaf.IsLocallySurjective (J.over U)
+        CategoryTheory.Presheaf.IsLocallySurjective (J.over U)
           ((hp'.isFibredOneMorphism hG).morPresheafMap x y))
   (hobj : haveI : p'.IsFibered := hsp'.isFibered
     ∀ (U : 𝒞) (x' : p'.Fiber U), ∃ R ∈ J U, ∀ ⦃V : 𝒞⦄ ⦃f : V ⟶ U⦄, R.arrows f →
@@ -99,7 +102,7 @@ theorem extendGroupoid_comp_eq :
 theorem extendGroupoid_isFibredOneMorphism :
     haveI : p'.IsFibered := hsp'.isFibered
     haveI : q.IsFibered := hsq.isFibered
-    p'.IsFibredOneMorphism q (extendGroupoid hp hp' hsp' hq hsq hG hF hmor hobj) :=
+    (IsFibredOneMorphism p' q (extendGroupoid hp hp' hsp' hq hsq hG hF hmor hobj)) :=
   hq.isFibredOneMorphism (extendGroupoid_comp_eq hp hp' hsp' hq hsq hG hF hmor hobj)
 
 /-- The 2-isomorphism `G ⋙ H ≅ F` between `F` and the composite of `G` with its extension. -/
@@ -129,3 +132,4 @@ end Stackification
 end Functor
 
 end CategoryTheory
+end Stacks

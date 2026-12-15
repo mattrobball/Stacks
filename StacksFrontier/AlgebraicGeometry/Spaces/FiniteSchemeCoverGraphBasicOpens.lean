@@ -24,15 +24,17 @@ affine over `X` by finitely many functions.
 * `AlgebraicGeometry.Space.exists_basicOpens_mono_of_factorsZariskiLocallyThrough`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -62,7 +64,7 @@ theorem exists_basicOpens_mono_of_factorsZariskiLocallyThrough
     {Y V : BigFppfOver B S hS} (π : yoneda.obj Y ⟶ X) (hπ : yoneda.relativelyRepresentable π)
     (hYqc : CompactSpace ((BigFppfOver.toScheme B S hS).obj Y))
     (p : yoneda.obj V ⟶ X) (hp : IsEtale B S hS p)
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj (hπ.pullback p)))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (hπ.pullback p)))
     (hfac : FactorsZariskiLocallyThrough B S hS p Y π) :
     ∃ (n : ℕ) (q : Fin n → Γ((BigFppfOver.toScheme B S hS).obj (hπ.pullback p), ⊤)),
       (∀ k, ∀ O : ((BigFppfOver.toScheme B S hS).obj (hπ.pullback p)).Opens,
@@ -106,8 +108,8 @@ theorem exists_basicOpens_mono_of_factorsZariskiLocallyThrough
       (isOpen_range_pointsMap_of_isOpenImmersion B S hS γ hγoi)
     set x₀ := schemePointsHomeomorph B S hS W (pointsMap B S hS _ γ y')
     have hx₀ : x₀ ∈ O₀ := ⟨_, ⟨y', rfl⟩, rfl⟩
-    have : IsAffine Ws := hW
-    obtain ⟨q, hqO, hxq⟩ := (isAffineOpen_top Ws).exists_basicOpen_le
+    have : AlgebraicGeometry.IsAffine Ws := hW
+    obtain ⟨q, hqO, hxq⟩ := (AlgebraicGeometry.isAffineOpen_top Ws).exists_basicOpen_le
       (V := ⟨O₀, hO₀⟩) ⟨x₀, hx₀⟩ trivial
     refine ⟨q, fun O hO => ?_, x₀, hxq, ?_⟩
     · -- an open inside the basic open factors through the graph
@@ -170,3 +172,4 @@ theorem exists_basicOpens_mono_of_factorsZariskiLocallyThrough
 end AlgebraicGeometry.Space
 
 end
+end Stacks

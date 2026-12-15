@@ -80,13 +80,15 @@ the library reads a big site.
 
 noncomputable section
 
+namespace Stacks
 universe u
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Restriction of sections along products and the canonical datum -/
 
@@ -134,29 +136,29 @@ end NestedMaps
 
 /-- A morphism over `S` between two schemes over `Y`, viewed over `S` along `h : Y ⟶ S`, which is
 compatible with their structure maps to `Y`, as a morphism over `Y`. -/
-def overHomOfMap {Y : Scheme.{u}} (h : Y ⟶ S) {A B : Over Y}
+def overHomOfMap {Y : AlgebraicGeometry.Scheme.{u}} (h : Y ⟶ S) {A B : Over Y}
     (m : (Over.map h).obj A ⟶ (Over.map h).obj B)
     (hm : m ≫ structureMap h B = structureMap h A) : A ⟶ B :=
   Over.homMk m.left (by simpa using congrArg CommaMorphism.left hm)
 
-lemma map_overHomOfMap {Y : Scheme.{u}} (h : Y ⟶ S) {A B : Over Y}
+lemma map_overHomOfMap {Y : AlgebraicGeometry.Scheme.{u}} (h : Y ⟶ S) {A B : Over Y}
     (m : (Over.map h).obj A ⟶ (Over.map h).obj B)
     (hm : m ≫ structureMap h B = structureMap h A) :
     (Over.map h).map (overHomOfMap h m hm) = m :=
   Over.OverMorphism.ext rfl
 
 @[reassoc (attr := simp)]
-lemma map_comp_structureMap {Y : Scheme.{u}} (h : Y ⟶ S) {A B : Over Y} (a : A ⟶ B) :
+lemma map_comp_structureMap {Y : AlgebraicGeometry.Scheme.{u}} (h : Y ⟶ S) {A B : Over Y} (a : A ⟶ B) :
     (Over.map h).map a ≫ structureMap h B = structureMap h A :=
   Over.OverMorphism.ext (Over.w a)
 
-lemma over_hom_ext_of_map {Y : Scheme.{u}} (h : Y ⟶ S) {A B : Over Y} {a b : A ⟶ B}
+lemma over_hom_ext_of_map {Y : AlgebraicGeometry.Scheme.{u}} (h : Y ⟶ S) {A B : Over Y} {a b : A ⟶ B}
     (hab : (Over.map h).map a = (Over.map h).map b) : a = b :=
   Over.OverMorphism.ext (by simpa using congrArg CommaMorphism.left hab)
 
 namespace CanonicalDatum
 
-variable {ι : Type u} {X : ι → Scheme.{u}} (f : ∀ i, X i ⟶ S)
+variable {ι : Type u} {X : ι → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ S)
 
 @[simp]
 lemma functor_map_hom {U V : Over S} (g : U ⟶ V) (i : ι) :
@@ -168,7 +170,7 @@ lemma functor_obj_gluing_hom_left (U : Over S) (i j : ι) :
 
 /-- The comparison of a component of the canonical datum with the product over `S` is natural. -/
 @[reassoc (attr := simp)]
-lemma map_pullback_map_comp_lift {Y : Scheme.{u}} (g : Y ⟶ S) {U V : Over S} (h : U ⟶ V) :
+lemma map_pullback_map_comp_lift {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ S) {U V : Over S} (h : U ⟶ V) :
     (Over.map g).map ((Over.pullback g).map h) ≫
         prod.lift (originalProjection V g) (structureMap g ((Over.pullback g).obj V)) =
       prod.lift (originalProjection U g) (structureMap g ((Over.pullback g).obj U)) ≫
@@ -178,7 +180,7 @@ lemma map_pullback_map_comp_lift {Y : Scheme.{u}} (g : Y ⟶ S) {U V : Over S} (
 /-- The lift into a component followed by the canonical transition and the second projection
 is the lift into the other component. -/
 @[reassoc (attr := simp)]
-lemma lift_transition_snd {Y Y' : Scheme.{u}} (g : Y ⟶ S) (g' : Y' ⟶ S) {U W : Over S}
+lemma lift_transition_snd {Y Y' : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ S) (g' : Y' ⟶ S) {U W : Over S}
     (a : W ⟶ component U g) (b : W ⟶ Over.mk g') :
     prod.lift a b ≫ transition U g g' ≫ prod.snd =
       componentLift (a ≫ originalProjection U g) b := by
@@ -187,7 +189,7 @@ lemma lift_transition_snd {Y Y' : Scheme.{u}} (g : Y ⟶ S) (g' : Y' ⟶ S) {U W
 variable {f} (P : (Over S)ᵒᵖ ⥤ Type*)
 
 @[simp]
-lemma map_transition_map_snd_map_original_apply {Y Y' : Scheme.{u}} (U : Over S) (g : Y ⟶ S)
+lemma map_transition_map_snd_map_original_apply {Y Y' : AlgebraicGeometry.Scheme.{u}} (U : Over S) (g : Y ⟶ S)
     (g' : Y' ⟶ S) (t : P.obj (op U)) :
     P.map (transition U g g').op (P.map prod.snd.op (P.map (originalProjection U g').op t)) =
       P.map prod.fst.op (P.map (originalProjection U g).op t) := by
@@ -196,7 +198,7 @@ lemma map_transition_map_snd_map_original_apply {Y Y' : Scheme.{u}} (U : Over S)
   exact h
 
 @[simp]
-lemma map_componentMap_map_original_apply {Y : Scheme.{u}} {U V : Over S} (h : U ⟶ V)
+lemma map_componentMap_map_original_apply {Y : AlgebraicGeometry.Scheme.{u}} {U V : Over S} (h : U ⟶ V)
     (g : Y ⟶ S) (t : P.obj (op V)) :
     P.map ((Over.map g).map ((Over.pullback g).map h)).op (P.map (originalProjection V g).op t) =
       P.map (originalProjection U g).op (P.map h.op t) := by
@@ -205,7 +207,7 @@ lemma map_componentMap_map_original_apply {Y : Scheme.{u}} {U V : Over S} (h : U
   exact e
 
 @[simp]
-lemma map_componentLift_map_original_apply {Y : Scheme.{u}} {U T : Over S} {g : Y ⟶ S}
+lemma map_componentLift_map_original_apply {Y : AlgebraicGeometry.Scheme.{u}} {U T : Over S} {g : Y ⟶ S}
     (a : T ⟶ U) (b : T ⟶ Over.mk g) (t : P.obj (op U)) :
     P.map (componentLift a b).op (P.map (originalProjection U g).op t) = P.map a.op t := by
   have e := congrArg (fun e ↦ P.map e.op t) (componentLift_original a b)
@@ -218,7 +220,7 @@ namespace DescentData
 
 open CanonicalDatum
 
-variable {ι : Type u} {X : ι → Scheme.{u}} {f : ∀ i, X i ⟶ S}
+variable {ι : Type u} {X : ι → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ S}
 
 /-- The `i`-th component of a descent datum, as a scheme over `S`. -/
 abbrev overBase (D : DescentData f) (i : ι) : Over S := (Over.map (f i)).obj (D.obj i)
@@ -233,15 +235,15 @@ lemma gluing_cocycle_snd (D : DescentData f) (i j k : ι) {W : Over S}
       prod.lift (a ≫ prod.fst) b ≫ (D.gluing i k).hom.left ≫ prod.snd := by
   have h := congrArg (fun t ↦ prod.lift a b ≫ t ≫ prod.snd) (D.cocycle i j k)
   have key₁ : prod.lift a b ≫ (prod.map (D.gluing i j).hom.left (𝟙 (Over.mk (f k))) ≫
-      prodMapLastTwo (D.gluing j k).hom.left) ≫ prod.snd =
+      CategoryTheory.Limits.prodMapLastTwo (D.gluing j k).hom.left) ≫ prod.snd =
         prod.lift (a ≫ (D.gluing i j).hom.left ≫ prod.snd) b ≫ (D.gluing j k).hom.left ≫
           prod.snd := by
-    simp only [prodMapLastTwo, prod.associator_hom, prod.associator_inv, prod.lift_map_assoc,
+    simp only [CategoryTheory.Limits.prodMapLastTwo, prod.associator_hom, prod.associator_inv, prod.lift_map_assoc,
       Category.comp_id, Category.assoc, prod.lift_snd, prod.comp_lift_assoc, prod.lift_snd_assoc]
     simp
-  have key₂ : prod.lift a b ≫ prodMapFirstThird (D.gluing i k).hom.left ≫ prod.snd =
+  have key₂ : prod.lift a b ≫ CategoryTheory.Limits.prodMapFirstThird (D.gluing i k).hom.left ≫ prod.snd =
       prod.lift (a ≫ prod.fst) b ≫ (D.gluing i k).hom.left ≫ prod.snd := by
-    simp only [prodMapFirstThird, prodMapLastTwo, prod.associator_hom, prod.associator_inv,
+    simp only [CategoryTheory.Limits.prodMapFirstThird, CategoryTheory.Limits.prodMapLastTwo, prod.associator_hom, prod.associator_inv,
       prod.braiding_hom, Category.assoc, prod.lift_snd, prod.map_snd, prod.map_fst_assoc,
       prod.lift_fst_assoc, prod.lift_snd_assoc, prod.comp_lift_assoc, prod.lift_map_assoc,
       Category.comp_id, prod.lift_fst]
@@ -501,20 +503,20 @@ lemma representableBy_homEquiv_apply (D : DescentData f) (i : ι) {V : Over S}
 /-! ### The presheaf of a descent datum is a sheaf -/
 
 /-- A component of the canonical datum is the product over `S`. -/
-def componentIsoProd {Y : Scheme.{u}} (U : Over S) (g : Y ⟶ S) :
+def componentIsoProd {Y : AlgebraicGeometry.Scheme.{u}} (U : Over S) (g : Y ⟶ S) :
     component U g ≅ U ⨯ Over.mk g where
   hom := prod.lift (originalProjection U g) (structureMap g ((Over.pullback g).obj U))
   inv := componentLift prod.fst prod.snd
   hom_inv_id := by apply component_hom_ext <;> simp
   inv_hom_id := by apply prod.hom_ext <;> simp
 
-lemma componentIsoProd_hom {Y : Scheme.{u}} (U : Over S) (g : Y ⟶ S) :
+lemma componentIsoProd_hom {Y : AlgebraicGeometry.Scheme.{u}} (U : Over S) (g : Y ⟶ S) :
     (componentIsoProd U g).hom =
       prod.lift (originalProjection U g) (structureMap g ((Over.pullback g).obj U)) := rfl
 
 section Sheaf
 
-variable (J : GrothendieckTopology Scheme.{u}) [J.Subcanonical]
+variable (J : GrothendieckTopology AlgebraicGeometry.Scheme.{u}) [J.Subcanonical]
 
 /-- The presheaf attached to a descent datum is a sheaf on `(Sch/S)_J`. -/
 theorem isSheaf_toPresheaf (D : DescentData f) :
@@ -596,7 +598,7 @@ instance faithful_toPresheafFunctor : (toPresheafFunctor f).Faithful where
 
 section Covering
 
-variable {J : GrothendieckTopology Scheme.{u}} (hf : Sieve.ofArrows X f ∈ J S)
+variable {J : GrothendieckTopology AlgebraicGeometry.Scheme.{u}} (hf : Sieve.ofArrows X f ∈ J S)
 include hf
 
 /-- The fibre products `T ×_S X i` cover `T` in `(Sch/S)_J`. -/
@@ -627,7 +629,7 @@ end Covering
 
 section Full
 
-variable {J : GrothendieckTopology Scheme.{u}} [J.Subcanonical] (hf : Sieve.ofArrows X f ∈ J S)
+variable {J : GrothendieckTopology AlgebraicGeometry.Scheme.{u}} [J.Subcanonical] (hf : Sieve.ofArrows X f ∈ J S)
 include hf
 
 /-- The functor from descent data to presheaves is full. -/
@@ -700,7 +702,7 @@ lemma canMapComp_comm {T Z : Over S}
 
 section Canonical
 
-variable {J : GrothendieckTopology Scheme.{u}} [J.Subcanonical] (hf : Sieve.ofArrows X f ∈ J S)
+variable {J : GrothendieckTopology AlgebraicGeometry.Scheme.{u}} [J.Subcanonical] (hf : Sieve.ofArrows X f ∈ J S)
 include hf
 
 /-- Morphisms of schemes over `S` are determined by their base changes to the members of a
@@ -775,7 +777,7 @@ def sect : P.obj (op ((Over.map (f i)).obj R.obj)) := (R.rep.homEquiv (𝟙 _)).
 
 lemma homEquiv_apply {V : Over S} (v : V ⟶ (Over.map (f i)).obj R.obj) :
     R.rep.homEquiv v = (v ≫ structureMap (f i) R.obj, P.map v.op R.sect) := by
-  rw [Functor.RepresentableBy.prod_homEquiv_eq, R.rep_fst]
+  rw [CategoryTheory.Functor.RepresentableBy.prod_homEquiv_eq, R.rep_fst]
   rfl
 
 lemma hom_ext {V : Over S} {v w : V ⟶ (Over.map (f i)).obj R.obj}
@@ -824,7 +826,7 @@ def ofRepresentableBy {Z : Over S}
   obj := Over.mk (r.homEquiv (𝟙 Z)).1.left
   rep := r.ofIsoObj (isoObjOfRepresentableBy r)
   rep_fst := by
-    have h := congrArg Prod.fst (r.prod_homEquiv_eq (isoObjOfRepresentableBy r).hom)
+    have h := congrArg Prod.fst ((CategoryTheory.Functor.RepresentableBy.prod_homEquiv_eq r (isoObjOfRepresentableBy r).hom))
     refine (congrArg (fun u ↦ (r.homEquiv u).1) (Category.id_comp _)).trans (h.trans ?_)
     exact Over.OverMorphism.ext (by simp [isoObjOfRepresentableBy])
 
@@ -911,10 +913,10 @@ abbrev descentDatum : DescentData f where
   obj i := (R i).obj
   gluing i j := Over.isoMk (glIso R i j) (by apply prod.hom_ext <;> simp [glIso])
   cocycle i j k := by
-    change prod.map (gl R i j) (𝟙 _) ≫ prodMapLastTwo (gl R j k) = prodMapFirstThird (gl R i k)
+    change prod.map (gl R i j) (𝟙 _) ≫ CategoryTheory.Limits.prodMapLastTwo (gl R j k) = CategoryTheory.Limits.prodMapFirstThird (gl R i k)
     apply prod.hom_ext
-    · apply prod.hom_ext <;> simp [prodMapLastTwo, prodMapFirstThird]
-    · apply (R k).hom_ext <;> simp [prodMapLastTwo, prodMapFirstThird]
+    · apply prod.hom_ext <;> simp [CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird]
+    · apply (R k).hom_ext <;> simp [CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird]
 
 /-- The morphism of descent data attached to a section of `P` over `T`. -/
 def toHom (T : Over S) (x : P.obj (op T)) :
@@ -949,7 +951,7 @@ lemma toHom_naturality {T T' : Over S} (g : T' ⟶ T) (x : P.obj (op T)) :
   · rw [LocalRep.comp_lift, LocalRep.map_lift_sect, LocalRep.map_lift_sect,
       map_componentMap_map_original_apply]
 
-variable {J : GrothendieckTopology Scheme.{u}} (hf : Sieve.ofArrows X f ∈ J S)
+variable {J : GrothendieckTopology AlgebraicGeometry.Scheme.{u}} (hf : Sieve.ofArrows X f ∈ J S)
 include hf
 
 lemma toHom_bijective (hP : Presieve.IsSheaf (J.over S) P) (T : Over S) :
@@ -1003,12 +1005,12 @@ end EssSurj
 /-! ### The equivalence -/
 
 /-- The sheaves `F` on `(Sch/S)_J` such that every product `h_{X i} × F` is representable. -/
-def sheavesLocallyRepresentable (J : GrothendieckTopology Scheme.{u}) (f : ∀ i, X i ⟶ S) :
+def sheavesLocallyRepresentable (J : GrothendieckTopology AlgebraicGeometry.Scheme.{u}) (f : ∀ i, X i ⟶ S) :
     ObjectProperty (Sheaf (J.over S) (Type u)) :=
   fun F ↦ ∀ i, (yoneda.obj (Over.mk (f i)) ⨯ F.obj).IsRepresentable
 
 /-- The functor from descent data to sheaves, sending `D` to `T ↦ Hom(can T, D)`. -/
-def toSheaf (J : GrothendieckTopology Scheme.{u}) [J.Subcanonical] (f : ∀ i, X i ⟶ S) :
+def toSheaf (J : GrothendieckTopology AlgebraicGeometry.Scheme.{u}) [J.Subcanonical] (f : ∀ i, X i ⟶ S) :
     DescentData f ⥤ (sheavesLocallyRepresentable J f).FullSubcategory :=
   (sheavesLocallyRepresentable J f).lift
     (ObjectProperty.lift (Presheaf.IsSheaf (J.over S) (A := Type u)) (toPresheafFunctor f)
@@ -1016,7 +1018,7 @@ def toSheaf (J : GrothendieckTopology Scheme.{u}) [J.Subcanonical] (f : ∀ i, X
     fun D i ↦
       ((D.representableBy i).ofIso (FunctorToTypes.binaryProductIso _ _).symm).isRepresentable
 
-variable {J : GrothendieckTopology Scheme.{u}} [J.Subcanonical]
+variable {J : GrothendieckTopology AlgebraicGeometry.Scheme.{u}} [J.Subcanonical]
 
 instance : (toSheaf J f).Faithful where
   map_injective h := (toPresheafFunctor f).map_injective (congrArg (fun φ ↦ φ.hom.hom) h)
@@ -1046,8 +1048,8 @@ namespace DescentData
 
 open CanonicalDatum
 
-variable {ι : Type u} {X : ι → Scheme.{u}} {f : ∀ i, X i ⟶ S}
-  {J : GrothendieckTopology Scheme.{u}} [J.Subcanonical] (hf : Sieve.ofArrows X f ∈ J S)
+variable {ι : Type u} {X : ι → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ S}
+  {J : GrothendieckTopology AlgebraicGeometry.Scheme.{u}} [J.Subcanonical] (hf : Sieve.ofArrows X f ∈ J S)
 
 /-- **Stacks 02W5.** Let `J` be a subcanonical topology on the category of schemes (for instance
 the Zariski, étale, smooth, syntomic or fppf topology), let `S` be a scheme and let
@@ -1130,3 +1132,4 @@ theorem isRepresentable_iff_isFamilyEffective_sheafEquivalence_inverse
 end DescentData
 
 end AlgebraicGeometry
+end Stacks

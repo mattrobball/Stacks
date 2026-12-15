@@ -13,23 +13,25 @@ exactness up to refinements and the extension step it yields (`exists_comp_eq_of
 and its two instances along a filtered resolution (`exists_comp_evalD_eq_of_*`).
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u
 
-open CategoryTheory Limits Opposite HomologicalComplex
+open _root_.CategoryTheory Limits Opposite _root_.HomologicalComplex
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 
 
 section FilteredTermwiseSplit
 
-open CategoryTheory Limits Opposite CategoryTheory.FilteredObject
+open _root_.CategoryTheory Limits Opposite _root_.CategoryTheory.FilteredObject
 
 namespace CochainComplex.FilteredInjective.TermwiseSplit
+open scoped _root_.CochainComplex
 
 open CochainComplex.FilteredInjective.Degreewise
-open CochainComplex.FilteredInjective.Resolution (filtrationOfSteps homFromDegreeZero
+open _root_.Stacks.CochainComplex.FilteredInjective.Resolution (filtrationOfSteps homFromDegreeZero
   homFromDegreeZero_f_zero homFromDegreeZero_f_of_ne)
 
 attribute [local simp] evalFil_ι_app homFromDegreeZero_f_zero homFromDegreeZero_f_of_ne
@@ -55,11 +57,11 @@ private lemma forall_of_forall_ge_of_succ {P : ℤ → Prop} {r : ℤ} (hbase : 
 isomorphism: it is a monomorphism, being a morphism of subobjects of `X`, and its cokernel is the
 graded piece. -/
 private lemma isIso_diagram_map_of_isZero_gradedPiece {K : FilteredObject 𝒜 ℤᵒᵖ} {p : ℤ}
-    (h : IsZero ((gr p).obj K)) :
+    (h : IsZero ((CategoryTheory.FilteredObject.gr p).obj K)) :
     IsIso (K.filtration.diagram.map (homOfLE (Int.le_add_one le_rfl) : (p : ℤ) ⟶ p + 1).op) := by
   have hmono : Mono (K.filtration.diagram.map
       (homOfLE (Int.le_add_one le_rfl) : (p : ℤ) ⟶ p + 1).op) :=
-    mono_of_mono_fac (Filtration.diagram_map_comp_ι_app K.filtration _)
+    mono_of_mono_fac (CategoryTheory.Filtration.diagram_map_comp_ι_app K.filtration _)
   have hepi : Epi (K.filtration.diagram.map
       (homOfLE (Int.le_add_one le_rfl) : (p : ℤ) ⟶ p + 1).op) :=
     (Preadditive.epi_iff_isZero_cokernel _).mpr h
@@ -67,7 +69,7 @@ private lemma isIso_diagram_map_of_isZero_gradedPiece {K : FilteredObject 𝒜 �
 
 /-- A filtration with vanishing graded pieces which vanishes at `q` vanishes at every `p ≤ q`. -/
 private lemma isZero_obj_of_isZero_gradedPiece {K : FilteredObject 𝒜 ℤᵒᵖ}
-    (h : ∀ p : ℤ, IsZero ((gr p).obj K)) {q : ℤ}
+    (h : ∀ p : ℤ, IsZero ((CategoryTheory.FilteredObject.gr p).obj K)) {q : ℤ}
     (hq : IsZero (K.filtration.obj (op q))) {p : ℤ} (hpq : p ≤ q) :
     IsZero (K.filtration.obj (op p)) := by
   refine forall_of_forall_ge_of_succ (P := fun x => x ≤ q → IsZero (K.filtration.obj (op x)))
@@ -81,14 +83,14 @@ private lemma isZero_obj_of_isZero_gradedPiece {K : FilteredObject 𝒜 ℤᵒ�
 /-- A filtered object with finite filtration all of whose graded pieces vanish is zero: the
 filtration is constant, and it both vanishes and is exhausted. -/
 private lemma isZero_of_isFinite_of_forall_isZero_gradedPiece {K : FilteredObject 𝒜 ℤᵒᵖ}
-    (hK : K.filtration.IsFinite) (h : ∀ p : ℤ, IsZero ((gr p).obj K)) :
+    (hK : (CategoryTheory.Filtration.IsFinite K.filtration)) (h : ∀ p : ℤ, IsZero ((CategoryTheory.FilteredObject.gr p).obj K)) :
     IsZero K.X := by
   obtain ⟨r, hr⟩ := hK.exists_isIso_ι
   obtain ⟨q, hq⟩ := hK.exists_isZero_obj
   have h1 : IsZero (K.filtration.obj (op (min r q))) :=
     isZero_obj_of_isZero_gradedPiece h hq (min_le_right r q)
   have h2 : IsIso (K.filtration.ι.app (op (min r q))) :=
-    Filtration.isIso_ι_app_of_le K.filtration (min_le_left r q) hr
+    CategoryTheory.Filtration.isIso_ι_app_of_le K.filtration (min_le_left r q) hr
   exact h1.of_iso (asIso (K.filtration.ι.app (op (min r q)))).symm
 
 /-! ### The three steps -/
@@ -99,13 +101,13 @@ steps. -/
 private lemma gradedPiece_map_comp_map_eq_zero
     {A B C : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ} (α : A ⟶ B) (β : B ⟶ C)
     (hcomp : α.hom ≫ β.hom = 0) (p : ℤ) :
-    (gr p).map α ≫
-      (gr p).map β = 0 := by
+    (CategoryTheory.FilteredObject.gr p).map α ≫
+      (CategoryTheory.FilteredObject.gr p).map β = 0 := by
   have hz : ∀ q : ℤᵒᵖ, (α ≫ β).natTrans.app q = 0 := fun q =>
     zero_of_comp_mono (C.filtration.ι.app q) (by simp [hcomp])
   rw [← Functor.map_comp]
   apply coequalizer.hom_ext
-  simp only [grMap_map, cokernel.π_desc, hz, zero_comp]
+  simp only [CategoryTheory.FilteredObject.grMap_map, cokernel.π_desc, hz, zero_comp]
   exact comp_zero.symm
 
 /-- The graded pieces of the middle term of a short exact sequence of `Fil^f(𝒜)` whose outer terms
@@ -114,17 +116,17 @@ and `gr^p(C^n) = 0`. -/
 private lemma isZero_gradedPiece_eval {A B C : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ}
     [A.X.IsStrictlyGE 0] [A.X.IsStrictlyLE 0] [C.X.IsStrictlyGE 0] [C.X.IsStrictlyLE 0]
     (α : A ⟶ B) (β : B ⟶ C)
-    (hgr : ∀ (p : ℤ) (h : (gr p).map α ≫
-        (gr p).map β = 0),
+    (hgr : ∀ (p : ℤ) (h : (CategoryTheory.FilteredObject.gr p).map α ≫
+        (CategoryTheory.FilteredObject.gr p).map β = 0),
       (ShortComplex.mk _ _ h).ShortExact)
     (hcomp : α.hom ≫ β.hom = 0)
-    (p n : ℤ) (hn : n ≠ 0) : IsZero ((gr p).obj (evalFil B n)) := by
+    (p n : ℤ) (hn : n ≠ 0) : IsZero ((CategoryTheory.FilteredObject.gr p).obj (evalFil B n)) := by
   have hiso : ∀ K : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ,
-      ((gr p).obj K).X n ≅ (gr p).obj (evalFil K n) :=
+      ((CategoryTheory.FilteredObject.gr p).obj K).X n ≅ (CategoryTheory.FilteredObject.gr p).obj (evalFil K n) :=
     fun K => PreservesCokernel.iso (HomologicalComplex.eval 𝒜 (ComplexShape.up ℤ) n)
       (K.filtration.diagram.map (homOfLE (Int.le_add_one le_rfl) : (p : ℤ) ⟶ p + 1).op)
   have hzeroX : ∀ K : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ, IsZero (K.X.X n) →
-      IsZero (((gr p).obj K).X n) := by
+      IsZero (((CategoryTheory.FilteredObject.gr p).obj K).X n) := by
     intro K hK
     have hsub : IsZero ((evalFil K n).filtration.obj (op p)) :=
       IsZero.of_mono ((evalFil K n).filtration.ι.app (op p)) hK
@@ -150,8 +152,8 @@ degree `0` is concentrated in degree `0`. -/
 lemma isZero_X_of_ne_zero {A B C : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ}
     [A.X.IsStrictlyGE 0] [A.X.IsStrictlyLE 0] [C.X.IsStrictlyGE 0] [C.X.IsStrictlyLE 0]
     (α : A ⟶ B) (β : B ⟶ C)
-    (hgr : ∀ (p : ℤ) (h : (gr p).map α ≫
-        (gr p).map β = 0),
+    (hgr : ∀ (p : ℤ) (h : (CategoryTheory.FilteredObject.gr p).map α ≫
+        (CategoryTheory.FilteredObject.gr p).map β = 0),
       (ShortComplex.mk _ _ h).ShortExact)
     (hB : ∀ n : ℤ, ∃ p q : ℤ, IsIso ((B.filtration.ι.app (op p)).f n) ∧
       IsZero ((B.filtration.obj (op q)).X n))
@@ -229,7 +231,7 @@ private noncomputable def grSeqMap {K L : FilteredObject 𝒜 ℤᵒᵖ} (f : K 
 private lemma isZero_obj_of_ge {K : FilteredObject 𝒜 ℤᵒᵖ} {p q : ℤ} (hpq : p ≤ q)
     (h : IsZero (K.filtration.obj (op p))) : IsZero (K.filtration.obj (op q)) := by
   have : Mono (K.filtration.diagram.map (homOfLE hpq).op) :=
-    mono_of_mono_fac (Filtration.diagram_map_comp_ι_app K.filtration (homOfLE hpq).op)
+    mono_of_mono_fac (CategoryTheory.Filtration.diagram_map_comp_ι_app K.filtration (homOfLE hpq).op)
   exact IsZero.of_mono (K.filtration.diagram.map (homOfLE hpq).op) h
 
 /-- The components of a composite of morphisms of filtered objects on the filtration steps compose
@@ -376,8 +378,8 @@ private lemma exact_grMap_evalFunctor_map {A B C : FilteredObject (CochainComple
 strict monomorphism, in each degree of the underlying complexes. -/
 theorem isStrictHom_evalFunctor_map_of_shortExact_gradedPiece
     {A B C : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ} (α : A ⟶ B) (β : B ⟶ C)
-    (hgr : ∀ (p : ℤ) (h : (gr p).map α ≫
-        (gr p).map β = 0),
+    (hgr : ∀ (p : ℤ) (h : (CategoryTheory.FilteredObject.gr p).map α ≫
+        (CategoryTheory.FilteredObject.gr p).map β = 0),
       (ShortComplex.mk _ _ h).ShortExact)
     (hcomp : α.hom ≫ β.hom = 0)
     (hA : ∀ n : ℤ, ∃ p q : ℤ, IsIso ((A.filtration.ι.app (op p)).f n) ∧
@@ -395,8 +397,8 @@ cokernel of the first in `Fil(𝒜)`, in each degree of the underlying complexes
 `B^n` killing `A^n` factors uniquely through `C^n`. -/
 theorem existsUnique_comp_eq_of_shortExact_gradedPiece
     {A B C : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ} (α : A ⟶ B) (β : B ⟶ C)
-    (hgr : ∀ (p : ℤ) (h : (gr p).map α ≫
-        (gr p).map β = 0),
+    (hgr : ∀ (p : ℤ) (h : (CategoryTheory.FilteredObject.gr p).map α ≫
+        (CategoryTheory.FilteredObject.gr p).map β = 0),
       (ShortComplex.mk _ _ h).ShortExact)
     (hcomp : α.hom ≫ β.hom = 0)
     (hA : ∀ n : ℤ, ∃ p q : ℤ, IsIso ((A.filtration.ι.app (op p)).f n) ∧
@@ -434,11 +436,11 @@ theorem existsUnique_comp_eq_of_shortExact_gradedPiece
     exact_natTrans_app_of_exact_grMap _ _ hfg hgrmap (r := qB) hqB
   -- at an index where all three filtrations are exhausted, this is the ambient exactness
   have hiA : IsIso ((evalFil A n).filtration.ι.app (op (min pA (min pB pC)))) :=
-    Filtration.isIso_ι_app_of_le (evalFil A n).filtration (min_le_left _ _) hpA
+    CategoryTheory.Filtration.isIso_ι_app_of_le (evalFil A n).filtration (min_le_left _ _) hpA
   have hiB : IsIso ((evalFil B n).filtration.ι.app (op (min pA (min pB pC)))) :=
-    (evalFil B n).filtration.isIso_ι_app_of_le ((min_le_right _ _).trans (min_le_left _ _)) hpB
+    (CategoryTheory.Filtration.isIso_ι_app_of_le (evalFil B n).filtration ((min_le_right _ _).trans (min_le_left _ _)) hpB)
   have hiC : IsIso ((evalFil C n).filtration.ι.app (op (min pA (min pB pC)))) :=
-    (evalFil C n).filtration.isIso_ι_app_of_le ((min_le_right _ _).trans (min_le_right _ _)) hpC
+    (CategoryTheory.Filtration.isIso_ι_app_of_le (evalFil C n).filtration ((min_le_right _ _).trans (min_le_right _ _)) hpC)
   have hexact : (ShortComplex.mk ((evalFunctor n).map α).hom
       ((evalFunctor n).map β).hom hfg).Exact :=
     exact_hom_of_exact_natTrans_app _ _ hfg hiA hiB hiC (hexactp _)
@@ -540,7 +542,7 @@ private lemma refinesIntoMod_filtration {Z Y Y' : FilteredObject 𝒜 ℤᵒᵖ}
   | zero =>
       intro q hq W x y _
       have hiso : IsIso (Y.filtration.ι.app (op q)) :=
-        Filtration.isIso_ι_app_of_le Y.filtration (by simpa using hq) hr
+        CategoryTheory.Filtration.isIso_ι_app_of_le Y.filtration (by simpa using hq) hr
       exact ⟨W, 𝟙 W, inferInstance, x ≫ inv (Y.filtration.ι.app (op q)), 0, by simp⟩
   | succ k ih =>
       intro q hq W x y hxy
@@ -613,8 +615,8 @@ filtration by construction, and [Stacks, Tag 05TR] extends `φ` along it. -/
 private theorem exists_comp_eq_of_comp_eq_zero {Z Y Y' X : FilteredObject 𝒜 ℤᵒᵖ} (g : Z ⟶ Y)
     (d : Y ⟶ Y') (hgd : (g ≫ d).hom = 0)
     (hex : ∀ (q : ℤ) (w : grMap g q ≫ grMap d q = 0), (ShortComplex.mk _ _ w).Exact)
-    {r : ℤ} (hr : IsIso (Y.filtration.ι.app (op r))) (hXfin : X.filtration.IsFinite)
-    (hXinj : ∀ p : ℤ, Injective ((gr p).obj X)) (φ : Y ⟶ X)
+    {r : ℤ} (hr : IsIso (Y.filtration.ι.app (op r))) (hXfin : (CategoryTheory.Filtration.IsFinite X.filtration))
+    (hXinj : ∀ p : ℤ, Injective ((CategoryTheory.FilteredObject.gr p).obj X)) (φ : Y ⟶ X)
     (hφ : (g ≫ φ).hom = 0) : ∃ ψ : Y' ⟶ X, d ≫ ψ = φ := by
   have hφ' : g.hom ≫ φ.hom = 0 := hφ
   have hdesc : ∀ i : ℤᵒᵖ, ∃ t : (preimageFil d).filtration.obj i ⟶ X.filtration.obj i,
@@ -641,7 +643,7 @@ private theorem exists_comp_eq_of_comp_eq_zero {Z Y Y' X : FilteredObject 𝒜 �
         ]
     exact ⟨_, (ShortComplex.exact_cokernel (X.filtration.ι.app (op q))).lift_f _ hker⟩
   have := isStrictHom_preimageFilD d
-  obtain ⟨ψ, hψ⟩ := factors_of_isFilteredInjective
+  obtain ⟨ψ, hψ⟩ := CategoryTheory.FilteredObject.factors_of_isFilteredInjective
     (FilteredObject.homMk (F := preimageFil d) (G := X) φ.hom (fun i => (hdesc i).choose)
       (fun i => (hdesc i).choose_spec)) (preimageFilD d) ⟨hXfin, hXinj⟩
   refine ⟨ψ, FilteredObject.hom_ext ?_⟩
@@ -740,8 +742,8 @@ theorem exists_comp_evalD_eq_of_map_comp_eq_zero
       IsZero ((C.filtration.obj (op q)).X n))
     (hJfin : ∀ n : ℤ, ∃ p q : ℤ, IsIso ((J.filtration.ι.app (op p)).f n) ∧
       IsZero ((J.filtration.obj (op q)).X n))
-    {X : FilteredObject 𝒜 ℤᵒᵖ} (hXfin : X.filtration.IsFinite)
-    (hXinj : ∀ p : ℤ, Injective ((gr p).obj X))
+    {X : FilteredObject 𝒜 ℤᵒᵖ} (hXfin : (CategoryTheory.Filtration.IsFinite X.filtration))
+    (hXinj : ∀ p : ℤ, Injective ((CategoryTheory.FilteredObject.gr p).obj X))
     (φ : evalFil J 0 ⟶ X) (hφ : ((evalFunctor 0).map c ≫ φ).hom = 0) :
     ∃ ψ : evalFil J ((0 : ℤ) + 1) ⟶ X, evalD J 0 ≫ ψ = φ := by
   obtain ⟨pJ, -, hpJ, -⟩ := hJfin 0
@@ -763,8 +765,8 @@ theorem exists_comp_evalD_eq_of_evalD_comp_eq_zero
       IsZero ((C.filtration.obj (op q)).X n))
     (hJfin : ∀ n : ℤ, ∃ p q : ℤ, IsIso ((J.filtration.ι.app (op p)).f n) ∧
       IsZero ((J.filtration.obj (op q)).X n))
-    {X : FilteredObject 𝒜 ℤᵒᵖ} (hXfin : X.filtration.IsFinite)
-    (hXinj : ∀ p : ℤ, Injective ((gr p).obj X))
+    {X : FilteredObject 𝒜 ℤᵒᵖ} (hXfin : (CategoryTheory.Filtration.IsFinite X.filtration))
+    (hXinj : ∀ p : ℤ, Injective ((CategoryTheory.FilteredObject.gr p).obj X))
     (n : ℤ) (hn : 0 ≤ n) (φ : evalFil J (n + 1) ⟶ X) (hφ : (evalD J n ≫ φ).hom = 0) :
     ∃ ψ : evalFil J (n + 1 + 1) ⟶ X, evalD J (n + 1) ≫ ψ = φ := by
   obtain ⟨pJ, -, hpJ, -⟩ := hJfin (n + 1)
@@ -781,3 +783,4 @@ end CochainComplex.FilteredInjective.TermwiseSplit
 end FilteredTermwiseSplit
 
 end
+end Stacks

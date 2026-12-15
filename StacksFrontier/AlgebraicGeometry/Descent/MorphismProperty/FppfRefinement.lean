@@ -41,15 +41,17 @@ standard fppf covering and reduces the statement to its ring-theoretic counterpa
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Flat
 
-open TensorProduct
+open _root_.TensorProduct
 
 universe u₁ u₂ u₃
 
@@ -110,15 +112,15 @@ private theorem pure_of_faithfullyFlat_factor
 consisting of `f` is refined by an fppf covering of `Y`, then `g` is flat. -/
 @[stacks 06NB "flat"]
 theorem flat_of_comp_of_fppf_refinement
-    {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) [Flat (f ≫ g)]
-    (h : ∃ 𝒰 : Y.Cover.{v} Scheme.fppfPrecoverage,
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) [AlgebraicGeometry.Flat (f ≫ g)]
+    (h : ∃ 𝒰 : Y.Cover.{v} AlgebraicGeometry.Scheme.fppfPrecoverage,
       Nonempty (𝒰.toPreZeroHypercover.Hom (PreZeroHypercover.singleton f))) :
-    Flat g := by
-  rw [Flat.iff_flat_stalkMap]
+    AlgebraicGeometry.Flat g := by
+  rw [AlgebraicGeometry.Flat.iff_flat_stalkMap]
   intro y
   obtain ⟨𝒰, ⟨φ⟩⟩ := h
-  have hdata := (Scheme.presieve₀_mem_precoverage_iff 𝒰.toPreZeroHypercover).mp
-    (by simpa [Scheme.fppfPrecoverage] using 𝒰.mem₀)
+  have hdata := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff 𝒰.toPreZeroHypercover).mp
+    (by simpa [AlgebraicGeometry.Scheme.fppfPrecoverage] using 𝒰.mem₀)
   obtain ⟨i, x, hxy⟩ := hdata.1 y
   let k : 𝒰.X i ⟶ X := φ.h₀ i
   have hfy : f (k x) = y :=
@@ -140,10 +142,10 @@ theorem flat_of_comp_of_fppf_refinement
   let σ : B →+* D := (e.hom ≫ (𝒰.f i).stalkMap x).hom
   have hcomp : δ = β.comp α := by
     dsimp [δ, β, α]
-    simp only [Scheme.Hom.stalkMap_comp, CommRingCat.hom_comp]
+    simp only [AlgebraicGeometry.Scheme.Hom.stalkMap_comp, CommRingCat.hom_comp]
   have hfactor : σ = ρ.comp β := by
-    have hs := Scheme.Hom.stalkMap_congr_hom (k ≫ f) (𝒰.f i) (φ.w₀ i) x
-    rw [Scheme.Hom.stalkMap_comp] at hs
+    have hs := AlgebraicGeometry.Scheme.Hom.stalkMap_congr_hom (k ≫ f) (𝒰.f i) (φ.w₀ i) x
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp] at hs
     change (e.hom ≫ (𝒰.f i).stalkMap x).hom = _
     exact congrArg CommRingCat.Hom.hom hs.symm
   let _ : Algebra C B := α.toAlgebra
@@ -153,12 +155,12 @@ theorem flat_of_comp_of_fppf_refinement
   let _ : Algebra B D := σ.toAlgebra
   have hscalarC : IsScalarTower C B A := .of_algebraMap_eq (RingHom.congr_fun hcomp)
   have hscalarB : IsScalarTower B A D := .of_algebraMap_eq (RingHom.congr_fun hfactor)
-  have : Module.Flat C A := RingHom.flat_algebraMap_iff.mp (Flat.stalkMap (f ≫ g) (k x))
+  have : Module.Flat C A := RingHom.flat_algebraMap_iff.mp (AlgebraicGeometry.Flat.stalkMap (f ≫ g) (k x))
   have hflatσ : σ.Flat := by
-    have : Flat (𝒰.f i) := (hdata.2 i).1
+    have : AlgebraicGeometry.Flat (𝒰.f i) := (hdata.2 i).1
     change ((𝒰.f i).stalkMap x).hom.comp e.hom.hom |>.Flat
     exact (RingHom.Flat.comp_iff_of_bijective_right
-      ((ConcreteCategory.isIso_iff_bijective _).mp inferInstance)).mpr (Flat.stalkMap (𝒰.f i) x)
+      ((ConcreteCategory.isIso_iff_bijective _).mp inferInstance)).mpr (AlgebraicGeometry.Flat.stalkMap (𝒰.f i) x)
   have : Module.Flat B D := RingHom.flat_algebraMap_iff.mp hflatσ
   have : IsLocalHom (algebraMap B D) :=
     inferInstanceAs (IsLocalHom (e.hom ≫ (𝒰.f i).stalkMap x).hom)
@@ -173,7 +175,7 @@ theorem flat_of_comp_of_fppf_refinement
 end Flat
 
 /-- Every point `y` of `Y` lies in an affine open mapping into an affine open of `Z`. -/
-private theorem exists_affineOpens_le_preimage {Y Z : Scheme.{u}} (g : Y ⟶ Z) (y : Y) :
+private theorem exists_affineOpens_le_preimage {Y Z : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ Z) (y : Y) :
     ∃ (W : Z.affineOpens) (V : Y.affineOpens), y ∈ V.val ∧ V.val ≤ g ⁻¹ᵁ W.val := by
   obtain ⟨W, hW, hyW, -⟩ := TopologicalSpace.Opens.isBasis_iff_nbhd.mp Z.isBasis_affineOpens
     (show g y ∈ (⊤ : Z.Opens) from Set.mem_univ _)
@@ -182,24 +184,24 @@ private theorem exists_affineOpens_le_preimage {Y Z : Scheme.{u}} (g : Y ⟶ Z) 
   exact ⟨⟨W, hW⟩, ⟨V, hV⟩, hyV, hVW⟩
 
 /-- The ring map of `appTop` of `resLE` of a composite factors through the `resLE`s. -/
-private theorem resLE_comp_appTop_hom_apply {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+private theorem resLE_comp_appTop_hom_apply {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     {U : X.Opens} {V : Y.Opens} {W : Z.Opens} (hU : U ≤ f ⁻¹ᵁ V) (e : V ≤ g ⁻¹ᵁ W)
     (hUW : U ≤ (f ≫ g) ⁻¹ᵁ W) (x : Γ(W.toScheme, ⊤)) :
     ((f ≫ g).resLE W U hUW).appTop.hom x =
       (f.resLE V U hU).appTop.hom ((g.resLE W V e).appTop.hom x) := by
-  rw [← Scheme.Hom.resLE_comp_resLE f hU g e]
-  simp only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.resLE_comp_resLE f hU g e]
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.comp_apply]
 
 /-- **Stacks Project, Tag 06NB (locally finite type).** If `f ≫ g` is locally of finite type
 and the singleton family consisting of `f` is refined by an fppf covering of `Y`, then `g` is
 locally of finite type. -/
 @[stacks 06NB "locally_finite_type"]
 theorem locallyOfFiniteType_of_comp_of_fppf_refinement
-    {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) [LocallyOfFiniteType (f ≫ g)]
-    (h : ∃ 𝒰 : Y.Cover.{v} Scheme.fppfPrecoverage,
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) [AlgebraicGeometry.LocallyOfFiniteType (f ≫ g)]
+    (h : ∃ 𝒰 : Y.Cover.{v} AlgebraicGeometry.Scheme.fppfPrecoverage,
       Nonempty (𝒰.toPreZeroHypercover.Hom (PreZeroHypercover.singleton f))) :
-    LocallyOfFiniteType g := by
-  rw [HasRingHomProperty.iff_exists_appLE (P := @LocallyOfFiniteType)
+    AlgebraicGeometry.LocallyOfFiniteType g := by
+  rw [AlgebraicGeometry.HasRingHomProperty.iff_exists_appLE (P := @AlgebraicGeometry.LocallyOfFiniteType)
     (RingHom.finiteType_stableUnderComposition.stableUnderCompositionWithLocalizationAway
       RingHom.finiteType_holdsForLocalizationAway).left]
   intro y
@@ -207,25 +209,25 @@ theorem locallyOfFiniteType_of_comp_of_fppf_refinement
   let q : V'.val.toScheme ⟶ W'.val.toScheme := g.resLE W'.val V'.val hVW
   obtain ⟨n, U, hU, T, t, hstd, hcompTop, hflat, hpres⟩ :=
     exists_standardFppfCovering_through_affineOpens f h V'
-  have _ : IsAffine V'.val.toScheme := V'.property
-  have _ : IsAffine W'.val.toScheme := W'.property
+  have _ : AlgebraicGeometry.IsAffine V'.val.toScheme := V'.property
+  have _ : AlgebraicGeometry.IsAffine W'.val.toScheme := W'.property
   have hUW (i : Fin n) : (U i).val ≤ (f ≫ g) ⁻¹ᵁ W'.val := fun _ hx ↦ hVW (hU i hx)
   have hsourceFT (i : Fin n) :
       ((f ≫ g).resLE W'.val (U i).val (hUW i)).appTop.hom.FiniteType := by
-    have _ : IsAffine (U i).val.toScheme := (U i).property
-    exact HasRingHomProperty.appTop (P := @LocallyOfFiniteType) _ inferInstance
+    have _ : AlgebraicGeometry.IsAffine (U i).val.toScheme := (U i).property
+    exact AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.LocallyOfFiniteType) _ inferInstance
   have htiFT (i : Fin n) : (t i).appTop.hom.FiniteType := by
     have hcomp : ((t i).appTop.hom.comp
         (f.resLE V'.val (U i).val (hU i)).appTop.hom).FiniteType := by
       rw [← hcompTop i]
       let c := t i ≫ f.resLE V'.val (U i).val (hU i)
-      have _ : IsAffine (T i) := hstd.affine_source i
-      have : LocallyOfFinitePresentation c := (hstd.finite_presentation i).1
+      have _ : AlgebraicGeometry.IsAffine (T i) := hstd.affine_source i
+      have : AlgebraicGeometry.LocallyOfFinitePresentation c := (hstd.finite_presentation i).1
       exact RingHom.FiniteType.of_finitePresentation c.finitePresentation_appTop
     exact RingHom.FiniteType.of_comp_finiteType hcomp
   have hcomponentFT (i : Fin n) :
       ((t i ≫ (f ≫ g).resLE W'.val (U i).val (hUW i)).appTop.hom).FiniteType := by
-    simpa only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using (htiFT i).comp (hsourceFT i)
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using (htiFT i).comp (hsourceFT i)
   have hcomm :
       RingHom.pi (fun i => (t i ≫ (f ≫ g).resLE W'.val (U i).val (hUW i)).appTop.hom) =
       (RingHom.pi (fun i => (t i ≫ f.resLE V'.val (U i).val (hU i)).appTop.hom)).comp
@@ -233,10 +235,10 @@ theorem locallyOfFiniteType_of_comp_of_fppf_refinement
     ext x i
     change ((t i ≫ (f ≫ g).resLE W'.val (U i).val (hUW i)).appTop.hom) x =
       ((t i ≫ f.resLE V'.val (U i).val (hU i)).appTop.hom) ((q.appTop.hom) x)
-    simp only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.comp_apply]
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.comp_apply]
     exact congrArg _ (resLE_comp_appTop_hom_apply f g (hU i) hVW (hUW i) x)
   exact ⟨W', V', hyV, hVW,
-    (RingHom.finiteType_respectsIso.arrow_mk_iso_iff (arrowResLEAppIso g W'.val V'.val hVW)).mp
+    (RingHom.finiteType_respectsIso.arrow_mk_iso_iff (AlgebraicGeometry.arrowResLEAppIso g W'.val V'.val hVW)).mp
       (RingHom.finiteType_of_comp_of_faithfullyFlat_of_finitePresentation
         (hcomm ▸ RingHom.FiniteType.pi _ hcomponentFT) hflat hpres)⟩
 
@@ -245,12 +247,12 @@ finite presentation and the singleton family consisting of `f` is refined by an 
 of `Y`, then `g` is locally of finite presentation. -/
 @[stacks 06NB "locally_finite_presentation"]
 theorem locallyOfFinitePresentation_of_comp_of_fppf_refinement
-    {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) [LocallyOfFinitePresentation (f ≫ g)]
-    (h : ∃ 𝒰 : Y.Cover.{v} Scheme.fppfPrecoverage,
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) [AlgebraicGeometry.LocallyOfFinitePresentation (f ≫ g)]
+    (h : ∃ 𝒰 : Y.Cover.{v} AlgebraicGeometry.Scheme.fppfPrecoverage,
       Nonempty (𝒰.toPreZeroHypercover.Hom (PreZeroHypercover.singleton f))) :
-    LocallyOfFinitePresentation g := by
-  rw [HasRingHomProperty.iff_exists_appLE
-    (P := @LocallyOfFinitePresentation)
+    AlgebraicGeometry.LocallyOfFinitePresentation g := by
+  rw [AlgebraicGeometry.HasRingHomProperty.iff_exists_appLE
+    (P := @AlgebraicGeometry.LocallyOfFinitePresentation)
     ((RingHom.finitePresentation_stableUnderComposition.stableUnderCompositionWithLocalizationAway
       RingHom.finitePresentation_holdsForLocalizationAway).left)]
   intro y
@@ -258,10 +260,10 @@ theorem locallyOfFinitePresentation_of_comp_of_fppf_refinement
   refine ⟨W, V, hyV, e, ?_⟩
   obtain ⟨n, U, hU, T, t, hcover, hcomp, hff, hfp⟩ :=
     exists_standardFppfCovering_through_affineOpens f h V
-  have _ : IsAffine (W.val.toScheme) := W.property
-  have _ : IsAffine (V.val.toScheme) := V.property
-  have _ : ∀ i, IsAffine ((U i).val.toScheme) := fun i => (U i).property
-  have _ : ∀ i, IsAffine (T i) := hcover.affine_source
+  have _ : AlgebraicGeometry.IsAffine (W.val.toScheme) := W.property
+  have _ : AlgebraicGeometry.IsAffine (V.val.toScheme) := V.property
+  have _ : ∀ i, AlgebraicGeometry.IsAffine ((U i).val.toScheme) := fun i => (U i).property
+  have _ : ∀ i, AlgebraicGeometry.IsAffine (T i) := hcover.affine_source
   have eU (i : Fin n) : (U i).val ≤ (f ≫ g) ⁻¹ᵁ W.val := fun _ hx ↦ e (hU i hx)
   let cToA := RingHom.pi fun i ↦ ((f ≫ g).resLE W.val (U i).val (eU i)).appTop.hom
   let cToB := (g.resLE W.val V.val e).appTop.hom
@@ -269,7 +271,7 @@ theorem locallyOfFinitePresentation_of_comp_of_fppf_refinement
   let aToB' := RingHom.pi fun i ↦ (t i).appTop.hom.comp (Pi.evalRingHom _ i)
   let bToB' := RingHom.pi fun i ↦ (t i ≫ f.resLE V.val (U i).val (hU i)).appTop.hom
   have hCA : cToA.FinitePresentation :=
-    RingHom.FinitePresentation.pi _ fun _ ↦ Scheme.Hom.finitePresentation_appTop _
+    RingHom.FinitePresentation.pi _ fun _ ↦ AlgebraicGeometry.Scheme.Hom.finitePresentation_appTop _
   have hCAeq : cToA = bToA.comp cToB := by
     ext x i
     exact resLE_comp_appTop_hom_apply f g (hU i) e (eU i) x
@@ -281,9 +283,10 @@ theorem locallyOfFinitePresentation_of_comp_of_fppf_refinement
       (t i).appTop.hom ((f.resLE V.val (U i).val (hU i)).appTop.hom x)
     exact RingHom.congr_fun (hcomp i) x
   refine (RingHom.finitePresentation_respectsIso.arrow_mk_iso_iff
-    (arrowResLEAppIso g W.val V.val e)).mp
+    (AlgebraicGeometry.arrowResLEAppIso g W.val V.val e)).mp
     (RingHom.finitePresentation_of_comp_of_faithfullyFlat cToB bToB' ?_ hff hfp)
   rw [hBB'eq, RingHom.comp_assoc, ← hCAeq]
   exact (RingHom.FinitePresentation.of_comp_finiteType bToA (hBB'eq ▸ hfp) hBAft).comp hCA
 
 end AlgebraicGeometry
+end Stacks

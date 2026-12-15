@@ -62,9 +62,10 @@ uniqueness is that same statement and is not restated.
 * [Stacks Project, Tag 0GTY](https://stacks.math.columbia.edu/tag/0GTY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits StrictlyPerfect
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits StrictlyPerfect
 
 universe u d
 
@@ -126,3 +127,4 @@ theorem nonempty_etaDerivedPullbackObject_comp (S : ComplexAndDivisorSituation.{
 end AlgebraicGeometry.ComplexAndDivisorSituation
 
 end
+end Stacks

@@ -49,9 +49,10 @@ No `@[stacks]` attribute is placed here: this is a transposition, and covers no 
 * [Stacks Project, Tag 0GMT](https://stacks.math.columbia.edu/tag/0GMT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor StacksDraft.DerivedHom
+open _root_.CategoryTheory _root_.CategoryTheory.Functor StacksDraft.DerivedHom
 open CochainComplex.DerivedExtensionScalars
 
 namespace Dualizing
@@ -110,3 +111,4 @@ theorem derivedTensorBaseChange_comp_eq_iff
 end Dualizing
 
 end
+end Stacks

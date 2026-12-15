@@ -36,13 +36,15 @@ morphisms are the morphisms of the base changes to `S_j`.
 * `AlgebraicGeometry.LimitDescent.Stage.toCatQcqsLfp`: an equivalence `Stage D j ⥤ C_{S_j}`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.LimitDescent
+open scoped _root_.AlgebraicGeometry
 
 attribute [local simp] CategoryTheory.Limits.pullback.lift_fst
   CategoryTheory.Limits.pullback.lift_snd CategoryTheory.Limits.pullback.lift_fst_assoc
@@ -382,13 +384,13 @@ end Proj
 /-- The property of an object of `Over T` which cuts out the category `C_T`: the
 scheme is quasi-compact and quasi-separated and its structure morphism is locally of finite
 presentation. -/
-def IsQcqsLfp (T : Scheme.{u}) : ObjectProperty (Over T) := fun X =>
-  CompactSpace X.left ∧ QuasiSeparatedSpace X.left ∧ LocallyOfFinitePresentation X.hom
+def IsQcqsLfp (T : AlgebraicGeometry.Scheme.{u}) : ObjectProperty (Over T) := fun X =>
+  CompactSpace X.left ∧ QuasiSeparatedSpace X.left ∧ AlgebraicGeometry.LocallyOfFinitePresentation X.hom
 
 /-- The category `C_T`: the full subcategory of schemes `W` over `T` such that
 `W` is quasi-compact and quasi-separated and such that `W ⟶ T` is locally of finite
 presentation. -/
-abbrev CatQcqsLfp (T : Scheme.{u}) := (IsQcqsLfp T).FullSubcategory
+abbrev CatQcqsLfp (T : AlgebraicGeometry.Scheme.{u}) := (IsQcqsLfp T).FullSubcategory
 
 /-- The category `C_T` is stable under base change along an *affine* morphism:
 quasi-compactness and quasi-separatedness of the scheme are inherited because the projection to
@@ -396,34 +398,34 @@ it is affine, and `LocallyOfFinitePresentation` is stable under base change.
 
 It is not stable under arbitrary base change: the base change of `𝟙 T` along a morphism with
 non-quasi-compact source has non-quasi-compact source. -/
-lemma isQcqsLfp_pullback {T T' : Scheme.{u}} (f : T' ⟶ T) [IsAffineHom f] {X : Over T}
+lemma isQcqsLfp_pullback {T T' : AlgebraicGeometry.Scheme.{u}} (f : T' ⟶ T) [AlgebraicGeometry.IsAffineHom f] {X : Over T}
     (hX : IsQcqsLfp T X) : IsQcqsLfp T' ((Over.pullback f).obj X) := by
   obtain ⟨h₁, h₂, h₃⟩ := hX
   have := h₁
   have := h₂
   have hpb : IsPullback (pullback.fst X.hom f) (pullback.snd X.hom f) X.hom f :=
     IsPullback.of_hasPullback X.hom f
-  have : IsAffineHom (pullback.fst X.hom f) :=
+  have : AlgebraicGeometry.IsAffineHom (pullback.fst X.hom f) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hpb.flip inferInstance
-  exact ⟨QuasiCompact.compactSpace_of_compactSpace (pullback.fst X.hom f),
-    quasiSeparatedSpace_of_quasiSeparated (pullback.fst X.hom f),
+  exact ⟨AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (pullback.fst X.hom f),
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (pullback.fst X.hom f),
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hpb h₃⟩
 
 /-- The base change functor `C_T ⥤ C_{T'}` along an *affine* morphism `f : T' ⟶ T`. -/
-noncomputable def pullbackCatQcqsLfp {T T' : Scheme.{u}} (f : T' ⟶ T) [IsAffineHom f] :
+noncomputable def pullbackCatQcqsLfp {T T' : AlgebraicGeometry.Scheme.{u}} (f : T' ⟶ T) [AlgebraicGeometry.IsAffineHom f] :
     CatQcqsLfp T ⥤ CatQcqsLfp T' :=
   ObjectProperty.lift _ ((IsQcqsLfp T).ι ⋙ Over.pullback f) fun X =>
     isQcqsLfp_pullback f X.property
 
 /-- The object underlying the base change of `X` along `f` is `(Over.pullback f).obj X.obj`. -/
 @[simp]
-lemma pullbackCatQcqsLfp_obj_obj {T T' : Scheme.{u}} (f : T' ⟶ T) [IsAffineHom f]
+lemma pullbackCatQcqsLfp_obj_obj {T T' : AlgebraicGeometry.Scheme.{u}} (f : T' ⟶ T) [AlgebraicGeometry.IsAffineHom f]
     (X : CatQcqsLfp T) :
     ((pullbackCatQcqsLfp f).obj X).obj = (Over.pullback f).obj X.obj := rfl
 
 /-- The morphism underlying the base change of `φ` along `f` is `(Over.pullback f).map φ.hom`. -/
 @[simp]
-lemma pullbackCatQcqsLfp_map_hom {T T' : Scheme.{u}} (f : T' ⟶ T) [IsAffineHom f]
+lemma pullbackCatQcqsLfp_map_hom {T T' : AlgebraicGeometry.Scheme.{u}} (f : T' ⟶ T) [AlgebraicGeometry.IsAffineHom f]
     {X Y : CatQcqsLfp T} (φ : X ⟶ Y) :
     ((pullbackCatQcqsLfp f).map φ).hom = (Over.pullback f).map φ.hom := rfl
 
@@ -432,12 +434,12 @@ lemma pullbackCatQcqsLfp_map_hom {T T' : Scheme.{u}} (f : T' ⟶ T) [IsAffineHom
 section Stages
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-  (D : Iᵒᵖ ⥤ Scheme.{u}) [∀ {a b : Iᵒᵖ} (t : a ⟶ b), IsAffineHom (D.map t)]
+  (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}) [∀ {a b : Iᵒᵖ} (t : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map t)]
 
 /-- The transition morphism `S_j ⟶ S_k` of the inverse system, for `k ≤ j`. -/
 abbrev stageMap {k j : I} (hkj : k ≤ j) : D.obj (op j) ⟶ D.obj (op k) := D.map (homOfLE hkj).op
 
-omit [Nonempty I] [IsDirected I (· ≤ ·)] [∀ {a b : Iᵒᵖ} (t : a ⟶ b), IsAffineHom (D.map t)] in
+omit [Nonempty I] [IsDirected I (· ≤ ·)] [∀ {a b : Iᵒᵖ} (t : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map t)] in
 /-- The transition morphisms of the inverse system compose: `S_l ⟶ S_k` is `S_l ⟶ S_j ⟶ S_k`. -/
 lemma stageMap_comp {k j l : I} (hkj : k ≤ j) (hjl : j ≤ l) :
     stageMap D (hkj.trans hjl) = stageMap D hjl ≫ stageMap D hkj := by
@@ -477,38 +479,38 @@ noncomputable instance (j : I) : Category.{max v (u + 1)} (Stage D j) where
 /-- A morphism of the base changes to `S_j` as a morphism of the `j`-th stage category. -/
 def Stage.homMk {j : I} {o o' : Stage D j} (f : o.bc ⟶ o'.bc) : o ⟶ o' := ULift.up f
 
-omit [Nonempty I] [IsDirected I (· ≤ ·)] [∀ {a b : Iᵒᵖ} (t : a ⟶ b), IsAffineHom (D.map t)] in
+omit [Nonempty I] [IsDirected I (· ≤ ·)] [∀ {a b : Iᵒᵖ} (t : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map t)] in
 /-- Two morphisms of a stage category are equal when their underlying morphisms of base changes
 are. -/
 @[ext]
 lemma Stage.hom_ext {j : I} {o o' : Stage D j} {f g : o ⟶ o'} (h : f.down = g.down) : f = g :=
   ULift.ext h
 
-omit [Nonempty I] [IsDirected I (· ≤ ·)] [∀ {a b : Iᵒᵖ} (t : a ⟶ b), IsAffineHom (D.map t)] in
+omit [Nonempty I] [IsDirected I (· ≤ ·)] [∀ {a b : Iᵒᵖ} (t : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map t)] in
 /-- The underlying morphism of `AlgebraicGeometry.LimitDescent.Stage.homMk f` is `f`. -/
 @[simp]
 lemma Stage.homMk_down {j : I} {o o' : Stage D j} (f : o.bc ⟶ o'.bc) :
     (Stage.homMk D f).down = f := rfl
 
-omit [Nonempty I] [IsDirected I (· ≤ ·)] [∀ {a b : Iᵒᵖ} (t : a ⟶ b), IsAffineHom (D.map t)] in
+omit [Nonempty I] [IsDirected I (· ≤ ·)] [∀ {a b : Iᵒᵖ} (t : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map t)] in
 /-- The underlying morphism of the identity of a stage object is the identity of its base
 change. -/
 @[simp]
 lemma Stage.id_down {j : I} (o : Stage D j) : (𝟙 o : o ⟶ o).down = 𝟙 o.bc := rfl
 
-omit [Nonempty I] [IsDirected I (· ≤ ·)] [∀ {a b : Iᵒᵖ} (t : a ⟶ b), IsAffineHom (D.map t)] in
+omit [Nonempty I] [IsDirected I (· ≤ ·)] [∀ {a b : Iᵒᵖ} (t : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map t)] in
 /-- The underlying morphism of a composite in a stage category is the composite of the underlying
 morphisms. -/
 @[simp]
 lemma Stage.comp_down {j : I} {o o' o'' : Stage D j} (f : o ⟶ o') (g : o' ⟶ o'') :
     (f ≫ g).down = f.down ≫ g.down := rfl
 
-omit [Nonempty I] [IsDirected I (· ≤ ·)] [∀ {a b : Iᵒᵖ} (t : a ⟶ b), IsAffineHom (D.map t)] in
+omit [Nonempty I] [IsDirected I (· ≤ ·)] [∀ {a b : Iᵒᵖ} (t : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map t)] in
 /-- The transition morphism `S_j ⟶ S_j` is the identity. -/
 lemma stageMap_refl (j : I) : stageMap D (le_refl j) = 𝟙 (D.obj (op j)) := D.map_id _
 
 /-- Base change along the identity, as an isomorphism of objects over the base. -/
-noncomputable def pullbackIdIso {T : Scheme.{u}} (g : T ⟶ T) (hg : g = 𝟙 T) (Z : Over T) :
+noncomputable def pullbackIdIso {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ T) (hg : g = 𝟙 T) (Z : Over T) :
     (Over.pullback g).obj Z ≅ Z where
   hom := Over.homMk (pullback.fst Z.hom g) (by simp [pullback.condition, hg])
   inv := Over.homMk (pullback.lift (𝟙 Z.left) Z.hom (by simp [hg])) (by simp)
@@ -553,14 +555,14 @@ noncomputable def Stage.up {j j' : I} (hjj' : j ≤ j') : Stage D j ⥤ Stage D 
   map_id _ := Stage.hom_ext D (conjIter_id _ _ _ _ _)
   map_comp _ _ := Stage.hom_ext D (conjIter_comp _ _ _ _ _ _ _ _ _ _ _ _)
 
-omit [Nonempty I] [IsDirected I (· ≤ ·)] [∀ {a b : Iᵒᵖ} (t : a ⟶ b), IsAffineHom (D.map t)] in
+omit [Nonempty I] [IsDirected I (· ≤ ·)] [∀ {a b : Iᵒᵖ} (t : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map t)] in
 /-- The transition functor `AlgebraicGeometry.LimitDescent.Stage.up` keeps the object and its stage
 and replaces `src ≤ j` by `src ≤ j'`. -/
 @[simp]
 lemma Stage.up_obj {j j' : I} (hjj' : j ≤ j') (o : Stage D j) :
     (Stage.up D hjj').obj o = ⟨o.src, o.le.trans hjj', o.obj, o.property⟩ := rfl
 
-omit [Nonempty I] [IsDirected I (· ≤ ·)] [∀ {a b : Iᵒᵖ} (t : a ⟶ b), IsAffineHom (D.map t)] in
+omit [Nonempty I] [IsDirected I (· ≤ ·)] [∀ {a b : Iᵒᵖ} (t : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map t)] in
 /-- The underlying morphism of the image of `f` under `AlgebraicGeometry.LimitDescent.Stage.up` is
 the conjugate of the underlying morphism of `f`. -/
 @[simp]
@@ -569,17 +571,17 @@ lemma Stage.up_map_down {j j' : I} (hjj' : j ≤ j') {o o' : Stage D j} (f : o �
       (stageMap D hjj') (stageMap D (o.le.trans hjj')) (stageMap D (o'.le.trans hjj'))
       (stageMap_comp D o.le hjj').symm (stageMap_comp D o'.le hjj').symm f.down := rfl
 
-omit [Nonempty I] [IsDirected I (· ≤ ·)] [∀ {a b : Iᵒᵖ} (t : a ⟶ b), IsAffineHom (D.map t)] in
+omit [Nonempty I] [IsDirected I (· ≤ ·)] [∀ {a b : Iᵒᵖ} (t : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map t)] in
 /-- The transition functor along `j ≤ j` is the identity on objects. -/
 lemma Stage.up_obj_refl {j : I} (o : Stage D j) : (Stage.up D (le_refl j)).obj o = o := rfl
 
-omit [Nonempty I] [IsDirected I (· ≤ ·)] [∀ {a b : Iᵒᵖ} (t : a ⟶ b), IsAffineHom (D.map t)] in
+omit [Nonempty I] [IsDirected I (· ≤ ·)] [∀ {a b : Iᵒᵖ} (t : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map t)] in
 /-- The transition functors compose on objects. -/
 lemma Stage.up_obj_trans {j j' j'' : I} (hjj' : j ≤ j') (hj'j'' : j' ≤ j'') (o : Stage D j) :
     (Stage.up D (hjj'.trans hj'j'')).obj o =
       (Stage.up D hjj' ⋙ Stage.up D hj'j'').obj o := rfl
 
-omit [Nonempty I] [IsDirected I (· ≤ ·)] [∀ {a b : Iᵒᵖ} (t : a ⟶ b), IsAffineHom (D.map t)] in
+omit [Nonempty I] [IsDirected I (· ≤ ·)] [∀ {a b : Iᵒᵖ} (t : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map t)] in
 /-- The transition functor along `j ≤ j` is the identity functor. -/
 lemma Stage.up_refl (j : I) : Stage.up D (le_refl j) = 𝟭 (Stage D j) := by
   refine CategoryTheory.Functor.ext (fun o => Stage.up_obj_refl D o) fun o o' f => ?_
@@ -587,7 +589,7 @@ lemma Stage.up_refl (j : I) : Stage.up D (le_refl j) = 𝟭 (Stage D j) := by
   rw [Category.id_comp, Category.comp_id]
   exact Stage.hom_ext D (conjIter_of_id _ _ _ (stageMap_refl D j) _ _ _)
 
-omit [Nonempty I] [IsDirected I (· ≤ ·)] [∀ {a b : Iᵒᵖ} (t : a ⟶ b), IsAffineHom (D.map t)] in
+omit [Nonempty I] [IsDirected I (· ≤ ·)] [∀ {a b : Iᵒᵖ} (t : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map t)] in
 /-- The transition functor along `j ≤ j''` is the composite of the transition functors along
 `j ≤ j'` and `j' ≤ j''`. -/
 lemma Stage.up_trans {j j' j'' : I} (hjj' : j ≤ j') (hj'j'' : j' ≤ j'') :
@@ -625,12 +627,12 @@ noncomputable def stageDiagram : I ⥤ Cat.{max v (u + 1), max v (u + 1)} where
   map_id j := Cat.ext (Stage.up_refl D j)
   map_comp h h' := Cat.ext (Stage.up_trans D (leOfHom h) (leOfHom h'))
 
-omit [Nonempty I] [IsDirected I (· ≤ ·)] [∀ {a b : Iᵒᵖ} (t : a ⟶ b), IsAffineHom (D.map t)] in
+omit [Nonempty I] [IsDirected I (· ≤ ·)] [∀ {a b : Iᵒᵖ} (t : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map t)] in
 /-- The `j`-th category of `AlgebraicGeometry.LimitDescent.stageDiagram` is `Stage D j`. -/
 @[simp]
 lemma stageDiagram_obj (j : I) : (stageDiagram D).obj j = Cat.of (Stage D j) := rfl
 
-omit [Nonempty I] [IsDirected I (· ≤ ·)] [∀ {a b : Iᵒᵖ} (t : a ⟶ b), IsAffineHom (D.map t)] in
+omit [Nonempty I] [IsDirected I (· ≤ ·)] [∀ {a b : Iᵒᵖ} (t : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map t)] in
 /-- The transition functors of `AlgebraicGeometry.LimitDescent.stageDiagram` are
 `AlgebraicGeometry.LimitDescent.Stage.up`. -/
 @[simp]
@@ -664,13 +666,13 @@ private lemma colimit_ι_map_map {J : Type*} [Category J] (F : J ⥤ Cat) [HasCo
 section Comparison
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)] [FinallySmall.{u} I]
-  (D : Iᵒᵖ ⥤ Scheme.{u}) [∀ {a b : Iᵒᵖ} (t : a ⟶ b), IsAffineHom (D.map t)]
+  (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}) [∀ {a b : Iᵒᵖ} (t : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map t)]
   (c : Cone D) (hc : IsLimit c)
 
 include hc in
 /-- The legs of a limit cone of an inverse system with affine transition morphisms, indexed by a
 finally `u`-small directed category, are affine. -/
-lemma isAffineHom_π (i : I) : IsAffineHom (c.π.app (op i)) :=
+lemma isAffineHom_π (i : I) : AlgebraicGeometry.IsAffineHom (c.π.app (op i)) :=
   isAffineHom_π_app_of_initiallySmall D c hc (op i)
 
 include hc in
@@ -823,7 +825,7 @@ include hc in
 /-- The canonical functor `colim C_{Sᵢ} ⥤ C_S` is full. -/
 lemma full_baseChangeComparison : (baseChangeComparison D c hc).Full := by
   refine ⟨fun {x y} f => ?_⟩
-  obtain ⟨j, a₀, b₀, hxa, hyb⟩ := Cat.exists_common_stage_obj_of_colimit (stageDiagram D) x y
+  obtain ⟨j, a₀, b₀, hxa, hyb⟩ := CategoryTheory.Cat.exists_common_stage_obj_of_colimit (stageDiagram D) x y
   obtain ⟨a, rfl⟩ : ∃ a : Stage D j, a = a₀ := ⟨a₀, rfl⟩
   obtain ⟨b, rfl⟩ : ∃ b : Stage D j, b = b₀ := ⟨b₀, rfl⟩
   subst hxa hyb
@@ -870,7 +872,7 @@ lemma pullback_map_eq_of_toLimit_map_eq (j : I) {o o' : Stage D j} (p q : o ⟶ 
     (c.w (homOfLE o'.le).op) p.down q.down (congrArg (fun u => u.hom) h)
 
 omit [Nonempty I] [IsDirected I (· ≤ ·)] [FinallySmall.{u} I]
-  [∀ {a b : Iᵒᵖ} (t : a ⟶ b), IsAffineHom (D.map t)] in
+  [∀ {a b : Iᵒᵖ} (t : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map t)] in
 /-- Two morphisms of one stage category whose base changes to a later stage agree have the same
 image under the transition functor to that stage. -/
 lemma up_map_eq_of_pullback_map_eq {j j₂ : I} (hjj₂ : j ≤ j₂) {o o' : Stage D j} (p q : o ⟶ o')
@@ -882,7 +884,7 @@ lemma up_map_eq_of_pullback_map_eq {j j₂ : I} (hjj₂ : j ≤ j₂) {o o' : St
     (stageMap_comp D o.le hjj₂).symm (stageMap_comp D o'.le hjj₂).symm
     (A := o.obj) (B := o'.obj) ψ) h)
 
-omit [FinallySmall.{u} I] [∀ {a b : Iᵒᵖ} (t : a ⟶ b), IsAffineHom (D.map t)] in
+omit [FinallySmall.{u} I] [∀ {a b : Iᵒᵖ} (t : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map t)] in
 /-- Two morphisms of one stage category which agree after a transition agree in the colimit. -/
 lemma colimit_ι_map_eq_of_up_map_eq {j j₂ : I} (hjj₂ : j ≤ j₂) {o o' : Stage D j} (p q : o ⟶ o')
     (h : (Stage.up D hjj₂).map p = (Stage.up D hjj₂).map q) :
@@ -897,7 +899,7 @@ include hc in
 lemma faithful_baseChangeComparison : (baseChangeComparison D c hc).Faithful := by
   refine ⟨fun {x y f g} hfg => ?_⟩
   obtain ⟨j, a₀, b₀, f₀, g₀, hxa, hyb, hf', hg'⟩ :=
-    Cat.exists_stage_hom_pair_of_colimit (stageDiagram D) f g
+    CategoryTheory.Cat.exists_stage_hom_pair_of_colimit (stageDiagram D) f g
   obtain ⟨a, rfl⟩ : ∃ a : Stage D j, a = a₀ := ⟨a₀, rfl⟩
   obtain ⟨b, rfl⟩ : ∃ b : Stage D j, b = b₀ := ⟨b₀, rfl⟩
   obtain ⟨f', rfl⟩ : ∃ p : a ⟶ b, p = f₀ := ⟨f₀, rfl⟩
@@ -958,7 +960,7 @@ quasi-compact, quasi-separated schemes locally of finite presentation over `T`. 
   sga "4 VII 5.3" "more general"]
 public theorem isEquivalence_baseChangeComparison_of_directedSet
     {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-    (D : Iᵒᵖ ⥤ Scheme.{u}) [∀ {a b : Iᵒᵖ} (t : a ⟶ b), IsAffineHom (D.map t)]
+    (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}) [∀ {a b : Iᵒᵖ} (t : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map t)]
     (c : Cone D) (hc : IsLimit c) :
     (baseChangeComparison D c hc).IsEquivalence :=
   isEquivalence_baseChangeComparison D c hc
@@ -968,3 +970,4 @@ end DirectedSet
 end AlgebraicGeometry.LimitDescent
 
 end
+end Stacks

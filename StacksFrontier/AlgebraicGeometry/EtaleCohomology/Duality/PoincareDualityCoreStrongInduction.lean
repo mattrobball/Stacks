@@ -63,17 +63,17 @@ with `Ext^q_X̄(j_! Λ_{W₀}, j_! Λ_W) = 0` for `q > 2e`. -/
 def PoincareDualityCoreAt (e : ℕ) : Prop :=
   ∀ (W : Scheme.{u}) (f : W ⟶ Spec (.of k)) [SmoothOfRelativeDimension e f]
     [TopologicalSpace.NoetherianSpace W] [IrreducibleSpace W]
-    (jc : CompactificationOf (Over.mk f)), topologicalKrullDim jc.space ≤ e →
-    ∀ (m : ℕ) (t : Ext (unitSheaf (X := jc.space) ℓ)
+    (jc : AlgebraicGeometry.CompactificationOf (Over.mk f)), topologicalKrullDim jc.space ≤ e →
+    ∀ (m : ℕ) (t : Abelian.Ext (unitSheaf (X := jc.space) ℓ)
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj (unitSheaf (X := W) ℓ))
         (2 * e) →+ ZMod ℓ), e ≤ m → IsGoodTraceAux ℓ k m e f jc t →
     ∃ W₀ : W.Opens, Dense (W₀ : Set W) ∧
-      Ext.IsDualityPerfect (unitSheaf (X := jc.space) ℓ)
+      CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := jc.space) ℓ)
         ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj (unitSheaf (X := W) ℓ))
         (2 * e) t ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj
           ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) W₀.ι).obj
             (unitSheaf (X := W) ℓ))) ∧
-      ∀ q, 2 * e < q → Subsingleton (Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ)
+      ∀ q, 2 * e < q → Subsingleton (Abelian.Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ)
         jc.immersion).obj ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) W₀.ι).obj
           (unitSheaf (X := W) ℓ)))
         ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj
@@ -91,15 +91,15 @@ on `H^{2e}_c(W, ℤ/ℓ)`, duality holds at `j_! Λ_W` for `D = j_! Λ_W` and `t
 def UnitPoincareDualityUpTo (d : ℕ) : Prop :=
   ∀ (e : ℕ), e ≤ d → ∀ (W : Scheme.{u}) (f : W ⟶ Spec (.of k)) [SmoothOfRelativeDimension e f]
     [TopologicalSpace.NoetherianSpace W] [IrreducibleSpace W]
-    (jc : CompactificationOf (Over.mk f)), topologicalKrullDim jc.space ≤ e →
-    ∀ (t : Ext (unitSheaf (X := jc.space) ℓ)
+    (jc : AlgebraicGeometry.CompactificationOf (Over.mk f)), topologicalKrullDim jc.space ≤ e →
+    ∀ (t : Abelian.Ext (unitSheaf (X := jc.space) ℓ)
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj (unitSheaf (X := W) ℓ))
         (2 * e) →+ ZMod ℓ), Function.Injective t →
-    Ext.IsDualityPerfect (unitSheaf (X := jc.space) ℓ)
+    CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := jc.space) ℓ)
         ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj (unitSheaf (X := W) ℓ))
         (2 * e) t ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj
           (unitSheaf (X := W) ℓ)) ∧
-      ∀ q, 2 * e < q → Subsingleton (Ext
+      ∀ q, 2 * e < q → Subsingleton (Abelian.Ext
         ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj (unitSheaf (X := W) ℓ))
         ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj
           (unitSheaf (X := W) ℓ)) q)
@@ -122,15 +122,15 @@ theorem isDualityPerfect_unitSheaf_of_isGoodTraceAux_of_le (hpurity : LocalPurit
     (hcore : ∀ e, e ≤ E → PoincareDualityCoreAt ℓ k e) :
     ∀ (m e : ℕ), e ≤ E → ∀ (W : Scheme.{u}) (f : W ⟶ Spec (.of k))
       [SmoothOfRelativeDimension e f] [TopologicalSpace.NoetherianSpace W] [IrreducibleSpace W]
-      (jc : CompactificationOf (Over.mk f)), topologicalKrullDim jc.space ≤ e →
-      ∀ (t : Ext (unitSheaf (X := jc.space) ℓ)
+      (jc : AlgebraicGeometry.CompactificationOf (Over.mk f)), topologicalKrullDim jc.space ≤ e →
+      ∀ (t : Abelian.Ext (unitSheaf (X := jc.space) ℓ)
         ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj (unitSheaf (X := W) ℓ))
           (2 * e) →+ ZMod ℓ), e ≤ m → IsGoodTraceAux ℓ k m e f jc t →
-      Ext.IsDualityPerfect (unitSheaf (X := jc.space) ℓ)
+      CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := jc.space) ℓ)
           ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj (unitSheaf (X := W) ℓ))
           (2 * e) t ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj
             (unitSheaf (X := W) ℓ)) ∧
-        ∀ q, 2 * e < q → Subsingleton (Ext
+        ∀ q, 2 * e < q → Subsingleton (Abelian.Ext
           ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj (unitSheaf (X := W) ℓ))
           ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj
             (unitSheaf (X := W) ℓ)) q) := by
@@ -155,7 +155,7 @@ theorem isDualityPerfect_unitSheaf_of_isGoodTraceAux_of_le (hpurity : LocalPurit
   let eG := uS.mapIso (unitSheafRestrictionIdInverseImageIso ℓ (i ≫ n))
   exact ⟨fun q hq => subsingleton_ext_unitSheaf_of_proper
       ((jc.restrictOpen n).restrictClosed i).toBase e' hdimT _ q hq,
-    Ext.isDualityPerfect_of_iso eG.symm hPD,
+    CategoryTheory.Abelian.Ext.isDualityPerfect_of_iso eG.symm hPD,
     fun q hq => Stacks.CohomologyVanishing.subsingleton_ext_of_iso_source eG.symm q (hCD q hq)⟩
 
 /-- **Poincaré duality at `Λ` in dimensions at most `d` from the dense-open statements**: for

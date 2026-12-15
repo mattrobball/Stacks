@@ -68,15 +68,17 @@ to it is ample over `T` by the scheme case, Stacks 0D2P
 * [Stacks Project, Tag 03MQ](https://stacks.math.columbia.edu/tag/03MQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Transferring the base-change clause down a cartesian square -/
 
@@ -167,7 +169,7 @@ theorem exists_affineFpqcRefinement_isAmpleOnBaseChange
     (g : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj T) ⟶ Y.obj) :
     ∃ U : PreZeroHypercover.{u + 1} T, Finite U.I₀ ∧
       Presieve.map (BigAffineFppf.toScheme B S hS) U.presieve₀ ∈
-        Scheme.fpqcPrecoverage ((BigAffineFppf.toScheme B S hS).obj T) ∧
+        AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigAffineFppf.toScheme B S hS).obj T) ∧
       ∀ j : U.I₀, IsAmpleOnBaseChange B S hS f L
         ((BigAffineFppf.inclusion B S hS).obj (U.X j))
         (yoneda.map ((BigAffineFppf.inclusion B S hS).map (U.f j)) ≫ g) := by
@@ -230,3 +232,4 @@ end Fpqc
 end AlgebraicGeometry.Space
 
 end
+end Stacks

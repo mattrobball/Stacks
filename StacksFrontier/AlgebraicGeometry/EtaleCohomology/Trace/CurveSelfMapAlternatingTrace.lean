@@ -35,7 +35,7 @@ With the degreewise traces of [Stacks, Tag 03U3] this gives
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CategoryTheory.FilteredDerived
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.CategoryTheory.FilteredDerived
 
 universe u
 
@@ -44,7 +44,7 @@ namespace Stacks.EtaleCohomology
 attribute [local instance] HasDerivedCategory.standard
 
 variable {Ω : Type u} [Field Ω] [IsAlgClosed Ω] {C : Scheme.{u}} (f : C ⟶ Spec (.of Ω))
-  [IsCurve Ω f] [Smooth f] [IsProper f] (φ : C ⟶ C) (w : φ ≫ f = f)
+  [AlgebraicGeometry.IsCurve Ω f] [Smooth f] [IsProper f] (φ : C ⟶ C) (w : φ ≫ f = f)
   [∀ N : ℕ, PreservesFiniteColimits (etaleModuleDirectImage.{u, 0} (ZMod N) φ)]
 
 /-- The constant sheaf `ℤ/N` on `Spec Ω`, in degree zero. -/
@@ -54,7 +54,7 @@ abbrev baseConstantComplex (Ω : Type u) [Field Ω] (N : ℕ) :
     (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod N)
       (Spec (.of Ω)).smallEtaleTopology)
 
-omit [IsCurve Ω f] [Smooth f] [IsProper f] in
+omit [AlgebraicGeometry.IsCurve Ω f] [Smooth f] [IsProper f] in
 include w in
 /-- **The cohomology of `RΓ(C, ℤ/N)` is the étale cohomology of the constant sheaf, compatibly
 with `φ^*`.** -/
@@ -237,7 +237,7 @@ theorem perfectDerivedTrace_selfMapCohomologyEndo_eq_toZModPow (ℓ m : ℕ) [Fa
         (selfMapCohomologyEndo.{u, 0} (ZMod (ℓ ^ m)) f φ w (baseConstantComplex Ω (ℓ ^ m)))) =
       additiveCommutatorQuotientMk (ZMod (ℓ ^ m))
         (PadicInt.toZModPow m (1 - AlgebraicGeometry.CurveGraph.jacobianTateTrace f
-          (IsCurve.topologicalKrullDim_eq_one (f := f)).le φ w ℓ +
+          (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f)).le φ w ℓ +
             (AlgebraicGeometry.CurveGraph.curveMapDegree f φ w : ℤ_[ℓ]))) := by
   rw [perfectDerivedTrace_selfMapCohomologyEndo_eq_sum_trace_etaleConstantCohomologyPullback f φ w ℓ
     m hℓ hp, sum_trace_etaleConstantCohomologyPullback_eq_toZModPow f φ w ℓ m hℓ]

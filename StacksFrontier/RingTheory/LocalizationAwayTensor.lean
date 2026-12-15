@@ -36,11 +36,13 @@ one such map. So the two agree, and the multiplication map computes pure tensors
 `Algebra.TensorProduct.lift_tmul`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open TensorProduct
 
 namespace IsLocalization.Away
+open scoped _root_.IsLocalization _root_.IsLocalization.Away
 
 variable {A : Type*} [CommRing A] (f g : A)
   (Af Ag Afg : Type*) [CommRing Af] [CommRing Ag] [CommRing Afg]
@@ -91,3 +93,4 @@ theorem tensorProductAlgEquiv_tmul [IsLocalization.Away f Af] [IsLocalization.Aw
 end IsLocalization.Away
 
 end
+end Stacks

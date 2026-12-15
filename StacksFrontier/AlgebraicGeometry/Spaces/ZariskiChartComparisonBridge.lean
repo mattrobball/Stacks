@@ -41,6 +41,7 @@ around 08GH agree up to a central unit), on the Zariski side by
 `RingTheory.TorIndependence.isIso_ringHomSquareComparisonLS_comp_iff` in between.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
@@ -53,34 +54,35 @@ attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BaseChangeChart
+open scoped _root_.AlgebraicGeometry
 
-variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
 
 /-- `isIso_comparison_tilde_iff` with the inverses of the chart's open immersions replaced by
 morphisms equal to them. -/
 theorem isIso_comparison_tilde_iff_of_eq (ch : BaseChangeChart f g f' g') [IsIso ch.incU]
-    [IsIso ch.incU'] {j : X ⟶ Spec ch.A} {j' : X' ⟶ Spec ch.A'} (hj : inv ch.incU = j)
-    (hj' : inv ch.incU' = j') (w : g' ≫ j = j' ≫ Spec.map ch.c)
+    [IsIso ch.incU'] {j : X ⟶ AlgebraicGeometry.Spec ch.A} {j' : X' ⟶ AlgebraicGeometry.Spec ch.A'} (hj : inv ch.incU = j)
+    (hj' : inv ch.incU' = j') (w : g' ≫ j = j' ≫ AlgebraicGeometry.Spec.map ch.c)
     (N : DerivedCategory (ModuleCat.{u} ch.A)) (N' : DerivedCategory (ModuleCat.{u} ch.A'))
     (ψ : (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
       ch.c.hom).functor.obj N ⟶ N') :
     IsIso (ch.comparison
-        ((Stacks.Duality.derivedPullback j).obj ((tilde.functor ch.A).mapDerivedCategory.obj N))
-        ((Stacks.Duality.derivedPullback j').obj ((tilde.functor ch.A').mapDerivedCategory.obj N'))
+        ((Stacks.Duality.derivedPullback j).obj ((AlgebraicGeometry.tilde.functor ch.A).mapDerivedCategory.obj N))
+        ((Stacks.Duality.derivedPullback j').obj ((AlgebraicGeometry.tilde.functor ch.A').mapDerivedCategory.obj N'))
         ((Stacks.Duality.derivedPullbackCompIso g' j).hom.app
-            ((tilde.functor ch.A).mapDerivedCategory.obj N) ≫
-          eqToHom (congrArg (fun t : X' ⟶ Spec ch.A => (Stacks.Duality.derivedPullback t).obj
-            ((tilde.functor ch.A).mapDerivedCategory.obj N)) w) ≫
-          (Stacks.Duality.derivedPullbackCompIso j' (Spec.map ch.c)).inv.app
-            ((tilde.functor ch.A).mapDerivedCategory.obj N) ≫
+            ((AlgebraicGeometry.tilde.functor ch.A).mapDerivedCategory.obj N) ≫
+          eqToHom (congrArg (fun t : X' ⟶ AlgebraicGeometry.Spec ch.A => (Stacks.Duality.derivedPullback t).obj
+            ((AlgebraicGeometry.tilde.functor ch.A).mapDerivedCategory.obj N)) w) ≫
+          (Stacks.Duality.derivedPullbackCompIso j' (AlgebraicGeometry.Spec.map ch.c)).inv.app
+            ((AlgebraicGeometry.tilde.functor ch.A).mapDerivedCategory.obj N) ≫
           (Stacks.Duality.derivedPullback j').map
             ((affinePullbackComparison ch.A ch.A' ch.c).hom.app N ≫
-              (tilde.functor ch.A').mapDerivedCategory.map ψ))) ↔
+              (AlgebraicGeometry.tilde.functor ch.A').mapDerivedCategory.map ψ))) ↔
       IsIso ((RingTheory.TorIndependence.ringHomSquareComparisonLS ch.a.hom ch.b.hom ch.c.hom
           ch.d.hom ch.isPushout_hom).app N ≫
         (ModuleCat.restrictScalars ch.d.hom).mapDerivedCategory.map ψ) := by
@@ -90,14 +92,15 @@ theorem isIso_comparison_tilde_iff_of_eq (ch : BaseChangeChart f g f' g') [IsIso
 end AlgebraicGeometry.BaseChangeChart
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Chart
 
-variable {U V U' V' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
+variable {U V U' V' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
   (f₀ : U ⟶ V) (g₀ : V' ⟶ V) (f₀' : U' ⟶ V') (g₀' : U' ⟶ U)
 
 /-- The whole chart of a cartesian square of affine objects of the site. -/
@@ -119,13 +122,13 @@ def affineQuadrupleChart (hpb : IsPullback g₀' f₀' f₀ g₀) :
   b := representedAffineCommRingCatHom B S hS g₀
   c := representedAffineCommRingCatHom B S hS g₀'
   d := representedAffineCommRingCatHom B S hS f₀'
-  wU := by simp [Iso.inv_comp_eq, Scheme.isoSpec_hom_naturality_assoc]
-  wV' := by simp [Iso.inv_comp_eq, Scheme.isoSpec_hom_naturality_assoc]
-  wU'U := by simp [Iso.inv_comp_eq, Scheme.isoSpec_hom_naturality_assoc]
-  wU'V' := by simp [Iso.inv_comp_eq, Scheme.isoSpec_hom_naturality_assoc]
+  wU := by simp [Iso.inv_comp_eq, AlgebraicGeometry.Scheme.isoSpec_hom_naturality_assoc]
+  wV' := by simp [Iso.inv_comp_eq, AlgebraicGeometry.Scheme.isoSpec_hom_naturality_assoc]
+  wU'U := by simp [Iso.inv_comp_eq, AlgebraicGeometry.Scheme.isoSpec_hom_naturality_assoc]
+  wU'V' := by simp [Iso.inv_comp_eq, AlgebraicGeometry.Scheme.isoSpec_hom_naturality_assoc]
   isPushout := by
     have := preservesLimitsOfShape_walkingCospan_toScheme B S hS
-    exact isPushout_appTop_of_isPullback (hpb.map (BigFppfOver.toScheme B S hS))
+    exact AlgebraicGeometry.isPushout_appTop_of_isPullback (hpb.map (BigFppfOver.toScheme B S hS))
 
 end Chart
 
@@ -165,7 +168,7 @@ theorem representedQuasicoherentDerivedPullbackIso_hom_app_hom {T' T : BigFppfOv
         (representedDerivedPullbackSquareIso g).inv.app X.obj ≫
         (smallEtaleDerivedModulePullback B S hS (representedSpaceMap B S hS g)).map
           ((representedQuasicoherentDerivedEquivalenceFunctorCompιIso T).inv.app X) :=
-  ObjectProperty.preimageIso_square_hom_app_hom
+  CategoryTheory.ObjectProperty.preimageIso_square_hom_app_hom
     (L₀ := Stacks.Duality.derivedPullback (B.inclusion.map g.left))
     (hP := Stacks.Duality.isQuasicoherent_homology_derivedPullback' (B.inclusion.map g.left))
     (L := smallEtaleDerivedModulePullback B S hS (representedSpaceMap B S hS g))
@@ -221,13 +224,13 @@ attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preserves
 
 attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
 
-variable {U V U' V' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
+variable {U V U' V' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
   (f₀ : U ⟶ V) (g₀ : V' ⟶ V) (f₀' : U' ⟶ V') (g₀' : U' ⟶ U)
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj V')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V')] in
 /-- The étale base change map of an affine square is invertible if and only if the ring-level
 comparison of Stacks 065Z, followed by the étale base change map and an automorphism of the
 identity, is. -/
@@ -257,7 +260,7 @@ theorem isIso_representedAffineSectionsBaseChangeComp_iff_unit (w₀ : g₀' ≫
 /-- The object of `D_QCoh` of the scheme of an affine object obtained from the derived sections
 of `K` by `tilde` and the chart isomorphism. -/
 private abbrev affineChartQuasicoherentObject (X : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj X)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj X)]
     (K : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS
       ⟨yoneda.obj X, isAlgebraicSpace_yoneda B S hS X⟩))) :
     @Stacks.Duality.quasiCoherentDerivedCategory
@@ -276,7 +279,7 @@ private abbrev affineChartQuasicoherentObject (X : BigFppfOver B S hS)
 
 /-- The isomorphism comparing the chart object with `K`, for `K` quasicoherent. -/
 private abbrev affineChartQuasicoherentIso (X : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj X)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj X)]
     (K : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS
       ⟨yoneda.obj X, isAlgebraicSpace_yoneda B S hS X⟩)))
     (hK : QcohDerived B S hS ⟨yoneda.obj X, isAlgebraicSpace_yoneda B S hS X⟩ K) :
@@ -322,7 +325,7 @@ theorem isIso_affineQuadrupleChart_comparison_iff (w₀ : g₀' ≫ f₀ = f₀'
   refine Iff.trans ?_ (BaseChangeChart.isIso_comparison_tilde_iff_of_eq
     (affineQuadrupleChart f₀ g₀ f₀' g₀' hpb) (IsIso.Iso.inv_inv _) (IsIso.Iso.inv_inv _)
     (isoSpec_hom_square g₀') _ _ _)
-  refine Exists.elim (ObjectProperty.map_comp_eq_homEquiv_comp_hom
+  refine Exists.elim (CategoryTheory.ObjectProperty.map_comp_eq_homEquiv_comp_hom
       (Stacks.Duality.derivedPullback (B.inclusion.map g₀'.left))
       (Stacks.Duality.isQuasicoherent_homology_derivedPullback' (B.inclusion.map g₀'.left))
       (smallEtaleDerivedModulePullback B S hS (representedSpaceMap B S hS g₀'))
@@ -379,3 +382,5 @@ theorem isIso_affineQuadrupleChart_comparison_iff (w₀ : g₀' ≫ f₀ = f₀'
 end Statement
 
 end AlgebraicGeometry.Space
+end
+end Stacks

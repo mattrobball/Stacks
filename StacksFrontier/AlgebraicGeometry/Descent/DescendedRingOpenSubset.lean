@@ -56,13 +56,14 @@ hypothesis `hkey` of `ModuleCat.bijective_productMap_descentInvariants_of_unitCo
 * [Stacks Project, Tag 03N0](https://stacks.math.columbia.edu/tag/03N0)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits TensorProduct AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits TensorProduct _root_.AlgebraicGeometry
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
@@ -89,6 +90,7 @@ theorem Algebra.IsPushout.of_bijective_productMap (R A C : Type u) [CommRing R] 
   simp
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable {R A C : Type u} [CommRing R] [CommRing A] [CommRing C] [Algebra R A] [Algebra A C]
     [Algebra R C] [IsScalarTower R A C] {P Q : CommRingCat.{u}}
@@ -150,10 +152,11 @@ theorem exists_subalgebra_isPushout_and_existsUnique_opens_preimage_eq
         ∃! W : (Spec (CommRingCat.of C₀)).Opens,
           Spec.map (CommRingCat.ofHom (algebraMap C₀ C)) ⁻¹ᵁ W = W' := by
   have := isPushout_descentInvariants_of_isPushout hP hQ Φ h1 h2 hkey
-  exact ⟨_, this, fun W' hcompat => existsUnique_opens_preimage_eq_of_isPushout R A _ C W' hcompat⟩
+  exact ⟨_, this, fun W' hcompat => AlgebraicGeometry.existsUnique_opens_preimage_eq_of_isPushout R A _ C W' hcompat⟩
 
 end ModuleCat
 
 end
 
 end
+end Stacks

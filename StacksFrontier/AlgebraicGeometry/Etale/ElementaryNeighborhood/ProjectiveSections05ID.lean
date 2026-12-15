@@ -146,11 +146,12 @@ therefore named explicitly.
 * [Stacks Project, Tag 01BG](https://stacks.math.columbia.edu/tag/01BG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -264,3 +265,4 @@ theorem exists_elementaryEtaleNeighborhood_projective_sections
 end AlgebraicGeometry
 
 end
+end Stacks

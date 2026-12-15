@@ -47,16 +47,18 @@ No declaration here carries a `stacks` tag.
 * [Stacks Project, Tag 073K](https://stacks.math.columbia.edu/tag/073K)
 * [Stacks Project, Tag 03ED](https://stacks.math.columbia.edu/tag/03ED)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Limits TensorProduct
+open _root_.CategoryTheory Opposite Limits _root_.TensorProduct
 open Stacks.TensorByBaseModule
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS) {U₀ : SmallEtale B S hS X.obj} (hU₀ : IsTerminal U₀)
   (R : Type u) [CommRing R] (𝓕 : Modules.{u, u} B S hS X.obj X.property)
   (α : R →+* (structureSheaf B S hS X.obj X.property).obj.obj (op U₀))
@@ -85,7 +87,7 @@ additive in `M` and carrying `r • m` to `α(r)` times `σ m`, whose comparison
 exhibits `G` as `𝓕 ⊗_R M`. -/
 noncomputable def tensorByBaseModuleIsoOfComparisonOnAffineCharts
     (hbij : ∀ W : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W) →
         Function.Bijective (comparisonApp R (SmallEtale.topology B S hS X.obj)
           (structureSheaf B S hS X.obj X.property) 𝓕
           (coefficientMap R hU₀ (O := (structureSheaf B S hS X.obj X.property).obj) α)
@@ -105,7 +107,7 @@ base change has been cancelled.  This is the statement that [Stacks Project, Tag
 supplies at an affine chart. -/
 noncomputable def tensorByBaseModuleIsoOfCancelledBijectiveOnAffineCharts
     (hbij : ∀ W : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W) →
         Function.Bijective (comparisonCancelled R (SmallEtale.topology B S hS X.obj)
           (structureSheaf B S hS X.obj X.property) 𝓕
           (coefficientMap R hU₀ (O := (structureSheaf B S hS X.obj X.property).obj) α)
@@ -121,3 +123,4 @@ noncomputable def tensorByBaseModuleIsoOfCancelledBijectiveOnAffineCharts
 end AlgebraicGeometry.Space
 
 end
+end Stacks

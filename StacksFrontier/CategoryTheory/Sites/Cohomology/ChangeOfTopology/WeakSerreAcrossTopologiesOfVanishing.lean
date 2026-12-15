@@ -76,8 +76,8 @@ namespace Stacks.WeakSerre
 closure form of Stacks 0754**, which is the converse of
 `Stacks.WeakSerre.isWeakSerre_of_isWeakSerreClass`. -/
 theorem isWeakSerreClass_of_isWeakSerre {D : Type*} [Category D] [Abelian D]
-    (P : ObjectProperty D) (hP : WeakSerre.IsWeakSerre P) : P.IsWeakSerreClass :=
-  (ObjectProperty.isWeakSerreClass_iff_prop_obj₂_of_exact P).2 ⟨hP.nonempty,
+    (P : ObjectProperty D) (hP : WeakSerre.IsWeakSerre P) : (CategoryTheory.ObjectProperty.IsWeakSerreClass P) :=
+  (CategoryTheory.ObjectProperty.isWeakSerreClass_iff_prop_obj₂_of_exact P).2 ⟨hP.nonempty,
     fun S hS h₀ h₁ h₃ h₄ ↦ hP.mem_of_exact5
       { obj₀ := S.obj' 0, obj₁ := S.obj' 1, obj₂ := S.obj' 2, obj₃ := S.obj' 3, obj₄ := S.obj' 4
         f₀ := S.map' 0 1, f₁ := S.map' 1 2, f₂ := S.map' 2 3, f₃ := S.map' 3 4
@@ -142,8 +142,8 @@ theorem exact_map_pushforward_of_prop [HasSheafify J' AddCommGrpCat.{m}]
   have := WeakSerre.isWeakSerreClass_of_isWeakSerre A hA
   -- Every object of `A` is right acyclic for `ε_*`: Stacks 072W, read through Stacks 015C.
   have hacy : ∀ F : _root_.SheafOfModules.{m} R, A F →
-      (pushforward.{u, v, r, m} h R).rightAcyclic F := fun F hF ↦ by
-    refine ((Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
+      (CategoryTheory.Functor.rightAcyclic (pushforward.{u, v, r, m} h R) F) := fun F hF ↦ by
+    refine ((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
       (pushforward.{u, v, r, m} h R) F).2 inferInstance).mpr fun i hi ↦ ?_
     obtain ⟨p, rfl⟩ : ∃ p : ℕ, i = (p : ℤ) := ⟨i.toNat, by omega⟩
     exact (Stacks.DerivedIndexing.isZero_rightDerived_obj_iff _ p F).1
@@ -154,9 +154,9 @@ theorem exact_map_pushforward_of_prop [HasSheafify J' AddCommGrpCat.{m}]
     rw [← cancel_mono S.iCycles, Category.assoc, S.toCycles_i, zero_comp, kernel.condition]
   have hk : IsLimit (KernelFork.ofι (kernel.ι S.f) w) :=
     isKernelOfComp S.iCycles S.f (kernelIsKernel S.f) w S.toCycles_i
-  have := ((pushforward.{u, v, r, m} h R).rightAcyclic_cycles_and_preservesLeftHomologyOf S
+  have := ((CategoryTheory.Functor.rightAcyclic_cycles_and_preservesLeftHomologyOf (pushforward.{u, v, r, m} h R) S
     (kernel.ι S.f) w hk (hacy _ (A.prop_kernel S.f h₁ h₂)) (hacy _ h₁)
-    (hacy _ (A.prop_of_isZero ((ShortComplex.exact_iff_isZero_homology S).1 hS)))).2
+    (hacy _ (A.prop_of_isZero ((ShortComplex.exact_iff_isZero_homology S).1 hS))))).2
   exact hS.map_of_preservesLeftHomologyOf (pushforward.{u, v, r, m} h R)
 
 end Devissage
@@ -205,7 +205,7 @@ theorem isWeakSerreClass_imageOfLE_of_univLE (hA : WeakSerre.IsWeakSerre A) (B :
     (hB : ∀ U : C, ∃ 𝒰 : PreZeroHypercover.{max u v} U, 𝒰.sieve₀ ∈ J' U ∧ ∀ i, 𝒰.X i ∈ B)
     (hvan : ∀ U : C, U ∈ B → ∀ p : ℕ, 0 < p → ∀ F : _root_.SheafOfModules.{m} R, A F →
       IsZero (Stacks.Cohomology.moduleCohomology R U p F)) :
-    (imageOfLE.{u, v, r, m} h R A).IsWeakSerreClass :=
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (imageOfLE.{u, v, r, m} h R A)) :=
   WeakSerre.isWeakSerreClass_of_isWeakSerre _ (isWeakSerre_imageOfLE_of_univLE h R A hA B hB hvan)
 
 

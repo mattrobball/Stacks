@@ -39,13 +39,15 @@ Both constructions are also antitone in `P`.
 
 @[expose] public section
 
+namespace Stacks
 universe v' u' v u
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory _root_.CategoryTheory.ObjectProperty
 
-open Category Limits
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Limits
 
-variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] (P : ObjectProperty C)
+variable {C : Type u} [CategoryTheory.Category.{v} C] [HasZeroMorphisms C] (P : CategoryTheory.ObjectProperty C)
 
 /-- The right orthogonal of a property of objects is stable under retracts. -/
 instance rightOrthogonal.instIsStableUnderRetracts :
@@ -64,7 +66,7 @@ instance leftOrthogonal.instIsStableUnderRetracts :
 /-- The left orthogonal of a property of objects is closed under colimits of any shape: a
 morphism out of a colimit which vanishes on every leg of the colimit cocone is zero. In
 particular `P.leftOrthogonal` is closed under arbitrary coproducts. -/
-instance leftOrthogonal.instIsClosedUnderColimitsOfShape (J : Type u') [Category.{v'} J] :
+instance leftOrthogonal.instIsClosedUnderColimitsOfShape (J : Type u') [CategoryTheory.Category.{v'} J] :
     P.leftOrthogonal.IsClosedUnderColimitsOfShape J where
   colimitsOfShape_le := by
     rintro X ⟨h⟩ Y f hY
@@ -75,7 +77,7 @@ instance leftOrthogonal.instIsClosedUnderColimitsOfShape (J : Type u') [Category
 /-- The right orthogonal of a property of objects is closed under limits of any shape: a
 morphism into a limit which vanishes on every leg of the limit cone is zero. In particular
 `P.rightOrthogonal` is closed under arbitrary products. -/
-instance rightOrthogonal.instIsClosedUnderLimitsOfShape (J : Type u') [Category.{v'} J] :
+instance rightOrthogonal.instIsClosedUnderLimitsOfShape (J : Type u') [CategoryTheory.Category.{v'} J] :
     P.rightOrthogonal.IsClosedUnderLimitsOfShape J where
   limitsOfShape_le := by
     rintro X ⟨h⟩ Y f hY
@@ -87,14 +89,15 @@ variable {P}
 
 /-- Taking right orthogonals reverses the order: if `P ≤ Q`, then
 `Q.rightOrthogonal ≤ P.rightOrthogonal`. -/
-lemma rightOrthogonal_antitone {Q : ObjectProperty C} (h : P ≤ Q) :
+lemma rightOrthogonal_antitone {Q : CategoryTheory.ObjectProperty C} (h : P ≤ Q) :
     Q.rightOrthogonal ≤ P.rightOrthogonal :=
   fun _ hY _ f hX ↦ hY f (h _ hX)
 
 /-- Taking left orthogonals reverses the order: if `P ≤ Q`, then
 `Q.leftOrthogonal ≤ P.leftOrthogonal`. -/
-lemma leftOrthogonal_antitone {Q : ObjectProperty C} (h : P ≤ Q) :
+lemma leftOrthogonal_antitone {Q : CategoryTheory.ObjectProperty C} (h : P ≤ Q) :
     Q.leftOrthogonal ≤ P.leftOrthogonal :=
   fun _ hX _ f hY ↦ hX f (h _ hY)
 
 end CategoryTheory.ObjectProperty
+end Stacks

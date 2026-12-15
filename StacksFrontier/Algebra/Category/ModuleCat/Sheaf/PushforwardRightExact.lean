@@ -192,8 +192,8 @@ variable {D : Type*} [Category* D] (K : GrothendieckTopology D)
 /-- A sheaf has exactly one section over a sheaf theoretically empty object (Stacks 04B5): the
 empty sieve covers it, and the empty family of sections has a unique amalgamation. -/
 @[sga "4 II 4.6.2" "partial"]
-public theorem exists_eq_section_of_sheafTheoreticallyEmptySite
-    {P : Dᵒᵖ ⥤ A} (hP : IsSheaf K P) {V : D} (hV : SheafTheoreticallyEmptySite K V) :
+public theorem _root_.Stacks.CategoryTheory.Presheaf.exists_eq_section_of_sheafTheoreticallyEmptySite
+    {P : Dᵒᵖ ⥤ A} (hP : IsSheaf K P) {V : D} (hV : Stacks.SheafTheoreticallyEmptySite K V) :
     ∃ t : ToType (P.obj (op V)), ∀ s : ToType (P.obj (op V)), s = t := by
   have h : Presieve.IsSheaf K (P ⋙ forget A) :=
     (isSheaf_iff_isSheaf_of_type K _).1 (GrothendieckTopology.HasSheafCompose.isSheaf P hP)
@@ -203,12 +203,12 @@ public theorem exists_eq_section_of_sheafTheoreticallyEmptySite
 
 /-- Over a sheaf theoretically empty object every morphism of sheaves is surjective on sections,
 both source and target having exactly one section there. -/
-public theorem exists_app_eq_of_sheafTheoreticallyEmptySite
+public theorem _root_.Stacks.CategoryTheory.Presheaf.exists_app_eq_of_sheafTheoreticallyEmptySite
     {P Q : Dᵒᵖ ⥤ A} (hP : IsSheaf K P) (hQ : IsSheaf K Q) (α : P ⟶ Q)
-    {V : D} (hV : SheafTheoreticallyEmptySite K V) (s : ToType (Q.obj (op V))) :
+    {V : D} (hV : Stacks.SheafTheoreticallyEmptySite K V) (s : ToType (Q.obj (op V))) :
     ∃ t : ToType (P.obj (op V)), α.app (op V) t = s := by
-  obtain ⟨t, -⟩ := exists_eq_section_of_sheafTheoreticallyEmptySite K hP hV
-  obtain ⟨tQ, hQ'⟩ := exists_eq_section_of_sheafTheoreticallyEmptySite K hQ hV
+  obtain ⟨t, -⟩ := Stacks.CategoryTheory.Presheaf.exists_eq_section_of_sheafTheoreticallyEmptySite K hP hV
+  obtain ⟨tQ, hQ'⟩ := Stacks.CategoryTheory.Presheaf.exists_eq_section_of_sheafTheoreticallyEmptySite K hQ hV
   exact ⟨t, (hQ' _).trans (hQ' s).symm⟩
 
 end Empty
@@ -229,9 +229,9 @@ arrows into `v U` along which `s` lifts to `P` a covering sieve, and almost coco
 to a `J`-covering sieve of `U` each of whose arrows `f : W ⟶ U` either has `v f` in that sieve —
 and then `s` lifts over `v W` — or has `v W` sheaf theoretically empty, in which case `s` lifts
 over `v W` because there is only one section there. -/
-public theorem isLocallySurjective_whiskerLeft_of_isAlmostCocontinuous
+public theorem _root_.Stacks.CategoryTheory.Presheaf.isLocallySurjective_whiskerLeft_of_isAlmostCocontinuous
     {v : C ⥤ D} {J : GrothendieckTopology C} {K : GrothendieckTopology D}
-    [K.HasSheafCompose (forget A)] (hv : IsAlmostCocontinuous v J K)
+    [K.HasSheafCompose (forget A)] (hv : Stacks.IsAlmostCocontinuous v J K)
     {P Q : Dᵒᵖ ⥤ A} (hP : IsSheaf K P) (hQ : IsSheaf K Q) {α : P ⟶ Q}
     (hα : IsLocallySurjective K α) :
     IsLocallySurjective J (Functor.whiskerLeft v.op α) := by
@@ -241,7 +241,7 @@ public theorem isLocallySurjective_whiskerLeft_of_isAlmostCocontinuous
   obtain ⟨T, hT, hle⟩ := hv U (imageSieve_mem K α (U := op (v.obj U)) s)
   refine J.superset_covering (fun W f hf ↦ ?_) hT
   rcases hle f hf with hemp | ⟨t, ht⟩
-  · exact exists_app_eq_of_sheafTheoreticallyEmptySite K hP hQ α hemp _
+  · exact Stacks.CategoryTheory.Presheaf.exists_app_eq_of_sheafTheoreticallyEmptySite K hP hQ α hemp _
   · exact ⟨t, ht⟩
 
 end Transfer
@@ -258,24 +258,24 @@ variable {C : Type*} [Category* C] {D : Type*} [Category* D]
 
 /-- The direct image along an almost cocontinuous continuous functor takes locally surjective
 morphisms of sheaves to locally surjective morphisms. -/
-public theorem isLocallySurjective_sheafPushforwardContinuous_map_of_isAlmostCocontinuous
-    [K.HasSheafCompose (forget A)] (hv : IsAlmostCocontinuous v J K)
+public theorem _root_.Stacks.CategoryTheory.Sheaf.isLocallySurjective_sheafPushforwardContinuous_map_of_isAlmostCocontinuous
+    [K.HasSheafCompose (forget A)] (hv : Stacks.IsAlmostCocontinuous v J K)
     {F G : Sheaf K A} {α : F ⟶ G} (hα : IsLocallySurjective α) :
     IsLocallySurjective ((v.sheafPushforwardContinuous A J K).map α) :=
-  Presheaf.isLocallySurjective_whiskerLeft_of_isAlmostCocontinuous hv F.property G.property hα
+  Stacks.CategoryTheory.Presheaf.isLocallySurjective_whiskerLeft_of_isAlmostCocontinuous hv F.property G.property hα
 
 /-- The direct image `Sheaf K A ⥤ Sheaf J A` along an almost cocontinuous continuous functor
 preserves epimorphisms: an epimorphism of `K`-sheaves is locally surjective, local surjectivity is
 preserved, and a locally surjective morphism of `J`-sheaves is an epimorphism. Only the first of
 those three steps needs the sheafification hypotheses, and only on `K`. -/
-public theorem preservesEpimorphisms_sheafPushforwardContinuous_of_isAlmostCocontinuous
+public theorem _root_.Stacks.CategoryTheory.Sheaf.preservesEpimorphisms_sheafPushforwardContinuous_of_isAlmostCocontinuous
     [HasSheafify K A] [K.WEqualsLocallyBijective A]
     [ConcreteCategory.HasFunctorialSurjectiveInjectiveFactorization A]
     [K.HasSheafCompose (forget A)] [J.HasSheafCompose (forget A)] [Balanced (Sheaf K A)]
-    (hv : IsAlmostCocontinuous v J K) :
+    (hv : Stacks.IsAlmostCocontinuous v J K) :
     (v.sheafPushforwardContinuous A J K).PreservesEpimorphisms where
   preserves {F G} α hα := by
-    have := isLocallySurjective_sheafPushforwardContinuous_map_of_isAlmostCocontinuous v J K hv
+    have := Stacks.CategoryTheory.Sheaf.isLocallySurjective_sheafPushforwardContinuous_map_of_isAlmostCocontinuous v J K hv
       ((isLocallySurjective_iff_epi' (A := A) (φ := α)).2 hα)
     infer_instance
 
@@ -292,7 +292,7 @@ variable {C : Type*} [Category* C] {D : Type*} [Category* D]
 /-- The direct image of sheaves valued in a preadditive category is additive: on underlying
 presheaves it is restriction along `v.op`, which only reindexes the components of a natural
 transformation, and addition of natural transformations is pointwise. -/
-public instance additive_sheafPushforwardContinuous
+public instance _root_.Stacks.CategoryTheory.Functor.additive_sheafPushforwardContinuous
     (A : Type*) [Category* A] [Preadditive A] :
     (v.sheafPushforwardContinuous A J K).Additive where
   map_add := rfl
@@ -301,12 +301,12 @@ public instance additive_sheafPushforwardContinuous
 almost cocontinuous continuous functor preserves finite colimits: it is additive, it preserves
 finite limits and hence kernels for every continuous functor, and it preserves epimorphisms by
 almost cocontinuity, so it preserves homology and therefore finite colimits. -/
-public theorem preservesFiniteColimits_sheafPushforwardContinuous_of_isAlmostCocontinuous
+public theorem _root_.Stacks.CategoryTheory.Functor.preservesFiniteColimits_sheafPushforwardContinuous_of_isAlmostCocontinuous
     [HasSheafify J AddCommGrpCat.{w}] [HasSheafify K AddCommGrpCat.{w}]
     [K.WEqualsLocallyBijective AddCommGrpCat.{w}]
-    (hv : IsAlmostCocontinuous v J K) :
+    (hv : Stacks.IsAlmostCocontinuous v J K) :
     PreservesFiniteColimits (v.sheafPushforwardContinuous AddCommGrpCat.{w} J K) := by
-  have := Sheaf.preservesEpimorphisms_sheafPushforwardContinuous_of_isAlmostCocontinuous
+  have := Stacks.CategoryTheory.Sheaf.preservesEpimorphisms_sheafPushforwardContinuous_of_isAlmostCocontinuous
     (A := AddCommGrpCat.{w}) v J K hv
   have := preservesHomology_of_preservesEpis_and_kernels
     (L := v.sheafPushforwardContinuous AddCommGrpCat.{w} J K)
@@ -326,11 +326,11 @@ forced to use, because that universe dominates each site's own `max u v`; see
 `CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat` and
 `CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat`. -/
 @[stacks 04BD "part (1)"]
-public theorem exactFunctor_sheafPushforwardContinuous_of_isAlmostCocontinuous
+public theorem _root_.Stacks.CategoryTheory.Functor.exactFunctor_sheafPushforwardContinuous_of_isAlmostCocontinuous
     {C : Type uC} [Category.{vC} C] {D : Type uD} [Category.{vD} D]
     {J : GrothendieckTopology C} {K : GrothendieckTopology D} {v : C ⥤ D}
-    (hv : IsMorphismOfSites.{max uC vC uD vD} v J K)
-    (ha : IsAlmostCocontinuous v J K) :
+    (hv : Stacks.IsMorphismOfSites.{max uC vC uD vD} v J K)
+    (ha : Stacks.IsAlmostCocontinuous v J K) :
     letI : v.IsContinuous J K := hv.toIsContinuous
     exactFunctor (Sheaf K AddCommGrpCat.{max uC vC uD vD})
       (Sheaf J AddCommGrpCat.{max uC vC uD vD})
@@ -339,28 +339,28 @@ public theorem exactFunctor_sheafPushforwardContinuous_of_isAlmostCocontinuous
   have : UnivLE.{max uC vC, max uC vC uD vD} := ⟨fun α ↦ small_max.{max uD vD} α⟩
   have : UnivLE.{max uD vD, max uC vC uD vD} := ⟨fun α ↦ small_max.{max uC vC} α⟩
   have : HasSheafify J AddCommGrpCat.{max uC vC uD vD} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat J
+    Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat J
   have : HasSheafify K AddCommGrpCat.{max uC vC uD vD} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat K
+    Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat K
   have : K.WEqualsLocallyBijective AddCommGrpCat.{max uC vC uD vD} :=
-    GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat K
-  exact ⟨preservesFiniteLimits_sheafPushforwardContinuous J K v _,
-    preservesFiniteColimits_sheafPushforwardContinuous_of_isAlmostCocontinuous v J K ha⟩
+    Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat K
+  exact ⟨Stacks.CategoryTheory.Functor.preservesFiniteLimits_sheafPushforwardContinuous J K v _,
+    Stacks.CategoryTheory.Functor.preservesFiniteColimits_sheafPushforwardContinuous_of_isAlmostCocontinuous v J K ha⟩
 
 /-- **Stacks 04BD (1)** for sites that are small categories, with sheaves of abelian groups in the
 site's own universe: the setting of the source, in which the hypotheses are exactly the source's,
 namely a morphism of sites whose continuous functor is almost cocontinuous. -/
 @[stacks 04BD "part (1), for small sites"]
-public theorem exactFunctor_sheafPushforwardContinuous_of_isAlmostCocontinuous_of_smallCategory
+public theorem _root_.Stacks.CategoryTheory.Functor.exactFunctor_sheafPushforwardContinuous_of_isAlmostCocontinuous_of_smallCategory
     {C : Type u} [SmallCategory C] {D : Type u} [SmallCategory D]
     {J : GrothendieckTopology C} {K : GrothendieckTopology D} {v : C ⥤ D}
-    (hv : IsMorphismOfSites.{u} v J K) (ha : IsAlmostCocontinuous v J K) :
+    (hv : Stacks.IsMorphismOfSites.{u} v J K) (ha : Stacks.IsAlmostCocontinuous v J K) :
     letI : v.IsContinuous J K := hv.toIsContinuous
     exactFunctor (Sheaf K AddCommGrpCat.{u}) (Sheaf J AddCommGrpCat.{u})
       (v.sheafPushforwardContinuous AddCommGrpCat.{u} J K) := by
   let : v.IsContinuous J K := hv.toIsContinuous
-  exact ⟨preservesFiniteLimits_sheafPushforwardContinuous J K v _,
-    preservesFiniteColimits_sheafPushforwardContinuous_of_isAlmostCocontinuous v J K ha⟩
+  exact ⟨Stacks.CategoryTheory.Functor.preservesFiniteLimits_sheafPushforwardContinuous J K v _,
+    Stacks.CategoryTheory.Functor.preservesFiniteColimits_sheafPushforwardContinuous_of_isAlmostCocontinuous v J K ha⟩
 
 end CategoryTheory.Functor
 
@@ -395,7 +395,7 @@ public theorem preservesEpimorphisms_pushforward_of_isAlmostCocontinuous
         ((PresheafOfModules.toPresheaf R.obj).map f.val) := EpiMono.isLocallySurjective_of_epi f
     have h2 : Presheaf.IsLocallySurjective J (Functor.whiskerLeft v.op
         ((PresheafOfModules.toPresheaf R.obj).map f.val)) :=
-      Presheaf.isLocallySurjective_whiskerLeft_of_isAlmostCocontinuous hv M.isSheaf N.isSheaf h1
+      CategoryTheory.Presheaf.isLocallySurjective_whiskerLeft_of_isAlmostCocontinuous hv M.isSheaf N.isSheaf h1
     exact EpiMono.epi_of_isLocallySurjective _ h2
 
 /-- **Right exact half of Stacks 04BD (2).** The direct image of sheaves of modules along an almost
@@ -435,7 +435,7 @@ public theorem exactFunctor_pushforward_of_isAlmostCocontinuous
     exactFunctor (SheafOfModules.{m} R) (SheafOfModules.{m} S)
       (SheafOfModules.pushforward φ) := by
   let : v.IsContinuous J K := hv.toIsContinuous
-  exact ⟨SheafOfModules.preservesFiniteLimits_pushforward φ,
+  exact ⟨Root.SheafOfModules.preservesFiniteLimits_pushforward φ,
     preservesFiniteColimits_pushforward_of_isAlmostCocontinuous v φ ha⟩
 
 /-- **Stacks 04BD (2)** with the four sheafification hypotheses replaced by the single universe
@@ -461,12 +461,12 @@ public theorem exactFunctor_pushforward_of_isAlmostCocontinuous_of_univLE
     @UnivLE.trans.{max uC vC, max uC vC uD vD, m} h₁ inferInstance
   have : UnivLE.{max uD vD, m} :=
     @UnivLE.trans.{max uD vD, max uC vC uD vD, m} h₂ inferInstance
-  have : HasSheafify J AddCommGrpCat.{m} := GrothendieckTopology.hasSheafify_addCommGrpCat J
-  have : HasSheafify K AddCommGrpCat.{m} := GrothendieckTopology.hasSheafify_addCommGrpCat K
+  have : HasSheafify J AddCommGrpCat.{m} := CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat J
+  have : HasSheafify K AddCommGrpCat.{m} := CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat K
   have : J.WEqualsLocallyBijective AddCommGrpCat.{m} :=
-    GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat J
+    CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat J
   have : K.WEqualsLocallyBijective AddCommGrpCat.{m} :=
-    GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat K
+    CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat K
   exact exactFunctor_pushforward_of_isAlmostCocontinuous hv ha φ
 
 /-- **Stacks 04BD (2)** for sites that are small categories, with the sheaf of rings and the
@@ -484,7 +484,7 @@ public theorem exactFunctor_pushforward_of_isAlmostCocontinuous_of_smallCategory
     exactFunctor (SheafOfModules.{u} R) (SheafOfModules.{u} S)
       (SheafOfModules.pushforward φ) := by
   let : v.IsContinuous J K := hv.toIsContinuous
-  exact ⟨SheafOfModules.preservesFiniteLimits_pushforward φ,
+  exact ⟨Root.SheafOfModules.preservesFiniteLimits_pushforward φ,
     preservesFiniteColimits_pushforward_of_isAlmostCocontinuous v φ ha⟩
 
 end Stacks.SheafOfModules.PushforwardRightExact
@@ -651,7 +651,7 @@ for it) specialized to `elementPostcomp`, and it needed only continuity, proved 
 public instance elementPostcomp_preservesFiniteLimits (s : G ⟶ F) :
     PreservesFiniteLimits ((elementPostcomp s).sheafPushforwardContinuous
       (Type vC) (elementTopology G) (elementTopology F)) :=
-  Functor.preservesFiniteLimits_sheafPushforwardContinuous _ _ _ _
+  CategoryTheory.Functor.preservesFiniteLimits_sheafPushforwardContinuous _ _ _ _
 
 end OverSite
 
@@ -759,6 +759,6 @@ for it) specialized to `elementPostcomp`, and it needed only continuity, proved 
 public instance elementPostcomp_preservesFiniteLimits (s : G ⟶ F) :
     PreservesFiniteLimits ((elementPostcomp s).sheafPushforwardContinuous
       (Type u) (elementTopology X G) (elementTopology X F)) :=
-  Functor.preservesFiniteLimits_sheafPushforwardContinuous _ _ _ _
+  CategoryTheory.Functor.preservesFiniteLimits_sheafPushforwardContinuous _ _ _ _
 
 end Stacks.Sheaves.LocalizedRingedTopos

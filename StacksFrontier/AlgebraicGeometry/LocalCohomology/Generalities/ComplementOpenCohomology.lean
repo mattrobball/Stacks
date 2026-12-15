@@ -57,7 +57,7 @@ the functoriality of the structure sheaf of `X`, and the comparison is the ident
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.ModuleComparison
 open Stacks.LocalCohomologyTilde
 

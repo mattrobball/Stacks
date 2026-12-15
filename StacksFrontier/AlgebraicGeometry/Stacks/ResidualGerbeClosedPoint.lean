@@ -45,15 +45,17 @@ Noetherian and one-point over `x`, it meets the specification of the residual ge
 * [Stacks Project, Tag 0H27](https://stacks.math.columbia.edu/tag/0H27)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The reduced closed substack on a closed point is the residual gerbe.** Let `𝒳` be a locally
 Noetherian algebraic stack over `S`, `x` a closed point of `|𝒳|`, and `Q` an object property of
@@ -136,3 +138,4 @@ theorem exists_isResidualGerbeAt_and_isClosed_singleton_iff_isClosedImmersion
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

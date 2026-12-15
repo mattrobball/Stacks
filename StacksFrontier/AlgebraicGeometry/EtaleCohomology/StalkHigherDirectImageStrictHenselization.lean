@@ -42,45 +42,47 @@ their target as a colimit, and cohomology of the limit vanishes when it vanishes
   degree when it vanishes on every level.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
-open AlgebraicGeometry.Scheme Stacks.EtaleCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
+open _root_.AlgebraicGeometry.Scheme Stacks.EtaleCohomology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 attribute [local instance 2000]
   HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
-variable {S : Scheme.{u}} (s : GeometricPoint S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (s : GeometricPoint S)
 
 /-- A chosen affine open neighbourhood of the image of a geometric point. -/
 def affineNeighborhoodOfGeometricPoint : S.Opens :=
-  (exists_isAffineOpen_mem_and_subset (x := s.hom (closedPoint s.residueField))
+  (AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := s.hom (closedPoint s.residueField))
     (U := ⊤) trivial).choose
 
 /-- The chosen neighbourhood `affineNeighborhoodOfGeometricPoint s` is an affine open. -/
 theorem isAffineOpen_affineNeighborhoodOfGeometricPoint :
-    IsAffineOpen (affineNeighborhoodOfGeometricPoint s) :=
-  (exists_isAffineOpen_mem_and_subset (x := s.hom (closedPoint s.residueField))
+    AlgebraicGeometry.IsAffineOpen (affineNeighborhoodOfGeometricPoint s) :=
+  (AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := s.hom (closedPoint s.residueField))
     (U := ⊤) trivial).choose_spec.1
 
 /-- The image of `s` lies in `affineNeighborhoodOfGeometricPoint s`. -/
 theorem mem_affineNeighborhoodOfGeometricPoint :
     s.hom (closedPoint s.residueField) ∈ affineNeighborhoodOfGeometricPoint s :=
-  (exists_isAffineOpen_mem_and_subset (x := s.hom (closedPoint s.residueField))
+  (AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := s.hom (closedPoint s.residueField))
     (U := ⊤) trivial).choose_spec.2.1
 
 /-- The chosen neighbourhood `affineNeighborhoodOfGeometricPoint s` is an affine scheme. -/
 private instance isAffine_affineNeighborhoodOfGeometricPoint :
-    IsAffine (affineNeighborhoodOfGeometricPoint s : Scheme.{u}) :=
+    AlgebraicGeometry.IsAffine (affineNeighborhoodOfGeometricPoint s : AlgebraicGeometry.Scheme.{u}) :=
   isAffineOpen_affineNeighborhoodOfGeometricPoint s
 
-variable (B : BigEtaleSite.{u}) (hS : B.Contains S) {X : Scheme.{u}} (f : X ⟶ S)
+variable (B : BigEtaleSite.{u}) (hS : B.Contains S) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- For every abelian sheaf `F` on `X_étale`, the restrictions
 `F(X ×_S V) ⟶ Γ(X ×_S Spec(𝒪^{sh}_{S,s}), p⁻¹F)`, over the directed system of affine étale
@@ -124,9 +126,9 @@ theorem isIso_strictHenselizationSectionsMap_of_input
 /-- `p⁻¹` carries injective sheaves to `Γ`-acyclic ones, given the vanishing input. -/
 theorem rightAcyclic_strictHenselizationPullback_of_input (hv : StalkVanishingInput s B hS f)
     (I : Sheaf (smallEtaleTopology X) Ab.{u + 1}) (hI : Injective I) :
-    (Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f s))
-      Ab.{u + 1}).rightAcyclic
-        ((smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hS f s)).obj I) :=
+    (CategoryTheory.Functor.rightAcyclic (Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f s))
+      Ab.{u + 1})
+        ((smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hS f s)).obj I)) :=
   rightAcyclic_strictHenselizationPullback_of_isZero B S hS s _
     (mem_affineNeighborhoodOfGeometricPoint s) f hv I hI
 
@@ -134,12 +136,12 @@ theorem rightAcyclic_strictHenselizationPullback_of_input (hv : StalkVanishingIn
 `(Rf_*K)_s ≅ RΓ(X ×_S Spec(𝒪^{sh}_{S,s}), p⁻¹K)`, naturally in `K ∈ D⁺(X_étale)`. -/
 def stalkDerivedPushforwardIsoOfInputs (h0 : StalkSectionsColimitInput s B hS f)
     (hv : StalkVanishingInput s B hS f) :
-    (smallEtalePullbackAb
-        (strictHenselizationBaseChangeToSource B hS f s)).mapDerivedCategoryPlus ⋙
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (smallEtalePullbackAb
+        (strictHenselizationBaseChangeToSource B hS f s))) ⋙
         (Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f s))
           Ab.{u + 1}).rightDerivedFunctorPlus ≅
       (smallEtalePushforwardAb f).rightDerivedFunctorPlus ⋙
-        (smallEtaleStalkAb s.hom).mapDerivedCategoryPlus :=
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (smallEtaleStalkAb s.hom)) :=
   have := isIso_strictHenselizationSectionsMap_of_input h0
   strictHenselizationStalkPlusIsoOfRightAcyclic B hS f s
     (strictHenselizationSectionsMap B S hS s f)
@@ -155,8 +157,8 @@ def stalkDerivedPushforwardHomologyIsoOfInputs (h0 : StalkSectionsColimitInput s
       (DerivedCategory.Plus.homologyFunctor Ab.{u + 1} n).obj
         ((Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f s))
           Ab.{u + 1}).rightDerivedFunctorPlus.obj
-          ((smallEtalePullbackAb
-            (strictHenselizationBaseChangeToSource B hS f s)).mapDerivedCategoryPlus.obj K)) :=
+          ((CategoryTheory.Functor.mapDerivedCategoryPlus (smallEtalePullbackAb
+            (strictHenselizationBaseChangeToSource B hS f s))).obj K)) :=
   have := isIso_strictHenselizationSectionsMap_of_input h0
   strictHenselizationStalkHomologyIsoOfRightAcyclic B hS f s
     (strictHenselizationSectionsMap B S hS s f)
@@ -166,9 +168,9 @@ def stalkDerivedPushforwardHomologyIsoOfInputs (h0 : StalkSectionsColimitInput s
 `(Rⁿf_*F)_s ≅ Hⁿ(X ×_S Spec(𝒪^{sh}_{S,s}), p⁻¹F)` for an abelian sheaf `F` on `X_étale`. -/
 def stalkHigherDirectImageIsoOfInputs (h0 : StalkSectionsColimitInput s B hS f)
     (hv : StalkVanishingInput s B hS f) (F : Sheaf (smallEtaleTopology X) Ab.{u + 1}) (n : ℤ) :
-    (smallEtaleStalkAb s.hom).obj (((smallEtalePushforwardAb f).rightDerivedPlus n).obj F) ≅
-      ((Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f s))
-          Ab.{u + 1}).rightDerivedPlus n).obj
+    (smallEtaleStalkAb s.hom).obj (((CategoryTheory.Functor.rightDerivedPlus (smallEtalePushforwardAb f) n)).obj F) ≅
+      ((CategoryTheory.Functor.rightDerivedPlus (Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f s))
+          Ab.{u + 1}) n)).obj
         ((smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hS f s)).obj F) :=
   have := isIso_strictHenselizationSectionsMap_of_input h0
   strictHenselizationStalkRightDerivedIsoOfRightAcyclic B hS f s
@@ -184,15 +186,15 @@ def stalkHigherDirectImageRightDerivedIsoOfInputs (h0 : StalkSectionsColimitInpu
       ((Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f s))
           Ab.{u + 1}).rightDerived n).obj
         ((smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hS f s)).obj F) :=
-  (smallEtaleStalkAb s.hom).mapIso (rightDerivedPlusObjIso _ F n).symm ≪≫
-    stalkHigherDirectImageIsoOfInputs h0 hv F n ≪≫ rightDerivedPlusObjIso _ _ n
+  (smallEtaleStalkAb s.hom).mapIso (CategoryTheory.rightDerivedPlusObjIso _ F n).symm ≪≫
+    stalkHigherDirectImageIsoOfInputs h0 hv F n ≪≫ CategoryTheory.rightDerivedPlusObjIso _ _ n
 
 variable (B hS f s) in
 /-- For `f` quasi-compact and quasi-separated, `StalkVanishingInput s B hS f` holds. -/
-theorem stalkVanishingInput [QuasiCompact f] [QuasiSeparated f] : StalkVanishingInput s B hS f := by
+theorem stalkVanishingInput [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] : StalkVanishingInput s B hS f := by
   intro F p h
   exact Stacks.EtaleCohomology.ColimitBaseChange.isZero_rightDerivedΓ_limit_of_levels
-    (affineNeighborhoodOfGeometricPoint s : Scheme.{u})
+    (affineNeighborhoodOfGeometricPoint s : AlgebraicGeometry.Scheme.{u})
     (sourceOverOpen S (affineNeighborhoodOfGeometricPoint s) f)
     (etaleNeighborhoodDirectedSystem B S hS s (affineNeighborhoodOfGeometricPoint s)
       (mem_affineNeighborhoodOfGeometricPoint s)) F
@@ -210,15 +212,15 @@ section DegreeZero
 
 open Stacks.EtaleCohomology.ColimitBaseChange
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
-  (U : S.Opens) (hU : s.hom (closedPoint s.residueField) ∈ U) {X : Scheme.{u}} (f : X ⟶ S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+  (U : S.Opens) (hU : s.hom (closedPoint s.residueField) ∈ U) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
   (F : Sheaf (smallEtaleTopology X) Ab.{u + 1})
 
 /-- The degree-zero diagram of the neighbourhood system is the Γ-diagram of [Stacks, Tag 03Q6]
 at the system of base changes `Z_a ×_U X_U` and the restriction of `F` to `X_U`. -/
 def levelGammaDiagramIso :
     levelGammaDiagram B S hS s U hU f F ≅
-      gammaDiagram (U : Scheme.{u}) (sourceOverOpen S U f)
+      gammaDiagram (U : AlgebraicGeometry.Scheme.{u}) (sourceOverOpen S U f)
         (etaleNeighborhoodDirectedSystem B S hS s U hU)
         ((smallEtalePullbackAb (pullback.fst f U.ι)).obj F) :=
   NatIso.ofComponents (fun _ => Iso.refl _)
@@ -228,7 +230,7 @@ def levelGammaDiagramIso :
 `X ×_S Spec(𝒪^{sh}_{S,s})`. -/
 def levelGammaCoconeIso :
     (Cocone.precompose (levelGammaDiagramIso B S hS s U hU f F).inv).obj
-        (gammaCocone (U : Scheme.{u}) (sourceOverOpen S U f)
+        (gammaCocone (U : AlgebraicGeometry.Scheme.{u}) (sourceOverOpen S U f)
           (etaleNeighborhoodDirectedSystem B S hS s U hU)
           ((smallEtalePullbackAb (pullback.fst f U.ι)).obj F)
           (strictHenselizationDirectedLimitCone B S hS s U hU f)
@@ -242,13 +244,13 @@ def levelGammaCoconeIso :
 /-- For `f` quasi-compact and quasi-separated and `U` affine, the cocone of restrictions
 `F(X ×_S N_a) ⟶ Γ(X ×_S Spec(𝒪^{sh}_{S,s}), p⁻¹F)` over the neighbourhood system is a colimit
 cocone. -/
-def isColimitStrictHenselizationSectionsCocone [QuasiCompact f] [QuasiSeparated f]
-    [IsAffine (U : Scheme.{u})] :
+def isColimitStrictHenselizationSectionsCocone [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
+    [AlgebraicGeometry.IsAffine (U : AlgebraicGeometry.Scheme.{u})] :
     IsColimit (strictHenselizationSectionsCocone B S hS s U hU f F) :=
   isColimitStrictHenselizationSectionsCoconeOfLevelGamma B S hS s U hU f F
     (IsColimit.ofIsoColimit
       ((IsColimit.precomposeInvEquiv (levelGammaDiagramIso B S hS s U hU f F) _).symm
-        (isColimitGammaCocone (T := (U : Scheme.{u})) (X := sourceOverOpen S U f)
+        (isColimitGammaCocone (T := (U : AlgebraicGeometry.Scheme.{u})) (X := sourceOverOpen S U f)
           (Z := etaleNeighborhoodDirectedSystem B S hS s U hU)
           ((smallEtalePullbackAb (pullback.fst f U.ι)).obj F)
           (strictHenselizationDirectedLimitCone B S hS s U hU f)
@@ -262,7 +264,7 @@ end DegreeZero
 variable (B hS f s) in
 /-- For `f` quasi-compact and quasi-separated, `StalkSectionsColimitInput s B hS f` holds. -/
 @[sga "4 VIII 5.1" "special case"]
-theorem stalkSectionsColimitInput [QuasiCompact f] [QuasiSeparated f] :
+theorem stalkSectionsColimitInput [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] :
     StalkSectionsColimitInput s B hS f := fun F =>
   ⟨isColimitStrictHenselizationSectionsCocone B S hS s _ (mem_affineNeighborhoodOfGeometricPoint s)
     f F⟩
@@ -271,8 +273,8 @@ theorem stalkSectionsColimitInput [QuasiCompact f] [QuasiSeparated f] :
 
 section Tag03Q9
 
-variable (B : BigEtaleSite.{u}) {S : Scheme.{u}} (hS : B.Contains S) {X : Scheme.{u}} (f : X ⟶ S)
-  [QuasiCompact f] [QuasiSeparated f] (s : GeometricPoint S)
+variable (B : BigEtaleSite.{u}) {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+  [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] (s : GeometricPoint S)
 
 /-- For `f : X ⟶ S` quasi-compact and quasi-separated, `s` a geometric point of `S` and
 `p : X ×_S Spec(𝒪^{sh}_{S,s}) ⟶ X` the projection,
@@ -299,8 +301,8 @@ def stalkDerivedPushforwardHomologyIso
       (DerivedCategory.Plus.homologyFunctor Ab.{u + 1} n).obj
         ((Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f s))
           Ab.{u + 1}).rightDerivedFunctorPlus.obj
-          ((smallEtalePullbackAb
-            (strictHenselizationBaseChangeToSource B hS f s)).mapDerivedCategoryPlus.obj K)) :=
+          ((CategoryTheory.Functor.mapDerivedCategoryPlus (smallEtalePullbackAb
+            (strictHenselizationBaseChangeToSource B hS f s))).obj K)) :=
   stalkDerivedPushforwardHomologyIsoOfInputs (stalkSectionsColimitInput s B hS f)
     (stalkVanishingInput s B hS f) K n
 
@@ -310,12 +312,12 @@ def stalkDerivedPushforwardHomologyIso
 `D^+(Ab)`, as an isomorphism of functors on `D^+(X_étale)`, the stalk and `p^{-1}` acting \
 degreewise"]
 def stalkDerivedPushforwardIso :
-    (smallEtalePullbackAb
-        (strictHenselizationBaseChangeToSource B hS f s)).mapDerivedCategoryPlus ⋙
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (smallEtalePullbackAb
+        (strictHenselizationBaseChangeToSource B hS f s))) ⋙
         (Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f s))
           Ab.{u + 1}).rightDerivedFunctorPlus ≅
       (smallEtalePushforwardAb f).rightDerivedFunctorPlus ⋙
-        (smallEtaleStalkAb s.hom).mapDerivedCategoryPlus :=
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (smallEtaleStalkAb s.hom)) :=
   stalkDerivedPushforwardIsoOfInputs (stalkSectionsColimitInput s B hS f)
     (stalkVanishingInput s B hS f)
 
@@ -324,3 +326,4 @@ end Tag03Q9
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -57,6 +57,7 @@ the equivalence objectwise.
 * [Stacks Project, Tag 08XA](https://stacks.math.columbia.edu/tag/08XA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -82,6 +83,7 @@ theorem Algebra.UniversallyInjective.of_faithfullyFlat (R A : Type u) [CommRing 
   exact congrArg _ (h hxy)
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable (R A : Type u) [CommRing R] [CommRing A] [Algebra R A] [Module.FaithfullyFlat R A]
 
@@ -119,3 +121,4 @@ noncomputable def baseExtensionFullyFaithfulOfFaithfullyFlat :
 end ModuleCat
 
 end
+end Stacks

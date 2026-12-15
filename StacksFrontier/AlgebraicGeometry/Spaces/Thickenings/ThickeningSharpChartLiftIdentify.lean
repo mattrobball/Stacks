@@ -28,15 +28,17 @@ of two morphisms at a chart being inherited by every chart above it.
   extensionality is an input of.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Two morphisms of sheaves of rings on the small étale site agreeing over a cover-dense class
 of charts are equal.**
@@ -105,7 +107,7 @@ theorem comp_preimage_ι_eq_chartBaseChangeMap (hZ : IsThickening B S hS X Z.val
       structureSharp B S hS (subspaceInclusion B S hS X Z ≫ c))
     (V : SmallEtale B S hS W.obj)
     (j : StructuredArrow (op (chartBaseChange B S hS c V)) (comparisonFunctor B S hS X).op)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V))]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V))]
     (ψ : (SmallEtale.toOver B S hS X.obj).obj j.right.unop ⟶
       (SmallEtale.toOver B S hS W.obj).obj V)
     (hψ : (BigFppfOver.toScheme B S hS).map ψ =
@@ -126,3 +128,4 @@ theorem comp_preimage_ι_eq_chartBaseChangeMap (hZ : IsThickening B S hS X Z.val
 end AlgebraicGeometry.Space
 
 end
+end Stacks

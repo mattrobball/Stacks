@@ -144,35 +144,37 @@ checked.
 * [Stacks Project, Tag 02X1](https://stacks.math.columbia.edu/tag/02X1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u m
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- A single surjective étale morphism of schemes is an fpqc covering: an étale morphism is
 flat and locally of finite presentation, hence open, so no quasi-compactness intervenes. -/
-theorem ofArrows_mem_fpqcPrecoverage_of_surjective_etale {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (hs : Surjective f) (he : Etale f) :
-    Presieve.ofArrows (fun _ : PUnit.{1} => X) (fun _ => f) ∈ Scheme.fpqcPrecoverage Y :=
-  mem_fpqcPrecoverage_of_mem_coveringPrecoverage Scheme.etalePrecoverage
+theorem ofArrows_mem_fpqcPrecoverage_of_surjective_etale {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (hs : AlgebraicGeometry.Surjective f) (he : AlgebraicGeometry.Etale f) :
+    Presieve.ofArrows (fun _ : PUnit.{1} => X) (fun _ => f) ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage Y :=
+  mem_fpqcPrecoverage_of_mem_coveringPrecoverage AlgebraicGeometry.Scheme.etalePrecoverage
     (Or.inr (Or.inr (Or.inl rfl)))
-    ((Scheme.ofArrows_mem_precoverage_iff (P := (@Etale.{u} : MorphismProperty Scheme.{u}))
+    ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       (X := fun _ : PUnit.{1} => X) (f := fun _ => f)).2
       ⟨fun x => ⟨PUnit.unit, hs.surj x⟩, fun _ => he⟩)
 
 /-- Local projectivity passes to a module isomorphic to the pullback of a quasi-coherent locally
 projective module (Stacks 060M). -/
-private theorem isLocallyProjective_of_iso_pullback {X Y : Scheme.{u}} (f : X ⟶ Y)
+private theorem isLocallyProjective_of_iso_pullback {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     {G : Y.Modules} {N : X.Modules} [G.IsQuasicoherent]
-    (e : (Scheme.Modules.pullback f).obj G ≅ N) (hG : Scheme.Modules.IsLocallyProjective G) :
+    (e : (AlgebraicGeometry.Scheme.Modules.pullback f).obj G ≅ N) (hG : Scheme.Modules.IsLocallyProjective G) :
     Scheme.Modules.IsLocallyProjective N :=
   Scheme.Modules.isLocallyProjective_of_iso e (pullback_isLocallyProjective f _ hG)
 
@@ -188,7 +190,7 @@ theorem exists_chart_over_of_isSurjective (hF : IsAlgebraicSpace B S hS F)
     (U : SmallEtale B S hS F) (hsurj : IsSurjective B S hS U.obj.hom)
     (V : SmallEtale B S hS F) :
     ∃ (W : SmallEtale B S hS F) (a : W ⟶ V) (_ : W ⟶ U),
-      Surjective (chartSchemeMap a) ∧ Etale (chartSchemeMap a) := by
+      AlgebraicGeometry.Surjective (chartSchemeMap a) ∧ AlgebraicGeometry.Etale (chartSchemeMap a) := by
   have hsurjP := (presheafSurjective_iff_isSurjective_yoneda B S hS F hF
     U.obj.left U.obj.hom).2 hsurj
   have hrep : yoneda.relativelyRepresentable U.obj.hom := U.property.rep
@@ -197,10 +199,10 @@ theorem exists_chart_over_of_isSurjective (hF : IsAlgebraicSpace B S hS F)
   have hw : yoneda.map p ≫ U.obj.hom = yoneda.map q ≫ V.obj.hom := by
     rw [hp, Functor.relativelyRepresentable.map_fst']
     exact hrep.w V.obj.hom
-  have hqEtale : Etale ((BigFppfOver.toScheme B S hS).map q) :=
+  have hqEtale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) :=
     U.property.property V.obj.hom (hrep.fst V.obj.hom) (hrep.snd V.obj.hom)
       (hrep.isPullback V.obj.hom)
-  have hqSurj : Surjective ((BigFppfOver.toScheme B S hS).map q) :=
+  have hqSurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) :=
     hsurjP.property V.obj.hom (hrep.fst V.obj.hom) (hrep.snd V.obj.hom)
       (hrep.isPullback V.obj.hom)
   exact ⟨⟨CostructuredArrow.mk (yoneda.map q ≫ V.obj.hom),
@@ -221,7 +223,7 @@ quasi-coherence of the chart restrictions, and the identification of a chart res
 the pullback of the restriction to a larger chart. -/
 theorem isLocallyProjective_restrictToChartScheme_of_isSurjective
     (hF : IsAlgebraicSpace B S hS F) (M : Modules.{u, u} B S hS F hF)
-    (hM : M.IsQuasicoherentOnSite)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (U : SmallEtale B S hS F) (hsurj : IsSurjective B S hS U.obj.hom)
     (hU : Scheme.Modules.IsLocallyProjective (restrictToChartScheme B S hS F hF M U))
     (V : SmallEtale B S hS F) :
@@ -252,7 +254,7 @@ atlas.  Quasi-coherence of `M` is the source's standing hypothesis on the module
 @[stacks 060Q]
 theorem exists_surjective_isLocallyProjective_iff_forall
     (hF : IsAlgebraicSpace B S hS F) (M : Modules.{u, u} B S hS F hF)
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     (∃ U : SmallEtale B S hS F, IsSurjective B S hS U.obj.hom ∧
         Scheme.Modules.IsLocallyProjective (restrictToChartScheme B S hS F hF M U)) ↔
       ∀ U : SmallEtale B S hS F,
@@ -280,11 +282,11 @@ theorem isLocallyProjective_restrictToChartScheme_modulePullback
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (G : Modules.{u, u} B S hS Y.obj Y.property)
     (hqcY : ∀ V : SmallEtale B S hS Y.obj,
       (restrictToChartScheme B S hS Y.obj Y.property G V).IsQuasicoherent)
-    (hqcX : ((modulePullback B S hS f).obj G).IsQuasicoherentOnSite)
+    (hqcX : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS f).obj G)))
     (hsquare : ∀ (U : SmallEtale B S hS X.obj) (V : SmallEtale B S hS Y.obj)
         (ψ : U.obj.left ⟶ V.obj.left), U.obj.hom ≫ f.hom = yoneda.map ψ ≫ V.obj.hom →
       (restrictToChartScheme B S hS X.obj X.property ((modulePullback B S hS f).obj G) U ≅
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map ψ)).obj
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map ψ)).obj
           (restrictToChartScheme B S hS Y.obj Y.property G V)))
     (hG : ∀ V : SmallEtale B S hS Y.obj,
       Scheme.Modules.IsLocallyProjective (restrictToChartScheme B S hS Y.obj Y.property G V))
@@ -313,3 +315,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

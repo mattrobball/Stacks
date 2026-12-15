@@ -36,17 +36,19 @@ of each argument is unchanged.
 * [Stacks Project, Tag 089J](https://stacks.math.columbia.edu/tag/089J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A point of `X` lying over the image of a point `u` of `T₂` under `ν : T₂ ⟶ T` lifts to a point
 of the base change of `f : X ⟶ T` along `ν` lying over `u`. -/
@@ -55,7 +57,7 @@ theorem exists_pullback_point_of_pointsToScheme_eq {T T₂ : BigFppfOver B S hS}
     {x : points B S hS X.obj} {u : (BigFppfOver.toScheme B S hS).obj T₂}
     (hx : pointsToScheme B S hS T (pointsMap B S hS X.obj f.hom x) =
       (BigFppfOver.toScheme B S hS).map ν u) :
-    ∃ y : points B S hS (pullback f (schemeSpaceMap ν)).obj,
+    ∃ y : points B S hS (Limits.pullback f (schemeSpaceMap ν)).obj,
       pointsMap B S hS _ (pullback.fst f (schemeSpaceMap ν)).hom y = x ∧
       pointsToScheme B S hS T₂
         (pointsMap B S hS _ (pullback.snd f (schemeSpaceMap ν)).hom y) = u := by
@@ -89,7 +91,7 @@ theorem pointsToScheme_pointsMap_pointsEquivScheme_symm {V T : BigFppfOver B S h
 
 /-- The scheme map of the site corresponding to an étale morphism `ν` is flat. -/
 private theorem isFlat_schemeSpaceMap_of_etale {T T₂ : BigFppfOver B S hS} (ν : T₂ ⟶ T)
-    (hνet : Etale ((BigFppfOver.toScheme B S hS).map ν)) :
+    (hνet : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ν)) :
     IsFlat B S hS (schemeSpaceMap ν).hom :=
   isFlat_of_presheafEtale B S hS ((presheaf_yoneda_map_iff B S hS
     AlgebraicGeometry.Etale.etale_isStableUnderBaseChange ν).2 hνet)
@@ -114,11 +116,11 @@ spread out over an étale neighbourhood of `t` by
 back down to `X` and contradicted by `f_* 𝒪 = 𝒪`. -/
 theorem isPreconnected_fibre_of_isProper_of_isIso_fSharp_of_isAffine
     {T : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace T) (hf : IsProper B S hS f.hom)
     [IsIso (smallEtaleRingedToposHom B S hS f).fSharp]
     (t : (BigFppfOver.toScheme B S hS).obj T) :
-    IsPreconnected {x : points B S hS X.obj |
+    _root_.IsPreconnected {x : points B S hS X.obj |
       pointsToScheme B S hS T (pointsMap B S hS X.obj f.hom x) = t} := by
   classical
   rw [isPreconnected_iff_subset_of_disjoint_closed]
@@ -139,13 +141,13 @@ theorem isPreconnected_fibre_of_isProper_of_isIso_fSharp_of_isAffine
     isProper_comp B S hS hVsp X.property hT ρ f.hom hρP hf
   have hmProper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B S hS).map m) := by
     have hpre : (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map m) := by
       rw [hm]
       exact (presheaf_isProper_iff B S hS (ρ ≫ f.hom) hVsp hT
         (by rw [← hm]; exact Functor.relativelyRepresentable.map yoneda m)).mp hcompP
     change (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative yoneda (yoneda.map m) at hpre
     have hpm := MorphismProperty.of_relative_map hpre
     exact hpm
@@ -172,7 +174,7 @@ theorem isPreconnected_fibre_of_isProper_of_isIso_fSharp_of_isAffine
     Stacks.SteinFactorization.exists_etaleNeighborhood_isClopen_of_isProper_of_isAffine
     ((BigFppfOver.toScheme B S hS).map m) t P Q (hP₀.preimage hψc) (hQ₀.preimage hψc) hcov' hdisj'
   obtain ⟨Zu, ν, κ, u', -, hκ, hκν, hνet, hκu, hνu⟩ :=
-    exists_affine_siteObject_of_etaleNeighborhood B S hS (inferInstance : IsAffine Tsch) U
+    exists_affine_siteObject_of_etaleNeighborhood B S hS (inferInstance : AlgebraicGeometry.IsAffine Tsch) U
   -- the base change of `f` to `Zu`
   have hflat := isFlat_schemeSpaceMap_of_etale ν hνet
   let sq := IsPullback.of_hasPullback f (schemeSpaceMap ν)
@@ -224,10 +226,10 @@ theorem isPreconnected_fibre_of_isProper_of_isIso_fSharp_of_isAffine
       (z ∈ A' ↔ (BigFppfOver.toScheme B S hS).map a z ∈ P) := by
     intro z hz
     have hsnd : pullback.snd ((BigFppfOver.toScheme B S hS).map m) U.toBase (lam z) = U.point := by
-      rw [← Scheme.Hom.comp_apply, pullback.lift_snd, Scheme.Hom.comp_apply, hz, hκu]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, pullback.lift_snd, AlgebraicGeometry.Scheme.Hom.comp_apply, hz, hκu]
     have hfst : pullback.fst ((BigFppfOver.toScheme B S hS).map m) U.toBase (lam z) =
         (BigFppfOver.toScheme B S hS).map a z := by
-      rw [← Scheme.Hom.comp_apply, pullback.lift_fst]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, pullback.lift_fst]
     change lam z ∈ A ↔ _
     rw [hAp (lam z) hsnd, hfst]
   -- the points of the base change of the Chow cover, read in `X'`
@@ -315,7 +317,7 @@ theorem isPreconnected_fibre_of_isProper_of_isIso_fSharp_of_scheme
     {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace T) (hf : IsProper B S hS f.hom)
     [IsIso (smallEtaleRingedToposHom B S hS f).fSharp]
     (t : (BigFppfOver.toScheme B S hS).obj T) :
-    IsPreconnected {x : points B S hS X.obj |
+    _root_.IsPreconnected {x : points B S hS X.obj |
       pointsToScheme B S hS T (pointsMap B S hS X.obj f.hom x) = t} := by
   obtain ⟨_, ⟨O₀, hO₀, rfl⟩, htO, -⟩ :=
     ((BigFppfOver.toScheme B S hS).obj T).isBasis_affineOpens.exists_subset_of_mem_open
@@ -323,15 +325,15 @@ theorem isPreconnected_fibre_of_isProper_of_isIso_fSharp_of_scheme
   let O : ((BigFppfOver.toScheme B S hS).obj T).Opens := O₀
   have hOc : B.Contains O.toScheme := Scheme.size_lt_of_isOpenImmersion O.ι T.left.property
   obtain ⟨T₂, ν, e, hν⟩ := exists_siteObject_toScheme_map_eq B S hS hOc O.ι
-  have hνet : Etale ((BigFppfOver.toScheme B S hS).map ν) := by
+  have hνet : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ν) := by
     rw [hν]
     infer_instance
   have : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map ν) := by
     rw [hν]
     infer_instance
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T₂) := by
-    have : IsAffine O.toScheme := hO₀
-    exact IsAffine.of_isIso e.hom
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₂) := by
+    have : AlgebraicGeometry.IsAffine O.toScheme := hO₀
+    exact AlgebraicGeometry.IsAffine.of_isIso e.hom
   have hflat := isFlat_schemeSpaceMap_of_etale ν hνet
   let sq := IsPullback.of_hasPullback f (schemeSpaceMap ν)
   let j := pullback.fst f (schemeSpaceMap ν)
@@ -342,10 +344,10 @@ theorem isPreconnected_fibre_of_isProper_of_isIso_fSharp_of_scheme
   let tO : O.toScheme := ⟨t, htO⟩
   let t₂ : (BigFppfOver.toScheme B S hS).obj T₂ := e.inv tO
   have ht₂ : (BigFppfOver.toScheme B S hS).map ν t₂ = t := by
-    rw [hν, Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply e.inv e.hom, Iso.inv_hom_id]
+    rw [hν, AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply e.inv e.hom, Iso.inv_hom_id]
     rfl
   have hpre := isPreconnected_fibre_of_isProper_of_isIso_fSharp_of_isAffine g hg t₂
-  have himage : ∀ y : points B S hS (pullback f (schemeSpaceMap ν)).obj,
+  have himage : ∀ y : points B S hS (Limits.pullback f (schemeSpaceMap ν)).obj,
       pointsToScheme B S hS T (pointsMap B S hS X.obj f.hom (pointsMap B S hS _ j.hom y)) =
         (BigFppfOver.toScheme B S hS).map ν
           (pointsToScheme B S hS T₂ (pointsMap B S hS _ g.hom y)) := by
@@ -424,7 +426,7 @@ theorem connectedPullback_of_isProper_of_isSurjective_of_isIso_fSharp
   have hgs : IsSurjective B S hS g.hom := isSurjective_of_isPullback B S hS sq hfs
   -- the fibre over `q` is connected
   let w := pointsToScheme B S hS W (q.class B S hS (yoneda.obj W))
-  have hset : setFibre B S hS g.hom q = {x : points B S hS (pullback f aS).obj |
+  have hset : setFibre B S hS g.hom q = {x : points B S hS (Limits.pullback f aS).obj |
       pointsToScheme B S hS W (pointsMap B S hS _ g.hom x) = w} := by
     ext x
     exact ⟨fun hx => congrArg (pointsToScheme B S hS W) hx,
@@ -434,7 +436,7 @@ theorem connectedPullback_of_isProper_of_isSurjective_of_isIso_fSharp
   have hconn : ConnectedSpace (setFibre B S hS g.hom q) :=
     isConnected_iff_connectedSpace.mp ⟨hgs _, hpre⟩
   have hfib : ConnectedPullback B S hS g.hom (yonedaEquiv.symm q.value) :=
-    let φ := (homeomorphSetFibre B S hS (pullback f aS).property (schemeSpace W).property g.hom q
+    let φ := (homeomorphSetFibre B S hS (Limits.pullback f aS).property (schemeSpace W).property g.hom q
       hqmono hqqc).symm
     φ.surjective.connectedSpace φ.continuous
   -- transport along the pasting of the two cartesian squares
@@ -448,3 +450,4 @@ theorem connectedPullback_of_isProper_of_isSurjective_of_isIso_fSharp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

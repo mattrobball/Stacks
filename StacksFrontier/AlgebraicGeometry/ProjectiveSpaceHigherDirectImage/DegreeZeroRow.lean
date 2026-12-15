@@ -198,7 +198,7 @@ by the comparison `R⁰ f_* ≅ f_*` of [Stacks, Tag 05TD] (3). -/
 def baseDegreeSheafIsoRightDerivedPushforwardTwistOver (n : ℕ) (S : Scheme.{u}) {d : ℤ}
     (hd : 0 ≤ d ∨ 0 < n) :
     baseDegreeSheaf n S d ≅
-      ((Scheme.Modules.pushforward (projectiveSpaceOver n S ↘ S)).rightDerivedPlus 0).obj
+      ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (projectiveSpaceOver n S ↘ S)) 0)).obj
         (twistOver n S d) :=
   baseDegreeSheafIsoPushforwardTwistOver n S hd ≪≫
     (Stacks.AlgebraicGeometry.HigherDirectImage.higherDirectImageZeroIso

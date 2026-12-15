@@ -40,13 +40,15 @@ is the Chow group `CH_k(X) = Z_k(X)/∼_rat` of Stacks 0EQ6, part (4).
 * [Stacks Project, Tag 0EPQ](https://stacks.math.columbia.edu/tag/0EPQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -144,3 +146,4 @@ theorem canonicalFirstChernCap_integralCycle (k : ℤ)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -37,11 +37,12 @@ ring isomorphism.
 * [Stacks Project, Tag 0A7H](https://stacks.math.columbia.edu/tag/0A7H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open StacksDraft.PseudoCoherence (derivedExtensionScalars localizationAwayFunctorAux)
-open CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.StacksDraft.PseudoCoherence (derivedExtensionScalars localizationAwayFunctorAux)
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -194,3 +195,4 @@ theorem isDualizingComplex_localizationAway_of_extendScalars {A B : Type u} [Com
 end Dualizing
 
 end
+end Stacks

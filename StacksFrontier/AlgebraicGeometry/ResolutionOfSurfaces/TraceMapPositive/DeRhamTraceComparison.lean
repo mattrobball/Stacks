@@ -57,12 +57,14 @@ produces a map of de Rham complexes `Θ_{S/R} : Ω^•_{S/Λ} ⟶ Ω^•_{R/Λ}`
 * [Stacks Project, Tag 0FLC](https://stacks.math.columbia.edu/tag/0FLC)
 * [Stacks Project, Tag 0FLF](https://stacks.math.columbia.edu/tag/0FLF)
 -/
+namespace Stacks
 public noncomputable section
 
 namespace KaehlerDifferential
+open scoped _root_.KaehlerDifferential
 
-open Polynomial
-open scoped KaehlerDifferential
+open _root_.Polynomial
+open scoped KaehlerDifferential _root_.KaehlerDifferential
 
 variable {p t : ℕ} {Λ R S : Type*} [CommRing Λ] [CommRing R] [CommRing S]
   [Algebra Λ R] [Algebra Λ S] [Algebra R S] [IsScalarTower Λ R S]
@@ -75,15 +77,15 @@ private noncomputable def wedgeSnocLinear {K M : Type*} [CommRing K] [AddCommGro
   map_smul' c m := (exteriorPower.ιMulti K _).toMultilinearMap.snoc_smul η c m
 
 private theorem D_algebraMap_eq_map_D {m : ℕ} (r : Fin m → R) :
-    (fun j => D Λ S (algebraMap R S (r j))) =
-      fun j => KaehlerDifferential.map Λ Λ R S (D Λ R (r j)) :=
-  funext fun j => (KaehlerDifferential.map_D Λ Λ R S (r j)).symm
+    (fun j => KaehlerDifferential.D Λ S (algebraMap R S (r j))) =
+      fun j => KaehlerDifferential.map Λ Λ R S (KaehlerDifferential.D Λ R (r j)) :=
+  _root_.funext fun j => (KaehlerDifferential.map_D Λ Λ R S (r j)).symm
 
 /-- The trace kills multiples of a wedge of differentials of elements of `R`. -/
 private theorem higherTrace_smul_ιMulti_D_algebraMap (hp : p.Prime) [CharP Λ p] (a : R)
     (e : AdjoinRoot (X ^ p - C a) ≃ₐ[R] S) (s : S) (r : Fin (t + 1) → R) :
     higherTrace (t := t) hp a e
-      (s • exteriorPower.ιMulti S (t + 1) fun j => D Λ S (algebraMap R S (r j))) = 0 := by
+      (s • exteriorPower.ιMulti S (t + 1) fun j => KaehlerDifferential.D Λ S (algebraMap R S (r j))) = 0 := by
   rw [D_algebraMap_eq_map_D]
   exact higherTrace_smul_baseForm hp a e s _
 
@@ -96,25 +98,25 @@ private theorem smul_ιMulti_snoc {K M : Type*} [CommRing K] [AddCommGroup M] [M
 
 /-- The differentials of a tuple extended by `a` are the extended tuple of differentials. -/
 private theorem snoc_D_eq {t : ℕ} (r : Fin t → R) (a : R) :
-    Fin.snoc (fun j => D Λ R (r j)) (D Λ R a) =
-      fun i => D Λ R ((Fin.snoc r a : Fin (t + 1) → R) i) :=
-  (Fin.comp_snoc (D Λ R) r a).symm
+    Fin.snoc (fun j => KaehlerDifferential.D Λ R (r j)) (KaehlerDifferential.D Λ R a) =
+      fun i => KaehlerDifferential.D Λ R ((Fin.snoc r a : Fin (t + 1) → R) i) :=
+  (Fin.comp_snoc (KaehlerDifferential.D Λ R) r a).symm
 
 omit [Algebra Λ R] [IsScalarTower Λ R S] in
 /-- The absolute differentials of `S` are generated over `S` by the differentials of the elements
 of `R` together with the differential of the chosen `p`-th root. -/
 public theorem span_rootExtensionDifferentials (a : R)
     (e : AdjoinRoot (X ^ p - C a) ≃ₐ[R] S) :
-    Submodule.span S (Set.range (fun r : R => D Λ S (algebraMap R S r)) ∪
-      {D Λ S (e (AdjoinRoot.root (X ^ p - C a)))}) = ⊤ := by
+    Submodule.span S (Set.range (fun r : R => KaehlerDifferential.D Λ S (algebraMap R S r)) ∪
+      {KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a)))}) = ⊤ := by
   set x := e (AdjoinRoot.root (X ^ p - C a)) with hx
-  set P := Submodule.span S (Set.range (fun r : R => D Λ S (algebraMap R S r)) ∪
-    {D Λ S x})
+  set P := Submodule.span S (Set.range (fun r : R => KaehlerDifferential.D Λ S (algebraMap R S r)) ∪
+    {KaehlerDifferential.D Λ S x})
   have htop : Algebra.adjoin R {x} = ⊤ := by
     rw [show ({x} : Set S) = e.toAlgHom '' {AdjoinRoot.root (X ^ p - C a)} by simp [hx],
       Algebra.adjoin_image, AdjoinRoot.adjoinRoot_eq_top, Algebra.map_top, AlgHom.range_eq_top]
     exact e.surjective
-  have hD : ∀ s : S, D Λ S s ∈ P := by
+  have hD : ∀ s : S, KaehlerDifferential.D Λ S s ∈ P := by
     intro s
     have hs : s ∈ Algebra.adjoin R ({x} : Set S) := htop ▸ Algebra.mem_top
     induction hs using Algebra.adjoin_induction with
@@ -215,8 +217,8 @@ powers below `p`. -/
 public theorem higherTraceOne_rootPow (hp : p.Prime) [CharP Λ p] (a : R)
     (e : AdjoinRoot (X ^ p - C a) ≃ₐ[R] S) (i : ℕ) (hi : i < p) :
     higherTraceOne hp a e
-        (e (AdjoinRoot.root (X ^ p - C a)) ^ i • D Λ S (e (AdjoinRoot.root (X ^ p - C a)))) =
-      if i = p - 1 then D Λ R a else 0 := by
+        (e (AdjoinRoot.root (X ^ p - C a)) ^ i • KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a)))) =
+      if i = p - 1 then KaehlerDifferential.D Λ R a else 0 := by
   rw [higherTraceOne_apply]
   split_ifs with h
   · subst h
@@ -234,8 +236,8 @@ private theorem higherTrace_snoc_smul_rootDifferential [Nontrivial R] (hp : p.Pr
     (a : R) (e : AdjoinRoot (X ^ p - C a) ≃ₐ[R] S) (η : Fin t → Ω[R⁄Λ]) (s : S) :
     higherTrace (t := t) hp a e (exteriorPower.ιMulti S (t + 1)
         (Fin.snoc (fun j => KaehlerDifferential.map Λ Λ R S (η j))
-          (s • D Λ S (e (AdjoinRoot.root (X ^ p - C a)))))) =
-      topRootCoeff hp a e s • exteriorPower.ιMulti R (t + 1) (Fin.snoc η (D Λ R a)) := by
+          (s • KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a)))))) =
+      topRootCoeff hp a e s • exteriorPower.ιMulti R (t + 1) (Fin.snoc η (KaehlerDifferential.D Λ R a)) := by
   classical
   have hidx : p - 1 < (rootPowerBasis hp a e).dim := by
     rw [rootPowerBasis_dim]
@@ -249,8 +251,8 @@ private theorem higherTrace_snoc_smul_rootDifferential [Nontrivial R] (hp : p.Pr
     fun z => rfl
   have hterm : ∀ i : Fin (rootPowerBasis hp a e).dim,
       L (e (AdjoinRoot.root (X ^ p - C a)) ^ (i : ℕ) •
-          D Λ S (e (AdjoinRoot.root (X ^ p - C a)))) =
-        if (i : ℕ) = p - 1 then exteriorPower.ιMulti R (t + 1) (Fin.snoc η (D Λ R a)) else 0 := by
+          KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a)))) =
+        if (i : ℕ) = p - 1 then exteriorPower.ιMulti R (t + 1) (Fin.snoc η (KaehlerDifferential.D Λ R a)) else 0 := by
     intro i
     have hlt := rootPowerBasis_lt hp a e i
     rw [hL]
@@ -259,10 +261,10 @@ private theorem higherTrace_snoc_smul_rootDifferential [Nontrivial R] (hp : p.Pr
       exact higherTrace_apply_top (t := t) (Λ := Λ) hp a e η
     · exact higherTrace_apply_of_le (t := t) (Λ := Λ) hp a e _
         (by have := hp.two_le; omega) η
-  have hsum : s • D Λ S (e (AdjoinRoot.root (X ^ p - C a))) =
+  have hsum : s • KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a))) =
       ∑ i : Fin (rootPowerBasis hp a e).dim, (rootPowerBasis hp a e).basis.repr s i •
         (e (AdjoinRoot.root (X ^ p - C a)) ^ (i : ℕ) •
-          D Λ S (e (AdjoinRoot.root (X ^ p - C a)))) := by
+          KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a)))) := by
     conv_lhs => rw [← (rootPowerBasis hp a e).basis.sum_repr s]
     rw [Finset.sum_smul]
     refine Finset.sum_congr rfl fun i _ => ?_
@@ -271,7 +273,7 @@ private theorem higherTrace_snoc_smul_rootDifferential [Nontrivial R] (hp : p.Pr
   simp only [map_smul, hterm]
   have hzero : ∀ i ∈ (Finset.univ : Finset (Fin (rootPowerBasis hp a e).dim)),
       i ≠ ⟨p - 1, hidx⟩ → (rootPowerBasis hp a e).basis.repr s i •
-        (if (i : ℕ) = p - 1 then exteriorPower.ιMulti R (t + 1) (Fin.snoc η (D Λ R a))
+        (if (i : ℕ) = p - 1 then exteriorPower.ιMulti R (t + 1) (Fin.snoc η (KaehlerDifferential.D Λ R a))
           else 0) = 0 := by
     intro i _ hi
     have : (i : ℕ) ≠ p - 1 := fun h => hi (Fin.ext h)
@@ -283,8 +285,8 @@ private theorem higherTrace_snoc_smul_rootDifferential [Nontrivial R] (hp : p.Pr
 times `da`. -/
 private theorem higherTraceOne_smul_rootDifferential [Nontrivial R] (hp : p.Prime) [CharP Λ p]
     (a : R) (e : AdjoinRoot (X ^ p - C a) ≃ₐ[R] S) (s : S) :
-    higherTraceOne hp a e (s • D Λ S (e (AdjoinRoot.root (X ^ p - C a)))) =
-      topRootCoeff hp a e s • D Λ R a := by
+    higherTraceOne hp a e (s • KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a)))) =
+      topRootCoeff hp a e s • KaehlerDifferential.D Λ R a := by
   rw [higherTraceOne_apply]
   have hval := higherTrace_snoc_smul_rootDifferential (t := 0) (Λ := Λ) hp a e
     (fun j => j.elim0) s
@@ -297,29 +299,29 @@ private theorem higherTrace_snoc_smul_baseDifferential (hp : p.Prime) [CharP Λ 
     (e : AdjoinRoot (X ^ p - C a) ≃ₐ[R] S) (η : Fin t → Ω[R⁄Λ]) (r : R) (s : S) :
     higherTrace (t := t) hp a e (exteriorPower.ιMulti S (t + 1)
         (Fin.snoc (fun j => KaehlerDifferential.map Λ Λ R S (η j))
-          (s • KaehlerDifferential.map Λ Λ R S (D Λ R r)))) = 0 := by
+          (s • KaehlerDifferential.map Λ Λ R S (KaehlerDifferential.D Λ R r)))) = 0 := by
   have htup : Fin.snoc (fun j => KaehlerDifferential.map Λ Λ R S (η j))
-      (KaehlerDifferential.map Λ Λ R S (D Λ R r)) =
+      (KaehlerDifferential.map Λ Λ R S (KaehlerDifferential.D Λ R r)) =
       fun j => KaehlerDifferential.map Λ Λ R S
-        ((Fin.snoc η (D Λ R r) : Fin (t + 1) → Ω[R⁄Λ]) j) := by
+        ((Fin.snoc η (KaehlerDifferential.D Λ R r) : Fin (t + 1) → Ω[R⁄Λ]) j) := by
     funext j
     refine Fin.lastCases ?_ (fun k => ?_) j <;>
       simp [Fin.snoc_last, Fin.snoc_castSucc]
   have hw : (wedgeSnocLinear (K := S)
         (fun j => KaehlerDifferential.map Λ Λ R S (η j)))
-      (s • KaehlerDifferential.map Λ Λ R S (D Λ R r)) =
+      (s • KaehlerDifferential.map Λ Λ R S (KaehlerDifferential.D Λ R r)) =
       s • exteriorPower.ιMulti S (t + 1) (fun j => KaehlerDifferential.map Λ Λ R S
-        ((Fin.snoc η (D Λ R r) : Fin (t + 1) → Ω[R⁄Λ]) j)) := by
+        ((Fin.snoc η (KaehlerDifferential.D Λ R r) : Fin (t + 1) → Ω[R⁄Λ]) j)) := by
     rw [map_smul]
     change s • exteriorPower.ιMulti S (t + 1) (Fin.snoc
       (fun j => KaehlerDifferential.map Λ Λ R S (η j))
-      (KaehlerDifferential.map Λ Λ R S (D Λ R r))) = _
+      (KaehlerDifferential.map Λ Λ R S (KaehlerDifferential.D Λ R r))) = _
     rw [htup]
   change higherTrace (t := t) hp a e ((wedgeSnocLinear (K := S)
     (fun j => KaehlerDifferential.map Λ Λ R S (η j)))
-      (s • KaehlerDifferential.map Λ Λ R S (D Λ R r))) = 0
+      (s • KaehlerDifferential.map Λ Λ R S (KaehlerDifferential.D Λ R r))) = 0
   rw [hw]
-  exact higherTrace_smul_baseForm hp a e s (Fin.snoc η (D Λ R r))
+  exact higherTrace_smul_baseForm hp a e s (Fin.snoc η (KaehlerDifferential.D Λ R r))
 
 /-- **The trace is linear over the differential forms of `R`**: appending an arbitrary
 differential of `S` to a wedge of differentials pulled back from `R` and taking the trace is the
@@ -339,8 +341,8 @@ public theorem higherTrace_ιMulti_snoc (hp : p.Prime) [CharP Λ p] (a : R)
     (wedgeSnocLinear (K := R) η).comp (higherTraceOne hp a e) with hG
   suffices hFG : F = G from DFunLike.congr_fun hFG ω
   refine LinearMap.ext fun ω => ?_
-  have hmem : ω ∈ Submodule.span S (Set.range (fun r : R => D Λ S (algebraMap R S r)) ∪
-      {D Λ S (e (AdjoinRoot.root (X ^ p - C a)))}) := by
+  have hmem : ω ∈ Submodule.span S (Set.range (fun r : R => KaehlerDifferential.D Λ S (algebraMap R S r)) ∪
+      {KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a)))}) := by
     rw [span_rootExtensionDifferentials]
     exact Submodule.mem_top
   suffices hall : ∀ s : S, F (s • ω) = G (s • ω) by simpa using hall 1
@@ -348,23 +350,23 @@ public theorem higherTrace_ιMulti_snoc (hp : p.Prime) [CharP Λ p] (a : R)
   | mem z hz =>
       rcases hz with ⟨r, rfl⟩ | rfl
       · intro s
-        change F (s • D Λ S (algebraMap R S r)) = G (s • D Λ S (algebraMap R S r))
+        change F (s • KaehlerDifferential.D Λ S (algebraMap R S r)) = G (s • KaehlerDifferential.D Λ S (algebraMap R S r))
         rw [← KaehlerDifferential.map_D Λ Λ R S r]
-        have hF' : F (s • KaehlerDifferential.map Λ Λ R S (D Λ R r)) = 0 :=
+        have hF' : F (s • KaehlerDifferential.map Λ Λ R S (KaehlerDifferential.D Λ R r)) = 0 :=
           higherTrace_snoc_smul_baseDifferential hp a e η r s
-        have hG' : G (s • KaehlerDifferential.map Λ Λ R S (D Λ R r)) = 0 := by
+        have hG' : G (s • KaehlerDifferential.map Λ Λ R S (KaehlerDifferential.D Λ R r)) = 0 := by
           change (wedgeSnocLinear (K := R) η) (higherTraceOne hp a e
-            (s • KaehlerDifferential.map Λ Λ R S (D Λ R r))) = 0
+            (s • KaehlerDifferential.map Λ Λ R S (KaehlerDifferential.D Λ R r))) = 0
           rw [higherTraceOne_smul_baseDifferential, map_zero]
         rw [hF', hG']
       · intro s
-        have hF' : F (s • D Λ S (e (AdjoinRoot.root (X ^ p - C a)))) =
-            topRootCoeff hp a e s • exteriorPower.ιMulti R (t + 1) (Fin.snoc η (D Λ R a)) :=
+        have hF' : F (s • KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a)))) =
+            topRootCoeff hp a e s • exteriorPower.ιMulti R (t + 1) (Fin.snoc η (KaehlerDifferential.D Λ R a)) :=
           higherTrace_snoc_smul_rootDifferential hp a e η s
-        have hG' : G (s • D Λ S (e (AdjoinRoot.root (X ^ p - C a)))) =
-            topRootCoeff hp a e s • exteriorPower.ιMulti R (t + 1) (Fin.snoc η (D Λ R a)) := by
+        have hG' : G (s • KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a)))) =
+            topRootCoeff hp a e s • exteriorPower.ιMulti R (t + 1) (Fin.snoc η (KaehlerDifferential.D Λ R a)) := by
           change (wedgeSnocLinear (K := R) η) (higherTraceOne hp a e
-            (s • D Λ S (e (AdjoinRoot.root (X ^ p - C a))))) = _
+            (s • KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a))))) = _
           rw [higherTraceOne_smul_rootDifferential hp a e s, map_smul]
           rfl
         rw [hF', hG']
@@ -382,7 +384,7 @@ public theorem higherTrace_ιMulti_snoc (hp : p.Prime) [CharP Λ p] (a : R)
 every `s` in `S`. -/
 public theorem higherTraceOne_D_eq_zero (hp : p.Prime) [CharP Λ p] (a : R)
     (e : AdjoinRoot (X ^ p - C a) ≃ₐ[R] S) (s : S) :
-    higherTraceOne hp a e (D Λ S s) = 0 := by
+    higherTraceOne hp a e (KaehlerDifferential.D Λ S s) = 0 := by
   classical
   rcases subsingleton_or_nontrivial R with hR | hR
   · let := Module.subsingleton R (Ω[R⁄Λ])
@@ -441,20 +443,20 @@ public theorem higherTrace_ιMulti_cons (hp : p.Prime) [CharP Λ p] (a : R)
 omit [Algebra Λ R] [IsScalarTower Λ R S] in
 private theorem comp_orderEmbedding_withTop_cases [LinearOrder R] {n : ℕ}
     (v : WithTop R → Ω[S⁄Λ]) (ω : Ω[S⁄Λ]) (htop : v ⊤ = ω)
-    (hcoe : ∀ r : R, v r = D Λ S (algebraMap R S r)) (α : Fin (n + 1) ↪o WithTop R) :
-    (∃ r : Fin n → R, v ∘ α = Fin.snoc (fun j => D Λ S (algebraMap R S (r j))) ω) ∨
-      ∃ r : Fin (n + 1) → R, v ∘ α = fun j => D Λ S (algebraMap R S (r j)) := by
+    (hcoe : ∀ r : R, v r = KaehlerDifferential.D Λ S (algebraMap R S r)) (α : Fin (n + 1) ↪o WithTop R) :
+    (∃ r : Fin n → R, v ∘ α = Fin.snoc (fun j => KaehlerDifferential.D Λ S (algebraMap R S (r j))) ω) ∨
+      ∃ r : Fin (n + 1) → R, v ∘ α = fun j => KaehlerDifferential.D Λ S (algebraMap R S (r j)) := by
   by_cases hlast : α (Fin.last n) = ⊤
   · have hex : ∀ j : Fin n, ∃ y : R, (y : WithTop R) = α j.castSucc := fun j =>
       WithTop.ne_top_iff_exists.mp (ne_top_of_lt (α.strictMono (Fin.castSucc_lt_last j)))
     choose r hr using hex
-    refine Or.inl ⟨r, funext fun j => Fin.lastCases ?_ (fun k => ?_) j⟩
+    refine Or.inl ⟨r, _root_.funext fun j => Fin.lastCases ?_ (fun k => ?_) j⟩
     · rw [Function.comp_apply, hlast, Fin.snoc_last, htop]
     · rw [Function.comp_apply, Fin.snoc_castSucc, ← hr k, hcoe]
   · have hex : ∀ j : Fin (n + 1), ∃ y : R, (y : WithTop R) = α j := fun j =>
       WithTop.ne_top_iff_exists.mp fun hj => hlast (top_unique (hj ▸ α.monotone (Fin.le_last j)))
     choose r hr using hex
-    exact Or.inr ⟨r, funext fun j => by rw [Function.comp_apply, ← hr j, hcoe]⟩
+    exact Or.inr ⟨r, _root_.funext fun j => by rw [Function.comp_apply, ← hr j, hcoe]⟩
 
 omit [Algebra Λ R] [IsScalarTower Λ R S] in
 /-- Two linear maps out of `Ω^{n+1}_{S/Λ}` agree as soon as they agree on the scalar multiples of
@@ -462,18 +464,18 @@ the wedges of differentials of elements of `R`, with at most one `dx` appended. 
 private theorem exteriorExt_rootExtension {P : Type*} [AddCommGroup P] [Module Λ P] {n : ℕ}
     (a : R) (e : AdjoinRoot (X ^ p - C a) ≃ₐ[R] S) (F G : (⋀[S]^(n + 1) Ω[S⁄Λ]) →ₗ[Λ] P)
     (hbase : ∀ (s : S) (r : Fin (n + 1) → R),
-      F (s • exteriorPower.ιMulti S (n + 1) (fun j => D Λ S (algebraMap R S (r j)))) =
-        G (s • exteriorPower.ιMulti S (n + 1) (fun j => D Λ S (algebraMap R S (r j)))))
+      F (s • exteriorPower.ιMulti S (n + 1) (fun j => KaehlerDifferential.D Λ S (algebraMap R S (r j)))) =
+        G (s • exteriorPower.ιMulti S (n + 1) (fun j => KaehlerDifferential.D Λ S (algebraMap R S (r j)))))
     (hroot : ∀ (s : S) (r : Fin n → R),
-      F (s • exteriorPower.ιMulti S (n + 1) (Fin.snoc (fun j => D Λ S (algebraMap R S (r j)))
-          (D Λ S (e (AdjoinRoot.root (X ^ p - C a)))))) =
-        G (s • exteriorPower.ιMulti S (n + 1) (Fin.snoc (fun j => D Λ S (algebraMap R S (r j)))
-          (D Λ S (e (AdjoinRoot.root (X ^ p - C a))))))) : F = G := by
+      F (s • exteriorPower.ιMulti S (n + 1) (Fin.snoc (fun j => KaehlerDifferential.D Λ S (algebraMap R S (r j)))
+          (KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a)))))) =
+        G (s • exteriorPower.ιMulti S (n + 1) (Fin.snoc (fun j => KaehlerDifferential.D Λ S (algebraMap R S (r j)))
+          (KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a))))))) : F = G := by
   classical
   let : LinearOrder R := linearOrderOfSTO WellOrderingRel
   let v : WithTop R → Ω[S⁄Λ] :=
-    WithTop.recTopCoe (D Λ S (e (AdjoinRoot.root (X ^ p - C a))))
-      (fun r => D Λ S (algebraMap R S r))
+    WithTop.recTopCoe (KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a))))
+      (fun r => KaehlerDifferential.D Λ S (algebraMap R S r))
   have hv : Submodule.span S (Set.range v) = ⊤ := by
     rw [← span_rootExtensionDifferentials (Λ := Λ) a e]
     congr 1
@@ -571,98 +573,98 @@ private theorem topRootCoeff_rootPow [Nontrivial R] (hp : p.Prime) (a : R)
 private theorem higherTrace_deRhamDifferential_smul_baseForm (hp : p.Prime) [CharP Λ p] (a : R)
     (e : AdjoinRoot (X ^ p - C a) ≃ₐ[R] S) (s : S) (r : Fin (t + 1) → R) :
     higherTrace (t := t + 1) hp a e (deRhamDifferential (A := Λ) (t + 1)
-        (s • exteriorPower.ιMulti S (t + 1) (fun j => D Λ S (algebraMap R S (r j))))) =
+        (s • exteriorPower.ιMulti S (t + 1) (fun j => KaehlerDifferential.D Λ S (algebraMap R S (r j))))) =
       deRhamDifferential (A := Λ) (t + 1) (higherTrace (t := t) hp a e
-        (s • exteriorPower.ιMulti S (t + 1) (fun j => D Λ S (algebraMap R S (r j))))) := by
+        (s • exteriorPower.ιMulti S (t + 1) (fun j => KaehlerDifferential.D Λ S (algebraMap R S (r j))))) := by
   have hGval : deRhamDifferential (A := Λ) (t + 1) (higherTrace (t := t) hp a e
-      (s • exteriorPower.ιMulti S (t + 1) (fun j => D Λ S (algebraMap R S (r j))))) = 0 := by
+      (s • exteriorPower.ιMulti S (t + 1) (fun j => KaehlerDifferential.D Λ S (algebraMap R S (r j))))) = 0 := by
     rw [higherTrace_smul_ιMulti_D_algebraMap, map_zero]
   have hd := deRhamDifferential_smul_ιMulti_D (A := Λ) (B := S) (t + 1)
     (Fin.cons s (fun j => algebraMap R S (r j)))
   simp only [Fin.cons_zero, Fin.cons_succ] at hd
-  have htup : (fun i => D Λ S ((Fin.cons s (fun j => algebraMap R S (r j)) :
+  have htup : (fun i => KaehlerDifferential.D Λ S ((Fin.cons s (fun j => algebraMap R S (r j)) :
         Fin (t + 1 + 1) → S) i)) =
-      (Fin.cons (D Λ S s) (fun j => KaehlerDifferential.map Λ Λ R S (D Λ R (r j))) :
+      (Fin.cons (KaehlerDifferential.D Λ S s) (fun j => KaehlerDifferential.map Λ Λ R S (KaehlerDifferential.D Λ R (r j))) :
         Fin (t + 1 + 1) → Ω[S⁄Λ]) := by
     funext i
     refine Fin.cases ?_ (fun k => ?_) i
     · simp
     · rw [Fin.cons_succ, Fin.cons_succ, KaehlerDifferential.map_D]
-  rw [hGval, hd, htup, higherTrace_ιMulti_cons hp a e (fun j => D Λ R (r j)) (D Λ S s),
+  rw [hGval, hd, htup, higherTrace_ιMulti_cons hp a e (fun j => KaehlerDifferential.D Λ R (r j)) (KaehlerDifferential.D Λ S s),
     higherTraceOne_D_eq_zero]
-  exact (wedgeConsLinear (K := R) (fun j => D Λ R (r j))).map_zero
+  exact (wedgeConsLinear (K := R) (fun j => KaehlerDifferential.D Λ R (r j))).map_zero
 
 private theorem higherTrace_wedgeCons_smul_rootDifferential (hp : p.Prime) [CharP Λ p] (a : R)
     (e : AdjoinRoot (X ^ p - C a) ≃ₐ[R] S) (r : Fin t → R) (c : S) :
     ((higherTrace (t := t + 1) hp a e).comp
-      ((wedgeConsLinear (K := S) (Fin.snoc (fun j => D Λ S (algebraMap R S (r j)))
-        (D Λ S (e (AdjoinRoot.root (X ^ p - C a)))))).restrictScalars R))
-      (c • D Λ S (e (AdjoinRoot.root (X ^ p - C a)))) = 0 := by
+      ((wedgeConsLinear (K := S) (Fin.snoc (fun j => KaehlerDifferential.D Λ S (algebraMap R S (r j)))
+        (KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a)))))).restrictScalars R))
+      (c • KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a)))) = 0 := by
   have hzero : exteriorPower.ιMulti S (t + 2)
-      (Fin.cons (D Λ S (e (AdjoinRoot.root (X ^ p - C a))))
-        (Fin.snoc (fun j => D Λ S (algebraMap R S (r j)))
-          (D Λ S (e (AdjoinRoot.root (X ^ p - C a)))))) = 0 := by
+      (Fin.cons (KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a))))
+        (Fin.snoc (fun j => KaehlerDifferential.D Λ S (algebraMap R S (r j)))
+          (KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a)))))) = 0 := by
     refine AlternatingMap.map_eq_zero_of_eq _ _ (i := 0) (j := Fin.last (t + 1)) ?_ ?_
     · rw [Fin.cons_zero, ← Fin.succ_last, Fin.cons_succ, Fin.snoc_last]
     · simp [Fin.ext_iff]
   change higherTrace (t := t + 1) hp a e ((wedgeConsLinear (K := S) _)
-    (c • D Λ S (e (AdjoinRoot.root (X ^ p - C a))))) = 0
+    (c • KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a))))) = 0
   rw [map_smul]
   change higherTrace (t := t + 1) hp a e (c • exteriorPower.ιMulti S (t + 2)
-    (Fin.cons (D Λ S (e (AdjoinRoot.root (X ^ p - C a))))
-      (Fin.snoc (fun j => D Λ S (algebraMap R S (r j)))
-        (D Λ S (e (AdjoinRoot.root (X ^ p - C a))))))) = 0
+    (Fin.cons (KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a))))
+      (Fin.snoc (fun j => KaehlerDifferential.D Λ S (algebraMap R S (r j)))
+        (KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a))))))) = 0
   rw [hzero, smul_zero, map_zero]
 
 private theorem higherTrace_wedgeCons_rootPow_smul_baseDifferential (hp : p.Prime) [CharP Λ p]
     (a : R) (e : AdjoinRoot (X ^ p - C a) ≃ₐ[R] S) (r : Fin t → R) (c : R) (k : ℕ) :
     ((higherTrace (t := t + 1) hp a e).comp
-      ((wedgeConsLinear (K := S) (Fin.snoc (fun j => D Λ S (algebraMap R S (r j)))
-        (D Λ S (e (AdjoinRoot.root (X ^ p - C a)))))).restrictScalars R))
-      (e (AdjoinRoot.root (X ^ p - C a)) ^ k • KaehlerDifferential.map Λ Λ R S (D Λ R c)) =
-      exteriorPower.ιMulti R (t + 2) (Fin.snoc (Fin.cons (D Λ R c) (fun j => D Λ R (r j)))
+      ((wedgeConsLinear (K := S) (Fin.snoc (fun j => KaehlerDifferential.D Λ S (algebraMap R S (r j)))
+        (KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a)))))).restrictScalars R))
+      (e (AdjoinRoot.root (X ^ p - C a)) ^ k • KaehlerDifferential.map Λ Λ R S (KaehlerDifferential.D Λ R c)) =
+      exteriorPower.ιMulti R (t + 2) (Fin.snoc (Fin.cons (KaehlerDifferential.D Λ R c) (fun j => KaehlerDifferential.D Λ R (r j)))
         (higherTraceOne hp a e (e (AdjoinRoot.root (X ^ p - C a)) ^ k •
-          D Λ S (e (AdjoinRoot.root (X ^ p - C a)))))) := by
+          KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a)))))) := by
   have hbase := D_algebraMap_eq_map_D (Λ := Λ) (S := S) r
   change higherTrace (t := t + 1) hp a e ((wedgeConsLinear (K := S) _)
     (e (AdjoinRoot.root (X ^ p - C a)) ^ k •
-      KaehlerDifferential.map Λ Λ R S (D Λ R c))) = _
+      KaehlerDifferential.map Λ Λ R S (KaehlerDifferential.D Λ R c))) = _
   rw [map_smul]
   change higherTrace (t := t + 1) hp a e (e (AdjoinRoot.root (X ^ p - C a)) ^ k •
-    exteriorPower.ιMulti S (t + 2) (Fin.cons (KaehlerDifferential.map Λ Λ R S (D Λ R c))
-      (Fin.snoc (fun j => D Λ S (algebraMap R S (r j)))
-        (D Λ S (e (AdjoinRoot.root (X ^ p - C a))))))) = _
+    exteriorPower.ιMulti S (t + 2) (Fin.cons (KaehlerDifferential.map Λ Λ R S (KaehlerDifferential.D Λ R c))
+      (Fin.snoc (fun j => KaehlerDifferential.D Λ S (algebraMap R S (r j)))
+        (KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a))))))) = _
   rw [hbase, Fin.cons_snoc_eq_snoc_cons]
   change higherTrace (t := t + 1) hp a e (e (AdjoinRoot.root (X ^ p - C a)) ^ k •
-    (wedgeSnocLinear (K := S) (Fin.cons (KaehlerDifferential.map Λ Λ R S (D Λ R c))
-      (fun j => KaehlerDifferential.map Λ Λ R S (D Λ R (r j)))))
-        (D Λ S (e (AdjoinRoot.root (X ^ p - C a))))) = _
+    (wedgeSnocLinear (K := S) (Fin.cons (KaehlerDifferential.map Λ Λ R S (KaehlerDifferential.D Λ R c))
+      (fun j => KaehlerDifferential.map Λ Λ R S (KaehlerDifferential.D Λ R (r j)))))
+        (KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a))))) = _
   rw [← map_smul]
   change higherTrace (t := t + 1) hp a e (exteriorPower.ιMulti S (t + 2) (Fin.snoc
-    (Fin.cons (KaehlerDifferential.map Λ Λ R S (D Λ R c))
-      (fun j => KaehlerDifferential.map Λ Λ R S (D Λ R (r j))))
+    (Fin.cons (KaehlerDifferential.map Λ Λ R S (KaehlerDifferential.D Λ R c))
+      (fun j => KaehlerDifferential.map Λ Λ R S (KaehlerDifferential.D Λ R (r j))))
     (e (AdjoinRoot.root (X ^ p - C a)) ^ k •
-      D Λ S (e (AdjoinRoot.root (X ^ p - C a)))))) = _
-  rw [show (Fin.cons (KaehlerDifferential.map Λ Λ R S (D Λ R c))
-        (fun j => KaehlerDifferential.map Λ Λ R S (D Λ R (r j))) :
+      KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a)))))) = _
+  rw [show (Fin.cons (KaehlerDifferential.map Λ Λ R S (KaehlerDifferential.D Λ R c))
+        (fun j => KaehlerDifferential.map Λ Λ R S (KaehlerDifferential.D Λ R (r j))) :
           Fin (t + 1) → Ω[S⁄Λ]) =
       fun j => KaehlerDifferential.map Λ Λ R S
-        ((Fin.cons (D Λ R c) (fun j => D Λ R (r j)) : Fin (t + 1) → Ω[R⁄Λ]) j) from by
+        ((Fin.cons (KaehlerDifferential.D Λ R c) (fun j => KaehlerDifferential.D Λ R (r j)) : Fin (t + 1) → Ω[R⁄Λ]) j) from by
     funext j
     refine Fin.cases ?_ (fun l => ?_) j <;> simp]
-  exact higherTrace_ιMulti_snoc hp a e (Fin.cons (D Λ R c) (fun j => D Λ R (r j))) _
+  exact higherTrace_ιMulti_snoc hp a e (Fin.cons (KaehlerDifferential.D Λ R c) (fun j => KaehlerDifferential.D Λ R (r j))) _
 
 private theorem higherTrace_wedgeCons_D [Nontrivial R] (hp : p.Prime) [CharP Λ p] (a : R)
     (e : AdjoinRoot (X ^ p - C a) ≃ₐ[R] S) (r : Fin t → R) (y : S) :
     ((higherTrace (t := t + 1) hp a e).comp
-      ((wedgeConsLinear (K := S) (Fin.snoc (fun j => D Λ S (algebraMap R S (r j)))
-        (D Λ S (e (AdjoinRoot.root (X ^ p - C a)))))).restrictScalars R)) (D Λ S y) =
-      (wedgeConsLinear (K := R) (fun j => D Λ R ((Fin.snoc r a : Fin (t + 1) → R) j)))
-        (D Λ R (topRootCoeff hp a e y)) := by
+      ((wedgeConsLinear (K := S) (Fin.snoc (fun j => KaehlerDifferential.D Λ S (algebraMap R S (r j)))
+        (KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a)))))).restrictScalars R)) (KaehlerDifferential.D Λ S y) =
+      (wedgeConsLinear (K := R) (fun j => KaehlerDifferential.D Λ R ((Fin.snoc r a : Fin (t + 1) → R) j)))
+        (KaehlerDifferential.D Λ R (topRootCoeff hp a e y)) := by
   set W : Ω[S⁄Λ] →ₗ[R] ⋀[R]^(t + 2) Ω[R⁄Λ] := (higherTrace (t := t + 1) hp a e).comp
-    ((wedgeConsLinear (K := S) (Fin.snoc (fun j => D Λ S (algebraMap R S (r j)))
-      (D Λ S (e (AdjoinRoot.root (X ^ p - C a)))))).restrictScalars R)
-  have hWdx : ∀ c : S, W (c • D Λ S (e (AdjoinRoot.root (X ^ p - C a)))) = 0 :=
+    ((wedgeConsLinear (K := S) (Fin.snoc (fun j => KaehlerDifferential.D Λ S (algebraMap R S (r j)))
+      (KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a)))))).restrictScalars R)
+  have hWdx : ∀ c : S, W (c • KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a)))) = 0 :=
     higherTrace_wedgeCons_smul_rootDifferential hp a e r
   have hdim := rootPowerBasis_dim hp a e
   rw [eq_sum_repr_rootPow hp a e y, map_sum, map_sum, map_sum, map_sum, map_sum]
@@ -673,16 +675,16 @@ private theorem higherTrace_wedgeCons_D [Nontrivial R] (hp : p.Prime) [CharP Λ 
   rw [Algebra.smul_def, Derivation.leibniz, Derivation.leibniz_pow,
     ← KaehlerDifferential.map_D Λ Λ R S, map_add,
     show (algebraMap R S c) • (k • e (AdjoinRoot.root (X ^ p - C a)) ^ (k - 1) •
-          D Λ S (e (AdjoinRoot.root (X ^ p - C a)))) =
+          KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a)))) =
         (algebraMap R S c * (k : S) * e (AdjoinRoot.root (X ^ p - C a)) ^ (k - 1)) •
-          D Λ S (e (AdjoinRoot.root (X ^ p - C a))) from by
+          KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a))) from by
       rw [← Nat.cast_smul_eq_nsmul S, smul_smul, smul_smul],
     hWdx, zero_add]
   have hsecond : W (e (AdjoinRoot.root (X ^ p - C a)) ^ k •
-      KaehlerDifferential.map Λ Λ R S (D Λ R c)) =
-      exteriorPower.ιMulti R (t + 2) (Fin.snoc (Fin.cons (D Λ R c) (fun j => D Λ R (r j)))
+      KaehlerDifferential.map Λ Λ R S (KaehlerDifferential.D Λ R c)) =
+      exteriorPower.ιMulti R (t + 2) (Fin.snoc (Fin.cons (KaehlerDifferential.D Λ R c) (fun j => KaehlerDifferential.D Λ R (r j)))
         (higherTraceOne hp a e (e (AdjoinRoot.root (X ^ p - C a)) ^ k •
-          D Λ S (e (AdjoinRoot.root (X ^ p - C a)))))) :=
+          KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a)))))) :=
     higherTrace_wedgeCons_rootPow_smul_baseDifferential hp a e r c k
   have hRHS : topRootCoeff hp a e
       (algebraMap R S c * e (AdjoinRoot.root (X ^ p - C a)) ^ k) =
@@ -693,54 +695,54 @@ private theorem higherTrace_wedgeCons_D [Nontrivial R] (hp : p.Prime) [CharP Λ 
   by_cases hkp : k = p - 1
   · rw [ite_eq_left hkp, ite_eq_left hkp]
     change exteriorPower.ιMulti R (t + 2)
-        (Fin.snoc (Fin.cons (D Λ R c) (fun j => D Λ R (r j))) (D Λ R a)) =
-      exteriorPower.ιMulti R (t + 2) (Fin.cons (D Λ R c)
-        (fun j => D Λ R ((Fin.snoc r a : Fin (t + 1) → R) j)))
+        (Fin.snoc (Fin.cons (KaehlerDifferential.D Λ R c) (fun j => KaehlerDifferential.D Λ R (r j))) (KaehlerDifferential.D Λ R a)) =
+      exteriorPower.ιMulti R (t + 2) (Fin.cons (KaehlerDifferential.D Λ R c)
+        (fun j => KaehlerDifferential.D Λ R ((Fin.snoc r a : Fin (t + 1) → R) j)))
     rw [← snoc_D_eq (Λ := Λ), ← Fin.cons_snoc_eq_snoc_cons]
   · rw [ite_eq_right hkp, ite_eq_right hkp, map_zero,
       show exteriorPower.ιMulti R (t + 2)
-          (Fin.snoc (Fin.cons (D Λ R c) (fun j => D Λ R (r j))) 0) = 0 from
-        (wedgeSnocLinear (K := R) (Fin.cons (D Λ R c) (fun j => D Λ R (r j)))).map_zero]
+          (Fin.snoc (Fin.cons (KaehlerDifferential.D Λ R c) (fun j => KaehlerDifferential.D Λ R (r j))) 0) = 0 from
+        (wedgeSnocLinear (K := R) (Fin.cons (KaehlerDifferential.D Λ R c) (fun j => KaehlerDifferential.D Λ R (r j)))).map_zero]
     exact ((wedgeConsLinear (K := R)
-      (fun j => D Λ R ((Fin.snoc r a : Fin (t + 1) → R) j))).map_zero).symm
+      (fun j => KaehlerDifferential.D Λ R ((Fin.snoc r a : Fin (t + 1) → R) j))).map_zero).symm
 
 private theorem higherTrace_deRhamDifferential_smul_rootForm [Nontrivial R] (hp : p.Prime)
     [CharP Λ p] (a : R) (e : AdjoinRoot (X ^ p - C a) ≃ₐ[R] S) (s : S) (r : Fin t → R) :
     higherTrace (t := t + 1) hp a e (deRhamDifferential (A := Λ) (t + 1)
-        (s • exteriorPower.ιMulti S (t + 1) (Fin.snoc (fun j => D Λ S (algebraMap R S (r j)))
-          (D Λ S (e (AdjoinRoot.root (X ^ p - C a))))))) =
+        (s • exteriorPower.ιMulti S (t + 1) (Fin.snoc (fun j => KaehlerDifferential.D Λ S (algebraMap R S (r j)))
+          (KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a))))))) =
       deRhamDifferential (A := Λ) (t + 1) (higherTrace (t := t) hp a e
-        (s • exteriorPower.ιMulti S (t + 1) (Fin.snoc (fun j => D Λ S (algebraMap R S (r j)))
-          (D Λ S (e (AdjoinRoot.root (X ^ p - C a))))))) := by
+        (s • exteriorPower.ιMulti S (t + 1) (Fin.snoc (fun j => KaehlerDifferential.D Λ S (algebraMap R S (r j)))
+          (KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a))))))) := by
   have hbase := D_algebraMap_eq_map_D (Λ := Λ) (S := S) r
   have hGval : deRhamDifferential (A := Λ) (t + 1) (higherTrace (t := t) hp a e
-      (s • exteriorPower.ιMulti S (t + 1) (Fin.snoc (fun j => D Λ S (algebraMap R S (r j)))
-        (D Λ S (e (AdjoinRoot.root (X ^ p - C a))))))) =
-      (wedgeConsLinear (K := R) (fun j => D Λ R ((Fin.snoc r a : Fin (t + 1) → R) j)))
-        (D Λ R (topRootCoeff hp a e s)) := by
+      (s • exteriorPower.ιMulti S (t + 1) (Fin.snoc (fun j => KaehlerDifferential.D Λ S (algebraMap R S (r j)))
+        (KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a))))))) =
+      (wedgeConsLinear (K := R) (fun j => KaehlerDifferential.D Λ R ((Fin.snoc r a : Fin (t + 1) → R) j)))
+        (KaehlerDifferential.D Λ R (topRootCoeff hp a e s)) := by
     rw [hbase]
     change deRhamDifferential (A := Λ) (t + 1) (higherTrace (t := t) hp a e
-      (s • (wedgeSnocLinear (K := S) (fun j => KaehlerDifferential.map Λ Λ R S (D Λ R (r j))))
-        (D Λ S (e (AdjoinRoot.root (X ^ p - C a)))))) = _
+      (s • (wedgeSnocLinear (K := S) (fun j => KaehlerDifferential.map Λ Λ R S (KaehlerDifferential.D Λ R (r j))))
+        (KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a)))))) = _
     rw [← map_smul]
     change deRhamDifferential (A := Λ) (t + 1) (higherTrace (t := t) hp a e
       (exteriorPower.ιMulti S (t + 1)
-        (Fin.snoc (fun j => KaehlerDifferential.map Λ Λ R S (D Λ R (r j)))
-          (s • D Λ S (e (AdjoinRoot.root (X ^ p - C a))))))) = _
-    rw [higherTrace_snoc_smul_rootDifferential hp a e (fun j => D Λ R (r j)) s, snoc_D_eq]
+        (Fin.snoc (fun j => KaehlerDifferential.map Λ Λ R S (KaehlerDifferential.D Λ R (r j)))
+          (s • KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a))))))) = _
+    rw [higherTrace_snoc_smul_rootDifferential hp a e (fun j => KaehlerDifferential.D Λ R (r j)) s, snoc_D_eq]
     have hd := deRhamDifferential_smul_ιMulti_D (A := Λ) (B := R) (t + 1)
       (Fin.cons (topRootCoeff hp a e s) (Fin.snoc r a))
     simp only [Fin.cons_zero, Fin.cons_succ] at hd
     rw [hd]
-    change _ = exteriorPower.ιMulti R (t + 2) (Fin.cons (D Λ R (topRootCoeff hp a e s))
-      (fun j => D Λ R ((Fin.snoc r a : Fin (t + 1) → R) j)))
+    change _ = exteriorPower.ιMulti R (t + 2) (Fin.cons (KaehlerDifferential.D Λ R (topRootCoeff hp a e s))
+      (fun j => KaehlerDifferential.D Λ R ((Fin.snoc r a : Fin (t + 1) → R) j)))
     congr 1
     funext i
     refine Fin.cases ?_ (fun l => ?_) i <;> simp
-  have htup : (fun i => D Λ S ((Fin.snoc (fun j => algebraMap R S (r j))
+  have htup : (fun i => KaehlerDifferential.D Λ S ((Fin.snoc (fun j => algebraMap R S (r j))
         (e (AdjoinRoot.root (X ^ p - C a))) : Fin (t + 1) → S) i)) =
-      Fin.snoc (fun j => D Λ S (algebraMap R S (r j)))
-        (D Λ S (e (AdjoinRoot.root (X ^ p - C a)))) := by
+      Fin.snoc (fun j => KaehlerDifferential.D Λ S (algebraMap R S (r j)))
+        (KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a)))) := by
     funext i
     refine Fin.lastCases ?_ (fun l => ?_) i <;> simp
   have hd := deRhamDifferential_smul_ιMulti_D (A := Λ) (B := S) (t + 1)
@@ -748,10 +750,10 @@ private theorem higherTrace_deRhamDifferential_smul_rootForm [Nontrivial R] (hp 
       (e (AdjoinRoot.root (X ^ p - C a)))))
   simp only [Fin.cons_zero, Fin.cons_succ] at hd
   rw [htup] at hd
-  have htup2 : (fun i => D Λ S ((Fin.cons s (Fin.snoc (fun j => algebraMap R S (r j))
+  have htup2 : (fun i => KaehlerDifferential.D Λ S ((Fin.cons s (Fin.snoc (fun j => algebraMap R S (r j))
         (e (AdjoinRoot.root (X ^ p - C a)))) : Fin (t + 1 + 1) → S) i)) =
-      (Fin.cons (D Λ S s) (Fin.snoc (fun j => D Λ S (algebraMap R S (r j)))
-        (D Λ S (e (AdjoinRoot.root (X ^ p - C a))))) : Fin (t + 1 + 1) → Ω[S⁄Λ]) := by
+      (Fin.cons (KaehlerDifferential.D Λ S s) (Fin.snoc (fun j => KaehlerDifferential.D Λ S (algebraMap R S (r j)))
+        (KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a))))) : Fin (t + 1 + 1) → Ω[S⁄Λ]) := by
     funext i
     refine Fin.cases ?_ (fun l => ?_) i
     · simp
@@ -797,10 +799,10 @@ public theorem higherTrace_deRhamDifferential_zero (hp : p.Prime) [CharP Λ p] (
       obtain ⟨v, rfl⟩ := hz
       intro s
       have hd := deRhamDifferential_smul_ιMulti_D (A := Λ) (B := S) 0 (fun _ : Fin 1 => s)
-      rw [show (fun i : Fin 0 => D Λ S ((fun _ : Fin 1 => s) i.succ)) = v from
-        funext fun j => j.elim0] at hd
+      rw [show (fun i : Fin 0 => KaehlerDifferential.D Λ S ((fun _ : Fin 1 => s) i.succ)) = v from
+        _root_.funext fun j => j.elim0] at hd
       rw [hd]
-      have h1 := higherTraceOne_apply hp a e (D Λ S s)
+      have h1 := higherTraceOne_apply hp a e (KaehlerDifferential.D Λ S s)
       rw [higherTraceOne_D_eq_zero hp a e s] at h1
       have h2 := congrArg (exteriorPower.oneEquiv R (Ω[R⁄Λ])).symm h1.symm
       rw [LinearEquiv.symm_apply_apply, map_zero] at h2
@@ -826,8 +828,8 @@ public theorem eq_D_of_smul_map_eq_trace_smul {k A B : Type*} [CommRing k] [Comm
     (hθ : ∀ (b : B) (ω : Ω[A⁄k]),
       θ (b • KaehlerDifferential.map k k A B ω) = Algebra.trace A B b • ω)
     (htors : ∀ ω : Ω[A⁄k], (d : A) • ω = 0 → ω = 0) :
-    θ (e (AdjoinRoot.root (X ^ d - C a)) ^ (d - 1) • D k B (e (AdjoinRoot.root (X ^ d - C a)))) =
-      D k A a := by
+    θ (e (AdjoinRoot.root (X ^ d - C a)) ^ (d - 1) • KaehlerDifferential.D k B (e (AdjoinRoot.root (X ^ d - C a)))) =
+      KaehlerDifferential.D k A a := by
   rcases subsingleton_or_nontrivial A with hA | hA
   · let := Module.subsingleton A (Ω[A⁄k])
     exact Subsingleton.elim _ _
@@ -842,8 +844,8 @@ public theorem eq_D_of_smul_map_eq_trace_smul {k A B : Type*} [CommRing k] [Comm
   have hxd : x ^ d = algebraMap A B a := pow_root_eq_algebraMap a e
   have htr : Algebra.trace A B 1 = (d : A) := by
     rw [← map_one (algebraMap A B), Algebra.trace_algebraMap, hrank, nsmul_eq_mul, mul_one]
-  have hkey : (d : A) • θ (x ^ (d - 1) • D k B x) = (d : A) • D k A a := by
-    have h := hθ 1 (D k A a)
+  have hkey : (d : A) • θ (x ^ (d - 1) • KaehlerDifferential.D k B x) = (d : A) • KaehlerDifferential.D k A a := by
+    have h := hθ 1 (KaehlerDifferential.D k A a)
     rw [one_smul, KaehlerDifferential.map_D, ← hxd, Derivation.leibniz_pow, htr] at h
     rw [← h, Nat.cast_smul_eq_nsmul, map_nsmul]
   exact sub_eq_zero.mp (htors _ (by rw [smul_sub, hkey, sub_self]))
@@ -968,33 +970,33 @@ private theorem higherTrace_wedgeMul (hp : p.Prime) [CharP Λ p] (a : R)
     refine Fin.addCases (fun k => ?_) (fun k => ?_) j <;> simp [Fin.append_left, Fin.append_right]
   refine exteriorExt_rootExtension a e G₁ G₂ ?_ ?_
   · intro s r
-    have h₂ : G₂ (s • exteriorPower.ιMulti S (t + 1) fun j => D Λ S (algebraMap R S (r j))) =
+    have h₂ : G₂ (s • exteriorPower.ιMulti S (t + 1) fun j => KaehlerDifferential.D Λ S (algebraMap R S (r j))) =
         0 := by
       change exteriorPower.wedgeMul i (t + 1) (exteriorPower.ιMulti R i η)
         (higherTrace (t := t) hp a e
-          (s • exteriorPower.ιMulti S (t + 1) fun j => D Λ S (algebraMap R S (r j)))) = 0
+          (s • exteriorPower.ιMulti S (t + 1) fun j => KaehlerDifferential.D Λ S (algebraMap R S (r j)))) = 0
       rw [higherTrace_smul_ιMulti_D_algebraMap, map_zero]
     rw [h₂]
     change higherTrace (t := i + t) hp a e (exteriorPower.wedgeMul i (t + 1)
       (exteriorPower.ιMulti S i fun j => KaehlerDifferential.map Λ Λ R S (η j))
-      (s • exteriorPower.ιMulti S (t + 1) fun j => D Λ S (algebraMap R S (r j)))) = 0
+      (s • exteriorPower.ιMulti S (t + 1) fun j => KaehlerDifferential.D Λ S (algebraMap R S (r j)))) = 0
     rw [map_smul, exteriorPower.wedgeMul_ιMulti, D_algebraMap_eq_map_D, happend]
     exact higherTrace_smul_baseForm (t := i + t) hp a e s
-      (Fin.append (m := i) (n := t + 1) η fun j => D Λ R (r j))
+      (Fin.append (m := i) (n := t + 1) η fun j => KaehlerDifferential.D Λ R (r j))
   · intro s r
     set x := e (AdjoinRoot.root (X ^ p - C a))
     change higherTrace (t := i + t) hp a e (exteriorPower.wedgeMul i (t + 1)
         (exteriorPower.ιMulti S i fun j => KaehlerDifferential.map Λ Λ R S (η j))
         (s • exteriorPower.ιMulti S (t + 1)
-          (Fin.snoc (fun j => D Λ S (algebraMap R S (r j))) (D Λ S x)))) =
+          (Fin.snoc (fun j => KaehlerDifferential.D Λ S (algebraMap R S (r j))) (KaehlerDifferential.D Λ S x)))) =
       exteriorPower.wedgeMul i (t + 1) (exteriorPower.ιMulti R i η)
         (higherTrace (t := t) hp a e (s • exteriorPower.ιMulti S (t + 1)
-          (Fin.snoc (fun j => D Λ S (algebraMap R S (r j))) (D Λ S x))))
+          (Fin.snoc (fun j => KaehlerDifferential.D Λ S (algebraMap R S (r j))) (KaehlerDifferential.D Λ S x))))
     rw [smul_ιMulti_snoc, D_algebraMap_eq_map_D, higherTrace_ιMulti_snoc,
       exteriorPower.wedgeMul_ιMulti, exteriorPower.wedgeMul_ιMulti, Fin.append_snoc,
       Fin.append_snoc, happend]
     exact higherTrace_ιMulti_snoc (t := i + t) hp a e
-      (Fin.append (m := i) (n := t) η fun j => D Λ R (r j)) (s • D Λ S x)
+      (Fin.append (m := i) (n := t) η fun j => KaehlerDifferential.D Λ R (r j)) (s • KaehlerDifferential.D Λ S x)
 
 /-- A wedge with a form of degree zero is a scalar multiple. -/
 private theorem wedgeMul_zero_eq_smul {K M : Type*} [CommRing K] [AddCommGroup M] [Module K M]
@@ -1064,7 +1066,7 @@ private theorem mapExteriorPower_zeroEquiv_symm (c : R) :
       (exteriorPower.zeroEquiv S (Ω[S⁄Λ])).symm (algebraMap R S c) := by
   rw [exteriorPower.zeroEquiv_symm_apply, exteriorPower.zeroEquiv_symm_apply, map_smul,
     mapExteriorPower_ιMulti, algebraMap_smul]
-  exact congrArg _ (congrArg _ (funext fun j => j.elim0))
+  exact congrArg _ (congrArg _ (_root_.funext fun j => j.elim0))
 
 omit [IsScalarTower Λ R S] in
 private theorem eq_zero_of_eq_trace (hp : p.Prime) [CharP Λ p] (a : R)
@@ -1084,21 +1086,21 @@ private theorem eq_higherTrace_smul_rootDifferential [Nontrivial R] (hp : p.Prim
       θ (i + j) (exteriorPower.wedgeMul i j (mapExteriorPower Λ R S i α) β) =
         exteriorPower.wedgeMul i j α (θ j β))
     (hroot : ∀ k < p, θ 1 (exteriorPower.ιMulti S 1 fun _ =>
-        e (AdjoinRoot.root (X ^ p - C a)) ^ k • D Λ S (e (AdjoinRoot.root (X ^ p - C a)))) =
+        e (AdjoinRoot.root (X ^ p - C a)) ^ k • KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a)))) =
       higherTrace (t := 0) hp a e (exteriorPower.ιMulti S 1 fun _ =>
-        e (AdjoinRoot.root (X ^ p - C a)) ^ k • D Λ S (e (AdjoinRoot.root (X ^ p - C a)))))
+        e (AdjoinRoot.root (X ^ p - C a)) ^ k • KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a)))))
     (s : S) :
-    θ 1 (exteriorPower.ιMulti S 1 fun _ => s • D Λ S (e (AdjoinRoot.root (X ^ p - C a)))) =
+    θ 1 (exteriorPower.ιMulti S 1 fun _ => s • KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a)))) =
       higherTrace (t := 0) hp a e
-        (exteriorPower.ιMulti S 1 fun _ => s • D Λ S (e (AdjoinRoot.root (X ^ p - C a)))) := by
+        (exteriorPower.ιMulti S 1 fun _ => s • KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a)))) := by
   set x := e (AdjoinRoot.root (X ^ p - C a))
   have hR1 : ∀ (c : R) (y : ⋀[S]^1 Ω[S⁄Λ]), θ 1 (algebraMap R S c • y) = c • θ 1 y := by
     intro c y
     have h := hwedge 0 1 ((exteriorPower.zeroEquiv R (Ω[R⁄Λ])).symm c) y
     rw [mapExteriorPower_zeroEquiv_symm, wedgeMul_zeroEquiv_symm, wedgeMul_zeroEquiv_symm] at h
     exact h
-  have hsum : s • D Λ S x = ∑ k : Fin (rootPowerBasis hp a e).dim,
-      (rootPowerBasis hp a e).basis.repr s k • (x ^ (k : ℕ) • D Λ S x) := by
+  have hsum : s • KaehlerDifferential.D Λ S x = ∑ k : Fin (rootPowerBasis hp a e).dim,
+      (rootPowerBasis hp a e).basis.repr s k • (x ^ (k : ℕ) • KaehlerDifferential.D Λ S x) := by
     conv_lhs => rw [← (rootPowerBasis hp a e).basis.sum_repr s]
     rw [Finset.sum_smul]
     refine Finset.sum_congr rfl fun k _ => ?_
@@ -1109,7 +1111,7 @@ private theorem eq_higherTrace_smul_rootDifferential [Nontrivial R] (hp : p.Prim
   rw [hsum, hlin, map_sum, map_sum, map_sum]
   refine Finset.sum_congr rfl fun k _ => ?_
   have hk := rootPowerBasis_lt hp a e k
-  rw [← algebraMap_smul S ((rootPowerBasis hp a e).basis.repr s k) (x ^ (k : ℕ) • D Λ S x),
+  rw [← algebraMap_smul S ((rootPowerBasis hp a e).basis.repr s k) (x ^ (k : ℕ) • KaehlerDifferential.D Λ S x),
     LinearEquiv.map_smul, hR1, algebraMap_smul,
     LinearMap.map_smul (higherTrace (t := 0) hp a e), ← hlin, hroot k hk]
 
@@ -1128,9 +1130,9 @@ public theorem eq_higherTraceComplexMap_f (hp : p.Prime) [CharP Λ p] (a : R)
       θ (i + j) (exteriorPower.wedgeMul i j (mapExteriorPower Λ R S i α) β) =
         exteriorPower.wedgeMul i j α (θ j β))
     (hroot : ∀ k < p, θ 1 (exteriorPower.ιMulti S 1 fun _ =>
-        e (AdjoinRoot.root (X ^ p - C a)) ^ k • D Λ S (e (AdjoinRoot.root (X ^ p - C a)))) =
+        e (AdjoinRoot.root (X ^ p - C a)) ^ k • KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a)))) =
       higherTrace (t := 0) hp a e (exteriorPower.ιMulti S 1 fun _ =>
-        e (AdjoinRoot.root (X ^ p - C a)) ^ k • D Λ S (e (AdjoinRoot.root (X ^ p - C a)))))
+        e (AdjoinRoot.root (X ^ p - C a)) ^ k • KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a)))))
     (n : ℕ) : θ n = ((higherTraceComplexMap (Λ := Λ) hp a e).f n).hom := by
   classical
   set x := e (AdjoinRoot.root (X ^ p - C a))
@@ -1149,12 +1151,12 @@ public theorem eq_higherTraceComplexMap_f (hp : p.Prime) [CharP Λ p] (a : R)
       refine exteriorExt_rootExtension a e _ _ ?_ ?_
       · intro s r
         have hG : higherTrace (t := t) hp a e
-            (s • exteriorPower.ιMulti S (t + 1) fun j => D Λ S (algebraMap R S (r j))) = 0 := by
+            (s • exteriorPower.ιMulti S (t + 1) fun j => KaehlerDifferential.D Λ S (algebraMap R S (r j))) = 0 := by
           exact higherTrace_smul_ιMulti_D_algebraMap hp a e s r
         refine Eq.trans ?_ hG.symm
-        have hel : s • exteriorPower.ιMulti S (t + 1) (fun j => D Λ S (algebraMap R S (r j))) =
+        have hel : s • exteriorPower.ιMulti S (t + 1) (fun j => KaehlerDifferential.D Λ S (algebraMap R S (r j))) =
             exteriorPower.wedgeMul (t + 1) 0
-              (mapExteriorPower Λ R S (t + 1) (exteriorPower.ιMulti R (t + 1) fun j => D Λ R (r j)))
+              (mapExteriorPower Λ R S (t + 1) (exteriorPower.ιMulti R (t + 1) fun j => KaehlerDifferential.D Λ R (r j)))
               ((exteriorPower.zeroEquiv S (Ω[S⁄Λ])).symm s) := by
           rw [wedgeMul_zero_eq_smul, LinearEquiv.apply_symm_apply, mapExteriorPower_ιMulti,
             D_algebraMap_eq_map_D]
@@ -1162,10 +1164,10 @@ public theorem eq_higherTraceComplexMap_f (hp : p.Prime) [CharP Λ p] (a : R)
         exact (hwedge (t + 1) 0 _ _).trans (by rw [h0]; exact map_zero _)
       · intro s r
         have hel : s • exteriorPower.ιMulti S (t + 1)
-              (Fin.snoc (fun j => D Λ S (algebraMap R S (r j))) (D Λ S x)) =
+              (Fin.snoc (fun j => KaehlerDifferential.D Λ S (algebraMap R S (r j))) (KaehlerDifferential.D Λ S x)) =
             exteriorPower.wedgeMul t 1
-              (mapExteriorPower Λ R S t (exteriorPower.ιMulti R t fun j => D Λ R (r j)))
-              (exteriorPower.ιMulti S 1 fun _ => s • D Λ S x) := by
+              (mapExteriorPower Λ R S t (exteriorPower.ιMulti R t fun j => KaehlerDifferential.D Λ R (r j)))
+              (exteriorPower.ιMulti S 1 fun _ => s • KaehlerDifferential.D Λ S x) := by
           rw [smul_ιMulti_snoc, mapExteriorPower_ιMulti,
             exteriorPower.wedgeMul_ιMulti, Fin.append_right_eq_snoc, D_algebraMap_eq_map_D]
         rw [hel]
@@ -1201,8 +1203,8 @@ public theorem eq_higherTraceComplexMap_f_of_comm (hp : p.Prime) [CharP Λ p] (a
     (hd : ∀ γ : ⋀[S]^0 Ω[S⁄Λ],
       θ 1 (deRhamDifferential (A := Λ) 0 γ) = deRhamDifferential (A := Λ) 0 (θ 0 γ))
     (htop : θ 1 (exteriorPower.ιMulti S 1 fun _ =>
-        e (AdjoinRoot.root (X ^ p - C a)) ^ (p - 1) • D Λ S (e (AdjoinRoot.root (X ^ p - C a)))) =
-      exteriorPower.ιMulti R 1 fun _ => D Λ R a)
+        e (AdjoinRoot.root (X ^ p - C a)) ^ (p - 1) • KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a)))) =
+      exteriorPower.ιMulti R 1 fun _ => KaehlerDifferential.D Λ R a)
     (n : ℕ) : θ n = ((higherTraceComplexMap (Λ := Λ) hp a e).f n).hom := by
   set x := e (AdjoinRoot.root (X ^ p - C a))
   refine eq_higherTraceComplexMap_f hp a e θ htrace hwedge (fun k hk => ?_) n
@@ -1217,7 +1219,7 @@ public theorem eq_higherTraceComplexMap_f_of_comm (hp : p.Prime) [CharP Λ p] (a
     rw [hval]
     have hexact : deRhamDifferential (A := Λ) 0
         ((exteriorPower.zeroEquiv S (Ω[S⁄Λ])).symm (x ^ (k + 1))) =
-          ((k + 1 : ℕ) : Λ) • exteriorPower.ιMulti S 1 fun _ => x ^ k • D Λ S x := by
+          ((k + 1 : ℕ) : Λ) • exteriorPower.ιMulti S 1 fun _ => x ^ k • KaehlerDifferential.D Λ S x := by
       apply (exteriorPower.oneEquiv S (Ω[S⁄Λ])).injective
       rw [oneEquiv_deRhamDifferential_zero, LinearEquiv.apply_symm_apply,
         Derivation.leibniz_pow, Nat.add_sub_cancel, Nat.cast_smul_eq_nsmul, map_nsmul,
@@ -1238,8 +1240,8 @@ public theorem eq_higherTraceComplexMap (hp : p.Prime) [CharP Λ p] (a : R)
       (Θ.f (i + j)).hom (exteriorPower.wedgeMul i j (mapExteriorPower Λ R S i α) β) =
         exteriorPower.wedgeMul i j α ((Θ.f j).hom β))
     (htop : (Θ.f 1).hom (exteriorPower.ιMulti S 1 fun _ =>
-        e (AdjoinRoot.root (X ^ p - C a)) ^ (p - 1) • D Λ S (e (AdjoinRoot.root (X ^ p - C a)))) =
-      exteriorPower.ιMulti R 1 fun _ => D Λ R a) :
+        e (AdjoinRoot.root (X ^ p - C a)) ^ (p - 1) • KaehlerDifferential.D Λ S (e (AdjoinRoot.root (X ^ p - C a)))) =
+      exteriorPower.ιMulti R 1 fun _ => KaehlerDifferential.D Λ R a) :
     Θ = higherTraceComplexMap hp a e := by
   have hd : ∀ γ : ⋀[S]^0 Ω[S⁄Λ], (Θ.f 1).hom (deRhamDifferential (A := Λ) 0 γ) =
       deRhamDifferential (A := Λ) 0 ((Θ.f 0).hom γ) := fun γ => by
@@ -1255,3 +1257,4 @@ end Complex
 end KaehlerDifferential
 
 end
+end Stacks

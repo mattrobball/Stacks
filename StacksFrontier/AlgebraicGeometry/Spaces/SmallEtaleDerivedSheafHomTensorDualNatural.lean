@@ -22,18 +22,20 @@ For a perfect `E` in `D(𝒪_X)`, tensoring with `E` is right adjoint to tensori
 * [Stacks Project, Tag 08JJ](https://stacks.math.columbia.edu/tag/08JJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped CategoryTheory.Prod
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasMapBifunctor_sheafTensor_smallEtaleModel
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- **Tensoring with a perfect object is right adjoint to tensoring with its dual**:
 `- ⊗^L E^∨ ⊣ E ⊗^L -`, from Stacks 08J8 for `E^∨`, Stacks 08JJ for `E^∨` and `(E^∨)^∨ ≅ E`. -/
@@ -50,3 +52,4 @@ def smallEtaleDerivedTensorDualAdjunction (E : spaceDerivedCategory B S hS X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

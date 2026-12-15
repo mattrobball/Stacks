@@ -150,8 +150,8 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 /-- Taking the connected component of the image is functorial: the component of `Z` that a
 component of `X` lands in under `f ≫ g` is the one it lands in after `f` and then `g`. -/
-theorem connectedComponentsMap_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-    (i : ConnectedComponents X) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.connectedComponentsMap_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+    (i : _root_.ConnectedComponents X) :
     (f ≫ g).continuous.connectedComponentsMap i =
       g.continuous.connectedComponentsMap (f.continuous.connectedComponentsMap i) := by
   obtain ⟨x, rfl⟩ := ConnectedComponents.surjective_coe i
@@ -165,11 +165,11 @@ variable {X Y Z : Scheme.{u}} [LocallyConnectedSpace X] [LocallyConnectedSpace Y
 /-- Two morphisms into connected components of `Z` indexed by equal components agree, up to the
 transport of their targets, as soon as they agree after the component inclusions: those
 inclusions are open immersions, hence monomorphisms. -/
-theorem heq_of_comp_connectedComponentOpens_ι {W : Scheme.{u}}
-    {j₁ j₂ : ConnectedComponents Z} (hj : j₁ = j₂)
-    (u₁ : W ⟶ (Z.connectedComponentOpens j₁ : Scheme.{u}))
-    (u₂ : W ⟶ (Z.connectedComponentOpens j₂ : Scheme.{u}))
-    (h : u₁ ≫ (Z.connectedComponentOpens j₁).ι = u₂ ≫ (Z.connectedComponentOpens j₂).ι) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.heq_of_comp_connectedComponentOpens_ι {W : Scheme.{u}}
+    {j₁ j₂ : _root_.ConnectedComponents Z} (hj : j₁ = j₂)
+    (u₁ : W ⟶ ((Stacks.AlgebraicGeometry.Scheme.connectedComponentOpens Z j₁) : Scheme.{u}))
+    (u₂ : W ⟶ ((Stacks.AlgebraicGeometry.Scheme.connectedComponentOpens Z j₂) : Scheme.{u}))
+    (h : u₁ ≫ ((Stacks.AlgebraicGeometry.Scheme.connectedComponentOpens Z j₁)).ι = u₂ ≫ ((Stacks.AlgebraicGeometry.Scheme.connectedComponentOpens Z j₂)).ι) :
     u₁ ≍ u₂ := by
   subst hj
   exact heq_of_eq ((cancel_mono _).1 h)
@@ -177,13 +177,13 @@ theorem heq_of_comp_connectedComponentOpens_ι {W : Scheme.{u}}
 /-- The restriction of a composite to a connected component of its source is the composite of the
 restrictions, up to the transport along the equality of target components of
 `AlgebraicGeometry.Scheme.Hom.connectedComponentsMap_comp`. -/
-theorem heq_resConnectedComponent_comp (f : X ⟶ Y) (g : Y ⟶ Z) (i : ConnectedComponents X) :
-    (f ≫ g).resConnectedComponent i ≍
-      f.resConnectedComponent i ≫
-        g.resConnectedComponent (f.continuous.connectedComponentsMap i) := by
-  refine heq_of_comp_connectedComponentOpens_ι (connectedComponentsMap_comp f g i) _ _ ?_
-  rw [resConnectedComponent_comp_ι, Category.assoc, resConnectedComponent_comp_ι,
-    resConnectedComponent_comp_ι_assoc]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.heq_resConnectedComponent_comp (f : X ⟶ Y) (g : Y ⟶ Z) (i : _root_.ConnectedComponents X) :
+    (Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent (f ≫ g) i) ≍
+      (Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent f i) ≫
+        (Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent g (f.continuous.connectedComponentsMap i)) := by
+  refine Stacks.AlgebraicGeometry.Scheme.Hom.heq_of_comp_connectedComponentOpens_ι (Stacks.AlgebraicGeometry.Scheme.Hom.connectedComponentsMap_comp f g i) _ _ ?_
+  rw [Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι, Category.assoc, Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι,
+    Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_assoc]
 
 end AlgebraicGeometry.Scheme.Hom
 
@@ -245,14 +245,14 @@ variable (C : ChowSituation.{u}) (G : GysinSystem C) {W Z : Scheme.{u}} (sW : W 
 
 /-- Bivariant classes for two morphisms into connected components of `Z` indexed by equal
 components, which agree up to the transport along that equality, are the same group. -/
-def bivariantClassComponentCongr {j₁ j₂ : ConnectedComponents Z} (hj : j₁ = j₂)
-    (u₁ : W ⟶ (Z.connectedComponentOpens j₁ : Scheme.{u})) [LocallyOfFiniteType u₁]
-    (u₂ : W ⟶ (Z.connectedComponentOpens j₂ : Scheme.{u})) [LocallyOfFiniteType u₂]
+def bivariantClassComponentCongr {j₁ j₂ : _root_.ConnectedComponents Z} (hj : j₁ = j₂)
+    (u₁ : W ⟶ ((AlgebraicGeometry.Scheme.connectedComponentOpens Z j₁) : Scheme.{u})) [LocallyOfFiniteType u₁]
+    (u₂ : W ⟶ ((AlgebraicGeometry.Scheme.connectedComponentOpens Z j₂) : Scheme.{u})) [LocallyOfFiniteType u₂]
     (hu : u₁ ≍ u₂)
-    (h₁ : u₁ ≫ ((Z.connectedComponentOpens j₁).ι ≫ sZ) = sW)
-    (h₂ : u₂ ≫ ((Z.connectedComponentOpens j₂).ι ≫ sZ) = sW) (n : ℤ) :
-    BivariantClass C G sW ((Z.connectedComponentOpens j₁).ι ≫ sZ) u₁ h₁ n ≃+
-      BivariantClass C G sW ((Z.connectedComponentOpens j₂).ι ≫ sZ) u₂ h₂ n := by
+    (h₁ : u₁ ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens Z j₁)).ι ≫ sZ) = sW)
+    (h₂ : u₂ ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens Z j₂)).ι ≫ sZ) = sW) (n : ℤ) :
+    BivariantClass C G sW (((AlgebraicGeometry.Scheme.connectedComponentOpens Z j₁)).ι ≫ sZ) u₁ h₁ n ≃+
+      BivariantClass C G sW (((AlgebraicGeometry.Scheme.connectedComponentOpens Z j₂)).ι ≫ sZ) u₂ h₂ n := by
   subst hj
   obtain rfl := eq_of_heq hu
   exact AddEquiv.refl _
@@ -272,13 +272,13 @@ variable (C : ChowSituation.{u}) (G : GysinSystem C) {X Y : Scheme.{u}} (sX : X 
 `f : X ⟶ Y` to the connected components of `X`. -/
 def bivariantConnectedComponentRestriction (p : ℤ) (hgysO : G.IsNaturalUnderOpenImmersion) :
     BivariantClass C G sX sY f hf p →+
-      ∀ i : ConnectedComponents X,
-        BivariantClass C G ((X.connectedComponentOpens i).ι ≫ sX)
-          ((Y.connectedComponentOpens (f.continuous.connectedComponentsMap i)).ι ≫ sY)
-          (f.resConnectedComponent i) (f.resConnectedComponent_comp_ι_comp hf i) p :=
-  bivariantPieceRestrictionHom C G sX sY f hf p X.connectedComponentOpens
-    Y.connectedComponentOpens f.continuous.connectedComponentsMap
-    f.connectedComponentOpens_le_preimage hgysO
+      ∀ i : _root_.ConnectedComponents X,
+        BivariantClass C G (((AlgebraicGeometry.Scheme.connectedComponentOpens X i)).ι ≫ sX)
+          (((AlgebraicGeometry.Scheme.connectedComponentOpens Y (f.continuous.connectedComponentsMap i))).ι ≫ sY)
+          ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f i)) ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp f) hf i) p :=
+  bivariantPieceRestrictionHom C G sX sY f hf p (AlgebraicGeometry.Scheme.connectedComponentOpens X)
+    (AlgebraicGeometry.Scheme.connectedComponentOpens Y) f.continuous.connectedComponentsMap
+    (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage f) hgysO
 
 /-- **Stacks 0FDZ** at the decomposition into connected components:
 `A^p(X ⟶ Y) = ∏_i A^p(X_i ⟶ Y_{a(i)})`, the connected components of a locally Noetherian scheme
@@ -286,20 +286,20 @@ being open and closed. -/
 def bivariantConnectedComponentEquiv (p : ℤ) (hgysO : G.IsNaturalUnderOpenImmersion)
     (hgysR : G.IsNaturalUnderOpensRestriction) (hgysC : G.IsNaturalUnderPullbackComp) :
     BivariantClass C G sX sY f hf p ≃+
-      ∀ i : ConnectedComponents X,
-        BivariantClass C G ((X.connectedComponentOpens i).ι ≫ sX)
-          ((Y.connectedComponentOpens (f.continuous.connectedComponentsMap i)).ι ≫ sY)
-          (f.resConnectedComponent i) (f.resConnectedComponent_comp_ι_comp hf i) p :=
-  bivariantPieceEquiv C G sX sY f hf X.connectedComponentOpens Y.connectedComponentOpens
-    f.continuous.connectedComponentsMap f.connectedComponentOpens_le_preimage
-    ⟨fun _ _ h ↦ X.disjoint_connectedComponentOpens h, X.iSup_connectedComponentOpens⟩ p
+      ∀ i : _root_.ConnectedComponents X,
+        BivariantClass C G (((AlgebraicGeometry.Scheme.connectedComponentOpens X i)).ι ≫ sX)
+          (((AlgebraicGeometry.Scheme.connectedComponentOpens Y (f.continuous.connectedComponentsMap i))).ι ≫ sY)
+          ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f i)) ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp f) hf i) p :=
+  bivariantPieceEquiv C G sX sY f hf (AlgebraicGeometry.Scheme.connectedComponentOpens X) (AlgebraicGeometry.Scheme.connectedComponentOpens Y)
+    f.continuous.connectedComponentsMap (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage f)
+    ⟨fun _ _ h ↦ (AlgebraicGeometry.Scheme.disjoint_connectedComponentOpens X h), (AlgebraicGeometry.Scheme.iSup_connectedComponentOpens X)⟩ p
     hgysO hgysR hgysC
 
 /-- **Stacks 0FDZ.** The identification at the connected components is restriction. -/
 @[simp]
 theorem bivariantConnectedComponentEquiv_apply (p : ℤ) (hgysO : G.IsNaturalUnderOpenImmersion)
     (hgysR : G.IsNaturalUnderOpensRestriction) (hgysC : G.IsNaturalUnderPullbackComp)
-    (c : BivariantClass C G sX sY f hf p) (i : ConnectedComponents X) :
+    (c : BivariantClass C G sX sY f hf p) (i : _root_.ConnectedComponents X) :
     bivariantConnectedComponentEquiv C G sX sY f hf p hgysO hgysR hgysC c i =
       bivariantConnectedComponentRestriction C G sX sY f hf p hgysO c i :=
   rfl
@@ -317,7 +317,7 @@ hypothesis here; `Stacks.Chow.completedBivariantSubgroupOfInvertible` is the sam
 Gysin system of the first Chern class rule, where it is a theorem. -/
 def completedBivariantSubgroup (hgysO : G.IsNaturalUnderOpenImmersion) :
     AddSubgroup (∀ p : ℤ, BivariantClass C G sX sY f hf p) where
-  carrier := {c | ∀ i : ConnectedComponents X,
+  carrier := {c | ∀ i : _root_.ConnectedComponents X,
     {p : ℤ | bivariantConnectedComponentRestriction C G sX sY f hf p hgysO (c p) i ≠ 0}.Finite}
   zero_mem' i := by
     simp only [Pi.zero_apply, map_zero, ne_eq, not_true_eq_false, Set.ofPred_false]
@@ -335,7 +335,7 @@ component. -/
 theorem mem_completedBivariantSubgroup (hgysO : G.IsNaturalUnderOpenImmersion)
     (c : ∀ p : ℤ, BivariantClass C G sX sY f hf p) :
     c ∈ completedBivariantSubgroup C G sX sY f hf hgysO ↔
-      ∀ i : ConnectedComponents X,
+      ∀ i : _root_.ConnectedComponents X,
         {p : ℤ |
           bivariantConnectedComponentRestriction C G sX sY f hf p hgysO (c p) i ≠ 0}.Finite :=
   Iff.rfl
@@ -370,7 +370,7 @@ theorem completedBivariantSequence_apply (c : completedBivariantGroup C G sX sY 
 /-- The restriction to `X_i` of the degree `p` term of the tuple attached to `c` is the degree `p`
 part of `c_i`: this is what it means for the tuple to realize `c`. -/
 theorem restriction_completedBivariantSequence (c : completedBivariantGroup C G sX sY f hf)
-    (p : ℤ) (i : ConnectedComponents X) :
+    (p : ℤ) (i : _root_.ConnectedComponents X) :
     bivariantConnectedComponentRestriction C G sX sY f hf p hgysO
         (completedBivariantSequence C G sX sY f hf hgysO hgysR hgysC c p) i = c i p :=
   congrFun ((bivariantConnectedComponentEquiv C G sX sY f hf p hgysO hgysR
@@ -541,23 +541,23 @@ variable (C : ChowSituation.{u}) (G : GysinSystem C) {X Y Z : Scheme.{u}} (sX : 
 of the restrictions is the `i`-th factor of the completed group of `f ≫ g` in degree `n`: the two
 target components agree by `AlgebraicGeometry.Scheme.Hom.connectedComponentsMap_comp` and the two
 morphisms then agree by `AlgebraicGeometry.Scheme.Hom.heq_resConnectedComponent_comp`. -/
-def completedBivariantCompositeTransport (i : ConnectedComponents X) (n : ℤ) :
-    BivariantClass C G ((X.connectedComponentOpens i).ι ≫ sX)
-        ((Z.connectedComponentOpens (g.continuous.connectedComponentsMap
-          (f.continuous.connectedComponentsMap i))).ι ≫ sZ)
-        (f.resConnectedComponent i ≫
-          g.resConnectedComponent (f.continuous.connectedComponentsMap i))
-        (comp_comp_structureMorphism_eq (f.resConnectedComponent_comp_ι_comp hf i)
-          (g.resConnectedComponent_comp_ι_comp hg
+def completedBivariantCompositeTransport (i : _root_.ConnectedComponents X) (n : ℤ) :
+    BivariantClass C G (((AlgebraicGeometry.Scheme.connectedComponentOpens X i)).ι ≫ sX)
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens Z (g.continuous.connectedComponentsMap
+          (f.continuous.connectedComponentsMap i)))).ι ≫ sZ)
+        ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f i) ≫
+          (AlgebraicGeometry.Scheme.Hom.resConnectedComponent g (f.continuous.connectedComponentsMap i)))
+        (comp_comp_structureMorphism_eq ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp f) hf i)
+          ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp g) hg
             (f.continuous.connectedComponentsMap i))) n ≃+
-      BivariantClass C G ((X.connectedComponentOpens i).ι ≫ sX)
-        ((Z.connectedComponentOpens ((f ≫ g).continuous.connectedComponentsMap i)).ι ≫ sZ)
-        ((f ≫ g).resConnectedComponent i)
-        ((f ≫ g).resConnectedComponent_comp_ι_comp
+      BivariantClass C G (((AlgebraicGeometry.Scheme.connectedComponentOpens X i)).ι ≫ sX)
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens Z ((f ≫ g).continuous.connectedComponentsMap i))).ι ≫ sZ)
+        ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent (f ≫ g) i))
+        ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp (f ≫ g))
           (comp_comp_structureMorphism_eq hf hg) i) n :=
-  bivariantClassComponentCongr C G ((X.connectedComponentOpens i).ι ≫ sX) sZ
-    (Scheme.Hom.connectedComponentsMap_comp f g i).symm _ _
-    (Scheme.Hom.heq_resConnectedComponent_comp f g i).symm _ _ n
+  bivariantClassComponentCongr C G (((AlgebraicGeometry.Scheme.connectedComponentOpens X i)).ι ≫ sX) sZ
+    (AlgebraicGeometry.Scheme.Hom.connectedComponentsMap_comp f g i).symm _ _
+    (AlgebraicGeometry.Scheme.Hom.heq_resConnectedComponent_comp f g i).symm _ _ n
 
 /-- **Stacks 0FE0.** The composition
 `A^*(X ⟶ Y)^∧ × A^*(Y ⟶ Z)^∧ ⟶ A^*(X ⟶ Z)^∧` extending the composition of Stacks 0B75 to the
@@ -581,7 +581,7 @@ def completedBivariantComposite (c : completedBivariantGroup C G sX sY f hf)
 /-- **Stacks 0FE0.** The composition on the completions, on a connected component. -/
 @[simp]
 theorem completedBivariantComposite_apply (c : completedBivariantGroup C G sX sY f hf)
-    (d : completedBivariantGroup C G sY sZ g hg) (i : ConnectedComponents X) :
+    (d : completedBivariantGroup C G sY sZ g hg) (i : _root_.ConnectedComponents X) :
     completedBivariantComposite C G sX sY sZ f g hf hg hgys hgysc c d i =
       DFinsupp.mapRange.addEquiv
         (completedBivariantCompositeTransport C G sX sY sZ f g hf hg i)
@@ -599,7 +599,7 @@ It carries the two Gysin compatibilities that Stacks 0B75 carries for an arbitra
 `Stacks.Chow.completedBivariantCompositeOfInvertible_of_of` is the same statement at the Gysin
 system of the first Chern class rule, where both are discharged. -/
 theorem completedBivariantComposite_of_of (c : completedBivariantGroup C G sX sY f hf)
-    (d : completedBivariantGroup C G sY sZ g hg) (i : ConnectedComponents X) (p q : ℤ)
+    (d : completedBivariantGroup C G sY sZ g hg) (i : _root_.ConnectedComponents X) (p q : ℤ)
     (hc : c i = DirectSum.of _ p (c i p))
     (hd : d (f.continuous.connectedComponentsMap i) =
       DirectSum.of _ q (d (f.continuous.connectedComponentsMap i) q)) :
@@ -654,7 +654,7 @@ discharged"]
 theorem completedBivariantCompositeOfInvertible_of_of
     (c : completedBivariantGroup C (gysinSystemOfInvertible C) sX sY f hf)
     (d : completedBivariantGroup C (gysinSystemOfInvertible C) sY sZ g hg)
-    (i : ConnectedComponents X) (p q : ℤ) (hc : c i = DirectSum.of _ p (c i p))
+    (i : _root_.ConnectedComponents X) (p q : ℤ) (hc : c i = DirectSum.of _ p (c i p))
     (hd : d (f.continuous.connectedComponentsMap i) =
       DirectSum.of _ q (d (f.continuous.connectedComponentsMap i) q)) :
     completedBivariantCompositeOfInvertible C sX sY sZ f g hf hg c d i =

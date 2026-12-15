@@ -223,18 +223,20 @@ universe is `u`, as at every one of the eleven binder sites, because the stateme
 * [Stacks Project, Tag 04JS](https://stacks.math.columbia.edu/tag/04JS)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-! ### Finite affine covering families of an affine chart -/
@@ -248,11 +250,11 @@ affineness of the members, and the covering property — grouped into the conjun
 `Stacks.CechSite.surjective_on_sections_of_isZero_cechCohomology` asks of a cofinal system.  No
 reindexing takes place: the refinement's index type is already in `Type`. -/
 theorem SmallEtale.exists_finite_affine_preZeroHypercover (W : SmallEtale B S hS F)
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
     (R : Sieve W) (hR : R ∈ SmallEtale.topology B S hS F W) :
     ∃ E : PreZeroHypercover.{0} W,
       (Finite E.I₀ ∧
-          (∀ i, IsAffine
+          (∀ i, AlgebraicGeometry.IsAffine
             ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (E.X i))) ∧
           E.sieve₀ ∈ SmallEtale.topology B S hS F W) ∧
         E.sieve₀ ≤ R := by
@@ -283,11 +285,11 @@ This is `AlgebraicGeometry.Space.SmallEtale.exists_finite_affine_preZeroHypercov
 index type of the refinement lifted from `Type` to `Type u`; the lifted family has the same
 arrows, hence the same generated sieve. -/
 theorem SmallEtale.exists_finite_affine_preZeroHypercover_univ (W : SmallEtale B S hS F)
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
     (R : Sieve W) (hR : R ∈ SmallEtale.topology B S hS F W) :
     ∃ E : PreZeroHypercover.{u} W,
       (Finite E.I₀ ∧
-          (∀ i, IsAffine
+          (∀ i, AlgebraicGeometry.IsAffine
             ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (E.X i))) ∧
           E.sieve₀ ∈ SmallEtale.topology B S hS F W) ∧
         E.sieve₀ ≤ R := by
@@ -304,10 +306,10 @@ theorem SmallEtale.exists_finite_affine_preZeroHypercover_univ (W : SmallEtale B
 /-- **An affine étale chart has a finite affine covering family**, presented as a
 `CategoryTheory.PreZeroHypercover` at index universe `0`. -/
 theorem SmallEtale.exists_finite_affine_covering (W : SmallEtale B S hS F)
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
     ∃ E : PreZeroHypercover.{0} W,
       Finite E.I₀ ∧
-        (∀ i, IsAffine
+        (∀ i, AlgebraicGeometry.IsAffine
           ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (E.X i))) ∧
         E.sieve₀ ∈ SmallEtale.topology B S hS F W := by
   obtain ⟨E, hE, -⟩ := SmallEtale.exists_finite_affine_preZeroHypercover W hW ⊤
@@ -342,9 +344,9 @@ the pullbacks of the small étale site. -/
 theorem surjective_val_app_of_epi_of_kernel_isCartesian
     (hCech : ∀ K : Modules.{u, u} B S hS F hF, IsCartesianOnAffineCharts K →
       ∀ W : SmallEtale B S hS F,
-        IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
         ∀ E : PreZeroHypercover.{0} W, Finite E.I₀ →
-          (∀ i, IsAffine
+          (∀ i, AlgebraicGeometry.IsAffine
             ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (E.X i))) →
           E.sieve₀ ∈ SmallEtale.topology B S hS F W →
           letI : HasFiniteLimits (Over W) := hasFiniteLimits_of_hasTerminal_and_pullbacks
@@ -355,13 +357,13 @@ theorem surjective_val_app_of_epi_of_kernel_isCartesian
                   (smallEtaleRingedSite B S hS F hF).O))).obj K)) 1)) :
     ∀ {P Q : Modules.{u, u} B S hS F hF} (q : P ⟶ Q), Epi q →
       IsCartesianOnAffineCharts (kernel q) → ∀ W : SmallEtale B S hS F,
-        IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
           Function.Surjective (q.val.app (op W)) := by
   intro P Q q hq hker W hW
   have hfl : HasFiniteLimits (Over W) := hasFiniteLimits_of_hasTerminal_and_pullbacks
   have hprod : ∀ E : PreZeroHypercover.{0} W,
       E ∈ {E : PreZeroHypercover.{0} W | Finite E.I₀ ∧
-          (∀ i, IsAffine
+          (∀ i, AlgebraicGeometry.IsAffine
             ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (E.X i))) ∧
           E.sieve₀ ∈ SmallEtale.topology B S hS F W} →
       ∀ (n : ℕ) (i : Fin (n + 1) → E.I₀),
@@ -369,7 +371,7 @@ theorem surjective_val_app_of_epi_of_kernel_isCartesian
   exact Stacks.CechSite.surjective_on_sections_of_isZero_cechCohomology.{0, u, u + 1, u}
     (SmallEtale.topology B S hS F) _ (shortExact_toSheaf_kernelSequence q hq) W
     {E : PreZeroHypercover.{0} W | Finite E.I₀ ∧
-      (∀ i, IsAffine
+      (∀ i, AlgebraicGeometry.IsAffine
         ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (E.X i))) ∧
       E.sieve₀ ∈ SmallEtale.topology B S hS F W}
     (fun _ hE ↦ hE.2.2)
@@ -385,9 +387,9 @@ read at `CategoryTheory.PreZeroHypercover.{u}` instead of
 theorem surjective_val_app_of_epi_of_kernel_isCartesian_univ
     (hCech : ∀ K : Modules.{u, u} B S hS F hF, IsCartesianOnAffineCharts K →
       ∀ W : SmallEtale B S hS F,
-        IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
         ∀ E : PreZeroHypercover.{u} W, Finite E.I₀ →
-          (∀ i, IsAffine
+          (∀ i, AlgebraicGeometry.IsAffine
             ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (E.X i))) →
           E.sieve₀ ∈ SmallEtale.topology B S hS F W →
           letI : HasFiniteLimits (Over W) := hasFiniteLimits_of_hasTerminal_and_pullbacks
@@ -398,13 +400,13 @@ theorem surjective_val_app_of_epi_of_kernel_isCartesian_univ
                   (smallEtaleRingedSite B S hS F hF).O))).obj K)) 1)) :
     ∀ {P Q : Modules.{u, u} B S hS F hF} (q : P ⟶ Q), Epi q →
       IsCartesianOnAffineCharts (kernel q) → ∀ W : SmallEtale B S hS F,
-        IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
           Function.Surjective (q.val.app (op W)) := by
   intro P Q q hq hker W hW
   have hfl : HasFiniteLimits (Over W) := hasFiniteLimits_of_hasTerminal_and_pullbacks
   have hprod : ∀ E : PreZeroHypercover.{u} W,
       E ∈ {E : PreZeroHypercover.{u} W | Finite E.I₀ ∧
-          (∀ i, IsAffine
+          (∀ i, AlgebraicGeometry.IsAffine
             ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (E.X i))) ∧
           E.sieve₀ ∈ SmallEtale.topology B S hS F W} →
       ∀ (n : ℕ) (i : Fin (n + 1) → E.I₀),
@@ -412,7 +414,7 @@ theorem surjective_val_app_of_epi_of_kernel_isCartesian_univ
   exact Stacks.CechSite.surjective_on_sections_of_isZero_cechCohomology.{u, u, u + 1, u}
     (SmallEtale.topology B S hS F) _ (shortExact_toSheaf_kernelSequence q hq) W
     {E : PreZeroHypercover.{u} W | Finite E.I₀ ∧
-      (∀ i, IsAffine
+      (∀ i, AlgebraicGeometry.IsAffine
         ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (E.X i))) ∧
       E.sieve₀ ∈ SmallEtale.topology B S hS F W}
     (fun _ hE ↦ hE.2.2)
@@ -422,3 +424,4 @@ theorem surjective_val_app_of_epi_of_kernel_isCartesian_univ
 end AlgebraicGeometry.Space
 
 end
+end Stacks

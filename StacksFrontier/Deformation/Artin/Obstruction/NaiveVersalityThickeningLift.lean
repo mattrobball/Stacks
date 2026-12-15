@@ -69,9 +69,10 @@ needed, the containment of `Spec (A ×_C C')` being an explicit hypothesis.
 * [Stacks Project, Tag 07Y8](https://stacks.math.columbia.edu/tag/07Y8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -81,7 +82,7 @@ namespace Deformation.Artin
 
 section SiteObjects
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The site object built from an affine scheme over `S` is the one
 `Deformation.Artin.algebraOver` builds: both are the slice object on the structure morphism,
@@ -95,7 +96,7 @@ public theorem overSiteObj_eq_algebraOver {A : Type u} [CommRing A]
   rw [B.inclusion.map_preimage]
   rfl
 
-variable {F : Type v} [Category.{w} F] (p : F ⥤ BigFppfOver B S hS)
+variable {F : Type v} [Category.{w} F] (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
 
 /-- An object lying over `Deformation.Artin.algebraOver` lies over `Spec A` as a scheme over
 `S`. -/
@@ -128,11 +129,11 @@ public theorem isHomLift_affineSiteHom_of_schemeMap
     (f : Z ⟶ X) (α : Zf ⟶ Xf)
     (hα : schemeMap (p ⋙ Over.post B.inclusion)
         (overSiteObj_post_of_eq B S hS p hZ) (overSiteObj_post_of_eq B S hS p hX) α = f.left) :
-    p.IsHomLift ((BigAffineFppf.inclusion B S hS).map
+    p.IsHomLift ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map
       (affineSiteHom B S hS (hA := hZ') (hT := hX') f)) α := by
   apply IsHomLift.of_fac p _ α hZ hX
-  apply (BigFppfOver.toScheme B S hS).map_injective
-  change (BigAffineFppf.toScheme B S hS).map (affineSiteHom B S hS f) = _
+  apply (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_injective
+  change (AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map (affineSiteHom B S hS f) = _
   rw [affineSiteHom_toScheme, ← hα]
   simp only [Functor.map_comp, eqToHom_map]
   rfl
@@ -176,9 +177,9 @@ end UnderFiber
 
 section Glue
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {F : Type v} [Category.{w} F] (p : F ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hRS : SatisfiesRSStar B S hS p hp)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {F : Type v} [Category.{w} F] (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hRS : SatisfiesRSStar B S hS p hp)
   {Λ A C C' : Type u} [CommRing Λ] [CommRing A] [CommRing C] [CommRing C']
   [Algebra Λ A] [Algebra Λ C] [Algebra Λ C']
   (iΛ : Spec (CommRingCat.of Λ) ⟶ S)
@@ -290,11 +291,11 @@ public theorem exists_squareZeroThickening_underFiber_of_satisfiesRSStar
             toS' := (overSiteObj B S hS PP hPP).hom
             arrow := eqToHom (overSiteObj_eq_algebraOver B S hS
                 (Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ) hA).symm ≫
-              (BigAffineFppf.inclusion B S hS).map
+              (AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map
                 (affineSiteHom B S hS (hA := hVV) (hT := hPP) im)
             arrow_spec := ?_ }, rfl, ?_, ?_⟩
   · simp only [Over.comp_left, Over.eqToHom_left, Functor.map_comp, eqToHom_map]
-    change eqToHom _ ≫ (BigAffineFppf.toScheme B S hS).map
+    change eqToHom _ ≫ (AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map
         (affineSiteHom B S hS (hA := hVV) (hT := hPP) im) = _
     rw [affineSiteHom_toScheme]
     exact Category.id_comp _
@@ -308,3 +309,4 @@ end Glue
 end Deformation.Artin
 
 end
+end Stacks

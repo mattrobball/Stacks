@@ -68,21 +68,23 @@ occurs in neither, which is why the two `clauses_one_three` statements carry no 
 * [Stacks Project, Tag 0BA0](https://stacks.math.columbia.edu/tag/0BA0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory Opposite
 open scoped CategoryTheory.MonObj
 
 universe t u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.SmallEtale.zariskiPicardAddCommGroup
 
 section AffineCurve
 
-variable (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] (B : BigEtaleSite.{u}) (hX : B.Contains X) (n : ℕ)
+variable (k : Type u) [Field k] [IsAlgClosed k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+  [IsCurve k f] [AlgebraicGeometry.Smooth f] (B : BigEtaleSite.{u}) (hX : B.Contains X) (n : ℕ)
   [HasExt.{t} (Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u})]
 
 include f in
@@ -158,10 +160,10 @@ statement is
 `AlgebraicGeometry.etaleCohomology_rootsOfUnity_affineSmoothCurve_of_compactification`. -/
 theorem etaleCohomology_rootsOfUnity_affineSmoothCurve_clauses_one_three_of_jacobian_of_gm
     (hn : IsUnit (n : k))
-    {G : Grp (Over (Spec (.of k)))} (H : OpenSubgroupScheme G)
-    (hproper : IsProper H.carrier.X.hom) (hsmooth : Smooth H.carrier.X.hom)
+    {G : Grp (Over (AlgebraicGeometry.Spec (.of k)))} (H : OpenSubgroupScheme G)
+    (hproper : AlgebraicGeometry.IsProper H.carrier.X.hom) (hsmooth : AlgebraicGeometry.Smooth H.carrier.X.hom)
     (hconn : ConnectedSpace H.carrier.X.left)
-    (φ : (𝟙_ (Over (Spec (.of k))) ⟶ H.carrier.X) → schemePicard X)
+    (φ : (𝟙_ (Over (AlgebraicGeometry.Spec (.of k))) ⟶ H.carrier.X) → schemePicard X)
     (hmul : ∀ a b, φ (a * b) = φ a + φ b) (hsurj : Function.Surjective φ) :
     Function.Bijective (baseRootsToEtaleH0 B k X hX f n) ∧
       ∀ q, 2 ≤ q → Subsingleton (Sheaf.H (kummerSmallEtale B X hX n).X₁ q) :=
@@ -184,8 +186,8 @@ This is a partial form of [Stacks, Tag 03RR](https://stacks.math.columbia.edu/ta
 statement is
 `AlgebraicGeometry.etaleCohomology_rootsOfUnity_affineSmoothCurve_of_compactification`. -/
 theorem etaleCohomology_rootsOfUnity_affineSmoothCurve_of_gm (hn : IsUnit (n : k))
-    {Xbar : Scheme.{u}} (fbar : Xbar ⟶ Spec (.of k)) [IsCurve k fbar] [Smooth fbar]
-    [IsProjectiveVariety k fbar] (j : X ⟶ Xbar) [IsOpenImmersion j]
+    {Xbar : AlgebraicGeometry.Scheme.{u}} (fbar : Xbar ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k fbar] [AlgebraicGeometry.Smooth fbar]
+    [IsProjectiveVariety k fbar] (j : X ⟶ Xbar) [AlgebraicGeometry.IsOpenImmersion j]
     (r : ℕ) {a b : ℕ}
     (hunits : Nonempty (↥(etaleH1RootsOfUnityToPicard X B hX n).ker ≃+ (Fin a → ZMod n)))
     (htors : Nonempty (↥(picardNTorsion X n) ≃+ (Fin b → ZMod n)))
@@ -211,16 +213,16 @@ This is a partial form of [Stacks, Tag 03RR](https://stacks.math.columbia.edu/ta
 statement is
 `AlgebraicGeometry.etaleCohomology_rootsOfUnity_affineSmoothCurve_of_compactification`. -/
 theorem etaleCohomology_rootsOfUnity_affineSmoothCurve_of_jacobian_of_gm (hn : IsUnit (n : k))
-    {Xbar : Scheme.{u}} (fbar : Xbar ⟶ Spec (.of k)) [IsCurve k fbar] [Smooth fbar]
-    [IsProjectiveVariety k fbar] (j : X ⟶ Xbar) [IsOpenImmersion j]
+    {Xbar : AlgebraicGeometry.Scheme.{u}} (fbar : Xbar ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k fbar] [AlgebraicGeometry.Smooth fbar]
+    [IsProjectiveVariety k fbar] (j : X ⟶ Xbar) [AlgebraicGeometry.IsOpenImmersion j]
     (r : ℕ) {a b : ℕ}
     (hunits : Nonempty (↥(etaleH1RootsOfUnityToPicard X B hX n).ker ≃+ (Fin a → ZMod n)))
     (htors : Nonempty (↥(picardNTorsion X n) ≃+ (Fin b → ZMod n)))
     (hrank : a + b = 2 * genus fbar + r - 1)
-    {G : Grp (Over (Spec (.of k)))} (H : OpenSubgroupScheme G)
-    (hproper : IsProper H.carrier.X.hom) (hsmooth : Smooth H.carrier.X.hom)
+    {G : Grp (Over (AlgebraicGeometry.Spec (.of k)))} (H : OpenSubgroupScheme G)
+    (hproper : AlgebraicGeometry.IsProper H.carrier.X.hom) (hsmooth : AlgebraicGeometry.Smooth H.carrier.X.hom)
     (hconn : ConnectedSpace H.carrier.X.left)
-    (φ : (𝟙_ (Over (Spec (.of k))) ⟶ H.carrier.X) → schemePicard X)
+    (φ : (𝟙_ (Over (AlgebraicGeometry.Spec (.of k))) ⟶ H.carrier.X) → schemePicard X)
     (hmul : ∀ a' b', φ (a' * b') = φ a' + φ b') (hsurj : Function.Surjective φ) :
     Function.Bijective (baseRootsToEtaleH0 B k X hX f n) ∧
       Nonempty (Sheaf.H (kummerSmallEtale B X hX n).X₁ 1 ≃+
@@ -236,3 +238,4 @@ end AffineCurve
 end AlgebraicGeometry
 
 end
+end Stacks

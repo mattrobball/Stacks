@@ -44,9 +44,10 @@ maximal ideal corresponding to `q` under `PrimeSpectrum.primesOverOrderIsoFiber`
 * [Olivier, *Anneaux absolument plats universels et épimorphismes à buts réduits*][Olivier-AF]
 -/
 
+namespace Stacks
 universe u v
 
-open TensorProduct
+open _root_.TensorProduct
 
 private theorem isSeparable_of_etale
     (K : Type u) (C : Type v) [Field K] [CommRing C] [Algebra K C]
@@ -106,7 +107,8 @@ theorem isSeparable_and_isAlgebraic_residueField_of_weaklyEtale
     Ideal.Quotient.maximal_of_isField P.asIdeal
       (isField_of_isIntegral_of_isField'
         (R := p.ResidueField) (S := C ⧸ P.asIdeal) (Field.toIsField p.ResidueField))
-  obtain ⟨e⟩ := p.nonempty_fiber_residue_algEquiv (B := B) (P := P) qOver rfl
+  obtain ⟨e⟩ := (Stacks.Ideal.nonempty_fiber_residue_algEquiv p (B := B) (P := P) qOver rfl)
   have hqsep : Algebra.IsSeparable p.ResidueField q.ResidueField :=
     (AlgEquiv.Algebra.isSeparable_iff e).mp hQsep
   exact ⟨hqsep, hqsep.isAlgebraic⟩
+end Stacks

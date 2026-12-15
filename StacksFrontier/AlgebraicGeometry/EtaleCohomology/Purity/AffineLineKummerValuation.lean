@@ -101,7 +101,7 @@ theorem maximalIdeal_stalk_affineLine {p : affineLine k} (hp : p ∉ (punctured 
   set P := (hU.primeIdealOf ⟨p, trivial⟩).asIdeal
   have htP : coordinate k ∈ P := by
     by_contra h
-    exact hp ((hU.mem_primeCompl_iff_mem_basicOpen (x := p) trivial (coordinate k)).1 h)
+    exact hp (((AlgebraicGeometry.IsAffineOpen.mem_primeCompl_iff_mem_basicOpen hU (x := p) trivial (coordinate k))).1 h)
   have hP : P = Ideal.span {coordinate k} :=
     ((isMaximal_span_coordinate k).eq_of_le (hU.primeIdealOf ⟨p, trivial⟩).isPrime.ne_top
       (Ideal.span_le.2 (Set.singleton_subset_iff.2 htP))).symm
@@ -131,8 +131,8 @@ theorem ord_germ_coordinate {W : Scheme.{u}} (f : W ⟶ affineLine k) [Etale f] 
       (f.stalkMap w).hom ((affineLine k).presheaf.germ ⊤ (f.base w) trivial (coordinate k)) :=
     (Scheme.Hom.germ_stalkMap_apply f ⊤ w trivial (coordinate k)).symm
   rw [hg]
-  refine ⟨stalkMap_mem_nonZeroDivisors_of_flat f w hnz, Stacks.Chow.ord_eq_one_of_isMaximal ?_⟩
-  have h := map_maximalIdeal_stalkMap_of_etale f w
+  refine ⟨AlgebraicGeometry.stalkMap_mem_nonZeroDivisors_of_flat f w hnz, Stacks.Chow.ord_eq_one_of_isMaximal ?_⟩
+  have h := AlgebraicGeometry.map_maximalIdeal_stalkMap_of_etale f w
   rw [hm, Ideal.map_span, Set.image_singleton] at h
   rw [h]
   exact maximalIdeal.isMaximal _
@@ -194,7 +194,7 @@ theorem dvd_of_pow_eq_coordinate_pow {W : Scheme.{u}} (f : W ⟶ affineLine k) [
 /-- The sections of `W ×_X U` along an open `U ⊆ X` are sections of `W` over `f⁻¹ U`,
 compatibly with restriction from `W`. -/
 def pullbackOpensSectionsHom {W X : Scheme.{u}} (f : W ⟶ X) (U : X.Opens) :
-    Γ(pullback f U.ι, ⊤) ⟶ Γ(W, f ⁻¹ᵁ U) :=
+    Γ(Limits.pullback f U.ι, ⊤) ⟶ Γ(W, f ⁻¹ᵁ U) :=
   (pullbackRestrictIsoRestrict f U).inv.appTop ≫ (f ⁻¹ᵁ U).topIso.hom
 
 /-- `Stacks.EtaleCohomology.Purity.pullbackOpensSectionsHom` carries the pullback of a global
@@ -217,7 +217,7 @@ theorem pullbackOpensSectionsHom_appTop {W X : Scheme.{u}} (f : W ⟶ X) (U : X.
 /-- **The coordinate is not an `N`-th power on `W ×_{𝐀¹} 𝐆_m` near a point over the origin**, for
 an étale `f : W ⟶ 𝐀¹_k`. -/
 theorem dvd_of_pow_eq_coordinate_pow_pullback {W : Scheme.{u}} (f : W ⟶ affineLine k) [Etale f]
-    (w : W) (hw : f.base w ∉ (punctured k : Set _)) (a : Γ(pullback f (punctured k).ι, ⊤))
+    (w : W) (hw : f.base w ∉ (punctured k : Set _)) (a : Γ(Limits.pullback f (punctured k).ι, ⊤))
     {N n : ℕ} (hN : N ≠ 0)
     (h : a ^ N = ((pullback.fst f (punctured k).ι ≫ f).appTop (coordinate k)) ^ n) : N ∣ n := by
   refine dvd_of_pow_eq_coordinate_pow f w hw (pullbackOpensSectionsHom f (punctured k) a) hN ?_

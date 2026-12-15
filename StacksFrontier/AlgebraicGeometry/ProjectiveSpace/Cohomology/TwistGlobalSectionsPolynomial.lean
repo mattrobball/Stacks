@@ -113,20 +113,20 @@ variable {S : Type u} {σ : Type u} [CommRing S] [SetLike σ S] [AddSubgroupClas
 
 /-- **A global section of `𝒪(d)` on `Proj(S)` is determined by its restrictions to an open
 cover.** -/
-theorem eq_of_restrict_twistingSheaf_eq {ι : Type*} (U : ι → Opens (ProjectiveSpectrum.top 𝒜))
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.eq_of_restrict_twistingSheaf_eq {ι : Type*} (U : ι → Opens (ProjectiveSpectrum.top 𝒜))
     (hcover : ∀ x : ProjectiveSpectrum.top 𝒜, ∃ j, x ∈ U j)
-    {a b : (twistingSheaf 𝒜 d).val.obj (op ⊤)}
-    (h : ∀ j, (twistingSheaf 𝒜 d).val.map (homOfLE (le_top : U j ≤ ⊤)).op a
-        = (twistingSheaf 𝒜 d).val.map (homOfLE (le_top : U j ≤ ⊤)).op b) : a = b := by
-  apply (associatedModuleSheafSectionsEquiv 𝒜 (twistGrading (S := S) 𝒜 d) ⊤).injective
+    {a b : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 d).val.obj (op ⊤)}
+    (h : ∀ j, (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 d).val.map (homOfLE (le_top : U j ≤ ⊤)).op a
+        = (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 d).val.map (homOfLE (le_top : U j ≤ ⊤)).op b) : a = b := by
+  apply (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafSectionsEquiv 𝒜 (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒜 d) ⊤).injective
   apply Subtype.ext
   funext x
   obtain ⟨j, hj⟩ := hcover x.val
-  have e (c : (twistingSheaf 𝒜 d).val.obj (op ⊤)) :=
-    associatedModuleSheaf_restrict_apply (𝒜 := 𝒜) (𝒨 := twistGrading (S := S) 𝒜 d)
+  have e (c : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 d).val.obj (op ⊤)) :=
+    Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf_restrict_apply (𝒜 := 𝒜) (𝒨 := Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒜 d)
       (homOfLE (le_top : U j ≤ ⊤)) c ⟨x.val, hj⟩
-  exact (e a).symm.trans ((congrArg (fun t => (associatedModuleSheafSectionsEquiv 𝒜
-    (twistGrading (S := S) 𝒜 d) (U j) t).val ⟨x.val, hj⟩) (h j)).trans (e b))
+  exact (e a).symm.trans ((congrArg (fun t => (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafSectionsEquiv 𝒜
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒜 d) (U j) t).val ⟨x.val, hj⟩) (h j)).trans (e b))
 
 end Separated
 
@@ -158,12 +158,12 @@ variable (R : Type u) [CommRing R] (n : ℕ) (d : ℤ)
 
 /-- The global sections of `𝒪(d)` on `ℙⁿ_R`. -/
 abbrev twistTopSections :=
-  (twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.obj (op ⊤)
+  (ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.obj (op ⊤)
 
 /-- The restriction of a global section of `𝒪(d)` to the standard open `D₊(∏_{i ∈ s} Tᵢ)`. -/
 def twistRes (s : Finset (Fin (n + 1))) (σ : twistTopSections R n d) :
     chartSheafSections R n d s :=
-  (twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.map
+  (ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.map
     (homOfLE le_top).op σ
 
 /-- The monomial chart element of the restriction of a global section of `𝒪(d)` to
@@ -212,7 +212,7 @@ theorem coe_chartElt_eq (s t : Finset (Fin (n + 1))) (hs : s.Nonempty) (ht : t.N
 coordinate charts `D₊(Tᵢ)`**, which cover `ℙⁿ_R`. -/
 theorem eq_of_twistRes_singleton_eq {σ τ : twistTopSections R n d}
     (h : ∀ i : Fin (n + 1), twistRes R n d {i} σ = twistRes R n d {i} τ) : σ = τ :=
-  eq_of_restrict_twistingSheaf_eq (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d
+  ProjectiveSpectrum.Proj.eq_of_restrict_twistingSheaf_eq (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d
     (fun i : Fin (n + 1) => ProjectiveSpectrum.basicOpen
       (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) (chartDenom R n {i}))
     (exists_mem_basicOpen_chartDenom_singleton R n) h
@@ -225,12 +225,12 @@ theorem chartFraction_degreeSection (R : Type u) [CommRing R] (n k : ℕ)
     (s : Finset (Fin (n + 1))) (hs : s.Nonempty)
     (a : MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R k) :
     chartFraction R n (k : ℤ) s hs
-        (degreeSection
+        (ProjectiveSpectrum.Proj.degreeSection
           (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) k a)
       = LocalizedModule.mk (a : MvPolynomial (Fin (n + 1)) R) 1 := by
   have h := degreeZeroToGlobalSections_basicOpen
     (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)
-    (twistGrading (S := MvPolynomial (Fin (n + 1)) R)
+    (ProjectiveSpectrum.Proj.twistGrading (S := MvPolynomial (Fin (n + 1)) R)
       (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) (k : ℤ))
     (chartDenom_mem_homogeneousSubmodule n s) (Finset.card_pos.2 hs)
     ⟨(a : MvPolynomial (Fin (n + 1)) R),
@@ -253,7 +253,7 @@ theorem eq_of_X_pow_mul_eq {σ : Type*} (R : Type u) [CommRing R] (i : σ) (N : 
 
 /-- **The canonical map `(R[T₀, …, Tₙ])_k ⟶ Γ(ℙⁿ_R, 𝒪(k))` is injective.** -/
 theorem injective_degreeSection (R : Type u) [CommRing R] (n k : ℕ) :
-    Function.Injective (degreeSection
+    Function.Injective (ProjectiveSpectrum.Proj.degreeSection
       (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) k) := by
   have hs : ({0} : Finset (Fin (n + 1))).Nonempty := ⟨0, Finset.mem_singleton_self 0⟩
   intro a b hab
@@ -271,7 +271,7 @@ theorem injective_degreeSection (R : Type u) [CommRing R] (n k : ℕ) :
 
 /-- **The canonical map `(R[T₀, …, Tₙ])_k ⟶ Γ(ℙⁿ_R, 𝒪(k))` is surjective.** -/
 theorem surjective_degreeSection (R : Type u) [CommRing R] (n k : ℕ) :
-    Function.Surjective (degreeSection
+    Function.Surjective (ProjectiveSpectrum.Proj.degreeSection
       (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) k) := by
   intro σ
   have hsi : ∀ i : Fin (n + 1), ({i} : Finset (Fin (n + 1))).Nonempty :=
@@ -302,7 +302,7 @@ theorem surjective_degreeSection (R : Type u) [CommRing R] (n k : ℕ) :
 /-- **`Γ(ℙⁿ_R, 𝒪(k)) = (R[T₀, …, Tₙ])_k` through the canonical section map of
 [Stacks, Tag 01MP]**, for every `n ≥ 0` and every `k ≥ 0`. -/
 theorem bijective_degreeSection_mvPolynomial (R : Type u) [CommRing R] (n k : ℕ) :
-    Function.Bijective (degreeSection
+    Function.Bijective (ProjectiveSpectrum.Proj.degreeSection
       (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) k) :=
   ⟨injective_degreeSection R n k, surjective_degreeSection R n k⟩
 

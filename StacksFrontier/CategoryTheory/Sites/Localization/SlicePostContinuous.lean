@@ -45,11 +45,13 @@ continuous because an equivalence is representably flat.
 * [Stacks Project, Tag 00Y1](https://stacks.math.columbia.edu/tag/00Y1)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Opposite
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe v v₁ v₂ u₁ u₂
 
@@ -57,34 +59,34 @@ universe v v₁ v₂ u₁ u₂
 common object-and-morphism universe: the small case of
 `CategoryTheory.Functor.isContinuous_overPost`. -/
 private theorem isContinuous_overPost_small
-    {C D : Type v} [SmallCategory C] [SmallCategory D]
-    (J : GrothendieckTopology C) (K : GrothendieckTopology D)
+    {C D : Type v} [CategoryTheory.SmallCategory C] [CategoryTheory.SmallCategory D]
+    (J : CategoryTheory.GrothendieckTopology C) (K : CategoryTheory.GrothendieckTopology D)
     (F : C ⥤ D) [F.IsContinuous J K] (X : C) :
-    (Over.post (X := X) F).IsContinuous (J.over X) (K.over (F.obj X)) := by
+    (CategoryTheory.Over.post (X := X) F).IsContinuous (J.over X) (K.over (F.obj X)) := by
   refine ⟨fun G => ?_⟩
   let T := (OverShriek.sheafFunctorToOver (U := F.obj X) K).obj G
-  let A := (presheafToSheaf K (Type v)).obj (yoneda.obj (F.obj X))
-  let ρ : yoneda.obj X ⟶ F.op ⋙ A.obj :=
-    { app := fun Y => ↾fun f => (toSheafify K (yoneda.obj (F.obj X))).app (F.op.obj Y) (F.map f)
+  let A := (CategoryTheory.presheafToSheaf K (Type v)).obj (CategoryTheory.yoneda.obj (F.obj X))
+  let ρ : CategoryTheory.yoneda.obj X ⟶ F.op ⋙ A.obj :=
+    { app := fun Y => ↾fun f => (CategoryTheory.toSheafify K (CategoryTheory.yoneda.obj (F.obj X))).app (F.op.obj Y) (F.map f)
       naturality := by
         intro Y Z f
         ext g
         dsimp
         simpa [A, F.map_comp] using
-          (NatTrans.naturality_apply (toSheafify K (yoneda.obj (F.obj X)))
+          (CategoryTheory.NatTrans.naturality_apply (CategoryTheory.toSheafify K (CategoryTheory.yoneda.obj (F.obj X)))
             (F.map f.unop).op (F.map g)) }
-  have hF' := (Over.forget X).op_comp_isSheaf_of_types (J.over X) J
-    (⟨_, (isSheaf_iff_isSheaf_of_type _ _).2 (F.op_comp_isSheaf_of_types J K T.left)⟩ :
-      Sheaf J (Type v))
-  have hA' := (Over.forget X).op_comp_isSheaf_of_types (J.over X) J
-    (⟨_, (isSheaf_iff_isSheaf_of_type _ _).2 (F.op_comp_isSheaf_of_types J K A)⟩ :
-      Sheaf J (Type v))
-  have h := OverShriek.isSheaf_fiber ρ (Functor.whiskerLeft F.op T.hom.hom) hF' hA'.isSeparated
-  let e := Functor.isoWhiskerLeft (Over.post (X := X) F).op
-    ((sheafToPresheaf (K.over (F.obj X)) (Type v)).mapIso
+  have hF' := (CategoryTheory.Over.forget X).op_comp_isSheaf_of_types (J.over X) J
+    (⟨_, (CategoryTheory.isSheaf_iff_isSheaf_of_type _ _).2 (F.op_comp_isSheaf_of_types J K T.left)⟩ :
+      CategoryTheory.Sheaf J (Type v))
+  have hA' := (CategoryTheory.Over.forget X).op_comp_isSheaf_of_types (J.over X) J
+    (⟨_, (CategoryTheory.isSheaf_iff_isSheaf_of_type _ _).2 (F.op_comp_isSheaf_of_types J K A)⟩ :
+      CategoryTheory.Sheaf J (Type v))
+  have h := OverShriek.isSheaf_fiber ρ (CategoryTheory.Functor.whiskerLeft F.op T.hom.hom) hF' hA'.isSeparated
+  let e := CategoryTheory.Functor.isoWhiskerLeft (CategoryTheory.Over.post (X := X) F).op
+    ((CategoryTheory.sheafToPresheaf (K.over (F.obj X)) (Type v)).mapIso
       ((OverShriek.sheafUnitIso K).app G))
-  rw [← isSheaf_iff_isSheaf_of_type]
-  exact (Presheaf.isSheaf_of_iso_iff e).2 ((isSheaf_iff_isSheaf_of_type _ _).2 h)
+  rw [← CategoryTheory.isSheaf_iff_isSheaf_of_type]
+  exact (CategoryTheory.Presheaf.isSheaf_of_iso_iff e).2 ((CategoryTheory.isSheaf_iff_isSheaf_of_type _ _).2 h)
 
 /-- **A continuous functor of sites induces a continuous functor of slices.** For `u : C ⥤ D`
 continuous and `X : C`, the functor `Over.post u : C/X ⥤ D/u(X)` is continuous for the localized
@@ -93,37 +95,38 @@ topologies `J.over X` and `K.over (u X)`.
 Mathlib supplies the cocontinuous counterpart as an instance but takes this statement as a
 hypothesis; it holds with no hypothesis beyond continuity of `u`. -/
 theorem isContinuous_overPost
-    {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
-    (J : GrothendieckTopology C) (K : GrothendieckTopology D)
+    {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
+    (J : CategoryTheory.GrothendieckTopology C) (K : CategoryTheory.GrothendieckTopology D)
     (F : C ⥤ D) [F.IsContinuous J K] (X : C) :
-    (Over.post (X := X) F).IsContinuous (J.over X) (K.over (F.obj X)) := by
-  let eC := (AsSmall.equiv : C ≌ AsSmall.{max u₁ v₁ u₂ v₂} C)
-  let eD := (AsSmall.equiv : D ≌ AsSmall.{max u₁ v₁ u₂ v₂} D)
+    (CategoryTheory.Over.post (X := X) F).IsContinuous (J.over X) (K.over (F.obj X)) := by
+  let eC := (CategoryTheory.AsSmall.equiv : C ≌ CategoryTheory.AsSmall.{max u₁ v₁ u₂ v₂} C)
+  let eD := (CategoryTheory.AsSmall.equiv : D ≌ CategoryTheory.AsSmall.{max u₁ v₁ u₂ v₂} D)
   let J' := eC.inverse.inducedTopology J
   let K' := eD.inverse.inducedTopology K
   let F' := eC.inverse ⋙ F ⋙ eD.functor
   have : (F ⋙ eD.functor).IsContinuous J K' :=
-    Functor.isContinuous_comp _ _ _ K _
+    CategoryTheory.Functor.isContinuous_comp _ _ _ K _
   have : F'.IsContinuous J' K' :=
-    Functor.isContinuous_comp _ _ _ J _
-  have : (Over.post (X := eC.functor.obj X) F').IsContinuous
+    CategoryTheory.Functor.isContinuous_comp _ _ _ J _
+  have : (CategoryTheory.Over.post (X := eC.functor.obj X) F').IsContinuous
       (J'.over (eC.functor.obj X)) (K'.over (F'.obj (eC.functor.obj X))) :=
     isContinuous_overPost_small J' K' F' _
-  have : (Over.post (X := X) eC.functor).IsContinuous
+  have : (CategoryTheory.Over.post (X := X) eC.functor).IsContinuous
       (J.over X) (J'.over (eC.functor.obj X)) :=
-    Functor.isContinuous_of_coverPreserving (compatiblePreservingOfFlat _ _)
-      ((CoverPreserving.of_isContinuous eC.functor J J').overPost X)
-  have : (Over.post (X := F'.obj (eC.functor.obj X)) eD.inverse).IsContinuous
+    CategoryTheory.Functor.isContinuous_of_coverPreserving (CategoryTheory.compatiblePreservingOfFlat _ _)
+      ((CategoryTheory.CoverPreserving.of_isContinuous eC.functor J J').overPost X)
+  have : (CategoryTheory.Over.post (X := F'.obj (eC.functor.obj X)) eD.inverse).IsContinuous
       (K'.over (F'.obj (eC.functor.obj X))) (K.over (F.obj X)) :=
-    Functor.isContinuous_of_coverPreserving (compatiblePreservingOfFlat _ _)
-      ((CoverPreserving.of_isContinuous eD.inverse K' K).overPost _)
-  have : (Over.post (X := X) eC.functor ⋙ Over.post F').IsContinuous
+    CategoryTheory.Functor.isContinuous_of_coverPreserving (CategoryTheory.compatiblePreservingOfFlat _ _)
+      ((CategoryTheory.CoverPreserving.of_isContinuous eD.inverse K' K).overPost _)
+  have : (CategoryTheory.Over.post (X := X) eC.functor ⋙ CategoryTheory.Over.post F').IsContinuous
       (J.over X) (K'.over (F'.obj (eC.functor.obj X))) :=
-    Functor.isContinuous_comp _ _ _ (J'.over (eC.functor.obj X)) _
-  exact Functor.isContinuous_comp
-    (Over.post (X := X) eC.functor ⋙ Over.post F') (Over.post eD.inverse)
+    CategoryTheory.Functor.isContinuous_comp _ _ _ (J'.over (eC.functor.obj X)) _
+  exact CategoryTheory.Functor.isContinuous_comp
+    (CategoryTheory.Over.post (X := X) eC.functor ⋙ CategoryTheory.Over.post F') (CategoryTheory.Over.post eD.inverse)
     (J.over X) (K'.over (F'.obj (eC.functor.obj X))) (K.over (F.obj X))
 
 end CategoryTheory.Functor
 
 end
+end Stacks

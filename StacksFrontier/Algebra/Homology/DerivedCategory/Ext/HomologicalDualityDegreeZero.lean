@@ -240,7 +240,7 @@ theorem isDualityPerfect_of_isPerfect_degreeZero (F : A)
       ((DerivedCategory.Plus.singleFunctor A 0).obj D₀) (N : ℤ)
       (transferTrace Φ (Iso.refl _) (degreeZeroTheta Φ hΦ hΦ' G η D₀) (add_zero (N : ℤ)) τ)
       ((DerivedCategory.Plus.singleFunctor A 0).obj F)) :
-    Ext.IsDualityPerfect O (G.obj D₀) N t (G.obj F) :=
+    CategoryTheory.Abelian.Ext.IsDualityPerfect O (G.obj D₀) N t (G.obj F) :=
   isDualityPerfect_of_isPerfect_coyoneda O (G.obj D₀) N t τ hτ (G.obj F)
     ((isPerfect_degreeZero_iff Φ hΦ hΦ' G η D₀ O N τ F hG).1 h)
 
@@ -250,7 +250,7 @@ include hτ in
 theorem isPerfect_degreeZero_of_isDualityPerfect (F : A)
     (hG : ∀ m : ℕ, Function.Bijective
       (fun e : Ext.{w} F D₀ m => (e.mapExactFunctor G : Ext.{w'} _ _ m)))
-    (hF : Ext.IsDualityPerfect O (G.obj D₀) N t (G.obj F))
+    (hF : CategoryTheory.Abelian.Ext.IsDualityPerfect O (G.obj D₀) N t (G.obj F))
     (hO : ∀ q : ℕ, N < q → Subsingleton (Ext.{w'} O (G.obj F) q))
     (hD : ∀ q : ℕ, N < q → Subsingleton (Ext.{w'} (G.obj F) (G.obj D₀) q)) :
     IsPerfect (Φ ⋙ preadditiveCoyoneda.obj (op ((DerivedCategory.Plus.singleFunctor B 0).obj O)))

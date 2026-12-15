@@ -25,16 +25,18 @@ half: "both sides are universal δ-functors").
   `AlgebraicGeometry.bijective_geometricComparison_app_of_isAffine` — bijectivity in every degree.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.GroupCohomology Stacks.ContinuousCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.GroupCohomology Stacks.ContinuousCohomology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (Λ : Type) [Ring Λ]
-  [Finite Λ] {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k)) (K : Type u) [Field K]
+  [Finite Λ] {k : Type u} [Field k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k)) (K : Type u) [Field K]
   [Algebra k K] (hK : B.Contains (Stacks.Frobenius.fieldBaseChange (Over.mk f) K))
   [ConnectedSpace (Stacks.Frobenius.fieldBaseChange (Over.mk f) K)]
   (y : GeometricPoint (Stacks.Frobenius.fieldBaseChange (Over.mk f) K))
@@ -45,7 +47,7 @@ omit [ConnectedSpace X.obj] [Finite Λ]
   [IsAlgClosure k K] [CompactSpace X.obj] [QuasiSeparatedSpace X.obj] in
 /-- The components of an isomorphism of δ-functors with values in modules are bijective. -/
 theorem bijective_app_of_iso {A : Type*} [Category A] [Abelian A]
-    {F G : DeltaFunctor A (ModuleCat.{u + 1} Λ)} (α : F ≅ G) (n : ℕ) (M : A) :
+    {F G : CategoryTheory.DeltaFunctor A (ModuleCat.{u + 1} Λ)} (α : F ≅ G) (n : ℕ) (M : A) :
     Function.Bijective ((α.hom.app n).app M) := by
   have h1 : (α.hom.app n).app M ≫ (α.inv.app n).app M = 𝟙 _ :=
     congrArg (fun η => (η.app n).app M) α.hom_inv_id
@@ -58,8 +60,8 @@ section Genus
 
 variable (hcurve : IsCurve k f)
   [IsCurve K (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K))]
-  [Smooth (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K))]
-  [IsProper (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K))]
+  [AlgebraicGeometry.Smooth (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K))]
+  [AlgebraicGeometry.IsProper (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K))]
   (hg : 1 ≤ genus (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K)))
   (hΛ : IsUnit ((Nat.card Λ : ℕ) : K))
 
@@ -71,7 +73,7 @@ theorem isUniversal_geometricRepresentationCohomology_of_genus :
       Λ f K).IsUniversal :=
   have := elementwiseEffaceable_geometricRepresentationCohomology_of_genus B X
     (y.map (fieldBaseChangeObjProj B X f K hK).hom) Λ f K hcurve hK hg hΛ
-  DeltaFunctor.isUniversal_of_elementwiseEffaceable _
+  CategoryTheory.DeltaFunctor.isUniversal_of_elementwiseEffaceable _
 
 /-- **`H^i(π₁(X_K), M) ≅ H^i(X_K, ℱ_M)` as δ-functors**, for `X_K` smooth proper of genus `≥ 1`:
 the isomorphism of universal δ-functors extending the degree-zero identification. -/
@@ -81,7 +83,7 @@ def geometricComparisonIsoOfGenus :
         Λ f K :=
   haveI := isUniversal_geometricGroupCohomology B X Λ f K hK y
   haveI := isUniversal_geometricRepresentationCohomology_of_genus B X Λ f K hK y hcurve hg hΛ
-  DeltaFunctor.IsUniversal.isoOfIso (geometricComparisonZero B X Λ f K hK y)
+  CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso (geometricComparisonZero B X Λ f K hK y)
 
 /-- The isomorphism `AlgebraicGeometry.geometricComparisonIsoOfGenus` is the comparison
 morphism. -/
@@ -103,7 +105,7 @@ end Genus
 
 section Affine
 
-variable (hcurve : IsCurve k f) [IsAffine (Stacks.Frobenius.fieldBaseChange (Over.mk f) K)]
+variable (hcurve : IsCurve k f) [AlgebraicGeometry.IsAffine (Stacks.Frobenius.fieldBaseChange (Over.mk f) K)]
 
 include hcurve
 
@@ -115,7 +117,7 @@ theorem isUniversal_geometricRepresentationCohomology_of_isAffine :
   have : IsAlgClosed K := IsAlgClosure.isAlgClosed k
   have := elementwiseEffaceable_geometricRepresentationCohomology_of_isAffine B X
     (y.map (fieldBaseChangeObjProj B X f K hK).hom) Λ f K hcurve
-  DeltaFunctor.isUniversal_of_elementwiseEffaceable _
+  CategoryTheory.DeltaFunctor.isUniversal_of_elementwiseEffaceable _
 
 /-- **`H^i(π₁(X_K), M) ≅ H^i(X_K, ℱ_M)` as δ-functors**, for `X_K` affine. -/
 def geometricComparisonIsoOfIsAffine :
@@ -124,7 +126,7 @@ def geometricComparisonIsoOfIsAffine :
         Λ f K :=
   haveI := isUniversal_geometricGroupCohomology B X Λ f K hK y
   haveI := isUniversal_geometricRepresentationCohomology_of_isAffine B X Λ f K hK y hcurve
-  DeltaFunctor.IsUniversal.isoOfIso (geometricComparisonZero B X Λ f K hK y)
+  CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso (geometricComparisonZero B X Λ f K hK y)
 
 /-- The isomorphism `AlgebraicGeometry.geometricComparisonIsoOfIsAffine` is the comparison
 morphism. -/
@@ -147,3 +149,4 @@ end Affine
 end AlgebraicGeometry
 
 end
+end Stacks

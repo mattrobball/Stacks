@@ -41,9 +41,10 @@ map on ideals is the prescribed `c`.
 * [Stacks Project, Tag 08UA](https://stacks.math.columbia.edu/tag/08UA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 
 universe u
@@ -294,3 +295,4 @@ end DeformationIdealDiagram
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

@@ -35,7 +35,7 @@ components of `α` of part (2) for a prime cycle, exactly as at the distinguishe
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry AlgebraicGeometry.TorFormula CategoryTheory CategoryTheory.Limits
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.TorFormula CategoryTheory CategoryTheory.Limits
   TopologicalSpace
 
 universe u
@@ -48,7 +48,7 @@ variable (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFini
   (Kf : Type u) [Field Kf] [IsAlgClosed Kf]
   (hC : C.S = AlgebraicGeometry.Spec (CommRingCat.of Kf))
   [AlgebraicGeometry.IsVariety Kf (p ≫ eqToHom hC)]
-  (hY : IsRegular (projectiveLineProduct p)) (k : ℤ)
+  (hY : AlgebraicGeometry.IsRegular (projectiveLineProduct p)) (k : ℤ)
 
 /-- The hypothesis carried by every statement of this file: the section is the section at a point
 of the affine chart, or the infinity section. -/
@@ -64,7 +64,7 @@ include hC in
 product `W · (X × a)`. -/
 theorem cycleAssociatedToClosedSubscheme_sup_sectionKer_eq_intersectionProductCycle
     {s : X ⟶ projectiveLineProduct p} (hs : IsPresentedSection C p s)
-    (W : (projectiveLineProduct p).IdealSheafData) [IsIntegral W.subscheme]
+    (W : (projectiveLineProduct p).IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme]
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase p W) ξ.val = k + 1)
     (hWD : schemeDeltaDimension C ((W ⊔ s.ker).subschemeι ≫
@@ -99,7 +99,7 @@ pushforward along `pr : X ×_S ℙ¹_S ⟶ X` of the Section 43.14 intersection 
 `W · (X × a)`. -/
 theorem properPushforward_intersectionProductCycle_eq_sectionFiberCycle
     {s : X ⟶ projectiveLineProduct p} (hs : IsPresentedSection C p s)
-    (W : (projectiveLineProduct p).IdealSheafData) [IsIntegral W.subscheme]
+    (W : (projectiveLineProduct p).IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme]
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase p W) ξ.val = k + 1)
     (hWD : schemeDeltaDimension C ((W ⊔ s.ker).subschemeι ≫
@@ -125,14 +125,14 @@ theorem properPushforward_intersectionProductCycle_eq_sectionFiberCycle
 
 /-! ### The fibre cycles at a pair of such sections are rationally equivalent -/
 
-omit [Field Kf] [IsAlgClosed Kf] [IsVariety Kf (p ≫ eqToHom hC)] in
+omit [Field Kf] [IsAlgClosed Kf] [AlgebraicGeometry.IsVariety Kf (p ≫ eqToHom hC)] in
 /-- **The two fibre cycles of an integral `W` at a pair of sections presented as points of
 `ℙ¹_S` are rationally equivalent.** This is the content of part (2) for a prime cycle, read on
 the fibre cycles rather than on the intersection products. -/
 theorem sub_cycleAssociatedToClosedSubscheme_comap_mem_rationalEquivalences
     {s₁ s₂ : X ⟶ projectiveLineProduct p} (h₁ : IsPresentedSection C p s₁)
     (h₂ : IsPresentedSection C p s₂)
-    (W : (projectiveLineProduct p).IdealSheafData) [IsIntegral W.subscheme]
+    (W : (projectiveLineProduct p).IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme]
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase p W) ξ.val = k + 1)
     (hT₁ : ¬ Set.range W.subschemeι ⊆ Set.range s₁)
@@ -158,7 +158,7 @@ include hC in
 theorem sub_properPushforward_intersectionProductCycle_sectionPair_mem_rationalEquivalences
     {s₁ s₂ : X ⟶ projectiveLineProduct p} (h₁ : IsPresentedSection C p s₁)
     (h₂ : IsPresentedSection C p s₂)
-    (W : (projectiveLineProduct p).IdealSheafData) [IsIntegral W.subscheme]
+    (W : (projectiveLineProduct p).IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme]
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase p W) ξ.val = k + 1)
     (hT₁ : ¬ Set.range W.subschemeι ⊆ Set.range s₁)
@@ -369,7 +369,7 @@ theorem sub_properPushforward_torFormulaCycleProduct_sectionPair_mem_rationalEqu
     properPushforward_eq_sectionFiberCycle_of_coe_eq C p hY k h₂ d x.val hd
         (hdimpt x.val x.property)
       (hT₂ x.val (hsupp x.val x.property)) _ rfl]
-  have : IsIntegral (integralComponentAt x.val).subscheme := isIntegral_integralComponentAt x.val
+  have : AlgebraicGeometry.IsIntegral (integralComponentAt x.val).subscheme := isIntegral_integralComponentAt x.val
   exact AddSubgroup.zsmul_mem _
     (sub_cycleAssociatedToClosedSubscheme_comap_mem_rationalEquivalences C p k h₁ h₂
       (integralComponentAt x.val)

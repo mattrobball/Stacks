@@ -45,16 +45,18 @@ square formed by `W`, `V`, `Z` and `S`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- If the fibres of a morphism of schemes have local dimension at most `n` at the canonical
 point over each point of the source, then they have local dimension at most `n` at every
 point. -/
-theorem topologicalKrullDimAt_fiber_le_of_forall {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem topologicalKrullDimAt_fiber_le_of_forall {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     {n : WithBot ℕ∞}
     (h : ∀ x : X, topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) ≤ n) (y : Y)
     (x : f.fiber y) : topologicalKrullDimAt (f.fiber y) x ≤ n := by
@@ -65,13 +67,13 @@ theorem topologicalKrullDimAt_fiber_le_of_forall {X Y : Scheme.{u}} (f : X ⟶ Y
   subst hz
   have hz := h z
   rw [topologicalKrullDimAt_eq_of_homeomorph (f.fiberHomeo (f z)) (f.asFiber z)] at hz
-  simpa [Scheme.Hom.asFiber] using hz
+  simpa [AlgebraicGeometry.Scheme.Hom.asFiber] using hz
 
 /-- For an étale `e : X ⟶ Y` and `g : Y ⟶ S`, a bound on the local dimensions of the fibres
 of `g` bounds the dimension of every fibre of `e ≫ g`: the fibre of `e ≫ g` is étale over the
 fibre of `g`, so it has the same local dimensions, and its dimension is their supremum. -/
-theorem topologicalKrullDim_fiber_comp_le_of_etale {X Y S : Scheme.{u}} (e : X ⟶ Y)
-    (g : Y ⟶ S) [Etale e] {n : WithBot ℕ∞}
+theorem topologicalKrullDim_fiber_comp_le_of_etale {X Y S : AlgebraicGeometry.Scheme.{u}} (e : X ⟶ Y)
+    (g : Y ⟶ S) [AlgebraicGeometry.Etale e] {n : WithBot ℕ∞}
     (h : ∀ y : Y, topologicalKrullDimAt (g.fiber (g y)) (g.asFiber y) ≤ n) (s : S) :
     topologicalKrullDim ((e ≫ g).fiber s) ≤ n := by
   rw [TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
@@ -85,8 +87,8 @@ surjective and `e` étale, if the fibres of `pZ` have local dimension at most `n
 then so do the fibres of `pV`. The fibre of `q ≫ pV` maps onto the fibre of `pV` by a closed
 map, and it is étale over the fibre of `pZ`. -/
 theorem topologicalKrullDimAt_fiber_le_of_universallyClosed_of_etale
-    {V W Z S : Scheme.{u}} (q : W ⟶ V) (e : W ⟶ Z) (pV : V ⟶ S) (pZ : Z ⟶ S)
-    (comm : q ≫ pV = e ≫ pZ) [UniversallyClosed q] [Surjective q] [Etale e]
+    {V W Z S : AlgebraicGeometry.Scheme.{u}} (q : W ⟶ V) (e : W ⟶ Z) (pV : V ⟶ S) (pZ : Z ⟶ S)
+    (comm : q ≫ pV = e ≫ pZ) [AlgebraicGeometry.UniversallyClosed q] [AlgebraicGeometry.Surjective q] [AlgebraicGeometry.Etale e]
     {n : WithBot ℕ∞}
     (h : ∀ z : Z, topologicalKrullDimAt (pZ.fiber (pZ z)) (pZ.asFiber z) ≤ n) (v : V) :
     topologicalKrullDimAt (pV.fiber (pV v)) (pV.asFiber v) ≤ n := by
@@ -95,10 +97,10 @@ theorem topologicalKrullDimAt_fiber_le_of_universallyClosed_of_etale
     rw [comm]
     exact topologicalKrullDim_fiber_comp_le_of_etale e pZ h _
   have hpb := isPullback_fiberMapComp q pV (pV v)
-  have : UniversallyClosed (Scheme.Hom.fiberMapComp q pV (pV v)) :=
-    MorphismProperty.of_isPullback (P := @UniversallyClosed) hpb ‹_›
-  have : Surjective (Scheme.Hom.fiberMapComp q pV (pV v)) :=
-    MorphismProperty.of_isPullback (P := @Surjective) hpb ‹_›
+  have : AlgebraicGeometry.UniversallyClosed (Scheme.Hom.fiberMapComp q pV (pV v)) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.UniversallyClosed) hpb ‹_›
+  have : AlgebraicGeometry.Surjective (Scheme.Hom.fiberMapComp q pV (pV v)) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Surjective) hpb ‹_›
   exact (Topology.topologicalKrullDim_le_of_surjective_of_specializingMap_or_generalizingMap _
     (Scheme.Hom.fiberMapComp q pV (pV v)).continuous
     (Scheme.Hom.fiberMapComp q pV (pV v)).surjective
@@ -112,7 +114,7 @@ algebraic space over `S` and `f : Z ⟶ X` a proper surjective morphism from a s
 `X` the fibre of `X ⟶ S` has dimension some natural number at most one, in every étale chart.
 -/
 theorem exists_le_one_holdsOnEveryEtaleChartAtPoint_hasFiberDimensionAt
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     {Z : BigFppfOver B S hS} (f : yoneda.obj Z ⟶ X) (hf : IsProper B S hS f)
     (hsurj : IsSurjective B S hS f)
@@ -143,10 +145,10 @@ theorem exists_le_one_holdsOnEveryEtaleChartAtPoint_hasFiberDimensionAt
   have hqP : _root_.AlgebraicGeometry.IsProper (T.map q) :=
     ((presheaf_isProper_iff B S hS f (isAlgebraicSpace_yoneda B S hS Z) hX hrep).mp hf).property
       a _ _ (hrep.isPullback a)
-  have hqS : Surjective (T.map q) :=
+  have hqS : AlgebraicGeometry.Surjective (T.map q) :=
     ((presheafSurjective_iff_isSurjective_yoneda B S hS X hX Z f).mpr hsurj).property
       a _ _ (hrep.isPullback a)
-  have heE : Etale (T.map e) := haEt.property f (yoneda.map q) e (hrep.isPullback' a).flip
+  have heE : AlgebraicGeometry.Etale (T.map e) := haEt.property f (yoneda.map q) e (hrep.isPullback' a).flip
   have hcomm : T.map q ≫ T.map hV = T.map e ≫ T.map hZ := by
     rw [← T.map_comp, ← T.map_comp, hT₀.hom_ext (q ≫ hV) (e ≫ hZ)]
   have hle : topologicalKrullDimAt ((T.map hV).fiber (T.map hV v)) ((T.map hV).asFiber v) ≤ 1 :=
@@ -168,7 +170,7 @@ surjective morphism `Z ⟶ X` from a scheme over `S` to an algebraic space over 
 over `S` of dimension at most one everywhere, then `X ⟶ S` has relative dimension at most one
 (Stacks 06LR, part (1)). -/
 theorem hasRelativeDimensionLE_one_terminal_from_of_isProper_of_isSurjective
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     {Z : BigFppfOver B S hS} (f : yoneda.obj Z ⟶ X) (hf : IsProper B S hS f)
     (hsurj : IsSurjective B S hS f)
@@ -181,3 +183,4 @@ theorem hasRelativeDimensionLE_one_terminal_from_of_isProper_of_isSurjective
 end Space
 
 end AlgebraicGeometry
+end Stacks

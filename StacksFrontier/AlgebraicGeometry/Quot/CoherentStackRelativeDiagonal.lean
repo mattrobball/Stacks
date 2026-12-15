@@ -44,15 +44,17 @@ assertion to the isomorphism sheaves of pairs of objects over a common point of 
 * [Stacks Project, Tag 04XB](https://stacks.math.columbia.edu/tag/04XB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 variable (B S hS) in
 /-- The property of a morphism of algebraic spaces over `S` of being affine (Stacks 03WF) and of
@@ -80,7 +82,7 @@ the relative diagonal of the projection `Coh_{X/B} ⟶ 𝒮_B` — is representa
 spaces, and every algebraic space representing one of its base changes along a scheme-valued
 point over `U` is affine and of finite presentation over `U`. -/
 theorem coherentRelativeDiagonal_affine_finitePresentation_of_isom
-    (D : CoherentSituation B S hS) (hfib : (baseBasedCategory D.Y).p.IsFiberedInGroupoids)
+    (D : CoherentSituation B S hS) (hfib : (CategoryTheory.Functor.IsFiberedInGroupoids (baseBasedCategory D.Y).p))
     (hIsom : letI : (coherentCFG D).val.p.IsFibered :=
         (coherentCFG D).isFiberedInGroupoids.isFibered
       ∀ (U : BigFppfOver B S hS) (x x' : (coherentCFG D).val.p.Fiber U),
@@ -90,12 +92,12 @@ theorem coherentRelativeDiagonal_affine_finitePresentation_of_isom
         ∃ (G : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
           (hG : IsAlgebraicSpace B U.left.obj U.left.property G),
           Nonempty (G ⋙ uliftFunctor.{u + 1, u} ≅
-            ((Over.iteratedSliceBackward U).op ⋙ (coherentCFG D).val.p.isomPresheaf x x') ⋙
+            ((Over.iteratedSliceBackward U).op ⋙ (CategoryTheory.Functor.isomPresheaf (coherentCFG D).val.p x x')) ⋙
               uliftFunctor.{u, u + 1}) ∧
           affineFinitePresentation B S hS (algebraicSpaceMap B S hS U
             ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨G, hG⟩))) :
-    letI 𝒴 : CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
-      CatFiberedInGroupoids.mk (baseBasedCategory D.Y) hfib
+    letI 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
+      CategoryTheory.CatFiberedInGroupoids.mk (baseBasedCategory D.Y) hfib
     ∃ _hrep : Stack.IsRepresentableByAlgebraicSpaces B S hS
         (Stack.relativeDiagonalBasedFunctor B S hS (coherentCFG D) 𝒴
           (coherentToBase D.categoryData)),
@@ -109,12 +111,12 @@ theorem coherentRelativeDiagonal_affine_finitePresentation_of_isom
         (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) (coherentCFG D).val.p
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) (coherentCFG D).val.p
             (Stack.twoFibreProduct B S hS 𝒴 (coherentCFG D) (coherentCFG D)
               (coherentToBase D.categoryData) (coherentToBase D.categoryData)).val.p y
             (Stack.relativeDiagonalBasedFunctor B S hS (coherentCFG D) 𝒴
               (coherentToBase D.categoryData)).toFunctor)
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         IsAffineHom B S hS (algebraicSpaceMap B S hS U
             ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
                 ⟨F, hF⟩)).hom ∧
@@ -123,9 +125,10 @@ theorem coherentRelativeDiagonal_affine_finitePresentation_of_isom
                 ⟨F, hF⟩)).hom := by
   have : (baseBasedCategory D.Y).p.Faithful := baseBasedCategory_faithful D.Y
   exact Stack.exists_isRepresentable_and_prop_relativeDiagonal_of_faithful B S hS (coherentCFG D)
-    (CatFiberedInGroupoids.mk (baseBasedCategory D.Y) hfib) (coherentToBase D.categoryData)
+    (CategoryTheory.CatFiberedInGroupoids.mk (baseBasedCategory D.Y) hfib) (coherentToBase D.categoryData)
     (affineFinitePresentation B S hS) hIsom
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

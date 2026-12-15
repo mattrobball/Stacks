@@ -52,17 +52,19 @@ the binary product `U ⨯ U` instead, is
 * [Stacks Project, Tag 0489](https://stacks.math.columbia.edu/tag/0489)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CartesianMonoidalCategory
 open Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- The source-target morphism of a groupoid scheme whose target and source form an internal
 equivalence relation is a monomorphism: the pair is jointly monic, and the two projections of
@@ -89,7 +91,7 @@ theorem isIso_stabilizer_hom (G : GroupoidScheme S)
     [IsEquivalenceRelation G.target G.source] : IsIso (stabilizer G).hom := by
   have _ : Mono (sourceTarget G) := mono_sourceTarget G
   have _ : IsIso (pullback.snd (sourceTarget G) (diagonal G)) :=
-    isIso_pullback_snd_of_factors_through_mono (sourceTarget G) (diagonal G) G.identity
+    CategoryTheory.Limits.isIso_pullback_snd_of_factors_through_mono (sourceTarget G) (diagonal G) G.identity
       (diagonal_eq_identity_comp_sourceTarget G).symm
   exact inferInstanceAs (IsIso ((Over.forget S).map (pullback.snd (sourceTarget G) (diagonal G))))
 
@@ -98,10 +100,11 @@ object scheme, being isomorphic to it.  This is the instance that
 `AlgebraicGeometry.exists_affine_slice_locallyQuasiFinite`, the library's [Stacks, Tag 04N0],
 asks for. -/
 instance locallyQuasiFinite_stabilizer_hom (G : GroupoidScheme S)
-    [IsEquivalenceRelation G.target G.source] : LocallyQuasiFinite (stabilizer G).hom := by
+    [IsEquivalenceRelation G.target G.source] : AlgebraicGeometry.LocallyQuasiFinite (stabilizer G).hom := by
   have _ := isIso_stabilizer_hom G
   infer_instance
 
 end AlgebraicGeometry
 
 end
+end Stacks

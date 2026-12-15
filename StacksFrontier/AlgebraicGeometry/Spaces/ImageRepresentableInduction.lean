@@ -128,17 +128,19 @@ Tag 03BZ, `AlgebraicGeometry.Space.range_pointsMap_ι_openSubspaceOfPoints`.
 * [Stacks Project, Tag 03WU](https://stacks.math.columbia.edu/tag/03WU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves of types on the site, supplied directly: under Mathlib v4.35.0 the
 instance search for `HasPullback` there first tries `Adhesive.hasPullback_of_mono_left` and times
@@ -251,7 +253,7 @@ so `T' ×_T U` is `U` itself.
 Separatedness and local quasi-finiteness of `f`, affineness of `T` and algebraicity of `X` are
 hypotheses of the tag which this case does not use; they are omitted. -/
 theorem isRepresentable_pullback_image_of_isOpenImmersion
-    {T' T : BigFppfOver B S hS} (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+    {T' T : BigFppfOver B S hS} (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
     {t : T' ⟶ T} (ht : _root_.AlgebraicGeometry.IsOpenImmersion
       ((BigFppfOver.toScheme B S hS).map t))
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ yoneda.obj T)
@@ -300,8 +302,8 @@ Tag 025G.
 Separatedness and local quasi-finiteness of `f`, affineness of `T` and algebraicity of `X` are
 hypotheses of the inductive statement which this case does not use; they are omitted. -/
 theorem isRepresentable_pullback_image_of_boundsFiberDegrees_one
-    {T' T : BigFppfOver B S hS} (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
-    {t : T' ⟶ T} (ht : Etale ((BigFppfOver.toScheme B S hS).map t))
+    {T' T : BigFppfOver B S hS} (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+    {t : T' ⟶ T} (ht : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map t))
     (hdeg : BoundsFiberDegrees ((BigFppfOver.toScheme B S hS).map t) ((1 : ℕ) : ℤ))
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ yoneda.obj T)
     (V : Subfunctor (pullback (yoneda.map t) f)) (hV : IsOpenSubspace B S hS V)
@@ -415,16 +417,16 @@ by `AlgebraicGeometry.exists_restrict_bigFppfOver`; the degree drop is
 automatic for a morphism of affine schemes. -/
 theorem exists_bigFppfOver_offDiagonal
     {T' T : BigFppfOver B S hS} (t : T' ⟶ T)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
-    (ht : Etale ((BigFppfOver.toScheme B S hS).map t))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+    (ht : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map t))
     (n : ℕ)
     (hdeg : BoundsFiberDegrees ((BigFppfOver.toScheme B S hS).map t) ((n + 1 : ℕ) : ℤ)) :
     ∃ (Tst : BigFppfOver B S hS) (j : Tst ⟶ pullback t t),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Tst) ∧
-      Etale ((BigFppfOver.toScheme B S hS).map (j ≫ pullback.fst t t)) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Tst) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (j ≫ pullback.fst t t)) ∧
       BoundsFiberDegrees ((BigFppfOver.toScheme B S hS).map (j ≫ pullback.fst t t)) (n : ℤ) ∧
-      ∀ z : ((BigFppfOver.toScheme B S hS).obj (pullback t t) : Scheme.{u}),
+      ∀ z : ((BigFppfOver.toScheme B S hS).obj (pullback t t) : AlgebraicGeometry.Scheme.{u}),
         z ∈ Set.range ((BigFppfOver.toScheme B S hS).map (pullback.diagonal t)) ∨
         z ∈ Set.range ((BigFppfOver.toScheme B S hS).map j) := by
   have := hT
@@ -452,28 +454,28 @@ theorem exists_bigFppfOver_offDiagonal
       ((BigFppfOver.toScheme B S hS).map j ≫ e.hom) := by
     have := hjoi
     infer_instance
-  have hcomprange : ∀ {X Y Z : Scheme.{u}} (a : X ⟶ Y) (b : Y ⟶ Z),
+  have hcomprange : ∀ {X Y Z : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ Y) (b : Y ⟶ Z),
       Set.range ((a ≫ b) : X → Z) = b '' Set.range (a : X → Y) := by
     intro X Y Z a b
     rw [← Set.range_comp]
     rfl
   have hrange : Set.range (((BigFppfOver.toScheme B S hS).map j ≫ e.hom) :
       _ → ((pullback ((BigFppfOver.toScheme B S hS).map t)
-        ((BigFppfOver.toScheme B S hS).map t) : Scheme.{u}) : Type u)) =
+        ((BigFppfOver.toScheme B S hS).map t) : AlgebraicGeometry.Scheme.{u}) : Type u)) =
       (offDiagonal ((BigFppfOver.toScheme B S hS).map t) : Set _) := by
     have hsurj : Function.Surjective ((e.hom : _ → _)) := fun y => by
       obtain ⟨x, hx⟩ := e.hom.homeomorph.surjective y
       exact ⟨x, hx⟩
-    rw [hcomprange, hjrange, Scheme.Hom.coe_preimage]
+    rw [hcomprange, hjrange, AlgebraicGeometry.Scheme.Hom.coe_preimage]
     exact Set.image_preimage_eq _ hsurj
   have hoi2 : _root_.AlgebraicGeometry.IsOpenImmersion
       (offDiagonal ((BigFppfOver.toScheme B S hS).map t)).ι := inferInstance
-  set k := IsOpenImmersion.isoOfRangeEq ((BigFppfOver.toScheme B S hS).map j ≫ e.hom)
+  set k := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq ((BigFppfOver.toScheme B S hS).map j ≫ e.hom)
     (offDiagonal ((BigFppfOver.toScheme B S hS).map t)).ι
-    (by rw [hrange, Scheme.Opens.range_ι]) with hk
+    (by rw [hrange, AlgebraicGeometry.Scheme.Opens.range_ι]) with hk
   have hkfac : k.hom ≫ (offDiagonal ((BigFppfOver.toScheme B S hS).map t)).ι =
       (BigFppfOver.toScheme B S hS).map j ≫ e.hom :=
-    IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
+    AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
   have hinj : Function.Injective ((e.hom : _ → _)) := fun a b hab =>
     e.hom.homeomorph.injective hab
   have hdfac : (BigFppfOver.toScheme B S hS).map (pullback.diagonal t) ≫ e.hom =
@@ -489,21 +491,21 @@ theorem exists_bigFppfOver_offDiagonal
           ((BigFppfOver.toScheme B S hS).map t) := by
     rw [← Category.assoc, hkfac, Functor.map_comp, Category.assoc, hefst]
   refine ⟨Tst, j, ?_, ?_, ?_, ?_⟩
-  · have : IsAffine (offDiagonal ((BigFppfOver.toScheme B S hS).map t)).toScheme :=
+  · have : AlgebraicGeometry.IsAffine (offDiagonal ((BigFppfOver.toScheme B S hS).map t)).toScheme :=
       isAffine_offDiagonal ((BigFppfOver.toScheme B S hS).map t)
-    exact IsAffine.of_isIso k.hom
+    exact AlgebraicGeometry.IsAffine.of_isIso k.hom
   · rw [hmapfac]
-    have h1 : Etale ((offDiagonal ((BigFppfOver.toScheme B S hS).map t)).ι ≫
+    have h1 : AlgebraicGeometry.Etale ((offDiagonal ((BigFppfOver.toScheme B S hS).map t)).ι ≫
         pullback.fst ((BigFppfOver.toScheme B S hS).map t)
           ((BigFppfOver.toScheme B S hS).map t)) :=
       inferInstance
     infer_instance
   · rw [hmapfac]
     have hr : MorphismProperty.RespectsIso
-        (fun {_ _ : Scheme.{u}} (p : _ ⟶ _) ↦ BoundsFiberDegrees p (n : ℤ)) :=
+        (fun {_ _ : AlgebraicGeometry.Scheme.{u}} (p : _ ⟶ _) ↦ BoundsFiberDegrees p (n : ℤ)) :=
       MorphismProperty.IsStableUnderBaseChange.respectsIso
     exact MorphismProperty.RespectsIso.precomp
-      (fun {_ _ : Scheme.{u}} (p : _ ⟶ _) ↦ BoundsFiberDegrees p (n : ℤ)) k.hom _
+      (fun {_ _ : AlgebraicGeometry.Scheme.{u}} (p : _ ⟶ _) ↦ BoundsFiberDegrees p (n : ℤ)) k.hom _
       (boundsFiberDegrees_offDiagonal_fst ((BigFppfOver.toScheme B S hS).map t) n hdeg)
   · intro z
     by_cases hz : z ∈ Set.range ((BigFppfOver.toScheme B S hS).map j)
@@ -511,7 +513,7 @@ theorem exists_bigFppfOver_offDiagonal
     · refine Or.inl ?_
       have hzn : e.hom z ∉ (offDiagonal ((BigFppfOver.toScheme B S hS).map t) : Set _) := by
         intro hmem
-        exact hz (by rw [hjrange, Scheme.Hom.coe_preimage]; exact hmem)
+        exact hz (by rw [hjrange, AlgebraicGeometry.Scheme.Hom.coe_preimage]; exact hmem)
       rw [coe_offDiagonal, Set.mem_compl_iff, not_not] at hzn
       obtain ⟨y, hy⟩ := hzn
       refine ⟨y, hinj ?_⟩
@@ -538,7 +540,7 @@ Affineness of `T` and of `T'` and quasi-affineness of `V' ⟶ T'` are hypotheses
 this paragraph does not use; they are omitted. -/
 theorem isRepresentable_image_of_isRepresentable_pullback_image
     {T' T : BigFppfOver B S hS} {t : T' ⟶ T}
-    (ht : Etale ((BigFppfOver.toScheme B S hS).map t))
+    (ht : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map t))
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     {f : X ⟶ yoneda.obj T} (hsep : IsSeparated B S hS f)
     (hlqf : IsLocallyQuasiFinite B S hS f)
@@ -571,7 +573,7 @@ theorem isRepresentable_image_of_isRepresentable_pullback_image
   have hlqfUf : IsLocallyQuasiFinite B S hS (U.ι ≫ f) :=
     holdsOnEveryEtaleChart_etale_comp B S hS U.ι f
       (presheaf_etale_of_isOpenImmersion B S hS hUopen.2) hlqf
-  have hwet : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hwet : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map w) := by
     refine (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ w).2 ?_
     have := hwoi
@@ -604,9 +606,9 @@ base case is the bound one of Tag 025G, which is
 The step is the third and fourth paragraphs of the source; see the module docstring. -/
 private theorem isRepresentable_pullback_image_of_boundsFiberDegrees_aux :
     ∀ (n : ℕ) {T' T : BigFppfOver B S hS},
-      IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj T') →
-      ∀ {t : T' ⟶ T}, Etale ((BigFppfOver.toScheme B S hS).map t) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T') →
+      ∀ {t : T' ⟶ T}, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map t) →
       BoundsFiberDegrees ((BigFppfOver.toScheme B S hS).map t) ((n + 1 : ℕ) : ℤ) →
       ∀ {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}, IsAlgebraicSpace B S hS X →
       ∀ {f : X ⟶ yoneda.obj T}, IsSeparated B S hS f → IsLocallyQuasiFinite B S hS f →
@@ -714,7 +716,7 @@ private theorem isRepresentable_pullback_image_of_boundsFiberDegrees_aux :
     -- the open subspace `p₀⁻¹(V') ∩ X^*`, quasi-affine over `T^*` by base change
     set Vs := Subfunctor.preimage V vs with hVs
     obtain ⟨Vlift, hVslift⟩ : ∃ l, IsPullback l Vs.ι V.ι vs :=
-      ⟨_, Subfunctor.isPullback_lift V vs Vs fun _ _ => Iff.rfl⟩
+      ⟨_, CategoryTheory.Subfunctor.isPullback_lift V vs Vs fun _ _ => Iff.rfl⟩
     have hVsOpen : IsOpenSubspace B S hS Vs :=
       isOpenSubspace_of_isPullback hVslift hX' hXs hV
     have hVsqa : IsQuasiAffineHom B S hS (Vs.ι ≫ sf) :=
@@ -750,7 +752,7 @@ private theorem isRepresentable_pullback_image_of_boundsFiberDegrees_aux :
       (Set.range (pointsMap B S hS V.toFunctor (V.ι ≫ ps))) with hU
     set K := Subfunctor.preimage U ps with hK
     obtain ⟨Klift, hKlift⟩ : ∃ l, IsPullback l K.ι U.ι ps :=
-      ⟨_, Subfunctor.isPullback_lift U ps K fun _ _ => Iff.rfl⟩
+      ⟨_, CategoryTheory.Subfunctor.isPullback_lift U ps K fun _ _ => Iff.rfl⟩
     have hUOpen : IsOpenSubspace B S hS U :=
       isOpenSubspace_openSubspaceOfPoints_range_comp_of_isEtale hX' hX
         (isEtale_pullback_snd_yoneda_map ht f) hV
@@ -856,9 +858,9 @@ quasi-compact), so the bound may be taken of the form `n + 1`; the induction
 to `U`. -/
 theorem isRepresentable_image_of_isQuasiAffineHom
     {T' T : BigFppfOver B S hS}
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
-    {t : T' ⟶ T} (ht : Etale ((BigFppfOver.toScheme B S hS).map t))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+    {t : T' ⟶ T} (ht : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map t))
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     {f : X ⟶ yoneda.obj T} (hsep : IsSeparated B S hS f)
     (hlqf : IsLocallyQuasiFinite B S hS f)
@@ -870,9 +872,9 @@ theorem isRepresentable_image_of_isQuasiAffineHom
   have := hT
   have := hT'
   have := ht
-  have hcs : CompactSpace ((BigFppfOver.toScheme B S hS).obj T' : Scheme.{u}) := inferInstance
-  have hlft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map t) := inferInstance
-  have hlqfs : LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map t) := inferInstance
+  have hcs : CompactSpace ((BigFppfOver.toScheme B S hS).obj T' : AlgebraicGeometry.Scheme.{u}) := inferInstance
+  have hlft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map t) := inferInstance
+  have hlqfs : AlgebraicGeometry.LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map t) := inferInstance
   obtain ⟨m, hm⟩ :=
     hasUniversallyBoundedFibers_of_locallyQuasiFinite ((BigFppfOver.toScheme B S hS).map t)
   obtain ⟨n, hnm⟩ : ∃ n : ℕ, m ≤ ((n + 1 : ℕ) : ℤ) := ⟨m.toNat, by push_cast; omega⟩
@@ -897,9 +899,9 @@ representability is `AlgebraicGeometry.Space.isRepresentable_image_of_isQuasiAff
 @[stacks 03XW]
 theorem isOpenSubspace_isQuasiCompactSpace_isRepresentable_image
     {T' T : BigFppfOver B S hS}
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
-    {t : T' ⟶ T} (ht : Etale ((BigFppfOver.toScheme B S hS).map t))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+    {t : T' ⟶ T} (ht : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map t))
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     {f : X ⟶ yoneda.obj T} (hsep : IsSeparated B S hS f)
     (hlqf : IsLocallyQuasiFinite B S hS f)
@@ -921,3 +923,4 @@ theorem isOpenSubspace_isQuasiCompactSpace_isRepresentable_image
 end AlgebraicGeometry.Space
 
 end
+end Stacks

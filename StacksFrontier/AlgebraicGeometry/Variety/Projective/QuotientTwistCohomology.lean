@@ -32,13 +32,15 @@ and the surjectivity follow from the long exact cohomology sequence of
 * [Stacks Project, Tag 08A8](https://stacks.math.columbia.edu/tag/08A8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] isCoherent_projectiveTwist
 
@@ -50,36 +52,38 @@ kernel `𝒦`: the twists `𝒦(m)` and `ℱ(m)` have no higher cohomology, `dim
 theorem exists_twist_cohomology_of_hilbertPolynomial (n r : ℕ)
     (P : Polynomial ℚ) :
     ∃ m : ℕ, ∀ (k : Type u) [Field k]
-      (Q : (projectiveSpaceOverRing n (.of k)).Modules) [Q.IsCoherent]
+      (Q : (projectiveSpaceOverRing n (.of k)).Modules) [(Root.SheafOfModules.IsCoherent Q)]
       (q : freeModules k n r ⟶ Q) [Epi q],
       (∀ d : ℤ, (hilbertPolynomial k n Q d : ℚ) = P.eval (d : ℚ)) →
       (∀ i : ℕ, 0 < i → IsZero (cohomologyOverField k
-        (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k)) (projectiveTwist n (kernel q) m) i)) ∧
+        (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k)) (projectiveTwist n (kernel q) m) i)) ∧
       (∀ i : ℕ, 0 < i → IsZero (cohomologyOverField k
-        (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k)) (projectiveTwist n Q m) i)) ∧
+        (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k)) (projectiveTwist n Q m) i)) ∧
       (Module.finrank k (cohomologyOverField k
-        (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k)) (projectiveTwist n Q m) 0) : ℚ) =
+        (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k)) (projectiveTwist n Q m) 0) : ℚ) =
         P.eval (m : ℚ) ∧
       Function.Surjective (cohomologyOverFieldMap k
-        (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k)) ((twistFunctorModules k n m).map q) 0) ∧
+        (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k)) ((twistFunctorModules k n m).map q) 0) ∧
       SheafOfModules.IsGeneratedByGlobalSections (projectiveTwist n (kernel q) m) := by
   obtain ⟨m₀, hm₀⟩ := exists_isMRegular_kernel_free_of_hilbertPolynomial n r P
   refine ⟨m₀.toNat, fun k _ Q _ q _ hP => ?_⟩
   have hm : m₀ ≤ ((m₀.toNat : ℕ) : ℤ) := Int.self_le_toNat m₀
   set m : ℤ := ((m₀.toNat : ℕ) : ℤ)
   have hm0 : 0 ≤ m := Int.natCast_nonneg _
-  let f := projectiveSpaceOverRing n (.of k) ↘ Spec (.of k)
-  have : (kernel q).IsCoherent := CoherentAbelian.isCoherent_kernel q
-  have hreg : ∀ d : ℤ, m₀ ≤ d → IsMRegular k n (kernel q) d := fun d hd =>
-    isMRegular_of_le k n (kernel q) (hm₀ k Q q hP) hd
+  let f := projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k)
+  have hKc : Root.SheafOfModules.IsCoherent (kernel q) := CoherentAbelian.isCoherent_kernel q
+  have hreg : ∀ d : ℤ, m₀ ≤ d → @IsMRegular k _ n (kernel q) hKc d := fun d hd =>
+    @isMRegular_of_le k _ n (kernel q) hKc m₀ d (hm₀ k Q q hP) hd
   have hvanK : ∀ i : ℕ, 0 < i →
       IsZero (cohomologyOverField k f (projectiveTwist n (kernel q) m) i) := by
     intro i hi
     rw [isZero_cohomologyOverField_iff_isZero_hgroup]
     by_cases hin : i ≤ n
     · simpa only [add_sub_cancel_right] using hreg (m + i) (by omega) i hi hin
-    · have : (kernel q).IsQuasicoherent := isQuasicoherent_of_isCoherent _
-      exact Stacks.ProjectiveCohomology.isZero_Hgroup_of_lt n (.of k) _ i (by omega)
+    · have hTwc := @isCoherent_projectiveTwist k _ n (kernel q) hKc m
+      have hTwq := @isQuasicoherent_of_isCoherent _ _ _ (projectiveTwist n (kernel q) m) hTwc
+      exact @Stacks.ProjectiveCohomology.isZero_Hgroup_of_lt n (.of k)
+        (projectiveTwist n (kernel q) m) hTwq i (by omega)
   let S := ShortComplex.mk (kernel.ι q) q (kernel.condition q)
   have hS : S.ShortExact := { exact := S.exact_of_f_is_kernel (kernelIsKernel q) }
   let T := S.map (twistFunctorModules k n m)
@@ -105,9 +109,10 @@ theorem exists_twist_cohomology_of_hilbertPolynomial (n r : ℕ)
       exact congrArg (fun x : ℚ => P.eval x) (Int.cast_natCast m₀.toNat)
     rw [← hPm]
     exact_mod_cast (hilbertPolynomial_eq_finrank_cohomologyOverField_zero k n Q m hvanQ).symm
-  · exact isGeneratedByGlobalSections_projectiveTwist_of_isMRegular_field k n (kernel q) m
+  · exact @isGeneratedByGlobalSections_projectiveTwist_of_isMRegular_field k _ n (kernel q) hKc m
       (hreg m hm)
 
 end AlgebraicGeometry
 
 end
+end Stacks

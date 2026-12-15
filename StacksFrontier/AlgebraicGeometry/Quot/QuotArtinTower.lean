@@ -20,13 +20,15 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.GrothendieckExistence.Flat
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuotSituation
 
@@ -37,18 +39,18 @@ variable (D : QuotSituation B S hS) (ι : ∀ T : BigFppfOver B S hS,
 include ι in
 /-- **Towers of quotients over square-zero towers of affine schemes are effective.** -/
 theorem exists_quotient_of_tower (hsep : IsSeparated B S hS D.f.hom)
-    (hF : D.F.IsFinitePresentationOnSite)
+    (hF : (SheafOfModules.IsFinitePresentationOnSite D.F))
     {Λ : Type u} [CommRing Λ] {R : ℕᵒᵖ ⥤ CommAlgCat.{u} Λ} {cR : Cone R} (hcR : IsLimit cR)
     (hsurj : ∀ {i j : ℕᵒᵖ} (f : i ⟶ j), Function.Surjective (R.map f).hom)
     (hsq : ∀ {i j : ℕᵒᵖ} (f : i ⟶ j), (RingHom.ker (R.map f).hom.toRingHom) ^ 2 = ⊥)
     {T : ℕ ⥤ BigFppfOver B S hS} {c : Cocone T}
-    {e : ∀ n : ℕ, (BigFppfOver.toScheme B S hS).obj (T.obj n) ≅ Spec (.of (R.obj (.op n)))}
-    {eLimit : (BigFppfOver.toScheme B S hS).obj c.pt ≅ Spec (.of cR.pt)}
+    {e : ∀ n : ℕ, (BigFppfOver.toScheme B S hS).obj (T.obj n) ≅ AlgebraicGeometry.Spec (.of (R.obj (.op n)))}
+    {eLimit : (BigFppfOver.toScheme B S hS).obj c.pt ≅ AlgebraicGeometry.Spec (.of cR.pt)}
     (he : ∀ {i j : ℕ} (f : i ⟶ j),
       (BigFppfOver.toScheme B S hS).map (T.map f) ≫ (e j).hom =
-        (e i).hom ≫ Scheme.Spec.map (CommRingCat.ofHom (R.map f.op).hom.toRingHom).op)
+        (e i).hom ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (R.map f.op).hom.toRingHom).op)
     (heL : ∀ n : ℕ, (BigFppfOver.toScheme B S hS).map (c.ι.app n) ≫ eLimit.hom =
-      (e n).hom ≫ Scheme.Spec.map (CommRingCat.ofHom (cR.π.app (.op n)).hom.toRingHom).op)
+      (e n).hom ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (cR.π.app (.op n)).hom.toRingHom).op)
     (K : ∀ n, D.properlySupportedQuotients (D.testOver ι (T.obj n)))
     (hK : ∀ n, D.quotientPullback (D.testHom ι (T.map (homOfLE (n.le_add_right 1))))
       (K (n + 1)).val = (K n).val) :
@@ -66,12 +68,12 @@ section OverBase
 
 variable (X : AlgebraicSpaces B S hS) (f : X ⟶ schemeSpace (BigFppfOver.terminalObj B S hS))
   (hf : IsFinitePresentation B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-  (hF : F.IsQuasicoherentOnSite)
+  (hF : (SheafOfModules.IsQuasicoherentOnSite F))
 
 /-- **Towers of square-zero thickenings are effective for `𝒮_{Quot_{F/X/S}}`**, for `f` separated
 and `F` of finite presentation. -/
 theorem isSquareZeroEffective_quotOverBase (hsep : IsSeparated B S hS f.hom)
-    (hFfp : F.IsFinitePresentationOnSite) :
+    (hFfp : (SheafOfModules.IsFinitePresentationOnSite F)) :
     Deformation.Artin.IsSquareZeroEffective B S hS
       (Stack.fibredCategory B S hS (quotOverBasePresheaf X f hf F hF)).val.p
       (Stack.fibredCategory B S hS (quotOverBasePresheaf X f hf F hF)).isFiberedInGroupoids := by
@@ -90,10 +92,10 @@ theorem isSquareZeroEffective_quotOverBase (hsep : IsSeparated B S hS f.hom)
 /-- **Openness of versality for `Quot_{F/X/S}` from limit preservation**, by Stacks 0CXU: the
 representable diagonal, (RS*), limit preservation and effectivity of square-zero towers. -/
 theorem isOpenVersality_quotOverBase_of_limitPreserving [AlgebraicGeometry.IsLocallyNoetherian S]
-    (hsep : IsSeparated B S hS f.hom) (hFfp : F.IsFinitePresentationOnSite)
+    (hsep : IsSeparated B S hS f.hom) (hFfp : (SheafOfModules.IsFinitePresentationOnSite F))
     (hlimit : AlgebraicGeometry.LimitPreserving.{u, u, u, u} (BigFppfOver.toScheme B S hS)
       (quotOverBasePresheaf X f hf F hF)) :
-    ∀ U : Over S, LocallyOfFiniteType U.hom →
+    ∀ U : Over S, AlgebraicGeometry.LocallyOfFiniteType U.hom →
       ∀ (y : (Stack.fibredCategory B S hS (quotOverBasePresheaf X f hf F hF)).val.obj)
         (hy : ((Stack.fibredCategory B S hS (quotOverBasePresheaf X f hf F hF)).val.p ⋙
           Over.post B.inclusion).obj y = U)
@@ -123,8 +125,8 @@ of affine schemes are effective, by Grothendieck existence for such towers (Stac
 representability of `Hom` sheaves (Stacks 08K6) and Nakayama. -/
 @[stacks 0CZW "axiom [5]: openness of versality for Quot_{F/X/S}"]
 theorem isOpenVersality_quotOverBase [AlgebraicGeometry.IsLocallyNoetherian S]
-    (hsep : IsSeparated B S hS f.hom) (hFfp : F.IsFinitePresentationOnSite) :
-    ∀ U : Over S, LocallyOfFiniteType U.hom →
+    (hsep : IsSeparated B S hS f.hom) (hFfp : (SheafOfModules.IsFinitePresentationOnSite F)) :
+    ∀ U : Over S, AlgebraicGeometry.LocallyOfFiniteType U.hom →
       ∀ (y : (Stack.fibredCategory B S hS (quotOverBasePresheaf X f hf F hF)).val.obj)
         (hy : ((Stack.fibredCategory B S hS (quotOverBasePresheaf X f hf F hF)).val.p ⋙
           Over.post B.inclusion).obj y = U)
@@ -142,3 +144,4 @@ theorem isOpenVersality_quotOverBase [AlgebraicGeometry.IsLocallyNoetherian S]
 end OverBase
 
 end AlgebraicGeometry.Space
+end Stacks

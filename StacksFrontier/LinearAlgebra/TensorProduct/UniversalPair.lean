@@ -27,12 +27,14 @@ A bilinear map `M × N → T` is encoded as `g : M →ₗ[R] N →ₗ[R] T`, and
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 00CX "The factorization identity `f = f̃ ∘ g`: `TensorProduct.lift f` composed
   with `m ⊗ₜ n` is `f m n`." TensorProduct.lift.tmul
 
 universe w
 
 namespace TensorProduct
+open scoped _root_.TensorProduct
 
 variable {R : Type*} [CommRing R] {M N : Type*} [AddCommGroup M] [Module R M]
   [AddCommGroup N] [Module R N]
@@ -70,6 +72,7 @@ theorem existsUnique_linearEquiv_compr₂_eq_of_universal {T T' : Type w} [AddCo
 end TensorProduct
 
 namespace IsTensorProduct
+open scoped _root_.IsTensorProduct
 
 variable {R : Type*} [CommRing R] {M N T T' : Type*} [AddCommGroup M] [Module R M]
   [AddCommGroup N] [Module R N] [AddCommGroup T] [Module R T] [AddCommGroup T'] [Module R T']
@@ -97,3 +100,4 @@ theorem existsUnique_linearEquiv_compr₂_eq {g : M →ₗ[R] N →ₗ[R] T} {g'
     exact LinearMap.congr_fun key y
 
 end IsTensorProduct
+end Stacks

@@ -19,13 +19,15 @@ map `L_{B/A} → L` in `D(B)` and the isomorphism `τ_{≥ -2} L_{B/A} ≅ L` it
 * [Stacks Project, Tag 09CG](https://stacks.math.columbia.edu/tag/09CG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace Algebra.Presentation
+open scoped _root_.Algebra _root_.Algebra.Presentation
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -38,14 +40,14 @@ together with its isomorphisms on `H⁰`, `H^{-1}` and `H^{-2}`. -/
 @[stacks 09CG "the map of complexes L_{B/A} → L built from the choices ψ and λ of the source,
 with its isomorphisms on H^0 (Remark 08UP, Lemma 08RB), H^{-1} (idem) and H^{-2} (Remark 09D6)"]
 public def LichtenbaumSchlessingerComparison.canonical : LichtenbaumSchlessingerComparison P where
-  hom := P.lsChainMap
-  isIso_homologyMap_zero := P.isIso_homologyMap_lsChainMap_zero
-  isIso_homologyMap_neg_one := P.isIso_homologyMap_lsChainMap_negOne
-  isIso_homologyMap_neg_two := P.isIso_homologyMap_lsChainMap_negTwo
+  hom := (lsChainMap P)
+  isIso_homologyMap_zero := (isIso_homologyMap_lsChainMap_zero P)
+  isIso_homologyMap_neg_one := (isIso_homologyMap_lsChainMap_negOne P)
+  isIso_homologyMap_neg_two := (isIso_homologyMap_lsChainMap_negTwo P)
 
 /-- The comparison map of complexes is an isomorphism on cohomology in every degree `≥ -2`. -/
 public theorem isIso_homologyMap_lsChainMap (i : ℤ) (hi : -2 ≤ i) :
-    IsIso (HomologicalComplex.homologyMap P.lsChainMap i) :=
+    IsIso (HomologicalComplex.homologyMap (lsChainMap P) i) :=
   (LichtenbaumSchlessingerComparison.canonical P).isIso_homologyMap i hi
 
 /-- The canonical map `L_{B/A} → L` in `D(B)`: the image under the localization functor of the
@@ -93,3 +95,4 @@ public theorem canonicalTruncGECotangentIsoLichtenbaumSchlessinger_fac :
 end Algebra.Presentation
 
 end
+end Stacks

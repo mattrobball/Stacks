@@ -65,12 +65,12 @@ noncomputable def objIsoOfAcyclicHigherImages (A : C)
   let _ := HasDerivedCategory.standard E
   let I := injectiveResolution A
   let K : CochainComplex D ℕ := (P.mapHomologicalComplex (ComplexShape.up ℕ)).obj I.cocomplex
-  have hX : ∀ i, G.rightAcyclic (K.X i) := fun i ↦
+  have hX : ∀ i, (CategoryTheory.Functor.rightAcyclic G (K.X i)) := fun i ↦
     (rightAcyclic_iff_acyclic G _).2 (hinj _ (I.injective i))
-  have hH : ∀ i, G.rightAcyclic (K.homology i) := fun i ↦
+  have hH : ∀ i, (CategoryTheory.Functor.rightAcyclic G (K.homology i)) := fun i ↦
     (rightAcyclic_iff_acyclic G _).2
       (Stacks.Cohomology.RightDerivedCoEdge.acyclic_of_iso G (I.isoRightDerivedObj P i) (hA i))
-  have := (G.rightAcyclic_cycles_and_preservesLeftHomologyOf_sc K hX hH n).2
+  have := ((CategoryTheory.Functor.rightAcyclic_cycles_and_preservesLeftHomologyOf_sc G K hX hH n)).2
   exact I.isoRightDerivedObj (P ⋙ G) n ≪≫ (K.sc n).mapHomologyIso G ≪≫
     G.mapIso (I.isoRightDerivedObj P n).symm
 

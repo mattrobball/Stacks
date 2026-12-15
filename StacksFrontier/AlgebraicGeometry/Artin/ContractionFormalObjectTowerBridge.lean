@@ -39,15 +39,17 @@ The elided prefix is `AlgebraicGeometry.Artin.ContractionSituation`.
 * [Stacks Project, Tag 0GI8](https://stacks.math.columbia.edu/tag/0GI8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite IsLocalRing Deformation.Artin
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.IsLocalRing Deformation.Artin
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace Space
 
@@ -56,7 +58,7 @@ the sections given by sections of `F` over affine objects with image in `T`. -/
 theorem completionSheaf_hom_ext_of_forall_isAffine {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {T : Set (points B S hS F)} {G : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))}
     {φ ψ : completionSheaf B S hS F T ⟶ G}
-    (H : ∀ (U : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+    (H : ∀ (U : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
       ∀ (t : F.obj (op U)) (ht : HasImageIn B S hS F T U t),
         φ.hom.app (op U) (FormalSpace.presheafSection B S hS t ht) =
           ψ.hom.app (op U) (FormalSpace.presheafSection B S hS t ht)) :
@@ -97,12 +99,12 @@ theorem hasCompletionAlgebraization_of_hasProperTowerAlgebraizationOverSpec
     (h : Space.HasProperTowerAlgebraizationOverSpec c.X') : c.HasCompletionAlgebraization := by
   intro A hA Z hZ hZ0 Y hY p hp μ
   let V := baseOver B S hS A (A.contains_spec_of_contains_truncation hA)
-  have hVaff : IsAffine ((BigFppfOver.toScheme B S hS).obj V) :=
-    inferInstanceAs (IsAffine (Spec (.of A.R)))
+  have hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of A.R)))
   obtain ⟨I, hTI⟩ := Space.exists_ideal_mem_iff_mem_zeroLocus B S hS V hZ
   -- the ring of global sections of `V` is a Noetherian `I`-adically complete local ring
   let e : Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) ≃+* A.R :=
-    (Scheme.ΓSpecIso (CommRingCat.of A.R)).commRingCatIsoToRingEquiv
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A.R)).commRingCatIsoToRingEquiv
   have := A.noetherian
   have hN : IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) :=
     isNoetherianRing_of_ringEquiv A.R e.symm
@@ -118,8 +120,8 @@ theorem hasCompletionAlgebraization_of_hasProperTowerAlgebraizationOverSpec
     intro f hf
     rw [mem_maximalIdeal, mem_nonunits_iff]
     intro hu
-    rw [Scheme.mem_zeroLocus_iff] at hcl
-    exact hcl f hf (by rw [Scheme.basicOpen_of_isUnit _ hu]; trivial)
+    rw [AlgebraicGeometry.Scheme.mem_zeroLocus_iff] at hcl
+    exact hcl f hf (by rw [AlgebraicGeometry.Scheme.basicOpen_of_isUnit _ hu]; trivial)
   have hIc : IsAdicComplete I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) :=
     isAdicComplete_of_le_of_fg_of_isAdicComplete hIm hmΓ (IsNoetherian.noetherian I)
   -- the thickenings `Y_n = Y ×_V Spec(A/Iⁿ⁺¹)` map into `Y_{/|p|⁻¹Z}`
@@ -127,7 +129,7 @@ theorem hasCompletionAlgebraization_of_hasProperTowerAlgebraizationOverSpec
     Space.adicCompletionQuotientObjHom B S hS V I (n + 1)
   let F := Space.pointsMap B S hS Y p ⁻¹' Z
   have hYn : ∀ (n : ℕ) (U : (BigFppfOver B S hS)ᵒᵖ)
-      (s : (pullback p (yoneda.map (ιn n))).obj U),
+      (s : (Limits.pullback p (yoneda.map (ιn n))).obj U),
       Space.HasImageIn B S hS Y F U.unop ((pullback.fst p (yoneda.map (ιn n))).app U s) := by
     intro n U s
     refine (FormalSpace.hasImageIn_preimage_iff B S hS p Z U.unop _).2 ?_
@@ -139,7 +141,7 @@ theorem hasCompletionAlgebraization_of_hasProperTowerAlgebraizationOverSpec
     exact ((Space.completionSubfunctor B S hS (yoneda.obj V) Z).map
       ((pullback.snd p (yoneda.map (ιn n))).app U s).op
       (Space.hasImageIn_adicCompletionQuotientObjHom B S hS V I hTI (n + 1)) :)
-  let κ : ∀ n : ℕ, pullback p (yoneda.map (ιn n)) ⋙ uliftFunctor.{u + 1} ⟶
+  let κ : ∀ n : ℕ, Limits.pullback p (yoneda.map (ιn n)) ⋙ uliftFunctor.{u + 1} ⟶
       (Space.completionSubfunctor B S hS Y F).toFunctor := fun n =>
     Subfunctor.lift (Functor.whiskerRight (pullback.fst p (yoneda.map (ιn n))) uliftFunctor)
       (by
@@ -147,7 +149,7 @@ theorem hasCompletionAlgebraization_of_hasProperTowerAlgebraizationOverSpec
         exact hYn n U s.down)
   have hX'u : Presheaf.IsSheaf (BigFppfOver.topology B S hS) (c.X' ⋙ uliftFunctor.{u + 1}) :=
     FormalSpace.isSheaf_comp_uliftFunctor B S hS c.isAlgebraicSpace_X'
-  let g' : ∀ n : ℕ, pullback p (yoneda.map (ιn n)) ⋙ uliftFunctor.{u + 1} ⟶
+  let g' : ∀ n : ℕ, Limits.pullback p (yoneda.map (ιn n)) ⋙ uliftFunctor.{u + 1} ⟶
       c.X' ⋙ uliftFunctor.{u + 1} := fun n =>
     κ n ≫ (BigFppfOver.topology B S hS).toSheafify _ ≫ μ.hom ≫
       (Space.completionSheafInclusion B S hS c.X' c.T').hom ≫
@@ -171,7 +173,7 @@ theorem hasCompletionAlgebraization_of_hasProperTowerAlgebraizationOverSpec
   obtain ⟨y, hy⟩ := h A.R (A.contains_spec_of_contains_truncation hA)
     (ObjectProperty.homMk A.toS) I A.noetherian hIc Y hY p hp g hcompat
   -- over affine objects, sections of `Y_{/|p|⁻¹Z}` come from thickenings
-  have key : ∀ (U : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+  have key : ∀ (U : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
       ∀ (t : Y.obj (op U)) (ht : Space.HasImageIn B S hS Y F U t),
         (Space.completionSheafInclusion B S hS c.X' c.T').hom.app (op U)
           (μ.hom.app (op U) (FormalSpace.presheafSection B S hS t ht)) =
@@ -185,11 +187,11 @@ theorem hasCompletionAlgebraization_of_hasProperTowerAlgebraizationOverSpec
       (Space.toScheme_map_mem_zeroLocus_of_hasImageIn hTI ht')
     obtain ⟨t', ht''⟩ := (Space.exists_comp_adicCompletionQuotientObjHom_iff V I (p.app _ t)
       (N + 1)).2 ((Ideal.pow_le_pow_right (Nat.le_succ N)).trans hN')
-    let σ : yoneda.obj U ⟶ pullback p (yoneda.map (ιn N)) :=
+    let σ : yoneda.obj U ⟶ Limits.pullback p (yoneda.map (ιn N)) :=
       pullback.lift (yonedaEquiv.symm t) (yoneda.map t') (by
         rw [← Functor.map_comp, ht'', yonedaEquiv_symm_naturality_right]
         exact (Equiv.symm_apply_eq _).2 (yonedaEquiv_yoneda_map _).symm)
-    let s : (pullback p (yoneda.map (ιn N))).obj (op U) := yonedaEquiv σ
+    let s : (Limits.pullback p (yoneda.map (ιn N))).obj (op U) := yonedaEquiv σ
     have hs : (pullback.fst p (yoneda.map (ιn N))).app _ s = t := by
       change yonedaEquiv (σ ≫ pullback.fst _ _) = t
       rw [pullback.lift_fst, Equiv.apply_symm_apply]
@@ -267,3 +269,4 @@ end Artin.ContractionSituation
 end AlgebraicGeometry
 
 end
+end Stacks

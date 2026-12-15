@@ -33,28 +33,30 @@ morphisms are integral, it includes the finite case.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- At the generic point of an integral scheme, the stalk is a fraction field of the sections
 over any nonempty affine open containing it. -/
 private theorem isFractionRing_stalk_of_eq_genericPoint
-    (Y : Scheme.{u}) [IsIntegral Y] (U : Y.Opens) (hU : IsAffineOpen U)
+    (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral Y] (U : Y.Opens) (hU : AlgebraicGeometry.IsAffineOpen U)
     [Nonempty U] (x : Y) (hxU : x ∈ U) (hx : x = genericPoint Y) :
     letI : Algebra Γ(Y, U) (Y.presheaf.stalk x) :=
       (Y.presheaf.germ U x hxU).hom.toAlgebra
     IsFractionRing Γ(Y, U) (Y.presheaf.stalk x) := by
   subst x
-  exact functionField_isFractionRing_of_isAffineOpen Y U hU
+  exact AlgebraicGeometry.functionField_isFractionRing_of_isAffineOpen Y U hU
 
 /-- The map on sections of an integral birational morphism of integral schemes with normal
 target over a nonempty affine open is an isomorphism. -/
 private theorem isIso_app_of_isIntegralHom_of_isBirational_of_isNormal
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegral X] [IsIntegral Y]
-    [IsIntegralHom f] [IsNormal Y] (hf : IsBirational f)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
+    [AlgebraicGeometry.IsIntegralHom f] [IsNormal Y] (hf : IsBirational f)
     (U : Y.affineOpens) [Nonempty U.val] : IsIso (f.app U.val) := by
   have hηX : genericPoint X ∈ genericPoints X := by simp [genericPoints_eq_singleton]
   have heq : f (genericPoint X) = genericPoint Y := by
@@ -67,7 +69,7 @@ private theorem isIso_app_of_isIntegralHom_of_isBirational_of_isNormal
   rw [ConcreteCategory.isIso_iff_bijective]
   constructor
   · intro a b hab
-    apply germ_injective_of_isIntegral Y (f (genericPoint X)) hfxU
+    apply AlgebraicGeometry.germ_injective_of_isIntegral Y (f (genericPoint X)) hfxU
     apply (ConcreteCategory.bijective_of_isIso (f.stalkMap (genericPoint X))).1
     rw [f.germ_stalkMap_apply, f.germ_stalkMap_apply, hab]
   · intro b
@@ -104,12 +106,12 @@ target is normal is an isomorphism. -/
   ega "IV 17.15.14.1" "(i), special case",
   ega "IV 8.12.10" "special case"]
 public theorem isIso_of_isIntegralHom_of_isBirational_of_isNormal
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegral X] [IsIntegral Y]
-    [IsIntegralHom f] [IsNormal Y] (hf : IsBirational f) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
+    [AlgebraicGeometry.IsIntegralHom f] [IsNormal Y] (hf : IsBirational f) :
     IsIso f := by
-  refine (IsZariskiLocalAtTarget.iff_of_openCover (P := .isomorphisms _)
+  refine (AlgebraicGeometry.IsZariskiLocalAtTarget.iff_of_openCover (P := .isomorphisms _)
     Y.affineCover).mpr fun i ↦ ?_
-  let U : Y.affineOpens := ⟨_, isAffineOpen_opensRange (Y.affineCover.f i)⟩
+  let U : Y.affineOpens := ⟨_, AlgebraicGeometry.isAffineOpen_opensRange (Y.affineCover.f i)⟩
   have : Nonempty U.val := by
     let V := (Y.local_affine i).choose
     let e := Classical.choice (Y.local_affine i).choose_spec.choose_spec
@@ -117,7 +119,8 @@ public theorem isIso_of_isIntegralHom_of_isBirational_of_isNormal
     exact ⟨⟨(Y.affineCover.f i).base z, Set.mem_range_self _⟩⟩
   have := isIso_app_of_isIntegralHom_of_isBirational_of_isNormal f hf U
   exact ((MorphismProperty.isomorphisms _).arrow_mk_iso_iff
-    (morphismRestrictOpensRange f (Y.affineCover.f i))).mp
-    ((isIso_morphismRestrict_iff_isIso_app f U.property).2 this)
+    (AlgebraicGeometry.morphismRestrictOpensRange f (Y.affineCover.f i))).mp
+    ((AlgebraicGeometry.isIso_morphismRestrict_iff_isIso_app f U.property).2 this)
 
 end AlgebraicGeometry
+end Stacks

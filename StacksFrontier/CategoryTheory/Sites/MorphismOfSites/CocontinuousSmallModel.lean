@@ -57,13 +57,15 @@ pointwise left Kan extensions along `v.op`, both supplied here from essential sm
 * [Stacks Project, Tag 00XR](https://stacks.math.columbia.edu/tag/00XR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type (u + 1)} [Category.{u} C] [EssentiallySmall.{u} C]
   {D : Type (u + 1)} [Category.{u} D] [EssentiallySmall.{u} D]
@@ -145,3 +147,4 @@ public theorem morphismOfTopoi_of_isCocontinuous_inverseImage (v : C ⥤ D)
 end CategoryTheory.Functor
 
 end
+end Stacks

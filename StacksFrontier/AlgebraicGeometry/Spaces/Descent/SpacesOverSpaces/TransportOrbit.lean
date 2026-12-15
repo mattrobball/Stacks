@@ -79,13 +79,15 @@ than inferred: left to elaboration it becomes a universe metavariable that
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory.Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 universe w₁ w₂ v₁ u₁ u₂ u
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 /-! ### Orbits of a move operation -/
 
@@ -93,7 +95,7 @@ namespace FamilyTransport
 
 section Abstract
 
-variable {C : Type u₁} [Category.{v₁} C] {I : Type w₁} {A B : I → C} {p : ∀ i, A i ⟶ B i}
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {I : Type w₁} {A B : I → C} {p : ∀ i, A i ⟶ B i}
 
 /-- Two local points of a family carrying a move operation determine the same orbit when the
 move operation carries the one to the other. -/
@@ -173,7 +175,7 @@ public def orbitFunctor (t : FamilyTransport A B p) : Cᵒᵖ ⥤ Type (max w₁
   map a := ↾(_root_.Quotient.map (fun x ↦ ⟨x.1, a.unop ≫ x.2⟩) (by
     intro x y h
     change t.move (a.unop ≫ x.2) ((a.unop ≫ y.2) ≫ p y.1) = a.unop ≫ y.2
-    rw [Category.assoc, ← t.comp_move, h]))
+    rw [CategoryTheory.Category.assoc, ← t.comp_move, h]))
   map_id Z := by
     ext q
     induction q using _root_.Quotient.inductionOn with
@@ -186,7 +188,7 @@ public def orbitFunctor (t : FamilyTransport A B p) : Cᵒᵖ ⥤ Type (max w₁
     | h x =>
       change _root_.Quotient.mk (t.orbitSetoid _) ⟨x.1, (b.unop ≫ a.unop) ≫ x.2⟩ =
         _root_.Quotient.mk (t.orbitSetoid _) ⟨x.1, b.unop ≫ a.unop ≫ x.2⟩
-      rw [Category.assoc]
+      rw [CategoryTheory.Category.assoc]
 
 end Abstract
 
@@ -196,70 +198,70 @@ end FamilyTransport
 
 section Over
 
-variable {C : Type u₂} [Category.{u} C] {T : Cᵒᵖ ⥤ Type u}
+variable {C : Type u₂} [CategoryTheory.Category.{u} C] {T : Cᵒᵖ ⥤ Type u}
 
 /-- The points of an object over a presheaf, on a representable slice object, form a small
 type. -/
-public theorem small_overYoneda_hom (U : C) (t : yoneda.obj U ⟶ T) (A : Over T) :
-    Small.{u} (Over.mk t ⟶ A) :=
-  small_of_injective (f := fun k : Over.mk t ⟶ A ↦ yonedaEquiv k.left)
-    fun _ _ h ↦ Over.OverMorphism.ext (yonedaEquiv.injective h)
+public theorem small_overYoneda_hom (U : C) (t : CategoryTheory.yoneda.obj U ⟶ T) (A : CategoryTheory.Over T) :
+    Small.{u} (CategoryTheory.Over.mk t ⟶ A) :=
+  small_of_injective (f := fun k : CategoryTheory.Over.mk t ⟶ A ↦ CategoryTheory.yonedaEquiv k.left)
+    fun _ _ h ↦ CategoryTheory.Over.OverMorphism.ext (CategoryTheory.yonedaEquiv.injective h)
 
 /-- The sections of the restricted Yoneda presheaf of an object over `T` are the maps from the
 slice object into that object. -/
-public def overArrowsEquiv (A : Over T) (Z : CostructuredArrow yoneda T) :
-    OverPresheafAux.OverArrows A.hom Z.hom ≃ (Over.mk Z.hom ⟶ A) where
-  toFun x := Over.homMk (yonedaEquiv.symm x.val) (by
-    apply yonedaEquiv.injective
-    simpa [yonedaEquiv_comp, OverPresheafAux.OverArrows.val] using x.prop.app)
-  invFun x := ⟨yonedaEquiv x.left, OverPresheafAux.MakesOverArrow.of_arrow (Over.w x)⟩
-  left_inv x := Subtype.ext (yonedaEquiv.apply_symm_apply _)
-  right_inv x := Over.OverMorphism.ext (yonedaEquiv.symm_apply_apply _)
+public def overArrowsEquiv (A : CategoryTheory.Over T) (Z : CategoryTheory.CostructuredArrow CategoryTheory.yoneda T) :
+    CategoryTheory.OverPresheafAux.OverArrows A.hom Z.hom ≃ (CategoryTheory.Over.mk Z.hom ⟶ A) where
+  toFun x := CategoryTheory.Over.homMk (CategoryTheory.yonedaEquiv.symm x.val) (by
+    apply CategoryTheory.yonedaEquiv.injective
+    simpa [CategoryTheory.yonedaEquiv_comp, CategoryTheory.OverPresheafAux.OverArrows.val] using x.prop.app)
+  invFun x := ⟨CategoryTheory.yonedaEquiv x.left, CategoryTheory.OverPresheafAux.MakesOverArrow.of_arrow (CategoryTheory.Over.w x)⟩
+  left_inv x := Subtype.ext (CategoryTheory.yonedaEquiv.apply_symm_apply _)
+  right_inv x := CategoryTheory.Over.OverMorphism.ext (CategoryTheory.yonedaEquiv.symm_apply_apply _)
 
 /-- Restricting a point of an object over `T` along a map of slice objects is precomposing the
 corresponding map. -/
-public lemma overArrowsEquiv_map (A : Over T) {Z W : CostructuredArrow yoneda T} (k : Z ⟶ W)
-    (x : OverPresheafAux.OverArrows A.hom W.hom) :
-    overArrowsEquiv A Z ((OverPresheafAux.restrictedYonedaObj A.hom).map k.op x) =
-      (CostructuredArrow.toOver yoneda T).map k ≫ overArrowsEquiv A W x := by
-  apply Over.OverMorphism.ext
-  apply yonedaEquiv.injective
-  change yonedaEquiv (yonedaEquiv.symm (A.left.map k.left.op x.val)) =
-    yonedaEquiv (yoneda.map k.left ≫ yonedaEquiv.symm x.val)
+public lemma overArrowsEquiv_map (A : CategoryTheory.Over T) {Z W : CategoryTheory.CostructuredArrow CategoryTheory.yoneda T} (k : Z ⟶ W)
+    (x : CategoryTheory.OverPresheafAux.OverArrows A.hom W.hom) :
+    overArrowsEquiv A Z ((CategoryTheory.OverPresheafAux.restrictedYonedaObj A.hom).map k.op x) =
+      (CategoryTheory.CostructuredArrow.toOver CategoryTheory.yoneda T).map k ≫ overArrowsEquiv A W x := by
+  apply CategoryTheory.Over.OverMorphism.ext
+  apply CategoryTheory.yonedaEquiv.injective
+  change CategoryTheory.yonedaEquiv (CategoryTheory.yonedaEquiv.symm (A.left.map k.left.op x.val)) =
+    CategoryTheory.yonedaEquiv (CategoryTheory.yoneda.map k.left ≫ CategoryTheory.yonedaEquiv.symm x.val)
   simpa only [Equiv.apply_symm_apply] using
-    yonedaEquiv_naturality (yonedaEquiv.symm x.val) k.left
+    CategoryTheory.yonedaEquiv_naturality (CategoryTheory.yonedaEquiv.symm x.val) k.left
 
 /-- Pushing a point of an object over `T` forward along a map of objects over `T` is
 postcomposing the corresponding map. -/
-public lemma overArrowsEquiv_postcomp {A A' : Over T} (q : A ⟶ A')
-    (Z : CostructuredArrow yoneda T) (x : OverPresheafAux.OverArrows A.hom Z.hom) :
-    overArrowsEquiv A' Z (((OverPresheafAux.restrictedYoneda T).map q).app (op Z) x) =
+public lemma overArrowsEquiv_postcomp {A A' : CategoryTheory.Over T} (q : A ⟶ A')
+    (Z : CategoryTheory.CostructuredArrow CategoryTheory.yoneda T) (x : CategoryTheory.OverPresheafAux.OverArrows A.hom Z.hom) :
+    overArrowsEquiv A' Z (((CategoryTheory.OverPresheafAux.restrictedYoneda T).map q).app (op Z) x) =
       overArrowsEquiv A Z x ≫ q := by
-  apply Over.OverMorphism.ext
-  apply yonedaEquiv.injective
-  change yonedaEquiv (yonedaEquiv.symm (q.left.app _ x.val)) =
-    yonedaEquiv (yonedaEquiv.symm x.val ≫ q.left)
-  simp [yonedaEquiv_comp]
+  apply CategoryTheory.Over.OverMorphism.ext
+  apply CategoryTheory.yonedaEquiv.injective
+  change CategoryTheory.yonedaEquiv (CategoryTheory.yonedaEquiv.symm (q.left.app _ x.val)) =
+    CategoryTheory.yonedaEquiv (CategoryTheory.yonedaEquiv.symm x.val ≫ q.left)
+  simp [CategoryTheory.yonedaEquiv_comp]
 
 namespace FamilyTransport
 
-variable {I : Type w₂} {A B : I → Over T} {p : ∀ i, A i ⟶ B i}
+variable {I : Type w₂} {A B : I → CategoryTheory.Over T} {p : ∀ i, A i ⟶ B i}
 
 /-- The orbits of a move operation in `Over T` over a representable slice object form a small
 type. -/
 public theorem small_restrictedOrbit_obj (t : FamilyTransport A B p)
-    (Z : CostructuredArrow yoneda T) :
-    Small.{u} (_root_.Quotient (t.orbitSetoid (Over.mk Z.hom))) := by
-  have : ∀ i, Small.{u} (Over.mk Z.hom ⟶ A i) :=
+    (Z : CategoryTheory.CostructuredArrow CategoryTheory.yoneda T) :
+    Small.{u} (_root_.Quotient (t.orbitSetoid (CategoryTheory.Over.mk Z.hom))) := by
+  have : ∀ i, Small.{u} (CategoryTheory.Over.mk Z.hom ⟶ A i) :=
     fun i ↦ small_overYoneda_hom Z.left Z.hom (A i)
-  exact t.small_orbit (Over.mk Z.hom)
+  exact t.small_orbit (CategoryTheory.Over.mk Z.hom)
 
 attribute [local instance] small_restrictedOrbit_obj
 
 /-- The presheaf of orbits of a move operation in `Over T`, restricted to the representable
 slice objects, has small sections. -/
 public theorem small_restrictedOrbit (t : FamilyTransport A B p) :
-    FunctorToTypes.Small.{u} ((CostructuredArrow.toOver yoneda T).op ⋙ t.orbitFunctor) :=
+    CategoryTheory.FunctorToTypes.Small.{u} ((CategoryTheory.CostructuredArrow.toOver CategoryTheory.yoneda T).op ⋙ t.orbitFunctor) :=
   fun Z ↦ t.small_restrictedOrbit_obj Z.unop
 
 attribute [local instance] small_restrictedOrbit
@@ -267,80 +269,80 @@ attribute [local instance] small_restrictedOrbit
 /-- The presheaf of orbits of a move operation in `Over T`, on the slice category of
 representables and with its sections shrunk to the universe of the sections of `T`. -/
 public def restrictedOrbit (t : FamilyTransport A B p) :
-    (CostructuredArrow yoneda T)ᵒᵖ ⥤ Type u :=
-  FunctorToTypes.shrink.{u} ((CostructuredArrow.toOver yoneda T).op ⋙ t.orbitFunctor)
+    (CategoryTheory.CostructuredArrow CategoryTheory.yoneda T)ᵒᵖ ⥤ Type u :=
+  CategoryTheory.FunctorToTypes.shrink.{u} ((CategoryTheory.CostructuredArrow.toOver CategoryTheory.yoneda T).op ⋙ t.orbitFunctor)
 
 /-- The sections of the shrunk orbit presheaf over a representable slice object are the orbits
 over that slice object. -/
-public def restrictedOrbitEquiv (t : FamilyTransport A B p) (Z : CostructuredArrow yoneda T) :
-    t.restrictedOrbit.obj (op Z) ≃ _root_.Quotient (t.orbitSetoid (Over.mk Z.hom)) :=
-  (equivShrink.{u} (((CostructuredArrow.toOver yoneda T).op ⋙ t.orbitFunctor).obj (op Z))).symm
+public def restrictedOrbitEquiv (t : FamilyTransport A B p) (Z : CategoryTheory.CostructuredArrow CategoryTheory.yoneda T) :
+    t.restrictedOrbit.obj (op Z) ≃ _root_.Quotient (t.orbitSetoid (CategoryTheory.Over.mk Z.hom)) :=
+  (equivShrink.{u} (((CategoryTheory.CostructuredArrow.toOver CategoryTheory.yoneda T).op ⋙ t.orbitFunctor).obj (op Z))).symm
 
 /-- Restriction in the shrunk orbit presheaf is restriction of orbits. -/
 public lemma restrictedOrbitEquiv_map (t : FamilyTransport A B p)
-    {Z W : (CostructuredArrow yoneda T)ᵒᵖ} (k : Z ⟶ W) (x : t.restrictedOrbit.obj Z) :
+    {Z W : (CategoryTheory.CostructuredArrow CategoryTheory.yoneda T)ᵒᵖ} (k : Z ⟶ W) (x : t.restrictedOrbit.obj Z) :
     t.restrictedOrbitEquiv W.unop (t.restrictedOrbit.map k x) =
-      t.orbitFunctor.map ((CostructuredArrow.toOver yoneda T).op.map k)
+      t.orbitFunctor.map ((CategoryTheory.CostructuredArrow.toOver CategoryTheory.yoneda T).op.map k)
         (t.restrictedOrbitEquiv Z.unop x) := by
   change (equivShrink.{u} _).symm ((equivShrink.{u} _)
-      (((CostructuredArrow.toOver yoneda T).op ⋙ t.orbitFunctor).map k
+      (((CategoryTheory.CostructuredArrow.toOver CategoryTheory.yoneda T).op ⋙ t.orbitFunctor).map k
         ((equivShrink.{u} _).symm x))) = _
   exact Equiv.symm_apply_apply _ _
 
 /-- The canonical map from the restricted Yoneda presheaf of a member of the family to the
 shrunk orbit presheaf. -/
 public def toRestrictedOrbit (t : FamilyTransport A B p) (i : I) :
-    (overEquivPresheafCostructuredArrow T).functor.obj (A i) ⟶ t.restrictedOrbit where
+    (CategoryTheory.overEquivPresheafCostructuredArrow T).functor.obj (A i) ⟶ t.restrictedOrbit where
   app Z := ↾fun x ↦ (t.restrictedOrbitEquiv Z.unop).symm
-    (_root_.Quotient.mk (t.orbitSetoid (Over.mk Z.unop.hom))
+    (_root_.Quotient.mk (t.orbitSetoid (CategoryTheory.Over.mk Z.unop.hom))
       ⟨i, overArrowsEquiv (A i) Z.unop x⟩)
   naturality := by
     intro Z W k
     ext x
     change (t.restrictedOrbitEquiv W.unop).symm
-        (_root_.Quotient.mk (t.orbitSetoid (Over.mk W.unop.hom))
+        (_root_.Quotient.mk (t.orbitSetoid (CategoryTheory.Over.mk W.unop.hom))
           ⟨i, overArrowsEquiv (A i) W.unop
-            (((overEquivPresheafCostructuredArrow T).functor.obj (A i)).map k x)⟩) =
+            (((CategoryTheory.overEquivPresheafCostructuredArrow T).functor.obj (A i)).map k x)⟩) =
       t.restrictedOrbit.map k ((t.restrictedOrbitEquiv Z.unop).symm
-        (_root_.Quotient.mk (t.orbitSetoid (Over.mk Z.unop.hom))
+        (_root_.Quotient.mk (t.orbitSetoid (CategoryTheory.Over.mk Z.unop.hom))
           ⟨i, overArrowsEquiv (A i) Z.unop x⟩))
     apply (t.restrictedOrbitEquiv W.unop).injective
     rw [Equiv.apply_symm_apply, restrictedOrbitEquiv_map, Equiv.apply_symm_apply]
-    exact congrArg (fun z : Over.mk W.unop.hom ⟶ A i ↦
-        _root_.Quotient.mk (t.orbitSetoid (Over.mk W.unop.hom)) ⟨i, z⟩)
+    exact congrArg (fun z : CategoryTheory.Over.mk W.unop.hom ⟶ A i ↦
+        _root_.Quotient.mk (t.orbitSetoid (CategoryTheory.Over.mk W.unop.hom)) ⟨i, z⟩)
       (overArrowsEquiv_map (A i) k.unop x)
 
 /-- The shrunk orbit of the canonical map to the orbit presheaf is the class of the point. -/
 private lemma restrictedOrbitEquiv_toRestrictedOrbit (t : FamilyTransport A B p) (i : I)
-    (Z : CostructuredArrow yoneda T) (x : OverPresheafAux.OverArrows (A i).hom Z.hom) :
+    (Z : CategoryTheory.CostructuredArrow CategoryTheory.yoneda T) (x : CategoryTheory.OverPresheafAux.OverArrows (A i).hom Z.hom) :
     t.restrictedOrbitEquiv Z ((t.toRestrictedOrbit i).app (op Z) x) =
-      _root_.Quotient.mk (t.orbitSetoid (Over.mk Z.hom)) ⟨i, overArrowsEquiv (A i) Z x⟩ :=
+      _root_.Quotient.mk (t.orbitSetoid (CategoryTheory.Over.mk Z.hom)) ⟨i, overArrowsEquiv (A i) Z x⟩ :=
   Equiv.apply_symm_apply _ _
 
 /-- Over a representable slice object, a point of the member `A i` is the same thing as an
 orbit together with a point of the base `B i`. -/
 public def restrictedOrbitProductEquiv (t : FamilyTransport A B p) (i : I)
-    (Z : CostructuredArrow yoneda T) :
-    OverPresheafAux.OverArrows (A i).hom Z.hom ≃
-      (t.restrictedOrbit.obj (op Z) × OverPresheafAux.OverArrows (B i).hom Z.hom) where
+    (Z : CategoryTheory.CostructuredArrow CategoryTheory.yoneda T) :
+    CategoryTheory.OverPresheafAux.OverArrows (A i).hom Z.hom ≃
+      (t.restrictedOrbit.obj (op Z) × CategoryTheory.OverPresheafAux.OverArrows (B i).hom Z.hom) where
   toFun x := ⟨(t.toRestrictedOrbit i).app (op Z) x,
-    ((OverPresheafAux.restrictedYoneda T).map (p i)).app (op Z) x⟩
+    ((CategoryTheory.OverPresheafAux.restrictedYoneda T).map (p i)).app (op Z) x⟩
   invFun x := (overArrowsEquiv (A i) Z).symm
     (t.orbitProjection (overArrowsEquiv (B i) Z x.2) (t.restrictedOrbitEquiv Z x.1))
   left_inv x := by
     apply (overArrowsEquiv (A i) Z).injective
     rw [Equiv.apply_symm_apply]
     change t.orbitProjection (overArrowsEquiv (B i) Z
-        (((OverPresheafAux.restrictedYoneda T).map (p i)).app (op Z) x))
+        (((CategoryTheory.OverPresheafAux.restrictedYoneda T).map (p i)).app (op Z) x))
         (t.restrictedOrbitEquiv Z ((t.restrictedOrbitEquiv Z).symm
-          (_root_.Quotient.mk (t.orbitSetoid (Over.mk Z.hom))
+          (_root_.Quotient.mk (t.orbitSetoid (CategoryTheory.Over.mk Z.hom))
             ⟨i, overArrowsEquiv (A i) Z x⟩))) = overArrowsEquiv (A i) Z x
     rw [Equiv.apply_symm_apply, overArrowsEquiv_postcomp]
     exact t.move_self _
   right_inv x := by
     apply _root_.Prod.ext
     · change (t.restrictedOrbitEquiv Z).symm
-          (_root_.Quotient.mk (t.orbitSetoid (Over.mk Z.hom))
+          (_root_.Quotient.mk (t.orbitSetoid (CategoryTheory.Over.mk Z.hom))
             ⟨i, overArrowsEquiv (A i) Z ((overArrowsEquiv (A i) Z).symm
               (t.orbitProjection (overArrowsEquiv (B i) Z x.2)
                 (t.restrictedOrbitEquiv Z x.1)))⟩) = x.1
@@ -353,7 +355,7 @@ public def restrictedOrbitProductEquiv (t : FamilyTransport A B p) (i : I)
 presheaf with the restricted Yoneda presheaf of the base `B i`. -/
 public def restrictedOrbitProductIsLimit (t : FamilyTransport A B p) (i : I) :
     IsLimit (BinaryFan.mk (t.toRestrictedOrbit i)
-      ((overEquivPresheafCostructuredArrow T).functor.map (p i))) := by
+      ((CategoryTheory.overEquivPresheafCostructuredArrow T).functor.map (p i))) := by
   apply evaluationJointlyReflectsLimits
   intro Z
   refine (isLimitMapConeBinaryFanEquiv _ _ _).symm ?_
@@ -375,42 +377,42 @@ public def restrictedOrbitProductIsLimit (t : FamilyTransport A B p) (i : I) :
 
 /-- The orbit of a move operation in `Over T`, as an object over `T`. This is the object the
 family glues to. -/
-public def orbitOver (t : FamilyTransport A B p) : Over T :=
-  (overEquivPresheafCostructuredArrow T).inverse.obj t.restrictedOrbit
+public def orbitOver (t : FamilyTransport A B p) : CategoryTheory.Over T :=
+  (CategoryTheory.overEquivPresheafCostructuredArrow T).inverse.obj t.restrictedOrbit
 
 /-- The canonical map from a member of the family to the orbit. -/
 public def toOrbitOver (t : FamilyTransport A B p) (i : I) : A i ⟶ t.orbitOver :=
-  (overEquivPresheafCostructuredArrow T).functor.preimage
+  (CategoryTheory.overEquivPresheafCostructuredArrow T).functor.preimage
     (t.toRestrictedOrbit i ≫
-      ((overEquivPresheafCostructuredArrow T).counitIso.app t.restrictedOrbit).inv)
+      ((CategoryTheory.overEquivPresheafCostructuredArrow T).counitIso.app t.restrictedOrbit).inv)
 
 /-- The canonical map to the orbit corresponds to the canonical map to the shrunk orbit
 presheaf. -/
 public lemma map_toOrbitOver (t : FamilyTransport A B p) (i : I) :
-    (overEquivPresheafCostructuredArrow T).functor.map (t.toOrbitOver i) =
+    (CategoryTheory.overEquivPresheafCostructuredArrow T).functor.map (t.toOrbitOver i) =
       t.toRestrictedOrbit i ≫
-        ((overEquivPresheafCostructuredArrow T).counitIso.app t.restrictedOrbit).inv :=
-  Functor.map_preimage _ _
+        ((CategoryTheory.overEquivPresheafCostructuredArrow T).counitIso.app t.restrictedOrbit).inv :=
+  CategoryTheory.Functor.map_preimage _ _
 
 /-- **The orbit pulls back to the given family.** The member `A i` is the product of the orbit
 with the base `B i`, through the canonical map to the orbit and the structure map of the
 family. -/
 public def orbitOverProductIsLimit (t : FamilyTransport A B p) (i : I) :
     IsLimit (BinaryFan.mk (t.toOrbitOver i) (p i)) := by
-  apply isLimitOfReflectsOfMapIsLimit (overEquivPresheafCostructuredArrow T).functor
+  apply isLimitOfReflectsOfMapIsLimit (CategoryTheory.overEquivPresheafCostructuredArrow T).functor
   rw [t.map_toOrbitOver]
   exact BinaryFan.isLimitCompLeftIso
     (BinaryFan.mk (t.toRestrictedOrbit i)
-      ((overEquivPresheafCostructuredArrow T).functor.map (p i)))
-    ((overEquivPresheafCostructuredArrow T).counitIso.app t.restrictedOrbit).inv
+      ((CategoryTheory.overEquivPresheafCostructuredArrow T).functor.map (p i)))
+    ((CategoryTheory.overEquivPresheafCostructuredArrow T).counitIso.app t.restrictedOrbit).inv
     (t.restrictedOrbitProductIsLimit i)
 
 /-- The canonical maps to the shrunk orbit presheaf identify a point with every point it moves
 to. -/
-public lemma toRestrictedOrbit_move (t : FamilyTransport A B p) {i j : I} {Z : Over T}
+public lemma toRestrictedOrbit_move (t : FamilyTransport A B p) {i j : I} {Z : CategoryTheory.Over T}
     (v : Z ⟶ A i) (y : Z ⟶ B j) :
-    (overEquivPresheafCostructuredArrow T).functor.map v ≫ t.toRestrictedOrbit i =
-      (overEquivPresheafCostructuredArrow T).functor.map (t.move v y) ≫
+    (CategoryTheory.overEquivPresheafCostructuredArrow T).functor.map v ≫ t.toRestrictedOrbit i =
+      (CategoryTheory.overEquivPresheafCostructuredArrow T).functor.map (t.move v y) ≫
         t.toRestrictedOrbit j := by
   ext ⟨W⟩ x
   apply (t.restrictedOrbitEquiv W).injective
@@ -422,16 +424,16 @@ public lemma toRestrictedOrbit_move (t : FamilyTransport A B p) {i j : I} {Z : O
   refine _root_.Quotient.sound ?_
   change t.move (overArrowsEquiv Z W x ≫ v)
       ((overArrowsEquiv Z W x ≫ t.move v y) ≫ p j) = overArrowsEquiv Z W x ≫ t.move v y
-  rw [Category.assoc, t.move_base, t.comp_move]
+  rw [CategoryTheory.Category.assoc, t.move_base, t.comp_move]
 
 /-- **The canonical maps to the orbit identify a point with every point it moves to.** -/
-public lemma toOrbitOver_move (t : FamilyTransport A B p) {i j : I} {Z : Over T}
+public lemma toOrbitOver_move (t : FamilyTransport A B p) {i j : I} {Z : CategoryTheory.Over T}
     (v : Z ⟶ A i) (y : Z ⟶ B j) :
     v ≫ t.toOrbitOver i = t.move v y ≫ t.toOrbitOver j := by
-  apply (overEquivPresheafCostructuredArrow T).functor.map_injective
-  simp only [Functor.map_comp, t.map_toOrbitOver]
+  apply (CategoryTheory.overEquivPresheafCostructuredArrow T).functor.map_injective
+  simp only [CategoryTheory.Functor.map_comp, t.map_toOrbitOver]
   exact congrArg (fun k ↦ k ≫
-    ((overEquivPresheafCostructuredArrow T).counitIso.app t.restrictedOrbit).inv)
+    ((CategoryTheory.overEquivPresheafCostructuredArrow T).counitIso.app t.restrictedOrbit).inv)
     (t.toRestrictedOrbit_move v y)
 
 end FamilyTransport
@@ -443,21 +445,22 @@ end Over
 /-- **A cartesian square of presheaves survives sheafification of one corner.** If the fibre
 product of a presheaf `U` with a sheaf `X` over a sheaf `T` is a sheaf, then the same square
 with `U` replaced by its sheafification is cartesian. -/
-public theorem isPullback_sheafify {C : Type u₁} [Category.{v₁} C]
-    (J : GrothendieckTopology C) [HasSheafify J (Type u)] {A U X T : Cᵒᵖ ⥤ Type u} {q : A ⟶ U}
-    {p : A ⟶ X} {g : U ⟶ T} {f : X ⟶ T} (h : IsPullback q p g f)
-    (hA : Presheaf.IsSheaf J A) (hX : Presheaf.IsSheaf J X) (hT : Presheaf.IsSheaf J T) :
-    IsPullback (q ≫ toSheafify J U) p (sheafifyLift J g hT) f := by
-  apply (h.map (sheafification J (Type u))).of_iso'
-    (isoSheafify J hA) (Iso.refl _) (isoSheafify J hX) (isoSheafify J hT)
-  · simpa only [isoSheafify_hom, Iso.refl_hom, Category.comp_id, sheafification_map] using
-      (toSheafify_naturality J q).symm
-  · exact (toSheafify_naturality J p).symm
-  · simp only [Iso.refl_hom, Category.id_comp, sheafification_map, isoSheafify_hom]
-    apply sheafify_hom_ext J _ _ ((presheafToSheaf J (Type u)).obj T).property
-    rw [← toSheafify_naturality, ← Category.assoc, toSheafify_sheafifyLift]
-  · exact (toSheafify_naturality J f).symm
+public theorem isPullback_sheafify {C : Type u₁} [CategoryTheory.Category.{v₁} C]
+    (J : CategoryTheory.GrothendieckTopology C) [CategoryTheory.HasSheafify J (Type u)] {A U X T : Cᵒᵖ ⥤ Type u} {q : A ⟶ U}
+    {p : A ⟶ X} {g : U ⟶ T} {f : X ⟶ T} (h : CategoryTheory.IsPullback q p g f)
+    (hA : CategoryTheory.Presheaf.IsSheaf J A) (hX : CategoryTheory.Presheaf.IsSheaf J X) (hT : CategoryTheory.Presheaf.IsSheaf J T) :
+    CategoryTheory.IsPullback (q ≫ CategoryTheory.toSheafify J U) p (CategoryTheory.sheafifyLift J g hT) f := by
+  apply (h.map (CategoryTheory.sheafification J (Type u))).of_iso'
+    (CategoryTheory.isoSheafify J hA) (CategoryTheory.Iso.refl _) (CategoryTheory.isoSheafify J hX) (CategoryTheory.isoSheafify J hT)
+  · simpa only [CategoryTheory.isoSheafify_hom, CategoryTheory.Iso.refl_hom, CategoryTheory.Category.comp_id, CategoryTheory.sheafification_map] using
+      (CategoryTheory.toSheafify_naturality J q).symm
+  · exact (CategoryTheory.toSheafify_naturality J p).symm
+  · simp only [CategoryTheory.Iso.refl_hom, CategoryTheory.Category.id_comp, CategoryTheory.sheafification_map, CategoryTheory.isoSheafify_hom]
+    apply CategoryTheory.sheafify_hom_ext J _ _ ((CategoryTheory.presheafToSheaf J (Type u)).obj T).property
+    rw [← CategoryTheory.toSheafify_naturality, ← CategoryTheory.Category.assoc, CategoryTheory.toSheafify_sheafifyLift]
+  · exact (CategoryTheory.toSheafify_naturality J f).symm
 
 end CategoryTheory
 
 end
+end Stacks

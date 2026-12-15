@@ -46,7 +46,7 @@ variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
 
 /-- A simplicial homotopy is carried along by any functor applied degreewise: the components of
 the new homotopy are the images under `F` of the components of the old one. -/
-public def whiskerRightFunctor {X Y : SimplicialObject C} {f g : X ⟶ Y} (H : Homotopy f g)
+public def _root_.Stacks.CategoryTheory.SimplicialObject.Homotopy.whiskerRightFunctor {X Y : SimplicialObject C} {f g : X ⟶ Y} (H : Homotopy f g)
     (F : C ⥤ D) :
     Homotopy (Functor.whiskerRight f F) (Functor.whiskerRight g F) :=
   H.whiskerRight F
@@ -54,11 +54,11 @@ public def whiskerRightFunctor {X Y : SimplicialObject C} {f g : X ⟶ Y} (H : H
 /-- A simplicial contraction is carried along by any functor applied degreewise that preserves
 zero morphisms: if zero is simplicially homotopic to the identity of `X`, the same holds for
 `X ⋙ F`. -/
-public def nullHomotopyWhiskerRight [HasZeroMorphisms C] [HasZeroMorphisms D]
+public def _root_.Stacks.CategoryTheory.SimplicialObject.Homotopy.nullHomotopyWhiskerRight [HasZeroMorphisms C] [HasZeroMorphisms D]
     {X : SimplicialObject C} (H : Homotopy (0 : X ⟶ X) (𝟙 X)) (F : C ⥤ D)
     (hF : ∀ Z W : C, F.map (0 : Z ⟶ W) = 0) :
     Homotopy (0 : X ⋙ F ⟶ X ⋙ F) (𝟙 (X ⋙ F)) :=
-  (H.whiskerRightFunctor F).ofEq (by ext; simp [hF]) (Functor.whiskerRight_id' F)
+  (Stacks.CategoryTheory.SimplicialObject.Homotopy.ofEq ((Stacks.CategoryTheory.SimplicialObject.Homotopy.whiskerRightFunctor H F)) (by ext; simp [hF]) (Functor.whiskerRight_id' F))
 
 end CategoryTheory.SimplicialObject.Homotopy
 
@@ -69,11 +69,11 @@ variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
 /-- If zero is simplicially homotopic to the identity of `X` and the functor `F` preserves zero
 morphisms, then the alternating face map complex of `X ⋙ F` has vanishing homology in every
 degree. -/
-public lemma isZero_homology_whiskerRight_of_nullHomotopy [Preadditive C] [Preadditive D]
+public lemma _root_.Stacks.CategoryTheory.SimplicialObject.isZero_homology_whiskerRight_of_nullHomotopy [Preadditive C] [Preadditive D]
     [CategoryWithHomology D] {X : SimplicialObject C} (H : Homotopy (0 : X ⟶ X) (𝟙 X)) (F : C ⥤ D)
     (hF : ∀ Z W : C, F.map (0 : Z ⟶ W) = 0) (n : ℕ) :
     IsZero (((alternatingFaceMapComplex D).obj (X ⋙ F)).homology n) :=
-  (H.nullHomotopyWhiskerRight F hF).isZero_homology_of_nullHomotopy n
+  (Stacks.CategoryTheory.SimplicialObject.Homotopy.isZero_homology_of_nullHomotopy ((Stacks.CategoryTheory.SimplicialObject.Homotopy.nullHomotopyWhiskerRight H F hF)) n)
 
 end CategoryTheory.SimplicialObject
 

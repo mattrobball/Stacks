@@ -37,17 +37,19 @@ commutation with shifts in the source are stated there.
 * [Stacks Project, Tag 08JB](https://stacks.math.columbia.edu/tag/08JB)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.InvertibleDerived.hasSheafify_over'
 attribute [local instance]
   AlgebraicGeometry.RingedSite.InvertibleDerived.wEqualsLocallyBijective_over'
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite.InvertibleDerived
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u}) [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -233,3 +235,5 @@ theorem exists_covering_restrictDer_iso_shift_of_biduality (hX : IsLocallyRinged
     (shiftFunctor _ (-(-n))).mapIso (derivedStructureSheafHomIso (X.over W) _)⟩⟩
 
 end AlgebraicGeometry.RingedSite.InvertibleDerived
+end
+end Stacks

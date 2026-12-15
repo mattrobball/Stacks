@@ -63,8 +63,8 @@ variable {Z X : Scheme.{u}} (g : Z ⟶ X) (M : X.Modules)
 lemma pullbackSection_restrict {U V : X.Opens} (h : V ≤ U) (hZ : g ⁻¹ᵁ V ≤ g ⁻¹ᵁ U)
     (a : M.val.obj (op U)) :
     ((Scheme.Modules.pullback g).obj M).val.map (homOfLE hZ).op
-        (Scheme.Modules.pullbackSection g M U (g ⁻¹ᵁ U) le_rfl a) =
-      Scheme.Modules.pullbackSection g M V (g ⁻¹ᵁ V) le_rfl
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g M U (g ⁻¹ᵁ U) le_rfl a) =
+      AlgebraicGeometry.Scheme.Modules.pullbackSection g M V (g ⁻¹ᵁ V) le_rfl
         (M.val.map (homOfLE h).op a) := by
   rw [pullbackSection_self g M U a, pullbackSection_self g M V (M.val.map (homOfLE h).op a)]
   exact (PresheafOfModules.congr_map_apply ((Scheme.Modules.pullback g).obj M).val
@@ -75,10 +75,10 @@ lemma pullbackSection_restrict {U V : X.Opens} (h : V ≤ U) (hZ : g ⁻¹ᵁ V 
 
 /-- **Pulling a section back is linear over the map on functions.** -/
 lemma pullbackSection_smul (U : X.Opens) (r : Γ(X, U)) (a : M.val.obj (op U)) :
-    Scheme.Modules.pullbackSection g M U (g ⁻¹ᵁ U) le_rfl
+    AlgebraicGeometry.Scheme.Modules.pullbackSection g M U (g ⁻¹ᵁ U) le_rfl
         ((show X.ringCatSheaf.obj.obj (op U) from r) • a) =
       (show Z.ringCatSheaf.obj.obj (op (g ⁻¹ᵁ U)) from (g.app U).hom r) •
-        Scheme.Modules.pullbackSection g M U (g ⁻¹ᵁ U) le_rfl a := by
+        AlgebraicGeometry.Scheme.Modules.pullbackSection g M U (g ⁻¹ᵁ U) le_rfl a := by
   rw [pullbackSection_self g M U _, pullbackSection_self g M U a]
   exact Stacks.RingedSpace.pullbackUnit_smul g.toLRSHom.toShHom M (op U) r a
 
@@ -180,7 +180,7 @@ noncomputable def reesPullbackMap (n : ℕ) (U : X.affineOpens) :
 /-- `reesPullbackMap I g n U a` is the pullback along `g` of the section `reesSection I n U a`. -/
 lemma reesPullbackMap_apply (n : ℕ) (U : X.affineOpens) (a : ↥(I.ideal U ^ n)) :
     reesPullbackMap I g n U a =
-      Scheme.Modules.pullbackSection g (reesModule I (n : ℤ)) U.val (g ⁻¹ᵁ U.val) le_rfl
+      AlgebraicGeometry.Scheme.Modules.pullbackSection g (reesModule I (n : ℤ)) U.val (g ⁻¹ᵁ U.val) le_rfl
         (reesSection I n U a) := rfl
 
 /-- **Exactly `ℐ(U)ⁿ⁺¹` dies in degree `n`**, on a chart with affine preimage on which the
@@ -205,7 +205,7 @@ lemma reesPullbackMap_naturality (n : ℕ) (U V : X.affineOpens) (h : U.val ≤ 
         (homOfLE hZ).op (reesPullbackMap I g n V a) =
       reesPullbackMap I g n U b :=
   (pullbackSection_restrict g (reesModule I (n : ℤ)) h hZ (reesSection I n V a)).trans
-    (congrArg (Scheme.Modules.pullbackSection g (reesModule I (n : ℤ)) U.val (g ⁻¹ᵁ U.val) le_rfl)
+    (congrArg (AlgebraicGeometry.Scheme.Modules.pullbackSection g (reesModule I (n : ℤ)) U.val (g ⁻¹ᵁ U.val) le_rfl)
       (reesSection_restrict I n U V h a b hb))
 
 /-- The local description is linear over the map on functions. -/
@@ -214,7 +214,7 @@ lemma reesPullbackMap_smul (n : ℕ) (U : X.affineOpens) (r : Γ(X, U))
     reesPullbackMap I g n U (r • a) =
       (show Z.ringCatSheaf.obj.obj (op (g ⁻¹ᵁ U.val)) from (g.app U.val).hom r) •
         reesPullbackMap I g n U a :=
-  (congrArg (Scheme.Modules.pullbackSection g (reesModule I (n : ℤ)) U.val (g ⁻¹ᵁ U.val) le_rfl)
+  (congrArg (AlgebraicGeometry.Scheme.Modules.pullbackSection g (reesModule I (n : ℤ)) U.val (g ⁻¹ᵁ U.val) le_rfl)
       (reesSection_smul I n U r a)).trans
     (pullbackSection_smul g (reesModule I (n : ℤ)) U.val r (reesSection I n U a))
 
@@ -226,7 +226,7 @@ lemma reesPullbackMap_mul (n m : ℕ) (U : X.affineOpens) (a : ↥(I.ideal U ^ n
       ((gradedPullback g (Stacks.Blowup.reesGradedAlgebra I)).mul (n : ℤ) (m : ℤ)).app
           (op (g ⁻¹ᵁ U.val)) (reesPullbackMap I g n U a) (reesPullbackMap I g m U b) :=
   (congrArg
-      (Scheme.Modules.pullbackSection g (reesModule I ((n : ℤ) + (m : ℤ))) U.val
+      (AlgebraicGeometry.Scheme.Modules.pullbackSection g (reesModule I ((n : ℤ) + (m : ℤ))) U.val
           (g ⁻¹ᵁ U.val) le_rfl)
       (reesSection_mul I n m U a b c hc)).trans
     (gradedPullback_mul_pullbackSection g (Stacks.Blowup.reesGradedAlgebra I) (n : ℤ) (m : ℤ)
@@ -237,7 +237,7 @@ lemma reesPullbackMap_one (U : X.affineOpens) (a : ↥(I.ideal U ^ 0))
     (ha : (a : Γ(X, U)) = 1) :
     reesPullbackMap I g 0 U a =
       (gradedPullback g (Stacks.Blowup.reesGradedAlgebra I)).one.eval (op (g ⁻¹ᵁ U.val)) :=
-  (congrArg (Scheme.Modules.pullbackSection g (reesModule I (0 : ℤ)) U.val (g ⁻¹ᵁ U.val) le_rfl)
+  (congrArg (AlgebraicGeometry.Scheme.Modules.pullbackSection g (reesModule I (0 : ℤ)) U.val (g ⁻¹ᵁ U.val) le_rfl)
       (reesSection_one I U a ha)).trans
     (gradedPullback_one_eval g (Stacks.Blowup.reesGradedAlgebra I) U.val).symm
 

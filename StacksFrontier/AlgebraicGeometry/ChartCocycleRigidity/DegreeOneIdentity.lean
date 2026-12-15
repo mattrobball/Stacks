@@ -88,16 +88,16 @@ public theorem eq_id_res_legEndo {S : Scheme.{u}} (A : SheafGradedAlgebra S) (W 
     [IsOpenImmersion p₁] [IsOpenImmersion p₂] [IsOpenImmersion p₃] (hp : p₁ ≫ p₂ = p₃)
     {M : ℤ → X.Modules} {N : ℤ → Z.Modules}
     (e₂ : ∀ n : ℤ, (Scheme.Modules.restrictFunctor p₂).obj (M n) ≅ N n)
-    (e₁ : ∀ n : ℤ, (Scheme.Modules.restrictFunctor p₁).obj (N n) ≅ twistingSheaf (A.grading W) n)
-    (e₃ : ∀ n : ℤ, (Scheme.Modules.restrictFunctor p₃).obj (M n) ≅ twistingSheaf (A.grading W) n)
+    (e₁ : ∀ n : ℤ, (Scheme.Modules.restrictFunctor p₁).obj (N n) ≅ ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n)
+    (e₃ : ∀ n : ℤ, (Scheme.Modules.restrictFunctor p₃).obj (M n) ≅ ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n)
     (hdeg : ∀ x : ProjectiveSpectrum (A.grading W),
       ∃ a : (A.grading W) 1, (a : A.sectionRing W) ∉ x.asHomogeneousIdeal)
     (hfix : ∀ (k : ℕ) (c : (A.grading U) k),
       (legEndo p₁ p₂ p₃ hp (e₂ (k : ℤ)) (e₁ (k : ℤ)) (e₃ (k : ℤ))).val.app (op ⊤)
-          (degreeSection (A.grading W) k ⟨A.res h c, (A.res h).map_mem c.property⟩) =
-        degreeSection (A.grading W) k ⟨A.res h c, (A.res h).map_mem c.property⟩) :
+          (ProjectiveSpectrum.Proj.degreeSection (A.grading W) k ⟨A.res h c, (A.res h).map_mem c.property⟩) =
+        ProjectiveSpectrum.Proj.degreeSection (A.grading W) k ⟨A.res h c, (A.res h).map_mem c.property⟩) :
     legEndo p₁ p₂ p₃ hp (e₂ 1) (e₁ 1) (e₃ 1) =
-      𝟙 (twistingSheaf (A.grading W) (1 : ℤ)) :=
+      𝟙 (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) (1 : ℤ)) :=
   Stacks.AlgebraicGeometry.TwistRigidityDegreeOne.eq_id_res A W U h hW hU
     (α := fun n ↦ legEndo p₁ p₂ p₃ hp (e₂ n) (e₁ n) (e₃ n)) hdeg hfix
 
@@ -124,7 +124,7 @@ public theorem legEndoChart_eq_id_one :
         (RelativeProjTwistGlue.projInclusionMap_comp A W W' U hWW' hW'U hW hW' hU)
         (restrictTwistIso A W' U hW'U hW' hU 1) (restrictTwistIso A W W' hWW' hW hW' 1)
         (restrictTwistIso A W U hWU hW hU 1) =
-      𝟙 (twistingSheaf (A.grading W) (1 : ℤ)) :=
+      𝟙 (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) (1 : ℤ)) :=
   eq_id_res_legEndo A W U hWU hW hU (projInclusionMap A W W' hWW' hW hW')
     (projInclusionMap A W' U hW'U hW' hU) (projInclusionMap A W U hWU hW hU)
     (RelativeProjTwistGlue.projInclusionMap_comp A W W' U hWW' hW'U hW hW' hU)
@@ -137,7 +137,7 @@ type reads the twists over `CategoryTheory.sheafCompose` of the forgetful functo
 structure sheaf of the projective spectrum. -/
 public theorem cocycleEndo_eq_id_one :
     cocycleEndo A W W' U hWW' hW'U hWU hW hW' hU 1 =
-      𝟙 (twistingSheaf (A.grading W) (1 : ℤ)) :=
+      𝟙 (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) (1 : ℤ)) :=
   legEndoChart_eq_id_one A W W' U hWW' hW'U hWU hW hW' hU hdeg
 
 end Chain

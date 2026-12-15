@@ -58,15 +58,17 @@ for the separated structure morphism of the algebraic space —
 * [Stacks Project, Tag 03IX](https://stacks.math.columbia.edu/tag/03IX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A morphism of schemes over the base whose range lies in an open of the target comes from
 a morphism of the site into the corresponding open subobject.**
@@ -134,3 +136,4 @@ theorem exists_hom_chowCoverObj_of_comp_chowProj_eq (A : BigFppfOver B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

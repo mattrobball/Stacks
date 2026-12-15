@@ -86,7 +86,7 @@ at a twisting sheaf carries: without them the module argument, spelled over
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
 open AlgebraicGeometry.ProjectiveSpectrum.Proj
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 attribute [local implicit_reducible] Stacks.SheafOfModules.TensorSheafification.structureSheaf
 
@@ -104,14 +104,14 @@ This is [Stacks, Tag 01MV] in the form
 `Stacks.AlgebraicGeometry.ProjTwistPowers.nonvanishingLocusDegreeSection`, whose hypothesis of
 generation in degree one is `SymmetricAlgebra.adjoin_grading_one_eq_top` for a symmetric
 algebra. -/
-theorem nonvanishingLocus_toTwistSections (s : M) :
-    Stacks.Ample.nonvanishingLocus (X := AlgebraicGeometry.Proj (grading A M))
-        (twistingSheaf (grading A M) (1 : ℤ)) (toTwistSections A M s)
-      = (AlgebraicGeometry.Proj.basicOpen (grading A M) (ι A M s) :
-          Set (AlgebraicGeometry.Proj (grading A M))) := by
-  rw [← coe_toGradingOne A M s]
+theorem _root_.Stacks.SymmetricAlgebra.nonvanishingLocus_toTwistSections (s : M) :
+    Stacks.Ample.nonvanishingLocus (X := AlgebraicGeometry.Proj (Stacks.SymmetricAlgebra.grading A M))
+        (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (Stacks.SymmetricAlgebra.grading A M) (1 : ℤ)) (Stacks.SymmetricAlgebra.toTwistSections A M s)
+      = (AlgebraicGeometry.Proj.basicOpen (Stacks.SymmetricAlgebra.grading A M) (ι A M s) :
+          Set (AlgebraicGeometry.Proj (Stacks.SymmetricAlgebra.grading A M))) := by
+  rw [← Stacks.SymmetricAlgebra.coe_toGradingOne A M s]
   exact Stacks.AlgebraicGeometry.ProjTwistPowers.nonvanishingLocusDegreeSection
-    (grading A M) (adjoin_grading_one_eq_top A M) 1 (toGradingOne A M s)
+    (Stacks.SymmetricAlgebra.grading A M) (Stacks.SymmetricAlgebra.adjoin_grading_one_eq_top A M) 1 (Stacks.SymmetricAlgebra.toGradingOne A M s)
 
 end SymmetricAlgebra
 
@@ -124,14 +124,14 @@ variable {Y : Scheme.{u}} (f : Y ⟶ AlgebraicGeometry.Proj (SymmetricAlgebra.gr
 projective bundle. -/
 def pullbackTwistOne : Y.Modules :=
   (modulePullback f.toLRSHom.toShHom).obj
-    (twistingSheaf (SymmetricAlgebra.grading A M) (1 : ℤ))
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (SymmetricAlgebra.grading A M) (1 : ℤ))
 
 /-- **`f⁎s`**, the inverse image along `f` of the degree-one global section of `𝒪(1)` attached to
 `s : M`. It is a global section of `f⁎𝒪(1)`, with no restriction map interposed: the inverse
 image of `⊤` is `⊤` on the nose. -/
 def pullbackToTwistSections (s : M) : Γ(pullbackTwistOne f, ⊤) :=
   Stacks.NonvanishingPullback.pullbackGlobalSection f
-    (twistingSheaf (SymmetricAlgebra.grading A M) (1 : ℤ))
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (SymmetricAlgebra.grading A M) (1 : ℤ))
     (SymmetricAlgebra.toTwistSections A M s)
 
 /-- **The pullback form: `f⁻¹(D₊(s)) = Y_{f⁎s}`.** The inverse image of the standard open of

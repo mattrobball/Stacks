@@ -39,7 +39,7 @@ universe u
 namespace Stacks.EtaleCohomology
 
 variable {k : Type u} [Field k] {U Y : Scheme.{u}} (p : U ⟶ Spec (.of k)) (q : Y ⟶ Spec (.of k))
-  [IsCurve k p] [IsCurve k q] (j : U ⟶ Y) [IsOpenImmersion j] [IsIntegral U] [IsIntegral Y]
+  [AlgebraicGeometry.IsCurve k p] [AlgebraicGeometry.IsCurve k q] (j : U ⟶ Y) [IsOpenImmersion j] [AlgebraicGeometry.IsIntegral U] [AlgebraicGeometry.IsIntegral Y]
 
 /-- A nonempty open subscheme of an irreducible scheme is dense. -/
 theorem isDominant_of_isOpenImmersion_of_isCurve : IsDominant j :=
@@ -53,9 +53,9 @@ theorem isClosed_singleton_base_of_mem_closedPoints (x : closedPoints U) :
     IsClosed ({j.base x.val} : Set Y) := by
   have := isDominant_of_isOpenImmersion_of_isCurve j
   refine Stacks.AlgebraicGeometry.AmpleDimensionOne.isClosed_singleton_of_ne_genericPoint Y
-    (IsCurve.topologicalKrullDim_eq_one q) fun h => ?_
+    (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one q) fun h => ?_
   have hη : j.base (genericPoint U) = genericPoint Y :=
-    ((tfae_isDominant_of_isIntegral j).out 1 2).mp (inferInstance : IsDominant j)
+    ((AlgebraicGeometry.tfae_isDominant_of_isIntegral j).out 1 2).mp (inferInstance : IsDominant j)
   exact ne_genericPoint_of_mem_closedPoints_of_isCurve p x
     (j.isOpenEmbedding.injective (h.trans hη.symm))
 

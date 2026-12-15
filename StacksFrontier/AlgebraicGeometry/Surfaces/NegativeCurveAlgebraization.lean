@@ -51,46 +51,49 @@ the formal contraction of a curve with positive conormal bundle needed for Stack
 * [Stacks Project, Tag 0D5E](https://stacks.math.columbia.edu/tag/0D5E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- On global sections, `Spec S ⟶ Spec R` is `R ⟶ S`, elementwise. -/
 theorem Spec_map_appTop_ΓSpecIso_inv {R S : CommRingCat.{u}} (φ : R ⟶ S) (a : R) :
-    (Spec.map φ).appTop ((Scheme.ΓSpecIso R).inv a) = (Scheme.ΓSpecIso S).inv (φ a) := by
-  have h := ConcreteCategory.congr_hom (Scheme.ΓSpecIso_inv_naturality φ) a
+    (AlgebraicGeometry.Spec.map φ).appTop ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv a) = (AlgebraicGeometry.Scheme.ΓSpecIso S).inv (φ a) := by
+  have h := ConcreteCategory.congr_hom (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality φ) a
   rw [CommRingCat.comp_apply, CommRingCat.comp_apply] at h
   exact h.symm
 
 /-- On global sections, `Y ⟶ Spec Γ(Y, 𝒪) ⟶ Spec R` is `R ⟶ Γ(Y, 𝒪)`, elementwise. -/
-theorem toSpecΓ_comp_Spec_map_appTop_ΓSpecIso_inv {Y : Scheme.{u}} {R : CommRingCat.{u}}
+theorem toSpecΓ_comp_Spec_map_appTop_ΓSpecIso_inv {Y : AlgebraicGeometry.Scheme.{u}} {R : CommRingCat.{u}}
     (φ : R ⟶ Γ(Y, ⊤)) (a : R) :
-    (Y.toSpecΓ ≫ Spec.map φ).appTop ((Scheme.ΓSpecIso R).inv a) = φ a := by
-  rw [Scheme.Hom.comp_appTop, CommRingCat.comp_apply, Spec_map_appTop_ΓSpecIso_inv,
-    Scheme.toSpecΓ_appTop, Iso.inv_hom_id_apply]
+    (Y.toSpecΓ ≫ AlgebraicGeometry.Spec.map φ).appTop ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv a) = φ a := by
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply, Spec_map_appTop_ΓSpecIso_inv,
+    AlgebraicGeometry.Scheme.toSpecΓ_appTop, Iso.inv_hom_id_apply]
 
 /-- A morphism `Y ⟶ Spec (A ⧸ Iⁿ⁺¹)` from a ring map `A ⟶ Γ(Y, 𝒪)` killing `Iⁿ⁺¹`. -/
-def adicThickeningLift (A : Type u) [CommRing A] (I : Ideal A) (n : ℕ) {Y : Scheme.{u}}
+def adicThickeningLift (A : Type u) [CommRing A] (I : Ideal A) (n : ℕ) {Y : AlgebraicGeometry.Scheme.{u}}
     (φ : A →+* Γ(Y, ⊤)) (hφ : I ^ (n + 1) ≤ RingHom.ker φ) : Y ⟶ adicThickening A I n :=
-  Y.toSpecΓ ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.lift (I ^ (n + 1)) φ fun _ ha => hφ ha))
+  Y.toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.lift (I ^ (n + 1)) φ fun _ ha => hφ ha))
 
 /-- `Y ⟶ Spec (A ⧸ Iⁿ⁺¹) ⟶ Spec A` is `Y ⟶ Spec Γ(Y, 𝒪) ⟶ Spec A`. -/
 @[reassoc]
-theorem adicThickeningLift_ι (A : Type u) [CommRing A] (I : Ideal A) (n : ℕ) {Y : Scheme.{u}}
+theorem adicThickeningLift_ι (A : Type u) [CommRing A] (I : Ideal A) (n : ℕ) {Y : AlgebraicGeometry.Scheme.{u}}
     (φ : A →+* Γ(Y, ⊤)) (hφ : I ^ (n + 1) ≤ RingHom.ker φ) :
     adicThickeningLift A I n φ hφ ≫ adicThickeningι A I n =
-      Y.toSpecΓ ≫ Spec.map (CommRingCat.ofHom φ) := by
-  rw [adicThickeningLift, adicThickeningι, Category.assoc, ← Spec.map_comp,
+      Y.toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) := by
+  rw [adicThickeningLift, adicThickeningι, Category.assoc, ← AlgebraicGeometry.Spec.map_comp,
     ← CommRingCat.ofHom_comp]
   congr 3
 
 namespace Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}} (D : X.IdealSheafData)
+variable {X : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData)
 
 /-! ### The ring of formal functions is an algebra over the global functions -/
 
@@ -100,7 +103,7 @@ theorem thickeningRestriction_subschemeι_appTop (n : ℕ) (a : Γ(X, ⊤)) :
     thickeningRestriction D n ((D ^ (n + 1 + 1)).subschemeι.appTop a) =
       (D ^ (n + 1)).subschemeι.appTop a := by
   rw [thickeningRestriction_eq_inclusion_appTop D n (pow_succ_le_pow_succ D (Nat.le_succ n))]
-  conv_rhs => rw [← inclusion_subschemeι (pow_succ_le_pow_succ D (Nat.le_succ n))]
+  conv_rhs => rw [← AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι (pow_succ_le_pow_succ D (Nat.le_succ n))]
   rfl
 
 /-- **Restriction of global functions to the formal neighbourhood**: `Γ(X, 𝒪) ⟶ A`, sending a
@@ -119,20 +122,20 @@ theorem formalNeighborhoodProjection_globalToFormalNeighborhood (n : ℕ) (a : �
 
 /-- For a morphism `X ⟶ Spec R`, the morphism `Spec A ⟶ Spec R` given by
 `R ⟶ Γ(X, 𝒪) ⟶ A`. -/
-def formalNeighborhoodToSpec {R : CommRingCat.{u}} (f : X ⟶ Spec R) :
-    Spec (.of (formalNeighborhoodRing D)) ⟶ Spec R :=
-  Spec.map (CommRingCat.ofHom
-    ((globalToFormalNeighborhood D).comp ((Scheme.ΓSpecIso R).inv ≫ f.appTop).hom))
+def formalNeighborhoodToSpec {R : CommRingCat.{u}} (f : X ⟶ AlgebraicGeometry.Spec R) :
+    AlgebraicGeometry.Spec (.of (formalNeighborhoodRing D)) ⟶ AlgebraicGeometry.Spec R :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+    ((globalToFormalNeighborhood D).comp ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ f.appTop).hom))
 
 /-- The thickenings lie over `Spec R` compatibly with `Spec A ⟶ Spec R`. -/
 @[reassoc]
-theorem thickeningToSpec_formalNeighborhoodToSpec {R : CommRingCat.{u}} (f : X ⟶ Spec R)
+theorem thickeningToSpec_formalNeighborhoodToSpec {R : CommRingCat.{u}} (f : X ⟶ AlgebraicGeometry.Spec R)
     (n : ℕ) :
     thickeningToSpec D n ≫ formalNeighborhoodToSpec D f = (D ^ (n + 1)).subschemeι ≫ f := by
   apply AlgebraicGeometry.ext_of_isAffine
-  rw [← cancel_epi (Scheme.ΓSpecIso R).inv]
+  rw [← cancel_epi (AlgebraicGeometry.Scheme.ΓSpecIso R).inv]
   ext a
-  rw [Scheme.Hom.comp_appTop, Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
     CommRingCat.comp_apply, CommRingCat.comp_apply, CommRingCat.comp_apply,
     formalNeighborhoodToSpec, Spec_map_appTop_ΓSpecIso_inv, thickeningToSpec_appTop_ΓSpecIso_inv,
     CommRingCat.ofHom_apply, RingHom.comp_apply,
@@ -145,32 +148,32 @@ variable (I : Ideal (formalNeighborhoodRing D)) (M : ℕ → ℕ)
 
 /-- `Spec (A ⧸ Iⁿ⁺¹) ⟶ Spec A` is a closed immersion. -/
 instance isClosedImmersion_adicThickeningι_formalNeighborhoodRing (n : ℕ) :
-    IsClosedImmersion (adicThickeningι (formalNeighborhoodRing D) I n) :=
-  IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
+    AlgebraicGeometry.IsClosedImmersion (adicThickeningι (formalNeighborhoodRing D) I n) :=
+  AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
 
 /-- **The members of the adic tower are proper.** If `X` maps to an affine scheme `Spec R` and
 the thickening `C_{M n}` is proper over `Spec R`, then
 `Xₙ = C_{M n} ×_{Spec A} Spec (A ⧸ Iⁿ⁺¹) ⟶ Spec (A ⧸ Iⁿ⁺¹)` is proper: `Xₙ ⟶ Spec R` is proper,
 being a closed subscheme of `C_{M n}`, and `Spec (A ⧸ Iⁿ⁺¹) ⟶ Spec R` is separated. -/
-theorem isProper_adicTowerToThickening {R : CommRingCat.{u}} (f : X ⟶ Spec R) (n : ℕ)
-    [IsProper ((D ^ (M n + 1)).subschemeι ≫ f)] :
-    IsProper (adicTowerToThickening D I M n) := by
+theorem isProper_adicTowerToThickening {R : CommRingCat.{u}} (f : X ⟶ AlgebraicGeometry.Spec R) (n : ℕ)
+    [AlgebraicGeometry.IsProper ((D ^ (M n + 1)).subschemeι ≫ f)] :
+    AlgebraicGeometry.IsProper (adicTowerToThickening D I M n) := by
   have hc : adicTowerToThickening D I M n ≫
       (adicThickeningι (formalNeighborhoodRing D) I n ≫ formalNeighborhoodToSpec D f) =
       pullback.fst _ _ ≫ ((D ^ (M n + 1)).subschemeι ≫ f) := by
     rw [← thickeningToSpec_formalNeighborhoodToSpec, ← pullback.condition_assoc]
-  have : IsProper (adicTowerToThickening D I M n ≫
+  have : AlgebraicGeometry.IsProper (adicTowerToThickening D I M n ≫
       (adicThickeningι (formalNeighborhoodRing D) I n ≫ formalNeighborhoodToSpec D f)) := by
     rw [hc]
     infer_instance
-  exact IsProper.of_comp _
+  exact AlgebraicGeometry.IsProper.of_comp _
     (adicThickeningι (formalNeighborhoodRing D) I n ≫ formalNeighborhoodToSpec D f)
 
 /-! ### The curve inside the first member of the tower -/
 
 /-- The restriction `A ⟶ Γ(C, 𝒪)` of formal functions to `C`. -/
 def formalNeighborhoodToSubscheme : formalNeighborhoodRing D →+* Γ(D.subscheme, ⊤) :=
-  (inclusion (pow_succ_le_self D 0)).appTop.hom.comp (formalNeighborhoodProjection D 0)
+  (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (pow_succ_le_self D 0)).appTop.hom.comp (formalNeighborhoodProjection D 0)
 
 variable {I}
 
@@ -178,7 +181,7 @@ variable {I}
 theorem pow_le_ker_formalNeighborhoodToSubscheme (hI : I ≤ formalNeighborhoodFiltration D 1)
     (n : ℕ) : I ^ (n + 1) ≤ RingHom.ker (formalNeighborhoodToSubscheme D) := fun a ha => by
   have h0 : formalNeighborhoodProjection D 0 a = 0 := hI (Ideal.pow_le_self (by omega) ha)
-  change (inclusion (pow_succ_le_self D 0)).appTop.hom (formalNeighborhoodProjection D 0 a) = 0
+  change (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (pow_succ_le_self D 0)).appTop.hom (formalNeighborhoodProjection D 0 a) = 0
   rw [h0, map_zero]
 
 /-- For an ideal `I ⊆ F₁` of `A`, the morphism `C ⟶ Spec Γ(C, 𝒪) ⟶ Spec (A ⧸ Iⁿ⁺¹)`. -/
@@ -189,22 +192,22 @@ def subschemeToAdicThickening (hI : I ≤ formalNeighborhoodFiltration D 1) (n :
 
 /-- `C ⟶ C_N` is `C ⟶ C₀ ⟶ C_N`. -/
 theorem inclusion_pow_succ_le_self_eq (N : ℕ) :
-    inclusion (pow_succ_le_self D N) =
-      inclusion (pow_succ_le_self D 0) ≫ thickeningInclusion D (Nat.zero_le N) := by
-  rw [thickeningInclusion, inclusion_comp]
+    AlgebraicGeometry.Scheme.IdealSheafData.inclusion (pow_succ_le_self D N) =
+      AlgebraicGeometry.Scheme.IdealSheafData.inclusion (pow_succ_le_self D 0) ≫ thickeningInclusion D (Nat.zero_le N) := by
+  rw [thickeningInclusion, AlgebraicGeometry.Scheme.IdealSheafData.inclusion_comp]
 
 /-- `C ⟶ C_N ⟶ Spec A` is `C ⟶ Spec Γ(C, 𝒪) ⟶ Spec A`. -/
 theorem inclusion_thickeningToSpec (N : ℕ) :
-    inclusion (pow_succ_le_self D N) ≫ thickeningToSpec D N =
-      D.subscheme.toSpecΓ ≫ Spec.map (CommRingCat.ofHom (formalNeighborhoodToSubscheme D)) := by
+    AlgebraicGeometry.Scheme.IdealSheafData.inclusion (pow_succ_le_self D N) ≫ thickeningToSpec D N =
+      D.subscheme.toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (formalNeighborhoodToSubscheme D)) := by
   rw [inclusion_pow_succ_le_self_eq D N, Category.assoc, thickeningInclusion_thickeningToSpec,
-    thickeningToSpec, ← Category.assoc, Scheme.toSpecΓ_naturality, Category.assoc]
+    thickeningToSpec, ← Category.assoc, AlgebraicGeometry.Scheme.toSpecΓ_naturality, Category.assoc]
   congr 1
-  exact (Spec.map_comp _ _).symm
+  exact (AlgebraicGeometry.Spec.map_comp _ _).symm
 
 /-- `C ⟶ Spec (A ⧸ Iⁿ⁺¹)` and `C ⟶ C_N ⟶ Spec A` agree over `Spec A`. -/
 theorem inclusion_thickeningToSpec_eq (hI : I ≤ formalNeighborhoodFiltration D 1) (N n : ℕ) :
-    inclusion (pow_succ_le_self D N) ≫ thickeningToSpec D N =
+    AlgebraicGeometry.Scheme.IdealSheafData.inclusion (pow_succ_le_self D N) ≫ thickeningToSpec D N =
       subschemeToAdicThickening D hI n ≫ adicThickeningι (formalNeighborhoodRing D) I n := by
   rw [inclusion_thickeningToSpec, subschemeToAdicThickening, adicThickeningLift_ι]
   rfl
@@ -212,29 +215,29 @@ theorem inclusion_thickeningToSpec_eq (hI : I ≤ formalNeighborhoodFiltration D
 /-- **The curve `C` inside `X₀ = C_{M 0} ×_{Spec A} Spec (A ⧸ I)`**, for an ideal `I ⊆ F₁`. -/
 def subschemeToAdicTower (hI : I ≤ formalNeighborhoodFiltration D 1) :
     D.subscheme ⟶ adicTower D I M 0 :=
-  pullback.lift (inclusion (pow_succ_le_self D (M 0))) (subschemeToAdicThickening D hI 0)
+  pullback.lift (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (pow_succ_le_self D (M 0))) (subschemeToAdicThickening D hI 0)
     (inclusion_thickeningToSpec_eq D hI (M 0) 0)
 
 /-- `C ⟶ X₀ ⟶ C_{M 0}` is the inclusion. -/
 @[reassoc (attr := simp)]
 theorem subschemeToAdicTower_fst (hI : I ≤ formalNeighborhoodFiltration D 1) :
     subschemeToAdicTower D M hI ≫ adicTowerToThickeningOfD D I M 0 =
-      inclusion (pow_succ_le_self D (M 0)) :=
+      AlgebraicGeometry.Scheme.IdealSheafData.inclusion (pow_succ_le_self D (M 0)) :=
   pullback.lift_fst _ _ _
 
 /-- `C ⟶ X₀` is a closed immersion. -/
 instance isClosedImmersion_subschemeToAdicTower (hI : I ≤ formalNeighborhoodFiltration D 1) :
-    IsClosedImmersion (subschemeToAdicTower D M hI) := by
-  have : IsClosedImmersion (inclusion (pow_succ_le_self D (M 0)) ≫
+    AlgebraicGeometry.IsClosedImmersion (subschemeToAdicTower D M hI) := by
+  have : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (pow_succ_le_self D (M 0)) ≫
       (D ^ (M 0 + 1)).subschemeι) := by
-    rw [inclusion_subschemeι]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι]
     infer_instance
-  have : IsClosedImmersion (inclusion (pow_succ_le_self D (M 0))) :=
-    IsClosedImmersion.of_comp_isClosedImmersion _ (D ^ (M 0 + 1)).subschemeι
-  have : IsClosedImmersion (subschemeToAdicTower D M hI ≫ adicTowerToThickeningOfD D I M 0) := by
+  have : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (pow_succ_le_self D (M 0))) :=
+    AlgebraicGeometry.IsClosedImmersion.of_comp_isClosedImmersion _ (D ^ (M 0 + 1)).subschemeι
+  have : AlgebraicGeometry.IsClosedImmersion (subschemeToAdicTower D M hI ≫ adicTowerToThickeningOfD D I M 0) := by
     rw [subschemeToAdicTower_fst]
     infer_instance
-  exact IsClosedImmersion.of_comp_isClosedImmersion _ (adicTowerToThickeningOfD D I M 0)
+  exact AlgebraicGeometry.IsClosedImmersion.of_comp_isClosedImmersion _ (adicTowerToThickeningOfD D I M 0)
 
 /-- `C ⟶ X₀` is surjective: `X₀` lies in `C_{M 0}`, which has the same points as `C`. -/
 theorem surjective_subschemeToAdicTower (hI : I ≤ formalNeighborhoodFiltration D 1) :
@@ -242,13 +245,13 @@ theorem surjective_subschemeToAdicTower (hI : I ≤ formalNeighborhoodFiltration
   intro p
   have hp : (D ^ (M 0 + 1)).subschemeι (adicTowerToThickeningOfD D I M 0 p) ∈
       Set.range D.subschemeι := by
-    rw [range_subschemeι, ← support_pow_succ D (M 0), ← range_subschemeι]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, ← AlgebraicGeometry.Scheme.IdealSheafData.support_pow_succ D (M 0), ← AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
     exact ⟨_, rfl⟩
   obtain ⟨c, hc⟩ := hp
   refine ⟨c, (adicTowerToThickeningOfD D I M 0).isClosedEmbedding.injective
     ((D ^ (M 0 + 1)).subschemeι.isClosedEmbedding.injective ?_)⟩
-  rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, subschemeToAdicTower_fst_assoc,
-    inclusion_subschemeι, hc]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, subschemeToAdicTower_fst_assoc,
+    AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι, hc]
 
 /-- `C ⟶ X₀` is a homeomorphism. -/
 theorem isHomeomorph_subschemeToAdicTower (hI : I ≤ formalNeighborhoodFiltration D 1) :
@@ -279,14 +282,14 @@ variable {M}
 theorem adicTowerSucc_adicTowerToScheme (hM : Monotone M) (n : ℕ) :
     adicTowerSucc D I hM n ≫ adicTowerToScheme D I M (n + 1) = adicTowerToScheme D I M n := by
   rw [adicTowerToScheme, adicTowerSucc_adicTowerToThickeningOfD_assoc, thickeningInclusion,
-    inclusion_subschemeι]
+    AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι]
 
 variable (M)
 
 open Stacks.Divisors in
 /-- The restriction `ℒₙ` of `𝒪_X(-C)` to the `n`-th member of the adic tower. -/
 abbrev adicTowerModule (n : ℕ) : (adicTower D I M n).Modules :=
-  (Scheme.Modules.pullback (adicTowerToScheme D I M n)).obj (negativeTwist' D)
+  (AlgebraicGeometry.Scheme.Modules.pullback (adicTowerToScheme D I M n)).obj (negativeTwist' D)
 
 open Stacks.Divisors in
 /-- `ℒₙ` is invertible. (Instance search does not find
@@ -298,7 +301,7 @@ instance isInvertibleModule_adicTowerModule [IsEffectiveCartierDivisor D] (n : �
 open Stacks.Divisors in
 /-- The conormal sheaf `𝒪_X(-C)|_C` of `C`. -/
 abbrev conormalModule : D.subscheme.Modules :=
-  (Scheme.Modules.pullback D.subschemeι).obj (negativeTwist' D)
+  (AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist' D)
 
 open Stacks.Divisors in
 /-- The conormal sheaf `𝒪_X(-C)|_C` is invertible. -/
@@ -311,17 +314,17 @@ variable {M}
 open Stacks.Divisors in
 /-- The identifications `iₙ^* ℒₙ₊₁ ≅ ℒₙ` of the restrictions of `𝒪_X(-C)` along the tower. -/
 def adicTowerModuleIso (hM : Monotone M) (n : ℕ) :
-    (Scheme.Modules.pullback (adicTowerSucc D I hM n)).obj (adicTowerModule D I M (n + 1)) ≅
+    (AlgebraicGeometry.Scheme.Modules.pullback (adicTowerSucc D I hM n)).obj (adicTowerModule D I M (n + 1)) ≅
       adicTowerModule D I M n :=
-  (Scheme.Modules.pullbackComp _ _).app (negativeTwist' D) ≪≫
-    (Scheme.Modules.pullbackCongr (adicTowerSucc_adicTowerToScheme D I hM n)).app _
+  (AlgebraicGeometry.Scheme.Modules.pullbackComp _ _).app (negativeTwist' D) ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr (adicTowerSucc_adicTowerToScheme D I hM n)).app _
 
 variable (M)
 
 /-- `C ⟶ X₀ ⟶ X` is the inclusion of `C`. -/
 theorem subschemeToAdicTower_adicTowerToScheme (hI : I ≤ formalNeighborhoodFiltration D 1) :
     subschemeToAdicTower D M hI ≫ adicTowerToScheme D I M 0 = D.subschemeι := by
-  rw [adicTowerToScheme, subschemeToAdicTower_fst_assoc, inclusion_subschemeι]
+  rw [adicTowerToScheme, subschemeToAdicTower_fst_assoc, AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι]
 
 open Stacks.Ample Stacks.Divisors in
 /-- **`ℒ₀` is ample on `X₀` when `𝒪_X(-C)|_C` is ample on `C`** ([Stacks, Tag 09MW]): `C ⟶ X₀` is
@@ -330,11 +333,11 @@ theorem isAmple_adicTowerModule_zero [IsEffectiveCartierDivisor D]
     (hI : I ≤ formalNeighborhoodFiltration D 1)
     (hC : IsAmple D.subscheme (conormalModule D)) :
     IsAmple (adicTower D I M 0) (adicTowerModule D I M 0) := by
-  have e : (Scheme.Modules.pullback (subschemeToAdicTower D M hI)).obj
+  have e : (AlgebraicGeometry.Scheme.Modules.pullback (subschemeToAdicTower D M hI)).obj
       (adicTowerModule D I M 0) ≅
         conormalModule D :=
-    (Scheme.Modules.pullbackComp _ _).app (negativeTwist' D) ≪≫
-      (Scheme.Modules.pullbackCongr (subschemeToAdicTower_adicTowerToScheme D I M hI)).app _
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp _ _).app (negativeTwist' D) ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr (subschemeToAdicTower_adicTowerToScheme D I M hI)).app _
   refine (Stacks.AmpleThickeningAscent.isAmple_modulePullback_iff (subschemeToAdicTower D M hI)
     (isHomeomorph_subschemeToAdicTower D M hI) (adicTowerModule D I M 0)).mp ?_
   exact (Stacks.RelativeVeryAmple.isAmple_congr _ _ e).mpr hC
@@ -356,24 +359,24 @@ transition maps, exhibiting each `Xₙ` as `Y ×_{Spec A} Spec (A ⧸ Iⁿ⁺¹)
 `𝒩|_{Xₙ} ≅ 𝒪_X(-C)|_{Xₙ}`
 compatibly with the transition maps. -/
 theorem exists_isProper_algebraization [IsEffectiveCartierDivisor D] {R : CommRingCat.{u}}
-    (f : X ⟶ Spec R) [IsProper f] [IsNoetherianRing (formalNeighborhoodRing D)]
+    (f : X ⟶ AlgebraicGeometry.Spec R) [AlgebraicGeometry.IsProper f] [IsNoetherianRing (formalNeighborhoodRing D)]
     [IsAdicComplete I (formalNeighborhoodRing D)] (hI : I ≤ formalNeighborhoodFiltration D 1)
     (hM : Monotone M) {ι : Type*} (U : ι → X.affineOpens) (hU : ⨆ i, (U i).val = ⊤)
     (hcof : ∀ (n : ℕ) (i : ι), D.ideal (U i) ^ (M n + 1) ≤
       Ideal.comap (Ideal.Quotient.mk (D.ideal (U i) ^ (M (n + 1) + 1)))
         (Ideal.map (formalNeighborhoodChart D (U i) (M (n + 1))) (I ^ (n + 1))))
     (hC : IsAmple D.subscheme (conormalModule D)) :
-    ∃ (Y : Scheme.{u}) (fY : Y ⟶ Spec (.of (formalNeighborhoodRing D))), IsProper fY ∧
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (fY : Y ⟶ AlgebraicGeometry.Spec (.of (formalNeighborhoodRing D))), AlgebraicGeometry.IsProper fY ∧
       ∃ (N : Y.Modules) (hN : IsInvertibleModule Y N), @IsAmple Y N hN ∧
         ∃ (k : ∀ n, adicTower D I M n ⟶ Y) (hk : ∀ n, adicTowerSucc D I hM n ≫ k (n + 1) = k n),
           (∀ n, IsPullback (k n) (adicTowerToThickening D I M n) fY
             (adicThickeningι (formalNeighborhoodRing D) I n)) ∧
-          ∃ e : ∀ n, adicTowerModule D I M n ≅ (Scheme.Modules.pullback (k n)).obj N,
+          ∃ e : ∀ n, adicTowerModule D I M n ≅ (AlgebraicGeometry.Scheme.Modules.pullback (k n)).obj N,
             ∀ n, (adicTowerModuleIso D I hM n).hom ≫ (e n).hom =
-              (Scheme.Modules.pullback (adicTowerSucc D I hM n)).map (e (n + 1)).hom ≫
-                (Scheme.Modules.pullbackComp (adicTowerSucc D I hM n) (k (n + 1))).hom.app N ≫
-                  (Scheme.Modules.pullbackCongr (hk n)).hom.app N := by
-  have : IsProper ((D ^ (M 0 + 1)).subschemeι ≫ f) := inferInstance
+              (AlgebraicGeometry.Scheme.Modules.pullback (adicTowerSucc D I hM n)).map (e (n + 1)).hom ≫
+                (AlgebraicGeometry.Scheme.Modules.pullbackComp (adicTowerSucc D I hM n) (k (n + 1))).hom.app N ≫
+                  (AlgebraicGeometry.Scheme.Modules.pullbackCongr (hk n)).hom.app N := by
+  have : AlgebraicGeometry.IsProper ((D ^ (M 0 + 1)).subschemeι ≫ f) := inferInstance
   exact Stacks.GrothendieckAlgebraization.exists_isProper_isAmple_algebraization
     (formalNeighborhoodRing D) I (adicTowerToThickening D I M) (adicTowerSucc D I hM)
     (isPullback_adicTowerSucc D I hM U hU hcof) (adicTowerModule D I M)
@@ -396,10 +399,10 @@ theorem IsPositiveConormal.exists_isProper_algebraization [IsEffectiveCartierDiv
     (hD : IsPositiveConormal D c) {N : ℕ}
     (hgg : ∀ V : X.affineOpens, D.ideal V ^ (N + 1) ≤
       Ideal.span (chartGlobalSymbols D V N) ⊔ D.ideal V ^ (N + 2))
-    {R : CommRingCat.{u}} (f : X ⟶ Spec R) [IsProper f]
+    {R : CommRingCat.{u}} (f : X ⟶ AlgebraicGeometry.Spec R) [AlgebraicGeometry.IsProper f]
     (hC : IsAmple D.subscheme (conormalModule D)) :
     letI := hD.isLocalRing
-    ∃ (Y : Scheme.{u}) (fY : Y ⟶ Spec (.of (formalNeighborhoodRing D))), IsProper fY ∧
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (fY : Y ⟶ AlgebraicGeometry.Spec (.of (formalNeighborhoodRing D))), AlgebraicGeometry.IsProper fY ∧
       ∃ (𝒩 : Y.Modules) (h𝒩 : IsInvertibleModule Y 𝒩), @IsAmple Y 𝒩 h𝒩 ∧
         ∃ (k : ∀ n, adicTower D (IsLocalRing.maximalIdeal _) (positiveConormalTowerIndex N) n ⟶ Y)
           (hk : ∀ n, adicTowerSucc D _ (monotone_positiveConormalTowerIndex N) n ≫ k (n + 1) =
@@ -408,16 +411,16 @@ theorem IsPositiveConormal.exists_isProper_algebraization [IsEffectiveCartierDiv
             (adicTowerToThickening D (IsLocalRing.maximalIdeal _) (positiveConormalTowerIndex N) n)
             fY (adicThickeningι (formalNeighborhoodRing D) (IsLocalRing.maximalIdeal _) n)) ∧
           ∃ e : ∀ n, adicTowerModule D (IsLocalRing.maximalIdeal _) (positiveConormalTowerIndex N) n
-              ≅ (Scheme.Modules.pullback (k n)).obj 𝒩,
+              ≅ (AlgebraicGeometry.Scheme.Modules.pullback (k n)).obj 𝒩,
             ∀ n, (adicTowerModuleIso D _ (monotone_positiveConormalTowerIndex N) n).hom ≫
                 (e n).hom =
-              (Scheme.Modules.pullback
+              (AlgebraicGeometry.Scheme.Modules.pullback
                   (adicTowerSucc D _ (monotone_positiveConormalTowerIndex N) n)).map
                   (e (n + 1)).hom ≫
-                (Scheme.Modules.pullbackComp
+                (AlgebraicGeometry.Scheme.Modules.pullbackComp
                   (adicTowerSucc D _ (monotone_positiveConormalTowerIndex N) n)
                   (k (n + 1))).hom.app 𝒩 ≫
-                  (Scheme.Modules.pullbackCongr (hk n)).hom.app 𝒩 := by
+                  (AlgebraicGeometry.Scheme.Modules.pullbackCongr (hk n)).hom.app 𝒩 := by
   let _ := hD.isLocalRing
   have h := hD.isNoetherianCompleteLocalRing
   have : IsNoetherianRing (formalNeighborhoodRing D) := h.isNoetherian
@@ -425,7 +428,7 @@ theorem IsPositiveConormal.exists_isProper_algebraization [IsEffectiveCartierDiv
       (formalNeighborhoodRing D) := h.isComplete
   exact Scheme.IdealSheafData.exists_isProper_algebraization D _ (positiveConormalTowerIndex N) f
     hD.maximalIdeal_eq.le (monotone_positiveConormalTowerIndex N)
-    (fun V : X.affineOpens => V) (iSup_affineOpens_eq_top X)
+    (fun V : X.affineOpens => V) (AlgebraicGeometry.iSup_affineOpens_eq_top X)
     (hD.pow_le_comap_map_positiveConormalTowerIndex hgg) hC
 
 end Scheme.IdealSheafData
@@ -433,3 +436,4 @@ end Scheme.IdealSheafData
 end AlgebraicGeometry
 
 end
+end Stacks

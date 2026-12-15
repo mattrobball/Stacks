@@ -65,21 +65,23 @@ site, which is Stacks 000Q and Stacks 000R, already registered where those bound
 * [Stacks Project, Tag 0BL4](https://stacks.math.columbia.edu/tag/0BL4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {V Zs : BigFppfOver B S hS}
 
 /-- **An affine open of a scheme has at most as many global sections as the scheme has size.** -/
-private theorem mk_sections_affineOpen_le_size (X : Scheme.{u}) (U : X.affineOpens) :
-    #Γ(U.val.toScheme, ⊤) ≤ X.size := by
-  have _ : IsAffine (U.val.toScheme) := U.property
+private theorem mk_sections_affineOpen_le_size (X : AlgebraicGeometry.Scheme.{u}) (U : X.affineOpens) :
+    #Γ(U.val.toScheme, ⊤) ≤ (AlgebraicGeometry.Scheme.size X) := by
+  have _ : AlgebraicGeometry.IsAffine (U.val.toScheme) := U.property
   refine le_trans ?_ (Scheme.size_coe_opens_le X U.val)
   rw [Scheme.size_of_isAffine]
   exact le_max_right _ _
@@ -103,7 +105,7 @@ theorem contains_relativeHomRepresenting (z : Zs ⟶ V)
     (hXaff : ∀ (s : (BigFppfOver.toScheme B S hS).obj V)
       (t : Set ((BigFppfOver.toScheme B S hS).obj Xs)), t.Finite →
       (∀ p ∈ t, ((BigFppfOver.toScheme B S hS).map x).base p = s) →
-      ∃ O : ((BigFppfOver.toScheme B S hS).obj Xs).Opens, IsAffineOpen O ∧ t ⊆ O)
+      ∃ O : ((BigFppfOver.toScheme B S hS).obj Xs).Opens, AlgebraicGeometry.IsAffineOpen O ∧ t ⊆ O)
     (W : Over ((BigFppfOver.toScheme B S hS).obj V))
     (e : (AlgebraicGeometry.relativeHom (Over.mk ((BigFppfOver.toScheme B S hS).map z))
         (Over.mk ((BigFppfOver.toScheme B S hS).map x))).RepresentableBy W) :
@@ -118,16 +120,16 @@ theorem contains_relativeHomRepresenting (z : Zs ⟶ V)
   refine (Scheme.size_congr hWiso).trans_lt ?_
   -- a cardinal below the cutoff bounding the sizes of the two schemes of the data
   obtain ⟨μ, hVμ, hXμ, hμ, haleph⟩ : ∃ μ : Cardinal.{u},
-      ((BigFppfOver.toScheme B S hS).obj V).size ≤ μ ∧
-      ((BigFppfOver.toScheme B S hS).obj Xs).size ≤ μ ∧ μ < B.cutoff ∧ ℵ₀ ≤ μ :=
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ≤ μ ∧
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Xs)) ≤ μ ∧ μ < B.cutoff ∧ ℵ₀ ≤ μ :=
     ⟨_, le_max_left _ _, le_max_right _ _, max_lt V.left.property Xs.left.property,
       (Scheme.aleph0_le_size _).trans (le_max_left _ _)⟩
   -- the affine opens of a scheme of size at most `μ`, and their sections, are bounded by `μ`
-  have hT : ∀ T : Scheme.{u}, T.size ≤ μ →
+  have hT : ∀ T : AlgebraicGeometry.Scheme.{u}, (AlgebraicGeometry.Scheme.size T) ≤ μ →
       #T.affineOpens ≤ μ ∧ ∀ U : T.affineOpens, #Γ(U.val.toScheme, ⊤) ≤ μ := fun T h =>
     ⟨(Scheme.mk_affineOpens_le_size _).trans h,
       fun U => (mk_sections_affineOpen_le_size _ U).trans h⟩
-  have hYsize : ∀ i, (Y i).size ≤ μ := by
+  have hYsize : ∀ i, (AlgebraicGeometry.Scheme.size (Y i)) ≤ μ := by
     intro i
     obtain ⟨Q, _, Vo, Uo, hQ, ⟨eQ⟩⟩ := hY i
     refine (Scheme.size_congr eQ).trans_le ?_
@@ -137,8 +139,8 @@ theorem contains_relativeHomRepresenting (z : Zs ⟶ V)
     hι.trans (sup_le (sup_le (hT _ hVμ).1 (hT _ hXμ).1) haleph)
   rcases isEmpty_or_nonempty ι with hιe | hιn
   · have _ : IsEmpty W₀.left := ⟨fun y => (hcov y).elim fun i _ => hιe.elim i⟩
-    have eE : W₀.left ≅ (∅ : Scheme.{u}) :=
-      (isInitialOfIsEmpty (X := W₀.left)).uniqueUpToIso emptyIsInitial
+    have eE : W₀.left ≅ (∅ : AlgebraicGeometry.Scheme.{u}) :=
+      (AlgebraicGeometry.isInitialOfIsEmpty (X := W₀.left)).uniqueUpToIso AlgebraicGeometry.emptyIsInitial
     exact lt_of_le_of_lt ((Scheme.size_congr eE).trans_le Scheme.size_empty_le_aleph0)
       B.aleph0_lt_cutoff
   · exact B.contains_of_openCover_of_size_le hμ hιμ a hcov hYsize
@@ -180,3 +182,4 @@ theorem isAlgebraicSpace_relativeHom_yonedaObj_of_isFiniteLocallyFreeOfRank'
 end AlgebraicGeometry.Space
 
 end
+end Stacks

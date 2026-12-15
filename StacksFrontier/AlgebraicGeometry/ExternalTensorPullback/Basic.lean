@@ -86,7 +86,7 @@ morphisms `j : X ⟶ P`, `j' : X ⟶ Q` agreeing over `S`, the pullback of
 `X ⟶ P ×_S Q` is `j ^* F ⊗ j' ^* G`. -/
 def pullbackLift_externalTensorProductIso {X S P Q : Scheme.{u}} (p : P ⟶ S) (q : Q ⟶ S)
     (j : X ⟶ P) (j' : X ⟶ Q) (hcomm : j ≫ p = j' ≫ q) (F : P.Modules) (G : Q.Modules) :
-    (Scheme.Modules.pullback (pullback.lift j j' hcomm)).obj (externalTensorProduct p q F G) ≅
+    (Scheme.Modules.pullback (pullback.lift j j' hcomm)).obj (AlgebraicGeometry.externalTensorProduct p q F G) ≅
       (((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj
           (((Scheme.Modules.pullback j).obj F))).obj (((Scheme.Modules.pullback j').obj G))) :=
@@ -105,11 +105,11 @@ immersion `k : X ⟶ ℙ^{nm+n+m}_S` over `S` whose pullback of the hyperplane s
 product of the two pullbacks. -/
 theorem exists_isImmersion_over_twist_of_segreTwist {X S : Scheme.{u}} {f : X ⟶ S} {n m : ℕ}
     (hseg : Stacks.ChartImmersionAssembly.SegreTwist n m S)
-    (j : X ⟶ projectiveSpaceOver n S) (hj : j ≫ ((projectiveSpaceOver n S) ↘ S) = f)
-    [IsImmersion j] (j' : X ⟶ projectiveSpaceOver m S)
-    (hj' : j' ≫ ((projectiveSpaceOver m S) ↘ S) = f) :
-    ∃ k : X ⟶ projectiveSpaceOver (n * m + n + m) S,
-      IsImmersion k ∧ k ≫ ((projectiveSpaceOver (n * m + n + m) S) ↘ S) = f ∧
+    (j : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S) (hj : j ≫ ((AlgebraicGeometry.projectiveSpaceOver n S) ↘ S) = f)
+    [IsImmersion j] (j' : X ⟶ AlgebraicGeometry.projectiveSpaceOver m S)
+    (hj' : j' ≫ ((AlgebraicGeometry.projectiveSpaceOver m S) ↘ S) = f) :
+    ∃ k : X ⟶ AlgebraicGeometry.projectiveSpaceOver (n * m + n + m) S,
+      IsImmersion k ∧ k ≫ ((AlgebraicGeometry.projectiveSpaceOver (n * m + n + m) S) ↘ S) = f ∧
       Nonempty ((Scheme.Modules.pullback k).obj
             (projectiveSpaceTwistingSheaf (n * m + n + m) S) ≅
           (((Stacks.SheafOfModules.Tensor.sheafTensor
@@ -117,7 +117,7 @@ theorem exists_isImmersion_over_twist_of_segreTwist {X S : Scheme.{u}} {f : X �
               (((Scheme.Modules.pullback j).obj (projectiveSpaceTwistingSheaf n S)))).obj
                 (((Scheme.Modules.pullback j').obj (projectiveSpaceTwistingSheaf m S))))) := by
   obtain ⟨σ, hcl, hover, ⟨e⟩⟩ := hseg
-  have hcomm : j ≫ ((projectiveSpaceOver n S) ↘ S) = j' ≫ ((projectiveSpaceOver m S) ↘ S) :=
+  have hcomm : j ≫ ((AlgebraicGeometry.projectiveSpaceOver n S) ↘ S) = j' ≫ ((AlgebraicGeometry.projectiveSpaceOver m S) ↘ S) :=
     hj.trans hj'.symm
   have hpair : IsImmersion (pullback.lift j j' hcomm) := isImmersion_lift j j' hcomm
   have hσ : IsImmersion σ := have := hcl; inferInstance

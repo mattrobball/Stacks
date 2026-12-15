@@ -47,6 +47,7 @@ cofinal in each other's powers — which is
 * [Stacks Project, Tag 0GGL](https://stacks.math.columbia.edu/tag/0GGL)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig
@@ -107,7 +108,7 @@ public theorem isNaivelyRigFlat_restrictedPowerSeriesMap
   have hAadic : _root_.IsAdic (coefficientIdeal I σ) := isAdic_coefficientIdeal I hIfg σ
   have hBadic : _root_.IsAdic (coefficientIdeal (I.map (algebraMap A B)) σ) :=
     isAdic_coefficientIdeal _ hJfg σ
-  have hmapadic : _root_.RingHom.IsAdic (restrictedPowerSeriesMap (B := B) I σ) :=
+  have hmapadic : RingHom.IsAdic (restrictedPowerSeriesMap (B := B) I σ) :=
     isAdic_restrictedPowerSeriesMap I hIfg σ
   have hmapcont : Continuous (restrictedPowerSeriesMap (B := B) I σ) :=
     continuous_of_isAdic_of_map_le hAadic hBadic _
@@ -163,7 +164,7 @@ end Main
 
 section CompletedTensorProduct
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
@@ -211,3 +212,4 @@ end CompletedTensorProduct
 end Rig
 
 end
+end Stacks

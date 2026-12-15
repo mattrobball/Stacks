@@ -57,15 +57,17 @@ the chartwise universal property, and what is added here is the value of that la
 * [Stacks Project, Tag 03D6](https://stacks.math.columbia.edu/tag/03D6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-! ### Chart diagrams over an identity -/
@@ -88,9 +90,9 @@ theorem chartDiagramPullback_idChartDiagram (U : SmallEtale B S hS X.obj) :
   have h : ((BigFppfOver.toScheme B S hS).map (idChartDiagram B S hS X U).g).op = 𝟙 _ := by
     simp [idChartDiagram]
   refine Eq.trans (congrArg
-    (fun k => (forget₂ CommRingCat.{u} RingCat.{u}).map (Scheme.Γ.map k)) h) ?_
+    (fun k => (forget₂ CommRingCat.{u} RingCat.{u}).map (AlgebraicGeometry.Scheme.Γ.map k)) h) ?_
   refine Eq.trans (congrArg (fun k => (forget₂ CommRingCat.{u} RingCat.{u}).map k)
-    (Scheme.Γ.map_id _)) ?_
+    (AlgebraicGeometry.Scheme.Γ.map_id _)) ?_
   exact (forget₂ CommRingCat.{u} RingCat.{u}).map_id _
 
 /-- `AlgebraicGeometry.Space.chartDiagramPullback_idChartDiagram` on a section. -/
@@ -235,3 +237,4 @@ end AlgebraicGeometry.Space
 
 end
 
+end Stacks

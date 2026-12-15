@@ -33,6 +33,7 @@ relevant structural map.
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 /-- `ψ ∘ φ = id` on `A/fA`. -/
@@ -591,3 +592,4 @@ theorem exists_compatible_finite_extensions_of_quotient_equiv
     b, hb, φ₁, φ₂, ?_, hsq₁, hsq₂⟩
   exact bSubalg_phiHom_comp_quotientMap iA₁ iA₂ ha ht0 hT₁ hT₂ hn2t hn2t1 hg₁ hg₂ hφsq hφg hφg₂
     L hLbase b (fun _ ↦ rfl) _ _
+end Stacks

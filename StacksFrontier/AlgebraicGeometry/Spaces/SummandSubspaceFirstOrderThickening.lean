@@ -87,9 +87,10 @@ one; the proofs below rely on that and do not transport along `Subtype.ext`.
 * [Stacks Project, Tag 05ZK](https://stacks.math.columbia.edu/tag/05ZK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
@@ -107,8 +108,9 @@ theorem Submodule.pow_le_pow_of_le {A : Type u} [CommSemiring A] {M N : Submodul
         Submodule.mul_mem_mul (Submodule.pow_le_pow_of_le h k hm) (h hn)
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- **The comparison morphism of two nested closed subspaces of a thickening is surjective on
@@ -161,7 +163,7 @@ out a closed subspace containing it.**  The subspace is produced by the surjecti
 [Stacks Project, Tag 03MB], and the containment is its injectivity half read backwards. -/
 theorem exists_closedSubspace_definingIdealSheaf_eq_of_le (Z : ClosedSubspaces B S hS X.obj)
     (N : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule)
-    (hN : N.toSheafOfModules.IsQuasicoherentOnSite)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N.toSheafOfModules))
     (hNZ : N ≤ definingIdealSheaf B S hS X Z) :
     ∃ Z' : ClosedSubspaces B S hS X.obj,
       definingIdealSheaf B S hS X Z' = N ∧ Z.val ≤ Z'.val := by
@@ -181,7 +183,7 @@ theorem exists_isNthOrderThickening_definingIdealSheaf_eq_of_le {n : ℕ}
     (Z : ClosedSubspaces B S hS X.obj)
     (hZ : IsNthOrderThickening B S hS n X Z.val)
     (N : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule)
-    (hN : N.toSheafOfModules.IsQuasicoherentOnSite)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N.toSheafOfModules))
     (hNZ : N ≤ definingIdealSheaf B S hS X Z) :
     ∃ Z' : ClosedSubspaces B S hS X.obj,
       definingIdealSheaf B S hS X Z' = N ∧ Z.val ≤ Z'.val ∧
@@ -199,7 +201,7 @@ theorem exists_isFirstOrderThickening_definingIdealSheaf_eq_of_le
     (Z : ClosedSubspaces B S hS X.obj)
     (hZ : IsFirstOrderThickening B S hS X Z.val)
     (N : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule)
-    (hN : N.toSheafOfModules.IsQuasicoherentOnSite)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N.toSheafOfModules))
     (hNZ : N ≤ definingIdealSheaf B S hS X Z) :
     ∃ Z' : ClosedSubspaces B S hS X.obj,
       definingIdealSheaf B S hS X Z' = N ∧ Z.val ≤ Z'.val ∧
@@ -209,3 +211,4 @@ theorem exists_isFirstOrderThickening_definingIdealSheaf_eq_of_le
 end AlgebraicGeometry.Space
 
 end
+end Stacks

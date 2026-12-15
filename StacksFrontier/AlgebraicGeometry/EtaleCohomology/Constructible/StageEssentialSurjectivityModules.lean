@@ -76,15 +76,15 @@ local instance (priority := high) hasSheafify_stageEssentialSurjectivityModules 
 /-- The free module sheaf on the sheafified representable of an étale scheme `e : W ⟶ X` is the
 extension by zero along `e` of the constant sheaf `Λ̲`. -/
 def freeModuleSheafIsoExtensionByZero {X W : Scheme.{u}} (e : W ⟶ X) [Etale e] :
-    (Sheaf.freeModuleSheaf.{u, u + 1} X.smallEtaleTopology Λ).obj (Etale.mk e) ≅
+    (CategoryTheory.Sheaf.freeModuleSheaf.{u, u + 1} X.smallEtaleTopology Λ).obj (AlgebraicGeometry.Scheme.Etale.mk e) ≅
       (etaleModuleExtensionByZero.{u, u + 1} Λ e).obj
         ((constantSheaf W.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj (ModuleCat.of Λ Λ)) := by
   have : MorphismProperty.ContainsIdentities (@Etale : MorphismProperty Scheme.{u}) :=
     ⟨fun _ => inferInstance⟩
-  have hT : IsTerminal (Etale.mk (𝟙 W)) := MorphismProperty.Over.mkIdTerminal _ _
-  refine (Sheaf.freeModuleSheaf.{u, u + 1} X.smallEtaleTopology Λ).mapIso
+  have hT : IsTerminal (AlgebraicGeometry.Scheme.Etale.mk (𝟙 W)) := MorphismProperty.Over.mkIdTerminal _ _
+  refine (CategoryTheory.Sheaf.freeModuleSheaf.{u, u + 1} X.smallEtaleTopology Λ).mapIso
     (MorphismProperty.Over.isoMk (Iso.refl _) (by simp)) ≪≫
-    (Sheaf.sheafPullbackConstantSheafIsoComposeAndSheafifyFree (Scheme.Etale.smallEtaleCompose e)
+    (CategoryTheory.Sheaf.sheafPullbackConstantSheafIsoComposeAndSheafifyFree (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose e)
       W.smallEtaleTopology X.smallEtaleTopology Λ hT).symm ≪≫
     (etaleModuleExtensionByZero.{u, u + 1} Λ e).mapIso ((constantSheaf _ _).mapIso
       (ULift.moduleEquiv : ULift.{u + 1} Λ ≃ₗ[Λ] Λ).toModuleIso)
@@ -96,7 +96,7 @@ modules), on a quasi-compact and quasi-separated scheme. -/
 theorem isConstructibleEtaleModule_freeModuleSheaf {X : Scheme.{u}} [CompactSpace X]
     [QuasiSeparatedSpace X] (W : X.Etale) [IsAffine W.left] :
     IsConstructibleEtaleModule Λ
-      ((Sheaf.freeModuleSheaf.{u, u + 1} X.smallEtaleTopology Λ).obj W) := by
+      ((CategoryTheory.Sheaf.freeModuleSheaf.{u, u + 1} X.smallEtaleTopology Λ).obj W) := by
   let e : W.left ⟶ X := W.hom
   have : Etale e := W.prop
   exact (IsConstructibleEtaleModule Λ).prop_of_iso (freeModuleSheafIsoExtensionByZero Λ e).symm
@@ -108,7 +108,7 @@ private theorem isConstructibleEtaleModule_biproduct_freeModuleSheaf {X : Scheme
     [CompactSpace X] [QuasiSeparatedSpace X] {T : Type} [Finite T] (Z : T → X.Etale)
     (hZ : ∀ t, IsAffine (Z t).left) :
     IsConstructibleEtaleModule Λ (⨁ fun t ↦
-      ((Sheaf.freeModuleSheaf.{u, u + 1} X.smallEtaleTopology Λ).obj (Z t) :
+      ((CategoryTheory.Sheaf.freeModuleSheaf.{u, u + 1} X.smallEtaleTopology Λ).obj (Z t) :
         EtaleModules.{u, u + 1} Λ X)) :=
   (IsConstructibleEtaleModule Λ).prop_of_isLimit_fan (biproduct.isLimit _) fun t ↦ by
     have := hZ t
@@ -121,12 +121,12 @@ theorem exists_epi_biproduct_freeModuleSheaf {X : Scheme.{u}} [CompactSpace X]
     [QuasiSeparatedSpace X] (F : EtaleModules.{u, u + 1} Λ X)
     (hF : IsConstructibleEtaleModule Λ F) :
     ∃ (n : ℕ) (W : Fin n → X.Etale) (_ : ∀ i, IsAffine (W i).left)
-      (p : (⨁ fun i ↦ ((Sheaf.freeModuleSheaf.{u, u + 1} X.smallEtaleTopology Λ).obj (W i) :
+      (p : (⨁ fun i ↦ ((CategoryTheory.Sheaf.freeModuleSheaf.{u, u + 1} X.smallEtaleTopology Λ).obj (W i) :
         EtaleModules.{u, u + 1} Λ X)) ⟶ F), Epi p := by
   obtain ⟨n, W, e, he, hW, p, hp⟩ :=
     exists_epi_sigma_etaleModuleExtensionByZero_of_isConstructibleEtaleModule Λ F hF
-  exact ⟨n, fun i ↦ Etale.mk (e i), hW, (biproduct.isoCoproduct (C := EtaleModules.{u, u + 1} Λ X)
-    fun i ↦ (Sheaf.freeModuleSheaf.{u, u + 1} X.smallEtaleTopology Λ).obj (Etale.mk (e i))).hom ≫
+  exact ⟨n, fun i ↦ AlgebraicGeometry.Scheme.Etale.mk (e i), hW, (biproduct.isoCoproduct (C := EtaleModules.{u, u + 1} Λ X)
+    fun i ↦ (CategoryTheory.Sheaf.freeModuleSheaf.{u, u + 1} X.smallEtaleTopology Λ).obj (AlgebraicGeometry.Scheme.Etale.mk (e i))).hom ≫
     (Sigma.mapIso fun i ↦ freeModuleSheafIsoExtensionByZero Λ (e i)).hom ≫ p,
     epi_comp' inferInstance (epi_comp' inferInstance hp)⟩
 
@@ -135,7 +135,7 @@ theorem exists_epi_biproduct_freeModuleSheaf {X : Scheme.{u}} [CompactSpace X]
 section Presentation
 
 omit [IsNoetherianRing Λ] in
-open Sheaf in
+open Sheaf _root_.Stacks.AlgebraicGeometry.Sheaf in
 /-- Coverings `W ⟨b, l⟩ ⟶ V b` of each `V b` induce an epimorphism
 `⨁_{b, l} Λ_{W ⟨b, l⟩} ⟶ ⨁_b Λ_{V b}`. -/
 private theorem epi_biproduct_desc_freeModuleSheaf_map {X : Scheme.{u}} {ι : Type} [Finite ι]
@@ -143,19 +143,19 @@ private theorem epi_biproduct_desc_freeModuleSheaf_map {X : Scheme.{u}} {ι : Ty
     (g : ∀ x, W x ⟶ V x.1)
     (hg : ∀ b, Sieve.ofArrows (fun l : κ b ↦ W ⟨b, l⟩) (fun l ↦ g ⟨b, l⟩) ∈
       X.smallEtaleTopology (V b)) :
-    Epi (biproduct.desc fun x ↦ (freeModuleSheaf.{u, u + 1} X.smallEtaleTopology Λ).map (g x) ≫
-      biproduct.ι (fun b ↦ ((freeModuleSheaf.{u, u + 1} X.smallEtaleTopology Λ).obj (V b) :
+    Epi (biproduct.desc fun x ↦ (CategoryTheory.Sheaf.freeModuleSheaf.{u, u + 1} X.smallEtaleTopology Λ).map (g x) ≫
+      biproduct.ι (fun b ↦ ((CategoryTheory.Sheaf.freeModuleSheaf.{u, u + 1} X.smallEtaleTopology Λ).obj (V b) :
         EtaleModules.{u, u + 1} Λ X)) x.1) := by
   refine ⟨fun {G} h₁ h₂ hh ↦ biproduct.hom_ext' _ _ fun b ↦ ?_⟩
-  have := epi_sigmaDesc_freeModuleSheaf_map X.smallEtaleTopology Λ _ (hg b)
+  have := CategoryTheory.Sheaf.epi_sigmaDesc_freeModuleSheaf_map X.smallEtaleTopology Λ _ (hg b)
   rw [← cancel_epi (Limits.Sigma.desc fun l : κ b ↦
-    (freeModuleSheaf.{u, u + 1} X.smallEtaleTopology Λ).map (g ⟨b, l⟩))]
+    (CategoryTheory.Sheaf.freeModuleSheaf.{u, u + 1} X.smallEtaleTopology Λ).map (g ⟨b, l⟩))]
   refine Limits.Sigma.hom_ext _ _ fun l ↦ ?_
   rw [Limits.Sigma.ι_comp_desc_assoc, Limits.Sigma.ι_comp_desc_assoc]
   simpa only [biproduct.ι_desc_assoc, Category.assoc] using
     biproduct.ι _ (⟨b, l⟩ : Σ b, κ b) ≫= hh
 
-open Sheaf in
+open Sheaf _root_.Stacks.AlgebraicGeometry.Sheaf in
 /-- **A constructible sheaf of modules is the cokernel of an elementary matrix.** On a
 quasi-compact and quasi-separated scheme `X`, a constructible sheaf of `Λ`-modules is the cokernel
 of a morphism `⨁_s Λ_{V s} ⟶ ⨁_a Λ_{U a}` between finite direct sums of free module sheaves on
@@ -174,9 +174,9 @@ theorem exists_iso_cokernel_elementaryMatrix {X : Scheme.{u}} [CompactSpace X]
     ∃ (ι κ : Type) (_ : Finite ι) (_ : Finite κ) (V : ι → X.Etale) (U : κ → X.Etale)
       (_ : ∀ s, IsAffine (V s).left) (_ : ∀ a, IsAffine (U a).left) (N : ι → κ → ℕ)
       (φ : ∀ s a, Fin (N s a) → (V s ⟶ U a)) (c : ∀ s a, Fin (N s a) → Λ),
-      Nonempty (cokernel (elementaryMatrix X.smallEtaleTopology Λ V U φ c) ≅ F) := by
+      Nonempty (cokernel (CategoryTheory.Sheaf.elementaryMatrix X.smallEtaleTopology Λ V U φ c) ≅ F) := by
   classical
-  let P := freeModuleSheaf.{u, u + 1} X.smallEtaleTopology Λ
+  let P := CategoryTheory.Sheaf.freeModuleSheaf.{u, u + 1} X.smallEtaleTopology Λ
   obtain ⟨n, U, hU, p, hp⟩ := exists_epi_biproduct_freeModuleSheaf Λ F hF
   have hK := (IsConstructibleEtaleModule Λ).prop_kernel p
     (isConstructibleEtaleModule_biproduct_freeModuleSheaf Λ U hU) hF
@@ -189,7 +189,7 @@ theorem exists_iso_cokernel_elementaryMatrix {X : Scheme.{u}} [CompactSpace X]
   let mc : ∀ b a, P.obj (V b) ⟶ P.obj (U a) := fun b a ↦
     biproduct.ι (fun b ↦ (P.obj (V b) : EtaleModules.{u, u + 1} Λ X)) b ≫ m ≫
       biproduct.π (fun a ↦ (P.obj (U a) : EtaleModules.{u, u + 1} Λ X)) a
-  choose S hS hS' using fun b a ↦ freeModuleSheaf_hom_locally X.smallEtaleTopology Λ (mc b a)
+  choose S hS hS' using fun b a ↦ CategoryTheory.Sheaf.freeModuleSheaf_hom_locally X.smallEtaleTopology Λ (mc b a)
   have hSb : ∀ b, (⨅ a, S b a) ∈ X.smallEtaleTopology (V b) := fun b ↦
     Stacks.SheafOfModules.FiniteTypeKernel.iInf_mem _ _ (hS b)
   have hVc : ∀ b, CompactSpace (V b).left := fun b ↦ by
@@ -213,9 +213,9 @@ theorem exists_iso_cokernel_elementaryMatrix {X : Scheme.{u}} [CompactSpace X]
   have hEp : Epi Ep := epi_biproduct_desc_freeModuleSheaf_map Λ gx fun b ↦ by
     rw [ofArrows_mem_smallEtaleTopology_iff, ← (ofArrows_mem_smallEtaleTopology_iff _).1 (hEcov b)]
     exact (eqv b).surjective.iUnion_comp fun i ↦ Set.range ((E b).f i).left
-  have hmat : Ep ≫ m = elementaryMatrix X.smallEtaleTopology Λ W U φ c := by
+  have hmat : Ep ≫ m = CategoryTheory.Sheaf.elementaryMatrix X.smallEtaleTopology Λ W U φ c := by
     refine biproduct.hom_ext' _ _ fun x ↦ biproduct.hom_ext _ _ fun a ↦ ?_
-    simp only [elementaryMatrix, Ep, biproduct.ι_desc_assoc, biproduct.ι_matrix_assoc,
+    simp only [CategoryTheory.Sheaf.elementaryMatrix, Ep, biproduct.ι_desc_assoc, biproduct.ι_matrix_assoc,
       biproduct.lift_π, Category.assoc]
     exact hφ x a
   refine ⟨Σ b, Fin (k b), Fin n, inferInstance, inferInstance, W, U, fun x ↦ hEaff x.1 _, hU, N,
@@ -273,12 +273,12 @@ theorem exists_stage_affine_etale_models {O M : Type} [Finite O] [Finite M]
     have := hB₀e o
     exact isAffine_etale_overPullback D (g o) (B₀ o)
   let e₁ : ∀ o, A o ≅ (Over.pullback (c.π.app (op j))).obj (B₁ o) := fun o ↦
-    (e₀ o).some ≪≫ (LimitStages.limitIso D c (g o) (B₀ o)).symm
-  have hfp : ∀ o, FinitePresentation (B₁ o).hom := fun o ↦ by
+    (e₀ o).some ≪≫ (AlgebraicGeometry.LimitStages.limitIso D c (g o) (B₀ o)).symm
+  have hfp : ∀ o, AlgebraicGeometry.FinitePresentation (B₁ o).hom := fun o ↦ by
     obtain ⟨_, _⟩ := hB₁ o
     exact ⟨inferInstance, inferInstance, inferInstance⟩
   -- models of the morphisms
-  choose k v G hG using fun m ↦ LimitStages.exists_hom_limitIso D c hc (op j) (B₁ (src m))
+  choose k v G hG using fun m ↦ AlgebraicGeometry.LimitStages.exists_hom_limitIso D c hc (op j) (B₁ (src m))
     (B₁ (tgt m)) (hfp _) (hfp _) ((e₁ (src m)).inv ≫ φ m ≫ (e₁ (tgt m)).hom)
   -- a common later stage for the morphisms
   obtain ⟨l, hl⟩ := Finset.exists_le (insert j (Finset.univ.image fun m ↦ (k m).unop))
@@ -288,17 +288,17 @@ theorem exists_stage_affine_etale_models {O M : Type} [Finite O] [Finite M]
   let h₀ : op l ⟶ op j := (homOfLE (hl _ (Finset.mem_insert_self _ _))).op
   have hwv : ∀ m, w m ≫ v m = h₀ := fun _ ↦ rfl
   refine ⟨op l, fun o ↦ (Over.pullback (D.map h₀)).obj (B₁ o),
-    fun o ↦ e₁ o ≪≫ (LimitStages.limitIso D c h₀ (B₁ o)).symm,
-    fun m ↦ LimitStages.transportHom D (v m) (w m) h₀ (hwv m) (G m), fun o ↦ ?_, fun o ↦ ?_,
+    fun o ↦ e₁ o ≪≫ (AlgebraicGeometry.LimitStages.limitIso D c h₀ (B₁ o)).symm,
+    fun m ↦ AlgebraicGeometry.LimitStages.transportHom D (v m) (w m) h₀ (hwv m) (G m), fun o ↦ ?_, fun o ↦ ?_,
     fun m ↦ ?_⟩
   · obtain ⟨_, _⟩ := hB₁ o
     exact (isAffine_etale_overPullback D h₀ (B₁ o)).1
   · obtain ⟨_, _⟩ := hB₁ o
     exact (isAffine_etale_overPullback D h₀ (B₁ o)).2
-  · have key := LimitStages.limitIso_transportHom D c (v m) (w m) h₀ (hwv m)
+  · have key := AlgebraicGeometry.LimitStages.limitIso_transportHom D c (v m) (w m) h₀ (hwv m)
       ((e₁ (src m)).inv ≫ φ m ≫ (e₁ (tgt m)).hom) (G m) (hG m)
-    change φ m ≫ (e₁ (tgt m)).hom ≫ (LimitStages.limitIso D c h₀ (B₁ (tgt m))).inv =
-      ((e₁ (src m)).hom ≫ (LimitStages.limitIso D c h₀ (B₁ (src m))).inv) ≫ _
+    change φ m ≫ (e₁ (tgt m)).hom ≫ (AlgebraicGeometry.LimitStages.limitIso D c h₀ (B₁ (tgt m))).inv =
+      ((e₁ (src m)).hom ≫ (AlgebraicGeometry.LimitStages.limitIso D c h₀ (B₁ (src m))).inv) ≫ _
     rw [(Iso.eq_comp_inv _).2 key.symm]
     simp only [Category.assoc, Iso.inv_hom_id_assoc, Iso.hom_inv_id_assoc]
 
@@ -318,23 +318,23 @@ private theorem nonempty_etaleModuleInverseImage_cokernel_elementaryMatrix_iso {
     (τ : ∀ a, (smallEtaleBaseChange f).obj (U₀ a) ≅ U a)
     (hστ : ∀ s a k, (smallEtaleBaseChange f).map (φ₀ s a k) ≫ (τ a).hom = (σ s).hom ≫ φ s a k) :
     Nonempty ((etaleModuleInverseImage.{u, u + 1} Λ f).obj
-        (cokernel (Sheaf.elementaryMatrix Y.smallEtaleTopology Λ V₀ U₀ φ₀ cf)) ≅
-      cokernel (Sheaf.elementaryMatrix X.smallEtaleTopology Λ V U φ cf)) := by
+        (cokernel (CategoryTheory.Sheaf.elementaryMatrix Y.smallEtaleTopology Λ V₀ U₀ φ₀ cf)) ≅
+      cokernel (CategoryTheory.Sheaf.elementaryMatrix X.smallEtaleTopology Λ V U φ cf)) := by
   classical
   let L := etaleModuleInverseImage.{u, u + 1} Λ f
-  let β := Sheaf.freeModuleSheafCompSheafPullbackIso Y.smallEtaleTopology
+  let β := CategoryTheory.Sheaf.freeModuleSheafCompSheafPullbackIso Y.smallEtaleTopology
     X.smallEtaleTopology (smallEtaleBaseChange f) Λ
-  have hL := Sheaf.map_elementaryMatrix Y.smallEtaleTopology X.smallEtaleTopology
+  have hL := CategoryTheory.Sheaf.map_elementaryMatrix Y.smallEtaleTopology X.smallEtaleTopology
     (smallEtaleBaseChange f) Λ L β
-    (Sheaf.sheafPullback_map_smulEnd _ _ (smallEtaleBaseChange f) Λ) V₀ U₀ φ₀ cf
-  have hnat := Sheaf.elementaryMatrix_naturality (J := X.smallEtaleTopology) (R := Λ)
+    (CategoryTheory.Sheaf.sheafPullback_map_smulEnd _ _ (smallEtaleBaseChange f) Λ) V₀ U₀ φ₀ cf
+  have hnat := CategoryTheory.Sheaf.elementaryMatrix_naturality (J := X.smallEtaleTopology) (R := Λ)
     (fun s ↦ (σ s).hom) (fun a ↦ (τ a).hom)
     (fun s a k ↦ (smallEtaleBaseChange f).map (φ₀ s a k)) φ cf hστ
-  let M₀ := Sheaf.elementaryMatrix Y.smallEtaleTopology Λ V₀ U₀ φ₀ cf
-  let P₀ := Sheaf.freeModuleSheaf.{u, u + 1} Y.smallEtaleTopology Λ
-  let P := Sheaf.freeModuleSheaf.{u, u + 1} X.smallEtaleTopology Λ
-  let M := Sheaf.elementaryMatrix X.smallEtaleTopology Λ V U φ cf
-  let M' := Sheaf.elementaryMatrix X.smallEtaleTopology Λ
+  let M₀ := CategoryTheory.Sheaf.elementaryMatrix Y.smallEtaleTopology Λ V₀ U₀ φ₀ cf
+  let P₀ := CategoryTheory.Sheaf.freeModuleSheaf.{u, u + 1} Y.smallEtaleTopology Λ
+  let P := CategoryTheory.Sheaf.freeModuleSheaf.{u, u + 1} X.smallEtaleTopology Λ
+  let M := CategoryTheory.Sheaf.elementaryMatrix X.smallEtaleTopology Λ V U φ cf
+  let M' := CategoryTheory.Sheaf.elementaryMatrix X.smallEtaleTopology Λ
     (fun s ↦ (smallEtaleBaseChange f).obj (V₀ s)) (fun a ↦ (smallEtaleBaseChange f).obj (U₀ a))
     (fun s a k ↦ (smallEtaleBaseChange f).map (φ₀ s a k)) cf
   let mS := L.mapBiproduct (fun s ↦ P₀.obj (V₀ s))
@@ -403,7 +403,7 @@ theorem exists_isConstructibleEtaleModule_etaleModuleInverseImage_iso
   let U₀ : κ → (D.obj i).Etale := fun a ↦ MorphismProperty.Over.mk ⊤ (B (Sum.inr a)).hom (hBe _)
   let φ₀ : ∀ s a, Fin (N s a) → (V₀ s ⟶ U₀ a) := fun s a k ↦
     MorphismProperty.Over.homMk (ψ ⟨s, a, k⟩).left (Over.w (ψ ⟨s, a, k⟩)) trivial
-  let M₀ := Sheaf.elementaryMatrix (D.obj i).smallEtaleTopology Λ V₀ U₀ φ₀ cf
+  let M₀ := CategoryTheory.Sheaf.elementaryMatrix (D.obj i).smallEtaleTopology Λ V₀ U₀ φ₀ cf
   refine ⟨i, cokernel M₀, ?_, ?_⟩
   · exact (IsConstructibleEtaleModule Λ).prop_cokernel _
       (isConstructibleEtaleModule_biproduct_freeModuleSheaf Λ V₀ fun _ ↦ hBa _)

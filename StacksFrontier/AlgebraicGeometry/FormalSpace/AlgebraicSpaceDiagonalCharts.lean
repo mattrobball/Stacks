@@ -71,15 +71,17 @@ itself, and that statement is not proved here; what is proved is one of its thre
 * [Stacks Project, Tag 03XY](https://stacks.math.columbia.edu/tag/03XY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The fibre product of two scheme-valued points of an fppf sheaf whose diagonal is representable
 by algebraic spaces is an algebraic space (Stacks 03XY applied to the diagonal). -/
@@ -87,16 +89,16 @@ private theorem isAlgebraicSpaceULift_pullback_of_isRepresentableByAlgebraicSpac
     {Z : FppfSheaf B S hS}
     (hZ : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS (diag Z.obj))
     {a b : BigFppfOver B S hS}
-    (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj a ⟶ Z)
-    (h : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj b ⟶ Z) :
-    Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback g h).obj := by
+    (g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj a ⟶ Z)
+    (h : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj b ⟶ Z) :
+    Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback g h).obj := by
   classical
   let : HasBinaryProducts (BigFppfOver B S hS) :=
     hasBinaryProducts_of_hasTerminal_and_pullbacks _
   let J := BigFppfOver.topology B S hS
   let K := sheafToPresheaf J (Type (u + 1))
   let : J.Subcanonical := bigFppfOver_subcanonical B S hS
-  let gl : Sheaf.sheafifiedYoneda J ⋙ K ≅ uliftYoneda.{u + 1} := sheafifiedYonedaPresheafIso B S hS
+  let gl : CategoryTheory.Sheaf.sheafifiedYoneda J ⋙ K ≅ uliftYoneda.{u + 1} := sheafifiedYonedaPresheafIso B S hS
   let ξa : uliftYoneda.{u + 1}.obj a ⟶ Z.obj := gl.inv.app a ≫ K.map g
   let ξb : uliftYoneda.{u + 1}.obj b ⟶ Z.obj := gl.inv.app b ≫ K.map h
   have hprod : Space.IsAlgebraicSpaceULift.{u + 1} B S hS
@@ -108,11 +110,11 @@ private theorem isAlgebraicSpaceULift_pullback_of_isRepresentableByAlgebraicSpac
       (prod.lift (pullback.fst ξa ξb) (pullback.snd ξa ξb)) (diag Z.obj)
       (prod.map ξa ξb) :=
     Stacks.Spaces.isPullback_diag_prodMap (IsPullback.of_hasPullback ξa ξb)
-  have halg1 : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback ξa ξb) :=
+  have halg1 : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback ξa ξb) :=
     Space.isAlgebraicSpaceULift_of_iso B S hS hdsq.flip.isoPullback.symm
       (Space.isAlgebraicSpaceULift_pullback_of_isRepresentableULift B S hS
         (diag Z.obj) (prod.map ξa ξb) hZ hprod)
-  have hc : ∀ {c} (k : (Sheaf.sheafifiedYoneda J).obj c ⟶ Z),
+  have hc : ∀ {c} (k : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj c ⟶ Z),
       gl.hom.app c ≫ gl.inv.app c ≫ K.map k = K.map k := fun k => gl.hom_inv_id_app_assoc _ _
   have hKsq : IsPullback (K.map (pullback.fst g h) ≫ gl.hom.app a)
       (K.map (pullback.snd g h) ≫ gl.hom.app b) ξa ξb :=
@@ -139,17 +141,17 @@ theorem hasChartedRelativeProducts_of_isRepresentableByAlgebraicSpacesULift_diag
   let : HasBinaryProducts (BigFppfOver B S hS) :=
     hasBinaryProducts_of_hasTerminal_and_pullbacks _
   let J := BigFppfOver.topology B S hS
-  let F := Sheaf.sheafifiedYoneda J
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda J
   let K := sheafToPresheaf J (Type (u + 1))
   let : J.Subcanonical := bigFppfOver_subcanonical B S hS
-  let : F.Full := (Sheaf.fullyFaithfulSheafifiedYoneda J).full
-  let : F.Faithful := (Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
+  let : F.Full := (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).full
+  let : F.Faithful := (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
   let gl : F ⋙ K ≅ uliftYoneda.{u + 1} := sheafifiedYonedaPresheafIso B S hS
   intro a b g h
   have halg := isAlgebraicSpaceULift_pullback_of_isRepresentableByAlgebraicSpacesULift_diag
     B S hS hZ g h
-  obtain ⟨c, α, hα⟩ := exists_epi_uliftYoneda_of_isAlgebraicSpaceULift B S hS (pullback g h) halg
-  let ee : J.uliftYoneda.{u + 1} ≅ F := Sheaf.uliftYonedaIsoSheafifiedYoneda J
+  obtain ⟨c, α, hα⟩ := exists_epi_uliftYoneda_of_isAlgebraicSpaceULift B S hS (Limits.pullback g h) halg
+  let ee : J.uliftYoneda.{u + 1} ≅ F := CategoryTheory.Sheaf.uliftYonedaIsoSheafifiedYoneda J
   refine ⟨c, (ee.app c).inv ≫ α, inferInstance, ?_⟩
   have hφ : uliftYoneda.{u + 1}.relativelyRepresentable
       (gl.inv.app c ≫ K.map ((ee.app c).inv ≫ α)) :=
@@ -176,7 +178,7 @@ theorem satisfiesSetTheoreticCondition_pullback_of_representableDiagonal
     (hXrep : HasRepresentableRelativeProducts B S hS X)
     (hYset : SatisfiesSetTheoreticCondition B S hS Y)
     (hYrep : HasRepresentableRelativeProducts B S hS Y) :
-    SatisfiesSetTheoreticCondition B S hS (pullback p q) :=
+    SatisfiesSetTheoreticCondition B S hS (Limits.pullback p q) :=
   satisfiesSetTheoreticCondition_pullback_of_hasChartedRelativeProducts B S hS p q
     (hasChartedRelativeProducts_of_isRepresentableByAlgebraicSpacesULift_diag B S hS hZ)
     hXset hXrep hYset hYrep
@@ -184,3 +186,4 @@ theorem satisfiesSetTheoreticCondition_pullback_of_representableDiagonal
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

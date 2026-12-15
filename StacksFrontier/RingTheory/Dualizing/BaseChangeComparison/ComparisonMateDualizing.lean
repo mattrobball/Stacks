@@ -44,9 +44,10 @@ computation about a particular packaging of it.
 * [Stacks Project, Tag 0E2A](https://stacks.math.columbia.edu/tag/0E2A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 open CochainComplex.DerivedExtensionScalars
 open scoped ChangeOfRings
 
@@ -127,3 +128,4 @@ theorem unit_comp_restrictionBaseChangeIsoGeneral_inv
 end Dualizing
 
 end
+end Stacks

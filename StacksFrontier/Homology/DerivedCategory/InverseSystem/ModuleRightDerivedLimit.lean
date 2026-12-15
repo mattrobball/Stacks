@@ -55,11 +55,12 @@ is `DerivedCategory.isDerivedLimit_homology_shortExact`.
 * [Stacks Project, Tag 0CQE](https://stacks.math.columbia.edu/tag/0CQE)
 * [Stacks Project, Tag 08TC](https://stacks.math.columbia.edu/tag/08TC)
 -/
+namespace Stacks
 section
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits DerivedCategory
+open _root_.CategoryTheory Limits _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory
 
 namespace ModuleRightDerivedLimit
 
@@ -120,7 +121,7 @@ section
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits DerivedCategory Pretriangulated
+open _root_.CategoryTheory Limits _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory Pretriangulated
 
 namespace ModuleRightDerivedLimit
 
@@ -289,7 +290,7 @@ public lemma isDerivedLimit_of_fan
     (hg : ∀ n : ℕ, g ≫ p n = p n - p (n + 1) ≫
       F.map (homOfLE (Nat.le_succ n)).op) :
     ∃ _ : HasProduct fun n : ℕ => F.obj (Opposite.op n),
-      Pretriangulated.IsDerivedLimit F Y := by
+      CategoryTheory.Pretriangulated.IsDerivedLimit F Y := by
   let : HasProduct fun n : ℕ => F.obj (Opposite.op n) := ⟨_, hp⟩
   let a := hp.conePointUniqueUpToIso (productIsProduct _)
   have ha (n : ℕ) : a.hom ≫ Pi.π _ n = p n :=
@@ -406,7 +407,7 @@ public theorem rightDerivedInverseLimit_isDerivedLimit
             (HomotopyCategory.quasiIso (PresheafOfModules.{v} A) (ComplexShape.up ℤ)) →
         ∀ K : DerivedCategory (PresheafOfModules.{v} A),
           ∃ _ : HasProduct fun n : ℕ => (derivedModuleDiagram A K).obj (Opposite.op n),
-            Pretriangulated.IsDerivedLimit (derivedModuleDiagram A K) (RF.obj K) := by
+            CategoryTheory.Pretriangulated.IsDerivedLimit (derivedModuleDiagram A K) (RF.obj K) := by
   intro B F hF
   let := hF
   intro RF α hRF K
@@ -468,7 +469,7 @@ section
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits DerivedCategory
+open _root_.CategoryTheory Limits _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory
 
 namespace ModuleRightDerivedLimit
 
@@ -689,7 +690,7 @@ public theorem inverseLimit_hasRightDerivedFunctor_and_homology_shortExact
     homologyOneIsoCokernel L ((hL 2 (by omega) (by omega)).eq_of_tgt _ _) ≪≫
       cokernel.mapIso (L.d 0 1) (δH (p - 1)) e₀ e₁ hdL'
   let eLim : F.obj (M p) ≅ kernel (δH p) :=
-    (inverseSystemLimitKernelForkIsLimit (MH p)).conePointUniqueUpToIso (limit.isLimit _)
+    (CategoryTheory.Limits.inverseSystemLimitKernelForkIsLimit (MH p)).conePointUniqueUpToIso (limit.isLimit _)
   have heLim : eLim.hom ≫ kernel.ι (δH p) = Pi.lift fun n : ℕ => limit.π (MH p) (Opposite.op n) :=
     IsLimit.conePointUniqueUpToIso_hom_comp _ _ WalkingParallelPair.zero
   refine ⟨eH (p - 1), eH p, eP (p - 1), eP p, hP (p - 1), hP p,
@@ -746,3 +747,4 @@ end ModuleRightDerivedLimit
 end
 
 end
+end Stacks

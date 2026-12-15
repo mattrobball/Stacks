@@ -34,7 +34,8 @@ and the action is free.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 
 namespace CategoryTheory
@@ -49,10 +50,11 @@ theorem comp_comp_eq_of_squares_paste {C : Type*} [Category C] {a b c d a' e e' 
 end CategoryTheory
 
 namespace AlgebraicGeometry.Stack.EtaleSmoothLift
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS} {ι : 𝒳 ⟶ 𝒳'} {hι : IsThickening ι}
   {W : AlgebraicSpaces B S hS}
   {x : (algebraicSpaceStackFunctor B S hS).obj W ⟶ 𝒳}
@@ -132,7 +134,7 @@ abbrev postcompParamEdge (θ : LiftsActingGroup hι₁ η) : RestrictedParam hι
 `postcompParam hι₁ m θ` over the edge `f₀ ∘ Δ_η`, up to the equality of the two edges. -/
 theorem heq_postcompParamEdge (θ : LiftsActingGroup hι₁ η) :
     HEq (postcompParamEdge hι₁ m θ) (postcompParam hι₁ m θ) :=
-  heq_eqToHom_comp _ _
+  CategoryTheory.heq_eqToHom_comp _ _
 
 /-- A section `c` of `p'_ξ` over `f'`, restricting to the edge `Δ_ξ ∘ f` on `V`, moved by a
 parameter over that edge (the action of Stacks 0CK6). -/
@@ -312,3 +314,4 @@ theorem readParam_comp_eq (τ' : Hom η' η') (τ : Hom η η) (hτ' : τ'.base 
     (Equiv.symm_apply_apply _ _)
 
 end AlgebraicGeometry.Stack.EtaleSmoothLift
+end Stacks

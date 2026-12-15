@@ -30,17 +30,19 @@ sequence with flat third term is short exact
 * [Stacks Project, Tag 0G6R](https://stacks.math.columbia.edu/tag/0G6R)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.preservesZeroMorphisms_modulePullback
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 attribute [local instance] preservesZeroMorphisms_modulePullback
 
@@ -61,3 +63,4 @@ theorem shortExact_map_modulePullback_of_isFiniteLocallyFreeOfRank (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

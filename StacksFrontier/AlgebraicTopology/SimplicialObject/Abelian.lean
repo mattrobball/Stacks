@@ -78,13 +78,16 @@ canonical morphisms, is its colimit: `V = colim_n i_{n!} sk_n V`.
 * [Stacks, Tag 0193](https://stacks.math.columbia.edu/tag/0193)
 -/
 
+namespace Stacks
 universe w' w v u v' u'
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 namespace ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
-variable {J : Type u} [Category.{v} J] {A : Type u'} [Category.{v'} A] [Abelian A]
+variable {J : Type u} [CategoryTheory.Category.{v} J] {A : Type u'} [CategoryTheory.Category.{v'} A] [CategoryTheory.Abelian A]
 
 /-- **Stacks 018Z (4)**.
 A short complex `S` of functors `J ⥤ A`, with `A` an abelian category, is exact if and only if
@@ -93,13 +96,13 @@ evaluating it at each object `j` of `J` gives an exact short complex of `A`. For
 objects of `A` is exact if and only if it is exact in each degree. -/
 @[stacks 018Z "(4): a sequence of (co)simplicial objects of an abelian category is exact if and
   only if it is exact in each degree, stated for functors `J ⥤ A` from any category `J`"]
-public theorem exact_iff_exact_map_evaluation (S : ShortComplex (J ⥤ A)) :
-    S.Exact ↔ ∀ j : J, (S.map ((evaluation J A).obj j)).Exact :=
+public theorem exact_iff_exact_map_evaluation (S : CategoryTheory.ShortComplex (J ⥤ A)) :
+    S.Exact ↔ ∀ j : J, (S.map ((CategoryTheory.evaluation J A).obj j)).Exact :=
   jointlyReflectIsomorphisms_evaluation.exact_iff S
 
 end ShortComplex
 
-variable {A : Type u'} [Category.{v'} A] [Abelian A]
+variable {A : Type u'} [CategoryTheory.Category.{v'} A] [CategoryTheory.Abelian A]
 
 add_to_stacks 018Z "(1): the categories `SimplicialObject A` and `CosimplicialObject A` of
   simplicial and cosimplicial objects of an abelian category `A` are abelian; they are the functor
@@ -107,55 +110,58 @@ add_to_stacks 018Z "(1): the categories `SimplicialObject A` and `CosimplicialOb
   abelian." CategoryTheory.Abelian.functorCategoryAbelian
 
 namespace SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
 /-- **Stacks 018Z (2)**, simplicial objects.
 A morphism `f : X ⟶ Y` of simplicial objects of an abelian category is a monomorphism if and only
 if each component `f_n : X_n ⟶ Y_n` is a monomorphism. -/
 @[stacks 018Z "(2) for simplicial objects: a morphism is a monomorphism if and only if it is a
   monomorphism in each degree"]
-public theorem mono_iff_mono_app {X Y : SimplicialObject A} (f : X ⟶ Y) :
-    Mono f ↔ ∀ n : ℕ, Mono (f.app (Opposite.op (SimplexCategory.mk n))) :=
-  (NatTrans.mono_iff_mono_app f).trans ⟨fun h _ => h _, fun h k => h k.unop.len⟩
+public theorem mono_iff_mono_app {X Y : CategoryTheory.SimplicialObject A} (f : X ⟶ Y) :
+    CategoryTheory.Mono f ↔ ∀ n : ℕ, CategoryTheory.Mono (f.app (Opposite.op (SimplexCategory.mk n))) :=
+  (CategoryTheory.NatTrans.mono_iff_mono_app f).trans ⟨fun h _ => h _, fun h k => h k.unop.len⟩
 
 /-- **Stacks 018Z (3)**, simplicial objects.
 A morphism `f : X ⟶ Y` of simplicial objects of an abelian category is an epimorphism if and only
 if each component `f_n : X_n ⟶ Y_n` is an epimorphism. -/
 @[stacks 018Z "(3) for simplicial objects: a morphism is an epimorphism if and only if it is an
   epimorphism in each degree"]
-public theorem epi_iff_epi_app {X Y : SimplicialObject A} (f : X ⟶ Y) :
-    Epi f ↔ ∀ n : ℕ, Epi (f.app (Opposite.op (SimplexCategory.mk n))) :=
-  (NatTrans.epi_iff_epi_app f).trans ⟨fun h _ => h _, fun h k => h k.unop.len⟩
+public theorem epi_iff_epi_app {X Y : CategoryTheory.SimplicialObject A} (f : X ⟶ Y) :
+    CategoryTheory.Epi f ↔ ∀ n : ℕ, CategoryTheory.Epi (f.app (Opposite.op (SimplexCategory.mk n))) :=
+  (CategoryTheory.NatTrans.epi_iff_epi_app f).trans ⟨fun h _ => h _, fun h k => h k.unop.len⟩
 
 end SimplicialObject
 
 namespace CosimplicialObject
+open scoped _root_.CategoryTheory.CosimplicialObject
 
 /-- **Stacks 018Z (2)**, cosimplicial objects.
 A morphism `f : X ⟶ Y` of cosimplicial objects of an abelian category is a monomorphism if and
 only if each component `f_n : X_n ⟶ Y_n` is a monomorphism. -/
 @[stacks 018Z "(2) for cosimplicial objects: a morphism is a monomorphism if and only if it is a
   monomorphism in each degree"]
-public theorem mono_iff_mono_app {X Y : CosimplicialObject A} (f : X ⟶ Y) :
-    Mono f ↔ ∀ n : ℕ, Mono (f.app (SimplexCategory.mk n)) :=
-  (NatTrans.mono_iff_mono_app f).trans ⟨fun h _ => h _, fun h k => h k.len⟩
+public theorem mono_iff_mono_app {X Y : CategoryTheory.CosimplicialObject A} (f : X ⟶ Y) :
+    CategoryTheory.Mono f ↔ ∀ n : ℕ, CategoryTheory.Mono (f.app (SimplexCategory.mk n)) :=
+  (CategoryTheory.NatTrans.mono_iff_mono_app f).trans ⟨fun h _ => h _, fun h k => h k.len⟩
 
 /-- **Stacks 018Z (3)**, cosimplicial objects.
 A morphism `f : X ⟶ Y` of cosimplicial objects of an abelian category is an epimorphism if and
 only if each component `f_n : X_n ⟶ Y_n` is an epimorphism. -/
 @[stacks 018Z "(3) for cosimplicial objects: a morphism is an epimorphism if and only if it is an
   epimorphism in each degree"]
-public theorem epi_iff_epi_app {X Y : CosimplicialObject A} (f : X ⟶ Y) :
-    Epi f ↔ ∀ n : ℕ, Epi (f.app (SimplexCategory.mk n)) :=
-  (NatTrans.epi_iff_epi_app f).trans ⟨fun h _ => h _, fun h k => h k.len⟩
+public theorem epi_iff_epi_app {X Y : CategoryTheory.CosimplicialObject A} (f : X ⟶ Y) :
+    CategoryTheory.Epi f ↔ ∀ n : ℕ, CategoryTheory.Epi (f.app (SimplexCategory.mk n)) :=
+  (CategoryTheory.NatTrans.epi_iff_epi_app f).trans ⟨fun h _ => h _, fun h k => h k.len⟩
 
 end CosimplicialObject
 
 end CategoryTheory
 
 namespace CategoryTheory.SimplicialObject.Truncated
+open scoped _root_.CategoryTheory _root_.CategoryTheory.SimplicialObject _root_.CategoryTheory.SimplicialObject.Truncated
 
-open Opposite Simplicial Limits
-open scoped SimplexCategory.Truncated CategoryTheory.SimplicialObject.Truncated
+open Opposite Simplicial _root_.CategoryTheory.Limits
+open scoped SimplexCategory.Truncated CategoryTheory.SimplicialObject.Truncated _root_.CategoryTheory.SimplicialObject.Truncated
 
 section TruncatedSimplexCategory
 
@@ -195,13 +201,13 @@ identity. -/
 private lemma eq_id_of_bijective {X : SimplexCategory.Truncated k} (φ : X ⟶ X)
     (hφ : Function.Bijective φ.hom.toOrderHom) : φ = 𝟙 X :=
   have := SimplexCategory.isIso_of_bijective hφ
-  ObjectProperty.hom_ext _ (SimplexCategory.eq_id_of_isIso _)
+  CategoryTheory.ObjectProperty.hom_ext _ (SimplexCategory.eq_id_of_isIso _)
 
 end TruncatedSimplexCategory
 
 section HomExt
 
-variable {C : Type u} [Category.{v} C] {k : ℕ} {U V : SimplicialObject.Truncated C k}
+variable {C : Type u} [CategoryTheory.Category.{v} C] {k : ℕ} {U V : CategoryTheory.SimplicialObject.Truncated C k}
 
 /-- Two morphisms of `k`-truncated simplicial objects with the same top component agree, as soon as
 the hom-sets in the degrees `< k` are trivial. -/
@@ -218,8 +224,8 @@ end HomExt
 
 section TopDegree
 
-variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] {k : ℕ}
-  {U V : SimplicialObject.Truncated C k}
+variable {C : Type u} [CategoryTheory.Category.{v} C] [HasZeroMorphisms C] {k : ℕ}
+  {U V : CategoryTheory.SimplicialObject.Truncated C k}
 
 /-- An operator that factors through an object of length `< k` acts by zero on a `k`-truncated
 simplicial object concentrated in degree `k`. -/
@@ -227,7 +233,7 @@ private lemma map_op_eq_zero_of_factorization
     (hU : ∀ (m : ℕ) (hm : m < k), IsZero (U _⦋m,hm.le⦌ₖ))
     {X Y M : SimplexCategory.Truncated k} (hM : M.obj.len < k)
     {φ : X ⟶ Y} {a : X ⟶ M} {b : M ⟶ Y} (h : φ = a ≫ b) : U.map φ.op = 0 := by
-  rw [h, op_comp, U.map_comp, (hU M.obj.len hM).eq_zero_of_tgt (U.map b.op), zero_comp]
+  rw [h, CategoryTheory.op_comp, U.map_comp, (hU M.obj.len hM).eq_zero_of_tgt (U.map b.op), zero_comp]
 
 /-- A `k`-truncated simplicial object concentrated in degree `k` kills every operator that is not
 bijective: such an operator factors through an object of length `< k`, namely through its own
@@ -248,16 +254,16 @@ private lemma map_op_eq_zero_of_not_bijective
   obtain ⟨i, θ, hθ⟩ := SimplexCategory.eq_comp_δ_of_not_surjective (n := j) φ.hom
     (fun h => hφ (Finite.surjective_iff_bijective.mp h))
   exact map_op_eq_zero_of_factorization hU (M := ⟨SimplexCategory.mk j, by simp⟩) (by simp)
-    (a := ObjectProperty.homMk θ) (b := ObjectProperty.homMk (SimplexCategory.δ i))
-    (ObjectProperty.hom_ext _ hθ)
+    (a := CategoryTheory.ObjectProperty.homMk θ) (b := CategoryTheory.ObjectProperty.homMk (SimplexCategory.δ i))
+    (CategoryTheory.ObjectProperty.hom_ext _ hθ)
 
 /-- The components of the extension of a morphism `f` between the degree `k` terms of two
 `k`-truncated simplicial objects: `f` in degree `k`, and zero in the degrees `< k`. -/
 private def appTop (f : U _⦋k⦌ₖ ⟶ V _⦋k⦌ₖ) (X : (SimplexCategory.Truncated k)ᵒᵖ) :
     U.obj X ⟶ V.obj X :=
   if h : X.unop.obj.len = k then
-    eqToHom (congrArg U.obj (eq_op_top_of_len h)) ≫ f ≫
-      eqToHom (congrArg V.obj (eq_op_top_of_len h).symm)
+    CategoryTheory.eqToHom (congrArg U.obj (eq_op_top_of_len h)) ≫ f ≫
+      CategoryTheory.eqToHom (congrArg V.obj (eq_op_top_of_len h).symm)
   else 0
 
 private lemma appTop_top (f : U _⦋k⦌ₖ ⟶ V _⦋k⦌ₖ) : appTop f (op ⦋k⦌ₖ) = f := by
@@ -316,7 +322,7 @@ end TopDegree
 
 section HomSets
 
-variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [HasZeroMorphisms C]
 
 /-- Statement (1) of [Stacks, Tag 0190], with the vanishing conditions stated over all
 non-surjective (resp. non-injective) operators; the whole lemma is
@@ -330,8 +336,8 @@ Let `U` be a `k`-truncated simplicial object of `C` with `U_i = 0` for `i < k`, 
 * a morphism `V ⟶ U` is determined by its top component `V_k ⟶ A`, and a morphism `f : V_k ⟶ A`
   is the top component of one if and only if `V(ψ) ≫ f = 0` for every non-injective
   `ψ : ⦋k⦌ ⟶ ⦋m⦌`, i.e. if and only if `f ∘ s^{k-1}_i = 0` for `i = 0, …, k - 1`. -/
-public theorem app_top_injective_and_exists_iff {k : ℕ} {U : SimplicialObject.Truncated C k}
-    (hU : ∀ (m : ℕ) (hm : m < k), IsZero (U _⦋m,hm.le⦌ₖ)) (V : SimplicialObject.Truncated C k) :
+public theorem app_top_injective_and_exists_iff {k : ℕ} {U : CategoryTheory.SimplicialObject.Truncated C k}
+    (hU : ∀ (m : ℕ) (hm : m < k), IsZero (U _⦋m,hm.le⦌ₖ)) (V : CategoryTheory.SimplicialObject.Truncated C k) :
     (Function.Injective (fun g : U ⟶ V => g.app (op ⦋k⦌ₖ)) ∧
       ∀ f : U _⦋k⦌ₖ ⟶ V _⦋k⦌ₖ, (∃ g : U ⟶ V, g.app (op ⦋k⦌ₖ) = f) ↔
         ∀ (m : SimplexCategory.Truncated k) (φ : m ⟶ ⦋k⦌ₖ),
@@ -355,66 +361,67 @@ end HomSets
 end CategoryTheory.SimplicialObject.Truncated
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory _root_.CategoryTheory.SimplicialObject
 
-open CategoryTheory.Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 section Formal
 
-variable {C : Type u} [Category.{v} C]
+variable {C : Type u} [CategoryTheory.Category.{v} C]
 
 /-- A cocone over a filtered diagram whose structure morphisms are isomorphisms from some index
 on is a colimit cocone. -/
-private noncomputable def isColimitOfIsIsoIotaApp {J : Type w} [Category.{w'} J] [IsFiltered J]
-    {F : J ⥤ C} (c : Cocone F) (i₀ : J) (h : ∀ ⦃j : J⦄, (i₀ ⟶ j) → IsIso (c.ι.app j)) :
+private noncomputable def isColimitOfIsIsoIotaApp {J : Type w} [CategoryTheory.Category.{w'} J] [CategoryTheory.IsFiltered J]
+    {F : J ⥤ C} (c : Cocone F) (i₀ : J) (h : ∀ ⦃j : J⦄, (i₀ ⟶ j) → CategoryTheory.IsIso (c.ι.app j)) :
     IsColimit c :=
   have h₀ := h (𝟙 i₀)
   have : F.IsEventuallyConstantFrom i₀ := fun {j} f => by
-    have : IsIso (F.map f ≫ c.ι.app j) := by rw [c.w]; exact h₀
+    have : CategoryTheory.IsIso (F.map f ≫ c.ι.app j) := by rw [c.w]; exact h₀
     have := h f
-    exact IsIso.of_isIso_comp_right (F.map f) (c.ι.app j)
+    exact CategoryTheory.IsIso.of_isIso_comp_right (F.map f) (c.ι.app j)
   this.isColimitOfIsIso c
 
 end Formal
 
 section Skeleta
 
-variable {C : Type u} [Category.{v} C]
+variable {C : Type u} [CategoryTheory.Category.{v} C]
 
 /-- For `m ≤ n` the counit `i_{n!} sk_n V ⟶ V` becomes an isomorphism after `m`-truncation. -/
 private theorem isIso_truncation_map_skAdj_counit_app [HasFiniteColimits C]
-    (V : SimplicialObject C) {m n : ℕ} (hmn : m ≤ n) :
-    IsIso ((truncation (C := C) m).map ((skAdj n).counit.app V)) :=
+    (V : CategoryTheory.SimplicialObject C) {m n : ℕ} (hmn : m ≤ n) :
+    CategoryTheory.IsIso ((CategoryTheory.SimplicialObject.truncation (C := C) m).map ((CategoryTheory.SimplicialObject.skAdj n).counit.app V)) :=
   have (k : (SimplexCategory.Truncated m)ᵒᵖ) :
-      IsIso (((truncation (C := C) m).map ((skAdj n).counit.app V)).app k) :=
+      CategoryTheory.IsIso (((CategoryTheory.SimplicialObject.truncation (C := C) m).map ((CategoryTheory.SimplicialObject.skAdj n).counit.app V)).app k) :=
     isIso_skAdj_counit_app_app V _ (k.unop.property.trans hmn)
-  NatIso.isIso_of_isIso_app _
+  CategoryTheory.NatIso.isIso_of_isIso_app _
 
 /-- For `m ≤ n` the `m`-skeleton of `V` maps to its `n`-skeleton over `V`: there is a morphism
 `i_{m!} sk_m V ⟶ i_{n!} sk_n V` whose composite with the counit `i_{n!} sk_n V ⟶ V` is the
 counit `i_{m!} sk_m V ⟶ V`. -/
-private theorem exists_hom_sk_of_le [HasFiniteColimits C] (V : SimplicialObject C) {m n : ℕ}
+private theorem exists_hom_sk_of_le [HasFiniteColimits C] (V : CategoryTheory.SimplicialObject C) {m n : ℕ}
     (hmn : m ≤ n) :
-    ∃ g : (sk m).obj V ⟶ (sk n).obj V,
-      g ≫ (skAdj n).counit.app V = (skAdj m).counit.app V :=
+    ∃ g : (CategoryTheory.SimplicialObject.sk m).obj V ⟶ (CategoryTheory.SimplicialObject.sk n).obj V,
+      g ≫ (CategoryTheory.SimplicialObject.skAdj n).counit.app V = (CategoryTheory.SimplicialObject.skAdj m).counit.app V :=
   have := isIso_truncation_map_skAdj_counit_app V hmn
-  ⟨(Truncated.sk m).map (inv ((truncation m).map ((skAdj n).counit.app V))) ≫
-      (skAdj m).counit.app ((sk n).obj V), by
-    rw [Category.assoc, ← (skAdj (C := C) m).counit_naturality ((skAdj n).counit.app V),
-      ← Functor.map_comp_assoc, IsIso.inv_hom_id]
+  ⟨(CategoryTheory.SimplicialObject.Truncated.sk m).map (CategoryTheory.inv ((CategoryTheory.SimplicialObject.truncation m).map ((CategoryTheory.SimplicialObject.skAdj n).counit.app V))) ≫
+      (CategoryTheory.SimplicialObject.skAdj m).counit.app ((CategoryTheory.SimplicialObject.sk n).obj V), by
+    rw [CategoryTheory.Category.assoc, ← (CategoryTheory.SimplicialObject.skAdj (C := C) m).counit_naturality ((CategoryTheory.SimplicialObject.skAdj n).counit.app V),
+      ← CategoryTheory.Functor.map_comp_assoc, CategoryTheory.IsIso.inv_hom_id]
     simp⟩
 
 end Skeleta
 
 section Abelian
 
-variable {A : Type u} [Category.{v} A] [Abelian A]
+variable {A : Type u} [CategoryTheory.Category.{v} A] [CategoryTheory.Abelian A]
 
 /-- The counit `i_{n!} sk_n V ⟶ V` is a monomorphism. -/
-private theorem mono_skAdj_counit_app (V : SimplicialObject A) (n : ℕ) :
-    Mono ((skAdj n).counit.app V) :=
-  have (k : SimplexCategoryᵒᵖ) : Mono (((skAdj n).counit.app V).app k) :=
+private theorem mono_skAdj_counit_app (V : CategoryTheory.SimplicialObject A) (n : ℕ) :
+    CategoryTheory.Mono ((CategoryTheory.SimplicialObject.skAdj n).counit.app V) :=
+  have (k : SimplexCategoryᵒᵖ) : CategoryTheory.Mono (((CategoryTheory.SimplicialObject.skAdj n).counit.app V).app k) :=
     (isLeast_subobject_mk_skAdj_counit_app V n k.unop.len).choose
-  NatTrans.mono_of_mono_app _
+  CategoryTheory.NatTrans.mono_of_mono_app _
 
 /-- **Stacks 0193**.
 Let `V` be a simplicial object of an abelian category `A`. Then there are monomorphisms
@@ -422,22 +429,23 @@ Let `V` be a simplicial object of an abelian category `A`. Then there are monomo
 equipped with the canonical morphisms `i_{n!} sk_n V ⟶ V` (the counits of `i_{n!} ⊣ sk_n`), is the
 colimit of the resulting sequence: `V = colim_n i_{n!} sk_n V`. -/
 @[stacks 0193]
-public theorem exists_mono_isColimit_sk (V : SimplicialObject A) :
-    ∃ (f : (n : ℕ) → (sk n).obj V ⟶ (sk (n + 1)).obj V)
-      (ι : Functor.ofSequence (X := fun n ↦ (sk n).obj V) f ⟶ (Functor.const ℕ).obj V),
-      (∀ n, Mono (f n)) ∧ (∀ n, ι.app n = (skAdj n).counit.app V) ∧
+public theorem exists_mono_isColimit_sk (V : CategoryTheory.SimplicialObject A) :
+    ∃ (f : (n : ℕ) → (CategoryTheory.SimplicialObject.sk n).obj V ⟶ (CategoryTheory.SimplicialObject.sk (n + 1)).obj V)
+      (ι : CategoryTheory.Functor.ofSequence (X := fun n ↦ (CategoryTheory.SimplicialObject.sk n).obj V) f ⟶ (CategoryTheory.Functor.const ℕ).obj V),
+      (∀ n, CategoryTheory.Mono (f n)) ∧ (∀ n, ι.app n = (CategoryTheory.SimplicialObject.skAdj n).counit.app V) ∧
         Nonempty (IsColimit (Cocone.mk V ι)) := by
   choose f hf using fun n => exists_hom_sk_of_le V (Nat.le_add_right n 1)
-  refine ⟨f, NatTrans.ofSequence (fun n => (skAdj n).counit.app V) (fun n => ?_),
+  refine ⟨f, CategoryTheory.NatTrans.ofSequence (fun n => (CategoryTheory.SimplicialObject.skAdj n).counit.app V) (fun n => ?_),
     fun n => ?_, fun n => rfl, ⟨?_⟩⟩
-  · simp only [Functor.ofSequence_map_homOfLE_succ, Functor.const_obj_map]
-    exact (hf n).trans (Category.comp_id _).symm
+  · simp only [CategoryTheory.Functor.ofSequence_map_homOfLE_succ, CategoryTheory.Functor.const_obj_map]
+    exact (hf n).trans (CategoryTheory.Category.comp_id _).symm
   · have := mono_skAdj_counit_app V n
-    exact mono_of_mono_fac (hf n)
+    exact CategoryTheory.mono_of_mono_fac (hf n)
   · exact evaluationJointlyReflectsColimits _ fun k =>
       isColimitOfIsIsoIotaApp _ k.unop.len fun {_} hij =>
-        isIso_skAdj_counit_app_app V k (leOfHom hij)
+        isIso_skAdj_counit_app_app V k (CategoryTheory.leOfHom hij)
 
 end Abelian
 
 end CategoryTheory.SimplicialObject
+end Stacks

@@ -220,7 +220,7 @@ quasi-isomorphism rather than through its kernel, and an additive functor commut
 mapping cone on the nose, so no exactness of `f^*` is used.  See the implementation notes. -/
 theorem kFlat_pullbackComplex_of_pullbackPreservesIsFlat
     (f : AlgebraicGeometry.RingedToposSiteHom X Y)
-    (hmos : f.u.IsMorphismOfSites Y.J X.J)
+    (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (hpf : PullbackPreservesIsFlat f)
     (K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (hK : Stacks.SheafOfModules.KFlat Y.O K)

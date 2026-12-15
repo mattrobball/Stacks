@@ -47,7 +47,7 @@ model from which the condition is read off has no analogue there.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sites TopologicalSpace
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.CategoryTheory.Sites TopologicalSpace
 
 namespace Stacks.Topology.LocallyQuasiCompactZariskiSituation
 

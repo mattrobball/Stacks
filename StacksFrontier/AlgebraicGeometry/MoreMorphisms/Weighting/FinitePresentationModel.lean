@@ -44,53 +44,55 @@ All in the namespace `AlgebraicGeometry`:
 * [Stacks Project, Tag 0F3R](https://stacks.math.columbia.edu/tag/0F3R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- `Spec` of the structure map of a finitely presented algebra is locally of finite
 presentation. -/
 private lemma locallyOfFinitePresentation_spec_map_algebraMap (A B : Type u) [CommRing A]
     [CommRing B] [Algebra A B] [Algebra.FinitePresentation A B] :
-    LocallyOfFinitePresentation (Spec.map (CommRingCat.ofHom (algebraMap A B))) := by
-  rw [LocallyOfFinitePresentation.SpecMap_iff]
+    AlgebraicGeometry.LocallyOfFinitePresentation (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) := by
+  rw [AlgebraicGeometry.LocallyOfFinitePresentation.SpecMap_iff]
   exact RingHom.finitePresentation_algebraMap.mpr inferInstance
 
 /-- **A quasi-finite morphism of affine schemes is a closed subscheme of a finitely presented
 quasi-finite one.** -/
 theorem exists_isClosedImmersion_locallyQuasiFinite_finitePresentation_factorization
-    {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f] :
-    ∃ (Z : Scheme.{u}) (j : X ⟶ Z) (p : Z ⟶ Y),
-      IsAffine Z ∧ IsClosedImmersion j ∧ LocallyOfFinitePresentation p ∧
-        LocallyQuasiFinite p ∧ j ≫ p = f := by
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f] :
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (j : X ⟶ Z) (p : Z ⟶ Y),
+      AlgebraicGeometry.IsAffine Z ∧ AlgebraicGeometry.IsClosedImmersion j ∧ AlgebraicGeometry.LocallyOfFinitePresentation p ∧
+        AlgebraicGeometry.LocallyQuasiFinite p ∧ j ≫ p = f := by
   let A := Γ(Y, ⊤)
   let B := Γ(X, ⊤)
   let : Algebra A B := f.appTop.hom.toAlgebra
   have hft : Algebra.FiniteType A B :=
-    HasRingHomProperty.appTop (P := @LocallyOfFiniteType) f inferInstance
+    AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.LocallyOfFiniteType) f inferInstance
   obtain ⟨n, q, hq⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial''.mp hft
   let R := MvPolynomial (Fin n) A
-  let i : X ⟶ Spec (.of R) := X.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom q.toRingHom)
-  let p : Spec (.of R) ⟶ Y :=
-    Spec.map (CommRingCat.ofHom (algebraMap A R)) ≫ Y.isoSpec.inv
-  have : IsClosedImmersion (Spec.map (CommRingCat.ofHom q.toRingHom)) :=
-    IsClosedImmersion.spec_of_surjective _ hq
-  have : IsClosedImmersion i := inferInstance
+  let i : X ⟶ AlgebraicGeometry.Spec (.of R) := X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom q.toRingHom)
+  let p : AlgebraicGeometry.Spec (.of R) ⟶ Y :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A R)) ≫ Y.isoSpec.inv
+  have : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom q.toRingHom)) :=
+    AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ hq
+  have : AlgebraicGeometry.IsClosedImmersion i := inferInstance
   have hp := locallyOfFinitePresentation_spec_map_algebraMap A R
-  have : LocallyOfFinitePresentation p := inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation p := inferInstance
   have hip : i ≫ p = f := by
     have hqC : CommRingCat.ofHom (algebraMap A R) ≫ CommRingCat.ofHom q.toRingHom =
         f.appTop := by
       ext a
       exact q.commutes a
     dsimp only [i, p]
-    rw [Category.assoc, ← Spec.map_comp_assoc, hqC, Scheme.isoSpec_hom,
-      ← Scheme.toSpecΓ_naturality_assoc, Scheme.toSpecΓ_isoSpec_inv, Category.comp_id]
+    rw [Category.assoc, ← AlgebraicGeometry.Spec.map_comp_assoc, hqC, AlgebraicGeometry.Scheme.isoSpec_hom,
+      ← AlgebraicGeometry.Scheme.toSpecΓ_naturality_assoc, AlgebraicGeometry.Scheme.toSpecΓ_isoSpec_inv, Category.comp_id]
   obtain ⟨Z, k, j, hk, hj, hij, hkp, hd⟩ :=
     exists_finitePresentation_closedImmersion_of_forall_topologicalKrullDim_fiber_le
       p ⟨inferInstance, inferInstance, inferInstance⟩ i 0 (by
@@ -98,9 +100,9 @@ theorem exists_isClosedImmersion_locallyQuasiFinite_finitePresentation_factoriza
         rw [hip]
         exact topologicalKrullDim_zero_of_discreteTopology (f.fiber y))
   have := hk
-  have : IsAffine Z := isAffine_of_isAffineHom k
-  have : LocallyOfFinitePresentation k := hkp.1
-  have : LocallyQuasiFinite (k ≫ p) :=
+  have : AlgebraicGeometry.IsAffine Z := AlgebraicGeometry.isAffine_of_isAffineHom k
+  have : AlgebraicGeometry.LocallyOfFinitePresentation k := hkp.1
+  have : AlgebraicGeometry.LocallyQuasiFinite (k ≫ p) :=
     locallyQuasiFinite_of_forall_topologicalKrullDim_fiber_le_zero _ hd
   exact ⟨Z, j, k ≫ p, inferInstance, hj, inferInstance, inferInstance,
     by rw [← Category.assoc, ← hij, hip]⟩
@@ -134,19 +136,19 @@ private lemma exists_fg_le_zeroLocus_eq {R : Type u} [CommRing R] (I : Ideal R)
 
 /-- The range of `Spec` of the global sections map of a morphism of affine schemes is the
 preimage of the range of the morphism. -/
-private lemma range_specMap_appTop {X Z : Scheme.{u}} [IsAffine X] [IsAffine Z] (j : X ⟶ Z) :
-    Set.range (Spec.map j.appTop) = Z.isoSpec.inv ⁻¹' Set.range j := by
-  have hr : Z.isoSpec.inv '' Set.range (Spec.map j.appTop) = Set.range j := by
+private lemma range_specMap_appTop {X Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Z] (j : X ⟶ Z) :
+    Set.range (AlgebraicGeometry.Spec.map j.appTop) = Z.isoSpec.inv ⁻¹' Set.range j := by
+  have hr : Z.isoSpec.inv '' Set.range (AlgebraicGeometry.Spec.map j.appTop) = Set.range j := by
     rw [← Set.range_comp]
-    change Set.range (Spec.map j.appTop ≫ Z.isoSpec.inv) = Set.range j
-    rw [Scheme.isoSpec_inv_naturality]
+    change Set.range (AlgebraicGeometry.Spec.map j.appTop ≫ Z.isoSpec.inv) = Set.range j
+    rw [AlgebraicGeometry.Scheme.isoSpec_inv_naturality]
     change Set.range (j ∘ X.isoSpec.inv) = Set.range j
     rw [Set.range_comp, Set.range_eq_univ.mpr X.isoSpec.inv.surjective, Set.image_univ]
   rw [← hr, Set.preimage_image_eq _ Z.isoSpec.inv.isEmbedding.injective]
 
 /-- The range of `Spec` of a quotient map is the zero locus of the ideal. -/
 private lemma range_specMap_quotient_mk {R : Type u} [CommRing R] (J : Ideal R) :
-    Set.range (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))) =
+    Set.range (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))) =
       PrimeSpectrum.zeroLocus (J : Set R) := by
   change Set.range (PrimeSpectrum.comap (Ideal.Quotient.mk J)) = _
   rw [range_comap_of_surjective _ _ Ideal.Quotient.mk_surjective, Ideal.mk_ker]
@@ -154,45 +156,45 @@ private lemma range_specMap_quotient_mk {R : Type u} [CommRing R] (J : Ideal R) 
 /-- **A closed immersion of affine schemes with quasi-compact complement is a surjective closed
 immersion into a finitely presented closed subscheme.** -/
 theorem exists_surjective_isClosedImmersion_finitePresentation_of_range_compl_isCompact
-    {X Z : Scheme.{u}} [IsAffine X] [IsAffine Z] (j : X ⟶ Z) [IsClosedImmersion j]
+    {X Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Z] (j : X ⟶ Z) [AlgebraicGeometry.IsClosedImmersion j]
     (hc : IsCompact (Set.range j)ᶜ) :
-    ∃ (T : Scheme.{u}) (i : X ⟶ T) (k : T ⟶ Z),
-      IsAffine T ∧ IsClosedImmersion i ∧ Surjective i ∧
-        IsClosedImmersion k ∧ LocallyOfFinitePresentation k ∧ i ≫ k = j := by
+    ∃ (T : AlgebraicGeometry.Scheme.{u}) (i : X ⟶ T) (k : T ⟶ Z),
+      AlgebraicGeometry.IsAffine T ∧ AlgebraicGeometry.IsClosedImmersion i ∧ AlgebraicGeometry.Surjective i ∧
+        AlgebraicGeometry.IsClosedImmersion k ∧ AlgebraicGeometry.LocallyOfFinitePresentation k ∧ i ≫ k = j := by
   classical
   let A := Γ(Z, ⊤)
   let I := RingHom.ker j.appTop.hom
   have hq : Function.Surjective j.appTop :=
-    (IsClosedImmersion.isAffine_surjective_of_isAffine j).2
-  have hzero : Set.range (Spec.map j.appTop) = PrimeSpectrum.zeroLocus (I : Set A) :=
+    (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine j).2
+  have hzero : Set.range (AlgebraicGeometry.Spec.map j.appTop) = PrimeSpectrum.zeroLocus (I : Set A) :=
     range_comap_of_surjective _ j.appTop.hom hq
   have hIc : IsCompact (PrimeSpectrum.zeroLocus (I : Set A))ᶜ := by
     have h2 : IsCompact (Z.isoSpec.inv ⁻¹' (Set.range j)ᶜ) :=
       Z.isoSpec.inv.homeomorph.isCompact_preimage.mpr hc
     rwa [Set.preimage_compl, ← range_specMap_appTop, hzero] at h2
   obtain ⟨J, hJ, hJI, hJzero⟩ := exists_fg_le_zeroLocus_eq I hIc
-  let T := Spec (.of (A ⧸ J))
-  let k : T ⟶ Z := Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)) ≫ Z.isoSpec.inv
+  let T := AlgebraicGeometry.Spec (.of (A ⧸ J))
+  let k : T ⟶ Z := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)) ≫ Z.isoSpec.inv
   let i : X ⟶ T := X.isoSpec.hom ≫
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.lift J j.appTop.hom hJI))
-  have hk : IsClosedImmersion k := inferInstance
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.lift J j.appTop.hom hJI))
+  have hk : AlgebraicGeometry.IsClosedImmersion k := inferInstance
   have hcomp : i ≫ k = j := by
     have he : CommRingCat.ofHom (Ideal.Quotient.mk J) ≫
         CommRingCat.ofHom (Ideal.Quotient.lift J j.appTop.hom hJI) = j.appTop := by
       ext a
       rfl
     dsimp only [i, k]
-    rw [Category.assoc, ← Spec.map_comp_assoc, he, Scheme.isoSpec_inv_naturality,
+    rw [Category.assoc, ← AlgebraicGeometry.Spec.map_comp_assoc, he, AlgebraicGeometry.Scheme.isoSpec_inv_naturality,
       Iso.hom_inv_id_assoc]
-  have hi : IsClosedImmersion i := by
-    have : IsClosedImmersion (i ≫ k) := hcomp ▸ inferInstance
-    exact IsClosedImmersion.of_comp_isClosedImmersion i k
+  have hi : AlgebraicGeometry.IsClosedImmersion i := by
+    have : AlgebraicGeometry.IsClosedImmersion (i ≫ k) := hcomp ▸ inferInstance
+    exact AlgebraicGeometry.IsClosedImmersion.of_comp_isClosedImmersion i k
   have hkRange : Set.range k = Set.range j := by
-    change Set.range (Z.isoSpec.inv ∘ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))) = _
+    change Set.range (Z.isoSpec.inv ∘ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))) = _
     rw [Set.range_comp, range_specMap_quotient_mk, hJzero, ← hzero, range_specMap_appTop,
       Set.image_preimage_eq_inter_range, Set.range_eq_univ.mpr Z.isoSpec.inv.surjective,
       Set.inter_univ]
-  have his : Surjective i := ⟨fun t ↦ by
+  have his : AlgebraicGeometry.Surjective i := ⟨fun t ↦ by
     obtain ⟨x, hx⟩ := hkRange.subset ⟨t, rfl⟩
     refine ⟨x, k.isEmbedding.injective ?_⟩
     change (i ≫ k) x = k t
@@ -207,8 +209,8 @@ It is the zero level set of the extension of the weight by zero, which is a weig
 ambient morphism, hence constructible by Tag 0F3G; a constructible subset of a spectral space
 is quasi-compact. -/
 theorem isCompact_compl_range_of_isWeighting
-    {X Z Y : Scheme.{u}} [IsAffine X] [IsAffine Z] (j : X ⟶ Z) [IsClosedImmersion j]
-    (p : Z ⟶ Y) [LocallyOfFiniteType p] [LocallyQuasiFinite p]
+    {X Z Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Z] (j : X ⟶ Z) [AlgebraicGeometry.IsClosedImmersion j]
+    (p : Z ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType p] [AlgebraicGeometry.LocallyQuasiFinite p]
     {w : X → ℤ} (hw : IsWeighting (j ≫ p) w) (hpos : ∀ x, 0 < w x) :
     IsCompact (Set.range j)ᶜ := by
   have hw' : IsWeighting p (Function.extend j w (0 : Z → ℤ)) :=
@@ -225,8 +227,9 @@ theorem isCompact_compl_range_of_isWeighting
   have hz : Topology.IsConstructible ((Set.range j)ᶜ) := by
     rw [← heq]
     exact (isLocallyConstructible_weighting_levelSet hw' 0).isConstructible
-  exact hz.isClosed_constructibleTopology.isCompact_of_constructibleTopology
+  exact (IsClosed.isCompact_of_constructibleTopology (Topology.IsConstructible.isClosed_constructibleTopology hz))
 
 end AlgebraicGeometry
 
 end
+end Stacks

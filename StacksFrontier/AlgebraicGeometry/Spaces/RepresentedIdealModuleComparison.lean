@@ -102,9 +102,10 @@ one universe above its morphisms.  For a monomorphism the two agree, by
   modules along an étale morphism.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe v u t
 
@@ -123,8 +124,9 @@ theorem eqToIso_hom_comp_ι {N₁ N₂ : M.Submodule} (h : N₁ = N₂) :
 end CategoryTheory.SheafOfModules.Submodule
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (V : BigFppfOver B S hS) (hF : IsAlgebraicSpace B S hS (yoneda.obj V))
   (I : ((BigFppfOver.toScheme B S hS).obj V).IdealSheafData)
 
@@ -134,7 +136,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 the inverse image along `ε` of the inclusion of `I` into the structure sheaf of the scheme,
 followed by the comparison `ε^*𝒪_V ≅ 𝒪_{h_V}` of structure sheaves. -/
 noncomputable def representedIdealComparison :
-    (representedAssociatedModule B S hS V hF).obj I.unitSubmodule.toSheafOfModules ⟶
+    (representedAssociatedModule B S hS V hF).obj (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).toSheafOfModules ⟶
       SheafOfModules.unit (structureRingSheaf B S hS ⟨yoneda.obj V, hF⟩) :=
   (representedAssociatedModule B S hS V hF).map (Stacks.ClosedSubscheme.idealIota I) ≫
     (representedAssociatedModuleObjUnitIso B S hS V hF).hom
@@ -150,7 +152,7 @@ theorem mono_representedIdealComparison : Mono (representedIdealComparison B S h
   @mono_comp _ _ _ _ _ _
     (@mono_representedAssociatedModule_map B S hS V _ _ _
       (Scheme.Modules.mono_of_mono_sheafOfModules _
-        (SheafOfModules.Submodule.mono_ι I.unitSubmodule)))
+        (SheafOfModules.Submodule.mono_ι (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I))))
     _ (@IsIso.mono_of_iso _ _ _ _ _ (Iso.isIso_hom _))
 
 /-- **The image of `ε^*I` in the structure sheaf of `h_V`**, as a sheaf submodule: the sheaf of
@@ -193,7 +195,7 @@ The comparison map is a monomorphism, so it presents `ε^*I` as its image subshe
 `AlgebraicGeometry.Space.representedIdealImageSubmodule_eq_definingIdealSheaf`. -/
 noncomputable def representedDefiningIdealSheafIso :
     (representedAssociatedModule B S hS V hF).obj
-        (schemeSpaceIdeal B S hS V Z).unitSubmodule.toSheafOfModules ≅
+        (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule (schemeSpaceIdeal B S hS V Z)).toSheafOfModules ≅
       (definingIdealSheaf B S hS ⟨yoneda.obj V, hF⟩ Z).toSheafOfModules :=
   (@Stacks.SheafOfModules.ImageSubsheaf.imageIso _ _ _ _ _ _
         (representedIdealComparison B S hS V hF (schemeSpaceIdeal B S hS V Z))
@@ -214,15 +216,16 @@ theorem representedDefiningIdealSheafIso_hom_comp_ι :
         (definingIdealSheaf B S hS ⟨yoneda.obj V, hF⟩ Z).ι =
       representedIdealComparison B S hS V hF (schemeSpaceIdeal B S hS V Z) :=
   (Category.assoc _ _ _).trans <|
-    (congrArg (_ ≫ ·) (SheafOfModules.Submodule.eqToIso_hom_comp_ι
+    (congrArg (_ ≫ ·) (CategoryTheory.SheafOfModules.Submodule.eqToIso_hom_comp_ι
       (representedIdealImageSubmodule_eq_definingIdealSheaf B S hS V hF Z))).trans
       (Stacks.SheafOfModules.ImageSubsheaf.toImage_ι _)
 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **`AlgebraicGeometry.Space.SchemeSpaceIdealModuleComparison`, proved.**  For every object `V`
 of the big fppf category over `S` and every closed subspace `Z ⊆ h_V`, the defining ideal sheaf
@@ -255,9 +258,9 @@ inverse-image subspace cuts out, by
 noncomputable def chartModulePullbackDefiningIdealSheafIso :
     (modulePullback B S hS φ).obj (definingIdealSheaf B S hS X Z).toSheafOfModules ≅
       (representedAssociatedModule B S hS V hF).obj
-        (schemeSpaceIdeal B S hS V ⟨Z.val.preimage φ.hom,
+        (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule (schemeSpaceIdeal B S hS V ⟨Z.val.preimage φ.hom,
           isClosedSubspace_preimage B S hS φ.hom Z.val X.property hF
-              Z.property⟩).unitSubmodule.toSheafOfModules :=
+              Z.property⟩)).toSheafOfModules :=
   ((modulePullbackIsoEtaleModulePullback B S hS φ hφ).app
         (definingIdealSheaf B S hS X Z).toSheafOfModules).trans
     ((etaleIdealSheafRestrictionIso B S hS φ hφ Z).trans
@@ -266,3 +269,4 @@ noncomputable def chartModulePullbackDefiningIdealSheafIso :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

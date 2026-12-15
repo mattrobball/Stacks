@@ -91,11 +91,11 @@ theorem essentiallyOfFinitePresentation_and_flat_and_flat_of_flat_quotient
     [Algebra R T] [Algebra T A] [Algebra R A] [IsScalarTower R T A]
     [IsLocalHom (algebraMap R T)] [IsLocalHom (algebraMap T A)]
     [Algebra.EssFiniteType R T] [Module.Flat R A]
-    (hA : (algebraMap R A).EssentiallyOfFinitePresentation)
+    (hA : (RingHom.EssentiallyOfFinitePresentation (algebraMap R A)))
     {I : Ideal R} (hI : I ≤ maximalIdeal R)
     (hfibre : Module.Flat (T ⧸ I.map (algebraMap R T))
       (A ⧸ (I.map (algebraMap R T) • (⊤ : Submodule T A)))) :
-    (algebraMap R T).EssentiallyOfFinitePresentation ∧ Module.Flat R T ∧ Module.Flat T A := by
+    (RingHom.EssentiallyOfFinitePresentation (algebraMap R T)) ∧ Module.Flat R T ∧ Module.Flat T A := by
   have := hfibre
   have : Module.Flat (T ⧸ (maximalIdeal R).map (algebraMap R T))
       (A ⧸ ((maximalIdeal R).map (algebraMap R T) • (⊤ : Submodule T A))) :=

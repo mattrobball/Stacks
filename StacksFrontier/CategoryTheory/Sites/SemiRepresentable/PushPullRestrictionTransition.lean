@@ -156,7 +156,7 @@ theorem restrictionTransition_eq_of_mate (adj : P ⊣ Q) (adj' : P' ⊣ Q') (rad
     (h : ∀ X : A, P'.map (τ.app X) ≫ adj'.counit.app (P'.obj X) =
       eL.inv.app (Q.obj (P.obj X)) ≫ R.map (adj.counit.app (P.obj X)) ≫ eL.hom.app X) :
     τ = restrictionTransition adj adj' radj eL := by
-  refine (adj'.mateNatTrans_bijective (P ⋙ Q) P').1 ?_
+  refine ((Adjunction.mateNatTrans_bijective adj' (P ⋙ Q) P')).1 ?_
   ext X
   rw [Adjunction.mateNatTrans_app, Adjunction.mateNatTrans_app, h X,
     restrictionTransition_mate]
@@ -273,7 +273,7 @@ end Stacks.CategoryTheory
 
 namespace CategoryTheory.SemiRepresentable
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.OverShriek
+open CategoryTheory _root_.Stacks.CategoryTheory CategoryTheory.Limits _root_.Stacks.CategoryTheory.OverShriek
 open Stacks.CategoryTheory
 
 variable {C : Type u} [SmallCategory C] (J : GrothendieckTopology C)
@@ -281,41 +281,41 @@ variable {C : Type u} [SmallCategory C] (J : GrothendieckTopology C)
 section
 
 variable {M N : FormalCoproduct.{u} C} (f : M ⟶ N)
-  (Jm : GrothendieckTopology (ComponentOver M)) (hJm : Jm = componentwiseTopology J M)
-  (Jn : GrothendieckTopology (ComponentOver N)) (hJn : Jn = componentwiseTopology J N)
-  [(componentOverForget M).IsContinuous Jm J] [(componentOverForget M).IsCocontinuous Jm J]
-  [(componentOverForget N).IsContinuous Jn J] [(componentOverForget N).IsCocontinuous Jn J]
-  [(componentOverMap f).IsContinuous Jm Jn] [(componentOverMap f).IsCocontinuous Jm Jn]
+  (Jm : GrothendieckTopology (SemiRepresentable.ComponentOver M)) (hJm : Jm = SemiRepresentable.componentwiseTopology J M)
+  (Jn : GrothendieckTopology (SemiRepresentable.ComponentOver N)) (hJn : Jn = SemiRepresentable.componentwiseTopology J N)
+  [(SemiRepresentable.componentOverForget M).IsContinuous Jm J] [(SemiRepresentable.componentOverForget M).IsCocontinuous Jm J]
+  [(SemiRepresentable.componentOverForget N).IsContinuous Jn J] [(SemiRepresentable.componentOverForget N).IsCocontinuous Jn J]
+  [(SemiRepresentable.componentOverMap f).IsContinuous Jm Jn] [(SemiRepresentable.componentOverMap f).IsCocontinuous Jm Jn]
 
 /-- **Restricting push-pull further along `f : M ⟶ N`.** The canonical transformation
 `j_{N,*} j_N^{-1} ⟶ j_{M,*} j_M^{-1}` attached to a morphism of semi-representable objects: it
 is the unit of the relocalization adjunction of `r_f`, transported along the identification of
 restriction along `j_N` followed by restriction along `r_f` with restriction along `j_M`. -/
-def pushPullRestrictionTransition :
-    (componentOverForget N).sheafPushforwardContinuous (Type u) Jn J ⋙
-        (componentOverForget N).sheafPushforwardCocontinuous (Type u) Jn J ⟶
-      (componentOverForget M).sheafPushforwardContinuous (Type u) Jm J ⋙
-        (componentOverForget M).sheafPushforwardCocontinuous (Type u) Jm J :=
-  restrictionTransition ((componentOverForget N).sheafAdjunctionCocontinuous (Type u) Jn J)
-    ((componentOverForget M).sheafAdjunctionCocontinuous (Type u) Jm J)
-    ((componentOverMap f).sheafAdjunctionCocontinuous (Type u) Jm Jn)
-    (relocalizationForgetPushforwardIso J f Jm hJm Jn hJn)
+def _root_.Stacks.CategoryTheory.SemiRepresentable.pushPullRestrictionTransition :
+    (SemiRepresentable.componentOverForget N).sheafPushforwardContinuous (Type u) Jn J ⋙
+        (SemiRepresentable.componentOverForget N).sheafPushforwardCocontinuous (Type u) Jn J ⟶
+      (SemiRepresentable.componentOverForget M).sheafPushforwardContinuous (Type u) Jm J ⋙
+        (SemiRepresentable.componentOverForget M).sheafPushforwardCocontinuous (Type u) Jm J :=
+  restrictionTransition ((SemiRepresentable.componentOverForget N).sheafAdjunctionCocontinuous (Type u) Jn J)
+    ((SemiRepresentable.componentOverForget M).sheafAdjunctionCocontinuous (Type u) Jm J)
+    ((SemiRepresentable.componentOverMap f).sheafAdjunctionCocontinuous (Type u) Jm Jn)
+    (SemiRepresentable.relocalizationForgetPushforwardIso J f Jm hJm Jn hJn)
 
 /-- **The mate of the push-pull restriction transition.** Its adjunct under the push-pull
 adjunction of `j_M` is the counit of the push-pull adjunction of `j_N`, restricted along `r_f`
 and conjugated by `relocalizationForgetPushforwardIso`. -/
-theorem pushPullRestrictionTransition_mate (X : Sheaf J (Type u)) :
-    ((componentOverForget M).sheafPushforwardContinuous (Type u) Jm J).map
-          ((pushPullRestrictionTransition J f Jm hJm Jn hJn).app X) ≫
-        ((componentOverForget M).sheafAdjunctionCocontinuous (Type u) Jm J).counit.app
-          (((componentOverForget M).sheafPushforwardContinuous (Type u) Jm J).obj X) =
-      (relocalizationForgetPushforwardIso J f Jm hJm Jn hJn).inv.app
-          (((componentOverForget N).sheafPushforwardCocontinuous (Type u) Jn J).obj
-            (((componentOverForget N).sheafPushforwardContinuous (Type u) Jn J).obj X)) ≫
-        ((componentOverMap f).sheafPushforwardContinuous (Type u) Jm Jn).map
-            (((componentOverForget N).sheafAdjunctionCocontinuous (Type u) Jn J).counit.app
-              (((componentOverForget N).sheafPushforwardContinuous (Type u) Jn J).obj X)) ≫
-          (relocalizationForgetPushforwardIso J f Jm hJm Jn hJn).hom.app X :=
+theorem _root_.Stacks.CategoryTheory.SemiRepresentable.pushPullRestrictionTransition_mate (X : Sheaf J (Type u)) :
+    ((SemiRepresentable.componentOverForget M).sheafPushforwardContinuous (Type u) Jm J).map
+          ((SemiRepresentable.pushPullRestrictionTransition J f Jm hJm Jn hJn).app X) ≫
+        ((SemiRepresentable.componentOverForget M).sheafAdjunctionCocontinuous (Type u) Jm J).counit.app
+          (((SemiRepresentable.componentOverForget M).sheafPushforwardContinuous (Type u) Jm J).obj X) =
+      (SemiRepresentable.relocalizationForgetPushforwardIso J f Jm hJm Jn hJn).inv.app
+          (((SemiRepresentable.componentOverForget N).sheafPushforwardCocontinuous (Type u) Jn J).obj
+            (((SemiRepresentable.componentOverForget N).sheafPushforwardContinuous (Type u) Jn J).obj X)) ≫
+        ((SemiRepresentable.componentOverMap f).sheafPushforwardContinuous (Type u) Jm Jn).map
+            (((SemiRepresentable.componentOverForget N).sheafAdjunctionCocontinuous (Type u) Jn J).counit.app
+              (((SemiRepresentable.componentOverForget N).sheafPushforwardContinuous (Type u) Jn J).obj X)) ≫
+          (SemiRepresentable.relocalizationForgetPushforwardIso J f Jm hJm Jn hJn).hom.app X :=
   restrictionTransition_mate _ _ _ _ X
 
 end
@@ -324,23 +324,23 @@ end
 not degenerate. The relocalization functor of `𝟙 M` is the identity
 (`CategoryTheory.SemiRepresentable.componentOverMap_id`), and restriction along it is the
 identity on sheaves by the same equation, which is the transport the statement needs. -/
-theorem pushPullRestrictionTransition_id (M : FormalCoproduct.{u} C)
-    (Jm : GrothendieckTopology (ComponentOver M)) (hJm : Jm = componentwiseTopology J M)
-    [(componentOverForget M).IsContinuous Jm J] [(componentOverForget M).IsCocontinuous Jm J]
-    [(componentOverMap (𝟙 M)).IsContinuous Jm Jm]
-    [(componentOverMap (𝟙 M)).IsCocontinuous Jm Jm] :
-    pushPullRestrictionTransition J (𝟙 M) Jm hJm Jm hJm =
-      𝟙 ((componentOverForget M).sheafPushforwardContinuous (Type u) Jm J ⋙
-        (componentOverForget M).sheafPushforwardCocontinuous (Type u) Jm J) := by
+theorem _root_.Stacks.CategoryTheory.SemiRepresentable.pushPullRestrictionTransition_id (M : FormalCoproduct.{u} C)
+    (Jm : GrothendieckTopology (SemiRepresentable.ComponentOver M)) (hJm : Jm = SemiRepresentable.componentwiseTopology J M)
+    [(SemiRepresentable.componentOverForget M).IsContinuous Jm J] [(SemiRepresentable.componentOverForget M).IsCocontinuous Jm J]
+    [(SemiRepresentable.componentOverMap (𝟙 M)).IsContinuous Jm Jm]
+    [(SemiRepresentable.componentOverMap (𝟙 M)).IsCocontinuous Jm Jm] :
+    SemiRepresentable.pushPullRestrictionTransition J (𝟙 M) Jm hJm Jm hJm =
+      𝟙 ((SemiRepresentable.componentOverForget M).sheafPushforwardContinuous (Type u) Jm J ⋙
+        (SemiRepresentable.componentOverForget M).sheafPushforwardCocontinuous (Type u) Jm J) := by
   subst hJm
   refine restrictionTransition_eq_id _ _
-    (ρ := Functor.sheafPushforwardContinuousId' (eqToIso (componentOverMap_id M)) (Type u)
-      (componentwiseTopology J M)) (fun X => ?_)
-  rw [relocalizationForgetPushforwardIso_eq]
+    (ρ := Functor.sheafPushforwardContinuousId' (eqToIso (SemiRepresentable.componentOverMap_id M)) (Type u)
+      (SemiRepresentable.componentwiseTopology J M)) (fun X => ?_)
+  rw [SemiRepresentable.relocalizationForgetPushforwardIso_eq]
   apply Sheaf.hom_ext
   refine NatTrans.ext (funext fun Z => ?_)
-  have key : (eqToIso (componentOverMap_comp_componentOverForget (𝟙 M))).inv.app Z.unop =
-      (componentOverForget M).map ((eqToIso (componentOverMap_id M)).inv.app Z.unop) := by
+  have key : (eqToIso (SemiRepresentable.componentOverMap_comp_componentOverForget (𝟙 M))).inv.app Z.unop =
+      (SemiRepresentable.componentOverForget M).map ((eqToIso (SemiRepresentable.componentOverMap_id M)).inv.app Z.unop) := by
     simp only [eqToIso.inv, eqToHom_app, eqToHom_map]
   exact congrArg (fun m => X.obj.map (Quiver.Hom.op m)) key
 
@@ -354,13 +354,13 @@ indexed by `i` it is the projection of the product of the componentwise pushforw
 The adjunction is built from the family of the one-object ones by a hom-set bijection
 (`CategoryTheory.SemiRepresentable.componentLocalizationAdjunction`), so this is that bijection
 read at the identity. -/
-theorem componentLocalizationAdjunction_counit_app (M : FormalCoproduct.{u} C)
+theorem _root_.Stacks.CategoryTheory.SemiRepresentable.componentLocalizationAdjunction_counit_app (M : FormalCoproduct.{u} C)
     (Z : (i : M.I) → Sheaf (J.over (M.obj i)) (Type u)) (i : M.I) :
-    (componentLocalizationAdjunction J M).counit.app Z i =
+    (SemiRepresentable.componentLocalizationAdjunction J M).counit.app Z i =
       (localizationPullback (M.obj i) J).map
           (Pi.π (fun j : M.I => (localizationPushforward (M.obj j) J).obj (Z j)) i) ≫
-        (localizationAdjunction J (M.obj i)).counit.app (Z i) :=
-  (localizationAdjunction J (M.obj i)).homEquiv_counit _ _ _
+        (SemiRepresentable.localizationAdjunction J (M.obj i)).counit.app (Z i) :=
+  (SemiRepresentable.localizationAdjunction J (M.obj i)).homEquiv_counit _ _ _
 
 /-- **The mate of the product description of push-pull.** The adjunct of
 `CategoryTheory.SemiRepresentable.pushPullProductIso` under the componentwise localization
@@ -369,103 +369,103 @@ sheaves on `C/M`.
 
 This is uniqueness of adjoints in the form a diagram chase can use: because taking adjuncts is
 a bijection, the equation determines `pushPullProductIso`. -/
-theorem pushPullProductIso_mate (M : FormalCoproduct.{u} C) (X : Sheaf J (Type u)) :
+theorem _root_.Stacks.CategoryTheory.SemiRepresentable.pushPullProductIso_mate (M : FormalCoproduct.{u} C) (X : Sheaf J (Type u)) :
     (Functor.pi' fun i : M.I => localizationPullback (M.obj i) J).map
-          ((pushPullProductIso J M (componentwiseTopology J M) rfl).hom.app X) ≫
-        (componentLocalizationAdjunction J M).counit.app
+          ((SemiRepresentable.pushPullProductIso J M (SemiRepresentable.componentwiseTopology J M) rfl).hom.app X) ≫
+        (SemiRepresentable.componentLocalizationAdjunction J M).counit.app
           ((Functor.pi' fun i : M.I => localizationPullback (M.obj i) J).obj X) =
-      (formalCoproductSliceSheavesEquivalence J M (Type u)).val.functor.map
-        (((componentOverForget M).sheafAdjunctionCocontinuous (Type u)
-            (componentwiseTopology J M) J).counit.app
-          (((componentOverForget M).sheafPushforwardContinuous (Type u)
-            (componentwiseTopology J M) J).obj X)) := by
-  change (formalCoproductSliceSheavesEquivalence J M (Type u)).val.functor.map
-        (((componentOverForget M).sheafPushforwardContinuous (Type u)
-          (componentwiseTopology J M) J).map
-          ((pushPullProductIso J M (componentwiseTopology J M) rfl).hom.app X)) ≫
-      (componentLocalizationAdjunction J M).counit.app
-        ((formalCoproductSliceSheavesEquivalence J M (Type u)).val.functor.obj
-          (((componentOverForget M).sheafPushforwardContinuous (Type u)
-            (componentwiseTopology J M) J).obj X)) = _
-  have hkey : (formalCoproductSliceSheavesEquivalence J M (Type u)).val.functor.map
-          (((componentOverForget M).sheafPushforwardContinuous (Type u)
-              (componentwiseTopology J M) J).map
-            ((componentPushforwardSliceIso J M).inv.app
-              ((formalCoproductSliceSheavesEquivalence J M (Type u)).val.functor.obj
-                (((componentOverForget M).sheafPushforwardContinuous (Type u)
-                  (componentwiseTopology J M) J).obj X)))) ≫
-        (componentLocalizationAdjunction J M).counit.app
-          ((formalCoproductSliceSheavesEquivalence J M (Type u)).val.functor.obj
-            (((componentOverForget M).sheafPushforwardContinuous (Type u)
-              (componentwiseTopology J M) J).obj X)) =
-      (formalCoproductSliceSheavesEquivalence J M (Type u)).val.functor.map
-          (((componentOverForget M).sheafAdjunctionCocontinuous (Type u)
-              (componentwiseTopology J M) J).counit.app
-            ((formalCoproductSliceSheavesEquivalence J M (Type u)).val.inverse.obj
-              ((formalCoproductSliceSheavesEquivalence J M (Type u)).val.functor.obj
-                (((componentOverForget M).sheafPushforwardContinuous (Type u)
-                  (componentwiseTopology J M) J).obj X)))) ≫
-        (formalCoproductSliceSheavesEquivalence J M (Type u)).val.counit.app
-          ((formalCoproductSliceSheavesEquivalence J M (Type u)).val.functor.obj
-            (((componentOverForget M).sheafPushforwardContinuous (Type u)
-              (componentwiseTopology J M) J).obj X)) :=
-    componentPushforwardSliceIso_inv_app_counit J M _
-  have hnat : ((componentOverForget M).sheafPushforwardContinuous (Type u)
-            (componentwiseTopology J M) J).map
-          (((componentOverForget M).sheafPushforwardCocontinuous (Type u)
-              (componentwiseTopology J M) J).map
-            ((formalCoproductSliceSheavesEquivalence J M (Type u)).val.unitIso.hom.app
-              (((componentOverForget M).sheafPushforwardContinuous (Type u)
-                (componentwiseTopology J M) J).obj X))) ≫
-        ((componentOverForget M).sheafAdjunctionCocontinuous (Type u)
-            (componentwiseTopology J M) J).counit.app
-          ((formalCoproductSliceSheavesEquivalence J M (Type u)).val.inverse.obj
-            ((formalCoproductSliceSheavesEquivalence J M (Type u)).val.functor.obj
-              (((componentOverForget M).sheafPushforwardContinuous (Type u)
-                (componentwiseTopology J M) J).obj X))) =
-      ((componentOverForget M).sheafAdjunctionCocontinuous (Type u)
-            (componentwiseTopology J M) J).counit.app
-          (((componentOverForget M).sheafPushforwardContinuous (Type u)
-            (componentwiseTopology J M) J).obj X) ≫
-        (formalCoproductSliceSheavesEquivalence J M (Type u)).val.unitIso.hom.app
-          (((componentOverForget M).sheafPushforwardContinuous (Type u)
-            (componentwiseTopology J M) J).obj X) :=
+      (SemiRepresentable.formalCoproductSliceSheavesEquivalence J M (Type u)).val.functor.map
+        (((SemiRepresentable.componentOverForget M).sheafAdjunctionCocontinuous (Type u)
+            (SemiRepresentable.componentwiseTopology J M) J).counit.app
+          (((SemiRepresentable.componentOverForget M).sheafPushforwardContinuous (Type u)
+            (SemiRepresentable.componentwiseTopology J M) J).obj X)) := by
+  change (SemiRepresentable.formalCoproductSliceSheavesEquivalence J M (Type u)).val.functor.map
+        (((SemiRepresentable.componentOverForget M).sheafPushforwardContinuous (Type u)
+          (SemiRepresentable.componentwiseTopology J M) J).map
+          ((SemiRepresentable.pushPullProductIso J M (SemiRepresentable.componentwiseTopology J M) rfl).hom.app X)) ≫
+      (SemiRepresentable.componentLocalizationAdjunction J M).counit.app
+        ((SemiRepresentable.formalCoproductSliceSheavesEquivalence J M (Type u)).val.functor.obj
+          (((SemiRepresentable.componentOverForget M).sheafPushforwardContinuous (Type u)
+            (SemiRepresentable.componentwiseTopology J M) J).obj X)) = _
+  have hkey : (SemiRepresentable.formalCoproductSliceSheavesEquivalence J M (Type u)).val.functor.map
+          (((SemiRepresentable.componentOverForget M).sheafPushforwardContinuous (Type u)
+              (SemiRepresentable.componentwiseTopology J M) J).map
+            ((SemiRepresentable.componentPushforwardSliceIso J M).inv.app
+              ((SemiRepresentable.formalCoproductSliceSheavesEquivalence J M (Type u)).val.functor.obj
+                (((SemiRepresentable.componentOverForget M).sheafPushforwardContinuous (Type u)
+                  (SemiRepresentable.componentwiseTopology J M) J).obj X)))) ≫
+        (SemiRepresentable.componentLocalizationAdjunction J M).counit.app
+          ((SemiRepresentable.formalCoproductSliceSheavesEquivalence J M (Type u)).val.functor.obj
+            (((SemiRepresentable.componentOverForget M).sheafPushforwardContinuous (Type u)
+              (SemiRepresentable.componentwiseTopology J M) J).obj X)) =
+      (SemiRepresentable.formalCoproductSliceSheavesEquivalence J M (Type u)).val.functor.map
+          (((SemiRepresentable.componentOverForget M).sheafAdjunctionCocontinuous (Type u)
+              (SemiRepresentable.componentwiseTopology J M) J).counit.app
+            ((SemiRepresentable.formalCoproductSliceSheavesEquivalence J M (Type u)).val.inverse.obj
+              ((SemiRepresentable.formalCoproductSliceSheavesEquivalence J M (Type u)).val.functor.obj
+                (((SemiRepresentable.componentOverForget M).sheafPushforwardContinuous (Type u)
+                  (SemiRepresentable.componentwiseTopology J M) J).obj X)))) ≫
+        (SemiRepresentable.formalCoproductSliceSheavesEquivalence J M (Type u)).val.counit.app
+          ((SemiRepresentable.formalCoproductSliceSheavesEquivalence J M (Type u)).val.functor.obj
+            (((SemiRepresentable.componentOverForget M).sheafPushforwardContinuous (Type u)
+              (SemiRepresentable.componentwiseTopology J M) J).obj X)) :=
+    SemiRepresentable.componentPushforwardSliceIso_inv_app_counit J M _
+  have hnat : ((SemiRepresentable.componentOverForget M).sheafPushforwardContinuous (Type u)
+            (SemiRepresentable.componentwiseTopology J M) J).map
+          (((SemiRepresentable.componentOverForget M).sheafPushforwardCocontinuous (Type u)
+              (SemiRepresentable.componentwiseTopology J M) J).map
+            ((SemiRepresentable.formalCoproductSliceSheavesEquivalence J M (Type u)).val.unitIso.hom.app
+              (((SemiRepresentable.componentOverForget M).sheafPushforwardContinuous (Type u)
+                (SemiRepresentable.componentwiseTopology J M) J).obj X))) ≫
+        ((SemiRepresentable.componentOverForget M).sheafAdjunctionCocontinuous (Type u)
+            (SemiRepresentable.componentwiseTopology J M) J).counit.app
+          ((SemiRepresentable.formalCoproductSliceSheavesEquivalence J M (Type u)).val.inverse.obj
+            ((SemiRepresentable.formalCoproductSliceSheavesEquivalence J M (Type u)).val.functor.obj
+              (((SemiRepresentable.componentOverForget M).sheafPushforwardContinuous (Type u)
+                (SemiRepresentable.componentwiseTopology J M) J).obj X))) =
+      ((SemiRepresentable.componentOverForget M).sheafAdjunctionCocontinuous (Type u)
+            (SemiRepresentable.componentwiseTopology J M) J).counit.app
+          (((SemiRepresentable.componentOverForget M).sheafPushforwardContinuous (Type u)
+            (SemiRepresentable.componentwiseTopology J M) J).obj X) ≫
+        (SemiRepresentable.formalCoproductSliceSheavesEquivalence J M (Type u)).val.unitIso.hom.app
+          (((SemiRepresentable.componentOverForget M).sheafPushforwardContinuous (Type u)
+            (SemiRepresentable.componentwiseTopology J M) J).obj X) :=
     Adjunction.counit_naturality _ _
-  have htri : (formalCoproductSliceSheavesEquivalence J M (Type u)).val.functor.map
-        ((formalCoproductSliceSheavesEquivalence J M (Type u)).val.unitIso.hom.app
-          (((componentOverForget M).sheafPushforwardContinuous (Type u)
-            (componentwiseTopology J M) J).obj X)) ≫
-      (formalCoproductSliceSheavesEquivalence J M (Type u)).val.counit.app
-        ((formalCoproductSliceSheavesEquivalence J M (Type u)).val.functor.obj
-          (((componentOverForget M).sheafPushforwardContinuous (Type u)
-            (componentwiseTopology J M) J).obj X)) = 𝟙 _ :=
-    (formalCoproductSliceSheavesEquivalence J M (Type u)).val.functor_unit_comp _
+  have htri : (SemiRepresentable.formalCoproductSliceSheavesEquivalence J M (Type u)).val.functor.map
+        ((SemiRepresentable.formalCoproductSliceSheavesEquivalence J M (Type u)).val.unitIso.hom.app
+          (((SemiRepresentable.componentOverForget M).sheafPushforwardContinuous (Type u)
+            (SemiRepresentable.componentwiseTopology J M) J).obj X)) ≫
+      (SemiRepresentable.formalCoproductSliceSheavesEquivalence J M (Type u)).val.counit.app
+        ((SemiRepresentable.formalCoproductSliceSheavesEquivalence J M (Type u)).val.functor.obj
+          (((SemiRepresentable.componentOverForget M).sheafPushforwardContinuous (Type u)
+            (SemiRepresentable.componentwiseTopology J M) J).obj X)) = 𝟙 _ :=
+    (SemiRepresentable.formalCoproductSliceSheavesEquivalence J M (Type u)).val.functor_unit_comp _
   calc _ = _ :=
-        congrArg (fun m => (formalCoproductSliceSheavesEquivalence J M (Type u)).val.functor.map
-            (((componentOverForget M).sheafPushforwardContinuous (Type u)
-              (componentwiseTopology J M) J).map m) ≫ _)
-          (pushPullProductIso_hom_app J M X)
+        congrArg (fun m => (SemiRepresentable.formalCoproductSliceSheavesEquivalence J M (Type u)).val.functor.map
+            (((SemiRepresentable.componentOverForget M).sheafPushforwardContinuous (Type u)
+              (SemiRepresentable.componentwiseTopology J M) J).map m) ≫ _)
+          (SemiRepresentable.pushPullProductIso_hom_app J M X)
     _ = _ :=
         congrArg
-          (fun m => (formalCoproductSliceSheavesEquivalence J M (Type u)).val.functor.map m ≫ _)
-          (((componentOverForget M).sheafPushforwardContinuous (Type u)
-            (componentwiseTopology J M) J).map_comp _ _)
+          (fun m => (SemiRepresentable.formalCoproductSliceSheavesEquivalence J M (Type u)).val.functor.map m ≫ _)
+          (((SemiRepresentable.componentOverForget M).sheafPushforwardContinuous (Type u)
+            (SemiRepresentable.componentwiseTopology J M) J).map_comp _ _)
     _ = _ :=
         congrArg (· ≫ _)
-          ((formalCoproductSliceSheavesEquivalence J M (Type u)).val.functor.map_comp _ _)
+          ((SemiRepresentable.formalCoproductSliceSheavesEquivalence J M (Type u)).val.functor.map_comp _ _)
     _ = _ := Category.assoc _ _ _
     _ = _ := congrArg (_ ≫ ·) hkey
     _ = _ := (Category.assoc _ _ _).symm
     _ = _ :=
         congrArg (· ≫ _)
-          ((formalCoproductSliceSheavesEquivalence J M (Type u)).val.functor.map_comp _ _).symm
+          ((SemiRepresentable.formalCoproductSliceSheavesEquivalence J M (Type u)).val.functor.map_comp _ _).symm
     _ = _ :=
         congrArg
-          (fun m => (formalCoproductSliceSheavesEquivalence J M (Type u)).val.functor.map m ≫ _)
+          (fun m => (SemiRepresentable.formalCoproductSliceSheavesEquivalence J M (Type u)).val.functor.map m ≫ _)
           hnat
     _ = _ :=
         congrArg (· ≫ _)
-          ((formalCoproductSliceSheavesEquivalence J M (Type u)).val.functor.map_comp _ _)
+          ((SemiRepresentable.formalCoproductSliceSheavesEquivalence J M (Type u)).val.functor.map_comp _ _)
     _ = _ := Category.assoc _ _ _
     _ = _ := congrArg (_ ≫ ·) htri
     _ = _ := Category.comp_id _
@@ -479,34 +479,34 @@ This is `CategoryTheory.SemiRepresentable.pushPullProductIso_mate` with the prod
 localization adjunctions replaced by the one at `M_i`; the passage between the two is
 `componentLocalizationAdjunction_counit_app`. It is the form a chase at a single component
 uses. -/
-theorem pushPullProductIso_mate_π (M : FormalCoproduct.{u} C) (X : Sheaf J (Type u)) (i : M.I) :
-    ((localizationAdjunction J (M.obj i)).homEquiv
-          (((componentOverForget M).sheafPushforwardContinuous (Type u)
-                (componentwiseTopology J M) J ⋙
-              (componentOverForget M).sheafPushforwardCocontinuous (Type u)
-                (componentwiseTopology J M) J).obj X)
+theorem _root_.Stacks.CategoryTheory.SemiRepresentable.pushPullProductIso_mate_π (M : FormalCoproduct.{u} C) (X : Sheaf J (Type u)) (i : M.I) :
+    ((SemiRepresentable.localizationAdjunction J (M.obj i)).homEquiv
+          (((SemiRepresentable.componentOverForget M).sheafPushforwardContinuous (Type u)
+                (SemiRepresentable.componentwiseTopology J M) J ⋙
+              (SemiRepresentable.componentOverForget M).sheafPushforwardCocontinuous (Type u)
+                (SemiRepresentable.componentwiseTopology J M) J).obj X)
           ((localizationPullback (M.obj i) J).obj X)).symm
-        ((pushPullProductIso J M (componentwiseTopology J M) rfl).hom.app X ≫
+        ((SemiRepresentable.pushPullProductIso J M (SemiRepresentable.componentwiseTopology J M) rfl).hom.app X ≫
           Pi.π (fun j : M.I => (localizationPullback (M.obj j) J ⋙
             localizationPushforward (M.obj j) J).obj X) i) =
-      (restrictSheaf J M (Type u)).map
-        (((componentOverForget M).sheafAdjunctionCocontinuous (Type u)
-            (componentwiseTopology J M) J).counit.app
-          (((componentOverForget M).sheafPushforwardContinuous (Type u)
-            (componentwiseTopology J M) J).obj X)) i :=
-  ((localizationAdjunction J (M.obj i)).homEquiv_counit _ _ _).trans
-    ((congrArg (· ≫ (localizationAdjunction J (M.obj i)).counit.app
+      (SemiRepresentable.restrictSheaf J M (Type u)).map
+        (((SemiRepresentable.componentOverForget M).sheafAdjunctionCocontinuous (Type u)
+            (SemiRepresentable.componentwiseTopology J M) J).counit.app
+          (((SemiRepresentable.componentOverForget M).sheafPushforwardContinuous (Type u)
+            (SemiRepresentable.componentwiseTopology J M) J).obj X)) i :=
+  ((SemiRepresentable.localizationAdjunction J (M.obj i)).homEquiv_counit _ _ _).trans
+    ((congrArg (· ≫ (SemiRepresentable.localizationAdjunction J (M.obj i)).counit.app
           ((localizationPullback (M.obj i) J).obj X))
         ((localizationPullback (M.obj i) J).map_comp
-          ((pushPullProductIso J M (componentwiseTopology J M) rfl).hom.app X)
+          ((SemiRepresentable.pushPullProductIso J M (SemiRepresentable.componentwiseTopology J M) rfl).hom.app X)
           (Pi.π (fun j : M.I => (localizationPullback (M.obj j) J ⋙
             localizationPushforward (M.obj j) J).obj X) i))).trans
       ((Category.assoc _ _ _).trans
         ((congrArg (fun m => (localizationPullback (M.obj i) J).map
-              ((pushPullProductIso J M (componentwiseTopology J M) rfl).hom.app X) ≫ m)
-            (componentLocalizationAdjunction_counit_app J M
+              ((SemiRepresentable.pushPullProductIso J M (SemiRepresentable.componentwiseTopology J M) rfl).hom.app X) ≫ m)
+            (SemiRepresentable.componentLocalizationAdjunction_counit_app J M
               (fun j : M.I => (localizationPullback (M.obj j) J).obj X) i).symm).trans
-          (congrFun (pushPullProductIso_mate J M X) i))))
+          (congrFun (SemiRepresentable.pushPullProductIso_mate J M X) i))))
 
 end CategoryTheory.SemiRepresentable
 

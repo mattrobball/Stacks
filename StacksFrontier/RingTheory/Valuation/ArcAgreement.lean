@@ -25,9 +25,11 @@ because the ideals of a valuation ring are totally ordered.
 * `ValuationRing.sup_eq_left_or_sup_eq_left_of_le_sup`: the second statement.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Ideal
+open scoped _root_.Ideal
 
 variable {R A : Type*} [CommRing R] [CommRing A]
 
@@ -37,36 +39,37 @@ of `R` and suppose `φ t` is a nonzerodivisor. If `φ t` lies in the extension o
 `I` and `(t)` extend to the same ideal of `A`), then there is `u ∈ R` with `φ u` a unit and
 `t * u ∈ I`. -/
 theorem exists_isUnit_map_mul_mem_of_mem_map [IsLocalRing A] (φ : R →+* A)
-    {I : Ideal R} {t : R} (hI : I ≤ span {t}) (ht : IsLeftRegular (φ t))
+    {I : Ideal R} {t : R} (hI : I ≤ _root_.Ideal.span {t}) (ht : IsLeftRegular (φ t))
     (h : φ t ∈ I.map φ) : ∃ u : R, IsUnit (φ u) ∧ t * u ∈ I := by
   -- the ideal of `u` with `t * u ∈ I`
-  let K : Ideal R := I.colon (span {t})
-  have hIK : I ≤ span {t} * K := by
+  let K : Ideal R := I.colon (_root_.Ideal.span {t})
+  have hIK : I ≤ _root_.Ideal.span {t} * K := by
     intro x hx
-    obtain ⟨u, rfl⟩ := mem_span_singleton'.1 (hI hx)
-    refine mem_span_singleton_mul.2 ⟨u, ?_, mul_comm t u⟩
+    obtain ⟨u, rfl⟩ := _root_.Ideal.mem_span_singleton'.1 (hI hx)
+    refine _root_.Ideal.mem_span_singleton_mul.2 ⟨u, ?_, mul_comm t u⟩
     refine Submodule.mem_colon.2 fun y hy => ?_
-    obtain ⟨c, rfl⟩ := mem_span_singleton'.1 hy
+    obtain ⟨c, rfl⟩ := _root_.Ideal.mem_span_singleton'.1 hy
     rw [smul_eq_mul, mul_left_comm]
     exact I.mul_mem_left c hx
   have htop : K.map φ = ⊤ := by
-    have hmem : φ t ∈ span {φ t} * K.map φ := by
-      simpa only [Ideal.map_mul, Ideal.map_span, Set.image_singleton] using map_mono (f := φ) hIK h
-    obtain ⟨z, hz, hzt⟩ := mem_span_singleton_mul.1 hmem
-    exact (eq_top_iff_one _).2 ((ht (show φ t * z = φ t * 1 by rw [hzt, mul_one]) : z = 1) ▸ hz)
+    have hmem : φ t ∈ _root_.Ideal.span {φ t} * K.map φ := by
+      simpa only [Ideal.map_mul, Ideal.map_span, Set.image_singleton] using _root_.Ideal.map_mono (f := φ) hIK h
+    obtain ⟨z, hz, hzt⟩ := _root_.Ideal.mem_span_singleton_mul.1 hmem
+    exact (_root_.Ideal.eq_top_iff_one _).2 ((ht (show φ t * z = φ t * 1 by rw [hzt, mul_one]) : z = 1) ▸ hz)
   by_contra! hne
   have hle : K.map φ ≤ IsLocalRing.maximalIdeal A := by
-    refine map_le_iff_le_comap.2 fun u hu => ?_
-    rw [mem_comap, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
+    refine _root_.Ideal.map_le_iff_le_comap.2 fun u hu => ?_
+    rw [_root_.Ideal.mem_comap, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
     intro hunit
     refine hne u hunit ?_
-    have hut := Submodule.mem_colon.1 hu t (mem_span_singleton_self t)
+    have hut := Submodule.mem_colon.1 hu t (_root_.Ideal.mem_span_singleton_self t)
     rwa [smul_eq_mul, mul_comm] at hut
   exact (IsLocalRing.maximalIdeal.isMaximal A).ne_top (top_le_iff.1 (htop ▸ hle))
 
 end Ideal
 
 namespace ValuationRing
+open scoped _root_.ValuationRing
 
 variable {A : Type*} [CommRing A] [IsDomain A] [ValuationRing A]
 
@@ -81,3 +84,4 @@ theorem sup_eq_left_or_sup_eq_left_of_le_sup {Ia Ib Na Nb : Ideal A} (hNa : Na �
 end ValuationRing
 
 end
+end Stacks

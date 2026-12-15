@@ -45,13 +45,15 @@ universe of `B`, whereas the category of models is large and has non-trivial hom
 * [StacksProject 04GI](https://stacks.math.columbia.edu/tag/04GI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing Stacks.StrictHenselization Stacks.StrictHenselization.DirectLimit
+open _root_.CategoryTheory _root_.IsLocalRing Stacks.StrictHenselization Stacks.StrictHenselization.DirectLimit
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.ZariskiRiemann
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 variable {B : Type u} [CommRing B] [IsDomain B] (V : ValuationSubring (FractionRing B))
   (hV : ∀ b : B, algebraMap B (FractionRing B) b ∈ V)
@@ -190,3 +192,4 @@ theorem exists_isStrictHenselization_colimit_centerRanges
 end AlgebraicGeometry.Scheme.ZariskiRiemann
 
 end
+end Stacks

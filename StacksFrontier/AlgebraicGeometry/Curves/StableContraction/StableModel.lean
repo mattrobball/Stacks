@@ -59,7 +59,7 @@ third are comparable to each other (`Stacks.Curves.StableModel.nonempty_iso_of_n
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -73,7 +73,7 @@ variable {X Y : Scheme.{u}} (c : X ⟶ Y)
 
 /-- **`𝒪_Y = c_*𝒪_X` makes `c` dominant**: an open of `Y` missing the image has empty preimage,
 so its ring of sections is that of the empty open of `X`, which is zero, and the open is empty. -/
-theorem isDominant_of_isIso_unitToPushforwardObjUnit
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isDominant_of_isIso_unitToPushforwardObjUnit
     (hO : IsIso (SheafOfModules.unitToPushforwardObjUnit c.toRingCatSheafHom)) : IsDominant c := by
   refine ⟨?_⟩
   change Dense (Set.range c)
@@ -129,21 +129,21 @@ structure IsStableContraction (f : X ⟶ Spec (.of k)) (gY : Y ⟶ Spec (.of k))
     letI := isProper
     ∃ _ : AlgebraicGeometry.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
         (structureSheafRing Y.toRingedSpace).property (Stacks.Duality.dualizingSheafOverField gY),
-      Scheme.Modules.IsAmple Y (Stacks.Duality.dualizingSheafOverField gY)
+      AlgebraicGeometry.Scheme.Modules.IsAmple Y (Stacks.Duality.dualizingSheafOverField gY)
 
 namespace IsStableContraction
 
 variable {f : X ⟶ Spec (.of k)} {gY : Y ⟶ Spec (.of k)} {c : X ⟶ Y}
 
 /-- The target of a stable contraction is reduced, its singularities being nodes. -/
-theorem isReduced (h : IsStableContraction f gY c) : IsReduced Y := by
+theorem isReduced (h : IsStableContraction f gY c) : AlgebraicGeometry.IsReduced Y := by
   let : Y.Over (Spec (.of k)) := ⟨gY⟩
   have : IsProper (Y ↘ Spec (.of k)) := h.isProper
   exact Stacks.Curves.isReduced_of_hasAtWorstNodalSingularities k Y h.hasAtWorstNodalSingularities
 
 /-- A stable contraction is dominant. -/
 theorem isDominant (h : IsStableContraction f gY c) : IsDominant c :=
-  c.isDominant_of_isIso_unitToPushforwardObjUnit h.isIso_unitToPushforwardObjUnit
+  (AlgebraicGeometry.Scheme.Hom.isDominant_of_isIso_unitToPushforwardObjUnit c h.isIso_unitToPushforwardObjUnit)
 
 /-- **Morphisms out of the target of a stable contraction are determined after the
 contraction**: if `c ≫ a = c ≫ b` for `a b : Y ⟶ Y'` with `Y'` separated over `k`, then `a = b`,
@@ -194,9 +194,9 @@ private theorem IsStableContraction.isProper_and_surjective [IsProper f]
   have := h.isProper
   have : IsProper (c ≫ gY) := by rw [h.comp_eq]; infer_instance
   have : IsProper c := IsProper.of_comp c gY
-  exact ⟨this, c.surjective_of_isIso_app
+  exact ⟨this, (AlgebraicGeometry.Scheme.Hom.surjective_of_isIso_app c
     (Stacks.Curves.DualizingPullback.isIso_app_of_isIso_unitToPushforwardObjUnit c
-      h.isIso_unitToPushforwardObjUnit)⟩
+      h.isIso_unitToPushforwardObjUnit))⟩
 
 /-- **Two stable contractions with isomorphic pulled-back dualizing sheaves are related by a unique
 isomorphism.** If `c : X ⟶ Y` and `c' : X ⟶ Y'` satisfy the conditions of [Stacks, Tag 0E7Q] and
@@ -238,7 +238,7 @@ private theorem isIso_unitToPushforwardObjUnit_comp_iff
     IsIso (SheafOfModules.unitToPushforwardObjUnit (c₁ ≫ c₂).toRingCatSheafHom) ↔
       IsIso (SheafOfModules.unitToPushforwardObjUnit c₂.toRingCatSheafHom) := by
   constructor <;> intro h <;>
-    refine isIso_unitToPushforwardObjUnit_of_forall_isIso_app _ fun W => ?_ <;>
+    refine AlgebraicGeometry.isIso_unitToPushforwardObjUnit_of_forall_isIso_app _ fun W => ?_ <;>
     have a₁ := Stacks.Curves.DualizingPullback.isIso_app_of_isIso_unitToPushforwardObjUnit c₁ h₁
       (c₂ ⁻¹ᵁ W.unop) <;>
     have a := Stacks.Curves.DualizingPullback.isIso_app_of_isIso_unitToPushforwardObjUnit _ h
@@ -345,14 +345,14 @@ closure `X'` of its complement**: `X` is the scheme-theoretic union of `C` and `
 pushout over `C ∩ X'`. -/
 theorem hom_ext_of_isRationalTail (hdim : topologicalKrullDim X = 1)
     (hnodal : Stacks.Curves.HasAtWorstNodalSingularities k X) {C : X.IdealSheafData}
-    (hC : IsRationalTail k X C) {Z : Scheme.{u}} {a b : X ⟶ Z}
+    (hC : AlgebraicGeometry.IsRationalTail k X C) {Z : Scheme.{u}} {a b : X ⟶ Z}
     (htail : C.subschemeι ≫ a = C.subschemeι ≫ b)
-    (hcomp : complementaryCurveι C ≫ a = complementaryCurveι C ≫ b) : a = b := by
-  have hd : C ⊓ complementaryCurveIdeal C = ⊥ :=
+    (hcomp : AlgebraicGeometry.complementaryCurveι C ≫ a = AlgebraicGeometry.complementaryCurveι C ≫ b) : a = b := by
+  have hd : C ⊓ AlgebraicGeometry.complementaryCurveIdeal C = ⊥ :=
     Stacks.Curves.tail_inf_complementaryCurveIdeal_eq_bot k X hdim hnodal C hC
-  have : IsIso (C ⊓ complementaryCurveIdeal C).subschemeι := hd ▸ inferInstance
-  refine (cancel_epi (C ⊓ complementaryCurveIdeal C).subschemeι).1
-    ((Scheme.IdealSheafData.isPushout_subscheme_inf C _).hom_ext ?_ ?_) <;>
+  have : IsIso (C ⊓ AlgebraicGeometry.complementaryCurveIdeal C).subschemeι := hd ▸ inferInstance
+  refine (cancel_epi (C ⊓ AlgebraicGeometry.complementaryCurveIdeal C).subschemeι).1
+    ((AlgebraicGeometry.Scheme.IdealSheafData.isPushout_subscheme_inf C _).hom_ext ?_ ?_) <;>
     rwa [← Category.assoc, ← Category.assoc, Scheme.IdealSheafData.inclusion_subschemeι]
 
 /-- **A morphism contracting a rational tail factors through the contraction of the tail**: if
@@ -361,34 +361,34 @@ from `C` to its attaching point, then `c` is the contraction `X ⟶ X'` followed
 of `c` to `X'`. -/
 theorem contraction_comp_eq_of_factors (hdim : topologicalKrullDim X = 1)
     (hnodal : Stacks.Curves.HasAtWorstNodalSingularities k X) {C : X.IdealSheafData}
-    (hC : IsRationalTail k X C) {cont : X ⟶ complementaryCurve C}
-    (hcont : IsContractionOfRationalTail hC cont) {Z : Scheme.{u}} (c : X ⟶ Z)
-    (hfac : ∃ q, C.subschemeι ≫ c = canonicalMapToAttachingPoint hC ≫ q) :
-    cont ≫ (complementaryCurveι C ≫ c) = c := by
-  obtain ⟨hcomp, p, hp, htail⟩ := (isContractionOfRationalTail_iff hC cont).mp hcont
+    (hC : AlgebraicGeometry.IsRationalTail k X C) {cont : X ⟶ AlgebraicGeometry.complementaryCurve C}
+    (hcont : AlgebraicGeometry.IsContractionOfRationalTail hC cont) {Z : Scheme.{u}} (c : X ⟶ Z)
+    (hfac : ∃ q, C.subschemeι ≫ c = AlgebraicGeometry.canonicalMapToAttachingPoint hC ≫ q) :
+    cont ≫ (AlgebraicGeometry.complementaryCurveι C ≫ c) = c := by
+  obtain ⟨hcomp, p, hp, htail⟩ := (AlgebraicGeometry.isContractionOfRationalTail_iff hC cont).mp hcont
   obtain ⟨q, hq⟩ := hfac
   refine hom_ext_of_isRationalTail k X hdim hnodal hC ?_ ?_
   · rw [← Category.assoc, htail, Category.assoc, hq]
     congr 1
     have hret : C.subscheme.fromSpecResidueField hC.attachingPoint ≫
-        canonicalMapToAttachingPoint hC =
+        AlgebraicGeometry.canonicalMapToAttachingPoint hC =
           𝟙 (Spec (C.subscheme.residueField hC.attachingPoint)) := by
-      simp only [canonicalMapToAttachingPoint, Scheme.fromSpecResidueField,
+      simp only [AlgebraicGeometry.canonicalMapToAttachingPoint, Scheme.fromSpecResidueField,
         Category.assoc, Scheme.fromSpecStalk_toSpecΓ_assoc,
         ← AlgebraicGeometry.Spec.map_comp]
       rw [← AlgebraicGeometry.Spec.map_id, AlgebraicGeometry.Spec.map_inj]
       simp [Scheme.Γevaluation, Scheme.evaluation]
     have hpt : C.subscheme.fromSpecResidueField hC.attachingPoint ≫ C.subschemeι ≫ c =
-        C.subscheme.fromSpecResidueField hC.attachingPoint ≫ canonicalMapToAttachingPoint hC ≫ q :=
+        C.subscheme.fromSpecResidueField hC.attachingPoint ≫ AlgebraicGeometry.canonicalMapToAttachingPoint hC ≫ q :=
       by rw [hq]
     rw [← Category.assoc (C.subscheme.fromSpecResidueField hC.attachingPoint)
-      (canonicalMapToAttachingPoint hC), hret, Category.id_comp] at hpt
+      (AlgebraicGeometry.canonicalMapToAttachingPoint hC), hret, Category.id_comp] at hpt
     rw [← Category.assoc, hp, Category.assoc, hpt]
   · rw [← Category.assoc, hcomp, Category.id_comp]
 
 /-- **A morphism into an affine open factors through the affinization**: if `g : T ⟶ Z` lands in
 an affine open of `Z`, then `g = T.toSpecΓ ≫ q` for some `q : Spec Γ(T, ⊤) ⟶ Z`. -/
-theorem _root_.AlgebraicGeometry.Scheme.Hom.exists_eq_toSpecΓ_comp {T Z : Scheme.{u}} (g : T ⟶ Z)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.exists_eq_toSpecΓ_comp {T Z : Scheme.{u}} (g : T ⟶ Z)
     {V : Z.Opens} (hV : IsAffineOpen V) (hg : Set.range g ⊆ V) :
     ∃ q : Spec Γ(T, ⊤) ⟶ Z, g = T.toSpecΓ ≫ q := by
   have : IsAffine V := hV
@@ -403,16 +403,16 @@ omit [IsProper (X ↘ Spec (.of k))]
 `C.subschemeι ≫ c` has a one-point image, it factors through the canonical morphism from `C`
 to the spectrum of the residue field of its attaching point, which is `C ⟶ Spec Γ(C, 𝒪_C)`. -/
 theorem exists_comp_eq_canonicalMapToAttachingPoint {C : X.IdealSheafData}
-    (hC : IsRationalTail k X C) {Z : Scheme.{u}} (c : X ⟶ Z)
+    (hC : AlgebraicGeometry.IsRationalTail k X C) {Z : Scheme.{u}} (c : X ⟶ Z)
     (h : (Set.range (C.subschemeι ≫ c)).Subsingleton) :
-    ∃ q, C.subschemeι ≫ c = canonicalMapToAttachingPoint hC ≫ q := by
+    ∃ q, C.subschemeι ≫ c = AlgebraicGeometry.canonicalMapToAttachingPoint hC ≫ q := by
   obtain ⟨V, hV, hyV, -⟩ := Opens.isBasis_iff_nbhd.mp Z.isBasis_affineOpens
     (show (C.subschemeι ≫ c) hC.attachingPoint ∈ (⊤ : Z.Opens) from trivial)
-  obtain ⟨q, hq⟩ := (C.subschemeι ≫ c).exists_eq_toSpecΓ_comp hV (fun _ hz => by
-    rwa [h hz ⟨hC.attachingPoint, rfl⟩])
+  obtain ⟨q, hq⟩ := (AlgebraicGeometry.Scheme.Hom.exists_eq_toSpecΓ_comp (C.subschemeι ≫ c) hV (fun _ hz => by
+    rwa [h hz ⟨hC.attachingPoint, rfl⟩]))
   have := hC.isIso_Γevaluation_attachingPoint
   refine ⟨Spec.map (C.subscheme.Γevaluation hC.attachingPoint) ≫ q, ?_⟩
-  rw [hq, canonicalMapToAttachingPoint, Category.assoc, ← Spec.map_comp_assoc,
+  rw [hq, AlgebraicGeometry.canonicalMapToAttachingPoint, Category.assoc, ← Spec.map_comp_assoc,
     IsIso.hom_inv_id, Spec.map_id, Category.id_comp]
 
 end Tail

@@ -30,15 +30,17 @@ map of modules identified with it, which is the form the body of the proof of
 * [Stacks Project, Tag 0D3X](https://stacks.math.columbia.edu/tag/0D3X)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- **A right adjoint inverts a morphism on which composition is bijective from the left
 adjoint's image.** For `ι ⊣ DQ` and `g : X ⟶ Y`, if composition with `g` is bijective on
@@ -60,6 +62,7 @@ end CategoryTheory.Adjunction
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -67,7 +70,7 @@ attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget�
 attribute [local instance] HasDerivedCategory.standard
 attribute [-instance] SheafOfModules.hasCoproducts_derivedCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : AlgebraicSpaces B S hS} {T : BigFppfOver B S hS}
 
 /-- **`DQ_X` inverts every map of modules identified with the canonical map of Stacks 0D3F.**
@@ -77,11 +80,11 @@ transition maps, and suppose `RΓ(X, -)`, read on the spaces-étale model, carri
 perfect objects. If `φ : 𝒢 ⟶ 𝒩` is, up to isomorphisms `𝒢 ≅ 𝒪_X ⊗ lim M_n` and
 `lim 𝒪_X ⊗ M_n ≅ 𝒩`, the canonical map `𝒪_X ⊗ lim M_n ⟶ lim 𝒪_X ⊗ M_n`, then `DQ_X` applied to
 `φ` in degree zero is an isomorphism. -/
-theorem isIso_coherator_map_single_of_eq_limitComparison (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isIso_coherator_map_single_of_eq_limitComparison (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hXc : IsQuasiCompactSpace B S hS X.obj) (hXs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (f : X ⟶ schemeSpace T) (hflat : IsFlat B S hS f.hom)
     (hfp : IsFinitePresentation B S hS f.hom)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (Msys : ℕᵒᵖ ⥤ ModuleCat.{u} (baseRing B S hS T))
     (hsurj : ∀ n : ℕ, Function.Surjective (Msys.map (homOfLE (Nat.le_succ n)).op))
     [HasProduct fun n : ℕ =>
@@ -102,7 +105,7 @@ theorem isIso_coherator_map_single_of_eq_limitComparison (hZ : B.Contains (⊤_ 
   have : IsIso ((qcohDerivedProp B S hS X).ι.rightAdjoint.map
       ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS X.obj X.property) 0).map
         (limit.post Msys (baseRingTensorModule B S hS X (baseRingHomOfMap f))))) :=
-    (Adjunction.ofIsLeftAdjoint (qcohDerivedProp B S hS X).ι).isIso_map_of_bijective_comp_obj _
+    (CategoryTheory.Adjunction.isIso_map_of_bijective_comp_obj (Adjunction.ofIsLeftAdjoint (qcohDerivedProp B S hS X).ι) _)
       fun E =>
         bijective_comp_single_limitComparison_baseRingTensorModule_of_isPerfect_derivedPushforward
           hZ f hflat hfp hT Msys hsurj hpush E.obj E.property
@@ -113,3 +116,4 @@ theorem isIso_coherator_map_single_of_eq_limitComparison (hZ : B.Contains (⊤_ 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

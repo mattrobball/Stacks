@@ -169,12 +169,13 @@ of [Stacks, Tag 0B64] cannot be proved from it and carries `hcurve` there.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open Stacks.Duality (isQuasicoherent_homology_derivedPushforward_of_qcqs)
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Duality (singleQuasiCoherent)
 open Stacks.Cohomology.AffineBase (moduleGlobalSections)
 open Stacks.AlgebraicGeometry.TopDegreeBaseChange
@@ -182,6 +183,7 @@ open Stacks.AlgebraicGeometry.TopDegreeBaseChange
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Morphisms into the sheaf associated with a module -/
 
@@ -202,29 +204,29 @@ sides have the same morphisms; as in
 `DerivedCategory.bijective_homologyFunctor_map_comp_singleFunctorCompHomologyFunctorIso`, the
 non-canonical ingredient appears only in the proof. -/
 theorem bijective_moduleSpecΓFunctor_map {R : CommRingCat.{u}}
-    (G : (Spec R).Modules) [G.IsQuasicoherent] (N : ModuleCat.{u} R) :
-    Function.Bijective (fun v : G ⟶ (tilde.functor R).obj N =>
-      moduleSpecΓFunctor.map v ≫ (tilde.toTildeΓNatIso.app N).inv) := by
-  let := Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent G
-  let e := asIso (Scheme.Modules.fromTildeΓ G)
-  let ρ : moduleSpecΓFunctor.obj G ≅ moduleSpecΓFunctor.obj G :=
-    moduleSpecΓFunctor.mapIso e.symm ≪≫
-      (tilde.toTildeΓNatIso.app (moduleSpecΓFunctor.obj G)).symm
-  have hρhom : ρ.hom = moduleSpecΓFunctor.map e.inv ≫
-      (tilde.toTildeΓNatIso.app (moduleSpecΓFunctor.obj G)).inv := rfl
-  have hτ : Function.Bijective (fun w : moduleSpecΓFunctor.obj G ⟶ N =>
-      e.inv ≫ (tilde.functor R).map w) :=
-    (bijective_comp_left_of_isIso (Z := (tilde.functor R).obj N) e.inv).comp
-      ⟨(tilde.functor R).map_injective, (tilde.functor R).map_surjective⟩
-  have hcomp : (fun v : G ⟶ (tilde.functor R).obj N =>
-        moduleSpecΓFunctor.map v ≫ (tilde.toTildeΓNatIso.app N).inv) ∘
-      (fun w : moduleSpecΓFunctor.obj G ⟶ N => e.inv ≫ (tilde.functor R).map w) =
-      fun w : moduleSpecΓFunctor.obj G ⟶ N => ρ.hom ≫ w := by
+    (G : (AlgebraicGeometry.Spec R).Modules) [G.IsQuasicoherent] (N : ModuleCat.{u} R) :
+    Function.Bijective (fun v : G ⟶ (AlgebraicGeometry.tilde.functor R).obj N =>
+      AlgebraicGeometry.moduleSpecΓFunctor.map v ≫ (AlgebraicGeometry.tilde.toTildeΓNatIso.app N).inv) := by
+  let := AlgebraicGeometry.Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent G
+  let e := asIso (AlgebraicGeometry.Scheme.Modules.fromTildeΓ G)
+  let ρ : AlgebraicGeometry.moduleSpecΓFunctor.obj G ≅ AlgebraicGeometry.moduleSpecΓFunctor.obj G :=
+    AlgebraicGeometry.moduleSpecΓFunctor.mapIso e.symm ≪≫
+      (AlgebraicGeometry.tilde.toTildeΓNatIso.app (AlgebraicGeometry.moduleSpecΓFunctor.obj G)).symm
+  have hρhom : ρ.hom = AlgebraicGeometry.moduleSpecΓFunctor.map e.inv ≫
+      (AlgebraicGeometry.tilde.toTildeΓNatIso.app (AlgebraicGeometry.moduleSpecΓFunctor.obj G)).inv := rfl
+  have hτ : Function.Bijective (fun w : AlgebraicGeometry.moduleSpecΓFunctor.obj G ⟶ N =>
+      e.inv ≫ (AlgebraicGeometry.tilde.functor R).map w) :=
+    (bijective_comp_left_of_isIso (Z := (AlgebraicGeometry.tilde.functor R).obj N) e.inv).comp
+      ⟨(AlgebraicGeometry.tilde.functor R).map_injective, (AlgebraicGeometry.tilde.functor R).map_surjective⟩
+  have hcomp : (fun v : G ⟶ (AlgebraicGeometry.tilde.functor R).obj N =>
+        AlgebraicGeometry.moduleSpecΓFunctor.map v ≫ (AlgebraicGeometry.tilde.toTildeΓNatIso.app N).inv) ∘
+      (fun w : AlgebraicGeometry.moduleSpecΓFunctor.obj G ⟶ N => e.inv ≫ (AlgebraicGeometry.tilde.functor R).map w) =
+      fun w : AlgebraicGeometry.moduleSpecΓFunctor.obj G ⟶ N => ρ.hom ≫ w := by
     funext w
-    have hnat := tilde.toTildeΓNatIso.inv.naturality w
+    have hnat := AlgebraicGeometry.tilde.toTildeΓNatIso.inv.naturality w
     rw [hρhom]
     simp only [Function.comp_apply]
-    exact congrArg (moduleSpecΓFunctor.map e.inv ≫ ·) hnat
+    exact congrArg (AlgebraicGeometry.moduleSpecΓFunctor.map e.inv ≫ ·) hnat
   refine (Function.Bijective.of_comp_iff _ hτ).1 ?_
   rw [hcomp]
   exact bijective_comp_left_of_isIso ρ.hom
@@ -245,7 +247,7 @@ instance isLeftAdjoint_derivedPushforward :
 /-- The comparison from degreewise direct image to `Rf_*`, the unit exhibiting `Rf_*` as a total
 right derived functor. -/
 abbrev derivedPushforwardUnit :
-    (Scheme.Modules.pushforward S.f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+    (AlgebraicGeometry.Scheme.Modules.pushforward S.f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         DerivedCategory.Qh ⟶
       DerivedCategory.Qh ⋙ Stacks.Duality.derivedPushforward S.f :=
   (Stacks.Duality.homotopyPushforward S.f).totalRightDerivedUnit DerivedCategory.Qh
@@ -262,12 +264,12 @@ The hypothesis and the conclusion are both about `CategoryTheory.Functor.rightDe
 does not mention a derived category; see this module's implementation notes. -/
 theorem isZero_rightDerived_pushforward_of_pos (F : S.X.Modules) (hF : F.IsQuasicoherent)
     (hH : IsZero (((moduleGlobalSections S.X).rightDerived 1).obj F)) (n : ℕ) (hn : 0 < n) :
-    IsZero (((Scheme.Modules.pushforward S.f).rightDerived n).obj F) := by
+    IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward S.f).rightDerived n).obj F) := by
   let := HasDerivedCategory.standard S.X.Modules
   let := HasDerivedCategory.standard S.base.Modules
   let := HasDerivedCategory.standard (ModuleCat.{u} Γ(S.X, ⊤))
   let : F.IsQuasicoherent := hF
-  have hcoh : IsZero (((moduleGlobalSections S.X).rightDerivedPlus (n : ℤ)).obj F) := by
+  have hcoh : IsZero (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections S.X) (n : ℤ))).obj F) := by
     rcases Nat.lt_or_ge n 2 with h1 | h2
     · have hn1 : n = 1 := by omega
       exact hn1 ▸ (Stacks.DerivedIndexing.isZero_rightDerived_obj_iff _ 1 F).1 hH
@@ -291,11 +293,11 @@ theorem isZero_homology_derivedPushforward_single (F : S.X.Modules) (hF : F.IsQu
         ((DerivedCategory.singleFunctor S.X.Modules 0).obj F))) := by
   rcases lt_or_gt_of_ne hj with hneg | hpos
   · exact Stacks.DerivedFunctor.isZero_homology_totalRightDerived_obj
-      (Scheme.Modules.pushforward S.f) ((DerivedCategory.singleFunctor S.X.Modules 0).obj F) 0
+      (AlgebraicGeometry.Scheme.Modules.pushforward S.f) ((DerivedCategory.singleFunctor S.X.Modules 0).obj F) 0
       j hneg
   · obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le hpos.le
     refine isZero_homologyFunctor_obj_of_isZero_rightDerivedPlus
-      (Scheme.Modules.pushforward S.f) (Stacks.Duality.derivedPushforward S.f)
+      (AlgebraicGeometry.Scheme.Modules.pushforward S.f) (Stacks.Duality.derivedPushforward S.f)
       S.derivedPushforwardUnit
       (fun I hI => isIso_app_isKInjective_of_isRightDerivedFunctor S.X _ _ _ I hI) F _ ?_
     exact (Stacks.DerivedIndexing.isZero_rightDerived_obj_iff _ n F).1
@@ -305,8 +307,8 @@ theorem isZero_homology_derivedPushforward_single (F : S.X.Modules) (hF : F.IsQu
 zeroth right derived functor; no vanishing hypothesis is involved. -/
 def derivedPushforwardSingleIso :
     DerivedCategory.singleFunctor S.X.Modules 0 ⋙ Stacks.Duality.derivedPushforward S.f ⋙
-        DerivedCategory.homologyFunctor S.base.Modules 0 ≅ Scheme.Modules.pushforward S.f :=
-  Stacks.DerivedFunctor.derivedDegreeNatIsoOfKInjective (Scheme.Modules.pushforward S.f)
+        DerivedCategory.homologyFunctor S.base.Modules 0 ≅ AlgebraicGeometry.Scheme.Modules.pushforward S.f :=
+  Stacks.DerivedFunctor.derivedDegreeNatIsoOfKInjective (AlgebraicGeometry.Scheme.Modules.pushforward S.f)
     (Stacks.Duality.derivedPushforward S.f) S.derivedPushforwardUnit
     (fun _ => Stacks.DerivedFunctor.isGE_totalRightDerived_obj _ _ 0)
     (Scheme.Modules.exists_quasiIso_isKInjective S.X) 0
@@ -319,7 +321,7 @@ right adjoint of a functor that does, so asking `ω_X[2] ≅ f^!(ω_A[2])` is as
 `ω_X ≅ f^!(ω_A)` with both modules in degree zero, and the latter mentions no shift. -/
 def baseDualizingComplex (ωA : ModuleCat.{u} S.A) :
     Stacks.Duality.quasiCoherentDerivedCategory S.base :=
-  singleQuasiCoherent ((tilde.functor (.of S.A)).obj ωA) inferInstance 0
+  singleQuasiCoherent ((AlgebraicGeometry.tilde.functor (.of S.A)).obj ωA) inferInstance 0
 
 /-- **The relative dualizing complex of the situation**, `f^! ω_A` — the twisted inverse image of
 [Stacks, Tag 0A9E] applied to the dualizing module of the base in degree zero. -/
@@ -345,7 +347,7 @@ theorem pushforwardSingle_obj (F : S.X.Modules) (hF : F.IsQuasicoherent) :
 
 section Normalization
 
-variable [IsLocallyNoetherian S.X]
+variable [AlgebraicGeometry.IsLocallyNoetherian S.X]
 
 /-- **The dualizing module of `X` normalized relative to `ω_A`** of [Stacks, Remark 0B4R]: a
 dualizing module `ω_X` on `X` together with an isomorphism `f^!(ω_A) ≅ ω_X` in `D_QCoh(𝒪_X)`,
@@ -385,7 +387,7 @@ structure DualizingNormalization (ωA : ModuleCat.{u} S.A) (ωX : S.X.Modules) w
 abbrev relativeDualizingTrace (ωA : ModuleCat.{u} S.A) :
     (Stacks.Duality.derivedPushforward S.f).obj (S.relativeDualizingComplex ωA).obj ⟶
       (DerivedCategory.singleFunctor S.base.Modules 0).obj
-        ((tilde.functor (CommRingCat.of S.A)).obj ωA) :=
+        ((AlgebraicGeometry.tilde.functor (CommRingCat.of S.A)).obj ωA) :=
   (ObjectProperty.ι _).map (Stacks.Duality.relativeDualizingComplexTrace S.f
     (isQuasicoherent_homology_derivedPushforward_of_qcqs S.f) (S.baseDualizingComplex ωA))
 
@@ -402,14 +404,14 @@ def normalizationPairing (ωA : ModuleCat.{u} S.A) (ωX : S.X.Modules)
     (c : (DerivedCategory.singleFunctor S.X.Modules 0).obj ωX ⟶
       (S.relativeDualizingComplex ωA).obj)
     (F : S.X.Modules) (φ : F ⟶ ωX) : S.globalSectionsModule F ⟶ ωA :=
-  moduleSpecΓFunctor.map ((S.derivedPushforwardSingleIso.app F).inv ≫
+  AlgebraicGeometry.moduleSpecΓFunctor.map ((S.derivedPushforwardSingleIso.app F).inv ≫
     (DerivedCategory.homologyFunctor S.base.Modules 0).map
       ((Stacks.Duality.derivedPushforward S.f).map
         ((DerivedCategory.singleFunctor S.X.Modules 0).map φ ≫ c) ≫
           S.relativeDualizingTrace ωA) ≫
     ((DerivedCategory.singleFunctorCompHomologyFunctorIso S.base.Modules 0).app
-      ((tilde.functor (CommRingCat.of S.A)).obj ωA)).hom) ≫
-  ((tilde.toTildeΓNatIso (R := CommRingCat.of S.A)).app ωA).inv
+      ((AlgebraicGeometry.tilde.functor (CommRingCat.of S.A)).obj ωA)).hom) ≫
+  ((AlgebraicGeometry.tilde.toTildeΓNatIso (R := CommRingCat.of S.A)).app ωA).inv
 
 /-- The trace `H⁰(X, ω_X) ⟶ ω_A` attached to a morphism `c : ω_X ⟶ f^!ω_A`: the duality
 pairing of `c` with the identity of `ω_X`, written out. That it *is* the pairing at the identity
@@ -417,21 +419,21 @@ is `normalizationTrace_eq_pairing_id`. -/
 def normalizationTrace (ωA : ModuleCat.{u} S.A) (ωX : S.X.Modules)
     (c : (DerivedCategory.singleFunctor S.X.Modules 0).obj ωX ⟶
       (S.relativeDualizingComplex ωA).obj) : S.globalSectionsModule ωX ⟶ ωA :=
-  moduleSpecΓFunctor.map ((S.derivedPushforwardSingleIso.app ωX).inv ≫
+  AlgebraicGeometry.moduleSpecΓFunctor.map ((S.derivedPushforwardSingleIso.app ωX).inv ≫
     (DerivedCategory.homologyFunctor S.base.Modules 0).map
       ((Stacks.Duality.derivedPushforward S.f).map c ≫ S.relativeDualizingTrace ωA) ≫
     ((DerivedCategory.singleFunctorCompHomologyFunctorIso S.base.Modules 0).app
-      ((tilde.functor (CommRingCat.of S.A)).obj ωA)).hom) ≫
-  ((tilde.toTildeΓNatIso (R := CommRingCat.of S.A)).app ωA).inv
+      ((AlgebraicGeometry.tilde.functor (CommRingCat.of S.A)).obj ωA)).hom) ≫
+  ((AlgebraicGeometry.tilde.toTildeΓNatIso (R := CommRingCat.of S.A)).app ωA).inv
 
-omit [IsLocallyNoetherian S.X] in
+omit [AlgebraicGeometry.IsLocallyNoetherian S.X] in
 /-- Global sections over `Spec(A)` of the direct image of a morphism is its global sections
 over `X`, as a map of `A`-modules. -/
 theorem moduleSpecΓFunctor_map_pushforward_map {F G : S.X.Modules} (φ : F ⟶ G) :
-    moduleSpecΓFunctor.map ((Scheme.Modules.pushforward S.f).map φ) = S.globalSectionsMap φ :=
+    AlgebraicGeometry.moduleSpecΓFunctor.map ((AlgebraicGeometry.Scheme.Modules.pushforward S.f).map φ) = S.globalSectionsMap φ :=
   rfl
 
-omit [IsLocallyNoetherian S.X] in
+omit [AlgebraicGeometry.IsLocallyNoetherian S.X] in
 /-- **The duality pairing of `c` is composition with its trace.** Every step of the pairing is
 either a functor applied to `φ` or composition with a morphism not depending on `φ`, so the
 pairing is natural in `ℱ`; its value at `φ` is therefore its value at the identity of `ω_X`
@@ -446,7 +448,7 @@ theorem normalizationPairing_eq (ωA : ModuleCat.{u} S.A) (ωX : S.X.Modules)
       (DerivedCategory.homologyFunctor S.base.Modules 0).map
         ((Stacks.Duality.derivedPushforward S.f).map
           ((DerivedCategory.singleFunctor S.X.Modules 0).map φ)) =
-      (Scheme.Modules.pushforward S.f).map φ ≫ (S.derivedPushforwardSingleIso.app ωX).inv :=
+      (AlgebraicGeometry.Scheme.Modules.pushforward S.f).map φ ≫ (S.derivedPushforwardSingleIso.app ωX).inv :=
     (S.derivedPushforwardSingleIso.inv.naturality φ).symm
   have hinner : (S.derivedPushforwardSingleIso.app F).inv ≫
       (DerivedCategory.homologyFunctor S.base.Modules 0).map
@@ -454,23 +456,23 @@ theorem normalizationPairing_eq (ωA : ModuleCat.{u} S.A) (ωX : S.X.Modules)
           ((DerivedCategory.singleFunctor S.X.Modules 0).map φ ≫ c) ≫
             S.relativeDualizingTrace ωA) ≫
       ((DerivedCategory.singleFunctorCompHomologyFunctorIso S.base.Modules 0).app
-        ((tilde.functor (CommRingCat.of S.A)).obj ωA)).hom =
-      (Scheme.Modules.pushforward S.f).map φ ≫ ((S.derivedPushforwardSingleIso.app ωX).inv ≫
+        ((AlgebraicGeometry.tilde.functor (CommRingCat.of S.A)).obj ωA)).hom =
+      (AlgebraicGeometry.Scheme.Modules.pushforward S.f).map φ ≫ ((S.derivedPushforwardSingleIso.app ωX).inv ≫
         (DerivedCategory.homologyFunctor S.base.Modules 0).map
           ((Stacks.Duality.derivedPushforward S.f).map c ≫ S.relativeDualizingTrace ωA) ≫
         ((DerivedCategory.singleFunctorCompHomologyFunctorIso S.base.Modules 0).app
-          ((tilde.functor (CommRingCat.of S.A)).obj ωA)).hom) := by
+          ((AlgebraicGeometry.tilde.functor (CommRingCat.of S.A)).obj ωA)).hom) := by
     simp only [Functor.map_comp, Category.assoc]
     rw [reassoc_of% hpre]
-  refine (congrArg (fun w : (Scheme.Modules.pushforward S.f).obj F ⟶
-      (tilde.functor (CommRingCat.of S.A)).obj ωA => moduleSpecΓFunctor.map w ≫
-        ((tilde.toTildeΓNatIso (R := CommRingCat.of S.A)).app ωA).inv) hinner).trans ?_
-  exact (congrArg (fun v : moduleSpecΓFunctor.obj ((Scheme.Modules.pushforward S.f).obj F) ⟶
-      moduleSpecΓFunctor.obj ((tilde.functor (CommRingCat.of S.A)).obj ωA) =>
-      v ≫ ((tilde.toTildeΓNatIso (R := CommRingCat.of S.A)).app ωA).inv)
-      (moduleSpecΓFunctor.map_comp _ _)).trans (Category.assoc _ _ _)
+  refine (congrArg (fun w : (AlgebraicGeometry.Scheme.Modules.pushforward S.f).obj F ⟶
+      (AlgebraicGeometry.tilde.functor (CommRingCat.of S.A)).obj ωA => AlgebraicGeometry.moduleSpecΓFunctor.map w ≫
+        ((AlgebraicGeometry.tilde.toTildeΓNatIso (R := CommRingCat.of S.A)).app ωA).inv) hinner).trans ?_
+  exact (congrArg (fun v : AlgebraicGeometry.moduleSpecΓFunctor.obj ((AlgebraicGeometry.Scheme.Modules.pushforward S.f).obj F) ⟶
+      AlgebraicGeometry.moduleSpecΓFunctor.obj ((AlgebraicGeometry.tilde.functor (CommRingCat.of S.A)).obj ωA) =>
+      v ≫ ((AlgebraicGeometry.tilde.toTildeΓNatIso (R := CommRingCat.of S.A)).app ωA).inv)
+      (AlgebraicGeometry.moduleSpecΓFunctor.map_comp _ _)).trans (Category.assoc _ _ _)
 
-omit [IsLocallyNoetherian S.X] in
+omit [AlgebraicGeometry.IsLocallyNoetherian S.X] in
 /-- **Relative duality in degree zero for a module isomorphic to `f^!ω_A`.** When `c` is
 invertible the duality pairing is bijective against every quasi-coherent `ℱ` whose first
 cohomology vanishes: it is the composite of six bijections — placing `φ` in degree zero (the
@@ -483,7 +485,7 @@ theorem bijective_normalizationPairing (ωA : ModuleCat.{u} S.A) (ωX : S.X.Modu
     (F : S.X.Modules) (hF : F.IsQuasicoherent)
     (hH : IsZero (((moduleGlobalSections S.X).rightDerived 1).obj F)) :
     Function.Bijective (S.normalizationPairing ωA ωX c F) := by
-  let : ((Scheme.Modules.pushforward S.f).obj F).IsQuasicoherent :=
+  let : ((AlgebraicGeometry.Scheme.Modules.pushforward S.f).obj F).IsQuasicoherent :=
     isQuasicoherent_of_iso S.base _ _ (S.derivedPushforwardSingleIso.app F)
       ((isQuasicoherent_homology_derivedPushforward_of_qcqs S.f) (singleQuasiCoherent F hF 0) 0)
   have hb1 : Function.Bijective
@@ -526,14 +528,14 @@ theorem bijective_normalizationPairing (ωA : ModuleCat.{u} S.A) (ωX : S.X.Modu
       ((Stacks.Duality.derivedPushforward S.f).obj
         ((DerivedCategory.singleFunctor S.X.Modules 0).obj F)) 0
       (fun j hj => S.isZero_homology_derivedPushforward_single F hF hH j hj)
-      ((tilde.functor (CommRingCat.of S.A)).obj ωA)
-  have hb5 := bijective_comp_left_of_isIso (Z := (tilde.functor (CommRingCat.of S.A)).obj ωA)
+      ((AlgebraicGeometry.tilde.functor (CommRingCat.of S.A)).obj ωA)
+  have hb5 := bijective_comp_left_of_isIso (Z := (AlgebraicGeometry.tilde.functor (CommRingCat.of S.A)).obj ωA)
     (S.derivedPushforwardSingleIso.app F).inv
   have hb6 := bijective_moduleSpecΓFunctor_map (R := CommRingCat.of S.A)
-    ((Scheme.Modules.pushforward S.f).obj F) ωA
+    ((AlgebraicGeometry.Scheme.Modules.pushforward S.f).obj F) ωA
   exact hb6.comp (hb5.comp (hb4.comp (hb3.comp (hb2.comp hb1))))
 
-omit [IsLocallyNoetherian S.X] in
+omit [AlgebraicGeometry.IsLocallyNoetherian S.X] in
 /-- The trace is the duality pairing at the identity. -/
 theorem normalizationTrace_eq_pairing_id (ωA : ModuleCat.{u} S.A) (ωX : S.X.Modules)
     (c : (DerivedCategory.singleFunctor S.X.Modules 0).obj ωX ⟶
@@ -600,3 +602,4 @@ end RationalSingularitySituation
 end AlgebraicGeometry
 
 end
+end Stacks

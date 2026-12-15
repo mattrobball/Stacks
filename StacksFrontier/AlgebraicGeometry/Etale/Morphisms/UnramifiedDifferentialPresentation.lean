@@ -160,7 +160,7 @@ variable {X Y : Scheme.{u}}
 of the germs at `i z` of the ideal defining `i` generate the stalk of `Ω_{W/V}` at `i z`, where
 that stalk is read as the Kähler differentials of `g`'s map of local rings and the stalk of the
 ideal as the kernel of `i`'s map of local rings. -/
-def IdealDifferentialsGenerateAt {U W V : Scheme.{u}} (g : W ⟶ V) (i : U ⟶ W) (z : U) : Prop :=
+def _root_.Stacks.AlgebraicGeometry.IdealDifferentialsGenerateAt {U W V : Scheme.{u}} (g : W ⟶ V) (i : U ⟶ W) (z : U) : Prop :=
   let : Algebra ↥(V.presheaf.stalk (g (i z))) ↥(W.presheaf.stalk (i z)) :=
     (g.stalkMap (i z)).hom.toAlgebra
   Submodule.span ↥(W.presheaf.stalk (i z))
@@ -171,21 +171,21 @@ def IdealDifferentialsGenerateAt {U W V : Scheme.{u}} (g : W ⟶ V) (i : U ⟶ W
 `f x` and a commutative triangle `U ⟶ 𝔸ⁿ_V ⟶ V` over `V` whose second leg is the restriction of
 `f`, in which the first map is a closed immersion whose defining ideal has differentials
 generating `Ω_{𝔸ⁿ_V/V}` at the image of `x`. -/
-def HasDifferentialPresentationAt (f : X ⟶ Y) (x : X) : Prop :=
+def _root_.Stacks.AlgebraicGeometry.HasDifferentialPresentationAt (f : X ⟶ Y) (x : X) : Prop :=
   ∃ (U : X.Opens) (hxU : x ∈ U) (V : Y.Opens) (hUV : U ≤ f ⁻¹ᵁ V) (n : ℕ)
       (i : U.toScheme ⟶ AffineSpace (ULift.{u} (Fin n)) V.toScheme),
     IsClosedImmersion i ∧
       i ≫ (AffineSpace.over (ULift.{u} (Fin n)) V.toScheme).hom = f.resLE V U hUV ∧
-      IdealDifferentialsGenerateAt
+      Stacks.AlgebraicGeometry.IdealDifferentialsGenerateAt
         (AffineSpace.over (ULift.{u} (Fin n)) V.toScheme).hom i ⟨x, hxU⟩
 
 /-- **The map of local rings of a composite is formally unramified exactly when the generation
 condition holds.** For `i : U ⟶ W` surjective on stalks and `g : W ⟶ V`, formal unramifiedness of
 the map of local rings of `i ≫ g` at `z` is the statement that the differentials of
 `ker (i.stalkMap z)` generate `Ω_{W/V}` at `i z`. -/
-theorem formallyUnramified_comp_stalkMap_iff {U W V : Scheme.{u}} (i : U ⟶ W) (g : W ⟶ V)
+theorem _root_.Stacks.AlgebraicGeometry.formallyUnramified_comp_stalkMap_iff {U W V : Scheme.{u}} (i : U ⟶ W) (g : W ⟶ V)
     [SurjectiveOnStalks i] (z : U) :
-    ((i ≫ g).stalkMap z).hom.FormallyUnramified ↔ IdealDifferentialsGenerateAt g i z := by
+    ((i ≫ g).stalkMap z).hom.FormallyUnramified ↔ Stacks.AlgebraicGeometry.IdealDifferentialsGenerateAt g i z := by
   let : Algebra ↥(V.presheaf.stalk (g (i z))) ↥(W.presheaf.stalk (i z)) :=
     (g.stalkMap (i z)).hom.toAlgebra
   let : Algebra ↥(W.presheaf.stalk (i z)) ↥(U.presheaf.stalk z) :=
@@ -206,7 +206,7 @@ theorem formallyUnramified_comp_stalkMap_iff {U W V : Scheme.{u}} (i : U ⟶ W) 
       ((Stacks.KaehlerDifferential.span_D_ker_eq_top_iff_subsingleton _ _ _ hsurj).mp h))⟩
 
 /-- The map of local rings of an open immersion is an isomorphism. -/
-theorem isIso_opens_ι_stalkMap (U : X.Opens) (z : U) : IsIso (U.ι.stalkMap z) := by
+theorem _root_.Stacks.AlgebraicGeometry.isIso_opens_ι_stalkMap (U : X.Opens) (z : U) : IsIso (U.ι.stalkMap z) := by
   rw [← Scheme.Opens.stalkIso_inv]
   exact (U.stalkIso z).symm.isIso_hom
 
@@ -214,11 +214,11 @@ theorem isIso_opens_ι_stalkMap (U : X.Opens) (z : U) : IsIso (U.ι.stalkMap z) 
 of `f` through a morphism surjective on stalks.** If `i : U ⟶ W` is surjective on stalks and
 `i ≫ g` is the restriction of `f` to `U` over `V`, then `f` is unramified at `x` exactly when the
 differentials of `ker (i.stalkMap x)` generate the relative differentials of `g` at `i x`. -/
-theorem stalkwiseUnramifiedAt_iff_idealDifferentialsGenerateAt (f : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.stalkwiseUnramifiedAt_iff_idealDifferentialsGenerateAt (f : X ⟶ Y)
     [IsLocallyNoetherian Y] [LocallyOfFiniteType f] {x : X} {U : X.Opens} (hxU : x ∈ U)
     {V : Y.Opens} (hUV : U ≤ f ⁻¹ᵁ V) {W : Scheme.{u}} (i : U.toScheme ⟶ W)
     [SurjectiveOnStalks i] (g : W ⟶ V.toScheme) (htri : i ≫ g = f.resLE V U hUV) :
-    StalkwiseUnramifiedAt f x ↔ IdealDifferentialsGenerateAt g i ⟨x, hxU⟩ := by
+    Stacks.AlgebraicGeometry.StalkwiseUnramifiedAt f x ↔ Stacks.AlgebraicGeometry.IdealDifferentialsGenerateAt g i ⟨x, hxU⟩ := by
   let _ : Algebra (Y.presheaf.stalk (f x)) (X.presheaf.stalk x) := (f.stalkMap x).hom.toAlgebra
   set z : U.toScheme := ⟨x, hxU⟩
   have hcomm : (i ≫ g) ≫ V.ι = U.ι ≫ f := by
@@ -228,11 +228,11 @@ theorem stalkwiseUnramifiedAt_iff_idealDifferentialsGenerateAt (f : X ⟶ Y)
   have e3 : (((i ≫ g) ≫ V.ι).stalkMap z).hom =
       ((i ≫ g).stalkMap z).hom.comp (V.ι.stalkMap ((i ≫ g) z)).hom :=
     congrArg CommRingCat.Hom.hom (Scheme.Hom.stalkMap_comp (i ≫ g) V.ι z)
-  have step1 : StalkwiseUnramifiedAt f x ↔ ((U.ι ≫ f).stalkMap z).hom.FormallyUnramified := by
+  have step1 : Stacks.AlgebraicGeometry.StalkwiseUnramifiedAt f x ↔ ((U.ι ≫ f).stalkMap z).hom.FormallyUnramified := by
     rw [e1]
     exact RingHom.formallyUnramified_algebraMap.symm.trans
       (@RingHom.RespectsIso.cancel_right_isIso _ RingHom.FormallyUnramified.respectsIso
-        _ _ _ (f.stalkMap x) (U.ι.stalkMap z) (isIso_opens_ι_stalkMap U z)).symm
+        _ _ _ (f.stalkMap x) (U.ι.stalkMap z) (Stacks.AlgebraicGeometry.isIso_opens_ι_stalkMap U z)).symm
   have step2 : ((U.ι ≫ f).stalkMap z).hom.FormallyUnramified ↔
       (((i ≫ g) ≫ V.ι).stalkMap z).hom.FormallyUnramified := by rw [hcomm]
   have step3 : (((i ≫ g) ≫ V.ι).stalkMap z).hom.FormallyUnramified ↔
@@ -240,17 +240,17 @@ theorem stalkwiseUnramifiedAt_iff_idealDifferentialsGenerateAt (f : X ⟶ Y)
     rw [e3]
     exact @RingHom.RespectsIso.cancel_left_isIso _ RingHom.FormallyUnramified.respectsIso
       _ _ _ (V.ι.stalkMap ((i ≫ g) z)) ((i ≫ g).stalkMap z)
-      (isIso_opens_ι_stalkMap V ((i ≫ g) z))
-  exact step1.trans (step2.trans (step3.trans (formallyUnramified_comp_stalkMap_iff i g z)))
+      (Stacks.AlgebraicGeometry.isIso_opens_ι_stalkMap V ((i ≫ g) z))
+  exact step1.trans (step2.trans (step3.trans (Stacks.AlgebraicGeometry.formallyUnramified_comp_stalkMap_iff i g z)))
 
 /-- **Stacks Project, Tag 024P, condition (3).** For a morphism locally of finite type to a
 locally Noetherian scheme, unramifiedness at `x` is equivalent to the existence of a local closed
 immersion into an affine space over an open of the target whose defining ideal has generating
 differentials at the image of `x`. -/
 @[stacks 024P "equivalence of conditions (1) and (3)"]
-theorem stalkwiseUnramifiedAt_iff_hasDifferentialPresentationAt (f : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.stalkwiseUnramifiedAt_iff_hasDifferentialPresentationAt (f : X ⟶ Y)
     [IsLocallyNoetherian Y] [LocallyOfFiniteType f] (x : X) :
-    StalkwiseUnramifiedAt f x ↔ HasDifferentialPresentationAt f x := by
+    Stacks.AlgebraicGeometry.StalkwiseUnramifiedAt f x ↔ Stacks.AlgebraicGeometry.HasDifferentialPresentationAt f x := by
   refine ⟨fun h ↦ ?_, ?_⟩
   · obtain ⟨V, hV, hfxV, -⟩ :=
       exists_isAffineOpen_mem_and_subset (X := Y) (x := f x) (U := ⊤) trivial
@@ -258,11 +258,11 @@ theorem stalkwiseUnramifiedAt_iff_hasDifferentialPresentationAt (f : X ⟶ Y)
       exists_isAffineOpen_mem_and_subset (X := X) (x := x) (U := f ⁻¹ᵁ V) hfxV
     have hUV : U ≤ f ⁻¹ᵁ V := hUsub
     obtain ⟨n, i, hi, hbase⟩ :=
-      exists_isClosedImmersion_affineSpace_resLE f ⟨V, hV⟩ ⟨U, hU⟩ hUV
+      Stacks.AlgebraicGeometry.exists_isClosedImmersion_affineSpace_resLE f ⟨V, hV⟩ ⟨U, hU⟩ hUV
     exact ⟨U, hxU, V, hUV, n, i, hi, hbase,
-      (stalkwiseUnramifiedAt_iff_idealDifferentialsGenerateAt f hxU hUV i _ hbase).mp h⟩
+      (Stacks.AlgebraicGeometry.stalkwiseUnramifiedAt_iff_idealDifferentialsGenerateAt f hxU hUV i _ hbase).mp h⟩
   · rintro ⟨U, hxU, V, hUV, n, i, hi, hbase, hspan⟩
-    exact (stalkwiseUnramifiedAt_iff_idealDifferentialsGenerateAt f hxU hUV i _ hbase).mpr hspan
+    exact (Stacks.AlgebraicGeometry.stalkwiseUnramifiedAt_iff_idealDifferentialsGenerateAt f hxU hUV i _ hbase).mpr hspan
 
 /-- **Stacks Project, Tag 024P.** Let `Y` be a locally Noetherian scheme, `f : X ⟶ Y` a morphism
 locally of finite type and `x` a point of `X`. The following are equivalent: `f` is unramified at
@@ -271,16 +271,16 @@ locally of finite type and `x` a point of `X`. The following are equivalent: `f`
 generating differentials at the image of `x`; and the diagonal `Δ_{X/Y}` is a local isomorphism
 at `x`. -/
 @[stacks 024P "equivalence of conditions (1), (2), (3) and (4)"]
-theorem stalkwiseUnramifiedAt_tfae₄ (f : X ⟶ Y) [IsLocallyNoetherian Y] [LocallyOfFiniteType f]
+theorem _root_.Stacks.AlgebraicGeometry.stalkwiseUnramifiedAt_tfae₄ (f : X ⟶ Y) [IsLocallyNoetherian Y] [LocallyOfFiniteType f]
     (x : X) :
     List.TFAE [
-      StalkwiseUnramifiedAt f x,
-      Subsingleton ((Scheme.Hom.relativeDifferentials f).presheaf.stalk x),
-      HasDifferentialPresentationAt f x,
+      Stacks.AlgebraicGeometry.StalkwiseUnramifiedAt f x,
+      Subsingleton ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).presheaf.stalk x),
+      Stacks.AlgebraicGeometry.HasDifferentialPresentationAt f x,
       ∃ U : X.Opens, x ∈ U ∧ IsOpenImmersion (U.ι ≫ pullback.diagonal f)] := by
-  have h := stalkwiseUnramifiedAt_tfae f x
+  have h := Stacks.AlgebraicGeometry.stalkwiseUnramifiedAt_tfae f x
   tfae_have 1 ↔ 2 := h.out 1 2
-  tfae_have 1 ↔ 3 := stalkwiseUnramifiedAt_iff_hasDifferentialPresentationAt f x
+  tfae_have 1 ↔ 3 := Stacks.AlgebraicGeometry.stalkwiseUnramifiedAt_iff_hasDifferentialPresentationAt f x
   tfae_have 1 ↔ 4 := h.out 1 3
   tfae_finish
 

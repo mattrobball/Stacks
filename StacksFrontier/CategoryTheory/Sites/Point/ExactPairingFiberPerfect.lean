@@ -205,33 +205,33 @@ theorem ulift_μ_map_tensorDesc {F G H : Sheaf J (ModuleCat.{max v u} R)}
     (β : ∀ U, F.obj.obj U →ₗ[R] G.obj.obj U →ₗ[R] H.obj.obj U)
     (hβ : ∀ {U V : Cᵒᵖ} (f : U ⟶ V) (a : F.obj.obj U) (b : G.obj.obj U),
       H.obj.map f (β U a b) = β V (F.obj.map f a) (G.obj.map f b)) :
-    (μ (Φ.ulift.{w'}).sheafFiber F G ≫ (Φ.ulift.{w'}).sheafFiber.map (Sheaf.tensorDesc β hβ)) ≫
-        (Φ.sheafFiberUliftNatIso (ModuleCat.{max v u} R)).hom.app H =
-      ((Φ.sheafFiberUliftNatIso (ModuleCat.{max v u} R)).hom.app F ⊗ₘ
-        (Φ.sheafFiberUliftNatIso (ModuleCat.{max v u} R)).hom.app G) ≫
-        μ Φ.sheafFiber F G ≫ Φ.sheafFiber.map (Sheaf.tensorDesc β hβ) := by
-  refine sheafFiber_tensor_hom_ext (Φ.ulift.{w'}) fun X x => ?_
+    (μ ((CategoryTheory.GrothendieckTopology.Point.ulift.{w'} Φ)).sheafFiber F G ≫ ((CategoryTheory.GrothendieckTopology.Point.ulift.{w'} Φ)).sheafFiber.map (CategoryTheory.Sheaf.tensorDesc β hβ)) ≫
+        ((CategoryTheory.GrothendieckTopology.Point.sheafFiberUliftNatIso Φ (ModuleCat.{max v u} R))).hom.app H =
+      (((CategoryTheory.GrothendieckTopology.Point.sheafFiberUliftNatIso Φ (ModuleCat.{max v u} R))).hom.app F ⊗ₘ
+        ((CategoryTheory.GrothendieckTopology.Point.sheafFiberUliftNatIso Φ (ModuleCat.{max v u} R))).hom.app G) ≫
+        μ Φ.sheafFiber F G ≫ Φ.sheafFiber.map (CategoryTheory.Sheaf.tensorDesc β hβ) := by
+  refine sheafFiber_tensor_hom_ext ((CategoryTheory.GrothendieckTopology.Point.ulift.{w'} Φ)) fun X x => ?_
   have hu : ∀ K : Sheaf J (ModuleCat.{max v u} R),
-      (Φ.ulift.{w'}).toPresheafFiber X x K.obj ≫
-          (Φ.sheafFiberUliftNatIso (ModuleCat.{max v u} R)).hom.app K =
+      ((CategoryTheory.GrothendieckTopology.Point.ulift.{w'} Φ)).toPresheafFiber X x K.obj ≫
+          ((CategoryTheory.GrothendieckTopology.Point.sheafFiberUliftNatIso Φ (ModuleCat.{max v u} R))).hom.app K =
         Φ.toPresheafFiber X x.down K.obj := fun K =>
-    GrothendieckTopology.Point.toPresheafFiber_ulift_comp_presheafFiberUliftIso_hom Φ _ K.obj X x
-  have h₁ := Sheaf.toPresheafFiber_tensorHom_μ_sheafFiber_map_tensorDesc (Φ.ulift.{w'}) β hβ X x
-  have h₂ := Sheaf.toPresheafFiber_tensorHom_μ_sheafFiber_map_tensorDesc Φ β hβ X x.down
-  let uF := (Φ.sheafFiberUliftNatIso (ModuleCat.{max v u} R)).hom.app F
-  let uG := (Φ.sheafFiberUliftNatIso (ModuleCat.{max v u} R)).hom.app G
-  let uH := (Φ.sheafFiberUliftNatIso (ModuleCat.{max v u} R)).hom.app H
-  let gF := (Φ.ulift.{w'}).toPresheafFiber X x F.obj
-  let gG := (Φ.ulift.{w'}).toPresheafFiber X x G.obj
-  let m₁ := μ (Φ.ulift.{w'}).sheafFiber F G ≫ (Φ.ulift.{w'}).sheafFiber.map (Sheaf.tensorDesc β hβ)
-  let m₂ := μ Φ.sheafFiber F G ≫ Φ.sheafFiber.map (Sheaf.tensorDesc β hβ)
+    CategoryTheory.GrothendieckTopology.Point.toPresheafFiber_ulift_comp_presheafFiberUliftIso_hom Φ _ K.obj X x
+  have h₁ := CategoryTheory.Sheaf.toPresheafFiber_tensorHom_μ_sheafFiber_map_tensorDesc ((CategoryTheory.GrothendieckTopology.Point.ulift.{w'} Φ)) β hβ X x
+  have h₂ := CategoryTheory.Sheaf.toPresheafFiber_tensorHom_μ_sheafFiber_map_tensorDesc Φ β hβ X x.down
+  let uF := ((CategoryTheory.GrothendieckTopology.Point.sheafFiberUliftNatIso Φ (ModuleCat.{max v u} R))).hom.app F
+  let uG := ((CategoryTheory.GrothendieckTopology.Point.sheafFiberUliftNatIso Φ (ModuleCat.{max v u} R))).hom.app G
+  let uH := ((CategoryTheory.GrothendieckTopology.Point.sheafFiberUliftNatIso Φ (ModuleCat.{max v u} R))).hom.app H
+  let gF := ((CategoryTheory.GrothendieckTopology.Point.ulift.{w'} Φ)).toPresheafFiber X x F.obj
+  let gG := ((CategoryTheory.GrothendieckTopology.Point.ulift.{w'} Φ)).toPresheafFiber X x G.obj
+  let m₁ := μ ((CategoryTheory.GrothendieckTopology.Point.ulift.{w'} Φ)).sheafFiber F G ≫ ((CategoryTheory.GrothendieckTopology.Point.ulift.{w'} Φ)).sheafFiber.map (CategoryTheory.Sheaf.tensorDesc β hβ)
+  let m₂ := μ Φ.sheafFiber F G ≫ Φ.sheafFiber.map (CategoryTheory.Sheaf.tensorDesc β hβ)
   have e₁ : (gF ⊗ₘ gG) ≫ m₁ ≫ uH =
-      (Sheaf.presheafTensorDesc β hβ).app (op X) ≫ Φ.toPresheafFiber X x.down H.obj :=
+      (CategoryTheory.Sheaf.presheafTensorDesc β hβ).app (op X) ≫ Φ.toPresheafFiber X x.down H.obj :=
     (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ uH) h₁).trans
-      ((Category.assoc _ _ _).trans (congrArg ((Sheaf.presheafTensorDesc β hβ).app (op X) ≫ ·)
+      ((Category.assoc _ _ _).trans (congrArg ((CategoryTheory.Sheaf.presheafTensorDesc β hβ).app (op X) ≫ ·)
         (hu H))))
   have e₂ : (gF ⊗ₘ gG) ≫ (uF ⊗ₘ uG) ≫ m₂ =
-      (Sheaf.presheafTensorDesc β hβ).app (op X) ≫ Φ.toPresheafFiber X x.down H.obj :=
+      (CategoryTheory.Sheaf.presheafTensorDesc β hβ).app (op X) ≫ Φ.toPresheafFiber X x.down H.obj :=
     (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ m₂)
       ((tensorHom_comp_tensorHom gF gG uF uG).trans (congrArg₂ (· ⊗ₘ ·) (hu F) (hu G)))).trans h₂)
   exact e₁.trans e₂.symm

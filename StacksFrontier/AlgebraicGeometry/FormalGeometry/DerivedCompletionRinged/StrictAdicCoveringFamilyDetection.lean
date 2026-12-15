@@ -65,13 +65,15 @@ statement below is the input to that one, not a corollary of it.
 * [Stacks Project, Tag 01SB](https://stacks.math.columbia.edu/tag/01SB)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.additive_restrictModulesToSlice
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -167,3 +169,4 @@ end Cover
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

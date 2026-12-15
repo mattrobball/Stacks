@@ -40,8 +40,8 @@ the projection `pr₂ : 𝔸² ⟶ 𝔸¹_t`, this is the first half `R⁰ pr₂
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.LAdicTower AlgebraicGeometry
-open AlgebraicGeometry.SmallEtale Stacks.ArtinSchreier
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.CategoryTheory.LAdicTower AlgebraicGeometry
+open _root_.Stacks.AlgebraicGeometry.SmallEtale Stacks.ArtinSchreier
 
 universe u
 
@@ -49,18 +49,18 @@ namespace Stacks.EtaleCohomology
 
 section LocallyConstant
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [hW : ∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [hW : ∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj] [Fact ℓ.Prime]
+  [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
 
 /-- **The levels of a lisse ℓ-adic sheaf are locally constant of finite type as sheaves of
 `ℤ_ℓ`-modules on Mathlib's small étale site**: a level is finite locally constant
@@ -70,8 +70,8 @@ values finite, and the condition transports along the equivalence of the two sma
 theorem LAdicSheaf.isFiniteTypeLocallyConstant_padicTower_of_isLisse
     (F : LAdicSheaf.{u, u + 1} B X ℓ) (hF : F.IsLisse) (n : ℕ) :
     Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant.{u + 1} ℤ_[ℓ] X.obj.smallEtaleTopology
-      (towerObj (LAdicSheaf.padicTower B X ℓ F) n) := by
-  let J := SmallEtale.topology B X.obj X.property
+      (CategoryTheory.towerObj (LAdicSheaf.padicTower B X ℓ F) n) := by
+  let J := topology B X.obj X.property
   let hWn : ∀ V, HasWeakSheafify (J.over V) (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1)))) :=
     fun V => hW n X V
   have : J.HasSheafCompose
@@ -94,7 +94,7 @@ theorem LAdicSheaf.isFiniteTypeLocallyConstant_padicTower_of_isLisse
         have : Finite ((ModuleCat.restrictScalars.{u + 1} (PadicInt.toZModPow (n + 1))).obj E) :=
           hE'
         exact Module.Finite.of_finite) _ h₁
-  exact (SmallEtale.isFiniteTypeLocallyConstant_sheafEquiv_functor_iff B X ℤ_[ℓ] _).2 h₂
+  exact (isFiniteTypeLocallyConstant_sheafEquiv_functor_iff B X ℤ_[ℓ] _).2 h₂
 
 end LocallyConstant
 
@@ -109,7 +109,7 @@ theorem connectedSpace_pullback_and_not_isProper_of_isPullback_affineLine {P T :
     {a : P ⟶ Spec (.of (Polynomial k))} {f : P ⟶ T} {t : T ⟶ Spec (.of k)}
     (sq : IsPullback a f (affineLineStructureMap k) t) (Ω : Type u) [Field Ω]
     (s : Spec (.of Ω) ⟶ T) :
-    ConnectedSpace ↥(pullback f s) ∧ ¬ IsProper (pullback.snd f s) := by
+    ConnectedSpace ↥(Limits.pullback f s) ∧ ¬ IsProper (pullback.snd f s) := by
   have h := (IsPullback.of_hasPullback f s).paste_horiz sq
   let e := h.isoIsPullback _ _ (isPullback_affineLineBaseChange_of_hom k (s ≫ t))
   have he : e.hom ≫ (AffineSpace (ULift.{u} (Fin 1)) (Spec (.of Ω)) ↘ Spec (.of Ω)) =
@@ -119,7 +119,7 @@ theorem connectedSpace_pullback_and_not_isProper_of_isPullback_affineLine {P T :
   refine ⟨?_, fun hP => ?_⟩
   · let h' := Scheme.homeoOfIso e.symm
     exact h'.surjective.connectedSpace h'.continuous
-  · refine not_isProper_affineSpace Ω (ULift.{u} (Fin 1)) ?_
+  · refine AlgebraicGeometry.not_isProper_affineSpace Ω (ULift.{u} (Fin 1)) ?_
     rw [← (Iso.inv_comp_eq e).2 he.symm]
     infer_instance
 
@@ -130,7 +130,7 @@ section DegreeZero
 attribute [local instance] HasDerivedCategory.standard
   etaleModuleInverseImage_preservesFiniteLimits etaleModuleInverseImage_preservesFiniteColimits
 
-variable (k : Type u) [Field k] (Λ : Type) [Ring Λ]
+variable (k : Type u) [Field k] (Λ : Type) [_root_.Ring Λ]
 
 /-- **`R⁰ f_! G = 0` on a relative affine line** `P = 𝔸¹_k ×_k T ⟶ T`, for a sheaf `G` locally
 constant of finite type killed by a positive integer: on a geometric fibre `𝔸¹_Ω` of `f`, connected
@@ -142,7 +142,7 @@ the vanishing is checked on the geometric fibres by proper base change
 theorem isZero_lowerShriekHomology_zero_of_isPullback_affineLine {P T : Scheme.{u}}
     {a : P ⟶ Spec (.of (Polynomial k))} {f : P ⟶ T} {t : T ⟶ Spec (.of k)}
     (sq : IsPullback a f (affineLineStructureMap k) t) [LocallyOfFiniteType f] [QuasiCompact f]
-    [IsSeparated f] (j : CompactificationOf (Over.mk f)) (G : EtaleModules.{u, 0} Λ P) (m : ℕ)
+    [IsSeparated f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (G : EtaleModules.{u, 0} Λ P) (m : ℕ)
     (hm : 0 < m) (hG : m • 𝟙 G = 0)
     (hlc : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant.{u + 1} Λ P.smallEtaleTopology G) :
     IsZero ((lowerShriekHomology Λ f j 0).obj G) := by
@@ -150,8 +150,8 @@ theorem isZero_lowerShriekHomology_zero_of_isPullback_affineLine {P T : Scheme.{
   refine isZero_homology_derivedLowerShriek_of_geometricFibres Λ f j _ m hm ?_ 0 fun y => ?_
   · rw [← CategoryTheory.Functor.map_id (DerivedCategory.Plus.singleFunctor _ 0),
       ← Functor.map_nsmul, hG, Functor.map_zero]
-  let s := (GeometricPoint.ofPoint T y).hom
-  let Ω := (GeometricPoint.ofPoint T y).residueField
+  let s := (AlgebraicGeometry.GeometricPoint.ofPoint T y).hom
+  let Ω := (AlgebraicGeometry.GeometricPoint.ofPoint T y).residueField
   let f' := pullback.snd f s
   let u' := pullback.fst f s
   have hp := IsPullback.of_hasPullback f s
@@ -177,23 +177,23 @@ section Laumon
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (k' : Type u) [Field k'] [Fintype k'] (B : BigEtaleSite.{u})
-  (hS : schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
-  (hL : schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
+variable (k' : Type u) [Field k'] [Fintype k'] (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (hS : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
+  (hL : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
   {ℓ : ℕ} [Fact ℓ.Prime] {E : Type} [Field E] [Algebra ℚ_[ℓ] E] {d : ℕ}
   (b : Module.Basis (Fin d) ℚ_[ℓ] E) (ψ' : AddChar k' E) (n₀ : ℕ) (c : k')
-  (z : GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
-  (p₀ : (finiteEtaleFiberFunctor z).obj
+  (z : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor z).obj
     (Stacks.ArtinSchreier.cover k' (Polynomial (Polynomial k')) (laumonKernel k' n₀ c))) {m : ℕ}
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
 omit [Fintype k'] in
@@ -210,17 +210,17 @@ flat model, whose bottom level is locally constant of finite type and killed by 
 the affine line over the `t`-line
 (`Stacks.EtaleCohomology.isZero_lowerShriekHomology_zero_of_isPullback_affineLine`). -/
 theorem isZero_lowerShriekHomology_zero_laumonFamilySheaf_flatModel
-    (σ₁ : EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
+    (σ₁ : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
       GL (Fin m) E) (hσ₁ : Continuous (restrictScalarsRep b σ₁))
-    (jg : CompactificationOf (Over.mk (B.inclusion.map (laumonFamilyProjection k' B hS hL)))) :
-    haveI : IsNoetherian (Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS).obj :=
-      inferInstanceAs (IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
+    (jg : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map (laumonFamilyProjection k' B hS hL)))) :
+    haveI : AlgebraicGeometry.IsNoetherian (Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS).obj :=
+      inferInstanceAs (AlgebraicGeometry.IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
     IsZero ((lowerShriekHomology ℤ_[ℓ] (B.inclusion.map (laumonFamilyProjection k' B hS hL))
         jg 0).obj
-        (towerObj (LAdicSheaf.padicTower B _ ℓ (LAdicSheaf.flatModel B ℓ
+        (CategoryTheory.towerObj (LAdicSheaf.padicTower B _ ℓ (LAdicSheaf.flatModel B ℓ
           (laumonFamilySheaf k' B hS b ψ' n₀ c z p₀ σ₁ hσ₁).toLAdicSheaf)) 0)) := by
-  have : IsNoetherian (Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS).obj :=
-    inferInstanceAs (IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
+  have : AlgebraicGeometry.IsNoetherian (Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS).obj :=
+    inferInstanceAs (AlgebraicGeometry.IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
   let X := Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS
   let K := (laumonFamilySheaf k' B hS b ψ' n₀ c z p₀ σ₁ hσ₁).toLAdicSheaf
   have hK : K.IsLisse := LAdicSheaf.representationSheaf_isLisse B X z _ _

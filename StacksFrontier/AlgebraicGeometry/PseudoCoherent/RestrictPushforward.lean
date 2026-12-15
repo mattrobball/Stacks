@@ -79,22 +79,24 @@ through it.
 * [Stacks Project, Lemma 17.6.1 (Tag 01AX)](https://stacks.math.columbia.edu/tag/01AX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory TopologicalSpace Opposite
 open RingedSpaceModuleAdjunction StrictlyPerfect
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 universe u
 
-variable {Z X : RingedSpace.{u, u}} (i : Z ⟶ X) (U : Opens X.carrier)
+variable {Z X : AlgebraicGeometry.RingedSpace.{u, u}} (i : Z ⟶ X) (U : Opens X.carrier)
 
 /-! ### The two functors on opens -/
 
 /-- The inclusion functor `ι_U : Opens U ⥤ Opens X` of an open subspace of a ringed space, with
 its source written as the site of the restricted ringed space `X|_U`. -/
-public def restrictOpensInclusion (X : RingedSpace.{u, u}) (U : Opens X.carrier) :
+public def restrictOpensInclusion (X : AlgebraicGeometry.RingedSpace.{u, u}) (U : Opens X.carrier) :
     Opens (X.restrict U.isOpenEmbedding).carrier ⥤ Opens X.carrier :=
   U.isOpenEmbedding.functor
 
@@ -125,7 +127,7 @@ open-cover topologies.
 This is Mathlib's `Topology.IsOpenEmbedding.functor_isContinuous`; it is restated because the
 pseudo-coherence development does not have it as an instance. -/
 @[sga "4 III 1.9.2" "special case"]
-public theorem isContinuous_restrictOpensInclusion (X : RingedSpace.{u, u})
+public theorem isContinuous_restrictOpensInclusion (X : AlgebraicGeometry.RingedSpace.{u, u})
     (U : Opens X.carrier) :
     (restrictOpensInclusion X U).IsContinuous
       (Opens.grothendieckTopology (X.restrict U.isOpenEmbedding).carrier)
@@ -250,3 +252,4 @@ public def restrictPushforwardStructureModuleIso :
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

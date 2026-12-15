@@ -21,17 +21,19 @@ representable thickening (Stacks 0AI9), read for the universe-lifted Yoneda embe
 * [Stacks Project, Tag 0AI9](https://stacks.math.columbia.edu/tag/0AI9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalRing
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] sheaf_hasColimits
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
 
 /-- A stage `Spec(A/J) ⟶ Spf A` of a formal spectrum is a representable thickening, for the
@@ -59,16 +61,17 @@ theorem isRepresentableThickeningULift_stageIncl (hA : IsWeaklyAdmissible A)
   have h := isThickening_colimitι B S hS E' hD (formalSpectrum D) (@asIso _ _ _ _ p hp)
     (ULift.up (OrderDual.toDual L))
   have hι : colimit.ι (E' ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (ULift.up (OrderDual.toDual L)) ≫
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (ULift.up (OrderDual.toDual L)) ≫
         (@asIso _ _ _ _ p hp).hom = stageIncl D L := by
     change colimit.ι (eI.inverse ⋙ formalSpectrumDiagram D) _ ≫ p = _
     exact colimit.ι_pre _ _ _
   replace h := hι ▸ h
   let P := MorphismProperty.inverseImage
-    (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)
+    (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)
   have : P.RespectsIso := MorphismProperty.RespectsIso.inverseImage _ _
   exact relative_uliftYoneda_of_sheafifiedYoneda B S hS P h
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

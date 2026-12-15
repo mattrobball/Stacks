@@ -320,7 +320,7 @@ noncomputable def shriekConstantIntegerHomEquiv (F : Sheaf J (Type u))
     ((Stacks.Sites.abelianShriek (localizationProjection J F) (localizationTopology J F) J).obj
         ((constantSheaf (localizationTopology J F) AddCommGrpCat.{u}).obj
           (AddCommGrpCat.of (ULift.{u} ℤ))) ⟶ H) ≃
-      ((Presheaf.freeAbelianSheaf J).obj F.obj ⟶ H) :=
+      ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj F.obj ⟶ H) :=
   ((Stacks.Sites.abelianShriekAdjunction (localizationProjection J F)
         (localizationTopology J F) J).homEquiv _ H).trans
     ((constantSheafPresentationEquiv J F _).trans
@@ -328,7 +328,7 @@ noncomputable def shriekConstantIntegerHomEquiv (F : Sheaf J (Type u))
       ((constantIntegerSectionsEquiv _).trans
         ((restrictedUnderlyingEquiv J F H).trans
           ((sectionsOfElementsEquiv F.obj (H.obj ⋙ forget AddCommGrpCat.{u})).trans
-            ((Presheaf.freeAbelianSheafAdj J).homEquiv F.obj H).symm)))))
+            ((CategoryTheory.Presheaf.freeAbelianSheafAdj J).homEquiv F.obj H).symm)))))
 
 /-- `shriekConstantIntegerHomEquiv` is natural in the target abelian sheaf. -/
 theorem shriekConstantIntegerHomEquiv_natural (F : Sheaf J (Type u))
@@ -343,8 +343,8 @@ theorem shriekConstantIntegerHomEquiv_natural (F : Sheaf J (Type u))
   let K := localizationTopology J F
   let adj := Stacks.Sites.abelianShriekAdjunction j K J
   simp only [shriekConstantIntegerHomEquiv, Equiv.trans_apply]
-  apply ((Presheaf.freeAbelianSheafAdj J).homEquiv F.obj H').injective
-  rw [Adjunction.homEquiv_naturality_right (Presheaf.freeAbelianSheafAdj J)]
+  apply ((CategoryTheory.Presheaf.freeAbelianSheafAdj J).homEquiv F.obj H').injective
+  rw [Adjunction.homEquiv_naturality_right (CategoryTheory.Presheaf.freeAbelianSheafAdj J)]
   simp only [Equiv.apply_symm_apply]
   rw [Adjunction.homEquiv_naturality_right adj f q, constantSheafPresentationEquiv_natural,
     Adjunction.homEquiv_naturality_right, constantIntegerSectionsEquiv_natural,
@@ -359,7 +359,7 @@ noncomputable def localizationShriek_constantInteger_iso_freeAbSheaf (F : Sheaf 
           (localizationTopology J F) J).obj
         ((constantSheaf (localizationTopology J F) AddCommGrpCat.{u}).obj
           (AddCommGrpCat.of (ULift.{u} ℤ))) ≅
-      (Presheaf.freeAbelianSheaf J).obj ((sheafToPresheaf J (Type u)).obj F) :=
+      (CategoryTheory.Presheaf.freeAbelianSheaf J).obj ((sheafToPresheaf J (Type u)).obj F) :=
   isoOfCorepresentingEquiv _ _ (shriekConstantIntegerHomEquiv J F)
     (fun q f => shriekConstantIntegerHomEquiv_natural J F q f)
 

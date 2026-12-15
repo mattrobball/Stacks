@@ -23,15 +23,17 @@ over an open `V ⊆ Y`. This file records two ways the gerbe condition passes to
 * [Stacks Project, Tag 06QE](https://stacks.math.columbia.edu/tag/06QE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Bicategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Bicategory Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Gerbe
 
@@ -47,12 +49,12 @@ theorem isGerbeOver_snd_of_isTwoFibreProduct (V : Subfunctor Y)
       (algebraicSpaceStackMap.{u, w} B S hS hV.1 hY V.ι) f).fst)
     {𝒰 : AlgebraicStacks.{u, w} B S hS} (G : 𝒰 ⟶ algebraicSpaceStack.{u, w} B S hS Y hY)
     (c : 𝒰 ⟶ algebraicSpaceStack.{u, w} B S hS V.toFunctor hV.1)
-    (θ : c ≫ algebraicSpaceStackMap.{u, w} B S hS hV.1 hY V.ι ≅ G) (N : TwoCommSq f G)
-    (hN : IsTwoFibreProduct N) : IsGerbeOver B S hS N.snd := by
+    (θ : c ≫ algebraicSpaceStackMap.{u, w} B S hS hV.1 hY V.ι ≅ G) (N : CategoryTheory.Bicategory.TwoCommSq f G)
+    (hN : CategoryTheory.Bicategory.IsTwoFibreProduct N) : IsGerbeOver B S hS N.snd := by
   let Q := twoFibreProductSquareAlgebraicStacks B S hS
     (algebraicSpaceStackMap.{u, w} B S hS hV.1 hY V.ι) f
-  have hQ : IsTwoFibreProduct Q := isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS _ f
-  have hQ' := isTwoFibreProduct_swap hQ
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q := isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS _ f
+  have hQ' := CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ
   exact isGerbeOver_of_isEquivalence_comp B S hS (𝟙 _) N.snd
     (innerSquareOfOuter B S hS Q.swap hQ' θ N).snd (inferInstanceAs (𝟭 _).IsEquivalence)
     (λ_ _ ≪≫ innerSquareOfOuter_snd_iso B S hS Q.swap hQ' θ N)
@@ -68,7 +70,7 @@ a 2-commutative square over `(h, g)`: its second leg is the projection to the su
 `i`. -/
 def substackSquare {𝒳 𝒲 𝒵 : AlgebraicStacks.{u, w} B S hS} (h : 𝒲 ⟶ 𝒵) (g : 𝒳 ⟶ 𝒵)
     (P : ObjectProperty 𝒳.val.val.obj)
-    (hP : IsAlgebraicStack.{u, w} B S hS (fullSubcategoryBased 𝒳 P)) : TwoCommSq h g where
+    (hP : IsAlgebraicStack.{u, w} B S hS (fullSubcategoryBased 𝒳 P)) : CategoryTheory.Bicategory.TwoCommSq h g where
   pt := (twoFibreProductSquareAlgebraicStacks B S hS h (fullSubcategoryInclusion 𝒳 P hP ≫ g)).pt
   fst := (twoFibreProductSquareAlgebraicStacks B S hS h (fullSubcategoryInclusion 𝒳 P hP ≫ g)).fst
   snd := (twoFibreProductSquareAlgebraicStacks B S hS h
@@ -89,26 +91,26 @@ and `i ≫ g` is a 2-fibre product of `h` and `g`. -/
 def isTwoFibreProduct_substackSquare {𝒳 𝒲 𝒵 : AlgebraicStacks.{u, w} B S hS} (h : 𝒲 ⟶ 𝒵)
     (g : 𝒳 ⟶ 𝒵) (P : ObjectProperty 𝒳.val.val.obj)
     (hP : IsAlgebraicStack.{u, w} B S hS (fullSubcategoryBased 𝒳 P))
-    (hmem : ∀ s : (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (hmem : ∀ s : (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
       h.hom g.hom).pt.val.obj, P s.y) :
-    IsTwoFibreProduct (substackSquare h g P hP) := by
-  refine isTwoFibreProduct_of_underlying (isTwoFibreProduct_of_isEquivalence_to
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    CategoryTheory.Bicategory.IsTwoFibreProduct (substackSquare h g P hP) := by
+  refine CategoryTheory.Bicategory.isTwoFibreProduct_of_underlying (CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       h.hom g.hom)
-    (CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u, u + 1, u + 1} h.hom g.hom
+    (CategoryTheory.CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u, u + 1, u + 1} h.hom g.hom
       (substackSquare h g P hP).underlying) ?_)
-  set L := (CatFiberedInGroupoids.liftTwoFibreProductSquare.{u, u, u + 1, u + 1} h.hom g.hom
+  set L := (CategoryTheory.CatFiberedInGroupoids.liftTwoFibreProductSquare.{u, u, u + 1, u + 1} h.hom g.hom
     (substackSquare h g P hP).underlying).hom.toFunctor
   have hiso : ∀ t, (L.obj t).iso.hom = t.iso.hom := fun t => Category.comp_id _
   have hfaith : L.Faithful := by
     refine ⟨fun {t t'} m m' e => ?_⟩
-    have ha := congrArg TwoFibreProductOver.Hom.a e
-    have hb := congrArg TwoFibreProductOver.Hom.b e
-    exact TwoFibreProductOver.Hom.ext' ha (ObjectProperty.hom_ext _ hb)
+    have ha := congrArg CategoryTheory.TwoFibreProductOver.Hom.a e
+    have hb := congrArg CategoryTheory.TwoFibreProductOver.Hom.b e
+    exact CategoryTheory.TwoFibreProductOver.Hom.ext' ha (ObjectProperty.hom_ext _ hb)
   have hfull : L.Full := by
     refine ⟨fun {t t'} Φ => ?_⟩
     refine ⟨⟨Φ.hbase, Φ.a, ObjectProperty.homMk Φ.b, Φ.ha, isHomLift_restrict _ _ Φ.hb, ?_⟩,
-      TwoFibreProductOver.Hom.ext' rfl rfl⟩
+      CategoryTheory.TwoFibreProductOver.Hom.ext' rfl rfl⟩
     have hw := Φ.w
     rwa [hiso t, hiso t'] at hw
   have hess : L.EssSurj := by
@@ -121,8 +123,8 @@ def isTwoFibreProduct_substackSquare {𝒳 𝒲 𝒵 : AlgebraicStacks.{u, w} B 
       map_id_comp_eq_comp_map_id _ _ hts⟩
     let v : s ⟶ L.obj t := ⟨𝟙 s.base, 𝟙 s.x, 𝟙 s.y, IsHomLift.id s.hx, IsHomLift.id s.hy,
       map_id_comp_eq_comp_map_id _ _ hts.symm⟩
-    exact ⟨t, ⟨⟨u, v, TwoFibreProductOver.Hom.ext' (Category.id_comp _) (Category.id_comp _),
-      TwoFibreProductOver.Hom.ext' (Category.id_comp _) (Category.id_comp _)⟩⟩⟩
+    exact ⟨t, ⟨⟨u, v, CategoryTheory.TwoFibreProductOver.Hom.ext' (Category.id_comp _) (Category.id_comp _),
+      CategoryTheory.TwoFibreProductOver.Hom.ext' (Category.id_comp _) (Category.id_comp _)⟩⟩⟩
   have hLe : L.IsEquivalence := Functor.IsEquivalence.mk
   exact hLe
 
@@ -131,3 +133,4 @@ end Substack
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

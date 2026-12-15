@@ -54,13 +54,14 @@ equal, which defeats rewriting in the mixed goals.
 * [Stacks Project, Tag 0D5W](https://stacks.math.columbia.edu/tag/0D5W)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward
   derivedAdjunction)
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
@@ -68,11 +69,12 @@ open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
 universe u
 
 namespace AlgebraicGeometry.GrothendieckExistence.ExistenceSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (S : ExistenceSituation.{u})
 
 /-- The inclusion `iₙ : Xₙ ⟶ X` of the base change at level `n` is a closed immersion. -/
-instance isClosedImmersion_closedImmersion (n : ℕ) : IsClosedImmersion (S.closedImmersion n) :=
+instance isClosedImmersion_closedImmersion (n : ℕ) : AlgebraicGeometry.IsClosedImmersion (S.closedImmersion n) :=
   S.closedSchemeProjection n
 
 attribute [local instance 10000] HasDerivedCategory.standard in
@@ -213,7 +215,7 @@ private theorem chase_comm {𝒞 𝒟 ℰ : Type*} [Category 𝒞] [Category �
 /-- `(tₙ ≫ iₙ₊₁) ≫ (X ⟶ Spec A) = fₙ ≫ Spec (A ⟶ Aₙ)`. -/
 theorem transitionScheme_comp_closedImmersion_comp_hom (n : ℕ) :
     (S.transitionScheme n ≫ S.closedImmersion (n + 1)) ≫ S.X.hom =
-      S.levelStructure n ≫ Spec.map (CommRingCat.ofHom (S.limitProjection n)) := by
+      S.levelStructure n ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (S.limitProjection n)) := by
   rw [S.transition_fst n]
   exact S.closedImmersion_comp_hom n
 
@@ -265,11 +267,11 @@ theorem levelTensorRestrictionIso_comm_of (n : ℕ) (E : DerivedCategory S.X.lef
 
 /-- The transition `tₙ : Xₙ ⟶ Xₙ₊₁` is a closed immersion: `tₙ ≫ iₙ₊₁ = iₙ` with `iₙ` and
 `iₙ₊₁` closed immersions. -/
-instance isClosedImmersion_transitionScheme (n : ℕ) : IsClosedImmersion (S.transitionScheme n) :=
-  haveI : IsClosedImmersion (S.transitionScheme n ≫ S.closedImmersion (n + 1)) := by
+instance isClosedImmersion_transitionScheme (n : ℕ) : AlgebraicGeometry.IsClosedImmersion (S.transitionScheme n) :=
+  haveI : AlgebraicGeometry.IsClosedImmersion (S.transitionScheme n ≫ S.closedImmersion (n + 1)) := by
     rw [S.transition_fst n]
     exact S.closedSchemeProjection n
-  IsClosedImmersion.of_comp_isClosedImmersion _ (S.closedImmersion (n + 1))
+  AlgebraicGeometry.IsClosedImmersion.of_comp_isClosedImmersion _ (S.closedImmersion (n + 1))
 
 attribute [local instance 10000] HasDerivedCategory.standard in
 /-- `levelSheafTransition` is the comparison `Ltₙ^*(ℱₙ₊₁[0]) ⟶ ℱₙ[0]` induced by `φₙ`. -/
@@ -319,3 +321,4 @@ theorem levelTensorRestrictionIso_comm (n : ℕ) (E : DerivedCategory S.X.left.M
 end AlgebraicGeometry.GrothendieckExistence.ExistenceSituation
 
 end
+end Stacks

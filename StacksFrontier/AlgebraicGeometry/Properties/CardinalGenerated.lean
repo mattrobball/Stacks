@@ -27,6 +27,7 @@ sections.
 * [Stacks Project, Tag 077L](https://stacks.math.columbia.edu/tag/077L)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace
@@ -34,6 +35,7 @@ open CategoryTheory TopologicalSpace
 universe u v u'
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 /-- A sheaf of modules is `κ`-generated if it has local generating families indexed by types
 of cardinality at most `κ`. -/
@@ -93,3 +95,4 @@ public theorem isCardinalGenerated_iff_exists_openCover_generatingSets
 end SheafOfModules
 
 end
+end Stacks

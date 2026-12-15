@@ -29,11 +29,13 @@ regularity of those localizations is then compared by
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A localization of `R` at a prime `P` is regular local iff `Localization.AtPrime P` is. -/
 private theorem isRegularLocalRing_iff_localization_atPrime {R S : Type*} [CommRing R] [CommRing S]
@@ -45,7 +47,7 @@ private theorem isRegularLocalRing_iff_localization_atPrime {R S : Type*} [CommR
 /-- **Stacks Project, Tag 0AH7.** For an étale morphism of schemes, the local ring at a
 point of the source is regular if and only if the local ring at its image is regular. -/
 @[stacks 0AH7]
-lemma isRegularLocalRing_stalk_iff_of_etale {U V : Scheme.{u}} (f : U ⟶ V) [Etale f] (u : U) :
+lemma isRegularLocalRing_stalk_iff_of_etale {U V : AlgebraicGeometry.Scheme.{u}} (f : U ⟶ V) [AlgebraicGeometry.Etale f] (u : U) :
     IsRegularLocalRing (U.presheaf.stalk u) ↔
       IsRegularLocalRing (V.presheaf.stalk (f u)) := by
   obtain ⟨U₀, hU₀, huU₀, V₀, hV₀, hU₀V₀, hEtale⟩ :=
@@ -56,7 +58,7 @@ lemma isRegularLocalRing_stalk_iff_of_etale {U V : Scheme.{u}} (f : U ⟶ V) [Et
   have : q.IsPrime := (hU₀.primeIdealOf ⟨u, huU₀⟩).isPrime
   let : Algebra Γ(V, V₀) Γ(U, U₀) := (f.appLE V₀ U₀ hU₀V₀).hom.toAlgebra
   have : q.LiesOver p :=
-    ⟨congr($(IsAffineOpen.comap_primeIdealOf_appLE V₀ hV₀ U₀ hU₀ hU₀V₀ huU₀).asIdeal).symm⟩
+    ⟨congr($(AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE V₀ hV₀ U₀ hU₀ hU₀V₀ huU₀).asIdeal).symm⟩
   have : Algebra.Etale Γ(V, V₀) Γ(U, U₀) := hEtale
   let : Algebra Γ(V, V₀) (V.presheaf.stalk (f u)) :=
     V.presheaf.algebra_section_stalk ⟨f u, hU₀V₀ huU₀⟩
@@ -69,3 +71,4 @@ lemma isRegularLocalRing_stalk_iff_of_etale {U V : Scheme.{u}} (f : U ⟶ V) [Et
       (isRegularLocalRing_iff_localization_atPrime p).symm)
 
 end AlgebraicGeometry
+end Stacks

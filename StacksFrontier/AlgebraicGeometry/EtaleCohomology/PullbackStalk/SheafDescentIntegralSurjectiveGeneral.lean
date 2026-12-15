@@ -33,9 +33,10 @@ Let `f : X ⟶ Y` be a surjective integral morphism of a big étale site. Sheave
   an equivalence of categories.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry CategoryTheory.Limits
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.CategoryTheory.Limits
 
 universe u
 
@@ -57,8 +58,8 @@ public theorem smallEtaleSheafDescentFunctor_isEquivalence_of_surjective_integra
     [Surjective (B.inclusion.map f)] [IsIntegralHom (B.inclusion.map f)] :
     (smallEtaleSheafDescentFunctorGeneral B f).IsEquivalence := by
   have := preservesPullbacks_bigEtaleSiteInclusion B
-  let XX := ChosenPullback.ofHasPullback f f
-  let ZZ := ChosenPullback.ofHasPullback XX.p f
+  let XX := CategoryTheory.Limits.ChosenPullback.ofHasPullback f f
+  let ZZ := CategoryTheory.Limits.ChosenPullback.ofHasPullback XX.p f
   have h₁ : IsIntegralHom (B.inclusion.map XX.p₁) :=
     MorphismProperty.of_isPullback (P := @IsIntegralHom)
       (B.inclusion.map_isPullback XX.isPullback.flip) ‹_›
@@ -75,3 +76,4 @@ public theorem smallEtaleSheafDescentFunctor_isEquivalence_of_surjective_integra
 end AlgebraicGeometry
 
 end
+end Stacks

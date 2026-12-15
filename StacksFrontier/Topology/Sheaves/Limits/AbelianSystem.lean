@@ -117,51 +117,51 @@ noncomputable section
 /-- **Two restrictions between propositionally equal opens compose to the identity.**  `Opens X`
 is a poset, so the composite `f ≫ g : op V ⟶ op V` is the identity, there being at most one
 arrow between any two opens. -/
-theorem TopCat.Presheaf.map_comp_map_eq_id {C : Type*} [Category C] {X : TopCat.{u}}
+theorem _root_.Stacks.TopCat.Presheaf.map_comp_map_eq_id {C : Type*} [Category C] {X : TopCat.{u}}
     (P : X.Presheaf C) {V W : Opens X} (f : op V ⟶ op W) (g : op W ⟶ op V) :
     P.map f ≫ P.map g = 𝟙 (P.obj (op V)) := by
   rw [← P.map_comp, Subsingleton.elim (f ≫ g) (𝟙 (op V)), P.map_id]
 
 namespace SpectralDiagram
 
-variable {J : Type v} [SmallCategory J] [IsCofiltered J] (D : SpectralDiagram.{v, u} J)
+variable {J : Type v} [SmallCategory J] [IsCofiltered J] (D : Stacks.SpectralDiagram.{v, u} J)
 
 /-! ### The preimage of an open along a transition map -/
 
 /-- The preimage `f_a⁻¹V ⊆ X_j` of an open `V ⊆ X_i` along the transition map of `a : j ⟶ i`. -/
-def pre {j i : J} (a : j ⟶ i) (V : Opens (D.F.obj i)) : Opens (D.F.obj j) :=
+def _root_.Stacks.SpectralDiagram.pre {j i : J} (a : j ⟶ i) (V : Opens (D.F.obj i)) : Opens (D.F.obj j) :=
   (Opens.map (D.F.map a)).obj V
 
 /-- The preimage along an identity morphism is the open itself: `D.F.map (𝟙 j)` is the
 identity. -/
-lemma pre_id (j : J) (V : Opens (D.F.obj j)) : D.pre (𝟙 j) V = V := by
-  rw [pre, D.F.map_id]; rfl
+lemma _root_.Stacks.SpectralDiagram.pre_id (j : J) (V : Opens (D.F.obj j)) : D.pre (𝟙 j) V = V := by
+  rw [Stacks.SpectralDiagram.pre, D.F.map_id]; rfl
 
 /-- Preimages compose: `f_{b ≫ a}⁻¹V = f_b⁻¹f_a⁻¹V`, by functoriality of `D.F`. -/
-lemma pre_comp {k j i : J} (b : k ⟶ j) (a : j ⟶ i) (V : Opens (D.F.obj i)) :
+lemma _root_.Stacks.SpectralDiagram.pre_comp {k j i : J} (b : k ⟶ j) (a : j ⟶ i) (V : Opens (D.F.obj i)) :
     D.pre (b ≫ a) V = D.pre b (D.pre a V) := by
-  rw [pre, pre, pre, D.F.map_comp]; rfl
+  rw [Stacks.SpectralDiagram.pre, Stacks.SpectralDiagram.pre, Stacks.SpectralDiagram.pre, D.F.map_comp]; rfl
 
 /-- The identification `f_{𝟙}⁻¹V = V` of `pre_id`, as an arrow of `(Opens X_j)ᵒᵖ`.  It is the
 unique such arrow. -/
-def preIdHom (j : J) (V : Opens (D.F.obj j)) : op (D.pre (𝟙 j) V) ⟶ op V :=
+def _root_.Stacks.SpectralDiagram.preIdHom (j : J) (V : Opens (D.F.obj j)) : op (D.pre (𝟙 j) V) ⟶ op V :=
   (homOfLE (D.pre_id j V).ge).op
 
 /-- The identification `f_{b ≫ a}⁻¹V = f_b⁻¹f_a⁻¹V` of `pre_comp`, as an arrow of
 `(Opens X_k)ᵒᵖ`.  It is the unique such arrow. -/
-def preCompHom {k j i : J} (b : k ⟶ j) (a : j ⟶ i) (V : Opens (D.F.obj i)) :
+def _root_.Stacks.SpectralDiagram.preCompHom {k j i : J} (b : k ⟶ j) (a : j ⟶ i) (V : Opens (D.F.obj i)) :
     op (D.pre (b ≫ a) V) ⟶ op (D.pre b (D.pre a V)) :=
   (homOfLE (D.pre_comp b a V).ge).op
 
 /-- `pre_id` as an arrow of *functors*, `f_{𝟙}⁻¹ = id` on opens.  This is the shape in which
 `AlgebraicGeometry.SheafedSpace.ext` wants the identification, and the unique arrow of its
 type: an arrow of functors into a poset is determined by nothing. -/
-def preIdNatTrans (j : J) :
+def _root_.Stacks.SpectralDiagram.preIdNatTrans (j : J) :
     (Opens.map (D.F.map (𝟙 j))).op ⟶ 𝟭 (Opens (D.F.obj j))ᵒᵖ :=
   eqToHom (by rw [D.F.map_id]; rfl)
 
 /-- `pre_comp` as an arrow of *functors*, `f_{b ≫ a}⁻¹ = f_b⁻¹ ∘ f_a⁻¹` on opens. -/
-def preCompNatTrans {k j i : J} (b : k ⟶ j) (a : j ⟶ i) :
+def _root_.Stacks.SpectralDiagram.preCompNatTrans {k j i : J} (b : k ⟶ j) (a : j ⟶ i) :
     (Opens.map (D.F.map (b ≫ a))).op ⟶
       (Opens.map (D.F.map a)).op ⋙ (Opens.map (D.F.map b)).op :=
   eqToHom (by rw [D.F.map_comp]; rfl)
@@ -178,7 +178,7 @@ datum rather than a further field.
 The two laws are stated through an arbitrary arrow of opens identifying the two spellings of the
 target open; see the implementation notes of this file for why.  `𝒜ᵢ` is a sheaf, not merely a
 presheaf; the spectrality of the spaces and of the transition maps is carried by `D`. -/
-structure AbelianSystem where
+structure _root_.Stacks.SpectralDiagram.AbelianSystem where
   /-- The abelian sheaf on the `j`-th space of the diagram. -/
   sheaf : ∀ j : J, (D.F.obj j).Sheaf AddCommGrpCat.{max v u}
   /-- The `f_a`-map `φ_a : 𝒜ᵢ ⟶ (f_a)_*𝒜ⱼ`, as a morphism of presheaves of abelian groups. -/
@@ -214,7 +214,7 @@ is the component of the arrow of functors that the arrow equation quantifies ove
 `(Opens X)ᵒᵖ` between given objects are unique. -/
 
 /-- The identity law as an equation of arrows of presheaves. -/
-lemma push_natTrans_id (j : J) (e : (Opens.map (D.F.map (𝟙 j))).op ⟶ 𝟭 (Opens (D.F.obj j))ᵒᵖ) :
+lemma _root_.Stacks.SpectralDiagram.AbelianSystem.push_natTrans_id (j : J) (e : (Opens.map (D.F.map (𝟙 j))).op ⟶ 𝟭 (Opens (D.F.obj j))ᵒᵖ) :
     A.push (𝟙 j) ≫ Functor.whiskerRight e (A.sheaf j).presheaf = 𝟙 (A.sheaf j).presheaf := by
   refine NatTrans.ext (funext fun V => ?_)
   obtain ⟨V⟩ := V
@@ -224,7 +224,7 @@ lemma push_natTrans_id (j : J) (e : (Opens.map (D.F.map (𝟙 j))).op ⟶ 𝟭 (
 /-- The cocycle law as an equation of arrows of presheaves.  The right-hand side is the
 `c`-component of a composite of morphisms of presheafed spaces, which is why this is the form
 that `E.map_comp` consumes. -/
-lemma push_natTrans_comp {k j i : J} (b : k ⟶ j) (a : j ⟶ i)
+lemma _root_.Stacks.SpectralDiagram.AbelianSystem.push_natTrans_comp {k j i : J} (b : k ⟶ j) (a : j ⟶ i)
     (e : (Opens.map (D.F.map (b ≫ a))).op ⟶
       (Opens.map (D.F.map a)).op ⋙ (Opens.map (D.F.map b)).op) :
     A.push (b ≫ a) ≫ Functor.whiskerRight e (A.sheaf k).presheaf =
@@ -238,20 +238,20 @@ lemma push_natTrans_comp {k j i : J} (b : k ⟶ j) (a : j ⟶ i)
 
 /-- The `j`-th member of the system as a sheafed space.  An `abbrev` whose carrier field is
 written out, so that instance search sees the carrier to be `D.F.obj j`. -/
-abbrev space (j : J) : SheafedSpace.{_, _, max v u} AddCommGrpCat.{max v u} where
+abbrev _root_.Stacks.SpectralDiagram.AbelianSystem.space (j : J) : SheafedSpace.{_, _, max v u} AddCommGrpCat.{max v u} where
   carrier := D.F.obj j
   presheaf := (A.sheaf j).presheaf
   IsSheaf := (A.sheaf j).property
 
 /-- The transition map of the system as a morphism of sheafed spaces: the transition map of `D`
 on spaces, and the `f_a`-map on sheaves. -/
-abbrev mor {j i : J} (a : j ⟶ i) : A.space j ⟶ A.space i :=
+abbrev _root_.Stacks.SpectralDiagram.AbelianSystem.mor {j i : J} (a : j ⟶ i) : A.space j ⟶ A.space i :=
   InducedCategory.homMk { base := D.F.map a, c := A.push a }
 
 /-- **The system as a functor into sheafed spaces.**  Its two functoriality obligations are
 exactly `push_id` and `push_comp`: `AlgebraicGeometry.SheafedSpace.ext` reduces each of them to
 the corresponding law at the arrow of opens that it produces itself. -/
-def E : J ⥤ SheafedSpace.{_, _, max v u} AddCommGrpCat.{max v u} where
+def _root_.Stacks.SpectralDiagram.AbelianSystem.E : J ⥤ SheafedSpace.{_, _, max v u} AddCommGrpCat.{max v u} where
   obj := A.space
   map := A.mor
   map_id j := by
@@ -266,22 +266,22 @@ def E : J ⥤ SheafedSpace.{_, _, max v u} AddCommGrpCat.{max v u} where
     exact A.push_comp b a V _
 
 /-- The functor `A.E` sends `j` to the sheafed space `A.space j`. -/
-@[simp] lemma E_obj (j : J) : A.E.obj j = A.space j := rfl
+@[simp] lemma _root_.Stacks.SpectralDiagram.AbelianSystem.E_obj (j : J) : A.E.obj j = A.space j := rfl
 
 /-- The functor `A.E` sends an arrow `a` to the transition morphism `A.mor a`. -/
-@[simp] lemma E_map {j i : J} (a : j ⟶ i) : A.E.map a = A.mor a := rfl
+@[simp] lemma _root_.Stacks.SpectralDiagram.AbelianSystem.E_map {j i : J} (a : j ⟶ i) : A.E.map a = A.mor a := rfl
 
 /-- **The diagram of spaces underlying the comparison functor is `D.F` itself.**  The carrier of
 `A.space j` is `D.F.obj j` and the base of `A.mor a` is `D.F.map a`, both by definition, so the
 two functors agree on objects and on arrows. -/
-lemma E_forget : A.E ⋙ SheafedSpace.forget _ = D.F := rfl
+lemma _root_.Stacks.SpectralDiagram.AbelianSystem.E_forget : A.E ⋙ SheafedSpace.forget _ = D.F := rfl
 
 /-! ### The comparison with `SpectralAbelianSheafSystem` -/
 
 /-- **The system as a `SpectralAbelianSheafSystem`.**  The bundled functor is `A.E`, and the two
 spectrality fields are those of `D`.  This is what makes the abelian Stacks 0A33 and the
 whole of the Stacks 0A37 infrastructure apply to an `AbelianSystem` with no restatement. -/
-def toSpectralAbelianSheafSystem :
+def _root_.Stacks.SpectralDiagram.AbelianSystem.toSpectralAbelianSheafSystem :
     Stacks.Cohomology.SpectralLimit.SpectralAbelianSheafSystem.{max v u, v, v} J where
   E := A.E
   spectralSpace := D.isSpectralSpace
@@ -291,7 +291,7 @@ def toSpectralAbelianSheafSystem :
 two `SpectralAbelianSheafSystem`s with literally the same underlying diagram of spaces, which is
 what the proof of Stacks 0A37 needs when it replaces `ℱ` by an injective `𝒢` over the same
 spaces. -/
-lemma toSpectralAbelianSheafSystem_baseDiagram :
+lemma _root_.Stacks.SpectralDiagram.AbelianSystem.toSpectralAbelianSheafSystem_baseDiagram :
     A.toSpectralAbelianSheafSystem.baseDiagram = D.F := rfl
 
 end AbelianSystem
@@ -303,7 +303,7 @@ the arrow of opens that the field quantifies over being the component of the arr
 
 This is the constructor for a system whose `f_a`-maps come from a universal property rather than
 from a formula on sections. -/
-def abelianSystemOfNatTrans
+def _root_.Stacks.SpectralDiagram.abelianSystemOfNatTrans
     (sheaf : ∀ j : J, (D.F.obj j).Sheaf AddCommGrpCat.{max v u})
     (push : ∀ {j i : J} (a : j ⟶ i), (sheaf i).presheaf ⟶ (D.F.map a) _* (sheaf j).presheaf)
     (hid : ∀ (j : J) (e : (Opens.map (D.F.map (𝟙 j))).op ⟶ 𝟭 (Opens (D.F.obj j))ᵒᵖ),
@@ -336,11 +336,11 @@ therefore confined to `v = u`. -/
 
 namespace AbelianSystem
 
-variable {J : Type u} [SmallCategory J] [IsCofiltered J] {D : SpectralDiagram.{u, u} J}
+variable {J : Type u} [SmallCategory J] [IsCofiltered J] {D : Stacks.SpectralDiagram.{u, u} J}
   (A : D.AbelianSystem)
 
 /-- The underlying `SpectralDiagram` of the comparison is `D`. -/
-lemma toSpectralAbelianSheafSystem_diagram :
+lemma _root_.Stacks.SpectralDiagram.AbelianSystem.toSpectralAbelianSheafSystem_diagram :
     A.toSpectralAbelianSheafSystem.typeSystem.diagram = D := rfl
 
 end AbelianSystem
@@ -348,11 +348,11 @@ end AbelianSystem
 end SpectralDiagram
 
 /-- Equal morphisms of presheafed spaces have equal components at an open, up to a restriction. -/
-private theorem c_app_comp_map_of_hom_eq {C : Type*} [Category C] {X Y : PresheafedSpace C}
+private theorem _root_.Stacks.c_app_comp_map_of_hom_eq {C : Type*} [Category C] {X Y : PresheafedSpace C}
     {f g : X.Hom Y} (h : f = g) (V : Opens Y)
     (e : op ((Opens.map f.base).obj V) ⟶ op ((Opens.map g.base).obj V)) :
     f.c.app (op V) ≫ X.presheaf.map e = g.c.app (op V) := by
-  rw [PresheafedSpace.congr_app h (op V), Category.assoc, X.presheaf.map_comp_map_eq_id]
+  rw [PresheafedSpace.congr_app h (op V), Category.assoc, (Stacks.TopCat.Presheaf.map_comp_map_eq_id X.presheaf)]
   exact Category.comp_id _
 
 namespace Stacks.Cohomology.SpectralLimit.SpectralAbelianSheafSystem

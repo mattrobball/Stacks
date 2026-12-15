@@ -455,7 +455,7 @@ theorem exists_pi_linearEquiv_range_stalkMap_idealPowerSub (B : FlatLocalBase S 
             (F.obj.obj (op 0)))) ≃ₗ[S.U.toScheme.presheaf.stalk y]
         ↥(LinearMap.range ((Stacks.ModuleSkyscraper.modulesStalkFunctor S.U.toScheme y).map
           (C := S.U.toScheme.Modules) (idealPowerSub S F n).ι).hom)) := by
-  have hcoh : _root_.SheafOfModules.IsCoherent.{u} (F.obj.obj (op (n + 1))) :=
+  have hcoh : Root.SheafOfModules.IsCoherent.{u} (F.obj.obj (op (n + 1))) :=
     F.property.1 (n + 1)
   have : (F.obj.obj (op (n + 1))).IsQuasicoherent := isQuasicoherent_of_isCoherent _
   obtain ⟨k, hk⟩ := exists_pi_linearEquiv_stalk_idealPowerSub S F B n

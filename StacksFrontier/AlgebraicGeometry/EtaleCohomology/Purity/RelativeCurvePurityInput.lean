@@ -45,7 +45,7 @@ as another (`Stacks.EtaleCohomology.LAdicTwistInput B ℓ tw`).
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.Scheme
-open AlgebraicGeometry.SmallEtale Stacks.Frobenius
+open _root_.Stacks.AlgebraicGeometry.SmallEtale Stacks.Frobenius
 
 universe u
 
@@ -107,16 +107,16 @@ def RelativeCurvePuritySheafInput : Prop :=
 
 section LAdic
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
 /-- **The ℓ-adic tower form of `(P1)`**, with the twist `tw` of ℓ-adic sheaves: for a lisse `G`
@@ -124,10 +124,10 @@ on `U` (in the setting of `Stacks.EtaleCohomology.RelativeCurvePuritySheafInput`
 invertible in `k`), the tower `n ↦ R¹ j_*(j⁻¹ Gₙ)` of `ℤ_ℓ`-sheaves is `i_*` of the tower of
 levels of the twist `tw Z (i⁻¹ G)`. -/
 def RelativeCurvePurityLAdicInput
-    (tw : ∀ (X : B.Scheme) [IsNoetherian X.obj], LAdicSheaf.{u, u + 1} B X ℓ →
+    (tw : ∀ (X : B.Scheme) [AlgebraicGeometry.IsNoetherian X.obj], LAdicSheaf.{u, u + 1} B X ℓ →
       LAdicSheaf.{u, u + 1} B X ℓ) : Prop :=
   ∀ (k : Type u) [Field k], IsUnit (ℓ : k) →
-  ∀ (U W Z : B.Scheme) [IsNoetherian U.obj] [IsNoetherian Z.obj] (U₀ : Scheme.{u})
+  ∀ (U W Z : B.Scheme) [AlgebraicGeometry.IsNoetherian U.obj] [AlgebraicGeometry.IsNoetherian Z.obj] (U₀ : Scheme.{u})
     (pW : W.obj ⟶ Spec (.of k)) [Smooth pW] (g : U ⟶ W)
     [SmoothOfRelativeDimension 1 (B.inclusion.map g)] (i : Z ⟶ U)
     [IsClosedImmersion (B.inclusion.map i)] [IsFinite (B.inclusion.map (i ≫ g))]
@@ -145,7 +145,7 @@ twist `tw`: the sheaf-level part `(P0)`, `(P2)`, `(BC1)`
 (`Stacks.EtaleCohomology.RelativeCurvePuritySheafInput`) and the ℓ-adic tower form of `(P1)`
 (`Stacks.EtaleCohomology.RelativeCurvePurityLAdicInput`). -/
 def RelativeCurvePurityInput
-    (tw : ∀ (X : B.Scheme) [IsNoetherian X.obj], LAdicSheaf.{u, u + 1} B X ℓ →
+    (tw : ∀ (X : B.Scheme) [AlgebraicGeometry.IsNoetherian X.obj], LAdicSheaf.{u, u + 1} B X ℓ →
       LAdicSheaf.{u, u + 1} B X ℓ) : Prop :=
   RelativeCurvePuritySheafInput.{u} ∧ RelativeCurvePurityLAdicInput B ℓ tw
 
@@ -153,10 +153,10 @@ def RelativeCurvePurityInput
 sheaves: on a Noetherian `X` locally of finite type over a finite field `k` of characteristic
 prime to `ℓ`, `tw X F` is lisse for `F` lisse, and its Frobenius traces at a closed point `x` are
 `#κ(x) ^ m` times those of `F`. -/
-def LAdicTwistInput (tw : ∀ (X : B.Scheme) [IsNoetherian X.obj], LAdicSheaf.{u, u + 1} B X ℓ →
+def LAdicTwistInput (tw : ∀ (X : B.Scheme) [AlgebraicGeometry.IsNoetherian X.obj], LAdicSheaf.{u, u + 1} B X ℓ →
     LAdicSheaf.{u, u + 1} B X ℓ) : Prop :=
   ∀ (k : Type u) [Field k] [Fintype k] (p n : ℕ) [Fact p.Prime] [CharP k p],
-    Fintype.card k = p ^ n → ℓ ≠ p → ∀ (X : B.Scheme) [IsNoetherian X.obj]
+    Fintype.card k = p ^ n → ℓ ≠ p → ∀ (X : B.Scheme) [AlgebraicGeometry.IsNoetherian X.obj]
     (fX : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType fX] (F : LAdicSheaf.{u, u + 1} B X ℓ),
     F.IsLisse → (tw X F).IsLisse ∧ ∀ (x : closedPoints X.obj) (m : ℕ),
       LinearMap.trace ℚ_[ℓ] _ (LAdicSheaf.rationalStalkFrobenius B X ℓ (tw X F) x.val

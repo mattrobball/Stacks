@@ -29,13 +29,15 @@ its maximal ideal has `f^!(ω_R)` a dualizing complex, which is
 * [Stacks Project, Tag 0BBV](https://stacks.math.columbia.edu/tag/0BBV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Let `A` be a local normal Nagata domain of dimension two which defines a rational singularity
 and has a dualizing complex. Then there is a finite sequence of blowups in singular closed points
@@ -48,9 +50,9 @@ theorem exists_singularPointBlowupChain_isDualizingModule_isInvertible
     (hdual : letI : IsNoetherianRing A := hN.isNoetherianRing
       letI := HasDerivedCategory.standard (ModuleCat.{u} A)
       ∃ K : DerivedCategory (ModuleCat.{u} A), Dualizing.IsDualizingComplex K) :
-    ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)),
-      SingularPointBlowupChain IsNormal (Spec (.of A)) X f ∧
-        ∃ _ : IsLocallyNoetherian X, ∃ ω : X.Modules, Stacks.Duality.IsDualizingModule ω ∧
+    ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)),
+      SingularPointBlowupChain IsNormal (AlgebraicGeometry.Spec (.of A)) X f ∧
+        ∃ _ : AlgebraicGeometry.IsLocallyNoetherian X, ∃ ω : X.Modules, Stacks.Duality.IsDualizingModule ω ∧
           AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property ω :=
   exists_singularPointBlowupChain_isDualizingModule_isInvertible_of_isDualizingComplex
     RationalSingularitySituation.isDualizingComplex_relativeDualizingComplex_blowUp A hN hdim hrat
@@ -64,8 +66,8 @@ theorem exists_singularPointBlowupChain_isGorenstein
     (hN : IsNagataRing A) (hdim : ringKrullDim A = 2) (hrat : DefinesRationalSingularity A)
     (hdual : letI := HasDerivedCategory.standard (ModuleCat.{u} A)
       ∃ K : DerivedCategory (ModuleCat.{u} A), Dualizing.IsDualizingComplex K) :
-    ∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A)),
-      SingularPointBlowupChain IsNormal (Spec (.of A)) Y f ∧ IsGorenstein Y :=
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A)),
+      SingularPointBlowupChain IsNormal (AlgebraicGeometry.Spec (.of A)) Y f ∧ IsGorenstein Y :=
   exists_singularPointBlowupChain_isGorenstein_of_isDualizingComplex
     RationalSingularitySituation.isDualizingComplex_relativeDualizingComplex_blowUp A hN hdim hrat
     hdual
@@ -73,3 +75,4 @@ theorem exists_singularPointBlowupChain_isGorenstein
 end AlgebraicGeometry
 
 end
+end Stacks

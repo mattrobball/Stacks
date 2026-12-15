@@ -52,8 +52,8 @@ monoidal G : M_k → graded F-vector spaces with F[2] ≅ G(1(1)), G(h(X)) in no
 and dim G⁰(h(X)) = 1: a bijection of isomorphism classes, through H^*(X) = G(h(X)) with its cup \
 product, pullbacks, cycle classes and traces"]
 theorem ClassicalWeilCohomologyTheory.exists_isoClassEquiv :
-    ∃ e : Quotient (ClassicalWeilCohomologyTheory.isoSetoid.{u, v, v, u} k F (chowCycleData k)) ≃
-        Quotient (ClassicalMotiveRealization.isoSetoid k F),
+    ∃ e : _root_.Quotient (ClassicalWeilCohomologyTheory.isoSetoid.{u, v, v, u} k F (chowCycleData k)) ≃
+        _root_.Quotient (ClassicalMotiveRealization.isoSetoid k F),
       (∀ (T : ClassicalWeilCohomologyTheory.{u, v, v, u} k F (chowCycleData k))
         (R : ClassicalMotiveRealization k F), e ⟦T⟧ = ⟦R⟧ ↔ T.Corresponds R) ∧
       ∀ R : ClassicalMotiveRealization k F, e.symm ⟦R⟧ = ⟦R.toClassicalWeilCohomologyTheory⟧ := by

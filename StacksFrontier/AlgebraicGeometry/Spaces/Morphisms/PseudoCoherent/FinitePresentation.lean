@@ -41,50 +41,53 @@ source.
 * [Stacks Project, Tag 06C2](https://stacks.math.columbia.edu/tag/06C2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 06BU.** A pseudo-coherent morphism of algebraic spaces over `S` is locally of
 finite presentation. -/
 @[stacks 06BU]
 theorem isLocallyOfFinitePresentation_of_isPseudoCoherent (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
     (hf : IsPseudoCoherent B S hS f) :
     IsLocallyOfFinitePresentation B S hS f := fun U V a b h ha hb comm =>
-  @_root_.AlgebraicGeometry.locallyOfFinitePresentation_of_pseudoCoherent _ _ _
+  @locallyOfFinitePresentation_of_pseudoCoherent _ _ _
     (hf U V a b h ha hb comm)
 
 /-- **Stacks 06BV.** A flat morphism of algebraic spaces over `S` which is locally of
 finite presentation is pseudo-coherent. -/
 @[stacks 06BV]
 theorem isPseudoCoherent_of_isFlat_of_isLocallyOfFinitePresentation (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     (hflat : IsFlat B S hS f) (hfp : IsLocallyOfFinitePresentation B S hS f) :
     IsPseudoCoherent B S hS f := fun U V a b h ha hb comm =>
-  @_root_.AlgebraicGeometry.pseudoCoherent_of_flat_of_locallyOfFinitePresentation _ _ _
+  @pseudoCoherent_of_flat_of_locallyOfFinitePresentation _ _ _
     (hflat U V a b h ha hb comm) (hfp U V a b h ha hb comm)
 
 /-- **Stacks 06C2.** A morphism of algebraic spaces over `S` is flat and perfect if and
 only if it is flat and locally of finite presentation. -/
 @[stacks 06C2]
 theorem isFlat_and_isPerfect_iff_isFlat_and_isLocallyOfFinitePresentation
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) :
     (IsFlat B S hS f ∧ IsPerfect B S hS f) ↔
       (IsFlat B S hS f ∧ IsLocallyOfFinitePresentation B S hS f) := by
   constructor <;> rintro ⟨hflat, hp⟩ <;> refine ⟨hflat, ?_⟩ <;> intro U V a b h ha hb comm
-  · exact ((_root_.AlgebraicGeometry.flat_and_perfect_iff_flat_and_locallyOfFinitePresentation
+  · exact ((flat_and_perfect_iff_flat_and_locallyOfFinitePresentation
       ((BigFppfOver.toScheme B S hS).map h)).mp
         ⟨hflat U V a b h ha hb comm, hp U V a b h ha hb comm⟩).2
-  · exact ((_root_.AlgebraicGeometry.flat_and_perfect_iff_flat_and_locallyOfFinitePresentation
+  · exact ((flat_and_perfect_iff_flat_and_locallyOfFinitePresentation
       ((BigFppfOver.toScheme B S hS).map h)).mpr
         ⟨hflat U V a b h ha hb comm, hp U V a b h ha hb comm⟩).2
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

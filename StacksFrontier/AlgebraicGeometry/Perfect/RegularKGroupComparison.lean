@@ -47,13 +47,14 @@ here is the one cutting out the category whose Grothendieck group is `K'₀(X)`.
 * [Stacks Project, Tag 0FCS](https://stacks.math.columbia.edu/tag/0FCS)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory StrictlyPerfect
+open _root_.AlgebraicGeometry _root_.CategoryTheory StrictlyPerfect
 open Stacks.Perfect.BoundedLocallyFreeComplexes (PerfectDerivedCategory)
 
 universe u
@@ -65,7 +66,7 @@ attribute [local instance] HasDerivedCategory.standard
 /-- **On a Noetherian regular scheme the perfect objects are the objects of `D^b_{Coh}(𝒪_X)`**,
 as an equality of object properties of `D(𝒪_X)`: perfectness is boundedness for the canonical
 t-structure together with coherence of every cohomology sheaf. -/
-theorem isPerfect_eq_boundedCoherent_of_isRegular (X : Scheme.{u}) [IsNoetherian X]
+theorem isPerfect_eq_boundedCoherent_of_isRegular (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (hX : IsRegular X) :
     (fun K : DerivedCategory (SheafOfModules.{u} X.ringCatSheaf) =>
         Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) K)
@@ -89,21 +90,21 @@ Every coherent sheaf placed in degree zero is a perfect complex, the comparison 
 class of such a complex to the class of the sheaf, and it is the only additive homomorphism
 `K₀(X) ⟶ K'₀(X)` which does so. -/
 @[stacks 0FDI, sga "6 IV 2.5" "(i), special case"]
-theorem exists_addEquiv_K0_coherentKZero_of_isRegular (X : Scheme.{u}) [IsNoetherian X]
+theorem exists_addEquiv_K0_coherentKZero_of_isRegular (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (hX : IsRegular X) :
-    ∃ e : Pretriangulated.K0 (PerfectDerivedCategory X) ≃+ CoherentKZero X,
+    ∃ e : CategoryTheory.Pretriangulated.K0 (PerfectDerivedCategory X) ≃+ CoherentKZero X,
       (∀ F : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf,
           ∃ K : PerfectDerivedCategory X,
             Nonempty (K.obj ≅ (DerivedCategory.singleFunctor X.Modules 0).obj F.obj)) ∧
         (∀ (F : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf)
             (K : PerfectDerivedCategory X),
             (K.obj ≅ (DerivedCategory.singleFunctor X.Modules 0).obj F.obj) →
-              e (Pretriangulated.K0.cls K) = KZero.mk _ F) ∧
-          ∀ φ : Pretriangulated.K0 (PerfectDerivedCategory X) →+ CoherentKZero X,
+              e (CategoryTheory.Pretriangulated.K0.cls K) = KZero.mk _ F) ∧
+          ∀ φ : CategoryTheory.Pretriangulated.K0 (PerfectDerivedCategory X) →+ CoherentKZero X,
             (∀ (F : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf)
                 (K : PerfectDerivedCategory X),
                 (K.obj ≅ (DerivedCategory.singleFunctor X.Modules 0).obj F.obj) →
-                  φ (Pretriangulated.K0.cls K) = KZero.mk _ F) → φ = e.toAddMonoidHom := by
+                  φ (CategoryTheory.Pretriangulated.K0.cls K) = KZero.mk _ F) → φ = e.toAddMonoidHom := by
   have : ObjectProperty.IsTriangulated
       (fun K : DerivedCategory (SheafOfModules.{u} X.ringCatSheaf) =>
         Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) K) :=
@@ -122,3 +123,4 @@ theorem exists_addEquiv_K0_coherentKZero_of_isRegular (X : Scheme.{u}) [IsNoethe
 end AlgebraicGeometry
 
 end
+end Stacks

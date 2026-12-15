@@ -76,10 +76,11 @@ the index type of a direct sum is in `Type u`, which is where `D(A, d)` has dire
 * [Stacks Project, Tag 09JL](https://stacks.math.columbia.edu/tag/09JL) for the shift `M[k]`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped DirectSum
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.DirectSum
 
 attribute [local instance 10000] DifferentialGradedModule.instPretriangulatedHomotopyCategory'
 
@@ -258,3 +259,4 @@ theorem exists_retract_coproduct_shift_q_regularModule_of_isProjective
 end DifferentialGradedModule
 
 end
+end Stacks

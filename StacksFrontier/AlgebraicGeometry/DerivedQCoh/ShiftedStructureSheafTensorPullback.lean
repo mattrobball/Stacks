@@ -193,7 +193,7 @@ def pullbackUnitIso :
 single complex, and `f^*𝒪_Y ≅ 𝒪_X`. -/
 def pullbackShiftedUnitComplexIso (p : ℤ) :
     (pullbackComplex f).obj (shiftedUnitComplex Y p) ≅ shiftedUnitComplex X p :=
-  Functor.singleMapIso (StacksDraft.KFlat.modulePullback f) (pullbackUnitIso f) p
+  CategoryTheory.Functor.singleMapIso (StacksDraft.KFlat.modulePullback f) (pullbackUnitIso f) p
 
 /-- The comparison of total tensor complexes on the summand `(p, q)`, at the spelling of
 `pullbackComparisonIso`. -/
@@ -302,7 +302,7 @@ theorem pullbackTensorComplexIso_shiftedUnit (a b : ℤ) :
         (pullbackShiftedUnitComplexIso f (a + b)).hom := by
   have : (StacksDraft.KFlat.modulePullback f).Additive :=
     StacksDraft.KFlat.modulePullback_additive f
-  refine Functor.total_single_single_comp
+  refine CategoryTheory.Functor.total_single_single_comp
     (Stacks.SheafOfModules.Tensor.sheafTensor ⟨(Y).presheaf, (Y).IsSheaf⟩)
     (Stacks.SheafOfModules.Tensor.sheafTensor ⟨(X).presheaf, (X).IsSheaf⟩)
     (StacksDraft.KFlat.modulePullback f)
@@ -381,7 +381,7 @@ theorem pullbackShiftedUnitComplexIso_shift (p : ℤ) :
         (pullbackShiftedUnitComplexIso f 0).hom⟦-p⟧' ≫ (shiftedUnitComplexShiftIso X p).hom =
       (pullbackShiftedUnitComplexIso f p).hom := by
   apply HomologicalComplex.to_single_hom_ext
-  simp [shiftedUnitComplexShiftIso, pullbackShiftedUnitComplexIso, Functor.singleMapIso,
+  simp [shiftedUnitComplexShiftIso, pullbackShiftedUnitComplexIso, CategoryTheory.Functor.singleMapIso,
     pullbackUnitIso, CochainComplex.singleFunctors, HomologicalComplex.singleObjXSelf,
     HomologicalComplex.singleObjXIsoOfEq, HomologicalComplex.single_map_f_self, eqToHom_map,
     hom_f_eq_of_eq _ (add_neg_cancel p), HomologicalComplex.XIsoOfEq]

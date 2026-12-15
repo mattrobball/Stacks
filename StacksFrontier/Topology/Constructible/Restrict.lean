@@ -48,6 +48,7 @@ subspace `T`.
 
 @[expose] public section
 
+namespace Stacks
 /-- If `T ⊆ X` is retrocompact, quasi-compact opens form a basis for the topology on `X`,
 and `A` is a retrocompact open subset of `X`, then `Subtype.val ⁻¹' A` is retrocompact in the
 subspace `T`. -/
@@ -92,3 +93,4 @@ theorem isConstructible_subtype_preimage_of_isRetrocompact
   Topology.IsConstructible.preimage continuous_subtypeVal
     (isRetrocompact_preimage_val_of_basis T hT hbasis) hE
 
+end Stacks

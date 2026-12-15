@@ -95,7 +95,7 @@ theorem germAt_smul' (M : X.Modules) {S : X.Opens} {x : X} (hx : x ∈ S) (a : �
 
 /-- On an integral scheme the germ at the generic point of a nonzero function is a unit, because
 the local ring there is the function field. -/
-theorem isUnit_ringGermAt_genericPoint [IsIntegral X] {S : X.Opens}
+theorem isUnit_ringGermAt_genericPoint [AlgebraicGeometry.IsIntegral X] {S : X.Opens}
     (hS : genericPoint X ∈ S) {a : Γ(X, S)} (ha : a ≠ 0) :
     IsUnit (ringGermAt X S (genericPoint X) hS a) := by
   have h : IsUnit (X.presheaf.germ S (genericPoint X) hS a) := by
@@ -107,7 +107,7 @@ theorem isUnit_ringGermAt_genericPoint [IsIntegral X] {S : X.Opens}
 
 /-- On an integral scheme, a section of `M` over `S` with nonzero germ at the generic point has
 zero annihilator: if `a • m = 0` then `a = 0`. -/
-theorem eq_zero_of_smul_eq_zero [IsIntegral X] (M : X.Modules) {S : X.Opens}
+theorem eq_zero_of_smul_eq_zero [AlgebraicGeometry.IsIntegral X] (M : X.Modules) {S : X.Opens}
     (hS : genericPoint X ∈ S) {m : Γ(M, S)} (hm : germAt M S (genericPoint X) hS m ≠ 0)
     {a : Γ(X, S)} (hma : a • m = 0) : a = 0 := by
   by_contra ha
@@ -136,7 +136,7 @@ noncomputable def smulSectionₗ (M : X.Modules) {V₀ S : X.Opens} (hSV : S ≤
 whose local ring has dimension at most one, and let `S` be a nonempty open of `V₀` avoiding `z`.
 If `M` has a section over `S` whose germ at the generic point is nonzero, then `Γ(M, S)` is not a
 finite `Γ(X, V₀)`-module. -/
-theorem not_moduleFinite_sections_of_germ_ne_zero [IsIntegral X] [IsLocallyNoetherian X]
+theorem not_moduleFinite_sections_of_germ_ne_zero [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
     {V₀ : X.Opens} (hV₀ : IsAffineOpen V₀) {z : X} (hz : z ∈ V₀)
     (hdim : ringKrullDim (X.presheaf.stalk z) ≤ 1) {S : X.Opens} [Nonempty S.toScheme]
     (hSV : S ≤ V₀) (hzS : z ∉ S) (M : X.Modules) (m : Γ(M, S))
@@ -167,7 +167,7 @@ private theorem ne_zero_of_mem_primeCompl_primeIdealOf {V₀ : X.Opens} (hV₀ :
 
 /-- A function `g` on `V₀` that is nonzero at `z` has a basic open, after restriction to `S`,
 which contains the generic point and lies inside any given open `W` containing it. -/
-private theorem exists_mem_primeCompl_basicOpen_res_le [IsIntegral X] [IsLocallyNoetherian X]
+private theorem exists_mem_primeCompl_basicOpen_res_le [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
     {V₀ : X.Opens} (hV₀ : IsAffineOpen V₀) {z : X} (hz : z ∈ V₀)
     (hdim : ringKrullDim (X.presheaf.stalk z) ≤ 1) {S : X.Opens} [Nonempty S.toScheme]
     (hSV : S ≤ V₀) (hzS : z ∉ S) {W : X.Opens} (hgenW : genericPoint X ∈ W) :
@@ -184,7 +184,7 @@ private theorem exists_mem_primeCompl_basicOpen_res_le [IsIntegral X] [IsLocally
 /-- **Clearing denominators at the generic point.** For a quasi-coherent `M`, every element `t`
 of the stalk of `M` at the generic point of `X` becomes the germ of a section of `M` over `S` after
 multiplication by the germ of a function `g` on `V₀` that does not vanish at `z`. -/
-theorem exists_mem_primeCompl_smul_eq_germ [IsIntegral X] [IsLocallyNoetherian X] {V₀ : X.Opens}
+theorem exists_mem_primeCompl_smul_eq_germ [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] {V₀ : X.Opens}
     (hV₀ : IsAffineOpen V₀) {z : X} (hz : z ∈ V₀)
     (hdim : ringKrullDim (X.presheaf.stalk z) ≤ 1) {S : X.Opens} [Nonempty S.toScheme]
     (hSV : S ≤ V₀) (hzS : z ∉ S) (M : X.Modules) [M.IsQuasicoherent]
@@ -232,7 +232,7 @@ theorem exists_mem_primeCompl_smul_eq_germ [IsIntegral X] [IsLocallyNoetherian X
 
 /-- If the stalk of a quasi-coherent `M` at the generic point is nonzero then some section of
 `M` over `S` already has nonzero germ there. -/
-theorem exists_section_germ_ne_zero [IsIntegral X] [IsLocallyNoetherian X] {V₀ : X.Opens}
+theorem exists_section_germ_ne_zero [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] {V₀ : X.Opens}
     (hV₀ : IsAffineOpen V₀) {z : X} (hz : z ∈ V₀)
     (hdim : ringKrullDim (X.presheaf.stalk z) ≤ 1) {S : X.Opens} [Nonempty S.toScheme]
     (hSV : S ≤ V₀) (hzS : z ∉ S) (M : X.Modules) [M.IsQuasicoherent]
@@ -252,7 +252,7 @@ If `M` is quasi-coherent with nonzero stalk at the generic point, then `Γ(M, S)
 
 For `M = 𝒪_X` this is
 `Stacks.AlgebraicGeometry.CodimensionOneObstruction.not_moduleFinite_sections`. -/
-theorem not_moduleFinite_sections_of_modStalk_ne_zero [IsIntegral X] [IsLocallyNoetherian X]
+theorem not_moduleFinite_sections_of_modStalk_ne_zero [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
     {V₀ : X.Opens} (hV₀ : IsAffineOpen V₀) {z : X} (hz : z ∈ V₀)
     (hdim : ringKrullDim (X.presheaf.stalk z) ≤ 1) {S : X.Opens} [Nonempty S.toScheme]
     (hSV : S ≤ V₀) (hzS : z ∉ S) (M : X.Modules) [M.IsQuasicoherent]
@@ -266,7 +266,7 @@ theorem not_moduleFinite_sections_of_modStalk_ne_zero [IsIntegral X] [IsLocallyN
 
 /-- Two sections of a quasi-coherent `M` over `S` with the same germ at the generic point agree
 after multiplication by the restriction of a function `g` on `V₀` that does not vanish at `z`. -/
-theorem exists_mem_primeCompl_smul_eq_of_germ_eq [IsIntegral X] [IsLocallyNoetherian X]
+theorem exists_mem_primeCompl_smul_eq_of_germ_eq [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
     {V₀ : X.Opens} (hV₀ : IsAffineOpen V₀) {z : X} (hz : z ∈ V₀)
     (hdim : ringKrullDim (X.presheaf.stalk z) ≤ 1) {S : X.Opens} [Nonempty S.toScheme]
     (hSV : S ≤ V₀) (hzS : z ∉ S) (M : X.Modules) [M.IsQuasicoherent] (y₁ y₂ : Γ(M, S))
@@ -345,7 +345,7 @@ ring has dimension at most one.
 This is the module-valued form of
 `Stacks.AlgebraicGeometry.CodimensionOneObstruction.isLocalization_functionField_sections`, which
 is the case `M = 𝒪_X`: there the stalk at the generic point is the function field. -/
-theorem isLocalizedModule_germₗ [IsIntegral X] [IsLocallyNoetherian X] {V₀ : X.Opens}
+theorem isLocalizedModule_germₗ [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] {V₀ : X.Opens}
     (hV₀ : IsAffineOpen V₀) {z : X} (hz : z ∈ V₀)
     (hdim : ringKrullDim (X.presheaf.stalk z) ≤ 1) {S : X.Opens} [Nonempty S.toScheme]
     (hSV : S ≤ V₀) (hzS : z ∉ S) (M : X.Modules) [M.IsQuasicoherent] :
@@ -382,13 +382,13 @@ theorem isLocalizedModule_germₗ [IsIntegral X] [IsLocallyNoetherian X] {V₀ :
 /-- **A module whose sections over `V₀` surject onto `Γ(M, S)` is not coherent.** Under the
 hypotheses of `not_moduleFinite_sections_of_modStalk_ne_zero`, an `𝒪_X`-module `N` admitting a
 `Γ(X, V₀)`-linear surjection `Γ(N, V₀) → Γ(M, S)` is not coherent. -/
-theorem not_isCoherent_of_sections_surjective [IsIntegral X] [IsLocallyNoetherian X]
+theorem not_isCoherent_of_sections_surjective [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
     {V₀ : X.Opens} (hV₀ : IsAffineOpen V₀) {z : X} (hz : z ∈ V₀)
     (hdim : ringKrullDim (X.presheaf.stalk z) ≤ 1) {S : X.Opens} [Nonempty S.toScheme]
     (hSV : S ≤ V₀) (hzS : z ∉ S) (M : X.Modules) [M.IsQuasicoherent]
     (hM : ∃ t : modStalk M (genericPoint X), t ≠ 0) (N : X.Modules)
     (φ : letI := moduleOfLE M hSV; Γ(N, V₀) →ₗ[Γ(X, V₀)] Γ(M, S))
-    (hφ : Function.Surjective φ) : ¬ N.IsCoherent := by
+    (hφ : Function.Surjective φ) : ¬ (Root.SheafOfModules.IsCoherent N) := by
   intro hcoh
   let := moduleOfLE M hSV
   have hfin : Module.Finite Γ(X, V₀) Γ(N, V₀) :=
@@ -456,11 +456,11 @@ namespace. It is the first paragraph of [Stacks, Tag 0AWC] for every coherent mo
 that extends to `X`, in the case where the associated point in question is the generic point of
 `X` itself. -/
 @[ega "IV 7.8.3" "(ix)"]
-theorem not_isCoherent_pushforward_restrict_of_modStalk_ne_zero [IsIntegral X]
+theorem not_isCoherent_pushforward_restrict_of_modStalk_ne_zero [AlgebraicGeometry.IsIntegral X]
     [IsLocallyNoetherian X] {z : X} (hdim : ringKrullDim (X.presheaf.stalk z) ≤ 1)
     {S : X.Opens} [Nonempty S.toScheme] (hzS : z ∉ S) (M : X.Modules) [M.IsQuasicoherent]
     (hM : ∃ t : modStalk M (genericPoint X), t ≠ 0) :
-    ¬ ((Scheme.Modules.pushforward S.ι).obj (M.restrict S.ι)).IsCoherent := by
+    ¬ (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward S.ι).obj (M.restrict S.ι))) := by
   obtain ⟨V₀, hV₀, hz, -⟩ :=
     AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := (⊤ : X.Opens)) (x := z) trivial
   have hgenS : genericPoint X ∈ S := genericPoint_mem S

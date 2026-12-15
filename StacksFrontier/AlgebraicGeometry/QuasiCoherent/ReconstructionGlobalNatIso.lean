@@ -57,11 +57,13 @@ Composing one with the inverse of the other is the comparison over the chart,
 * [Stacks Project, Proposition 56.6.6 (Tag 0GPJ)](https://stacks.math.columbia.edu/tag/0GPJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -84,7 +86,7 @@ along `V.ι` is `(f ≫ U.ι)^*(-) ⊗ L`.
 
 This is `AlgebraicGeometry.pullbackTensorFunctorIsoOfChartIso` at the identity of `V`, written
 out so that the twist is `L` itself rather than its inverse image along the identity. -/
-def chartPullbackIso {X Y : Scheme.{u}}
+def chartPullbackIso {X Y : AlgebraicGeometry.Scheme.{u}}
     (E : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ⥤
       (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory)
     {V : Y.Opens} {U : X.Opens}
@@ -95,7 +97,7 @@ def chartPullbackIso {X Y : Scheme.{u}}
     (β : F ⋙ ObjectProperty.ι (SheafOfModules.isQuasicoherent V.toScheme.ringCatSheaf) ≅
       pullbackTensorFunctor f.hom L) :
     (E ⋙ ObjectProperty.ι (SheafOfModules.isQuasicoherent Y.ringCatSheaf)) ⋙
-        Scheme.Modules.pullback V.ι ≅
+        AlgebraicGeometry.Scheme.Modules.pullback V.ι ≅
       pullbackTensorFunctor (f.hom ≫ U.ι) L :=
   Functor.isoWhiskerLeft E (quasicoherentRestrictionCompIotaIsoPullback V).symm ≪≫
     Functor.isoWhiskerRight α
@@ -113,11 +115,11 @@ reindexing this way rather than rewriting with the equality in the middle of a d
 makes it computable: the component at `A` is the image under the tensor functor of
 `Scheme.Modules.pullbackCongr`, which is the shape
 `AlgebraicGeometry.Scheme.Modules.pullbackUnitIso_comp_eq` is stated in. -/
-def pullbackTensorFunctorCongr {X W : Scheme.{u}} {g g' : W ⟶ X} (h : g = g')
+def pullbackTensorFunctorCongr {X W : AlgebraicGeometry.Scheme.{u}} {g g' : W ⟶ X} (h : g = g')
     (N : SheafOfModules.{u} W.ringCatSheaf) :
     pullbackTensorFunctor g N ≅ pullbackTensorFunctor g' N :=
   Functor.isoWhiskerLeft (ObjectProperty.ι (SheafOfModules.isQuasicoherent X.ringCatSheaf))
-    (Functor.isoWhiskerRight (Scheme.Modules.pullbackCongr h)
+    (Functor.isoWhiskerRight (AlgebraicGeometry.Scheme.Modules.pullbackCongr h)
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨W.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ W.presheaf
           (forget₂ CommRingCat RingCat) W.ringCatSheaf.property⟩).obj N))
@@ -132,24 +134,24 @@ The inverse image is moved inside by
 `V.ι ≫ g = f ≫ U.ι` then reindexes the morphism by
 `AlgebraicGeometry.pullbackTensorFunctorCongr` and
 `AlgebraicGeometry.pullbackTensorFunctorIsoOfSheafIso` the twist. -/
-def moduleChartPullbackIso {X Y : Scheme.{u}} (g : Y ≅ X) (M : SheafOfModules.{u} Y.ringCatSheaf)
+def moduleChartPullbackIso {X Y : AlgebraicGeometry.Scheme.{u}} (g : Y ≅ X) (M : SheafOfModules.{u} Y.ringCatSheaf)
     {V : Y.Opens} {U : X.Opens} (f : V.toScheme ≅ U.toScheme)
     (L : SheafOfModules.{u} V.toScheme.ringCatSheaf)
     (hg : V.ι ≫ g.hom = f.hom ≫ U.ι)
-    (hres : Scheme.Modules.restrict M V.ι ≅ L) :
-    pullbackTensorFunctor g.hom M ⋙ Scheme.Modules.pullback V.ι ≅
+    (hres : AlgebraicGeometry.Scheme.Modules.restrict M V.ι ≅ L) :
+    pullbackTensorFunctor g.hom M ⋙ AlgebraicGeometry.Scheme.Modules.pullback V.ι ≅
       pullbackTensorFunctor (f.hom ≫ U.ι) L :=
   pullbackTensorFunctorPullbackIso g.hom V.ι M ≪≫
-    pullbackTensorFunctorCongr hg ((Scheme.Modules.pullback V.ι).obj M) ≪≫
+    pullbackTensorFunctorCongr hg ((AlgebraicGeometry.Scheme.Modules.pullback V.ι).obj M) ≪≫
     pullbackTensorFunctorIsoOfSheafIso (f.hom ≫ U.ι)
-      (((Scheme.Modules.restrictFunctorIsoPullback V.ι).app M).symm ≪≫ hres)
+      (((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V.ι).app M).symm ≪≫ hres)
 
 /-! ### The comparison over a chart -/
 
 /-- **The comparison of functors of [Stacks, Tag 0GPJ] over one chart.**  Both sides compute to
 `(f ≫ U.ι)^*(-) ⊗ L`, so the restriction to `V` of `e(-)` is the restriction to `V` of
 `g^*(-) ⊗ M`. -/
-def chartComparisonPullbackIso {X Y : Scheme.{u}}
+def chartComparisonPullbackIso {X Y : AlgebraicGeometry.Scheme.{u}}
     (E : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ⥤
       (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory)
     (g : Y ≅ X) (M : SheafOfModules.{u} Y.ringCatSheaf) {V : Y.Opens} {U : X.Opens}
@@ -160,17 +162,17 @@ def chartComparisonPullbackIso {X Y : Scheme.{u}}
     (β : F ⋙ ObjectProperty.ι (SheafOfModules.isQuasicoherent V.toScheme.ringCatSheaf) ≅
       pullbackTensorFunctor f.hom L)
     (hg : V.ι ≫ g.hom = f.hom ≫ U.ι)
-    (hres : Scheme.Modules.restrict M V.ι ≅ L) :
+    (hres : AlgebraicGeometry.Scheme.Modules.restrict M V.ι ≅ L) :
     (E ⋙ ObjectProperty.ι (SheafOfModules.isQuasicoherent Y.ringCatSheaf)) ⋙
-        Scheme.Modules.pullback V.ι ≅
-      pullbackTensorFunctor g.hom M ⋙ Scheme.Modules.pullback V.ι :=
+        AlgebraicGeometry.Scheme.Modules.pullback V.ι ≅
+      pullbackTensorFunctor g.hom M ⋙ AlgebraicGeometry.Scheme.Modules.pullback V.ι :=
   chartPullbackIso E f L α β ≪≫ (moduleChartPullbackIso g M f L hg hres).symm
 
 /-- **The comparison over one chart, written with the restriction functor.**  This is
 `AlgebraicGeometry.chartComparisonPullbackIso` with the inverse image along `V.ι` replaced by
 `AlgebraicGeometry.Scheme.Modules.restrictFunctor`, which is the shape the glueing
 `Stacks.AlgebraicGeometry.ModuleNatTransGlue.exists_natIso_of_restrictIso` consumes. -/
-def chartComparisonIso {X Y : Scheme.{u}}
+def chartComparisonIso {X Y : AlgebraicGeometry.Scheme.{u}}
     (E : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ⥤
       (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory)
     (g : Y ≅ X) (M : SheafOfModules.{u} Y.ringCatSheaf) {V : Y.Opens} {U : X.Opens}
@@ -181,13 +183,13 @@ def chartComparisonIso {X Y : Scheme.{u}}
     (β : F ⋙ ObjectProperty.ι (SheafOfModules.isQuasicoherent V.toScheme.ringCatSheaf) ≅
       pullbackTensorFunctor f.hom L)
     (hg : V.ι ≫ g.hom = f.hom ≫ U.ι)
-    (hres : Scheme.Modules.restrict M V.ι ≅ L) :
+    (hres : AlgebraicGeometry.Scheme.Modules.restrict M V.ι ≅ L) :
     (E ⋙ ObjectProperty.ι (SheafOfModules.isQuasicoherent Y.ringCatSheaf)) ⋙
-        Scheme.Modules.restrictFunctor V.ι ≅
-      pullbackTensorFunctor g.hom M ⋙ Scheme.Modules.restrictFunctor V.ι :=
-  Functor.isoWhiskerLeft _ (Scheme.Modules.restrictFunctorIsoPullback V.ι) ≪≫
+        AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι ≅
+      pullbackTensorFunctor g.hom M ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι :=
+  Functor.isoWhiskerLeft _ (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V.ι) ≪≫
     chartComparisonPullbackIso E g M f L α β hg hres ≪≫
-    Functor.isoWhiskerLeft _ (Scheme.Modules.restrictFunctorIsoPullback V.ι).symm
+    Functor.isoWhiskerLeft _ (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V.ι).symm
 
 /-! ### The two inputs the rigidity statement needs over an affine open of `Y` -/
 
@@ -203,14 +205,14 @@ The open is the image `g(W)`, affine by
 This is what presents the restriction to `W` of the glued functor `𝓕 ↦ g^*𝓕 ⊗ M` as a
 reconstruction chart functor `𝓕 ↦ (β ≫ U.ι)^*𝓕 ⊗ N`, the shape
 `AlgebraicGeometry.natIso_eq_of_app_unit_eq_of_iso` asks for. -/
-theorem exists_isAffineOpen_schemeIso_comp_eq {X Y : Scheme.{u}} (g : Y ≅ X) (W : Y.Opens)
-    (hW : IsAffineOpen W) :
+theorem exists_isAffineOpen_schemeIso_comp_eq {X Y : AlgebraicGeometry.Scheme.{u}} (g : Y ≅ X) (W : Y.Opens)
+    (hW : AlgebraicGeometry.IsAffineOpen W) :
     ∃ (U : X.Opens) (β : W.toScheme ≅ U.toScheme),
-      IsAffineOpen U ∧ β.hom ≫ U.ι = W.ι ≫ g.hom :=
+      AlgebraicGeometry.IsAffineOpen U ∧ β.hom ≫ U.ι = W.ι ≫ g.hom :=
   ⟨g.hom ''ᵁ W,
-    IsOpenImmersion.isoOfRangeEq (W.ι ≫ g.hom) (g.hom ''ᵁ W).ι
-      (by simp [Scheme.Hom.comp_base, Set.range_comp]),
-    hW.image_of_isOpenImmersion g.hom, IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _⟩
+    AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq (W.ι ≫ g.hom) (g.hom ''ᵁ W).ι
+      (by simp [AlgebraicGeometry.Scheme.Hom.comp_base, Set.range_comp]),
+    hW.image_of_isOpenImmersion g.hom, AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _⟩
 
 /-- **The glued functor `𝓕 ↦ g^*𝓕 ⊗ M`, read at the structure sheaf, is `M`.**  The inverse
 image of the structure sheaf is the structure sheaf
@@ -219,7 +221,7 @@ image of the structure sheaf is the structure sheaf
 
 No chart enters: this is the *canonical* identification against which the per-chart comparisons
 of [Stacks, Tag 0GPJ] are normalised at `𝒪_X`. -/
-def pullbackTensorFunctorObjUnitIso {X Y : Scheme.{u}} (g : Y ⟶ X)
+def pullbackTensorFunctorObjUnitIso {X Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X)
     (M : SheafOfModules.{u} Y.ringCatSheaf) :
     (pullbackTensorFunctor g M).obj (quasicoherentUnit X) ≅ M :=
   ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
@@ -231,3 +233,4 @@ def pullbackTensorFunctorObjUnitIso {X Y : Scheme.{u}} (g : Y ⟶ X)
 end AlgebraicGeometry
 
 end
+end Stacks

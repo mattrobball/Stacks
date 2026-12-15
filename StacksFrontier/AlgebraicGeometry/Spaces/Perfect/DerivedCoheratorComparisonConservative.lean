@@ -43,6 +43,7 @@ to `D_QCoh(𝒪_X)` is invertible.  On an affine algebraic space that counit is 
 * [Stacks Project, Tag 014A](https://stacks.math.columbia.edu/tag/014A)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.abelian_quasicoherentSheaves_algebraicSpace
 attribute [local instance]
   AlgebraicGeometry.Space.isClosedUnderCokernels_quasicoherentSheaves_algebraicSpace
@@ -57,11 +58,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
   isClosedUnderKernels_quasicoherentSheaves_schemeUniverse
@@ -69,7 +71,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 section Conservative
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- The inclusion `ι : QCoh(𝒪_X) ⥤ Mod(𝒪_X)`. -/
@@ -128,7 +130,7 @@ end Conservative
 
 section Affine
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **On an affine algebraic space the counit of `i_X ⋙ J ⊣ RQ_X` is invertible at every object
 of `D(𝒪_X)` with quasi-coherent cohomology.** -/
@@ -155,7 +157,7 @@ end Affine
 
 section Triangulated
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (Z : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (Z : AlgebraicSpaces B S hS)
 
 /-- The shift-compatibility of the comparison functor of Stacks 08F1 followed by the inclusion of
 `D_QCoh(𝒪_Z)`, transported from the functor of derived categories induced by the exact inclusion
@@ -226,3 +228,4 @@ end Triangulated
 end AlgebraicGeometry.Space
 
 end
+end Stacks

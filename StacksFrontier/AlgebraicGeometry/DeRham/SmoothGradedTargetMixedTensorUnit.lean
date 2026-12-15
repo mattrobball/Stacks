@@ -34,10 +34,10 @@ for `𝒪_X`-linear maps only) cannot do.
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry TopologicalSpace RingedSpaceModuleAdjunction
+open CategoryTheory AlgebraicGeometry TopologicalSpace _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.MixedDerivedTensor
 open Stacks.Cohomology.MixedDerivedTensorOnARingedSpace
-open StacksPullbackFactorization
+open _root_.Stacks.StacksPullbackFactorization
 
 universe u v w
 
@@ -47,7 +47,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [HasWeakSheafify J AddCommGrpCat.{w}] [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 
-open scoped TensorProduct in
+open scoped _root_.TensorProduct in
 /-- **The symmetry of the tensor product sheaf on the image of a pure tensor**: `b ⊗ a ↦ a ⊗ b`.
 It is the sealed sheafification of the objectwise symmetry, and sheafification carries the image
 of a section to the image of its value
@@ -84,7 +84,7 @@ def targetFormsToPullback (k : ℕ) :
   inverseImageToPullbackTopos (ringedToposSiteHom f.toLRSHom.toShHom)
     (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (k : ℤ))
 
-open scoped TensorProduct in
+open scoped _root_.TensorProduct in
 /-- **`Stacks.DeRhamSmooth.targetFormsMixedTensorIso` on the image of a pure tensor**:
 `a ⊗ y ↦ a ⊗ c(y)`. This is
 `underivedTensorInverseImageLinearIso_hom_app_val_app_toSheafifyVal`
@@ -105,7 +105,7 @@ theorem targetFormsMixedTensorIso_hom_val_app_toSheafifyVal (k : ℕ) (F : Modul
     (ringedToposSiteHom f.toLRSHom.toShHom)
     (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (k : ℤ)) F U a y
 
-open scoped TensorProduct in
+open scoped _root_.TensorProduct in
 /-- **[Stacks, Tag 08DE] at the binders of Section 0FMK, on the image of a pure tensor**: for a
 section `y` of `f^{-1}Ω^k_{Y/S}` and a section `a` of a sheaf `F` of `𝒪_X`-modules,
 

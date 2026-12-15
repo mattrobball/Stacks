@@ -60,17 +60,19 @@ along the diagonal.
 * [Stacks Project, Tag 0779](https://stacks.math.columbia.edu/tag/0779)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Stack.AlgebraicStacks.essentiallySmall_ringedSite
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory MonObj Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory MonObj Opposite
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u w w'
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe m u₁ v₁
 
@@ -92,7 +94,7 @@ instance (priority := high) small_internalHomSheaf_val_obj (U : X.Cᵒᵖ) :
 read as a section of the internal Hom of Stacks 03EM: a morphism `A|_U ⟶ B|_U` on the slice. -/
 abbrev internalHomSheafSmallSection (U : X.Cᵒᵖ) :
     (internalHomSheafSmall X A B).val.obj U ≃+
-      (_root_.internalHom X.O.obj (valOf X A) (valOf X B)).obj U :=
+      (internalHom X.O.obj (valOf X A) (valOf X B)).obj U :=
   Shrink.addEquiv
 
 /-- **Evaluation of a section of the internal Hom** over `U` at the final object of the slice over
@@ -156,7 +158,7 @@ theorem internalHomSheafSmallEval_map {U V : X.Cᵒᵖ} (g : U ⟶ V)
       B.val.map g (internalHomSheafSmallEval X A B U k a) := by
   unfold internalHomSheafSmallEval
   have h : internalHomSheafSmallSection X A B V ((internalHomSheafSmall X A B).val.map g k) =
-      (_root_.internalHom X.O.obj (valOf X A) (valOf X B)).map g
+      (internalHom X.O.obj (valOf X A) (valOf X B)).map g
         (internalHomSheafSmallSection X A B U k) :=
     Stacks.shrinkPresheaf_map_apply.{m, max u₁ v₁} _ g k
   rw [h]
@@ -166,8 +168,9 @@ theorem internalHomSheafSmallEval_map {U V : X.Cᵒᵖ} (g : U ⟶ V)
 end AlgebraicGeometry.RingedSite
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : AlgebraicStacks.{u, w} B S hS}
 
 /-- Evaluation of a section of `SheafHom_{𝒪_𝒳}(F, G)` over `X` at the final object of the slice
@@ -181,8 +184,8 @@ abbrev fppfInternalHomEval (F G : Stack.fppfModules B S hS 𝒳) (X : 𝒳.val.v
 quasi-coherent `F` is the evaluation of a section of `SheafHom_{𝒪_𝒳}(F, G)`
 (`AlgebraicGeometry.FibredSite.bijective_evalLinear_of_isQuasicoherentOnSite`). -/
 theorem exists_fppfInternalHomEval_eq (F G : Stack.fppfModules B S hS 𝒳)
-    (hF : F.IsQuasicoherentOnSite) {y : 𝒳.val.val.obj}
-    (hy : IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y)))
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) {y : 𝒳.val.val.obj}
+    (hy : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y)))
     (ψ : F.val.obj (op y) →+ G.val.obj (op y))
     (hψ : ∀ (r : (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids .fppf).obj.obj (op y)) (f : F.val.obj (op y)),
@@ -206,8 +209,8 @@ For `F` of finite presentation and `G` quasi-coherent, `SheafHom_{𝒪_𝒳}(F, 
 `LQCoh^fbc(𝒪_𝒳)` (Stacks 0GQN), so the kernel and cokernel of `hom(F, G) ⟶ SheafHom(F, G)` are
 parasitic (Stacks 0779 (2)) and the map is bijective on the sections over a flat object. -/
 theorem bijective_coheratorAdjunction_counit_app_fppfInternalHom
-    (F G : Stack.fppfModules B S hS 𝒳) [F.IsFinitePresentationOnSite]
-    (hG : G.IsQuasicoherentOnSite) (y : 𝒳.val.val.obj) (hy : flatObject B S hS 𝒳.val y) :
+    (F G : Stack.fppfModules B S hS 𝒳) [(SheafOfModules.IsFinitePresentationOnSite F)]
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (y : 𝒳.val.val.obj) (hy : flatObject B S hS 𝒳.val y) :
     Function.Bijective (((coheratorAdjunction B S hS 𝒳).counit.app
       (fppfInternalHom B S hS 𝒳 F G)).val.app (op y)) := by
   have hK := lqcohSheafFbcFppfModules_fppfInternalHom_of_isQuasicoherentOnSite B
@@ -260,8 +263,9 @@ def quasicoherentHomEvaluationBilinear (F G : Stack.fppfModules B S hS 𝒳) :
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : Stack.AlgebraicStacks.{u, w} B S hS}
 
 /-- **Restriction of a quasi-coherent module along a faithfully flat morphism of objects lying
@@ -269,9 +273,9 @@ over affine schemes is injective on sections**: it is the base change `m ↦ 1 �
 the bijective comparison of a cartesian module. -/
 theorem injective_map_of_faithfullyFlat
     {M : Stack.fppfModules B S hS 𝒳}
-    (hM : M.IsQuasicoherentOnSite) {y y' : 𝒳.val.val.obj} (f : y' ⟶ y)
-    (hy : IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj y))
-    (hy' : IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj y'))
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) {y y' : 𝒳.val.val.obj} (f : y' ⟶ y)
+    (hy : AlgebraicGeometry.IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj y))
+    (hy' : AlgebraicGeometry.IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj y'))
     (hff : letI := fibredSectionAlgebra (B := B) (S := S) (hS := hS) (p := 𝒳.val.val.p) f
       Module.FaithfullyFlat (fibredSectionRing B S hS 𝒳.val.val.p y)
         (fibredSectionRing B S hS 𝒳.val.val.p y')) :
@@ -306,8 +310,9 @@ theorem injective_map_of_faithfullyFlat
 end AlgebraicGeometry.Stack.FlatFppf
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] FibredSite.monoidalCategoryQuasicoherentModules
 
@@ -324,9 +329,9 @@ def HasFlatLocalUnitRetractions {𝒳 : AlgebraicStacks.{u, w} B S hS}
     (G : FibredSite.quasicoherentModules.{u, u + 1, u, u} B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids) [MonObj G] : Prop :=
   ∀ y : 𝒳.val.val.obj, flatObject B S hS 𝒳.val y →
-    IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj y) →
+    AlgebraicGeometry.IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj y) →
     ∃ (y' : 𝒳.val.val.obj) (f : y' ⟶ y), flatObject B S hS 𝒳.val y' ∧
-      IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj y') ∧
+      AlgebraicGeometry.IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj y') ∧
       (letI := fibredSectionAlgebra (B := B) (S := S) (hS := hS) (p := 𝒳.val.val.p) f;
         Module.FaithfullyFlat (fibredSectionRing B S hS 𝒳.val.val.p y)
           (fibredSectionRing B S hS 𝒳.val.val.p y')) ∧
@@ -358,9 +363,9 @@ theorem exists_dual_evaluation_epi (𝒳 : AlgebraicStacks.{u, w} B S hS)
   let p := 𝒳.val.val.p
   let hp := 𝒳.val.isFiberedInGroupoids
   let O : Stack.fppfModules B S hS 𝒳 := _root_.SheafOfModules.unit _
-  have hO : O.IsQuasicoherentOnSite :=
+  have hO : (SheafOfModules.IsQuasicoherentOnSite O) :=
     (𝟙_ (FibredSite.quasicoherentModules.{u, u + 1, u, u} B S hS p hp)).property
-  have : 𝓕.obj.IsFinitePresentationOnSite := h𝓕.2
+  have : (SheafOfModules.IsFinitePresentationOnSite 𝓕.obj) := h𝓕.2
   let K := AlgebraicStacks.fppfInternalHom B S hS 𝒳 𝓕.obj O
   let c := (AlgebraicStacks.coheratorAdjunction B S hS 𝒳).counit.app K
   let 𝓓 : FibredSite.quasicoherentModules.{u, u + 1, u, u} B S hS p hp :=
@@ -397,7 +402,7 @@ theorem exists_dual_evaluation_epi (𝒳 : AlgebraicStacks.{u, w} B S hS)
     rfl
   -- the two maps agree at `1` over every flat object lying over an affine scheme
   have key : ∀ y : 𝒳.val.val.obj, flatObject B S hS 𝒳.val y →
-      IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj y) →
+      AlgebraicGeometry.IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj y) →
       a.hom.val.app (op y) (1 : fibredSectionRing B S hS p y) =
         b.hom.val.app (op y) (1 : fibredSectionRing B S hS p y) := by
     intro y hy hyaff
@@ -457,8 +462,8 @@ theorem universallyInjective_algebraMap_tensorFunctor_of_unitRetractions
     (hgen : ∀ M : FibredSite.quasicoherentModules.{u, u + 1, u, u} B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids, (coherentQuasicoherent B S hS 𝒳).ind.{u} M)
     (hG : HasFlatLocalUnitRetractions G) :
-    letI := Functor.tensorFunctorCommRing F G
-    letI := Functor.tensorFunctorAlgebraStr F G
+    letI := CategoryTheory.Functor.tensorFunctorCommRing F G
+    letI := CategoryTheory.Functor.tensorFunctorAlgebraStr F G
     Algebra.UniversallyInjective R (F.obj G) :=
   universallyInjective_algebraMap_tensorFunctor_of_coherentGeneration B S hS 𝒳 h𝒳 F G hgen
     (exists_dual_evaluation_epi 𝒳 G hG)
@@ -466,3 +471,4 @@ theorem universallyInjective_algebraMap_tensorFunctor_of_unitRetractions
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

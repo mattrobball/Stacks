@@ -34,7 +34,8 @@ why the chosen refinements are extracted before the families are assembled.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w
 
@@ -268,3 +269,4 @@ theorem IsVCovering.comp {T : Scheme.{u}} {I : Type v}
   · exact pullback.lift_snd _ _ _
 
 end AlgebraicGeometry
+end Stacks

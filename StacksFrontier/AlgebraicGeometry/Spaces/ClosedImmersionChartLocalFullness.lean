@@ -70,23 +70,25 @@ representable pullbacks.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v₁ v₂ u₁ u₂ u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Preliminaries on schemes and on sieves -/
 
 /-- If an open immersion `d` has a retraction `p`, then every morphism `r` whose range lies in
 the range of `d` satisfies `r ≫ p ≫ d = r`. -/
-public lemma comp_retraction_eq_of_range_subset {A A' C : Scheme.{u}}
-    (d : A ⟶ A') (p : A' ⟶ A) (r : C ⟶ A') [IsOpenImmersion d]
+public lemma comp_retraction_eq_of_range_subset {A A' C : AlgebraicGeometry.Scheme.{u}}
+    (d : A ⟶ A') (p : A' ⟶ A) (r : C ⟶ A') [AlgebraicGeometry.IsOpenImmersion d]
     (hdp : d ≫ p = 𝟙 A) (hr : Set.range r ⊆ Set.range d) :
     r ≫ p ≫ d = r := by
-  rw [← IsOpenImmersion.lift_fac d r hr, Category.assoc, reassoc_of% hdp]
+  rw [← AlgebraicGeometry.IsOpenImmersion.lift_fac d r hr, Category.assoc, reassoc_of% hdp]
 
 /-- If the image sieve of `f : F.obj U ⟶ F.obj V` contains a morphism `a` with `F.map a` an
 isomorphism, then its pushforward along `F` is a covering sieve of `F.obj U` for every
@@ -106,7 +108,7 @@ public lemma functorPushforward_imageSieve_mem {C : Type u₁} [Category.{v₁} 
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Lifting a morphism of schemes to the site -/
 
@@ -153,7 +155,7 @@ private lemma exists_isIso_smallBaseChange_map_aux
   have hMw : yoneda.map prU ≫ U.obj.hom = yoneda.map prU' ≫ U'.obj.hom :=
     (U.property.rep.isPullback' U'.obj.hom).w
   have hprU : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map prU) :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
       (U.property.rep.isPullback' U'.obj.hom).flip U'.property
@@ -242,7 +244,7 @@ private lemma exists_isIso_smallBaseChange_map_aux
     AlgebraicGeometry.IsOpenImmersion.mono ((BigFppfOver.toScheme B S hS).map ιO)
   have hιOrange : Set.range ((BigFppfOver.toScheme B S hS).map ιO) = (O : Set _) := by
     rw [hιOmap]
-    exact Scheme.Opens.range_ι O
+    exact AlgebraicGeometry.Scheme.Opens.range_ι O
   let oChart : yoneda.obj MO ⟶ X.obj := yoneda.map ιO ≫ mChart
   have hoChart : oChart = yoneda.map ιO ≫ mChart := rfl
   have hWc : IsEtaleChart B S hS X.obj (CostructuredArrow.mk oChart) :=
@@ -267,7 +269,7 @@ private lemma exists_isIso_smallBaseChange_map_aux
       exact ⟨w, rfl⟩
     have he : (BigFppfOver.toScheme B S hS).map γ w =
         (BigFppfOver.toScheme B S hS).map c ((BigFppfOver.toScheme B S hS).map δ w) := by
-      rw [hγmap, Scheme.Hom.comp_apply]
+      rw [hγmap, AlgebraicGeometry.Scheme.Hom.comp_apply]
     rwa [he]
   have hρmap : (BigFppfOver.toScheme B S hS).map ρ ≫ (BigFppfOver.toScheme B S hS).map c =
       (BigFppfOver.toScheme B S hS).map (hrep.snd oChart) ≫
@@ -278,11 +280,11 @@ private lemma exists_isIso_smallBaseChange_map_aux
     rintro y ⟨w, rfl⟩
     have h₁ : ((BigFppfOver.toScheme B S hS).map ρ ≫
         (BigFppfOver.toScheme B S hS).map c) w ∈ (O : Set _) := by
-      rw [hρmap, Scheme.Hom.comp_apply, ← hιOrange]
+      rw [hρmap, AlgebraicGeometry.Scheme.Hom.comp_apply, ← hιOrange]
       exact ⟨_, rfl⟩
     have h₂ : (BigFppfOver.toScheme B S hS).map ρ w ∈
         ((BigFppfOver.toScheme B S hS).map c) ⁻¹ᵁ O := by
-      rwa [Scheme.Hom.comp_apply] at h₁
+      rwa [AlgebraicGeometry.Scheme.Hom.comp_apply] at h₁
     rwa [hO] at h₂
   -- the graph factors through the open subscheme
   obtain ⟨σ, hσ⟩ := exists_hom_of_toScheme_fac B S hS ιO γ
@@ -378,3 +380,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

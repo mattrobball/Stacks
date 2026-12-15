@@ -38,6 +38,7 @@ This is the Koszul resolution of the diagonal.
   over `A`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -46,6 +47,7 @@ open scoped TensorProduct
 universe u v
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 variable (A : Type u) [CommRing A] (E : Type v) [LinearOrder E]
   (V : Type max u v) [AddCommGroup V] [Module A V] [Module (MvPolynomial E A) V]
@@ -681,3 +683,4 @@ def relKoszulResolution [Module.Free A V] :
 end MvPolynomial
 
 end
+end Stacks

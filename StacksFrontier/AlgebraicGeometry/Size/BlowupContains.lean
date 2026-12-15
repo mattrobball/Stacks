@@ -39,16 +39,18 @@ unfolding `AlgebraicGeometry.BigFppfSite.Contains`.
 * [Stacks Project, Tag 085Q](https://stacks.math.columbia.edu/tag/085Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfSite
+open scoped _root_.AlgebraicGeometry
 
 /-- **A blowup of a scheme contained in a big fppf site is contained in it**, in any
 quasi-coherent centre: by `AlgebraicGeometry.Scheme.size_blowUp_le` the blowup is no larger
 than its base, and `B.Contains` is a bound on the size. -/
-theorem contains_blowUp (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+theorem contains_blowUp (B : BigFppfSite.{u}) {X : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X)
     (ℐ : X.IdealSheafData) : B.Contains (blowUp ℐ) :=
   lt_of_le_of_lt (Scheme.size_blowUp_le ℐ) hX
 
@@ -56,7 +58,7 @@ theorem contains_blowUp (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains 
 contained in a big fppf site is contained in it.**  This is
 `AlgebraicGeometry.BigFppfSite.contains_blowUp` for the explicitly built Rees algebra
 `Stacks.Blowup.reesSituation`, which the blowup of an algebraic space is constructed from. -/
-theorem contains_relativeProj_reesSituation (B : BigFppfSite.{u}) {X : Scheme.{u}}
+theorem contains_relativeProj_reesSituation (B : BigFppfSite.{u}) {X : AlgebraicGeometry.Scheme.{u}}
     (hX : B.Contains X) (ℐ : X.IdealSheafData) :
     B.Contains (Stacks.Blowup.reesSituation ℐ).relativeProj :=
   lt_of_le_of_lt (Stacks.Blowup.size_relativeProj_reesSituation_le ℐ) hX
@@ -64,3 +66,4 @@ theorem contains_relativeProj_reesSituation (B : BigFppfSite.{u}) {X : Scheme.{u
 end AlgebraicGeometry.BigFppfSite
 
 end
+end Stacks

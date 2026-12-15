@@ -40,13 +40,15 @@ records the local behaviour of the internal Hom complex `SheafHom^•(A, B)` wit
 * [Stacks Project, Tag 08JH](https://stacks.math.columbia.edu/tag/08JH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe c u
 
 namespace CategoryTheory.Functor.FullyFaithful
+open scoped _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.FullyFaithful
 
 variable {C D : Type*} [Category C] [Category D] [Preadditive C] [Preadditive D]
   {F : C ⥤ D} [F.Additive] (hF : F.FullyFaithful)
@@ -54,8 +56,8 @@ variable {C D : Type*} [Category C] [Category D] [Preadditive C] [Preadditive D]
 /-- A complex is isomorphic to the lift of its own image along a fully faithful additive
 functor, with the identity identifications. -/
 def liftCochainComplexSelfIso (K : CochainComplex C ℤ) :
-    K ≅ hF.liftCochainComplex ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K) K.X
-      (fun _ => Iso.refl _) :=
+    K ≅ (liftCochainComplex hF ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K) K.X
+      (fun _ => Iso.refl _)) :=
   HomologicalComplex.Hom.isoOfComponents (fun _ => Iso.refl _)
     (fun i j _ => by simp [liftCochainComplex])
 
@@ -63,9 +65,9 @@ def liftCochainComplexSelfIso (K : CochainComplex C ℤ) :
 the lifted complexes. -/
 def liftCochainComplexIsoOfIso {K K' : CochainComplex D ℤ} {Y Y' : ℤ → C}
     (e : ∀ n, F.obj (Y n) ≅ K.X n) (e' : ∀ n, F.obj (Y' n) ≅ K'.X n) (φ : K ≅ K') :
-    hF.liftCochainComplex K Y e ≅ hF.liftCochainComplex K' Y' e' where
-  hom := hF.liftCochainComplexMap e e' φ.hom
-  inv := hF.liftCochainComplexMap e' e φ.inv
+    (liftCochainComplex hF K Y e) ≅ (liftCochainComplex hF K' Y' e') where
+  hom := (liftCochainComplexMap hF e e' φ.hom)
+  inv := (liftCochainComplexMap hF e' e φ.inv)
   hom_inv_id := by
     rw [← liftCochainComplexMap_comp, φ.hom_inv_id, liftCochainComplexMap_id]
   inv_hom_id := by
@@ -74,6 +76,7 @@ def liftCochainComplexIsoOfIso {K K' : CochainComplex D ℤ} {Y Y' : ℤ → C}
 end CategoryTheory.Functor.FullyFaithful
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
 
@@ -99,7 +102,7 @@ def sheafHomComplexSmallRestrictIso
     ((SheafOfModules.overFunctor.{max c u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
         U).mapHomologicalComplex (ComplexShape.up ℤ)).mapIso (sheafHomComplexSmallIso X A B) ≪≫
       AlgebraicGeometry.RingedSite.Raised.sheafHomRestrictionComplexIso X U A B
-  exact hF.liftCochainComplexSelfIso C ≪≫ hF.liftCochainComplexIsoOfIso _ _ φ
+  exact (CategoryTheory.Functor.FullyFaithful.liftCochainComplexSelfIso hF C) ≪≫ (CategoryTheory.Functor.FullyFaithful.liftCochainComplexIsoOfIso hF _ _ φ)
 
 variable [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -115,7 +118,7 @@ theorem homMapSmall_quasiIso_of_isStrictlyPerfect
     {F G : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ}
     (g : F ⟶ G) [QuasiIso g] : QuasiIso (homMapSmall X (𝟙 P) g) := by
   have := preservesHomology_moduleULift X
-  exact (Functor.FullyFaithful.quasiIso_liftCochainComplexMap_iff _ _ _ _).2
+  exact (CategoryTheory.Functor.FullyFaithful.quasiIso_liftCochainComplexMap_iff _ _ _ _).2
     (General.homMap_quasiIso_of_isFiniteFreeSummand X g P hP.bounded
       (fun i => General.IsDirectSummandOfFiniteFree.isFiniteFreeSummand X
         (hP.termDirectSummand i)))
@@ -151,3 +154,4 @@ theorem prop_sheafHomComplexSmall_X
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

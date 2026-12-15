@@ -90,15 +90,17 @@ What is forced and what is chosen:
 
 @[expose] public section
 
+namespace Stacks
 universe t a v u w
 
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 open scoped TensorProduct
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 /-! ## Degree-one generators as a one-field record -/
 
@@ -132,11 +134,11 @@ def UnitalHom.Extends (g : UnitalHom A B) (ι : Generator M A) (f : Generator M 
 
 /-- Every local degree-one section coming from the generator has square zero. -/
 def Generator.SquareZero (ι : Generator M A) : Prop :=
-  _root_.SheafOfModules.GradedAlgebra.SquareZero ι.map
+  Stacks.SheafOfModules.GradedAlgebra.SquareZero ι.map
 
 /-- Local degree-one sections coming from the generator commute pairwise. -/
 def Generator.PairwiseCommutes (ι : Generator M A) : Prop :=
-  _root_.SheafOfModules.GradedAlgebra.PairwiseCommutes ι.map
+  Stacks.SheafOfModules.GradedAlgebra.PairwiseCommutes ι.map
 
 /-- The universal property of the tensor algebra, over generator records. Note that there is
 no side condition: every degree-one generator of every target is extended. -/
@@ -163,21 +165,21 @@ does. This is the one of the three that is not a reshuffling of conjuncts: the
 generator-packaged form carries no side condition, while
 `SheafOfModules.GradedAlgebra.IsTensorAlgebra` is `IsUniversal (fun _ _ => True)`. -/
 theorem Generator.isTensorAlgebra_iff (ι : Generator M A) :
-    ι.IsTensorAlgebra ↔ _root_.SheafOfModules.GradedAlgebra.IsTensorAlgebra A ι.map :=
-  ⟨fun h => (_root_.SheafOfModules.GradedAlgebra.isTensorAlgebra_iff ι.map).2 fun B κ => h B ⟨κ⟩,
-    fun h B f => (_root_.SheafOfModules.GradedAlgebra.isTensorAlgebra_iff ι.map).1 h B f.map⟩
+    ι.IsTensorAlgebra ↔ Stacks.SheafOfModules.GradedAlgebra.IsTensorAlgebra A ι.map :=
+  ⟨fun h => (Stacks.SheafOfModules.GradedAlgebra.isTensorAlgebra_iff ι.map).2 fun B κ => h B ⟨κ⟩,
+    fun h B f => (Stacks.SheafOfModules.GradedAlgebra.isTensorAlgebra_iff ι.map).1 h B f.map⟩
 
 /-- The generator-packaged exterior algebra property holds exactly when the bare-morphism one
 does. -/
 theorem Generator.isExteriorAlgebra_iff (ι : Generator M A) :
-    ι.IsExteriorAlgebra ↔ _root_.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A ι.map :=
+    ι.IsExteriorAlgebra ↔ Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A ι.map :=
   ⟨fun h => ⟨h.1, fun B κ => h.2 B ⟨κ⟩⟩,
     fun h => ⟨h.1, fun B f => h.2 B f.map⟩⟩
 
 /-- The generator-packaged symmetric algebra property holds exactly when the bare-morphism
 one does. -/
 theorem Generator.isSymmetricAlgebra_iff (ι : Generator M A) :
-    ι.IsSymmetricAlgebra ↔ _root_.SheafOfModules.GradedAlgebra.IsSymmetricAlgebra A ι.map :=
+    ι.IsSymmetricAlgebra ↔ Stacks.SheafOfModules.GradedAlgebra.IsSymmetricAlgebra A ι.map :=
   ⟨fun h => ⟨h.1, fun B κ => h.2 B ⟨κ⟩⟩,
     fun h => ⟨h.1, fun B f => h.2 B f.map⟩⟩
 
@@ -206,10 +208,10 @@ local instance (priority := high)
   HasColimitsOfShape.has_colimit K
 
 local instance (priority := high)
-    (K : Discrete ℕ ⥤ SheafOfModules.{w} (toRingCat J Osharp)) : HasColimit K :=
-  haveI := PresheafOfModules.hasColimitsOfShape (toRingCat J Osharp).obj (Discrete ℕ)
+    (K : Discrete ℕ ⥤ SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) : HasColimit K :=
+  haveI := PresheafOfModules.hasColimitsOfShape (CategoryTheory.Sheaf.toRingCat J Osharp).obj (Discrete ℕ)
   haveI := SheafOfModules.instHasColimitsOfShapeOfPresheafOfModulesObjFunctorOppositeRingCatIsSheaf
-    (toRingCat J Osharp) (Discrete ℕ)
+    (CategoryTheory.Sheaf.toRingCat J Osharp) (Discrete ℕ)
   HasColimitsOfShape.has_colimit K
 
 /-- The generator-packaged form of `SheafOfModules.TensorExteriorSymmetricAlgebras`: the same
@@ -401,7 +403,7 @@ end TensorExteriorSymmetricAlgebras
 
 section RingedSpace
 
-open AlgebraicGeometry TopologicalSpace RingedSpaceModuleAdjunction
+open _root_.AlgebraicGeometry TopologicalSpace RingedSpaceModuleAdjunction
 
 variable (X : RingedSpace.{w, w})
 
@@ -420,3 +422,4 @@ theorem nonempty_ringedSpaceAlgebrasGeneratorForm (F : SheafOfModules.{w} (struc
 end RingedSpace
 
 end SheafOfModules
+end Stacks

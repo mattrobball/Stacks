@@ -249,7 +249,7 @@ theorem sourceSections_inv_comp_map_comp_targetSections
             (topDegreeFunctorObjIsoTargetSections S F' h' f'' h hsq hWV).hom) ≫
         (ModuleCat.restrictScalarsCongr (appLE_eq_comp_topIso S h hWV).symm).hom.app
           (ModuleCat.of Γ(Y'', W)
-            Γ(((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
+            Γ(((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).obj
               ((Scheme.Modules.pullback h').obj F'), W)) =
       ((affineOpenCohomologyIsoSectionsOf S.f' S.quasiCompact_f' S.quasiSeparated_f'
             (‹IsAffine (V : Scheme)› : IsAffineOpen V) F' inferInstance S.d).inv ≫
@@ -268,7 +268,7 @@ theorem sourceSections_inv_comp_map_comp_targetSections
               (topDegreeFunctorObjIsoTargetSections S F' h' f'' h hsq hWV).hom) ≫
         (ModuleCat.restrictScalarsCongr (appLE_eq_comp_topIso S h hWV).symm).hom.app
           (ModuleCat.of Γ(Y'', W)
-            Γ(((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
+            Γ(((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).obj
               ((Scheme.Modules.pullback h').obj F'), W)) :=
   comp_map_comp_congr _ (topDegreeFunctorObjSelfIsoSourceSections_inv_eq S F' (V := V)) _
     (topDegreeFunctorObjSelfIso_inv_comp_map_comp_targetSections S F' h' f'' h hsq
@@ -292,7 +292,7 @@ object occurs on the right.
 
 Neither `Y'` nor `Y''` carries a hypothesis; only the two opens are affine. -/
 theorem baseChangeSectionsMap_one_tmul
-    (a : Γ(((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F', V)) :
+    (a : Γ(((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F', V)) :
     baseChangeSectionsMap S F' h' f'' h hsq hWV
         ((1 : Γ(Y'', W)) ⊗ₜ[Γ(S.Y', V), (h.appLE V W hWV).hom] a) =
       (((affineOpenCohomologyIsoSectionsOf S.f' S.quasiCompact_f' S.quasiSeparated_f'
@@ -312,7 +312,7 @@ theorem baseChangeSectionsMap_one_tmul
                 (topDegreeFunctorObjIsoTargetSections S F' h' f'' h hsq hWV).hom) ≫
           (ModuleCat.restrictScalarsCongr (appLE_eq_comp_topIso S h hWV).symm).hom.app
             (ModuleCat.of Γ(Y'', W)
-              Γ(((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
+              Γ(((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).obj
                 ((Scheme.Modules.pullback h').obj F'), W))) a := by
   refine fromExtendScalarsComp_one_tmul_of_eq (R := Γ((V : Scheme), ⊤))
     ((S.restrictBase V).topDegreeFunctor

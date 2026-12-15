@@ -36,12 +36,14 @@ A smooth 1-morphism of represented algebraic stacks has smooth underlying morphi
 * `AlgebraicGeometry.Stack.GroupoidLift.exists_lift_sectionsHom_of_etale`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open AlgebraicGeometry.Space.ChartDescent
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -49,26 +51,26 @@ universe u w
 schemes.** Smoothness of `c` (Stacks 075U) is the existential smooth-diagram test of Stacks 06FM,
 which for represented source and target is smoothness of the induced morphism of representing
 algebraic spaces, i.e. of `yoneda.map` of the morphism of the site underlying `c`. -/
-theorem smooth_siteMap_of_isSmooth (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem smooth_siteMap_of_isSmooth (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U V : BigFppfOver B S hS}
     (c : schemeStack.{u, w} B S hS U ⟶ schemeStack.{u, w} B S hS V)
     (hc : AlgebraicStacks.IsSmooth B S hS c) :
-    Smooth ((BigFppfOver.toScheme B S hS).map (siteMap B S hS c)) := by
+    AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map (siteMap B S hS c)) := by
   have h := (hasPropertyOnSomeSmoothDiagram_iff_represented.{u, w} B S hS _
       (Space.isSmoothLocalOnSourceAndTarget_smooth B S hS)
       (schemeStack.{u, w} B S hS U).property (schemeStack.{u, w} B S hS V).property
       (yoneda.obj U) (yoneda.obj V)
       (isAlgebraicSpace_yoneda B S hS U) (isAlgebraicSpace_yoneda B S hS V)
-      (PresheafOfCategories.sliceElementsEquivalenceOver U)
-      (PresheafOfCategories.sliceElementsEquivalenceOver V) c.hom).1 hc
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V) c.hom).1 hc
   rw [representingMap_eq_yoneda_map_siteMap] at h
   exact Space.smooth_of_isSmooth_yonedaMap B S hS _ h
 
 namespace GroupoidLift
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
-  {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+  {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   {U₀ : BigFppfOver B S hS} {a : schemeFibredCategory B S hS U₀ ⟶ 𝒳}
   {P : SmallAlg (ringOf B S hS T') B.cutoff} {ι : specOver P ⟶ U₀}
   {Z : BigFppfOver B S hS} (f : 𝒳 ⟶ schemeFibredCategory B S hS Z) (τ : T' ⟶ Z)
@@ -162,8 +164,8 @@ theorem stackGroupoid_srcFormallySmooth_of_over
 `u' : Γ(U₁) → C'` of `u`: lift `m'` through `s` by formal étaleness (Stacks 04AL) and read the
 lift as an algebra map, which is `Γ(T')`-linear because `m'` lies over `T'`. -/
 theorem exists_lift_sectionsHom_of_etale {U₁ : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U₁)] (s : U₁ ⟶ U₀)
-    (hs : Etale ((BigFppfOver.toScheme B S hS).map s)) (h : U₀ ⟶ T')
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₁)] (s : U₁ ⟶ U₀)
+    (hs : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map s)) (h : U₀ ⟶ T')
     {C' C : SmallAlg (ringOf B S hS T') B.cutoff} (e : SqZero C' C)
     (m' : specOver C' ⟶ U₀) (u : (sectionsAlg U₁ (s ≫ h)).obj →ₐ[ringOf B S hS T'] C.obj)
     (hm'h : m' ≫ h = specOverToBase C')
@@ -172,7 +174,7 @@ theorem exists_lift_sectionsHom_of_etale {U₁ : BigFppfOver B S hS}
     ∃ u' : (sectionsAlg U₁ (s ≫ h)).obj →ₐ[ringOf B S hS T'] C'.obj, e.q.hom.hom.comp u' = u ∧
       specOverMap (SmallAlg.homMk u') ≫ sectionsHom U₁ (s ≫ h) ≫ s = m' := by
   have hfe : Space.FormallyEtale (yoneda.map s) := Space.formallyEtale_of_etale B S hS _
-    ((Space.presheaf_yoneda_map_iff B S hS (P := @Etale.{u}) inferInstance _).mpr hs)
+    ((Space.presheaf_yoneda_map_iff B S hS (P := @AlgebraicGeometry.Etale.{u}) inferInstance _).mpr hs)
   obtain ⟨g, ⟨hg₁, hg₂⟩, -⟩ := hfe (specOver C) (specOver C') inferInstance inferInstance
     (specOverMap e.q) (isSquareZeroClosedImmersion_specOverMap e.q e.surj e.sq)
     (specOverMap (SmallAlg.homMk u) ≫ sectionsHom U₁ (s ≫ h)) m'
@@ -199,3 +201,4 @@ end GroupoidLift
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

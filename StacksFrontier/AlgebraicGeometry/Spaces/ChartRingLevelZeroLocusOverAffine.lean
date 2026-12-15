@@ -141,15 +141,17 @@ destructures the situation and substitutes, after which the transport is the ide
 * [Stacks Project, Tag 05LI](https://stacks.math.columbia.edu/tag/05LI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace Modules
 
@@ -170,8 +172,8 @@ cartesian; nothing is assumed of the target. -/
 theorem app_eq_zero_of_isCartesianOnAffineCharts {X : AlgebraicSpaces B S hS}
     {M N : Modules.{u, u} B S hS X.obj X.property} (hM : IsCartesianOnAffineCharts M) (φ : M ⟶ N)
     {U U' : SmallEtale B S hS X.obj}
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
-    (hU' : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U'))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hU' : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U'))
     (ψ : U' ⟶ U) (h : φ.val.app (op U) = 0) :
     φ.val.app (op U') = 0 := by
   let := chartAlgebra (hF := X.property) ψ
@@ -207,12 +209,12 @@ affine test scheme with the vanishing of a base change of the sections of `u` on
 the step the implementation notes of this file name. -/
 def HasAffineChartRingLevelZeroLocus (D : ModuleMapSituation.{u, u} B S hS) : Prop :=
   SheafOfModules.IsFiniteTypeOnSite D.F →
-  ∀ W : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj W) →
+  ∀ W : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) →
     ∀ g : schemeSpace W ⟶ D.X, IsFlat B S hS g.hom →
       supportOfSheaf B S hS D.X.obj ((SheafOfModules.toSheaf _).obj D.F) ⊆
           Set.range (pointsMap B S hS (schemeSpace W).obj g.hom) →
-        ∀ (hF : ((modulePullback B S hS g).obj D.F).IsQuasicoherentOnSite)
-          (hG : ((modulePullback B S hS g).obj D.G).IsQuasicoherentOnSite),
+        ∀ (hF : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g).obj D.F)))
+          (hG : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g).obj D.G))),
           Nonempty ((D.pullbackSituation g hF hG).RingLevelZeroLocus)
 
 /-- **The chart case at the affine stages, reduced to the limit-free hypothesis.**  The
@@ -220,7 +222,7 @@ ring-level reading of the vanishing locus of the chart situation over each affin
 the strictly more primitive replacement of
 `AlgebraicGeometry.Space.ModuleMapSituation.HasAffineStageChartZeroDescent`. -/
 def HasAffineStageChartRingLevelZeroLocus (D : ModuleMapSituation.{u, u} B S hS) : Prop :=
-  ∀ T : D.SchemesOver, IsAffine (D.testScheme.obj T) →
+  ∀ T : D.SchemesOver, AlgebraicGeometry.IsAffine (D.testScheme.obj T) →
     (D.baseChangeTestScheme T).HasAffineChartRingLevelZeroLocus
 
 /-! ### The structure morphism of a test scheme as a morphism of the category -/
@@ -269,7 +271,7 @@ theorem appTop_testSiteHom {T T' : D.SchemesOver} (k : T ⟶ T')
     (D.testScheme.map k).appTop.hom
         (((BigFppfOver.toScheme B S hS).map (testSiteHom B S hS D hDY T')).appTop.hom r) =
       ((BigFppfOver.toScheme B S hS).map (testSiteHom B S hS D hDY T)).appTop.hom r := by
-  rw [← testSiteHom_comp B S hS D hDY k, Functor.map_comp, Scheme.Hom.comp_appTop]
+  rw [← testSiteHom_comp B S hS D hDY k, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop]
   rfl
 
 /-! ### The two routes from a chart of the base change to `Y₀` -/
@@ -354,13 +356,13 @@ that its tensor product is read with this chart ring as the middle factor; other
 /-- Vanishing of `u` on the chart of `X ×_{Y₀} T` over `V₀` is vanishing of the extension of
 scalars of the sections of `u` over `V₀` to the test scheme. -/
 private theorem val_app_testChartDiagram_eq_zero_iff_lTensor_tensor
-    (hY₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj Y₀))
+    (hY₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y₀))
     (V₀ : SmallEtale B S hS D.X.obj) (α : V₀.obj.left ⟶ Y₀)
     (hα : (V₀.obj.hom ≫ D.f.hom) ≫ (eqToHom hDY).hom = yoneda.map α)
-    (hV₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj V₀.obj.left))
+    (hV₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀.obj.left))
     (T : D.SchemesOver) (k : T.left ⟶ Y₀)
     (hk : T.hom.hom ≫ (eqToHom hDY).hom = yoneda.map k)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T.left)) :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.left)) :
     letI : CommRing
         (chartRing B S hS (chartSpace B S hS D.X V₀).obj (chartSpace B S hS D.X V₀).property
           (idEtaleChart B S hS ((SmallEtale.toOver B S hS D.X.obj).obj V₀))) :=
@@ -421,13 +423,13 @@ the ring of functions of that chart is the displayed tensor product
 (`AlgebraicGeometry.Space.ModuleMapSituation.chartRingTestAlgEquiv`).  No covering is involved,
 and nothing is assumed of `V₀` beyond affineness. -/
 theorem lTensor_val_app_eq_zero_of_isZeroAt
-    (hY₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj Y₀))
+    (hY₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y₀))
     (V₀ : SmallEtale B S hS D.X.obj) (α : V₀.obj.left ⟶ Y₀)
     (hα : (V₀.obj.hom ≫ D.f.hom) ≫ (eqToHom hDY).hom = yoneda.map α)
-    (hV₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj V₀.obj.left))
+    (hV₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀.obj.left))
     (T : D.SchemesOver) (k : T.left ⟶ Y₀)
     (hk : T.hom.hom ≫ (eqToHom hDY).hom = yoneda.map k)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T.left))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.left))
     (hzero : D.IsZeroAt (modulePullbackSystem B S hS) T) :
     letI : CommRing
         (chartRing B S hS (chartSpace B S hS D.X V₀).obj (chartSpace B S hS D.X V₀).property
@@ -477,15 +479,15 @@ which does not terminate; see the implementation notes of
 No flatness of `𝒢` is used, and nothing is assumed of `𝒢` beyond the quasi-coherence the
 situation already carries. -/
 theorem isZeroAt_of_lTensor_val_app_eq_zero
-    (hY₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj Y₀))
+    (hY₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y₀))
     (V₀ : SmallEtale B S hS D.X.obj) (α : V₀.obj.left ⟶ Y₀)
     (hα : (V₀.obj.hom ≫ D.f.hom) ≫ (eqToHom hDY).hom = yoneda.map α)
-    (hV₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj V₀.obj.left))
+    (hV₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀.obj.left))
     (hV₀term : ∀ (c : BigFppfOver B S hS) (i : yoneda.obj c ⟶ D.X.obj),
       ∃ h : c ⟶ V₀.obj.left, i = yoneda.map h ≫ V₀.obj.hom)
     (T : D.SchemesOver) (k : T.left ⟶ Y₀)
     (hk : T.hom.hom ≫ (eqToHom hDY).hom = yoneda.map k)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T.left))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.left))
     (hv :
       letI : CommRing
           (chartRing B S hS (chartSpace B S hS D.X V₀).obj (chartSpace B S hS D.X V₀).property
@@ -533,13 +535,13 @@ base change of the sections of `u` over the chart.**  This is the field `zero_if
 the two spellings of an extension of scalars
 (`Stacks.Flattening.baseChange_eq_zero_iff_lTensor`). -/
 theorem isZeroAt_iff_baseChange_val_app
-    (hY₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj Y₀))
+    (hY₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y₀))
     (V₀ : SmallEtale B S hS D.X.obj) (α : V₀.obj.left ⟶ Y₀)
     (hα : (V₀.obj.hom ≫ D.f.hom) ≫ (eqToHom hDY).hom = yoneda.map α)
-    (hV₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj V₀.obj.left))
+    (hV₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀.obj.left))
     (hV₀term : ∀ (c : BigFppfOver B S hS) (i : yoneda.obj c ⟶ D.X.obj),
       ∃ h : c ⟶ V₀.obj.left, i = yoneda.map h ≫ V₀.obj.hom)
-    (T : D.SchemesOver) (hT : IsAffine (D.testScheme.obj T)) :
+    (T : D.SchemesOver) (hT : AlgebraicGeometry.IsAffine (D.testScheme.obj T)) :
     letI : CommRing
         (chartRing B S hS (chartSpace B S hS D.X V₀).obj (chartSpace B S hS D.X V₀).property
         (idEtaleChart B S hS ((SmallEtale.toOver B S hS D.X.obj).obj V₀))) :=
@@ -601,11 +603,11 @@ What forces `Γ(Y₀, ⊤)` is the Cartesian square
 `AlgebraicGeometry.Space.ModuleMapSituation.isPullback_chartScheme_testChartDiagram`, whose
 cospan vertex is the scheme of `Y₀`. -/
 def ringLevelZeroLocusOfTerminalAffineChart
-    (hY₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj Y₀))
+    (hY₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y₀))
     (hFft : SheafOfModules.IsFiniteTypeOnSite D.F)
     (V₀ : SmallEtale B S hS D.X.obj) (α : V₀.obj.left ⟶ Y₀)
     (hα : (V₀.obj.hom ≫ D.f.hom) ≫ (eqToHom hDY).hom = yoneda.map α)
-    (hV₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj V₀.obj.left))
+    (hV₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀.obj.left))
     (hV₀term : ∀ (c : BigFppfOver B S hS) (i : yoneda.obj c ⟶ D.X.obj),
       ∃ h : c ⟶ V₀.obj.left, i = yoneda.map h ≫ V₀.obj.hom) :
     D.RingLevelZeroLocus where
@@ -652,7 +654,7 @@ which is the hypothesis of Algebra, Lemma 05LI part (1) and without which the li
 that the ring-level reading feeds is false — see the docstring of
 `AlgebraicGeometry.Space.ModuleMapSituation.HasAffineChartZeroDescent`. -/
 theorem hasAffineChartRingLevelZeroLocus_of_eq
-    (hY₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj Y₀)) :
+    (hY₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y₀)) :
     D.HasAffineChartRingLevelZeroLocus := by
   intro hFft W hW g _ _ hF hG
   refine ⟨ringLevelZeroLocusOfTerminalAffineChart B S hS (D.pullbackSituation g hF hG) hDY hY₀
@@ -682,3 +684,4 @@ end ModuleMapSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

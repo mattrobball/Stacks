@@ -28,9 +28,10 @@ free `𝒪_X`-module `𝓔` and a finite locally free `𝒪_Y`-module `𝓖`.
 * [Stacks Project, Tag 01PB](https://stacks.math.columbia.edu/tag/01PB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.IdealPowerColimit
 
 universe u
@@ -38,10 +39,11 @@ universe u
 noncomputable section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Generalities on sections of modules on a scheme -/
 
-variable {Z : Scheme.{u}}
+variable {Z : AlgebraicGeometry.Scheme.{u}}
 
 /-- Restricting a section twice is restricting it once. -/
 theorem map_homOfLE_map_homOfLE (M : Z.Modules) {W₁ W₂ W₃ : Z.Opens}
@@ -99,25 +101,25 @@ theorem exists_opens_mem_le_of_fin {T : Type u} [TopologicalSpace T] {p : T} :
 
 /-! ### One cover member and one section over it -/
 
-variable {X Y S : Scheme.{u}}
+variable {X Y S : AlgebraicGeometry.Scheme.{u}}
 
 /-- For opens `U ⊆ X` and `V ⊆ Y` and a section `s` of `F` over `U ×_S V` there are finite
 locally free modules `𝓔` on `X` and `𝓖` on `Y` and a morphism `φ : 𝓔 ⊠ 𝓖 ⟶ F` such that, for
 every open `W' ⊆ U ×_S V`, every multiple `c · s|_{W'}` of `s` is, on a neighbourhood of any
 given point of `W'`, the image under `φ` of a section of `𝓔 ⊠ 𝓖`. -/
 theorem exists_hom_app_eq_smul_restrict (f : X ⟶ S) (g : Y ⟶ S)
-    [IsLocallyNoetherian X] [HasResolutionProperty X]
-    [IsLocallyNoetherian Y] [HasResolutionProperty Y] [IsNoetherian (pullback f g)]
-    (F : (pullback f g).Modules) [F.IsQuasicoherent] (U : X.Opens) (V : Y.Opens)
+    [AlgebraicGeometry.IsLocallyNoetherian X] [HasResolutionProperty X]
+    [AlgebraicGeometry.IsLocallyNoetherian Y] [HasResolutionProperty Y] [AlgebraicGeometry.IsNoetherian (Limits.pullback f g)]
+    (F : (Limits.pullback f g).Modules) [F.IsQuasicoherent] (U : X.Opens) (V : Y.Opens)
     (s : Γ(F, pullback.fst f g ⁻¹ᵁ U ⊓ pullback.snd f g ⁻¹ᵁ V)) :
     ∃ (E : X.Modules) (G : Y.Modules)
       (_ : SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) E)
       (_ : SheafOfModules.IsFiniteLocallyFree (R := Y.ringCatSheaf) G)
       (φ : externalTensorProduct f g E G ⟶ F),
-      ∀ (W' : (pullback f g).Opens)
+      ∀ (W' : (Limits.pullback f g).Opens)
         (hW' : W' ≤ pullback.fst f g ⁻¹ᵁ U ⊓ pullback.snd f g ⁻¹ᵁ V)
-        (c : Γ(pullback f g, W')) (p : (pullback f g : Scheme.{u})), p ∈ W' →
-        ∃ (W'' : (pullback f g).Opens) (h : W'' ≤ W'), p ∈ W'' ∧
+        (c : Γ(Limits.pullback f g, W')) (p : (Limits.pullback f g : AlgebraicGeometry.Scheme.{u})), p ∈ W' →
+        ∃ (W'' : (Limits.pullback f g).Opens) (h : W'' ≤ W'), p ∈ W'' ∧
           ∃ u : Γ(externalTensorProduct f g E G, W''),
             φ.app W'' u =
               F.presheaf.map (homOfLE h).op (c • F.presheaf.map (homOfLE hW').op s) := by
@@ -132,7 +134,7 @@ theorem exists_hom_app_eq_smul_restrict (f : X ⟶ S) (g : Y ⟶ S)
   have h1 : (ε ≫ ψ).app W'' u = ψ.app W'' (ε.app W'' u) := rfl
   rw [h1, hu, app_map_homOfLE ψ h]
   refine congrArg (fun y => (F.presheaf.map (homOfLE h).op) y) ?_
-  rw [Scheme.Modules.Hom.app_smul, app_map_homOfLE ψ hW', hw]
+  rw [AlgebraicGeometry.Scheme.Modules.Hom.app_smul, app_map_homOfLE ψ hW', hw]
 
 /-! ### The resolution -/
 
@@ -140,24 +142,24 @@ theorem exists_hom_app_eq_smul_restrict (f : X ⟶ S) (g : Y ⟶ S)
 resolution property is a quotient of an external tensor product of finite locally free
 modules. -/
 theorem exists_isFiniteLocallyFree_epi_externalTensorProduct (f : X ⟶ S) (g : Y ⟶ S)
-    [IsLocallyNoetherian X] [HasResolutionProperty X]
-    [IsLocallyNoetherian Y] [HasResolutionProperty Y] [IsNoetherian (pullback f g)]
-    (F : (pullback f g).Modules) [F.IsCoherent] :
+    [AlgebraicGeometry.IsLocallyNoetherian X] [HasResolutionProperty X]
+    [AlgebraicGeometry.IsLocallyNoetherian Y] [HasResolutionProperty Y] [AlgebraicGeometry.IsNoetherian (Limits.pullback f g)]
+    (F : (Limits.pullback f g).Modules) [(Root.SheafOfModules.IsCoherent F)] :
     ∃ (E : X.Modules) (G : Y.Modules)
       (_ : SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) E)
       (_ : SheafOfModules.IsFiniteLocallyFree (R := Y.ringCatSheaf) G)
       (q : externalTensorProduct f g E G ⟶ F), Epi q := by
   classical
-  have : F.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent F
+  have : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
   obtain ⟨m, U, V, haff, hcov⟩ := exists_finite_affine_product_cover f g
   have hgen : ∀ i : Fin m, ∃ (k : ℕ)
       (s : Fin k → Γ(F, pullback.fst f g ⁻¹ᵁ (U i).val ⊓ pullback.snd f g ⁻¹ᵁ (V i).val)),
-      ∀ (W₁ : (pullback f g).Opens)
+      ∀ (W₁ : (Limits.pullback f g).Opens)
         (h₁ : W₁ ≤ pullback.fst f g ⁻¹ᵁ (U i).val ⊓ pullback.snd f g ⁻¹ᵁ (V i).val)
-        (t : Γ(F, W₁)) (p : (pullback f g : Scheme.{u})), p ∈ W₁ →
-        ∃ (W₂ : (pullback f g).Opens) (h₂ : W₂ ≤ W₁)
+        (t : Γ(F, W₁)) (p : (Limits.pullback f g : AlgebraicGeometry.Scheme.{u})), p ∈ W₁ →
+        ∃ (W₂ : (Limits.pullback f g).Opens) (h₂ : W₂ ≤ W₁)
           (h₃ : W₂ ≤ pullback.fst f g ⁻¹ᵁ (U i).val ⊓ pullback.snd f g ⁻¹ᵁ (V i).val), p ∈ W₂ ∧
-          ∃ c : Fin k → Γ(pullback f g, W₂),
+          ∃ c : Fin k → Γ(Limits.pullback f g, W₂),
             F.presheaf.map (homOfLE h₂).op t =
               ∑ j, c j • F.presheaf.map (homOfLE h₃).op (s j) := by
     intro i
@@ -190,7 +192,7 @@ theorem exists_isFiniteLocallyFree_epi_externalTensorProduct (f : X ⟶ S) (g : 
       F.presheaf.map (homOfLE hWcW₂).op (c j • F.presheaf.map (homOfLE h₃).op (s i j)) := by
     intro j
     have h4 : θ.app Wc ((ι ⟨i, j⟩).app Wc (v j)) = (φ i j).app Wc (v j) :=
-      congrArg (fun χ => Scheme.Modules.Hom.app χ Wc (v j)) (hι ⟨i, j⟩)
+      congrArg (fun χ => AlgebraicGeometry.Scheme.Modules.Hom.app χ Wc (v j)) (hι ⟨i, j⟩)
     rw [h4, app_map_homOfLE (φ i j) (hWcl j), hu j, map_homOfLE_map_homOfLE]
   rw [Finset.sum_congr rfl fun j _ => hterm j, ← map_sum (F.presheaf.map (homOfLE hWcW₂).op).hom,
     ← hc, map_homOfLE_map_homOfLE, map_homOfLE_map_homOfLE]
@@ -202,22 +204,22 @@ resolution property. Every coherent `𝒪_{X ×_R Y}`-module is a quotient of `�
 finite locally free `𝒪_X`-module and `𝓖` a finite locally free `𝒪_Y`-module. -/
 @[stacks 0FZ0]
 theorem exists_externalTensorProduct_epi (R : Type u) [CommRing R] [IsNoetherianRing R]
-    {X Y : Scheme.{u}} (f : X ⟶ Spec (.of R)) (g : Y ⟶ Spec (.of R))
-    [LocallyOfFiniteType f] [QuasiCompact f] [LocallyOfFiniteType g] [QuasiCompact g]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of R)) (g : Y ⟶ AlgebraicGeometry.Spec (.of R))
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.QuasiCompact g]
     [HasResolutionProperty X] [HasResolutionProperty Y]
-    (F : (pullback f g).Modules) [F.IsCoherent] :
+    (F : (Limits.pullback f g).Modules) [(Root.SheafOfModules.IsCoherent F)] :
     ∃ (E : X.Modules) (G : Y.Modules)
       (_ : SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) E)
       (_ : SheafOfModules.IsFiniteLocallyFree (R := Y.ringCatSheaf) G)
       (q : externalTensorProduct f g E G ⟶ F), Epi q := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian g
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : CompactSpace (pullback f g : Scheme.{u}) :=
-    QuasiCompact.compactSpace_of_compactSpace (pullback.fst f g)
-  have : IsLocallyNoetherian (pullback f g : Scheme.{u}) :=
-    LocallyOfFiniteType.isLocallyNoetherian (pullback.fst f g)
-  have : IsNoetherian (pullback f g) := ⟨⟩
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian Y := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian g
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : CompactSpace (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (pullback.fst f g)
+  have : AlgebraicGeometry.IsLocallyNoetherian (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (pullback.fst f g)
+  have : AlgebraicGeometry.IsNoetherian (Limits.pullback f g) := ⟨⟩
   exact exists_isFiniteLocallyFree_epi_externalTensorProduct f g F
 
 end AlgebraicGeometry
@@ -225,3 +227,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

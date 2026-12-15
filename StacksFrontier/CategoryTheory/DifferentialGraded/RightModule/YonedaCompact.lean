@@ -52,13 +52,14 @@ the descent map is the inverse of the bijection of
 direct sum.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DGCategory
 
 universe v u r
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Preadditive Opposite DirectSum
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Preadditive Opposite DirectSum
 
 variable {R : Type r} [CommRing R] {C : DGCategory.{v, u} R}
 
@@ -72,14 +73,14 @@ variable (B : C.Obj) {α : Type v} (M : α → (rightModuleCategory.{v} C).K) [D
 of additive groups. -/
 noncomputable def coprodCofanAddEquiv :
     (⨁ a, (yonedaObjK B ⟶ M a)) ≃+ (yonedaObjK B ⟶ (coprodCofan M).pt) :=
-  AddEquiv.ofBijective (cofanMap (yonedaObjK B) (coprodCofan M).inj)
+  AddEquiv.ofBijective (CategoryTheory.cofanMap (yonedaObjK B) (coprodCofan M).inj)
     (bijective_cofanMap_coprodCofan B M)
 
 /-- `DGCategory.RightModule.coprodCofanAddEquiv` sends the summand `g` at `a` to the composite
 of `g` with the inclusion of the `a`-th summand. -/
 @[simp] theorem coprodCofanAddEquiv_of (a : α) (g : yonedaObjK B ⟶ M a) :
     coprodCofanAddEquiv B M (DirectSum.of _ a g) = g ≫ (coprodCofan M).inj a :=
-  cofanMap_of _ _ a g
+  CategoryTheory.cofanMap_of _ _ a g
 
 /-- The value of the corepresented functor on the inclusion of a summand is composition with
 that inclusion. -/
@@ -187,8 +188,8 @@ omit [DecidableEq α] in
 /-- `h_B` is a compact object of the homotopy category of right differential graded
 `C`-modules, in the sense of [Stacks, Tag 07LS]. -/
 theorem isCompactObject_yonedaObjK :
-    IsCompactObject.{v} (yonedaObjK B : (rightModuleCategory.{v} C).K) :=
-  isCompactObject_of_preservesColimitsOfShape_preadditiveCoyoneda _
+    CategoryTheory.IsCompactObject.{v} (yonedaObjK B : (rightModuleCategory.{v} C).K) :=
+  CategoryTheory.isCompactObject_of_preservesColimitsOfShape_preadditiveCoyoneda _
     fun I => preservesColimitsOfShape_discrete_coyoneda_yonedaObjK (α := I) B
 
 end RightModule
@@ -196,3 +197,4 @@ end RightModule
 end DGCategory
 
 end
+end Stacks

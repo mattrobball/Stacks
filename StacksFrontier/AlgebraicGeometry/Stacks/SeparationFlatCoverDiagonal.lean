@@ -122,15 +122,17 @@ arguments.
 * [Stacks Project, Tag 06TZ](https://stacks.math.columbia.edu/tag/06TZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The self-product of a surjective, flat and locally finitely presented cover by an algebraic
 space is locally essentially surjective.** For `f : 𝒲 ⟶ 𝒳` a 1-morphism of algebraic stacks over
@@ -144,13 +146,13 @@ theorem localEssSurj_productMap_of_flatCover
     (hFlat : AlgebraicStacks.IsFlat B S hS f)
     (hLfp : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS f) :
     ∀ (U : BigFppfOver B S hS)
-      (t : (CatFiberedInGroupoids.product 𝒳.val 𝒳.val).val.p.Fiber U),
+      (t : (CategoryTheory.CatFiberedInGroupoids.product 𝒳.val 𝒳.val).val.p.Fiber U),
       ∃ R ∈ BigFppfOver.topology B S hS U,
         ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
-          ∃ z : (CatFiberedInGroupoids.product 𝒲.val 𝒲.val).val.obj,
-            ∃ φ : (CatFiberedInGroupoids.homFunctor
-                (CatFiberedInGroupoids.productMap f.hom f.hom)).obj z ⟶ t.val,
-              (CatFiberedInGroupoids.product 𝒳.val 𝒳.val).val.p.IsHomLift k φ := by
+          ∃ z : (CategoryTheory.CatFiberedInGroupoids.product 𝒲.val 𝒲.val).val.obj,
+            ∃ φ : (CategoryTheory.CatFiberedInGroupoids.homFunctor
+                (CategoryTheory.CatFiberedInGroupoids.productMap f.hom f.hom)).obj z ⟶ t.val,
+              (CategoryTheory.CatFiberedInGroupoids.product 𝒳.val 𝒳.val).val.p.IsHomLift k φ := by
   have hfr : IsRepresentableByAlgebraicSpaces B S hS f.hom.hom :=
     isRepresentableByAlgebraicSpaces_of_isAlgebraicStack B S hS 𝒳.property h𝒲 f.hom
   have hflatBC : (spaceProperty B S hS
@@ -208,8 +210,8 @@ theorem hasRelativeProperty_diagonal_of_flatCover
   obtain ⟨V, hV, ⟨eV⟩⟩ := isRepresentableByAlgebraicSpace_twoFibreProduct B S hS
     𝒳.val 𝒲.val 𝒲.val f.hom.hom f.hom.hom hfr h𝒲
   exact hasRelativeProperty_of_prop_representingMap_of_localEssSurj B S hS P 𝒳.val
-    (CatFiberedInGroupoids.product 𝒳.val 𝒳.val) (CatFiberedInGroupoids.product 𝒲.val 𝒲.val)
-    (diagonal.{u, u, u + 1} B S hS 𝒳.val) (CatFiberedInGroupoids.productMap f.hom f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.product 𝒳.val 𝒳.val) (CategoryTheory.CatFiberedInGroupoids.product 𝒲.val 𝒲.val)
+    (diagonal.{u, u, u + 1} B S hS 𝒳.val) (CategoryTheory.CatFiberedInGroupoids.productMap f.hom f.hom)
     (isRepresentableByAlgebraicSpaces_diagonal_algebraicStack.{u, w} B S hS 𝒳)
     (localEssSurj_productMap_of_flatCover B S hS f h𝒲 hSurj hFlat hLfp)
     (relativeDiagonalSquare.{u, u, u} B S hS 𝒲.val 𝒲.val 𝒳.val f.hom f.hom)
@@ -218,13 +220,13 @@ theorem hasRelativeProperty_diagonal_of_flatCover
     (prop_representingMap_relativeDiagonalSquare_fst B S hS P 𝒲.val 𝒳.val f.hom hfr h𝒲
       V W hV hW eV eW hcancel
       (relativeProperty_baseChange.{u, u, u + 1} B S hS P 𝒲.val 𝒳.val 𝒲.val f.hom f.hom
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom f.hom)
-        (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom f.hom)
+        (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
           f.hom f.hom) hP))
 
 namespace AlgebraicStacks
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **Stacks 06MB, part (1).** Let `𝒳` be an algebraic stack over `S` and let `f : 𝒲 ⟶ 𝒳` be
 surjective, flat and locally of finite presentation with `𝒲` representable by an algebraic space.
@@ -302,3 +304,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

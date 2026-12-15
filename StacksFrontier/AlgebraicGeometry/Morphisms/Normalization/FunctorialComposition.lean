@@ -26,6 +26,7 @@ canonical morphisms of the two squares.
 * [Stacks Project, Tag 035E](https://stacks.math.columbia.edu/tag/035E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -33,12 +34,13 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {Y₁ Y₂ Y₃ X₁ X₂ X₃ : Scheme.{u}}
+variable {Y₁ Y₂ Y₃ X₁ X₂ X₃ : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Two morphisms of relative normalizations with the same two squares are equal.** -/
 theorem normalization_hom_ext (f₁ : Y₁ ⟶ X₁) (f₂ : Y₂ ⟶ X₂)
-    [QuasiCompact f₁] [QuasiSeparated f₁] [QuasiCompact f₂] [QuasiSeparated f₂]
+    [AlgebraicGeometry.QuasiCompact f₁] [AlgebraicGeometry.QuasiSeparated f₁] [AlgebraicGeometry.QuasiCompact f₂] [AlgebraicGeometry.QuasiSeparated f₂]
     {gY : Y₂ ⟶ Y₁} {gX : X₂ ⟶ X₁} (sq : gY ≫ f₁ = f₂ ≫ gX)
     (h h' : f₂.normalization ⟶ f₁.normalization)
     (hs : f₂.toNormalization ≫ h = gY ≫ f₁.toNormalization)
@@ -51,7 +53,7 @@ theorem normalization_hom_ext (f₁ : Y₁ ⟶ X₁) (f₂ : Y₂ ⟶ X₂)
 
 /-- **The relative normalization has no endomorphism over its target compatible with the
 morphism from the source but the identity.** -/
-theorem normalization_endo_eq_id (g : Y₁ ⟶ X₁) [QuasiCompact g] [QuasiSeparated g]
+theorem normalization_endo_eq_id (g : Y₁ ⟶ X₁) [AlgebraicGeometry.QuasiCompact g] [AlgebraicGeometry.QuasiSeparated g]
     (h : g.normalization ⟶ g.normalization)
     (hsrc : g.toNormalization ≫ h = g.toNormalization)
     (htgt : h ≫ g.fromNormalization = g.fromNormalization) :
@@ -63,8 +65,8 @@ theorem normalization_endo_eq_id (g : Y₁ ⟶ X₁) [QuasiCompact g] [QuasiSepa
 squares stacked vertically compose to a commutative square, and the canonical morphism of the
 composite square is the composite of the canonical morphisms. -/
 theorem normalizationMap_comp (f₁ : Y₁ ⟶ X₁) (f₂ : Y₂ ⟶ X₂) (f₃ : Y₃ ⟶ X₃)
-    [QuasiCompact f₁] [QuasiSeparated f₁] [QuasiCompact f₂] [QuasiSeparated f₂]
-    [QuasiCompact f₃] [QuasiSeparated f₃]
+    [AlgebraicGeometry.QuasiCompact f₁] [AlgebraicGeometry.QuasiSeparated f₁] [AlgebraicGeometry.QuasiCompact f₂] [AlgebraicGeometry.QuasiSeparated f₂]
+    [AlgebraicGeometry.QuasiCompact f₃] [AlgebraicGeometry.QuasiSeparated f₃]
     (gY : Y₂ ⟶ Y₁) (gX : X₂ ⟶ X₁) (sq : gY ≫ f₁ = f₂ ≫ gX)
     (hY : Y₃ ⟶ Y₂) (hX : X₃ ⟶ X₂) (sq' : hY ≫ f₂ = f₃ ≫ hX) :
     normalizationMap f₂ f₃ hY hX sq' ≫ normalizationMap f₁ f₂ gY gX sq =
@@ -79,3 +81,4 @@ theorem normalizationMap_comp (f₁ : Y₁ ⟶ X₁) (f₂ : Y₂ ⟶ X₂) (f�
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

@@ -79,7 +79,7 @@ no base, no structure morphism and no clause over `S`. -/
 def TwistPullbackAtUniverse : Prop :=
   ∀ {X : Scheme.{u}} (M : X.Modules) [Stacks.Ample.IsInvertibleModule X M] (n : ℕ)
     (s : Fin (n + 1) → Γ(M, ⊤)), GeneratesStalks s →
-      ∀ g : X ⟶ projectiveSpaceAtUniverse.{u} n,
+      ∀ g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n,
         (∀ i, (nvCover s i).ι ≫ g =
           toProjectiveSpaceAtUniverse (chartRatio s i) (span_range_chartRatio s i)) →
           Nonempty (M ≅ (Scheme.Modules.pullback g).obj (twistingSheafAtUniverse n))
@@ -94,10 +94,10 @@ the hyperplane sheaf. The pinning clause is transferred unchanged. -/
 theorem twistPullback_of_atUniverse (h : TwistPullbackAtUniverse.{u}) {X S : Scheme.{u}}
     (f : X ⟶ S) : Stacks.AmpleImmersionReduction.TwistPullback f := by
   intro M _ n s hgen p hpf hchart
-  obtain ⟨e⟩ := h M n s hgen (p ≫ projectiveSpaceOver.toIntegralAtUniverse n S) hchart
-  have hp : liftOver f (p ≫ projectiveSpaceOver.toIntegralAtUniverse n S) = p :=
+  obtain ⟨e⟩ := h M n s hgen (p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S) hchart
+  have hp : liftOver f (p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S) = p :=
     liftOver_eq f p hpf
-  exact ⟨e ≪≫ (liftOverTwistIso f (p ≫ projectiveSpaceOver.toIntegralAtUniverse n S)).symm ≪≫
+  exact ⟨e ≪≫ (liftOverTwistIso f (p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S)).symm ≪≫
     eqToIso (by rw [hp])⟩
 
 end Stacks.TwistPullbackChart

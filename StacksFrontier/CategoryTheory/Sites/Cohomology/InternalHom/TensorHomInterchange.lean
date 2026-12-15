@@ -77,9 +77,10 @@ stated.
 * [Stacks Project, Tag 0BYM](https://stacks.math.columbia.edu/tag/0BYM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory MonoidalCategory Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory MonoidalCategory Opposite CochainComplex.HomComplex
 
 universe u
 
@@ -238,3 +239,4 @@ end Natural
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

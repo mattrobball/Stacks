@@ -43,9 +43,10 @@ A morphism `b : yoneda.obj T ⟶ P` is converted to a section by evaluating at `
 through `CategoryTheory.yonedaEquiv`, so that no universe lift intervenes.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace StacksRepresentableCFG
 
@@ -56,7 +57,7 @@ variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒟 : Type u₂} [Category.
 section
 
 variable {q : 𝒟 ⥤ 𝒞} {P : 𝒞ᵒᵖ ⥤ Type v₁}
-  (e : EquivalenceOver q (PresheafOfCategories.discreteProjection P)) (T : 𝒞)
+  (e : EquivalenceOver q (CategoryTheory.PresheafOfCategories.discreteProjection P)) (T : 𝒞)
   (s : P.obj (op T))
 
 /-- The object of `𝒟` named by a section `s` of the representing presheaf `P` over `T`: carry the
@@ -76,9 +77,9 @@ category of elements of a presheaf of sets `P`, and let `b : h_T ⟶ P` be a mor
 representable presheaf. Then there is a 1-morphism `y : 𝒞/T.left ⥤ 𝒟` strictly over
 `CategoryTheory.Over.map T.hom`, together with a vertical isomorphism of its value at the
 tautological object of `𝒞/T.left` with the object of `𝒟` named by the section `b(𝟙 T)`. -/
-theorem exists_pointOverMap_of_section {X : 𝒞} (q : 𝒟 ⥤ Over X) (hq : q.IsFiberedInGroupoids)
+theorem exists_pointOverMap_of_section {X : 𝒞} (q : 𝒟 ⥤ Over X) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     {P : (Over X)ᵒᵖ ⥤ Type v₁}
-    (e : EquivalenceOver q (PresheafOfCategories.discreteProjection P))
+    (e : EquivalenceOver q (CategoryTheory.PresheafOfCategories.discreteProjection P))
     (T : Over X) (b : yoneda.obj T ⟶ P) :
     ∃ (y : Over T.left ⥤ 𝒟) (_ : y ⋙ q = Over.map T.hom)
       (ξ : y.obj (Over.mk (𝟙 T.left)) ≅ objOfSection e T (b.app (op T) (𝟙 T))),
@@ -88,3 +89,4 @@ theorem exists_pointOverMap_of_section {X : 𝒞} (q : 𝒟 ⥤ Over X) (hq : q.
 end StacksRepresentableCFG
 
 end
+end Stacks

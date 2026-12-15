@@ -32,15 +32,17 @@ simplicial-site situation of Stacks 09WE.
   transition functor is a morphism of sites.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite CategoryTheory.Limits
+open _root_.CategoryTheory Opposite _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (X : SimplicialObject (AlgebraicSpaces B S hS))
 
 /-- The topology of the strict degree-`n` component: the topology induced along the realization
@@ -102,8 +104,8 @@ instance strictTransition_isContinuous {m n : SimplexCategory} (φ : m ⟶ n) :
 /-- **Every transition functor `u_φ` of the strict components is a morphism of sites**: it is
 continuous and left exact, and its source has finite limits. -/
 theorem strictTransition_isMorphismOfSites {m n : SimplexCategory} (φ : m ⟶ n) :
-    (strictTransition X φ).IsMorphismOfSites (strictTopology X m) (strictTopology X n) :=
-  Functor.isMorphismOfSites_of_preservesFiniteLimits _ _ _
+    (CategoryTheory.Functor.IsMorphismOfSites (strictTransition X φ) (strictTopology X m) (strictTopology X n)) :=
+  CategoryTheory.Functor.isMorphismOfSites_of_preservesFiniteLimits _ _ _
 
 /-- A transition functor `u_φ` carries covering presieves to covering presieves. -/
 theorem strictTransition_coverPreserving {m n : SimplexCategory} (φ : m ⟶ n) :
@@ -124,7 +126,7 @@ theorem strictTopology_toPrecoverage_toGrothendieck (n : SimplexCategory) :
 /-- **The spaces-étale site of a simplicial algebraic space, as a simplicial site** (Stacks 09WC,
 case (A) of Stacks 09WE): the strict components `[n] ↦ (X_n)_{spaces,étale}` with the covering
 presieves of their topologies, and the transition functors `u_φ`, base change along `X(φ)`. -/
-def strictSimplicialSite : SimplicialSite.{u + 1} where
+def strictSimplicialSite : CategoryTheory.SimplicialSite.{u + 1} where
   underlying := strictCosimplicial X
   coverage n := (strictTopology X n).toPrecoverage
   coverage_hasIsos n := inferInstanceAs (strictTopology X n).toPrecoverage.HasIsos
@@ -134,9 +136,9 @@ def strictSimplicialSite : SimplicialSite.{u + 1} where
   coverage_isStableUnderComposition n :=
     inferInstanceAs (strictTopology X n).toPrecoverage.IsStableUnderComposition
   isMorphismOfSites φ := by
-    change (strictTransition X φ).IsMorphismOfSites
+    change (CategoryTheory.Functor.IsMorphismOfSites (strictTransition X φ)
       (strictTopology X _).toPrecoverage.toGrothendieck
-      (strictTopology X _).toPrecoverage.toGrothendieck
+      (strictTopology X _).toPrecoverage.toGrothendieck)
     rw [strictTopology_toPrecoverage_toGrothendieck, strictTopology_toPrecoverage_toGrothendieck]
     exact strictTransition_isMorphismOfSites X φ
   coverPreserving φ := strictTransition_coverPreserving X φ
@@ -146,3 +148,4 @@ def strictSimplicialSite : SimplicialSite.{u + 1} where
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
 
 end
+end Stacks

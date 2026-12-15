@@ -14,7 +14,7 @@ map `(g')^*Ω^p_{X/S} ⟶ Ω^p_{X'/S'}`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage
 open Stacks.AlgebraicGeometry.FlatSourceBaseChange
 
 universe u
@@ -57,9 +57,9 @@ theorem pushforwardSquareIso_inv_app_eq (M : SheafOfModules.{u} (structureSheafR
 theorem formsAdjoint_eq (p : ℕ) :
     formsAdjoint g' f' f g w p =
       (modulePullbackPushforwardAdjunction g'.toLRSHom.toShHom).unit.app
-          (Scheme.Hom.relativeDifferentialForms f (p : ℤ)) ≫
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)) ≫
         (modulePushforward g'.toLRSHom.toShHom).map
-          (Scheme.Hom.relativeDifferentialFormsMap g' f f' g w p) :=
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap g' f f' g w p) :=
   rfl
 
 /-- The degreewise component of the canonical map of de Rham complexes, in the ringed-space
@@ -68,7 +68,7 @@ theorem formsPushforward_eq (p : ℕ) :
     formsPushforward g' f' f g w p =
       (modulePushforward (toInverseImageBase f)).map (formsAdjoint g' f' f g w p) ≫
         (pushforwardSquareIso g' f' f g w).inv.app
-          (Scheme.Hom.relativeDifferentialForms f' (p : ℤ)) :=
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f' (p : ℤ)) :=
   rfl
 
 /-- An abstract rearrangement: a component of a natural transformation followed by the image of
@@ -85,22 +85,22 @@ under `g₀^* ⊣ (g₀)_*`, the composite of the underived base change map of t
 structural morphisms with the canonical map on differential forms is `formsPushforward`. -/
 theorem homEquiv_structuralBaseChange_comp (p : ℕ) :
     (modulePullbackPushforwardAdjunction (inverseImageBaseMap g' f' f g w)).homEquiv _ _
-        ((structuralBaseChange g' f' f g w).app (Scheme.Hom.relativeDifferentialForms f (p : ℤ)) ≫
+        ((structuralBaseChange g' f' f g w).app (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)) ≫
           (modulePushforward (toInverseImageBase f')).map
-            (Scheme.Hom.relativeDifferentialFormsMap g' f f' g w p)) =
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap g' f f' g w p)) =
       formsPushforward g' f' f g w p := by
   have hu := unit_mateEquiv (modulePullbackPushforwardAdjunction g'.toLRSHom.toShHom)
     (modulePullbackPushforwardAdjunction (inverseImageBaseMap g' f' f g w))
     (moduleBaseChangeSquare g'.toLRSHom.toShHom (toInverseImageBase f') (toInverseImageBase f)
       (inverseImageBaseMap g' f' f g w) (toShHom_comp_toInverseImageBase g' f' f g w))
-    (Scheme.Hom.relativeDifferentialForms f (p : ℤ))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ))
   have hα := mateEquiv_moduleBaseChangeSquare g'.toLRSHom.toShHom (toInverseImageBase f')
     (toInverseImageBase f) (inverseImageBaseMap g' f' f g w)
     (toShHom_comp_toInverseImageBase g' f' f g w)
   rw [Adjunction.homEquiv_unit, Functor.map_comp, ← Category.assoc]
   refine (congrArg (· ≫ (modulePushforward (inverseImageBaseMap g' f' f g w)).map
     ((modulePushforward (toInverseImageBase f')).map
-      (Scheme.Hom.relativeDifferentialFormsMap g' f f' g w p))) hu.symm).trans ?_
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap g' f f' g w p))) hu.symm).trans ?_
   let α := (modulePushforwardComp g'.toLRSHom.toShHom (toInverseImageBase f)).hom ≫
     eqToHom (congrArg modulePushforward (toShHom_comp_toInverseImageBase g' f' f g w)) ≫
     (modulePushforwardComp (toInverseImageBase f') (inverseImageBaseMap g' f' f g w)).inv
@@ -108,23 +108,23 @@ theorem homEquiv_structuralBaseChange_comp (p : ℕ) :
       (modulePullbackPushforwardAdjunction (inverseImageBaseMap g' f' f g w)))
         (moduleBaseChangeSquare g'.toLRSHom.toShHom (toInverseImageBase f') (toInverseImageBase f)
           (inverseImageBaseMap g' f' f g w) (toShHom_comp_toInverseImageBase g' f' f g w))).app
-        ((modulePullback g'.toLRSHom.toShHom).obj (Scheme.Hom.relativeDifferentialForms f (p : ℤ)))
+        ((modulePullback g'.toLRSHom.toShHom).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)))
       = α.app ((modulePullback g'.toLRSHom.toShHom).obj
-          (Scheme.Hom.relativeDifferentialForms f (p : ℤ))) :=
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ))) :=
     congrArg (fun t => NatTrans.app t ((modulePullback g'.toLRSHom.toShHom).obj
-      (Scheme.Hom.relativeDifferentialForms f (p : ℤ)))) hα
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)))) hα
   have hsq := pushforwardSquareIso_inv_app_eq g' f' f g w
-    (Scheme.Hom.relativeDifferentialForms f' (p : ℤ))
-  refine (comp_app_comp_map_eq α (Scheme.Hom.relativeDifferentialFormsMap g' f f' g w p) _ _ hM
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f' (p : ℤ))
+  refine (comp_app_comp_map_eq α (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap g' f f' g w p) _ _ hM
     _ hsq.symm).trans ?_
   rw [formsPushforward_eq, formsAdjoint_eq]
   refine Eq.trans (Category.assoc _ _ _).symm ?_
   exact congrArg (· ≫ (pushforwardSquareIso g' f' f g w).inv.app
-    (Scheme.Hom.relativeDifferentialForms f' (p : ℤ)))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f' (p : ℤ)))
     ((modulePushforward (toInverseImageBase f)).map_comp
       ((modulePullbackPushforwardAdjunction g'.toLRSHom.toShHom).unit.app
-        (Scheme.Hom.relativeDifferentialForms f (p : ℤ)))
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)))
       ((modulePushforward g'.toLRSHom.toShHom).map
-        (Scheme.Hom.relativeDifferentialFormsMap g' f f' g w p))).symm
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap g' f f' g w p))).symm
 
 end Stacks.DeRhamBaseChange

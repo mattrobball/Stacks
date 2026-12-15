@@ -54,15 +54,17 @@ along `ε`.
   and its adjunction.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 open Stacks.SimplicialModules (projectionTopology projectionCommRing projectionRingSheaf
   augmentationCommRingMap projection)
 
 universe u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [SmallCategory C] (J : GrothendieckTopology C)
   {A B : Sheaf J CommRingCat.{u}} (f : A ⟶ B)
@@ -166,3 +168,4 @@ theorem pullbackTopos_simplicialAugmentation :
 end CategoryTheory.Sheaf
 
 end
+end Stacks

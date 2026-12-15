@@ -275,7 +275,7 @@ namespace LocalizedChernData
 variable (D : LocalizedChernData.{u}) (h : D.IsZeroOnComplement) {W : Scheme.{u}}
   (b : W ⟶ projectiveLineProduct D.a) [IsProper b]
   (hA : IsIso (pullback.snd b (projectiveLineAffineChart D.a)))
-  {Q : DerivedCategory W.Modules} (hQ : RingedSpace.IsPerfect.{u, u + 1} Q)
+  {Q : DerivedCategory W.Modules} (hQ : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} Q)
   (e : Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
       (pullback.fst b (projectiveLineAffineChart D.a)).toLRSHom.toShHom).obj Q ≅
     (Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
@@ -292,15 +292,15 @@ theorem perfectRank_eq_perfectRank_modificationProjection :
       perfectRank Q hQ w = perfectRank D.E D.perfect (modificationProjection D.a b w) := by
   rintro w ⟨v, rfl⟩
   set u := pullback.fst b (projectiveLineAffineChart D.a)
-  have hpcQ := DerivedFibreBetti.isPseudoCoherent_of_isPerfect Q hQ
-  have hpcE := DerivedFibreBetti.isPseudoCoherent_of_isPerfect D.E D.perfect
-  have h₁ := congrFun (DerivedFibreBetti.chiDerivedFibre_derivedPullback u Q hpcQ) v
-  have h₂ := congrFun (DerivedFibreBetti.chiDerivedFibre_derivedPullback
+  have hpcQ := AlgebraicGeometry.DerivedFibreBetti.isPseudoCoherent_of_isPerfect Q hQ
+  have hpcE := AlgebraicGeometry.DerivedFibreBetti.isPseudoCoherent_of_isPerfect D.E D.perfect
+  have h₁ := congrFun (AlgebraicGeometry.DerivedFibreBetti.chiDerivedFibre_derivedPullback u Q hpcQ) v
+  have h₂ := congrFun (AlgebraicGeometry.DerivedFibreBetti.chiDerivedFibre_derivedPullback
     (u ≫ modificationProjection D.a b) D.E hpcE) v
-  have h₃ := congrFun (DerivedFibreBetti.chiDerivedFibre_congr
+  have h₃ := congrFun (AlgebraicGeometry.DerivedFibreBetti.chiDerivedFibre_congr
     (Limits.pullback b (projectiveLineAffineChart D.a))
-    (DerivedFibreBetti.isPseudoCoherent_derivedPullback u Q hpcQ)
-    (DerivedFibreBetti.isPseudoCoherent_derivedPullback (u ≫ modificationProjection D.a b) D.E
+    (AlgebraicGeometry.DerivedFibreBetti.isPseudoCoherent_derivedPullback u Q hpcQ)
+    (AlgebraicGeometry.DerivedFibreBetti.isPseudoCoherent_derivedPullback (u ≫ modificationProjection D.a b) D.E
       hpcE) e.some) v
   exact h₁.symm.trans (h₃.trans h₂)
 
@@ -342,7 +342,7 @@ theorem modificationLocalization_closedCoverRankChoose (n : ℕ) (hn : 0 < n) {T
     modificationLocalization D.base D.a b hA D.i
         (closedCoverRankChoose D.base (modificationProjectionAtInfinity D.a b ≫ D.a) t
           (pullback.fst (modificationProjectionAtInfinity D.a b) D.i)
-          (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ Q hQ)
+          (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ Q hQ)
           (range_union_range_pullbackFst_eq_univ D.i t hT)
           (isZero_derivedPullback_inclusionAtInfinity D.base D.a b hzero) n hn) =
       D.rankChoose h n hn := by
@@ -364,16 +364,16 @@ theorem modificationLocalization_closedCoverRankChoose (n : ℕ) (hn : 0 < n) {T
   have hs : ι ≫ (modificationProjection D.a b ≫ D.a) = π ≫ D.a := (Category.assoc _ _ _).symm
   have hm : (perfectRank ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
       ι.toLRSHom.toShHom).obj Q)
-        (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ Q hQ)).map N =
+        (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ Q hQ)).map N =
       ((perfectRank Q hQ).map N).comap ι.base.hom := by
     refine LocallyConstant.ext fun w ↦ ?_
-    have := congrFun (DerivedFibreBetti.chiDerivedFibre_derivedPullback ι Q
-      (DerivedFibreBetti.isPseudoCoherent_of_isPerfect Q hQ)) w
+    have := congrFun (AlgebraicGeometry.DerivedFibreBetti.chiDerivedFibre_derivedPullback ι Q
+      (AlgebraicGeometry.DerivedFibreBetti.isPseudoCoherent_of_isPerfect Q hQ)) w
     exact congrArg N this
   have ha : TotalChowClass.res E rfl (TotalChowClass.ofLocallyConstant D.base (π ≫ D.a)
       ((perfectRank ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
         ι.toLRSHom.toShHom).obj Q)
-        (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ Q hQ)).map N)) 0 =
+        (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ Q hQ)).map N)) 0 =
       Stacks.Chow.chowCohomologyRestriction D.base (gysinSystemOfInvertible D.base) (π ≫ D.a) E
         ((0 : ℕ) : ℤ) (gysinSystemOfInvertible_isNaturalUnderBaseChangeIso D.base)
         (Stacks.Chow.chowCohomologyRestriction D.base (gysinSystemOfInvertible D.base)

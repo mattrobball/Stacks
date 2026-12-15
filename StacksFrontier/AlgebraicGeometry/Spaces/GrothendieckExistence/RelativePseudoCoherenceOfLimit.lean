@@ -21,6 +21,7 @@ to `A`.
 * [Stacks Project, Tag 0CX7](https://stacks.math.columbia.edu/tag/0CX7)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.FlatSheafExistenceSituation.hasProduct_derivedSystem
 attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
@@ -30,11 +31,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.Opposite _root_.CategoryTheory.Pretriangulated.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace FlatSheafExistenceSituation
 
@@ -52,7 +54,7 @@ theorem isRelativelyPseudoCoherent_coheratorObj
       (spaceQuasicoherentProp D.B D.S D.containsLimitBase D.X.left).FullSubcategory}
     (adj : (spaceQuasicoherentProp D.B D.S D.containsLimitBase D.X.left).ι ⊣ DQ)
     (L : spaceDerivedCategory D.B D.S D.containsLimitBase D.X.left)
-    (hL : IsDerivedLimit D.derivedSystem L) :
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit D.derivedSystem L) :
     IsRelativelyPseudoCoherent D.B D.S D.containsLimitBase D.X.left.obj D.X.left.property
       D.X.hom.hom D.isLocallyOfFiniteType_structureMorphism (D.coheratorObj DQ L) :=
   D.isRelativelyPseudoCoherent_coheratorObj_of_transitionCompatible adj L hL
@@ -64,3 +66,4 @@ end FlatSheafExistenceSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

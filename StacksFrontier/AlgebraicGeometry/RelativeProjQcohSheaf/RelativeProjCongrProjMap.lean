@@ -69,7 +69,7 @@ Together these are
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace Opposite
-open AlgebraicGeometry Stacks.RingedSpace RingedSpaceModuleAdjunction
+open AlgebraicGeometry Stacks.RingedSpace _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.CoherentMulSections (powCompare)
 open Stacks.AlgebraicGeometry.MorphismsIntoProj
 open Stacks.AlgebraicGeometry.MorphismToProjUniversal
@@ -166,7 +166,7 @@ theorem Fd.homDegreeOpen_congr {k : ℕ} (hk : 0 < k) {W : Scheme.{u}}
     (by rw [Fd.pullback_fst]; exact morphismRestrict_ι _ U)
   obtain ⟨gU, q⟩ := η
   obtain ⟨P, hP⟩ := Quotient.exists_rep
-    (show Quotient (Quadruple.setoid (gU ≫ Scheme.Opens.ι U) (situationAlgebra A₁) (k : ℤ)) from
+    (show _root_.Quotient (Quadruple.setoid (gU ≫ Scheme.Opens.ι U) (situationAlgebra A₁) (k : ℤ)) from
       (Fd.chartClassInv A₁ U
         (⟨gU, q⟩ : Fd (situationAlgebra (A₁.restrict (Scheme.Opens.ι U))) (k : ℤ) _)).2)
   have hη' : (⟨gU, q⟩ : Fd (situationAlgebra (A₁.restrict (Scheme.Opens.ι U))) (k : ℤ) _)

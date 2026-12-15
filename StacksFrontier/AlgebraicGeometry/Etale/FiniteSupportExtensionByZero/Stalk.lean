@@ -55,15 +55,17 @@ everything else is written in that spelling.
 * [Stacks Project, Tag 03S5](https://stacks.math.columbia.edu/tag/03S5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) (U : SmallEtale B X hX)
+variable (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X) (U : SmallEtale B X hX)
 
 /-! ### The stalks at a geometric point -/
 
@@ -147,7 +149,7 @@ public abbrev etaleFiniteSupportStalkMap :
 graph of `W → U` agree after both projections are composed with the structure morphism
 `W ⟶ U`: on the graph the second projection is the first followed by `W ⟶ U`. -/
 public theorem etaleGraph_fiber_eq_of_mem
-    (W : SmallEtale B U.obj.left.obj U.obj.left.property) (T : Scheme.{u}) [Subsingleton T]
+    (W : SmallEtale B U.obj.left.obj U.obj.left.property) (T : AlgebraicGeometry.Scheme.{u}) [Subsingleton T]
     (r : T ⟶ (SmallEtale.toScheme B U.obj.left.obj U.obj.left.property).obj
       (baseChange B U.obj.hom ((smallEtalePostcompose B X hX U).obj W)))
     (z : T) (hz : r.base z ∈ (etaleGraphFiniteSupport B X hX U W).val) :
@@ -162,8 +164,8 @@ public theorem etaleGraph_fiber_eq_of_mem
     rw [Subsingleton.elim y z]
     exact hz
   obtain ⟨l, rfl⟩ : ∃ l, l ≫ B.inclusion.map (etaleGraphMap B X hX U W) = r :=
-    ⟨IsOpenImmersion.lift (B.inclusion.map (etaleGraphMap B X hX U W)) r hrange,
-      IsOpenImmersion.lift_fac _ r hrange⟩
+    ⟨AlgebraicGeometry.IsOpenImmersion.lift (B.inclusion.map (etaleGraphMap B X hX U W)) r hrange,
+      AlgebraicGeometry.IsOpenImmersion.lift_fac _ r hrange⟩
   rw [Category.assoc, Category.assoc, etaleGraphMap_comp_snd, ← Category.assoc
     (B.inclusion.map (etaleGraphMap B X hX U W)), etaleGraphMap_comp_fst]
   exact congrArg (fun z => l ≫ z) (Category.id_comp (B.inclusion.map W.obj.hom)).symm
@@ -540,3 +542,4 @@ public theorem etaleExtensionToFiniteSupport_sheafify_isIso
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

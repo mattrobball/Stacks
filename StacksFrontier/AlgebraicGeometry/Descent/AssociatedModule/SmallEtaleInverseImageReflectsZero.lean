@@ -72,17 +72,19 @@ its sheafification unit is found by instance search.
 * [Stacks Project, Tag 03WT](https://stacks.math.columbia.edu/tag/03WT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Weak equivalences of presheaves of sets on the small étale site of `S` are the locally
 bijective maps, the site being essentially small.  This is
@@ -175,11 +177,11 @@ target categories spelled out, so that the universes of the two sites are solved
 shape of the type, exactly as for
 `AlgebraicGeometry.SmallEtale.toZariskiModulePullback`. -/
 public noncomputable abbrev toZariskiModuleInverseImage :
-    SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedTopos.O) ⥤
+    SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedTopos S).O) ⥤
       SheafOfModules.{u} (inverseImageRingSheaf (toposHom B S hS)
-        (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedTopos.O)) :=
+        (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedTopos S).O)) :=
   inverseImageModules (toposHom B S hS)
-    (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedTopos.O)
+    (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedTopos S).O)
 
 /-- **The inverse image `ε⁻¹` of sheaves of modules along
 `ε = id_{small, étale, Zar} : S_étale → S_Zar` reflects the zero object**: if `ε⁻¹𝓕` vanishes
@@ -191,11 +193,11 @@ scalars along the structure map, and the extension-of-scalars half is discharged
 namespace `Stacks.Sheaves.RingedToposModules`, by
 `isZero_of_isZero_extendScalars_obj_of_locallyFaithfullyFlat_comp`. -/
 public theorem isZero_of_isZero_inverseImageModules
-    (𝓕 : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedTopos.O))
+    (𝓕 : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedTopos S).O))
     (h : IsZero ((toZariskiModuleInverseImage B S hS).obj 𝓕)) :
     IsZero 𝓕 := by
   let F : Sheaf (Opens.grothendieckTopology ↥S) (Type u) :=
-    Sheaf.moduleSheaf.{u, u, u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedTopos.O) 𝓕
+    CategoryTheory.Sheaf.moduleSheaf.{u, u, u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedTopos S).O) 𝓕
   exact Stacks.SheafOfModules.isZero_of_forall_subsingleton_sections.{u, u, u} 𝓕 fun V =>
     subsingleton_obj_of_subsingleton_toposInverseImage B S hS F
       (fun T => Stacks.subsingleton_of_isZero h T) V.unop
@@ -203,3 +205,4 @@ public theorem isZero_of_isZero_inverseImageModules
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

@@ -35,15 +35,17 @@ transported.
 * [Stacks Project, Tag 0G0R](https://stacks.math.columbia.edu/tag/0G0R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.IdealSheafData
+open scoped _root_.AlgebraicGeometry
 
-variable {W S : Scheme.{u}} (p : W ⟶ S) (J : W.IdealSheafData) (ζ : J.subscheme)
+variable {W S : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ S) (J : W.IdealSheafData) (ζ : J.subscheme)
 
 /-- The map of local rings induced by the closed immersion of the subscheme is the quotient map,
 read through `AlgebraicGeometry.IdealSheafData.subschemeStalkQuotEquiv`. -/
@@ -62,7 +64,7 @@ theorem isFlatAt_subschemeι_comp_iff :
         (p.stalkMap (J.subschemeι ζ)).hom) := by
   have hcomp : ((J.subschemeι ≫ p).stalkMap ζ).hom =
       (J.subschemeι.stalkMap ζ).hom.comp (p.stalkMap (J.subschemeι ζ)).hom := by
-    rw [Scheme.Hom.stalkMap_comp]
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
     rfl
   have hfac : ((J.subschemeι ≫ p).stalkMap ζ).hom =
       (subschemeStalkQuotEquiv J ζ : (W.presheaf.stalk (J.subschemeι ζ) ⧸
@@ -77,3 +79,4 @@ theorem isFlatAt_subschemeι_comp_iff :
 end AlgebraicGeometry.IdealSheafData
 
 end
+end Stacks

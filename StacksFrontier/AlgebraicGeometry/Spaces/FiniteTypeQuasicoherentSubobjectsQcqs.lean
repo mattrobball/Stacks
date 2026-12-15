@@ -44,6 +44,7 @@ lies in one of them.
 * [Stacks Project, Tag 08GP](https://stacks.math.columbia.edu/tag/08GP)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
@@ -53,13 +54,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hX : IsAlgebraicSpace B S hS X}
     {F : Modules.{u, u} B S hS X hX}
 
@@ -69,7 +71,7 @@ Stacks 03DX(2), and finitely generated over affine charts, hence of finite type.
 theorem ChartSubmodule.finiteTypeQuasicoherentSubobjectProperty_mk
     (hF : IsCartesianOnAffineCharts F) (D : ChartSubmodule F (𝟙 X)) :
     finiteTypeQuasicoherentSubobjectProperty B S hS X hX F (Subobject.mk (D.toSubmodule F).ι) := by
-  have hqc : (D.toSubmodule F).toSheafOfModules.IsQuasicoherentOnSite :=
+  have hqc : (SheafOfModules.IsQuasicoherentOnSite (D.toSubmodule F).toSheafOfModules) :=
     (isQuasicoherentOnSite_iff_isCartesianOnAffineCharts B S hS X hX _).2
       (D.isCartesianOnAffineCharts_toSubmodule hF)
   have hft : (D.toSubmodule F).toSheafOfModules.IsFiniteType :=
@@ -95,11 +97,11 @@ The diagram is directed by `AlgebraicGeometry.Space.isFiltered_finiteTypeQuasico
 which together with this declaration covers the whole of Stacks 0829. -/
 @[stacks 0829 "the colimit clause"]
 theorem nonempty_isColimit_finiteTypeQuasicoherentSubobjectCocone_of_qcqs
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u})) (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hX : IsAlgebraicSpace B S hS X) (hqc : IsQuasiCompactSpace B S hS X)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X)
-    (F : Modules.{u, u} B S hS X hX) [F.IsQuasicoherentOnSite] :
+    (F : Modules.{u, u} B S hS X hX) [(SheafOfModules.IsQuasicoherentOnSite F)] :
     Nonempty (IsColimit (finiteTypeQuasicoherentSubobjectCocone B S hS X hX F)) := by
   have hes : EssentiallySmall.{u} (smallEtaleRingedSite B S hS X hX).C := by
     change EssentiallySmall.{u} (SmallEtale B S hS X)
@@ -146,3 +148,4 @@ theorem nonempty_isColimit_finiteTypeQuasicoherentSubobjectCocone_of_qcqs
 end AlgebraicGeometry.Space
 
 end
+end Stacks

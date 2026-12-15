@@ -26,13 +26,15 @@ point.
   a singular point of the blowup is a closed point.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The blowup of the spectrum of a two-dimensional Noetherian local domain in its maximal ideal
 has dimension at most two. -/
@@ -45,7 +47,7 @@ theorem topologicalKrullDim_blowUp_maximalIdeal_le_two (A : Type u) [CommRing A]
 
 /-- The support of the maximal ideal sheaf of a local ring is the closed point. -/
 theorem coe_support_maximalIdealSheaf (A : Type u) [CommRing A] [IsLocalRing A] :
-    ((maximalIdealSheaf A).support : Set (Spec (.of A))) = {closedPoint A} := by
+    ((maximalIdealSheaf A).support : Set (AlgebraicGeometry.Spec (.of A))) = {closedPoint A} := by
   rw [← vanishingIdeal_closedPoint_eq_maximalIdealSheaf A
     (IsLocalRing.isClosed_singleton_closedPoint A)]
   simp
@@ -60,8 +62,8 @@ theorem isClosed_singleton_of_mem_singularLocus_blowUp (x : blowUp (maximalIdeal
     (hx : x ∈ singularLocus (blowUp (maximalIdealSheaf S.A))) :
     IsClosed ({x} : Set (blowUp (maximalIdealSheaf S.A))) := by
   have := S.isNormal_blowUp
-  have : IsLocallyNoetherian (blowUp (maximalIdealSheaf S.A)) :=
-    LocallyOfFiniteType.isLocallyNoetherian (blowUpToBase (maximalIdealSheaf S.A))
+  have : AlgebraicGeometry.IsLocallyNoetherian (blowUp (maximalIdealSheaf S.A)) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (blowUpToBase (maximalIdealSheaf S.A))
   exact isClosed_singleton_of_mem_singularLocus _
     (topologicalKrullDim_blowUp_maximalIdeal_le_two S.A S.dimension_two) x hx
 
@@ -70,3 +72,4 @@ end RationalDoublePointSituation
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -89,8 +89,8 @@ category of `𝒪_F`-modules is abelian and hence has the fibre product.
 * [Stacks Project, Tag 03MB](https://stacks.math.columbia.edu/tag/03MB)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
@@ -169,8 +169,8 @@ namespace AlgebraicGeometry.Space
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F)
 
 /-- **A fibre product of quasi-coherent `𝒪_F`-modules is quasi-coherent.**
 
@@ -182,22 +182,22 @@ converts between the two conditions in both directions.
 The hypothesis is an arbitrary cartesian square rather than Mathlib's chosen fibre product, so
 that a module presented as a fibre product in some other way — such as a meet of submodules —
 can be fed to it without first being identified with that chosen one. -/
-theorem isQuasicoherentOnSite_of_isPullback {P G₁ G₂ G : Modules.{u, u} B S hS F hF}
+theorem _root_.Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_of_isPullback {P G₁ G₂ G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF}
     {p₁ : P ⟶ G₁} {p₂ : P ⟶ G₂} {f : G₁ ⟶ G} {g : G₂ ⟶ G} (h : IsPullback p₁ p₂ f g)
-    (h₁ : G₁.IsQuasicoherentOnSite) (h₂ : G₂.IsQuasicoherentOnSite)
-    (hG : G.IsQuasicoherentOnSite) : P.IsQuasicoherentOnSite := by
-  have hbip : (G₁ ⊞ G₂).IsQuasicoherentOnSite :=
-    SheafOfModules.isQuasicoherentOnSite_biprod h₁ h₂
-  have hcart : IsCartesianOnAffineCharts (pullback f g) := by
-    refine isCartesianOnAffineCharts_of_isLimit
+    (h₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite G₁)) (h₂ : (Stacks.SheafOfModules.IsQuasicoherentOnSite G₂))
+    (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) : (Stacks.SheafOfModules.IsQuasicoherentOnSite P) := by
+  have hbip : (Stacks.SheafOfModules.IsQuasicoherentOnSite (G₁ ⊞ G₂)) :=
+    Stacks.SheafOfModules.isQuasicoherentOnSite_biprod h₁ h₂
+  have hcart : Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts (pullback f g) := by
+    refine Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_of_isLimit
       (ι := Abelian.PullbackToBiproductIsKernel.pullbackToBiproduct f g)
       (φ := biprod.desc f (-g)) ?_ ?_
-      (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS F hF _ hbip)
-      (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS F hF _ hG)
+      (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS F hF _ hbip)
+      (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS F hF _ hG)
     · exact (Abelian.PullbackToBiproductIsKernel.pullbackToBiproductFork f g).condition
     · exact Abelian.PullbackToBiproductIsKernel.isLimitPullbackToBiproduct _ _
-  exact isQuasicoherentOnSite_of_isCartesianOnAffineCharts _
-    (IsCartesianOnAffineCharts.of_iso h.isoPullback.symm hcart)
+  exact Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_of_isCartesianOnAffineCharts _
+    (Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts.of_iso h.isoPullback.symm hcart)
 
 /-- **The meet of two quasi-coherent sheaves of submodules of a quasi-coherent `𝒪_F`-module is
 quasi-coherent.**  The meet is the fibre product of the two inclusions, by
@@ -207,56 +207,56 @@ is quasi-coherent.
 Quasi-coherence of the ambient module is used: it is the fourth corner of the cartesian square.
 For submodules of the structure sheaf it is automatic; see
 `AlgebraicGeometry.Space.isQuasicoherentOnSite_idealInf`. -/
-theorem isQuasicoherentOnSite_inf {M : Modules.{u, u} B S hS F hF}
-    (hM : M.IsQuasicoherentOnSite) (N₁ N₂ : M.Submodule)
-    (h₁ : N₁.toSheafOfModules.IsQuasicoherentOnSite)
-    (h₂ : N₂.toSheafOfModules.IsQuasicoherentOnSite) :
-    (N₁ ⊓ N₂).toSheafOfModules.IsQuasicoherentOnSite :=
-  isQuasicoherentOnSite_of_isPullback B S hS F hF
+theorem _root_.Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_inf {M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF}
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (N₁ N₂ : M.Submodule)
+    (h₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite N₁.toSheafOfModules))
+    (h₂ : (Stacks.SheafOfModules.IsQuasicoherentOnSite N₂.toSheafOfModules)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (N₁ ⊓ N₂).toSheafOfModules) :=
+  Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_of_isPullback B S hS F hF
     (Stacks.SheafOfModules.isPullback_submoduleInf N₁ N₂) h₁ h₂ hM
 
-variable (X : AlgebraicSpaces B S hS)
+variable (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
 
 /-- **The meet of two quasi-coherent sheaves of ideals of `𝒪_X` is quasi-coherent.**
 
 This is `AlgebraicGeometry.Space.isQuasicoherentOnSite_inf` with the structure sheaf as the
 ambient module, whose quasi-coherence is `SheafOfModules.isQuasicoherentOnSite_unit`.  Nothing
 is assumed beyond quasi-coherence of the two sheaves of ideals. -/
-theorem isQuasicoherentOnSite_idealInf
-    (I₁ I₂ : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule)
-    (h₁ : I₁.toSheafOfModules.IsQuasicoherentOnSite)
-    (h₂ : I₂.toSheafOfModules.IsQuasicoherentOnSite) :
-    (I₁ ⊓ I₂).toSheafOfModules.IsQuasicoherentOnSite :=
-  isQuasicoherentOnSite_inf B S hS X.obj X.property
-    (SheafOfModules.isQuasicoherentOnSite_unit (structureRingSheaf B S hS X)) I₁ I₂ h₁ h₂
+theorem _root_.Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_idealInf
+    (I₁ I₂ : (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).Submodule)
+    (h₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite I₁.toSheafOfModules))
+    (h₂ : (Stacks.SheafOfModules.IsQuasicoherentOnSite I₂.toSheafOfModules)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (I₁ ⊓ I₂).toSheafOfModules) :=
+  Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_inf B S hS X.obj X.property
+    (Stacks.Root.SheafOfModules.isQuasicoherentOnSite_unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)) I₁ I₂ h₁ h₂
 
 /-- **The meet of two quasi-coherent sheaves of ideals of `𝒪_X`**, as a quasi-coherent sheaf of
 ideals: the meet of the two sheaves of submodules of `𝒪_X`, together with its quasi-coherence
 from `AlgebraicGeometry.Space.isQuasicoherentOnSite_idealInf`. -/
-def quasicoherentIdealsInf (I₁ I₂ : QuasicoherentIdeals B S hS X) :
-    QuasicoherentIdeals B S hS X :=
-  ⟨I₁.val ⊓ I₂.val, isQuasicoherentOnSite_idealInf B S hS X I₁.val I₂.val I₁.property I₂.property⟩
+def _root_.Stacks.AlgebraicGeometry.Space.quasicoherentIdealsInf (I₁ I₂ : Stacks.AlgebraicGeometry.Space.QuasicoherentIdeals B S hS X) :
+    Stacks.AlgebraicGeometry.Space.QuasicoherentIdeals B S hS X :=
+  ⟨I₁.val ⊓ I₂.val, Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_idealInf B S hS X I₁.val I₂.val I₁.property I₂.property⟩
 
 /-- The quasi-coherent sheaves of ideals of `𝒪_X` are closed under meets, so they carry the
 `⊓` of `AlgebraicGeometry.Space.quasicoherentIdealsInf`. -/
-instance quasicoherentIdealsMin : Min (QuasicoherentIdeals B S hS X) :=
-  ⟨quasicoherentIdealsInf B S hS X⟩
+instance _root_.Stacks.AlgebraicGeometry.Space.quasicoherentIdealsMin : Min (Stacks.AlgebraicGeometry.Space.QuasicoherentIdeals B S hS X) :=
+  ⟨Stacks.AlgebraicGeometry.Space.quasicoherentIdealsInf B S hS X⟩
 
 /-- The sheaf of ideals underlying a meet of quasi-coherent sheaves of ideals is the meet of the
 two underlying sheaves of ideals. -/
 @[simp]
-theorem coe_quasicoherentIdealsInf (I₁ I₂ : QuasicoherentIdeals B S hS X) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.coe_quasicoherentIdealsInf (I₁ I₂ : Stacks.AlgebraicGeometry.Space.QuasicoherentIdeals B S hS X) :
     (I₁ ⊓ I₂).val = I₁.val ⊓ I₂.val := rfl
 
 /-- The meet of two quasi-coherent sheaves of ideals is contained in the first. -/
-theorem quasicoherentIdealsInf_le_left (I₁ I₂ : QuasicoherentIdeals B S hS X) : I₁ ⊓ I₂ ≤ I₁ :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.quasicoherentIdealsInf_le_left (I₁ I₂ : Stacks.AlgebraicGeometry.Space.QuasicoherentIdeals B S hS X) : I₁ ⊓ I₂ ≤ I₁ :=
   Subtype.coe_le_coe.1
-    (le_of_eq_of_le (coe_quasicoherentIdealsInf B S hS X I₁ I₂) inf_le_left)
+    (le_of_eq_of_le (Stacks.AlgebraicGeometry.Space.coe_quasicoherentIdealsInf B S hS X I₁ I₂) inf_le_left)
 
 /-- The meet of two quasi-coherent sheaves of ideals is contained in the second. -/
-theorem quasicoherentIdealsInf_le_right (I₁ I₂ : QuasicoherentIdeals B S hS X) : I₁ ⊓ I₂ ≤ I₂ :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.quasicoherentIdealsInf_le_right (I₁ I₂ : Stacks.AlgebraicGeometry.Space.QuasicoherentIdeals B S hS X) : I₁ ⊓ I₂ ≤ I₂ :=
   Subtype.coe_le_coe.1
-    (le_of_eq_of_le (coe_quasicoherentIdealsInf B S hS X I₁ I₂) inf_le_right)
+    (le_of_eq_of_le (Stacks.AlgebraicGeometry.Space.coe_quasicoherentIdealsInf B S hS X I₁ I₂) inf_le_right)
 
 end AlgebraicGeometry.Space
 

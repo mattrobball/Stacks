@@ -59,9 +59,10 @@ along every morphism `ξ ⟶ ξ'` of versal formal objects, and morphisms exist 
 * [Stacks Project, Tag 0DRA](https://stacks.math.columbia.edu/tag/0DRA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
 
@@ -232,3 +233,4 @@ theorem nonempty_hom_of_isVersal : Nonempty (ξ ⟶ ξ') :=
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -31,7 +31,8 @@ component.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Deformation.Artin.BaseChange
 
@@ -44,29 +45,29 @@ attribute [local implicit_reducible] CategoryTheory.Bicategory.InducedBicategory
   CategoryTheory.BasedCategory.ofFunctor
 
 variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS))
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS))
   (U V : AlgebraicGeometry.BigFppfOver B S hS)
   (x : 𝒳.val.obj) (hx : 𝒳.val.p.obj x = U)
   (y : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property ⥤ 𝒳.val.obj)
 
 /-- The chosen cartesian arrow of the 2-Yoneda functor of `x` at an object of the slice. -/
 def cartArrow (a : Over U) :
-    (Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.isFiberedInGroupoids U ⟨x, hx⟩).obj a ⟶ x :=
-  (Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.isFiberedInGroupoids U ⟨x, hx⟩ a).φ
+    (CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.isFiberedInGroupoids U ⟨x, hx⟩).obj a ⟶ x :=
+  (CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.isFiberedInGroupoids U ⟨x, hx⟩ a).φ
 
 /-- The chosen cartesian arrow at `a` is strongly cartesian over `a.hom`. -/
 instance (a : Over U) : 𝒳.val.p.IsStronglyCartesian a.hom (cartArrow B S hS 𝒳 U x hx a) :=
-  (Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.isFiberedInGroupoids U ⟨x, hx⟩ a).isStronglyCartesian
+  (CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.isFiberedInGroupoids U ⟨x, hx⟩ a).isStronglyCartesian
 
 /-- The image of a morphism `g : a ⟶ a'` of the slice under the 2-Yoneda functor of `x`, composed
 with the chosen cartesian arrow at `a'`, is the chosen cartesian arrow at `a`. -/
 @[reassoc]
 theorem map_cartArrow {a a' : Over U} (g : a ⟶ a') :
-    (Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.isFiberedInGroupoids U ⟨x, hx⟩).map g ≫
+    (CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.isFiberedInGroupoids U ⟨x, hx⟩).map g ≫
       cartArrow B S hS 𝒳 U x hx a' = cartArrow B S hS 𝒳 U x hx a := by
-  have := (Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.isFiberedInGroupoids U ⟨x, hx⟩
+  have := (CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.isFiberedInGroupoids U ⟨x, hx⟩
     a').isStronglyCartesian
-  have := (Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.isFiberedInGroupoids U ⟨x, hx⟩
+  have := (CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.isFiberedInGroupoids U ⟨x, hx⟩
     a).isStronglyCartesian
   exact Functor.IsStronglyCartesian.fac 𝒳.val.p a'.hom _ (Over.w g).symm _
 
@@ -84,12 +85,12 @@ variable (F : (AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property)ᵒᵖ
   (e : BaseChangeEquivalence B S hS 𝒳 U V x hx y F)
 
 /-- The arrow `y(T) ⟶ x` of a section of `F` over `T`. -/
-def sectionArrow (c : (presheafOfCategories (F ⋙ typeToCat)).obj) : y.obj c.base ⟶ x :=
+def sectionArrow (c : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj) : y.obj c.base ⟶ x :=
   y.map (eqToHom (inv_obj_x e c).symm) ≫
     pointArrow B S hS 𝒳 U V x hx y (e.inv.functor.obj c)
 
 /-- **Naturality of the arrow of a section.** -/
-theorem sectionArrow_comp {c d : (presheafOfCategories (F ⋙ typeToCat)).obj} (f : c ⟶ d) :
+theorem sectionArrow_comp {c d : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj} (f : c ⟶ d) :
     y.map f.base ≫ sectionArrow B S hS 𝒳 U V x hx y F e d =
       sectionArrow B S hS 𝒳 U V x hx y F e c := by
   have hm := Functor.congr_hom e.inv.w f
@@ -97,7 +98,7 @@ theorem sectionArrow_comp {c d : (presheafOfCategories (F ⋙ typeToCat)).obj} (
   simp only [sectionArrow]
   rw [← pointArrow_comp B S hS 𝒳 U V x hx y (e.inv.functor.map f), ← Category.assoc,
     ← Category.assoc, ← Functor.map_comp, ← Functor.map_comp, hm,
-    show (presheafOfCategories (F ⋙ typeToCat)).p.map f = f.base from rfl]
+    show (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p.map f = f.base from rfl]
   simp only [eqToHom_trans_assoc]
   congr 2
 
@@ -107,18 +108,18 @@ theorem sectionArrow_hom_obj (Q : BaseChangeProduct B S hS 𝒳 U V x hx y)
     sectionArrow B S hS 𝒳 U V x hx y F e (e.hom.functor.obj Q) =
       y.map (eqToHom hQ) ≫ pointArrow B S hS 𝒳 U V x hx y Q := by
   let m : e.inv.functor.obj (e.hom.functor.obj Q) ⟶ Q := e.unitIso.inv.app Q
-  have hm : (TwoFibreProductOver.fst (Over.map V.hom) (Over.forget U) 𝒳.val.p y
-      (Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.isFiberedInGroupoids U
+  have hm : (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) (Over.forget U) 𝒳.val.p y
+      (CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.isFiberedInGroupoids U
         ⟨x, hx⟩).toFunctor).IsHomLift (𝟙 Q.x) m := by
-    have : (TwoFibreProductOver.fst (Over.map V.hom) (Over.forget U) 𝒳.val.p y
-        (Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.isFiberedInGroupoids U
+    have : (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) (Over.forget U) 𝒳.val.p y
+        (CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.isFiberedInGroupoids U
           ⟨x, hx⟩).toFunctor).IsHomLift (𝟙 Q.x) (e.unitIso.hom.app Q) :=
       e.isHomLift_unitIso_hom_app Q
     rw [show m = inv (e.unitIso.hom.app Q) by simp [m]]
     exact IsHomLift.lift_id_inv_isIso _ _ _
   have hma : m.a = eqToHom (by rw [inv_obj_x e, hQ]) := by
-    simpa using IsHomLift.fac' (TwoFibreProductOver.fst (Over.map V.hom) (Over.forget U)
-      𝒳.val.p y (Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.isFiberedInGroupoids U
+    simpa using IsHomLift.fac' (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) (Over.forget U)
+      𝒳.val.p y (CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.isFiberedInGroupoids U
         ⟨x, hx⟩).toFunctor) (𝟙 Q.x) m
   simp only [sectionArrow]
   rw [← pointArrow_comp B S hS 𝒳 U V x hx y m, hma, ← Category.assoc, ← Functor.map_comp,
@@ -126,7 +127,7 @@ theorem sectionArrow_hom_obj (Q : BaseChangeProduct B S hS 𝒳 U V x hx y)
 
 /-- **The arrow of a section lies over the projection of the section to `U`.** -/
 private theorem sectionArrow_isHomLift (hy : y ⋙ 𝒳.val.p = Over.map V.hom)
-    (c : (presheafOfCategories (F ⋙ typeToCat)).obj) :
+    (c : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj) :
     𝒳.val.p.IsHomLift ((baseChangeProjection B S hS 𝒳 U V x hx y F e).app c)
       (sectionArrow B S hS 𝒳 U V x hx y F e c) := by
   let P := e.inv.functor.obj c
@@ -149,3 +150,4 @@ private theorem sectionArrow_isHomLift (hy : y ⋙ 𝒳.val.p = Over.map V.hom)
     (@IsHomLift.comp _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ h2 h3)
 
 end Deformation.Artin.BaseChange
+end Stacks

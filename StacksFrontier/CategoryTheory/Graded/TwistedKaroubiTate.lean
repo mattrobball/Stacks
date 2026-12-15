@@ -30,7 +30,8 @@ and `M ⊗ T(m) ≅ (X, p, n + m)` for `M = (X, p, n)`. For the functor `K : (X,
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory Category Idempotents
+namespace Stacks
+open _root_.CategoryTheory MonoidalCategory Category Idempotents
 
 namespace CategoryTheory.GradedCategory.TwistedKaroubi
 
@@ -46,23 +47,23 @@ abbrev tateTriple (n : ℤ) : TwistedKaroubi R C :=
 
 /-- `T(a)^{⊗ n} ≅ T(a n)`. -/
 def tensorPowTateTripleIso (a : ℤ) :
-    (n : ℕ) → tensorPow (tateTriple R C a) n ≅ tateTriple R C (a * n)
+    (n : ℕ) → CategoryTheory.MonoidalCategory.tensorPow (tateTriple R C a) n ≅ tateTriple R C (a * n)
   | 0 => twistCongrIso (ofObj (R := R) (𝟙_ C)) (by simp)
   | n + 1 => whiskerRightIso (tensorPowTateTripleIso a n) (tateTriple R C a) ≪≫
       unitTwistTensorIso (a * n) a ≪≫ twistCongrIso (ofObj (R := R) (𝟙_ C)) (by push_cast; ring)
 
 /-- The tensor power of an isomorphism. -/
 def tensorPowIso {D : Type*} [Category D] [MonoidalCategory D] {X Y : D} (e : X ≅ Y) :
-    (n : ℕ) → tensorPow X n ≅ tensorPow Y n
+    (n : ℕ) → CategoryTheory.MonoidalCategory.tensorPow X n ≅ CategoryTheory.MonoidalCategory.tensorPow Y n
   | 0 => Iso.refl _
   | n + 1 => tensorIso (tensorPowIso e n) e
 
 /-- A monoidal functor commutes with tensor powers. -/
 def tensorPowMapIso {D E : Type*} [Category D] [MonoidalCategory D] [Category E]
     [MonoidalCategory E] (F : D ⥤ E) [F.Monoidal] (X : D) :
-    (n : ℕ) → F.obj (tensorPow X n) ≅ tensorPow (F.obj X) n
+    (n : ℕ) → F.obj (CategoryTheory.MonoidalCategory.tensorPow X n) ≅ CategoryTheory.MonoidalCategory.tensorPow (F.obj X) n
   | 0 => (Functor.Monoidal.εIso F).symm
-  | n + 1 => (Functor.Monoidal.μIso F (tensorPow X n) X).symm ≪≫
+  | n + 1 => (Functor.Monoidal.μIso F (CategoryTheory.MonoidalCategory.tensorPow X n) X).symm ≪≫
       whiskerRightIso (tensorPowMapIso F X n) (F.obj X)
 
 variable (L : Karoubi (DegreeZero R C)) (eL : (untwisted R C).obj L ≅ tateTriple R C (-1))
@@ -81,9 +82,9 @@ include eL in
 `M = (X, p, m)` is isomorphic to `K((X, p) ⊗ L^{⊗ b}) ⊗ T(1)^{⊗ a}` with `m = a - b`. -/
 theorem exists_iso_untwisted_tensor_tensorPow (M : TwistedKaroubi R C) :
     ∃ (A : Karoubi (DegreeZero R C)) (n : ℕ),
-      Nonempty (M ≅ (untwisted R C).obj A ⊗ tensorPow (tateTriple R C 1) n) := by
-  refine ⟨untwistOf M ⊗ tensorPow L (-M.twist).toNat, M.twist.toNat, ⟨?_⟩⟩
-  let e₁ : (untwisted R C).obj (untwistOf M ⊗ tensorPow L (-M.twist).toNat) ≅
+      Nonempty (M ≅ (untwisted R C).obj A ⊗ CategoryTheory.MonoidalCategory.tensorPow (tateTriple R C 1) n) := by
+  refine ⟨untwistOf M ⊗ CategoryTheory.MonoidalCategory.tensorPow L (-M.twist).toNat, M.twist.toNat, ⟨?_⟩⟩
+  let e₁ : (untwisted R C).obj (untwistOf M ⊗ CategoryTheory.MonoidalCategory.tensorPow L (-M.twist).toNat) ≅
       { M with twist := 0 } ⊗ tateTriple R C (-1 * ((-M.twist).toNat : ℕ)) :=
     (Functor.Monoidal.μIso (untwisted R C) _ _).symm ≪≫
       whiskerLeftIso _ (tensorPowMapIso (untwisted R C) L _ ≪≫ tensorPowIso eL _ ≪≫
@@ -110,3 +111,4 @@ theorem braiding_tateTriple_one :
 end Symmetric
 
 end CategoryTheory.GradedCategory.TwistedKaroubi
+end Stacks

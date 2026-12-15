@@ -206,7 +206,7 @@ subscheme `W` of delta-dimension `k + 1` *not* contained in the zero scheme to t
 fundamental cycle of the scheme-theoretic intersection `W ∩ D`. -/
 theorem gysinHomomorphismOnChow_mk_cycleAssociatedToClosedSubscheme
     (h : GysinFactorsThroughRationalEquivalence C p k L s chern) (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (hle : ¬ Stacks.Divisors.zeroScheme X L s ≤ W) :
     gysinHomomorphismOnChow C p k L s chern h
@@ -224,7 +224,7 @@ subschemes of delta-dimension `k + 1`, its value is the class of the cycle whose
 `∑ n_j` times the Gysin component cycles of the `W_j`. -/
 theorem gysinHomomorphismOnChow_finsum
     (h : GysinFactorsThroughRationalEquivalence C p k L s chern) {J : Type u}
-    (W : J → X.IdealSheafData) (hW : ∀ j, IsIntegral (W j).subscheme)
+    (W : J → X.IdealSheafData) (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (hDim : ∀ j, schemeDeltaDimension C ((W j).subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (hLocal : LocallyFinite (fun j ↦ ((W j).support : Set X))) (n : J → ℤ)
     (α : CycleGroup C p (k + 1))

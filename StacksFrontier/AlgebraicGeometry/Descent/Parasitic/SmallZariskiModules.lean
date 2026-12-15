@@ -50,19 +50,21 @@ what a consumer needs, and they are all `rfl`.
 * [Stacks Project, Tag 03FG](https://stacks.math.columbia.edu/tag/03FG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u m
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The `RingCat`-valued structure sheaf of a scheme has the restriction maps of its
 `CommRingCat`-valued one: the two differ only by `forget₂ CommRingCat RingCat`, so a section of
 the `CommRingCat`-valued sheaf restricts the same way under either, and naming the identification
 keeps proofs from depending on that unfolding silently. -/
-public lemma ringCatSheaf_map_apply (S : Scheme.{u}) {U V : (TopologicalSpace.Opens S.carrier)ᵒᵖ}
+public lemma ringCatSheaf_map_apply (S : AlgebraicGeometry.Scheme.{u}) {U V : (TopologicalSpace.Opens S.carrier)ᵒᵖ}
     (g : U ⟶ V) (x : S.sheaf.obj.obj U) :
     (S.ringCatSheaf.obj.map g) x = (S.sheaf.obj.map g) x := rfl
 
@@ -71,7 +73,7 @@ public lemma ringCatSheaf_map_apply (S : Scheme.{u}) {U V : (TopologicalSpace.Op
 modules on the ringed space of the scheme. -/
 @[stacks 03FG "equivalence of module categories"]
 public noncomputable def smallZariskiModuleEquiv
-    (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     SheafOfModules.{m} (SmallZariski.structureSheaf B S hS) ≌
       SheafOfModules.{m} S.ringCatSheaf := by
   let E := smallZariskiSiteEquiv B S hS
@@ -147,10 +149,10 @@ public noncomputable def smallZariskiModuleEquiv
     have hαnat_apply := congrArg (fun f => f t) hαnat
     have hres_apply := congrArg (fun f => f r) hres
     simp only [SmallZariski.structureSheaf_obj, Functor.comp_obj, Functor.op_obj,
-      Functor.id_obj, Opposite.op_unop, ObjectProperty.ι_obj, Over.forget_obj, Scheme.Γ_obj,
+      Functor.id_obj, Opposite.op_unop, ObjectProperty.ι_obj, Over.forget_obj, AlgebraicGeometry.Scheme.Γ_obj,
       CommRingCat.forgetToRingCat_obj, NatTrans.id_app, RingCat.hom_id]
     change (CommRingCat.Hom.hom
-        (Scheme.Hom.appTop (Over.Hom.left j.hom).hom))
+        (AlgebraicGeometry.Scheme.Hom.appTop (Over.Hom.left j.hom).hom))
         ((RingCat.Hom.hom
             ((smallZariskiStructureSheaf_pullbackIso B S hS).hom.hom.app
               (E.inverse.op.obj (E.functor.op.obj X))))
@@ -160,7 +162,7 @@ public noncomputable def smallZariskiModuleEquiv
             ((RingCat.Hom.hom
                 ((smallZariskiStructureSheaf_pullbackIso B S hS).inv.hom.app X)) x))) = x
     have hstep1 :
-        (CommRingCat.Hom.hom (Scheme.Hom.appTop (Over.Hom.left j.hom).hom))
+        (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.appTop (Over.Hom.left j.hom).hom))
             ((RingCat.Hom.hom
                 ((smallZariskiStructureSheaf_pullbackIso B S hS).hom.hom.app
                   (E.inverse.op.obj (E.functor.op.obj X)))) t) =
@@ -183,7 +185,7 @@ public noncomputable def smallZariskiModuleEquiv
 of sets. -/
 @[stacks 03FG "compatibility with underlying sheaves"]
 public noncomputable def smallZariskiModuleEquiv_forgetIso
-    (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (SheafOfModules.toSheaf.{m} (SmallZariski.structureSheaf B S hS) ⋙
       sheafCompose (SmallZariski.topology B S hS)
         (forget AddCommGrpCat.{m}) ⋙
@@ -208,7 +210,7 @@ public noncomputable def smallZariskiModuleEquiv_forgetIso
 /-- Canonical isomorphisms on sections, linear over the canonical structure-sheaf
 identification, and natural in both site morphisms and module morphisms. -/
 public structure SmallZariskiModuleComparison
-    (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (E : SheafOfModules.{m} (SmallZariski.structureSheaf B S hS) ≌
       SheafOfModules.{m} S.ringCatSheaf) where
   /-- The isomorphism between the sections of the transported module over `X` and the sections
@@ -227,7 +229,7 @@ public structure SmallZariskiModuleComparison
         (F.val.presheaf.obj (.op (smallZariskiOpenImmersion B S hS X).opensRange)) :=
       (F.val.obj (.op (smallZariskiOpenImmersion B S hS X).opensRange)).isModule
     (sectionIso F X).hom (r • m) =
-      (IsOpenImmersion.ΓIsoTop (smallZariskiOpenImmersion B S hS X)).hom r •
+      (AlgebraicGeometry.IsOpenImmersion.ΓIsoTop (smallZariskiOpenImmersion B S hS X)).hom r •
         (sectionIso F X).hom m
   /-- `sectionIso` is natural in morphisms of modules. -/
   naturalInModule {F G : SheafOfModules.{m} S.ringCatSheaf} (φ : F ⟶ G)
@@ -250,7 +252,7 @@ public structure SmallZariskiModuleComparison
 sectionwise scalar action and both naturality properties. -/
 @[stacks 03FG "canonical sectionwise comparison"]
 public noncomputable def smallZariskiModuleEquiv_comparison
-    (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     SmallZariskiModuleComparison B S hS
       (smallZariskiModuleEquiv.{u, m} B S hS) := by
   refine {
@@ -269,3 +271,4 @@ public noncomputable def smallZariskiModuleEquiv_comparison
 end AlgebraicGeometry
 
 end
+end Stacks

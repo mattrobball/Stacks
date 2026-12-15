@@ -33,11 +33,13 @@ the underlying functor of sites is needed, and the direct image does not appear.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe t a a' m m' v u v' u'
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -57,22 +59,22 @@ pullbacks. -/
 theorem map_add (g g' : M ⟶ M₂) : PD.map (g + g') = PD.map g + PD.map g' :=
   ((PD.isPullback M).uniq _ _ (SemilinearHom.ext fun i V x ↦ by
     have e : ∀ h : M ⟶ M₂,
-        homSections ((PD.map h).toHomologicalComplex.f i) (u.op.obj V) ((PD.unit M).app i V x) =
-          (PD.unit M₂).app i V (homSections (h.toHomologicalComplex.f i) V x) :=
+        Root.SheafOfModules.homSections ((PD.map h).toHomologicalComplex.f i) (u.op.obj V) ((PD.unit M).app i V x) =
+          (PD.unit M₂).app i V (Root.SheafOfModules.homSections (h.toHomologicalComplex.f i) V x) :=
       fun h ↦ congrArg (fun θ : SemilinearHom φ M (PD.obj M₂) ↦ θ.app i V x)
         (PD.unit_postcomp_map h)
-    change homSections ((PD.map g + PD.map g').toHomologicalComplex.f i) (u.op.obj V)
+    change Root.SheafOfModules.homSections ((PD.map g + PD.map g').toHomologicalComplex.f i) (u.op.obj V)
         ((PD.unit M).app i V x) =
-      (PD.unit M₂).app i V (homSections ((g + g').toHomologicalComplex.f i) V x)
+      (PD.unit M₂).app i V (Root.SheafOfModules.homSections ((g + g').toHomologicalComplex.f i) V x)
     rw [add_f, homSections_add, e g, e g', add_f, homSections_add]
     exact (((PD.unit M₂).app i V).map_add _ _).symm)).symm
 
 /-- The pullback of the zero morphism of right differential graded modules is zero. -/
 theorem map_zero : PD.map (0 : M ⟶ M₂) = 0 :=
   ((PD.isPullback M).uniq _ _ (SemilinearHom.ext fun i V x ↦ by
-    change homSections ((0 : PD.obj M ⟶ PD.obj M₂).toHomologicalComplex.f i) (u.op.obj V)
+    change Root.SheafOfModules.homSections ((0 : PD.obj M ⟶ PD.obj M₂).toHomologicalComplex.f i) (u.op.obj V)
         ((PD.unit M).app i V x) =
-      (PD.unit M₂).app i V (homSections ((0 : M ⟶ M₂).toHomologicalComplex.f i) V x)
+      (PD.unit M₂).app i V (Root.SheafOfModules.homSections ((0 : M ⟶ M₂).toHomologicalComplex.f i) V x)
     rw [zero_f, homSections_zero, zero_f, homSections_zero]
     exact (((PD.unit M₂).app i V).map_zero).symm)).symm
 
@@ -86,3 +88,4 @@ end PullbackData
 end DifferentialGradedModule
 
 end SheafOfModules
+end Stacks

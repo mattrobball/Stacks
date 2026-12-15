@@ -133,92 +133,92 @@ namespace AlgebraicGeometry.RingedSite
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
 section Single
 
 variable {C : Type*} [Category C] [Abelian C] [HasDerivedCategory C]
 
 /-- The shift of a single complex by `j` is concentrated in degrees `≤ -j`. -/
-theorem isLE_shift_single (N : C) (j : ℤ) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isLE_shift_single (N : C) (j : ℤ) :
     (((DerivedCategory.singleFunctor C 0).obj N)⟦j⟧).IsLE (-j) :=
   DerivedCategory.TStructure.t.isLE_shift _ 0 j (-j) (by omega)
 
 /-- A complex concentrated in degrees `≤ j` is concentrated in degrees `≤ j - 1` after a shift
 by one. -/
-theorem isLE_shift_one (Y : DerivedCategory C) (j : ℤ) [Y.IsLE j] :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isLE_shift_one (Y : DerivedCategory C) (j : ℤ) [Y.IsLE j] :
     (Y⟦(1 : ℤ)⟧).IsLE (j - 1) :=
   DerivedCategory.TStructure.t.isLE_shift _ j 1 (j - 1) (by omega)
 
 /-- **A positively shifted single complex admits no non-zero map into a single complex.** -/
-theorem hom_shift_single_single_eq_zero (N M : C) {j : ℤ} (hj : 0 < j)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.hom_shift_single_single_eq_zero (N M : C) {j : ℤ} (hj : 0 < j)
     (g : ((DerivedCategory.singleFunctor C 0).obj N)⟦j⟧ ⟶
       (DerivedCategory.singleFunctor C 0).obj M) : g = 0 :=
-  have := isLE_shift_single N j
+  have := Stacks.AlgebraicGeometry.RingedSite.isLE_shift_single N j
   DerivedCategory.TStructure.t.zero_of_isLE_of_isGE g (-j) 0 (by omega) inferInstance inferInstance
 
 end Single
 
-variable (X : RingedSite.{u, u, u})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
   (I : SheafOfModules.Submodule
       (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
-  [(ObjectProperty.ι (IsDerivedComplete.{u, u, u, u} X I)).IsRightAdjoint]
+  [(ObjectProperty.ι (Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} X I)).IsRightAdjoint]
 
 /-- Countable products exist in `D(𝒪)`, as
 `AlgebraicGeometry.RingedSite.hasProductsOfShape_nat_derivedCategory_ringSheaf` at a single
 universe. -/
-local instance hasProductsOfShape_nat_derivedCategory_ringSheaf_adicQuotientComparison :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.hasProductsOfShape_nat_derivedCategory_ringSheaf_adicQuotientComparison :
     HasProductsOfShape ℕ
         (DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))) :=
-  hasProductsOfShape_nat_derivedCategory_ringSheaf.{u, u, u} X
+  Stacks.AlgebraicGeometry.RingedSite.hasProductsOfShape_nat_derivedCategory_ringSheaf.{u, u, u} X
 
 /-- **The criterion at the reduction tower.** If an object `Y` admits no non-zero map into the
 derived completion `K^∧`, while it does admit a non-zero cone over the reduction tower
 `n ↦ K ⊗^𝐋_𝒪 𝒪/ℐⁿ⁺¹`, then no map `K^∧ ⟶ L` into a derived limit of that tower is
 invertible. -/
-theorem not_isIso_derivedCompletionComparison_of_cone
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.not_isIso_derivedCompletionComparison_of_cone
     (K : DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
     {Y : DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))}
-    (hY : ∀ g : Y ⟶ (derivedCompletion X I).obj K, g = 0)
-    (u : ∀ n : ℕ, Y ⟶ (adicReductionTower X I K).obj ⟨n⟩)
+    (hY : ∀ g : Y ⟶ (Stacks.AlgebraicGeometry.RingedSite.derivedCompletion X I).obj K, g = 0)
+    (u : ∀ n : ℕ, Y ⟶ (Stacks.AlgebraicGeometry.RingedSite.adicReductionTower X I K).obj ⟨n⟩)
     (hu : ∀ n : ℕ,
-      u (n + 1) ≫ (adicReductionTower X I K).map (homOfLE (Nat.le_succ n)).op = u n)
+      u (n + 1) ≫ (Stacks.AlgebraicGeometry.RingedSite.adicReductionTower X I K).map (homOfLE (Nat.le_succ n)).op = u n)
     {m : ℕ} (hm : u m ≠ 0)
     {L : DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))}
-    {p : L ⟶ ∏ᶜ fun n : ℕ => (adicReductionTower X I K).obj ⟨n⟩}
-    {δ : (∏ᶜ fun n : ℕ => (adicReductionTower X I K).obj ⟨n⟩) ⟶ L⟦(1 : ℤ)⟧}
+    {p : L ⟶ ∏ᶜ fun n : ℕ => (Stacks.AlgebraicGeometry.RingedSite.adicReductionTower X I K).obj ⟨n⟩}
+    {δ : (∏ᶜ fun n : ℕ => (Stacks.AlgebraicGeometry.RingedSite.adicReductionTower X I K).obj ⟨n⟩) ⟶ L⟦(1 : ℤ)⟧}
     (htri : Triangle.mk p (Pi.lift fun n : ℕ =>
-        Pi.π (fun n : ℕ => (adicReductionTower X I K).obj ⟨n⟩) n -
-          Pi.π (fun n : ℕ => (adicReductionTower X I K).obj ⟨n⟩) (n + 1) ≫
-            (adicReductionTower X I K).map (homOfLE (Nat.le_succ n)).op) δ ∈
+        Pi.π (fun n : ℕ => (Stacks.AlgebraicGeometry.RingedSite.adicReductionTower X I K).obj ⟨n⟩) n -
+          Pi.π (fun n : ℕ => (Stacks.AlgebraicGeometry.RingedSite.adicReductionTower X I K).obj ⟨n⟩) (n + 1) ≫
+            (Stacks.AlgebraicGeometry.RingedSite.adicReductionTower X I K).map (homOfLE (Nat.le_succ n)).op) δ ∈
       distTriang
           (DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))))
-    (c : (derivedCompletion X I).obj K ⟶ L) : ¬ IsIso c :=
+    (c : (Stacks.AlgebraicGeometry.RingedSite.derivedCompletion X I).obj K ⟶ L) : ¬ IsIso c :=
   Stacks.InverseSystem.not_isIso_of_cone_of_forall_hom_eq_zero _ hY u hu hm htri c
 
 /-- **A complex concentrated in negative degrees admits no non-zero map into the derived
 completion of a derived-complete single complex.** The completion unit is invertible on a
 derived-complete object, so the target is isomorphic to a single complex. -/
-theorem hom_isLE_derivedCompletion_single_eq_zero
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.hom_isLE_derivedCompletion_single_eq_zero
     (M : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (hM : IsDerivedComplete.{u, u, u, u} X I
+    (hM : Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} X I
       ((DerivedCategory.singleFunctor
           (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).obj M))
     {Y : DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))}
     {j : ℤ} (hj : j < 0) [Y.IsLE j]
-    (g : Y ⟶ (derivedCompletion X I).obj
+    (g : Y ⟶ (Stacks.AlgebraicGeometry.RingedSite.derivedCompletion X I).obj
         ((DerivedCategory.singleFunctor
             (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).obj M)) :
     g = 0 := by
-  have := isIso_derivedCompletionUnit_app X I hM
-  exact (Preadditive.IsIso.comp_right_eq_zero g (inv ((derivedCompletionUnit X I).app _))).1
+  have := Stacks.AlgebraicGeometry.RingedSite.isIso_derivedCompletionUnit_app X I hM
+  exact (Preadditive.IsIso.comp_right_eq_zero g (inv ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletionUnit X I).app _))).1
     (DerivedCategory.TStructure.t.zero_of_isLE_of_isGE
       (Y := (DerivedCategory.singleFunctor _ 0).obj M) _ j 0 hj inferInstance inferInstance)
 
 section SingleReduction
 
 variable (M : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-  (hM : IsDerivedComplete.{u, u, u, u} X I
+  (hM : Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} X I
     ((DerivedCategory.singleFunctor
         (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).obj M))
 
@@ -227,47 +227,47 @@ include hM
 /-- **The criterion at a derived-complete sheaf.** For a sheaf of modules `M` whose single
 complex is derived complete, a non-zero compatible family of maps from a complex concentrated in
 negative degrees into the reductions `M ⊗^𝐋_𝒪 𝒪/ℐⁿ⁺¹` defeats every comparison map. -/
-theorem not_isIso_derivedCompletionComparison_of_singleCone
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.not_isIso_derivedCompletionComparison_of_singleCone
     {Y : DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))}
     {j : ℤ} (hj : j < 0) [Y.IsLE j]
     (u : ∀ n : ℕ, Y ⟶
-        (adicReductionTower X I
+        (Stacks.AlgebraicGeometry.RingedSite.adicReductionTower X I
           ((DerivedCategory.singleFunctor
             (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).obj M)).obj ⟨n⟩)
-    (hu : ∀ n : ℕ, u (n + 1) ≫ (adicReductionTower X I
+    (hu : ∀ n : ℕ, u (n + 1) ≫ (Stacks.AlgebraicGeometry.RingedSite.adicReductionTower X I
         ((DerivedCategory.singleFunctor
             (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).obj M)).map
           (homOfLE (Nat.le_succ n)).op = u n)
     {m : ℕ} (hm : u m ≠ 0)
     {L : DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))}
-    {p : L ⟶ ∏ᶜ fun n : ℕ => (adicReductionTower X I
+    {p : L ⟶ ∏ᶜ fun n : ℕ => (Stacks.AlgebraicGeometry.RingedSite.adicReductionTower X I
         ((DerivedCategory.singleFunctor
             (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).obj M)).obj ⟨n⟩}
-    {δ : (∏ᶜ fun n : ℕ => (adicReductionTower X I
+    {δ : (∏ᶜ fun n : ℕ => (Stacks.AlgebraicGeometry.RingedSite.adicReductionTower X I
         ((DerivedCategory.singleFunctor
           (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).obj M)).obj ⟨n⟩) ⟶
           L⟦(1 : ℤ)⟧}
     (htri : Triangle.mk p (Pi.lift fun n : ℕ =>
-        Pi.π (fun n : ℕ => (adicReductionTower X I
+        Pi.π (fun n : ℕ => (Stacks.AlgebraicGeometry.RingedSite.adicReductionTower X I
           ((DerivedCategory.singleFunctor
             (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).obj M)).obj ⟨n⟩)
             n -
-          Pi.π (fun n : ℕ => (adicReductionTower X I
+          Pi.π (fun n : ℕ => (Stacks.AlgebraicGeometry.RingedSite.adicReductionTower X I
             ((DerivedCategory.singleFunctor
                 (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).obj M)).obj
               ⟨n⟩) (n + 1) ≫
-            (adicReductionTower X I
+            (Stacks.AlgebraicGeometry.RingedSite.adicReductionTower X I
               ((DerivedCategory.singleFunctor
                   (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).obj M)).map
                 (homOfLE (Nat.le_succ n)).op) δ ∈
       distTriang
           (DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))))
-    (c : (derivedCompletion X I).obj
+    (c : (Stacks.AlgebraicGeometry.RingedSite.derivedCompletion X I).obj
         ((DerivedCategory.singleFunctor
             (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).obj M) ⟶ L) :
     ¬ IsIso c :=
-  not_isIso_derivedCompletionComparison_of_cone X I _
-    (hom_isLE_derivedCompletion_single_eq_zero X I M hM hj) u hu hm htri c
+  Stacks.AlgebraicGeometry.RingedSite.not_isIso_derivedCompletionComparison_of_cone X I _
+    (Stacks.AlgebraicGeometry.RingedSite.hom_isLE_derivedCompletion_single_eq_zero X I M hM hj) u hu hm htri c
 
 /-- **The criterion at a two-periodic presentation of the reductions.** Let `M` be a sheaf of
 modules whose single complex `M[0]` is derived complete, and suppose the reductions
@@ -280,10 +280,10 @@ family `vₙ : N[0] ⟶ Tₙ` of degree-`0` classes dying in `M[0]` under the se
 every comparison map. Two applications of
 `Stacks.InverseSystem.exists_cone_shift_of_triangleTower` carry `v` into degree `-2`, where
 `not_isIso_derivedCompletionComparison_of_singleCone` applies. -/
-theorem not_isIso_derivedCompletionComparison_of_periodicPresentation
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.not_isIso_derivedCompletionComparison_of_periodicPresentation
     (N : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (J : ℕᵒᵖ ⥤ DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
-    (α₂ : ∀ n : ℕ, (adicReductionTower X I
+    (α₂ : ∀ n : ℕ, (Stacks.AlgebraicGeometry.RingedSite.adicReductionTower X I
         ((DerivedCategory.singleFunctor
             (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).obj M)).obj ⟨n⟩ ⟶
       (DerivedCategory.singleFunctor
@@ -291,7 +291,7 @@ theorem not_isIso_derivedCompletionComparison_of_periodicPresentation
     (β₂ : ∀ n : ℕ, (DerivedCategory.singleFunctor
         (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).obj M ⟶
       J.obj ⟨n⟩)
-    (γ₂ : ∀ n : ℕ, J.obj ⟨n⟩ ⟶ ((adicReductionTower X I
+    (γ₂ : ∀ n : ℕ, J.obj ⟨n⟩ ⟶ ((Stacks.AlgebraicGeometry.RingedSite.adicReductionTower X I
       ((DerivedCategory.singleFunctor
           (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).obj M)).obj
         ⟨n⟩)⟦(1 : ℤ)⟧)
@@ -301,7 +301,7 @@ theorem not_isIso_derivedCompletionComparison_of_periodicPresentation
     (hγ₂ : ∀ n : ℕ, J.map (homOfLE (Nat.le_succ n)).op ≫ γ₂ n =
       γ₂ (n + 1) ≫ (shiftFunctor
           (DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
-        (1 : ℤ)).map ((adicReductionTower X I
+        (1 : ℤ)).map ((Stacks.AlgebraicGeometry.RingedSite.adicReductionTower X I
           ((DerivedCategory.singleFunctor
               (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).obj M)).map
             (homOfLE (Nat.le_succ n)).op))
@@ -310,17 +310,17 @@ theorem not_isIso_derivedCompletionComparison_of_periodicPresentation
           (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).obj M)
     (β₁ : ∀ n : ℕ, (DerivedCategory.singleFunctor
         (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).obj M ⟶
-      (adicReductionTower X I
+      (Stacks.AlgebraicGeometry.RingedSite.adicReductionTower X I
         ((DerivedCategory.singleFunctor
             (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).obj M)).obj ⟨n⟩)
-    (γ₁ : ∀ n : ℕ, (adicReductionTower X I
+    (γ₁ : ∀ n : ℕ, (Stacks.AlgebraicGeometry.RingedSite.adicReductionTower X I
         ((DerivedCategory.singleFunctor
             (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).obj M)).obj ⟨n⟩ ⟶
       (J.obj ⟨n⟩)⟦(1 : ℤ)⟧)
     (htri₁ : ∀ n : ℕ, Triangle.mk (α₁ n) (β₁ n) (γ₁ n) ∈
       distTriang
           (DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))))
-    (hγ₁ : ∀ n : ℕ, (adicReductionTower X I
+    (hγ₁ : ∀ n : ℕ, (Stacks.AlgebraicGeometry.RingedSite.adicReductionTower X I
           ((DerivedCategory.singleFunctor
               (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).obj M)).map
             (homOfLE (Nat.le_succ n)).op ≫ γ₁ n =
@@ -329,54 +329,54 @@ theorem not_isIso_derivedCompletionComparison_of_periodicPresentation
         (1 : ℤ)).map (J.map (homOfLE (Nat.le_succ n)).op))
     (v : ∀ n : ℕ, (DerivedCategory.singleFunctor
         (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).obj N ⟶
-      (adicReductionTower X I
+      (Stacks.AlgebraicGeometry.RingedSite.adicReductionTower X I
         ((DerivedCategory.singleFunctor
             (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).obj M)).obj ⟨n⟩)
     (hvα : ∀ n : ℕ, v n ≫ α₂ n = 0)
-    (hv : ∀ n : ℕ, v (n + 1) ≫ (adicReductionTower X I
+    (hv : ∀ n : ℕ, v (n + 1) ≫ (Stacks.AlgebraicGeometry.RingedSite.adicReductionTower X I
         ((DerivedCategory.singleFunctor
             (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).obj M)).map
           (homOfLE (Nat.le_succ n)).op = v n)
     {m : ℕ} (hm : v m ≠ 0)
     {L : DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))}
-    {p : L ⟶ ∏ᶜ fun n : ℕ => (adicReductionTower X I
+    {p : L ⟶ ∏ᶜ fun n : ℕ => (Stacks.AlgebraicGeometry.RingedSite.adicReductionTower X I
         ((DerivedCategory.singleFunctor
             (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).obj M)).obj ⟨n⟩}
-    {δ : (∏ᶜ fun n : ℕ => (adicReductionTower X I
+    {δ : (∏ᶜ fun n : ℕ => (Stacks.AlgebraicGeometry.RingedSite.adicReductionTower X I
         ((DerivedCategory.singleFunctor
           (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).obj M)).obj ⟨n⟩) ⟶
           L⟦(1 : ℤ)⟧}
     (htri : Triangle.mk p (Pi.lift fun n : ℕ =>
-        Pi.π (fun n : ℕ => (adicReductionTower X I
+        Pi.π (fun n : ℕ => (Stacks.AlgebraicGeometry.RingedSite.adicReductionTower X I
           ((DerivedCategory.singleFunctor
             (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).obj M)).obj ⟨n⟩)
             n -
-          Pi.π (fun n : ℕ => (adicReductionTower X I
+          Pi.π (fun n : ℕ => (Stacks.AlgebraicGeometry.RingedSite.adicReductionTower X I
             ((DerivedCategory.singleFunctor
                 (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).obj M)).obj
               ⟨n⟩) (n + 1) ≫
-            (adicReductionTower X I
+            (Stacks.AlgebraicGeometry.RingedSite.adicReductionTower X I
               ((DerivedCategory.singleFunctor
                   (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).obj M)).map
                 (homOfLE (Nat.le_succ n)).op) δ ∈
       distTriang
           (DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))))
-    (c : (derivedCompletion X I).obj
+    (c : (Stacks.AlgebraicGeometry.RingedSite.derivedCompletion X I).obj
         ((DerivedCategory.singleFunctor
             (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).obj M) ⟶ L) :
     ¬ IsIso c := by
   obtain ⟨u, hu, hum⟩ :=
     Stacks.InverseSystem.exists_cone_shift_of_triangleTower J
-      (adicReductionTower X I
+      (Stacks.AlgebraicGeometry.RingedSite.adicReductionTower X I
         ((DerivedCategory.singleFunctor
             (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).obj M))
       α₂ β₂ γ₂ htri₂ hγ₂
-      (fun g => hom_shift_single_single_eq_zero N M (j := 1) (by norm_num) g) v hvα hv hm
-  have := isLE_shift_single N (1 : ℤ)
-  have := isLE_shift_one (((DerivedCategory.singleFunctor _ 0).obj N)⟦(1 : ℤ)⟧) (-1)
+      (fun g => Stacks.AlgebraicGeometry.RingedSite.hom_shift_single_single_eq_zero N M (j := 1) (by norm_num) g) v hvα hv hm
+  have := Stacks.AlgebraicGeometry.RingedSite.isLE_shift_single N (1 : ℤ)
+  have := Stacks.AlgebraicGeometry.RingedSite.isLE_shift_one (((DerivedCategory.singleFunctor _ 0).obj N)⟦(1 : ℤ)⟧) (-1)
   obtain ⟨u', hu', hum'⟩ :=
     Stacks.InverseSystem.exists_cone_shift_of_triangleTower
-      (adicReductionTower X I
+      (Stacks.AlgebraicGeometry.RingedSite.adicReductionTower X I
         ((DerivedCategory.singleFunctor
             (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).obj M))
       J α₁ β₁ γ₁ htri₁ hγ₁
@@ -384,7 +384,7 @@ theorem not_isIso_derivedCompletionComparison_of_periodicPresentation
         inferInstance inferInstance) u
       (fun n => DerivedCategory.TStructure.t.zero_of_isLE_of_isGE _ (-1) 0 (by norm_num)
         inferInstance inferInstance) hu hum
-  exact not_isIso_derivedCompletionComparison_of_singleCone X I M hM (j := -1 - 1)
+  exact Stacks.AlgebraicGeometry.RingedSite.not_isIso_derivedCompletionComparison_of_singleCone X I M hM (j := -1 - 1)
     (by norm_num) u' hu' hum' htri c
 
 end SingleReduction

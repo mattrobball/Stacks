@@ -45,28 +45,30 @@ blowup of `S` in `K` is the complement of the exceptional divisor, an effective 
 * [Stacks Project, Tag 080B](https://stacks.math.columbia.edu/tag/080B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits TopologicalSpace
+open _root_.CategoryTheory Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S X : Scheme.{u}}
+variable {S X : AlgebraicGeometry.Scheme.{u}}
 
 /-- Blowing up a finite type ideal sheaf gives a proper, quasi-separated blowup over which the
 strict transform of a finite type module is quasi-coherent and of finite type, over a base change
 of `f` that is locally of finite presentation. -/
 private theorem isProper_and_strictTransformSheaf_isFiniteType [QuasiSeparatedSpace S]
-    (f : X ⟶ S) [LocallyOfFinitePresentation f] (F : X.Modules) [F.IsQuasicoherent]
-    [F.IsFiniteType] (J : S.IdealSheafData) (hJ : J.IsFiniteType) :
-    IsProper (blowUpToBase J) ∧ QuasiSeparatedSpace (blowUp J) ∧
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFinitePresentation f] (F : X.Modules) [F.IsQuasicoherent]
+    [F.IsFiniteType] (J : S.IdealSheafData) (hJ : (Scheme.IdealSheafData.IsFiniteType J)) :
+    AlgebraicGeometry.IsProper (blowUpToBase J) ∧ QuasiSeparatedSpace (blowUp J) ∧
       (Stacks.StrictTransform.sheaf f (blowUpToBase J) (exceptionalIdeal J) F).IsQuasicoherent ∧
       (Stacks.StrictTransform.sheaf f (blowUpToBase J) (exceptionalIdeal J) F).IsFiniteType ∧
-      LocallyOfFinitePresentation (pullback.snd f (blowUpToBase J)) := by
+      AlgebraicGeometry.LocallyOfFinitePresentation (pullback.snd f (blowUpToBase J)) := by
   have := isProper_blowUpToBase_of_fg J hJ
-  exact ⟨this, quasiSeparatedSpace_of_quasiSeparated (blowUpToBase J),
+  exact ⟨this, AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (blowUpToBase J),
     inferInstance, isFiniteType_strictTransformSheaf f J F,
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback f (blowUpToBase J)) inferInstance⟩
 
@@ -79,11 +81,11 @@ Raynaud–Gruson induction flattens the strict transform over that blowup by a c
 [Stacks, Tag 080B] amalgamates `J` and `I` into one centre `K` with
 `Supp K = Supp J ∪ b(Supp I)`. -/
 theorem exists_flatteningCentre_supportSet_eq_compl [CompactSpace S] [QuasiSeparatedSpace S]
-    [CompactSpace X] (f : X ⟶ S) [LocallyOfFinitePresentation f] (F : X.Modules)
+    [CompactSpace X] (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFinitePresentation f] (F : X.Modules)
     [F.IsQuasicoherent] [F.IsFiniteType] (U : S.Opens) (hU : IsCompact (U : Set S))
-    (hFfp : ((Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj F).IsFinitePresentation)
+    (hFfp : ((AlgebraicGeometry.Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj F).IsFinitePresentation)
     (hFflat : IsFlatOver (f ∣_ U).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj F)) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj F)) :
     ∃ K : S.IdealSheafData, FinitePresentation K.subschemeι ∧
       K.supportSet = (U : Set S)ᶜ ∧
       IsFlatOver (pullback.snd f (blowUpToBase K)).toLRSHom.toShHom
@@ -95,9 +97,9 @@ theorem exists_flatteningCentre_supportSet_eq_compl [CompactSpace S] [QuasiSepar
     rw [hJsupp]
     exact disjoint_compl_right
   obtain ⟨_, _, _, _, _⟩ := isProper_and_strictTransformSheaf_isFiniteType f F J hJft
-  have _ : CompactSpace (blowUp J) := QuasiCompact.compactSpace_of_compactSpace (blowUpToBase J)
+  have _ : CompactSpace (blowUp J) := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (blowUpToBase J)
   have _ : CompactSpace (Stacks.StrictTransform.baseChange f (blowUpToBase J)) :=
-    QuasiCompact.compactSpace_of_compactSpace (pullback.fst f (blowUpToBase J))
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (pullback.fst f (blowUpToBase J))
   obtain ⟨I, hIfp, hIdisj, hIflat⟩ :=
     hasFlatteningCentre_of_genericFibreFreeBlowup finitePresentationHasGenericFibreFreeBlowup
       (pullback.snd f (blowUpToBase J))
@@ -128,11 +130,11 @@ presentation of the flat strict transform from its finite presentation over that
 @[stacks 0815]
 theorem exists_isAdmissibleBlowup_isFlatOver_strictTransformSheaf_of_affineCharts
     [CompactSpace S] [QuasiSeparatedSpace S] [CompactSpace X] (f : X ⟶ S)
-    [LocallyOfFinitePresentation f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
     (U : S.Opens) (hU : IsCompact (U : Set S))
-    (hFfp : ((Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj F).IsFinitePresentation)
+    (hFfp : ((AlgebraicGeometry.Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj F).IsFinitePresentation)
     (hFflat : IsFlatOver (f ∣_ U).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj F)) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj F)) :
     ∃ I : S.IdealSheafData,
       FinitePresentation I.subschemeι ∧
       Disjoint (U : Set S) (I.support : Set S) ∧
@@ -147,7 +149,7 @@ theorem exists_isAdmissibleBlowup_isFlatOver_strictTransformSheaf_of_affineChart
     change Disjoint _ K.supportSet
     rw [hKsupp]
     exact disjoint_compl_right
-  have hKft : K.IsFiniteType := (finitePresentation_subschemeι_iff_isFiniteType K).mp hKfp
+  have hKft : (Scheme.IdealSheafData.IsFiniteType K) := (finitePresentation_subschemeι_iff_isFiniteType K).mp hKfp
   obtain ⟨_, _, _, _, _⟩ := isProper_and_strictTransformSheaf_isFiniteType f F K hKft
   -- The inverse image of `U` is the complement of the exceptional divisor.
   have hUK : (exceptionalIdeal K).support.compl = blowUpToBase K ⁻¹ᵁ U := by
@@ -155,11 +157,11 @@ theorem exists_isAdmissibleBlowup_isFlatOver_strictTransformSheaf_of_affineChart
     have hcomap : ((exceptionalIdeal K).support : Set (blowUp K)) =
         (blowUpToBase K).base ⁻¹' (K.support : Set S) := by
       change ((K.comap (blowUpToBase K)).support : Set (blowUp K)) = _
-      rw [Scheme.IdealSheafData.support_comap, TopologicalSpace.Closeds.coe_preimage]
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap, TopologicalSpace.Closeds.coe_preimage]
     change ((exceptionalIdeal K).support : Set (blowUp K))ᶜ = _
     rw [hcomap]
     change ((blowUpToBase K).base ⁻¹' K.supportSet)ᶜ = _
-    rw [hKsupp, Set.preimage_compl, compl_compl, Scheme.Hom.coe_preimage]
+    rw [hKsupp, Set.preimage_compl, compl_compl, AlgebraicGeometry.Scheme.Hom.coe_preimage]
   have hdense : Scheme.Opens.IsSchemeTheoreticallyDense (blowUpToBase K ⁻¹ᵁ U) :=
     hUK ▸ Stacks.Divisors.isSchemeTheoreticallyDense_compl_of_isEffectiveCartierDivisor
       (exceptionalIdeal K) (Stacks.Blowup.isEffectiveCartierDivisor_exceptionalIdeal K)
@@ -175,3 +177,4 @@ theorem exists_isAdmissibleBlowup_isFlatOver_strictTransformSheaf_of_affineChart
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -29,22 +29,24 @@ neighbourhood. This is Stacks 09YQ in degree zero
   dying in `Ψ(𝓖)` dies on a smaller neighbourhood.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace Stacks.EtaleCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace Stacks.EtaleCohomology
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable {X : Scheme.{u}} (η : X)
+variable {X : AlgebraicGeometry.Scheme.{u}} (η : X)
 
 /-- **Sections over the local scheme at `η`**: `𝓖 ↦ Γ(Spec 𝒪_{X,η}, g⁻¹𝓖)` with
 `g = X.fromSpecStalk η`. -/
 abbrev localSchemeSections :
     Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1} ⥤ AddCommGrpCat.{u + 1} :=
   smallEtalePullbackAb (X.fromSpecStalk η) ⋙
-    Sheaf.Γ (Spec (X.presheaf.stalk η)).smallEtaleTopology AddCommGrpCat.{u + 1}
+    Sheaf.Γ (AlgebraicGeometry.Spec (X.presheaf.stalk η)).smallEtaleTopology AddCommGrpCat.{u + 1}
 
 /-- **The restriction to the local scheme** `𝓖(V) ⟶ Γ(Spec 𝒪_{X,η}, g⁻¹𝓖)` for an open
 neighbourhood `V` of `η`, along the canonical morphism `Spec 𝒪_{X,η} ⟶ V`. -/
@@ -52,22 +54,22 @@ def localSchemeSectionsι (V : X.Opens) (hV : η ∈ V) :
     (sheafSections X.smallEtaleTopology AddCommGrpCat.{u + 1}).obj
       (op ((opensToEtale X).obj V)) ⟶ localSchemeSections η :=
   smallEtaleSectionsPullbackAb (X.fromSpecStalk η) ((opensToEtale X).obj V)
-    (Scheme.Opens.fromSpecStalkOfMem (X := X) V η hV) (Scheme.Opens.fromSpecStalkOfMem_ι _ _ _)
+    (AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem (X := X) V η hV) (AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι _ _ _)
 
 /-- **The restrictions to the local scheme are compatible.** -/
 theorem localSchemeSectionsι_comp (V V' : X.Opens) (hV : η ∈ V) (hV' : η ∈ V') (h : V' ≤ V) :
     (sheafSections X.smallEtaleTopology AddCommGrpCat.{u + 1}).map
       ((opensToEtale X).map (homOfLE h)).op ≫ localSchemeSectionsι η V' hV' =
         localSchemeSectionsι η V hV := by
-  have hr : (Scheme.Opens.fromSpecStalkOfMem (X := X) V' η hV' ≫ X.homOfLE h) ≫ V.ι =
+  have hr : (AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem (X := X) V' η hV' ≫ X.homOfLE h) ≫ V.ι =
       X.fromSpecStalk η := by
-    rw [Category.assoc, Scheme.homOfLE_ι, Scheme.Opens.fromSpecStalkOfMem_ι]
-  have heq : Scheme.Opens.fromSpecStalkOfMem (X := X) V' η hV' ≫ X.homOfLE h =
-      Scheme.Opens.fromSpecStalkOfMem (X := X) V η hV := by
-    rw [← cancel_mono (Scheme.Opens.ι (X := X) V), hr, Scheme.Opens.fromSpecStalkOfMem_ι]
+    rw [Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι, AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι]
+  have heq : AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem (X := X) V' η hV' ≫ X.homOfLE h =
+      AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem (X := X) V η hV := by
+    rw [← cancel_mono (AlgebraicGeometry.Scheme.Opens.ι (X := X) V), hr, AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι]
   exact (map_comp_smallEtaleSectionsPullbackAb (X.fromSpecStalk η) ((opensToEtale X).obj V')
-    (Scheme.Opens.fromSpecStalkOfMem (X := X) V' η hV') ((opensToEtale X).map (homOfLE h))
-    (Scheme.Opens.fromSpecStalkOfMem_ι _ _ _) hr).trans
+    (AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem (X := X) V' η hV') ((opensToEtale X).map (homOfLE h))
+    (AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι _ _ _) hr).trans
       (smallEtaleSectionsPullbackAb_congr _ _ _ _ _ heq)
 
 /-- The restriction to the local scheme at a level of `localAffineEtaleDiagram` is the
@@ -78,7 +80,7 @@ theorem localSchemeSectionsι_app_eq_limitSectionsAb (V₀ : AffineOpenNhds X η
     (localSchemeSectionsι η (OrderDual.ofDual i).val (OrderDual.ofDual i).property.2.1).app G =
       LimitExt.limitSectionsAb (localAffineEtaleDiagram η V₀) (localAffineCone η V₀)
           (localAffineCone_π_app_comp η V₀) G (op i) ≫
-        (Sheaf.ΓNatIsoSheafSections (Spec (X.presheaf.stalk η)).smallEtaleTopology
+        (Sheaf.ΓNatIsoSheafSections (AlgebraicGeometry.Spec (X.presheaf.stalk η)).smallEtaleTopology
           AddCommGrpCat.{u + 1} (isTerminalEtaleMkId _)).inv.app
           ((smallEtalePullbackAb (X.fromSpecStalk η)).obj G) :=
   rfl
@@ -89,7 +91,7 @@ theorem exists_localSchemeSectionsι_app_eq (G : Sheaf X.smallEtaleTopology AddC
     ∃ (V : X.Opens) (hV : η ∈ V) (x : G.obj.obj (op ((opensToEtale X).obj V))),
       (localSchemeSectionsι η V hV).app G x = y := by
   obtain ⟨V₀, -⟩ := exists_affineOpenNhds_le X η ⊤
-  let e := (Sheaf.ΓNatIsoSheafSections (Spec (X.presheaf.stalk η)).smallEtaleTopology
+  let e := (Sheaf.ΓNatIsoSheafSections (AlgebraicGeometry.Spec (X.presheaf.stalk η)).smallEtaleTopology
     AddCommGrpCat.{u + 1} (isTerminalEtaleMkId _)).app
       ((smallEtalePullbackAb (X.fromSpecStalk η)).obj G)
   obtain ⟨i, x, hx⟩ := (LimitExt.limitSectionsAb_colimit (localAffineEtaleDiagram η V₀)
@@ -107,7 +109,7 @@ theorem exists_map_eq_zero_of_localSchemeSectionsι_app_eq_zero
       G.obj.map ((opensToEtale X).map (homOfLE h)).op x = 0 := by
   obtain ⟨V₀, hV₀⟩ := exists_affineOpenNhds_le X η ⟨V, hV⟩
   have hV₀V : V₀.obj.val ≤ V := hV₀
-  let e := (Sheaf.ΓNatIsoSheafSections (Spec (X.presheaf.stalk η)).smallEtaleTopology
+  let e := (Sheaf.ΓNatIsoSheafSections (AlgebraicGeometry.Spec (X.presheaf.stalk η)).smallEtaleTopology
     AddCommGrpCat.{u + 1} (isTerminalEtaleMkId _)).app
       ((smallEtalePullbackAb (X.fromSpecStalk η)).obj G)
   let x₀ := G.obj.map ((opensToEtale X).map (homOfLE hV₀V)).op x
@@ -134,3 +136,4 @@ theorem exists_map_eq_zero_of_localSchemeSectionsι_app_eq_zero
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

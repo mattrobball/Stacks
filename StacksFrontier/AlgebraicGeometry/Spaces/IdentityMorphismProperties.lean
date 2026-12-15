@@ -22,22 +22,24 @@ An identity morphism of algebraic spaces over `S` is flat and locally of finite 
 * [Stacks Project, Tag 03XP](https://stacks.math.columbia.edu/tag/03XP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An identity morphism of algebraic spaces over `S` is flat. -/
 theorem isFlat_id {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) : IsFlat B S hS (𝟙 X) := by
   obtain ⟨U, a, haSurj, haEtale⟩ := hX.exists_atlas
   refine (holdsOnEveryEtaleChart_iff_surjectiveChart B S hS
-    (@_root_.AlgebraicGeometry.Flat.{u} : MorphismProperty Scheme.{u})
+    (@_root_.AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     Flat.isEtaleLocalOnSourceAndTarget hX hX (𝟙 X)).mpr ?_
   refine ⟨U, U, a, a, 𝟙 U, haEtale, haEtale, haSurj, by simp, ?_⟩
   simp only [CategoryTheory.Functor.map_id]
@@ -48,7 +50,7 @@ theorem isLocallyOfFinitePresentation_id {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Typ
     (hX : IsAlgebraicSpace B S hS X) : IsLocallyOfFinitePresentation B S hS (𝟙 X) := by
   obtain ⟨U, a, haSurj, haEtale⟩ := hX.exists_atlas
   refine (holdsOnEveryEtaleChart_iff_surjectiveChart B S hS
-    (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget hX hX (𝟙 X)).mpr ?_
   refine ⟨U, U, a, a, 𝟙 U, haEtale, haEtale, haSurj, by simp, ?_⟩
   simp only [CategoryTheory.Functor.map_id]
@@ -57,3 +59,4 @@ theorem isLocallyOfFinitePresentation_id {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Typ
 end AlgebraicGeometry.Space
 
 end
+end Stacks

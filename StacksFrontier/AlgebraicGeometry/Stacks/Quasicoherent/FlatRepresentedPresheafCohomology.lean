@@ -46,16 +46,18 @@ of `A` is zero.
 * [Stacks Project, Tag 0775](https://stacks.math.columbia.edu/tag/0775)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Abelian Opposite
 open Stacks.Sites.CoverDescent
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -63,7 +65,7 @@ attribute [-instance]
   Stacks.Cohomology.DerivedLowerShriek.preservesFiniteColimits_abelianRestriction
   Stacks.Cohomology.DerivedLowerShriek.preservesColimits_abelianRestriction
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The presheaves on `𝒳` represented by a flat 1-morphism with faithful underlying functor**:
 `Ψ(Z)` for an algebraic stack `𝒯` and a flat 1-morphism `Z : 𝒯 ⟶ 𝒳` whose functor of underlying
@@ -71,8 +73,8 @@ categories is faithful. -/
 def FlatRepresented (𝒳 : AlgebraicStacks.{u, w} B S hS) (G : 𝒳.val.val.objᵒᵖ ⥤ Type (u + 1)) :
     Prop :=
   ∃ (𝒯 : AlgebraicStacks.{u, w} B S hS) (Z : 𝒯 ⟶ 𝒳),
-    (CatFiberedInGroupoids.homFunctor Z.hom).Faithful ∧ AlgebraicStacks.IsFlat B S hS Z ∧
-      G = componentPresheaf (CatFiberedInGroupoids.homFunctor Z.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor Z.hom).Faithful ∧ AlgebraicStacks.IsFlat B S hS Z ∧
+      G = componentPresheaf (CategoryTheory.CatFiberedInGroupoids.homFunctor Z.hom)
 
 variable (𝒳 : AlgebraicStacks.{u, w} B S hS) {τ : SiteKind}
 
@@ -91,8 +93,8 @@ theorem isClosedUnderRepresentableCovers_flatRepresented (hτ : τ = .etale ∨ 
       (isClosedUnderSitePullback_flatObject 𝒳 hτ)
     IsClosedUnderRepresentableCovers.{u + 1}
       (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ)
-      ((FlatFppf.objectProperty B S hS 𝒳).ι.inheritedTopology
-        (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ))
+      ((CategoryTheory.Functor.inheritedTopology (FlatFppf.objectProperty B S hS 𝒳).ι
+        (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ)))
       (FlatFppf.objectProperty B S hS 𝒳).ι (FlatRepresented 𝒳) := by
   have hcl := isClosedUnderSitePullback_flatObject 𝒳 hτ
   have := isContinuous_ι_associatedTopology_of_isClosedUnderSitePullback B S hS
@@ -103,31 +105,31 @@ theorem isClosedUnderRepresentableCovers_flatRepresented (hτ : τ = .etale ∨ 
     (flatObject B S hS 𝒳.val) hcl
   intro F hF
   obtain ⟨𝒯, Z, hfaith, hflat, rfl⟩ := hF
-  have hz : CatFiberedInGroupoids.homFunctor Z.hom ⋙ 𝒳.val.val.p = 𝒯.val.val.p := Z.hom.hom.w
+  have hz : CategoryTheory.CatFiberedInGroupoids.homFunctor Z.hom ⋙ 𝒳.val.val.p = 𝒯.val.val.p := Z.hom.hom.w
   obtain ⟨D, e, hesm, hesurj⟩ := exists_smooth_surjective_schemeStack.{u, w} B S hS 𝒯
   have : (schemeStack.{u, w} B S hS D).val.val.p.Faithful :=
     inferInstanceAs (Over.forget D).Faithful
-  have hy : flatObject B S hS 𝒳.val ((CatFiberedInGroupoids.homFunctor e.hom ⋙
-      CatFiberedInGroupoids.homFunctor Z.hom).obj (Over.mk (𝟙 D))) :=
+  have hy : flatObject B S hS 𝒳.val ((CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom ⋙
+      CategoryTheory.CatFiberedInGroupoids.homFunctor Z.hom).obj (Over.mk (𝟙 D))) :=
     FlatFppf.flatObject_map B S hS (e ≫ Z)
       (AlgebraicStacks.isFlat_comp B S hS e Z (AlgebraicStacks.isFlat_of_isSmooth B S hS e hesm)
         hflat) ⟨Over.mk (𝟙 D), flatObject_schemeStack_id.{u, w} B S hS D⟩
   let E₀ := componentPresheafIsoOfIsTerminal
-    (CatFiberedInGroupoids.homFunctor e.hom ⋙ CatFiberedInGroupoids.homFunctor Z.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor Z.hom)
     (Over.mkIdTerminal (X := D))
   have := isLocallySurjective_componentPresheafMap_atlas τ hgen
-    (CatFiberedInGroupoids.homFunctor Z.hom) hz e hesm hesurj
-  let t := E₀.inv ≫ componentPresheafMap (CatFiberedInGroupoids.homFunctor Z.hom)
-    (CatFiberedInGroupoids.homFunctor e.hom) ≫ (Iso.refl _).hom
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor Z.hom) hz e hesm hesurj
+  let t := E₀.inv ≫ componentPresheafMap (CategoryTheory.CatFiberedInGroupoids.homFunctor Z.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom) ≫ (Iso.refl _).hom
   have ht : Presheaf.IsLocallySurjective
       (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ) t := inferInstance
   refine ⟨⟨_, hy⟩, t, ht, Presheaf.isLocallySurjective_whisker
-    ((FlatFppf.objectProperty B S hS 𝒳).ι.inheritedTopology
-      (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ))
+    ((CategoryTheory.Functor.inheritedTopology (FlatFppf.objectProperty B S hS 𝒳).ι
+      (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ)))
     (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ) (FlatFppf.objectProperty B S hS 𝒳).ι t,
     fun r => ?_⟩
   obtain ⟨E, -⟩ := exists_tuplePresheaf_iso_cechTower
-    (CatFiberedInGroupoids.homFunctor Z.hom) hz e (r + 1)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor Z.hom) hz e (r + 1)
   refine ⟨_, ⟨(cechTower B S hS e (r + 1)).1, (cechTower B S hS e (r + 1)).2 ≫ Z, ?_, ?_, rfl⟩,
     ⟨tuplePresheafCompIso E₀.symm _ (Iso.refl _) (r + 1) ≪≫ E⟩⟩
   · have := faithful_cechTower e (r + 1)
@@ -151,7 +153,7 @@ theorem ext_freeAbelianSheaf_eq_zero_of_flatRepresented (hτ : τ = .etale ∨ �
     (A : Sheaf (associatedTopology B S hS 𝒳.val.val.p (B.baseTopology τ)) AddCommGrpCat.{u + 1})
     (hA : ∀ x : 𝒳.val.val.obj, flatObject B S hS 𝒳.val x → Subsingleton (A.obj.obj (op x)))
     (n : ℕ)
-    (e : Ext.{u + 1} ((Presheaf.freeAbelianSheaf.{u + 1}
+    (e : Abelian.Ext.{u + 1} ((CategoryTheory.Presheaf.freeAbelianSheaf.{u + 1}
       (associatedTopology B S hS 𝒳.val.val.p (B.baseTopology τ))).obj G) A n) :
     e = 0 := by
   have hcl := isClosedUnderSitePullback_flatObject 𝒳 hτ
@@ -199,7 +201,7 @@ theorem ext_freeAbelianSheaf_eq_zero_of_flatRepresented (hτ : τ = .etale ∨ �
       Functor.isZero _ fun x => @AddCommGrpCat.isZero_of_subsingleton _ (hA _ x.unop.property)
     exact (IsZero.iff_id_eq_zero _).2 (Sheaf.hom_ext (hz'.eq_of_src _ _))
   exact (AddCommGrpCat.subsingleton_of_isZero ((iso.app A).isZero_iff.2
-    (Functor.map_isZero (extFunctorObj ((Presheaf.freeAbelianSheaf.{u + 1}
+    (Functor.map_isZero (extFunctorObj ((CategoryTheory.Presheaf.freeAbelianSheaf.{u + 1}
       (subsiteTopology B S hS 𝒳.val.val.p (B.baseTopology τ)
         (FlatFppf.objectProperty B S hS 𝒳))).obj
           ((FlatFppf.objectProperty B S hS 𝒳).ι.op ⋙ G)) n) hz))).elim e 0
@@ -207,3 +209,4 @@ theorem ext_freeAbelianSheaf_eq_zero_of_flatRepresented (hτ : τ = .etale ∨ �
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -64,9 +64,10 @@ of Stacks 0DJ8 is Stacks 0DJA (1),
 * [Stacks Project, Tag 0DJA](https://stacks.math.columbia.edu/tag/0DJA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Stacks.Cohomology.DerivedBaseChangeComparison
   (baseChangeTensorComparison baseChangeSheafHomComparison)
@@ -78,12 +79,13 @@ open Stacks.SheafOfModules (derivedSheafHom)
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 attribute [local implicit_reducible] structureSheafRing
 
-variable {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
   (w : g' ≫ f = f' ≫ g) (E K : DerivedCategory X.Modules) (K' : DerivedCategory X'.Modules)
   (φ : (derivedPullback g'.toLRSHom.toShHom).obj K ⟶ K')
 
@@ -162,8 +164,8 @@ theorem isIso_baseChangeCohomologyMap_baseChangeTensorComparison (hφ : IsIso φ
   intro x' n
   rw [baseChangeCohomologyMap_baseChangeTensorComparison f g f' g' w E K K' φ x' n]
   exact IsIso.comp_isIso' (hE x' n)
-    (Functor.isIso_map_of_isIso _ _
-      (Functor.isIso_map_of_isIso _ _ (Functor.isIso_map_of_isIso _ _ hφ)))
+    (CategoryTheory.Functor.isIso_map_of_isIso _ _
+      (CategoryTheory.Functor.isIso_map_of_isIso _ _ (CategoryTheory.Functor.isIso_map_of_isIso _ _ hφ)))
 
 /-- **Transport of the pointwise condition along an invertible `φ`, for a derived internal
 hom.** For an invertible `φ` the pointwise base-change map of Stacks 0DJ7 at
@@ -186,9 +188,10 @@ theorem isIso_baseChangeCohomologyMap_baseChangeSheafHomComparison (hφ : IsIso 
   intro x' n
   rw [baseChangeCohomologyMap_baseChangeSheafHomComparison f g f' g' w E K K' φ x' n]
   exact IsIso.comp_isIso' (hE x' n)
-    (Functor.isIso_map_of_isIso _ _
-      (Functor.isIso_map_of_isIso _ _ (Functor.isIso_map_of_isIso _ _ hφ)))
+    (CategoryTheory.Functor.isIso_map_of_isIso _ _
+      (CategoryTheory.Functor.isIso_map_of_isIso _ _ (CategoryTheory.Functor.isIso_map_of_isIso _ _ hφ)))
 
 end AlgebraicGeometry
 
 end
+end Stacks

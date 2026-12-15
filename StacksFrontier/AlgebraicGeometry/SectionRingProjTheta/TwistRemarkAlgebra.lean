@@ -846,7 +846,7 @@ noncomputable def unitIdent (N : C) {e k : ℕ} (β : natTensorPow L e ≅ twist
     twistModule (twistPow N L k) L →ₗ[sectionRing L] sectionRing L :=
   (unitShiftLinearMap L e).comp (Stacks.TwistedSections.twistModuleLinearMap β.inv)
 
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading) in
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading) in
 /-- **The left leg is graded**, from the shift by `-k` to the twist `S(n)`, when `e = n + k`. -/
 theorem unitIdent_mem (N : C) {e k : ℕ} (β : natTensorPow L e ≅ twistPow N L k) {n : ℤ}
     (he : (e : ℤ) = n + k) (i : ℤ) (x : twistModule (twistPow N L k) L)
@@ -890,7 +890,7 @@ theorem unitIdent_injective (N : C) {e k : ℕ} (β : natTensorPow L e ≅ twist
       simpa [twistSectionsMap, ← Stacks.TwistedSections.twistPowMap_comp] using this
     rw [ht, map_zero]
 
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading) in
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading) in
 /-- When `e = n + k` and `k ≤ i`, every element of degree `i + n` of the section ring is the image
 under `unitIdent N β` of an element of degree `i` of the shifted grading. -/
 theorem unitIdent_surjective (N : C) {e k : ℕ} (β : natTensorPow L e ≅ twistPow N L k) {n : ℤ}
@@ -914,7 +914,7 @@ theorem unitIdent_surjective (N : C) {e k : ℕ} (β : natTensorPow L e ≅ twis
     congr 1
     simp [twistSectionsMap, ← Stacks.TwistedSections.twistPowMap_comp]
 
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading) in
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading) in
 /-- **`Γ_*(X, 𝓛, 𝓛^{⊗ n}) ⟶ S(n)` is graded.** -/
 theorem unitShiftLinearMap_mem (n : ℕ) (i : ℤ) (x : twistModule (natTensorPow L n) L)
     (hx : x ∈ moduleGrading (natTensorPow L n) L i) :
@@ -947,7 +947,7 @@ theorem unitShiftLinearMap_injective (n : ℕ) (i : ℤ) (x : twistModule (natTe
       simpa using this
     rw [ht, map_zero]
 
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading) in
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading) in
 /-- For `0 ≤ i`, every element of degree `i + n` of the section ring is the image under
 `unitShiftLinearMap L n` of an element of degree `i`. -/
 theorem unitShiftLinearMap_surjective (n : ℕ) (i : ℤ) (hi : 0 ≤ i) (y : sectionRing L)

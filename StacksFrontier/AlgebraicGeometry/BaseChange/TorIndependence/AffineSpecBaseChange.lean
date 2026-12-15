@@ -29,7 +29,7 @@ degreewise extension of scalars along `R → R'` is invertible at `M` viewed ove
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry
-open RingedSpaceModuleAdjunction Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 namespace Stacks.Cohomology.DerivedBaseChange
 
@@ -108,10 +108,10 @@ theorem isIso_derivedBaseChangeMap_specMap {R A R' A' : CommRingCat.{u}} {a : R 
         (ComplexShape.up ℤ)).obj M))) :
     IsIso (derivedBaseChangeMap (Spec.map c).toLRSHom.toShHom (Spec.map d).toLRSHom.toShHom
       (Spec.map a).toLRSHom.toShHom (Spec.map b).toLRSHom.toShHom
-      (comp_toShHom_of_comm (isPullback_specMap h).w)
+      (AlgebraicGeometry.comp_toShHom_of_comm (isPullback_specMap h).w)
       (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
         (((tilde.functor A).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)))) := by
-  have e := (NatIso.mapHomologicalComplex (asIso (pushforwardTildeNatTrans R A a))
+  have e := (NatIso.mapHomologicalComplex (asIso (AlgebraicGeometry.pushforwardTildeNatTrans R A a))
     (ComplexShape.up ℤ)).app M
   have h₀ := isIso_derivedPullbackComparison_tilde b _ hcmp
   have h₃ := (NatTrans.isIso_app_iff_of_iso
@@ -151,7 +151,7 @@ theorem isIso_derivedBaseChangeMap_specMap_of_torIndependent {R A R' A' : CommRi
     (hE : ∀ n : ℤ, ((DerivedCategory.homologyFunctor (Spec A).Modules n).obj E).IsQuasicoherent) :
     IsIso (derivedBaseChangeMap (Spec.map c).toLRSHom.toShHom (Spec.map d).toLRSHom.toShHom
       (Spec.map a).toLRSHom.toShHom (Spec.map b).toLRSHom.toShHom
-      (comp_toShHom_of_comm (isPullback_specMap h).w) E) := by
+      (AlgebraicGeometry.comp_toShHom_of_comm (isPullback_specMap h).w) E) := by
   obtain ⟨M, ⟨e⟩⟩ := AlgebraicGeometry.StandardModel.exists_iso_mapDerivedCategory A E hE
   obtain ⟨Q, hQ, ⟨e'⟩⟩ := CochainComplex.KFlat.exists_kFlat_representative.{u, u} M
   let C := ((tilde.functor A).mapHomologicalComplex (ComplexShape.up ℤ)).obj Q

@@ -132,6 +132,7 @@ clause of any of the tags cited here.
 * [Stacks Project, Tag 077V](https://stacks.math.columbia.edu/tag/077V)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
@@ -139,15 +140,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry.Space.SmallEtale
+open _root_.Stacks.AlgebraicGeometry.Space.SmallEtale
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-! ### Local smallness of the modules at the universe of the schemes -/
@@ -187,15 +189,15 @@ supplied by `SmallEtale.isQuasicoherentOnSite_iff_isCartesianOnAffineCharts_of_e
 cohomological input occurs: sections of sheaves of modules are left exact, which is exactly what a
 kernel needs. -/
 theorem isQuasicoherentOnSite_kernel_of_essSurj {M N : Modules.{u, u} B S hS F hF}
-    [M.IsQuasicoherentOnSite] [N.IsQuasicoherentOnSite] (φ : M ⟶ N)
-    (hEss : ∀ Y : SmallEtale B S hS F, IsAffine (chartScheme Y) →
-      ∀ P : SheafOfModules.{u} (sliceRingSheaf B S hS F hF Y), P.IsQuasicoherentOnSite →
+    [(SheafOfModules.IsQuasicoherentOnSite M)] [(SheafOfModules.IsQuasicoherentOnSite N)] (φ : M ⟶ N)
+    (hEss : ∀ Y : SmallEtale B S hS F, AlgebraicGeometry.IsAffine (chartScheme Y) →
+      ∀ P : SheafOfModules.{u} (sliceRingSheaf B S hS F hF Y), (SheafOfModules.IsQuasicoherentOnSite P) →
         ∃ (M₀ : (chartScheme Y).Modules) (_ : M₀.IsQuasicoherent)
           (hM₀ : Presheaf.IsSheaf ((topology B S hS F).over Y)
             (Stacks.Sites.associatedPresheaf (chartScheme Y) M₀
               (sliceToOver B S hS F Y))),
           Nonempty (P ≅ sliceAssociatedModule B S hS F hF Y M₀ hM₀)) :
-    (kernel φ).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (kernel φ)) :=
   isQuasicoherentOnSite_kernel_of_isCartesian B S hS F hF φ
     (isQuasicoherentOnSite_iff_isCartesianOnAffineCharts_of_essSurj B S hS F hF hEss)
 
@@ -211,8 +213,8 @@ the kernel counterpart of
 `AlgebraicGeometry.Space.isClosedUnderCokernels_quasicoherentSheaves_of_essSurj_of_h03DW`, and
 unlike it needs no instance of Stacks 03DW. -/
 theorem isClosedUnderKernels_quasicoherentSheaves_of_essSurj
-    (hEss : ∀ Y : SmallEtale B S hS F, IsAffine (chartScheme Y) →
-      ∀ P : SheafOfModules.{u} (sliceRingSheaf B S hS F hF Y), P.IsQuasicoherentOnSite →
+    (hEss : ∀ Y : SmallEtale B S hS F, AlgebraicGeometry.IsAffine (chartScheme Y) →
+      ∀ P : SheafOfModules.{u} (sliceRingSheaf B S hS F hF Y), (SheafOfModules.IsQuasicoherentOnSite P) →
         ∃ (M₀ : (chartScheme Y).Modules) (_ : M₀.IsQuasicoherent)
           (hM₀ : Presheaf.IsSheaf ((topology B S hS F).over Y)
             (Stacks.Sites.associatedPresheaf (chartScheme Y) M₀
@@ -239,16 +241,16 @@ This is `AlgebraicGeometry.Space.isQuasicoherentOnSite_of_isColimit_cofan_of_h03
 `h03DX` supplied from `hEss`; the geometric content is
 `AlgebraicGeometry.Space.isCartesianOnAffineCharts_coproduct`, which is unconditional. -/
 theorem isQuasicoherentOnSite_of_isColimit_cofan_of_essSurj
-    (hEss : ∀ Y : SmallEtale B S hS F, IsAffine (chartScheme Y) →
-      ∀ P : SheafOfModules.{u} (sliceRingSheaf B S hS F hF Y), P.IsQuasicoherentOnSite →
+    (hEss : ∀ Y : SmallEtale B S hS F, AlgebraicGeometry.IsAffine (chartScheme Y) →
+      ∀ P : SheafOfModules.{u} (sliceRingSheaf B S hS F hF Y), (SheafOfModules.IsQuasicoherentOnSite P) →
         ∃ (M₀ : (chartScheme Y).Modules) (_ : M₀.IsQuasicoherent)
           (hM₀ : Presheaf.IsSheaf ((topology B S hS F).over Y)
             (Stacks.Sites.associatedPresheaf (chartScheme Y) M₀
               (sliceToOver B S hS F Y))),
           Nonempty (P ≅ sliceAssociatedModule B S hS F hF Y M₀ hM₀))
     {ι : Type w} {G : ι → Modules.{u, u} B S hS F hF} (c : Cofan G) (hc : IsColimit c)
-    (hG : ∀ i, (G i).IsQuasicoherentOnSite) :
-    c.pt.IsQuasicoherentOnSite :=
+    (hG : ∀ i, (SheafOfModules.IsQuasicoherentOnSite (G i))) :
+    (SheafOfModules.IsQuasicoherentOnSite c.pt) :=
   isQuasicoherentOnSite_of_isColimit_cofan_of_h03DX B S hS F hF
     (isQuasicoherentOnSite_iff_isCartesianOnAffineCharts_of_essSurj B S hS F hF hEss) c hc hG
 
@@ -262,16 +264,16 @@ synthesized, exactly as in
 `AlgebraicGeometry.Space.isQuasicoherentOnSite_sigma_of_h03DX`, so no universe bound on the index
 type is written into the statement. -/
 theorem isQuasicoherentOnSite_sigma_of_essSurj
-    (hEss : ∀ Y : SmallEtale B S hS F, IsAffine (chartScheme Y) →
-      ∀ P : SheafOfModules.{u} (sliceRingSheaf B S hS F hF Y), P.IsQuasicoherentOnSite →
+    (hEss : ∀ Y : SmallEtale B S hS F, AlgebraicGeometry.IsAffine (chartScheme Y) →
+      ∀ P : SheafOfModules.{u} (sliceRingSheaf B S hS F hF Y), (SheafOfModules.IsQuasicoherentOnSite P) →
         ∃ (M₀ : (chartScheme Y).Modules) (_ : M₀.IsQuasicoherent)
           (hM₀ : Presheaf.IsSheaf ((topology B S hS F).over Y)
             (Stacks.Sites.associatedPresheaf (chartScheme Y) M₀
               (sliceToOver B S hS F Y))),
           Nonempty (P ≅ sliceAssociatedModule B S hS F hF Y M₀ hM₀))
     {ι : Type w} (G : ι → Modules.{u, u} B S hS F hF) [HasCoproduct G]
-    (hG : ∀ i, (G i).IsQuasicoherentOnSite) :
-    (∐ G).IsQuasicoherentOnSite :=
+    (hG : ∀ i, (SheafOfModules.IsQuasicoherentOnSite (G i))) :
+    (SheafOfModules.IsQuasicoherentOnSite (∐ G)) :=
   isQuasicoherentOnSite_sigma_of_h03DX B S hS F hF
     (isQuasicoherentOnSite_iff_isCartesianOnAffineCharts_of_essSurj B S hS F hF hEss) G hG
 
@@ -298,8 +300,8 @@ theorem quasicoherentSheaves_isGrothendieckAbelian_of_essSurj_of_h03DW
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS F hF).O))).IsClosedUnderCokernels]
     [HasSeparator (QuasicoherentSheaves.{u, u} B S hS F hF)]
-    (hEss : ∀ Y : SmallEtale B S hS F, IsAffine (chartScheme Y) →
-      ∀ P : SheafOfModules.{u} (sliceRingSheaf B S hS F hF Y), P.IsQuasicoherentOnSite →
+    (hEss : ∀ Y : SmallEtale B S hS F, AlgebraicGeometry.IsAffine (chartScheme Y) →
+      ∀ P : SheafOfModules.{u} (sliceRingSheaf B S hS F hF Y), (SheafOfModules.IsQuasicoherentOnSite P) →
         ∃ (M₀ : (chartScheme Y).Modules) (_ : M₀.IsQuasicoherent)
           (hM₀ : Presheaf.IsSheaf ((topology B S hS F).over Y)
             (Stacks.Sites.associatedPresheaf (chartScheme Y) M₀
@@ -307,7 +309,7 @@ theorem quasicoherentSheaves_isGrothendieckAbelian_of_essSurj_of_h03DW
           Nonempty (P ≅ sliceAssociatedModule B S hS F hF Y M₀ hM₀))
     (h03DW : ∀ {P Q : Modules.{u, u} B S hS F hF} (q : P ⟶ Q), Epi q →
       IsCartesianOnAffineCharts (kernel q) → ∀ W : SmallEtale B S hS F,
-        IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
           Function.Surjective (q.val.app (op W))) :
     IsGrothendieckAbelian.{u} (QuasicoherentSheaves.{u, u} B S hS F hF) :=
   have := locallySmall_modules_smallEtale B S hS F hF
@@ -318,3 +320,4 @@ theorem quasicoherentSheaves_isGrothendieckAbelian_of_essSurj_of_h03DW
 end AlgebraicGeometry.Space
 
 end
+end Stacks

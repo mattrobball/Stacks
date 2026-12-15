@@ -116,13 +116,14 @@ equates the two depths.  This is the same pair of lemmas, used in the same way, 
 * [Stacks Project, Tag 0A80](https://stacks.math.columbia.edu/tag/0A80)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.CoherentOpenPushforward (isCoherent_pushforward_of_forall_affineOpen)
 open Stacks.AlgebraicGeometry.FaltingsPushforward
   (isCoherent_pushforward_of_depth_immediate_isoSpec)
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -137,32 +138,33 @@ length two. -/
 public theorem two_le_topCodim_closureSingleton_of_not_isImmediateSpecialization
     {Z : Type*} [TopologicalSpace Z] [T0Space Z] {x z : Z} (hxz : x ⤳ z) (hne : x ≠ z)
     (himm : ¬ TopologicalSpace.IsImmediateSpecialization x z) :
-    2 ≤ topCodim (IrreducibleCloseds.closureSingleton z)
-      (IrreducibleCloseds.closureSingleton x) := by
+    2 ≤ topCodim (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton z)
+      (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton x) := by
   have hall : ¬ ∀ w : Z, x ⤳ w → w ⤳ z → w = x ∨ w = z := fun h => himm ⟨hxz, hne, h⟩
   push Not at hall
   obtain ⟨w, hxw, hwz, hwx, hwz'⟩ := hall
-  have h1 : IrreducibleCloseds.closureSingleton z < IrreducibleCloseds.closureSingleton w :=
+  have h1 : Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton z < Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton w :=
     Topology.closureSingleton_lt_of_specializes_injective id continuous_id
       (fun _ _ _ h => h) hwz hwz'
-  have h2 : IrreducibleCloseds.closureSingleton w < IrreducibleCloseds.closureSingleton x :=
+  have h2 : Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton w < Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton x :=
     Topology.closureSingleton_lt_of_specializes_injective id continuous_id
       (fun _ _ _ h => h) hxw (fun h => hwx h.symm)
   let p : LTSeries (IrreducibleCloseds Z) :=
     { length := 2
-      toFun := ![IrreducibleCloseds.closureSingleton z, IrreducibleCloseds.closureSingleton w,
-        IrreducibleCloseds.closureSingleton x]
+      toFun := ![Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton z, Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton w,
+        Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton x]
       step := by
         intro i
         match i with
         | ⟨0, _⟩ => exact h1
         | ⟨1, _⟩ => exact h2 }
-  simpa [p] using length_le_topCodim (IrreducibleCloseds.closureSingleton z)
-    (IrreducibleCloseds.closureSingleton x) p rfl rfl
+  simpa [p] using length_le_topCodim (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton z)
+    (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton x) p rfl rfl
 
 end IrreducibleClosedsCodim
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Universal catenarity from the affine-local dualizing hypothesis -/
 
@@ -171,11 +173,11 @@ catenarity of a locally Noetherian scheme is universal catenarity of the ring of
 every affine open (`AlgebraicGeometry.Scheme.isUniversallyCatenary_iff_forall_affineOpens`), and
 a Noetherian ring with a dualizing complex is universally catenary, which is
 [Stacks, Tag 0A80]. -/
-public theorem isUniversallyCatenary_of_locallyHasDualizingComplex (X : Scheme.{u})
-    [IsLocallyNoetherian X] (h : LocallyHasDualizingComplex X) :
+public theorem isUniversallyCatenary_of_locallyHasDualizingComplex (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsLocallyNoetherian X] (h : LocallyHasDualizingComplex X) :
     Scheme.IsUniversallyCatenary X := by
   refine (Scheme.isUniversallyCatenary_iff_forall_affineOpens X).mpr fun U => ?_
-  have _ : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian U
+  have _ : IsNoetherianRing Γ(X, U) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
   obtain ⟨omega, homega⟩ := h U
   exact Dualizing.isUniversallyCatenary_of_isDualizingComplex homega
 
@@ -197,19 +199,19 @@ which [Stacks, Tag 0A7K] produces the transported complex and in which
 the ring-level consumers too, such as
 `Dualizing.isUniversallyCatenary_of_isDualizingComplex`. -/
 public theorem locallyHasDualizingComplex_of_locallyOfFiniteType {A : Type u} [CommRing A]
-    [IsNoetherianRing A] {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (f : X ⟶ Spec (CommRingCat.of A)) [LocallyOfFiniteType f]
+    [IsNoetherianRing A] {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
+    (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)) [AlgebraicGeometry.LocallyOfFiniteType f]
     (K : DerivedCategory (ModuleCat.{u} A)) (hK : Dualizing.IsDualizingComplex K) :
     LocallyHasDualizingComplex X := by
   intro U
-  let _ : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
+  let _ : IsNoetherianRing Γ(X, U.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
   have hle : U.val ≤ f ⁻¹ᵁ ⊤ := le_top
   let φ : A →+* Γ(X, U.val) :=
-    ((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ f.appLE ⊤ U.val hle).hom
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ f.appLE ⊤ U.val hle).hom
   have hφ : φ.FiniteType :=
-    (f.finiteType_appLE (isAffineOpen_top _) U.property hle).comp
+    (f.finiteType_appLE (AlgebraicGeometry.isAffineOpen_top _) U.property hle).comp
       (RingHom.FiniteType.of_surjective _
-        (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (CommRingCat.of A)).inv).2)
+        (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv).2)
   let _ : Algebra A Γ(X, U.val) := φ.toAlgebra
   have hfin : Algebra.FiniteType A Γ(X, U.val) := hφ
   obtain ⟨_, L, hL⟩ := Dualizing.exists_isDualizingComplex_of_isEssentiallyOfFiniteType
@@ -236,20 +238,20 @@ applies there.  Its depth hypothesis is the given one read inside `V`: the depth
 `TopologicalSpace.IsImmediateSpecialization.map_of_isOpenEmbedding` at the open embedding
 `V.ι`. -/
 @[sga "2 VIII 2.1" "special case", sga "2 VIII 2.3" "(ii) ⇒ (iv)"]
-public theorem isCoherent_pushforward_of_locallyHasDualizingComplex {U X : Scheme.{u}}
-    [IsLocallyNoetherian X] (j : U ⟶ X) [IsOpenImmersion j]
-    (hdual : LocallyHasDualizingComplex X) (G : U.Modules) [G.IsCoherent]
+public theorem isCoherent_pushforward_of_locallyHasDualizingComplex {U X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j]
+    (hdual : LocallyHasDualizingComplex X) (G : U.Modules) [(Root.SheafOfModules.IsCoherent G)]
     (hdepth : ∀ (x : U) (z : X), z ∉ Set.range j.base →
       TopologicalSpace.IsImmediateSpecialization (j.base x) z →
       (1 : ℕ∞) ≤ Module.depth (U.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (U.presheaf.stalk x)) (G.presheaf.stalk x)) :
-    ((Scheme.Modules.pushforward j).obj G).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward j).obj G)) := by
   refine isCoherent_pushforward_of_forall_affineOpen j G fun V hV => ?_
-  let _ : IsNoetherianRing Γ(X, V) := IsLocallyNoetherian.component_noetherian ⟨V, hV⟩
+  let _ : IsNoetherianRing Γ(X, V) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨V, hV⟩
   obtain ⟨omega, homega⟩ := hdual ⟨V, hV⟩
-  have hVN : IsLocallyNoetherian V.toScheme := isLocallyNoetherian_of_isOpenImmersion V.ι
-  have hUN : IsLocallyNoetherian U := isLocallyNoetherian_of_isOpenImmersion j
-  have : (G.restrict (j ⁻¹ᵁ V).ι).IsCoherent :=
+  have hVN : AlgebraicGeometry.IsLocallyNoetherian V.toScheme := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion V.ι
+  have hUN : AlgebraicGeometry.IsLocallyNoetherian U := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion j
+  have : (Root.SheafOfModules.IsCoherent (G.restrict (j ⁻¹ᵁ V).ι)) :=
     Stacks.Algebraization.isCoherent_restrict_of_isOpenImmersion (j ⁻¹ᵁ V).ι G
   refine isCoherent_pushforward_of_depth_immediate_isoSpec (j ∣_ V) hV.isoSpec omega homega
     (G.restrict (j ⁻¹ᵁ V).ι) ?_
@@ -259,31 +261,31 @@ public theorem isCoherent_pushforward_of_locallyHasDualizingComplex {U X : Schem
     (fun hmem => hz ((mem_range_morphismRestrict_iff j V z).mpr hmem)) ?_
   have hmap := himm.map_of_isOpenEmbedding (f := V.ι.base) V.ι.isOpenEmbedding
   have heq : V.ι.base ((j ∣_ V).base x) = j.base ((j ⁻¹ᵁ V).ι.base x) :=
-    morphismRestrict_base_coe j V x
+    AlgebraicGeometry.morphismRestrict_base_coe j V x
   rwa [heq] at hmap
 
 /-! ### Coherence of the single pushforward -/
 
 /-- A point of the open `V` whose complement is `T` is not in `T`. -/
-private theorem image_notMem_of_hV {X : Scheme.{u}} {T : Set X} {V : X.Opens}
+private theorem image_notMem_of_hV {X : AlgebraicGeometry.Scheme.{u}} {T : Set X} {V : X.Opens}
     (hV : (V : Set X) = Tᶜ) (x : V) : V.ι.base x ∉ T := by
   rw [← Set.mem_compl_iff, ← hV]
   exact x.property
 
 /-- A point outside the range of `V.ι`, where `V` has complement `T`, lies in `T`. -/
-private theorem mem_of_notMem_range_ι {X : Scheme.{u}} {T : Set X} {V : X.Opens}
+private theorem mem_of_notMem_range_ι {X : AlgebraicGeometry.Scheme.{u}} {T : Set X} {V : X.Opens}
     (hV : (V : Set X) = Tᶜ) {z : X} (hz : z ∉ Set.range V.ι.base) : z ∈ T := by
   have hz' : z ∉ (V : Set X) := by
-    rw [← Scheme.Opens.opensRange_ι V]
+    rw [← AlgebraicGeometry.Scheme.Opens.opensRange_ι V]
     exact hz
   rw [hV] at hz'
   exact not_not.mp hz'
 
 /-- The restriction of the depth-one quotient to an open is coherent. -/
-private theorem isCoherent_restrict_depthOneQuotient (X : Scheme.{u}) [IsNoetherian X]
+private theorem isCoherent_restrict_depthOneQuotient (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (T : Set X) (hT : StableUnderSpecialization T) (V : X.Opens) (F : X.Modules)
-    [F.IsCoherent] : ((depthOneQuotient X T hT F).restrict V.ι).IsCoherent := by
-  have : (depthOneQuotient X T hT F).IsCoherent := (depthOneQuotient_spec X T hT F).1
+    [(Root.SheafOfModules.IsCoherent F)] : (Root.SheafOfModules.IsCoherent ((depthOneQuotient X T hT F).restrict V.ι)) := by
+  have : (Root.SheafOfModules.IsCoherent (depthOneQuotient X T hT F)) := (depthOneQuotient_spec X T hT F).1
   exact Stacks.Algebraization.isCoherent_restrict_of_isOpenImmersion V.ι _
 
 /-- **The pushforward of the depth-one quotient from the complement of a closed subset is
@@ -298,15 +300,15 @@ point `z` lies in `T`, where the hypothesis bounds the depth of the stalk of `F`
 `F'` at `x` is the stalk of `F` there, `AlgebraicGeometry.depthOneQuotient_spec` making
 `F ⟶ F'` a stalk isomorphism away from `T`. -/
 public theorem isCoherent_pushforward_restrict_depthOneQuotient
-    (X : Scheme.{u}) [IsNoetherian X] (T : Set X) (hT : StableUnderSpecialization T)
-    (V : X.Opens) (hV : (V : Set X) = Tᶜ) (F : X.Modules) [F.IsCoherent]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (T : Set X) (hT : StableUnderSpecialization T)
+    (V : X.Opens) (hV : (V : Set X) = Tᶜ) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hdual : LocallyHasDualizingComplex X)
     (hdepth : ∀ x z : X, x ∉ T → z ∈ T → TopologicalSpace.IsImmediateSpecialization x z →
       (1 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
         (TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf x)) :
-    ((Scheme.Modules.pushforward V.ι).obj
-      ((depthOneQuotient X T hT F).restrict V.ι)).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward V.ι).obj
+      ((depthOneQuotient X T hT F).restrict V.ι))) := by
   have := isCoherent_restrict_depthOneQuotient X T hT V F
   refine isCoherent_pushforward_of_locallyHasDualizingComplex V.ι hdual _ ?_
   intro x z hz himm
@@ -337,19 +339,19 @@ specialization `z ∈ T` of `x` is not immediate and
 bounds the codimension, which is the dimension of `𝒪_{closure {x}, z}` by
 `AlgebraicGeometry.ringKrullDim_stalk_vanishingIdeal_closure_eq_topCodim`. -/
 public theorem isCoherent_pushforward_restrict_depthOneQuotient_of_formalFibres
-    (X : Scheme.{u}) [IsNoetherian X] (T : Set X) (hT : StableUnderSpecialization T)
-    (V : X.Opens) (hV : (V : Set X) = Tᶜ) (F : X.Modules) [F.IsCoherent]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (T : Set X) (hT : StableUnderSpecialization T)
+    (V : X.Opens) (hV : (V : Set X) = Tᶜ) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hX : Scheme.IsUniversallyCatenary X)
     (hFibres : ∀ z : X, z ∈ T → ∀ q : PrimeSpectrum (X.presheaf.stalk z),
       HasSerreCondition
-        (X.completedLocalRing z ⊗[X.presheaf.stalk z] q.asIdeal.ResidueField) 1)
+        ((AlgebraicGeometry.Scheme.completedLocalRing X z) ⊗[X.presheaf.stalk z] q.asIdeal.ResidueField) 1)
     (hdepth : ∀ x z : X, x ∉ T → z ∈ T → TopologicalSpace.IsImmediateSpecialization x z →
       (1 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
         (TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf x)) :
-    ((Scheme.Modules.pushforward V.ι).obj
-      ((depthOneQuotient X T hT F).restrict V.ι)).IsCoherent := by
-  have : ((depthOneQuotient X T hT F).restrict V.ι).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward V.ι).obj
+      ((depthOneQuotient X T hT F).restrict V.ι))) := by
+  have : (Root.SheafOfModules.IsCoherent ((depthOneQuotient X T hT F).restrict V.ι)) :=
     isCoherent_restrict_depthOneQuotient X T hT V F
   refine (isCoherent_pushforward_iff_two_le_ringKrullDim_stalk_pointClosure V.ι hX
     (fun z hz => hFibres z (mem_of_notMem_range_ι hV hz))).mpr ?_
@@ -362,20 +364,20 @@ public theorem isCoherent_pushforward_restrict_depthOneQuotient_of_formalFibres
     (Stacks.Algebraization.isAssociatedPoint_iff_of_isIso_stalkFunctor_map
       (toDepthOneQuotient X T hT F)
       (V.ι.base x) ((depthOneQuotient_spec X T hT F).2.2.1 (V.ι.base x) hz0T)).mpr hA'
-  have hzT : (Scheme.IdealSheafData.vanishingIdeal
+  have hzT : (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({V.ι.base x} : Set X))).subschemeι.base y ∈ T := mem_of_notMem_range_ι hV hy
-  have hzcl : (Scheme.IdealSheafData.vanishingIdeal
+  have hzcl : (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({V.ι.base x} : Set X))).subschemeι.base y ∈
         closure ({V.ι.base x} : Set X) := by
     rw [← range_subschemeι_vanishingIdeal_closure (V.ι.base x)]
     exact ⟨y, rfl⟩
-  have hspec : V.ι.base x ⤳ (Scheme.IdealSheafData.vanishingIdeal
+  have hspec : V.ι.base x ⤳ (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({V.ι.base x} : Set X))).subschemeι.base y :=
     specializes_iff_mem_closure.mpr hzcl
-  have hne : V.ι.base x ≠ (Scheme.IdealSheafData.vanishingIdeal
+  have hne : V.ι.base x ≠ (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({V.ι.base x} : Set X))).subschemeι.base y := fun h => hz0T (h ▸ hzT)
   have himm : ¬ TopologicalSpace.IsImmediateSpecialization (V.ι.base x)
-      ((Scheme.IdealSheafData.vanishingIdeal
+      ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure ({V.ι.base x} : Set X))).subschemeι.base y) := by
     intro h
     exact Stacks.Divisors.notMem_associatedPoints_of_one_le_depth F (V.ι.base x)
@@ -399,8 +401,8 @@ No hypothesis about extensions or colimits is left: the module is the single pus
 `isCoherent_pushforward_restrict_depthOneQuotient`.  The two
 hypotheses are the source's, and both are necessary.  See the module documentation. -/
 public theorem exists_isDepthTwoExtension_of_locallyHasDualizingComplex
-    (X : Scheme.{u}) [IsNoetherian X] (T : Set X) (V : X.Opens) (hV : (V : Set X) = Tᶜ)
-    (F : X.Modules) [F.IsCoherent]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (T : Set X) (V : X.Opens) (hV : (V : Set X) = Tᶜ)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hdual : LocallyHasDualizingComplex X)
     (hdepth : ∀ x z : X, x ∉ T → z ∈ T → TopologicalSpace.IsImmediateSpecialization x z →
       (1 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
@@ -410,18 +412,19 @@ public theorem exists_isDepthTwoExtension_of_locallyHasDualizingComplex
   have hTclosed : IsClosed T := isOpen_compl_iff.mp (hV ▸ V.isOpen)
   have := isCoherent_pushforward_restrict_depthOneQuotient X T
     hTclosed.stableUnderSpecialization V hV F hdual hdepth
-  have e : (Scheme.Modules.pushforward V.ι).obj
+  have e : (AlgebraicGeometry.Scheme.Modules.pushforward V.ι).obj
         ((depthOneQuotient X T hTclosed.stableUnderSpecialization F).restrict V.ι) ≅
-      (Scheme.Modules.pushforward V.ι).obj ((Scheme.Modules.pullback V.ι).obj
+      (AlgebraicGeometry.Scheme.Modules.pushforward V.ι).obj ((AlgebraicGeometry.Scheme.Modules.pullback V.ι).obj
         (depthOneQuotient X T hTclosed.stableUnderSpecialization F)) :=
-    (Scheme.Modules.pushforward V.ι).mapIso
-      ((Scheme.Modules.restrictFunctorIsoPullback V.ι).app
+    (AlgebraicGeometry.Scheme.Modules.pushforward V.ι).mapIso
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V.ι).app
         (depthOneQuotient X T hTclosed.stableUnderSpecialization F))
-  have hpull : ((Scheme.Modules.pushforward V.ι).obj ((Scheme.Modules.pullback V.ι).obj
-      (depthOneQuotient X T hTclosed.stableUnderSpecialization F))).IsCoherent :=
+  have hpull : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward V.ι).obj ((AlgebraicGeometry.Scheme.Modules.pullback V.ι).obj
+      (depthOneQuotient X T hTclosed.stableUnderSpecialization F)))) :=
     Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso e.symm
   exact exists_isDepthTwoExtension_of_isCoherent_pushforward X T hTclosed V hV F hpull
 
 end AlgebraicGeometry
 
 end
+end Stacks

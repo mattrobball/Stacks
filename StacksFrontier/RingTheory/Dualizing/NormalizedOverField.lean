@@ -51,9 +51,10 @@ quoted from the regular-local case needs one transport along
 * [Stacks Project, Tag 0A7L](https://stacks.math.columbia.edu/tag/0A7L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -120,3 +121,4 @@ public theorem nonempty_iso_singleSelfLifted_of_isNormalizedDualizingComplex_fie
 end Dualizing
 
 end
+end Stacks

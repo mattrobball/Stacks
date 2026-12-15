@@ -92,7 +92,7 @@ one the source's own proof offers in place of the spectral sequence.
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.ModulePushforwardComparison
 
 universe u
@@ -161,7 +161,7 @@ category; the two remaining steps identify that complex with `F[0]` in the deriv
 (`Functor.singleFunctorPlusIsoCompQh`) and `f_*` applied to it with `(f_*F)[0]`
 (`Functor.mapSingleFunctorCompQhIso`). -/
 noncomputable def derivedPushforwardSingleIso {F : SheafOfModules.{u} (structureSheafRing X)}
-    (hF : (modulePushforward f).rightAcyclic F) :
+    (hF : (CategoryTheory.Functor.rightAcyclic (modulePushforward f) F)) :
     (modulePushforward f).rightDerivedFunctorPlus.obj
         ((DerivedCategory.Plus.singleFunctor (SheafOfModules.{u} (structureSheafRing X)) 0).obj F) ≅
       (DerivedCategory.Plus.singleFunctor (SheafOfModules.{u} (structureSheafRing Y)) 0).obj
@@ -179,7 +179,7 @@ noncomputable def derivedPushforwardSingleIso {F : SheafOfModules.{u} (structure
           (HomotopyCategory.Plus.quasiIso (SheafOfModules.{u} (structureSheafRing X))))) :=
       (Functor.isRightDerivedFunctor_iff_isIso_rightDerivedDesc _ _ _ _ _).1 inferInstance
     have hF' := hF
-    unfold Functor.rightAcyclic at hF'
+    unfold CategoryTheory.Functor.rightAcyclic at hF'
     rw [← Functor.rightDerived_fac_app (modulePushforward f).rightDerivedFunctorPlus
       (modulePushforward f).rightDerivedFunctorPlusUnith
       (HomotopyCategory.Plus.quasiIso (SheafOfModules.{u} (structureSheafRing X))) _
@@ -188,20 +188,20 @@ noncomputable def derivedPushforwardSingleIso {F : SheafOfModules.{u} (structure
         (HomotopyCategory.Plus.quasiIso (SheafOfModules.{u} (structureSheafRing X))))] at hF'
     exact (isIso_comp_right_iff _ _).1 hF'
   (modulePushforward f).rightDerivedFunctorPlus.mapIso
-      ((Functor.singleFunctorPlusIsoCompQh 0).app F) ≪≫
+      ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh 0).app F) ≪≫
     (asIso ((modulePushforward f).rightDerivedFunctorPlusUnith.app
       ((HomotopyCategory.Plus.singleFunctor
         (SheafOfModules.{u} (structureSheafRing X)) 0).obj F))).symm ≪≫
-    (Functor.mapSingleFunctorCompQhIso (modulePushforward f)).app F
+    (CategoryTheory.Functor.mapSingleFunctorCompQhIso (modulePushforward f)).app F
 
 /-- Cohomology and the cohomology of the direct image agree for an `f_*`-acyclic module sheaf,
 in the `ℤ`-indexed spelling `Functor.rightDerivedPlus` of the higher right derived functors.
 This is `rightDerivedFunctorPlusCompIso` evaluated at `F[0]`, followed by the collapse of
 `R f_*` there, read in degree `p`. -/
 noncomputable def rightDerivedPlusObjPushforwardIso {F : SheafOfModules.{u} (structureSheafRing X)}
-    (hF : (modulePushforward f).rightAcyclic F) (p : ℤ) :
-    ((secF (structureSheafRing X) ⊤).rightDerivedPlus p).obj F ≅
-      ((secF (structureSheafRing Y) ⊤).rightDerivedPlus p).obj ((modulePushforward f).obj F) :=
+    (hF : (CategoryTheory.Functor.rightAcyclic (modulePushforward f) F)) (p : ℤ) :
+    ((CategoryTheory.Functor.rightDerivedPlus (secF (structureSheafRing X) ⊤) p)).obj F ≅
+      ((CategoryTheory.Functor.rightDerivedPlus (secF (structureSheafRing Y) ⊤) p)).obj ((modulePushforward f).obj F) :=
   (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} p).mapIso
     ((rightDerivedFunctorPlusCompIso f).app
         ((DerivedCategory.Plus.singleFunctor
@@ -215,8 +215,8 @@ part (2) of [Stacks, Tag 015C] applies. -/
 theorem rightAcyclic_modulePushforward_of_isZero_rightDerived
     {F : SheafOfModules.{u} (structureSheafRing X)}
     (hF : ∀ q : ℕ, 0 < q → IsZero (((modulePushforward f).rightDerived q).obj F)) :
-    (modulePushforward f).rightAcyclic F := by
-  rw [(Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
+    (CategoryTheory.Functor.rightAcyclic (modulePushforward f) F) := by
+  rw [(CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
     (modulePushforward f) F).2 inferInstance]
   intro i hi
   obtain ⟨n, hn⟩ : ∃ n : ℕ, i = (n : ℤ) := ⟨i.toNat, (Int.toNat_of_nonneg hi.le).symm⟩

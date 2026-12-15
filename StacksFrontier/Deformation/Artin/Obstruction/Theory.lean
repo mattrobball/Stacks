@@ -44,7 +44,8 @@ endofunctors are functorial in the triple `(x, A, M)`, and every deformation sit
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w
 
@@ -64,7 +65,7 @@ attribute [instance] LinearEndofunctor.additive LinearEndofunctor.linear
 
 /-! ### Algebras and deformation situations in the site -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of schemes to `S` maps into an affine open of `S`. -/
 public def MapsIntoAffineOpen {Y : Scheme.{u}} (f : Y ⟶ S) : Prop :=
@@ -87,7 +88,7 @@ namespace SiteAlgebra
 variable {B S hS}
 
 /-- The spectrum of a site algebra as an object of the big fppf site over `S`. -/
-public abbrev over (a : SiteAlgebra B S hS) : BigFppfOver B S hS := Over.mk a.toBase
+public abbrev over (a : SiteAlgebra B S hS) : AlgebraicGeometry.BigFppfOver B S hS := Over.mk a.toBase
 
 /-- The structure morphism of a site algebra, as a morphism of schemes. -/
 public abbrev toScheme (a : SiteAlgebra B S hS) : Spec (.of a.carrier) ⟶ S :=
@@ -158,7 +159,7 @@ end DeformationSituation
 
 /-! ### Objects over an affine base in the site -/
 
-variable {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS)
+variable {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS)
 
 /-- An object of the fibred category over the spectrum of an `S`-algebra `A`, where `Spec A`
 lies in the site and `Spec A → S` maps into an affine open of `S`. -/
@@ -172,7 +173,7 @@ public structure AffineObject where
 
 namespace AffineObject
 
-variable {B S hS} {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS}
+variable {B S hS} {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS}
 
 /-- A morphism `(x, A) → (y, A₁)`: a map of `S`-algebras `A → A₁` together with a morphism
 `y ⟶ x` of the fibred category lifting `Spec A₁ ⟶ Spec A`. -/
@@ -202,11 +203,11 @@ public abbrev Hom.comp {P Q R : AffineObject B S hS p} (h : Hom P Q) (k : Hom Q 
 
 /-- The object `x` over `Spec A` extends across the deformation situation `A' → A`: some
 object over `Spec A'` pulls back to an object isomorphic to `x`. -/
-public def HasLift (hp : p.IsFiberedInGroupoids) (P : AffineObject B S hS p)
+public def HasLift (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (P : AffineObject B S hS p)
     (t : DeformationSituation B S hS P.alg) : Prop :=
   letI : p.IsFibered := hp.isFibered
   ∃ x' : p.Fiber t.top.over,
-    Nonempty (((p.chosenPullbacks).pullbackFunctor t.hom.specMap).obj x' ≅ P.obj)
+    Nonempty ((((CategoryTheory.Functor.chosenPullbacks p)).pullbackFunctor t.hom.specMap).obj x' ≅ P.obj)
 
 end AffineObject
 
@@ -229,7 +230,7 @@ mapping into an affine open, functorial in the triple `(x, A, M)`, together with
 element for every deformation situation whose vanishing is equivalent to the existence of a
 lift. -/
 @[stacks 07YG]
-public structure ObstructionTheory (hp : p.IsFiberedInGroupoids) where
+public structure ObstructionTheory (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) where
   /-- The `A`-linear functor of obstruction modules at every object over the spectrum of an
   `S`-algebra mapping into an affine open. -/
   obstruction : ∀ P : AffineObject B S hS p, LinearEndofunctor P.alg.carrier
@@ -296,3 +297,4 @@ public structure ObstructionTheory (hp : p.IsFiberedInGroupoids) where
     AffineObject.HasLift hp P t ↔ obs P t = 0
 
 end Deformation.Artin
+end Stacks

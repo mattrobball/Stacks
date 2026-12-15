@@ -35,6 +35,7 @@ system of subobjects is their supremum in a Grothendieck abelian category,
   is the directed colimit of its subobjects isomorphic to a member of the family.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe w v u
@@ -42,6 +43,7 @@ universe w v u
 open CategoryTheory Limits
 
 namespace CategoryTheory.IsGrothendieckAbelian
+open scoped _root_.CategoryTheory.IsGrothendieckAbelian
 
 variable {C : Type u} [Category.{v} C]
 
@@ -272,7 +274,7 @@ theorem isColimit_of_iSup_eq_top {X : C} (P : ObjectProperty (Subobject X))
     · exact iSup_le fun N => (le_of_eq (SmallSubobjects.sub_equivShrink (P := P)
         ⟨N.obj, N.property⟩).symm).trans (le_iSup (fun j => (e.obj j).obj) _)
     · exact iSup_le fun j => le_iSup (fun N : P.FullSubcategory => N.obj) (e.obj j)
-  have hc' := isColimitMapCoconeOfSubobjectMkEqISup F' c' hsup
+  have hc' := IsGrothendieckAbelian.isColimitMapCoconeOfSubobjectMkEqISup F' c' hsup
   have hw : IsColimit (c.whisker e) := by
     refine IsColimit.ofIsoColimit hc' (Cocone.ext (eqToIso hc.symm) fun j => ?_)
     rw [← cancel_mono (eqToHom hc)]
@@ -297,3 +299,4 @@ end Grothendieck
 end CategoryTheory.IsGrothendieckAbelian
 
 end
+end Stacks

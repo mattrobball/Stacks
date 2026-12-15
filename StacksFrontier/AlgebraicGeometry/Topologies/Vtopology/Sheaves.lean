@@ -40,7 +40,8 @@ transport along `eqToHom` of the index equivalence appears.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u v w
 
@@ -280,7 +281,7 @@ private lemma preservesDiscreteOfOpenCover
     rwa [h₂]
   let c : Cofan X := Cofan.mk (∐ X) (Sigma.ι X)
   have hc : IsColimit c := coproductIsCoproduct X
-  have hd : Pairwise fun i j =>
+  have hd : _root_.Pairwise fun i j =>
       IsPullback (initial.to _) (initial.to _) (c.inj i) (c.inj j) := fun _ _ hij =>
     CoproductDisjoint.isPullback_of_isInitial hc initialIsInitial hij
   let : ∀ i, Mono (c.inj i) := fun i => by
@@ -566,3 +567,4 @@ theorem isStandardVSheaf_iff_singleton
       hsingle
 
 end AlgebraicGeometry
+end Stacks

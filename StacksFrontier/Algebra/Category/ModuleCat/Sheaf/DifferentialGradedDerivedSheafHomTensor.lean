@@ -42,13 +42,15 @@ relative tensor product is constructed.
 * [Stacks Project, Tag 0FTQ](https://stacks.math.columbia.edu/tag/0FTQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   {A A' A'' : DifferentialGradedAlgebra.{u, u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)}
@@ -81,3 +83,4 @@ def derivedSheafHomTensorBimoduleIso
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

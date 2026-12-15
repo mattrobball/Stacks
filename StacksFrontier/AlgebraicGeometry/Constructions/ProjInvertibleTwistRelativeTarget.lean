@@ -178,7 +178,7 @@ def chartPre (n : ℤ) :
     Scheme.Modules.restrict ((transportedTarget L 𝒜).piece n)
         ((relativeProj (twist 𝒜 L)).chart (V : S.Opens) V.property.1) ≅
       (Scheme.Modules.restrictFunctor (basisComparison L 𝒜 V)).obj
-        (twistingSheaf (𝒜.grading (V : S.Opens)) n) :=
+        (ProjectiveSpectrum.Proj.twistingSheaf (𝒜.grading (V : S.Opens)) n) :=
   ((Scheme.Modules.restrictFunctorComp ((relativeProj (twist 𝒜 L)).chart (V : S.Opens) V.property.1)
       (relativeTwistIso L 𝒜).hom).app ((targetAlgebra L 𝒜).piece n)).symm ≪≫
     (Scheme.Modules.restrictFunctorCongr (chart_comp_relativeTwistIso_hom L 𝒜 V)).app

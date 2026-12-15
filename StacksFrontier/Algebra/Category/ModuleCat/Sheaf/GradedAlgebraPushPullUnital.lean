@@ -51,7 +51,7 @@ sections by `SheafOfModules.GradedAlgebra.UnitalHom.map_one_iff`.
 @[expose] public section
 
 open CategoryTheory MonoidalCategory CategoryTheory.Sheaf PresheafOfModules AlgebraicGeometry
-open RingedSpaceModuleAdjunction Stacks.RingedSpace
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace
 
 universe v₁ v₂ u₁ u₂ u w
 
@@ -95,8 +95,8 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
-variable {L : SheafOfModules.{w} (toRingCat K Psharp) ⥤ SheafOfModules.{w} (toRingCat J Osharp)}
-  {G : SheafOfModules.{w} (toRingCat J Osharp) ⥤ SheafOfModules.{w} (toRingCat K Psharp)}
+variable {L : SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat K Psharp) ⥤ SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)}
+  {G : SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp) ⥤ SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat K Psharp)}
   (adj : L ⊣ G) [L.Monoidal] [G.LaxMonoidal] [adj.IsMonoidal]
   (hO : Presheaf.IsSheaf J
     (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf Osharp.obj))
@@ -107,49 +107,49 @@ include hO hP
 
 /-- The degree-zero component of the unit of the transported adjunction carries the global unit
 of `B` to the global unit of `G(L(B))`, over every object of the site. -/
-theorem transportAdjunction_unit_app_map_one (B : GradedAlgebra.{w, w} (toRingCat K Psharp))
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.transportAdjunction_unit_app_map_one (B : Stacks.SheafOfModules.GradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat K Psharp))
     (U : Dᵒᵖ) :
-    (((transportAdjunction adj hO hP).unit.app B).app 0).val.app U (B.one.eval U) =
-      (transport G (transport L B hP hO) hO hP).one.eval U := by
-  rw [transportAdjunction_unit_app_app adj hO hP B 0]
-  let one : (𝟙_ (SheafOfModules.{w} (toRingCat K Psharp))).val.obj U :=
-    (1 : (toRingCat K Psharp).obj.obj U)
-  have h (B' : GradedAlgebra.{w, w} (toRingCat K Psharp)) :
-      (oneHom B').val.app U one = B'.one.eval U :=
-    (oneHom_val_app B' U 1).trans (one_smul _ _)
-  have e : oneHom (transport G (transport L B hP hO) hO hP) =
-      Stacks.MonoidalGraded.mapOne G (Stacks.MonoidalGraded.mapOne L (oneHom B)) :=
-    (oneHom_transport G (transport L B hP hO) hO hP).trans
-      (congrArg (Stacks.MonoidalGraded.mapOne G) (oneHom_transport L B hP hO))
-  rw [← h B, ← h (transport G (transport L B hP hO) hO hP)]
-  exact (SheafOfModules.hom_congr_app_apply
-    (Stacks.MonoidalGraded.comp_unit_app_eq_mapOne_mapOne adj (oneHom B)) U one).trans
-    (SheafOfModules.hom_congr_app_apply e.symm U one)
+    (((Stacks.SheafOfModules.GradedAlgebra.transportAdjunction adj hO hP).unit.app B).app 0).val.app U (B.one.eval U) =
+      (Stacks.SheafOfModules.GradedAlgebra.transport G (Stacks.SheafOfModules.GradedAlgebra.transport L B hP hO) hO hP).one.eval U := by
+  rw [Stacks.SheafOfModules.GradedAlgebra.transportAdjunction_unit_app_app adj hO hP B 0]
+  let one : (𝟙_ (SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat K Psharp))).val.obj U :=
+    (1 : (Stacks.CategoryTheory.Sheaf.toRingCat K Psharp).obj.obj U)
+  have h (B' : Stacks.SheafOfModules.GradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat K Psharp)) :
+      (Stacks.SheafOfModules.GradedAlgebra.oneHom B').val.app U one = B'.one.eval U :=
+    (Stacks.SheafOfModules.GradedAlgebra.oneHom_val_app B' U 1).trans (one_smul _ _)
+  have e : Stacks.SheafOfModules.GradedAlgebra.oneHom (Stacks.SheafOfModules.GradedAlgebra.transport G (Stacks.SheafOfModules.GradedAlgebra.transport L B hP hO) hO hP) =
+      Stacks.MonoidalGraded.mapOne G (Stacks.MonoidalGraded.mapOne L (Stacks.SheafOfModules.GradedAlgebra.oneHom B)) :=
+    (Stacks.SheafOfModules.GradedAlgebra.oneHom_transport G (Stacks.SheafOfModules.GradedAlgebra.transport L B hP hO) hO hP).trans
+      (congrArg (Stacks.MonoidalGraded.mapOne G) (Stacks.SheafOfModules.GradedAlgebra.oneHom_transport L B hP hO))
+  rw [← h B, ← h (Stacks.SheafOfModules.GradedAlgebra.transport G (Stacks.SheafOfModules.GradedAlgebra.transport L B hP hO) hO hP)]
+  exact (Stacks.SheafOfModules.hom_congr_app_apply
+    (Stacks.MonoidalGraded.comp_unit_app_eq_mapOne_mapOne adj (Stacks.SheafOfModules.GradedAlgebra.oneHom B)) U one).trans
+    (Stacks.SheafOfModules.hom_congr_app_apply e.symm U one)
 
 /-- The unit of the transported adjunction at `B`, as a unital homomorphism of sheaves of graded
 algebras `B ⟶ G(L(B))`. -/
-noncomputable def transportAdjunctionUnitUnitalHom
-    (B : GradedAlgebra.{w, w} (toRingCat K Psharp)) :
-    UnitalHom B (transport G (transport L B hP hO) hO hP) where
-  app n := ((transportAdjunction adj hO hP).unit.app B).app n
-  map_mul := ((transportAdjunction adj hO hP).unit.app B).map_mul
-  map_one := transportAdjunction_unit_app_map_one adj hO hP B
+noncomputable def _root_.Stacks.SheafOfModules.GradedAlgebra.transportAdjunctionUnitUnitalHom
+    (B : Stacks.SheafOfModules.GradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat K Psharp)) :
+    Stacks.SheafOfModules.GradedAlgebra.UnitalHom B (Stacks.SheafOfModules.GradedAlgebra.transport G (Stacks.SheafOfModules.GradedAlgebra.transport L B hP hO) hO hP) where
+  app n := ((Stacks.SheafOfModules.GradedAlgebra.transportAdjunction adj hO hP).unit.app B).app n
+  map_mul := ((Stacks.SheafOfModules.GradedAlgebra.transportAdjunction adj hO hP).unit.app B).map_mul
+  map_one := Stacks.SheafOfModules.GradedAlgebra.transportAdjunction_unit_app_map_one adj hO hP B
 
 /-- The degree-`n` component of `transportAdjunctionUnitUnitalHom` is the degree-`n` component of
 the unit of the transported adjunction. -/
 @[simp]
-theorem transportAdjunctionUnitUnitalHom_app (B : GradedAlgebra.{w, w} (toRingCat K Psharp))
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.transportAdjunctionUnitUnitalHom_app (B : Stacks.SheafOfModules.GradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat K Psharp))
     (n : ℤ) :
-    (transportAdjunctionUnitUnitalHom adj hO hP B).app n =
-      ((transportAdjunction adj hO hP).unit.app B).app n :=
+    (Stacks.SheafOfModules.GradedAlgebra.transportAdjunctionUnitUnitalHom adj hO hP B).app n =
+      ((Stacks.SheafOfModules.GradedAlgebra.transportAdjunction adj hO hP).unit.app B).app n :=
   rfl
 
 /-- The homomorphism underlying `transportAdjunctionUnitUnitalHom` is the unit of the
 transported adjunction. -/
-theorem transportAdjunctionUnitUnitalHom_toHom
-    (B : GradedAlgebra.{w, w} (toRingCat K Psharp)) :
-    (transportAdjunctionUnitUnitalHom adj hO hP B).toHom =
-      (transportAdjunction adj hO hP).unit.app B :=
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.transportAdjunctionUnitUnitalHom_toHom
+    (B : Stacks.SheafOfModules.GradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat K Psharp)) :
+    (Stacks.SheafOfModules.GradedAlgebra.transportAdjunctionUnitUnitalHom adj hO hP B).toHom =
+      (Stacks.SheafOfModules.GradedAlgebra.transportAdjunction adj hO hP).unit.app B :=
   rfl
 
 end Adjunction

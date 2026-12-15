@@ -75,15 +75,17 @@ carries a reduced induced structure, and in particular every algebraic stack has
 * [Stacks Project, Tag 047X](https://stacks.math.columbia.edu/tag/047X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 050C, an algebraic stack structure on a closed set of points.** Let `𝒳` be an
 algebraic stack over `S` and let `Z` be a set of points of `𝒳`. An *algebraic stack structure* on
@@ -197,3 +199,4 @@ theorem IsReduction.eq_top_of_isReducedStack {𝒳 : AlgebraicStacks.{u, w} B S 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

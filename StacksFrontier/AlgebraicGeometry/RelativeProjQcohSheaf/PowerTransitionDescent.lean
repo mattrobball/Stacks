@@ -158,9 +158,9 @@ theorem mulPairIso_app (γ : laurent L ⟶ laurent L') (a i j : ℤ) :
         (mulPairIso L' (degMul (rfl : i + j = i + j) a)).hom := by
   have hγ := mulSheaf_comp_app (laurent L) (laurent L') γ (i * a) (j * a)
   rw [mulSheaf_laurent, mulSheaf_laurent] at hγ
-  change ((mulIso L (i * a) (j * a)).hom ≫
+  change ((LaurentPullback.mulIso L (i * a) (j * a)).hom ≫
       (reindexIso L (degMul (rfl : i + j = i + j) a)).hom) ≫ γ.app ((i + j) * a) =
-    (γ.app (i * a) ⊗ₘ γ.app (j * a)) ≫ ((mulIso L' (i * a) (j * a)).hom ≫
+    (γ.app (i * a) ⊗ₘ γ.app (j * a)) ≫ ((LaurentPullback.mulIso L' (i * a) (j * a)).hom ≫
       (reindexIso L' (degMul (rfl : i + j = i + j) a)).hom)
   rw [Category.assoc, laurentHom_app_reindex γ (degMul (rfl : i + j = i + j) a),
     ← Category.assoc]

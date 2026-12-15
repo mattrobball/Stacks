@@ -98,9 +98,9 @@ theorem deRhamKunnethRegroup_lof_lof_tmul (n : ℤ) (ij : {ij : ℤ × ℤ // ij
 def deRhamKunnethSum :
     (⨁ n : ℤ, ⨁ ij : {ij : ℤ × ℤ // ij.1 + ij.2 = n},
         DeRhamWeil.piece X ij.val.1 ⊗[k] DeRhamWeil.piece Y ij.val.2) →ₗ[k]
-      DeRhamWeil.cohomology (prod X Y) :=
+      DeRhamWeil.cohomology (SmoothProjectiveScheme.prod X Y) :=
   DirectSum.toModule k ℤ _ fun n =>
-    DirectSum.lof k ℤ (DeRhamWeil.piece (prod X Y)) n ∘ₗ kunnethCupMap X.obj.hom Y.obj.hom n
+    DirectSum.lof k ℤ (DeRhamWeil.piece (SmoothProjectiveScheme.prod X Y)) n ∘ₗ kunnethCupMap X.obj.hom Y.obj.hom n
 
 /-- **The Künneth map of the base is, after regrouping, the sum of the degreewise de Rham Künneth
 maps**: the pullbacks of the data along the projections of `X × Y = X ×_k Y` are the pullbacks
@@ -116,7 +116,7 @@ theorem kunnethMap_comp_deRhamKunnethRegroup :
   rw [deRhamKunnethSum, DirectSum.toModule_lof]
   refine (congrArg ((DeRhamWeil.deRhamFirstChernClassData k).kunnethMap X Y)
     (deRhamKunnethRegroup_lof_lof_tmul X Y n ij x y)).trans ?_
-  refine Eq.trans ?_ (congrArg (DirectSum.lof k ℤ (DeRhamWeil.piece (prod X Y)) n)
+  refine Eq.trans ?_ (congrArg (DirectSum.lof k ℤ (DeRhamWeil.piece (SmoothProjectiveScheme.prod X Y)) n)
     (kunnethCupMap_lof_tmul X.obj.hom Y.obj.hom n ij x y)).symm
   change DeRhamWeil.pullback (fst X Y) (DirectSum.of _ ij.val.1 x) *
       DeRhamWeil.pullback (snd X Y) (DirectSum.of _ ij.val.2 y) = _
@@ -128,11 +128,11 @@ theorem kunnethMap_comp_deRhamKunnethRegroup :
 `H^*_{dR}(X/k) ⊗_k H^*_{dR}(Y/k) ⟶ H^*_{dR}(X × Y/k)`, `a ⊗ b ↦ p^*a ∪ q^*b`. -/
 theorem bijective_deRham_kunnethMap :
     Function.Bijective ((DeRhamWeil.deRhamFirstChernClassData k).kunnethMap X Y) := by
-  have := (isProjective X).isProper
-  have := (isProjective Y).isProper
+  have := (SmoothProjectiveScheme.isProjective X).isProper
+  have := (SmoothProjectiveScheme.isProjective Y).isProper
   let e : (⨁ n : ℤ, ⨁ ij : {ij : ℤ × ℤ // ij.1 + ij.2 = n},
         DeRhamWeil.piece X ij.val.1 ⊗[k] DeRhamWeil.piece Y ij.val.2) ≃ₗ[k]
-      DeRhamWeil.cohomology (prod X Y) :=
+      DeRhamWeil.cohomology (SmoothProjectiveScheme.prod X Y) :=
     DFinsupp.mapRange.linearEquiv fun n =>
       LinearEquiv.ofBijective (kunnethCupMap X.obj.hom Y.obj.hom n)
         (bijective_kunnethCupMap X.obj.hom Y.obj.hom n)

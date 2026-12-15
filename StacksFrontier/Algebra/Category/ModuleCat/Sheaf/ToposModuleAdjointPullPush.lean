@@ -100,9 +100,9 @@ variable {C : Type uu} [Category.{vv} C] {D : Type uu'} [Category.{vv'} D]
 /-- The counit of the adjunction `f⁻¹ ⊣ f_*`, whiskered with the sections functor over a
 fixed object of the source site. -/
 noncomputable def counitSections (X : Cᵒᵖ) :
-    (f.pushforward ⋙ f.inverseImage) ⋙ Sheaf.sectionsFunctor J X ⟶
-      Sheaf.sectionsFunctor J X where
-  app A := (Sheaf.sectionsFunctor J X).map (f.adj.counit.app A)
+    (f.pushforward ⋙ f.inverseImage) ⋙ CategoryTheory.Sheaf.sectionsFunctor J X ⟶
+      CategoryTheory.Sheaf.sectionsFunctor J X where
+  app A := (CategoryTheory.Sheaf.sectionsFunctor J X).map (f.adj.counit.app A)
   naturality A B m := by
     dsimp
     rw [← CategoryTheory.Functor.map_comp, ← CategoryTheory.Functor.map_comp]
@@ -111,34 +111,34 @@ noncomputable def counitSections (X : Cᵒᵖ) :
 /-- The canonical map `f⁻¹f_*O ⟶ O`, on sections over a fixed object, as a map of rings. -/
 noncomputable def ringCounitApp (X : Cᵒᵖ) :
     (inverseImageRingSheaf f (pushforwardRingSheaf f O)).obj.obj X ⟶ O.obj.obj X :=
-  letI := Sheaf.ringObjRing (pushforwardRingSheaf f O)
-    (f.inverseImage ⋙ Sheaf.sectionsFunctor J X)
+  letI := CategoryTheory.Sheaf.ringObjRing (pushforwardRingSheaf f O)
+    (f.inverseImage ⋙ CategoryTheory.Sheaf.sectionsFunctor J X)
   RingCat.ofHom
-    { toFun := (Sheaf.sectionsFunctor J X).map (f.adj.counit.app (Sheaf.ringSheaf O))
+    { toFun := (CategoryTheory.Sheaf.sectionsFunctor J X).map (f.adj.counit.app (CategoryTheory.Sheaf.ringSheaf O))
       map_add' := fun x y ↦
-        (congrArg ((Sheaf.sectionsFunctor J X).map (f.adj.counit.app (Sheaf.ringSheaf O)))
+        (congrArg ((CategoryTheory.Sheaf.sectionsFunctor J X).map (f.adj.counit.app (CategoryTheory.Sheaf.ringSheaf O)))
             (ringAddObj_comp K f.pushforward O
-              (f.inverseImage ⋙ Sheaf.sectionsFunctor J X) x y)).trans
-          ((Sheaf.ringAddObj_naturality O (counitSections f X) x y).trans
-            (Sheaf.sectionsFunctor_map_ringAddHom O X _ _))
+              (f.inverseImage ⋙ CategoryTheory.Sheaf.sectionsFunctor J X) x y)).trans
+          ((CategoryTheory.Sheaf.ringAddObj_naturality O (counitSections f X) x y).trans
+            (CategoryTheory.Sheaf.sectionsFunctor_map_ringAddHom O X _ _))
       map_mul' := fun x y ↦
-        (congrArg ((Sheaf.sectionsFunctor J X).map (f.adj.counit.app (Sheaf.ringSheaf O)))
+        (congrArg ((CategoryTheory.Sheaf.sectionsFunctor J X).map (f.adj.counit.app (CategoryTheory.Sheaf.ringSheaf O)))
             (ringMulObj_comp K f.pushforward O
-              (f.inverseImage ⋙ Sheaf.sectionsFunctor J X) x y)).trans
-          ((Sheaf.ringMulObj_naturality O (counitSections f X) x y).trans
-            (Sheaf.sectionsFunctor_map_ringMulHom O X _ _))
+              (f.inverseImage ⋙ CategoryTheory.Sheaf.sectionsFunctor J X) x y)).trans
+          ((CategoryTheory.Sheaf.ringMulObj_naturality O (counitSections f X) x y).trans
+            (CategoryTheory.Sheaf.sectionsFunctor_map_ringMulHom O X _ _))
       map_zero' :=
-        (congrArg ((Sheaf.sectionsFunctor J X).map (f.adj.counit.app (Sheaf.ringSheaf O)))
+        (congrArg ((CategoryTheory.Sheaf.sectionsFunctor J X).map (f.adj.counit.app (CategoryTheory.Sheaf.ringSheaf O)))
             (ringZeroObj_comp K f.pushforward O
-              (f.inverseImage ⋙ Sheaf.sectionsFunctor J X))).trans
-          ((Sheaf.ringZeroObj_naturality O (counitSections f X)).trans
-            (Sheaf.sectionsFunctor_map_ringZeroHom O X default))
+              (f.inverseImage ⋙ CategoryTheory.Sheaf.sectionsFunctor J X))).trans
+          ((CategoryTheory.Sheaf.ringZeroObj_naturality O (counitSections f X)).trans
+            (CategoryTheory.Sheaf.sectionsFunctor_map_ringZeroHom O X default))
       map_one' :=
-        (congrArg ((Sheaf.sectionsFunctor J X).map (f.adj.counit.app (Sheaf.ringSheaf O)))
+        (congrArg ((CategoryTheory.Sheaf.sectionsFunctor J X).map (f.adj.counit.app (CategoryTheory.Sheaf.ringSheaf O)))
             (ringOneObj_comp K f.pushforward O
-              (f.inverseImage ⋙ Sheaf.sectionsFunctor J X))).trans
-          ((Sheaf.ringOneObj_naturality O (counitSections f X)).trans
-            (Sheaf.sectionsFunctor_map_ringOneHom O X default)) }
+              (f.inverseImage ⋙ CategoryTheory.Sheaf.sectionsFunctor J X))).trans
+          ((CategoryTheory.Sheaf.ringOneObj_naturality O (counitSections f X)).trans
+            (CategoryTheory.Sheaf.sectionsFunctor_map_ringOneHom O X default)) }
 
 /-- The canonical map `f⁻¹f_*O ⟶ O` as a morphism of sheaves of rings. -/
 noncomputable def ringCounit :
@@ -147,14 +147,14 @@ noncomputable def ringCounit :
     { app := fun X ↦ ringCounitApp f O X
       naturality := fun X Y g ↦ by
         refine RingCat.hom_ext (RingHom.ext fun x ↦ ?_)
-        exact NatTrans.naturality_apply (f.adj.counit.app (Sheaf.ringSheaf O)).hom g x }
+        exact NatTrans.naturality_apply (f.adj.counit.app (CategoryTheory.Sheaf.ringSheaf O)).hom g x }
 
 /-- The underlying morphism of sheaves of sets of `f⁻¹f_*O ⟶ O` is the counit of
 `f⁻¹ ⊣ f_*` at the underlying sheaf of sets of `O`. -/
 lemma ringSheafMap_ringCounit :
     (sheafCompose J (forget RingCat.{ww})).map (ringCounit f O) =
-      f.adj.counit.app (Sheaf.ringSheaf O) :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+      f.adj.counit.app (CategoryTheory.Sheaf.ringSheaf O) :=
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 /-- The composite `f_*O ⟶ f_*f⁻¹f_*O ⟶ f_*O` of the unit `ringUnit` and the direct image of
 the counit `ringCounit` is the identity, read on underlying sheaves of sets. This is the
@@ -165,10 +165,10 @@ lemma ringSheafMap_ringUnit_comp_pushforward_map_ringCounit :
     (sheafCompose K (forget RingCat.{ww'})).map
           (Stacks.Sheaves.ToposPushforward.ringUnit f (pushforwardRingSheaf f O)) ≫
         f.pushforward.map ((sheafCompose J (forget RingCat.{ww})).map (ringCounit f O)) =
-      𝟙 (f.pushforward.obj (Sheaf.ringSheaf O)) := by
+      𝟙 (f.pushforward.obj (CategoryTheory.Sheaf.ringSheaf O)) := by
   rw [Stacks.Sheaves.RingedToposModules.ringSheafMap_ringUnit f (pushforwardRingSheaf f O),
     ringSheafMap_ringCounit f O]
-  exact f.adj.right_triangle_components (Sheaf.ringSheaf O)
+  exact f.adj.right_triangle_components (CategoryTheory.Sheaf.ringSheaf O)
 
 end RingCounit
 

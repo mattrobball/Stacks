@@ -41,17 +41,19 @@ neighbourhood they produce contains `S ∖ {s}` and `s`, hence is all of `S`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.GlueingNearPoint
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {s : S}
+variable {S : AlgebraicGeometry.Scheme.{u}} {s : S}
 
 /-- Base change along an isomorphism preserves and reflects any property stable under
 isomorphism. -/
-private lemma prop_pullback_snd_iff {X T : Scheme.{u}} (P : MorphismProperty Scheme.{u})
+private lemma prop_pullback_snd_iff {X T : AlgebraicGeometry.Scheme.{u}} (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.RespectsIso] (f : X ⟶ S) (g : T ⟶ S) [IsIso g] :
     P (pullback.snd f g) ↔ P f :=
   P.arrow_mk_iso_iff
@@ -67,36 +69,36 @@ private def awayModel (hs : IsClosed ({s} : Set S))
   hom := X.obj.hom ≫ S.topIso.inv
   finitePresentation := by
     have h := X.property.1
-    have : LocallyOfFinitePresentation X.obj.hom := h.1
-    have : QuasiCompact X.obj.hom := h.2.1
-    have : QuasiSeparated X.obj.hom := h.2.2
+    have : AlgebraicGeometry.LocallyOfFinitePresentation X.obj.hom := h.1
+    have : AlgebraicGeometry.QuasiCompact X.obj.hom := h.2.1
+    have : AlgebraicGeometry.QuasiSeparated X.obj.hom := h.2.2
     exact ⟨inferInstance, inferInstance, inferInstance⟩
 
 private lemma awayModel_ambient (hs : IsClosed ({s} : Set S))
     (X : FinitePresentationAway (puncturedOpen hs)) :
     (neighborhoodModelToAmbient S (puncturedOpen hs) s).obj (awayModel hs X) = X.obj := by
   have h : (X.obj.hom ≫ S.topIso.inv) ≫ (⊤ : S.Opens).ι = X.obj.hom := by
-    rw [Category.assoc, Scheme.toIso_inv_ι, Category.comp_id]
+    rw [Category.assoc, AlgebraicGeometry.Scheme.toIso_inv_ι, Category.comp_id]
   change Over.mk ((X.obj.hom ≫ S.topIso.inv) ≫ (⊤ : S.Opens).ι) = X.obj
   rw [h]
   rfl
 
 /-- A property of the restriction of `Y ⟶ S` to an open subscheme containing the closed point `s`
 and its complement is a property of `Y ⟶ S`. -/
-private lemma prop_of_prop_restrict (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
+private lemma prop_of_prop_restrict (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
     (hs : IsClosed ({s} : Set S)) {V : S.Opens} (hUV : puncturedOpen hs ≤ V) (hsV : s ∈ V)
     {Y : Over S} (hY : P ((Over.pullback V.ι).obj Y).hom) : P Y.hom := by
   obtain rfl := eq_top_of_puncturedOpen_le hs hUV hsV
   have : IsIso (⊤ : S.Opens).ι := by
-    rw [← Scheme.topIso_hom]
+    rw [← AlgebraicGeometry.Scheme.topIso_hom]
     infer_instance
   exact (prop_pullback_snd_iff P Y.hom (⊤ : S.Opens).ι).mp hY
 
 /-- The restriction of a modification to the complement of the closed point is an isomorphism,
 hence has every property containing the isomorphisms. -/
-private lemma prop_restrict_puncturedOpen (P : MorphismProperty Scheme.{u})
+private lemma prop_restrict_puncturedOpen (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hs : IsClosed ({s} : Set S)) (X : FinitePresentationAway (puncturedOpen hs))
-    (hP : ∀ {Y Z : Scheme.{u}} (f : Y ⟶ Z), IsIso f → P f) :
+    (hP : ∀ {Y Z : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ Z), IsIso f → P f) :
     P ((Over.pullback (puncturedOpen hs).ι).obj
       ((neighborhoodModelToAmbient S (puncturedOpen hs) s).obj (awayModel hs X))).hom := by
   rw [awayModel_ambient]
@@ -105,8 +107,8 @@ private lemma prop_restrict_puncturedOpen (P : MorphismProperty Scheme.{u})
 /-- A modification of `S` at the closed point `s` has a property `P` stable under base change and
 containing the isomorphisms exactly when its base change along `Spec 𝒪_{S, s} ⟶ S` has it, as
 soon as `P` descends from `S ∖ {s}` and `Spec 𝒪_{S, s}` to a neighbourhood of `(S ∖ {s}) ∪ {s}`. -/
-private lemma prop_iff_prop_baseChange (P : MorphismProperty Scheme.{u})
-    [P.IsStableUnderBaseChange] (hP : ∀ {Y Z : Scheme.{u}} (f : Y ⟶ Z), IsIso f → P f)
+private lemma prop_iff_prop_baseChange (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [P.IsStableUnderBaseChange] (hP : ∀ {Y Z : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ Z), IsIso f → P f)
     (hs : IsClosed ({s} : Set S)) (X : FinitePresentationAway (puncturedOpen hs))
     (hex : P ((Over.pullback (puncturedOpen hs).ι).obj
         ((neighborhoodModelToAmbient S (puncturedOpen hs) s).obj (awayModel hs X))).hom →
@@ -128,12 +130,12 @@ private lemma prop_iff_prop_baseChange (P : MorphismProperty Scheme.{u})
 is an isomorphism over the complement of a closed point `s` is separated exactly when its base
 change along `Spec 𝒪_{S, s} ⟶ S` is separated. -/
 @[stacks 0BFN "separated"]
-theorem isSeparated_iff_isSeparated_baseChange (S : Scheme.{u}) (s : S)
-    (hs : IsClosed ({s} : Set S)) (hqc : QuasiCompact (puncturedOpen hs).ι)
+theorem isSeparated_iff_isSeparated_baseChange (S : AlgebraicGeometry.Scheme.{u}) (s : S)
+    (hs : IsClosed ({s} : Set S)) (hqc : AlgebraicGeometry.QuasiCompact (puncturedOpen hs).ι)
     (X : FinitePresentationAway (puncturedOpen hs)) :
-    IsSeparated X.obj.hom ↔
-      IsSeparated ((finitePresentationAwayBaseChange S s hs).obj X).obj.hom :=
-  prop_iff_prop_baseChange (@IsSeparated) (fun f hf ↦ have : IsIso f := hf; inferInstance) hs X
+    AlgebraicGeometry.IsSeparated X.obj.hom ↔
+      AlgebraicGeometry.IsSeparated ((finitePresentationAwayBaseChange S s hs).obj X).obj.hom :=
+  prop_iff_prop_baseChange (@AlgebraicGeometry.IsSeparated) (fun f hf ↦ have : IsIso f := hf; inferInstance) hs X
     (exists_open_isSeparated S _ s (notMem_puncturedOpen hs)
       (isRetrocompact_of_quasiCompact_ι _ hqc) (awayModel hs X))
 
@@ -141,12 +143,12 @@ theorem isSeparated_iff_isSeparated_baseChange (S : Scheme.{u}) (s : S)
 an isomorphism over the complement of a closed point `s` is proper exactly when its base change
 along `Spec 𝒪_{S, s} ⟶ S` is proper. -/
 @[stacks 0BFN "proper"]
-theorem isProper_iff_isProper_baseChange (S : Scheme.{u}) (s : S)
-    (hs : IsClosed ({s} : Set S)) (hqc : QuasiCompact (puncturedOpen hs).ι)
+theorem isProper_iff_isProper_baseChange (S : AlgebraicGeometry.Scheme.{u}) (s : S)
+    (hs : IsClosed ({s} : Set S)) (hqc : AlgebraicGeometry.QuasiCompact (puncturedOpen hs).ι)
     (X : FinitePresentationAway (puncturedOpen hs)) :
-    IsProper X.obj.hom ↔
-      IsProper ((finitePresentationAwayBaseChange S s hs).obj X).obj.hom :=
-  prop_iff_prop_baseChange (@IsProper) (fun f hf ↦ have : IsIso f := hf; inferInstance) hs X
+    AlgebraicGeometry.IsProper X.obj.hom ↔
+      AlgebraicGeometry.IsProper ((finitePresentationAwayBaseChange S s hs).obj X).obj.hom :=
+  prop_iff_prop_baseChange (@AlgebraicGeometry.IsProper) (fun f hf ↦ have : IsIso f := hf; inferInstance) hs X
     (exists_open_isProper S _ s (notMem_puncturedOpen hs)
       (isRetrocompact_of_quasiCompact_ι _ hqc) (awayModel hs X))
 
@@ -154,12 +156,12 @@ theorem isProper_iff_isProper_baseChange (S : Scheme.{u}) (s : S)
 an isomorphism over the complement of a closed point `s` is finite exactly when its base change
 along `Spec 𝒪_{S, s} ⟶ S` is finite. -/
 @[stacks 0BFN "finite"]
-theorem isFinite_iff_isFinite_baseChange (S : Scheme.{u}) (s : S)
-    (hs : IsClosed ({s} : Set S)) (hqc : QuasiCompact (puncturedOpen hs).ι)
+theorem isFinite_iff_isFinite_baseChange (S : AlgebraicGeometry.Scheme.{u}) (s : S)
+    (hs : IsClosed ({s} : Set S)) (hqc : AlgebraicGeometry.QuasiCompact (puncturedOpen hs).ι)
     (X : FinitePresentationAway (puncturedOpen hs)) :
-    IsFinite X.obj.hom ↔
-      IsFinite ((finitePresentationAwayBaseChange S s hs).obj X).obj.hom :=
-  prop_iff_prop_baseChange (@IsFinite) (fun f hf ↦ have : IsIso f := hf; inferInstance) hs X
+    AlgebraicGeometry.IsFinite X.obj.hom ↔
+      AlgebraicGeometry.IsFinite ((finitePresentationAwayBaseChange S s hs).obj X).obj.hom :=
+  prop_iff_prop_baseChange (@AlgebraicGeometry.IsFinite) (fun f hf ↦ have : IsIso f := hf; inferInstance) hs X
     (exists_open_isFinite S _ s (notMem_puncturedOpen hs)
       (isRetrocompact_of_quasiCompact_ι _ hqc) (awayModel hs X))
 
@@ -167,13 +169,14 @@ theorem isFinite_iff_isFinite_baseChange (S : Scheme.{u}) (s : S)
 an isomorphism over the complement of a closed point `s` is étale exactly when its base change
 along `Spec 𝒪_{S, s} ⟶ S` is étale. -/
 @[stacks 0BFN "etale"]
-theorem etale_iff_etale_baseChange (S : Scheme.{u}) (s : S)
-    (hs : IsClosed ({s} : Set S)) (hqc : QuasiCompact (puncturedOpen hs).ι)
+theorem etale_iff_etale_baseChange (S : AlgebraicGeometry.Scheme.{u}) (s : S)
+    (hs : IsClosed ({s} : Set S)) (hqc : AlgebraicGeometry.QuasiCompact (puncturedOpen hs).ι)
     (X : FinitePresentationAway (puncturedOpen hs)) :
-    Etale X.obj.hom ↔
-      Etale ((finitePresentationAwayBaseChange S s hs).obj X).obj.hom :=
-  prop_iff_prop_baseChange (@Etale) (fun f hf ↦ have : IsIso f := hf; inferInstance) hs X
+    AlgebraicGeometry.Etale X.obj.hom ↔
+      AlgebraicGeometry.Etale ((finitePresentationAwayBaseChange S s hs).obj X).obj.hom :=
+  prop_iff_prop_baseChange (@AlgebraicGeometry.Etale) (fun f hf ↦ have : IsIso f := hf; inferInstance) hs X
     (exists_open_etale S _ s (notMem_puncturedOpen hs)
       (isRetrocompact_of_quasiCompact_ι _ hqc) (awayModel hs X))
 
 end AlgebraicGeometry.GlueingNearPoint
+end Stacks

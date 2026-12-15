@@ -65,7 +65,7 @@ then a closed immersion, as the tag requires.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ReflexiveModules
 
 universe u
@@ -103,10 +103,10 @@ theorem ofFactor_baseChangeAlong_eq :
 
 section ConstantRank
 
-variable (r' e : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩'.bundle r']
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle (r' + e)]
-  (E : (pullback i h).Modules) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E e]
+variable (r' e : ℕ) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩'.bundle r']
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle (r' + e)]
+  (E : (Limits.pullback i h).Modules) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E e]
   (pr : (modulePullback (pullback.fst i h).toLRSHom.toShHom).obj 𝒩.bundle ⟶ E)
   (w : inc ≫ pr = 0) (hseq : (ShortComplex.mk inc pr w).ShortExact)
 
@@ -142,7 +142,7 @@ end ConstantRank
 
 section Completed
 
-variable (E : (pullback i h).Modules)
+variable (E : (Limits.pullback i h).Modules)
   [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
   (pr : (modulePullback (pullback.fst i h).toLRSHom.toShHom).obj 𝒩.bundle ⟶ E)
   (w : inc ≫ pr = 0) (hseq : (ShortComplex.mk inc pr w).ShortExact)

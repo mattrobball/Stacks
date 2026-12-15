@@ -52,8 +52,8 @@ end Stacks.GradedLocalization
 
 namespace Stacks.ProjTwistComparison
 
-open AlgebraicGeometry TopologicalSpace Opposite HomogeneousIdeal
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.AlgebraicGeometry TopologicalSpace Opposite HomogeneousIdeal
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 variable {A B : Type u} {σ τ : Type u}
   [CommRing A] [CommRing B] [SetLike σ A] [AddSubgroupClass σ A]

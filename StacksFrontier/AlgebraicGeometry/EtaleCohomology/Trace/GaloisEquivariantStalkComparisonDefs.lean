@@ -61,11 +61,11 @@ namespace Stacks.Frobenius
 section DegreeZero
 
 variable {k : Type u} [Field k] (K : Type u) [Field K] [IsAlgClosed K] [Algebra k K]
-  (X : Over (Spec (.of k))) (B : BigEtaleSite.{u}) (hS : B.Contains (Spec (.of k)))
+  (X : Over (Spec (.of k))) (B : AlgebraicGeometry.BigEtaleSite.{u}) (hS : B.Contains (Spec (.of k)))
 
 /-- The geometric point `Spec K ⟶ Spec k` of `Spec k`, its morphism being the structure morphism
 `specAlgebraMap k K` on the nose. -/
-abbrev fieldGeometricPoint : GeometricPoint (Spec (.of k)) where
+abbrev fieldGeometricPoint : AlgebraicGeometry.GeometricPoint (Spec (.of k)) where
   residueField := K
   hom := specAlgebraMap k K
 
@@ -82,32 +82,32 @@ def fibreSectionsComparisonAb :
     smallEtalePushforwardAb X.hom ⋙ smallEtaleStalkAb (specAlgebraMap k K) ⟶
       smallEtalePullbackAb (pullback.fst X.hom (specAlgebraMap k K)) ⋙
         Sheaf.Γ (smallEtaleTopology (fieldBaseChange X K)) Ab.{u + 1} :=
-  pushforwardStalkToStrictHenselizationSectionsAb B hS X.hom (fieldGeometricPoint K) ≫
+  AlgebraicGeometry.pushforwardStalkToStrictHenselizationSectionsAb B hS X.hom (fieldGeometricPoint K) ≫
     Functor.whiskerLeft
       (smallEtalePullbackAb
-        (strictHenselizationBaseChangeToSource B hS X.hom (fieldGeometricPoint K)))
+        (AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS X.hom (fieldGeometricPoint K)))
       (smallEtaleGlobalSectionsRestrictionAb
-        (geometricFibreToStrictHenselizationBaseChange B hS X.hom (fieldGeometricPoint K))) ≫
+        (AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange B hS X.hom (fieldGeometricPoint K))) ≫
     (Functor.associator _ _ _).inv ≫
-    Functor.whiskerRight (geometricFibrePullbackAbCompIso B hS X.hom (fieldGeometricPoint K)).hom
-      (Sheaf.Γ (smallEtaleTopology (geometricFibre X.hom (fieldGeometricPoint K))) Ab.{u + 1})
+    Functor.whiskerRight (AlgebraicGeometry.geometricFibrePullbackAbCompIso B hS X.hom (fieldGeometricPoint K)).hom
+      (Sheaf.Γ (smallEtaleTopology (AlgebraicGeometry.geometricFibre X.hom (fieldGeometricPoint K))) Ab.{u + 1})
 
 /-- The defining equation of `Stacks.Frobenius.fibreSectionsComparisonAb`: the canonical map from
 the stalk to sections over the base change to the strict henselization, followed by restriction to
 the geometric fibre. -/
 theorem fibreSectionsComparisonAb_def :
     fibreSectionsComparisonAb K X B hS =
-      (pushforwardStalkToStrictHenselizationSectionsAb B hS X.hom (fieldGeometricPoint K) ≫
+      (AlgebraicGeometry.pushforwardStalkToStrictHenselizationSectionsAb B hS X.hom (fieldGeometricPoint K) ≫
           Functor.whiskerLeft
             (smallEtalePullbackAb
-              (strictHenselizationBaseChangeToSource B hS X.hom (fieldGeometricPoint K)))
+              (AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS X.hom (fieldGeometricPoint K)))
             (smallEtaleGlobalSectionsRestrictionAb
-              (geometricFibreToStrictHenselizationBaseChange B hS X.hom
+              (AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange B hS X.hom
                 (fieldGeometricPoint K))) ≫
           (Functor.associator _ _ _).inv ≫
           Functor.whiskerRight
-            (geometricFibrePullbackAbCompIso B hS X.hom (fieldGeometricPoint K)).hom
-            (Sheaf.Γ (smallEtaleTopology (geometricFibre X.hom (fieldGeometricPoint K)))
+            (AlgebraicGeometry.geometricFibrePullbackAbCompIso B hS X.hom (fieldGeometricPoint K)).hom
+            (Sheaf.Γ (smallEtaleTopology (AlgebraicGeometry.geometricFibre X.hom (fieldGeometricPoint K)))
               Ab.{u + 1}) :
         smallEtalePushforwardAb X.hom ⋙ smallEtaleStalkAb (specAlgebraMap k K) ⟶
           smallEtalePullbackAb (pullback.fst X.hom (specAlgebraMap k K)) ⋙
@@ -118,23 +118,23 @@ theorem fibreSectionsComparisonAb_def :
 henselization, is the morphism `fibreLift`. -/
 theorem geometricFibreToStrictHenselizationBaseChange_comp_etaleLift (W : (Spec (.of k)).Etale)
     (u : (Scheme.pointSmallEtale (specAlgebraMap k K)).fiber.obj W) :
-    geometricFibreToStrictHenselizationBaseChange B hS X.hom (fieldGeometricPoint K) ≫
-        strictHenselizationBaseChangeEtaleLift B hS X.hom (fieldGeometricPoint K) W u =
+    AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange B hS X.hom (fieldGeometricPoint K) ≫
+        AlgebraicGeometry.strictHenselizationBaseChangeEtaleLift B hS X.hom (fieldGeometricPoint K) W u =
       fibreLift K X W u := by
   refine pullback.hom_ext ?_ ?_
   · refine (Category.assoc _ _ _).trans ?_
-    refine (congrArg (geometricFibreToStrictHenselizationBaseChange B hS X.hom
+    refine (congrArg (AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange B hS X.hom
       (fieldGeometricPoint K) ≫ ·) (pullback.lift_fst _ _ _)).trans ?_
     refine (Category.assoc _ _ _).symm.trans ?_
-    refine (congrArg (· ≫ strictHenselizationNeighborhoodLift B (Spec (.of k)) hS
+    refine (congrArg (· ≫ AlgebraicGeometry.strictHenselizationNeighborhoodLift B (Spec (.of k)) hS
       (fieldGeometricPoint K) W u) (pullback.lift_snd _ _ _)).trans ?_
     refine (Category.assoc _ _ _).trans ?_
-    refine (congrArg (geometricFibreToPoint X.hom (fieldGeometricPoint K) ≫ ·)
-      (geometricPointToStrictHenselization_comp_neighborhoodLift B (Spec (.of k)) hS
+    refine (congrArg (AlgebraicGeometry.geometricFibreToPoint X.hom (fieldGeometricPoint K) ≫ ·)
+      (AlgebraicGeometry.geometricPointToStrictHenselization_comp_neighborhoodLift B (Spec (.of k)) hS
         (fieldGeometricPoint K) W u)).trans ?_
     exact (pullback.lift_fst _ _ _).symm
   · refine (Category.assoc _ _ _).trans ?_
-    refine (congrArg (geometricFibreToStrictHenselizationBaseChange B hS X.hom
+    refine (congrArg (AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange B hS X.hom
       (fieldGeometricPoint K) ≫ ·) (pullback.lift_snd _ _ _)).trans ?_
     exact (pullback.lift_fst _ _ _).trans (pullback.lift_snd _ _ _).symm
 
@@ -148,51 +148,51 @@ theorem toPresheafFiber_comp_fibreSectionsComparisonAb (W : (Spec (.of k)).Etale
         (fibreSectionsComparisonAb K X B hS).app F =
       fibreGerm K X F W u := by
   rw [fibreSectionsComparisonAb_def]
-  have h1 := pushforwardStalkToStrictHenselizationSectionsAb_toPresheafFiber B hS X.hom
+  have h1 := AlgebraicGeometry.pushforwardStalkToStrictHenselizationSectionsAb_toPresheafFiber B hS X.hom
     (fieldGeometricPoint K) W u F
   have h2 := smallEtaleSectionsPullbackAb_comp_base
-    (strictHenselizationBaseChangeToSource B hS X.hom (fieldGeometricPoint K))
-    (geometricFibreToStrictHenselizationBaseChange B hS X.hom (fieldGeometricPoint K))
+    (AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS X.hom (fieldGeometricPoint K))
+    (AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange B hS X.hom (fieldGeometricPoint K))
     ((smallEtaleBaseChange X.hom).obj W)
-    (strictHenselizationBaseChangeEtaleLift B hS X.hom (fieldGeometricPoint K) W u)
+    (AlgebraicGeometry.strictHenselizationBaseChangeEtaleLift B hS X.hom (fieldGeometricPoint K) W u)
     (by exact pullback.lift_snd _ _ _)
     (by rw [Category.assoc]; exact congrArg _ (pullback.lift_snd _ _ _))
   have h3 := smallEtaleSectionsPullbackAb_congr_base ((smallEtaleBaseChange X.hom).obj W)
-    (geometricFibreToStrictHenselizationBaseChange_comp_toSource B hS X.hom
+    (AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange_comp_toSource B hS X.hom
       (fieldGeometricPoint K))
     (geometricFibreToStrictHenselizationBaseChange_comp_etaleLift K X B hS W u)
     (by rw [Category.assoc]; exact congrArg _ (pullback.lift_snd _ _ _))
     (fibreLift_comp_hom K X W u)
   have key : Functor.whiskerLeft
         (smallEtalePullbackAb
-          (strictHenselizationBaseChangeToSource B hS X.hom (fieldGeometricPoint K)))
+          (AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS X.hom (fieldGeometricPoint K)))
         (smallEtaleGlobalSectionsRestrictionAb
-          (geometricFibreToStrictHenselizationBaseChange B hS X.hom (fieldGeometricPoint K))) ≫
+          (AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange B hS X.hom (fieldGeometricPoint K))) ≫
       (Functor.associator _ _ _).inv ≫
       Functor.whiskerRight
-        (geometricFibrePullbackAbCompIso B hS X.hom (fieldGeometricPoint K)).hom
-        (Sheaf.Γ (smallEtaleTopology (geometricFibre X.hom (fieldGeometricPoint K)))
+        (AlgebraicGeometry.geometricFibrePullbackAbCompIso B hS X.hom (fieldGeometricPoint K)).hom
+        (Sheaf.Γ (smallEtaleTopology (AlgebraicGeometry.geometricFibre X.hom (fieldGeometricPoint K)))
           Ab.{u + 1}) =
       Functor.whiskerLeft
         (smallEtalePullbackAb
-          (strictHenselizationBaseChangeToSource B hS X.hom (fieldGeometricPoint K)))
+          (AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS X.hom (fieldGeometricPoint K)))
         (smallEtaleGlobalSectionsRestrictionAb
-          (geometricFibreToStrictHenselizationBaseChange B hS X.hom (fieldGeometricPoint K))) ≫
+          (AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange B hS X.hom (fieldGeometricPoint K))) ≫
       (Functor.associator _ _ _).inv ≫
       Functor.whiskerRight
         (smallEtalePullbackAbCompIso
-          (geometricFibreToStrictHenselizationBaseChange B hS X.hom (fieldGeometricPoint K))
-          (strictHenselizationBaseChangeToSource B hS X.hom (fieldGeometricPoint K))).hom
-        (Sheaf.Γ (smallEtaleTopology (geometricFibre X.hom (fieldGeometricPoint K)))
+          (AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange B hS X.hom (fieldGeometricPoint K))
+          (AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS X.hom (fieldGeometricPoint K))).hom
+        (Sheaf.Γ (smallEtaleTopology (AlgebraicGeometry.geometricFibre X.hom (fieldGeometricPoint K)))
           Ab.{u + 1}) ≫
       Functor.whiskerRight
-        (eqToIso (congrArg (fun m : geometricFibre X.hom (fieldGeometricPoint K) ⟶ X.left =>
+        (eqToIso (congrArg (fun m : AlgebraicGeometry.geometricFibre X.hom (fieldGeometricPoint K) ⟶ X.left =>
           smallEtalePullbackAb m)
-          (geometricFibreToStrictHenselizationBaseChange_comp_toSource B hS X.hom
+          (AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange_comp_toSource B hS X.hom
             (fieldGeometricPoint K)))).hom
-        (Sheaf.Γ (smallEtaleTopology (geometricFibre X.hom (fieldGeometricPoint K)))
+        (Sheaf.Γ (smallEtaleTopology (AlgebraicGeometry.geometricFibre X.hom (fieldGeometricPoint K)))
           Ab.{u + 1}) := by
-    rw [geometricFibrePullbackAbCompIso_hom, Functor.whiskerRight_comp]
+    rw [AlgebraicGeometry.geometricFibrePullbackAbCompIso_hom, Functor.whiskerRight_comp]
     rfl
   rw [h2] at h3
   simp only [Category.assoc] at h3
@@ -217,12 +217,12 @@ variable {k : Type u} [Field k] (K : Type u) [Field K] [IsAlgClosed K] [Algebra 
 
 /-- A big étale site containing `Spec k`. The comparison of Theorem 03Q9 is built inside a big
 étale site, but does not depend on it (`Stacks.Frobenius.fibreSectionsComparisonAb_eq`). -/
-noncomputable abbrev fieldBigEtaleSite : BigEtaleSite.{u} :=
-  BigEtaleSite.ofSet {Spec (.of k)}
+noncomputable abbrev fieldBigEtaleSite : AlgebraicGeometry.BigEtaleSite.{u} :=
+  AlgebraicGeometry.BigEtaleSite.ofSet {Spec (.of k)}
 
 /-- The big étale site `Stacks.Frobenius.fieldBigEtaleSite` contains `Spec k`. -/
 theorem fieldBigEtaleSite_contains : (fieldBigEtaleSite (k := k)).Contains (Spec (.of k)) :=
-  BigEtaleSite.contains_ofSet _ rfl
+  AlgebraicGeometry.BigEtaleSite.contains_ofSet _ rfl
 
 /-- **The degree-zero comparison of Étale Cohomology, Theorem 03Q9, at `Spec K ⟶ Spec k`, as a
 natural transformation.** Its component at `F` is the comparison

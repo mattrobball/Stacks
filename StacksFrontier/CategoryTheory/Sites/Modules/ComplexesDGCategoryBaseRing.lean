@@ -74,7 +74,7 @@ namespace CategoryTheory.Linear
 through its image. This is restriction of scalars for a linear structure, and it is data rather
 than an instance because the ring map is. -/
 @[instance_reducible]
-public def ofRingHom {R S : Type*} [CommRing R] [CommRing S] {D : Type u} [Category.{v} D]
+public def _root_.Stacks.CategoryTheory.Linear.ofRingHom {R S : Type*} [CommRing R] [CommRing S] {D : Type u} [Category.{v} D]
     [Preadditive D] [Linear S D] (φ : R →+* S) : Linear R D where
   homModule P Q :=
     { smul := fun x f => φ x • f
@@ -88,9 +88,9 @@ public def ofRingHom {R S : Type*} [CommRing R] [CommRing S] {D : Type u} [Categ
   comp_smul P Q T f x g := Linear.comp_smul P Q T f (φ x) g
 
 /-- Scalars act through the ring map. -/
-public theorem ofRingHom_smul {R S : Type*} [CommRing R] [CommRing S] {D : Type u}
+public theorem _root_.Stacks.CategoryTheory.Linear.ofRingHom_smul {R S : Type*} [CommRing R] [CommRing S] {D : Type u}
     [Category.{v} D] [Preadditive D] [Linear S D] (φ : R →+* S) {P Q : D} (x : R) (f : P ⟶ Q) :
-    letI := ofRingHom (D := D) φ
+    letI := Stacks.CategoryTheory.Linear.ofRingHom (D := D) φ
     x • f = φ x • f := rfl
 
 end CategoryTheory.Linear
@@ -100,7 +100,7 @@ namespace AlgebraicGeometry.RingedSite
 /-- The rings of sections of the structure sheaf of a ringed site are commutative. Only
 commutativity of the multiplication is asserted, so no second `Ring` instance on the sections is
 introduced. -/
-public instance ringSheafSectionsIsMulCommutative (X : RingedSite.{u, v, w}) (U : X.Cᵒᵖ) :
+public instance _root_.Stacks.AlgebraicGeometry.RingedSite.ringSheafSectionsIsMulCommutative (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}) (U : X.Cᵒᵖ) :
     IsMulCommutative ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj U) :=
   ⟨⟨fun a b => mul_comm (G := X.O.obj.obj U) a b⟩⟩
 
@@ -161,7 +161,7 @@ the complexes of `O`-modules form a differential graded category over `R`: scala
 the global sections of `O`. -/
 public def compDGOver (R : Type*) [CommRing R] (a : AlgebraSheaf O R) :
     DGCategory R :=
-  letI := Linear.ofRingHom (D := SheafOfModules.{w} O) a.toGlobalSections
+  letI := CategoryTheory.Linear.ofRingHom (D := SheafOfModules.{w} O) a.toGlobalSections
   CochainComplex.dgCategoryLinear (SheafOfModules.{w} O) R
 
 /-- **The endomorphism differential graded algebra of a complex of `O`-modules over an arbitrary

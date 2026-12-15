@@ -47,7 +47,8 @@ finite sets to place it in the universe where the fibre functor takes its values
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 open scoped FintypeCatDiscrete
 
 universe u v u' v' w
@@ -193,3 +194,4 @@ public theorem fixed_quotientSwitch
   simpa using fixed_quotient U g hg
 
 end CategoryTheory
+end Stacks

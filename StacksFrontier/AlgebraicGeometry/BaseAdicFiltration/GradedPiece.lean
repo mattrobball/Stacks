@@ -95,7 +95,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.BaseAdicFiltration
 
@@ -213,7 +213,7 @@ def specialFibreIso :
       (adicProj p I 1 F)) :=
     isIso_idealPowerQuotientMap_cokernel_π (baseIdeal p I) (baseIdeal p I) 1 1 le_rfl F
   exact doubleIdealPowerQuotientIso (baseIdeal p I) (baseIdeal p I) 1 (n + 1)
-    (Scheme.IdealSheafData.pow_le_pow_of_le (baseIdeal p I) (Nat.le_add_left 1 n))
+    (AlgebraicGeometry.Scheme.IdealSheafData.pow_le_pow_of_le (baseIdeal p I) (Nat.le_add_left 1 n))
     (adicProj p I 1 F) (idealPowerMultiple_idealPowerQuotient_eq_bot (baseIdeal p I) 1 F)
 
 end SpecialFibreIso

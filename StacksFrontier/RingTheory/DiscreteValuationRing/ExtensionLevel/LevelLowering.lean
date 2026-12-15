@@ -477,7 +477,7 @@ theorem exists_totallyRamified_isWeakSolution_or_extensionLevel_le_or_finiteSupp
           apply (hker₁ _).mpr
           have hdiv : π ^ m ∣ b := by
             rwa [hπ.maximalIdeal_eq, Ideal.span_singleton_pow, Ideal.mem_span_singleton] at hb
-          have h := map_dvd (algebraMap B B₁) hdiv
+          have h := _root_.map_dvd (algebraMap B B₁) hdiv
           simpa only [map_pow, ← htBpow, ← pow_mul, Nat.mul_comm q m] using h)
         have hψ (b : B) : ψ (qB b) = q₁ (algebraMap B B₁ b) := rfl
         let σ₁ := ψ.comp σbar

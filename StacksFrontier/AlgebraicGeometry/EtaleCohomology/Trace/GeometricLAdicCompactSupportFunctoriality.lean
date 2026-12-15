@@ -32,7 +32,7 @@ endomorphisms acts on its compactly supported cohomology, and `π_X^*` is linear
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
@@ -70,7 +70,7 @@ end AdditivityQ
 section CompactSupport
 
 variable (Λ : Type) [Ring Λ] {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f))
+  (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 /-- **`RΓ_c(X_k̄, -)` is additive.** -/
@@ -104,29 +104,29 @@ public theorem Equivalence.additive_functor' {C D : Type*} [Category* C] [Catego
 
 /-! ### Functoriality of `Hⁱ_c(X_k̄, F)` in the ℓ-adic sheaf -/
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
 
 variable [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
   ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+variable [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+  HasWeakSheafify ((topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.obj X.property)
+  (topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-variable [IsNoetherian X.obj] [Fact ℓ.Prime]
+variable [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
 
 variable {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 /-- `Hⁱ_c(X_k̄, -|_{X_k̄})` with `ℤ_[ℓ]`-coefficients is additive. -/
 public instance additive_geometricCompactSupportPadicCohomology (i : ℤ) :
     (geometricCompactSupportPadicCohomology B X ℓ f j kbar i).Additive := by
   have := Equivalence.additive_functor'
-    (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ]))
+    (sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ]))
   have := additive_liftSingle ℤ_[ℓ] X.obj (fun _ => ⟨0, inferInstance⟩)
   have : (padicCoefficientComplex B X ℓ).Additive := by
     dsimp only [padicCoefficientComplex]
@@ -140,13 +140,13 @@ variable {B X ℓ}
 `ℤ_[ℓ]`-modules. -/
 public def LAdicSheaf.padicLevelMap {F G : LAdicSheaf B X ℓ} (φ : F ⟶ G) (n : ℕ) :
     LAdicSheaf.padicLevel B X ℓ F n ⟶ LAdicSheaf.padicLevel B X ℓ G n :=
-  (sheafCompose (SmallEtale.topology B X.obj X.property)
+  (sheafCompose (topology B X.obj X.property)
     (ModuleCat.restrictScalars.{u + 1, 0, 0} (PadicInt.toZModPow (n + 1)))).map (φ.app n)
 
 /-- On sections, `padicLevelMap φ n` acts as the level-`n` component of `φ`. -/
 @[simp]
 public theorem LAdicSheaf.padicLevelMap_hom_app_apply {F G : LAdicSheaf B X ℓ} (φ : F ⟶ G)
-    (n : ℕ) (V : (SmallEtale B X.obj X.property)ᵒᵖ) (x : (F.level n).obj.obj V) :
+    (n : ℕ) (V : (AlgebraicGeometry.SmallEtale B X.obj X.property)ᵒᵖ) (x : (F.level n).obj.obj V) :
     ((LAdicSheaf.padicLevelMap φ n).hom.app V).hom x = ((φ.app n).hom.app V).hom x :=
   rfl
 

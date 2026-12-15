@@ -37,6 +37,7 @@ K-injective resolution.
 * [Stacks Project, Tag 079P](https://stacks.math.columbia.edu/tag/079P)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.additive_affineSpaceAssociatedModuleEquivalence_functor
 attribute [local instance] AlgebraicGeometry.Space.additive_affineSpaceGlobalSections
@@ -52,17 +53,18 @@ attribute [local instance] ModuleCat.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
   isClosedUnderKernels_quasicoherentSheaves_schemeUniverse
   isClosedUnderCokernels_quasicoherentSheaves quasicoherentSheaves_abelian_of_closure
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (hAffine : IsAffineSpace B S hS F)
 
@@ -136,3 +138,4 @@ def derivedCoheratorIsoDerivedGlobalSectionsAssociated_of_isAffineSpace :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

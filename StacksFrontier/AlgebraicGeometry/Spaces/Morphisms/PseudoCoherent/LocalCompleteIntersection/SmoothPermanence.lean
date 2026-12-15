@@ -34,24 +34,26 @@ commutativity.
 * [Stacks Project, Tag 02X1](https://stacks.math.columbia.edu/tag/02X1)
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Let `P` and `Q` be properties of morphisms of schemes with `P` étale local on the source and
 target, and suppose `P` can be cancelled on the right by `Q`: whenever `v` has `Q` and `u ≫ v`
 has `P`, then `u` has `P`. Then the induced every-étale-chart properties cancel the same way for
 morphisms of algebraic spaces over `S`. -/
 private theorem holdsOnEveryEtaleChart_of_comp_of_holdsOnEveryEtaleChart
-    (P Q : MorphismProperty Scheme.{u})
+    (P Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hP : IsEtaleLocalOnSourceAndTarget P)
-    (hcancel : ∀ {A A' C : Scheme.{u}} (u : A ⟶ A') (v : A' ⟶ C), Q v → P (u ≫ v) → P u)
+    (hcancel : ∀ {A A' C : AlgebraicGeometry.Scheme.{u}} (u : A ⟶ A') (v : A' ⟶ C), Q v → P (u ≫ v) → P u)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hZ : IsAlgebraicSpace B S hS Z)
@@ -62,7 +64,7 @@ private theorem holdsOnEveryEtaleChart_of_comp_of_holdsOnEveryEtaleChart
   let T := BigFppfOver.toScheme B S hS
   let QSurjective : MorphismProperty (BigFppfOver B S hS) :=
     MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u}) T
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   let R := QSurjective.presheaf
   have : QSurjective.IsStableUnderComposition :=
     inverseImage_isStableUnderComposition B S hS surjective_isStableUnderComposition.{u}
@@ -110,16 +112,17 @@ public theorem isLocalCompleteIntersection_of_comp_of_isSmooth
     (hfg : IsLocalCompleteIntersection B S hS (f ≫ g)) :
     IsLocalCompleteIntersection B S hS f :=
   holdsOnEveryEtaleChart_of_comp_of_holdsOnEveryEtaleChart B S hS
-    (@_root_.AlgebraicGeometry.IsLocalCompleteIntersectionMorphism.{u} :
-      MorphismProperty Scheme.{u})
-    (@AlgebraicGeometry.Smooth.{u} : MorphismProperty Scheme.{u})
+    (@IsLocalCompleteIntersectionMorphism.{u} :
+      MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (isEtaleLocalOnSourceAndTarget_isLocalCompleteIntersectionMorphism
-      _root_.AlgebraicGeometry.isLocalCompleteIntersectionMorphism_isLocalAtSource_etale)
+      isLocalCompleteIntersectionMorphism_isLocalAtSource_etale)
     (fun u v hv huv =>
-      @_root_.AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_comp_of_smooth _ _ _ u v hv
+      @isLocalCompleteIntersectionMorphism_of_comp_of_smooth _ _ _ u v hv
         huv)
     hX hY hZ f g hg hfg
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

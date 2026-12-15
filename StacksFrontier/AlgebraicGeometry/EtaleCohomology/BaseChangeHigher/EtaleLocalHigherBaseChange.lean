@@ -46,8 +46,8 @@ on the small étale site of `T` and a degree `q`, if the base change map
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -105,7 +105,7 @@ adjoint is extension by zero, which preserves monomorphisms. -/
 private theorem injective_etaleRestriction_obj {U V : Scheme.{u}} (j : U ⟶ V) [Etale j]
     (M : Sheaf (smallEtaleTopology V) AddCommGrpCat.{max (u + 1) v}) (hM : Injective M) :
     Injective ((etaleRestriction.{u, v} j).obj M) :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} V
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} V
   (extensionByZeroAdj.{u, v} j).map_injective M hM
 
 /-- **Restriction along an étale morphism is left adjoint to the direct image**, on abelian
@@ -113,7 +113,7 @@ sheaves: the adjunction induced on sheaves by the site-level adjunction
 `AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj`. -/
 private def smallEtaleRestrictionAdjunctionAb {U V : Scheme.{u}} (j : U ⟶ V) [Etale j] :
     etaleRestrictionAt j Ab.{u + 1} ⊣ smallEtalePushforwardAb j :=
-  (smallEtaleComposeBaseChangeAdj j).sheafPushforwardContinuous (E := Ab.{u + 1})
+  (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj j).sheafPushforwardContinuous (E := Ab.{u + 1})
     (smallEtaleTopology U) (smallEtaleTopology V)
 
 /-- **The inverse image of an injective abelian sheaf along an étale morphism is injective.**
@@ -133,7 +133,7 @@ private theorem injective_smallEtalePullbackAb_obj (e : Y ⟶ T) [Etale e]
 rather than as an instance. -/
 private theorem rightAcyclic_of_injective {A B : Type*} [Category* A] [Category* B]
     [Abelian A] [Abelian B] [HasDerivedCategory A] [HasDerivedCategory B] [EnoughInjectives A]
-    (F : A ⥤ B) [F.Additive] (M : A) (hM : Injective M) : F.rightAcyclic M :=
+    (F : A ⥤ B) [F.Additive] (M : A) (hM : Injective M) : (CategoryTheory.Functor.rightAcyclic F M) :=
   have := hM
   CategoryTheory.Functor.rightAcyclic_of_injective F M
 
@@ -286,8 +286,8 @@ theorem isIso_higherBaseChangeMapAb_app_of_isIso_local
   refine isIso_of_isIso_etaleRestrictionAt _ D.u
     (coversTop_smallEtaleObj_cover D hEt) fun i => ?_
   have : Etale (D.v i) := D.etale_v i
-  have : Etale (D.toY_i i) := Etale.etale_of_isPullback_snd (D.upper_cartesian i)
-  have : Etale (D.toT_i i) := Etale.etale_of_isPullback_snd (D.lower_cartesian i)
+  have : Etale (D.toY_i i) := AlgebraicGeometry.Scheme.Etale.etale_of_isPullback_snd (D.upper_cartesian i)
+  have : Etale (D.toT_i i) := AlgebraicGeometry.Scheme.Etale.etale_of_isPullback_snd (D.lower_cartesian i)
   have hlower : IsIso ((higherBaseChangeMapAb (D.v i) D.g (D.g_i i) (D.toT_i i)
       (D.lower_cartesian i).w q).app D.F) :=
     isIso_higherBaseChangeMapAb_app_of_isPullback (D.toT_i i) (D.g_i i) D.g (D.v i)

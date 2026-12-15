@@ -102,23 +102,23 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 /-- Raising the universe of a point does not change the fibre of a presheaf: the two fibres
 are colimits over equivalent categories of neighbourhoods, along the same projection. -/
-noncomputable def uliftPresheafFiberIso {A : Type u'} [Category.{v'} A]
+noncomputable def _root_.Stacks.CategoryTheory.GrothendieckTopology.Point.uliftPresheafFiberIso {A : Type u'} [Category.{v'} A]
     [HasColimitsOfSize.{w, w} A] [HasColimitsOfSize.{max w w', max w w'} A]
     (Φ : J.Point.{w}) :
-    (Φ.ulift.{w'}).presheafFiber (A := A) ≅ Φ.presheafFiber (A := A) := by
-  let e : (Φ.ulift.{w'}).fiber.Elements ≌ Φ.fiber.Elements :=
-    (Functor.Elements.uliftEquiv.{w'} Φ.fiber).symm
+    ((Stacks.CategoryTheory.GrothendieckTopology.Point.ulift.{w'} Φ)).presheafFiber (A := A) ≅ Φ.presheafFiber (A := A) := by
+  let e : ((Stacks.CategoryTheory.GrothendieckTopology.Point.ulift.{w'} Φ)).fiber.Elements ≌ Φ.fiber.Elements :=
+    (Stacks.CategoryTheory.Functor.Elements.uliftEquiv.{w'} Φ.fiber).symm
   let E := e.op.functor
   let π₁ : (Φ.fiber.Elements)ᵒᵖ ⥤ Cᵒᵖ := (Functor.Elements.π Φ.fiber).op
-  let π₂ : ((Φ.ulift.{w'}).fiber.Elements)ᵒᵖ ⥤ Cᵒᵖ :=
-    (Functor.Elements.π (Φ.ulift.{w'}).fiber).op
+  let π₂ : (((Stacks.CategoryTheory.GrothendieckTopology.Point.ulift.{w'} Φ)).fiber.Elements)ᵒᵖ ⥤ Cᵒᵖ :=
+    (Functor.Elements.π ((Stacks.CategoryTheory.GrothendieckTopology.Point.ulift.{w'} Φ)).fiber).op
   have hπ : E ⋙ π₁ = π₂ := rfl
-  let L : (((Φ.ulift.{w'}).fiber.Elements)ᵒᵖ ⥤ A) ⥤ A := Limits.colim
+  let L : ((((Stacks.CategoryTheory.GrothendieckTopology.Point.ulift.{w'} Φ)).fiber.Elements)ᵒᵖ ⥤ A) ⥤ A := Limits.colim
   let W : (Cᵒᵖ ⥤ A) ⥤ ((Φ.fiber.Elements)ᵒᵖ ⥤ A) :=
     (Functor.whiskeringLeft _ _ A).obj π₁
-  let H : (((Φ.fiber.Elements)ᵒᵖ) ⥤ A) ⥤ (((Φ.ulift.{w'}).fiber.Elements)ᵒᵖ ⥤ A) :=
+  let H : (((Φ.fiber.Elements)ᵒᵖ) ⥤ A) ⥤ ((((Stacks.CategoryTheory.GrothendieckTopology.Point.ulift.{w'} Φ)).fiber.Elements)ᵒᵖ ⥤ A) :=
     (Functor.whiskeringLeft _ _ A).obj E
-  let W' : (Cᵒᵖ ⥤ A) ⥤ (((Φ.ulift.{w'}).fiber.Elements)ᵒᵖ ⥤ A) :=
+  let W' : (Cᵒᵖ ⥤ A) ⥤ ((((Stacks.CategoryTheory.GrothendieckTopology.Point.ulift.{w'} Φ)).fiber.Elements)ᵒᵖ ⥤ A) :=
     (Functor.whiskeringLeft _ _ A).obj π₂
   have hW : W' = W ⋙ H := by
     dsimp only [W', W, H]
@@ -133,7 +133,7 @@ end CategoryTheory.GrothendieckTopology.Point
 
 namespace Stacks
 
-open AlgebraicGeometry.SheafOfModules
+open _root_.AlgebraicGeometry.SheafOfModules
 
 section RingULift
 
@@ -145,7 +145,7 @@ the lift is `uliftFunctor`, which preserves all colimits, and the forgetful func
 `CommRingCat` reflects isomorphisms. -/
 private theorem preservesColimit_commRingCatULift {D : Type u₁} [Category.{v₁} D] [IsFiltered D]
     [LocallySmall.{u} D] [FinallySmall.{u} D] (R : D ⥤ CommRingCat.{u}) :
-    PreservesColimit R commRingCatULift.{u, u + 1} := by
+    PreservesColimit R AlgebraicGeometry.SheafOfModules.commRingCatULift.{u, u + 1} := by
   let : PreservesColimitsOfShape D (forget CommRingCat.{u}) :=
     FinallySmall.preservesColimitsOfShape_of_isFiltered.{u} D _
   let : PreservesFilteredColimitsOfSize.{u, u} (forget CommRingCat.{u + 1}) :=
@@ -156,13 +156,13 @@ private theorem preservesColimit_commRingCatULift {D : Type u₁} [Category.{v�
     FinallySmall.preservesColimitsOfShape_of_isFiltered.{u} D _
   let : HasColimitsOfShape D CommRingCat.{u + 1} :=
     hasColimitsOfShape_of_finallySmall.{u} D _
-  let : PreservesColimit R (commRingCatULift.{u, u + 1} ⋙ forget CommRingCat.{u + 1}) := by
+  let : PreservesColimit R (AlgebraicGeometry.SheafOfModules.commRingCatULift.{u, u + 1} ⋙ forget CommRingCat.{u + 1}) := by
     change PreservesColimit R (forget CommRingCat.{u} ⋙ uliftFunctor.{u + 1, u})
     infer_instance
-  let : ReflectsColimit (R ⋙ commRingCatULift.{u, u + 1})
+  let : ReflectsColimit (R ⋙ AlgebraicGeometry.SheafOfModules.commRingCatULift.{u, u + 1})
       (forget CommRingCat.{u + 1}) := reflectsColimit_of_reflectsIsomorphisms _ _
   exact preservesColimit_of_reflects_of_preserves (K := R)
-    commRingCatULift.{u, u + 1} (forget CommRingCat.{u + 1})
+    AlgebraicGeometry.SheafOfModules.commRingCatULift.{u, u + 1} (forget CommRingCat.{u + 1})
 
 /-- Lifting the universe of a commutative ring preserves filtered colimits indexed by a
 category small enough to index colimits of rings in the smaller universe. -/
@@ -171,29 +171,29 @@ alias preservesColimit_commRingCatULift' := preservesColimit_commRingCatULift
 /-- The fibre at the universe lift of a point of a presheaf of rings whose sections have been
 lifted is the universe lift of the fibre at the point. -/
 noncomputable def uliftRingFiberIso' (Φ : J.Point.{u}) (R : Cᵒᵖ ⥤ CommRingCat.{u}) :
-    ((Φ.ulift.{u + 1}).presheafFiber (A := CommRingCat.{u + 1})).obj
-        (R ⋙ commRingCatULift.{u, u + 1}) ≅
-      commRingCatULift.{u, u + 1}.obj
+    (((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} Φ)).presheafFiber (A := CommRingCat.{u + 1})).obj
+        (R ⋙ AlgebraicGeometry.SheafOfModules.commRingCatULift.{u, u + 1}) ≅
+      AlgebraicGeometry.SheafOfModules.commRingCatULift.{u, u + 1}.obj
         ((Φ.presheafFiber (A := CommRingCat.{u})).obj R) := by
-  let e := (Functor.Elements.uliftEquiv.{u + 1} Φ.fiber).symm.op
+  let e := (CategoryTheory.Functor.Elements.uliftEquiv.{u + 1} Φ.fiber).symm.op
   let π := (Functor.Elements.π Φ.fiber).op
   letI : HasColimitsOfSize.{u, u} CommRingCat.{u + 1} :=
     hasColimitsOfSizeShrink.{u, u, u + 1, u + 1} _
   letI : HasColimitsOfShape Φ.fiber.Elementsᵒᵖ CommRingCat.{u + 1} :=
     hasColimitsOfShape_of_finallySmall.{u} _ _
   letI := preservesColimit_commRingCatULift' (π ⋙ R)
-  exact Functor.Final.colimitIso e.functor (π ⋙ R ⋙ commRingCatULift.{u, u + 1}) ≪≫
-    (preservesColimitIso commRingCatULift.{u, u + 1} (π ⋙ R)).symm
+  exact Functor.Final.colimitIso e.functor (π ⋙ R ⋙ AlgebraicGeometry.SheafOfModules.commRingCatULift.{u, u + 1}) ≪≫
+    (preservesColimitIso AlgebraicGeometry.SheafOfModules.commRingCatULift.{u, u + 1} (π ⋙ R)).symm
 
 /-- `Stacks.uliftRingFiberIso'` carries the germ of a lifted section to the lift of its germ. -/
 theorem uliftRingFiberIso'_germ (Φ : J.Point.{u}) (R : Cᵒᵖ ⥤ CommRingCat.{u}) (U : C)
     (x : Φ.fiber.obj U) :
-    (Φ.ulift.{u + 1}).toPresheafFiber U (ULift.up x) (R ⋙ commRingCatULift.{u, u + 1}) ≫
+    ((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} Φ)).toPresheafFiber U (ULift.up x) (R ⋙ AlgebraicGeometry.SheafOfModules.commRingCatULift.{u, u + 1}) ≫
         (uliftRingFiberIso' Φ R).hom =
-      commRingCatULift.{u, u + 1}.map (Φ.toPresheafFiber U x R) := by
-  let E := (Functor.Elements.uliftEquiv.{u + 1} Φ.fiber).symm.op.functor
+      AlgebraicGeometry.SheafOfModules.commRingCatULift.{u, u + 1}.map (Φ.toPresheafFiber U x R) := by
+  let E := (CategoryTheory.Functor.Elements.uliftEquiv.{u + 1} Φ.fiber).symm.op.functor
   let π := (Functor.Elements.π Φ.fiber).op
-  let L := commRingCatULift.{u, u + 1}
+  let L := AlgebraicGeometry.SheafOfModules.commRingCatULift.{u, u + 1}
   let : HasColimitsOfSize.{u, u} CommRingCat.{u + 1} :=
     hasColimitsOfSizeShrink.{u, u, u + 1, u + 1} _
   let := preservesColimit_commRingCatULift' (π ⋙ R)
@@ -208,15 +208,15 @@ theorem uliftRingFiberIso'_germ (Φ : J.Point.{u}) (R : Cᵒᵖ ⥤ CommRingCat.
 /-- `Stacks.uliftRingFiberIso'` is natural in the presheaf of rings. -/
 theorem uliftRingFiberIso'_naturality (Φ : J.Point.{u})
     {R T : Cᵒᵖ ⥤ CommRingCat.{u}} (g : R ⟶ T) :
-    (Φ.ulift.{u + 1}).presheafFiber.map
-        (Functor.whiskerRight g commRingCatULift.{u, u + 1}) ≫
+    ((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} Φ)).presheafFiber.map
+        (Functor.whiskerRight g AlgebraicGeometry.SheafOfModules.commRingCatULift.{u, u + 1}) ≫
         (uliftRingFiberIso' Φ T).hom =
       (uliftRingFiberIso' Φ R).hom ≫
-        commRingCatULift.{u, u + 1}.map (Φ.presheafFiber.map g) := by
-  apply (Φ.ulift.{u + 1}).presheafFiber_hom_ext
+        AlgebraicGeometry.SheafOfModules.commRingCatULift.{u, u + 1}.map (Φ.presheafFiber.map g) := by
+  apply ((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} Φ)).presheafFiber_hom_ext
   rintro U ⟨x⟩
-  rw [← Category.assoc, (Φ.ulift.{u + 1}).toPresheafFiber_naturality
-      (Functor.whiskerRight g commRingCatULift.{u, u + 1}) U (ULift.up x), Category.assoc,
+  rw [← Category.assoc, ((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} Φ)).toPresheafFiber_naturality
+      (Functor.whiskerRight g AlgebraicGeometry.SheafOfModules.commRingCatULift.{u, u + 1}) U (ULift.up x), Category.assoc,
     uliftRingFiberIso'_germ Φ T U x, ← Category.assoc, uliftRingFiberIso'_germ Φ R U x,
     ← Functor.map_comp, Φ.toPresheafFiber_naturality]
   rfl
@@ -226,8 +226,8 @@ presheaves of commutative rings has flat fibre at the universe lift of a point, 
 sections are lifted, exactly when it has flat fibre at the point itself. -/
 theorem uliftPresheafFiber_map_flat_iff (Φ : J.Point.{u})
     {R T : Cᵒᵖ ⥤ CommRingCat.{u}} (g : R ⟶ T) :
-    (((Φ.ulift.{u + 1}).presheafFiber (A := CommRingCat.{u + 1})).map
-        (Functor.whiskerRight g commRingCatULift.{u, u + 1})).hom.Flat ↔
+    ((((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} Φ)).presheafFiber (A := CommRingCat.{u + 1})).map
+        (Functor.whiskerRight g AlgebraicGeometry.SheafOfModules.commRingCatULift.{u, u + 1})).hom.Flat ↔
       ((Φ.presheafFiber (A := CommRingCat.{u})).map g).hom.Flat :=
   (RingHom.Flat.respectsIso.arrow_mk_iso_iff (Arrow.isoMk
     (uliftRingFiberIso' Φ R) (uliftRingFiberIso' Φ T)
@@ -421,29 +421,29 @@ theorem isFlatMapULift_iff_forall_isFlatModuleStalk {t : Type*} (p : t → J.Poi
     (hp : (ObjectProperty.ofObj p).IsConservativeFamilyOfPoints)
     {O O' : Sheaf J CommRingCat.{u}} (g : O ⟶ O') :
     AlgebraicGeometry.SheafOfModules.IsFlatMapULift.{u, u + 1, u} g ↔
-      ∀ i, IsFlatModuleStalk (p i) ((sheafULift.{u, u + 1, u} J).obj O)
-        (ringMapAsModule.{u + 1, u, u + 1} ((sheafULift.{u, u + 1, u} J).map g)) := by
+      ∀ i, IsFlatModuleStalk (p i) ((AlgebraicGeometry.SheafOfModules.sheafULift.{u, u + 1, u} J).obj O)
+        (ringMapAsModule.{u + 1, u, u + 1} ((AlgebraicGeometry.SheafOfModules.sheafULift.{u, u + 1, u} J).map g)) := by
   let : HasSheafify J AddCommGrpCat.{u + 1} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} J
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} J
   let : J.WEqualsLocallyBijective AddCommGrpCat.{u + 1} :=
-    wEqualsLocallyBijective_addCommGrpCat.{u + 1, u + 1, u} J
+    AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u + 1, u} J
   have h : AlgebraicGeometry.SheafOfModules.IsFlatMapULift.{u, u + 1, u} g ↔
       Stacks.SheafOfModules.IsFlat
-        (ringMapAsModule.{u + 1, u, u + 1} ((sheafULift.{u, u + 1, u} J).map g)) := Iff.rfl
+        (ringMapAsModule.{u + 1, u, u + 1} ((AlgebraicGeometry.SheafOfModules.sheafULift.{u, u + 1, u} J).map g)) := Iff.rfl
   exact h.trans (isFlat_iff_forall_isFlatModuleStalk_of_weakSheafify p hp _ _)
 
 /-- **Flatness of a morphism of sheaves of commutative rings is flatness of its fibres.** At
 every point of a conservative family the fibre of the morphism, taken in the universe of the
 sections, is a flat ring map. -/
 theorem isFlatMapULift_iff_forall_flat {t : Type*} (p : t → J.Point.{u})
-    (hp : (ObjectProperty.ofObj (fun i ↦ (p i).ulift.{u + 1})).IsConservativeFamilyOfPoints)
+    (hp : (ObjectProperty.ofObj (fun i ↦ (CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (p i)))).IsConservativeFamilyOfPoints)
     {O O' : Sheaf J CommRingCat.{u}} (g : O ⟶ O') :
     AlgebraicGeometry.SheafOfModules.IsFlatMapULift.{u, u + 1, u} g ↔
       ∀ i, (((p i).presheafFiber (A := CommRingCat.{u})).map g.hom).hom.Flat := by
   rw [isFlatMapULift_iff_forall_isFlatModuleStalk _ hp]
   exact forall_congr' fun i =>
-    (isFlatModuleStalk_ringMapAsModule_iff.{u + 1, u, u + 1} ((p i).ulift.{u + 1})
-      ((sheafULift.{u, u + 1, u} J).map g)).trans
+    (isFlatModuleStalk_ringMapAsModule_iff.{u + 1, u, u + 1} ((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (p i)))
+      ((AlgebraicGeometry.SheafOfModules.sheafULift.{u, u + 1, u} J).map g)).trans
     (uliftPresheafFiber_map_flat_iff (p i) g.hom)
 
 end FlatMapStalks
@@ -452,11 +452,11 @@ end Stacks
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 section Conservative
 
-variable (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
+variable (X : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X)
 
 /-- **The universe lifts of the geometric points are a conservative family.** A map of sheaves
 of sets valued in `Type (u + 1)` on the small étale site of an algebraic space which is an
@@ -466,75 +466,75 @@ This is `AlgebraicGeometry.Space.isConservativeFamilyOfPoints_etaleSitePoint` at
 the coefficients that the tensor product of sheaves of modules forces, the points themselves
 being points relative to the universe of the schemes. The proof is the same sieve criterion;
 only the `ULift` bookkeeping is added. -/
-theorem isConservativeFamilyOfPoints_uliftEtaleSitePoint :
+theorem _root_.Stacks.AlgebraicGeometry.Space.isConservativeFamilyOfPoints_uliftEtaleSitePoint :
     ObjectProperty.IsConservativeFamilyOfPoints
-      (ObjectProperty.ofObj (fun x : GeometricPoint B S hS X =>
-        (etaleSitePoint B S hS X x hX).ulift.{u + 1})) := by
+      (ObjectProperty.ofObj (fun x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X =>
+        (Stacks.CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X x hX)))) := by
   apply ObjectProperty.IsConservativeFamilyOfPoints.mk'
   intro U R hR
-  apply smallEtale_sieve_of_pointwise_covering B S hS X U R
+  apply Stacks.AlgebraicGeometry.Space.smallEtale_sieve_of_pointwise_covering B S hS X U R
   intro z
-  obtain ⟨x, p, z', hz⟩ := exists_geo_lift_at_chart_point B S hS X U z
-  obtain ⟨V, g, hg, q, hq⟩ := hR ⟨(etaleSitePoint B S hS X x hX).ulift.{u + 1},
+  obtain ⟨x, p, z', hz⟩ := Stacks.AlgebraicGeometry.Space.exists_geo_lift_at_chart_point B S hS X U z
+  obtain ⟨V, g, hg, q, hq⟩ := hR ⟨(Stacks.CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X x hX)),
     ObjectProperty.ofObj_apply
-      (fun y : GeometricPoint B S hS X => (etaleSitePoint B S hS X y hX).ulift.{u + 1}) x⟩
+      (fun y : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X => (Stacks.CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X y hX))) x⟩
     (ULift.up p)
-  refine ⟨V, g, hg, (BigFppfOver.toScheme B S hS).map q.down.val z', ?_⟩
+  refine ⟨V, g, hg, (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q.down.val z', ?_⟩
   rwa [← Scheme.Hom.comp_apply, ← Functor.map_comp,
-    show q.down.val ≫ (SmallEtale.toOver B S hS X).map g = p.val from
+    show q.down.val ≫ (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X).map g = p.val from
       congrArg Subtype.val (congrArg ULift.down hq)]
 
 end Conservative
 
 section FlatTopos
 
-variable {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
+variable {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-- **Flatness of the morphism of small étale ringed topoi is flatness of its fibres.** The
 morphism of ringed topoi of Stacks 03G8 is flat exactly when the fibre at every geometric point
 of the source of its inverse-image structure map is a flat ring map. -/
-theorem smallEtaleRingedToposHom_isFlat_iff :
-    RingedToposHom.IsFlat (smallEtaleRingedToposHom B S hS f) ↔
-      ∀ x : GeometricPoint B S hS X.obj,
-        (((etaleSitePoint B S hS X.obj x X.property).presheafFiber (A := CommRingCat.{u})).map
-          (smallEtaleRingedToposHom B S hS f).fSharpInverseImage.hom).hom.Flat :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom_isFlat_iff :
+    Stacks.AlgebraicGeometry.RingedToposHom.IsFlat (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f) ↔
+      ∀ x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj,
+        (((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property).presheafFiber (A := CommRingCat.{u})).map
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).fSharpInverseImage.hom).hom.Flat :=
   Stacks.isFlatMapULift_iff_forall_flat _
-    (isConservativeFamilyOfPoints_uliftEtaleSitePoint B S hS X.obj X.property) _
+    (Stacks.AlgebraicGeometry.Space.isConservativeFamilyOfPoints_uliftEtaleSitePoint B S hS X.obj X.property) _
 
 /-- **Flatness of a morphism of algebraic spaces is flatness of its maps on étale local
 rings.** This is the combination of Stacks 08EW, the equivalence of flatness with pointwise
 flatness, with the criterion of Stacks 04NG at a geometric point. -/
-theorem isFlat_iff_forall_etaleLocalRingMap_flat :
-    IsFlat B S hS f.hom ↔
-      ∀ x : GeometricPoint B S hS X.obj, (etaleLocalRingMap X.property f.hom x).Flat := by
-  refine ((isFlat_tfae B S hS X.property Y.property f.hom).out 1 2).trans ?_
+theorem _root_.Stacks.AlgebraicGeometry.Space.isFlat_iff_forall_etaleLocalRingMap_flat :
+    Stacks.AlgebraicGeometry.Space.IsFlat B S hS f.hom ↔
+      ∀ x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj, (Stacks.AlgebraicGeometry.Space.etaleLocalRingMap X.property f.hom x).Flat := by
+  refine ((Stacks.AlgebraicGeometry.Space.isFlat_tfae B S hS X.property Y.property f.hom).out 1 2).trans ?_
   constructor
   · intro hf x
-    exact (isFlatAt_iff_etaleLocalRingMap_flat X.property Y.property f.hom x).mp (hf x.image)
+    exact (Stacks.AlgebraicGeometry.Space.isFlatAt_iff_etaleLocalRingMap_flat X.property Y.property f.hom x).mp (hf x.image)
   · intro hf x
-    obtain ⟨x, rfl⟩ := exists_geometricRepresentative B S hS X.obj x
-    exact (isFlatAt_iff_etaleLocalRingMap_flat X.property Y.property f.hom x).mpr (hf x)
+    obtain ⟨x, rfl⟩ := Stacks.AlgebraicGeometry.Space.exists_geometricRepresentative B S hS X.obj x
+    exact (Stacks.AlgebraicGeometry.Space.isFlatAt_iff_etaleLocalRingMap_flat X.property Y.property f.hom x).mpr (hf x)
 
-variable (x : GeometricPoint B S hS X.obj)
+variable (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj)
 
 /-- The canonical map on étale local rings of Stacks 04NG, read through the germ-preserving
 comparison of Stacks 05VQ as a map of structure-sheaf fibres at the two small étale site
 points. -/
-noncomputable def etaleLocalRingMapAsStalkMap :
-    ((etaleSitePoint B S hS Y.obj (geometricPointMap f.hom x) Y.property).presheafFiber
-        (A := CommRingCat.{u})).obj (smallEtaleRingedTopos B S hS Y).O.obj ⟶
-      ((etaleSitePoint B S hS X.obj x X.property).presheafFiber (A := CommRingCat.{u})).obj
-        (smallEtaleRingedTopos B S hS X).O.obj :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.etaleLocalRingMapAsStalkMap :
+    ((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS Y.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom x) Y.property).presheafFiber
+        (A := CommRingCat.{u})).obj (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O.obj ⟶
+      ((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property).presheafFiber (A := CommRingCat.{u})).obj
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj :=
   CommRingCat.ofHom
-    ((pointStalkRingEquiv B S hS X x).symm.toRingHom.comp
-      ((etaleLocalRingMap X.property f.hom x).comp
-        (pointStalkRingEquiv B S hS Y (geometricPointMap f.hom x)).toRingHom))
+    ((Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS X x).symm.toRingHom.comp
+      ((Stacks.AlgebraicGeometry.Space.etaleLocalRingMap X.property f.hom x).comp
+        (Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS Y (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom x)).toRingHom))
 
 variable {B S hS f x}
 
 /-- Conjugating a ring homomorphism by two ring isomorphisms is inverted by conjugating
 back. -/
-private theorem ringHom_conj_symm {A A' L M : Type*} [CommRing A] [CommRing A'] [CommRing L]
+private theorem _root_.Stacks.AlgebraicGeometry.Space.ringHom_conj_symm {A A' L M : Type*} [CommRing A] [CommRing A'] [CommRing L]
     [CommRing M] (eA : A ≃+* L) (eB : A' ≃+* M) (c : A' →+* A) (φ : M →+* L)
     (hφ : (eA.toRingHom.comp c).comp eB.symm.toRingHom = φ) :
     eA.symm.toRingHom.comp (φ.comp eB.toRingHom) = c := by
@@ -545,46 +545,46 @@ private theorem ringHom_conj_symm {A A' L M : Type*} [CommRing A] [CommRing A'] 
 /-- The canonical map on étale local rings of Stacks 04NG is the fibre at `x` of the
 inverse-image structure map, read through the comparison of Stacks 05VQ at the two geometric
 points. -/
-theorem etaleLocalRingMapAsStalkMap_eq :
-    etaleLocalRingMapAsStalkMap B S hS f x = stalkStructureMap B S hS f x :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.etaleLocalRingMapAsStalkMap_eq :
+    Stacks.AlgebraicGeometry.Space.etaleLocalRingMapAsStalkMap B S hS f x = Stacks.AlgebraicGeometry.Space.stalkStructureMap B S hS f x :=
   CommRingCat.hom_ext
-    (ringHom_conj_symm (pointStalkRingEquiv B S hS X x)
-      (pointStalkRingEquiv B S hS Y (geometricPointMap f.hom x))
-      (stalkStructureMap B S hS f x).hom
-      (etaleLocalRingMap X.property f.hom x)
-      (stalkStructureMapAsEtaleLocalRingMap_eq B S hS f x))
+    (Stacks.AlgebraicGeometry.Space.ringHom_conj_symm (Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS X x)
+      (Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS Y (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom x))
+      (Stacks.AlgebraicGeometry.Space.stalkStructureMap B S hS f x).hom
+      (Stacks.AlgebraicGeometry.Space.etaleLocalRingMap X.property f.hom x)
+      (Stacks.AlgebraicGeometry.Space.stalkStructureMapAsEtaleLocalRingMap_eq B S hS f x))
 
 /-- **Flatness at a geometric point, on both sides.** Flatness of the canonical map on étale
 local rings of Stacks 04NG is flatness of the fibre at `x` of the inverse-image structure
 map. -/
-theorem etaleLocalRingMap_flat_iff_stalkRingMap_flat :
-    (etaleLocalRingMap X.property f.hom x).Flat ↔
-      (((etaleSitePoint B S hS X.obj x X.property).presheafFiber (A := CommRingCat.{u})).map
-        (smallEtaleRingedToposHom B S hS f).fSharpInverseImage.hom).hom.Flat := by
-  set e := (smallEtaleInverseImageFiberRingIso B S hS f x).app
-    (smallEtaleRingedTopos B S hS Y).O
-  have hsplit : ((etaleSitePoint B S hS X.obj x X.property).presheafFiber
+theorem _root_.Stacks.AlgebraicGeometry.Space.etaleLocalRingMap_flat_iff_stalkRingMap_flat :
+    (Stacks.AlgebraicGeometry.Space.etaleLocalRingMap X.property f.hom x).Flat ↔
+      (((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property).presheafFiber (A := CommRingCat.{u})).map
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).fSharpInverseImage.hom).hom.Flat := by
+  set e := (Stacks.AlgebraicGeometry.Space.smallEtaleInverseImageFiberRingIso B S hS f x).app
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O
+  have hsplit : ((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property).presheafFiber
       (A := CommRingCat.{u})).map
-        (smallEtaleRingedToposHom B S hS f).fSharpInverseImage.hom =
-      e.inv ≫ etaleLocalRingMapAsStalkMap B S hS f x := by
-    rw [etaleLocalRingMapAsStalkMap_eq]
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).fSharpInverseImage.hom =
+      e.inv ≫ Stacks.AlgebraicGeometry.Space.etaleLocalRingMapAsStalkMap B S hS f x := by
+    rw [Stacks.AlgebraicGeometry.Space.etaleLocalRingMapAsStalkMap_eq]
     exact (e.inv_hom_id_assoc _).symm
   rw [hsplit]
-  have h1 : ((etaleLocalRingMapAsStalkMap B S hS f x).hom.comp
+  have h1 : ((Stacks.AlgebraicGeometry.Space.etaleLocalRingMapAsStalkMap B S hS f x).hom.comp
         (CommRingCat.Hom.hom e.inv)).Flat ↔
-      ((pointStalkRingEquiv B S hS X x).symm.toRingHom.comp
-        ((etaleLocalRingMap X.property f.hom x).comp
-          (pointStalkRingEquiv B S hS Y (geometricPointMap f.hom x)).toRingHom)).Flat :=
+      ((Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS X x).symm.toRingHom.comp
+        ((Stacks.AlgebraicGeometry.Space.etaleLocalRingMap X.property f.hom x).comp
+          (Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS Y (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom x)).toRingHom)).Flat :=
     RingHom.Flat.comp_iff_of_bijective_right (ConcreteCategory.bijective_of_isIso e.inv)
   have h2 := RingHom.Flat.comp_iff_of_bijective_left
-    (f := (etaleLocalRingMap X.property f.hom x).comp
-      (pointStalkRingEquiv B S hS Y (geometricPointMap f.hom x)).toRingHom)
-    (g := (pointStalkRingEquiv B S hS X x).symm.toRingHom)
-    (pointStalkRingEquiv B S hS X x).symm.bijective
+    (f := (Stacks.AlgebraicGeometry.Space.etaleLocalRingMap X.property f.hom x).comp
+      (Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS Y (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom x)).toRingHom)
+    (g := (Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS X x).symm.toRingHom)
+    (Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS X x).symm.bijective
   have h3 := RingHom.Flat.comp_iff_of_bijective_right
-    (f := etaleLocalRingMap X.property f.hom x)
-    (g := (pointStalkRingEquiv B S hS Y (geometricPointMap f.hom x)).toRingHom)
-    (pointStalkRingEquiv B S hS Y (geometricPointMap f.hom x)).bijective
+    (f := Stacks.AlgebraicGeometry.Space.etaleLocalRingMap X.property f.hom x)
+    (g := (Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS Y (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom x)).toRingHom)
+    (Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS Y (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom x)).bijective
   exact (h1.trans (h2.trans h3)).symm
 
 variable (B S hS f)
@@ -593,11 +593,11 @@ variable (B S hS f)
 morphism of small étale ringed topoi `(f_small, f♯) : (X_étale, 𝒪_X) ⟶ (Y_étale, 𝒪_Y)`
 associated to it is flat. -/
 @[stacks 073C]
-theorem isFlat_iff_smallEtaleRingedToposHom_isFlat :
-    IsFlat B S hS f.hom ↔
-      RingedToposHom.IsFlat (smallEtaleRingedToposHom B S hS f) := by
-  rw [isFlat_iff_forall_etaleLocalRingMap_flat, smallEtaleRingedToposHom_isFlat_iff]
-  exact forall_congr' fun x => etaleLocalRingMap_flat_iff_stalkRingMap_flat
+theorem _root_.Stacks.AlgebraicGeometry.Space.isFlat_iff_smallEtaleRingedToposHom_isFlat :
+    Stacks.AlgebraicGeometry.Space.IsFlat B S hS f.hom ↔
+      Stacks.AlgebraicGeometry.RingedToposHom.IsFlat (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f) := by
+  rw [Stacks.AlgebraicGeometry.Space.isFlat_iff_forall_etaleLocalRingMap_flat, Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom_isFlat_iff]
+  exact forall_congr' fun x => Stacks.AlgebraicGeometry.Space.etaleLocalRingMap_flat_iff_stalkRingMap_flat
 
 end FlatTopos
 

@@ -23,15 +23,17 @@ algebraic spaces over `Y` (Stacks 043Y), with objects `U`, arrows `R`, target `t
 * `AlgebraicGeometry.Space.isPullback_kernelPairGroupoid`: its arrows are the kernel pair.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {U Y R : AlgebraicSpaces B S hS} (u : U ⟶ Y) {t s : R ⟶ U}
   (hk : IsPullback t.hom s.hom u.hom u.hom)
 
@@ -117,3 +119,4 @@ theorem kernelPairGroupoid_target_comp_source :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

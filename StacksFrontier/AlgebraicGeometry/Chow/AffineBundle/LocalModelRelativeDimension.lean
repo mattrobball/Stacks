@@ -164,7 +164,7 @@ theorem ringKrullDim_localModel_field : ringKrullDim (LocalModel K c) = (1 : ℕ
 punctured affine line `K[z, z⁻¹]` when `c ≠ 0`, which is irreducible, and the pair of crossing
 affine lines `K[z₁, z₂]/(z₁z₂)` when `c = 0`, whose two components are each one-dimensional. -/
 theorem equidimensional_primeSpectrum_localModel :
-    Equidimensional (PrimeSpectrum (LocalModel K c)) :=
+    TopologicalSpace.Equidimensional (PrimeSpectrum (LocalModel K c)) :=
   specEquidimensional_iff_equidimensional.mp
     (_root_.Stacks.MvPolynomial.specEquidimensional_quotient_span_singleton K (Fin 2) (n := 1)
       (by simp) (localRelation_ne_zero K c))
@@ -187,15 +187,15 @@ def fiberRingEquiv (p : PrimeSpectrum B) :
 /-- Every fibre of the structure morphism of the local model is equidimensional of topological
 Krull dimension one. -/
 theorem equidimensional_and_topologicalKrullDim_fiber (p : PrimeSpectrum B) :
-    Equidimensional
+    TopologicalSpace.Equidimensional
         ((Spec.map (CommRingCat.ofHom (algebraMap B (LocalModel B f)))).fiber p) ∧
       topologicalKrullDim
           ((Spec.map (CommRingCat.ofHom (algebraMap B (LocalModel B f)))).fiber p) =
         ((1 : ℕ) : WithBot ℕ∞) := by
-  refine ⟨.of_homeomorph (fiberSpecHomeo B (LocalModel B f) p)
+  refine ⟨.of_homeomorph (AlgebraicGeometry.fiberSpecHomeo B (LocalModel B f) p)
     (.of_homeomorph (PrimeSpectrum.homeomorphOfRingEquiv (fiberRingEquiv B f p))
       (equidimensional_primeSpectrum_localModel p.asIdeal.ResidueField _)), ?_⟩
-  rw [topologicalKrullDim_fiber_specMap_eq B (LocalModel B f) p,
+  rw [AlgebraicGeometry.topologicalKrullDim_fiber_specMap_eq B (LocalModel B f) p,
     ringKrullDim_eq_of_ringEquiv (fiberRingEquiv B f p)]
   exact ringKrullDim_localModel_field p.asIdeal.ResidueField _
 

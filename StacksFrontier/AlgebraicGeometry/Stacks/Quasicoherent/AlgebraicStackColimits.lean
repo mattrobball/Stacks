@@ -39,15 +39,17 @@ colimits of the source.
 * [Stacks Project, Tag 06WN](https://stacks.math.columbia.edu/tag/06WN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **`QCoh(𝒪_𝒳)` has all colimits**, for an algebraic stack `𝒳`. -/
 instance hasColimitsOfSize_quasicoherentModules (𝒳 : AlgebraicStacks.{u, w} B S hS) :
@@ -90,3 +92,4 @@ instance preservesFiniteColimits_quasicoherentInclusion (𝒳 : AlgebraicStacks.
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

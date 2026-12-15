@@ -90,15 +90,17 @@ three conditions (1), (3) and (4) that were available before condition (2) could
 * [Stacks Project, Tag 0AID](https://stacks.math.columbia.edu/tag/0AID)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Noetherian schemes and closed immersions -/
 
@@ -106,11 +108,11 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 immersion is locally of finite type, which carries the locally Noetherian condition, and a
 closed embedding into a compact space has compact source. -/
 @[ega "IV 1.3.3" "special case"]
-private theorem isNoetherian_of_isClosedImmersion {T Y : Scheme.{u}} (g : T ⟶ Y)
+private theorem isNoetherian_of_isClosedImmersion {T Y : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ Y)
     [AlgebraicGeometry.IsClosedImmersion g] (hY : AlgebraicGeometry.IsNoetherian Y) :
     AlgebraicGeometry.IsNoetherian T := by
   have : AlgebraicGeometry.IsNoetherian Y := hY
-  have : IsLocallyNoetherian T := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian g
+  have : AlgebraicGeometry.IsLocallyNoetherian T := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian g
   have : CompactSpace T := g.isClosedEmbedding.compactSpace
   exact AlgebraicGeometry.IsNoetherian.mk
 
@@ -127,10 +129,10 @@ private abbrev toPresheaf :
 universe-lifted Yoneda presheaf. The topology is subcanonical, so sheafifying a representable
 changes nothing. -/
 private noncomputable def sheafifiedYonedaCompToPresheaf :
-    Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS) ⋙ toPresheaf B S hS ≅
+    CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS) ⋙ toPresheaf B S hS ≅
       uliftYoneda.{u + 1} :=
   Functor.isoWhiskerRight
-      (Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS))
+      (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS))
       (toPresheaf B S hS) ≪≫
     GrothendieckTopology.uliftYonedaCompSheafToPresheaf.{u + 1} (BigFppfOver.topology B S hS)
 
@@ -140,7 +142,7 @@ property, the first along the universe-lifted Yoneda embedding of presheaves and
 along the sheafified Yoneda embedding. -/
 private abbrev closedImmersionOfSite : MorphismProperty (BigFppfOver B S hS) :=
   MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
 
 /-- The second half of Stacks 0ANP in the shape of a relative morphism property: a closed
@@ -257,3 +259,4 @@ theorem isNoetherian_tfae' (X : FppfSheaf B S hS) :
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -247,7 +247,7 @@ theorem iInf_smul_top_eq_bot_of_isContentIdeal
 
 section BaseChange
 
-open TensorProduct.AlgebraTensorModule in
+open _root_.TensorProduct.AlgebraTensorModule in
 /-- The associativity isomorphism of a double base change commutes with tensoring a map on
 the left. -/
 private theorem assoc_comp_lTensor
@@ -261,7 +261,7 @@ private theorem assoc_comp_lTensor
   ext
   rfl
 
-open TensorProduct.AlgebraTensorModule in
+open _root_.TensorProduct.AlgebraTensorModule in
 /-- Tensoring a map with a double base change is tensoring it twice. -/
 private theorem lTensor_baseChange_injective_iff
     {R C D P X Y : Type*} [CommRing R] [CommRing C] [CommRing D]

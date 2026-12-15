@@ -64,7 +64,7 @@ states nowhere as a numbered result — it is a step inside the proof of [Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry RingedSpaceModuleAdjunction DerivedCategory
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction DerivedCategory
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.AlgebraicGeometry.AffinePushforwardTExactness
 
@@ -89,7 +89,7 @@ degree zero is bounded below, which is its other hypothesis. -/
 theorem nonempty_homologyFunctor_derivedPushforward_iso (f : X ⟶ Y) (F : X.Modules) (i : ℤ) :
     Nonempty ((homologyFunctor Y.Modules i).obj
         ((derivedPushforward f.toLRSHom.toShHom).obj ((singleFunctor X.Modules 0).obj F)) ≅
-      ((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F) := by
+      ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj F) := by
   have hE : ((DerivedCategory.Plus.singleFunctor X.Modules 0).obj F).obj.IsGE 0 := by
     change ((singleFunctor X.Modules 0).obj F).IsGE 0
     infer_instance
@@ -129,7 +129,7 @@ theorem isZero_rightDerived_pushforward_of_comp_eq_of_isAffineHom {A B C : Schem
     (h : IsZero (((Scheme.Modules.pushforward p).rightDerived n).obj M)) :
     IsZero (((Scheme.Modules.pushforward g).rightDerived n).obj M) := by
   subst hp
-  have h₁ : IsZero (((Scheme.Modules.pushforward (g ≫ c)).rightDerivedPlus (n : ℤ)).obj M) :=
+  have h₁ : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (g ≫ c)) (n : ℤ))).obj M) :=
     (Stacks.DerivedIndexing.isZero_rightDerived_obj_iff
       (Scheme.Modules.pushforward (g ≫ c)) n M).1 h
   obtain ⟨e⟩ := nonempty_homologyFunctor_derivedPushforward_iso (g ≫ c) M (n : ℤ)

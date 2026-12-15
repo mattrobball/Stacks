@@ -84,7 +84,7 @@ def extensionByZeroCompIso {P W X : Scheme.{u}} (q : P ⟶ W) (b : W ⟶ X) [IsO
 /-- A scheme of finite type over a field is noetherian. -/
 private theorem isNoetherian_of_quasiCompact_locallyOfFiniteType {k : Type u} [Field k]
     {X : Scheme.{u}} (π : X ⟶ Spec (.of k)) [LocallyOfFiniteType π] [QuasiCompact π] :
-    IsNoetherian X := by
+    AlgebraicGeometry.IsNoetherian X := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian π
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace π
   exact ⟨⟩
@@ -113,7 +113,7 @@ satisfies the statements by Lemmas 03SG and 0A5D, and the latter is `j_W! j_W^{-
 Lemma 0GJA (the direction from `j_W! j_W^{-1}`) concludes. -/
 theorem curveStatements_extensionByZero_constantSheaf_of_isReduced {X V : Scheme.{u}}
     (π : X ⟶ Spec (.of k)) [IsSeparated π] [LocallyOfFiniteType π] [QuasiCompact π]
-    [IsReduced X] (hdim : topologicalKrullDim X ≤ 1) (j : V ⟶ X) [IsOpenImmersion j]
+    [AlgebraicGeometry.IsReduced X] (hdim : topologicalKrullDim X ≤ 1) (j : V ⟶ X) [IsOpenImmersion j]
     (hbase : CurveStatementsConstantOnSmoothCurves k E) :
     CurveStatements.{u, 0, u + 1} π
       ((extensionByZero.{u, 0} j).obj
@@ -121,22 +121,22 @@ theorem curveStatements_extensionByZero_constantSheaf_of_isReduced {X V : Scheme
   have := isNoetherian_of_quasiCompact_locallyOfFiniteType π
   have : NeZero ℓ := ⟨hℓ.ne_zero⟩
   have : Finite E := by obtain ⟨e⟩ := hE; exact Finite.of_equiv _ e.toEquiv.symm
-  set hX := finite_irreducibleComponents_of_locallyOfFiniteType k π
-  set ν := normalizationOverField k π
-  have : IsFinite ν := isFinite_normalizationOverField k π
-  have : IsNormal (normalizationSchemeOverField k π) := Scheme.isNormal_normalizationScheme X hX
-  have hdimn : topologicalKrullDim (normalizationSchemeOverField k π) ≤ 1 :=
-    topologicalKrullDim_normalizationScheme_le_one hdim hX
-  have : Smooth (ν ≫ π) := smooth_of_isGeometricallyRegular k _
-    (isGeometricallyRegular_of_isGeometricallyNormal_of_topologicalKrullDim_le_one k _ hdimn
-      (isGeometricallyNormal_of_isNormal_of_perfectField k _))
+  set hX := AlgebraicGeometry.finite_irreducibleComponents_of_locallyOfFiniteType k π
+  set ν := AlgebraicGeometry.normalizationOverField k π
+  have : IsFinite ν := AlgebraicGeometry.isFinite_normalizationOverField k π
+  have : AlgebraicGeometry.IsNormal (AlgebraicGeometry.normalizationSchemeOverField k π) := AlgebraicGeometry.Scheme.isNormal_normalizationScheme X hX
+  have hdimn : topologicalKrullDim (AlgebraicGeometry.normalizationSchemeOverField k π) ≤ 1 :=
+    AlgebraicGeometry.topologicalKrullDim_normalizationScheme_le_one hdim hX
+  have : Smooth (ν ≫ π) := AlgebraicGeometry.smooth_of_isGeometricallyRegular k _
+    (AlgebraicGeometry.isGeometricallyRegular_of_isGeometricallyNormal_of_topologicalKrullDim_le_one k _ hdimn
+      (AlgebraicGeometry.isGeometricallyNormal_of_isNormal_of_perfectField k _))
   have := isNoetherian_of_quasiCompact_locallyOfFiniteType (ν ≫ π)
   have : Finite (irreducibleComponents X) :=
     TopologicalSpace.NoetherianSpace.finite_irreducibleComponents.to_subtype
-  have : Finite (irreducibleComponents (normalizationSchemeOverField k π)) :=
+  have : Finite (irreducibleComponents (AlgebraicGeometry.normalizationSchemeOverField k π)) :=
     TopologicalSpace.NoetherianSpace.finite_irreducibleComponents.to_subtype
-  obtain ⟨W, hWd, hWiso⟩ := exists_dense_open_isIso_morphismRestrict_of_isIntegralHom ν
-    (Scheme.isBirational_normalization X hX) (Or.inl ⟨inferInstance, inferInstance⟩)
+  obtain ⟨W, hWd, hWiso⟩ := AlgebraicGeometry.exists_dense_open_isIso_morphismRestrict_of_isIntegralHom ν
+    (AlgebraicGeometry.Scheme.isBirational_normalization X hX) (Or.inl ⟨inferInstance, inferInstance⟩)
   set q := pullback.snd j W.ι
   set ν' := ν ∣_ W
   have hsq : IsPullback (pullback.snd q ν' ≫ (ν ⁻¹ᵁ W).ι) (pullback.fst q ν') ν (q ≫ W.ι) :=
@@ -145,14 +145,14 @@ theorem curveStatements_extensionByZero_constantSheaf_of_isReduced {X V : Scheme
   -- the normalization side: `ν_*` of an extension by zero from `Q^ν`
   have hA : CurveStatements.{u, 0, u + 1} π ((etaleAbelianDirectImage.{u, 0} ν).obj
       ((extensionByZero.{u, 0} (pullback.snd q ν' ≫ (ν ⁻¹ᵁ W).ι)).obj
-        ((constantSheaf (pullback q ν').smallEtaleTopology AddCommGrpCat.{u + 1}).obj E))) :=
+        ((constantSheaf (Limits.pullback q ν').smallEtaleTopology AddCommGrpCat.{u + 1}).obj E))) :=
     CurveStatements.directImage_of_nsmul_eq_zero π ν hℓ
       (nsmul_id_eq_zero_map _ (nsmul_id_constantSheaf_eq_zero _ E hE))
       (isConstructibleOnEveryBigSite_extensionByZero_constantSheaf _ E)
       (curveStatements_extensionByZero_constantSheaf_of_smooth hℓ E hE (ν ≫ π) hdimn _ hbase)
   have eA := (directImageExtensionByZeroIso (pullback.snd q ν' ≫ (ν ⁻¹ᵁ W).ι)
       (pullback.fst q ν') ν (q ≫ W.ι) hsq).app
-      ((constantSheaf (pullback q ν').smallEtaleTopology AddCommGrpCat.{u + 1}).obj E) ≪≫
+      ((constantSheaf (Limits.pullback q ν').smallEtaleTopology AddCommGrpCat.{u + 1}).obj E) ≪≫
     (extensionByZero.{u, 0} (q ≫ W.ι)).mapIso
       (directImageConstantSheafIsoOfIsIso (pullback.fst q ν') E)
   -- the side of `X`: `j_W! j_W^{-1} (j_! E)` is the extension by zero from `Q`
@@ -160,7 +160,7 @@ theorem curveStatements_extensionByZero_constantSheaf_of_isReduced {X V : Scheme
       ((extensionByZero.{u, 0} j).obj
         ((constantSheaf V.smallEtaleTopology AddCommGrpCat.{u + 1}).obj E))) ≅
       (extensionByZero.{u, 0} (q ≫ W.ι)).obj
-        ((constantSheaf (pullback j W.ι).smallEtaleTopology AddCommGrpCat.{u + 1}).obj E) :=
+        ((constantSheaf (Limits.pullback j W.ι).smallEtaleTopology AddCommGrpCat.{u + 1}).obj E) :=
     (extensionByZero.{u, 0} W.ι).mapIso
         (((etaleAbelianInverseImageRestrictionIso.{u, 0} W.ι).app _).symm ≪≫
           inverseImageExtensionByZeroConstantSheafIso j E W.ι) ≪≫
@@ -187,7 +187,7 @@ sheaf `E`, statements (1) -- (8) hold for `j_! K`: extension by zero is exact (T
 Lemma 0A5C reduces to the graded pieces, which are Lemma 0A3Q. -/
 theorem curveStatements_extensionByZero_of_hasConstantFiltration {X V : Scheme.{u}}
     (π : X ⟶ Spec (.of k)) [IsSeparated π] [LocallyOfFiniteType π] [QuasiCompact π]
-    [IsReduced X] (hdim : topologicalKrullDim X ≤ 1) (j : V ⟶ X) [IsOpenImmersion j]
+    [AlgebraicGeometry.IsReduced X] (hdim : topologicalKrullDim X ≤ 1) (j : V ⟶ X) [IsOpenImmersion j]
     (hbase : CurveStatementsConstantOnSmoothCurves k E) :
     ∀ (n : ℕ) (K : Sheaf V.smallEtaleTopology AddCommGrpCat.{u + 1}),
       HasConstantFiltration E n K →

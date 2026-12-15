@@ -21,6 +21,7 @@ the map sending `f m ⊗ₜ g n` to `h (m ⊗ₜ n)`, which over `LocalizedModul
 `(m/s) ⊗ (n/t) ↦ (m ⊗ n)/(st)`.
 -/
 
+namespace Stacks
 add_to_stacks 00DK LocalizedModule.equivTensorProduct
 
 @[expose] public section
@@ -73,3 +74,5 @@ lemma IsLocalization.tensorLocalizeEquivTensor_tmul
     IsLocalization.tensorLocalizeEquivTensor S Rₛ f g h (f m ⊗ₜ g n) = h (m ⊗ₜ n) := by
   simpa using! IsLocalizedModule.linearEquiv_apply S
     (IsLocalization.tensorMap S Rₛ f g) h (m ⊗ₜ n)
+end
+end Stacks

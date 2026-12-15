@@ -38,9 +38,10 @@ factorization of Tag 0DIX: `Deformation.ComplexLift.exists_models_hom`.
 * [Stacks Project, Tag 0DIX](https://stacks.math.columbia.edu/tag/0DIX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe d d₀ v' u u'
 
@@ -412,3 +413,4 @@ theorem connectingClass_flatReduction_eq
 end Deformation.ComplexLift
 
 end
+end Stacks

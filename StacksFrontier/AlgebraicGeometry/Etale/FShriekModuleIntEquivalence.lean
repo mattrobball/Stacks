@@ -73,15 +73,17 @@ two formalisations of the same coefficients, not a statement of the source.
 * [Stacks Project, Tag 0F6R](https://stacks.math.columbia.edu/tag/0F6R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 open scoped CategoryTheory.MonoidalCategory
 
 universe u v w
 
 namespace AddCommGrpCat
+open scoped _root_.AddCommGrpCat
 
 /-- **Abelian groups are the modules over a copy of the integers in their own universe, and
 the equivalence is the forgetful functor.** This is `AddCommGrpCat.uliftIntEquivalence` with
@@ -106,6 +108,7 @@ public theorem uliftIntForgetEquivalence_functor :
 end AddCommGrpCat
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Dictionary
 
@@ -121,7 +124,7 @@ functor forgetting the module structure; see
 public def abelianSheafUliftIntEquivalence :
     ModuleSheaf.{u, v, max (u + 1) v} B S (AddCommGrpCat.ULiftInt.{max (u + 1) v}) ≌
       Sheaf (SmallEtale.topology B S.obj S.property) AddCommGrpCat.{max (u + 1) v} :=
-  Sheaf.coefficientEquivalence (SmallEtale.topology B S.obj S.property)
+  CategoryTheory.Sheaf.coefficientEquivalence (SmallEtale.topology B S.obj S.property)
     AddCommGrpCat.uliftIntForgetEquivalence.{max (u + 1) v}
 
 /-- **The dictionary is the forgetful functor.** The functor of
@@ -138,7 +141,7 @@ variable {X Y : B.Scheme} (f : X ⟶ Y)
 
 section Shriek
 
-variable [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+variable [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
 /-- **The direct image with compact support commutes with the dictionary.** The `ULift ℤ`-linear
 `f_!` of `AlgebraicGeometry.SmallEtale.fShriekMod` becomes the `f_!` of Stacks 0F6R on abelian
@@ -161,7 +164,7 @@ public def modPullbackForget_natIso :
         (abelianSheafUliftIntEquivalence.{u, v} B X).functor ≅
       (abelianSheafUliftIntEquivalence.{u, v} B Y).functor ⋙ abPullback.{u, v} B f :=
   haveI := AlgebraicGeometry.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} B X.obj X.property
-  Sheaf.sheafPullbackCoefficientIso (smallEtaleBaseChange B f)
+  CategoryTheory.Sheaf.sheafPullbackCoefficientIso (smallEtaleBaseChange B f)
     (SmallEtale.topology B Y.obj Y.property) (SmallEtale.topology B X.obj X.property)
     AddCommGrpCat.uliftIntForgetEquivalence.{max (u + 1) v}
 
@@ -177,7 +180,7 @@ public def constantSheafForget_natIso :
       AddCommGrpCat.uliftIntForgetEquivalence.{max (u + 1) v}.functor ⋙
         constantSheaf (SmallEtale.topology B S.obj S.property) AddCommGrpCat.{max (u + 1) v} :=
   haveI := AlgebraicGeometry.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} B S.obj S.property
-  Sheaf.constantSheafCoefficientIso (SmallEtale.topology B S.obj S.property)
+  CategoryTheory.Sheaf.constantSheafCoefficientIso (SmallEtale.topology B S.obj S.property)
     AddCommGrpCat.uliftIntForgetEquivalence.{max (u + 1) v}
 
 end Dictionary
@@ -203,3 +206,4 @@ end MonoidalUnit
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

@@ -114,15 +114,17 @@ No `@[stacks]` attribute is carried: nothing below is an assertion of a numbered
 * [Stacks Project, Tag 03LW](https://stacks.math.columbia.edu/tag/03LW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {C₀ D₀ : AlgebraicSpaces B S hS}
 
 /-! ### The section calculus, on variables -/
@@ -222,3 +224,4 @@ def transitionSect (D : DescentDatum B S hS Yi f) {T : AlgebraicSpaces B S hS} (
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 end
+end Stacks

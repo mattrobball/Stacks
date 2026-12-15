@@ -96,13 +96,15 @@ itself. Three things are still owed before Stacks 0ADD can be applied to the fib
 * [Stacks Project, Tag 0EQC](https://stacks.math.columbia.edu/tag/0EQC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -143,15 +145,15 @@ theorem localRingDimension_eq_one_of_deltaValue_eq (k : ℤ)
       (integralClosedSubspaceOfPoint D.site D.base D.base_mem hV.1 hdec x)).out 2 3).mpr hδ
   have hsupp : integralClosedSubspaceSupport D.site D.base D.base_mem hV.1
       (integralClosedSubspaceOfPoint D.site D.base D.base_mem hV.1 hdec x) =
-      IrreducibleCloseds.closureSingleton x :=
+      TopologicalSpace.IrreducibleCloseds.closureSingleton x :=
     IrreducibleCloseds.ext hgen.symm
   have hxgen : IsGenericPoint x
-      ((IrreducibleCloseds.closureSingleton x :
+      ((TopologicalSpace.IrreducibleCloseds.closureSingleton x :
         IrreducibleCloseds (points D.site D.base D.base_mem V)) :
           Set (points D.site D.base D.base_mem V)) :=
-    (IrreducibleCloseds.coe_closureSingleton x).symm
+    (TopologicalSpace.IrreducibleCloseds.coe_closureSingleton x).symm
   rw [← codimension_eq_localRingDimension D.site D.base D.base_mem hV.1 hdec
-    (IrreducibleCloseds.closureSingleton x) x hxgen, ← hsupp]
+    (TopologicalSpace.IrreducibleCloseds.closureSingleton x) x hxgen, ← hsupp]
   exact hcod
 
 end OneStepDown
@@ -260,3 +262,4 @@ end GenericFibre
 end AlgebraicGeometry.Space
 
 end
+end Stacks

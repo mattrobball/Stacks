@@ -28,13 +28,15 @@ that a section of `F(h_W)` lifts, locally, along the members of the sieve.  This
 * [Stacks Project, Tag 04KL](https://stacks.math.columbia.edu/tag/04KL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe w u u'
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 section Range
 
@@ -161,3 +163,4 @@ end Adjunction
 end CategoryTheory.Sheaf
 
 end
+end Stacks

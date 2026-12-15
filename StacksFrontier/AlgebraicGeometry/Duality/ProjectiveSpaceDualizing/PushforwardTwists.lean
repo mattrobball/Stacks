@@ -67,12 +67,12 @@ attribute [local instance 2000] HasDerivedCategory.standard
 
 /-- A vanishing of `R^q f_*` stated with `rightDerivedPlus` gives the same vanishing in Mathlib's
 `ℕ`-indexing. -/
-theorem isZero_push_of_isZero_rightDerivedPlus (q : ℕ) (F : (projectiveSpaceOver (m + 1) S).Modules)
-    (h : IsZero (((Scheme.Modules.pushforward (projectiveSpaceOver (m + 1) S ↘ S)).rightDerivedPlus
-      (q : ℤ)).obj F)) :
+theorem isZero_push_of_isZero_rightDerivedPlus (q : ℕ) (F : (AlgebraicGeometry.projectiveSpaceOver (m + 1) S).Modules)
+    (h : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (AlgebraicGeometry.projectiveSpaceOver (m + 1) S ↘ S))
+      (q : ℤ))).obj F)) :
     IsZero ((push m S q).obj F) :=
   IsZero.of_iso h ((Stacks.DerivedIndexing.rightDerivedIso
-    (Scheme.Modules.pushforward (projectiveSpaceOver (m + 1) S ↘ S)) q).app F)
+    (Scheme.Modules.pushforward (AlgebraicGeometry.projectiveSpaceOver (m + 1) S ↘ S)) q).app F)
 
 /-- **`R^q f_* 𝒪 = 0` for `q > 0`.** -/
 theorem isZero_push_twistOver_zero (q : ℕ) (hq : q ≠ 0) :
@@ -99,7 +99,7 @@ end Classical
 
 /-! ### The derived direct image -/
 
-variable [HasDerivedCategory.{w} (projectiveSpaceOver (m + 1) S).Modules]
+variable [HasDerivedCategory.{w} (AlgebraicGeometry.projectiveSpaceOver (m + 1) S).Modules]
   [HasDerivedCategory.{w} S.Modules]
 
 /-- The cohomology of `Rf_*(ℱ[a])` in a degree `q` vanishes when `R^{q-a} f_* ℱ` does, and below
@@ -122,10 +122,10 @@ theorem isZero_homology_derivedPushforward_single {X Y : Scheme.{u}} (f : X ⟶ 
 `Rf_*(𝒪(d)[a]) = 0`. -/
 theorem isZero_derivedPushforward_twistOver {d : ℤ} (hd₁ : -((m + 1 : ℕ) : ℤ) ≤ d) (hd₂ : d < 0)
     (a : ℤ) :
-    IsZero ((derivedPushforward (projectiveSpaceOver (m + 1) S ↘ S)).obj
+    IsZero ((derivedPushforward (AlgebraicGeometry.projectiveSpaceOver (m + 1) S ↘ S)).obj
       ((DerivedCategory.singleFunctor _ a).obj (twistOver (m + 1) S d))) :=
   CategoryTheory.DerivedCategory.isZero_of_forall_isZero_homology fun q =>
-    isZero_homology_derivedPushforward_single (projectiveSpaceOver (m + 1) S ↘ S) _ a q fun k _ =>
+    isZero_homology_derivedPushforward_single (AlgebraicGeometry.projectiveSpaceOver (m + 1) S ↘ S) _ a q fun k _ =>
       isZero_push_twistOver_of_acyclic m S k hd₁ hd₂
 
 /-- An object of the derived category whose cohomology is concentrated in degree `b`, where it is
@@ -147,33 +147,33 @@ def isoSingleOfConcentrated {𝒜 : Type*} [Category 𝒜] [Abelian 𝒜] [HasDe
 /-- **`Rf_*(𝒪_{ℙⁿ_S}[a]) ≅ 𝒪_S[a]`**: the structure sheaf has no higher direct image and
 `f_* 𝒪 = 𝒪_S`. -/
 def derivedPushforwardUnitIso (a : ℤ) :
-    (derivedPushforward (projectiveSpaceOver (m + 1) S ↘ S)).obj
+    (derivedPushforward (AlgebraicGeometry.projectiveSpaceOver (m + 1) S ↘ S)).obj
         ((DerivedCategory.singleFunctor _ a).obj
-          (Scheme.unitModule (projectiveSpaceOver (m + 1) S))) ≅
-      (DerivedCategory.singleFunctor S.Modules a).obj (Scheme.unitModule S) :=
-  (derivedPushforward (projectiveSpaceOver (m + 1) S ↘ S)).mapIso
+          (AlgebraicGeometry.Scheme.unitModule (AlgebraicGeometry.projectiveSpaceOver (m + 1) S))) ≅
+      (DerivedCategory.singleFunctor S.Modules a).obj (AlgebraicGeometry.Scheme.unitModule S) :=
+  (derivedPushforward (AlgebraicGeometry.projectiveSpaceOver (m + 1) S ↘ S)).mapIso
       ((DerivedCategory.singleFunctor _ a).mapIso (twistZeroIsoUnit (m + 1) S).symm) ≪≫
     isoSingleOfConcentrated _ a _
-      (fun q hq => isZero_homology_derivedPushforward_single (projectiveSpaceOver (m + 1) S ↘ S)
+      (fun q hq => isZero_homology_derivedPushforward_single (AlgebraicGeometry.projectiveSpaceOver (m + 1) S ↘ S)
         _ a q fun k hk =>
         isZero_push_twistOver_zero m S k (by rintro rfl; exact hq (by omega)))
       ((Stacks.Duality.DerivedPushforward.singleCompDerivedPushforwardHomologyIso
-          (projectiveSpaceOver (m + 1) S ↘ S) a a 0 (by simp)).app _ ≪≫
+          (AlgebraicGeometry.projectiveSpaceOver (m + 1) S ↘ S) a a 0 (by simp)).app _ ≪≫
         pushZeroTwistIso m S)
 
 /-- **`Rf_*(𝒪(-n-1)[a]) ≅ 𝒪_S[a + n]`**: the twist `𝒪(-n-1)` has cohomology only in the top
 degree `n`, where the trace identifies it with `𝒪_S`. -/
 def derivedPushforwardTwistDualizingIso (a : ℤ) :
-    (derivedPushforward (projectiveSpaceOver (m + 1) S ↘ S)).obj
+    (derivedPushforward (AlgebraicGeometry.projectiveSpaceOver (m + 1) S ↘ S)).obj
         ((DerivedCategory.singleFunctor _ a).obj
           (twistOver (m + 1) S (-((m + 1 : ℕ) : ℤ) - 1))) ≅
-      (DerivedCategory.singleFunctor S.Modules (a + (m + 1 : ℕ))).obj (Scheme.unitModule S) :=
+      (DerivedCategory.singleFunctor S.Modules (a + (m + 1 : ℕ))).obj (AlgebraicGeometry.Scheme.unitModule S) :=
   isoSingleOfConcentrated _ _ _
-    (fun q hq => isZero_homology_derivedPushforward_single (projectiveSpaceOver (m + 1) S ↘ S)
+    (fun q hq => isZero_homology_derivedPushforward_single (AlgebraicGeometry.projectiveSpaceOver (m + 1) S ↘ S)
       _ a q fun k hk =>
       isZero_push_twistOver_dualizing m S k (by rintro rfl; exact hq (by omega)))
     ((Stacks.Duality.DerivedPushforward.singleCompDerivedPushforwardHomologyIso
-        (projectiveSpaceOver (m + 1) S ↘ S) a (a + (m + 1 : ℕ)) (m + 1) (by simp)).app _ ≪≫
+        (AlgebraicGeometry.projectiveSpaceOver (m + 1) S ↘ S) a (a + (m + 1 : ℕ)) (m + 1) (by simp)).app _ ≪≫
       trace m S)
 
 end Stacks.Duality.ProjectiveSpaceDualizing

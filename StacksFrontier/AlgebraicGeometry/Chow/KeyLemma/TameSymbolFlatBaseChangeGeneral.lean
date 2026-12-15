@@ -65,7 +65,7 @@ The multiplier `m` is carried as a natural number together with the hypothesis
 
 @[expose] public section
 
-open IsLocalRing AlgebraicGeometry
+open IsLocalRing _root_.Stacks.AlgebraicGeometry
 
 open scoped TensorProduct
 
@@ -200,7 +200,7 @@ of `A`, which Stacks 0EAG provides for every pair, and on the right for the base
 preparation, with the maximal ideals of `A' ⊗_A B` presented fibre by fibre over those of `B`"]
 theorem map_symbolValue_pow_eq_prod_prod
     {m : ℕ} (hm : Module.length A' (A' ⧸ extendedMaximalIdeal A A') = m)
-    {r : ℕ} {a : Fin r → A} (P : TameSymbolPreparation a B) (i j : Fin r) :
+    {r : ℕ} {a : Fin r → A} (P : AlgebraicGeometry.TameSymbolPreparation a B) (i j : Fin r) :
     Units.map (ResidueField.map (algebraMap A A')).toMonoidHom (P.symbolValue i j) ^ m =
       ∏ q : MaximalSpectrum B,
         ∏ p : MaximalSpectrum (A' ⊗[A] Localization.AtPrime q.asIdeal),
@@ -210,7 +210,7 @@ theorem map_symbolValue_pow_eq_prod_prod
               (Units.map (baseChangeLocalizationHom A' p).toMonoidHom (P.factorUnit q.asIdeal i))
               (Units.map (baseChangeLocalizationHom A' p).toMonoidHom (P.factorUnit q.asIdeal j))
               (P.exponent q.asIdeal i) (P.exponent q.asIdeal j)) := by
-  rw [TameSymbolPreparation.symbolValue, map_prod, ← Finset.prod_pow]
+  rw [AlgebraicGeometry.TameSymbolPreparation.symbolValue, map_prod, ← Finset.prod_pow]
   exact Finset.prod_congr rfl fun q _ =>
     map_norm_factorizationValue_pow_eq_prod hm
       (isRegular_iff_mem_nonZeroDivisors.mp (P.parameter_isRegular q.asIdeal)) _ _ _ _
@@ -228,7 +228,7 @@ theorem map_normPushforward_pow_eq_prod_prod [Module.Finite A B]
     (hinj : Function.Injective (algebraMap A B))
     (hquot : ∃ n : ℕ, maximalIdeal A ^ n • (⊤ : Submodule A B) ≤
       LinearMap.range (Algebra.linearMap A B))
-    {r : ℕ} {a : Fin r → A} (P : TameSymbolPreparation a B) (i j : Fin r)
+    {r : ℕ} {a : Fin r → A} (P : AlgebraicGeometry.TameSymbolPreparation a B) (i j : Fin r)
     (x y : nonZeroDivisors A) (hx : (x : A) = a i) (hy : (y : A) = a j) :
     Units.map (ResidueField.map (algebraMap A A')).toMonoidHom
         (normPushforward hass symb hinj hquot x y) ^ m =

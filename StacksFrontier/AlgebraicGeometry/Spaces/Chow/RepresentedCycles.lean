@@ -76,13 +76,15 @@ sets is Stacks 0ENF for the decent space `h_U` composed with Stacks 03BX.
 * [Stacks Project, Tag 0ENF](https://stacks.math.columbia.edu/tag/0ENF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Topology
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -90,7 +92,7 @@ attribute [local instance] pointTopology
 
 section Points
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- The generic point of an integral closed subspace `Z` of the algebraic space `h_U`
 represented by `U`, as a point of the scheme `U`. -/
@@ -140,7 +142,7 @@ theorem IntegralClosedSubspace.surjective_schemeGenericPoint :
   set p := (pointsEquivScheme B S hS U).symm x
   obtain ⟨Z, hZ⟩ := surjective_integralClosedSubspaceSupport B S hS
     (isAlgebraicSpace_yoneda B S hS U) (isDecentSpace_yoneda B S hS U)
-    (IrreducibleCloseds.closureSingleton p)
+    (TopologicalSpace.IrreducibleCloseds.closureSingleton p)
   refine ⟨Z, ?_⟩
   have hgen : IsGenericPoint p (subspacePointSet B S hS (yoneda.obj U) Z.subspace) :=
     isGenericPoint_def.2 (congrArg (fun T : IrreducibleCloseds (points B S hS (yoneda.obj U)) =>
@@ -197,7 +199,7 @@ end Points
 
 section LocallyFinite
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- **The local finiteness conditions of Stacks 0EDZ and Stacks 02QR agree on a represented
 space.** A family of coefficients on the integral closed subspaces of `h_U` is locally finite in
@@ -283,7 +285,7 @@ theorem IsDeltaCompatible.deltaDimension_eq (h : IsDeltaCompatible D U sX C s₀
 scheme situation, the δ-dimension of an integral closed subspace `Z` of `h_U`, Stacks 0EDX, is
 the δ-dimension, Stacks 02QP, of the corresponding integral closed subscheme of `U`, the closure
 of the generic point of `Z`. -/
-theorem deltaDimension_eq_schemeDeltaDimension [LocallyOfFiniteType s₀]
+theorem deltaDimension_eq_schemeDeltaDimension [AlgebraicGeometry.LocallyOfFiniteType s₀]
     (h : IsDeltaCompatible D U sX C s₀)
     (Z : IntegralClosedSubspace D.site D.base D.base_mem (yoneda.obj U)) :
     deltaDimension D sX Z =
@@ -300,7 +302,7 @@ section CycleGroup
 
 variable {D : BaseSpaceDimensionSituation.{u}} {U : BigFppfOver D.site D.base D.base_mem}
     {sX : yoneda.obj U ⟶ D.space} {C : Stacks.Chow.ChowSituation.{u}}
-    {s₀ : (BigFppfOver.toScheme D.site D.base D.base_mem).obj U ⟶ C.S} [LocallyOfFiniteType s₀]
+    {s₀ : (BigFppfOver.toScheme D.site D.base D.base_mem).obj U ⟶ C.S} [AlgebraicGeometry.LocallyOfFiniteType s₀]
 
 /-- The function on the points of `U` corresponding to a family of coefficients on the integral
 closed subspaces of `h_U`, for a family whose corresponding function has locally finite
@@ -309,14 +311,14 @@ def schemeCycleOfLocallyFiniteSupport
     (α : IntegralClosedSubspace D.site D.base D.base_mem (yoneda.obj U) → ℤ)
     (hα : LocallyFiniteSupport fun x =>
       α ((IntegralClosedSubspace.equivSchemePoints D.site D.base D.base_mem U).symm x)) :
-    AlgebraicCycle ((BigFppfOver.toScheme D.site D.base D.base_mem).obj U) ℤ :=
+    AlgebraicGeometry.AlgebraicCycle ((BigFppfOver.toScheme D.site D.base D.base_mem).obj U) ℤ :=
   ⟨fun x => α ((IntegralClosedSubspace.equivSchemePoints D.site D.base D.base_mem U).symm x),
     by simp, fun z _ => hα z⟩
 
 /-- A cycle on `U`, read on the integral closed subspaces of `h_U` through their generic points,
 is a family whose corresponding function is the cycle itself. -/
 theorem algebraicCycle_comp_schemeGenericPoint
-    (c : AlgebraicCycle ((BigFppfOver.toScheme D.site D.base D.base_mem).obj U) ℤ) :
+    (c : AlgebraicGeometry.AlgebraicCycle ((BigFppfOver.toScheme D.site D.base D.base_mem).obj U) ℤ) :
     (fun x => c (((IntegralClosedSubspace.equivSchemePoints D.site D.base D.base_mem U).symm
       x).schemeGenericPoint D.site D.base D.base_mem U)) = ⇑c :=
   funext fun x => congrArg c
@@ -407,3 +409,4 @@ end CycleGroup
 end AlgebraicGeometry.Space
 
 end
+end Stacks

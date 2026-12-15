@@ -44,18 +44,20 @@ closed subspace `Z ⊆ X'` with `|Z|` irreducible, a coherent module with scheme
 * [Stacks Project, Tag 07U0](https://stacks.math.columbia.edu/tag/07U0)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The third condition of Stacks 08AN for coherence of the higher direct images.**  Let `T` be
 a Noetherian affine scheme of the site and `f' : X' ⟶ h_T` a proper morphism.  For every reduced
@@ -70,8 +72,8 @@ Conversely, the points of `Z` are the images of the points of `h_{Z'}`, which li
 of `𝒢`; that support is the set of points of the scheme-theoretic support (Stacks 07U0
 part (4)), so the inclusion of the reduced `Z` factors through the scheme-theoretic support. -/
 theorem hasCoherentWitnessOnIntegralSubspaces_of_isProper_of_isAffine (T : BigFppfOver B S hS)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hTN : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hTN : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))
     (X' : AlgebraicSpaces B S hS)
     (f' : X' ⟶ ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩) (hf' : IsProper B S hS f'.hom) :
     HasCoherentWitnessOnIntegralSubspaces B S hS X' (HasCoherentHigherDirectImages B S hS f') := by
@@ -102,7 +104,7 @@ theorem hasCoherentWitnessOnIntegralSubspaces_of_isProper_of_isAffine (T : BigFp
         change pointsMap B S hS _ (p ≫ Z.ι) z' = _
         rw [pointsMap_comp]
         rfl)
-    exact Subfunctor.le_of_comp_eq_ι g hg
+    exact CategoryTheory.Subfunctor.le_of_comp_eq_ι g hg
 
 /-- **Stacks 08AR.**  Let `f : X ⟶ Y` be a proper morphism of algebraic spaces over `S` with `Y`
 locally Noetherian, and let `𝓕` be a coherent `𝒪_X`-module.  Then `R^i f_* 𝓕` is a coherent
@@ -116,7 +118,7 @@ The statement is that of `AlgebraicGeometry.Space.isCoherent_higherDirectImage_o
 which carries the `@[stacks 08AR]` registration. -/
 theorem isCoherent_rightDerived_of_isProper {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hf : IsProper B S hS f.hom)
-    (hY : HasEtaleLocalProperty B S hS Y.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V))
+    (hY : HasEtaleLocalProperty B S hS Y.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V))
     (F : Modules.{u, u} B S hS X.obj X.property) (hF : IsCoherent B S hS X.obj X.property
         F) (n : ℕ) :
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
@@ -127,3 +129,4 @@ theorem isCoherent_rightDerived_of_isProper {X Y : AlgebraicSpaces B S hS} (f : 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

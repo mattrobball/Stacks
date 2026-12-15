@@ -80,9 +80,10 @@ needs it only on `A`.
 * [Stacks Project, Tag 0AMX](https://stacks.math.columbia.edu/tag/0AMX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -100,11 +101,11 @@ spectra of `C`, that coproduct's size bounds every single quotient spectrum: eac
 open subscheme of it. -/
 theorem size_stage_le_of_hasLargeSite (E : QuotientSystem B S hS C)
     (K : { K : Ideal C // TopologicalRing.IsWeakIdealOfDefinition K }) :
-    ((BigFppfOver.toScheme B S hS).obj
-        ((BigAffineFppf.inclusion B S hS).obj (E.stage K))).size ≤
-      (∐ fun J : { J : Ideal C // TopologicalRing.IsWeakIdealOfDefinition J } =>
-        Spec (.of (C ⧸ J.val))).size := by
-  change (Spec (.of (C ⧸ K.val))).size ≤ _
+    (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj
+        ((BigAffineFppf.inclusion B S hS).obj (E.stage K)))) ≤
+      (AlgebraicGeometry.Scheme.size (∐ fun J : { J : Ideal C // TopologicalRing.IsWeakIdealOfDefinition J } =>
+        Spec (.of (C ⧸ J.val)))) := by
+  change (AlgebraicGeometry.Scheme.size (Spec (.of (C ⧸ K.val)))) ≤ _
   exact Scheme.size_le_of_mono_locallyOfFinitePresentation
     (Sigma.ι (fun J : { J : Ideal C // TopologicalRing.IsWeakIdealOfDefinition J } =>
       Spec (.of (C ⧸ J.val))) K)
@@ -126,30 +127,30 @@ theorem exists_isPullback_size_le_formalSpectrumMap_of_factorsThroughStage
     (D : QuotientSystem B S hS A) (E : QuotientSystem B S hS C) (f : ContinuousHom D E)
     (hf : RingHom.IsTaut f.toRingHom) {μ : Cardinal.{u}}
     (hμ : ∀ K : { K : Ideal C // TopologicalRing.IsWeakIdealOfDefinition K },
-      ((BigFppfOver.toScheme B S hS).obj
-        ((BigAffineFppf.inclusion B S hS).obj (E.stage K))).size ≤ μ)
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj
+        ((BigAffineFppf.inclusion B S hS).obj (E.stage K)))) ≤ μ)
     (I : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I })
     (U : BigFppfOver B S hS)
     (g : U ⟶ (BigAffineFppf.inclusion B S hS).obj (D.stage I))
-    (a : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ formalSpectrum D)
-    (ha : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map g ≫
+    (a : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ formalSpectrum D)
+    (ha : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map g ≫
       formalSpectrumInclusion D I = a) :
     ∃ (V : BigFppfOver B S hS) (p : V ⟶ U)
-      (q : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ formalSpectrum E),
+      (q : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ formalSpectrum E),
       IsPullback q
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p)
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p)
         (formalSpectrumMap hA f) a ∧
-      ((BigFppfOver.toScheme B S hS).obj V).size ≤
-        max μ ((BigFppfOver.toScheme B S hS).obj U).size := by
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ≤
+        max μ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) := by
   classical
   subst ha
-  let F := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let T := BigAffineFppf.inclusion B S hS
   let _ : PreservesLimitsOfShape WalkingCospan F :=
     preservesLimitsOfShape_walkingCospan_sheafifiedYoneda B S hS
   obtain ⟨K, -, hIK, hsq⟩ :=
     isPullback_formalSpectrumMap_stage_of_isTaut B S hS hA hC D E f hf I
-  exact ⟨pullback (T.map (f.stageMap I K hIK)) g,
+  exact ⟨Limits.pullback (T.map (f.stageMap I K hIK)) g,
     pullback.snd (T.map (f.stageMap I K hIK)) g,
     F.map (pullback.fst (T.map (f.stageMap I K hIK)) g) ≫ formalSpectrumInclusion E K,
     ((IsPullback.of_hasPullback (T.map (f.stageMap I K hIK)) g).map F).paste_horiz hsq,
@@ -169,19 +170,19 @@ theorem exists_isPullback_size_le_formalSpectrumMap_of_compactSpace
     (D : QuotientSystem B S hS A) (E : QuotientSystem B S hS C) (f : ContinuousHom D E)
     (hf : RingHom.IsTaut f.toRingHom) {μ : Cardinal.{u}}
     (hμ : ∀ K : { K : Ideal C // TopologicalRing.IsWeakIdealOfDefinition K },
-      ((BigFppfOver.toScheme B S hS).obj
-        ((BigAffineFppf.inclusion B S hS).obj (E.stage K))).size ≤ μ)
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj
+        ((BigAffineFppf.inclusion B S hS).obj (E.stage K)))) ≤ μ)
     (U : BigFppfOver B S hS) (hU : CompactSpace ((BigFppfOver.toScheme B S hS).obj U))
     (ξ : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj U ⟶ formalSpectrum D) :
     ∃ (V : BigFppfOver B S hS) (p : V ⟶ U)
       (q : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj V ⟶ formalSpectrum E),
       IsPullback q ((BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.map p)
         (formalSpectrumMap hA f) ξ ∧
-      ((BigFppfOver.toScheme B S hS).obj V).size ≤
-        max μ ((BigFppfOver.toScheme B S hS).obj U).size := by
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ≤
+        max μ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) := by
   classical
   let _ : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
-  let ε := Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B S hS)
+  let ε := CategoryTheory.Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B S hS)
   obtain ⟨I, g, hg⟩ :=
     exists_factorsThroughStage_of_compactSpace hA.1 D U hU (ε.inv.app U ≫ ξ)
   obtain ⟨V, p, c, hpb, hsize⟩ :=
@@ -210,8 +211,8 @@ theorem isRepresentableByAlgebraicSpacesULift_formalSpectrumMap_of_isTaut
   classical
   let _ : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
   set μ : Cardinal.{u} :=
-    (∐ fun J : { J : Ideal C // TopologicalRing.IsWeakIdealOfDefinition J } =>
-      Spec (.of (C ⧸ J.val))).size
+    (AlgebraicGeometry.Scheme.size (∐ fun J : { J : Ideal C // TopologicalRing.IsWeakIdealOfDefinition J } =>
+      Spec (.of (C ⧸ J.val))))
   have hμ := size_stage_le_of_hasLargeSite B S hS E
   refine isRepresentable_of_forall_surjective_etale_cover B S hS _ fun T ξ => ?_
   obtain ⟨ι, X, V, j, q, hXaff, hιsize, hXsize, hqsurj, hqetale, -, ⟨hsheaf⟩⟩ :=
@@ -223,8 +224,8 @@ theorem isRepresentableByAlgebraicSpacesULift_formalSpectrumMap_of_isTaut
     exists_isPullback_size_le_formalSpectrumMap_of_compactSpace B S hS hA hC D E f hf hμ (X i)
       (by have := hXaff i; infer_instance)
       ((BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.map (j i) ≫ ξV)
-  let ν : Cardinal.{u} := max μ ((BigFppfOver.toScheme B S hS).obj T).size
-  have hWsize : ∀ i, ((BigFppfOver.toScheme B S hS).obj (W i)).size ≤ ν :=
+  let ν : Cardinal.{u} := max μ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T))
+  have hWsize : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (W i))) ≤ ν :=
     fun i => (hWbound i).trans (max_le_max le_rfl (hXsize i))
   obtain ⟨Wt, jw, -, -, -, -, ⟨hWsheaf⟩⟩ :=
     BigFppfOver.exists_isColimitUliftYoneda_of_size_le B S hS W (max_lt hE T.left.property)
@@ -232,7 +233,7 @@ theorem isRepresentableByAlgebraicSpacesULift_formalSpectrumMap_of_isTaut
   have ht : IsPullback (pullback.snd ξV (formalSpectrumMap hA f))
       (pullback.fst ξV (formalSpectrumMap hA f)) (formalSpectrumMap hA f) ξV :=
     (IsPullback.of_hasPullback ξV (formalSpectrumMap hA f)).flip
-  obtain ⟨hPcol⟩ := Sheaf.nonempty_isColimit_cofanMk_of_isPullback
+  obtain ⟨hPcol⟩ := CategoryTheory.Sheaf.nonempty_isColimit_cofanMk_of_isPullback
     (BigFppfOver.topology B S hS)
     (fun i => (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.map (j i)) hsheaf
     (pullback.fst ξV (formalSpectrumMap hA f)) _
@@ -240,7 +241,7 @@ theorem isRepresentableByAlgebraicSpacesULift_formalSpectrumMap_of_isTaut
     fun i => IsPullback.of_right' (hpb i) ht
   have hPalg : Space.IsAlgebraicSpaceULift.{u + 1} B S hS
       ((sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1))).obj
-        (pullback ξV (formalSpectrumMap hA f))) :=
+        (Limits.pullback ξV (formalSpectrumMap hA f))) :=
     Space.isAlgebraicSpaceULift_of_iso B S hS
       ((sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1))).mapIso
         (IsColimit.coconePointUniqueUpToIso hWsheaf hPcol))
@@ -252,3 +253,4 @@ theorem isRepresentableByAlgebraicSpacesULift_formalSpectrumMap_of_isTaut
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

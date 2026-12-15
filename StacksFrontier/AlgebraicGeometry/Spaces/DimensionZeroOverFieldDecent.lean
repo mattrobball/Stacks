@@ -71,13 +71,15 @@ finiteness of the chart fibres.
 * [Stacks Project, Tag 0ACA](https://stacks.math.columbia.edu/tag/0ACA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A finite scheme locally of finite type over a one-point base is discrete.** If the target
 of a morphism of schemes locally of finite type has at most one point and the source has
@@ -87,16 +89,16 @@ The target is `T1Space`, hence a `JacobsonSpace`, so the source is a Jacobson sp
 `AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace`, and a finite Jacobson space is discrete.
 This is the ring-theoretic fact that a finite type algebra over a field with finitely many primes
 has dimension zero. -/
-theorem discreteTopology_of_finite_of_locallyOfFiniteType {U V : Scheme.{u}} (h : U ⟶ V)
-    [Subsingleton V] [LocallyOfFiniteType h] [Finite U] : DiscreteTopology U :=
-  have : JacobsonSpace (U : Type u) := LocallyOfFiniteType.jacobsonSpace h
+theorem discreteTopology_of_finite_of_locallyOfFiniteType {U V : AlgebraicGeometry.Scheme.{u}} (h : U ⟶ V)
+    [Subsingleton V] [AlgebraicGeometry.LocallyOfFiniteType h] [Finite U] : DiscreteTopology U :=
+  have : JacobsonSpace (U : Type u) := AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace h
   inferInstance
 
 namespace Space
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {k : BigFppfOver B S hS}
 
 /-- **Stacks 0ACA, condition (1) implies condition (2) for a decent space.** Let `X` be a
@@ -138,7 +140,7 @@ theorem discreteTopology_points_of_finite_of_isDecentSpace
     Finite.of_equiv _ (pointsEquivScheme B S hS W)
   -- The chart is locally of finite type over the base, read on the chart square over `𝟙`.
   have := isMultiplicative_presheaf_etale B S hS
-  have hid : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hid : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (𝟙 (yoneda.obj k)) :=
     MorphismProperty.id_mem _ _
   have hcomm : yoneda.map (yoneda.preimage (b ≫ g)) ≫ 𝟙 (yoneda.obj k) = b ≫ g := by
@@ -161,3 +163,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

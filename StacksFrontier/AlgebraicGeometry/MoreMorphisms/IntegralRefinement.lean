@@ -309,7 +309,7 @@ public theorem exists_isIntegralHom_surjective_zariskiLocallyFactors_of_constant
     ∃ (Y : Scheme.{u}) (f : Y ⟶ X), IsIntegralHom f ∧ Surjective f ∧ IsFinite f ∧
       LocallyOfFinitePresentation f ∧ QuasiCompact f ∧ QuasiSeparated f ∧
       ZariskiLocallyFactors f p :=
-  have : Stacks.Morphisms.IsFiniteLocallyFreeOfRank p r := rank_of_constant_fiber_rank p r hr
+  have : Stacks.Morphisms.IsFiniteLocallyFreeOfRank p r := AlgebraicGeometry.rank_of_constant_fiber_rank p r hr
   have : Stacks.Morphisms.IsFiniteLocallyFree p :=
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree p r
   have : IsFinite p := Stacks.Morphisms.IsFiniteLocallyFree.isFinite p
@@ -530,7 +530,7 @@ public theorem preimage_range_openImmersionGraph [IsOpenImmersion j] :
 /-- **The graph complement pulls back to the diagonal complement.** -/
 public theorem preimage_openImmersionGraphCompl [IsOpenImmersion j] [IsIntegralHom ν]
     [Etale (j ≫ ν)] [IsSeparated (j ≫ ν)] :
-    graphComparison j ν ⁻¹ᵁ openImmersionGraphCompl j ν = diagonalComplement (j ≫ ν) := by
+    graphComparison j ν ⁻¹ᵁ openImmersionGraphCompl j ν = AlgebraicGeometry.diagonalComplement (j ≫ ν) := by
   refine TopologicalSpace.Opens.ext ?_
   change (graphComparison j ν).base ⁻¹' ((Set.range (openImmersionGraph j ν).base)ᶜ) = _
   rw [Set.preimage_compl, preimage_range_openImmersionGraph]
@@ -545,7 +545,7 @@ Over `j(U)` the morphism `W ⟶ T` is the base change along `j` of the second pr
 `n` by `AlgebraicGeometry.boundsFiberDegrees_diagonalComplement`. -/
 public theorem rank_fiber_openImmersionGraphCompl_le [IsOpenImmersion j] [IsIntegralHom ν]
     [Etale (j ≫ ν)] [IsSeparated (j ≫ ν)] (n : ℕ)
-    (hb : BoundsFiberDegrees (j ≫ ν) ((n + 1 : ℕ) : ℤ)) (u₀ : U) (m : ℕ)
+    (hb : AlgebraicGeometry.BoundsFiberDegrees (j ≫ ν) ((n + 1 : ℕ) : ℤ)) (u₀ : U) (m : ℕ)
     (hm : Stacks.Morphisms.IsFiniteLocallyFreeOfRank
       (((openImmersionGraphCompl j ν).ι ≫ pullback.snd (j ≫ ν) ν).fiberToSpecResidueField
         (j.base u₀)) m) :
@@ -569,12 +569,12 @@ public theorem rank_fiber_openImmersionGraphCompl_le [IsOpenImmersion j] [IsInte
       (g := Spec.map (j.residueFieldMap u₀))
       (isPullback_fiberToSpecResidueField_of_isPullback sq u₀)
   -- and the diagonal complement has fibre degrees bounded by `n`
-  have hbd : BoundsFiberDegrees ((graphComparison j ν ⁻¹ᵁ W).ι ≫
+  have hbd : AlgebraicGeometry.BoundsFiberDegrees ((graphComparison j ν ⁻¹ᵁ W).ι ≫
       pullback.snd (j ≫ ν) (j ≫ ν)) ((n : ℕ) : ℤ) := by
     rw [hW, preimage_openImmersionGraphCompl j ν]
-    exact boundsFiberDegrees_diagonalComplement (j ≫ ν) n hb
+    exact AlgebraicGeometry.boundsFiberDegrees_diagonalComplement (j ≫ ν) n hb
   obtain ⟨r, hrn, hr⟩ := hbd u₀
-  have : m = r := finiteLocallyFree_rank_unique _ m r hfib hr
+  have : m = r := AlgebraicGeometry.finiteLocallyFree_rank_unique _ m r hfib hr
   omega
 
 /-- The graph complement is quasi-compact when the base is: it is a closed subscheme of the base
@@ -601,26 +601,26 @@ source to the fact that the degree of the fibres of a quasi-compact separated é
 not go up under specialization. -/
 public theorem boundsFiberDegrees_openImmersionGraphCompl [IsOpenImmersion j] [IsIntegralHom ν]
     [Etale (j ≫ ν)] [IsSeparated (j ≫ ν)] [QuasiCompact (j ≫ ν)] [CompactSpace T] (n : ℕ)
-    (hb : BoundsFiberDegrees (j ≫ ν) ((n + 1 : ℕ) : ℤ)) (hdense : DenseRange j.base) :
-    BoundsFiberDegrees ((openImmersionGraphCompl j ν).ι ≫ pullback.snd (j ≫ ν) ν)
+    (hb : AlgebraicGeometry.BoundsFiberDegrees (j ≫ ν) ((n + 1 : ℕ) : ℤ)) (hdense : DenseRange j.base) :
+    AlgebraicGeometry.BoundsFiberDegrees ((openImmersionGraphCompl j ν).ι ≫ pullback.snd (j ≫ ν) ν)
       ((n : ℕ) : ℤ) := by
   have hE : Etale ((openImmersionGraphCompl j ν).ι ≫ pullback.snd (j ≫ ν) ν) := inferInstance
-  have := (locallyQuasiFinite_of_etale
+  have := (AlgebraicGeometry.locallyQuasiFinite_of_etale
     ((openImmersionGraphCompl j ν).ι ≫ pullback.snd (j ≫ ν) ν)).1
-  have := (locallyQuasiFinite_of_etale
+  have := (AlgebraicGeometry.locallyQuasiFinite_of_etale
     ((openImmersionGraphCompl j ν).ι ≫ pullback.snd (j ≫ ν) ν)).2
   have := compactSpace_openImmersionGraphCompl j ν
-  have hub : HasUniversallyBoundedFibers
+  have hub : AlgebraicGeometry.HasUniversallyBoundedFibers
       ((openImmersionGraphCompl j ν).ι ≫ pullback.snd (j ≫ ν) ν) :=
-    hasUniversallyBoundedFibers_of_locallyQuasiFinite _
-  have hcl := isClosed_fiber_rank_lt
+    AlgebraicGeometry.hasUniversallyBoundedFibers_of_locallyQuasiFinite _
+  have hcl := AlgebraicGeometry.isClosed_fiber_rank_lt
     ((openImmersionGraphCompl j ν).ι ≫ pullback.snd (j ≫ ν) ν) hub (n + 1)
   have hsub : Set.range j.base ⊆ {t : T | ∃ r < n + 1,
       Stacks.Morphisms.IsFiniteLocallyFreeOfRank
         (((openImmersionGraphCompl j ν).ι ≫
           pullback.snd (j ≫ ν) ν).fiberToSpecResidueField t) r} := by
     rintro _ ⟨u₀, rfl⟩
-    obtain ⟨m, hm, -⟩ := existsUnique_rank_of_bounded_fiber _ hub (j.base u₀)
+    obtain ⟨m, hm, -⟩ := AlgebraicGeometry.existsUnique_rank_of_bounded_fiber _ hub (j.base u₀)
     exact ⟨m, by
       have := rank_fiber_openImmersionGraphCompl_le j ν n hb u₀ m hm
       omega, hm⟩
@@ -720,7 +720,7 @@ private theorem isEmpty_of_isFiniteLocallyFreeOfRank_zero {k : Type u} [Field k]
   have : IsAffine A := isAffine_of_isAffineHom p
   let _ : Algebra k ↑Γ(A, ⊤) :=
     ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ p.appTop).hom.toAlgebra
-  have hfr := finite_and_finrank_sections_of_isFiniteLocallyFreeOfRank p 0
+  have hfr := AlgebraicGeometry.finite_and_finrank_sections_of_isFiniteLocallyFreeOfRank p 0
   have hsub : Subsingleton ↑Γ(A, ⊤) := by
     have := hfr.1
     rw [← Module.finrank_zero_iff (R := k)]
@@ -733,7 +733,7 @@ private theorem isEmpty_of_isFiniteLocallyFreeOfRank_zero {k : Type u} [Field k]
 a nonempty fibre, which is finite locally free of rank zero over the residue field of that point
 and therefore empty. -/
 private theorem notMem_range_of_boundsFiberDegrees_zero {Z Y : Scheme.{u}} (f : Z ⟶ Y)
-    (hb : BoundsFiberDegrees f ((0 : ℕ) : ℤ)) (y : Y) : y ∉ Set.range f.base := by
+    (hb : AlgebraicGeometry.BoundsFiberDegrees f ((0 : ℕ) : ℤ)) (y : Y) : y ∉ Set.range f.base := by
   rintro ⟨z, rfl⟩
   obtain ⟨r, hr, hrank⟩ := hb (f.base z)
   have hr0 : r = 0 := by omega
@@ -747,14 +747,14 @@ statement for `n`, prove it for `n + 1` and a covering already presented as a qu
 immersion with dense image followed by an integral morphism. -/
 private theorem exists_isIntegralHom_factorsNear_step (n : ℕ)
     (ih : ∀ (X U : Scheme.{u}) (u : U ⟶ X), CompactSpace X → QuasiSeparatedSpace X →
-      Etale u → IsSeparated u → QuasiCompact u → BoundsFiberDegrees u (n : ℤ) →
+      Etale u → IsSeparated u → QuasiCompact u → AlgebraicGeometry.BoundsFiberDegrees u (n : ℤ) →
       ∃ (Y : Scheme.{u}) (f : Y ⟶ X), IsIntegralHom f ∧
         Set.range u.base ⊆ Set.range f.base ∧
         ∀ y : Y, FactorsNear f u y ∨ f.base y ∉ Set.range u.base)
     {T X' U' : Scheme.{u}} (j : U' ⟶ T) (ν : T ⟶ X') [IsOpenImmersion j] [IsIntegralHom ν]
     [Etale (j ≫ ν)] [IsSeparated (j ≫ ν)] [QuasiCompact (j ≫ ν)]
     [CompactSpace X'] [QuasiSeparatedSpace X'] (hdense : DenseRange j.base)
-    (hb : BoundsFiberDegrees (j ≫ ν) ((n + 1 : ℕ) : ℤ)) :
+    (hb : AlgebraicGeometry.BoundsFiberDegrees (j ≫ ν) ((n + 1 : ℕ) : ℤ)) :
     ∃ (Y : Scheme.{u}) (f : Y ⟶ X'), IsIntegralHom f ∧
       Set.range (j ≫ ν).base ⊆ Set.range f.base ∧
       ∀ y : Y, FactorsNear f (j ≫ ν) y ∨ f.base y ∉ Set.range (j ≫ ν).base := by
@@ -762,7 +762,7 @@ private theorem exists_isIntegralHom_factorsNear_step (n : ℕ)
   have _ : QuasiSeparatedSpace T := (quasiSeparated_iff_quasiSeparatedSpace ν).mp inferInstance
   have hEw : Etale ((openImmersionGraphCompl j ν).ι ≫ pullback.snd (j ≫ ν) ν) := inferInstance
   have _ := isClosedImmersion_openImmersionGraphCompl_ι j ν
-  have hbw : BoundsFiberDegrees ((openImmersionGraphCompl j ν).ι ≫ pullback.snd (j ≫ ν) ν)
+  have hbw : AlgebraicGeometry.BoundsFiberDegrees ((openImmersionGraphCompl j ν).ι ≫ pullback.snd (j ≫ ν) ν)
       ((n : ℕ) : ℤ) := boundsFiberDegrees_openImmersionGraphCompl j ν n hb hdense
   obtain ⟨Z, ρ, _, hρrange, hρloc⟩ :=
     ih T (openImmersionGraphCompl j ν).toScheme
@@ -853,7 +853,7 @@ obtained is completed by the reduced closed subscheme of `T` on the complement o
 of `W`, and `Z ⨿ T∖W(T) ⟶ T ⟶ X` is the required morphism. -/
 public theorem exists_isIntegralHom_factorsNear_of_boundsFiberDegrees (n : ℕ) :
     ∀ (X U : Scheme.{u}) (u : U ⟶ X), CompactSpace X → QuasiSeparatedSpace X →
-      Etale u → IsSeparated u → QuasiCompact u → BoundsFiberDegrees u (n : ℤ) →
+      Etale u → IsSeparated u → QuasiCompact u → AlgebraicGeometry.BoundsFiberDegrees u (n : ℤ) →
       ∃ (Y : Scheme.{u}) (f : Y ⟶ X), IsIntegralHom f ∧
         Set.range u.base ⊆ Set.range f.base ∧
         ∀ y : Y, FactorsNear f u y ∨ f.base y ∉ Set.range u.base := by
@@ -866,8 +866,8 @@ public theorem exists_isIntegralHom_factorsNear_of_boundsFiberDegrees (n : ℕ) 
       fun y => Or.inr (hru _)⟩
   | succ n ih =>
     intro X U u _ _ _ _ _ hb
-    have _ : LocallyOfFiniteType u := (locallyQuasiFinite_of_etale u).1
-    have _ : LocallyQuasiFinite u := (locallyQuasiFinite_of_etale u).2
+    have _ : LocallyOfFiniteType u := (AlgebraicGeometry.locallyQuasiFinite_of_etale u).1
+    have _ : LocallyQuasiFinite u := (AlgebraicGeometry.locallyQuasiFinite_of_etale u).2
     -- the compactification of Tag 02LR
     have hjν : u.toNormalization ≫ u.fromNormalization = u := u.toNormalization_fromNormalization
     have _ : Etale (u.toNormalization ≫ u.fromNormalization) := by rw [hjν]; infer_instance
@@ -875,7 +875,7 @@ public theorem exists_isIntegralHom_factorsNear_of_boundsFiberDegrees (n : ℕ) 
       rw [hjν]; infer_instance
     have _ : QuasiCompact (u.toNormalization ≫ u.fromNormalization) := by
       rw [hjν]; infer_instance
-    have hb' : BoundsFiberDegrees (u.toNormalization ≫ u.fromNormalization)
+    have hb' : AlgebraicGeometry.BoundsFiberDegrees (u.toNormalization ≫ u.fromNormalization)
         ((n + 1 : ℕ) : ℤ) := by rw [hjν]; exact_mod_cast hb
     have hmain := exists_isIntegralHom_factorsNear_step n ih u.toNormalization
       u.fromNormalization u.toNormalization.denseRange hb'
@@ -913,7 +913,7 @@ public theorem exists_isIntegralHom_surjective_zariskiLocallyFactors (p : U ⟶ 
     refine exists_of_isAffine_source p
       (fun {_ _ : Scheme.{u}} f => IsIntegralHom f ∧ Surjective f) ?_
     intro U' q _ _ _
-    obtain ⟨n, hn⟩ := exists_nat_boundsFiberDegrees_of_etale_of_compactSpace (q ≫ p)
+    obtain ⟨n, hn⟩ := AlgebraicGeometry.exists_nat_boundsFiberDegrees_of_etale_of_compactSpace (q ≫ p)
     obtain ⟨Y, f, hint, hrange, hloc⟩ :=
       exists_isIntegralHom_factorsNear_of_boundsFiberDegrees n X U' (q ≫ p)
         inferInstance inferInstance inferInstance inferInstance inferInstance hn

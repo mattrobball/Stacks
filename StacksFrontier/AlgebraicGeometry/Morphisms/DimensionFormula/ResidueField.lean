@@ -48,6 +48,7 @@ stalk with `Localization.AtPrime q` as `Γ(X, V)`-algebras, and
 * [Stacks Project, Tag 02JU](https://stacks.math.columbia.edu/tag/02JU)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -55,8 +56,9 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry.IsAffineOpen
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.IsAffineOpen
 
-variable {X : Scheme.{u}} {V : X.Opens} (hV : IsAffineOpen V) (x : X) (hx : x ∈ V)
+variable {X : AlgebraicGeometry.Scheme.{u}} {V : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (x : X) (hx : x ∈ V)
 
 /-- On an affine open `V` containing `x`, the residue field of `X` at `x` is the residue field
 of the prime of `Γ(X, V)` corresponding to `x`. -/
@@ -72,7 +74,7 @@ noncomputable def residueFieldEquiv :
 at `x`. -/
 @[simp]
 lemma residueFieldEquiv_algebraMap (a : Γ(X, V)) :
-    hV.residueFieldEquiv x hx (algebraMap Γ(X, V) _ a) = X.evaluation V x hx a := by
+    (AlgebraicGeometry.IsAffineOpen.residueFieldEquiv hV x hx (algebraMap Γ(X, V) _ a)) = X.evaluation V x hx a := by
   let := X.presheaf.algebra_section_stalk (U := V) ⟨x, hx⟩
   have := hV.isLocalization_stalk ⟨x, hx⟩
   rw [IsScalarTower.algebraMap_apply Γ(X, V)
@@ -90,20 +92,20 @@ lemma residueFieldEquiv_algebraMap (a : Γ(X, V)) :
 prime of `Γ(X, V)` corresponding to `x`. -/
 lemma evaluation_eq_zero_iff_mem_primeIdealOf (a : Γ(X, V)) :
     X.evaluation V x hx a = 0 ↔ a ∈ (hV.primeIdealOf ⟨x, hx⟩).asIdeal := by
-  rw [← hV.residueFieldEquiv_algebraMap x hx, map_eq_zero_iff _
-    (hV.residueFieldEquiv x hx).injective, Ideal.algebraMap_residueField_eq_zero]
+  rw [← (AlgebraicGeometry.IsAffineOpen.residueFieldEquiv_algebraMap hV x hx), map_eq_zero_iff _
+    ((AlgebraicGeometry.IsAffineOpen.residueFieldEquiv hV x hx)).injective, Ideal.algebraMap_residueField_eq_zero]
 
 /-- The `Γ(X, V) ⧸ q`-algebra structure on `κ(x)` induced by evaluation at `x`, where `q` is the
 prime of `Γ(X, V)` corresponding to `x`. -/
 noncomputable abbrev residueFieldQuotientAlgebra :
     Algebra (Γ(X, V) ⧸ (hV.primeIdealOf ⟨x, hx⟩).asIdeal) (X.residueField x) :=
   (Ideal.Quotient.lift _ (X.evaluation V x hx).hom
-    fun a ha => (hV.evaluation_eq_zero_iff_mem_primeIdealOf x hx a).2 ha).toAlgebra
+    fun a ha => ((AlgebraicGeometry.IsAffineOpen.evaluation_eq_zero_iff_mem_primeIdealOf hV x hx a)).2 ha).toAlgebra
 
 /-- The structure map `Γ(X, V) ⧸ q → κ(x)` is evaluation at `x`. -/
 @[simp]
 lemma algebraMap_residueFieldQuotientAlgebra_mk (a : Γ(X, V)) :
-    letI := hV.residueFieldQuotientAlgebra x hx
+    letI := (AlgebraicGeometry.IsAffineOpen.residueFieldQuotientAlgebra hV x hx)
     algebraMap (Γ(X, V) ⧸ (hV.primeIdealOf ⟨x, hx⟩).asIdeal) (X.residueField x)
         (Ideal.Quotient.mk _ a) = X.evaluation V x hx a :=
   rfl
@@ -111,20 +113,21 @@ lemma algebraMap_residueFieldQuotientAlgebra_mk (a : Γ(X, V)) :
 /-- The residue field `κ(x)` of a scheme at a point of an affine open `V` is a fraction field of
 `Γ(X, V) ⧸ q`, for `q` the prime of `Γ(X, V)` corresponding to `x`. -/
 theorem isFractionRing_residueField :
-    letI := hV.residueFieldQuotientAlgebra x hx
+    letI := (AlgebraicGeometry.IsAffineOpen.residueFieldQuotientAlgebra hV x hx)
     IsFractionRing (Γ(X, V) ⧸ (hV.primeIdealOf ⟨x, hx⟩).asIdeal) (X.residueField x) := by
-  let := hV.residueFieldQuotientAlgebra x hx
+  let := (AlgebraicGeometry.IsAffineOpen.residueFieldQuotientAlgebra hV x hx)
   refine IsLocalization.isLocalization_of_algEquiv _
-    (AlgEquiv.ofCommutes (hV.residueFieldEquiv x hx) fun y => ?_)
+    (AlgEquiv.ofCommutes ((AlgebraicGeometry.IsAffineOpen.residueFieldEquiv hV x hx)) fun y => ?_)
   obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective y
-  rw [Ideal.algebraMap_quotient_residueField_mk, hV.residueFieldEquiv_algebraMap,
-    hV.algebraMap_residueFieldQuotientAlgebra_mk]
+  rw [Ideal.algebraMap_quotient_residueField_mk, (AlgebraicGeometry.IsAffineOpen.residueFieldEquiv_algebraMap hV),
+    (AlgebraicGeometry.IsAffineOpen.algebraMap_residueFieldQuotientAlgebra_mk hV)]
 
 end AlgebraicGeometry.IsAffineOpen
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- Evaluation at a point is natural for the restriction maps of a morphism: for affine opens
 `V ⊆ f⁻¹(U)` and `x ∈ V`, restricting a section of `Y` over `U` to `V` and evaluating at `x` is
@@ -133,22 +136,22 @@ lemma Scheme.Hom.evaluation_appLE_apply (f : X ⟶ Y) {U : Y.Opens} {V : X.Opens
     (hVU : V ≤ f ⁻¹ᵁ U) (x : X) (hx : x ∈ V) (hfx : f x ∈ U) (a : Γ(Y, U)) :
     f.residueFieldMap x (Y.evaluation U (f x) hfx a) =
       X.evaluation V x hx (f.appLE U V hVU a) := by
-  rw [Scheme.evaluation_naturality_apply]
+  rw [AlgebraicGeometry.Scheme.evaluation_naturality_apply]
   change IsLocalRing.residue _ (X.presheaf.germ (f ⁻¹ᵁ U) x hfx (f.app U a)) =
     IsLocalRing.residue _ (X.presheaf.germ V x hx (f.appLE U V hVU a))
-  rw [Scheme.Hom.appLE, CommRingCat.comp_apply, X.presheaf.germ_res_apply]
+  rw [AlgebraicGeometry.Scheme.Hom.appLE, CommRingCat.comp_apply, X.presheaf.germ_res_apply]
 
 /-- The residue field extension `κ(x)/κ(f x)` of a morphism of schemes has the same
 transcendence degree as the residue field extension `κ(q)/κ(p)` of the primes corresponding to
 `x` and `f x` on a pair of affine opens `V ⊆ f⁻¹(U)`. -/
 theorem trdeg_residueField_eq_trdeg_residueField_primeIdealOf (f : X ⟶ Y)
-    {U : Y.Opens} {V : X.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V)
+    {U : Y.Opens} {V : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V)
     (hVU : V ≤ f ⁻¹ᵁ U) (x : X) (hx : x ∈ V) :
     letI : Algebra (Y.residueField (f x)) (X.residueField x) :=
       (f.residueFieldMap x).hom.toAlgebra
     letI : Algebra Γ(Y, U) Γ(X, V) := (f.appLE U V hVU).hom.toAlgebra
     haveI : (hV.primeIdealOf ⟨x, hx⟩).asIdeal.LiesOver (hU.primeIdealOf ⟨f x, hVU hx⟩).asIdeal :=
-      ⟨congr($(IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hx).asIdeal).symm⟩
+      ⟨congr($(AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hx).asIdeal).symm⟩
     letI : Algebra (hU.primeIdealOf ⟨f x, hVU hx⟩).asIdeal.ResidueField
         (hV.primeIdealOf ⟨x, hx⟩).asIdeal.ResidueField :=
       (Ideal.ResidueField.map _ _ (algebraMap Γ(Y, U) Γ(X, V)) Ideal.LiesOver.over).toAlgebra
@@ -158,15 +161,15 @@ theorem trdeg_residueField_eq_trdeg_residueField_primeIdealOf (f : X ⟶ Y)
   let : Algebra (Y.residueField (f x)) (X.residueField x) := (f.residueFieldMap x).hom.toAlgebra
   let : Algebra Γ(Y, U) Γ(X, V) := (f.appLE U V hVU).hom.toAlgebra
   have : (hV.primeIdealOf ⟨x, hx⟩).asIdeal.LiesOver (hU.primeIdealOf ⟨f x, hVU hx⟩).asIdeal :=
-    ⟨congr($(IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hx).asIdeal).symm⟩
+    ⟨congr($(AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hx).asIdeal).symm⟩
   let : Algebra (hU.primeIdealOf ⟨f x, hVU hx⟩).asIdeal.ResidueField
       (hV.primeIdealOf ⟨x, hx⟩).asIdeal.ResidueField :=
     (Ideal.ResidueField.map _ _ (algebraMap Γ(Y, U) Γ(X, V)) Ideal.LiesOver.over).toAlgebra
   rw [Algebra.trdeg_residueField_eq_trdeg_quotient]
-  let := hU.residueFieldQuotientAlgebra (f x) (hVU hx)
-  let := hV.residueFieldQuotientAlgebra x hx
-  have := hU.isFractionRing_residueField (f x) (hVU hx)
-  have := hV.isFractionRing_residueField x hx
+  let := (AlgebraicGeometry.IsAffineOpen.residueFieldQuotientAlgebra hU (f x) (hVU hx))
+  let := (AlgebraicGeometry.IsAffineOpen.residueFieldQuotientAlgebra hV x hx)
+  have := (AlgebraicGeometry.IsAffineOpen.isFractionRing_residueField hU (f x) (hVU hx))
+  have := (AlgebraicGeometry.IsAffineOpen.isFractionRing_residueField hV x hx)
   let : Algebra (Γ(Y, U) ⧸ (hU.primeIdealOf ⟨f x, hVU hx⟩).asIdeal) (X.residueField x) :=
     ((algebraMap (Γ(X, V) ⧸ (hV.primeIdealOf ⟨x, hx⟩).asIdeal) (X.residueField x)).comp
       (algebraMap (Γ(Y, U) ⧸ (hU.primeIdealOf ⟨f x, hVU hx⟩).asIdeal)
@@ -181,12 +184,13 @@ theorem trdeg_residueField_eq_trdeg_residueField_primeIdealOf (f : X ⟶ Y)
       (algebraMap (Γ(Y, U) ⧸ (hU.primeIdealOf ⟨f x, hVU hx⟩).asIdeal) _
         (Ideal.Quotient.mk _ a)) = _
     rw [Ideal.Quotient.algebraMap_mk_of_liesOver,
-      hV.algebraMap_residueFieldQuotientAlgebra_mk]
+      (AlgebraicGeometry.IsAffineOpen.algebraMap_residueFieldQuotientAlgebra_mk hV)]
     change _ = f.residueFieldMap x (Y.evaluation U (f x) (hVU hx) a)
-    rw [f.evaluation_appLE_apply hVU x hx (hVU hx) a]
+    rw [(AlgebraicGeometry.Scheme.Hom.evaluation_appLE_apply f hVU x hx (hVU hx) a)]
     rfl
   exact Algebra.trdeg_eq_of_isFractionRing
 
 end AlgebraicGeometry
 
 end
+end Stacks

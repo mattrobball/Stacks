@@ -28,7 +28,7 @@ naturally in `M` and without any choice. For `A = μ_n` this is
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open scoped Stacks.ContinuousCohomology.InternalHomAction CharacterModule.MulOppositeAction
+open scoped Stacks.ContinuousCohomology.InternalHomAction _root_.Stacks.CharacterModule.MulOppositeAction
 
 universe u v w w'
 

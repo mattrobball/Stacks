@@ -84,13 +84,15 @@ composed into a single cover of `X` restricting to the given one.
 * [Stacks Project, Lemma 58.31.1 (0EYD)](https://stacks.math.columbia.edu/tag/0EYD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Purity holds for every regular local ring whose Krull dimension is at least two: every
 finite étale cover of the punctured spectrum extends over the spectrum. -/
@@ -101,7 +103,7 @@ public def PurityAtRegularLocalRings : Prop :=
 /-- A finite étale cover of a dense open which is unramified in codimension one over a scheme
 with regular boundary local rings extends to an open containing the codimension-one boundary. -/
 public def ExtendsAcrossCodimensionOneBoundary : Prop :=
-  ∀ (X : Scheme.{u}) [IsLocallyNoetherian X] (U : X.Opens), DenseRange U.ι.base →
+  ∀ (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] (U : X.Opens), DenseRange U.ι.base →
     ∀ E : FiniteEtaleOver U.toScheme,
       Stacks.FundamentalGroup.IsUnramifiedInCodimensionOne U.ι E.hom →
       (∀ x : X, x ∉ U → IsRegularLocalRing (X.presheaf.stalk x)) →
@@ -121,7 +123,7 @@ private lemma two_le_of_ne_zero_of_ne_one {d : WithBot ℕ∞} (hd : 0 ≤ d)
 /-- Outside an open containing the codimension-one boundary, a regular boundary local ring of a
 scheme with dense open `U` has dimension at least two, so purity holds for it. -/
 private lemma hasPurity_stalk_of_notMem
-    (hPurity : PurityAtRegularLocalRings.{u}) {X : Scheme.{u}} [IsLocallyNoetherian X]
+    (hPurity : PurityAtRegularLocalRings.{u}) {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
     {U V : X.Opens} (hUV : U ≤ V) (hdense : Dense (U : Set X))
     (hreg : ∀ x : X, x ∉ U → IsRegularLocalRing (X.presheaf.stalk x))
     (hcodim : ∀ x : X, x ∉ U → ringKrullDim (X.presheaf.stalk x) = 1 → x ∈ V)
@@ -140,18 +142,18 @@ regular for every `x` outside `U`, then `f` is the restriction of a finite étal
 public theorem exists_finiteEtale_of_isUnramifiedInCodimensionOne
     (hExtend : ExtendsAcrossCodimensionOneBoundary.{u})
     (hPurity : PurityAtRegularLocalRings.{u})
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (U : X.Opens) (hdense : DenseRange U.ι.base)
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (U : X.Opens) (hdense : DenseRange U.ι.base)
     (hEssSurj : ∀ V : X.Opens, (∀ x : X, x ∉ V → HasPurity (X.presheaf.stalk x)) →
       (finiteEtaleBaseChange V.ι).EssSurj)
-    {Y : Scheme.{u}} (f : Y ⟶ U) [IsFinite f] [Etale f]
+    {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ U) [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.Etale f]
     (hunr : Stacks.FundamentalGroup.IsUnramifiedInCodimensionOne U.ι f)
     (hreg : ∀ x : X, x ∉ U → IsRegularLocalRing (X.presheaf.stalk x)) :
-    ∃ (Y' : Scheme.{u}) (p : Y' ⟶ X), IsFinite p ∧ Etale p ∧
-      ∃ e : pullback p U.ι ≅ Y, e.hom ≫ f = pullback.snd p U.ι := by
+    ∃ (Y' : AlgebraicGeometry.Scheme.{u}) (p : Y' ⟶ X), AlgebraicGeometry.IsFinite p ∧ AlgebraicGeometry.Etale p ∧
+      ∃ e : Limits.pullback p U.ι ≅ Y, e.hom ≫ f = pullback.snd p U.ι := by
   classical
-  have hdense' : Dense (U : Set X) := by rwa [DenseRange, Scheme.Opens.range_ι] at hdense
+  have hdense' : Dense (U : Set X) := by rwa [DenseRange, AlgebraicGeometry.Scheme.Opens.range_ι] at hdense
   let E : FiniteEtaleOver U.toScheme :=
-    MorphismProperty.Over.mk (P := finiteEtale) (Q := ⊤) f ⟨‹IsFinite f›, ‹Etale f›⟩
+    MorphismProperty.Over.mk (P := finiteEtale) (Q := ⊤) f ⟨‹AlgebraicGeometry.IsFinite f›, ‹AlgebraicGeometry.Etale f›⟩
   obtain ⟨V, hUV, hcodim, F, ⟨iF⟩⟩ := hExtend X U hdense E hunr hreg
   obtain ⟨E', ⟨iE⟩⟩ := (hEssSurj V (fun _ hx =>
     hasPurity_stalk_of_notMem hPurity hUV hdense' hreg hcodim hx)).mem_essImage F
@@ -168,12 +170,12 @@ supplied by [Stacks, Tag 0EY7] itself. -/
 public theorem exists_finiteEtale_of_isUnramifiedInCodimensionOne_of_isNoetherian
     (hExtend : ExtendsAcrossCodimensionOneBoundary.{u})
     (hPurity : PurityAtRegularLocalRings.{u})
-    {X : Scheme.{u}} [IsNoetherian X] (U : X.Opens) (hdense : DenseRange U.ι.base)
-    {Y : Scheme.{u}} (f : Y ⟶ U) [IsFinite f] [Etale f]
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (U : X.Opens) (hdense : DenseRange U.ι.base)
+    {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ U) [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.Etale f]
     (hunr : Stacks.FundamentalGroup.IsUnramifiedInCodimensionOne U.ι f)
     (hreg : ∀ x : X, x ∉ U → IsRegularLocalRing (X.presheaf.stalk x)) :
-    ∃ (Y' : Scheme.{u}) (p : Y' ⟶ X), IsFinite p ∧ Etale p ∧
-      ∃ e : pullback p U.ι ≅ Y, e.hom ≫ f = pullback.snd p U.ι :=
+    ∃ (Y' : AlgebraicGeometry.Scheme.{u}) (p : Y' ⟶ X), AlgebraicGeometry.IsFinite p ∧ AlgebraicGeometry.Etale p ∧
+      ∃ e : Limits.pullback p U.ι ≅ Y, e.hom ≫ f = pullback.snd p U.ι :=
   exists_finiteEtale_of_isUnramifiedInCodimensionOne hExtend hPurity U hdense
     (fun V h => essSurj_finiteEtaleBaseChange_of_hasPurity V.ι
       (fun x hx => h x (fun hxV => hx ⟨⟨x, hxV⟩, rfl⟩))) f hunr hreg
@@ -181,3 +183,4 @@ public theorem exists_finiteEtale_of_isUnramifiedInCodimensionOne_of_isNoetheria
 end AlgebraicGeometry
 
 end
+end Stacks

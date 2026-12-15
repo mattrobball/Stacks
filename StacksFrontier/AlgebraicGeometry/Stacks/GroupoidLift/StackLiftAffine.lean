@@ -35,19 +35,21 @@ epimorphism.
   extends along `i` to an object over `T'` with image `𝟙 T'`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open scoped TensorProduct
-open CategoryTheory Opposite Limits
+open scoped _root_.TensorProduct
+open _root_.CategoryTheory Opposite Limits
 open AlgebraicGeometry.Space.ChartDescent
 
 namespace AlgebraicGeometry.Stack.GroupoidLift
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
-  {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+  {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   (f : 𝒳 ⟶ schemeFibredCategory B S hS T')
 
 open StackChart
@@ -65,13 +67,13 @@ theorem epi_specOverMap_baseMap (hA : Cardinal.mk (ringOf B S hS T') < B.cutoff)
     [CommRing C'] [Algebra (ringOf B S hS T') C'] (hC : Cardinal.mk C' < B.cutoff)
     [Module.FaithfullyFlat (ringOf B S hS T') C'] :
     Epi (specOverMap (baseMap B.aleph0_lt_cutoff (C' := C') hC hA)) := by
-  have hFF := (flat_and_surjective_SpecMap_iff
+  have hFF := (AlgebraicGeometry.flat_and_surjective_SpecMap_iff
     (CommRingCat.ofHom (algebraMap (ringOf B S hS T') C'))).mpr
       (RingHom.faithfullyFlat_algebraMap_iff.mpr inferInstance)
   obtain ⟨_, _⟩ := hFF
   exact (BigFppfOver.toScheme B S hS).epi_of_epi_map
-    (Flat.epi_of_flat_of_surjective
-      (Spec.map (CommRingCat.ofHom (algebraMap (ringOf B S hS T') C'))))
+    (AlgebraicGeometry.Flat.epi_of_flat_of_surjective
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (ringOf B S hS T') C'))))
 
 variable {f}
 
@@ -103,7 +105,7 @@ theorem imageOf_eq_id {U₀ : BigFppfOver B S hS} {a : schemeFibredCategory B S 
 
 /-- **The lifting step from a chart point, transported to `T'`.** -/
 theorem exists_lift_of_chartPoint_transport
-    (hst : 𝒳.val.p.IsStackInGroupoids.{w} (BigFppfOver.topology B S hS))
+    (hst : (CategoryTheory.Functor.IsStackInGroupoids.{w} 𝒳.val.p (BigFppfOver.topology B S hS)))
     {U₀ : BigFppfOver B S hS} {a : schemeFibredCategory B S hS U₀ ⟶ 𝒳}
     {P : SmallAlg (ringOf B S hS T') B.cutoff} {ι : specOver P ⟶ U₀}
     (hιZ : ι ≫ schemeMapOfFunctor B S hS (a ≫ f).hom = specOverToBase P ≫ 𝟙 T')
@@ -120,7 +122,7 @@ theorem exists_lift_of_chartPoint_transport
       (b.app D v).src = v.comp sV)
     (htV : ∀ (D : SmallAlg (ringOf B S hS T') B.cutoff) (v : Q →ₐ[ringOf B S hS T'] D.obj),
       (b.app D v).tgt = v.comp tV)
-    {T : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (i : T ⟶ T')
+    {T : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (i : T ⟶ T')
     (hI : kerIdeal i ^ 2 = ⊥) (φT : specOver (red (kerIdeal i) (baseAlg (κ := B.cutoff) hA)) ⟶ T)
     [IsIso φT] (hφT : φT ≫ i = specOverToBase (red (kerIdeal i) (baseAlg (κ := B.cutoff) hA)))
     {x xb : 𝒳.val.obj} (c₀ : xb ⟶ x) [𝒳.val.p.IsHomLift φT c₀]
@@ -162,19 +164,19 @@ theorem exists_lift_of_chartPoint_transport
 theorem exists_lift_of_affine_chart (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (hf : HasPropertyOnEverySmoothDiagram B S hS
       (fun _ _ g => Space.IsLocallyOfFinitePresentation B S hS g) f)
-    {U₀ U₁ c T : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U₁)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj c)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    {U₀ U₁ c T : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₁)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (a : schemeFibredCategory B S hS U₀ ⟶ 𝒳)
     (ha : IsFormallySmoothOnObjects B S hS (schemeFibredCategory B S hS U₀) 𝒳 a)
-    (hsm : Smooth ((BigFppfOver.toScheme B S hS).map (schemeMapOfFunctor B S hS (a ≫ f).hom)))
-    (s : U₁ ⟶ U₀) (hs : Etale ((BigFppfOver.toScheme B S hS).map s))
+    (hsm : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map (schemeMapOfFunctor B S hS (a ≫ f).hom)))
+    (s : U₁ ⟶ U₀) (hs : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map s))
     (i : T ⟶ T') (hi : Space.IsSquareZeroClosedImmersion B S hS i)
-    (g : c ⟶ T) (hgs : Surjective ((BigFppfOver.toScheme B S hS).map g))
-    (hge : Etale ((BigFppfOver.toScheme B S hS).map g)) (m₁ : c ⟶ U₁)
+    (g : c ⟶ T) (hgs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map g))
+    (hge : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map g)) (m₁ : c ⟶ U₁)
     (hm : m₁ ≫ s ≫ schemeMapOfFunctor B S hS (a ≫ f).hom = g ≫ i)
     (x : 𝒳.val.obj) (hx : 𝒳.val.p.obj x = T)
-    (θ : (CatFiberedInGroupoids.homFunctor a).obj (Over.mk (m₁ ≫ s)) ⟶ x)
+    (θ : (CategoryTheory.CatFiberedInGroupoids.homFunctor a).obj (Over.mk (m₁ ≫ s)) ⟶ x)
     (hθ : 𝒳.val.p.IsHomLift g θ) :
     ∃ (z : 𝒳.val.obj) (hz : 𝒳.val.p.obj z = T') (φ : x ⟶ z),
       𝒳.val.p.IsHomLift i φ ∧ imageOf f z hz = 𝟙 T' := by
@@ -194,10 +196,10 @@ theorem exists_lift_of_affine_chart (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳
   have hιZ : ι ≫ h = specOverToBase P ≫ 𝟙 T' := by
     rw [hι, Category.assoc, sectionsHom_comp, Category.comp_id]
   have hPsm : RingHom.Smooth ((BigFppfOver.toScheme B S hS).map (s ≫ h)).appTop.hom := by
-    have : Smooth ((BigFppfOver.toScheme B S hS).map (s ≫ h)) := by
+    have : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map (s ≫ h)) := by
       rw [Functor.map_comp]
       infer_instance
-    exact HasRingHomProperty.appTop (P := @Smooth) _ this
+    exact AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.Smooth) _ this
   have : Algebra.Smooth A' P.obj := hPsm
   have hG : (stackGroupoid (a := a) (ι := ι)).SrcFormallySmooth :=
     stackGroupoid_srcFormallySmooth_of_over f (𝟙 T') hιZ ha
@@ -208,10 +210,10 @@ theorem exists_lift_of_affine_chart (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳
   obtain ⟨C₁, f₁, hf₁s, hf₁e, Q, _, _, b, hb, sV, tV, hsV, htV, ε, hε⟩ :=
     exists_arrowChart_finitePresentation a ι h𝒳 f hf hα (sectionsMap m₁ hmj).hom.hom
   set g₂ : specOver C₁ ⟶ T := specOverMap f₁ ≫ sectionsHom c (g ≫ i) ≫ g with hg₂
-  have hg₂s : Surjective ((BigFppfOver.toScheme B S hS).map g₂) := by
+  have hg₂s : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map g₂) := by
     rw [hg₂, Functor.map_comp, Functor.map_comp]
     infer_instance
-  have hg₂e : Etale ((BigFppfOver.toScheme B S hS).map g₂) := by
+  have hg₂e : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map g₂) := by
     rw [hg₂, Functor.map_comp, Functor.map_comp]
     infer_instance
   obtain ⟨C', _, _, hC, _, _, ⟨γ⟩⟩ := exists_etale_lift_of_etale i hi g₂ hg₂s hg₂e
@@ -246,7 +248,7 @@ theorem exists_lift_of_affine_chart (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳
       (specOverMap γ₁ ≫ specOverMap f₁ ≫ sectionsHom c (g ≫ i)) e₁ :=
     IsHomLift.map (Over.forget U₀) e₁
   have he₁' : 𝒳.val.p.IsHomLift (specOverMap γ₁ ≫ specOverMap f₁ ≫ sectionsHom c (g ≫ i))
-      ((CatFiberedInGroupoids.homFunctor a).map e₁) :=
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor a).map e₁) :=
     BasedFunctor.preserves_isHomLift a.hom _ e₁
   have hmono : Mono i := by
     have : _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map i) :=
@@ -260,7 +262,7 @@ theorem exists_lift_of_affine_chart (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳
       specOverMap_comp_toBase]
   have := hθ
   let cm : ξ a ι ubar ⟶ xb := Functor.IsStronglyCartesian.map 𝒳.val.p φT c₀ hkey
-    ((CatFiberedInGroupoids.homFunctor a).map e₁ ≫ θ)
+    ((CategoryTheory.CatFiberedInGroupoids.homFunctor a).map e₁ ≫ θ)
   have hc : 𝒳.val.p.IsHomLift (specOverMap (baseThk B.aleph0_lt_cutoff hC hI hA).bot) cm :=
     inferInstance
   exact exists_lift_of_chartPoint_transport hst hιZ hA hC hG b hb sV tV hsV htV i hI φT
@@ -269,3 +271,4 @@ theorem exists_lift_of_affine_chart (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳
 end AlgebraicGeometry.Stack.GroupoidLift
 
 end
+end Stacks

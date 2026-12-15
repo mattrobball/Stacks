@@ -43,11 +43,13 @@ stability property of the precoverage. The passage from `AsSmall.down` to `AsSma
 `CategoryTheory.AsSmall.equiv`, which is the identity.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.AsSmall
+open scoped _root_.CategoryTheory _root_.CategoryTheory.AsSmall
 
-open CategoryTheory Limits
+open CategoryTheory _root_.CategoryTheory Limits
 
 universe w v u
 
@@ -166,3 +168,4 @@ theorem isDenseSubsite_up_inducedTopology (J : GrothendieckTopology C) :
 end CategoryTheory.AsSmall
 
 end
+end Stacks

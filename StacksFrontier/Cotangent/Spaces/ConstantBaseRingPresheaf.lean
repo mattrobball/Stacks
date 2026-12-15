@@ -43,11 +43,13 @@ Stacks 03G8).
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace CategoryTheory.Functor.IsDenseSubsite
+open scoped _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.IsDenseSubsite
 
 variable {C D : Type*} [Category* C] [Category* D] (J : GrothendieckTopology C)
   (K : GrothendieckTopology D) (G : C ⥤ D) [G.IsDenseSubsite J K] (A : Type*) [Category* A]
@@ -60,40 +62,40 @@ presheaf `P` on `D`, the sheafification map of `G.op ⋙ P` followed by the comp
 `CategoryTheory.Functor.IsDenseSubsite.sheafEquivSheafificationCompatibility` is the restriction
 to `C` of the sheafification map of `P`. -/
 theorem toSheafify_comp_sheafEquivSheafificationCompatibility_hom_app (P : Dᵒᵖ ⥤ A) :
-    toSheafify J (G.op ⋙ P) ≫ ((sheafEquivSheafificationCompatibility J K G A).hom.app P).hom =
+    toSheafify J (G.op ⋙ P) ≫ ((Functor.IsDenseSubsite.sheafEquivSheafificationCompatibility J K G A).hom.app P).hom =
       Functor.whiskerLeft G.op (toSheafify K P) := by
-  have h3 : Functor.whiskerLeft G.op ((sheafifyAdjunctionOfIsEquivalence J K G A).unit.app P) =
+  have h3 : Functor.whiskerLeft G.op ((Functor.IsDenseSubsite.sheafifyAdjunctionOfIsEquivalence J K G A).unit.app P) =
       toSheafify J (G.op ⋙ P) ≫
         ((G.sheafPushforwardContinuous A J K).asEquivalence.counitInv.app _).hom := by
-    have := IsDenseSubsite.isLocallyFull J K G
-    have := IsDenseSubsite.isCoverDense J K G
-    rw [← Adjunction.homEquiv_id, sheafifyAdjunctionOfIsEquivalence,
+    have := Functor.IsDenseSubsite.isLocallyFull J K G
+    have := Functor.IsDenseSubsite.isCoverDense J K G
+    rw [← Adjunction.homEquiv_id, Functor.IsDenseSubsite.sheafifyAdjunctionOfIsEquivalence,
       Adjunction.mkOfHomEquiv_homEquiv]
-    change Functor.whiskerLeft G.op (IsCoverDense.restrictHomEquivHom
+    change Functor.whiskerLeft G.op (Functor.IsCoverDense.restrictHomEquivHom
       (((sheafificationAdjunction J A).homEquiv _ _)
         (((G.sheafPushforwardContinuous A J K).asEquivalence.symm.toAdjunction.homEquiv _ _)
           (𝟙 _)))) = _
-    refine (IsCoverDense.restrictHomEquivHom.symm_apply_apply _).trans ?_
+    refine (Functor.IsCoverDense.restrictHomEquivHom.symm_apply_apply _).trans ?_
     rw [Adjunction.homEquiv_id, Adjunction.homEquiv_unit, sheafificationAdjunction_unit_app]
     rfl
-  have hα : (sheafifyOfIsEquivalenceCompIso J K G A).inv.app P =
+  have hα : (Functor.IsDenseSubsite.sheafifyOfIsEquivalenceCompIso J K G A).inv.app P =
       (G.sheafPushforwardContinuous A J K).asEquivalence.counitInv.app _ := by
-    have h : (sheafifyOfIsEquivalenceCompIso J K G A).inv.app P =
+    have h : (Functor.IsDenseSubsite.sheafifyOfIsEquivalenceCompIso J K G A).inv.app P =
         ((𝟙 _ ≫ (G.sheafPushforwardContinuous A J K).asEquivalence.counitInv.app
           ((presheafToSheaf J A).obj (G.op ⋙ P))) ≫ 𝟙 _) ≫ 𝟙 _ := rfl
     refine h.trans ?_
     simp only [Category.id_comp, Category.comp_id]
     rfl
-  have hc : (sheafEquivSheafificationCompatibility J K G A).hom.app P =
-      (sheafifyOfIsEquivalenceCompIso J K G A).inv.app P ≫
+  have hc : (Functor.IsDenseSubsite.sheafEquivSheafificationCompatibility J K G A).hom.app P =
+      (Functor.IsDenseSubsite.sheafifyOfIsEquivalenceCompIso J K G A).inv.app P ≫
         (G.sheafPushforwardContinuous A J K).map
-          (((sheafifyAdjunctionOfIsEquivalence J K G A).leftAdjointUniq
+          (((Functor.IsDenseSubsite.sheafifyAdjunctionOfIsEquivalence J K G A).leftAdjointUniq
             (sheafificationAdjunction K A)).hom.app P) := rfl
   rw [hc, hα]
   refine (Category.assoc _ _ _).symm.trans ?_
   refine (congrArg (· ≫ _) h3.symm).trans ?_
   exact (Functor.whiskerLeft_comp _ _ _).symm.trans (congrArg (Functor.whiskerLeft G.op)
-    (Adjunction.unit_leftAdjointUniq_hom_app (sheafifyAdjunctionOfIsEquivalence J K G A)
+    (Adjunction.unit_leftAdjointUniq_hom_app (Functor.IsDenseSubsite.sheafifyAdjunctionOfIsEquivalence J K G A)
       (sheafificationAdjunction K A) P))
 
 /-- **The restriction of a constant sheaf to a dense subsite, on the constant presheaf**: the
@@ -108,7 +110,7 @@ theorem toSheafify_comp_constantSheafCompSheafPushforwardContinuousIso_inv_app (
     { app := fun _ => 𝟙 M }
   have hι : (constantSheafCompSheafPushforwardContinuousIso J K G A).inv.app M =
       ((presheafToSheaf J A).map n ≫ 𝟙 _) ≫
-        (sheafEquivSheafificationCompatibility J K G A).hom.app ((Functor.const Dᵒᵖ).obj M) := rfl
+        (Functor.IsDenseSubsite.sheafEquivSheafificationCompatibility J K G A).hom.app ((Functor.const Dᵒᵖ).obj M) := rfl
   rw [hι, Category.comp_id]
   change toSheafify J _ ≫ sheafifyMap J n ≫ _ = _
   refine ((Category.assoc _ _ _).symm.trans
@@ -120,10 +122,11 @@ theorem toSheafify_comp_constantSheafCompSheafPushforwardContinuousIso_inv_app (
 end CategoryTheory.Functor.IsDenseSubsite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section General
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Sheafification of presheaves of commutative rings on the spaces-étale site, as the existence
 of a left adjoint, at high priority: instance search otherwise tries an instance whose universes
@@ -200,7 +203,7 @@ theorem toSheafify_comp_constantSheafGlobalSectionsAdj_homEquiv_symm_app
     exact h.trans ((constantPresheafAdj CommRingCat.{u}
       (SpacesEtale.isTerminal_idObj B S hS Z)).homEquiv_counit _ _ g)
   have e3 := congrArg (fun m => m.app (op U))
-    (Functor.IsDenseSubsite.toSheafify_comp_constantSheafCompSheafPushforwardContinuousIso_inv_app
+    (CategoryTheory.Functor.IsDenseSubsite.toSheafify_comp_constantSheafCompSheafPushforwardContinuousIso_inv_app
       (SmallEtale.topology B S hS Z.obj) (SpacesEtale.topology B S hS Z)
           (comparisonFunctor B S hS Z)
       CommRingCat.{u} M)
@@ -352,7 +355,7 @@ end General
 
 section PushforwardChart
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
   (f : X ⟶ Y)
 
 attribute [local instance] spacesBaseChangeIsContinuous
@@ -376,7 +379,7 @@ theorem fSharp_app_pushforwardRing_chartRes (d : ChartDiagram B S hS X.obj Y.obj
             ((ringRestrictionEquiv X).counitIso.inv.app (smallEtaleRingedTopos B S hS X).O)).hom.app
               (op d.V)
             ((smallEtaleRingedToposHom B S hS f).fSharp.hom.app (op d.V) b)))) =
-      Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op b := by
+      AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op b := by
   let O := (smallEtaleRingedTopos B S hS X).O
   let G := (ringRestrictionEquiv X).inverse.obj O
   let pf := (smallEtaleRingedToposHom B S hS f).toToposHom.pushforwardRing
@@ -417,31 +420,31 @@ section Canonical
 open PolynomialChart
 
 variable (Λ : Type u) [CommRing Λ] (B : BigFppfSite.{u})
-  (hS : B.Contains (Spec (CommRingCat.of Λ))) (X : AlgebraicSpaces B (Spec (CommRingCat.of Λ)) hS)
+  (hS : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Λ))) (X : AlgebraicSpaces B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS)
 
 /-- An étale scheme chart `U` of `X` over the identity chart of `Spec Λ`: the commutative
 diagram of charts over `p : X ⟶ Spec Λ` whose vertical morphism is the structure morphism
 `U ⟶ Spec Λ`. -/
-def specChartDiagram (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X.obj) :
-    ChartDiagram B (Spec (CommRingCat.of Λ)) hS X.obj (specSpace Λ B hS).obj
+def specChartDiagram (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X.obj) :
+    ChartDiagram B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X.obj (specSpace Λ B hS).obj
       (structureToSpec Λ B hS X).hom where
   U := U
-  V := idEtaleChart B (Spec (CommRingCat.of Λ)) hS
-    (BigFppfOver.terminalObj B (Spec (CommRingCat.of Λ)) hS)
+  V := idEtaleChart B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS
+    (BigFppfOver.terminalObj B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS)
   g := (Over.mkIdTerminal (X := B.obj hS)).from _
   comm := ((Over.mkIdTerminal (X := B.obj hS)).isTerminalObj yoneda _).hom_ext _ _
 
 /-- **The structure map `Λ → Γ(X, 𝒪_X)`, restricted to a chart**, is the chart's own
 `Λ`-algebra structure `Γ(U ⟶ Spec Λ)`. -/
-theorem globalStructureMap_comp_res (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X.obj) :
+theorem globalStructureMap_comp_res (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X.obj) :
     globalStructureMap Λ B hS X ≫
-        ringGlobalSectionsRes X (smallEtaleRingedTopos B (Spec (CommRingCat.of Λ)) hS X).O U =
+        ringGlobalSectionsRes X (smallEtaleRingedTopos B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X).O U =
       (etaleConstantStructurePresheafMap Λ B hS X.obj).app (op U) := by
   let d := specChartDiagram Λ B hS X U
-  let O := (smallEtaleRingedTopos B (Spec (CommRingCat.of Λ)) hS X).O
+  let O := (smallEtaleRingedTopos B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X).O
   let G := (ringRestrictionEquiv X).inverse.obj O
-  let p := smallEtaleRingedToposHom B (Spec (CommRingCat.of Λ)) hS (structureToSpec Λ B hS X)
-  let P := smallEtaleRingedToposHom_pushforwardRing B (Spec (CommRingCat.of Λ)) hS
+  let p := smallEtaleRingedToposHom B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS (structureToSpec Λ B hS X)
+  let P := smallEtaleRingedToposHom_pushforwardRing B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS
     (structureToSpec Λ B hS X)
   let st := etaleConstantStructurePresheafMap Λ B hS (specSpace Λ B hS).obj
   let Q : (p.toToposHom.pushforwardRing.obj O).obj.obj (op d.V) → _ := fun y =>
@@ -453,7 +456,7 @@ theorem globalStructureMap_comp_res (U : SmallEtale B (Spec (CommRingCat.of Λ))
     (baseChangeArrowOfChartDiagram B _ hS _ d)
   have hN := ringGlobalSections_map_comp_res (specSpace Λ B hS) p.fSharp d.V
   have hA : specGlobalStructureMap Λ B hS ≫ ringGlobalSectionsRes (specSpace Λ B hS)
-        (smallEtaleRingedTopos B (Spec (CommRingCat.of Λ)) hS (specSpace Λ B hS)).O d.V =
+        (smallEtaleRingedTopos B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS (specSpace Λ B hS)).O d.V =
       st.app (op d.V) := by
     have e := ((constantSheafGlobalSectionsAdj (specSpace Λ B hS)).homEquiv _ _).symm_apply_apply
       (etaleConstantStructureMap Λ B hS (specSpace Λ B hS).obj (specSpace Λ B hS).property)
@@ -462,32 +465,32 @@ theorem globalStructureMap_comp_res (U : SmallEtale B (Spec (CommRingCat.of Λ))
         ((congrArg (fun m => (toSheafify _ _).app (op d.V) ≫ m.hom.app (op d.V)) e).trans
           (congrArg (fun m => m.app (op d.V))
             (toSheafify_comp_etaleConstantStructureMap Λ B hS _ (specSpace Λ B hS).property)))
-  have hO : (BigFppfOver.toScheme B (Spec (CommRingCat.of Λ)) hS).map d.g ≫
+  have hO : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS).map d.g ≫
       openPartToBase Λ B hS (specSpace Λ B hS).obj d.V = openPartToBase Λ B hS X.obj U :=
     (B.inclusion.map_comp _ _).symm.trans (congrArg B.inclusion.map (Over.w d.g))
   ext a
-  have hC := fSharp_app_pushforwardRing_chartRes B (Spec (CommRingCat.of Λ)) hS
+  have hC := fSharp_app_pushforwardRing_chartRes B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS
     (structureToSpec Λ B hS X) d (st.app (op d.V) a)
   refine (ConcreteCategory.congr_hom hB (((ringGlobalSections (specSpace Λ B hS)).map p.fSharp)
     (specGlobalStructureMap Λ B hS a))).trans ?_
   refine (congrArg Q (ConcreteCategory.congr_hom hN (specGlobalStructureMap Λ B hS a))).trans ?_
   refine (congrArg (fun y => Q (p.fSharp.hom.app (op d.V) y))
     (ConcreteCategory.congr_hom hA a)).trans (hC.trans ?_)
-  change Scheme.Γ.map ((BigFppfOver.toScheme B (Spec (CommRingCat.of Λ)) hS).map d.g).op
-    (Scheme.Γ.map (openPartToBase Λ B hS (specSpace Λ B hS).obj d.V).op
-      ((Scheme.ΓSpecIso (CommRingCat.of Λ)).inv a)) =
-    Scheme.Γ.map (openPartToBase Λ B hS X.obj U).op ((Scheme.ΓSpecIso (CommRingCat.of Λ)).inv a)
-  refine Eq.trans ?_ (congrArg (fun (m : _ ⟶ Spec (CommRingCat.of Λ)) => Scheme.Γ.map m.op
-    ((Scheme.ΓSpecIso (CommRingCat.of Λ)).inv a)) hO)
-  exact (ConcreteCategory.congr_hom (Scheme.Γ.map_comp _ _) _).symm
+  change AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS).map d.g).op
+    (AlgebraicGeometry.Scheme.Γ.map (openPartToBase Λ B hS (specSpace Λ B hS).obj d.V).op
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Λ)).inv a)) =
+    AlgebraicGeometry.Scheme.Γ.map (openPartToBase Λ B hS X.obj U).op ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Λ)).inv a)
+  refine Eq.trans ?_ (congrArg (fun (m : _ ⟶ AlgebraicGeometry.Spec (CommRingCat.of Λ)) => AlgebraicGeometry.Scheme.Γ.map m.op
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Λ)).inv a)) hO)
+  exact (ConcreteCategory.congr_hom (AlgebraicGeometry.Scheme.Γ.map_comp _ _) _).symm
 
 /-- **The canonical map `Λ̲ ⟶ 𝒪_X` on sections of the constant presheaf**: precomposed with the
 sheafification map of the constant presheaf, `AlgebraicGeometry.Space.constantStructureMapOfSpace`
 is, on each étale scheme chart `U` of `X`, the chart's own `Λ`-algebra structure
 `Γ(U ⟶ Spec Λ)` (`AlgebraicGeometry.Space.etaleConstantStructurePresheafMap`). -/
 theorem toSheafify_comp_constantStructureMapOfSpace :
-    toSheafify (SmallEtale.topology B (Spec (CommRingCat.of Λ)) hS X.obj)
-        ((Functor.const (SmallEtale B (Spec (CommRingCat.of Λ)) hS X.obj)ᵒᵖ).obj
+    toSheafify (SmallEtale.topology B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X.obj)
+        ((Functor.const (SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X.obj)ᵒᵖ).obj
           (CommRingCat.of Λ)) ≫ (constantStructureMapOfSpace Λ B hS X).hom =
       etaleConstantStructurePresheafMap Λ B hS X.obj :=
   NatTrans.ext (funext fun U =>
@@ -500,10 +503,11 @@ map adjoint to the structure map `Λ → Γ(X, 𝒪_X)` is
 theorem constantStructureMapOfSpace_eq :
     constantStructureMapOfSpace Λ B hS X = etaleConstantStructureMap Λ B hS X.obj X.property :=
   ObjectProperty.hom_ext _ (sheafify_hom_ext _ _ _
-    (smallEtaleRingedTopos B (Spec (CommRingCat.of Λ)) hS X).O.property
+    (smallEtaleRingedTopos B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X).O.property
     ((toSheafify_comp_constantStructureMapOfSpace Λ B hS X).trans
       (toSheafify_comp_etaleConstantStructureMap Λ B hS X.obj X.property).symm))
 
 end Canonical
 
 end AlgebraicGeometry.Space
+end Stacks

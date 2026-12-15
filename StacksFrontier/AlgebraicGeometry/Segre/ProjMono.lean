@@ -56,6 +56,7 @@ immediately. `AlgebraicGeometry.IsZariskiLocalAtTarget.restrict` supplies it, at
 * [Stacks Project, Tag 01NE](https://stacks.math.columbia.edu/tag/01NE)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Limits HomogeneousLocalization
@@ -63,6 +64,7 @@ open CategoryTheory Limits HomogeneousLocalization
 universe u
 
 namespace AlgebraicGeometry.Proj
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Proj
 
 variable {σ A : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
   (𝒜 : ℕ → σ) [GradedRing 𝒜]
@@ -106,21 +108,21 @@ theorem surjective_awayMap_algebraMap {R : Type u} [CommRing R] (f : A →+* R)
 `AlgebraicGeometry.Proj.toBasicOpenOfGlobalSections` is by construction a composition of
 isomorphisms with `Spec` of the chart comparison, which is surjective by
 `AlgebraicGeometry.Proj.surjective_awayMap_algebraMap`. -/
-theorem isClosedImmersion_toBasicOpenOfGlobalSections {X : Scheme.{u}} [IsAffine X]
+theorem isClosedImmersion_toBasicOpenOfGlobalSections {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
     (f : A →+* Γ(X, ⊤)) (hf : Function.Surjective f) {t : A} (ht : t ∈ 𝒜 1)
     {x : Γ(X, ⊤)} (H : f t = x) (hx : x = 1) :
-    IsClosedImmersion (toBasicOpenOfGlobalSections 𝒜 f H Nat.one_pos ht) := by
+    AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Proj.toBasicOpenOfGlobalSections 𝒜 f H Nat.one_pos ht) := by
   subst hx
   have hpow : Submonoid.powers t ≤ Submonoid.comap f (Submonoid.powers (1 : Γ(X, ⊤))) := by
     rw [← Submonoid.map_le_iff_le_comap, Submonoid.map_powers]
     simp [H]
-  have hspec : IsClosedImmersion (Spec.map (CommRingCat.ofHom
+  have hspec : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       ((IsLocalization.map (Localization.Away (1 : Γ(X, ⊤))) f hpow).comp
         (algebraMap (Away 𝒜 t) (Localization.Away t))))) :=
-    IsClosedImmersion.spec_of_surjective _ (surjective_awayMap_algebraMap 𝒜 f hf ht H hpow)
-  have hres : IsClosedImmersion (X.toSpecΓ ∣_ PrimeSpectrum.basicOpen (1 : Γ(X, ⊤))) :=
-    IsZariskiLocalAtTarget.restrict (P := @IsClosedImmersion) inferInstance _
-  simp only [toBasicOpenOfGlobalSections]
+    AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ (surjective_awayMap_algebraMap 𝒜 f hf ht H hpow)
+  have hres : AlgebraicGeometry.IsClosedImmersion (X.toSpecΓ ∣_ PrimeSpectrum.basicOpen (1 : Γ(X, ⊤))) :=
+    AlgebraicGeometry.IsZariskiLocalAtTarget.restrict (P := @AlgebraicGeometry.IsClosedImmersion) inferInstance _
+  simp only [AlgebraicGeometry.Proj.toBasicOpenOfGlobalSections]
   infer_instance
 
 /-- **A morphism to `Proj` defined by global sections is a monomorphism**, provided the source is
@@ -131,26 +133,26 @@ The restriction of the morphism over `D₊(t)` is a closed immersion by
 `AlgebraicGeometry.Proj.isClosedImmersion_toBasicOpenOfGlobalSections`, and `f t = 1` makes
 `X_{f t}` the whole of `X`, so the morphism itself factors as an isomorphism followed by that
 closed immersion followed by the open immersion `D₊(t) ⟶ Proj 𝒜`. -/
-theorem mono_fromOfGlobalSections {X : Scheme.{u}} [IsAffine X] (f : A →+* Γ(X, ⊤))
+theorem mono_fromOfGlobalSections {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] (f : A →+* Γ(X, ⊤))
     (hirr : (HomogeneousIdeal.irrelevant 𝒜).toIdeal.map f = ⊤)
     (hf : Function.Surjective f) {t : A} (ht : t ∈ 𝒜 1) (hft : f t = 1) :
-    Mono (fromOfGlobalSections 𝒜 f hirr) := by
+    Mono (AlgebraicGeometry.Proj.fromOfGlobalSections 𝒜 f hirr) := by
   have hV : X.basicOpen (f t) = ⊤ := by rw [hft]; exact X.basicOpen_one
-  have hci : IsClosedImmersion
-      (toBasicOpenOfGlobalSections 𝒜 f (rfl : f t = f t) Nat.one_pos ht) :=
+  have hci : AlgebraicGeometry.IsClosedImmersion
+      (AlgebraicGeometry.Proj.toBasicOpenOfGlobalSections 𝒜 f (rfl : f t = f t) Nat.one_pos ht) :=
     isClosedImmersion_toBasicOpenOfGlobalSections 𝒜 f hf ht rfl hft
-  have hle := (fromOfGlobalSections_preimage_basicOpen 𝒜 f hirr Nat.one_pos ht).ge
-  have hmono_res : Mono ((fromOfGlobalSections 𝒜 f hirr).resLE _ _ hle) := by
-    rw [fromOfGlobalSections_resLE 𝒜 f hirr Nat.one_pos ht]
+  have hle := (AlgebraicGeometry.Proj.fromOfGlobalSections_preimage_basicOpen 𝒜 f hirr Nat.one_pos ht).ge
+  have hmono_res : Mono ((AlgebraicGeometry.Proj.fromOfGlobalSections 𝒜 f hirr).resLE _ _ hle) := by
+    rw [AlgebraicGeometry.Proj.fromOfGlobalSections_resLE 𝒜 f hirr Nat.one_pos ht]
     infer_instance
-  have hcomp : Mono ((X.basicOpen (f t)).ι ≫ fromOfGlobalSections 𝒜 f hirr) := by
-    rw [← Scheme.Hom.resLE_comp_ι (fromOfGlobalSections 𝒜 f hirr) hle]
+  have hcomp : Mono ((X.basicOpen (f t)).ι ≫ AlgebraicGeometry.Proj.fromOfGlobalSections 𝒜 f hirr) := by
+    rw [← AlgebraicGeometry.Scheme.Hom.resLE_comp_ι (AlgebraicGeometry.Proj.fromOfGlobalSections 𝒜 f hirr) hle]
     infer_instance
   have hiso : IsIso (X.basicOpen (f t)).ι := by
-    rw [← Scheme.isoOfEq_hom_ι X hV, ← Scheme.topIso_hom]
+    rw [← AlgebraicGeometry.Scheme.isoOfEq_hom_ι X hV, ← AlgebraicGeometry.Scheme.topIso_hom]
     infer_instance
-  have hfac : fromOfGlobalSections 𝒜 f hirr = inv (X.basicOpen (f t)).ι
-      ≫ ((X.basicOpen (f t)).ι ≫ fromOfGlobalSections 𝒜 f hirr) := by
+  have hfac : AlgebraicGeometry.Proj.fromOfGlobalSections 𝒜 f hirr = inv (X.basicOpen (f t)).ι
+      ≫ ((X.basicOpen (f t)).ι ≫ AlgebraicGeometry.Proj.fromOfGlobalSections 𝒜 f hirr) := by
     rw [← Category.assoc, IsIso.inv_hom_id, Category.id_comp]
   rw [hfac]
   infer_instance
@@ -158,3 +160,4 @@ theorem mono_fromOfGlobalSections {X : Scheme.{u}} [IsAffine X] (f : A →+* Γ(
 end AlgebraicGeometry.Proj
 
 end
+end Stacks

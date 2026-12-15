@@ -51,26 +51,28 @@ shows that the first half is the only place the implication can fail.
 * [Stacks Project, Tag 0B5X](https://stacks.math.columbia.edu/tag/0B5X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Invertible (tensorPower)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **The bundled vanishing hypothesis of [Stacks, Tag 0B5X] gives its second half.** The second
 half is an implication whose antecedent is the conclusion of the first half; the bundled
 hypothesis concludes the same thing without that antecedent, so it is obtained by discarding
 it. In particular no part of the first half is needed here. -/
 public theorem hasIdealSheafH1VanishingOfAffinePower_of_forall_exists_isZero_h1_idealSheaf
-    [IsProper f] {hdim : topologicalKrullDim X ≤ 1} {L : X.Modules}
+    [AlgebraicGeometry.IsProper f] {hdim : topologicalKrullDim X ≤ 1} {L : X.Modules}
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hvan : 0 < invertibleCurveDegree k f hdim L →
-      ∀ {Z : Scheme.{u}} (i : Z ⟶ X), IsClosedImmersion i → ∃ n : ℕ, 1 ≤ n ∧
+      ∀ {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X), AlgebraicGeometry.IsClosedImmersion i → ∃ n : ℕ, 1 ≤ n ∧
         IsZero (((moduleGlobalSections X).rightDerived 1).obj
           ((((Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj
@@ -90,12 +92,12 @@ So the hypothesis sets of `AlgebraicGeometry.isAmple_iff_degree_pos` and of
 `AlgebraicGeometry.isAmple_iff_degree_pos_of_split` differ by the first half alone: anyone
 holding the first half may use either statement, and the work the split statement defers beyond
 the bundled one is `AlgebraicGeometry.HasAffinePowerOfDegreePos`. -/
-public theorem forall_exists_isZero_h1_idealSheaf_iff_hasIdealSheafH1Vanishing [IsProper f]
+public theorem forall_exists_isZero_h1_idealSheaf_iff_hasIdealSheafH1Vanishing [AlgebraicGeometry.IsProper f]
     {hdim : topologicalKrullDim X ≤ 1} {L : X.Modules}
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (h₁ : HasAffinePowerOfDegreePos k f hdim L) :
     (0 < invertibleCurveDegree k f hdim L →
-      ∀ {Z : Scheme.{u}} (i : Z ⟶ X), IsClosedImmersion i → ∃ n : ℕ, 1 ≤ n ∧
+      ∀ {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X), AlgebraicGeometry.IsClosedImmersion i → ∃ n : ℕ, 1 ≤ n ∧
         IsZero (((moduleGlobalSections X).rightDerived 1).obj
           ((((Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj
@@ -109,3 +111,4 @@ public theorem forall_exists_isZero_h1_idealSheaf_iff_hasIdealSheafH1Vanishing [
 end AlgebraicGeometry
 
 end
+end Stacks

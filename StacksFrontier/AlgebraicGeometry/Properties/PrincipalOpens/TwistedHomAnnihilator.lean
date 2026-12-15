@@ -121,7 +121,7 @@ private lemma exists_pow_smul_overHom_eq_zero
     exact hnat.symm.trans (hφ _ (Y.basicOpen_le r) le_rfl _)
   choose N hN using hgen
   let M := Finset.univ.sup N
-  let ψ : F.over U ⟶ G.over U := ⟨_root_.smulHom Y.presheaf F.val G.val U (r ^ M) φ.val⟩
+  let ψ : F.over U ⟶ G.over U := ⟨smulHom Y.presheaf F.val G.val U (r ^ M) φ.val⟩
   have hψ (i : q.Gen) : (SheafHomStalk.appAtR le_rfl ψ (a i) : Γ(G, U)) = 0 := by
     change (Y.presheaf.map (𝟙 U).op (r ^ M)) •
       (SheafHomStalk.appAtR le_rfl φ (a i) : Γ(G, U)) = 0

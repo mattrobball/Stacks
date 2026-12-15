@@ -47,6 +47,7 @@ of `D(A)`, the map labelled (07MT) and the subject of [Stacks, Tag 07MU].  This 
 * [Stacks Project, Tag 0GMT](https://stacks.math.columbia.edu/tag/0GMT)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -57,7 +58,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u wS wS' wA wA'
 
@@ -111,17 +112,17 @@ def derivedBaseChangeGlobalSectionsTrans (f : S.S ⟶ S'.S) (g : S.X ⟶ S'.X)
     (baseModuleGlobalSections S').rightDerivedFunctorPlus ⟶
       (smallChangeBaseModulePullback S S' f g h).rightDerivedFunctorPlus ⋙
         (baseModuleGlobalSections S).rightDerivedFunctorPlus ⋙
-          (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f)).mapDerivedCategoryPlus :=
+          (CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f))) :=
   Stacks.DerivedIndexing.rightDerivedFunctorPlusNatTrans
       (baseChangeGlobalSectionsTrans S S' f g h) ≫
     Stacks.DerivedIndexing.rightDerivedPlusCompTrans (smallChangeBaseModulePullback S S' f g h)
       (baseModuleGlobalSections S ⋙ ModuleCat.restrictScalars (baseChangeRingHom f)) ≫
     Functor.whiskerLeft (smallChangeBaseModulePullback S S' f g h).rightDerivedFunctorPlus
-      ((Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic (baseModuleGlobalSections S)
+      ((CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic (baseModuleGlobalSections S)
             (ModuleCat.restrictScalars (baseChangeRingHom f))
-            (fun _ _ => Functor.rightAcyclic_of_exact _ _)).hom ≫
+            (fun _ _ => CategoryTheory.Functor.rightAcyclic_of_exact _ _)).hom ≫
         Functor.whiskerLeft (baseModuleGlobalSections S).rightDerivedFunctorPlus
-          (Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus
+          (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus
             (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f))).hom)
 
 /-- **The comparison on derived global sections**,
@@ -131,14 +132,14 @@ def derivedBaseChangeGlobalSectionsTrans (f : S.S ⟶ S'.S) (g : S.X ⟶ S'.X)
 for `F` the pullback of `F'`. -/
 def derivedBaseChangeGlobalSectionsMap (F' : SheafOfModules.{u} (structureSheaf S')) :
     moduleULiftDerivedGlobalSections S' F' ⟶
-      (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f)).mapDerivedCategoryPlus.obj
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f))).obj
         (moduleULiftDerivedGlobalSections S
           ((smallChangeBaseModulePullbackLow S S' f g h).obj F')) :=
   (derivedBaseChangeGlobalSectionsTrans f g h).app
       ((DerivedCategory.Plus.singleFunctor (ModuleSheaf S') 0).obj ((moduleULift S').obj F')) ≫
     ((baseModuleGlobalSections S).rightDerivedFunctorPlus ⋙
-        (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f)).mapDerivedCategoryPlus).map
-      (Functor.rightDerivedFunctorPlusObjSingleIso (smallChangeBaseModulePullback S S' f g h)
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f)))).map
+      (CategoryTheory.Functor.rightDerivedFunctorPlusObjSingleIso (smallChangeBaseModulePullback S S' f g h)
         ((moduleULift S').obj F')).hom
 
 /-! ### The base change map (07MT) -/
@@ -170,3 +171,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

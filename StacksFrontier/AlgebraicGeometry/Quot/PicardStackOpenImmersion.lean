@@ -47,6 +47,7 @@ by open immersions.
 * [Stacks Project, Tag 04YL](https://stacks.math.columbia.edu/tag/04YL)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
@@ -54,15 +55,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -80,8 +82,8 @@ local instance (priority := high) hasPullback_presheaf_picardStackOpenImmersion
 /-- `Coh_{X/Y}` at its canonical category structure (Stacks 08W5), as an object of the
 2-category of categories fibred in groupoids over the big fppf site of `S`. -/
 def coherentCFG (D : CoherentSituation B S hS) :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk (coherentBasedCategory D.categoryData) (by
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk (coherentBasedCategory D.categoryData) (by
     have h := D.projection_isFiberedInGroupoids
     rw [coherentSiteProjection_eq D.categoryData] at h
     exact h)
@@ -132,9 +134,9 @@ comparison of the Picard situation. -/
 theorem CoherentHom.comp_fibre_eq_baseChangeCompComparison {D : CoherentSituation B S hS}
     {A C E : CoherentObject D} (m : CoherentHom A C) (n : CoherentHom C E) :
     (CoherentHom.comp m n).fibre =
-      Functor.fibreComp (baseChangeCompComparison D.f m.base n.base) m.fibre n.fibre := by
+      CategoryTheory.Functor.fibreComp (baseChangeCompComparison D.f m.base n.base) m.fibre n.fibre := by
   rewrite [show (CoherentHom.comp m n).fibre =
-      Functor.fibreComp (D.compComparison m.base n.base) m.fibre n.fibre from rfl,
+      CategoryTheory.Functor.fibreComp (D.compComparison m.base n.base) m.fibre n.fibre from rfl,
     CoherentSituation.compComparison_eq_baseChangeCompComparison]
   exact rfl
 
@@ -152,7 +154,7 @@ theorem CoherentHom.comp_fibre_heq {D : CoherentSituation B S hS} {A C E : Coher
     (hEF : HEq E.F L'') (hm : HEq m.base h) (hn : HEq n.base h') (hmf : HEq m.fibre a)
     (hnf : HEq n.fibre b) :
     HEq (CoherentHom.comp m n).fibre
-      (Functor.fibreComp (baseChangeCompComparison D.f h h') a b) := by
+      (CategoryTheory.Functor.fibreComp (baseChangeCompComparison D.f h h') a b) := by
   subst hA hC hE hAF hCF hEF
   obtain rfl := eq_of_heq hm
   obtain rfl := eq_of_heq hn
@@ -195,8 +197,8 @@ theorem picardToCoherentHom_comp_fibre (D : CoherentSituation B S hS)
       (CoherentHom.comp (picardToCoherentHom D hflat hproper m)
         (picardToCoherentHom D hflat hproper n)).fibre := by
   have h₁ : (PicardHom.comp m n).fibre =
-      Functor.fibreComp (baseChangeCompComparison D.f m.base n.base) m.fibre n.fibre :=
-    congrArg (fun τ => Functor.fibreComp τ m.fibre n.fibre)
+      CategoryTheory.Functor.fibreComp (baseChangeCompComparison D.f m.base n.base) m.fibre n.fibre :=
+    congrArg (fun τ => CategoryTheory.Functor.fibreComp τ m.fibre n.fibre)
       (CoherentSituation.baseChangeCompComparison_toPicardSituation D m.base n.base)
   exact (heq_of_eq h₁).trans (CoherentHom.comp_fibre_heq (picardToCoherentHom D hflat hproper m)
     (picardToCoherentHom D hflat hproper n) m.base n.base A.lineBundle
@@ -306,7 +308,7 @@ object `F` of `Coh_{X/Y}` along `X_g : X_{T'} ⟶ X_T` is invertible, then `X_g`
 theorem mem_etaleRankOneFreeLocus_of_isInvertibleModule_modulePullback
     (D : CoherentSituation B S hS) {T' T : SchemesOver D.Y} (g : T' ⟶ T)
     (F : Modules.{u, u} B S hS (D.space T).obj (D.space T).property)
-    (hqc : F.IsQuasicoherentOnSite) (hfp : F.IsFinitePresentationOnSite)
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite F)) (hfp : (SheafOfModules.IsFinitePresentationOnSite F))
     (hflat : IsFlatOver B S hS (D.space T).property (D.projection T).hom F)
     (hF : IsInvertibleModule (D.space T') ((modulePullback B S hS (D.relativeMap g)).obj F))
     (x' : points B S hS (D.space T').obj) :
@@ -336,7 +338,7 @@ into U. The hypotheses on F are 0CZT's own three conditions, which an object of 
 theorem range_subset_fibrewiseEtaleRankOneFreeLocus_of_isInvertibleModule
     (D : CoherentSituation B S hS) {T' T : SchemesOver D.Y} (g : T' ⟶ T)
     (F : Modules.{u, u} B S hS (D.space T).obj (D.space T).property)
-    (hqc : F.IsQuasicoherentOnSite) (hfp : F.IsFinitePresentationOnSite)
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite F)) (hfp : (SheafOfModules.IsFinitePresentationOnSite F))
     (hflat : IsFlatOver B S hS (D.space T).property (D.projection T).hom F)
     (hF : IsInvertibleModule (D.space T') ((modulePullback B S hS (D.relativeMap g)).obj F)) :
     Set.range (pointsMap B S hS ((schemeSpaceFunctor B S hS).obj T'.left).obj
@@ -355,7 +357,7 @@ theorem range_subset_fibrewiseEtaleRankOneFreeLocus_of_isInvertibleModule
 /-- **A morphism into an open subscheme of the base is a factorization on points.**  An object
 `T` of the big fppf site of a scheme `S` maps to the open subscheme `O ⊆ S`, as an object of
 that site, exactly when the image of its structure morphism lies in `O`. -/
-theorem nonempty_hom_opensObj_iff {S : Scheme.{u}} (hS : B.Contains S)
+theorem nonempty_hom_opensObj_iff {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S)
     (T : BigFppfOver B S hS) (O : S.Opens) :
     Nonempty (T ⟶ BigFppfOver.opensObj B S hS O) ↔ Set.range T.hom.hom ⊆ (O : Set S) := by
   constructor
@@ -363,12 +365,12 @@ theorem nonempty_hom_opensObj_iff {S : Scheme.{u}} (hS : B.Contains S)
     have hw : T.hom.hom = g.left.hom ≫ O.ι := by
       rw [← BigFppfOver.opensObj_hom_hom B S hS O, ← ObjectProperty.FullSubcategory.comp_hom,
         Over.w g]
-    rw [hw, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp]
-    exact (Set.image_subset_range _ _).trans (by rw [Scheme.Opens.range_ι])
+    rw [hw, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp]
+    exact (Set.image_subset_range _ _).trans (by rw [AlgebraicGeometry.Scheme.Opens.range_ι])
   · intro h
-    have h' : Set.range T.hom.hom ⊆ Set.range O.ι := by rwa [Scheme.Opens.range_ι]
-    exact ⟨Over.homMk (ObjectProperty.homMk (IsOpenImmersion.lift O.ι T.hom.hom h'))
-      (ObjectProperty.hom_ext _ (IsOpenImmersion.lift_fac O.ι T.hom.hom h'))⟩
+    have h' : Set.range T.hom.hom ⊆ Set.range O.ι := by rwa [AlgebraicGeometry.Scheme.Opens.range_ι]
+    exact ⟨Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.IsOpenImmersion.lift O.ι T.hom.hom h'))
+      (ObjectProperty.hom_ext _ (AlgebraicGeometry.IsOpenImmersion.lift_fac O.ι T.hom.hom h'))⟩
 
 /-- Along a morphism of `Coh_{X/Y}`, the module of the source is invertible exactly when the
 pullback of the module of the target is. -/
@@ -390,7 +392,7 @@ theorem exists_twoFibreProductFst_picardToCoherent_iff (D : CoherentSituation B 
     (y : BigFppfOver B U.left.obj U.left.property ⥤ (coherentBasedCategory D.categoryData).obj)
     (hy : y ⋙ (coherentBasedCategory D.categoryData).p = Over.map U.hom)
     (T : BigFppfOver B U.left.obj U.left.property) :
-    (∃ a, (TwoFibreProductOver.fst (Over.map U.hom)
+    (∃ a, (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom)
         (picardBasedCategory (modulePushforwardCoherence B S hS) D.toPicardSituation).p
         (coherentBasedCategory D.categoryData).p y
         (picardToCoherentBased D hflat hproper).toFunctor).obj a = T) ↔
@@ -414,7 +416,7 @@ theorem exists_twoFibreProductFst_picardToCoherent_iff (D : CoherentSituation B 
 
 /-- Transporting a morphism of schemes along equalities of its source and target does not change
 which subsets its image lies in, up to the transport of the subset. -/
-theorem range_subset_iff_of_eq_eqToHom {X X' Y Y' : Scheme.{u}} (hX : X = X') (hY : Y = Y')
+theorem range_subset_iff_of_eq_eqToHom {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} (hX : X = X') (hY : Y = Y')
     (f : X ⟶ Y) (f' : X' ⟶ Y') (hf : f = eqToHom hX ≫ f' ≫ eqToHom hY.symm) (O : Set Y) :
     Set.range f ⊆ O ↔ Set.range f' ⊆ (eqToHom hY.symm).base ⁻¹' O := by
   subst hX hY
@@ -496,3 +498,4 @@ theorem isRepresentableByAlgebraicSpaces_and_isOpenImmersion_picardToCoherent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

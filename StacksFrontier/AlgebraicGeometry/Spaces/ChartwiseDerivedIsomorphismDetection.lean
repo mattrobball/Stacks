@@ -74,19 +74,21 @@ runs through, at the seating that reduction's pasting law lives at.
 * [Stacks Project, Tag 04JC](https://stacks.math.columbia.edu/tag/04JC)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] enoughInjectives_modules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The standard derived category of the `𝒪`-modules of an algebraic space, at the universe the
 statements below read it at: `AlgebraicGeometry.Space.instModulesHasDerivedCategory`. -/
@@ -157,3 +159,4 @@ theorem isIso_iff_forall_isIso_rightDerivedFunctorPlus_chartToSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

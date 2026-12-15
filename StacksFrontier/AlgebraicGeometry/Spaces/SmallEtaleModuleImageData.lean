@@ -71,15 +71,17 @@ is not closed under `u`-sized limits.
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- Pullback of regular functions along the vertical scheme morphism of a diagram of étale
@@ -91,7 +93,7 @@ noncomputable def chartDiagramPullback (f : X ⟶ Y)
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS X.obj X.property).O)).obj.obj (op d.U) :=
   (forget₂ CommRingCat.{u} RingCat.{u}).map
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op)
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op)
 
 /-- A linear map of sections along a morphism `f : X ⟶ Y` of algebraic spaces, evaluated on
 every commutative diagram of étale scheme charts.  The coefficient map is pullback of regular
@@ -206,7 +208,7 @@ structure ModuleImageData (f : X ⟶ Y) where
   adjunction : pullback ⊣ pushforward
   /-- The inverse image preserves quasi-coherence. -/
   preservesQuasicoherent : ∀ (F : Modules.{u, u} B S hS Y.obj Y.property),
-    [F.IsQuasicoherentOnSite] → (pullback.obj F).IsQuasicoherentOnSite
+    [(SheafOfModules.IsQuasicoherentOnSite F)] → (SheafOfModules.IsQuasicoherentOnSite (pullback.obj F))
   /-- A composite of direct images satisfies the universal property of the direct image along
   the composite morphism. -/
   compositionPresentation {Z : AlgebraicSpaces B S hS} (g : Y ⟶ Z)
@@ -237,3 +239,4 @@ structure ModuleImageData (f : X ⟶ Y) where
 end AlgebraicGeometry.Space
 
 end
+end Stacks

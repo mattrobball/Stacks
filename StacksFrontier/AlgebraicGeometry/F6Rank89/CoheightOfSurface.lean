@@ -43,13 +43,15 @@ is proved in `WithBot ℕ∞` and transported by `WithBot.coe_le_coe`; the finit
 has to be extracted separately before a case split on its value is available.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 -- `AlgebraicGeometry.coheight_le_topologicalKrullDim` was proved here a second time, with the
 -- same statement and a different proof (through the supremum of the stalks' Krull dimensions
@@ -59,13 +61,13 @@ namespace AlgebraicGeometry
 -- file now imports it.  Neither file imported the other, which is why two copies of one name
 -- could coexist.
 /-- On a scheme of dimension at most two, every point has coheight at most two. -/
-private theorem coheight_le_two_of_topologicalKrullDim_le_two {X : Scheme.{u}}
+private theorem coheight_le_two_of_topologicalKrullDim_le_two {X : AlgebraicGeometry.Scheme.{u}}
     (hdim : topologicalKrullDim X ≤ 2) (x : X) : Order.coheight x ≤ 2 :=
   WithBot.coe_le_coe.mp ((coheight_le_topologicalKrullDim x).trans hdim)
 
 /-- On a scheme of dimension at most two, no point of coheight two is a strict specialization of
 another point: that would force a point of coheight at least three. -/
-theorem not_lt_of_coheight_two {X : Scheme.{u}} (hdim : topologicalKrullDim X ≤ 2) {x y : X}
+theorem not_lt_of_coheight_two {X : AlgebraicGeometry.Scheme.{u}} (hdim : topologicalKrullDim X ≤ 2) {x y : X}
     (hy : Order.coheight y = 2) : ¬ x < y := by
   intro hlt
   have hco := coheight_le_two_of_topologicalKrullDim_le_two hdim x
@@ -75,7 +77,7 @@ theorem not_lt_of_coheight_two {X : Scheme.{u}} (hdim : topologicalKrullDim X �
 
 /-- A point outside a dense open subset of a Noetherian scheme of dimension at most two has
 coheight one or two. -/
-theorem coheight_eq_one_or_two_of_notMem_dense {X : Scheme.{u}} [IsNoetherian X]
+theorem coheight_eq_one_or_two_of_notMem_dense {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (hdim : topologicalKrullDim X ≤ 2) {U : X.Opens} (hU : Dense (U : Set X)) {x : X}
     (hxU : x ∉ U) : Order.coheight x = 1 ∨ Order.coheight x = 2 := by
   have hco := coheight_le_two_of_topologicalKrullDim_le_two hdim x
@@ -102,28 +104,28 @@ theorem coheight_eq_one_or_two_of_notMem_dense {X : Scheme.{u}} [IsNoetherian X]
 
 /-- A point outside a dense open subset of a Noetherian scheme of dimension at most two has a
 local ring of Krull dimension one or two. -/
-theorem ringKrullDim_stalk_eq_one_or_two_of_notMem_dense {X : Scheme.{u}} [IsNoetherian X]
+theorem ringKrullDim_stalk_eq_one_or_two_of_notMem_dense {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (hdim : topologicalKrullDim X ≤ 2) (U : X.Opens) (hU : Dense (U : Set X)) (x : X)
     (hxU : x ∉ U) :
     ringKrullDim (X.presheaf.stalk x) = 1 ∨ ringKrullDim (X.presheaf.stalk x) = 2 := by
-  rw [ringKrullDim_stalk_eq_coheight]
+  rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight]
   rcases coheight_eq_one_or_two_of_notMem_dense hdim hU hxU with h | h
   · exact Or.inl (by rw [h]; norm_num)
   · exact Or.inr (by rw [h]; norm_num)
 
 /-- On a scheme of dimension at most two, a point of coheight two is the only point of any set
 of which it is a generic point. -/
-theorem eq_genericPoint_of_coheight_two {X : Scheme.{u}} (hdim : topologicalKrullDim X ≤ 2)
+theorem eq_genericPoint_of_coheight_two {X : AlgebraicGeometry.Scheme.{u}} (hdim : topologicalKrullDim X ≤ 2)
     {D : Set X} {x y : X} (hD : IsGenericPoint y D) (hy : Order.coheight y = 2) (hx : x ∈ D) :
     x = y := by
   by_contra hne
-  have hxy : x ≤ y := Scheme.le_iff_specializes.mpr (hD.specializes hx)
+  have hxy : x ≤ y := AlgebraicGeometry.Scheme.le_iff_specializes.mpr (hD.specializes hx)
   have hyx : ¬ y ≤ x := fun hyx => hne (inseparable_iff_specializes_and.mpr
-    ⟨Scheme.le_iff_specializes.mp hxy, Scheme.le_iff_specializes.mp hyx⟩).eq.symm
+    ⟨AlgebraicGeometry.Scheme.le_iff_specializes.mp hxy, AlgebraicGeometry.Scheme.le_iff_specializes.mp hyx⟩).eq.symm
   exact not_lt_of_coheight_two hdim hy (lt_of_le_not_ge hxy hyx)
 
 /-- On a scheme of dimension at most two, a point of coheight two is closed. -/
-theorem isClosed_singleton_of_coheight_two {X : Scheme.{u}} (hdim : topologicalKrullDim X ≤ 2)
+theorem isClosed_singleton_of_coheight_two {X : AlgebraicGeometry.Scheme.{u}} (hdim : topologicalKrullDim X ≤ 2)
     {x : X} (hx : Order.coheight x = 2) : IsClosed ({x} : Set X) := by
   refine closure_subset_iff_isClosed.mp fun y hy => ?_
   exact eq_genericPoint_of_coheight_two hdim isGenericPoint_closure hx hy
@@ -131,3 +133,4 @@ theorem isClosed_singleton_of_coheight_two {X : Scheme.{u}} (hdim : topologicalK
 end AlgebraicGeometry
 
 end
+end Stacks

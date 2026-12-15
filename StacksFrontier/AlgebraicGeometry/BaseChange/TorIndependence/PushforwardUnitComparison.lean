@@ -79,9 +79,10 @@ spellings.
 * [Stacks Project, Tag 08IB](https://stacks.math.columbia.edu/tag/08IB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.AffineBaseChange
 open RingedSpaceModuleAdjunction
 
@@ -192,9 +193,9 @@ spellings by `rfl`. -/
 def pullbackPushforwardUnitHomRingedSpace (w : g' ≫ f = f' ≫ g) :
     (modulePullback f.toLRSHom.toShHom).obj
         ((modulePushforward g.toLRSHom.toShHom).obj
-          (SheafOfModules.unit (_root_.structureSheafRing S'.toRingedSpace))) ⟶
+          (SheafOfModules.unit (structureSheafRing S'.toRingedSpace))) ⟶
       (modulePushforward g'.toLRSHom.toShHom).obj
-        (SheafOfModules.unit (_root_.structureSheafRing X'.toRingedSpace)) :=
+        (SheafOfModules.unit (structureSheafRing X'.toRingedSpace)) :=
   pullbackPushforwardUnitHom w
 
 /-- **Ordinary affine base change of the structure sheaf, at the ringed-space spelling.**  For a
@@ -209,9 +210,9 @@ as an isomorphism**: for a Cartesian square with `g` affine, `f^*(g_*𝒪_{S'}) 
 def pullbackPushforwardUnitHomRingedSpaceIso (hsq : IsPullback g' f' f g) [IsAffineHom g] :
     (modulePullback f.toLRSHom.toShHom).obj
         ((modulePushforward g.toLRSHom.toShHom).obj
-          (SheafOfModules.unit (_root_.structureSheafRing S'.toRingedSpace))) ≅
+          (SheafOfModules.unit (structureSheafRing S'.toRingedSpace))) ≅
       (modulePushforward g'.toLRSHom.toShHom).obj
-        (SheafOfModules.unit (_root_.structureSheafRing X'.toRingedSpace)) :=
+        (SheafOfModules.unit (structureSheafRing X'.toRingedSpace)) :=
   haveI := isIso_pullbackPushforwardUnitHomRingedSpace hsq
   asIso (pullbackPushforwardUnitHomRingedSpace hsq.w)
 
@@ -227,3 +228,4 @@ theorem pullbackPushforwardUnitHomRingedSpaceIso_hom (hsq : IsPullback g' f' f g
 end AlgebraicGeometry
 
 end
+end Stacks

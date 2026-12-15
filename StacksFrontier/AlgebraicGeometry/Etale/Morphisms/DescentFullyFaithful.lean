@@ -53,30 +53,32 @@ along `g : U ⟶ S` is `CategoryTheory.Limits.pullback.snd f g`.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-- A section of an étale morphism is an open immersion. -/
 @[ega "IV 17.9.3"]
-theorem isOpenImmersion_of_section_of_etale {X Y : Scheme.{u}} (p : X ⟶ Y) [Etale p] (s : Y ⟶ X)
-    (hs : s ≫ p = 𝟙 Y) : IsOpenImmersion s := by
-  have : Etale (s ≫ p) := hs ▸ inferInstance
-  have : Etale s := Etale.of_comp s p
+theorem isOpenImmersion_of_section_of_etale {X Y : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ Y) [AlgebraicGeometry.Etale p] (s : Y ⟶ X)
+    (hs : s ≫ p = 𝟙 Y) : AlgebraicGeometry.IsOpenImmersion s := by
+  have : AlgebraicGeometry.Etale (s ≫ p) := hs ▸ inferInstance
+  have : AlgebraicGeometry.Etale s := AlgebraicGeometry.Etale.of_comp s p
   have : IsSplitMono s := ⟨⟨p, hs⟩⟩
-  exact IsOpenImmersion.of_flat_of_mono s
+  exact AlgebraicGeometry.IsOpenImmersion.of_flat_of_mono s
 
 /-- Two morphisms into the source of an étale morphism `p` that become equal after composing
 with `p` and after precomposing with a surjective morphism are equal. -/
-theorem eq_of_comp_eq_of_surjective_of_etale {T Y Z W : Scheme.{u}} (p : T ⟶ Y) [Etale p]
-    (q : Z ⟶ W) [Surjective q] (a b : W ⟶ T) (w : a ≫ p = b ≫ p) (h : q ≫ a = q ≫ b) :
+theorem eq_of_comp_eq_of_surjective_of_etale {T Y Z W : AlgebraicGeometry.Scheme.{u}} (p : T ⟶ Y) [AlgebraicGeometry.Etale p]
+    (q : Z ⟶ W) [AlgebraicGeometry.Surjective q] (a b : W ⟶ T) (w : a ≫ p = b ≫ p) (h : q ≫ a = q ≫ b) :
     a = b := by
   let d := pullback.diagonal p
-  have : IsOpenImmersion d :=
+  have : AlgebraicGeometry.IsOpenImmersion d :=
     isOpenImmersion_of_section_of_etale (pullback.fst p p) d (by simp [d])
   let c := pullback.lift a b w
   have hc : q ≫ c = (q ≫ a) ≫ d := by
@@ -90,16 +92,16 @@ theorem eq_of_comp_eq_of_surjective_of_etale {T Y Z W : Scheme.{u}} (p : T ⟶ Y
     rintro _ ⟨x, rfl⟩
     obtain ⟨z, rfl⟩ := q.surjective x
     exact ⟨a (q z), congrArg (fun k : Z ⟶ pullback p p => k z) hc.symm⟩
-  have h₁ := IsOpenImmersion.lift_fac d c hrange =≫ pullback.fst p p
-  have h₂ := IsOpenImmersion.lift_fac d c hrange =≫ pullback.snd p p
+  have h₁ := AlgebraicGeometry.IsOpenImmersion.lift_fac d c hrange =≫ pullback.fst p p
+  have h₂ := AlgebraicGeometry.IsOpenImmersion.lift_fac d c hrange =≫ pullback.snd p p
   simp only [c, d, Category.assoc, pullback.diagonal_fst, pullback.diagonal_snd,
     Category.comp_id, pullback.lift_fst, pullback.lift_snd] at h₁ h₂
   exact h₁.symm.trans h₂
 
 /-- An étale morphism which, after base change along a surjective morphism, admits a section
 splitting the base change square, is an isomorphism. -/
-theorem isIso_of_etale_of_isPullback_id {X Y Z : Scheme.{u}} (p : X ⟶ Y) [Etale p] (q : Z ⟶ Y)
-    [Surjective q] (s : Z ⟶ X) (h : IsPullback s (𝟙 Z) p q) : IsIso p := by
+theorem isIso_of_etale_of_isPullback_id {X Y Z : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ Y) [AlgebraicGeometry.Etale p] (q : Z ⟶ Y)
+    [AlgebraicGeometry.Surjective q] (s : Z ⟶ X) (h : IsPullback s (𝟙 Z) p q) : IsIso p := by
   have : Mono p := ⟨by
     intro T a b w
     let v := pullback.fst (a ≫ p) q
@@ -115,42 +117,42 @@ theorem isIso_of_etale_of_isPullback_id {X Y Z : Scheme.{u}} (p : X ⟶ Y) [Etal
       simpa using (h.lift_snd (v ≫ a) (pullback.snd (a ≫ p) q) ha).trans
         (h.lift_snd (v ≫ b) (pullback.snd (a ≫ p) q) hb).symm
     exact h₁.symm.trans ((congrArg (fun k => k ≫ s) he).trans h₂)⟩
-  have : IsOpenImmersion p := IsOpenImmersion.of_flat_of_mono p
-  refine (isIso_iff_isOpenImmersion_and_surjective p).mpr ⟨inferInstance, ⟨fun y => ?_⟩⟩
+  have : AlgebraicGeometry.IsOpenImmersion p := AlgebraicGeometry.IsOpenImmersion.of_flat_of_mono p
+  refine (AlgebraicGeometry.isIso_iff_isOpenImmersion_and_surjective p).mpr ⟨inferInstance, ⟨fun y => ?_⟩⟩
   obtain ⟨z, rfl⟩ := q.surjective y
   exact ⟨s z, congrArg (fun k : Z ⟶ Y => k z) (by simpa using h.w)⟩
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- Pullback to a surjective scheme detects equality of morphisms
 between étale schemes over the base. -/
 @[stacks 0BTJ]
-theorem etaleDescentFunctor_faithful (f : X ⟶ S) [Surjective f] :
+theorem etaleDescentFunctor_faithful (f : X ⟶ S) [AlgebraicGeometry.Surjective f] :
     (etaleDescentFunctor f).Faithful where
   map_injective {U V} {a b} h := by
-    have hpb : (Over.pullback f).map ((Scheme.Etale.forget S).map a) =
-        (Over.pullback f).map ((Scheme.Etale.forget S).map b) := by
+    have hpb : (Over.pullback f).map ((AlgebraicGeometry.Scheme.Etale.forget S).map a) =
+        (Over.pullback f).map ((AlgebraicGeometry.Scheme.Etale.forget S).map b) := by
       have h1 := congrArg (fun k => k.hom) h
       dsimp [etaleDescentFunctor] at h1
       have h2 := congrArg (fun φ => φ.hom ()) h1
       dsimp [DescentData.canonicalFunctor] at h2
-      have key := fun c : (Scheme.Etale.forget S).obj U ⟶ (Scheme.Etale.forget S).obj V =>
+      have key := fun c : (AlgebraicGeometry.Scheme.Etale.forget S).obj U ⟶ (AlgebraicGeometry.Scheme.Etale.forget S).obj V =>
         (DescentData.pullbackFunctor (𝟙 S) f (𝟙 S) f (by simp)).map
           ((DescentData.trivialFunctor S).map c)
-      have hA := key ((Scheme.Etale.forget S).map a)
-      rw [h2, ← key ((Scheme.Etale.forget S).map b)] at hA
+      have hA := key ((AlgebraicGeometry.Scheme.Etale.forget S).map a)
+      rw [h2, ← key ((AlgebraicGeometry.Scheme.Etale.forget S).map b)] at hA
       exact (cancel_epi _).1 hA
     have hcomp := congrArg
-      (fun k : (Over.pullback f).obj ((Scheme.Etale.forget S).obj U) ⟶
-          (Over.pullback f).obj ((Scheme.Etale.forget S).obj V) =>
-        k.left ≫ pullback.fst ((Scheme.Etale.forget S).obj V).hom f) hpb
+      (fun k : (Over.pullback f).obj ((AlgebraicGeometry.Scheme.Etale.forget S).obj U) ⟶
+          (Over.pullback f).obj ((AlgebraicGeometry.Scheme.Etale.forget S).obj V) =>
+        k.left ≫ pullback.fst ((AlgebraicGeometry.Scheme.Etale.forget S).obj V).hom f) hpb
     simp only [Over.pullback_map_left, pullback.lift_fst] at hcomp
-    have : Surjective (pullback.fst V.hom f) := inferInstance
-    have hleft : ((Scheme.Etale.forget S).map a).left =
-        ((Scheme.Etale.forget S).map b).left :=
+    have : AlgebraicGeometry.Surjective (pullback.fst V.hom f) := inferInstance
+    have hleft : ((AlgebraicGeometry.Scheme.Etale.forget S).map a).left =
+        ((AlgebraicGeometry.Scheme.Etale.forget S).map b).left :=
       eq_of_comp_eq_of_surjective_of_etale V.hom (pullback.fst U.hom f) _ _
-        (((Scheme.Etale.forget S).map a).w.trans ((Scheme.Etale.forget S).map b).w.symm) hcomp
-    exact (Scheme.Etale.forget S).map_injective (Over.OverMorphism.ext hleft)
+        (((AlgebraicGeometry.Scheme.Etale.forget S).map a).w.trans ((AlgebraicGeometry.Scheme.Etale.forget S).map b).w.symm) hcomp
+    exact (AlgebraicGeometry.Scheme.Etale.forget S).map_injective (Over.OverMorphism.ext hleft)
 
 /-- Conjugating a product of morphisms in `Over S` by the identification of a binary product
 with a fibre product gives the corresponding map of fibre products. -/
@@ -274,16 +276,16 @@ end DescentData
 @[stacks 0BTK, sga "1 IX 3.4" "fully faithful"]
 theorem etaleDescentFunctor_fullyFaithful_of_submersive_baseChange (f : X ⟶ S)
     (hf : Topology.IsQuotientMap f)
-    (hbase : ∀ {U : Scheme.{u}} (g : U ⟶ S), Etale g →
+    (hbase : ∀ {U : AlgebraicGeometry.Scheme.{u}} (g : U ⟶ S), AlgebraicGeometry.Etale g →
       Topology.IsQuotientMap (pullback.snd f g)) :
     Nonempty (etaleDescentFunctor f).FullyFaithful := by
   classical
   let F := etaleDescentFunctor f
-  have : Surjective f := ⟨hf.surjective⟩
+  have : AlgebraicGeometry.Surjective f := ⟨hf.surjective⟩
   have : F.Faithful := etaleDescentFunctor_faithful f
   let : F.Full := ⟨by
     intro U V m
-    let G := Scheme.Etale.forget S
+    let G := AlgebraicGeometry.Scheme.Etale.forget S
     let T := DescentData.trivialFunctor S
     let P := DescentData.pullbackFunctor (𝟙 S) f (𝟙 S) f (by simp)
     let D := T.obj (G.obj U)
@@ -325,17 +327,17 @@ theorem etaleDescentFunctor_fullyFaithful_of_submersive_baseChange (f : X ⟶ S)
       apply pullback.hom_ext
       · simp [hpVFst, reassoc_of% hrFst, hgammaFst]
       · simp [hpVSnd, hrSnd]
-    have : Etale g₁ := U.prop
-    have : Etale g₂ := V.prop
-    have hEtaleB : Etale gB := Etale.etale_comp pB g₁
+    have : AlgebraicGeometry.Etale g₁ := U.prop
+    have : AlgebraicGeometry.Etale g₂ := V.prop
+    have hEtaleB : AlgebraicGeometry.Etale gB := AlgebraicGeometry.Etale.etale_comp pB g₁
     have hqB : Topology.IsQuotientMap qB := by
       have heq : (fun z : Vtot => pullback.snd f gB ((pullbackSymmetry f gB).inv z)) = qB :=
         funext fun z => congrArg (fun k : Vtot ⟶ B => k z) (pullbackSymmetry_inv_comp_snd f gB)
       exact heq ▸ (hbase gB hEtaleB).comp (pullbackSymmetry f gB).inv.homeomorph.isQuotientMap
-    have : Etale pV := by
+    have : AlgebraicGeometry.Etale pV := by
       dsimp only [pV]
       infer_instance
-    have hrOpen : IsOpenImmersion r := isOpenImmersion_of_section_of_etale pV r hr
+    have hrOpen : AlgebraicGeometry.IsOpenImmersion r := isOpenImmersion_of_section_of_etale pV r hr
     have hcompat := DescentData.hom_comm_gluingPullbackIso f α
     have hDcoord := DescentData.canonical_gluingPullbackIso_hom_snd_fst f P U₁
     have hEcoord :
@@ -358,7 +360,7 @@ theorem etaleDescentFunctor_fullyFaithful_of_submersive_baseChange (f : X ⟶ S)
       rw [hEcoord] at h
       dsimp only [pullback.map] at h
       simpa only [Category.assoc, pullback.lift_fst_assoc, pullback.lift_snd_assoc] using h
-    have hinv : ∀ {T₀ : Scheme.{u}} (x y : T₀ ⟶ V₁),
+    have hinv : ∀ {T₀ : AlgebraicGeometry.Scheme.{u}} (x y : T₀ ⟶ V₁),
         x ≫ pullback.fst g₁ f = y ≫ pullback.fst g₁ f →
         x ≫ aOver.left ≫ pullback.fst g₂ f = y ≫ aOver.left ≫ pullback.fst g₂ f := by
       intro T₀ x y hxy
@@ -432,7 +434,7 @@ theorem etaleDescentFunctor_fullyFaithful_of_submersive_baseChange (f : X ⟶ S)
       have he : gamma t = qB y := by
         rw [← hrFst]
         exact hxy
-      obtain ⟨w, hw₁, hw₂⟩ := Scheme.Pullback.exists_preimage_pullback t y he
+      obtain ⟨w, hw₁, hw₂⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback t y he
       exact ⟨b w, (congrArg (fun k => k w) hb).trans hw₂⟩
     obtain ⟨O₀, hO₀open, hO₀⟩ :=
       Stacks.Etale.exists_isOpen_preimage_eq_of_isQuotientMap hqB
@@ -441,7 +443,7 @@ theorem etaleDescentFunctor_fullyFaithful_of_submersive_baseChange (f : X ⟶ S)
     let O : B.Opens := ⟨O₀, hO₀open⟩
     have hO : qB ⁻¹ᵁ O = r.opensRange := TopologicalSpace.Opens.ext hO₀
     have hgammaRange : Set.range gamma ⊆ Set.range O.ι := by
-      rw [Scheme.Opens.range_ι]
+      rw [AlgebraicGeometry.Scheme.Opens.range_ι]
       rintro _ ⟨t, rfl⟩
       have ht : r t ∈ qB ⁻¹' O₀ := by
         rw [hO₀]
@@ -449,10 +451,10 @@ theorem etaleDescentFunctor_fullyFaithful_of_submersive_baseChange (f : X ⟶ S)
       have hgt : qB (r t) = gamma t := by
         simpa using congrArg (fun k : V₁ ⟶ B => k t) hrFst
       exact hgt ▸ ht
-    let s := IsOpenImmersion.lift O.ι gamma hgammaRange
-    have hs : s ≫ O.ι = gamma := IsOpenImmersion.lift_fac _ _ _
+    let s := AlgebraicGeometry.IsOpenImmersion.lift O.ι gamma hgammaRange
+    have hs : s ≫ O.ι = gamma := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
     have hgraph : IsPullback s r O.ι qB :=
-      IsOpenImmersion.isPullback s r O.ι qB (hrFst.trans hs.symm) (by simpa using hO)
+      AlgebraicGeometry.IsOpenImmersion.isPullback s r O.ι qB (hrFst.trans hs.symm) (by simpa using hO)
     have hV : IsPullback qB pV pB (pullback.fst g₁ f) := by
       apply IsPullback.of_bot (v₂₁ := pullback.snd g₁ f) (v₂₂ := g₁)
       · rw [hpVSnd]
@@ -460,7 +462,7 @@ theorem etaleDescentFunctor_fullyFaithful_of_submersive_baseChange (f : X ⟶ S)
       · exact hpVFst.symm
       · exact IsPullback.of_hasPullback g₁ f
     let p := O.ι ≫ pB
-    have : Etale p := by
+    have : AlgebraicGeometry.Etale p := by
       dsimp [p, pB]
       infer_instance
     have hsection : IsPullback s (𝟙 V₁) p (pullback.fst g₁ f) := by
@@ -505,8 +507,8 @@ theorem etaleDescentFunctor_fullyFaithful_of_submersive_baseChange (f : X ⟶ S)
 /-- Étale descent along a
 surjective universally closed morphism is fully faithful. -/
 @[stacks 0BTL "universally_closed", sga "1 IX 6.9" "fully faithful half"]
-theorem etaleDescentFunctor_fullyFaithful_of_universallyClosed (f : X ⟶ S) [Surjective f]
-    [UniversallyClosed f] : Nonempty (etaleDescentFunctor f).FullyFaithful :=
+theorem etaleDescentFunctor_fullyFaithful_of_universallyClosed (f : X ⟶ S) [AlgebraicGeometry.Surjective f]
+    [AlgebraicGeometry.UniversallyClosed f] : Nonempty (etaleDescentFunctor f).FullyFaithful :=
   etaleDescentFunctor_fullyFaithful_of_submersive_baseChange f
     (f.isClosedMap.isQuotientMap f.continuous f.surjective)
     fun g _ => (pullback.snd f g).isClosedMap.isQuotientMap (pullback.snd f g).continuous
@@ -515,8 +517,8 @@ theorem etaleDescentFunctor_fullyFaithful_of_universallyClosed (f : X ⟶ S) [Su
 /-- Étale descent along a
 surjective universally open morphism is fully faithful. -/
 @[stacks 0BTL "universally_open"]
-theorem etaleDescentFunctor_fullyFaithful_of_universallyOpen (f : X ⟶ S) [Surjective f]
-    [UniversallyOpen f] : Nonempty (etaleDescentFunctor f).FullyFaithful :=
+theorem etaleDescentFunctor_fullyFaithful_of_universallyOpen (f : X ⟶ S) [AlgebraicGeometry.Surjective f]
+    [AlgebraicGeometry.UniversallyOpen f] : Nonempty (etaleDescentFunctor f).FullyFaithful :=
   etaleDescentFunctor_fullyFaithful_of_submersive_baseChange f
     (f.isOpenMap.isQuotientMap f.continuous f.surjective)
     fun g _ => (pullback.snd f g).isOpenMap.isQuotientMap (pullback.snd f g).continuous
@@ -525,11 +527,12 @@ theorem etaleDescentFunctor_fullyFaithful_of_universallyOpen (f : X ⟶ S) [Surj
 /-- Étale descent along a
 surjective quasi-compact flat morphism is fully faithful. -/
 @[stacks 0BTL "quasi_compact_flat"]
-theorem etaleDescentFunctor_fullyFaithful_of_quasiCompact_of_flat (f : X ⟶ S) [Surjective f]
-    [QuasiCompact f] [Flat f] : Nonempty (etaleDescentFunctor f).FullyFaithful :=
-  etaleDescentFunctor_fullyFaithful_of_submersive_baseChange f (Flat.isQuotientMap_of_surjective f)
-    fun g _ => Flat.isQuotientMap_of_surjective (pullback.snd f g)
+theorem etaleDescentFunctor_fullyFaithful_of_quasiCompact_of_flat (f : X ⟶ S) [AlgebraicGeometry.Surjective f]
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.Flat f] : Nonempty (etaleDescentFunctor f).FullyFaithful :=
+  etaleDescentFunctor_fullyFaithful_of_submersive_baseChange f (AlgebraicGeometry.Flat.isQuotientMap_of_surjective f)
+    fun g _ => AlgebraicGeometry.Flat.isQuotientMap_of_surjective (pullback.snd f g)
 
 end AlgebraicGeometry
 
 end
+end Stacks

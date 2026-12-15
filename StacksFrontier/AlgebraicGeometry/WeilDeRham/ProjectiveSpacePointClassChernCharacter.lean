@@ -187,13 +187,13 @@ theorem rationalChowCap_chernCharacter_twistingSheaf_eq_point
     haveI : IsProper x := isProper_of_comp_eq_id hx
     haveI := isFiniteLocallyFreeOfRank_one_of_isInvertible
       (X := AlgebraicGeometry.Proj (polyGrading k d))
-      (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1)
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1)
     haveI := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree
       (R := (AlgebraicGeometry.Proj (polyGrading k d)).ringCatSheaf)
-      (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1) 1
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1) 1
     rationalChowCap (fieldChowSituation k) (gysinSystemOfInvertible _) (projToSpecCoeff k d) d
         (chernCharacterVectorBundle (fieldChowSituation k) (projToSpecCoeff k d)
-          (VectorBundleKZero.classOf _ (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1))
+          (AlgebraicGeometry.VectorBundleKZero.classOf _ (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1))
           d)
         (rationalFundamentalClass (fieldChowSituation k) (projToSpecCoeff k d)) =
       DirectSum.of
@@ -205,22 +205,22 @@ theorem rationalChowCap_chernCharacter_twistingSheaf_eq_point
   have : IsProper x := isProper_of_comp_eq_id hx
   have := isFiniteLocallyFreeOfRank_one_of_isInvertible
     (X := AlgebraicGeometry.Proj (polyGrading k d))
-    (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1)
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1)
   have := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree
     (R := (AlgebraicGeometry.Proj (polyGrading k d)).ringCatSheaf)
-    (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1) 1
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1) 1
   have := pullbackPreservesRank_of_isFiniteLocallyFreeOfRank
     (X := AlgebraicGeometry.Proj (polyGrading k d))
-    (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1) 1 (𝟙 _)
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1) 1 (𝟙 _)
   have := GenuineChern.isInvertible_of_rank_one ((Scheme.Modules.pullback
     (𝟙 (AlgebraicGeometry.Proj (polyGrading k d)))).obj
-      (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1))
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1))
   -- `[ℙ^d_k] = 1 ⊗ [ℙ^d_k]_d` and `ch_d(𝒪(1)) = (1/d!) ⊗ P_d(𝒪(1))`
   rw [rationalFundamentalClass_eq_of_relativeDimension k (projToSpecCoeff k d)
       (relativeDimension_projToSpecCoeff k d),
     chernCharacterVectorBundle_classOf (fieldChowSituation k) (projToSpecCoeff k d)
       (X := AlgebraicGeometry.Proj (polyGrading k d))
-      (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1) d]
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1) d]
   unfold chernCharacterOfFiniteLocallyFree
   rw [rationalChowCap_of_tmul]
   refine DirectSum.of_eq_of_heq (by ring) ?_
@@ -238,9 +238,9 @@ theorem rationalChowCap_chernCharacter_twistingSheaf_eq_point
   have hpt := properChowPushforward_point_eq_capPow_of_iso k d
     (𝟙 _ ≫ projToSpecCoeff k d) hsP
     ((Scheme.Modules.pullback (𝟙 (AlgebraicGeometry.Proj (polyGrading k d)))).obj
-      (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1))
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1))
     ((Scheme.Modules.pullbackId (AlgebraicGeometry.Proj (polyGrading k d))).app
-      (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1)) x
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1)) x
     hx' ((d : ℤ) - d) (by ring)
   rw [← hpt]
   exact properChowPushforward_section_heq (fieldChowSituation k) x
@@ -258,12 +258,12 @@ theorem chernCharacterCapFundamentalClass_twistingSheaf_apply_zero
     haveI : IsProper x := isProper_of_comp_eq_id hx
     haveI := isFiniteLocallyFreeOfRank_one_of_isInvertible
       (X := AlgebraicGeometry.Proj (polyGrading k d))
-      (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1)
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1)
     haveI := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree
       (R := (AlgebraicGeometry.Proj (polyGrading k d)).ringCatSheaf)
-      (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1) 1
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1) 1
     chernCharacterCapFundamentalClass (fieldChowSituation k) (projToSpecCoeff k d)
-        (VectorBundleKZero.classOf _ (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1))
+        (AlgebraicGeometry.VectorBundleKZero.classOf _ (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1))
         0 =
       ((d.factorial : ℚ)⁻¹) ⊗ₜ[ℤ]
         properChowPushforward (fieldChowSituation k) (𝟙 _) (projToSpecCoeff k d) x hx 0

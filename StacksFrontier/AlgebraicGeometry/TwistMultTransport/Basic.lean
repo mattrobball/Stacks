@@ -49,7 +49,7 @@ in `Stacks.AlgebraicGeometry.TwistMultCompat.transport_six`, and Tag 01NO's four
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
-open Stacks.RingedSpace PresheafOfModules RingedSpaceModuleAdjunction
+open Stacks.RingedSpace PresheafOfModules _root_.Stacks.RingedSpaceModuleAdjunction
 open AlgebraicGeometry.ProjectiveSpectrum.Proj
 open Stacks.AlgebraicGeometry.ProjShared Stacks.AlgebraicGeometry.ProjTwistChain
 open Stacks.AlgebraicGeometry.ProjInvertibleLocus Stacks.AlgebraicGeometry.ProjMapCard
@@ -170,7 +170,7 @@ public theorem pullbackTwistMultiplication_eq {W : Scheme.{u}}
     (p : W ⟶ AlgebraicGeometry.Proj 𝒮) (n m : ℤ) :
     pullbackTwistMultiplication 𝒮 p n m =
       (Stacks.PullbackTensorIso.pullbackTensorIso p.toLRSHom.toShHom).inv.app
-          (twistingSheaf 𝒮 n, twistingSheaf 𝒮 m) ≫
+          (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n, ProjectiveSpectrum.Proj.twistingSheaf 𝒮 m) ≫
         (Scheme.Modules.pullback p).map (twistMultiplicationMap 𝒮 n m) := rfl
 
 end Unfold
@@ -194,7 +194,7 @@ public theorem bundle_mult_twistMap (n m : ℤ) :
       ((Stacks.PullbackTensorIso.pullbackTensorIso
               (projMapData (A.grading V) (A.grading U)
                 (A.res h)).hom.toLRSHom.toShHom).hom.app
-            (twistingSheaf (A.grading V) n, twistingSheaf (A.grading V) m) ≫
+            (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) n, ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) m) ≫
           ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
             ⟨(((mapDomain (A.grading V) (A.grading U) (A.res h)).toScheme.toRingedSpace)).presheaf,
             (((mapDomain (A.grading V) (A.grading U)
@@ -204,14 +204,14 @@ public theorem bundle_mult_twistMap (n m : ℤ) :
             (Stacks.PullbackTensorIso.pullbackTensorIso
                 (mapDomain (A.grading V) (A.grading U)
                   (A.res h)).ι.toLRSHom.toShHom).inv.app
-              (twistingSheaf (A.grading U) n, twistingSheaf (A.grading U) m)) ≫
+              (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n, ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) m)) ≫
         (Scheme.Modules.pullback
           (mapDomain (A.grading V) (A.grading U) (A.res h)).ι).map
             (twistMultiplicationMap (A.grading U) n m) :=
   transport_middle _ _ _ _ _ _ _
     (Iso.hom_inv_id_app (Stacks.PullbackTensorIso.pullbackTensorIso
         (projMapData (A.grading V) (A.grading U) (A.res h)).hom.toLRSHom.toShHom)
-      (twistingSheaf (A.grading V) n, twistingSheaf (A.grading V) m))
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) n, ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) m))
     (projMapData_preserves_products (A.grading V) (A.grading U) (A.res h) n m)
 
 end Stacks.AlgebraicGeometry.TwistMultTransport

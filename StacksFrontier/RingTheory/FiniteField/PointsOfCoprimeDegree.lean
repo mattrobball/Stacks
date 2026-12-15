@@ -31,11 +31,13 @@ Stacks Remark 0BA7 uses that:
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
-open Module
+open _root_.Module
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- **Points of every large degree.** A geometrically irreducible algebra `A` of finite type over a
 finite field `k` has a `k`-algebra map `A → k'` to every finite extension `k'` of `k` of degree
@@ -69,3 +71,4 @@ theorem IsGeometricallyIrreducible.exists_finrank_coprime_algHom_of_fg {k S : Ty
   exact ⟨L, hL, hLf, hLa, hcop, hN L hcard⟩
 
 end Algebra
+end Stacks

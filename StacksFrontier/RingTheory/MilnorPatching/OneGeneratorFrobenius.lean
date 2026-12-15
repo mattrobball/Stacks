@@ -43,6 +43,7 @@ large enough power of the Frobenius therefore factors through the quotient by it
 * [Stacks Project, Tag 08KH](https://stacks.math.columbia.edu/tag/08KH)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -268,3 +269,4 @@ end Square
 end MilnorPatching.OneGeneratorFrobenius
 
 end
+end Stacks

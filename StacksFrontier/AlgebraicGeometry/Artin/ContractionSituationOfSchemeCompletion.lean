@@ -61,19 +61,21 @@ Completeness of `A` is not needed for any of these.
 * [Stacks Project, Tag 0GH8](https://stacks.math.columbia.edu/tag/0GH8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {A : Type u} [CommRing A] [IsLocalRing A] (hA : B.Contains (Spec (.of A)))
-  (σ : Spec (.of A) ⟶ S)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {A : Type u} [CommRing A] [IsLocalRing A] (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+  (σ : AlgebraicGeometry.Spec (.of A) ⟶ S)
 
 /-- The closed point of `Spec A`, as a set of points of the sheaf represented by `Spec A`: the
 points lying over the closed point under the comparison of Stacks 03BV. -/
@@ -97,7 +99,7 @@ theorem isLocallyNoetherian_completionAtClosedPoint [IsNoetherianRing A] :
     IsLocallyNoetherian B S hS (completionAtClosedPoint hA σ) :=
   isLocallyNoetherian_completionSheaf_of_isLocallyNoetherian (isAlgebraicSpace_yoneda B S hS _)
     (Space.isLocallyNoetherian_yoneda B S hS _
-      (inferInstanceAs (_root_.AlgebraicGeometry.IsLocallyNoetherian (Spec (.of A)))))
+      (inferInstanceAs (_root_.AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of A)))))
     _ (isClosed_closedPointPoints hA σ)
 
 /-- The completion of `Spec A` at its closed point is an affine formal algebraic space
@@ -147,18 +149,18 @@ theorem isReduction_reductionAtClosedPointInclusion :
 closed point `Spec κ ⟶ Spec A` and `σ`. -/
 abbrev residueObject : BigFppfOver B S hS :=
   siteObject B S hS (B.residueField_spec_contains hA (IsLocalRing.closedPoint A))
-    ((Spec (.of A)).fromSpecResidueField (IsLocalRing.closedPoint A) ≫ σ)
+    ((AlgebraicGeometry.Spec (.of A)).fromSpecResidueField (IsLocalRing.closedPoint A) ≫ σ)
 
 /-- The closed point `Spec κ ⟶ Spec A`, as a morphism of the site over `S`. -/
 abbrev residueHom : residueObject (hS := hS) hA σ ⟶ affineOver B S hS hA σ :=
-  Over.homMk (ObjectProperty.homMk ((Spec (.of A)).fromSpecResidueField
+  Over.homMk (ObjectProperty.homMk ((AlgebraicGeometry.Spec (.of A)).fromSpecResidueField
     (IsLocalRing.closedPoint A))) rfl
 
 /-- The spectrum of a residue field of a scheme is reduced. (Stated for a variable point:
 instance search does not see the residue field of `Spec A` at `IsLocalRing.closedPoint A` as a
 field, the point being a point of `PrimeSpectrum A`.) -/
-theorem isReduced_spec_residueField (X : Scheme.{u}) (x : X) :
-    IsReduced (Spec (.of (X.residueField x))) :=
+theorem isReduced_spec_residueField (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
+    AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of (X.residueField x))) :=
   inferInstance
 
 /-- The closed point `Spec κ ⟶ Spec A` is a closed immersion. -/
@@ -166,8 +168,8 @@ theorem isClosedImmersion_toScheme_map_residueHom :
     _root_.AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map (residueHom hA σ)) := by
   change _root_.AlgebraicGeometry.IsClosedImmersion
-    ((Spec (.of A)).fromSpecResidueField (IsLocalRing.closedPoint A))
-  exact isClosed_singleton_iff_isClosedImmersion.mp
+    ((AlgebraicGeometry.Spec (.of A)).fromSpecResidueField (IsLocalRing.closedPoint A))
+  exact AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion.mp
     (IsLocalRing.isClosed_singleton_closedPoint A)
 
 /-- The closed point `Spec κ ⟶ Spec A` is a monomorphism of the site. -/
@@ -199,10 +201,10 @@ theorem range_yoneda_map_residueHom_eq_reducedClosedSubspace :
       ← Space.pointsMap_comp, hlι, Space.range_pointsMap_yoneda_map]
     have hr : Set.range ((BigFppfOver.toScheme B S hS).map (residueHom (hS := hS) hA σ)).base =
         {(IsLocalRing.closedPoint A : PrimeSpectrum A)} :=
-      Scheme.range_fromSpecResidueField _
+      AlgebraicGeometry.Scheme.range_fromSpecResidueField _
     rw [hr, Equiv.image_symm_eq_preimage]
     rfl
-  · exact Space.hasEtaleLocalProperty_of_representable B S hS _ (fun Y : Scheme.{u} ↦ IsReduced Y)
+  · exact Space.hasEtaleLocalProperty_of_representable B S hS _ (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsReduced Y)
       (residueObject hA σ) (asIso (Subfunctor.toRange _)).symm
       (isReduced_spec_residueField _ _)
 
@@ -210,8 +212,8 @@ theorem range_yoneda_map_residueHom_eq_reducedClosedSubspace :
 over `S`** as soon as the closed point `Spec κ ⟶ Spec A ⟶ S` is: the reduction is the image of
 `Spec κ`, so its structure morphism is that of the represented sheaf of `Spec κ`. -/
 theorem isLocallyOfFiniteTypeULift_terminal_from_reductionAtClosedPoint
-    (hκ : LocallyOfFiniteType
-      ((Spec (.of A)).fromSpecResidueField (IsLocalRing.closedPoint A) ≫ σ)) :
+    (hκ : AlgebraicGeometry.LocallyOfFiniteType
+      ((AlgebraicGeometry.Spec (.of A)).fromSpecResidueField (IsLocalRing.closedPoint A) ≫ σ)) :
     Space.IsLocallyOfFiniteTypeULift.{u + 1} B S hS
       (terminal.from (reductionAtClosedPoint (hS := hS) hA σ).obj) := by
   change Space.IsLocallyOfFiniteTypeULift.{u + 1} B S hS
@@ -238,9 +240,10 @@ theorem isLocallyOfFiniteTypeULift_terminal_from_reductionAtClosedPoint
       (Space.isLocallyOfFiniteTypeULift_uliftYoneda_map B S hS _ ?_))
   rw [Space.toScheme_map_terminal_from_eq]
   have _ := hκ
-  exact inferInstanceAs (LocallyOfFiniteType
-    (((Spec (.of A)).fromSpecResidueField (IsLocalRing.closedPoint A) ≫ σ) ≫ _))
+  exact inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType
+    (((AlgebraicGeometry.Spec (.of A)).fromSpecResidueField (IsLocalRing.closedPoint A) ≫ σ) ≫ _))
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

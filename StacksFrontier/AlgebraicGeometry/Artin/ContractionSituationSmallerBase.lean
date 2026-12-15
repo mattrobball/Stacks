@@ -37,15 +37,17 @@ the one of Stacks 0AIN.
 * [Stacks Project, Tag 0GH8](https://stacks.math.columbia.edu/tag/0GH8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (V S : Scheme.{u}) (hV : B.Contains V) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (V S : AlgebraicGeometry.Scheme.{u}) (hV : B.Contains V) (hS : B.Contains S)
   (g : B.obj hV ⟶ B.obj hS)
 
 namespace Space
@@ -53,11 +55,11 @@ namespace Space
 /-- The lower-shriek extension of `X_V` mapping to `h_V` is the structural morphism of `X`. -/
 theorem relocalizeToYoneda_smallerBaseInverse
     (X : Over (yoneda.obj (Over.mk g) : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)) :
-    OverShriek.relocalizeToYoneda g (smallerBaseInverse B V S hV hS g X) =
+    CategoryTheory.OverShriek.relocalizeToYoneda g (smallerBaseInverse B V S hV hS g X) =
       (smallerBaseInverseRelocalizeIso B V S hV hS g X).hom ≫ X.hom := by
   ext T y
   refine Over.OverMorphism.ext ?_
-  have hψ0 := OverShriek.relocalizeFactors g _ y
+  have hψ0 := CategoryTheory.OverShriek.relocalizeFactors g _ y
   have h1 := NatTrans.naturality_apply X.hom (smallerBaseFactorHom B V S hV hS g hψ0).op y.val.2.val
   have h2 : (X.hom.app _ y.val.2.val).left = y.val.1 := congrArg Over.Hom.left y.val.2.property
   change y.val.1 = (X.hom.app T
@@ -75,12 +77,12 @@ theorem isLocallyOfFiniteType_terminal_from_smallerBaseInverse
     (hX : IsLocallyOfFiniteType B S hS X.hom) :
     IsLocallyOfFiniteType B V hV (terminal.from (smallerBaseInverse B V S hV hS g X)) := by
   let XV := smallerBaseInverse B V S hV hS g X
-  let P : MorphismProperty Scheme.{u} := @AlgebraicGeometry.LocallyOfFiniteType
+  let P : MorphismProperty AlgebraicGeometry.Scheme.{u} := @AlgebraicGeometry.LocallyOfFiniteType
   have h0 : HoldsOnEveryEtaleChart B S hS P
       ((smallerBaseInverseRelocalizeIso B V S hV hS g X).hom ≫ X.hom) :=
     (Space.holdsOnEveryEtaleChart_iso_comp_iff B S hS P
       (smallerBaseInverseRelocalizeIso B V S hV hS g X).hom X.hom).mpr hX
-  have h1 : HoldsOnEveryEtaleChart B S hS P (OverShriek.relocalizeToYoneda g XV) :=
+  have h1 : HoldsOnEveryEtaleChart B S hS P (CategoryTheory.OverShriek.relocalizeToYoneda g XV) :=
     (congrArg (fun f => HoldsOnEveryEtaleChart B S hS P f)
       (relocalizeToYoneda_smallerBaseInverse B V S hV hS g X)).mpr h0
   have h2 := (holdsOnEveryEtaleChart_relocalizeToYoneda_iff B V S hV hS g P XV).mp h1
@@ -204,3 +206,4 @@ end Artin.ContractionSituation
 end AlgebraicGeometry
 
 end
+end Stacks

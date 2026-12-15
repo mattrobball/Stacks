@@ -70,11 +70,13 @@ empty scheme, which is Cohen–Macaulay of relative dimension one, is included.
 * [Stacks Project, Tag 0058](https://stacks.math.columbia.edu/tag/0058)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -125,8 +127,8 @@ having dimension one. -/
 @[stacks 0E1F "part (2)"]
 theorem factorsThrough_curvesSubstack_cohenMacaulayDimOne_over_field_iff
     {T W : BigFppfOver B integerBase hZ} (g : T ⟶ W) (k : Type u) [Field k]
-    (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1)
     (z : BigFppfOver B W.left.obj W.left.property ⥤ (curvesFiberedCategory B hZ).val.obj)
     (hz : z ⋙ (curvesFiberedCategory B hZ).val.p = Over.map W.hom)
@@ -192,8 +194,8 @@ over `k` with `dim(X) ≤ 1` factors through the open substack of Cohen–Macaul
 dimension one if and only if `X` is Cohen–Macaulay and equidimensional of dimension one. -/
 theorem factorsThrough_curvesCM1OpenSubstack_over_field_iff
     {T W : BigFppfOver B integerBase hZ} (g : T ⟶ W) (k : Type u) [Field k]
-    (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1)
     (z : BigFppfOver B W.left.obj W.left.property ⥤ 𝒳.val.val.obj)
     (hz : z ⋙ 𝒳.val.val.p = Over.map W.hom)
@@ -218,3 +220,4 @@ theorem factorsThrough_curvesCM1OpenSubstack_over_field_iff
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -63,13 +63,15 @@ modification and the centre are morphisms *out of* the new objects.
 * [Stacks Project, Tag 000R](https://stacks.math.columbia.edu/tag/000R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The centre of the model square is the spectrum of the quotient -/
 
@@ -84,16 +86,16 @@ public theorem nonempty_overIso_centerIdealSheaf_subschemeι (A : Type u) [CommR
     (f₁ f₂ : A) :
     Nonempty (Over.mk (Stacks.AlmostBlowUp.centerIdealSheaf A f₁ f₂).subschemeι ≅
       Over.mk (Stacks.AlmostBlowUp.centerToBase A f₁ f₂)) := by
-  let : IsClosedImmersion (Stacks.AlmostBlowUp.centerToBase A f₁ f₂) :=
-    IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
+  let : AlgebraicGeometry.IsClosedImmersion (Stacks.AlmostBlowUp.centerToBase A f₁ f₂) :=
+    AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
   have hker : (Stacks.AlmostBlowUp.centerToBase A f₁ f₂).ker =
       (Stacks.AlmostBlowUp.centerIdealSheaf A f₁ f₂).subschemeι.ker :=
     (ker_Spec_map_quotient_mk (Stacks.AlmostBlowUp.centerIdeal A f₁ f₂)).trans
-      (Scheme.IdealSheafData.ker_subschemeι _).symm
-  have hiso := IsClosedImmersion.isIso_lift (Stacks.AlmostBlowUp.centerToBase A f₁ f₂)
+      (AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι _).symm
+  have hiso := AlgebraicGeometry.IsClosedImmersion.isIso_lift (Stacks.AlmostBlowUp.centerToBase A f₁ f₂)
     (Stacks.AlmostBlowUp.centerIdealSheaf A f₁ f₂).subschemeι hker
-  exact ⟨Over.isoMk (asIso (IsClosedImmersion.lift _ _ hker.le))
-    (IsClosedImmersion.lift_fac _ _ hker.le)⟩
+  exact ⟨Over.isoMk (asIso (AlgebraicGeometry.IsClosedImmersion.lift _ _ hker.le))
+    (AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ hker.le)⟩
 
 /-! ### The square of Example 0EVH over an arbitrary affine scheme -/
 
@@ -104,15 +106,15 @@ Example 0EVH.
 
 The square is the base change of the model square of Stacks 0EVH along the canonical isomorphism
 `X ≅ Spec Γ(X, ⊤)`. -/
-public theorem exists_isTwoGeneratorAlmostBlowUpSquare_of_isAffine (XS : Scheme.{u})
-    [IsAffine XS] (f₁ f₂ : Γ(XS, ⊤)) :
-    ∃ (YS : Scheme.{u}) (bY : YS ⟶ XS) (J : XS.IdealSheafData),
+public theorem exists_isTwoGeneratorAlmostBlowUpSquare_of_isAffine (XS : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsAffine XS] (f₁ f₂ : Γ(XS, ⊤)) :
+    ∃ (YS : AlgebraicGeometry.Scheme.{u}) (bY : YS ⟶ XS) (J : XS.IdealSheafData),
       IsAlmostBlowUpSquare J bY ∧
       IsTwoGeneratorAlmostBlowUpModel bY J.subschemeι ∧
-      J.ideal ⟨⊤, isAffineOpen_top XS⟩ = Ideal.span {f₁, f₂} := by
+      J.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top XS⟩ = Ideal.span {f₁, f₂} := by
   let := (Stacks.AlmostBlowUp.twoGeneratorSquare (Γ(XS, ⊤) : Type u) f₁ f₂).modificationGraded
   obtain ⟨eC⟩ := nonempty_overIso_centerIdealSheaf_subschemeι (Γ(XS, ⊤) : Type u) f₁ f₂
-  refine ⟨pullback XS.isoSpec.hom
+  refine ⟨Limits.pullback XS.isoSpec.hom
       (Stacks.AlmostBlowUp.modificationToBase (Γ(XS, ⊤) : Type u) f₁ f₂), pullback.fst _ _,
     (Stacks.AlmostBlowUp.centerIdealSheaf (Γ(XS, ⊤) : Type u) f₁ f₂).comap XS.isoSpec.hom,
     isAlmostBlowUpSquare_baseChange _ _ _
@@ -128,13 +130,13 @@ public theorem exists_isTwoGeneratorAlmostBlowUpSquare_of_isAffine (XS : Scheme.
   · simp only [Iso.trans_hom, asIso_hom, Functor.mapIso_hom, Over.forget_map, Category.assoc]
     rw [show eC.hom.left ≫ Stacks.AlmostBlowUp.centerToBase (Γ(XS, ⊤) : Type u) f₁ f₂ =
       (Stacks.AlmostBlowUp.centerIdealSheaf (Γ(XS, ⊤) : Type u) f₁ f₂).subschemeι from eC.hom.w,
-      ← pullback.condition, Scheme.IdealSheafData.comapIso_hom_fst_assoc]
+      ← pullback.condition, AlgebraicGeometry.Scheme.IdealSheafData.comapIso_hom_fst_assoc]
   · rw [Stacks.IdealSheaf.ideal_comap_top_of_isAffine]
     have hid : (Stacks.AlmostBlowUp.centerIdealSheaf (Γ(XS, ⊤) : Type u) f₁ f₂).ideal
-        ⟨⊤, isAffineOpen_top (Spec Γ(XS, ⊤))⟩ =
-        Ideal.map (Scheme.ΓSpecIso Γ(XS, ⊤)).inv.hom (Ideal.span {f₁, f₂}) :=
-      (Scheme.IdealSheafData.equivOfIsAffine (X := Spec Γ(XS, ⊤))).apply_symm_apply _
-    rw [hid, Scheme.isoSpec, asIso_hom, Scheme.toSpecΓ_appTop, Ideal.map_map,
+        ⟨⊤, AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec Γ(XS, ⊤))⟩ =
+        Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso Γ(XS, ⊤)).inv.hom (Ideal.span {f₁, f₂}) :=
+      (AlgebraicGeometry.Scheme.IdealSheafData.equivOfIsAffine (X := AlgebraicGeometry.Spec Γ(XS, ⊤))).apply_symm_apply _
+    rw [hid, AlgebraicGeometry.Scheme.isoSpec, asIso_hom, AlgebraicGeometry.Scheme.toSpecΓ_appTop, Ideal.map_map,
       ← CommRingCat.hom_comp, Iso.inv_hom_id, CommRingCat.hom_id, Ideal.map_id]
 
 namespace BigHOver
@@ -150,8 +152,8 @@ The underlying square is
 is Stacks 000R (5), `AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact`,
 applied to the modification and to the centre, both of which are of finite presentation. -/
 public theorem exists_isTwoGeneratorAlmostBlowUpSquare_of_isAffine
-    (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (X : BigHOver B S hS) [IsAffine ((BigHOver.toScheme B S hS).obj X)]
+    (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (X : BigHOver B S hS) [AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj X)]
     (f₁ f₂ : Γ((BigHOver.toScheme B S hS).obj X, ⊤)) :
     ∃ (Y Z₁ : BigHOver B S hS) (y : Y ⟶ X) (z₁ : Z₁ ⟶ X)
       (J : ((BigHOver.toScheme B S hS).obj X).IdealSheafData),
@@ -159,17 +161,17 @@ public theorem exists_isTwoGeneratorAlmostBlowUpSquare_of_isAffine
       Nonempty (Over.mk ((BigHOver.toScheme B S hS).map z₁) ≅ Over.mk J.subschemeι) ∧
       IsTwoGeneratorAlmostBlowUpModel ((BigHOver.toScheme B S hS).map y)
         ((BigHOver.toScheme B S hS).map z₁) ∧
-      J.ideal ⟨⊤, isAffineOpen_top _⟩ = Ideal.span {f₁, f₂} := by
-  have hsize : ((BigHOver.toScheme B S hS).obj X).size < B.cutoff := X.left.property
+      J.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ = Ideal.span {f₁, f₂} := by
+  have hsize : (AlgebraicGeometry.Scheme.size ((BigHOver.toScheme B S hS).obj X)) < B.cutoff := X.left.property
   obtain ⟨YS, bY, J, hsq, hmodel, hideal⟩ :=
     AlgebraicGeometry.exists_isTwoGeneratorAlmostBlowUpSquare_of_isAffine
       ((BigHOver.toScheme B S hS).obj X) f₁ f₂
-  have : LocallyOfFinitePresentation bY := hsq.finitePresentation.1
-  have : QuasiCompact bY := hsq.finitePresentation.2.1
-  have : LocallyOfFiniteType bY := inferInstance
-  have : LocallyOfFinitePresentation J.subschemeι := hsq.center_finitePresentation.1
-  have : QuasiCompact J.subschemeι := hsq.center_finitePresentation.2.1
-  have : LocallyOfFiniteType J.subschemeι := inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation bY := hsq.finitePresentation.1
+  have : AlgebraicGeometry.QuasiCompact bY := hsq.finitePresentation.2.1
+  have : AlgebraicGeometry.LocallyOfFiniteType bY := inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation J.subschemeι := hsq.center_finitePresentation.1
+  have : AlgebraicGeometry.QuasiCompact J.subschemeι := hsq.center_finitePresentation.2.1
+  have : AlgebraicGeometry.LocallyOfFiniteType J.subschemeι := inferInstance
   have hY : B.Contains YS :=
     Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact bY hsize
   have hZ : B.Contains J.subscheme :=
@@ -184,3 +186,4 @@ end BigHOver
 end AlgebraicGeometry
 
 end
+end Stacks

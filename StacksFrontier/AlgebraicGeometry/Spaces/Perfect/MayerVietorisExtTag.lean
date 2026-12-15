@@ -76,24 +76,26 @@ Exactly one declaration of the library carries the tag: the carrier here.
 * [Stacks Project, Tag 03DJ](https://stacks.math.columbia.edu/tag/03DJ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_etaleModuleLowerShriek
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
 section Data
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {W : AlgebraicSpaces B S hS} {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {Uo : Subfunctor W.obj} {fV : V ⟶ W.obj}
   (hsq : IsElementaryDistinguishedSquare B S hS W.property Uo fV)
@@ -187,7 +189,7 @@ section LowerShriek
 attribute [local instance] smallEtaleRingedSite_hasSheafify_addCommGrpCat
   smallEtaleRingedSite_wEqualsLocallyBijective_addCommGrpCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {W : AlgebraicSpaces B S hS} {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {Uo : Subfunctor W.obj} {fV : V ⟶ W.obj}
   (hsq : IsElementaryDistinguishedSquare B S hS W.property Uo fV)
@@ -313,7 +315,7 @@ theorem mayerVietoris_derivedHom_longExactSequence_of_eds_lowerShriek
             (isEtale_edsInterHom B S hS hsq)).mapDerivedCategory.obj E))⟦(1 : ℤ)⟧,
       Triangle.mk
           (biprod.lift
-            ((Functor.mapDerivedCategoryComp (etaleModulePullback.{u, u} B S hS
+            ((CategoryTheory.Functor.mapDerivedCategoryComp (etaleModulePullback.{u, u} B S hS
                   (edsInterHom B S hS hsq) (isEtale_edsInterHom B S hS hsq))
                       (etaleModuleLowerShriek B S hS (edsInterHom B S hS hsq)
                         (isEtale_edsInterHom B S hS hsq))).inv.app E ≫
@@ -323,11 +325,11 @@ theorem mayerVietoris_derivedHom_longExactSequence_of_eds_lowerShriek
                       (isEtale_edsOpenHom B S hS hsq))
                           (etaleModuleLowerShriekAdjunction B S hS (edsInterHom B S hS hsq)
                             (isEtale_edsInterHom B S hS hsq)))).app E ≫
-              (Functor.mapDerivedCategoryComp (etaleModulePullback.{u, u} B S hS
+              (CategoryTheory.Functor.mapDerivedCategoryComp (etaleModulePullback.{u, u} B S hS
                 (edsOpenHom B S hS hsq) (isEtale_edsOpenHom B S hS hsq))
                     (etaleModuleLowerShriek B S hS (edsOpenHom B S hS hsq)
                       (isEtale_edsOpenHom B S hS hsq))).hom.app E)
-            (-((Functor.mapDerivedCategoryComp (etaleModulePullback.{u, u} B S hS
+            (-((CategoryTheory.Functor.mapDerivedCategoryComp (etaleModulePullback.{u, u} B S hS
                   (edsInterHom B S hS hsq) (isEtale_edsInterHom B S hS hsq))
                       (etaleModuleLowerShriek B S hS (edsInterHom B S hS hsq)
                         (isEtale_edsInterHom B S hS hsq))).inv.app E ≫
@@ -337,12 +339,12 @@ theorem mayerVietoris_derivedHom_longExactSequence_of_eds_lowerShriek
                       (isEtale_edsEtaleHom B S hS hsq))
                           (etaleModuleLowerShriekAdjunction B S hS (edsInterHom B S hS hsq)
                             (isEtale_edsInterHom B S hS hsq)))).app E ≫
-              (Functor.mapDerivedCategoryComp (etaleModulePullback.{u, u} B S hS
+              (CategoryTheory.Functor.mapDerivedCategoryComp (etaleModulePullback.{u, u} B S hS
                 (edsEtaleHom B S hS hsq) (isEtale_edsEtaleHom B S hS hsq))
                     (etaleModuleLowerShriek B S hS (edsEtaleHom B S hS hsq)
                       (isEtale_edsEtaleHom B S hS hsq))).hom.app E)))
           (biprod.desc
-            ((Functor.mapDerivedCategoryComp (etaleModulePullback.{u, u} B S hS
+            ((CategoryTheory.Functor.mapDerivedCategoryComp (etaleModulePullback.{u, u} B S hS
                   (edsOpenHom B S hS hsq) (isEtale_edsOpenHom B S hS hsq))
                       (etaleModuleLowerShriek B S hS (edsOpenHom B S hS hsq)
                         (isEtale_edsOpenHom B S hS hsq))).inv.app E ≫
@@ -350,7 +352,7 @@ theorem mayerVietoris_derivedHom_longExactSequence_of_eds_lowerShriek
                   (etaleModuleLowerShriekAdjunction B S hS (edsOpenHom B S hS hsq)
                     (isEtale_edsOpenHom B S hS hsq)).counit).app E ≫
               (Functor.mapDerivedCategoryIdIso _).hom.app E)
-            ((Functor.mapDerivedCategoryComp (etaleModulePullback.{u, u} B S hS
+            ((CategoryTheory.Functor.mapDerivedCategoryComp (etaleModulePullback.{u, u} B S hS
                   (edsEtaleHom B S hS hsq) (isEtale_edsEtaleHom B S hS hsq))
                       (etaleModuleLowerShriek B S hS (edsEtaleHom B S hS hsq)
                         (isEtale_edsEtaleHom B S hS hsq))).inv.app E ≫
@@ -376,10 +378,10 @@ theorem mayerVietoris_derivedHom_longExactSequence_of_eds_lowerShriek
           ((etaleModulePullback.{u, u} B S hS (edsInterHom B S hS hsq)
               (isEtale_edsInterHom B S hS hsq)).mapDerivedCategory.obj F)⟦n⟧)),
         edsDerivedHomBoundary B S hS hsq E F δ n z =
-          δ ≫ (((etaleModuleLowerShriekAdjunction B S hS (edsInterHom B S hS hsq)
-                  (isEtale_edsInterHom B S hS hsq)).shiftedHomMapDerivedCategoryEquiv
+          δ ≫ (((CategoryTheory.Adjunction.shiftedHomMapDerivedCategoryEquiv (etaleModuleLowerShriekAdjunction B S hS (edsInterHom B S hS hsq)
+                  (isEtale_edsInterHom B S hS hsq))
                 ((etaleModulePullback.{u, u} B S hS (edsInterHom B S hS hsq)
-                  (isEtale_edsInterHom B S hS hsq)).mapDerivedCategory.obj E) F n).symm
+                  (isEtale_edsInterHom B S hS hsq)).mapDerivedCategory.obj E) F n)).symm
               z)⟦(1 : ℤ)⟧' ≫
             (shiftFunctorAdd' (DerivedCategory (Modules.{u, u} B S hS W.obj W.property))
               n 1 (n + 1) rfl).inv.app F) ∧
@@ -422,7 +424,7 @@ theorem mayerVietoris_derivedHom_longExactSequence_of_eds_lowerShriek
     fun n x => edsDerivedHomRestrictionEtale_map B S hS hsq E F n x,
     fun n z => edsDerivedHomBoundary_apply B S hS hsq E F δ n z,
     fun n => ?_⟩
-  refine mayerVietoris_shiftedHom_longExactSequence_restrictions _ _ _ _ _ ?_ ?_ E F δ hδ n
+  refine CategoryTheory.mayerVietoris_shiftedHom_longExactSequence_restrictions _ _ _ _ _ ?_ ?_ E F δ hδ n
   exacts [edsShriekOpenComparison_comp_counit B S hS hsq _ _,
     edsShriekEtaleComparison_comp_counit B S hS hsq _ _]
 
@@ -431,3 +433,4 @@ end LowerShriek
 end AlgebraicGeometry.Space
 
 end
+end Stacks

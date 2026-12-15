@@ -46,13 +46,15 @@ formula is proved by the splitting principle
 * [Stacks Project, Tag 0ERY](https://stacks.math.columbia.edu/tag/0ERY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open PrivateChern
 
@@ -140,3 +142,4 @@ theorem chernCapGraded_tensorObj_of_isInvertibleModule
 end AlgebraicGeometry.Space
 
 end
+end Stacks

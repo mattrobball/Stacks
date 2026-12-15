@@ -33,6 +33,7 @@ public import StacksFrontier.RingTheory.Depth.AlgebraMap
 public import StacksFrontier.RingTheory.CohenMacaulay.Support
 public import StacksFrontier.RingTheory.FormalFibres.Examples.GeometricallyReduced
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -77,7 +78,7 @@ section
 
 @[expose] public section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v w x
 
@@ -702,3 +703,4 @@ end
 end
 
 end
+end Stacks

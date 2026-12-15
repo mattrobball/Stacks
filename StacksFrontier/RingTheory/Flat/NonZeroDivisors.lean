@@ -13,6 +13,7 @@ multiplication by it regular on `B`. This is the algebra-level reading of Mathli
 
 @[expose] public section
 
+namespace Stacks
 open scoped nonZeroDivisors
 
 /-- A flat algebra carries the nonzerodivisors of the base ring to nonzerodivisors. -/
@@ -28,3 +29,4 @@ theorem algebraMap_mem_nonZeroDivisors_of_flat {A B : Type*} [CommRing A] [CommR
   rw [mem_nonZeroDivisors_iff_right]
   intro b hb
   exact hreg (by simpa [Algebra.smul_def, mul_comm] using hb)
+end Stacks

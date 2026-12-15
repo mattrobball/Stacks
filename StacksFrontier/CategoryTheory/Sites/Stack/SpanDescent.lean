@@ -38,19 +38,21 @@ through a transport of its restrictions and of their canonical comparisons.
 * [Stacks Project, Tag 02ZI](https://stacks.math.columbia.edu/tag/02ZI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w v₁ u₁ v₂ u₂
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒮 : Type u₂} [Category.{v₂} 𝒮] {p : 𝒮 ⥤ 𝒞}
 
 /-- In a category fibred in groupoids every morphism lying over `f` is a restriction of its
 target along `f`, every morphism being strongly cartesian. -/
-noncomputable abbrev Restriction.ofIsHomLift (hp : p.IsFiberedInGroupoids) {V U : 𝒞} {f : V ⟶ U}
+noncomputable abbrev Restriction.ofIsHomLift (hp : (Functor.IsFiberedInGroupoids p)) {V U : 𝒞} {f : V ⟶ U}
     {a x : 𝒮} (ha : p.obj a = V) (hx : p.obj x = U) (φ : a ⟶ x) (hφ : p.IsHomLift f φ) :
     Restriction p f x hx where
   pt := a
@@ -156,7 +158,7 @@ theorem DescentDatum.exists_span_cocycle [p.IsFibered]
 /-- **A cocone on the spans of a descent datum makes it effective.** If `χ i : x i ⟶ x₀` lie over
 `f i` and agree on the spans of `D`, then `D` is effective: the restriction of `x₀` along `f i` is
 `χ i` itself, read as a restriction, and the comparison with `x i` is the identity. -/
-theorem DescentDatum.isEffective_of_cocone (hp : p.IsFiberedInGroupoids)
+theorem DescentDatum.isEffective_of_cocone (hp : (Functor.IsFiberedInGroupoids p))
     (D : DescentDatum p V f Vij pr₁ pr₂ hVij Vijk s₁₂ s₂₃ hVijk q₁ q₂ q₃ hq₁ hq₂ hq₃)
     (x₀ : 𝒮) (hx₀ : p.obj x₀ = U) (χ : ∀ i, D.x i ⟶ x₀) (hχ : ∀ i, p.IsHomLift (f i) (χ i))
     (hcone : ∀ i j, (D.xrij i j).hom ≫ χ i = (D.φ i j ≫ (D.xrji i j).hom) ≫ χ j) :
@@ -195,7 +197,7 @@ the double overlap are `a i j` and `b i j`, with the common source `e i j`, and 
 overlap are three composites with the common source `t`. Effectivity of that datum gives the
 cocone. -/
 theorem IsStackInGroupoids.exists_cocone {J : GrothendieckTopology 𝒞}
-    (hp : p.IsStackInGroupoids.{w} J) {U : 𝒞} {I : Type w} (V : I → 𝒞) (f : ∀ i, V i ⟶ U)
+    (hp : (IsStackInGroupoids.{w} p J)) {U : 𝒞} {I : Type w} (V : I → 𝒞) (f : ∀ i, V i ⟶ U)
     (hf : Sieve.ofArrows V f ∈ J U)
     (Vij : I → I → 𝒞) (pr₁ : ∀ i j, Vij i j ⟶ V i) (pr₂ : ∀ i j, Vij i j ⟶ V j)
     (hVij : ∀ i j, IsPullback (pr₁ i j) (pr₂ i j) (f i) (f j))
@@ -277,7 +279,7 @@ The morphisms `b i` factor through a restriction of `y` along `q`, and the facto
 glued to a morphism of the fibre over `U` by the sheaf condition for `Isom`; the gluing family is
 the family of identities of the `t i`. -/
 theorem IsStackInGroupoids.exists_hom_of_cocone {J : GrothendieckTopology 𝒞}
-    (hp : p.IsStackInGroupoids.{w} J) {U : 𝒞} {I : Type w} (V : I → 𝒞) (f : ∀ i, V i ⟶ U)
+    (hp : (IsStackInGroupoids.{w} p J)) {U : 𝒞} {I : Type w} (V : I → 𝒞) (f : ∀ i, V i ⟶ U)
     (hf : Sieve.ofArrows V f ∈ J U)
     (Vij : I → I → 𝒞) (pr₁ : ∀ i j, Vij i j ⟶ V i) (pr₂ : ∀ i j, Vij i j ⟶ V j)
     (hVij : ∀ i j, IsPullback (pr₁ i j) (pr₂ i j) (f i) (f j))
@@ -303,7 +305,7 @@ theorem IsStackInGroupoids.exists_hom_of_cocone {J : GrothendieckTopology 𝒞}
     have := hc i j; have := hc' i j; have := hβ i; have := hβ j
     have h₂ : p.IsHomLift (pr₁ i j ≫ f i) (c' i j ≫ β j) := by
       rw [(hVij i j).w]; infer_instance
-    refine IsStronglyCartesian.ext p q r.hom (pr₁ i j ≫ f i) ?_
+    refine Functor.IsStronglyCartesian.ext p q r.hom (pr₁ i j ≫ f i) ?_
     rw [Category.assoc, Category.assoc, hβfac, hβfac, hcb]
   have hl₁ : ∀ i j, p.IsHomLift (pr₁ i j ≫ f i) (c i j ≫ a i) := fun i j => by
     have := hc i j; have := ha i; infer_instance
@@ -333,7 +335,7 @@ section FullSubcategory
 variable (P : ObjectProperty 𝒮)
 
 /-- A restriction in a full subcategory, read in the ambient category. -/
-noncomputable abbrev Restriction.toAmbient (hp : p.IsFiberedInGroupoids) {V U : 𝒞} {f : V ⟶ U}
+noncomputable abbrev Restriction.toAmbient (hp : (Functor.IsFiberedInGroupoids p)) {V U : 𝒞} {f : V ⟶ U}
     {x : P.FullSubcategory} {hx : (P.ι ⋙ p).obj x = U} (r : Restriction (P.ι ⋙ p) f x hx) :
     Restriction p f x.obj hx :=
   Restriction.ofIsHomLift hp r.hpt hx r.hom.hom
@@ -341,8 +343,8 @@ noncomputable abbrev Restriction.toAmbient (hp : p.IsFiberedInGroupoids) {V U : 
 
 /-- The canonical comparison of two restrictions in a full subcategory is the canonical
 comparison of the two restrictions read in the ambient category. -/
-theorem Restriction.compTo_toAmbient_hom (hp : p.IsFiberedInGroupoids)
-    (hP : (P.ι ⋙ p).IsFiberedInGroupoids) {W V U : 𝒞} (g : W ⟶ V) (f : V ⟶ U)
+theorem Restriction.compTo_toAmbient_hom (hp : (Functor.IsFiberedInGroupoids p))
+    (hP : (Functor.IsFiberedInGroupoids (P.ι ⋙ p))) {W V U : 𝒞} (g : W ⟶ V) (f : V ⟶ U)
     {h : W ⟶ U} (hh : h = g ≫ f) {x : P.FullSubcategory} {hx : (P.ι ⋙ p).obj x = U}
     (xr : Restriction (P.ι ⋙ p) f x hx) (xrW : Restriction (P.ι ⋙ p) h x hx) :
     (Restriction.compTo (P.ι ⋙ p) g f hh xr xrW).hom =
@@ -361,11 +363,11 @@ members of a covering family from objects with `P`. Then `P.ι ⋙ p` is a stack
 This is the covering-family form of Stacks 04TU: condition (1) is the fibred-in-groupoids
 hypothesis, condition (2) holds because the subcategory is full, and condition (3) is `hloc`. -/
 theorem IsStackInGroupoids.ι_comp {J : GrothendieckTopology 𝒞}
-    (hp : p.IsStackInGroupoids.{w} J) (hP : (P.ι ⋙ p).IsFiberedInGroupoids)
+    (hp : (IsStackInGroupoids.{w} p J)) (hP : (Functor.IsFiberedInGroupoids (P.ι ⋙ p)))
     (hloc : ∀ {U : 𝒞} {I : Type w} (V : I → 𝒞) (f : ∀ i, V i ⟶ U),
       Sieve.ofArrows V f ∈ J U → ∀ (x₀ : 𝒮), p.obj x₀ = U → ∀ (x : I → 𝒮)
         (χ : ∀ i, x i ⟶ x₀), (∀ i, p.IsHomLift (f i) (χ i)) → (∀ i, P (x i)) → P x₀) :
-    (P.ι ⋙ p).IsStackInGroupoids.{w} J where
+    (IsStackInGroupoids.{w} (P.ι ⋙ p) J) where
   isFiberedInGroupoids := hP
   isom_isSheaf := by
     have hfib := hp.isFiberedInGroupoids
@@ -426,3 +428,4 @@ end FullSubcategory
 end CategoryTheory.Functor
 
 end
+end Stacks

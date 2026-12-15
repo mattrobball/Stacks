@@ -44,7 +44,7 @@ graded piece survives.
 open CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace
 open Stacks.Cohomology.RightDerivedBoundary
 open Stacks.SheafOfModules.Tensor (ringSheaf)
-open StacksDraft.StupidTruncation
+open _root_.Stacks.StacksDraft.StupidTruncation
 
 universe u
 

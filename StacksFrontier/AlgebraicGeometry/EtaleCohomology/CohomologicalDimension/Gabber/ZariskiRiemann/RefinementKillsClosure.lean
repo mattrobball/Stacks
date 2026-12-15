@@ -47,10 +47,11 @@ Travaux de Gabber, Exposé XVIII-A, Corollary 1.2 (last remark of §2):
 * SGA 4, Exposé VI, 8.7.4
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 universe u
 
@@ -115,7 +116,7 @@ preserves coproducts, being a left adjoint. -/
 theorem sigmaDesc {J : Type (u + 1)} {K : J → Sheaf M.Y.smallEtaleTopology AddCommGrpCat.{u + 1}}
     [HasCoproduct K]
     {ε : ∀ j, K j ⟶ ((etaleAbelianDirectImage.{u, 0} M.j).rightDerived q).obj F}
-    (h : ∀ j, φ.Kills F q (ε j)) : φ.Kills F q (Sigma.desc ε) := by
+    (h : ∀ j, φ.Kills F q (ε j)) : φ.Kills F q (Limits.Sigma.desc ε) := by
   rw [Refinement.Kills]
   have hc := isColimitOfPreserves (etaleAbelianInverseImage.{u, 0} φ.π)
     (coproductIsCoproduct K)
@@ -192,7 +193,7 @@ theorem exists_refinement_kills_image_sigmaDesc (hstab : KillsStableUnderRefinem
     {K : J → Sheaf M.Y.smallEtaleTopology AddCommGrpCat.{u + 1}} [HasCoproduct K]
     (ε : ∀ j, K j ⟶ ((etaleAbelianDirectImage.{u, 0} M.j).rightDerived q).obj F)
     (hkill : ∀ j, ∃ (M' : ProperModel B) (φ : Refinement M' M), φ.Kills F q (ε j)) :
-    ∃ (M' : ProperModel B) (φ : Refinement M' M), φ.Kills F q (image.ι (Sigma.desc ε)) := by
+    ∃ (M' : ProperModel B) (φ : Refinement M' M), φ.Kills F q (image.ι (Limits.Sigma.desc ε)) := by
   obtain ⟨M', φ, hφ⟩ := exists_refinement_forall_kills F q hstab hcof M ε hkill
   exact ⟨M', φ, Refinement.Kills.image_ι (Refinement.Kills.sigmaDesc hφ)⟩
 
@@ -201,3 +202,4 @@ end ProperModel
 end AlgebraicGeometry.Scheme.ZariskiRiemann
 
 end
+end Stacks

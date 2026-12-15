@@ -34,6 +34,6 @@ add_to_stacks 09VQ "(2) `I^v_U` has the initial object `(u U, η_U)`"
 add_to_stacks 09VQ "(3) `{}^u_V I` has the final object `(v V, ε_V)`"
   CategoryTheory.mkTerminalOfRightAdjoint
 add_to_stacks 09VQ "(4) `{}_p u = v^p`"
-  CategoryTheory.Functor.ranIsoRestrictionOfAdjunction
+  Stacks.CategoryTheory.Functor.ranIsoRestrictionOfAdjunction
 add_to_stacks 09VQ "(5) `u^p = v_p`"
-  CategoryTheory.Functor.restrictionIsoLanOfAdjunction
+  Stacks.CategoryTheory.Functor.restrictionIsoLanOfAdjunction

@@ -86,9 +86,10 @@ Hausdorff argument used in the completion case.
 * [Stacks Project, Tag 0AGV](https://stacks.math.columbia.edu/tag/0AGV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -542,3 +543,4 @@ public theorem hasFlatAlgebraLift_of_hasFlatAlgebraLift_henselization
 end Deformation
 
 end
+end Stacks

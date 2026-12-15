@@ -76,7 +76,7 @@ theorem Γgerm_mem_maximalSmul_of_mem_vanishingSections (k : Type u) [CommRing k
     (Stacks.NonvanishingPullback.preimage_nonvanishingLocus_pullbackGlobalSections I.subschemeι
       (tensorPowModule X L n) ((v : Stacks.Bertini.globalSections k f (tensorPowModule X L n)) :
         Γ(tensorPowModule X L n, ⊤))) z).mp hmem
-  have h0 : pullbackGlobalSections I.subschemeι (tensorPowModule X L n)
+  have h0 : AlgebraicGeometry.pullbackGlobalSections I.subschemeι (tensorPowModule X L n)
       ((v : Stacks.Bertini.globalSections k f (tensorPowModule X L n)) :
         Γ(tensorPowModule X L n, ⊤)) = 0 := v.property
   rw [h0, nonvanishingLocus_zero] at hpb
@@ -87,9 +87,9 @@ at `x` of the members of `V_n` span a submodule containing `𝔪_x ℒ^{⊗ n}_x
 theorem maximalSmul_le_span_of_isFinGen (k : Type u) [CommRing k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) (I : X.IdealSheafData) (L : X.Modules)
     [IsInvertibleModule X L] (n : ℤ) (x : X)
-    (hI : IdealSheafData.stalk I x = IsLocalRing.maximalIdeal (X.presheaf.stalk x))
+    (hI : AlgebraicGeometry.IdealSheafData.stalk I x = IsLocalRing.maximalIdeal (X.presheaf.stalk x))
     (hgen : Stacks.AmpleEventualGeneration.IsFinGen
-      (Stacks.Algebraization.idealPowerMultiple I 1 (tensorPowModule X L n)).asModules) :
+      (AlgebraicGeometry.SheafOfModules.Submodule.asModules (Stacks.Algebraization.idealPowerMultiple I 1 (tensorPowModule X L n)))) :
     Stacks.ModuleStalk.maximalSmul (tensorPowModule X L n) x ≤
       Submodule.span (X.presheaf.stalk x)
         (Set.range fun v : vanishingSections k f I L n =>
@@ -107,20 +107,20 @@ theorem maximalSmul_le_span_of_isFinGen (k : Type u) [CommRing k] {X : Scheme.{u
   have hPS : ∀ (U : X.Opens) (hxU : x ∈ U) (s : Γ(F, U)), s ∈ P.toSubmodule.obj (op U) →
       (F.presheaf.germ U x hxU).hom s ∈ S := by
     intro U hxU s hs
-    have hg : (P.asModules.presheaf.germ U x hxU).hom ⟨s, hs⟩ ∈
-        S.comap (Stacks.ModuleStalk.map P.ιModules x) := by
+    have hg : ((AlgebraicGeometry.SheafOfModules.Submodule.asModules P).presheaf.germ U x hxU).hom ⟨s, hs⟩ ∈
+        S.comap (Stacks.ModuleStalk.map (AlgebraicGeometry.SheafOfModules.Submodule.ιModules P) x) := by
       refine mem_of_mem_span_ringStalk _ ?_ ((hspan x (Opens.mem_top x)).ge Submodule.mem_top)
       rintro - ⟨j, rfl⟩
       rw [SetLike.mem_coe, Submodule.mem_comap, Stacks.ModuleStalk.map_apply,
         Stacks.ModuleStalk.mapFun_Γgerm]
       exact Submodule.subset_span ⟨⟨_, restrictionMap_app_ιModules_eq_zero I F (t j)⟩, rfl⟩
     rw [Submodule.mem_comap, Stacks.ModuleStalk.map_apply,
-      Stacks.ModuleStalk.mapFun_germ P.ιModules x U hxU ⟨s, hs⟩] at hg
+      Stacks.ModuleStalk.mapFun_germ (AlgebraicGeometry.SheafOfModules.Submodule.ιModules P) x U hxU ⟨s, hs⟩] at hg
     exact hg
   obtain ⟨_, ⟨U₀, hU₀, rfl⟩, hxU₀, -⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
   have hcolon : IsLocalRing.maximalIdeal (X.presheaf.stalk x) ≤ S.colon Set.univ := by
-    rw [← hI, IdealSheafData.stalk_eq_map_germ I x ⟨U₀, hU₀⟩ hxU₀, Ideal.map_le_iff_le_comap]
+    rw [← hI, AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ I x ⟨U₀, hU₀⟩ hxU₀, Ideal.map_le_iff_le_comap]
     intro b hb
     rw [Ideal.mem_comap, Submodule.mem_colon]
     intro w _
@@ -150,7 +150,7 @@ for all `n ≫ 0`**, when `X` is proper over a field, `ℒ` is ample and `I_x = 
 theorem exists_bound_span_germ_vanishingSections_eq_maximalSmul (k : Type u) [Field k]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] (L : X.Modules) [IsInvertibleModule X L]
     (hL : IsAmple X L) (I : X.IdealSheafData) (x : X)
-    (hI : IdealSheafData.stalk I x = IsLocalRing.maximalIdeal (X.presheaf.stalk x)) :
+    (hI : AlgebraicGeometry.IdealSheafData.stalk I x = IsLocalRing.maximalIdeal (X.presheaf.stalk x)) :
     ∃ n₀ : ℤ, ∀ n : ℤ, n₀ ≤ n →
       Submodule.span (X.presheaf.stalk x)
         (Set.range fun v : vanishingSections k f I L n =>
@@ -165,7 +165,7 @@ theorem exists_bound_span_germ_vanishingSections_eq_maximalSmul (k : Type u) [Fi
   rw [Submodule.span_le]
   rintro - ⟨v, rfl⟩
   exact Γgerm_mem_maximalSmul_of_mem_vanishingSections k f I L n x
-    ((IdealSheafData.stalk_le_maximalIdeal_iff_mem_support I x).mp hI.le) v
+    ((AlgebraicGeometry.IdealSheafData.stalk_le_maximalIdeal_iff_mem_support I x).mp hI.le) v
 
 end OverField
 

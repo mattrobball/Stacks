@@ -34,11 +34,13 @@ algebraic stack is smooth and must be recognised as flat and locally of finite p
 * [Stacks Project, Tag 04TA](https://stacks.math.columbia.edu/tag/04TA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -46,7 +48,7 @@ universe u
 square of étale scheme charts the underlying scheme morphism is smooth, hence flat. -/
 @[stacks 04TA]
 theorem isFlat_of_isSmooth
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : X ⟶ Y) (hf : IsSmooth B S hS f) :
     IsFlat B S hS f := by
@@ -57,3 +59,4 @@ theorem isFlat_of_isSmooth
 end AlgebraicGeometry.Space
 
 end
+end Stacks

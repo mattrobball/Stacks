@@ -59,15 +59,17 @@ how `AlgebraicGeometry.Space.sectionSpace` is identified with an elementwise des
 * [Stacks Project, Tag 05YD](https://stacks.math.columbia.edu/tag/05YD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.OverShriek
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite CategoryTheory.OverShriek
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {U : Scheme.{u}} {hU : B.Contains U}
+variable {B : BigFppfSite.{u}} {U : AlgebraicGeometry.Scheme.{u}} {hU : B.Contains U}
 
 /-! ### The morphism of subfunctors attached to a morphism over `h_Z` -/
 
@@ -139,7 +141,7 @@ namespace SectionFibre
 
 variable {Z : BigFppfOver B U hU} {W W' : (BigFppfOver B U hU)ᵒᵖ ⥤ Type u}
   {w : W ⟶ yoneda.obj Z} {w' : W' ⟶ yoneda.obj Z} (p : W' ⟶ W) (hp : p ≫ w = w')
-  {A : Scheme.{u}} {hA : B.Contains A} (a : B.obj hA ⟶ B.obj hU)
+  {A : AlgebraicGeometry.Scheme.{u}} {hA : B.Contains A} (a : B.obj hA ⟶ B.obj hU)
 
 variable (Z) in
 /-- The base change `Z_T = Z ×_U T` of `Z` along `a : T ⟶ U`, an object of the big fppf site of
@@ -397,7 +399,7 @@ end SectionFibre
 
 section Relocalize
 
-variable {A : Scheme.{u}} {hA : B.Contains A} (a : B.obj hA ⟶ B.obj hU)
+variable {A : AlgebraicGeometry.Scheme.{u}} {hA : B.Contains A} (a : B.obj hA ⟶ B.obj hU)
   {F : (BigFppfOver B A hA)ᵒᵖ ⥤ Type u}
 
 /-- `toYonedaId` is the map to the terminal presheaf followed by the identification of the latter
@@ -412,14 +414,14 @@ If an algebraic space over `T` is étale over `T`, its lower-shriek extension al
 étale over the representable presheaf of `a`. -/
 theorem isEtale_relocalizeToYoneda_of_isEtale (hF : IsAlgebraicSpace B A hA F)
     (h : IsEtale B A hA (terminal.from F)) :
-    IsEtale B U hU (OverShriek.relocalizeToYoneda a F) := by
+    IsEtale B U hU (relocalizeToYoneda a F) := by
   have htoId : IsEtale B A hA (toYonedaId B A hA F) := by
     rw [toYonedaId_eq_terminal_from_comp]
     exact isEtale_comp B A hA h (isEtale_of_isIso B A hA _)
   refine (isEtale_iff_holdsOnEveryEtaleChart B U hU
     (isAlgebraicSpace_viewOver B A U hA hU a F hF) (isAlgebraicSpace_yoneda B U hU _) _).2 ?_
   refine (holdsOnEveryEtaleChart_relocalizeToYoneda_iff B A U hA hU a
-    (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) F).2 ?_
+    (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) F).2 ?_
   exact (isEtale_iff_holdsOnEveryEtaleChart B A hA hF (isAlgebraicSpace_yoneda B A hA _) _).1
     htoId
 
@@ -427,14 +429,14 @@ theorem isEtale_relocalizeToYoneda_of_isEtale (hF : IsAlgebraicSpace B A hA F)
 image.** -/
 theorem isSurjective_relocalizeToYoneda_of_isSurjective
     (h : IsSurjective B A hA (terminal.from F)) :
-    IsSurjective B U hU (OverShriek.relocalizeToYoneda a F) := by
+    IsSurjective B U hU (relocalizeToYoneda a F) := by
   have htoId : IsSurjective B A hA (toYonedaId B A hA F) := by
     rw [toYonedaId_eq_terminal_from_comp]
     exact isSurjective_comp B A hA h (isSurjective_of_isIso B A hA _)
   have := isIso_relocalizeToYoneda_yonedaId B A U hA hU a
   have h₄ := isSurjective_comp B U hU (isSurjective_relocalize B A hA U hU a _ htoId)
     (isSurjective_of_isIso B U hU
-      (OverShriek.relocalizeToYoneda a (yoneda.obj (Over.mk (𝟙 (B.obj hA))))))
+      (relocalizeToYoneda a (yoneda.obj (Over.mk (𝟙 (B.obj hA))))))
   rwa [relocalizeToYoneda_eq_map_toYonedaId B A U hA hU a F] at h₄
 
 end Relocalize
@@ -474,7 +476,7 @@ theorem sectionSubfunctorMap_fibre
     (hpS : (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.Surjective.{u})
       (BigFppfOver.toScheme B U hU)).presheaf p)
     (T : BigFppfOver B U hU) (ξ : yoneda.obj T ⟶ (sectionSubfunctor Z W w).toFunctor) :
-    IsAlgebraicSpace B U hU (pullback ξ (sectionSubfunctorMap p hp)) ∧
+    IsAlgebraicSpace B U hU (Limits.pullback ξ (sectionSubfunctorMap p hp)) ∧
       IsEtale B U hU (pullback.fst ξ (sectionSubfunctorMap p hp)) ∧
       IsSurjective B U hU (pullback.fst ξ (sectionSubfunctorMap p hp)) := by
   let a : B.obj T.left.property ⟶ B.obj hU := T.hom
@@ -510,13 +512,13 @@ theorem sectionSubfunctorMap_fibre
   have hProjE : IsEtale B T.left.obj T.left.property (SectionFibre.proj p a σ) :=
     isEtale_of_presheaf_etale B T.left.obj T.left.property (presheaf_of_isPullback B T.left.obj
         T.left.property
-      htot (OverShriek.relative_relocalizeRestrict_map a
+      htot (relative_relocalizeRestrict_map a
         (inverseImage_restrictReindexSnd B T.left.obj U T.left.property hU a
           (@_root_.AlgebraicGeometry.Etale.{u})) hpE))
   have hProjS : IsSurjective B T.left.obj T.left.property (SectionFibre.proj p a σ) :=
     isSurjective_of_presheafSurjective B T.left.obj T.left.property _ (presheaf_of_isPullback B
         T.left.obj
-      T.left.property htot (OverShriek.relative_relocalizeRestrict_map a
+      T.left.property htot (relative_relocalizeRestrict_map a
         (inverseImage_restrictReindexSnd B T.left.obj U T.left.property hU a
           (@_root_.AlgebraicGeometry.Surjective.{u})) hpS))
   have hcover : _root_.AlgebraicGeometry.IsFinite
@@ -541,7 +543,7 @@ theorem sectionSubfunctorMap_fibre
         T.left.property _)
       h05XQ
   have hfst : pullback.fst (yonedaEquiv.symm σ) (sectionSubfunctorMap p hp) =
-      e.inv ≫ OverShriek.relocalizeToYoneda a F := by
+      e.inv ≫ relocalizeToYoneda a F := by
     rw [← he, Iso.inv_hom_id_assoc]
   refine ⟨AlgebraicGeometry.isAlgebraicSpace_of_iso B U hU e.symm
     (isAlgebraicSpace_viewOver B T.left.obj U T.left.property hU a F hF), ?_, ?_⟩
@@ -557,3 +559,4 @@ end Fibres
 end AlgebraicGeometry.Space
 
 end
+end Stacks

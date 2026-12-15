@@ -61,7 +61,7 @@ universe v u
 
 namespace Stacks.SheafOfModules
 
-variable (Y : RingedSite.{u, v, 0})
+variable (Y : AlgebraicGeometry.RingedSite.{u, v, 0})
   [HasSheafify Y.J AddCommGrpCat.{0}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{0}]
   [∀ T : Y.C, HasSheafify (Y.J.over T) AddCommGrpCat.{0}]

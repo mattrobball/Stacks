@@ -87,7 +87,7 @@ def projectiveLineAffineChart {X S : Scheme.{u}} (f : X ⟶ S) :
   let A : Scheme.{u} := Spec (.of (Polynomial (ULift.{u} ℤ)))
   let qX : affineLineOver X ⟶ X := pullback.fst (terminal.from X) (terminal.from A)
   let qA : affineLineOver X ⟶ A := pullback.snd (terminal.from X) (terminal.from A)
-  let j : A ⟶ projectiveLine (ULift.{u} ℤ) := projectiveLineXChart (ULift.{u} ℤ)
+  let j : A ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ) := AlgebraicGeometry.projectiveLineXChart (ULift.{u} ℤ)
   let m : affineLineOver X ⟶ relativeProjectiveLine S :=
     pullback.lift (qX ≫ f) (qA ≫ j) (by simp)
   refine pullback.lift qX m ?_
@@ -105,7 +105,7 @@ abbrev modificationProjection {X S W : Scheme.{u}} (f : X ⟶ S)
 infinity. -/
 abbrev modificationFibreAtInfinity {X S W : Scheme.{u}} (f : X ⟶ S)
     (b : W ⟶ projectiveLineProduct f) : Scheme.{u} :=
-  pullback b (infinitySection f)
+  Limits.pullback b (infinitySection f)
 
 /-- The inclusion `i_∞ : W_∞ ⟶ W` of the fibre at infinity. -/
 abbrev modificationInclusionAtInfinity {X S W : Scheme.{u}} (f : X ⟶ S)
@@ -120,7 +120,7 @@ abbrev modificationProjectionAtInfinity {X S W : Scheme.{u}} (f : X ⟶ S)
 /-- The projection `W_0 ⟶ X` of the fibre over zero. It is an isomorphism when `b` is an
 isomorphism over `𝐀¹_X`. -/
 abbrev modificationFibreAtZeroProjection {X S W : Scheme.{u}} (f : X ⟶ S)
-    (b : W ⟶ projectiveLineProduct f) : pullback b (zeroSection f) ⟶ X :=
+    (b : W ⟶ projectiveLineProduct f) : Limits.pullback b (zeroSection f) ⟶ X :=
   pullback.snd b (zeroSection f)
 
 /-- The section at zero `i_0 : X ⟶ W`, obtained by inverting the projection of the fibre over
@@ -136,7 +136,7 @@ def modificationSectionAtZero {X S W : Scheme.{u}} (f : X ⟶ S)
 /-- The base change `W ×_X T` of `W ⟶ X` along a morphism `g : T ⟶ X`. -/
 abbrev modificationBaseChange {X S W T : Scheme.{u}} (f : X ⟶ S)
     (b : W ⟶ projectiveLineProduct f) (g : T ⟶ X) : Scheme.{u} :=
-  pullback (modificationProjection f b) g
+  Limits.pullback (modificationProjection f b) g
 
 /-- The structure morphism of `W ×_X T` over the base. -/
 abbrev modificationBaseChangeOver {X S W T : Scheme.{u}} (f : X ⟶ S)
@@ -146,14 +146,14 @@ abbrev modificationBaseChangeOver {X S W T : Scheme.{u}} (f : X ⟶ S)
 /-- The structure morphism of `W_∞ ×_X T` over the base. -/
 abbrev modificationInfinityBaseChangeOver {X S W T : Scheme.{u}} (f : X ⟶ S)
     (b : W ⟶ projectiveLineProduct f) (g : T ⟶ X) :
-    pullback (modificationProjectionAtInfinity f b) g ⟶ S :=
+    Limits.pullback (modificationProjectionAtInfinity f b) g ⟶ S :=
   pullback.fst (modificationProjectionAtInfinity f b) g ≫
     modificationProjectionAtInfinity f b ≫ f
 
 /-- The base change of the inclusion at infinity, `W_∞ ×_X T ⟶ W ×_X T`. -/
 def modificationInfinityBaseChange {X S W T : Scheme.{u}} (f : X ⟶ S)
     (b : W ⟶ projectiveLineProduct f) (g : T ⟶ X) :
-    pullback (modificationProjectionAtInfinity f b) g ⟶ modificationBaseChange f b g :=
+    Limits.pullback (modificationProjectionAtInfinity f b) g ⟶ modificationBaseChange f b g :=
   pullback.lift
     (pullback.fst (modificationProjectionAtInfinity f b) g ≫
       modificationInclusionAtInfinity f b)
@@ -277,7 +277,7 @@ def gysinCapOfLift (C : ChowSituation.{u}) (G : GysinSystem C) {X W T : Scheme.{
       (modificationBaseChange f b g).ringCatSheaf.property L]
     (s : Γ(L, ⊤))
     (e : (Stacks.Divisors.zeroScheme (modificationBaseChange f b g) L s).subscheme ≅
-      pullback (modificationProjectionAtInfinity f b) g)
+      Limits.pullback (modificationProjectionAtInfinity f b) g)
     (he : e.hom ≫ modificationInfinityBaseChangeOver f b g =
       modificationZeroSchemeOver C f b g L s)
     (lift : chowGroup C (g ≫ f) k →+ chowGroup C (modificationBaseChangeOver f b g) (k + 1)) :
@@ -297,7 +297,7 @@ theorem gysinCapOfLift_apply (C : ChowSituation.{u}) (G : GysinSystem C) {X W T 
       (modificationBaseChange f b g).ringCatSheaf.property L]
     (s : Γ(L, ⊤))
     (e : (Stacks.Divisors.zeroScheme (modificationBaseChange f b g) L s).subscheme ≅
-      pullback (modificationProjectionAtInfinity f b) g)
+      Limits.pullback (modificationProjectionAtInfinity f b) g)
     (he : e.hom ≫ modificationInfinityBaseChangeOver f b g =
       modificationZeroSchemeOver C f b g L s)
     (lift : chowGroup C (g ≫ f) k →+ chowGroup C (modificationBaseChangeOver f b g) (k + 1))
@@ -322,7 +322,7 @@ theorem gysinCapOfLift_eq_of_gysin_pushforward_eq_zero (C : ChowSituation.{u})
       (modificationBaseChange f b g).ringCatSheaf.property L]
     (s : Γ(L, ⊤))
     (e : (Stacks.Divisors.zeroScheme (modificationBaseChange f b g) L s).subscheme ≅
-      pullback (modificationProjectionAtInfinity f b) g)
+      Limits.pullback (modificationProjectionAtInfinity f b) g)
     (he : e.hom ≫ modificationInfinityBaseChangeOver f b g =
       modificationZeroSchemeOver C f b g L s)
     (lift lift' : chowGroup C (g ≫ f) k →+

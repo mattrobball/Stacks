@@ -50,9 +50,10 @@ categories live in independent universes.  This matters at `ε`: the `𝒪`-modu
 * [Stacks Project, Tag 070R](https://stacks.math.columbia.edu/tag/070R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.SmallEtale
 
@@ -100,3 +101,4 @@ theorem computesSecond_restrictModule {C : Type u₁} [Category.{v₁} C] [Abeli
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

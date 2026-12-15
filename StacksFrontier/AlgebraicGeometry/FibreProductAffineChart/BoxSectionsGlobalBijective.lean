@@ -75,10 +75,11 @@ fixed factor is therefore restricted along `le_rfl` and
 * [Stacks Project, Tag 0G46](https://stacks.math.columbia.edu/tag/0G46)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct TopologicalSpace
-open AlgebraicGeometry CommRingCat
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.TensorProduct _root_.TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CommRingCat
 open Stacks.Tag01VSPullbackTensor
 
 universe u
@@ -355,3 +356,4 @@ theorem bijective_globalBoxSectionMap_of_isProper [IsProper a] [IsProper b] :
 end AlgebraicGeometry
 
 end
+end Stacks

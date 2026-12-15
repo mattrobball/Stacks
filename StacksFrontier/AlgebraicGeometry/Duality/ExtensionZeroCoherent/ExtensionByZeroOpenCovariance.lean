@@ -39,9 +39,10 @@ to the restriction functors of `D^b_{Coh}` and the Deligne-system values of [Sta
 * [Stacks Project, Tag 0G4Y](https://stacks.math.columbia.edu/tag/0G4Y)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [local instance] CategoryTheory.uliftCategory
 
@@ -51,6 +52,7 @@ universe v u u' u''
 /-! ### Open subschemes of a Noetherian scheme -/
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -59,20 +61,20 @@ section HomOfLE
 attribute [local instance] CategoryTheory.Limits.comp_preservesFiniteLimits
   CategoryTheory.Limits.comp_preservesFiniteColimits
 
-variable {X : Scheme.{u}} {U U' : X.Opens} (h : U' ≤ U)
+variable {X : AlgebraicGeometry.Scheme.{u}} {U U' : X.Opens} (h : U' ≤ U)
 
 /-- For opens `U' ⊆ U` of `X`, restricting from `X` to `U'` in the derived category is restricting
 from `X` to `U` and then from `U` to `U'`. -/
 public def restrictDerivedHomOfLEIso :
-    (Scheme.Modules.restrictFunctor U'.ι).mapDerivedCategory ≅
-      (Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory ⋙
-        (Scheme.Modules.restrictFunctor (X.homOfLE h)).mapDerivedCategory :=
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor U'.ι).mapDerivedCategory ≅
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory ⋙
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctor (X.homOfLE h)).mapDerivedCategory :=
   Stacks.DerivedCategoryComparisons.mapDerivedCategoryIsoOfNatIso _ _
-      (Scheme.Modules.restrictFunctorCongr (X.homOfLE_ι h).symm ≪≫
-        Scheme.Modules.restrictFunctorComp (X.homOfLE h) U.ι) ≪≫
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr (X.homOfLE_ι h).symm ≪≫
+        AlgebraicGeometry.Scheme.Modules.restrictFunctorComp (X.homOfLE h) U.ι) ≪≫
     Stacks.DerivedCategoryComparisons.mapDerivedCategoryCompIso _ _
 
-variable [IsLocallyNoetherian X]
+variable [AlgebraicGeometry.IsLocallyNoetherian X]
 
 /-- For opens `U' ⊆ U` of `X`, restricting from `X` to `U'` on `D^b_{Coh}` is restricting from `X`
 to `U` and then from `U` to `U'`: the identification `j^* ⋙ i^* ≅ j'^*`. -/
@@ -93,7 +95,7 @@ public lemma restrictBoundedCoherentLiftHomOfLEIso_hom_app_hom (L : BoundedCoher
 end HomOfLE
 
 
-variable {X : Scheme.{u}} [IsNoetherian X] {U U' : X.Opens} (h : U' ≤ U)
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {U U' : X.Opens} (h : U' ≤ U)
 
 /-- **Stacks Project, Tag 0G4Y.** Let `X ⊃ U ⊃ U'` be open subschemes of a Noetherian scheme `X`
 and let `j : U ⟶ X`, `j' : U' ⟶ X` be the inclusions. There is a canonical map
@@ -136,12 +138,12 @@ public lemma extensionByZeroOpenCovariance_app_unop_hom_app
 Hom_U(K, L|_U) → Hom_{U'}(K|_{U'}, L|_{U'})"]
 public lemma extensionByZeroOpenHomEquiv_covariance
     (K : BoundedCoherentDerived U.toScheme) (L : BoundedCoherentDerived X)
-    (f : (extensionByZeroOpenImmersion U.ι).obj K ⟶ ProSeq.const.obj L) :
-    extensionByZeroHomEquiv _ (DeligneSystem.values U'.ι).toAssignment
+    (f : (extensionByZeroOpenImmersion U.ι).obj K ⟶ CategoryTheory.ProSeq.const.obj L) :
+    CategoryTheory.extensionByZeroHomEquiv _ (DeligneSystem.values U'.ι).toAssignment
         ((restrictBoundedCoherentLift (X.homOfLE h)).obj K) L
         ((extensionByZeroOpenCovariance h).app K ≫ f) =
       (restrictBoundedCoherentLift (X.homOfLE h)).map
-          (extensionByZeroHomEquiv _ (DeligneSystem.values U.ι).toAssignment K L f) ≫
+          (CategoryTheory.extensionByZeroHomEquiv _ (DeligneSystem.values U.ι).toAssignment K L f) ≫
         (restrictBoundedCoherentLiftHomOfLEIso h).hom.app L :=
   CategoryTheory.extensionByZeroHomEquiv_covariance _ _ _ _ _ _ K L f
 
@@ -157,11 +159,11 @@ public lemma extensionByZeroOpenCovariance_app_eq
         ((restrictBoundedCoherentLift (X.homOfLE h)).obj K) ⟶
       (extensionByZeroOpenImmersion U.ι).obj K)
     (hg : ∀ (L : BoundedCoherentDerived X)
-      (f : (extensionByZeroOpenImmersion U.ι).obj K ⟶ ProSeq.const.obj L),
-      extensionByZeroHomEquiv _ (DeligneSystem.values U'.ι).toAssignment
+      (f : (extensionByZeroOpenImmersion U.ι).obj K ⟶ CategoryTheory.ProSeq.const.obj L),
+      CategoryTheory.extensionByZeroHomEquiv _ (DeligneSystem.values U'.ι).toAssignment
           ((restrictBoundedCoherentLift (X.homOfLE h)).obj K) L (g ≫ f) =
         (restrictBoundedCoherentLift (X.homOfLE h)).map
-            (extensionByZeroHomEquiv _ (DeligneSystem.values U.ι).toAssignment K L f) ≫
+            (CategoryTheory.extensionByZeroHomEquiv _ (DeligneSystem.values U.ι).toAssignment K L f) ≫
           (restrictBoundedCoherentLiftHomOfLEIso h).hom.app L) :
     g = (extensionByZeroOpenCovariance h).app K :=
   CategoryTheory.extensionByZeroCovariance_app_eq _ _ _ _ _ _ K g hg
@@ -173,7 +175,7 @@ section Explicit
 open DeligneTriangle
 
 variable (F : CochainComplex X.Modules ℤ) (hFge : ∃ a : ℤ, F.IsStrictlyGE a)
-  (hFle : ∃ b : ℤ, F.IsStrictlyLE b) (hFcoh : ∀ i : ℤ, (F.X i).IsCoherent)
+  (hFle : ∃ b : ℤ, F.IsStrictlyLE b) (hFcoh : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent (F.X i)))
   {I I' : X.IdealSheafData} (hI : (I.support : Set X) = (Set.range U.ι.base)ᶜ)
   (hI' : (I'.support : Set X) = (Set.range U'.ι.base)ᶜ) (hle : I' ≤ I)
 
@@ -205,23 +207,23 @@ public lemma idealPowerSystemCompare_app_hom (n : ℕᵒᵖ) :
   rfl
 
 variable (K : BoundedCoherentDerived U.toScheme)
-  (φ : (Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj (DerivedCategory.Q.obj F) ≅
+  (φ : (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj (DerivedCategory.Q.obj F) ≅
     (boundedCoherentDerived U.toScheme).ι.obj K)
 
 /-- The identification of `𝓕^•|_{U'}` with `K|_{U'}` induced by an identification `φ` of
 `𝓕^•|_U` with `K`. -/
 public def restrictValueIsoOfLE :
-    (Scheme.Modules.restrictFunctor U'.ι).mapDerivedCategory.obj (DerivedCategory.Q.obj F) ≅
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor U'.ι).mapDerivedCategory.obj (DerivedCategory.Q.obj F) ≅
       (boundedCoherentDerived U'.toScheme).ι.obj
         ((restrictBoundedCoherentLift (X.homOfLE h)).obj K) :=
   (restrictDerivedHomOfLEIso h).app (DerivedCategory.Q.obj F) ≪≫
-    (Scheme.Modules.restrictFunctor (X.homOfLE h)).mapDerivedCategory.mapIso φ
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor (X.homOfLE h)).mapDerivedCategory.mapIso φ
 
 /-- The inverse of `AlgebraicGeometry.restrictValueIsoOfLE` is the restriction of `φ⁻¹` followed
 by the comparison of the two ways of restricting from `X` to `U'`. -/
 public lemma restrictValueIsoOfLE_inv :
     (restrictValueIsoOfLE h F K φ).inv =
-      (Scheme.Modules.restrictFunctor (X.homOfLE h)).mapDerivedCategory.map φ.inv ≫
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor (X.homOfLE h)).mapDerivedCategory.map φ.inv ≫
         (restrictDerivedHomOfLEIso h).inv.app (DerivedCategory.Q.obj F) :=
   rfl
 
@@ -229,20 +231,20 @@ public lemma restrictValueIsoOfLE_inv :
 systems, restricting the identification `K ≅ K_n|_U` to `U'` is the identification
 `K|_{U'} ≅ K'_n|_{U'}` followed by the comparison map. -/
 public lemma restrict_constIso_inv_comp (n : ℕ) :
-    (Scheme.Modules.restrictFunctor (X.homOfLE h)).mapDerivedCategory.map
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor (X.homOfLE h)).mapDerivedCategory.map
         ((DeligneSystem.ofComplexValue (j := U.ι) I hI F hFge hFle hFcoh K φ).constIso.inv.app
           (op n)) ≫
       (restrictDerivedHomOfLEIso h).inv.app (DerivedCategory.Q.obj
         ((idealPowerComplexSystem I F).complex n)) =
     (DeligneSystem.ofComplexValue (j := U'.ι) I' hI' F hFge hFle hFcoh _
         (restrictValueIsoOfLE h F K φ)).constIso.inv.app (op n) ≫
-      (Scheme.Modules.restrictFunctor U'.ι).mapDerivedCategory.map
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor U'.ι).mapDerivedCategory.map
         (DerivedCategory.Q.map ((idealPowerComplexSystem I' F).compareHom
           (idealPowerComplexSystem I F) hle n)) := by
   -- `R`, `R'` and `Ri` are the restrictions from `X` to `U`, from `X` to `U'` and from `U` to `U'`
-  let R := (Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory
-  let R' := (Scheme.Modules.restrictFunctor U'.ι).mapDerivedCategory
-  let Ri := (Scheme.Modules.restrictFunctor (X.homOfLE h)).mapDerivedCategory
+  let R := (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory
+  let R' := (AlgebraicGeometry.Scheme.Modules.restrictFunctor U'.ι).mapDerivedCategory
+  let Ri := (AlgebraicGeometry.Scheme.Modules.restrictFunctor (X.homOfLE h)).mapDerivedCategory
   let ρ : R' ≅ R ⋙ Ri := restrictDerivedHomOfLEIso h
   let ι := DerivedCategory.Q.map ((idealPowerComplexSystem I F).inclusion n)
   let ι' := DerivedCategory.Q.map ((idealPowerComplexSystem I' F).inclusion n)
@@ -290,35 +292,35 @@ public theorem extensionByZeroOpenCovariance_conj_eq_ofMap_of_compat
       (Functor.const ℕᵒᵖ).obj ((boundedCoherentDerived U'.toScheme).ι.obj
         ((restrictBoundedCoherentLift (X.homOfLE h)).obj K)))
     (τ : D'.system ⟶ D.system)
-    (hτ : ∀ n : ℕᵒᵖ, (Scheme.Modules.restrictFunctor (X.homOfLE h)).mapDerivedCategory.map
+    (hτ : ∀ n : ℕᵒᵖ, (AlgebraicGeometry.Scheme.Modules.restrictFunctor (X.homOfLE h)).mapDerivedCategory.map
           (e.inv.app n) ≫
         (restrictDerivedHomOfLEIso h).inv.app ((boundedCoherentDerived X).ι.obj (D.system.obj n)) =
       e'.inv.app n ≫ (restrictBoundedCoherent U'.ι).map (τ.app n)) :
     (D'.valueOfIso _ e').extensionByZeroIso.hom ≫ (extensionByZeroOpenCovariance h).app K ≫
         (D.valueOfIso K e).extensionByZeroIso.inv =
-      ProSeq.ofMap τ := by
+      CategoryTheory.ProSeq.ofMap τ := by
   apply Quiver.Hom.unop_inj
   apply ObjectProperty.hom_ext
   apply colimit.hom_ext
   intro i
-  rw [ProSeq.ι_ofMap_unop_hom]
+  rw [CategoryTheory.ProSeq.ι_ofMap_unop_hom]
   ext L g
   let A := (D.valueOfIso K e).pointsIso
   let A' := (D'.valueOfIso _ e').pointsIso
   change A'.hom.app L (((extensionByZeroOpenCovariance h).app K).unop.hom.app L
-      (A.inv.app L ((colimit.ι ((Pro.liftedInverseSequence D.system).op ⋙ coyoneda) i).app L g))) =
-    (colimit.ι ((Pro.liftedInverseSequence D'.system).op ⋙ coyoneda) i).app L
-      (τ.app (Pro.liftedIndexDown i) ≫ g)
+      (A.inv.app L ((colimit.ι ((CategoryTheory.Pro.liftedInverseSequence D.system).op ⋙ coyoneda) i).app L g))) =
+    (colimit.ι ((CategoryTheory.Pro.liftedInverseSequence D'.system).op ⋙ coyoneda) i).app L
+      (τ.app (CategoryTheory.Pro.liftedIndexDown i) ≫ g)
   have hA' : ∀ x, A'.hom.app L (A'.inv.app L x) = x := fun x =>
     Iso.inv_hom_id_app_apply A' L x
-  rw [← hA' ((colimit.ι ((Pro.liftedInverseSequence D'.system).op ⋙ coyoneda) i).app L
-      (τ.app (Pro.liftedIndexDown i) ≫ g)),
+  rw [← hA' ((colimit.ι ((CategoryTheory.Pro.liftedInverseSequence D'.system).op ⋙ coyoneda) i).app L
+      (τ.app (CategoryTheory.Pro.liftedIndexDown i) ≫ g)),
     DeligneSystem.Value.pointsIso_inv_app_ι, DeligneSystem.Value.pointsIso_inv_app_ι]
   congr 1
   apply ObjectProperty.hom_ext
   -- the remaining identity lives in `D(𝒪_{U'})`
-  let n := Pro.liftedIndexDown i
-  let Ri := (Scheme.Modules.restrictFunctor (X.homOfLE h)).mapDerivedCategory
+  let n := CategoryTheory.Pro.liftedIndexDown i
+  let Ri := (AlgebraicGeometry.Scheme.Modules.restrictFunctor (X.homOfLE h)).mapDerivedCategory
   let ρ := restrictDerivedHomOfLEIso h
   change Ri.map (e.inv.app n ≫ (restrictBoundedCoherent U.ι).map g) ≫ ρ.inv.app L.obj =
     e'.inv.app n ≫ (restrictBoundedCoherent U'.ι).map (τ.app n ≫ g)
@@ -356,7 +358,7 @@ public theorem extensionByZeroOpenCovariance_conj_eq_ofMap :
         (extensionByZeroOpenCovariance h).app K ≫
         (DeligneSystem.ofComplexValue (j := U.ι) I hI F hFge hFle hFcoh K
           φ).extensionByZeroIso.inv =
-      ProSeq.ofMap (idealPowerSystemCompare F hFge hFle hFcoh hI hI' hle) :=
+      CategoryTheory.ProSeq.ofMap (idealPowerSystemCompare F hFge hFle hFcoh hI hI' hle) :=
   extensionByZeroOpenCovariance_conj_eq_ofMap_of_compat h K _ _ _
     (fun n => restrict_constIso_inv_comp h F hFge hFle hFcoh hI hI' hle K φ n.unop)
 
@@ -365,3 +367,4 @@ end Explicit
 end AlgebraicGeometry
 
 end
+end Stacks

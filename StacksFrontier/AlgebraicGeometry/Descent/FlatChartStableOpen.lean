@@ -75,17 +75,19 @@ not used.
 * [Stacks Project, Tag 01UA](https://stacks.math.columbia.edu/tag/01UA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal CategoryTheory CategoryTheory.Limits
+open _root_.Cardinal _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Steps 2 and 5 at a single surjective flat morphism of affines -/
 
@@ -110,16 +112,16 @@ quasi-compact separated locally quasi-finite morphism locally of finite type is 
 which is proved as `AlgebraicGeometry.isSeparated_inf_quasiFinite_le_isQuasiAffineHom`, and
 Stacks 0247, that quasi-affine morphisms descend effectively, which is not. -/
 theorem coveringSieveBody_affineFlatSource_of_representable
-    {P : MorphismProperty Scheme.{u}} [P.RespectsIso]
-    [P.DescendsAlong (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation)]
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [P.RespectsIso]
+    [P.DescendsAlong (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)]
     (H : ∀ ⦃G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄,
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) G →
       ∀ ⦃a c : BigFppfOver B S hS⦄ (π : G ⟶ yoneda.obj a) (p : c ⟶ a),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj a) →
-        IsAffine ((BigFppfOver.toScheme B S hS).obj c) →
-        Surjective ((BigFppfOver.toScheme B S hS).map p) →
-        Flat ((BigFppfOver.toScheme B S hS).map p) →
-        LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map p) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj a) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c) →
+        AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map p) →
+        AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map p) →
+        AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map p) →
         ∀ ⦃U : BigFppfOver B S hS⦄ (g : yoneda.obj U ⟶ G) (ρ : yoneda.obj U ⟶ yoneda.obj c),
           IsPullback g ρ π (yoneda.map p) →
           (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf ρ →
@@ -133,12 +135,12 @@ theorem coveringSieveBody_affineFlatSource_of_representable
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) X →
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y →
       ∀ ⦃a c : BigFppfOver B S hS⦄ (h : yoneda.obj a ⟶ Y) (p : c ⟶ a),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj a) →
-        IsAffine ((BigFppfOver.toScheme B S hS).obj c) →
-        Surjective ((BigFppfOver.toScheme B S hS).map p) →
-        Flat ((BigFppfOver.toScheme B S hS).map p) →
-        LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map p) →
-        QuasiCompact ((BigFppfOver.toScheme B S hS).map p) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj a) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c) →
+        AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map p) →
+        AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map p) →
+        AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map p) →
+        AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map p) →
         (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf
           (pullback.snd f (yoneda.map p ≫ h)) →
         (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f h) := by
@@ -152,7 +154,7 @@ theorem coveringSieveBody_affineFlatSource_of_representable
       (pullback.snd f (yoneda.map p ≫ h)) f (yoneda.map p ≫ h) :=
     IsPullback.of_hasPullback _ _
   have _ : (pullback f (yoneda.map p ≫ h)).IsRepresentable :=
-    Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable _ hH.rep
+    CategoryTheory.Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable _ hH.rep
   set A := pullback f (yoneda.map p ≫ h) with hA
   have sq₂ := sq.of_right' (IsPullback.of_hasPullback f h)
   set ℓ := A.reprW.hom ≫ (IsPullback.of_hasPullback f h).lift
@@ -208,16 +210,16 @@ with `AlgebraicGeometry.Space.coveringSieveBody_affineBase_of_affineFlatSource`,
 No cardinal hypothesis on the site is incurred by either: step 1 forms only finite index types,
 and the glueing of step 5 is paid for by the size bound of the flat chart. -/
 theorem coveringSieveBody_affineBase_of_representable
-    {P : MorphismProperty Scheme.{u}} [IsZariskiLocalAtTarget P]
-    [P.DescendsAlong (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation)]
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsZariskiLocalAtTarget P]
+    [P.DescendsAlong (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)]
     (H : ∀ ⦃G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄,
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) G →
       ∀ ⦃a c : BigFppfOver B S hS⦄ (π : G ⟶ yoneda.obj a) (p : c ⟶ a),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj a) →
-        IsAffine ((BigFppfOver.toScheme B S hS).obj c) →
-        Surjective ((BigFppfOver.toScheme B S hS).map p) →
-        Flat ((BigFppfOver.toScheme B S hS).map p) →
-        LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map p) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj a) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c) →
+        AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map p) →
+        AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map p) →
+        AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map p) →
         ∀ ⦃U : BigFppfOver B S hS⦄ (g : yoneda.obj U ⟶ G) (ρ : yoneda.obj U ⟶ yoneda.obj c),
           IsPullback g ρ π (yoneda.map p) →
           (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf ρ →
@@ -231,7 +233,7 @@ theorem coveringSieveBody_affineBase_of_representable
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) X →
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y →
       ∀ ⦃a : BigFppfOver B S hS⦄ (h : yoneda.obj a ⟶ Y) (T : Sieve a),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj a) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj a) →
         T ∈ BigFppfOver.topology B S hS a →
         (∀ ⦃b : BigFppfOver B S hS⦄ (q : b ⟶ a), T q →
           (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf
@@ -243,3 +245,4 @@ theorem coveringSieveBody_affineBase_of_representable
 end AlgebraicGeometry.Space
 
 end
+end Stacks

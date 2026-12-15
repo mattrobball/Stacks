@@ -26,28 +26,30 @@ injective resolution, naturally in `F`.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- `k`-linear global sections, with scalars restricted along `f.appLE ⊤ ⊤`, are `k`-linear global
 sections. -/
 def globalSectionsOverAppLEIso :
     SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens)) ⋙
-        ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom ≅
+        ModuleCat.restrictScalars ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom ≅
       globalSectionsOver f :=
-  Functor.isoWhiskerLeft _ (eqToIso (congrArg (fun φ : Γ(Spec (.of k), ⊤) ⟶ Γ(X, ⊤) ↦
-    ModuleCat.restrictScalars.{u} ((Scheme.ΓSpecIso (.of k)).inv ≫ φ).hom)
-      (Scheme.Hom.app_eq_appLE f (U := ⊤)).symm))
+  Functor.isoWhiskerLeft _ (eqToIso (congrArg (fun φ : Γ(AlgebraicGeometry.Spec (.of k), ⊤) ⟶ Γ(X, ⊤) ↦
+    ModuleCat.restrictScalars.{u} ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ φ).hom)
+      (AlgebraicGeometry.Scheme.Hom.app_eq_appLE f (U := ⊤)).symm))
 
 /-- **`H^n(X, F[0]) ≅ H^n(X, F)`, naturally in `F`.** The degree-`n` cohomology of `k`-linear
 unbounded derived global sections of `F` placed in degree zero is the sheaf cohomology of `F`,
@@ -58,7 +60,7 @@ def hypercohomologySingleIsoCohomologyOverField (n : ℕ) :
         DerivedCategory.homologyFunctor (ModuleCat.{u} k) (n : ℤ) ≅
       cohomologyOverFieldFunctor k f n :=
   let G : ModuleCat.{u} (X.ringCatSheaf.obj.obj (op (⊤ : X.Opens))) ⥤ ModuleCat.{u} k :=
-    ModuleCat.restrictScalars.{u} ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom
+    ModuleCat.restrictScalars.{u} ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom
   haveI : G.Additive := ⟨fun {_ _ _ _} ↦ rfl⟩
   haveI : PreservesFiniteLimits G :=
     StacksDraft.PseudoCoherence.restrictScalars_preservesFiniteLimits _
@@ -74,3 +76,5 @@ def hypercohomologySingleIsoCohomologyOverField (n : ℕ) :
       H (globalSectionsOverAppLEIso f) n).symm
 
 end AlgebraicGeometry
+end
+end Stacks

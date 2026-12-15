@@ -30,10 +30,12 @@ field and are restricted to the local ring when applying the determinant constru
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 open scoped TensorProduct
 namespace Module.FiniteLength
+open scoped _root_.Module
 
 universe u v w x
 
@@ -276,3 +278,4 @@ public theorem determinantExactSequenceMap_comparison_apply
 
 end Module.FiniteLength
 end
+end Stacks

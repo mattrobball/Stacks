@@ -73,16 +73,18 @@ by convention, and the statement here is for `i ∈ ℕ`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] FlatFppf.hasSheafify_fppf_addCommGrpCat
   FlatFppf.wEqualsLocallyBijective_fppf_addCommGrpCat
 
-variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff) (S : Scheme.{u})
+variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff) (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S) {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
   (hqc : IsQuasiCompactMorphism B S hS f) (hqs : AlgebraicStacks.IsQuasiSeparated B S hS f)
 
@@ -167,7 +169,7 @@ composite `Q ∘ Rⁱf_* ∘ i`. -/
 @[stacks 077A "second assertion: {R^i f_{QCoh,*}}_{i ≥ 0} forms a cohomological δ-functor \
   QCoh(O_X) ⥤ QCoh(O_Y), for f quasi-compact and quasi-separated"]
 def quasicoherentHigherDirectImageDeltaFunctor :
-    DeltaFunctor (quasicoherentModules B S hS 𝒳) (quasicoherentModules B S hS 𝒴) :=
+    CategoryTheory.DeltaFunctor (quasicoherentModules B S hS 𝒳) (quasicoherentModules B S hS 𝒴) :=
   let E := associatedBigEtaleSite B
   have h : E.cutoff = B.cutoff := rfl
   haveI := preservesFiniteColimits_lqcohSheafFbc_ι_comp B E h S hS 𝒳 (coheratorAdjunction B S hS 𝒳)
@@ -217,3 +219,4 @@ theorem bijective_coheratorAdjunction_counit_directImage (F : quasicoherentModul
   · exact lqcohSheafFbcFppfModules_fppfModulesHigherDirectImage B E h S hS f hqc hqs _ hi i
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
+end Stacks

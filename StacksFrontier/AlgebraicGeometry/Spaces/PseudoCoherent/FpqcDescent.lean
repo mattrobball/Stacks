@@ -69,6 +69,7 @@ along a morphism `h_r` of represented spaces commutes with `ε^*` on such `K`
 * [Stacks Project, Tag 03M0](https://stacks.math.columbia.edu/tag/03M0)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAssociatedModule
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
@@ -83,16 +84,17 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe d u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Pseudo-coherence read on representatives -/
 
@@ -357,7 +359,7 @@ theorem isPseudoCoherentFrom_of_fpqcPrecoverage_representedSpaceMap {I : Type v}
     {V : BigFppfOver B S hS} {W : I → BigFppfOver B S hS} (r : ∀ i, W i ⟶ V)
     (hr : Presieve.ofArrows (fun i => (BigFppfOver.toScheme B S hS).obj (W i))
       (fun i => (BigFppfOver.toScheme B S hS).map (r i)) ∈
-        Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj V))
+        AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj V))
     (G : DerivedCategory (Modules.{u, u} B S hS (yoneda.obj V) (isAlgebraicSpace_yoneda B S hS V)))
     (hG : DerivedCategoryB.derivedCategoryB
       (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
@@ -431,7 +433,7 @@ theorem isPseudoCoherentFrom_of_isFpqcCovering_representable {I : Type v}
     ObjectProperty.hom_ext _ ((hrep i).isPullback φ.hom).w.symm
   have hcov : Presieve.ofArrows (fun i => (BigFppfOver.toScheme B S hS).obj (W i))
       (fun i => (BigFppfOver.toScheme B S hS).map (r i)) ∈
-        Scheme.fpqcPrecoverage
+        AlgebraicGeometry.Scheme.fpqcPrecoverage
           ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj V)) := by
     have h₁ := isFpqcCovering_pullback B S hS g φ hg
     have h₂ := isFpqcCovering_isoComp B S hS
@@ -477,8 +479,8 @@ theorem isPseudoCoherentFrom_iff_forall_derivedPullback_of_isFpqcCovering {I : T
     {X : AlgebraicSpaces B S hS} {Xi : I → AlgebraicSpaces B S hS}
     (f : ∀ i, Xi i ⟶ X) (hf : IsFpqcCovering B S hS fun i => (f i).hom)
     (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
-    (hE : ∀ n : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS X.obj X.property) n).obj E).IsQuasicoherentOnSite)
+    (hE : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS X.obj X.property) n).obj E)))
     (m : ℤ) :
     (smallEtaleRingedSite B S hS X.obj X.property).IsPseudoCoherentFrom E m ↔
       ∀ i, (smallEtaleRingedSite B S hS (Xi i).obj (Xi i).property).IsPseudoCoherentFrom
@@ -500,3 +502,5 @@ theorem isPseudoCoherentFrom_iff_forall_derivedPullback_of_isFpqcCovering {I : T
 end StandardModel
 
 end AlgebraicGeometry.Space
+end
+end Stacks

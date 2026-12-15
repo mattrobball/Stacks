@@ -61,6 +61,7 @@ The `CategoryTheory.Functor.IsRightAdjoint` instance for `CategoryTheory.coyoned
 * [Stacks Project, Tag 00XK](https://stacks.math.columbia.edu/tag/00XK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -70,6 +71,7 @@ universe w v' v u' u r
 attribute [local instance] ModuleCat.coyonedaObj_isRightAdjoint
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C) {R : Type r} [Ring R]
   (M : ModuleCat.{w} R) [HasWeakSheafify J (ModuleCat.{w} R)] [HasWeakSheafify J (Type w)]
@@ -85,20 +87,20 @@ public def composeAndSheafifyModuleCopowerSheafPullbackIso {D : Type u'} [Catego
     [HasWeakSheafify K (ModuleCat.{w} R)] [HasWeakSheafify K (Type w)]
     [(π.sheafPushforwardContinuous (ModuleCat.{w} R) J K).IsRightAdjoint]
     [(π.sheafPushforwardContinuous (Type w) J K).IsRightAdjoint] :
-    composeAndSheafify J (ModuleCat.copower M) ⋙ π.sheafPullback (ModuleCat.{w} R) J K ≅
-      π.sheafPullback (Type w) J K ⋙ composeAndSheafify K (ModuleCat.copower M) :=
+    Sheaf.composeAndSheafify J (ModuleCat.copower M) ⋙ π.sheafPullback (ModuleCat.{w} R) J K ≅
+      π.sheafPullback (Type w) J K ⋙ Sheaf.composeAndSheafify K (ModuleCat.copower M) :=
   Adjunction.leftAdjointUniq
-    ((adjunction J (ModuleCat.copowerAdj M)).comp
+    ((Sheaf.adjunction J (ModuleCat.copowerAdj M)).comp
       (π.sheafAdjunctionContinuous (ModuleCat.{w} R) J K))
-    ((π.sheafAdjunctionContinuous (Type w) J K).comp (adjunction K (ModuleCat.copowerAdj M)))
+    ((π.sheafAdjunctionContinuous (Type w) J K).comp (Sheaf.adjunction K (ModuleCat.copowerAdj M)))
 
 /-- **The copower module sheaf commutes with restriction to a localized site.** For an object `V`
 of `C`, `M_{G|_V} ≅ (M_G)|_V`, naturally in the sheaf of sets `G`. -/
 public def composeAndSheafifyModuleCopowerOverPullbackIso (V : C)
     [HasWeakSheafify (J.over V) (ModuleCat.{w} R)] [HasWeakSheafify (J.over V) (Type w)]
     [∀ F : (Over V)ᵒᵖ ⥤ ModuleCat.{w} R, (Over.forget V).op.HasPointwiseRightKanExtension F] :
-    composeAndSheafify J (ModuleCat.copower M) ⋙ J.overPullback (ModuleCat.{w} R) V ≅
-      J.overPullback (Type w) V ⋙ composeAndSheafify (J.over V) (ModuleCat.copower M) :=
+    Sheaf.composeAndSheafify J (ModuleCat.copower M) ⋙ J.overPullback (ModuleCat.{w} R) V ≅
+      J.overPullback (Type w) V ⋙ Sheaf.composeAndSheafify (J.over V) (ModuleCat.copower M) :=
   (Functor.isoWhiskerLeft
     (sheafToPresheaf J (Type w) ⋙
       (Functor.whiskeringRight Cᵒᵖ (Type w) (ModuleCat.{w} R)).obj (ModuleCat.copower M))
@@ -111,12 +113,13 @@ constant sheaf of modules at the copower of `M` by `S`, naturally in `S`.
 
 Both composites are left adjoint to the morphisms from `M` into the sections over `T`. -/
 public def constantSheafComposeAndSheafifyModuleCopowerIso {T : C} (hT : IsTerminal T) :
-    constantSheaf J (Type w) ⋙ composeAndSheafify J (ModuleCat.copower M) ≅
+    constantSheaf J (Type w) ⋙ Sheaf.composeAndSheafify J (ModuleCat.copower M) ≅
       ModuleCat.copower M ⋙ constantSheaf J (ModuleCat.{w} R) :=
   Adjunction.leftAdjointUniq
-    ((constantSheafAdj J (Type w) hT).comp (adjunction J (ModuleCat.copowerAdj M)))
+    ((constantSheafAdj J (Type w) hT).comp (Sheaf.adjunction J (ModuleCat.copowerAdj M)))
     ((ModuleCat.copowerAdj M).comp (constantSheafAdj J (ModuleCat.{w} R) hT))
 
 end CategoryTheory.Sheaf
 
 end
+end Stacks

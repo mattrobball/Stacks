@@ -60,11 +60,13 @@ carries a quasi-isomorphism between local objects to a quasi-isomorphism, `Rg_*`
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf
 
 universe u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 open Stacks.Sheaves.RingedToposModules
 
@@ -78,7 +80,7 @@ section Local
 
 variable {Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
-  {B : DifferentialGradedAlgebra.{u, u} (toRingCat Y.J Y.O)}
+  {B : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
 
 /-- An object of the homotopy category is *good* when the module it is represents is good in the
 sense of [Stacks, Tag 0FSA](https://stacks.math.columbia.edu/tag/0FSA). -/
@@ -88,7 +90,7 @@ abbrev IsGoodObj (T : HomotopyCategory.{u, u, u} B) : Prop :=
 /-- An object of the homotopy category is *good-local* when it is local for the
 quasi-isomorphisms between good modules. -/
 abbrev IsGoodLocal (M : HomotopyCategory.{u, u, u} B) : Prop :=
-  (quasiIsomorphisms.{u, u, u} B).IsLocalOn IsGoodObj M
+  (CategoryTheory.MorphismProperty.IsLocalOn (quasiIsomorphisms.{u, u, u} B) IsGoodObj M)
 
 variable (B) in
 /-- **Tag 0FSH in the homotopy category**: every object receives a quasi-isomorphism from a good
@@ -105,7 +107,7 @@ variable (B) in
 quasi-isomorphisms, and every object has a quasi-isomorphism into a graded injective K-injective
 module. -/
 theorem localResolutions_topos :
-    (quasiIsomorphisms.{u, u, u} B).LocalResolutions (fun Z => IsKInjective Z.as) :=
+    (CategoryTheory.MorphismProperty.LocalResolutions (quasiIsomorphisms.{u, u, u} B) (fun Z => IsKInjective Z.as)) :=
   localResolutions.{u, u, u} (X := Y) (A := B)
     (hasKInjectiveResolutions_dg.{u, u, u} (X := Y) B)
 
@@ -131,7 +133,7 @@ theorem bijective_toDerivedCategory_map_of_isGoodLocal {M T : HomotopyCategory.{
     Function.Bijective ((toDerivedCategory B).map : (T ⟶ M) → _) := by
   have := quasiIsomorphisms_hasRightCalculusOfFractions_topos (B := B)
   have := quasiIsomorphisms_isMultiplicative_topos (B := B)
-  exact Localization.bijective_map_of_isLocalOn (toDerivedCategory B)
+  exact CategoryTheory.Localization.bijective_map_of_isLocalOn (toDerivedCategory B)
     (quasiIsomorphisms.{u, u, u} B) IsGoodObj (exists_quasiIso_isGoodObj B) hM hT
 
 /-- Postcomposition with a quasi-isomorphism of good-local objects is bijective on morphisms out
@@ -142,7 +144,7 @@ theorem bijective_comp_of_isGoodLocal {M M' T : HomotopyCategory.{u, u, u} B}
     Function.Bijective (fun a : T ⟶ M => a ≫ s) := by
   have := quasiIsomorphisms_hasRightCalculusOfFractions_topos (B := B)
   have := quasiIsomorphisms_isMultiplicative_topos (B := B)
-  exact Localization.bijective_comp_map_of_isLocalOn (toDerivedCategory B)
+  exact CategoryTheory.Localization.bijective_comp_map_of_isLocalOn (toDerivedCategory B)
     (quasiIsomorphisms.{u, u, u} B) IsGoodObj (exists_quasiIso_isGoodObj B) hM hM' s hs hT
 
 end Local
@@ -155,8 +157,8 @@ variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   (f : Stacks.Sheaves.RingedToposModules.RingedToposHom X Y)
-  {A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)}
-  {B : DifferentialGradedAlgebra.{u, u} (toRingCat Y.J Y.O)}
+  {A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
+  {B : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
   (φ : B ⟶ toposPushforwardAlgebra (toposDirectImageModules f) A) (hφ : φ.IsUnital)
 
 /-- Every object corepresenting the base change of a good module along `(f, A, φ)` is good: the
@@ -269,8 +271,8 @@ variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   {f : Stacks.Sheaves.RingedToposModules.RingedToposHom X Y}
-  {A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)}
-  {B : DifferentialGradedAlgebra.{u, u} (toRingCat Y.J Y.O)}
+  {A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
+  {B : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
   {φ : B ⟶ toposPushforwardAlgebra (toposDirectImageModules f) A} {hφ : φ.IsUnital}
 
 /-- The direct image carries a quasi-isomorphism of good-local objects to a morphism which
@@ -284,7 +286,7 @@ theorem isIso_toDerivedCategory_map_homotopyToposPushforward_map
       ((homotopyToposPushforward (toposDirectImageModules f) φ hφ).map s)) := by
   have := quasiIsomorphisms_hasRightCalculusOfFractions_topos (B := B)
   have := quasiIsomorphisms_isMultiplicative_topos (B := B)
-  refine Localization.isIso_map_of_bijective_comp (toDerivedCategory B)
+  refine CategoryTheory.Localization.isIso_map_of_bijective_comp (toDerivedCategory B)
     (quasiIsomorphisms.{u, u, u} B) IsGoodObj (exists_quasiIso_isGoodObj B)
     (isGoodLocal_homotopyToposPushforward hgood hacyc hM)
     (isGoodLocal_homotopyToposPushforward hgood hacyc hN) _ fun P hP => ?_
@@ -337,7 +339,7 @@ variable (X) in
 /-- **Tag 0FT0 in the homotopy category of a ringed topos**: every object has a quasi-isomorphism
 into a graded injective K-injective module. -/
 theorem exists_quasiIso_isDGInjective_topos
-    (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O))
+    (A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O))
     (K : HomotopyCategory.{u, u, u} A) :
     ∃ (I : HomotopyCategory.{u, u, u} A) (s : K ⟶ I),
       quasiIsomorphisms.{u, u, u} A s ∧ (IsKInjective I.as ∧ GradedInjective I.as) :=
@@ -346,7 +348,7 @@ theorem exists_quasiIso_isDGInjective_topos
 /-- **Tag 0FT8 in the homotopy category of a ringed topos**: the localization is bijective on
 morphisms into a K-injective module. -/
 theorem bijective_toDerivedCategory_map_topos
-    {A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)}
+    {A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
     (I : HomotopyCategory.{u, u, u} A) (hI : IsKInjective I.as ∧ GradedInjective I.as)
     (K : HomotopyCategory.{u, u, u} A) :
     Function.Bijective ((toDerivedCategory A).map : (K ⟶ I) → _) :=
@@ -358,9 +360,9 @@ variable {Y Z : AlgebraicGeometry.RingedSite.{u, u, u}}
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   {f : Stacks.Sheaves.RingedToposModules.RingedToposHom X Y}
   {g : Stacks.Sheaves.RingedToposModules.RingedToposHom Y Z}
-  {A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)}
-  {B : DifferentialGradedAlgebra.{u, u} (toRingCat Y.J Y.O)}
-  {C : DifferentialGradedAlgebra.{u, u} (toRingCat Z.J Z.O)}
+  {A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
+  {B : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
+  {C : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Z.J Z.O)}
   {φ : B ⟶ toposPushforwardAlgebra (toposDirectImageModules f) A} {hφ : φ.IsUnital}
   {ψ : C ⟶ toposPushforwardAlgebra (toposDirectImageModules g) B} {hψ : ψ.IsUnital}
 
@@ -372,9 +374,9 @@ theorem isRightDerivedFunctor_derivedToposPushforward_comp
     (hgood : BaseChangeIsGood g ψ hψ) (hacyc : BaseChangeIsAcyclic g ψ hψ)
     (hgood' : BaseChangeIsGood f φ hφ) (hacyc' : BaseChangeIsAcyclic f φ hφ) :
     (derivedToposPushforward f A B φ hφ ⋙ derivedToposPushforward g B C ψ hψ).IsRightDerivedFunctor
-      (Functor.rightDerivedCompUnit (derivedToposPushforwardUnit f A B φ hφ)
+      (CategoryTheory.Functor.rightDerivedCompUnit (derivedToposPushforwardUnit f A B φ hφ)
         (derivedToposPushforwardUnit g B C ψ hψ)) (quasiIsomorphisms.{u, u, u} A) :=
-  Functor.isRightDerivedFunctor_comp_of_isIso (quasiIsomorphisms.{u, u, u} A) _ _
+  CategoryTheory.Functor.isRightDerivedFunctor_comp_of_isIso (quasiIsomorphisms.{u, u, u} A) _ _
     (fun I => IsKInjective I.as ∧ GradedInjective I.as) (exists_quasiIso_isDGInjective_topos X A)
     bijective_toDerivedCategory_map_topos
     (fun _ hI => isIso_derivedToposPushforwardUnit_app f A B φ hφ ⟨hI.2, hI.1⟩)
@@ -394,9 +396,9 @@ variable {X Y Z : AlgebraicGeometry.RingedSite.{u, u, u}}
   {f : Stacks.Sheaves.RingedToposModules.RingedToposHom X Y}
   {g : Stacks.Sheaves.RingedToposModules.RingedToposHom Y Z}
   {h : Stacks.Sheaves.RingedToposModules.RingedToposHom X Z}
-  {A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)}
-  {B : DifferentialGradedAlgebra.{u, u} (toRingCat Y.J Y.O)}
-  {C : DifferentialGradedAlgebra.{u, u} (toRingCat Z.J Z.O)}
+  {A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
+  {B : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
+  {C : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Z.J Z.O)}
   {φ : B ⟶ toposPushforwardAlgebra (toposDirectImageModules f) A} {hφ : φ.IsUnital}
   {ψ : C ⟶ toposPushforwardAlgebra (toposDirectImageModules g) B} {hψ : ψ.IsUnital}
   {χ : C ⟶ toposPushforwardAlgebra (toposDirectImageModules h) A} {hχ : χ.IsUnital}
@@ -426,7 +428,7 @@ def IsInducedDerivedCompIso
       derivedToposPushforward f A B φ hφ ⋙ derivedToposPushforward g B C ψ hψ) : Prop :=
   derivedToposPushforwardUnit h A C χ hχ ≫ Functor.whiskerLeft (toDerivedCategory A) η.hom =
     Functor.whiskerRight (homotopyToposPushforwardCompIso e).hom (toDerivedCategory C) ≫
-      Functor.rightDerivedCompUnit (derivedToposPushforwardUnit f A B φ hφ)
+      CategoryTheory.Functor.rightDerivedCompUnit (derivedToposPushforwardUnit f A B φ hφ)
         (derivedToposPushforwardUnit g B C ψ hψ)
 
 /-- **The derived pushforward along `h` is the derived pushforward along `f` followed by the
@@ -443,7 +445,7 @@ noncomputable def derivedToposPushforwardCompIso
       derivedToposPushforward f A B φ hφ ⋙ derivedToposPushforward g B C ψ hψ :=
   have := isRightDerivedFunctor_derivedToposPushforward_comp hgood hacyc hgood' hacyc'
   Functor.rightDerivedNatIso _ _ (derivedToposPushforwardUnit h A C χ hχ)
-    (Functor.rightDerivedCompUnit (derivedToposPushforwardUnit f A B φ hφ)
+    (CategoryTheory.Functor.rightDerivedCompUnit (derivedToposPushforwardUnit f A B φ hφ)
       (derivedToposPushforwardUnit g B C ψ hψ)) (quasiIsomorphisms.{u, u, u} A)
     (Functor.isoWhiskerRight (homotopyToposPushforwardCompIso e) (toDerivedCategory C))
 
@@ -460,7 +462,7 @@ theorem derivedToposPushforwardCompIso_fac
         Functor.whiskerLeft (toDerivedCategory A)
           (derivedToposPushforwardCompIso hgood hacyc hgood' hacyc' e).hom =
       Functor.whiskerRight (homotopyToposPushforwardCompIso e).hom (toDerivedCategory C) ≫
-        Functor.rightDerivedCompUnit (derivedToposPushforwardUnit f A B φ hφ)
+        CategoryTheory.Functor.rightDerivedCompUnit (derivedToposPushforwardUnit f A B φ hφ)
           (derivedToposPushforwardUnit g B C ψ hψ) := by
   have := isRightDerivedFunctor_derivedToposPushforward_comp hgood hacyc hgood' hacyc'
   rw [derivedToposPushforwardCompIso, Functor.rightDerivedNatIso_hom]
@@ -491,11 +493,11 @@ theorem exists_derivedToposPushforwardCompIso_of_baseChange
     (h : Stacks.Sheaves.RingedToposModules.RingedToposHom X Z)
     (τ : f.toToposHom.pushforward ⋙ g.toToposHom.pushforward ≅ h.toToposHom.pushforward)
     (compat : fSharpSetComp f g ≫
-        τ.hom.app (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) =
+        τ.hom.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) =
       fSharpSet h)
-    (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O))
-    (B : DifferentialGradedAlgebra.{u, u} (toRingCat Y.J Y.O))
-    (C : DifferentialGradedAlgebra.{u, u} (toRingCat Z.J Z.O))
+    (A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O))
+    (B : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Y.J Y.O))
+    (C : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Z.J Z.O))
     (φ : B ⟶ toposPushforwardAlgebra (toposDirectImageModules f) A) (unitalφ : φ.IsUnital)
     (ψ : C ⟶ toposPushforwardAlgebra (toposDirectImageModules g) B) (unitalψ : ψ.IsUnital)
     (hgood : BaseChangeIsGood g ψ unitalψ) (hacyc : BaseChangeIsAcyclic g ψ unitalψ)
@@ -507,7 +509,7 @@ theorem exists_derivedToposPushforwardCompIso_of_baseChange
         Functor.whiskerRight (homotopyToposPushforwardCompIso
             (toposPushforwardCompIsoOfComparison f g h τ compat A unitalφ unitalψ)).hom
             (toDerivedCategory C) ≫
-          Functor.rightDerivedCompUnit (derivedToposPushforwardUnit f A B φ unitalφ)
+          CategoryTheory.Functor.rightDerivedCompUnit (derivedToposPushforwardUnit f A B φ unitalφ)
             (derivedToposPushforwardUnit g B C ψ unitalψ) :=
   ⟨derivedToposPushforwardCompIso hgood hacyc hgood' hacyc'
       (toposPushforwardCompIsoOfComparison f g h τ compat A unitalφ unitalψ),
@@ -517,9 +519,9 @@ theorem exists_derivedToposPushforwardCompIso_of_baseChange
 two halves of Tag 0FSI (2) along `f` and along `g`. -/
 theorem exists_derivedToposPushforwardCompIso_comp_of_baseChange
     (f : AlgebraicGeometry.RingedToposHom X Y) (g : AlgebraicGeometry.RingedToposHom Y Z)
-    (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O))
-    (B : DifferentialGradedAlgebra.{u, u} (toRingCat Y.J Y.O))
-    (C : DifferentialGradedAlgebra.{u, u} (toRingCat Z.J Z.O))
+    (A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O))
+    (B : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Y.J Y.O))
+    (C : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Z.J Z.O))
     (φ : B ⟶ toposPushforwardAlgebra (toposDirectImageModules f.toModulesHom) A)
     (unitalφ : φ.IsUnital)
     (ψ : C ⟶ toposPushforwardAlgebra (toposDirectImageModules g.toModulesHom) B)
@@ -535,7 +537,7 @@ theorem exists_derivedToposPushforwardCompIso_comp_of_baseChange
       derivedToposPushforwardUnit _ A C _ _ ≫ Functor.whiskerLeft (toDerivedCategory A) e.hom =
         Functor.whiskerRight (homotopyToposPushforwardCompIso
             (toposPushforwardRingedCompIso f g A unitalφ unitalψ)).hom (toDerivedCategory C) ≫
-          Functor.rightDerivedCompUnit (derivedToposPushforwardUnit f.toModulesHom A B φ unitalφ)
+          CategoryTheory.Functor.rightDerivedCompUnit (derivedToposPushforwardUnit f.toModulesHom A B φ unitalφ)
             (derivedToposPushforwardUnit g.toModulesHom B C ψ unitalψ) :=
   ⟨derivedToposPushforwardCompIso hgood hacyc hgood' hacyc'
       (toposPushforwardRingedCompIso f g A unitalφ unitalψ),
@@ -559,9 +561,9 @@ sheaves as instance arguments. The statement of
 is discharged, is `SheafOfModules.DifferentialGradedModule.derivedToposPushforward_comp`. -/
 theorem exists_derivedToposPushforwardCompIso_comp
     (f : AlgebraicGeometry.RingedToposHom X Y) (g : AlgebraicGeometry.RingedToposHom Y Z)
-    (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O))
-    (B : DifferentialGradedAlgebra.{u, u} (toRingCat Y.J Y.O))
-    (C : DifferentialGradedAlgebra.{u, u} (toRingCat Z.J Z.O))
+    (A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O))
+    (B : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Y.J Y.O))
+    (C : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Z.J Z.O))
     (φ : B ⟶ toposPushforwardAlgebra (toposDirectImageModules f.toModulesHom) A)
     (unitalφ : φ.IsUnital)
     (ψ : C ⟶ toposPushforwardAlgebra (toposDirectImageModules g.toModulesHom) B)
@@ -623,9 +625,9 @@ setting of the K-injective resolutions of Tag 0FT0. -/
 @[stacks 0FTU]
 theorem derivedToposPushforward_comp
     (f : AlgebraicGeometry.RingedToposHom X Y) (g : AlgebraicGeometry.RingedToposHom Y Z)
-    (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O))
-    (A' : DifferentialGradedAlgebra.{u, u} (toRingCat Y.J Y.O))
-    (A'' : DifferentialGradedAlgebra.{u, u} (toRingCat Z.J Z.O))
+    (A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O))
+    (A' : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Y.J Y.O))
+    (A'' : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Z.J Z.O))
     (φ : A' ⟶ toposPushforwardAlgebra (Osharp := X.O) (Psharp := Y.O)
       (toposDirectImageModules (X := X) (Y := Y) f.toModulesHom) A)
     (unitalφ : φ.IsUnital)
@@ -652,3 +654,4 @@ theorem derivedToposPushforward_comp
 end Tag
 
 end SheafOfModules.DifferentialGradedModule
+end Stacks

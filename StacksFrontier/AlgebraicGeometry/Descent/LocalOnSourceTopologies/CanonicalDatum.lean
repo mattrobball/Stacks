@@ -50,6 +50,7 @@ arbitrary-family generalization of the first pair.
 * [Stacks Project, Tag 02VU](https://stacks.math.columbia.edu/tag/02VU)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -57,13 +58,14 @@ noncomputable section
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-- A functorial choice of the canonical descent datum of an `S`-scheme for a family
 `f i : X i ⟶ S`. Its gluing maps preserve the projection to the original `S`-scheme. -/
-structure CanonicalDescentFunctor {I : Type v} {S : Scheme.{u}}
-    {X : I → Scheme.{u}} (f : ∀ i, X i ⟶ S) where
+structure CanonicalDescentFunctor {I : Type v} {S : AlgebraicGeometry.Scheme.{u}}
+    {X : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ S) where
   /-- The functor assigning the canonical descent datum. -/
   functor : Over S ⥤ DescentData f
   /-- Its component at `i` is the pullback of the scheme over `S`. -/
@@ -85,16 +87,16 @@ namespace CanonicalDatum
 
 /-- The component `(Over.map f).obj ((Over.pullback f).obj U)` of the canonical datum, viewed
 as a scheme over `S`. -/
-abbrev component {S X : Scheme.{u}} (U : Over S) (f : X ⟶ S) :=
+abbrev component {S X : AlgebraicGeometry.Scheme.{u}} (U : Over S) (f : X ⟶ S) :=
   (Over.map f).obj ((Over.pullback f).obj U)
 
 /-- The projection of a component of the canonical datum to the original `S`-scheme. -/
-def originalProjection {S X : Scheme.{u}} (U : Over S) (f : X ⟶ S) :
+def originalProjection {S X : AlgebraicGeometry.Scheme.{u}} (U : Over S) (f : X ⟶ S) :
     component U f ⟶ U :=
   Over.homMk (pullback.fst U.hom f) pullback.condition
 
 /-- A map into a component of the canonical datum, given its two projections. -/
-def componentLift {S X : Scheme.{u}} {U T : Over S} {f : X ⟶ S}
+def componentLift {S X : AlgebraicGeometry.Scheme.{u}} {U T : Over S} {f : X ⟶ S}
     (a : T ⟶ U) (b : T ⟶ Over.mk f) : T ⟶ component U f :=
   Over.homMk (pullback.lift a.left b.left ((Over.w a).trans (Over.w b).symm))
     (by
@@ -105,21 +107,21 @@ def componentLift {S X : Scheme.{u}} {U T : Over S} {f : X ⟶ S}
 /-- The lift into a component, followed by the projection to the original `S`-scheme, is the
 first given map. -/
 @[reassoc (attr := simp)]
-lemma componentLift_original {S X : Scheme.{u}} {U T : Over S} {f : X ⟶ S}
+lemma componentLift_original {S X : AlgebraicGeometry.Scheme.{u}} {U T : Over S} {f : X ⟶ S}
     (a : T ⟶ U) (b : T ⟶ Over.mk f) :
     componentLift a b ≫ originalProjection U f = a :=
   Over.OverMorphism.ext (pullback.lift_fst _ _ _)
 
 /-- The lift into a component, followed by its structure map to `X`, is the second given map. -/
 @[reassoc (attr := simp)]
-lemma componentLift_structure {S X : Scheme.{u}} {U T : Over S} {f : X ⟶ S}
+lemma componentLift_structure {S X : AlgebraicGeometry.Scheme.{u}} {U T : Over S} {f : X ⟶ S}
     (a : T ⟶ U) (b : T ⟶ Over.mk f) :
     componentLift a b ≫ structureMap f ((Over.pullback f).obj U) = b :=
   Over.OverMorphism.ext (pullback.lift_snd _ _ _)
 
 /-- Two maps into a component of the canonical datum are equal if they agree after the
 projection to the original `S`-scheme and after the structure map to `X`. -/
-lemma component_hom_ext {S X : Scheme.{u}} {U T : Over S} {f : X ⟶ S}
+lemma component_hom_ext {S X : AlgebraicGeometry.Scheme.{u}} {U T : Over S} {f : X ⟶ S}
     {a b : T ⟶ component U f}
     (h₁ : a ≫ originalProjection U f = b ≫ originalProjection U f)
     (h₂ : a ≫ structureMap f ((Over.pullback f).obj U) =
@@ -130,7 +132,7 @@ lemma component_hom_ext {S X : Scheme.{u}} {U T : Over S} {f : X ⟶ S}
 /-- Base change of a morphism `g : U ⟶ V` commutes with the projections of the components to
 the original `S`-schemes. -/
 @[reassoc (attr := simp)]
-lemma componentMap_original {S X : Scheme.{u}} {U V : Over S}
+lemma componentMap_original {S X : AlgebraicGeometry.Scheme.{u}} {U V : Over S}
     (g : U ⟶ V) (f : X ⟶ S) :
     (Over.map f).map ((Over.pullback f).map g) ≫ originalProjection V f =
       originalProjection U f ≫ g :=
@@ -139,7 +141,7 @@ lemma componentMap_original {S X : Scheme.{u}} {U V : Over S}
 /-- Base change of a morphism `g : U ⟶ V` commutes with the structure maps of the components
 to `X`. -/
 @[reassoc (attr := simp)]
-lemma componentMap_structure {S X : Scheme.{u}} {U V : Over S}
+lemma componentMap_structure {S X : AlgebraicGeometry.Scheme.{u}} {U V : Over S}
     (g : U ⟶ V) (f : X ⟶ S) :
     (Over.map f).map ((Over.pullback f).map g) ≫
         structureMap f ((Over.pullback f).obj V) =
@@ -147,21 +149,21 @@ lemma componentMap_structure {S X : Scheme.{u}} {U V : Over S}
   Over.OverMorphism.ext (pullback.lift_snd _ _ _)
 
 /-- The transition map of the canonical descent datum over the pairwise base. -/
-def transition {S X Y : Scheme.{u}} (U : Over S) (f : X ⟶ S) (g : Y ⟶ S) :
+def transition {S X Y : AlgebraicGeometry.Scheme.{u}} (U : Over S) (f : X ⟶ S) (g : Y ⟶ S) :
     component U f ⨯ Over.mk g ⟶ Over.mk f ⨯ component U g :=
   prod.lift (prod.fst ≫ structureMap f ((Over.pullback f).obj U))
     (componentLift (prod.fst ≫ originalProjection U f) prod.snd)
 
 /-- The first factor of the transition map is the structure map of the component to `X`. -/
 @[reassoc (attr := simp)]
-lemma transition_fst {S X Y : Scheme.{u}} (U : Over S)
+lemma transition_fst {S X Y : AlgebraicGeometry.Scheme.{u}} (U : Over S)
     (f : X ⟶ S) (g : Y ⟶ S) :
     transition U f g ≫ prod.fst = prod.fst ≫ structureMap f ((Over.pullback f).obj U) := by
   simp [transition]
 
 /-- The transition map preserves the projection to the original `S`-scheme. -/
 @[reassoc (attr := simp)]
-lemma transition_original {S X Y : Scheme.{u}} (U : Over S)
+lemma transition_original {S X Y : AlgebraicGeometry.Scheme.{u}} (U : Over S)
     (f : X ⟶ S) (g : Y ⟶ S) :
     transition U f g ≫ prod.snd ≫ originalProjection U g =
       prod.fst ≫ originalProjection U f := by
@@ -170,14 +172,14 @@ lemma transition_original {S X Y : Scheme.{u}} (U : Over S)
 /-- The transition map, followed by the structure map of the second component to `Y`, is the
 second projection. -/
 @[reassoc (attr := simp)]
-lemma transition_structure {S X Y : Scheme.{u}} (U : Over S)
+lemma transition_structure {S X Y : AlgebraicGeometry.Scheme.{u}} (U : Over S)
     (f : X ⟶ S) (g : Y ⟶ S) :
     transition U f g ≫ prod.snd ≫ structureMap g ((Over.pullback g).obj U) =
       prod.snd := by
   simp [transition]
 
 /-- The transition map of the canonical descent datum is an isomorphism. -/
-def transitionIso {S X Y : Scheme.{u}} (U : Over S)
+def transitionIso {S X Y : AlgebraicGeometry.Scheme.{u}} (U : Over S)
     (f : X ⟶ S) (g : Y ⟶ S) :
     component U f ⨯ Over.mk g ≅ Over.mk f ⨯ component U g where
   hom := transition U f g
@@ -193,22 +195,22 @@ def transitionIso {S X Y : Scheme.{u}} (U : Over S)
     · apply component_hom_ext <;> simp
 
 /-- The canonical descent datum of a scheme over the base. -/
-def datum {I : Type v} {S : Scheme.{u}}
-    {X : I → Scheme.{u}} (f : ∀ i, X i ⟶ S) (U : Over S) : DescentData f where
+def datum {I : Type v} {S : AlgebraicGeometry.Scheme.{u}}
+    {X : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ S) (U : Over S) : DescentData f where
   obj i := (Over.pullback (f i)).obj U
   gluing i j := Over.isoMk (transitionIso U (f i) (f j)) (by
     apply prod.hom_ext <;> simp [transitionIso])
   cocycle i j k := by
     change prod.map (transition U (f i) (f j)) (𝟙 _) ≫
-      prodMapLastTwo (transition U (f j) (f k)) =
-        prodMapFirstThird (transition U (f i) (f k))
+      CategoryTheory.Limits.prodMapLastTwo (transition U (f j) (f k)) =
+        CategoryTheory.Limits.prodMapFirstThird (transition U (f i) (f k))
     apply prod.hom_ext
-    · apply prod.hom_ext <;> simp [prodMapLastTwo, prodMapFirstThird]
-    · apply component_hom_ext <;> simp [prodMapLastTwo, prodMapFirstThird]
+    · apply prod.hom_ext <;> simp [CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird]
+    · apply component_hom_ext <;> simp [CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird]
 
 /-- The canonical descent datum is functorial in the scheme over the base. -/
-def functor {I : Type v} {S : Scheme.{u}}
-    {X : I → Scheme.{u}} (f : ∀ i, X i ⟶ S) : Over S ⥤ DescentData f where
+def functor {I : Type v} {S : AlgebraicGeometry.Scheme.{u}}
+    {X : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ S) : Over S ⥤ DescentData f where
   obj := datum f
   map {U V} g :=
     { hom i := (Over.pullback (f i)).map g
@@ -224,7 +226,7 @@ def functor {I : Type v} {S : Scheme.{u}}
 
 /-- The gluing isomorphism of the canonical descent datum preserves the projection to the
 original scheme over `S`. -/
-public lemma datum_gluing_proj {I : Type v} {S : Scheme.{u}} {X : I → Scheme.{u}}
+public lemma datum_gluing_proj {I : Type v} {S : AlgebraicGeometry.Scheme.{u}} {X : I → AlgebraicGeometry.Scheme.{u}}
     (f : ∀ i, X i ⟶ S) (U : Over S) (i j : I) :
     ((datum f U).gluingPullbackIso i j).hom ≫
         pullback.snd (f i) (pullback.snd U.hom (f j) ≫ f j) ≫
@@ -253,8 +255,8 @@ it sends a scheme `U` over `S` to the descent datum whose components are the fib
 `U` with the members of the family, with the gluing isomorphisms that preserve the projection to
 `U`. -/
 @[stacks 02VU "part (1)", implicit_reducible]
-def canonicalFamilyDescentFunctor {I : Type v} {S : Scheme.{u}}
-    {X : I → Scheme.{u}} (f : ∀ i, X i ⟶ S) :
+def canonicalFamilyDescentFunctor {I : Type v} {S : AlgebraicGeometry.Scheme.{u}}
+    {X : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ S) :
     CanonicalDescentFunctor f where
   functor := CanonicalDatum.functor f
   obj _ _ := rfl
@@ -284,7 +286,7 @@ def canonicalFamilyDescentFunctor {I : Type v} {S : Scheme.{u}}
 
 namespace DescentData
 
-variable {I : Type v} {S : Scheme.{u}} {X : I → Scheme.{u}} {f : ∀ i, X i ⟶ S}
+variable {I : Type v} {S : AlgebraicGeometry.Scheme.{u}} {X : I → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ S}
 
 /-- A descent datum relative to a family is effective if it is isomorphic to the canonical
 descent datum of some scheme over the common base. -/
@@ -299,3 +301,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

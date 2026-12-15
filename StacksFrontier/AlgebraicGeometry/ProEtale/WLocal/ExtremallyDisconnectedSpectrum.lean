@@ -50,11 +50,12 @@ stratum as a finite disjoint union of copies of that stratum.
 * [Stacks Project, Tag 0985](https://stacks.math.columbia.edu/tag/0985)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
@@ -612,3 +613,4 @@ theorem extremallyDisconnected_primeSpectrum_of_quasiFinite
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

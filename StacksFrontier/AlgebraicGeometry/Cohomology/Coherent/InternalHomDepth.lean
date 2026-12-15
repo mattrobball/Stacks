@@ -67,17 +67,19 @@ presentation for Tag 01CP, and the target only finite over the local ring.
 * [Stacks Project, Tag 0AV5](https://stacks.math.columbia.edu/tag/0AV5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 open Stacks.AlgebraicGeometry.ReflexiveModules
 open Stacks.SheafOfModules.SheafHomStalk
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- A representative of the internal hom of two modules on a scheme, in the sense of
 [Stacks, Tag 01CO]: the construction of
@@ -105,8 +107,8 @@ public noncomputable def internalHomStalkEquiv (F G : X.Modules) [F.IsFinitePres
 /-- **The support of the stalk of an internal hom lies in the support of the target stalk.**
 For coherent modules on a locally Noetherian scheme, every prime of `𝒪_{X,x}` in the support of
 `SheafHom(F, G)_x` is in the support of `G_x`. -/
-public theorem support_stalk_internalHom_subset [IsLocallyNoetherian X] (F G : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] [_root_.SheafOfModules.IsCoherent G]
+public theorem support_stalk_internalHom_subset [AlgebraicGeometry.IsLocallyNoetherian X] (F G : X.Modules)
+    [Root.SheafOfModules.IsCoherent F] [Root.SheafOfModules.IsCoherent G]
     (H : SheafHom X.sheaf F G) (x : X) :
     Module.support (X.presheaf.stalk x) ((internalHomOf H).presheaf.stalk x) ⊆
       Module.support (X.presheaf.stalk x) (G.presheaf.stalk x) := by
@@ -120,8 +122,8 @@ public theorem support_stalk_internalHom_subset [IsLocallyNoetherian X] (F G : X
 
 /-- **The stalk of an internal hom has support of no larger dimension than the target stalk.**
 -/
-public theorem supportDim_stalk_internalHom_le [IsLocallyNoetherian X] (F G : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] [_root_.SheafOfModules.IsCoherent G]
+public theorem supportDim_stalk_internalHom_le [AlgebraicGeometry.IsLocallyNoetherian X] (F G : X.Modules)
+    [Root.SheafOfModules.IsCoherent F] [Root.SheafOfModules.IsCoherent G]
     (H : SheafHom X.sheaf F G) (x : X) :
     Module.supportDim (X.presheaf.stalk x) ((internalHomOf H).presheaf.stalk x) ≤
       Module.supportDim (X.presheaf.stalk x) (G.presheaf.stalk x) :=
@@ -130,8 +132,8 @@ public theorem supportDim_stalk_internalHom_le [IsLocallyNoetherian X] (F G : X.
 
 /-- The depth bounds of Tag 0EBC, as a conjunction: the stalk of `SheafHom(F, G)` at `x` has depth
 at least `n` as soon as `G_x` does, for `n = 1` and `n = 2`. -/
-private theorem one_le_and_two_le_depth_stalk_internalHom [IsLocallyNoetherian X]
-    (F G : X.Modules) [_root_.SheafOfModules.IsCoherent F] [_root_.SheafOfModules.IsCoherent G]
+private theorem one_le_and_two_le_depth_stalk_internalHom [AlgebraicGeometry.IsLocallyNoetherian X]
+    (F G : X.Modules) [Root.SheafOfModules.IsCoherent F] [Root.SheafOfModules.IsCoherent G]
     (H : SheafHom X.sheaf F G) (x : X) :
     ((1 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (G.presheaf.stalk x) →
@@ -154,8 +156,8 @@ private theorem one_le_and_two_le_depth_stalk_internalHom [IsLocallyNoetherian X
 /-- **[Stacks, Tag 0EBC], part (1).** For coherent modules on a locally Noetherian scheme, the
 stalk of `SheafHom(F, G)` at `x` has depth at least one as soon as `G_x` does. -/
 @[stacks 0EBC "part (1)"]
-public theorem one_le_depth_stalk_internalHom [IsLocallyNoetherian X] (F G : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] [_root_.SheafOfModules.IsCoherent G]
+public theorem one_le_depth_stalk_internalHom [AlgebraicGeometry.IsLocallyNoetherian X] (F G : X.Modules)
+    [Root.SheafOfModules.IsCoherent F] [Root.SheafOfModules.IsCoherent G]
     (H : SheafHom X.sheaf F G) (x : X)
     (hx : (1 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
       (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (G.presheaf.stalk x)) :
@@ -167,8 +169,8 @@ public theorem one_le_depth_stalk_internalHom [IsLocallyNoetherian X] (F G : X.M
 /-- **[Stacks, Tag 0EBC], part (2).** For coherent modules on a locally Noetherian scheme, the
 stalk of `SheafHom(F, G)` at `x` has depth at least two as soon as `G_x` does. -/
 @[stacks 0EBC "part (2)"]
-public theorem two_le_depth_stalk_internalHom [IsLocallyNoetherian X] (F G : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] [_root_.SheafOfModules.IsCoherent G]
+public theorem two_le_depth_stalk_internalHom [AlgebraicGeometry.IsLocallyNoetherian X] (F G : X.Modules)
+    [Root.SheafOfModules.IsCoherent F] [Root.SheafOfModules.IsCoherent G]
     (H : SheafHom X.sheaf F G) (x : X)
     (hx : (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
       (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (G.presheaf.stalk x)) :
@@ -201,8 +203,8 @@ private theorem min_le_of_depth_transfer {k : ℕ} (hk : k ≤ 2) {dH dG : WithB
 /-- **[Stacks, Tag 0AXQ], part (1).** On a locally Noetherian scheme the internal hom of
 coherent modules into a module satisfying Serre's condition `(S₁)` satisfies `(S₁)`. -/
 @[stacks 0AXQ "hom_into_s1"]
-public theorem sheafHasPropertySk_one_internalHom [IsLocallyNoetherian X] (F G : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] [_root_.SheafOfModules.IsCoherent G]
+public theorem sheafHasPropertySk_one_internalHom [AlgebraicGeometry.IsLocallyNoetherian X] (F G : X.Modules)
+    [Root.SheafOfModules.IsCoherent F] [Root.SheafOfModules.IsCoherent G]
     (H : SheafHom X.sheaf F G) (hG : SheafHasPropertySk X G 1) :
     SheafHasPropertySk X (internalHomOf H) 1 :=
   sheafHasPropertySk_of_forall _ 1 fun x ↦
@@ -213,8 +215,8 @@ public theorem sheafHasPropertySk_one_internalHom [IsLocallyNoetherian X] (F G :
 /-- **[Stacks, Tag 0AXQ], part (2).** On a locally Noetherian scheme the internal hom of
 coherent modules into a module satisfying Serre's condition `(S₂)` satisfies `(S₂)`. -/
 @[stacks 0AXQ "hom_into_s2"]
-public theorem sheafHasPropertySk_two_internalHom [IsLocallyNoetherian X] (F G : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] [_root_.SheafOfModules.IsCoherent G]
+public theorem sheafHasPropertySk_two_internalHom [AlgebraicGeometry.IsLocallyNoetherian X] (F G : X.Modules)
+    [Root.SheafOfModules.IsCoherent F] [Root.SheafOfModules.IsCoherent G]
     (H : SheafHom X.sheaf F G) (hG : SheafHasPropertySk X G 2) :
     SheafHasPropertySk X (internalHomOf H) 2 :=
   sheafHasPropertySk_of_forall _ 2 fun x ↦
@@ -225,3 +227,4 @@ public theorem sheafHasPropertySk_two_internalHom [IsLocallyNoetherian X] (F G :
 end AlgebraicGeometry
 
 end
+end Stacks

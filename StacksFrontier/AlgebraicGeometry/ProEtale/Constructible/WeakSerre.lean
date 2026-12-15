@@ -50,29 +50,31 @@ constancy of finite type.
 * [Stacks Project, Tag 0754](https://stacks.math.columbia.edu/tag/0754)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.ConstantSheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.ConstantSheaf
 open scoped ZeroObject
 
 universe u v w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} {Λ : Type v} [CommRing Λ]
+variable {X : AlgebraicGeometry.Scheme.{u}} {Λ : Type v} [CommRing Λ]
 
 /-- **Local constancy of finite type passes to a refinement.** If the restriction of `F` to every
 stratum of `s` is locally constant of finite type, then so is its restriction to every stratum of
 a refinement `r` of `s`. -/
 public theorem isFiniteTypeLocallyConstantModuleSheaf_of_refines {U : X.Opens}
     {r s : Scheme.ConstructibleStratification X U} (hrs : r.Refines s)
-    {F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)}
+    {F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)}
     (hs : ∀ i, IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, max v w, v}
-      (Scheme.ProEt.topology (s.piece i)) Λ
+      (AlgebraicGeometry.Scheme.ProEt.topology (s.piece i)) Λ
       ((proetaleModuleInverseImage.{u, v, w} (s.inclusion i) Λ).obj F))
     (k : Fin r.n) :
     IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, max v w, v}
-      (Scheme.ProEt.topology (r.piece k)) Λ
+      (AlgebraicGeometry.Scheme.ProEt.topology (r.piece k)) Λ
       ((proetaleModuleInverseImage.{u, v, w} (r.inclusion k) Λ).obj F) := by
   obtain ⟨i, a, -, hfac⟩ := hrs k
   rw [← hfac]
@@ -87,11 +89,11 @@ sheaves of `Λ`-modules on the small pro-étale site of `X`, every affine open o
 partition into constructible locally closed subschemes on each of whose strata all of them are
 locally constant of finite type. -/
 public theorem exists_stratification_forall {n : ℕ}
-    {F : Fin n → Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)}
+    {F : Fin n → Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)}
     (hF : ∀ j, IsConstructibleModuleSheaf'.{u, v, w} X Λ (F j)) (U : X.affineOpens) :
     ∃ r : Scheme.ConstructibleStratification X U.val, ∀ k j,
       IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, max v w, v}
-        (Scheme.ProEt.topology (r.piece k)) Λ
+        (AlgebraicGeometry.Scheme.ProEt.topology (r.piece k)) Λ
         ((proetaleModuleInverseImage.{u, v, w} (r.inclusion k) Λ).obj (F j)) := by
   choose s hs using fun j => hF j U
   obtain ⟨r, hr⟩ := Scheme.ConstructibleStratification.exists_refines_forall s
@@ -100,7 +102,7 @@ public theorem exists_stratification_forall {n : ℕ}
 /-- A zero sheaf of `Λ`-modules on the small pro-étale site is constructible: its inverse image
 to the single stratum of any affine open is zero, hence locally constant of finite type. -/
 public theorem isConstructibleModuleSheaf'_of_isZero
-    {F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)} (hF : IsZero F) :
+    {F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)} (hF : IsZero F) :
     IsConstructibleModuleSheaf'.{u, v, w} X Λ F := fun U =>
   ⟨Scheme.ConstructibleStratification.single X U.val, fun _ =>
     ObjectProperty.prop_of_isZero _ (Functor.map_isZero _ hF)⟩
@@ -111,21 +113,22 @@ small pro-étale site of a scheme `X` form a weak Serre subcategory of all sheav
 `Λ`-modules on that site. There is no hypothesis on `X`. -/
 @[stacks 09B5]
 public theorem isWeakSerreClass_isConstructibleModuleSheaf' :
-    ObjectProperty.IsWeakSerreClass
-      (fun F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ) =>
+    CategoryTheory.ObjectProperty.IsWeakSerreClass
+      (fun F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ) =>
         IsConstructibleModuleSheaf'.{u, v, w} X Λ F) := by
-  refine (ObjectProperty.isWeakSerreClass_iff_prop_obj₂_of_exact _).2
+  refine (CategoryTheory.ObjectProperty.isWeakSerreClass_iff_prop_obj₂_of_exact _).2
     ⟨⟨0, isConstructibleModuleSheaf'_of_isZero (isZero_zero _)⟩, ?_⟩
   intro S hS h₀ h₁ h₃ h₄ U
   obtain ⟨r, hr⟩ := exists_stratification_forall
     (F := ![S.obj' 0, S.obj' 1, S.obj' 3, S.obj' 4]) (fun j => by fin_cases j <;> assumption) U
   refine ⟨r, fun k => ?_⟩
-  exact ObjectProperty.prop_obj₂_of_exact
+  exact CategoryTheory.ObjectProperty.prop_obj₂_of_exact
     (P := IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, max v w, v}
-      (Scheme.ProEt.topology (r.piece k)) Λ)
+      (AlgebraicGeometry.Scheme.ProEt.topology (r.piece k)) Λ)
     (((proetaleModuleInverseImage.{u, v, w} (r.inclusion k) Λ).mapComposableArrows 4).obj S)
     (mapComposableArrows_exact _ S hS) (hr k 0) (hr k 1) (hr k 2) (hr k 3)
 
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

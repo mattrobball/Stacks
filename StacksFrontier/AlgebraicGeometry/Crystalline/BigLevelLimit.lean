@@ -41,6 +41,7 @@ and the transitions of this tower are surjective (`surjective_levelSectionsTrans
   level is, in `D(Mod_A)`, the leg of the cone of complexes.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -53,7 +54,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.AlgebraicGeometry Opposite
 
 universe wB wA u
 
@@ -83,7 +84,7 @@ lemma ι_map_Qh_map_natTrans_app {C M : Type*} [Category* C] [Category* M]
     (α : F ⟶ G)
     (K : CochainComplex C ℤ) (hK : CochainComplex.plus C K) :
     DerivedCategory.Plus.ι.map (DerivedCategory.Plus.Qh.map
-        ((Functor.mapHomotopyCategoryPlusNatTrans α).app
+        ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans α).app
           ((HomotopyCategory.Plus.quotient C).obj ⟨K, hK⟩))) ≫
       (DerivedCategory.quotientCompQhIso M).hom.app ((G.mapHomologicalComplex _).obj K) =
     (DerivedCategory.quotientCompQhIso M).hom.app ((F.mapHomologicalComplex _).obj K) ≫
@@ -107,9 +108,9 @@ lemma ι_map_Qh_map_transition_comp {C₀ C₁ C₂ M₁ M₂ A : Type*} [Catego
     (hg : g.hom = (HomotopyCategory.quotient C₂ _).map
       ((NatTrans.mapHomologicalComplex c.hom (ComplexShape.up ℤ)).app K)) :
     DerivedCategory.Plus.ι.map (DerivedCategory.Plus.Qh.map
-        (r₁.mapHomotopyCategoryPlus.map ((Functor.mapHomotopyCategoryPlusNatTrans α).app
+        (r₁.mapHomotopyCategoryPlus.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans α).app
             (P₁.mapHomotopyCategoryPlus.obj ((HomotopyCategory.Plus.quotient C₀).obj ⟨K, hK⟩))) ≫
-          (Functor.mapHomotopyCategoryPlusNatTrans ρ₀).app
+          (CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans ρ₀).app
             (Γ₂.mapHomotopyCategoryPlus.obj (P'.mapHomotopyCategoryPlus.obj
               (P₁.mapHomotopyCategoryPlus.obj
                 ((HomotopyCategory.Plus.quotient C₀).obj ⟨K, hK⟩)))) ≫
@@ -176,7 +177,7 @@ abbrev levelRestrictScalars {e : ℕ} (he : S.IsLevel e) :
 /-- **`RΓ(CRIS(X/S_{e(n)}), N_{e(n)})`, read in `D⁺(Mod_A)`.** -/
 abbrev levelDerived (n : ℕ) (N : SmallSite.BigModuleSheaf S) :
     DerivedCategory.Plus (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤)) :=
-  (S.levelRestrictScalars (hN.isLevel n)).mapDerivedCategoryPlus.obj
+  (CategoryTheory.Functor.mapDerivedCategoryPlus (S.levelRestrictScalars (hN.isLevel n))).obj
     ((SmallSite.derivedBigModuleGlobalSections (S.levelSituation (hN.isLevel n))).obj
       ((S.levelPullback (hN.isLevel n)).obj N))
 
@@ -191,12 +192,12 @@ abbrev levelDerivedProj (n : ℕ) (N : SmallSite.BigModuleSheaf S) :
 restriction of scalars along `A ⟶ A/p^{e(n)}`: the transformation of induced functors of the
 composition `ModuleCat.restrictScalarsComp'`. -/
 abbrev levelDerivedRestrictComp (n : ℕ) :
-    (ModuleCat.restrictScalars.{u + 1} (SmallSite.baseChangeRingHom
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{u + 1} (SmallSite.baseChangeRingHom
         (S.levelTransition (hN.isLevel n) (hN.isLevel (n + 1))
-          (hN.le_succ n)))).mapDerivedCategoryPlus ⋙
-      (S.levelRestrictScalars (hN.isLevel (n + 1))).mapDerivedCategoryPlus ⟶
-        (S.levelRestrictScalars (hN.isLevel n)).mapDerivedCategoryPlus :=
-  Functor.mapDerivedCategoryPlusCompTransOfComp
+          (hN.le_succ n))))) ⋙
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (S.levelRestrictScalars (hN.isLevel (n + 1)))) ⟶
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (S.levelRestrictScalars (hN.isLevel n))) :=
+  CategoryTheory.Functor.mapDerivedCategoryPlusCompTransOfComp
     (S.levelRestrictScalarsComp (hN.isLevel n) (hN.isLevel (n + 1)) (hN.le_succ n))
 
 /-- **The transition `RΓ(CRIS(X/S_{e(n+1)}), N_{e(n+1)}) ⟶ RΓ(CRIS(X/S_{e(n)}), N_{e(n)})`** in
@@ -205,13 +206,13 @@ abbrev levelDerivedRestrictComp (n : ℕ) :
 `N_{e(n+1)}` to `CRIS(X/S_{e(n)})` with `N_{e(n)}`. -/
 def levelDerivedTransition (n : ℕ) (N : SmallSite.BigModuleSheaf S) :
     S.levelDerived hN (n + 1) N ⟶ S.levelDerived hN n N :=
-  (S.levelRestrictScalars (hN.isLevel (n + 1))).mapDerivedCategoryPlus.map
+  (CategoryTheory.Functor.mapDerivedCategoryPlus (S.levelRestrictScalars (hN.isLevel (n + 1)))).map
       (SmallSite.derivedChangeBaseBigGlobalSectionsMap
         (S.levelTransition (hN.isLevel n) (hN.isLevel (n + 1)) (hN.le_succ n)) (𝟙 S.X)
         (S.levelTransition_condition (hN.isLevel n) (hN.isLevel (n + 1)) (hN.le_succ n))
         ((S.levelPullback (hN.isLevel (n + 1))).obj N)) ≫
     (S.levelDerivedRestrictComp hN n).app _ ≫
-      (S.levelRestrictScalars (hN.isLevel n)).mapDerivedCategoryPlus.map
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (S.levelRestrictScalars (hN.isLevel n))).map
         ((SmallSite.derivedBigModuleGlobalSections (S.levelSituation (hN.isLevel n))).map
           ((S.levelPullbackCompIso (hN.isLevel n) (hN.isLevel (n + 1)) (hN.le_succ n)).hom.app N))
 
@@ -247,9 +248,9 @@ instance isIso_Qh_map_resolutionHom :
 instance isIso_unit_resolutionPlus :
     IsIso ((SmallSite.bigBaseModuleGlobalSections S).rightDerivedFunctorPlusUnith.app
       (resolutionPlus S R)) :=
-  Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic _ _ fun q => by
+  CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic _ _ fun q => by
     have : Injective ((resolutionPlus S R).obj.as.X q) := R.injective q
-    exact Functor.rightAcyclic_of_injective _ _
+    exact CategoryTheory.Functor.rightAcyclic_of_injective _ _
 
 /-- The restriction of the resolution to a level is by injectives, so the unit of `RΓ` is
 invertible on it. -/
@@ -257,11 +258,11 @@ instance isIso_unit_levelPullback_resolutionPlus (n : ℕ) :
     IsIso ((SmallSite.bigBaseModuleGlobalSections
       (S.levelSituation (hN.isLevel n))).rightDerivedFunctorPlusUnith.app
         ((S.levelPullback (hN.isLevel n)).mapHomotopyCategoryPlus.obj (resolutionPlus S R))) :=
-  Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic _ _ fun q => by
+  CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic _ _ fun q => by
     have : Injective (((S.levelPullback (hN.isLevel n)).mapHomotopyCategoryPlus.obj
         (resolutionPlus S R)).obj.as.X q) :=
       S.injective_levelPullback_obj (hN.isLevel n) (R.cocomplex.X q)
-    exact Functor.rightAcyclic_of_injective _ _
+    exact CategoryTheory.Functor.rightAcyclic_of_injective _ _
 
 /-- **`RΓ(CRIS(X/S_{e(n)}), N_{e(n)})` computed on the injective resolution of `N`**: the
 restriction of the resolution to the level is a resolution by injectives. -/
@@ -271,25 +272,25 @@ def levelResolutionIso (n : ℕ) :
         ((SmallSite.bigBaseModuleGlobalSections
           (S.levelSituation (hN.isLevel n))).mapHomotopyCategoryPlus.obj
           ((S.levelPullback (hN.isLevel n)).mapHomotopyCategoryPlus.obj (resolutionPlus S R)))) :=
-  (S.levelRestrictScalars (hN.isLevel n)).mapDerivedCategoryPlus.mapIso
-      ((SmallSite.bigBaseModuleGlobalSections
-        (S.levelSituation (hN.isLevel n))).rightDerivedFunctorPlusResolutionIso
-        (Functor.pushResolution (S.levelPullback (hN.isLevel n)) (resolutionHom S R))) ≪≫
-    (S.levelRestrictScalars (hN.isLevel n)).mapDerivedCategoryPlusFactorsh.app _
+  (CategoryTheory.Functor.mapDerivedCategoryPlus (S.levelRestrictScalars (hN.isLevel n))).mapIso
+      ((CategoryTheory.Functor.rightDerivedFunctorPlusResolutionIso (SmallSite.bigBaseModuleGlobalSections
+        (S.levelSituation (hN.isLevel n)))
+        (CategoryTheory.Functor.pushResolution (S.levelPullback (hN.isLevel n)) (resolutionHom S R)))) ≪≫
+    (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (S.levelRestrictScalars (hN.isLevel n))).app _
 
 /-- **`RΓ(CRIS(X/S), N)` computed on the injective resolution of `N`.** -/
 abbrev baseResolutionIso :=
-  (SmallSite.bigBaseModuleGlobalSections S).rightDerivedFunctorPlusResolutionIso (resolutionHom S R)
+  (CategoryTheory.Functor.rightDerivedFunctorPlusResolutionIso (SmallSite.bigBaseModuleGlobalSections S) (resolutionHom S R))
 
 /-- **The comparison with a level, computed on the resolution**, is the restriction of global
 sections applied termwise. -/
 theorem levelDerivedProj_comp_levelResolutionIso (n : ℕ) :
     S.levelDerivedProj hN n N ≫ (S.levelResolutionIso hN R n).hom =
       (S.baseResolutionIso R).hom ≫ DerivedCategory.Plus.Qh.map
-        ((Functor.mapHomotopyCategoryPlusNatTrans (S.levelSectionsTrans (hN.isLevel n))).app
+        ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans (S.levelSectionsTrans (hN.isLevel n))).app
           (resolutionPlus S R)) := by
   rw [levelDerivedProj, SmallSite.derivedChangeBaseBigGlobalSectionsMap_eq_derivedSquareMap]
-  exact Functor.derivedSquareMap_comp_resolutionIso _ N _
+  exact CategoryTheory.Functor.derivedSquareMap_comp_resolutionIso _ N _
 
 /-- The restriction of the resolution to `CRIS(X/S_{e(n)})` through `CRIS(X/S_{e(n+1)})` is again
 by injectives: it is isomorphic to the restriction to `CRIS(X/S_{e(n)})`. -/
@@ -300,7 +301,7 @@ instance isIso_unit_levelStepPullback_resolutionPlus (n : ℕ) :
           (hN.le_succ n)).mapHomotopyCategoryPlus.obj
           ((S.levelPullback (hN.isLevel (n + 1))).mapHomotopyCategoryPlus.obj
             (resolutionPlus S R)))) :=
-  Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic _ _ fun q => by
+  CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic _ _ fun q => by
     have : Injective ((S.levelPullback (hN.isLevel n)).obj (R.cocomplex.X q)) :=
       S.injective_levelPullback_obj (hN.isLevel n) (R.cocomplex.X q)
     have : Injective (((S.levelStepPullback (hN.isLevel n) (hN.isLevel (n + 1))
@@ -309,7 +310,7 @@ instance isIso_unit_levelStepPullback_resolutionPlus (n : ℕ) :
             (resolutionPlus S R))).obj.as.X q) :=
       Injective.of_iso ((S.levelPullbackCompIso (hN.isLevel n) (hN.isLevel (n + 1))
         (hN.le_succ n)).app (R.cocomplex.X q)).symm inferInstance
-    exact Functor.rightAcyclic_of_injective _ _
+    exact CategoryTheory.Functor.rightAcyclic_of_injective _ _
 
 /-- The degreewise identification of the two restrictions of the resolution to
 `CRIS(X/S_{e(n)})`, in the bounded below homotopy category. -/
@@ -328,13 +329,13 @@ theorem levelDerivedTransition_comp_levelResolutionIso (n : ℕ) :
     S.levelDerivedTransition hN n N ≫ (S.levelResolutionIso hN R n).hom =
       (S.levelResolutionIso hN R (n + 1)).hom ≫ DerivedCategory.Plus.Qh.map
         ((S.levelRestrictScalars (hN.isLevel (n + 1))).mapHomotopyCategoryPlus.map
-            ((Functor.mapHomotopyCategoryPlusNatTrans (changeBaseBigBaseGlobalSectionsTrans
+            ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans (changeBaseBigBaseGlobalSectionsTrans
               (S.levelTransition (hN.isLevel n) (hN.isLevel (n + 1)) (hN.le_succ n)) (𝟙 S.X)
               (S.levelTransition_condition (hN.isLevel n) (hN.isLevel (n + 1))
                 (hN.le_succ n)))).app
               ((S.levelPullback (hN.isLevel (n + 1))).mapHomotopyCategoryPlus.obj
                 (resolutionPlus S R))) ≫
-          (Functor.mapHomotopyCategoryPlusNatTrans
+          (CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans
             (S.levelRestrictScalarsComp (hN.isLevel n) (hN.isLevel (n + 1))
               (hN.le_succ n))).app
             ((SmallSite.bigBaseModuleGlobalSections
@@ -347,17 +348,17 @@ theorem levelDerivedTransition_comp_levelResolutionIso (n : ℕ) :
             ((SmallSite.bigBaseModuleGlobalSections
               (S.levelSituation (hN.isLevel n))).mapHomotopyCategoryPlus.map
               (S.levelStepResolutionHom hN R n))) := by
-  have hg := Functor.pushResolution_quotientHomMk_comp
+  have hg := CategoryTheory.Functor.pushResolution_quotientHomMk_comp
     (S.levelPullbackCompIso (hN.isLevel n) (hN.isLevel (n + 1)) (hN.le_succ n))
     R.boundedBelow R.ι (S.levelStepResolutionHom hN R n) rfl
-  have key := Functor.derivedSquareMap_transition_resolutionIso
+  have key := CategoryTheory.Functor.derivedSquareMap_transition_resolutionIso
     (changeBaseBigBaseGlobalSectionsTrans
       (S.levelTransition (hN.isLevel n) (hN.isLevel (n + 1)) (hN.le_succ n)) (𝟙 S.X)
       (S.levelTransition_condition (hN.isLevel n) (hN.isLevel (n + 1)) (hN.le_succ n)))
     (S.levelPullbackCompIso (hN.isLevel n) (hN.isLevel (n + 1)) (hN.le_succ n))
     (S.levelRestrictScalarsComp (hN.isLevel n) (hN.isLevel (n + 1)) (hN.le_succ n))
     (S.levelDerivedRestrictComp hN n)
-    (fun L => Functor.mapDerivedCategoryPlusCompTransOfComp_compat _ L) N (resolutionHom S R)
+    (fun L => CategoryTheory.Functor.mapDerivedCategoryPlusCompTransOfComp_compat _ L) N (resolutionHom S R)
     (S.levelStepResolutionHom hN R n) hg
   rw [levelDerivedTransition, SmallSite.derivedChangeBaseBigGlobalSectionsMap_eq_derivedSquareMap]
   simp only [levelResolutionIso, Iso.trans_hom, Iso.app_hom, Category.assoc]
@@ -549,7 +550,7 @@ of the cone at `⟨n⟩` with these by their indices, instead of unfolding the r
 sections at two spellings of the level. -/
 theorem ι_map_Qh_map_levelSectionsTrans_app (n : ℕ) :
     DerivedCategory.Plus.ι.map (DerivedCategory.Plus.Qh.map
-        ((Functor.mapHomotopyCategoryPlusNatTrans (S.levelSectionsTrans (hN.isLevel n))).app
+        ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans (S.levelSectionsTrans (hN.isLevel n))).app
           (resolutionPlus S R))) ≫
       (DerivedCategory.quotientCompQhIso _).hom.app (S.levelSectionsComplex hN R n) =
     (DerivedCategory.quotientCompQhIso _).hom.app (S.levelSectionsComplexCone hN R).pt ≫
@@ -570,3 +571,5 @@ theorem levelDerivedProj_comp_levelResolutionQIso (n : ℕ) :
 end Resolution
 
 end Crystalline.GlobalCrystallineSituation
+end
+end Stacks

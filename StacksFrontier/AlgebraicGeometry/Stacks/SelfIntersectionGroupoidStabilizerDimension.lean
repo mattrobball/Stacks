@@ -148,15 +148,17 @@ a step of the proof of **Stacks 06MF**.
 * [Stacks Project, Tag 0ACA](https://stacks.math.columbia.edu/tag/0ACA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site of `S` (instance search times out without this
 shortcut). -/
@@ -193,24 +195,24 @@ theorem nonempty_equivalenceOver_twoFibreProduct_sitePullbackObj
     (U : BigFppfOver B S hS) (p : schemeStack.{u, w} B S hS U ⟶ 𝒴₀) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver
       (AlgebraicStacks.twoFibreProduct B S hS (p ≫ q) (p ≫ q)).val.val.p
-      (presheafOfCategories (yoneda.obj (sitePullbackObj B S hS
+      (CategoryTheory.presheafOfCategories (yoneda.obj (sitePullbackObj B S hS
         (siteMap B S hS (p ≫ q)) (siteMap B S hS (p ≫ q))) ⋙ typeToCat)).p) := by
   classical
   set m := siteMap B S hS (p ≫ q) with hm
   let θ : schemeStackMap.{u, w} B S hS m ≅ p ≫ q := (schemeStackMapIso B S hS (p ≫ q)).symm
   let Wsq := ((schemeStackSquare.{u, w} B S hS
     (isPullback_sitePullback B S hS m m).w).reindexFst θ).reindexSnd θ
-  have hWsq : Bicategory.IsTwoFibreProduct Wsq :=
-    Bicategory.isTwoFibreProduct_reindexSnd θ (Bicategory.isTwoFibreProduct_reindexFst θ
+  have hWsq : CategoryTheory.Bicategory.IsTwoFibreProduct Wsq :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_reindexSnd θ (CategoryTheory.Bicategory.isTwoFibreProduct_reindexFst θ
       (isTwoFibreProduct_sitePullbackStackSquare.{u, w} B S hS m m))
-  let a₀ : Bicategory.TwoCommSq.PreHom
+  let a₀ : CategoryTheory.Bicategory.TwoCommSq.PreHom
       (AlgebraicStacks.twoFibreProductSquare B S hS (p ≫ q) (p ≫ q)) Wsq :=
     Quotient.out (hWsq.from _)
   exact (StacksRepresentableCFG.nonempty_equivalenceOver_of_isEquivalence
     (AlgebraicStacks.twoFibreProductSquare B S hS (p ≫ q) (p ≫ q)).pt.val.property
     Wsq.pt.val.property
-    (CatFiberedInGroupoids.homFunctor a₀.hom.hom)
-    (CatFiberedInGroupoids.homFunctor_comp_p a₀.hom.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor a₀.hom.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p a₀.hom.hom)
     (isEquivalence_of_isTwoFibreProductAlgebraicStacks B S hS
       (AlgebraicStacks.isTwoFibreProduct_twoFibreProductSquare B S hS (p ≫ q) (p ≫ q))
       hWsq a₀)).map
@@ -223,7 +225,7 @@ variable {𝒳 : AlgebraicStacks.{u, w} B S hS} (kObj : BigFppfOver B S hS)
   (Rsp : AlgebraicSpaces B S hS)
   (eR : StacksRepresentableCFG.EquivalenceOver
     (AlgebraicStacks.twoFibreProduct B S hS ξ ξ).val.val.p
-    (presheafOfCategories (Rsp.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (Rsp.obj ⋙ typeToCat)).p)
 
 /-- An isomorphism of presheaves on the big fppf site of `S` is an étale chart morphism: it is
 representable because it is invertible, and every base change of it is invertible, hence étale,
@@ -231,7 +233,7 @@ on the underlying schemes. -/
 private theorem inverseImageEtale_presheaf_of_isIso
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (b : F ⟶ G) [IsIso b] :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) b := by
   refine ⟨Functor.relativelyRepresentable.of_isIso yoneda b, ?_⟩
   intro A D g fst snd hpb
@@ -297,7 +299,7 @@ theorem prop_sourceTarget_pointGroupoid
         (schemeStack.{u, w} B S hS kObj).val (schemeStack.{u, w} B S hS kObj).val
         (schemeStack.{u, w} B S hS (Over.mk (𝟙 (B.obj hS)))).val
         (ξ ≫ σ).hom (ξ ≫ σ).hom).IsFibered :=
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (ξ ≫ σ).hom (ξ ≫ σ).hom).pt.property.isFibered
     rw [hm, ← representingMap_representedChart_eq_yoneda_map_siteMap B S hS (ξ ≫ σ), hrmfst, hrmsnd]
     exact isPullback_representingMap_twoFibreProductSquare B S hS
@@ -478,7 +480,7 @@ section FiniteType
 variable (Usp : AlgebraicSpaces B S hS)
   (eU : StacksRepresentableCFG.EquivalenceOver
     (schemeStack.{u, w} B S hS kObj).val.val.p
-    (presheafOfCategories (Usp.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (Usp.obj ⋙ typeToCat)).p)
 
 /-- **The target morphism of a self-intersection groupoid is locally of finite type as soon as
 the point is.** The first projection of the canonical 2-fibre product square of the cospan
@@ -513,7 +515,7 @@ theorem isLocallyOfFiniteType_relationSource
     (AlgebraicStacks.twoFibreProductSquare B S hS ξ ξ).snd
     (AlgebraicStacks.isLocallyOfFiniteType_baseChange B S hS ξ ξ
       (AlgebraicStacks.twoFibreProductSquare B S hS ξ ξ).swap
-      (Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap
         (AlgebraicStacks.isTwoFibreProduct_twoFibreProductSquare B S hS ξ ξ)) hξ)
 
 end FiniteType
@@ -541,15 +543,15 @@ theorem isLocallyOfFiniteType_target_pointGroupoid
 /-- An object of the site whose underlying scheme is isomorphic to a field spectrum has at most one
 point. -/
 private theorem subsingleton_toScheme_of_iso_spec (k : Type u) [Field k]
-    (eK : (BigFppfOver.toScheme B S hS).obj kObj ≅ Spec (.of k)) :
+    (eK : (BigFppfOver.toScheme B S hS).obj kObj ≅ AlgebraicGeometry.Spec (.of k)) :
     Subsingleton ((BigFppfOver.toScheme B S hS).obj kObj) :=
-  have : Subsingleton (Spec (CommRingCat.of k) : Type u) := inferInstance
-  ⟨fun _ _ => (Scheme.homeoOfIso eK).injective (Subsingleton.elim _ _)⟩
+  have : Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of k) : Type u) := inferInstance
+  ⟨fun _ _ => (AlgebraicGeometry.Scheme.homeoOfIso eK).injective (Subsingleton.elim _ _)⟩
 
 /-- The self-intersection of a point of a quasi-DM stack has dimension at most zero, when the
 object space of its groupoid is isomorphic to the field-valued point `toBase` of the base. -/
 private theorem dimension_relation_le_zero_of_objects_iso (k : Type u) [Field k]
-    (hk : B.Contains (Spec (.of k))) (toBase : Spec (.of k) ⟶ S)
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (objects_iso : (pointGroupoid B S hS kObj ξ Rsp eR).objects ≅ AlgebraicGeometry.schemeSpace
       (Over.mk (⟨toBase⟩ : B.obj hk ⟶ B.obj hS)))
     (hsub : Subsingleton ((BigFppfOver.toScheme B S hS).obj kObj))
@@ -563,14 +565,14 @@ private theorem dimension_relation_le_zero_of_objects_iso (k : Type u) [Field k]
 
 section FieldPoint
 
-variable (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-  (toBase : Spec (.of k) ⟶ S)
+variable (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+  (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
   {𝒳₀ : AlgebraicStacks.{u, w} B S hS}
   (ξ₀ : schemeStack.{u, w} B S hS (Over.mk (⟨toBase⟩ : B.obj hk ⟶ B.obj hS)) ⟶ 𝒳₀)
   (Rsp₀ : AlgebraicSpaces B S hS)
   (eR₀ : StacksRepresentableCFG.EquivalenceOver
     (AlgebraicStacks.twoFibreProduct B S hS ξ₀ ξ₀).val.val.p
-    (presheafOfCategories (Rsp₀.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (Rsp₀.obj ⋙ typeToCat)).p)
 
 include eR₀ in
 /-- **The self-intersection of a field-valued point of a quasi-DM algebraic stack has dimension
@@ -638,14 +640,14 @@ the underlying scheme of `kObj₁`, which the site contains, and the size cutoff
 **Stacks 021R** that `AlgebraicGeometry.BigFppfSite.Contains` tests is an isomorphism invariant
 by `AlgebraicGeometry.Scheme.size_congr`. -/
 theorem contains_spec_of_isoSpecField (kObj₁ : BigFppfOver B S hS) (k : Type u) [Field k]
-    (eK : (BigFppfOver.toScheme B S hS).obj kObj₁ ≅ Spec (.of k)) :
-    B.Contains (Spec (.of k)) :=
+    (eK : (BigFppfOver.toScheme B S hS).obj kObj₁ ≅ AlgebraicGeometry.Spec (.of k)) :
+    B.Contains (AlgebraicGeometry.Spec (.of k)) :=
   lt_of_eq_of_lt (Scheme.size_congr eK).symm kObj₁.left.property
 
 /-- The structure morphism over the base scheme of the spectrum of the field, read through the
 isomorphism with the underlying scheme of `kObj₁`. -/
 noncomputable abbrev toBaseOfIsoSpecField (kObj₁ : BigFppfOver B S hS) (k : Type u) [Field k]
-    (eK : (BigFppfOver.toScheme B S hS).obj kObj₁ ≅ Spec (.of k)) : Spec (.of k) ⟶ S :=
+    (eK : (BigFppfOver.toScheme B S hS).obj kObj₁ ≅ AlgebraicGeometry.Spec (.of k)) : AlgebraicGeometry.Spec (.of k) ⟶ S :=
   eK.inv ≫ kObj₁.hom.hom
 
 /-- **An object of the big fppf site of `S` whose underlying scheme is the spectrum of a field is
@@ -655,7 +657,7 @@ normalization that **Stacks 06FF** asks for: the tag tests the object space of a
 isomorphism of its underlying scheme onto `Spec k`, and this isomorphism is what carries the one
 shape to the other. -/
 noncomputable def siteIsoOfIsoSpecField (kObj₁ : BigFppfOver B S hS) (k : Type u) [Field k]
-    (eK : (BigFppfOver.toScheme B S hS).obj kObj₁ ≅ Spec (.of k)) :
+    (eK : (BigFppfOver.toScheme B S hS).obj kObj₁ ≅ AlgebraicGeometry.Spec (.of k)) :
     kObj₁ ≅ Over.mk ((⟨toBaseOfIsoSpecField B S hS kObj₁ k eK⟩ :
       B.obj (contains_spec_of_isoSpecField B S hS kObj₁ k eK) ⟶ B.obj hS)) := by
   refine Over.isoMk (ObjectProperty.isoMk _ eK :
@@ -667,13 +669,13 @@ end FieldSpectrumNormalization
 section FieldSpectrumPoint
 
 variable (kObj₁ : BigFppfOver B S hS) (k : Type u) [Field k]
-  (eK : (BigFppfOver.toScheme B S hS).obj kObj₁ ≅ Spec (.of k))
+  (eK : (BigFppfOver.toScheme B S hS).obj kObj₁ ≅ AlgebraicGeometry.Spec (.of k))
   {𝒳₁ : AlgebraicStacks.{u, w} B S hS}
   (ξ₁ : schemeStack.{u, w} B S hS kObj₁ ⟶ 𝒳₁)
   (Rsp₁ : AlgebraicSpaces B S hS)
   (eR₁ : StacksRepresentableCFG.EquivalenceOver
     (AlgebraicStacks.twoFibreProduct B S hS ξ₁ ξ₁).val.val.p
-    (presheafOfCategories (Rsp₁.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (Rsp₁.obj ⋙ typeToCat)).p)
 
 include eK eR₁ in
 /-- **The self-intersection of a field-valued point of a quasi-DM algebraic stack has dimension
@@ -741,3 +743,4 @@ end SelfIntersection
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

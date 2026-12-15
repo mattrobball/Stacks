@@ -59,18 +59,18 @@ geometric fibre, an affine curve. -/
 theorem isZero_inverseImage_homology_two_derivedLowerShriek_purityComplex (k : Type u) [Field k]
     (N : ℕ) [NeZero N] (hN : IsUnit (N : k)) {S Xbar Z U : Scheme.{u}} (pS : S ⟶ Spec (.of k))
     [Smooth pS] (fbar : Xbar ⟶ S) [SmoothOfRelativeDimension 1 fbar] [IsProper fbar]
-    [GeometricallyIrreducible fbar] (i : Z ⟶ Xbar) [IsClosedImmersion i] [IsFinite (i ≫ fbar)]
+    [AlgebraicGeometry.GeometricallyIrreducible fbar] (i : Z ⟶ Xbar) [IsClosedImmersion i] [IsFinite (i ≫ fbar)]
     [Etale (i ≫ fbar)] (j : U ⟶ Xbar) [IsOpenImmersion j]
     (hj : Set.range j.base = (Set.range i.base)ᶜ) (H : EtaleModules.{u, 0} (ZMod N) Xbar)
     (hH : lccModules Xbar N H) (y : S) (hy : y ∈ Set.range (i ≫ fbar).base) :
-    IsZero ((etaleModuleInverseImage.{u, 0} (ZMod N) (GeometricPoint.ofPoint S y).hom).obj
+    IsZero ((etaleModuleInverseImage.{u, 0} (ZMod N) (AlgebraicGeometry.GeometricPoint.ofPoint S y).hom).obj
       ((DerivedCategory.Plus.homologyFunctor _ 2).obj
-        ((derivedLowerShriek.{u, 0} fbar (CompactificationOf.ofProper fbar) (ZMod N)).obj
+        ((derivedLowerShriek.{u, 0} fbar (AlgebraicGeometry.CompactificationOf.ofProper fbar) (ZMod N)).obj
           ((purityComplex (ZMod N) j).obj H)))) := by
-  let jg := CompactificationOf.ofProper fbar
+  let jg := AlgebraicGeometry.CompactificationOf.ofProper fbar
   let K := (purityComplex (ZMod N) j).obj H
-  let s := (GeometricPoint.ofPoint S y).hom
-  let Ω := (GeometricPoint.ofPoint S y).residueField
+  let s := (AlgebraicGeometry.GeometricPoint.ofPoint S y).hom
+  let Ω := (AlgebraicGeometry.GeometricPoint.ofPoint S y).residueField
   have hsq : IsPullback (pullback.fst fbar s) (pullback.snd fbar s) fbar s :=
     IsPullback.of_hasPullback fbar s
   have := isIso_derivedLowerShriekBaseChange_app (ZMod N) hsq jg K
@@ -85,7 +85,7 @@ theorem isZero_inverseImage_homology_two_derivedLowerShriek_purityComplex (k : T
   have := smoothOfRelativeDimension_isStableUnderBaseChange (n := 1)
   have : SmoothOfRelativeDimension 1 g' :=
     MorphismProperty.of_isPullback (P := @SmoothOfRelativeDimension 1) hsq inferInstance
-  let U' : Scheme.{u} := pullback fbar s
+  let U' : Scheme.{u} := Limits.pullback fbar s
   let j' := pullback.snd j u'
   let u₀ := pullback.fst j u'
   have sq : IsPullback u₀ j' j u' := IsPullback.of_hasPullback j u'
@@ -119,7 +119,7 @@ theorem isZero_inverseImage_homology_two_derivedLowerShriek_purityComplex (k : T
         ⟨fun Z => h.elim Z.isIrreducible.nonempty.some⟩
       change Order.krullDim (TopologicalSpace.IrreducibleCloseds U') ≤ 1
       rw [Order.krullDim_eq_bot]; exact bot_le
-    · rw [topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 g']; rfl
+    · rw [AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 g']; rfl
   have hfib' : ∀ C ∈ irreducibleComponents U', (∃ x ∈ C, ∃ y ∈ C, x ≠ y) →
       (C ∩ Set.range i'.base).Nonempty := by
     intro C hC _
@@ -131,7 +131,7 @@ theorem isZero_inverseImage_homology_two_derivedLowerShriek_purityComplex (k : T
     obtain ⟨z, hz⟩ := hy
     obtain ⟨p, hp₁, -⟩ := Scheme.Pullback.exists_preimage_pullback (f := fbar) (g := s)
       (i.base z) (default : Spec (.of Ω))
-        ((show fbar.base (i.base z) = y from hz).trans (GeometricPoint.ofPoint_liesOver S y).symm)
+        ((show fbar.base (i.base z) = y from hz).trans (AlgebraicGeometry.GeometricPoint.ofPoint_liesOver S y).symm)
     refine ⟨p, hCU ▸ Set.mem_univ p, ?_⟩
     rw [Scheme.Pullback.range_snd]
     exact ⟨z, hp₁.symm⟩
@@ -143,7 +143,7 @@ theorem isZero_inverseImage_homology_two_derivedLowerShriek_purityComplex (k : T
     ((derivedLowerShriek.{u, 0} g' (jg.baseChange hsq) (ZMod N)).mapIso
       (asIso ((etaleModuleDerivedBaseChange.{u, 0} (ZMod N) j j' u' u₀ sq.w.symm).app _) ≪≫
         (etaleModuleDerivedDirectImage.{u, 0} (ZMod N) j').mapIso
-          ((etaleModuleInverseImage.{u, 0} (ZMod N) u₀).mapDerivedCategoryPlusObjSingleIso _))))
+          ((CategoryTheory.Functor.mapDerivedCategoryPlusObjSingleIso (etaleModuleInverseImage.{u, 0} (ZMod N) u₀) _)))))
 
 /-- **`H²(Rf̄_*(R j_*(j⁻¹ H)))` vanishes at the geometric point over a point under `Z`**: the same
 statement for `Rf̄_*`, which is `Rf̄_!` through the trivial compactification of the proper `f̄`
@@ -151,16 +151,16 @@ statement for `Rf̄_*`, which is `Rf̄_!` through the trivial compactification o
 theorem isZero_inverseImage_homology_two_derivedDirectImage_purityComplex (k : Type u) [Field k]
     (N : ℕ) [NeZero N] (hN : IsUnit (N : k)) {S Xbar Z U : Scheme.{u}} (pS : S ⟶ Spec (.of k))
     [Smooth pS] (fbar : Xbar ⟶ S) [SmoothOfRelativeDimension 1 fbar] [IsProper fbar]
-    [GeometricallyIrreducible fbar] (i : Z ⟶ Xbar) [IsClosedImmersion i] [IsFinite (i ≫ fbar)]
+    [AlgebraicGeometry.GeometricallyIrreducible fbar] (i : Z ⟶ Xbar) [IsClosedImmersion i] [IsFinite (i ≫ fbar)]
     [Etale (i ≫ fbar)] (j : U ⟶ Xbar) [IsOpenImmersion j]
     (hj : Set.range j.base = (Set.range i.base)ᶜ) (H : EtaleModules.{u, 0} (ZMod N) Xbar)
     (hH : lccModules Xbar N H) (y : S) (hy : y ∈ Set.range (i ≫ fbar).base) :
-    IsZero ((etaleModuleInverseImage.{u, 0} (ZMod N) (GeometricPoint.ofPoint S y).hom).obj
+    IsZero ((etaleModuleInverseImage.{u, 0} (ZMod N) (AlgebraicGeometry.GeometricPoint.ofPoint S y).hom).obj
       ((DerivedCategory.Plus.homologyFunctor _ 2).obj
         ((etaleModuleDerivedDirectImage.{u, 0} (ZMod N) fbar).obj
           ((purityComplex (ZMod N) j).obj H)))) :=
   (isZero_inverseImage_homology_two_derivedLowerShriek_purityComplex k N hN pS fbar i j hj H hH
-    y hy).of_iso ((etaleModuleInverseImage.{u, 0} (ZMod N) (GeometricPoint.ofPoint S y).hom).mapIso
+    y hy).of_iso ((etaleModuleInverseImage.{u, 0} (ZMod N) (AlgebraicGeometry.GeometricPoint.ofPoint S y).hom).mapIso
       ((DerivedCategory.Plus.homologyFunctor _ 2).mapIso
         ((derivedLowerShriekOfProperIso (ZMod N) fbar).app _))).symm
 

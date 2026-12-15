@@ -28,6 +28,7 @@ to the universe of `M`.
 * [Stacks Project, Tag 06GC](https://stacks.math.columbia.edu/tag/06GC)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
@@ -89,3 +90,4 @@ end ArtinianLocalAlgCat
 end Deformation
 
 end
+end Stacks

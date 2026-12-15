@@ -28,9 +28,10 @@ casts along equalities of Artinian local algebras, and the base compatibility of
 the change-of-residue-field square that restricts the slice first.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
@@ -113,7 +114,7 @@ theorem isSmooth_of_equivalence
 
 theorem unique_lift_post
     {C D E : Type*} [Category C] [Category D] [Category E]
-    (p : C ⥤ D) (hp : p.IsFiberedInGroupoids) (J : D ⥤ E) [J.Full] [J.Faithful]
+    (p : C ⥤ D) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (J : D ⥤ E) [J.Full] [J.Faithful]
     {a b c : C} (f : a ⟶ c) (g : b ⟶ c)
     (h : (p ⋙ J).obj b ⟶ (p ⋙ J).obj a)
     (w : h ≫ (p ⋙ J).map f = (p ⋙ J).map g) :
@@ -236,7 +237,7 @@ mapping to `𝒳`, read off over the base of the `k`-level deformation. One half
 base-compatibility input of `basedIso_changeOfFieldFunctor`. -/
 theorem basedIso_changeOfFieldFunctor_baseSource
     (T : Deformation.ChangeOfFieldsSituation.{u, u, u}) (iT : Spec (.of T.Λ) ⟶ S)
-    (c : p.ChoiceOfPullbacks)
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks p))
     (uκ uₗ : Over (p.obj x))
     (huκ : (Over.forget (p.obj x) ⋙ Over.post B.inclusion).obj uκ =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap T.Λ T.k)) ≫ iT))
@@ -312,3 +313,4 @@ theorem basedIso_changeOfFieldFunctor_baseSource
 end Deformation.Artin
 
 end
+end Stacks

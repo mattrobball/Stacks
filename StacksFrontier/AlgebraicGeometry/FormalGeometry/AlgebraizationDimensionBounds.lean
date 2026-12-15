@@ -52,7 +52,7 @@ compared in `EInt` through `Stacks.Algebraization.enatToEInt` and
 open CategoryTheory CategoryTheory.Limits IsLocalRing
 
 attribute [local instance] HasDerivedCategory.standard
-  Dualizing.hasProductsOfShape_nat_derivedCategory
+  Stacks.Dualizing.hasProductsOfShape_nat_derivedCategory
 
 universe u v w
 
@@ -234,7 +234,7 @@ private theorem associatedPrime_map_localization
     p.asIdeal.map (algebraMap A (Localization.AtPrime q.asIdeal)) ∈
       associatedPrimes (Localization.AtPrime q.asIdeal)
         (LocalizedModule q.asIdeal.primeCompl M) := by
-  open Module.associatedPrimes in
+  open _root_.Module.associatedPrimes in
   apply mem_associatedPrimes_of_comap_mem_associatedPrimes_of_isLocalizedModule
     q.asIdeal.primeCompl (LocalizedModule.mkLinearMap q.asIdeal.primeCompl M)
   have he := IsLocalization.under_map_of_isPrime_disjoint q.asIdeal.primeCompl

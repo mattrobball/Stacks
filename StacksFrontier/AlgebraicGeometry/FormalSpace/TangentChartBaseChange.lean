@@ -33,13 +33,15 @@ square-zero closed immersion through which `Spec l ⟶ T₀ ⟶ T` factors.
   `Spec l ⟶ Spec (k[V] ⊗_k l)`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u w
 
 namespace AlgebraicGeometry.FormalSpace.TangentChart
+open scoped _root_.AlgebraicGeometry
 
 variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
 
@@ -120,8 +122,8 @@ end Ring
 
 /-! ### Test data -/
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (iΛ : Spec (.of Λ) ⟶ S)
-  (T₀ : BigFppfOver B S hS) (e₀ : (BigFppfOver.toScheme B S hS).obj T₀ = Spec (.of k))
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S)
+  (T₀ : BigFppfOver B S hS) (e₀ : (BigFppfOver.toScheme B S hS).obj T₀ = AlgebraicGeometry.Spec (.of k))
 
 /-- A *test datum* over a finite dimensional `k`-vector space `V`: an object of the site lying
 over `Spec k[V] ⟶ Spec Λ ⟶ S` and a morphism from `T₀` lying over the closed point. -/
@@ -129,14 +131,14 @@ structure TestDatum (V : FGModuleCat.{u} k) where
   /-- The object of the site. -/
   T : BigFppfOver B S hS
   /-- Its underlying scheme is `Spec k[V]`. -/
-  eS : (BigFppfOver.toScheme B S hS).obj T = Spec (.of (TrivSqZeroExt k V))
+  eS : (BigFppfOver.toScheme B S hS).obj T = AlgebraicGeometry.Spec (.of (TrivSqZeroExt k V))
   /-- It lies over `Spec k[V] ⟶ Spec Λ ⟶ S`. -/
-  hom_eq : B.inclusion.map T.hom = eqToHom eS ≫ Spec.map (CommRingCat.ofHom
+  hom_eq : B.inclusion.map T.hom = eqToHom eS ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap Λ ((Deformation.artinianSquareZeroExtensionFunctor Λ k).obj V))) ≫ iΛ
   /-- The closed point. -/
   j : T₀ ⟶ T
   /-- The closed point lies over `Spec k ⟶ Spec k[V]`. -/
-  j_eq : B.inclusion.map j.left = eqToHom e₀ ≫ Spec.map (CommRingCat.ofHom
+  j_eq : B.inclusion.map j.left = eqToHom e₀ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Deformation.Artin.residueMap ((Deformation.artinianSquareZeroExtensionFunctor Λ k).obj V))) ≫
     eqToHom eS.symm
 
@@ -157,14 +159,14 @@ abbrev structureHom (V : FGModuleCat.{u} k) : Λ →+* TrivSqZeroExt k V ⊗[k] 
 
 /-- The base change `Spec (k[V] ⊗_k l)`, as an object of the site over `S`. -/
 abbrev baseChange (V : FGModuleCat.{u} k)
-    (hC : B.Contains (Spec (.of (TrivSqZeroExt k V ⊗[k] l)))) : BigFppfOver B S hS :=
-  siteObject B S hS hC (Spec.map (CommRingCat.ofHom (structureHom l V)) ≫ iΛ)
+    (hC : B.Contains (AlgebraicGeometry.Spec (.of (TrivSqZeroExt k V ⊗[k] l)))) : BigFppfOver B S hS :=
+  siteObject B S hS hC (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (structureHom l V)) ≫ iΛ)
 
 variable {iΛ T₀ e₀}
 
 /-- The underlying scheme of a test datum is contained in the site. -/
 theorem TestDatum.contains {V : FGModuleCat.{u} k} (d : TestDatum iΛ T₀ e₀ V) :
-    B.Contains (Spec (.of (TrivSqZeroExt k V))) :=
+    B.Contains (AlgebraicGeometry.Spec (.of (TrivSqZeroExt k V))) :=
   d.eS ▸ d.T.left.property
 
 /-- The inclusion `k[V] ⟶ k[V] ⊗_k l`. -/
@@ -174,37 +176,37 @@ abbrev includeHom (V : FGModuleCat.{u} k) :
 
 /-- The morphism `Spec (k[V] ⊗_k l) ⟶ T` of the site. -/
 def TestDatum.baseChangeMap {V : FGModuleCat.{u} k} (d : TestDatum iΛ T₀ e₀ V)
-    (hC : B.Contains (Spec (.of (TrivSqZeroExt k V ⊗[k] l)))) :
+    (hC : B.Contains (AlgebraicGeometry.Spec (.of (TrivSqZeroExt k V ⊗[k] l)))) :
     baseChange iΛ l V hC ⟶ d.T :=
   Over.homMk (B.inclusion.preimage (X := (baseChange iΛ l V hC).left) (Y := d.T.left)
-    (Spec.map (includeHom l V) ≫ eqToHom d.eS.symm)) (by
+    (AlgebraicGeometry.Spec.map (includeHom l V) ≫ eqToHom d.eS.symm)) (by
       apply B.inclusion.map_injective
       rw [Functor.map_comp, Functor.map_preimage, Category.assoc, d.hom_eq,
-        eqToHom_trans_assoc, eqToHom_refl, Category.id_comp, ← Category.assoc, ← Spec.map_comp]
+        eqToHom_trans_assoc, eqToHom_refl, Category.id_comp, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
       rfl)
 
 /-- The underlying morphism of schemes of `TestDatum.baseChangeMap` is induced by the inclusion
 `k[V] ⟶ k[V] ⊗_k l`. -/
 theorem TestDatum.toScheme_baseChangeMap {V : FGModuleCat.{u} k} (d : TestDatum iΛ T₀ e₀ V)
-    (hC : B.Contains (Spec (.of (TrivSqZeroExt k V ⊗[k] l)))) :
-    B.inclusion.map (d.baseChangeMap l hC).left = Spec.map (includeHom l V) ≫ eqToHom d.eS.symm :=
+    (hC : B.Contains (AlgebraicGeometry.Spec (.of (TrivSqZeroExt k V ⊗[k] l)))) :
+    B.inclusion.map (d.baseChangeMap l hC).left = AlgebraicGeometry.Spec.map (includeHom l V) ≫ eqToHom d.eS.symm :=
   Functor.map_preimage _ _
 
 variable (iΛ T₀ e₀) in
 /-- The closed point `Spec l ⟶ Spec (k[V] ⊗_k l)` of the site. -/
 def closedPointMap
-    (h₀ : B.inclusion.map T₀.hom = eqToHom e₀ ≫ Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
+    (h₀ : B.inclusion.map T₀.hom = eqToHom e₀ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
     (V : FGModuleCat.{u} k)
-    (hC : B.Contains (Spec (.of (TrivSqZeroExt k V ⊗[k] l)))) (hl : B.Contains (Spec (.of l))) :
+    (hC : B.Contains (AlgebraicGeometry.Spec (.of (TrivSqZeroExt k V ⊗[k] l)))) (hl : B.Contains (AlgebraicGeometry.Spec (.of l))) :
     fieldExtensionObject T₀ e₀ l hl ⟶ baseChange iΛ l V hC :=
   Over.homMk (B.inclusion.preimage (X := B.obj hl) (Y := (baseChange iΛ l V hC).left)
-    (Spec.map (CommRingCat.ofHom (residueHom l V).toRingHom))) (by
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (residueHom l V).toRingHom))) (by
       apply B.inclusion.map_injective
       change B.inclusion.map (_ ≫ _) = B.inclusion.map (_ ≫ T₀.hom)
       rw [Functor.map_comp, Functor.map_preimage, Functor.map_comp, Functor.map_preimage]
-      change _ ≫ Spec.map _ ≫ iΛ = (_ ≫ _) ≫ B.inclusion.map T₀.hom
+      change _ ≫ AlgebraicGeometry.Spec.map _ ≫ iΛ = (_ ≫ _) ≫ B.inclusion.map T₀.hom
       rw [Category.assoc, h₀, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp,
-        ← Category.assoc, ← Category.assoc, ← Spec.map_comp, ← Spec.map_comp]
+        ← Category.assoc, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
       congr 2
       ext r
       change residueHom l V (algebraMap k _ (algebraMap Λ k r)) = _
@@ -212,18 +214,18 @@ def closedPointMap
       rfl)
 
 variable (h₀ : B.inclusion.map T₀.hom =
-  eqToHom e₀ ≫ Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
+  eqToHom e₀ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
 
 /-- The underlying morphism of schemes of `closedPointMap` is induced by the residue map. -/
 theorem toScheme_closedPointMap (V : FGModuleCat.{u} k)
-    (hC : B.Contains (Spec (.of (TrivSqZeroExt k V ⊗[k] l)))) (hl : B.Contains (Spec (.of l))) :
+    (hC : B.Contains (AlgebraicGeometry.Spec (.of (TrivSqZeroExt k V ⊗[k] l)))) (hl : B.Contains (AlgebraicGeometry.Spec (.of l))) :
     B.inclusion.map (closedPointMap iΛ T₀ e₀ l h₀ V hC hl).left =
-      Spec.map (CommRingCat.ofHom (residueHom l V).toRingHom) :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (residueHom l V).toRingHom) :=
   Functor.map_preimage _ _
 
 /-- The closed point is a square-zero closed immersion. -/
 theorem isSquareZeroClosedImmersion_closedPointMap (V : FGModuleCat.{u} k)
-    (hC : B.Contains (Spec (.of (TrivSqZeroExt k V ⊗[k] l)))) (hl : B.Contains (Spec (.of l))) :
+    (hC : B.Contains (AlgebraicGeometry.Spec (.of (TrivSqZeroExt k V ⊗[k] l)))) (hl : B.Contains (AlgebraicGeometry.Spec (.of l))) :
     Space.IsSquareZeroClosedImmersion B S hS (closedPointMap iΛ T₀ e₀ l h₀ V hC hl) := by
   change Stacks.Thickenings.IsFirstOrderThickening
     (B.inclusion.map (closedPointMap iΛ T₀ e₀ l h₀ V hC hl).left)
@@ -238,19 +240,19 @@ private theorem hom_ext_of_inclusion_map {X Y : BigFppfOver B S hS} {f g : X ⟶
 
 /-- The closed point of the base change lies over the closed point of the test datum. -/
 theorem TestDatum.closedPointMap_baseChangeMap {V : FGModuleCat.{u} k}
-    (d : TestDatum iΛ T₀ e₀ V) (hC : B.Contains (Spec (.of (TrivSqZeroExt k V ⊗[k] l))))
-    (hl : B.Contains (Spec (.of l))) :
+    (d : TestDatum iΛ T₀ e₀ V) (hC : B.Contains (AlgebraicGeometry.Spec (.of (TrivSqZeroExt k V ⊗[k] l))))
+    (hl : B.Contains (AlgebraicGeometry.Spec (.of l))) :
     closedPointMap iΛ T₀ e₀ l h₀ V hC hl ≫ d.baseChangeMap l hC =
       fieldExtensionMap T₀ e₀ l hl ≫ d.j := by
   apply hom_ext_of_inclusion_map
   rw [Over.comp_left, Over.comp_left]
   have hf : B.inclusion.map (fieldExtensionMap T₀ e₀ l hl).left =
-      Spec.map (CommRingCat.ofHom (algebraMap k l)) ≫ eqToHom e₀.symm :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k l)) ≫ eqToHom e₀.symm :=
     toScheme_map_fieldExtensionMap T₀ e₀ l hl
   rw [Functor.map_comp, Functor.map_comp, toScheme_closedPointMap, d.toScheme_baseChangeMap l hC,
     d.j_eq, hf]
   simp only [Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
-  rw [← Category.assoc, ← Spec.map_comp, ← Category.assoc, ← Spec.map_comp]
+  rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
   congr 2
   ext a
   change residueHom l V (a ⊗ₜ 1) = algebraMap k l a.fst
@@ -263,21 +265,21 @@ end BaseChange
 section Naturality
 
 variable {iΛ T₀ e₀}
-  (h₀ : B.inclusion.map T₀.hom = eqToHom e₀ ≫ Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
+  (h₀ : B.inclusion.map T₀.hom = eqToHom e₀ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
   (l : Type u) [Field l] [Algebra k l]
 
 /-- The morphism `Spec (k[V'] ⊗_k l) ⟶ Spec (k[V] ⊗_k l)` induced by `f : V ⟶ V'`. -/
 def baseChangeMorph {V V' : FGModuleCat.{u} k} (f : V ⟶ V')
-    (hC : B.Contains (Spec (.of (TrivSqZeroExt k V ⊗[k] l))))
-    (hC' : B.Contains (Spec (.of (TrivSqZeroExt k V' ⊗[k] l)))) :
+    (hC : B.Contains (AlgebraicGeometry.Spec (.of (TrivSqZeroExt k V ⊗[k] l))))
+    (hC' : B.Contains (AlgebraicGeometry.Spec (.of (TrivSqZeroExt k V' ⊗[k] l)))) :
     baseChange (hS := hS) iΛ l V' hC' ⟶ baseChange (hS := hS) iΛ l V hC :=
   Over.homMk (B.inclusion.preimage (X := (baseChange (hS := hS) iΛ l V' hC').left)
-    (Y := (baseChange (hS := hS) iΛ l V hC).left) (Spec.map (CommRingCat.ofHom
+    (Y := (baseChange (hS := hS) iΛ l V hC).left) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Algebra.TensorProduct.map (TrivSqZeroExt.map f.hom.hom) (AlgHom.id k l)).toRingHom))) (by
       apply B.inclusion.map_injective
       rw [Functor.map_comp, Functor.map_preimage]
-      change _ ≫ Spec.map _ ≫ iΛ = Spec.map _ ≫ iΛ
-      rw [← Category.assoc, ← Spec.map_comp]
+      change _ ≫ AlgebraicGeometry.Spec.map _ ≫ iΛ = AlgebraicGeometry.Spec.map _ ≫ iΛ
+      rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
       congr 2
       ext r
       change (Algebra.TensorProduct.map (TrivSqZeroExt.map f.hom.hom) (AlgHom.id k l))
@@ -286,22 +288,22 @@ def baseChangeMorph {V V' : FGModuleCat.{u} k} (f : V ⟶ V')
 
 /-- The underlying morphism of schemes of `baseChangeMorph` is induced by `k[f] ⊗_k l`. -/
 theorem toScheme_baseChangeMorph {V V' : FGModuleCat.{u} k} (f : V ⟶ V')
-    (hC : B.Contains (Spec (.of (TrivSqZeroExt k V ⊗[k] l))))
-    (hC' : B.Contains (Spec (.of (TrivSqZeroExt k V' ⊗[k] l)))) :
+    (hC : B.Contains (AlgebraicGeometry.Spec (.of (TrivSqZeroExt k V ⊗[k] l))))
+    (hC' : B.Contains (AlgebraicGeometry.Spec (.of (TrivSqZeroExt k V' ⊗[k] l)))) :
     B.inclusion.map (baseChangeMorph (hS := hS) (iΛ := iΛ) l f hC hC').left =
-      Spec.map (CommRingCat.ofHom
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Algebra.TensorProduct.map (TrivSqZeroExt.map f.hom.hom) (AlgHom.id k l)).toRingHom) :=
   Functor.map_preimage _ _
 
 /-- The morphism `baseChangeMorph` is compatible with the closed points. -/
 theorem closedPointMap_baseChangeMorph {V V' : FGModuleCat.{u} k} (f : V ⟶ V')
-    (hC : B.Contains (Spec (.of (TrivSqZeroExt k V ⊗[k] l))))
-    (hC' : B.Contains (Spec (.of (TrivSqZeroExt k V' ⊗[k] l)))) (hl : B.Contains (Spec (.of l))) :
+    (hC : B.Contains (AlgebraicGeometry.Spec (.of (TrivSqZeroExt k V ⊗[k] l))))
+    (hC' : B.Contains (AlgebraicGeometry.Spec (.of (TrivSqZeroExt k V' ⊗[k] l)))) (hl : B.Contains (AlgebraicGeometry.Spec (.of l))) :
     closedPointMap iΛ T₀ e₀ l h₀ V' hC' hl ≫ baseChangeMorph l f hC hC' =
       closedPointMap iΛ T₀ e₀ l h₀ V hC hl := by
   apply hom_ext_of_inclusion_map
   rw [Over.comp_left, Functor.map_comp, toScheme_closedPointMap, toScheme_baseChangeMorph,
-    toScheme_closedPointMap, ← Spec.map_comp]
+    toScheme_closedPointMap, ← AlgebraicGeometry.Spec.map_comp]
   congr 2
   apply CommRingCat.hom_ext
   apply RingHom.ext
@@ -320,22 +322,22 @@ structure TestDatum.Hom {V V' : FGModuleCat.{u} k} (f : V ⟶ V') (d : TestDatum
   m : d'.T ⟶ d.T
   /-- It lies over `Spec k[V'] ⟶ Spec k[V]`. -/
   m_eq : B.inclusion.map m.left = eqToHom d'.eS ≫
-    Spec.map (CommRingCat.ofHom (TrivSqZeroExt.map f.hom.hom).toRingHom) ≫ eqToHom d.eS.symm
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (TrivSqZeroExt.map f.hom.hom).toRingHom) ≫ eqToHom d.eS.symm
   /-- It is compatible with the closed points. -/
   j_m : d'.j ≫ m = d.j
 
 /-- The base change maps commute with a morphism of test data and `baseChangeMorph`. -/
 theorem TestDatum.Hom.baseChangeMap_comp {V V' : FGModuleCat.{u} k} {f : V ⟶ V'}
     {d : TestDatum iΛ T₀ e₀ V} {d' : TestDatum iΛ T₀ e₀ V'} (φ : TestDatum.Hom f d d')
-    (hC : B.Contains (Spec (.of (TrivSqZeroExt k V ⊗[k] l))))
-    (hC' : B.Contains (Spec (.of (TrivSqZeroExt k V' ⊗[k] l)))) :
+    (hC : B.Contains (AlgebraicGeometry.Spec (.of (TrivSqZeroExt k V ⊗[k] l))))
+    (hC' : B.Contains (AlgebraicGeometry.Spec (.of (TrivSqZeroExt k V' ⊗[k] l)))) :
     d'.baseChangeMap l hC' ≫ φ.m = baseChangeMorph l f hC hC' ≫ d.baseChangeMap l hC := by
   apply hom_ext_of_inclusion_map
   rw [Over.comp_left, Over.comp_left, Functor.map_comp, Functor.map_comp,
     d'.toScheme_baseChangeMap l hC', φ.m_eq, toScheme_baseChangeMorph,
     d.toScheme_baseChangeMap l hC]
   simp only [Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
-  rw [← Category.assoc, ← Spec.map_comp, ← Category.assoc, ← Spec.map_comp]
+  rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
   rfl
 
 end Naturality
@@ -348,7 +350,7 @@ variable (l : Type u) [Field l] [Algebra k l] [Module.Finite k l]
 
 /-- `k[V]` has a single prime ideal. -/
 theorem subsingleton_spec_squareZero (V : FGModuleCat.{u} k) :
-    Subsingleton (Spec (.of (TrivSqZeroExt k V))) := by
+    Subsingleton (AlgebraicGeometry.Spec (.of (TrivSqZeroExt k V))) := by
   have key : ∀ p : PrimeSpectrum (TrivSqZeroExt k V),
       p.asIdeal = RingHom.ker (TrivSqZeroExt.fstHom k k V).toRingHom := by
     intro p
@@ -370,7 +372,7 @@ variable {iΛ T₀ e₀}
 theorem TestDatum.injective_map_baseChangeMap
     {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type w}
     (hP : Presheaf.IsSheaf (BigFppfOver.topology B S hS) P) {V : FGModuleCat.{u} k}
-    (d : TestDatum iΛ T₀ e₀ V) (hC : B.Contains (Spec (.of (TrivSqZeroExt k V ⊗[k] l)))) :
+    (d : TestDatum iΛ T₀ e₀ V) (hC : B.Contains (AlgebraicGeometry.Spec (.of (TrivSqZeroExt k V ⊗[k] l)))) :
     Function.Injective (P.map (d.baseChangeMap l hC).op) := by
   have hP' : Presieve.IsSheaf (BigFppfOver.topology B S hS) P :=
     (isSheaf_iff_isSheaf_of_type _ _).mp hP
@@ -383,22 +385,22 @@ theorem TestDatum.injective_map_baseChangeMap
   have hmem : Sieve.generate (Presieve.ofArrows (fun _ : PUnit.{1} => baseChange iΛ l V hC)
       (fun _ => d.baseChangeMap l hC)) ∈ BigFppfOver.topology B S hS d.T := by
     refine BigFppfOver.sieve_generate_ofArrows_mem_topology _ _ ?_
-    rw [Scheme.fppfPrecoverage, Scheme.ofArrows_mem_precoverage_iff]
+    rw [AlgebraicGeometry.Scheme.fppfPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
     have hmap : (BigFppfOver.toScheme B S hS).map (d.baseChangeMap l hC) =
-        Spec.map (includeHom l V) ≫ eqToHom d.eS.symm := d.toScheme_baseChangeMap l hC
+        AlgebraicGeometry.Spec.map (includeHom l V) ≫ eqToHom d.eS.symm := d.toScheme_baseChangeMap l hC
     refine ⟨fun y => ?_, fun _ => ?_⟩
     · have : Subsingleton ((BigFppfOver.toScheme B S hS).obj d.T) := by
         rw [d.eS]; exact subsingleton_spec_squareZero V
-      obtain ⟨x⟩ : Nonempty (Spec (.of (TrivSqZeroExt k V ⊗[k] l))) :=
+      obtain ⟨x⟩ : Nonempty (AlgebraicGeometry.Spec (.of (TrivSqZeroExt k V ⊗[k] l))) :=
         inferInstanceAs (Nonempty (PrimeSpectrum _))
       exact ⟨PUnit.unit, x, Subsingleton.elim _ _⟩
     · rw [hmap]
       refine ⟨?_, ?_⟩
-      · have : Flat (Spec.map (includeHom l V)) :=
-          (HasRingHomProperty.Spec_iff (P := @Flat)).mpr hflat
+      · have : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (includeHom l V)) :=
+          (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Flat)).mpr hflat
         infer_instance
-      · have : LocallyOfFinitePresentation (Spec.map (includeHom l V)) :=
-          (HasRingHomProperty.Spec_iff (P := @LocallyOfFinitePresentation)).mpr hfp
+      · have : AlgebraicGeometry.LocallyOfFinitePresentation (AlgebraicGeometry.Spec.map (includeHom l V)) :=
+          (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFinitePresentation)).mpr hfp
         infer_instance
   intro x y hxy
   refine (hP' _ hmem).isSeparatedFor.ext fun Y g hg => ?_
@@ -410,3 +412,4 @@ end Covering
 end AlgebraicGeometry.FormalSpace.TangentChart
 
 end
+end Stacks

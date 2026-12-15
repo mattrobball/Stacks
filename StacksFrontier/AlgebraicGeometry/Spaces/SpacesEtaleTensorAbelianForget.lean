@@ -50,7 +50,7 @@ universe w u u₁ u₂ r
 
 namespace Stacks.SheafOfModules
 
-open AddCommGrpCat
+open _root_.AddCommGrpCat
 
 /-! ### The general comparison -/
 
@@ -70,7 +70,7 @@ def toSheafTensorAbelianModuleIso (M : _root_.SheafOfModules.{u + 1} R)
     (L : Cᵒᵖ ⥤ AddCommGrpCat.{u + 1}) :
     (_root_.SheafOfModules.toSheaf.{u + 1} R).obj (tensorAbelianModule M L) ≅
       (presheafToSheaf J AddCommGrpCat.{u + 1}).obj
-        (presheafTensor ((_root_.SheafOfModules.toSheaf.{u + 1} R).obj M).obj L) :=
+        (Stacks.AddCommGrpCat.presheafTensor ((_root_.SheafOfModules.toSheaf.{u + 1} R).obj M).obj L) :=
   (PresheafOfModules.sheafificationCompToSheaf.{u + 1} (𝟙 R.obj)).app
     (tensorAbelianPresheaf M L)
 
@@ -93,10 +93,10 @@ the tensor product. -/
 def toSheafTensorAbelianModuleCharacterTwistIso (M : _root_.SheafOfModules.{u + 1} R)
     (act : G →* Aut W) (χ : G →* ℤˣ) :
     (_root_.SheafOfModules.toSheaf.{u + 1} R).obj
-        (tensorAbelianModule M (characterTwist W act χ J).obj) ≅
-      characterTwistTensor ((_root_.SheafOfModules.toSheaf.{u + 1} R).obj M).obj act χ J :=
+        (tensorAbelianModule M (CategoryTheory.characterTwist W act χ J).obj) ≅
+      CategoryTheory.characterTwistTensor ((_root_.SheafOfModules.toSheaf.{u + 1} R).obj M).obj act χ J :=
   toSheafTensorAbelianModuleIso M _ ≪≫
-    (characterTwistTensorIso (χ := χ)
+    (CategoryTheory.characterTwistTensorIso (χ := χ)
       (F := ((_root_.SheafOfModules.toSheaf.{u + 1} R).obj M).obj) (act := act)).symm
 
 end CharacterTwist

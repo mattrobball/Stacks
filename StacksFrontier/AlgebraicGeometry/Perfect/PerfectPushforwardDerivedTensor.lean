@@ -33,7 +33,7 @@ statement with none of them, as the source does: [Stacks, Tag 08EV] applied to
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace StrictlyPerfect
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace _root_.Stacks.StrictlyPerfect
 
 namespace Stacks.Cohomology.PerfectPushforward
 
@@ -55,20 +55,20 @@ in closed subsets proper over `S`, and which has finite Tor dimension as an obje
 
 Here boundedness is stated as vanishing of the cohomology sheaves outside an interval, and the
 support condition as containment of each support in a closed subset proper over `S`. -/
-theorem isPerfect_derivedPushforwardOX_of_properSupport [IsNoetherian S] [LocallyOfFiniteType f]
+theorem isPerfect_derivedPushforwardOX_of_properSupport [AlgebraicGeometry.IsNoetherian S] [LocallyOfFiniteType f]
     (K : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
     (hbounded : ∃ a b : ℤ, ∀ i : ℤ, i ∉ Set.Icc a b →
       IsZero ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) i).obj K))
     (hcoherent : ∀ i : ℤ,
-      ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) i).obj K).IsCoherent)
-    (hproperSupport : ∀ i : ℤ, ∃ Z : Closeds X, IsProperOver f Z ∧
+      (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) i).obj K)))
+    (hproperSupport : ∀ i : ℤ, ∃ Z : Closeds X, AlgebraicGeometry.IsProperOver f Z ∧
       SheafOfModules.supp
           ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) i).obj K) ⊆
         (Z : Set X))
     (hTor : Stacks.Cohomology.TorAmplitude.HasFiniteTorDimension
-      (RingedSpace.inverseImage S.toRingedSpace f.base)
-      ((Scheme.Hom.derivedScalarRestriction f).obj K)) :
-    RingedSpace.IsPerfect (X := S.toRingedSpace) ((derivedPushforwardOX f).obj K) := by
+      (AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base)
+      ((AlgebraicGeometry.Scheme.Hom.derivedScalarRestriction f).obj K)) :
+    AlgebraicGeometry.RingedSpace.IsPerfect (X := S.toRingedSpace) ((derivedPushforwardOX f).obj K) := by
   obtain ⟨a, b, hab⟩ := hbounded
   have hGE : K.IsGE a := (DerivedCategory.isGE_iff K a).2 fun i hi =>
     hab i fun h => by have := h.1; omega
@@ -78,7 +78,7 @@ theorem isPerfect_derivedPushforwardOX_of_properSupport [IsNoetherian S] [Locall
     Stacks.AlgebraicGeometry.ProperSupportCoherent.isPerfect_derivedPushforward_of_isProperOver_supp
       f K a b hGE hLE hcoherent (fun j => by
         obtain ⟨Z, hZ, hsub⟩ := hproperSupport j
-        exact isProperOver_of_le f (Y := ⟨_, _⟩) (show _ ≤ Z from hsub) hZ) hTor
+        exact AlgebraicGeometry.isProperOver_of_le f (Y := ⟨_, _⟩) (show _ ≤ Z from hsub) hZ) hTor
 
 variable [(Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u} X.toRingedSpace.sheaf).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u} X.toRingedSpace.sheaf).obj
@@ -96,21 +96,21 @@ The support of `𝒢` is compact, being proper over the quasi-compact `S`, so
 `AlgebraicGeometry.exists_hasTorAmplitudeOver_derivedTensor` bounds the Tor amplitude of
 `E ⊗^L 𝒢` over the base, stalk by stalk; this is finite Tor dimension over `f⁻¹𝒪_S` by
 `AlgebraicGeometry.hasFiniteTorDimension_derivedScalarRestriction_iff`. -/
-theorem hasFiniteTorDimension_derivedTensor [IsNoetherian S] [LocallyOfFiniteType f]
+theorem hasFiniteTorDimension_derivedTensor [AlgebraicGeometry.IsNoetherian S] [LocallyOfFiniteType f]
     (T : Stacks.DerivedTensor.RingedSite.DerivedTensorProduct X.toRingedSpace.sheaf)
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
     (G : CochainComplex (OXMod.{u, u} X.toRingedSpace) ℤ)
-    (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E)
+    (hE : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) E)
     (hG : FlatProperSupportComplex f G) :
     Stacks.Cohomology.TorAmplitude.HasFiniteTorDimension
-      (RingedSpace.inverseImage S.toRingedSpace f.base)
-      ((Scheme.Hom.derivedScalarRestriction f).obj
+      (AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base)
+      ((AlgebraicGeometry.Scheme.Hom.derivedScalarRestriction f).obj
         ((T.tensor.obj E).obj (DerivedCategory.Q.obj G))) := by
   obtain ⟨c, d, hc, hd⟩ := hG.bounded
   obtain ⟨Z, hZ, hsub⟩ := hG.properSupport
-  exact (hasFiniteTorDimension_derivedScalarRestriction_iff f _).2
-    (exists_hasTorAmplitudeOver_derivedTensor f T E hE G c d hc hd hG.isFlatOver Z
-      (isCompact_of_isProperOver f Z hZ) hsub)
+  exact (AlgebraicGeometry.hasFiniteTorDimension_derivedScalarRestriction_iff f _).2
+    (AlgebraicGeometry.exists_hasTorAmplitudeOver_derivedTensor f T E hE G c d hc hd hG.isFlatOver Z
+      (AlgebraicGeometry.isCompact_of_isProperOver f Z hZ) hsub)
 
 /-- **[Stacks, Tag 0DJQ], with nothing granted.** Let `S` be a Noetherian scheme, `f : X ⟶ S` a
 morphism locally of finite type, `E` a perfect object of `D(𝒪_X)` and `𝒢` a bounded complex of
@@ -123,14 +123,14 @@ As in the source, this is [Stacks, Tag 08EV] (`isPerfect_derivedPushforwardOX_of
 applied to `E ⊗^L_{𝒪_X} 𝒢`: boundedness is `exists_isZero_homology_derivedTensor`, coherence
 `isCoherent_homology_derivedTensor`, the support clause `supp_homology_derivedTensor_subset` and
 the Tor-dimension clause `hasFiniteTorDimension_derivedTensor`. -/
-theorem isPerfect_derivedPushforward_derivedTensor_of_isPerfect [IsNoetherian S]
+theorem isPerfect_derivedPushforward_derivedTensor_of_isPerfect [AlgebraicGeometry.IsNoetherian S]
     [LocallyOfFiniteType f]
     (T : Stacks.DerivedTensor.RingedSite.DerivedTensorProduct X.toRingedSpace.sheaf)
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
     (G : CochainComplex (OXMod.{u, u} X.toRingedSpace) ℤ)
-    (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E)
+    (hE : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) E)
     (hG : FlatProperSupportComplex f G) :
-    RingedSpace.IsPerfect (X := S.toRingedSpace)
+    AlgebraicGeometry.RingedSpace.IsPerfect (X := S.toRingedSpace)
       ((derivedPushforwardOX f).obj ((T.tensor.obj E).obj (DerivedCategory.Q.obj G))) :=
   isPerfect_derivedPushforwardOX_of_properSupport f _
     (exists_isZero_homology_derivedTensor f T E G hE hG)

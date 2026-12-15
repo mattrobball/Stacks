@@ -48,6 +48,7 @@ with a universe lift of `C`; nothing here depends on that comparison.
 
 @[expose] public section
 
+namespace Stacks
 namespace DGCategory
 
 universe v u r
@@ -151,3 +152,4 @@ its value at the identity of `X`. -/
     (yonedaPostcompEquiv C X Y m).symm φ = RightModule.app φ (zero_add m) (C.id X) := rfl
 
 end DGCategory
+end Stacks

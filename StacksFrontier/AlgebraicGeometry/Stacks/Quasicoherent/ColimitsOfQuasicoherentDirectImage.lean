@@ -104,9 +104,10 @@ are stated at, so no size restriction is introduced beyond theirs.
 * [Stacks Project, Tag 03DN](https://stacks.math.columbia.edu/tag/03DN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe uA vA uJ vJ u w
 
@@ -116,13 +117,13 @@ variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S) {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
   [EssentiallySmall.{u} 𝒴.val.val.obj] (f : 𝒳 ⟶ 𝒴)
   (hincX : ∀ F : FibredSite.quasicoherentModules.{u, u + 1, u, u} B S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS f.hom),
     IsLocallyQuasicoherentWithFlatBaseChange B E h S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS f.hom)
       ((FibredSite.toSiteModules.{u, u + 1, u, u} B S hS
-        (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
         (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) .etale).obj F).val)
   (hinc : ∀ F : FibredSite.quasicoherentModules.{u, u + 1, u, u} B S hS 𝒴.val.val.p
       𝒴.val.isFiberedInGroupoids,
@@ -149,17 +150,17 @@ variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
 `D = R^i f_*`. -/
 def quasicoherentDirectImageOfEtale
     (D : locallyQuasicoherentFlatBaseChangeModules.{u, u + 1, u} B E h S hS
-        (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
         (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) ⥤
       locallyQuasicoherentFlatBaseChangeModules.{u, u + 1, u} B E h S hS 𝒴.val.val.p
         𝒴.val.isFiberedInGroupoids) :
     FibredSite.quasicoherentModules.{u, u + 1, u, u} B S hS
-        (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
         (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) ⥤
       FibredSite.quasicoherentModules.{u, u + 1, u, u} B S hS 𝒴.val.val.p
         𝒴.val.isFiberedInGroupoids :=
   quasicoherentToFlatBaseChange B E h S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) hincX ⋙
     D ⋙ flatBaseChangeQuasicoherator B E h S hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
       hinc hclosed hpres hls hlsD hwp hsep
@@ -174,7 +175,7 @@ variable {𝒜 : Type uA} [Category.{vA} 𝒜]
   (hreq : (quasicoherentToFlatBaseChange B E h S hS 𝒴.val.val.p
     𝒴.val.isFiberedInGroupoids hinc ⋙ r).IsEquivalence)
   (D : locallyQuasicoherentFlatBaseChangeModules.{u, u + 1, u} B E h S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) ⥤
     locallyQuasicoherentFlatBaseChangeModules.{u, u + 1, u} B E h S hS 𝒴.val.val.p
       𝒴.val.isFiberedInGroupoids)
@@ -187,7 +188,7 @@ private theorem preservesColimitsOfShape_quasicoherentDirectImageOfEtale
     {J : Type uJ} [Category.{vJ} J]
     (hrcolim : PreservesColimitsOfSize.{vJ, uJ} r)
     (hpresX : PreservesColimitsOfShape J (quasicoherentToFlatBaseChange B E h S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) hincX))
     (hD : PreservesColimitsOfShape J D) :
     PreservesColimitsOfShape J (quasicoherentDirectImageOfEtale B E h S hS f hincX hinc
@@ -201,3 +202,4 @@ private theorem preservesColimitsOfShape_quasicoherentDirectImageOfEtale
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

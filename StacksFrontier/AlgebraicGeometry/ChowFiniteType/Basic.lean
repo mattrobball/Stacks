@@ -81,19 +81,21 @@ with no further bridge.
 * [Stacks Project, Tag 081F](https://stacks.math.columbia.edu/tag/081F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 add_to_stacks 05LZ "the displayed diagram, as the predicate HasChowModification"
   AlgebraicGeometry.HasChowModification
 
 /-- The left component of an isomorphism of a category over `S` is an isomorphism. -/
-theorem isIso_left_of_overIso {S : Scheme.{u}} {A B : Over S} (e : A ≅ B) : IsIso e.hom.left :=
+theorem isIso_left_of_overIso {S : AlgebraicGeometry.Scheme.{u}} {A B : Over S} (e : A ≅ B) : IsIso e.hom.left :=
   ⟨e.inv.left, by rw [← Over.comp_left, e.hom_inv_id, Over.id_left],
     by rw [← Over.comp_left, e.inv_hom_id, Over.id_left]⟩
 
@@ -110,21 +112,21 @@ makes it separated over a later stage; the base change along the transition keep
 presentation and keeps the isomorphism with `X`. -/
 theorem exists_isSeparated_finitePresentation_model_of_isLimit
     {I : Type u} [Category.{u} I] [IsCofiltered I]
-    (D : I ⥤ Scheme.{u}) [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
-    [∀ i : I, IsNoetherian (D.obj i)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
+    [∀ i : I, AlgebraicGeometry.IsNoetherian (D.obj i)]
     (c : Cone D) (hc : IsLimit c)
-    (X : Over c.pt) [IsSeparated X.hom] (hX : FinitePresentation X.hom) :
-    ∃ (j : I) (Xⱼ : Over (D.obj j)), FinitePresentation Xⱼ.hom ∧ IsSeparated Xⱼ.hom ∧
+    (X : Over c.pt) [AlgebraicGeometry.IsSeparated X.hom] (hX : FinitePresentation X.hom) :
+    ∃ (j : I) (Xⱼ : Over (D.obj j)), FinitePresentation Xⱼ.hom ∧ AlgebraicGeometry.IsSeparated Xⱼ.hom ∧
       Nonempty (X ≅ (Over.pullback (c.π.app j)).obj Xⱼ) := by
   obtain ⟨i, Xᵢ, hXᵢ, ⟨e⟩⟩ :=
     LimitDescent.exists_model_of_finitePresentation_of_essentiallySmall D c hc X hX
-  have hlfp : LocallyOfFinitePresentation Xᵢ.hom := hXᵢ.1
-  have hqc : QuasiCompact Xᵢ.hom := hXᵢ.2.1
-  have hqs : QuasiSeparated Xᵢ.hom := hXᵢ.2.2
-  have hcs : CompactSpace Xᵢ.left := QuasiCompact.compactSpace_of_compactSpace Xᵢ.hom
-  have hqss : QuasiSeparatedSpace Xᵢ.left := quasiSeparatedSpace_of_quasiSeparated Xᵢ.hom
-  have hsep₀ : IsSeparated ((Over.pullback (c.π.app i)).obj Xᵢ).hom :=
-    prop_of_overIso (@IsSeparated) e ‹IsSeparated X.hom›
+  have hlfp : AlgebraicGeometry.LocallyOfFinitePresentation Xᵢ.hom := hXᵢ.1
+  have hqc : AlgebraicGeometry.QuasiCompact Xᵢ.hom := hXᵢ.2.1
+  have hqs : AlgebraicGeometry.QuasiSeparated Xᵢ.hom := hXᵢ.2.2
+  have hcs : CompactSpace Xᵢ.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace Xᵢ.hom
+  have hqss : QuasiSeparatedSpace Xᵢ.left := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated Xᵢ.hom
+  have hsep₀ : AlgebraicGeometry.IsSeparated ((Over.pullback (c.π.app i)).obj Xᵢ).hom :=
+    prop_of_overIso (@AlgebraicGeometry.IsSeparated) e ‹AlgebraicGeometry.IsSeparated X.hom›
   obtain ⟨j₁, a, hsep₁⟩ := exists_isSeparated_overPullback_of_isLimit D c hc i Xᵢ
   exact ⟨j₁, (Over.pullback (D.map a)).obj Xᵢ,
     finitePresentation_overPullbackObj _ Xᵢ hXᵢ, hsep₁,
@@ -137,10 +139,10 @@ over a Noetherian stage, apply Chow's lemma over a Noetherian base ([Stacks, Tag
 and base change the modification back. -/
 theorem hasChowModification_of_isLimit_of_isNoetherian
     {I : Type u} [Category.{u} I] [IsCofiltered I]
-    (D : I ⥤ Scheme.{u}) [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
-    [∀ i : I, IsNoetherian (D.obj i)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
+    [∀ i : I, AlgebraicGeometry.IsNoetherian (D.obj i)]
     (c : Cone D) (hc : IsLimit c)
-    (X : Over c.pt) [IsSeparated X.hom] (hX : FinitePresentation X.hom) :
+    (X : Over c.pt) [AlgebraicGeometry.IsSeparated X.hom] (hX : FinitePresentation X.hom) :
     HasChowModification X.hom := by
   obtain ⟨j, Xⱼ, hfp, hsep, ⟨e⟩⟩ :=
     exists_isSeparated_finitePresentation_model_of_isLimit D c hc X hX
@@ -150,10 +152,10 @@ theorem hasChowModification_of_isLimit_of_isNoetherian
     HasChowModification.of_isPullback
       (IsPullback.of_hasPullback Xⱼ.hom (c.π.app j)) (hasChowModification Xⱼ.hom)
   have := isIso_left_of_overIso e
-  have : IsClosedImmersion e.hom.left := inferInstance
+  have : AlgebraicGeometry.IsClosedImmersion e.hom.left := inferInstance
   exact HasChowModification.of_isClosedImmersion (j := e.hom.left) (Over.w e.hom) hbase
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Chow's lemma for a separated morphism of finite presentation onto a quasi-compact
 quasi-separated base**, granted the single-affine step of Noetherian approximation.
@@ -165,15 +167,15 @@ writes `S` as a cofiltered limit of Noetherian schemes with affine transition mo
 `AlgebraicGeometry.hasChowModification_of_isLimit_of_isNoetherian` applies to that system. -/
 theorem hasChowModification_of_finitePresentation_of_isOneAffineOpenStep
     (hstep : Scheme.FiniteTypeApproximation.IsOneAffineOpenStep.{u}) (f : X ⟶ S)
-    [IsSeparated f] (hf : FinitePresentation f)
+    [AlgebraicGeometry.IsSeparated f] (hf : FinitePresentation f)
     [CompactSpace S] [QuasiSeparatedSpace S] : HasChowModification f := by
   obtain ⟨J, _, _, _, D, hEq, _⟩ :=
     Scheme.FiniteTypeApproximation.exists_limitNoetherianSituation_of_isOneAffineOpenStep hstep S
   subst hEq
-  have haff : ∀ {i j : Jᵒᵖ} (g : i ⟶ j), IsAffineHom (D.system.map g) :=
+  have haff : ∀ {i j : Jᵒᵖ} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.system.map g) :=
     D.transition_affine
-  have hnoeth : ∀ i : Jᵒᵖ, IsNoetherian (D.system.obj i) := fun i => D.noetherian i.unop
-  have hsepm : IsSeparated (Over.mk f).hom := ‹IsSeparated f›
+  have hnoeth : ∀ i : Jᵒᵖ, AlgebraicGeometry.IsNoetherian (D.system.obj i) := fun i => D.noetherian i.unop
+  have hsepm : AlgebraicGeometry.IsSeparated (Over.mk f).hom := ‹AlgebraicGeometry.IsSeparated f›
   exact hasChowModification_of_isLimit_of_isNoetherian D.system D.limitCone D.isLimit
     (Over.mk f) hf
 
@@ -190,7 +192,7 @@ along the closed immersion by `AlgebraicGeometry.HasChowModification.of_isClosed
 attribute is attached; see the implementation notes. -/
 theorem hasChowModification_of_isOneAffineOpenStep
     (hstep : Scheme.FiniteTypeApproximation.IsOneAffineOpenStep.{u}) (f : X ⟶ S)
-    [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f]
+    [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     [CompactSpace S] [QuasiSeparatedSpace S] : HasChowModification f := by
   obtain ⟨X', p, ι, hp, hsep, hι, hfac⟩ :=
     exists_isSeparated_finitePresentation_isClosedImmersion_of_isOneAffineOpenStep hstep f
@@ -217,18 +219,19 @@ bookkeeping is left for whoever needs the tag's exact statement. -/
 theorem exists_isProper_baseChange_of_isLimit_of_isOneAffineOpenStep
     (hstep : Scheme.FiniteTypeApproximation.IsOneAffineOpenStep.{u})
     {I : Type v} [Category.{v} I] [IsCofiltered I] [EssentiallySmall.{u} I]
-    (D : I ⥤ Scheme.{u}) [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
     (c : Cone D) (hc : IsLimit c) (i₀ : I)
     (X₀ Y₀ : Over (D.obj i₀)) (f₀ : X₀ ⟶ Y₀)
     [CompactSpace (D.obj i₀)] [QuasiSeparatedSpace (D.obj i₀)]
     [CompactSpace X₀.left] [QuasiSeparatedSpace X₀.left]
     [CompactSpace Y₀.left] [QuasiSeparatedSpace Y₀.left]
-    [LocallyOfFiniteType f₀.left] [IsSeparated f₀.left]
-    [IsProper ((Over.pullback (c.π.app i₀)).map f₀).left] :
-    ∃ (i : I) (hi : i ⟶ i₀), IsProper ((Over.pullback (D.map hi)).map f₀).left :=
+    [AlgebraicGeometry.LocallyOfFiniteType f₀.left] [AlgebraicGeometry.IsSeparated f₀.left]
+    [AlgebraicGeometry.IsProper ((Over.pullback (c.π.app i₀)).map f₀).left] :
+    ∃ (i : I) (hi : i ⟶ i₀), AlgebraicGeometry.IsProper ((Over.pullback (D.map hi)).map f₀).left :=
   exists_isProper_baseChange_of_isLimit_of_hasChowModification D c hc i₀ X₀ Y₀ f₀
     (hasChowModification_of_isOneAffineOpenStep hstep f₀.left)
 
 end AlgebraicGeometry
 
 end
+end Stacks

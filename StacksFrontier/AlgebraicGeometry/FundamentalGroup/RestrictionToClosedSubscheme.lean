@@ -80,7 +80,7 @@ namespace Stacks.FundamentalGroup
 /-! ### Sections of a finite étale cover -/
 
 /-- The finite étale cover of `X` by `X` itself, through the identity morphism. -/
-public def selfFiniteEtaleOver (X : Scheme.{u}) : FiniteEtaleOver X :=
+public def selfFiniteEtaleOver (X : Scheme.{u}) : AlgebraicGeometry.FiniteEtaleOver X :=
   MorphismProperty.Over.mk ⊤ (𝟙 X) ⟨inferInstance, inferInstance⟩
 
 /-- The structure morphism of the cover of `X` by itself is the identity of `X`. -/
@@ -90,60 +90,60 @@ private theorem selfFiniteEtaleOver_hom (X : Scheme.{u}) :
 
 /-- Sections of the base change of `U` along `g` over a morphism `h` are the sections of `U`
 itself over the composite `h ≫ g`. -/
-private def pullbackSectionEquiv {X T Z : Scheme.{u}} (U : FiniteEtaleOver X) (g : T ⟶ X)
+private def pullbackSectionEquiv {X T Z : Scheme.{u}} (U : AlgebraicGeometry.FiniteEtaleOver X) (g : T ⟶ X)
     (h : Z ⟶ T) (k : Z ⟶ X) (hk : h ≫ g = k) :
-    {σ : Z ⟶ ((finiteEtaleBaseChange g).obj U).left //
-        σ ≫ ((finiteEtaleBaseChange g).obj U).hom = h} ≃
+    {σ : Z ⟶ ((AlgebraicGeometry.finiteEtaleBaseChange g).obj U).left //
+        σ ≫ ((AlgebraicGeometry.finiteEtaleBaseChange g).obj U).hom = h} ≃
       {s : Z ⟶ U.left // s ≫ U.hom = k} where
-  toFun σ := ⟨σ.val ≫ finiteEtaleBaseChangeProj g U, by
-    rw [Category.assoc, finiteEtaleBaseChangeProj_comp_hom, ← Category.assoc, σ.property]
+  toFun σ := ⟨σ.val ≫ AlgebraicGeometry.finiteEtaleBaseChangeProj g U, by
+    rw [Category.assoc, AlgebraicGeometry.finiteEtaleBaseChangeProj_comp_hom, ← Category.assoc, σ.property]
     exact hk⟩
   invFun s := ⟨baseChangeLift U g (show s.val ≫ U.hom = h ≫ g by rw [s.property, hk]),
     baseChangeLift_hom _ _ _⟩
-  left_inv σ := Subtype.ext (finiteEtaleBaseChangeProj_hom_ext g U
+  left_inv σ := Subtype.ext (AlgebraicGeometry.finiteEtaleBaseChangeProj_hom_ext g U
     (by rw [baseChangeLift_proj]) (by rw [baseChangeLift_hom, σ.property]))
   right_inv s := Subtype.ext (baseChangeLift_proj _ _ _)
 
 /-- The morphism of base-changed covers along `j` determined by a section of `V` over `j`, with
 source the base change of the cover of `T` by itself. -/
-private def baseChangeSelfHom {T Y : Scheme.{u}} (j : Y ⟶ T) (V : FiniteEtaleOver T)
+private def baseChangeSelfHom {T Y : Scheme.{u}} (j : Y ⟶ T) (V : AlgebraicGeometry.FiniteEtaleOver T)
     {τ : Y ⟶ V.left} (hτ : τ ≫ V.hom = j) :
-    (finiteEtaleBaseChange j).obj (selfFiniteEtaleOver T) ⟶ (finiteEtaleBaseChange j).obj V :=
+    (AlgebraicGeometry.finiteEtaleBaseChange j).obj (selfFiniteEtaleOver T) ⟶ (AlgebraicGeometry.finiteEtaleBaseChange j).obj V :=
   MorphismProperty.Over.homMk
     (baseChangeLift V j
-      (show (((finiteEtaleBaseChange j).obj (selfFiniteEtaleOver T)).hom ≫ τ) ≫ V.hom
-          = ((finiteEtaleBaseChange j).obj (selfFiniteEtaleOver T)).hom ≫ j by
+      (show (((AlgebraicGeometry.finiteEtaleBaseChange j).obj (selfFiniteEtaleOver T)).hom ≫ τ) ≫ V.hom
+          = ((AlgebraicGeometry.finiteEtaleBaseChange j).obj (selfFiniteEtaleOver T)).hom ≫ j by
         rw [Category.assoc, hτ]))
     (baseChangeLift_hom _ _ _)
 
 /-- The underlying morphism of `baseChangeSelfHom`, followed by the projection to the cover, is
 the given section composed with the structure morphism. -/
 private theorem baseChangeSelfHom_left_proj {T Y : Scheme.{u}} (j : Y ⟶ T)
-    (V : FiniteEtaleOver T) {τ : Y ⟶ V.left} (hτ : τ ≫ V.hom = j) :
-    (baseChangeSelfHom j V hτ).left ≫ finiteEtaleBaseChangeProj j V
-      = ((finiteEtaleBaseChange j).obj (selfFiniteEtaleOver T)).hom ≫ τ :=
+    (V : AlgebraicGeometry.FiniteEtaleOver T) {τ : Y ⟶ V.left} (hτ : τ ≫ V.hom = j) :
+    (baseChangeSelfHom j V hτ).left ≫ AlgebraicGeometry.finiteEtaleBaseChangeProj j V
+      = ((AlgebraicGeometry.finiteEtaleBaseChange j).obj (selfFiniteEtaleOver T)).hom ≫ τ :=
   baseChangeLift_proj _ _ _
 
 /-- The structure morphism of the base change along `j` of the cover of `T` by itself is an
 isomorphism. -/
 private theorem isIso_selfFiniteEtaleOver_baseChange_hom {T Y : Scheme.{u}} (j : Y ⟶ T) :
-    IsIso (((finiteEtaleBaseChange j).obj (selfFiniteEtaleOver T)).hom) :=
+    IsIso (((AlgebraicGeometry.finiteEtaleBaseChange j).obj (selfFiniteEtaleOver T)).hom) :=
   inferInstanceAs (IsIso (pullback.snd (𝟙 T) j))
 
 /-- The projection from the base change along `j` of the cover of `T` by itself is its structure
 morphism followed by `j`. -/
 private theorem selfFiniteEtaleOver_baseChange_proj {T Y : Scheme.{u}} (j : Y ⟶ T) :
-    finiteEtaleBaseChangeProj j (selfFiniteEtaleOver T)
-      = ((finiteEtaleBaseChange j).obj (selfFiniteEtaleOver T)).hom ≫ j :=
+    AlgebraicGeometry.finiteEtaleBaseChangeProj j (selfFiniteEtaleOver T)
+      = ((AlgebraicGeometry.finiteEtaleBaseChange j).obj (selfFiniteEtaleOver T)).hom ≫ j :=
   (Category.comp_id _).symm.trans
-    (finiteEtaleBaseChangeProj_comp_hom j (selfFiniteEtaleOver T))
+    (AlgebraicGeometry.finiteEtaleBaseChangeProj_comp_hom j (selfFiniteEtaleOver T))
 
 /-- A morphism out of `T` precomposed with the projection from the base change of the cover of
 `T` by itself factors through the structure morphism of that base change. -/
 private theorem selfFiniteEtaleOver_baseChange_proj_comp {T Y Z : Scheme.{u}} (j : Y ⟶ T)
     (m : T ⟶ Z) :
-    finiteEtaleBaseChangeProj j (selfFiniteEtaleOver T) ≫ m
-      = ((finiteEtaleBaseChange j).obj (selfFiniteEtaleOver T)).hom ≫ j ≫ m :=
+    AlgebraicGeometry.finiteEtaleBaseChangeProj j (selfFiniteEtaleOver T) ≫ m
+      = ((AlgebraicGeometry.finiteEtaleBaseChange j).obj (selfFiniteEtaleOver T)).hom ≫ j ≫ m :=
   (congrArg (fun p => p ≫ m) (selfFiniteEtaleOver_baseChange_proj j)).trans
     (Category.assoc _ _ _)
 
@@ -152,14 +152,14 @@ finite étale cover `U` of `X` and every `g : T ⟶ X` the sections of `U` over 
 bijectively to the sections of `U` over `j ≫ g`. -/
 public theorem bijective_restrictSection_of_fullyFaithful {X T Y : Scheme.{u}} (g : T ⟶ X)
     (j : Y ⟶ T) (k : Y ⟶ X) (hk : j ≫ g = k)
-    (hj : (finiteEtaleBaseChange j).FullyFaithful) (U : FiniteEtaleOver X) :
+    (hj : (AlgebraicGeometry.finiteEtaleBaseChange j).FullyFaithful) (U : AlgebraicGeometry.FiniteEtaleOver X) :
     Function.Bijective (fun s : {s : T ⟶ U.left // s ≫ U.hom = g} =>
       (⟨j ≫ s.val,
           by rw [Category.assoc, s.property, hk]⟩ : {t : Y ⟶ U.left // t ≫ U.hom = k})) := by
-  have hepi : Epi (((finiteEtaleBaseChange j).obj (selfFiniteEtaleOver T)).hom) := by
+  have hepi : Epi (((AlgebraicGeometry.finiteEtaleBaseChange j).obj (selfFiniteEtaleOver T)).hom) := by
     have := isIso_selfFiniteEtaleOver_baseChange_hom j
     infer_instance
-  have hbase : ∀ V : FiniteEtaleOver T, Function.Bijective
+  have hbase : ∀ V : AlgebraicGeometry.FiniteEtaleOver T, Function.Bijective
       (fun σ : {σ : T ⟶ V.left // σ ≫ V.hom = 𝟙 T} =>
         (⟨j ≫ σ.val, by rw [Category.assoc, σ.property, Category.comp_id]⟩ :
           {τ : Y ⟶ V.left // τ ≫ V.hom = j})) := by
@@ -167,14 +167,14 @@ public theorem bijective_restrictSection_of_fullyFaithful {X T Y : Scheme.{u}} (
     refine ⟨?_, ?_⟩
     · intro σ₁ σ₂ hσ
       have hv : j ≫ σ₁.val = j ≫ σ₂.val := congrArg Subtype.val hσ
-      have hmap : (finiteEtaleBaseChange j).map
+      have hmap : (AlgebraicGeometry.finiteEtaleBaseChange j).map
             (MorphismProperty.Over.homMk σ₁.val σ₁.property : selfFiniteEtaleOver T ⟶ V)
-          = (finiteEtaleBaseChange j).map
+          = (AlgebraicGeometry.finiteEtaleBaseChange j).map
             (MorphismProperty.Over.homMk σ₂.val σ₂.property : selfFiniteEtaleOver T ⟶ V) := by
-        refine finiteEtaleOver_hom_ext j ?_
-        rw [finiteEtaleBaseChangeProj_naturality, finiteEtaleBaseChangeProj_naturality]
-        change finiteEtaleBaseChangeProj j (selfFiniteEtaleOver T) ≫ σ₁.val
-          = finiteEtaleBaseChangeProj j (selfFiniteEtaleOver T) ≫ σ₂.val
+        refine AlgebraicGeometry.finiteEtaleOver_hom_ext j ?_
+        rw [AlgebraicGeometry.finiteEtaleBaseChangeProj_naturality, AlgebraicGeometry.finiteEtaleBaseChangeProj_naturality]
+        change AlgebraicGeometry.finiteEtaleBaseChangeProj j (selfFiniteEtaleOver T) ≫ σ₁.val
+          = AlgebraicGeometry.finiteEtaleBaseChangeProj j (selfFiniteEtaleOver T) ≫ σ₂.val
         rw [selfFiniteEtaleOver_baseChange_proj_comp,
           selfFiniteEtaleOver_baseChange_proj_comp, hv]
       exact Subtype.ext (congrArg (fun m => m.left) (hj.map_injective hmap))
@@ -184,28 +184,28 @@ public theorem bijective_restrictSection_of_fullyFaithful {X T Y : Scheme.{u}} (
           (selfFiniteEtaleOver_hom T)⟩, ?_⟩
       refine Subtype.ext ?_
       change j ≫ (hj.preimage (baseChangeSelfHom j V τ.property)).left = τ.val
-      have hkey : finiteEtaleBaseChangeProj j (selfFiniteEtaleOver T) ≫
+      have hkey : AlgebraicGeometry.finiteEtaleBaseChangeProj j (selfFiniteEtaleOver T) ≫
             (hj.preimage (baseChangeSelfHom j V τ.property)).left
-          = ((finiteEtaleBaseChange j).obj (selfFiniteEtaleOver T)).hom ≫ τ.val := by
-        rw [← finiteEtaleBaseChangeProj_naturality j
+          = ((AlgebraicGeometry.finiteEtaleBaseChange j).obj (selfFiniteEtaleOver T)).hom ≫ τ.val := by
+        rw [← AlgebraicGeometry.finiteEtaleBaseChangeProj_naturality j
             (hj.preimage (baseChangeSelfHom j V τ.property)),
           hj.map_preimage]
         exact baseChangeSelfHom_left_proj j V τ.property
-      refine (cancel_epi (((finiteEtaleBaseChange j).obj (selfFiniteEtaleOver T)).hom)).mp ?_
+      refine (cancel_epi (((AlgebraicGeometry.finiteEtaleBaseChange j).obj (selfFiniteEtaleOver T)).hom)).mp ?_
       exact (selfFiniteEtaleOver_baseChange_proj_comp j
         (hj.preimage (baseChangeSelfHom j V τ.property)).left).symm.trans hkey
   have key : (fun s : {s : T ⟶ U.left // s ≫ U.hom = g} =>
         (⟨j ≫ s.val, by rw [Category.assoc, s.property, hk]⟩ :
           {t : Y ⟶ U.left // t ≫ U.hom = k}))
       = (pullbackSectionEquiv U g j k hk) ∘
-          (fun σ : {σ : T ⟶ ((finiteEtaleBaseChange g).obj U).left //
-              σ ≫ ((finiteEtaleBaseChange g).obj U).hom = 𝟙 T} =>
+          (fun σ : {σ : T ⟶ ((AlgebraicGeometry.finiteEtaleBaseChange g).obj U).left //
+              σ ≫ ((AlgebraicGeometry.finiteEtaleBaseChange g).obj U).hom = 𝟙 T} =>
             (⟨j ≫ σ.val, by rw [Category.assoc, σ.property, Category.comp_id]⟩ :
-              {τ : Y ⟶ ((finiteEtaleBaseChange g).obj U).left //
-                τ ≫ ((finiteEtaleBaseChange g).obj U).hom = j})) ∘
+              {τ : Y ⟶ ((AlgebraicGeometry.finiteEtaleBaseChange g).obj U).left //
+                τ ≫ ((AlgebraicGeometry.finiteEtaleBaseChange g).obj U).hom = j})) ∘
           (pullbackSectionEquiv U g (𝟙 T) g (Category.id_comp g)).symm := by
     refine funext fun s => Subtype.ext ?_
-    change j ≫ s.val = (j ≫ baseChangeLift U g _) ≫ finiteEtaleBaseChangeProj g U
+    change j ≫ s.val = (j ≫ baseChangeLift U g _) ≫ AlgebraicGeometry.finiteEtaleBaseChangeProj g U
     rw [Category.assoc, baseChangeLift_proj]
   rw [key]
   exact (pullbackSectionEquiv U g j k hk).bijective.comp
@@ -227,13 +227,13 @@ the sections of `W` over `i : Y ⟶ X`, then base change along `i` is fully fait
 covers. -/
 public theorem fullyFaithful_finiteEtaleBaseChange_of_bijective_restrictSection
     {X Y : Scheme.{u}} (i : Y ⟶ X)
-    (h : ∀ W : FiniteEtaleOver X, Function.Bijective
+    (h : ∀ W : AlgebraicGeometry.FiniteEtaleOver X, Function.Bijective
       (fun s : {s : X ⟶ W.left // s ≫ W.hom = 𝟙 X} =>
         (⟨i ≫ s.val, by rw [Category.assoc, s.property, Category.comp_id]⟩ :
           {t : Y ⟶ W.left // t ≫ W.hom = i}))) :
-    Nonempty (finiteEtaleBaseChange i).FullyFaithful := by
-  have key : ∀ A B : FiniteEtaleOver X,
-      Function.Bijective (fun φ : A ⟶ B => (finiteEtaleBaseChange i).map φ) := by
+    Nonempty (AlgebraicGeometry.finiteEtaleBaseChange i).FullyFaithful := by
+  have key : ∀ A B : AlgebraicGeometry.FiniteEtaleOver X,
+      Function.Bijective (fun φ : A ⟶ B => (AlgebraicGeometry.finiteEtaleBaseChange i).map φ) := by
     intro A B
     have _ : IsFinite (Over.mk A.hom : Over X).hom := A.prop.1
     have _ : Etale (Over.mk A.hom : Over X).hom := A.prop.2
@@ -268,7 +268,7 @@ public theorem fullyFaithful_finiteEtaleBaseChange_of_bijective_restrictSection
       have hrhs := h2.comp hprecomp
       rw [← hcomp] at hrhs
       exact (Function.Bijective.of_comp_iff _ h1).mp hrhs
-    have hcomp : (fun φ : A ⟶ B => (finiteEtaleBaseChange i).map φ)
+    have hcomp : (fun φ : A ⟶ B => (AlgebraicGeometry.finiteEtaleBaseChange i).map φ)
         = (prodHomEquivBaseChangeHom A B i) ∘
             (fun ξ : (Over.mk A.hom ⨯ Over.mk (𝟙 X) : Over X) ⟶ Over.mk B.hom =>
               prod.map (𝟙 (Over.mk A.hom : Over X)) (overToSelf i) ≫ ξ) ∘
@@ -279,8 +279,8 @@ public theorem fullyFaithful_finiteEtaleBaseChange_of_bijective_restrictSection
     rw [hcomp]
     exact (prodHomEquivBaseChangeHom A B i).bijective.comp
       (hmid.comp (prodSelfHomEquiv A B).symm.bijective)
-  have _ : (finiteEtaleBaseChange i).Faithful := ⟨fun hfg => (key _ _).1 hfg⟩
-  have _ : (finiteEtaleBaseChange i).Full := ⟨fun f => (key _ _).2 f⟩
+  have _ : (AlgebraicGeometry.finiteEtaleBaseChange i).Faithful := ⟨fun hfg => (key _ _).1 hfg⟩
+  have _ : (AlgebraicGeometry.finiteEtaleBaseChange i).Full := ⟨fun f => (key _ _).2 f⟩
   exact ⟨.ofFullyFaithful _⟩
 
 /-! ### The infinitesimal neighbourhoods -/
@@ -289,14 +289,14 @@ open Stacks.Thickenings in
 /-- Sections of a finite étale cover of `X` over the `n`-th infinitesimal neighbourhood of a closed
 subscheme `Y` restrict bijectively to sections over `Y`. -/
 public theorem bijective_restrictSection_nthOrderInclusion {X Y : Scheme.{u}} (i : Y ⟶ X)
-    [IsClosedImmersion i] (U : FiniteEtaleOver X) (n : ℕ) :
+    [IsClosedImmersion i] (U : AlgebraicGeometry.FiniteEtaleOver X) (n : ℕ) :
     Function.Bijective
       (fun s : {s : nthOrderInfinitesimalNeighbourhood i n ⟶ U.left //
           s ≫ U.hom = nthOrderToBase i n} =>
         (⟨nthOrderInclusion i n ≫ s.val,
             by rw [Category.assoc, s.property, nthOrderInclusion_toBase]⟩ :
           {t : Y ⟶ U.left // t ≫ U.hom = i})) := by
-  have _ := finiteEtaleBaseChange_isEquivalence_of_isThickening (nthOrderInclusion i n)
+  have _ := AlgebraicGeometry.finiteEtaleBaseChange_isEquivalence_of_isThickening (nthOrderInclusion i n)
     (nthOrderInclusion_isThickening i n)
   exact bijective_restrictSection_of_fullyFaithful (nthOrderToBase i n) (nthOrderInclusion i n) i
     (nthOrderInclusion_toBase i n) (.ofFullyFaithful _) U
@@ -622,7 +622,7 @@ private theorem isInfinitesimalSectionsComplete_dualSheaf_of_completionFullyFait
     {X Y : Scheme.{u}} (i : Y ⟶ X) [IsLocallyNoetherian X] [IsClosedImmersion i]
     (hcompletion : Stacks.Algebraization.CompletionFullyFaithfulOnFiniteLocallyFree X i.ker)
     (P : X.Modules) (hPf : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} P)
-    (hPc : _root_.SheafOfModules.IsCoherent P) :
+    (hPc : Root.SheafOfModules.IsCoherent P) :
     Stacks.Algebraization.IsInfinitesimalSectionsComplete i
       (Stacks.AlgebraicGeometry.ReflexiveModules.dualSheaf P) :=
   Stacks.Algebraization.isInfinitesimalSectionsComplete_of_completionFullyFaithful i
@@ -639,7 +639,7 @@ private theorem fullyFaithful_finiteEtaleBaseChange_of_dualSections_bridge {X Y 
     (i : Y ⟶ X) [IsLocallyNoetherian X] [IsClosedImmersion i]
     (hdual : ∀ N : X.Modules,
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} N →
-      _root_.SheafOfModules.IsCoherent N →
+      Root.SheafOfModules.IsCoherent N →
       (∀ φ ψ : N ⟶ SheafOfModules.unit X.ringCatSheaf,
           (∀ n : ℕ, φ ≫ nthOrderUnitMap i n = ψ ≫ nthOrderUnitMap i n) → φ = ψ) ∧
         ∀ α : ∀ n : ℕ, N ⟶ AlgebraSheaf.underlyingModule (nthOrderAlgebra i n),
@@ -649,7 +649,7 @@ private theorem fullyFaithful_finiteEtaleBaseChange_of_dualSections_bridge {X Y 
     (hmul : ∀ {V : Scheme.{u}} (f : V ⟶ X) [IsAffineHom f],
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
         (AlgebraSheaf.underlyingModule (pushforwardAlgebra (Over.mk f : Over X).hom)) →
-      _root_.SheafOfModules.IsCoherent
+      Root.SheafOfModules.IsCoherent
         (AlgebraSheaf.underlyingModule (pushforwardAlgebra (Over.mk f : Over X).hom)) →
       ∀ (φ : AlgebraSheaf.underlyingModule
           (pushforwardAlgebra (Over.mk f : Over X).hom) ⟶
@@ -659,7 +659,7 @@ private theorem fullyFaithful_finiteEtaleBaseChange_of_dualSections_bridge {X Y 
           φ ≫ AlgebraSheaf.underlyingModuleMap (nthOrderAlgebraRestriction i n)) →
       ∃ ψ : pushforwardAlgebra (Over.mk f : Over X).hom ⟶ unitAlgebra X,
         AlgebraSheaf.underlyingModuleMap ψ = φ) :
-    Nonempty (finiteEtaleBaseChange i).FullyFaithful := by
+    Nonempty (AlgebraicGeometry.finiteEtaleBaseChange i).FullyFaithful := by
   refine fullyFaithful_finiteEtaleBaseChange_of_bijective_restrictSection i fun W => ?_
   have key : ∀ (V : Scheme.{u}) (f : V ⟶ X), IsFinite f → Etale f → Function.Bijective
       (fun s : {s : X ⟶ V // s ≫ f = 𝟙 X} =>
@@ -667,7 +667,7 @@ private theorem fullyFaithful_finiteEtaleBaseChange_of_dualSections_bridge {X Y 
           {t : Y ⟶ V // t ≫ f = i})) := by
     intro V f hfin het
     have : IsAffineHom f := inferInstance
-    have hMc : _root_.SheafOfModules.IsCoherent
+    have hMc : Root.SheafOfModules.IsCoherent
         (AlgebraSheaf.underlyingModule (pushforwardAlgebra (Over.mk f : Over X).hom)) :=
       isCoherent_underlyingModule_pushforwardAlgebra f
     have hMf : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
@@ -696,7 +696,7 @@ member of a family of morphisms of algebra sheaves out of `C` that is jointly in
 morphisms out of coherent finite locally free modules, is a morphism of algebra sheaves. Then the
 restriction functor `FÉt_X ⟶ FÉt_Y` is fully faithful. -/
 public theorem fullyFaithful_finiteEtaleBaseChange_of_completionFullyFaithful
-    {X Y : Scheme.{u}} (i : Y ⟶ X) [IsNoetherian X] [IsClosedImmersion i]
+    {X Y : Scheme.{u}} (i : Y ⟶ X) [AlgebraicGeometry.IsNoetherian X] [IsClosedImmersion i]
     (hcompletion : Stacks.Algebraization.CompletionFullyFaithfulOnFiniteLocallyFree X i.ker)
     (h0GN2 : ∀ {Z Z' : Scheme.{u}} (κ : Z' ⟶ Z) [IsClosedImmersion κ] (N : Z.Modules),
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} N →
@@ -713,16 +713,16 @@ public theorem fullyFaithful_finiteEtaleBaseChange_of_completionFullyFaithful
       (φ : AlgebraSheaf.underlyingModule B ⟶ AlgebraSheaf.underlyingModule C),
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
         (AlgebraSheaf.underlyingModule B) →
-      _root_.SheafOfModules.IsCoherent (AlgebraSheaf.underlyingModule B) →
+      Root.SheafOfModules.IsCoherent (AlgebraSheaf.underlyingModule B) →
       (∀ n : ℕ, ∃ ψ : B ⟶ D n,
         AlgebraSheaf.underlyingModuleMap ψ = φ ≫ AlgebraSheaf.underlyingModuleMap (r n)) →
       (∀ P : Z.Modules, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} P →
-        _root_.SheafOfModules.IsCoherent P →
+        Root.SheafOfModules.IsCoherent P →
         ∀ a b : P ⟶ AlgebraSheaf.underlyingModule C,
           (∀ n : ℕ, a ≫ AlgebraSheaf.underlyingModuleMap (r n) =
             b ≫ AlgebraSheaf.underlyingModuleMap (r n)) → a = b) →
       ∃ ψ : B ⟶ C, AlgebraSheaf.underlyingModuleMap ψ = φ) :
-    Nonempty (finiteEtaleBaseChange i).FullyFaithful := by
+    Nonempty (AlgebraicGeometry.finiteEtaleBaseChange i).FullyFaithful := by
   have : IsLocallyNoetherian X := inferInstance
   have hsc := isInfinitesimalSectionsComplete_dualSheaf_of_completionFullyFaithful i hcompletion
   refine fullyFaithful_finiteEtaleBaseChange_of_dualSections_bridge i
@@ -735,7 +735,7 @@ public theorem fullyFaithful_finiteEtaleBaseChange_of_completionFullyFaithful
 /-- Under the hypotheses of `fullyFaithful_finiteEtaleBaseChange_of_completionFullyFaithful`,
 restriction of finite étale covers along `i` is bijective on every hom set. -/
 public theorem bijective_map_finiteEtaleBaseChange_of_completionFullyFaithful
-    {X Y : Scheme.{u}} (i : Y ⟶ X) [IsNoetherian X] [IsClosedImmersion i]
+    {X Y : Scheme.{u}} (i : Y ⟶ X) [AlgebraicGeometry.IsNoetherian X] [IsClosedImmersion i]
     (hcompletion : Stacks.Algebraization.CompletionFullyFaithfulOnFiniteLocallyFree X i.ker)
     (h0GN2 : ∀ {Z Z' : Scheme.{u}} (κ : Z' ⟶ Z) [IsClosedImmersion κ] (N : Z.Modules),
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} N →
@@ -752,18 +752,18 @@ public theorem bijective_map_finiteEtaleBaseChange_of_completionFullyFaithful
       (φ : AlgebraSheaf.underlyingModule B ⟶ AlgebraSheaf.underlyingModule C),
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
         (AlgebraSheaf.underlyingModule B) →
-      _root_.SheafOfModules.IsCoherent (AlgebraSheaf.underlyingModule B) →
+      Root.SheafOfModules.IsCoherent (AlgebraSheaf.underlyingModule B) →
       (∀ n : ℕ, ∃ ψ : B ⟶ D n,
         AlgebraSheaf.underlyingModuleMap ψ = φ ≫ AlgebraSheaf.underlyingModuleMap (r n)) →
       (∀ P : Z.Modules, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} P →
-        _root_.SheafOfModules.IsCoherent P →
+        Root.SheafOfModules.IsCoherent P →
         ∀ a b : P ⟶ AlgebraSheaf.underlyingModule C,
           (∀ n : ℕ, a ≫ AlgebraSheaf.underlyingModuleMap (r n) =
             b ≫ AlgebraSheaf.underlyingModuleMap (r n)) → a = b) →
       ∃ ψ : B ⟶ C, AlgebraSheaf.underlyingModuleMap ψ = φ)
-    (A B : FiniteEtaleOver X) :
-    Function.Bijective (fun φ : A ⟶ B => (finiteEtaleBaseChange i).map φ) :=
-  (Functor.FullyFaithful.nonempty_iff_map_bijective (finiteEtaleBaseChange i)).mp
+    (A B : AlgebraicGeometry.FiniteEtaleOver X) :
+    Function.Bijective (fun φ : A ⟶ B => (AlgebraicGeometry.finiteEtaleBaseChange i).map φ) :=
+  (Functor.FullyFaithful.nonempty_iff_map_bijective (AlgebraicGeometry.finiteEtaleBaseChange i)).mp
     (fullyFaithful_finiteEtaleBaseChange_of_completionFullyFaithful i hcompletion h0GN2 halgebra)
     A B
 
@@ -772,7 +772,7 @@ the completion functor `Coh(𝒪_X) ⟶ Coh(X, I)` is fully faithful on the fini
 Under the hypothesis `h0GN2` of `fullyFaithful_finiteEtaleBaseChange_of_completionFullyFaithful`,
 the restriction functor `FÉt_X ⟶ FÉt_Y` is fully faithful. -/
 public theorem fullyFaithful_finiteEtaleBaseChange_of_completionFullyFaithful_of_dualSections
-    {X Y : Scheme.{u}} (i : Y ⟶ X) [IsNoetherian X] [IsClosedImmersion i]
+    {X Y : Scheme.{u}} (i : Y ⟶ X) [AlgebraicGeometry.IsNoetherian X] [IsClosedImmersion i]
     (hcompletion : Stacks.Algebraization.CompletionFullyFaithfulOnFiniteLocallyFree X i.ker)
     (h0GN2 : ∀ {Z Z' : Scheme.{u}} (κ : Z' ⟶ Z) [IsClosedImmersion κ] (N : Z.Modules),
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} N →
@@ -784,7 +784,7 @@ public theorem fullyFaithful_finiteEtaleBaseChange_of_completionFullyFaithful_of
           (∀ n : ℕ, α (n + 1) ≫ nthOrderTransitionMap κ n = α n) →
           ∃ φ : N ⟶ SheafOfModules.unit Z.ringCatSheaf,
             ∀ n : ℕ, φ ≫ nthOrderUnitMap κ n = α n) :
-    Nonempty (finiteEtaleBaseChange i).FullyFaithful := by
+    Nonempty (AlgebraicGeometry.finiteEtaleBaseChange i).FullyFaithful := by
   have : IsLocallyNoetherian X := inferInstance
   have hsc := isInfinitesimalSectionsComplete_dualSheaf_of_completionFullyFaithful i hcompletion
   refine fullyFaithful_finiteEtaleBaseChange_of_dualSections_bridge i
@@ -841,7 +841,7 @@ private noncomputable def quotientNthOrderAlgebraIso {X Y : Scheme.{u}} (i : Y �
       AlgebraSheaf.underlyingModule (nthOrderAlgebra i n) :=
   infinitesimalQuotientIso i (SheafOfModules.unit X.ringCatSheaf) n ≪≫
     (Scheme.Modules.pushforward (nthInfinitesimalNeighbourhoodι i n)).mapIso
-      (Scheme.Modules.pullbackUnitIso (nthInfinitesimalNeighbourhoodι i n))
+      (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (nthInfinitesimalNeighbourhoodι i n))
 
 /-- The quotient projection of `𝒪_X` followed by `quotientNthOrderAlgebraIso` is `nthOrderUnitMap`.
 -/
@@ -853,15 +853,15 @@ private theorem quotientNthOrderAlgebraIso_π {X Y : Scheme.{u}} (i : Y ⟶ X)
   have h1 : infinitesimalQuotientπ i (SheafOfModules.unit X.ringCatSheaf) n ≫
       (infinitesimalQuotientIso i (SheafOfModules.unit X.ringCatSheaf) n).hom =
       (Scheme.Modules.pullbackPushforwardAdjunction
-        (nthInfinitesimalNeighbourhoodι i n)).unit.app (Scheme.unitModule X) :=
+        (nthInfinitesimalNeighbourhoodι i n)).unit.app (AlgebraicGeometry.Scheme.unitModule X) :=
     idealQuotientPushforwardMap_π i.ker (n + 1) (SheafOfModules.unit X.ringCatSheaf)
       (nthInfinitesimalNeighbourhoodι i n) (ker_nthInfinitesimalNeighbourhoodι i n)
   (Category.assoc _ _ _).symm.trans
     ((congrArg (fun k => k ≫ (Scheme.Modules.pushforward
         (nthInfinitesimalNeighbourhoodι i n)).map
-          (Scheme.Modules.pullbackUnitIso (nthInfinitesimalNeighbourhoodι i n)).hom) h1).trans
+          (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (nthInfinitesimalNeighbourhoodι i n)).hom) h1).trans
       ((Adjunction.homEquiv_unit _ _ _ _).symm.trans
-        (Scheme.Modules.pullbackUnitIso_homEquiv (nthInfinitesimalNeighbourhoodι i n))))
+        (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso_homEquiv (nthInfinitesimalNeighbourhoodι i n))))
 
 /-- The `n`-th term of the completion of `𝒪_X` along the ideal sheaf of `Y` is isomorphic to the
 module underlying `nthOrderAlgebra i n`. -/
@@ -1004,7 +1004,7 @@ private theorem dualSections_of_completionFullyFaithful {X Y : Scheme.{u}} (i : 
     (hcompletion : Stacks.Algebraization.CompletionFullyFaithfulOnFiniteLocallyFree X i.ker)
     (N : X.Modules)
     (hNf : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} N)
-    (hNc : _root_.SheafOfModules.IsCoherent N) :
+    (hNc : Root.SheafOfModules.IsCoherent N) :
     (∀ φ ψ : N ⟶ SheafOfModules.unit X.ringCatSheaf,
         (∀ n : ℕ, φ ≫ nthOrderUnitMap i n = ψ ≫ nthOrderUnitMap i n) → φ = ψ) ∧
       ∀ α : ∀ n : ℕ, N ⟶ AlgebraSheaf.underlyingModule (nthOrderAlgebra i n),
@@ -1053,9 +1053,9 @@ locally free objects, then the restriction functor `FÉt_X ⟶ FÉt_Y` is fully 
 @[stacks 0EL8 "proved from full faithfulness of completion on the finite locally free coherent \
 modules alone"]
 public theorem fullyFaithful_finiteEtaleBaseChange_of_completionFullyFaithfulOnFiniteLocallyFree
-    {X Y : Scheme.{u}} (i : Y ⟶ X) [IsNoetherian X] [IsClosedImmersion i]
+    {X Y : Scheme.{u}} (i : Y ⟶ X) [AlgebraicGeometry.IsNoetherian X] [IsClosedImmersion i]
     (hcompletion : Stacks.Algebraization.CompletionFullyFaithfulOnFiniteLocallyFree X i.ker) :
-    Nonempty (finiteEtaleBaseChange i).FullyFaithful := by
+    Nonempty (AlgebraicGeometry.finiteEtaleBaseChange i).FullyFaithful := by
   have : IsLocallyNoetherian X := inferInstance
   have hdual := dualSections_of_completionFullyFaithful i hcompletion
   refine fullyFaithful_finiteEtaleBaseChange_of_dualSections_bridge i hdual ?_

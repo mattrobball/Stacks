@@ -53,7 +53,7 @@ attribute [local instance] Stacks.Cohomology.SiteModules.site_hasSheafify_addCom
 /-- Changing the coefficients along `ModuleCat Λ ≌ ModuleCat (ULift Λ)` does not change the
 underlying abelian sheaves. -/
 def uliftCoefficientCompForgetGeneral :
-    (Sheaf.coefficientEquivalence X.smallEtaleTopology
+    (CategoryTheory.Sheaf.coefficientEquivalence X.smallEtaleTopology
         (ModuleCat.restrictScalarsEquivalenceOfRingEquiv.{max (u + 1) r}
           (ULift.ringEquiv : ULift.{u + 1} Λ ≃+* Λ))).functor ⋙
         sheafCompose X.smallEtaleTopology
@@ -72,7 +72,7 @@ def etaleModuleSheafEquivalenceFunctorCompToSheafGeneral :
         SheafOfModules.toSheaf (etaleConstantRingSheaf.{u, r} Λ X) ≅
       _root_.Stacks.EtaleCohomology.etaleModuleForgetAb.{u, r} Λ X :=
   Functor.associator
-      (Sheaf.coefficientEquivalence X.smallEtaleTopology
+      (CategoryTheory.Sheaf.coefficientEquivalence X.smallEtaleTopology
         (ModuleCat.restrictScalarsEquivalenceOfRingEquiv.{max (u + 1) r}
           (ULift.ringEquiv : ULift.{u + 1} Λ ≃+* Λ))).functor
       (sheafifiedConstRingModulesEquivalence.{max (u + 1) r, max (u + 1) r, u, u + 1}

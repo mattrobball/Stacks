@@ -38,6 +38,7 @@ on an open neighbourhood, which is dense because the generic point specializes t
 * [Stacks Project, Lemma 29.49.2 (Tag 0BX8)](https://stacks.math.columbia.edu/tag/0BX8)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -45,6 +46,7 @@ universe u
 open CategoryTheory TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace GenericPointMapContext
 
@@ -94,7 +96,7 @@ private theorem isGenericPoint_componentOpen (R : IrreducibleComponentReduction 
 
 /-- A stalk equation for a morphism out of an iterated open subscheme, in the form produced by
 local extension, identifies its stalk map transported to the ambient scheme. -/
-private theorem heq_stalkMap_comp_stalkIso_of_comp_eq {X Y : Scheme.{u}} {U : X.Opens}
+private theorem heq_stalkMap_comp_stalkIso_of_comp_eq {X Y : AlgebraicGeometry.Scheme.{u}} {U : X.Opens}
     {V : U.toScheme.Opens} {W : V.toScheme.Opens} (f : W.toScheme ⟶ Y) (x : W) {y : Y}
     (φ : Y.presheaf.stalk y ⟶ X.presheaf.stalk x.val.val.val) (hfy : f x = y)
     (h : (W.stalkIso x).hom.hom.comp ((f.stalkMap x).hom.comp
@@ -127,15 +129,15 @@ private theorem exists_componentGenericPointMap_eq_of_partialMap
     ∃ c, R.componentGenericPointMap i c = yi := by
   let c : ComponentRationalMapsOver C R.denseOpen (R.componentOpen i) :=
     ⟨g.toRationalMap, by
-      rw [← Scheme.RationalMap.compHom_toRationalMap]
-      apply Scheme.PartialMap.toRationalMap_eq_iff.mpr
+      rw [← AlgebraicGeometry.Scheme.RationalMap.compHom_toRationalMap]
+      apply AlgebraicGeometry.Scheme.PartialMap.toRationalMap_eq_iff.mpr
       refine ⟨g.domain, g.dense_domain, le_rfl, le_top, ?_⟩
       have htop : (R.componentOpen i).toScheme.topIso.hom =
           (⊤ : (R.componentOpen i).toScheme.Opens).ι := rfl
-      simp only [Scheme.PartialMap.restrict, Scheme.PartialMap.compHom,
-        Scheme.Hom.toPartialMap]
-      rw [Scheme.homOfLE_rfl, Category.id_comp, htop]
-      simpa only [← Category.assoc, Scheme.homOfLE_ι] using hg⟩
+      simp only [AlgebraicGeometry.Scheme.PartialMap.restrict, AlgebraicGeometry.Scheme.PartialMap.compHom,
+        AlgebraicGeometry.Scheme.Hom.toPartialMap]
+      rw [AlgebraicGeometry.Scheme.homOfLE_rfl, Category.id_comp, htop]
+      simpa only [← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι] using hg⟩
   exact ⟨c, genericPointLocalMap_ext C
     ((R.componentGenericPointMap_point i c g rfl hg x hx).trans hpoint)
     ((R.componentGenericPointMap_stalk i c g rfl hg x hx).trans hstalk)⟩
@@ -143,7 +145,7 @@ private theorem exists_componentGenericPointMap_eq_of_partialMap
 /-- On a reduced source, with target locally of finite type over the base, every compatible
 local datum at the generic point of a component is realized by a rational map on its piece. -/
 private theorem exists_componentGenericPointMap_eq_of_isReduced
-    [LocallyOfFiniteType C.toBaseTarget] [IsReduced C.X] (R : IrreducibleComponentReduction C)
+    [AlgebraicGeometry.LocallyOfFiniteType C.toBaseTarget] [AlgebraicGeometry.IsReduced C.X] (R : IrreducibleComponentReduction C)
     (i : Fin C.numberOfComponents) (yi : C.GenericPointLocalMap i) :
     ∃ c, R.componentGenericPointMap i c = yi := by
   let x := C.genericPoint i
@@ -159,8 +161,8 @@ private theorem exists_componentGenericPointMap_eq_of_isReduced
   have : IrreducibleSpace A.toScheme := (irreducibleSpace_def A.toScheme).2 hgenA.isIrreducible
   have hcompA : (irreducibleComponents A.toScheme).Finite := by
     simp [irreducibleComponents_eq_singleton]
-  have : IsReduced R.denseOpen.toScheme := isReduced_of_isOpenImmersion R.denseOpen.ι
-  have : IsReduced A.toScheme := isReduced_of_isOpenImmersion A.ι
+  have : AlgebraicGeometry.IsReduced R.denseOpen.toScheme := AlgebraicGeometry.isReduced_of_isOpenImmersion R.denseOpen.ι
+  have : AlgebraicGeometry.IsReduced A.toScheme := AlgebraicGeometry.isReduced_of_isOpenImmersion A.ι
   let pA : A.toScheme ⟶ C.S := A.ι ≫ R.denseOpen.ι ≫ C.toBaseSource
   let xDpoint : R.denseOpen := A.ι q
   let phiA : C.Y.presheaf.stalk y →+* A.toScheme.presheaf.stalk q :=
@@ -178,15 +180,15 @@ private theorem exists_componentGenericPointMap_eq_of_isReduced
     have hcat : ((eqToHom (congrArg (fun z ↦ C.S.presheaf.stalk z) yi.mapsTo).symm ≫
         C.toBaseTarget.stalkMap y) ≫ yi.stalkMap) ≫
           (R.denseOpen.stalkIso xDpoint).inv ≫ (A.stalkIso q).inv = pA.stalkMap q := by
-      rw [hloc, Scheme.Opens.stalkIso_inv, Scheme.Opens.stalkIso_inv]
-      simp only [pA, Scheme.Hom.stalkMap_comp]
+      rw [hloc, AlgebraicGeometry.Scheme.Opens.stalkIso_inv, AlgebraicGeometry.Scheme.Opens.stalkIso_inv]
+      simp only [pA, AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
       rfl
     exact (hom_comp_five (eqToHom (congrArg (fun z ↦ C.S.presheaf.stalk z) yi.mapsTo).symm)
       (C.toBaseTarget.stalkMap y) yi.stalkMap (R.denseOpen.stalkIso xDpoint).inv
       (A.stalkIso q).inv).trans (congrArg CommRingCat.Hom.hom hcat)
   obtain ⟨W, hqW, fA, hfA, hfyA, hstalkA⟩ := exists_open_morphism_inducing_localHom_of_isReduced
     pA C.toBaseTarget (C.toBaseSource x) q y rfl yi.mapsTo phiA hphiA hphiAS inferInstance
-    ‹IsReduced A.toScheme› hcompA
+    ‹AlgebraicGeometry.IsReduced A.toScheme› hcompA
   have hWdense : Dense (W : Set A.toScheme) := dense_iff_closure_eq.2 <| Set.eq_univ_of_forall
     fun z ↦ closure_mono (Set.singleton_subset_iff.mpr hqW) (hgenA.specializes trivial).mem_closure
   let g : A.toScheme.PartialMap C.Y := ⟨W, hWdense, fA⟩
@@ -202,7 +204,7 @@ compatible local data at the generic points of the source. -/
   ega "IV 20.2.11" "(ii) reduced case",
   ega "I 7.1.11" "bijectivity, X reduced"]
 public theorem bijective_genericPointMapForRationalMaps_of_isReduced
-    [LocallyOfFiniteType C.toBaseTarget] [IsReduced C.X] :
+    [AlgebraicGeometry.LocallyOfFiniteType C.toBaseTarget] [AlgebraicGeometry.IsReduced C.X] :
     Function.Bijective C.genericPointMapForRationalMaps := by
   refine ⟨genericPointMapForRationalMaps_injective C, ?_⟩
   obtain ⟨R⟩ := nonempty_irreducibleComponentReduction C
@@ -215,3 +217,4 @@ end GenericPointMapContext
 end AlgebraicGeometry
 
 end
+end Stacks

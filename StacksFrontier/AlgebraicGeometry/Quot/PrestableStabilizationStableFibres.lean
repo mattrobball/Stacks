@@ -36,11 +36,13 @@ of Stacks 0E8A.
 * [Stacks Project, Tag 0E3P](https://stacks.math.columbia.edu/tag/0E3P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -53,10 +55,10 @@ local notation "𝒯" => BigFppfOver.toScheme B integerBase hZ
 /-- **`𝒪 = c_*𝒪` and `R¹c_*𝒪 = 0` for a morphism of schemes of the site**, read on the algebraic
 spaces they represent or on the schemes themselves. -/
 theorem isStructureContraction_schemeSpaceMap_iff_unit {T' T : BigFppfOver B integerBase hZ}
-    (g : T' ⟶ T) [QuasiCompact ((𝒯).map g)] [IsSeparated ((𝒯).map g)] :
+    (g : T' ⟶ T) [AlgebraicGeometry.QuasiCompact ((𝒯).map g)] [AlgebraicGeometry.IsSeparated ((𝒯).map g)] :
     Space.IsStructureContraction B integerBase hZ (schemeSpaceMap g) ↔
       IsIso (SheafOfModules.unitToPushforwardObjUnit ((𝒯).map g).toRingCatSheafHom) ∧
-        IsZero (((Scheme.Modules.pushforward ((𝒯).map g)).rightDerived 1).obj
+        IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward ((𝒯).map g)).rightDerived 1).obj
           (SheafOfModules.unit ((𝒯).obj T').ringCatSheaf)) := by
   rw [Space.isStructureContraction_schemeSpaceMap_iff g
     (fun g hqc hsep F hF k =>
@@ -66,7 +68,7 @@ theorem isStructureContraction_schemeSpaceMap_iff_unit {T' T : BigFppfOver B int
   let := HasDerivedCategory.standard ((𝒯).obj T').Modules
   let := HasDerivedCategory.standard ((𝒯).obj T).Modules
   exact Stacks.DerivedIndexing.isZero_rightDerivedPlus_obj_iff
-    (Scheme.Modules.pushforward ((𝒯).map g)) (m := (1 : ℤ)) (n := 1) rfl _
+    (AlgebraicGeometry.Scheme.Modules.pushforward ((𝒯).map g)) (m := (1 : ℤ)) (n := 1) rfl _
 
 /-- Two presentations of the same cartesian square by representables differ by an isomorphism of
 the representing schemes compatible with both projections. -/
@@ -83,10 +85,10 @@ private theorem exists_iso_of_isPullback_yoneda {C : Type*} [Category C] {V V' W
   · rw [Functor.map_comp, hey]; exact hq'.isoIsPullback_hom_snd _ _ hq
 
 /-- A morphism to `Spec k` with `k`-valued global sections is bijective on global sections. -/
-private theorem bijective_appTop_of_isIso_comp {k : Type u} [Field k] {V : Scheme.{u}}
-    (v : V ⟶ Spec (.of k)) (h : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ v.appTop)) :
+private theorem bijective_appTop_of_isIso_comp {k : Type u} [Field k] {V : AlgebraicGeometry.Scheme.{u}}
+    (v : V ⟶ AlgebraicGeometry.Spec (.of k)) (h : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ v.appTop)) :
     Function.Bijective v.appTop := by
-  have : IsIso v.appTop := IsIso.of_isIso_comp_left (Scheme.ΓSpecIso (.of k)).inv v.appTop
+  have : IsIso v.appTop := IsIso.of_isIso_comp_left (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv v.appTop
   exact (ConcreteCategory.isIso_iff_bijective _).1 inferInstance
 
 /-- The fibre of a stable family of curves over a field-valued point of a base equal to its own
@@ -110,10 +112,10 @@ theorem fibre_standing_of_isPrestableCurveFamily_of_base_eq {Y : CurveFamily B h
     {V : BigFppfOver B integerBase hZ} {v : V ⟶ p.siteObject} {q : yoneda.obj V ⟶ Y.total.obj}
     (hsq : IsPullback q (yoneda.map v) (Y.toBase ≫ eqToHom (congrArg schemeSpace hb)).hom
       (yonedaEquiv.symm p.value)) :
-    IsProper ((𝒯).map v) ∧
-      IsIso ((Scheme.ΓSpecIso (.of p.carrier)).inv ≫ ((𝒯).map v).appTop) ∧
+    AlgebraicGeometry.IsProper ((𝒯).map v) ∧
+      IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of p.carrier)).inv ≫ ((𝒯).map v).appTop) ∧
       topologicalKrullDim ((𝒯).obj V) = 1 ∧
-      (letI : ((𝒯).obj V).Over (Spec (.of p.carrier)) := ⟨(𝒯).map v⟩;
+      (letI : ((𝒯).obj V).Over (AlgebraicGeometry.Spec (.of p.carrier)) := ⟨(𝒯).map v⟩;
         Stacks.Curves.HasAtWorstNodalSingularities p.carrier ((𝒯).obj V)) := by
   subst hb
   exact fibre_standing_of_isPrestableCurveFamily hY
@@ -144,7 +146,7 @@ theorem hasGenusTwoNoRationalTailNoRationalBridge_of_isPullback_of_isPullback
   obtain ⟨hg, htail, _hp, hbridge⟩ := h
   -- the identity of `V` satisfies the conditions of Stacks 0E7Q
   have hid : Stacks.Curves.StableModel.IsStableContraction ((𝒯).map v) ((𝒯).map v) (𝟙 _) := by
-    let : ((𝒯).obj V).Over (Spec (.of p.carrier)) := ⟨(𝒯).map v⟩
+    let : ((𝒯).obj V).Over (AlgebraicGeometry.Spec (.of p.carrier)) := ⟨(𝒯).map v⟩
     exact (IsIteratedContractionOfRationalBridges.identity (k := p.carrier) ((𝒯).obj V)
       ((𝒯).map v)).isStableContraction hdim hnodal htail hg (fun C _ => hbridge C)
   -- the two presentations are isomorphic over `p`
@@ -225,10 +227,10 @@ theorem hasStableContractionFibres_of_isUniversalStructureContraction {X Y : Cur
         ← Functor.map_comp, ha'2])
   -- condition (1) at `p` on the presentation `V'`
   have := hprop'
-  have : IsProper ((𝒯).map a') := by
-    have : IsProper ((𝒯).map a' ≫ (𝒯).map v') := by
+  have : AlgebraicGeometry.IsProper ((𝒯).map a') := by
+    have : AlgebraicGeometry.IsProper ((𝒯).map a' ≫ (𝒯).map v') := by
       rw [← Functor.map_comp, ha'2]; exact hpropX
-    exact IsProper.of_comp ((𝒯).map a') ((𝒯).map v')
+    exact AlgebraicGeometry.IsProper.of_comp ((𝒯).map a') ((𝒯).map v')
   have hsc : Space.IsStructureContraction B integerBase hZ (schemeSpaceMap a') := by
     refine h1 p.siteObject p.value (schemeSpace VX) (schemeSpace V') (ObjectProperty.homMk qX)
       (schemeSpaceMap vX) (ObjectProperty.homMk q') (schemeSpaceMap v') (schemeSpaceMap a')
@@ -260,3 +262,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

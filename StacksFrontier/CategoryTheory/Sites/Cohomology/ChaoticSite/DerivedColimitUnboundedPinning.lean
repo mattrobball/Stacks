@@ -115,10 +115,10 @@ theorem restrict_colimConstAdj_unit_mapHomotopyCategory
     (X : HomotopyCategory (Cᵒᵖ ⥤ D) (ComplexShape.up ℤ)) :
     (((Functor.whiskeringLeft C'ᵒᵖ Cᵒᵖ D).obj f.op).mapHomotopyCategory
           (ComplexShape.up ℤ)).map
-        (((colimConstAdj : (colim : (Cᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const Cᵒᵖ).mapHomotopyCategory
-          (ComplexShape.up ℤ)).unit.app X) =
-      ((colimConstAdj : (colim : (C'ᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const C'ᵒᵖ).mapHomotopyCategory
-            (ComplexShape.up ℤ)).unit.app
+        (((CategoryTheory.Adjunction.mapHomotopyCategory (colimConstAdj : (colim : (Cᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const Cᵒᵖ)
+          (ComplexShape.up ℤ))).unit.app X) =
+      ((CategoryTheory.Adjunction.mapHomotopyCategory (colimConstAdj : (colim : (C'ᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const C'ᵒᵖ)
+            (ComplexShape.up ℤ))).unit.app
           ((((Functor.whiskeringLeft C'ᵒᵖ Cᵒᵖ D).obj f.op).mapHomotopyCategory
             (ComplexShape.up ℤ)).obj X) ≫
         ((Functor.const C'ᵒᵖ : D ⥤ (C'ᵒᵖ ⥤ D)).mapHomotopyCategory (ComplexShape.up ℤ)).map
@@ -147,10 +147,10 @@ theorem unboundedComparison_app_comp_counit_of_unit
         ((colim : (Cᵒᵖ ⥤ D) ⥤ D).mapHomotopyCategory (ComplexShape.up ℤ)).obj X)
     (hu : (((Functor.whiskeringLeft C'ᵒᵖ Cᵒᵖ D).obj f.op).mapHomotopyCategory
             (ComplexShape.up ℤ)).map
-          (((colimConstAdj : (colim : (Cᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const Cᵒᵖ).mapHomotopyCategory
-            (ComplexShape.up ℤ)).unit.app X) =
-        ((colimConstAdj : (colim : (C'ᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const C'ᵒᵖ).mapHomotopyCategory
-              (ComplexShape.up ℤ)).unit.app
+          (((CategoryTheory.Adjunction.mapHomotopyCategory (colimConstAdj : (colim : (Cᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const Cᵒᵖ)
+            (ComplexShape.up ℤ))).unit.app X) =
+        ((CategoryTheory.Adjunction.mapHomotopyCategory (colimConstAdj : (colim : (C'ᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const C'ᵒᵖ)
+              (ComplexShape.up ℤ))).unit.app
             ((((Functor.whiskeringLeft C'ᵒᵖ Cᵒᵖ D).obj f.op).mapHomotopyCategory
               (ComplexShape.up ℤ)).obj X) ≫
           ((Functor.const C'ᵒᵖ : D ⥤ (C'ᵒᵖ ⥤ D)).mapHomotopyCategory
@@ -183,8 +183,8 @@ theorem unboundedComparison_app_comp_counit_of_unit
   -- naturality of the comparison of `g^{-1}` with `DerivedCategory.Qh`
   have hnatf : ((Functor.whiskeringLeft C'ᵒᵖ Cᵒᵖ D).obj f.op).mapDerivedCategory.map
           (DerivedCategory.Qh.map
-            (((colimConstAdj : (colim : (Cᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const Cᵒᵖ).mapHomotopyCategory
-              (ComplexShape.up ℤ)).unit.app X)) ≫
+            (((CategoryTheory.Adjunction.mapHomotopyCategory (colimConstAdj : (colim : (Cᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const Cᵒᵖ)
+              (ComplexShape.up ℤ))).unit.app X)) ≫
         ((Functor.whiskeringLeft C'ᵒᵖ Cᵒᵖ D).obj f.op).mapDerivedCategoryFactorsh.hom.app
           (((Functor.const Cᵒᵖ : D ⥤ (Cᵒᵖ ⥤ D)).mapHomotopyCategory (ComplexShape.up ℤ)).obj
             (((colim : (Cᵒᵖ ⥤ D) ⥤ D).mapHomotopyCategory (ComplexShape.up ℤ)).obj X)) =
@@ -192,11 +192,11 @@ theorem unboundedComparison_app_comp_counit_of_unit
         DerivedCategory.Qh.map
           ((((Functor.whiskeringLeft C'ᵒᵖ Cᵒᵖ D).obj f.op).mapHomotopyCategory
               (ComplexShape.up ℤ)).map
-            (((colimConstAdj : (colim : (Cᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const Cᵒᵖ).mapHomotopyCategory
-              (ComplexShape.up ℤ)).unit.app X)) :=
+            (((CategoryTheory.Adjunction.mapHomotopyCategory (colimConstAdj : (colim : (Cᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const Cᵒᵖ)
+              (ComplexShape.up ℤ))).unit.app X)) :=
     ((Functor.whiskeringLeft C'ᵒᵖ Cᵒᵖ D).obj f.op).mapDerivedCategoryFactorsh.hom.naturality
-      (((colimConstAdj : (colim : (Cᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const Cᵒᵖ).mapHomotopyCategory
-        (ComplexShape.up ℤ)).unit.app X)
+      (((CategoryTheory.Adjunction.mapHomotopyCategory (colimConstAdj : (colim : (Cᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const Cᵒᵖ)
+        (ComplexShape.up ℤ))).unit.app X)
   -- naturality of the comparison of `π'^{-1}` with `DerivedCategory.Qh`, at `u`
   have hnatc : DerivedCategory.Qh.map
           (((Functor.const C'ᵒᵖ : D ⥤ (C'ᵒᵖ ⥤ D)).mapHomotopyCategory
@@ -238,9 +238,9 @@ theorem unboundedComparison_app_comp_counit_of_unit
             (((colim : (Cᵒᵖ ⥤ D) ⥤ D).mapHomotopyCategory (ComplexShape.up ℤ)).obj X)),
       ((Functor.whiskeringLeft C'ᵒᵖ Cᵒᵖ D).obj f.op).mapDerivedCategory.map
             (DerivedCategory.Qh.map
-                (((colimConstAdj :
-                      (colim : (Cᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const Cᵒᵖ).mapHomotopyCategory
-                    (ComplexShape.up ℤ)).unit.app X) ≫
+                (((CategoryTheory.Adjunction.mapHomotopyCategory (colimConstAdj :
+                      (colim : (Cᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const Cᵒᵖ)
+                    (ComplexShape.up ℤ))).unit.app X) ≫
               (Functor.const Cᵒᵖ : D ⥤ (Cᵒᵖ ⥤ D)).mapDerivedCategoryFactorsh.inv.app
                 (((colim : (Cᵒᵖ ⥤ D) ⥤ D).mapHomotopyCategory (ComplexShape.up ℤ)).obj X)) ≫
           ((Functor.whiskeringLeft C'ᵒᵖ Cᵒᵖ D).obj f.op).mapDerivedCategory.map
@@ -249,8 +249,8 @@ theorem unboundedComparison_app_comp_counit_of_unit
             w =
         ((Functor.whiskeringLeft C'ᵒᵖ Cᵒᵖ D).obj f.op).mapDerivedCategory.map
             (DerivedCategory.Qh.map
-              (((colimConstAdj : (colim : (Cᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const Cᵒᵖ).mapHomotopyCategory
-                (ComplexShape.up ℤ)).unit.app X)) ≫
+              (((CategoryTheory.Adjunction.mapHomotopyCategory (colimConstAdj : (colim : (Cᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const Cᵒᵖ)
+                (ComplexShape.up ℤ))).unit.app X)) ≫
           w := by
     intro w
     rw [CategoryTheory.Functor.map_comp, Category.assoc,
@@ -265,13 +265,13 @@ theorem unboundedComparison_app_comp_counit_of_unit
   have htail : DerivedCategory.Qh.map
           ((((Functor.whiskeringLeft C'ᵒᵖ Cᵒᵖ D).obj f.op).mapHomotopyCategory
               (ComplexShape.up ℤ)).map
-            (((colimConstAdj : (colim : (Cᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const Cᵒᵖ).mapHomotopyCategory
-              (ComplexShape.up ℤ)).unit.app X)) ≫
+            (((CategoryTheory.Adjunction.mapHomotopyCategory (colimConstAdj : (colim : (Cᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const Cᵒᵖ)
+              (ComplexShape.up ℤ))).unit.app X)) ≫
         (Functor.const C'ᵒᵖ : D ⥤ (C'ᵒᵖ ⥤ D)).mapDerivedCategoryFactorsh.inv.app
           (((colim : (Cᵒᵖ ⥤ D) ⥤ D).mapHomotopyCategory (ComplexShape.up ℤ)).obj X) =
       DerivedCategory.Qh.map
-          (((colimConstAdj : (colim : (C'ᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const C'ᵒᵖ).mapHomotopyCategory
-              (ComplexShape.up ℤ)).unit.app
+          (((CategoryTheory.Adjunction.mapHomotopyCategory (colimConstAdj : (colim : (C'ᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const C'ᵒᵖ)
+              (ComplexShape.up ℤ))).unit.app
             ((((Functor.whiskeringLeft C'ᵒᵖ Cᵒᵖ D).obj f.op).mapHomotopyCategory
               (ComplexShape.up ℤ)).obj X)) ≫
         (Functor.const C'ᵒᵖ : D ⥤ (C'ᵒᵖ ⥤ D)).mapDerivedCategoryFactorsh.inv.app
@@ -289,9 +289,9 @@ theorem unboundedComparison_app_comp_counit_of_unit
       ((Category.assoc _ _ _).trans
         (congrArg
           (fun z => DerivedCategory.Qh.map
-              (((colimConstAdj :
-                    (colim : (C'ᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const C'ᵒᵖ).mapHomotopyCategory
-                  (ComplexShape.up ℤ)).unit.app
+              (((CategoryTheory.Adjunction.mapHomotopyCategory (colimConstAdj :
+                    (colim : (C'ᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const C'ᵒᵖ)
+                  (ComplexShape.up ℤ))).unit.app
                 ((((Functor.whiskeringLeft C'ᵒᵖ Cᵒᵖ D).obj f.op).mapHomotopyCategory
                   (ComplexShape.up ℤ)).obj X)) ≫ z)
           hnatc))
@@ -304,8 +304,8 @@ theorem unboundedComparison_app_comp_counit_of_unit
             (totalDerivedColimitCounit C D).app X) =
       ((Functor.whiskeringLeft C'ᵒᵖ Cᵒᵖ D).obj f.op).mapDerivedCategoryFactorsh.hom.app X ≫
         DerivedCategory.Qh.map
-            (((colimConstAdj : (colim : (C'ᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const C'ᵒᵖ).mapHomotopyCategory
-                (ComplexShape.up ℤ)).unit.app
+            (((CategoryTheory.Adjunction.mapHomotopyCategory (colimConstAdj : (colim : (C'ᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const C'ᵒᵖ)
+                (ComplexShape.up ℤ))).unit.app
               ((((Functor.whiskeringLeft C'ᵒᵖ Cᵒᵖ D).obj f.op).mapHomotopyCategory
                 (ComplexShape.up ℤ)).obj X)) ≫
           (Functor.const C'ᵒᵖ : D ⥤ (C'ᵒᵖ ⥤ D)).mapDerivedCategoryFactorsh.inv.app
@@ -338,8 +338,8 @@ theorem unboundedComparison_app_comp_counit_of_unit
               DerivedCategory.Qh.map u) =
       ((Functor.whiskeringLeft C'ᵒᵖ Cᵒᵖ D).obj f.op).mapDerivedCategoryFactorsh.hom.app X ≫
         DerivedCategory.Qh.map
-            (((colimConstAdj : (colim : (C'ᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const C'ᵒᵖ).mapHomotopyCategory
-                (ComplexShape.up ℤ)).unit.app
+            (((CategoryTheory.Adjunction.mapHomotopyCategory (colimConstAdj : (colim : (C'ᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const C'ᵒᵖ)
+                (ComplexShape.up ℤ))).unit.app
               ((((Functor.whiskeringLeft C'ᵒᵖ Cᵒᵖ D).obj f.op).mapHomotopyCategory
                 (ComplexShape.up ℤ)).obj X)) ≫
           (Functor.const C'ᵒᵖ : D ⥤ (C'ᵒᵖ ⥤ D)).mapDerivedCategoryFactorsh.inv.app

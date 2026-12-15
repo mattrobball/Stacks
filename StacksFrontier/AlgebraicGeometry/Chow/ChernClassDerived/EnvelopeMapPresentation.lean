@@ -65,8 +65,8 @@ be uncountable.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -84,7 +84,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 /-- Two maps of cochain complexes with the same image in the derived category become homotopic
 after composition with a suitable quasi-isomorphism: this is the left calculus of fractions of
 the quasi-isomorphisms of the homotopy category. -/
-theorem DerivedCategory.exists_quasiIso_homotopy_of_Q_map_eq {C : Type*} [Category C]
+theorem _root_.Stacks.DerivedCategory.exists_quasiIso_homotopy_of_Q_map_eq {C : Type*} [Category C]
     [Abelian C] [HasDerivedCategory C] {X Y : CochainComplex C ℤ} {g h : X ⟶ Y}
     (H : DerivedCategory.Q.map g = DerivedCategory.Q.map h) :
     ∃ (Z : CochainComplex C ℤ) (t : Y ⟶ Z) (_ : QuasiIso t),
@@ -107,7 +107,7 @@ isomorphisms `ηA, ηB`, and let `Rf` be identified with `Al` by the left fracti
 `S'⁻¹ ∘ G'`, in the sense that the two equalities `S ≫ Cc = Al ≫ S' ≫ R` and
 `Rf ≫ G' ≫ R = G ≫ Cc` hold for some `Cc` and some monomorphism `R`. Then `F` is identified
 with `Al` by isomorphisms. -/
-private theorem exists_iso_comp_hom_eq_of_fractions {C : Type*} [Category C]
+private theorem _root_.Stacks.exists_iso_comp_hom_eq_of_fractions {C : Type*} [Category C]
     {X₀ X₁ X₂ X₃ Y₀ Y₁ Y₂ Y₃ Z : C} (F : X₀ ⟶ Y₀) (ηA : X₀ ⟶ X₁) (ηB : Y₀ ⟶ Y₁)
     (Rf : X₁ ⟶ Y₁) (G : X₁ ⟶ X₃) (S : X₂ ⟶ X₃) (G' : Y₁ ⟶ Y₃) (S' : Y₂ ⟶ Y₃) (Al : X₂ ⟶ Y₂)
     (Cc : X₃ ⟶ Z) (R : Y₃ ⟶ Z) [hηA : IsIso ηA] [hηB : IsIso ηB] [hG : IsIso G] [hS : IsIso S]
@@ -124,7 +124,7 @@ private theorem exists_iso_comp_hom_eq_of_fractions {C : Type*} [Category C]
 
 /-- Transport of a left fraction `g ≫ s⁻¹` representing `eA.hom ≫ φ ≫ eB₀.inv` along the
 isomorphism `eB₀`: `g` is identified with `φ`. -/
-private theorem exists_iso_comp_hom_eq {C : Type*} [Category C] {X Y Y₀ K L : C}
+private theorem _root_.Stacks.exists_iso_comp_hom_eq {C : Type*} [Category C] {X Y Y₀ K L : C}
     (eA : X ≅ K) (eB₀ : Y₀ ≅ L) (φ : K ⟶ L) (g : X ⟶ Y) (s : Y₀ ⟶ Y) [hs : IsIso s]
     (h : eA.hom ≫ φ ≫ eB₀.inv = g ≫ inv s) :
     ∃ eB : Y ≅ L, g ≫ eB.hom = eA.hom ≫ φ := by
@@ -134,7 +134,7 @@ private theorem exists_iso_comp_hom_eq {C : Type*} [Category C] {X Y Y₀ K L : 
 
 /-- If `g` is identified with `β` by `E₀, E₀'` and with `φ` by `eA, eB`, then `β` is
 identified with `φ` by the composite isomorphisms. -/
-private theorem comp_symm_trans_hom_eq {C : Type*} [Category C] {A B P P' K L : C}
+private theorem _root_.Stacks.comp_symm_trans_hom_eq {C : Type*} [Category C] {A B P P' K L : C}
     (g : A ⟶ B) (β : P ⟶ P') (φ : K ⟶ L) (E₀ : A ≅ P) (E₀' : B ≅ P') (eA : A ≅ K)
     (eB : B ≅ L) (hc : g ≫ E₀'.hom = E₀.hom ≫ β) (hg : g ≫ eB.hom = eA.hom ≫ φ) :
     β ≫ (E₀'.symm ≪≫ eB).hom = (E₀.symm ≪≫ eA).hom ≫ φ := by
@@ -145,7 +145,7 @@ private theorem comp_symm_trans_hom_eq {C : Type*} [Category C] {A B P P' K L : 
     reassoc_of% h]
 
 /-- Rewriting `x = a ≫ inv b` as `a = x ≫ b`. -/
-private theorem eq_comp_of_eq_comp_inv {C : Type*} [Category C] {X Y Z : C} {x : X ⟶ Y}
+private theorem _root_.Stacks.eq_comp_of_eq_comp_inv {C : Type*} [Category C] {X Y Z : C} {x : X ⟶ Y}
     {a : X ⟶ Z} {b : Y ⟶ Z} [IsIso b] (h : x = a ≫ inv b) : a = x ≫ b :=
   ((IsIso.eq_comp_inv _).1 h).symm
 
@@ -297,7 +297,7 @@ bounded complexes of finite locally free modules ([Stacks, Tag 0F8F]), and the m
 the representatives is a roof of such complexes whose backwards arrow is a quasi-isomorphism
 ([Stacks, Tag 0F8G]); the source of the roof represents the source of the morphism. -/
 theorem exists_boundedFiniteLocallyFree_hom_iso_of_isNoetherian (X : Scheme.{u})
-    [IsNoetherian X] [HasResolutionProperty X] {E F : DerivedCategory X.Modules}
+    [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.HasResolutionProperty X] {E F : DerivedCategory X.Modules}
     (hE : Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) E)
     (hF : Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) F) (φ : E ⟶ F) :
     ∃ (P P' : CochainComplex X.Modules ℤ) (α : P ⟶ P') (e : E ≅ DerivedCategory.Q.obj P)
@@ -330,7 +330,7 @@ theorem exists_envelope_mapPresentation_of_isLocallyNoetherian {X : Scheme.{u}}
     {E F : DerivedCategory X.Modules}
     (hE : Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) E)
     (hF : Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) F) (φ : E ⟶ F) :
-    ∃ (Y : Scheme.{u}) (f : Y ⟶ X) (_ : IsEnvelope f) (P P' : CochainComplex Y.Modules ℤ)
+    ∃ (Y : Scheme.{u}) (f : Y ⟶ X) (_ : AlgebraicGeometry.IsEnvelope f) (P P' : CochainComplex Y.Modules ℤ)
       (α : P ⟶ P')
       (e : DerivedCategory.Q.obj P ≅ (derivedPullback f.toLRSHom.toShHom).obj E)
       (e' : DerivedCategory.Q.obj P' ≅ (derivedPullback f.toLRSHom.toShHom).obj F),
@@ -389,7 +389,7 @@ theorem exists_envelope_mapPresentation_of_isLocallyNoetherian {X : Scheme.{u}}
   obtain ⟨E₀, E₀', hc⟩ := ClopenGlueing.exists_iso_Q_pi_pushforward_comm_of_hom U hU g α θ θ' hθ
   have hflf : ∀ (Q : ∀ k, CochainComplex (U k : Scheme.{u}).Modules ℤ),
       (∀ k, Perfect.BoundedLocallyFreeComplexes.boundedFiniteLocallyFreeComplex _ (Q k)) →
-      ∀ k n, SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+      ∀ k n, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
         (R := StrictlyPerfect.structureSheafOfRings (U k : Scheme.{u}).toRingedSpace)
           ((Q k).X n) := fun Q hQ k n =>
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.mk.{u, u, u}
@@ -423,7 +423,7 @@ theorem exists_envelope_mapPresentation_of_isCompact_irreducibleComponents
     {E F : DerivedCategory X.Modules}
     (hE : Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) E)
     (hF : Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) F) (φ : E ⟶ F) :
-    ∃ (Y : Scheme.{u}) (f : Y ⟶ X) (_ : IsEnvelope f) (P P' : CochainComplex Y.Modules ℤ)
+    ∃ (Y : Scheme.{u}) (f : Y ⟶ X) (_ : AlgebraicGeometry.IsEnvelope f) (P P' : CochainComplex Y.Modules ℤ)
       (α : P ⟶ P')
       (e : DerivedCategory.Q.obj P ≅ (derivedPullback f.toLRSHom.toShHom).obj E)
       (e' : DerivedCategory.Q.obj P' ≅ (derivedPullback f.toLRSHom.toShHom).obj F),
@@ -446,7 +446,7 @@ theorem exists_envelope_mapPresentation_of_compactSpace (C : ChowSituation.{u})
     {E F : DerivedCategory X.Modules}
     (hE : Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) E)
     (hF : Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) F) (φ : E ⟶ F) :
-    ∃ (Y : Scheme.{u}) (f : Y ⟶ X) (_ : IsEnvelope f) (P P' : CochainComplex Y.Modules ℤ)
+    ∃ (Y : Scheme.{u}) (f : Y ⟶ X) (_ : AlgebraicGeometry.IsEnvelope f) (P P' : CochainComplex Y.Modules ℤ)
       (α : P ⟶ P')
       (e : DerivedCategory.Q.obj P ≅ (derivedPullback f.toLRSHom.toShHom).obj E)
       (e' : DerivedCategory.Q.obj P' ≅ (derivedPullback f.toLRSHom.toShHom).obj F),

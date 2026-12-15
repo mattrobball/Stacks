@@ -34,13 +34,15 @@ residue fields, a point of a fibre product is determined by its two projections.
 * [Stacks Project, Tag 0CVW](https://stacks.math.columbia.edu/tag/0CVW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A point of a fibre product is determined by its projections over a point with trivial
 residue field extension.** If `z, z'` are points of `X ×_S Y` with the same images in `X` and in
@@ -48,11 +50,11 @@ residue field extension.** If `z, z'` are points of `X ×_S Y` with the same ima
 `z = z'`: the points of `X ×_S Y` over a pair `(x, y)` are the prime ideals of
 `κ(x) ⊗_{κ(s)} κ(y)`, which is the field `κ(x)` when `κ(s) ⟶ κ(y)` is an isomorphism. -/
 theorem Scheme.Pullback.eq_of_fst_eq_of_snd_eq_of_isIso_residueFieldMap
-    {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (z z' : (pullback f g : Scheme))
+    {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (z z' : (Limits.pullback f g : AlgebraicGeometry.Scheme))
     (hfst : pullback.fst f g z = pullback.fst f g z')
     (hsnd : pullback.snd f g z = pullback.snd f g z')
     (hiso : IsIso (g.residueFieldMap (pullback.snd f g z'))) : z = z' := by
-  let T := Scheme.Pullback.Triplet.ofPoint z'
+  let T := AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint z'
   have : IsIso (g.residueFieldMap T.y) := hiso
   have : IsIso ((S.residueFieldCongr T.hy).inv ≫ g.residueFieldMap T.y) := inferInstance
   have : IsIso T.tensorInl := by
@@ -60,10 +62,10 @@ theorem Scheme.Pullback.eq_of_fst_eq_of_snd_eq_of_isIso_residueFieldMap
       ((S.residueFieldCongr T.hx).inv ≫ f.residueFieldMap T.x)
       ((S.residueFieldCongr T.hy).inv ≫ g.residueFieldMap T.y))
     infer_instance
-  apply Scheme.Pullback.carrierEquiv.injective
-  apply Scheme.Pullback.carrierEquiv_eq_iff.mpr
-  refine ⟨Scheme.Pullback.Triplet.ext hfst hsnd, ?_⟩
-  exact (Spec.map T.tensorInl).isOpenEmbedding.injective (Subsingleton.elim _ _)
+  apply AlgebraicGeometry.Scheme.Pullback.carrierEquiv.injective
+  apply AlgebraicGeometry.Scheme.Pullback.carrierEquiv_eq_iff.mpr
+  refine ⟨AlgebraicGeometry.Scheme.Pullback.Triplet.ext hfst hsnd, ?_⟩
+  exact (AlgebraicGeometry.Spec.map T.tensorInl).isOpenEmbedding.injective (Subsingleton.elim _ _)
 
 /-- **Stacks 05L1 over an affine elementary étale neighbourhood.** The conclusion of Stacks 05L1
 for `g : Z ⟶ T`, a quasi-coherent module `G` on `Z` and a point `t` of `T`, with its covering
@@ -76,21 +78,21 @@ of the fibre of `Z'` over the closed point, and `Γ(Z', c^*G)` is a free `𝒪_{
 The neighbourhood is an affine open neighbourhood of the distinguished point in the one Stacks
 05L1 produces, which is again elementary, and the rest of the conclusion is pulled back to it by
 `AlgebraicGeometry.exists_free_sections_along_fibre_of_neighborhoodHom`. -/
-theorem HasFreeSectionsAlongFibreOver.exists_affine {Z T : Scheme.{u}} {g : Z ⟶ T}
+theorem HasFreeSectionsAlongFibreOver.exists_affine {Z T : AlgebraicGeometry.Scheme.{u}} {g : Z ⟶ T}
     {G : Z.Modules} [G.IsQuasicoherent] {t : T}
     (h : HasFreeSectionsAlongFibreOver g G t id (g ⁻¹' {t})) :
-    ∃ (W : Scheme.{u}) (σ : W ⟶ T) (wpt : W),
-      IsAffine W ∧ Etale σ ∧ σ wpt = t ∧ IsIso (σ.residueFieldMap wpt) ∧
-      ∃ (Z' : Scheme.{u}) (q : Z' ⟶ Spec (.of (W.presheaf.stalk wpt))) (c : Z' ⟶ Z)
+    ∃ (W : AlgebraicGeometry.Scheme.{u}) (σ : W ⟶ T) (wpt : W),
+      AlgebraicGeometry.IsAffine W ∧ AlgebraicGeometry.Etale σ ∧ σ wpt = t ∧ IsIso (σ.residueFieldMap wpt) ∧
+      ∃ (Z' : AlgebraicGeometry.Scheme.{u}) (q : Z' ⟶ AlgebraicGeometry.Spec (.of (W.presheaf.stalk wpt))) (c : Z' ⟶ Z)
         (hcomm : c ≫ g = q ≫ W.fromSpecStalk wpt ≫ σ),
-        Etale (pullback.lift c q hcomm) ∧
-        g ⁻¹' {t} = c '' (q ⁻¹' {IsLocalRing.closedPoint _}) ∧ IsAffine Z' ∧
-        letI : Module (W.presheaf.stalk wpt) Γ((Scheme.Modules.pullback c).obj G, ⊤) :=
-          Module.compHom _ ((Scheme.ΓSpecIso (.of (W.presheaf.stalk wpt))).inv ≫ q.appTop).hom
-        Module.Free (W.presheaf.stalk wpt) Γ((Scheme.Modules.pullback c).obj G, ⊤) := by
+        AlgebraicGeometry.Etale (pullback.lift c q hcomm) ∧
+        g ⁻¹' {t} = c '' (q ⁻¹' {IsLocalRing.closedPoint _}) ∧ AlgebraicGeometry.IsAffine Z' ∧
+        letI : Module (W.presheaf.stalk wpt) Γ((AlgebraicGeometry.Scheme.Modules.pullback c).obj G, ⊤) :=
+          Module.compHom _ ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (W.presheaf.stalk wpt))).inv ≫ q.appTop).hom
+        Module.Free (W.presheaf.stalk wpt) Γ((AlgebraicGeometry.Scheme.Modules.pullback c).obj G, ⊤) := by
   obtain ⟨T', hT', Z', q, c, hcomm, het, hcov, haff, hfree⟩ := h
   obtain ⟨W, hWaff, hpW, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (x := T'.point) (U := ⊤) trivial
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := T'.point) (U := ⊤) trivial
   let N := T'.restrictOpen W hpW
   let hN : N ⟶ T' := ⟨W.ι, rfl, rfl⟩
   obtain ⟨Z'', q', c', hcomm', het', himg, haff', hfree'⟩ :=
@@ -103,3 +105,4 @@ theorem HasFreeSectionsAlongFibreOver.exists_affine {Z T : Scheme.{u}} {g : Z �
 end AlgebraicGeometry
 
 end
+end Stacks

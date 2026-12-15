@@ -66,17 +66,19 @@ scheme and never those of a bare subspace.
   being local on an affine open cover
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Topology
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A point of an open subscheme is regular exactly when it is regular on the ambient scheme:
 the stalks agree. -/
-public theorem mem_regularLocus_opens_iff {X : Scheme.{u}} (U : X.Opens) (y : U.toScheme) :
+public theorem mem_regularLocus_opens_iff {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) (y : U.toScheme) :
     y ∈ regularLocus U.toScheme ↔ y.val ∈ regularLocus X := by
   constructor
   · intro h
@@ -88,17 +90,17 @@ public theorem mem_regularLocus_opens_iff {X : Scheme.{u}} (U : X.Opens) (y : U.
 
 /-- The generic point of an irreducible component of a reduced scheme is a regular point, its
 local ring being a field. -/
-public theorem mem_regularLocus_of_closure_mem_irreducibleComponents (X : Scheme.{u})
-    [IsReduced X] (x : X) (hx : closure ({x} : Set X) ∈ irreducibleComponents X) :
+public theorem mem_regularLocus_of_closure_mem_irreducibleComponents (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsReduced X] (x : X) (hx : closure ({x} : Set X) ∈ irreducibleComponents X) :
     x ∈ regularLocus X := by
   let _ : Field (X.presheaf.stalk x) :=
-    (isField_stalk_of_closure_mem_irreducibleComponents X x hx).toField
+    (AlgebraicGeometry.isField_stalk_of_closure_mem_irreducibleComponents X x hx).toField
   exact (inferInstance : IsRegularLocalRing (X.presheaf.stalk x))
 
 /-- No irreducible component of a reduced scheme is contained in its singular locus: the generic
 point of the component is regular. -/
-public theorem not_subset_singularLocus_of_mem_irreducibleComponents (X : Scheme.{u})
-    [IsReduced X] {C : Set X} (hC : C ∈ irreducibleComponents X) : ¬ C ⊆ singularLocus X := by
+public theorem not_subset_singularLocus_of_mem_irreducibleComponents (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsReduced X] {C : Set X} (hC : C ∈ irreducibleComponents X) : ¬ C ⊆ singularLocus X := by
   obtain ⟨η, hη⟩ := QuasiSober.sober hC.1 (isClosed_of_mem_irreducibleComponents C hC)
   have hcl : closure ({η} : Set X) = C := isGenericPoint_def.mp hη
   have hreg : η ∈ regularLocus X :=
@@ -106,24 +108,24 @@ public theorem not_subset_singularLocus_of_mem_irreducibleComponents (X : Scheme
   exact fun hsub => (hsub (hcl ▸ subset_closure (Set.mem_singleton η))) hreg
 
 /-- A Nagata scheme is locally Noetherian. -/
-private theorem isLocallyNoetherian_of_isNagataScheme_aux {X : Scheme.{u}}
-    (hNagata : IsNagataScheme X) : IsLocallyNoetherian X :=
+private theorem isLocallyNoetherian_of_isNagataScheme_aux {X : AlgebraicGeometry.Scheme.{u}}
+    (hNagata : IsNagataScheme X) : AlgebraicGeometry.IsLocallyNoetherian X :=
   ((isNagataScheme_iff_isLocallyNoetherian_and_isUniversallyJapaneseScheme X).mp hNagata).1
 
 /-- An open subscheme of a scheme of topological Krull dimension at most one has dimension at most
 one. -/
-private theorem topologicalKrullDim_opens_le_one {X : Scheme.{u}} (hdim : topologicalKrullDim X ≤ 1)
+private theorem topologicalKrullDim_opens_le_one {X : AlgebraicGeometry.Scheme.{u}} (hdim : topologicalKrullDim X ≤ 1)
     (U : X.Opens) : topologicalKrullDim U ≤ 1 :=
   (topologicalKrullDim_subspace_le X (U : Set X)).trans hdim
 
 /-- **Stacks Project, Tag 07PJ and Tag 07R4.** The regular locus of a Nagata scheme of dimension
 at most one is open: the section ring over every affine open is a Nagata ring of Krull dimension
 at most one, hence J-2, and the J-2 condition is local on an affine open cover. -/
-public theorem isOpen_regularLocus_of_isNagataScheme (X : Scheme.{u})
+public theorem isOpen_regularLocus_of_isNagataScheme (X : AlgebraicGeometry.Scheme.{u})
     (hNagata : IsNagataScheme X) (hdim : topologicalKrullDim X ≤ 1) :
     IsOpen (regularLocus X) := by
-  have _ : IsLocallyNoetherian X := isLocallyNoetherian_of_isNagataScheme_aux hNagata
-  have hsections : ∀ U : X.affineOpens, _root_.IsJ2 Γ(X, (U : X.Opens)) := by
+  have _ : AlgebraicGeometry.IsLocallyNoetherian X := isLocallyNoetherian_of_isNagataScheme_aux hNagata
+  have hsections : ∀ U : X.affineOpens, IsJ2 Γ(X, (U : X.Opens)) := by
     intro U
     have hdimR : ringKrullDim Γ(X, (U : X.Opens)) ≤ 1 := by
       have heq : topologicalKrullDim (↥(U : X.Opens)) = ringKrullDim Γ(X, (U : X.Opens)) := by
@@ -138,24 +140,24 @@ public theorem isOpen_regularLocus_of_isNagataScheme (X : Scheme.{u})
 /-- The singular locus of a reduced affine Nagata scheme of dimension at most one is finite: it
 is a closed subset of a Noetherian sober space of dimension at most one containing no irreducible
 component. -/
-public theorem finite_singularLocus_of_isAffine (X : Scheme.{u}) [IsReduced X] [IsAffine X]
+public theorem finite_singularLocus_of_isAffine (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsReduced X] [AlgebraicGeometry.IsAffine X]
     (hNagata : IsNagataScheme X) (hdim : topologicalKrullDim X ≤ 1) :
     (singularLocus X).Finite := by
-  have _ : IsLocallyNoetherian X := isLocallyNoetherian_of_isNagataScheme_aux hNagata
+  have _ : AlgebraicGeometry.IsLocallyNoetherian X := isLocallyNoetherian_of_isNagataScheme_aux hNagata
   have _ : IsNoetherianRing Γ(X, (⊤ : X.Opens)) :=
-    IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top X⟩
-  have _ : NoetherianSpace X := noetherianSpace_of_isAffine
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩
+  have _ : NoetherianSpace X := AlgebraicGeometry.noetherianSpace_of_isAffine
   exact Stacks.Topology.Dimension.finite_of_not_irreducibleComponent_subset hdim
     (isOpen_regularLocus_of_isNagataScheme X hNagata hdim).isClosed_compl
     fun _ hC => not_subset_singularLocus_of_mem_irreducibleComponents X hC
 
 /-- The singular locus of a reduced Nagata scheme of dimension at most one meets every affine
 open in a finite set. -/
-public theorem finite_singularLocus_inter_of_isAffineOpen (X : Scheme.{u}) [IsReduced X]
+public theorem finite_singularLocus_inter_of_isAffineOpen (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hNagata : IsNagataScheme X) (hdim : topologicalKrullDim X ≤ 1) (U : X.Opens)
-    (hU : IsAffineOpen U) :
+    (hU : AlgebraicGeometry.IsAffineOpen U) :
     ((U : Set X) ∩ singularLocus X).Finite := by
-  have _ : IsAffine U.toScheme := hU
+  have _ : AlgebraicGeometry.IsAffine U.toScheme := hU
   have himg : (Subtype.val : U.toScheme → X) '' singularLocus U.toScheme =
       (U : Set X) ∩ singularLocus X := by
     ext z
@@ -172,7 +174,7 @@ public theorem finite_singularLocus_inter_of_isAffineOpen (X : Scheme.{u}) [IsRe
 /-- The singular locus of a reduced Nagata scheme of dimension at most one carries the discrete
 topology: around a singular point an affine open meets the singular locus in a finite set of
 closed points, and removing the others leaves an open meeting it only in that point. -/
-public theorem discreteTopology_singularLocus_of_isNagataScheme (X : Scheme.{u}) [IsReduced X]
+public theorem discreteTopology_singularLocus_of_isNagataScheme (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hNagata : IsNagataScheme X) (hdim : topologicalKrullDim X ≤ 1) :
     DiscreteTopology (singularLocus X) := by
   rw [discreteTopology_iff_isOpen_singleton]
@@ -201,3 +203,4 @@ public theorem discreteTopology_singularLocus_of_isNagataScheme (X : Scheme.{u})
 end AlgebraicGeometry
 
 end
+end Stacks

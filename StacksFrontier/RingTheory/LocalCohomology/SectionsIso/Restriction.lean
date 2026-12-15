@@ -53,8 +53,8 @@ variable {R : Type u} [CommRing R] {r : ℕ} (f : Fin r → R) (M : ModuleCat.{m
 /-- The degree-zero differential of the Čech complex is the alternating sum of the transition
 maps `Cech.cechD f M 0`. -/
 theorem cechComplex_d_zero_one :
-    (Cech.cechComplex f (M : Type _)).d 0 1 = ModuleCat.ofHom (Cech.cechD f (M : Type _) 0) :=
-  CochainComplex.of_d (fun p => ModuleCat.of R (Cech.cechTerm f (M : Type _) p))
+    (Root.Cech.cechComplex f (M : Type _)).d 0 1 = ModuleCat.ofHom (Cech.cechD f (M : Type _) 0) :=
+  CochainComplex.of_d (fun p => ModuleCat.of R (Root.Cech.cechTerm f (M : Type _) p))
     (fun p => ModuleCat.ofHom (Cech.cechD f (M : Type _) p)) 0
 
 /-- The identification of the degree-zero Čech term with the module carries `m` back to the
@@ -100,35 +100,35 @@ natural-number-indexed one: the two reindexing isomorphisms cancel, and the degr
 identification of the integer-indexed complex is the reindexing followed by the identification of
 the degree-zero Čech term with the module. -/
 theorem extendXIso_one_extend_d (m : M) :
-    (HomologicalComplex.extendXIso (Cech.cechComplex f (M : Type _))
+    (HomologicalComplex.extendXIso (Root.Cech.cechComplex f (M : Type _))
           ComplexShape.embeddingUpNat (i := 1) (i' := (1 : ℤ)) (by simp)).hom
         ((extendedCechComplex f M).d 0 1 ((cechAugIso f M).inv m)) =
       Cech.cechD f (M : Type _) 0 ((cechTermZeroEquiv f M).symm m) := by
-  have hd := HomologicalComplex.extend_d_eq (Cech.cechComplex f (M : Type _))
+  have hd := HomologicalComplex.extend_d_eq (Root.Cech.cechComplex f (M : Type _))
     ComplexShape.embeddingUpNat (i := 0) (i' := (0 : ℤ)) (j := 1) (j' := (1 : ℤ))
     (by simp) (by simp)
-  have h0 : (HomologicalComplex.extendXIso (Cech.cechComplex f (M : Type _))
+  have h0 : (HomologicalComplex.extendXIso (Root.Cech.cechComplex f (M : Type _))
         ComplexShape.embeddingUpNat (i := 0) (i' := (0 : ℤ)) (by simp)).hom
       ((cechAugIso f M).inv m) = (cechTermZeroEquiv f M).symm m := by
-    change (HomologicalComplex.extendXIso (Cech.cechComplex f (M : Type _))
+    change (HomologicalComplex.extendXIso (Root.Cech.cechComplex f (M : Type _))
         ComplexShape.embeddingUpNat (i := 0) (i' := (0 : ℤ)) (by simp)).hom
-      ((HomologicalComplex.extendXIso (Cech.cechComplex f (M : Type _))
+      ((HomologicalComplex.extendXIso (Root.Cech.cechComplex f (M : Type _))
         ComplexShape.embeddingUpNat (i := 0) (i' := (0 : ℤ)) (by simp)).inv
           ((cechTermZeroEquiv f M).symm m)) = _
     exact ConcreteCategory.congr_hom
-      (HomologicalComplex.extendXIso (Cech.cechComplex f (M : Type _))
+      (HomologicalComplex.extendXIso (Root.Cech.cechComplex f (M : Type _))
         ComplexShape.embeddingUpNat (i := 0) (i' := (0 : ℤ)) (by simp)).inv_hom_id _
   rw [ConcreteCategory.congr_hom hd ((cechAugIso f M).inv m)]
-  change (HomologicalComplex.extendXIso (Cech.cechComplex f (M : Type _))
+  change (HomologicalComplex.extendXIso (Root.Cech.cechComplex f (M : Type _))
       ComplexShape.embeddingUpNat (i := 1) (i' := (1 : ℤ)) (by simp)).hom
-    ((HomologicalComplex.extendXIso (Cech.cechComplex f (M : Type _))
+    ((HomologicalComplex.extendXIso (Root.Cech.cechComplex f (M : Type _))
       ComplexShape.embeddingUpNat (i := 1) (i' := (1 : ℤ)) (by simp)).inv
-        ((Cech.cechComplex f (M : Type _)).d 0 1
-          ((HomologicalComplex.extendXIso (Cech.cechComplex f (M : Type _))
+        ((Root.Cech.cechComplex f (M : Type _)).d 0 1
+          ((HomologicalComplex.extendXIso (Root.Cech.cechComplex f (M : Type _))
             ComplexShape.embeddingUpNat (i := 0) (i' := (0 : ℤ)) (by simp)).hom
               ((cechAugIso f M).inv m)))) = _
   refine Eq.trans (ConcreteCategory.congr_hom
-    (HomologicalComplex.extendXIso (Cech.cechComplex f (M : Type _))
+    (HomologicalComplex.extendXIso (Root.Cech.cechComplex f (M : Type _))
       ComplexShape.embeddingUpNat (i := 1) (i' := (1 : ℤ)) (by simp)).inv_hom_id _) ?_
   rw [h0, cechComplex_d_zero_one]
   rfl
@@ -302,7 +302,7 @@ theorem cechComplementHomologyZeroEquivKer_restriction (m : M) (i : Fin r) :
           ((cechRestriction.{v} f).app M)
             ((DerivedCategory.singleFunctorCompHomologyFunctorIso
               (ModuleCat.{max u v} R) 0).inv.app M m))).val =
-      (Cech.cechComplex f (M : Type _)).iCycles 1
+      (Root.Cech.cechComplex f (M : Type _)).iCycles 1
         ((extendedCechCyclesOneIso.{v} f M).hom
           ((cechComplementHomologyZeroIsoCycles.{v} f M).hom
             ((DerivedCategory.homologyFunctor (ModuleCat.{max u v} R) 0).map
@@ -310,14 +310,14 @@ theorem cechComplementHomologyZeroEquivKer_restriction (m : M) (i : Fin r) :
                 ((DerivedCategory.singleFunctorCompHomologyFunctorIso
                   (ModuleCat.{max u v} R) 0).inv.app M m)))) :=
     cechCyclesOneIsoKer_hom_coe f M _
-  have h2 : (Cech.cechComplex f (M : Type _)).iCycles 1
+  have h2 : (Root.Cech.cechComplex f (M : Type _)).iCycles 1
         ((extendedCechCyclesOneIso.{v} f M).hom
           ((cechComplementHomologyZeroIsoCycles.{v} f M).hom
             ((DerivedCategory.homologyFunctor (ModuleCat.{max u v} R) 0).map
               ((cechRestriction.{v} f).app M)
                 ((DerivedCategory.singleFunctorCompHomologyFunctorIso
                   (ModuleCat.{max u v} R) 0).inv.app M m)))) =
-      (HomologicalComplex.extendXIso (Cech.cechComplex f (M : Type _))
+      (HomologicalComplex.extendXIso (Root.Cech.cechComplex f (M : Type _))
         ComplexShape.embeddingUpNat (i := 1) (i' := (1 : ℤ)) (by simp)).hom
           ((extendedCechComplex f M).iCycles 1
             ((cechComplementHomologyZeroIsoCycles.{v} f M).hom
@@ -326,7 +326,7 @@ theorem cechComplementHomologyZeroEquivKer_restriction (m : M) (i : Fin r) :
                   ((DerivedCategory.singleFunctorCompHomologyFunctorIso
                     (ModuleCat.{max u v} R) 0).inv.app M m)))) :=
     ConcreteCategory.congr_hom
-      (HomologicalComplex.extendCyclesIso_hom_iCycles (Cech.cechComplex f (M : Type _))
+      (HomologicalComplex.extendCyclesIso_hom_iCycles (Root.Cech.cechComplex f (M : Type _))
         ComplexShape.embeddingUpNat (j := 1) (j' := (1 : ℤ)) (by simp)) _
   rw [h1, h2, iCycles_cechComplementHomologyZeroIsoCycles_restriction,
     extendXIso_one_extend_d, cechTermOneEquiv_cechD_zero]

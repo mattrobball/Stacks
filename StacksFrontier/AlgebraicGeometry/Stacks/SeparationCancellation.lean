@@ -104,15 +104,17 @@ alone.
 * [Stacks Project, Tag 0CIR](https://stacks.math.columbia.edu/tag/0CIR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The quasi-DM condition of Stacks 04YW is invariant under a 2-isomorphism of the
 1-morphism.** This is
@@ -226,12 +228,12 @@ theorem prop_relativeDiagonal_cancel
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p
             (twoFibreProduct B S hS (f ≫ g) (f ≫ g)).val.val.p z
-            (CatFiberedInGroupoids.homFunctor
-              (_root_.AlgebraicGeometry.Stack.relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor
+              (Stack.relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val
                 𝒵.val (f ≫ g).hom)))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         P (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)))
     (hQi : ∀ (U : BigFppfOver B S hS)
@@ -241,11 +243,11 @@ theorem prop_relativeDiagonal_cancel
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom)
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom)
             (twoFibreProduct B S hS f f).val.val.p
             (twoFibreProduct B S hS (f ≫ g) (f ≫ g)).val.val.p z
-            (CatFiberedInGroupoids.homFunctor (mapBase B S hS f f g).hom))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor (mapBase B S hS f f g).hom))
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         Q (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩))) :
     ∀ (U : BigFppfOver B S hS)
@@ -254,16 +256,16 @@ theorem prop_relativeDiagonal_cancel
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p
             (twoFibreProduct B S hS f f).val.val.p y
-            (CatFiberedInGroupoids.homFunctor
-              (_root_.AlgebraicGeometry.Stack.relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor
+              (Stack.relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val
                 𝒴.val f.hom)))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         P (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
               ⟨F, hF⟩)) := by
-  have hfac : _root_.AlgebraicGeometry.Stack.relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val 𝒵.val
+  have hfac : Stack.relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val 𝒵.val
         (f ≫ g).hom =
       (AlgebraicStacks.relativeDiagonal B S hS f).hom ≫ (mapBase B S hS f f g).hom := by
     rw [← Bicategory.InducedBicategory.bicategory_comp_hom]
@@ -291,7 +293,7 @@ inherited by the first factor of a composite that has it whose second factor is 
 theorem isSeparated_of_comp_of_isSeparated_diagonal (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵)
     (hfg : IsSeparated B S hS (f ≫ g))
     (hΔ : Stack.IsSeparated.{u, u, u + 1} B S hS
-      (_root_.AlgebraicGeometry.Stack.relativeDiagonal.{u, u, u + 1} B S hS 𝒴.val 𝒵.val g.hom)) :
+      (Stack.relativeDiagonal.{u, u, u + 1} B S hS 𝒴.val 𝒵.val g.hom)) :
     IsSeparated B S hS f := by
   -- The direct instance, so that instance search does not take a route through a locality
   -- instance at the fpqc precoverage, whose second universe it cannot determine.
@@ -318,7 +320,7 @@ of morphisms of algebraic spaces over `S` cancels against a quasi-separated seco
 theorem isQuasiSeparated_of_comp_of_isQuasiSeparated_diagonal (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵)
     (hfg : IsQuasiSeparated B S hS (f ≫ g))
     (hΔ : Stack.IsQuasiSeparated.{u, u, u + 1} B S hS
-      (_root_.AlgebraicGeometry.Stack.relativeDiagonal.{u, u, u + 1} B S hS 𝒴.val 𝒵.val g.hom)) :
+      (Stack.relativeDiagonal.{u, u, u + 1} B S hS 𝒴.val 𝒵.val g.hom)) :
     IsQuasiSeparated B S hS f := by
   have : (Space.quasiSeparatedProperty B S hS).IsStableUnderBaseChange :=
     Space.isQuasiSeparated_isStableUnderBaseChange B S hS
@@ -336,3 +338,4 @@ theorem isQuasiSeparated_of_comp_of_isQuasiSeparated_diagonal (f : 𝒳 ⟶ 𝒴
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

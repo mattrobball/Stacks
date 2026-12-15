@@ -137,68 +137,68 @@ end Stacks.AlgebraicGeometry.IdealPowerColimit
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (X : AlgebraicSpaces B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
 
 /-! ### The inclusion `ℐᵏ𝒢 ⟶ 𝒢` over a chart of the open complement -/
 
-variable (I : IdealSheaves B S hS X.obj X.property)
+variable (I : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS X.obj X.property)
 
 /-- **The inclusion `ℐᵏ𝒢 ⟶ 𝒢` is surjective on the sections over an étale chart of `X` lying
 over `U = X ∖ V(ℐ)`.**  Off the zero locus of `ℐ` the unit ideal already generates, so there
 `ℐᵏ𝒢` is all of `𝒢`: this is `AlgebraicGeometry.Space.mem_idealPowSubmodule_pc`. -/
-theorem surjective_idealPowModuleι_val_app_of_pc_eq (G : Modules.{u, u} B S hS X.obj
+theorem _root_.Stacks.AlgebraicGeometry.Space.surjective_idealPowModuleι_val_app_of_pc_eq (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj
     X.property) (k : ℕ)
-    {P : SmallEtale B S hS (idealComplement B S hS X I).obj} {Q : SmallEtale B S hS X.obj}
-    (hP : pc B S hS X I P = Q) :
-    Function.Surjective ((idealPowModuleι I k G).val.app (op Q)).hom := by
+    {P : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (Stacks.AlgebraicGeometry.Space.idealComplement B S hS X I).obj} {Q : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj}
+    (hP : Stacks.AlgebraicGeometry.Space.pc B S hS X I P = Q) :
+    Function.Surjective ((Stacks.AlgebraicGeometry.Space.idealPowModuleι I k G).val.app (op Q)).hom := by
   subst hP
-  exact fun z => ⟨⟨z, mem_idealPowSubmodule_pc B S hS X I k G P z⟩, rfl⟩
+  exact fun z => ⟨⟨z, Stacks.AlgebraicGeometry.Space.mem_idealPowSubmodule_pc B S hS X I k G P z⟩, rfl⟩
 
-variable (hIc : IsCartesianOnAffineCharts I.toSheafOfModules)
-    (G F : Modules.{u, u} B S hS X.obj X.property)
+variable (hIc : Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts I.toSheafOfModules)
+    (G F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
 
 /-- The chart of `U = X ∖ V(ℐ)` cut out by a Zariski open off the support lies over the open chart
 of `X` which the open cuts out. -/
-private theorem pc_idealComplementChart_eq_openChartOfComparison (A : SmallEtale B S hS X.obj)
-    (V : (chartScheme A).Opens)
-    (hV : V ≤ ((idealSheafDataOfChart B S hS X I hIc A).support.compl : (chartScheme A).Opens)) :
-    pc B S hS X I (idealComplementChart B S hS X I hIc A V hV) =
-      openChartOfComparison B S hS X A V :=
-  (pc_idealComplementChart B S hS X I hIc A V hV).trans
-    (openChart_eq_chartLocalization_opensObj B S hS X A V).symm
+private theorem _root_.Stacks.AlgebraicGeometry.Space.pc_idealComplementChart_eq_openChartOfComparison (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (V : (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens)
+    (hV : V ≤ ((Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc A).support.compl : (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens)) :
+    Stacks.AlgebraicGeometry.Space.pc B S hS X I (Stacks.AlgebraicGeometry.Space.idealComplementChart B S hS X I hIc A V hV) =
+      Stacks.AlgebraicGeometry.Space.openChartOfComparison B S hS X A V :=
+  (Stacks.AlgebraicGeometry.Space.pc_idealComplementChart B S hS X I hIc A V hV).trans
+    (Stacks.AlgebraicGeometry.Space.openChart_eq_chartLocalization_opensObj B S hS X A V).symm
 
 /-- **Every section of `Iᵏ` times the chart restriction of `𝒢` over a Zariski open off the
 support of the chartwise sheaf of ideals comes from a section of the chart restriction of
 `ℐᵏ𝒢`.** -/
-theorem exists_chartPushFactor_val_app_eq
-    (hIq : I.toSheafOfModules.IsQuasicoherentOnSite) (hGq : G.IsQuasicoherentOnSite)
-    (A : SmallEtale B S hS X.obj) (k : ℕ) (V : (chartScheme A).Opens)
-    (hV : V ≤ ((idealSheafDataOfChart B S hS X I hIc A).support.compl : (chartScheme A).Opens))
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_chartPushFactor_val_app_eq
+    (hIq : (Stacks.SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules)) (hGq : (Stacks.SheafOfModules.IsQuasicoherentOnSite G))
+    (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) (k : ℕ) (V : (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens)
+    (hV : V ≤ ((Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc A).support.compl : (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens))
     (x : Γ(Stacks.AlgebraicGeometry.IdealPowerColimit.idealPowSmul
-        (idealSheafDataOfChart B S hS X I hIc A) k (chartPush B S hS X G A), V)) :
-    ∃ y : (chartPush B S hS X (idealPowModule I k G) A).val.obj (op V),
-      ((chartPushFactor B S hS X I hIc G hIq hGq A k).val.app (op V)).hom y = x := by
-  obtain ⟨w, hw⟩ := surjective_idealPowModuleι_val_app_of_pc_eq B S hS X I G k
-    (pc_idealComplementChart_eq_openChartOfComparison B S hS X I hIc A V hV)
-    (chartPushEquiv B S hS X G A V x.val)
-  obtain ⟨y, hy⟩ := (chartPushEquiv B S hS X (idealPowModule I k G) A V).surjective w
-  refine ⟨y, (chartPushFactor_val_app_apply B S hS X I hIc G hIq hGq A k V y).trans
+        (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc A) k (Stacks.AlgebraicGeometry.Space.chartPush B S hS X G A), V)) :
+    ∃ y : (Stacks.AlgebraicGeometry.Space.chartPush B S hS X (Stacks.AlgebraicGeometry.Space.idealPowModule I k G) A).val.obj (op V),
+      ((Stacks.AlgebraicGeometry.Space.chartPushFactor B S hS X I hIc G hIq hGq A k).val.app (op V)).hom y = x := by
+  obtain ⟨w, hw⟩ := Stacks.AlgebraicGeometry.Space.surjective_idealPowModuleι_val_app_of_pc_eq B S hS X I G k
+    (Stacks.AlgebraicGeometry.Space.pc_idealComplementChart_eq_openChartOfComparison B S hS X I hIc A V hV)
+    (Stacks.AlgebraicGeometry.Space.chartPushEquiv B S hS X G A V x.val)
+  obtain ⟨y, hy⟩ := (Stacks.AlgebraicGeometry.Space.chartPushEquiv B S hS X (Stacks.AlgebraicGeometry.Space.idealPowModule I k G) A V).surjective w
+  refine ⟨y, (Stacks.AlgebraicGeometry.Space.chartPushFactor_val_app_apply B S hS X I hIc G hIq hGq A k V y).trans
     (Subtype.ext ?_)⟩
-  refine (chartPushEquiv B S hS X G A V).injective ?_
-  refine (chartPushEquiv_chartPushι_apply B S hS X I G A k V y).trans ?_
-  exact (congrArg (fun z : (idealPowModule I k G).val.obj
-      (op (openChartOfComparison B S hS X A V)) =>
-    ((idealPowModuleι I k G).val.app (op (openChartOfComparison B S hS X A V))).hom z) hy).trans
+  refine (Stacks.AlgebraicGeometry.Space.chartPushEquiv B S hS X G A V).injective ?_
+  refine (Stacks.AlgebraicGeometry.Space.chartPushEquiv_chartPushι_apply B S hS X I G A k V y).trans ?_
+  exact (congrArg (fun z : (Stacks.AlgebraicGeometry.Space.idealPowModule I k G).val.obj
+      (op (Stacks.AlgebraicGeometry.Space.openChartOfComparison B S hS X A V)) =>
+    ((Stacks.AlgebraicGeometry.Space.idealPowModuleι I k G).val.app (op (Stacks.AlgebraicGeometry.Space.openChartOfComparison B S hS X A V))).hom z) hy).trans
     hw
 
 /-! ### The two relocalizations to the kernel pair, at a Zariski open off the support -/
 
-variable (θ : (restrictToIdealComplement B S hS X I).obj G ⟶
-    (restrictToIdealComplement B S hS X I).obj F)
-    (hZt : B.Contains (⊤_ Scheme.{u})) (hNo : IsNoetherian B S hS hZt X.obj)
-    (hIq : I.toSheafOfModules.IsQuasicoherentOnSite) (hFq : F.IsQuasicoherentOnSite)
-    (hG : IsCoherent B S hS X.obj X.property G) (A : SmallEtale B S hS X.obj) (k : ℕ)
+variable (θ : (Stacks.AlgebraicGeometry.Space.restrictToIdealComplement B S hS X I).obj G ⟶
+    (Stacks.AlgebraicGeometry.Space.restrictToIdealComplement B S hS X I).obj F)
+    (hZt : B.Contains (⊤_ Scheme.{u})) (hNo : Stacks.AlgebraicGeometry.Space.IsNoetherian B S hS hZt X.obj)
+    (hIq : (Stacks.SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules)) (hFq : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
+    (hG : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS X.obj X.property G) (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) (k : ℕ)
 
 /-- **The chart transport of `θ` has the same component at the two images in the slice at `A` of
 the object which a Zariski open of the scheme of the kernel pair cuts out**, provided the open
@@ -213,35 +213,35 @@ two projections is used.
 This is stated at the two images themselves rather than at the relocalizations, so that no
 component of a relocalization at the chart data has to be written down; see the implementation
 notes. -/
-theorem chartAlphaSheaf_val_app_over_mk_prod_eq
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartAlphaSheaf_val_app_over_mk_prod_eq
     (φ : Stacks.AlgebraicGeometry.IdealPowerColimit.idealPowSmul
-        (idealSheafDataOfChart B S hS X I hIc A) k (chartPush B S hS X G A) ⟶
-      chartPush B S hS X F A)
+        (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc A) k (Stacks.AlgebraicGeometry.Space.chartPush B S hS X G A) ⟶
+      Stacks.AlgebraicGeometry.Space.chartPush B S hS X F A)
     (hφ : Stacks.AlgebraicGeometry.IdealPowerColimit.homRestrict
-        (idealSheafDataOfChart B S hS X I hIc A)
+        (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc A)
         (Stacks.AlgebraicGeometry.IdealPowerColimit.disjoint_supportCompl_support
-          (idealSheafDataOfChart B S hS X I hIc A)) φ =
-      chartThetaOver B S hS X I hIc G F θ A)
-    (V : (chartScheme (A ⨯ A : SmallEtale B S hS X.obj)).Opens)
-    (hV : V ≤ ((idealSheafDataOfChart B S hS X I hIc (A ⨯ A)).support.compl :
-      (chartScheme (A ⨯ A : SmallEtale B S hS X.obj)).Opens))
-    (x : (idealPowModule I k G).val.obj
-      (op (openChartOfComparisonOver B S hS X (A ⨯ A) V).left)) :
-    ((chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG A k φ).val.app
-          (op (Over.mk ((openChartOfComparisonOver B S hS X (A ⨯ A) V).hom ≫
+          (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc A)) φ =
+      Stacks.AlgebraicGeometry.Space.chartThetaOver B S hS X I hIc G F θ A)
+    (V : (Stacks.AlgebraicGeometry.Space.chartScheme (A ⨯ A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)).Opens)
+    (hV : V ≤ ((Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc (A ⨯ A)).support.compl :
+      (Stacks.AlgebraicGeometry.Space.chartScheme (A ⨯ A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)).Opens))
+    (x : (Stacks.AlgebraicGeometry.Space.idealPowModule I k G).val.obj
+      (op (Stacks.AlgebraicGeometry.Space.openChartOfComparisonOver B S hS X (A ⨯ A) V).left)) :
+    ((Stacks.AlgebraicGeometry.Space.chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG A k φ).val.app
+          (op (Over.mk ((Stacks.AlgebraicGeometry.Space.openChartOfComparisonOver B S hS X (A ⨯ A) V).hom ≫
             Limits.prod.fst)))).hom x =
-      ((chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG A k φ).val.app
-        (op (Over.mk ((openChartOfComparisonOver B S hS X (A ⨯ A) V).hom ≫
+      ((Stacks.AlgebraicGeometry.Space.chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG A k φ).val.app
+        (op (Over.mk ((Stacks.AlgebraicGeometry.Space.openChartOfComparisonOver B S hS X (A ⨯ A) V).hom ≫
           Limits.prod.snd)))).hom x :=
-  have hpc : pc B S hS X I (idealComplementChart B S hS X I hIc (A ⨯ A) V hV) =
-      (openChartOfComparisonOver B S hS X (A ⨯ A) V).left :=
-    pc_idealComplementChart_eq_openChartOfComparison B S hS X I hIc (A ⨯ A) V hV
-  (chartAlphaSheaf_val_app_eq_homOnChart_of_homRestrict B S hS X I hIc G F θ hZt hNo hIq hFq hG
+  have hpc : Stacks.AlgebraicGeometry.Space.pc B S hS X I (Stacks.AlgebraicGeometry.Space.idealComplementChart B S hS X I hIc (A ⨯ A) V hV) =
+      (Stacks.AlgebraicGeometry.Space.openChartOfComparisonOver B S hS X (A ⨯ A) V).left :=
+    Stacks.AlgebraicGeometry.Space.pc_idealComplementChart_eq_openChartOfComparison B S hS X I hIc (A ⨯ A) V hV
+  (Stacks.AlgebraicGeometry.Space.chartAlphaSheaf_val_app_eq_homOnChart_of_homRestrict B S hS X I hIc G F θ hZt hNo hIq hFq hG
         A k φ hφ hpc
-        ((openChartOfComparisonOver B S hS X (A ⨯ A) V).hom ≫ Limits.prod.fst) x).trans
-    (chartAlphaSheaf_val_app_eq_homOnChart_of_homRestrict B S hS X I hIc G F θ hZt hNo hIq hFq
+        ((Stacks.AlgebraicGeometry.Space.openChartOfComparisonOver B S hS X (A ⨯ A) V).hom ≫ Limits.prod.fst) x).trans
+    (Stacks.AlgebraicGeometry.Space.chartAlphaSheaf_val_app_eq_homOnChart_of_homRestrict B S hS X I hIc G F θ hZt hNo hIq hFq
       hG A k φ hφ hpc
-      ((openChartOfComparisonOver B S hS X (A ⨯ A) V).hom ≫ Limits.prod.snd) x).symm
+      ((Stacks.AlgebraicGeometry.Space.openChartOfComparisonOver B S hS X (A ⨯ A) V).hom ≫ Limits.prod.snd) x).symm
 
 /-- **Two morphisms on the scheme of the kernel pair whose chart transports are the two
 relocalizations of the chart transport of `θ` have the same component at the object of the slice
@@ -251,56 +251,56 @@ The two hypotheses rewrite each side into a relocalization — consumed at the l
 *morphisms*, where no component is projected — and
 `AlgebraicGeometry.Space.homRestr_val_app_eq_of_val_app_eq` then reduces the claim to
 `AlgebraicGeometry.Space.chartAlphaSheaf_val_app_over_mk_prod_eq`. -/
-theorem chartAlphaSheaf_val_app_eq_of_val_eq_homRestr_prod
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartAlphaSheaf_val_app_eq_of_val_eq_homRestr_prod
     (φ : Stacks.AlgebraicGeometry.IdealPowerColimit.idealPowSmul
-        (idealSheafDataOfChart B S hS X I hIc A) k (chartPush B S hS X G A) ⟶
-      chartPush B S hS X F A)
+        (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc A) k (Stacks.AlgebraicGeometry.Space.chartPush B S hS X G A) ⟶
+      Stacks.AlgebraicGeometry.Space.chartPush B S hS X F A)
     (hφ : Stacks.AlgebraicGeometry.IdealPowerColimit.homRestrict
-        (idealSheafDataOfChart B S hS X I hIc A)
+        (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc A)
         (Stacks.AlgebraicGeometry.IdealPowerColimit.disjoint_supportCompl_support
-          (idealSheafDataOfChart B S hS X I hIc A)) φ =
-      chartThetaOver B S hS X I hIc G F θ A)
+          (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc A)) φ =
+      Stacks.AlgebraicGeometry.Space.chartThetaOver B S hS X I hIc G F θ A)
     (ψ₁ ψ₂ : Stacks.AlgebraicGeometry.IdealPowerColimit.idealPowSmul
-        (idealSheafDataOfChart B S hS X I hIc (A ⨯ A)) k
-        (chartPush B S hS X G (A ⨯ A)) ⟶ chartPush B S hS X F (A ⨯ A))
-    (h₁ : (chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG (A ⨯ A) k ψ₁).val =
-      homRestr (smallEtaleStructurePresheaf B S hS X.obj X.property)
-          (idealPowModule I k G).val F.val
-        (Limits.prod.fst : (A ⨯ A : SmallEtale B S hS X.obj) ⟶ A)
-        (chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG A k φ).val)
-    (h₂ : (chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG (A ⨯ A) k ψ₂).val =
-      homRestr (smallEtaleStructurePresheaf B S hS X.obj X.property)
-          (idealPowModule I k G).val F.val
-        (Limits.prod.snd : (A ⨯ A : SmallEtale B S hS X.obj) ⟶ A)
-        (chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG A k φ).val)
-    (V : (chartScheme (A ⨯ A : SmallEtale B S hS X.obj)).Opens)
-    (hV : V ≤ ((idealSheafDataOfChart B S hS X I hIc (A ⨯ A)).support.compl :
-      (chartScheme (A ⨯ A : SmallEtale B S hS X.obj)).Opens))
-    (x : ((restrFun (smallEtaleStructurePresheaf B S hS X.obj X.property)
-        (A ⨯ A : SmallEtale B S hS X.obj)).obj (idealPowModule I k G).val).obj
-      (op (openChartOfComparisonOver B S hS X (A ⨯ A) V))) :
-    ((chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG (A ⨯ A) k ψ₁).val.app
-          (op (openChartOfComparisonOver B S hS X (A ⨯ A) V))).hom x =
-      ((chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG (A ⨯ A) k ψ₂).val.app
-        (op (openChartOfComparisonOver B S hS X (A ⨯ A) V))).hom x := by
+        (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc (A ⨯ A)) k
+        (Stacks.AlgebraicGeometry.Space.chartPush B S hS X G (A ⨯ A)) ⟶ Stacks.AlgebraicGeometry.Space.chartPush B S hS X F (A ⨯ A))
+    (h₁ : (Stacks.AlgebraicGeometry.Space.chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG (A ⨯ A) k ψ₁).val =
+      Stacks.homRestr (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS X.obj X.property)
+          (Stacks.AlgebraicGeometry.Space.idealPowModule I k G).val F.val
+        (Limits.prod.fst : (A ⨯ A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) ⟶ A)
+        (Stacks.AlgebraicGeometry.Space.chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG A k φ).val)
+    (h₂ : (Stacks.AlgebraicGeometry.Space.chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG (A ⨯ A) k ψ₂).val =
+      Stacks.homRestr (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS X.obj X.property)
+          (Stacks.AlgebraicGeometry.Space.idealPowModule I k G).val F.val
+        (Limits.prod.snd : (A ⨯ A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) ⟶ A)
+        (Stacks.AlgebraicGeometry.Space.chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG A k φ).val)
+    (V : (Stacks.AlgebraicGeometry.Space.chartScheme (A ⨯ A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)).Opens)
+    (hV : V ≤ ((Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc (A ⨯ A)).support.compl :
+      (Stacks.AlgebraicGeometry.Space.chartScheme (A ⨯ A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)).Opens))
+    (x : ((Stacks.restrFun (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS X.obj X.property)
+        (A ⨯ A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)).obj (Stacks.AlgebraicGeometry.Space.idealPowModule I k G).val).obj
+      (op (Stacks.AlgebraicGeometry.Space.openChartOfComparisonOver B S hS X (A ⨯ A) V))) :
+    ((Stacks.AlgebraicGeometry.Space.chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG (A ⨯ A) k ψ₁).val.app
+          (op (Stacks.AlgebraicGeometry.Space.openChartOfComparisonOver B S hS X (A ⨯ A) V))).hom x =
+      ((Stacks.AlgebraicGeometry.Space.chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG (A ⨯ A) k ψ₂).val.app
+        (op (Stacks.AlgebraicGeometry.Space.openChartOfComparisonOver B S hS X (A ⨯ A) V))).hom x := by
   refine Eq.trans (congrArg
-    (fun m : (restrFun (smallEtaleStructurePresheaf B S hS X.obj X.property)
-          (A ⨯ A : SmallEtale B S hS X.obj)).obj (idealPowModule I k G).val ⟶
-        (restrFun (smallEtaleStructurePresheaf B S hS X.obj X.property)
-          (A ⨯ A : SmallEtale B S hS X.obj)).obj F.val =>
-      (m.app (op (openChartOfComparisonOver B S hS X (A ⨯ A) V))).hom x) h₁) ?_
+    (fun m : (Stacks.restrFun (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS X.obj X.property)
+          (A ⨯ A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)).obj (Stacks.AlgebraicGeometry.Space.idealPowModule I k G).val ⟶
+        (Stacks.restrFun (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS X.obj X.property)
+          (A ⨯ A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)).obj F.val =>
+      (m.app (op (Stacks.AlgebraicGeometry.Space.openChartOfComparisonOver B S hS X (A ⨯ A) V))).hom x) h₁) ?_
   refine Eq.trans ?_ (congrArg
-    (fun m : (restrFun (smallEtaleStructurePresheaf B S hS X.obj X.property)
-          (A ⨯ A : SmallEtale B S hS X.obj)).obj (idealPowModule I k G).val ⟶
-        (restrFun (smallEtaleStructurePresheaf B S hS X.obj X.property)
-          (A ⨯ A : SmallEtale B S hS X.obj)).obj F.val =>
-      (m.app (op (openChartOfComparisonOver B S hS X (A ⨯ A) V))).hom x) h₂.symm)
+    (fun m : (Stacks.restrFun (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS X.obj X.property)
+          (A ⨯ A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)).obj (Stacks.AlgebraicGeometry.Space.idealPowModule I k G).val ⟶
+        (Stacks.restrFun (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS X.obj X.property)
+          (A ⨯ A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)).obj F.val =>
+      (m.app (op (Stacks.AlgebraicGeometry.Space.openChartOfComparisonOver B S hS X (A ⨯ A) V))).hom x) h₂.symm)
   exact Stacks.PresheafOfModules.homRestr_app_eq_of_app_apply_eq
-    (smallEtaleStructurePresheaf B S hS X.obj X.property) (idealPowModule I k G).val F.val
+    (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS X.obj X.property) (Stacks.AlgebraicGeometry.Space.idealPowModule I k G).val F.val
     Limits.prod.fst Limits.prod.snd
-    (chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG A k φ).val
-    (op (openChartOfComparisonOver B S hS X (A ⨯ A) V)) x
-    (chartAlphaSheaf_val_app_over_mk_prod_eq B S hS X I hIc G F θ hZt hNo hIq hFq hG A k φ hφ
+    (Stacks.AlgebraicGeometry.Space.chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG A k φ).val
+    (op (Stacks.AlgebraicGeometry.Space.openChartOfComparisonOver B S hS X (A ⨯ A) V)) x
+    (Stacks.AlgebraicGeometry.Space.chartAlphaSheaf_val_app_over_mk_prod_eq B S hS X I hIc G F θ hZt hNo hIq hFq hG A k φ hφ
       V hV x)
 
 /-! ### The statement on the scheme of the kernel pair -/
@@ -324,47 +324,47 @@ Nothing about the two projections is used.
 This is the statement the injectivity clause of [Stacks, Tag 01YB] on the scheme of `A ⨯ A`
 consumes; raising the exponent of the ideal is what turns it into an agreement over the whole
 kernel pair. -/
-theorem homRestrict_eq_of_chartAlphaSheaf_val_eq_homRestr_prod
+theorem _root_.Stacks.AlgebraicGeometry.Space.homRestrict_eq_of_chartAlphaSheaf_val_eq_homRestr_prod
     (φ : Stacks.AlgebraicGeometry.IdealPowerColimit.idealPowSmul
-        (idealSheafDataOfChart B S hS X I hIc A) k (chartPush B S hS X G A) ⟶
-      chartPush B S hS X F A)
+        (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc A) k (Stacks.AlgebraicGeometry.Space.chartPush B S hS X G A) ⟶
+      Stacks.AlgebraicGeometry.Space.chartPush B S hS X F A)
     (hφ : Stacks.AlgebraicGeometry.IdealPowerColimit.homRestrict
-        (idealSheafDataOfChart B S hS X I hIc A)
+        (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc A)
         (Stacks.AlgebraicGeometry.IdealPowerColimit.disjoint_supportCompl_support
-          (idealSheafDataOfChart B S hS X I hIc A)) φ =
-      chartThetaOver B S hS X I hIc G F θ A)
+          (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc A)) φ =
+      Stacks.AlgebraicGeometry.Space.chartThetaOver B S hS X I hIc G F θ A)
     (ψ₁ ψ₂ : Stacks.AlgebraicGeometry.IdealPowerColimit.idealPowSmul
-        (idealSheafDataOfChart B S hS X I hIc (A ⨯ A)) k
-        (chartPush B S hS X G (A ⨯ A)) ⟶ chartPush B S hS X F (A ⨯ A))
-    (h₁ : (chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG (A ⨯ A) k ψ₁).val =
-      homRestr (smallEtaleStructurePresheaf B S hS X.obj X.property)
-          (idealPowModule I k G).val F.val
-        (Limits.prod.fst : (A ⨯ A : SmallEtale B S hS X.obj) ⟶ A)
-        (chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG A k φ).val)
-    (h₂ : (chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG (A ⨯ A) k ψ₂).val =
-      homRestr (smallEtaleStructurePresheaf B S hS X.obj X.property)
-          (idealPowModule I k G).val F.val
-        (Limits.prod.snd : (A ⨯ A : SmallEtale B S hS X.obj) ⟶ A)
-        (chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG A k φ).val) :
+        (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc (A ⨯ A)) k
+        (Stacks.AlgebraicGeometry.Space.chartPush B S hS X G (A ⨯ A)) ⟶ Stacks.AlgebraicGeometry.Space.chartPush B S hS X F (A ⨯ A))
+    (h₁ : (Stacks.AlgebraicGeometry.Space.chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG (A ⨯ A) k ψ₁).val =
+      Stacks.homRestr (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS X.obj X.property)
+          (Stacks.AlgebraicGeometry.Space.idealPowModule I k G).val F.val
+        (Limits.prod.fst : (A ⨯ A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) ⟶ A)
+        (Stacks.AlgebraicGeometry.Space.chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG A k φ).val)
+    (h₂ : (Stacks.AlgebraicGeometry.Space.chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG (A ⨯ A) k ψ₂).val =
+      Stacks.homRestr (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS X.obj X.property)
+          (Stacks.AlgebraicGeometry.Space.idealPowModule I k G).val F.val
+        (Limits.prod.snd : (A ⨯ A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) ⟶ A)
+        (Stacks.AlgebraicGeometry.Space.chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG A k φ).val) :
     Stacks.AlgebraicGeometry.IdealPowerColimit.homRestrict
-        (idealSheafDataOfChart B S hS X I hIc (A ⨯ A))
+        (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc (A ⨯ A))
         (Stacks.AlgebraicGeometry.IdealPowerColimit.disjoint_supportCompl_support
-          (idealSheafDataOfChart B S hS X I hIc (A ⨯ A))) ψ₁ =
+          (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc (A ⨯ A))) ψ₁ =
       Stacks.AlgebraicGeometry.IdealPowerColimit.homRestrict
-        (idealSheafDataOfChart B S hS X I hIc (A ⨯ A))
+        (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc (A ⨯ A))
         (Stacks.AlgebraicGeometry.IdealPowerColimit.disjoint_supportCompl_support
-          (idealSheafDataOfChart B S hS X I hIc (A ⨯ A))) ψ₂ := by
+          (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc (A ⨯ A))) ψ₂ := by
   refine Stacks.AlgebraicGeometry.IdealPowerColimit.homRestrict_eq_of_forall_app
-    (idealSheafDataOfChart B S hS X I hIc (A ⨯ A)) ψ₁ ψ₂ fun V hV x => ?_
-  obtain ⟨y, rfl⟩ := exists_chartPushFactor_val_app_eq B S hS X I hIc G hIq
+    (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc (A ⨯ A)) ψ₁ ψ₂ fun V hV x => ?_
+  obtain ⟨y, rfl⟩ := Stacks.AlgebraicGeometry.Space.exists_chartPushFactor_val_app_eq B S hS X I hIc G hIq
     hG.toIsQuasicoherentOnSite (A ⨯ A) k V hV x
-  refine (chartPushEquiv B S hS X F (A ⨯ A) V).injective ?_
+  refine (Stacks.AlgebraicGeometry.Space.chartPushEquiv B S hS X F (A ⨯ A) V).injective ?_
   refine Eq.trans
-    (chartAlphaSheaf_val_app_openChartOfComparisonOver_apply B S hS X I hIc G F hZt hNo hIq hFq
+    (Stacks.AlgebraicGeometry.Space.chartAlphaSheaf_val_app_openChartOfComparisonOver_apply B S hS X I hIc G F hZt hNo hIq hFq
       hG (A ⨯ A) k ψ₁ V y).symm ?_
-  refine Eq.trans ?_ (chartAlphaSheaf_val_app_openChartOfComparisonOver_apply B S hS X I hIc G F
+  refine Eq.trans ?_ (Stacks.AlgebraicGeometry.Space.chartAlphaSheaf_val_app_openChartOfComparisonOver_apply B S hS X I hIc G F
     hZt hNo hIq hFq hG (A ⨯ A) k ψ₂ V y)
-  exact chartAlphaSheaf_val_app_eq_of_val_eq_homRestr_prod B S hS X I hIc G F θ hZt hNo hIq hFq
+  exact Stacks.AlgebraicGeometry.Space.chartAlphaSheaf_val_app_eq_of_val_eq_homRestr_prod B S hS X I hIc G F θ hZt hNo hIq hFq
     hG A k φ hφ ψ₁ ψ₂ h₁ h₂ V hV _
 
 end AlgebraicGeometry.Space

@@ -226,8 +226,8 @@ restriction is unnamed, and it is an inverse of an exhibited morphism shown to b
 isomorphism in `Stacks.AlgebraicGeometry.ProjAndSpecTruncation.isIso_toSpecA_restrict`. -/
 theorem puncturedConeRelativeSpecIsoOpenU_hom :
     (puncturedConeRelativeSpecIsoOpenU 𝒜).hom =
-      (fromRelativeSpecOfAlgebraIso ((openUInL 𝒜).ι ≫ pi 𝒜)
-            (pushforwardAlgebra ((openUInL 𝒜).ι ≫ pi 𝒜)) (Iso.refl _)).left ≫
+      (fromRelativeSpecOfAlgebraIso ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜)
+            (pushforwardAlgebra ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜)) (Iso.refl _)).left ≫
         (toSpecA 𝒜 ∣_ ProjAndSpec.openU 𝒜) :=
   rfl
 
@@ -271,7 +271,7 @@ standard opens of `P` out of the identification
 integral twist algebra, followed by the restriction of the structure morphism `L ⟶ X` to `U`. -/
 theorem puncturedConeRelativeSpecTwistAlgebraIsoOpenU_hom :
     (puncturedConeRelativeSpecTwistAlgebraIsoOpenU 𝒜).hom =
-      (fromRelativeSpecOfAlgebraIso ((openUInL 𝒜).ι ≫ pi 𝒜) (integerTwistAlgebraSheaf 𝒜)
+      (fromRelativeSpecOfAlgebraIso ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜) (integerTwistAlgebraSheaf 𝒜)
             (puncturedConeAlgebraSheafIso 𝒜).symm).left ≫
         (toSpecA 𝒜 ∣_ ProjAndSpec.openU 𝒜) :=
   rfl

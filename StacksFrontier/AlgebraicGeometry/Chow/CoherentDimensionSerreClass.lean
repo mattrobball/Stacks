@@ -64,7 +64,7 @@ theorem coherentModulesDimLE_iff_forall_relativeDimension_le (C : ChowSituation.
     (F : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf) :
     coherentModulesDimLE C f k F ↔
       ∀ x ∈ SheafOfModules.supp F.obj, relativeDimension C.dimensionFunction f x ≤ k :=
-  have : _root_.SheafOfModules.IsCoherent F.obj := F.property.sheafOfModules
+  have : Root.SheafOfModules.IsCoherent F.obj := F.property.sheafOfModules
   schemeDeltaDimension_reducedSupport_le_iff C f F.obj k
 
 

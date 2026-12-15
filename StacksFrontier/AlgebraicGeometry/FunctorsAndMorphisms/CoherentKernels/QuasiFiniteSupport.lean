@@ -64,14 +64,16 @@ zero to `pr₂⁻¹V`.
 * [Stacks Project, Tag 0FZN](https://stacks.math.columbia.edu/tag/0FZN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u v
 
 namespace AlgebraicGeometry.CoherentKernels
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Counting quotients of a finite module over a local ring -/
 
@@ -185,17 +187,17 @@ end Biproduct
 are finite is locally quasi-finite: the points where it is not quasi-finite form a closed set,
 which, if nonempty, contains a closed point; that point lies over a closed point, whose fibre is
 a finite Jacobson space and hence discrete. -/
-theorem locallyQuasiFinite_of_finite_preimage_closedPoints {Z Y : Scheme.{u}} (g : Z ⟶ Y)
-    [LocallyOfFiniteType g] [JacobsonSpace Y]
-    (h : ∀ y ∈ closedPoints Y, (g ⁻¹' {y}).Finite) : LocallyQuasiFinite g := by
-  have : JacobsonSpace Z := LocallyOfFiniteType.jacobsonSpace g
-  rw [← Scheme.Hom.quasiFiniteLocus_eq_top_iff]
+theorem locallyQuasiFinite_of_finite_preimage_closedPoints {Z Y : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType g] [JacobsonSpace Y]
+    (h : ∀ y ∈ closedPoints Y, (g ⁻¹' {y}).Finite) : AlgebraicGeometry.LocallyQuasiFinite g := by
+  have : JacobsonSpace Z := AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace g
+  rw [← AlgebraicGeometry.Scheme.Hom.quasiFiniteLocus_eq_top_iff]
   refine top_unique fun z _ => ?_
   by_contra hz
   obtain ⟨z, hz, hzc⟩ := nonempty_inter_closedPoints (Z := {z | ¬ g.QuasiFiniteAt z}) ⟨z, hz⟩
     (g.isOpen_quasiFiniteAt.isClosed_compl).isLocallyClosed
   have hy := g.closedPoints_subset_preimage_closedPoints hzc
-  refine hz (Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber.mpr ?_)
+  refine hz (AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber.mpr ?_)
   have : Finite (g ⁻¹' {g z}) := (h _ hy).to_subtype
   have : Finite (g.fiber (g z)) := Finite.of_equiv _ (g.fiberHomeo (g z)).toEquiv.symm
   exact isOpen_discrete _
@@ -204,22 +206,22 @@ theorem locallyQuasiFinite_of_finite_preimage_closedPoints {Z Y : Scheme.{u}} (g
 field over the base, so the points of `X ×_S Y` lying over `x` and over a given `y` are finitely
 many: they are among the points of the fibre over `y` of the finite morphism
 `Spec κ(x) ×_S Y ⟶ Y`. -/
-theorem finite_preimage_fst_inter_preimage_snd {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
-    [LocallyOfFiniteType f] [JacobsonSpace S] {x : X} (hx : IsClosed {x}) (y : Y) :
+theorem finite_preimage_fst_inter_preimage_snd {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [JacobsonSpace S] {x : X} (hx : IsClosed {x}) (y : Y) :
     (pullback.fst f g ⁻¹' {x} ∩ pullback.snd f g ⁻¹' {y}).Finite := by
-  have : IsClosedImmersion (X.fromSpecResidueField x) :=
-    isClosed_singleton_iff_isClosedImmersion.mp hx
-  have : IsFinite (X.fromSpecResidueField x ≫ f) :=
-    isFinite_iff_locallyOfFiniteType_of_jacobsonSpace.mpr inferInstance
+  have : AlgebraicGeometry.IsClosedImmersion (X.fromSpecResidueField x) :=
+    AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion.mp hx
+  have : AlgebraicGeometry.IsFinite (X.fromSpecResidueField x ≫ f) :=
+    AlgebraicGeometry.isFinite_iff_locallyOfFiniteType_of_jacobsonSpace.mpr inferInstance
   let m := pullback.map (X.fromSpecResidueField x ≫ f) g f g (X.fromSpecResidueField x) (𝟙 Y)
     (𝟙 S) (by simp) (by simp)
   refine (((pullback.snd (X.fromSpecResidueField x ≫ f) g).finite_preimage_singleton y).image
     m).subset ?_
   rintro p ⟨hp₁, hp₂⟩
   have hp : p ∈ Set.range m := by
-    rw [Scheme.Pullback.range_map]
+    rw [AlgebraicGeometry.Scheme.Pullback.range_map]
     refine ⟨?_, ⟨pullback.snd f g p, by simp⟩⟩
-    rw [Set.mem_preimage, hp₁, Scheme.range_fromSpecResidueField]
+    rw [Set.mem_preimage, hp₁, AlgebraicGeometry.Scheme.range_fromSpecResidueField]
     exact Set.mem_singleton x
   obtain ⟨q, rfl⟩ := hp
   refine ⟨q, ?_, rfl⟩
@@ -232,15 +234,15 @@ theorem finite_preimage_fst_inter_preimage_snd {X Y S : Scheme.{u}} (f : X ⟶ S
 
 /-! ### Points of the support of a direct image -/
 
-open TopologicalSpace Opposite in
+open _root_.TopologicalSpace Opposite in
 /-- Let `f : P ⟶ Y` be a morphism of schemes and `N` an `𝒪_P`-module supported in a closed set
 `C`. If an open `W ⊆ f⁻¹V` contains `C ∩ f⁻¹V` and carries a section of `N` with nonzero germ at
 `p`, then `f p` lies in the support of `f_* N`: the section extends by zero to all of `f⁻¹V`. -/
-theorem mem_supp_pushforward_of_germ_ne_zero {P Y : Scheme.{u}} (f : P ⟶ Y) (N : P.Modules)
+theorem mem_supp_pushforward_of_germ_ne_zero {P Y : AlgebraicGeometry.Scheme.{u}} (f : P ⟶ Y) (N : P.Modules)
     {C : Set P} (hC : IsClosed C) (hNC : SheafOfModules.supp N ⊆ C) {V : Y.Opens}
     {W : P.Opens} (hWV : W ≤ f ⁻¹ᵁ V) (hCW : C ∩ (f ⁻¹ᵁ V : Set P) ⊆ W) {p : P} (hp : p ∈ W)
     (s : Γ(N, W)) (hs : N.presheaf.germ W p hp s ≠ 0) :
-    f p ∈ SheafOfModules.supp ((Scheme.Modules.pushforward f).obj N) := by
+    f p ∈ SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj N) := by
   let O : Bool → P.Opens
     | true => W
     | false => (f ⁻¹ᵁ V) ⊓ ⟨Cᶜ, hC.isOpen_compl⟩
@@ -271,23 +273,23 @@ theorem mem_supp_pushforward_of_germ_ne_zero {P Y : Scheme.{u}} (f : P ⟶ Y) (N
         · exact hab rfl
       exact hsub.elim _ _
   obtain ⟨t, ht, _⟩ := TopCat.Sheaf.existsUnique_gluing'
-    (⟨N.presheaf, Scheme.Modules.isSheaf N⟩ : TopCat.Sheaf Ab P)
+    (⟨N.presheaf, AlgebraicGeometry.Scheme.Modules.isSheaf N⟩ : TopCat.Sheaf Ab P)
     O (f ⁻¹ᵁ V) (fun a => homOfLE (hOV a)) hcov sO hcompat
   have hpV : f p ∈ V := hWV hp
-  refine ⟨((Scheme.Modules.pushforward f).obj N).presheaf.germ V (f p) hpV t, fun h0 => hs ?_⟩
+  refine ⟨((AlgebraicGeometry.Scheme.Modules.pushforward f).obj N).presheaf.germ V (f p) hpV t, fun h0 => hs ?_⟩
   have h3 : N.presheaf.map (homOfLE (hOV true)).op t = s := ht true
   have h2 : N.presheaf.germ W p hp s = Stacks.Chow.fibreStalkComparison f N (f p) p rfl
-      (((Scheme.Modules.pushforward f).obj N).presheaf.germ V (f p) hpV t) := by
+      (((AlgebraicGeometry.Scheme.Modules.pushforward f).obj N).presheaf.germ V (f p) hpV t) := by
     rw [Stacks.Chow.fibreStalkComparison_germ, ← h3, N.presheaf.germ_res_apply]
   rw [h2, h0]
   exact map_zero (TopCat.Presheaf.stalkPushforward Ab.{u} f.base N.val.presheaf p).hom
 
-open TopologicalSpace in
+open _root_.TopologicalSpace in
 /-- On an affine open, a point of the support of a quasi-coherent module is detected by a
 section over the whole open: every germ is a section divided by a function invertible near the
 point. -/
-theorem exists_germ_ne_zero_of_mem_supp {P : Scheme.{u}} (N : P.Modules) [N.IsQuasicoherent]
-    {W : P.Opens} (hW : IsAffineOpen W) {p : P} (hp : p ∈ W)
+theorem exists_germ_ne_zero_of_mem_supp {P : AlgebraicGeometry.Scheme.{u}} (N : P.Modules) [N.IsQuasicoherent]
+    {W : P.Opens} (hW : AlgebraicGeometry.IsAffineOpen W) {p : P} (hp : p ∈ W)
     (hpN : p ∈ SheafOfModules.supp N) : ∃ s : Γ(N, W), N.presheaf.germ W p hp s ≠ 0 := by
   obtain ⟨m, hm⟩ := hpN
   let := Stacks.ModuleStalkSpecialization.stalkModule N p
@@ -317,20 +319,20 @@ theorem nontrivial_tensorProduct_of_finite {R M N : Type*} [CommRing R] [IsLocal
 
 /-- A point `p` of the support of a finite type module `F` whose image lies in the support of a
 finite type module `G` lies in the support of `F ⊗ f^* G`. -/
-theorem mem_supp_tensorPullback {P X : Scheme.{u}} (f : P ⟶ X) (F : P.Modules) (G : X.Modules)
+theorem mem_supp_tensorPullback {P X : AlgebraicGeometry.Scheme.{u}} (f : P ⟶ X) (F : P.Modules) (G : X.Modules)
     [F.IsFiniteType] [G.IsFiniteType] {p : P} (hpF : p ∈ SheafOfModules.supp F)
     (hpG : f p ∈ SheafOfModules.supp G) : p ∈ SheafOfModules.supp (tensorPullback f F G) := by
-  have hpG' : p ∈ SheafOfModules.supp ((Scheme.Modules.pullback f).obj G) := by
+  have hpG' : p ∈ SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G) := by
     rwa [Stacks.Modules.supp_pullback]
   have : Nontrivial (F.presheaf.stalk p) :=
     (SheafOfModules.mem_supp_iff_nontrivial_stalk F p).mp hpF
-  have : Nontrivial (((Scheme.Modules.pullback f).obj G).presheaf.stalk p) :=
+  have : Nontrivial (((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).presheaf.stalk p) :=
     (SheafOfModules.mem_supp_iff_nontrivial_stalk _ p).mp hpG'
   have : Module.Finite (P.presheaf.stalk p) (F.presheaf.stalk p) :=
     SheafOfModules.finite_stalk P.sheaf F p
   have : Module.Finite (P.presheaf.stalk p)
-      (((Scheme.Modules.pullback f).obj G).presheaf.stalk p) :=
-    SheafOfModules.finite_stalk P.sheaf ((Scheme.Modules.pullback f).obj G) p
+      (((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).presheaf.stalk p) :=
+    SheafOfModules.finite_stalk P.sheaf ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G) p
   refine (SheafOfModules.mem_supp_iff_nontrivial_stalk _ p).mpr ?_
   exact (tensorPullbackStalkEquiv f F G p).toEquiv.nontrivial_congr.mpr
     nontrivial_tensorProduct_of_finite
@@ -339,7 +341,7 @@ theorem mem_supp_tensorPullback {P X : Scheme.{u}} (f : P ⟶ X) (F : P.Modules)
 
 section PointModules
 
-variable {X : Scheme.{u}} [IsLocallyNoetherian X]
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
 
 /-- The structure sheaf `𝒪_x = 𝒪_X/𝔪_x` of a point `x`, pushed forward to `X`, as a quasi-coherent
 module. -/
@@ -353,7 +355,7 @@ def toPointTestQcoh (x : X) :
       Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit X⟩ :
         (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory) ⟶ pointTestQcoh x :=
   ObjectProperty.homMk (Scheme.Modules.pushforwardUnitHom
-    (Scheme.IdealSheafData.vanishingIdeal (TopologicalSpace.Closeds.closure ({x} : Set X)) ^ 1
+    (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (TopologicalSpace.Closeds.closure ({x} : Set X)) ^ 1
       ).subschemeι)
 
 /-- The stalks of quasi-coherent modules at a point, read as abelian groups. -/
@@ -374,11 +376,11 @@ theorem subsingleton_qcohStalkFunctor_obj_pointTestQcoh (x : X) (hx : IsClosed {
 theorem surjective_qcohStalkFunctor_map_toPointTestQcoh (x : X) (hx : IsClosed {x}) (z : X) :
     Function.Surjective ((qcohStalkFunctor z).map (toPointTestQcoh x)).hom := by
   by_cases hz : z = x
-  · let J := Scheme.IdealSheafData.vanishingIdeal
+  · let J := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (TopologicalSpace.Closeds.closure ({x} : Set X)) ^ 1
     have hxJ : x ∈ Set.range J.subschemeι := by
-      rw [Scheme.IdealSheafData.range_subschemeι, Scheme.IdealSheafData.support_pow _ _ one_ne_zero,
-        ← Scheme.IdealSheafData.range_subschemeι,
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, AlgebraicGeometry.Scheme.IdealSheafData.support_pow _ _ one_ne_zero,
+        ← AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι,
         Scheme.IdealSheafData.range_subschemeι_vanishingIdeal]
       exact subset_closure rfl
     obtain ⟨c, hc⟩ := hxJ
@@ -415,7 +417,7 @@ end PointModules
 /-- Let `T : QCoh(𝒪_X) ⥤ QCoh(𝒪_Y)` be additive and right exact. If `A ⟶ ⨁ᵢ Bᵢ` is an
 epimorphism, then on the stalks at any point of `Y` the maps `T(A) ⟶ T(Bᵢ)` are jointly
 surjective onto `∏ᵢ T(Bᵢ)_y`. -/
-theorem exists_stalkLinearMap_eq_of_epi {X Y : Scheme.{u}}
+theorem exists_stalkLinearMap_eq_of_epi {X Y : AlgebraicGeometry.Scheme.{u}}
     [HasFiniteBiproducts (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory]
     [HasFiniteBiproducts (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory]
     (T : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ⥤
@@ -424,9 +426,9 @@ theorem exists_stalkLinearMap_eq_of_epi {X Y : Scheme.{u}}
     {A : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory}
     {B : Fin n → (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory}
     (π : ∀ i, A ⟶ B i) (hπ : Epi (biproduct.lift π)) (y : Y)
-    (c : ∀ i, (Scheme.Modules.presheaf (X := Y) (T.obj (B i)).obj).stalk y) :
-    ∃ m : (Scheme.Modules.presheaf (X := Y) (T.obj A).obj).stalk y,
-      ∀ i, stalkLinearMap (T.obj A).obj (T.obj (B i)).obj (T.map (π i)).hom y m = c i := by
+    (c : ∀ i, (AlgebraicGeometry.Scheme.Modules.presheaf (X := Y) (T.obj (B i)).obj).stalk y) :
+    ∃ m : (AlgebraicGeometry.Scheme.Modules.presheaf (X := Y) (T.obj A).obj).stalk y,
+      ∀ i, Root.AlgebraicGeometry.stalkLinearMap (T.obj A).obj (T.obj (B i)).obj (T.map (π i)).hom y m = c i := by
   let G : T.obj A ⟶ ⨁ (T.obj ∘ B) := biproduct.lift fun j => T.map (π j)
   have hG (i : Fin n) : G ≫ biproduct.π _ i = T.map (π i) := biproduct.lift_π _ _
   have : Epi G := by
@@ -448,7 +450,7 @@ theorem exists_stalkLinearMap_eq_of_epi {X Y : Scheme.{u}}
 `y ∈ Y`. Then only finitely many closed points `x ∈ X` have `y ∈ Supp T(𝒪_x)`: for pairwise
 distinct such points `x₁, …, xₙ`, the epimorphism `𝒪_X ⟶ ⨁ᵢ 𝒪_{xᵢ}` makes the nonzero stalks
 `T(𝒪_{xᵢ})_y` jointly a quotient of the finite `𝒪_{Y,y}`-module `T(𝒪_X)_y`. -/
-theorem finite_setOf_mem_supp_pointTestQcoh {X Y : Scheme.{u}} [IsLocallyNoetherian X]
+theorem finite_setOf_mem_supp_pointTestQcoh {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
     (T : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ⥤
       (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory)
     [PreservesFiniteColimits T] [T.Additive]
@@ -473,7 +475,7 @@ theorem finite_setOf_mem_supp_pointTestQcoh {X Y : Scheme.{u}} [IsLocallyNoether
   let A : Fin (N + 1) → Y.Modules := fun i => (T.obj (pointTestQcoh (x i))).obj
   have hle := hN (N + 1) (fun i => (A i).presheaf.stalk y)
     (fun i => (SheafOfModules.mem_supp_iff_nontrivial_stalk _ y).mp (e i).property.2)
-    (fun i => stalkLinearMap (T.obj O).obj (T.obj (pointTestQcoh (x i))).obj
+    (fun i => Root.AlgebraicGeometry.stalkLinearMap (T.obj O).obj (T.obj (pointTestQcoh (x i))).obj
       (T.map (toPointTestQcoh (x i))).hom y)
     (exists_stalkLinearMap_eq_of_epi T (fun i => toPointTestQcoh (x i))
       (epi_biproductLift_toPointTestQcoh x hxinj hx) y)
@@ -483,7 +485,7 @@ theorem finite_setOf_mem_supp_pointTestQcoh {X Y : Scheme.{u}} [IsLocallyNoether
 
 section IntegralTransform
 
-variable (k : Type u) [Field k] (X Y : Over (Spec (.of k)))
+variable (k : Type u) [Field k] (X Y : Over (AlgebraicGeometry.Spec (.of k)))
 
 /-- **The image of `𝒪_x` under the integral transform.** Let `p` be a point of the support of the
 kernel `𝒦` lying over a closed point `x` of `X`. Then `pr₂ p` lies in the support of
@@ -491,24 +493,24 @@ kernel `𝒦` lying over a closed point `x` of `X`. Then `pr₂ p` lies in the s
 in `pr₁⁻¹{x}`, which over an affine open `V ∋ pr₂ p` lies in the affine open `pr₁⁻¹U ∩ pr₂⁻¹V`
 for any affine open `U ∋ x`. -/
 theorem mem_supp_quasicoherentIntegralTransform_pointTestQcoh [CompactSpace X.left]
-    [QuasiSeparatedSpace X.left] [IsLocallyNoetherian X.left]
-    (K : (SheafOfModules.isQuasicoherent (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
-    [K.obj.IsCoherent] {x : X.left} (hx : IsClosed {x}) {p : ↥(pullback X.hom Y.hom)}
+    [QuasiSeparatedSpace X.left] [AlgebraicGeometry.IsLocallyNoetherian X.left]
+    (K : (SheafOfModules.isQuasicoherent (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
+    [(Root.SheafOfModules.IsCoherent K.obj)] {x : X.left} (hx : IsClosed {x}) {p : ↥(Limits.pullback X.hom Y.hom)}
     (hpK : p ∈ SheafOfModules.supp K.obj) (hpx : pullback.fst X.hom Y.hom p = x) :
     pullback.snd X.hom Y.hom p ∈
       SheafOfModules.supp ((quasicoherentIntegralTransform k X Y K).obj (pointTestQcoh x)).obj := by
   let pr₁ := pullback.fst X.hom Y.hom
   let pr₂ := pullback.snd X.hom Y.hom
   have : K.obj.IsQuasicoherent := K.property
-  have : K.obj.IsFiniteType := ‹K.obj.IsCoherent›.isFiniteType
-  have hG : (pointTestModule x 1).IsCoherent := isCoherent_pointTestModule x 1
+  have : K.obj.IsFiniteType := ‹(Root.SheafOfModules.IsCoherent K.obj)›.isFiniteType
+  have hG : (Root.SheafOfModules.IsCoherent (pointTestModule x 1)) := isCoherent_pointTestModule x 1
   have : (pointTestModule x 1).IsFiniteType := hG.isFiniteType
   have : (pointTestModule x 1).IsQuasicoherent := isQuasicoherent_of_isCoherent _
   let N := tensorPullback pr₁ K.obj (pointTestModule x 1)
   have : N.IsQuasicoherent := Stacks.Chow.tensorPullback_isQuasicoherent pr₁ K.obj _
   refine (SheafOfModules.supp_eq_of_iso (X := Y.left)
     ((quasicoherentIntegralTransformData k X Y K).comparison.app (pointTestQcoh x))).symm ▸ ?_
-  change pr₂ p ∈ SheafOfModules.supp ((Scheme.Modules.pushforward pr₂).obj N)
+  change pr₂ p ∈ SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pushforward pr₂).obj N)
   have hNC : SheafOfModules.supp N ⊆ pr₁ ⁻¹' {x} := by
     refine (supp_tensorPullback_subset pr₁ K.obj (pointTestModule x 1)).trans fun z hz => ?_
     have := hz.2
@@ -516,19 +518,19 @@ theorem mem_supp_quasicoherentIntegralTransform_pointTestQcoh [CompactSpace X.le
   have hpN : p ∈ SheafOfModules.supp N := mem_supp_tensorPullback pr₁ K.obj _ hpK (by
     rw [hpx, supp_pointTestModule x hx one_ne_zero]
     exact Set.mem_singleton x)
-  obtain ⟨U, hU, hxU, -⟩ := exists_isAffineOpen_mem_and_subset (U := ⊤) (Set.mem_univ x)
-  obtain ⟨V, hV, hyV, -⟩ := exists_isAffineOpen_mem_and_subset (U := ⊤) (Set.mem_univ (pr₂ p))
-  have : IsAffine U.toScheme := hU
-  have : IsAffine V.toScheme := hV
-  have : IsAffine (⊤ : (Spec (.of k)).Opens).toScheme := isAffineOpen_top _
+  obtain ⟨U, hU, hxU, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤) (Set.mem_univ x)
+  obtain ⟨V, hV, hyV, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤) (Set.mem_univ (pr₂ p))
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
+  have : AlgebraicGeometry.IsAffine V.toScheme := hV
+  have : AlgebraicGeometry.IsAffine (⊤ : (AlgebraicGeometry.Spec (.of k)).Opens).toScheme := AlgebraicGeometry.isAffineOpen_top _
   let W := pr₁ ⁻¹ᵁ U ⊓ pr₂ ⁻¹ᵁ V
-  have hW : IsAffineOpen W := isAffineOpen_inf_preimage X.hom Y.hom (S₀ := ⊤) le_top le_top
+  have hW : AlgebraicGeometry.IsAffineOpen W := isAffineOpen_inf_preimage X.hom Y.hom (S₀ := ⊤) le_top le_top
   have hpW : p ∈ W := ⟨show pr₁ p ∈ U from hpx ▸ hxU, hyV⟩
   obtain ⟨s, hs⟩ := exists_germ_ne_zero_of_mem_supp N hW hpW hpN
   refine mem_supp_pushforward_of_germ_ne_zero pr₂ N
-    ((isClosed_singleton_iff_isClosedImmersion.mpr ?_).preimage pr₁.continuous) hNC
+    ((AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion.mpr ?_).preimage pr₁.continuous) hNC
     (inf_le_right : W ≤ pr₂ ⁻¹ᵁ V) (fun z hz => ⟨?_, hz.2⟩) hpW s hs
-  · exact isClosed_singleton_iff_isClosedImmersion.mp hx
+  · exact AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion.mp hx
   · change pr₁ z ∈ U
     rw [show pr₁ z = x from hz.1]
     exact hxU
@@ -543,40 +545,40 @@ Every point of that fibre closed in `X ×_k Y` lies over a closed point `x` of `
 `y ∈ Supp F_𝒦(𝒪_x)`, and only finitely many closed points `x` do; the fibre is covered by the
 finitely many finite sets of points of `X ×_k Y` over these `x` and over `y`. -/
 theorem locallyQuasiFinite_schemeTheoreticSupport_of_exact
-    [LocallyOfFiniteType X.hom] [QuasiCompact X.hom] [IsSeparated X.hom]
-    [LocallyOfFiniteType Y.hom] [QuasiCompact Y.hom]
-    (K : (SheafOfModules.isQuasicoherent (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
-    [K.obj.IsCoherent]
-    (hT : letI : CompactSpace X.left := QuasiCompact.compactSpace_of_compactSpace X.hom
-      letI : QuasiSeparatedSpace X.left := quasiSeparatedSpace_of_quasiSeparated X.hom
+    [AlgebraicGeometry.LocallyOfFiniteType X.hom] [AlgebraicGeometry.QuasiCompact X.hom] [AlgebraicGeometry.IsSeparated X.hom]
+    [AlgebraicGeometry.LocallyOfFiniteType Y.hom] [AlgebraicGeometry.QuasiCompact Y.hom]
+    (K : (SheafOfModules.isQuasicoherent (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
+    [(Root.SheafOfModules.IsCoherent K.obj)]
+    (hT : letI : CompactSpace X.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace X.hom
+      letI : QuasiSeparatedSpace X.left := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated X.hom
       PreservesFiniteColimits (quasicoherentIntegralTransform k X Y K))
-    (hcoh : letI : CompactSpace X.left := QuasiCompact.compactSpace_of_compactSpace X.hom
-      letI : QuasiSeparatedSpace X.left := quasiSeparatedSpace_of_quasiSeparated X.hom
-      ∀ M, M.obj.IsCoherent → ((quasicoherentIntegralTransform k X Y K).obj M).obj.IsCoherent) :
+    (hcoh : letI : CompactSpace X.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace X.hom
+      letI : QuasiSeparatedSpace X.left := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated X.hom
+      ∀ M, (Root.SheafOfModules.IsCoherent M.obj) → (Root.SheafOfModules.IsCoherent ((quasicoherentIntegralTransform k X Y K).obj M).obj)) :
     letI : K.obj.IsQuasicoherent := K.property
-    letI : K.obj.IsFiniteType := ‹K.obj.IsCoherent›.isFiniteType
-    LocallyQuasiFinite ((Scheme.Modules.schemeTheoreticSupport K.obj).subschemeι ≫
+    letI : K.obj.IsFiniteType := ‹(Root.SheafOfModules.IsCoherent K.obj)›.isFiniteType
+    AlgebraicGeometry.LocallyQuasiFinite ((Scheme.Modules.schemeTheoreticSupport K.obj).subschemeι ≫
       pullback.snd X.hom Y.hom) := by
-  let : CompactSpace X.left := QuasiCompact.compactSpace_of_compactSpace X.hom
-  let : QuasiSeparatedSpace X.left := quasiSeparatedSpace_of_quasiSeparated X.hom
+  let : CompactSpace X.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace X.hom
+  let : QuasiSeparatedSpace X.left := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated X.hom
   let : K.obj.IsQuasicoherent := K.property
-  let : K.obj.IsFiniteType := ‹K.obj.IsCoherent›.isFiniteType
+  let : K.obj.IsFiniteType := ‹(Root.SheafOfModules.IsCoherent K.obj)›.isFiniteType
   let pr₁ := pullback.fst X.hom Y.hom
   let pr₂ := pullback.snd X.hom Y.hom
   let ι := (Scheme.Modules.schemeTheoreticSupport K.obj).subschemeι
   let T := quasicoherentIntegralTransform k X Y K
   have : PreservesFiniteColimits T := hT
   have : T.Additive := quasicoherentIntegralTransform_additive k X Y K
-  have : IsLocallyNoetherian X.left := LocallyOfFiniteType.isLocallyNoetherian X.hom
-  have : JacobsonSpace X.left := LocallyOfFiniteType.jacobsonSpace X.hom
-  have : JacobsonSpace Y.left := LocallyOfFiniteType.jacobsonSpace Y.hom
-  have : JacobsonSpace ↥(pullback X.hom Y.hom) := LocallyOfFiniteType.jacobsonSpace (pr₁ ≫ X.hom)
+  have : AlgebraicGeometry.IsLocallyNoetherian X.left := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian X.hom
+  have : JacobsonSpace X.left := AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace X.hom
+  have : JacobsonSpace Y.left := AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace Y.hom
+  have : JacobsonSpace ↥(Limits.pullback X.hom Y.hom) := AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace (pr₁ ≫ X.hom)
   have hO := (hcoh ⟨SheafOfModules.unit X.left.ringCatSheaf,
     Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit X.left⟩
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit).isFiniteType
   have hsuppK : SheafOfModules.supp K.obj = Set.range ι :=
     (Scheme.Modules.supp_eq_support_schemeTheoreticSupport K.obj).trans
-      (Scheme.IdealSheafData.range_subschemeι _).symm
+      (AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι _).symm
   refine locallyQuasiFinite_of_finite_preimage_closedPoints (ι ≫ pr₂) fun y hy => ?_
   have hC := finite_setOf_mem_supp_pointTestQcoh T hO y
   let C := {x : X.left | IsClosed {x} ∧
@@ -609,3 +611,4 @@ end IntegralTransform
 end AlgebraicGeometry.CoherentKernels
 
 end
+end Stacks

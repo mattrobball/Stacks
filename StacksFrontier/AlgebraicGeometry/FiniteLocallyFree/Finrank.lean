@@ -65,10 +65,10 @@ namespace Module
 around each prime Mathlib's `Module.Free.away_of_finite_of_flat_of_rankAtStalk_constant` gives an
 element away from which the module is free, that free localisation has rank `r` because rank at
 stalks is a base-change invariant, and the elements so obtained generate the unit ideal. -/
-theorem isFiniteLocallyFreeOfRank_of_rankAtStalk_eq {R M : Type u} [CommRing R] [AddCommGroup M]
+theorem _root_.Stacks.Module.isFiniteLocallyFreeOfRank_of_rankAtStalk_eq {R M : Type u} [CommRing R] [AddCommGroup M]
     [Module R M] [Module.Finite R M] [Module.Flat R M] (r : ℕ)
     (h : ∀ p : PrimeSpectrum R, Module.rankAtStalk M p = r) :
-    Module.IsFiniteLocallyFreeOfRank R M r := by
+    Stacks.Module.IsFiniteLocallyFreeOfRank R M r := by
   classical
   have key : ∀ p : PrimeSpectrum R, ∃ a : R, a ∉ p.asIdeal ∧
       Nonempty (Module.Basis (Fin r) (Localization.Away a) (LocalizedModule.Away a M)) := by
@@ -99,11 +99,11 @@ theorem isFiniteLocallyFreeOfRank_of_rankAtStalk_eq {R M : Type u} [CommRing R] 
 
 /-- For a finite flat module, being finite locally free of rank `r` is the same as having rank
 `r` at every stalk. -/
-theorem isFiniteLocallyFreeOfRank_iff_rankAtStalk_eq {R M : Type u} [CommRing R] [AddCommGroup M]
+theorem _root_.Stacks.Module.isFiniteLocallyFreeOfRank_iff_rankAtStalk_eq {R M : Type u} [CommRing R] [AddCommGroup M]
     [Module R M] [Module.Finite R M] [Module.Flat R M] (r : ℕ) :
-    Module.IsFiniteLocallyFreeOfRank R M r ↔ ∀ p : PrimeSpectrum R, Module.rankAtStalk M p = r :=
-  ⟨Module.rankAtStalk_eq_of_isFiniteLocallyFreeOfRank r,
-    Module.isFiniteLocallyFreeOfRank_of_rankAtStalk_eq r⟩
+    Stacks.Module.IsFiniteLocallyFreeOfRank R M r ↔ ∀ p : PrimeSpectrum R, Module.rankAtStalk M p = r :=
+  ⟨Stacks.Module.rankAtStalk_eq_of_isFiniteLocallyFreeOfRank r,
+    Stacks.Module.isFiniteLocallyFreeOfRank_of_rankAtStalk_eq r⟩
 
 end Module
 

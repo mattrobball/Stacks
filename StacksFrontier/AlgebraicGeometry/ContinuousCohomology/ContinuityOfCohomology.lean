@@ -263,7 +263,7 @@ surjectivity in degree `n`, and inflation commutes with the connecting morphisms
 theorem inflationSurjective_succ {n : ℕ} (ih : InflationSurjective R (G := G) n) :
     InflationSurjective R (G := G) (n + 1) := by
   intro U X x
-  obtain ⟨I', ι', hι', hx⟩ := DeltaFunctor.ElementwiseEffaceable.exists_mono
+  obtain ⟨I', ι', hι', hx⟩ := exists_mono
     (F := cohomologyDelta R G) x
   obtain ⟨W₀, hW₀⟩ := exists_actsTrivially R I'
   let W : OpenNormalSubgroup G := W₀ ⊓ U
@@ -300,7 +300,7 @@ makes `z` itself come from the middle term over a smaller `G ⧸ W`, where `y` t
 theorem inflationInjective_succ {n : ℕ} (hS' : InflationSurjective R (G := G) n)
     (hJ : InflationInjective R (G := G) n) : InflationInjective R (G := G) (n + 1) := by
   intro U X y hy
-  obtain ⟨I, ι, hι, hyι⟩ := DeltaFunctor.ElementwiseEffaceable.exists_mono
+  obtain ⟨I, ι, hι, hyι⟩ := exists_mono
     (F := cohomologyDelta R (G ⧸ (U : Subgroup G))) y
   have hS := shortExact_effSeq ι
   obtain ⟨z, hz⟩ := exists_δ_eq (F := cohomologyDelta R (G ⧸ (U : Subgroup G))) hS y hyι

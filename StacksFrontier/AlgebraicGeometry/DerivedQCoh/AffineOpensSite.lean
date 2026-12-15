@@ -162,16 +162,18 @@ carries no such family directly.
 * [Stacks Project, Tag 0GYW](https://stacks.math.columbia.edu/tag/0GYW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open CategoryTheory.Pretriangulated.Opposite
 
 universe w u t
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 /-! ### The site of affine opens -/
 
@@ -184,21 +186,21 @@ def Scheme.affineOpensToOpens : X.affineOpens ⥤ X.Opens :=
 /-- The inclusion `Scheme.affineOpensToOpens` sends an affine open to its underlying open. -/
 @[simp]
 theorem Scheme.affineOpensToOpens_obj (U : X.affineOpens) :
-    X.affineOpensToOpens.obj U = (U : X.Opens) := rfl
+    (affineOpensToOpens X).obj U = (U : X.Opens) := rfl
 
 /-- The inclusion of the affine opens is full: an inclusion of affine opens is an arrow of the
 site. This is the point at which the site of [Stacks, Tag 0GZX] differs from Mathlib's
 `AlgebraicGeometry.Scheme.AffineZariskiSite`, whose arrows are only the basic opens. -/
-instance : X.affineOpensToOpens.Full where
+instance : (Scheme.affineOpensToOpens X).Full where
   map_surjective f := ⟨⟨⟨leOfHom f⟩⟩, rfl⟩
 
 /-- The inclusion of the affine opens of `X` into all opens of `X` is faithful. -/
-instance : X.affineOpensToOpens.Faithful where
+instance : (Scheme.affineOpensToOpens X).Faithful where
   map_injective _ := Subsingleton.elim _ _
 
 /-- The affine opens are cover-dense in the opens of `X`: they form a basis of the topology,
 by `AlgebraicGeometry.Scheme.isBasis_affineOpens`. -/
-instance : X.affineOpensToOpens.IsCoverDense (Opens.grothendieckTopology X) where
+instance : (Scheme.affineOpensToOpens X).IsCoverDense (Opens.grothendieckTopology X) where
   is_cover U := by
     intro x hx
     obtain ⟨_, ⟨V, hV, rfl⟩, hxV,
@@ -210,11 +212,11 @@ along the cover-dense inclusion. By `AlgebraicGeometry.Scheme.mem_affineOpensTop
 covers an affine open exactly when its members cover it pointwise, which is the Zariski topology
 of [Stacks, Tag 0GZX]. -/
 def Scheme.affineOpensTopology : GrothendieckTopology X.affineOpens :=
-  X.affineOpensToOpens.inducedTopology (Opens.grothendieckTopology X)
+  (affineOpensToOpens X).inducedTopology (Opens.grothendieckTopology X)
 
 /-- The inclusion of the affine opens is a dense subsite, for `Scheme.affineOpensTopology` and
 the Zariski topology on the opens of `X`. -/
-instance : X.affineOpensToOpens.IsDenseSubsite X.affineOpensTopology
+instance : (Scheme.affineOpensToOpens X).IsDenseSubsite (Scheme.affineOpensTopology X)
     (Opens.grothendieckTopology X) := by
   unfold Scheme.affineOpensTopology; infer_instance
 
@@ -222,14 +224,14 @@ instance : X.affineOpensToOpens.IsDenseSubsite X.affineOpensTopology
 of `X` belongs to `Scheme.affineOpensTopology` exactly when every point of `U` lies in some
 affine open admitting an arrow of `S` into `U`. -/
 theorem Scheme.mem_affineOpensTopology {U : X.affineOpens} {S : Sieve U} :
-    S ∈ X.affineOpensTopology U ↔
+    S ∈ (affineOpensTopology X U) ↔
       ∀ x ∈ (U : X.Opens), ∃ (V : X.affineOpens) (f : V ⟶ U), S.arrows f ∧ x ∈ (V : X.Opens) := by
   rw [Scheme.affineOpensTopology, Functor.mem_inducedTopology_iff_of_isCoverDense]
   refine forall₂_congr fun x _ ↦ ⟨?_, ?_⟩
   · rintro ⟨V, f, ⟨W, g, h, hg, rfl⟩, hxV⟩
     exact ⟨W, g, hg, leOfHom h hxV⟩
   · rintro ⟨W, g, hg, hxW⟩
-    exact ⟨(W : X.Opens), homOfLE (leOfHom (X.affineOpensToOpens.map g)), ⟨W, g, 𝟙 _, hg, rfl⟩, hxW⟩
+    exact ⟨(W : X.Opens), homOfLE (leOfHom ((affineOpensToOpens X).map g)), ⟨W, g, 𝟙 _, hg, rfl⟩, hxW⟩
 
 /-! ### The two ringed sites -/
 
@@ -237,18 +239,18 @@ theorem Scheme.mem_affineOpensTopology {U : X.affineOpens} {S : Sieve U} :
 `RingedSite.{u, u, u}`.** The affine opens of `X` with all inclusions as arrows and the Zariski
 topology, carrying the restriction of the structure sheaf of `X`, `U ↦ Γ(X, U)`. -/
 def Scheme.affineZariskiRingedSite : RingedSite.{u, u, u} :=
-  affineRingedSite X.affineOpensTopology (Opens.grothendieckTopology X) X.affineOpensToOpens
+  affineRingedSite (affineOpensTopology X) (Opens.grothendieckTopology X) (affineOpensToOpens X)
     X.sheaf
 
 /-- **The ringed site `(X_affine, 𝒪)` of [Stacks, Tag 0GZZ] (4), as a `RingedSite.{u, u, u}`.**
 The same category and structure sheaf as `Scheme.affineZariskiRingedSite`, read with the chaotic
 topology, for which sheaves agree with presheaves. -/
 def Scheme.affineChaoticRingedSite : RingedSite.{u, u, u} :=
-  X.affineZariskiRingedSite.chaotic
+  (affineZariskiRingedSite X).chaotic
 
 /-- The Grothendieck topology of `Scheme.affineChaoticRingedSite` is the chaotic topology `⊥`. -/
 @[simp]
-theorem Scheme.affineChaoticRingedSite_J : X.affineChaoticRingedSite.J = ⊥ := rfl
+theorem Scheme.affineChaoticRingedSite_J : (affineChaoticRingedSite X).J = ⊥ := rfl
 
 /-! ### Flatness of the restriction homomorphisms -/
 
@@ -256,13 +258,13 @@ theorem Scheme.affineChaoticRingedSite_J : X.affineChaoticRingedSite.J = ⊥ := 
 a scheme `X` the restriction `Γ(X, U) ⟶ Γ(X, V)` is a flat ring homomorphism: the induced
 morphism of schemes `X ∣_ᵤ V ⟶ X ∣_ᵤ U` is an open immersion between affine schemes, hence
 flat, and `AlgebraicGeometry.Scheme.Hom.flat_appTop` reads that off on global functions. -/
-theorem flat_presheaf_map_of_isAffineOpen {U V : X.Opens} (hU : IsAffineOpen U)
-    (hV : IsAffineOpen V) (h : V ≤ U) :
+theorem flat_presheaf_map_of_isAffineOpen {U V : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+    (hV : AlgebraicGeometry.IsAffineOpen V) (h : V ≤ U) :
     RingHom.Flat (X.presheaf.map (homOfLE h).op).hom := by
-  have : IsAffine (U : Scheme.{u}) := hU
-  have : IsAffine (V : Scheme.{u}) := hV
-  have hflat := Scheme.Hom.flat_appTop (X.homOfLE h)
-  rw [Scheme.homOfLE_appTop] at hflat
+  have : AlgebraicGeometry.IsAffine (U : AlgebraicGeometry.Scheme.{u}) := hU
+  have : AlgebraicGeometry.IsAffine (V : AlgebraicGeometry.Scheme.{u}) := hV
+  have hflat := AlgebraicGeometry.Scheme.Hom.flat_appTop (X.homOfLE h)
+  rw [AlgebraicGeometry.Scheme.homOfLE_appTop] at hflat
   -- The two opens produced by `Scheme.homOfLE_appTop` are `V` and `U` only up to the
   -- simplifications below, so the inequality is transported rather than rewritten.
   have key : ∀ A B : X.Opens, A = V → B = U → ∀ e : A ≤ B,
@@ -274,18 +276,18 @@ theorem flat_presheaf_map_of_isAffineOpen {U V : X.Opens} (hU : IsAffineOpen U)
 
 /-- The restriction homomorphisms of the structure sheaf of the affine site of `X` are flat,
 which is the hypothesis of [Stacks, Tag 0GZR]. -/
-theorem flat_affineChaoticRingedSite_O_map {U V : X.affineChaoticRingedSite.Cᵒᵖ} (a : V ⟶ U) :
-    RingHom.Flat (X.affineChaoticRingedSite.O.obj.map a).hom :=
+theorem flat_affineChaoticRingedSite_O_map {U V : (Scheme.affineChaoticRingedSite X).Cᵒᵖ} (a : V ⟶ U) :
+    RingHom.Flat ((Scheme.affineChaoticRingedSite X).O.obj.map a).hom :=
   flat_presheaf_map_of_isAffineOpen X V.unop.property U.unop.property (leOfHom a.unop)
 
 /-- The section rings of the structure sheaf of the affine site are commutative: they are rings
 of functions on a scheme, which the structure sheaf delivers as objects of `CommRingCat`. -/
-theorem mul_comm_affineChaoticRingedSite_ringSheaf (U : X.affineChaoticRingedSite.Cᵒᵖ)
-    (x y : (Stacks.SheafOfModules.Tensor.ringSheaf X.affineChaoticRingedSite.O).obj.obj U) :
+theorem mul_comm_affineChaoticRingedSite_ringSheaf (U : (Scheme.affineChaoticRingedSite X).Cᵒᵖ)
+    (x y : (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.affineChaoticRingedSite X).O).obj.obj U) :
     x * y = y * x := by
   let _ : CommRing
-      ((Stacks.SheafOfModules.Tensor.ringSheaf X.affineChaoticRingedSite.O).obj.obj U) :=
-    (X.affineChaoticRingedSite.O.obj.obj U).commRing
+      ((Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.affineChaoticRingedSite X).O).obj.obj U) :=
+    ((Scheme.affineChaoticRingedSite X).O.obj.obj U).commRing
   exact mul_comm x y
 
 /-! ### `QC(X_affine, 𝒪) = D_QCoh(X_affine, 𝒪)` -/
@@ -301,8 +303,8 @@ along the restriction homomorphisms of the structure sheaf, with their adjunctio
 restriction of scalars. Its only input is commutativity of the section rings, so it exists for an
 arbitrary scheme and an arbitrary module universe. -/
 def affineChaoticBaseChangeData :
-    BaseChangeData.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.affineChaoticRingedSite.O).obj :=
-  baseChangeDataOfComm (Stacks.SheafOfModules.Tensor.ringSheaf X.affineChaoticRingedSite.O).obj
+    BaseChangeData.{w} (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.affineChaoticRingedSite X).O).obj :=
+  baseChangeDataOfComm (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.affineChaoticRingedSite X).O).obj
     (mul_comm_affineChaoticRingedSite_ringSheaf X)
 
 /-- **[Stacks, Tag 0GZZ], the equivalence (4) ≃ (5), as an equality of subcategories.** On the
@@ -317,9 +319,9 @@ subcategories of D(X_affine, 𝒪)
 -/
 theorem affineChaotic_isQC_eq_hasQuasicoherentCohomology
     (bc : BaseChangeData.{w}
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.affineChaoticRingedSite.O).obj) :
-    isQCProperty.{w} bc = qcohCohomologyProperty.{w} X.affineChaoticRingedSite :=
-  isQC_eq_hasQuasicoherentCohomology.{w} X.affineChaoticRingedSite rfl
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.affineChaoticRingedSite X).O).obj) :
+    isQCProperty.{w} bc = qcohCohomologyProperty.{w} (Scheme.affineChaoticRingedSite X) :=
+  isQC_eq_hasQuasicoherentCohomology.{w} (Scheme.affineChaoticRingedSite X) rfl
     (fun a ↦ flat_affineChaoticRingedSite_O_map X a) bc
 
 /-- **[Stacks, Tag 0GZZ], the equivalence (4) ≃ (5).** For a scheme `X`, the derived category of
@@ -331,19 +333,19 @@ equivalence (4) ≃ (5), on the Type u-small affine site of a scheme
 -/
 def affineChaoticDerivedQuasiCoherentEquivQC
     (bc : BaseChangeData.{w}
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.affineChaoticRingedSite.O).obj) :
-    (qcohCohomologyProperty.{w} X.affineChaoticRingedSite).FullSubcategory ≌ QC.{w} bc :=
-  derivedQuasiCoherentEquivQC.{w} X.affineChaoticRingedSite rfl
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.affineChaoticRingedSite X).O).obj) :
+    (qcohCohomologyProperty.{w} (Scheme.affineChaoticRingedSite X)).FullSubcategory ≌ QC.{w} bc :=
+  derivedQuasiCoherentEquivQC.{w} (Scheme.affineChaoticRingedSite X) rfl
     (fun a ↦ flat_affineChaoticRingedSite_O_map X a) bc
 
 /-- The comparison `D_QCoh(X_affine, 𝒪) ≌ QC(X_affine, 𝒪)` is the canonical one: it commutes
 with the inclusions of both sides into `D(X_affine, 𝒪)`. -/
 def affineChaoticDerivedQuasiCoherentEquivQC_functor_comp_ι
     (bc : BaseChangeData.{w}
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.affineChaoticRingedSite.O).obj) :
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.affineChaoticRingedSite X).O).obj) :
     (affineChaoticDerivedQuasiCoherentEquivQC.{w} X bc).functor ⋙ QCι.{w} bc ≅
-      (qcohCohomologyProperty.{w} X.affineChaoticRingedSite).ι :=
-  derivedQuasiCoherentEquivQCFunctorCompι.{w} X.affineChaoticRingedSite rfl
+      (qcohCohomologyProperty.{w} (Scheme.affineChaoticRingedSite X)).ι :=
+  derivedQuasiCoherentEquivQCFunctorCompι.{w} (Scheme.affineChaoticRingedSite X) rfl
     (fun a ↦ flat_affineChaoticRingedSite_O_map X a) bc
 
 /-- **[Stacks, Tag 0GZZ], triangulatedness of (4) and (5).** Both subcategories are triangulated
@@ -355,7 +357,7 @@ are triangulated, on the Type u-small affine site of a scheme
 -/
 theorem affineChaotic_qcohCohomologyProperty_isTriangulated :
     ObjectProperty.IsTriangulated
-      (qcohCohomologyProperty.{w} X.affineChaoticRingedSite) := by
+      (qcohCohomologyProperty.{w} (Scheme.affineChaoticRingedSite X)) := by
   rw [← affineChaotic_isQC_eq_hasQuasicoherentCohomology.{w} X
     (affineChaoticBaseChangeData.{w} X)]
   exact isQC_isTriangulated _
@@ -370,7 +372,7 @@ closed under arbitrary direct sums, on the Type u-small affine site of a scheme
 -/
 instance affineChaotic_qcohCohomologyProperty_isClosedUnderColimitsOfShape (J : Type t) :
     ObjectProperty.IsClosedUnderColimitsOfShape
-      (qcohCohomologyProperty.{w} X.affineChaoticRingedSite) (Discrete J) := by
+      (qcohCohomologyProperty.{w} (Scheme.affineChaoticRingedSite X)) (Discrete J) := by
   rw [← affineChaotic_isQC_eq_hasQuasicoherentCohomology.{w} X
     (affineChaoticBaseChangeData.{w} X)]
   exact isQC_isClosedUnderColimitsOfShape _ J
@@ -415,10 +417,10 @@ inclusions of object properties; `CategoryTheory.exists_generating_family_of_equ
 the family and both of its conditions across it. -/
 theorem exists_generating_family_qcohCohomology_affineChaotic :
     ∃ (ι : Type u)
-      (E : ι → (qcohCohomologyProperty.{u} X.affineChaoticRingedSite).FullSubcategory),
-      (∀ K : (qcohCohomologyProperty.{u} X.affineChaoticRingedSite).FullSubcategory,
+      (E : ι → (qcohCohomologyProperty.{u} (Scheme.affineChaoticRingedSite X)).FullSubcategory),
+      (∀ K : (qcohCohomologyProperty.{u} (Scheme.affineChaoticRingedSite X)).FullSubcategory,
           ¬ IsZero K → ∃ (i : ι) (f : E i ⟶ K), f ≠ 0) ∧
-        ∀ (K : ℕ → (qcohCohomologyProperty.{u} X.affineChaoticRingedSite).FullSubcategory)
+        ∀ (K : ℕ → (qcohCohomologyProperty.{u} (Scheme.affineChaoticRingedSite X)).FullSubcategory)
           (i : ι) (α : E i ⟶ ∐ K),
           ∃ (k : ℕ → ι) (β : ∀ n, E (k n) ⟶ K n) (γ : E i ⟶ ∐ fun n ↦ E (k n)),
             α = γ ≫ Limits.Sigma.map β := by
@@ -475,3 +477,4 @@ end BaseChange
 end AlgebraicGeometry
 
 end
+end Stacks

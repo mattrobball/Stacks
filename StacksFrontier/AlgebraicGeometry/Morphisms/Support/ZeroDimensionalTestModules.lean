@@ -74,17 +74,19 @@ model at which the quasi-coherence input is consumed.
 * [Stacks Project, Tag 08CM](https://stacks.math.columbia.edu/tag/08CM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u d
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Coherent modules supported on the support of an ideal sheaf -/
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- `𝒪_X/ℐ^t`: the structure sheaf of the closed subscheme cut out by the `t`-th power of an
 ideal sheaf `ℐ`, pushed forward to `X`. For `t ≥ 1` and `ℐ` the vanishing ideal sheaf of a point
@@ -94,14 +96,14 @@ this is the `t`-th infinitesimal neighbourhood of that point. -/
   ega "IV 11.9.11" "special case",
   sga "2 VI 2.2" "partial"]
 def idealPowQuotient (I : X.IdealSheafData) (t : ℕ) : X.Modules :=
-  (Scheme.Modules.pushforward (I ^ t).subschemeι).obj
+  (AlgebraicGeometry.Scheme.Modules.pushforward (I ^ t).subschemeι).obj
     (Stacks.Ample.unitModule (I ^ t).subscheme)
 
 /-- **`𝒪_X/ℐ^t` is coherent** on a locally Noetherian scheme: it is the direct image of the
 structure sheaf of a closed subscheme along a closed immersion. -/
 @[ega "IV 11.9.11" "special case"]
-theorem isCoherent_idealPowQuotient [IsLocallyNoetherian X] (I : X.IdealSheafData) (t : ℕ) :
-    (idealPowQuotient I t).IsCoherent :=
+theorem isCoherent_idealPowQuotient [AlgebraicGeometry.IsLocallyNoetherian X] (I : X.IdealSheafData) (t : ℕ) :
+    (Root.SheafOfModules.IsCoherent (idealPowQuotient I t)) :=
   Stacks.Chow.isCoherent_pushforwardStructureSheaf (I ^ t).subschemeι
 
 /-- **The support of `𝒪_X/ℐ^t` is the support of `ℐ^t`.** Off the range of a closed immersion the
@@ -111,23 +113,23 @@ ring. -/
 theorem supp_idealPowQuotient (I : X.IdealSheafData) (t : ℕ) :
     SheafOfModules.supp (idealPowQuotient I t) = ((I ^ t).support : Set X) :=
   (Stacks.Chow.supp_pushforwardStructureSheaf (I ^ t).subschemeι).trans
-    (Scheme.IdealSheafData.range_subschemeι _)
+    (AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι _)
 
 /-- The support of `𝒪_X/ℐ^t` is the support of `ℐ` once `t ≥ 1`. -/
 theorem supp_idealPowQuotient_of_ne_zero (I : X.IdealSheafData) {t : ℕ} (ht : t ≠ 0) :
     SheafOfModules.supp (idealPowQuotient I t) = (I.support : Set X) := by
-  rw [supp_idealPowQuotient, Scheme.IdealSheafData.support_pow I t ht]
+  rw [supp_idealPowQuotient, AlgebraicGeometry.Scheme.IdealSheafData.support_pow I t ht]
 
 /-! ### Test modules at a closed point -/
 
 /-- `𝒪_X/𝔪_x^t`: the structure sheaf of the closed subscheme cut out by the `t`-th power of the
 vanishing ideal sheaf of the closure of `{x}`, pushed forward to `X`. -/
 def pointTestModule (x : X) (t : ℕ) : X.Modules :=
-  idealPowQuotient (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X))) t
+  idealPowQuotient (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X))) t
 
 /-- **`𝒪_X/𝔪_x^t` is coherent** on a locally Noetherian scheme. -/
-theorem isCoherent_pointTestModule [IsLocallyNoetherian X] (x : X) (t : ℕ) :
-    (pointTestModule x t).IsCoherent :=
+theorem isCoherent_pointTestModule [AlgebraicGeometry.IsLocallyNoetherian X] (x : X) (t : ℕ) :
+    (Root.SheafOfModules.IsCoherent (pointTestModule x t)) :=
   isCoherent_idealPowQuotient _ t
 
 /-- **The support of `𝒪_X/𝔪_x^t` at a closed point `x` is `{x}`**, for every `t ≥ 1`: the
@@ -136,7 +138,7 @@ change it. -/
 theorem supp_pointTestModule (x : X) (hx : IsClosed ({x} : Set X)) {t : ℕ} (ht : t ≠ 0) :
     SheafOfModules.supp (pointTestModule x t) = {x} := by
   rw [pointTestModule, supp_idealPowQuotient_of_ne_zero _ ht,
-    ← Scheme.IdealSheafData.range_subschemeι,
+    ← AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι,
     Scheme.IdealSheafData.range_subschemeι_vanishingIdeal]
   exact hx.closure_eq
 
@@ -169,10 +171,10 @@ scheme are coherent in every degree.**
 A pseudo-coherent object is `m`-pseudo-coherent for every `m`, and it has quasi-coherent
 cohomology in every degree by [Stacks, Tag 08E5], which is the input that [Stacks, Tag 08E8]
 needs to turn `m`-pseudo-coherence into coherence of `H^i` for `i ≥ m`. -/
-theorem isCoherent_homology_of_isPseudoCoherent (X : Scheme.{u}) [IsLocallyNoetherian X]
+theorem isCoherent_homology_of_isPseudoCoherent (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X]
     (E : DerivedCategory X.Modules)
     (hE : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E) (i : ℤ) :
-    ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj E)) := by
   have hqc : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsQuasicoherent :=
     isQuasicoherentDerived_of_isPseudoCoherent X E hE
   exact isCoherent_homology_of_isPseudoCoherentFrom X E i hqc
@@ -180,7 +182,7 @@ theorem isCoherent_homology_of_isPseudoCoherent (X : Scheme.{u}) [IsLocallyNoeth
 
 /-- **The cohomology sheaves of a pseudo-coherent object of `D(𝒪_X)` on a locally Noetherian
 scheme are of finite type in every degree**, being coherent. -/
-theorem isFiniteType_homology_of_isPseudoCoherent (X : Scheme.{u}) [IsLocallyNoetherian X]
+theorem isFiniteType_homology_of_isPseudoCoherent (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X]
     (E : DerivedCategory X.Modules)
     (hE : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E) (i : ℤ) :
     ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsFiniteType :=
@@ -188,15 +190,15 @@ theorem isFiniteType_homology_of_isPseudoCoherent (X : Scheme.{u}) [IsLocallyNoe
 
 /-- **The cohomology sheaves of a perfect object of `D(𝒪_X)` on a locally Noetherian scheme are
 coherent in every degree**: a perfect object is pseudo-coherent. -/
-theorem isCoherent_homology_of_isPerfect (X : Scheme.{u}) [IsLocallyNoetherian X]
+theorem isCoherent_homology_of_isPerfect (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X]
     (E : DerivedCategory X.Modules)
     (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E) (i : ℤ) :
-    ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj E)) :=
   isCoherent_homology_of_isPseudoCoherent X E hE.isPseudoCoherent i
 
 /-- **The cohomology sheaves of a perfect object of `D(𝒪_X)` on a locally Noetherian scheme are
 of finite type in every degree**, with no restriction to the top nonvanishing degree. -/
-theorem isFiniteType_homology_of_isPerfect (X : Scheme.{u}) [IsLocallyNoetherian X]
+theorem isFiniteType_homology_of_isPerfect (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X]
     (E : DerivedCategory X.Modules)
     (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E) (i : ℤ) :
     ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsFiniteType :=
@@ -204,16 +206,16 @@ theorem isFiniteType_homology_of_isPerfect (X : Scheme.{u}) [IsLocallyNoetherian
 
 /-- **The cohomology sheaves of a perfect object are coherent in every degree**, with
 perfectness read in the `Stacks.Cohomology.PerfectComplexes` spelling of [Stacks, Tag 08CM]. -/
-theorem isCoherent_homology_of_isPerfect' (X : Scheme.{u}) [IsLocallyNoetherian X]
+theorem isCoherent_homology_of_isPerfect' (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X]
     (E : DerivedCategory X.Modules)
     (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect
       (X := X.toRingedSpace) E) (i : ℤ) :
-    ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj E)) :=
   isCoherent_homology_of_isPerfect X E hE i
 
 /-- **The cohomology sheaves of a perfect object are of finite type in every degree**, with
 perfectness read in the `Stacks.Cohomology.PerfectComplexes` spelling of [Stacks, Tag 08CM]. -/
-theorem isFiniteType_homology_of_isPerfect' (X : Scheme.{u}) [IsLocallyNoetherian X]
+theorem isFiniteType_homology_of_isPerfect' (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X]
     (E : DerivedCategory X.Modules)
     (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect
       (X := X.toRingedSpace) E) (i : ℤ) :
@@ -223,3 +225,4 @@ theorem isFiniteType_homology_of_isPerfect' (X : Scheme.{u}) [IsLocallyNoetheria
 end AlgebraicGeometry
 
 end
+end Stacks

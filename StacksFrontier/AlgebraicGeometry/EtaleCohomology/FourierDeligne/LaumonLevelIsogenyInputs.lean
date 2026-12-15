@@ -32,7 +32,7 @@ levels of `ℱ_{σ₁} ⊗ L_ψ'(a xⁿ)` ([Tag 03VH](https://stacks.math.columb
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
@@ -47,19 +47,19 @@ attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 `a ≫ b = ℓ^c` and `b ≫ a = ℓ^c`, commuting with the endomorphisms induced by every endomorphism of
 `G`. -/
 def HigherDirectImageShriekLevelIsogenyInput : Prop :=
-  ∀ (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
+  ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
     [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+        (topology B S.obj S.property)
+        (topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((topology B T.obj T.property).over V)
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+    [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    {U W : B.Scheme} [IsNoetherian U.obj] [IsNoetherian W.obj] (g : U ⟶ W)
-    (jg : CompactificationOf (Over.mk (B.inclusion.map g))) (G : LAdicSheaf B U ℓ) (r : ℕ),
+    {U W : B.Scheme} [AlgebraicGeometry.IsNoetherian U.obj] [AlgebraicGeometry.IsNoetherian W.obj] (g : U ⟶ W)
+    (jg : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g))) (G : LAdicSheaf B U ℓ) (r : ℕ),
     LAdicSheaf.HigherDirectImageShriekCondition B ℓ g jg G r →
     ∃ c : ℕ, ∀ n : ℕ,
       ∃ (a : (LAdicSheaf.padicTower B W ℓ
@@ -86,18 +86,18 @@ def HigherDirectImageShriekLevelIsogenyInput : Prop :=
 small étale site of `X`) is the inverse image of the tower of levels of `F`, compatibly with the
 endomorphisms of `F`. -/
 def PadicTowerInverseImageInput : Prop :=
-  ∀ (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
+  ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
     [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+        (topology B S.obj S.property)
+        (topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((topology B T.obj T.property).over V)
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+    [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    {X Y : B.Scheme} [IsNoetherian X.obj] [IsNoetherian Y.obj] (f : X ⟶ Y) (F : LAdicSheaf B Y ℓ),
+    {X Y : B.Scheme} [AlgebraicGeometry.IsNoetherian X.obj] [AlgebraicGeometry.IsNoetherian Y.obj] (f : X ⟶ Y) (F : LAdicSheaf B Y ℓ),
     ∃ e : LAdicSheaf.padicTower B X ℓ (AlgebraicGeometry.SmallEtale.LAdicSheaf.inverseImage f F) ≅
         LAdicSheaf.padicTower B Y ℓ F ⋙ etaleModuleInverseImage.{u, 0} ℤ_[ℓ] (B.inclusion.map f),
       ∀ φ : F ⟶ F,

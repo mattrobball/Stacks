@@ -10,12 +10,13 @@ import StacksCore.Tactic.StacksAttribute
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 030M perfectClosure
 add_to_stacks 09HE "1" perfectClosure
 add_to_stacks 030M "First part of 2" perfectClosure.isPurelyInseparable
 add_to_stacks 030M "First part of 3" separableClosure_inf_perfectClosure
 
-open IntermediateField Polynomial Finset
+open IntermediateField Polynomial _root_.Finset
 
 variable (F E : Type*) [Field F] [Field E] [Algebra F E]
 
@@ -26,7 +27,7 @@ theorem perfectClosure_eq_fixedField_top_of_normal [Normal F E] :
   classical
   rw [mem_fixedField_iff, mem_perfectClosure_iff_natSepDegree_eq_one,
     natSepDegree_eq_of_splits (E := E) _ (Normal.splits ‹_› _),
-    card_eq_one_iff_of_mem (x := x) (by simp [minpoly.ne_zero hx])]
+    Finset.card_eq_one_iff_of_mem (x := x) (by simp [minpoly.ne_zero hx])]
   simp_rw [Finset.ext_iff, Multiset.mem_toFinset, ← isConjRoot_iff_mem_minpoly_aroots hx,
     mem_singleton, IsConjRoot.comm (x := x), isConjRoot_iff_exists_algEquiv,
     Subgroup.mem_top, true_implies]
@@ -106,3 +107,4 @@ theorem separableClosure_sup_perfectClosure [Normal F E] :
   have : IsPurelyInseparable L E := (separableClosure_le_iff _ _ _).mp (by simp [L])
   let ⟨x, hx⟩ := IsPurelyInseparable.surjective_algebraMap_of_isSeparable L E x
   hx ▸ x.property
+end Stacks

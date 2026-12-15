@@ -35,23 +35,25 @@ target is one.
 * [Stacks Project, Tag 03L8](https://stacks.math.columbia.edu/tag/03L8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- A family refined by a quasi-compact covering is a quasi-compact covering: if every member
 of a quasi-compact `Q`-covering of `X` factors through a member of a family `R` of
 `P`-morphisms, then `R` is a quasi-compact `P`-covering of `X`. -/
-theorem mem_propQCPrecoverage_of_refinement {P Q : MorphismProperty Scheme.{u}} {X : Scheme.{u}}
-    {R R' : Presieve X} (hR' : R' ∈ propQCPrecoverage Q X)
-    (hP : ∀ ⦃Y : Scheme.{u}⦄ (f : Y ⟶ X), R f → P f)
-    (hfac : ∀ ⦃Z : Scheme.{u}⦄ (g : Z ⟶ X), R' g →
-      ∃ (Y : Scheme.{u}) (f : Y ⟶ X) (e : Z ⟶ Y), R f ∧ e ≫ f = g) :
-    R ∈ propQCPrecoverage P X := by
+theorem mem_propQCPrecoverage_of_refinement {P Q : MorphismProperty AlgebraicGeometry.Scheme.{u}} {X : AlgebraicGeometry.Scheme.{u}}
+    {R R' : Presieve X} (hR' : R' ∈ AlgebraicGeometry.Scheme.propQCPrecoverage Q X)
+    (hP : ∀ ⦃Y : AlgebraicGeometry.Scheme.{u}⦄ (f : Y ⟶ X), R f → P f)
+    (hfac : ∀ ⦃Z : AlgebraicGeometry.Scheme.{u}⦄ (g : Z ⟶ X), R' g →
+      ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ X) (e : Z ⟶ Y), R f ∧ e ≫ f = g) :
+    R ∈ AlgebraicGeometry.Scheme.propQCPrecoverage P X := by
   obtain ⟨hqc, hcov⟩ := hR'
   have hE : ∀ S : Presieve X, S = S.preZeroHypercover.presieve₀ :=
     fun S ↦ (Presieve.presieve₀_preZeroHypercover S).symm
@@ -61,11 +63,11 @@ theorem mem_propQCPrecoverage_of_refinement {P Q : MorphismProperty Scheme.{u}} 
       h₀ := fun i ↦ e i
       w₀ := fun i ↦ he i }
   refine ⟨?_, ?_⟩
-  · rw [hE R, presieve₀_mem_qcPrecoverage_iff]
-    rw [hE R', presieve₀_mem_qcPrecoverage_iff] at hqc
-    exact QuasiCompactCover.of_hom φ
-  · rw [hE R, PreZeroHypercover.presieve₀, ofArrows_mem_precoverage_iff]
-    rw [hE R', PreZeroHypercover.presieve₀, ofArrows_mem_precoverage_iff] at hcov
+  · rw [hE R, AlgebraicGeometry.Scheme.presieve₀_mem_qcPrecoverage_iff]
+    rw [hE R', AlgebraicGeometry.Scheme.presieve₀_mem_qcPrecoverage_iff] at hqc
+    exact AlgebraicGeometry.QuasiCompactCover.of_hom φ
+  · rw [hE R, PreZeroHypercover.presieve₀, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
+    rw [hE R', PreZeroHypercover.presieve₀, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff] at hcov
     refine ⟨fun x ↦ ?_, fun i ↦ hP _ i.property⟩
     obtain ⟨i, z, rfl⟩ := hcov.1 x
     refine ⟨φ.s₀ i, e i z, ?_⟩
@@ -74,15 +76,15 @@ theorem mem_propQCPrecoverage_of_refinement {P Q : MorphismProperty Scheme.{u}} 
 
 /-- A family of `P`-morphisms from quasi-compact schemes whose images are open and form a basis
 of the topology of `X` is a quasi-compact `P`-covering of `X`. -/
-theorem ofArrows_mem_propQCPrecoverage_of_isBasis {P : MorphismProperty Scheme.{u}}
-    {X : Scheme.{u}} {ι : Type*} {Y : ι → Scheme.{u}} (f : ∀ i, Y i ⟶ X) (hP : ∀ i, P (f i))
+theorem ofArrows_mem_propQCPrecoverage_of_isBasis {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    {X : AlgebraicGeometry.Scheme.{u}} {ι : Type*} {Y : ι → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, Y i ⟶ X) (hP : ∀ i, P (f i))
     (hc : ∀ i, CompactSpace (Y i)) (ho : ∀ i, IsOpen (Set.range (f i)))
     (hbasis : ∀ (V : X.Opens) (x : X), x ∈ V → ∃ i, x ∈ Set.range (f i) ∧ Set.range (f i) ⊆ V) :
-    Presieve.ofArrows Y f ∈ propQCPrecoverage P X := by
+    Presieve.ofArrows Y f ∈ AlgebraicGeometry.Scheme.propQCPrecoverage P X := by
   let E : PreZeroHypercover X := ⟨ι, Y, f⟩
   refine ⟨?_, ?_⟩
   · change E.presieve₀ ∈ _
-    rw [presieve₀_mem_qcPrecoverage_iff]
+    rw [AlgebraicGeometry.Scheme.presieve₀_mem_qcPrecoverage_iff]
     refine ⟨fun {V} hV ↦ ?_⟩
     refine IsCompactOpenCovered.of_isCompact_of_forall_exists_isCompactOpenCovered hV.isCompact
       fun x hx ↦ ?_
@@ -91,7 +93,7 @@ theorem ofArrows_mem_propQCPrecoverage_of_isBasis {P : MorphismProperty Scheme.{
     have := IsCompactOpenCovered.image (f := fun i ↦ (E.f i : Y i → X)) (i := i) ⊤
       (by simpa using (hc i).isCompact_univ)
     simpa [Set.image_univ] using this
-  · rw [ofArrows_mem_precoverage_iff]
+  · rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
     refine ⟨fun x ↦ ?_, hP⟩
     obtain ⟨i, hxi, -⟩ := hbasis ⊤ x trivial
     exact ⟨i, hxi⟩
@@ -99,34 +101,35 @@ theorem ofArrows_mem_propQCPrecoverage_of_isBasis {P : MorphismProperty Scheme.{
 end AlgebraicGeometry.Scheme
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- Weakly étale covers of the image of a flat morphism: let `a : U ⟶ T` be weakly étale, let
 `b : W ⟶ T` be flat and let `φ : W ⟶ U` be a morphism over `T`. There is a family of affine
 opens `O i` of `W`, forming a basis of its topology, and of weakly étale morphisms
 `h i : U' i ⟶ U` from affine schemes no larger than `U`, such that the fibre product of
 `O i ⟶ U` and `h i` is affine with both projections surjective. -/
-theorem exists_weaklyEtale_affine_cover_of_flat {T U W : Scheme.{u}} (a : U ⟶ T) (b : W ⟶ T)
-    (φ : W ⟶ U) [WeaklyEtale a] [Flat b] (hφ : φ ≫ a = b) :
-    ∃ (ι : Type u) (O : ι → W.Opens) (U' : ι → Scheme.{u}) (h : ∀ i, U' i ⟶ U),
-      (∀ i, IsAffineOpen (O i)) ∧ (∀ i, IsAffine (U' i)) ∧ (∀ i, WeaklyEtale (h i)) ∧
-        (∀ i, (U' i).size ≤ U.size) ∧
-        (∀ i, IsAffine (pullback ((O i).ι ≫ φ) (h i))) ∧
-        (∀ i, Surjective (pullback.fst ((O i).ι ≫ φ) (h i))) ∧
-        (∀ i, Surjective (pullback.snd ((O i).ι ≫ φ) (h i))) ∧
+theorem exists_weaklyEtale_affine_cover_of_flat {T U W : AlgebraicGeometry.Scheme.{u}} (a : U ⟶ T) (b : W ⟶ T)
+    (φ : W ⟶ U) [AlgebraicGeometry.WeaklyEtale a] [AlgebraicGeometry.Flat b] (hφ : φ ≫ a = b) :
+    ∃ (ι : Type u) (O : ι → W.Opens) (U' : ι → AlgebraicGeometry.Scheme.{u}) (h : ∀ i, U' i ⟶ U),
+      (∀ i, AlgebraicGeometry.IsAffineOpen (O i)) ∧ (∀ i, AlgebraicGeometry.IsAffine (U' i)) ∧ (∀ i, AlgebraicGeometry.WeaklyEtale (h i)) ∧
+        (∀ i, (AlgebraicGeometry.Scheme.size (U' i)) ≤ (AlgebraicGeometry.Scheme.size U)) ∧
+        (∀ i, AlgebraicGeometry.IsAffine (pullback ((O i).ι ≫ φ) (h i))) ∧
+        (∀ i, AlgebraicGeometry.Surjective (pullback.fst ((O i).ι ≫ φ) (h i))) ∧
+        (∀ i, AlgebraicGeometry.Surjective (pullback.snd ((O i).ι ≫ φ) (h i))) ∧
         ∀ (V : W.Opens) (x : W), x ∈ V → ∃ i, x ∈ O i ∧ O i ≤ V := by
   have := flat_hasOfPostcompProperty_weaklyEtale.{u}
-  have hcomp : Flat (φ ≫ a) := by rw [hφ]; infer_instance
-  have hflat : Flat φ :=
-    MorphismProperty.of_postcomp (W' := @WeaklyEtale) _ φ a inferInstance hcomp
+  have hcomp : AlgebraicGeometry.Flat (φ ≫ a) := by rw [hφ]; infer_instance
+  have hflat : AlgebraicGeometry.Flat φ :=
+    MorphismProperty.of_postcomp (W' := @AlgebraicGeometry.WeaklyEtale) _ φ a inferInstance hcomp
   let ι := {p : W.affineOpens × U.affineOpens // (p.1 : W.Opens) ≤ φ ⁻¹ᵁ (p.2 : U.Opens)}
-  have key : ∀ i : ι, ∃ (U' : Scheme.{u}) (_ : IsAffine U')
-      (h' : U' ⟶ (i.val.2 : U.Opens).toScheme), WeaklyEtale h' ∧
-      IsAffine (pullback (φ.resLE _ _ i.property) h') ∧
-        Surjective (pullback.fst (φ.resLE _ _ i.property) h') ∧
-          Surjective (pullback.snd (φ.resLE _ _ i.property) h') ∧ U'.size ≤ U.size := by
+  have key : ∀ i : ι, ∃ (U' : AlgebraicGeometry.Scheme.{u}) (_ : AlgebraicGeometry.IsAffine U')
+      (h' : U' ⟶ (i.val.2 : U.Opens).toScheme), AlgebraicGeometry.WeaklyEtale h' ∧
+      AlgebraicGeometry.IsAffine (pullback (φ.resLE _ _ i.property) h') ∧
+        AlgebraicGeometry.Surjective (pullback.fst (φ.resLE _ _ i.property) h') ∧
+          AlgebraicGeometry.Surjective (pullback.snd (φ.resLE _ _ i.property) h') ∧ (AlgebraicGeometry.Scheme.size U') ≤ (AlgebraicGeometry.Scheme.size U) := by
     intro i
-    have : IsAffine (i.val.1 : W.Opens).toScheme := i.val.1.property
-    have : IsAffine (i.val.2 : U.Opens).toScheme := i.val.2.property
+    have : AlgebraicGeometry.IsAffine (i.val.1 : W.Opens).toScheme := i.val.1.property
+    have : AlgebraicGeometry.IsAffine (i.val.2 : U.Opens).toScheme := i.val.2.property
     obtain ⟨U'', hU'', h'', hwe, hpaff, -, hfst, hsnd, hsize⟩ :=
       exists_weaklyEtale_affine_surjective_pullback_and_size_le (𝟙 _) (φ.resLE _ _ i.property)
         (φ.resLE _ _ i.property) (Category.comp_id _)
@@ -134,7 +137,7 @@ theorem exists_weaklyEtale_affine_cover_of_flat {T U W : Scheme.{u}} (a : U ⟶ 
       hsize.trans (Scheme.size_le_of_isOpenImmersion (i.val.2 : U.Opens).ι)⟩
   choose U' hU' h' hwe hpaff hfst hsnd hsize using key
   have hsq : ∀ i : ι, φ.resLE _ _ i.property ≫ (i.val.2 : U.Opens).ι = (i.val.1 : W.Opens).ι ≫ φ :=
-    fun i ↦ Scheme.Hom.resLE_comp_ι _ _
+    fun i ↦ AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _
   have hpb : ∀ i : ι, IsPullback (pullback.fst (φ.resLE _ _ i.property) (h' i))
       (pullback.snd (φ.resLE _ _ i.property) (h' i)) ((i.val.1 : W.Opens).ι ≫ φ)
       (h' i ≫ (i.val.2 : U.Opens).ι) := fun i ↦ by
@@ -144,7 +147,7 @@ theorem exists_weaklyEtale_affine_cover_of_flat {T U W : Scheme.{u}} (a : U ⟶ 
       fun i ↦ i.val.1.property, hU',
     fun i ↦ by have := hwe i; infer_instance, hsize, fun i ↦ ?_, fun i ↦ ?_, fun i ↦ ?_, ?_⟩
   · have := hpaff i
-    exact IsAffine.of_isIso (hpb i).isoPullback.inv
+    exact AlgebraicGeometry.IsAffine.of_isIso (hpb i).isoPullback.inv
   · have := hfst i
     rw [← (hpb i).isoPullback_inv_fst]
     infer_instance
@@ -161,3 +164,4 @@ theorem exists_weaklyEtale_affine_cover_of_flat {T U W : Scheme.{u}} (a : U ⟶ 
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

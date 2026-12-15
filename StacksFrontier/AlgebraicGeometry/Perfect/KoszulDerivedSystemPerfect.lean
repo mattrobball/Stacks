@@ -36,9 +36,10 @@ preserved and reflected by derived sheafification on an affine scheme.
 * [Stacks Project, Tag 0657](https://stacks.math.columbia.edu/tag/0657)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -153,3 +154,4 @@ end DerivedSystem
 end Koszul
 
 end
+end Stacks

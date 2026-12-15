@@ -62,7 +62,7 @@ clause of its statement. The contradiction that the source draws from quasi-fini
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -76,7 +76,7 @@ pullback of the relative differentials to `D` makes `f'` quasi-finite at every p
 public theorem quasiFiniteAt_of_isZero_pullback_relativeDifferentials_subscheme
     {X' Y' : Scheme.{u}} (f' : X' ⟶ Y') [LocallyOfFiniteType f'] (D : X'.IdealSheafData)
     (hzero : IsZero ((Scheme.Modules.pullback D.subschemeι).obj
-      (Scheme.Hom.relativeDifferentials f')))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f')))
     (z : D.subscheme) : f'.QuasiFiniteAt (D.subschemeι.base z) :=
   Stacks.UnramifiedAlongImmersion.quasiFiniteAt_of_isZero_pullback_relativeDifferentials
     D.subschemeι f' hzero z
@@ -95,8 +95,8 @@ public theorem quasiFiniteAt_of_exceptionalCurvePair (k : Type u) [Field k]
     (hsec : ConormalSequenceSecondArrow.{u})
     {X' Y' : Scheme.{u}} (f' : X' ⟶ Y') [LocallyOfFiniteType f']
     {D : X'.IdealSheafData} {D' : Y'.IdealSheafData}
-    {e : projectiveLineProj k ≅ D.subscheme} {e' : projectiveLineProj k ≅ D'.subscheme}
-    (hE : D.IsExceptionalCurveOfFirstKind k e) (hE' : D'.IsExceptionalCurveOfFirstKind k e')
+    {e : AlgebraicGeometry.projectiveLineProj k ≅ D.subscheme} {e' : AlgebraicGeometry.projectiveLineProj k ≅ D'.subscheme}
+    (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e)) (hE' : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D' k e'))
     (g : D.subscheme ⟶ D'.subscheme) (he : e.hom ≫ g = e'.hom)
     (j : D.subscheme ⟶ Y') [IsImmersion j] (hj : g ≫ D'.subschemeι = j)
     (h : D.subschemeι ≫ f' = j)

@@ -36,13 +36,15 @@ free of rank one, which is invertibility on the small étale site of an algebrai
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Limits Cardinal Stacks.SheafOfModules.ChartFrames
+namespace Stacks
+open _root_.CategoryTheory Opposite Limits _root_.Cardinal Stacks.SheafOfModules.ChartFrames
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Local frames of finite locally free modules -/
 
@@ -76,7 +78,7 @@ variable {I : Type u} [Category.{u} I] [IsCofiltered I]
   (hSize : #I < B.cutoff.ord.cof) (hHomSize : ∀ i j : I, #(i ⟶ j) < B.cutoff.ord.cof)
   (hD : ∀ i, IsAlgebraicSpace B S hS (D.obj i))
   (hAffine : ∀ {i j : I} (f : i ⟶ j), IsAffineHom B S hS (D.map f))
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
   (hQc : ∀ i, IsQuasiCompactSpace B S hS (D.obj i))
   (hQs : ∀ i, IsAbsolutelyQuasiSeparated B S hS hZ (D.obj i))
 
@@ -127,3 +129,4 @@ theorem exists_isInvertibleModule_stage_model
   exact isFiniteLocallyFreeOfRank_of_isFrame (coversTop_of_pointsCover hW) M he 1 hn
 
 end AlgebraicGeometry.Space
+end Stacks

@@ -124,7 +124,7 @@ them collides.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits MonoidalCategory _root_.Stacks.CategoryTheory.MonoidalCategory Opposite AlgebraicGeometry
   TopologicalSpace
 
 universe u w v₁ u₁
@@ -139,7 +139,7 @@ variable {C : Type*} [Category C] [MonoidalCategory C] [Preadditive C]
 
 omit [Preadditive C] in
 /-- The multiplication of `End (𝟙_ C)` is composition in either order. -/
-theorem unitEnd_mul_eq_comp (x y : End (𝟙_ C)) : x * y = End.of (x.asHom ≫ y.asHom) :=
+theorem _root_.Stacks.CategoryTheory.MonoidalCategory.unitEnd_mul_eq_comp (x y : End (𝟙_ C)) : x * y = End.of (x.asHom ≫ y.asHom) :=
   End.ext (comp_comm_unitEnd y.asHom x.asHom)
 
 variable {F : C} {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -147,21 +147,21 @@ variable {F : C} {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-- The matrix of an endomorphism of `F` with respect to a family of points `e` and a family of
 coordinates `p`: the `(a, b)` entry is `e a ≫ f ≫ p b`, an endomorphism of the monoidal unit. -/
-def dualBasisMatrix (f : F ⟶ F) : Matrix ι ι (End (𝟙_ C)) := fun a b => End.of (e a ≫ f ≫ p b)
+def _root_.Stacks.CategoryTheory.MonoidalCategory.dualBasisMatrix (f : F ⟶ F) : Matrix ι ι (End (𝟙_ C)) := fun a b => End.of (e a ≫ f ≫ p b)
 
 omit [Preadditive C] [Fintype ι] [DecidableEq ι] in
 /-- The `(a, b)` entry of `dualBasisMatrix e p f` is `e a ≫ f ≫ p b`. -/
-lemma dualBasisMatrix_apply (f : F ⟶ F) (a b : ι) :
+lemma _root_.Stacks.CategoryTheory.MonoidalCategory.dualBasisMatrix_apply (f : F ⟶ F) (a b : ι) :
     dualBasisMatrix e p f a b = End.of (e a ≫ f ≫ p b) := rfl
 
 omit [Preadditive C] [Fintype ι] [DecidableEq ι] in
 /-- The underlying morphism of the `(a, b)` entry of `dualBasisMatrix e p f` is `e a ≫ f ≫ p b`. -/
-lemma dualBasisMatrix_apply_asHom (f : F ⟶ F) (a b : ι) :
+lemma _root_.Stacks.CategoryTheory.MonoidalCategory.dualBasisMatrix_apply_asHom (f : F ⟶ F) (a b : ι) :
     (dualBasisMatrix e p f a b).asHom = e a ≫ f ≫ p b := rfl
 
 omit [Fintype ι] in
 /-- **The matrix of the identity is the identity matrix.** -/
-theorem dualBasisMatrix_id (hp : ∀ i j, e i ≫ p j = if i = j then 𝟙 (𝟙_ C) else 0) :
+theorem _root_.Stacks.CategoryTheory.MonoidalCategory.dualBasisMatrix_id (hp : ∀ i j, e i ≫ p j = if i = j then 𝟙 (𝟙_ C) else 0) :
     dualBasisMatrix e p (𝟙 F) = 1 := by
   funext a b
   ext
@@ -173,7 +173,7 @@ theorem dualBasisMatrix_id (hp : ∀ i j, e i ≫ p j = if i = j then 𝟙 (𝟙
 
 omit [DecidableEq ι] in
 /-- **Composition goes to the matrix product, in the same order.** -/
-theorem dualBasisMatrix_comp (htot : ∑ i : ι, p i ≫ e i = 𝟙 F) (f g : F ⟶ F) :
+theorem _root_.Stacks.CategoryTheory.MonoidalCategory.dualBasisMatrix_comp (htot : ∑ i : ι, p i ≫ e i = 𝟙 F) (f g : F ⟶ F) :
     dualBasisMatrix e p (f ≫ g) = dualBasisMatrix e p f * dualBasisMatrix e p g := by
   funext a b
   ext
@@ -188,7 +188,7 @@ theorem dualBasisMatrix_comp (htot : ∑ i : ι, p i ≫ e i = 𝟙 F) (f g : F 
 
 omit [Fintype ι] [DecidableEq ι] in
 /-- The matrix of a sum is the sum of the matrices. -/
-theorem dualBasisMatrix_add (f g : F ⟶ F) :
+theorem _root_.Stacks.CategoryTheory.MonoidalCategory.dualBasisMatrix_add (f g : F ⟶ F) :
     dualBasisMatrix e p (f + g) = dualBasisMatrix e p f + dualBasisMatrix e p g := by
   funext a b
   ext
@@ -198,20 +198,20 @@ theorem dualBasisMatrix_add (f g : F ⟶ F) :
 omit [Fintype ι] [DecidableEq ι] in
 /-- The matrix of the zero endomorphism is the zero matrix. -/
 @[simp]
-theorem dualBasisMatrix_zero : dualBasisMatrix e p (0 : F ⟶ F) = 0 := by
+theorem _root_.Stacks.CategoryTheory.MonoidalCategory.dualBasisMatrix_zero : dualBasisMatrix e p (0 : F ⟶ F) = 0 := by
   funext a b
   ext
   simp [dualBasisMatrix_apply_asHom, Matrix.zero_apply, Limits.zero_comp, Limits.comp_zero]
 
 omit [Fintype ι] [DecidableEq ι] in
 /-- The matrix of a finite sum of endomorphisms is the sum of their matrices. -/
-theorem dualBasisMatrix_sum {κ : Type*} (t : Finset κ) (f : κ → (F ⟶ F)) :
+theorem _root_.Stacks.CategoryTheory.MonoidalCategory.dualBasisMatrix_sum {κ : Type*} (t : Finset κ) (f : κ → (F ⟶ F)) :
     dualBasisMatrix e p (∑ k ∈ t, f k) = ∑ k ∈ t, dualBasisMatrix e p (f k) := by
   exact map_sum (AddMonoidHom.mk' (dualBasisMatrix e p) (dualBasisMatrix_add e p)) f t
 
 omit [DecidableEq ι] in
 /-- An endomorphism of `F` is recovered from its matrix. -/
-theorem eq_sum_dualBasisMatrix (htot : ∑ i : ι, p i ≫ e i = 𝟙 F) (f : F ⟶ F) :
+theorem _root_.Stacks.CategoryTheory.MonoidalCategory.eq_sum_dualBasisMatrix (htot : ∑ i : ι, p i ≫ e i = 𝟙 F) (f : F ⟶ F) :
     f = ∑ a : ι, ∑ b : ι, p a ≫ (dualBasisMatrix e p f a b).asHom ≫ e b := by
   have h : ∀ a : ι, ∑ b : ι, p a ≫ (dualBasisMatrix e p f a b).asHom ≫ e b = p a ≫ e a ≫ f :=
     fun a => by
@@ -225,7 +225,7 @@ theorem eq_sum_dualBasisMatrix (htot : ∑ i : ι, p i ≫ e i = 𝟙 F) (f : F 
 
 omit [DecidableEq ι] in
 /-- **An endomorphism of `F` is determined by its matrix.** -/
-theorem dualBasisMatrix_injective (htot : ∑ i : ι, p i ≫ e i = 𝟙 F) :
+theorem _root_.Stacks.CategoryTheory.MonoidalCategory.dualBasisMatrix_injective (htot : ∑ i : ι, p i ≫ e i = 𝟙 F) :
     Function.Injective (dualBasisMatrix e p) := fun f g h => by
   rw [eq_sum_dualBasisMatrix e p htot f, eq_sum_dualBasisMatrix e p htot g, h]
 
@@ -238,10 +238,10 @@ namespace CategoryTheory.MonoidalClosed
 variable {C : Type*} [Category C] [MonoidalCategory C] [MonoidalClosed C]
 
 /-- **A point of the internal hom, evaluated at a point of the source.** -/
-theorem curry'_comp_ihomCoord {F Y : C} (e : 𝟙_ C ⟶ F) (f : F ⟶ Y) :
-    curry' f ≫ ihomCoord e Y = e ≫ f := by
+theorem _root_.Stacks.CategoryTheory.MonoidalClosed.curry'_comp_ihomCoord {F Y : C} (e : 𝟙_ C ⟶ F) (f : F ⟶ Y) :
+    curry' f ≫ Stacks.CategoryTheory.MonoidalClosed.ihomCoord e Y = e ≫ f := by
   refine (cancel_epi (λ_ (𝟙_ C)).hom).mp ?_
-  rw [← leftUnitor_naturality_assoc, leftUnitor_comp_ihomCoord, whisker_exchange_assoc,
+  rw [← leftUnitor_naturality_assoc, Stacks.CategoryTheory.MonoidalClosed.leftUnitor_comp_ihomCoord, whisker_exchange_assoc,
     whiskerLeft_curry'_ihom_ev_app, rightUnitor_naturality_assoc, unitors_equal]
 
 section Preadditive
@@ -249,21 +249,21 @@ section Preadditive
 variable [Preadditive C] [MonoidalPreadditive C]
 
 /-- The inverse of `CategoryTheory.MonoidalClosed.ihomIsoOfDualBasis`, unfolded. -/
-lemma ihomIsoOfDualBasis_inv {F Q : C} {ι : Type*} [Fintype ι] [DecidableEq ι]
+lemma _root_.Stacks.CategoryTheory.MonoidalClosed.ihomIsoOfDualBasis_inv {F Q : C} {ι : Type*} [Fintype ι] [DecidableEq ι]
     (e : ι → (𝟙_ C ⟶ F)) (p : ι → (F ⟶ 𝟙_ C)) (htot : ∑ i, p i ≫ e i = 𝟙 F)
     (hp : ∀ i j, e i ≫ p j = if i = j then 𝟙 (𝟙_ C) else 0)
     (d : ι × ι → (𝟙_ C ⟶ Q)) (row : ι → (F ⟶ Q)) (hrow : ∀ i j, e j ≫ row i = d (i, j))
     (hF : ∀ {N : C} {u v : F ⟶ N}, (∀ i, e i ≫ u = e i ≫ v) → u = v)
     (hQ : ∀ {N : C} {u v : Q ⟶ N}, (∀ k, d k ≫ u = d k ≫ v) → u = v)
     (hom : Q ⟶ (ihom F).obj F)
-    (hhom : ∀ i j, d (i, j) ≫ hom = e j ≫ ihomIncl (p i) F) :
-    (ihomIsoOfDualBasis e p htot hp d row hrow hF hQ hom hhom).inv =
-      ∑ i : ι, ihomCoord (e i) F ≫ row i :=
+    (hhom : ∀ i j, d (i, j) ≫ hom = e j ≫ Stacks.CategoryTheory.MonoidalClosed.ihomIncl (p i) F) :
+    (Stacks.CategoryTheory.MonoidalClosed.ihomIsoOfDualBasis e p htot hp d row hrow hF hQ hom hhom).inv =
+      ∑ i : ι, Stacks.CategoryTheory.MonoidalClosed.ihomCoord (e i) F ≫ row i :=
   rfl
 
 /-- **The coordinates of a point of the internal endomorphism object, read through
 `CategoryTheory.MonoidalClosed.ihomIsoOfDualBasis`, are the matrix entries.** -/
-theorem curry'_comp_ihomIsoOfDualBasis_inv_comp {F Q : C} {ι : Type*} [Fintype ι]
+theorem _root_.Stacks.CategoryTheory.MonoidalClosed.curry'_comp_ihomIsoOfDualBasis_inv_comp {F Q : C} {ι : Type*} [Fintype ι]
     [DecidableEq ι]
     (e : ι → (𝟙_ C ⟶ F)) (p : ι → (F ⟶ 𝟙_ C)) (htot : ∑ i, p i ≫ e i = 𝟙 F)
     (hp : ∀ i j, e i ≫ p j = if i = j then 𝟙 (𝟙_ C) else 0)
@@ -271,39 +271,39 @@ theorem curry'_comp_ihomIsoOfDualBasis_inv_comp {F Q : C} {ι : Type*} [Fintype 
     (hF : ∀ {N : C} {u v : F ⟶ N}, (∀ i, e i ≫ u = e i ≫ v) → u = v)
     (hQ : ∀ {N : C} {u v : Q ⟶ N}, (∀ k, d k ≫ u = d k ≫ v) → u = v)
     (hom : Q ⟶ (ihom F).obj F)
-    (hhom : ∀ i j, d (i, j) ≫ hom = e j ≫ ihomIncl (p i) F)
+    (hhom : ∀ i j, d (i, j) ≫ hom = e j ≫ Stacks.CategoryTheory.MonoidalClosed.ihomIncl (p i) F)
     (q : ι × ι → (Q ⟶ 𝟙_ C))
     (hrowq : ∀ i a b, row i ≫ q (a, b) = if i = a then p b else 0)
     (f : F ⟶ F) (a b : ι) :
-    curry' f ≫ (ihomIsoOfDualBasis e p htot hp d row hrow hF hQ hom hhom).inv ≫ q (a, b)
+    curry' f ≫ (Stacks.CategoryTheory.MonoidalClosed.ihomIsoOfDualBasis e p htot hp d row hrow hF hQ hom hhom).inv ≫ q (a, b)
       = e a ≫ f ≫ p b := by
-  have key : ∀ i : ι, curry' f ≫ (ihomCoord (e i) F ≫ row i) ≫ q (a, b)
+  have key : ∀ i : ι, curry' f ≫ (Stacks.CategoryTheory.MonoidalClosed.ihomCoord (e i) F ≫ row i) ≫ q (a, b)
       = if i = a then e a ≫ f ≫ p b else 0 := by
     intro i
-    calc curry' f ≫ (ihomCoord (e i) F ≫ row i) ≫ q (a, b)
-        = (curry' f ≫ ihomCoord (e i) F) ≫ (row i ≫ q (a, b)) := by
+    calc curry' f ≫ (Stacks.CategoryTheory.MonoidalClosed.ihomCoord (e i) F ≫ row i) ≫ q (a, b)
+        = (curry' f ≫ Stacks.CategoryTheory.MonoidalClosed.ihomCoord (e i) F) ≫ (row i ≫ q (a, b)) := by
           simp only [Category.assoc]
-      _ = (e i ≫ f) ≫ (if i = a then p b else 0) := by rw [curry'_comp_ihomCoord, hrowq]
+      _ = (e i ≫ f) ≫ (if i = a then p b else 0) := by rw [Stacks.CategoryTheory.MonoidalClosed.curry'_comp_ihomCoord, hrowq]
       _ = if i = a then e a ≫ f ≫ p b else 0 := by
           rcases eq_or_ne i a with rfl | h
           · rw [ite_eq_left rfl, ite_eq_left rfl, Category.assoc]
           · rw [ite_eq_right h, ite_eq_right h, Limits.comp_zero]
-  rw [ihomIsoOfDualBasis_inv, Preadditive.sum_comp, Preadditive.comp_sum,
+  rw [Stacks.CategoryTheory.MonoidalClosed.ihomIsoOfDualBasis_inv, Preadditive.sum_comp, Preadditive.comp_sum,
     Finset.sum_congr rfl fun i (_ : i ∈ Finset.univ) => key i,
     Finset.sum_ite_eq' Finset.univ a fun _ => e a ≫ f ≫ p b,
     ite_eq_left (Finset.mem_univ a)]
 
 /-- The map induced on endomorphisms by a morphism of internal endomorphism monoids kills
 zero. -/
-theorem pointMap_zero {X Y : C} (θ : internalEnd X ⟶ internalEnd Y) :
-    pointMap θ (0 : X ⟶ X) = 0 := by
-  exact map_zero (AddMonoidHom.mk' (pointMap θ) (pointMap_add θ))
+theorem _root_.Stacks.CategoryTheory.MonoidalClosed.pointMap_zero {X Y : C} (θ : Stacks.CategoryTheory.MonoidalClosed.internalEnd X ⟶ Stacks.CategoryTheory.MonoidalClosed.internalEnd Y) :
+    Stacks.CategoryTheory.MonoidalClosed.pointMap θ (0 : X ⟶ X) = 0 := by
+  exact map_zero (AddMonoidHom.mk' (Stacks.CategoryTheory.MonoidalClosed.pointMap θ) (Stacks.CategoryTheory.MonoidalClosed.pointMap_add θ))
 
 /-- The map induced on endomorphisms by a morphism of internal endomorphism monoids commutes
 with finite sums. -/
-theorem pointMap_sum {X Y : C} (θ : internalEnd X ⟶ internalEnd Y) {κ : Type*} (t : Finset κ)
-    (f : κ → (X ⟶ X)) : pointMap θ (∑ k ∈ t, f k) = ∑ k ∈ t, pointMap θ (f k) := by
-  exact map_sum (AddMonoidHom.mk' (pointMap θ) (pointMap_add θ)) f t
+theorem _root_.Stacks.CategoryTheory.MonoidalClosed.pointMap_sum {X Y : C} (θ : Stacks.CategoryTheory.MonoidalClosed.internalEnd X ⟶ Stacks.CategoryTheory.MonoidalClosed.internalEnd Y) {κ : Type*} (t : Finset κ)
+    (f : κ → (X ⟶ X)) : Stacks.CategoryTheory.MonoidalClosed.pointMap θ (∑ k ∈ t, f k) = ∑ k ∈ t, Stacks.CategoryTheory.MonoidalClosed.pointMap θ (f k) := by
+  exact map_sum (AddMonoidHom.mk' (Stacks.CategoryTheory.MonoidalClosed.pointMap θ) (Stacks.CategoryTheory.MonoidalClosed.pointMap_add θ)) f t
 
 end Preadditive
 
@@ -392,13 +392,13 @@ variable {C : Type*} [Category C] [Preadditive C] {A P Q : C} (ψ : P ≅ Q)
 omit [Preadditive C] [Fintype κ] in
 /-- Transporting `d k : A ⟶ P` and `q l : P ⟶ A` along an isomorphism `ψ : P ≅ Q` does not change
 their composite: `(d k ≫ ψ.hom) ≫ ψ.inv ≫ q l = d k ≫ q l`. -/
-lemma conj_inj_comp_conj_proj (k l : κ) :
+lemma _root_.Stacks.CategoryTheory.conj_inj_comp_conj_proj (k l : κ) :
     (d k ≫ ψ.hom) ≫ ψ.inv ≫ q l = d k ≫ q l := by
   rw [Category.assoc, Iso.hom_inv_id_assoc]
 
 /-- If `∑ k, q k ≫ d k = 𝟙 P`, then the maps transported along an isomorphism `ψ : P ≅ Q` satisfy
 `∑ k, (ψ.inv ≫ q k) ≫ (d k ≫ ψ.hom) = 𝟙 Q`. -/
-lemma sum_conj_proj_comp_conj_inj (htot : ∑ k : κ, q k ≫ d k = 𝟙 P) :
+lemma _root_.Stacks.CategoryTheory.sum_conj_proj_comp_conj_inj (htot : ∑ k : κ, q k ≫ d k = 𝟙 P) :
     ∑ k : κ, (ψ.inv ≫ q k) ≫ (d k ≫ ψ.hom) = 𝟙 Q := by
   have h : ∀ k : κ, (ψ.inv ≫ q k) ≫ (d k ≫ ψ.hom) = ψ.inv ≫ (q k ≫ d k) ≫ ψ.hom :=
     fun k => by simp only [Category.assoc]
@@ -641,7 +641,7 @@ def matIncl (k : I × I) :
 `k = l` and zero otherwise. -/
 theorem matIncl_comp_matCoord (k l : I × I) :
     matIncl (S := S) k ≫ matCoord l = if k = l then 𝟙 (𝟙_ (ModuleSheaf S)) else 0 :=
-  (conj_inj_comp_conj_proj _ (fun k : I × I => freeInj (S := S) k)
+  (CategoryTheory.conj_inj_comp_conj_proj _ (fun k : I × I => freeInj (S := S) k)
     (fun k : I × I => freeProj k) k l).trans (freeInj_comp_freeProj k l)
 
 /-- The coordinates and the matrix units decompose the identity:
@@ -649,7 +649,7 @@ theorem matIncl_comp_matCoord (k l : I × I) :
 theorem sum_matCoord_comp_matIncl :
     ∑ k : I × I, matCoord (S := S) k ≫ matIncl k =
       𝟙 ((endAlgebra (freeModule S I)).X) :=
-  sum_conj_proj_comp_conj_inj _ (fun k : I × I => freeInj (S := S) k)
+  CategoryTheory.sum_conj_proj_comp_conj_inj _ (fun k : I × I => freeInj (S := S) k)
     (fun k : I × I => freeProj k) sum_freeProj_comp_freeInj
 
 omit [Fintype I] in
@@ -677,7 +677,7 @@ theorem freeMap_comp_freeProj (i a b : I) :
 corresponding endomorphism.** -/
 theorem curry'_comp_matCoord (f : freeModule S I ⟶ freeModule S I) (a b : I) :
     MonoidalClosed.curry' f ≫ matCoord (S := S) (a, b) = (freeDualMatrix f a b).asHom :=
-  MonoidalClosed.curry'_comp_ihomIsoOfDualBasis_inv_comp
+  CategoryTheory.MonoidalClosed.curry'_comp_ihomIsoOfDualBasis_inv_comp
     (fun i => freeInj (S := S) i) (fun j => freeProj j) sum_freeProj_comp_freeInj
     freeInj_comp_freeProj (fun k => freeInj (S := S) k)
     (fun i => SheafOfModules.freeMap (R := Tensor.ringSheaf S.sheaf) (fun j => (i, j)))
@@ -699,16 +699,16 @@ theorem freeDualMatrix_sum {κ : Type*} (t : Finset κ)
 of `Mat_I(𝒪_S)` under a morphism of sheaves of algebras. -/
 def pointMatrix (ϑ : endAlgebra (freeModule S I) ⟶ endAlgebra (freeModule S I)) (k : I × I) :
     Matrix I I (R₀ S) :=
-  freeDualMatrix (MonoidalClosed.pointMap ϑ (MonoidalClosed.uncurry' (matIncl (S := S) k)))
+  freeDualMatrix (CategoryTheory.MonoidalClosed.pointMap ϑ (MonoidalClosed.uncurry' (matIncl (S := S) k)))
 
 /-- **A morphism of sheaves of algebras is seen on the matrix units through its action on
 endomorphisms.** -/
 theorem matIncl_comp_comp_matCoord
     (ϑ : endAlgebra (freeModule S I) ⟶ endAlgebra (freeModule S I)) (k : I × I) (a b : I) :
     matIncl (S := S) k ≫ ϑ.hom ≫ matCoord (a, b) = (pointMatrix ϑ k a b).asHom :=
-  have h0 : MonoidalClosed.curry' (MonoidalClosed.pointMap ϑ
+  have h0 : MonoidalClosed.curry' (CategoryTheory.MonoidalClosed.pointMap ϑ
         (MonoidalClosed.uncurry' (matIncl (S := S) k))) = matIncl (S := S) k ≫ ϑ.hom :=
-    (MonoidalClosed.curry'_pointMap ϑ _).trans
+    (CategoryTheory.MonoidalClosed.curry'_pointMap ϑ _).trans
       (congrArg (fun z => z ≫ ϑ.hom) (MonoidalClosed.curry'_uncurry' (matIncl (S := S) k)))
   (((curry'_comp_matCoord _ a b).symm.trans
     (congrArg (fun z => z ≫ matCoord (S := S) (a, b)) h0)).trans (Category.assoc _ _ _)).symm
@@ -755,25 +755,25 @@ theorem pointMatrix_mul (ϑ : endAlgebra (freeModule S I) ⟶ endAlgebra (freeMo
     (a b c e : I) :
     pointMatrix ϑ (a, b) * pointMatrix ϑ (c, e) = if b = c then pointMatrix ϑ (a, e) else 0 := by
   have hcomp : pointMatrix ϑ (a, b) * pointMatrix ϑ (c, e)
-      = freeDualMatrix (MonoidalClosed.pointMap ϑ
+      = freeDualMatrix (CategoryTheory.MonoidalClosed.pointMap ϑ
           (MonoidalClosed.uncurry' (matIncl (S := S) (a, b)) ≫
             MonoidalClosed.uncurry' (matIncl (S := S) (c, e)))) :=
     (freeDualMatrix_comp _ _).symm.trans
-      (congrArg freeDualMatrix (MonoidalClosed.pointMap_comp ϑ _ _).symm)
+      (congrArg freeDualMatrix (CategoryTheory.MonoidalClosed.pointMap_comp ϑ _ _).symm)
   rw [hcomp, uncurry'_matIncl_comp]
   rcases eq_or_ne b c with rfl | h
   · rw [ite_eq_left rfl, ite_eq_left rfl]; rfl
-  · rw [ite_eq_right h, ite_eq_right h, MonoidalClosed.pointMap_zero, freeDualMatrix_zero]
+  · rw [ite_eq_right h, ite_eq_right h, CategoryTheory.MonoidalClosed.pointMap_zero, freeDualMatrix_zero]
 
 /-- **The images of the diagonal matrix units add up to the identity matrix.** -/
 theorem sum_pointMatrix (ϑ : endAlgebra (freeModule S I) ⟶ endAlgebra (freeModule S I)) :
     ∑ a : I, pointMatrix ϑ (a, a) = 1 := by
   have h : ∑ a : I, pointMatrix ϑ (a, a)
-      = freeDualMatrix (MonoidalClosed.pointMap ϑ
+      = freeDualMatrix (CategoryTheory.MonoidalClosed.pointMap ϑ
           (∑ a : I, MonoidalClosed.uncurry' (matIncl (S := S) (a, a)))) :=
     (freeDualMatrix_sum _ _).symm.trans
-      (congrArg freeDualMatrix (MonoidalClosed.pointMap_sum ϑ Finset.univ _).symm)
-  rw [h, sum_uncurry'_matIncl, MonoidalClosed.pointMap_id, freeDualMatrix_id]
+      (congrArg freeDualMatrix (CategoryTheory.MonoidalClosed.pointMap_sum ϑ Finset.univ _).symm)
+  rw [h, sum_uncurry'_matIncl, CategoryTheory.MonoidalClosed.pointMap_id, freeDualMatrix_id]
 
 /-! ### Reading an automorphism of the matrix algebra sheaf on sections -/
 

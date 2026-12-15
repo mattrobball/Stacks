@@ -46,7 +46,7 @@ open AlgebraicGeometry
 
 @[expose] public section
 
-open CategoryTheory DifferentialGraded
+open CategoryTheory _root_.Stacks.DifferentialGraded
 
 open scoped DirectSum TensorProduct
 
@@ -54,45 +54,45 @@ universe u v w t
 
 namespace ExternallyGradedAlgebra
 
-variable {F : Type v} [Field F] (A : ExternallyGradedAlgebra.{v, w} F) (d : ℕ)
+variable {F : Type v} [Field F] (A : Stacks.ExternallyGradedAlgebra.{v, w} F) (d : ℕ)
   (integration : A.piece (2 * (d : ℤ)) →ₗ[F] F)
 
 /-- A functional `∫` on the piece of degree `2d`, extended by zero to the piece of degree `n`:
 it is `∫` on the piece of degree `2d` and zero on every other piece. -/
-noncomputable def traceExtension (n : ℤ) : A.piece n →ₗ[F] F :=
+noncomputable def _root_.Stacks.ExternallyGradedAlgebra.traceExtension (n : ℤ) : A.piece n →ₗ[F] F :=
   integration ∘ₗ DirectSum.component F ℤ A.piece (2 * (d : ℤ)) ∘ₗ DirectSum.lof F ℤ A.piece n
 
 /-- On a piece of degree `n = 2d`, the extended trace is `∫` applied to the class transported to
 the piece of degree `2d`. -/
-theorem traceExtension_of_eq {n : ℤ} (h : n = 2 * (d : ℤ)) (a : A.piece n) :
+theorem _root_.Stacks.ExternallyGradedAlgebra.traceExtension_of_eq {n : ℤ} (h : n = 2 * (d : ℤ)) (a : A.piece n) :
     A.traceExtension d integration n a =
-      integration (ExternallyGraded.degreeCast (R := F) (X := A.piece) h a) := by
+      integration (Stacks.ExternallyGraded.degreeCast (R := F) (X := A.piece) h a) := by
   subst h
-  simp [traceExtension, ExternallyGraded.degreeCast]
+  simp [Stacks.ExternallyGradedAlgebra.traceExtension, Stacks.ExternallyGraded.degreeCast]
 
 /-- On the piece of degree `2d`, the extended trace is `∫`. -/
 @[simp]
-theorem traceExtension_self (a : A.piece (2 * (d : ℤ))) :
+theorem _root_.Stacks.ExternallyGradedAlgebra.traceExtension_self (a : A.piece (2 * (d : ℤ))) :
     A.traceExtension d integration (2 * (d : ℤ)) a = integration a := by
-  simp [traceExtension]
+  simp [Stacks.ExternallyGradedAlgebra.traceExtension]
 
 /-- On a piece of degree `n ≠ 2d`, the extended trace is zero. -/
-theorem traceExtension_of_ne {n : ℤ} (h : n ≠ 2 * (d : ℤ)) (a : A.piece n) :
+theorem _root_.Stacks.ExternallyGradedAlgebra.traceExtension_of_ne {n : ℤ} (h : n ≠ 2 * (d : ℤ)) (a : A.piece n) :
     A.traceExtension d integration n a = 0 := by
-  simp [traceExtension, DirectSum.component.of, h]
+  simp [Stacks.ExternallyGradedAlgebra.traceExtension, DirectSum.component.of, h]
 
 /-- The extended trace takes heterogeneously equal classes of equal degrees to the same value. -/
-theorem traceExtension_congr {n n' : ℤ} (h : n = n') {a : A.piece n} {a' : A.piece n'}
+theorem _root_.Stacks.ExternallyGradedAlgebra.traceExtension_congr {n n' : ℤ} (h : n = n') {a : A.piece n} {a' : A.piece n'}
     (ha : a ≍ a') :
     A.traceExtension d integration n a = A.traceExtension d integration n' a' := by
   subst h
   rw [eq_of_heq ha]
 
 /-- The trace pairing in complementary degrees is the extended trace of the cup product. -/
-theorem tracePairing_eq_traceExtension (i : ℤ) (a : A.piece i) (b : A.piece (2 * (d : ℤ) - i)) :
+theorem _root_.Stacks.ExternallyGradedAlgebra.tracePairing_eq_traceExtension (i : ℤ) (a : A.piece i) (b : A.piece (2 * (d : ℤ) - i)) :
     A.tracePairing d integration i a b =
       A.traceExtension d integration (i + (2 * (d : ℤ) - i)) (A.mul i (2 * (d : ℤ) - i) a b) := by
-  rw [traceExtension_of_eq A d integration (by omega)]
+  rw [Stacks.ExternallyGradedAlgebra.traceExtension_of_eq A d integration (by omega)]
   rfl
 
 end ExternallyGradedAlgebra

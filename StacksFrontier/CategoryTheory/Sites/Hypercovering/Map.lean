@@ -109,7 +109,7 @@ variable {C : Type u₁} [Category.{v₁} C]
 
 /-- A limit pullback cone stays a limit pullback cone when one leg of the cospan is replaced by
 an equal morphism. -/
-def isLimitPullbackConeMkOfEq {X Y Z : C} {a a' : X ⟶ Z} {b : Y ⟶ Z} (e : a = a')
+def _root_.Stacks.CategoryTheory.Limits.isLimitPullbackConeMkOfEq {X Y Z : C} {a a' : X ⟶ Z} {b : Y ⟶ Z} (e : a = a')
     (c : PullbackCone a b) (hc : IsLimit c) :
     IsLimit (PullbackCone.mk c.fst c.snd
       (show c.fst ≫ a' = c.snd ≫ b by rw [← e]; exact c.condition) : PullbackCone a' b) := by
@@ -126,7 +126,7 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 /-- A functor preserving connected limits of a given shape induces a functor of slice categories
 preserving limits of that shape, because the forgetful functor of a slice category creates
 connected limits. -/
-theorem preservesLimitsOfShapePostOfIsConnected (J : Type*) [Category J] [IsConnected J]
+theorem _root_.Stacks.CategoryTheory.Over.preservesLimitsOfShapePostOfIsConnected (J : Type*) [Category J] [IsConnected J]
     [PreservesLimitsOfShape J u] : PreservesLimitsOfShape J (Over.post u (X := Y)) where
   preservesLimit {K} := by
     have : PreservesLimit K (Over.post u (X := Y) ⋙ Over.forget (u.obj Y)) := by
@@ -136,7 +136,7 @@ theorem preservesLimitsOfShapePostOfIsConnected (J : Type*) [Category J] [IsConn
 
 /-- The induced functor of slice categories preserves the terminal object: the terminal object of
 `D/Y` is `𝟙 Y`, and it is sent to `u (𝟙 Y) = 𝟙 (u Y)`. -/
-theorem preservesLimitsOfShapePEmptyPost :
+theorem _root_.Stacks.CategoryTheory.Over.preservesLimitsOfShapePEmptyPost :
     PreservesLimitsOfShape (Discrete.{0} PEmpty) (Over.post u (X := Y)) := by
   have hT : IsTerminal ((Over.post u (X := Y)).obj (⊤_ (Over Y))) := by
     have hid : IsTerminal (Over.mk (u.map (𝟙 Y))) := by
@@ -150,17 +150,17 @@ theorem preservesLimitsOfShapePEmptyPost :
 
 /-- **The slice half of Tag 0DAZ's hypothesis.** A functor preserving fibre products induces a
 functor of slice categories preserving all finite limits. -/
-theorem preservesFiniteLimitsPost [HasPullbacks D] [PreservesLimitsOfShape WalkingCospan u] :
+theorem _root_.Stacks.CategoryTheory.Over.preservesFiniteLimitsPost [HasPullbacks D] [PreservesLimitsOfShape WalkingCospan u] :
     PreservesFiniteLimits (Over.post u (X := Y)) := by
-  have := preservesLimitsOfShapePEmptyPost u Y
-  have := preservesLimitsOfShapePostOfIsConnected u Y WalkingCospan
+  have := Stacks.CategoryTheory.Over.preservesLimitsOfShapePEmptyPost u Y
+  have := Stacks.CategoryTheory.Over.preservesLimitsOfShapePostOfIsConnected u Y WalkingCospan
   exact preservesFiniteLimits_of_preservesTerminal_and_pullbacks _
 
 end CategoryTheory.Over
 
 namespace Stacks.CategoryTheory.Hypercovering
 
-open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.CategoryTheory _root_.Stacks.CategoryTheory _root_.CategoryTheory.Limits
 
 section FormalCoproduct
 
@@ -192,7 +192,7 @@ def pullbackConeMapFormalCoproduct (i : Function.Pullback f.f g.f) :
 preserves the componentwise pullbacks. -/
 noncomputable def isLimitPullbackConeMapFormalCoproduct (i : Function.Pullback f.f g.f) :
     IsLimit (pullbackConeMapFormalCoproduct F f g pb i) := by
-  refine isLimitPullbackConeMkOfEq
+  refine Limits.isLimitPullbackConeMkOfEq
     (a := F.map (f.φ i.val.1 ≫ eqToHom (congrArg Z.obj i.property))) ?_ ((pb i).map F)
     ((PullbackCone.isLimitMapConeEquiv (pb i) F).toFun (isLimitOfPreserves F (hpb i)))
   rw [F.map_comp, eqToHom_map]
@@ -271,7 +271,7 @@ end FormalCoproduct
 
 section Coskeleton
 
-open SimplicialObject
+open _root_.SimplicialObject _root_.CategoryTheory.SimplicialObject
 
 /-- The shape `(Δ/⦋m⦌)_{≤n} = StructuredArrow Y (Δ_{≤n} ⊆ Δ)ᵒᵖ` has finitely many objects: an
 object is a `n`-truncated simplex together with a morphism to it. -/
@@ -414,7 +414,7 @@ end Coskeleton
 
 section CoskeletonOfKanExtensions
 
-open SimplicialObject
+open _root_.SimplicialObject _root_.CategoryTheory.SimplicialObject
 
 variable {B : Type u₁} [Category.{v₁} B] {E : Type u₂} [Category.{v₂} E]
 

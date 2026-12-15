@@ -71,7 +71,7 @@ namespace Stacks.SheafOfModules
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable {Y : RingedSite.{u, v, max u v}}
+variable {Y : AlgebraicGeometry.RingedSite.{u, v, max u v}}
   [HasSheafify Y.J AddCommGrpCat.{max u v}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 
@@ -111,7 +111,7 @@ many of them are nonzero, so the complex is bounded above; Stacks 06YQ concludes
 This is the statement on the slice `C/V`; the one on the site itself is
 `AlgebraicGeometry.RingedSite.kFlat_of_isStrictlyPerfect`, which is phrased with the
 predicate `Stacks.SheafOfModules.IsKFlat` rather than `Stacks.SheafOfModules.KFlat`. -/
-theorem kFlat_over_of_isStrictlyPerfect (X : RingedSite.{u, v, max u v})
+theorem kFlat_over_of_isStrictlyPerfect (X : AlgebraicGeometry.RingedSite.{u, v, max u v})
     [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{max u v}]
     [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{max u v}]
     (V : X.C)

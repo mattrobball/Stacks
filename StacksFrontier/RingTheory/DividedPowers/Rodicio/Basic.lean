@@ -46,6 +46,7 @@ meantime.
 * [Stacks Project, Tag 09PV](https://stacks.math.columbia.edu/tag/09PV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace StacksDraft.Rodicio
@@ -211,3 +212,4 @@ public theorem injective_mapQ_maximalIdeal_of_gulliksenObstruction
 end StacksDraft.Rodicio
 
 end
+end Stacks

@@ -108,22 +108,24 @@ the inclusion `AlgebraicGeometry.Space.chartOpens` of the Zariski opens of a cha
 * [Stacks Project, Tag 0EM8](https://stacks.math.columbia.edu/tag/0EM8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
 section General
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (e : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (X.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (X.obj ⋙ typeToCat)).p)
 
 /-- **The statement about objects the source's proof of Stacks 0GQD reduces to.**  For an étale
 chart `W` of the algebraic space `X` and a Zariski open `V` of the scheme below the chart object
@@ -177,7 +179,7 @@ through has the same size cutoff, so the change of bounded category is the ident
 theorem chartLocalInclusion_obj_opensObj (W : SmallEtale B S hS X.obj)
     (V : (FibredSite.baseScheme' B S hS p (restrictionChartObject B S hS X p e W)).Opens) :
     (chartLocalInclusion B S hS X p e W).obj
-        (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B) _ _ V) =
+        (AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B) _ _ V) =
       (BigFppfOver.opensToBig B
         (FibredSite.baseScheme' B S hS p (restrictionChartObject B S hS X p e W))
         (FibredSite.contains_baseScheme' B S hS p
@@ -205,11 +207,11 @@ object to that object; its unit isomorphism moves the slice object to the value 
 there, and `CategoryTheory.Over.forget` reads the isomorphism in `𝒳`. -/
 theorem chartSliceOpensAreCharts : ChartSliceOpensAreCharts B S hS X p hp e := by
   intro W V
-  let T : _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
+  let T : AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
       (p.obj (restrictionChartObject B S hS X p e W)).left.obj
       (Stack.contains_base B (associatedBigEtaleSite B) rfl S hS p
         (restrictionChartObject B S hS X p e W)) :=
-    _root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B) _ _ V
+    AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B) _ _ V
   refine ⟨((chartLocalSiteEquivalence B S hS X p e W).functor.obj T).left, ⟨?_⟩⟩
   let E := FibredSite.localizationEquivalence' B S hS p hp (restrictionChartObject B S hS X p e W)
   have hkey : E.functor.obj ((chartLocalSliceFunctor B S hS X p e W).obj T) =
@@ -271,12 +273,12 @@ end General
 
 section SmallFibred
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (e : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (X.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (X.obj ⋙ typeToCat)).p)
 
 include hp in
 /-- **Stacks 0GQD's glueing input, unconditionally**, for `𝒳 : Type (u + 1)` with
@@ -330,3 +332,4 @@ end SmallFibred
 end AlgebraicGeometry.Space
 
 end
+end Stacks

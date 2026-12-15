@@ -31,48 +31,50 @@ epimorphism (`DerivedCategory.Plus.epi_truncationConnecting_app`).
   cohomology in degrees `0` and `1` whose image has vanishing `H²`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-  CategoryTheory.Triangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+  _root_.CategoryTheory.Triangulated
 
 universe v v' u u' w w'
 
 namespace DerivedCategory.Plus
+open scoped _root_.DerivedCategory _root_.DerivedCategory.Plus
 
 variable {A : Type u} {B : Type u'} [Category.{v} A] [Category.{v'} B] [Abelian A] [Abelian B]
   [HasDerivedCategory.{w} A] [HasDerivedCategory.{w'} B]
-  (Φ : Plus A ⥤ Plus B) [Φ.CommShift ℤ] [Φ.IsTriangulated]
+  (Φ : DerivedCategory.Plus A ⥤ DerivedCategory.Plus B) [Φ.CommShift ℤ] [Φ.IsTriangulated]
 
 /-- The connecting map `H¹(Φ(τ^{≥1} τ^{<2} X)) ⟶ H²(Φ(τ^{<1} τ^{<2} X))` of the truncation
 triangle of `τ^{<2} X` carried by `Φ`, as a natural transformation. -/
 def truncationTriangleδ :
-    TStructure.t.truncGELT 1 2 ⋙ Φ ⋙ homologyFunctor B 1 ⟶
-      TStructure.t.truncLT 2 ⋙ TStructure.t.truncLT 1 ⋙ Φ ⋙ homologyFunctor B 2 where
-  app X := (homologyFunctor B 0).homologySequenceδ
-    (Φ.mapTriangle.obj ((TStructure.t.triangleLTGE 1).obj ((TStructure.t.truncLT 2).obj X)))
+    DerivedCategory.Plus.TStructure.t.truncGELT 1 2 ⋙ Φ ⋙ DerivedCategory.Plus.homologyFunctor B 1 ⟶
+      DerivedCategory.Plus.TStructure.t.truncLT 2 ⋙ DerivedCategory.Plus.TStructure.t.truncLT 1 ⋙ Φ ⋙ DerivedCategory.Plus.homologyFunctor B 2 where
+  app X := (DerivedCategory.Plus.homologyFunctor B 0).homologySequenceδ
+    (Φ.mapTriangle.obj ((DerivedCategory.Plus.TStructure.t.triangleLTGE 1).obj ((DerivedCategory.Plus.TStructure.t.truncLT 2).obj X)))
     1 2 rfl
-  naturality _ _ f := (homologyFunctor B 0).homologySequenceδ_naturality
-    (Φ.mapTriangle.map ((TStructure.t.triangleLTGE 1).map ((TStructure.t.truncLT 2).map f)))
+  naturality _ _ f := (DerivedCategory.Plus.homologyFunctor B 0).homologySequenceδ_naturality
+    (Φ.mapTriangle.map ((DerivedCategory.Plus.TStructure.t.triangleLTGE 1).map ((DerivedCategory.Plus.TStructure.t.truncLT 2).map f)))
     1 2 rfl
 
 /-- The identification `H⁰(Φ(H¹(X)[0])) ≅ H¹(Φ(τ^{≥1} τ^{<2} X))`, natural in `X`. -/
 def truncationConnectingSourceIso :
-    homologyFunctor A 1 ⋙ singleFunctor A 0 ⋙ Φ ⋙ homologyFunctor B 0 ≅
-      TStructure.t.truncGELT 1 2 ⋙ Φ ⋙ homologyFunctor B 1 :=
+    DerivedCategory.Plus.homologyFunctor A 1 ⋙ DerivedCategory.Plus.singleFunctor A 0 ⋙ Φ ⋙ DerivedCategory.Plus.homologyFunctor B 0 ≅
+      DerivedCategory.Plus.TStructure.t.truncGELT 1 2 ⋙ Φ ⋙ DerivedCategory.Plus.homologyFunctor B 1 :=
   (Functor.associator _ _ _).symm ≪≫
-    Functor.isoWhiskerLeft (homologyFunctor A 1)
+    Functor.isoWhiskerLeft (DerivedCategory.Plus.homologyFunctor A 1)
       (singleFunctorCompHomologyFunctorShiftIsoOfEq Φ 0 1 1 (by omega)).symm ≪≫
     (Functor.associator _ _ _) ≪≫
     Functor.isoWhiskerRight (truncGELTIsoHomologyFunctorCompSingleFunctor 1).symm
-      (Φ ⋙ homologyFunctor B 1)
+      (Φ ⋙ DerivedCategory.Plus.homologyFunctor B 1)
 
 /-- The map `τ^{<1} τ^{<2} X ⟶ τ^{<1} X ⟶ τ^{≥0} τ^{<1} X ≅ H⁰(X)[0]`, natural in `X`. -/
 def truncationConnectingTargetMap :
-    TStructure.t.truncLT 2 ⋙ TStructure.t.truncLT 1 ⟶ homologyFunctor A 0 ⋙ singleFunctor A 0 :=
-  Functor.whiskerRight (TStructure.t.truncLTι 2) (TStructure.t.truncLT 1) ≫
-    (Functor.leftUnitor _).hom ≫ Functor.whiskerLeft (TStructure.t.truncLT 1)
-      (TStructure.t.truncGEπ 0) ≫ (Functor.rightUnitor _).inv ≫
+    DerivedCategory.Plus.TStructure.t.truncLT 2 ⋙ DerivedCategory.Plus.TStructure.t.truncLT 1 ⟶ DerivedCategory.Plus.homologyFunctor A 0 ⋙ DerivedCategory.Plus.singleFunctor A 0 :=
+  Functor.whiskerRight (DerivedCategory.Plus.TStructure.t.truncLTι 2) (DerivedCategory.Plus.TStructure.t.truncLT 1) ≫
+    (Functor.leftUnitor _).hom ≫ Functor.whiskerLeft (DerivedCategory.Plus.TStructure.t.truncLT 1)
+      (DerivedCategory.Plus.TStructure.t.truncGEπ 0) ≫ (Functor.rightUnitor _).inv ≫
     (truncGELTIsoHomologyFunctorCompSingleFunctor 0).hom
 
 /-- **The connecting map of the truncation triangle**, `H⁰(Φ(H¹(X)[0])) ⟶ H²(Φ(H⁰(X)[0]))`,
@@ -80,53 +82,53 @@ natural in `X`: the connecting map of the truncation triangle of `τ^{<2} X`, re
 `H¹(X)[-1] ≅ τ^{≥1} τ^{<2} X` and followed by `τ^{<1} τ^{<2} X ⟶ τ^{<1} X ⟶ τ^{≥0} τ^{<1} X ≅
 H⁰(X)[0]`. -/
 def truncationConnecting :
-    homologyFunctor A 1 ⋙ singleFunctor A 0 ⋙ Φ ⋙ homologyFunctor B 0 ⟶
-      homologyFunctor A 0 ⋙ singleFunctor A 0 ⋙ Φ ⋙ homologyFunctor B 2 :=
+    DerivedCategory.Plus.homologyFunctor A 1 ⋙ DerivedCategory.Plus.singleFunctor A 0 ⋙ Φ ⋙ DerivedCategory.Plus.homologyFunctor B 0 ⟶
+      DerivedCategory.Plus.homologyFunctor A 0 ⋙ DerivedCategory.Plus.singleFunctor A 0 ⋙ Φ ⋙ DerivedCategory.Plus.homologyFunctor B 2 :=
   (truncationConnectingSourceIso Φ).hom ≫ truncationTriangleδ Φ ≫
-    Functor.whiskerRight (truncationConnectingTargetMap (A := A)) (Φ ⋙ homologyFunctor B 2) ≫
+    Functor.whiskerRight (truncationConnectingTargetMap (A := A)) (Φ ⋙ DerivedCategory.Plus.homologyFunctor B 2) ≫
     (Functor.associator _ _ _).hom
 
 omit [Φ.IsTriangulated] in
 /-- The component of `truncationConnecting Φ` at `X` is the composite of the components at `X` of
 `truncationConnectingSourceIso Φ`, `truncationTriangleδ Φ` and the image under `Φ` and `H²` of
 `truncationConnectingTargetMap`. -/
-theorem truncationConnecting_app (X : Plus A) :
+theorem truncationConnecting_app (X : DerivedCategory.Plus A) :
     (truncationConnecting Φ).app X = (truncationConnectingSourceIso Φ).hom.app X ≫
       (truncationTriangleδ Φ).app X ≫
-        (homologyFunctor B 2).map (Φ.map ((truncationConnectingTargetMap (A := A)).app X)) := by
+        (DerivedCategory.Plus.homologyFunctor B 2).map (Φ.map ((truncationConnectingTargetMap (A := A)).app X)) := by
   simp [truncationConnecting]
 
 /-- For `X` with cohomology only in degrees `0` and `1`, the map
 `τ^{<1} τ^{<2} X ⟶ H⁰(X)[0]` is an isomorphism. -/
-theorem isIso_truncationConnectingTargetMap_app (X : Plus A) [X.IsGE 0] [X.IsLE 1] :
+theorem isIso_truncationConnectingTargetMap_app (X : DerivedCategory.Plus A) [X.IsGE 0] [X.IsLE 1] :
     IsIso ((truncationConnectingTargetMap (A := A)).app X) := by
-  have hι : IsIso ((TStructure.t.truncLTι 2).app X) :=
-    (TStructure.t.isLE_iff_isIso_truncLTι_app 1 2 rfl X).1 inferInstance
-  have h₁ : IsIso ((TStructure.t.truncLT 1).map ((TStructure.t.truncLTι 2).app X)) :=
+  have hι : IsIso ((DerivedCategory.Plus.TStructure.t.truncLTι 2).app X) :=
+    (DerivedCategory.Plus.TStructure.t.isLE_iff_isIso_truncLTι_app 1 2 rfl X).1 inferInstance
+  have h₁ : IsIso ((DerivedCategory.Plus.TStructure.t.truncLT 1).map ((DerivedCategory.Plus.TStructure.t.truncLTι 2).app X)) :=
     Functor.map_isIso _ _
   simp only [truncationConnectingTargetMap, NatTrans.comp_app, Functor.whiskerRight_app,
     Functor.whiskerLeft_app, Functor.leftUnitor_hom_app, Functor.rightUnitor_inv_app,
     Category.id_comp]
-  have : TStructure.t.IsGE X 0 := inferInstance
-  have h₂ : IsIso ((TStructure.t.truncGEπ 0).app ((TStructure.t.truncLT 1).obj X)) :=
+  have : DerivedCategory.Plus.TStructure.t.IsGE X 0 := inferInstance
+  have h₂ : IsIso ((DerivedCategory.Plus.TStructure.t.truncGEπ 0).app ((DerivedCategory.Plus.TStructure.t.truncLT 1).obj X)) :=
     inferInstance
   exact @IsIso.comp_isIso _ _ _ _ _ _ _ h₁ (@IsIso.comp_isIso _ _ _ _ _ _ _ (IsIso.id _)
     (@IsIso.comp_isIso _ _ _ _ _ _ _ h₂ inferInstance))
 
 /-- For `X` with cohomology only in degrees `0` and `1` and `H²(Φ(X)) = 0`, the component of
 `truncationConnecting Φ` at `X` is an epimorphism. -/
-theorem epi_truncationConnecting_app (X : Plus A) [X.IsGE 0] [X.IsLE 1]
-    (hX : IsZero ((homologyFunctor B 2).obj (Φ.obj X))) :
+theorem epi_truncationConnecting_app (X : DerivedCategory.Plus A) [X.IsGE 0] [X.IsLE 1]
+    (hX : IsZero ((DerivedCategory.Plus.homologyFunctor B 2).obj (Φ.obj X))) :
     Epi ((truncationConnecting Φ).app X) := by
-  have hι : IsIso ((TStructure.t.truncLTι 2).app X) :=
-    (TStructure.t.isLE_iff_isIso_truncLTι_app 1 2 rfl X).1 inferInstance
-  let T := Φ.mapTriangle.obj ((TStructure.t.triangleLTGE 1).obj ((TStructure.t.truncLT 2).obj X))
-  have hZ : IsZero ((homologyFunctor B 2).obj T.obj₂) :=
-    hX.of_iso ((homologyFunctor B 2).mapIso
-      (Φ.mapIso (@asIso _ _ _ _ ((TStructure.t.truncLTι 2).app X) hι)))
+  have hι : IsIso ((DerivedCategory.Plus.TStructure.t.truncLTι 2).app X) :=
+    (DerivedCategory.Plus.TStructure.t.isLE_iff_isIso_truncLTι_app 1 2 rfl X).1 inferInstance
+  let T := Φ.mapTriangle.obj ((DerivedCategory.Plus.TStructure.t.triangleLTGE 1).obj ((DerivedCategory.Plus.TStructure.t.truncLT 2).obj X))
+  have hZ : IsZero ((DerivedCategory.Plus.homologyFunctor B 2).obj T.obj₂) :=
+    hX.of_iso ((DerivedCategory.Plus.homologyFunctor B 2).mapIso
+      (Φ.mapIso (@asIso _ _ _ _ ((DerivedCategory.Plus.TStructure.t.truncLTι 2).app X) hι)))
   have hδ : Epi ((truncationTriangleδ Φ).app X) :=
-    ((homologyFunctor B 0).homologySequence_exact₁ T
-      (Φ.map_distinguished _ (TStructure.t.triangleLTGE_distinguished 1 _)) 1 2 rfl).epi_f
+    ((DerivedCategory.Plus.homologyFunctor B 0).homologySequence_exact₁ T
+      (Φ.map_distinguished _ (DerivedCategory.Plus.TStructure.t.triangleLTGE_distinguished 1 _)) 1 2 rfl).epi_f
       (hZ.eq_of_tgt _ _)
   have := isIso_truncationConnectingTargetMap_app (A := A) X
   rw [truncationConnecting_app]
@@ -135,3 +137,4 @@ theorem epi_truncationConnecting_app (X : Plus A) [X.IsGE 0] [X.IsLE 1]
 end DerivedCategory.Plus
 
 end
+end Stacks

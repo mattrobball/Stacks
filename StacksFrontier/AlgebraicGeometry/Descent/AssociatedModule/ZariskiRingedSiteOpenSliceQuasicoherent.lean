@@ -77,13 +77,15 @@ property inherited from the capstone, not added here.
 * [Stacks Project, Tag 01BE](https://stacks.math.columbia.edu/tag/01BE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.AlgebraicGeometry
 
 universe u d d' dV
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 variable (X : Scheme.{u})
 
@@ -97,11 +99,11 @@ The composite is Mathlib's `AlgebraicGeometry.Scheme.Modules.restrictFunctor V.�
 preserves quasi-coherence by
 `AlgebraicGeometry.Scheme.Modules.isQuasicoherent_restrictFunctor`. -/
 theorem isQuasicoherent_modulesOverEquiv_over (V : X.Opens)
-    (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O))
+    (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite X).O))
     (hM : M.IsQuasicoherent) :
     ((Scheme.Modules.overEquiv V).functor.obj
       ((SheafOfModules.overFunctor.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O) V).obj
+        (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite X).O) V).obj
         M)).IsQuasicoherent := by
   -- `AlgebraicGeometry.RingedSite.ringSheaf` is a `def`, so the hypothesis has to be restated at
   -- the spelling `AlgebraicGeometry.Scheme.ringCatSheaf` that Mathlib's restriction is about.
@@ -118,13 +120,13 @@ theorem isQuasicoherent_modulesOverEquiv_over (V : X.Opens)
 attribute [local instance] overFunctorPreservesFiniteLimits overFunctorPreservesFiniteColimits
 
 variable [HasDerivedCategory.{d}
-    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O))]
+    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite X).O))]
   [∀ U : X.Opens,
     HasDerivedCategory.{d'}
-      (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O).over U))]
+      (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite X).O).over U))]
   [∀ U : X.Opens,
     HasDerivedCategory.{dV}
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf U.toScheme.zariskiRingedSite.O))]
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite U.toScheme).O))]
 
 attribute [local instance] hasDerivedCategory_opensToSchemeModules
   hasDerivedCategory_ringCatSheafOver
@@ -146,27 +148,27 @@ the transported object is therefore the transport of the cohomology, and
 `AlgebraicGeometry.Scheme.isQuasicoherent_modulesOverEquiv_over` applies to it. -/
 theorem isQuasicoherent_homology_modulesOverEquiv_overFunctor (V : X.Opens)
     (E : DerivedCategory
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O)))
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite X).O)))
     (hE : ∀ j : ℤ, ((DerivedCategory.homologyFunctor
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O)) j).obj
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite X).O)) j).obj
         E).IsQuasicoherent)
     (j : ℤ) :
     ((DerivedCategory.homologyFunctor
         (SheafOfModules.{u}
-          (Stacks.SheafOfModules.Tensor.ringSheaf V.toScheme.zariskiRingedSite.O)) j).obj
+          (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite V.toScheme).O)) j).obj
       ((Scheme.Modules.overEquiv V).functor.mapDerivedCategory.obj
         ((SheafOfModules.overFunctor.{u}
-          (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O) V).mapDerivedCategory.obj
+          (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite X).O) V).mapDerivedCategory.obj
           E))).IsQuasicoherent := by
   refine (SheafOfModules.isQuasicoherent V.toScheme.ringCatSheaf).prop_of_iso
-    (((Scheme.Modules.overEquiv V).functor.mapDerivedCategoryCompHomologyFunctorIso j).app
+    (((CategoryTheory.Functor.mapDerivedCategoryCompHomologyFunctorIso (Scheme.Modules.overEquiv V).functor j)).app
         ((SheafOfModules.overFunctor.{u}
-          (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O) V).mapDerivedCategory.obj
+          (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite X).O) V).mapDerivedCategory.obj
           E) ≪≫
       (Scheme.Modules.overEquiv V).functor.mapIso
-        (((SheafOfModules.overFunctor.{u}
-          (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O)
-          V).mapDerivedCategoryCompHomologyFunctorIso j).app E)).symm ?_
+        (((CategoryTheory.Functor.mapDerivedCategoryCompHomologyFunctorIso (SheafOfModules.overFunctor.{u}
+          (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite X).O)
+          V) j)).app E)).symm ?_
   exact isQuasicoherent_modulesOverEquiv_over X V _ (hE j)
 
 /-- **`P` as a whole survives the locality reduction.**  This is the locality capstone
@@ -183,26 +185,26 @@ is what the reduction "the question is local, so we may assume `X` affine" has t
 0DII.  The capstone itself is unchanged; this is a consequence of it. -/
 theorem isPseudoCoherentFrom_zariskiRingedSite_of_locally_toScheme_quasicoherent
     (E : DerivedCategory
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O)))
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite X).O)))
     (m : ℤ)
     (hE : ∀ j : ℤ, ((DerivedCategory.homologyFunctor
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O)) j).obj
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite X).O)) j).obj
         E).IsQuasicoherent)
-    (h : ∀ U : X.Opens, ∃ S : Presieve U, Sieve.generate S ∈ X.zariskiRingedSite.J U ∧
+    (h : ∀ U : X.Opens, ∃ S : Presieve U, Sieve.generate S ∈ (zariskiRingedSite X).J U ∧
       ∀ ⦃V : X.Opens⦄ (f : V ⟶ U), S f →
         (∀ j : ℤ, ((DerivedCategory.homologyFunctor
             (SheafOfModules.{u}
-              (Stacks.SheafOfModules.Tensor.ringSheaf V.toScheme.zariskiRingedSite.O)) j).obj
+              (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite V.toScheme).O)) j).obj
           ((Scheme.Modules.overEquiv V).functor.mapDerivedCategory.obj
             ((SheafOfModules.overFunctor.{u}
-              (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O)
+              (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite X).O)
               V).mapDerivedCategory.obj E))).IsQuasicoherent) →
-        V.toScheme.zariskiRingedSite.IsPseudoCoherentFrom
+        (zariskiRingedSite V.toScheme).IsPseudoCoherentFrom
           ((Scheme.Modules.overEquiv V).functor.mapDerivedCategory.obj
             ((SheafOfModules.overFunctor.{u}
-              (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O)
+              (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite X).O)
               V).mapDerivedCategory.obj E)) m) :
-    X.zariskiRingedSite.IsPseudoCoherentFrom E m := by
+    (zariskiRingedSite X).IsPseudoCoherentFrom E m := by
   refine isPseudoCoherentFrom_zariskiRingedSite_of_locally_toScheme X E m fun U => ?_
   obtain ⟨S, hS, hdata⟩ := h U
   exact ⟨S, hS, fun {V} f hf =>
@@ -211,3 +213,4 @@ theorem isPseudoCoherentFrom_zariskiRingedSite_of_locally_toScheme_quasicoherent
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

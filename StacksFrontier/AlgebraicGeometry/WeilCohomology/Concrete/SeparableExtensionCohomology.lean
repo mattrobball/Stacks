@@ -264,7 +264,7 @@ theorem topologicalKrullDim_spec_field [Nontrivial K'] :
 theorem nonempty_isColimit_splitCofan_left [Nontrivial K'] (L : Type u) [Field L] [Algebra k L]
     [FiniteDimensional k L] [Algebra.IsSeparable k L]
     (hsplit : ∀ a : globalSections (spec k K'), ((minpoly k a).map (algebraMap k L)).Splits) :
-    Nonempty (Limits.IsColimit (Limits.Cofan.mk (prod (spec k K') (spec k L)).obj.left
+    Nonempty (Limits.IsColimit (Limits.Cofan.mk (WeilCohomology.SmoothProjectiveScheme.prod (spec k K') (spec k L)).obj.left
       fun σ => (splitInj (topologicalKrullDim_spec_field (K' := K')) L σ).hom.left)) := by
   set hX := topologicalKrullDim_spec_field (k := k) (K' := K')
   have := finite_globalSections hX
@@ -288,7 +288,7 @@ theorem nonempty_isColimit_splitCofan_left [Nontrivial K'] (L : Type u) [Field L
   have : IsIso (Limits.Sigma.desc (splitLift hX L)) :=
     IsIso.of_isIso_comp_right _
       (prodMapSpec hX L ≫ (pullbackSpecIso k (globalSections (spec k K')) L).hom)
-  let c := Limits.Cofan.mk (prod (spec k K') (spec k L)).obj.left
+  let c := Limits.Cofan.mk (WeilCohomology.SmoothProjectiveScheme.prod (spec k K') (spec k L)).obj.left
     fun σ ↦ (splitInj hX L σ).hom.left
   have : IsIso (Limits.Sigma.desc c.inj) := by
     have : Limits.Sigma.desc c.inj =

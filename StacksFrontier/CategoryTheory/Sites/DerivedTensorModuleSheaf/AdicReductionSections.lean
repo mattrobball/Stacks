@@ -37,7 +37,7 @@ as `j ↦ Γ(U, H⁰(W ⊗_A^L \underline{A/Jʲ}))` does.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CochainComplex.KFlatBifunctor Opposite
+open CategoryTheory CategoryTheory.Limits MonoidalCategory _root_.Stacks.CochainComplex.KFlatBifunctor Opposite
 
 universe t t' t'' w v u
 
@@ -166,7 +166,7 @@ def constantComplexReductionSectionsIso (F : CochainComplex (ModuleCat.{w} A) �
         (curriedTensor (Sheaf J (ModuleCat.{w} A))) (constantSheafTensorIso (J := J)) F).symm
       (HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) 0 ⋙ Γ) ≪≫
     Functor.isoWhiskerLeft (rowFunctor (curriedTensor (ModuleCat.{w} A)) F)
-      (Functor.isoWhiskerRight (c.mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) 0) Γ)
+      (Functor.isoWhiskerRight ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso c (ComplexShape.up ℤ) 0)) Γ)
 
 end ConstantModel
 

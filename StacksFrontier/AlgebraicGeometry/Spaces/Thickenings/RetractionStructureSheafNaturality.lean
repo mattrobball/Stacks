@@ -162,72 +162,72 @@ variable {O₀ A A' : Sheaf J CommRingCat.{u}} {s : O₀ ⟶ A} {r : A ⟶ O₀}
 
 include hGs in
 /-- `G` carries `s(a) · x` to `s'(a) · G x`. -/
-theorem splitIdealMap_smul_aux (U : Cᵒᵖ) (a : O₀.obj.obj U) (x : A.obj.obj U) :
+theorem _root_.Stacks.Deformation.ComplexLift.splitIdealMap_smul_aux (U : Cᵒᵖ) (a : O₀.obj.obj U) (x : A.obj.obj U) :
     G.hom.app U (s.hom.app U a * x) = s'.hom.app U a * G.hom.app U x := by
   rw [map_mul, ← hGs]
   rfl
 
 include hGr in
 /-- `G` carries the kernel of `r` into the kernel of `r'`. -/
-theorem splitIdealMap_mem_aux {U : Cᵒᵖ} (m : (splitIdeal s r).val.obj U) :
-    r'.hom.app U (G.hom.app U (splitIdealVal s r m)) = 0 :=
-  (congrArg (fun φ : A ⟶ O₀ => φ.hom.app U (splitIdealVal s r m)) hGr).trans
-    (splitIdealVal_mem s r m)
+theorem _root_.Stacks.Deformation.ComplexLift.splitIdealMap_mem_aux {U : Cᵒᵖ} (m : (Stacks.Deformation.ComplexLift.splitIdeal s r).val.obj U) :
+    r'.hom.app U (G.hom.app U (Stacks.Deformation.ComplexLift.splitIdealVal s r m)) = 0 :=
+  (congrArg (fun φ : A ⟶ O₀ => φ.hom.app U (Stacks.Deformation.ComplexLift.splitIdealVal s r m)) hGr).trans
+    (Stacks.Deformation.ComplexLift.splitIdealVal_mem s r m)
 
 /-- **The map of kernels induced by a map of split extensions**: `G : A ⟶ A'` with `s ≫ G = s'`
 and `G ≫ r' = r` carries the kernel of `r` into the kernel of `r'`, `O₀`-linearly. -/
-def splitIdealMap : splitIdeal s r ⟶ splitIdeal s' r' :=
+def _root_.Stacks.Deformation.ComplexLift.splitIdealMap : Stacks.Deformation.ComplexLift.splitIdeal s r ⟶ Stacks.Deformation.ComplexLift.splitIdeal s' r' :=
   ⟨PresheafOfModules.homMk
     { app U := AddCommGrpCat.ofHom (AddMonoidHom.mk'
-        (fun m => splitIdealMk s' r' (G.hom.app U (splitIdealVal s r m))
-          (splitIdealMap_mem_aux G hGr m))
-        (fun m n => splitIdealVal_injective s' r' (map_add (G.hom.app U).hom _ _)))
+        (fun m => Stacks.Deformation.ComplexLift.splitIdealMk s' r' (G.hom.app U (Stacks.Deformation.ComplexLift.splitIdealVal s r m))
+          (Stacks.Deformation.ComplexLift.splitIdealMap_mem_aux G hGr m))
+        (fun m n => Stacks.Deformation.ComplexLift.splitIdealVal_injective s' r' (map_add (G.hom.app U).hom _ _)))
       naturality {U V} i := by
         ext m
-        refine splitIdealVal_injective s' r' ?_
-        change G.hom.app V (A.obj.map i (splitIdealVal s r m)) =
-          A'.obj.map i (G.hom.app U (splitIdealVal s r m))
+        refine Stacks.Deformation.ComplexLift.splitIdealVal_injective s' r' ?_
+        change G.hom.app V (A.obj.map i (Stacks.Deformation.ComplexLift.splitIdealVal s r m)) =
+          A'.obj.map i (G.hom.app U (Stacks.Deformation.ComplexLift.splitIdealVal s r m))
         rw [← CommRingCat.comp_apply, G.hom.naturality, CommRingCat.comp_apply] }
-    (fun U a m => splitIdealVal_injective s' r' (splitIdealMap_smul_aux G hGs U a _))⟩
+    (fun U a m => Stacks.Deformation.ComplexLift.splitIdealVal_injective s' r' (Stacks.Deformation.ComplexLift.splitIdealMap_smul_aux G hGs U a _))⟩
 
 /-- The map of kernels is `G` on the underlying sections. -/
-theorem splitIdealVal_splitIdealMap {U : Cᵒᵖ} (m : (splitIdeal s r).val.obj U) :
-    splitIdealVal s' r' ((splitIdealMap G hGs hGr).val.app U m) =
-      G.hom.app U (splitIdealVal s r m) := rfl
+theorem _root_.Stacks.Deformation.ComplexLift.splitIdealVal_splitIdealMap {U : Cᵒᵖ} (m : (Stacks.Deformation.ComplexLift.splitIdeal s r).val.obj U) :
+    Stacks.Deformation.ComplexLift.splitIdealVal s' r' ((Stacks.Deformation.ComplexLift.splitIdealMap G hGs hGr).val.app U m) =
+      G.hom.app U (Stacks.Deformation.ComplexLift.splitIdealVal s r m) := rfl
 
 variable (hsq : ∀ (U : Cᵒᵖ) (a b : A.obj.obj U), r.hom.app U a = 0 → r.hom.app U b = 0 → a * b = 0)
   (hsq' : ∀ (U : Cᵒᵖ) (a b : A'.obj.obj U), r'.hom.app U a = 0 → r'.hom.app U b = 0 → a * b = 0)
 
 /-- **`O₀[ker r] ⟶ A` is natural in maps of split extensions**: `(a, m) ↦ s(a) + m` followed by
 `G` is `(a, m) ↦ (a, G m)` followed by `(a, m') ↦ s'(a) + m'`. -/
-theorem splitSqZeroExtHom_naturality :
-    splitSqZeroExtHom s r hsq ≫ G =
-      sqZeroExtSheafAnySiteMap (splitIdealMap G hGs hGr) ≫ splitSqZeroExtHom s' r' hsq' := by
+theorem _root_.Stacks.Deformation.ComplexLift.splitSqZeroExtHom_naturality :
+    Stacks.Deformation.ComplexLift.splitSqZeroExtHom s r hsq ≫ G =
+      Stacks.Deformation.ComplexLift.sqZeroExtSheafAnySiteMap (Stacks.Deformation.ComplexLift.splitIdealMap G hGs hGr) ≫ Stacks.Deformation.ComplexLift.splitSqZeroExtHom s' r' hsq' := by
   ext U x
-  change G.hom.app U (s.hom.app U (sqZeroExtFstAnySite (M := (splitIdeal s r).val) x) +
-      splitIdealVal s r (sqZeroExtSndAnySite (M := (splitIdeal s r).val) x)) =
-    s'.hom.app U (sqZeroExtFstAnySite (M := (splitIdeal s r).val) x) +
-      G.hom.app U (splitIdealVal s r (sqZeroExtSndAnySite (M := (splitIdeal s r).val) x))
+  change G.hom.app U (s.hom.app U (Stacks.PresheafOfModules.sqZeroExtFstAnySite (M := (Stacks.Deformation.ComplexLift.splitIdeal s r).val) x) +
+      Stacks.Deformation.ComplexLift.splitIdealVal s r (Stacks.PresheafOfModules.sqZeroExtSndAnySite (M := (Stacks.Deformation.ComplexLift.splitIdeal s r).val) x)) =
+    s'.hom.app U (Stacks.PresheafOfModules.sqZeroExtFstAnySite (M := (Stacks.Deformation.ComplexLift.splitIdeal s r).val) x) +
+      G.hom.app U (Stacks.Deformation.ComplexLift.splitIdealVal s r (Stacks.PresheafOfModules.sqZeroExtSndAnySite (M := (Stacks.Deformation.ComplexLift.splitIdeal s r).val) x))
   rw [map_add, ← hGs]
   rfl
 
 variable (hsr : s ≫ r = 𝟙 O₀) (hsr' : s' ≫ r' = 𝟙 O₀)
 
 /-- **`A ≅ O₀[ker r]` is natural in maps of split extensions.** -/
-theorem splitSqZeroExtIso_inv_naturality :
-    G ≫ (splitSqZeroExtIso s' r' hsr' hsq').inv =
-      (splitSqZeroExtIso s r hsr hsq).inv ≫ sqZeroExtSheafAnySiteMap (splitIdealMap G hGs hGr) := by
+theorem _root_.Stacks.Deformation.ComplexLift.splitSqZeroExtIso_inv_naturality :
+    G ≫ (Stacks.Deformation.ComplexLift.splitSqZeroExtIso s' r' hsr' hsq').inv =
+      (Stacks.Deformation.ComplexLift.splitSqZeroExtIso s r hsr hsq).inv ≫ Stacks.Deformation.ComplexLift.sqZeroExtSheafAnySiteMap (Stacks.Deformation.ComplexLift.splitIdealMap G hGs hGr) := by
   rw [Iso.eq_inv_comp, ← Category.assoc, Iso.comp_inv_eq]
-  exact splitSqZeroExtHom_naturality G hGs hGr hsq hsq'
+  exact Stacks.Deformation.ComplexLift.splitSqZeroExtHom_naturality G hGs hGr hsq hsq'
 
 /-- Two isomorphisms of sheaves of modules intertwining `φ` and `ψ` induce, on the trivial
 square-zero extensions, inverses intertwining `ψ` and `φ`. -/
-theorem sqZeroExtSheafAnySiteMap_inv_naturality
+theorem _root_.Stacks.Deformation.ComplexLift.sqZeroExtSheafAnySiteMap_inv_naturality
     {M M' N N' : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O₀)}
     (e : M ≅ M') (e' : N ≅ N') (φ : M ⟶ N) (ψ : M' ⟶ N') (hφψ : φ ≫ e'.hom = e.hom ≫ ψ) :
-    sqZeroExtSheafAnySiteMap ψ ≫ sqZeroExtSheafAnySiteMap e'.inv =
-      sqZeroExtSheafAnySiteMap e.inv ≫ sqZeroExtSheafAnySiteMap φ := by
-  rw [← sqZeroExtSheafAnySiteMap_comp, ← sqZeroExtSheafAnySiteMap_comp]
+    Stacks.Deformation.ComplexLift.sqZeroExtSheafAnySiteMap ψ ≫ Stacks.Deformation.ComplexLift.sqZeroExtSheafAnySiteMap e'.inv =
+      Stacks.Deformation.ComplexLift.sqZeroExtSheafAnySiteMap e.inv ≫ Stacks.Deformation.ComplexLift.sqZeroExtSheafAnySiteMap φ := by
+  rw [← Stacks.Deformation.ComplexLift.sqZeroExtSheafAnySiteMap_comp, ← Stacks.Deformation.ComplexLift.sqZeroExtSheafAnySiteMap_comp]
   congr 1
   rw [Iso.comp_inv_eq, Category.assoc, hφψ, Iso.inv_hom_id_assoc]
 
@@ -237,165 +237,165 @@ end Deformation.ComplexLift
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {X X'V X'W : AlgebraicSpaces B S hS}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {X X'V X'W : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
   {qV : X'V ⟶ X} (hqV : yoneda.relativelyRepresentable qV.hom)
   {qW : X'W ⟶ X} (hqW : yoneda.relativelyRepresentable qW.hom)
   {g : X'W ⟶ X'V} (hg : g ≫ qV = qW)
 
 include hg in
 /-- `g ≫ q_V = q_W` on the underlying morphisms of presheaves. -/
-theorem retractionMap_hom_comp : g.hom ≫ qV.hom = qW.hom :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.retractionMap_hom_comp : g.hom ≫ qV.hom = qW.hom :=
   congrArg (fun t : X'W ⟶ X => t.hom) hg
 
 /-- **The map of base-changed charts** `U ×_X X'_W ⟶ U ×_X X'_V` induced by `g : X'_W ⟶ X'_V`
 over `X`. -/
-def thickeningRetractionChartMap (U : SmallEtale B S hS X.obj) :
+def _root_.Stacks.AlgebraicGeometry.Space.thickeningRetractionChartMap (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
     hqW.pullback U.obj.hom ⟶ hqV.pullback U.obj.hom :=
   hqV.lift (hqW.fst U.obj.hom ≫ g.hom) (hqW.snd U.obj.hom) (by
-    rw [Category.assoc, retractionMap_hom_comp B S hS hg]
+    rw [Category.assoc, Stacks.AlgebraicGeometry.Space.retractionMap_hom_comp B S hS hg]
     exact hqW.w U.obj.hom)
 
 /-- The map of base-changed charts lies over `g`. -/
-theorem thickeningRetractionChartMap_fst (U : SmallEtale B S hS X.obj) :
-    yoneda.map (thickeningRetractionChartMap B S hS hqV hqW hg U) ≫ hqV.fst U.obj.hom =
+theorem _root_.Stacks.AlgebraicGeometry.Space.thickeningRetractionChartMap_fst (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    yoneda.map (Stacks.AlgebraicGeometry.Space.thickeningRetractionChartMap B S hS hqV hqW hg U) ≫ hqV.fst U.obj.hom =
       hqW.fst U.obj.hom ≫ g.hom :=
   hqV.lift_fst _ _ _
 
 /-- The map of base-changed charts lies over `U`. -/
-theorem thickeningRetractionChartMap_snd (U : SmallEtale B S hS X.obj) :
-    thickeningRetractionChartMap B S hS hqV hqW hg U ≫ hqV.snd U.obj.hom = hqW.snd U.obj.hom :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.thickeningRetractionChartMap_snd (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    Stacks.AlgebraicGeometry.Space.thickeningRetractionChartMap B S hS hqV hqW hg U ≫ hqV.snd U.obj.hom = hqW.snd U.obj.hom :=
   hqV.lift_snd _ _ _
 
 /-- **The map of base-changed charts is the unique map over `U` and over `g`.** -/
-theorem eq_thickeningRetractionChartMap (U : SmallEtale B S hS X.obj)
+theorem _root_.Stacks.AlgebraicGeometry.Space.eq_thickeningRetractionChartMap (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
     (m : hqW.pullback U.obj.hom ⟶ hqV.pullback U.obj.hom)
     (hfst : yoneda.map m ≫ hqV.fst U.obj.hom = hqW.fst U.obj.hom ≫ g.hom)
     (hsnd : m ≫ hqV.snd U.obj.hom = hqW.snd U.obj.hom) :
-    m = thickeningRetractionChartMap B S hS hqV hqW hg U :=
-  hqV.hom_ext (hfst.trans (thickeningRetractionChartMap_fst B S hS hqV hqW hg U).symm)
-    (hsnd.trans (thickeningRetractionChartMap_snd B S hS hqV hqW hg U).symm)
+    m = Stacks.AlgebraicGeometry.Space.thickeningRetractionChartMap B S hS hqV hqW hg U :=
+  hqV.hom_ext (hfst.trans (Stacks.AlgebraicGeometry.Space.thickeningRetractionChartMap_fst B S hS hqV hqW hg U).symm)
+    (hsnd.trans (Stacks.AlgebraicGeometry.Space.thickeningRetractionChartMap_snd B S hS hqV hqW hg U).symm)
 
 /-- The maps of base-changed charts are natural in the chart. -/
-def thickeningRetractionChartTrans :
-    smallBaseChange B S hS qW hqW ⋙ SmallEtale.toOver B S hS X'W.obj ⟶
-      smallBaseChange B S hS qV hqV ⋙ SmallEtale.toOver B S hS X'V.obj where
-  app U := thickeningRetractionChartMap B S hS hqV hqW hg U
+def _root_.Stacks.AlgebraicGeometry.Space.thickeningRetractionChartTrans :
+    Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS qW hqW ⋙ Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X'W.obj ⟶
+      Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS qV hqV ⋙ Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X'V.obj where
+  app U := Stacks.AlgebraicGeometry.Space.thickeningRetractionChartMap B S hS hqV hqW hg U
   naturality {U U'} k := by
     have key : hqW.lift (hqW.fst U.obj.hom) (hqW.snd U.obj.hom ≫ k.hom.left)
-          (representablePullback_lift_cond B S hS qW hqW k) ≫
-          thickeningRetractionChartMap B S hS hqV hqW hg U' =
-        thickeningRetractionChartMap B S hS hqV hqW hg U ≫
+          (Stacks.AlgebraicGeometry.Space.representablePullback_lift_cond B S hS qW hqW k) ≫
+          Stacks.AlgebraicGeometry.Space.thickeningRetractionChartMap B S hS hqV hqW hg U' =
+        Stacks.AlgebraicGeometry.Space.thickeningRetractionChartMap B S hS hqV hqW hg U ≫
           hqV.lift (hqV.fst U.obj.hom) (hqV.snd U.obj.hom ≫ k.hom.left)
-            (representablePullback_lift_cond B S hS qV hqV k) :=
-      hqV.hom_ext (by simp [thickeningRetractionChartMap]) (by simp [thickeningRetractionChartMap])
+            (Stacks.AlgebraicGeometry.Space.representablePullback_lift_cond B S hS qV hqV k) :=
+      hqV.hom_ext (by simp [Stacks.AlgebraicGeometry.Space.thickeningRetractionChartMap]) (by simp [Stacks.AlgebraicGeometry.Space.thickeningRetractionChartMap])
     exact key
 
 /-- **The ring map `q_{V*} 𝒪_{X'_V} ⟶ q_{W*} 𝒪_{X'_W}` of a morphism `g : X'_W ⟶ X'_V` over
 `X`**: pullback of functions along the maps `U ×_X X'_W ⟶ U ×_X X'_V` of base-changed charts. -/
-def thickeningRetractionRingMap :
-    thickeningRetractionRing B S hS hqV ⟶ thickeningRetractionRing B S hS hqW where
-  hom := Functor.whiskerRight (NatTrans.op (thickeningRetractionChartTrans B S hS hqV hqW hg))
-    ((BigFppfOver.toScheme B S hS).op ⋙ Scheme.Γ)
+def _root_.Stacks.AlgebraicGeometry.Space.thickeningRetractionRingMap :
+    Stacks.AlgebraicGeometry.Space.thickeningRetractionRing B S hS hqV ⟶ Stacks.AlgebraicGeometry.Space.thickeningRetractionRing B S hS hqW where
+  hom := Functor.whiskerRight (NatTrans.op (Stacks.AlgebraicGeometry.Space.thickeningRetractionChartTrans B S hS hqV hqW hg))
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).op ⋙ Scheme.Γ)
 
 /-- The ring map over a chart is pullback along the map of base-changed charts. -/
-theorem thickeningRetractionRingMap_app_apply (U : (SmallEtale B S hS X.obj)ᵒᵖ)
-    (x : (thickeningRetractionRing B S hS hqV).obj.obj U) :
-    (thickeningRetractionRingMap B S hS hqV hqW hg).hom.app U x =
-      Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
-        (thickeningRetractionChartMap B S hS hqV hqW hg U.unop)).op x := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Space.thickeningRetractionRingMap_app_apply (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ)
+    (x : (Stacks.AlgebraicGeometry.Space.thickeningRetractionRing B S hS hqV).obj.obj U) :
+    (Stacks.AlgebraicGeometry.Space.thickeningRetractionRingMap B S hS hqV hqW hg).hom.app U x =
+      Scheme.Γ.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
+        (Stacks.AlgebraicGeometry.Space.thickeningRetractionChartMap B S hS hqV hqW hg U.unop)).op x := rfl
 
 /-- Pullback of regular functions along `a` and `b` is pullback along `c` when `a ≫ b = c`. -/
-private theorem Γ_map_toScheme_comp_apply_of_eq {Y Z T : BigFppfOver B S hS} {a : Y ⟶ Z}
-    {b : Z ⟶ T} {c : Y ⟶ T} (h : a ≫ b = c) (x : Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)) :
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map a).op).hom
-        ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map b).op).hom x) =
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map c).op).hom x :=
-  h ▸ (Γ_map_toScheme_comp_apply B S hS a b x).symm
+private theorem _root_.Stacks.AlgebraicGeometry.Space.Γ_map_toScheme_comp_apply_of_eq {Y Z T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} {a : Y ⟶ Z}
+    {b : Z ⟶ T} {c : Y ⟶ T} (h : a ≫ b = c) (x : Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T, ⊤)) :
+    (Scheme.Γ.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map a).op).hom
+        ((Scheme.Γ.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map b).op).hom x) =
+      (Scheme.Γ.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map c).op).hom x :=
+  h ▸ (Stacks.AlgebraicGeometry.Space.Γ_map_toScheme_comp_apply B S hS a b x).symm
 
 /-- **`g` commutes with the sections**: `𝒪_X ⟶ q_{V*} 𝒪_{X'_V} ⟶ q_{W*} 𝒪_{X'_W}` is the
 section of `X'_W`, the charts maps commuting with the projections to `U`. -/
-theorem thickeningRetractionSection_comp_ringMap :
-    thickeningRetractionSection B S hS hqV ≫ thickeningRetractionRingMap B S hS hqV hqW hg =
-      thickeningRetractionSection B S hS hqW := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.thickeningRetractionSection_comp_ringMap :
+    Stacks.AlgebraicGeometry.Space.thickeningRetractionSection B S hS hqV ≫ Stacks.AlgebraicGeometry.Space.thickeningRetractionRingMap B S hS hqV hqW hg =
+      Stacks.AlgebraicGeometry.Space.thickeningRetractionSection B S hS hqW := by
   ext U x
-  exact Γ_map_toScheme_comp_apply_of_eq B S hS
-    (thickeningRetractionChartMap_snd B S hS hqV hqW hg U.unop) x
+  exact Stacks.AlgebraicGeometry.Space.Γ_map_toScheme_comp_apply_of_eq B S hS
+    (Stacks.AlgebraicGeometry.Space.thickeningRetractionChartMap_snd B S hS hqV hqW hg U.unop) x
 
 /-- **`g` commutes with pulled-back functions of the bases**: for `e : T_W ⟶ T_V` with
 `g ≫ p'_V = p'_W ≫ e`, pulling a function of `T_V` back to `U ×_X X'_V` and then along `g` is
 pulling its image in `Γ(T_W)` back to `U ×_X X'_W`. -/
-theorem thickeningRetractionRingMap_baseFunction {TV TW : BigFppfOver B S hS} {e : TW ⟶ TV}
+theorem _root_.Stacks.AlgebraicGeometry.Space.thickeningRetractionRingMap_baseFunction {TV TW : Stacks.AlgebraicGeometry.BigFppfOver B S hS} {e : TW ⟶ TV}
     {p'V : X'V.obj ⟶ yoneda.obj TV} {p'W : X'W.obj ⟶ yoneda.obj TW}
-    (hgp : g.hom ≫ p'V = p'W ≫ yoneda.map e) (U : (SmallEtale B S hS X.obj)ᵒᵖ)
-    (t : Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj TV))) :
-    (thickeningRetractionRingMap B S hS hqV hqW hg).hom.app U
-        (retractionBaseFunction B S hS hqV (p' := p'V) U.unop t) =
-      retractionBaseFunction B S hS hqW (p' := p'W) U.unop
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map e).op t) := by
-  have hm : thickeningRetractionChartMap B S hS hqV hqW hg U.unop ≫
-      retractionChartToBase B S hS hqV (p' := p'V) U.unop =
-        retractionChartToBase B S hS hqW (p' := p'W) U.unop ≫ e := by
+    (hgp : g.hom ≫ p'V = p'W ≫ yoneda.map e) (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ)
+    (t : Scheme.Γ.obj (op ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj TV))) :
+    (Stacks.AlgebraicGeometry.Space.thickeningRetractionRingMap B S hS hqV hqW hg).hom.app U
+        (Stacks.AlgebraicGeometry.Space.retractionBaseFunction B S hS hqV (p' := p'V) U.unop t) =
+      Stacks.AlgebraicGeometry.Space.retractionBaseFunction B S hS hqW (p' := p'W) U.unop
+        (Scheme.Γ.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map e).op t) := by
+  have hm : Stacks.AlgebraicGeometry.Space.thickeningRetractionChartMap B S hS hqV hqW hg U.unop ≫
+      Stacks.AlgebraicGeometry.Space.retractionChartToBase B S hS hqV (p' := p'V) U.unop =
+        Stacks.AlgebraicGeometry.Space.retractionChartToBase B S hS hqW (p' := p'W) U.unop ≫ e := by
     apply Yoneda.fullyFaithful.map_injective
     rw [Functor.map_comp, Functor.map_comp]
-    change yoneda.map (thickeningRetractionChartMap B S hS hqV hqW hg U.unop) ≫
+    change yoneda.map (Stacks.AlgebraicGeometry.Space.thickeningRetractionChartMap B S hS hqV hqW hg U.unop) ≫
         yoneda.map (Yoneda.fullyFaithful.preimage (hqV.fst U.unop.obj.hom ≫ p'V)) =
       yoneda.map (Yoneda.fullyFaithful.preimage (hqW.fst U.unop.obj.hom ≫ p'W)) ≫ yoneda.map e
     rw [Functor.FullyFaithful.map_preimage, Functor.FullyFaithful.map_preimage,
-      ← Category.assoc, thickeningRetractionChartMap_fst, Category.assoc, hgp, Category.assoc]
-  exact (Γ_map_toScheme_comp_apply_of_eq B S hS hm t).trans
-    (Γ_map_toScheme_comp_apply B S hS _ _ t)
+      ← Category.assoc, Stacks.AlgebraicGeometry.Space.thickeningRetractionChartMap_fst, Category.assoc, hgp, Category.assoc]
+  exact (Stacks.AlgebraicGeometry.Space.Γ_map_toScheme_comp_apply_of_eq B S hS hm t).trans
+    (Stacks.AlgebraicGeometry.Space.Γ_map_toScheme_comp_apply B S hS _ _ t)
 
 section Restriction
 
-variable {iV : X ⟶ X'V} (hiV : IsThickeningHom B S hS iV) (hV : iV ≫ qV = 𝟙 X)
-  {iW : X ⟶ X'W} (hiW : IsThickeningHom B S hS iW) (hW : iW ≫ qW = 𝟙 X)
+variable {iV : X ⟶ X'V} (hiV : Stacks.AlgebraicGeometry.Space.IsThickeningHom B S hS iV) (hV : iV ≫ qV = 𝟙 X)
+  {iW : X ⟶ X'W} (hiW : Stacks.AlgebraicGeometry.Space.IsThickeningHom B S hS iW) (hW : iW ≫ qW = 𝟙 X)
 
 variable {B S hS} in
 /-- The section `U ⟶ U ×_X X'` of a chart, through `X ⟶ X'`. -/
-def retractionSectionChart {X' : AlgebraicSpaces B S hS} {i : X ⟶ X'} {q : X' ⟶ X}
-    (h : i ≫ q = 𝟙 X) (hq : yoneda.relativelyRepresentable q.hom) (U : SmallEtale B S hS X.obj) :
+def _root_.Stacks.AlgebraicGeometry.Space.retractionSectionChart {X' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {i : X ⟶ X'} {q : X' ⟶ X}
+    (h : i ≫ q = 𝟙 X) (hq : yoneda.relativelyRepresentable q.hom) (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
     U.obj.left ⟶ hq.pullback U.obj.hom :=
   hq.lift (U.obj.hom ≫ i.hom) (𝟙 U.obj.left) (by
-    rw [Category.assoc, retraction_hom_comp B S hS i q h, Category.comp_id,
+    rw [Category.assoc, Stacks.AlgebraicGeometry.Space.retraction_hom_comp B S hS i q h, Category.comp_id,
       CategoryTheory.Functor.map_id, Category.id_comp])
 
 variable {B S hS} in
 /-- **Restriction to `X` on a base-changed chart** is pullback along the section
 `U ⟶ U ×_X X'`. -/
-theorem thickeningRetractionRestriction_app_apply {X' : AlgebraicSpaces B S hS} {i : X ⟶ X'}
-    (hi : IsThickeningHom B S hS i) {q : X' ⟶ X} (h : i ≫ q = 𝟙 X)
-    (hq : yoneda.relativelyRepresentable q.hom) (U : SmallEtale B S hS X.obj)
-    (x : (thickeningRetractionRing B S hS hq).obj.obj (op U)) :
-    (thickeningRetractionRestriction B S hS hi h hq).hom.app (op U) x =
-      Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (retractionSectionChart h hq U)).op x :=
-  Γ_map_toScheme_comp_apply_of_eq B S hS
-    (a := ((smallBaseChangeRetractionIso B S hS i q h hi.isClosedImmersion.rep hq).inv.app
+theorem _root_.Stacks.AlgebraicGeometry.Space.thickeningRetractionRestriction_app_apply {X' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {i : X ⟶ X'}
+    (hi : Stacks.AlgebraicGeometry.Space.IsThickeningHom B S hS i) {q : X' ⟶ X} (h : i ≫ q = 𝟙 X)
+    (hq : yoneda.relativelyRepresentable q.hom) (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (x : (Stacks.AlgebraicGeometry.Space.thickeningRetractionRing B S hS hq).obj.obj (op U)) :
+    (Stacks.AlgebraicGeometry.Space.thickeningRetractionRestriction B S hS hi h hq).hom.app (op U) x =
+      Scheme.Γ.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Stacks.AlgebraicGeometry.Space.retractionSectionChart h hq U)).op x :=
+  Stacks.AlgebraicGeometry.Space.Γ_map_toScheme_comp_apply_of_eq B S hS
+    (a := ((Stacks.AlgebraicGeometry.Space.smallBaseChangeRetractionIso B S hS i q h hi.isClosedImmersion.rep hq).inv.app
       U).hom.left)
     (hi.isClosedImmersion.rep.lift_snd _ _ _) x
 
 include hV in
 /-- The sections `U ⟶ U ×_X X'` commute with the map of base-changed charts, as
 `i_W ≫ g = i_V`. -/
-theorem retractionSectionChart_comp_chartMap (hig : iW ≫ g = iV) (U : SmallEtale B S hS X.obj) :
-    retractionSectionChart hW hqW U ≫ thickeningRetractionChartMap B S hS hqV hqW hg U =
-      retractionSectionChart hV hqV U := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.retractionSectionChart_comp_chartMap (hig : iW ≫ g = iV) (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    Stacks.AlgebraicGeometry.Space.retractionSectionChart hW hqW U ≫ Stacks.AlgebraicGeometry.Space.thickeningRetractionChartMap B S hS hqV hqW hg U =
+      Stacks.AlgebraicGeometry.Space.retractionSectionChart hV hqV U := by
   have hig' : iW.hom ≫ g.hom = iV.hom := congrArg (fun t : X ⟶ X'V => t.hom) hig
   refine hqV.hom_ext ?_ ?_
-  · simp [retractionSectionChart, thickeningRetractionChartMap, hig']
-  · simp [retractionSectionChart, thickeningRetractionChartMap]
+  · simp [Stacks.AlgebraicGeometry.Space.retractionSectionChart, Stacks.AlgebraicGeometry.Space.thickeningRetractionChartMap, hig']
+  · simp [Stacks.AlgebraicGeometry.Space.retractionSectionChart, Stacks.AlgebraicGeometry.Space.thickeningRetractionChartMap]
 
 include hV in
 /-- **`g` commutes with the restrictions to `X`**, as `i_W ≫ g = i_V`. -/
-theorem thickeningRetractionRingMap_comp_restriction (hig : iW ≫ g = iV) :
-    thickeningRetractionRingMap B S hS hqV hqW hg ≫
-        thickeningRetractionRestriction B S hS hiW hW hqW =
-      thickeningRetractionRestriction B S hS hiV hV hqV := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.thickeningRetractionRingMap_comp_restriction (hig : iW ≫ g = iV) :
+    Stacks.AlgebraicGeometry.Space.thickeningRetractionRingMap B S hS hqV hqW hg ≫
+        Stacks.AlgebraicGeometry.Space.thickeningRetractionRestriction B S hS hiW hW hqW =
+      Stacks.AlgebraicGeometry.Space.thickeningRetractionRestriction B S hS hiV hV hqV := by
   ext U x
-  refine (thickeningRetractionRestriction_app_apply hiW hW hqW U.unop _).trans ?_
-  refine Eq.trans ?_ (thickeningRetractionRestriction_app_apply hiV hV hqV U.unop x).symm
-  exact Γ_map_toScheme_comp_apply_of_eq B S hS
-    (retractionSectionChart_comp_chartMap B S hS hqV hqW hg hV hW hig U.unop) x
+  refine (Stacks.AlgebraicGeometry.Space.thickeningRetractionRestriction_app_apply hiW hW hqW U.unop _).trans ?_
+  refine Eq.trans ?_ (Stacks.AlgebraicGeometry.Space.thickeningRetractionRestriction_app_apply hiV hV hqV U.unop x).symm
+  exact Stacks.AlgebraicGeometry.Space.Γ_map_toScheme_comp_apply_of_eq B S hS
+    (Stacks.AlgebraicGeometry.Space.retractionSectionChart_comp_chartMap B S hS hqV hqW hg hV hW hig U.unop) x
 
 /-! ### The identifications are natural -/
 
@@ -404,130 +404,130 @@ section Naturality
 open Deformation.ComplexLift Stacks.TensorByBaseModule
 
 variable (hig : iW ≫ g = iV)
-  {T₀ TV TW : BigFppfOver B S hS} {τV : TV ⟶ T₀} {βV : T₀ ⟶ TV} {τW : TW ⟶ T₀} {βW : T₀ ⟶ TW}
+  {T₀ TV TW : Stacks.AlgebraicGeometry.BigFppfOver B S hS} {τV : TV ⟶ T₀} {βV : T₀ ⟶ TV} {τW : TW ⟶ T₀} {βW : T₀ ⟶ TW}
   {e : TW ⟶ TV} {p : X.obj ⟶ yoneda.obj T₀} {p'V : X'V.obj ⟶ yoneda.obj TV}
   {p'W : X'W.obj ⟶ yoneda.obj TW} (hgp : g.hom ≫ p'V = p'W ≫ yoneda.map e)
   (hipV : iV.hom ≫ p'V = p ≫ yoneda.map βV) (hpbV : IsPullback qV.hom p'V p (yoneda.map τV))
   (hβτV : βV ≫ τV = 𝟙 T₀)
   (hipW : iW.hom ≫ p'W = p ≫ yoneda.map βW) (hpbW : IsPullback qW.hom p'W p (yoneda.map τW))
   (hβτW : βW ≫ τW = 𝟙 T₀)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj TV)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj TW)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)]
+  [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj TV)]
+  [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj TW)]
+  [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T₀)]
   (R : Type u) [CommRing R]
-  (φ₀ : CommRingCat.of R ≅ Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj T₀)))
+  (φ₀ : CommRingCat.of R ≅ Scheme.Γ.obj (op ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T₀)))
   {M N : Type u} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
-  (jV : M →+ Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj TV)))
-  (hjβV : ∀ m, Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map βV).op (jV m) = 0)
+  (jV : M →+ Scheme.Γ.obj (op ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj TV)))
+  (hjβV : ∀ m, Scheme.Γ.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map βV).op (jV m) = 0)
   (hjsV : ∀ (c : R) (m : M), jV (c • m) =
-    Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map τV).op (φ₀.hom c) * jV m)
+    Scheme.Γ.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map τV).op (φ₀.hom c) * jV m)
   (hjinjV : Function.Injective jV)
-  (hjkerV : ∀ t, Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map βV).op t = 0 → ∃ m, jV m = t)
+  (hjkerV : ∀ t, Scheme.Γ.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map βV).op t = 0 → ∃ m, jV m = t)
   (hjsqV : ∀ m m', jV m * jV m' = 0)
-  (jW : N →+ Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj TW)))
-  (hjβW : ∀ m, Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map βW).op (jW m) = 0)
+  (jW : N →+ Scheme.Γ.obj (op ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj TW)))
+  (hjβW : ∀ m, Scheme.Γ.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map βW).op (jW m) = 0)
   (hjsW : ∀ (c : R) (m : N), jW (c • m) =
-    Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map τW).op (φ₀.hom c) * jW m)
+    Scheme.Γ.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map τW).op (φ₀.hom c) * jW m)
   (hjinjW : Function.Injective jW)
-  (hjkerW : ∀ t, Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map βW).op t = 0 → ∃ m, jW m = t)
+  (hjkerW : ∀ t, Scheme.Γ.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map βW).op t = 0 → ∃ m, jW m = t)
   (hjsqW : ∀ m m', jW m * jW m' = 0)
   (f : M →ₗ[R] N)
-  (hje : ∀ m, jW (f m) = Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map e).op (jV m))
+  (hje : ∀ m, jW (f m) = Scheme.Γ.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map e).op (jV m))
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj TV)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj TW)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)] in
+omit [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj TV)]
+  [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj TW)]
+  [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T₀)] in
 include hig hgp hje in
 /-- **On the comparison families, `g` is `f`**: `g` carries `s(a) · j_V(m)` to
 `s(a) · j_W(f m)`. -/
-theorem retractionComparisonFamily_naturality (m : M) (U : (SmallEtale B S hS X.obj)ᵒᵖ)
-    (x : (SheafOfModules.unit (ringSheaf (SmallEtale.topology B S hS X.obj)
-      (structureSheaf B S hS X.obj X.property))).val.obj U) :
-    ((retractionComparisonFamily B S hS hiW hW hqW hipW R jW hjβW (f m)).app U).hom x =
-      ((splitIdealMap (thickeningRetractionRingMap B S hS hqV hqW hg)
-          (thickeningRetractionSection_comp_ringMap B S hS hqV hqW hg)
-          (thickeningRetractionRingMap_comp_restriction B S hS hqV hqW hg hiV hV hiW hW
+theorem _root_.Stacks.AlgebraicGeometry.Space.retractionComparisonFamily_naturality (m : M) (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ)
+    (x : (SheafOfModules.unit (ringSheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)
+      (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS X.obj X.property))).val.obj U) :
+    ((Stacks.AlgebraicGeometry.Space.retractionComparisonFamily B S hS hiW hW hqW hipW R jW hjβW (f m)).app U).hom x =
+      ((Stacks.Deformation.ComplexLift.splitIdealMap (Stacks.AlgebraicGeometry.Space.thickeningRetractionRingMap B S hS hqV hqW hg)
+          (Stacks.AlgebraicGeometry.Space.thickeningRetractionSection_comp_ringMap B S hS hqV hqW hg)
+          (Stacks.AlgebraicGeometry.Space.thickeningRetractionRingMap_comp_restriction B S hS hqV hqW hg hiV hV hiW hW
             hig)).val.app
-        U).hom (((retractionComparisonFamily B S hS hiV hV hqV hipV R jV hjβV m).app U).hom x) := by
-  apply splitIdealVal_injective (thickeningRetractionSection B S hS hqW)
-    (thickeningRetractionRestriction B S hS hiW hW hqW)
-  change (thickeningRetractionSection B S hS hqW).hom.app U
-      (show (structureSheaf B S hS X.obj X.property).obj.obj U from x) *
-        retractionBaseFunction B S hS hqW (p' := p'W) U.unop (jW (f m)) =
-    (thickeningRetractionRingMap B S hS hqV hqW hg).hom.app U
-      ((thickeningRetractionSection B S hS hqV).hom.app U
-        (show (structureSheaf B S hS X.obj X.property).obj.obj U from x) *
-        retractionBaseFunction B S hS hqV (p' := p'V) U.unop (jV m))
-  rw [map_mul, thickeningRetractionRingMap_baseFunction B S hS hqV hqW hg hgp U, hje]
+        U).hom (((Stacks.AlgebraicGeometry.Space.retractionComparisonFamily B S hS hiV hV hqV hipV R jV hjβV m).app U).hom x) := by
+  apply Stacks.Deformation.ComplexLift.splitIdealVal_injective (Stacks.AlgebraicGeometry.Space.thickeningRetractionSection B S hS hqW)
+    (Stacks.AlgebraicGeometry.Space.thickeningRetractionRestriction B S hS hiW hW hqW)
+  change (Stacks.AlgebraicGeometry.Space.thickeningRetractionSection B S hS hqW).hom.app U
+      (show (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS X.obj X.property).obj.obj U from x) *
+        Stacks.AlgebraicGeometry.Space.retractionBaseFunction B S hS hqW (p' := p'W) U.unop (jW (f m)) =
+    (Stacks.AlgebraicGeometry.Space.thickeningRetractionRingMap B S hS hqV hqW hg).hom.app U
+      ((Stacks.AlgebraicGeometry.Space.thickeningRetractionSection B S hS hqV).hom.app U
+        (show (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS X.obj X.property).obj.obj U from x) *
+        Stacks.AlgebraicGeometry.Space.retractionBaseFunction B S hS hqV (p' := p'V) U.unop (jV m))
+  rw [map_mul, Stacks.AlgebraicGeometry.Space.thickeningRetractionRingMap_baseFunction B S hS hqV hqW hg hgp U, hje]
   congr 1
   exact (congrArg
-      (fun φ => φ.hom.app U (show (structureSheaf B S hS X.obj X.property).obj.obj U from x))
-    (thickeningRetractionSection_comp_ringMap B S hS hqV hqW hg)).symm
+      (fun φ => φ.hom.app U (show (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS X.obj X.property).obj.obj U from x))
+    (Stacks.AlgebraicGeometry.Space.thickeningRetractionSection_comp_ringMap B S hS hqV hqW hg)).symm
 
 include hig hgp hje in
 /-- **The identification `𝒪_X ⊗_R M ≅ ker r` of the ideal is natural**: under the
 identifications for `X'_V` and `X'_W`, the map of ideals induced by `g` is `𝒪_X ⊗_R f`. -/
-theorem retractionIdealIso_naturality :
-    (tensorByBaseModuleOfHom R (SmallEtale.topology B S hS X.obj)
-        (structureSheaf B S hS X.obj X.property)
-        (SheafOfModules.unit _) (retractionCoefficientMap B S hS (p := p) R φ₀.hom)).map
+theorem _root_.Stacks.AlgebraicGeometry.Space.retractionIdealIso_naturality :
+    (tensorByBaseModuleOfHom R (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)
+        (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS X.obj X.property)
+        (SheafOfModules.unit _) (Stacks.AlgebraicGeometry.Space.retractionCoefficientMap B S hS (p := p) R φ₀.hom)).map
         (ModuleCat.ofHom f) ≫
-      (retractionIdealIso hiW hW hipW hpbW hβτW jW hjβW hjsW hjinjW hjkerW).hom =
-    (retractionIdealIso hiV hV hipV hpbV hβτV jV hjβV hjsV hjinjV hjkerV).hom ≫
-      splitIdealMap (thickeningRetractionRingMap B S hS hqV hqW hg)
-        (thickeningRetractionSection_comp_ringMap B S hS hqV hqW hg)
-        (thickeningRetractionRingMap_comp_restriction B S hS hqV hqW hg hiV hV hiW hW hig) :=
-  tensorByBaseModuleIsoOfComparisonOfHom_naturality R (SmallEtale.topology B S hS X.obj)
-    (structureSheaf B S hS X.obj X.property) (SheafOfModules.unit _)
-    (retractionCoefficientMap B S hS (p := p) R φ₀.hom) (ModuleCat.ofHom f) _ _
-    (retractionComparisonFamily_add B S hS hiV hV hqV hipV R jV hjβV)
-    (retractionComparisonFamily_smul B S hS hiV hV hqV hipV jV hjβV hpbV hjsV) _
-    (retractionComparisonFamily_add B S hS hiW hW hqW hipW R jW hjβW)
-    (retractionComparisonFamily_smul B S hS hiW hW hqW hipW jW hjβW hpbW hjsW) _
-    (generate_isAffine_chart_mem B S hS X)
-    (fun U hU => (bijective_comparisonApp_iff R (SmallEtale.topology B S hS X.obj)
-      (structureSheaf B S hS X.obj X.property) (SheafOfModules.unit _)
-      (retractionCoefficientMap B S hS (p := p) R φ₀.hom) (ModuleCat.of R M) _ _ _ _ (op U)).mpr
-      (bijective_retractionComparison hiV hV hipV hpbV hβτV jV hjβV hjsV hjinjV hjkerV U hU))
-    (fun U hU => (bijective_comparisonApp_iff R (SmallEtale.topology B S hS X.obj)
-      (structureSheaf B S hS X.obj X.property) (SheafOfModules.unit _)
-      (retractionCoefficientMap B S hS (p := p) R φ₀.hom) (ModuleCat.of R N) _ _ _ _ (op U)).mpr
-      (bijective_retractionComparison hiW hW hipW hpbW hβτW jW hjβW hjsW hjinjW hjkerW U hU))
-    (retractionComparisonFamily_naturality B S hS hqV hqW hg hiV hV hiW hW hig hgp hipV hipW R
+      (Stacks.AlgebraicGeometry.Space.retractionIdealIso hiW hW hipW hpbW hβτW jW hjβW hjsW hjinjW hjkerW).hom =
+    (Stacks.AlgebraicGeometry.Space.retractionIdealIso hiV hV hipV hpbV hβτV jV hjβV hjsV hjinjV hjkerV).hom ≫
+      Stacks.Deformation.ComplexLift.splitIdealMap (Stacks.AlgebraicGeometry.Space.thickeningRetractionRingMap B S hS hqV hqW hg)
+        (Stacks.AlgebraicGeometry.Space.thickeningRetractionSection_comp_ringMap B S hS hqV hqW hg)
+        (Stacks.AlgebraicGeometry.Space.thickeningRetractionRingMap_comp_restriction B S hS hqV hqW hg hiV hV hiW hW hig) :=
+  tensorByBaseModuleIsoOfComparisonOfHom_naturality R (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)
+    (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS X.obj X.property) (SheafOfModules.unit _)
+    (Stacks.AlgebraicGeometry.Space.retractionCoefficientMap B S hS (p := p) R φ₀.hom) (ModuleCat.ofHom f) _ _
+    (Stacks.AlgebraicGeometry.Space.retractionComparisonFamily_add B S hS hiV hV hqV hipV R jV hjβV)
+    (Stacks.AlgebraicGeometry.Space.retractionComparisonFamily_smul B S hS hiV hV hqV hipV jV hjβV hpbV hjsV) _
+    (Stacks.AlgebraicGeometry.Space.retractionComparisonFamily_add B S hS hiW hW hqW hipW R jW hjβW)
+    (Stacks.AlgebraicGeometry.Space.retractionComparisonFamily_smul B S hS hiW hW hqW hipW jW hjβW hpbW hjsW) _
+    (Stacks.AlgebraicGeometry.Space.generate_isAffine_chart_mem B S hS X)
+    (fun U hU => (bijective_comparisonApp_iff R (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)
+      (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS X.obj X.property) (SheafOfModules.unit _)
+      (Stacks.AlgebraicGeometry.Space.retractionCoefficientMap B S hS (p := p) R φ₀.hom) (ModuleCat.of R M) _ _ _ _ (op U)).mpr
+      (Stacks.AlgebraicGeometry.Space.bijective_retractionComparison hiV hV hipV hpbV hβτV jV hjβV hjsV hjinjV hjkerV U hU))
+    (fun U hU => (bijective_comparisonApp_iff R (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)
+      (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS X.obj X.property) (SheafOfModules.unit _)
+      (Stacks.AlgebraicGeometry.Space.retractionCoefficientMap B S hS (p := p) R φ₀.hom) (ModuleCat.of R N) _ _ _ _ (op U)).mpr
+      (Stacks.AlgebraicGeometry.Space.bijective_retractionComparison hiW hW hipW hpbW hβτW jW hjβW hjsW hjinjW hjkerW U hU))
+    (Stacks.AlgebraicGeometry.Space.retractionComparisonFamily_naturality B S hS hqV hqW hg hiV hV hiW hW hig hgp hipV hipW R
       jV hjβV jW hjβW f hje)
 
 include hig hgp hje in
 /-- **The identification `q_* 𝒪_{X'} ≅ 𝒪_X[𝒪_X ⊗_R M]` is natural**: under the identifications for
 `X'_V` and `X'_W`, the ring map `q_{V*} 𝒪_{X'_V} ⟶ q_{W*} 𝒪_{X'_W}` of `g` is the map
 `𝒪_X[𝒪_X ⊗_R M] ⟶ 𝒪_X[𝒪_X ⊗_R N]` induced by `𝒪_X ⊗_R f`. -/
-theorem thickeningRetractionRingIso_naturality :
-    thickeningRetractionRingMap B S hS hqV hqW hg ≫
-        (thickeningRetractionRingIso hiW hW hipW hpbW hβτW jW hjβW hjsW hjinjW hjkerW hjsqW).hom =
-      (thickeningRetractionRingIso hiV hV hipV hpbV hβτV jV hjβV hjsV hjinjV hjkerV hjsqV).hom ≫
-        sqZeroExtSheafAnySiteMap
-          ((tensorByBaseModuleOfHom R (SmallEtale.topology B S hS X.obj)
-            (structureSheaf B S hS X.obj X.property) (SheafOfModules.unit _)
-            (retractionCoefficientMap B S hS (p := p) R φ₀.hom)).map (ModuleCat.ofHom f)) := by
-  have hI := retractionIdealIso_naturality B S hS hqV hqW hg hiV hV hiW hW hig hgp hipV hpbV hβτV
+theorem _root_.Stacks.AlgebraicGeometry.Space.thickeningRetractionRingIso_naturality :
+    Stacks.AlgebraicGeometry.Space.thickeningRetractionRingMap B S hS hqV hqW hg ≫
+        (Stacks.AlgebraicGeometry.Space.thickeningRetractionRingIso hiW hW hipW hpbW hβτW jW hjβW hjsW hjinjW hjkerW hjsqW).hom =
+      (Stacks.AlgebraicGeometry.Space.thickeningRetractionRingIso hiV hV hipV hpbV hβτV jV hjβV hjsV hjinjV hjkerV hjsqV).hom ≫
+        Stacks.Deformation.ComplexLift.sqZeroExtSheafAnySiteMap
+          ((tensorByBaseModuleOfHom R (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)
+            (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS X.obj X.property) (SheafOfModules.unit _)
+            (Stacks.AlgebraicGeometry.Space.retractionCoefficientMap B S hS (p := p) R φ₀.hom)).map (ModuleCat.ofHom f)) := by
+  have hI := Stacks.AlgebraicGeometry.Space.retractionIdealIso_naturality B S hS hqV hqW hg hiV hV hiW hW hig hgp hipV hpbV hβτV
     hipW hpbW hβτW R φ₀ jV hjβV hjsV hjinjV hjkerV jW hjβW hjsW hjinjW hjkerW f hje
-  have hspl := splitSqZeroExtIso_inv_naturality (thickeningRetractionRingMap B S hS hqV hqW hg)
-    (thickeningRetractionSection_comp_ringMap B S hS hqV hqW hg)
-    (thickeningRetractionRingMap_comp_restriction B S hS hqV hqW hg hiV hV hiW hW hig)
-    (thickeningRetraction_mul_eq_zero hiV hV hipV hpbV hβτV jV hjβV hjsV hjinjV hjkerV hjsqV)
-    (thickeningRetraction_mul_eq_zero hiW hW hipW hpbW hβτW jW hjβW hjsW hjinjW hjkerW hjsqW)
-    (thickeningRetractionSection_comp_restriction B S hS hiV hV hqV)
-    (thickeningRetractionSection_comp_restriction B S hS hiW hW hqW)
-  refine (congrArg (thickeningRetractionRingMap B S hS hqV hqW hg ≫ ·)
-    (show (thickeningRetractionRingIso hiW hW hipW hpbW hβτW jW hjβW hjsW hjinjW hjkerW
-      hjsqW).hom = _ ≫ sqZeroExtSheafAnySiteMap
-        (retractionIdealIso hiW hW hipW hpbW hβτW jW hjβW hjsW hjinjW hjkerW).inv
+  have hspl := Stacks.Deformation.ComplexLift.splitSqZeroExtIso_inv_naturality (Stacks.AlgebraicGeometry.Space.thickeningRetractionRingMap B S hS hqV hqW hg)
+    (Stacks.AlgebraicGeometry.Space.thickeningRetractionSection_comp_ringMap B S hS hqV hqW hg)
+    (Stacks.AlgebraicGeometry.Space.thickeningRetractionRingMap_comp_restriction B S hS hqV hqW hg hiV hV hiW hW hig)
+    (Stacks.AlgebraicGeometry.Space.thickeningRetraction_mul_eq_zero hiV hV hipV hpbV hβτV jV hjβV hjsV hjinjV hjkerV hjsqV)
+    (Stacks.AlgebraicGeometry.Space.thickeningRetraction_mul_eq_zero hiW hW hipW hpbW hβτW jW hjβW hjsW hjinjW hjkerW hjsqW)
+    (Stacks.AlgebraicGeometry.Space.thickeningRetractionSection_comp_restriction B S hS hiV hV hqV)
+    (Stacks.AlgebraicGeometry.Space.thickeningRetractionSection_comp_restriction B S hS hiW hW hqW)
+  refine (congrArg (Stacks.AlgebraicGeometry.Space.thickeningRetractionRingMap B S hS hqV hqW hg ≫ ·)
+    (show (Stacks.AlgebraicGeometry.Space.thickeningRetractionRingIso hiW hW hipW hpbW hβτW jW hjβW hjsW hjinjW hjkerW
+      hjsqW).hom = _ ≫ Stacks.Deformation.ComplexLift.sqZeroExtSheafAnySiteMap
+        (Stacks.AlgebraicGeometry.Space.retractionIdealIso hiW hW hipW hpbW hβτW jW hjβW hjsW hjinjW hjkerW).inv
       from rfl)).trans ?_
   refine Eq.trans ?_ (congrArg (· ≫ _)
-    (show (thickeningRetractionRingIso hiV hV hipV hpbV hβτV jV hjβV hjsV hjinjV hjkerV
-      hjsqV).hom = _ ≫ sqZeroExtSheafAnySiteMap
-        (retractionIdealIso hiV hV hipV hpbV hβτV jV hjβV hjsV hjinjV hjkerV).inv from rfl)).symm
+    (show (Stacks.AlgebraicGeometry.Space.thickeningRetractionRingIso hiV hV hipV hpbV hβτV jV hjβV hjsV hjinjV hjkerV
+      hjsqV).hom = _ ≫ Stacks.Deformation.ComplexLift.sqZeroExtSheafAnySiteMap
+        (Stacks.AlgebraicGeometry.Space.retractionIdealIso hiV hV hipV hpbV hβτV jV hjβV hjsV hjinjV hjkerV).inv from rfl)).symm
   rw [Iso.symm_hom, Iso.symm_hom, ← Category.assoc, hspl, Category.assoc, Category.assoc]
-  exact congrArg (_ ≫ ·) (sqZeroExtSheafAnySiteMap_inv_naturality _ _ _ _ hI)
+  exact congrArg (_ ≫ ·) (Stacks.Deformation.ComplexLift.sqZeroExtSheafAnySiteMap_inv_naturality _ _ _ _ hI)
 
 end Naturality
 
@@ -535,21 +535,21 @@ end Naturality
 
 section SquareZero
 
-open Deformation.Artin Deformation.ComplexLift Stacks.TensorByBaseModule
+open _root_.Stacks.Deformation.Artin Deformation.ComplexLift Stacks.TensorByBaseModule
 
 variable (k : Type u) [CommRing k] (toS : Spec (.of k) ⟶ S) (hk : B.Contains (Spec (.of k)))
 
 /-- **The functions `(0, v)` of `Spec k[V]` are natural in `V`**: `Spec k[W] ⟶ Spec k[V]` pulls
 `(0, v)` back to `(0, f v)`. -/
-theorem dualNumbersIdealInclusion_naturality {V W : SiteModule k B} (f : V ⟶ W) (v : V.obj) :
-    dualNumbersIdealInclusion k B S hS toS W (f.hom v) =
-      Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (squareZeroOverMap k B S hS toS f)).op
-        (dualNumbersIdealInclusion k B S hS toS V v) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.dualNumbersIdealInclusion_naturality {V W : SiteModule k B} (f : V ⟶ W) (v : V.obj) :
+    Stacks.AlgebraicGeometry.Space.dualNumbersIdealInclusion k B S hS toS W (f.hom v) =
+      Scheme.Γ.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (squareZeroOverMap k B S hS toS f)).op
+        (Stacks.AlgebraicGeometry.Space.dualNumbersIdealInclusion k B S hS toS V v) := by
   have h := congrArg (fun φ => CommRingCat.Hom.hom φ (TrivSqZeroExt.inr v))
     (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (TrivSqZeroExt.map f.hom.hom).toRingHom))
   refine Eq.trans ?_ h
-  rw [dualNumbersIdealInclusion_apply]
-  exact congrArg (squareZeroSectionsEquiv k B S hS toS W) (TrivSqZeroExt.map_inr f.hom.hom v).symm
+  rw [Stacks.AlgebraicGeometry.Space.dualNumbersIdealInclusion_apply]
+  exact congrArg (Stacks.AlgebraicGeometry.Space.squareZeroSectionsEquiv k B S hS toS W) (TrivSqZeroExt.map_inr f.hom.hom v).symm
 
 variable {k B S hS toS hk} {V W : SiteModule k B} (f : V ⟶ W)
   (p : X.obj ⟶ yoneda.obj (algebraOver k B S hS toS hk))
@@ -564,7 +564,7 @@ include hV hW in
 over `Spec k[W] ⟶ Spec k[V]`, compatible with the sections, the identifications
 `q_* 𝒪_{X'} ≅ 𝒪_X[𝒪_X ⊗_k -]` carry the pullback of functions along `g` to the map induced by
 `𝒪_X ⊗_k f`. -/
-theorem squareZeroRetractionRingIso_naturality
+theorem _root_.Stacks.AlgebraicGeometry.Space.squareZeroRetractionRingIso_naturality
     (hipV : iV.hom ≫ p'V = p ≫ yoneda.map (squareZeroArrow k B S hS toS hk V))
     (hpbV : IsPullback qV.hom p'V p (yoneda.map τV))
     (hβτV : squareZeroArrow k B S hS toS hk V ≫ τV = 𝟙 _)
@@ -573,30 +573,30 @@ theorem squareZeroRetractionRingIso_naturality
     (hβτW : squareZeroArrow k B S hS toS hk W ≫ τW = 𝟙 _)
     (hig : iW ≫ g = iV)
     (hgp : g.hom ≫ p'V = p'W ≫ yoneda.map (squareZeroOverMap k B S hS toS f)) :
-    (squareZeroRetractionRingIso hiV hV hipV hpbV hβτV).hom ≫
-        sqZeroExtSheafAnySiteMap
-          ((tensorByBaseModuleOfHom k (SmallEtale.topology B S hS X.obj)
-            (structureSheaf B S hS X.obj X.property) (SheafOfModules.unit _)
-            (squareZeroCoefficientMap k B S hS toS hk p)).map f.hom) =
-      thickeningRetractionRingMap B S hS hqV hqW hg ≫
-        (squareZeroRetractionRingIso hiW hW hipW hpbW hβτW).hom :=
-  (thickeningRetractionRingIso_naturality B S hS hqV hqW (hg := hg) (hiV := hiV) (hV := hV)
+    (Stacks.AlgebraicGeometry.Space.squareZeroRetractionRingIso hiV hV hipV hpbV hβτV).hom ≫
+        Stacks.Deformation.ComplexLift.sqZeroExtSheafAnySiteMap
+          ((tensorByBaseModuleOfHom k (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)
+            (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS X.obj X.property) (SheafOfModules.unit _)
+            (Stacks.AlgebraicGeometry.Space.squareZeroCoefficientMap k B S hS toS hk p)).map f.hom) =
+      Stacks.AlgebraicGeometry.Space.thickeningRetractionRingMap B S hS hqV hqW hg ≫
+        (Stacks.AlgebraicGeometry.Space.squareZeroRetractionRingIso hiW hW hipW hpbW hβτW).hom :=
+  (Stacks.AlgebraicGeometry.Space.thickeningRetractionRingIso_naturality B S hS hqV hqW (hg := hg) (hiV := hiV) (hV := hV)
     (hiW := hiW) (hW := hW) (hig := hig) (hgp := hgp) (hipV := hipV) (hpbV := hpbV)
     (hβτV := hβτV) (hipW := hipW) (hpbW := hpbW) (hβτW := hβτW) (R := k)
-    (φ₀ := squareZeroBaseIso k B S hS toS hk)
-    (jV := dualNumbersIdealInclusion k B S hS toS V)
-    (hjβV := dualNumbersIdealInclusion_retraction k B S hS toS hk V)
-    (hjsV := dualNumbersIdealInclusion_smul hβτV)
-    (hjinjV := dualNumbersIdealInclusion_injective k B S hS toS V)
-    (hjkerV := dualNumbersIdealInclusion_surjective_ker k B S hS toS hk V)
-    (hjsqV := dualNumbersIdealInclusion_mul k B S hS toS V)
-    (jW := dualNumbersIdealInclusion k B S hS toS W)
-    (hjβW := dualNumbersIdealInclusion_retraction k B S hS toS hk W)
-    (hjsW := dualNumbersIdealInclusion_smul hβτW)
-    (hjinjW := dualNumbersIdealInclusion_injective k B S hS toS W)
-    (hjkerW := dualNumbersIdealInclusion_surjective_ker k B S hS toS hk W)
-    (hjsqW := dualNumbersIdealInclusion_mul k B S hS toS W) (f := f.hom.hom)
-    (hje := dualNumbersIdealInclusion_naturality B S hS k toS f)).symm
+    (φ₀ := Stacks.AlgebraicGeometry.Space.squareZeroBaseIso k B S hS toS hk)
+    (jV := Stacks.AlgebraicGeometry.Space.dualNumbersIdealInclusion k B S hS toS V)
+    (hjβV := Stacks.AlgebraicGeometry.Space.dualNumbersIdealInclusion_retraction k B S hS toS hk V)
+    (hjsV := Stacks.AlgebraicGeometry.Space.dualNumbersIdealInclusion_smul hβτV)
+    (hjinjV := Stacks.AlgebraicGeometry.Space.dualNumbersIdealInclusion_injective k B S hS toS V)
+    (hjkerV := Stacks.AlgebraicGeometry.Space.dualNumbersIdealInclusion_surjective_ker k B S hS toS hk V)
+    (hjsqV := Stacks.AlgebraicGeometry.Space.dualNumbersIdealInclusion_mul k B S hS toS V)
+    (jW := Stacks.AlgebraicGeometry.Space.dualNumbersIdealInclusion k B S hS toS W)
+    (hjβW := Stacks.AlgebraicGeometry.Space.dualNumbersIdealInclusion_retraction k B S hS toS hk W)
+    (hjsW := Stacks.AlgebraicGeometry.Space.dualNumbersIdealInclusion_smul hβτW)
+    (hjinjW := Stacks.AlgebraicGeometry.Space.dualNumbersIdealInclusion_injective k B S hS toS W)
+    (hjkerW := Stacks.AlgebraicGeometry.Space.dualNumbersIdealInclusion_surjective_ker k B S hS toS hk W)
+    (hjsqW := Stacks.AlgebraicGeometry.Space.dualNumbersIdealInclusion_mul k B S hS toS W) (f := f.hom.hom)
+    (hje := Stacks.AlgebraicGeometry.Space.dualNumbersIdealInclusion_naturality B S hS k toS f)).symm
 
 section Field
 
@@ -611,7 +611,7 @@ include hV hW in
 /-- **`squareZeroRetractionRingIso_naturality` for finite-dimensional `V`, `W`**: the map induced
 by `𝒪_X ⊗_k f` is `Deformation.ComplexLift.coefficientRingMap` of the `k`-algebra structure of
 `𝒪_X` through `p`. -/
-theorem squareZeroRetractionRingIso_naturality_coefficientRingMap
+theorem _root_.Stacks.AlgebraicGeometry.Space.squareZeroRetractionRingIso_naturality_coefficientRingMap
     (hipV : iV.hom ≫ p'V =
       p ≫ yoneda.map (squareZeroArrow k B S hS toS hk ((fgSiteModule B hk).obj V)))
     (hpbV : IsPullback qV.hom p'V p (yoneda.map τV))
@@ -623,11 +623,11 @@ theorem squareZeroRetractionRingIso_naturality_coefficientRingMap
     (hig : iW ≫ g = iV)
     (hgp : g.hom ≫ p'V =
       p'W ≫ yoneda.map (squareZeroOverMap k B S hS toS ((fgSiteModule B hk).map f))) :
-    (squareZeroRetractionRingIso hiV hV hipV hpbV hβτV).hom ≫
-        coefficientRingMap (squareZeroCoefficientMap k B S hS toS hk p) f =
-      thickeningRetractionRingMap B S hS hqV hqW hg ≫
-        (squareZeroRetractionRingIso hiW hW hipW hpbW hβτW).hom :=
-  squareZeroRetractionRingIso_naturality (hqV := hqV) (hqW := hqW) (hg := hg) (hiV := hiV)
+    (Stacks.AlgebraicGeometry.Space.squareZeroRetractionRingIso hiV hV hipV hpbV hβτV).hom ≫
+        Stacks.Deformation.ComplexLift.coefficientRingMap (Stacks.AlgebraicGeometry.Space.squareZeroCoefficientMap k B S hS toS hk p) f =
+      Stacks.AlgebraicGeometry.Space.thickeningRetractionRingMap B S hS hqV hqW hg ≫
+        (Stacks.AlgebraicGeometry.Space.squareZeroRetractionRingIso hiW hW hipW hpbW hβτW).hom :=
+  Stacks.AlgebraicGeometry.Space.squareZeroRetractionRingIso_naturality (hqV := hqV) (hqW := hqW) (hg := hg) (hiV := hiV)
     (hV := hV) (hiW := hiW) (hW := hW) (f := (fgSiteModule B hk).map f) (p := p) hipV hpbV hβτV
     hipW hpbW hβτW hig hgp
 

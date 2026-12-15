@@ -84,7 +84,7 @@ def KummerPointClassReductionSquare (K : Type u) [Field K] (ℓ : ℕ) : Prop :=
 
 /-- `x ↦ (n • x) ∘ y` is `x ↦ x ∘ (n • y)`. -/
 theorem nsmul_comp_eq_comp_nsmul {C : Type*} [Category C] [Abelian C] [HasExt C] {A B B' : C}
-    {p q s : ℕ} (x : Ext A B p) (y : Ext B B' q) (hpq : p + q = s) (m : ℕ) :
+    {p q s : ℕ} (x : CategoryTheory.Abelian.Ext A B p) (y : CategoryTheory.Abelian.Ext B B' q) (hpq : p + q = s) (m : ℕ) :
     (m • x).comp y hpq = x.comp (m • y) hpq := by
   induction m with
   | zero => rw [zero_smul, zero_smul, Ext.zero_comp, Ext.comp_zero]
@@ -114,9 +114,9 @@ theorem kummerPointClassLevelReduction_of_reductionSquare (K : Type u) [Field K]
   change (Ext.mk₀ (unitSheafReduction Y (dvd_pow_self ℓ (Nat.succ_ne_zero r)))).comp
       ((kummerPointClass hζ' hℓ fY n D z').mapExactFunctor _) _ =
     (Ext.mk₀ (unitSheafReduction Y (dvd_pow_self ℓ (Nat.succ_ne_zero r)))).comp
-      ((0 : Ext (unitSheaf (X := Y) ℓ) (unitSheaf (X := Y) ℓ) (2 * d)).mapExactFunctor _) _
+      ((0 : CategoryTheory.Abelian.Ext (unitSheaf (X := Y) ℓ) (unitSheaf (X := Y) ℓ) (2 * d)).mapExactFunctor _) _
   rw [← hs, h0]
-  have hz0 : (0 : Ext (unitSheaf (X := Y) ℓ) (unitSheaf (X := Y) ℓ) (2 * d)).mapExactFunctor
+  have hz0 : (0 : CategoryTheory.Abelian.Ext (unitSheaf (X := Y) ℓ) (unitSheaf (X := Y) ℓ) (2 * d)).mapExactFunctor
       (etaleModuleRestrictScalars
         (ZMod.castHom (dvd_pow_self ℓ (Nat.succ_ne_zero r)) (ZMod ℓ)) Y) = 0 :=
     map_zero (Functor.mapExtAddHom _ _ _ (2 * d))

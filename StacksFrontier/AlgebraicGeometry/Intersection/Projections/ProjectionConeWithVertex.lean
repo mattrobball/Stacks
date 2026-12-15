@@ -36,12 +36,14 @@ over the closed points of `Z` does not.
 * `exists_isOpen_inter_projectionConeWithVertex_eq`: [Stacks, Tag 0B1R].
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits TopologicalSpace
+open _root_.CategoryTheory Limits _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ProjShared
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -106,7 +108,7 @@ variable [FiniteDimensional k V] [Nontrivial V]
 /-- Projective space over a field is a Jacobson space. -/
 private theorem jacobsonSpace_projectiveSpaceOfModule :
     JacobsonSpace (projectiveSpaceOfModule k V) :=
-  LocallyOfFiniteType.jacobsonSpace (projectiveSpaceOfModuleToSpec k V)
+  AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace (projectiveSpaceOfModuleToSpec k V)
 
 /-- **A closed subset lies on the cone over it.** Each closed point of `Z` lies on the line
 joining it to `p`, and over an algebraically closed field `Z` is the closure of its closed
@@ -149,12 +151,12 @@ public theorem closure_projectionCone_diff_singleton_subset [IsAlgClosed k]
       ((projection k V (pointSubmodule k V p)).base ''
         ((projectionDomain k V (pointSubmodule k V p)).ι.base ⁻¹' Z))) :=
     (isClosed_image_projection k V (pointSubmodule k V p) hZ hdisj).preimage
-      (Scheme.Hom.continuous (projection k V (pointSubmodule k V p)))
+      (AlgebraicGeometry.Scheme.Hom.continuous (projection k V (pointSubmodule k V p)))
   obtain ⟨C, hCclosed, hCeq⟩ :=
     (projectionDomain k V (pointSubmodule k V p)).ι.isOpenEmbedding.isInducing.isClosed_iff.mp
       hpre
   have hcone : projectionCone k V p Z = C ∩ {p}ᶜ := by
-    rw [projectionCone, ← hCeq, Set.image_preimage_eq_inter_range, Scheme.Opens.range_ι,
+    rw [projectionCone, ← hCeq, Set.image_preimage_eq_inter_range, AlgebraicGeometry.Scheme.Opens.range_ι,
       coe_mapDomain_pointSubmodule k V p hpc]
   rw [hcone]
   exact fun x hx =>
@@ -293,7 +295,7 @@ public theorem exists_isOpen_inter_projectionConeWithVertex_eq [IsAlgClosed k] [
   · -- the dimension bound
     set f := incidenceVarietyToProj k V (offDiagBaseToProdTwo k V Y Z hY hZ) with hf
     set F := f.base ⁻¹' {p} with hF
-    have hFclosed : IsClosed F := hpc.preimage (Scheme.Hom.continuous f)
+    have hFclosed : IsClosed F := hpc.preimage (AlgebraicGeometry.Scheme.Hom.continuous f)
     -- a closed point of `Z`, the second vertex of a collinear triple through `p`
     obtain ⟨z₀, hz₀Z, hz₀cl⟩ := nonempty_inter_closedPoints
       (Set.ne_empty_iff_nonempty.mp hZne) hZ.isLocallyClosed
@@ -360,3 +362,4 @@ public theorem exists_isOpen_inter_projectionConeWithVertex_eq [IsAlgClosed k] [
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

@@ -48,10 +48,10 @@ open Stacks.AlgebraicGeometry.TopDegreeBaseChange
 `H¹(U, M)` between `H¹(V, g_*M)` and `Γ(V, R¹g_*M)`. -/
 theorem isZero_rightDerived_one_of_isZero_pushforward {U V : Scheme.{u}} (g : U ⟶ V)
     (M : U.Modules)
-    (hH : IsZero (((moduleGlobalSections V).rightDerived 1).obj
+    (hH : IsZero (((AlgebraicGeometry.moduleGlobalSections V).rightDerived 1).obj
       ((Scheme.Modules.pushforward g).obj M)))
     (hR : IsZero (((Scheme.Modules.pushforward g).rightDerived 1).obj M)) :
-    IsZero (((moduleGlobalSections U).rightDerived 1).obj M) := by
+    IsZero (((AlgebraicGeometry.moduleGlobalSections U).rightDerived 1).obj M) := by
   let gR := g.toLRSHom.toShHom
   let FAb := (SheafOfModules.toSheaf U.ringCatSheaf).obj M
   let L := Stacks.Cohomology.LerayLowDegree.abelianLerayLowDegreeData.{u, u} gR.hom.base
@@ -99,7 +99,7 @@ theorem isZero_rightDerived_one_pushforward_pullback {X Y : Scheme.{u}} (c : X �
   refine (Stacks.DerivedIndexing.isZero_rightDerived_obj_iff _ 1 _).2 ?_
   obtain ⟨V, hV, e⟩ := Stacks.Modules.exists_restrict_iso_unit_of_isInvertible G
   refine isZero_of_isZero_restrict_cover V hV _ fun y => ?_
-  have h1 : IsZero (((Scheme.Modules.pushforward (c ∣_ V y)).rightDerivedPlus ((1 : ℕ) : ℤ)).obj
+  have h1 : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (c ∣_ V y)) ((1 : ℕ) : ℤ))).obj
       (SheafOfModules.unit (c ⁻¹ᵁ V y).toScheme.ringCatSheaf)) := by
     rw [Nat.cast_one]
     exact isZero_firstDirectImage_structureSheaf_restrict c (V y) h0'
@@ -107,10 +107,10 @@ theorem isZero_rightDerived_one_pushforward_pullback {X Y : Scheme.{u}} (c : X �
       SheafOfModules.unit (c ⁻¹ᵁ V y).toScheme.ringCatSheaf :=
     (pullbackRestrictComparison c (V y) G).symm ≪≫
       (Scheme.Modules.pullback (c ∣_ V y)).mapIso (e y).some ≪≫
-      Scheme.Modules.pullbackUnitIso (c ∣_ V y)
-  have h2 : IsZero (((Scheme.Modules.pushforward (c ∣_ V y)).rightDerivedPlus ((1 : ℕ) : ℤ)).obj
+      AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (c ∣_ V y)
+  have h2 : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (c ∣_ V y)) ((1 : ℕ) : ℤ))).obj
       ((Scheme.Modules.restrictFunctor (c ⁻¹ᵁ V y).ι).obj ((Scheme.Modules.pullback c).obj G))) :=
-    h1.of_iso (((Scheme.Modules.pushforward (c ∣_ V y)).rightDerivedPlus ((1 : ℕ) : ℤ)).mapIso e₁)
+    h1.of_iso (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (c ∣_ V y)) ((1 : ℕ) : ℤ))).mapIso e₁)
   exact h2.of_iso
     (Stacks.AlgebraicGeometry.SchemeHigherDirectImage.rightDerivedPlusRestrictObjIso c (V y) 1
       _).symm
@@ -132,8 +132,8 @@ theorem isZero_rightDerived_one_pullback (hc : IsStableContraction f g c)
     (_hdim : topologicalKrullDim X ≤ 1) (G : Y.Modules)
     [SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
       (structureSheafRing Y.toRingedSpace).property G]
-    (hG : IsZero (((moduleGlobalSections Y).rightDerived 1).obj G)) :
-    IsZero (((moduleGlobalSections X).rightDerived 1).obj ((Scheme.Modules.pullback c).obj G)) := by
+    (hG : IsZero (((AlgebraicGeometry.moduleGlobalSections Y).rightDerived 1).obj G)) :
+    IsZero (((AlgebraicGeometry.moduleGlobalSections X).rightDerived 1).obj ((Scheme.Modules.pullback c).obj G)) := by
   have hGs : Stacks.SheafOfModules.IsInvertible Y.presheaf
       (structureSheafRing Y.toRingedSpace).property G :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ G).mpr ‹_›
@@ -142,12 +142,12 @@ theorem isZero_rightDerived_one_pullback (hc : IsStableContraction f g c)
     (NatTrans.isIso_iff_isIso_app _).2 fun W =>
       Stacks.Curves.DualizingPullback.isIso_app_of_isIso_unitToPushforwardObjUnit c
         hc.isIso_unitToPushforwardObjUnit W.unop
-  have hu := Scheme.Modules.isIso_unit_app_of_isIso_c c G
+  have hu := AlgebraicGeometry.Scheme.Modules.isIso_unit_app_of_isIso_c c G
   have hR : IsZero (((Scheme.Modules.pushforward c).rightDerived 1).obj
       ((Scheme.Modules.pullback c).obj G)) :=
     isZero_rightDerived_one_pushforward_pullback c hc.isZero_rightDerived_one G
   refine isZero_rightDerived_one_of_isZero_pushforward c _ ?_ hR
-  exact hG.of_iso (((moduleGlobalSections Y).rightDerived 1).mapIso
+  exact hG.of_iso (((AlgebraicGeometry.moduleGlobalSections Y).rightDerived 1).mapIso
     (asIso ((Scheme.Modules.pullbackPushforwardAdjunction c).unit.app G)).symm)
 
 end IsStableContraction

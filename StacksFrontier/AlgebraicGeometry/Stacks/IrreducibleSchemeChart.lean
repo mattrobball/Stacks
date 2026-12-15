@@ -66,19 +66,21 @@ schemes. The given `h` is only 2-isomorphic to the induced 1-morphism, which is 
 * [Stacks Project, Tag 0DS4](https://stacks.math.columbia.edu/tag/0DS4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 /-- **A nonempty locally Noetherian scheme has an irreducible nonempty affine open.** An
 irreducible component of the underlying space contains a nonempty open subset, the affine opens
 are a basis, and a nonempty open subset of an irreducible set is irreducible. -/
-theorem exists_isAffineOpen_isIrreducible (X : Scheme.{u}) [IsLocallyNoetherian X] [Nonempty X] :
-    ∃ W : X.Opens, IsAffineOpen W ∧ IsIrreducible (W : Set X) := by
+theorem exists_isAffineOpen_isIrreducible (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] [Nonempty X] :
+    ∃ W : X.Opens, AlgebraicGeometry.IsAffineOpen W ∧ IsIrreducible (W : Set X) := by
   obtain ⟨x⟩ := ‹Nonempty X›
   -- the irreducible component through `x` contains a nonempty open set: a Noetherian open
   -- neighbourhood of `x` meets it in an irreducible component of the neighbourhood
@@ -96,14 +98,14 @@ theorem exists_isAffineOpen_isIrreducible (X : Scheme.{u}) [IsLocallyNoetherian 
       exact hVT hv⟩
   obtain ⟨y, hy⟩ := hOne
   obtain ⟨W, hWaff, hyW, hWO⟩ :=
-    exists_isAffineOpen_mem_and_subset (U := ⟨O, hOopen⟩) hy
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⟨O, hOopen⟩) hy
   exact ⟨W, hWaff,
     ⟨⟨y, hyW⟩, (isIrreducible_irreducibleComponent (x := x)).2.open_subset W.is_open'
       (hWO.trans hOT)⟩⟩
 
 namespace Stack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A nonempty locally Noetherian algebraic stack over `S` has a smooth chart by an affine,
 irreducible, locally Noetherian scheme of the site.**
@@ -117,11 +119,11 @@ theorem exists_irreducible_affine_smooth_chart (𝒵 : AlgebraicStacks.{u, w} B 
     (hne : Nonempty (AlgebraicStacks.points B S hS 𝒵)) :
     ∃ (V : BigFppfOver B S hS) (a : schemeStack.{u, w} B S hS V ⟶ 𝒵),
       AlgebraicStacks.IsSmooth B S hS a ∧
-        IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
           IrreducibleSpace ((BigFppfOver.toScheme B S hS).obj V) ∧
-            IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) := by
+            AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) := by
   obtain ⟨U, a₀, ha₀sm, ha₀surj⟩ := exists_smooth_surjective_schemeStack.{u, w} B S hS 𝒵
-  let : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
+  let : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
     AlgebraicStacks.isLocallyNoetherian_of_isSmooth B S hS U 𝒵 h𝒵 a₀ ha₀sm
   let := pointTopology B S hS (schemeFibredCategory B S hS U)
   have : Nonempty ((BigFppfOver.toScheme B S hS).obj U) := by
@@ -158,11 +160,11 @@ presheaves of Stacks 04SW; for the 1-morphism induced by a morphism of the site 
 theorem locallyOfFiniteType_siteMap {A V : BigFppfOver B S hS}
     (h : schemeStack.{u, w} B S hS A ⟶ schemeStack.{u, w} B S hS V)
     (hh : AlgebraicStacks.IsLocallyOfFiniteType B S hS h) :
-    LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (siteMap B S hS h)) := by
+    AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (siteMap B S hS h)) := by
   have hmap : AlgebraicStacks.IsLocallyOfFiniteType B S hS
       (schemeStackMap.{u, w} B S hS (siteMap B S hS h)) :=
     AlgebraicStacks.isLocallyOfFiniteType_of_twoIso B S hS
-      (Bicategory.InducedBicategory.isoHom (schemeStackMapIso B S hS h)) hh
+      (CategoryTheory.Bicategory.InducedBicategory.isoHom (schemeStackMapIso B S hS h)) hh
   refine (Space.isLocallyOfFiniteType_yoneda_map_iff B S hS (siteMap B S hS h)).1 ?_
   rw [← representingMap_schemeStackMap.{u, w} B S hS (siteMap B S hS h)]
   refine (hasPropertyOnSomeSmoothDiagram_iff_represented.{u, w} B S hS _
@@ -179,3 +181,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

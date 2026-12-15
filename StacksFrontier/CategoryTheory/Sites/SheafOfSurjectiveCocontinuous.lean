@@ -14,11 +14,13 @@ amalgamation there is one upstairs because every member of the sieve differs fro
 member of the pulled back sieve by an isomorphism.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 universe w v₀ u₀ v u u' v'
 
@@ -63,3 +65,4 @@ theorem isSheaf_of_isSheaf_comp_of_factor' {A : Type u'} [Category.{v'} A] (P : 
 end CategoryTheory.Presheaf
 
 end
+end Stacks

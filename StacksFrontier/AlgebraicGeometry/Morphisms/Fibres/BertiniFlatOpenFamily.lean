@@ -141,7 +141,7 @@ theorem exists_nonempty_opens_flat_universalFamilyMapOver [Smooth D.toBase]
   have := D.irreducibleSpace_parameterBase
   have : LocallyOfFiniteType D.universalFamilyMap := D.locallyOfFiniteType_universalFamily
   obtain ⟨W, hW, hflat, -⟩ :=
-    exists_dense_open_flat_finitePresentation_structureSheaf D.universalFamilyMap
+    AlgebraicGeometry.exists_dense_open_flat_finitePresentation_structureSheaf D.universalFamilyMap
   refine ⟨W, hW.nonempty, ?_⟩
   rw [universalFamilyMapOver, ← Scheme.Hom.resLE_comp_ι (f := D.universalFamilyMap) (U := W)
     (V := D.universalFamilyMap ⁻¹ᵁ W) le_rfl]
@@ -183,7 +183,7 @@ theorem mem_smoothLocus_of_isPullback_of_mem_smoothLocus [Smooth D.toBase]
       IsOpenImmersion.lift (D.universalDivisorSchemeOver W).ι c hrange ⁻¹ᵁ
         (D.universalFamilyMapOver W).smoothLocus :=
     have := hflat
-    Scheme.Hom.smoothLocus_eq_preimage_of_isPullback hbig (Or.inl hflat)
+    AlgebraicGeometry.Scheme.Hom.smoothLocus_eq_preimage_of_isPullback hbig (Or.inl hflat)
   rw [hlift, Scheme.Hom.mem_preimage, D.smoothLocus_universalFamilyMapOver W,
     Scheme.Hom.mem_preimage] at hz
   rwa [← Scheme.Hom.comp_apply, hfac] at hz
@@ -210,15 +210,15 @@ theorem universalFamilyMapOver_comp_over :
 /-- **The projection `Σ_W → X`** of the non-smooth locus of `q⁻¹(W) → 𝔸^r_k` to the ambient
 scheme. -/
 def nonSmoothToXOver [Smooth D.toBase] :
-    (D.universalFamilyMapOver W).nonSmoothSubscheme ⟶ D.X :=
-  (D.universalFamilyMapOver W).nonSmoothSubschemeι ≫ (D.universalDivisorSchemeOver W).ι ≫
+    (AlgebraicGeometry.Scheme.Hom.nonSmoothSubscheme (D.universalFamilyMapOver W)) ⟶ D.X :=
+  (AlgebraicGeometry.Scheme.Hom.nonSmoothSubschemeι (D.universalFamilyMapOver W)) ≫ (D.universalDivisorSchemeOver W).ι ≫
     D.universalDivisor.subschemeι ≫ D.parameterProjection
 
 /-- **The projection `Σ_W → X` lies over `Spec k`**, which is the compatibility square the
 dimension count consumes. -/
 theorem nonSmoothToXOver_comp_toBase [Smooth D.toBase] :
     D.nonSmoothToXOver W ≫ D.toBase =
-      (D.universalFamilyMapOver W).nonSmoothSubschemeι ≫ D.universalDivisorToBaseOver W := by
+      (AlgebraicGeometry.Scheme.Hom.nonSmoothSubschemeι (D.universalFamilyMapOver W)) ≫ D.universalDivisorToBaseOver W := by
   rw [nonSmoothToXOver, universalDivisorToBaseOver, universalDivisorToBase]
   simp only [Category.assoc]
 
@@ -267,7 +267,7 @@ theorem exists_nonempty_opens_subset_smoothLocus_of_fiber_le_over [Smooth D.toBa
     (hW : (W : Set D.parameterBase).Nonempty) {n : ℕ}
     (hnr : n + 1 ≤ Nat.card D.basisIndex)
     (hX : topologicalKrullDim D.X ≤ (n : WithBot ℕ∞))
-    (hfib : ∀ z : (D.universalFamilyMapOver W).nonSmoothSubscheme,
+    (hfib : ∀ z : (AlgebraicGeometry.Scheme.Hom.nonSmoothSubscheme (D.universalFamilyMapOver W)),
       topologicalKrullDimAt ((D.nonSmoothToXOver W).fiber (D.nonSmoothToXOver W z))
           ((D.nonSmoothToXOver W).asFiber z) ≤
         ((Nat.card D.basisIndex - (n + 1) : ℕ) : WithBot ℕ∞)) :
@@ -312,8 +312,8 @@ theorem exists_nonempty_opens_subset_smoothLocus_of_closedPoints_over
         (D.universalFamilyMap.smoothLocus : Set D.universalDivisorScheme) := by
   have := D.irreducibleSpace_parameterBase
   let := D.jacobsonSpace_X
-  have hfib : ∀ z : (D.universalFamilyMapOver W).nonSmoothSubscheme,
-      IsClosed ({z} : Set (D.universalFamilyMapOver W).nonSmoothSubscheme) →
+  have hfib : ∀ z : (AlgebraicGeometry.Scheme.Hom.nonSmoothSubscheme (D.universalFamilyMapOver W)),
+      IsClosed ({z} : Set (AlgebraicGeometry.Scheme.Hom.nonSmoothSubscheme (D.universalFamilyMapOver W))) →
       topologicalKrullDimAt ((D.nonSmoothToXOver W).fiber (D.nonSmoothToXOver W z))
           ((D.nonSmoothToXOver W).asFiber z) +
           topologicalKrullDimAt D.X (D.nonSmoothToXOver W z) ≤
@@ -341,7 +341,7 @@ theorem jacobsonSpace_universalDivisorSchemeOver [LocallyOfFiniteType D.toBase] 
 /-- **`Σ_W` is a Jacobson space**, being locally of finite type over `X`, which is itself
 locally of finite type over the field `k`. -/
 theorem jacobsonSpace_nonSmoothSubschemeOver [Smooth D.toBase] [LocallyOfFiniteType D.toBase] :
-    JacobsonSpace (D.universalFamilyMapOver W).nonSmoothSubscheme :=
+    JacobsonSpace (AlgebraicGeometry.Scheme.Hom.nonSmoothSubscheme (D.universalFamilyMapOver W)) :=
   let := D.jacobsonSpace_X
   LocallyOfFiniteType.jacobsonSpace (D.nonSmoothToXOver W)
 
@@ -350,7 +350,7 @@ theorem fiber_nonSmoothToXOver_le_of_isClosed_singleton [Smooth D.toBase]
     [LocallyOfFiniteType D.toBase] {m : ℕ}
     (hclosed : ∀ x : D.X, IsClosed {x} →
       topologicalKrullDim ((D.nonSmoothToXOver W).fiber x) ≤ (m : WithBot ℕ∞))
-    (z : (D.universalFamilyMapOver W).nonSmoothSubscheme) :
+    (z : (AlgebraicGeometry.Scheme.Hom.nonSmoothSubscheme (D.universalFamilyMapOver W))) :
     topologicalKrullDimAt ((D.nonSmoothToXOver W).fiber (D.nonSmoothToXOver W z))
         ((D.nonSmoothToXOver W).asFiber z) ≤ (m : WithBot ℕ∞) :=
   let := D.jacobsonSpace_X
@@ -369,13 +369,13 @@ theorem topologicalKrullDim_fiber_nonSmoothToXOver_le_of_subset [Smooth D.toBase
           ((D.universalDivisorSchemeOver W).ι.base w)) = x} ⊆ Z)
     (hdim : topologicalKrullDim Z ≤ d) :
     topologicalKrullDim ((D.nonSmoothToXOver W).fiber x) ≤ d := by
-  set ι := (D.universalFamilyMapOver W).nonSmoothSubschemeι with hιdef
+  set ι := (AlgebraicGeometry.Scheme.Hom.nonSmoothSubschemeι (D.universalFamilyMapOver W)) with hιdef
   have hemb : Topology.IsEmbedding ι.base := ι.isClosedEmbedding.isEmbedding
-  set A : Set (D.universalFamilyMapOver W).nonSmoothSubscheme :=
+  set A : Set (AlgebraicGeometry.Scheme.Hom.nonSmoothSubscheme (D.universalFamilyMapOver W)) :=
     (D.nonSmoothToXOver W).base ⁻¹' {x} with hAdef
   have himg : ι.base '' A ⊆ Z := by
     rintro _ ⟨z, hz, rfl⟩
-    exact hZ ⟨Scheme.Hom.notMem_smoothLocus_nonSmoothSubschemeι _ z, hz⟩
+    exact hZ ⟨AlgebraicGeometry.Scheme.Hom.notMem_smoothLocus_nonSmoothSubschemeι _ z, hz⟩
   refine AlgebraicGeometry.topologicalKrullDim_fiber_le_of_preimage_subset
     (D.nonSmoothToXOver W) x A (le_refl _) ?_
   exact le_trans (le_of_eq (IsHomeomorph.topologicalKrullDim_eq _
@@ -390,7 +390,7 @@ theorem isClosed_nonSmooth_over_over [Smooth D.toBase] {x : D.X} (hx : IsClosed 
         ((D.universalDivisorSchemeOver W).ι.base w)) = x} := by
   have h₁ : IsClosed (((D.universalFamilyMapOver W).smoothLocus :
       Set (D.universalDivisorSchemeOver W).toScheme)ᶜ) :=
-    Scheme.Hom.isClosed_compl_smoothLocus (D.universalFamilyMapOver W)
+    AlgebraicGeometry.Scheme.Hom.isClosed_compl_smoothLocus (D.universalFamilyMapOver W)
   have h₂ : IsClosed (((D.universalDivisorSchemeOver W).ι ≫ D.universalDivisor.subschemeι ≫
       D.parameterProjection).base ⁻¹' {x}) :=
     hx.preimage ((D.universalDivisorSchemeOver W).ι ≫ D.universalDivisor.subschemeι ≫

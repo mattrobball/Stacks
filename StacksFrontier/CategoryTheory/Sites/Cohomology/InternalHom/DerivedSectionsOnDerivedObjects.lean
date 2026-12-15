@@ -128,9 +128,10 @@ notes of `StacksDraft.Ch21.Sec34.DerivedInternalHomOnASite`.
 * [Stacks Project, Tag 06YS](https://stacks.math.columbia.edu/tag/06YS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.ModuleSections
 
 namespace AlgebraicGeometry.RingedSite
@@ -287,3 +288,4 @@ def derivedSheafHomSectionsEquiv
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

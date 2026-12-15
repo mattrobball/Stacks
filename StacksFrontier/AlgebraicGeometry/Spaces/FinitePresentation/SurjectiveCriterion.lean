@@ -52,13 +52,15 @@ through a stage of the system, compatibly with the projections.
 * [Stacks Project, Tag 04AK](https://stacks.math.columbia.edu/tag/04AK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w w'
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] IsCofiltered.isConnected uliftCategory
 
@@ -84,10 +86,10 @@ finite presentation factors through a stage of the system, compatibly with the p
 @[sga "3 XI 3.2" "partial"]
 private theorem exists_later_stage_factorization_of_locallyOfFinitePresentation
     {J : Type u} [SmallCategory J] [IsFiltered J]
-    (D : Jᵒᵖ ⥤ Scheme.{u}) [∀ j, IsAffine (D.obj j)]
+    (D : Jᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}) [∀ j, AlgebraicGeometry.IsAffine (D.obj j)]
     (c : Cone D) (hc : IsLimit c) (i : J)
-    {Z : Scheme.{u}} (f : Z ⟶ D.obj (Opposite.op i))
-    [LocallyOfFinitePresentation f] (a : c.pt ⟶ Z)
+    {Z : AlgebraicGeometry.Scheme.{u}} (f : Z ⟶ D.obj (Opposite.op i))
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (a : c.pt ⟶ Z)
     (ha : c.π.app (Opposite.op i) = a ≫ f) :
     ∃ (j : J) (g : i ⟶ j) (u : D.obj (Opposite.op j) ⟶ Z),
       c.π.app (Opposite.op j) ≫ u = a ∧ u ≫ f = D.map g.op := by
@@ -96,9 +98,9 @@ private theorem exists_later_stage_factorization_of_locallyOfFinitePresentation
   let D' := p ⋙ D
   let c' := c.whisker p
   have hc' : IsLimit c' := (Functor.Initial.isLimitWhiskerEquiv p c).symm hc
-  have : IsAffine c.pt := Scheme.isAffine_of_isLimit c hc
-  have : ∀ j, IsAffine (D'.obj j) := fun j ↦ inferInstanceAs (IsAffine (D.obj _))
-  have : ∀ {j k} (g : j ⟶ k), IsAffineHom (D'.map g) := fun g ↦ inferInstance
+  have : AlgebraicGeometry.IsAffine c.pt := AlgebraicGeometry.Scheme.isAffine_of_isLimit c hc
+  have : ∀ j, AlgebraicGeometry.IsAffine (D'.obj j) := fun j ↦ inferInstanceAs (AlgebraicGeometry.IsAffine (D.obj _))
+  have : ∀ {j k} (g : j ⟶ k), AlgebraicGeometry.IsAffineHom (D'.map g) := fun g ↦ inferInstance
   let t : D' ⟶ (Functor.const E).obj (D.obj (Opposite.op i)) :=
     { app := fun j ↦ D.map j.hom
       naturality := by
@@ -113,7 +115,7 @@ private theorem exists_later_stage_factorization_of_locallyOfFinitePresentation
     change c.π.app (p.obj j) ≫ D.map j.hom = a ≫ f
     exact (c.w j.hom).trans ha
   obtain ⟨j, u, hu, hu'⟩ :=
-    Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation D' t f c' hc' a hcompat
+    AlgebraicGeometry.Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation D' t f c' hc' a hcompat
   refine ⟨j.left.unop, j.hom.unop, u, ?_, ?_⟩
   · simpa [c', D', p] using hu
   · simpa [t, D', p] using hu'
@@ -134,22 +136,22 @@ private theorem exists_small_finitePresentation_colimit
 
 /-- The spectra of a system of algebras, as schemes over the spectrum of the base ring. -/
 private noncomputable def specUnderFunctor (R : CommRingCat.{u}) :
-    (Under R)ᵒᵖ ⥤ Over (Spec R) where
-  obj A := Over.mk (Spec.map A.unop.hom)
-  map g := Over.homMk (Spec.map g.unop.right) (by
-    change Spec.map g.unop.right ≫ Spec.map _ = Spec.map _
-    rw [← Spec.map_comp]
-    exact congrArg Spec.map g.unop.w)
+    (Under R)ᵒᵖ ⥤ Over (AlgebraicGeometry.Spec R) where
+  obj A := Over.mk (AlgebraicGeometry.Spec.map A.unop.hom)
+  map g := Over.homMk (AlgebraicGeometry.Spec.map g.unop.right) (by
+    change AlgebraicGeometry.Spec.map g.unop.right ≫ AlgebraicGeometry.Spec.map _ = AlgebraicGeometry.Spec.map _
+    rw [← AlgebraicGeometry.Spec.map_comp]
+    exact congrArg AlgebraicGeometry.Spec.map g.unop.w)
   map_id A := by
     apply Over.OverMorphism.ext
-    exact Spec.map_id A.unop.right
+    exact AlgebraicGeometry.Spec.map_id A.unop.right
   map_comp g h := by
     apply Over.OverMorphism.ext
-    exact Spec.map_comp h.unop.right g.unop.right
+    exact AlgebraicGeometry.Spec.map_comp h.unop.right g.unop.right
 
 private noncomputable abbrev algDiagram
     {R : CommRingCat.{u}} {J : Type u} [Category.{u} J]
-    (F : J ⥤ Under R) : Jᵒᵖ ⥤ Over (Spec R) :=
+    (F : J ⥤ Under R) : Jᵒᵖ ⥤ Over (AlgebraicGeometry.Spec R) :=
   F.op ⋙ specUnderFunctor R
 
 private noncomputable abbrev specCone
@@ -163,15 +165,15 @@ private noncomputable def specCone_isLimit
     {R : CommRingCat.{u}} {J : Type u} [Category.{u} J] [IsFiltered J]
     (F : J ⥤ Under R) (c : Cocone F) (hc : IsColimit c) :
     IsLimit (specCone F c) := by
-  apply isLimitOfReflects (Over.forget (Spec R))
-  exact isLimitOfPreserves Scheme.Spec (isColimitOfPreserves (Under.forget R) hc).op
+  apply isLimitOfReflects (Over.forget (AlgebraicGeometry.Spec R))
+  exact isLimitOfPreserves AlgebraicGeometry.Scheme.Spec (isColimitOfPreserves (Under.forget R) hc).op
 
 /-- The spectrum of a finitely presented algebra over a ring whose spectrum is below the
 cutoff of a site is again below that cutoff. -/
 private theorem spec_size_lt_cutoff_of_finitePresentation
     (B : BigFppfSite.{u}) {R : CommRingCat.{u}}
-    (hR : (Spec R).size < B.cutoff) (A : Under R)
-    (hA : A.hom.hom.FinitePresentation) : (Spec A.right).size < B.cutoff := by
+    (hR : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec R)) < B.cutoff) (A : Under R)
+    (hA : A.hom.hom.FinitePresentation) : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec A.right)) < B.cutoff := by
   have : Algebra.FiniteType (R : Type u) (A.right : Type u) :=
     RingHom.FiniteType.of_finitePresentation hA
   exact Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff
@@ -182,23 +184,23 @@ algebra is itself finitely presented. The retraction is given on spectra. -/
 private theorem finitePresentation_of_spec_retract
     {R : CommRingCat.{u}} (A T : Under R)
     (hT : T.hom.hom.FinitePresentation) (r : T ⟶ A)
-    (s : Spec T.right ⟶ Spec A.right)
-    (hs : s ≫ Spec.map A.hom = Spec.map T.hom)
-    (hr : Spec.map r.right ≫ s = 𝟙 (Spec A.right)) :
+    (s : AlgebraicGeometry.Spec T.right ⟶ AlgebraicGeometry.Spec A.right)
+    (hs : s ≫ AlgebraicGeometry.Spec.map A.hom = AlgebraicGeometry.Spec.map T.hom)
+    (hr : AlgebraicGeometry.Spec.map r.right ≫ s = 𝟙 (AlgebraicGeometry.Spec A.right)) :
     A.hom.hom.FinitePresentation := by
-  let s' : A.right ⟶ T.right := (Scheme.Spec.preimage (X := Opposite.op T.right)
+  let s' : A.right ⟶ T.right := (AlgebraicGeometry.Scheme.Spec.preimage (X := Opposite.op T.right)
     (Y := Opposite.op A.right) s).unop
-  have hs' : Spec.map s' = s := Scheme.Spec.map_preimage (X := Opposite.op T.right)
+  have hs' : AlgebraicGeometry.Spec.map s' = s := AlgebraicGeometry.Scheme.Spec.map_preimage (X := Opposite.op T.right)
     (Y := Opposite.op A.right) s
   let sr : A ⟶ T := Under.homMk s' (by
-    apply Spec.map_injective
-    rw [Spec.map_comp, hs']
+    apply AlgebraicGeometry.Spec.map_injective
+    rw [AlgebraicGeometry.Spec.map_comp, hs']
     exact hs)
   have hsr : sr ≫ r = 𝟙 A := by
     apply Under.UnderMorphism.ext
-    apply Spec.map_injective
-    change Spec.map (s' ≫ r.right) = Spec.map (𝟙 A.right)
-    rw [Spec.map_comp, hs', Spec.map_id]
+    apply AlgebraicGeometry.Spec.map_injective
+    change AlgebraicGeometry.Spec.map (s' ≫ r.right) = AlgebraicGeometry.Spec.map (𝟙 A.right)
+    rw [AlgebraicGeometry.Spec.map_comp, hs', AlgebraicGeometry.Spec.map_id]
     exact hr
   let re : Retract A T := { i := sr, r := r, retract := hsr }
   have : IsFinitelyPresentable.{u} T :=
@@ -209,7 +211,7 @@ private theorem finitePresentation_of_spec_retract
 /-- A diagram of schemes over `S` all of whose objects lie below the cutoff of a site,
 regarded as a diagram in the site. -/
 private def liftOverDiagramToSite
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Category.{u} I] (D : I ⥤ Over S)
     (hD : ∀ i, B.Contains (D.obj i).left) :
     I ⥤ BigFppfOver B S hS where
@@ -229,7 +231,7 @@ private def liftOverDiagramToSite
 /-- A cone over a diagram of schemes over `S`, regarded in the site when its apex and the
 objects of the diagram lie below the cutoff. -/
 private def liftOverConeToSite
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Category.{u} I] {D : I ⥤ Over S} (c : Cone D)
     (hD : ∀ i, B.Contains (D.obj i).left) (hpt : B.Contains c.pt.left) :
     Cone (liftOverDiagramToSite B S hS D hD) where
@@ -246,7 +248,7 @@ private def liftOverConeToSite
 
 /-- An open subscheme of an object of the site, as an object of the site. -/
 private def openObjectOverSite
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (Z : BigFppfOver B S hS) (W : Z.left.obj.Opens) :
     BigFppfOver B S hS :=
   Over.mk (ObjectProperty.homMk
@@ -255,7 +257,7 @@ private def openObjectOverSite
 
 /-- The inclusion of an open subscheme of an object of the site, in the site. -/
 private def openInclusionOverSite
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (Z : BigFppfOver B S hS) (W : Z.left.obj.Opens) :
     openObjectOverSite B S hS Z W ⟶ Z :=
   Over.homMk (ObjectProperty.homMk W.ι) (by rfl)
@@ -263,7 +265,7 @@ private def openInclusionOverSite
 /-- A morphism of the underlying schemes of two objects of the site which commutes with
 their structure morphisms, as a morphism of the site. -/
 private def siteHomOfSchemeHom
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (A C : BigFppfOver B S hS)
     (g : (BigFppfOver.toScheme B S hS).obj A ⟶ (BigFppfOver.toScheme B S hS).obj C)
     (hg : g ≫ B.inclusion.map C.hom = B.inclusion.map A.hom) :
@@ -274,14 +276,14 @@ private def siteHomOfSchemeHom
 lifts, over a stage, along a representable étale morphism of presheaves, lifts over a later
 stage. This is Tag 04AK for a representable étale morphism. -/
 private theorem exists_later_stage_lift_etale
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {J : Type u} [SmallCategory J] [IsFiltered J]
     (D : Jᵒᵖ ⥤ BigFppfOver B S hS) (c : Cone D)
     (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c))
-    [∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj j))]
+    [∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj j))]
     {W : BigFppfOver B S hS} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (p : yoneda.obj W ⟶ X)
-    (hp : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hp : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p)
     (i : J) (ξ : yoneda.obj (D.obj (Opposite.op i)) ⟶ X)
     (a : c.pt ⟶ W)
@@ -293,10 +295,10 @@ private theorem exists_later_stage_lift_etale
   let e := hp.rep
   let E := e.pullback ξ
   let aE : c.pt ⟶ E := e.lift' a (c.π.app (Opposite.op i)) ha
-  have he : Etale (T.map (e.snd ξ)) := hp.property_snd ξ
-  have : ∀ j, IsAffine ((D ⋙ T).obj j) := by
+  have he : AlgebraicGeometry.Etale (T.map (e.snd ξ)) := hp.property_snd ξ
+  have : ∀ j, AlgebraicGeometry.IsAffine ((D ⋙ T).obj j) := by
     intro j
-    change IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj j))
+    change AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj j))
     infer_instance
   have hπ : (T.mapCone c).π.app (Opposite.op i) = T.map aE ≫ T.map (e.snd ξ) := by
     rw [← T.map_comp]
@@ -343,14 +345,14 @@ the comparison map from the colimit of the sections of the source to the fibre p
 the sections over the limit with the colimit of the sections of the target is surjective. -/
 @[stacks 0CM6]
 theorem isLocallyOfFinitePresentation_of_affineLimit_surjective
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (hsurj : ∀ (I : Type u) [Category.{u} I] [IsCofiltered I]
       (D : I ⥤ BigFppfOver B S hS) (c : Cone D),
       IsLimit ((BigFppfOver.toScheme B S hS).mapCone c) →
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj i))) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt) →
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj i))) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt) →
       ∀ (x : X.obj (Opposite.op c.pt)) (y : colimit (D.op ⋙ Y)),
         f.app (Opposite.op c.pt) x = colimit.desc (D.op ⋙ Y) (Y.mapCocone c.op) y →
         ∃ z : colimit (D.op ⋙ X),
@@ -358,7 +360,7 @@ theorem isLocallyOfFinitePresentation_of_affineLimit_surjective
           colimMap (Functor.whiskerLeft D.op f) z = y) :
     IsLocallyOfFinitePresentation B S hS f := by
   let T := BigFppfOver.toScheme B S hS
-  let P : MorphismProperty Scheme.{u} := @LocallyOfFinitePresentation
+  let P : MorphismProperty AlgebraicGeometry.Scheme.{u} := @AlgebraicGeometry.LocallyOfFinitePresentation
   let hP := LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget
   apply (holdsOnEveryEtaleChart_iff_surjectiveChart B S hS P hP hX hY f).2
   obtain ⟨W, p, hpSurj, hpEtale⟩ := hX.exists_atlas
@@ -371,23 +373,23 @@ theorem isLocallyOfFinitePresentation_of_affineLimit_surjective
     change PreservesLimitsOfShape WalkingCospan ((Over.forget (B.obj hS)) ⋙ B.inclusion)
     have : PreservesLimitsOfShape WalkingCospan B.inclusion := inferInstance
     apply comp_preservesLimitsOfShape
-  let QEtale := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) T
+  let QEtale := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   let QSurjective :=
-    MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u}) T
+    MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   have : MorphismProperty.IsStableUnderComposition
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) := by
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) := by
     refine ⟨?_⟩
     intro X Y Z g h hg hh
     exact ⟨hh.surj.comp hg.surj⟩
   have : QEtale.IsStableUnderBaseChange := by
     refine ⟨?_⟩
     intro X Y Y' Z g h g' h' sq hg
-    exact MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @Etale) (sq.map T) hg
+    exact MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.Etale) (sq.map T) hg
   have : QSurjective.IsStableUnderBaseChange := by
     refine ⟨?_⟩
     intro X Y Y' Z g h g' h' sq hg
     exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (P := @Surjective) (sq.map T) hg
+      (P := @AlgebraicGeometry.Surjective) (sq.map T) hg
   have : QEtale.IsStableUnderComposition :=
     MorphismProperty.IsStableUnderComposition.inverseImage (F := T)
   have : QSurjective.IsStableUnderComposition :=
@@ -401,8 +403,8 @@ theorem isLocallyOfFinitePresentation_of_affineLimit_surjective
     presheaf_yoneda_map_comp_of_isPullback QSurjective hpb hqSurj hpSurj
   refine ⟨U, V, yoneda.map b ≫ p, q, a, hsrcEtale, hqEtale, hsrcSurj, ?_, ?_⟩
   · simpa only [a, b, e.map_fst', Functor.map_comp, Category.assoc] using e.w (p ≫ f)
-  · change LocallyOfFinitePresentation (T.map a)
-    refine LocallyOfFinitePresentation.mk ?_
+  · change AlgebraicGeometry.LocallyOfFinitePresentation (T.map a)
+    refine AlgebraicGeometry.LocallyOfFinitePresentation.mk ?_
     intro V₀ hV₀ U₀ hU₀ hVU
     let R : CommRingCat := CommRingCat.of Γ(T.obj V, V₀)
     let A : Under R := Under.mk ((T.map a).appLE V₀ U₀ hVU)
@@ -410,34 +412,34 @@ theorem isLocallyOfFinitePresentation_of_affineLimit_surjective
     let F := pres.diag
     let cFP := pres.cocone
     have hcFP := pres.isColimit
-    have hV₀small : V₀.toScheme.size < B.cutoff :=
+    have hV₀small : (AlgebraicGeometry.Scheme.size V₀.toScheme) < B.cutoff :=
       Scheme.size_lt_of_isOpenImmersion V₀.ι V.left.property
-    have hU₀small : U₀.toScheme.size < B.cutoff :=
+    have hU₀small : (AlgebraicGeometry.Scheme.size U₀.toScheme) < B.cutoff :=
       Scheme.size_lt_of_isOpenImmersion U₀.ι U.left.property
-    have hR : (Spec R).size < B.cutoff := by
+    have hR : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec R)) < B.cutoff := by
       calc
-        (Spec R).size = (Spec (CommRingCat.of Γ(T.obj V, V₀))).size := rfl
-        _ = V₀.toScheme.size := (Scheme.size_congr hV₀.isoSpec).symm
+        (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec R)) = (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of Γ(T.obj V, V₀)))) := rfl
+        _ = (AlgebraicGeometry.Scheme.size V₀.toScheme) := (Scheme.size_congr hV₀.isoSpec).symm
         _ < B.cutoff := hV₀small
-    have hA : (Spec A.right).size < B.cutoff := by
-      change (Spec (CommRingCat.of Γ(T.obj U, U₀))).size < B.cutoff
+    have hA : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec A.right)) < B.cutoff := by
+      change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of Γ(T.obj U, U₀)))) < B.cutoff
       calc
-        (Spec (CommRingCat.of Γ(T.obj U, U₀))).size = U₀.toScheme.size :=
+        (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of Γ(T.obj U, U₀)))) = (AlgebraicGeometry.Scheme.size U₀.toScheme) :=
           (Scheme.size_congr hU₀.isoSpec).symm
         _ < B.cutoff := hU₀small
     let overSpec := algDiagram F
     let vToS : T.obj V ⟶ S := B.inclusion.map V.hom
-    let toS : Spec R ⟶ S := hV₀.fromSpec ≫ vToS
+    let toS : AlgebraicGeometry.Spec R ⟶ S := hV₀.fromSpec ≫ vToS
     let D : Jᵒᵖ ⥤ Over S := overSpec ⋙ Over.map toS
     let cSpec : Cone overSpec := specCone F cFP
     let cOver : Cone D := (Over.map toS).mapCone cSpec
     have hcSpec : IsLimit cSpec := specCone_isLimit F cFP hcFP
     have hcOver : IsLimit cOver := by
       apply isLimitOfReflects (Over.forget S)
-      exact isLimitOfPreserves (Over.forget (Spec R)) hcSpec
+      exact isLimitOfPreserves (Over.forget (AlgebraicGeometry.Spec R)) hcSpec
     have hStages : ∀ j, B.Contains (D.obj j).left := by
       intro j
-      change (Spec (F.obj j.unop).right).size < B.cutoff
+      change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (F.obj j.unop).right)) < B.cutoff
       exact spec_size_lt_cutoff_of_finitePresentation B hR (F.obj j.unop) (hFP j.unop)
     let Dsite := liftOverDiagramToSite B S hS D hStages
     let cSite := liftOverConeToSite B S hS cOver hStages hA
@@ -445,8 +447,8 @@ theorem isLocallyOfFinitePresentation_of_affineLimit_surjective
     have hlimU₀Scheme :
         hU₀.isoSpec.inv ≫ B.inclusion.map U₀site.hom = B.inclusion.map cSite.pt.hom := by
       change hU₀.fromSpec ≫ B.inclusion.map U.hom =
-        (Spec.map ((T.map a).appLE V₀ U₀ hVU) ≫ hV₀.fromSpec) ≫ vToS
-      rw [IsAffineOpen.SpecMap_appLE_fromSpec (T.map a) hV₀ hU₀ hVU, Category.assoc]
+        (AlgebraicGeometry.Spec.map ((T.map a).appLE V₀ U₀ hVU) ≫ hV₀.fromSpec) ≫ vToS
+      rw [AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec (T.map a) hV₀ hU₀ hVU, Category.assoc]
       congr 1
       exact (congrArg B.inclusion.map a.w).symm
     let limU₀ : cSite.pt ⟶ U₀site :=
@@ -482,10 +484,10 @@ theorem isLocallyOfFinitePresentation_of_affineLimit_surjective
       change hU₀.fromSpec ≫ T.map a =
         (cSpec.π.app oi₀).left ≫ (overSpec.obj oi₀).hom ≫ hV₀.fromSpec
       rw [← Category.assoc, (cSpec.π.app oi₀).w]
-      exact (IsAffineOpen.SpecMap_appLE_fromSpec (T.map a) hV₀ hU₀ hVU).symm
-    have hDsiteAffine : ∀ j, IsAffine (T.obj (Dsite.obj j)) := by
+      exact (AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec (T.map a) hV₀ hU₀ hVU).symm
+    have hDsiteAffine : ∀ j, AlgebraicGeometry.IsAffine (T.obj (Dsite.obj j)) := by
       intro j
-      change IsAffine (Spec (F.obj j.unop).right)
+      change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (F.obj j.unop).right)
       infer_instance
     have htarget : f.app (Opposite.op cSite.pt) x =
         colimit.desc (Dsite.op ⋙ Y) (Y.mapCocone cSite.op) y := by
@@ -503,8 +505,8 @@ theorem isLocallyOfFinitePresentation_of_affineLimit_surjective
         Y.map (cSite.π.app oi₀).op ystage at hdesc
       rw [hdesc, hxchart, hlimToV]
       simpa [ystage] using q.naturality_apply (cSite.π.app oi₀).op stageToV
-    have hptAffine : IsAffine (T.obj cSite.pt) := by
-      change IsAffine (Spec A.right)
+    have hptAffine : AlgebraicGeometry.IsAffine (T.obj cSite.pt) := by
+      change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec A.right)
       infer_instance
     obtain ⟨z, hzX, hzY⟩ :=
       hsurj Jᵒᵖ Dsite cSite hcSiteScheme hDsiteAffine hptAffine x y htarget
@@ -566,7 +568,7 @@ theorem isLocallyOfFinitePresentation_of_affineLimit_surjective
       · rw [Category.assoc, e.lift'_snd]
         exact hwj
     have hopen : QEtale chartToU := by
-      change Etale U₀.ι
+      change AlgebraicGeometry.Etale U₀.ι
       infer_instance
     have hlimOpen : yoneda.map limU₀ ≫ yoneda.map chartToU =
         yoneda.map (cSite.π.app (Opposite.op j)) ≫ yoneda.map uj := by
@@ -600,17 +602,17 @@ theorem isLocallyOfFinitePresentation_of_affineLimit_surjective
             (overSpec.obj (Opposite.op l)).hom ≫ hV₀.fromSpec
           simpa only [Category.assoc] using
             congrArg (· ≫ hV₀.fromSpec) (overSpec.map gjl.op).w
-    have hsl : (T.map tl ≫ hU₀.isoSpec.hom) ≫ Spec.map ((T.map a).appLE V₀ U₀ hVU) =
-        Spec.map (F.obj l).hom := by
+    have hsl : (T.map tl ≫ hU₀.isoSpec.hom) ≫ AlgebraicGeometry.Spec.map ((T.map a).appLE V₀ U₀ hVU) =
+        AlgebraicGeometry.Spec.map (F.obj l).hom := by
       apply (cancel_mono hV₀.fromSpec).mp
-      have h₁ : Spec.map ((T.map a).appLE V₀ U₀ hVU) ≫ hV₀.fromSpec =
+      have h₁ : AlgebraicGeometry.Spec.map ((T.map a).appLE V₀ U₀ hVU) ≫ hV₀.fromSpec =
           hU₀.fromSpec ≫ T.map a :=
-        IsAffineOpen.SpecMap_appLE_fromSpec (T.map a) hV₀ hU₀ hVU
+        AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec (T.map a) hV₀ hU₀ hVU
       refine Eq.trans ?_ htlV
-      calc ((T.map tl ≫ hU₀.isoSpec.hom) ≫ Spec.map ((T.map a).appLE V₀ U₀ hVU)) ≫
+      calc ((T.map tl ≫ hU₀.isoSpec.hom) ≫ AlgebraicGeometry.Spec.map ((T.map a).appLE V₀ U₀ hVU)) ≫
             hV₀.fromSpec
           = (T.map tl ≫ hU₀.isoSpec.hom) ≫
-              Spec.map ((T.map a).appLE V₀ U₀ hVU) ≫ hV₀.fromSpec := Category.assoc _ _ _
+              AlgebraicGeometry.Spec.map ((T.map a).appLE V₀ U₀ hVU) ≫ hV₀.fromSpec := Category.assoc _ _ _
         _ = (T.map tl ≫ hU₀.isoSpec.hom) ≫ hU₀.fromSpec ≫ T.map a :=
             congrArg ((T.map tl ≫ hU₀.isoSpec.hom) ≫ ·) h₁
         _ = ((T.map tl ≫ hU₀.isoSpec.hom) ≫ hU₀.fromSpec) ≫ T.map a :=
@@ -620,19 +622,20 @@ theorem isLocallyOfFinitePresentation_of_affineLimit_surjective
         _ = (T.map tl ≫ U₀.ι) ≫ T.map a :=
             congrArg (fun z => (T.map tl ≫ z) ≫ T.map a) hU₀.isoSpec_hom_fromSpec
         _ = T.map tl ≫ U₀.ι ≫ T.map a := Category.assoc _ _ _
-    have hrl : Spec.map (pres.ι.app l).right ≫ T.map tl ≫ hU₀.isoSpec.hom =
-        𝟙 (Spec A.right) := by
+    have hrl : AlgebraicGeometry.Spec.map (pres.ι.app l).right ≫ T.map tl ≫ hU₀.isoSpec.hom =
+        𝟙 (AlgebraicGeometry.Spec A.right) := by
       have hh := congrArg T.map htl
-      change Spec.map (pres.ι.app l).right ≫ T.map tl = hU₀.isoSpec.inv at hh
-      calc Spec.map (pres.ι.app l).right ≫ T.map tl ≫ hU₀.isoSpec.hom
-          = (Spec.map (pres.ι.app l).right ≫ T.map tl) ≫ hU₀.isoSpec.hom :=
+      change AlgebraicGeometry.Spec.map (pres.ι.app l).right ≫ T.map tl = hU₀.isoSpec.inv at hh
+      calc AlgebraicGeometry.Spec.map (pres.ι.app l).right ≫ T.map tl ≫ hU₀.isoSpec.hom
+          = (AlgebraicGeometry.Spec.map (pres.ι.app l).right ≫ T.map tl) ≫ hU₀.isoSpec.hom :=
             (Category.assoc _ _ _).symm
         _ = hU₀.isoSpec.inv ≫ hU₀.isoSpec.hom :=
             congrArg (· ≫ hU₀.isoSpec.hom) hh
-        _ = 𝟙 (Spec A.right) := hU₀.isoSpec.inv_hom_id
+        _ = 𝟙 (AlgebraicGeometry.Spec A.right) := hU₀.isoSpec.inv_hom_id
     exact finitePresentation_of_spec_retract A (F.obj l) (hFP l) (pres.ι.app l)
       (T.map tl ≫ hU₀.isoSpec.hom) hsl hrl
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

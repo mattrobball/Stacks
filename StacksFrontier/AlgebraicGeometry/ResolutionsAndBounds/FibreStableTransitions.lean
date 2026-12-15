@@ -51,12 +51,14 @@ the cone triangle of `τ` therefore transforms to a distinguished triangle.
 * [Stacks Project, Tag 06YU](https://stacks.math.columbia.edu/tag/06YU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Stacks Set
-open TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Stacks _root_.Set
+open _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -102,7 +104,7 @@ end Triangles
 
 /-- **[Stacks, Tag 08CR] for the third vertex**, read for the category of modules on a scheme:
 the third vertex of a distinguished triangle is perfect if the first two are. -/
-public theorem isPerfect_obj₃_scheme {W : Scheme.{u}}
+public theorem isPerfect_obj₃_scheme {W : AlgebraicGeometry.Scheme.{u}}
     (T : Triangle (DerivedCategory W.Modules))
     (hT : T ∈ distTriang (DerivedCategory W.Modules))
     (h₁ : RingedSpace.IsPerfect (X := W.toRingedSpace) T.obj₁)
@@ -115,7 +117,7 @@ public theorem isPerfect_obj₃_scheme {W : Scheme.{u}}
 
 section Transform
 
-variable {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {S X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 open Stacks.DerivedTensor.RingedSite (canonicalDerivedTensorProduct derivedTensorProductFunctor)
 
@@ -130,7 +132,7 @@ public abbrev fibreTensorFunctor (F : X.Modules) :
       DerivedCategory (Limits.pullback f g).Modules :=
   (derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).obj
     ((DerivedCategory.singleFunctor (Limits.pullback f g).Modules 0).obj
-      ((Scheme.Modules.pullback (Limits.pullback.fst f g)).obj F))
+      ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst f g)).obj F))
 
 /-- `pr_1^*𝓕 ⊗^𝐋 -` commutes with the shift, by [Stacks, Tag 06YU]. -/
 local instance commShift_fibreTensor (F : X.Modules) :
@@ -189,8 +191,8 @@ public theorem isZero_homology_fibreTransform_obj₃
 
 /-! ### Part (2) of the tag -/
 
-variable [IsAffine S] [JacobsonSpace ↥S] [LocallyOfFiniteType f] [LocallyOfFiniteType g]
-  [IsLocallyNoetherian X] [IsLocallyNoetherian (Limits.pullback f g)]
+variable [AlgebraicGeometry.IsAffine S] [JacobsonSpace ↥S] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyOfFiniteType g]
+  [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian (Limits.pullback f g)]
 
 /-- Let `τ : K ⟶ K'` be a morphism of perfect objects of `D(𝒪_{X ×_S Y})` with cohomology
 vanishing above `m`, let the cohomology of the integral transforms of the coherent modules with
@@ -209,13 +211,13 @@ public theorem isIso_homologyMap_of_fibreStable (cmp : FibreTensorComparisons f 
       IsZero ((DerivedCategory.homologyFunctor (Limits.pullback f g).Modules j).obj K))
     (hupper' : ∀ j : ℤ, (m : ℤ) < j →
       IsZero ((DerivedCategory.homologyFunctor (Limits.pullback f g).Modules j).obj K'))
-    (hband : ∀ F : X.Modules, F.IsCoherent →
+    (hband : ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) →
       topologicalKrullDim (SheafOfModules.supp F) = 0 → ∀ j : ℤ, ¬ InBands m n j →
       IsZero ((DerivedCategory.homologyFunctor Y.Modules j).obj (fibreTransform f g K F)))
-    (hband' : ∀ F : X.Modules, F.IsCoherent →
+    (hband' : ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) →
       topologicalKrullDim (SheafOfModules.supp F) = 0 → ∀ j : ℤ, ¬ InBands m (n + 1) j →
       IsZero ((DerivedCategory.homologyFunctor Y.Modules j).obj (fibreTransform f g K' F)))
-    (hstable : ∀ F : X.Modules, F.IsCoherent →
+    (hstable : ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) →
       topologicalKrullDim (SheafOfModules.supp F) = 0 → ∀ j : ℤ, -(m : ℤ) ≤ j → j ≤ (m : ℤ) →
       IsIso ((DerivedCategory.homologyFunctor Y.Modules j).map
         ((fibreTransformFunctor f g F).map τ)))
@@ -250,3 +252,4 @@ end Transform
 end AlgebraicGeometry
 
 end
+end Stacks

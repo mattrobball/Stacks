@@ -34,14 +34,16 @@ is a quasi-coherent `𝒪_X`-module when `π` is quasi-compact (Stacks 03M9 and 
 * [Stacks Project, Tag 0801](https://stacks.math.columbia.edu/tag/0801)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.AlgebraicGeometry.RelativeProj (relativeProj)
 
 namespace AlgebraicGeometry.Space.C1359Bridge
+open scoped _root_.AlgebraicGeometry
 
 section Mul
 
@@ -325,7 +327,7 @@ immersion. -/
 theorem isQuasicoherentOnSite_psiKernelTarget
     (hπ : IsQuasiCompact s.site s.base s.containsBase s.π.hom)
     (hi : IsClosedImmersion s.site s.base s.containsBase i.hom) (d : ℕ) :
-    (psiKernelTarget s Px i d).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (psiKernelTarget s Px i d)) :=
   isQuasicoherentOnSite_modulePushforward_of_qcqs s.site s.base s.containsBase
     (ObjectProperty.homMk s.relativeProjπ :
         (⟨s.relativeProjFunctor, s.isAlgebraicSpace_relativeProjFunctor⟩ :
@@ -342,8 +344,8 @@ theorem isQuasicoherentOnSite_psiKernelTarget
 /-- A kernel of a morphism of quasi-coherent modules on the small étale site is quasi-coherent. -/
 theorem isQuasicoherentOnSite_kerSubmodule {M N : SheafOfModules.{u}
       (structureRingSheaf s.site s.base s.containsBase s.space)} (φ : M ⟶ N)
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) :
-    (Stacks.SheafOfModules.kerSubmodule φ).toSheafOfModules.IsQuasicoherentOnSite :=
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
+    (SheafOfModules.IsQuasicoherentOnSite (Stacks.SheafOfModules.kerSubmodule φ).toSheafOfModules) :=
   let : CategoryTheory.ObjectProperty.IsClosedUnderKernels
       (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
         (structureRingSheaf s.site s.base s.containsBase s.space)) :=
@@ -359,7 +361,7 @@ immersion. -/
 theorem isQuasicoherentOnSite_psiKernelPiece
     (hπ : IsQuasiCompact s.site s.base s.containsBase s.π.hom)
     (hi : IsClosedImmersion s.site s.base s.containsBase i.hom) :
-    ∀ n : ℤ, (psiKernelPiece s Px i ψ n).toSheafOfModules.IsQuasicoherentOnSite
+    ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite (psiKernelPiece s Px i ψ n).toSheafOfModules)
   | Int.ofNat d => isQuasicoherentOnSite_kerSubmodule s _ (s.isQuasicoherent (d : ℤ))
       (isQuasicoherentOnSite_psiKernelTarget s Px i hπ hi d)
   | Int.negSucc k => isQuasicoherentOnSite_kerSubmodule s _ (s.isQuasicoherent (Int.negSucc k))
@@ -381,7 +383,7 @@ variable (s : RelativeProjSituation.{u, u})
 theorem algebra_piece_eq_zero_of_neg {n : ℤ} (hn : n < 0)
     (V : (SmallEtale s.site s.base s.containsBase s.space.obj)ᵒᵖ)
     (x : (s.algebra.piece n).val.obj V) : x = 0 :=
-  SheafOfModules.eq_zero_of_isZero (s.negative_isZero n hn) V x
+  Root.SheafOfModules.eq_zero_of_isZero (s.negative_isZero n hn) V x
 
 include hψ in
 /-- **The chart dictionary for `ℐ`**: at the atlas `u : U ⟶ X`, a local section `a` of
@@ -465,3 +467,4 @@ end Chart
 end AlgebraicGeometry.Space.C1359Bridge
 
 end
+end Stacks

@@ -49,6 +49,7 @@ of base leaving the ambient divided power scheme of an object untouched.
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -61,11 +62,12 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w u₁ v₁ u₂ v₂ u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   {J : GrothendieckTopology C} {K : GrothendieckTopology D}
@@ -161,7 +163,7 @@ products and change of base preserves them. -/
 instance changeBase_overPost_isContinuous (A : Thickening S) :
     (Over.post (X := A) (changeBase S S' f g h)).IsContinuous ((topology S).over A)
       ((topology S').over ((changeBase S S' f g h).obj A)) :=
-  Functor.isContinuous_overPost_of_preservesPullbacks _ _ _ A
+  CategoryTheory.Functor.isContinuous_overPost_of_preservesPullbacks _ _ _ A
 
 /-- **The value of the pullback along change of divided power base at an object is the value of
 the module at the image of the object.** -/
@@ -209,3 +211,5 @@ theorem IsFiniteLocallyFreeQuasicoherentCrystal.changeBaseModulePullback
     isFiniteLocallyFreeOnSite_changeBaseModulePullback S S' f g h N hN.isFiniteLocallyFree
 
 end Crystalline.GlobalCrystallineSituation
+end
+end Stacks

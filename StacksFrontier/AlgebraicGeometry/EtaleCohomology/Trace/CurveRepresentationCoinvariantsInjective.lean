@@ -96,8 +96,8 @@ theorem injective_of_surjective_of_comp_eq_zero_of_naturality {R : Type*} [Ring 
 section Psi
 
 variable {K : Type u} [Field K] [IsAlgClosed K] {C : Scheme.{u}} (q : C ⟶ Spec (.of K))
-  [IsCurve K q] (Λ : Type) [Ring Λ] [Finite Λ]
-  (B : BigEtaleSite.{u}) (U : B.Scheme) [ConnectedSpace U.obj] (y : GeometricPoint U.obj)
+  [AlgebraicGeometry.IsCurve K q] (Λ : Type) [Ring Λ] [Finite Λ]
+  (B : AlgebraicGeometry.BigEtaleSite.{u}) (U : B.Scheme) [ConnectedSpace U.obj] (y : AlgebraicGeometry.GeometricPoint U.obj)
   [Smooth q] [IsProper q] [Fintype Λ]
   (hn : IsUnit ((Fintype.card Λ : ℕ) : K)) {ζ : K} (hζ : IsPrimitiveRoot ζ (Fintype.card Λ))
   (jC : U.obj ⟶ C) [IsOpenImmersion jC] (hfin : ((Set.range jC.base)ᶜ).Finite)
@@ -105,12 +105,12 @@ variable {K : Type u} [Field K] [IsAlgClosed K] {C : Scheme.{u}} (q : C ⟶ Spec
 /-- **Injectivity of `ψ` descends along epimorphisms**: if `p : Q ⟶ N` is an epimorphism and
 `ψ_Q` is injective, so is `ψ_N`. -/
 theorem injective_curveRepresentationCoinvariantsMap_of_epi
-    {Q N : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup U.obj y)}
+    {Q N : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (AlgebraicGeometry.EtaleFundamentalGroup U.obj y)}
     (p : Q ⟶ N) [Epi p]
     (hQ : Function.Injective (curveRepresentationCoinvariantsMap B U y q Λ hn hζ jC hfin Q)) :
     Function.Injective (curveRepresentationCoinvariantsMap B U y q Λ hn hζ jC hfin N) := by
-  have := preservesFiniteColimits_representationSheaf B U y Λ
-  have := preservesFiniteLimits_representationSheaf B U y Λ
+  have := AlgebraicGeometry.preservesFiniteColimits_representationSheaf B U y Λ
+  have := AlgebraicGeometry.preservesFiniteLimits_representationSheaf B U y Λ
   have : (etaleModuleExtensionByZero.{u, 0} Λ jC).IsLeftAdjoint :=
     (etaleModuleExtensionByZeroAdj.{u, 0} Λ jC).isLeftAdjoint
   refine injective_of_surjective_of_comp_eq_zero_of_naturality
@@ -120,7 +120,7 @@ theorem injective_curveRepresentationCoinvariantsMap_of_epi
     ((ModuleCat.epi_iff_surjective _).1 (epi_rightDerivedPlus_two_map_of_epi q Λ _)) ?_
     (surjective_curveRepresentationCoinvariantsMap q Λ B U y hn hζ jC hfin (kernel p))
     (exists_finiteTypeContinuousModuleCoinvariantsMap_kernel_eq Λ p) hQ
-  have : ((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).Additive :=
+  have : ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).Additive :=
     (Stacks.DerivedIndexing.rightDerivedPlusDeltaFunctor (etaleModuleGlobalSections.{u, 0} Λ C)
       (Stacks.DerivedIndexing.derivedDeltaFunctorStructure _)
       (Stacks.DerivedIndexing.canonicalδ _) (fun _ _ => rfl)).additive 2

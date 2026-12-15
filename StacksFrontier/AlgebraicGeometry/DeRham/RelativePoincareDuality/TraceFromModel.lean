@@ -32,6 +32,7 @@ quasi-compact quasi-separated base it follows by Noetherian approximation
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 attribute [local instance high]
@@ -40,7 +41,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 open scoped Stacks.StandardDerivedModel
 
 universe u
@@ -59,7 +60,7 @@ def formsShiftIsoRelativeDualizingComplexOfModel
           (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs D.f)
           (Stacks.Duality.DerivedPushforward.isLeftAdjoint_qcqsRestrictedDerivedPushforward_of_qcqs
             D.f) (Stacks.Duality.DerivedPushforward.derivedStructureSheaf D.S)).obj) :
-    (D.f.formsInDegreeZero D.n)⟦(D.n : ℤ)⟧ ≅ (Stacks.Duality.relativeDualizingComplex D.f
+    ((Scheme.Hom.formsInDegreeZero D.f D.n))⟦(D.n : ℤ)⟧ ≅ (Stacks.Duality.relativeDualizingComplex D.f
       (Stacks.Duality.StandardModel.isQuasicoherent_homology_derivedPushforward D.f)
       (Stacks.Duality.derivedStructureSheafInDegree D.S 0)).obj :=
   (shiftFunctor _ (D.n : ℤ)).mapIso
@@ -82,10 +83,10 @@ theorem existsUnique_isRelativePoincareTrace_of_model
           (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs D.f)
           (Stacks.Duality.DerivedPushforward.isLeftAdjoint_qcqsRestrictedDerivedPushforward_of_qcqs
             D.f) (Stacks.Duality.DerivedPushforward.derivedStructureSheaf D.S)).obj)) :
-    ∃ t : (Stacks.Duality.derivedPushforward D.f).obj ((D.f.formsInDegreeZero D.n)⟦(D.n : ℤ)⟧) ⟶
+    ∃ t : (Stacks.Duality.derivedPushforward D.f).obj (((Scheme.Hom.formsInDegreeZero D.f D.n))⟦(D.n : ℤ)⟧) ⟶
         (Stacks.Duality.derivedStructureSheafInDegree D.S 0).obj,
       D.IsRelativePoincareTrace t ∧ ∀ t', D.IsRelativePoincareTrace t' ↔
-        ∃ u : (Γ(D.X, ⊤))ˣ, t' = D.f.formsShiftSMul D.n u ≫ t := by
+        ∃ u : (Γ(D.X, ⊤))ˣ, t' = (Scheme.Hom.formsShiftSMul D.f D.n u) ≫ t := by
   obtain ⟨ψ₀⟩ := ψ₀
   have ht := D.isRelativePoincareTrace_of_iso (D.formsShiftIsoRelativeDualizingComplexOfModel ψ₀)
   refine ⟨_, ht, fun t' => ⟨fun ht' => ht.exists_units ht', ?_⟩⟩
@@ -104,10 +105,10 @@ multiplication by a unit of `H^0(X, 𝒪_X)`: the maps with this property are ex
 a unit of H^0(X, O_X), all of whose pairings Rf_*Omega^p (x)^L Rf_*Omega^{n-p}[n] -> O_S are \
 perfect pairings of perfect complexes"]
 theorem existsUnique_isRelativePoincareTrace :
-    ∃ t : (Stacks.Duality.derivedPushforward D.f).obj ((D.f.formsInDegreeZero D.n)⟦(D.n : ℤ)⟧) ⟶
+    ∃ t : (Stacks.Duality.derivedPushforward D.f).obj (((Scheme.Hom.formsInDegreeZero D.f D.n))⟦(D.n : ℤ)⟧) ⟶
         (Stacks.Duality.derivedStructureSheafInDegree D.S 0).obj,
       D.IsRelativePoincareTrace t ∧ ∀ t', D.IsRelativePoincareTrace t' ↔
-        ∃ u : (Γ(D.X, ⊤))ˣ, t' = D.f.formsShiftSMul D.n u ≫ t :=
+        ∃ u : (Γ(D.X, ⊤))ˣ, t' = (Scheme.Hom.formsShiftSMul D.f D.n u) ≫ t :=
   D.existsUnique_isRelativePoincareTrace_of_model
     (Stacks.Duality.nonempty_singleFunctor_exteriorPower_iso_relativeDualizingComplex_of_noetherian
       D.f D.n (fun h =>
@@ -116,3 +117,4 @@ theorem existsUnique_isRelativePoincareTrace :
 end AlgebraicGeometry.RelativeDualitySituation
 
 end
+end Stacks

@@ -74,11 +74,12 @@ Write `h` for the base-changed homotopy `C ⊗_B NL(P)^0 ⟶ J/J²`
 * [Stacks Project, Tag 07VC](https://stacks.math.columbia.edu/tag/07VC), the explicit homotopy.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u₁ u₂ u₃
 
-open Algebra Function MvPolynomial TensorProduct
+open _root_.Algebra Function MvPolynomial TensorProduct
 
 namespace NaiveCotangent
 
@@ -511,3 +512,4 @@ theorem bijective_towerCokernelMap : Bijective (towerCokernelMap A B C) :=
 end NaiveCotangent
 
 end
+end Stacks

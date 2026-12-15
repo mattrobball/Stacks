@@ -59,7 +59,9 @@ ring map.
 * [Stacks, Tag 09UJ](https://stacks.math.columbia.edu/tag/09UJ)
 -/
 
+namespace Stacks
 namespace Ideal
+open scoped _root_.Ideal
 
 variable {A R : Type*} [CommRing A] [CommRing R] [Algebra A R]
 
@@ -116,8 +118,9 @@ theorem le_of_comap_algebraMap_eq_of_mem {x : R} (hspan : Submodule.span A {1, x
 end Ideal
 
 namespace Polynomial
+open scoped _root_.Polynomial
 
-open scoped Polynomial
+open scoped Polynomial _root_.Polynomial
 
 variable (k : Type*) [CommRing k]
 
@@ -131,9 +134,9 @@ def cuspSubalgebra : Subalgebra k k[X] where
   mul_mem' := by
     intro a b ha hb
     simp only [Set.mem_ofPred_eq] at *
-    simp [coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk, Finset.sum_range_succ,
+    simp [Polynomial.coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk, Finset.sum_range_succ,
       ha, hb]
-  one_mem' := by simp [coeff_one]
+  one_mem' := by simp [Polynomial.coeff_one]
   add_mem' := by
     intro a b ha hb
     simp only [Set.mem_ofPred_eq] at *
@@ -147,10 +150,10 @@ variable {k} in
 
 /-- `k[t]` is spanned over `k[t², t³]` by `1` and `t`: subtracting `(f.coeff 1) * t` from `f`
 kills the degree-one coefficient. -/
-theorem span_one_X_cuspSubalgebra : Submodule.span (cuspSubalgebra k) {1, (X : k[X])} = ⊤ := by
+theorem span_one_X_cuspSubalgebra : Submodule.span (cuspSubalgebra k) {1, (Polynomial.X : k[X])} = ⊤ := by
   refine top_unique fun f _ => ?_
   refine Submodule.mem_span_pair.mpr
-    ⟨⟨f - C (f.coeff 1) * X, ?_⟩, ⟨C (f.coeff 1), ?_⟩, ?_⟩
+    ⟨⟨f - Polynomial.C (f.coeff 1) * Polynomial.X, ?_⟩, ⟨Polynomial.C (f.coeff 1), ?_⟩, ?_⟩
   · simp
   · simp
   · simp [Algebra.smul_def]
@@ -158,7 +161,7 @@ theorem span_one_X_cuspSubalgebra : Submodule.span (cuspSubalgebra k) {1, (X : k
 /-- `k[t]` is a finite module over `k[t², t³]`, spanned by `1` and `t`. -/
 instance module_finite_cuspSubalgebra : Module.Finite (cuspSubalgebra k) k[X] :=
   Module.finite_def.mpr (Submodule.fg_def.mpr
-    ⟨{1, X}, (Set.finite_singleton _).insert _, span_one_X_cuspSubalgebra k⟩)
+    ⟨{1, Polynomial.X}, (Set.finite_singleton _).insert _, span_one_X_cuspSubalgebra k⟩)
 
 /--
 `Spec k[t] → Spec k[t², t³]` is injective. For primes `p`, `q` with the same contraction, either
@@ -173,19 +176,19 @@ theorem injective_comap_algebraMap_cuspSubalgebra :
   have h' : p.asIdeal.comap (algebraMap (cuspSubalgebra k) k[X])
       = q.asIdeal.comap (algebraMap (cuspSubalgebra k) k[X]) := by
     simpa using congrArg PrimeSpectrum.asIdeal h
-  set u : cuspSubalgebra k := ⟨X ^ 2, by simp⟩ with hu
-  set v : cuspSubalgebra k := ⟨X ^ 3, by simp⟩ with hv
-  have hcoe : algebraMap (cuspSubalgebra k) k[X] u = X ^ 2 := rfl
-  have hcoe' : algebraMap (cuspSubalgebra k) k[X] v = X ^ 3 := rfl
-  have huv : algebraMap (cuspSubalgebra k) k[X] u * X = algebraMap (cuspSubalgebra k) k[X] v := by
+  set u : cuspSubalgebra k := ⟨Polynomial.X ^ 2, by simp⟩ with hu
+  set v : cuspSubalgebra k := ⟨Polynomial.X ^ 3, by simp⟩ with hv
+  have hcoe : algebraMap (cuspSubalgebra k) k[X] u = Polynomial.X ^ 2 := rfl
+  have hcoe' : algebraMap (cuspSubalgebra k) k[X] v = Polynomial.X ^ 3 := rfl
+  have huv : algebraMap (cuspSubalgebra k) k[X] u * Polynomial.X = algebraMap (cuspSubalgebra k) k[X] v := by
     rw [hcoe, hcoe']; ring
   have hspan := span_one_X_cuspSubalgebra k
-  by_cases hX : (X : k[X]) ∈ p.asIdeal
-  · have hsq : (X : k[X]) ^ 2 ∈ q.asIdeal := by
+  by_cases hX : (Polynomial.X : k[X]) ∈ p.asIdeal
+  · have hsq : (Polynomial.X : k[X]) ^ 2 ∈ q.asIdeal := by
       rw [← hcoe]
       exact (Ideal.mem_iff_of_comap_algebraMap_eq h').mp
         (p.asIdeal.pow_mem_of_mem hX 2 (by norm_num))
-    have hXq : (X : k[X]) ∈ q.asIdeal := q.isPrime.mem_of_pow_mem 2 hsq
+    have hXq : (Polynomial.X : k[X]) ∈ q.asIdeal := q.isPrime.mem_of_pow_mem 2 hsq
     exact PrimeSpectrum.ext (le_antisymm
       (Ideal.le_of_comap_algebraMap_eq_of_mem hspan h' hX hXq)
       (Ideal.le_of_comap_algebraMap_eq_of_mem hspan h'.symm hXq hX))
@@ -228,11 +231,12 @@ theorem not_forall_exists_algebraMap_sub_mem_jacobson :
         ∀ b : B, ∃ a : A, algebraMap A B a - b ∈ (⊥ : Ideal B).jacobson := by
   intro h
   obtain ⟨a, ha⟩ := h (cuspSubalgebra ℚ) ℚ[X] (Module.Finite.finiteType _)
-    (isClosedEmbedding_comap_algebraMap_cuspSubalgebra ℚ) X
+    (isClosedEmbedding_comap_algebraMap_cuspSubalgebra ℚ) Polynomial.X
   have hJ : IsJacobsonRing ℚ[X] := inferInstance
   have hjac : (⊥ : Ideal ℚ[X]).jacobson = ⊥ := hJ.out Ideal.isRadical_bot
   rw [hjac, Ideal.mem_bot, sub_eq_zero] at ha
-  have hcoeff : (X : ℚ[X]).coeff 1 = 0 := ha ▸ a.property
+  have hcoeff : (Polynomial.X : ℚ[X]).coeff 1 = 0 := ha ▸ a.property
   simp at hcoeff
 
 end Polynomial
+end Stacks

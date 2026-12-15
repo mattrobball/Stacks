@@ -55,7 +55,7 @@ the same for a non-explicit bound. The twisted inverse image exists only at the 
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -136,7 +136,7 @@ theorem isZero_Hgroup_preimage_projToSpecCoeff (V : (Spec (CommRingCat.of R)).Op
     (AlgebraicGeometry.Proj (polyGrading R n)) hdiag F inferInstance (n + 1)
     (fun i : Fin (n + 1) =>
       Proj.basicOpen (polyGrading R n) (MvPolynomial.X i) ⊓ projToSpecCoeff R n ⁻¹ᵁ V)
-    (fun i => IsAffineOpen.inf_preimage _
+    (fun i => AlgebraicGeometry.IsAffineOpen.inf_preimage _
       (Proj.isAffineOpen_basicOpen _ _ (MvPolynomial.isHomogeneous_X R i) one_pos)
       (isAffineOpen_top (Spec (CommRingCat.of R))) hV (by simp) le_top)
     _ ?_ q hq
@@ -162,14 +162,14 @@ theorem isLE_derivedPushforward_projToSpecCoeff_standard
       (structureSheafRing (AlgebraicGeometry.Proj (polyGrading R n)).toRingedSpace)) i).obj
         E).IsQuasicoherent)
     (b : ℤ) (hE : E.IsLE b) :
-    ((RingedSpace.derivedPushforward (projToSpecCoeff R n).toLRSHom.toShHom).obj E).IsLE
+    ((AlgebraicGeometry.RingedSpace.derivedPushforward (projToSpecCoeff R n).toLRSHom.toShHom).obj E).IsLE
       (b + n) := by
   rw [DerivedCategory.isLE_iff]
   intro i hi
   refine Stacks.Cohomology.UnboundedHigherDirectImage.isZero_homologyDerivedPushforward_of_isBasis
     (projToSpecCoeff R n).toLRSHom.toShHom (Spec (CommRingCat.of R)).isBasis_affineOpens E i
     fun V hV ↦ ?_
-  have := isLE_derivedPreimageSections_obj_of_isZero_hgroup (projToSpecCoeff R n) V (n + 1)
+  have := AlgebraicGeometry.isLE_derivedPreimageSections_obj_of_isZero_hgroup (projToSpecCoeff R n) V (n + 1)
     (fun F _ q hq ↦ isZero_Hgroup_preimage_projToSpecCoeff R n V hV F q hq) E hcoh b hE
   refine DerivedCategory.isZero_of_isLE _ (b + ((n + 1 : ℕ) : ℤ) - 1) i ?_
   push_cast

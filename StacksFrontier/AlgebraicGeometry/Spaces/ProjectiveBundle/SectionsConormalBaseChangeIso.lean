@@ -27,10 +27,11 @@ and the compatibility of the source readings along `h`.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
-open AlgebraicGeometry.SheafOfModules (IsInvertible)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible)
 
 universe u
 
@@ -82,13 +83,14 @@ theorem CategoryTheory.comp_eq_of_comp_comp_comp_eq_id {𝒞 : Type*} [Category 
   rw [hΨ, Category.id_comp]
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 attribute [local instance] Stacks.ProjectiveBundleConormal.monoidalSheafTensor
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (X : AlgebraicSpaces B S hS) (E : SheafOfModules.{u} (structureRingSheaf B S hS X))
-  (hE : E.IsQuasicoherentOnSite) (hb : SymmetricAlgebraBounded X E)
+  (hE : (SheafOfModules.IsQuasicoherentOnSite E)) (hb : SymmetricAlgebraBounded X E)
   {X' : AlgebraicSpaces B S hS} (g : X' ⟶ X)
   (hb' : SymmetricAlgebraBounded X' ((modulePullback B S hS g).obj E))
   {T T' : BigFppfOver B S hS} (u : yoneda.obj T ⟶ X.obj) (v : yoneda.obj T' ⟶ X'.obj) (h : T' ⟶ T)
@@ -343,7 +345,7 @@ sources `K` on `X`, `K'` on `X'` and a base-change map `sB : g^*K ⟶ K'`): let 
 compatibility `hpt` of `s`, `θ`, `F` and `s'`, `θ'`, `F'` along `h`, the Zariski readings of
 `v^*(g^*φ ≫ (g^*𝒞_σ ⟶ 𝒞_{σ'}))` and of `v^*(sB ≫ φ')` agree. -/
 theorem zariskiReading_conormal_baseChange_chart (hu : IsEtale B S hS u) (hv : IsEtale B S hS v)
-    {K : Modules.{u, u} B S hS X.obj X.property} (hK : K.IsQuasicoherentOnSite)
+    {K : Modules.{u, u} B S hS X.obj X.property} (hK : (SheafOfModules.IsQuasicoherentOnSite K))
     {K' : Modules.{u, u} B S hS X'.obj X'.property} (φ : K ⟶
         (conormalModuleOfImmersion B S hS (relativeProjSymmetricAlgebra X E hE hb).property
             X.property σ.hom
@@ -394,7 +396,7 @@ theorem zariskiReading_conormal_baseChange_chart (hu : IsEtale B S hS u) (hv : I
     (hpt : haveI := isClosedImmersion_sectionFibreLift X E hE hb σ hσ T u
     haveI := isClosedImmersion_sectionFibreLift X' ((modulePullback B S hS g).obj E)
         (isQuasicoherentOnSite_modulePullback_projectiveBundle X E hE g) hb' σ' hσ' T' v
-    (CategoryTheory.Functor.conormalGlueComparison (Scheme.Modules.pullback ((BigFppfOver.toScheme B
+    (CategoryTheory.Functor.conormalGlueComparison (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B
         S hS).map h)) (zariskiReadingFunctor T) (zariskiReadingFunctor T') (Ku :=
         ((modulePullback B S hS (pointHom u)).obj K)) (Kx :=
         ((modulePullback B S hS (pointHom v)).obj ((modulePullback B S hS g).obj K))) (N :=
@@ -405,9 +407,9 @@ theorem zariskiReading_conormal_baseChange_chart (hu : IsEtale B S hS u) (hv : I
         (modulePullbackCompIso B S hS (pointHom v) g).symm).inv.app K) (zariskiReadingPullbackIso h
         ((modulePullback B S hS (pointHom u)).obj K)
         (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS (pointHom u) K
-        hK)).inv) ≫ (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map s ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map θ.hom ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map F.hom ≫
+        hK)).inv) ≫ (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map s ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map θ.hom ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map F.hom ≫
         (Stacks.Conormal.conormalBaseChangeMap
         (toScheme_map_sectionFibreLift_comp_sectionFibreBaseChangeComparison X E hE hb g hb' u v h
         hvh σ hσ σ' hσ' comm)) =
@@ -433,7 +435,7 @@ theorem zariskiReading_conormal_baseChange_chart (hu : IsEtale B S hS u) (hv : I
   have := isClosedImmersion_sectionFibreLift X E hE hb σ hσ T u
   have := isClosedImmersion_sectionFibreLift X' ((modulePullback B S hS g).obj E)
       (isQuasicoherentOnSite_modulePullback_projectiveBundle X E hE g) hb' σ' hσ' T' v
-  exact CategoryTheory.Functor.conormalGlue_baseChange (Scheme.Modules.pullback
+  exact CategoryTheory.Functor.conormalGlue_baseChange (AlgebraicGeometry.Scheme.Modules.pullback
       ((BigFppfOver.toScheme B S hS).map h)) (zariskiReadingFunctor T)
     (zariskiReadingFunctor T') (modulePullback B S hS (yonedaSpaceMap h))
     ((modulePullback B S hS (pointHom u)).map φ)
@@ -458,7 +460,7 @@ theorem zariskiReading_conormal_baseChange_chart (hu : IsEtale B S hS u) (hv : I
         (isQuasicoherentOnSite_modulePullback_projectiveBundle X E hE g) hb' σ' hσ' T' v))
     s hs θ F ((modulePullback B S hS (pointHom v)).map sB) ((modulePullback B S hS (pointHom v)).map
         φ') s' hs'
-    θ' F' (CategoryTheory.Functor.conormalGlueComparison (Scheme.Modules.pullback
+    θ' F' (CategoryTheory.Functor.conormalGlueComparison (AlgebraicGeometry.Scheme.Modules.pullback
         ((BigFppfOver.toScheme B S hS).map h)) (zariskiReadingFunctor T) (zariskiReadingFunctor T')
         (Ku := ((modulePullback B S hS (pointHom u)).obj K)) (Kx :=
         ((modulePullback B S hS (pointHom v)).obj ((modulePullback B S hS g).obj K))) (N :=
@@ -496,7 +498,7 @@ theorem zariskiReading_conormal_baseChange_chart (hu : IsEtale B S hS u) (hv : I
               u v h hvh σ hσ σ' hσ' comm) 1) (Stacks.Conormal.conormalBaseChangeMap
               (toScheme_map_sectionFibreLift_comp_sectionFibreBaseChangeComparison X E hE hb g hb' u
               v h hvh σ hσ σ' hσ' comm)) hφu hφv
-    (CategoryTheory.Functor.conormalGlue_baseChange_hcK (Scheme.Modules.pullback
+    (CategoryTheory.Functor.conormalGlue_baseChange_hcK (AlgebraicGeometry.Scheme.Modules.pullback
         ((BigFppfOver.toScheme B S hS).map h)) (zariskiReadingFunctor T)
       (zariskiReadingFunctor T') (modulePullback B S hS (yonedaSpaceMap h)) (Ku :=
           ((modulePullback B S hS (pointHom u)).obj K)) (Kx :=
@@ -542,3 +544,4 @@ theorem zariskiReading_conormal_baseChange_chart (hu : IsEtale B S hS u) (hv : I
 end AlgebraicGeometry.Space
 
 end
+end Stacks

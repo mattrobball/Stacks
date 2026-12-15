@@ -389,9 +389,9 @@ public lemma restrictIdealPowerQuotientIso_drop {X Z : Scheme.{u}} (g : Z ⟶ X)
 /-- **The theorem on formal functions in degree zero over the preimage of an affine open**, in
 the tower form. The ideal sheaf of the statement is the inverse-image ideal sheaf restricted to
 the preimage, by `Stacks.Coherent.baseIdealSheaf_preimageToSpec`. -/
-public lemma exists_cohomologyTowerEquiv_affineOpen {X Y : Scheme.{u}} [IsNoetherian Y]
+public lemma exists_cohomologyTowerEquiv_affineOpen {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y]
     (f : X ⟶ Y) [IsProper f] (J : Y.IdealSheafData) (U : Y.affineOpens) (F : X.Modules)
-    [F.IsCoherent] :
+    [(Root.SheafOfModules.IsCoherent F)] :
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
     ∃ e : AdicCompletion (J.ideal U)
           (Stacks.Cohomology.FormalFunctions.cohomologyOverBase (Γ(Y, U.val) : Type u)
@@ -421,7 +421,7 @@ public lemma exists_cohomologyTowerEquiv_affineOpen {X Y : Scheme.{u}} [IsNoethe
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   let : IsNoetherianRing (Γ(Y, U.val) : Type u) :=
     IsLocallyNoetherian.component_noetherian U
-  have : ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ U.val).ι).obj F).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ U.val).ι).obj F)) :=
     Stacks.Algebraization.isCoherent_restrict_of_isOpenImmersion _ F
   rw [show (J.comap f).comap (f ⁻¹ᵁ U.val).ι =
       Stacks.Cohomology.FormalFunctions.baseIdealSheaf (Γ(Y, U.val) : Type u) (J.ideal U)
@@ -485,8 +485,8 @@ private lemma map_hom_comp_apply {C : Type*} [Category C] {R : Type*} [Ring R]
 images of the terms of the completion of `𝓕`, by the comparison assembled from the
 projections. -/
 public lemma exists_pushforwardCompletionSectionsEquiv_affineOpen
-    {X Y : Scheme.{u}} [IsNoetherian Y] (f : X ⟶ Y) [IsProper f]
-    (J : Y.IdealSheafData) (U : Y.affineOpens) (F : X.Modules) [F.IsCoherent] :
+    {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y) [IsProper f]
+    (J : Y.IdealSheafData) (U : Y.affineOpens) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
     ∃ e : AdicCompletion (J.ideal U)
             ((Stacks.Algebraization.affineSectionFunctor U).obj
@@ -506,7 +506,7 @@ public lemma exists_pushforwardCompletionSectionsEquiv_affineOpen
                 ⟨F, inferInstance⟩ n))).hom x := by
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
-  have : ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ U.val).ι).obj F).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ U.val).ι).obj F)) :=
     Stacks.Algebraization.isCoherent_restrict_of_isOpenImmersion _ F
   obtain ⟨e₀, he₀⟩ := exists_cohomologyTowerEquiv_affineOpen f J U F
   -- the comparison of the `(k + 1)`-st tower term with the `k`-th term of the completion
@@ -612,15 +612,15 @@ arbitrary Noetherian base.** The comparison `(f_*𝓕)^ ⟶ f_*(𝓕^)` of
 `Stacks.Coherent.pushforwardCompletionComparison` becomes an isomorphism after taking the limit
 of the sections over any affine open `U` of the base. -/
 public theorem isIso_limMap_affineSections_pushforwardCompletionComparison_affineOpen
-    {X Y : Scheme.{u}} [IsNoetherian Y] (f : X ⟶ Y) [IsProper f]
-    (J : Y.IdealSheafData) (U : Y.affineOpens) (F : X.Modules) [F.IsCoherent] :
+    {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y) [IsProper f]
+    (J : Y.IdealSheafData) (U : Y.affineOpens) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-    letI : ((Scheme.Modules.pushforward f).obj F).IsCoherent :=
+    letI : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F)) :=
       AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f F
     IsIso (limMap (Functor.whiskerRight (pushforwardCompletionComparison f J F)
       (Stacks.Algebraization.affineSectionFunctor U))) := by
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  let : ((Scheme.Modules.pushforward f).obj F).IsCoherent :=
+  let : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F)) :=
     AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f F
   let : IsNoetherianRing (Γ(Y, U.val) : Type u) :=
     IsLocallyNoetherian.component_noetherian U
@@ -678,14 +678,14 @@ is the theorem on formal functions for the restriction of `f` over that open
 (`Stacks.Coherent.isIso_limMap_affineSections_pushforwardCompletionComparison_affineOpen`). -/
 @[ega "III 4.1.5" "partial"]
 public theorem isIso_limMap_pushforwardCompletionComparison
-    {X Y : Scheme.{u}} [IsNoetherian Y] (f : X ⟶ Y) [IsProper f]
-    (J : Y.IdealSheafData) (F : X.Modules) [F.IsCoherent] :
+    {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y) [IsProper f]
+    (J : Y.IdealSheafData) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-    letI : ((Scheme.Modules.pushforward f).obj F).IsCoherent :=
+    letI : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F)) :=
       AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f F
     IsIso (limMap (pushforwardCompletionComparison f J F)) := by
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  let : ((Scheme.Modules.pushforward f).obj F).IsCoherent :=
+  let : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F)) :=
     AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f F
   exact isIso_limMap_of_isIso_affineSections (pushforwardCompletionComparison f J F)
     fun U => isIso_limMap_affineSections_pushforwardCompletionComparison_affineOpen f J U F

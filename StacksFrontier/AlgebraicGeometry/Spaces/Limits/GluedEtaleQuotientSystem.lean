@@ -20,46 +20,48 @@ cartesian squares `V_{j'} = Vⱼ ×_{Xⱼ} X_{j'}`.
 * [Stacks Project, Tag 07SU](https://stacks.math.columbia.edu/tag/07SU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.GluedEtaleQuotient
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **An inverse system of glued étale data** over a category `J`. -/
 structure System (J : Type u) [Category.{u} J] where
   /-- The bases `Uⱼ`. -/
-  base : J ⥤ (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u
+  base : J ⥤ (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u
   /-- The charts `Wⱼ`. -/
-  chart : J ⥤ BigFppfOver B (⊤_ Scheme.{u}) hZ
+  chart : J ⥤ BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
   /-- The ambient objects `Vⱼ`. -/
-  ambient : J ⥤ BigFppfOver B (⊤_ Scheme.{u}) hZ
+  ambient : J ⥤ BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
   /-- The étale maps `Wⱼ ⟶ Uⱼ`. -/
   toBase : chart ⋙ yoneda ⟶ base
   /-- The open immersions `Wⱼ ⟶ Vⱼ`. -/
   incl : chart ⟶ ambient
   /-- The maps `Wⱼ ⟶ Uⱼ` are étale. -/
-  etale (j : J) : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-    (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)).presheaf (toBase.app j)
+  etale (j : J) : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)).presheaf (toBase.app j)
   /-- The maps `Wⱼ ⟶ Vⱼ` are open immersions. -/
   isOpenImmersion (j : J) : AlgebraicGeometry.IsOpenImmersion
-    ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (incl.app j))
+    ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (incl.app j))
   /-- `W_{j'} = Wⱼ ×_{Uⱼ} U_{j'}`. -/
   isPullback_base {a b : J} (g : a ⟶ b) :
     IsPullback (yoneda.map (chart.map g)) (toBase.app a) (toBase.app b) (base.map g)
   /-- `W_{j'} = Wⱼ ×_{Vⱼ} V_{j'}`, as schemes. -/
   isPullback_ambient {a b : J} (g : a ⟶ b) :
-    IsPullback ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (chart.map g))
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (incl.app a))
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (incl.app b))
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (ambient.map g))
+    IsPullback ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (chart.map g))
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (incl.app a))
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (incl.app b))
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (ambient.map g))
   /-- The transition morphisms of the ambient objects are affine. -/
   isAffineHom_ambient {a b : J} (g : a ⟶ b) : _root_.AlgebraicGeometry.IsAffineHom
-    ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (ambient.map g))
+    ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (ambient.map g))
 
 namespace System
 
@@ -78,7 +80,7 @@ theorem incl_naturality {a b : J} (g : a ⟶ b) :
   (D.incl.naturality g).symm
 
 /-- The quotient at a stage. -/
-abbrev stage (j : J) : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u :=
+abbrev stage (j : J) : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u :=
   quotient (D.toBase.app j) (D.etale j) (D.incl.app j)
 
 /-- The quotient map at a stage. -/
@@ -98,14 +100,14 @@ theorem stageMap_transition {a b : J} (g : a ⟶ b) :
   qmap_quotientHom _ _ _ _ _ _ _ _ _ _ _
 
 /-- Two morphisms out of a stage into a sheaf agree once they agree after the quotient map. -/
-theorem stage_hom_ext (j : J) {Z : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
-    (hZs : Presheaf.IsSheaf (BigFppfOver.topology B (⊤_ Scheme.{u}) hZ) Z)
+theorem stage_hom_ext (j : J) {Z : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+    (hZs : Presheaf.IsSheaf (BigFppfOver.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) Z)
     {a b : D.stage j ⟶ Z} (h : D.stageMap j ≫ a = D.stageMap j ≫ b) : a = b :=
   hom_ext_of_surjectiveEtale _ _ _ (isPullback_qmap _ _ _) (isAlgebraicSpace_quotient _ _ _)
     (qmap_surjective _ _ _) (qmap_etale _ _ _) hZs h
 
 /-- **The inverse system of quotients** `Xⱼ = Vⱼ/Rⱼ`. -/
-def quotients : J ⥤ (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u where
+def quotients : J ⥤ (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u where
   obj := D.stage
   map := D.transition
   map_id j := by
@@ -119,7 +121,7 @@ def quotients : J ⥤ (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u wher
 
 /-- Each quotient `Xⱼ = Vⱼ/Rⱼ` is an algebraic space. -/
 theorem isAlgebraicSpace_quotients (j : J) :
-    IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ (D.quotients.obj j) :=
+    IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (D.quotients.obj j) :=
   isAlgebraicSpace_quotient _ _ _
 
 /-- **The stage charts form cartesian squares** `V_a = V_b ×_{X_b} X_a`. -/
@@ -149,7 +151,7 @@ theorem isPullback_chartMap {a b : J} (g : a ⟶ b) :
 
 /-- **The transition morphisms of the system of quotients are affine.** -/
 theorem isAffineHom_quotients {a b : J} (g : a ⟶ b) :
-    IsAffineHom B (⊤_ Scheme.{u}) hZ (D.quotients.map g) :=
+    IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (D.quotients.map g) :=
   have := D.isAffineHom_ambient g
   isAffineHom_quotientHom _ _ _ _ _ _ _ _ _ _ _ (D.isPullback_base g) (D.isPullback_ambient g)
 
@@ -164,7 +166,7 @@ abbrev relTransition {a b : J} (g : a ⟶ b) :
     (D.toBase_naturality g) (D.incl_naturality g)
 
 /-- **The inverse system of relations** `Rⱼ`. -/
-def relations : J ⥤ BigFppfOver B (⊤_ Scheme.{u}) hZ where
+def relations : J ⥤ BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ where
   obj j := relationObj (D.toBase.app j) (D.etale j) (D.incl.app j)
   map := D.relTransition
   map_id j := by
@@ -201,10 +203,10 @@ def tgtNat : D.relations ⟶ D.ambient where
 /-- The square `R_a = R_b ×_{V_b} V_a` formed by the transition morphisms and the source maps of
 the relations is cartesian, as schemes. -/
 theorem isPullback_relations {a b : J} (g : a ⟶ b) :
-    IsPullback ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (D.relations.map g))
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (D.srcNat.app a))
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (D.srcNat.app b))
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (D.ambient.map g)) :=
+    IsPullback ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (D.relations.map g))
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (D.srcNat.app a))
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (D.srcNat.app b))
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (D.ambient.map g)) :=
   isPullback_relationMap _ _ _ _ _ _ _ _ _ (D.toBase_naturality g) (D.incl_naturality g)
     (D.isPullback_base g) (D.isPullback_ambient g)
 
@@ -218,3 +220,4 @@ end System
 end AlgebraicGeometry.Space.GluedEtaleQuotient
 
 end
+end Stacks

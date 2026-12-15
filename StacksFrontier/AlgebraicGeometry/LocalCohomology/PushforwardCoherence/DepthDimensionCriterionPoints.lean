@@ -76,7 +76,7 @@ affine scheme, not to `A` and `Spec A`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open TopologicalSpace.IrreducibleCloseds (closureSingleton)
+open _root_.Stacks.TopologicalSpace.IrreducibleCloseds (closureSingleton)
 
 universe u
 
@@ -124,19 +124,19 @@ public theorem forall_lt_depth_add_topCodim_iff_forall_isCoherent_rightDerivedZe
     (hformal : ∀ q : PrimeSpectrum (ToType A), I ≤ q.asIdeal →
       Stacks.LocalCohomology.FormalFibersHavePropertySk
         (Localization.AtPrime q.asIdeal) n) :
-    (∀ x : (zeroLocusCompl I).toScheme,
-        x ∈ SheafOfModules.supp ((tilde M).restrict (zeroLocusCompl I).ι) →
-        ∀ z : Spec A, z ∉ zeroLocusCompl I →
-          z ∈ closure ({(zeroLocusCompl I).ι.base x} : Set (Spec A)) →
+    (∀ x : (AlgebraicGeometry.zeroLocusCompl I).toScheme,
+        x ∈ SheafOfModules.supp ((tilde M).restrict (AlgebraicGeometry.zeroLocusCompl I).ι) →
+        ∀ z : Spec A, z ∉ AlgebraicGeometry.zeroLocusCompl I →
+          z ∈ closure ({(AlgebraicGeometry.zeroLocusCompl I).ι.base x} : Set (Spec A)) →
           (n : ℕ∞) <
-            Module.depth ((zeroLocusCompl I).toScheme.presheaf.stalk x)
-                (IsLocalRing.maximalIdeal ((zeroLocusCompl I).toScheme.presheaf.stalk x))
-                (((tilde M).restrict (zeroLocusCompl I).ι).presheaf.stalk x) +
+            Module.depth ((AlgebraicGeometry.zeroLocusCompl I).toScheme.presheaf.stalk x)
+                (IsLocalRing.maximalIdeal ((AlgebraicGeometry.zeroLocusCompl I).toScheme.presheaf.stalk x))
+                (((tilde M).restrict (AlgebraicGeometry.zeroLocusCompl I).ι).presheaf.stalk x) +
               IrreducibleClosedsCodim.topCodim (closureSingleton z)
-                (closureSingleton ((zeroLocusCompl I).ι.base x))) ↔
+                (closureSingleton ((AlgebraicGeometry.zeroLocusCompl I).ι.base x))) ↔
       ∀ p : ℕ, p < n →
-        (((Scheme.Modules.pushforward (zeroLocusCompl I).ι).rightDerived p).obj
-          ((tilde M).restrict (zeroLocusCompl I).ι)).IsCoherent := by
+        (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward (AlgebraicGeometry.zeroLocusCompl I).ι).rightDerived p).obj
+          ((tilde M).restrict (AlgebraicGeometry.zeroLocusCompl I).ι))) := by
   -- the specialization, read at a pair of primes
   have hspec (p q : PrimeSpectrum (ToType A)) :
       (q : Spec A) ∈ closure ({(p : Spec A)} : Set (Spec A)) ↔ p.asIdeal ≤ q.asIdeal :=
@@ -145,24 +145,24 @@ public theorem forall_lt_depth_add_topCodim_iff_forall_isCoherent_rightDerivedZe
   refine Iff.trans ?_
     (forall_lt_depth_add_height_iff_forall_isCoherent_rightDerivedZeroLocus I M hA n hformal)
   -- the support and the depth–dimension term at a point `x` over a prime `p`, and a prime `q`
-  have hsupp (x : (zeroLocusCompl I).toScheme) (p : PrimeSpectrum (ToType A))
-      (hp : (p : Spec A) = (zeroLocusCompl I).ι.base x) :
-      x ∈ SheafOfModules.supp ((tilde M).restrict (zeroLocusCompl I).ι) ↔
+  have hsupp (x : (AlgebraicGeometry.zeroLocusCompl I).toScheme) (p : PrimeSpectrum (ToType A))
+      (hp : (p : Spec A) = (AlgebraicGeometry.zeroLocusCompl I).ι.base x) :
+      x ∈ SheafOfModules.supp ((tilde M).restrict (AlgebraicGeometry.zeroLocusCompl I).ι) ↔
         Nontrivial (LocalizedModule p.asIdeal.primeCompl M) := by
-    rw [Scheme.Modules.supp_restrict (zeroLocusCompl I).ι (tilde M), Set.mem_preimage, ← hp]
+    rw [AlgebraicGeometry.Scheme.Modules.supp_restrict (AlgebraicGeometry.zeroLocusCompl I).ι (tilde M), Set.mem_preimage, ← hp]
     exact AlgebraicGeometry.mem_supp_tilde_iff_nontrivial_localizedModule M (p : Spec A) p rfl
-  have hterm (x : (zeroLocusCompl I).toScheme) (p q : PrimeSpectrum (ToType A))
-      (hp : (p : Spec A) = (zeroLocusCompl I).ι.base x) (hpq : p.asIdeal ≤ q.asIdeal) :
-      Module.depth ((zeroLocusCompl I).toScheme.presheaf.stalk x)
-          (IsLocalRing.maximalIdeal ((zeroLocusCompl I).toScheme.presheaf.stalk x))
-          (((tilde M).restrict (zeroLocusCompl I).ι).presheaf.stalk x) +
+  have hterm (x : (AlgebraicGeometry.zeroLocusCompl I).toScheme) (p q : PrimeSpectrum (ToType A))
+      (hp : (p : Spec A) = (AlgebraicGeometry.zeroLocusCompl I).ι.base x) (hpq : p.asIdeal ≤ q.asIdeal) :
+      Module.depth ((AlgebraicGeometry.zeroLocusCompl I).toScheme.presheaf.stalk x)
+          (IsLocalRing.maximalIdeal ((AlgebraicGeometry.zeroLocusCompl I).toScheme.presheaf.stalk x))
+          (((tilde M).restrict (AlgebraicGeometry.zeroLocusCompl I).ι).presheaf.stalk x) +
         IrreducibleClosedsCodim.topCodim (closureSingleton (q : Spec A))
-          (closureSingleton ((zeroLocusCompl I).ι.base x)) =
+          (closureSingleton ((AlgebraicGeometry.zeroLocusCompl I).ι.base x)) =
       Module.depth (Localization.AtPrime p.asIdeal)
           (IsLocalRing.maximalIdeal (Localization.AtPrime p.asIdeal))
           (LocalizedModule p.asIdeal.primeCompl M) +
         (q.asIdeal.map (Ideal.Quotient.mk p.asIdeal)).height := by
-    rw [Scheme.Modules.depth_stalk_restrict (zeroLocusCompl I).ι (tilde M) x, ← hp,
+    rw [AlgebraicGeometry.Scheme.Modules.depth_stalk_restrict (AlgebraicGeometry.zeroLocusCompl I).ι (tilde M) x, ← hp,
       AlgebraicGeometry.depth_stalk_tilde_eq_depth_localizedModule M (p : Spec A) p rfl]
     exact congrArg _ (topCodim_closureSingleton_eq_height_of_coe_eq _ _ p q rfl rfl hpq)
   constructor
@@ -172,7 +172,7 @@ public theorem forall_lt_depth_add_topCodim_iff_forall_isCoherent_rightDerivedZe
     exact key.trans_eq (hterm ⟨(p : Spec A), hp⟩ p q rfl hpq)
   · intro h x hx z hz hzx
     obtain ⟨p, hp⟩ : ∃ p : PrimeSpectrum (ToType A),
-        (p : Spec A) = (zeroLocusCompl I).ι.base x := ⟨_, rfl⟩
+        (p : Spec A) = (AlgebraicGeometry.zeroLocusCompl I).ι.base x := ⟨_, rfl⟩
     obtain ⟨q, rfl⟩ : ∃ q : PrimeSpectrum (ToType A), (q : Spec A) = z := ⟨z, rfl⟩
     have hpq : p.asIdeal ≤ q.asIdeal := (hspec p q).mp (hp ▸ hzx)
     have key := h p q (hp ▸ x.property) (not_not.mp hz) hpq ((hsupp x p hp).mp hx)
@@ -200,7 +200,7 @@ complement of a vanishing locus, which is what turns the hypothesis `𝔮 ∉ W`
 `forall_lt_depth_add_topCodim_iff_forall_isCoherent_rightDerivedZeroLocus`. -/
 @[ega "IV 7.8.3" "more general", sga "2 VIII 2.3" "(i) ⇔ (iv)"]
 public theorem forall_lt_depth_add_topCodim_iff_forall_isCoherent_rightDerived_opens
-    [IsNoetherianRing A] (W : (Spec A).Opens) (G : W.toScheme.Modules) [G.IsCoherent]
+    [IsNoetherianRing A] (W : (Spec A).Opens) (G : W.toScheme.Modules) [(Root.SheafOfModules.IsCoherent G)]
     (hA : Ring.IsUniversallyCatenary (ToType A)) (n : ℕ)
     (hformal : ∀ q : PrimeSpectrum (ToType A), (q : Spec A) ∉ W →
       Stacks.LocalCohomology.FormalFibersHavePropertySk
@@ -214,7 +214,7 @@ public theorem forall_lt_depth_add_topCodim_iff_forall_isCoherent_rightDerived_o
               IrreducibleClosedsCodim.topCodim (closureSingleton z)
                 (closureSingleton (W.ι.base x))) ↔
       ∀ p : ℕ, p < n →
-        (((Scheme.Modules.pushforward W.ι).rightDerived p).obj G).IsCoherent := by
+        (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward W.ι).rightDerived p).obj G)) := by
   obtain ⟨I, hIW, M, hMfin, ⟨e⟩⟩ :=
     AlgebraicGeometry.exists_ideal_eq_finiteModule_tilde_restrict_iso W G
   subst hIW
@@ -225,12 +225,12 @@ public theorem forall_lt_depth_add_topCodim_iff_forall_isCoherent_rightDerived_o
         (AlgebraicGeometry.mem_zeroLocusCompl I _).mp hmem hq).trans
       (forall_congr' fun p => imp_congr_right fun _ =>
         AlgebraicGeometry.isCoherent_rightDerived_iff_of_tilde_restrict_iso
-          (zeroLocusCompl I) G M e p))
+          (AlgebraicGeometry.zeroLocusCompl I) G M e p))
   refine forall_congr' fun x => ?_
   rw [SheafOfModules.supp_eq_of_iso e]
   refine imp_congr_right fun _ => forall_congr' fun z => imp_congr_right fun _ =>
     imp_congr_right fun _ => ?_
-  rw [Scheme.Modules.depth_stalk_congr e x]
+  rw [AlgebraicGeometry.Scheme.Modules.depth_stalk_congr e x]
 
 end Stacks.LocalCohomologySequence
 

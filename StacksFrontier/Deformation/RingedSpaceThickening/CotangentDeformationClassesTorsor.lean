@@ -41,9 +41,10 @@ with the canonical map `L_{X/S} ⟶ 𝖭𝖫_{X/S}`. This file transports the fi
 * [Stacks Project, Tag 08UC](https://stacks.math.columbia.edu/tag/08UC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 open RingedSpaceModuleAdjunction
 open Stacks.Sheaves.RingedSpaceCotangent
 
@@ -93,3 +94,4 @@ theorem solutionClassesCotangentAddTorsor_vsub (hne : Nonempty (DeformationSolut
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

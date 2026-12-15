@@ -38,13 +38,15 @@ lower-shriek extension, which on the presheaf represented by `V` is the identifi
 * [Stacks Project, Tag 04XB](https://stacks.math.columbia.edu/tag/04XB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 section Subsingleton
 
@@ -67,12 +69,12 @@ end Subsingleton
 
 section Structural
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- There is at most one morphism to an object of the big fppf site of `U` whose structure
 morphism is an open immersion, that morphism being a monomorphism. -/
 theorem subsingleton_hom_of_isOpenImmersion (U : BigFppfOver B S hS)
-    (V : BigFppfOver B U.left.obj U.left.property) (hV : IsOpenImmersion V.hom.hom)
+    (V : BigFppfOver B U.left.obj U.left.property) (hV : AlgebraicGeometry.IsOpenImmersion V.hom.hom)
     (T : BigFppfOver B U.left.obj U.left.property) : Subsingleton (T ⟶ V) := by
   have : Mono V.hom := B.inclusion.mono_of_mono_map (by
     change Mono V.hom.hom
@@ -84,8 +86,8 @@ theorem subsingleton_hom_of_isOpenImmersion (U : BigFppfOver B S hS)
 natural in the presheaf. -/
 theorem relocalizeToYoneda_comp_map {C : Type*} [Category C] {X Y : C} (a : X ⟶ Y)
     {P Q : (Over X)ᵒᵖ ⥤ Type u} (α : P ⟶ Q) :
-    (OverShriek.relocalizePresheafFunctor a).map α ≫ OverShriek.relocalizeToYoneda a Q =
-      OverShriek.relocalizeToYoneda a P := by
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor a).map α ≫ CategoryTheory.OverShriek.relocalizeToYoneda a Q =
+      CategoryTheory.OverShriek.relocalizeToYoneda a P := by
   ext W s
   rfl
 
@@ -94,9 +96,9 @@ identification of Stacks 03I4 (2) followed by the structure morphism of the repr
 object. -/
 theorem relocalizeToYoneda_yoneda {C : Type*} [Category C] {X Y : C} (a : X ⟶ Y)
     (V : Over X) :
-    ((OverShriek.relocalizeYonedaIso a).app V).hom ≫
+    ((CategoryTheory.OverShriek.relocalizeYonedaIso a).app V).hom ≫
         yoneda.map (Over.homMk V.hom rfl : (Over.map a).obj V ⟶ Over.mk a) =
-      OverShriek.relocalizeToYoneda a (yoneda.obj V) := by
+      CategoryTheory.OverShriek.relocalizeToYoneda a (yoneda.obj V) := by
   ext W s
   exact Over.OverMorphism.ext (Over.w s.val.2)
 
@@ -107,28 +109,28 @@ theorem isOpenImmersion_algebraicSpaceMap_of_iso_yoneda (U : BigFppfOver B S hS)
     (P : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hP : IsAlgebraicSpace B U.left.obj U.left.property P)
     (V : BigFppfOver B U.left.obj U.left.property) (e : P ≅ yoneda.obj V)
-    (hV : IsOpenImmersion V.hom.hom) :
+    (hV : AlgebraicGeometry.IsOpenImmersion V.hom.hom) :
     Space.IsOpenImmersion B S hS
       (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
             ⟨P, hP⟩)).hom := by
   refine (prop_algebraicSpaceMap_iff B S hS (Space.openImmersionProperty B S hS) U P hP).mpr ?_
   let k : (Over.map U.hom).obj V ⟶ Over.mk U.hom := Over.homMk V.hom rfl
-  let j : (OverShriek.relocalizePresheafFunctor U.hom).obj P ≅
+  let j : (CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj P ≅
       yoneda.obj ((Over.map U.hom).obj V) :=
-    (OverShriek.relocalizePresheafFunctor U.hom).mapIso e ≪≫
-      (OverShriek.relocalizeYonedaIso U.hom).app V
-  have hj : j.hom ≫ yoneda.map k = OverShriek.relocalizeToYoneda U.hom P := by
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).mapIso e ≪≫
+      (CategoryTheory.OverShriek.relocalizeYonedaIso U.hom).app V
+  have hj : j.hom ≫ yoneda.map k = CategoryTheory.OverShriek.relocalizeToYoneda U.hom P := by
     dsimp only [j, Iso.trans_hom, Functor.mapIso_hom]
     rw [Category.assoc, relocalizeToYoneda_yoneda, relocalizeToYoneda_comp_map]
   have : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS) :=
     comp_preservesLimitsOfShape _ _
-  have := MorphismProperty.isStableUnderBaseChange_inverseImage
+  have := CategoryTheory.MorphismProperty.isStableUnderBaseChange_inverseImage
     (@_root_.AlgebraicGeometry.IsOpenImmersion.{u}) (BigFppfOver.toScheme B S hS)
   have hk : Space.IsOpenImmersion B S hS (yoneda.map k) :=
     MorphismProperty.relative_map (P := MorphismProperty.inverseImage
       (@_root_.AlgebraicGeometry.IsOpenImmersion.{u}) (BigFppfOver.toScheme B S hS)) hV
-  change Space.IsOpenImmersion B S hS (OverShriek.relocalizeToYoneda U.hom P)
+  change Space.IsOpenImmersion B S hS (CategoryTheory.OverShriek.relocalizeToYoneda U.hom P)
   rw [← hj]
   exact (MorphismProperty.cancel_left_of_respectsIso
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
@@ -140,3 +142,4 @@ end Structural
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

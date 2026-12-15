@@ -36,6 +36,7 @@ Stacks 08W8.
   tangent space and the infinitesimal automorphisms are both finite-dimensional.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.CoherentSituation.isIso_autOf_he
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -43,7 +44,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Deformation Deformation.Artin
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Deformation Deformation.Artin
 
 attribute [local instance] Abelian.hasFiniteBiproducts
 
@@ -80,10 +81,11 @@ theorem sub_id_eq_smul_of_comp_eq {R : Type*} [Semiring R] [Linear R 𝒜] {S : 
 end Deformation.ModuleDeformation
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section TransferFactor
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X₀ X₁ X₂ : AlgebraicSpaces B S hS}
   {r₁ : X₁ ⟶ X₀} {hrep₁ : yoneda.relativelyRepresentable r₁.hom} {i₁ : X₀ ⟶ X₁}
   {hi₁ : i₁ ≫ r₁ = 𝟙 X₀}
@@ -105,7 +107,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {F₁ : Modules.{u, u} B S hS X₁.obj X₁.property} {F₂ : Modules.{u, u} B S hS X₂.obj X₂.property}
   {G : Modules.{u, u} B S hS X₀.obj X₀.property}
   (ψ₁ : (modulePullback B S hS i₁).obj F₁ ≅ G) (ψ₂ : (modulePullback B S hS i₂).obj F₂ ≅ G)
-  (hF₁ : F₁.IsQuasicoherentOnSite) (hF₂ : F₂.IsQuasicoherentOnSite)
+  (hF₁ : (SheafOfModules.IsQuasicoherentOnSite F₁)) (hF₂ : (SheafOfModules.IsQuasicoherentOnSite F₂))
 
 /-- **The transfer carries the factored multiplication by `v` to the factored multiplication by
 `f v`.** -/
@@ -144,7 +146,7 @@ end TransferFactor
 
 section CopowerAut
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X₀ X' : AlgebraicSpaces B S hS} {r : X' ⟶ X₀}
   {hrep : yoneda.relativelyRepresentable r.hom} {i : X₀ ⟶ X'} {hi : i ≫ r = 𝟙 X₀}
   {k : Type u} [Field k] {M : FGModuleCat.{u} k}
@@ -156,7 +158,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X'.obj X'.property).O)}
   (hs : IsSplitThickeningBy B S hS r hrep i hi M ψ₀ ψ' ι)
   {F : Modules.{u, u} B S hS X'.obj X'.property} {G : Modules.{u, u} B S hS X₀.obj X₀.property}
-  (ψ : (modulePullback B S hS i).obj F ≅ G) (hF : F.IsQuasicoherentOnSite)
+  (ψ : (modulePullback B S hS i).obj F ≅ G) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
 
 /-- **The direct image of an endomorphism inducing the identity of `𝒢` fixes `𝒢 ⊗ M`.** -/
 theorem copowerDesc_comp_retractionPushforward_map (a : F ⟶ F)
@@ -194,14 +196,14 @@ end CopowerAut
 
 namespace CoherentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : CoherentSituation B S hS)
 
 attribute [local instance] cohCategory predefCategory
 
-variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : Spec (.of Λ) ⟶ S}
+variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S}
   {x₀ : CoherentObject D}
-  {hx₀ : D.cohQ.obj x₀ = Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
+  {hx₀ : D.cohQ.obj x₀ = Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
 
 /-! ### The transfer along a morphism of deformations with trivial bases -/
 
@@ -232,7 +234,7 @@ variable {M : FGModuleCat.{u} k} {d : DeformationObject iΛ D.cohQ x₀ hx₀}
   (π : d.point.T ⟶ x₀.T)
   (hπ : (BigFppfOver.toScheme B S hS).map π.left =
     eqToHom (D.toScheme_defPoint iΛ x₀ hx₀ M d hd) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k M))) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k M))) ≫
         eqToHom (D.toScheme_basePoint (k := k) iΛ x₀ hx₀).symm)
 
 /-- The section followed by the base of a reversed arrow `d ⟶ d` is the section. -/
@@ -309,8 +311,8 @@ theorem arrowBase_eq_id : (D.homOf n.arrow).base = 𝟙 d.point.T := by
   have h' : (BigFppfOver.toScheme B S hS).map (D.homOf n.arrow).base.left =
       (BigFppfOver.toScheme B S hS).map (𝟙 d.point.T.left) := by
     rw [h, CategoryTheory.Functor.map_id]
-    change eqToHom _ ≫ Spec.map (CommRingCat.ofHom (RingHom.id _)) ≫ eqToHom _ = _
-    rw [CommRingCat.ofHom_id, Spec.map_id, Category.id_comp, eqToHom_trans, eqToHom_refl]
+    change eqToHom _ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RingHom.id _)) ≫ eqToHom _ = _
+    rw [CommRingCat.ofHom_id, AlgebraicGeometry.Spec.map_id, Category.id_comp, eqToHom_trans, eqToHom_refl]
   exact CostructuredArrow.hom_ext _ _ ((BigFppfOver.toScheme B S hS).map_injective h')
 
 /-- **The automorphism `r_*α` of the extension** induced by a reversed arrow `d ⟶ d` over the
@@ -690,20 +692,20 @@ that predicate asks the morphisms of `𝓕` to live in the universe of the rings
 morphisms of `Coh_{X/Y}`, which carry morphisms of sheaves of modules, live one universe higher. -/
 @[stacks 08W8]
 theorem finiteDimensional_tangentSpace_and_infinitesimalAutomorphisms_cohDef
-    [IsLocallyNoetherian S]
+    [AlgebraicGeometry.IsLocallyNoetherian S]
     (hlfp : IsLocallyOfFinitePresentation B S hS (terminal.from D.Y.obj)) [Module.Finite Λ k]
     (hiΛ : AlgebraicGeometry.IsOpenImmersion iΛ)
     (hfinite : AlgebraicGeometry.LocallyOfFiniteType
-        (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) ∧
-      AlgebraicGeometry.QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) :
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) ∧
+      AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) :
     ∃ hp : IsDeformationCategory.{u, u, u} (D.cohDef iΛ x₀ hx₀).projection,
       (letI : Fact (IsPredeformationCategory.{u, u, u}
           (BasedCategory.ofFunctor (D.cohDef iΛ x₀ hx₀).projection).p) := ⟨hp.predeformation⟩;
         letI : Fact (SchlessingerConditionS2 (Functor.Elements.π
-          (isomorphismClasses (BasedCategory.ofFunctor (D.cohDef iΛ x₀ hx₀).projection)
+          (Deformation.isomorphismClasses (BasedCategory.ofFunctor (D.cohDef iΛ x₀ hx₀).projection)
             hp.predeformation.cofibered))) := ⟨tangentConditionS2.{u, u, u} hp⟩;
         FiniteDimensional k (tangentSpaceArtinian.{u, u, u} Λ k
-          (isomorphismClasses (BasedCategory.ofFunctor (D.cohDef iΛ x₀ hx₀).projection)
+          (Deformation.isomorphismClasses (BasedCategory.ofFunctor (D.cohDef iΛ x₀ hx₀).projection)
             hp.predeformation.cofibered))) ∧
       ∀ (x : (D.cohDef iΛ x₀ hx₀).carrier),
         (D.cohDef iΛ x₀ hx₀).projection.obj x = Deformation.residueFieldObject.{u, u, u} Λ k →
@@ -726,3 +728,4 @@ end CoherentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

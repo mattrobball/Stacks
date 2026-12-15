@@ -42,16 +42,18 @@ specialised to the case `Y₀ = B₀`, `Y₀ ⟶ B₀ = 𝟙` of Situation 084W.
 * [Stacks Project, Tag 07SD](https://stacks.math.columbia.edu/tag/07SD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **The statement of Stacks 07SK, essential surjectivity, under the site convention.** For a
 cofiltered inverse system of quasi-compact, quasi-separated algebraic spaces over `S` with affine
@@ -151,3 +153,4 @@ def PropertyDescendsUnderConvention
 end AlgebraicGeometry.Space
 
 end
+end Stacks

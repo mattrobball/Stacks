@@ -48,7 +48,7 @@ the triangle of [Stacks, Tag 0FUV] at the level of de Rham complexes.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DeRham.BlowupTriangle
 
 universe u
@@ -63,12 +63,12 @@ variable {S X Z : Scheme.{u}} (f : X ⟶ S) (i : Z ⟶ X) [IsClosedImmersion i]
 comparison map on direct images of forms along `j : E ⟶ X'`, with `E` read over `S` through the
 centre. On sections it restricts a local `a`-form on `X'` to `E`. -/
 def blowupFormsRestriction (a : ℤ) :
-    Scheme.Hom.relativeDifferentialForms (blowupMap i ≫ f) a ⟶
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (blowupMap i ≫ f) a ⟶
       (Scheme.Modules.pushforward (exceptionalInclusion i)).obj
-        (Scheme.Hom.relativeDifferentialForms (exceptionalStructure f i) a) :=
-  Scheme.Hom.formsDirectImageComparison (exceptionalInclusion i) (blowupMap i ≫ f) a ≫
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (exceptionalStructure f i) a) :=
+  AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison (exceptionalInclusion i) (blowupMap i ≫ f) a ≫
     (Scheme.Modules.pushforward (exceptionalInclusion i)).map
-      (eqToHom (congrArg (fun π => Scheme.Hom.relativeDifferentialForms π a)
+      (eqToHom (congrArg (fun π => AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π a)
         (exceptionalInclusion_comp f i)))
 
 /-- The inclusion of the exceptional divisor is a closed immersion. -/
@@ -99,7 +99,7 @@ abbrev blowupFormsDerivedObj (a : ℤ) :
     DerivedCategory (ModuleSheaves X.toRingedSpace) :=
   (derivedPushforward (blowupMap i).toLRSHom.toShHom).obj
     (DerivedCategory.Q.obj (singleComplex
-      (Scheme.Hom.relativeDifferentialForms (blowupMap i ≫ f) a)))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (blowupMap i ≫ f) a)))
 
 /-- `i_*Rp_*Ω^a_{E/S}`, in `D(𝒪_X)`. -/
 abbrev exceptionalFormsDerivedObj (a : ℤ) :
@@ -107,7 +107,7 @@ abbrev exceptionalFormsDerivedObj (a : ℤ) :
   (derivedPushforward i.toLRSHom.toShHom).obj
     ((derivedPushforward (exceptionalProjection i).toLRSHom.toShHom).obj
       (DerivedCategory.Q.obj (singleComplex
-        (Scheme.Hom.relativeDifferentialForms (exceptionalStructure f i) a))))
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (exceptionalStructure f i) a))))
 
 /-- The part of the comparison of clause (3) after `Rb_*ρ`:
 `Rb_*(j_*Ω^a_{E/S}) ⟶ Rb_*Rj_*Ω^a_{E/S} ≅ R(j ≫ b)_*Ω^a_{E/S}`
@@ -117,10 +117,10 @@ def blowupFormsDerivedTail (a : ℤ) :
     (derivedPushforward (blowupMap i).toLRSHom.toShHom).obj
         (DerivedCategory.Q.obj (singleComplex
           ((Scheme.Modules.pushforward (exceptionalInclusion i)).obj
-            (Scheme.Hom.relativeDifferentialForms (exceptionalStructure f i) a)))) ⟶
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (exceptionalStructure f i) a)))) ⟶
       exceptionalFormsDerivedObj f i a :=
   let j := (exceptionalInclusion i).toLRSHom.toShHom
-  let G := Scheme.Hom.relativeDifferentialForms (exceptionalStructure f i) a
+  let G := AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (exceptionalStructure f i) a
   (derivedPushforward (blowupMap i).toLRSHom.toShHom).map
       (DerivedCategory.Q.map
           ((HomologicalComplex.singleMapHomologicalComplex (modulePushforward j)
@@ -135,7 +135,7 @@ def blowupFormsDerivedTail (a : ℤ) :
 closed immersions, so `j_* ⟶ Rj_*` is invertible, and the other factors are isomorphisms. -/
 instance isIso_blowupFormsDerivedTail (a : ℤ) : IsIso (blowupFormsDerivedTail f i a) := by
   let j := (exceptionalInclusion i).toLRSHom.toShHom
-  let G := Scheme.Hom.relativeDifferentialForms (exceptionalStructure f i) a
+  let G := AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (exceptionalStructure f i) a
   have h₁ : IsIso (unit j (singleComplex G)) :=
     isIso_unit_of_isClosedEmbedding _ (exceptionalInclusion i).isClosedEmbedding _
   have h₂ : IsIso (DerivedCategory.Q.map ((HomologicalComplex.singleMapHomologicalComplex

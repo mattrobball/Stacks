@@ -65,7 +65,7 @@ would put a proof term into the statement.
 @[expose] public noncomputable section
 
 open CategoryTheory Limits AlgebraicGeometry CategoryTheory.Sheaf
-open AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 namespace Stacks.SheafOfModules
@@ -74,8 +74,8 @@ universe w w' w'' v u v' u' v'' u''
 
 section Step2
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
-  {Z : RingedSite.{u'', v'', w''}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
+  {Z : AlgebraicGeometry.RingedSite.{u'', v'', w''}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{w''} RingCat.{w''})]
@@ -111,7 +111,7 @@ it is the source's own formula for the structure map of a composite,
 theorem compPushforwardToposIso_fSharpSet :
     fSharpSetComp φ.toModulesHom ψ.toModulesHom ≫
         (compPushforwardToposIso φ ψ).hom.app
-          (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) =
+          (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) =
       fSharpSet (ψ.comp φ).toModulesHom :=
   (Category.comp_id (fSharpSetComp φ.toModulesHom ψ.toModulesHom)).trans
     ((fSharpSetComp_eq φ.toModulesHom ψ.toModulesHom).trans
@@ -156,7 +156,7 @@ theorem pullbackTensorStep2_comp'
         (t ≫ (pushforwardModulesCompAppIso φ ψ N).hom)).val =
       (pullbackTensorStep2 ψ.toModulesHom F G
           ((pushforwardModules φ.toModulesHom).obj N) t).val ≫
-        (moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+        (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
           (pushforwardModulesCompAppIso φ ψ N).hom :=
   congrArg Subtype.val
     (bilinearEquivTensorSheafHom_symm_naturality

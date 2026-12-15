@@ -163,7 +163,7 @@ scoped notation "completionAlgebra " E:max =>
 /-- **The degree-one element `T`** of `Γ(U, Sym(ℰ ⊕ 𝒪_X))` attached to the section `(0, 1)`. -/
 def infinitySection (U : X.Opens) : (completionAlgebra E).sectionRing U :=
   DirectSum.of ((completionAlgebra E).sectionPieces U) 1
-    ((Scheme.Modules.symmetricAlgebraGen X (completionModule E)).val.app (op U)
+    ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X (completionModule E)).val.app (op U)
       (sectionsSplitting E U).t₀)
 
 /-- The element `T` has degree one. -/
@@ -197,7 +197,7 @@ theorem sectionRingEquiv_infinitySection :
 affine open is the degree-zero part of the localization of the graded ring of sections of
 `Sym(ℰ ⊕ 𝒪_X)` at `T`. -/
 def chartRingEquiv :
-    (Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.obj (op U) ≃+*
+    (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.obj (op U) ≃+*
       Away ((completionAlgebra E).grading U) (infinitySection E U) :=
   (Stacks.SymAlgSections.symSectionsRingEquiv E hU).symm.trans
     (Stacks.SymmetricAway.lineChartEquiv (sectionsSplitting E U)
@@ -208,11 +208,11 @@ def chartRingEquiv :
 `Proj Γ(U, Sym(ℰ ⊕ 𝒪_X))` of the projective completion over `U`, identified with
 `Spec Γ(U, Sym(ℰ))` by `Stacks.ProjectiveCompletion.chartRingEquiv`. -/
 def chartToCompletion :
-    Spec ((Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.obj (op U)) ⟶
+    Spec ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.obj (op U)) ⟶
       projectiveCompletion E :=
   Spec.map (CommRingCat.ofHom
       (R := Away ((completionAlgebra E).grading U) (infinitySection E U))
-      (S := ((Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.obj (op U) : CommRingCat))
+      (S := ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.obj (op U) : CommRingCat))
       (chartRingEquiv hU).symm.toRingHom) ≫
     Proj.awayι ((completionAlgebra E).grading U) (infinitySection E U)
       (infinitySection_mem E U) one_pos ≫
@@ -225,9 +225,9 @@ variable (E) in
 /-- The degree-one section of `Sym(ℰ)` attached to a section `m` of `ℰ`, in the ring of sections
 of `Sym(ℰ)` as an algebra sheaf. -/
 def symGenSection (U : X.Opens) (m : Γ(E, U)) :
-    (Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.obj (op U) :=
-  (Scheme.Modules.symmetricAlgebra X E).ungradedIncl 1
-    ((Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) m)
+    (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.obj (op U) :=
+  (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E).ungradedIncl 1
+    ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) m)
 
 omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] in
 /-- The identification `Sym_{Γ(X, U)}(Γ(ℰ, U)) ≃+* Γ(U, Sym(ℰ))` sends a degree-one generator `m`
@@ -241,12 +241,12 @@ theorem symSectionsRingEquiv_ι [E.IsQuasicoherent] (m : Γ(E, U)) :
         ⟨SymmetricAlgebra.ι Γ(X, U) Γ(E, U) m, by
           rw [SymPow.symmetricPower, pow_one]; exact LinearMap.mem_range_self _ m⟩ :=
     DirectSum.decompose_of_mem _ _
-  change Stacks.RelativeSpec.totalSectionsRingEquiv X (Scheme.Modules.symmetricAlgebra X E)
-      (Scheme.Modules.symmetricAlgebra_mul_comm X E) hU
+  change Stacks.RelativeSpec.totalSectionsRingEquiv X (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E)
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra_mul_comm X E) hU
       (Stacks.SymAlgSections.symPowersRingEquiv E hU (DirectSum.decompose _ _)) = _
   rw [hdec]
-  change Stacks.RelativeSpec.totalSectionsRingEquiv X (Scheme.Modules.symmetricAlgebra X E)
-      (Scheme.Modules.symmetricAlgebra_mul_comm X E) hU
+  change Stacks.RelativeSpec.totalSectionsRingEquiv X (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E)
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra_mul_comm X E) hU
       (Stacks.SymAlgSections.ofSymPowers E hU (DirectSum.of _ 1 _)) = _
   rw [Stacks.SymAlgSections.ofSymPowers_of, Stacks.SymAlgSections.symPowerIncl_apply,
     Stacks.SymAlgSections.pieceUnit_apply]
@@ -274,14 +274,14 @@ theorem sectionsSplitting_t₀_restrict :
 private theorem resRingHom_of_symmetricAlgebraGen (n : Γ(completionModule E, U')) :
     (completionAlgebra E).resRingHom h
         (DirectSum.of ((completionAlgebra E).sectionPieces U') 1
-          ((Scheme.Modules.symmetricAlgebraGen X (completionModule E)).val.app (op U') n)) =
+          ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X (completionModule E)).val.app (op U') n)) =
       DirectSum.of ((completionAlgebra E).sectionPieces U) 1
-        ((Scheme.Modules.symmetricAlgebraGen X (completionModule E)).val.app (op U)
+        ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X (completionModule E)).val.app (op U)
           ((completionModule E).presheaf.map (homOfLE h).op n)) :=
   ((completionAlgebra E).resRingHom_of h _).trans
     (congrArg (DirectSum.of ((completionAlgebra E).sectionPieces U) 1)
       (PresheafOfModules.naturality_apply
-        (Scheme.Modules.symmetricAlgebraGen X (completionModule E)).val (homOfLE h).op n).symm)
+        (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X (completionModule E)).val (homOfLE h).op n).symm)
 
 /-- **`T` is compatible with restriction.** -/
 theorem res_infinitySection :
@@ -296,7 +296,7 @@ theorem res_infinitySection :
 `Γ(U, Sym(ℰ ⊕ 𝒪_X)) → Γ(U, Sym(ℰ))` setting `T = 1`. -/
 def sectionsDehomogenize :
     (completionAlgebra E).sectionRing U →+*
-      (Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.obj (op U) :=
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.obj (op U) :=
   (Stacks.SymAlgSections.symSectionsRingEquiv E hU).toRingHom.comp
     ((sectionsSplitting E U).dehomogenize.toRingHom.comp (sectionRingEquiv hU).toRingHom)
 
@@ -322,7 +322,7 @@ theorem chartRingEquiv_symm_mk (n : ℕ) (x : (completionAlgebra E).sectionRing 
 /-- Dehomogenization on the structure map. -/
 theorem sectionsDehomogenize_strHom (r : Γ(X, U)) :
     sectionsDehomogenize hU ((completionAlgebra E).strHom U r) =
-      ((Scheme.Modules.symmetricAlgebraSheaf X E).hom.hom.app (op U)).hom r := by
+      ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).hom.hom.app (op U)).hom r := by
   have h1 : (completionAlgebra E).strHom U r =
       (sectionRingEquiv hU).symm (algebraMap Γ(X, U) _ r) :=
     (Stacks.SymTwistChart.symSectionRingEquiv_symm_algebraMap _ _ hU r).symm
@@ -332,9 +332,9 @@ theorem sectionsDehomogenize_strHom (r : Γ(X, U)) :
 /-- Dehomogenization on a degree-one generator: `n ↦ p(n) + q(n)`. -/
 theorem sectionsDehomogenize_gen (n : Γ(completionModule E, U)) :
     sectionsDehomogenize hU (DirectSum.of ((completionAlgebra E).sectionPieces U) 1
-        ((Scheme.Modules.symmetricAlgebraGen X (completionModule E)).val.app (op U) n)) =
+        ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X (completionModule E)).val.app (op U) n)) =
       symGenSection E U ((sectionsSplitting E U).p n) +
-        ((Scheme.Modules.symmetricAlgebraSheaf X E).hom.hom.app (op U)).hom
+        ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).hom.hom.app (op U)).hom
           ((sectionsSplitting E U).q n) := by
   rw [sectionsDehomogenize_apply,
     Stacks.SymGraded.AffinePieces.symSectionRingEquiv_of_symmetricAlgebraGen,
@@ -361,33 +361,33 @@ theorem sectionsSplitting_q_restrict (n : Γ(completionModule E, U')) :
 omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] in
 /-- The structure map of `Sym(ℰ)` commutes with restriction. -/
 theorem symmetricAlgebraSheaf_structure_restrict (r : Γ(X, U')) :
-    ((Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.map (homOfLE h).op).hom
-        (((Scheme.Modules.symmetricAlgebraSheaf X E).hom.hom.app (op U')).hom r) =
-      ((Scheme.Modules.symmetricAlgebraSheaf X E).hom.hom.app (op U)).hom
+    ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.map (homOfLE h).op).hom
+        (((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).hom.hom.app (op U')).hom r) =
+      ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).hom.hom.app (op U)).hom
         (X.presheaf.map (homOfLE h).op r) :=
   (ConcreteCategory.congr_hom
-    ((Scheme.Modules.symmetricAlgebraSheaf X E).hom.hom.naturality (homOfLE h).op) r).symm
+    ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).hom.hom.naturality (homOfLE h).op) r).symm
 
 omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] in
 /-- The degree-one generators of `Sym(ℰ)` commute with restriction. -/
 theorem ungradedIncl_gen_restrict (m : Γ(E, U')) :
-    ((Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.map (homOfLE h).op).hom
+    ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.map (homOfLE h).op).hom
         (symGenSection E U' m) =
       symGenSection E U (E.presheaf.map (homOfLE h).op m) := by
-  refine ((Scheme.Modules.symmetricAlgebra X E).ungradedIncl_naturality (homOfLE h).op 1 _).trans
+  refine ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E).ungradedIncl_naturality (homOfLE h).op 1 _).trans
     ?_
-  exact congrArg ((Scheme.Modules.symmetricAlgebra X E).ungradedIncl 1)
+  exact congrArg ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E).ungradedIncl 1)
     (PresheafOfModules.naturality_apply
-      (Scheme.Modules.symmetricAlgebraGen X E).val (homOfLE h).op m).symm
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val (homOfLE h).op m).symm
 
 /-- **Dehomogenization commutes with restriction.** -/
 theorem sectionsDehomogenize_res (a : (completionAlgebra E).sectionRing U') :
     sectionsDehomogenize hU ((completionAlgebra E).res h a) =
-      ((Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.map (homOfLE h).op).hom
+      ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.map (homOfLE h).op).hom
         (sectionsDehomogenize hU' a) := by
   have key : (sectionsDehomogenize hU).comp (((completionAlgebra E).resRingHom h).comp
       (sectionRingEquiv hU').symm.toRingHom) =
-      ((Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.map (homOfLE h).op).hom.comp
+      ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.map (homOfLE h).op).hom.comp
         ((sectionsDehomogenize hU').comp (sectionRingEquiv hU').symm.toRingHom) := by
     refine SymmetricAlgebra.ringHom_ext (fun r => ?_) (fun n => ?_)
     · simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
@@ -397,7 +397,7 @@ theorem sectionsDehomogenize_res (a : (completionAlgebra E).sectionRing U') :
     · simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
       have hn : (sectionRingEquiv hU').symm (SymmetricAlgebra.ι _ _ n) =
           DirectSum.of ((completionAlgebra E).sectionPieces U') 1
-            ((Scheme.Modules.symmetricAlgebraGen X (completionModule E)).val.app (op U') n) :=
+            ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X (completionModule E)).val.app (op U') n) :=
         (RingEquiv.symm_apply_eq _).2
           (Stacks.SymGraded.AffinePieces.symSectionRingEquiv_of_symmetricAlgebraGen _ hU' _ n).symm
       rw [hn]
@@ -414,7 +414,7 @@ theorem sectionsDehomogenize_res (a : (completionAlgebra E).sectionRing U') :
 /-- **The charts are compatible with restriction**: for affine opens `U ⊆ U'` of `X`, the chart
 over `U` is the restriction of the chart over `U'`. -/
 theorem specMap_comp_chartToCompletion :
-    Spec.map ((Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.map (homOfLE h).op) ≫
+    Spec.map ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.map (homOfLE h).op) ≫
         chartToCompletion hU' = chartToCompletion hU := by
   have hres : HomogeneousIdeal.irrelevant ((completionAlgebra E).grading U) ≤
       (HomogeneousIdeal.irrelevant ((completionAlgebra E).grading U')).map
@@ -427,18 +427,18 @@ theorem specMap_comp_chartToCompletion :
     Stacks.AlgebraicGeometry.RelativeProj.mapHomOfTop_eq_map _ _ _ hres hdom
   have hring : CommRingCat.ofHom
       (R := Away ((completionAlgebra E).grading U') (infinitySection E U'))
-      (S := ((Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.obj (op U') : CommRingCat))
+      (S := ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.obj (op U') : CommRingCat))
       (chartRingEquiv hU').symm.toRingHom ≫
-        (Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.map (homOfLE h).op =
+        (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.map (homOfLE h).op =
       CommRingCat.ofHom (HomogeneousLocalization.map ((completionAlgebra E).res h)
           (powers_le_comap_powers _ (res_infinitySection h))) ≫
         CommRingCat.ofHom
           (R := Away ((completionAlgebra E).grading U) (infinitySection E U))
-          (S := ((Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.obj (op U) : CommRingCat))
+          (S := ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.obj (op U) : CommRingCat))
           (chartRingEquiv hU).symm.toRingHom := by
     ext x
     obtain ⟨n, a, ha, rfl⟩ := Away.mk_surjective _ (infinitySection_mem E U') x
-    change ((Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.map (homOfLE h).op).hom
+    change ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.map (homOfLE h).op).hom
         ((chartRingEquiv hU').symm (Away.mk _ (infinitySection_mem E U') n a ha)) =
       (chartRingEquiv hU).symm (HomogeneousLocalization.map ((completionAlgebra E).res h)
           (powers_le_comap_powers _ (res_infinitySection h))
@@ -450,17 +450,17 @@ theorem specMap_comp_chartToCompletion :
     one_pos (infinitySection_mem E U') (infinitySection_mem E U)
   rw [chartToCompletion, chartToCompletion,
     ← (relativeProj (completionAlgebra E)).chart_transition U U' h hU hU', hmap]
-  calc _ = (Spec.map ((Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.map (homOfLE h).op) ≫
+  calc _ = (Spec.map ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.map (homOfLE h).op) ≫
           Spec.map (CommRingCat.ofHom
             (R := Away ((completionAlgebra E).grading U') (infinitySection E U'))
-            (S := ((Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.obj (op U') :
+            (S := ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.obj (op U') :
               CommRingCat)) (chartRingEquiv hU').symm.toRingHom)) ≫
           Proj.awayι ((completionAlgebra E).grading U') (infinitySection E U')
             (infinitySection_mem E U') one_pos ≫
           (relativeProj (completionAlgebra E)).chart U' hU' := (Category.assoc _ _ _).symm
     _ = (Spec.map (CommRingCat.ofHom
             (R := Away ((completionAlgebra E).grading U) (infinitySection E U))
-            (S := ((Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.obj (op U) :
+            (S := ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.obj (op U) :
               CommRingCat)) (chartRingEquiv hU).symm.toRingHom) ≫
           Spec.map (CommRingCat.ofHom (HomogeneousLocalization.map ((completionAlgebra E).res h)
             (powers_le_comap_powers _ (res_infinitySection h))))) ≫

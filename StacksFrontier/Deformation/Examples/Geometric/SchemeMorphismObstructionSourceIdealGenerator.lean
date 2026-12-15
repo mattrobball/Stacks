@@ -19,9 +19,10 @@ generator `ũ_x(m)` of the ideal of the source thickening to `ũ_y(g m)`.
 * [Stacks Project, Tag 0E3V](https://stacks.math.columbia.edu/tag/0E3V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
@@ -107,3 +108,4 @@ theorem sourceIdealTransition_generator {g : M ⟶ N}
 end Deformation.Examples
 
 end
+end Stacks

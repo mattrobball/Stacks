@@ -20,6 +20,7 @@ adjoint. The transfer of enough injectives along such an adjunction is
 
 @[expose] public section
 
+namespace Stacks
 section
 
 /-!
@@ -302,3 +303,4 @@ theorem isRightAdjoint_of_partialAdjointData
         corepresentable_of_quotient u S h1 h2 Y]
 
 end
+end Stacks

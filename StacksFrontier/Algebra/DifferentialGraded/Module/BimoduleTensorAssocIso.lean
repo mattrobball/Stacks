@@ -41,9 +41,10 @@ statement about homomorphisms.
   [Tag 0BZ3](https://stacks.math.columbia.edu/tag/0BZ3) is the composite bimodule.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -147,3 +148,4 @@ def tensorCompFunctorAssocIso (N : Bimodule A B) (N' : Bimodule B C) :
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

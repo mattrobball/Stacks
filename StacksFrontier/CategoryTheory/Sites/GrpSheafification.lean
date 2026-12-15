@@ -69,7 +69,7 @@ which is what `mapGrpMonoidalIso` is for.
 open scoped Stacks.SheafLimitsProd
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
-open CategoryTheory.Sites CategoryTheory.Sites.GrpSheaf Opposite
+open _root_.Stacks.CategoryTheory.Sites _root_.Stacks.CategoryTheory.Sites.GrpSheaf Opposite
 
 universe u v w
 

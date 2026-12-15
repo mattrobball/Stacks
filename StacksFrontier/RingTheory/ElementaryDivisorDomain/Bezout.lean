@@ -38,6 +38,7 @@ the latter being a direct summand of a finite direct sum of cyclic modules `R �
 
 @[expose] public section
 
+namespace Stacks
 open scoped DirectSum
 
 universe u v w
@@ -468,3 +469,4 @@ theorem finite_submodule_free_and_finitePresentation_split_torsion
   exact ⟨fun F _ _ _ N _ => free_finite_submodule R F N, fun M _ _ _ =>
     split_torsion_of_finitePresentation R (M := M) fun n K _ =>
       free_finite_submodule_pi R (Fin n) K⟩
+end Stacks

@@ -64,15 +64,17 @@ Stacks 0AJ3 is registered at `AlgebraicGeometry.FormalSpace.hasPullbacks_formalA
 * [Stacks Project, Tag 0ANG](https://stacks.math.columbia.edu/tag/0ANG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The underlying presheaf maps of a pullback of fppf sheaves form a pullback square. -/
 private theorem isPullback_pullback_hom {X Y V : FppfSheaf B S hS} (v : V ⟶ Y) (f : X ⟶ Y) :
@@ -110,7 +112,7 @@ theorem isFormalAlgebraicSpace_of_representable_over_formal
   refine isFormalAlgebraicSpace_of_etaleCover B S hS X (fun i ↦ pullback (v i) f)
     (fun i ↦ pullback.snd (v i) f) (fun i ↦ ?_)
     (fun i ↦ isRepresentableEtale_pullback_snd B S hS (v i) f (hVetale i))
-    (Sheaf.isLocallySurjective_sigmaDesc_pullback_snd f v hVsurj) hXset
+    (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd f v hVsurj) hXset
   exact isFormalAlgebraicSpace_of_representable_over_affineFormal B S hS
     (pullback.fst (v i) f) (hVaffine i)
     (Space.isRepresentableByAlgebraicSpacesULift_of_isPullback B S hS _ _ _ _
@@ -187,3 +189,4 @@ theorem hasPropertyAfterTargetCover_of_everyAffineEtaleDiagram_of_formal
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

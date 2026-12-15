@@ -59,9 +59,10 @@ same reason.
 * [Stacks Project, Tag 0FKM](https://stacks.math.columbia.edu/tag/0FKM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite TopologicalSpace
 
 universe v u w
 
@@ -110,6 +111,7 @@ theorem isGlobalDiffOpOfOrder_one_of_commutator_smul (φ : O₁ ⟶ O₂)
 end DiffOp
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 open PresheafOfModulesOfCommRing.DifferentialsConstruction
 
@@ -139,11 +141,12 @@ theorem sectionwiseDeRhamDifferentialApp_commutator_smul (p : ℕ) (U : Cᵒᵖ)
 end PresheafOfModules
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
-open PresheafOfModules
+open PresheafOfModules _root_.PresheafOfModules
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+  (B : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
 
 /-- **The degree-`p` de Rham differential, read as an operator on the local sections of the
@@ -263,3 +266,4 @@ theorem deRhamDifferentialHom_isGlobalDiffOpOfOrder_one (p : ℕ) :
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

@@ -183,15 +183,17 @@ stated in the equal-universe case, so nothing the source says is narrowed.
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace CategoryTheory.Sheaf
+open _root_.CategoryTheory Opposite TopologicalSpace _root_.CategoryTheory.Sheaf
 open SheafOfModules.SymPresentation
 open scoped TensorProduct
 
 universe u
 
 namespace ExteriorAlgebra
+open scoped _root_.ExteriorAlgebra
 
 /-- **Peeling the first factor off a wedge**, with the tail written as a reindexing rather than
 as `Matrix.vecTail`. This is Mathlib's `ExteriorAlgebra.ιMulti_succ_apply` with
@@ -199,16 +201,17 @@ as `Matrix.vecTail`. This is Mathlib's `ExteriorAlgebra.ιMulti_succ_apply` with
 `Stacks.GradedAlgebra.homogeneousProd_succ` produces. -/
 theorem ιMulti_succ_head {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
     (n : ℕ) (v : Fin (n + 1) → M) :
-    ιMulti R (n + 1) v = ι R (v 0) * ιMulti R n fun i => v i.succ :=
-  ιMulti_succ_apply v
+    ExteriorAlgebra.ιMulti R (n + 1) v = ExteriorAlgebra.ι R (v 0) * ExteriorAlgebra.ιMulti R n fun i => v i.succ :=
+  ExteriorAlgebra.ιMulti_succ_apply v
 
 end ExteriorAlgebra
 
 namespace SheafOfModules.ExtPresentation
+open scoped _root_.SheafOfModules
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {M₂ M₁ M : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  {A' B' : GradedAlgebra.{u, u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {M₂ M₁ M : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {A' B' : GradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
   (ι : M₁ ⟶ A'.piece 1) (κ : M ⟶ B'.piece 1)
   (hA' : GradedAlgebra.IsExteriorAlgebra A' ι) (hB' : GradedAlgebra.IsExteriorAlgebra B' κ)
   (p : M₁ ⟶ M)
@@ -411,7 +414,7 @@ variable (hqp : q ≫ p = 0)
 /-- The three-term complex of Tag 01CJ for exterior powers in degree `k + 1`:
 `M₂ ⊗ ⋀^k(M₁) ⟶ ⋀^{k+1}(M₁) ⟶ ⋀^{k+1}(M)`. -/
 noncomputable abbrev extComplex (k : ℕ) :
-    ShortComplex (SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)) :=
+    ShortComplex (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)) :=
   GradedAlgebra.exteriorPresentationShortComplex
     (Osharp := Osharp) (M₂ := M₂) (M₁ := M₁) (M := M) (A := A') (B := B') (ι := ι) (κ := κ)
     hA' hB'.1 q p hqp (k : ℤ) ((k + 1 : ℕ) : ℤ) (by omega)
@@ -613,3 +616,4 @@ theorem exteriorPresentation_exact (hS : (ShortComplex.mk q p hqp).Exact) [Epi p
 end SheafOfModules.ExtPresentation
 
 end
+end Stacks

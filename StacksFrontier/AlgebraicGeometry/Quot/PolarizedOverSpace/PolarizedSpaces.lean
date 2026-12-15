@@ -27,13 +27,15 @@ category `Polarized` is fibred in groupoids), exactly as for Stacks 0E93.
   `familyModules` on the polarizations.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.PolarizedOverSpace
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u})
 
@@ -78,3 +80,4 @@ abbrev PolarizedSpacesOver := Core (polarizationProperty B T).FullSubcategory
 end AlgebraicGeometry.PolarizedOverSpace
 
 end
+end Stacks

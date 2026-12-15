@@ -51,16 +51,18 @@ there.
 * [Stacks Project, Tag 0GQF](https://stacks.math.columbia.edu/tag/0GQF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 section Global
 
@@ -72,7 +74,7 @@ scheme, the sections of the source are spanned by restrictions of sections at th
 such objects cover every object, and the target is a sheaf. -/
 theorem eq_of_app_flatObject_eq
     {H : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
-      𝒳.val.isFiberedInGroupoids .fppf)} (hH : H.IsQuasicoherentOnSite)
+      𝒳.val.isFiberedInGroupoids .fppf)} (hH : (SheafOfModules.IsQuasicoherentOnSite H))
     {P : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids .fppf)} (ψ₁ ψ₂ : H ⟶ P)
     (h : ∀ w, flatObject B S hS 𝒳.val w → IsAffineOver B S hS (𝒳.val.val.p.obj w) →
@@ -165,7 +167,7 @@ theorem surjective_app_flatObject_of_epi [Epi φ] {w : 𝒳.val.val.obj}
   obtain ⟨n, z, ψ, haff, hmem, -, hfppf⟩ := FibredSite.exists_finite_affine_fppf_ofArrows_le B S hS
     𝒳.val.val.p 𝒳.val.isFiberedInGroupoids hwa
     (Presheaf.imageSieve_mem _ ((PresheafOfModules.toPresheaf _).map φ.hom.val) t)
-  rw [Scheme.fppfPrecoverage, Scheme.ofArrows_mem_precoverage_iff] at hfppf
+  rw [AlgebraicGeometry.Scheme.fppfPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff] at hfppf
   exact FibredSite.mem_range_app_of_flat_family F.property G.property φ.hom hwa ψ haff
     (fun k => (hfppf.2 k).1) hfppf.1 fun k => hmem k
 
@@ -178,9 +180,9 @@ theorem epi_iff_surjective_app_flatObject :
 end Global
 
 /-- A morphism of the small étale site is étale on underlying schemes. -/
-theorem etale_toScheme_map_smallEtale {U : Scheme.{u}} {hU : E.Contains U}
-    {V' V : SmallEtale E U hU} (g : V' ⟶ V) : Etale ((SmallEtale.toScheme E U hU).map g) := by
-  have h1 : Etale ((SmallEtale.toScheme E U hU).map g ≫ E.inclusion.map V.obj.hom) := by
+theorem etale_toScheme_map_smallEtale {U : AlgebraicGeometry.Scheme.{u}} {hU : E.Contains U}
+    {V' V : SmallEtale E U hU} (g : V' ⟶ V) : AlgebraicGeometry.Etale ((SmallEtale.toScheme E U hU).map g) := by
+  have h1 : AlgebraicGeometry.Etale ((SmallEtale.toScheme E U hU).map g ≫ E.inclusion.map V.obj.hom) := by
     have : (SmallEtale.toScheme E U hU).map g ≫ E.inclusion.map V.obj.hom =
         E.inclusion.map V'.obj.hom := by
       change E.inclusion.map g.hom.left ≫ _ = _
@@ -188,7 +190,7 @@ theorem etale_toScheme_map_smallEtale {U : Scheme.{u}} {hU : E.Contains U}
       exact congrArg E.inclusion.map (Over.w g.hom)
     rw [this]
     infer_instance
-  exact MorphismProperty.of_postcomp @Etale (W' := @Etale) _ _ inferInstance h1
+  exact MorphismProperty.of_postcomp @AlgebraicGeometry.Etale (W' := @AlgebraicGeometry.Etale) _ _ inferInstance h1
 
 section SmallEtale
 
@@ -198,7 +200,7 @@ variable {B S hS 𝒳} {F G : FibredSite.quasicoherentModules.{u, u + 1, u, u} B
 /-- The image in `𝒳` of a morphism of the small étale site is flat on underlying schemes. -/
 theorem flat_toScheme_map_smallEtaleToStack_map {V' V : (SmallEtale E (𝒳.val.val.p.obj x₀).left.obj
     (contains_base B E h S hS 𝒳.val.val.p x₀))} (g : V' ⟶ V) :
-    Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map ((smallEtaleToStack B E h S hS
+    AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map ((smallEtaleToStack B E h S hS
         𝒳.val.val.p 𝒳.val.isFiberedInGroupoids x₀).map g))) := by
   have e := toScheme_map_smallEtaleToStack_map B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
     x₀ g
@@ -223,7 +225,7 @@ theorem surjective_app_smallEtaleToStack_of_isLocallySurjective
       (restrictMapToSmallEtale B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids x₀
       ((PresheafOfModules.toPresheaf _).map φ.hom.val)))
     (V : (SmallEtale E (𝒳.val.val.p.obj x₀).left.obj (contains_base B E h S hS 𝒳.val.val.p x₀))) (hV
-        : IsAffine ((SmallEtale.toScheme E _ _).obj V)) :
+        : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme E _ _).obj V)) :
     Function.Surjective (φ.hom.val.app (op ((smallEtaleToStack B E h S hS 𝒳.val.val.p
         𝒳.val.isFiberedInGroupoids x₀).obj V))) := by
   intro s
@@ -236,11 +238,11 @@ theorem surjective_app_smallEtaleToStack_of_isLocallySurjective
       Presheaf.imageSieve (restrictMapToSmallEtale B E h S hS 𝒳.val.val.p
           𝒳.val.isFiberedInGroupoids x₀
       ((PresheafOfModules.toPresheaf _).map φ.hom.val)) s g ∧
-      IsAffine ((SmallEtale.toScheme E _ _).obj Y) ∧
+      AlgebraicGeometry.IsAffine ((SmallEtale.toScheme E _ _).obj Y) ∧
       t ∈ Set.range ((SmallEtale.toScheme E _ _).map g) := by
     intro t
     obtain ⟨W', g, hg, t', ht'⟩ := SmallEtale.exists_mem_arrows_mem_range E _ _ hS' t
-    obtain ⟨U', hU', ht'U', -⟩ := exists_isAffineOpen_mem_and_subset (U := ⊤) (x := t') trivial
+    obtain ⟨U', hU', ht'U', -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤) (x := t') trivial
     refine ⟨SmallEtale.openSubObj E _ _ W' U', SmallEtale.openSubHom E _ _ W' U' ≫ g,
       Sieve.downward_closed _ hg _, hU', ⟨⟨t', ht'U'⟩, ht'⟩⟩
   choose Y g hg hY ht using key
@@ -260,10 +262,10 @@ theorem surjective_app_smallEtaleToStack_of_isLocallySurjective
   let eY := smallEtaleToStackSchemeIso B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids x₀
     (Y (eV.hom u))
   have hinv : eY.hom (eY.inv y) = y := by
-    rw [← Scheme.Hom.comp_apply, Iso.inv_hom_id]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Iso.inv_hom_id]
     rfl
   apply eV.hom.injective
-  rw [← Scheme.Hom.comp_apply, e, Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, e, AlgebraicGeometry.Scheme.Hom.comp_apply]
   change (SmallEtale.toScheme E _ _).map (g (eV.hom u)) (eY.hom (eY.inv y)) = _
   rwa [hinv]
 
@@ -396,3 +398,4 @@ end Family
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

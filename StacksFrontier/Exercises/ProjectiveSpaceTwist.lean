@@ -19,4 +19,4 @@ construction is the one recorded here, rather than a synonym specific to the pro
 * [Stacks Project, Tag 02AX](https://stacks.math.columbia.edu/tag/02AX)
 -/
 
-add_to_stacks 02AX "sheaf_twist" AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules
+add_to_stacks 02AX "sheaf_twist" Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules

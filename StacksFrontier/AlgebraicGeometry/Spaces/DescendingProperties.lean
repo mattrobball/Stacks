@@ -28,5 +28,5 @@ recorded under that tag as well.
 * [Stacks Project, Tag 0CPY](https://stacks.math.columbia.edu/tag/0CPY)
 -/
 
-add_to_stacks 084R AlgebraicGeometry.Space.DescentSituation
-add_to_stacks 0CPY AlgebraicGeometry.Space.DescentSituation
+add_to_stacks 084R Stacks.AlgebraicGeometry.Space.DescentSituation
+add_to_stacks 0CPY Stacks.AlgebraicGeometry.Space.DescentSituation

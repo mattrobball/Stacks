@@ -54,16 +54,18 @@ its object up to isomorphism, no naturality or coherence of them is used.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated StrictlyPerfect
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated StrictlyPerfect
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor canonicalDerivedTensorProduct)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
+variable {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
 
 /-- **Cohomological support, as supports of the cohomology sheaves.** An object of `D(𝒪_X)` has
 its cohomology supported on `T` exactly when every cohomology sheaf has support contained in
@@ -82,7 +84,7 @@ theorem cohomologySupportedOn_iff_supp_subset (T : Set X) (E : DerivedCategory X
     rw [hx' a, hx' b]
 
 variable {i} in
-omit [IsClosedImmersion i] in
+omit [AlgebraicGeometry.IsClosedImmersion i] in
 /-- **The derived tensor product of two perfect complexes supported on `Z` is a perfect complex
 supported on `Z`**: it is perfect by Stacks 09J5, and its cohomology is supported on `Z` since
 that of the first factor is
@@ -110,7 +112,7 @@ theorem supportedPerfect_derivedTensor {E F : DerivedCategory X.Modules}
 def supportedPerfectTensor :
     supportedPerfectDerivedCategory i ⥤ supportedPerfectDerivedCategory i ⥤
       supportedPerfectDerivedCategory i :=
-  K0.liftBifunctor _ (derivedTensorProductFunctor X.sheaf) fun _ _ hE hF ↦
+  CategoryTheory.Pretriangulated.K0.liftBifunctor _ (derivedTensorProductFunctor X.sheaf) fun _ _ hE hF ↦
     supportedPerfect_derivedTensor hE hF
 
 /-- The underlying object of the derived tensor product in `D_{Z,perf}(𝒪_X)` is `E ⊗^L F`. -/
@@ -124,7 +126,7 @@ theorem supportedPerfectTensor_obj_obj (E F : supportedPerfectDerivedCategory i)
 @[instance_reducible]
 def supportedPerfectTensorCommShiftRight (E : supportedPerfectDerivedCategory i) :
     ((supportedPerfectTensor i).obj E).CommShift ℤ :=
-  @K0.liftBifunctorCommShiftRight _ _ _ _ _ _ _ _ (isTriangulated_supportedPerfect i)
+  @CategoryTheory.Pretriangulated.K0.liftBifunctorCommShiftRight _ _ _ _ _ _ _ _ (isTriangulated_supportedPerfect i)
     (derivedTensorProductFunctor X.sheaf) _
     (canonicalDerivedTensorProduct X.sheaf).commShift_right E
 
@@ -132,7 +134,7 @@ def supportedPerfectTensorCommShiftRight (E : supportedPerfectDerivedCategory i)
 @[instance_reducible]
 def supportedPerfectTensorCommShiftLeft (F : supportedPerfectDerivedCategory i) :
     ((supportedPerfectTensor i).flip.obj F).CommShift ℤ :=
-  @K0.liftBifunctorCommShiftLeft _ _ _ _ _ _ _ _ (isTriangulated_supportedPerfect i)
+  @CategoryTheory.Pretriangulated.K0.liftBifunctorCommShiftLeft _ _ _ _ _ _ _ _ (isTriangulated_supportedPerfect i)
     (derivedTensorProductFunctor X.sheaf) _
     (canonicalDerivedTensorProduct X.sheaf).commShift_left F
 
@@ -140,7 +142,7 @@ def supportedPerfectTensorCommShiftLeft (F : supportedPerfectDerivedCategory i) 
 theorem supportedPerfectTensor_isTriangulatedRight (E : supportedPerfectDerivedCategory i) :
     letI := supportedPerfectTensorCommShiftRight i E
     ((supportedPerfectTensor i).obj E).IsTriangulated :=
-  @K0.liftBifunctor_isTriangulatedRight _ _ _ _ _ _ _ _ (isTriangulated_supportedPerfect i)
+  @CategoryTheory.Pretriangulated.K0.liftBifunctor_isTriangulatedRight _ _ _ _ _ _ _ _ (isTriangulated_supportedPerfect i)
     (derivedTensorProductFunctor X.sheaf) _
     (canonicalDerivedTensorProduct X.sheaf).commShift_right
     (canonicalDerivedTensorProduct X.sheaf).exact_right E
@@ -149,17 +151,17 @@ theorem supportedPerfectTensor_isTriangulatedRight (E : supportedPerfectDerivedC
 theorem supportedPerfectTensor_isTriangulatedLeft (F : supportedPerfectDerivedCategory i) :
     letI := supportedPerfectTensorCommShiftLeft i F
     ((supportedPerfectTensor i).flip.obj F).IsTriangulated :=
-  @K0.liftBifunctor_isTriangulatedLeft _ _ _ _ _ _ _ _ (isTriangulated_supportedPerfect i)
+  @CategoryTheory.Pretriangulated.K0.liftBifunctor_isTriangulatedLeft _ _ _ _ _ _ _ _ (isTriangulated_supportedPerfect i)
     (derivedTensorProductFunctor X.sheaf) _
     (canonicalDerivedTensorProduct X.sheaf).commShift_left
     (canonicalDerivedTensorProduct X.sheaf).exact_left F
 
 /-- The biadditive map of Stacks 0FCT for the derived tensor product of `D_{Z,perf}(𝒪_X)`. -/
 theorem exists_supportedPerfectMul :
-    ∃ b : K0 (supportedPerfectDerivedCategory i) →+ K0 (supportedPerfectDerivedCategory i) →+
-        K0 (supportedPerfectDerivedCategory i),
-      ∀ E F, b (K0.cls E) (K0.cls F) = K0.cls (((supportedPerfectTensor i).obj E).obj F) :=
-  K0.exists_bilinear_of_bifunctor (supportedPerfectDerivedCategory i)
+    ∃ b : CategoryTheory.Pretriangulated.K0 (supportedPerfectDerivedCategory i) →+ CategoryTheory.Pretriangulated.K0 (supportedPerfectDerivedCategory i) →+
+        CategoryTheory.Pretriangulated.K0 (supportedPerfectDerivedCategory i),
+      ∀ E F, b (CategoryTheory.Pretriangulated.K0.cls E) (CategoryTheory.Pretriangulated.K0.cls F) = CategoryTheory.Pretriangulated.K0.cls (((supportedPerfectTensor i).obj E).obj F) :=
+  CategoryTheory.Pretriangulated.K0.exists_bilinear_of_bifunctor (supportedPerfectDerivedCategory i)
     (supportedPerfectDerivedCategory i) (supportedPerfectDerivedCategory i)
     (supportedPerfectTensor i) (supportedPerfectTensorCommShiftRight i)
     (supportedPerfectTensor_isTriangulatedRight i) (supportedPerfectTensorCommShiftLeft i)
@@ -168,16 +170,16 @@ theorem exists_supportedPerfectMul :
 /-- **The multiplication of `K₀(D_{Z,perf}(𝒪_X))`** of Remark 0FDN: the biadditive map induced
 by the derived tensor product, exact in each variable, through Stacks 0FCT. -/
 def supportedPerfectMul :
-    K0 (supportedPerfectDerivedCategory i) →+ K0 (supportedPerfectDerivedCategory i) →+
-      K0 (supportedPerfectDerivedCategory i) :=
+    CategoryTheory.Pretriangulated.K0 (supportedPerfectDerivedCategory i) →+ CategoryTheory.Pretriangulated.K0 (supportedPerfectDerivedCategory i) →+
+      CategoryTheory.Pretriangulated.K0 (supportedPerfectDerivedCategory i) :=
   (exists_supportedPerfectMul i).choose
 
 /-- The product of two classes is the class of the derived tensor product:
 `[E] · [F] = [E ⊗^L F]`. -/
 @[simp]
 theorem supportedPerfectMul_cls (E F : supportedPerfectDerivedCategory i) :
-    supportedPerfectMul i (K0.cls E) (K0.cls F) =
-      K0.cls (((supportedPerfectTensor i).obj E).obj F) :=
+    supportedPerfectMul i (CategoryTheory.Pretriangulated.K0.cls E) (CategoryTheory.Pretriangulated.K0.cls F) =
+      CategoryTheory.Pretriangulated.K0.cls (((supportedPerfectTensor i).obj E).obj F) :=
   (exists_supportedPerfectMul i).choose_spec E F
 
 /-- The derived tensor product of `D_{Z,perf}(𝒪_X)` is commutative on objects, by the braiding of
@@ -200,47 +202,47 @@ def supportedPerfectTensorAssociator (E F G : supportedPerfectDerivedCategory i)
 /-- Isomorphic derived tensor products give equal products of the classes of the factors. -/
 private theorem supportedPerfectMul_cls_eq_of_iso {E F E' F' : supportedPerfectDerivedCategory i}
     (e : ((supportedPerfectTensor i).obj E).obj F ≅ ((supportedPerfectTensor i).obj E').obj F') :
-    supportedPerfectMul i (K0.cls E) (K0.cls F) = supportedPerfectMul i (K0.cls E') (K0.cls F') :=
+    supportedPerfectMul i (CategoryTheory.Pretriangulated.K0.cls E) (CategoryTheory.Pretriangulated.K0.cls F) = supportedPerfectMul i (CategoryTheory.Pretriangulated.K0.cls E') (CategoryTheory.Pretriangulated.K0.cls F') :=
   (supportedPerfectMul_cls i E F).trans
-    ((K0.cls_eq_of_iso e).trans (supportedPerfectMul_cls i E' F').symm)
+    ((CategoryTheory.Pretriangulated.K0.cls_eq_of_iso e).trans (supportedPerfectMul_cls i E' F').symm)
 
 /-- **The multiplication of `K₀(D_{Z,perf}(𝒪_X))` is commutative.** -/
-theorem supportedPerfectMul_comm (a b : K0 (supportedPerfectDerivedCategory i)) :
+theorem supportedPerfectMul_comm (a b : CategoryTheory.Pretriangulated.K0 (supportedPerfectDerivedCategory i)) :
     supportedPerfectMul i a b = supportedPerfectMul i b a := by
-  have key : ∀ E : supportedPerfectDerivedCategory i, supportedPerfectMul i (K0.cls E) =
-      (K0.evalHom (K0.cls E)).comp (supportedPerfectMul i) := fun E ↦
-    K0.hom_ext fun F ↦ supportedPerfectMul_cls_eq_of_iso i (supportedPerfectTensorBraiding i E F)
-  have h : (K0.evalHom b).comp (supportedPerfectMul i) = supportedPerfectMul i b :=
-    K0.hom_ext fun E ↦ DFunLike.congr_fun (key E) b
+  have key : ∀ E : supportedPerfectDerivedCategory i, supportedPerfectMul i (CategoryTheory.Pretriangulated.K0.cls E) =
+      (CategoryTheory.Pretriangulated.K0.evalHom (CategoryTheory.Pretriangulated.K0.cls E)).comp (supportedPerfectMul i) := fun E ↦
+    CategoryTheory.Pretriangulated.K0.hom_ext fun F ↦ supportedPerfectMul_cls_eq_of_iso i (supportedPerfectTensorBraiding i E F)
+  have h : (CategoryTheory.Pretriangulated.K0.evalHom b).comp (supportedPerfectMul i) = supportedPerfectMul i b :=
+    CategoryTheory.Pretriangulated.K0.hom_ext fun E ↦ DFunLike.congr_fun (key E) b
   exact DFunLike.congr_fun h a
 
 /-- **The multiplication of `K₀(D_{Z,perf}(𝒪_X))` is associative.** -/
-theorem supportedPerfectMul_assoc (a b c : K0 (supportedPerfectDerivedCategory i)) :
+theorem supportedPerfectMul_assoc (a b c : CategoryTheory.Pretriangulated.K0 (supportedPerfectDerivedCategory i)) :
     supportedPerfectMul i (supportedPerfectMul i a b) c =
       supportedPerfectMul i a (supportedPerfectMul i b c) := by
   have inner : ∀ E F : supportedPerfectDerivedCategory i,
-      supportedPerfectMul i (supportedPerfectMul i (K0.cls E) (K0.cls F)) =
-        (supportedPerfectMul i (K0.cls E)).comp (supportedPerfectMul i (K0.cls F)) := fun E F ↦
-    K0.hom_ext fun G ↦
-      (congrArg (fun x ↦ supportedPerfectMul i x (K0.cls G)) (supportedPerfectMul_cls i E F)).trans
+      supportedPerfectMul i (supportedPerfectMul i (CategoryTheory.Pretriangulated.K0.cls E) (CategoryTheory.Pretriangulated.K0.cls F)) =
+        (supportedPerfectMul i (CategoryTheory.Pretriangulated.K0.cls E)).comp (supportedPerfectMul i (CategoryTheory.Pretriangulated.K0.cls F)) := fun E F ↦
+    CategoryTheory.Pretriangulated.K0.hom_ext fun G ↦
+      (congrArg (fun x ↦ supportedPerfectMul i x (CategoryTheory.Pretriangulated.K0.cls G)) (supportedPerfectMul_cls i E F)).trans
         ((supportedPerfectMul_cls_eq_of_iso i (supportedPerfectTensorAssociator i E F G)).trans
-          (congrArg (supportedPerfectMul i (K0.cls E)) (supportedPerfectMul_cls i F G).symm))
+          (congrArg (supportedPerfectMul i (CategoryTheory.Pretriangulated.K0.cls E)) (supportedPerfectMul_cls i F G).symm))
   have step : ∀ E : supportedPerfectDerivedCategory i,
-      ((K0.evalHom c).comp (supportedPerfectMul i)).comp (supportedPerfectMul i (K0.cls E)) =
-        (supportedPerfectMul i (K0.cls E)).comp ((K0.evalHom c).comp (supportedPerfectMul i)) :=
-    fun E ↦ K0.hom_ext fun F ↦ DFunLike.congr_fun (inner E F) c
-  have outer : ((K0.evalHom c).comp (supportedPerfectMul i)).comp
-      ((K0.evalHom b).comp (supportedPerfectMul i)) =
-        (K0.evalHom (supportedPerfectMul i b c)).comp (supportedPerfectMul i) :=
-    K0.hom_ext fun E ↦ DFunLike.congr_fun (step E) b
+      ((CategoryTheory.Pretriangulated.K0.evalHom c).comp (supportedPerfectMul i)).comp (supportedPerfectMul i (CategoryTheory.Pretriangulated.K0.cls E)) =
+        (supportedPerfectMul i (CategoryTheory.Pretriangulated.K0.cls E)).comp ((CategoryTheory.Pretriangulated.K0.evalHom c).comp (supportedPerfectMul i)) :=
+    fun E ↦ CategoryTheory.Pretriangulated.K0.hom_ext fun F ↦ DFunLike.congr_fun (inner E F) c
+  have outer : ((CategoryTheory.Pretriangulated.K0.evalHom c).comp (supportedPerfectMul i)).comp
+      ((CategoryTheory.Pretriangulated.K0.evalHom b).comp (supportedPerfectMul i)) =
+        (CategoryTheory.Pretriangulated.K0.evalHom (supportedPerfectMul i b c)).comp (supportedPerfectMul i) :=
+    CategoryTheory.Pretriangulated.K0.hom_ext fun E ↦ DFunLike.congr_fun (step E) b
   exact DFunLike.congr_fun outer a
 
 /-- **Remark 0FDN: `K₀(D_{Z,perf}(𝒪_X))` is a commutative ring without unit** under the
 multiplication induced by the derived tensor product, `[E] · [F] = [E ⊗^L F]`
 (`AlgebraicGeometry.supportedPerfect_cls_mul_cls`). Its additive group is that of `K₀`. -/
 instance supportedPerfectNonUnitalCommRing :
-    NonUnitalCommRing (K0 (supportedPerfectDerivedCategory i)) where
-  __ := (inferInstance : AddCommGroup (K0 (supportedPerfectDerivedCategory i)))
+    NonUnitalCommRing (CategoryTheory.Pretriangulated.K0 (supportedPerfectDerivedCategory i)) where
+  __ := (inferInstance : AddCommGroup (CategoryTheory.Pretriangulated.K0 (supportedPerfectDerivedCategory i)))
   mul a b := supportedPerfectMul i a b
   left_distrib a b c := (supportedPerfectMul i a).map_add b c
   right_distrib a b c := DFunLike.congr_fun ((supportedPerfectMul i).map_add a b) c
@@ -250,13 +252,14 @@ instance supportedPerfectNonUnitalCommRing :
   mul_comm := supportedPerfectMul_comm i
 
 /-- The product of `K₀(D_{Z,perf}(𝒪_X))` is `AlgebraicGeometry.supportedPerfectMul`. -/
-theorem supportedPerfect_mul_def (a b : K0 (supportedPerfectDerivedCategory i)) :
+theorem supportedPerfect_mul_def (a b : CategoryTheory.Pretriangulated.K0 (supportedPerfectDerivedCategory i)) :
     a * b = supportedPerfectMul i a b :=
   rfl
 
 /-- `[E] · [F] = [E ⊗^L F]` in `K₀(D_{Z,perf}(𝒪_X))`. -/
 theorem supportedPerfect_cls_mul_cls (E F : supportedPerfectDerivedCategory i) :
-    K0.cls E * K0.cls F = K0.cls (((supportedPerfectTensor i).obj E).obj F) :=
+    CategoryTheory.Pretriangulated.K0.cls E * CategoryTheory.Pretriangulated.K0.cls F = CategoryTheory.Pretriangulated.K0.cls (((supportedPerfectTensor i).obj E).obj F) :=
   supportedPerfectMul_cls i E F
 
 end AlgebraicGeometry
+end Stacks

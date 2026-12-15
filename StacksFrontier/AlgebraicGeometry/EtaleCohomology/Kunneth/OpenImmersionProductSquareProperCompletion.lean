@@ -43,7 +43,7 @@ proper) morphism `sY' : Y' ⟶ Spec K` and an open immersion `ι : Y ⟶ Y'` ove
 map restricts along the open immersion `Y ×_K X ⟶ Y' ×_K X`. -/
 theorem isIso_higherBaseChangeMapAb_of_isProper_completion [IsAffine Y] [LocallyOfFiniteType sY]
     (i : ℕ) (𝓕 : Sheaf (smallEtaleTopology U) Ab.{u + 1})
-    (H : ∀ (Y' : Scheme.{u}) (sY' : Y' ⟶ Spec (.of K)) (ι : Y ⟶ Y'), IsProjectiveMorphism sY' →
+    (H : ∀ (Y' : Scheme.{u}) (sY' : Y' ⟶ Spec (.of K)) (ι : Y ⟶ Y'), AlgebraicGeometry.IsProjectiveMorphism sY' →
       IsProper sY' → IsOpenImmersion ι → ι ≫ sY' = sY →
         topologicalKrullDim Y' = topologicalKrullDim Y →
         IsIso ((higherBaseChangeMapAb (q sX sY') j (h sX sU sY' j hj) (p sU sY')
@@ -51,7 +51,7 @@ theorem isIso_higherBaseChangeMapAb_of_isProper_completion [IsAffine Y] [Locally
     IsIso ((higherBaseChangeMapAb (q sX sY) j (h sX sU sY j hj) (p sU sY)
       (h_comp_q sX sU sY j hj) i).app 𝓕) := by
   obtain ⟨Y', ι, sY', hι, hcomp, hproj, hprop, -, hdim⟩ :=
-    exists_isOpenImmersion_isProper_topologicalKrullDim_eq_of_isAffine K sY
+    AlgebraicGeometry.exists_isOpenImmersion_isProper_topologicalKrullDim_eq_of_isAffine K sY
   have := H Y' sY' ι hproj hprop hι hcomp hdim
   subst hcomp
   exact isIso_higherBaseChangeMapAb_of_etale_left sX sU sY' j hj ι i 𝓕 this

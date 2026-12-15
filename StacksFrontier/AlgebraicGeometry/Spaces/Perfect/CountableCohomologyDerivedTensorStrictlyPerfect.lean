@@ -17,18 +17,20 @@ derived sections over `U` are exact, and countability of cohomology in `D(Ab)` i
 the resulting triangles, shifts, retracts and finite direct sums.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AddCommGrpCat (HasCountableCohomology)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.Stacks.AddCommGrpCat (HasCountableCohomology)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
@@ -70,7 +72,7 @@ theorem hasCountableCohomology_biproduct {J : Type} [Finite J]
 
 end DerivedAb
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] isGrothendieckAbelian_modules
 
@@ -97,7 +99,7 @@ abbrev derivedGlobalSectionsAbRestrict (U : SpacesEtale B S hS X) :
 property of an object `L` of `D(𝒪_X)` that `H^i(U, L|_U)` is countable for every quasi-compact
 quasi-separated `U` étale over `X` and every `i`.  This is the conclusion of Stacks 0CRU, read
 as a property of `L`. -/
-def HasCountableQcqsEtaleCohomology (hZ : B.Contains (⊤_ Scheme.{u}))
+def HasCountableQcqsEtaleCohomology (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (L : DerivedCategory (Modules.{u, u} B S hS X.obj X.property)) : Prop :=
   ∀ U : SpacesEtale B S hS X, IsQuasiCompactSpace B S hS U.obj.left.obj →
     IsAbsolutelyQuasiSeparated B S hS hZ U.obj.left.obj →
@@ -105,7 +107,7 @@ def HasCountableQcqsEtaleCohomology (hZ : B.Contains (⊤_ Scheme.{u}))
 
 namespace HasCountableQcqsEtaleCohomology
 
-variable {B S hS} {hZ : B.Contains (⊤_ Scheme.{u})}
+variable {B S hS} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
   {L L' : DerivedCategory (Modules.{u, u} B S hS X.obj X.property)}
 
 /-- Countable cohomology over the quasi-compact quasi-separated étale objects is invariant under
@@ -203,7 +205,7 @@ of a finite direct sum of copies of `𝒪_X`, and the extension step is the dist
 of a short exact sequence of complexes, carried along by the exactness of `K ⊗^𝐋 -` and of
 derived sections. -/
 theorem hasCountableQcqsEtaleCohomology_derivedTensor_of_isStrictlyPerfect
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (T : Stacks.SheafOfModules.DerivedTensorProduct.{u + 1, u, u, u + 1}
       (smallEtaleRingedSite B S hS X.obj X.property))
     (K : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
@@ -245,12 +247,12 @@ The hypothesis on `K` is carried to `K ⊗^𝐋 P` by
 whose base case is
 `AlgebraicGeometry.Space.hasCountableCohomology_derivedGlobalSectionsAb_restrict`. -/
 theorem hasCountableCohomology_derivedTensor_restrict_of_isStrictlyPerfect
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (T : Stacks.SheafOfModules.DerivedTensorProduct.{u + 1, u, u, u + 1}
       (smallEtaleRingedSite B S hS X.obj X.property))
     (K : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
-    (hqc : ∀ q : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS X.obj X.property) q).obj K).IsQuasicoherentOnSite)
+    (hqc : ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS X.obj X.property) q).obj K)))
     (hcount : ∀ v : SmallEtale B S hS X.obj, IsAffineChart B S hS X.obj v → ∀ q : ℤ,
       Countable (((DerivedCategory.homologyFunctor
         (Modules.{u, u} B S hS X.obj X.property) q).obj K).val.obj (Opposite.op v)))
@@ -272,12 +274,12 @@ perfect model.**  Same statement as
 read at an object `E` of `D(𝒪_X)` isomorphic to a strictly perfect complex rather than at the
 complex itself. -/
 theorem hasCountableCohomology_derivedTensor_restrict_of_exists_strictlyPerfectModel
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (T : Stacks.SheafOfModules.DerivedTensorProduct.{u + 1, u, u, u + 1}
       (smallEtaleRingedSite B S hS X.obj X.property))
     (K : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
-    (hqc : ∀ q : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS X.obj X.property) q).obj K).IsQuasicoherentOnSite)
+    (hqc : ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS X.obj X.property) q).obj K)))
     (hcount : ∀ v : SmallEtale B S hS X.obj, IsAffineChart B S hS X.obj v → ∀ q : ℤ,
       Countable (((DerivedCategory.homologyFunctor
         (Modules.{u, u} B S hS X.obj X.property) q).obj K).val.obj (Opposite.op v)))
@@ -302,3 +304,4 @@ end Tensor
 end AlgebraicGeometry.Space
 
 end
+end Stacks

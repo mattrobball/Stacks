@@ -69,13 +69,15 @@ proof never counts sections.
 * [Stacks Project, Tag 025Y](https://stacks.math.columbia.edu/tag/025Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe w v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Smallness of the sections of a sheaf, from a small subfunctor covering them -/
 
@@ -120,7 +122,7 @@ theorem small_of_sieveOfSection_mem
 
 /-! ### Joint local surjectivity of the legs, in an arbitrary value universe -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The legs of a coproduct cocone of sheaves of sets are jointly locally surjective**, for a
 value universe independent of the universe of the objects of the site: every section of the
@@ -144,7 +146,7 @@ theorem sheafify_iSup_range_eq_top_ulift
   let κ : ∀ i, Fᵢ i ⟶ Z := fun i => ObjectProperty.homMk
     (Subfunctor.lift (ι i).hom ((le_iSup _ i).trans (Subfunctor.le_sheafify J R)))
   have hκ : ∀ i, κ i ≫ m = ι i := fun _ => rfl
-  have : IsIso m := Limits.isIso_of_isColimit_cofan_fac hG m κ hκ
+  have : IsIso m := CategoryTheory.Limits.isIso_of_isColimit_cofan_fac hG m κ hκ
   rw [Subfunctor.eq_top_iff_isIso]
   exact Functor.map_isIso (ObjectProperty.ι _) m
 
@@ -286,7 +288,7 @@ theorem exists_shrink_isColimit_cofan_of_small {I : Type v} [Small.{u} I]
       = (equivShrink (G.obj.obj T)) ((ι i).hom.app T y)
     rw [Equiv.symm_apply_apply]
   exact ⟨Fsh, Gsh, ιsh, eF, eG,
-    ⟨Sheaf.isColimitCofanOfCompUliftFunctor ιsh ι hG eF eG hcompat⟩, hcompat, hcompat'⟩
+    ⟨CategoryTheory.Sheaf.isColimitCofanOfCompUliftFunctor ιsh ι hG eF eG hcompat⟩, hcompat, hcompat'⟩
 
 /-! ### Stacks 02WQ in an arbitrary value universe -/
 
@@ -359,7 +361,7 @@ theorem isAlgebraicSpaceULift_coproduct_of_size_le {I : Type u}
     (hsurj : ∀ i, (surjectiveOnSite B S hS).relative (uliftYoneda.{w}) (a i))
     (hetale : ∀ i, (etaleOnSite B S hS).relative (uliftYoneda.{w}) (a i))
     {μ : Cardinal.{u}} (hℵ : ℵ₀ ≤ μ) (hμ : μ < B.cutoff) (hI : #I ≤ μ)
-    (hsize : ∀ i, ((BigFppfOver.toScheme B S hS).obj (U i)).size ≤ μ) :
+    (hsize : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (U i))) ≤ μ) :
     IsAlgebraicSpaceULift.{w} B S hS G.obj := by
   obtain ⟨V, j, ⟨hV⟩⟩ :=
     BigFppfOver.exists_isColimit_cofan_of_size_le B S hS U hℵ hμ hI hsize
@@ -368,3 +370,4 @@ theorem isAlgebraicSpaceULift_coproduct_of_size_le {I : Type u}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

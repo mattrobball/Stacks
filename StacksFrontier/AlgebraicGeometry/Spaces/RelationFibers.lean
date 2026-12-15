@@ -104,15 +104,17 @@ morphism has finite fibres.
 * [Stacks Project, Tag 03JU](https://stacks.math.columbia.edu/tag/03JU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-! ### Conditions (1) and (2): finiteness of a relation fibre -/
@@ -160,13 +162,13 @@ def HasEtaleQuasiCompactFieldRepresentative (x : points B S hS F) : Prop :=
   ∃ p : FieldValuedPoint B S hS F,
     p.class B S hS F = x ∧
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      ((@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u}))
+      ((@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       (BigFppfOver.toScheme B S hS)))
       (pullback.fst (fieldMorphism B S hS F p) (fieldMorphism B S hS F p)) ∧
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      ((@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u}))
+      ((@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       (BigFppfOver.toScheme B S hS)))
       (pullback.snd (fieldMorphism B S hS F p) (fieldMorphism B S hS F p))
 
@@ -281,7 +283,7 @@ private theorem yoneda_map_siteHom_comp' {V W : BigFppfOver B S hS}
 /-- The spectrum of the field of definition of a field-valued point has at most one point. -/
 theorem subsingleton_toScheme_siteObject (p : FieldValuedPoint B S hS F) :
     Subsingleton ((BigFppfOver.toScheme B S hS).obj p.siteObject) := by
-  change Subsingleton (Spec (CommRingCat.of p.carrier))
+  change Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of p.carrier))
   infer_instance
 
 /-- The spectrum of the field of definition of a field-valued point has finitely many
@@ -358,7 +360,7 @@ a disjoint union of spectra of fields is the inclusion of a subfamily of its com
 Stacks 03DP. -/
 @[sga "3 XI 3.10" "special case"]
 private theorem isOpenImmersion_of_mono_of_etale_over_field {k : Type u} [Field k]
-    {E T : Scheme.{u}} (f : E ⟶ Spec (.of k)) (hf : AlgebraicGeometry.Etale f) (g : T ⟶ E)
+    {E T : AlgebraicGeometry.Scheme.{u}} (f : E ⟶ AlgebraicGeometry.Spec (.of k)) (hf : AlgebraicGeometry.Etale f) (g : T ⟶ E)
     (hg : Mono g) : _root_.AlgebraicGeometry.IsOpenImmersion g := by
   have := hf
   have := hg
@@ -367,14 +369,14 @@ private theorem isOpenImmersion_of_mono_of_etale_over_field {k : Type u} [Field 
   have : Mono (g ≫ e.hom) := inferInstance
   obtain ⟨J, eT, hfac⟩ := exists_iso_coproduct_spec_of_mono K (g ≫ e.hom)
   have hinc : _root_.AlgebraicGeometry.IsOpenImmersion
-      (Sigma.desc fun j : J ↦ Sigma.ι (fun i : I ↦ Spec (.of (K i))) j.val) := by
-    apply isOpenImmersion_sigmaDesc
+      (Sigma.desc fun j : J ↦ Sigma.ι (fun i : I ↦ AlgebraicGeometry.Spec (.of (K i))) j.val) := by
+    apply AlgebraicGeometry.isOpenImmersion_sigmaDesc
     intro i j hij
     simpa [Function.onFun_apply, disjoint_iff, TopologicalSpace.Opens.ext_iff] using
-      disjoint_opensRange_sigmaι (fun i : I ↦ Spec (.of (K i))) i.val j.val
+      AlgebraicGeometry.disjoint_opensRange_sigmaι (fun i : I ↦ AlgebraicGeometry.Spec (.of (K i))) i.val j.val
         fun h ↦ hij (Subtype.ext h)
   have hcomp : eT.hom ≫ (Sigma.desc fun j : J ↦
-      Sigma.ι (fun i : I ↦ Spec (.of (K i))) j.val) ≫ e.inv = g := by
+      Sigma.ι (fun i : I ↦ AlgebraicGeometry.Spec (.of (K i))) j.val) ≫ e.inv = g := by
     rw [← Category.assoc, hfac, Category.assoc, e.hom_inv_id, Category.comp_id]
   rw [← hcomp]
   infer_instance
@@ -383,7 +385,7 @@ private theorem isOpenImmersion_of_mono_of_etale_over_field {k : Type u} [Field 
 composes with the structure morphism to an étale quasi-compact morphism: the monomorphism is
 an open immersion, hence étale, and a scheme with finitely many points is quasi-compact. -/
 private theorem etale_and_quasiCompact_comp_of_mono_of_etale_over_field {k : Type u} [Field k]
-    {E T : Scheme.{u}} (f : E ⟶ Spec (.of k)) (hf : AlgebraicGeometry.Etale f) (g : T ⟶ E)
+    {E T : AlgebraicGeometry.Scheme.{u}} (f : E ⟶ AlgebraicGeometry.Spec (.of k)) (hf : AlgebraicGeometry.Etale f) (g : T ⟶ E)
     (hg : Mono g) (hT : Finite T) :
     AlgebraicGeometry.Etale (g ≫ f) ∧ AlgebraicGeometry.QuasiCompact (g ≫ f) := by
   have := hf
@@ -404,26 +406,26 @@ Stacks 03JU. -/
 private abbrev etaleQuasiCompactPresheaf :
     MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   (MorphismProperty.inverseImage
-    ((@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) ⊓
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u}))
+    ((@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     (BigFppfOver.toScheme B S hS)).presheaf
 
 private theorem etaleQuasiCompact_isStableUnderBaseChange :
     MorphismProperty.IsStableUnderBaseChange
-      ((@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u})) :=
+      ((@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
   MorphismProperty.IsStableUnderBaseChange.inf
-    (P := (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}))
-    (Q := (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u}))
+    (P := (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
+    (Q := (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
 
 private theorem etaleQuasiCompact_isStableUnderComposition :
     MorphismProperty.IsStableUnderComposition
-      ((@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u})) :=
+      ((@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
   have := AlgebraicGeometry.etale_isStableUnderComposition.{u}
   MorphismProperty.IsStableUnderComposition.inf
-    (P := (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}))
-    (Q := (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u}))
+    (P := (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
+    (Q := (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
 
 attribute [local instance] etaleQuasiCompact_isStableUnderBaseChange
   etaleQuasiCompact_isStableUnderComposition
@@ -448,7 +450,7 @@ private theorem etaleQuasiCompactPresheaf_yoneda_map {U V : BigFppfOver B S hS} 
 
 /-- Every fibre of a quasi-compact étale morphism of schemes is finite: an étale morphism is
 locally quasi-finite by Stacks 03II. -/
-private theorem finite_preimage_singleton_of_etale_of_quasiCompact {X Y : Scheme.{u}}
+private theorem finite_preimage_singleton_of_etale_of_quasiCompact {X Y : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (hf : AlgebraicGeometry.Etale f) (hq : AlgebraicGeometry.QuasiCompact f)
     (y : Y) : (f ⁻¹' {y}).Finite :=
   have := hf
@@ -734,7 +736,7 @@ a monomorphism, hence a monomorphism into a scheme étale over a field. -/
 private theorem etaleQuasiCompactPresheaf_pullback_fst_fieldMorphism
     (hF : IsAlgebraicSpace B S hS F) (U : BigFppfOver B S hS) (f : yoneda.obj U ⟶ F)
     (hf : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f)
     (p q : FieldValuedPoint B S hS F) (i : q.siteObject ⟶ U) (hmi : Mono i)
     (hi : fieldMorphism B S hS F q = yoneda.map i ≫ f)
@@ -798,7 +800,7 @@ private theorem hasEtaleQuasiCompactFieldRepresentative_of_mono_siteHom
     (hF : IsAlgebraicSpace B S hS F) (x : points B S hS F) (U : BigFppfOver B S hS)
     (f : yoneda.obj U ⟶ F)
     (hf : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f)
     (p q : FieldValuedPoint B S hS F) (ip : p.siteObject ⟶ U) (iq : q.siteObject ⟶ U)
     (hmp : Mono ip) (hmq : Mono iq)
@@ -1017,3 +1019,4 @@ theorem hasFiniteRelationFiberAtEveryEtaleChart_of_hasMonomorphicFieldRepresenta
 end AlgebraicGeometry.Space
 
 end
+end Stacks

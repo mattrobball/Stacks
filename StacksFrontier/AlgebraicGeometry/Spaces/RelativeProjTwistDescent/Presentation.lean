@@ -50,17 +50,19 @@ the scheme of `P_U`, and the module `𝒪_{P_U}(n)` they give on the representab
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace RelativeProjPoints
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {π : P ⟶ X}
   (d : RelativeProjPoints B S hS π) {hX : IsAlgebraicSpace B S hS X}
   (Px : Presentation B S hS X hX)
@@ -122,7 +124,7 @@ def presentation (hP : IsAlgebraicSpace B S hS P) : Presentation B S hS P hP whe
     have het := d.etale_fibreToSpace Px.etale
     have hrel : MorphismProperty.relative yoneda
         (MorphismProperty.inverseImage
-          (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))
         (d.fibreToSpace Px.U Px.toSpace) := by
       simpa [MorphismProperty.presheaf] using het
     have hkernel := d.isPullback_presentationTarget_presentationSource Px
@@ -193,7 +195,7 @@ def chartTwist (n : ℤ) :
     (d.fibreTwistQcoh T f n)
 
 /-- The twist on the chart is quasi-coherent on the small étale site of the chart. -/
-theorem isQuasicoherentOnSite_chartTwist (n : ℤ) : (d.chartTwist T f n).obj.IsQuasicoherentOnSite :=
+theorem isQuasicoherentOnSite_chartTwist (n : ℤ) : (SheafOfModules.IsQuasicoherentOnSite (d.chartTwist T f n).obj) :=
   (d.chartTwist T f n).property
 
 end RelativeProjPoints
@@ -201,3 +203,4 @@ end RelativeProjPoints
 end AlgebraicGeometry.Space
 
 end
+end Stacks

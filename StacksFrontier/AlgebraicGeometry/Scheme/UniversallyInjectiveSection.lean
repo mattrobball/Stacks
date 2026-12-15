@@ -45,6 +45,7 @@ is needed.
 * [Stacks Project, Tag 01S4](https://stacks.math.columbia.edu/tag/01S4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -52,14 +53,15 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A morphism of schemes whose source is a subsingleton and which admits a section is
 universally injective.**  This is condition (3) of **Stacks 01S4**: injectivity on points is the
 subsingleton hypothesis, and at a point `x` of the source the residue field map is an
 isomorphism because `x` coincides with the image under the section of its own image. -/
 @[stacks 01S4 "a morphism with a subsingleton source and a section is universally injective"]
-theorem universallyInjective_of_subsingleton_of_section {X Y : Scheme.{u}} [Subsingleton X]
-    (f : X ⟶ Y) (s : Y ⟶ X) (hs : s ≫ f = 𝟙 Y) : UniversallyInjective f := by
+theorem universallyInjective_of_subsingleton_of_section {X Y : AlgebraicGeometry.Scheme.{u}} [Subsingleton X]
+    (f : X ⟶ Y) (s : Y ⟶ X) (hs : s ≫ f = 𝟙 Y) : AlgebraicGeometry.UniversallyInjective f := by
   have key : ∀ (x : X) (y : Y), s.base y = x →
       (f.residueFieldMap x).hom.IsPurelyInseparable := by
     intro x y hxy
@@ -70,24 +72,25 @@ theorem universallyInjective_of_subsingleton_of_section {X Y : Scheme.{u}} [Subs
   have hc : Function.Injective f ∧
       ∀ x : X, (f.residueFieldMap x).hom.IsPurelyInseparable :=
     ⟨fun a b _ => Subsingleton.elim a b, fun x => key x (f.base x) (Subsingleton.elim _ _)⟩
-  exact ((tfae_universallyInjective f).out 3 1).mp hc
+  exact ((AlgebraicGeometry.tfae_universallyInjective f).out 3 1).mp hc
 
 /-- **Universal injectivity is cancellable on the right.**  If a composite is universally
 injective then so is its first factor.  Read through condition (2) of **Stacks 01S4** this is
 immediate: two field-valued points of the source with the same image under the first factor have
 the same image under the composite. -/
 @[ega "I 3.5.6"]
-theorem universallyInjective_of_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-    (h : UniversallyInjective (f ≫ g)) : UniversallyInjective f := by
+theorem universallyInjective_of_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+    (h : AlgebraicGeometry.UniversallyInjective (f ≫ g)) : AlgebraicGeometry.UniversallyInjective f := by
   have h2 : ∀ (K : Type u) [Field K],
-      Function.Injective (fun a : Spec (.of K) ⟶ X => a ≫ (f ≫ g)) :=
-    ((tfae_universallyInjective (f ≫ g)).out 1 2).mp h
-  refine ((tfae_universallyInjective f).out 2 1).mp ?_
+      Function.Injective (fun a : AlgebraicGeometry.Spec (.of K) ⟶ X => a ≫ (f ≫ g)) :=
+    ((AlgebraicGeometry.tfae_universallyInjective (f ≫ g)).out 1 2).mp h
+  refine ((AlgebraicGeometry.tfae_universallyInjective f).out 2 1).mp ?_
   intro K _ a b hab
   refine h2 K ?_
   simp only [← Category.assoc]
-  exact congrArg (fun q : Spec (.of K) ⟶ Y => q ≫ g) hab
+  exact congrArg (fun q : AlgebraicGeometry.Spec (.of K) ⟶ Y => q ≫ g) hab
 
 end AlgebraicGeometry
 
 end
+end Stacks

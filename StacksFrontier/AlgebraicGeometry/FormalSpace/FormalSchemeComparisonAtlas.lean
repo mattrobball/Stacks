@@ -95,20 +95,22 @@ and (4) need none of them.
 * [Stacks Project, Tag 0AIS](https://stacks.math.columbia.edu/tag/0AIS)
 * [Stacks Project, Tag 0AJ1](https://stacks.math.columbia.edu/tag/0AJ1)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The image of the inclusion of an open subspace of a locally topologically ringed space is
 that open subset. -/
 theorem range_ofRestrict_base {X : LTRS.{u}} (V : Opens X) :
     Set.range (X.ofRestrict V).toHom.base = (V : Set X) := by
   simp only [LocallyTopologicallyRingedSpace.ofRestrict_toHom,
-    PresheafedSpace.ofRestrict_base]
+    AlgebraicGeometry.PresheafedSpace.ofRestrict_base]
   exact Subtype.range_val
 
 /-- A morphism into `X.restrict V`, followed by the inclusion, has image inside `V`. -/
@@ -129,7 +131,7 @@ theorem existsUnique_comp_ofRestrict {Z X : LTRS.{u}} (V : Opens X) (g : Z ⟶ X
   refine LocallyTopologicallyRingedSpace.Hom.ext' ?_
   have h2 := congrArg LocallyTopologicallyRingedSpace.Hom.toHom hl
   rw [LocallyTopologicallyRingedSpace.comp_toHom] at h2
-  exact PresheafedSpace.IsOpenImmersion.lift_uniq (X.ofRestrict V).toHom g.toHom hrange
+  exact AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.lift_uniq (X.ofRestrict V).toHom g.toHom hrange
     l.toHom h2
 
 /-- The open formal subscheme `𝔛|_𝔘` of a formal scheme `𝔛` cut out by an open `𝔘` whose
@@ -145,7 +147,7 @@ def openFormalSubschemeHom (X : FormalScheme.{u}) (V : Opens X.obj)
 
 namespace FormalSpace
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : FormalScheme.{u})
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : FormalScheme.{u})
   (V : Opens X.obj) (T : BigFppfOver B S hS)
   (x : (formalSchemeFppfPresheaf B S hS X).obj (op T))
 
@@ -156,7 +158,7 @@ def chartOpens : ((BigFppfOver.toScheme B S hS).obj T).Opens :=
 
 /-- The open subscheme `g⁻¹(𝔘)` of a test object belongs to the big fppf site: the source of an
 open immersion into an object of the site is an object of the site. -/
-theorem contains_chartOpens : B.Contains ((chartOpens B S hS X V T x : Scheme.{u})) :=
+theorem contains_chartOpens : B.Contains ((chartOpens B S hS X V T x : AlgebraicGeometry.Scheme.{u})) :=
   B.contains_coe_opens T.left.property (chartOpens B S hS X V T x)
 
 /-- The open subscheme `g⁻¹(𝔘)` as an object of the big fppf category over `S`, with the
@@ -178,7 +180,7 @@ theorem toScheme_map_chartHom :
 /-- The underlying morphism of schemes of `AlgebraicGeometry.FormalSpace.chartHom` is an open
 immersion. -/
 instance isOpenImmersion_toScheme_map_chartHom :
-    IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (chartHom B S hS X V T x)) := by
+    AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (chartHom B S hS X V T x)) := by
   rw [toScheme_map_chartHom]; infer_instance
 
 /-- A morphism `W ⟶ T` of the big fppf site whose image lies in `g⁻¹(𝔘)` factors uniquely
@@ -189,12 +191,12 @@ theorem existsUnique_chartLift {W : BigFppfOver B S hS} (a : W ⟶ T)
     ∃! c : W ⟶ chartObject B S hS X V T x, c ≫ chartHom B S hS X V T x = a := by
   have hrange : Set.range ((BigFppfOver.toScheme B S hS).map a).base ⊆
       Set.range ((chartOpens B S hS X V T x).ι).base := by
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     exact fun _ ⟨w, hw⟩ => hw ▸ ha w
-  set c0 := IsOpenImmersion.lift ((chartOpens B S hS X V T x).ι)
+  set c0 := AlgebraicGeometry.IsOpenImmersion.lift ((chartOpens B S hS X V T x).ι)
     ((BigFppfOver.toScheme B S hS).map a) hrange with hc0def
   have hc0 : c0 ≫ (chartOpens B S hS X V T x).ι = (BigFppfOver.toScheme B S hS).map a :=
-    IsOpenImmersion.lift_fac _ _ hrange
+    AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ hrange
   have hfaith : Function.Injective
       (fun k : W ⟶ chartObject B S hS X V T x => (BigFppfOver.toScheme B S hS).map k) :=
     fun _ _ h => (BigFppfOver.toScheme B S hS).map_injective h
@@ -208,7 +210,7 @@ theorem existsUnique_chartLift {W : BigFppfOver B S hS} (a : W ⟶ T)
     exact hc0
   · intro c hc
     refine hfaith ?_
-    refine IsOpenImmersion.lift_uniq ((chartOpens B S hS X V T x).ι)
+    refine AlgebraicGeometry.IsOpenImmersion.lift_uniq ((chartOpens B S hS X V T x).ι)
       ((BigFppfOver.toScheme B S hS).map a) hrange _ ?_
     rw [← toScheme_map_chartHom B S hS X V T x, ← Functor.map_comp, hc]
 
@@ -503,7 +505,7 @@ universe-lifted Yoneda embedding being fully faithful. -/
 immersions"]
 theorem relative_isOpenImmersion_openFormalSubschemePresheafHom :
     (MorphismProperty.inverseImage (@AlgebraicGeometry.IsOpenImmersion.{u} :
-        MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).relative
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).relative
       (uliftYoneda.{u + 1}) (openFormalSubschemePresheafHom B S hS X V hV) := by
   refine ⟨relativelyRepresentable_openFormalSubschemePresheafHom B S hS X V hV, ?_⟩
   intro T₀ b g pfst psnd hsq
@@ -520,7 +522,7 @@ theorem relative_isOpenImmersion_openFormalSubschemePresheafHom :
     refine (uliftYoneda.{u + 1}).map_injective ?_
     rw [Functor.map_comp, hmap]
     exact hsq.isoIsPullback_hom_snd _ _ h2
-  change IsOpenImmersion ((BigFppfOver.toScheme B S hS).map psnd)
+  change AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map psnd)
   rw [← hfac, Functor.map_comp]
   have : IsIso ((BigFppfOver.toScheme B S hS).map
       ((uliftYoneda.{u + 1}).preimage e.hom)) := inferInstance
@@ -533,7 +535,7 @@ Stacks 0AIM live. -/
 abbrev Space.openImmersionPropertyULift :
     MorphismProperty (Space.AlgebraicSpacesULift.{u + 1} B S hS) :=
   fun _ _ k => (MorphismProperty.inverseImage (@AlgebraicGeometry.IsOpenImmersion.{u} :
-    MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).relative
+    MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).relative
     (uliftYoneda.{u + 1}) k.hom
 
 /-- The chart inclusion is representable by algebraic spaces, being representable by objects of
@@ -559,12 +561,12 @@ theorem hasPropertyULift_openImmersion_openFormalSubschemePresheafHom :
 schemes is étale. -/
 theorem relative_etale_openFormalSubschemePresheafHom :
     (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} :
-        MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).relative
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).relative
       (uliftYoneda.{u + 1}) (openFormalSubschemePresheafHom B S hS X V hV) := by
   refine MorphismProperty.relative_monotone (fun _ _ k hk => ?_) _
     (relative_isOpenImmersion_openFormalSubschemePresheafHom B S hS X V hV)
-  have : IsOpenImmersion ((BigFppfOver.toScheme B S hS).map k) := hk
-  exact inferInstanceAs (Etale ((BigFppfOver.toScheme B S hS).map k))
+  have : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map k) := hk
+  exact inferInstanceAs (AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map k))
 
 /-- The chart inclusion `h_{𝔛|_𝔘} ⟶ h_𝔛` is representable étale, which is the condition
 Definition 0AIM imposes on the members of an atlas. -/
@@ -762,10 +764,10 @@ Definition 0AIM. -/
 theorem isLocallySurjective_sigmaDesc_openFormalSubschemeSheafHom
     (hcov : ∀ p : X.obj, ∃ i, p ∈ U i) :
     letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
-    Sheaf.IsLocallySurjective (Sigma.desc (fun i : ULift.{u + 1} I =>
+    Sheaf.IsLocallySurjective (Limits.Sigma.desc (fun i : ULift.{u + 1} I =>
       openFormalSubschemeSheafHom B S hS X (U i.down) (hU i.down))) := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
-  refine (Sheaf.isLocallySurjective_sigmaDesc_iff _).2 fun T x => ?_
+  refine (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_iff _).2 fun T x => ?_
   refine ⟨Sieve.ofArrows (fun i : I => chartObject B S hS X (U i) T x)
     (fun i => chartHom B S hS X (U i) T x), ?_, ?_⟩
   · refine BigFppfOver.ofArrows_mem_topology_of_isOpenImmersion B S hS _
@@ -880,3 +882,4 @@ end FormalSpace
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -145,6 +145,6 @@ theorem shortExact_taut :
 def koszulMap :
     kernelModule 𝒞 ⟶ (show (space 𝒞).Modules from SheafOfModules.unit (space 𝒞).ringCatSheaf) :=
   kernel.ι (taut 𝒞) ≫ (Scheme.Modules.pullback (proj 𝒞)).map (snd 𝒞) ≫
-    (Scheme.Modules.pullbackUnitIso (proj 𝒞)).hom
+    (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (proj 𝒞)).hom
 
 end Stacks.Chow.ProjectiveCompletion

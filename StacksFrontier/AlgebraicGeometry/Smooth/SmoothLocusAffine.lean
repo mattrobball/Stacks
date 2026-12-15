@@ -47,6 +47,7 @@ membership conditions rather than as an equality of an `AlgebraicGeometry.Scheme
   locus.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -54,20 +55,21 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {R A : Type u} [CommRing R] [CommRing A] [Algebra R A]
 
 /-- The morphism of affine schemes attached to an algebra of finite presentation is locally of
 finite presentation (Stacks 01TQ). -/
 instance locallyOfFinitePresentation_specMap [Algebra.FinitePresentation R A] :
-    LocallyOfFinitePresentation (Spec.map (CommRingCat.ofHom (algebraMap R A))) :=
-  HasRingHomProperty.Spec_iff.mpr (RingHom.finitePresentation_algebraMap.mpr ‹_›)
+    AlgebraicGeometry.LocallyOfFinitePresentation (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))) :=
+  AlgebraicGeometry.HasRingHomProperty.Spec_iff.mpr (RingHom.finitePresentation_algebraMap.mpr ‹_›)
 
 /-- The morphism of affine schemes attached to an algebra of finite type is locally of finite
 type (Stacks 01T2). -/
 instance locallyOfFiniteType_specMap [Algebra.FiniteType R A] :
-    LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap R A))) :=
-  HasRingHomProperty.Spec_iff.mpr (RingHom.finiteType_algebraMap.mpr ‹_›)
+    AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))) :=
+  AlgebraicGeometry.HasRingHomProperty.Spec_iff.mpr (RingHom.finiteType_algebraMap.mpr ‹_›)
 
 /-- **The smooth locus of an affine morphism is the algebra's smooth locus.** For an algebra `A` of
 finite presentation over `R`, a prime `q` of `A` lies in the smooth locus of
@@ -80,7 +82,7 @@ replaces formal smoothness of `A_q` over `R_p` by formal smoothness over `R`, th
 `R → R_p` being formally étale. Smoothness at a prime is Stacks 00TB. -/
 theorem formallySmooth_stalkMap_specMap_iff [Algebra.FinitePresentation R A]
     (q : PrimeSpectrum A) :
-    ((Spec.map (CommRingCat.ofHom (algebraMap R A))).stalkMap q).hom.FormallySmooth ↔
+    ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))).stalkMap q).hom.FormallySmooth ↔
       q ∈ Algebra.smoothLocus R A := by
   have hlo : q.asIdeal.LiesOver (Ideal.comap (algebraMap R A) q.asIdeal) := ⟨rfl⟩
   let _ := Localization.AtPrime.algebraOfLiesOver
@@ -89,9 +91,10 @@ theorem formallySmooth_stalkMap_specMap_iff [Algebra.FinitePresentation R A]
     (Localization.AtPrime q.asIdeal)
   · rw [← RingHom.formallySmooth_algebraMap]
     exact RingHom.FormallySmooth.respectsIso.arrow_mk_iso_iff
-      (Scheme.arrowStalkMapSpecIso (CommRingCat.ofHom (algebraMap R A)) q)
+      (AlgebraicGeometry.Scheme.arrowStalkMapSpecIso (CommRingCat.ofHom (algebraMap R A)) q)
   · exact Algebra.FormallySmooth.iff_restrictScalars.symm
 
 end AlgebraicGeometry
 
 end
+end Stacks

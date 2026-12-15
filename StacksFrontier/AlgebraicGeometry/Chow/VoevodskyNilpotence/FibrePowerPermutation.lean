@@ -98,7 +98,7 @@ quantifies over all of it or is indifferent to the order.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Nat RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Nat _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -192,21 +192,21 @@ The proof is the composition rule `Stacks.SheafOfModules.pullbackPicardClass_com
 back along `pr_{σ(i₀)}`. -/
 theorem pullbackPicardClass_fibrePowerPerm {S : Scheme.{u}} (Y : Over S) {n : ℕ}
     (M : SheafOfModules.{u} (structureSheafRing Y.left.toRingedSpace))
-    (hM : IsInvertible Y.left.presheaf Y.left.ringCatIsSheaf M)
+    (hM : IsInvertible Y.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y.left) M)
     (L : Fin n → SheafOfModules.{u}
       (structureSheafRing (∏ᶜ fun _ : Fin n => Y).left.toRingedSpace))
     (hL : ∀ i, IsInvertible (∏ᶜ fun _ : Fin n => Y).left.presheaf
-      (∏ᶜ fun _ : Fin n => Y).left.ringCatIsSheaf (L i))
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (∏ᶜ fun _ : Fin n => Y).left) (L i))
     (hpull : ∀ i, pullbackPicardClass (Pi.π (fun _ : Fin n => Y) i).left M hM =
       picardClass (∏ᶜ fun _ : Fin n => Y).left.presheaf
-        (∏ᶜ fun _ : Fin n => Y).left.ringCatIsSheaf (L i) (hL i))
+        (AlgebraicGeometry.Scheme.ringCatIsSheaf (∏ᶜ fun _ : Fin n => Y).left) (L i) (hL i))
     (σ : Equiv.Perm (Fin n)) (i₀ : Fin n) :
     pullbackPicardClass (fibrePowerPerm Y n σ).left (L i₀) (hL i₀) =
       picardClass (∏ᶜ fun _ : Fin n => Y).left.presheaf
-        (∏ᶜ fun _ : Fin n => Y).left.ringCatIsSheaf (L (σ i₀)) (hL (σ i₀)) := by
+        (AlgebraicGeometry.Scheme.ringCatIsSheaf (∏ᶜ fun _ : Fin n => Y).left) (L (σ i₀)) (hL (σ i₀)) := by
   -- The pullback of `M` along a projection is invertible, by Stacks 0B8L.
   have hpb : ∀ i : Fin n, IsInvertible (∏ᶜ fun _ : Fin n => Y).left.presheaf
-      (∏ᶜ fun _ : Fin n => Y).left.ringCatIsSheaf
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (∏ᶜ fun _ : Fin n => Y).left)
       ((modulePullback ((Pi.π (fun _ : Fin n => Y) i).left).toLRSHom.toShHom).obj M) :=
     fun i ↦ Stacks.RingedSpace.modulePullback_isInvertible _ M
   -- `L i` is isomorphic to that pullback, since the two have the same Picard class.
@@ -239,22 +239,22 @@ quotient of `Xⁿ` by the action `Stacks.Scheme.fibrePowerPermAut` builds. -/
 theorem pullbackPicardClass_fibrePower_eq_factorial_nsmul_sum {S : Scheme.{u}} (Y : Over S)
     {n : ℕ} {Q : Scheme.{u}} (π : (∏ᶜ fun _ : Fin n => Y).left ⟶ Q) (i₀ : Fin n)
     (M : SheafOfModules.{u} (structureSheafRing Y.left.toRingedSpace))
-    (hM : IsInvertible Y.left.presheaf Y.left.ringCatIsSheaf M)
+    (hM : IsInvertible Y.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y.left) M)
     (L : Fin n → SheafOfModules.{u}
       (structureSheafRing (∏ᶜ fun _ : Fin n => Y).left.toRingedSpace))
     (hL : ∀ i, IsInvertible (∏ᶜ fun _ : Fin n => Y).left.presheaf
-      (∏ᶜ fun _ : Fin n => Y).left.ringCatIsSheaf (L i))
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (∏ᶜ fun _ : Fin n => Y).left) (L i))
     (hpull : ∀ i, pullbackPicardClass (Pi.π (fun _ : Fin n => Y) i).left M hM =
       picardClass (∏ᶜ fun _ : Fin n => Y).left.presheaf
-        (∏ᶜ fun _ : Fin n => Y).left.ringCatIsSheaf (L i) (hL i))
+        (AlgebraicGeometry.Scheme.ringCatIsSheaf (∏ᶜ fun _ : Fin n => Y).left) (L i) (hL i))
     (N : SheafOfModules.{u} (structureSheafRing Q.toRingedSpace))
-    (hN : IsInvertible Q.presheaf Q.ringCatIsSheaf N)
+    (hN : IsInvertible Q.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Q) N)
     (hnorm : pullbackPicardClass π N hN =
       ∑ σ : Equiv.Perm (Fin n),
         pullbackPicardClass (fibrePowerPerm Y n σ).left (L i₀) (hL i₀)) :
     pullbackPicardClass π N hN =
       (n - 1)! • ∑ i, picardClass (∏ᶜ fun _ : Fin n => Y).left.presheaf
-        (∏ᶜ fun _ : Fin n => Y).left.ringCatIsSheaf (L i) (hL i) :=
+        (AlgebraicGeometry.Scheme.ringCatIsSheaf (∏ᶜ fun _ : Fin n => Y).left) (L i) (hL i) :=
   pullbackPicardClass_eq_factorial_nsmul_sum π i₀ L hL N hN
     (fun σ ↦ (fibrePowerPerm Y n σ).left)
     (fun σ ↦ pullbackPicardClass_fibrePowerPerm Y M hM L hL hpull σ i₀) hnorm

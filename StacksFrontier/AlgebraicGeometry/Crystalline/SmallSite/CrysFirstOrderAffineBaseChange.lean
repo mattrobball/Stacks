@@ -55,6 +55,7 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
 * [Stacks Project, Tag 07MF](https://stacks.math.columbia.edu/tag/07MF)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -65,8 +66,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace PresheafOfModules
-open scoped AlgebraicGeometry TensorProduct ChangeOfRings
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace _root_.PresheafOfModules
+open scoped _root_.AlgebraicGeometry _root_.TensorProduct ChangeOfRings
 
 universe u
 
@@ -246,7 +247,7 @@ variable [IsAffine B.obj.thickening.target.scheme]
 /-- The affine base-change comparison of [Stacks, Tag 01I9] at the whole of the two ambient
 schemes, which are affine. -/
 abbrev crysAffineBaseChangeTopIso :=
-  affinePullbackSectionsBaseChangeIso (firstOrderThickeningSiteP₀ S B.obj).targetHom.hom
+  AlgebraicGeometry.affinePullbackSectionsBaseChangeIso (firstOrderThickeningSiteP₀ S B.obj).targetHom.hom
     (crysAmbientSchemeModules F B) (isAffineOpen_top _) (isAffineOpen_top _)
     (top_le_preimage_siteP₀ B.obj)
 
@@ -353,7 +354,7 @@ theorem bijective_crysAffineExtensionHom (hF : IsSheafCrystal F) :
 /-- The base-change comparison at `⊤, ⊤` carries `1 ⊗ a` to the pullback of `a`. -/
 theorem crysAffineBaseChangeTop_one_tmul
     (a : Γ(crysAmbientSchemeModules F B, (⊤ : B.obj.thickening.target.scheme.Opens))) :
-    (affinePullbackSectionsBaseChangeIso (firstOrderThickeningSiteP₀ S B.obj).targetHom.hom
+    (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso (firstOrderThickeningSiteP₀ S B.obj).targetHom.hom
         (crysAmbientSchemeModules F B) (isAffineOpen_top _) (isAffineOpen_top _)
         (top_le_preimage_siteP₀ B.obj)).hom ((1 : Γ(
         (firstOrderThickeningObject S B.obj).thickening.target.scheme,
@@ -362,7 +363,7 @@ theorem crysAffineBaseChangeTop_one_tmul
         ((firstOrderThickeningSiteP₀ S B.obj).targetHom.hom.appLE ⊤ ⊤
           (top_le_preimage_siteP₀ B.obj)).hom] a) =
       crysAmbientPullbackSectionTopModule F B a :=
-  affinePullbackSectionsBaseChangeIso_one_tmul
+  AlgebraicGeometry.affinePullbackSectionsBaseChangeIso_one_tmul
     (firstOrderThickeningSiteP₀ S B.obj).targetHom.hom
     (crysAmbientSchemeModules F B) (isAffineOpen_top _) (isAffineOpen_top _)
     (top_le_preimage_siteP₀ B.obj) a
@@ -372,14 +373,14 @@ theorem crysAffineBaseChangeTop_tmul
     (r : Γ((firstOrderThickeningObject S B.obj).thickening.target.scheme,
       (⊤ : (firstOrderThickeningObject S B.obj).thickening.target.scheme.Opens)))
     (a : Γ(crysAmbientSchemeModules F B, (⊤ : B.obj.thickening.target.scheme.Opens))) :
-    (affinePullbackSectionsBaseChangeIso (firstOrderThickeningSiteP₀ S B.obj).targetHom.hom
+    (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso (firstOrderThickeningSiteP₀ S B.obj).targetHom.hom
         (crysAmbientSchemeModules F B) (isAffineOpen_top _) (isAffineOpen_top _)
         (top_le_preimage_siteP₀ B.obj)).hom (r ⊗ₜ[
         Γ(B.obj.thickening.target.scheme, (⊤ : B.obj.thickening.target.scheme.Opens)),
         ((firstOrderThickeningSiteP₀ S B.obj).targetHom.hom.appLE ⊤ ⊤
           (top_le_preimage_siteP₀ B.obj)).hom] a) =
       r • crysAmbientPullbackSectionTopModule F B a :=
-  (affinePullbackSectionsBaseChangeIso_tmul
+  (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso_tmul
     (firstOrderThickeningSiteP₀ S B.obj).targetHom.hom
     (crysAmbientSchemeModules F B) (isAffineOpen_top _) (isAffineOpen_top _)
     (top_le_preimage_siteP₀ B.obj) r a).trans
@@ -388,7 +389,7 @@ theorem crysAffineBaseChangeTop_tmul
 /-- **The abbreviation naming the affine base-change comparison is that comparison.** -/
 theorem crysAffineBaseChangeTopIso_eq :
     crysAffineBaseChangeTopIso F B =
-      affinePullbackSectionsBaseChangeIso (firstOrderThickeningSiteP₀ S B.obj).targetHom.hom
+      AlgebraicGeometry.affinePullbackSectionsBaseChangeIso (firstOrderThickeningSiteP₀ S B.obj).targetHom.hom
         (crysAmbientSchemeModules F B) (isAffineOpen_top _) (isAffineOpen_top _)
         (top_le_preimage_siteP₀ B.obj) := rfl
 
@@ -464,7 +465,7 @@ end Affine
 on the site gives local quasi-coherence, hence quasi-coherence of `ℱ_T`, and the crystal
 condition. -/
 theorem bijective_crysExtensionSectionsMap_of_isQuasicoherentOnSite
-    [IsAffine B.obj.thickening.target.scheme] (hF : F.IsQuasicoherentOnSite) :
+    [IsAffine B.obj.thickening.target.scheme] (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     Function.Bijective (crysExtensionSectionsMap F B) :=
   have := isQuasicoherent_crysAmbientSchemeModules F B
     ((isQuasicoherentOnSite_iff F).1 hF).1
@@ -475,3 +476,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

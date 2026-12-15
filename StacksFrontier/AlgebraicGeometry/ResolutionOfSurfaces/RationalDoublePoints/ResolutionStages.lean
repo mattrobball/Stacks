@@ -106,22 +106,24 @@ with no dualizing module at all, remains the inequality `dim_κ(𝔪ⁿ/𝔪ⁿ�
 * [Stacks Project, Tag 031S](https://stacks.math.columbia.edu/tag/031S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The local ring of `Spec R` at a prime is regular exactly when the localization of `R` at
 that prime is regular. -/
 public theorem isRegularLocalRing_stalk_spec_iff (R : Type u) [CommRing R]
     (p : PrimeSpectrum R) :
-    IsRegularLocalRing ((Spec (.of R)).presheaf.stalk p) ↔
+    IsRegularLocalRing ((AlgebraicGeometry.Spec (.of R)).presheaf.stalk p) ↔
       IsRegularLocalRing (Localization.AtPrime p.asIdeal) := by
   let : p.asIdeal.IsPrime := p.isPrime
-  let e := (Spec.stalkIso (.of R) p).commRingCatIsoToRingEquiv
+  let e := (AlgebraicGeometry.Spec.stalkIso (.of R) p).commRingCatIsoToRingEquiv
   exact ⟨fun _ => .of_ringEquiv e, fun _ => .of_ringEquiv e.symm⟩
 
 /-- **Property `(R_1)`.** In a normal Noetherian ring the localization at a prime of height at
@@ -157,7 +159,7 @@ public theorem height_le_one_of_ne_maximalIdeal {R : Type u} [CommRing R] [IsLoc
 private theorem notMem_singularLocus_spec_of_isRegularLocalRing_localization (A : Type u)
     [CommRing A] (p : PrimeSpectrum A)
     (h : ∀ [p.asIdeal.IsPrime], IsRegularLocalRing (Localization.AtPrime p.asIdeal)) :
-    p ∉ singularLocus (Spec (.of A)) :=
+    p ∉ singularLocus (AlgebraicGeometry.Spec (.of A)) :=
   fun hp => hp ((isRegularLocalRing_stalk_spec_iff A p).mpr h)
 
 /-- The singular locus of the spectrum of a two-dimensional normal Noetherian local domain is
@@ -165,7 +167,7 @@ contained in the closed point: every other prime has height at most one, where n
 the local ring regular. -/
 public theorem singularLocus_spec_subset_closedPoint (A : Type u) [CommRing A] [IsLocalRing A]
     [IsNoetherianRing A] [IsNormalDomain A] (hdim : ringKrullDim A = 2) :
-    singularLocus (Spec (.of A)) ⊆ {closedPoint A} := by
+    singularLocus (AlgebraicGeometry.Spec (.of A)) ⊆ {closedPoint A} := by
   intro p hp
   by_contra hne
   have hp' : p.asIdeal ≠ maximalIdeal A := fun h => hne (PrimeSpectrum.ext h)
@@ -177,13 +179,13 @@ public theorem singularLocus_spec_subset_closedPoint (A : Type u) [CommRing A] [
 finite. -/
 public theorem finite_singularLocus_spec (A : Type u) [CommRing A] [IsLocalRing A]
     [IsNoetherianRing A] [IsNormalDomain A] (hdim : ringKrullDim A = 2) :
-    (singularLocus (Spec (.of A))).Finite :=
+    (singularLocus (AlgebraicGeometry.Spec (.of A))).Finite :=
   Set.Finite.subset (Set.finite_singleton _) (singularLocus_spec_subset_closedPoint A hdim)
 
 /-- The spectrum of a regular local ring is a regular scheme: the local ring at a prime is the
 localization there, and a regular local ring is a regular ring. -/
 public theorem isRegular_spec_of_isRegularLocalRing (A : Type u) [CommRing A] [IsLocalRing A]
-    [IsRegularLocalRing A] : IsRegular (Spec (.of A)) := by
+    [IsRegularLocalRing A] : IsRegular (AlgebraicGeometry.Spec (.of A)) := by
   have hreg : IsRegularRing A :=
     ((IsLocalRing.isRegularRing_tfae (R := A)).out 1 3).mp
       (inferInstance : IsRegularLocalRing A)
@@ -205,20 +207,20 @@ public theorem isNormal_and_finite_singularLocus_and_exists_situation
     (hcompletion : IsNormalDomain (AdicCompletion (maximalIdeal A) A))
     (hgorenstein : letI : IsNoetherianRing A := hnagata.isNoetherianRing
       Dualizing.IsGorensteinLocalRing A) :
-    IsNormal (Spec (.of A)) ∧ (singularLocus (Spec (.of A))).Finite ∧
-      (IsRegularLocalRing A → ∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A)),
-        Stacks.ResolutionOfSurfaces.PointBlowupChain (Spec (.of A))
-          (singularLocus (Spec (.of A))) Y f ∧ IsRegular Y) ∧
-      ∀ x ∈ singularLocus (Spec (.of A)), ∃ S : RationalDoublePointSituation.{u},
-        Nonempty (S.A ≃+* (Spec (.of A)).presheaf.stalk x) := by
+    IsNormal (AlgebraicGeometry.Spec (.of A)) ∧ (singularLocus (AlgebraicGeometry.Spec (.of A))).Finite ∧
+      (IsRegularLocalRing A → ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A)),
+        Stacks.ResolutionOfSurfaces.PointBlowupChain (AlgebraicGeometry.Spec (.of A))
+          (singularLocus (AlgebraicGeometry.Spec (.of A))) Y f ∧ IsRegular Y) ∧
+      ∀ x ∈ singularLocus (AlgebraicGeometry.Spec (.of A)), ∃ S : RationalDoublePointSituation.{u},
+        Nonempty (S.A ≃+* (AlgebraicGeometry.Spec (.of A)).presheaf.stalk x) := by
   let : IsNoetherianRing A := hnagata.isNoetherianRing
   refine ⟨isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed A),
     finite_singularLocus_spec A hdim,
-    fun _ => ⟨Spec (.of A), 𝟙 _, .refl, isRegular_spec_of_isRegularLocalRing A⟩, ?_⟩
+    fun _ => ⟨AlgebraicGeometry.Spec (.of A), 𝟙 _, .refl, isRegular_spec_of_isRegularLocalRing A⟩, ?_⟩
   intro x hx
   obtain rfl : x = closedPoint A := singularLocus_spec_subset_closedPoint A hdim hx
-  have he : A ≃+* (Spec (.of A)).presheaf.stalk (closedPoint A) :=
-    (stalkClosedPointIso (.of A)).commRingCatIsoToRingEquiv.symm
+  have he : A ≃+* (AlgebraicGeometry.Spec (.of A)).presheaf.stalk (closedPoint A) :=
+    (AlgebraicGeometry.stalkClosedPointIso (.of A)).commRingCatIsoToRingEquiv.symm
   have hnotreg : ¬ IsRegularLocalRing A := fun _ => hx (.of_ringEquiv he)
   exact ⟨{ A := A
            nagata := hnagata
@@ -231,3 +233,4 @@ public theorem isNormal_and_finite_singularLocus_and_exists_situation
 end AlgebraicGeometry
 
 end
+end Stacks

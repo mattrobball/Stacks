@@ -61,6 +61,7 @@ with the ring universe.
 * [Stacks Project, Tag 06V7](https://stacks.math.columbia.edu/tag/06V7)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -345,3 +346,4 @@ public lemma evaluate_primitive_add_large {A : Type u} {M : Type v} {B : Type (m
 end AdequateFunctor
 
 end
+end Stacks

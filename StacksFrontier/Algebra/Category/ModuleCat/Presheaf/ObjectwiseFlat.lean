@@ -43,9 +43,10 @@ universes, which is what the presheaf-level statement needs.
 * [Stacks Project, Tag 03ER](https://stacks.math.columbia.edu/tag/03ER)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
+open _root_.CategoryTheory CategoryTheory.Limits TensorProduct
 
 universe v u w z
 
@@ -117,3 +118,4 @@ theorem isFlat_of_objectwise_flat {O : Cᵒᵖ ⥤ CommRingCat.{w}}
 end AlgebraicGeometry.SheafOfModules.PresheafOfModules
 
 end
+end Stacks

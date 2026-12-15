@@ -69,21 +69,23 @@ No hypothesis is placed on `X`.
 * [Stacks Project, Tag 03XP](https://stacks.math.columbia.edu/tag/03XP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The size bound for a finite algebra -/
 
 /-- A finite ring map does not raise the cardinality beyond `max ℵ₀`: the target is a quotient of
 a finite power of the source. -/
-theorem _root_.RingHom.Finite.mk_le {R A : Type u} [CommRing R] [CommRing A] {f : R →+* A}
+theorem _root_.Stacks.RingHom.Finite.mk_le {R A : Type u} [CommRing R] [CommRing A] {f : R →+* A}
     (hf : f.Finite) {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ) (hR : #R ≤ κ) : #A ≤ κ := by
   let := f.toAlgebra
   have : Module.Finite R A := hf
@@ -100,7 +102,7 @@ theorem AlgebraSheaf.sectionsBelowCutoff_of_isFinite {X : AlgebraicSpaces B S hS
     {A : AlgebraSheaf.{u, u} B S hS X.obj X.property} (hAfin : A.IsFinite) :
     AlgebraSheaf.SectionsBelowCutoff B S hS A := by
   intro V
-  set s := (chartScheme V).size
+  set s := (AlgebraicGeometry.Scheme.size (chartScheme V))
   have hs0 : ℵ₀ ≤ s := Scheme.aleph0_le_size _
   have hscut : s < B.cutoff := V.obj.left.left.property
   -- the bound over the affine opens of the chart
@@ -146,23 +148,23 @@ theorem AlgebraSheaf.sectionsBelowCutoff_of_isFinite {X : AlgebraicSpaces B S hS
 section AffineChart
 
 variable {X : AlgebraicSpaces B S hS} (A : AlgebraSheaf.{u, u} B S hS X.obj X.property)
-  (V : SmallEtale B S hS X.obj) [IsAffine (chartScheme V)]
+  (V : SmallEtale B S hS X.obj) [AlgebraicGeometry.IsAffine (chartScheme V)]
 
 /-- Over an affine chart of a finite algebra, `Spec 𝒜(V) ⟶ V` is finite. -/
 theorem isFinite_specChartMap (hAfin : A.IsFinite) :
     _root_.AlgebraicGeometry.IsFinite (specChartMap B S hS A V) := by
-  have : _root_.AlgebraicGeometry.IsFinite (Spec.map (chartAlgebraMap B S hS A V)) :=
-    (IsFinite.SpecMap_iff _).2 (hAfin V ‹IsAffine (chartScheme V)›)
+  have : _root_.AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map (chartAlgebraMap B S hS A V)) :=
+    (AlgebraicGeometry.IsFinite.SpecMap_iff _).2 (hAfin V ‹AlgebraicGeometry.IsAffine (chartScheme V)›)
   unfold specChartMap
   infer_instance
 
 /-- Over an affine chart of an algebra of finite presentation, `Spec 𝒜(V) ⟶ V` is locally of
 finite presentation. -/
 theorem locallyOfFinitePresentation_specChartMap (hAfp : A.IsFinitePresentation) :
-    LocallyOfFinitePresentation (specChartMap B S hS A V) := by
-  have : LocallyOfFinitePresentation (Spec.map (chartAlgebraMap B S hS A V)) :=
-    (HasRingHomProperty.Spec_iff (P := @LocallyOfFinitePresentation)).2
-      (hAfp V ‹IsAffine (chartScheme V)›)
+    AlgebraicGeometry.LocallyOfFinitePresentation (specChartMap B S hS A V) := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (AlgebraicGeometry.Spec.map (chartAlgebraMap B S hS A V)) :=
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFinitePresentation)).2
+      (hAfp V ‹AlgebraicGeometry.IsAffine (chartScheme V)›)
   unfold specChartMap
   infer_instance
 
@@ -191,10 +193,10 @@ of the relative spectrum.**  Let `Q` be a property of morphisms of schemes, stab
 change, Zariski local on the target and descending along surjective flat morphisms locally of
 finite presentation.  If `Spec 𝒜(V) ⟶ V` has `Q` for every affine étale chart `V` of `X`, then
 every represented base change of `π : \underline{Spec}_X(𝒜) ⟶ X` has `Q`. -/
-theorem presheaf_relativeSpecPointsπ_of_affineChart (Q : MorphismProperty Scheme.{u})
-    [Q.IsStableUnderBaseChange] (hQ : IsZariskiLocalAtTarget Q)
-    [Q.DescendsAlong (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation)]
-    (hQV : ∀ (V : SmallEtale B S hS X.obj) [IsAffine (chartScheme V)],
+theorem presheaf_relativeSpecPointsπ_of_affineChart (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [Q.IsStableUnderBaseChange] (hQ : AlgebraicGeometry.IsZariskiLocalAtTarget Q)
+    [Q.DescendsAlong (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)]
+    (hQV : ∀ (V : SmallEtale B S hS X.obj) [AlgebraicGeometry.IsAffine (chartScheme V)],
       Q (specChartMap B S hS A V)) :
     (Q.inverseImage (BigFppfOver.toScheme B S hS)).presheaf (relativeSpecPointsπ B S hS A) := by
   have hRI : MorphismProperty.RespectsIso (@_root_.AlgebraicGeometry.IsAffineHom.{u}) :=
@@ -214,7 +216,7 @@ theorem presheaf_relativeSpecPointsπ_of_affineChart (Q : MorphismProperty Schem
   let Vc : ∀ O, SmallEtale B S hS X.obj := fun O =>
     etaleChartOfIsEtale B S hS (yoneda.map (u O) ≫ Uc.obj.hom)
       (isEtale_yoneda_map_comp_of_isOpenImmersion B S hS Uc (u O))
-  have hVcaff : ∀ O, IsAffine (chartScheme (Vc O)) := hVaff
+  have hVcaff : ∀ O, AlgebraicGeometry.IsAffine (chartScheme (Vc O)) := hVaff
   -- over each of them the fibre of `π` is `Spec 𝒜(V)`
   have hpb : ∀ O, IsPullback (affineChartSpecToPoints B S hS A hA (Vc O)
       (exists_chartEval_eq B S hS A hAq (Vc O)))
@@ -233,16 +235,16 @@ theorem presheaf_relativeSpecPointsπ_of_affineChart (Q : MorphismProperty Schem
       rw [toScheme_map_affineChartSpecHom]
       exact hQV (Vc O)
   -- the uniform size bound
-  have hsize : ∀ O, ((BigFppfOver.toScheme B S hS).obj
-      (affineChartSpec B S hS A hA (Vc O))).size ≤ max ℵ₀ #(A.right.obj.obj (op V')) := by
+  have hsize : ∀ O, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj
+      (affineChartSpec B S hS A hA (Vc O)))) ≤ max ℵ₀ #(A.right.obj.obj (op V')) := by
     intro O
     have := hu' O
-    change (Spec (A.right.obj.obj (op (Vc O)))).size ≤ _
+    change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (A.right.obj.obj (op (Vc O))))) ≤ _
     rw [Scheme.size_Spec]
     refine max_le_max le_rfl ?_
     let W : (chartScheme Uc).affineOpens :=
       ⟨((BigFppfOver.toScheme B S hS).map (u O)).opensRange,
-        isAffineOpen_opensRange ((BigFppfOver.toScheme B S hS).map (u O))⟩
+        AlgebraicGeometry.isAffineOpen_opensRange ((BigFppfOver.toScheme B S hS).map (u O))⟩
     obtain ⟨k, hk⟩ := hV' W
     have e := etaleChartIsoChartOpensOfIsOpenImmersion B S hS Uc (u O)
     calc #(A.right.obj.obj (op (Vc O)))
@@ -256,7 +258,7 @@ theorem presheaf_relativeSpecPointsπ_of_affineChart (Q : MorphismProperty Schem
     (BigFppfOver.isSheaf_pullback_yoneda_obj π a hF X.property.isSheaf) (pullback.snd π a)
     hu (fun y => by
       have hy : y ∈ (⊤ : ((BigFppfOver.toScheme B S hS).obj U).Opens) := trivial
-      rw [← iSup_affineOpens_eq_top] at hy
+      rw [← AlgebraicGeometry.iSup_affineOpens_eq_top] at hy
       obtain ⟨O, hO⟩ := TopologicalSpace.Opens.mem_iSup.1 hy
       exact ⟨O, by rwa [hurange O]⟩)
     hpb' hQp (max_lt B.aleph0_lt_cutoff (hA V')) hsize
@@ -265,7 +267,7 @@ theorem presheaf_relativeSpecPointsπ_of_affineChart (Q : MorphismProperty Schem
     exact MorphismProperty.RespectsIso.precomp _ e.hom _
       ((presheaf_yoneda_map_iff B S hS inferInstance P).2 hQP)
   have hVP : (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.IsAffineHom.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf
         (pullback.snd π a) :=
     (MorphismProperty.relative_isStableUnderBaseChange (F := yoneda) _).of_isPullback hpbU hπ
   exact presheaf_of_surjectiveEtaleChart_of_descent
@@ -277,9 +279,9 @@ end Projection
 `IsAffineHom` presheaf morphism. -/
 private theorem presheaf_of_isAffineHom {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : F ⟶ G}
     (hf : (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.IsAffineHom.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf f)
-    {P : MorphismProperty Scheme.{u}}
-    (h : ∀ {X Y : Scheme.{u}} (g : X ⟶ Y) [_root_.AlgebraicGeometry.IsAffineHom g], P g) :
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf f)
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    (h : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) [_root_.AlgebraicGeometry.IsAffineHom g], P g) :
     (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf f :=
   MorphismProperty.relative_monotone
     (fun _ _ _q (_hq : _root_.AlgebraicGeometry.IsAffineHom _) => h _) _ hf
@@ -305,26 +307,26 @@ theorem isAlgebraicSpace_isFinite_isFinitePresentation_relativeSpecPointsπ
     (isSheaf_relativeSpecPoints B S hS A) hAq
   have _hfd := isFinite_descendsAlong_fppf.{u}
   have hfin : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (relativeSpecPointsπ B S hS A) :=
     presheaf_relativeSpecPointsπ_of_affineChart B S hS A hA hAq _ isZariskiLocalAtTarget_isFinite
       fun V _ => isFinite_specChartMap B S hS A V hAfin
-  have hlfploc : IsZariskiLocalAtTarget (@LocallyOfFinitePresentation.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget _ (Q := RingHom.FinitePresentation)
-  have _hlfpd := descendsAlong_fppf_of (@LocallyOfFinitePresentation.{u})
+  have hlfploc : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget _ (Q := RingHom.FinitePresentation)
+  have _hlfpd := descendsAlong_fppf_of (@AlgebraicGeometry.LocallyOfFinitePresentation.{u})
   have hlfp : (MorphismProperty.inverseImage
-      (@LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (relativeSpecPointsπ B S hS A) :=
     presheaf_relativeSpecPointsπ_of_affineChart B S hS A hA hAq _ hlfploc
       fun V _ => locallyOfFinitePresentation_specChartMap B S hS A V hAfp
   refine ⟨hP, isFinite_of_presheaf_isFinite B S hS _ hfin, ?_, ?_, ?_⟩
   · exact presheafImpliesHoldsOnEveryEtaleChart_of_etale_precomp B S hS _
       (fun i p hi hp => by
-        have : Etale i := hi
-        have : LocallyOfFinitePresentation p := hp
+        have : AlgebraicGeometry.Etale i := hi
+        have : AlgebraicGeometry.LocallyOfFinitePresentation p := hp
         infer_instance) _ hlfp
   · exact isQuasiCompact_of_presheaf B S hS _
-      (presheaf_of_isAffineHom B S hS hπ (P := @QuasiCompact) fun _ _ => inferInstance)
+      (presheaf_of_isAffineHom B S hS hπ (P := @AlgebraicGeometry.QuasiCompact) fun _ _ => inferInstance)
   · exact isQuasiSeparated_of_isSeparated B S hS
       ((isSeparated_iff_presheaf B S hS _ hP X.property hπ.rep).2
         (presheaf_of_isAffineHom B S hS hπ (P := @_root_.AlgebraicGeometry.IsSeparated)
@@ -333,3 +335,4 @@ theorem isAlgebraicSpace_isFinite_isFinitePresentation_relativeSpecPointsπ
 end AlgebraicGeometry.Space
 
 end
+end Stacks

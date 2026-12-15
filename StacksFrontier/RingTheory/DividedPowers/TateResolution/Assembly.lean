@@ -70,9 +70,11 @@ one or more is killed only by a map vanishing in positive degrees; with three it
 * [Stacks Project, Tag 09PN](https://stacks.math.columbia.edu/tag/09PN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w
 
@@ -188,3 +190,4 @@ public theorem exists_finite_tateResolution_of_isResolvingBoundary {R : Type u} 
 end DividedPowers.TateResolution
 
 end
+end Stacks

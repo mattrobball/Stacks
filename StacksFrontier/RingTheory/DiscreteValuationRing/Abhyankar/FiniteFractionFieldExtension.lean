@@ -41,13 +41,15 @@ finite `K₁ / K`.
 
 @[expose] public section
 
+namespace Stacks
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 section
 
 universe uA uB uK uL uK₁ uL₁ uA₁ uB₁
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 noncomputable section
 
@@ -311,7 +313,7 @@ private theorem actual_reduced_generic_fibre_conclusions_of_normal
 
 end IntegralClosureComparison
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 private theorem formallySmoothNAdic_of_mapped_uniformizer_and_separable
     {D : Type uA₁} {C : Type uB₁} [CommRing D] [IsDomain D] [IsDiscreteValuationRing D]
     [CommRing C] [IsDomain C] [IsDiscreteValuationRing C]
@@ -528,3 +530,4 @@ end
 end
 
 end IsDiscreteValuationRing
+end Stacks

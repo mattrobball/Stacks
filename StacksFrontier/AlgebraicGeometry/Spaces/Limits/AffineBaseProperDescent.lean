@@ -114,18 +114,20 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 08K1](https://stacks.math.columbia.edu/tag/08K1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 section AffineRepresentable
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 variable {Ti Tj : BigFppfOver B S hS} {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
@@ -133,11 +135,11 @@ include hZ in
 /-- **The base change of a quasi-compact algebraic space along a morphism of affine objects of
 the site is quasi-compact.** -/
 theorem isQuasiCompactSpace_pullback_yoneda_map_of_isAffine
-    (hTi : IsAffine ((BigFppfOver.toScheme B S hS).obj Ti))
-    (hTj : IsAffine ((BigFppfOver.toScheme B S hS).obj Tj))
+    (hTi : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Ti))
+    (hTj : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Tj))
     (z : Z ⟶ yoneda.obj Ti)
     (hqc : IsQuasiCompactSpace B S hS Z) (m : Tj ⟶ Ti) :
-    IsQuasiCompactSpace B S hS (pullback (yoneda.map m) z) :=
+    IsQuasiCompactSpace B S hS (Limits.pullback (yoneda.map m) z) :=
   isQuasiCompactSpace_pullback B S hS hZ (yoneda.map m) z
     (isAlgebraicSpace_yoneda B S hS Tj) (isAlgebraicSpace_yoneda B S hS Ti)
     (isQuasiCompactSpace_yoneda_of_isAffine B S hS Tj hTj) hqc
@@ -149,7 +151,7 @@ affine base object is of finite type.** Quasi-compactness of the morphism is Sta
 (3): every base change along a morphism from a quasi-compact algebraic space has quasi-compact
 source, the source being quasi-compact and the target quasi-separated. -/
 theorem isFiniteType_of_isAffine_target
-    (hTi : IsAffine ((BigFppfOver.toScheme B S hS).obj Ti))
+    (hTi : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Ti))
     (z : Z ⟶ yoneda.obj Ti)
     (hqc : IsQuasiCompactSpace B S hS Z) (hft : IsLocallyOfFiniteType B S hS z) :
     IsFiniteType B S hS z := by
@@ -174,8 +176,8 @@ being representable by an affine scheme. No property of the system of bases is u
 holds at *every* stage of any inverse system of affine objects, and in particular needs no bound
 on the index category. -/
 theorem isFiniteType_pullback_fst_of_isAffine
-    (hTi : IsAffine ((BigFppfOver.toScheme B S hS).obj Ti))
-    (hTj : IsAffine ((BigFppfOver.toScheme B S hS).obj Tj))
+    (hTi : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Ti))
+    (hTj : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Tj))
     (z : Z ⟶ yoneda.obj Ti) (hZalg : IsAlgebraicSpace B S hS Z)
     (hqc : IsQuasiCompactSpace B S hS Z) (hft : IsLocallyOfFiniteType B S hS z)
     (m : Tj ⟶ Ti) :
@@ -191,7 +193,7 @@ end AffineRepresentable
 
 section ChowAffineBase
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The site contains `Spec Γ` of an object with affine underlying scheme, and that spectrum
 is the underlying scheme of an object of the site isomorphic to the given one.**
@@ -203,11 +205,11 @@ isomorphic to such a presentation: `Spec Γ(T, ⊤)` lies in the site because it
 the underlying scheme of `T`, which lies in the site, and `Scheme.size` is an isomorphism
 invariant (`AlgebraicGeometry.Space.contains_specGammaTop`). -/
 theorem exists_specPresentation_of_isAffine (T : BigFppfOver B S hS)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
-    ∃ (A : CommRingCat.{u}) (hA : B.Contains (Spec A)) (h : B.obj hA ⟶ B.obj hS)
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
+    ∃ (A : CommRingCat.{u}) (hA : B.Contains (AlgebraicGeometry.Spec A)) (h : B.obj hA ⟶ B.obj hS)
       (ι : T ⟶ Over.mk h), IsIso ι := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hT
-  set V : Scheme.{u} := (BigFppfOver.toScheme B S hS).obj T
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hT
+  set V : AlgebraicGeometry.Scheme.{u} := (BigFppfOver.toScheme B S hS).obj T
   refine ⟨Γ(V, ⊤), contains_specGammaTop B V T.left.property,
     ObjectProperty.homMk (V.isoSpec.inv ≫ B.inclusion.map T.hom), ?_⟩
   refine ⟨Over.homMk (ObjectProperty.homMk V.isoSpec.hom) ?_, ?_⟩
@@ -241,7 +243,7 @@ The three conclusions about `ψ` replace the H-quasi-projectivity that
 H-quasi-projectivity they are visibly invariant under composition with the transporting
 isomorphism. -/
 theorem exists_chowSchemeCover_over_isAffine_base (T : BigFppfOver B S hS)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (g : X ⟶ yoneda.obj T) (hsep : IsSeparated B S hS g) (hft : IsFiniteType B S hS g) :
     ∃ (X' : BigFppfOver B S hS) (ψ : X' ⟶ T) (p : yoneda.obj X' ⟶ X),
@@ -284,7 +286,7 @@ end ChowAffineBase
 
 section CoverOverAffineBase
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {Ti Tj : BigFppfOver B S hS} {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {X' : BigFppfOver B S hS}
 
@@ -293,7 +295,7 @@ representable base `h_{T_i}`.** Its source is the representable `h_{X' ×_{T_i} 
 the site. -/
 private noncomputable def baseChangeCover (z : Z ⟶ yoneda.obj Ti) (p : yoneda.obj X' ⟶ Z)
     (ψ : X' ⟶ Ti) (hψ : yoneda.map ψ = p ≫ z) (m : Tj ⟶ Ti) :
-    yoneda.obj (pullback ψ m) ⟶ pullback (yoneda.map m) z :=
+    yoneda.obj (Limits.pullback ψ m) ⟶ Limits.pullback (yoneda.map m) z :=
   pullback.lift (yoneda.map (pullback.snd ψ m)) (yoneda.map (pullback.fst ψ m) ≫ p) (by
     rw [Category.assoc, ← hψ, ← yoneda.map_comp, ← yoneda.map_comp, pullback.condition])
 
@@ -323,8 +325,8 @@ end CoverOverAffineBase
 
 section ProperDescent
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {I : Type u} [Category.{u} I] [IsCofiltered I]
     (D : I ⥤ BigAffineFppf B S hS) {c : Cone D}
 
@@ -372,7 +374,7 @@ theorem exists_universallyClosed_pullback_fst_of_limit
   classical
   have _ := preservesLimitsOfShape_walkingCospan_toScheme B S hS
   have : EssentiallySmall.{u} I := inferInstance
-  have hTiAff : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hTiAff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((BigAffineFppf.inclusion B S hS).obj (D.obj i))) := (D.obj i).property
   -- Chow's lemma at the stage `i`
   obtain ⟨X', ψ, p, hp, hpsurj, hpψ, hψsep, hψqc, hψft⟩ :=
@@ -381,7 +383,7 @@ theorem exists_universallyClosed_pullback_fst_of_limit
       (isFiniteType_of_isAffine_target B S hS hZ hTiAff z hqc hft)
   have hpb : ∀ {Tm : BigFppfOver B S hS}
       (m : Tm ⟶ (BigAffineFppf.inclusion B S hS).obj (D.obj i)),
-      IsAlgebraicSpace B S hS (pullback (yoneda.map m) z) := fun m ↦
+      IsAlgebraicSpace B S hS (Limits.pullback (yoneda.map m) z) := fun m ↦
     isAlgebraicSpace_pullback B S hS (yoneda.map m) z (isAlgebraicSpace_yoneda B S hS _) hZalg
       (isAlgebraicSpace_yoneda B S hS _)
   -- the base change of the cover along any morphism of the site into the stage
@@ -454,7 +456,7 @@ theorem exists_universallyClosed_pullback_fst_of_limit
     obtain ⟨hs, hl⟩ := hbase ((BigAffineFppf.inclusion B S hS).map (c.π.app i))
     exact (_root_.AlgebraicGeometry.isProper_iff _).mpr ⟨hs, hucScheme, hl⟩
   -- the scheme-level descent, Stacks 081F
-  have hEaff : ∀ k : I, IsAffine ((D ⋙ BigAffineFppf.toScheme B S hS).obj k) := fun k ↦
+  have hEaff : ∀ k : I, AlgebraicGeometry.IsAffine ((D ⋙ BigAffineFppf.toScheme B S hS).obj k) := fun k ↦
     BigAffineFppf.isAffine_toScheme_obj B S hS (D.obj k)
   have : ∀ {k l : I} (g : k ⟶ l),
       _root_.AlgebraicGeometry.IsAffineHom ((D ⋙ BigAffineFppf.toScheme B S hS).map g) := by
@@ -462,12 +464,12 @@ theorem exists_universallyClosed_pullback_fst_of_limit
     have := hEaff k
     have := hEaff l
     exact _root_.AlgebraicGeometry.isAffineHom_of_isAffine _
-  have : IsAffine ((D ⋙ BigAffineFppf.toScheme B S hS).obj i) := hEaff i
+  have : AlgebraicGeometry.IsAffine ((D ⋙ BigAffineFppf.toScheme B S hS).obj i) := hEaff i
   have : CompactSpace ((D ⋙ BigAffineFppf.toScheme B S hS).obj i) :=
-    Scheme.compactSpace_of_isAffine _
+    AlgebraicGeometry.Scheme.compactSpace_of_isAffine _
   have : QuasiSeparatedSpace ((D ⋙ BigAffineFppf.toScheme B S hS).obj i) := inferInstance
-  have : IsAffine Y₀.left := hEaff i
-  have : CompactSpace Y₀.left := Scheme.compactSpace_of_isAffine _
+  have : AlgebraicGeometry.IsAffine Y₀.left := hEaff i
+  have : CompactSpace Y₀.left := AlgebraicGeometry.Scheme.compactSpace_of_isAffine _
   have : QuasiSeparatedSpace Y₀.left := inferInstance
   have := hψqc
   have : CompactSpace X₀.left :=
@@ -592,3 +594,4 @@ end ProperDescent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

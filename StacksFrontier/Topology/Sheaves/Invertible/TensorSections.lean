@@ -40,7 +40,8 @@ object is stated separately.
 
 @[expose] public section
 
-open CategoryTheory Limits Opposite MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory Limits Opposite MonoidalCategory
 open scoped TensorProduct
 
 universe v u w
@@ -90,3 +91,4 @@ noncomputable def tensorSectionsTerminal
   tensorSectionsOver O hO (op (⊤_ C)) F G s t
 
 end AlgebraicGeometry
+end Stacks

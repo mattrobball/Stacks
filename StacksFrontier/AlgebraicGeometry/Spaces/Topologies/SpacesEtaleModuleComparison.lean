@@ -56,15 +56,17 @@ restriction of scalars along an isomorphism of sheaves of rings,
 * [Stacks Project, Tag 0DGN](https://stacks.math.columbia.edu/tag/0DGN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- **The structure sheaves of the two étale sites of an algebraic space agree on scheme
 charts.** The universe lift of the structure sheaf of `X_étale` is the restriction of the
@@ -89,7 +91,7 @@ noncomputable def comparisonRingIso :
           (globalFunctionsPresheaf B S hS).map
             ((schemeSpaceFunctor B S hS).map ((SmallEtale.toOver B S hS X.obj).map g.unop)).op =
           CommRingCat.ofHom (RingHom.ulift.{u + 1, u + 1, u, u} (CommRingCat.Hom.hom
-            (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+            (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
               ((SmallEtale.toOver B S hS X.obj).map g.unop)).op))) ≫
           (globalFunctionsSchemeSpaceIso B S hS
             ((SmallEtale.toOver B S hS X.obj).obj V.unop)).inv := by
@@ -163,3 +165,4 @@ noncomputable def toSpacesEtaleModulesUnitIso :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

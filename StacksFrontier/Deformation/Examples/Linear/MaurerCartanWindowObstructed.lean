@@ -159,6 +159,7 @@ and if it is false, that is where the counterexample lives.
 * [Stacks Project, Tag 05EC](https://stacks.math.columbia.edu/tag/05EC)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation.Examples.MaurerCartanWindow
@@ -222,3 +223,4 @@ theorem window_sol_one_sub {S : Type*} [Ring S] {x a b : S}
 end Deformation.Examples.MaurerCartanWindow
 
 end
+end Stacks

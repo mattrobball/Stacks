@@ -129,44 +129,44 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] {T : C ⥤ C ⥤ C} 
 bifunctor's value there. `CategoryTheory.MonoidalCategory.curriedTensor_reseat` says this of the
 bifunctors; this is the objectwise form, which is what a statement mixing the two structures
 needs in order to name the same object twice. -/
-theorem reseat_tensorObj (e : curriedTensor C ≅ T) (ε : 𝟙_ C ≅ U) (X Y : C) :
-    @MonoidalCategoryStruct.tensorObj C _ (reseat e ε).toMonoidalCategoryStruct X Y =
+theorem _root_.Stacks.CategoryTheory.MonoidalCategory.reseat_tensorObj (e : curriedTensor C ≅ T) (ε : 𝟙_ C ≅ U) (X Y : C) :
+    @MonoidalCategoryStruct.tensorObj C _ (Stacks.CategoryTheory.MonoidalCategory.reseat e ε).toMonoidalCategoryStruct X Y =
       (T.obj X).obj Y := rfl
 
 /-- **The left unit constraint of the re-seated structure is the given one**, with the unit
 objects compared by `ε` and the tensor products by `reseatIso`. The companion of
 `CategoryTheory.MonoidalCategory.reseat_associator`, which that file records for the associator
 alone. -/
-theorem reseat_leftUnitor_hom (e : curriedTensor C ≅ T) (ε : 𝟙_ C ≅ U) (X : C) :
-    (@leftUnitor C _ (reseat e ε).toMonoidalCategoryStruct X).hom =
-      ((reseatIso e U X).inv ≫ (ε.inv ⊗ₘ 𝟙 X)) ≫ (λ_ X).hom := rfl
+theorem _root_.Stacks.CategoryTheory.MonoidalCategory.reseat_leftUnitor_hom (e : curriedTensor C ≅ T) (ε : 𝟙_ C ≅ U) (X : C) :
+    (@leftUnitor C _ (Stacks.CategoryTheory.MonoidalCategory.reseat e ε).toMonoidalCategoryStruct X).hom =
+      ((Stacks.CategoryTheory.MonoidalCategory.reseatIso e U X).inv ≫ (ε.inv ⊗ₘ 𝟙 X)) ≫ (λ_ X).hom := rfl
 
 /-- `CategoryTheory.MonoidalCategory.reseat_associator` in the backward direction, which is the
 direction a threefold product is read through. -/
-theorem reseat_associator_inv (e : curriedTensor C ≅ T) (ε : 𝟙_ C ≅ U) (X Y Z : C) :
-    (@associator C _ (reseat e ε).toMonoidalCategoryStruct X Y Z).inv =
-      (((reseatIso e X ((T.obj Y).obj Z)).inv ≫ (𝟙 X ⊗ₘ (reseatIso e Y Z).inv)) ≫
+theorem _root_.Stacks.CategoryTheory.MonoidalCategory.reseat_associator_inv (e : curriedTensor C ≅ T) (ε : 𝟙_ C ≅ U) (X Y Z : C) :
+    (@associator C _ (Stacks.CategoryTheory.MonoidalCategory.reseat e ε).toMonoidalCategoryStruct X Y Z).inv =
+      (((Stacks.CategoryTheory.MonoidalCategory.reseatIso e X ((T.obj Y).obj Z)).inv ≫ (𝟙 X ⊗ₘ (Stacks.CategoryTheory.MonoidalCategory.reseatIso e Y Z).inv)) ≫
           (α_ X Y Z).inv) ≫
-        (((reseatIso e X Y).hom ⊗ₘ 𝟙 Z) ≫ (reseatIso e ((T.obj X).obj Y) Z).hom) := rfl
+        (((Stacks.CategoryTheory.MonoidalCategory.reseatIso e X Y).hom ⊗ₘ 𝟙 Z) ≫ (Stacks.CategoryTheory.MonoidalCategory.reseatIso e ((T.obj X).obj Y) Z).hom) := rfl
 
 /-- `CategoryTheory.MonoidalCategory.reseat_whiskerLeft` with the re-seated structure named by
 `@`-application instead of left to unfold to `T`. Only `simp` needs this: the two sides of
 `reseat_whiskerLeft` are definitionally these, but a goal produced by the re-seated structure
 carries `MonoidalCategoryStruct.whiskerLeft` as its head and does not match `(T.obj X).map`
 syntactically. -/
-private theorem reseat_whiskerLeft_eq (e : curriedTensor C ≅ T) (ε : 𝟙_ C ≅ U) (X : C)
+private theorem _root_.Stacks.CategoryTheory.MonoidalCategory.reseat_whiskerLeft_eq (e : curriedTensor C ≅ T) (ε : 𝟙_ C ≅ U) (X : C)
     {Y₁ Y₂ : C} (g : Y₁ ⟶ Y₂) :
-    @MonoidalCategoryStruct.whiskerLeft C _ (reseat e ε).toMonoidalCategoryStruct X Y₁ Y₂ g =
-      (reseatIso e X Y₁).inv ≫ (X ◁ g) ≫ (reseatIso e X Y₂).hom :=
-  reseat_whiskerLeft e X g
+    @MonoidalCategoryStruct.whiskerLeft C _ (Stacks.CategoryTheory.MonoidalCategory.reseat e ε).toMonoidalCategoryStruct X Y₁ Y₂ g =
+      (Stacks.CategoryTheory.MonoidalCategory.reseatIso e X Y₁).inv ≫ (X ◁ g) ≫ (Stacks.CategoryTheory.MonoidalCategory.reseatIso e X Y₂).hom :=
+  Stacks.CategoryTheory.MonoidalCategory.reseat_whiskerLeft e X g
 
 /-- `CategoryTheory.MonoidalCategory.reseat_whiskerRight` with the re-seated structure named by
 `@`-application, for the reason `reseat_whiskerLeft_eq` is. -/
-private theorem reseat_whiskerRight_eq (e : curriedTensor C ≅ T) (ε : 𝟙_ C ≅ U) {X₁ X₂ : C}
+private theorem _root_.Stacks.CategoryTheory.MonoidalCategory.reseat_whiskerRight_eq (e : curriedTensor C ≅ T) (ε : 𝟙_ C ≅ U) {X₁ X₂ : C}
     (f : X₁ ⟶ X₂) (Y : C) :
-    @MonoidalCategoryStruct.whiskerRight C _ (reseat e ε).toMonoidalCategoryStruct X₁ X₂ f Y =
-      (reseatIso e X₁ Y).inv ≫ (f ▷ Y) ≫ (reseatIso e X₂ Y).hom :=
-  reseat_whiskerRight e f Y
+    @MonoidalCategoryStruct.whiskerRight C _ (Stacks.CategoryTheory.MonoidalCategory.reseat e ε).toMonoidalCategoryStruct X₁ X₂ f Y =
+      (Stacks.CategoryTheory.MonoidalCategory.reseatIso e X₁ Y).inv ≫ (f ▷ Y) ≫ (Stacks.CategoryTheory.MonoidalCategory.reseatIso e X₂ Y).hom :=
+  Stacks.CategoryTheory.MonoidalCategory.reseat_whiskerRight e f Y
 
 end CategoryTheory.MonoidalCategory
 
@@ -179,10 +179,10 @@ each of the two trivialisations is conjugated by `reseatIso` on its source — t
 tensor product is the prescribed bifunctor, not the given `⊗` — and by `ε` on its target, the
 re-seated unit being the prescribed `U`. -/
 def reseatTensorInverse (e : curriedTensor C ≅ T) (ε : 𝟙_ C ≅ U) {L : C}
-    (h : TensorInverse L) : @TensorInverse C _ (reseat e ε) L :=
-  @TensorInverse.mk C _ (reseat e ε) L h.inv
-    ((reseatIso e L h.inv).symm ≪≫ h.mulIso ≪≫ ε)
-    ((reseatIso e h.inv L).symm ≪≫ h.mulIso' ≪≫ ε)
+    (h : TensorInverse L) : @TensorInverse C _ (CategoryTheory.MonoidalCategory.reseat e ε) L :=
+  @TensorInverse.mk C _ (CategoryTheory.MonoidalCategory.reseat e ε) L h.inv
+    ((CategoryTheory.MonoidalCategory.reseatIso e L h.inv).symm ≪≫ h.mulIso ≪≫ ε)
+    ((CategoryTheory.MonoidalCategory.reseatIso e h.inv L).symm ≪≫ h.mulIso' ≪≫ ε)
 
 /-- **The comparison of two tensor inverses is unchanged by re-seating.** For two two-sided
 tensor inverses of one object, the canonical isomorphism
@@ -199,14 +199,14 @@ contributes on its right is exactly the one the next step contributes on its lef
 cancel against the two that `reseatTensorInverse` inserts into the trivialisations. -/
 theorem invIso_reseatTensorInverse (e : curriedTensor C ≅ T) (ε : 𝟙_ C ≅ U) {L : C}
     (h k : TensorInverse L) :
-    @TensorInverse.invIso C _ (reseat e ε) L
+    @TensorInverse.invIso C _ (CategoryTheory.MonoidalCategory.reseat e ε) L
         (reseatTensorInverse e ε h) (reseatTensorInverse e ε k) =
       TensorInverse.invIso h k := by
   refine Iso.ext ?_
   simp only [TensorInverse.invIso, Iso.trans_hom, Iso.symm_hom, Iso.trans_inv, Iso.symm_inv,
-    whiskerLeftIso_hom, whiskerRightIso_hom, reseatTensorInverse, reseat_rightUnitor_inv,
-    reseat_leftUnitor_hom, reseat_associator_inv, reseat_whiskerLeft_eq, reseat_whiskerRight_eq]
-  simp only [tensorUnit_reseat, reseat_tensorObj]
+    whiskerLeftIso_hom, whiskerRightIso_hom, reseatTensorInverse, CategoryTheory.MonoidalCategory.reseat_rightUnitor_inv,
+    CategoryTheory.MonoidalCategory.reseat_leftUnitor_hom, CategoryTheory.MonoidalCategory.reseat_associator_inv, CategoryTheory.MonoidalCategory.reseat_whiskerLeft_eq, CategoryTheory.MonoidalCategory.reseat_whiskerRight_eq]
+  simp only [CategoryTheory.MonoidalCategory.tensorUnit_reseat, CategoryTheory.MonoidalCategory.reseat_tensorObj]
   simp only [Category.assoc, Iso.hom_inv_id_assoc, id_tensorHom, tensorHom_id]
   simp only [← whiskerLeft_comp_assoc, ← comp_whiskerRight_assoc]
   simp only [Category.assoc, Iso.hom_inv_id_assoc, Iso.hom_inv_id, Category.comp_id]
@@ -231,11 +231,11 @@ tensor products and of the units of the two structures that the inverse line is 
 The record this replaces said that a comparison isomorphism of the two monoidal structures had
 to be built. It does not: the repository already contains it, and the two structures are one
 `reseat` apart rather than merely isomorphic. -/
-theorem monoidalCategorySheafTensor_eq_reseat (X : Scheme.{u}) :
-    monoidalCategorySheafTensor X.toRingedSpace.sheaf =
-      @reseat _ _
+theorem _root_.Stacks.SheafOfModules.monoidalCategorySheafTensor_eq_reseat (X : Scheme.{u}) :
+    Stacks.SheafOfModules.monoidalCategorySheafTensor X.toRingedSpace.sheaf =
+      @Stacks.CategoryTheory.MonoidalCategory.reseat _ _
         (Stacks.SheafInternalHom.monoidalCategory X.presheaf (isSheaf_structureRingPresheaf X)) _ _
-        (sheafTensorNatIso X.toRingedSpace.sheaf) (unitIso X.toRingedSpace.sheaf) := rfl
+        (Stacks.SheafOfModules.sheafTensorNatIso X.toRingedSpace.sheaf) (Stacks.SheafOfModules.unitIso X.toRingedSpace.sheaf) := rfl
 
 /-- The structure `SheafOfModules.monoidalCategorySheafTensor` re-seats is the structure
 `Stacks.ProjBundleInverseBaseChange.negOneMulIso` and `negOneMulIso'` are stated over, read at
@@ -243,9 +243,9 @@ the scheme spelling. This is the content of
 `SheafOfModules.monoidalCategorySheafTensor_eq_reseat` separated from the re-seating, since it
 is the half that is about the two *spellings* `Stacks.SheafOfModules.Tensor.ringSheaf` and
 `Stacks.SheafOfModules.TensorSheafification.structureSheaf` of one sheaf of rings. -/
-theorem sheafInternalHom_monoidalCategory_eq (X : Scheme.{u}) :
+theorem _root_.Stacks.SheafOfModules.sheafInternalHom_monoidalCategory_eq (X : Scheme.{u}) :
     Stacks.SheafInternalHom.monoidalCategory X.presheaf (isSheaf_structureRingPresheaf X) =
-      monoidalCategory X.toRingedSpace.sheaf := rfl
+      Stacks.Root.SheafOfModules.monoidalCategory X.toRingedSpace.sheaf := rfl
 
 end SheafOfModules
 

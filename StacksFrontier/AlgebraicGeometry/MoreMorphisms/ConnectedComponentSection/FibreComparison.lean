@@ -35,6 +35,7 @@ which is the case for an elementary étale neighbourhood.
 * [Stacks Project, Tag 055W](https://stacks.math.columbia.edu/tag/055W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -42,30 +43,31 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry.ConnectedComponentSection
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The fibre of a base change -/
 
 /-- The comparison morphism `AlgebraicGeometry.baseChangeFiberMap` exhibits the fibre of a base
 change as a base change of the fibre. -/
-theorem baseChangeFiberMap_isPullback {X S T : Scheme.{u}} (f : X ⟶ S) (a : T ⟶ S) (t : T) :
+theorem baseChangeFiberMap_isPullback {X S T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (a : T ⟶ S) (t : T) :
     IsPullback (baseChangeFiberMap f a t) ((pullback.snd f a).fiberToSpecResidueField t)
-      (f.fiberToSpecResidueField (a t)) (Spec.map (a.residueFieldMap t)) :=
-  isPullback_fiberToSpecResidueField_of_isPullback (IsPullback.of_hasPullback f a) t
+      (f.fiberToSpecResidueField (a t)) (AlgebraicGeometry.Spec.map (a.residueFieldMap t)) :=
+  AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback (IsPullback.of_hasPullback f a) t
 
 /-- The comparison morphism `AlgebraicGeometry.baseChangeFiberMap` is compatible with the two
 maps to the spectra of the residue fields. -/
-theorem baseChangeFiberMap_fiberToSpecResidueField {X S T : Scheme.{u}} (f : X ⟶ S) (a : T ⟶ S)
+theorem baseChangeFiberMap_fiberToSpecResidueField {X S T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (a : T ⟶ S)
     (t : T) : baseChangeFiberMap f a t ≫ f.fiberToSpecResidueField (a t) =
-      (pullback.snd f a).fiberToSpecResidueField t ≫ Spec.map (a.residueFieldMap t) :=
+      (pullback.snd f a).fiberToSpecResidueField t ≫ AlgebraicGeometry.Spec.map (a.residueFieldMap t) :=
   (baseChangeFiberMap_isPullback f a t).w
 
 /-! ### Transport of a fibre along an equality of points -/
 
 /-- Transporting a fibre along an equality of base points is compatible with the maps to the
 spectra of the residue fields. -/
-theorem fiberIsoOfEq_hom_fiberToSpecResidueField {X S : Scheme.{u}} (f : X ⟶ S) {a b : S}
+theorem fiberIsoOfEq_hom_fiberToSpecResidueField {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {a b : S}
     (h : a = b) : (fiberIsoOfEq f h).hom ≫ f.fiberToSpecResidueField b =
-      f.fiberToSpecResidueField a ≫ Spec.map (S.residueFieldCongr h).inv := by
+      f.fiberToSpecResidueField a ≫ AlgebraicGeometry.Spec.map (S.residueFieldCongr h).inv := by
   cases h
   simp [fiberIsoOfEq]
 
@@ -73,7 +75,7 @@ theorem fiberIsoOfEq_hom_fiberToSpecResidueField {X S : Scheme.{u}} (f : X ⟶ S
 
 /-- Base change along an elementary étale neighbourhood does not change the fibre over the
 distinguished point. -/
-def elementaryFiberIso {X S : Scheme.{u}} (f : X ⟶ S) {s : S} (U : EtaleNeighborhood S s)
+def elementaryFiberIso {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {s : S} (U : EtaleNeighborhood S s)
     [IsIso U.residueFieldMap] : (pullback.snd f U.toBase).fiber U.point ≅ f.fiber s := by
   haveI : IsIso (U.toBase.residueFieldMap U.point) := (U.isElementary_iff).mp ‹_›
   haveI : IsIso (baseChangeFiberMap f U.toBase U.point) :=
@@ -82,7 +84,7 @@ def elementaryFiberIso {X S : Scheme.{u}} (f : X ⟶ S) {s : S} (U : EtaleNeighb
 
 /-- The isomorphism `AlgebraicGeometry.ConnectedComponentSection.elementaryFiberIso` is compatible
 with the inclusions of the two fibres into the two total spaces. -/
-theorem elementaryFiberIso_hom_fiberι {X S : Scheme.{u}} (f : X ⟶ S) {s : S}
+theorem elementaryFiberIso_hom_fiberι {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {s : S}
     (U : EtaleNeighborhood S s) [IsIso U.residueFieldMap] :
     (elementaryFiberIso f U).hom ≫ f.fiberι s =
       (pullback.snd f U.toBase).fiberι U.point ≫ pullback.fst f U.toBase := by
@@ -92,16 +94,17 @@ theorem elementaryFiberIso_hom_fiberι {X S : Scheme.{u}} (f : X ⟶ S) {s : S}
 /-- The isomorphism `AlgebraicGeometry.ConnectedComponentSection.elementaryFiberIso` is compatible
 with the two maps to the spectra of the residue fields, up to the residue field isomorphism of the
 neighbourhood. -/
-theorem elementaryFiberIso_hom_fiberToSpecResidueField {X S : Scheme.{u}} (f : X ⟶ S) {s : S}
+theorem elementaryFiberIso_hom_fiberToSpecResidueField {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {s : S}
     (U : EtaleNeighborhood S s) [IsIso U.residueFieldMap] :
     (elementaryFiberIso f U).hom ≫ f.fiberToSpecResidueField s =
       (pullback.snd f U.toBase).fiberToSpecResidueField U.point ≫
-        Spec.map U.residueFieldMap := by
+        AlgebraicGeometry.Spec.map U.residueFieldMap := by
   dsimp [elementaryFiberIso]
   rw [Category.assoc, fiberIsoOfEq_hom_fiberToSpecResidueField, ← Category.assoc,
-    baseChangeFiberMap_fiberToSpecResidueField, Category.assoc, ← Spec.map_comp]
+    baseChangeFiberMap_fiberToSpecResidueField, Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
   rfl
 
 end AlgebraicGeometry.ConnectedComponentSection
 
 end
+end Stacks

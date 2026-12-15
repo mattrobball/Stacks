@@ -378,7 +378,7 @@ theorem existsUnique_descend_iff_preserves {ν : Y ⟶ X} (D' : SheafDerivationO
 /-- The normalization of a reduced scheme is injective on sections of the structure sheaf over
 every open, so a vector field on the normalization descends as soon as it preserves the
 subsheaf `𝒪_X`. -/
-theorem app_normalization_injective (X : Scheme.{u}) [IsReduced X]
+theorem app_normalization_injective (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hfin : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (U : X.Opens) :
     Function.Injective ((AlgebraicGeometry.Scheme.normalization X hfin).app U).hom :=

@@ -13,6 +13,7 @@ public import StacksFrontier.RingTheory.Regular.RegularRingHom
 public import StacksFrontier.RingTheory.RegularLocalRing.Basic
 public import StacksFrontier.RingTheory.Serre.FlatAscent
 
+namespace Stacks
 open Stacks.Smooth.RegularRingAscent
 
 @[expose] public section
@@ -53,7 +54,7 @@ section
 
 @[expose] public section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -166,7 +167,7 @@ section
 
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u v
 
@@ -248,3 +249,4 @@ end
 end
 
 end
+end Stacks

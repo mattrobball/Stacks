@@ -59,7 +59,7 @@ statement, the pullback of `1` being `1`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.DeRham.CohomologicalGysin Stacks.DeRham.GysinCupHodge
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open scoped Stacks.StandardDerivedModel
@@ -401,10 +401,10 @@ instance isIso_derivedPullbackUnitComparison (n : ℤ) :
     ((derivedPullback f).mapIso ((DerivedCategory.singleFunctorIsoCompQh
       (SheafOfModules.{u} (structureSheafRing Y)) n).app
         (SheafOfModules.unit (structureSheafRing Y)))).isIso_hom
-  have h₃ : IsIso (DerivedCategory.Qh.map (((modulePullback f).mapHomotopyCategorySingleFunctor
-      n).hom.app (SheafOfModules.unit (structureSheafRing Y)))) :=
-    (DerivedCategory.Qh.mapIso (((modulePullback f).mapHomotopyCategorySingleFunctor
-      n).app (SheafOfModules.unit (structureSheafRing Y)))).isIso_hom
+  have h₃ : IsIso (DerivedCategory.Qh.map (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePullback f)
+      n)).hom.app (SheafOfModules.unit (structureSheafRing Y)))) :=
+    (DerivedCategory.Qh.mapIso (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePullback f)
+      n)).app (SheafOfModules.unit (structureSheafRing Y)))).isIso_hom
   have h₄ : IsIso ((DerivedCategory.singleFunctorIsoCompQh
       (SheafOfModules.{u} (structureSheafRing X)) n).inv.app
         ((modulePullback f).obj (SheafOfModules.unit (structureSheafRing Y)))) := inferInstance
@@ -497,7 +497,7 @@ theorem pullbackSingleComparison_eq_derivedToOrdinaryPullbackSingle
           (ComplexShape.up ℤ) 0).hom.app F) ≫
       (HomotopyCategory.singleFunctorPostcompQuotientIso
           (SheafOfModules.{u} (structureSheafRing X)) 0).inv.app ((modulePullback f).obj F) =
-      ((modulePullback f).mapHomotopyCategorySingleFunctor 0).hom.app F := by
+      ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePullback f) 0)).hom.app F := by
     have h0 : ((modulePullback f).mapHomotopyCategory (ComplexShape.up ℤ)).map
         ((HomotopyCategory.singleFunctorPostcompQuotientIso
           (SheafOfModules.{u} (structureSheafRing Y)) 0).hom.app F) = 𝟙 _ :=
@@ -536,7 +536,7 @@ theorem pullbackSingleComparison_eq_derivedToOrdinaryPullbackSingle
     (derivedPullbackComparison f)
     ((modulePullback f).mapHomotopyCategoryFactors (ComplexShape.up ℤ))
     (HomologicalComplex.singleMapHomologicalComplex (modulePullback f) (ComplexShape.up ℤ) 0)
-    ((modulePullback f).mapHomotopyCategorySingleFunctor 0) F hν hσY hσX hhs)
+    ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePullback f) 0)) F hν hσY hσX hhs)
 
 /-- `unitToPushforward` is Mathlib's `f^♯ : 𝒪_Y ⟶ f_*𝒪_X`. -/
 theorem unitToPushforward_eq :

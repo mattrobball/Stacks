@@ -83,9 +83,10 @@ collapse to the universe of the schemes.
 * [Stacks Project, Tag 06Z3](https://stacks.math.columbia.edu/tag/06Z3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe w u u₁ v₁
 
@@ -547,3 +548,4 @@ theorem isAdequate_of_descent_on
 end AdequateFunctor
 
 end
+end Stacks

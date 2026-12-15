@@ -33,9 +33,10 @@ once its underlying presheaf of types is (`Stacks.Sites.isSheaf_structurePreshea
 * [Stacks Project, Tag 04HS](https://stacks.math.columbia.edu/tag/04HS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -73,3 +74,4 @@ add_to_stacks 04HS "big étale structure sheaf" AlgebraicGeometry.BigEtaleOver.s
 add_to_sga "4½ Arcata 2.2" "structure sheaf O_S" AlgebraicGeometry.BigEtaleOver.structureSheaf
 
 end
+end Stacks

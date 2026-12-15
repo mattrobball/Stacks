@@ -33,11 +33,13 @@ of the base changes along an open immersion compatible with the base changes of 
 * [Stacks Project, Tag 0E8A](https://stacks.math.columbia.edu/tag/0E8A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -45,12 +47,12 @@ universe u
 v4.35.0; supply the functor-category instance. (Not `private`: the exposed definitions below
 cannot use private instances.) -/
 local instance (priority := high) hasPullbacks_presheaf_extendsFibreIsoNearPoint
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   functorCategoryHasLimitsOfShape
 
 local instance (priority := high) hasPullback_presheaf_extendsFibreIsoNearPoint
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {Y Z W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : Y ⟶ W) (g : Z ⟶ W) : HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit (cospan f g)
 
@@ -110,10 +112,10 @@ def ExtendsFibreIsoNearPoint : Prop :=
     qX ≫ c₁ = schemeSpaceMap a₁ ≫ q₁ → qX ≫ c₂ = schemeSpaceMap a₂ ≫ q₂ →
     ∀ (φ : V₁ ≅ V₂), φ.hom ≫ v₂ = v₁ → a₁ ≫ φ.hom = a₂ →
     IsIso (SheafOfModules.unitToPushforwardObjUnit ((𝒯).map a₁).toRingCatSheafHom) →
-    IsZero (((Scheme.Modules.pushforward ((𝒯).map a₁)).rightDerived 1).obj
+    IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward ((𝒯).map a₁)).rightDerived 1).obj
       (SheafOfModules.unit ((𝒯).obj VX).ringCatSheaf)) →
     ∃ (W : BigFppfOver B integerBase hZ) (j : W ⟶ X.base),
-      IsOpenImmersion ((𝒯).map j) ∧ s ∈ Set.range ((𝒯).map j) ∧
+      AlgebraicGeometry.IsOpenImmersion ((𝒯).map j) ∧ s ∈ Set.range ((𝒯).map j) ∧
       ∃ ψ : AlgebraicSpaces.fiberProduct B integerBase hZ
           (Y₁.toBase ≫ eqToHom (congrArg schemeSpace hb₁)) (schemeSpaceMap j) ≅
         AlgebraicSpaces.fiberProduct B integerBase hZ
@@ -127,3 +129,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -53,7 +53,8 @@ and morphisms.
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory TopologicalSpace
 open scoped AlgebraicGeometry
 
 universe u
@@ -61,45 +62,45 @@ universe u
 namespace AlgebraicGeometry
 
 private local instance : MorphismProperty.RespectsIso
-    (fun {_ _ : CommRingCat.{u}} f ↦ WeaklyEtale (Spec.map f)) :=
+    (fun {_ _ : CommRingCat.{u}} f ↦ AlgebraicGeometry.WeaklyEtale (AlgebraicGeometry.Spec.map f)) :=
   MorphismProperty.RespectsIso.of_respects_arrow_iso _ fun f g e hf ↦
-    (MorphismProperty.arrow_mk_iso_iff (P := @WeaklyEtale)
-      (Arrow.isoMk (Scheme.Spec.mapIso (asIso e.inv.right).op)
-        (Scheme.Spec.mapIso (asIso e.inv.left).op) (by
-        change Spec.map e.inv.right ≫ Spec.map g.hom =
-          Spec.map f.hom ≫ Spec.map e.inv.left
-        simpa only [← Spec.map_comp] using (congrArg Spec.map e.inv.w).symm))).mp hf
+    (MorphismProperty.arrow_mk_iso_iff (P := @AlgebraicGeometry.WeaklyEtale)
+      (Arrow.isoMk (AlgebraicGeometry.Scheme.Spec.mapIso (asIso e.inv.right).op)
+        (AlgebraicGeometry.Scheme.Spec.mapIso (asIso e.inv.left).op) (by
+        change AlgebraicGeometry.Spec.map e.inv.right ≫ AlgebraicGeometry.Spec.map g.hom =
+          AlgebraicGeometry.Spec.map f.hom ≫ AlgebraicGeometry.Spec.map e.inv.left
+        simpa only [← AlgebraicGeometry.Spec.map_comp] using (congrArg AlgebraicGeometry.Spec.map e.inv.w).symm))).mp hf
 
 /-- A morphism of affine schemes `Spec S ⟶ Spec R` is weakly étale exactly when the ring map
 `R ⟶ S` it comes from is weakly étale: both conditions are flatness together with flatness of
 the multiplication map `S ⊗_R S → S`. -/
 theorem weaklyEtale_specMap_iff {R S : CommRingCat.{u}} (f : R ⟶ S) :
-    WeaklyEtale (Spec.map f) ↔
+    AlgebraicGeometry.WeaklyEtale (AlgebraicGeometry.Spec.map f) ↔
       @Algebra.WeaklyEtale R S _ _ f.hom.toAlgebra := by
   algebraize [f.hom]
-  have : MorphismProperty.RespectsIso (@Flat) :=
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   rw [AlgebraicGeometry.weaklyEtale_iff, Algebra.weaklyEtale_iff,
-    Flat.SpecMap_iff, show f = CommRingCat.ofHom (algebraMap R S) from rfl,
-    diagonal_SpecMap R S,
-    MorphismProperty.cancel_right_of_respectsIso (P := (@Flat)), Flat.SpecMap_iff]
+    AlgebraicGeometry.Flat.SpecMap_iff, show f = CommRingCat.ofHom (algebraMap R S) from rfl,
+    AlgebraicGeometry.diagonal_SpecMap R S,
+    MorphismProperty.cancel_right_of_respectsIso (P := (@AlgebraicGeometry.Flat)), AlgebraicGeometry.Flat.SpecMap_iff]
   exact and_congr RingHom.flat_algebraMap_iff Iff.rfl
 
-private lemma weaklyEtale_iff_appLE {X Y : Scheme.{u}} (f : X ⟶ Y)
+private lemma weaklyEtale_iff_appLE {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (V : Y.Opens) (U : X.Opens) (e : U ≤ f ⁻¹ᵁ V)
-    (hU : IsAffineOpen U) (hV : IsAffineOpen V) :
-    WeaklyEtale (f.resLE V U e) ↔
+    (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V) :
+    AlgebraicGeometry.WeaklyEtale (f.resLE V U e) ↔
       @Algebra.WeaklyEtale Γ(Y, V) Γ(X, U) _ _ (f.appLE V U e).hom.toAlgebra := by
-  let : IsAffine U := hU
-  let : IsAffine V := hV
+  let : AlgebraicGeometry.IsAffine U := hU
+  let : AlgebraicGeometry.IsAffine V := hV
   calc
-    WeaklyEtale (f.resLE V U e) ↔
-        WeaklyEtale (Spec.map (f.resLE V U e).appTop) :=
-      MorphismProperty.arrow_mk_iso_iff (P := @WeaklyEtale)
-        (arrowIsoSpecΓOfIsAffine (f.resLE V U e))
-    _ ↔ WeaklyEtale (Spec.map (f.appLE V U e)) :=
+    AlgebraicGeometry.WeaklyEtale (f.resLE V U e) ↔
+        AlgebraicGeometry.WeaklyEtale (AlgebraicGeometry.Spec.map (f.resLE V U e).appTop) :=
+      MorphismProperty.arrow_mk_iso_iff (P := @AlgebraicGeometry.WeaklyEtale)
+        (AlgebraicGeometry.arrowIsoSpecΓOfIsAffine (f.resLE V U e))
+    _ ↔ AlgebraicGeometry.WeaklyEtale (AlgebraicGeometry.Spec.map (f.appLE V U e)) :=
       MorphismProperty.arrow_mk_iso_iff
-        (P := fun {_ _} g ↦ WeaklyEtale (Spec.map g)) (arrowResLEAppIso f V U e)
+        (P := fun {_ _} g ↦ AlgebraicGeometry.WeaklyEtale (AlgebraicGeometry.Spec.map g)) (AlgebraicGeometry.arrowResLEAppIso f V U e)
     _ ↔ _ := weaklyEtale_specMap_iff _
 
 /-- **Stacks Project, Tag 094S.** For a morphism of schemes, weak étaleness is equivalent to
@@ -107,33 +108,33 @@ weak étaleness of every induced map on affine-open sections, to admitting compa
 coverings on which the restricted morphisms are weakly étale, and to the analogous condition for
 affine-open coverings and their induced maps on sections. -/
 @[stacks 094S "equivalent conditions"]
-theorem weaklyEtale_tfae {X S : Scheme.{u}} (f : X ⟶ S) :
+theorem weaklyEtale_tfae {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
     let weaklyEtaleOn := fun (V : S.Opens) (U : X.Opens) (e : U ≤ f ⁻¹ᵁ V) ↦
       @Algebra.WeaklyEtale Γ(S, V) Γ(X, U) _ _ (f.appLE V U e).hom.toAlgebra
     List.TFAE [
-      WeaklyEtale f,
-      ∀ (U : X.Opens), IsAffineOpen U →
-        ∀ (V : S.Opens), IsAffineOpen V →
+      AlgebraicGeometry.WeaklyEtale f,
+      ∀ (U : X.Opens), AlgebraicGeometry.IsAffineOpen U →
+        ∀ (V : S.Opens), AlgebraicGeometry.IsAffineOpen V →
           ∀ (e : U ≤ f ⁻¹ᵁ V), weaklyEtaleOn V U e,
       ∃ (J : Type u) (V : J → S.Opens),
         IsOpenCover V ∧
           ∀ j, ∃ (I : Type u) (U : I → X.Opens)
             (hU : (⨆ i, U i) = f ⁻¹ᵁ (V j)),
-            ∀ i, WeaklyEtale
+            ∀ i, AlgebraicGeometry.WeaklyEtale
               (f.resLE (V j) (U i) ((le_iSup U i).trans hU.le)),
       ∃ (J : Type u) (V : J → S.Opens),
         IsOpenCover V ∧
-          (∀ j, IsAffineOpen (V j)) ∧
+          (∀ j, AlgebraicGeometry.IsAffineOpen (V j)) ∧
           ∀ j, ∃ (I : Type u) (U : I → X.Opens)
             (hU : (⨆ i, U i) = f ⁻¹ᵁ (V j)),
-            (∀ i, IsAffineOpen (U i)) ∧
+            (∀ i, AlgebraicGeometry.IsAffineOpen (U i)) ∧
               ∀ i, weaklyEtaleOn (V j) (U i) ((le_iSup U i).trans hU.le)] := by
   dsimp only
   tfae_have 1 → 2 := fun _ U hU V hV e ↦
     (weaklyEtale_iff_appLE f V U e hU hV).mp inferInstance
   tfae_have 2 → 4 := by
     intro h
-    refine ⟨S.affineOpens, (fun j ↦ j.val), iSup_affineOpens_eq_top S,
+    refine ⟨S.affineOpens, (fun j ↦ j.val), AlgebraicGeometry.iSup_affineOpens_eq_top S,
       fun j ↦ j.property, fun j ↦ ?_⟩
     let I := { U : X.affineOpens // (U : X.Opens) ≤ f ⁻¹ᵁ j.val }
     let U : I → X.Opens := fun i ↦ i.val.val
@@ -152,21 +153,21 @@ theorem weaklyEtale_tfae {X S : Scheme.{u}} (f : X ⟶ S) :
       ((le_iSup U i).trans hU.le) (hUaff i) (hVaff j)).mpr (hw i)⟩
   tfae_have 3 → 1 := by
     rintro ⟨J, V, hV, h⟩
-    apply (IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := @WeaklyEtale) V hV).mpr
+    apply (AlgebraicGeometry.IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := @AlgebraicGeometry.WeaklyEtale) V hV).mpr
     intro j
     obtain ⟨I, U, hU, hw⟩ := h j
     let g := f.resLE (V j) (⨆ i, U i) hU.le
-    have hg : WeaklyEtale g := by
-      apply IsZariskiLocalAtSource.of_openCover (P := @WeaklyEtale)
-        (𝒰 := Scheme.Opens.iSupOpenCover U)
+    have hg : AlgebraicGeometry.WeaklyEtale g := by
+      apply AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover (P := @AlgebraicGeometry.WeaklyEtale)
+        (𝒰 := AlgebraicGeometry.Scheme.Opens.iSupOpenCover U)
       intro i
-      change WeaklyEtale ((X.homOfLE (le_iSup U i)) ≫ g)
+      change AlgebraicGeometry.WeaklyEtale ((X.homOfLE (le_iSup U i)) ≫ g)
       rw [show X.homOfLE (le_iSup U i) ≫ g =
         f.resLE (V j) (U i) ((le_iSup U i).trans hU.le) by
           rw [← cancel_mono (V j).ι]
-          simp [g, Scheme.Hom.resLE, Category.assoc]]
+          simp [g, AlgebraicGeometry.Scheme.Hom.resLE, Category.assoc]]
       exact hw i
-    exact (MorphismProperty.cancel_left_of_respectsIso (P := @WeaklyEtale)
+    exact (MorphismProperty.cancel_left_of_respectsIso (P := @AlgebraicGeometry.WeaklyEtale)
       (X.isoOfEq hU).hom (f ∣_ V j)).mp hg
   tfae_finish
 
@@ -182,7 +183,7 @@ instance instFormallyUnramified
     AlgebraicGeometry.FormallyUnramified f := by
   refine ⟨fun {U} hU {V} hV e ↦ ?_⟩
   let : Algebra Γ(Y, U) Γ(X, V) := (f.appLE U V e).hom.toAlgebra
-  have h := ((weaklyEtale_tfae f).out 1 2).mp ‹WeaklyEtale f›
+  have h := ((weaklyEtale_tfae f).out 1 2).mp ‹AlgebraicGeometry.WeaklyEtale f›
   exact formallyUnramified_of_flat_lmul _ _ (h V hV U hU e).flat_lmul'
 
 /-- The source of a weakly étale morphism with reduced target is reduced. -/
@@ -203,16 +204,17 @@ lemma isReduced_of_weaklyEtale
     have : _root_.IsReduced Γ(X, U) :=
       (absolutelyFlat_and_isReduced_of_flat_lmul' Γ(Y, V) Γ(X, U)
         (Algebra.WeaklyEtale.flat_lmul' _ _)).2 inferInstance inferInstance
-    have : AlgebraicGeometry.IsReduced (Scheme.Opens.toScheme U) := by
-      have : _root_.IsReduced Γ(Scheme.Opens.toScheme U, ⊤) :=
-        isReduced_of_injective (Scheme.Opens.topIso U).hom.hom
-          (Scheme.Opens.topIso U).commRingCatIsoToRingEquiv.injective
-      have : IsAffine (Scheme.Opens.toScheme U) := hU
-      exact isReduced_of_isAffine_isReduced (Scheme.Opens.toScheme U)
-    have : _root_.IsReduced ((Scheme.Opens.toScheme U).presheaf.stalk ⟨x, hxU⟩) :=
-      isReduced_stalk_of_isReduced _ _
-    exact isReduced_of_injective (Scheme.Opens.stalkIso U ⟨x, hxU⟩).inv.hom
-      (Scheme.Opens.stalkIso U ⟨x, hxU⟩).symm.commRingCatIsoToRingEquiv.injective
+    have : AlgebraicGeometry.IsReduced (AlgebraicGeometry.Scheme.Opens.toScheme U) := by
+      have : _root_.IsReduced Γ(AlgebraicGeometry.Scheme.Opens.toScheme U, ⊤) :=
+        isReduced_of_injective (AlgebraicGeometry.Scheme.Opens.topIso U).hom.hom
+          (AlgebraicGeometry.Scheme.Opens.topIso U).commRingCatIsoToRingEquiv.injective
+      have : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Scheme.Opens.toScheme U) := hU
+      exact AlgebraicGeometry.isReduced_of_isAffine_isReduced (AlgebraicGeometry.Scheme.Opens.toScheme U)
+    have : _root_.IsReduced ((AlgebraicGeometry.Scheme.Opens.toScheme U).presheaf.stalk ⟨x, hxU⟩) :=
+      AlgebraicGeometry.isReduced_stalk_of_isReduced _ _
+    exact isReduced_of_injective (AlgebraicGeometry.Scheme.Opens.stalkIso U ⟨x, hxU⟩).inv.hom
+      (AlgebraicGeometry.Scheme.Opens.stalkIso U ⟨x, hxU⟩).symm.commRingCatIsoToRingEquiv.injective
   exact AlgebraicGeometry.isReduced_of_isReduced_stalk X
 
 end AlgebraicGeometry
+end Stacks

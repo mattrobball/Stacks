@@ -26,6 +26,7 @@ Noetherian target, `coherentHigherDirectImageOfProper_of_isLocallyNoetherian`.
 * [Stacks Project, Tag 07UH](https://stacks.math.columbia.edu/tag/07UH)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isCoherent_isClosedUnderIsomorphisms
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -33,21 +34,22 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 5000] CategoryTheory.IsGrothendieckAbelian.enoughInjectives
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 08AR as a property of a locally Noetherian target.**  Every algebraic space which is
 étale-locally Noetherian has coherent higher direct images from proper morphisms: this is
 `AlgebraicGeometry.Space.isCoherent_higherDirectImage_of_isProper`. -/
 theorem coherentHigherDirectImageOfProper_of_isLocallyNoetherian (Y : AlgebraicSpaces B S hS)
-    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : Scheme.{u} => IsLocallyNoetherian T)) :
+    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)) :
     CoherentHigherDirectImageOfProper B S hS Y :=
   fun _ g hg G hG p => isCoherent_higherDirectImage_of_isProper B S hS
     (ObjectProperty.homMk g.hom) hg hY G hG p
@@ -62,7 +64,7 @@ the degeneration of the relative Leray spectral sequence. -/
 theorem isCoherent_rightDerived_modulePushforward_of_hasProperSupport_of_isQuasicoherent
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hf : IsLocallyOfFiniteType B S hS f.hom)
-    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (F : Modules.{u, u} B S hS X.obj X.property) (hF : IsCoherent B S hS X.obj X.property F)
     (hsupp : HasProperSupport B S hS X.property Y.property f.hom hf
         ((SheafOfModules.toSheaf _).obj F))
@@ -94,3 +96,4 @@ theorem isCoherent_rightDerived_modulePushforward_of_hasProperSupport_of_isQuasi
 end AlgebraicGeometry.Space
 
 end
+end Stacks

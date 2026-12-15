@@ -31,11 +31,13 @@ Lengths are valued in `ℕ∞`, and the two subadditivity statements need no fin
 * [Stacks Project, Tag 0F2B](https://stacks.math.columbia.edu/tag/0F2B)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped Pointwise
 
 namespace Module
+open scoped _root_.Module
 
 variable {A : Type*} [CommRing A]
 
@@ -142,3 +144,4 @@ end SMul
 end Module
 
 end
+end Stacks

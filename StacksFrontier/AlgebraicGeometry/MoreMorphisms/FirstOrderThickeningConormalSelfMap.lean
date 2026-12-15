@@ -53,7 +53,7 @@ anything, so it may cover a nontrivial self-map of a base scheme.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
-open RingedSpaceModuleAdjunction AlgebraicGeometry.RingedSpace
+open _root_.Stacks.RingedSpaceModuleAdjunction AlgebraicGeometry.RingedSpace
 
 universe u
 
@@ -77,7 +77,7 @@ theorem conormalSection_conormalClass (hsq : i.ker ^ 2 = ⊥) (V : X'.Opens) (g 
   rw [hcl]
   have hpin := congrArg (fun φ ↦ φ.val.app (op V) y)
     (canonicalConormalQuotientMap_comp_firstOrderImmersionConormalSheafι i hsq)
-  have hsplit := comp_val_app_apply (Stacks.Immersion.canonicalConormalQuotientMap i)
+  have hsplit := AlgebraicGeometry.RingedSpace.comp_val_app_apply (Stacks.Immersion.canonicalConormalQuotientMap i)
     (firstOrderImmersionConormalSheafι i hsq) (op V) y
   exact (hsplit.symm.trans hpin).trans hy
 
@@ -180,7 +180,7 @@ theorem injective_conormalModules_map_of_comp_eq_self (hσ : i ≫ σ = i) (V : 
           (homOfLE (preimage_preimage_of_comp_eq_self hσ V).ge).op
           ((conormalModules i).val.map
             (homOfLE (preimage_preimage_of_comp_eq_self hσ V).le).op x) = x := fun x =>
-    (val_map_unique (conormalModules i)
+    (AlgebraicGeometry.RingedSpace.val_map_unique (conormalModules i)
       (homOfLE (preimage_preimage_of_comp_eq_self hσ V).le)
       (homOfLE (preimage_preimage_of_comp_eq_self hσ V).ge) (𝟙 _) x).trans
       (congr($((conormalModules i).val.map_id (op (i ⁻¹ᵁ V))) x))

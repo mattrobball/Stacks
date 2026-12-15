@@ -42,7 +42,7 @@ variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D]
 
 /-- Tensoring on the left with `X : D`, computed in `C` and transported back: if `ι` is a section
 of a monoidal functor `L`, then `- ↦ X ⊗ -` is isomorphic to `- ↦ L (ι X ⊗ ι -)`. -/
-noncomputable def tensorLeftIsoOfAdditiveSection (X : D) :
+noncomputable def _root_.Stacks.CategoryTheory.tensorLeftIsoOfAdditiveSection (X : D) :
     tensorLeft X ≅ ι ⋙ tensorLeft (ι.obj X) ⋙ L :=
   (curriedTensor D).mapIso (c.app X).symm ≪≫
     (Functor.leftUnitor _).symm ≪≫
@@ -52,7 +52,7 @@ noncomputable def tensorLeftIsoOfAdditiveSection (X : D) :
 
 /-- Tensoring on the right with `X : D`, computed in `C` and transported back: if `ι` is a section
 of a monoidal functor `L`, then `- ↦ - ⊗ X` is isomorphic to `- ↦ L (ι - ⊗ ι X)`. -/
-noncomputable def tensorRightIsoOfAdditiveSection (X : D) :
+noncomputable def _root_.Stacks.CategoryTheory.tensorRightIsoOfAdditiveSection (X : D) :
     tensorRight X ≅ ι ⋙ tensorRight (ι.obj X) ⋙ L :=
   (curriedTensor D).flip.mapIso (c.app X).symm ≪≫
     (Functor.leftUnitor _).symm ≪≫
@@ -65,25 +65,25 @@ variable [MonoidalPreadditive C]
 include L hι c in
 /-- If `L` is an additive monoidal functor out of a monoidal preadditive category with an additive
 section `ι`, then tensoring on the left with any `X : D` is additive. -/
-lemma tensorLeft_additive_of_additiveSection (X : D) : (tensorLeft X).Additive :=
+lemma _root_.Stacks.CategoryTheory.tensorLeft_additive_of_additiveSection (X : D) : (tensorLeft X).Additive :=
   let := hι
-  Functor.additive_of_iso (tensorLeftIsoOfAdditiveSection L ι c X).symm
+  Functor.additive_of_iso (Stacks.CategoryTheory.tensorLeftIsoOfAdditiveSection L ι c X).symm
 
 include L hι c in
 /-- If `L` is an additive monoidal functor out of a monoidal preadditive category with an additive
 section `ι`, then tensoring on the right with any `X : D` is additive. -/
-lemma tensorRight_additive_of_additiveSection (X : D) : (tensorRight X).Additive :=
+lemma _root_.Stacks.CategoryTheory.tensorRight_additive_of_additiveSection (X : D) : (tensorRight X).Additive :=
   let := hι
-  Functor.additive_of_iso (tensorRightIsoOfAdditiveSection L ι c X).symm
+  Functor.additive_of_iso (Stacks.CategoryTheory.tensorRightIsoOfAdditiveSection L ι c X).symm
 
 include L hι c in
 /-- **Transport of biadditivity along an additive monoidal functor with an additive section.**
 If `L : C ⥤ D` is an additive monoidal functor from a monoidal preadditive category, and `L` has an
 additive section `ι` (an additive functor with `ι ⋙ L ≅ 𝟭 D`), then the monoidal structure of `D`
 is biadditive as well. -/
-theorem monoidalPreadditive_of_additiveSection : MonoidalPreadditive D := by
-  have := tensorLeft_additive_of_additiveSection L ι hι c
-  have := tensorRight_additive_of_additiveSection L ι hι c
+theorem _root_.Stacks.CategoryTheory.monoidalPreadditive_of_additiveSection : MonoidalPreadditive D := by
+  have := Stacks.CategoryTheory.tensorLeft_additive_of_additiveSection L ι hι c
+  have := Stacks.CategoryTheory.tensorRight_additive_of_additiveSection L ι hι c
   exact
     { whiskerLeft_zero := (tensorLeft _).map_zero _ _
       zero_whiskerRight := (tensorRight _).map_zero _ _
@@ -101,7 +101,7 @@ universe u
 variable {C : Type*} [Category* C] {R : Cᵒᵖ ⥤ CommRingCat.{u}}
 
 /-- The tensor product of presheaves of modules is biadditive. -/
-noncomputable instance monoidalPreadditive :
+noncomputable instance _root_.Stacks.PresheafOfModules.monoidalPreadditive :
     MonoidalPreadditive (PresheafOfModules.{u} (R ⋙ forget₂ CommRingCat.{u} RingCat.{u})) where
   whiskerLeft_zero := by
     intros; ext1 U; exact MonoidalPreadditive.whiskerLeft_zero (C := ModuleCat (R.obj U))
@@ -151,7 +151,7 @@ noncomputable def sheafifySection :
 theorem monoidalPreadditive :
     MonoidalPreadditive (SheafOfModules.{w}
       (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)) :=
-  monoidalPreadditive_of_additiveSection (sheafifyFunctor 𝒪 h𝒪)
+  CategoryTheory.monoidalPreadditive_of_additiveSection (sheafifyFunctor 𝒪 h𝒪)
     (SheafOfModules.forget (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪) ⋙
       PresheafOfModules.restrictScalars (𝟙
         (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪).obj))

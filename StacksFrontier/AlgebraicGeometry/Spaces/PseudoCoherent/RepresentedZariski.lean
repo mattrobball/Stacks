@@ -45,6 +45,7 @@ Three identifications are composed:
 * [Stacks Project, Tag 03DU](https://stacks.math.columbia.edu/tag/03DU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAssociatedModule
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -57,13 +58,14 @@ attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocally
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 08HE on complexes.** A complex `K` of `𝒪_S`-modules is `m`-pseudo-coherent on the
 small Zariski site of `S` exactly when `ε^*K` is `m`-pseudo-coherent on the small étale site of
@@ -72,12 +74,12 @@ theorem isPseudoCoherentComplexFrom_associatedModule_iff
     (K : CochainComplex (SheafOfModules.{u} S.ringCatSheaf) ℤ) (m : ℤ) :
     (smallEtaleRingedSite B S hS).IsPseudoCoherentComplexFrom
         (((associatedModuleOfSheaf B S hS).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) m ↔
-      S.zariskiRingedSite.IsPseudoCoherentComplexFrom K m := by
+      (AlgebraicGeometry.Scheme.zariskiRingedSite S).IsPseudoCoherentComplexFrom K m := by
   -- The statement involves no derived category; Stacks 08HE is applied at the standard models.
   let iZ : HasDerivedCategory.{u + 1} (SheafOfModules.{u} S.ringCatSheaf) :=
     HasDerivedCategory.standard _
   let : HasDerivedCategory.{u + 1} (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O)) := iZ
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O)) := iZ
   let iE : HasDerivedCategory.{u + 1} (SheafOfModules.{u} (structureSheaf B S hS)) :=
     HasDerivedCategory.standard _
   let : HasDerivedCategory.{u + 1} (SheafOfModules.{u}
@@ -85,7 +87,7 @@ theorem isPseudoCoherentComplexFrom_associatedModule_iff
   have h08HE := pseudoCoherentIffAssociatedModule B S hS (DerivedCategory.Q.obj K) m
   refine ⟨fun hK => ?_, fun hK => ?_⟩
   · exact RingedSite.isPseudoCoherentComplexFrom_of_iso_general.{u, u, u, u + 1}
-      S.zariskiRingedSite (DerivedCategory.Q.obj K) m
+      (AlgebraicGeometry.Scheme.zariskiRingedSite S) (DerivedCategory.Q.obj K) m
       (h08HE.2 ⟨_, hK, ⟨((associatedModuleOfSheaf B S hS).mapDerivedCategoryFactors.app K).symm⟩⟩)
       K (Iso.refl (DerivedCategory.Q.obj K))
   · have hE : IsPseudoCoherentFromZariski S (DerivedCategory.Q.obj K) m := ⟨K, hK, ⟨Iso.refl _⟩⟩
@@ -96,8 +98,9 @@ theorem isPseudoCoherentComplexFrom_associatedModule_iff
 end AlgebraicGeometry.SmallEtale
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Pseudo-coherence on a represented algebraic space is pseudo-coherence on its scheme.** For
 an object `T` of the big fppf site over `S` and a complex `K` of `𝒪_T`-modules, `ε^*K` is
@@ -112,15 +115,17 @@ theorem isPseudoCoherentComplexFrom_representedAssociatedModule_iff (T : BigFppf
       RingedSpace.PseudoCoherence.IsPseudoCoherentComplexFrom
         (X := ((BigFppfOver.toScheme B S hS).obj T).toRingedSpace) K m :=
   (RingedSite.isPseudoCoherentComplexFrom_reindex_iff
-    (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+    (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property)
     (SmallEtale.topology B S hS (yoneda.obj T)) (representedSmallEtaleEquivalence B S hS T)
-    (((_root_.AlgebraicGeometry.SmallEtale.associatedModuleOfSheaf (associatedBigEtaleSite B)
+    (((SmallEtale.associatedModuleOfSheaf (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj K) m).trans
-    ((_root_.AlgebraicGeometry.SmallEtale.isPseudoCoherentComplexFrom_associatedModule_iff
+    ((SmallEtale.isPseudoCoherentComplexFrom_associatedModule_iff
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj T) T.left.property K m).trans
       (RingedSpace.PseudoCoherence.isPseudoCoherentComplexFrom_ringedSite_iff
         ((BigFppfOver.toScheme B S hS).obj T).toRingedSpace K m))
 
 end AlgebraicGeometry.Space
+end
+end Stacks

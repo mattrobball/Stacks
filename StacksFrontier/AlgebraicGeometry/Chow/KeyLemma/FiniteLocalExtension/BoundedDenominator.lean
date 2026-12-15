@@ -33,6 +33,7 @@ coordinate maps, and the separation of the finitely many primes above `t`.
 
 @[expose] public section
 
+namespace Stacks
 open scoped Pointwise
 
 universe u v w
@@ -781,3 +782,4 @@ lemma boundedDenominator_projection_kernel_torsion
       exact algebraMap_mul_pow_eq_zero (a := a)
         (by simpa using congrArg (fun z : Localization.Away t × (∀ k, Bᵢ k) => z.2 j) ha)
         hu (algebraMap_pow_eq_mul_of_atPrime (Localization.AtPrime (q j)) (Bᵢ j) hsd)
+end Stacks

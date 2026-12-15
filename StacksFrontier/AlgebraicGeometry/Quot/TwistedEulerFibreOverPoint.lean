@@ -37,18 +37,20 @@ the fibre viewed over `Spec κ(t)`.
 * [Stacks Project, Tag 04SG](https://stacks.math.columbia.edu/tag/04SG)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.CoherentObject
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
 
 /-- The morphism `Spec κ(t) ⟶ S` of the big fppf site underlying a point `t` of the test scheme
 of an object of `Coh_{X/B}`. -/
@@ -59,7 +61,7 @@ abbrev pointSchemeHom' (A : CoherentObject D) (t : A.testScheme) :
 /-- **The fibre `X_t` as an algebraic space over `Spec κ(t)`**, through its projection to
 `Spec κ(t)` (Stacks 04SG). -/
 def fibreOverPoint (A : CoherentObject D) (t : A.testScheme) :
-    AlgebraicSpaces B (Spec (.of (A.testScheme.residueField t)))
+    AlgebraicSpaces B (AlgebraicGeometry.Spec (.of (A.testScheme.residueField t)))
       (B.residueField_spec_contains A.T.left.left.property t) :=
   spaceOverSmallerBase B _ S _ hS (A.pointSchemeHom' t) (A.fibreSpace t)
     (D.projection (A.pointTest t)).hom
@@ -106,3 +108,4 @@ theorem twistedEuler_eq_finsum_fibreOverPoint (L : Modules.{u, u} B S hS D.X.obj
 end AlgebraicGeometry.Space.CoherentObject
 
 end
+end Stacks

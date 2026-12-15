@@ -90,9 +90,10 @@ there.
 * [Stacks Project, Tag 06WC](https://stacks.math.columbia.edu/tag/06WC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w m
 
@@ -100,7 +101,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
 
 /-- Restriction to the small étale site of the scheme below an object of `𝒳` is additive: it is
@@ -272,7 +273,7 @@ theorem isWeakSerreClass_flatBaseChangeModulePresheaves
     (hexact : ∀ {x y : 𝒳} (φ : x ⟶ y), Flat (B.inclusion.map (p.map φ).left) →
       PreservesFiniteLimits
         (flatBaseChangeComparisonSource B E h S hS p hp τ hτ φ)) :
-    (flatBaseChangeModulePresheaves.{u, v, w} B E h S hS p hp τ hτ).IsWeakSerreClass := by
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (flatBaseChangeModulePresheaves.{u, v, w} B E h S hS p hp τ hτ)) := by
   have : (flatBaseChangeModulePresheaves.{u, v, w} B E h S hS p hp τ hτ).ContainsZero := by
     obtain ⟨Z, hZ⟩ := (inferInstance :
       HasZeroObject (PresheafOfModules.{u}
@@ -300,3 +301,4 @@ theorem isWeakSerreClass_flatBaseChangeModulePresheaves
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

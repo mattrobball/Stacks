@@ -68,6 +68,7 @@ theorem are stated.
 * [Stacks Project, Tag 0BCD](https://stacks.math.columbia.edu/tag/0BCD)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.etaleModulePullback_chartToSpace_additive
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
@@ -89,11 +90,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -148,7 +150,7 @@ end CurveFamily
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- **`f_*𝒪_X = 𝒪_Y` as modules when `f♯ : 𝒪_Y ⟶ f_*𝒪_X` is invertible**: the direct image of
@@ -240,7 +242,7 @@ rank one: by cohomology and base change (`hasDerivedStructureSheafBaseChange`) i
 theorem homology_representedAffineDerivedExtension {X : CurveFamily B hZ}
     (hX : HasBijectiveGlobalFunctionsOnFieldFibres B hZ X)
     (V : Space.SmallEtale B integerBase hZ (schemeSpace X.base).obj)
-    [IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj (X.chartObject V))]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj (X.chartObject V))]
     (M :
       letI := HasDerivedCategory.standard (ModuleCat.{u} Γ((BigFppfOver.toScheme B integerBase
         hZ).obj (X.chartObject V), ⊤))
@@ -267,7 +269,7 @@ theorem homology_representedAffineDerivedExtension {X : CurveFamily B hZ}
               (Space.Modules.{u, u} B integerBase hZ X.total.obj X.total.property) 0).obj
               (Space.structureSheafModule B integerBase hZ X.total))) ≅
         (Space.representedAffineDerivedAssociated B integerBase hZ (X.chartObject V)).obj M)
-    {W : BigFppfOver B integerBase hZ} [IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj W)]
+    {W : BigFppfOver B integerBase hZ} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj W)]
     (w : W ⟶ X.chartObject V) :
     letI := HasDerivedCategory.standard (ModuleCat.{u} Γ((BigFppfOver.toScheme B integerBase
         hZ).obj (X.chartObject V), ⊤))
@@ -328,8 +330,8 @@ theorem homology_representedAffineDerivedExtension {X : CurveFamily B hZ}
   let T := (β.app M).symm ≪≫ Lg.mapIso eM.symm ≪≫ c₁ ≪≫ c₂
   have hFF := Space.representedAffineAssociatedFullyFaithful B integerBase hZ W
   let Hi := fun i : ℤ =>
-    (((Space.representedAffineAssociated B integerBase hZ W).mapDerivedCategoryHomologyIso
-      i).app ((Space.representedAffineDerivedExtension B integerBase hZ w).functor.obj M)).symm ≪≫
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Space.representedAffineAssociated B integerBase hZ W)
+      i)).app ((Space.representedAffineDerivedExtension B integerBase hZ w).functor.obj M)).symm ≪≫
     (DerivedCategory.homologyFunctor (SheafOfModules.{u}
         (Space.ringedToposStructureRingSheaf B integerBase hZ (schemeSpace
           (X.baseChange h).base))) i).mapIso T
@@ -381,7 +383,7 @@ so is its restriction to `V`, which therefore has a strictly perfect model, the 
 complex of its complex of sections. -/
 theorem exists_chartModel (X : CurveFamily B hZ)
     (V : Space.SmallEtale B integerBase hZ (schemeSpace X.base).obj)
-    [IsAffine (Space.chartScheme V)] :
+    [AlgebraicGeometry.IsAffine (Space.chartScheme V)] :
     ∃ (N : CochainComplex (ModuleCat.{u} Γ((BigFppfOver.toScheme B integerBase hZ).obj
         (X.chartObject V), ⊤)) ℤ) (n b : ℤ), N.IsStrictlyGE n ∧ N.IsStrictlyLE b ∧
       (∀ j, Module.Finite Γ((BigFppfOver.toScheme B integerBase hZ).obj (X.chartObject V), ⊤)
@@ -432,7 +434,7 @@ zero plus a bounded complex of finite projective modules in degrees `≥ 1`
 theorem exists_notMem_iso_single_biprod_chart {X : CurveFamily B hZ}
     (hX : HasBijectiveGlobalFunctionsOnFieldFibres B hZ X)
     (V : Space.SmallEtale B integerBase hZ (schemeSpace X.base).obj)
-    [IsAffine (Space.chartScheme V)]
+    [AlgebraicGeometry.IsAffine (Space.chartScheme V)]
     (N : CochainComplex (ModuleCat.{u} Γ((BigFppfOver.toScheme B integerBase hZ).obj
         (X.chartObject V), ⊤)) ℤ) (n bN : ℤ) [N.IsStrictlyGE n] [N.IsStrictlyLE bN]
     (hfin : ∀ j, Module.Finite Γ((BigFppfOver.toScheme B integerBase hZ).obj (X.chartObject V), ⊤)
@@ -481,8 +483,8 @@ theorem exists_notMem_iso_single_biprod_chart {X : CurveFamily B hZ}
             (Space.openChart B integerBase hZ _ V ((Space.chartScheme V).basicOpen f)), ⊤)) ⊞
             DerivedCategory.Q.obj T) := by
   classical
-  have : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj (X.chartObject V)) :=
-    inferInstanceAs (IsAffine (Space.chartScheme V))
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj (X.chartObject V)) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (Space.chartScheme V))
   have : ∀ j, Projective (N.X j) := fun j => (IsProjective.iff_projective (N.X j)).mp (hproj j)
   let w := Space.primeResidueMap B integerBase hZ (X.chartObject V) p
   have key := homology_representedAffineDerivedExtension hX V (DerivedCategory.Q.obj N) eM w
@@ -518,7 +520,7 @@ theorem exists_notMem_iso_single_biprod_chart {X : CurveFamily B hZ}
       V f
   have hloc : ∀ f, Nonempty ((StacksDraft.Perfect.FibreCycleLift.fibreComplex (ψ f) N).homology 0
       ≃ₗ[A' f] A' f) := fun f => by
-    have : IsAffine (Space.chartScheme (Space.openChart B integerBase hZ _ V
+    have : AlgebraicGeometry.IsAffine (Space.chartScheme (Space.openChart B integerBase hZ _ V
         ((Space.chartScheme V).basicOpen f))) :=
       Space.isAffine_chartScheme_openChart_basicOpen B integerBase hZ _ V inferInstance f
     let := HasDerivedCategory.standard (ModuleCat.{u} (A' f))
@@ -537,7 +539,7 @@ restriction to `D(f)` is restriction to `V` followed by restriction along `D(f) 
 associated modules is derived extension of scalars (Stacks 08DW), computed termwise on `M`. -/
 theorem exists_chartSplitting_of_model {X : CurveFamily B hZ}
     (V : Space.SmallEtale B integerBase hZ (schemeSpace X.base).obj)
-    [IsAffine (Space.chartScheme V)]
+    [AlgebraicGeometry.IsAffine (Space.chartScheme V)]
     (N : CochainComplex (ModuleCat.{u} Γ((BigFppfOver.toScheme B integerBase hZ).obj
         (X.chartObject V), ⊤)) ℤ) (bN : ℤ) [N.IsStrictlyLE bN]
     (hproj : ∀ j, Module.Projective Γ((BigFppfOver.toScheme B integerBase hZ).obj
@@ -629,7 +631,7 @@ theorem exists_chartSplitting_of_model {X : CurveFamily B hZ}
             (Space.structureSheafModule B integerBase hZ (schemeSpace X.base))) ⊞
           DerivedCategory.Q.obj P) := by
   classical
-  have : IsAffine (Space.chartScheme (Space.openChart B integerBase hZ _ V ((Space.chartScheme
+  have : AlgebraicGeometry.IsAffine (Space.chartScheme (Space.openChart B integerBase hZ _ V ((Space.chartScheme
       V).basicOpen f))) :=
     Space.isAffine_chartScheme_openChart_basicOpen B integerBase hZ _ V inferInstance f
   let U := (Space.SmallEtale.toOver B integerBase hZ (schemeSpace X.base).obj).obj
@@ -750,7 +752,7 @@ open `D(a)` on whose chart `(Rf_*𝒪_X)|_{D(a)} ≅ 𝒪 ⊕ P` with `P` strict
 theorem exists_notMem_strictlyPerfect_splitting_basicOpen {X : CurveFamily B hZ}
     (hX : HasBijectiveGlobalFunctionsOnFieldFibres B hZ X)
     (V : Space.SmallEtale B integerBase hZ (schemeSpace X.base).obj)
-    [IsAffine (Space.chartScheme V)]
+    [AlgebraicGeometry.IsAffine (Space.chartScheme V)]
     (p : Ideal Γ(Space.chartScheme V, ⊤)) [p.IsPrime] :
     ∃ a : Γ(Space.chartScheme V, ⊤), a ∉ p ∧
       X.HasStrictlyPerfectChartSplitting (Space.openChart B integerBase hZ _ V
@@ -771,21 +773,21 @@ theorem hasAffineStrictlyPerfectLocalSplitting_of_fieldFibres {X : CurveFamily B
     (hX : HasBijectiveGlobalFunctionsOnFieldFibres B hZ X) :
     X.HasAffineStrictlyPerfectLocalSplitting := by
   let κ₀ := {V : Space.SmallEtale B integerBase hZ (schemeSpace X.base).obj //
-    IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj
       ((Space.SmallEtale.toOver B integerBase hZ (schemeSpace X.base).obj).obj V))}
   have hloc : ∀ (k : κ₀) (x : Space.chartScheme k.val), ∃ a : Γ(Space.chartScheme k.val, ⊤),
-      have : IsAffine (Space.chartScheme k.val) := k.property
-      x ∈ (Space.chartScheme k.val).basicOpen a ∧ (IsAffine (Space.chartScheme
+      have : AlgebraicGeometry.IsAffine (Space.chartScheme k.val) := k.property
+      x ∈ (Space.chartScheme k.val).basicOpen a ∧ (AlgebraicGeometry.IsAffine (Space.chartScheme
         (Space.openChart B integerBase hZ _ k.val ((Space.chartScheme k.val).basicOpen a))) ∧
       X.HasStrictlyPerfectChartSplitting
         (Space.openChart B integerBase hZ _ k.val ((Space.chartScheme k.val).basicOpen a))) := by
     intro k x
-    have : IsAffine (Space.chartScheme k.val) := k.property
+    have : AlgebraicGeometry.IsAffine (Space.chartScheme k.val) := k.property
     obtain ⟨a, ha, h⟩ := exists_notMem_strictlyPerfect_splitting_basicOpen hX k.val
       ((Space.chartScheme k.val).toSpecΓ x).asIdeal
     refine ⟨a, ?_, Space.isAffine_chartScheme_openChart_basicOpen B integerBase hZ _ k.val
       inferInstance a, h⟩
-    rw [← Scheme.toSpecΓ_preimage_basicOpen]
+    rw [← AlgebraicGeometry.Scheme.toSpecΓ_preimage_basicOpen]
     exact ha
   choose a hxa hiso using hloc
   let W : (Σ k : κ₀, Space.chartScheme k.val) →
@@ -808,7 +810,7 @@ theorem hasAffineStrictlyPerfectLocalSplitting_of_fieldFibres {X : CurveFamily B
     · rw [Space.toScheme_map_toOver_map_openChartInclusion]
       exact ⟨⟨x, hxa k x⟩, rfl⟩
     · rw [Space.toScheme_map_toOver_map_openChartInclusion]
-      exact (inferInstance : Etale ((Space.chartScheme k.val).basicOpen (a k x)).ι)
+      exact (inferInstance : AlgebraicGeometry.Etale ((Space.chartScheme k.val).basicOpen (a k x)).ι)
   refine (Space.SmallEtale.topology B integerBase hZ (schemeSpace X.base).obj).superset_covering ?_
     ((Space.SmallEtale.topology B integerBase hZ (schemeSpace X.base).obj).pullback_stable g hcov)
   intro T'' h hh
@@ -840,3 +842,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -86,15 +86,17 @@ hypothesis-carrying form is wanted in its own right.
   clause is the carried hypothesis.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y Bb : AlgebraicSpaces B S hS}
 
 /-- **Stacks 05ZA, exactness at the right term**, under local surjectivity of the structure map
@@ -140,3 +142,4 @@ theorem epi_pullbackDifferentialsMap_of_isLocallySurjective (i : X ⟶ Y) (b : Y
 end AlgebraicGeometry.Space
 
 end
+end Stacks

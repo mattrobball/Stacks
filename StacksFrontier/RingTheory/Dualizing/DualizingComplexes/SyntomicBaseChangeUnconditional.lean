@@ -104,9 +104,10 @@ own reasons can use without establishing the hypotheses of a case.
 * [Stacks Project, Tag 07D3](https://stacks.math.columbia.edu/tag/07D3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 open CochainComplex.DerivedTensor CochainComplex.DerivedExtensionScalars
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -150,7 +151,7 @@ theorem isInvertible_relativeDualizingUnit_of_isLocalCompleteIntersection
     {f : A →+* B} (p : PolynomialPresentation f)
     (hlci : RingHom.IsLocalCompleteIntersection f) :
     letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory B).choose
-    MonoidalCategory.IsInvertible (relativeDualizingUnit p) := by
+    CategoryTheory.MonoidalCategory.IsInvertible (relativeDualizingUnit p) := by
   let := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory B).choose
   exact isInvertible_of_iso (relativeDualizingUnitIso p)
     (p.isInvertible_upperShriekFunctor_obj_unit_of_isLocalCompleteIntersection hlci)
@@ -177,7 +178,7 @@ omit [IsNoetherianRing A] [IsNoetherianRing B] in
 of [Stacks, Tag 06Y6] is invertible on every complex, not only on the K-flat ones: tensoring with
 a K-flat complex preserves quasi-isomorphisms by [Stacks, Tag 06Y0], so the functor being derived
 already inverts the weak equivalences. -/
-theorem isIso_alphaG (f : A →+* B) (N : CochainComplex (ModuleCat.{u} B) ℤ) (hN : N.KFlat) :
+theorem isIso_alphaG (f : A →+* B) (N : CochainComplex (ModuleCat.{u} B) ℤ) (hN : (Stacks.CochainComplex.KFlat N)) :
     IsIso (canonicalDerivedTensorChangeOfRings.{u, u, u} f N).alphaG := by
   refine Functor.isIso_of_isLeftDerivedFunctor_of_inverts _ _
     (W := HomologicalComplex.quasiIso (ModuleCat.{u} B) (ComplexShape.up ℤ)) ?_
@@ -194,8 +195,8 @@ the class of `N`.
 The bundle's counit is invertible at `X` by `Dualizing.isIso_alphaG`, and the canonical derived
 tensor product of [Stacks, Tag 0BYI] is computed by the ordinary total tensor product at a pair
 of K-flat complexes. -/
-def tensorFactorObjIso (f : A →+* B) (N : CochainComplex (ModuleCat.{u} B) ℤ) (hN : N.KFlat)
-    (X : CochainComplex (ModuleCat.{u} B) ℤ) (hX : X.KFlat) :
+def tensorFactorObjIso (f : A →+* B) (N : CochainComplex (ModuleCat.{u} B) ℤ) (hN : (Stacks.CochainComplex.KFlat N))
+    (X : CochainComplex (ModuleCat.{u} B) ℤ) (hX : (Stacks.CochainComplex.KFlat X)) :
     letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory B).choose
     (canonicalDerivedTensorChangeOfRings.{u, u, u} f N).G.obj (DerivedCategory.Q.obj X) ≅
       DerivedCategory.Q.obj X ⊗ DerivedCategory.Q.obj N := by
@@ -214,7 +215,7 @@ omit [IsNoetherianRing B] in
 resolutions of [Stacks, Tag 06Y4]. -/
 theorem exists_kFlat_rep (X : DerivedCategory (ModuleCat.{u} B)) :
     ∃ N : CochainComplex (ModuleCat.{u} B) ℤ,
-      N.KFlat ∧ Nonempty (DerivedCategory.Q.obj N ≅ X) := by
+      (Stacks.CochainComplex.KFlat N) ∧ Nonempty (DerivedCategory.Q.obj N ≅ X) := by
   obtain ⟨N, a, hN, -, ha, -⟩ :=
     CochainComplex.KFlat.exists_kFlat_resolution.{u, u}
       (DerivedCategory.Q.objPreimage X)
@@ -226,7 +227,7 @@ omit [IsNoetherianRing A] [IsNoetherianRing B] in
 a K-flat complex.  Naturality is lost, and is not needed: Tag 0E4D asks for the identification at
 one object. -/
 theorem nonempty_tensorFactorObjIso (f : A →+* B)
-    (N : CochainComplex (ModuleCat.{u} B) ℤ) (hN : N.KFlat)
+    (N : CochainComplex (ModuleCat.{u} B) ℤ) (hN : (Stacks.CochainComplex.KFlat N))
     (X : DerivedCategory (ModuleCat.{u} B)) :
     letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory B).choose
     Nonempty ((canonicalDerivedTensorChangeOfRings.{u, u, u} f N).G.obj X ≅
@@ -382,3 +383,4 @@ end
 end Dualizing
 
 end
+end Stacks

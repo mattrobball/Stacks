@@ -29,6 +29,7 @@ a sequential colimit of rings is the quotient of the disjoint union of its stage
 * [Stacks Project, Tag 097S](https://stacks.math.columbia.edu/tag/097S)
 -/
 
+namespace Stacks
 open Cardinal CategoryTheory CategoryTheory.Limits
 
 @[expose] public section
@@ -145,3 +146,4 @@ theorem mk_iteratedSplittingColimit_le (A : CommRingCat.{u})
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

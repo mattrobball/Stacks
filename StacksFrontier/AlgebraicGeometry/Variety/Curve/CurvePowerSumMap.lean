@@ -176,7 +176,7 @@ section Group
 /-- Pulling back the class of `ψ^* L` along `φ` gives the class of `(φ ≫ ψ)^* L`. -/
 theorem schemePullbackClass_pullbackPicardClass {X Y Z : Scheme.{u}} (φ : X ⟶ Y) (ψ : Y ⟶ Z)
     (L : SheafOfModules.{u} (structureSheafRing Z.toRingedSpace))
-    (hL : Stacks.SheafOfModules.IsInvertible Z.presheaf Z.ringCatIsSheaf L) :
+    (hL : Stacks.SheafOfModules.IsInvertible Z.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Z) L) :
     Stacks.Picard.schemePullbackClass φ (Stacks.SheafOfModules.pullbackPicardClass ψ L hL) =
       Stacks.SheafOfModules.pullbackPicardClass (φ ≫ ψ) L hL := by
   have := hL
@@ -196,7 +196,7 @@ theorem schemePullbackClass_sub {X Y : Scheme.{u}} (h : X ⟶ Y) (a b : Stacks.P
       Stacks.Picard.schemePullbackClass h a - Stacks.Picard.schemePullbackClass h b :=
   map_sub (Stacks.Picard.schemePullbackClassHom h) a b
 
-variable {k : Type u} [Field k] [IsAlgClosed k] (C : Over (Spec (.of k))) [IsVariety k C.hom]
+variable {k : Type u} [Field k] [IsAlgClosed k] (C : Over (Spec (.of k))) [AlgebraicGeometry.IsVariety k C.hom]
   [IsProper C.hom] [SmoothOfRelativeDimension 1 C.hom] (hC : topologicalKrullDim C.left = 1)
   (c₀ : power C 0 ⟶ C) (J : Over (Spec (.of k))) [GrpObj J] [IsCommMonObj J] (aj : C ⟶ J)
 
@@ -220,12 +220,12 @@ omit [IsAlgClosed k] in
 def sumMap (m : ℕ) (w : Fin m → ℤ) : power C m ⟶ J :=
   Additive.toMul (∑ i, w i • Additive.ofMul (coord C m i ≫ aj))
 
-omit [IsAlgClosed k] [IsVariety k C.hom] [IsProper C.hom] [SmoothOfRelativeDimension 1 C.hom] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsVariety k C.hom] [IsProper C.hom] [SmoothOfRelativeDimension 1 C.hom] in
 /-- `σ_w` as a sum in `Additive (C^m ⟶ J)`. -/
 theorem ofMul_sumMap (m : ℕ) (w : Fin m → ℤ) :
     Additive.ofMul (sumMap C J aj m w) = ∑ i, w i • Additive.ofMul (coord C m i ≫ aj) := rfl
 
-omit [IsAlgClosed k] [IsVariety k C.hom] [IsProper C.hom] [SmoothOfRelativeDimension 1 C.hom] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsVariety k C.hom] [IsProper C.hom] [SmoothOfRelativeDimension 1 C.hom] in
 /-- `h ≫ σ_w = ∑ᵢ wᵢ (h ≫ pᵢ ≫ aj)` in `Additive (C^n ⟶ J)`. -/
 theorem ofMul_comp_sumMap {n m : ℕ} (h : power C n ⟶ power C m) (w : Fin m → ℤ) :
     Additive.ofMul (h ≫ sumMap C J aj m w) =
@@ -234,7 +234,7 @@ theorem ofMul_comp_sumMap {n m : ℕ} (h : power C n ⟶ power C m) (w : Fin m �
   simp only [map_zsmul, precompHom_apply, toMul_ofMul] at this
   exact this
 
-omit [IsAlgClosed k] [IsVariety k C.hom] [IsProper C.hom] [SmoothOfRelativeDimension 1 C.hom] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsVariety k C.hom] [IsProper C.hom] [SmoothOfRelativeDimension 1 C.hom] in
 variable {C c₀ J aj} in
 /-- **Inserting the base point drops a weight**: `σ_w ∘ ι_i = σ_{w ∘ succAbove i}` when
 `aj(c₀) = 0`. -/
@@ -252,7 +252,7 @@ theorem insertPoint_comp_sumMap (haj : c₀ ≫ aj = 1) (m : ℕ) (i : Fin (m + 
 def mergedWeights {n : ℕ} (σ : Equiv.Perm (Fin (n + 2))) (w : Fin (n + 2) → ℤ) : Fin (n + 1) → ℤ :=
   Fin.cons (w (σ 0) + w (σ 1)) (fun s => w (σ s.succ.succ))
 
-omit [IsAlgClosed k] [IsVariety k C.hom] [IsProper C.hom] [SmoothOfRelativeDimension 1 C.hom] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsVariety k C.hom] [IsProper C.hom] [SmoothOfRelativeDimension 1 C.hom] in
 /-- **Merging two coordinates adds their weights.** -/
 theorem mergeMap_comp_sumMap (n : ℕ) (σ : Equiv.Perm (Fin (n + 2))) (w : Fin (n + 2) → ℤ) :
     mergeMap C n σ ≫ sumMap C J aj (n + 2) w = sumMap C J aj (n + 1) (mergedWeights σ w) := by
@@ -272,13 +272,13 @@ theorem mergeMap_comp_sumMap (n : ℕ) (σ : Equiv.Perm (Fin (n + 2))) (w : Fin 
 
 /-- The class `Q(f) = [f^* N]` of a morphism into `J`, on the group of morphisms. -/
 abbrev classQ (N : SheafOfModules.{u} (structureSheafRing J.left.toRingedSpace))
-    (hN : Stacks.SheafOfModules.IsInvertible J.left.presheaf J.left.ringCatIsSheaf N)
+    (hN : Stacks.SheafOfModules.IsInvertible J.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf J.left) N)
     {T : Over (Spec (.of k))} (x : Additive (T ⟶ J)) :
-    Stacks.SheafOfModules.PicardGroup T.left.presheaf T.left.ringCatIsSheaf :=
+    Stacks.SheafOfModules.PicardGroup T.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf T.left) :=
   Stacks.SheafOfModules.pullbackPicardClass (Additive.toMul x).left N hN
 
 variable (N : SheafOfModules.{u} (structureSheafRing J.left.toRingedSpace))
-  (hN : Stacks.SheafOfModules.IsInvertible J.left.presheaf J.left.ringCatIsSheaf N)
+  (hN : Stacks.SheafOfModules.IsInvertible J.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf J.left) N)
 
 omit [IsAlgClosed k] in
 /-- Pulling back `Q(x)` along `h` gives `Q(h ≫ x)`. -/
@@ -313,7 +313,7 @@ theorem classQ_cube {T : Over (Spec (.of k))} (x y z : Additive (T ⟶ J)) :
 
 /-- The symmetrization `X(f) = Q(f) + Q(-f)`. -/
 abbrev classX {T : Over (Spec (.of k))} (x : Additive (T ⟶ J)) :
-    Stacks.SheafOfModules.PicardGroup T.left.presheaf T.left.ringCatIsSheaf :=
+    Stacks.SheafOfModules.PicardGroup T.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf T.left) :=
   classQ J N hN x + classQ J N hN (-x)
 
 omit [IsAlgClosed k] [AlgebraicGeometry.IsAbelianVariety k J] in
@@ -353,7 +353,7 @@ abbrev graphCorrespondence (c : ℤ) : PowerPic C 2 :=
     Stacks.Picard.schemePullbackClass (reindex C (fun _ : Fin 1 => (1 : Fin 2))).left
       (pointClass C c₀) - diagClass C)
 
-omit [IsAlgClosed k] [IsVariety k C.hom] [IsProper C.hom] [SmoothOfRelativeDimension 1 C.hom] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsVariety k C.hom] [IsProper C.hom] [SmoothOfRelativeDimension 1 C.hom] in
 /-- **The expansion of `X(σ_w)`** on `C^m` into classes pulled back from `C^1` along the
 coordinates and from `C^2` along pairs of coordinates. -/
 theorem classX_sumMap_eq (m : ℕ) (w : Fin m → ℤ) :
@@ -432,14 +432,14 @@ theorem pairPerm_zero {n : ℕ} {j l : Fin (n + 2)} (h : l ≠ j) : pairPerm j l
 theorem pairPerm_one {n : ℕ} (j l : Fin (n + 2)) : pairPerm j l 1 = l := by
   simp only [pairPerm, Equiv.trans_apply, Equiv.swap_apply_left, Equiv.swap_apply_self]
 
-omit [IsAlgClosed k] [IsVariety k C.hom] [IsProper C.hom] [SmoothOfRelativeDimension 1 C.hom] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsVariety k C.hom] [IsProper C.hom] [SmoothOfRelativeDimension 1 C.hom] in
 /-- Reindexing along `(pairPerm j l 0, pairPerm j l 1)` is reindexing along `(j, l)`. -/
 theorem reindex_pair_pairPerm {n : ℕ} {j l : Fin (n + 2)} (h : l ≠ j) :
     reindex C ![pairPerm j l 0, pairPerm j l 1] = reindex C ![j, l] := by
   rw [pairPerm_zero h, pairPerm_one]
 
 variable (Y : ∀ T : Over (Spec (.of k)), Additive (T ⟶ J) →
-    Stacks.SheafOfModules.PicardGroup T.left.presheaf T.left.ringCatIsSheaf)
+    Stacks.SheafOfModules.PicardGroup T.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf T.left))
   (hYnat : ∀ (T T' : Over (Spec (.of k))) (h : T' ⟶ T) (x : Additive (T ⟶ J)),
     Stacks.Picard.schemePullbackClass h.left (Y T x) = Y T' (precompHom J h x))
 
@@ -448,7 +448,7 @@ abbrev sumMapTuple (m : ℕ) (w : Fin (m + 1) → ℤ) : Fin (m + 1) → PowerPi
   seqClass (classX J N hN (Additive.ofMul (sumMap C J aj (m + 1) w)))
     (Y (power C (m + 1)) (Additive.ofMul (sumMap C J aj (m + 1) w))) m
 
-omit [IsAlgClosed k] [IsVariety k C.hom] [IsProper C.hom] [SmoothOfRelativeDimension 1 C.hom]
+omit [IsAlgClosed k] [AlgebraicGeometry.IsVariety k C.hom] [IsProper C.hom] [SmoothOfRelativeDimension 1 C.hom]
   [AlgebraicGeometry.IsAbelianVariety k J] in
 include hYnat in
 /-- Pulling the tuple `(X(σ_w), …, X(σ_w), Y(σ_w))` back along `h` with `h ≫ σ_w = σ_{w'}` gives

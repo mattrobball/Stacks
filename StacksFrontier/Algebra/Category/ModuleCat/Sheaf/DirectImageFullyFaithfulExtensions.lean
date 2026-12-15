@@ -37,17 +37,20 @@ right adjoint is given by the direct image of sheaves of modules along the morph
   fully faithful right adjoint, the unit of any left adjoint of it is an isomorphism.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe m r w vC vD uC uD v u
 
 namespace Stacks.SheafOfModules.RestrictScalars
+open scoped _root_.Stacks.SheafOfModules _root_.Stacks.SheafOfModules.RestrictScalars
 
 end Stacks.SheafOfModules.RestrictScalars
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type uC} [Category.{vC} C] {D : Type uD} [Category.{vD} D]
   (f : C ⥤ D) [f.Full] [f.Faithful] (R : Dᵒᵖ ⥤ RingCat.{r})
@@ -57,6 +60,7 @@ variable (N : PresheafOfModules.{max uC vD w} (f.op ⋙ R))
 end PresheafOfModules
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section Hinge
 
@@ -70,9 +74,9 @@ of sheaves of modules along a structure morphism `φ` admits a fully faithful ri
 the unit `id ⟶ g^*L` of any left adjoint `L` of that restriction is an isomorphism. The module
 universe `m` is arbitrary. -/
 theorem isIso_unit_of_fullyFaithful_rightAdjoint
-    {G : SheafOfModules.{m} S ⥤ SheafOfModules.{m} O} (adj₂ : pushforward.{m} φ ⊣ G)
+    {G : SheafOfModules.{m} S ⥤ SheafOfModules.{m} O} (adj₂ : _root_.SheafOfModules.pushforward.{m} φ ⊣ G)
     [G.Full] [G.Faithful]
-    {P : SheafOfModules.{m} S ⥤ SheafOfModules.{m} O} (adj : P ⊣ pushforward.{m} φ) :
+    {P : SheafOfModules.{m} S ⥤ SheafOfModules.{m} O} (adj : P ⊣ _root_.SheafOfModules.pushforward.{m} φ) :
     IsIso adj.unit :=
   (Adjunction.Triple.isIso_unit_iff_isIso_counit ⟨adj, adj₂⟩).2
     (Adjunction.counit_isIso_of_R_fully_faithful adj₂)
@@ -130,7 +134,7 @@ def toposHom : MorphismOfTopoi (Sheaf J (Type r)) (Sheaf K (Type r)) where
   pushforward := f.sheafPushforwardCocontinuous (Type r) J K
   adj := f.sheafAdjunctionCocontinuous (Type r) J K
   preservesFiniteLimits :=
-    Functor.preservesFiniteLimits_sheafPushforwardContinuous J K f (Type r)
+    CategoryTheory.Functor.preservesFiniteLimits_sheafPushforwardContinuous J K f (Type r)
 
 omit [J.HasSheafCompose (CategoryTheory.forget RingCat.{r})]
   [K.HasSheafCompose (CategoryTheory.forget RingCat.{r})]
@@ -139,7 +143,7 @@ omit [J.HasSheafCompose (CategoryTheory.forget RingCat.{r})]
 /-- **Stacks 00XT for the morphism of topoi of `f`.** The counit `g^{-1}g_* ⟶ id` is an
 isomorphism because `f` is continuous, cocontinuous and fully faithful. -/
 instance isIso_toposHom_adj_counit : IsIso (toposHom.{r} f J K).adj.counit :=
-  Functor.isIso_sheafAdjunctionCocontinuous_counit f (Type r) J K
+  CategoryTheory.Functor.isIso_sheafAdjunctionCocontinuous_counit f (Type r) J K
 
 /-- **The Stacks 03D3 direct image of sheaves of modules along the morphism of topoi of `f` is
 fully faithful**, the counit `g^{-1}g_* ⟶ id` on sheaves of sets being an isomorphism. -/
@@ -165,8 +169,8 @@ spelled with `Iso.hom` and `Iso.inv` rather than with `CategoryTheory.inv`. -/
 def restrictScalarsRestrictionRingEquivalence :
     SheafOfModules.{r} (pullbackRingSheaf J (f.sheafPushforwardContinuous (Type r) J K) O) ≌
       SheafOfModules.{r} ((f.sheafPushforwardContinuous RingCat.{r} J K).obj O) :=
-  CategoryTheory.Equivalence.mk (restrictScalars.{r} (restrictionRingIso J K f O).inv)
-    (restrictScalars.{r} (restrictionRingIso J K f O).hom)
+  CategoryTheory.Equivalence.mk (_root_.SheafOfModules.restrictScalars.{r} (restrictionRingIso J K f O).inv)
+    (_root_.SheafOfModules.restrictScalars.{r} (restrictionRingIso J K f O).hom)
     (Stacks.SheafOfModules.RestrictScalars.compIso.{r} (restrictionRingIso J K f O).inv
       (restrictionRingIso J K f O).hom (restrictionRingIso J K f O).hom_inv_id).symm
     (Stacks.SheafOfModules.RestrictScalars.compIso.{r} (restrictionRingIso J K f O).hom
@@ -184,7 +188,7 @@ inverse image of modules: along the inverse of `φ`, and along
 `Stacks.Sheaves.ToposPullback.restrictionRingIso`, which compares the inverse image of the sheaf
 of rings with its restriction. Both are equivalences, so this is fully faithful. -/
 noncomputable abbrev toposDirectImage : SheafOfModules.{r} S ⥤ SheafOfModules.{r} O :=
-  (restrictScalars.{r} (inv φ) ⋙ restrictScalars.{r} (restrictionRingIso J K f O).hom) ⋙
+  (_root_.SheafOfModules.restrictScalars.{r} (inv φ) ⋙ _root_.SheafOfModules.restrictScalars.{r} (restrictionRingIso J K f O).hom) ⋙
     directImageModules (toposHom.{r} f J K) O
 
 /-- The Stacks 03D2 inverse image of sheaves of modules along the morphism of topoi of `f`,
@@ -197,16 +201,16 @@ two restrictions of scalars along `Stacks.Sheaves.ToposPullback.restrictionRingI
 along `φ` is true on the nose. -/
 def inverseImageModulesCompIso :
     inverseImageModules (toposHom.{r} f J K) O ⋙
-        (restrictScalars.{r} (restrictionRingIso J K f O).inv ⋙ restrictScalars.{r} φ) ≅
-      pushforward.{r} φ :=
+        (_root_.SheafOfModules.restrictScalars.{r} (restrictionRingIso J K f O).inv ⋙ _root_.SheafOfModules.restrictScalars.{r} φ) ≅
+      _root_.SheafOfModules.pushforward.{r} φ :=
   Functor.isoWhiskerRight
     (Functor.isoWhiskerRight (restrictionModuleIso J K f O)
-        (restrictScalars.{r} (restrictionRingIso J K f O).inv) ≪≫
+        (_root_.SheafOfModules.restrictScalars.{r} (restrictionRingIso J K f O).inv) ≪≫
       Functor.isoWhiskerLeft (restrictionModules J K f O)
         (Stacks.SheafOfModules.RestrictScalars.compIso.{r} (restrictionRingIso J K f O).hom
           (restrictionRingIso J K f O).inv (restrictionRingIso J K f O).inv_hom_id) ≪≫
       (restrictionModules J K f O).rightUnitor)
-    (restrictScalars.{r} φ)
+    (_root_.SheafOfModules.restrictScalars.{r} φ)
 
 /-- **Restriction of sheaves of modules along an invertible `φ` has a right adjoint at a module
 universe equal to the universe of the sheaves of rings**, with no condition relating that
@@ -216,7 +220,7 @@ This is the Stacks 03D3 adjunction `g^{-1} ⊣ g_*` of the morphism of topoi of 
 modules, transported along `SheafOfModules.inverseImageModulesCompIso`; the two restrictions of
 scalars it is transported across are equivalences. -/
 def pushforwardToposDirectImageAdjunction :
-    pushforward.{r} φ ⊣ toposDirectImage.{r} f J K O φ :=
+    _root_.SheafOfModules.pushforward.{r} φ ⊣ toposDirectImage.{r} f J K O φ :=
   Adjunction.ofNatIsoLeft
     ((inverseImageAdjDirectImageModules (toposHom.{r} f J K) O).comp
       ((restrictScalarsRestrictionRingEquivalence.{r} f J K O).toAdjunction.comp
@@ -227,15 +231,15 @@ def pushforwardToposDirectImageAdjunction :
 direct image, which is fully faithful because `f` is fully faithful, composed with two
 restrictions of scalars along isomorphisms, which are equivalences. -/
 def fullyFaithfulToposDirectImage : (toposDirectImage.{r} f J K O φ).FullyFaithful :=
-  have : (restrictScalars.{r} (inv φ)).IsEquivalence :=
+  have : (_root_.SheafOfModules.restrictScalars.{r} (inv φ)).IsEquivalence :=
     (Stacks.SheafOfModules.RestrictScalars.equivalence.{r} φ).isEquivalence_inverse
-  have : (restrictScalars.{r} (restrictionRingIso J K f O).hom).IsEquivalence :=
+  have : (_root_.SheafOfModules.restrictScalars.{r} (restrictionRingIso J K f O).hom).IsEquivalence :=
     (restrictScalarsRestrictionRingEquivalence.{r} f J K O).isEquivalence_inverse
   Functor.FullyFaithful.comp
     (Functor.FullyFaithful.comp
-      (Functor.FullyFaithful.ofFullyFaithful (restrictScalars.{r} (inv φ)))
+      (Functor.FullyFaithful.ofFullyFaithful (_root_.SheafOfModules.restrictScalars.{r} (inv φ)))
       (Functor.FullyFaithful.ofFullyFaithful
-        (restrictScalars.{r} (restrictionRingIso J K f O).hom)))
+        (_root_.SheafOfModules.restrictScalars.{r} (restrictionRingIso J K f O).hom)))
     (fullyFaithfulToposDirectImageModules.{r} f J K O)
 
 /-- `SheafOfModules.toposDirectImage` is full. -/
@@ -251,3 +255,4 @@ end ToposDirectImage
 end SheafOfModules
 
 end
+end Stacks

@@ -289,7 +289,7 @@ private theorem existsUnique_descent_of_isAdequate
 /-- The global functions of a flat surjective morphism of affine objects of the site form a
 faithfully flat ring map. -/
 theorem faithfullyFlat_appTop_of_bigSite_map
-    {τ : CoveringTopology} {S : Scheme.{u}}
+    {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
     (B : BigSite τ S)
     {X Y : B.category} (f : X ⟶ Y)
     (hX : IsAffine ((B.toOver.obj X).left))
@@ -310,34 +310,34 @@ private theorem eq_isoSpec_specMap_isoSpec {X Y : Scheme.{u}} [IsAffine X] [IsAf
 /-- The spectrum of the global functions of an affine object of the site again lies below the
 cutoff. -/
 private theorem schemeSizeBelow_spec_appTop
-    {τ : CoveringTopology} {S : Scheme.{u}}
+    {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
     (B : BigSite τ S) {X : B.category}
     (hX : IsAffine ((B.toOver.obj X).left)) :
-    schemeSizeBelow B.cutoff
+    AlgebraicGeometry.schemeSizeBelow B.cutoff
       (Spec (CommRingCat.of (Γ((B.toOver.obj X).left, ⊤)))) :=
-  ObjectProperty.prop_of_iso (schemeSizeBelow B.cutoff)
+  ObjectProperty.prop_of_iso (AlgebraicGeometry.schemeSizeBelow B.cutoff)
     (B.toOver.obj X).left.isoSpec X.left.property
 
 /-- The singleton sheaf condition for the morphism of spectra attached to a faithfully flat
 algebra of the site. -/
 private theorem isSheafFor_singleton_affineSpecOver
-    {τ : CoveringTopology} {S : Scheme.{u}}
+    {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
     (B : BigSite τ S) (F : SheafOfModules.{max u m} B.structureSheaf)
     (hF : Stacks.Adequate.IsAdequate B F)
     (R : CommRingCat.{u}) (g : Spec R ⟶ S)
-    (hR : schemeSizeBelow B.cutoff (Spec R))
-    (Y : AdequateFunctor.AlgebrasInSite R (schemeSizeBelow B.cutoff))
+    (hR : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec R))
+    (Y : AdequateFunctor.AlgebrasInSite R (AlgebraicGeometry.schemeSizeBelow B.cutoff))
     [Module.FaithfullyFlat R Y.obj] :
     Presieve.IsSheafFor (F.val.presheaf ⋙ forget AddCommGrpCat.{max u m})
       (.singleton ((affineSpecOver B R g).map
-        (baseAlgebraHom (schemeSizeBelow B.cutoff) hR Y).op)) := by
-  let P := schemeSizeBelow B.cutoff
+        (baseAlgebraHom (AlgebraicGeometry.schemeSizeBelow B.cutoff) hR Y).op)) := by
+  let P := AlgebraicGeometry.schemeSizeBelow B.cutoff
   let G := affineSpecOver B R g
   let F' := affineSectionFunctor B F R g
   have hF' := isAdequate_affineSectionFunctor.{u, m} B F hF R g hR
   have hYY : P (Spec (CommRingCat.of (Y.obj ⊗[R] Y.obj))) :=
     ObjectProperty.prop_of_iso P (pullbackSpecIso R Y.obj Y.obj)
-      (Scheme.size_pullback_lt _ _ Y.property Y.property)
+      (AlgebraicGeometry.Scheme.size_pullback_lt _ _ Y.property Y.property)
   let Z : AdequateFunctor.AlgebrasInSite R P := ⟨CommAlgCat.of R (Y.obj ⊗[R] Y.obj), hYY⟩
   let i₁ : Y ⟶ Z := ObjectProperty.homMk (CommAlgCat.ofHom Algebra.TensorProduct.includeLeft)
   let i₂ : Y ⟶ Z := ObjectProperty.homMk (CommAlgCat.ofHom Algebra.TensorProduct.includeRight)
@@ -378,7 +378,7 @@ Writing `R = Γ(Y, 𝒪)` and `T = Γ(X, 𝒪)`, the morphism `f` is the spectru
 ring map `R → T`, and the conclusion is faithfully flat descent of a module along it, read through
 the affine-section functor of `F` by [Stacks, Tag 06VI] and [Stacks, Tag 06UW]. -/
 public theorem isSheafFor_singleton_of_isAdequate
-    {τ : CoveringTopology} {S : Scheme.{u}}
+    {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
     (B : BigSite τ S) (F : SheafOfModules.{max u m} B.structureSheaf)
     (hF : Stacks.Adequate.IsAdequate B F)
     {X Y : B.category} (f : X ⟶ Y)
@@ -394,7 +394,7 @@ public theorem isSheafFor_singleton_of_isAdequate
   let : Algebra R T := φ.toAlgebra
   let : Algebra R R := Algebra.id R
   let : Module.FaithfullyFlat R T := faithfullyFlat_appTop_of_bigSite_map B f hX hY
-  let P := schemeSizeBelow B.cutoff
+  let P := AlgebraicGeometry.schemeSizeBelow B.cutoff
   let g : Spec (CommRingCat.of R) ⟶ S :=
     (B.toOver.obj Y).left.isoSpec.inv ≫ (B.toOver.obj Y).hom
   let yAlg : AdequateFunctor.AlgebrasInSite R P :=

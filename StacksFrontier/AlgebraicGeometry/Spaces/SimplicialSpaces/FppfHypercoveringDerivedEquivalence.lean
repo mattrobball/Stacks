@@ -52,22 +52,24 @@ functor of the exact functor `a⁻¹`, that is `a⁻¹` applied degreewise, and 
 * [Stacks Project, Section 0DE7](https://stacks.math.columbia.edu/tag/0DE7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open SimplicialSiteSituation.Augmentation
+open _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation
 
 attribute [local instance] additive_totalInverseImageAb_etaleAugmentation
   preservesFiniteLimits_totalInverseImageAb_etaleAugmentation
   preservesFiniteColimits_totalInverseImageAb_etaleAugmentation
   additive_abelianTotalPushforward_etaleAugmentation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : SimplicialObject.Augmented (AlgebraicSpaces B S hS)}
   [HasDerivedCategory (Sheaf (SpacesEtale.topology B S hS A.right) AddCommGrpCat.{u + 1})]
   [HasDerivedCategory (Sheaf (etaleSituation A).totalTopology AddCommGrpCat.{u + 1})]
@@ -120,3 +122,4 @@ theorem derivedPlusEquivalenceOfIsFppfHypercovering_inverse (hA : IsFppfHypercov
 end AlgebraicGeometry.Space
 
 end
+end Stacks

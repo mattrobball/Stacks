@@ -96,24 +96,26 @@ Neither needs a bound against the cofinality of the cutoff.
 * [Stacks Project, Tag 04T7](https://stacks.math.columbia.edu/tag/04T7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An algebraic space affine over an affine scheme of the site is an affine algebraic
 space.** -/
 theorem isAffineSpace_of_isAffineHom_yoneda {H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hH : IsAlgebraicSpace B S hS H) {T : BigFppfOver B S hS}
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (π : H ⟶ yoneda.obj T)
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (π : H ⟶ yoneda.obj T)
     (hπ : IsAffineHom B S hS π) : IsAffineSpace B S hS H := by
   obtain ⟨W, e, P, -, hP⟩ := exists_representing_over_of_isAffineHom B S hS hH π hπ
-  exact ⟨W, isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map P), ⟨e⟩⟩
+  exact ⟨W, AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map P), ⟨e⟩⟩
 
 /-- An affine algebraic space is quasi-compact. -/
 theorem isQuasiCompactSpace_of_isAffineSpace {H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -124,7 +126,7 @@ theorem isQuasiCompactSpace_of_isAffineSpace {H : (BigFppfOver B S hS)ᵒᵖ ⥤
 
 section Limits
 
-variable {T : BigFppfOver B S hS} (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+variable {T : BigFppfOver B S hS} (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
   {I : Type u} [Category.{u} I] [IsCofiltered I]
   (R : I ⥤ ((SchemesOver ((schemeSpaceFunctor B S hS).obj T))ᵒᵖ ⥤ Type (u + 1)))
   (h : ∀ i, IsAffineAlgebraicSpaceOver ((schemeSpaceFunctor B S hS).obj T) (R.obj i))
@@ -150,12 +152,12 @@ include hT in
 algebraic space affine over `T`, is an algebraic space affine over `T`, provided the
 representing system satisfies the chapter's convention (Stacks 07SD).** -/
 theorem isAffineAlgebraicSpaceOver_of_isLimit_of_siteContainsBaseChangeLimits
-    (_hZ : B.Contains (⊤_ Scheme.{u}))
+    (_hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hconv : SiteContainsBaseChangeLimits B S hS (predicateSystem B S hS R h))
     (c : Cone R) (hc : IsLimit c) :
     IsAffineAlgebraicSpaceOver ((schemeSpaceFunctor B S hS).obj T) c.pt := by
   obtain ⟨i₀⟩ := IsCofiltered.nonempty (C := I)
-  have : IsConnected I := IsCofiltered.isConnected I
+  have : CategoryTheory.IsConnected I := IsCofiltered.isConnected I
   have hAff := fun {i j : I} (φ : i ⟶ j) => isAffineHom_predicateSystem_map B S hS R h φ
   have hlim := isAlgebraicSpace_limit_of_siteContainsBaseChangeLimits B S hS
     (predicateSystem B S hS R h) hconv (isAlgebraicSpace_predicateSystem B S hS R h) hAff
@@ -285,7 +287,7 @@ end Cases
 
 section Bounded
 
-variable {T : BigFppfOver B S hS} (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+variable {T : BigFppfOver B S hS} (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
   {I : Type u} [Category.{u} I] [IsCofiltered I]
   (R : I ⥤ ((SchemesOver ((schemeSpaceFunctor B S hS).obj T))ᵒᵖ ⥤ Type (u + 1)))
 
@@ -296,7 +298,7 @@ are smaller than the cutoff of the site, is an algebraic space affine over `T`.*
 changes of the representing system along affine points are of finite type over affine schemes,
 hence bounded (Stacks 04T7), so the representing system satisfies the convention. -/
 theorem isAffineAlgebraicSpaceOver_of_isLimit_of_isAffineFinitePresentation
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hfp : ∀ i, IsAffineFinitePresentationAlgebraicSpaceOver ((schemeSpaceFunctor B S hS).obj T)
       (R.obj i))
     (hOver : ∀ i : I, #(Over i) < B.cutoff) (c : Cone R) (hc : IsLimit c) :
@@ -305,7 +307,7 @@ theorem isAffineAlgebraicSpaceOver_of_isLimit_of_isAffineFinitePresentation
   let D := predicateSystem B S hS R h
   have hD := isAlgebraicSpace_predicateSystem B S hS R h
   have hft : ∀ {i j : I} (φ : i ⟶ j), (MorphismProperty.inverseImage
-      (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (D.map φ) := by
     intro i j φ
     obtain ⟨hrep, -⟩ := ((isAffineHom_tfae_of_isAlgebraicSpace B S hS (D.map φ) (hD i)
@@ -332,3 +334,4 @@ end Bounded
 end AlgebraicGeometry.Space
 
 end
+end Stacks

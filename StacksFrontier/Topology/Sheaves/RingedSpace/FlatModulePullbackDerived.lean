@@ -87,7 +87,7 @@ there is no canonical choice; the general derived-functor statement
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe w₁ w₂ v₁ v₂ u₁ u₂ u
 
@@ -109,7 +109,7 @@ compatible with `F.mapHomotopyCategory`, so a quasi-isomorphism of bounded-below
 sent to an isomorphism in the derived category, and `DerivedCategory.Plus.ι` reflects
 isomorphisms. -/
 @[sga "4 XVIII 3.1.4.8" "special case"]
-theorem isIso_rightDerivedFunctorPlusUnit_of_exact :
+theorem _root_.Stacks.CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_of_exact :
     IsIso F.rightDerivedFunctorPlusUnith := by
   apply Functor.isIso_of_isRightDerivedFunctor_of_inverts
     (W := HomotopyCategory.Plus.quasiIso A)
@@ -128,10 +128,10 @@ theorem isIso_rightDerivedFunctorPlusUnit_of_exact :
 /-- `CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_of_exact` evaluated at a single
 bounded-below complex. -/
 @[sga "4 XVIII 3.1.4.8" "special case"]
-theorem isIso_rightDerivedFunctorPlusUnit_app_of_exact (K : HomotopyCategory.Plus A) :
+theorem _root_.Stacks.CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_app_of_exact (K : HomotopyCategory.Plus A) :
     IsIso (F.rightDerivedFunctorPlusUnith.app K) :=
   (NatTrans.isIso_iff_isIso_app F.rightDerivedFunctorPlusUnith).mp
-    (isIso_rightDerivedFunctorPlusUnit_of_exact F) K
+    (Stacks.CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_of_exact F) K
 
 end CategoryTheory.Functor
 
@@ -184,36 +184,36 @@ variable {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y)
 Monomorphisms of sheaves of modules are detected on stalks, and on stalks `f^*` is the stalk at
 `f x` followed by base change along the germ map (Stacks 0098) — the first factor exact, the
 second exact by flatness. -/
-theorem preservesMonomorphisms_modulePullback_of_flat
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.preservesMonomorphisms_modulePullback_of_flat
     (hf : ∀ x : X.carrier, (f.hom.stalkMap x).hom.Flat) :
     (modulePullback f).PreservesMonomorphisms := by
   constructor
   intro M N g _
-  apply AlgebraicGeometry.SheafOfModules.mono_of_stalk_mono
+  apply Stacks.AlgebraicGeometry.SheafOfModules.mono_of_stalk_mono
   intro x
   have : PreservesFiniteLimits (Stacks.RingedSpace.stalkBaseChange f x) :=
     Stacks.RingedSpace.preservesFiniteLimits_stalkBaseChange_of_flat f x (hf x)
-  have : (AlgebraicGeometry.SheafOfModules.stalkFunctor (structureSheafRing Y)
+  have : (Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor (Stacks.structureSheafRing Y)
       (f.hom.base x)).PreservesMonomorphisms :=
-    Functor.preservesMonomorphisms_of_preservesFiniteLimits _
+    Stacks.CategoryTheory.Functor.preservesMonomorphisms_of_preservesFiniteLimits _
   have : (Stacks.RingedSpace.stalkBaseChange f x).PreservesMonomorphisms :=
-    Functor.preservesMonomorphisms_of_preservesFiniteLimits _
-  have : (modulePullback f ⋙ AlgebraicGeometry.SheafOfModules.stalkFunctor
-      (structureSheafRing X) x).PreservesMonomorphisms :=
+    Stacks.CategoryTheory.Functor.preservesMonomorphisms_of_preservesFiniteLimits _
+  have : (modulePullback f ⋙ Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor
+      (Stacks.structureSheafRing X) x).PreservesMonomorphisms :=
     Functor.PreservesMonomorphisms.of_iso
       (Stacks.RingedSpace.stalkModulePullbackFunctorIso f x).symm
   exact (modulePullback f ⋙
-    AlgebraicGeometry.SheafOfModules.stalkFunctor (structureSheafRing X) x).map_mono g
+    Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor (Stacks.structureSheafRing X) x).map_mono g
 
 /-- **Module pullback along a flat morphism of ringed spaces is left exact.** Right exactness is
 unconditional (`RingedSpaceModuleAdjunction.preservesColimits_modulePullback`), so with
 monomorphisms preserved the functor preserves homology, hence finite limits. -/
-theorem preservesFiniteLimits_modulePullback_of_flat
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.preservesFiniteLimits_modulePullback_of_flat
     (hf : ∀ x : X.carrier, (f.hom.stalkMap x).hom.Flat) :
     PreservesFiniteLimits (modulePullback f) := by
   have := preservesMonomorphisms_modulePullback_of_flat f hf
   have : PreservesColimits (modulePullback f) := preservesColimits_modulePullback f
-  have : ∀ {A B : _root_.SheafOfModules.{u} (structureSheafRing Y)} (u : A ⟶ B),
+  have : ∀ {A B : _root_.SheafOfModules.{u} (Stacks.structureSheafRing Y)} (u : A ⟶ B),
       PreservesColimit (parallelPair u 0) (modulePullback f) := fun _ => inferInstance
   have : (modulePullback f).PreservesHomology :=
     Functor.preservesHomology_of_preservesMonos_and_cokernels _
@@ -222,10 +222,10 @@ theorem preservesFiniteLimits_modulePullback_of_flat
 /-- **Pullback of sheaves of modules along a flat morphism of ringed spaces is exact.** This is
 the exactness statement of Stacks 02N7: both halves of `CategoryTheory.exactFunctor` membership,
 the colimit one free and the limit one by flatness. -/
-theorem exactFunctor_modulePullback_of_flat
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.exactFunctor_modulePullback_of_flat
     (hf : ∀ x : X.carrier, (f.hom.stalkMap x).hom.Flat) :
-    exactFunctor (SheafOfModules.{u} (structureSheafRing Y))
-      (SheafOfModules.{u} (structureSheafRing X)) (modulePullback f) :=
+    exactFunctor (SheafOfModules.{u} (Stacks.structureSheafRing Y))
+      (SheafOfModules.{u} (Stacks.structureSheafRing X)) (modulePullback f) :=
   exactFunctor_modulePullback_of_preservesFiniteLimits f
     (preservesFiniteLimits_modulePullback_of_flat f hf)
 
@@ -243,18 +243,18 @@ Stacks 02N7: for a flat morphism of ringed spaces, `f^*` is exact
 (`RingedSpaceModuleAdjunction.preservesFiniteLimits_modulePullback_of_flat`), and an exact
 functor computes its own right derived functor
 (`CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_of_exact`). -/
-theorem isIso_rightDerivedFunctorPlusUnit_modulePullback_of_flat
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.isIso_rightDerivedFunctorPlusUnit_modulePullback_of_flat
     (hf : ∀ x : X.carrier, (f.hom.stalkMap x).hom.Flat)
-    (K : HomotopyCategory.Plus (SheafOfModules.{u} (structureSheafRing Y))) :
+    (K : HomotopyCategory.Plus (SheafOfModules.{u} (Stacks.structureSheafRing Y))) :
     IsIso ((modulePullback f).rightDerivedFunctorPlusUnith.app K) :=
   have := preservesFiniteLimits_modulePullback_of_flat f hf
   have := preservesFiniteColimits_modulePullback f
-  Functor.isIso_rightDerivedFunctorPlusUnit_app_of_exact (modulePullback f) K
+  Stacks.CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_app_of_exact (modulePullback f) K
 
 /-- **Derived pullback along a flat morphism is degreewise pullback.** The canonical
 identification of `f^*` applied degreewise with its right derived functor on bounded-below
 derived categories, `asIso` of the unit. -/
-noncomputable def derivedModulePullbackIso
+noncomputable def _root_.Stacks.RingedSpaceModuleAdjunction.derivedModulePullbackIso
     (hf : ∀ x : X.carrier, (f.hom.stalkMap x).hom.Flat) :
     (modulePullback f).mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh ≅
       DerivedCategory.Plus.Qh ⋙ (modulePullback f).rightDerivedFunctorPlus :=

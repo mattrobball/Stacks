@@ -82,15 +82,17 @@ uses are in
 * [Stacks Project, Tag 08H8](https://stacks.math.columbia.edu/tag/08H8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The naturality square of the counit at a morphism of modules on the small étale site:
 `ε^*(ε_* a)` followed by the counit is the counit followed by `a`. -/
@@ -125,7 +127,7 @@ on `S`; the identification of abelian sheaves is
 abelian sheaf of a quasi-coherent `𝒪_S`-module is
 `AlgebraicGeometry.SmallEtale.isZero_rightDerived_pushforward_opensToSmallEtale`. -/
 public theorem isZero_rightDerived_pushforward_toSheaf
-    (G : SheafOfModules.{u} (structureSheaf B S hS)) (hG : G.IsQuasicoherentOnSite)
+    (G : SheafOfModules.{u} (structureSheaf B S hS)) (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G))
     (p : ℕ) (hp : 0 < p) :
     IsZero (((boundedZariskiAbelianPushforward B S hS).rightDerived p).obj
       ((SheafOfModules.toSheaf (structureSheaf B S hS)).obj G)) := by
@@ -168,7 +170,7 @@ modules and direct image of abelian sheaves agree, and a morphism of sheaves of 
 epimorphism exactly when the underlying morphism of abelian presheaves is locally surjective. -/
 public theorem epi_restrictModule_map_g
     {T : ShortComplex (SheafOfModules.{u} (structureSheaf B S hS))} (hT : T.ShortExact)
-    (h₁ : T.X₁.IsQuasicoherentOnSite) : Epi ((restrictModule B S hS).map T.g) := by
+    (h₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₁)) : Epi ((restrictModule B S hS).map T.g) := by
   have := hT.mono_f
   have := hT.epi_g
   have hab : (T.map (SheafOfModules.toSheaf (structureSheaf B S hS))).ShortExact :=
@@ -196,7 +198,7 @@ right adjoint, from which limit preservation follows, is established in the proo
 declared as an instance. -/
 public theorem shortExact_restrictModule_map
     {T : ShortComplex (SheafOfModules.{u} (structureSheaf B S hS))} (hT : T.ShortExact)
-    (h₁ : T.X₁.IsQuasicoherentOnSite) : (T.map (restrictModule B S hS)).ShortExact :=
+    (h₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₁)) : (T.map (restrictModule B S hS)).ShortExact :=
   have : (restrictModule B S hS).IsRightAdjoint :=
     (associatedModuleAdjunction B S hS).isRightAdjoint
   have := hT.mono_f
@@ -205,3 +207,4 @@ public theorem shortExact_restrictModule_map
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

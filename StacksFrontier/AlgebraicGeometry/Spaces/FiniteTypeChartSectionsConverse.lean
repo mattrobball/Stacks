@@ -68,15 +68,17 @@ readings rather than asserted as a tag of its own.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 variable {B S hS F hF}
@@ -113,7 +115,7 @@ the spanning family.  An arbitrary arrow of the sieve factors through an affine 
 combination is carried along the factoring arrow by semilinearity of restriction. -/
 theorem generates_of_span_eq_top (G : Modules.{u, u} B S hS F hF)
     (hG : IsCartesianOnAffineCharts G) {U : SmallEtale B S hS F}
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
     {k : ℕ} (s : Fin k → G.val.obj (op U))
     (hspan : Submodule.span (chartRing B S hS F hF U) (Set.range s) = ⊤) :
     PresheafOfModules.Generates (SmallEtale.topology B S hS F) G.val s := by
@@ -163,7 +165,7 @@ spanning family is a finite generating family of the sections as a module over t
 and `AlgebraicGeometry.Space.generates_of_span_eq_top` applies. -/
 theorem generates_of_module_finite_sections (G : Modules.{u, u} B S hS F hF)
     (hG : IsCartesianOnAffineCharts G) {U : SmallEtale B S hS F}
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
     (hfin : Module.Finite (chartRing B S hS F hF U) (G.val.obj (op U))) :
     ∃ (k : ℕ) (s : Fin k → G.val.obj (op U)),
       PresheafOfModules.Generates (SmallEtale.topology B S hS F) G.val s := by
@@ -188,7 +190,7 @@ one. -/
 theorem isFiniteTypeOnSite_of_coversTop_module_finite_sections (G : Modules.{u, u} B S hS F hF)
     (hG : IsCartesianOnAffineCharts G) {I : Type (u + 1)} {Y : I → SmallEtale B S hS F}
     (hcov : (SmallEtale.topology B S hS F).CoversTop Y)
-    (hYaff : ∀ j, IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (Y j)))
+    (hYaff : ∀ j, AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (Y j)))
     (hfin : ∀ j, Module.Finite (chartRing B S hS F hF (Y j)) (G.val.obj (op (Y j)))) :
     SheafOfModules.IsFiniteTypeOnSite G :=
   Stacks.SheafOfModules.isFiniteTypeOnSite_of_presheaf_isFiniteType G
@@ -205,7 +207,7 @@ categorical condition by `Stacks.SheafOfModules.hasFiniteGlobalGenerators_of_gen
 theorem isFiniteTypeOnSite_of_module_finite_sections (G : Modules.{u, u} B S hS F hF)
     (hG : IsCartesianOnAffineCharts G)
     (hfin : ∀ W : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
         Module.Finite (chartRing B S hS F hF W) (G.val.obj (op W))) :
     SheafOfModules.IsFiniteTypeOnSite G := by
   refine ⟨fun Z => ?_⟩
@@ -227,7 +229,7 @@ theorem isFiniteTypeOnSite_iff_module_finite_sections (G : Modules.{u, u} B S hS
     (hG : IsCartesianOnAffineCharts G) :
     SheafOfModules.IsFiniteTypeOnSite G ↔
       ∀ W : SmallEtale B S hS F,
-        IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
           Module.Finite (chartRing B S hS F hF W) (G.val.obj (op W)) :=
   ⟨fun hft W hW =>
     module_finite_sections_of_isCartesianOnAffineCharts_of_isFiniteTypeOnSite G hG hft W hW,
@@ -236,3 +238,4 @@ theorem isFiniteTypeOnSite_iff_module_finite_sections (G : Modules.{u, u} B S hS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

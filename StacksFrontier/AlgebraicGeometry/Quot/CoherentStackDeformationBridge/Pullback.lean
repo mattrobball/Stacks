@@ -29,19 +29,21 @@ lifts, so the pullback descends to isomorphism classes.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 6000] IsIso.epi_of_iso IsIso.mono_of_iso
 
 universe u
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
   {ξ : CoherentObject D} {T' T'₂ : SchemesOver D.Y} {h : ξ.T ⟶ T'} {h₂ : ξ.T ⟶ T'₂}
 
 /-- `X_{h₂} ≫ X_g = X_h` for `h₂ ≫ g = h`, in the spelling of the relative square. -/
@@ -171,3 +173,4 @@ theorem ThickeningLift.pullbackHom_fibre (g : T'₂ ⟶ T') (hg : h₂ ≫ g = h
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

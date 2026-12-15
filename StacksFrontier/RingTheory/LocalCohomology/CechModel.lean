@@ -107,7 +107,7 @@ Read at `M = A`, this is **item (1) of tag 099D** for a pair carrying a chosen f
 family: the complex of `A`-modules attached to the pair. -/
 @[stacks 099D "item (1) for a pair with a chosen finite generating family"]
 abbrev extendedCechComplex : CochainComplex (ModuleCat.{max u v} R) ℤ :=
-  (Cech.cechComplex f M).extend ComplexShape.embeddingUpNat
+  (Root.Cech.cechComplex f M).extend ComplexShape.embeddingUpNat
 
 /-- The extended alternating Čech complex as an object of the derived category of `R`. -/
 abbrev extendedCechObject : DerivedCategory (ModuleCat.{max u v} R) :=
@@ -116,7 +116,7 @@ abbrev extendedCechObject : DerivedCategory (ModuleCat.{max u v} R) :=
 /-! ### The terms of the complex -/
 
 /-- Above degree `r` the Čech complex has no summands. -/
-theorem subsingleton_cechTerm_of_lt {n : ℕ} (h : r < n) : Subsingleton (Cech.cechTerm f M n) := by
+theorem subsingleton_cechTerm_of_lt {n : ℕ} (h : r < n) : Subsingleton (Root.Cech.cechTerm f M n) := by
   have hempty : IsEmpty {s : Finset (Fin r) // s.card = n} := by
     refine ⟨fun s => ?_⟩
     have hs := Finset.card_le_univ s.val
@@ -134,7 +134,7 @@ theorem isZero_extendedCechComplex_X (i : ℤ) (hi : i < 0 ∨ (r : ℤ) + 1 ≤
     omega
   · obtain ⟨n, rfl⟩ : ∃ n : ℕ, i = (n : ℤ) := ⟨i.toNat, by omega⟩
     have hrn : r < n := by exact_mod_cast (by omega : (r : ℤ) < (n : ℤ))
-    refine IsZero.of_iso ?_ (HomologicalComplex.extendXIso (Cech.cechComplex f M)
+    refine IsZero.of_iso ?_ (HomologicalComplex.extendXIso (Root.Cech.cechComplex f M)
       ComplexShape.embeddingUpNat (i := n) (i' := (n : ℤ)) (by simp))
     rw [ModuleCat.isZero_iff_subsingleton]
     exact subsingleton_cechTerm_of_lt f M hrn
@@ -186,7 +186,7 @@ theorem subsingleton_hom_singleFunctor_extendedCechComplex_X
       Finset.card_pos.mp (by rw [s.property]; exact hp)
     refine subsingleton_hom_of_iso
       (((DerivedCategory.singleFunctor (ModuleCat.{max u v} R) q).mapIso
-        (HomologicalComplex.extendXIso (Cech.cechComplex f M) ComplexShape.embeddingUpNat
+        (HomologicalComplex.extendXIso (Root.Cech.cechComplex f M) ComplexShape.embeddingUpNat
           (i := p) (i' := (p : ℤ)) (by simp))).symm) ?_
     refine subsingleton_hom_singleFunctor_directSum
       (fun s : {s : Finset (Fin r) // s.card = p} => f (hne s).choose)
@@ -198,7 +198,7 @@ theorem subsingleton_hom_singleFunctor_extendedCechComplex_X
 
 /-- The degree-zero term of the Čech complex is `M` itself: the only index set of cardinality
 zero is the empty one, and localizing at the empty product inverts nothing. -/
-def cechTermZeroEquiv : Cech.cechTerm f M 0 ≃ₗ[R] M :=
+def cechTermZeroEquiv : Root.Cech.cechTerm f M 0 ≃ₗ[R] M :=
   (DirectSum.linearEquivFunOnFintype R _ _).trans
     ((LinearEquiv.piUnique (R := R)
       (fun s : ExtendedAlternatingCech.Idx r 0 => Cech.cechMod f M s.val)).trans
@@ -206,7 +206,7 @@ def cechTermZeroEquiv : Cech.cechTerm f M 0 ≃ₗ[R] M :=
 
 /-- The degree-zero term of the integer-indexed Čech complex is `M`. -/
 def extendedCechXZeroIso : (extendedCechComplex f M).X 0 ≅ ModuleCat.of R M :=
-  HomologicalComplex.extendXIso (Cech.cechComplex f M) ComplexShape.embeddingUpNat
+  HomologicalComplex.extendXIso (Root.Cech.cechComplex f M) ComplexShape.embeddingUpNat
       (i := 0) (i' := 0) (by simp) ≪≫
     (cechTermZeroEquiv f M).toModuleIso
 

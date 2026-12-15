@@ -81,7 +81,7 @@ changes of `f`, over `T` and over `T'`, and the two base changes of a morphism `
 test schemes, over `X` and over `Y`, form a commuting square. -/
 theorem bivariantBaseChangeMap_comp_bivariantPushforwardBaseChange {X Y Z T T' : Scheme.{u}}
     (f : X ⟶ Y) (g : Y ⟶ Z) (t : T ⟶ Z) (h : T' ⟶ T)
-    (h' : pullback g (h ≫ t) ⟶ pullback g t)
+    (h' : Limits.pullback g (h ≫ t) ⟶ Limits.pullback g t)
     (sq : IsPullback (pullback.snd g (h ≫ t)) h' h (pullback.snd g t))
     (hfst : h' ≫ pullback.fst g t = pullback.fst g (h ≫ t)) :
     bivariantBaseChangeMap (f ≫ g) t h ≫ bivariantPushforwardBaseChange f g t =
@@ -97,7 +97,7 @@ theorem bivariantBaseChangeMap_comp_bivariantPushforwardBaseChange {X Y Z T T' :
 /-- The square of `Stacks.Chow.bivariantBaseChangeMap_comp_bivariantPushforwardBaseChange` is
 cartesian: `T' ×_Z X` is the fibre product of `T ×_Z X` and `T' ×_Z Y` over `T ×_Z Y`. -/
 theorem isPullback_bivariantPushforwardBaseChange_baseChange {X Y Z T T' : Scheme.{u}} (f : X ⟶ Y)
-    (g : Y ⟶ Z) (t : T ⟶ Z) (h : T' ⟶ T) (h' : pullback g (h ≫ t) ⟶ pullback g t)
+    (g : Y ⟶ Z) (t : T ⟶ Z) (h : T' ⟶ T) (h' : Limits.pullback g (h ≫ t) ⟶ Limits.pullback g t)
     (sq : IsPullback (pullback.snd g (h ≫ t)) h' h (pullback.snd g t))
     (hfst : h' ≫ pullback.fst g t = pullback.fst g (h ≫ t)) :
     IsPullback (bivariantBaseChangeMap (f ≫ g) t h)
@@ -214,7 +214,7 @@ theorem bivariantProperPushforwardCap_flat_naturality
     (hRG : ProperPushforwardFlatPullbackBaseChange C) {T T' : Scheme.{u}} (t : T ⟶ Z)
     [LocallyOfFiniteType t] (h : T' ⟶ T) [LocallyOfFiniteType h] [Flat h] (r : ℕ)
     (hr : AlgebraicGeometry.RelativeDimension h r)
-    (h' : pullback g (h ≫ t) ⟶ pullback g t) [LocallyOfFiniteType h'] [Flat h']
+    (h' : Limits.pullback g (h ≫ t) ⟶ Limits.pullback g t) [LocallyOfFiniteType h'] [Flat h']
     (sq : IsPullback (pullback.snd g (h ≫ t)) h' h (pullback.snd g t))
     (hfst : h' ≫ pullback.fst g t = pullback.fst g (h ≫ t)) (k : ℤ)
     (hr' : AlgebraicGeometry.RelativeDimension h' r)
@@ -229,7 +229,7 @@ theorem bivariantProperPushforwardCap_flat_naturality
       (flatPullbackChow C (pullback.fst g (h ≫ t) ≫ sY) (pullback.fst g t ≫ sY) h'
         (by rw [← Category.assoc, hfst]) r hr' (k - p) hfac'
         (bivariantProperPushforwardCap C G sX sY sZ f g hf hg hpp p c t k α)) := by
-  set hX : pullback (f ≫ g) (h ≫ t) ⟶ pullback (f ≫ g) t :=
+  set hX : Limits.pullback (f ≫ g) (h ≫ t) ⟶ Limits.pullback (f ≫ g) t :=
     bivariantBaseChangeMap (f ≫ g) t h with hXdef
   have hXsq : IsPullback (pullback.snd (f ≫ g) (h ≫ t)) hX h (pullback.snd (f ≫ g) t) :=
     isPullback_bivariantBaseChangeMap (f ≫ g) t h
@@ -270,29 +270,29 @@ theorem bivariantProperPushforwardCap_gysin_naturality
     [LocallyOfFiniteType t] (L : T.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj T.ringCatSheaf.property L]
     (s : Γ(L, ⊤)) (k : ℤ)
-    (e : pullback g ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ t) ≅
-      (Stacks.Divisors.zeroScheme (pullback g t)
+    (e : Limits.pullback g ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ t) ≅
+      (Stacks.Divisors.zeroScheme (Limits.pullback g t)
         ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s)).subscheme)
-    (he : e.hom ≫ (Stacks.Divisors.zeroScheme (pullback g t)
+    (he : e.hom ≫ (Stacks.Divisors.zeroScheme (Limits.pullback g t)
         ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s)).subschemeι =
       bivariantBaseChangeMap g t (Stacks.Divisors.zeroScheme T L s).subschemeι)
-    (hbase : e.hom ≫ ((Stacks.Divisors.zeroScheme (pullback g t)
+    (hbase : e.hom ≫ ((Stacks.Divisors.zeroScheme (Limits.pullback g t)
         ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s)).subschemeι ≫
         pullback.fst g t ≫ sY) =
       pullback.fst g ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ t) ≫ sY)
     (hfac : ProperPushforwardFactorsThroughRationalEquivalence C
       (pullback.fst g ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ t) ≫ sY)
-      ((Stacks.Divisors.zeroScheme (pullback g t)
+      ((Stacks.Divisors.zeroScheme (Limits.pullback g t)
         ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s)).subschemeι ≫
         pullback.fst g t ≫ sY) e.hom hbase (k - p))
     (α : chowGroup C (t ≫ sZ) (k + 1)) :
     properChowPushforward C
         (pullback.fst g ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ t) ≫ sY)
-        ((Stacks.Divisors.zeroScheme (pullback g t)
+        ((Stacks.Divisors.zeroScheme (Limits.pullback g t)
           ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
           (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s)).subschemeι ≫
           pullback.fst g t ≫ sY) e.hom hbase (k - p) hfac
@@ -306,13 +306,13 @@ theorem bivariantProperPushforwardCap_gysin_naturality
           (bivariantProperPushforwardCap C G sX sY sZ f g hf hg hpp p c t (k + 1) α)) := by
   have hsnd : bivariantPushforwardBaseChange f g t ≫ pullback.snd g t = pullback.snd (f ≫ g) t :=
     bivariantPushforwardBaseChange_snd f g t
-  have hZZ : Stacks.Divisors.zeroScheme (pullback (f ≫ g) t)
+  have hZZ : Stacks.Divisors.zeroScheme (Limits.pullback (f ≫ g) t)
         ((Scheme.Modules.pullback (bivariantPushforwardBaseChange f g t)).obj
           ((Scheme.Modules.pullback (pullback.snd g t)).obj L))
         (AlgebraicGeometry.pullbackGlobalSections (bivariantPushforwardBaseChange f g t)
           ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
           (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s)) =
-      Stacks.Divisors.zeroScheme (pullback (f ≫ g) t)
+      Stacks.Divisors.zeroScheme (Limits.pullback (f ≫ g) t)
         ((Scheme.Modules.pullback (pullback.snd (f ≫ g) t)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd (f ≫ g) t) L s) := by
     rw [Stacks.Divisors.zeroScheme_pullback_comp, hsnd]
@@ -321,10 +321,10 @@ theorem bivariantProperPushforwardCap_gysin_naturality
       ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
       (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s) with hjXY
   have : IsProper jXY := by rw [hjXY]; infer_instance
-  have hjsq : jXY ≫ (Stacks.Divisors.zeroScheme (pullback g t)
+  have hjsq : jXY ≫ (Stacks.Divisors.zeroScheme (Limits.pullback g t)
         ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s)).subschemeι =
-      (Stacks.Divisors.zeroScheme (pullback (f ≫ g) t)
+      (Stacks.Divisors.zeroScheme (Limits.pullback (f ≫ g) t)
         ((Scheme.Modules.pullback (pullback.snd (f ≫ g) t)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd (f ≫ g) t) L s)).subschemeι ≫
         bivariantPushforwardBaseChange f g t := by
@@ -332,7 +332,7 @@ theorem bivariantProperPushforwardCap_gysin_naturality
       subschemeι_eqToHom hZZ.symm]
   have hz := comp_comp_of_comp hjsq (bivariantPushforwardBaseChange_comp_structure hf g t)
   have hwbase : (zeroSchemeBaseChangeIso (f ≫ g) t L s).hom ≫
-      ((Stacks.Divisors.zeroScheme (pullback (f ≫ g) t)
+      ((Stacks.Divisors.zeroScheme (Limits.pullback (f ≫ g) t)
         ((Scheme.Modules.pullback (pullback.snd (f ≫ g) t)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd (f ≫ g) t) L s)).subschemeι ≫
         pullback.fst (f ≫ g) t ≫ sX) =
@@ -342,7 +342,7 @@ theorem bivariantProperPushforwardCap_gysin_naturality
   have hcomp : bivariantPushforwardBaseChange f g
         ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ t) ≫ e.hom =
       (zeroSchemeBaseChangeIso (f ≫ g) t L s).hom ≫ jXY := by
-    refine (cancel_mono (Stacks.Divisors.zeroScheme (pullback g t)
+    refine (cancel_mono (Stacks.Divisors.zeroScheme (Limits.pullback g t)
       ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
       (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s)).subschemeι).1 ?_
     rw [Category.assoc, Category.assoc, he, hjsq, ← Category.assoc,

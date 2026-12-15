@@ -29,15 +29,17 @@ Stacks comment #608 notes the proof in the Stacks project does not address.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Order
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Order
 
 universe w v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The schemes of size below `μ` form an essentially small property, for every cardinal `μ`. -/
 theorem essentiallySmall_sizeLT_size (μ : Cardinal.{u}) :
-    ObjectProperty.EssentiallySmall.{u} (sizeLT Scheme.size μ) :=
+    ObjectProperty.EssentiallySmall.{u} (CategoryTheory.Limits.sizeLT Scheme.size μ) :=
   have _ : ObjectProperty.EssentiallySmall.{u}
       (schemeSizeBelow (Order.succ (max μ Cardinal.aleph0.{u}))) :=
     essentiallySmall_schemeSizeBelow _ ((le_max_right _ _).trans (Order.le_succ _))
@@ -56,10 +58,10 @@ size below `κ` has the following properties.
    `Sch`, and in this case the natural morphism between them is an isomorphism.
 4. The same holds for colimits. -/
 @[stacks 000J]
-theorem exists_schemeBelow_countable_limits_colimits (S₀ : Set Scheme.{u}) [Small.{u} S₀] :
+theorem exists_schemeBelow_countable_limits_colimits (S₀ : Set AlgebraicGeometry.Scheme.{u}) [Small.{u} S₀] :
     ∃ κ : Cardinal.{u}, ℵ₀ < κ ∧ IsStrongPrelimit κ ∧ ℵ₀ < κ.ord.cof ∧
       (∀ S ∈ S₀, schemeSizeBelow κ S) ∧
-      (∀ (S : SchemeBelow κ) (T : Scheme.{u}), T.size ≤ stacksBound S.obj.size →
+      (∀ (S : SchemeBelow κ) (T : AlgebraicGeometry.Scheme.{u}), (AlgebraicGeometry.Scheme.size T) ≤ Stacks.Cardinal.stacksBound (AlgebraicGeometry.Scheme.size S.obj) →
         ∃ S' : SchemeBelow κ, Nonempty (T ≅ S'.obj)) ∧
       (∀ (J : Type v) [Category.{w} J] [CountableCategory J] (F : J ⥤ SchemeBelow κ),
         (HasLimit F ↔ HasLimit (F ⋙ schemeBelowInclusion κ)) ∧
@@ -70,20 +72,21 @@ theorem exists_schemeBelow_countable_limits_colimits (S₀ : Set Scheme.{u}) [Sm
         ∀ [HasColimit F] [HasColimit (F ⋙ schemeBelowInclusion κ)],
           IsIso (colimit.post F (schemeBelowInclusion κ))) := by
   have := essentiallySmall_sizeLT_size.{u}
-  obtain ⟨ν, hν⟩ := exists_sizeCutoff_bound.{w, v} (s := Scheme.size) fun e => Scheme.size_congr e
+  obtain ⟨ν, hν⟩ := CategoryTheory.Limits.exists_sizeCutoff_bound.{w, v} (s := Scheme.size) fun e => Scheme.size_congr e
   obtain ⟨κ, hμκ, hsl, hcof, hclosed⟩ :=
-    exists_isStrongPrelimit_gt_forall_lt ν (max ℵ₀ (⨆ S : S₀, (S : Scheme.{u}).size))
+    Stacks.Cardinal.exists_isStrongPrelimit_gt_forall_lt ν (max ℵ₀ (⨆ S : S₀, (AlgebraicGeometry.Scheme.size (S : AlgebraicGeometry.Scheme.{u}))))
   have hκ : ℵ₀ < κ := (le_max_left _ _).trans_lt hμκ
   have hsucc : ∀ μ < κ, succ μ < κ := fun μ hμ => (succ_le_of_lt (cantor μ)).trans_lt (hsl hμ)
   have H := hν κ hsucc hcof hclosed
   refine ⟨κ, hκ, hsl, hcof, fun S hS => ?_, fun S T hT =>
     ⟨⟨T, Scheme.size_lt_of_le_stacksBound hκ hsl S.property hT⟩, ⟨Iso.refl _⟩⟩, fun J _ _ F => ?_,
     fun J _ _ F => ?_⟩
-  · exact ((le_ciSup (f := fun S : S₀ => (S : Scheme.{u}).size) Cardinal.bddAbove_of_small
+  · exact ((le_ciSup (f := fun S : S₀ => (AlgebraicGeometry.Scheme.size (S : AlgebraicGeometry.Scheme.{u}))) Cardinal.bddAbove_of_small
       ⟨S, hS⟩).trans (le_max_right _ _)).trans_lt hμκ
   · obtain ⟨h1, h2, -, -⟩ := H J (F ⋙ schemeBelowInclusion κ) fun j => (F.obj j).property
-    exact (schemeSizeBelow κ).hasLimit_iff_and_isIso_limit_post F h1 h2
+    exact (CategoryTheory.ObjectProperty.hasLimit_iff_and_isIso_limit_post (schemeSizeBelow κ) F h1 h2)
   · obtain ⟨-, -, h3, h4⟩ := H J (F ⋙ schemeBelowInclusion κ) fun j => (F.obj j).property
-    exact (schemeSizeBelow κ).hasColimit_iff_and_isIso_colimit_post F h3 h4
+    exact (CategoryTheory.ObjectProperty.hasColimit_iff_and_isIso_colimit_post (schemeSizeBelow κ) F h3 h4)
 
 end AlgebraicGeometry
+end Stacks

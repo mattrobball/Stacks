@@ -28,13 +28,15 @@ derived internal Hom bifunctor, so that the duality functor `D = R𝓗om(-, K)` 
 * [Stacks Project, Tag 08J8](https://stacks.math.columbia.edu/tag/08J8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
@@ -109,7 +111,7 @@ theorem derivedBiduality_comp_map_derivedBiduality (K L : StdDerived X) :
       𝟙 (derivedDualInto X K L) := by
   let := HasDerivedCategory.standard
     (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} X.O))
-  have h := MonoidalClosed.closedBidualityApp_triangle K L
+  have h := CategoryTheory.MonoidalClosed.closedBidualityApp_triangle K L
   rw [pre_app_eq_derivedSheafHomBifunctor_map, closedBidualityApp_eq_derivedBiduality,
     closedBidualityApp_eq_derivedBiduality] at h
   exact h
@@ -117,3 +119,4 @@ theorem derivedBiduality_comp_map_derivedBiduality (K L : StdDerived X) :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -93,13 +93,15 @@ exactly as recorded in the implementation notes of `FreeGradedModule.lean`.
 * [Stacks Project, Tag 0FQW](https://stacks.math.columbia.edu/tag/0FQW)
 * [Stacks Project, Tag 0FRF](https://stacks.math.columbia.edu/tag/0FRF)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe t v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 open Stacks Stacks.SheafOfGradedSets
 
@@ -146,7 +148,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 variable (Osharp) in
 /-- The commutative ring of sections of the structure sheaf over an object of the site. -/
-abbrev secRing (U : Cᵒᵖ) : Type t := (toRingCat J Osharp).obj.obj U
+abbrev secRing (U : Cᵒᵖ) : Type t := (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U
 
 variable (Osharp) in
 /-- The sections of the presentation of the degree-`n` piece of the free graded `O`-algebra:
@@ -165,8 +167,8 @@ omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] in
 
 /-- The presentation of the degree-`n` piece of the free graded `O`-algebra: the free
 `O`-module on the words of degree `n`. -/
-noncomputable def algPres (n : ℤ) : PresheafOfModules.{t} (toRingCat J Osharp).obj :=
-  PresheafOfModules.freeObj (R := (toRingCat J Osharp).obj) (wordPresheaf 𝒮 n)
+noncomputable def algPres (n : ℤ) : PresheafOfModules.{t} (CategoryTheory.Sheaf.toRingCat J Osharp).obj :=
+  PresheafOfModules.freeObj (R := (CategoryTheory.Sheaf.toRingCat J Osharp).obj) (wordPresheaf 𝒮 n)
 
 /-- The sections of the presentation are the finitely supported functions on words. -/
 theorem algPres_obj (n : ℤ) (U : Cᵒᵖ) :
@@ -214,14 +216,14 @@ noncomputable def algRestrict (n : ℤ) {U V : Cᵒᵖ} (f : U ⟶ V) :
 /-- Restriction in the presentation is semilinear along the restriction map of `O`. -/
 theorem algRestrict_smul (n : ℤ) {U V : Cᵒᵖ} (f : U ⟶ V) (r : secRing Osharp U)
     (a : algSections Osharp 𝒮 n U) :
-    algRestrict 𝒮 n f (r • a) = (toRingCat J Osharp).obj.map f r • algRestrict 𝒮 n f a :=
+    algRestrict 𝒮 n f (r • a) = (CategoryTheory.Sheaf.toRingCat J Osharp).obj.map f r • algRestrict 𝒮 n f a :=
   Stacks.sectionRestrict_smul (algPres (Osharp := Osharp) 𝒮 n) f r a
 
 /-- Restriction sends the basis vector of a word to the basis vector of the restricted word. -/
 theorem algRestrict_word (n : ℤ) {U V : Cᵒᵖ} (f : U ⟶ V) (w : WordIdx 𝒮 n U) :
     algRestrict (Osharp := Osharp) 𝒮 n f (algOf 𝒮 n w 1) = algOf 𝒮 n (wordIdxMap n f w) 1 := by
   have h := NatTrans.naturality_apply
-    (PresheafOfModules.freeAdjunctionUnit (toRingCat J Osharp).obj (wordPresheaf 𝒮 n)) f w
+    (PresheafOfModules.freeAdjunctionUnit (CategoryTheory.Sheaf.toRingCat J Osharp).obj (wordPresheaf 𝒮 n)) f w
   exact h.symm
 
 /-- Restriction sends the summand of a word with coefficient `r` to the summand of the
@@ -229,7 +231,7 @@ restricted word with the restricted coefficient. -/
 @[simp] theorem algRestrict_algOf (n : ℤ) {U V : Cᵒᵖ} (f : U ⟶ V) (w : WordIdx 𝒮 n U)
     (r : secRing Osharp U) :
     algRestrict (Osharp := Osharp) 𝒮 n f (algOf 𝒮 n w r) =
-      algOf 𝒮 n (wordIdxMap n f w) ((toRingCat J Osharp).obj.map f r) := by
+      algOf 𝒮 n (wordIdxMap n f w) ((CategoryTheory.Sheaf.toRingCat J Osharp).obj.map f r) := by
   rw [algOf_eq_smul, algRestrict_smul, algRestrict_word, ← algOf_eq_smul]
 
 /-- Multiplication on the presentation: concatenation of words and multiplication of
@@ -394,27 +396,27 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 /-- The degree-`n` piece of the free graded `O`-algebra `O⟨S⟩`: the sheafification of the free
 `O`-module on the words of degree `n`. -/
-noncomputable def algPiece (n : ℤ) : SheafOfModules.{t} (toRingCat J Osharp) :=
-  (PresheafOfModules.sheafification (𝟙 (toRingCat J Osharp).obj)).obj
+noncomputable def algPiece (n : ℤ) : SheafOfModules.{t} (CategoryTheory.Sheaf.toRingCat J Osharp) :=
+  (PresheafOfModules.sheafification (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).obj
     (algPres (Osharp := Osharp) 𝒮 n)
 
 /-- The canonical morphism from the presentation to the degree-`n` piece of `O⟨S⟩`. -/
 noncomputable def algToSheaf (n : ℤ) :
     algPres (Osharp := Osharp) 𝒮 n ⟶ (algPiece 𝒮 n).val :=
-  PresheafOfModules.toSheafify (𝟙 (toRingCat J Osharp).obj)
+  PresheafOfModules.toSheafify (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
     (CategoryTheory.toSheafify J (algPres (Osharp := Osharp) 𝒮 n).presheaf)
 
 /-- The map from the presentation to its sheafification is locally surjective. -/
 instance (n : ℤ) :
     PresheafOfModules.IsLocallySurjective J (algToSheaf (Osharp := Osharp) 𝒮 n) :=
   inferInstanceAs (PresheafOfModules.IsLocallySurjective J
-    (PresheafOfModules.toSheafify (𝟙 (toRingCat J Osharp).obj) _))
+    (PresheafOfModules.toSheafify (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) _))
 
 /-- The map from the presentation to its sheafification is locally injective. -/
 instance (n : ℤ) :
     PresheafOfModules.IsLocallyInjective J (algToSheaf (Osharp := Osharp) 𝒮 n) :=
   inferInstanceAs (PresheafOfModules.IsLocallyInjective J
-    (PresheafOfModules.toSheafify (𝟙 (toRingCat J Osharp).obj) _))
+    (PresheafOfModules.toSheafify (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) _))
 
 /-- The map to the sheafification commutes with restriction, with the target types written
 plainly. -/
@@ -434,7 +436,7 @@ theorem castHom_algToSheaf {n n' : ℤ} (h : n = n') (U : Cᵒᵖ)
 
 /-- **Two morphisms out of a piece of `O⟨S⟩` which agree on the image of the presentation are
 equal.** -/
-theorem algPiece_hom_ext {Z : SheafOfModules.{t} (toRingCat J Osharp)} {n : ℤ}
+theorem algPiece_hom_ext {Z : SheafOfModules.{t} (CategoryTheory.Sheaf.toRingCat J Osharp)} {n : ℤ}
     {φ ψ : algPiece (Osharp := Osharp) 𝒮 n ⟶ Z}
     (h : ∀ (U : Cᵒᵖ) (a : algSections Osharp 𝒮 n U),
       φ.val.app U ((algToSheaf 𝒮 n).app U a) = ψ.val.app U ((algToSheaf 𝒮 n).app U a)) :
@@ -469,7 +471,7 @@ private theorem algToSheaf_algRestrict_eq (n : ℤ) {U Y Z : Cᵒᵖ} (f : U ⟶
 /-- **Three sections of `O⟨S⟩` lift locally, all at once**: two sections of a sheaf of modules
 agree as soon as they agree after restriction along a cover on which three given sections of
 pieces of `O⟨S⟩` all come from the presentation. -/
-theorem eq_of_lift₃ {Z : SheafOfModules.{t} (toRingCat J Osharp)} {n i j : ℤ} {U : Cᵒᵖ}
+theorem eq_of_lift₃ {Z : SheafOfModules.{t} (CategoryTheory.Sheaf.toRingCat J Osharp)} {n i j : ℤ} {U : Cᵒᵖ}
     (x : (algPiece (Osharp := Osharp) 𝒮 n).val.obj U)
     (y : (algPiece (Osharp := Osharp) 𝒮 i).val.obj U)
     (z : (algPiece (Osharp := Osharp) 𝒮 j).val.obj U) (p q : Z.val.obj U)
@@ -634,7 +636,7 @@ theorem algMul_one (n : ℤ) (U : Cᵒᵖ)
 /-- **The free graded `O`-algebra `O⟨S⟩` on a family of sheaves of graded sets**: in degree `n`
 the sheafification of the free `O`-module on the words of degree `n` in the letters of the
 family, with concatenation of words as multiplication. -/
-noncomputable def freeGradedAlgebra : GradedAlgebra.{t, t} (toRingCat J Osharp) where
+noncomputable def freeGradedAlgebra : GradedAlgebra.{t, t} (CategoryTheory.Sheaf.toRingCat J Osharp) where
   piece := algPiece (Osharp := Osharp) 𝒮
   mul n i := algMul 𝒮 n i
   one := algOne 𝒮
@@ -730,7 +732,7 @@ theorem algGen_def {U : Cᵒᵖ} (x : Letter 𝒮 U) :
 
 /-- The cochain complex of the pieces of `O⟨S⟩` with zero differential. -/
 noncomputable def algComplexZero :
-    CochainComplex (SheafOfModules.{t} (toRingCat J Osharp)) ℤ where
+    CochainComplex (SheafOfModules.{t} (CategoryTheory.Sheaf.toRingCat J Osharp)) ℤ where
   X := algPiece (Osharp := Osharp) 𝒮
   d _ _ := 0
   shape _ _ _ := rfl
@@ -751,7 +753,7 @@ noncomputable def algComplexZero :
 
 /-- **`O⟨S⟩` as a sheaf of differential graded `O`-algebras with zero differential.** This is
 the base stage `A₀ = O⟨S₀⟩` of the source's tower, whose generators are closed. -/
-noncomputable def freeDGAlgebraZero : DifferentialGradedAlgebra.{t, t} (toRingCat J Osharp) where
+noncomputable def freeDGAlgebraZero : DifferentialGradedAlgebra.{t, t} (CategoryTheory.Sheaf.toRingCat J Osharp) where
   complex := algComplexZero 𝒮
   mul n i := algMul 𝒮 n i
   one := algOne 𝒮
@@ -796,3 +798,4 @@ end Sheafify
 end SheafOfModules
 
 end
+end Stacks

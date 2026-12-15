@@ -120,8 +120,8 @@ on `A`-modules, and `B`-linearity of its component at `B` would need the `B`-act
 * [Stacks Project, Tag 03ML](https://stacks.math.columbia.edu/tag/03ML)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
@@ -130,7 +130,7 @@ open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.SiteModules
 open Stacks.FlatDevissage
 
-attribute [local instance] AlgebraicGeometry.RingedSite.globalSectionsCommRing
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.globalSectionsCommRing
 
 noncomputable section
 
@@ -150,27 +150,27 @@ end Stacks.FlatDevissage
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **A chart whose structure morphism is an isomorphism is a terminal object of the small étale
 site.**  It is `AlgebraicGeometry.Space.etaleChartOfIso` of the inverse isomorphism, so
 `AlgebraicGeometry.Space.isTerminalEtaleChartOfIso` applies to it. -/
-def isTerminal_of_isIso_chart (X : AlgebraicSpaces B S hS) (V : SmallEtale B S hS X.obj)
+def _root_.Stacks.AlgebraicGeometry.Space.isTerminal_of_isIso_chart (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
     [IsIso V.obj.hom] : IsTerminal V :=
-  isTerminalEtaleChartOfIso B S hS (asIso V.obj.hom).symm
+  Stacks.AlgebraicGeometry.Space.isTerminalEtaleChartOfIso B S hS (asIso V.obj.hom).symm
 
 /-- **A space with an affine chart whose structure morphism is an isomorphism is an affine
 algebraic space.**  This is the datum `Y = Spec(A)`: the chart exhibits `Y` as the scheme of the
 chart, and that scheme is affine. -/
-theorem isAffineSpace_of_isIso_chart (X : AlgebraicSpaces B S hS) (V : SmallEtale B S hS X.obj)
-    [IsIso V.obj.hom] [IsAffine (chartScheme V)] : IsAffineSpace B S hS X.obj :=
-  ⟨(SmallEtale.toOver B S hS X.obj).obj V, ‹IsAffine (chartScheme V)›, ⟨(asIso V.obj.hom).symm⟩⟩
+theorem _root_.Stacks.AlgebraicGeometry.Space.isAffineSpace_of_isIso_chart (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    [IsIso V.obj.hom] [IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme V)] : Stacks.AlgebraicGeometry.Space.IsAffineSpace B S hS X.obj :=
+  ⟨(Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj V, ‹IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme V)›, ⟨(asIso V.obj.hom).symm⟩⟩
 
 variable {B S hS}
 
 namespace BaseChangeDiagram
 
-variable (D : BaseChangeDiagram B S hS)
+variable (D : Stacks.AlgebraicGeometry.Space.BaseChangeDiagram B S hS)
 
 /-! ### `B` is flat over `A` -/
 
@@ -182,45 +182,45 @@ charts, which lies over `g` by
 one of the commuting squares of étale charts over which flatness of a morphism of algebraic
 spaces (**Stacks 03ML**) is defined, and the scheme morphism is flat.  Both schemes are affine,
 so `AlgebraicGeometry.Scheme.Hom.flat_appTop` turns that into flatness of the ring map. -/
-theorem flat_appTop_baseChartHom (hg : IsFlat B S hS D.g.hom)
-    (V₀ : SmallEtale B S hS D.Y.obj) [IsIso V₀.obj.hom] [IsAffine (chartScheme V₀)]
-    (V₀' : SmallEtale B S hS D.Y'.obj) [IsIso V₀'.obj.hom] [IsAffine (chartScheme V₀')] :
-    ((BigFppfOver.toScheme B S hS).map (baseChartHom B S hS D.g V₀ V₀')).appTop.hom.Flat := by
-  have : Flat ((BigFppfOver.toScheme B S hS).map (baseChartHom B S hS D.g V₀ V₀')) :=
-    hg ((SmallEtale.toOver B S hS D.Y'.obj).obj V₀') ((SmallEtale.toOver B S hS D.Y.obj).obj V₀)
-      V₀'.obj.hom V₀.obj.hom (baseChartHom B S hS D.g V₀ V₀') V₀'.property V₀.property
-      (yoneda_map_baseChartHom_comp B S hS D.g V₀ V₀')
+theorem _root_.Stacks.AlgebraicGeometry.Space.BaseChangeDiagram.flat_appTop_baseChartHom (hg : Stacks.AlgebraicGeometry.Space.IsFlat B S hS D.g.hom)
+    (V₀ : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS D.Y.obj) [IsIso V₀.obj.hom] [IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme V₀)]
+    (V₀' : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS D.Y'.obj) [IsIso V₀'.obj.hom] [IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme V₀')] :
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Stacks.AlgebraicGeometry.Space.baseChartHom B S hS D.g V₀ V₀')).appTop.hom.Flat := by
+  have : Flat ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Stacks.AlgebraicGeometry.Space.baseChartHom B S hS D.g V₀ V₀')) :=
+    hg ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS D.Y'.obj).obj V₀') ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS D.Y.obj).obj V₀)
+      V₀'.obj.hom V₀.obj.hom (Stacks.AlgebraicGeometry.Space.baseChartHom B S hS D.g V₀ V₀') V₀'.property V₀.property
+      (Stacks.AlgebraicGeometry.Space.yoneda_map_baseChartHom_comp B S hS D.g V₀ V₀')
   exact Scheme.Hom.flat_appTop _
 
 /-- **`B` is a flat `A`-module**, for `g` flat and the two bases affine.  This is where the
 flatness hypothesis of **Stacks 073K** is consumed by the dévissage of **Stacks 058G**. -/
-theorem flat_baseModule (hg : IsFlat B S hS D.g.hom)
-    (V₀ : SmallEtale B S hS D.Y.obj) [IsIso V₀.obj.hom] [IsAffine (chartScheme V₀)]
-    (V₀' : SmallEtale B S hS D.Y'.obj) [IsIso V₀'.obj.hom] [IsAffine (chartScheme V₀')] :
-    Module.Flat (baseChartRing B S hS D.Y V₀) (D.baseModule V₀ V₀') :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.BaseChangeDiagram.flat_baseModule (hg : Stacks.AlgebraicGeometry.Space.IsFlat B S hS D.g.hom)
+    (V₀ : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS D.Y.obj) [IsIso V₀.obj.hom] [IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme V₀)]
+    (V₀' : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS D.Y'.obj) [IsIso V₀'.obj.hom] [IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme V₀')] :
+    Module.Flat (Stacks.AlgebraicGeometry.Space.baseChartRing B S hS D.Y V₀) (D.baseModule V₀ V₀') :=
   D.flat_appTop_baseChartHom hg V₀ V₀'
 
 /-! ### The two sides of part (2), over the coordinate ring of the base -/
 
 /-- **The left hand side of Stacks 073K, part (2) before the extension of scalars**: the
 cohomology `H^i(X, 𝓕)` read as a module over the coordinate ring `A` of the base. -/
-abbrev affineCohomologyOverBaseChart (V₀ : SmallEtale B S hS D.Y.obj) [IsIso V₀.obj.hom] (i : ℕ) :
-    have := hasInjectiveResolutions_modules B S hS D.X.obj D.X.property
-    ModuleCat.{u + 1} (baseChartRing B S hS D.Y V₀) :=
-  have := hasInjectiveResolutions_modules B S hS D.X.obj D.X.property
-  (cohomologyFunctorOverBaseChart B S hS D.f
-    (isTerminal_of_isIso_chart B S hS D.Y V₀) i).obj D.F
+abbrev _root_.Stacks.AlgebraicGeometry.Space.BaseChangeDiagram.affineCohomologyOverBaseChart (V₀ : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS D.Y.obj) [IsIso V₀.obj.hom] (i : ℕ) :
+    have := Stacks.AlgebraicGeometry.Space.hasInjectiveResolutions_modules B S hS D.X.obj D.X.property
+    ModuleCat.{u + 1} (Stacks.AlgebraicGeometry.Space.baseChartRing B S hS D.Y V₀) :=
+  have := Stacks.AlgebraicGeometry.Space.hasInjectiveResolutions_modules B S hS D.X.obj D.X.property
+  (Stacks.AlgebraicGeometry.Space.cohomologyFunctorOverBaseChart B S hS D.f
+    (Stacks.AlgebraicGeometry.Space.isTerminal_of_isIso_chart B S hS D.Y V₀) i).obj D.F
 
 /-- **The right hand side of Stacks 073K, part (2)**: the cohomology `H^i(X', 𝓕')` read as a
 module over the coordinate ring `A` of the base, through `f'` and then `g` — that is, its
 `B`-module structure restricted along `A ⟶ B`. -/
-abbrev affineCohomologyTargetOverBaseChart (V₀ : SmallEtale B S hS D.Y.obj) [IsIso V₀.obj.hom]
+abbrev _root_.Stacks.AlgebraicGeometry.Space.BaseChangeDiagram.affineCohomologyTargetOverBaseChart (V₀ : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS D.Y.obj) [IsIso V₀.obj.hom]
     (i : ℕ) :
-    have := hasInjectiveResolutions_modules B S hS D.X'.obj D.X'.property
-    ModuleCat.{u + 1} (baseChartRing B S hS D.Y V₀) :=
-  have := hasInjectiveResolutions_modules B S hS D.X'.obj D.X'.property
-  (baseChartRestrictScalars B S hS D.Y (isTerminal_of_isIso_chart B S hS D.Y V₀)).obj
-    ((globalSectionsRestrictScalars B S hS D.g).obj (D.affineCohomologyTarget i))
+    have := Stacks.AlgebraicGeometry.Space.hasInjectiveResolutions_modules B S hS D.X'.obj D.X'.property
+    ModuleCat.{u + 1} (Stacks.AlgebraicGeometry.Space.baseChartRing B S hS D.Y V₀) :=
+  have := Stacks.AlgebraicGeometry.Space.hasInjectiveResolutions_modules B S hS D.X'.obj D.X'.property
+  (Stacks.AlgebraicGeometry.Space.baseChartRestrictScalars B S hS D.Y (Stacks.AlgebraicGeometry.Space.isTerminal_of_isIso_chart B S hS D.Y V₀)).obj
+    ((Stacks.AlgebraicGeometry.Space.globalSectionsRestrictScalars B S hS D.g).obj (D.affineCohomologyTarget i))
 
 /-! ### Part (2) -/
 
@@ -283,51 +283,51 @@ guess also misplaced the obstruction: the hard step was neither the sheaf identi
 ring map but the *collapse*, whose `Stacks.RightDerivedComp.objIsoOfAcyclicImage` form carries no
 naturality.  The fix was to route through `Stacks.RightDerivedComp.objIso`, available because
 `g'` is flat, which does have `objIso_hom_naturality`. -/
-def affineCohomologyBaseChangeIso (hZ : B.Contains (⊤_ Scheme.{u}))
-    (hg : IsFlat B S hS D.g.hom) (hqc : IsQuasiCompact B S hS D.f.hom)
-    (hqs : IsQuasiSeparated B S hS D.f.hom)
-    (V₀ : SmallEtale B S hS D.Y.obj) [IsIso V₀.obj.hom] [IsAffine (chartScheme V₀)]
-    (V₀' : SmallEtale B S hS D.Y'.obj) [IsIso V₀'.obj.hom] [IsAffine (chartScheme V₀')]
+def _root_.Stacks.AlgebraicGeometry.Space.BaseChangeDiagram.affineCohomologyBaseChangeIso (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hg : Stacks.AlgebraicGeometry.Space.IsFlat B S hS D.g.hom) (hqc : Stacks.AlgebraicGeometry.Space.IsQuasiCompact B S hS D.f.hom)
+    (hqs : Stacks.AlgebraicGeometry.Space.IsQuasiSeparated B S hS D.f.hom)
+    (V₀ : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS D.Y.obj) [IsIso V₀.obj.hom] [IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme V₀)]
+    (V₀' : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS D.Y'.obj) [IsIso V₀'.obj.hom] [IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme V₀')]
     (i : ℕ) :
-    have := hasInjectiveResolutions_modules B S hS D.X.obj D.X.property
-    have := hasInjectiveResolutions_modules B S hS D.X'.obj D.X'.property
-    have := enoughInjectives_modules B S hS D.X.obj D.X.property
+    have := Stacks.AlgebraicGeometry.Space.hasInjectiveResolutions_modules B S hS D.X.obj D.X.property
+    have := Stacks.AlgebraicGeometry.Space.hasInjectiveResolutions_modules B S hS D.X'.obj D.X'.property
+    have := Stacks.AlgebraicGeometry.Space.enoughInjectives_modules B S hS D.X.obj D.X.property
     (tensorLeftFunctor.{u, u + 1, u} (D.affineCohomologyOverBaseChart V₀ i)).obj
         (D.baseModule V₀ V₀') ≅
       D.affineCohomologyTargetOverBaseChart V₀ i := by
-  have h1 := hasInjectiveResolutions_modules B S hS D.X.obj D.X.property
-  have h2 := hasInjectiveResolutions_modules B S hS D.X'.obj D.X'.property
-  have h3 := enoughInjectives_modules B S hS D.X.obj D.X.property
-  letI hV₀ : IsTerminal V₀ := isTerminal_of_isIso_chart B S hS D.Y V₀
-  have hY : IsAffineSpace B S hS D.Y.obj := isAffineSpace_of_isIso_chart B S hS D.Y V₀
-  have hY' : IsAffineSpace B S hS D.Y'.obj := isAffineSpace_of_isIso_chart B S hS D.Y' V₀'
+  have h1 := Stacks.AlgebraicGeometry.Space.hasInjectiveResolutions_modules B S hS D.X.obj D.X.property
+  have h2 := Stacks.AlgebraicGeometry.Space.hasInjectiveResolutions_modules B S hS D.X'.obj D.X'.property
+  have h3 := Stacks.AlgebraicGeometry.Space.enoughInjectives_modules B S hS D.X.obj D.X.property
+  letI hV₀ : IsTerminal V₀ := Stacks.AlgebraicGeometry.Space.isTerminal_of_isIso_chart B S hS D.Y V₀
+  have hY : Stacks.AlgebraicGeometry.Space.IsAffineSpace B S hS D.Y.obj := Stacks.AlgebraicGeometry.Space.isAffineSpace_of_isIso_chart B S hS D.Y V₀
+  have hY' : Stacks.AlgebraicGeometry.Space.IsAffineSpace B S hS D.Y'.obj := Stacks.AlgebraicGeometry.Space.isAffineSpace_of_isIso_chart B S hS D.Y' V₀'
   have hg' : yoneda.relativelyRepresentable D.g'.hom := D.relativelyRepresentable_g' hY hY'
-  have hXqc : IsQuasiCompactSpace B S hS D.X.obj :=
-    isQuasiCompactSpace_of_isQuasiCompact_of_isAffineSpace B S hS D.f.hom hY hqc
-  have hXqs : IsAbsolutelyQuasiSeparated B S hS hZ D.X.obj :=
-    isAbsolutelyQuasiSeparated_of_isQuasiSeparated_of_isAffineSpace B S hS hZ D.f.hom
+  have hXqc : Stacks.AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS D.X.obj :=
+    Stacks.AlgebraicGeometry.Space.isQuasiCompactSpace_of_isQuasiCompact_of_isAffineSpace B S hS D.f.hom hY hqc
+  have hXqs : Stacks.AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B S hS hZ D.X.obj :=
+    Stacks.AlgebraicGeometry.Space.isAbsolutelyQuasiSeparated_of_isQuasiSeparated_of_isAffineSpace B S hS hZ D.f.hom
       D.X.property hY hqs
   haveI := D.flat_baseModule hg V₀ V₀'
-  haveI : IsIso ((cohomologyTensorComparison B S hS hZ D.f hV₀ hXqc hXqs D.F i).app
+  haveI : IsIso ((Stacks.AlgebraicGeometry.Space.cohomologyTensorComparison B S hS hZ D.f hV₀ hXqc hXqs D.F i).app
       (D.baseModule V₀ V₀')) :=
-    isIso_cohomologyTensorComparison_app_of_flat B S hS hZ D.f hV₀ hXqc hXqs D.F i
+    Stacks.AlgebraicGeometry.Space.isIso_cohomologyTensorComparison_app_of_flat B S hS hZ D.f hV₀ hXqc hXqs D.F i
       (D.baseModule V₀ V₀')
   exact
-    tensorLeftObjIso (cohomologyTensorFunctorUnitIso B S hS D.f hV₀ D.F i).symm
+    tensorLeftObjIso (Stacks.AlgebraicGeometry.Space.cohomologyTensorFunctorUnitIso B S hS D.f hV₀ D.F i).symm
         (D.baseModule V₀ V₀') ≪≫
-      asIso ((cohomologyTensorComparison B S hS hZ D.f hV₀ hXqc hXqs D.F i).app
+      asIso ((Stacks.AlgebraicGeometry.Space.cohomologyTensorComparison B S hS hZ D.f hV₀ hXqc hXqs D.F i).app
         (D.baseModule V₀ V₀')) ≪≫
-      (cohomologyFunctorOverBaseChart B S hS D.f hV₀ i).mapIso
+      (Stacks.AlgebraicGeometry.Space.cohomologyFunctorOverBaseChart B S hS D.f hV₀ i).mapIso
         (D.pushforwardTensorChartIso hg' V₀ V₀' hV₀) ≪≫
-      (cohomologyFunctorOverBaseChart B S hS D.f hV₀ i).mapIso
-        ((modulePushforwardChartIso B S hS D.g' hg').app D.pulledBack).symm ≪≫
-      ((globalSectionsRestrictScalars B S hS D.f ⋙
-          baseChartRestrictScalars B S hS D.Y hV₀).mapIso
+      (Stacks.AlgebraicGeometry.Space.cohomologyFunctorOverBaseChart B S hS D.f hV₀ i).mapIso
+        ((Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS D.g' hg').app D.pulledBack).symm ≪≫
+      ((Stacks.AlgebraicGeometry.Space.globalSectionsRestrictScalars B S hS D.f ⋙
+          Stacks.AlgebraicGeometry.Space.baseChartRestrictScalars B S hS D.Y hV₀).mapIso
         (D.cohomologyPushforwardIso hg hY hY' i)).symm ≪≫
-      (baseChartRestrictScalars B S hS D.Y hV₀).mapIso
+      (Stacks.AlgebraicGeometry.Space.baseChartRestrictScalars B S hS D.Y hV₀).mapIso
         (D.restrictScalarsSquareIso.app
           (((globalSectionsFunctor.{u + 1, u, u, u}
-            (ringSheaf (smallEtaleRingedSite B S hS D.X'.obj D.X'.property).O)).rightDerived
+            (ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS D.X'.obj D.X'.property).O)).rightDerived
               i).obj D.pulledBack))
 
 end BaseChangeDiagram

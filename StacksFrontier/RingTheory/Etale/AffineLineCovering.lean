@@ -33,6 +33,7 @@ is algebraically closed.
 
 @[expose] public section
 
+namespace Stacks
 open Polynomial
 
 namespace Polynomial.AffineLineCovering
@@ -129,3 +130,4 @@ theorem mem_range_of_derivB_eq_zero [IsAlgClosed k] [CharZero k] [IsDomain B]
 end Derivation
 
 end Polynomial.AffineLineCovering
+end Stacks

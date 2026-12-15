@@ -32,34 +32,36 @@ cube (`Stacks.Cube.hasTheoremOfTheCube`).
 * [Stacks Project, Tag 0BF4](https://stacks.math.columbia.edu/tag/0BF4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 open scoped CategoryTheory.MonObj
 
 universe t u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.PicardFunctor
 
 section PicardScheme
 
 variable (k : Type u) [Field k] [IsAlgClosed k] (n : ℕ)
-  (B : BigFppfSite.{u}) {X : Scheme.{u}} (hXb : B.Contains X)
-  (hk : B.Contains (Spec (.of k))) (fb : B.obj hXb ⟶ B.obj hk)
-  (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ B.inclusion.map fb = 𝟙 (Spec (.of k)))
+  (B : BigFppfSite.{u}) {X : AlgebraicGeometry.Scheme.{u}} (hXb : B.Contains X)
+  (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (fb : B.obj hXb ⟶ B.obj hk)
+  (σ : AlgebraicGeometry.Spec (.of k) ⟶ X) (hσ : σ ≫ B.inclusion.map fb = 𝟙 (AlgebraicGeometry.Spec (.of k)))
   [IsCurve k (B.inclusion.map fb)] [IsProjectiveVariety k (B.inclusion.map fb)]
-  [Smooth (B.inclusion.map fb)] [GeometricallyIrreducible (B.inclusion.map fb)]
+  [AlgebraicGeometry.Smooth (B.inclusion.map fb)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map fb)]
   [(picardFunctor B hXb hk fb).IsRepresentable]
   (E : BigEtaleSite.{u}) (hX : E.Contains X)
   [HasExt.{t} (Sheaf (SmallEtale.topology E X hX) AddCommGrpCat.{u})]
 
 /-- **The eight clauses of [Stacks, Tag 03RQ] from the degree-zero Picard scheme.** -/
 theorem etaleCohomology_rootsOfUnity_smoothProjectiveCurve_of_picardScheme (hn : IsUnit (n : k))
-    (hproper : IsProper (B.inclusion.map (picardSchemeDegreeComponent B hXb hk fb σ hσ 0).hom))
-    (hsmooth : Smooth (B.inclusion.map (picardSchemeDegreeComponent B hXb hk fb σ hσ 0).hom))
-    (hint : IsIntegral (B.inclusion.obj (picardSchemeDegreeComponent B hXb hk fb σ hσ 0).left))
+    (hproper : AlgebraicGeometry.IsProper (B.inclusion.map (picardSchemeDegreeComponent B hXb hk fb σ hσ 0).hom))
+    (hsmooth : AlgebraicGeometry.Smooth (B.inclusion.map (picardSchemeDegreeComponent B hXb hk fb σ hσ 0).hom))
+    (hint : AlgebraicGeometry.IsIntegral (B.inclusion.obj (picardSchemeDegreeComponent B hXb hk fb σ hσ 0).left))
     (hdim : Stacks.Groupoids.abelianVarietyDimension
         (picardDegreeZeroSubgroup B hXb hk fb σ hσ).carrier.X = genus (B.inclusion.map fb))
     (hq : IsQuasiProjective (picardDegreeZeroSubgroup B hXb hk fb σ hσ).carrier.X.hom) :
@@ -78,7 +80,7 @@ theorem etaleCohomology_rootsOfUnity_smoothProjectiveCurve_of_picardScheme (hn :
   have := isAbelianVariety_picardDegreeZero B hXb hk fb σ hσ hproper hsmooth hint
   have hcube := Stacks.Cube.hasTheoremOfTheCube
     (A := (picardDegreeZeroSubgroup B hXb hk fb σ hσ).carrier.X)
-  have : LocallyOfFiniteType (picardDegreeZeroSubgroup B hXb hk fb σ hσ).carrier.X.hom :=
+  have : AlgebraicGeometry.LocallyOfFiniteType (picardDegreeZeroSubgroup B hXb hk fb σ hσ).carrier.X.hom :=
     inferInstance
   obtain ⟨L, hL, hamp⟩ := (isQuasiProjective_groupScheme_iff_exists_isAmple
     (picardDegreeZeroSubgroup B hXb hk fb σ hσ).carrier).mp hq
@@ -97,8 +99,8 @@ end PicardScheme
 
 section Assembly
 
-variable (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-  [IsCurve k f] [IsProjectiveVariety k f] [Smooth f] (n : ℕ)
+variable (k : Type u) [Field k] [IsAlgClosed k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+  [IsCurve k f] [IsProjectiveVariety k f] [AlgebraicGeometry.Smooth f] (n : ℕ)
   (E : BigEtaleSite.{u}) (hX : E.Contains X)
   [HasExt.{t} (Sheaf (SmallEtale.topology E X hX) AddCommGrpCat.{u})]
 
@@ -110,15 +112,15 @@ representable, its degree-zero component is smooth, proper, integral and of dime
 (clause (1) of [Stacks, Tag 0BA0]). Quasi-projectivity of `Pic⁰_{X/k}` is [Stacks, Tag 0BF7] and
 the theorem of the cube is `Stacks.Cube.hasTheoremOfTheCube`. -/
 theorem etaleCohomology_rootsOfUnity_smoothProjectiveCurve_of_picardInputs (hn : IsUnit (n : k))
-    (hinp : ∀ (B : BigFppfSite.{u}) (hXb : B.Contains X) (hk : B.Contains (Spec (.of k)))
-      (fb : B.obj hXb ⟶ B.obj hk) (σ : Spec (.of k) ⟶ X)
-      (hσ : σ ≫ B.inclusion.map fb = 𝟙 (Spec (.of k))) [IsCurve k (B.inclusion.map fb)]
-      [IsProjectiveVariety k (B.inclusion.map fb)] [Smooth (B.inclusion.map fb)]
-      [GeometricallyIrreducible (B.inclusion.map fb)],
+    (hinp : ∀ (B : BigFppfSite.{u}) (hXb : B.Contains X) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+      (fb : B.obj hXb ⟶ B.obj hk) (σ : AlgebraicGeometry.Spec (.of k) ⟶ X)
+      (hσ : σ ≫ B.inclusion.map fb = 𝟙 (AlgebraicGeometry.Spec (.of k))) [IsCurve k (B.inclusion.map fb)]
+      [IsProjectiveVariety k (B.inclusion.map fb)] [AlgebraicGeometry.Smooth (B.inclusion.map fb)]
+      [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map fb)],
       ∃ _ : (picardFunctor B hXb hk fb).IsRepresentable,
-        IsProper (B.inclusion.map (picardSchemeDegreeComponent B hXb hk fb σ hσ 0).hom) ∧
-        Smooth (B.inclusion.map (picardSchemeDegreeComponent B hXb hk fb σ hσ 0).hom) ∧
-        IsIntegral (B.inclusion.obj (picardSchemeDegreeComponent B hXb hk fb σ hσ 0).left) ∧
+        AlgebraicGeometry.IsProper (B.inclusion.map (picardSchemeDegreeComponent B hXb hk fb σ hσ 0).hom) ∧
+        AlgebraicGeometry.Smooth (B.inclusion.map (picardSchemeDegreeComponent B hXb hk fb σ hσ 0).hom) ∧
+        AlgebraicGeometry.IsIntegral (B.inclusion.obj (picardSchemeDegreeComponent B hXb hk fb σ hσ 0).left) ∧
         Stacks.Groupoids.abelianVarietyDimension
           (picardDegreeZeroSubgroup B hXb hk fb σ hσ).carrier.X = genus (B.inclusion.map fb)) :
     Function.Bijective (baseRootsToEtaleH0 E k X hX f n) ∧
@@ -146,3 +148,4 @@ end Assembly
 end AlgebraicGeometry
 
 end
+end Stacks

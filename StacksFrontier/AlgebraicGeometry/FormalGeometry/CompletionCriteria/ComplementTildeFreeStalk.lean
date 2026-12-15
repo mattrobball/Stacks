@@ -78,7 +78,7 @@ theorem map_pointStalkRingEquiv_stalk_idealOnOpen {f : S.A} (hI : S.I = Ideal.sp
     (Ideal.span {f}).map
         (algebraMap S.A (Localization.AtPrime (underlyingPrime S y).asIdeal)) =
       Ideal.map (pointStalkRingEquiv S y).toRingHom
-        (IdealSheafData.stalk (idealOnOpen S) y ^ 1) := by
+        (AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y ^ 1) := by
   rw [pow_one, stalk_idealOnOpen_eq_span_germOfBase S hI y, Ideal.map_span, Ideal.map_span,
     Set.image_singleton, Set.image_singleton]
   exact congrArg (fun t => Ideal.span {t}) (pointStalkRingEquiv_germOfBase S y f).symm
@@ -86,7 +86,7 @@ theorem map_pointStalkRingEquiv_stalk_idealOnOpen {f : S.A} (hI : S.I = Ideal.sp
 /-- **The identification `𝒪_{U,y} ≅ A_𝔭` descends to the quotients by the stalk of `I 𝒪_U` and by
 `f A_𝔭`**, when `I = (f)` is principal. -/
 def stalkQuotientRingEquiv {f : S.A} (hI : S.I = Ideal.span {f}) :
-    (S.U.toScheme.presheaf.stalk y ⧸ IdealSheafData.stalk (idealOnOpen S) y ^ 1) ≃+*
+    (S.U.toScheme.presheaf.stalk y ⧸ AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y ^ 1) ≃+*
       (Localization.AtPrime (underlyingPrime S y).asIdeal ⧸
         (Ideal.span {f}).map
           (algebraMap S.A (Localization.AtPrime (underlyingPrime S y).asIdeal))) :=
@@ -98,12 +98,12 @@ actions of `𝒪_{U,y}` on the one quotient and of `A_𝔭` on the other: both a
 multiplication of representatives, and the isomorphism is induced by a ring map. -/
 theorem stalkQuotientRingEquiv_smul {f : S.A} (hI : S.I = Ideal.span {f})
     (c : S.U.toScheme.presheaf.stalk y)
-    (x : S.U.toScheme.presheaf.stalk y ⧸ IdealSheafData.stalk (idealOnOpen S) y ^ 1) :
+    (x : S.U.toScheme.presheaf.stalk y ⧸ AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y ^ 1) :
     stalkQuotientRingEquiv S y hI (c • x) =
       pointStalkRingEquiv S y c • stalkQuotientRingEquiv S y hI x := by
   obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective x
-  have hc : c • (Ideal.Quotient.mk (IdealSheafData.stalk (idealOnOpen S) y ^ 1) a) =
-      Ideal.Quotient.mk (IdealSheafData.stalk (idealOnOpen S) y ^ 1) (c * a) := rfl
+  have hc : c • (Ideal.Quotient.mk (AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y ^ 1) a) =
+      Ideal.Quotient.mk (AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y ^ 1) (c * a) := rfl
   rw [hc]
   change Ideal.Quotient.mk _ (pointStalkRingEquiv S y (c * a)) =
     pointStalkRingEquiv S y c • Ideal.Quotient.mk _ (pointStalkRingEquiv S y a)
@@ -131,7 +131,7 @@ theorem exists_linearEquiv_localizedModule_of_free_stalk
       ((Stacks.ModuleSkyscraper.modulesStalkFunctor S.U.toScheme y).obj G
         ≃ₗ[S.U.toScheme.presheaf.stalk y]
         (Fin r → (S.U.toScheme.presheaf.stalk y ⧸
-          IdealSheafData.stalk (idealOnOpen S) y ^ 1)))) :
+          AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y ^ 1)))) :
     ∃ r : ℕ, Nonempty
       (LocalizedModule (underlyingPrime S y).asIdeal.primeCompl (N : Type u)
         ≃ₗ[Localization.AtPrime (underlyingPrime S y).asIdeal]
@@ -144,7 +144,7 @@ theorem exists_linearEquiv_localizedModule_of_free_stalk
   set μ := ((Stacks.ModuleSkyscraper.modulesStalkFunctor S.U.toScheme y).mapIso e0).toLinearEquiv
     with hμ
   set θ : (Fin r → (S.U.toScheme.presheaf.stalk y ⧸
-        IdealSheafData.stalk (idealOnOpen S) y ^ 1)) ≃+
+        AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y ^ 1)) ≃+
       (Fin r → (Localization.AtPrime (underlyingPrime S y).asIdeal ⧸
         (Ideal.span {f}).map
           (algebraMap S.A (Localization.AtPrime (underlyingPrime S y).asIdeal)))) :=

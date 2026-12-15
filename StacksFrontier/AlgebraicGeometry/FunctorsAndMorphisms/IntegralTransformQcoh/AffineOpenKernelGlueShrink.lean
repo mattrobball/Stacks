@@ -44,10 +44,11 @@ identification at `U'`.
 * [Stacks Project, Tag 00AM](https://stacks.math.columbia.edu/tag/00AM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -74,20 +75,20 @@ kernels follows from the same condition on the underlying sheaves of modules. -/
 theorem sourceChangeKernel_cocycle_of_pullbackCompIsoOfEq (R : Type u) [CommRing R]
     (Y : Over (Spec (.of R))) {W V V' : Over (Spec (.of R))} (j : V ⟶ W) (j' : V' ⟶ V)
     {m : V' ⟶ W} (hm : j' ≫ j = m)
-    {K : Scheme.QuasicoherentModules (pullback W.hom Y.hom)}
-    {L : Scheme.QuasicoherentModules (pullback V.hom Y.hom)}
-    {N : Scheme.QuasicoherentModules (pullback V'.hom Y.hom)}
+    {K : Scheme.QuasicoherentModules (Limits.pullback W.hom Y.hom)}
+    {L : Scheme.QuasicoherentModules (Limits.pullback V.hom Y.hom)}
+    {N : Scheme.QuasicoherentModules (Limits.pullback V'.hom Y.hom)}
     (ρ : sourceChangeKernel R W V Y j K ≅ L) (ρ' : sourceChangeKernel R V V' Y j' L ≅ N)
     (ρ'' : sourceChangeKernel R W V' Y m K ≅ N)
     (σ : (Scheme.Modules.pullback (sourceChangeMap R W V Y j)).obj K.obj ≅ L.obj)
     (σ' : (Scheme.Modules.pullback (sourceChangeMap R V V' Y j')).obj L.obj ≅ N.obj)
     (σ'' : (Scheme.Modules.pullback (sourceChangeMap R W V' Y m)).obj K.obj ≅ N.obj)
     (hσ : σ.hom = (ObjectProperty.ι (SheafOfModules.isQuasicoherent
-      (pullback V.hom Y.hom).ringCatSheaf)).map ρ.hom)
+      (Limits.pullback V.hom Y.hom).ringCatSheaf)).map ρ.hom)
     (hσ' : σ'.hom = (ObjectProperty.ι (SheafOfModules.isQuasicoherent
-      (pullback V'.hom Y.hom).ringCatSheaf)).map ρ'.hom)
+      (Limits.pullback V'.hom Y.hom).ringCatSheaf)).map ρ'.hom)
     (hσ'' : σ''.hom = (ObjectProperty.ι (SheafOfModules.isQuasicoherent
-      (pullback V'.hom Y.hom).ringCatSheaf)).map ρ''.hom)
+      (Limits.pullback V'.hom Y.hom).ringCatSheaf)).map ρ''.hom)
     (hk : sourceChangeMap R V V' Y j' ≫ sourceChangeMap R W V Y j =
       sourceChangeMap R W V' Y m)
     (h : (pullbackCompIsoOfEq (sourceChangeMap R V V' Y j')
@@ -107,7 +108,7 @@ theorem sourceChangeKernel_cocycle_of_pullbackCompIsoOfEq (R : Type u) [CommRing
   rw [hσ, hσ', hσ''] at key
   rw [eqToHom_refl, Category.id_comp]
   refine (ObjectProperty.ι (SheafOfModules.isQuasicoherent
-    (pullback V'.hom Y.hom).ringCatSheaf)).map_injective (Eq.trans ?_ key)
+    (Limits.pullback V'.hom Y.hom).ringCatSheaf)).map_injective (Eq.trans ?_ key)
   rw [Functor.map_comp, Functor.map_comp]
   rfl
 
@@ -289,7 +290,7 @@ def gluedSourceChangeIso {U : X.left.Opens} (hU : IsAffineOpen U) :
 theorem map_gluedSourceChangeIso_hom {U : X.left.Opens} (hU : IsAffineOpen U) :
     (D.gluedRho hU).hom =
       (ObjectProperty.ι (SheafOfModules.isQuasicoherent
-        (pullback (openSubOver R X U).hom Y.hom).ringCatSheaf)).map
+        (Limits.pullback (openSubOver R X U).hom Y.hom).ringCatSheaf)).map
           (D.gluedSourceChangeIso hU).hom := rfl
 
 /-- `AlgebraicGeometry.AffineOpenKernelFamily.gluedChartIso_shrink` with the chart of the larger
@@ -360,3 +361,4 @@ end AffineOpenKernelFamily
 end AlgebraicGeometry
 
 end
+end Stacks

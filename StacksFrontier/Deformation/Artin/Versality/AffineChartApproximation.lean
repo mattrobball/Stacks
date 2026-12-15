@@ -56,9 +56,10 @@ different instance and the statements proved about the first do not typecheck ag
 * [Stacks Project, Tag 07X6](https://stacks.math.columbia.edu/tag/07X6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 namespace Deformation.Artin
 
@@ -120,7 +121,7 @@ public theorem isVersalAt_of_forall_approximation
     (iΛ : Spec (CommRingCat.of Λ) ⟶ S) [IsOpenImmersion iΛ]
     (hbase : Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ = toS)
     {F : Type v} [Category.{w} F] (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (x : F) (hx : (p ⋙ Over.post B.inclusion).obj x = Over.mk toS)
     (u₀ : Spec (CommRingCat.of A))
     (hu₀ : AlgebraicGeometry.IsFiniteTypePoint u₀)
@@ -220,3 +221,4 @@ public theorem isVersalAt_of_forall_approximation
 end Deformation.Artin
 
 end
+end Stacks

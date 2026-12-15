@@ -84,9 +84,10 @@ from that of `Sigma.desc φ` because the latter factors through it, each `φ i` 
 * [Stacks Project, Tag 06NF](https://stacks.math.columbia.edu/tag/06NF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Morphisms
 
 universe u
@@ -116,7 +117,7 @@ theorem hasUniversallyBoundedFibers_of_factorsThrough
   obtain ⟨n, hn⟩ := hφ
   refine ⟨n, fun k _ T e ξ => ?_⟩
   obtain ⟨V, p, i, r, hrn, hrank, hsq⟩ := hn k T e (ξ ≫ Y.ι)
-  exact ⟨V, p, i, r, hrn, hrank, _root_.CategoryTheory.isPullback_of_comp_mono Y.ι hsq⟩
+  exact ⟨V, p, i, r, hrn, hrank, CategoryTheory.isPullback_of_comp_mono Y.ι hsq⟩
 
 /-! ### An open subspace of an open subspace, read inside the ambient presheaf -/
 
@@ -272,3 +273,4 @@ theorem exists_denseRange_isRepresentable_isOpenSubspace_of_isReasonableSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

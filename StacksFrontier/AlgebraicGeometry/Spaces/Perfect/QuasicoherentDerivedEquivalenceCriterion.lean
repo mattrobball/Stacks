@@ -53,6 +53,7 @@ The cone `G` of `M ⟶ Rk_*(M|_{W₂})` restricts to zero on `W₂`, `k` being a
 * [Stacks Project, Tag 08GW](https://stacks.math.columbia.edu/tag/08GW)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.abelian_quasicoherentSheaves_algebraicSpace
 attribute [local instance]
   AlgebraicGeometry.Space.isClosedUnderCokernels_quasicoherentSheaves_algebraicSpace
@@ -69,7 +70,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open CategoryTheory.PushforwardMayerVietoris
 
 attribute [-instance] Stacks.ModulesOnACategory.ChaoticComparison.sheafOfModules_hasDerivedCategory
@@ -77,6 +78,7 @@ attribute [-instance] Stacks.ModulesOnACategory.ChaoticComparison.sheafOfModules
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
@@ -84,7 +86,7 @@ attribute [local instance] HasDerivedCategory.standard etaleModulePullback_addit
   smallEtaleRingedSite_wEqualsLocallyBijective_addCommGrpCat
   hasRightDerivedFunctor_mapHomotopyCategory_modules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Generalities -/
 
@@ -223,7 +225,7 @@ lemma isZero_mapDerivedCategory_etaleModulePullback_comp {T U Y : AlgebraicSpace
   ((etaleModulePullback.{u, u} B S hS a ha).mapDerivedCategory.map_isZero h).of_iso
     ((Stacks.Homology.mapDerivedCategoryIsoOfIso _ _
         (etaleModulePullbackCompIso B S hS a b ha hb hab).symm).app N ≪≫
-      (Functor.mapDerivedCategoryComp (etaleModulePullback.{u, u} B S hS b hb)
+      (CategoryTheory.Functor.mapDerivedCategoryComp (etaleModulePullback.{u, u} B S hS b hb)
         (etaleModulePullback.{u, u} B S hS a ha)).app N)
 
 variable {W : AlgebraicSpaces B S hS} {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -340,7 +342,7 @@ theorem coheratorClaim_step
     (isZero_mapDerivedCategory_etaleModulePullback_comp B S hS e₁
       (openSubspaceHom B S hS _ hW₁) he₁ (isEtale_openSubspaceHom B S hS _ hW₁) he₁k M
         hvan).of_iso <|
-      (Functor.mapDerivedCategoryComp (etaleModulePullback.{u, u} B S hS k hk)
+      (CategoryTheory.Functor.mapDerivedCategoryComp (etaleModulePullback.{u, u} B S hS k hk)
         (etaleModulePullback.{u, u} B S hS o ho)).symm.app M ≪≫
       (Stacks.Homology.mapDerivedCategoryIsoOfIso _ _
         (etaleModulePullbackCompIso B S hS o k ho hk hok)).app M ≪≫
@@ -404,7 +406,7 @@ theorem coheratorClaim_step
         (modulePushforwardCompIso B S hS f' k) (ComplexShape.up ℤ)) DerivedCategory.Qh)
   let e₄' : (etaleModulePullback.{u, u} B S hS f' hf').mapDerivedCategory.obj M' ≅
       (etaleModulePullback.{u, u} B S hS (f' ≫ k) hg).mapDerivedCategory.obj M :=
-    (Functor.mapDerivedCategoryComp (etaleModulePullback.{u, u} B S hS k hk)
+    (CategoryTheory.Functor.mapDerivedCategoryComp (etaleModulePullback.{u, u} B S hS k hk)
         (etaleModulePullback.{u, u} B S hS f' hf')).symm.app M ≪≫
       (Stacks.Homology.mapDerivedCategoryIsoOfIso _ _
         (etaleModulePullbackCompIso B S hS f' k hf' hk hg)).app M
@@ -435,7 +437,7 @@ lemma coheratorClaim_top (hW : IsOpenSubspace B S hS (⊤ : Subfunctor X.obj)) :
 
 /-- **`C(∅)`: every object of `D_QCoh(𝒪_X)` is good**, by the induction principle of Stacks 09IT
 started at the empty open subspace, the dévissage step propagating `C` downwards. -/
-theorem coheratorClaim_sheafify_bot (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem coheratorClaim_sheafify_bot (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hXqc : IsQuasiCompactSpace B S hS X.obj) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (hcrit : AffineEtaleChartsDerivedPushforwardComputedOnKInjectives B S hS X) :
     CoheratorClaim B S hS X (isOpenSubspace_sheafify_bot B S hS X.obj X.property) := by
@@ -464,7 +466,7 @@ quasi-compact and quasi-separated algebraic space `X` such that, for every étal
 with `V` affine, the direct image preserves quasi-coherence and some right derived functor
 `Rg_*` is computed by `g_*` on K-injective complexes of quasi-coherent modules. -/
 theorem quasicoherentDerivedComparison_isEquivalence_of_forall_affineEtale
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hXqc : IsQuasiCompactSpace B S hS X.obj) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (hcrit : AffineEtaleChartsDerivedPushforwardComputedOnKInjectives B S hS X) :
     (quasicoherentDerivedComparison B S hS X.obj X.property).IsEquivalence :=
@@ -477,3 +479,4 @@ end Induction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

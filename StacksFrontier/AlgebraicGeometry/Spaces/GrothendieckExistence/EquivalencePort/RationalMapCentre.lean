@@ -45,7 +45,7 @@ universe u
 
 namespace Stacks.ProjectiveExtension
 
-open _root_.Stacks.ProjectiveExtension.C1573 _root_.AlgebraicGeometry.C1573
+open _root_.Stacks.ProjectiveExtension.C1573 _root_.Stacks.AlgebraicGeometry.C1573
 variable {V Y : Scheme.{u}} [IsAffine V] [IsAffine Y] (U : V.Opens) (I : Ideal Γ(V, ⊤)) {m : ℕ}
   (g : Fin (m + 1) → Γ(V, U))
 
@@ -115,67 +115,67 @@ end Stacks.ProjectiveExtension
 
 namespace AlgebraicGeometry.Space
 
-open _root_.AlgebraicGeometry.C1573 _root_.AlgebraicGeometry.Space.C1573
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+open _root_.Stacks.AlgebraicGeometry.C1573 _root_.AlgebraicGeometry.Space.C1573
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 section Centre
 
-variable {B S hS} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {U : BigFppfOver B S hS}
+variable {B S hS} {X : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {U : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
   {φ : yoneda.obj U ⟶ X}
   (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
+    (@Surjective.{u} : MorphismProperty Scheme.{u}) (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) φ)
   (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj (atlasRelation B S hS hs))]
-  (U₀ : ((BigFppfOver.toScheme B S hS).obj U).Opens)
-  (I₀ : Ideal Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) {m : ℕ}
-  (g₀ : Fin (m + 1) → Γ((BigFppfOver.toScheme B S hS).obj U, U₀))
+    (@Etale.{u} : MorphismProperty Scheme.{u}) (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) φ)
+  [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)]
+  [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (Stacks.AlgebraicGeometry.Space.atlasRelation B S hS hs))]
+  (U₀ : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).Opens)
+  (I₀ : Ideal Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)) {m : ℕ}
+  (g₀ : Fin (m + 1) → Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, U₀))
 
 include he in
 /-- **The centre of a rational map on an affine atlas is invariant under the relation** when the
 data of the rational map are: the two preimages of the open, the two extensions of the ideal and
 the two pullbacks of the functions agree on the relation. -/
-theorem C1573.isInvariantSubscheme_centreSheaf
-    (hU : IsCompact (U₀ : Set ((BigFppfOver.toScheme B S hS).obj U)))
-    (hU' : _root_.IsQuasiSeparated (U₀ : Set ((BigFppfOver.toScheme B S hS).obj U)))
-    (hpq : (BigFppfOver.toScheme B S hS).map (atlasRelationTarget B S hS hs) ⁻¹ᵁ U₀ =
-      (BigFppfOver.toScheme B S hS).map (atlasRelationSource B S hS hs) ⁻¹ᵁ U₀)
-    (hI : I₀.map ((BigFppfOver.toScheme B S hS).map (atlasRelationTarget B S hS hs)).appTop.hom =
-      I₀.map ((BigFppfOver.toScheme B S hS).map (atlasRelationSource B S hS hs)).appTop.hom)
-    (hg : ∀ l, ((BigFppfOver.toScheme B S hS).obj (atlasRelation B S hS hs)).presheaf.map
+theorem _root_.Stacks.AlgebraicGeometry.Space.C1573.isInvariantSubscheme_centreSheaf
+    (hU : IsCompact (U₀ : Set ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)))
+    (hU' : _root_.IsQuasiSeparated (U₀ : Set ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)))
+    (hpq : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Stacks.AlgebraicGeometry.Space.atlasRelationTarget B S hS hs) ⁻¹ᵁ U₀ =
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Stacks.AlgebraicGeometry.Space.atlasRelationSource B S hS hs) ⁻¹ᵁ U₀)
+    (hI : I₀.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Stacks.AlgebraicGeometry.Space.atlasRelationTarget B S hS hs)).appTop.hom =
+      I₀.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Stacks.AlgebraicGeometry.Space.atlasRelationSource B S hS hs)).appTop.hom)
+    (hg : ∀ l, ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (Stacks.AlgebraicGeometry.Space.atlasRelation B S hS hs)).presheaf.map
         (eqToHom hpq.symm).op
-        (((BigFppfOver.toScheme B S hS).map (atlasRelationTarget B S hS hs)).app U₀ (g₀ l)) =
-      ((BigFppfOver.toScheme B S hS).map (atlasRelationSource B S hS hs)).app U₀ (g₀ l)) :
-    IsInvariantSubscheme B S hS hs
+        (((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Stacks.AlgebraicGeometry.Space.atlasRelationTarget B S hS hs)).app U₀ (g₀ l)) =
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Stacks.AlgebraicGeometry.Space.atlasRelationSource B S hS hs)).app U₀ (g₀ l)) :
+    Stacks.AlgebraicGeometry.Space.IsInvariantSubscheme B S hS hs
       (Subobject.mk (Stacks.ProjectiveExtension.C1573.centreSheaf U₀ I₀ g₀).subschemeι) := by
-  have := etale_atlasRelationSource B S hS hs he
-  have := etale_atlasRelationTarget B S hS hs he
-  exact isInvariantSubscheme_ofIdealTop B S hS hs _
+  have := Stacks.AlgebraicGeometry.Space.etale_atlasRelationSource B S hS hs he
+  have := Stacks.AlgebraicGeometry.Space.etale_atlasRelationTarget B S hS hs he
+  exact Stacks.AlgebraicGeometry.Space.C1573.isInvariantSubscheme_ofIdealTop B S hS hs _
     (Stacks.ProjectiveExtension.C1573.map_centre_appTop_eq U₀ I₀ g₀ _ _ hU hU' hpq hI hg)
 
 include he in
 /-- **The centre of a rational map on an affine atlas descends to a closed subspace** whose
 preimage on the atlas is the centre, under the compatibility hypotheses of
 `AlgebraicGeometry.Space.C1573.isInvariantSubscheme_centreSheaf`. -/
-theorem C1573.exists_closedSubspace_preimage_eq_centreSheaf (hX : IsAlgebraicSpace B S hS X)
-    (hU : IsCompact (U₀ : Set ((BigFppfOver.toScheme B S hS).obj U)))
-    (hU' : _root_.IsQuasiSeparated (U₀ : Set ((BigFppfOver.toScheme B S hS).obj U)))
-    (hpq : (BigFppfOver.toScheme B S hS).map (atlasRelationTarget B S hS hs) ⁻¹ᵁ U₀ =
-      (BigFppfOver.toScheme B S hS).map (atlasRelationSource B S hS hs) ⁻¹ᵁ U₀)
-    (hI : I₀.map ((BigFppfOver.toScheme B S hS).map (atlasRelationTarget B S hS hs)).appTop.hom =
-      I₀.map ((BigFppfOver.toScheme B S hS).map (atlasRelationSource B S hS hs)).appTop.hom)
-    (hg : ∀ l, ((BigFppfOver.toScheme B S hS).obj (atlasRelation B S hS hs)).presheaf.map
+theorem _root_.Stacks.AlgebraicGeometry.Space.C1573.exists_closedSubspace_preimage_eq_centreSheaf (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X)
+    (hU : IsCompact (U₀ : Set ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)))
+    (hU' : _root_.IsQuasiSeparated (U₀ : Set ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)))
+    (hpq : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Stacks.AlgebraicGeometry.Space.atlasRelationTarget B S hS hs) ⁻¹ᵁ U₀ =
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Stacks.AlgebraicGeometry.Space.atlasRelationSource B S hS hs) ⁻¹ᵁ U₀)
+    (hI : I₀.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Stacks.AlgebraicGeometry.Space.atlasRelationTarget B S hS hs)).appTop.hom =
+      I₀.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Stacks.AlgebraicGeometry.Space.atlasRelationSource B S hS hs)).appTop.hom)
+    (hg : ∀ l, ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (Stacks.AlgebraicGeometry.Space.atlasRelation B S hS hs)).presheaf.map
         (eqToHom hpq.symm).op
-        (((BigFppfOver.toScheme B S hS).map (atlasRelationTarget B S hS hs)).app U₀ (g₀ l)) =
-      ((BigFppfOver.toScheme B S hS).map (atlasRelationSource B S hS hs)).app U₀ (g₀ l)) :
-    ∃ Z : ClosedSubspaces B S hS X, Z.val.preimage φ =
-      subschemePoints B S hS
+        (((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Stacks.AlgebraicGeometry.Space.atlasRelationTarget B S hS hs)).app U₀ (g₀ l)) =
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Stacks.AlgebraicGeometry.Space.atlasRelationSource B S hS hs)).app U₀ (g₀ l)) :
+    ∃ Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X, Z.val.preimage φ =
+      Stacks.AlgebraicGeometry.Space.subschemePoints B S hS
         (Subobject.mk (Stacks.ProjectiveExtension.C1573.centreSheaf U₀ I₀ g₀).subschemeι) := by
-  have hinv := isInvariantSubscheme_centreSheaf hs he U₀ I₀ g₀ hU hU' hpq hI hg
-  refine ⟨⟨invariantSubspace B S hS φ _,
-    isClosedSubspace_invariantSubspace_subschemeι B S hS ⟨X, hX⟩ hs he _ hinv⟩, ?_⟩
-  exact preimage_invariantSubspace B S hS hs _ hinv
+  have hinv := Stacks.AlgebraicGeometry.Space.C1573.isInvariantSubscheme_centreSheaf hs he U₀ I₀ g₀ hU hU' hpq hI hg
+  refine ⟨⟨Stacks.AlgebraicGeometry.Space.invariantSubspace B S hS φ _,
+    Stacks.AlgebraicGeometry.Space.isClosedSubspace_invariantSubspace_subschemeι B S hS ⟨X, hX⟩ hs he _ hinv⟩, ?_⟩
+  exact Stacks.AlgebraicGeometry.Space.preimage_invariantSubspace B S hS hs _ hinv
 
 end Centre
 

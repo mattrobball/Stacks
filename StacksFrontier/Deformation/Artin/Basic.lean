@@ -40,7 +40,8 @@ the implications themselves do not require them.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace Deformation.Artin
 
@@ -82,3 +83,4 @@ public theorem schlessingerConditionS2_isomorphismClasses_of_isDeformationCatego
     (schlessingerConditionS2_of_satisfiesRS h𝓕.satisfiesRS) (Or.inl h𝓕.predeformation)
 
 end Deformation.Artin
+end Stacks

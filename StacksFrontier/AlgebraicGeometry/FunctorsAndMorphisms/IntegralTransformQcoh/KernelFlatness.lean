@@ -106,20 +106,22 @@ abelian groups both preserving and reflecting finite limits.
 * [Stacks Project, Tag 01U4](https://stacks.math.columbia.edu/tag/01U4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 -- `AlgebraicGeometry` is not opened: everything below is inside that namespace already, and
 -- opening it as well would demote its names from taking precedence to competing on equal terms
 -- with the other opened namespaces, so a later `AlgebraicGeometry.pullback` or the like would
 -- make a name in this file ambiguous rather than resolve it.
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.TopologicalSpace Opposite
 open AlgebraicGeometry.IntegralTransformQcoh
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The module structure on the sections of a quasi-coherent `𝒪_S`-module over the sections of
 the structure sheaf of `S`, for a module presented as an object of the full subcategory of
@@ -132,7 +134,7 @@ elaborate; the alternative of making `AlgebraicGeometry.Scheme.Modules` reducibl
 elaboration at the mercy of whatever other paths instance search can then find.  It is
 `instance_reducible`, so it is interchangeable with Mathlib's instance for unification. -/
 @[instance_reducible]
-def qcohSectionsModule {S : Scheme.{u}}
+def qcohSectionsModule {S : AlgebraicGeometry.Scheme.{u}}
     (K : (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory) (U : S.Opens) :
     Module Γ(S, U) Γ(K.obj, U) :=
   let M : S.Modules := K.obj
@@ -142,9 +144,9 @@ attribute [local instance] qcohSectionsModule
 
 /-- The `R`-algebra structure on the ring of global functions of a scheme over `R`, through the
 global sections of the structure morphism. -/
-abbrev overSectionsAlgebra (R : Type u) [CommRing R] (X : Over (Spec (.of R))) :
+abbrev overSectionsAlgebra (R : Type u) [CommRing R] (X : Over (AlgebraicGeometry.Spec (.of R))) :
     Algebra R Γ(X.left, ⊤) :=
-  (((Scheme.ΓSpecIso (.of R)).inv ≫ X.hom.appTop)).hom.toAlgebra
+  (((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫ X.hom.appTop)).hom.toAlgebra
 
 attribute [local instance] overSectionsAlgebra
 
@@ -153,32 +155,32 @@ affine schemes and a quasi-coherent module `G` on `Z`, flatness of the global se
 a module over the ring of global functions of `S` is flatness of `G` over `S`.  This is the
 affine-open criterion of Tag 01U4 at the one-element covers of `S` and of `Z` by the whole
 space. -/
-theorem isFlatOver_of_flat_sections_top {S Z : Scheme.{u}} (f : Z ⟶ S) [IsAffine S] [IsAffine Z]
+theorem isFlatOver_of_flat_sections_top {S Z : AlgebraicGeometry.Scheme.{u}} (f : Z ⟶ S) [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine Z]
     (G : Z.Modules) [G.IsQuasicoherent]
     (h : @Module.Flat Γ(S, ⊤) Γ(G, ⊤) _ _
       (Module.compHom Γ(G, ⊤) (f.appLE ⊤ ⊤ le_rfl).hom)) :
     IsFlatOver f.toLRSHom.toShHom G := by
   refine ((isFlatOver_tfae f G).out 4 1).mp ?_
   refine ⟨PUnit.{u + 1}, fun _ => ⊤, IsOpenCover.mk iSup_const,
-    fun _ => isAffineOpen_top S, ?_⟩
+    fun _ => AlgebraicGeometry.isAffineOpen_top S, ?_⟩
   intro _
   refine ⟨PUnit.{u + 1}, fun _ => ⊤, iSup_const.trans (f.preimage_top).symm,
-    fun _ => isAffineOpen_top Z, ?_⟩
+    fun _ => AlgebraicGeometry.isAffineOpen_top Z, ?_⟩
   intro _
   exact h
 
 /-- **Direct image of quasi-coherent modules.**  Along a quasi-compact quasi-separated morphism
 of schemes the direct image of a quasi-coherent module is quasi-coherent, by Tag 01LC, so direct
 image restricts to a functor between the categories of quasi-coherent modules. -/
-def qcohPushforward {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f] [QuasiSeparated f] :
+def qcohPushforward {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] :
     (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ⥤
       (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory :=
-  ObjectProperty.lift _ (ObjectProperty.ι _ ⋙ Scheme.Modules.pushforward f)
+  ObjectProperty.lift _ (ObjectProperty.ι _ ⋙ AlgebraicGeometry.Scheme.Modules.pushforward f)
     (fun M => @pushforward_isQuasicoherent _ _ f _ _ M.obj M.property)
 
 /-- The direct image of quasi-coherent modules along an isomorphism of schemes is an equivalence
 of categories, with the direct image along the inverse isomorphism as its inverse. -/
-def qcohPushforwardEquivOfIso {X Y : Scheme.{u}} (e : X ≅ Y) :
+def qcohPushforwardEquivOfIso {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y) :
     (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ≌
       (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory :=
   CategoryTheory.Equivalence.mk (qcohPushforward e.hom) (qcohPushforward e.inv)
@@ -198,20 +200,20 @@ its ring of global functions are equivalent to its quasi-coherent modules.  The 
 equivalence is the global sections: it is the Spec--Γ dictionary composed with the direct image
 along `AlgebraicGeometry.Scheme.isoSpec`, and the sections of a direct image over `⊤` are the
 sections of the original module over `⊤`. -/
-def affineGammaEquivalence (X : Scheme.{u}) [IsAffine X] :
+def affineGammaEquivalence (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X] :
     ModuleCat.{u} Γ(X, ⊤) ≌ (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory :=
-  tildeEquiv.trans (qcohPushforwardEquivOfIso X.isoSpec.symm)
+  AlgebraicGeometry.tildeEquiv.trans (qcohPushforwardEquivOfIso X.isoSpec.symm)
 
 /-- The structure sheaf of a scheme, as an object of the category of its quasi-coherent
 modules. -/
-private abbrev unitQcoh (Z : Scheme.{u}) :
+private abbrev unitQcoh (Z : AlgebraicGeometry.Scheme.{u}) :
     (SheafOfModules.isQuasicoherent Z.ringCatSheaf).FullSubcategory :=
   ⟨SheafOfModules.unit Z.ringCatSheaf,
     Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit Z⟩
 
 /-- On global sections, multiplication by a global function of the structure sheaf is
 multiplication by that function. -/
-private lemma sectionScalar_app_top (Z : Scheme.{u}) (c : Γ(Z, ⊤)) (M : Z.Modules)
+private lemma sectionScalar_app_top (Z : AlgebraicGeometry.Scheme.{u}) (c : Γ(Z, ⊤)) (M : Z.Modules)
     (x : Γ(M, ⊤)) :
     (sectionScalar Z c M).val.app (op ⊤) x = c • x := by
   change (Z.presheaf.map (⊤ : Z.Opens).leTop.op) c • x = c • x
@@ -222,7 +224,7 @@ private lemma sectionScalar_app_top (Z : Scheme.{u}) (c : Γ(Z, ⊤)) (M : Z.Mod
 
 /-- The global sections of the structure sheaf of an affine scheme are its ring of global
 functions, as a module over itself. -/
-private def unitSectionsIso (X : Scheme.{u}) [IsAffine X] :
+private def unitSectionsIso (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X] :
     (affineGammaEquivalence X).inverse.obj (unitQcoh X) ≅ ModuleCat.of Γ(X, ⊤) Γ(X, ⊤) :=
   @LinearEquiv.toModuleIso Γ(X, ⊤) _
     (((affineGammaEquivalence X).inverse.obj (unitQcoh X) : Type u)) Γ(X, ⊤)
@@ -231,13 +233,13 @@ private def unitSectionsIso (X : Scheme.{u}) [IsAffine X] :
 
 /-- The global sections of quasi-coherent modules on an affine scheme, as a functor to abelian
 groups. -/
-private abbrev qcohSectionsAddFunctor (Z : Scheme.{u}) [IsAffine Z] :
+private abbrev qcohSectionsAddFunctor (Z : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine Z] :
     (SheafOfModules.isQuasicoherent Z.ringCatSheaf).FullSubcategory ⥤ AddCommGrpCat.{u} :=
   (affineGammaEquivalence Z).inverse ⋙ forget₂ (ModuleCat.{u} Γ(Z, ⊤)) AddCommGrpCat.{u}
 
 /-- Multiplication by a global function, as an endomorphism of the structure sheaf in the
 category of quasi-coherent modules. -/
-private abbrev unitScalarHom (Z : Scheme.{u}) (s : Γ(Z, ⊤)) : unitQcoh Z ⟶ unitQcoh Z :=
+private abbrev unitScalarHom (Z : AlgebraicGeometry.Scheme.{u}) (s : Γ(Z, ⊤)) : unitQcoh Z ⟶ unitQcoh Z :=
   ObjectProperty.homMk (sectionScalar Z s (SheafOfModules.unit Z.ringCatSheaf))
 
 section Affine
@@ -248,24 +250,24 @@ private lemma comp_comm_of_comm_squares {C : Type*} [Category C] {A B D : C} {f 
     (h2 : f' ≫ k = k ≫ f'') : f ≫ g ≫ k = (g ≫ k) ≫ f'' := by
   rw [← Category.assoc, h1, Category.assoc, h2, Category.assoc]
 
-variable (R : Type u) [CommRing R] (X Y : Over (Spec (.of R)))
-  [IsAffine X.left] [IsAffine Y.left]
-  (K : (SheafOfModules.isQuasicoherent (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
+variable (R : Type u) [CommRing R] (X Y : Over (AlgebraicGeometry.Spec (.of R)))
+  [AlgebraicGeometry.IsAffine X.left] [AlgebraicGeometry.IsAffine Y.left]
+  (K : (SheafOfModules.isQuasicoherent (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
 
 /-- The direct image of the kernel along the second projection, as a quasi-coherent module on
 `Y`. -/
 private abbrev kernelPushforwardQcoh :
     (SheafOfModules.isQuasicoherent Y.left.ringCatSheaf).FullSubcategory :=
-  letI : IsAffineHom (pullback.snd X.hom Y.hom) := isAffineHom_pullback_snd R X Y
-  ⟨(Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).obj K.obj,
+  letI : AlgebraicGeometry.IsAffineHom (pullback.snd X.hom Y.hom) := isAffineHom_pullback_snd R X Y
+  ⟨(AlgebraicGeometry.Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).obj K.obj,
     @pushforward_isQuasicoherent _ _ (pullback.snd X.hom Y.hom) _ _ K.obj K.property⟩
 
 /-- Multiplication by the pullback of a global function of `X`, as an endomorphism of the direct
 image of the kernel along the second projection. -/
 private abbrev kernelScalarHom (s : Γ(X.left, ⊤)) :
     kernelPushforwardQcoh R X Y K ⟶ kernelPushforwardQcoh R X Y K :=
-  ObjectProperty.homMk ((Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).map
-    (sectionScalar (pullback X.hom Y.hom) ((pullback.fst X.hom Y.hom).appTop s) K.obj))
+  ObjectProperty.homMk ((AlgebraicGeometry.Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).map
+    (sectionScalar (Limits.pullback X.hom Y.hom) ((pullback.fst X.hom Y.hom).appTop s) K.obj))
 
 /-- The integral transform of the kernel, at the structure sheaf of `X`, is the direct image of
 the kernel along the second projection. -/
@@ -276,7 +278,7 @@ private def transformUnitQcohIso :
     ((quasicoherentIntegralTransformData R X Y K).comparison.app (unitQcoh X.left) ≪≫
       integralTransformUnitIso R X Y K.obj)
 
-omit [IsAffine Y.left] in
+omit [AlgebraicGeometry.IsAffine Y.left] in
 /-- At the structure sheaf of `X`, the integral transform takes multiplication by a global
 function of `X` to multiplication by its pullback to `X ×_R Y`. -/
 private lemma transformUnitQcohIso_sectionScalar (s : Γ(X.left, ⊤)) :
@@ -293,15 +295,15 @@ private lemma transformUnitQcohIso_sectionScalar (s : Γ(X.left, ⊤)) :
         (integralTransformUnitIso R X Y K.obj).hom) =
     ((quasicoherentIntegralTransformData R X Y K).comparison.hom.app (unitQcoh X.left) ≫
         (integralTransformUnitIso R X Y K.obj).hom) ≫
-      (Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).map
-        (sectionScalar (pullback X.hom Y.hom) ((pullback.fst X.hom Y.hom).appTop s) K.obj)
+      (AlgebraicGeometry.Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).map
+        (sectionScalar (Limits.pullback X.hom Y.hom) ((pullback.fst X.hom Y.hom).appTop s) K.obj)
   exact comp_comm_of_comm_squares h1 h2
 
 /-- The global sections of the kernel, as a module over the ring of global functions of `X`, in
 the spelling that the affine-open flatness criterion consumes. -/
 private abbrev kernelSourceModule : ModuleCat.{u} Γ(X.left, ⊤) :=
   (ModuleCat.restrictScalars ((pullback.fst X.hom Y.hom).appLE ⊤ ⊤ le_rfl).hom).obj
-    (ModuleCat.of Γ(pullback X.hom Y.hom, ⊤) Γ(K.obj, ⊤))
+    (ModuleCat.of Γ(Limits.pullback X.hom Y.hom, ⊤) Γ(K.obj, ⊤))
 
 /-- The global sections of the integral transform of the kernel, as a functor from the
 quasi-coherent modules on `X` to abelian groups. -/
@@ -344,7 +346,7 @@ private def generatorIso :
   (qcohSectionsAddFunctor Y.left).mapIso (transformUnitQcohIso R X Y K) ≪≫
     (forget₂ (ModuleCat.{u} Γ(X.left, ⊤)) AddCommGrpCat.{u}).mapIso (generatorUnitorIso R X Y K)
 
-omit [IsAffine Y.left] in
+omit [AlgebraicGeometry.IsAffine Y.left] in
 /-- The unit constraint sends a global section of the kernel to its tensor product with the
 unit global function of `X`. -/
 private lemma generatorUnitor_apply (z : ((kernelSourceModule R X Y K) : Type u)) :
@@ -365,13 +367,13 @@ private lemma generatorUnitor_sectionScalar (s : Γ(X.left, ⊤)) :
   apply AddCommGrpCat.hom_ext
   ext y
   change (generatorUnitor R X Y K).hom
-      ((sectionScalar (pullback X.hom Y.hom)
+      ((sectionScalar (Limits.pullback X.hom Y.hom)
         ((pullback.fst X.hom Y.hom).appTop s) K.obj).val.app (op ⊤) y) =
     ((MonoidalCategory.tensorRight (kernelSourceModule R X Y K)).map
         ((affineGammaEquivalence X.left).inverse.map (unitScalarHom X.left s))).hom
       ((generatorUnitor R X Y K).hom y)
   refine Eq.trans (congrArg (ModuleCat.Hom.hom (generatorUnitor R X Y K))
-    (sectionScalar_app_top (pullback X.hom Y.hom)
+    (sectionScalar_app_top (Limits.pullback X.hom Y.hom)
       ((pullback.fst X.hom Y.hom).appTop s) K.obj y)) ?_
   refine Eq.trans (generatorUnitor_apply R X Y K _) ?_
   refine Eq.trans ?_ (congrArg (ModuleCat.Hom.hom
@@ -394,8 +396,8 @@ private lemma generatorUnitor_sectionScalar (s : Γ(X.left, ⊤)) :
     (show ((kernelSourceModule R X Y K) : Type u) from y)) hg).symm
   have hconv : (pullback.fst X.hom Y.hom).appTop.hom s • (show Γ(K.obj, ⊤) from y) =
       ((pullback.fst X.hom Y.hom).appLE ⊤ ⊤ le_rfl).hom s • (show Γ(K.obj, ⊤) from y) :=
-    congrArg (fun (k : Γ(X.left, ⊤) ⟶ Γ(pullback X.hom Y.hom, ⊤)) =>
-      k.hom s • (show Γ(K.obj, ⊤) from y)) (Scheme.Hom.appLE_eq_app _).symm
+    congrArg (fun (k : Γ(X.left, ⊤) ⟶ Γ(Limits.pullback X.hom Y.hom, ⊤)) =>
+      k.hom s • (show Γ(K.obj, ⊤) from y)) (AlgebraicGeometry.Scheme.Hom.appLE_eq_app _).symm
   refine Eq.trans (congrArg (fun z => TensorProduct.tmul Γ(X.left, ⊤)
     ((unitSectionsIso X.left).inv.hom (1 : Γ(X.left, ⊤)))
     (show ((kernelSourceModule R X Y K) : Type u) from z)) hconv) ?_
@@ -480,9 +482,9 @@ direct-sum-preserving functor out of the quasi-coherent modules on an affine sch
 of `F` therefore makes the global sections of `K` flat over `Γ(X, ⊤)`, by the criterion of Tag
 0GNX, and that is flatness of `K` over `X` by the affine-open criterion of Tag 01U4. -/
 theorem isFlatOver_of_exactFunctor_affine (R : Type u) [CommRing R]
-    (X Y : Over (Spec (.of R))) [IsAffine X.left] [IsAffine Y.left]
+    (X Y : Over (AlgebraicGeometry.Spec (.of R))) [AlgebraicGeometry.IsAffine X.left] [AlgebraicGeometry.IsAffine Y.left]
     (K : (SheafOfModules.isQuasicoherent
-      (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
+      (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
     (F : (SheafOfModules.isQuasicoherent X.left.ringCatSheaf).FullSubcategory ⥤
       (SheafOfModules.isQuasicoherent Y.left.ringCatSheaf).FullSubcategory)
     (hFK : F ≅ quasicoherentIntegralTransform R X Y K)
@@ -508,3 +510,4 @@ end Affine
 end AlgebraicGeometry
 
 end
+end Stacks

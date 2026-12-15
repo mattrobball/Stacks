@@ -53,45 +53,47 @@ is the functor `RingedSpaceModuleAdjunction.modulePullback` of the statements by
 * [Stacks Project, Tag 02KH](https://stacks.math.columbia.edu/tag/02KH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The pullback of a free sheaf of modules along a morphism of schemes is the free sheaf on the
 same index type. -/
-noncomputable def schemeModulesPullbackObjFreeIso {Y Z : Scheme.{u}} (a : Y ⟶ Z) (I : Type u) :
-    (Scheme.Modules.pullback a).obj (SheafOfModules.free I) ≅ SheafOfModules.free I :=
+noncomputable def schemeModulesPullbackObjFreeIso {Y Z : AlgebraicGeometry.Scheme.{u}} (a : Y ⟶ Z) (I : Type u) :
+    (AlgebraicGeometry.Scheme.Modules.pullback a).obj (SheafOfModules.free I) ≅ SheafOfModules.free I :=
   letI : (SheafOfModules.pushforward a.toRingCatSheafHom).IsRightAdjoint :=
-    (Scheme.Modules.pullbackPushforwardAdjunction a).isRightAdjoint
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction a).isRightAdjoint
   haveI : (Opens.map a.base).Final := Stacks.Topology.final_opensMap _
   SheafOfModules.pullbackObjFreeIso a.toRingCatSheafHom I
 
 /-- **Transport of an identification of pullbacks along a map of squares.** If
 `p^* N ≅ q^* E` for `q : X₁ ⟶ X`, `p : X₁ ⟶ T`, and `φ : X₂ ⟶ X₁` satisfies `φ ≫ q = q'` and
 `φ ≫ p = p' ≫ h`, then `p'^* (h^* N) ≅ q'^* E`. -/
-theorem nonempty_pullback_iso_of_comp_eq {X X₁ X₂ T T' : Scheme.{u}} {q : X₁ ⟶ X}
+theorem nonempty_pullback_iso_of_comp_eq {X X₁ X₂ T T' : AlgebraicGeometry.Scheme.{u}} {q : X₁ ⟶ X}
     {p : X₁ ⟶ T} {q' : X₂ ⟶ X} {p' : X₂ ⟶ T'} (h : T' ⟶ T) (φ : X₂ ⟶ X₁) (hq : φ ≫ q = q')
     (hp : φ ≫ p = p' ≫ h) {E : X.Modules} {N : T.Modules}
-    (e : (Scheme.Modules.pullback p).obj N ≅ (Scheme.Modules.pullback q).obj E) :
-    Nonempty ((Scheme.Modules.pullback p').obj ((Scheme.Modules.pullback h).obj N) ≅
-      (Scheme.Modules.pullback q').obj E) :=
-  ⟨(Scheme.Modules.pullbackComp p' h).app N ≪≫
-    (Scheme.Modules.pullbackCongr hp.symm).app N ≪≫
-    ((Scheme.Modules.pullbackComp φ p).app N).symm ≪≫
-    (Scheme.Modules.pullback φ).mapIso e ≪≫
-    (Scheme.Modules.pullbackComp φ q).app E ≪≫
-    (Scheme.Modules.pullbackCongr hq).app E⟩
+    (e : (AlgebraicGeometry.Scheme.Modules.pullback p).obj N ≅ (AlgebraicGeometry.Scheme.Modules.pullback q).obj E) :
+    Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback p').obj ((AlgebraicGeometry.Scheme.Modules.pullback h).obj N) ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback q').obj E) :=
+  ⟨(AlgebraicGeometry.Scheme.Modules.pullbackComp p' h).app N ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr hp.symm).app N ≪≫
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp φ p).app N).symm ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullback φ).mapIso e ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp φ q).app E ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr hq).app E⟩
 
 /-- **The descent condition along a map of squares.** If the pullback of `E` along `q` is the
 pullback along `p` of a finite locally free module on `T`, and `φ : X₂ ⟶ X₁` satisfies
 `φ ≫ q = q'` and `φ ≫ p = p' ≫ h`, then the pullback of `E` along `q'` is the pullback along `p'`
 of a finite locally free module on `T'`, namely the pullback along `h` of the given one. -/
-theorem exists_pullback_iso_of_comp_eq {X X₁ X₂ T T' : Scheme.{u}}
+theorem exists_pullback_iso_of_comp_eq {X X₁ X₂ T T' : AlgebraicGeometry.Scheme.{u}}
     {E : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)} {q : X₁ ⟶ X}
     {p : X₁ ⟶ T} {q' : X₂ ⟶ X} {p' : X₂ ⟶ T'} (h : T' ⟶ T) (φ : X₂ ⟶ X₁) (hq : φ ≫ q = q')
     (hp : φ ≫ p = p' ≫ h)
@@ -104,14 +106,14 @@ theorem exists_pullback_iso_of_comp_eq {X X₁ X₂ T T' : Scheme.{u}}
         Nonempty ((modulePullback p'.toLRSHom.toShHom).obj N ≅
           (modulePullback q'.toLRSHom.toShHom).obj E) := by
   obtain ⟨N, hN, ⟨e⟩⟩ := H
-  exact ⟨(Scheme.Modules.pullback h).obj N,
+  exact ⟨(AlgebraicGeometry.Scheme.Modules.pullback h).obj N,
     SheafOfModules.IsFiniteLocallyFree.pullback_scheme h N hN,
     nonempty_pullback_iso_of_comp_eq (E := E) h φ hq hp e⟩
 
 /-- The base change along `h ≫ g` maps to the base change along `g` over `h`, and the resulting
 square is cartesian. -/
-private theorem exists_pullback_map_precomp {X S T T' : Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S)
-    (h : T' ⟶ T) : ∃ φ : pullback f (h ≫ g) ⟶ pullback f g,
+private theorem exists_pullback_map_precomp {X S T T' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S)
+    (h : T' ⟶ T) : ∃ φ : Limits.pullback f (h ≫ g) ⟶ Limits.pullback f g,
       φ ≫ pullback.fst f g = pullback.fst f (h ≫ g) ∧
       φ ≫ pullback.snd f g = pullback.snd f (h ≫ g) ≫ h ∧
       IsPullback φ (pullback.snd f (h ≫ g)) (pullback.snd f g) h := by
@@ -125,8 +127,8 @@ private theorem exists_pullback_map_precomp {X S T T' : Scheme.{u}} (f : X ⟶ S
 /-- **The descent condition is stable under precomposition.** If `E` descends along `g`, it
 descends along `h ≫ g`: the base change `X ×_S T'` maps to `X ×_S T` over `h`, and the pullback
 along `h` of the module on `T` witnesses the condition on `T'`. -/
-theorem DescendsFromBase.precomp {X S : Scheme.{u}} {f : X ⟶ S}
-    {E : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)} {T T' : Scheme.{u}}
+theorem DescendsFromBase.precomp {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
+    {E : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)} {T T' : AlgebraicGeometry.Scheme.{u}}
     (h : T' ⟶ T) {g : T ⟶ S} (hg : DescendsFromBase f E g) : DescendsFromBase f E (h ≫ g) :=
   let ⟨_, hq, hp, _⟩ := exists_pullback_map_precomp f g h
   exists_pullback_iso_of_comp_eq h _ hq hp hg
@@ -134,8 +136,8 @@ theorem DescendsFromBase.precomp {X S : Scheme.{u}} {f : X ⟶ S}
 /-- **The descent condition does not depend on the chosen fibre product.** For any cartesian
 square with projections `q : X' ⟶ X` and `p : X' ⟶ T`, `E` descends along `g` exactly when the
 pullback of `E` along `q` is the pullback along `p` of a finite locally free module on `T`. -/
-theorem descendsFromBase_iff_of_isPullback {X S : Scheme.{u}} {f : X ⟶ S}
-    {E : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)} {T X' : Scheme.{u}}
+theorem descendsFromBase_iff_of_isPullback {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
+    {E : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)} {T X' : AlgebraicGeometry.Scheme.{u}}
     {g : T ⟶ S} {q : X' ⟶ X} {p : X' ⟶ T} (H : IsPullback q p f g) :
     DescendsFromBase f E g ↔
       ∃ N : SheafOfModules.{u} (structureSheafRing T.toRingedSpace),
@@ -150,20 +152,20 @@ theorem descendsFromBase_iff_of_isPullback {X S : Scheme.{u}} {f : X ⟶ S}
 /-- A finite locally free module on a scheme is free of finite rank over the members of an affine
 open cover, in the form of an isomorphism of its pullback along the inclusion of each member with
 a free module of finite rank. -/
-theorem exists_affine_cover_pullback_iso_free {T : Scheme.{u}} (N : T.Modules)
+theorem exists_affine_cover_pullback_iso_free {T : AlgebraicGeometry.Scheme.{u}} (N : T.Modules)
     (hN : SheafOfModules.IsFiniteLocallyFree.{u, u, u} N) :
-    ∃ V : T → T.Opens, (∀ t, t ∈ V t) ∧ ∀ t, IsAffineOpen (V t) ∧ ∃ m : ℕ,
-      Nonempty ((Scheme.Modules.pullback (V t).ι).obj N ≅
+    ∃ V : T → T.Opens, (∀ t, t ∈ V t) ∧ ∀ t, AlgebraicGeometry.IsAffineOpen (V t) ∧ ∃ m : ℕ,
+      Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback (V t).ι).obj N ≅
         SheafOfModules.free (ULift.{u} (Fin m))) := by
   choose U hU I hI eU using (Stacks.Modules.isFiniteLocallyFree_iff_localGenerators N).2 hN
-  choose V hV htV hVU using fun t : T ↦ exists_isAffineOpen_mem_and_subset (hU t)
+  choose V hV htV hVU using fun t : T ↦ AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (hU t)
   refine ⟨V, htV, fun t ↦ ⟨hV t, ?_⟩⟩
   obtain ⟨m, ⟨σ⟩⟩ := Finite.exists_equiv_fin (I t)
   have hle : V t ≤ U t := hVU t
-  exact ⟨m, ⟨(Scheme.Modules.pullbackCongr (T.homOfLE_ι hle).symm).app N ≪≫
-    ((Scheme.Modules.pullbackComp (T.homOfLE hle) (U t).ι).app N).symm ≪≫
-    (Scheme.Modules.pullback (T.homOfLE hle)).mapIso
-      (((Scheme.Modules.restrictFunctorIsoPullback (U t).ι).app N).symm ≪≫ (eU t).some) ≪≫
+  exact ⟨m, ⟨(AlgebraicGeometry.Scheme.Modules.pullbackCongr (T.homOfLE_ι hle).symm).app N ≪≫
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp (T.homOfLE hle) (U t).ι).app N).symm ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullback (T.homOfLE hle)).mapIso
+      (((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback (U t).ι).app N).symm ≪≫ (eU t).some) ≪≫
     schemeModulesPullbackObjFreeIso (T.homOfLE hle) (I t) ≪≫
     SheafOfModules.freeFunctor.mapIso (σ.trans Equiv.ulift.symm).toIso⟩⟩
 
@@ -172,10 +174,10 @@ theorem exists_affine_cover_pullback_iso_free {T : Scheme.{u}} (N : T.Modules)
 of `E` to each base change `X ×_S V k` is free of finite rank: the finite locally free module on
 `T` witnessing the condition is free of finite rank over the members of an affine open cover, and
 its pullback to `X ×_S V k` is the pullback of `E`. -/
-theorem DescendsFromBase.exists_affine_cover_iso_free {X S : Scheme.{u}} {f : X ⟶ S}
-    {E : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)} {T : Scheme.{u}}
+theorem DescendsFromBase.exists_affine_cover_iso_free {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
+    {E : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)} {T : AlgebraicGeometry.Scheme.{u}}
     {g : T ⟶ S} (hg : DescendsFromBase f E g) :
-    ∃ (κ : Type u) (V : κ → T.Opens), (⨆ k, V k) = ⊤ ∧ ∀ k, IsAffineOpen (V k) ∧ ∃ m : ℕ,
+    ∃ (κ : Type u) (V : κ → T.Opens), (⨆ k, V k) = ⊤ ∧ ∀ k, AlgebraicGeometry.IsAffineOpen (V k) ∧ ∃ m : ℕ,
       Nonempty ((modulePullback (pullback.fst f ((V k).ι ≫ g)).toLRSHom.toShHom).obj E ≅
         SheafOfModules.free (ULift.{u} (Fin m))) := by
   obtain ⟨N, hN, ⟨e⟩⟩ := hg
@@ -184,13 +186,13 @@ theorem DescendsFromBase.exists_affine_cover_iso_free {X S : Scheme.{u}} {f : X 
   obtain ⟨m, ⟨e₁⟩⟩ := (hV t).2
   obtain ⟨φ, hq, hp, -⟩ := exists_pullback_map_precomp f g (V t).ι
   obtain ⟨e₂⟩ := nonempty_pullback_iso_of_comp_eq (E := E) (V t).ι φ hq hp e
-  exact ⟨m, ⟨e₂.symm ≪≫ (Scheme.Modules.pullback (pullback.snd f ((V t).ι ≫ g))).mapIso e₁ ≪≫
+  exact ⟨m, ⟨e₂.symm ≪≫ (AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd f ((V t).ι ≫ g))).mapIso e₁ ≪≫
     schemeModulesPullbackObjFreeIso _ _⟩⟩
 
 /-- Invertibility of the comparison `𝒪_Y ⟶ a_* 𝒪_X` of sheaves of `RingCat`-valued rings that
 `RingedSpaceModuleAdjunction.structureSheafHom` records implies invertibility of the comparison
 `a.c` of sheaves of commutative rings: the two agree section by section. -/
-theorem isIso_c_of_isIso_structureSheafHom {X Y : Scheme.{u}} (a : X ⟶ Y)
+theorem isIso_c_of_isIso_structureSheafHom {X Y : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ Y)
     (h : IsIso (structureSheafHom a.toLRSHom.toShHom)) : IsIso a.toLRSHom.toHom.c := by
   have h₁ : IsIso ((sheafToPresheaf _ _).map (structureSheafHom a.toLRSHom.toShHom)) :=
     inferInstance
@@ -210,31 +212,31 @@ on the stalk at every point of `X ×_S T` lying over the image of `j`.
 The pullback of the counit to `X ×_S W` is the counit of `p'` at a free module of finite rank by
 flat base change in degree zero, and that counit is invertible because the unit is invertible at
 `𝒪_W`. -/
-theorem isIso_stalk_counit_of_iso_free {X S T W : Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S)
-    [QuasiCompact (pullback.snd f g)] [QuasiSeparated (pullback.snd f g)] (E : X.Modules)
-    [((Scheme.Modules.pullback (pullback.fst f g)).obj E).IsQuasicoherent]
-    (j : W ⟶ T) [Flat j] (j' : W ⟶ S) (hj : j ≫ g = j')
+theorem isIso_stalk_counit_of_iso_free {X S T W : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S)
+    [AlgebraicGeometry.QuasiCompact (pullback.snd f g)] [AlgebraicGeometry.QuasiSeparated (pullback.snd f g)] (E : X.Modules)
+    [((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj E).IsQuasicoherent]
+    (j : W ⟶ T) [AlgebraicGeometry.Flat j] (j' : W ⟶ S) (hj : j ≫ g = j')
     (hO : IsIso (pullback.snd f j').toLRSHom.toHom.c) (I : Type u) [Finite I]
-    (e : (Scheme.Modules.pullback (pullback.fst f j')).obj E ≅ SheafOfModules.free I)
-    (x : ↥(pullback f g)) (w : W) (hx : pullback.snd f g x = j w) :
+    (e : (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f j')).obj E ≅ SheafOfModules.free I)
+    (x : ↥(Limits.pullback f g)) (w : W) (hx : pullback.snd f g x = j w) :
     IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
-      ((PresheafOfModules.toPresheaf (pullback f g).ringCatSheaf.obj).map
-        ((Scheme.Modules.pullbackPushforwardAdjunction (pullback.snd f g)).counit.app
-          ((Scheme.Modules.pullback (pullback.fst f g)).obj E)).val)) := by
+      ((PresheafOfModules.toPresheaf (Limits.pullback f g).ringCatSheaf.obj).map
+        ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (pullback.snd f g)).counit.app
+          ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj E)).val)) := by
   subst hj
   obtain ⟨k, hk, -, H⟩ := exists_pullback_map_precomp f g j
-  have : Flat k := MorphismProperty.of_isPullback (P := @Flat) H.flip inferInstance
-  let e' : (Scheme.Modules.pullback k).obj
-      ((Scheme.Modules.pullback (pullback.fst f g)).obj E) ≅ SheafOfModules.free I :=
-    (Scheme.Modules.pullbackComp k (pullback.fst f g)).app E ≪≫
-      (Scheme.Modules.pullbackCongr hk).app E ≪≫ e
+  have : AlgebraicGeometry.Flat k := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Flat) H.flip inferInstance
+  let e' : (AlgebraicGeometry.Scheme.Modules.pullback k).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj E) ≅ SheafOfModules.free I :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp k (pullback.fst f g)).app E ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr hk).app E ≪≫ e
   have hc := VectorBundleCodimensionOne.isIso_counit_app_of_iso_free (pullback.snd f (j ≫ g))
     (VectorBundleCodimensionOne.isIso_unit_app_unit_of_isIso_c (pullback.snd f (j ≫ g)) hO) _ I e'
   have hp := VectorBundleCodimensionOne.isIso_pullback_map_counit_of_isPullback H _ hc
   obtain ⟨z, hz, -⟩ :=
-    Scheme.Pullback.exists_preimage_pullback (f := pullback.snd f g) (g := j) x w hx
+    AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := pullback.snd f g) (g := j) x w hx
   have hy : k (H.isoPullback.inv z) = x := by
-    rw [← Scheme.Hom.comp_apply, H.isoPullback_inv_fst, hz]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, H.isoPullback_inv_fst, hz]
   have := VectorBundleCodimensionOne.isIso_stalk_of_isIso_pullback_map k _ hp
     (H.isoPullback.inv z)
   rwa [hy] at this
@@ -248,21 +250,21 @@ By `DescendsFromBase.exists_affine_cover_iso_free` the pullback of `E` is free o
 over a refinement of the cover, so the counit `p^* p_* F ⟶ F` at the pullback `F` of `E` is
 invertible on every stalk (`isIso_stalk_counit_of_iso_free`); then `F` is the pullback of the
 finite locally free module `p_* F`, by fpqc descent along the flat surjection `p`. -/
-theorem descendsFromBase_of_iSup_eq_top {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [IsProper f]
-    (hO : ∀ {T : Scheme.{u}} (g : T ⟶ S),
+theorem descendsFromBase_of_iSup_eq_top {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsProper f]
+    (hO : ∀ {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S),
       IsIso (structureSheafHom (pullback.snd f g).toLRSHom.toShHom))
     (E : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
     [SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
-    {T : Scheme.{u}} (g : T ⟶ S) {κ : Type u} (V : κ → T.Opens) (hV : (⨆ k, V k) = ⊤)
+    {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) {κ : Type u} (V : κ → T.Opens) (hV : (⨆ k, V k) = ⊤)
     (h : ∀ k, DescendsFromBase f E ((V k).ι ≫ g)) : DescendsFromBase f E g := by
   let p := pullback.snd f g
   let q := pullback.fst f g
-  let F : (pullback f g).Modules := (Scheme.Modules.pullback q).obj E
+  let F : (Limits.pullback f g).Modules := (AlgebraicGeometry.Scheme.Modules.pullback q).obj E
   have hF : SheafOfModules.IsFiniteLocallyFree.{u, u, u} F :=
     SheafOfModules.IsFiniteLocallyFree.pullback_scheme q E (by assumption)
   have : F.IsQuasicoherent :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isQuasicoherent_of_isFiniteLocallyFree F
-  have hε : IsIso ((Scheme.Modules.pullbackPushforwardAdjunction p).counit.app F) := by
+  have hε : IsIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction p).counit.app F) := by
     refine Stacks.AlgebraicGeometry.AffineBaseChange.isIso_of_isIso_stalk _ fun x ↦ ?_
     obtain ⟨k₀, hk₀⟩ := Opens.mem_iSup.1 (show p x ∈ ⨆ k, V k by rw [hV]; trivial)
     obtain ⟨κ', V', hV', hfree⟩ := (h k₀).exists_affine_cover_iso_free
@@ -272,10 +274,11 @@ theorem descendsFromBase_of_iSup_eq_top {X S : Scheme.{u}} (f : X ⟶ S) [Flat f
     exact isIso_stalk_counit_of_iso_free f g E ((V' k₁).ι ≫ (V k₀).ι)
       ((V' k₁).ι ≫ (V k₀).ι ≫ g) (Category.assoc _ _ _)
       (isIso_c_of_isIso_structureSheafHom _ (hO _)) (ULift (Fin m)) e x ⟨t₀, hk₁⟩ rfl
-  have : Surjective p := VectorBundleCodimensionOne.surjective_of_isIso_cMap p
+  have : AlgebraicGeometry.Surjective p := VectorBundleCodimensionOne.surjective_of_isIso_cMap p
     (isIso_c_of_isIso_structureSheafHom _ (hO g))
   exact VectorBundleCodimensionOne.exists_isFiniteLocallyFree_pullback_iso_of_isIso_counit p F hε
 
 end AlgebraicGeometry
 
 end
+end Stacks

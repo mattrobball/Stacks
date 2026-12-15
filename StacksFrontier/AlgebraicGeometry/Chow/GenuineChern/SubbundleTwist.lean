@@ -65,9 +65,9 @@ theorem bundleEmbedding_chart (x' : X) :
           (relativeProj (schemeSheafGradedAlgebra G (bundlePieces G))).chart U hU ∧
       ∀ x : Γ(G, U),
         φ (DirectSum.of ((schemeSheafGradedAlgebra G (bundlePieces G)).sectionPieces U) 1
-            ((Scheme.Modules.symmetricAlgebraGen X G).val.app (op U) x)) =
+            ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X G).val.app (op U) x)) =
           DirectSum.of ((schemeSheafGradedAlgebra Q (bundlePieces Q)).sectionPieces U') 1
-            ((Scheme.Modules.symmetricAlgebraGen X Q).val.app (op U')
+            ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X Q).val.app (op U')
               (Q.val.map (homOfLE hUU').op
                 (((Scheme.Modules.pullbackPushforwardAdjunction (𝟙 X)).homEquiv G Q
                   ((Scheme.Modules.pullbackId X).hom.app G ≫ g)).val.app (op U) x))) := by
@@ -83,7 +83,7 @@ theorem bundleEmbedding_chart (x' : X) :
   · refine (sectionHom_of_symmetricAlgebraGen g (bundlePieces G) (bundlePieces Q) U x).trans ?_
     refine congrArg (fun z => DirectSum.of
       ((schemeSheafGradedAlgebra Q (bundlePieces Q)).sectionPieces U) 1
-        ((Scheme.Modules.symmetricAlgebraGen X Q).val.app (op U) z)) ?_
+        ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X Q).val.app (op U) z)) ?_
     refine Eq.trans ?_ (congrArg (Q.val.map (homOfLE (le_rfl : U ≤ (𝟙 X) ⁻¹ᵁ U)).op)
       (homEquiv_pullbackId_comp_apply g U x)).symm
     change _ = Q.presheaf.map (𝟙 (op U)) _

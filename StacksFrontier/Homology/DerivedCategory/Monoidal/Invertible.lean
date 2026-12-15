@@ -57,13 +57,15 @@ representative of [stacks 0BCD].
 * [Stacks Project, Tag 0FNT](https://stacks.math.columbia.edu/tag/0FNT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
 
 universe u
 
 namespace DerivedCategory.Invertible
+open scoped _root_.DerivedCategory
 
 
 attribute [local instance] HasDerivedCategory.standard
@@ -110,18 +112,18 @@ public def HasInvertibleCohomologyDecomposition
         ∀ n : ℤ, n ∉ I →
           IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) n).obj M)
 
-open CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory.MonoidalCategory
 
 universe v w
 
-open scoped DirectSum TensorProduct
+open scoped _root_.DirectSum TensorProduct
 
 
 private theorem isCompactObject_map_equivalence
     {C : Type*} [Category C] [Preadditive C]
     {D : Type*} [Category D] [Preadditive D]
     (q : C ≌ D) [q.functor.Additive]
-    (P : C) [IsCompactObject.{w} P] : IsCompactObject.{w} (q.functor.obj P) := by
+    (P : C) [CategoryTheory.IsCompactObject.{w} P] : CategoryTheory.IsCompactObject.{w} (q.functor.obj P) := by
   classical
   constructor
   intro J _ E _
@@ -181,24 +183,24 @@ private theorem isPerfect_singleFunctor_obj (N : ModuleCat.{v} R)
 private theorem isPerfect_of_isInvertible (M : DerivedCategory (ModuleCat.{u} R)) :
     let m := (derivedCategory_symmetricMonoidalCategory R).choose
     letI := m
-    MonoidalCategory.IsInvertible M → StacksDraft.Perfect.IsPerfect M := by
+    CategoryTheory.MonoidalCategory.IsInvertible M → StacksDraft.Perfect.IsPerfect M := by
   intro m
   let := m
   intro ⟨h⟩
   let D := DerivedCategory (ModuleCat.{u} R)
   let U := (DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj (ModuleCat.of R R)
   let j := CochainComplex.DerivedTensor.monoidalUnitIsoSingleFunctorObj R
-  have : IsCompactObject.{u} U :=
+  have : CategoryTheory.IsCompactObject.{u} U :=
     (StacksDraft.Perfect.isPerfect_iff_isCompactObject U).mp
       (isPerfect_singleFunctor_obj (ModuleCat.of R R) 0)
-  have : IsCompactObject.{u} (𝟙_ D) :=
+  have : CategoryTheory.IsCompactObject.{u} (𝟙_ D) :=
     StacksDraft.Perfect.isCompactObject_of_iso_of_preadditive j.symm
   let E := h.tensorLeftEquivalence
   have : E.functor.Additive := CategoryTheory.preservesFiniteColimits_le_additiveFunctor _ _ _
     (by change PreservesFiniteColimits _; infer_instance)
-  have : IsCompactObject.{u} (M ⊗ (𝟙_ D)) :=
+  have : CategoryTheory.IsCompactObject.{u} (M ⊗ (𝟙_ D)) :=
     isCompactObject_map_equivalence E (𝟙_ D)
-  have : IsCompactObject.{u} M :=
+  have : CategoryTheory.IsCompactObject.{u} M :=
     StacksDraft.Perfect.isCompactObject_of_iso_of_preadditive (MonoidalCategory.rightUnitor M)
   exact (StacksDraft.Perfect.isPerfect_iff_isCompactObject M).mpr this
 
@@ -419,7 +421,7 @@ private def derivedExtensionScalarsUnitIso {A : Type u} [CommRing A] (f : R →+
   let D := totalDerivedExtensionScalars.{u, u, u} f
   let F := CochainComplex.DerivedTensor.extensionScalars.{u, u, u} f
   let P : CochainComplex (ModuleCat.{u} R) ℤ := 𝟙_ _
-  have hP : P.KFlat := by
+  have hP : (CochainComplex.KFlat P) := by
     intro K hK
     exact HomologicalComplex.Acyclic.of_iso (rightUnitor K).symm hK
   have : IsIso (D.comparison.app P) := D.comparison_isIso_of_kFlat P hP
@@ -436,7 +438,7 @@ private theorem isInvertible_derivedExtensionScalars {A : Type u} [CommRing A]
     (f : R →+* A) (M : DerivedCategory (ModuleCat.{u} R)) :
     letI := (derivedCategory_symmetricMonoidalCategory R).choose
     letI := (derivedCategory_symmetricMonoidalCategory A).choose
-    IsInvertible M → IsInvertible ((totalDerivedExtensionScalars.{u, u, u} f).functor.obj M) := by
+    CategoryTheory.MonoidalCategory.IsInvertible M → CategoryTheory.MonoidalCategory.IsInvertible ((totalDerivedExtensionScalars.{u, u, u} f).functor.obj M) := by
   let := (derivedCategory_symmetricMonoidalCategory R).choose
   let := (derivedCategory_symmetricMonoidalCategory A).choose
   intro ⟨h⟩
@@ -506,7 +508,7 @@ private theorem simple_singleFunctor_obj_field (k : Type u) [Field k] (n : ℤ) 
 private theorem simple_of_isInvertible_field (k : Type u) [Field k]
     (M : DerivedCategory (ModuleCat.{u} k)) :
     letI := (derivedCategory_symmetricMonoidalCategory k).choose
-    IsInvertible M → Simple M := by
+    CategoryTheory.MonoidalCategory.IsInvertible M → Simple M := by
   let := (derivedCategory_symmetricMonoidalCategory k).choose
   intro ⟨h⟩
   have := simple_singleFunctor_obj_field k 0
@@ -519,7 +521,7 @@ private theorem simple_of_isInvertible_field (k : Type u) [Field k]
 private theorem exists_finrank_homology_eq_ite_of_isInvertible_field
     (k : Type u) [Field k] (M : DerivedCategory (ModuleCat.{u} k)) :
     letI := (derivedCategory_symmetricMonoidalCategory k).choose
-    IsInvertible M → ∃ n : ℤ, ∀ i : ℤ,
+    CategoryTheory.MonoidalCategory.IsInvertible M → ∃ n : ℤ, ∀ i : ℤ,
       Module.finrank k ((DerivedCategory.homologyFunctor (ModuleCat.{u} k) i).obj M) =
         if i = n then 1 else 0 := by
   let := (derivedCategory_symmetricMonoidalCategory k).choose
@@ -540,7 +542,7 @@ private theorem exists_finrank_homology_eq_ite_of_isInvertible_field
     simp [h]
   obtain ⟨n, hn⟩ := hex
   have : IsSplitMono (Sigma.ι G n) := IsSplitMono.mk'
-    ⟨Sigma.desc (Pi.single n (𝟙 (G n))), by simp⟩
+    ⟨Limits.Sigma.desc (Pi.single n (𝟙 (G n))), by simp⟩
   have : IsIso (Sigma.ι G n) := isIso_of_mono_of_ne_zero hn
   let j : M ≅ G n := e ≪≫ (asIso (Sigma.ι G n)).symm
   have : Simple (G n) := Simple.of_iso j.symm
@@ -571,7 +573,7 @@ private theorem exists_finrank_homology_eq_ite_of_isInvertible_field
 private theorem isLocallyShiftedUnit_of_isInvertible
     (M : DerivedCategory (ModuleCat.{u} R)) :
     letI := (derivedCategory_symmetricMonoidalCategory R).choose
-    IsInvertible M → IsLocallyShiftedUnit M := by
+    CategoryTheory.MonoidalCategory.IsInvertible M → IsLocallyShiftedUnit M := by
   let := (derivedCategory_symmetricMonoidalCategory R).choose
   intro hM
   apply isLocallyShiftedUnit_of_isPerfect_of_maximalFibre_finrank M
@@ -668,7 +670,7 @@ private theorem invertible_baseChange_of_idempotent_support
 
 private theorem exists_completeOrthogonalIdempotents_of_clopen_partition
     {I : Type*} [Fintype I] (U : I → Set (PrimeSpectrum R))
-    (hU : ∀ i, IsClopen (U i)) (hdisj : Pairwise (fun i j => Disjoint (U i) (U j)))
+    (hU : ∀ i, IsClopen (U i)) (hdisj : _root_.Pairwise (fun i j => Disjoint (U i) (U j)))
     (hcover : ∀ p, ∃ i, p ∈ U i) :
     ∃ e : I → R, CompleteOrthogonalIdempotents e ∧
       ∀ i, U i = (PrimeSpectrum.basicOpen (e i) : Set (PrimeSpectrum R)) := by
@@ -777,7 +779,7 @@ private theorem hasInvertibleCohomologyDecomposition_of_isLocallyShiftedUnit
   let U (i : I) := {p : PrimeSpectrum R | Module.rankAtStalk (H i.val) p = 1}
   have hU (i : I) : IsClopen (U i) :=
     Module.isLocallyConstant_rankAtStalk.isClopen_fiber 1
-  have hdisj : Pairwise (fun i j : I => Disjoint (U i) (U j)) := by
+  have hdisj : _root_.Pairwise (fun i j : I => Disjoint (U i) (U j)) := by
     intro i j hij
     apply Set.disjoint_left.mpr
     intro p hi hj
@@ -1052,7 +1054,7 @@ private theorem nonempty_homComplexR_cohomologyComplex_iso_unit
 private theorem isInvertible_of_isLocallyShiftedUnit
     (M : DerivedCategory (ModuleCat.{u} R)) (hM : IsLocallyShiftedUnit M) :
     letI := (derivedCategory_symmetricMonoidalCategory R).choose
-    IsInvertible M := by
+    CategoryTheory.MonoidalCategory.IsInvertible M := by
   classical
   let := (derivedCategory_symmetricMonoidalCategory R).choose
   let := (derivedCategory_symmetricMonoidalCategory R).choose_spec.choose
@@ -1072,8 +1074,8 @@ private theorem isInvertible_of_isLocallyShiftedUnit
   have := hNb
   have hNproj (i : ℤ) : Module.Projective R (N.X i) :=
     ((CochainComplex.LeftDual.exactPairing_iff_bounded_finiteProjective R).1 K N p).2.2.2.1 i |>.2
-  have hKflat : K.KFlat := CochainComplex.KFlat.kFlat_of_flat K b
-  have hNflat : N.KFlat := CochainComplex.KFlat.kFlat_of_flat N bN
+  have hKflat : (CochainComplex.KFlat K) := CochainComplex.KFlat.kFlat_of_flat K b
+  have hNflat : (CochainComplex.KFlat N) := CochainComplex.KFlat.kFlat_of_flat N bN
   obtain ⟨eH, _, _⟩ := CochainComplex.LeftDual.tensorLeftDualIsoHomComplex K N p
   obtain ⟨eM⟩ := nonempty_iso_cohomologyComplex M hM
   let T := CochainComplex.DerivedTensor.canonicalDerivedTensorProduct R
@@ -1097,8 +1099,8 @@ public theorem isInvertible_iff_locallyShiftedUnit
     (M : DerivedCategory (ModuleCat.{u} R)) :
     let derivedMonoidal := (derivedCategory_symmetricMonoidalCategory R).choose
     letI := derivedMonoidal
-    (MonoidalCategory.IsInvertible M ↔ IsLocallyShiftedUnit M) ∧
-      (MonoidalCategory.IsInvertible M →
+    (CategoryTheory.MonoidalCategory.IsInvertible M ↔ IsLocallyShiftedUnit M) ∧
+      (CategoryTheory.MonoidalCategory.IsInvertible M →
         StacksDraft.Perfect.IsPerfect M ∧
           SplitsAsCohomology M ∧
           (∀ n : ℤ,
@@ -1120,3 +1122,4 @@ public theorem isInvertible_iff_locallyShiftedUnit
 end DerivedCategory.Invertible
 
 end
+end Stacks

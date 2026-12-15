@@ -82,7 +82,7 @@ relative dimension of that point. -/
 theorem schemeDeltaDimension_integralComponentAt_of_relativeDimension_eq {k : ℤ} (x : X)
     (hx : relativeDimension C.dimensionFunction p x = k) :
     schemeDeltaDimension C ((integralComponentAt x).subschemeι ≫ p) = (k : EInt) := by
-  let _ : IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
+  let _ : AlgebraicGeometry.IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
   rw [schemeDeltaDimension_eq_genericPoint C ((integralComponentAt x).subschemeι ≫ p),
     relativeDimension_comp_closedImmersion]
   have hgen : (integralComponentAt x).subschemeι.base
@@ -230,7 +230,7 @@ scheme-theoretic intersection `W ∩ D` otherwise.
 
 Ideal sheaves are ordered oppositely to their closed subschemes, so `D ≤ W` is the assertion
 that `W` lies inside `D`, and the intersection is `W.comap D.subschemeι`. -/
-def gysinCycleMapComponent (W : X.IdealSheafData) (_hW : IsIntegral W.subscheme)
+def gysinCycleMapComponent (W : X.IdealSheafData) (_hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (_hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)) :
     CycleGroup C ((Stacks.Divisors.zeroScheme X L s).subschemeι ≫ p) k :=
   open Classical in
@@ -241,7 +241,7 @@ def gysinCycleMapComponent (W : X.IdealSheafData) (_hW : IsIntegral W.subscheme)
 
 /-- The component cycle `Stacks.Chow.gysinCycleMapComponent` vanishes on an integral closed
 subscheme contained in the zero scheme. -/
-theorem gysinCycleMapComponent_of_le (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+theorem gysinCycleMapComponent_of_le (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (h : Stacks.Divisors.zeroScheme X L s ≤ W) :
     gysinCycleMapComponent C p k L s W hW hDim = 0 := by
@@ -252,7 +252,7 @@ theorem gysinCycleMapComponent_of_le (W : X.IdealSheafData) (hW : IsIntegral W.s
 /-- On an integral closed subscheme not contained in the zero scheme the component cycle
 `Stacks.Chow.gysinCycleMapComponent` is the fundamental cycle of the scheme-theoretic
 intersection. -/
-theorem gysinCycleMapComponent_of_not_le (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+theorem gysinCycleMapComponent_of_not_le (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (h : ¬ Stacks.Divisors.zeroScheme X L s ≤ W) :
     gysinCycleMapComponent C p k L s W hW hDim =
@@ -265,7 +265,7 @@ theorem gysinCycleMapComponent_of_not_le (W : X.IdealSheafData) (hW : IsIntegral
 /-- The component cycle `Stacks.Chow.gysinCycleMapComponent` attached to `W` is supported over
 `W`. -/
 theorem support_gysinCycleMapComponent_subset (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)) :
     Function.support (gysinCycleMapComponent C p k L s W hW hDim).val ⊆
       (Stacks.Divisors.zeroScheme X L s).subschemeι.base ⁻¹' (W.support : Set X) := by
@@ -310,7 +310,7 @@ variable (htriv : AlgebraicGeometry.SheafOfModules.IsTrivial
 /-- An integral closed subscheme contained in the zero scheme has zero image under the canonical
 map on cycles. -/
 @[stacks 0B6Z "vanishing on integral closed subschemes contained in the zero scheme"]
-theorem gysinCycleMap_of_le (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+theorem gysinCycleMap_of_le (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (h : Stacks.Divisors.zeroScheme X L s ≤ W) :
     gysinCycleMap C p k L s htriv
@@ -323,7 +323,7 @@ theorem gysinCycleMap_of_le (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
 /-- The canonical map on cycles sends an integral closed subscheme `W` not contained in `D` to the
 fundamental cycle of the scheme-theoretic intersection `W ∩ D`. -/
 @[stacks 0B6Z "agreement with Stacks 02T8 off the zero scheme"]
-theorem gysinCycleMap_of_not_le (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+theorem gysinCycleMap_of_not_le (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (h : ¬ Stacks.Divisors.zeroScheme X L s ≤ W) :
     gysinCycleMap C p k L s htriv
@@ -342,7 +342,7 @@ def IsGysinCycleMap
     (F : CycleGroup C p (k + 1) →+
       CycleGroup C ((Stacks.Divisors.zeroScheme X L s).subschemeι ≫ p) k) : Prop :=
   ∀ {J : Type u} (W : J → X.IdealSheafData)
-    (hW : ∀ j, IsIntegral (W j).subscheme)
+    (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (hDim : ∀ j, schemeDeltaDimension C ((W j).subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (_hLocal : LocallyFinite fun j ↦ ((W j).support : Set X))
     (n : J → ℤ) (α : CycleGroup C p (k + 1)),

@@ -79,7 +79,7 @@ morphism to `f`. -/
 @[stacks 080K]
 abbrev IsAdmissibleBlowup (U : X.Opens) (f : X' ⟶ X) : Prop :=
   ∃ I : X.IdealSheafData,
-    FinitePresentation I.subschemeι ∧
+    AlgebraicGeometry.FinitePresentation I.subschemeι ∧
       Disjoint (U : Set X) (I.support : Set X) ∧
         ∃ e : X' ≅ blowUp I, e.hom ≫ blowUpToBase I = f
 
@@ -88,7 +88,7 @@ variable {U : X.Opens} {f : X' ⟶ X}
 /-- The blowup of `X` in a finitely presented centre disjoint from `U` is a `U`-admissible
 blowup. -/
 theorem isAdmissibleBlowup_blowUpToBase {I : X.IdealSheafData}
-    (hfp : FinitePresentation I.subschemeι)
+    (hfp : AlgebraicGeometry.FinitePresentation I.subschemeι)
     (hdisj : Disjoint (U : Set X) (I.support : Set X)) :
     IsAdmissibleBlowup U (blowUpToBase I) :=
   ⟨I, hfp, hdisj, Iso.refl _, Category.id_comp _⟩

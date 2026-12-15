@@ -49,9 +49,10 @@ algebra structure when `C` is `A` itself.
 
 @[expose] public section
 
+namespace Stacks
 universe t t' w v u
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open scoped TensorProduct
 
 namespace AdequateFunctor
@@ -456,7 +457,7 @@ section Ext
 
 variable {A : Type u} [CommRing A] (N : Type (max u v)) [AddCommGroup N] [Module A N]
 
-open Stacks.AlgebraicGeometry.RestrictionExact CategoryTheory.Limits
+open Stacks.AlgebraicGeometry.RestrictionExact _root_.CategoryTheory.Limits
 
 /-- `φ_N^*` is additive. -/
 instance linearPairPushforward_additive :
@@ -513,7 +514,7 @@ variable {A : Type u} [CommRing A] {N : Type (max u v)} [AddCommGroup N] [Module
   {Pr : ObjectProperty (CommAlgCat.{max u v} A)}
   {Qr : ObjectProperty (AlgebraModulePair.{max u v} A)} (h : PairsDomainClosed N Pr Qr)
 
-open Stacks.AlgebraicGeometry.RestrictionExact CategoryTheory.Limits
+open Stacks.AlgebraicGeometry.RestrictionExact _root_.CategoryTheory.Limits
 
 /-- `φ_N^*` on the domains is additive. -/
 instance linearPairPushforwardOn_additive :
@@ -563,3 +564,4 @@ theorem extMap_pairsPushforwardAdjunctionOn_bijective
 end ExtOn
 
 end AdequateFunctor
+end Stacks

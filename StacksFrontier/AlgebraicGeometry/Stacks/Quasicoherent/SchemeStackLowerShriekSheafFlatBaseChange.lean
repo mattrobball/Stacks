@@ -38,24 +38,26 @@ In the namespace `AlgebraicGeometry.Stack`:
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 section Free
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S) {𝒳 : Type v} [Category.{w} 𝒳]
-  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {𝒳 : Type v} [Category.{w} 𝒳]
+  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- A property of sheaves of modules containing `𝒪` and closed under coproducts holds for free
 modules. -/
 private theorem prop_of_isFree {C : Type*} [Category C] {J : GrothendieckTopology C}
     {R : Sheaf J RingCat.{u}} (P : ObjectProperty (SheafOfModules.{u} R))
     (hP : ∀ I : Type u, P.IsClosedUnderColimitsOfShape (Discrete I))
-    (hunit : P (SheafOfModules.unit R)) {F : SheafOfModules.{u} R} (hF : F.IsFree) : P F := by
+    (hunit : P (SheafOfModules.unit R)) {F : SheafOfModules.{u} R} (hF : (Stacks.SheafOfModules.IsFree F)) : P F := by
   obtain ⟨I, ι, ⟨hc⟩⟩ := hF
   exact ObjectProperty.prop_of_isColimit P hc fun _ => hunit
 
@@ -64,7 +66,7 @@ the structure sheaf, which lies in it, and `LQCoh^fbc(𝒪)` is closed under cop
 (Stacks 0771 (5)). -/
 theorem isLocallyQuasicoherentWithSheafFlatBaseChange_of_isFree
     {F : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp (etaleTopology B)
-      (etaleTopology_le_topology B))} (hF : F.IsFree) :
+      (etaleTopology_le_topology B))} (hF : (Stacks.SheafOfModules.IsFree F)) :
     IsLocallyQuasicoherentWithSheafFlatBaseChange.{u, v, w, u} B E h S hS p hp F.val :=
   prop_of_isFree (fun F : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp
     (etaleTopology B) (etaleTopology_le_topology B)) =>
@@ -77,7 +79,7 @@ theorem isLocallyQuasicoherentWithSheafFlatBaseChange_of_isFree
 theorem locallyQuasicoherentSheafFlatBaseChangeFppfSiteModules_of_isFree
     [HasSheafify (BigFppfOver.associatedTopology B S hS p .fppf) AddCommGrpCat.{u}]
     [(BigFppfOver.associatedTopology B S hS p .fppf).WEqualsLocallyBijective AddCommGrpCat.{u}]
-    {F : fppfSiteModules B S hS p hp} (hF : F.IsFree) :
+    {F : fppfSiteModules B S hS p hp} (hF : (Stacks.SheafOfModules.IsFree F)) :
     locallyQuasicoherentSheafFlatBaseChangeFppfSiteModules B E h S hS p hp F :=
   prop_of_isFree _
     (fun I => isClosedUnderColimitsOfShape_locallyQuasicoherentSheafFlatBaseChangeFppf B E h S hS p
@@ -91,15 +93,15 @@ namespace FlatFppf
 open Stacks.Cohomology.DerivedLowerShriek
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- **Stacks 07B3 (2) over an affine scheme, for a globally presented module.** For `U` affine
 and `H` a module with a global presentation on the flat-fppf site of `(Sch/U)_{fppf}`, every
 `H^p(Lg_! H)` lies in `LQCoh^fbc(𝒪)`, read with the pullback of sheaves of Stacks 06WC. -/
 theorem locallyQuasicoherentSheafFlatBaseChange_homology_schemeStack
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (H : flatFppfModules B S hS (schemeStack.{u, w} B S hS U))
-    (hH : H.IsPresentedByGlobalSections) (p : ℤ) :
+    (hH : (Stacks.SheafOfModules.IsPresentedByGlobalSections H)) (p : ℤ) :
     letI := AlgebraicGeometry.Stack.abelianFppfModules B S hS (schemeStack.{u, w} B S hS U)
     letI := abelianFlatFppfModulesSpelling B S hS (schemeStack.{u, w} B S hS U)
     letI := HasDerivedCategory.standard (flatFppfModules B S hS (schemeStack.{u, w} B S hS U))
@@ -112,7 +114,7 @@ theorem locallyQuasicoherentSheafFlatBaseChange_homology_schemeStack
     .fppf
   let := wEqualsLocallyBijective_associatedTopology_algebraicStack B S hS
     (schemeStack.{u, w} B S hS U) .fppf
-  have := ObjectProperty.isWeakSerreClass_of_abelian _
+  have := CategoryTheory.ObjectProperty.isWeakSerreClass_of_abelian _
     (AlgebraicGeometry.Stack.abelianFppfModules B S hS (schemeStack.{u, w} B S hS U)) _
     (isWeakSerreClass_locallyQuasicoherentSheafFlatBaseChangeFppfModules B E h S hS
       (schemeStack.{u, w} B S hS U))
@@ -129,14 +131,14 @@ open Stacks.Cohomology.DerivedLowerShriek
 attribute [local instance] isContinuous_inclusion_schemeStack
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- **Stacks 07B3 (1) over an affine scheme, for a globally presented module.** For `U` affine
 and `H` a module with a global presentation on the lisse-étale site of `(Sch/U)_{fppf}`, every
 `H^p(Lg_! H)` lies in `LQCoh^fbc(𝒪) ⊆ Mod((Sch/U)_étale, 𝒪)`, read with the pullback of sheaves
 of Stacks 06WC. -/
 theorem locallyQuasicoherentSheafFlatBaseChange_homology_schemeStack
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (H : SheafOfModules.{u} (inverseImageRing (subsiteTopology B S hS
       (schemeStack.{u, w} B S hS U).val.val.p (etaleTopology B)
       (smoothObject.{u, w} B S hS (schemeStack.{u, w} B S hS U)))
@@ -147,7 +149,7 @@ theorem locallyQuasicoherentSheafFlatBaseChange_homology_schemeStack
         (associatedRingedTopos B S hS (schemeStack.{u, w} B S hS U).val.val.p
           (schemeStack.{u, w} B S hS U).val.isFiberedInGroupoids (etaleTopology B)
           (etaleTopology_le_topology B)).O)))
-    (hH : H.IsPresentedByGlobalSections) (p : ℤ) :
+    (hH : (Stacks.SheafOfModules.IsPresentedByGlobalSections H)) (p : ℤ) :
     letI := abelianEtaleModules B S hS (schemeStack.{u, w} B S hS U)
     letI := abelianLisseEtaleModules B S hS (schemeStack.{u, w} B S hS U)
     letI := HasDerivedCategory.standard (SheafOfModules.{u}
@@ -177,7 +179,7 @@ theorem locallyQuasicoherentSheafFlatBaseChange_homology_schemeStack
   let := wEqualsLocallyBijective_etaleAssociatedTopology B S hS
     (schemeStack.{u, w} B S hS U).val.val.p (schemeStack.{u, w} B S hS U).val.isFiberedInGroupoids
   exact @prop_homology_derivedModuleLowerShriek_schemeStack B S hS U hU _
-    (ObjectProperty.isWeakSerreClass_of_abelian _
+    (CategoryTheory.ObjectProperty.isWeakSerreClass_of_abelian _
       (abelianEtaleModules B S hS (schemeStack.{u, w} B S hS U)) _
       (isWeakSerreClass_locallyQuasicoherentSheafFlatBaseChange B E h S hS
         (schemeStack.{u, w} B S hS U).val.val.p
@@ -187,3 +189,4 @@ theorem locallyQuasicoherentSheafFlatBaseChange_homology_schemeStack
 end LisseEtale
 
 end AlgebraicGeometry.Stack
+end Stacks

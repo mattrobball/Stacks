@@ -20,27 +20,31 @@ limit over a discrete index category.
   category is exact as soon as it is exact in each component.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 namespace ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 /-- **A short complex of functors on a discrete category is exact as soon as it is exact in each
 component.** Evaluation preserves homology, and a functor on a discrete category is zero as soon
 as all its values are. -/
-lemma exact_of_app_discrete {α : Type*} {D : Type*} [Category* D] [Abelian D]
-    (S : ShortComplex (Discrete α ⥤ D))
-    (h : ∀ x, (S.map ((evaluation (Discrete α) D).obj x)).Exact) : S.Exact := by
-  rw [ShortComplex.exact_iff_isZero_homology]
-  refine Functor.isZero _ fun x ↦ ?_
-  exact IsZero.of_iso ((ShortComplex.exact_iff_isZero_homology _).1 (h x))
-    (S.mapHomologyIso ((evaluation (Discrete α) D).obj x)).symm
+lemma exact_of_app_discrete {α : Type*} {D : Type*} [Category* D] [CategoryTheory.Abelian D]
+    (S : CategoryTheory.ShortComplex (CategoryTheory.Discrete α ⥤ D))
+    (h : ∀ x, (S.map ((CategoryTheory.evaluation (CategoryTheory.Discrete α) D).obj x)).Exact) : S.Exact := by
+  rw [CategoryTheory.ShortComplex.exact_iff_isZero_homology]
+  refine CategoryTheory.Functor.isZero _ fun x ↦ ?_
+  exact IsZero.of_iso ((CategoryTheory.ShortComplex.exact_iff_isZero_homology _).1 (h x))
+    (S.mapHomologyIso ((CategoryTheory.evaluation (CategoryTheory.Discrete α) D).obj x)).symm
 
 end ShortComplex
 
 end CategoryTheory
 
 end
+end Stacks

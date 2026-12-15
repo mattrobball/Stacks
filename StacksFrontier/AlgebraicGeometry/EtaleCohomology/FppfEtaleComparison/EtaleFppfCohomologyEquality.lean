@@ -53,13 +53,15 @@ instances for the two sheaf categories and for abelian groups.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} (X : B.Schemes)
   [HasDerivedCategory
@@ -114,7 +116,7 @@ theorem isIso_fppfSmallEtaleCohomologyPullbacks :
     exact IsIso.comp_isIso' this
       ((DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u + 1} q).mapIso
         ((Sheaf.Γ (B.topology.over X) AddCommGrpCat.{u + 1}).rightDerivedFunctorPlus.mapIso
-          ((fppfSmallEtaleAbelianPullback B X).mapDerivedCategoryPlusObjSingleIso F))).isIso_hom
+          ((CategoryTheory.Functor.mapDerivedCategoryPlusObjSingleIso (fppfSmallEtaleAbelianPullback B X) F)))).isIso_hom
   -- The example: part (1) at the constant sheaf `A`, read through `a_X^{-1}A = A`.
   refine ⟨h₁, h₂, fun q A ↦ ?_⟩
   have := h₁ q ((constantSheaf (SmallEtale.topology (associatedBigEtaleSite B) X.obj X.property)
@@ -123,3 +125,4 @@ theorem isIso_fppfSmallEtaleCohomologyPullbacks :
   infer_instance
 
 end AlgebraicGeometry
+end Stacks

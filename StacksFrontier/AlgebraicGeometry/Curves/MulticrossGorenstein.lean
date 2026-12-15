@@ -92,7 +92,7 @@ private theorem isGorensteinLocalRing_adicCompletion
 multicross singularity is a Gorenstein local ring. -/
 private theorem isGorensteinLocalRing_of_hasMulticrossCompletion
     (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-    (x : X) (n : ℕ) (hX : IsGorenstein X) (hcomp : HasMulticrossCompletion k X x n) :
+    (x : X) (n : ℕ) (hX : AlgebraicGeometry.IsGorenstein X) (hcomp : HasMulticrossCompletion k X x n) :
     ∃ (_ : IsNoetherianRing ↥(multicross k n)) (_ : IsLocalRing ↥(multicross k n)),
         Dualizing.IsGorensteinLocalRing ↥(multicross k n) := by
   let : IsLocallyNoetherian X := hX.toIsLocallyNoetherian
@@ -548,7 +548,7 @@ private theorem multicross_gorenstein_not_of_three_le
 closed field is a node. -/
 @[stacks 0CDZ]
 theorem isOrdinaryDoublePoint_of_isGorenstein (k : Type u) [Field k] [IsAlgClosed k]
-    (X : Scheme.{u}) [X.Over (Spec (.of k))] [IsGorenstein X] (x : X)
+    (X : Scheme.{u}) [X.Over (Spec (.of k))] [AlgebraicGeometry.IsGorenstein X] (x : X)
     (hx : IsMulticrossSingularity k X x) :
     IsOrdinaryDoublePoint k X x := by
   obtain ⟨n, hn, hcomp⟩ := hx.exists_hasMulticrossCompletion

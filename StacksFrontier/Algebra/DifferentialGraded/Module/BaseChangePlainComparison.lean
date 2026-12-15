@@ -38,7 +38,8 @@ transpose is then the plain one.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
@@ -77,7 +78,7 @@ theorem plainTranspose_pure (ψ : A.Hom B) {X : DifferentialGradedModule.{u, u, 
     (g ≫ (homModuleFunctorRegularIso ψ).inv.app Y) p x b).trans ?_
   refine (regularHomogeneousMap_eq_smul_one Y p _ b).trans ?_
   refine congrArg _ ((homModuleRegularIso_hom_apply ψ Y p _).trans ?_)
-  exact LinearMap.congr_fun (congrArg _root_.DifferentialGradedModule.Hom.toFun
+  exact LinearMap.congr_fun (congrArg Hom.toFun
     ((homModuleFunctorRegularIso ψ).inv_hom_id_app Y)) (g.toFun (x : X.M))
 
 /-- The homotopy class of `g`, read as a map into the internal hom out of the regular bimodule
@@ -129,7 +130,7 @@ private theorem derivedTensorFunctor_map_comparison_comp_counit_app (ψ : A.Hom 
   let β' : homHomotopyCategoryFunctor A B (regular ψ).rightModule (regular ψ).leftAction ⋙
       (quasiIsomorphisms' A).Q ⟶ (quasiIsomorphisms' B).Q ⋙ D.functor := D.comparison
   have : D.functor.IsRightDerivedFunctor β' (quasiIsomorphisms' B) := D.isRightDerived
-  have := Functor.isRightDerivedFunctor_comp_of_coresolutions (quasiIsomorphisms' B) β'
+  have := CategoryTheory.Functor.isRightDerivedFunctor_comp_of_coresolutions (quasiIsomorphisms' B) β'
     (derivedTensorFunctor (regular ψ))
     (exists_coresolution_map_bijective_of_propertyI_resolutions B
       (exists_propertyI_resolution B))
@@ -295,3 +296,4 @@ theorem derivedTranspose_eq (ψ : A.Hom B) {X : DifferentialGradedModule.{u, u, 
   rw [derivedTranspose_eq_homotopy, homotopyTranspose_eq, Functor.map_comp]
 
 end DifferentialGraded.Bimodule
+end Stacks

@@ -15,7 +15,7 @@ map, form twist data of Tag 01NR over that basis.
 
 open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry
 open AlgebraicGeometry.ProjectiveSpectrum.Proj
-open AlgebraicGeometry.Scheme.Modules (pullbackSection)
+open _root_.Stacks.AlgebraicGeometry.Scheme.Modules (pullbackSection)
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.ProjShared Stacks.AlgebraicGeometry.ProjTwistChain
 open Stacks.AlgebraicGeometry.ProjTwistCompare Stacks.AlgebraicGeometry.ProjTwistSections
@@ -36,7 +36,7 @@ variable {S₀ : Scheme.{u}} (A₀ : SheafGradedAlgebra S₀) {𝔅 : Set S₀.O
     Scheme.Modules.restrict (algebra.piece n)
         ((Stacks.AlgebraicGeometry.RelativeProj.relativeProj A₀).chart V.val
             (h𝔅a V.val V.property)) ≅
-      twistingSheaf (A₀.grading V.val) n)
+      ProjectiveSpectrum.Proj.twistingSheaf (A₀.grading V.val) n)
   (ψ : ∀ n : ℕ, A₀.piece (n : ℤ) ⟶
     (Scheme.Modules.pushforward (Stacks.AlgebraicGeometry.RelativeProj.relativeProj A₀).toBase).obj
       (algebra.piece (n : ℤ)))
@@ -49,12 +49,12 @@ theorem psiChartHom_of_chartPsiHom
           ((Stacks.AlgebraicGeometry.RelativeProj.relativeProj A₀).chart V.val
               (h𝔅a V.val V.property))
           (Bk := algebra.piece (k : ℤ)) (ψ k) (chartIso V (k : ℤ))).val.app (op V.val) a =
-        (twistingSheaf (A₀.grading V.val) (k : ℤ)).val.map
+        (ProjectiveSpectrum.Proj.twistingSheaf (A₀.grading V.val) (k : ℤ)).val.map
           (homOfLE (le_top :
             (Stacks.AlgebraicGeometry.RelativeProj.relativeProj A₀).chart V.val
                 (h𝔅a V.val V.property) ⁻¹ᵁ
               ((Stacks.AlgebraicGeometry.RelativeProj.relativeProj A₀).toBase ⁻¹ᵁ V.val) ≤ ⊤)).op
-          (degreeSection (A₀.grading V.val) k
+          (ProjectiveSpectrum.Proj.degreeSection (A₀.grading V.val) k
             ⟨DirectSum.of (A₀.sectionPieces V.val) k a, A₀.of_mem_grading V.val a⟩)) :
     ∀ (V : 𝔅) (k : ℕ) (a : A₀.sectionPieces V.val k),
       (chartIso V (k : ℤ)).hom.val.app
@@ -66,11 +66,11 @@ theorem psiChartHom_of_chartPsiHom
               (h𝔅a V.val V.property)).image_preimage_le
               ((Stacks.AlgebraicGeometry.RelativeProj.relativeProj A₀).toBase ⁻¹ᵁ V.val))).op
                 ((ψ k).val.app (op V.val) a)) =
-        (twistingSheaf (A₀.grading V.val) (k : ℤ)).val.map
+        (ProjectiveSpectrum.Proj.twistingSheaf (A₀.grading V.val) (k : ℤ)).val.map
           (homOfLE (le_top : (Stacks.AlgebraicGeometry.RelativeProj.relativeProj A₀).chart V.val
             (h𝔅a V.val V.property) ⁻¹ᵁ
             ((Stacks.AlgebraicGeometry.RelativeProj.relativeProj A₀).toBase ⁻¹ᵁ V.val) ≤ ⊤)).op
-          (degreeSection (A₀.grading V.val) k
+          (ProjectiveSpectrum.Proj.degreeSection (A₀.grading V.val) k
             ⟨DirectSum.of (A₀.sectionPieces V.val) k a, A₀.of_mem_grading V.val a⟩) :=
   fun V k a => (chartPsiHom_app _ _ (ψ k) (chartIso V (k : ℤ)) V.val a).symm.trans (hyp V k a)
 
@@ -122,7 +122,7 @@ def pulledChart (V : baseChangeBasis g) (n : ℤ) :
     Scheme.Modules.restrict ((pbAlgS (baseChangeHom A g) (twistAlgebra A)).piece n)
         ((Stacks.AlgebraicGeometry.RelativeProj.relativeProj (A.pullback g)).chart V.val
           (isAffineOpen_of_mem_baseChangeBasis g V.val V.property)) ≅
-      twistingSheaf ((A.pullback g).grading V.val) n :=
+      ProjectiveSpectrum.Proj.twistingSheaf ((A.pullback g).grading V.val) n :=
   (genChartIso (twistAlgebra A) (baseChangeHom A g)
     ((Stacks.AlgebraicGeometry.RelativeProj.relativeProj (A.pullback g)).chart V.val
     (isAffineOpen_of_mem_baseChangeBasis g V.val V.property))
@@ -131,8 +131,8 @@ def pulledChart (V : baseChangeBasis g) (n : ℤ) :
       (chartU A g V)
       (mapDomain (A.grading (affOf V).val) ((A.pullback g).grading V.val) (chartMap A g V)).ι
       (chart_comp_baseChangeHom A g V) (chartSection_ι A g V)
-      (fun n => twistingSheaf (A.grading (affOf V).val) n)
-      (fun n => twistingSheaf ((A.pullback g).grading V.val) n)
+      (fun n => ProjectiveSpectrum.Proj.twistingSheaf (A.grading (affOf V).val) n)
+      (fun n => ProjectiveSpectrum.Proj.twistingSheaf ((A.pullback g).grading V.val) n)
       (fun n => chartTwistIso A n (affOf V))
       (fun n => twistMap (A.grading (affOf V).val) ((A.pullback g).grading V.val)
         (chartMap A g V) n)
@@ -169,8 +169,8 @@ theorem pulledPsiChartHom :
           (chartU A g V)
           (mapDomain (A.grading (affOf V).val) ((A.pullback g).grading V.val) (chartMap A g V)).ι
           (chart_comp_baseChangeHom A g V) (chartSection_ι A g V)
-          (fun n => twistingSheaf (A.grading (affOf V).val) n)
-          (fun n => twistingSheaf ((A.pullback g).grading V.val) n)
+          (fun n => ProjectiveSpectrum.Proj.twistingSheaf (A.grading (affOf V).val) n)
+          (fun n => ProjectiveSpectrum.Proj.twistingSheaf ((A.pullback g).grading V.val) n)
           (fun n => chartTwistIso A n (affOf V))
           (fun n => twistMap (A.grading (affOf V).val) ((A.pullback g).grading V.val)
             (chartMap A g V) n)
@@ -188,13 +188,13 @@ theorem pulledPsiChartHom :
             (isAffineOpen_of_mem_baseChangeBasis g V.val V.property) V.property (k : ℤ))
           ((TwistExistenceBasis.BasisTwistData.ofTwistData (𝔅 := baseChangeBasis g)
             (GluedTwistAlgebra.twistDataOfGradedAlgebra (A.pullback g))).ψ k)
-          (fun a => (twistingSheaf ((A.pullback g).grading V.val) (k : ℤ)).val.map
+          (fun a => (ProjectiveSpectrum.Proj.twistingSheaf ((A.pullback g).grading V.val) (k : ℤ)).val.map
             (homOfLE (le_top : (Stacks.AlgebraicGeometry.RelativeProj.relativeProj
               (A.pullback g)).chart V.val
                 (isAffineOpen_of_mem_baseChangeBasis g V.val V.property) ⁻¹ᵁ
               ((Stacks.AlgebraicGeometry.RelativeProj.relativeProj
                 (A.pullback g)).toBase ⁻¹ᵁ V.val) ≤ ⊤)).op
-            (degreeSection ((A.pullback g).grading V.val) k
+            (ProjectiveSpectrum.Proj.degreeSection ((A.pullback g).grading V.val) k
               ⟨DirectSum.of ((A.pullback g).sectionPieces V.val) k a,
                 (A.pullback g).of_mem_grading V.val a⟩))
           (fun b => by
@@ -210,9 +210,9 @@ theorem pulledPsiChartHom :
                 (𝔅 := baseChangeBasis g) (GluedTwistAlgebra.twistDataOfGradedAlgebra
                 (A.pullback g))) V.val (isAffineOpen_of_mem_baseChangeBasis g V.val V.property)
                 V.property k b))
-          (fun a0 => degreeSection (A.grading (affOf V).val) k
+          (fun a0 => ProjectiveSpectrum.Proj.degreeSection (A.grading (affOf V).val) k
             ⟨DirectSum.of (A.sectionPieces (affOf V).val) k a0, A.of_mem_grading (affOf V).val a0⟩)
-          (fun a0 => degreeSection ((A.pullback g).grading V.val) k
+          (fun a0 => ProjectiveSpectrum.Proj.degreeSection ((A.pullback g).grading V.val) k
             ⟨chartMap A g V (DirectSum.of (A.sectionPieces (affOf V).val) k a0),
               (chartMap A g V).map_mem (A.of_mem_grading (affOf V).val a0)⟩)
           (fun a0 => chartTwistIso_pullbackSection_psi A g V k a0)
@@ -233,13 +233,13 @@ theorem pulledPsiChartHom :
                   (A.pullback g).of_mem_grading V.val _⟩ :=
               Subtype.ext (sectionBaseChange_of A g (baseOpen V) (siteOf V) (le_baseOpen V) k a0)
             exact (twistingSheaf_val_map_modules ((A.pullback g).grading V.val) (k : ℤ) _ _).trans
-              (congrArg (fun z => (twistingSheaf ((A.pullback g).grading V.val) (k : ℤ)).val.map
+              (congrArg (fun z => (ProjectiveSpectrum.Proj.twistingSheaf ((A.pullback g).grading V.val) (k : ℤ)).val.map
                 (homOfLE (le_top : (Stacks.AlgebraicGeometry.RelativeProj.relativeProj
                   (A.pullback g)).chart V.val
                     (isAffineOpen_of_mem_baseChangeBasis g V.val V.property) ⁻¹ᵁ
                   ((Stacks.AlgebraicGeometry.RelativeProj.relativeProj
                   (A.pullback g)).toBase ⁻¹ᵁ V.val) ≤ ⊤)).op
-                (degreeSection ((A.pullback g).grading V.val) k z)) hd))
+                (ProjectiveSpectrum.Proj.degreeSection ((A.pullback g).grading V.val) k z)) hd))
           (pulledChart A g V (k : ℤ)) rfl
           (pulledPsiB A g k) HEq.rfl a)) :=
   psiChartHom_of_chartPsiHom (A.pullback g) (isAffineOpen_of_mem_baseChangeBasis g)
@@ -256,8 +256,8 @@ theorem pulledPsiChartHom :
         (chartU A g V)
         (mapDomain (A.grading (affOf V).val) ((A.pullback g).grading V.val) (chartMap A g V)).ι
         (chart_comp_baseChangeHom A g V) (chartSection_ι A g V)
-        (fun n => twistingSheaf (A.grading (affOf V).val) n)
-        (fun n => twistingSheaf ((A.pullback g).grading V.val) n)
+        (fun n => ProjectiveSpectrum.Proj.twistingSheaf (A.grading (affOf V).val) n)
+        (fun n => ProjectiveSpectrum.Proj.twistingSheaf ((A.pullback g).grading V.val) n)
         (fun n => chartTwistIso A n (affOf V))
         (fun n => twistMap (A.grading (affOf V).val) ((A.pullback g).grading V.val)
           (chartMap A g V) n)
@@ -270,9 +270,9 @@ theorem pulledPsiChartHom :
         (fun b => (TwistExistenceBasis.chartLoc_app_eq E V.val _ V.property (k : ℤ) _ le_rfl
           ((E.ψ k).val.app (op V.val) b)).symm.trans
           (TwistExistenceBasis.chartLoc_psi E V.val _ V.property k b))
-        (fun a0 => degreeSection (A.grading (affOf V).val) k
+        (fun a0 => ProjectiveSpectrum.Proj.degreeSection (A.grading (affOf V).val) k
           ⟨DirectSum.of (A.sectionPieces (affOf V).val) k a0, A.of_mem_grading (affOf V).val a0⟩)
-        (fun a0 => degreeSection ((A.pullback g).grading V.val) k
+        (fun a0 => ProjectiveSpectrum.Proj.degreeSection ((A.pullback g).grading V.val) k
           ⟨chartMap A g V (DirectSum.of (A.sectionPieces (affOf V).val) k a0),
             (chartMap A g V).map_mem (A.of_mem_grading (affOf V).val a0)⟩)
         (fun a0 => chartTwistIso_pullbackSection_psi A g V k a0)
@@ -290,8 +290,8 @@ theorem pulledPsiChartHom :
                 (A.pullback g).of_mem_grading V.val _⟩ :=
             Subtype.ext (sectionBaseChange_of A g (baseOpen V) (siteOf V) (le_baseOpen V) k a0)
           exact (twistingSheaf_val_map_modules ((A.pullback g).grading V.val) (k : ℤ) _ _).trans
-            (congrArg (fun z => (twistingSheaf ((A.pullback g).grading V.val) (k : ℤ)).val.map _
-              (degreeSection ((A.pullback g).grading V.val) k z)) hd))
+            (congrArg (fun z => (ProjectiveSpectrum.Proj.twistingSheaf ((A.pullback g).grading V.val) (k : ℤ)).val.map _
+              (ProjectiveSpectrum.Proj.degreeSection ((A.pullback g).grading V.val) k z)) hd))
         (pulledChart A g V (k : ℤ)) rfl (pulledPsiB A g k) HEq.rfl a)
 
 /-- **The chart identifications of the pulled-back twists are multiplicative.** -/
@@ -309,7 +309,7 @@ theorem pulledChartIsoHomMul :
               (mapDomain (A.grading (affOf V).val) ((A.pullback g).grading V.val)
                 (chartMap A g V)).ι
               (chart_comp_baseChangeHom A g V) (chartSection_ι A g V)
-              (fun n => twistingSheaf (A.grading (affOf V).val) n)
+              (fun n => ProjectiveSpectrum.Proj.twistingSheaf (A.grading (affOf V).val) n)
               (fun n => chartTwistIso A n (affOf V))
               (fun n => twistMap (A.grading (affOf V).val) ((A.pullback g).grading V.val)
                 (chartMap A g V) n)
@@ -331,7 +331,7 @@ theorem pulledChartIsoHomMul :
             (chartU A g V)
             (mapDomain (A.grading (affOf V).val) ((A.pullback g).grading V.val) (chartMap A g V)).ι
             (chart_comp_baseChangeHom A g V) (chartSection_ι A g V)
-            (fun n => twistingSheaf (A.grading (affOf V).val) n)
+            (fun n => ProjectiveSpectrum.Proj.twistingSheaf (A.grading (affOf V).val) n)
             (fun n => chartTwistIso A n (affOf V))
             (fun n => twistMap (A.grading (affOf V).val) ((A.pullback g).grading V.val)
               (chartMap A g V) n)

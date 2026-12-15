@@ -51,15 +51,17 @@ the library's **Stacks 06PZ** is stated.
 * [Stacks Project, Tag 06Q0](https://stacks.math.columbia.edu/tag/06Q0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace AlgebraicStacks
 
@@ -81,8 +83,8 @@ theorem isFlat_to_fieldSpectrumStack (𝒳 : AlgebraicStacks.{u, w} B S hS)
         (schemeStack.{u, w} B S hS F.base).property
         (yoneda.obj V) (yoneda.obj F.base)
         (isAlgebraicSpace_yoneda B S hS V) (isAlgebraicSpace_yoneda B S hS F.base)
-        (PresheafOfCategories.sliceElementsEquivalenceOver V)
-        (PresheafOfCategories.sliceElementsEquivalenceOver F.base)]
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver F.base)]
     exact Space.isFlat_to_field B S hS (isAlgebraicSpace_yoneda B S hS V) F.isSpec _
   exact isFlat_of_isSurjective_of_isFlat_comp B S hS b h hcomp hbSurj
     (isFlat_of_isSmooth B S hS b hbSmooth)
@@ -116,3 +118,4 @@ theorem isFlat_of_fieldSpectrum_cover (𝒵 : AlgebraicStacks.{u, w} B S hS)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -53,13 +53,15 @@ are base changes of the two given morphisms along opposite projections.
 * [Stacks Project, Tag 0AMN](https://stacks.math.columbia.edu/tag/0AMN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace CategoryTheory.IsPullback
+open scoped _root_.CategoryTheory.IsPullback
 
 variable {C : Type u} [Category.{v} C]
 
@@ -143,7 +145,7 @@ lemma isRepresentableByAlgebraicSpaces_prod_map
         (IsPullback.of_prod_fst_with_id a₁ F₂) h₁)
       (isRepresentableByAlgebraicSpaces_of_isPullback B S hS
         prod.snd (prod.map (𝟙 G₁) a₂) a₂ prod.snd
-        (IsPullback.of_prod_snd_with_id a₂ G₁) h₂))
+        (CategoryTheory.IsPullback.of_prod_snd_with_id a₂ G₁) h₂))
 
 /-- **Stacks 0AMN.** If the relative diagonal of `b` and the composite `a ≫ b` are
 representable by algebraic spaces, then so is `a`.
@@ -166,3 +168,4 @@ theorem isRepresentableByAlgebraicSpaces_of_comp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

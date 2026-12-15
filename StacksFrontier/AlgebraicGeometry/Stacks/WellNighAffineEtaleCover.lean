@@ -57,15 +57,17 @@ of `𝒳_i` holds. "Separated" for a 1-morphism is Stacks 04YW.
 * [Stacks Project, Tag 0DUM](https://stacks.math.columbia.edu/tag/0DUM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The stabilizer-preserving locus is open when the inertia of the target is universally
 closed** (the openness assertion of Stacks 0DUA). The proof of
@@ -161,3 +163,4 @@ theorem exists_isWellNighAffine_etale_cover (𝒳 : AlgebraicStacks.{u, w} B S h
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

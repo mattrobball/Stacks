@@ -33,6 +33,7 @@ polynomial `1 - (1 - X ^ n) ^ n - X` vanishes at `0` and `1`, so it is a multipl
 
 @[expose] public section
 
+namespace Stacks
 open Polynomial
 
 namespace Polynomial
@@ -53,7 +54,7 @@ variable {A : Type*} [Ring A]
 theorem exists_isIdempotentElem_add_sq_sub_mul_aeval {e : A} (he : IsNilpotent (e ^ 2 - e)) :
     ∃ q : ℤ[X], IsIdempotentElem (e + (e ^ 2 - e) * aeval e q) := by
   obtain ⟨n, hn⟩ := he
-  obtain ⟨q, hq⟩ := sq_sub_X_dvd_one_sub_one_sub_X_pow_pow_sub_X (R := ℤ) n.succ_ne_zero
+  obtain ⟨q, hq⟩ := Polynomial.sq_sub_X_dvd_one_sub_one_sub_X_pow_pow_sub_X (R := ℤ) n.succ_ne_zero
   refine ⟨q, ?_⟩
   have h := congrArg (aeval e) hq
   simp only [map_sub, map_one, map_pow, aeval_X, map_mul] at h
@@ -78,3 +79,4 @@ theorem exists_isIdempotentElem_add_sq_sub_mul_sum {e : A} (he : IsNilpotent (e 
   rw [aeval_eq_sum_range]
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   simp [ite_smul]
+end Stacks

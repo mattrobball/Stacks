@@ -47,13 +47,15 @@ whether it does is a property of the representing scheme, so it is stated there.
 * [Stacks Project, Tag 001P](https://stacks.math.columbia.edu/tag/001P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe w w' v₁ v₂ u₁ u₂ u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 
@@ -71,8 +73,9 @@ def RepresentableBy.ofNatEquiv {F : Cᵒᵖ ⥤ Type w} {F' : Cᵒᵖ ⥤ Type w
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Regarding an `S`-scheme of the site as an `S`-scheme is fully faithful: the site is a full
 subcategory of schemes. -/
@@ -99,8 +102,8 @@ theorem isRepresentable_of_representableBy {G : (Over S)ᵒᵖ ⥤ Type w}
     e.ofIsoObj (Over.isoMk (Iso.refl _)
       ((Category.id_comp _).trans
         (B.inclusion.map_preimage (X := B.obj hY) (Y := B.obj hS) Y.hom).symm))
-  ((e'.ofFullyFaithful (fullyFaithfulToOver B S hS) (Iso.refl _)).ofNatEquiv
-    (F' := P) eq heq).isRepresentable
+  ((CategoryTheory.Functor.RepresentableBy.ofNatEquiv (e := ((CategoryTheory.Functor.RepresentableBy.ofFullyFaithful (R := e') (fullyFaithfulToOver B S hS) (Iso.refl _))))
+    (F' := P) eq heq)).isRepresentable
 
 /-- **The output of [Stacks, Tag 0B9Q], read on a big fppf site.** A group object `X` of
 `Over S` representing `G` by `yonedaGrp.obj X ≅ G`, with `X` below the cutoff of `B`, makes every
@@ -121,3 +124,4 @@ theorem isRepresentable_of_grp_iso {G : (Over S)ᵒᵖ ⥤ GrpCat.{u}} (X : Grp 
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

@@ -44,6 +44,7 @@ The point of the fibre is left as an arbitrary `p`, with its image written out a
 * [Stacks Project, Tag 04NM](https://stacks.math.columbia.edu/tag/04NM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -51,14 +52,15 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of schemes which is surjective on stalks induces a surjective map of residue
 fields. -/
-public theorem surjective_residueFieldMap_of_surjectiveOnStalks {X Z : Scheme.{u}} (i : Z ⟶ X)
-    [SurjectiveOnStalks i] (z : Z) : Function.Surjective (i.residueFieldMap z).hom := by
+public theorem surjective_residueFieldMap_of_surjectiveOnStalks {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
+    [AlgebraicGeometry.SurjectiveOnStalks i] (z : Z) : Function.Surjective (i.residueFieldMap z).hom := by
   have h := (Z.residue_surjective z).comp (i.stalkMap_surjective z)
   change Function.Surjective (i.stalkMap z ≫ Z.residue z).hom at h
-  rw [← Scheme.residue_residueFieldMap i z] at h
+  rw [← AlgebraicGeometry.Scheme.residue_residueFieldMap i z] at h
   intro a
   obtain ⟨b, hb⟩ := h a
   exact ⟨(X.residue (i z)).hom b, hb⟩
@@ -66,8 +68,8 @@ public theorem surjective_residueFieldMap_of_surjectiveOnStalks {X Z : Scheme.{u
 /-- Restricting the source of a morphism of schemes along a morphism surjective on stalks does
 not change the transcendence degree of the residue field extension at a point: such a morphism
 induces an isomorphism of residue fields over the residue field of the image point. -/
-public theorem trdeg_residueField_comp_of_surjectiveOnStalks {X Y Z : Scheme.{u}} (i : Z ⟶ X)
-    [SurjectiveOnStalks i] (f : X ⟶ Y) (z : Z) :
+public theorem trdeg_residueField_comp_of_surjectiveOnStalks {X Y Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
+    [AlgebraicGeometry.SurjectiveOnStalks i] (f : X ⟶ Y) (z : Z) :
     letI : Algebra (Y.residueField (f (i z))) (X.residueField (i z)) :=
       (f.residueFieldMap (i z)).hom.toAlgebra
     letI : Algebra (Y.residueField (f (i z))) (Z.residueField z) :=
@@ -83,13 +85,13 @@ public theorem trdeg_residueField_comp_of_surjectiveOnStalks {X Y Z : Scheme.{u}
         ⟨(i.residueFieldMap z).hom.injective,
           surjective_residueFieldMap_of_surjectiveOnStalks i z⟩) fun a ↦
       (congrArg (fun m : CommRingCat.Hom _ _ ↦ m.hom a)
-        (Scheme.residueFieldMap_comp i f z)).symm
+        (AlgebraicGeometry.Scheme.residueFieldMap_comp i f z)).symm
   exact e.trdeg_eq.symm
 
 /-- The residue field of the scheme-theoretic fibre of `f` over `y` at a point `p` has the same
 transcendence degree over the residue field of the image of `p` as the residue field of the
 ambient scheme there. -/
-public theorem trdeg_residueField_fiber {X Y : Scheme.{u}} (f : X ⟶ Y) (y : Y) (p : f.fiber y) :
+public theorem trdeg_residueField_fiber {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (y : Y) (p : f.fiber y) :
     letI : Algebra (Y.residueField (f (f.fiberι y p))) (X.residueField (f.fiberι y p)) :=
       (f.residueFieldMap (f.fiberι y p)).hom.toAlgebra
     letI : Algebra (Y.residueField (f (f.fiberι y p))) ((f.fiber y).residueField p) :=
@@ -101,3 +103,4 @@ public theorem trdeg_residueField_fiber {X Y : Scheme.{u}} (f : X ⟶ Y) (y : Y)
 end AlgebraicGeometry
 
 end
+end Stacks

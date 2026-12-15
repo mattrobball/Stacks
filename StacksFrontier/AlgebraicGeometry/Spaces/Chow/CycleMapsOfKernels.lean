@@ -51,13 +51,15 @@ and the main result below states it for the two composites of refined Gysin maps
 * [Stacks Project, Tag 0ERC](https://stacks.math.columbia.edu/tag/0ERC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -450,3 +452,4 @@ end GysinGysin
 end AlgebraicGeometry.Space
 
 end
+end Stacks

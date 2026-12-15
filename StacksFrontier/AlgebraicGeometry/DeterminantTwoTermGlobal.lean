@@ -59,17 +59,19 @@ therefore consumed only through the hypothesis-free `chartComparison` and the `r
 * [Stacks Project, Section 6.33 (Tag 00AM)](https://stacks.math.columbia.edu/tag/00AM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TwoTermDeterminant
+open _root_.CategoryTheory TwoTermDeterminant
 
 universe u
 
 namespace AlgebraicGeometry.DeterminantTwoTerm
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The glued determinant -/
 
@@ -82,7 +84,7 @@ def globalDet (L : PerfectTwoTermAmplitude X) : InvertibleModuleCat X :=
 /-- The glued determinant restricts on the chart of an affine open to the determinant of `L`
 there. -/
 def globalDetChartIso (L : PerfectTwoTermAmplitude X) (V : X.affineOpens) :
-    Scheme.Modules.restrict (globalDet L).obj (AffineOpensGlue.chart X V) ≅ chartDet L V :=
+    AlgebraicGeometry.Scheme.Modules.restrict (globalDet L).obj (AffineOpensGlue.chart X V) ≅ chartDet L V :=
   (chartComparison L).chartIso V
 
 /-! ### The determinant of an isomorphism -/
@@ -155,7 +157,7 @@ affine charts. -/
 @[stacks 0FJX "part (1): the determinant functor, from the groupoid of perfect objects of Tor
 amplitude in [-1, 0] and their isomorphisms to the groupoid of invertible modules and their
 isomorphisms, on an arbitrary scheme"]
-def determinantFunctor (X : Scheme.{u}) :
+def determinantFunctor (X : AlgebraicGeometry.Scheme.{u}) :
     Core (PerfectTwoTermAmplitude X) ⥤ Core (InvertibleModuleCat X) where
   obj L := ⟨globalDet L.of⟩
   map {L K} a := ⟨ObjectProperty.isoMk (IsInvertibleProperty X)
@@ -186,7 +188,7 @@ theorem isMatched_chartDeltaSection {L : PerfectTwoTermAmplitude X} (hL : IsRank
     ∀ {V W : X.affineOpens} (h : V ≤ W),
       localAppFun ((chartComparison L).comp h).hom (V.val : X.Opens) le_rfl
           (chartDeltaSection hL V) =
-        ((Scheme.Modules.pushforward (AffineOpensGlue.chart X W)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pushforward (AffineOpensGlue.chart X W)).obj
             ((chartComparison L).mod W)).val.map
           (homOfLE
               (show (V.val : X.Opens) ≤ (W.val : X.Opens) from h)).op (chartDeltaSection hL W) :=
@@ -233,10 +235,10 @@ def determinantChartPresentationIso (L : PerfectTwoTermAmplitude X) (V : X.affin
     letI := P.projective (-1)
     letI := P.finite 0
     letI := P.projective 0
-    Scheme.Modules.restrict ((determinantFunctor X).obj ⟨L⟩).of.obj
+    AlgebraicGeometry.Scheme.Modules.restrict ((determinantFunctor X).obj ⟨L⟩).of.obj
         (AffineOpensGlue.chart X V) ≅
-      (Scheme.Modules.pullback V.property.isoSpec.hom).obj
-        (tilde (ModuleCat.of Γ(X, (V.val : X.Opens))
+      (AlgebraicGeometry.Scheme.Modules.pullback V.property.isoSpec.hom).obj
+        (AlgebraicGeometry.tilde (ModuleCat.of Γ(X, (V.val : X.Opens))
           (TwoTermComplex.determinantLine (P.complex.d (-1) 0).hom))) :=
   letI := P.finite (-1)
   letI := P.projective (-1)
@@ -247,3 +249,4 @@ def determinantChartPresentationIso (L : PerfectTwoTermAmplitude X) (V : X.affin
 end AlgebraicGeometry.DeterminantTwoTerm
 
 end
+end Stacks

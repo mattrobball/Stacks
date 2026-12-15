@@ -58,13 +58,15 @@ All declarations below are in the namespace `AlgebraicGeometry.Space`.
 * [Stacks Project, Tag 0EQJ](https://stacks.math.columbia.edu/tag/0EQJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -310,3 +312,4 @@ end Main
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -29,6 +29,7 @@ filtered colimits and reflects isomorphisms, to
 universe `u`, independent of the universe of the index `ℕ`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -62,3 +63,4 @@ noncomputable def isColimitOfJointlySurjectiveOfKer (c : Limits.Cocone D)
 end AlgebraicGeometry
 
 end
+end Stacks

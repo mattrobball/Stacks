@@ -62,7 +62,7 @@ zero section of an invertible module `M`, is rationally equivalent to zero on th
 `Z(0)`. -/
 theorem gysinRule_extendCycleGroup_eq_zero_of_section_eq_zero
     (C : ChowSituation.{u}) {Y : Scheme.{u}} (q : Y ⟶ C.S) [LocallyOfFiniteType q]
-    [IsIntegral Y] [IsLocallyNoetherian Y] {k : ℤ}
+    [AlgebraicGeometry.IsIntegral Y] [IsLocallyNoetherian Y] {k : ℤ}
     (hn : schemeDeltaDimension C q = ((k + 1 + 1 : ℤ) : EInt))
     (M : Y.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property M]

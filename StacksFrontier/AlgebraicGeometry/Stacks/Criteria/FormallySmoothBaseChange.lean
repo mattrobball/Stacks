@@ -54,9 +54,10 @@ equal only propositionally, and `sigmaMk_eq` states the resulting equality of pa
 * [Stacks Project, Tag 0H1K](https://stacks.math.columbia.edu/tag/0H1K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite CategoryTheory.Limits
+open _root_.CategoryTheory Opposite _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -93,8 +94,9 @@ end OverShriek
 end CategoryTheory
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Formal smoothness is unchanged by precomposition with an isomorphism of the source, in the
 two-sided form: if `e.hom ≫ a' = a` for an isomorphism `e` of the sources, then `a` is formally
@@ -123,9 +125,9 @@ hypothesis `ha` forces to be the one named by the square's section upstairs. -/
 @[sga "3 XI 1.6" "special case"]
 theorem formallySmooth_relocalize_iff (U : BigFppfOver B S hS)
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
-    (a : (OverShriek.relocalizePresheafFunctor U.hom).obj F ⟶ yoneda.obj U)
+    (a : (CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj F ⟶ yoneda.obj U)
     (ha : ∀ (T : BigFppfOver B S hS)
-      (s : ((OverShriek.relocalizePresheafFunctor U.hom).obj F).obj (op T)),
+      (s : ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj F).obj (op T)),
       a.app (op T) s = Over.homMk s.val.1 s.property) :
     Space.FormallySmooth a ↔ Space.FormallySmooth (terminal.from F) := by
   constructor
@@ -142,14 +144,14 @@ theorem formallySmooth_relocalize_iff (U : BigFppfOver B S hS)
         ((ha (Over.mk (T'.hom ≫ U.hom)) ⟨⟨ψ, z⟩, hψ⟩).symm.trans hzS.2)
     subst hψleft
     refine ⟨z, ?_, ?_⟩
-    · have hmap := (OverShriek.relocalizePresheafFunctor_map_val U.hom F
+    · have hmap := (CategoryTheory.OverShriek.relocalizePresheafFunctor_map_val U.hom F
         (Over.homMk i.left rfl : Over.mk (i.left ≫ T'.hom ≫ U.hom) ⟶
           Over.mk (T'.hom ≫ U.hom)) ⟨⟨T'.hom, z⟩, hψ⟩).symm.trans (congrArg Subtype.val hzS.1)
-      have hshift := OverShriek.sigmaMk_eq F z
+      have hshift := CategoryTheory.OverShriek.sigmaMk_eq F z
         (Over.homMk i.left rfl : Over.mk (i.left ≫ T'.hom) ⟶ Over.mk T'.hom)
         (i : Over.mk T.hom ⟶ Over.mk T'.hom) rfl
       simpa using hshift.symm.trans hmap
-    · have hu := Limits.uniqueTerminalFunctorObj
+    · have hu := CategoryTheory.Limits.uniqueTerminalFunctorObj
         (C := (BigFppfOver B U.left.obj U.left.property)ᵒᵖ) (op T')
       exact (hu.uniq _).trans (hu.uniq _).symm
   · intro hs T T' hT hT' i hi x y hxy
@@ -158,20 +160,20 @@ theorem formallySmooth_relocalize_iff (U : BigFppfOver B S hS)
       rw [ha T ⟨⟨ψ, xF⟩, hψ⟩] at hxy
       exact congrArg Over.Hom.left hxy
     subst hfac
-    have hu := Limits.uniqueTerminalFunctorObj
+    have hu := CategoryTheory.Limits.uniqueTerminalFunctorObj
       (C := (BigFppfOver B U.left.obj U.left.property)ᵒᵖ) (op (Over.mk (i.left ≫ y.left)))
     obtain ⟨z, hz⟩ := hs (Over.mk (i.left ≫ y.left)) (Over.mk y.left) hT hT'
       (Over.homMk i.left rfl) hi xF
-      (Limits.uniqueTerminalFunctorObj
+      (CategoryTheory.Limits.uniqueTerminalFunctorObj
         (C := (BigFppfOver B U.left.obj U.left.property)ᵒᵖ) (op (Over.mk y.left))).default
       ((hu.uniq _).trans (hu.uniq _).symm)
     refine ⟨⟨⟨y.left, z⟩, Over.w y⟩, ?_, ?_⟩
-    · exact Subtype.ext ((OverShriek.relocalizePresheafFunctor_map_val U.hom F i
+    · exact Subtype.ext ((CategoryTheory.OverShriek.relocalizePresheafFunctor_map_val U.hom F i
         ⟨⟨y.left, z⟩, Over.w y⟩).trans (congrArg (Sigma.mk (i.left ≫ y.left)) hz.1))
     · rw [ha T' ⟨⟨y.left, z⟩, Over.w y⟩]
       exact Over.OverMorphism.ext rfl
 
-variable {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+variable {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
 
 /-- Formal smoothness of a 1-morphism representable by algebraic spaces, in the sense of
 Stacks 03YK, read with the structural morphism of the representing space taken over the
@@ -190,9 +192,9 @@ theorem isRelativelyFormallySmooth_iff_formallySmooth_terminalFrom (p : 𝒳 ⟶
         (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (_hF : IsAlgebraicSpace B U.left.obj U.left.property F),
           Nonempty (StacksRepresentableCFG.EquivalenceOver
-            (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-              (CatFiberedInGroupoids.homFunctor p))
-            (presheafOfCategories (F ⋙ typeToCat)).p) →
+            (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+              (CategoryTheory.CatFiberedInGroupoids.homFunctor p))
+            (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
           Space.FormallySmooth (terminal.from F) := by
   have key (U : BigFppfOver B S hS) (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F) :
@@ -232,9 +234,9 @@ theorem isFormallySmoothOnObjects_iff_formallySmooth_terminalFrom (p : 𝒳 ⟶ 
         (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (_hF : IsAlgebraicSpace B U.left.obj U.left.property F),
           Nonempty (StacksRepresentableCFG.EquivalenceOver
-            (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-              (CatFiberedInGroupoids.homFunctor p))
-            (presheafOfCategories (F ⋙ typeToCat)).p) →
+            (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+              (CategoryTheory.CatFiberedInGroupoids.homFunctor p))
+            (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
           Space.FormallySmooth (terminal.from F) :=
   (isFormallySmoothOnObjects_iff_isRelativelyFormallySmooth B S hS p hp).trans
     (isRelativelyFormallySmooth_iff_formallySmooth_terminalFrom B S hS p)
@@ -242,3 +244,4 @@ theorem isFormallySmoothOnObjects_iff_formallySmooth_terminalFrom (p : 𝒳 ⟶ 
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

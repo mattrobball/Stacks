@@ -31,13 +31,15 @@ from `patternElement 𝔉 σ`, over the vanishing patterns `σ : 𝔉 → Bool` 
 * [Stacks Project, Tag 096N](https://stacks.math.columbia.edu/tag/096N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Cardinal
+open CategoryTheory _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 variable {A : Type u} [CommRing A]
 
@@ -339,3 +341,4 @@ theorem exists_indZariski_range_comap_eq_and_mk_le (hE : SpectralSubset.IsStable
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

@@ -34,15 +34,17 @@ identity chart `AlgebraicGeometry.Space.selfChart` of `yoneda.obj U` is isomorph
 * [Stacks Project, Tag 07TY](https://stacks.math.columbia.edu/tag/07TY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- The module associated to a quasi-coherent module on the scheme underlying `U` is, on the
 nose, its transport along `AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence`. -/
@@ -69,7 +71,7 @@ theorem mem_supportOfSheaf_representedAssociatedModule_iff
   let X : AlgebraicSpaces B S hS := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩
   let F : Modules.{u, u} B S hS X.obj X.property :=
     ((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj ⟨G₀, hG₀⟩).obj
-  have hF : F.IsQuasicoherentOnSite :=
+  have hF : (SheafOfModules.IsQuasicoherentOnSite F) :=
     ((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj ⟨G₀, hG₀⟩).property
   have hsupp := supp_restrictToChart_eq_preimage_supportOfSheaf_of_isQuasicoherent B S hS X
     (selfChart B S hS U) F
@@ -120,3 +122,4 @@ theorem notMem_supportOfSheaf_representedAssociatedModule_of_isZero_stalk
 end AlgebraicGeometry.Space
 
 end
+end Stacks

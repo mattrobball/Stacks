@@ -85,21 +85,23 @@ record the four inputs it carries.
 * [Stacks Project, Tag 02X2](https://stacks.math.columbia.edu/tag/02X2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace CohomologyVanishingSituation
 
 variable (T : CohomologyVanishingSituation.{u, m}) (hterminal : IsTerminal T.base)
     (V : BigFppfOver T.site T.base T.containsBase)
-    [IsAffine ((BigFppfOver.toScheme T.site T.base T.containsBase).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.site T.base T.containsBase).obj V)]
     (e : Γ((BigFppfOver.toScheme T.site T.base T.containsBase).obj V, ⊤) ≃+*
-      _root_.AlgebraicGeometry.Space.globalFunctions T.site T.base T.containsBase T.space.obj)
+      Space.globalFunctions T.site T.base T.containsBase T.space.obj)
 
 /-- **The canonical morphism `X ⟶ Spec A`** of Stacks 07UY, where `A = Γ(X, 𝒪_X)` and `Spec A`
 is presented by an affine object `V` of the site through a ring isomorphism
@@ -107,7 +109,7 @@ is presented by an affine object `V` of the site through a ring isomorphism
 
 It is the morphism of algebraic spaces whose action on global functions is that isomorphism,
 supplied by the universal property of Stacks 05Z1. -/
-def toSpecGlobalFunctions : T.space ⟶ _root_.AlgebraicGeometry.schemeSpace V :=
+def toSpecGlobalFunctions : T.space ⟶ schemeSpace V :=
   (morphismToAffineEquiv T.site T.base T.containsBase T.space V hterminal).val.symm e.toRingHom
 
 /-- The canonical morphism to `Spec A` pulls global functions back along the given
@@ -132,10 +134,10 @@ form of that tag does not carry. See this file's implementation notes, and for c
 StacksFrontier/AlgebraicGeometry/Spaces/CohomologyVanishingAffine.lean"]
 theorem isAffineHom_of_isPullback_toSpecGlobalFunctions
     {W : BigFppfOver T.site T.base T.containsBase}
-    [IsAffine ((BigFppfOver.toScheme T.site T.base T.containsBase).obj W)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.site T.base T.containsBase).obj W)]
     (q : W ⟶ V) {X' : AlgebraicSpaces T.site T.base T.containsBase}
-    {pr : X' ⟶ T.space} {pr' : X' ⟶ _root_.AlgebraicGeometry.schemeSpace W}
-    (sq : IsPullback pr' pr (_root_.AlgebraicGeometry.schemeSpaceMap q)
+    {pr : X' ⟶ T.space} {pr' : X' ⟶ schemeSpace W}
+    (sq : IsPullback pr' pr (schemeSpaceMap q)
       (toSpecGlobalFunctions T hterminal V e)) :
     IsAffineHom T.site T.base T.containsBase pr.hom :=
   IsAffineHom.of_isPullback (AlgebraicSpaces.isPullback_hom _ _ _ sq)
@@ -145,10 +147,10 @@ theorem isAffineHom_of_isPullback_toSpecGlobalFunctions
 Stacks 02X2: the second projection of `Spec A' ×_{Spec A} X` is affine. -/
 theorem isAffineHom_snd_fiberProduct_toSpecGlobalFunctions
     {W : BigFppfOver T.site T.base T.containsBase}
-    [IsAffine ((BigFppfOver.toScheme T.site T.base T.containsBase).obj W)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.site T.base T.containsBase).obj W)]
     (q : W ⟶ V) :
     IsAffineHom T.site T.base T.containsBase
-      (pullback.snd (_root_.AlgebraicGeometry.schemeSpaceMap q).hom
+      (pullback.snd (schemeSpaceMap q).hom
         (toSpecGlobalFunctions T hterminal V e).hom) :=
   isAffineHom_of_isPullback_toSpecGlobalFunctions T hterminal V e q
     (AlgebraicSpaces.isPullback_fiberProduct T.site T.base T.containsBase _ _)
@@ -158,3 +160,4 @@ end CohomologyVanishingSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

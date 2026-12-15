@@ -85,7 +85,7 @@ end BraidingSpelling
 
 section BraidingTransport
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -156,7 +156,7 @@ end Bookkeeping
 
 section LeftUnitor
 
-variable {X : RingedSite.{u, v, max u v}} {Y : RingedSite.{u', v', max u' v'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, max u v}} {Y : AlgebraicGeometry.RingedSite.{u', v', max u' v'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{max u v} RingCat.{max u v})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{max u' v'} RingCat.{max u' v'})]
   [X.J.HasSheafCompose (forget RingCat.{max u v})]
@@ -192,7 +192,7 @@ theorem pullbackTensorIso_hom_app_comp_leftUnitor_unitComparison :
           (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property ((g.pullbackModules).obj A)).hom =
       (Stacks.SheafOfModules.tensorSheafUnitLeftIso X.O.obj
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property ((g.pullbackModules).obj A)).hom :=
-    _root_.SheafOfModules.sheafTensorBraiding_comp_tensorSheafUnitRightIso X.O
+    Stacks.SheafOfModules.sheafTensorBraiding_comp_tensorSheafUnitRightIso X.O
       ((g.pullbackModules).obj A)
   have hlamY : ((Stacks.SheafOfModules.Tensor.sheafTensorBraiding Y.O).hom.app
             (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).app A ≫
@@ -200,7 +200,7 @@ theorem pullbackTensorIso_hom_app_comp_leftUnitor_unitComparison :
           (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).property A).hom =
       (Stacks.SheafOfModules.tensorSheafUnitLeftIso Y.O.obj
         (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).property A).hom :=
-    _root_.SheafOfModules.sheafTensorBraiding_comp_tensorSheafUnitRightIso Y.O A
+    Stacks.SheafOfModules.sheafTensorBraiding_comp_tensorSheafUnitRightIso Y.O A
   have hnat : ((Stacks.SheafOfModules.Tensor.sheafTensor X.O).map
             (pullbackModulesUnitComparison g)).app ((g.pullbackModules).obj A) ≫
         ((Stacks.SheafOfModules.Tensor.sheafTensorBraiding X.O).hom.app
@@ -260,7 +260,7 @@ section LeftUnitorInv
 
 universe uu
 
-variable {X Y : RingedSite.{uu, uu, uu}}
+variable {X Y : AlgebraicGeometry.RingedSite.{uu, uu, uu}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{uu} RingCat.{uu})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{uu} RingCat.{uu})]
   [X.J.HasSheafCompose (forget RingCat.{uu})] [Y.J.HasSheafCompose (forget RingCat.{uu})]

@@ -20,6 +20,7 @@ is rig-étale (Stacks 0GCV, `Rig.isRigEtale_ringEquiv`), and rig-étaleness of a
   along homeomorphic ring isomorphisms of source and target.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open TopologicalRing
@@ -92,3 +93,4 @@ public theorem isRigEtaleArrow_of_isRigEtaleArrow_of_ringEquiv {A B A' B' : Type
 end Rig
 
 end
+end Stacks

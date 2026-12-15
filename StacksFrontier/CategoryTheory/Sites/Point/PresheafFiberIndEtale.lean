@@ -28,15 +28,17 @@ neighbourhood, where the relations hold after a further restriction; refining on
 étale neighbourhood gives the factorization through an étale `P(X₀)`-algebra.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe w v u
 
 namespace CategoryTheory.GrothendieckTopology.Point
+open scoped _root_.CategoryTheory.GrothendieckTopology _root_.CategoryTheory.GrothendieckTopology.Point
 
-variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} (Φ : Point.{w} J)
+variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} (Φ : CategoryTheory.GrothendieckTopology.Point.{w} J)
   [LocallySmall.{w} C] (P : Cᵒᵖ ⥤ CommRingCat.{w})
 
 /-- **The fibre of a locally étale presheaf of rings is ind-étale.** -/
@@ -57,8 +59,8 @@ theorem ind_etale_presheafFiber {X₀ : C} (x₀ : Φ.fiber.obj X₀)
   obtain ⟨n, π, hπ, ⟨S, hS⟩⟩ := (hA : Algebra.FinitePresentation _ _).out
   have hC : ∀ r, π (MvPolynomial.C r) = A.hom r := π.commutes
   -- The images of the variables are germs over a common neighbourhood over `(X₀, x₀)`.
-  obtain ⟨X₁, g₁, x₁, hx₁, s, hs⟩ := Φ.exists_toPresheafFiber_eq_fin x₀ n
-    (fun k => f.right (π (MvPolynomial.X k)))
+  obtain ⟨X₁, g₁, x₁, hx₁, s, hs⟩ := (exists_toPresheafFiber_eq_fin Φ x₀ n
+    (fun k => f.right (π (MvPolynomial.X k))))
   let σ₁ : MvPolynomial (Fin n) (P.obj (op X₀)) →+* P.obj (op X₁) :=
     MvPolynomial.eval₂Hom (P.map g₁.op).hom s
   have hσ₁ : ∀ p, Φ.toPresheafFiber X₁ x₁ P (σ₁ p) = f.right (π p) := by
@@ -68,7 +70,7 @@ theorem ind_etale_presheafFiber {X₀ : C} (x₀ : Φ.fiber.obj X₀)
       · intro r
         simp only [RingHom.comp_apply, σ₁, MvPolynomial.eval₂Hom_C]
         change Φ.toPresheafFiber X₁ x₁ P (P.map g₁.op r) = f.right (π (MvPolynomial.C r))
-        rw [Point.toPresheafFiber_w_apply, hx₁, hC]
+        rw [CategoryTheory.GrothendieckTopology.Point.toPresheafFiber_w_apply, hx₁, hC]
         exact (ConcreteCategory.congr_hom f.w r).symm
       · intro k
         change Φ.toPresheafFiber X₁ x₁ P (σ₁ (MvPolynomial.X k)) = _
@@ -76,12 +78,12 @@ theorem ind_etale_presheafFiber {X₀ : C} (x₀ : Φ.fiber.obj X₀)
         exact hs k
     exact DFunLike.congr_fun h p
   -- The relations hold over a smaller neighbourhood.
-  obtain ⟨X₂, g₂, x₂, hx₂, hrel⟩ := Φ.exists_map_eq_zero_fin x₁ S.card
+  obtain ⟨X₂, g₂, x₂, hx₂, hrel⟩ := (exists_map_eq_zero_fin Φ x₁ S.card
     (fun k => σ₁ (S.equivFin.symm k).val) (fun k => by
       rw [hσ₁]
       change f.right (π _) = 0
       rw [show π _ = 0 from RingHom.mem_ker.mp (show _ ∈ RingHom.ker π.toRingHom from
-        hS ▸ Ideal.subset_span (S.equivFin.symm k).property), map_zero])
+        hS ▸ Ideal.subset_span (S.equivFin.symm k).property), map_zero]))
   -- Refine to an étale neighbourhood.
   obtain ⟨X₃, g₃, x₃, hx₃, het⟩ := hgood X₂ (g₂ ≫ g₁) x₂ (by
     rw [Functor.map_comp, types_comp_apply, hx₂, hx₁])
@@ -106,7 +108,7 @@ theorem ind_etale_presheafFiber {X₀ : C} (x₀ : Φ.fiber.obj X₀)
     simp only [σ₃, σ₁, RingHom.comp_apply, MvPolynomial.eval₂Hom_C, k₃, op_comp,
       Functor.map_comp, CommRingCat.hom_comp]
   · change P.map k₃.op ≫ Φ.toPresheafFiber X₃ x₃ P = Φ.toPresheafFiber X₀ x₀ P
-    rw [Point.toPresheafFiber_w]
+    rw [CategoryTheory.GrothendieckTopology.Point.toPresheafFiber_w]
     congr
     simp only [k₃, Functor.map_comp, types_comp_apply, hx₃, hx₂, hx₁]
   · refine Under.UnderMorphism.ext (CommRingCat.hom_ext (RingHom.ext fun a => ?_))
@@ -114,8 +116,9 @@ theorem ind_etale_presheafFiber {X₀ : C} (x₀ : Φ.fiber.obj X₀)
     change Φ.toPresheafFiber X₃ x₃ P (ψ (π p)) = f.right (π p)
     rw [hψ, ← hσ₁]
     change Φ.toPresheafFiber X₃ x₃ P (P.map g₃.op (P.map g₂.op (σ₁ p))) = _
-    rw [Point.toPresheafFiber_w_apply, Point.toPresheafFiber_w_apply, hx₃, hx₂]
+    rw [CategoryTheory.GrothendieckTopology.Point.toPresheafFiber_w_apply, CategoryTheory.GrothendieckTopology.Point.toPresheafFiber_w_apply, hx₃, hx₂]
 
 end CategoryTheory.GrothendieckTopology.Point
 
 end
+end Stacks

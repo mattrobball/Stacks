@@ -99,7 +99,7 @@ theorem isIso_restrictionBaseChange_of_hasGlobalPresentation
       (∀ {X Y} (f : X ⟶ Y), IsIso (restrictionBaseChange.{u, v, r, max u v r m} M f)) →
         Presheaf.IsSheaf J M.presheaf)
     (M : SheafOfModules.{max u v r m} ⟨R ⋙ forget₂ CommRingCat RingCat, hR⟩)
-    (hM : M.HasGlobalPresentation) {X Y : Cᵒᵖ} (f : X ⟶ Y) :
+    (hM : (Stacks.SheafOfModules.HasGlobalPresentation M)) {X Y : Cᵒᵖ} (f : X ⟶ Y) :
     IsIso (restrictionBaseChange.{u, v, r, max u v r m} M.val f) := by
   obtain ⟨I, K, P, Q, ι, κ, ⟨hP⟩, ⟨hQ⟩, a, b, hab, ⟨hc⟩⟩ := hM
   have hfree {I : Type (max u v r m)}
@@ -155,9 +155,9 @@ theorem exists_finite_globalPresentation_cover
     (P : Precoverage C)
     (hP : ∀ {U : C} (R : Presieve U), R ∈ P U → R.uncurry.Finite)
     {R : Sheaf P.toGrothendieck RingCat.{r}}
-    (M : SheafOfModules.{max u v r m} R) (hM : M.IsQuasicoherentOnSite) (U : C) :
+    (M : SheafOfModules.{max u v r m} R) (hM : (IsQuasicoherentOnSite M)) (U : C) :
     ∃ (I : Type (max u v)) (_ : Finite I) (V : I → C) (f : ∀ i, V i ⟶ U),
-      Sieve.ofArrows V f ∈ P.toGrothendieck U ∧ ∀ i, (M.over (V i)).HasGlobalPresentation := by
+      Sieve.ofArrows V f ∈ P.toGrothendieck U ∧ ∀ i, (HasGlobalPresentation (M.over (V i))) := by
   obtain ⟨I, V, f, hcover, hpres⟩ := hM.locally_hasGlobalPresentation U
   obtain ⟨K, hK, W, g, hcov, hg⟩ := Stacks.Sites.exists_finite_cover_of_mem_generated
     P hP (Sieve.ofArrows V f) hcover

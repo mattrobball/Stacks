@@ -41,15 +41,17 @@ closed-immersion clause of **Stacks 04XB** is tested on the one representing alg
 * [Stacks Project, Tag 05UM](https://stacks.math.columbia.edu/tag/05UM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A closed subspace of the terminal object of the big fppf site of `U` has closed immersion
 structural morphism over `S`.** The structural morphism of **Stacks 04SG** is, up to the
@@ -69,17 +71,17 @@ theorem isClosedImmersion_algebraicSpaceMap_of_isClosedSubspace (U : BigFppfOver
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   refine (prop_algebraicSpaceMap_iff B S hS (Space.closedImmersionProperty B S hS) U
     G.toFunctor hG.1).mpr ?_
-  change Space.IsClosedImmersion B S hS (OverShriek.relocalizeToYoneda U.hom G.toFunctor)
+  change Space.IsClosedImmersion B S hS (CategoryTheory.OverShriek.relocalizeToYoneda U.hom G.toFunctor)
   have _ := isIso_relocalizeToYoneda_yonedaId B U.left.obj S U.left.property hS U.hom
   have : MorphismProperty.RespectsIso
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have : MorphismProperty.RespectsIso (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) := MorphismProperty.RespectsIso.inverseImage _ _
   rw [← relocalizeToYoneda_eq_map_toYonedaId B U.left.obj S U.left.property hS U.hom G.toFunctor]
   refine (MorphismProperty.cancel_right_of_respectsIso _ _ _).mpr ?_
-  refine OverShriek.presheaf_map_relocalize U.hom (fun _ hm => hm) ?_
+  refine CategoryTheory.OverShriek.presheaf_map_relocalize U.hom (fun _ hm => hm) ?_
   rw [← subfunctor_ι_eq_toYonedaId B U.left.obj U.left.property G]
   exact hG.2
 
@@ -104,7 +106,7 @@ theorem isClosedSubstack_of_isClosedSubspace
       (fun V z hz => (hclosed V z hz).1)
   have halg : IsAlgebraicStack.{u, w} B S hS (fullSubcategoryBased 𝒳 P) :=
     isAlgebraicStack_source_of_isRepresentableByAlgebraicSpaces.{u, w} B S hS
-      (𝒳 := CatFiberedInGroupoids.mk (fullSubcategoryBased 𝒳 P)
+      (𝒳 := CategoryTheory.CatFiberedInGroupoids.mk (fullSubcategoryBased 𝒳 P)
         (isFiberedInGroupoids_fullSubcategoryBased 𝒳 hP))
       (𝒴 := 𝒳.val)
       (Bicategory.InducedBicategory.mkHom (fullSubcategoryBasedInclusion 𝒳 P)) hrep 𝒳.property
@@ -122,3 +124,4 @@ theorem isClosedSubstack_of_isClosedSubspace
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -72,9 +72,10 @@ rank one, so that restriction to the closed point has the nonzero kernel `ε · 
 * [Stacks Project, Tag 0FCY](https://stacks.math.columbia.edu/tag/0FCY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.Ample Stacks.Tag01VMVeryAmple
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.Tag01VMRelativeVeryAmple (symAlgebra)
@@ -82,6 +83,7 @@ open Stacks.Tag01VMRelativeVeryAmple (symAlgebra)
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Degree of a zero-dimensional scheme over a field -/
 
@@ -90,49 +92,49 @@ Krull dimension at most zero and its ring of global sections is a `d`-dimensiona
 space, for the `k`-algebra structure induced by the structure morphism. For a closed subscheme of
 a scheme over `k` this is the notion of degree used in
 [Stacks, Tag 0E8T](https://stacks.math.columbia.edu/tag/0E8T). -/
-def IsZeroDimensionalOfDegree {k : Type u} [Field k] {Z : Scheme.{u}}
-    (z : Z ⟶ Spec (CommRingCat.of k)) (d : ℕ) : Prop :=
-  letI := ((Scheme.ΓSpecIso (.of k)).inv ≫ z.appTop).hom.toAlgebra
+def IsZeroDimensionalOfDegree {k : Type u} [Field k] {Z : AlgebraicGeometry.Scheme.{u}}
+    (z : Z ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) (d : ℕ) : Prop :=
+  letI := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ z.appTop).hom.toAlgebra
   topologicalKrullDim Z ≤ 0 ∧ Module.finrank k Γ(Z, ⊤) = d
 
 /-- Pulling back global sections is additive. -/
-private lemma pullbackSectionTop_sub {X Y : Scheme.{u}} (f : X ⟶ Y) (M : Y.Modules)
+private lemma pullbackSectionTop_sub {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (M : Y.Modules)
     (s t : M.val.obj (op ⊤)) :
     pullbackSectionTop f M (s - t) = pullbackSectionTop f M s - pullbackSectionTop f M t :=
   map_sub _ _ _
 
-variable {k : Type u} [Field k] {X : Scheme.{u}}
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The hypothesis of Tag 0E8T and the two kinds of degree-two subscheme -/
 
 /-- **The hypothesis of [Stacks, Tag 0E8T](https://stacks.math.columbia.edu/tag/0E8T).** For
 every closed subscheme `r : Z ⟶ X` which is zero-dimensional of degree two over `k`, the
 restriction map `H⁰(X, ℒ) ⟶ H⁰(Z, ℒ|_Z)` is surjective. -/
-def SurjectsOnDegreeTwo (p : X ⟶ Spec (CommRingCat.of k)) (L : X.Modules) : Prop :=
-  ∀ (Z : Scheme.{u}) (r : Z ⟶ X), IsClosedImmersion r →
+def SurjectsOnDegreeTwo (p : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) (L : X.Modules) : Prop :=
+  ∀ (Z : AlgebraicGeometry.Scheme.{u}) (r : Z ⟶ X), AlgebraicGeometry.IsClosedImmersion r →
     IsZeroDimensionalOfDegree (r ≫ p) 2 → Function.Surjective (pullbackSectionTop r L)
 
 /-- **The reduced degree-two subschemes.** Every ordered pair of distinct closed points of `X`
 lies on a zero-dimensional degree-two closed subscheme `r : Z ⟶ X`, through which both
 residue-field points factor, carrying a section of `ℒ|_Z` which vanishes at the first point and
 not at the second. -/
-def HasDegreeTwoPointPairs (p : X ⟶ Spec (CommRingCat.of k)) (L : X.Modules) : Prop :=
+def HasDegreeTwoPointPairs (p : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) (L : X.Modules) : Prop :=
   ∀ x y : X, IsClosed ({x} : Set X) → IsClosed ({y} : Set X) → x ≠ y →
-    ∃ (Z : Scheme.{u}) (r : Z ⟶ X) (a : Spec (.of (X.residueField x)) ⟶ Z)
-      (b : Spec (.of (X.residueField y)) ⟶ Z),
-      IsClosedImmersion r ∧ IsZeroDimensionalOfDegree (r ≫ p) 2 ∧
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (r : Z ⟶ X) (a : AlgebraicGeometry.Spec (.of (X.residueField x)) ⟶ Z)
+      (b : AlgebraicGeometry.Spec (.of (X.residueField y)) ⟶ Z),
+      AlgebraicGeometry.IsClosedImmersion r ∧ IsZeroDimensionalOfDegree (r ≫ p) 2 ∧
         a ≫ r = X.fromSpecResidueField x ∧ b ≫ r = X.fromSpecResidueField y ∧
-        ∃ σ : ((Scheme.Modules.pullback r).obj L).val.obj (op ⊤),
+        ∃ σ : ((AlgebraicGeometry.Scheme.Modules.pullback r).obj L).val.obj (op ⊤),
           VanishesAlong a σ ∧ ¬ VanishesAlong b σ
 
 /-- **The fat degree-two subschemes.** Every nonzero tangent vector `θ` at a closed point of `X`
 is a closed immersion of the dual-number point which is zero-dimensional of degree two over `k`,
 and restriction of the sections of `ℒ` along it to the closed point is not injective. -/
-def HasDegreeTwoFatPoints (p : X ⟶ Spec (CommRingCat.of k)) (L : X.Modules) : Prop :=
+def HasDegreeTwoFatPoints (p : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) (L : X.Modules) : Prop :=
   ∀ x : X, IsClosed ({x} : Set X) → ∀ θ : DottedTangentArrow p x, θ ≠ 0 →
-    IsClosedImmersion θ.val ∧ IsZeroDimensionalOfDegree (θ.val ≫ p) 2 ∧
+    AlgebraicGeometry.IsClosedImmersion θ.val ∧ IsZeroDimensionalOfDegree (θ.val ≫ p) 2 ∧
       ¬ Function.Injective (pullbackSectionTop (dualNumberClosedPoint X x)
-        ((Scheme.Modules.pullback θ.val).obj L))
+        ((AlgebraicGeometry.Scheme.Modules.pullback θ.val).obj L))
 
 /-! ### The two separation conditions of Tag 0E8S -/
 
@@ -140,7 +142,7 @@ def HasDegreeTwoFatPoints (p : X ⟶ Spec (CommRingCat.of k)) (L : X.Modules) : 
 linear system of an invertible module which restricts surjectively to every zero-dimensional
 degree-two closed subscheme separates the closed points of `X`, given the pairs of distinct
 reduced points among those subschemes. -/
-theorem separatesClosedPoints_of_surjectsOnDegreeTwo (p : X ⟶ Spec (CommRingCat.of k))
+theorem separatesClosedPoints_of_surjectsOnDegreeTwo (p : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k))
     {L : X.Modules} (hsurj : SurjectsOnDegreeTwo p L) (hpair : HasDegreeTwoPointPairs p L)
     {V : Type v} {ψ : V → L.val.obj (op ⊤)} (hfull : Function.Surjective ψ) :
     SeparatesClosedPoints ψ := by
@@ -158,7 +160,7 @@ theorem separatesClosedPoints_of_surjectsOnDegreeTwo (p : X ⟶ Spec (CommRingCa
 linear system of an invertible module which restricts surjectively to every zero-dimensional
 degree-two closed subscheme separates the tangent vectors of `X` over `k`, given the fat points
 among those subschemes. -/
-theorem separatesTangentVectors_of_surjectsOnDegreeTwo (p : X ⟶ Spec (CommRingCat.of k))
+theorem separatesTangentVectors_of_surjectsOnDegreeTwo (p : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k))
     {L : X.Modules} (hsurj : SurjectsOnDegreeTwo p L) (htan : HasDegreeTwoFatPoints p L)
     {V : Type v} {ψ : V → L.val.obj (op ⊤)} (hfull : Function.Surjective ψ) :
     SeparatesTangentVectors p ψ := by
@@ -166,7 +168,7 @@ theorem separatesTangentVectors_of_surjectsOnDegreeTwo (p : X ⟶ Spec (CommRing
   obtain ⟨hci, hdeg, hninj⟩ := htan x hx θ hθ
   obtain ⟨σ₁, σ₂, heq, hne⟩ := Function.not_injective_iff.mp hninj
   have hsub : pullbackSectionTop (dualNumberClosedPoint X x)
-      ((Scheme.Modules.pullback θ.val).obj L) (σ₁ - σ₂) = 0 := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback θ.val).obj L) (σ₁ - σ₂) = 0 := by
     rw [pullbackSectionTop_sub, heq, sub_self]
   obtain ⟨s, hs⟩ := hsurj _ θ.val hci hdeg (σ₁ - σ₂)
   obtain ⟨v, hv⟩ := hfull s
@@ -194,12 +196,12 @@ subscheme as finrank over k; the classification of degree-two subschemes into po
 fat points is a hypothesis, as is the Tag 0FCY morphism to 𝐏(E) inherited from Tag 0E8S, and \
 the linear system is required to be complete"]
 theorem isRelativelyVeryAmple_of_surjectsOnDegreeTwo [IsAlgClosed k]
-    {E : (Spec (CommRingCat.of k)).Modules} [E.IsQuasicoherent]
-    (p : X ⟶ Spec (CommRingCat.of k)) [IsProper p]
+    {E : (AlgebraicGeometry.Spec (CommRingCat.of k)).Modules} [E.IsQuasicoherent]
+    (p : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) [AlgebraicGeometry.IsProper p]
     (i : X ⟶ (relativeProj (symAlgebra E)).scheme)
     (h : i ≫ (relativeProj (symAlgebra E)).toBase = p)
     {L : X.Modules} [IsInvertibleModule X L]
-    (e : (Scheme.Modules.pullback i).obj (twistOne E) ≅ L)
+    (e : (AlgebraicGeometry.Scheme.Modules.pullback i).obj (twistOne E) ≅ L)
     {V : Type v} {t : V → (twistOne E).val.obj (op ⊤)} {ψ : V → L.val.obj (op ⊤)}
     (htψ : ∀ v, e.hom.val.app (op ⊤) (pullbackSectionTop i (twistOne E) (t v)) = ψ v)
     (hfull : Function.Surjective ψ) (hsurj : SurjectsOnDegreeTwo p L)
@@ -212,3 +214,4 @@ theorem isRelativelyVeryAmple_of_surjectsOnDegreeTwo [IsAlgClosed k]
 end AlgebraicGeometry
 
 end
+end Stacks

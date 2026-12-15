@@ -104,18 +104,20 @@ and assembles Stacks 0CN4 from the steps of its proof.
 * [Stacks Project, Tag 07SD](https://stacks.math.columbia.edu/tag/07SD)
 -/
 
+namespace Stacks
 section
 
 universe u v w
 
 section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack.ConventionalStackDescentSystem
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
     [Nonempty I] (C : ConventionalStackDescentSystem B S hS hZ I)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
@@ -455,13 +457,14 @@ end
 
 section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+open scoped _root_.AlgebraicGeometry
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 namespace ConventionalStackDescentSystem
 
-variable {B S hS} {hZ : B.Contains (⊤_ Scheme.{u})}
+variable {B S hS} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
 variable {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] [Nonempty I]
     (C : ConventionalStackDescentSystem B S hS hZ I)
 
@@ -526,14 +529,15 @@ end
 
 section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 namespace ConventionalStackDescentSystem
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
     [Nonempty I]
 
 variable (C : ConventionalStackDescentSystem B S hS hZ I) in
@@ -558,13 +562,14 @@ end
 
 section
 
-open CategoryTheory CategoryTheory.Functor Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Functor Opposite
 
 namespace AlgebraicGeometry.Stack
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+open scoped _root_.AlgebraicGeometry
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 namespace ConventionalStackDescentSystem
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
     [Nonempty I]
     (C : ConventionalStackDescentSystem B S hS hZ I)
 
@@ -583,14 +588,15 @@ end
 
 section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+open scoped _root_.AlgebraicGeometry
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {Y X' : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS Y) (g : X' ⟶ Y)
 namespace ConventionalStackDescentSystem
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   [Nonempty I]
 
 /-- **Stacks 044P, 044R, 046Q and 04Y1 for a base-changed groupoid.** At a stage `X_i` of the
@@ -610,13 +616,14 @@ end
 
 section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack.ConventionalStackDescentSystem
+open scoped _root_.AlgebraicGeometry
 
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
     [Nonempty I]
     (C : ConventionalStackDescentSystem B S hS hZ I)
 
@@ -649,14 +656,15 @@ end
 /-! ### The statement -/
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-- **Stacks 0CN4, under the chapter's convention.** For a directed inverse system of
 quasi-compact, quasi-separated algebraic spaces with affine transition morphisms satisfying the
 convention of Section 70.2, every algebraic stack of finite presentation over the limit is the
 base change of one of finite presentation over a stage. -/
-public theorem finitePresentationStackDescendsStatement_holds (B : BigFppfSite.{u}) (S : Scheme.{u})
+public theorem finitePresentationStackDescendsStatement_holds (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : FinitePresentationStackDescendsStatement.{u, w} B S hS := by
   intro I _ _ _ D hX hD hAff hqc hqs hconv 𝒳 f hf
   let C : ConventionalStackDescentSystem B S hS B.contains_terminal I :=
@@ -673,3 +681,4 @@ public theorem finitePresentationStackDescendsStatement_holds (B : BigFppfSite.{
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

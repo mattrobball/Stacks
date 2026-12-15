@@ -87,6 +87,7 @@ result is one step of the proof of Stacks 0GV1.
 * [Stacks Project, Tag 07U7](https://stacks.math.columbia.edu/tag/07U7)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
@@ -96,12 +97,13 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.SheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Stacks.SheafOfModules
   Stacks.SheafOfModules.ImageSubsheaf
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Images of sheaves of modules -/
 
@@ -279,7 +281,7 @@ end Abelian
 
 section ModuleHalf
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- **The surjection onto `π_*ℐ` comes from a finite stage.**  Let `ℳ = colim Φ_k` be a filtered
@@ -295,8 +297,8 @@ type with epimorphic transition maps and zero colimit, so one of them vanishes
 private theorem exists_stage_epi_toImage (hqc : IsQuasiCompactSpace B S hS F) {I : Type u}
     [Preorder I] [IsDirected I (· ≤ ·)] [Nonempty I]
     {Φ : I ⥤ Modules.{u, u} B S hS F hF} {cΦ : Cocone Φ} (hcΦ : IsColimit cΦ)
-    (hΦ : ∀ k, (Φ.obj k).IsQuasicoherentOnSite) (hM : cΦ.pt.IsQuasicoherentOnSite)
-    {E N : Modules.{u, u} B S hS F hF} (hN : N.IsQuasicoherentOnSite)
+    (hΦ : ∀ k, (Stacks.SheafOfModules.IsQuasicoherentOnSite (Φ.obj k))) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite cΦ.pt))
+    {E N : Modules.{u, u} B S hS F hF} (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N))
     (hNft : SheafOfModules.IsFiniteTypeOnSite N) (k₀ : I) (ψ : E ⟶ N) (ιN : N ⟶ Φ.obj k₀)
     (P : cΦ.pt.Submodule) (p : E ⟶ P.toSheafOfModules) [Epi p] (φ₀ : E ⟶ Φ.obj k₀)
     (hψ : ψ ≫ ιN = φ₀) (hφ₀ : φ₀ ≫ cΦ.ι.app k₀ = p ≫ P.ι)
@@ -358,7 +360,7 @@ end ModuleHalf
 
 section ChartCocone
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 /-- The legs of the cocone of chart modules are multiplicative on sections. -/
 private theorem chartStructureModuleCocone_ι_app_val_app_mul {K : Type*} [Category K]
@@ -401,11 +403,11 @@ private theorem exists_ideal_pushforwardSubmodule_eq_image_chartStructureModuleD
       ((affinePushforwardAlgebraFunctor B S hS X).map (D.map f)).right.hom)
     (J : (SheafOfModules.unit (smallEtaleRingSheaf B S hS (D.obj k).unop.obj.left.obj
       (D.obj k).unop.obj.left.property)).Submodule)
-    (hM : (ImageSubsheaf.imageSubmodule ((pushforwardSubmodule B S hS (D.obj k).unop.obj.hom
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite (ImageSubsheaf.imageSubmodule ((pushforwardSubmodule B S hS (D.obj k).unop.obj.hom
       (relativelyRepresentable_of_isAffineHom B S hS _ (D.obj k).unop.property) _ J).ι ≫
-        (chartStructureModuleDiagram B S hS D).map f)).toSheafOfModules.IsQuasicoherentOnSite) :
+        (chartStructureModuleDiagram B S hS D).map f)).toSheafOfModules)) :
     ∃ I : (SheafOfModules.unit (structureRingSheaf B S hS (D.obj l).unop.obj.left)).Submodule,
-      I.toSheafOfModules.IsQuasicoherentOnSite ∧
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules) ∧
       (SheafOfModules.IsFiniteTypeOnSite
           ((ImageSubsheaf.imageSubmodule ((pushforwardSubmodule B S hS (D.obj k).unop.obj.hom
             (relativelyRepresentable_of_isAffineHom B S hS _ (D.obj k).unop.property) _ J).ι ≫
@@ -546,8 +548,8 @@ private theorem exists_closedSubspace_preimage_eq_of_chartStructureModuleDiagram
 end ChartCocone
 
 /-- A situation of Stacks 0GUY over the space `⟨X.1, X.2⟩` is one over `X`. -/
-private theorem exists_of_exists_eta {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {hZ : B.Contains (⊤_ Scheme.{u})} {X : AlgebraicSpaces B S hS}
+private theorem exists_of_exists_eta {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {X : AlgebraicSpaces B S hS}
     {hqc : IsQuasiCompactSpace B S hS X.obj} {hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj}
     (sit : ResolutionPropertyDescentSituation B S hS hZ
         (⟨X.obj, X.property⟩ : AlgebraicSpaces B S hS)
@@ -567,8 +569,8 @@ private theorem exists_of_exists_eta {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS 
 
 section Reduction
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X : AlgebraicSpaces B S hS}
     {hqc : IsQuasiCompactSpace B S hS X.obj}
     {hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj}
 
@@ -605,12 +607,12 @@ theorem exists_isFinitePresentation_of_exists_epi_idealDirectImage
     (D := DA.rightOp) (c := coconeRightOpOfCone (Cone.mk _ ι)) hcolA
   set Φ := chartStructureModuleDiagram B S hS DA.rightOp
   set cΦ := chartStructureModuleCocone B S hS (coconeRightOpOfCone (Cone.mk _ ι))
-  have hΦqc : ∀ k, (Φ.obj k).IsQuasicoherentOnSite := fun k =>
+  have hΦqc : ∀ k, (Stacks.SheafOfModules.IsQuasicoherentOnSite (Φ.obj k)) := fun k =>
     isQuasicoherentOnSite_smallBaseChangeModulePushforward B S hS (DA.rightOp.obj k).unop.obj.hom
-      (hfin (op k)).1 _ (SheafOfModules.isQuasicoherentOnSite_unit _)
-  have hMqc : cΦ.pt.IsQuasicoherentOnSite :=
+      (hfin (op k)).1 _ (Root.SheafOfModules.isQuasicoherentOnSite_unit _)
+  have hMqc : (Stacks.SheafOfModules.IsQuasicoherentOnSite cΦ.pt) :=
     isQuasicoherentOnSite_smallBaseChangeModulePushforward B S hS sit.πHom sit.isFinite_π _
-      (SheafOfModules.isQuasicoherentOnSite_unit _)
+      (Root.SheafOfModules.isQuasicoherentOnSite_unit _)
   -- `π_* ℐ ⊆ π_* 𝒪_Y` and the map `φ : ℰ ⟶ π_* 𝒪_Y` onto it
   let P : cΦ.pt.Submodule := pushforwardSubmodule B S hS
     (coconeRightOpOfCone (Cone.mk _ ι)).pt.unop.obj.hom
@@ -625,19 +627,19 @@ theorem exists_isFinitePresentation_of_exists_epi_idealDirectImage
   -- Stacks 07U7: `φ` comes from a stage `k₀`
   have hEfpo := SheafOfModules.isFinitePresentationOnSite_of_isFiniteLocallyFreeOnSite hE
   have : E.IsFinitePresentation :=
-    _root_.SheafOfModules.isFinitePresentation_of_isFinitePresentationOnSite' E hEfpo
+    isFinitePresentation_of_isFinitePresentationOnSite' E hEfpo
   have :=
     preservesColimitsOfShape_coyoneda_of_isFinitePresentation B S hS X.obj X.property hZ hqc hqs
       E I
   obtain ⟨k₀, φ₀, hφ₀⟩ := Types.jointly_surjective_of_isColimit
     (isColimitOfPreserves (coyoneda.obj (op E)) hcΦ) φ
   replace hφ₀ : φ₀ ≫ cΦ.ι.app k₀ = φ := hφ₀
-  have hEqc : E.IsQuasicoherentOnSite := isQuasicoherentOnSite_of_isFiniteLocallyFreeOnSite E hE
+  have hEqc : (Stacks.SheafOfModules.IsQuasicoherentOnSite E) := isQuasicoherentOnSite_of_isFiniteLocallyFreeOnSite E hE
   have hEft : SheafOfModules.IsFiniteTypeOnSite E :=
     SheafOfModules.isFiniteTypeOnSite_of_isFinitePresentationOnSite E
   -- `𝒥 = (im φ₀) · 𝒪_{Y_{k₀}}` and `𝒩 = π_{k₀,*} 𝒥`
   let Mim := ImageSubsheaf.imageSubmodule φ₀
-  have hMimqc : Mim.toSheafOfModules.IsQuasicoherentOnSite :=
+  have hMimqc : (Stacks.SheafOfModules.IsQuasicoherentOnSite Mim.toSheafOfModules) :=
     isQuasicoherentOnSite_imageSubmodule φ₀ hEqc (hΦqc k₀)
   have hMimft : SheafOfModules.IsFiniteTypeOnSite Mim.toSheafOfModules :=
     isFiniteTypeOnSite_of_epi B S hS X.obj X.property (toImage φ₀) hEft
@@ -646,7 +648,7 @@ theorem exists_isFinitePresentation_of_exists_epi_idealDirectImage
   have hJft := isFiniteTypeOnSite_submoduleIdeal B S hS _ (hrep k₀) Mim hMimft
   let N := pushforwardSubmodule B S hS (DA.rightOp.obj k₀).unop.obj.hom (hrep k₀) _ J
   let eN := pushforwardSubmoduleIso B S hS (DA.rightOp.obj k₀).unop.obj.hom (hrep k₀) _ J
-  have hNqc : N.toSheafOfModules.IsQuasicoherentOnSite :=
+  have hNqc : (Stacks.SheafOfModules.IsQuasicoherentOnSite N.toSheafOfModules) :=
     SheafOfModules.IsQuasicoherentOnSite.of_iso eN.symm
       (isQuasicoherentOnSite_smallBaseChangeModulePushforward B S hS _ (hfin (op k₀)).1 _ hJqc)
   have hNft : SheafOfModules.IsFiniteTypeOnSite N.toSheafOfModules :=
@@ -658,8 +660,8 @@ theorem exists_isFinitePresentation_of_exists_epi_idealDirectImage
           (Stacks.SheafOfModules.isFiniteType_of_isFiniteTypeOnSite _ hJft)))
   have hMimN : Mim ≤ N := le_pushforwardSubmodule_submoduleIdeal B S hS _ (hrep k₀) Mim
   let ψ : E ⟶ N.toSheafOfModules :=
-    N.factorThru φ₀ fun X m => hMimN X (apply_mem_imageSubmodule φ₀ m)
-  have hψ : ψ ≫ N.ι = φ₀ := N.factorThru_ι _ _
+    (Submodule.factorThru N φ₀) fun X m => hMimN X (apply_mem_imageSubmodule φ₀ m)
+  have hψ : ψ ≫ N.ι = φ₀ := (Submodule.factorThru_ι N _ _)
   have hφP : ImageSubsheaf.imageSubmodule φ ≤ P :=
     (exists_factorThru_iff_imageSubmodule_le φ).1 ⟨p', rfl⟩
   have hle := imageSubmodule_ι_comp_le φ₀ (cΦ.ι.app k₀) (P := P) (by rw [hφ₀]; exact hφP)
@@ -682,7 +684,7 @@ theorem exists_isFinitePresentation_of_exists_epi_idealDirectImage
   -- Stacks 07VR's transition maps carry `π_{k₀,*} 𝒥` onto direct images of ideals `ℐ_k`
   have hc1 : ∀ k (hk : k₀ ≤ k), ∃ Ik : (SheafOfModules.unit (structureRingSheaf B S hS
       (DA.rightOp.obj k).unop.obj.left)).Submodule,
-      Ik.toSheafOfModules.IsQuasicoherentOnSite ∧
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite Ik.toSheafOfModules) ∧
       SheafOfModules.IsFiniteTypeOnSite
         (Ik.toSheafOfModules : Modules.{u, u} B S hS _ (DA.rightOp.obj k).unop.obj.left.property) ∧
       pushforwardSubmodule B S hS (DA.rightOp.obj k).unop.obj.hom
@@ -792,3 +794,4 @@ end Reduction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

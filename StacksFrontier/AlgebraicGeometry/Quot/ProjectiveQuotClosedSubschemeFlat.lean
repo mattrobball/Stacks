@@ -114,7 +114,7 @@ submodule `J` of `OO_X`: the projection `OO_X -> i_* OO_Z` is an epimorphism
 (`Stacks.ClosedSubscheme.epi_structureSheafProjection`) with kernel `J`, so
 `Stacks.LefschetzCone.cokernelIsoOfEqKer` applies. -/
 def cokernelIsoPushforwardUnit :
-    cokernel (C := X.Modules) (SheafOfModules.Submodule.ιModules J) ≅
+    cokernel (C := X.Modules) (ιModules J) ≅
       (Scheme.Modules.pushforward (idealSheafDataOfSubmodule J).subschemeι).obj
         (SheafOfModules.unit (idealSheafDataOfSubmodule J).subscheme.ringCatSheaf) :=
   @Stacks.LefschetzCone.cokernelIsoOfEqKer _ _ _
@@ -132,108 +132,108 @@ the ambient scheme, is flat there.** The converse of
 (`AlgebraicGeometry.isFlatOver_pushforward_iff`, available because a closed immersion is affine)
 turns the hypothesis into relative flatness of `𝒪_Z` over `Y`, and that is flatness of `Z ⟶ Y`
 point by point (`AlgebraicGeometry.isFlatOverAt_unit_iff_isFlatAt`). -/
-theorem flat_of_isFlatOver_pushforward_unitModule {X Y Z : Scheme.{u}} (i : Z ⟶ X)
+theorem _root_.Stacks.AlgebraicGeometry.flat_of_isFlatOver_pushforward_unitModule {X Y Z : Scheme.{u}} (i : Z ⟶ X)
     [IsClosedImmersion i] (f : X ⟶ Y)
-    (h : IsFlatOver f.toLRSHom.toShHom
+    (h : Stacks.AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom
       ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z))) :
     Flat (i ≫ f) :=
   (Flat.iff_flat_stalkMap (i ≫ f)).mpr fun x =>
-    (isFlatOverAt_unit_iff_isFlatAt (i ≫ f) x).mp
-      ((isFlatOver_pushforward_iff i f (Stacks.Ample.unitModule Z)).mpr h x)
+    (Stacks.AlgebraicGeometry.isFlatOverAt_unit_iff_isFlatAt (i ≫ f) x).mp
+      ((Stacks.AlgebraicGeometry.isFlatOver_pushforward_iff i f (Stacks.Ample.unitModule Z)).mpr h x)
 
 namespace ProjectiveQuot
 
-open AlgebraicGeometry.SheafOfModules.Submodule
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules.Submodule
 
 variable {n : ℕ} {T : Scheme.{u}}
 
 /-- **The sheaf of ideals of `𝒪_{ℙⁿ_T}` cut out by a subobject of `𝒪^{⊕ 1}` with quotient of
 finite presentation**, in Mathlib's affine-local spelling. -/
-abbrev idealSheafDataOfFamily (K : Subobject (freeModule n 1 T))
-    (hK : (quotient K).IsFinitePresentation) : (projectiveSpaceOver n T).IdealSheafData :=
-  @Stacks.Divisors.idealSheafDataOfSubmodule _ (idealOfFamily K)
-    (isQuasicoherent_idealOfFamily K hK)
+abbrev _root_.Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily (K : Subobject (Stacks.AlgebraicGeometry.ProjectiveQuot.freeModule n 1 T))
+    (hK : (Stacks.AlgebraicGeometry.ProjectiveQuot.quotient K).IsFinitePresentation) : (Stacks.AlgebraicGeometry.projectiveSpaceOver n T).IdealSheafData :=
+  @Stacks.Divisors.idealSheafDataOfSubmodule _ (Stacks.AlgebraicGeometry.ProjectiveQuot.idealOfFamily K)
+    (Stacks.AlgebraicGeometry.ProjectiveQuot.isQuasicoherent_idealOfFamily K hK)
 
 /-- **The closed subscheme of `ℙⁿ_T` cut out by a subobject of `𝒪^{⊕ 1}`.** -/
-abbrev subschemeOfFamily (K : Subobject (freeModule n 1 T))
-    (hK : (quotient K).IsFinitePresentation) : Scheme.{u} :=
-  (idealSheafDataOfFamily K hK).subscheme
+abbrev _root_.Stacks.AlgebraicGeometry.ProjectiveQuot.subschemeOfFamily (K : Subobject (Stacks.AlgebraicGeometry.ProjectiveQuot.freeModule n 1 T))
+    (hK : (Stacks.AlgebraicGeometry.ProjectiveQuot.quotient K).IsFinitePresentation) : Scheme.{u} :=
+  (Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily K hK).subscheme
 
 /-- Its closed immersion into `ℙⁿ_T`. -/
-abbrev subschemeOfFamilyι (K : Subobject (freeModule n 1 T))
-    (hK : (quotient K).IsFinitePresentation) :
-    subschemeOfFamily K hK ⟶ projectiveSpaceOver n T :=
-  (idealSheafDataOfFamily K hK).subschemeι
+abbrev _root_.Stacks.AlgebraicGeometry.ProjectiveQuot.subschemeOfFamilyι (K : Subobject (Stacks.AlgebraicGeometry.ProjectiveQuot.freeModule n 1 T))
+    (hK : (Stacks.AlgebraicGeometry.ProjectiveQuot.quotient K).IsFinitePresentation) :
+    Stacks.AlgebraicGeometry.ProjectiveQuot.subschemeOfFamily K hK ⟶ Stacks.AlgebraicGeometry.projectiveSpaceOver n T :=
+  (Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily K hK).subschemeι
 
 /-- **The quotient `𝒪^{⊕ 1}/K` is the quotient of `𝒪_{ℙⁿ_T}` by the sheaf of ideals
 `AlgebraicGeometry.ProjectiveQuot.idealOfFamily`.** The rank-one free module is the structure
 sheaf (`AlgebraicGeometry.ProjectiveQuot.freeModuleOneIso`), a subobject is isomorphic to the
 subobject it presents (`CategoryTheory.Subobject.underlyingIso`), and a subobject is the subsheaf
 of its sections (`AlgebraicGeometry.Scheme.Modules.subobjectSubmoduleIso`). -/
-def quotientIsoCokernelIdealOfFamily (K : Subobject (freeModule n 1 T)) :
-    quotient K ≅
-      cokernel (C := (projectiveSpaceOver n T).Modules) (ιModules (idealOfFamily K)) :=
-  cokernel.mapIso (C := (projectiveSpaceOver n T).Modules) K.arrow
-      (K.arrow ≫ (freeModuleOneIso n T).hom) (Iso.refl _) (freeModuleOneIso n T)
-      (Category.id_comp (K.arrow ≫ (freeModuleOneIso n T).hom)).symm ≪≫
+def _root_.Stacks.AlgebraicGeometry.ProjectiveQuot.quotientIsoCokernelIdealOfFamily (K : Subobject (Stacks.AlgebraicGeometry.ProjectiveQuot.freeModule n 1 T)) :
+    Stacks.AlgebraicGeometry.ProjectiveQuot.quotient K ≅
+      cokernel (C := (Stacks.AlgebraicGeometry.projectiveSpaceOver n T).Modules) (ιModules (Stacks.AlgebraicGeometry.ProjectiveQuot.idealOfFamily K)) :=
+  cokernel.mapIso (C := (Stacks.AlgebraicGeometry.projectiveSpaceOver n T).Modules) K.arrow
+      (K.arrow ≫ (Stacks.AlgebraicGeometry.ProjectiveQuot.freeModuleOneIso n T).hom) (Iso.refl _) (Stacks.AlgebraicGeometry.ProjectiveQuot.freeModuleOneIso n T)
+      (Category.id_comp (K.arrow ≫ (Stacks.AlgebraicGeometry.ProjectiveQuot.freeModuleOneIso n T).hom)).symm ≪≫
     Stacks.AlgebraicGeometry.Tag01YHTopIdeals.cokernelIsoOfIsoComp
-        (Subobject.underlyingIso (K.arrow ≫ (freeModuleOneIso n T).hom)).symm _
-        (unitSubobject K).arrow
-        (Subobject.underlyingIso_hom_comp_eq_mk (K.arrow ≫ (freeModuleOneIso n T).hom)) ≪≫
+        (Subobject.underlyingIso (K.arrow ≫ (Stacks.AlgebraicGeometry.ProjectiveQuot.freeModuleOneIso n T).hom)).symm _
+        (Stacks.AlgebraicGeometry.ProjectiveQuot.unitSubobject K).arrow
+        (Subobject.underlyingIso_hom_comp_eq_mk (K.arrow ≫ (Stacks.AlgebraicGeometry.ProjectiveQuot.freeModuleOneIso n T).hom)) ≪≫
       Stacks.AlgebraicGeometry.Tag01YHTopIdeals.cokernelIsoOfIsoComp
-        (Scheme.Modules.subobjectSubmoduleIso (unitSubobject K)) _
-        (ιModules (idealOfFamily K))
-        (Scheme.Modules.subobjectSubmoduleIso_inv_arrow (unitSubobject K))
+        (Stacks.AlgebraicGeometry.Scheme.Modules.subobjectSubmoduleIso (Stacks.AlgebraicGeometry.ProjectiveQuot.unitSubobject K)) _
+        (ιModules (Stacks.AlgebraicGeometry.ProjectiveQuot.idealOfFamily K))
+        (Stacks.AlgebraicGeometry.Scheme.Modules.subobjectSubmoduleIso_inv_arrow (Stacks.AlgebraicGeometry.ProjectiveQuot.unitSubobject K))
 
 /-- **The structure sheaf of the closed subscheme cut out by a subobject of `𝒪^{⊕ 1}`, pushed
 forward to `ℙⁿ_T`, is the quotient by that subobject.** -/
-def pushforwardUnitSubschemeOfFamilyIso (K : Subobject (freeModule n 1 T))
-    (hK : (quotient K).IsFinitePresentation) :
-    (Scheme.Modules.pushforward (subschemeOfFamilyι K hK)).obj
-        (Stacks.Ample.unitModule (subschemeOfFamily K hK)) ≅ quotient K :=
-  (@Stacks.Divisors.cokernelIsoPushforwardUnit _ (idealOfFamily K)
-      (isQuasicoherent_idealOfFamily K hK)).symm ≪≫
-    (quotientIsoCokernelIdealOfFamily K).symm
+def _root_.Stacks.AlgebraicGeometry.ProjectiveQuot.pushforwardUnitSubschemeOfFamilyIso (K : Subobject (Stacks.AlgebraicGeometry.ProjectiveQuot.freeModule n 1 T))
+    (hK : (Stacks.AlgebraicGeometry.ProjectiveQuot.quotient K).IsFinitePresentation) :
+    (Scheme.Modules.pushforward (Stacks.AlgebraicGeometry.ProjectiveQuot.subschemeOfFamilyι K hK)).obj
+        (Stacks.Ample.unitModule (Stacks.AlgebraicGeometry.ProjectiveQuot.subschemeOfFamily K hK)) ≅ Stacks.AlgebraicGeometry.ProjectiveQuot.quotient K :=
+  (@Stacks.Divisors.cokernelIsoPushforwardUnit _ (Stacks.AlgebraicGeometry.ProjectiveQuot.idealOfFamily K)
+      (Stacks.AlgebraicGeometry.ProjectiveQuot.isQuasicoherent_idealOfFamily K hK)).symm ≪≫
+    (Stacks.AlgebraicGeometry.ProjectiveQuot.quotientIsoCokernelIdealOfFamily K).symm
 
 /-- **The closed subscheme cut out by a member of `Quot_{𝒪/ℙⁿ/ℤ}(T)` is flat over `T`.** The
 quotient is flat over `T` by the membership condition, it is the pushforward of the structure
 sheaf of the subscheme, and `AlgebraicGeometry.flat_of_isFlatOver_pushforward_unitModule`
 (Stacks 0FLM) turns that into flatness of the subscheme over `T`. -/
-theorem flat_subschemeOfFamilyι_comp {K : Subobject (freeModule n 1 T)}
-    (hK : K ∈ families n 1 T) :
-    Flat (subschemeOfFamilyι K hK.1 ≫ (projectiveSpaceOver n T ↘ T)) :=
-  flat_of_isFlatOver_pushforward_unitModule _ _
-    (ProjectiveQuotOverSpace.isFlatOver_of_iso
-      (pushforwardUnitSubschemeOfFamilyIso K hK.1).symm hK.2)
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveQuot.flat_subschemeOfFamilyι_comp {K : Subobject (Stacks.AlgebraicGeometry.ProjectiveQuot.freeModule n 1 T)}
+    (hK : K ∈ Stacks.AlgebraicGeometry.ProjectiveQuot.families n 1 T) :
+    Flat (Stacks.AlgebraicGeometry.ProjectiveQuot.subschemeOfFamilyι K hK.1 ≫ (Stacks.AlgebraicGeometry.projectiveSpaceOver n T ↘ T)) :=
+  Stacks.AlgebraicGeometry.flat_of_isFlatOver_pushforward_unitModule _ _
+    (Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.isFlatOver_of_iso
+      (Stacks.AlgebraicGeometry.ProjectiveQuot.pushforwardUnitSubschemeOfFamilyIso K hK.1).symm hK.2)
 
 /-- **The closed subscheme cut out by a subobject of `𝒪^{⊕ 1}` with quotient of finite
 presentation is of finite presentation over `ℙⁿ_T`**, by
 `AlgebraicGeometry.finitePresentation_of_isFinitePresentation_pushforward_unit`. -/
-theorem finitePresentation_subschemeOfFamilyι {K : Subobject (freeModule n 1 T)}
-    (hK : (quotient K).IsFinitePresentation) :
-    FinitePresentation (subschemeOfFamilyι K hK) :=
-  finitePresentation_of_isFinitePresentation_pushforward_unit (subschemeOfFamilyι K hK)
-    (SheafOfModules.IsFinitePresentation.of_iso hK
-      (pushforwardUnitSubschemeOfFamilyIso K hK).symm)
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveQuot.finitePresentation_subschemeOfFamilyι {K : Subobject (Stacks.AlgebraicGeometry.ProjectiveQuot.freeModule n 1 T)}
+    (hK : (Stacks.AlgebraicGeometry.ProjectiveQuot.quotient K).IsFinitePresentation) :
+    Stacks.AlgebraicGeometry.FinitePresentation (Stacks.AlgebraicGeometry.ProjectiveQuot.subschemeOfFamilyι K hK) :=
+  Stacks.AlgebraicGeometry.finitePresentation_of_isFinitePresentation_pushforward_unit (Stacks.AlgebraicGeometry.ProjectiveQuot.subschemeOfFamilyι K hK)
+    (Stacks.SheafOfModules.IsFinitePresentation.of_iso hK
+      (Stacks.AlgebraicGeometry.ProjectiveQuot.pushforwardUnitSubschemeOfFamilyIso K hK).symm)
 
 /-- **The closed subscheme cut out by a member of `Quot_{𝒪/ℙⁿ/ℤ}(T)` is of finite presentation
 over `T`**: it is of finite presentation over `ℙⁿ_T`, which is of finite presentation over `T`. -/
-theorem finitePresentation_subschemeOfFamilyι_comp {K : Subobject (freeModule n 1 T)}
-    (hK : K ∈ families n 1 T) :
-    FinitePresentation (subschemeOfFamilyι K hK.1 ≫ (projectiveSpaceOver n T ↘ T)) :=
-  (finitePresentation_subschemeOfFamilyι hK.1).comp (finitePresentation_projectiveSpaceOver n T)
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveQuot.finitePresentation_subschemeOfFamilyι_comp {K : Subobject (Stacks.AlgebraicGeometry.ProjectiveQuot.freeModule n 1 T)}
+    (hK : K ∈ Stacks.AlgebraicGeometry.ProjectiveQuot.families n 1 T) :
+    Stacks.AlgebraicGeometry.FinitePresentation (Stacks.AlgebraicGeometry.ProjectiveQuot.subschemeOfFamilyι K hK.1 ≫ (Stacks.AlgebraicGeometry.projectiveSpaceOver n T ↘ T)) :=
+  (Stacks.AlgebraicGeometry.ProjectiveQuot.finitePresentation_subschemeOfFamilyι hK.1).comp (Stacks.AlgebraicGeometry.ProjectiveQuot.finitePresentation_projectiveSpaceOver n T)
 
 /-- **A member of `Quot_{𝒪/ℙⁿ/ℤ}(T)` cuts out a closed subscheme of `ℙⁿ_T` which is flat and of
 finite presentation over `T`.** This is the flatness-and-finite-presentation entry of the
 dictionary of Stacks 0D00, at the spelling of
 `AlgebraicGeometry.ProjectiveQuot.families`. -/
-theorem exists_isClosedImmersion_flat_finitePresentation_of_mem
-    {K : Subobject (freeModule n 1 T)} (hK : K ∈ families n 1 T) :
-    ∃ (Z : Scheme.{u}) (i : Z ⟶ projectiveSpaceOver n T), IsClosedImmersion i ∧
-      Flat (i ≫ (projectiveSpaceOver n T ↘ T)) ∧
-        FinitePresentation (i ≫ (projectiveSpaceOver n T ↘ T)) :=
-  ⟨subschemeOfFamily K hK.1, subschemeOfFamilyι K hK.1, inferInstance,
-    flat_subschemeOfFamilyι_comp hK, finitePresentation_subschemeOfFamilyι_comp hK⟩
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveQuot.exists_isClosedImmersion_flat_finitePresentation_of_mem
+    {K : Subobject (Stacks.AlgebraicGeometry.ProjectiveQuot.freeModule n 1 T)} (hK : K ∈ Stacks.AlgebraicGeometry.ProjectiveQuot.families n 1 T) :
+    ∃ (Z : Scheme.{u}) (i : Z ⟶ Stacks.AlgebraicGeometry.projectiveSpaceOver n T), IsClosedImmersion i ∧
+      Flat (i ≫ (Stacks.AlgebraicGeometry.projectiveSpaceOver n T ↘ T)) ∧
+        Stacks.AlgebraicGeometry.FinitePresentation (i ≫ (Stacks.AlgebraicGeometry.projectiveSpaceOver n T ↘ T)) :=
+  ⟨Stacks.AlgebraicGeometry.ProjectiveQuot.subschemeOfFamily K hK.1, Stacks.AlgebraicGeometry.ProjectiveQuot.subschemeOfFamilyι K hK.1, inferInstance,
+    Stacks.AlgebraicGeometry.ProjectiveQuot.flat_subschemeOfFamilyι_comp hK, Stacks.AlgebraicGeometry.ProjectiveQuot.finitePresentation_subschemeOfFamilyι_comp hK⟩
 
 end ProjectiveQuot
 

@@ -55,6 +55,7 @@ equivalent to the flatness clause of naive rig-flatness.
 * [Stacks Project, Tag 00HI](https://stacks.math.columbia.edu/tag/00HI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace RestrictedPowerSeries
@@ -247,7 +248,7 @@ public theorem flat_atPrime_restrictedPowerSeriesMap_of_isNaivelyRigFlat
     (σ : Type u) [Finite σ]
     (hcont : Continuous (algebraMap A B))
     (hA : TopologicalRing.IsWeaklyAdmissible A) (hB : TopologicalRing.IsWeaklyAdmissible B)
-    (hadic : _root_.RingHom.IsAdic (algebraMap A B))
+    (hadic : RingHom.IsAdic (algebraMap A B))
     (hflat : RingHom.IsNaivelyRigFlat (algebraMap A B))
     (q : Ideal (RestrictedPowerSeries (I.map (algebraMap A B)) σ)) [q.IsPrime]
     (hq : Ideal.IsClosedPointAwayFrom
@@ -273,3 +274,4 @@ end RestrictedPowerSeries
 end Rig
 
 end
+end Stacks

@@ -8,6 +8,7 @@ public import Mathlib.CategoryTheory.Monad.Adjunction
 public import StacksFrontier.AlgebraicTopology.SimplicialSet.TrivialKanFibration.SimplicialAbelianGroup
 public import StacksFrontier.AlgebraicTopology.StandardResolution.Whiskering
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -92,7 +93,7 @@ the resolution.
 * [Godement, *Topologie algébrique et théorie des faisceaux*, Appendice 1]
 -/
 
-open CategoryTheory Opposite Simplicial
+open _root_.CategoryTheory Opposite Simplicial
 
 universe v₁ v₂ v₃ u₁ u₂ u₃ v' v'' u' u'' v u
 
@@ -174,6 +175,7 @@ private lemma δ_comp_whiskerLeft_δ :
 end ComonadLaws
 
 namespace CategoryTheory.Comonad
+open scoped _root_.CategoryTheory.Comonad
 
 /-- **Stacks 08NC**.
 Let `G` be a comonad on a category `A`, with counit `G.ε : G ⟶ 𝟭 A` and comultiplication
@@ -212,12 +214,12 @@ public theorem exists_augmented_standardResolution {A : Type u} [Category.{v} A]
   obtain ⟨X, h, hX, hδ, hσ, hhom⟩ :=
     Godement.exists_augmented_standardResolution G.ε G.δ
       (δ_comp_whiskerLeft_ε G) (δ_comp_whiskerRight_ε G) (δ_comp_whiskerLeft_δ G)
-  exact ⟨fun n => (G : A ⥤ A).iterate n, fun _ => rfl, Godement.face G.ε,
+  exact ⟨fun n => (Functor.iterate (G : A ⥤ A) n), fun _ => rfl, Godement.face G.ε,
     Godement.degeneracy G.δ, rfl,
     fun n => (Godement.Prep.face_zero G.ε n).trans (Category.id_comp _).symm,
     fun n j => (Godement.Prep.face_succ G.ε n j).trans (eq_id_comp_comp_id _),
     fun n => (Godement.Prep.degeneracy_zero G.δ n).trans
-      (eq_id_comp_comp_whiskerRight_id (K := (G : A ⥤ A).iterate (n + 1)) (G : A ⥤ A) _),
+      (eq_id_comp_comp_whiskerRight_id (K := (Functor.iterate (G : A ⥤ A) (n + 1))) (G : A ⥤ A) _),
     fun n j => (Godement.Prep.degeneracy_succ G.δ n j).trans (eq_id_comp_comp_id _),
     X, h, hX, hδ, hσ, hhom⟩
 
@@ -283,7 +285,7 @@ private theorem exists_homotopyInverse_of_endo_homotopic_id (Q : SimplicialObjec
       Relation.EqvGen (fun f g => Nonempty (SimplicialObject.Homotopy f g)) (r ≫ Q.hom)
         (𝟙 _) := by
   obtain ⟨r, -, hr⟩ :=
-    SimplicialObject.Augmented.exists_section_of_comp_hom_app_zero_eq_id Q h₀ hh₀
+    CategoryTheory.SimplicialObject.Augmented.exists_section_of_comp_hom_app_zero_eq_id Q h₀ hh₀
   exact ⟨r, key _ (comp_hom_app_zero_eq_hom_app_zero Q r hr), by rw [hr]; exact .refl _⟩
 
 /-- Conjugating a morphism of the model back and forth returns it. -/
@@ -303,8 +305,8 @@ variable {C : Type u} [Category.{v} C] {Y : C ⥤ C}
 and satisfy the same recursion `x^{n+1}_{j+1} = 1_Y ⋆ x^n_j` in the remaining positions are
 equal. -/
 private theorem eq_of_rec (P : ℕ → C ⥤ C) (hP : ∀ n : ℕ, P n ⋙ Y = P (n + 1))
-    (hZ : ∀ n : ℕ, Y.iterate (n + 1) = Y.iterate n ⋙ Y)
-    (x g : ∀ n : ℕ, Fin (n + 1) → (Y.iterate (n + 1) ⟶ P n))
+    (hZ : ∀ n : ℕ, (CategoryTheory.Functor.iterate Y (n + 1)) = (CategoryTheory.Functor.iterate Y n) ⋙ Y)
+    (x g : ∀ n : ℕ, Fin (n + 1) → ((CategoryTheory.Functor.iterate Y (n + 1)) ⟶ P n))
     (h₀ : ∀ n : ℕ, x n 0 = g n 0)
     (hx : ∀ (n : ℕ) (j : Fin (n + 1)), x (n + 1) j.succ =
       eqToHom (hZ (n + 1)) ≫ Functor.whiskerRight (x n j) Y ≫ eqToHom (hP n))
@@ -326,32 +328,32 @@ private theorem eq_of_rec (P : ℕ → C ⥤ C) (hP : ∀ n : ℕ, P n ⋙ Y = P
 /-- A family of faces presented by the recursions `d^n_0 = d ⋆ 1_{X_{n-1}}` and
 `d^{n+1}_{j+1} = 1_Y ⋆ d^n_j` is `Godement.face d`. -/
 private theorem face_eq_face (dd : Y ⟶ 𝟭 C)
-    (hZ : ∀ n : ℕ, Y.iterate (n + 1) = Y.iterate n ⋙ Y)
-    (d : ∀ n : ℕ, Fin (n + 1) → (Y.iterate (n + 1) ⟶ Y.iterate n))
-    (hd₀ : ∀ n : ℕ, d n 0 = eqToHom (hZ n) ≫ Functor.whiskerLeft (Y.iterate n) dd)
+    (hZ : ∀ n : ℕ, (CategoryTheory.Functor.iterate Y (n + 1)) = (CategoryTheory.Functor.iterate Y n) ⋙ Y)
+    (d : ∀ n : ℕ, Fin (n + 1) → ((CategoryTheory.Functor.iterate Y (n + 1)) ⟶ (CategoryTheory.Functor.iterate Y n)))
+    (hd₀ : ∀ n : ℕ, d n 0 = eqToHom (hZ n) ≫ Functor.whiskerLeft ((CategoryTheory.Functor.iterate Y n)) dd)
     (hd : ∀ (n : ℕ) (j : Fin (n + 1)), d (n + 1) j.succ =
       eqToHom (hZ (n + 1)) ≫ Functor.whiskerRight (d n j) Y ≫ eqToHom (hZ n).symm)
-    (n : ℕ) : ∀ j : Fin (n + 1), d n j = Godement.face dd n j :=
-  eq_of_rec Y.iterate (fun n => (hZ n).symm) hZ d (Godement.face dd)
-    (fun n => by rw [hd₀ n, Godement.Prep.face_zero]; exact Category.id_comp _) hd
-    (fun n j => by rw [Godement.Prep.face_succ dd n j]; exact eq_id_comp_comp_id _) n
+    (n : ℕ) : ∀ j : Fin (n + 1), d n j = CategoryTheory.Godement.face dd n j :=
+  eq_of_rec (CategoryTheory.Functor.iterate Y) (fun n => (hZ n).symm) hZ d (CategoryTheory.Godement.face dd)
+    (fun n => by rw [hd₀ n, CategoryTheory.Godement.Prep.face_zero]; exact Category.id_comp _) hd
+    (fun n j => by rw [CategoryTheory.Godement.Prep.face_succ dd n j]; exact eq_id_comp_comp_id _) n
 
 /-- A family of degeneracies presented by the recursions `s^n_0 = s ⋆ 1_{X_{n-1}}` and
 `s^{n+1}_{j+1} = 1_Y ⋆ s^n_j` is `Godement.degeneracy s`. -/
 private theorem degeneracy_eq_degeneracy (ss : Y ⟶ Y ⋙ Y)
-    (hZ : ∀ n : ℕ, Y.iterate (n + 1) = Y.iterate n ⋙ Y)
-    (s : ∀ n : ℕ, Fin (n + 1) → (Y.iterate (n + 1) ⟶ Y.iterate (n + 2)))
-    (hs₀ : ∀ n : ℕ, s n 0 = eqToHom (hZ n) ≫ Functor.whiskerLeft (Y.iterate n) ss ≫
+    (hZ : ∀ n : ℕ, (CategoryTheory.Functor.iterate Y (n + 1)) = (CategoryTheory.Functor.iterate Y n) ⋙ Y)
+    (s : ∀ n : ℕ, Fin (n + 1) → ((CategoryTheory.Functor.iterate Y (n + 1)) ⟶ (CategoryTheory.Functor.iterate Y (n + 2))))
+    (hs₀ : ∀ n : ℕ, s n 0 = eqToHom (hZ n) ≫ Functor.whiskerLeft ((CategoryTheory.Functor.iterate Y n)) ss ≫
       Functor.whiskerRight (eqToHom (hZ n).symm) Y ≫ eqToHom (hZ (n + 1)).symm)
     (hs : ∀ (n : ℕ) (j : Fin (n + 1)), s (n + 1) j.succ =
       eqToHom (hZ (n + 1)) ≫ Functor.whiskerRight (s n j) Y ≫ eqToHom (hZ (n + 2)).symm)
-    (n : ℕ) : ∀ j : Fin (n + 1), s n j = Godement.degeneracy ss n j :=
-  eq_of_rec (fun n => Y.iterate (n + 2)) (fun n => (hZ (n + 2)).symm) hZ s
-    (Godement.degeneracy ss)
+    (n : ℕ) : ∀ j : Fin (n + 1), s n j = CategoryTheory.Godement.degeneracy ss n j :=
+  eq_of_rec (fun n => (CategoryTheory.Functor.iterate Y (n + 2))) (fun n => (hZ (n + 2)).symm) hZ s
+    (CategoryTheory.Godement.degeneracy ss)
     (fun n => by
-      rw [hs₀ n, Godement.Prep.degeneracy_zero]
-      exact (eq_id_comp_comp_whiskerRight_id (K := Y.iterate (n + 1)) Y _).symm) hs
-    (fun n j => by rw [Godement.Prep.degeneracy_succ ss n j]; exact eq_id_comp_comp_id _) n
+      rw [hs₀ n, CategoryTheory.Godement.Prep.degeneracy_zero]
+      exact (eq_id_comp_comp_whiskerRight_id (K := (CategoryTheory.Functor.iterate Y (n + 1))) Y _).symm) hs
+    (fun n j => by rw [CategoryTheory.Godement.Prep.degeneracy_succ ss n j]; exact eq_id_comp_comp_id _) n
 
 end Recursion
 
@@ -421,20 +423,20 @@ variable {A : Type u₁} [Category.{v₁} A] {B : Type u₂} [Category.{v₂} B]
 identity of the augmentation, is homotopic to the identity. -/
 private theorem homotopic_id_of_whiskerRight (dd : Y ⟶ 𝟭 A) (ss : Y ⟶ Y ⋙ Y) (G : A ⥤ B)
     (Q : SimplicialObject.Augmented (A ⥤ B))
-    (e : ∀ n : ℕ, Q.left.obj (op ⦋n⦌) = Y.iterate (n + 1) ⋙ G) (er : Q.right = G)
+    (e : ∀ n : ℕ, Q.left.obj (op ⦋n⦌) = (CategoryTheory.Functor.iterate Y (n + 1)) ⋙ G) (er : Q.right = G)
     (eδ : ∀ (n : ℕ) (j : Fin (n + 2)), Q.left.δ j =
-      eqToHom (e (n + 1)) ≫ Functor.whiskerRight (Godement.face dd (n + 1) j) G ≫
+      eqToHom (e (n + 1)) ≫ Functor.whiskerRight (CategoryTheory.Godement.face dd (n + 1) j) G ≫
         eqToHom (e n).symm)
     (eσ : ∀ (n : ℕ) (j : Fin (n + 1)), Q.left.σ j =
-      eqToHom (e n) ≫ Functor.whiskerRight (Godement.degeneracy ss n j) G ≫
+      eqToHom (e n) ≫ Functor.whiskerRight (CategoryTheory.Godement.degeneracy ss n j) G ≫
         eqToHom (e (n + 1)).symm)
     (ehom : Q.hom.app (op ⦋0⦌) =
-      eqToHom (e 0) ≫ Functor.whiskerRight (Godement.face dd 0 0) G ≫ eqToHom er.symm)
+      eqToHom (e 0) ≫ Functor.whiskerRight (CategoryTheory.Godement.face dd 0 0) G ≫ eqToHom er.symm)
     (φ : Q.left ⟶ Q.left)
     (hφ : φ.app (op ⦋0⦌) ≫ Q.hom.app (op ⦋0⦌) = Q.hom.app (op ⦋0⦌)) :
     Relation.EqvGen (fun f g => Nonempty (SimplicialObject.Homotopy f g)) φ (𝟙 Q.left) := by
   obtain ⟨α, β, hα, hβ, -, -, ⟨H⟩⟩ :=
-    Godement.exists_homotopy_hcomp_hcomp dd ss (𝟭 A) (𝟭 A) G G (𝟙 G) (𝟙 (𝟭 A))
+    CategoryTheory.Godement.exists_homotopy_hcomp_hcomp dd ss (𝟭 A) (𝟭 A) G G (𝟙 G) (𝟙 (𝟭 A))
       (fun n => eqToHom (e n).symm ≫ φ.app (op ⦋n⦌) ≫ eqToHom (e n)) (fun _ => 𝟙 _)
       (fun n j => conj_comm e φ (SimplexCategory.δ j).op (eδ n j))
       (fun n j => conj_comm e φ (SimplexCategory.σ j).op (eσ n j))
@@ -454,20 +456,20 @@ private theorem homotopic_id_of_whiskerRight (dd : Y ⟶ 𝟭 A) (ss : Y ⟶ Y �
 identity of the augmentation, is homotopic to the identity. -/
 private theorem homotopic_id_of_whiskerLeft (dd : Y ⟶ 𝟭 A) (ss : Y ⟶ Y ⋙ Y) (F : B ⥤ A)
     (Q : SimplicialObject.Augmented (B ⥤ A))
-    (e : ∀ n : ℕ, Q.left.obj (op ⦋n⦌) = F ⋙ Y.iterate (n + 1)) (er : Q.right = F)
+    (e : ∀ n : ℕ, Q.left.obj (op ⦋n⦌) = F ⋙ (CategoryTheory.Functor.iterate Y (n + 1))) (er : Q.right = F)
     (eδ : ∀ (n : ℕ) (j : Fin (n + 2)), Q.left.δ j =
-      eqToHom (e (n + 1)) ≫ Functor.whiskerLeft F (Godement.face dd (n + 1) j) ≫
+      eqToHom (e (n + 1)) ≫ Functor.whiskerLeft F (CategoryTheory.Godement.face dd (n + 1) j) ≫
         eqToHom (e n).symm)
     (eσ : ∀ (n : ℕ) (j : Fin (n + 1)), Q.left.σ j =
-      eqToHom (e n) ≫ Functor.whiskerLeft F (Godement.degeneracy ss n j) ≫
+      eqToHom (e n) ≫ Functor.whiskerLeft F (CategoryTheory.Godement.degeneracy ss n j) ≫
         eqToHom (e (n + 1)).symm)
     (ehom : Q.hom.app (op ⦋0⦌) =
-      eqToHom (e 0) ≫ Functor.whiskerLeft F (Godement.face dd 0 0) ≫ eqToHom er.symm)
+      eqToHom (e 0) ≫ Functor.whiskerLeft F (CategoryTheory.Godement.face dd 0 0) ≫ eqToHom er.symm)
     (φ : Q.left ⟶ Q.left)
     (hφ : φ.app (op ⦋0⦌) ≫ Q.hom.app (op ⦋0⦌) = Q.hom.app (op ⦋0⦌)) :
     Relation.EqvGen (fun f g => Nonempty (SimplicialObject.Homotopy f g)) φ (𝟙 Q.left) := by
   obtain ⟨α, β, hα, hβ, -, -, ⟨H⟩⟩ :=
-    Godement.exists_homotopy_hcomp_hcomp dd ss F F (𝟭 A) (𝟭 A) (𝟙 (𝟭 A)) (𝟙 F)
+    CategoryTheory.Godement.exists_homotopy_hcomp_hcomp dd ss F F (𝟭 A) (𝟭 A) (𝟙 (𝟭 A)) (𝟙 F)
       (fun _ => 𝟙 _) (fun n => eqToHom (e n).symm ≫ φ.app (op ⦋n⦌) ≫ eqToHom (e n))
       (fun _ _ => by simp) (fun _ _ => by simp)
       (by rw [Category.id_comp]; exact (Category.comp_id _).symm)
@@ -488,6 +490,7 @@ end Homotopic
 end Whiskered
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- **Stacks 08ND**.
 Let `V : A ⥤ S` have a left adjoint `U : S ⥤ A`, and let `X` be the standard resolution: the
@@ -600,6 +603,7 @@ private lemma unit_app_apply {A : Type u} [CommRing A] (E : Type u) (x : E) :
 end FreeAlgebras
 
 namespace AlgCat
+open scoped _root_.AlgCat
 
 /-- The noncommutative analogue of Stacks Example 09CB. Let `A` be a ring and let `X` be an
 object of `AlgCat A`, the category of all, not necessarily commutative, `A`-algebras. In the tower
@@ -612,22 +616,22 @@ previous one, the faces `dⁿⱼ` and degeneracies `sⁿⱼ` are described on th
 polynomial algebras; that statement is `CommAlgCat.face_eq_aeval_and_degeneracy_eq_rename`. -/
 public theorem face_eq_lift_and_degeneracy_eq_lift {A : Type u} [CommRing A] (X : AlgCat.{u} A)
     (n : ℕ) :
-    ((Godement.face (adj (R := A)).toComonad.ε n 0).app X).hom = FreeAlgebra.lift A id ∧
-      (∀ j : Fin (n + 1), ((Godement.face (adj (R := A)).toComonad.ε (n + 1) j.succ).app X).hom =
+    ((CategoryTheory.Godement.face (_root_.AlgCat.adj (R := A)).toComonad.ε n 0).app X).hom = FreeAlgebra.lift A id ∧
+      (∀ j : Fin (n + 1), ((CategoryTheory.Godement.face (_root_.AlgCat.adj (R := A)).toComonad.ε (n + 1) j.succ).app X).hom =
         FreeAlgebra.lift A (FreeAlgebra.ι A ∘
-          ((Godement.face (adj (R := A)).toComonad.ε n j).app X).hom)) ∧
-      ((Godement.degeneracy (adj (R := A)).toComonad.δ n 0).app X).hom =
+          ((CategoryTheory.Godement.face (_root_.AlgCat.adj (R := A)).toComonad.ε n j).app X).hom)) ∧
+      ((CategoryTheory.Godement.degeneracy (_root_.AlgCat.adj (R := A)).toComonad.δ n 0).app X).hom =
         FreeAlgebra.lift A (fun z => FreeAlgebra.ι A (FreeAlgebra.ι A z)) ∧
       (∀ j : Fin (n + 1),
-        ((Godement.degeneracy (adj (R := A)).toComonad.δ (n + 1) j.succ).app X).hom =
+        ((CategoryTheory.Godement.degeneracy (_root_.AlgCat.adj (R := A)).toComonad.δ (n + 1) j.succ).app X).hom =
           FreeAlgebra.lift A (FreeAlgebra.ι A ∘
-            ((Godement.degeneracy (adj (R := A)).toComonad.δ n j).app X).hom)) := by
+            ((CategoryTheory.Godement.degeneracy (_root_.AlgCat.adj (R := A)).toComonad.δ n j).app X).hom)) := by
   refine ⟨?_, fun j => rfl, ?_, fun j => rfl⟩
   · cases n <;> rfl
-  · have h : ((Godement.degeneracy (adj (R := A)).toComonad.δ n 0).app X).hom
+  · have h : ((CategoryTheory.Godement.degeneracy (_root_.AlgCat.adj (R := A)).toComonad.δ n 0).app X).hom
         = FreeAlgebra.lift A (fun z =>
-            FreeAlgebra.ι A ((adj (R := A)).unit.app
-              (ToType (((adj (R := A)).toComonad.toFunctor.iterate n).obj X)) z)) := by
+            FreeAlgebra.ι A ((_root_.AlgCat.adj (R := A)).unit.app
+              (ToType (((CategoryTheory.Functor.iterate (_root_.AlgCat.adj (R := A)).toComonad.toFunctor n)).obj X)) z)) := by
       cases n <;> rfl
     rw [h]
     exact congrArg _ (funext fun z => congrArg (FreeAlgebra.ι A) (unit_app_apply _ z))
@@ -635,11 +639,11 @@ public theorem face_eq_lift_and_degeneracy_eq_lift {A : Type u} [CommRing A] (X 
 /-- The variable `[b]` of `Y(B) = A[B]`, the free `A`-algebra on the underlying set of `B`, where
 `Y` is the comonad of the free/forget adjunction. -/
 public def comonadι {A : Type u} [CommRing A] (B : AlgCat.{u} A) (b : B) :
-    ((adj (R := A)).toComonad.obj B : Type u) :=
+    ((_root_.AlgCat.adj (R := A)).toComonad.obj B : Type u) :=
   FreeAlgebra.ι A b
 
 /-- The variable `[e]` of the free `A`-algebra `A[E]` on a set `E`. -/
-public def freeι {A : Type u} [CommRing A] (E : Type u) (e : E) : ((free A).obj E : Type u) :=
+public def freeι {A : Type u} [CommRing A] (E : Type u) (e : E) : ((_root_.AlgCat.free A).obj E : Type u) :=
   FreeAlgebra.ι A e
 
 end AlgCat
@@ -648,7 +652,7 @@ end AlgCat
 
 section Variables
 
-open AlgCat
+open AlgCat _root_.AlgCat
 
 /-! #### Generic transport lemmas for `eqToHom`-conjugated pinnings -/
 
@@ -708,21 +712,21 @@ augmentation of `X` by `W`, then `X ⋙ W` is pinned to the image of that Godeme
 private theorem exists_map_pinning {C : Type u} [Category.{v} C] {D : Type u₂} [Category.{v₂} D]
     {Y : C ⥤ C} (dd : Y ⟶ 𝟭 C) (ss : Y ⟶ Y ⋙ Y) (W : (C ⥤ C) ⥤ D)
     (X : SimplicialObject.Augmented (C ⥤ C))
-    (h : ∀ n : ℕ, X.left.obj (op ⦋n⦌) = Y.iterate (n + 1)) (hX : X.right = 𝟭 C)
+    (h : ∀ n : ℕ, X.left.obj (op ⦋n⦌) = (CategoryTheory.Functor.iterate Y (n + 1))) (hX : X.right = 𝟭 C)
     (hδ : ∀ (n : ℕ) (j : Fin (n + 2)), X.left.δ j =
-      eqToHom (h (n + 1)) ≫ Godement.face dd (n + 1) j ≫ eqToHom (h n).symm)
+      eqToHom (h (n + 1)) ≫ CategoryTheory.Godement.face dd (n + 1) j ≫ eqToHom (h n).symm)
     (hσ : ∀ (n : ℕ) (j : Fin (n + 1)), X.left.σ j =
-      eqToHom (h n) ≫ Godement.degeneracy ss n j ≫ eqToHom (h (n + 1)).symm)
-    (hε : X.hom.app (op ⦋0⦌) = eqToHom (h 0) ≫ Godement.face dd 0 0 ≫ eqToHom hX.symm)
+      eqToHom (h n) ≫ CategoryTheory.Godement.degeneracy ss n j ≫ eqToHom (h (n + 1)).symm)
+    (hε : X.hom.app (op ⦋0⦌) = eqToHom (h 0) ≫ CategoryTheory.Godement.face dd 0 0 ≫ eqToHom hX.symm)
     (c : X.left ⋙ W ⟶ (Functor.const SimplexCategoryᵒᵖ).obj (W.obj X.right))
     (hc : c.app (op ⦋0⦌) = W.map (X.hom.app (op ⦋0⦌))) :
-    ∃ (e : ∀ n : ℕ, (X.left ⋙ W).obj (op ⦋n⦌) = W.obj (Y.iterate (n + 1)))
+    ∃ (e : ∀ n : ℕ, (X.left ⋙ W).obj (op ⦋n⦌) = W.obj ((CategoryTheory.Functor.iterate Y (n + 1))))
       (er : W.obj X.right = W.obj (𝟭 C)),
       (∀ (n : ℕ) (j : Fin (n + 2)), SimplicialObject.δ (X.left ⋙ W) j =
-        eqToHom (e (n + 1)) ≫ W.map (Godement.face dd (n + 1) j) ≫ eqToHom (e n).symm) ∧
+        eqToHom (e (n + 1)) ≫ W.map (CategoryTheory.Godement.face dd (n + 1) j) ≫ eqToHom (e n).symm) ∧
       (∀ (n : ℕ) (j : Fin (n + 1)), SimplicialObject.σ (X.left ⋙ W) j =
-        eqToHom (e n) ≫ W.map (Godement.degeneracy ss n j) ≫ eqToHom (e (n + 1)).symm) ∧
-      c.app (op ⦋0⦌) = eqToHom (e 0) ≫ W.map (Godement.face dd 0 0) ≫ eqToHom er.symm :=
+        eqToHom (e n) ≫ W.map (CategoryTheory.Godement.degeneracy ss n j) ≫ eqToHom (e (n + 1)).symm) ∧
+      c.app (op ⦋0⦌) = eqToHom (e 0) ≫ W.map (CategoryTheory.Godement.face dd 0 0) ≫ eqToHom er.symm :=
   ⟨fun n => congrArg W.obj (h n), congrArg W.obj hX,
     fun n j => map_conj W (h (n + 1)) (h n) (hδ n j),
     fun n j => map_conj W (h n) (h (n + 1)) (hσ n j),
@@ -739,26 +743,26 @@ lying over the identity. -/
 private theorem exists_section_conj_comm
     {C : Type u} [Category.{v} C] {D : Type u₂} [Category.{v₂} D] {Y : C ⥤ C}
     (dd : Y ⟶ 𝟭 C) (ss : Y ⟶ Y ⋙ Y) (W : (C ⥤ C) ⥤ D) (Q : SimplicialObject.Augmented D)
-    (e : ∀ n : ℕ, Q.left.obj (op ⦋n⦌) = W.obj (Y.iterate (n + 1)))
-    (er : Q.right = W.obj (Y.iterate 0))
+    (e : ∀ n : ℕ, Q.left.obj (op ⦋n⦌) = W.obj ((CategoryTheory.Functor.iterate Y (n + 1))))
+    (er : Q.right = W.obj ((CategoryTheory.Functor.iterate Y 0)))
     (eδ : ∀ (n : ℕ) (j : Fin (n + 2)), Q.left.δ j =
-      eqToHom (e (n + 1)) ≫ W.map (Godement.face dd (n + 1) j) ≫ eqToHom (e n).symm)
+      eqToHom (e (n + 1)) ≫ W.map (CategoryTheory.Godement.face dd (n + 1) j) ≫ eqToHom (e n).symm)
     (eσ : ∀ (n : ℕ) (j : Fin (n + 1)), Q.left.σ j =
-      eqToHom (e n) ≫ W.map (Godement.degeneracy ss n j) ≫ eqToHom (e (n + 1)).symm)
+      eqToHom (e n) ≫ W.map (CategoryTheory.Godement.degeneracy ss n j) ≫ eqToHom (e (n + 1)).symm)
     (ehom : Q.hom.app (op ⦋0⦌) =
-      eqToHom (e 0) ≫ W.map (Godement.face dd 0 0) ≫ eqToHom er.symm)
+      eqToHom (e 0) ≫ W.map (CategoryTheory.Godement.face dd 0 0) ≫ eqToHom er.symm)
     (h₀ : Q.right ⟶ Q.left.obj (op ⦋0⦌)) (hh₀ : h₀ ≫ Q.hom.app (op ⦋0⦌) = 𝟙 Q.right) :
     ∃ (r : (Functor.const SimplexCategoryᵒᵖ).obj Q.right ⟶ Q.left)
-      (ψ : (n : ℕ) → (W.obj (Y.iterate (n + 1)) ⟶ W.obj (Y.iterate (n + 1)))),
+      (ψ : (n : ℕ) → (W.obj ((CategoryTheory.Functor.iterate Y (n + 1))) ⟶ W.obj ((CategoryTheory.Functor.iterate Y (n + 1))))),
       r.app (op ⦋0⦌) = h₀ ∧ r ≫ Q.hom = 𝟙 _ ∧
       (∀ n : ℕ, eqToHom (e n) ≫ ψ n ≫ eqToHom (e n).symm = (Q.hom ≫ r).app (op ⦋n⦌)) ∧
-      (∀ (n : ℕ) (j : Fin (n + 2)), ψ (n + 1) ≫ W.map (Godement.face dd (n + 1) j) =
-        W.map (Godement.face dd (n + 1) j) ≫ ψ n) ∧
-      (∀ (n : ℕ) (j : Fin (n + 1)), ψ n ≫ W.map (Godement.degeneracy ss n j) =
-        W.map (Godement.degeneracy ss n j) ≫ ψ (n + 1)) ∧
-      ψ 0 ≫ W.map (Godement.face dd 0 0) = W.map (Godement.face dd 0 0) := by
+      (∀ (n : ℕ) (j : Fin (n + 2)), ψ (n + 1) ≫ W.map (CategoryTheory.Godement.face dd (n + 1) j) =
+        W.map (CategoryTheory.Godement.face dd (n + 1) j) ≫ ψ n) ∧
+      (∀ (n : ℕ) (j : Fin (n + 1)), ψ n ≫ W.map (CategoryTheory.Godement.degeneracy ss n j) =
+        W.map (CategoryTheory.Godement.degeneracy ss n j) ≫ ψ (n + 1)) ∧
+      ψ 0 ≫ W.map (CategoryTheory.Godement.face dd 0 0) = W.map (CategoryTheory.Godement.face dd 0 0) := by
   obtain ⟨r, hr0, hr⟩ :=
-    SimplicialObject.Augmented.exists_section_of_comp_hom_app_zero_eq_id Q h₀ hh₀
+    CategoryTheory.SimplicialObject.Augmented.exists_section_of_comp_hom_app_zero_eq_id Q h₀ hh₀
   have hnat : ∀ {n m : ℕ} (g : (op ⦋n⦌ : SimplexCategoryᵒᵖ) ⟶ op ⦋m⦌),
       (Q.hom ≫ r).app (op ⦋n⦌) ≫ Q.left.map g = Q.left.map g ≫ (Q.hom ≫ r).app (op ⦋m⦌) :=
     fun g => ((Q.hom ≫ r).naturality g).symm
@@ -776,12 +780,12 @@ private theorem const_app_eq_of_degeneracy_step
     {C : Type u} [Category.{v} C] {D : Type u₂} [Category.{v₂} D] {Y : C ⥤ C}
     (ss : Y ⟶ Y ⋙ Y) (W : (C ⥤ C) ⥤ D) {K : SimplicialObject D} {S T : D}
     (r : (Functor.const SimplexCategoryᵒᵖ).obj S ⟶ K)
-    (e : ∀ n : ℕ, K.obj (op ⦋n⦌) = W.obj (Y.iterate (n + 1)))
+    (e : ∀ n : ℕ, K.obj (op ⦋n⦌) = W.obj ((CategoryTheory.Functor.iterate Y (n + 1))))
     (eσ : ∀ (n : ℕ) (j : Fin (n + 1)), K.σ j =
-      eqToHom (e n) ≫ W.map (Godement.degeneracy ss n j) ≫ eqToHom (e (n + 1)).symm)
-    (er : S = T) (p : ∀ n : ℕ, T ⟶ W.obj (Y.iterate (n + 1)))
+      eqToHom (e n) ≫ W.map (CategoryTheory.Godement.degeneracy ss n j) ≫ eqToHom (e (n + 1)).symm)
+    (er : S = T) (p : ∀ n : ℕ, T ⟶ W.obj ((CategoryTheory.Functor.iterate Y (n + 1))))
     (hp0 : r.app (op ⦋0⦌) = eqToHom er ≫ p 0 ≫ eqToHom (e 0).symm)
-    (hp : ∀ n : ℕ, p n ≫ W.map (Godement.degeneracy ss n 0) = p (n + 1)) (n : ℕ) :
+    (hp : ∀ n : ℕ, p n ≫ W.map (CategoryTheory.Godement.degeneracy ss n 0) = p (n + 1)) (n : ℕ) :
     r.app (op ⦋n⦌) = eqToHom er ≫ p n ≫ eqToHom (e n).symm := by
   induction n with
   | zero => exact hp0
@@ -798,16 +802,16 @@ private theorem key_whiskerRight
     {A : Type u₁} [Category.{v₁} A] {B : Type u₂} [Category.{v₂} B]
     {Y : A ⥤ A} (dd : Y ⟶ 𝟭 A) (ss : Y ⟶ Y ⋙ Y) (G : A ⥤ B)
     (Q : SimplicialObject.Augmented (A ⥤ B))
-    (e : ∀ n : ℕ, Q.left.obj (op ⦋n⦌) = Y.iterate (n + 1) ⋙ G)
+    (e : ∀ n : ℕ, Q.left.obj (op ⦋n⦌) = (CategoryTheory.Functor.iterate Y (n + 1)) ⋙ G)
     (er : Q.right = G)
     (eδ : ∀ (n : ℕ) (j : Fin (n + 2)), Q.left.δ j =
-      eqToHom (e (n + 1)) ≫ Functor.whiskerRight (Godement.face dd (n + 1) j) G ≫
+      eqToHom (e (n + 1)) ≫ Functor.whiskerRight (CategoryTheory.Godement.face dd (n + 1) j) G ≫
         eqToHom (e n).symm)
     (eσ : ∀ (n : ℕ) (j : Fin (n + 1)), Q.left.σ j =
-      eqToHom (e n) ≫ Functor.whiskerRight (Godement.degeneracy ss n j) G ≫
+      eqToHom (e n) ≫ Functor.whiskerRight (CategoryTheory.Godement.degeneracy ss n j) G ≫
         eqToHom (e (n + 1)).symm)
     (ehom : Q.hom.app (op ⦋0⦌) =
-      eqToHom (e 0) ≫ Functor.whiskerRight (Godement.face dd 0 0) G ≫ eqToHom er.symm)
+      eqToHom (e 0) ≫ Functor.whiskerRight (CategoryTheory.Godement.face dd 0 0) G ≫ eqToHom er.symm)
     (h₀ : Q.right ⟶ Q.left.obj (op ⦋0⦌)) (hh₀ : h₀ ≫ Q.hom.app (op ⦋0⦌) = 𝟙 Q.right) :
     ∃ r : (Functor.const SimplexCategoryᵒᵖ).obj Q.right ⟶ Q.left,
       r.app (op ⦋0⦌) = h₀ ∧
@@ -828,16 +832,16 @@ private theorem key_whiskerLeft
     {A : Type u₁} [Category.{v₁} A] {C : Type u} [Category.{v} C]
     {Y : C ⥤ C} (dd : Y ⟶ 𝟭 C) (ss : Y ⟶ Y ⋙ Y) (F : A ⥤ C)
     (Q : SimplicialObject.Augmented (A ⥤ C))
-    (e : ∀ n : ℕ, Q.left.obj (op ⦋n⦌) = F ⋙ Y.iterate (n + 1))
+    (e : ∀ n : ℕ, Q.left.obj (op ⦋n⦌) = F ⋙ (CategoryTheory.Functor.iterate Y (n + 1)))
     (er : Q.right = F)
     (eδ : ∀ (n : ℕ) (j : Fin (n + 2)), Q.left.δ j =
-      eqToHom (e (n + 1)) ≫ Functor.whiskerLeft F (Godement.face dd (n + 1) j) ≫
+      eqToHom (e (n + 1)) ≫ Functor.whiskerLeft F (CategoryTheory.Godement.face dd (n + 1) j) ≫
         eqToHom (e n).symm)
     (eσ : ∀ (n : ℕ) (j : Fin (n + 1)), Q.left.σ j =
-      eqToHom (e n) ≫ Functor.whiskerLeft F (Godement.degeneracy ss n j) ≫
+      eqToHom (e n) ≫ Functor.whiskerLeft F (CategoryTheory.Godement.degeneracy ss n j) ≫
         eqToHom (e (n + 1)).symm)
     (ehom : Q.hom.app (op ⦋0⦌) =
-      eqToHom (e 0) ≫ Functor.whiskerLeft F (Godement.face dd 0 0) ≫ eqToHom er.symm)
+      eqToHom (e 0) ≫ Functor.whiskerLeft F (CategoryTheory.Godement.face dd 0 0) ≫ eqToHom er.symm)
     (h₀ : Q.right ⟶ Q.left.obj (op ⦋0⦌)) (hh₀ : h₀ ≫ Q.hom.app (op ⦋0⦌) = 𝟙 Q.right) :
     ∃ r : (Functor.const SimplexCategoryᵒᵖ).obj Q.right ⟶ Q.left,
       r.app (op ⦋0⦌) = h₀ ∧
@@ -861,16 +865,16 @@ private theorem lift_ι_ι {A : Type u} [CommRing A] (E : Type u) (y : E) :
 /-- The zeroth face of the standard resolution of an `A`-algebra by free algebras deletes the
 outer bracket of a variable: `d^n_0 [y] = y`. -/
 private theorem face_zero_hom_comonadι {A : Type u} [CommRing A] (B : AlgCat.{u} A) (n : ℕ)
-    (y : ((AlgCat.adj A).toComonad.toFunctor.iterate n).obj B) :
-    ((Godement.face (AlgCat.adj A).toComonad.ε n 0).app B).hom (comonadι _ y) = y :=
+    (y : ((CategoryTheory.Functor.iterate (AlgCat.adj A).toComonad.toFunctor n)).obj B) :
+    ((CategoryTheory.Godement.face (AlgCat.adj A).toComonad.ε n 0).app B).hom (comonadι _ y) = y :=
   (DFunLike.congr_fun (AlgCat.face_eq_lift_and_degeneracy_eq_lift B n).1 _).trans
     (FreeAlgebra.lift_ι_apply _ _)
 
 /-- The zeroth degeneracy of the standard resolution of an `A`-algebra by free algebras doubles
 the bracket of a variable: `s^n_0 [y] = [[y]]`. -/
 private theorem degeneracy_zero_hom_comonadι {A : Type u} [CommRing A] (B : AlgCat.{u} A) (n : ℕ)
-    (y : ((AlgCat.adj A).toComonad.toFunctor.iterate n).obj B) :
-    ((Godement.degeneracy (AlgCat.adj A).toComonad.δ n 0).app B).hom (comonadι _ y) =
+    (y : ((CategoryTheory.Functor.iterate (AlgCat.adj A).toComonad.toFunctor n)).obj B) :
+    ((CategoryTheory.Godement.degeneracy (AlgCat.adj A).toComonad.δ n 0).app B).hom (comonadι _ y) =
       comonadι _ (comonadι _ y) := by
   obtain ⟨-, -, hs₀, -⟩ := AlgCat.face_eq_lift_and_degeneracy_eq_lift B n
   exact (DFunLike.congr_fun hs₀ _).trans (lift_ι_ι _ y)
@@ -879,10 +883,10 @@ private theorem degeneracy_zero_hom_comonadι {A : Type u} [CommRing A] (B : Alg
 resolution: deleting the outer bracket of `ρ 0` recovers the identity of the forgetful functor. -/
 private theorem iteratedι_comp_face_zero {A : Type u} [CommRing A]
     (ρ : ∀ n : ℕ, forget (AlgCat.{u} A) ⟶
-      (AlgCat.adj A).toComonad.toFunctor.iterate (n + 1) ⋙ forget (AlgCat.{u} A))
+      (CategoryTheory.Functor.iterate (AlgCat.adj A).toComonad.toFunctor (n + 1)) ⋙ forget (AlgCat.{u} A))
     (hρ₀ : ∀ (B : AlgCat.{u} A) (x : B), (ρ 0).app B x = comonadι B x) :
     ρ 0 ≫ Functor.whiskerRight
-        (Godement.face (AlgCat.adj A).toComonad.ε 0 0) (forget (AlgCat.{u} A)) =
+        (CategoryTheory.Godement.face (AlgCat.adj A).toComonad.ε 0 0) (forget (AlgCat.{u} A)) =
       𝟙 (forget (AlgCat.{u} A)) := by
   ext B x
   simp only [NatTrans.comp_app, Functor.whiskerRight_app, TypeCat.Fun.toFun_apply,
@@ -895,12 +899,12 @@ private theorem iteratedι_comp_face_zero {A : Type u} [CommRing A]
 the innermost bracket of `ρ n` gives `ρ (n + 1)`. -/
 private theorem iteratedι_comp_degeneracy_zero {A : Type u} [CommRing A]
     (ρ : ∀ n : ℕ, forget (AlgCat.{u} A) ⟶
-      (AlgCat.adj A).toComonad.toFunctor.iterate (n + 1) ⋙ forget (AlgCat.{u} A))
+      (CategoryTheory.Functor.iterate (AlgCat.adj A).toComonad.toFunctor (n + 1)) ⋙ forget (AlgCat.{u} A))
     (hρ₀ : ∀ (B : AlgCat.{u} A) (x : B), (ρ 0).app B x = comonadι B x)
     (hρ : ∀ (n : ℕ) (B : AlgCat.{u} A) (x : B),
       (ρ (n + 1)).app B x = comonadι _ ((ρ n).app B x)) (n : ℕ) :
     ρ n ≫ Functor.whiskerRight
-        (Godement.degeneracy (AlgCat.adj A).toComonad.δ n 0) (forget (AlgCat.{u} A)) =
+        (CategoryTheory.Godement.degeneracy (AlgCat.adj A).toComonad.δ n 0) (forget (AlgCat.{u} A)) =
       ρ (n + 1) := by
   ext B x
   obtain ⟨y, hy⟩ : ∃ y, (ρ n).app B x = comonadι _ y := by
@@ -923,10 +927,10 @@ standard resolution: deleting the outer bracket of `τ 0` recovers the identity 
 algebra functor. -/
 private theorem freeIteratedι_comp_face_zero {A : Type u} [CommRing A]
     (τ : ∀ n : ℕ, AlgCat.free A ⟶
-      AlgCat.free A ⋙ (AlgCat.adj A).toComonad.toFunctor.iterate (n + 1))
+      AlgCat.free A ⋙ (CategoryTheory.Functor.iterate (AlgCat.adj A).toComonad.toFunctor (n + 1)))
     (hτ₀ : ∀ (E : Type u) (e : E), ((τ 0).app E).hom (freeι E e) = comonadι _ (freeι E e)) :
     τ 0 ≫ Functor.whiskerLeft (AlgCat.free A)
-      (Godement.face (AlgCat.adj A).toComonad.ε 0 0) = 𝟙 (AlgCat.free A) := by
+      (CategoryTheory.Godement.face (AlgCat.adj A).toComonad.ε 0 0) = 𝟙 (AlgCat.free A) := by
   refine NatTrans.ext (funext fun E => free_hom_ext fun e => ?_)
   rw [NatTrans.comp_app, NatTrans.id_app, AlgCat.hom_comp, AlgHom.comp_apply, AlgCat.hom_id,
     AlgHom.id_apply, Functor.whiskerLeft_app, hτ₀]
@@ -936,12 +940,12 @@ private theorem freeIteratedι_comp_face_zero {A : Type u} [CommRing A]
 doubling the innermost bracket of `τ n` gives `τ (n + 1)`. -/
 private theorem freeIteratedι_comp_degeneracy_zero {A : Type u} [CommRing A]
     (τ : ∀ n : ℕ, AlgCat.free A ⟶
-      AlgCat.free A ⋙ (AlgCat.adj A).toComonad.toFunctor.iterate (n + 1))
+      AlgCat.free A ⋙ (CategoryTheory.Functor.iterate (AlgCat.adj A).toComonad.toFunctor (n + 1)))
     (hτ₀ : ∀ (E : Type u) (e : E), ((τ 0).app E).hom (freeι E e) = comonadι _ (freeι E e))
     (hτ : ∀ (n : ℕ) (E : Type u) (e : E), ((τ (n + 1)).app E).hom (freeι E e) =
       comonadι _ (((τ n).app E).hom (freeι E e))) (n : ℕ) :
     τ n ≫ Functor.whiskerLeft (AlgCat.free A)
-      (Godement.degeneracy (AlgCat.adj A).toComonad.δ n 0) = τ (n + 1) := by
+      (CategoryTheory.Godement.degeneracy (AlgCat.adj A).toComonad.δ n 0) = τ (n + 1) := by
   refine NatTrans.ext (funext fun E => free_hom_ext fun e => ?_)
   obtain ⟨y, hy⟩ : ∃ y, ((τ n).app E).hom (freeι E e) = comonadι _ y := by
     cases n with
@@ -966,7 +970,7 @@ public theorem exists_homotopyInverse_whiskerRight_eq
     {C : Type u₁} [Category.{v₁} C] {B : Type u₂} [Category.{v₂} B]
     {Y : C ⥤ C} (dd : Y ⟶ 𝟭 C) (ss : Y ⟶ Y ⋙ Y) (G : C ⥤ B)
     (X : SimplicialObject.Augmented (C ⥤ C))
-    (h : ∀ n : ℕ, X.left.obj (op ⦋n⦌) = Y.iterate (n + 1)) (hX : X.right = 𝟭 C)
+    (h : ∀ n : ℕ, X.left.obj (op ⦋n⦌) = (Functor.iterate Y (n + 1))) (hX : X.right = 𝟭 C)
     (hδ : ∀ (n : ℕ) (j : Fin (n + 2)), X.left.δ j =
       eqToHom (h (n + 1)) ≫ Godement.face dd (n + 1) j ≫ eqToHom (h n).symm)
     (hσ : ∀ (n : ℕ) (j : Fin (n + 1)), X.left.σ j =
@@ -975,7 +979,7 @@ public theorem exists_homotopyInverse_whiskerRight_eq
     (a : X.left ⋙ (Functor.whiskeringRight C C B).obj G ⟶
       (Functor.const SimplexCategoryᵒᵖ).obj (X.right ⋙ G))
     (ha : ∀ n : SimplexCategoryᵒᵖ, a.app n = Functor.whiskerRight (X.hom.app n) G)
-    (p : ∀ n : ℕ, G ⟶ Y.iterate (n + 1) ⋙ G)
+    (p : ∀ n : ℕ, G ⟶ (Functor.iterate Y (n + 1)) ⋙ G)
     (hp₀ : p 0 ≫ Functor.whiskerRight (Godement.face dd 0 0) G = 𝟙 G)
     (hp : ∀ n : ℕ, p n ≫ Functor.whiskerRight (Godement.degeneracy ss n 0) G = p (n + 1)) :
     ∃ r : (Functor.const SimplexCategoryᵒᵖ).obj (X.right ⋙ G) ⟶
@@ -1004,7 +1008,7 @@ public theorem exists_homotopyInverse_whiskerLeft_eq
     {A : Type u₁} [Category.{v₁} A] {C : Type u} [Category.{v} C]
     {Y : C ⥤ C} (dd : Y ⟶ 𝟭 C) (ss : Y ⟶ Y ⋙ Y) (F : A ⥤ C)
     (X : SimplicialObject.Augmented (C ⥤ C))
-    (h : ∀ n : ℕ, X.left.obj (op ⦋n⦌) = Y.iterate (n + 1)) (hX : X.right = 𝟭 C)
+    (h : ∀ n : ℕ, X.left.obj (op ⦋n⦌) = (Functor.iterate Y (n + 1))) (hX : X.right = 𝟭 C)
     (hδ : ∀ (n : ℕ) (j : Fin (n + 2)), X.left.δ j =
       eqToHom (h (n + 1)) ≫ Godement.face dd (n + 1) j ≫ eqToHom (h n).symm)
     (hσ : ∀ (n : ℕ) (j : Fin (n + 1)), X.left.σ j =
@@ -1013,7 +1017,7 @@ public theorem exists_homotopyInverse_whiskerLeft_eq
     (b : X.left ⋙ (Functor.whiskeringLeft A C C).obj F ⟶
       (Functor.const SimplexCategoryᵒᵖ).obj (F ⋙ X.right))
     (hb : ∀ n : SimplexCategoryᵒᵖ, b.app n = Functor.whiskerLeft F (X.hom.app n))
-    (p : ∀ n : ℕ, F ⟶ F ⋙ Y.iterate (n + 1))
+    (p : ∀ n : ℕ, F ⟶ F ⋙ (Functor.iterate Y (n + 1)))
     (hp₀ : p 0 ≫ Functor.whiskerLeft F (Godement.face dd 0 0) = 𝟙 F)
     (hp : ∀ n : ℕ, p n ≫ Functor.whiskerLeft F (Godement.degeneracy ss n 0) = p (n + 1)) :
     ∃ r : (Functor.const SimplexCategoryᵒᵖ).obj (F ⋙ X.right) ⟶
@@ -1034,6 +1038,7 @@ public theorem exists_homotopyInverse_whiskerLeft_eq
 end CategoryTheory.Godement
 
 namespace AlgCat
+open scoped _root_.AlgCat
 
 /-- The analogue of Stacks 08NE for the free/forget adjunction of *not necessarily commutative*
 `A`-algebras (`AlgCat`, whose free functor is `FreeAlgebra`, the non-commutative free algebra);
@@ -1056,16 +1061,16 @@ non-commutative algebra. -/
 public theorem exists_homotopyInverse_whiskered_standardResolution {A : Type u} [CommRing A]
     (X : SimplicialObject.Augmented (AlgCat.{u} A ⥤ AlgCat.{u} A))
     (h : ∀ n : ℕ, X.left.obj (op ⦋n⦌) =
-      (AlgCat.adj A).toComonad.toFunctor.iterate (n + 1))
+      (CategoryTheory.Functor.iterate (AlgCat.adj A).toComonad.toFunctor (n + 1)))
     (hX : X.right = 𝟭 (AlgCat.{u} A))
     (hδ : ∀ (n : ℕ) (j : Fin (n + 2)), X.left.δ j =
-      eqToHom (h (n + 1)) ≫ Godement.face (AlgCat.adj A).toComonad.ε (n + 1) j ≫
+      eqToHom (h (n + 1)) ≫ CategoryTheory.Godement.face (AlgCat.adj A).toComonad.ε (n + 1) j ≫
         eqToHom (h n).symm)
     (hσ : ∀ (n : ℕ) (j : Fin (n + 1)), X.left.σ j =
-      eqToHom (h n) ≫ Godement.degeneracy (AlgCat.adj A).toComonad.δ n j ≫
+      eqToHom (h n) ≫ CategoryTheory.Godement.degeneracy (AlgCat.adj A).toComonad.δ n j ≫
         eqToHom (h (n + 1)).symm)
     (hε : X.hom.app (op ⦋0⦌) =
-      eqToHom (h 0) ≫ Godement.face (AlgCat.adj A).toComonad.ε 0 0 ≫ eqToHom hX.symm)
+      eqToHom (h 0) ≫ CategoryTheory.Godement.face (AlgCat.adj A).toComonad.ε 0 0 ≫ eqToHom hX.symm)
     (a : X.left ⋙ (Functor.whiskeringRight (AlgCat.{u} A) (AlgCat.{u} A) (Type u)).obj
         (forget (AlgCat.{u} A)) ⟶
       (Functor.const SimplexCategoryᵒᵖ).obj (X.right ⋙ forget (AlgCat.{u} A)))
@@ -1077,12 +1082,12 @@ public theorem exists_homotopyInverse_whiskered_standardResolution {A : Type u} 
     (hb : ∀ n : SimplexCategoryᵒᵖ,
       b.app n = Functor.whiskerLeft (AlgCat.free A) (X.hom.app n))
     (ρ : ∀ n : ℕ, forget (AlgCat.{u} A) ⟶
-      (AlgCat.adj A).toComonad.toFunctor.iterate (n + 1) ⋙ forget (AlgCat.{u} A))
+      (CategoryTheory.Functor.iterate (AlgCat.adj A).toComonad.toFunctor (n + 1)) ⋙ forget (AlgCat.{u} A))
     (hρ₀ : ∀ (B : AlgCat.{u} A) (x : B), (ρ 0).app B x = comonadι B x)
     (hρ : ∀ (n : ℕ) (B : AlgCat.{u} A) (x : B),
       (ρ (n + 1)).app B x = comonadι _ ((ρ n).app B x))
     (τ : ∀ n : ℕ, AlgCat.free A ⟶
-      AlgCat.free A ⋙ (AlgCat.adj A).toComonad.toFunctor.iterate (n + 1))
+      AlgCat.free A ⋙ (CategoryTheory.Functor.iterate (AlgCat.adj A).toComonad.toFunctor (n + 1)))
     (hτ₀ : ∀ (E : Type u) (e : E), ((τ 0).app E).hom (freeι E e) = comonadι _ (freeι E e))
     (hτ : ∀ (n : ℕ) (E : Type u) (e : E), ((τ (n + 1)).app E).hom (freeι E e) =
       comonadι _ (((τ n).app E).hom (freeι E e))) :
@@ -1137,14 +1142,14 @@ end AlgCat
 
 section QuasiIso
 
-open MonoidalCategory SSet MorphismProperty CartesianMonoidalCategory AlgebraicTopology
+open MonoidalCategory _root_.SSet MorphismProperty CartesianMonoidalCategory _root_.AlgebraicTopology
 
 /-! #### A trivial Kan fibration is a homotopy equivalence -/
 
 /-- A trivial Kan fibration of simplicial sets is a homotopy equivalence. -/
 private lemma homotopyEquivalences_of_trivialKanFibrations {X Y : SSet.{v}} (f : X ⟶ Y)
     (hf : SSet.trivialKanFibrations f) :
-    SimplicialObject.homotopyEquivalences (Type v) f := by
+    CategoryTheory.SimplicialObject.homotopyEquivalences (Type v) f := by
   obtain ⟨g, ⟨H₁⟩, ⟨H₂⟩⟩ := SSet.trivialKanFibrations_isHomotopyEquiv f hf
   exact ⟨g, Relation.EqvGen.rel _ _ ⟨H₁.toSimplicialObjectHomotopy⟩,
     Relation.EqvGen.rel _ _ ⟨H₂.toSimplicialObjectHomotopy⟩⟩
@@ -1169,6 +1174,7 @@ private lemma quasiIso_map_whiskerRight_forget₂_iff {R : Type u} [Ring R]
 end QuasiIso
 
 namespace AlgebraicTopology
+open scoped _root_.AlgebraicTopology
 
 /-- **Stacks 0G5T**.
 Let `R` be a ring and let `f : X ⟶ Y` be a morphism of simplicial `R`-modules which is surjective
@@ -1183,13 +1189,13 @@ the complex associated to `X(M)`. -/
 public theorem homotopyEquivalences_forget_iff_quasiIso_of_surjective {R : Type u} [Ring R]
     {X Y : SimplicialObject (ModuleCat.{v} R)} (f : X ⟶ Y)
     (hf : ∀ n : SimplexCategoryᵒᵖ, Function.Surjective (f.app n).hom) :
-    SimplicialObject.homotopyEquivalences (Type v)
+    CategoryTheory.SimplicialObject.homotopyEquivalences (Type v)
         (Functor.whiskerRight f (forget (ModuleCat.{v} R))) ↔
-      QuasiIso ((alternatingFaceMapComplex (ModuleCat.{v} R)).map f) := by
+      QuasiIso ((AlgebraicTopology.alternatingFaceMapComplex (ModuleCat.{v} R)).map f) := by
   rw [← quasiIso_map_whiskerRight_forget₂_iff]
   exact ⟨fun h => quasiIso_alternatingFaceMapComplex_map_of_homotopyEquivalences_forget _ h,
     fun h => homotopyEquivalences_of_trivialKanFibrations _
-      (SimplicialObject.trivialKanFibrations_whiskerRight_forget_of_surjective_of_quasiIso
+      (CategoryTheory.SimplicialObject.trivialKanFibrations_whiskerRight_forget_of_surjective_of_quasiIso
         (Functor.whiskerRight f (forget₂ (ModuleCat.{v} R) AddCommGrpCat.{v})) hf)⟩
 
 /-- **Stacks 08NA**.
@@ -1204,9 +1210,9 @@ the only nonzero homology group of the complex of `A`-modules associated to `X(B
 public theorem homotopyEquivalences_forget_iff_quasiIso_forget₂_of_surjective {A : Type u}
     [CommRing A] {X Y : SimplicialObject (AlgCat.{v} A)} (f : X ⟶ Y)
     (hf : ∀ n : SimplexCategoryᵒᵖ, Function.Surjective (f.app n).hom) :
-    SimplicialObject.homotopyEquivalences (Type v)
+    CategoryTheory.SimplicialObject.homotopyEquivalences (Type v)
         (Functor.whiskerRight f (forget (AlgCat.{v} A))) ↔
-      QuasiIso ((alternatingFaceMapComplex (ModuleCat.{v} A)).map
+      QuasiIso ((AlgebraicTopology.alternatingFaceMapComplex (ModuleCat.{v} A)).map
         (Functor.whiskerRight f (forget₂ (AlgCat.{v} A) (ModuleCat.{v} A)))) :=
   homotopyEquivalences_forget_iff_quasiIso_of_surjective
     (Functor.whiskerRight f (forget₂ (AlgCat.{v} A) (ModuleCat.{v} A))) hf
@@ -1235,24 +1241,25 @@ public def ModuleCat.comonadSum {R : Type u} [Ring R] {N : ModuleCat.{u} R} {M :
 it is applied to: `Y(f) (∑ᵢ rᵢ[nᵢ]) = ∑ᵢ rᵢ[g nᵢ]` whenever `f n = g n` for all `n`. -/
 private lemma toComonad_map_apply {R : Type u} [Ring R] {N N' : ModuleCat.{u} R} (f : N ⟶ N')
     {g : N → N'} (hg : ∀ n, f n = g n) (ξ : ((adj R).toComonad.obj N : Type u)) :
-    (adj R).toComonad.map f ξ = comonadSum ξ (fun n r => r • comonadMk (g n)) :=
+    (adj R).toComonad.map f ξ = Stacks.ModuleCat.comonadSum ξ (fun n r => r • Stacks.ModuleCat.comonadMk (g n)) :=
   Finsupp.sum_congr fun n _ =>
     (congrArg (Finsupp.single · _) (hg n)).trans (Finsupp.smul_single_one _ _).symm
 
 /-- The counit of the free comonad evaluates a formal sum: `∑ᵢ rᵢ[nᵢ] ↦ ∑ᵢ rᵢnᵢ`. -/
 private lemma toComonad_ε_app_apply {R : Type u} [Ring R] (N : ModuleCat.{u} R)
     (ξ : ((adj R).toComonad.obj N : Type u)) :
-    (adj R).toComonad.ε.app N ξ = comonadSum ξ (fun n r => r • n) := rfl
+    (adj R).toComonad.ε.app N ξ = Stacks.ModuleCat.comonadSum ξ (fun n r => r • n) := rfl
 
 /-- The comultiplication of the free comonad doubles the bracket: `∑ᵢ rᵢ[nᵢ] ↦ ∑ᵢ rᵢ[[nᵢ]]`. -/
 private lemma toComonad_δ_app_apply {R : Type u} [Ring R] (N : ModuleCat.{u} R)
     (ξ : ((adj R).toComonad.obj N : Type u)) :
-    (adj R).toComonad.δ.app N ξ = comonadSum ξ (fun n r => r • comonadMk (comonadMk n)) :=
+    (adj R).toComonad.δ.app N ξ = Stacks.ModuleCat.comonadSum ξ (fun n r => r • Stacks.ModuleCat.comonadMk (Stacks.ModuleCat.comonadMk n)) :=
   Finsupp.sum_congr fun _ _ => (Finsupp.smul_single_one _ _).symm
 
 end FreeModules
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- **Stacks 0G5U**.
 Let `R` be a ring, `M` an `R`-module and `R[N]` the free `R`-module on the underlying set of an
@@ -1267,13 +1274,13 @@ and `s₁(ξ) = ∑ᵢ rᵢ[∑ⱼ r_ij[[m_ij]]]`. -/
 @[stacks 0G5U]
 public theorem free_standardResolution_face_degeneracy_apply {R : Type u} [Ring R]
     (M : ModuleCat.{u} R)
-    (ξ : ((adj R).toComonad.obj ((adj R).toComonad.obj M) : Type u)) :
-    (adj R).toComonad.ε.app ((adj R).toComonad.obj M) ξ = comonadSum ξ (fun x r => r • x) ∧
-      (adj R).toComonad.map ((adj R).toComonad.ε.app M) ξ =
+    (ξ : ((_root_.ModuleCat.adj R).toComonad.obj ((_root_.ModuleCat.adj R).toComonad.obj M) : Type u)) :
+    (_root_.ModuleCat.adj R).toComonad.ε.app ((_root_.ModuleCat.adj R).toComonad.obj M) ξ = comonadSum ξ (fun x r => r • x) ∧
+      (_root_.ModuleCat.adj R).toComonad.map ((_root_.ModuleCat.adj R).toComonad.ε.app M) ξ =
         comonadSum ξ (fun x r => r • comonadMk (comonadSum x (fun m c => c • m))) ∧
-      (adj R).toComonad.δ.app ((adj R).toComonad.obj M) ξ =
+      (_root_.ModuleCat.adj R).toComonad.δ.app ((_root_.ModuleCat.adj R).toComonad.obj M) ξ =
         comonadSum ξ (fun x r => r • comonadMk (comonadMk x)) ∧
-      (adj R).toComonad.map ((adj R).toComonad.δ.app M) ξ =
+      (_root_.ModuleCat.adj R).toComonad.map ((_root_.ModuleCat.adj R).toComonad.δ.app M) ξ =
         comonadSum ξ (fun x r =>
           r • comonadMk (comonadSum x (fun m c => c • comonadMk (comonadMk m)))) :=
   ⟨toComonad_ε_app_apply _ ξ,
@@ -1284,3 +1291,4 @@ public theorem free_standardResolution_face_degeneracy_apply {R : Type u} [Ring 
 end ModuleCat
 
 end
+end Stacks

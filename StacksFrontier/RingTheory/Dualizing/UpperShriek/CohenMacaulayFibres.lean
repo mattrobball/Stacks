@@ -31,7 +31,8 @@ whose localizations at `Q` vanish below `-dim_q` by [Stacks, Tag 0E9P]. So the l
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -191,3 +192,4 @@ theorem exists_minimal_le_le_relativeDimensionAt [Algebra.FiniteType R A] (q : I
 end Generization
 
 end Dualizing
+end Stacks

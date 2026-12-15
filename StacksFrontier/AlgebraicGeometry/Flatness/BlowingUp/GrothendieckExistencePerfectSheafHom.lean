@@ -39,9 +39,10 @@ as for part (1).
 * [Stacks Project, Tag 08DQ](https://stacks.math.columbia.edu/tag/08DQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
 open Stacks.SheafOfModules (derivedSheafHom derivedDual)
@@ -50,13 +51,14 @@ open StacksDraft.DerivedInverseLimit
 universe u
 
 namespace AlgebraicGeometry.GrothendieckExistence.ExistenceSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (S : ExistenceSituation.{u})
 
 attribute [local instance 10000] HasDerivedCategory.standard in
 /-- `R𝓗om(E, M) ≅ M ⊗^𝐋 E^∨` on a scheme `Y` for a perfect `E` ([Stacks, Tag 08DQ]), in the order
 of part (1) of [Stacks, Tag 0CTE]. -/
-def sheafHomIsoTensorDual {Y : Scheme.{u}} (E : DerivedCategory Y.Modules)
+def sheafHomIsoTensorDual {Y : AlgebraicGeometry.Scheme.{u}} (E : DerivedCategory Y.Modules)
     (hE : RingedSpace.IsPerfect (X := Y.toRingedSpace) E) (M : DerivedCategory Y.Modules) :
     ((derivedSheafHom Y.sheaf).obj (op E)).obj M ≅
       ((derivedTensorProductFunctor Y.toRingedSpace.sheaf).obj M).obj (derivedDual Y.sheaf E) :=
@@ -93,6 +95,7 @@ def levelTensorDualIso (n : ℕ) (E : DerivedCategory S.X.left.Modules)
 end AlgebraicGeometry.GrothendieckExistence.ExistenceSituation
 
 namespace AlgebraicGeometry.GrothendieckExistence
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard in
 /-- Invertibility of the derived base-change map adjoint to `g` is unchanged by composing `g`
@@ -113,6 +116,7 @@ end AlgebraicGeometry.GrothendieckExistence
 
 
 namespace AlgebraicGeometry.GrothendieckExistence.ExistenceSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (S : ExistenceSituation.{u})
 
@@ -185,6 +189,7 @@ end AlgebraicGeometry.GrothendieckExistence.ExistenceSituation
 
 
 namespace AlgebraicGeometry.GrothendieckExistence.ExistenceSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (S : ExistenceSituation.{u})
 
@@ -219,3 +224,4 @@ theorem DerivedLimitQCoh.isPerfect_and_isIso_sheafHomBaseChange (d : S.DerivedLi
 end AlgebraicGeometry.GrothendieckExistence.ExistenceSituation
 
 end
+end Stacks

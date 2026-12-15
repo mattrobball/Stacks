@@ -66,7 +66,7 @@ public instance isAffineHom_isLocalAtTarget_fppf :
 
 /-- **Stacks 02WH**, entry (9). Being quasi-affine is fppf local on the base. -/
 public instance isQuasiAffineHom_isLocalAtTarget_fppf :
-    MorphismProperty.IsLocalAtTarget (@IsQuasiAffineHom : MorphismProperty Scheme.{u})
+    MorphismProperty.IsLocalAtTarget (@AlgebraicGeometry.IsQuasiAffineHom : MorphismProperty Scheme.{u})
       Scheme.fppfPrecoverage :=
   isLocalAtTarget_fppfPrecoverage _
 

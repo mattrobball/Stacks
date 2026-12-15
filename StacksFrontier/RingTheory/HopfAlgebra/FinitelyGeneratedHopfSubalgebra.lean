@@ -50,28 +50,30 @@ a field is flat; all the axioms are checked after this injection.
 
 @[expose] public section
 
-open TensorProduct Coalgebra WithConv
+namespace Stacks
+open TensorProduct _root_.Coalgebra WithConv
 
 universe u
 
 namespace HopfAlgebra
+open scoped _root_.HopfAlgebra
 
 section Comm
 
 variable {R A : Type*} [CommSemiring R] [CommSemiring A] [HopfAlgebra R A]
 
 private lemma convInv_apply {C : Type*} [CommSemiring C] [Bialgebra R C]
-    (f : WithConv (A →ₐ[R] C)) (a : A) : (f⁻¹).ofConv a = f.ofConv (antipode R a) := rfl
+    (f : WithConv (A →ₐ[R] C)) (a : A) : (f⁻¹).ofConv a = f.ofConv (HopfAlgebraStruct.antipode R a) := rfl
 
 /-- In a commutative Hopf algebra the antipode is an involution. -/
-theorem antipode_antipode_of_comm (a : A) : antipode R (antipode R a) = a :=
+theorem antipode_antipode_of_comm (a : A) : HopfAlgebraStruct.antipode R (HopfAlgebraStruct.antipode R a) = a :=
   congrArg (fun f => f.ofConv a) (inv_inv (toConv (AlgHom.id R A)))
 
 /-- In a commutative Hopf algebra the antipode is an anti-coalgebra map:
 `Δ (S a) = (S ⊗ S) (τ (Δ a))`. -/
 theorem comul_antipode_of_comm (a : A) :
-    comul (R := R) (antipode R a) =
-      TensorProduct.map (antipode R) (antipode R)
+    comul (R := R) (HopfAlgebraStruct.antipode R a) =
+      TensorProduct.map (HopfAlgebraStruct.antipode R) (HopfAlgebraStruct.antipode R)
         (TensorProduct.comm R A A (comul (R := R) a)) := by
   have hΔ : toConv (Algebra.TensorProduct.includeLeft (R := R) (S := R) (A := A) (B := A)) *
       toConv (Algebra.TensorProduct.includeRight (R := R) (A := A) (B := A)) =
@@ -86,7 +88,7 @@ theorem comul_antipode_of_comm (a : A) :
     rw [← mul_inv_rev, hΔ]
   have h2 := congrArg (fun f => f.ofConv a) h
   simp only [convInv_apply] at h2
-  change _ = comul (R := R) (antipode R a) at h2
+  change _ = comul (R := R) (HopfAlgebraStruct.antipode R a) at h2
   rw [← h2, AlgHom.convMul_apply]
   generalize comul (R := R) a = t
   induction t using TensorProduct.inductionOn with
@@ -98,6 +100,7 @@ end Comm
 end HopfAlgebra
 
 namespace Subalgebra
+open scoped _root_.Subalgebra
 
 variable {k A : Type*} [Field k] [Ring A] [HopfAlgebra k A] (B : Subalgebra k A)
   (hΔ : ∀ b ∈ B, comul (R := k) b ∈ (Algebra.TensorProduct.map B.val B.val).range)
@@ -112,28 +115,28 @@ theorem injective_tensorProductMap_val :
 /-- The comultiplication of a subalgebra stable under the comultiplication. -/
 noncomputable def comulOfMem : B →ₗ[k] B ⊗[k] B :=
   (LinearEquiv.ofInjective (Algebra.TensorProduct.map B.val B.val).toLinearMap
-      B.injective_tensorProductMap_val).symm.toLinearMap ∘ₗ
+      (Stacks.Subalgebra.injective_tensorProductMap_val B)).symm.toLinearMap ∘ₗ
     (comul (R := k) ∘ₗ B.val.toLinearMap).codRestrict _ fun b => by
       obtain ⟨y, hy⟩ := hΔ b b.property
       exact ⟨y, hy⟩
 
 /-- The comultiplication of `B` is that of `A` along the inclusion `B ⊗ B → A ⊗ A`. -/
 theorem map_comulOfMem (b : B) :
-    Algebra.TensorProduct.map B.val B.val (B.comulOfMem hΔ b) = comul (R := k) (b : A) :=
+    Algebra.TensorProduct.map B.val B.val ((Stacks.Subalgebra.comulOfMem B hΔ b)) = comul (R := k) (b : A) :=
   congrArg Subtype.val <| LinearEquiv.apply_symm_apply (LinearEquiv.ofInjective _
-    B.injective_tensorProductMap_val) _
+    (Stacks.Subalgebra.injective_tensorProductMap_val B)) _
 
 private lemma map_assoc_rTensor (t : B ⊗[k] B) :
     TensorProduct.map B.val.toLinearMap
         (TensorProduct.map B.val.toLinearMap B.val.toLinearMap)
-        (TensorProduct.assoc k B B B ((B.comulOfMem hΔ).rTensor B t)) =
+        (TensorProduct.assoc k B B B (((Stacks.Subalgebra.comulOfMem B hΔ)).rTensor B t)) =
       TensorProduct.assoc k A A A ((comul (R := k)).rTensor A
         (Algebra.TensorProduct.map B.val B.val t)) := by
   induction t using TensorProduct.inductionOn with
   | tmul x y =>
     simp only [LinearMap.rTensor_tmul, Algebra.TensorProduct.map_tmul, Subalgebra.coe_val]
-    rw [← B.map_comulOfMem hΔ x]
-    generalize B.comulOfMem hΔ x = s
+    rw [← (Stacks.Subalgebra.map_comulOfMem B hΔ x)]
+    generalize (Stacks.Subalgebra.comulOfMem B) hΔ x = s
     induction s using TensorProduct.inductionOn with
     | tmul p q => simp
     | add s s' hs hs' => simp only [add_tmul, map_add, hs, hs']
@@ -142,13 +145,13 @@ private lemma map_assoc_rTensor (t : B ⊗[k] B) :
 private lemma map_lTensor (t : B ⊗[k] B) :
     TensorProduct.map B.val.toLinearMap
         (TensorProduct.map B.val.toLinearMap B.val.toLinearMap)
-        ((B.comulOfMem hΔ).lTensor B t) =
+        (((Stacks.Subalgebra.comulOfMem B hΔ)).lTensor B t) =
       (comul (R := k)).lTensor A (Algebra.TensorProduct.map B.val B.val t) := by
   induction t using TensorProduct.inductionOn with
   | tmul x y =>
     simp only [LinearMap.lTensor_tmul, Algebra.TensorProduct.map_tmul, TensorProduct.map_tmul,
       Subalgebra.coe_val]
-    rw [← B.map_comulOfMem hΔ y]
+    rw [← (Stacks.Subalgebra.map_comulOfMem B hΔ y)]
     rfl
   | add s t hs ht => simp only [map_add, hs, ht]
 
@@ -157,13 +160,13 @@ coalgebra, with the comultiplication and counit of the ambient algebra. -/
 @[instance_reducible,
   sga "3 VIB 11.13" "partial"]
 noncomputable def coalgebraOfComulMem : Coalgebra k B where
-  comul := B.comulOfMem hΔ
+  comul := (Stacks.Subalgebra.comulOfMem B hΔ)
   counit := counit (R := k) ∘ₗ B.val.toLinearMap
   coassoc := by
     ext b
     apply TensorProduct.map_injective_of_flat_flat B.val.toLinearMap
       (TensorProduct.map B.val.toLinearMap B.val.toLinearMap) Subtype.val_injective
-      B.injective_tensorProductMap_val
+      (Stacks.Subalgebra.injective_tensorProductMap_val B)
     simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply]
     rw [map_assoc_rTensor, map_lTensor, map_comulOfMem]
     exact coassoc_apply _
@@ -174,8 +177,8 @@ noncomputable def coalgebraOfComulMem : Coalgebra k B where
     simp only [LinearMap.coe_comp, Function.comp_apply, TensorProduct.mk_apply,
       LinearMap.lTensor_tmul]
     change _ = (1 : k) ⊗ₜ[k] (b : A)
-    rw [← rTensor_counit_comul (R := k) (b : A), ← B.map_comulOfMem hΔ b]
-    generalize B.comulOfMem hΔ b = t
+    rw [← rTensor_counit_comul (R := k) (b : A), ← (Stacks.Subalgebra.map_comulOfMem B hΔ b)]
+    generalize (Stacks.Subalgebra.comulOfMem B) hΔ b = t
     induction t using TensorProduct.inductionOn with
     | tmul p q => simp
     | add s t hs ht => simp only [map_add, hs, ht]
@@ -186,8 +189,8 @@ noncomputable def coalgebraOfComulMem : Coalgebra k B where
     simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.flip_apply,
       TensorProduct.mk_apply, LinearMap.rTensor_tmul]
     change _ = (b : A) ⊗ₜ[k] (1 : k)
-    rw [← lTensor_counit_comul (R := k) (b : A), ← B.map_comulOfMem hΔ b]
-    generalize B.comulOfMem hΔ b = t
+    rw [← lTensor_counit_comul (R := k) (b : A), ← (Stacks.Subalgebra.map_comulOfMem B hΔ b)]
+    generalize (Stacks.Subalgebra.comulOfMem B) hΔ b = t
     induction t using TensorProduct.inductionOn with
     | tmul p q => simp
     | add s t hs ht => simp only [map_add, hs, ht]
@@ -197,7 +200,7 @@ antipode is a Hopf algebra, with the structure maps of the ambient Hopf algebra.
 @[instance_reducible,
   sga "3 VIB 11.13"]
 noncomputable def hopfAlgebraOfComulMem : HopfAlgebra k B :=
-  letI := B.coalgebraOfComulMem hΔ
+  letI := (Stacks.Subalgebra.coalgebraOfComulMem B hΔ)
   letI : Bialgebra k B := Bialgebra.mk' k B
     (by
       change counit (R := k) ((1 : B) : A) = 1
@@ -206,13 +209,13 @@ noncomputable def hopfAlgebraOfComulMem : HopfAlgebra k B :=
       change counit (R := k) ((a * b : B) : A) = counit (R := k) (a : A) * counit (R := k) (b : A)
       simp)
     (by
-      change B.comulOfMem hΔ 1 = 1
-      apply B.injective_tensorProductMap_val
+      change (Stacks.Subalgebra.comulOfMem B hΔ 1) = 1
+      apply (Stacks.Subalgebra.injective_tensorProductMap_val B)
       rw [map_comulOfMem, map_one]
       simp)
     (fun {a b} => by
-      change B.comulOfMem hΔ (a * b) = B.comulOfMem hΔ a * B.comulOfMem hΔ b
-      apply B.injective_tensorProductMap_val
+      change (Stacks.Subalgebra.comulOfMem B hΔ (a * b)) = (Stacks.Subalgebra.comulOfMem B hΔ a) * (Stacks.Subalgebra.comulOfMem B) hΔ b
+      apply (Stacks.Subalgebra.injective_tensorProductMap_val B)
       rw [map_comulOfMem, map_mul, map_comulOfMem, map_comulOfMem]
       simp)
   { antipode :=
@@ -221,21 +224,21 @@ noncomputable def hopfAlgebraOfComulMem : HopfAlgebra k B :=
         map_smul' := fun r a => Subtype.ext (map_smul _ _ _) }
     mul_antipode_rTensor_comul := by
       ext b
-      change ((LinearMap.mul' k B) (LinearMap.rTensor B _ (B.comulOfMem hΔ b)) : A) =
+      change ((LinearMap.mul' k B) (LinearMap.rTensor B _ ((Stacks.Subalgebra.comulOfMem B hΔ b))) : A) =
         algebraMap k A (counit (R := k) (b : A))
       rw [← HopfAlgebra.mul_antipode_rTensor_comul_apply (R := k) (b : A),
-        ← B.map_comulOfMem hΔ b]
-      generalize B.comulOfMem hΔ b = t
+        ← (Stacks.Subalgebra.map_comulOfMem B hΔ b)]
+      generalize (Stacks.Subalgebra.comulOfMem B) hΔ b = t
       induction t using TensorProduct.inductionOn with
       | tmul p q => simp
       | add s t hs ht => simp only [map_add, Subalgebra.coe_add, hs, ht]
     mul_antipode_lTensor_comul := by
       ext b
-      change ((LinearMap.mul' k B) (LinearMap.lTensor B _ (B.comulOfMem hΔ b)) : A) =
+      change ((LinearMap.mul' k B) (LinearMap.lTensor B _ ((Stacks.Subalgebra.comulOfMem B hΔ b))) : A) =
         algebraMap k A (counit (R := k) (b : A))
       rw [← HopfAlgebra.mul_antipode_lTensor_comul_apply (R := k) (b : A),
-        ← B.map_comulOfMem hΔ b]
-      generalize B.comulOfMem hΔ b = t
+        ← (Stacks.Subalgebra.map_comulOfMem B hΔ b)]
+      generalize (Stacks.Subalgebra.comulOfMem B) hΔ b = t
       induction t using TensorProduct.inductionOn with
       | tmul p q => simp
       | add s t hs ht => simp only [map_add, Subalgebra.coe_add, hs, ht] }
@@ -248,13 +251,14 @@ noncomputable def Subalgebra.valBialgHom {k A : Type*} [Field k] [Ring A] [HopfA
     (B : Subalgebra k A)
     (hΔ : ∀ b ∈ B, comul (R := k) b ∈ (Algebra.TensorProduct.map B.val B.val).range)
     (hS : ∀ b ∈ B, HopfAlgebra.antipode k b ∈ B) :
-    letI := B.hopfAlgebraOfComulMem hΔ hS
+    letI := (Stacks.Subalgebra.hopfAlgebraOfComulMem B hΔ hS)
     B →ₐc[k] A :=
-  letI := B.hopfAlgebraOfComulMem hΔ hS
+  letI := (Stacks.Subalgebra.hopfAlgebraOfComulMem B hΔ hS)
   BialgHom.ofAlgHom B.val (AlgHom.ext fun _ => rfl)
-    (AlgHom.ext fun b => B.map_comulOfMem hΔ b)
+    (AlgHom.ext fun b => (Stacks.Subalgebra.map_comulOfMem B hΔ b))
 
 namespace HopfAlgebra
+open scoped _root_.HopfAlgebra
 
 variable {k A : Type*} [Field k] [CommRing A] [HopfAlgebra k A]
 
@@ -262,20 +266,20 @@ variable {k A : Type*} [Field k] [CommRing A] [HopfAlgebra k A]
 the antipode lie in a subalgebra `B`, then `Δ d` and `Δ (S d)` lie in `B ⊗ B` for `d ∈ D`. -/
 theorem comul_mem_range_of_subcoalgebra {B : Subalgebra k A} {D : Submodule k A}
     (hD : ∀ d ∈ D, comul (R := k) d ∈ LinearMap.range (TensorProduct.map D.subtype D.subtype))
-    (hDB : ∀ d ∈ D, d ∈ B ∧ antipode k d ∈ B) {d : A} (hd : d ∈ D) :
+    (hDB : ∀ d ∈ D, d ∈ B ∧ HopfAlgebraStruct.antipode k d ∈ B) {d : A} (hd : d ∈ D) :
     comul (R := k) d ∈ (Algebra.TensorProduct.map B.val B.val).range ∧
-      comul (R := k) (antipode k d) ∈ (Algebra.TensorProduct.map B.val B.val).range := by
+      comul (R := k) (HopfAlgebraStruct.antipode k d) ∈ (Algebra.TensorProduct.map B.val B.val).range := by
   let ι : D →ₗ[k] B :=
     { toFun := fun d => ⟨d, (hDB d d.property).1⟩, map_add' := fun _ _ => rfl,
       map_smul' := fun _ _ => rfl }
   let ιS : D →ₗ[k] B :=
-    { toFun := fun d => ⟨antipode k (d : A), (hDB d d.property).2⟩
+    { toFun := fun d => ⟨HopfAlgebraStruct.antipode k (d : A), (hDB d d.property).2⟩
       map_add' := fun _ _ => Subtype.ext (map_add _ _ _)
       map_smul' := fun _ _ => Subtype.ext (map_smul _ _ _) }
   let J := Algebra.TensorProduct.map B.val B.val
   have hι : TensorProduct.map D.subtype D.subtype = J.toLinearMap ∘ₗ TensorProduct.map ι ι := by
     ext; rfl
-  have hιS : TensorProduct.map (antipode k) (antipode k) ∘ₗ TensorProduct.comm k A A ∘ₗ
+  have hιS : TensorProduct.map (HopfAlgebraStruct.antipode k) (HopfAlgebraStruct.antipode k) ∘ₗ TensorProduct.comm k A A ∘ₗ
       TensorProduct.map D.subtype D.subtype =
       J.toLinearMap ∘ₗ TensorProduct.map ιS ιS ∘ₗ TensorProduct.comm k D D := by
     ext; rfl
@@ -293,16 +297,16 @@ finitely generated subalgebra stable under the comultiplication and the antipode
 theorem exists_fg_hopfSubalgebra_mem (x : A) :
     ∃ B : Subalgebra k A, B.FG ∧ x ∈ B ∧
       (∀ b ∈ B, comul (R := k) b ∈ (Algebra.TensorProduct.map B.val B.val).range) ∧
-      ∀ b ∈ B, antipode k b ∈ B := by
+      ∀ b ∈ B, HopfAlgebraStruct.antipode k b ∈ B := by
   classical
   obtain ⟨D, hDfin, hxD, hD⟩ := Coalgebra.exists_finiteDimensional_subcoalgebra_mem (k := k) x
   obtain ⟨s, hs⟩ := (Submodule.fg_iff_finiteDimensional D).mpr hDfin
-  let t : Finset A := s ∪ s.image (antipode k)
+  let t : Finset A := s ∪ s.image (HopfAlgebraStruct.antipode k)
   let B := Algebra.adjoin k (t : Set A)
   have hsB : ∀ a ∈ s, a ∈ B := fun a ha => Algebra.subset_adjoin (Finset.mem_union_left _ ha)
-  have hSsB : ∀ a ∈ s, antipode k a ∈ B := fun a ha =>
+  have hSsB : ∀ a ∈ s, HopfAlgebraStruct.antipode k a ∈ B := fun a ha =>
     Algebra.subset_adjoin (Finset.mem_union_right _ (Finset.mem_image_of_mem _ ha))
-  have hDB : ∀ d ∈ D, d ∈ B ∧ antipode k d ∈ B := by
+  have hDB : ∀ d ∈ D, d ∈ B ∧ HopfAlgebraStruct.antipode k d ∈ B := by
     intro d hd
     rw [← hs] at hd
     induction hd using Submodule.span_induction with
@@ -321,11 +325,11 @@ theorem exists_fg_hopfSubalgebra_mem (x : A) :
     rcases ha with ha | ⟨d, hd, rfl⟩
     · exact (comul_mem_range_of_subcoalgebra hD hDB (d := a) (hs ▸ Submodule.subset_span ha)).1
     · exact (comul_mem_range_of_subcoalgebra hD hDB (d := d) (hs ▸ Submodule.subset_span hd)).2
-  · suffices h : B ≤ B.comap (antipodeAlgHom k A) from fun b hb => h hb
+  · suffices h : B ≤ B.comap (_root_.HopfAlgebra.antipodeAlgHom k A) from fun b hb => h hb
     refine Algebra.adjoin_le fun a ha => ?_
     simp only [t, Finset.coe_union, Finset.coe_image, Set.mem_union, Finset.mem_coe,
       Set.mem_image] at ha
-    change antipode k a ∈ B
+    change HopfAlgebraStruct.antipode k a ∈ B
     rcases ha with ha | ⟨d, hd, rfl⟩
     · exact hSsB a ha
     · rw [antipode_antipode_of_comm]
@@ -340,8 +344,9 @@ theorem exists_finiteType_hopfAlgebra_mem_range {A : Type u} [CommRing A] [HopfA
     ∃ (B : Type u) (_ : CommRing B) (_ : HopfAlgebra k B) (φ : B →ₐc[k] A),
       Function.Injective φ ∧ Algebra.FiniteType k B ∧ x ∈ (φ : B →ₐ[k] A).range := by
   obtain ⟨B, hfg, hx, hΔ, hS⟩ := exists_fg_hopfSubalgebra_mem (k := k) x
-  let := B.hopfAlgebraOfComulMem hΔ hS
-  exact ⟨B, inferInstance, inferInstance, B.valBialgHom hΔ hS, Subtype.val_injective,
+  let := (Stacks.Subalgebra.hopfAlgebraOfComulMem B hΔ hS)
+  exact ⟨B, inferInstance, inferInstance, (Stacks.Subalgebra.valBialgHom B hΔ hS), Subtype.val_injective,
     B.fg_iff_finiteType.mp hfg, ⟨⟨x, hx⟩, rfl⟩⟩
 
 end HopfAlgebra
+end Stacks

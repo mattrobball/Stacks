@@ -29,15 +29,17 @@ containing every finite type point is everything (Stacks 06G2).
   from.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An étale 1-morphism from a scheme whose image contains every finite type point is a
 surjective étale presentation.** Let `𝒳` be an algebraic stack over `S` and `f` a 1-morphism
@@ -74,30 +76,30 @@ theorem nonempty_iso_schemeFibredCategoryMap {U V : BigFppfOver B S hS}
       (basedNatTransOfSchemeMapEq B S hS x.hom
         (overMapBased B S hS (schemeMapOfFunctor B S hS x.hom))
         (schemeMapOfFunctor_overMapBased B S hS (schemeMapOfFunctor B S hS x.hom)).symm)
-  exact ⟨(@asIso _ _ _ _ η ((CatFiberedInGroupoids.homGroupoid _ _).all_isIso η)).symm⟩
+  exact ⟨(@asIso _ _ _ _ η ((CategoryTheory.CatFiberedInGroupoids.homGroupoid _ _).all_isIso η)).symm⟩
 
 /-- **A morphism of the site inducing a smooth 1-morphism is smooth**: the bridge of Stacks 04XB
 at the smooth property, with the induced morphism of representable algebraic spaces computed by
 `AlgebraicGeometry.Stack.representingMap_schemeFibredCategoryMap`. -/
 theorem smooth_of_isRelativelySmooth_schemeFibredCategoryMap {U V : BigFppfOver B S hS}
     (g : U ⟶ V) (h : IsRelativelySmooth B S hS (schemeFibredCategoryMap B S hS g)) :
-    Smooth ((BigFppfOver.toScheme B S hS).map g) := by
+    AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map g) := by
   have h' := (isRelativelySmooth_iff_isSmooth_representingMap B S hS _ h.1 (yoneda.obj U)
     (yoneda.obj V) (isAlgebraicSpace_yoneda B S hS U) (isAlgebraicSpace_yoneda B S hS V)
-    (PresheafOfCategories.sliceElementsEquivalenceOver U)
-    (PresheafOfCategories.sliceElementsEquivalenceOver V)).1 h
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V)).1 h
   rw [representingMap_schemeFibredCategoryMap] at h'
   exact Space.smooth_of_isSmooth_yonedaMap B S hS g h'
 
 /-- **A smooth 1-morphism composed with an étale one is induced by a smooth morphism of the
 site.** -/
 private theorem exists_smooth_map_iso_comp {W E : BigFppfOver B S hS}
-    {X : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {X : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     {c : schemeFibredCategory B S hS E ⟶ X} {P : X ⟶ schemeFibredCategory B S hS W}
     (hc : IsRelativelyEtale B S hS c)
     (hP : IsRelativelySmooth B S hS P) :
     ∃ s : E ⟶ W, Nonempty (schemeFibredCategoryMap B S hS s ≅ c ≫ P) ∧
-      Smooth ((BigFppfOver.toScheme B S hS).map s) := by
+      AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map s) := by
   obtain ⟨e⟩ := nonempty_iso_schemeFibredCategoryMap B S hS (c ≫ P)
   exact ⟨_, ⟨e⟩, smooth_of_isRelativelySmooth_schemeFibredCategoryMap B S hS _
     (isRelativelySmooth_congr_twoIso B S hS e.symm (isRelativelySmooth_comp B S hS _ _
@@ -114,17 +116,17 @@ theorem exists_smoothChart_etaleChart_twoFibreProduct (𝒳 : AlgebraicStacks.{u
       Function.Surjective (AlgebraicStacks.pointsMap B S hS
         (Bicategory.InducedBicategory.mkHom b : schemeStack.{u, w} B S hS W ⟶ 𝒳)) ∧
       ∃ (E : BigFppfOver B S hS) (c : schemeFibredCategory B S hS E ⟶
-          (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b b).pt),
+          (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b b).pt),
         IsRelativelyEtale B S hS c ∧
         IsSurjectiveOnObjects B S hS (schemeFibredCategory B S hS E).val.p
-          (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b b).pt.val.p
-          (CatFiberedInGroupoids.homFunctor c) ∧
+          (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b b).pt.val.p
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor c) ∧
         ∃ (s t : E ⟶ W), Nonempty (schemeFibredCategoryMap B S hS s ≅
-            c ≫ (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b b).fst) ∧
+            c ≫ (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b b).fst) ∧
           Nonempty (schemeFibredCategoryMap B S hS t ≅
-            c ≫ (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b b).snd) ∧
-          Smooth ((BigFppfOver.toScheme B S hS).map s) ∧
-          Smooth ((BigFppfOver.toScheme B S hS).map t) := by
+            c ≫ (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b b).snd) ∧
+          AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map s) ∧
+          AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map t) := by
   obtain ⟨hfib, -, -, W, a, hrep, ha⟩ := 𝒳.property
   let b : schemeFibredCategory B S hS W ⟶ 𝒳.val := Bicategory.InducedBicategory.mkHom a
   have hb : IsRelativelySmooth B S hS b := ⟨hrep, fun V y hy G hG he => (ha V y hy G hG he).2⟩
@@ -132,9 +134,9 @@ theorem exists_smoothChart_etaleChart_twoFibreProduct (𝒳 : AlgebraicStacks.{u
   have hbsurj : Function.Surjective (AlgebraicStacks.pointsMap B S hS b') :=
     (pointsMap_surjective_iff_isRelativelySurjective.{u, w, u} B S hS b' hrep).2
       (fun V y hy G hG he => (ha V y hy G hG he).1)
-  set Q₀ := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b b with hQ₀def
-  have hQ₀ : Bicategory.IsTwoFibreProduct Q₀ :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} b b
+  set Q₀ := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b b with hQ₀def
+  have hQ₀ : CategoryTheory.Bicategory.IsTwoFibreProduct Q₀ :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} b b
   have hrepQ : IsRepresentableByAlgebraicSpace B S hS Q₀.pt :=
     isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u + 1} B S hS
       (schemeFibredCategory B S hS W) 𝒳.val (schemeFibredCategory B S hS W) b b Q₀ hQ₀ hrep
@@ -145,9 +147,10 @@ theorem exists_smoothChart_etaleChart_twoFibreProduct (𝒳 : AlgebraicStacks.{u
     (isRelativelySmooth_baseChange.{u, u, u + 1} B S hS _ _ _ b b Q₀ hQ₀ hb)
   obtain ⟨t, ht, htm⟩ := exists_smooth_map_iso_comp B S hS hc
     (isRelativelySmooth_baseChange.{u, u, u + 1} B S hS _ _ _ b b Q₀.swap
-      (Bicategory.isTwoFibreProduct_swap hQ₀) hb)
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ₀) hb)
   exact ⟨W, b, hb, hbsurj, E, c, hc, hcsurj, s, t, hs, ht, hsm, htm⟩
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

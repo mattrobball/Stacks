@@ -68,13 +68,15 @@ property then identifies it with `W`.
 * [Stacks Project, Tag 07SR](https://stacks.math.columbia.edu/tag/07SR)
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A cofiltered limit of schemes of a big fppf site with affine transition morphisms lies
 in the site**, provided the index category has fewer objects, and fewer morphisms between any
@@ -86,41 +88,41 @@ inverse images of `U` in the stages over `k₀`, whose sizes are bounded by the 
 sizes of the stages, uniformly in `U`. -/
 theorem BigFppfSite.contains_of_isLimit_of_isAffineHom (B : BigFppfSite.{u}) {J : Type u}
     [SmallCategory J] [IsCofiltered J] (hJ : #J < B.cutoff.ord.cof)
-    (hJhom : ∀ a b : J, #(a ⟶ b) < B.cutoff.ord.cof) (G : J ⥤ Scheme.{u})
-    [∀ {a b : J} (g : a ⟶ b), IsAffineHom (G.map g)] (hG : ∀ j, B.Contains (G.obj j))
+    (hJhom : ∀ a b : J, #(a ⟶ b) < B.cutoff.ord.cof) (G : J ⥤ AlgebraicGeometry.Scheme.{u})
+    [∀ {a b : J} (g : a ⟶ b), AlgebraicGeometry.IsAffineHom (G.map g)] (hG : ∀ j, B.Contains (G.obj j))
     {c : Cone G} (hc : IsLimit c) : B.Contains c.pt := by
   obtain ⟨k₀⟩ := IsCofiltered.nonempty (C := J)
   have hJ' : #(Over k₀) < B.cutoff.ord.cof := mk_over_lt B.aleph0_lt_cutoff_cof hJ hJhom k₀
-  set ν : Cardinal.{u} := ⨆ j : J, (G.obj j).size
+  set ν : Cardinal.{u} := ⨆ j : J, (AlgebraicGeometry.Scheme.size (G.obj j))
   have hνlt : ν < B.cutoff := Cardinal.iSup_lt_of_lt_cof_ord hJ hG
   have hpreim : ∀ U : (G.obj k₀).affineOpens,
-      (↑(c.π.app k₀ ⁻¹ᵁ U.val) : Scheme.{u}).size ≤ max ℵ₀ (#(Over k₀) * ν) := by
+      (AlgebraicGeometry.Scheme.size (↑(c.π.app k₀ ⁻¹ᵁ U.val) : AlgebraicGeometry.Scheme.{u})) ≤ max ℵ₀ (#(Over k₀) * ν) := by
     intro U
-    have haff : ∀ j : Over k₀, IsAffine ((opensDiagram G k₀ U.val).obj j) := fun j =>
+    have haff : ∀ j : Over k₀, AlgebraicGeometry.IsAffine ((AlgebraicGeometry.opensDiagram G k₀ U.val).obj j) := fun j =>
       U.property.preimage (G.map j.hom)
-    have hsize : ∀ j : Over k₀, ((opensDiagram G k₀ U.val).obj j).size ≤ ν := fun j =>
+    have hsize : ∀ j : Over k₀, (AlgebraicGeometry.Scheme.size ((AlgebraicGeometry.opensDiagram G k₀ U.val).obj j)) ≤ ν := fun j =>
       (Scheme.size_coe_opens_le (G.obj j.left) (G.map j.hom ⁻¹ᵁ U.val)).trans
         (le_ciSup Cardinal.bddAbove_of_small j.left)
     have hlim := Scheme.size_le_of_isLimit_of_isAffine _ haff hsize
-      (isLimitOpensCone G c hc k₀ U.val)
-    rwa [opensCone_pt] at hlim
+      (AlgebraicGeometry.isLimitOpensCone G c hc k₀ U.val)
+    rwa [AlgebraicGeometry.opensCone_pt] at hlim
   have hcov : (⨆ U : (G.obj k₀).affineOpens, c.π.app k₀ ⁻¹ᵁ U.val) = ⊤ := by
     refine eq_top_iff.2 fun x _ => ?_
     have hx : (c.π.app k₀).base x ∈ (⊤ : (G.obj k₀).Opens) := trivial
-    rw [← iSup_affineOpens_eq_top] at hx
+    rw [← AlgebraicGeometry.iSup_affineOpens_eq_top] at hx
     obtain ⟨U, hU⟩ := TopologicalSpace.Opens.mem_iSup.1 hx
     exact TopologicalSpace.Opens.mem_iSup.2 ⟨U, hU⟩
-  have _ : Nonempty (G.obj k₀).affineOpens := ⟨⟨⊥, isAffineOpen_bot _⟩⟩
+  have _ : Nonempty (G.obj k₀).affineOpens := ⟨⟨⊥, AlgebraicGeometry.isAffineOpen_bot _⟩⟩
   have hbound := Scheme.size_le_of_iSup_eq_top
     (fun U : (G.obj k₀).affineOpens => c.π.app k₀ ⁻¹ᵁ U.val) hcov
-  refine lt_of_le_of_lt hbound (max_lt ((G.obj k₀).mk_affineOpens_le_size.trans_lt (hG k₀))
+  refine lt_of_le_of_lt hbound (max_lt ((AlgebraicGeometry.Scheme.mk_affineOpens_le_size (G.obj k₀)).trans_lt (hG k₀))
     ((ciSup_le' hpreim).trans_lt ?_))
   exact max_lt B.aleph0_lt_cutoff (Cardinal.mul_lt_of_lt B.aleph0_lt_cutoff.le
     (hJ'.trans_le (Ordinal.cof_ord_le _)) hνlt)
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **A limit of representable presheaves is a limit of schemes.** Over the terminal scheme,
 let `F` be a cofiltered system of objects of the site whose underlying schemes have affine
@@ -136,25 +138,25 @@ mutually inverse morphisms between it and the vertex of the given cone. -/
 noncomputable def isLimitToSchemeMapConeOfIsLimitYoneda {J : Type u} [SmallCategory J]
     [IsCofiltered J] (hJ : #J < B.cutoff.ord.cof)
     (hJhom : ∀ a b : J, #(a ⟶ b) < B.cutoff.ord.cof)
-    (F : J ⥤ BigFppfOver B (⊤_ Scheme.{u}) hZ)
+    (F : J ⥤ BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
     (hF : ∀ {a b : J} (g : a ⟶ b),
       _root_.AlgebraicGeometry.IsAffineHom
-        ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (F.map g)))
+        ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (F.map g)))
     (c : Cone F) (hc : IsLimit (yoneda.mapCone c)) :
-    IsLimit ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).mapCone c) := by
-  let T := BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ
+    IsLimit ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).mapCone c) := by
+  let T := BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
   let G := F ⋙ T
   have _ : ∀ {a b : J} (g : a ⟶ b), _root_.AlgebraicGeometry.IsAffineHom (G.map g) := hF
   have hL : B.Contains (limit G) := B.contains_of_isLimit_of_isAffineHom hJ hJhom G
     (fun j => (F.obj j).left.property) (limit.isLimit G)
   -- every morphism of schemes between objects of the site over the terminal scheme is a
   -- morphism of the site
-  let lft : ∀ {X Y : BigFppfOver B (⊤_ Scheme.{u}) hZ}, (T.obj X ⟶ T.obj Y) → (X ⟶ Y) :=
+  let lft : ∀ {X Y : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ}, (T.obj X ⟶ T.obj Y) → (X ⟶ Y) :=
     fun f => Over.homMk ⟨f⟩ (ObjectProperty.hom_ext _ (terminal.hom_ext _ _))
-  have hlft : ∀ {X Y : BigFppfOver B (⊤_ Scheme.{u}) hZ} (f : T.obj X ⟶ T.obj Y),
+  have hlft : ∀ {X Y : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ} (f : T.obj X ⟶ T.obj Y),
       T.map (lft f) = f := fun _ => rfl
   -- the limit scheme, as an object of the site, and its cone over `F`
-  let L : BigFppfOver B (⊤_ Scheme.{u}) hZ :=
+  let L : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ :=
     Over.mk (X := B.obj hZ) (Y := ⟨limit G, hL⟩) ⟨terminal.from _⟩
   let cL : Cone F :=
     { pt := L
@@ -188,7 +190,7 @@ noncomputable def isLimitToSchemeMapConeOfIsLimitYoneda {J : Type u} [SmallCateg
 /-- Étaleness of a morphism of algebraic spaces is stable under base change: the bundled form
 `AlgebraicGeometry.Space.isEtale_of_isPullback`, for a cartesian square of presheaves whose
 four corners are algebraic spaces. -/
-private theorem isEtale_of_isPullback_of_isAlgebraicSpace {S : Scheme.{u}} {hS : B.Contains S}
+private theorem isEtale_of_isPullback_of_isAlgebraicSpace {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X' X Z Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX' : IsAlgebraicSpace B S hS X')
     (hX : IsAlgebraicSpace B S hS X) (hZ' : IsAlgebraicSpace B S hS Z)
     (hY : IsAlgebraicSpace B S hS Y) {p : X' ⟶ X} {f' : X' ⟶ Z} {f : X ⟶ Y} {g : Z ⟶ Y}
@@ -220,23 +222,23 @@ for `k ≥ i₀` are the scheme models: each is represented, because the transit
 schemes. -/
 private theorem exists_etale_scheme_models_of_stage {I : Type u} [Preorder I]
     [IsDirected I (· ≤ ·)] (hI : #I < B.cutoff.ord.cof)
-    (D : Iᵒᵖ ⥤ (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
-    (hD : ∀ i, IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ (D.obj i))
-    (hA : ∀ {i j : Iᵒᵖ} (g : i ⟶ j), IsAffineHom B (⊤_ Scheme.{u}) hZ (D.map g))
-    {U : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (π : (Functor.const Iᵒᵖ).obj U ⟶ D)
-    (hπ : IsLimit (Cone.mk U π)) {W : BigFppfOver B (⊤_ Scheme.{u}) hZ}
-    (w : yoneda.obj W ⟶ U) (i₀ : I) (T₁ : BigFppfOver B (⊤_ Scheme.{u}) hZ)
-    [CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj T₁)]
-    [QuasiSeparatedSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj T₁)]
+    (D : Iᵒᵖ ⥤ (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
+    (hD : ∀ i, IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (D.obj i))
+    (hA : ∀ {i j : Iᵒᵖ} (g : i ⟶ j), IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (D.map g))
+    {U : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (π : (Functor.const Iᵒᵖ).obj U ⟶ D)
+    (hπ : IsLimit (Cone.mk U π)) {W : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ}
+    (w : yoneda.obj W ⟶ U) (i₀ : I) (T₁ : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
+    [CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj T₁)]
+    [QuasiSeparatedSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj T₁)]
     (t : yoneda.obj T₁ ⟶ D.obj (op i₀))
-    (ht : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)).presheaf t) (a : W ⟶ T₁)
+    (ht : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)).presheaf t) (a : W ⟶ T₁)
     (ha : IsPullback (yoneda.map a) w t (π.app (op i₀))) :
-    ∃ (Ws : {i : I // i₀ ≤ i}ᵒᵖ ⥤ BigFppfOver B (⊤_ Scheme.{u}) hZ)
+    ∃ (Ws : {i : I // i₀ ≤ i}ᵒᵖ ⥤ BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
       (ws : Ws ⋙ yoneda ⟶ (Subtype.val_monotone (fun i : I => i₀ ≤ i)).functor.op ⋙ D)
       (πW : (Functor.const {i : I // i₀ ≤ i}ᵒᵖ).obj W ⟶ Ws),
-      (∀ i, (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)).presheaf (ws.app i)) ∧
+      (∀ i, (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+        (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)).presheaf (ws.app i)) ∧
       (∀ {a b : {i : I // i₀ ≤ i}ᵒᵖ} (g : a ⟶ b),
         IsPullback (yoneda.map (Ws.map g)) (ws.app a) (ws.app b)
           (((Subtype.val_monotone (fun i : I => i₀ ≤ i)).functor.op ⋙ D).map g)) ∧
@@ -244,14 +246,14 @@ private theorem exists_etale_scheme_models_of_stage {I : Type u} [Preorder I]
         IsPullback (yoneda.map (πW.app i)) w (ws.app i) (π.app (op i.unop.val))) ∧
       (∀ {a b : {i : I // i₀ ≤ i}ᵒᵖ} (g : a ⟶ b),
         _root_.AlgebraicGeometry.IsAffineHom
-          ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (Ws.map g))) ∧
-      (∀ i, CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj (Ws.obj i)) ∧
-        QuasiSeparatedSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj (Ws.obj i))) ∧
-      Nonempty (IsLimit ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).mapCone
+          ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (Ws.map g))) ∧
+      (∀ i, CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (Ws.obj i)) ∧
+        QuasiSeparatedSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (Ws.obj i))) ∧
+      Nonempty (IsLimit ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).mapCone
         (Cone.mk W πW))) := by
   classical
-  let T := BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ
-  let P := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) T
+  let T := BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+  let P := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   let _ : P.presheaf.IsStableUnderBaseChange := P.relative_isStableUnderBaseChange (F := yoneda)
   let J := {k : I // i₀ ≤ k}
   have _ : Nonempty J := ⟨⟨i₀, le_rfl⟩⟩
@@ -282,20 +284,20 @@ private theorem exists_etale_scheme_models_of_stage {I : Type u} [Preorder I]
   have hcE : IsLimit cE := isLimit_baseChangeOverCone B _ hZ Dres tn t c _ hcg hc
   -- every base change is represented, by Stacks 03WG for the affine transition morphisms
   have hAff : ∀ {a b : Iᵒᵖ} (g : a ⟶ b), (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty Scheme.{u}) T).presheaf
+      (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T).presheaf
       (D.map g) := fun _ =>
     (presheaf_isAffineHom_of_isAffineHom_of_isAlgebraicSpace B _ hZ (hD _) (hD _) (hA _)).2
   have hrel : ∀ k : Jᵒᵖ, (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty Scheme.{u}) T).presheaf
+      (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T).presheaf
       (tn.app k) := fun _ => hAff _
   have hess : ∀ k, yoneda.essImage (E.obj k) := fun k =>
     ⟨(hrel k).rep.pullback t, ⟨((hrel k).rep.isPullback t).isoPullback⟩⟩
-  let Ws := Functor.essImage.liftFunctor E (yoneda (C := BigFppfOver B (⊤_ Scheme.{u}) hZ)) hess
+  let Ws := Functor.essImage.liftFunctor E (yoneda (C := BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)) hess
   let hiso : Ws ⋙ yoneda ≅ E :=
-    Functor.essImage.liftFunctorCompIso E (yoneda (C := BigFppfOver B (⊤_ Scheme.{u}) hZ)) hess
+    Functor.essImage.liftFunctorCompIso E (yoneda (C := BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)) hess
   let ws : Ws ⋙ yoneda ⟶ Dres := hiso.hom ≫ σ
-  let ew : yoneda.obj W ≅ pullback (π.app (op i₀)) t := ha.flip.isoPullback
-  let legs : ∀ k, pullback (π.app (op i₀)) t ⟶ E.obj k := fun k => cE.π.app k
+  let ew : yoneda.obj W ≅ Limits.pullback (π.app (op i₀)) t := ha.flip.isoPullback
+  let legs : ∀ k, Limits.pullback (π.app (op i₀)) t ⟶ E.obj k := fun k => cE.π.app k
   have hlegs : ∀ {a b : Jᵒᵖ} (g : a ⟶ b), legs a ≫ E.map g = legs b := fun g =>
     (cE.w g)
   let πW : (Functor.const Jᵒᵖ).obj W ⟶ Ws :=
@@ -336,7 +338,7 @@ private theorem exists_etale_scheme_models_of_stage {I : Type u} [Preorder I]
   -- the projections to `T₁`, which are affine morphisms of schemes
   have hproj : ∀ k : Jᵒᵖ, ∃ pk : Ws.obj k ⟶ T₁,
       _root_.AlgebraicGeometry.IsAffineHom (T.map pk) := fun k => by
-    let ek : yoneda.obj (Ws.obj k) ≅ pullback (tn.app k) t := hiso.app k
+    let ek : yoneda.obj (Ws.obj k) ≅ Limits.pullback (tn.app k) t := hiso.app k
     let pk : Ws.obj k ⟶ T₁ := yoneda.preimage (ek.hom ≫ pullback.snd (tn.app k) t)
     have hpk : yoneda.map pk = ek.hom ≫ pullback.snd (tn.app k) t := yoneda.map_preimage _
     have hsq : IsPullback (ek.hom ≫ pullback.fst (tn.app k) t) (yoneda.map pk) (tn.app k) t :=
@@ -350,8 +352,8 @@ private theorem exists_etale_scheme_models_of_stage {I : Type u} [Preorder I]
     exact MorphismProperty.RespectsIso.precomp _ (hiso.hom.app k) _ h
   · exact (hAff _).property (ws.app _) (ws.app _) (Ws.map g) (hW g).flip
   · obtain ⟨pk, hpk⟩ := hproj k
-    exact ⟨QuasiCompact.compactSpace_of_compactSpace (T.map pk),
-      quasiSeparatedSpace_of_quasiSeparated (T.map pk)⟩
+    exact ⟨AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (T.map pk),
+      AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (T.map pk)⟩
   · -- the scheme limit
     obtain ⟨hJ, hJhom⟩ := mk_op_lt_and_mk_hom_lt B (I := J) ((mk_subtype_le _).trans_lt hI)
     have h₁ : IsLimit ((Cone.postcompose hiso.hom).obj (yoneda.mapCone (Cone.mk W πW))) :=
@@ -379,23 +381,23 @@ morphism `Y_k → Y_{k₁}` being affine. The stage `i₀` is any common upper b
 `k₁`. -/
 theorem exists_etale_scheme_models {I : Type u} [Preorder I] [Nonempty I]
     [IsDirected I (· ≤ ·)] (hI : #I < B.cutoff.ord.cof)
-    (D : Iᵒᵖ ⥤ (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
-    (hD : ∀ i, IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ (D.obj i))
-    (hqc : ∀ i, IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ (D.obj i))
-    (hqs : ∀ i, IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ (D.obj i))
-    (hA : ∀ {i j : Iᵒᵖ} (g : i ⟶ j), IsAffineHom B (⊤_ Scheme.{u}) hZ (D.map g))
-    {U : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (π : (Functor.const Iᵒᵖ).obj U ⟶ D)
-    (hπ : IsLimit (Cone.mk U π)) {W : BigFppfOver B (⊤_ Scheme.{u}) hZ}
-    [CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj W)]
-    [QuasiSeparatedSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj W)]
+    (D : Iᵒᵖ ⥤ (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
+    (hD : ∀ i, IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (D.obj i))
+    (hqc : ∀ i, IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (D.obj i))
+    (hqs : ∀ i, IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ (D.obj i))
+    (hA : ∀ {i j : Iᵒᵖ} (g : i ⟶ j), IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (D.map g))
+    {U : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (π : (Functor.const Iᵒᵖ).obj U ⟶ D)
+    (hπ : IsLimit (Cone.mk U π)) {W : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ}
+    [CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj W)]
+    [QuasiSeparatedSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj W)]
     (w : yoneda.obj W ⟶ U)
-    (hw : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)).presheaf w) :
-    ∃ (i₀ : I) (Ws : {i : I // i₀ ≤ i}ᵒᵖ ⥤ BigFppfOver B (⊤_ Scheme.{u}) hZ)
+    (hw : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)).presheaf w) :
+    ∃ (i₀ : I) (Ws : {i : I // i₀ ≤ i}ᵒᵖ ⥤ BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
       (ws : Ws ⋙ yoneda ⟶ (Subtype.val_monotone (fun i : I => i₀ ≤ i)).functor.op ⋙ D)
       (πW : (Functor.const {i : I // i₀ ≤ i}ᵒᵖ).obj W ⟶ Ws),
-      (∀ i, (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)).presheaf (ws.app i)) ∧
+      (∀ i, (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+        (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)).presheaf (ws.app i)) ∧
       (∀ {a b : {i : I // i₀ ≤ i}ᵒᵖ} (g : a ⟶ b),
         IsPullback (yoneda.map (Ws.map g)) (ws.app a) (ws.app b)
           (((Subtype.val_monotone (fun i : I => i₀ ≤ i)).functor.op ⋙ D).map g)) ∧
@@ -403,46 +405,46 @@ theorem exists_etale_scheme_models {I : Type u} [Preorder I] [Nonempty I]
         IsPullback (yoneda.map (πW.app i)) w (ws.app i) (π.app (op i.unop.val))) ∧
       (∀ {a b : {i : I // i₀ ≤ i}ᵒᵖ} (g : a ⟶ b),
         _root_.AlgebraicGeometry.IsAffineHom
-          ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (Ws.map g))) ∧
-      (∀ i, CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj (Ws.obj i)) ∧
-        QuasiSeparatedSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj (Ws.obj i))) ∧
-      Nonempty (IsLimit ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).mapCone
+          ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (Ws.map g))) ∧
+      (∀ i, CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (Ws.obj i)) ∧
+        QuasiSeparatedSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (Ws.obj i))) ∧
+      Nonempty (IsLimit ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).mapCone
         (Cone.mk W πW))) := by
   classical
-  let T := BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ
+  let T := BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
   obtain ⟨hIop, hHomOp⟩ := mk_op_lt_and_mk_hom_lt B hI
   -- the limit, its comparison with `U`, and its separation properties
   let eU : U ≅ limit D := hπ.conePointUniqueUpToIso (limit.isLimit D)
   have heU : ∀ j, eU.hom ≫ limit.π D j = π.app j := fun j =>
     hπ.conePointUniqueUpToIso_hom_comp (limit.isLimit D) j
-  have hL : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ (limit D) :=
+  have hL : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (limit D) :=
     isAlgebraicSpace_limit B _ hZ D hIop hHomOp hD hA
   obtain ⟨i₁⟩ := ‹Nonempty I›
-  have hLqs : IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ (limit D) :=
+  have hLqs : IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ (limit D) :=
     isAbsolutelyQuasiSeparated_of_isQuasiSeparated B _ hZ hZ hL (hqs (op i₁))
       (isQuasiSeparated_of_isAffineHom B _ hZ _ hL (hD _)
         (isAffineHom_limitπ B _ hZ D hIop hHomOp hA (op i₁)))
   have hWalg := isAlgebraicSpace_yoneda B _ hZ W
-  have hWqc : IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ (yoneda.obj W) :=
+  have hWqc : IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (yoneda.obj W) :=
     isQuasiCompact_yoneda_of_compact B _ hZ W inferInstance
-  have hWqs : IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ (yoneda.obj W) :=
+  have hWqs : IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ (yoneda.obj W) :=
     isAbsolutelyQuasiSeparated_of_isQuasiSeparatedScheme B _ hZ (yoneda.obj W) hZ
       ⟨W, inferInstance, ⟨Functor.RepresentableBy.yoneda W⟩⟩
   -- Stacks 07SK: `W → lim D` descends to a stage
-  have hwe : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hwe : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       T).presheaf (w ≫ eU.hom) := MorphismProperty.RespectsIso.postcomp _ eU.hom w hw
-  have hFp : IsFinitePresentation B (⊤_ Scheme.{u}) hZ (w ≫ eU.hom) :=
+  have hFp : IsFinitePresentation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (w ≫ eU.hom) :=
     ⟨isLocallyOfFinitePresentation_of_presheafEtale B _ hZ hwe,
       isQuasiCompact_of_isQuasiCompactSpace B _ hZ hZ hL hLqs hWqc _,
       isQuasiSeparated_of_isAbsolutelyQuasiSeparated_source B _ hZ hZ hWalg hWqs _⟩
   obtain ⟨⟨i⟩, Yi, hYialg, hYifp, ⟨eY⟩⟩ := exists_model_of_finitePresentation B _ hZ hZ D
     hIop hHomOp hD hA hqc hqs (Over.mk (w ≫ eU.hom)) hWalg hFp
-  have hYiqc : IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ Yi.left :=
+  have hYiqc : IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Yi.left :=
     isQuasiCompactSpace_source_of_isQuasiCompact B _ hZ (hD _) (hqc _) hYifp.2.1
-  have hYiqs : IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ Yi.left :=
+  have hYiqs : IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ Yi.left :=
     isAbsolutelyQuasiSeparated_of_isQuasiSeparated B _ hZ hZ hYialg (hqs _) hYifp.2.2
   -- the morphism descent system of Stacks 084W on `Yi → D_i`
-  let M : MorphismDescentSystem B (⊤_ Scheme.{u}) hZ hZ I :=
+  let M : MorphismDescentSystem B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ I :=
     { base := D
       indexSize := hI
       base_isAlgebraicSpace := fun j => hD (op j)
@@ -464,7 +466,7 @@ theorem exists_etale_scheme_models {I : Type u} [Preorder I] [Nonempty I]
       target₀_quasiCompact := hqc _
       target₀_quasiSeparated := hqs _ }
   -- its source over the limit is `W`
-  let e0 : yoneda.obj W ≅ pullback (limit.π D (op i)) Yi.hom :=
+  let e0 : yoneda.obj W ≅ Limits.pullback (limit.π D (op i)) Yi.hom :=
     (Over.forget _).mapIso eY ≪≫ pullbackSymmetry _ _
   have he0 : e0.hom ≫ pullback.fst (limit.π D (op i)) Yi.hom = w ≫ eU.hom := by
     have h1 : eY.hom.left ≫ pullback.snd Yi.hom (limit.π D (op i)) = w ≫ eU.hom :=
@@ -473,13 +475,13 @@ theorem exists_etale_scheme_models {I : Type u} [Preorder I] [Nonempty I]
         = eY.hom.left ≫ ((pullbackSymmetry _ _).hom ≫ pullback.fst _ _) := Category.assoc _ _ _
       _ = w ≫ eU.hom := by rw [pullbackSymmetry_hom_comp_fst]; exact h1
   -- Stacks 07SL: the base change to some stage `j` is étale
-  have hfstLim : IsEtale B (⊤_ Scheme.{u}) hZ (pullback.fst (limit.π D (op i)) Yi.hom) := by
+  have hfstLim : IsEtale B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (pullback.fst (limit.π D (op i)) Yi.hom) := by
     have h : pullback.fst (limit.π D (op i)) Yi.hom = e0.inv ≫ w ≫ eU.hom := by
       rw [← he0]; simp
     rw [h]
     exact isEtale_comp B _ hZ (isEtale_of_iso B _ hZ e0.symm)
       (isEtale_comp B _ hZ (isEtale_of_presheaf_etale B _ hZ hw) (isEtale_of_iso B _ hZ eU))
-  have hmapLim : IsEtale B (⊤_ Scheme.{u}) hZ M.mapLimit := by
+  have hmapLim : IsEtale B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ M.mapLimit := by
     have _ : IsIso (pullback.fst (limit.π D (op i)) (𝟙 (D.obj (op i)))) :=
       (IsPullback.of_hasPullback (limit.π D (op i)) (𝟙 (D.obj (op i)))).isIso_fst_of_isIso
     have key : M.mapLimit = pullback.fst (limit.π D (op i)) Yi.hom ≫
@@ -507,14 +509,14 @@ theorem exists_etale_scheme_models {I : Type u} [Preorder I] [Nonempty I]
   let T₁ := hrel.pullback (DS.system.obj (op k₁)).reprW.hom
   have hI₁ : IsIso (hrel.fst (DS.system.obj (op k₁)).reprW.hom) :=
     (hrel.isPullback (DS.system.obj (op k₁)).reprW.hom).isIso_fst_of_isIso
-  let eT : yoneda.obj T₁ ≅ pullback (D.map (homOfLE hi₀).op) Yi.hom :=
+  let eT : yoneda.obj T₁ ≅ Limits.pullback (D.map (homOfLE hi₀).op) Yi.hom :=
     @asIso _ _ _ _ (hrel.fst (DS.system.obj (op k₁)).reprW.hom) hI₁
-  have hP₀alg : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ
-      (pullback (D.map (homOfLE hi₀).op) Yi.hom) := DS.algebraicSpace k₀
-  have hPjalg : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ
-      (pullback (D.map (homOfLE hij).op) Yi.hom) := DS.algebraicSpace ⟨j, hij⟩
+  have hP₀alg : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (Limits.pullback (D.map (homOfLE hi₀).op) Yi.hom) := DS.algebraicSpace k₀
+  have hPjalg : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (Limits.pullback (D.map (homOfLE hij).op) Yi.hom) := DS.algebraicSpace ⟨j, hij⟩
   -- it is étale over `D i₀`, as a base change of the étale base change to `j`
-  have hfstj : IsEtale B (⊤_ Scheme.{u}) hZ (pullback.fst (D.map (homOfLE hij).op) Yi.hom) := by
+  have hfstj : IsEtale B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (pullback.fst (D.map (homOfLE hij).op) Yi.hom) := by
     have _ : IsIso (pullback.fst (D.map (homOfLE hij).op) (𝟙 (D.obj (op i)))) :=
       (IsPullback.of_hasPullback (D.map (homOfLE hij).op) (𝟙 (D.obj (op i)))).isIso_fst_of_isIso
     have key : pullback.fst (D.map (homOfLE hij).op) Yi.hom =
@@ -526,30 +528,30 @@ theorem exists_etale_scheme_models {I : Type u} [Preorder I] [Nonempty I]
   have hsq := isPullback_baseChangeOverMap B _ hZ (D.map (homOfLE hi₀).op)
     (D.map (homOfLE hij).op) (D.map (homOfLE hji₀).op)
     ((D.map_comp _ _).symm.trans (congrArg D.map (Subsingleton.elim _ _))) Yi.hom
-  have hfst₀ : IsEtale B (⊤_ Scheme.{u}) hZ (pullback.fst (D.map (homOfLE hi₀).op) Yi.hom) :=
+  have hfst₀ : IsEtale B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (pullback.fst (D.map (homOfLE hi₀).op) Yi.hom) :=
     isEtale_of_isPullback_of_isAlgebraicSpace B hP₀alg hPjalg (hD _) (hD _) hsq hfstj
   let t : yoneda.obj T₁ ⟶ D.obj (op i₀) := eT.hom ≫ pullback.fst (D.map (homOfLE hi₀).op) Yi.hom
-  have ht : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have ht : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       T).presheaf t := (isEtale_iff_presheaf_of_yoneda B _ hZ t).1
     (isEtale_comp B _ hZ (isEtale_of_iso B _ hZ eT) hfst₀)
   -- its underlying scheme is quasi-compact and quasi-separated
   have _ : CompactSpace (T.obj T₁) := compactSpace_of_isQuasiCompactSpace_yoneda_obj B _ hZ
     (isQuasiCompactSpace_of_iso B _ hZ eT.symm (DS.quasiCompact k₀))
   have _ : QuasiSeparatedSpace (T.obj T₁) := by
-    have hT₁qs : IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ (yoneda.obj T₁) :=
+    have hT₁qs : IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ (yoneda.obj T₁) :=
       isQuasiSeparatedOver_of_iso B _ hZ
-        ((OverShriek.relocalizePresheafFunctor _).mapIso eT.symm) (DS.quasiSeparated k₀)
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor _).mapIso eT.symm) (DS.quasiSeparated k₀)
     -- the structure morphism to the terminal object of the site is quasi-separated
-    let Tz : BigFppfOver B (⊤_ Scheme.{u}) hZ := Over.mk (𝟙 (B.obj hZ))
+    let Tz : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ := Over.mk (𝟙 (B.obj hZ))
     let m : T₁ ⟶ Tz := Over.homMk T₁.hom (Category.comp_id _)
-    have _ : QuasiSeparated (T.map m) := (isQuasiSeparated_yoneda_map_iff B _ hZ m).1
+    have _ : AlgebraicGeometry.QuasiSeparated (T.map m) := (isQuasiSeparated_yoneda_map_iff B _ hZ m).1
       (isQuasiSeparated_of_isAbsolutelyQuasiSeparated_source B _ hZ hZ
         (isAlgebraicSpace_yoneda B _ hZ T₁) hT₁qs _)
     have _ : QuasiSeparatedSpace (T.obj Tz) :=
-      (inferInstance : QuasiSeparatedSpace (⊤_ Scheme.{u}))
-    exact quasiSeparatedSpace_of_quasiSeparated (T.map m)
+      (inferInstance : QuasiSeparatedSpace (⊤_ AlgebraicGeometry.Scheme.{u}))
+    exact AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (T.map m)
   -- `W` is its base change to the limit
-  let leg : pullback (limit.π D (op i)) Yi.hom ⟶ pullback (D.map (homOfLE hi₀).op) Yi.hom :=
+  let leg : Limits.pullback (limit.π D (op i)) Yi.hom ⟶ Limits.pullback (D.map (homOfLE hi₀).op) Yi.hom :=
     baseChangeOverMap B _ hZ (limit.π D (op i)) (D.map (homOfLE hi₀).op) (limit.π D (op i₀))
       (limit.w D (homOfLE hi₀).op) Yi.hom
   have hleg := isPullback_baseChangeOverMap B _ hZ (limit.π D (op i))
@@ -569,3 +571,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

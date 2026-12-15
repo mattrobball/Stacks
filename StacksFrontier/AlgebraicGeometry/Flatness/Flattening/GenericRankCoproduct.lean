@@ -92,20 +92,22 @@ sheaves, so it records naturality in `T` and not merely a bijection at each `T`.
 * [Stacks Project, Tag 05MV](https://stacks.math.columbia.edu/tag/05MV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace FreeAtGenericPointsSituation
 
 /-- Zariski sheaves of `Type (u + 1)` on schemes over `S` have all colimits of size `u + 1`. -/
-noncomputable local instance sheafHasColimits (S : Scheme.{u}) :
+noncomputable local instance sheafHasColimits (S : AlgebraicGeometry.Scheme.{u}) :
     HasColimitsOfSize.{u + 1, u + 1}
-      (Sheaf (Scheme.zariskiTopology.over S) (Type (u + 1))) :=
+      (Sheaf (AlgebraicGeometry.Scheme.zariskiTopology.over S) (Type (u + 1))) :=
   Sheaf.instHasColimitsOfSize
 
 variable (D : FreeAtGenericPointsSituation.{u})
@@ -114,17 +116,17 @@ variable (D : FreeAtGenericPointsSituation.{u})
 
 /-- A sieve on a scheme over `S` which contains an open neighbourhood of each point covers: the
 chosen neighbourhoods are an open cover. -/
-theorem sieve_mem_of_forall_exists_mem {S : Scheme.{u}} (T : Over S) (R : Sieve T)
+theorem sieve_mem_of_forall_exists_mem {S : AlgebraicGeometry.Scheme.{u}} (T : Over S) (R : Sieve T)
     (h : ∀ t : T.left, ∃ U : T.left.Opens, t ∈ U ∧
       R (Over.homMk U.ι : Over.mk (U.ι ≫ T.hom) ⟶ T)) :
-    R ∈ (Scheme.zariskiTopology.over S) T := by
+    R ∈ (AlgebraicGeometry.Scheme.zariskiTopology.over S) T := by
   classical
   choose U ht hU using h
   have hc : IsOpenCover U := .of_sets (fun t ↦ (U t).isOpen) (by
     ext x
     simp only [Set.mem_iUnion, Set.mem_univ, iff_true]
     exact ⟨x, ht x⟩)
-  rw [GrothendieckTopology.mem_over_iff, Scheme.mem_grothendieckTopology_iff]
+  rw [GrothendieckTopology.mem_over_iff, AlgebraicGeometry.Scheme.mem_grothendieckTopology_iff]
   refine ⟨T.left.openCoverOfIsOpenCover U hc, ?_⟩
   rintro Y f ⟨i⟩
   exact (Sieve.overEquiv_iff R _).2 (hU i)
@@ -143,17 +145,17 @@ theorem condition_rank_unique (T : Over D.S) (t : T.left) {r s : ℕ}
 
 /-- **The bound `c` of Stacks Project, Tag 05UE** for the situation of Stacks 05MP on an affine
 total space: no base change of the module is free of rank greater than `c` near any point. -/
-theorem exists_forall_freeAtPointOfRank_le [IsAffine D.X] :
-    ∃ c : ℕ, ∀ (Y : Scheme.{u}) (g : Y ⟶ D.X) (y : Y) (r : ℕ),
-      FreeAtPointOfRank ((Scheme.Modules.pullback g).obj D.F) y r → r ≤ c :=
+theorem exists_forall_freeAtPointOfRank_le [AlgebraicGeometry.IsAffine D.X] :
+    ∃ c : ℕ, ∀ (Y : AlgebraicGeometry.Scheme.{u}) (g : Y ⟶ D.X) (y : Y) (r : ℕ),
+      FreeAtPointOfRank ((AlgebraicGeometry.Scheme.Modules.pullback g).obj D.F) y r → r ≤ c :=
   exists_rank_bound_of_compactSpace D.F
 
 /-- **`H_p = ∅` for `p > c`.** If no pullback of the module is free of rank greater than `c`
 near any point, then the generic-point condition of rank `p > c` fails over every scheme over
 `S` that has a point. -/
 theorem condition_eq_empty_of_gt (c : ℕ)
-    (hc : ∀ (Y : Scheme.{u}) (g : Y ⟶ D.X) (y : Y) (r : ℕ),
-      FreeAtPointOfRank ((Scheme.Modules.pullback g).obj D.F) y r → r ≤ c)
+    (hc : ∀ (Y : AlgebraicGeometry.Scheme.{u}) (g : Y ⟶ D.X) (y : Y) (r : ℕ),
+      FreeAtPointOfRank ((AlgebraicGeometry.Scheme.Modules.pullback g).obj D.F) y r → r ≤ c)
     {p : ℕ} (hp : c < p) (T : Over D.S) (t : T.left) : ¬ D.Condition p T := by
   intro h
   obtain ⟨ξ, hξ⟩ := D.exists_isGenericPoint_fiber_baseChangeMap T t
@@ -175,10 +177,10 @@ theorem condition_of_baseRankLocus_eq (r : ℕ) (T : Over D.S) (V : T.left.Opens
 /-- **Local surjectivity.** A point of `T` at which `F_T` is flat over `T` in dimensions `≥ d`
 has an open neighbourhood over which the generic-point condition of some rank `r ≤ c` holds
 outright. -/
-theorem exists_open_condition_of_isFlatInDimensionsGE [IsAffine D.X] [IsAffine D.S]
+theorem exists_open_condition_of_isFlatInDimensionsGE [AlgebraicGeometry.IsAffine D.X] [AlgebraicGeometry.IsAffine D.S]
     [D.F.IsFinitePresentation] {d : ℕ} (hd : RelativeDimension D.f d) (c : ℕ)
-    (hc : ∀ (Y : Scheme.{u}) (g : Y ⟶ D.X) (y : Y) (r : ℕ),
-      FreeAtPointOfRank ((Scheme.Modules.pullback g).obj D.F) y r → r ≤ c)
+    (hc : ∀ (Y : AlgebraicGeometry.Scheme.{u}) (g : Y ⟶ D.X) (y : Y) (r : ℕ),
+      FreeAtPointOfRank ((AlgebraicGeometry.Scheme.Modules.pullback g).obj D.F) y r → r ≤ c)
     (T : Over D.S)
     (hflat : (D.toFlatDimensionSituation d).IsFlatInDimensionsGEAfterBaseChange T)
     (t : T.left) :
@@ -252,7 +254,7 @@ disjoint and their values are singletons, and a scheme without a point is covere
 sieve. -/
 theorem isLocallyInjective_rankSumToFlatDimension [D.F.IsFinitePresentation] {d : ℕ}
     (hd : RelativeDimension D.f d) (c : ℕ) :
-    Presheaf.IsLocallyInjective (Scheme.zariskiTopology.over D.S)
+    Presheaf.IsLocallyInjective (AlgebraicGeometry.Scheme.zariskiTopology.over D.S)
       (D.rankSumToFlatDimension hd c) := by
   refine ⟨fun {T} x y _ ↦ sieve_mem_of_forall_exists_mem _ _ fun t ↦ ?_⟩
   obtain ⟨p, x⟩ := x
@@ -265,11 +267,11 @@ theorem isLocallyInjective_rankSumToFlatDimension [D.F.IsFinitePresentation] {d 
 
 /-- The comparison map is locally surjective: this is the content of Stacks 05UE, that flatness
 in dimensions `≥ d` is locally the condition of having a fixed generic rank at most `c`. -/
-theorem isLocallySurjective_rankSumToFlatDimension [IsAffine D.X] [IsAffine D.S]
+theorem isLocallySurjective_rankSumToFlatDimension [AlgebraicGeometry.IsAffine D.X] [AlgebraicGeometry.IsAffine D.S]
     [D.F.IsFinitePresentation] {d : ℕ} (hd : RelativeDimension D.f d) (c : ℕ)
-    (hc : ∀ (Y : Scheme.{u}) (g : Y ⟶ D.X) (y : Y) (r : ℕ),
-      FreeAtPointOfRank ((Scheme.Modules.pullback g).obj D.F) y r → r ≤ c) :
-    Presheaf.IsLocallySurjective (Scheme.zariskiTopology.over D.S)
+    (hc : ∀ (Y : AlgebraicGeometry.Scheme.{u}) (g : Y ⟶ D.X) (y : Y) (r : ℕ),
+      FreeAtPointOfRank ((AlgebraicGeometry.Scheme.Modules.pullback g).obj D.F) y r → r ≤ c) :
+    Presheaf.IsLocallySurjective (AlgebraicGeometry.Scheme.zariskiTopology.over D.S)
       (D.rankSumToFlatDimension hd c) := by
   refine ⟨fun {T} h ↦ sieve_mem_of_forall_exists_mem _ _ fun t ↦ ?_⟩
   obtain ⟨V, ht, r, hr⟩ := D.exists_open_condition_of_isFlatInDimensionsGE hd c hc
@@ -295,29 +297,29 @@ a fortiori a Zariski sheaf, so it is isomorphic to its own sheafification. It is
 sheafified here only so that the statement takes no input from that tag; the Stacks 05UE
 registration is on `exists_isSheaf_flatDimensionFunctor_and_iso_coproduct` (in
 `GenericRankCoproductSheaf`), which uses that tag to state the decomposition for `F_d` itself. -/
-theorem flatDimensionFunctor_iso_coproduct_freeAtGenericPointsFunctor [IsAffine D.X]
-    [IsAffine D.S] [D.F.IsFinitePresentation] {d : ℕ} (hd : RelativeDimension D.f d) :
+theorem flatDimensionFunctor_iso_coproduct_freeAtGenericPointsFunctor [AlgebraicGeometry.IsAffine D.X]
+    [AlgebraicGeometry.IsAffine D.S] [D.F.IsFinitePresentation] {d : ℕ} (hd : RelativeDimension D.f d) :
     ∃ c : ℕ, Nonempty
-      ((presheafToSheaf (Scheme.zariskiTopology.over D.S) (Type (u + 1))).obj
+      ((presheafToSheaf (AlgebraicGeometry.Scheme.zariskiTopology.over D.S) (Type (u + 1))).obj
           ((D.toFlatDimensionSituation d).flatDimensionFunctor ⋙ uliftFunctor.{u + 1}) ≅
         ∐ fun p : Fin (c + 1) ↦
-          (presheafToSheaf (Scheme.zariskiTopology.over D.S) (Type (u + 1))).obj
+          (presheafToSheaf (AlgebraicGeometry.Scheme.zariskiTopology.over D.S) (Type (u + 1))).obj
             (D.freeAtGenericPointsFunctor p.val ⋙ uliftFunctor.{u + 1})) := by
   obtain ⟨c, hc⟩ := D.exists_forall_freeAtPointOfRank_le
   have hinj := D.isLocallyInjective_rankSumToFlatDimension hd c
   have hsurj := D.isLocallySurjective_rankSumToFlatDimension hd c hc
-  have hiso : IsIso ((presheafToSheaf (Scheme.zariskiTopology.over D.S)
+  have hiso : IsIso ((presheafToSheaf (AlgebraicGeometry.Scheme.zariskiTopology.over D.S)
       (Type (u + 1))).map (D.rankSumToFlatDimension hd c)) :=
-    ((Scheme.zariskiTopology.over D.S).W_iff (D.rankSumToFlatDimension hd c)).mp
-      ((Scheme.zariskiTopology.over D.S).W_of_isLocallyBijective
+    ((AlgebraicGeometry.Scheme.zariskiTopology.over D.S).W_iff (D.rankSumToFlatDimension hd c)).mp
+      ((AlgebraicGeometry.Scheme.zariskiTopology.over D.S).W_of_isLocallyBijective
         (D.rankSumToFlatDimension hd c))
   have hsum : D.rankSumFunctor c ≅
       ∐ fun p : Fin (c + 1) ↦
         D.freeAtGenericPointsFunctor p.val ⋙ uliftFunctor.{u + 1} :=
     (D.rankSumCofanIsColimit c).coconePointUniqueUpToIso (coproductIsCoproduct _)
-  exact ⟨c, ⟨(asIso ((presheafToSheaf (Scheme.zariskiTopology.over D.S)
+  exact ⟨c, ⟨(asIso ((presheafToSheaf (AlgebraicGeometry.Scheme.zariskiTopology.over D.S)
       (Type (u + 1))).map (D.rankSumToFlatDimension hd c))).symm ≪≫
-    (presheafToSheaf (Scheme.zariskiTopology.over D.S) (Type (u + 1))).mapIso hsum ≪≫
+    (presheafToSheaf (AlgebraicGeometry.Scheme.zariskiTopology.over D.S) (Type (u + 1))).mapIso hsum ≪≫
     PreservesCoproduct.iso _ _⟩⟩
 
 end FreeAtGenericPointsSituation
@@ -325,3 +327,4 @@ end FreeAtGenericPointsSituation
 end AlgebraicGeometry
 
 end
+end Stacks

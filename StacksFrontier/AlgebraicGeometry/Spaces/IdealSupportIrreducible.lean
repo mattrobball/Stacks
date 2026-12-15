@@ -58,13 +58,15 @@ small étale site.  Then the support of `I` is all of `|Z|`.
 * [Stacks Project, Tag 04KA](https://stacks.math.columbia.edu/tag/04KA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace SheafOfModules.Submodule
+open scoped _root_.SheafOfModules _root_.SheafOfModules.Submodule
 
 /-- The bottom submodule of a sheaf of modules is the zero family of submodules. -/
 theorem toSubmodule_bot {C : Type*} [Category* C] {J : GrothendieckTopology C}
@@ -98,10 +100,11 @@ theorem obj_eq_bot {C : Type*} [Category* C] {J : GrothendieckTopology C}
 end SheafOfModules.Submodule
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-! ### A chart with a point has a nonzero ring of regular functions -/
@@ -153,9 +156,9 @@ theorem idealUnitLocus_subset_supportOfSheaf
 /-- Every étale chart of an étale-locally reduced algebraic space is a reduced scheme, by
 Stacks 03E8. -/
 theorem isReduced_chartScheme
-    (hred : HasEtaleLocalProperty B S hS X.obj (fun Y : Scheme.{u} => IsReduced Y))
-    (V : SmallEtale B S hS X.obj) : IsReduced (chartScheme V) :=
-  (exists_atlas_iff_forall_etale B S hS X.obj (fun Y : Scheme.{u} => IsReduced Y)
+    (hred : HasEtaleLocalProperty B S hS X.obj (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y))
+    (V : SmallEtale B S hS X.obj) : AlgebraicGeometry.IsReduced (chartScheme V) :=
+  (exists_atlas_iff_forall_etale B S hS X.obj (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y)
       X.property).mp hred
     V.obj.left V.obj.hom V.property
 
@@ -171,12 +174,12 @@ theorem isUnit_chartRestrict_basicOpenChart (V : SmallEtale B S hS X.obj)
 /-- **On a reduced algebraic space a sheaf of ideals with a nonzero section has a nonempty unit
 locus.** -/
 theorem idealUnitLocus_nonempty_of_exists_section_ne_zero
-    (hred : HasEtaleLocalProperty B S hS X.obj (fun Y : Scheme.{u} => IsReduced Y))
+    (hred : HasEtaleLocalProperty B S hS X.obj (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y))
     (I : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule)
     (V : SmallEtale B S hS X.obj) (t : (structureRingSheaf B S hS X).obj.obj (op V))
     (ht : SheafOfModules.unitOf t ∈ I.obj (op V)) (ht0 : t ≠ 0) :
     (idealUnitLocus B S hS X I).Nonempty := by
-  have _ : IsReduced (chartScheme V) := isReduced_chartScheme B S hS X hred V
+  have _ : AlgebraicGeometry.IsReduced (chartScheme V) := isReduced_chartScheme B S hS X hred V
   set O : (chartScheme V).Opens := (chartScheme V).basicOpen t with hO
   obtain ⟨c, hc⟩ : ((O : (chartScheme V).Opens) : Set (chartScheme V)).Nonempty :=
     nonempty_basicOpen_of_ne_zero (chartScheme V) ht0
@@ -204,7 +207,7 @@ theorem exists_section_ne_zero_of_ne_bot
 
 /-- **On a reduced algebraic space the unit locus of a nonzero sheaf of ideals is nonempty.** -/
 theorem idealUnitLocus_nonempty_of_ne_bot
-    (hred : HasEtaleLocalProperty B S hS X.obj (fun Y : Scheme.{u} => IsReduced Y))
+    (hred : HasEtaleLocalProperty B S hS X.obj (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y))
     (I : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule) (hI : I ≠ ⊥) :
     (idealUnitLocus B S hS X I).Nonempty := by
   obtain ⟨V, t, ht, ht0⟩ := exists_section_ne_zero_of_ne_bot B S hS X I hI
@@ -215,7 +218,7 @@ theorem idealUnitLocus_nonempty_of_ne_bot
 /-- **On a reduced algebraic space with irreducible space of points the support of a nonzero
 sheaf of ideals is dense.** -/
 theorem dense_supportOfSheaf_of_exists_section_ne_zero
-    (hred : HasEtaleLocalProperty B S hS X.obj (fun Y : Scheme.{u} => IsReduced Y))
+    (hred : HasEtaleLocalProperty B S hS X.obj (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y))
     (hirr : IrreducibleSpace (points B S hS X.obj))
     (I : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule)
     (V : SmallEtale B S hS X.obj) (t : (structureRingSheaf B S hS X).obj.obj (op V))
@@ -229,7 +232,7 @@ theorem dense_supportOfSheaf_of_exists_section_ne_zero
 /-- **The support of a nonzero sheaf of ideals of finite type on a reduced algebraic space with
 irreducible space of points is everything.** -/
 theorem supportOfSheaf_eq_univ_of_exists_section_ne_zero
-    (hred : HasEtaleLocalProperty B S hS X.obj (fun Y : Scheme.{u} => IsReduced Y))
+    (hred : HasEtaleLocalProperty B S hS X.obj (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y))
     (hirr : IrreducibleSpace (points B S hS X.obj))
     (I : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule)
     (hft : SheafOfModules.IsFiniteTypeOnSite I.toSheafOfModules)
@@ -246,7 +249,7 @@ theorem supportOfSheaf_eq_univ_of_exists_section_ne_zero
 /-- **The support of a nonzero sheaf of ideals of finite type on a reduced algebraic space with
 irreducible space of points is everything.** -/
 theorem supportOfSheaf_eq_univ_of_ne_bot
-    (hred : HasEtaleLocalProperty B S hS X.obj (fun Y : Scheme.{u} => IsReduced Y))
+    (hred : HasEtaleLocalProperty B S hS X.obj (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y))
     (hirr : IrreducibleSpace (points B S hS X.obj))
     (I : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule)
     (hft : SheafOfModules.IsFiniteTypeOnSite I.toSheafOfModules) (hI : I ≠ ⊥) :
@@ -260,7 +263,7 @@ theorem supportOfSheaf_eq_univ_of_ne_bot
 /-- A quasi-coherent sheaf of ideals on a locally Noetherian algebraic space is of finite type
 on the small étale site. -/
 theorem isFiniteTypeOnSite_quasicoherentIdeal
-    (hN : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))
+    (hN : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
     (I : QuasicoherentIdeals B S hS X) :
     SheafOfModules.IsFiniteTypeOnSite I.val.toSheafOfModules := by
   have hcoh : IsCoherent B S hS X.obj X.property I.val.toSheafOfModules :=
@@ -273,8 +276,8 @@ theorem isFiniteTypeOnSite_quasicoherentIdeal
 /-- **The support of a nonzero quasi-coherent sheaf of ideals on a locally Noetherian, reduced
 algebraic space with irreducible space of points is everything.** -/
 theorem supportOfSheaf_quasicoherentIdeal_eq_univ
-    (hN : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))
-    (hred : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsReduced V))
+    (hN : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
+    (hred : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced V))
     (hirr : IrreducibleSpace (points B S hS X.obj))
     (I : QuasicoherentIdeals B S hS X) (hI : I.val ≠ ⊥) :
     supportOfSheaf B S hS X.obj
@@ -294,7 +297,7 @@ ideals `I ⊆ 𝒪_Z` is the whole of `|Z|`. -/
 theorem supportOfSheaf_quasicoherentIdeal_closedSubspace_eq_univ {Z : Subfunctor W.obj}
     (hZ : IsClosedSubspace B S hS Z) (hint : IsReducedIrreducible B S hS Z)
     (hN : HasEtaleLocalProperty B S hS Z.toFunctor
-      (fun V : Scheme.{u} => IsLocallyNoetherian V))
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
     (I : QuasicoherentIdeals B S hS (closedSubfunctorSpace B S hS hZ)) (hI : I.val ≠ ⊥) :
     supportOfSheaf B S hS Z.toFunctor
       ((SheafOfModules.toSheaf _).obj I.val.toSheafOfModules) = Set.univ :=
@@ -306,3 +309,4 @@ end ClosedSubspace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

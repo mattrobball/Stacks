@@ -73,21 +73,21 @@ right acyclic for `F`, every `G'`-image of a term is right acyclic for `F'`, `τ
 every term and the unit of `RG'` is invertible at `K`, then `derived F F' G G' τ e` is invertible
 at the image of `K`. -/
 theorem isIso_derived_app_Qh_of_degreewise (K : HomotopyCategory.Plus A)
-    (hF : ∀ n : ℤ, F.rightAcyclic (K.obj.as.X n))
+    (hF : ∀ n : ℤ, (CategoryTheory.Functor.rightAcyclic F (K.obj.as.X n)))
     (hτ : ∀ n : ℤ, IsIso (τ.app (K.obj.as.X n)))
-    (hac : ∀ n : ℤ, F'.rightAcyclic (G'.obj (K.obj.as.X n)))
+    (hac : ∀ n : ℤ, (CategoryTheory.Functor.rightAcyclic F' (G'.obj (K.obj.as.X n))))
     [IsIso (G'.rightDerivedFunctorPlusUnith.app K)] :
     IsIso ((derived F F' G G' τ e).app (DerivedCategory.Plus.Qh.obj K)) :=
   isIso_derived_app_Qh_of_acyclic F F' G G' τ e K
-    (Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic F K hF) inferInstance
-    (Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic F' _ hac) hτ
+    (CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic F K hF) inferInstance
+    (CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic F' _ hac) hτ
 
 /-- **The comparison is invertible at an object computing both sides.**  If `X` is right acyclic
 for `F`, `G' X` is right acyclic for `F'` and `τ` is invertible at `X`, then
 `derived F F' G G' τ e` is invertible at `X` placed in degree zero, provided the derived functor
 of `G'` is computed degreewise (for instance, `G'` exact). -/
 theorem isIso_derived_app_single_of_rightAcyclic [IsIso G'.rightDerivedFunctorPlusUnith] (X : A)
-    (hF : F.rightAcyclic X) (hτ : IsIso (τ.app X)) (hac : F'.rightAcyclic (G'.obj X)) :
+    (hF : (CategoryTheory.Functor.rightAcyclic F X)) (hτ : IsIso (τ.app X)) (hac : (CategoryTheory.Functor.rightAcyclic F' (G'.obj X))) :
     IsIso ((derived F F' G G' τ e).app ((DerivedCategory.Plus.singleFunctor A 0).obj X)) := by
   let K := (HomotopyCategory.Plus.singleFunctor A 0).obj X
   let i : K.obj.as.X 0 ≅ X := HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 X
@@ -97,9 +97,9 @@ theorem isIso_derived_app_single_of_rightAcyclic [IsIso G'.rightDerivedFunctorPl
   have h := isIso_derived_app_Qh_of_degreewise F F' G G' τ e K
     (fun n => by
       rcases eq_or_ne n 0 with rfl | hn
-      · exact F.rightAcyclic.prop_of_iso i.symm hF
+      · exact (CategoryTheory.Functor.rightAcyclic F).prop_of_iso i.symm hF
       · have : Injective (K.obj.as.X n) := (hz n hn).injective
-        exact Functor.rightAcyclic_of_injective _ _)
+        exact CategoryTheory.Functor.rightAcyclic_of_injective _ _)
     (fun n => by
       rcases eq_or_ne n 0 with rfl | hn
       · exact (NatTrans.isIso_app_iff_of_iso τ i).2 hτ
@@ -107,12 +107,12 @@ theorem isIso_derived_app_single_of_rightAcyclic [IsIso G'.rightDerivedFunctorPl
           (Functor.map_isZero _ (hz n hn)).eq_of_src _ _⟩⟩)
     (fun n => by
       rcases eq_or_ne n 0 with rfl | hn
-      · exact F'.rightAcyclic.prop_of_iso (G'.mapIso i).symm hac
+      · exact (CategoryTheory.Functor.rightAcyclic F').prop_of_iso (G'.mapIso i).symm hac
       · have : Injective (G'.obj (K.obj.as.X n)) :=
           (Functor.map_isZero G' (hz n hn)).injective
-        exact Functor.rightAcyclic_of_injective _ _)
+        exact CategoryTheory.Functor.rightAcyclic_of_injective _ _)
   exact (NatTrans.isIso_app_iff_of_iso (derived F F' G G' τ e)
-    ((Functor.singleFunctorPlusIsoCompQh (A := A) 0).app X)).2 h
+    ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).app X)).2 h
 
 end Stacks.Cohomology.BaseChange
 

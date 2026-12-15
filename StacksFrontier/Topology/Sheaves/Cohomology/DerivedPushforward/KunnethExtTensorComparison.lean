@@ -163,12 +163,12 @@ of the two derived tensor products a ringed site carries;
 `CategoryTheory.MonoidalCategory.reseatTensorRightAdjunction` moves it along
 `Stacks.Cohomology.DerivedKunnethExt.tensorBridge`. -/
 @[sga "5 IIIB 5.2" "special case"]
-def sheafHomAdjunction (B : DerivedCategory (Mod Z.sheaf)) :
-    @CategoryTheory.MonoidalCategory.tensorRight (DerivedCategory (Mod Z.sheaf)) _
+def sheafHomAdjunction (B : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)) :
+    @CategoryTheory.MonoidalCategory.tensorRight (DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)) _
         (canonicalDerivedMonoidal Z.sheaf) B ⊣
       (AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor
           (Stacks.SheafOfModules.ringedSite Z.sheaf)).obj (op B) :=
-  reseatTensorRightAdjunction (derivedMonoidal Z.sheaf) (monoidalTensorCanonicalIso Z.sheaf)
+  CategoryTheory.MonoidalCategory.reseatTensorRightAdjunction (derivedMonoidal Z.sheaf) (monoidalTensorCanonicalIso Z.sheaf)
     (canonicalUnitIso Z.sheaf) (tensorBridge Z) B
     (AlgebraicGeometry.RingedSite.derivedTensorSheafHomAdjunction
       (Stacks.SheafOfModules.ringedSite Z.sheaf) B)
@@ -177,7 +177,7 @@ def sheafHomAdjunction (B : DerivedCategory (Mod Z.sheaf)) :
 an isomorphism of bifunctors, so this is `CategoryTheory.Iso.hom_inv_id_app` evaluated at the
 second variable.  The identity is at the derived tensor product the bijection of Stacks 08DI is
 stated over, which is the source of the comparison. -/
-private theorem tensorBridge_hom_inv_app_app (B Y : DerivedCategory (Mod Z.sheaf)) :
+private theorem tensorBridge_hom_inv_app_app (B Y : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)) :
     ((tensorBridge Z).hom.app (sheafHomObj Z B Y)).app B ≫
         ((tensorBridge Z).inv.app (sheafHomObj Z B Y)).app B =
       𝟙 (((Stacks.SheafOfModules.derivedTensorProductFunctor
@@ -186,7 +186,7 @@ private theorem tensorBridge_hom_inv_app_app (B Y : DerivedCategory (Mod Z.sheaf
 
 /-- The evaluation morphism `R𝓗om(B, Y) ⊗^𝐋_{𝒪_Z} B ⟶ Y`, in the ringed-site spelling of the
 bijection of Stacks 08DI. -/
-theorem sheafHomEval_eq (B Y : DerivedCategory (Mod Z.sheaf)) :
+theorem sheafHomEval_eq (B Y : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)) :
     sheafHomEval Z B Y =
       ((tensorBridge Z).inv.app (sheafHomObj Z B Y)).app B ≫
         AlgebraicGeometry.RingedSite.derivedCurryHomEquiv
@@ -197,20 +197,20 @@ theorem sheafHomEval_eq (B Y : DerivedCategory (Mod Z.sheaf)) :
 /-- The hom-set bijection of `Stacks.Cohomology.DerivedKunnethExt.sheafHomAdjunction` is the
 bijection of Stacks 08DI read across the comparison of the two derived tensor products, in the
 ringed-site spelling. -/
-theorem sheafHomAdjunction_homEquiv_curry (B A Y : DerivedCategory (Mod Z.sheaf))
+theorem sheafHomAdjunction_homEquiv_curry (B A Y : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf))
     (f : tensorObj Z A B ⟶ Y) :
     (sheafHomAdjunction Z B).homEquiv A Y f =
       (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv
         (Stacks.SheafOfModules.ringedSite Z.sheaf) A B Y).symm
         (((tensorBridge Z).hom.app A).app B ≫ f) := by
-  rw [sheafHomAdjunction, reseatTensorRightAdjunction_homEquiv,
+  rw [sheafHomAdjunction, CategoryTheory.MonoidalCategory.reseatTensorRightAdjunction_homEquiv,
     AlgebraicGeometry.RingedSite.derivedTensorSheafHomAdjunction,
     Adjunction.mkOfHomEquiv_homEquiv]
   simp only [Equiv.coe_fn_mk]
 
 /-- **The counit of `Stacks.Cohomology.DerivedKunnethExt.sheafHomAdjunction` is the evaluation
 morphism** `Stacks.Cohomology.DerivedKunnethExt.sheafHomEval`. -/
-theorem sheafHomAdjunction_counit_app (B Y : DerivedCategory (Mod Z.sheaf)) :
+theorem sheafHomAdjunction_counit_app (B Y : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)) :
     (sheafHomAdjunction Z B).counit.app Y = sheafHomEval Z B Y := by
   have hkey : (sheafHomAdjunction Z B).homEquiv (sheafHomObj Z B Y) Y (sheafHomEval Z B Y) =
       𝟙 (sheafHomObj Z B Y) := by
@@ -222,7 +222,7 @@ theorem sheafHomAdjunction_counit_app (B Y : DerivedCategory (Mod Z.sheaf)) :
   have h4 : ((sheafHomAdjunction Z B).homEquiv (sheafHomObj Z B Y) Y).symm
       (𝟙 (sheafHomObj Z B Y)) = sheafHomEval Z B Y := by
     rw [← hkey, Equiv.symm_apply_apply]
-  have hid : (@CategoryTheory.MonoidalCategory.tensorRight (DerivedCategory (Mod Z.sheaf)) _
+  have hid : (@CategoryTheory.MonoidalCategory.tensorRight (DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)) _
           (canonicalDerivedMonoidal Z.sheaf) B).map (𝟙 (sheafHomObj Z B Y)) ≫
         (sheafHomAdjunction Z B).counit.app Y =
       (sheafHomAdjunction Z B).counit.app Y := by
@@ -241,11 +241,11 @@ that pairing is stated for `Stacks.SheafOfModules.derivedMonoidalStructure`, and
 category of Stacks 0FPT along the same unit comparison, so
 `CategoryTheory.MonoidalCategory.reseatExactPairing` carries it across. -/
 @[instance_reducible]
-def exactPairingCanonical (K : DerivedCategory (Mod Z.sheaf))
+def exactPairingCanonical (K : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf))
     (hK : (Stacks.SheafOfModules.ringedSite Z.sheaf).IsPerfect K) :
-    @CategoryTheory.ExactPairing (DerivedCategory (Mod Z.sheaf)) _
+    @CategoryTheory.ExactPairing (DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)) _
       (canonicalDerivedMonoidal Z.sheaf) K (Stacks.SheafOfModules.derivedDual Z.sheaf K) :=
-  reseatExactPairing (derivedMonoidal Z.sheaf)
+  CategoryTheory.MonoidalCategory.reseatExactPairing (derivedMonoidal Z.sheaf)
     (Stacks.SheafOfModules.derivedTensorMonoidalIso Z.sheaf)
     (monoidalTensorCanonicalIso Z.sheaf) (canonicalUnitIso Z.sheaf) K
     (Stacks.SheafOfModules.derivedDual Z.sheaf K)
@@ -256,24 +256,24 @@ def exactPairingCanonical (K : DerivedCategory (Mod Z.sheaf))
 /-- The flip of the middle two factors `Stacks.Cohomology.DerivedKunnethExt.middleFour` is the
 interchange `CategoryTheory.MonoidalCategory.tensorμ` of the re-seated symmetric monoidal
 structure. -/
-theorem middleFour_eq_tensorMu (H G A B : DerivedCategory (Mod Z.sheaf)) :
+theorem middleFour_eq_tensorMu (H G A B : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)) :
     middleFour Z H G A B =
-      @tensorμ (DerivedCategory (Mod Z.sheaf)) _ (canonicalDerivedMonoidal Z.sheaf)
+      @tensorμ (DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)) _ (canonicalDerivedMonoidal Z.sheaf)
         (canonicalDerivedSymmetric Z.sheaf).toBraidedCategory H G A B :=
   rfl
 
 /-- The derived tensor product `Stacks.Cohomology.DerivedKunnethExt.tensorMap` of two morphisms
 is their tensor product for the re-seated monoidal structure. -/
-theorem tensorMap_eq_tensorHom {A A' B B' : DerivedCategory (Mod Z.sheaf)} (x : A ⟶ A')
+theorem tensorMap_eq_tensorHom {A A' B B' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)} (x : A ⟶ A')
     (y : B ⟶ B') :
     tensorMap Z x y =
-      @MonoidalCategoryStruct.tensorHom (DerivedCategory (Mod Z.sheaf)) _
+      @MonoidalCategoryStruct.tensorHom (DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)) _
         (canonicalDerivedMonoidal Z.sheaf).toMonoidalCategoryStruct _ _ _ _ x y :=
   rfl
 
 /-- The morphism of Stacks 0FXP, in the ringed-site spelling of the bijection of
 Stacks 08DI. -/
-theorem sheafHomTensorMap_eq_curry (A A' B B' : DerivedCategory (Mod Z.sheaf)) :
+theorem sheafHomTensorMap_eq_curry (A A' B B' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)) :
     sheafHomTensorMap Z A A' B B' =
       (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv
           (Stacks.SheafOfModules.ringedSite Z.sheaf)
@@ -291,16 +291,16 @@ Stacks 08J8.**  Both are the morphism adjoint to the interchange of the two midd
 followed by the tensor product of the two evaluations: `middleFour` *is* `tensorμ`, `tensorMap`
 *is* the monoidal tensor product of morphisms, and the counit of `sheafHomAdjunction` *is*
 `sheafHomEval`. -/
-theorem sheafHomTensorMap_eq (A A' B B' : DerivedCategory (Mod Z.sheaf)) :
+theorem sheafHomTensorMap_eq (A A' B B' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)) :
     sheafHomTensorMap Z A A' B B' =
-      @Stacks.DerivedTensorHomDiagonal.homTensorComparison (DerivedCategory (Mod Z.sheaf)) _
+      @Stacks.DerivedTensorHomDiagonal.homTensorComparison (DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)) _
         (canonicalDerivedMonoidal Z.sheaf) (canonicalDerivedSymmetric Z.sheaf) A B _ _ _
         (sheafHomAdjunction Z A) (sheafHomAdjunction Z B)
         (sheafHomAdjunction Z (tensorObj Z A B)) A' B' := by
   let := canonicalDerivedMonoidal Z.sheaf
   let := canonicalDerivedSymmetric Z.sheaf
   have hten : tensorMap Z (sheafHomEval Z A A') (sheafHomEval Z B B') =
-      @MonoidalCategoryStruct.tensorHom (DerivedCategory (Mod Z.sheaf)) _
+      @MonoidalCategoryStruct.tensorHom (DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)) _
         (canonicalDerivedMonoidal Z.sheaf).toMonoidalCategoryStruct _ _ _ _
         ((sheafHomAdjunction Z A).counit.app A') ((sheafHomAdjunction Z B).counit.app B') := by
     conv_rhs => rw [sheafHomAdjunction_counit_app Z B B']
@@ -325,13 +325,13 @@ is invertible: a perfect object is dualizable by Stacks 0FPC, and
 `Stacks.DerivedTensorHomDiagonal.isIso_homTensorComparison` inverts the comparison at dualizable
 objects.  Perfectness is in the ringed-site sense of Stacks 08G5 here; see
 `isIso_sheafHomTensorMap_of_isPerfect_space` for the ringed-space sense of Stacks 08CM. -/
-theorem isIso_sheafHomTensorMap_of_isPerfect (A A' B B' : DerivedCategory (Mod Z.sheaf))
+theorem isIso_sheafHomTensorMap_of_isPerfect (A A' B B' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf))
     (hA : (Stacks.SheafOfModules.ringedSite Z.sheaf).IsPerfect A)
     (hB : (Stacks.SheafOfModules.ringedSite Z.sheaf).IsPerfect B) :
     IsIso (sheafHomTensorMap Z A A' B B') := by
   rw [sheafHomTensorMap_eq]
   exact @Stacks.DerivedTensorHomDiagonal.isIso_homTensorComparison
-    (DerivedCategory (Mod Z.sheaf)) _ (canonicalDerivedMonoidal Z.sheaf)
+    (DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)) _ (canonicalDerivedMonoidal Z.sheaf)
     (canonicalDerivedSymmetric Z.sheaf) A B (Stacks.SheafOfModules.derivedDual Z.sheaf A)
     (Stacks.SheafOfModules.derivedDual Z.sheaf B) (exactPairingCanonical Z A hA)
     (exactPairingCanonical Z B hB) _ _ _ (sheafHomAdjunction Z A) (sheafHomAdjunction Z B)
@@ -342,7 +342,7 @@ Stacks 08CM**, the perfectness of an object of the derived category of a ringed 
 `isIso_sheafHomTensorMap_of_isPerfect` after
 `Stacks.Cohomology.PerfectComplexes.isPerfect_ringedSite_of_isPerfect`. -/
 @[sga "5 III 6.3" "more general"]
-theorem isIso_sheafHomTensorMap_of_isPerfect_space (A A' B B' : DerivedCategory (Mod Z.sheaf))
+theorem isIso_sheafHomTensorMap_of_isPerfect_space (A A' B B' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf))
     (hA : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := Z) A)
     (hB : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := Z) B) :
     IsIso (sheafHomTensorMap Z A A' B B') :=

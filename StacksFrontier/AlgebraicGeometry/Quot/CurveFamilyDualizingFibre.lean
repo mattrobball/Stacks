@@ -48,6 +48,7 @@ over any point of `S` has cohomology sheaves only in degree `-1`.
 * [Stacks Project, Tag 0BS3](https://stacks.math.columbia.edu/tag/0BS3)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedZariskiModulePullback
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
@@ -64,13 +65,14 @@ attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
   RingedSite.sliceHasSheafify RingedSite.sliceWEqualsLocallyBijective
@@ -176,7 +178,7 @@ theorem isZero_homology_smallEtaleDerivedModulePullback_of_isEtale {X Y : Algebr
   exact (Functor.map_isZero (etaleModulePullback.{u, u} B S hS a ha) hK).of_iso
     ((DerivedCategory.homologyFunctor _ i).mapIso
         ((smallEtaleDerivedModulePullbackIsoEtale B S hS a ha).app K) ≪≫
-      ((etaleModulePullback.{u, u} B S hS a ha).mapDerivedCategoryHomologyIso i).app K)
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModulePullback.{u, u} B S hS a ha) i)).app K)
 
 /-- If `a ≫ b = c` with `a` étale, vanishing of the `i`-th cohomology sheaf of the derived pullback
 along `b` implies that along `c`. -/
@@ -201,7 +203,7 @@ if the twisted inverse image `a_0(𝒪_T)` of the scheme morphism has vanishing 
 then so does the right adjoint `a(𝒪)` of `Rf_*` for the represented morphism of algebraic
 spaces. -/
 theorem isZero_homology_quasicoherentDerivedRightAdjoint_representedSpaceMap
-    (hZ : B.Contains (⊤_ Scheme.{u})) {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
     (hXqc : IsQuasiCompactSpace B S hS (yoneda.obj T'))
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ (yoneda.obj T'))
     (hYqc : IsQuasiCompactSpace B S hS (yoneda.obj T))
@@ -252,7 +254,7 @@ morphism `g : T' ⟶ T` of the big fppf site between quasi-compact and quasi-sep
 algebraic spaces is the pullback along `ε : X ⟶ X_0` of the `i`-th cohomology sheaf of the twisted
 inverse image `a_0(𝒪_T)` of the morphism of schemes. -/
 def homologyQuasicoherentDerivedRightAdjointRepresentedSpaceMapIso
-    (hZ : B.Contains (⊤_ Scheme.{u})) {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
     (hXqc : IsQuasiCompactSpace B S hS (yoneda.obj T'))
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ (yoneda.obj T'))
     (hYqc : IsQuasiCompactSpace B S hS (yoneda.obj T))
@@ -302,6 +304,7 @@ def homologyQuasicoherentDerivedRightAdjointRepresentedSpaceMapIso
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Space
 
@@ -317,16 +320,16 @@ attribute [local instance 5000] SmallEtale.instHasSheafify
 be a family of curves over a field which is Cohen–Macaulay of relative dimension one. Then every
 relative dualizing complex of `Y` over `Spec k` has cohomology sheaves only in degree `-1`. -/
 theorem CurveFamily.isZero_homology_relativeDualizingComplex_of_base_eq (Y : CurveFamily B hZ)
-    (k : Type u) [Field k] (hK : (BigFppfOver.toScheme B integerBase hZ).obj Y.base = Spec (.of k))
+    (k : Type u) [Field k] (hK : (BigFppfOver.toScheme B integerBase hZ).obj Y.base = AlgebraicGeometry.Spec (.of k))
     (hY : IsCohenMacaulayDimOneFamily B hZ Y)
     (D : RelativeDualizingComplex B.contains_terminal Y.toBase Y.proper Y.flat
       Y.finitePresentation) (i : ℤ) (hi : i ≠ -1) :
     IsZero ((@DerivedCategory.homologyFunctor _ _ _ (HasDerivedCategory.standard _) i).obj
       D.ω) := by
   obtain ⟨⟨⟨T₀, hT₀⟩, ⟨⟨⟩⟩, t⟩, total, toBase, hflat, hproper, hfp, hdim⟩ := Y
-  change T₀ = Spec (.of k) at hK
+  change T₀ = AlgebraicGeometry.Spec (.of k) at hK
   subst hK
-  let T : BigFppfOver B integerBase hZ := ⟨⟨Spec (.of k), hT₀⟩, ⟨⟨⟩⟩, t⟩
+  let T : BigFppfOver B integerBase hZ := ⟨⟨AlgebraicGeometry.Spec (.of k), hT₀⟩, ⟨⟨⟩⟩, t⟩
   have hrep : total.obj.IsRepresentable :=
     CurveFamily.isRepresentable_total_of_base_eq
       ⟨T, total, toBase, hflat, hproper, hfp, hdim⟩ rfl
@@ -342,24 +345,24 @@ theorem CurveFamily.isZero_homology_relativeDualizingComplex_of_base_eq (Y : Cur
     exact (Category.comp_id _).symm
   have sq : IsPullback e'.hom (schemeSpaceMap g₀) toBase (𝟙 _) :=
     @IsPullback.of_horiz_isIso _ _ _ _ _ _ _ _ _ _ inferInstance (IsIso.id _) ⟨hcomm⟩
-  have : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj T) :=
-    (inferInstance : IsAffine (Spec (.of k)))
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj T) :=
+    (inferInstance : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of k)))
   have hY' : IsAffineSpace B integerBase hZ (schemeSpace T).obj :=
     isAffineSpace_yoneda B integerBase hZ T inferInstance
   have hpr' : Space.IsProper B integerBase hZ (schemeSpaceMap g₀).hom :=
     (isProper_isStableUnderBaseChange B integerBase hZ).of_isPullback sq hproper
   have hfl' : Space.IsFlat B integerBase hZ (schemeSpaceMap g₀).hom :=
     (isFlat_isStableUnderBaseChange B integerBase hZ).of_isPullback sq hflat
-  have : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g₀) :=
+  have : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g₀) :=
     (isProper_yoneda_map_iff B integerBase hZ g₀).1 hpr'
-  have : Flat ((BigFppfOver.toScheme B integerBase hZ).map g₀) :=
+  have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map g₀) :=
     (AlgebraicGeometry.Stack.isFlat_yoneda_map_iff B integerBase hZ g₀).1 hfl'
   have hcmS : Space.IsCohenMacaulay B integerBase hZ (schemeSpaceMap g₀).hom := fun x =>
     (isCohenMacaulayAt_iso_iff B integerBase hZ e (Iso.refl _) (yoneda.map g₀) toBase.hom
       (by rw [hg₀]; exact (Category.comp_id _).symm) x).2 (hY.1 _)
   have hcm : IsCohenMacaulay ((BigFppfOver.toScheme B integerBase hZ).obj X₀) :=
     (isCohenMacaulay_schemeSpaceMap_iff_of_target_eq_spec B hZ g₀ k rfl fun v =>
-      inferInstanceAs (IsLocallyNoetherian (Limits.pullback
+      inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (Limits.pullback
         ((BigFppfOver.toScheme B integerBase hZ).map g₀)
         (((BigFppfOver.toScheme B integerBase hZ).obj T).fromSpecResidueField v)))).1 hcmS
   have hrdS : Space.HasRelativeDimension 1 B integerBase hZ (schemeSpaceMap g₀).hom := fun x =>
@@ -407,15 +410,15 @@ theorem CurveFamily.isZero_homology_smallEtaleDerivedModulePullback_pullbackFst
     (D : RelativeDualizingComplex B.contains_terminal X.toBase X.proper X.flat
       X.finitePresentation)
     {R : BigFppfOver B integerBase hZ} (r : R ⟶ X.base) (k : Type u) [Field k]
-    (hR : (BigFppfOver.toScheme B integerBase hZ).obj R = Spec (.of k))
-    (hP : IsAlgebraicSpace B integerBase hZ (pullback X.toBase.hom (yoneda.map r)))
+    (hR : (BigFppfOver.toScheme B integerBase hZ).obj R = AlgebraicGeometry.Spec (.of k))
+    (hP : IsAlgebraicSpace B integerBase hZ (Limits.pullback X.toBase.hom (yoneda.map r)))
     (i : ℤ) (hi : i ≠ -1) :
     IsZero ((@DerivedCategory.homologyFunctor _ _ _ (HasDerivedCategory.standard _) i).obj
       ((smallEtaleDerivedModulePullback B integerBase hZ
         (ObjectProperty.homMk (pullback.fst X.toBase.hom (yoneda.map r)) :
           (⟨_, hP⟩ : AlgebraicSpaces B integerBase hZ) ⟶ X.total)).obj D.ω)) := by
   obtain ⟨Y, hYR, φ, hφ⟩ :=
-    Functor.IsFiberedInGroupoids.exists_lift_eqToHom (curvesFiberedCategory B hZ).property X r
+    CategoryTheory.Functor.IsFiberedInGroupoids.exists_lift_eqToHom (curvesFiberedCategory B hZ).property X r
   change Y.base = R at hYR
   subst hYR
   have hr : r = φ.baseMap := by
@@ -457,3 +460,4 @@ theorem CurveFamily.isZero_homology_smallEtaleDerivedModulePullback_residueFibre
 end AlgebraicGeometry
 
 end
+end Stacks

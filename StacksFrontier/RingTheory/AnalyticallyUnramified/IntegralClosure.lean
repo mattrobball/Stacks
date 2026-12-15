@@ -39,9 +39,10 @@ type over `A`. Then the integral closure of `B` in `L` is a finite `B`-module.
 * [Stacks Project, Tag 0BG8](https://stacks.math.columbia.edu/tag/0BG8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -139,3 +140,4 @@ theorem finite_integralClosure_of_finite_family
     fun _ _ h ↦ Subtype.ext <| hφ <| funext fun i ↦ congrArg Subtype.val (congrFun h i)
 
 end
+end Stacks

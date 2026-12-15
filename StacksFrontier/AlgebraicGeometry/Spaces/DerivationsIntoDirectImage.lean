@@ -53,15 +53,17 @@ to run it in both directions.
   `a^* ⊣ a_*` on sheaves of modules.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : AlgebraicSpaces B S hS}
 
 /-- Postcomposition with the universal `Y`-derivation is a bijection from the morphisms
@@ -115,3 +117,4 @@ theorem derivationDirectImageEquiv_apply (a : X ⟶ Y) (b : Y ⟶ Z)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

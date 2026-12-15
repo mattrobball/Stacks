@@ -44,6 +44,7 @@ differential forms `Ω^q_{Y/S}` of `Y ⟶ S`:
 * [Stacks Project, Tag 07J4](https://stacks.math.columbia.edu/tag/07J4)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -56,7 +57,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory AlgebraicGeometry Opposite AlgebraicGeometry.Scheme.Hom
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory _root_.AlgebraicGeometry Opposite _root_.AlgebraicGeometry.Scheme.Hom
 
 universe u
 
@@ -76,7 +77,7 @@ theorem isIso_toDpDifferentials :
     T.cartesian
 
 /-- `Ω_{Y/S} ≅ Ω_{Y/S,δ}`. -/
-def relativeDifferentialsIsoDp : relativeDifferentials T.toBase ≅
+def relativeDifferentialsIsoDp : AlgebraicGeometry.Scheme.Hom.relativeDifferentials T.toBase ≅
     dpDifferentialsSheaf T.crystallineThickening.obj.thickening.target S.S.scheme
       T.crystallineThickening.obj.toBase.hom :=
   @asIso _ _ _ _ (toDpDifferentials T.crystallineThickening.obj.thickening.target S.S.scheme
@@ -94,7 +95,7 @@ def sectionRingIso (W : T.Y.Opens) :
 `Ω_{Y/S} ≅ Ω_{Y/S,δ}`. -/
 def formsCompOneRel (W : T.Y.Opens) :
     (crysDifferentials S).obj (op (T.crystallineThickening.restrictOpen W)) →+
-      (relativeDifferentials T.toBase).val.obj (op W) :=
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials T.toBase).val.obj (op W) :=
   ((T.relativeDifferentialsIsoDp.inv.val.app (op W)).hom.toAddMonoidHom).comp
     ((restrictedToSheaf T.crystallineThickening.obj).app (op W)).hom.toAddMonoidHom
 
@@ -117,7 +118,7 @@ theorem formsCompOneRel_smul (W : T.Y.Opens) (r : crysFormRing S
 /-- `formsCompOneRel` as a semilinear map over `sectionRingIso`. -/
 def formsCompOneRelₛₗ (W : T.Y.Opens) :
     (crysDifferentials S).obj (op (T.crystallineThickening.restrictOpen W)) →ₛₗ[
-      (T.sectionRingIso W).toRingHom] (relativeDifferentials T.toBase).val.obj (op W) where
+      (T.sectionRingIso W).toRingHom] (AlgebraicGeometry.Scheme.Hom.relativeDifferentials T.toBase).val.obj (op W) where
   toFun := T.formsCompOneRel W
   map_add' := (T.formsCompOneRel W).map_add
   map_smul' := T.formsCompOneRel_smul W
@@ -125,9 +126,9 @@ def formsCompOneRelₛₗ (W : T.Y.Opens) :
 
 /-- The wedge comparison `⋀^q_{Γ(Y, W)} Ω_{Y/S}(W) ⟶ Ω^q_{Y/S}(W)`. -/
 abbrev formsExtCmp (q : ℕ) (W : T.Y.Opens) :=
-  (deRhamAlgebras T.toBase).exterior.toPresheafGradedAlgebra.extCmpSections
-      (deRhamAlgebras T.toBase).exteriorGenerator.val
-      (fun Y x => (deRhamAlgebras T.toBase).squareZero_exteriorGenerator Y x) q (op W)
+  (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras T.toBase).exterior.toPresheafGradedAlgebra.extCmpSections
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras T.toBase).exteriorGenerator.val
+      (fun Y x => (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras T.toBase).squareZero_exteriorGenerator Y x) q (op W)
 
 /-- The exterior power of `formsCompOneRelₛₗ`. -/
 abbrev formsPowMap (q : ℕ) (W : T.Y.Opens) :=
@@ -138,7 +139,7 @@ abbrev formsPowMap (q : ℕ) (W : T.Y.Opens) :=
 `Ω^•_{Y/S}`. -/
 def formsCompRel (q : ℕ) (W : T.Y.Opens) :
     (crysDifferentialForms S q).obj (op (T.crystallineThickening.restrictOpen W)) →+
-      (relativeDifferentialForms T.toBase (q : ℤ)).val.obj (op W) :=
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms T.toBase (q : ℤ)).val.obj (op W) :=
   (T.formsExtCmp q W).toAddMonoidHom.comp ((T.formsPowMap q W).toAddMonoidHom.comp
       (crysFormSections S q (T.crystallineThickening.restrictOpen W)).toLinearMap.toAddMonoidHom)
 
@@ -178,7 +179,7 @@ theorem formsCompOneRel_naturality {W W' : T.Y.Opens} (j : W' ⟶ W)
     (x : (crysDifferentials S).obj (op (T.crystallineThickening.restrictOpen W))) :
     T.formsCompOneRel W' ((crysDifferentials S).map
         ((CrystallineThickening.restrictOpenFunctor T.crystallineThickening).map j).op x) =
-      (relativeDifferentials T.toBase).val.map j.op (T.formsCompOneRel W x) :=
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials T.toBase).val.map j.op (T.formsCompOneRel W x) :=
   (congrArg (T.relativeDifferentialsIsoDp.inv.val.app (op W')).hom
     (PresheafOfModules.naturality_apply (restrictedToSheaf T.crystallineThickening.obj) j.op
         x)).trans
@@ -199,7 +200,7 @@ theorem formsCompRel_naturality (q : ℕ) {W W' : T.Y.Opens} (j : W' ⟶ W)
     (ω : (crysDifferentialForms S q).obj (op (T.crystallineThickening.restrictOpen W))) :
     T.formsCompRel q W' ((crysDifferentialForms S q).map
         ((CrystallineThickening.restrictOpenFunctor T.crystallineThickening).map j).op ω) =
-      (relativeDifferentialForms T.toBase (q : ℤ)).val.map j.op (T.formsCompRel q W ω) := by
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms T.toBase (q : ℤ)).val.map j.op (T.formsCompRel q W ω) := by
   let k := (CrystallineThickening.restrictOpenFunctor T.crystallineThickening).map j
   let z := crysFormSections S q (T.crystallineThickening.restrictOpen W) ω
   let resc : (crysDifferentials S).obj (op (T.crystallineThickening.restrictOpen W)) →ₛₗ[
@@ -214,7 +215,7 @@ theorem formsCompRel_naturality (q : ℕ) {W W' : T.Y.Opens} (j : W' ⟶ W)
       ↑(T.Y.ringCatSheaf.obj.obj (op W')) :=
     (T.sectionRingIso W').toRingHom.comp (T.crysRingRestrict j)
   let v : (crysDifferentials S).obj (op (T.crystallineThickening.restrictOpen W)) →ₛₗ[χ]
-      (relativeDifferentials T.toBase).val.obj (op W') :=
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials T.toBase).val.obj (op W') :=
     { toFun := fun m ↦ T.formsCompOneRel W' ((crysDifferentials S).map k.op m)
       map_add' := fun m m' ↦ (congrArg (T.formsCompOneRel W')
         (resc.map_add m m')).trans (map_add _ _ _)
@@ -226,12 +227,12 @@ theorem formsCompRel_naturality (q : ℕ) {W W' : T.Y.Opens} (j : W' ⟶ W)
     resc (T.formsCompOneRelₛₗ W') v (fun _ ↦ rfl)
     (fun _ ↦ rfl) z).symm).trans ?_
   refine (congrArg (T.formsExtCmp q W') (ExteriorAlgebra.powMapₛₗ_eq_comp q
-    (T.formsCompOneRelₛₗ W) ((relativeDifferentials T.toBase).val.restrictₛₗ j.op) v
+    (T.formsCompOneRelₛₗ W) ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials T.toBase).val.restrictₛₗ j.op) v
     (fun r ↦ T.sectionRingIso_naturality j r) (fun m ↦ T.formsCompOneRel_naturality j m) z)).trans
         ?_
-  exact ((deRhamAlgebras T.toBase).exterior.toPresheafGradedAlgebra.extCmpSections_naturality
-    (deRhamAlgebras T.toBase).exteriorGenerator.val
-    (fun Y x => (deRhamAlgebras T.toBase).squareZero_exteriorGenerator Y x) q j.op
+  exact ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras T.toBase).exterior.toPresheafGradedAlgebra.extCmpSections_naturality
+    (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras T.toBase).exteriorGenerator.val
+    (fun Y x => (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras T.toBase).squareZero_exteriorGenerator Y x) q j.op
     (T.formsPowMap q W z)).symm
 
 /-- Over an affine open lying over an affine open of the base, `formsCompOneRel` is bijective:
@@ -253,23 +254,23 @@ theorem bijective_formsCompOneRel {W : T.Y.Opens}
 product of the generators. -/
 theorem formsExtCmp_eq_affineOpenExteriorPowerΓIso_inv (q : ℕ) {W : T.Y.Opens}
     (hW : IsAffineOpen W)
-    (z : ⋀[↑(T.Y.ringCatSheaf.obj.obj (op W))]^q ((relativeDifferentials T.toBase).val.obj (op W)))
+    (z : ⋀[↑(T.Y.ringCatSheaf.obj.obj (op W))]^q ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials T.toBase).val.obj (op W)))
         :
     T.formsExtCmp q W z = (Stacks.AffineExteriorPower.affineOpenExteriorPowerΓIso
-      (relativeDifferentials T.toBase) hW
-      (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra (relativeDifferentials T.toBase)) q).inv.hom
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials T.toBase) hW
+      (AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra (AlgebraicGeometry.Scheme.Hom.relativeDifferentials T.toBase)) q).inv.hom
         z := by
   have key := ExteriorAlgebra.powExtₛₗ (φ := RingHom.id _) (f := T.formsExtCmp q W)
     (g := (Stacks.AffineExteriorPower.affineOpenExteriorPowerΓIso
-      (relativeDifferentials T.toBase) hW
-      (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra (relativeDifferentials T.toBase))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials T.toBase) hW
+      (AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra (AlgebraicGeometry.Scheme.Hom.relativeDifferentials T.toBase))
           q).inv.hom)
-    (fun s ↦ ((deRhamAlgebras T.toBase).exterior.toPresheafGradedAlgebra.extCmpSections_ιMulti
-      (deRhamAlgebras T.toBase).exteriorGenerator.val
-      (fun Y x => (deRhamAlgebras T.toBase).squareZero_exteriorGenerator Y x) q (op W) s).trans
+    (fun s ↦ ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras T.toBase).exterior.toPresheafGradedAlgebra.extCmpSections_ιMulti
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras T.toBase).exteriorGenerator.val
+      (fun Y x => (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras T.toBase).squareZero_exteriorGenerator Y x) q (op W) s).trans
       (Stacks.AffineExteriorPower.affineOpenExteriorPowerΓIso_inv_ιMulti
-        (relativeDifferentials T.toBase) hW
-        (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra (relativeDifferentials T.toBase))
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials T.toBase) hW
+        (AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra (AlgebraicGeometry.Scheme.Hom.relativeDifferentials T.toBase))
         q s).symm)
   exact LinearMap.congr_fun key z
 
@@ -289,7 +290,7 @@ theorem bijective_formsCompRel (q : ℕ) {W : T.Y.Opens}
 /-- **The comparison of [Stacks, Tag 07IZ] with the relative differential forms of `Y/S`**, in
 degree `q`. -/
 def formsComparison (q : ℕ) :
-    FormsComparison T.crystallineThickening q (relativeDifferentialForms T.toBase (q : ℤ)) where
+    FormsComparison T.crystallineThickening q (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms T.toBase (q : ℤ)) where
   toFun := T.formsCompRel q
   map_smul := T.formsCompRel_smul q
   naturality := fun j ω ↦ T.formsCompRel_naturality q j ω
@@ -304,8 +305,8 @@ derivation. -/
 theorem formsCompOneRel_crysD (W : T.Y.Opens)
     (b : crysFormRing S (T.crystallineThickening.restrictOpen W)) :
     T.formsCompOneRel W (crysD S (T.crystallineThickening.restrictOpen W) b) =
-      (universalRelativeDerivation T.toBase).d (X := op W) (T.sectionRingIso W b) := by
-  have e : b = (_root_.Crystalline.openTopRes W).hom (T.sectionRingIso W b) :=
+      (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation T.toBase).d (X := op W) (T.sectionRingIso W b) := by
+  have e : b = (openTopRes W).hom (T.sectionRingIso W b) :=
     ((openTopResEquiv T.crystallineThickening W).apply_symm_apply b).symm
   have h1 : (restrictedToSheaf T.crystallineThickening.obj).app (op W)
       (crysD S (T.crystallineThickening.restrictOpen W) b) =
@@ -325,14 +326,14 @@ theorem formsCompRel_ιMulti (q : ℕ) (W : T.Y.Opens)
     (α : Fin q → (crysDifferentials S).obj (op (T.crystallineThickening.restrictOpen W))) :
     T.formsCompRel q W ((crysFormSections S q (T.crystallineThickening.restrictOpen W)).symm
         (exteriorPower.ιMulti _ q α)) =
-      (deRhamAlgebras T.toBase).exterior.toPresheafGradedAlgebra.homogeneousProd (op W) q
-        fun i ↦ (deRhamAlgebras T.toBase).exteriorGenerator.val.app (op W)
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras T.toBase).exterior.toPresheafGradedAlgebra.homogeneousProd (op W) q
+        fun i ↦ (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras T.toBase).exteriorGenerator.val.app (op W)
           (T.formsCompOneRel W (α i)) := by
   rw [formsCompRel_apply, LinearEquiv.apply_symm_apply]
   refine (congrArg (T.formsExtCmp q W) (ExteriorAlgebra.powMapₛₗ_ιMulti q _ _ α)).trans ?_
-  exact (deRhamAlgebras T.toBase).exterior.toPresheafGradedAlgebra.extCmpSections_ιMulti
-      (deRhamAlgebras T.toBase).exteriorGenerator.val
-      (fun Y x => (deRhamAlgebras T.toBase).squareZero_exteriorGenerator Y x) q (op W) _
+  exact (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras T.toBase).exterior.toPresheafGradedAlgebra.extCmpSections_ιMulti
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras T.toBase).exteriorGenerator.val
+      (fun Y x => (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras T.toBase).squareZero_exteriorGenerator Y x) q (op W) _
 
 /-- `formsCompRel` on a wedge `α ∧ β₁ ∧ ⋯ ∧ β_q` is the relative exterior product. -/
 theorem formsCompRel_leftWedge_ιMulti (q : ℕ) (W : T.Y.Opens)
@@ -341,13 +342,13 @@ theorem formsCompRel_leftWedge_ιMulti (q : ℕ) (W : T.Y.Opens)
     T.formsCompRel (q + 1) W ((crysFormSections S (q + 1) (T.crystallineThickening.restrictOpen
         W)).symm
         (Crystalline.leftWedge q α (exteriorPower.ιMulti _ q β))) =
-      relativeExteriorProduct T.toBase q (op W) (T.formsCompOneRel W α)
+      AlgebraicGeometry.Scheme.Hom.relativeExteriorProduct T.toBase q (op W) (T.formsCompOneRel W α)
         (T.formsCompRel q W ((crysFormSections S q (T.crystallineThickening.restrictOpen W)).symm
           (exteriorPower.ιMulti _ q β))) := by
   rw [Crystalline.leftWedge_ιMulti, formsCompRel_ιMulti, formsCompRel_ιMulti]
   refine eq_of_heq ((heq_of_eq (Stacks.GradedAlgebra.homogeneousProd_succ _ (op W) q
     (by push_cast; ring) _)).trans ((Stacks.heq_degCast _ _).trans ?_))
-  exact (transportDifferentialForm_heq T.toBase _ (op W) _).symm
+  exact (AlgebraicGeometry.Scheme.Hom.transportDifferentialForm_heq T.toBase _ (op W) _).symm
 
 /-- **`formsCompRel` carries the crystalline wedge `α ∧ ω` to the relative exterior product.** -/
 theorem formsCompRel_leftWedge (q : ℕ) (W : T.Y.Opens)
@@ -357,7 +358,7 @@ theorem formsCompRel_leftWedge (q : ℕ) (W : T.Y.Opens)
     T.formsCompRel (q + 1) W ((crysFormSections S (q + 1) (T.crystallineThickening.restrictOpen
         W)).symm
         (Crystalline.leftWedge q α ω)) =
-      relativeExteriorProduct T.toBase q (op W) (T.formsCompOneRel W α)
+      AlgebraicGeometry.Scheme.Hom.relativeExteriorProduct T.toBase q (op W) (T.formsCompOneRel W α)
         (T.formsCompRel q W ((crysFormSections S q (T.crystallineThickening.restrictOpen W)).symm
           ω)) := by
   have hmem : ω ∈ Submodule.span (crysFormRing S (T.crystallineThickening.restrictOpen W))
@@ -370,22 +371,22 @@ theorem formsCompRel_leftWedge (q : ℕ) (W : T.Y.Opens)
     exact T.formsCompRel_leftWedge_ιMulti q W α β
   | zero =>
     rw [map_zero, map_zero, map_zero, map_zero, map_zero]
-    exact (relativeExteriorProduct_zero_right T.toBase q (op W) _).symm
+    exact (AlgebraicGeometry.Scheme.Hom.relativeExteriorProduct_zero_right T.toBase q (op W) _).symm
   | add x y _ _ hx hy =>
     rw [map_add, map_add, map_add, hx, hy, map_add, map_add]
-    exact (relativeExteriorProduct_add_right T.toBase q (op W) _ _ _).symm
+    exact (AlgebraicGeometry.Scheme.Hom.relativeExteriorProduct_add_right T.toBase q (op W) _ _ _).symm
   | smul c x _ hx =>
     rw [map_smul, map_smul, T.formsCompRel_smul, hx, map_smul, T.formsCompRel_smul]
-    exact (relativeExteriorProduct_smul_right T.toBase q (op W) _ _ _).symm
+    exact (AlgebraicGeometry.Scheme.Hom.relativeExteriorProduct_smul_right T.toBase q (op W) _ _ _).symm
 
 /-- `formsCompRel` on a wedge of crystalline differentials of functions. -/
 theorem formsCompRel_ιMulti_crysD (q : ℕ) (W : T.Y.Opens)
     (b : Fin q → crysFormRing S (T.crystallineThickening.restrictOpen W)) :
     T.formsCompRel q W ((crysFormSections S q (T.crystallineThickening.restrictOpen W)).symm
         (exteriorPower.ιMulti _ q fun j ↦ crysD S (T.crystallineThickening.restrictOpen W) (b j))) =
-      (deRhamAlgebras T.toBase).exterior.toPresheafGradedAlgebra.homogeneousProd (op W) q
-          fun i ↦ (deRhamAlgebras T.toBase).exteriorGenerator.val.app (op W)
-            ((universalRelativeDerivation T.toBase).d (X := op W) (T.sectionRingIso W (b i))) := by
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras T.toBase).exterior.toPresheafGradedAlgebra.homogeneousProd (op W) q
+          fun i ↦ (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras T.toBase).exteriorGenerator.val.app (op W)
+            ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation T.toBase).d (X := op W) (T.sectionRingIso W (b i))) := by
   rw [formsCompRel_ιMulti]
   congr 1
   funext i
@@ -397,11 +398,11 @@ theorem formsCompRel_crysGen (q : ℕ) (W : T.Y.Opens)
     T.formsCompRel q W ((crysFormSections S q (T.crystallineThickening.restrictOpen W)).symm
         (b 0 • exteriorPower.ιMulti _ q
           fun j ↦ crysD S (T.crystallineThickening.restrictOpen W) (b j.succ))) =
-      T.sectionRingIso W (b 0) • (show (relativeDifferentialForms T.toBase (q : ℤ)).val.obj (op W)
+      T.sectionRingIso W (b 0) • (show (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms T.toBase (q : ℤ)).val.obj (op W)
           from
-        (deRhamAlgebras T.toBase).exterior.toPresheafGradedAlgebra.homogeneousProd (op W) q
-          fun i ↦ (deRhamAlgebras T.toBase).exteriorGenerator.val.app (op W)
-            ((universalRelativeDerivation T.toBase).d (X := op W) (T.sectionRingIso W (b i.succ))))
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras T.toBase).exterior.toPresheafGradedAlgebra.homogeneousProd (op W) q
+          fun i ↦ (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras T.toBase).exteriorGenerator.val.app (op W)
+            ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation T.toBase).d (X := op W) (T.sectionRingIso W (b i.succ))))
                 := by
   rw [map_smul, T.formsCompRel_smul, formsCompRel_ιMulti_crysD]
 
@@ -414,22 +415,22 @@ theorem formsCompRel_deRham_crysGen (q : ℕ) (W : T.Y.Opens)
         (crysDeRhamDifferential S q (T.crystallineThickening.restrictOpen W)
           (b 0 • exteriorPower.ιMulti _ q
             fun j ↦ crysD S (T.crystallineThickening.restrictOpen W) (b j.succ)))) =
-      relativeDeRhamDifferentialSection T.toBase q (op W)
+      AlgebraicGeometry.Scheme.Hom.relativeDeRhamDifferentialSection T.toBase q (op W)
         (T.formsCompRel q W ((crysFormSections S q (T.crystallineThickening.restrictOpen W)).symm
           (b 0 • exteriorPower.ιMulti _ q
             fun j ↦ crysD S (T.crystallineThickening.restrictOpen W) (b j.succ)))) := by
   rw [crysDeRhamDifferential_generator, formsCompRel_ιMulti_crysD, formsCompRel_crysGen]
-  have hd : relativeDeRhamDifferentialSection T.toBase q (op W) =
+  have hd : AlgebraicGeometry.Scheme.Hom.relativeDeRhamDifferentialSection T.toBase q (op W) =
       fun ω ↦ ((AlgebraicGeometry.SheafOfModules.deRhamDifferential
-        (deRhamAlgebras T.toBase)).differential q).val.app (op W) ω := by
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras T.toBase)).differential q).val.app (op W) ω := by
     funext ω
-    exact congrArg (fun φ ↦ φ.val.app (op W) ω) (deRhamComplex_d T.toBase q)
+    exact congrArg (fun φ ↦ φ.val.app (op W) ω) (AlgebraicGeometry.Scheme.Hom.deRhamComplex_d T.toBase q)
   rw [hd]
   have hwedge := AlgebraicGeometry.SheafOfModules.isExactWedge_homogeneousProdLeft
-    (deRhamAlgebras T.toBase) (op W) q (fun i ↦ T.sectionRingIso W (b i.succ))
+    (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras T.toBase) (op W) q (fun i ↦ T.sectionRingIso W (b i.succ))
   rw [Stacks.GradedAlgebra.homogeneousProdLeft_eq_homogeneousProd] at hwedge
   refine eq_of_heq (HEq.trans ?_ ((AlgebraicGeometry.SheafOfModules.deRhamDifferential
-    (deRhamAlgebras T.toBase)).generator q (op W) (T.sectionRingIso W (b 0)) _ hwedge).symm)
+    (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras T.toBase)).generator q (op W) (T.sectionRingIso W (b 0)) _ hwedge).symm)
   refine (heq_of_eq (Stacks.GradedAlgebra.homogeneousProd_succ _ (op W) q
     (by push_cast; ring) _)).trans ((Stacks.heq_degCast _ _).trans ?_)
   exact HEq.rfl
@@ -442,7 +443,7 @@ theorem formsCompRel_deRham (q : ℕ) (W : T.Y.Opens)
     T.formsCompRel (q + 1) W ((crysFormSections S (q + 1) (T.crystallineThickening.restrictOpen
         W)).symm
         (crysDeRhamDifferential S q (T.crystallineThickening.restrictOpen W) ω)) =
-      relativeDeRhamDifferentialSection T.toBase q (op W)
+      AlgebraicGeometry.Scheme.Hom.relativeDeRhamDifferentialSection T.toBase q (op W)
         (T.formsCompRel q W ((crysFormSections S q (T.crystallineThickening.restrictOpen W)).symm
           ω)) := by
   have : IsScalarTower ℤ (crysFormRing S (T.crystallineThickening.restrictOpen W))
@@ -463,8 +464,11 @@ theorem formsCompRel_deRham (q : ℕ) (W : T.Y.Opens)
   | mem x hx =>
     obtain ⟨b, rfl⟩ := hx
     exact T.formsCompRel_deRham_crysGen q W b
-  | zero => simp only [map_zero, relativeDeRhamDifferentialSection_zero]
-  | add x y _ _ hx hy => simp only [map_add, hx, hy, relativeDeRhamDifferentialSection_add]
-  | smul c x _ hx => simp only [map_zsmul, hx, relativeDeRhamDifferentialSection_zsmul]
+  | zero => simp only [map_zero, AlgebraicGeometry.Scheme.Hom.relativeDeRhamDifferentialSection_zero]
+  | add x y _ _ hx hy => simp only [map_add, hx, hy, AlgebraicGeometry.Scheme.Hom.relativeDeRhamDifferentialSection_add]
+  | smul c x _ hx => simp only [map_zsmul, hx, AlgebraicGeometry.Scheme.Hom.relativeDeRhamDifferentialSection_zsmul]
 
 end Crystalline.GlobalCrystallineSituation.SmallSite.Situation07MW
+end
+end
+end Stacks

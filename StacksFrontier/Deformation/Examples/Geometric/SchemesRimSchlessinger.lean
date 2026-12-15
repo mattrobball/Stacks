@@ -72,9 +72,10 @@ spectrum of the fibre product is clause (2) of Tag 07RX, through the situation o
 * [Stacks Project, Tag 0ET0](https://stacks.math.columbia.edu/tag/0ET0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -261,3 +262,4 @@ structure IsFlatGluing : Prop where
 end Deformation.Examples
 
 end
+end Stacks

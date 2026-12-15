@@ -72,18 +72,20 @@ reason the form of Stacks 0EQA here quantifies `φ` existentially.
 * [Stacks Project, Tag 02M1](https://stacks.math.columbia.edu/tag/02M1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hintX : IsIntegralSpace B S hS X) (hintY : IsIntegralSpace B S hS Y) (f : X ⟶ Y)
@@ -187,7 +189,7 @@ theorem dominantPullback_toRationalMap
   have hmXf := factorsThroughDenseOpens_comp_of_genericPoint_eq B S hS hX hY hintX hintY f hgen
     hmX
   have hts : (BigFppfOver.toScheme B S hS).map gsq =
-      Spec.map (CommRingCat.ofHom
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (residueFieldHom B S hS X Y hY hintX.2.1 hintY.2.1 f
           (genericPoint B S hS hX hintX))) := hspec
   have key : evalSiteRingHom B S hS hY hmXf (q.toRationalMap B S hS) =
@@ -199,7 +201,7 @@ theorem dominantPullback_toRationalMap
   refine (rationalFunctionsRingEquiv B S hS hX hintX).injective ?_
   have hLHS : rationalFunctionsRingEquiv B S hS hX hintX
         ((PartialMap.dominantPullback B S hS hX hY hintX hintY f hgen q).toRationalMap B S hS) =
-      (Scheme.ΓSpecIso (CommRingCat.of
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of
           (residueField B S hS X hintX.2.1 (genericPoint B S hS hX hintX)))).hom
         (evalSitePartial B S hS hX hmX
           (PartialMap.dominantPullback B S hS hX hY hintX hintY f hgen q)) := rfl
@@ -263,7 +265,7 @@ theorem chartFractionMap_algebraMap (j : U ⟶ V)
         (chartGlobalSectionsRestrict B S hS j a) :=
   IsLocalization.map_eq hj a
 
-variable [IsAffine U.left.obj] [IsAffine V.left.obj]
+variable [AlgebraicGeometry.IsAffine U.left.obj] [AlgebraicGeometry.IsAffine V.left.obj]
 
 /-- The square formed by restriction along `j` on total rings of fractions, restriction along
 `j` on schemes, and the two canonical morphisms from the spectra of the total rings of fractions
@@ -271,13 +273,13 @@ commutes. -/
 private theorem specMap_chartFractionMap_comp (j : U ⟶ V)
     (hj : (Γ(V.left.obj, ⊤))⁰ ≤
         ((Γ(U.left.obj, ⊤))⁰).comap (chartGlobalSectionsRestrict B S hS j)) :
-    Spec.map (CommRingCat.ofHom (chartFractionMap B S hS j hj)) ≫
-        V.left.obj.fromSpecTotalFractionRing =
-      U.left.obj.fromSpecTotalFractionRing ≫ (BigFppfOver.toScheme B S hS).map j := by
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (chartFractionMap B S hS j hj)) ≫
+        (AlgebraicGeometry.Scheme.fromSpecTotalFractionRing V.left.obj) =
+      (AlgebraicGeometry.Scheme.fromSpecTotalFractionRing U.left.obj) ≫ (BigFppfOver.toScheme B S hS).map j := by
   rw [Scheme.specMap_comp_fromSpecTotalFractionRing (T := V.left.obj) (T' := U.left.obj)
     ((BigFppfOver.toScheme B S hS).map j) (chartFractionMap B S hS j hj)
     (RingHom.id (FractionRing Γ(U.left.obj, ⊤))) (chartFractionMap_algebraMap B S hS j hj),
-    CommRingCat.ofHom_id, Spec.map_id, Category.id_comp]
+    CommRingCat.ofHom_id, AlgebraicGeometry.Spec.map_id, Category.id_comp]
 
 /-- The spectrum of the total ring of fractions of `Γ(U, 𝒪_U)`, mapped to that of
 `Γ(V, 𝒪_V)` by restriction along `j`. -/
@@ -285,15 +287,15 @@ def totalFractionObjectMapOfHom (j : U ⟶ V)
     (hj : (Γ(V.left.obj, ⊤))⁰ ≤
         ((Γ(U.left.obj, ⊤))⁰).comap (chartGlobalSectionsRestrict B S hS j)) :
     totalFractionObject B S hS U ⟶ totalFractionObject B S hS V :=
-  Over.homMk (⟨Spec.map (CommRingCat.ofHom (chartFractionMap B S hS j hj))⟩ :
+  Over.homMk (⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom (chartFractionMap B S hS j hj))⟩ :
       B.obj (contains_specTotalFractionRing B S hS U) ⟶ (totalFractionObject B S hS V).left)
     (by
       apply ObjectProperty.hom_ext
       have hw : (BigFppfOver.toScheme B S hS).map j ≫ V.hom.hom = U.hom.hom :=
         congrArg (fun k : U.left ⟶ B.obj hS ↦ k.hom) (Over.w j)
-      change Spec.map (CommRingCat.ofHom (chartFractionMap B S hS j hj)) ≫
-          (V.left.obj.fromSpecTotalFractionRing ≫ V.hom.hom) =
-        U.left.obj.fromSpecTotalFractionRing ≫ U.hom.hom
+      change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (chartFractionMap B S hS j hj)) ≫
+          ((AlgebraicGeometry.Scheme.fromSpecTotalFractionRing V.left.obj) ≫ V.hom.hom) =
+        (AlgebraicGeometry.Scheme.fromSpecTotalFractionRing U.left.obj) ≫ U.hom.hom
       rw [← hw, ← Category.assoc, specMap_chartFractionMap_comp B S hS j hj, Category.assoc])
 
 /-- The square of the restriction along `j` and the two canonical morphisms from the spectra
@@ -305,8 +307,8 @@ theorem totalFractionObjectMapOfHom_comp (j : U ⟶ V)
       totalFractionObjectMap B S hS U ≫ j :=
   Over.OverMorphism.ext (ObjectProperty.hom_ext _ (specMap_chartFractionMap_comp B S hS j hj))
 
-variable [IsReduced U.left.obj] [IsLocallyNoetherian U.left.obj] [IsReduced V.left.obj]
-    [IsLocallyNoetherian V.left.obj]
+variable [AlgebraicGeometry.IsReduced U.left.obj] [AlgebraicGeometry.IsLocallyNoetherian U.left.obj] [AlgebraicGeometry.IsReduced V.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian V.left.obj]
 
 include hX hintX hintY hgen in
 /-- The chart reading of the pullback of a rational function. Let `cU : U → X` and
@@ -348,8 +350,8 @@ end Charts
 section Embedding
 
 variable (hdecX : IsDecentSpace B S hS X) (hdecY : IsDecentSpace B S hS Y)
-    (hNX : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
-    (hNY : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hNX : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
+    (hNY : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (ZX : PrimeDivisor B S hS X) (ZY : PrimeDivisor B S hS Y)
 
 /-- The map on total rings of fractions induced by a homomorphism of henselian local rings
@@ -360,7 +362,7 @@ theorem neighborhoodTotalFractionRingToGeneric_chartFractionMap
     [IsLocalRing ↥(ZY.genericHenselianLocalRing B S hS hY hdecY)]
     (U : ElementaryEtaleNeighborhood B S hS X hX (ZX.genericPoint B S hS X))
     (V : ElementaryEtaleNeighborhood B S hS Y hY (ZY.genericPoint B S hS Y))
-    [IsAffine U.scheme.left.obj] [IsAffine V.scheme.left.obj]
+    [AlgebraicGeometry.IsAffine U.scheme.left.obj] [AlgebraicGeometry.IsAffine V.scheme.left.obj]
     (j : U.scheme ⟶ V.scheme)
     (hj : (Γ(V.scheme.left.obj, ⊤))⁰ ≤
       ((Γ(U.scheme.left.obj, ⊤))⁰).comap (chartGlobalSectionsRestrict B S hS j))
@@ -399,7 +401,7 @@ is the image under `Q(φ)` of the embedding of `g`. -/
 theorem toGenericTotalFractionRing_rationalFunctionMap_of_chartSquare
     (U : ElementaryEtaleNeighborhood B S hS X hX (ZX.genericPoint B S hS X))
     (V : ElementaryEtaleNeighborhood B S hS Y hY (ZY.genericPoint B S hS Y))
-    [IsAffine U.scheme.left.obj] [IsAffine V.scheme.left.obj]
+    [AlgebraicGeometry.IsAffine U.scheme.left.obj] [AlgebraicGeometry.IsAffine V.scheme.left.obj]
     (j : U.scheme ⟶ V.scheme) (hsq : yoneda.map j ≫ V.toSpace = U.toSpace ≫ f)
     (hj : (Γ(V.scheme.left.obj, ⊤))⁰ ≤
       ((Γ(U.scheme.left.obj, ⊤))⁰).comap (chartGlobalSectionsRestrict B S hS j))
@@ -434,14 +436,14 @@ theorem toGenericTotalFractionRing_rationalFunctionMap_of_chartSquare
 /-- The germ at a point of a global section moves along a morphism of schemes by restriction of
 global sections, read through the identification of the stalks at the point and at its
 image. -/
-theorem germ_top_stalkCongr_stalkMap {T T' : Scheme.{u}} (h : T' ⟶ T) {t' : T'} {t : T}
+theorem germ_top_stalkCongr_stalkMap {T T' : AlgebraicGeometry.Scheme.{u}} (h : T' ⟶ T) {t' : T'} {t : T}
     (ht : h.base t' = t) (a : Γ(T, ⊤)) :
     ((T.presheaf.stalkCongr (Inseparable.of_eq ht.symm)).hom ≫ h.stalkMap t').hom
         (T.presheaf.germ ⊤ t trivial a) =
       T'.presheaf.germ ⊤ t' trivial (h.appTop a) := by
   subst ht
   rw [TopCat.Presheaf.stalkCongr_hom, TopCat.Presheaf.stalkSpecializes_refl, Category.id_comp]
-  exact Scheme.Hom.germ_stalkMap_apply h ⊤ t' trivial a
+  exact AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply h ⊤ t' trivial a
 
 include hX hintX hintY hgen in
 /-- Naturality of the embedding of Stacks 0ENK along a flat dominant morphism. Let
@@ -472,16 +474,16 @@ theorem exists_genericHenselianLocalRingHom_naturality
       (ZX.genericPoint B S hS X)
   obtain ⟨U, r, hUaff⟩ := ElementaryEtaleNeighborhood.exists_affine_refinement B S hS X hX
     (ZX.genericPoint B S hS X) U₀
-  have : IsAffine V.scheme.left.obj := hVaff
-  have : IsAffine U.scheme.left.obj := hUaff
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U.scheme) := hUaff
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj V.scheme) := hVaff
+  have : AlgebraicGeometry.IsAffine V.scheme.left.obj := hVaff
+  have : AlgebraicGeometry.IsAffine U.scheme.left.obj := hUaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.scheme) := hUaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.scheme) := hVaff
   have hsq : yoneda.map (r.hom ≫ j₀) ≫ V.toSpace = U.toSpace ≫ f := by
     rw [Functor.map_comp, Category.assoc, hsq₀, ← Category.assoc, r.over]
   have het : ∀ {P} {hP : IsAlgebraicSpace B S hS P} {x}
       (T : ElementaryEtaleNeighborhood B S hS P hP x),
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf T.toSpace := fun T => by
     simpa using T.etale_toSpace T.scheme (𝟙 _) (presheaf_etale_id B S hS T.scheme)
   have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (r.hom ≫ j₀)) :=
@@ -489,7 +491,7 @@ theorem exists_genericHenselianLocalRingHom_naturality
   have hj : (Γ(V.scheme.left.obj, ⊤))⁰ ≤ ((Γ(U.scheme.left.obj, ⊤))⁰).comap
       (chartGlobalSectionsRestrict B S hS (r.hom ≫ j₀)) := fun _ hc =>
     Ring.map_mem_nonZeroDivisors_of_flatHom
-      (Scheme.Hom.flat_appTop ((BigFppfOver.toScheme B S hS).map (r.hom ≫ j₀))) hc
+      (AlgebraicGeometry.Scheme.Hom.flat_appTop ((BigFppfOver.toScheme B S hS).map (r.hom ≫ j₀))) hc
   have hcompat : ∀ a : Γ(V.scheme.left.obj, ⊤),
       φ (ZY.neighborhoodSectionsToGenericHenselianLocalRing B S hS hY hdecY V a) =
         ZX.neighborhoodSectionsToGenericHenselianLocalRing B S hS hX hdecX U
@@ -501,7 +503,7 @@ theorem exists_genericHenselianLocalRingHom_naturality
       (j₀.left.hom.appTop a)
     rw [show chartGlobalSectionsRestrict B S hS (r.hom ≫ j₀) a =
         r.hom.left.hom.appTop (j₀.left.hom.appTop a) by
-      rw [chartGlobalSectionsRestrict, Functor.map_comp, Scheme.Hom.comp_appTop]; rfl, h₂]
+      rw [chartGlobalSectionsRestrict, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop]; rfl, h₂]
     exact h₁
   exact ⟨φ, hφloc, hφflat hf, fun g =>
     toGenericTotalFractionRing_rationalFunctionMap_of_chartSquare
@@ -511,7 +513,7 @@ theorem exists_genericHenselianLocalRingHom_naturality
 /-! ### Stacks 0EQA with its hypotheses discharged -/
 
 /-- A unit of the total ring of fractions is a fraction of two nonzerodivisors. -/
-theorem _root_.Ring.exists_mk'_of_isUnit {A : Type*} [CommRing A] (K : Type*) [CommRing K]
+theorem _root_.Stacks.Ring.exists_mk'_of_isUnit {A : Type*} [CommRing A] (K : Type*) [CommRing K]
     [Algebra A K] [IsFractionRing A K] {x : K} (hx : IsUnit x) :
     ∃ a b : A⁰, x = IsLocalization.mk' K (a : A) b := by
   obtain ⟨⟨a, b⟩, rfl⟩ := IsLocalization.mk'_surjective A⁰ x
@@ -594,3 +596,4 @@ end Embedding
 end AlgebraicGeometry.Space
 
 end
+end Stacks

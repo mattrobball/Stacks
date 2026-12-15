@@ -58,13 +58,15 @@ transport appears in the statement.
   [Tag 09LK](https://stacks.math.columbia.edu/tag/09LK), whose step 3 consumes it.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CochainComplex.HomComplex
+open _root_.CategoryTheory CochainComplex.HomComplex
 
 universe w u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable (B : Type u) [Category.{0} B] [Preadditive B] (K : CochainComplex B ℤ)
   [HasDerivedCategory.{w} (ModuleCat.{0} ℤ)]
@@ -126,3 +128,4 @@ theorem homologyHomAddEquiv_quotient_obj_apply_mk (n : ℤ) (Y : CochainComplex 
 end CochainComplex
 
 end
+end Stacks

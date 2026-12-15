@@ -36,8 +36,8 @@ bounded below. For `g` affine `J` is `g_*𝒪_{Y'}` in degree zero, whose Tor am
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -63,11 +63,11 @@ are the existence of a representing complex of flat modules vanishing outside `[
 theorem hasTorAmplitude_of_hasTorAmplitude_standard (E : DerivedCategory X.Modules) (a b : ℤ)
     (hab : a ≤ b)
     (h : @Stacks.Cohomology.TorAmplitude.HasTorAmplitude X.toRingedSpace
-      (PerfectApproximation.standardModel X) E a b) :
+      (AlgebraicGeometry.PerfectApproximation.standardModel X) E a b) :
     Stacks.Cohomology.TorAmplitude.HasTorAmplitude X.toRingedSpace E a b := by
   obtain ⟨K, hK, hz, ⟨e⟩⟩ :=
     (@hasTorAmplitude_iff_exists_flat_representative X.toRingedSpace
-      (PerfectApproximation.standardModel X) E a b hab).1 h
+      (AlgebraicGeometry.PerfectApproximation.standardModel X) E a b hab).1 h
   exact (hasTorAmplitude_iff_exists_flat_representative E a b hab).2
     ⟨K, hK, hz, ⟨(StacksDraft.DerivedModel.schemeModulesComparison X).functor.mapIso e⟩⟩
 
@@ -81,7 +81,7 @@ theorem qcGE_tensor_of_hasTorAmplitude (J : quasiCoherentDerivedCategory X) (a b
     (Stacks.Cohomology.TorAmplitude.hasTorAmplitudeGE_of_hasTorAmplitude X.toRingedSpace J.obj a b
       hJ) hE
   change (((@curriedTensor (DerivedCategory X.Modules) _
-    (Scheme.Modules.canonicalDerivedMonoidal X)).obj J.obj).obj E.obj).IsGE (m + a)
+    (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X)).obj J.obj).obj E.obj).IsGE (m + a)
   rw [curriedTensor_canonicalDerivedMonoidal_eq, add_comm]
   exact h
 
@@ -100,10 +100,10 @@ attribute [local instance 10000] HasDerivedCategory.standard
 /-- At the standard model, `g_*𝒪_{Y'}` in degree zero has finite Tor dimension when the ring map
 `Γ(Y, ⊤) ⟶ Γ(Y', ⊤)` does. -/
 theorem hasFiniteTorDimension_single_pushforward_structureSheaf_standard
-    (hg : HasFiniteTorDimensionRingHom g.appTop.hom) :
+    (hg : AlgebraicGeometry.HasFiniteTorDimensionRingHom g.appTop.hom) :
     Stacks.Cohomology.TorAmplitude.HasFiniteTorDimension Y.toRingedSpace
       ((DerivedCategory.singleFunctor (SheafOfModules.{u} Y.ringCatSheaf) 0).obj
-        ((pushforwardSheafOfModules g).obj (SheafOfModules.unit Y'.ringCatSheaf))) := by
+        ((AlgebraicGeometry.pushforwardSheafOfModules g).obj (SheafOfModules.unit Y'.ringCatSheaf))) := by
   have hle : (⊤ : Y'.Opens) ≤ g ⁻¹ᵁ ⊤ := by simp
   have happ : g.appLE ⊤ ⊤ hle = g.appTop := by
     rw [Scheme.Hom.appTop, Scheme.Hom.app_eq_appLE]
@@ -156,7 +156,7 @@ theorem hasFiniteTorDimension_single_pushforward_structureSheaf_standard
         ((DerivedCategory.singleFunctor Y'.Modules 0).obj (SheafOfModules.unit Y'.ringCatSheaf))
           0 i h)
   obtain ⟨a, b, hab⟩ :=
-    hasFiniteTorDimension_schemeDerivedPushforward_of_isAffine_of_torAmplitude g hφ _ hqc hO
+    AlgebraicGeometry.hasFiniteTorDimension_schemeDerivedPushforward_of_isAffine_of_torAmplitude g hφ _ hqc hO
   exact ⟨a, b, Stacks.Cohomology.TorAmplitude.FlatOpcycles.hasTorAmplitude_of_iso
     (X := Y.toRingedSpace) hab
     (Stacks.AlgebraicGeometry.DerivedAffinePushforward.derivedPushforwardStructureSheafIso g)⟩
@@ -166,7 +166,7 @@ end Standard
 /-- **`Rg_*𝒪_{Y'}` has bounded Tor amplitude** for a morphism `g` of affine schemes such that
 `Γ(Y', ⊤)` has finite Tor dimension over `Γ(Y, ⊤)`. -/
 theorem exists_hasTorAmplitude_derivedPushforward_structureSheaf
-    (hg : HasFiniteTorDimensionRingHom g.appTop.hom) :
+    (hg : AlgebraicGeometry.HasFiniteTorDimensionRingHom g.appTop.hom) :
     ∃ a b : ℤ, Stacks.Cohomology.TorAmplitude.HasTorAmplitude Y.toRingedSpace
       ((derivedPushforward g).obj (DerivedPushforward.derivedStructureSheaf Y').obj) a b := by
   obtain ⟨a, b, h⟩ := hasFiniteTorDimension_single_pushforward_structureSheaf_standard g hg
@@ -200,8 +200,8 @@ on global sections): the stalks `𝒪_{Y', y'}` then have Tor dimension bounded 
 dimension of each stalk separately, without a uniform bound, is weaker. -/
 @[stacks 0AA8 "(3)"]
 theorem isIso_twistedInverseImageBaseChangeMap_app_of_finiteTorDimension
-    (sq : IsPullback g' f' f g) [IsAffine Y] [IsAffine Y'] [IsProper f] [IsNoetherian Y]
-    (hTor : TorIndependent f g) (hg : HasFiniteTorDimensionRingHom g.appTop.hom)
+    (sq : IsPullback g' f' f g) [IsAffine Y] [IsAffine Y'] [IsProper f] [AlgebraicGeometry.IsNoetherian Y]
+    (hTor : AlgebraicGeometry.TorIndependent f g) (hg : AlgebraicGeometry.HasFiniteTorDimensionRingHom g.appTop.hom)
     (K : quasiCoherentDerivedCategory Y) (hK : DerivedCategoryB.IsBoundedBelow K.obj) :
     haveI := isIso_twistedInverseImagePushforwardBaseChange_of_torIndependent sq hTor
     IsIso ((twistedInverseImageBaseChangeMap g' f' f g

@@ -37,19 +37,21 @@ term.
 * [Stacks Project, Lemma 48.28.6 (Tag 0E2X)](https://stacks.math.columbia.edu/tag/0E2X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace Opposite StrictlyPerfect
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom.DiagonalOpen
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance] HasDerivedCategory.standard
 
 /-! ### Diagonal opens over an open of the base -/
 
-variable {X T S : Scheme.{u}} (g : X ⟶ T) (j : T ⟶ S) [IsOpenImmersion j]
+variable {X T S : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ T) (j : T ⟶ S) [AlgebraicGeometry.IsOpenImmersion j]
 
 /-- `X ×_S X ≅ X ×_T X` for `T ⟶ S` an open immersion, a monomorphism. -/
 def pullbackCompMonoIso : pullback (g ≫ j) (g ≫ j) ≅ pullback g g where
@@ -112,14 +114,14 @@ attribute [local instance] Stacks.Topology.SheafTensorAdditiveOnOpens.sheafTenso
   Stacks.Topology.SheafTensorAdditiveOnOpens.hasMapBifunctorSheafTensor
 
 /-- `L p^*K` for a morphism `p : W ⟶ X`, as an object of `D(𝒪_W)`. -/
-abbrev derivedPullbackAlong {X S : Scheme.{u}} {f : X ⟶ S} (D : DiagonalOpen f) (p : D.W ⟶ X)
+abbrev derivedPullbackAlong {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (D : DiagonalOpen f) (p : D.W ⟶ X)
     (K : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) :
     DerivedCategory (Stacks.SheafOfModules.StructureSheafModules D.W.sheaf) :=
   (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback p.toLRSHom.toShHom).obj K
 
 /-- The map that `ξ` defines depends on the diagonal open only through `W`, `Δ` and the first
 projection: two first projections that agree give maps that are isomorphisms together. -/
-theorem exists_isIso_of_proj_eq {X S : Scheme.{u}} {f : X ⟶ S} (D : DiagonalOpen f)
+theorem exists_isIso_of_proj_eq {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (D : DiagonalOpen f)
     (K : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) (p : D.W ⟶ X) (hp : p = D.proj)
     (ξ : D.diagonalObject ⟶ D.derivedPullbackAlong p K)
     (h : IsIso ((Stacks.SheafOfModules.derivedSheafHomTensorEquiv D.W.sheaf D.diagonalObject
@@ -150,8 +152,8 @@ universe d₁ d₂
 diagonal condition: if `(K, ξ)` is a relative dualizing complex for `g` relative to `D.ofComp`,
 and `K` is perfect relative to `S` along `g ≫ j`, then some `ξ'` makes `(K, ξ')` a relative
 dualizing complex for `g ≫ j` relative to `D`. -/
-theorem exists_isRelativeDualizingComplex_of_ofComp [Flat g] [LocallyOfFinitePresentation g]
-    [Flat (g ≫ j)] [LocallyOfFinitePresentation (g ≫ j)]
+theorem exists_isRelativeDualizingComplex_of_ofComp [AlgebraicGeometry.Flat g] [AlgebraicGeometry.LocallyOfFinitePresentation g]
+    [AlgebraicGeometry.Flat (g ≫ j)] [AlgebraicGeometry.LocallyOfFinitePresentation (g ≫ j)]
     [HasDerivedCategory.{d₁} (OXMod.{u, u} (RingedSpace.inverseImage T.toRingedSpace g.base))]
     [∀ U : TopologicalSpace.Opens (RingedSpace.inverseImage T.toRingedSpace g.base).carrier,
       HasDerivedCategory.{d₁} (OXMod.{u, u}
@@ -180,3 +182,4 @@ theorem exists_isRelativeDualizingComplex_of_ofComp [Flat g] [LocallyOfFinitePre
 end AlgebraicGeometry.Scheme.Hom.DiagonalOpen
 
 end
+end Stacks

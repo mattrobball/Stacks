@@ -48,7 +48,7 @@ where the second page is transported from the second indexing to the first; `rig
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.LerayTruncation
 
 universe u
@@ -91,8 +91,8 @@ decreasing filtration of `R ⁿ(g ∘ f)_* ℱ`. -/
   ega "0 12.2.4" "abutment",
   sga "4 V 5.4" "convergence, ringed sp", sga "2 VIII 3.1" "partial"]
 theorem abutsTo_spectralSequence (M : ModuleSheaves X) :
-    SpectralSequence.AbutsTo ((spectralSequence f g).obj M)
-      (fun n ↦ ((modulePushforward (f ≫ g)).rightDerivedPlus n).obj M) :=
+    CategoryTheory.SpectralSequence.AbutsTo ((spectralSequence f g).obj M)
+      (fun n ↦ ((CategoryTheory.Functor.rightDerivedPlus (modulePushforward (f ≫ g)) n)).obj M) :=
   abutsTo_spectralSequencePlus f g
     ((DerivedCategory.Plus.singleFunctor (ModuleSheaves X) 0).obj M)
 

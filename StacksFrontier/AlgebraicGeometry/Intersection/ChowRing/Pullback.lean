@@ -66,7 +66,7 @@ is the same computation with `pr_Y`, using that `s ≫ pr_Y = f` is flat.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open Stacks.Chow AlgebraicGeometry.TorFormula
+open Stacks.Chow _root_.Stacks.AlgebraicGeometry.TorFormula
 
 universe u
 
@@ -83,12 +83,12 @@ variable (K : Type u) [Field K] {X Y : Scheme.{u}} (sX : X ⟶ Spec (.of K))
 variety**: it is a variety by Tag 05P3, and the projection to `X` followed by the structure
 morphism of `X` is H-projective, being the composite of the base change of `X ⟶ Spec K` and of
 `Y ⟶ Spec K` (Tags 01WF and 01WE). -/
-instance isProjectiveVariety_pullback [IsAlgClosed K] [IsProjectiveVariety K sX]
-    [IsProjectiveVariety K sY] : IsProjectiveVariety K (pullback.fst sX sY ≫ sX) := by
-  refine (isProjectiveVariety_iff K _).2 ⟨inferInstance, ?_⟩
+instance isProjectiveVariety_pullback [IsAlgClosed K] [AlgebraicGeometry.IsProjectiveVariety K sX]
+    [AlgebraicGeometry.IsProjectiveVariety K sY] : AlgebraicGeometry.IsProjectiveVariety K (pullback.fst sX sY ≫ sX) := by
+  refine (AlgebraicGeometry.isProjectiveVariety_iff K _).2 ⟨inferInstance, ?_⟩
   rw [pullback.condition]
-  exact (IsProjectiveVariety.isProjective (k := K) (f := sX)).baseChange sY |>.comp
-    (IsProjectiveVariety.isProjective (k := K) (f := sY))
+  exact (AlgebraicGeometry.IsProjectiveVariety.isProjective (k := K) (f := sX)).baseChange sY |>.comp
+    (AlgebraicGeometry.IsProjectiveVariety.isProjective (k := K) (f := sY))
 
 end Product
 
@@ -100,7 +100,7 @@ variable {K : Type u} [Field K] {X Y : Scheme.{u}} {sX : X ⟶ Spec (.of K)}
   {sY : Y ⟶ Spec (.of K)} (f : X ⟶ Y) (hf : f ≫ sY = sX)
 
 /-- The graph `X ⟶ X ×_K Y`, `x ↦ (x, f(x))`, of a morphism `f : X ⟶ Y` over `K`. -/
-def graph : X ⟶ pullback sX sY :=
+def graph : X ⟶ Limits.pullback sX sY :=
   pullback.lift (𝟙 X) f (by rw [Category.id_comp, hf])
 
 /-- The graph followed by the first projection is the identity. -/
@@ -165,24 +165,24 @@ private theorem eq_natCast_add_of_eq_add {a b : WithBot ℕ∞} {d e : ℕ}
 
 /-- The dimension of `X × Y` is that of `X` plus `dim Y`. -/
 private theorem topologicalKrullDim_pullback_eq_add_fst (K : Type u) [Field K] {X Y : Scheme.{u}}
-    (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K)) [IsVariety K sX] [IsVariety K sY] {dY : ℕ}
+    (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K)) [AlgebraicGeometry.IsVariety K sX] [AlgebraicGeometry.IsVariety K sY] {dY : ℕ}
     (hdY : topologicalKrullDim Y = (dY : WithBot ℕ∞)) :
-    topologicalKrullDim (pullback sX sY : Scheme.{u}) =
+    topologicalKrullDim (Limits.pullback sX sY : Scheme.{u}) =
       topologicalKrullDim X + (dY : WithBot ℕ∞) := by
-  rw [topologicalKrullDim_pullback_of_isVariety, hdY]
+  rw [AlgebraicGeometry.topologicalKrullDim_pullback_of_isVariety, hdY]
 
 /-- The dimension of `X × Y` is that of `Y` plus `dim X`. -/
 private theorem topologicalKrullDim_pullback_eq_add_snd (K : Type u) [Field K] {X Y : Scheme.{u}}
-    (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K)) [IsVariety K sX] [IsVariety K sY] {dX : ℕ}
+    (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K)) [AlgebraicGeometry.IsVariety K sX] [AlgebraicGeometry.IsVariety K sY] {dX : ℕ}
     (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞)) :
-    topologicalKrullDim (pullback sX sY : Scheme.{u}) =
+    topologicalKrullDim (Limits.pullback sX sY : Scheme.{u}) =
       topologicalKrullDim Y + (dX : WithBot ℕ∞) := by
-  rw [topologicalKrullDim_pullback_of_isVariety, hdX, add_comm]
+  rw [AlgebraicGeometry.topologicalKrullDim_pullback_of_isVariety, hdX, add_comm]
 
 /-- A component of a `d`-cycle has dimension `d`, so `d` is a natural number and the component's
 closed subscheme has delta-dimension at most `d`. -/
 private theorem exists_nat_eq_and_deltaDimension_le (K : Type u) [Field K] {X : Scheme.{u}}
-    (sX : X ⟶ Spec (.of K)) [IsVariety K sX] {d : ℤ} (z : CycleGroup (fieldChowSituation K) sX d)
+    (sX : X ⟶ Spec (.of K)) [AlgebraicGeometry.IsVariety K sX] {d : ℤ} (z : CycleGroup (fieldChowSituation K) sX d)
     {v : X} (hv : v ∈ Function.support z.val) :
     ∃ d' : ℕ, d = d' ∧
       topologicalKrullDim ((integralComponentAt v).support : Set X) ≤ (d' : WithBot ℕ∞) ∧
@@ -204,8 +204,8 @@ private theorem exists_nat_eq_and_deltaDimension_le (K : Type u) [Field K] {X : 
 /-- The Tor-formula product of `A z` with a fixed cycle is additive in `z`, so an identity with
 `B z` which holds for the prime cycles of `z` holds for `z`. -/
 private theorem torFormulaCycleIntersectionProduct_eq_of_primeCycles (K : Type u) [Field K]
-    {X P : Scheme.{u}} (sX : X ⟶ Spec (.of K)) [IsVariety K sX] (sP : P ⟶ Spec (.of K))
-    [LocallyOfFiniteType sP] [IsLocallyNoetherian P] [CompactSpace P] (hP : IsRegular P)
+    {X P : Scheme.{u}} (sX : X ⟶ Spec (.of K)) [AlgebraicGeometry.IsVariety K sX] (sP : P ⟶ Spec (.of K))
+    [LocallyOfFiniteType sP] [IsLocallyNoetherian P] [CompactSpace P] (hP : AlgebraicGeometry.IsRegular P)
     {d d' m : ℤ}
     (A : CycleGroup (fieldChowSituation K) sX d →+ CycleGroup (fieldChowSituation K) sP d')
     (B : CycleGroup (fieldChowSituation K) sX d →+ CycleGroup (fieldChowSituation K) sP m)
@@ -222,8 +222,8 @@ private theorem torFormulaCycleIntersectionProduct_eq_of_primeCycles (K : Type u
   simp only [map_zsmul, AddSubgroup.val_finsetSum, AddSubgroup.coe_zsmul]
   rw [torFormulaCycleIntersectionProduct, cycleIntersectionProduct_sum_left]
   refine Finset.sum_congr rfl fun v hv => ?_
-  rw [cycleIntersectionProduct_zsmul_left _ _ (finite_support_of_compactSpace _)
-    (finite_support_of_compactSpace _)]
+  rw [cycleIntersectionProduct_zsmul_left _ _ (AlgebraicGeometry.TorFormula.finite_support_of_compactSpace _)
+    (AlgebraicGeometry.TorFormula.finite_support_of_compactSpace _)]
   exact congrArg _ (h v hv)
 
 end Graph
@@ -233,8 +233,8 @@ end Graph
 section Pullback
 
 variable (K : Type u) [Field K] [IsAlgClosed K] {X Y : Scheme.{u}} (sX : X ⟶ Spec (.of K))
-  (sY : Y ⟶ Spec (.of K)) [IsProjectiveVariety K sX] [IsProjectiveVariety K sY]
-  (hX : IsRegular X) (hY : IsRegular Y) {dX dY : ℕ}
+  (sY : Y ⟶ Spec (.of K)) [AlgebraicGeometry.IsProjectiveVariety K sX] [AlgebraicGeometry.IsProjectiveVariety K sY]
+  (hX : AlgebraicGeometry.IsRegular X) (hY : AlgebraicGeometry.IsRegular Y) {dX dY : ℕ}
   (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞))
   (hdY : topologicalKrullDim Y = (dY : WithBot ℕ∞))
 
@@ -242,7 +242,7 @@ omit [IsAlgClosed K] in
 include hdX hdY in
 /-- The dimension of `X × Y` is `dim X + dim Y`. -/
 theorem topologicalKrullDim_pullback_eq :
-    topologicalKrullDim (pullback sX sY : Scheme.{u}) = ((dX + dY : ℕ) : WithBot ℕ∞) := by
+    topologicalKrullDim (Limits.pullback sX sY : Scheme.{u}) = ((dX + dY : ℕ) : WithBot ℕ∞) := by
   exact eq_natCast_add_of_eq_add (topologicalKrullDim_pullback_eq_add_fst K sX sY hdY) hdX
 
 /-- The class `[Γ_f] ∈ CH_{dim X}(X × Y)` of the graph of `f`. -/
@@ -266,7 +266,7 @@ def chowPullback (f : X ⟶ Y) (hf : f ≫ sY = sX) {k m : ℤ} (hkm : k + dX = 
       (pullback.fst sX sY) rfl m
       (properPushforwardFactorsThroughRationalEquivalence_of_isProper (fieldChowSituation K)
         (pullback.fst sX sY ≫ sX) sX (pullback.fst sX sY) rfl m)).comp
-    ((chowMul K (pullback.fst sX sY ≫ sX) (isRegular_pullback_of_isRegular sX sY hX hY)
+    ((chowMul K (pullback.fst sX sY ≫ sX) (AlgebraicGeometry.isRegular_pullback_of_isRegular sX sY hX hY)
         (topologicalKrullDim_pullback_eq K sX sY hdX hdY)
         (show (dX : ℤ) + (k + dX) = ((dX + dY : ℕ) : ℤ) + m by push_cast; omega)
         (graphClass K sX sY f hf)).comp
@@ -281,8 +281,8 @@ end Pullback
 section GraphTransversal
 
 variable (K : Type u) [Field K] [IsAlgClosed K] {X Y : Scheme.{u}} (sX : X ⟶ Spec (.of K))
-  (sY : Y ⟶ Spec (.of K)) [IsVariety K sX] [IsVariety K sY]
-  (hX : IsRegular X) (hY : IsRegular Y) {dX dY : ℕ}
+  (sY : Y ⟶ Spec (.of K)) [AlgebraicGeometry.IsVariety K sX] [AlgebraicGeometry.IsVariety K sY]
+  (hX : AlgebraicGeometry.IsRegular X) (hY : AlgebraicGeometry.IsRegular Y) {dX dY : ℕ}
   (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞))
   (hdY : topologicalKrullDim Y = (dY : WithBot ℕ∞)) (f : X ⟶ Y) (hf : f ≫ sY = sX)
 
@@ -291,22 +291,22 @@ include hdX in
 `pr_X^*(z) · [Γ_f] = s_*(z)`, where `s : X ⟶ X × Y` is the graph. -/
 theorem torFormulaCycleIntersectionProduct_flatPullback_fst_graph (d : ℤ)
     (z : CycleGroup (fieldChowSituation K) sX d) :
-    letI : IsLocallyNoetherian (pullback sX sY : Scheme.{u}) :=
-      isLocallyNoetherian_of_isRegular (isRegular_pullback_of_isRegular sX sY hX hY)
+    letI : IsLocallyNoetherian (Limits.pullback sX sY : Scheme.{u}) :=
+      AlgebraicGeometry.isLocallyNoetherian_of_isRegular (AlgebraicGeometry.isRegular_pullback_of_isRegular sX sY hX hY)
     torFormulaCycleIntersectionProduct (fieldChowSituation K) (pullback.fst sX sY ≫ sX)
-        (isRegular_pullback_of_isRegular sX sY hX hY) d
+        (AlgebraicGeometry.isRegular_pullback_of_isRegular sX sY hX hY) d
         (flatPullback (fieldChowSituation K) (pullback.fst sX sY ≫ sX) sX (pullback.fst sX sY) rfl
           dY (ExteriorProductProjections.relativeDimension_pullbackFst sX sY dY hdY) d z).val
         (cycleAssociatedToClosedSubscheme (fieldChowSituation K) (pullback.fst sX sY ≫ sX)
           (graph f hf) (dX : ℤ)).val =
       (properPushforward (fieldChowSituation K) sX (pullback.fst sX sY ≫ sX) (graph f hf)
         (graph_comp_structure f hf) d z).val := by
-  have hP := isRegular_pullback_of_isRegular sX sY hX hY
-  let : IsLocallyNoetherian (pullback sX sY : Scheme.{u}) := isLocallyNoetherian_of_isRegular hP
+  have hP := AlgebraicGeometry.isRegular_pullback_of_isRegular sX sY hX hY
+  let : IsLocallyNoetherian (Limits.pullback sX sY : Scheme.{u}) := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hP
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace sX
-  have : CompactSpace (pullback sX sY : Scheme.{u}) :=
+  have : CompactSpace (Limits.pullback sX sY : Scheme.{u}) :=
     QuasiCompact.compactSpace_of_compactSpace (pullback.fst sX sY ≫ sX)
-  have hz : (Function.support z.val).Finite := finite_support_of_compactSpace z.val
+  have hz : (Function.support z.val).Finite := AlgebraicGeometry.TorFormula.finite_support_of_compactSpace z.val
   have hdP := eq_natCast_add_of_eq_add (topologicalKrullDim_pullback_eq_add_fst K sX sY hdY) hdX
   have hep := topologicalKrullDim_pullback_eq_add_fst K sX sY hdY
   have heq : topologicalKrullDim X = topologicalKrullDim X + ((0 : ℕ) : WithBot ℕ∞) := by simp
@@ -339,7 +339,7 @@ include hdX hdY in
 /-- The pullback `pr_X^*(z)` of a cycle on `X` meets the graph properly. -/
 theorem intersectProperly_flatPullback_fst_graph (d : ℤ)
     (z : CycleGroup (fieldChowSituation K) sX d) :
-    AlgebraicCycle.IntersectProperly
+    AlgebraicGeometry.AlgebraicCycle.IntersectProperly
       (flatPullback (fieldChowSituation K) (pullback.fst sX sY ≫ sX) sX (pullback.fst sX sY) rfl
           dY (ExteriorProductProjections.relativeDimension_pullbackFst sX sY dY hdY) d z).val
       (cycleAssociatedToClosedSubscheme (fieldChowSituation K) (pullback.fst sX sY ≫ sX)
@@ -356,7 +356,7 @@ include hdX hdY in
 theorem intersectProperly_flatPullback_snd_graph [Flat f] (e : ℕ)
     (he : topologicalKrullDim X = topologicalKrullDim Y + (e : WithBot ℕ∞)) (d : ℤ)
     (w : CycleGroup (fieldChowSituation K) sY d) :
-    AlgebraicCycle.IntersectProperly
+    AlgebraicGeometry.AlgebraicCycle.IntersectProperly
       (flatPullback (fieldChowSituation K) (pullback.fst sX sY ≫ sX) sY (pullback.snd sX sY)
           pullback.condition.symm dX
           (ExteriorProductProjections.relativeDimension_pullbackSnd sX sY dX hdX) d w).val
@@ -375,11 +375,11 @@ dimension `e`, for every `d`-cycle `w` on `Y`, `pr_Y^*(w) · [Γ_f] = s_*(f^*w)`
 theorem torFormulaCycleIntersectionProduct_flatPullback_snd_graph [Flat f] (e : ℕ)
     (he : topologicalKrullDim X = topologicalKrullDim Y + (e : WithBot ℕ∞)) (d : ℤ)
     (w : CycleGroup (fieldChowSituation K) sY d) :
-    letI : IsLocallyNoetherian (pullback sX sY : Scheme.{u}) :=
-      isLocallyNoetherian_of_isRegular (isRegular_pullback_of_isRegular sX sY hX hY)
-    letI : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp K sX sY f hf
+    letI : IsLocallyNoetherian (Limits.pullback sX sY : Scheme.{u}) :=
+      AlgebraicGeometry.isLocallyNoetherian_of_isRegular (AlgebraicGeometry.isRegular_pullback_of_isRegular sX sY hX hY)
+    letI : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sX sY f hf
     torFormulaCycleIntersectionProduct (fieldChowSituation K) (pullback.fst sX sY ≫ sX)
-        (isRegular_pullback_of_isRegular sX sY hX hY) (d + (e : ℤ))
+        (AlgebraicGeometry.isRegular_pullback_of_isRegular sX sY hX hY) (d + (e : ℤ))
         (flatPullback (fieldChowSituation K) (pullback.fst sX sY ≫ sX) sY (pullback.snd sX sY)
           pullback.condition.symm dX
           (ExteriorProductProjections.relativeDimension_pullbackSnd sX sY dX hdX) d w).val
@@ -388,15 +388,15 @@ theorem torFormulaCycleIntersectionProduct_flatPullback_snd_graph [Flat f] (e : 
       (properPushforward (fieldChowSituation K) sX (pullback.fst sX sY ≫ sX) (graph f hf)
         (graph_comp_structure f hf) (d + (e : ℤ))
         (flatPullback (fieldChowSituation K) sX sY f hf e
-          (relativeDimension_of_flat_of_isVariety K sX sY f hf e he) d w)).val := by
-  have hP := isRegular_pullback_of_isRegular sX sY hX hY
-  let : IsLocallyNoetherian (pullback sX sY : Scheme.{u}) := isLocallyNoetherian_of_isRegular hP
-  let : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp K sX sY f hf
+          (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sX sY f hf e he) d w)).val := by
+  have hP := AlgebraicGeometry.isRegular_pullback_of_isRegular sX sY hX hY
+  let : IsLocallyNoetherian (Limits.pullback sX sY : Scheme.{u}) := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hP
+  let : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sX sY f hf
   have : Flat (graph f hf ≫ pullback.snd sX sY) := by rw [graph_snd]; infer_instance
   have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace sY
-  have : CompactSpace (pullback sX sY : Scheme.{u}) :=
+  have : CompactSpace (Limits.pullback sX sY : Scheme.{u}) :=
     QuasiCompact.compactSpace_of_compactSpace (pullback.fst sX sY ≫ sX)
-  have hw : (Function.support w.val).Finite := finite_support_of_compactSpace w.val
+  have hw : (Function.support w.val).Finite := AlgebraicGeometry.TorFormula.finite_support_of_compactSpace w.val
   have hdP := eq_natCast_add_of_eq_add (topologicalKrullDim_pullback_eq_add_fst K sX sY hdY) hdX
   have hep := topologicalKrullDim_pullback_eq_add_snd K sX sY hdX
   have hprime : ∀ v ∈ hw.toFinset,
@@ -412,7 +412,7 @@ theorem torFormulaCycleIntersectionProduct_flatPullback_snd_graph [Flat f] (e : 
         (properPushforward (fieldChowSituation K) sX (pullback.fst sX sY ≫ sX) (graph f hf)
           (graph_comp_structure f hf) (d + (e : ℤ))
           (flatPullback (fieldChowSituation K) sX sY f hf e
-            (relativeDimension_of_flat_of_isVariety K sX sY f hf e he) d
+            (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sX sY f hf e he) d
             (cycleAssociatedToClosedSubscheme (fieldChowSituation K) sY
               (integralComponentAt v).subschemeι d))).val := by
     intro v hv
@@ -431,13 +431,13 @@ theorem torFormulaCycleIntersectionProduct_flatPullback_snd_graph [Flat f] (e : 
     ((properPushforwardHom (fieldChowSituation K) sX (pullback.fst sX sY ≫ sX) (graph f hf)
       (graph_comp_structure f hf) (d + (e : ℤ))).comp
       (flatPullback (fieldChowSituation K) sX sY f hf e
-        (relativeDimension_of_flat_of_isVariety K sX sY f hf e he) d)) _ w hw hprime
+        (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sX sY f hf e he) d)) _ w hw hprime
 
 end GraphTransversal
 
 /-- `CH_k(X) = 0` for `k < 0`, for a variety `X` over a field. -/
 private theorem chowGroup_eq_zero_of_neg_field (K : Type u) [Field K] {X : Scheme.{u}}
-    (sX : X ⟶ Spec (.of K)) [IsVariety K sX] {k : ℤ} (hk : k < 0)
+    (sX : X ⟶ Spec (.of K)) [AlgebraicGeometry.IsVariety K sX] {k : ℤ} (hk : k < 0)
     (x : chowGroup (fieldChowSituation K) sX k) : x = 0 :=
   Stacks.Chow.chowGroup_eq_zero_of_neg (fieldChowSituation K) (fun _ _ => rfl) sX hk x
 
@@ -446,8 +446,8 @@ private theorem chowGroup_eq_zero_of_neg_field (K : Type u) [Field K] {X : Schem
 section FlatProduct
 
 variable (K : Type u) [Field K] [IsAlgClosed K] {P Y : Scheme.{u}} (sP : P ⟶ Spec (.of K))
-  (sY : Y ⟶ Spec (.of K)) [IsProjectiveVariety K sP] [IsProjectiveVariety K sY]
-  (hP : IsRegular P) (hY : IsRegular Y) (p : P ⟶ Y) [Flat p] (hp : p ≫ sY = sP) (e : ℕ)
+  (sY : Y ⟶ Spec (.of K)) [AlgebraicGeometry.IsProjectiveVariety K sP] [AlgebraicGeometry.IsProjectiveVariety K sY]
+  (hP : AlgebraicGeometry.IsRegular P) (hY : AlgebraicGeometry.IsRegular Y) (p : P ⟶ Y) [Flat p] (hp : p ≫ sY = sP) (e : ℕ)
   (he : topologicalKrullDim P = topologicalKrullDim Y + (e : WithBot ℕ∞)) {dY : ℕ}
   (hdY : topologicalKrullDim Y = (dY : WithBot ℕ∞))
 
@@ -459,16 +459,16 @@ is nonnegative this is Tag 0B0Z, and otherwise both sides vanish, the components
 cycles, and hence of their pullbacks, being disjoint. -/
 theorem flatPullbackChow_chowMulFun {r s m : ℤ} (hm : r + s = dY + m)
     (a : chowGroup (fieldChowSituation K) sY r) (b : chowGroup (fieldChowSituation K) sY s) :
-    letI : LocallyOfFiniteType p := locallyOfFiniteType_of_isVariety_comp K sP sY p hp
+    letI : LocallyOfFiniteType p := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sP sY p hp
     flatPullbackChowOfRelativeDimension (fieldChowSituation K) sP sY p hp e
-        (relativeDimension_of_flat_of_isVariety K sP sY p hp e he) m (chowMulFun K sY hY m a b) =
+        (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sP sY p hp e he) m (chowMulFun K sY hY m a b) =
       chowMulFun K sP hP (m + e)
         (flatPullbackChowOfRelativeDimension (fieldChowSituation K) sP sY p hp e
-          (relativeDimension_of_flat_of_isVariety K sP sY p hp e he) r a)
+          (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sP sY p hp e he) r a)
         (flatPullbackChowOfRelativeDimension (fieldChowSituation K) sP sY p hp e
-          (relativeDimension_of_flat_of_isVariety K sP sY p hp e he) s b) := by
-  let : LocallyOfFiniteType p := locallyOfFiniteType_of_isVariety_comp K sP sY p hp
-  set hrel := relativeDimension_of_flat_of_isVariety K sP sY p hp e he
+          (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sP sY p hp e he) s b) := by
+  let : LocallyOfFiniteType p := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sP sY p hp
+  set hrel := AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sP sY p hp e he
   have hdP := eq_natCast_add_of_eq_add he hdY
   have hm' : (r + e) + (s + e) = ((dY + e : ℕ) : ℤ) + (m + e) := by push_cast; omega
   by_cases hr : r < 0
@@ -481,7 +481,7 @@ theorem flatPullbackChow_chowMulFun {r s m : ℤ} (hm : r + s = dY + m)
   obtain ⟨s', rfl⟩ : ∃ s' : ℕ, s = s' := ⟨s.toNat, by omega⟩
   obtain ⟨β, rfl⟩ := QuotientAddGroup.mk'_surjective _ b
   obtain ⟨α, rfl, hαβ⟩ := exists_mk_eq_intersectProperly (hX := hY) a (fun _ : Unit => β)
-  have hαβ' : AlgebraicCycle.IntersectProperly α.val β.val := hαβ ()
+  have hαβ' : AlgebraicGeometry.AlgebraicCycle.IntersectProperly α.val β.val := hαβ ()
   have hpαβ := Stacks.Intersection.CycleFlatPullback.intersectProperly_flatPullback K sP sY p hp e
     he r' s' α β hαβ'
   rw [chowMulFun_mk hdY hm α β hαβ', flatPullbackChowOfRelativeDimension_mk,
@@ -522,17 +522,17 @@ include hdY in
 properly (Tag 0B1U); then this is Tag 0B10 for cycles. -/
 theorem properChowPushforward_chowMulFun [IsProper p] {r s n : ℤ} (hn : r + s = dY + n)
     (a : chowGroup (fieldChowSituation K) sP r) (b : chowGroup (fieldChowSituation K) sY s) :
-    letI : LocallyOfFiniteType p := locallyOfFiniteType_of_isVariety_comp K sP sY p hp
+    letI : LocallyOfFiniteType p := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sP sY p hp
     properChowPushforward (fieldChowSituation K) sP sY p hp n
         (properPushforwardFactorsThroughRationalEquivalence_of_isProper (fieldChowSituation K) sP
           sY p hp n)
         (chowMulFun K sP hP n a (flatPullbackChowOfRelativeDimension (fieldChowSituation K) sP sY
-          p hp e (relativeDimension_of_flat_of_isVariety K sP sY p hp e he) s b)) =
+          p hp e (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sP sY p hp e he) s b)) =
       chowMulFun K sY hY n
         (properChowPushforward (fieldChowSituation K) sP sY p hp r
           (properPushforwardFactorsThroughRationalEquivalence_of_isProper (fieldChowSituation K)
             sP sY p hp r) a) b := by
-  let : LocallyOfFiniteType p := locallyOfFiniteType_of_isVariety_comp K sP sY p hp
+  let : LocallyOfFiniteType p := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sP sY p hp
   have hdP := eq_natCast_add_of_eq_add he hdY
   have hn' : r + (s + e) = ((dY + e : ℕ) : ℤ) + n := by push_cast; omega
   by_cases hr : r < 0
@@ -545,7 +545,7 @@ theorem properChowPushforward_chowMulFun [IsProper p] {r s n : ℤ} (hn : r + s 
   obtain ⟨s', rfl⟩ : ∃ s' : ℕ, s = s' := ⟨s.toNat, by omega⟩
   obtain ⟨β, rfl⟩ := QuotientAddGroup.mk'_surjective _ b
   set pβ := flatPullback (fieldChowSituation K) sP sY p hp e
-    (relativeDimension_of_flat_of_isVariety K sP sY p hp e he) (s' : ℤ) β
+    (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sP sY p hp e he) (s' : ℤ) β
   obtain ⟨α, rfl, hα⟩ := exists_mk_eq_intersectProperly (hX := hP) a (fun _ : Unit => pβ)
   obtain ⟨hprop, hid⟩ :=
     Stacks.Intersection.ProjectionFormula.properPushforward_torFormulaCycleIntersectionProduct_eq
@@ -561,8 +561,8 @@ end FlatProduct
 section GraphChow
 
 variable (K : Type u) [Field K] [IsAlgClosed K] {X Y : Scheme.{u}} (sX : X ⟶ Spec (.of K))
-  (sY : Y ⟶ Spec (.of K)) [IsProjectiveVariety K sX] [IsProjectiveVariety K sY]
-  (hX : IsRegular X) (hY : IsRegular Y) {dX dY : ℕ}
+  (sY : Y ⟶ Spec (.of K)) [AlgebraicGeometry.IsProjectiveVariety K sX] [AlgebraicGeometry.IsProjectiveVariety K sY]
+  (hX : AlgebraicGeometry.IsRegular X) (hY : AlgebraicGeometry.IsRegular Y) {dX dY : ℕ}
   (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞))
   (hdY : topologicalKrullDim Y = (dY : WithBot ℕ∞)) (f : X ⟶ Y) (hf : f ≫ sY = sX)
 
@@ -587,7 +587,7 @@ abbrev prYPullback (d : ℤ) :
 private theorem prXPullback_eq (d : ℤ) (z : chowGroup (fieldChowSituation K) sX d) :
     prXPullback K sX sY hdY d z = flatPullbackChowOfRelativeDimension (fieldChowSituation K)
       (pullback.fst sX sY ≫ sX) sX (pullback.fst sX sY) rfl dY
-      (relativeDimension_of_flat_of_isVariety K _ sX (pullback.fst sX sY) rfl dY
+      (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K _ sX (pullback.fst sX sY) rfl dY
         (topologicalKrullDim_pullback_eq_add_fst K sX sY hdY)) d z :=
   rfl
 
@@ -595,7 +595,7 @@ private theorem prXPullback_eq (d : ℤ) (z : chowGroup (fieldChowSituation K) s
 private theorem prYPullback_eq (d : ℤ) (z : chowGroup (fieldChowSituation K) sY d) :
     prYPullback K sX sY hdX d z = flatPullbackChowOfRelativeDimension (fieldChowSituation K)
       (pullback.fst sX sY ≫ sX) sY (pullback.snd sX sY) pullback.condition.symm dX
-      (relativeDimension_of_flat_of_isVariety K _ sY (pullback.snd sX sY)
+      (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K _ sY (pullback.snd sX sY)
         pullback.condition.symm dX (topologicalKrullDim_pullback_eq_add_snd K sX sY hdX)) d z :=
   rfl
 
@@ -627,13 +627,13 @@ theorem prXPush_graphPush (d : ℤ) (z : chowGroup (fieldChowSituation K) sX d) 
 include hdX hdY in
 /-- **The remark on graphs, on Chow groups**: `[Γ_f] · pr_X^*(z) = s_*(z)`. -/
 theorem chowMulFun_graphClass_prXPullback (d : ℤ) (z : chowGroup (fieldChowSituation K) sX d) :
-    chowMulFun K (pullback.fst sX sY ≫ sX) (isRegular_pullback_of_isRegular sX sY hX hY) d
+    chowMulFun K (pullback.fst sX sY ≫ sX) (AlgebraicGeometry.isRegular_pullback_of_isRegular sX sY hX hY) d
         (graphClass K sX sY (dX := dX) f hf) (prXPullback K sX sY hdY d z) =
       graphPush K sX sY f hf d z := by
   obtain ⟨ζ, rfl⟩ := QuotientAddGroup.mk'_surjective _ z
-  have hP := isRegular_pullback_of_isRegular sX sY hX hY
+  have hP := AlgebraicGeometry.isRegular_pullback_of_isRegular sX sY hX hY
   have hdP := topologicalKrullDim_pullback_eq K sX sY hdX hdY
-  have : CompactSpace (pullback sX sY : Scheme.{u}) :=
+  have : CompactSpace (Limits.pullback sX sY : Scheme.{u}) :=
     QuasiCompact.compactSpace_of_compactSpace (pullback.fst sX sY ≫ sX)
   rw [prXPullback, flatPullbackChowOfRelativeDimension_mk, graphClass,
     chowMulFun_mk hdP (by push_cast; ring) _ _
@@ -652,18 +652,18 @@ include hdX hdY in
 cycle on `X`, and `pr_{X,*} ∘ s_* = id`. -/
 theorem chowMulFun_graphClass_eq_graphPush {s m : ℤ} (hm : (dX : ℤ) + s = ((dX + dY : ℕ) : ℤ) + m)
     (w : chowGroup (fieldChowSituation K) (pullback.fst sX sY ≫ sX) s) :
-    chowMulFun K (pullback.fst sX sY ≫ sX) (isRegular_pullback_of_isRegular sX sY hX hY) m
+    chowMulFun K (pullback.fst sX sY ≫ sX) (AlgebraicGeometry.isRegular_pullback_of_isRegular sX sY hX hY) m
         (graphClass K sX sY (dX := dX) f hf) w =
       graphPush K sX sY f hf m (prXPush K sX sY m
-        (chowMulFun K (pullback.fst sX sY ≫ sX) (isRegular_pullback_of_isRegular sX sY hX hY) m
+        (chowMulFun K (pullback.fst sX sY ≫ sX) (AlgebraicGeometry.isRegular_pullback_of_isRegular sX sY hX hY) m
           (graphClass K sX sY (dX := dX) f hf) w)) := by
-  have hP := isRegular_pullback_of_isRegular sX sY hX hY
+  have hP := AlgebraicGeometry.isRegular_pullback_of_isRegular sX sY hX hY
   have hdP := topologicalKrullDim_pullback_eq K sX sY hdX hdY
-  have : IsIntegral X := IsVariety.toIsIntegral (k := K) (f := sX)
+  have : AlgebraicGeometry.IsIntegral X := AlgebraicGeometry.IsVariety.toIsIntegral (k := K) (f := sX)
   set Γc := cycleAssociatedToClosedSubscheme (fieldChowSituation K) (pullback.fst sX sY ≫ sX)
     (graph f hf) (dX : ℤ)
   obtain ⟨ω, rfl, hω⟩ := exists_mk_eq_intersectProperly (hX := hP) w (fun _ : Unit => Γc)
-  have hΓω : AlgebraicCycle.IntersectProperly Γc.val ω.val :=
+  have hΓω : AlgebraicGeometry.AlgebraicCycle.IntersectProperly Γc.val ω.val :=
     Stacks.Intersection.ReductionToDiagonal.cycle_intersectProperly_symm (hω ())
   rw [graphClass, chowMulFun_mk hdP hm _ _ hΓω]
   set c := mulCycle K (pullback.fst sX sY ≫ sX) hP m Γc.val ω.val
@@ -690,7 +690,7 @@ include hdX hdY in
 theorem graphPush_chowPullback {k m : ℤ} (hkm : k + dX = dY + m)
     (b : chowGroup (fieldChowSituation K) sY k) :
     graphPush K sX sY f hf m (chowPullback K sX sY hX hY hdX hdY f hf hkm b) =
-      chowMulFun K (pullback.fst sX sY ≫ sX) (isRegular_pullback_of_isRegular sX sY hX hY) m
+      chowMulFun K (pullback.fst sX sY ≫ sX) (AlgebraicGeometry.isRegular_pullback_of_isRegular sX sY hX hY) m
         (graphClass K sX sY (dX := dX) f hf) (prYPullback K sX sY hdX k b) := by
   rw [chowMulFun_graphClass_eq_graphPush K sX sY hX hY hdX hdY f hf (by push_cast; omega)]
   rfl
@@ -703,12 +703,12 @@ is the flat pullback `CH_k(Y) → CH_{k+e}(X)` of Section 43.9"]
 theorem chowPullback_eq_flatPullbackChow [Flat f] (e : ℕ)
     (he : topologicalKrullDim X = topologicalKrullDim Y + (e : WithBot ℕ∞)) {k : ℤ}
     (hkm : k + dX = dY + (k + e)) :
-    letI : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp K sX sY f hf
+    letI : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sX sY f hf
     chowPullback K sX sY hX hY hdX hdY f hf hkm =
       flatPullbackChowOfRelativeDimension (fieldChowSituation K) sX sY f hf e
-        (relativeDimension_of_flat_of_isVariety K sX sY f hf e he) k := by
-  let : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp K sX sY f hf
-  have hP := isRegular_pullback_of_isRegular sX sY hX hY
+        (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sX sY f hf e he) k := by
+  let : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sX sY f hf
+  have hP := AlgebraicGeometry.isRegular_pullback_of_isRegular sX sY hX hY
   have hdP := topologicalKrullDim_pullback_eq K sX sY hdX hdY
   refine AddMonoidHom.ext fun b => ?_
   rw [← prXPush_graphPush K sX sY f hf (k + e) (chowPullback K sX sY hX hY hdX hdY f hf hkm b),
@@ -724,7 +724,7 @@ theorem chowPullback_eq_flatPullbackChow [Flat f] (e : ℕ)
     graphPush, properChowPushforward_mk]
   congr 1
   refine Subtype.ext ?_
-  have : CompactSpace (pullback sX sY : Scheme.{u}) :=
+  have : CompactSpace (Limits.pullback sX sY : Scheme.{u}) :=
     QuasiCompact.compactSpace_of_compactSpace (pullback.fst sX sY ≫ sX)
   rw [coe_mulCycle, torFormulaCycleIntersectionProduct_comm]
   exact torFormulaCycleIntersectionProduct_flatPullback_snd_graph K sX sY hX hY hdX hdY f hf e
@@ -738,7 +738,7 @@ theorem chowPullback_chowMulFun {r s t r' s' t' : ℤ} (hr : r + dX = dY + r')
     chowPullback K sX sY hX hY hdX hdY f hf ht (chowMulFun K sY hY t a b) =
       chowMulFun K sX hX t' (chowPullback K sX sY hX hY hdX hdY f hf hr a)
         (chowPullback K sX sY hX hY hdX hdY f hf hs b) := by
-  have hP := isRegular_pullback_of_isRegular sX sY hX hY
+  have hP := AlgebraicGeometry.isRegular_pullback_of_isRegular sX sY hX hY
   have hdP := topologicalKrullDim_pullback_eq K sX sY hdX hdY
   have hfst := topologicalKrullDim_pullback_eq_add_fst K sX sY hdY
   have hsnd := topologicalKrullDim_pullback_eq_add_snd K sX sY hdX
@@ -790,7 +790,7 @@ theorem chowPullback_fundamentalClass {k m : ℤ} (hk : k = dY) (hm : m = dX)
       QuotientAddGroup.mk' _
         (cycleAssociatedToClosedSubscheme (fieldChowSituation K) sX (𝟙 X) m) := by
   subst hk hm
-  have hP := isRegular_pullback_of_isRegular sX sY hX hY
+  have hP := AlgebraicGeometry.isRegular_pullback_of_isRegular sX sY hX hY
   have hdP := topologicalKrullDim_pullback_eq K sX sY hdX hdY
   have : JacobsonSpace (fieldChowSituation K).S :=
     inferInstanceAs (JacobsonSpace (Spec (CommRingCat.of K)))
@@ -860,7 +860,7 @@ theorem chowMulFun_properChowPushforward_eq {r k m n : ℤ} (hkm : k + dX = dY +
           sX sY f hf n)
         (chowMulFun K sX hX n a (chowPullback K sX sY hX hY hdX hdY f hf hkm b)) := by
   let := isProper_of_comp_eq f hf
-  have hP := isRegular_pullback_of_isRegular sX sY hX hY
+  have hP := AlgebraicGeometry.isRegular_pullback_of_isRegular sX sY hX hY
   have hdP := topologicalKrullDim_pullback_eq K sX sY hdX hdY
   have hfst := topologicalKrullDim_pullback_eq_add_fst K sX sY hdY
   have hsnd := topologicalKrullDim_pullback_eq_add_snd K sX sY hdX
@@ -899,8 +899,8 @@ end GraphChow
 section RingMap
 
 variable (K : Type u) [Field K] [IsAlgClosed K] {X Y : Scheme.{u}} (sX : X ⟶ Spec (.of K))
-  (sY : Y ⟶ Spec (.of K)) [IsProjectiveVariety K sX] [IsProjectiveVariety K sY]
-  (hX : IsRegular X) (hY : IsRegular Y) {dX dY : ℕ}
+  (sY : Y ⟶ Spec (.of K)) [AlgebraicGeometry.IsProjectiveVariety K sX] [AlgebraicGeometry.IsProjectiveVariety K sY]
+  (hX : AlgebraicGeometry.IsRegular X) (hY : AlgebraicGeometry.IsRegular Y) {dX dY : ℕ}
   (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞))
   (hdY : topologicalKrullDim Y = (dY : WithBot ℕ∞)) (f : X ⟶ Y) (hf : f ≫ sY = sX)
 

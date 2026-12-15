@@ -26,6 +26,7 @@ This file collects the formalizations of [Stacks, Tag 014Q], [Stacks, Tag 014X],
 * [Stacks, Tag 014R](https://stacks.math.columbia.edu/tag/014R)
 -/
 
+namespace Stacks
 section
 
 /-!
@@ -119,9 +120,10 @@ reuse.
 
 @[expose] public section
 
-open CategoryTheory Limits ZeroObject Pretriangulated HomotopicalAlgebra
+open _root_.CategoryTheory Limits ZeroObject Pretriangulated HomotopicalAlgebra
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type*} [Category* C] [Preadditive C] [HasBinaryBiproducts C]
 
@@ -145,6 +147,7 @@ abbrev Bounded (C : Type*) [Category* C] [Preadditive C] := (bounded C).FullSubc
 end CochainComplex
 
 namespace HomotopyCategory
+open scoped _root_.HomotopyCategory
 
 variable (C D : Type*) [Category* C] [Category* D] [Preadditive C] [Preadditive D]
 
@@ -153,7 +156,7 @@ variable {C} in
 homotopy category holds for the image of `K`: the quotient functor is injective on objects. -/
 lemma strictMap_quotient_obj_iff {ι : Type*} {c : ComplexShape ι}
     (P : ObjectProperty (HomologicalComplex C c)) (K : HomologicalComplex C c) :
-    P.strictMap (quotient C c) ((quotient C c).obj K) ↔ P K := by
+    P.strictMap (_root_.HomotopyCategory.quotient C c) ((_root_.HomotopyCategory.quotient C c).obj K) ↔ P K := by
   refine ⟨?_, fun h ↦ ⟨_, h⟩⟩
   rw [ObjectProperty.strictMap_iff]
   rintro ⟨L, h, hL⟩
@@ -168,13 +171,13 @@ lemma isTriangulatedClosed₃_strictMap_quotient [HasZeroObject C] [HasBinaryBip
     (P : ObjectProperty (CochainComplex C ℤ))
     (hP : ∀ ⦃K L : CochainComplex C ℤ⦄ (f : K ⟶ L),
       P K → P L → P (CochainComplex.mappingCone f)) :
-    (P.strictMap (quotient C (.up ℤ))).IsTriangulatedClosed₃ where
+    (P.strictMap (_root_.HomotopyCategory.quotient C (.up ℤ))).IsTriangulatedClosed₃ where
   ext₃' T hT h₁ h₂ := by
     obtain ⟨X₁, X₂, X₃, mor₁, mor₂, mor₃⟩ := T
     obtain ⟨K, rfl⟩ := X₁.quotient_obj_surjective
     obtain ⟨L, rfl⟩ := X₂.quotient_obj_surjective
-    obtain ⟨f, rfl⟩ := (quotient _ _).map_surjective mor₁
-    have hT' := mappingCone_triangleh_distinguished f
+    obtain ⟨f, rfl⟩ := (_root_.HomotopyCategory.quotient _ _).map_surjective mor₁
+    have hT' := _root_.HomotopyCategory.mappingCone_triangleh_distinguished f
     unfold CochainComplex.mappingCone.triangleh CochainComplex.mappingCone.triangle at hT'
     rw [Functor.mapTriangle_obj] at hT'
     refine ObjectProperty.prop_isoClosure ?_
@@ -187,21 +190,21 @@ lemma isTriangulatedClosed₃_strictMap_quotient [HasZeroObject C] [HasBinaryBip
 cochain complexes. -/
 @[stacks 013H "(7) K⁻(A), as a property of objects of K(A)", sga "4 XVII 2.2.10" "partial"]
 def minus : ObjectProperty (HomotopyCategory C (.up ℤ)) :=
-  (CochainComplex.minus C).strictMap (quotient _ _)
+  (CochainComplex.minus C).strictMap (_root_.HomotopyCategory.quotient _ _)
 
 variable {C} in
 /-- The image of a cochain complex in the homotopy category is bounded above if and only if the
 complex is bounded above. -/
 @[simp]
 lemma minus_quotient_obj_iff (K : CochainComplex C ℤ) :
-    minus C ((quotient _ _).obj K) ↔ CochainComplex.minus C K := by
+    minus C ((_root_.HomotopyCategory.quotient _ _).obj K) ↔ CochainComplex.minus C K := by
   unfold minus
   exact strictMap_quotient_obj_iff _ K
 
 /-- The property `minus C` contains a zero object. -/
 instance [HasZeroObject C] : (minus C).ContainsZero where
   exists_zero :=
-    ⟨(quotient _ _).obj 0, Functor.map_isZero _ (isZero_zero _), by
+    ⟨(_root_.HomotopyCategory.quotient _ _).obj 0, Functor.map_isZero _ (isZero_zero _), by
       simp only [minus_quotient_obj_iff, CochainComplex.minus_iff]
       exact ⟨0, inferInstance⟩⟩
 
@@ -212,7 +215,7 @@ instance : (minus C).IsStableUnderShift ℤ where
         obtain ⟨K : CochainComplex _ _, rfl⟩ := K.quotient_obj_surjective
         simp only [minus_quotient_obj_iff, CochainComplex.minus_iff] at hK
         obtain ⟨q, _⟩ := hK
-        rw [ObjectProperty.prop_shift_iff, shift_quotient_obj,
+        rw [ObjectProperty.prop_shift_iff, _root_.HomotopyCategory.shift_quotient_obj,
           minus_quotient_obj_iff, CochainComplex.minus_iff]
         exact ⟨q - n, K.isStrictlyLE_shift q n (q - n) (by lia)⟩ }
 
@@ -245,21 +248,21 @@ end Minus
 cochain complexes. -/
 @[stacks 013H "(7) Kᵇ(A), as a property of objects of K(A)", sga "4 XVII 2.2.10" "partial"]
 def bounded : ObjectProperty (HomotopyCategory C (.up ℤ)) :=
-  (CochainComplex.bounded C).strictMap (quotient _ _)
+  (CochainComplex.bounded C).strictMap (_root_.HomotopyCategory.quotient _ _)
 
 variable {C} in
 /-- The image of a cochain complex in the homotopy category is bounded if and only if the complex
 is bounded. -/
 @[simp]
 lemma bounded_quotient_obj_iff (K : CochainComplex C ℤ) :
-    bounded C ((quotient _ _).obj K) ↔ CochainComplex.bounded C K := by
+    bounded C ((_root_.HomotopyCategory.quotient _ _).obj K) ↔ CochainComplex.bounded C K := by
   unfold bounded
   exact strictMap_quotient_obj_iff _ K
 
 /-- The property `bounded C` contains a zero object. -/
 instance [HasZeroObject C] : (bounded C).ContainsZero where
   exists_zero :=
-    ⟨(quotient _ _).obj 0, Functor.map_isZero _ (isZero_zero _), by
+    ⟨(_root_.HomotopyCategory.quotient _ _).obj 0, Functor.map_isZero _ (isZero_zero _), by
       simp only [bounded_quotient_obj_iff, CochainComplex.bounded_iff]
       exact ⟨0, 0, inferInstance, inferInstance⟩⟩
 
@@ -270,7 +273,7 @@ instance : (bounded C).IsStableUnderShift ℤ where
         obtain ⟨K : CochainComplex _ _, rfl⟩ := K.quotient_obj_surjective
         simp only [bounded_quotient_obj_iff, CochainComplex.bounded_iff] at hK
         obtain ⟨a, b, _, _⟩ := hK
-        rw [ObjectProperty.prop_shift_iff, shift_quotient_obj,
+        rw [ObjectProperty.prop_shift_iff, _root_.HomotopyCategory.shift_quotient_obj,
           bounded_quotient_obj_iff, CochainComplex.bounded_iff]
         exact ⟨a - n, b - n, K.isStrictlyGE_shift a n (a - n) (by lia),
           K.isStrictlyLE_shift b n (b - n) (by lia)⟩ }
@@ -304,6 +307,7 @@ end Bounded
 end HomotopyCategory
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C D : Type*} [Category* C] [Category* D] [Preadditive C] [Preadditive D]
 variable (F : C ⥤ D) [F.Additive]
@@ -354,7 +358,7 @@ def mapHomotopyCategoryMinus : HomotopyCategory.Minus C ⥤ HomotopyCategory.Min
     (mapHomotopyCategoryMinus_obj F)
 
 /-- The functor `F.mapHomotopyCategoryMinus` commutes with the shifts. -/
-noncomputable instance : F.mapHomotopyCategoryMinus.CommShift ℤ :=
+noncomputable instance : (Functor.mapHomotopyCategoryMinus F).CommShift ℤ :=
   inferInstanceAs (((HomotopyCategory.minus D).lift
     (HomotopyCategory.Minus.ι C ⋙ F.mapHomotopyCategory (.up ℤ))
     (mapHomotopyCategoryMinus_obj F)).CommShift ℤ)
@@ -364,7 +368,7 @@ functor on bounded-above homotopy categories of cochain complexes. -/
 @[stacks 014X "bounded-above homotopy categories"]
 instance isTriangulated_mapHomotopyCategoryMinus [HasZeroObject C] [HasBinaryBiproducts C]
     [HasZeroObject D] [HasBinaryBiproducts D] :
-    F.mapHomotopyCategoryMinus.IsTriangulated :=
+    (Functor.mapHomotopyCategoryMinus F).IsTriangulated :=
   ObjectProperty.isTriangulated_lift (HomotopyCategory.minus D)
     (HomotopyCategory.Minus.ι C ⋙ F.mapHomotopyCategory (.up ℤ))
     (mapHomotopyCategoryMinus_obj F)
@@ -377,7 +381,7 @@ def mapHomotopyCategoryBounded : HomotopyCategory.Bounded C ⥤ HomotopyCategory
     (mapHomotopyCategoryBounded_obj F)
 
 /-- The functor `F.mapHomotopyCategoryBounded` commutes with the shifts. -/
-noncomputable instance : F.mapHomotopyCategoryBounded.CommShift ℤ :=
+noncomputable instance : (Functor.mapHomotopyCategoryBounded F).CommShift ℤ :=
   inferInstanceAs (((HomotopyCategory.bounded D).lift
     (HomotopyCategory.Bounded.ι C ⋙ F.mapHomotopyCategory (.up ℤ))
     (mapHomotopyCategoryBounded_obj F)).CommShift ℤ)
@@ -387,7 +391,7 @@ bounded homotopy categories of cochain complexes. -/
 @[stacks 014X "bounded homotopy categories"]
 instance isTriangulated_mapHomotopyCategoryBounded [HasZeroObject C] [HasBinaryBiproducts C]
     [HasZeroObject D] [HasBinaryBiproducts D] :
-    F.mapHomotopyCategoryBounded.IsTriangulated :=
+    (Functor.mapHomotopyCategoryBounded F).IsTriangulated :=
   ObjectProperty.isTriangulated_lift (HomotopyCategory.bounded D)
     (HomotopyCategory.Bounded.ι C ⋙ F.mapHomotopyCategory (.up ℤ))
     (mapHomotopyCategoryBounded_obj F)
@@ -522,11 +526,12 @@ triangulated categories makes its middle component an isomorphism.
 * [Stacks project, Tag 014L](https://stacks.math.columbia.edu/tag/014L)
 -/
 
-open CategoryTheory Limits ZeroObject Pretriangulated
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits ZeroObject Pretriangulated
 
 @[expose] public section
 
 namespace HomotopyCategory
+open scoped _root_.HomotopyCategory
 
 section
 
@@ -543,17 +548,17 @@ lemma isTriangulated_strictMap_quotient (P : ObjectProperty (CochainComplex C �
     (hzero : P 0) (hshift : ∀ (K : CochainComplex C ℤ) (n : ℤ), P K → P (K⟦n⟧))
     (hcone : ∀ {K L : CochainComplex C ℤ} (f : K ⟶ L), P K → P L →
       P (CochainComplex.mappingCone f)) :
-    (P.strictMap (quotient C (ComplexShape.up ℤ))).IsTriangulated := by
+    (P.strictMap (_root_.HomotopyCategory.quotient C (ComplexShape.up ℤ))).IsTriangulated := by
   have hiff := strictMap_quotient_obj_iff (c := ComplexShape.up ℤ) P
-  have : (P.strictMap (quotient C (ComplexShape.up ℤ))).ContainsZero :=
-    ⟨⟨(quotient _ _).obj 0, Functor.map_isZero _ (isZero_zero _), (hiff 0).2 hzero⟩⟩
-  have : (P.strictMap (quotient C (ComplexShape.up ℤ))).IsStableUnderShift ℤ :=
+  have : (P.strictMap (_root_.HomotopyCategory.quotient C (ComplexShape.up ℤ))).ContainsZero :=
+    ⟨⟨(_root_.HomotopyCategory.quotient _ _).obj 0, Functor.map_isZero _ (isZero_zero _), (hiff 0).2 hzero⟩⟩
+  have : (P.strictMap (_root_.HomotopyCategory.quotient C (ComplexShape.up ℤ))).IsStableUnderShift ℤ :=
     ⟨fun n ↦ ⟨fun X hX ↦ by
       obtain ⟨K : CochainComplex _ _, rfl⟩ := X.quotient_obj_surjective
       rw [hiff] at hX
-      rw [ObjectProperty.prop_shift_iff, shift_quotient_obj, hiff]
+      rw [ObjectProperty.prop_shift_iff, _root_.HomotopyCategory.shift_quotient_obj, hiff]
       exact hshift _ _ hX⟩⟩
-  have : (P.strictMap (quotient C (ComplexShape.up ℤ))).IsTriangulatedClosed₃ :=
+  have : (P.strictMap (_root_.HomotopyCategory.quotient C (ComplexShape.up ℤ))).IsTriangulatedClosed₃ :=
     isTriangulatedClosed₃_strictMap_quotient P fun _ _ f ↦ hcone f
   exact { toIsTriangulatedClosed₂ := .of_isTriangulatedClosed₃ }
 
@@ -568,9 +573,9 @@ For `K⁺(A)` this is `(HomotopyCategory.plus A).IsTriangulated`. -/
   sga "4½ Etat_0 1.2.3" "(A)"]
 public theorem isTriangulated_minus_bounded
     (A : Type*) [Category* A] [Preadditive A] [HasZeroObject A] [HasBinaryBiproducts A] :
-    ((CochainComplex.minus A).strictMap (quotient A (ComplexShape.up ℤ))).IsTriangulated ∧
+    ((CochainComplex.minus A).strictMap (_root_.HomotopyCategory.quotient A (ComplexShape.up ℤ))).IsTriangulated ∧
       ((CochainComplex.plus A ⊓ CochainComplex.minus A).strictMap
-        (quotient A (ComplexShape.up ℤ))).IsTriangulated := by
+        (_root_.HomotopyCategory.quotient A (ComplexShape.up ℤ))).IsTriangulated := by
   refine ⟨inferInstanceAs (minus A).IsTriangulated,
     isTriangulated_strictMap_quotient _ ⟨⟨0, inferInstance⟩, ⟨0, inferInstance⟩⟩ ?_ ?_⟩
   · rintro K n ⟨⟨k, _⟩, ⟨l, _⟩⟩
@@ -584,7 +589,7 @@ public theorem isTriangulated_minus_bounded
 
 section Twist
 
-open Category CochainComplex HomologicalComplex
+open Category CochainComplex _root_.CochainComplex _root_.HomologicalComplex
 
 universe v u
 
@@ -603,16 +608,16 @@ morphism of the sequence, i.e. `(𝟙, e, 𝟙)` is an isomorphism of distinguis
 public theorem exists_trianglehOfDegreewiseSplit_of_distinguished
     {𝒜 : Type u} [Category.{v} 𝒜] [Preadditive 𝒜] [HasZeroObject 𝒜] [HasBinaryBiproducts 𝒜]
     {A C : CochainComplex 𝒜 ℤ} {B : HomotopyCategory 𝒜 (ComplexShape.up ℤ)}
-    (a : (quotient 𝒜 (ComplexShape.up ℤ)).obj A ⟶ B)
-    (b : B ⟶ (quotient 𝒜 (ComplexShape.up ℤ)).obj C)
-    (c : (quotient 𝒜 (ComplexShape.up ℤ)).obj C ⟶
-      ((quotient 𝒜 (ComplexShape.up ℤ)).obj A)⟦(1 : ℤ)⟧)
+    (a : (_root_.HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ)).obj A ⟶ B)
+    (b : B ⟶ (_root_.HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ)).obj C)
+    (c : (_root_.HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ)).obj C ⟶
+      ((_root_.HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ)).obj A)⟦(1 : ℤ)⟧)
     (hT : Triangle.mk a b c ∈ distTriang (HomotopyCategory 𝒜 (ComplexShape.up ℤ))) :
     ∃ (B' : CochainComplex 𝒜 ℤ) (f : A ⟶ B') (g : B' ⟶ C) (w : f ≫ g = 0)
       (σ : ∀ n, ((ShortComplex.mk f g w).map (eval 𝒜 (ComplexShape.up ℤ) n)).Splitting)
-      (e : B ≅ (quotient 𝒜 (ComplexShape.up ℤ)).obj B'),
-      a ≫ e.hom = (quotient 𝒜 (ComplexShape.up ℤ)).map f ∧
-        e.hom ≫ (quotient 𝒜 (ComplexShape.up ℤ)).map g = b ∧
+      (e : B ≅ (_root_.HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ)).obj B'),
+      a ≫ e.hom = (_root_.HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ)).map f ∧
+        e.hom ≫ (_root_.HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ)).map g = b ∧
         c = (trianglehOfDegreewiseSplit (.mk f g w) σ).mor₃ := by
   -- lift `c` to a morphism of complexes `φ : C ⟶ A⟦1⟧`
   obtain ⟨φ, hφ⟩ : ∃ φ : C ⟶ A⟦(1 : ℤ)⟧,
@@ -681,7 +686,7 @@ on the same side as they are.
 
 @[expose] public section
 
-open CategoryTheory Limits Pretriangulated
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits Pretriangulated
 
 /-- The middle object of a split short complex is zero when its two outer objects are. -/
 lemma CategoryTheory.ShortComplex.Splitting.isZero_X₂ {D : Type*} [Category* D] [Preadditive D]
@@ -691,6 +696,7 @@ lemma CategoryTheory.ShortComplex.Splitting.isZero_X₂ {D : Type*} [Category* D
     zero_comp, add_zero]
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type*} [Category* C] [Preadditive C]
 
@@ -699,24 +705,25 @@ when its outer terms are. -/
 lemma isStrictlyGE_X₂_of_degreewiseSplit (S : ShortComplex (CochainComplex C ℤ))
     (σ : ∀ n, (S.map (HomologicalComplex.eval C (ComplexShape.up ℤ) n)).Splitting) (a : ℤ)
     [S.X₁.IsStrictlyGE a] [S.X₃.IsStrictlyGE a] : S.X₂.IsStrictlyGE a := by
-  rw [isStrictlyGE_iff]
+  rw [_root_.CochainComplex.isStrictlyGE_iff]
   intro i hi
-  exact (σ i).isZero_X₂ (S.X₁.isZero_of_isStrictlyGE a i) (S.X₃.isZero_of_isStrictlyGE a i)
+  exact (CategoryTheory.ShortComplex.Splitting.isZero_X₂ (σ i) (S.X₁.isZero_of_isStrictlyGE a i) (S.X₃.isZero_of_isStrictlyGE a i))
 
 /-- The middle term of a termwise split exact sequence of cochain complexes is strictly `≤ b`
 when its outer terms are. -/
 lemma isStrictlyLE_X₂_of_degreewiseSplit (S : ShortComplex (CochainComplex C ℤ))
     (σ : ∀ n, (S.map (HomologicalComplex.eval C (ComplexShape.up ℤ) n)).Splitting) (b : ℤ)
     [S.X₁.IsStrictlyLE b] [S.X₃.IsStrictlyLE b] : S.X₂.IsStrictlyLE b := by
-  rw [isStrictlyLE_iff]
+  rw [_root_.CochainComplex.isStrictlyLE_iff]
   intro i hi
-  exact (σ i).isZero_X₂ (S.X₁.isZero_of_isStrictlyLE b i) (S.X₃.isZero_of_isStrictlyLE b i)
+  exact (CategoryTheory.ShortComplex.Splitting.isZero_X₂ (σ i) (S.X₁.isZero_of_isStrictlyLE b i) (S.X₃.isZero_of_isStrictlyLE b i))
 
 end CochainComplex
 
 namespace HomotopyCategory
+open scoped _root_.HomotopyCategory
 
-open CochainComplex
+open CochainComplex _root_.CochainComplex
 
 variable {C : Type*} [Category* C] [Preadditive C] [HasZeroObject C] [HasBinaryBiproducts C]
 
@@ -745,18 +752,18 @@ below complexes, i.e. a short complex `S` of bounded below cochain complexes wit
 embeds fully faithfully. -/
 @[stacks 014Q "the same definition for K⁺(A): distinguished iff isomorphic to the triangle of \
 a termwise split exact sequence of bounded below complexes"]
-theorem Plus.distinguished_iff_iso_trianglehOfDegreewiseSplit (T : Triangle (Plus C)) :
-    T ∈ distTriang (Plus C) ↔ ∃ (S : ShortComplex (CochainComplex C ℤ))
+theorem Plus.distinguished_iff_iso_trianglehOfDegreewiseSplit (T : Triangle (_root_.HomotopyCategory.Plus C)) :
+    T ∈ distTriang (_root_.HomotopyCategory.Plus C) ↔ ∃ (S : ShortComplex (CochainComplex C ℤ))
       (σ : ∀ n, (S.map (HomologicalComplex.eval C (ComplexShape.up ℤ) n)).Splitting),
       CochainComplex.plus C S.X₁ ∧ CochainComplex.plus C S.X₂ ∧ CochainComplex.plus C S.X₃ ∧
-        Nonempty ((Plus.ι C).mapTriangle.obj T ≅ trianglehOfDegreewiseSplit S σ) := by
+        Nonempty ((_root_.HomotopyCategory.Plus.ι C).mapTriangle.obj T ≅ trianglehOfDegreewiseSplit S σ) := by
   refine ⟨fun hT ↦ ?_, fun ⟨S, σ, _, _, _, ⟨e⟩⟩ ↦
     isomorphic_distinguished _ (trianglehOfDegreewiseSplit_distinguished S σ) _ e⟩
   obtain ⟨S, σ, h₁, h₃, he⟩ := exists_iso_trianglehOfDegreewiseSplit_of_distinguished _ hT
   have p₁ : CochainComplex.plus C S.X₁ := by
-    rw [h₁]; exact (plus_quotient_obj_iff _).1 T.obj₁.property
+    rw [h₁]; exact (_root_.HomotopyCategory.plus_quotient_obj_iff _).1 T.obj₁.property
   have p₃ : CochainComplex.plus C S.X₃ := by
-    rw [h₃]; exact (plus_quotient_obj_iff _).1 T.obj₃.property
+    rw [h₃]; exact (_root_.HomotopyCategory.plus_quotient_obj_iff _).1 T.obj₃.property
   obtain ⟨a₁, _⟩ := p₁
   obtain ⟨a₃, _⟩ := p₃
   have := S.X₁.isStrictlyGE_of_ge (min a₁ a₃) a₁ (min_le_left _ _)
@@ -856,7 +863,7 @@ triangles), 014I/011J (termwise split exact sequences and their associated trian
 (termwise split injections), 011G (shift functor).
 -/
 
-open CategoryTheory CategoryTheory.Pretriangulated
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Pretriangulated
 
 universe v u
 
@@ -938,7 +945,7 @@ structure TermwiseSplitInj (X Y : Cpx A) where
 of [Stacks, Tag 014G]: in each degree the recorded data form a biproduct bicone exhibiting
 `Y^n ≅ X^n ⊞ (compl n)` with `α^n` as the first inclusion. -/
 lemma TermwiseSplitInj.isDegreewiseSummandInclusion {X Y : Cpx A} (α : TermwiseSplitInj X Y) :
-    α.hom.IsDegreewiseSummandInclusion :=
+    (Stacks.HomologicalComplex.Hom.IsDegreewiseSummandInclusion α.hom) :=
   (HomologicalComplex.Hom.isDegreewiseSummandInclusion_iff α.hom).2 fun n => by
     let b : Limits.BinaryBicone (X.X n) (α.compl n) :=
       { pt := Y.X n, fst := α.retr n, snd := α.proj n, inl := α.hom.f n, inr := α.incl n
@@ -1585,3 +1592,4 @@ add_to_stacks 013H "(6) K(A), with homotopy classes of maps as morphisms (at `Co
 add_to_stacks 013H "(7) K⁺(A), as a property of objects of K(A)" HomotopyCategory.plus
 
 add_to_stacks 013H "(7) K⁺(A)" HomotopyCategory.Plus
+end Stacks

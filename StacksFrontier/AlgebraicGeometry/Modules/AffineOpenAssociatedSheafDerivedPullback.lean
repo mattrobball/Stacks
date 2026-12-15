@@ -36,38 +36,41 @@ one on `CategoryTheory.SheafOfModules`; the two are identified by
 * [Stacks Project, Tag 01BJ](https://stacks.math.columbia.edu/tag/01BJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.AssociatedSheaf (associatedSheafFunctor)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 namespace AlgebraicGeometry.IsAffineOpen
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.IsAffineOpen
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X : Scheme.{u}} {V : X.Opens} (hV : IsAffineOpen V)
+variable {X : AlgebraicGeometry.Scheme.{u}} {V : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
 
 /-- **The complex of associated sheaves on an affine open is the derived pullback along
 `V ≅ Spec Γ(X, V)` of the complex of associated sheaves on `Spec Γ(X, V)`.** -/
 def associatedSheafComplexIsoDerivedPullback :
     (associatedSheafFunctor.{u, u} V.toScheme.toRingedSpace
           V.topIso.inv.hom).mapHomologicalComplex (ComplexShape.up ℤ) ⋙ DerivedCategory.Q ≅
-      (associatedSheafFunctor.{u, u} (Spec Γ(X, V)).toRingedSpace
-          (Scheme.ΓSpecIso Γ(X, V)).inv.hom).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
-        DerivedCategory.Q ⋙ derivedPullback hV.isoSpecRingedSpaceHom := by
+      (associatedSheafFunctor.{u, u} (AlgebraicGeometry.Spec Γ(X, V)).toRingedSpace
+          (AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, V)).inv.hom).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
+        DerivedCategory.Q ⋙ derivedPullback (isoSpecRingedSpaceHom hV) := by
   refine Functor.isoWhiskerRight (Functor.mapHomologicalComplexCompIso
-      hV.associatedSheafPullbackIso (ComplexShape.up ℤ)).symm DerivedCategory.Q ≪≫ ?_
+      (associatedSheafPullbackIso hV) (ComplexShape.up ℤ)).symm DerivedCategory.Q ≪≫ ?_
   refine Functor.associator _ _ _ ≪≫ ?_
   refine Functor.isoWhiskerLeft _
-    ((modulePullback hV.isoSpecRingedSpaceHom).mapDerivedCategoryFactors).symm ≪≫ ?_
+    ((modulePullback (isoSpecRingedSpaceHom hV)).mapDerivedCategoryFactors).symm ≪≫ ?_
   exact Functor.isoWhiskerLeft _ (Functor.isoWhiskerLeft DerivedCategory.Q
     (Stacks.Cohomology.DerivedPullbackAlongIso.derivedPullbackIsoMapDerivedCategoryOfIsIso
-      hV.isoSpecRingedSpaceHom).symm)
+      (isoSpecRingedSpaceHom hV)).symm)
 
 end AlgebraicGeometry.IsAffineOpen
 
 end
+end Stacks

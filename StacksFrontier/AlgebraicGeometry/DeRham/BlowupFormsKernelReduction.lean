@@ -37,7 +37,7 @@ images along `b` of its kernel vanish.  This is the reduction the source's proof
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open Stacks.SchemeCohomology (hom)
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
   (derivedPushforward derivedPushforwardUnit)
 
@@ -53,10 +53,10 @@ namespace Stacks.DeRham
 theorem isIso_homology_derivedPushforward_map_of_shortExact {L X : Scheme.{u}} (b : L ⟶ X)
     {S : ShortComplex L.Modules} (hS : S.ShortExact)
     (hK : ∀ q : ℤ, 1 ≤ q → IsZero ((DerivedCategory.homologyFunctor X.Modules q).obj
-      ((schemeDerivedPushforward b).obj ((DerivedCategory.singleFunctor L.Modules 0).obj S.X₁))))
+      ((AlgebraicGeometry.schemeDerivedPushforward b).obj ((DerivedCategory.singleFunctor L.Modules 0).obj S.X₁))))
     {q : ℤ} (hq : 1 ≤ q) :
     IsIso ((DerivedCategory.homologyFunctor X.Modules q).map
-      ((schemeDerivedPushforward b).map
+      ((AlgebraicGeometry.schemeDerivedPushforward b).map
         ((DerivedCategory.singleFunctor L.Modules 0).map S.g))) := by
   let : (derivedPushforward (hom b)).CommShift ℤ :=
     Functor.IsRightDerivedFunctor.commShift (derivedPushforward (hom b))
@@ -86,28 +86,28 @@ it is the `a`-th exterior power of the epimorphism `j^*Ω_{L/S} ⟶ Ω_{E/S}`
 ([Stacks, Tag 01CJ]). -/
 theorem epi_relativeDifferentialFormsMap_of_isClosedImmersion {E L S : Scheme.{u}} (j : E ⟶ L)
     [IsClosedImmersion j] (p : L ⟶ S) (a : ℕ) :
-    Epi (Scheme.Hom.relativeDifferentialFormsMap j p (j ≫ p) (𝟙 S) (by simp) (a : ℤ)) := by
+    Epi (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap j p (j ≫ p) (𝟙 S) (by simp) (a : ℤ)) := by
   have hc : j ≫ p = (j ≫ p) ≫ 𝟙 S := by simp
   have he := Stacks.ConormalSequenceRight.epi_relativeDifferentialsMap j p hc
-  have h : Epi ((Scheme.Hom.relativeDifferentialFormsComparison j p (j ≫ p) (𝟙 S)
+  have h : Epi ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsComparison j p (j ≫ p) (𝟙 S)
       hc).app (a : ℤ)) :=
-    @_root_.SheafOfModules.ExtPresentation.epi_extDesc_app _ _ _ _ _ _
-      (Scheme.Modules.exteriorGenerator _) (Scheme.Modules.exteriorGenerator _)
-      (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _)
-      (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _)
-      (Scheme.Hom.relativeDifferentialsMap j p (j ≫ p) (𝟙 S) hc) he a
-  unfold Scheme.Hom.relativeDifferentialFormsMap
+    @SheafOfModules.ExtPresentation.epi_extDesc_app _ _ _ _ _ _
+      (AlgebraicGeometry.Scheme.Modules.exteriorGenerator _) (AlgebraicGeometry.Scheme.Modules.exteriorGenerator _)
+      (AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _)
+      (AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap j p (j ≫ p) (𝟙 S) hc) he a
+  unfold AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap
   exact epi_comp' (@IsIso.epi_of_iso _ _ _ _ _ (Iso.isIso_hom _)) h
 
 /-- **The restriction of forms to a closed subscheme is surjective**: for a closed immersion
 `j : E ⟶ L`, the map `Ω^a_{L/S} ⟶ j_*Ω^a_{E/S}` is an epimorphism. -/
 theorem epi_formsDirectImageComparison_of_isClosedImmersion {E L S : Scheme.{u}} (j : E ⟶ L)
     [IsClosedImmersion j] (p : L ⟶ S) (a : ℕ) :
-    Epi (Scheme.Hom.formsDirectImageComparison j p (a : ℤ)) := by
-  have := Stacks.ClosedImmersion.epi_unit_app j (Scheme.Hom.relativeDifferentialForms p a)
+    Epi (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison j p (a : ℤ)) := by
+  have := Stacks.ClosedImmersion.epi_unit_app j (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms p a)
   have := epi_relativeDifferentialFormsMap_of_isClosedImmersion j p a
   have : Epi ((Scheme.Modules.pushforward j).map
-      (Scheme.Hom.relativeDifferentialFormsMap j p (j ≫ p) (𝟙 S) (by simp) (a : ℤ))) :=
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap j p (j ≫ p) (𝟙 S) (by simp) (a : ℤ))) :=
     have := Stacks.ClosedImmersion.preservesEpimorphisms_pushforward j
     inferInstance
   exact epi_comp' inferInstance this
@@ -119,12 +119,12 @@ direct images along `b` of its kernel vanish, then
 theorem isIso_formsRestrictionHomology_of_kernel {X L E S : Scheme.{u}} (b : L ⟶ X)
     (j : E ⟶ L) [IsClosedImmersion j] (p : L ⟶ S) (a : ℕ)
     (hK : ∀ q : ℤ, 1 ≤ q → IsZero ((DerivedCategory.homologyFunctor X.Modules q).obj
-      ((schemeDerivedPushforward b).obj ((DerivedCategory.singleFunctor L.Modules 0).obj
-        (kernel (Scheme.Hom.formsDirectImageComparison j p (a : ℤ)))))))
+      ((AlgebraicGeometry.schemeDerivedPushforward b).obj ((DerivedCategory.singleFunctor L.Modules 0).obj
+        (kernel (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison j p (a : ℤ)))))))
     {q : ℤ} (hq : 1 ≤ q) : IsIso (formsRestrictionHomology b j p a q) := by
   have := epi_formsDirectImageComparison_of_isClosedImmersion j p a
-  have hS : (ShortComplex.mk (kernel.ι (Scheme.Hom.formsDirectImageComparison j p (a : ℤ)))
-      (Scheme.Hom.formsDirectImageComparison j p (a : ℤ)) (kernel.condition _)).ShortExact :=
+  have hS : (ShortComplex.mk (kernel.ι (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison j p (a : ℤ)))
+      (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison j p (a : ℤ)) (kernel.condition _)).ShortExact :=
     { exact := ShortComplex.exact_of_f_is_kernel _ (kernelIsKernel _) }
   exact isIso_homology_derivedPushforward_map_of_shortExact b hS hK hq
 

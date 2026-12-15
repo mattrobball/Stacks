@@ -98,11 +98,13 @@ claimed.
 * [Stacks Project, Tag 00NW](https://stacks.math.columbia.edu/tag/00NW)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace Module
+open scoped _root_.Module
 
 variable {R M : Type u} [CommRing R] [AddCommGroup M] [Module R M]
 
@@ -113,7 +115,7 @@ localizations has a finite basis. -/
 private theorem exists_span_eq_top_nonempty_basis_away {d : ℕ}
     (h : Module.IsFiniteLocallyFreeOfRank R M d) :
     ∃ s : Set R, Ideal.span s = ⊤ ∧
-      ∀ g ∈ s, Nonempty (Basis (Fin d) (Localization.Away g) (LocalizedModule.Away g M)) := by
+      ∀ g ∈ s, Nonempty (Module.Basis (Fin d) (Localization.Away g) (LocalizedModule.Away g M)) := by
   obtain ⟨ι, f, hspan, hbasis⟩ := h
   refine ⟨Set.range f, by simpa using hspan, ?_⟩
   rintro g ⟨i, rfl⟩
@@ -177,7 +179,7 @@ theorem isFiniteLocallyFreeOfRank_one_of_invertible [Module.Invertible R M] :
   obtain ⟨e⟩ := Module.Invertible.free_iff_linearEquiv
     (R := Localization.Away (x : R))
     (M := LocalizedModule (Submonoid.powers (x : R)) M) |>.mp inferInstance
-  exact ⟨(Basis.singleton (Fin 1) (Localization.Away (x : R))).map e.symm⟩
+  exact ⟨(Module.Basis.singleton (Fin 1) (Localization.Away (x : R))).map e.symm⟩
 
 /-- **An `R`-module is invertible exactly when it is finite locally free of rank one.** This is
 the characterization Mathlib's `PicardGroup` file records as a `TODO` and the one Tag 0C0T's
@@ -191,3 +193,4 @@ theorem isFiniteLocallyFreeOfRank_one_iff_invertible :
 end Module
 
 end
+end Stacks

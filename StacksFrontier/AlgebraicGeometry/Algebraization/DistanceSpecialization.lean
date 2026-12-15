@@ -48,7 +48,7 @@ open IrreducibleClosedsCodim
 /-- Specialization reverses the order on closures of points. -/
 private theorem closureSingleton_le_of_specializes {Y : Type u} [TopologicalSpace Y] {x y : Y}
     (h : x ⤳ y) :
-    IrreducibleCloseds.closureSingleton y ≤ IrreducibleCloseds.closureSingleton x :=
+    Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton y ≤ Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton x :=
   Specializes.closure_subset h
 
 /-- The closure of a point covers the closure of an immediate specialization of it: a
@@ -56,8 +56,8 @@ strictly intermediate irreducible closed subset would have a strictly intermedia
 point. -/
 private theorem closureSingleton_covBy_of_isImmediateSpecialization
     {Y : Type u} [TopologicalSpace Y] [QuasiSober Y] [T0Space Y]
-    {x y : Y} (h : IsImmediateSpecialization x y) :
-    IrreducibleCloseds.closureSingleton y ⋖ IrreducibleCloseds.closureSingleton x := by
+    {x y : Y} (h : Stacks.TopologicalSpace.IsImmediateSpecialization x y) :
+    Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton y ⋖ Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton x := by
   have hne : closure ({y} : Set Y) ≠ closure ({x} : Set Y) := by
     intro heq
     exact h.2.1 (inseparable_iff_closure_eq.mpr heq.symm).eq
@@ -75,19 +75,19 @@ private theorem closureSingleton_covBy_of_isImmediateSpecialization
 
 /-- Move a system ending at `y` to one ending at the generic point `y'` of an immediate
 specialization, by enlarging its last upper endpoint to the closure of `y'`. -/
-private def specializeDistanceSystem {Y : Scheme.{u}} [IsNoetherian Y]
-    {Z : Closeds Y} {y' y : Y} (h : IsImmediateSpecialization y' y)
+private def specializeDistanceSystem {Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y]
+    {Z : Closeds Y} {y' y : Y} (h : Stacks.TopologicalSpace.IsImmediateSpecialization y' y)
     (s : DistanceSystem Y Z y) :
     DistanceSystem Y Z y' := by
   classical
   refine ⟨s.k, s.V,
-    Function.update s.W (Fin.last s.k) (IrreducibleCloseds.closureSingleton y'), ?_, ?_,
+    Function.update s.W (Fin.last s.k) (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton y'), ?_, ?_,
     s.V_zero_subset, ?_⟩
   · intro i
     by_cases hi : i = Fin.last s.k
     · subst i
       simp only [Function.update_self]
-      have hVW : s.V (Fin.last s.k) ≤ IrreducibleCloseds.closureSingleton y := by
+      have hVW : s.V (Fin.last s.k) ≤ Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton y := by
         simpa [s.W_last_eq_closureSingleton] using s.V_le_W (Fin.last s.k)
       exact le_trans hVW (closureSingleton_le_of_specializes h.1)
     · rw [Function.update_of_ne hi]
@@ -100,31 +100,31 @@ private def specializeDistanceSystem {Y : Scheme.{u}} [IsNoetherian Y]
 /-- Enlarging the last upper endpoint across one immediate specialization raises the weight
 by at most one: the last ascending codimension grows by exactly one and no descending
 codimension changes. -/
-private theorem specializeDistanceSystem_weight_le {Y : Scheme.{u}} [IsNoetherian Y]
+private theorem specializeDistanceSystem_weight_le {Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y]
     (hY : IrreducibleClosedsCodim.IsCatenarySpace Y) {Z : Closeds Y}
-    {y' y : Y} (h : IsImmediateSpecialization y' y)
+    {y' y : Y} (h : Stacks.TopologicalSpace.IsImmediateSpecialization y' y)
     (s : DistanceSystem Y Z y) :
     (specializeDistanceSystem h s).weight ≤ s.weight + 1 := by
   classical
   let t := specializeDistanceSystem h s
   let last : Fin (s.k + 1) := Fin.last s.k
-  have hlast : s.W last = IrreducibleCloseds.closureSingleton y :=
+  have hlast : s.W last = Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton y :=
     s.W_last_eq_closureSingleton
   have hVW : s.V last ≤ s.W last := s.V_le_W last
-  have hWW' : s.W last ≤ IrreducibleCloseds.closureSingleton y' :=
+  have hWW' : s.W last ≤ Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton y' :=
     hlast ▸ closureSingleton_le_of_specializes h.1
-  have hcover : IrreducibleCloseds.closureSingleton y ⋖
-      IrreducibleCloseds.closureSingleton y' :=
+  have hcover : Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton y ⋖
+      Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton y' :=
     closureSingleton_covBy_of_isImmediateSpecialization h
-  have hcod : topCodim (s.V last) (IrreducibleCloseds.closureSingleton y') =
+  have hcod : topCodim (s.V last) (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton y') =
       topCodim (s.V last) (s.W last) + 1 := by
     rw [topCodim_additive_of_catenary hY (s.V last) (s.W last)
-      (IrreducibleCloseds.closureSingleton y') hVW hWW', hlast,
+      (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton y') hVW hWW', hlast,
       topCodim_eq_one_of_covby _ _ hcover]
   have hupLast : t.upCodimension last = s.upCodimension last + 1 := by
     change (topCodim (s.V last)
       (Function.update s.W (Fin.last s.k)
-        (IrreducibleCloseds.closureSingleton y') last)).toNat =
+        (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton y') last)).toNat =
       (topCodim (s.V last) (s.W last)).toNat + 1
     rw [Function.update_self, hcod]
     cases hval : topCodim (s.V last) (s.W last) with
@@ -138,7 +138,7 @@ private theorem specializeDistanceSystem_weight_le {Y : Scheme.{u}} [IsNoetheria
     · have hj' : j ≠ Fin.last s.k := by simpa [last] using hj
       change (topCodim (s.V j)
         (Function.update s.W (Fin.last s.k)
-          (IrreducibleCloseds.closureSingleton y') j)).toNat =
+          (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton y') j)).toNat =
             s.upCodimension j + if j = last then 1 else 0
       rw [Function.update_of_ne hj']
       change (topCodim (s.V j) (s.W j)).toNat =
@@ -147,7 +147,7 @@ private theorem specializeDistanceSystem_weight_le {Y : Scheme.{u}} [IsNoetheria
   have hdown (j : Fin s.k) : t.downCodimension j = s.downCodimension j := by
     change (topCodim (s.V (Fin.succ j))
       (Function.update s.W (Fin.last s.k)
-        (IrreducibleCloseds.closureSingleton y') (Fin.castSucc j))).toNat =
+        (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton y') (Fin.castSucc j))).toNat =
           s.downCodimension j
     rw [Function.update_of_ne (Fin.castSucc_ne_last j)]
     rfl
@@ -194,9 +194,9 @@ private theorem specializeDistanceSystem_weight_le {Y : Scheme.{u}} [IsNoetheria
 closed subset by at most one when passing from the special point to the generic point. -/
 @[stacks 0EIY "immediate_specialization_bound"]
 public theorem distanceFunction_le_add_one_of_isImmediateSpecialization
-    (Y : Scheme.{u}) [IsNoetherian Y] (Z : Closeds Y)
+    (Y : Scheme.{u}) [AlgebraicGeometry.IsNoetherian Y] (Z : Closeds Y)
     (hY : IrreducibleClosedsCodim.IsCatenarySpace Y)
-    {y' y : Y} (h : IsImmediateSpecialization y' y) :
+    {y' y : Y} (h : Stacks.TopologicalSpace.IsImmediateSpecialization y' y) :
     distanceFunction Y Z y' ≤ distanceFunction Y Z y + 1 := by
   classical
   by_cases hmeet : (connectedComponent y ∩ (Z : Set Y)).Nonempty
@@ -223,11 +223,11 @@ public theorem distanceFunction_le_add_one_of_isImmediateSpecialization
 specialization increases the possible distance by at most one. -/
 @[stacks 0EIY "zigzag_bound"]
 public theorem distanceFunction_le_of_zigzag_specializations
-    (Y : Scheme.{u}) [IsNoetherian Y] (Z : Closeds Y)
+    (Y : Scheme.{u}) [AlgebraicGeometry.IsNoetherian Y] (Z : Closeds Y)
     (hY : IrreducibleClosedsCodim.IsCatenarySpace Y)
     (k : ℕ) (y : Fin (k + 1) → Y) (y' : Fin k → Y)
     (hzero : y ⟨0, Nat.zero_lt_succ k⟩ ∈ (Z : Set Y))
-    (hleft : ∀ i : Fin k, IsImmediateSpecialization (y' i) (y (Fin.castSucc i)))
+    (hleft : ∀ i : Fin k, Stacks.TopologicalSpace.IsImmediateSpecialization (y' i) (y (Fin.castSucc i)))
     (hright : ∀ i : Fin k, y' i ⤳ y (Fin.succ i)) :
     distanceFunction Y Z (y (Fin.last k)) ≤ (k : ℕ∞) := by
   have hbound : ∀ i : Fin (k + 1), distanceFunction Y Z (y i) ≤ (i.val : ℕ∞) := by

@@ -96,7 +96,7 @@ attribute [local instance]
 
 section LargeModules
 
-variable (X : RingedSite.{u, v, max u v w})
+variable (X : AlgebraicGeometry.RingedSite.{u, v, max u v w})
 
 /-- **The Tag 0BKV homotopy sections presheaf has an unbounded right derived functor**, once the
 module universe contains the site: sheaves of modules are then Grothendieck abelian, so every

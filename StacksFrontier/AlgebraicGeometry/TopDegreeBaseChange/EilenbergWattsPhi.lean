@@ -178,7 +178,7 @@ theorem linear_affineTopDegreeFunctor
   let iotaP : (SheafOfModules.isQuasicoherent W.left.ringCatSheaf).FullSubcategory ⥤
       W.left.Modules := ObjectProperty.ι (SheafOfModules.isQuasicoherent W.left.ringCatSheaf)
   let H : W.left.Modules ⥤ ModuleCat.{u} Γ(W.left, ⊤) :=
-    (moduleGlobalSections W.left).rightDerived d
+    (Cohomology.AffineBase.moduleGlobalSections W.left).rightDerived d
   have hι : Functor.Linear R iotaP := inferInstanceAs (Functor.Linear R
     (ObjectProperty.ι (SheafOfModules.isQuasicoherent W.left.ringCatSheaf)))
   have hH : Functor.Linear R H := linear_rightDerived_moduleGlobalSections R W d
@@ -207,7 +207,7 @@ cohomological half is `preservesFiniteColimits_qcohCohomology`, whose input is t
 vanishing that conclusion (a) of [Stacks, Tag 0EX3] supplies through [Stacks, Tag 01XK]. -/
 theorem preservesFiniteColimits_affineTopDegreeFunctor [PreservesFiniteColimits T]
     (hvan : ∀ F : W.left.Modules, F.IsQuasicoherent →
-      IsZero (((moduleGlobalSections W.left).rightDerivedPlus ((d : ℤ) + 1)).obj F)) :
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections W.left) ((d : ℤ) + 1))).obj F)) :
     PreservesFiniteColimits (affineTopDegreeFunctor R W d T) := by
   have h := preservesFiniteColimits_qcohCohomology W.left d hvan
   unfold affineTopDegreeFunctor
@@ -230,7 +230,7 @@ def affineTopDegreeFunctorIso
     (hTlin : letI : Linear R (SheafOfModules.{u} W.left.ringCatSheaf) := modulesLinear R W
       Functor.Linear R T)
     (hvan : ∀ F : W.left.Modules, F.IsQuasicoherent →
-      IsZero (((moduleGlobalSections W.left).rightDerivedPlus ((d : ℤ) + 1)).obj F))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections W.left) ((d : ℤ) + 1))).obj F))
     [CompactSpace (W.left : Type u)] [QuasiSeparatedSpace (W.left : Type u)] :
     MonoidalCategory.tensorLeft
         ((affineTopDegreeFunctor R W d T).obj (ModuleCat.of R R)) ≅
@@ -254,7 +254,7 @@ theorem isLinearRightExactAndPreservesDirectSums_affineTopDegreeFunctor
     (hTlin : letI : Linear R (SheafOfModules.{u} W.left.ringCatSheaf) := modulesLinear R W
       Functor.Linear R T)
     (hvan : ∀ F : W.left.Modules, F.IsQuasicoherent →
-      IsZero (((moduleGlobalSections W.left).rightDerivedPlus ((d : ℤ) + 1)).obj F))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections W.left) ((d : ℤ) + 1))).obj F))
     [CompactSpace (W.left : Type u)] [QuasiSeparatedSpace (W.left : Type u)] :
     ModuleCat.IsLinearRightExactAndPreservesDirectSums R R R
       (affineTopDegreeFunctor R W d T) :=

@@ -55,7 +55,7 @@ variable {A B : Type*} [Category* A] [Abelian A] [Category* B] [Abelian B] (G : 
 positive degrees**, compatibly with morphisms: if `f : K ⟶ L` induces an isomorphism on `H⁰`,
 so does `G` applied degreewise to `f`. In degree zero such a complex has zero outgoing
 differential, so its cohomology is the cokernel of the incoming one, which `G` preserves. -/
-lemma isIso_homologyMap_mapHomologicalComplex_zero {K L : CochainComplex A ℤ} (f : K ⟶ L)
+lemma _root_.Stacks.HomologicalComplex.isIso_homologyMap_mapHomologicalComplex_zero {K L : CochainComplex A ℤ} (f : K ⟶ L)
     [K.IsStrictlyLE 0] [L.IsStrictlyLE 0] [IsIso (homologyMap f 0)] :
     IsIso (homologyMap ((G.mapHomologicalComplex (ComplexShape.up ℤ)).map f) 0) := by
   have key (M : CochainComplex A ℤ) [M.IsStrictlyLE 0] : G.PreservesLeftHomologyOf (M.sc 0) :=

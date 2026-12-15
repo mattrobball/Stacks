@@ -21,6 +21,7 @@ public import Mathlib.RingTheory.Ideal.IdempotentFG
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 /-!
@@ -836,7 +837,7 @@ as objects under `A` is expressed here by its universal property: with the
 
 @[expose] public section
 
-open Algebra TensorProduct in
+open _root_.Algebra _root_.TensorProduct.Algebra TensorProduct in
 /-- **Stacks Tag 02FL.** If `R → S` is unramified, then there is an idempotent
 `e ∈ S ⊗[R] S` such that the multiplication map `μ : S ⊗[R] S → S` exhibits `S`
 as the localization of `A := S ⊗[R] S` away from `e`. Equivalently (the standard
@@ -871,3 +872,6 @@ theorem exists_isIdempotentElem_isLocalization_away_of_unramified (R S : Type*) 
     refine ⟨x ⊗ₜ 1, ?_⟩
     rw [halg]
     simp [Algebra.TensorProduct.lmul'_apply_tmul]
+end
+end
+end Stacks

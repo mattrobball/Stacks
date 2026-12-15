@@ -38,7 +38,7 @@ The induction is on `n`, generalizing `M`: the successor step replaces `M` by th
 
 namespace Stacks.CompleteIntersection
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 

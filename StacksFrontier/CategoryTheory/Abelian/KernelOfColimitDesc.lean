@@ -19,6 +19,7 @@ colimit of the kernels of the `αⱼ`.
 * `CategoryTheory.Limits.kernelDescIsoColimitKernel`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -55,3 +56,4 @@ theorem isZero_colimit_of_forall_isZero {C : Type*} [Category C] [HasZeroMorphis
 end CategoryTheory.Limits
 
 end
+end Stacks

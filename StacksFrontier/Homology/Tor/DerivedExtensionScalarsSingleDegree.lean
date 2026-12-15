@@ -58,13 +58,15 @@ each of the two rings, not `HasDerivedCategory.standard`.
 * [The Stacks Project, Tag 0GMT](https://stacks.math.columbia.edu/tag/0GMT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits HomologicalComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.HomologicalComplex
 
 universe u w
 
 namespace CochainComplex.DerivedExtensionScalars
+open scoped _root_.CochainComplex
 
 variable {A A₂ : Type u} [CommRing A] [CommRing A₂] (g : A →+* A₂)
   [HasDerivedCategory.{w} (ModuleCat.{u} A)] [HasDerivedCategory.{w} (ModuleCat.{u} A₂)]
@@ -138,8 +140,8 @@ theorem unit_app_Q_single_eq
       adj.unit.app (DerivedCategory.Q.obj X) ≫
           (ModuleCat.restrictScalars.{u} g).mapDerivedCategory.map (cmp.app X) =
         DerivedCategory.Q.map
-            (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} g).mapHomologicalComplex
-              (ComplexShape.up ℤ)).unit.app X) ≫
+            (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} g)
+              (ComplexShape.up ℤ))).unit.app X) ≫
           (ModuleCat.restrictScalars.{u} g).mapDerivedCategoryFactors.inv.app
             (((ModuleCat.extendScalars.{u, u, u} g).mapHomologicalComplex
               (ComplexShape.up ℤ)).obj X)) :
@@ -164,7 +166,7 @@ theorem unit_app_Q_single_eq
   rw [reassoc_of% hB, ← reassoc_of% hnat, Iso.inv_hom_id_app_assoc,
     ← CategoryTheory.Functor.map_comp, ← CategoryTheory.Functor.map_comp]
   congr 1
-  exact Adjunction.mapHomologicalComplex_unit_app_single
+  exact CategoryTheory.Adjunction.mapHomologicalComplex_unit_app_single
     (ModuleCat.extendRestrictScalarsAdj.{u, u, u} g) (ComplexShape.up ℤ) d M
 
 /-- The same identification, with the module in degree `d` written through
@@ -175,8 +177,8 @@ theorem unit_app_single_eq
       adj.unit.app (DerivedCategory.Q.obj X) ≫
           (ModuleCat.restrictScalars.{u} g).mapDerivedCategory.map (cmp.app X) =
         DerivedCategory.Q.map
-            (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} g).mapHomologicalComplex
-              (ComplexShape.up ℤ)).unit.app X) ≫
+            (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} g)
+              (ComplexShape.up ℤ))).unit.app X) ≫
           (ModuleCat.restrictScalars.{u} g).mapDerivedCategoryFactors.inv.app
             (((ModuleCat.extendScalars.{u, u, u} g).mapHomologicalComplex
               (ComplexShape.up ℤ)).obj X))
@@ -195,3 +197,4 @@ theorem unit_app_single_eq
 end CochainComplex.DerivedExtensionScalars
 
 end
+end Stacks

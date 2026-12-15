@@ -30,6 +30,7 @@ inclusion is affine because the ambient scheme is separated.
 * [Stacks Project, Tag 0F2W](https://stacks.math.columbia.edu/tag/0F2W)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -38,13 +39,14 @@ open Stacks.ZariskiAndSeparation.ReducedInducedLocallyClosed
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism from an affine scheme to a separated scheme is affine. -/
-theorem isAffineHom_of_isAffine_source {X Y : Scheme.{u}} [IsAffine Y] [X.IsSeparated]
-    (f : Y ⟶ X) : IsAffineHom f := by
-  have : IsAffineHom (f ≫ terminal.from X) :=
+theorem isAffineHom_of_isAffine_source {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y] [X.IsSeparated]
+    (f : Y ⟶ X) : AlgebraicGeometry.IsAffineHom f := by
+  have : AlgebraicGeometry.IsAffineHom (f ≫ terminal.from X) :=
     Subsingleton.elim (terminal.from Y) (f ≫ terminal.from X) ▸ inferInstance
-  exact IsAffineHom.of_comp f (terminal.from X)
+  exact AlgebraicGeometry.IsAffineHom.of_comp f (terminal.from X)
 
 section Topology
 
@@ -119,19 +121,19 @@ end Topology
 
 /-- On a separated scheme, the reduced induced scheme on a stratum of an affine open covering is
 affine and its inclusion is an affine morphism. -/
-private lemma isAffine_reducedInduced_openCoverStrata {X : Scheme.{u}} {I : Type v}
-    [LinearOrder I] [X.IsSeparated] (U : I → X.Opens) (hUaff : ∀ i, IsAffineOpen (U i)) (i : I)
+private lemma isAffine_reducedInduced_openCoverStrata {X : AlgebraicGeometry.Scheme.{u}} {I : Type v}
+    [LinearOrder I] [X.IsSeparated] (U : I → X.Opens) (hUaff : ∀ i, AlgebraicGeometry.IsAffineOpen (U i)) (i : I)
     (hLC : IsLocallyClosed (openCoverStrata (fun i => (U i : Set X)) i)) :
-    IsAffine (reducedInducedScheme (openCoverStrata (fun i => (U i : Set X)) i) hLC) ∧
-      IsAffineHom (reducedInducedInclusion (openCoverStrata (fun i => (U i : Set X)) i) hLC) := by
+    AlgebraicGeometry.IsAffine (reducedInducedScheme (openCoverStrata (fun i => (U i : Set X)) i) hLC) ∧
+      AlgebraicGeometry.IsAffineHom (reducedInducedInclusion (openCoverStrata (fun i => (U i : Set X)) i) hLC) := by
   let B : Set X := ⋃ j ∈ {j | i < j}, (U j : Set X)
   have hBopen : IsOpen B := isOpen_biUnion fun j _ => (U j).is_open'
   let C : Closeds (U i).toScheme :=
     ⟨(U i).ι.base ⁻¹' Bᶜ, hBopen.isClosed_compl.preimage (U i).ι.continuous⟩
-  let K := Scheme.IdealSheafData.vanishingIdeal C
-  have : IsAffine (U i).toScheme := hUaff i
-  have : IsAffine K.subscheme := isAffine_of_isAffineHom K.subschemeι
-  have : IsAffineHom (U i).ι := isAffineHom_of_isAffine_source (U i).ι
+  let K := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C
+  have : AlgebraicGeometry.IsAffine (U i).toScheme := hUaff i
+  have : AlgebraicGeometry.IsAffine K.subscheme := AlgebraicGeometry.isAffine_of_isAffineHom K.subschemeι
+  have : AlgebraicGeometry.IsAffineHom (U i).ι := isAffineHom_of_isAffine_source (U i).ι
   have hrange : Set.range (K.subschemeι ≫ (U i).ι).base =
       openCoverStrata (fun i => (U i : Set X)) i := by
     change Set.range ((U i).ι.base ∘ K.subschemeι.base) = _
@@ -145,8 +147,8 @@ private lemma isAffine_reducedInduced_openCoverStrata {X : Scheme.{u}} {I : Type
 /-- **[Stacks, Tag 0F2W].** A separated scheme with an open covering by `n + 1` affine opens
 has affine stratification number at most `n`. -/
 @[stacks 0F2W]
-theorem affineStratificationNumber_le_of_isOpenCover (X : Scheme.{u}) [X.IsSeparated] {n : ℕ}
-    (U : Fin (n + 1) → X.Opens) (hU : IsOpenCover U) (hUaff : ∀ i, IsAffineOpen (U i)) :
+theorem affineStratificationNumber_le_of_isOpenCover (X : AlgebraicGeometry.Scheme.{u}) [X.IsSeparated] {n : ℕ}
+    (U : Fin (n + 1) → X.Opens) (hU : IsOpenCover U) (hUaff : ∀ i, AlgebraicGeometry.IsAffineOpen (U i)) :
     affineStratificationNumber X ≤ n := by
   refine Nat.sInf_le ⟨?_⟩
   exact { strata := openCoverStrata (fun i => (U i : Set X))
@@ -159,3 +161,4 @@ theorem affineStratificationNumber_le_of_isOpenCover (X : Scheme.{u}) [X.IsSepar
 end AlgebraicGeometry
 
 end
+end Stacks

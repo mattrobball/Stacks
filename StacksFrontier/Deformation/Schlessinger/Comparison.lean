@@ -38,12 +38,13 @@ pushforwards.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### The comparison functor for a cofibered category -/
 
 section
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 universe u v w u₁ v₁
 
 
@@ -193,3 +194,4 @@ public noncomputable def squareComparisonFunctor
 end
 
 end Deformation
+end Stacks

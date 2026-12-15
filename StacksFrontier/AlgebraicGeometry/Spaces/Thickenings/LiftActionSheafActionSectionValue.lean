@@ -88,14 +88,14 @@ end Stacks
 
 namespace AlgebraicGeometry.Space
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
-variable {Bb X' Y : AlgebraicSpaces C S hS}
+variable (C : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable {Bb X' Y : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS}
 
 namespace ChartLiftPresentation
 
-variable {C S hS} {p : X' ⟶ Bb} {q : Y ⟶ Bb} {Z : ClosedSubspaces C S hS X'.obj}
-  {a : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces C S hS) ⟶ Y}
-  {U' : SmallEtale C S hS X'.obj} (P : ChartLiftPresentation C S hS p q a.hom U')
+variable {C S hS} {p : X' ⟶ Bb} {q : Y ⟶ Bb} {Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces C S hS X'.obj}
+  {a : (⟨Z.val.toFunctor, Z.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS) ⟶ Y}
+  {U' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj} (P : Stacks.AlgebraicGeometry.Space.ChartLiftPresentation C S hS p q a.hom U')
 
 /-- **The identification of the acting group is its defining composite**, as an isomorphism of
 abelian groups: the chart-level reading of a section as a Zariski linear map, followed by the
@@ -104,15 +104,15 @@ identification of the global sections of the Zariski conormal sheaf of the chart
 
 This is `rfl`, and it is stated at the isomorphisms rather than at their values on purpose — see
 the implementation notes of this file. -/
-theorem actionSectionAddEquiv_eq
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.actionSectionAddEquiv_eq
     (hw : (MorphismProperty.inverseImage
       (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme C S hS)).presheaf P.tgtChart)
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS)).presheaf P.tgtChart)
     (hv : (MorphismProperty.inverseImage
       (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme C S hS)).presheaf P.bseChart) :
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS)).presheaf P.bseChart) :
       letI := P.isAffineAmbient
-      letI : IsAffine (chartScheme P.subEtaleChart) := P.isAffineSub
+      letI : IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme P.subEtaleChart) := P.isAffineSub
       haveI := P.isFirstOrderThickening.1
       haveI : AlgebraicGeometry.IsImmersion P.inclScheme := inferInstance
       haveI : (P.chartCotangent).IsQuasicoherent :=
@@ -120,19 +120,19 @@ theorem actionSectionAddEquiv_eq
       haveI : (Stacks.Thickenings.conormalModules P.inclScheme).IsQuasicoherent :=
         Stacks.Conormal.conormalSheaf_isQuasicoherent P.inclScheme
       letI := Stacks.Smooth.thickeningKerModule P.isFirstOrderThickening
-      actionSectionAddEquiv C S hS P hw hv =
-        (AddEquiv.mk' (smallEtaleInternalHomChartAssociatedLinearEquiv C S hS
-              (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces C S hS)
-              ((modulePullback C S hS a).obj (sheafOfDifferentials C S hS q))
-              (conormalModule C S hS X' Z) P.subEtaleChart P.chartCotangent
+      Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.actionSectionAddEquiv C S hS P hw hv =
+        (AddEquiv.mk' (Stacks.AlgebraicGeometry.Space.smallEtaleInternalHomChartAssociatedLinearEquiv C S hS
+              (⟨Z.val.toFunctor, Z.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS)
+              ((Stacks.AlgebraicGeometry.Space.modulePullback C S hS a).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials C S hS q))
+              (Stacks.AlgebraicGeometry.Space.conormalModule C S hS X' Z) P.subEtaleChart P.chartCotangent
               (Stacks.Thickenings.conormalModules P.inclScheme)
-              (chartSourceIso C S hS P hw hv) (chartTargetIso C S hS P))
-            (smallEtaleInternalHomChartAssociatedLinearEquiv_add C S hS
-              (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces C S hS)
-              ((modulePullback C S hS a).obj (sheafOfDifferentials C S hS q))
-              (conormalModule C S hS X' Z) P.subEtaleChart P.chartCotangent
+              (Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.chartSourceIso C S hS P hw hv) (Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.chartTargetIso C S hS P))
+            (Stacks.AlgebraicGeometry.Space.smallEtaleInternalHomChartAssociatedLinearEquiv_add C S hS
+              (⟨Z.val.toFunctor, Z.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS)
+              ((Stacks.AlgebraicGeometry.Space.modulePullback C S hS a).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials C S hS q))
+              (Stacks.AlgebraicGeometry.Space.conormalModule C S hS X' Z) P.subEtaleChart P.chartCotangent
               (Stacks.Thickenings.conormalModules P.inclScheme)
-              (chartSourceIso C S hS P hw hv) (chartTargetIso C S hS P))).trans
+              (Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.chartSourceIso C S hS P hw hv) (Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.chartTargetIso C S hS P))).trans
           (LinearEquiv.arrowCongr (LinearEquiv.refl _ _)
             (Stacks.Thickenings.conormalTopSectionsLinearEquivKer P.inclScheme
               P.isFirstOrderThickening.2)).toAddEquiv :=
@@ -149,17 +149,17 @@ on the chart.
 So the identification is used through the chart-level reading of a section together with the
 conormal identification, and no value of the `Function.surjInv` inside
 `AlgebraicGeometry.Space.representedAssociatedModuleHomEquivLinearMap` is computed. -/
-theorem actionSectionEquiv_apply
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.actionSectionEquiv_apply
     (hw : (MorphismProperty.inverseImage
       (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme C S hS)).presheaf P.tgtChart)
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS)).presheaf P.tgtChart)
     (hv : (MorphismProperty.inverseImage
       (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme C S hS)).presheaf P.bseChart)
-    (g : (liftActionSheaf C S hS Z q a).val.obj (op P.subEtaleChart))
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS)).presheaf P.bseChart)
+    (g : (Stacks.AlgebraicGeometry.Space.liftActionSheaf C S hS Z q a).val.obj (op P.subEtaleChart))
     (y : Γ(P.chartCotangent, (⊤ : P.subScheme.Opens))) :
       letI := P.isAffineAmbient
-      letI : IsAffine (chartScheme P.subEtaleChart) := P.isAffineSub
+      letI : IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme P.subEtaleChart) := P.isAffineSub
       haveI := P.isFirstOrderThickening.1
       haveI : AlgebraicGeometry.IsImmersion P.inclScheme := inferInstance
       haveI : (P.chartCotangent).IsQuasicoherent :=
@@ -167,17 +167,17 @@ theorem actionSectionEquiv_apply
       haveI : (Stacks.Thickenings.conormalModules P.inclScheme).IsQuasicoherent :=
         Stacks.Conormal.conormalSheaf_isQuasicoherent P.inclScheme
       letI := Stacks.Smooth.thickeningKerModule P.isFirstOrderThickening
-      actionSectionEquiv C S hS P hw hv g y =
+      Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.actionSectionEquiv C S hS P hw hv g y =
         (Stacks.Thickenings.conormalTopSectionsLinearEquivKer P.inclScheme
             P.isFirstOrderThickening.2)
-          (smallEtaleInternalHomChartAssociatedLinearEquiv C S hS
-            (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces C S hS)
-            ((modulePullback C S hS a).obj (sheafOfDifferentials C S hS q))
-            (conormalModule C S hS X' Z) P.subEtaleChart P.chartCotangent
+          (Stacks.AlgebraicGeometry.Space.smallEtaleInternalHomChartAssociatedLinearEquiv C S hS
+            (⟨Z.val.toFunctor, Z.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS)
+            ((Stacks.AlgebraicGeometry.Space.modulePullback C S hS a).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials C S hS q))
+            (Stacks.AlgebraicGeometry.Space.conormalModule C S hS X' Z) P.subEtaleChart P.chartCotangent
             (Stacks.Thickenings.conormalModules P.inclScheme)
-            (chartSourceIso C S hS P hw hv) (chartTargetIso C S hS P) g y) :=
+            (Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.chartSourceIso C S hS P hw hv) (Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.chartTargetIso C S hS P) g y) :=
   let := P.isAffineAmbient
-  let : IsAffine (chartScheme P.subEtaleChart) := P.isAffineSub
+  let : IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme P.subEtaleChart) := P.isAffineSub
   have := P.isFirstOrderThickening.1
   have : AlgebraicGeometry.IsImmersion P.inclScheme := inferInstance
   have : (P.chartCotangent).IsQuasicoherent :=
@@ -185,22 +185,22 @@ theorem actionSectionEquiv_apply
   have : (Stacks.Thickenings.conormalModules P.inclScheme).IsQuasicoherent :=
     Stacks.Conormal.conormalSheaf_isQuasicoherent P.inclScheme
   let := Stacks.Smooth.thickeningKerModule P.isFirstOrderThickening
-  let : Module Γ(chartScheme P.subEtaleChart, (⊤ : (chartScheme P.subEtaleChart).Opens))
+  let : Module Γ(Stacks.AlgebraicGeometry.Space.chartScheme P.subEtaleChart, (⊤ : (Stacks.AlgebraicGeometry.Space.chartScheme P.subEtaleChart).Opens))
       P.conormal := Stacks.Smooth.thickeningKerModule P.isFirstOrderThickening
   (congrArg (fun e => (e.toEquiv g) y) (P.actionSectionAddEquiv_eq hw hv)).trans
     (Stacks.addEquivTransArrowCongrRefl_apply
-      (smallEtaleInternalHomChartAssociatedLinearEquiv C S hS
-        (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces C S hS)
-        ((modulePullback C S hS a).obj (sheafOfDifferentials C S hS q))
-        (conormalModule C S hS X' Z) P.subEtaleChart P.chartCotangent
+      (Stacks.AlgebraicGeometry.Space.smallEtaleInternalHomChartAssociatedLinearEquiv C S hS
+        (⟨Z.val.toFunctor, Z.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS)
+        ((Stacks.AlgebraicGeometry.Space.modulePullback C S hS a).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials C S hS q))
+        (Stacks.AlgebraicGeometry.Space.conormalModule C S hS X' Z) P.subEtaleChart P.chartCotangent
         (Stacks.Thickenings.conormalModules P.inclScheme)
-        (chartSourceIso C S hS P hw hv) (chartTargetIso C S hS P))
-      (smallEtaleInternalHomChartAssociatedLinearEquiv_add C S hS
-        (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces C S hS)
-        ((modulePullback C S hS a).obj (sheafOfDifferentials C S hS q))
-        (conormalModule C S hS X' Z) P.subEtaleChart P.chartCotangent
+        (Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.chartSourceIso C S hS P hw hv) (Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.chartTargetIso C S hS P))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleInternalHomChartAssociatedLinearEquiv_add C S hS
+        (⟨Z.val.toFunctor, Z.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS)
+        ((Stacks.AlgebraicGeometry.Space.modulePullback C S hS a).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials C S hS q))
+        (Stacks.AlgebraicGeometry.Space.conormalModule C S hS X' Z) P.subEtaleChart P.chartCotangent
         (Stacks.Thickenings.conormalModules P.inclScheme)
-        (chartSourceIso C S hS P hw hv) (chartTargetIso C S hS P))
+        (Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.chartSourceIso C S hS P hw hv) (Stacks.AlgebraicGeometry.Space.ChartLiftPresentation.chartTargetIso C S hS P))
       (Stacks.Thickenings.conormalTopSectionsLinearEquivKer P.inclScheme
         P.isFirstOrderThickening.2) g y)
 

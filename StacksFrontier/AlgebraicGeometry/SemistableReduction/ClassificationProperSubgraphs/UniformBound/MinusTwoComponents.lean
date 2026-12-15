@@ -27,9 +27,11 @@ of a boundary edge leaving it.
 
 @[expose] public section
 
+namespace Stacks
 open scoped BigOperators
 
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 lemma nonminus_diagonal_bound (T : NumericalType) (g : ℤ)
     (hg : 2 ≤ g) (hgenus : genus T = g) (hminimal : IsMinimal T)
@@ -320,3 +322,4 @@ private theorem minusTwoComponent_boundary_exists (T : NumericalType)
   exact ⟨v, (minusTwoComponent_mem_iff T i v).mpr ⟨hv, hreach⟩, j, hj, hvj⟩
 
 end AlgebraicGeometry.NumericalType
+end Stacks

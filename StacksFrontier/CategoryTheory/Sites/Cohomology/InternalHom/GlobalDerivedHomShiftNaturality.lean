@@ -56,9 +56,10 @@ with the translation again, in
 * [Stacks Project, Tag 0B6E](https://stacks.math.columbia.edu/tag/0B6E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 namespace AlgebraicGeometry.RingedSite
 
@@ -289,3 +290,4 @@ theorem derivedSheafHomTargetShiftIso_hom_naturality
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

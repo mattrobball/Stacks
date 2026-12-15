@@ -54,7 +54,7 @@ The reductions of the `uⱼ`, `j ≠ i`, are linearly independent in `R/(r)`: a 
 `∑ cⱼ uⱼ = r ρ` becomes `∑ cⱼ xⱼ = ρ` after multiplication by `w`, so it is a constant, which
 independence of the `xⱼ` forbids. So they span `R/(r)`. For `β = ρ w^(m+1)` write
 `ρ = ∑ cⱼ uⱼ + r ρ'`; then `β - ∑ cⱼ xⱼ wᵐ = ρ' wᵐ`, and induction on `m` applies. -/
-theorem adjoin_eq_top_of_leadingTerm {ι : Type*} [Fintype ι]
+theorem _root_.Stacks.Algebra.adjoin_eq_top_of_leadingTerm {ι : Type*} [Fintype ι]
     (hk : ∀ c : k, ιB (algebraMap k B c) = ιR (algebraMap k R c))
     (x : ι → B) (u : ι → R) (r : R) (i : ι) (w : B) (hw : w ∈ Algebra.adjoin k (Set.range x))
     (hxi : x i = 1)
@@ -168,13 +168,13 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 
 /-- The constants of an open `U` of a scheme over `k`: the ring map `k ⟶ Γ(X, U)` through the
 global functions. -/
-abbrev sectionConstants (U : X.Opens) : k →+* Γ(X, U) :=
+abbrev _root_.Stacks.AlgebraicGeometry.sectionConstants (U : X.Opens) : k →+* Γ(X, U) :=
   ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.presheaf.map (homOfLE le_top).op).hom
 
 /-- Restricting the constants of an open to a smaller open gives the constants there. -/
-theorem map_sectionConstants {U U' : X.Opens} (h : U ≤ U') (c : k) :
-    (X.presheaf.map (homOfLE h).op).hom (sectionConstants f U' c) = sectionConstants f U c := by
-  simp only [sectionConstants, CommRingCat.hom_comp, RingHom.comp_apply]
+theorem _root_.Stacks.AlgebraicGeometry.map_sectionConstants {U U' : X.Opens} (h : U ≤ U') (c : k) :
+    (X.presheaf.map (homOfLE h).op).hom (Stacks.AlgebraicGeometry.sectionConstants f U' c) = Stacks.AlgebraicGeometry.sectionConstants f U c := by
+  simp only [Stacks.AlgebraicGeometry.sectionConstants, CommRingCat.hom_comp, RingHom.comp_apply]
   rw [← CommRingCat.comp_apply, ← Functor.map_comp]
   rfl
 
@@ -193,23 +193,23 @@ This is `Algebra.adjoin_eq_top_of_leadingTerm` with `K` the functions on
 divided by a power of `sᵢ/t`; a function on `X_{sᵢ}` agreeing with one on `X_t` glues to a
 global function, a constant; and independence of the ratios on `X_{sᵢ}` is independence of the
 sections, which a vanishing ratio combination gives on both opens. -/
-theorem adjoin_ratio_eq_top {n : ℕ} (s : Fin (n + 1) → Γ(L, ⊤)) (i : Fin (n + 1))
+theorem _root_.Stacks.AlgebraicGeometry.adjoin_ratio_eq_top {n : ℕ} (s : Fin (n + 1) → Γ(L, ⊤)) (i : Fin (n + 1))
     (t : Γ(L, ⊤)) (hcov : nvCover s i ⊔ nvOpen L t = ⊤) (hV : IsAffineOpen (nvOpen L t))
     (hne : ((nvCover s i : Set X) ∩ nvOpen L t).Nonempty)
     (hind : ∀ c : Fin (n + 1) → k,
       ∑ j, ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom (c j) • s j = 0 → c = 0)
     (hspan : ∃ c : Fin (n + 1) → k,
       t = ∑ j, ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom (c j) • s j)
-    [hfin : letI := (sectionConstants f (nvOpen L t)).toAlgebra
+    [hfin : letI := (Stacks.AlgebraicGeometry.sectionConstants f (nvOpen L t)).toAlgebra
       FiniteDimensional k (Γ(X, nvOpen L t) ⧸
         Ideal.span {div t le_rfl (resT (nvOpen L t) (s i))})]
-    (hdim : letI := (sectionConstants f (nvOpen L t)).toAlgebra
+    (hdim : letI := (Stacks.AlgebraicGeometry.sectionConstants f (nvOpen L t)).toAlgebra
       Module.finrank k (Γ(X, nvOpen L t) ⧸
         Ideal.span {div t le_rfl (resT (nvOpen L t) (s i))}) ≤ n) :
-    letI := (sectionConstants f (nvCover s i)).toAlgebra
+    letI := (Stacks.AlgebraicGeometry.sectionConstants f (nvCover s i)).toAlgebra
     Algebra.adjoin k (Set.range (ratio s i)) = ⊤ := by
-  let : Algebra k Γ(X, nvCover s i) := (sectionConstants f (nvCover s i)).toAlgebra
-  let : Algebra k Γ(X, nvOpen L t) := (sectionConstants f (nvOpen L t)).toAlgebra
+  let : Algebra k Γ(X, nvCover s i) := (Stacks.AlgebraicGeometry.sectionConstants f (nvCover s i)).toAlgebra
+  let : Algebra k Γ(X, nvOpen L t) := (Stacks.AlgebraicGeometry.sectionConstants f (nvOpen L t)).toAlgebra
   set r : Γ(X, nvOpen L t) := div t le_rfl (resT (nvOpen L t) (s i)) with hr
   set u : Fin (n + 1) → Γ(X, nvOpen L t) := fun j => div t le_rfl (resT (nvOpen L t) (s j))
     with hu
@@ -224,7 +224,7 @@ theorem adjoin_ratio_eq_top {n : ℕ} (s : Fin (n + 1) → Γ(L, ⊤)) (i : Fin 
   have hk : ∀ c : k, ιB (algebraMap k _ c) = ιR (algebraMap k _ c) := by
     intro c
     dsimp only [ιB, ιR]
-    exact (map_sectionConstants f hWU c).trans (map_sectionConstants f hWV c).symm
+    exact (Stacks.AlgebraicGeometry.map_sectionConstants f hWU c).trans (Stacks.AlgebraicGeometry.map_sectionConstants f hWV c).symm
   have hdivW : ∀ σ : Γ(L, ⊤),
       ιR (div t le_rfl (resT (nvOpen L t) σ)) • resT W t = resT W σ := by
     intro σ
@@ -234,7 +234,7 @@ theorem adjoin_ratio_eq_top {n : ℕ} (s : Fin (n + 1) → Γ(L, ⊤)) (i : Fin 
     fun j => resO_ratio_smul s hWU j
   have hxr : ∀ j, ιB (ratio s i j) * ιR r = ιR (u j) := by
     intro j
-    refine eq_of_smul_eq_smul t hWV ?_
+    refine Stacks.ProjectiveFromSections.eq_of_smul_eq_smul t hWV ?_
     rw [mul_smul, hdivW, hratW, hdivW]
   obtain ⟨c₀, hc₀⟩ := hspan
   set w : Γ(X, nvCover s i) := ∑ j, c₀ j • ratio s i j with hwdef
@@ -242,23 +242,23 @@ theorem adjoin_ratio_eq_top {n : ℕ} (s : Fin (n + 1) → Γ(L, ⊤)) (i : Fin 
     Subalgebra.sum_mem _ fun j _ =>
       Subalgebra.smul_mem _ (Algebra.subset_adjoin (Set.mem_range_self j)) _
   have hsmulT : ∀ (c : k) (W' : X.Opens), resO (le_top : W' ≤ ⊤)
-      (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom c) = sectionConstants f W' c :=
+      (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom c) = Stacks.AlgebraicGeometry.sectionConstants f W' c :=
     fun _ _ => rfl
   have hresT : ∀ (W' : X.Opens) (c : Fin (n + 1) → k),
       resT W' (∑ j, ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom (c j) • s j) =
-        ∑ j, sectionConstants f W' (c j) • resT W' (s j) := by
+        ∑ j, Stacks.AlgebraicGeometry.sectionConstants f W' (c j) • resT W' (s j) := by
     intro W' c
     rw [resT, resM, map_sum]
     simp only [← resM.eq_def, resM_smul, hsmulT]
   have hpr : ιB w * ιR r = 1 := by
-    refine eq_of_smul_eq_smul t hWV ?_
+    refine Stacks.ProjectiveFromSections.eq_of_smul_eq_smul t hWV ?_
     rw [mul_smul, hdivW, one_smul]
     conv_rhs => rw [hc₀, hresT]
     rw [hwdef, map_sum, Finset.sum_smul]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [Algebra.smul_def, map_mul, mul_smul, hratW]
     congr 1
-    exact map_sectionConstants f hWU _
+    exact Stacks.AlgebraicGeometry.map_sectionConstants f hWU _
   have hloc : ∀ z : Γ(X, W), ∃ (ρ : Γ(X, nvOpen L t)) (m : ℕ),
       z = ιR ρ * ιB w ^ m := by
     intro z
@@ -305,7 +305,7 @@ theorem adjoin_ratio_eq_top {n : ℕ} (s : Fin (n + 1) → Γ(L, ⊤)) (i : Fin 
     set σ := ∑ j, ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom (c j) • s j with hσ
     have hU : resT (nvCover s i) σ = 0 := by
       rw [hσ, hresT]
-      have : ∀ j, sectionConstants f (nvCover s i) (c j) • resT (nvCover s i) (s j) =
+      have : ∀ j, Stacks.AlgebraicGeometry.sectionConstants f (nvCover s i) (c j) • resT (nvCover s i) (s j) =
           (c j • ratio s i j) • resT (nvCover s i) (s i) := by
         intro j
         rw [Algebra.smul_def, mul_smul, ratio_smul]
@@ -321,7 +321,7 @@ theorem adjoin_ratio_eq_top {n : ℕ} (s : Fin (n + 1) → Γ(L, ⊤)) (i : Fin 
         zero_mul]
     have hP : resT (nvOpen L t) σ = 0 := by
       rw [hσ, hresT]
-      have : ∀ j, sectionConstants f (nvOpen L t) (c j) • resT (nvOpen L t) (s j) =
+      have : ∀ j, Stacks.AlgebraicGeometry.sectionConstants f (nvOpen L t) (c j) • resT (nvOpen L t) (s j) =
           (c j • u j) • resT (nvOpen L t) t := by
         intro j
         rw [Algebra.smul_def, mul_smul, hu, div_smul]
@@ -334,7 +334,7 @@ theorem adjoin_ratio_eq_top {n : ℕ} (s : Fin (n + 1) → Γ(L, ⊤)) (i : Fin 
       · exact hU.trans (map_zero _).symm
       · exact hP.trans (map_zero _).symm
     exact congrFun (hind c hσ0)
-  exact Algebra.adjoin_eq_top_of_leadingTerm ιB ιR hk (ratio s i) u r i w hw (ratio_self s i)
+  exact Stacks.Algebra.adjoin_eq_top_of_leadingTerm ιB ιR hk (ratio s i) u r i w hw (ratio_self s i)
     hxr hpr hloc hconst hind' (by simpa using hdim)
 
 end AlgebraicGeometry

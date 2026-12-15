@@ -83,17 +83,19 @@ is supplied by reading `y` back as a prime.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasDerivedCategory_ringedSpaceModules
 
@@ -116,36 +118,37 @@ module with the localization of the degree-n chart map of condition (2), which n
 compatibility of the base-change comparison of Tag 065Z with localizing ALL FOUR rings of the \
 chart's square and not only its right-hand column, is not proved anywhere, so condition (1) \
 implies condition (2) is NOT formalized"]
-public def localizedHomologyAffineSectionsStalkIso {X : Scheme.{u}} {A : CommRingCat.{u}}
-    (i : Spec A ⟶ X) (y : Spec A) (K : DerivedCategory X.Modules)
+public def localizedHomologyAffineSectionsStalkIso {X : AlgebraicGeometry.Scheme.{u}} {A : CommRingCat.{u}}
+    (i : AlgebraicGeometry.Spec A ⟶ X) (y : AlgebraicGeometry.Spec A) (K : DerivedCategory X.Modules)
     (hK : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X.Modules n).obj K).IsQuasicoherent)
     (n : ℤ) :
     (CochainComplex.DerivedTensor.localizedModuleFunctor.{u, u}
         (show PrimeSpectrum (A : Type u) from y).asIdeal.primeCompl).obj
         ((DerivedCategory.homologyFunctor (ModuleCat.{u} (A : Type u)) n).obj
           ((affineDerivedSections i).obj K)) ≅
-      (ModuleCat.restrictScalars.{u, u, u} (StructureSheaf.toStalk A y).hom).obj
+      (ModuleCat.restrictScalars.{u, u, u} (AlgebraicGeometry.StructureSheaf.toStalk A y).hom).obj
         ((DerivedCategory.homologyFunctor
-            (ModuleCat.{u} ((Spec A).presheaf.stalk y : Type u)) n).obj
+            (ModuleCat.{u} ((AlgebraicGeometry.Spec A).presheaf.stalk y : Type u)) n).obj
           ((totalDerivedExtensionScalars.{u, u, u} (i.stalkMap y).hom).functor.obj
             ((derivedStalkFunctor (i y)).obj K))) := by
   have : (show PrimeSpectrum (A : Type u) from y).asIdeal.IsPrime :=
     (show PrimeSpectrum (A : Type u) from y).isPrime
-  let : Algebra (A : Type u) (((Spec A).presheaf.stalk y : CommRingCat.{u}) : Type u) :=
-    (StructureSheaf.toStalk A y).hom.toAlgebra
-  have : IsLocalization.AtPrime (((Spec A).presheaf.stalk y : CommRingCat.{u}) : Type u)
+  let : Algebra (A : Type u) (((AlgebraicGeometry.Spec A).presheaf.stalk y : CommRingCat.{u}) : Type u) :=
+    (AlgebraicGeometry.StructureSheaf.toStalk A y).hom.toAlgebra
+  have : IsLocalization.AtPrime (((AlgebraicGeometry.Spec A).presheaf.stalk y : CommRingCat.{u}) : Type u)
       (show PrimeSpectrum (A : Type u) from y).asIdeal :=
     AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk (R := (A : Type u)) y
   exact
     ((CochainComplex.DerivedTensor.derivedExtensionScalarsLocalizationHomologyIsoAtModel.{u, u, u}
-          (A := ((Spec A).presheaf.stalk y : Type u))
+          (A := ((AlgebraicGeometry.Spec A).presheaf.stalk y : Type u))
           (show PrimeSpectrum (A : Type u) from y).asIdeal.primeCompl n).app
         ((affineDerivedSections i).obj K)).symm ≪≫
-    (ModuleCat.restrictScalars.{u, u, u} (StructureSheaf.toStalk A y).hom).mapIso
+    (ModuleCat.restrictScalars.{u, u, u} (AlgebraicGeometry.StructureSheaf.toStalk A y).hom).mapIso
       ((DerivedCategory.homologyFunctor
-        (ModuleCat.{u} ((Spec A).presheaf.stalk y : Type u)) n).mapIso
+        (ModuleCat.{u} ((AlgebraicGeometry.Spec A).presheaf.stalk y : Type u)) n).mapIso
         (derivedStalkAffineSectionsIsoToStalk i y K hK))
 
 end AlgebraicGeometry
 
 end
+end Stacks

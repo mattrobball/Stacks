@@ -51,9 +51,10 @@ covered.
 * [Stacks Project, Tag 0DIT](https://stacks.math.columbia.edu/tag/0DIT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 open scoped TensorProduct
 open Stacks.Sheaves.ChangeOfRings (ringSheafMap)
 open Stacks.SheafOfModules.ComplexLifting (IsExtensionOfScalars)
@@ -179,3 +180,4 @@ theorem obstructionMap_eq_of_hom' [HasDerivedCategory.{d} (SheafMod O₀)]
 end Deformation.ComplexLift
 
 end
+end Stacks

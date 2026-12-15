@@ -45,9 +45,10 @@ Injectivity of `α` is the hypothesis `Mono α.f` on the underlying morphism of 
 
 @[expose] public section
 
+namespace Stacks
 namespace StacksDifferentialObject
 
-open CategoryTheory Limits SpectralSequence
+open _root_.CategoryTheory Limits SpectralSequence
 
 universe v u
 
@@ -88,7 +89,7 @@ noncomputable def shortExactSequenceOfEndo : ShortExactSequence 𝒜 where
 /-- The exact couple `(H(A, d), H(A/αA, d), H(α), δ, H(π))` given by the homology sequence
 (Stacks 011Y) of `0 → (A, d) → (A, d) → (A/αA, d) → 0`. -/
 @[simps]
-noncomputable def exactCoupleOfEndo : ExactCouple 𝒜 where
+noncomputable def exactCoupleOfEndo : CategoryTheory.ExactCouple 𝒜 where
   A := A.homology
   E := (A.quotientByEndo α).homology
   α := End.of (homologyMap α)
@@ -134,31 +135,32 @@ and an injective endomorphism `α` commuting with `d`: `(E_0, d_0) = (A/αA, d)`
 it is the spectral sequence of the exact couple `(H(A, d), H(A/αA, d), H(α), δ, H(π))`, so
 `E_1 = H(A/αA, d)`. -/
 @[stacks 011Z]
-noncomputable abbrev spectralSequenceOfEndo : Ungraded 𝒜 0 :=
-  Ungraded.ofNat 0 (A.spectralSequenceOfEndoObj α) (A.spectralSequenceOfEndoD α)
+noncomputable abbrev spectralSequenceOfEndo : CategoryTheory.SpectralSequence.Ungraded 𝒜 0 :=
+  CategoryTheory.SpectralSequence.Ungraded.ofNat 0 (A.spectralSequenceOfEndoObj α) (A.spectralSequenceOfEndoD α)
     (A.spectralSequenceOfEndoD_comp_self α) (A.spectralSequenceOfEndoHomologyIso α)
 
 /-- `E_0 ≅ A/αA`. -/
 noncomputable def spectralSequenceOfEndoXZeroIso :
     (A.spectralSequenceOfEndo α).X 0 ≅ (A.quotientByEndo α).X :=
-  Ungraded.ofNatPageXIso _ _ _ _ _ 0 le_rfl 0 rfl
+  CategoryTheory.SpectralSequence.Ungraded.ofNatPageXIso _ _ _ _ _ 0 le_rfl 0 rfl
 
 /-- `d_0 = d` under `E_0 ≅ A/αA`. -/
 lemma spectralSequenceOfEndo_d_zero :
     (A.spectralSequenceOfEndo α).d 0 ≫ (A.spectralSequenceOfEndoXZeroIso α).hom =
       (A.spectralSequenceOfEndoXZeroIso α).hom ≫ (A.quotientByEndo α).d :=
-  Ungraded.ofNat_d_ofNatPageXIso_hom _ _ _ _ _ 0 le_rfl 0 rfl
+  CategoryTheory.SpectralSequence.Ungraded.ofNat_d_ofNatPageXIso_hom _ _ _ _ _ 0 le_rfl 0 rfl
 
 /-- `E_{n+1} ≅ E^{(n)}`, the `E`-object of the `n`-th derived couple of
 `exactCoupleOfEndo A α`. -/
 noncomputable def spectralSequenceOfEndoXSuccIso (n : ℕ) :
     (A.spectralSequenceOfEndo α).X (n + 1) ≅ ((A.exactCoupleOfEndo α).derivedIter n).E :=
-  Ungraded.ofNatPageXIso _ _ _ _ _ (n + 1) (by omega) (n + 1) (by omega)
+  CategoryTheory.SpectralSequence.Ungraded.ofNatPageXIso _ _ _ _ _ (n + 1) (by omega) (n + 1) (by omega)
 
 /-- `d_{n+1} = d^{(n)}` under `E_{n+1} ≅ E^{(n)}`. -/
 lemma spectralSequenceOfEndo_d_succ (n : ℕ) :
     (A.spectralSequenceOfEndo α).d (n + 1) ≫ (A.spectralSequenceOfEndoXSuccIso α n).hom =
       (A.spectralSequenceOfEndoXSuccIso α n).hom ≫ ((A.exactCoupleOfEndo α).derivedIter n).d :=
-  Ungraded.ofNat_d_ofNatPageXIso_hom _ _ _ _ _ (n + 1) (by omega) (n + 1) (by omega)
+  CategoryTheory.SpectralSequence.Ungraded.ofNat_d_ofNatPageXIso_hom _ _ _ _ _ (n + 1) (by omega) (n + 1) (by omega)
 
 end StacksDifferentialObject
+end Stacks

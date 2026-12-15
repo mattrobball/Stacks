@@ -41,18 +41,6 @@ which is the base text, unchanged.
 
 @[expose] public section
 
-universe uu1 uu2 uu3 ww
-
-open CategoryTheory CategoryTheory.Sites.InverseSystem Opposite
-
-namespace StacksWeakAux
-
-end StacksWeakAux
-
-end
-
-@[expose] public section
-
 open CategoryTheory CategoryTheory.Limits
 
 universe v u w t z
@@ -84,7 +72,7 @@ before any proof runs, because each of some thirty occurrences of `D.I`, `D.C i`
 same reason and predates this: it is what lets the signature of an abelian consumer mention its
 system four times instead of thirty. This is its set-valued counterpart, which the development had
 not needed until a geometric instantiation of the degree-zero statement wanted one. -/
-structure SheafSystem (D : InverseSystemOfFiniteSites.{v, u, w}) where
+structure _root_.Stacks.InverseSystemOfFiniteSites.SheafSystem (D : Stacks.InverseSystemOfFiniteSites.{v, u, w}) where
   /-- The sheaf of sets at an index. -/
   obj : ∀ i, Sheaf (D.J i) (Type w)
   /-- The inverse-image transition morphism, in presheaf form. -/
@@ -108,8 +96,8 @@ the `hι` and `hG` of
 the set-valued counterpart of `InverseSystemOfFiniteSites.IsColimitPresentation`, whose docstring
 records that the universal property it states for abelian sheaves is the one by which the case
 `p = 0` of Stacks 09YN presents the same colimit for sheaves of sets. -/
-def SheafSystem.IsColimitPresentation {D : InverseSystemOfFiniteSites.{v, u, w}}
-    (F : SheafSystem.{v, u, w} D) {C : Type w} [SmallCategory C] (uC : ∀ i, D.C i ⥤ C)
+def _root_.Stacks.InverseSystemOfFiniteSites.SheafSystem.IsColimitPresentation {D : Stacks.InverseSystemOfFiniteSites.{v, u, w}}
+    (F : Stacks.InverseSystemOfFiniteSites.SheafSystem.{v, u, w} D) {C : Type w} [SmallCategory C] (uC : ∀ i, D.C i ⥤ C)
     (hu : ∀ {i j : D.I} (a : i ⟶ j), D.u a ⋙ uC i = uC j) (K : Precoverage C)
     (G : Sheaf K.toGrothendieck (Type w))
     (ι : ∀ i, (F.obj i).obj ⟶ (uC i).op ⋙ G.obj) : Prop :=
@@ -129,7 +117,7 @@ def SheafSystem.IsColimitPresentation {D : InverseSystemOfFiniteSites.{v, u, w}}
 
 namespace AbelianSheafSystem
 
-attribute [local implicit_reducible] incomingFactor injectiveEnvelope
+attribute [local implicit_reducible] Stacks.InverseSystemOfFiniteSites.AbelianSheafSystem.incomingFactor Stacks.InverseSystemOfFiniteSites.AbelianSheafSystem.injectiveEnvelope
 
 end AbelianSheafSystem
 
@@ -150,7 +138,7 @@ namespace Stacks.WeakSites.ColimitSheafSections
 
 section
 
-variable {C : Type w} [SmallCategory C] (D : InverseSystemOfFiniteSites.{u₁, u₂, w})
+variable {C : Type w} [SmallCategory C] (D : Stacks.InverseSystemOfFiniteSites.{u₁, u₂, w})
   (u : ∀ i, D.C i ⥤ C)
   (hu : ∀ {i j : D.I} (a : i ⟶ j), D.u a ⋙ u i = u j)
   (hobj : ∀ X : C, ∃ (i : D.I) (Y : D.C i), (u i).obj Y = X)
@@ -239,7 +227,7 @@ end Evaluation
 
 section
 
-variable {C : Type w} [SmallCategory C] (D : InverseSystemOfFiniteSites.{u₁, u₂, w})
+variable {C : Type w} [SmallCategory C] (D : Stacks.InverseSystemOfFiniteSites.{u₁, u₂, w})
   (u : ∀ i, D.C i ⥤ C)
   (hu : ∀ {i j : D.I} (a : i ⟶ j), D.u a ⋙ u i = u j)
   (hobj : ∀ X : C, ∃ (i : D.I) (Y : D.C i), (u i).obj Y = X)
@@ -286,7 +274,7 @@ namespace Stacks.WeakSites.ColimitPresheafDescent
 
 section GeneralTarget
 
-variable {C : Type w} [SmallCategory C] (D : InverseSystemOfFiniteSites.{u₁, u₂, w})
+variable {C : Type w} [SmallCategory C] (D : Stacks.InverseSystemOfFiniteSites.{u₁, u₂, w})
   (u : ∀ i, D.C i ⥤ C)
   (hu : ∀ {i j : D.I} (a : i ⟶ j), D.u a ⋙ u i = u j)
   {A : Type*} [Category* A] {P Q : Cᵒᵖ ⥤ A}
@@ -312,35 +300,35 @@ the levels, through a presentation `u_i(V) = X` of `X` at the level `i`.
 The target category is arbitrary, so this is a *morphism* `P(X) ⟶ Q(X)` — a composite of the
 transport of `P` along the presentation, the map `g i` at `V`, and the transport of `Q` back. The
 `Type`-valued development below is this one at `A := Type w`. -/
-private def appOfObjEq {i : D.I} {V : D.C i} {X : C} (p : (u i).obj V = X) :
+private def _root_.Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.appOfObjEq {i : D.I} {V : D.C i} {X : C} (p : (u i).obj V = X) :
     P.obj (op X) ⟶ Q.obj (op X) :=
   P.map (eqToHom (congrArg op p.symm)) ≫ (g i).app (op V) ≫ Q.map (eqToHom (congrArg op p))
 
 /-- Through the tautological presentation of `u_i(V)`, the induced map is `g i` at `V`. -/
-private lemma appOfObjEq_rfl {i : D.I} (V : D.C i) :
-    appOfObjEq D u g (rfl : (u i).obj V = (u i).obj V) = (g i).app (op V) := by
-  simp [appOfObjEq]
+private lemma _root_.Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.appOfObjEq_rfl {i : D.I} (V : D.C i) :
+    Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.appOfObjEq D u g (rfl : (u i).obj V = (u i).obj V) = (g i).app (op V) := by
+  simp [Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.appOfObjEq]
 
 include hg in
 /-- The map induced by a presentation of `X` at the level `i` is also induced by the presentation
 of `X` at any lower level, got by composing with the transition functor. -/
-private lemma appOfObjEq_comp {i j : D.I} (a : j ⟶ i) {V : D.C i} {X : C}
+private lemma _root_.Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.appOfObjEq_comp {i j : D.I} (a : j ⟶ i) {V : D.C i} {X : C}
     (p : (u i).obj V = X) :
-    appOfObjEq D u g p = appOfObjEq D u g ((Functor.congr_obj (hu a) V).trans p) := by
+    Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.appOfObjEq D u g p = Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.appOfObjEq D u g ((Functor.congr_obj (hu a) V).trans p) := by
   subst p
-  rw [appOfObjEq_rfl]
+  rw [Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.appOfObjEq_rfl]
   exact hg a V
 
 /-- **The induced maps are compatible with restriction along a morphism of `C` which is the image
 of a morphism at a level.** This is the naturality of the single map `g m`, read through
 presentations of the source and the target. -/
-private lemma appOfObjEq_map_of_hom {m : D.I} {B₁ B₂ : D.C m} {X Y : C} (pA : (u m).obj B₁ = X)
+private lemma _root_.Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.appOfObjEq_map_of_hom {m : D.I} {B₁ B₂ : D.C m} {X Y : C} (pA : (u m).obj B₁ = X)
     (pB : (u m).obj B₂ = Y) (f : X ⟶ Y) (φ : B₁ ⟶ B₂)
     (hφ : (u m).map φ = eqToHom pA ≫ f ≫ eqToHom pB.symm) :
-    P.map f.op ≫ appOfObjEq D u g pA = appOfObjEq D u g pB ≫ Q.map f.op := by
+    P.map f.op ≫ Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.appOfObjEq D u g pA = Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.appOfObjEq D u g pB ≫ Q.map f.op := by
   subst pA
   subst pB
-  rw [appOfObjEq_rfl, appOfObjEq_rfl]
+  rw [Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.appOfObjEq_rfl, Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.appOfObjEq_rfl]
   obtain rfl : f = (u m).map φ := by rw [hφ]; simp
   exact (g m).naturality φ.op
 
@@ -349,63 +337,63 @@ include hu hg hhom in
 whole content of the descent: the presentations of `X` and of `Y` are pushed down to a common
 level, and then by `hhom` to a level at which `f` is the image of a morphism `φ`, where the claim
 is the naturality of the single map `g` at that level. -/
-private lemma appOfObjEq_map {i j : D.I} {V : D.C i} {W : D.C j} {X Y : C}
+private lemma _root_.Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.appOfObjEq_map {i j : D.I} {V : D.C i} {W : D.C j} {X Y : C}
     (p : (u i).obj V = X) (p' : (u j).obj W = Y) (f : X ⟶ Y) :
-    P.map f.op ≫ appOfObjEq D u g p = appOfObjEq D u g p' ≫ Q.map f.op := by
+    P.map f.op ≫ Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.appOfObjEq D u g p = Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.appOfObjEq D u g p' ≫ Q.map f.op := by
   obtain ⟨l, a, b, -⟩ := IsCofilteredOrEmpty.cone_objs (C := D.I) i j
   obtain ⟨m, c, φ, hφ⟩ :=
     hhom l ((D.u a).obj V) ((D.u b).obj W)
       (eqToHom ((Functor.congr_obj (hu a) V).trans p) ≫
         f ≫ eqToHom ((Functor.congr_obj (hu b) W).trans p').symm)
-  rw [appOfObjEq_comp D u hu g hg a p, appOfObjEq_comp D u hu g hg b p',
-    appOfObjEq_comp D u hu g hg c _, appOfObjEq_comp D u hu g hg c _]
-  refine appOfObjEq_map_of_hom D u g _ _ f φ ?_
+  rw [Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.appOfObjEq_comp D u hu g hg a p, Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.appOfObjEq_comp D u hu g hg b p',
+    Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.appOfObjEq_comp D u hu g hg c _, Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.appOfObjEq_comp D u hu g hg c _]
+  refine Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.appOfObjEq_map_of_hom D u g _ _ f φ ?_
   rw [hφ]
   simp
 
 include hu hg hhom in
 /-- **The induced map does not depend on the presentation**: `appOfObjEq_map` for the identity of
 `X`. -/
-private lemma appOfObjEq_congr {i j : D.I} {V : D.C i} {W : D.C j} {X : C}
+private lemma _root_.Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.appOfObjEq_congr {i j : D.I} {V : D.C i} {W : D.C j} {X : C}
     (p : (u i).obj V = X) (p' : (u j).obj W = X) :
-    appOfObjEq D u g p = appOfObjEq D u g p' := by
-  simpa using appOfObjEq_map D u hu g hg hhom p p' (𝟙 X)
+    Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.appOfObjEq D u g p = Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.appOfObjEq D u g p' := by
+  simpa using Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.appOfObjEq_map D u hu g hg hhom p p' (𝟙 X)
 
 include hu hg hhom in
 /-- The morphism of presheaves on `C` descending the family `g`, through a choice for every object
 `X` of `C` of a presentation `u_{lv X}(ob X) = X` of `X` at the level `lv X`. -/
-private def descend (lv : C → D.I) (ob : ∀ X : C, D.C (lv X))
+private def _root_.Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.descend (lv : C → D.I) (ob : ∀ X : C, D.C (lv X))
     (hob : ∀ X : C, (u (lv X)).obj (ob X) = X) : P ⟶ Q where
-  app B := appOfObjEq D u g (hob B.unop)
-  naturality _ _ n := appOfObjEq_map D u hu g hg hhom (hob _) (hob _) n.unop
+  app B := Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.appOfObjEq D u g (hob B.unop)
+  naturality _ _ n := Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.appOfObjEq_map D u hu g hg hhom (hob _) (hob _) n.unop
 
 include hu hg hhom in
 /-- **`descend` restricts to `g i` at every level**: whichever presentation was chosen for
 `u_i(V)`, the induced map there is `g i` at `V`. -/
-private lemma descend_app_obj (lv : C → D.I) (ob : ∀ X : C, D.C (lv X))
+private lemma _root_.Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.descend_app_obj (lv : C → D.I) (ob : ∀ X : C, D.C (lv X))
     (hob : ∀ X : C, (u (lv X)).obj (ob X) = X) (i : D.I) (V : D.C i) :
-    (descend D u hu g hg hhom lv ob hob).app (op ((u i).obj V)) = (g i).app (op V) :=
-  (appOfObjEq_congr D u hu g hg hhom (hob ((u i).obj V)) rfl).trans (appOfObjEq_rfl D u g V)
+    (Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.descend D u hu g hg hhom lv ob hob).app (op ((u i).obj V)) = (g i).app (op V) :=
+  (Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.appOfObjEq_congr D u hu g hg hhom (hob ((u i).obj V)) rfl).trans (Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.appOfObjEq_rfl D u g V)
 
 include hu hg hobj hhom in
 /-- **The morphism of presheaves on `C` descending the family `g`**, through the presentation of
 every object of `C` at some level that `hobj` supplies. The target category is arbitrary. -/
 @[no_expose]
-public noncomputable def natTrans : P ⟶ Q :=
-  descend D u hu g hg hhom (fun X => (hobj X).choose) (fun X => (hobj X).choose_spec.choose)
+public noncomputable def _root_.Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.natTrans : P ⟶ Q :=
+  Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.descend D u hu g hg hhom (fun X => (hobj X).choose) (fun X => (hobj X).choose_spec.choose)
     fun X => (hobj X).choose_spec.choose_spec
 
 include hu hg hobj hhom in
 /-- **`General.natTrans` restricts to `g i` at every level.** This is the existence half of the
 universal property. -/
-public lemma natTrans_app_obj (i : D.I) (V : D.C i) :
-    (natTrans D u hu g hg hobj hhom).app (op ((u i).obj V)) = (g i).app (op V) :=
-  descend_app_obj D u hu g hg hhom _ _ _ i V
+public lemma _root_.Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.natTrans_app_obj (i : D.I) (V : D.C i) :
+    (Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.natTrans D u hu g hg hobj hhom).app (op ((u i).obj V)) = (g i).app (op V) :=
+  Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.descend_app_obj D u hu g hg hhom _ _ _ i V
 
 include hobj in
 /-- **A map of presheaves on `C` is determined by its restrictions to the levels**: the uniqueness
 half of the universal property, needing only that every object of `C` comes from a level. -/
-public lemma natTrans_ext {y z : P ⟶ Q}
+public lemma _root_.Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.natTrans_ext {y z : P ⟶ Q}
     (h : ∀ (i : D.I) (V : D.C i), y.app (op ((u i).obj V)) = z.app (op ((u i).obj V))) :
     y = z := by
   refine NatTrans.ext (funext fun B => ?_)
@@ -416,11 +404,11 @@ public lemma natTrans_ext {y z : P ⟶ Q}
 include hu hg hobj hhom in
 /-- **`General.natTrans` is the only map of presheaves on `C` restricting to `g i` at every
 level.** This is the uniqueness half of the universal property. -/
-public lemma eq_natTrans (y : P ⟶ Q)
+public lemma _root_.Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.eq_natTrans (y : P ⟶ Q)
     (hy : ∀ (i : D.I) (V : D.C i), (g i).app (op V) = y.app (op ((u i).obj V))) :
-    y = natTrans D u hu g hg hobj hhom :=
-  natTrans_ext D u hobj fun i V =>
-    (hy i V).symm.trans (natTrans_app_obj D u hu g hg hobj hhom i V).symm
+    y = Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.natTrans D u hu g hg hobj hhom :=
+  Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.natTrans_ext D u hobj fun i V =>
+    (hy i V).symm.trans (Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.natTrans_app_obj D u hu g hg hobj hhom i V).symm
 
 end General
 
@@ -428,7 +416,7 @@ end GeneralTarget
 
 section Descent
 
-variable {C : Type w} [SmallCategory C] (D : InverseSystemOfFiniteSites.{u₁, u₂, w})
+variable {C : Type w} [SmallCategory C] (D : Stacks.InverseSystemOfFiniteSites.{u₁, u₂, w})
   (u : ∀ i, D.C i ⥤ C)
   (hu : ∀ {i j : D.I} (a : i ⟶ j), D.u a ⋙ u i = u j) {P Q : Cᵒᵖ ⥤ Type w}
   (g : ∀ i, (u i).op ⋙ P ⟶ (u i).op ⋙ Q)
@@ -448,7 +436,7 @@ variable {C : Type w} [SmallCategory C] (D : InverseSystemOfFiniteSites.{u₁, u
 include hg in
 /-- For a `Type`-valued target the compatibility of `g` read on elements is its morphism form,
 which is what `General` asks for. -/
-public lemma hg_hom {i j : D.I} (a : j ⟶ i) (V : D.C i) :
+public lemma _root_.Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.hg_hom {i j : D.I} (a : j ⟶ i) (V : D.C i) :
     (g i).app (op V) =
       P.map (eqToHom (congrArg op (Functor.congr_obj (hu a) V).symm)) ≫
         (g j).app (op ((D.u a).obj V)) ≫
@@ -487,7 +475,7 @@ namespace Stacks.WeakSites.ColimitSiteCohomology
 
 section SystemCokernel
 
-open InverseSystemOfFiniteSites
+open _root_.InverseSystemOfFiniteSites
 
 attribute [local instance_reducible] systemOfPushforwardMaps systemCokernel
 
@@ -800,7 +788,7 @@ end Tag09YP
 
 section RestrictionSystem
 
-open InverseSystemOfFiniteSites
+open _root_.InverseSystemOfFiniteSites
 
 namespace RestrictionSystem
 
@@ -859,7 +847,7 @@ noncomputable abbrev restrict (i : D.I) :
 /-- The direct-image form of the transition of the canonical system: the comparison of the
 restrictions to two levels along the equality `D.u a ⋙ uC i = uC j`. -/
 noncomputable def restrictComp {i j : D.I} (a : i ⟶ j) :
-    restrict.{v, u, w, t} D uC K i ⋙ abelianSheafPushforward.{v, u, w, t} D a ≅
+    restrict.{v, u, w, t} D uC K i ⋙ Stacks.InverseSystemOfFiniteSites.abelianSheafPushforward.{v, u, w, t} D a ≅
       restrict.{v, u, w, t} D uC K j :=
   letI := D.continuous a
   Functor.sheafPushforwardContinuousComp' (eqToIso (hu a)) (Ab.{max u v w t})
@@ -870,7 +858,7 @@ theorem restrictComp_inv_app_app {i j : D.I} (a : i ⟶ j) (V : D.C j) :
     (((restrictComp.{v, u, w, t} D uC hu K a).inv.app 𝒢).hom.app (op V)) =
       𝒢.obj.map (eqToHom (congrArg op (Functor.congr_obj (hu a).symm V))) := by
   let := D.continuous a
-  exact sheafPushforwardContinuousComp'_inv_app_app.{w, max u v w t} (hu a)
+  exact CategoryTheory.sheafPushforwardContinuousComp'_inv_app_app.{w, max u v w t} (hu a)
     (D.J j) (D.J i) K.toGrothendieck 𝒢 V
 
 /-- **The comparison is the canonical transport.** On underlying presheaves the comparison of the
@@ -891,7 +879,7 @@ theorem restrictComp_inv_hom_eq_eqToHom {j k : D.I} (a : k ⟶ j) :
 /-- Sections of the direct image of a morphism of sheaves. -/
 theorem push_map_hom_app {i j : D.I} (b : i ⟶ j) {X Y : Sheaf (D.J i) (Ab.{max u v w t})}
     (φ : X ⟶ Y) (V : D.C j) :
-    ((abelianSheafPushforward.{v, u, w, t} D b).map φ).hom.app (op V) =
+    ((Stacks.InverseSystemOfFiniteSites.abelianSheafPushforward.{v, u, w, t} D b).map φ).hom.app (op V) =
       φ.hom.app (op ((D.u b).obj V)) := rfl
 
 /-- Restriction acts on sections by `𝒢`'s own restriction along `uC i`. -/
@@ -908,14 +896,14 @@ is the composite of the two comparisons, read through the comparison of the dire
 theorem restrictComp_cocycle {i j k : D.I} (a : i ⟶ j) (b : j ⟶ k) :
     (restrictComp.{v, u, w, t} D uC hu K (a ≫ b)).inv.app 𝒢 =
       (restrictComp.{v, u, w, t} D uC hu K b).inv.app 𝒢 ≫
-        (abelianSheafPushforward.{v, u, w, t} D b).map
+        (Stacks.InverseSystemOfFiniteSites.abelianSheafPushforward.{v, u, w, t} D b).map
             ((restrictComp.{v, u, w, t} D uC hu K a).inv.app 𝒢) ≫
-          (abelianSheafPushforwardCompIso.{v, u, w, t} D a b).hom.app
+          (Stacks.InverseSystemOfFiniteSites.abelianSheafPushforwardCompIso.{v, u, w, t} D a b).hom.app
             ((restrict.{v, u, w, t} D uC K i).obj 𝒢) := by
   refine Sheaf.hom_ext (NatTrans.ext (funext fun U => ?_))
   obtain ⟨V⟩ := U
   simp only [ObjectProperty.FullSubcategory.comp_hom, NatTrans.comp_app,
-    restrictComp_inv_app_app, pushforwardCompIso_hom_app_app, push_map_hom_app,
+    restrictComp_inv_app_app, Stacks.InverseSystemOfFiniteSites.pushforwardCompIso_hom_app_app, push_map_hom_app,
     restrict_obj_obj_map, uCop_map_eqToHom]
   exact (map_eqToHom_comp₃ 𝒢.obj _ _ _).symm
 
@@ -923,90 +911,90 @@ theorem restrictComp_cocycle {i j k : D.I} (a : i ⟶ j) (b : j ⟶ k) :
 comparison of the direct image along an identity with the identity functor. -/
 theorem restrictComp_id (i : D.I) :
     (restrictComp.{v, u, w, t} D uC hu K (𝟙 i)).inv.app 𝒢 =
-      (abelianSheafPushforwardIdIso.{v, u, w, t} D i).hom.app
+      (Stacks.InverseSystemOfFiniteSites.abelianSheafPushforwardIdIso.{v, u, w, t} D i).hom.app
         ((restrict.{v, u, w, t} D uC K i).obj 𝒢) := by
   refine Sheaf.hom_ext (NatTrans.ext (funext fun U => ?_))
   obtain ⟨V⟩ := U
-  simp only [restrictComp_inv_app_app, pushforwardIdIso_hom_app_app, restrict_obj_obj_map,
+  simp only [restrictComp_inv_app_app, Stacks.InverseSystemOfFiniteSites.pushforwardIdIso_hom_app_app, restrict_obj_obj_map,
     uCop_map_eqToHom]
   rfl
 
 /-- The inverse-image form of the transition of the canonical system: the transpose of
 `RestrictionSystem.restrictComp` across the inverse-image/direct-image adjunction. -/
 noncomputable def map {i j : D.I} (a : i ⟶ j) :
-    (abelianSheafPullback.{v, u, w, t} D a).obj ((restrict.{v, u, w, t} D uC K j).obj 𝒢) ⟶
+    (Stacks.InverseSystemOfFiniteSites.abelianSheafPullback.{v, u, w, t} D a).obj ((restrict.{v, u, w, t} D uC K j).obj 𝒢) ⟶
       (restrict.{v, u, w, t} D uC K i).obj 𝒢 :=
-  ((abelianSheafAdjunction.{v, u, w, t} D a).homEquiv _ _).symm
+  ((Stacks.InverseSystemOfFiniteSites.abelianSheafAdjunction.{v, u, w, t} D a).homEquiv _ _).symm
     ((restrictComp.{v, u, w, t} D uC hu K a).inv.app 𝒢)
 
 /-- The transition transposes back to the comparison it was defined from. -/
 theorem homEquiv_map {i j : D.I} (a : i ⟶ j) :
-    (abelianSheafAdjunction.{v, u, w, t} D a).homEquiv _ _ (map.{v, u, w, t} D uC hu K 𝒢 a) =
+    (Stacks.InverseSystemOfFiniteSites.abelianSheafAdjunction.{v, u, w, t} D a).homEquiv _ _ (map.{v, u, w, t} D uC hu K 𝒢 a) =
       (restrictComp.{v, u, w, t} D uC hu K a).inv.app 𝒢 :=
   Equiv.apply_symm_apply _ _
 
 /-- The identity law of the canonical system, the field `AbelianSheafSystem.map_id`. -/
 theorem map_id' (i : D.I) :
-    (abelianSheafPullbackIdIso.{v, u, w, t} D i).inv.app
+    (Stacks.InverseSystemOfFiniteSites.abelianSheafPullbackIdIso.{v, u, w, t} D i).inv.app
           ((restrict.{v, u, w, t} D uC K i).obj 𝒢) ≫
         map.{v, u, w, t} D uC hu K 𝒢 (𝟙 i) =
       𝟙 ((restrict.{v, u, w, t} D uC K i).obj 𝒢) := by
-  have hunit : (abelianSheafAdjunction.{v, u, w, t} D (𝟙 i)).homEquiv
+  have hunit : (Stacks.InverseSystemOfFiniteSites.abelianSheafAdjunction.{v, u, w, t} D (𝟙 i)).homEquiv
         ((restrict.{v, u, w, t} D uC K i).obj 𝒢) ((restrict.{v, u, w, t} D uC K i).obj 𝒢)
-        ((abelianSheafPullbackIdIso.{v, u, w, t} D i).hom.app
+        ((Stacks.InverseSystemOfFiniteSites.abelianSheafPullbackIdIso.{v, u, w, t} D i).hom.app
           ((restrict.{v, u, w, t} D uC K i).obj 𝒢)) =
-      (abelianSheafPushforwardIdIso.{v, u, w, t} D i).hom.app
+      (Stacks.InverseSystemOfFiniteSites.abelianSheafPushforwardIdIso.{v, u, w, t} D i).hom.app
         ((restrict.{v, u, w, t} D uC K i).obj 𝒢) := by
     have h := Adjunction.homEquiv_leftAdjointUniq_hom_app
-      (abelianSheafAdjunction.{v, u, w, t} D (𝟙 i))
-      (Adjunction.id.ofNatIsoRight (abelianSheafPushforwardIdIso.{v, u, w, t} D i))
+      (Stacks.InverseSystemOfFiniteSites.abelianSheafAdjunction.{v, u, w, t} D (𝟙 i))
+      (Adjunction.id.ofNatIsoRight (Stacks.InverseSystemOfFiniteSites.abelianSheafPushforwardIdIso.{v, u, w, t} D i))
       ((restrict.{v, u, w, t} D uC K i).obj 𝒢)
-    simpa [abelianSheafPullbackIdIso, Adjunction.ofNatIsoRight] using h
+    simpa [Stacks.InverseSystemOfFiniteSites.abelianSheafPullbackIdIso, Adjunction.ofNatIsoRight] using h
   have key : map.{v, u, w, t} D uC hu K 𝒢 (𝟙 i) =
-      (abelianSheafPullbackIdIso.{v, u, w, t} D i).hom.app
+      (Stacks.InverseSystemOfFiniteSites.abelianSheafPullbackIdIso.{v, u, w, t} D i).hom.app
         ((restrict.{v, u, w, t} D uC K i).obj 𝒢) := by
-    refine ((abelianSheafAdjunction.{v, u, w, t} D (𝟙 i)).homEquiv _ _).injective ?_
+    refine ((Stacks.InverseSystemOfFiniteSites.abelianSheafAdjunction.{v, u, w, t} D (𝟙 i)).homEquiv _ _).injective ?_
     rw [homEquiv_map, restrictComp_id, hunit]
   rw [key]
   exact Iso.inv_hom_id_app _ _
 
 /-- The composition law of the canonical system, the field `AbelianSheafSystem.map_comp`. -/
 theorem map_comp' {i j k : D.I} (a : i ⟶ j) (b : j ⟶ k) :
-    (abelianSheafPullbackCompIso.{v, u, w, t} D a b).inv.app
+    (Stacks.InverseSystemOfFiniteSites.abelianSheafPullbackCompIso.{v, u, w, t} D a b).inv.app
           ((restrict.{v, u, w, t} D uC K k).obj 𝒢) ≫
-        (abelianSheafPullback.{v, u, w, t} D a).map (map.{v, u, w, t} D uC hu K 𝒢 b) ≫
+        (Stacks.InverseSystemOfFiniteSites.abelianSheafPullback.{v, u, w, t} D a).map (map.{v, u, w, t} D uC hu K 𝒢 b) ≫
           map.{v, u, w, t} D uC hu K 𝒢 a =
       map.{v, u, w, t} D uC hu K 𝒢 (a ≫ b) := by
-  have hmate := leftAdjointUniq_ofNatIsoRight_homEquiv_inv
-    (abelianSheafAdjunction.{v, u, w, t} D b) (abelianSheafAdjunction.{v, u, w, t} D a)
-    (abelianSheafAdjunction.{v, u, w, t} D (a ≫ b))
-    (abelianSheafPushforwardCompIso.{v, u, w, t} D a b)
+  have hmate := CategoryTheory.leftAdjointUniq_ofNatIsoRight_homEquiv_inv
+    (Stacks.InverseSystemOfFiniteSites.abelianSheafAdjunction.{v, u, w, t} D b) (Stacks.InverseSystemOfFiniteSites.abelianSheafAdjunction.{v, u, w, t} D a)
+    (Stacks.InverseSystemOfFiniteSites.abelianSheafAdjunction.{v, u, w, t} D (a ≫ b))
+    (Stacks.InverseSystemOfFiniteSites.abelianSheafPushforwardCompIso.{v, u, w, t} D a b)
     (X := (restrict.{v, u, w, t} D uC K k).obj 𝒢)
     (Y := (restrict.{v, u, w, t} D uC K i).obj 𝒢)
-    ((abelianSheafPullback.{v, u, w, t} D a).map (map.{v, u, w, t} D uC hu K 𝒢 b) ≫
+    ((Stacks.InverseSystemOfFiniteSites.abelianSheafPullback.{v, u, w, t} D a).map (map.{v, u, w, t} D uC hu K 𝒢 b) ≫
       map.{v, u, w, t} D uC hu K 𝒢 a)
-  have hf : ((abelianSheafAdjunction.{v, u, w, t} D b).comp
-        (abelianSheafAdjunction.{v, u, w, t} D a)).homEquiv
+  have hf : ((Stacks.InverseSystemOfFiniteSites.abelianSheafAdjunction.{v, u, w, t} D b).comp
+        (Stacks.InverseSystemOfFiniteSites.abelianSheafAdjunction.{v, u, w, t} D a)).homEquiv
       ((restrict.{v, u, w, t} D uC K k).obj 𝒢) ((restrict.{v, u, w, t} D uC K i).obj 𝒢)
-      ((abelianSheafPullback.{v, u, w, t} D a).map (map.{v, u, w, t} D uC hu K 𝒢 b) ≫
+      ((Stacks.InverseSystemOfFiniteSites.abelianSheafPullback.{v, u, w, t} D a).map (map.{v, u, w, t} D uC hu K 𝒢 b) ≫
         map.{v, u, w, t} D uC hu K 𝒢 a) =
       (restrictComp.{v, u, w, t} D uC hu K b).inv.app 𝒢 ≫
-        (abelianSheafPushforward.{v, u, w, t} D b).map
+        (Stacks.InverseSystemOfFiniteSites.abelianSheafPushforward.{v, u, w, t} D b).map
           ((restrictComp.{v, u, w, t} D uC hu K a).inv.app 𝒢) := by
-    refine (((abelianSheafAdjunction.{v, u, w, t} D b).comp
-      (abelianSheafAdjunction.{v, u, w, t} D a)).homEquiv _ _).symm.injective ?_
+    refine (((Stacks.InverseSystemOfFiniteSites.abelianSheafAdjunction.{v, u, w, t} D b).comp
+      (Stacks.InverseSystemOfFiniteSites.abelianSheafAdjunction.{v, u, w, t} D a)).homEquiv _ _).symm.injective ?_
     rw [Equiv.symm_apply_apply]
     simp only [Adjunction.comp_homEquiv, Equiv.symm_trans_apply]
     rw [Adjunction.homEquiv_naturality_right_symm,
       Adjunction.homEquiv_naturality_left_symm]
     rfl
-  have hpc : (((abelianSheafAdjunction.{v, u, w, t} D b).comp
-        (abelianSheafAdjunction.{v, u, w, t} D a)).ofNatIsoRight
-          (abelianSheafPushforwardCompIso.{v, u, w, t} D a b)).leftAdjointUniq
-        (abelianSheafAdjunction.{v, u, w, t} D (a ≫ b)) =
-      abelianSheafPullbackCompIso.{v, u, w, t} D a b := rfl
+  have hpc : (((Stacks.InverseSystemOfFiniteSites.abelianSheafAdjunction.{v, u, w, t} D b).comp
+        (Stacks.InverseSystemOfFiniteSites.abelianSheafAdjunction.{v, u, w, t} D a)).ofNatIsoRight
+          (Stacks.InverseSystemOfFiniteSites.abelianSheafPushforwardCompIso.{v, u, w, t} D a b)).leftAdjointUniq
+        (Stacks.InverseSystemOfFiniteSites.abelianSheafAdjunction.{v, u, w, t} D (a ≫ b)) =
+      Stacks.InverseSystemOfFiniteSites.abelianSheafPullbackCompIso.{v, u, w, t} D a b := rfl
   rw [hpc] at hmate
-  refine ((abelianSheafAdjunction.{v, u, w, t} D (a ≫ b)).homEquiv _ _).injective ?_
+  refine ((Stacks.InverseSystemOfFiniteSites.abelianSheafAdjunction.{v, u, w, t} D (a ≫ b)).homEquiv _ _).injective ?_
   rw [homEquiv_map, restrictComp_cocycle]
   conv_rhs => rw [← Category.assoc, ← hf, ← hmate, Category.assoc, Iso.inv_hom_id_app,
     Category.comp_id]
@@ -1085,7 +1073,7 @@ theorem hg_of_isCompatible (D : InverseSystemOfFiniteSites.{v, u, w}) {C : Type 
   rw [eqToHom_map, eqToHom_map]
   rfl
 
-open CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent in
+open _root_.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent in
 /-- **A sheaf on the colimit site presents the colimit of its own system of restrictions.** This
 is `IsColimitPresentation` for `𝒢` over `restrictionSystem`, with the identity legs — the second
 conclusion of [Stacks, Tag 0EYN] in the form Stacks 09YP consumes it, and what the `hcolim`
@@ -1117,14 +1105,14 @@ theorem isColimitPresentation_restrictionSystem (D : InverseSystemOfFiniteSites.
   refine ⟨isCompatible_restrictionSystem.{v, u, w, t} D uC hu K 𝒢, ?_⟩
   intro H gg hcomp
   have hg := @hg_of_isCompatible.{v, u, w, t} D _ _ uC hu K _ 𝒢 H gg hcomp
-  refine ⟨ObjectProperty.homMk (General.natTrans D uC hu gg hg hobj hhom), ?_, ?_⟩
+  refine ⟨ObjectProperty.homMk (CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.natTrans D uC hu gg hg hobj hhom), ?_, ?_⟩
   · intro j
     refine Eq.trans (Category.id_comp _) (NatTrans.ext (funext fun U => ?_))
     obtain ⟨V⟩ := U
-    exact General.natTrans_app_obj D uC hu gg hg hobj hhom j V
+    exact CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.natTrans_app_obj D uC hu gg hg hobj hhom j V
   · intro h' hh'
     refine Sheaf.hom_ext ?_
-    refine General.eq_natTrans D uC hu gg hg hobj hhom h'.hom ?_
+    refine CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.eq_natTrans D uC hu gg hg hobj hhom h'.hom ?_
     intro i V
     have hi := hh' i
     simp only at hi

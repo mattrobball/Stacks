@@ -44,11 +44,12 @@ by other constructions that assemble a divided power scheme from affine charts, 
 there rather than private here.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction Opposite
-open scoped AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -135,10 +136,10 @@ variable (f : T ⟶ S) (f' : T' ⟶ S)
 /-- The canonical comparison from the underlying scheme of a divided power fibre product
 to the ordinary fibre product of the underlying schemes. -/
 public def underlyingPullbackComparison :
-    (pullback f f').scheme ⟶ pullback f.hom f'.hom :=
+    (Limits.pullback f f').scheme ⟶ Limits.pullback f.hom f'.hom :=
   pullback.lift (pullback.fst f f').hom (pullback.snd f f').hom (by
     simpa only [DividedPowerScheme.Hom.comp_hom] using
-      congrArg (fun h : pullback f f' ⟶ S => h.hom)
+      congrArg (fun h : Limits.pullback f f' ⟶ S => h.hom)
         (pullback.condition : pullback.fst f f' ≫ f = pullback.snd f f' ≫ f'))
 
 attribute [local implicit_reducible] underlyingPullbackComparison
@@ -178,23 +179,23 @@ public theorem underlyingPullbackComparison_isClosedImmersion :
 product to the ordinary fibre product of the two closed fibres, together with the two projection
 equations that characterize it. -/
 public noncomputable def closedFiberPullbackComparisonSpec :
-    {c : closedFiber (pullback f f') ⟶
-      pullback (closedFiberMap f) (closedFiberMap f') //
+    {c : closedFiber (Limits.pullback f f') ⟶
+      Limits.pullback (closedFiberMap f) (closedFiberMap f') //
       (c ≫ pullback.fst (closedFiberMap f) (closedFiberMap f') =
         closedFiberMap (pullback.fst f f')) ∧
       (c ≫ pullback.snd (closedFiberMap f) (closedFiberMap f') =
         closedFiberMap (pullback.snd f f'))} :=
   ClosedFiberPresentation.pullbackComparison (closedFiberPresentation S)
     (closedFiberPresentation T) (closedFiberPresentation T')
-    (closedFiberPresentation (pullback f f')) pullback.condition
+    (closedFiberPresentation (Limits.pullback f f')) pullback.condition
 
 attribute [local implicit_reducible] closedFiberPullbackComparisonSpec
 
 /-- The canonical morphism from the closed fibre of the divided power fibre product to the
 ordinary fibre product of the two closed fibres. -/
 public noncomputable def closedFiberPullbackComparison :
-    closedFiber (pullback f f') ⟶
-      pullback (closedFiberMap f) (closedFiberMap f') :=
+    closedFiber (Limits.pullback f f') ⟶
+      Limits.pullback (closedFiberMap f) (closedFiberMap f') :=
   (closedFiberPullbackComparisonSpec f f').val
 
 attribute [local implicit_reducible] closedFiberPullbackComparison
@@ -222,7 +223,7 @@ public theorem closedFiberPullbackComparison_snd :
 public theorem closedFiberPullbackComparison_isIso :
     IsIso (closedFiberPullbackComparison f f') := by
   classical
-  let Q := pullback (closedFiberMap f) (closedFiberMap f')
+  let Q := Limits.pullback (closedFiberMap f) (closedFiberMap f')
   let q₁ := pullback.fst (closedFiberMap f) (closedFiberMap f')
   let q₂ := pullback.snd (closedFiberMap f) (closedFiberMap f')
   let e₁ := zeroDividedPowerScheme_map q₁
@@ -238,7 +239,7 @@ public theorem closedFiberPullbackComparison_isIso :
   let ell := pullback.lift e₁ e₂ hcone
   let d := zeroDividedPowerScheme_map_factor ell
   let c := closedFiberPullbackComparison f f'
-  have hdinc : d ≫ closedFiberι (pullback f f') = ell.hom :=
+  have hdinc : d ≫ closedFiberι (Limits.pullback f f') = ell.hom :=
     zeroDividedPowerScheme_map_factor_comp ell
   have hlfst : ell.hom ≫ (pullback.fst f f').hom = e₁.hom := by
     simpa only [DividedPowerScheme.Hom.comp_hom] using
@@ -258,20 +259,20 @@ public theorem closedFiberPullbackComparison_isIso :
     apply (cancel_mono (closedFiberι T')).mp
     rw [Category.assoc, closedFiberMap_comp_closedFiberι, reassoc_of% hdinc]
     exact hlsnd
-  have hext : ∀ {a b : closedFiber (pullback f f') ⟶ closedFiber (pullback f f')},
+  have hext : ∀ {a b : closedFiber (Limits.pullback f f') ⟶ closedFiber (Limits.pullback f f')},
       a ≫ closedFiberMap (pullback.fst f f') = b ≫ closedFiberMap (pullback.fst f f') →
       a ≫ closedFiberMap (pullback.snd f f') = b ≫ closedFiberMap (pullback.snd f f') →
       a = b := by
     intro a b h₁ h₂
     have key : zeroDividedPowerScheme_map a = zeroDividedPowerScheme_map b := by
       apply pullback.hom_ext <;> apply DividedPowerScheme.Hom.ext
-      · change a ≫ closedFiberι (pullback f f') ≫ (pullback.fst f f').hom =
-          b ≫ closedFiberι (pullback f f') ≫ (pullback.fst f f').hom
+      · change a ≫ closedFiberι (Limits.pullback f f') ≫ (pullback.fst f f').hom =
+          b ≫ closedFiberι (Limits.pullback f f') ≫ (pullback.fst f f').hom
         rw [← closedFiberMap_comp_closedFiberι, reassoc_of% h₁]
-      · change a ≫ closedFiberι (pullback f f') ≫ (pullback.snd f f').hom =
-          b ≫ closedFiberι (pullback f f') ≫ (pullback.snd f f').hom
+      · change a ≫ closedFiberι (Limits.pullback f f') ≫ (pullback.snd f f').hom =
+          b ≫ closedFiberι (Limits.pullback f f') ≫ (pullback.snd f f').hom
         rw [← closedFiberMap_comp_closedFiberι, reassoc_of% h₂]
-    exact (cancel_mono (closedFiberι (pullback f f'))).mp
+    exact (cancel_mono (closedFiberι (Limits.pullback f f'))).mp
       (congrArg DividedPowerScheme.Hom.hom key)
   refine ⟨d, hext ?_ ?_, pullback.hom_ext ?_ ?_⟩
   · rw [Category.assoc, hd₁, Category.id_comp, hcfst]
@@ -282,3 +283,4 @@ public theorem closedFiberPullbackComparison_isIso :
 end Crystalline.DividedPowerScheme
 
 end
+end Stacks

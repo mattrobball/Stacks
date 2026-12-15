@@ -40,10 +40,11 @@ limits, and the identification of morphisms out of a product in a slice `Over Q`
 out of a pullback.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open scoped TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.TensorProduct
 
 universe u v w u'
 
@@ -54,8 +55,8 @@ noncomputable def pullbackHomEquiv
     {D : Type w} [Category.{u'} D] [HasPullbacks D]
     (F : C ⥤ D) [F.Full] [F.Faithful] [PreservesLimitsOfShape WalkingCospan F]
     {T Z X Q : C} (a : T ⟶ Q) (z : Z ⟶ Q) (x : X ⟶ Q) :
-    {b : pullback a z ⟶ X // b ≫ x = pullback.snd a z ≫ z} ≃
-      {b : pullback (F.map a) (F.map z) ⟶ F.obj X //
+    {b : Limits.pullback a z ⟶ X // b ≫ x = pullback.snd a z ≫ z} ≃
+      {b : Limits.pullback (F.map a) (F.map z) ⟶ F.obj X //
         b ≫ F.map x = pullback.snd (F.map a) (F.map z) ≫ F.map z} where
   toFun b := ⟨inv (pullbackComparison F a z) ≫ F.map b.val, by
     rw [Category.assoc, ← F.map_comp, b.property, F.map_comp]
@@ -78,7 +79,7 @@ lemma pullbackHomEquiv_natural
     {D : Type w} [Category.{u'} D] [HasPullbacks D]
     (F : C ⥤ D) [F.Full] [F.Faithful] [PreservesLimitsOfShape WalkingCospan F]
     {T T' Z X Q : C} (a : T ⟶ Q) (z : Z ⟶ Q) (x : X ⟶ Q)
-    (t : T' ⟶ T) (b : pullback a z ⟶ X)
+    (t : T' ⟶ T) (b : Limits.pullback a z ⟶ X)
     (hb : b ≫ x = pullback.snd a z ≫ z) :
     (pullbackHomEquiv F (t ≫ a) z x
       ⟨pullback.map (t ≫ a) z a z t (𝟙 Z) (𝟙 Q) (by simp) (by simp) ≫ b,
@@ -145,9 +146,9 @@ noncomputable def overProductHomEquiv
     {C : Type v} [Category.{u} C] [HasPullbacks C]
     {T Z X Q : C} [HasBinaryProducts (Over Q)] (a : T ⟶ Q) (z : Z ⟶ Q) (x : X ⟶ Q) :
     (Over.mk z ⨯ Over.mk a ⟶ Over.mk x) ≃
-      {b : pullback a z ⟶ X // b ≫ x = pullback.snd a z ≫ z} := by
+      {b : Limits.pullback a z ⟶ X // b ≫ x = pullback.snd a z ≫ z} := by
   let P := Over.mk z ⨯ Over.mk a
-  let e : P.left ≅ pullback a z :=
+  let e : P.left ≅ Limits.pullback a z :=
     (Over.isPullback_of_binaryFan_isLimit
       (BinaryFan.mk (prod.fst : P ⟶ Over.mk z) (prod.snd : P ⟶ Over.mk a))
       (prodIsProd (Over.mk z) (Over.mk a))).flip.isoPullback
@@ -203,7 +204,7 @@ lemma overProductHomEquiv_natural
         (Over.homMk t rfl : Over.mk (t ≫ a) ⟶ Over.mk a) ≫ b)).val =
       pullback.map (t ≫ a) z a z t (𝟙 Z) (𝟙 Q) (by simp) (by simp) ≫
         (overProductHomEquiv a z x b).val := by
-  let e {S : C} (a : S ⟶ Q) : (Over.mk z ⨯ Over.mk a).left ≅ pullback a z :=
+  let e {S : C} (a : S ⟶ Q) : (Over.mk z ⨯ Over.mk a).left ≅ Limits.pullback a z :=
     (Over.isPullback_of_binaryFan_isLimit
       (BinaryFan.mk (prod.fst : Over.mk z ⨯ Over.mk a ⟶ Over.mk z) prod.snd)
       (prodIsProd (Over.mk z) (Over.mk a))).flip.isoPullback
@@ -234,3 +235,4 @@ lemma overProductHomEquiv_natural
 end AlgebraicGeometry.RelativeHomAffineTarget
 
 end
+end Stacks

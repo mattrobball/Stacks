@@ -26,8 +26,9 @@ union of its sources is a ph covering.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -178,3 +179,4 @@ public theorem isPHCovering_tfae {T : Scheme.{u}} {I : Type v} [Small.{u} I]
   tfae_finish
 
 end AlgebraicGeometry
+end Stacks

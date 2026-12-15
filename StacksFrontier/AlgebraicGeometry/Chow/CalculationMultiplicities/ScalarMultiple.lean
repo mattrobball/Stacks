@@ -41,6 +41,7 @@ negates the periodic length.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 open scoped Pointwise
 
@@ -341,3 +342,4 @@ public lemma periodicLength_smul_snd {R : Type u} [CommRing R] [IsNoetherianRing
   ring
 
 end AlgebraicGeometry
+end Stacks

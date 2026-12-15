@@ -43,9 +43,11 @@ differential graded algebra axioms enter through
 * [Stacks Project, Tag 09PS](https://stacks.math.columbia.edu/tag/09PS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w z
 
@@ -149,3 +151,4 @@ public theorem nonempty_squareZeroExtensionDerivation_of_differentialLift
 end DividedPowers.TateResolution
 
 end
+end Stacks

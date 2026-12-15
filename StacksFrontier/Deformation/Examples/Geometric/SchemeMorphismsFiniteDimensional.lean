@@ -51,9 +51,10 @@ of Tag 0E3V at its canonical data are finite dimensional as well.
 * [Stacks Project, Tag 0DYA](https://stacks.math.columbia.edu/tag/0DYA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -128,3 +129,4 @@ theorem finiteDimensional_schemeMorphismTangent [IsProper pX] [IsProper pY] :
 end Deformation.Examples
 
 end
+end Stacks

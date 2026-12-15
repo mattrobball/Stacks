@@ -29,13 +29,15 @@ into a 2-fibre product of the composed cospan.
   same underlying 1-morphism.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Bicategory
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 universe w v u
 
-variable {A : Type u} [Bicategory.{w, v} A]
+variable {A : Type u} [CategoryTheory.Bicategory.{w, v} A]
 
 variable {X Y Z T : A} {g : Z ⟶ Y} {f : X ⟶ Y}
 
@@ -44,8 +46,8 @@ bracketing in which the filler of a pasted rectangle presents it. -/
 private theorem assoc_inv_id_whiskerRight_assoc {W X' Y' Z' : A} (m : W ⟶ X') (n : X' ⟶ Y')
     (r : Y' ⟶ Z') {F G H : W ⟶ Z'} (x : F ⟶ G) (y : G ⟶ H) (z : H ⟶ m ≫ n ≫ r) :
     (x ≫ y ≫ z ≫ (α_ m n r).inv) ≫ (𝟙 (m ≫ n) ▷ r) ≫ (α_ m n r).hom = x ≫ y ≫ z := by
-  rw [id_whiskerRight, Category.id_comp, Category.assoc, Category.assoc, Category.assoc,
-    Iso.inv_hom_id, Category.comp_id]
+  rw [CategoryTheory.Bicategory.id_whiskerRight, CategoryTheory.Category.id_comp, CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, CategoryTheory.Category.assoc,
+    CategoryTheory.Iso.inv_hom_id, CategoryTheory.Category.comp_id]
 
 -- the compatibility square is stated against the projections of `pasteFst`, whose filler is a
 -- composite of five structural 2-cells; without the local attribute the goal is not type-correct
@@ -59,11 +61,11 @@ def pasteFstOuterPreHom (P : TwoCommSq g f) {k : T ⟶ Z} (D : TwoCommSq k P.fst
     TwoCommSq.PreHom (pasteOuterSq k (P.pasteFst D)) P where
   hom := D.snd
   isoFst := D.iso
-  isoSnd := Iso.refl _
+  isoSnd := CategoryTheory.Iso.refl _
   compat := by
     dsimp [pasteOuterSq, TwoCommSq.pasteFst]
-    rw [Iso.hom_inv_id_assoc]
-    simp only [whiskerRightIso_hom, whiskerLeftIso_hom]
+    rw [CategoryTheory.Iso.hom_inv_id_assoc]
+    simp only [CategoryTheory.Bicategory.whiskerRightIso_hom, CategoryTheory.Bicategory.whiskerLeftIso_hom]
     exact assoc_inv_id_whiskerRight_assoc D.snd P.snd f (D.iso.hom ▷ g)
       (α_ D.snd P.fst g).hom (D.snd ◁ P.iso.hom)
 
@@ -83,3 +85,4 @@ theorem TwoCommSq.PreHom.pasteFst_hom (P : TwoCommSq g f) {k : T ⟶ Z} {D Q : T
 end CategoryTheory.Bicategory
 
 end
+end Stacks

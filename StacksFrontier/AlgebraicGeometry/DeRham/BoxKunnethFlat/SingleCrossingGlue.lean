@@ -20,9 +20,10 @@ steps (4)–(5) of [Stacks, Tag 0FLR] from the degreewise pullbacks of the direc
 * [Stacks Project, Tag 0FLR](https://stacks.math.columbia.edu/tag/0FLR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPullbackTensor
 open Stacks.Cohomology.NaiveCupProductOnRingedSpaces
@@ -104,13 +105,13 @@ theorem ι_naiveCrossing_step₁ : (RingedSpaceModuleAdjunction.modulePullbackPu
             ((Stacks.Cohomology.NaiveCupProductOnRingedSpaces.pushforwardComplex
             (toInverseImageBase b)).obj ((HomologicalComplex.single Y.Modules (ComplexShape.up ℤ)
             j).obj G.module))).X j)).hom ≫ ((Stacks.SheafOfModules.Tensor.sheafTensor
-            (pullback a b).toRingedSpace.sheaf).map
+            (Limits.pullback a b).toRingedSpace.sheaf).map
             ((Stacks.Cohomology.KunnethNaive.naiveCrossingLeg (toInverseImageBase a)
             (toInverseImageBase (pullback.fst a b ≫ a)) (pullback.fst a b).toLRSHom.toShHom
             (Stacks.Cohomology.BoxKunneth.fstProjection a b)
             (toInverseImageBase_comp_relativeInverseImageProjection (pullback.fst a b) a)
             ((HomologicalComplex.single X.Modules (ComplexShape.up ℤ) i).obj F.module)).f i)).app _
-            ≫ ((Stacks.SheafOfModules.Tensor.sheafTensor (pullback a b).toRingedSpace.sheaf).obj
+            ≫ ((Stacks.SheafOfModules.Tensor.sheafTensor (Limits.pullback a b).toRingedSpace.sheaf).obj
             _).map ((Stacks.Cohomology.KunnethNaive.naiveCrossingLeg (toInverseImageBase b)
             (toInverseImageBase (pullback.fst a b ≫ a)) (pullback.snd a b).toLRSHom.toShHom
             (relativeInverseImageProjectionOfFactors (pullback.snd a b) b (pullback.fst a b ≫ a)
@@ -133,10 +134,10 @@ theorem ι_naiveCrossing_step₁ : (RingedSpaceModuleAdjunction.modulePullbackPu
             ((Stacks.Cohomology.NaiveCupProductOnRingedSpaces.pushforwardComplex
             (toInverseImageBase b)).obj ((HomologicalComplex.single Y.Modules (ComplexShape.up ℤ)
             j).obj G.module))).X j)).hom ≫ ((Stacks.SheafOfModules.Tensor.sheafTensor
-            (pullback a b).toRingedSpace.sheaf).map ((crossingLegOfFactors (pullback.fst a b) a
+            (Limits.pullback a b).toRingedSpace.sheaf).map ((crossingLegOfFactors (pullback.fst a b) a
             (pullback.fst a b ≫ a) rfl (((HomologicalComplex.single X.Modules (ComplexShape.up ℤ)
             i).obj F.module).X i)))).app _ ≫ ((Stacks.SheafOfModules.Tensor.sheafTensor
-            (pullback a b).toRingedSpace.sheaf).obj _).map
+            (Limits.pullback a b).toRingedSpace.sheaf).obj _).map
             ((Stacks.Cohomology.KunnethNaive.naiveCrossingLeg (toInverseImageBase b)
             (toInverseImageBase (pullback.fst a b ≫ a)) (pullback.snd a b).toLRSHom.toShHom
             (relativeInverseImageProjectionOfFactors (pullback.snd a b) b (pullback.fst a b ≫ a)
@@ -164,10 +165,10 @@ theorem ι_naiveCrossing_step₂ : (RingedSpaceModuleAdjunction.modulePullbackPu
             ((Stacks.Cohomology.NaiveCupProductOnRingedSpaces.pushforwardComplex
             (toInverseImageBase b)).obj ((HomologicalComplex.single Y.Modules (ComplexShape.up ℤ)
             j).obj G.module))).X j)).hom ≫ ((Stacks.SheafOfModules.Tensor.sheafTensor
-            (pullback a b).toRingedSpace.sheaf).map ((crossingLegOfFactors (pullback.fst a b) a
+            (Limits.pullback a b).toRingedSpace.sheaf).map ((crossingLegOfFactors (pullback.fst a b) a
             (pullback.fst a b ≫ a) rfl (((HomologicalComplex.single X.Modules (ComplexShape.up ℤ)
             i).obj F.module).X i)))).app _ ≫ ((Stacks.SheafOfModules.Tensor.sheafTensor
-            (pullback a b).toRingedSpace.sheaf).obj _).map
+            (Limits.pullback a b).toRingedSpace.sheaf).obj _).map
             ((Stacks.Cohomology.KunnethNaive.naiveCrossingLeg (toInverseImageBase b)
             (toInverseImageBase (pullback.fst a b ≫ a)) (pullback.snd a b).toLRSHom.toShHom
             (relativeInverseImageProjectionOfFactors (pullback.snd a b) b (pullback.fst a b ≫ a)
@@ -190,10 +191,10 @@ theorem ι_naiveCrossing_step₂ : (RingedSpaceModuleAdjunction.modulePullbackPu
             ((Stacks.Cohomology.NaiveCupProductOnRingedSpaces.pushforwardComplex
             (toInverseImageBase b)).obj ((HomologicalComplex.single Y.Modules (ComplexShape.up ℤ)
             j).obj G.module))).X j)).hom ≫ ((Stacks.SheafOfModules.Tensor.sheafTensor
-            (pullback a b).toRingedSpace.sheaf).map ((crossingLegOfFactors (pullback.fst a b) a
+            (Limits.pullback a b).toRingedSpace.sheaf).map ((crossingLegOfFactors (pullback.fst a b) a
             (pullback.fst a b ≫ a) rfl (((HomologicalComplex.single X.Modules (ComplexShape.up ℤ)
             i).obj F.module).X i)))).app _ ≫ ((Stacks.SheafOfModules.Tensor.sheafTensor
-            (pullback a b).toRingedSpace.sheaf).obj _).map
+            (Limits.pullback a b).toRingedSpace.sheaf).obj _).map
             ((crossingLegOfFactors (pullback.snd a b) b (pullback.fst a b ≫ a)
             pullback.condition.symm (((HomologicalComplex.single Y.Modules (ComplexShape.up ℤ)
             j).obj G.module).X j)))) ≫
@@ -217,10 +218,10 @@ theorem ι_naiveCrossing_step₃ : (RingedSpaceModuleAdjunction.modulePullbackPu
             ((Stacks.Cohomology.NaiveCupProductOnRingedSpaces.pushforwardComplex
             (toInverseImageBase b)).obj ((HomologicalComplex.single Y.Modules (ComplexShape.up ℤ)
             j).obj G.module))).X j)).hom ≫ ((Stacks.SheafOfModules.Tensor.sheafTensor
-            (pullback a b).toRingedSpace.sheaf).map ((crossingLegOfFactors (pullback.fst a b) a
+            (Limits.pullback a b).toRingedSpace.sheaf).map ((crossingLegOfFactors (pullback.fst a b) a
             (pullback.fst a b ≫ a) rfl (((HomologicalComplex.single X.Modules (ComplexShape.up ℤ)
             i).obj F.module).X i)))).app _ ≫ ((Stacks.SheafOfModules.Tensor.sheafTensor
-            (pullback a b).toRingedSpace.sheaf).obj _).map
+            (Limits.pullback a b).toRingedSpace.sheaf).obj _).map
             ((crossingLegOfFactors (pullback.snd a b) b (pullback.fst a b ≫ a)
             pullback.condition.symm (((HomologicalComplex.single Y.Modules (ComplexShape.up ℤ)
             j).obj G.module).X j)))) ≫
@@ -239,10 +240,10 @@ theorem ι_naiveCrossing_step₃ : (RingedSpaceModuleAdjunction.modulePullbackPu
             (pullback.snd a b) b (pullback.fst a b ≫ a) pullback.condition.symm)).obj
             ((StacksDraft.KFlat.modulePushforward (toInverseImageBase b)).obj
             (((HomologicalComplex.single Y.Modules (ComplexShape.up ℤ) j).obj G.module).X j)))).hom
-            ≫ ((Stacks.SheafOfModules.Tensor.sheafTensor (pullback a b).toRingedSpace.sheaf).map
+            ≫ ((Stacks.SheafOfModules.Tensor.sheafTensor (Limits.pullback a b).toRingedSpace.sheaf).map
             ((crossingLegOfFactors (pullback.fst a b) a (pullback.fst a b ≫ a) rfl
             (((HomologicalComplex.single X.Modules (ComplexShape.up ℤ) i).obj F.module).X i)))).app
-            _ ≫ ((Stacks.SheafOfModules.Tensor.sheafTensor (pullback a b).toRingedSpace.sheaf).obj
+            _ ≫ ((Stacks.SheafOfModules.Tensor.sheafTensor (Limits.pullback a b).toRingedSpace.sheaf).obj
             _).map ((crossingLegOfFactors (pullback.snd a b) b (pullback.fst a b ≫ a)
             pullback.condition.symm (((HomologicalComplex.single Y.Modules (ComplexShape.up ℤ)
             j).obj G.module).X j)))) ≫
@@ -267,13 +268,13 @@ theorem ι_naiveCrossing_eq_crossingLegs :
             ((Stacks.Cohomology.NaiveCupProductOnRingedSpaces.pushforwardComplex
             (toInverseImageBase b)).obj ((HomologicalComplex.single Y.Modules (ComplexShape.up ℤ)
             j).obj G.module))).X j)).hom ≫ ((Stacks.SheafOfModules.Tensor.sheafTensor
-            (pullback a b).toRingedSpace.sheaf).map
+            (Limits.pullback a b).toRingedSpace.sheaf).map
             ((Stacks.Cohomology.KunnethNaive.naiveCrossingLeg (toInverseImageBase a)
             (toInverseImageBase (pullback.fst a b ≫ a)) (pullback.fst a b).toLRSHom.toShHom
             (Stacks.Cohomology.BoxKunneth.fstProjection a b)
             (toInverseImageBase_comp_relativeInverseImageProjection (pullback.fst a b) a)
             ((HomologicalComplex.single X.Modules (ComplexShape.up ℤ) i).obj F.module)).f i)).app _
-            ≫ ((Stacks.SheafOfModules.Tensor.sheafTensor (pullback a b).toRingedSpace.sheaf).obj
+            ≫ ((Stacks.SheafOfModules.Tensor.sheafTensor (Limits.pullback a b).toRingedSpace.sheaf).obj
             _).map ((Stacks.Cohomology.KunnethNaive.naiveCrossingLeg (toInverseImageBase b)
             (toInverseImageBase (pullback.fst a b ≫ a)) (pullback.snd a b).toLRSHom.toShHom
             (relativeInverseImageProjectionOfFactors (pullback.snd a b) b (pullback.fst a b ≫ a)
@@ -298,11 +299,11 @@ theorem ι_naiveCrossing_eq_crossingLegs :
               ((StacksDraft.KFlat.modulePushforward (toInverseImageBase b)).obj
               (((HomologicalComplex.single Y.Modules (ComplexShape.up ℤ) j).obj G.module).X
               j)))).hom ≫
-            ((Stacks.SheafOfModules.Tensor.sheafTensor (pullback a b).toRingedSpace.sheaf).map
+            ((Stacks.SheafOfModules.Tensor.sheafTensor (Limits.pullback a b).toRingedSpace.sheaf).map
                 (crossingLegOfFactors (pullback.fst a b) a (pullback.fst a b ≫ a) rfl
                 (((HomologicalComplex.single X.Modules (ComplexShape.up ℤ) i).obj F.module).X
                 i))).app _ ≫ ((Stacks.SheafOfModules.Tensor.sheafTensor
-                (pullback a b).toRingedSpace.sheaf).obj _).map
+                (Limits.pullback a b).toRingedSpace.sheaf).obj _).map
                 (crossingLegOfFactors (pullback.snd a b) b (pullback.fst a b ≫ a)
                 pullback.condition.symm (((HomologicalComplex.single Y.Modules (ComplexShape.up ℤ)
                 j).obj G.module).X j))) ≫
@@ -335,11 +336,11 @@ theorem ι_naiveCrossing_eq_boxComparison :
               ((StacksDraft.KFlat.modulePushforward (toInverseImageBase b)).obj
               (((HomologicalComplex.single Y.Modules (ComplexShape.up ℤ) j).obj G.module).X
               j)))).hom ≫
-            ((Stacks.SheafOfModules.Tensor.sheafTensor (pullback a b).toRingedSpace.sheaf).map
+            ((Stacks.SheafOfModules.Tensor.sheafTensor (Limits.pullback a b).toRingedSpace.sheaf).map
                 (crossingLegOfFactors (pullback.fst a b) a (pullback.fst a b ≫ a) rfl
                 (((HomologicalComplex.single X.Modules (ComplexShape.up ℤ) i).obj F.module).X
                 i))).app _ ≫ ((Stacks.SheafOfModules.Tensor.sheafTensor
-                (pullback a b).toRingedSpace.sheaf).obj _).map
+                (Limits.pullback a b).toRingedSpace.sheaf).obj _).map
                 (crossingLegOfFactors (pullback.snd a b) b (pullback.fst a b ≫ a)
                 pullback.condition.symm (((HomologicalComplex.single Y.Modules (ComplexShape.up ℤ)
                 j).obj G.module).X j))) ≫
@@ -368,27 +369,27 @@ theorem ι_naiveCrossing_eq_boxComparison :
       ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           ⟨(inverseImageBase (pullback.fst a b ≫ a)).presheaf,
           (inverseImageBase (pullback.fst a b ≫ a)).IsSheaf⟩)).map
-          (X := (((_root_.pullback (relativeInverseImageProjectionOfFactors (pullback.fst a b) a
+          (X := (((pullback (relativeInverseImageProjectionOfFactors (pullback.fst a b) a
           (pullback.fst a b ≫ a) rfl)).obj ((pushforward (toInverseImageBase a)).obj
           ((((HomologicalComplex.single _ (ComplexShape.up ℤ) i).obj F).X i).module))),
-          ((_root_.pullback (relativeInverseImageProjectionOfFactors (pullback.snd a b) b
+          ((pullback (relativeInverseImageProjectionOfFactors (pullback.snd a b) b
           (pullback.fst a b ≫ a) pullback.condition.symm)).obj
           ((pushforward (toInverseImageBase b)).obj ((((HomologicalComplex.single _
           (ComplexShape.up ℤ) j).obj G).X j).module)))))
           (Y := (((pushforward (toInverseImageBase (pullback.fst a b ≫ a))).obj
-          ((_root_.pullback (pullback.fst a b).toLRSHom.toShHom).obj
+          ((pullback (pullback.fst a b).toLRSHom.toShHom).obj
           ((((HomologicalComplex.single _ (ComplexShape.up ℤ) i).obj F).X i).module))),
           ((pushforward (toInverseImageBase (pullback.fst a b ≫ a))).obj
-          ((_root_.pullback (pullback.snd a b).toLRSHom.toShHom).obj
+          ((pullback (pullback.snd a b).toLRSHom.toShHom).obj
           ((((HomologicalComplex.single _ (ComplexShape.up ℤ) j).obj G).X j).module)))))
           (relativeInverseImageToPullbackOfFactors (pullback.fst a b) a (pullback.fst a b ≫ a) rfl
           ((((HomologicalComplex.single _ (ComplexShape.up ℤ) i).obj F).X i).module),
           relativeInverseImageToPullbackOfFactors (pullback.snd a b) b (pullback.fst a b ≫ a)
           pullback.condition.symm ((((HomologicalComplex.single _ (ComplexShape.up ℤ) j).obj G).X
           j).module)) ≫
-        inverseImageTensorLax (pullback.fst a b ≫ a) ((_root_.pullback
+        inverseImageTensorLax (pullback.fst a b ≫ a) ((pullback
             (pullback.fst a b).toLRSHom.toShHom).obj ((((HomologicalComplex.single _
-            (ComplexShape.up ℤ) i).obj F).X i).module)) ((_root_.pullback
+            (ComplexShape.up ℤ) i).obj F).X i).module)) ((pullback
             (pullback.snd a b).toLRSHom.toShHom).obj ((((HomologicalComplex.single _
             (ComplexShape.up ℤ) j).obj G).X j).module)))) ≫ HomologicalComplex.ιMapBifunctor
             ((HomologicalComplex.single _ (ComplexShape.up ℤ) i).obj F)
@@ -425,27 +426,27 @@ theorem boxComparison_eq_ψ :
       ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           ⟨(inverseImageBase (pullback.fst a b ≫ a)).presheaf,
           (inverseImageBase (pullback.fst a b ≫ a)).IsSheaf⟩)).map
-          (X := (((_root_.pullback (relativeInverseImageProjectionOfFactors (pullback.fst a b) a
+          (X := (((pullback (relativeInverseImageProjectionOfFactors (pullback.fst a b) a
           (pullback.fst a b ≫ a) rfl)).obj ((pushforward (toInverseImageBase a)).obj
           ((((HomologicalComplex.single _ (ComplexShape.up ℤ) i).obj F).X i).module))),
-          ((_root_.pullback (relativeInverseImageProjectionOfFactors (pullback.snd a b) b
+          ((pullback (relativeInverseImageProjectionOfFactors (pullback.snd a b) b
           (pullback.fst a b ≫ a) pullback.condition.symm)).obj
           ((pushforward (toInverseImageBase b)).obj ((((HomologicalComplex.single _
           (ComplexShape.up ℤ) j).obj G).X j).module)))))
           (Y := (((pushforward (toInverseImageBase (pullback.fst a b ≫ a))).obj
-          ((_root_.pullback (pullback.fst a b).toLRSHom.toShHom).obj
+          ((pullback (pullback.fst a b).toLRSHom.toShHom).obj
           ((((HomologicalComplex.single _ (ComplexShape.up ℤ) i).obj F).X i).module))),
           ((pushforward (toInverseImageBase (pullback.fst a b ≫ a))).obj
-          ((_root_.pullback (pullback.snd a b).toLRSHom.toShHom).obj
+          ((pullback (pullback.snd a b).toLRSHom.toShHom).obj
           ((((HomologicalComplex.single _ (ComplexShape.up ℤ) j).obj G).X j).module)))))
           (relativeInverseImageToPullbackOfFactors (pullback.fst a b) a (pullback.fst a b ≫ a) rfl
           ((((HomologicalComplex.single _ (ComplexShape.up ℤ) i).obj F).X i).module),
           relativeInverseImageToPullbackOfFactors (pullback.snd a b) b (pullback.fst a b ≫ a)
           pullback.condition.symm ((((HomologicalComplex.single _ (ComplexShape.up ℤ) j).obj G).X
           j).module)) ≫
-        inverseImageTensorLax (pullback.fst a b ≫ a) ((_root_.pullback
+        inverseImageTensorLax (pullback.fst a b ≫ a) ((pullback
             (pullback.fst a b).toLRSHom.toShHom).obj ((((HomologicalComplex.single _
-            (ComplexShape.up ℤ) i).obj F).X i).module)) ((_root_.pullback
+            (ComplexShape.up ℤ) i).obj F).X i).module)) ((pullback
             (pullback.snd a b).toLRSHom.toShHom).obj ((((HomologicalComplex.single _
             (ComplexShape.up ℤ) j).obj G).X j).module))) ≫ HomologicalComplex.ιMapBifunctor
             ((HomologicalComplex.single _ (ComplexShape.up ℤ) i).obj F)
@@ -553,27 +554,27 @@ theorem boxComparison_eq_ι_singleBoxComparison :
       ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           ⟨(inverseImageBase (pullback.fst a b ≫ a)).presheaf,
           (inverseImageBase (pullback.fst a b ≫ a)).IsSheaf⟩)).map
-          (X := (((_root_.pullback (relativeInverseImageProjectionOfFactors (pullback.fst a b) a
+          (X := (((pullback (relativeInverseImageProjectionOfFactors (pullback.fst a b) a
           (pullback.fst a b ≫ a) rfl)).obj ((pushforward (toInverseImageBase a)).obj
           ((((HomologicalComplex.single _ (ComplexShape.up ℤ) i).obj F).X i).module))),
-          ((_root_.pullback (relativeInverseImageProjectionOfFactors (pullback.snd a b) b
+          ((pullback (relativeInverseImageProjectionOfFactors (pullback.snd a b) b
           (pullback.fst a b ≫ a) pullback.condition.symm)).obj
           ((pushforward (toInverseImageBase b)).obj ((((HomologicalComplex.single _
           (ComplexShape.up ℤ) j).obj G).X j).module)))))
           (Y := (((pushforward (toInverseImageBase (pullback.fst a b ≫ a))).obj
-          ((_root_.pullback (pullback.fst a b).toLRSHom.toShHom).obj
+          ((pullback (pullback.fst a b).toLRSHom.toShHom).obj
           ((((HomologicalComplex.single _ (ComplexShape.up ℤ) i).obj F).X i).module))),
           ((pushforward (toInverseImageBase (pullback.fst a b ≫ a))).obj
-          ((_root_.pullback (pullback.snd a b).toLRSHom.toShHom).obj
+          ((pullback (pullback.snd a b).toLRSHom.toShHom).obj
           ((((HomologicalComplex.single _ (ComplexShape.up ℤ) j).obj G).X j).module)))))
           (relativeInverseImageToPullbackOfFactors (pullback.fst a b) a (pullback.fst a b ≫ a) rfl
           ((((HomologicalComplex.single _ (ComplexShape.up ℤ) i).obj F).X i).module),
           relativeInverseImageToPullbackOfFactors (pullback.snd a b) b (pullback.fst a b ≫ a)
           pullback.condition.symm ((((HomologicalComplex.single _ (ComplexShape.up ℤ) j).obj G).X
           j).module)) ≫
-        inverseImageTensorLax (pullback.fst a b ≫ a) ((_root_.pullback
+        inverseImageTensorLax (pullback.fst a b ≫ a) ((pullback
             (pullback.fst a b).toLRSHom.toShHom).obj ((((HomologicalComplex.single _
-            (ComplexShape.up ℤ) i).obj F).X i).module)) ((_root_.pullback
+            (ComplexShape.up ℤ) i).obj F).X i).module)) ((pullback
             (pullback.snd a b).toLRSHom.toShHom).obj ((((HomologicalComplex.single _
             (ComplexShape.up ℤ) j).obj G).X j).module)))) ≫ HomologicalComplex.ιMapBifunctor
             ((HomologicalComplex.single _ (ComplexShape.up ℤ) i).obj F)
@@ -647,3 +648,4 @@ theorem naiveCrossing_comp_pushforwardTotalSingleIso :
 end AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
 
 end
+end Stacks

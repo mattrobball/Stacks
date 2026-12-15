@@ -32,7 +32,8 @@ Preparations for the obstruction theory of a fixed-determinant universal deforma
 
 @[expose] public noncomputable section
 
-open IsLocalRing
+namespace Stacks
+open _root_.IsLocalRing
 
 universe u v
 
@@ -265,13 +266,14 @@ end IsLocalRing
 /-! ### A set-theoretic lift of the universal representation -/
 
 namespace Matrix
+open scoped _root_.Matrix
 
 /-- The image of `diagonal (update 1 i₀ x)` under a ring hom `φ` is
 `diagonal (update 1 i₀ (φ x))`. -/
 lemma map_diagonal_update_one {A B : Type*} [CommRing A] [CommRing B] (φ : A →+* B) {n : ℕ}
     (i₀ : Fin n) (x : A) :
-    (diagonal (Function.update (1 : Fin n → A) i₀ x)).map φ =
-      diagonal (Function.update (1 : Fin n → B) i₀ (φ x)) := by
+    (_root_.Matrix.diagonal (Function.update (1 : Fin n → A) i₀ x)).map φ =
+      _root_.Matrix.diagonal (Function.update (1 : Fin n → B) i₀ (φ x)) := by
   ext i j
   by_cases hij : i = j
   · subst hij
@@ -279,19 +281,19 @@ lemma map_diagonal_update_one {A B : Type*} [CommRing A] [CommRing B] (φ : A �
     · subst hi
       simp
     · simp [Function.update_of_ne hi]
-  · simp [diagonal_apply_ne _ hij]
+  · simp [_root_.Matrix.diagonal_apply_ne _ hij]
 
 /-- If `φ x = 1` then `diagonal (update 1 i₀ x)` maps to `1` under `φ`. -/
 lemma map_diagonal_update_one_eq_one {A B : Type*} [CommRing A] [CommRing B] (φ : A →+* B)
     {n : ℕ} (i₀ : Fin n) {x : A} (hx : φ x = 1) :
-    (diagonal (Function.update (1 : Fin n → A) i₀ x)).map φ = 1 := by
+    (_root_.Matrix.diagonal (Function.update (1 : Fin n → A) i₀ x)).map φ = 1 := by
   rw [map_diagonal_update_one, hx]
   simp
 
 /-- The determinant of `diagonal (update 1 i₀ x)` is `x`. -/
 lemma det_diagonal_update_one {A : Type*} [CommRing A] {n : ℕ} (i₀ : Fin n) (x : A) :
-    (diagonal (Function.update (1 : Fin n → A) i₀ x)).det = x := by
-  rw [det_diagonal, Finset.prod_update_of_mem (Finset.mem_univ _)]
+    (_root_.Matrix.diagonal (Function.update (1 : Fin n → A) i₀ x)).det = x := by
+  rw [_root_.Matrix.det_diagonal, Finset.prod_update_of_mem (Finset.mem_univ _)]
   simp
 
 end Matrix
@@ -319,7 +321,7 @@ lemma exists_lift_isLocallyConstant
     ∃ U : π → Matrix.GeneralLinearGroup (Fin n) P,
       (∀ g, Matrix.GeneralLinearGroup.map F (U g) = ρuniv g) ∧
       IsLocallyConstant fun g => Matrix.GeneralLinearGroup.map (Ideal.Quotient.mk Q) (U g) := by
-  obtain ⟨lift, hliftF, hlift⟩ := exists_section_sub_mem_pow F hF k
+  obtain ⟨lift, hliftF, hlift⟩ := Stacks.IsLocalRing.exists_section_sub_mem_pow F hF k
   choose U hUF hUlift using fun g => exists_gl_lift_entries F hF lift hliftF (ρuniv g)
   refine ⟨U, hUF, ?_⟩
   have := h.isTopologicalRing
@@ -411,3 +413,4 @@ theorem exists_lift (h : IsUniversalFixedDeterminantDeformation ℓ n π ρ₀ �
     exact Matrix.map_diagonal_update_one _ i₀ _
 
 end Deformation.IsUniversalFixedDeterminantDeformation
+end Stacks

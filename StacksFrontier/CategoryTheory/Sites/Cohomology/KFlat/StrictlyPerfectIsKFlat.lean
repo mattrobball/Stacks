@@ -59,13 +59,15 @@ default transparency, and the two results are applied as terms rather than rewri
 * [Stacks Project, Tag 03ER](https://stacks.math.columbia.edu/tag/03ER)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
@@ -98,3 +100,4 @@ theorem kFlat_of_isStrictlyPerfect
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

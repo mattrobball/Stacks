@@ -131,24 +131,24 @@ theorem C1573.mem_supp_completion_zero_of_le {X : Scheme.{u}} [IsLocallyNoetheri
     {x : X} (hx : x ∈ SheafOfModules.supp F.obj) (U : X.affineOpens) (hxU : x ∈ (U : Set X))
     (hq2 : J.ideal U ≤ (U.property.primeIdealOf ⟨x, hxU⟩).asIdeal) :
     x ∈ SheafOfModules.supp (((completionFunctor X J).obj F).obj.obj (op 0)) := by
-  have : F.obj.IsCoherent := F.property
+  have : (Root.SheafOfModules.IsCoherent F.obj) := F.property
   have hqc : F.obj.IsQuasicoherent := isQuasicoherent_of_isCoherent F.obj
-  have hft : F.obj.IsFiniteType := _root_.SheafOfModules.IsCoherent.isFiniteType
-  have h0c : (((completionFunctor X J).obj F).obj.obj (op 0)).IsCoherent :=
+  have hft : F.obj.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
+  have h0c : (Root.SheafOfModules.IsCoherent (((completionFunctor X J).obj F).obj.obj (op 0))) :=
     ((completionFunctor X J).obj F).property.1 0
   have h0q : (((completionFunctor X J).obj F).obj.obj (op 0)).IsQuasicoherent :=
     isQuasicoherent_of_isCoherent _
   let M : X.Modules := F.obj
   have hfin : Module.Finite Γ(X, U.val) Γ(M, U.val) :=
-    moduleFinite_sections_on_affine M U.val U.property
-  have hq1 := (Scheme.Modules.mem_support_sections_iff_mem_supp F.obj U x hxU).2 hx
+    AlgebraicGeometry.moduleFinite_sections_on_affine M U.val U.property
+  have hq1 := (AlgebraicGeometry.Scheme.Modules.mem_support_sections_iff_mem_supp F.obj U x hxU).2 hx
   have hq3 : U.property.primeIdealOf ⟨x, hxU⟩ ∈ Module.support Γ(X, U.val)
       (Γ(M, U.val) ⧸ (J.ideal U • (⊤ : Submodule Γ(X, U.val) Γ(M, U.val)))) := by
     rw [Module.support_quotient]
     exact ⟨hq1, hq2⟩
   let N : X.Modules := ((completionFunctor X J).obj F).obj.obj (op 0)
   let φ : M ⟶ N := completionProjection X J F 0
-  let π := Scheme.Modules.sectionsLinearMap φ U.val
+  let π := AlgebraicGeometry.Scheme.Modules.sectionsLinearMap φ U.val
   have hker0 := completionProjection_app_ker X J F 0 U
   have hker : LinearMap.ker π = J.ideal U • (⊤ : Submodule Γ(X, U.val) Γ(M, U.val)) := by
     ext y
@@ -157,7 +157,7 @@ theorem C1573.mem_supp_completion_zero_of_le {X : Scheme.{u}} [IsLocallyNoetheri
   have hsurj : Function.Surjective π := completionProjection_app_surjective X J F 0 U
   have e := (Submodule.quotEquivOfEq _ _ hker.symm).trans (π.quotKerEquivOfSurjective hsurj)
   rw [e.support_eq] at hq3
-  exact (Scheme.Modules.mem_support_sections_iff_mem_supp _ U x hxU).1 hq3
+  exact (AlgebraicGeometry.Scheme.Modules.mem_support_sections_iff_mem_supp _ U x hxU).1 hq3
 
 /-- **Every term of a coherent adic system is supported in the support of the first term.** If
 the first term is supported in a closed subset `T`, so is every term. -/
@@ -234,7 +234,7 @@ theorem C1573.isCoherentAdicSystem_pushforward_of_isClosed_image
 omit [IsNoetherianRing A] in
 /-- The image in `Y'` of a closed subset of `V` which is proper over `A` is closed. -/
 theorem C1573.isClosed_image_of_isProperOver (T : Closeds V.toScheme)
-    (hT : IsProperOver (V.ι ≫ p) T) :
+    (hT : AlgebraicGeometry.IsProperOver (V.ι ≫ p) T) :
     IsClosed (V.ι.base '' T) := by
   let K := Scheme.IdealSheafData.vanishingIdeal T
   have h1 : IsProper ((K.subschemeι ≫ V.ι) ≫ p) := by
@@ -252,7 +252,7 @@ of a coherent module `F'` on `Y'` is supported in the image of a closed subset `
 over `A`, then the support of `F'` lies in `V`. -/
 theorem C1573.supp_subset_of_completion_iso
     (F' : AlgebraicGeometry.SheafOfModules.CoherentModules Y'.ringCatSheaf)
-    (T : Closeds V.toScheme) (_hT : IsProperOver (V.ι ≫ p) T)
+    (T : Closeds V.toScheme) (_hT : AlgebraicGeometry.IsProperOver (V.ι ≫ p) T)
     (h0 : SheafOfModules.supp (((letI : IsLocallyNoetherian Y' :=
       LocallyOfFiniteType.isLocallyNoetherian p
       completionFunctor Y' (baseIdealSheaf A I p)).obj F').obj.obj (op 0)) ⊆ V.ι.base '' T) :
@@ -260,8 +260,8 @@ theorem C1573.supp_subset_of_completion_iso
   let : IsLocallyNoetherian Y' := LocallyOfFiniteType.isLocallyNoetherian p
   intro y hy
   by_contra hyV
-  have hcoh : F'.obj.IsCoherent := F'.property
-  have hft : F'.obj.IsFiniteType := _root_.SheafOfModules.IsCoherent.isFiniteType
+  have hcoh : (Root.SheafOfModules.IsCoherent F'.obj) := F'.property
+  have hft : F'.obj.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
   have hcl := @SheafOfModules.isClosed_supp _ Y'.ringCatSheaf F'.obj hft
   let C := SheafOfModules.supp F'.obj ∩ (V : Set Y')ᶜ
   have hCcl : IsClosed C := hcl.inter V.isOpen.isClosed_compl
@@ -323,7 +323,7 @@ theorem C1573.exists_completion_iso_of_opens :
   let F := restrictCoherentModules V.ι F'
   refine ⟨F, ?_, ⟨ObjectProperty.isoMk _ ?_⟩⟩
   · have hF'ft : F'.obj.IsFiniteType :=
-      _root_.SheafOfModules.IsCoherent.isFiniteType (M := F'.obj)
+      Root.SheafOfModules.IsCoherent.isFiniteType (M := F'.obj)
     have hcl := @SheafOfModules.isClosed_supp _ Y'.ringCatSheaf F'.obj hF'ft
     let Z : Closeds V.toScheme := ⟨V.ι.base ⁻¹' SheafOfModules.supp F'.obj,
       hcl.preimage V.ι.continuous⟩

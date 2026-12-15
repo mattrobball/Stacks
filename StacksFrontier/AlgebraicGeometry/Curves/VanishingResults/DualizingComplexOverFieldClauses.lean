@@ -67,8 +67,8 @@ The stalk `H^0(ω_{X,x}^•)` of clause (3) is written as the stalk at `x` of th
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -97,7 +97,7 @@ private theorem topologicalKrullDim_eq_one_or_le_zero (hdim : topologicalKrullDi
 /-- The Krull dimension of a local ring of a scheme is bounded by the dimension of the scheme. -/
 private theorem ringKrullDim_stalk_le_topologicalKrullDim' (x : X) :
     ringKrullDim (X.presheaf.stalk x) ≤ topologicalKrullDim X := by
-  rw [topologicalKrullDim_eq_iSup_krullDimOfRing_stalk X]
+  rw [AlgebraicGeometry.topologicalKrullDim_eq_iSup_krullDimOfRing_stalk X]
   exact le_iSup (fun z : X => ringKrullDim (X.presheaf.stalk z)) x
 
 /-- **`ω_X^• = f^×(𝒪_{Spec k})` is a dualizing complex** on a proper scheme over a field
@@ -143,7 +143,7 @@ private theorem subsingleton_stalk_of_isZero (F : X.Modules) (hF : IsZero F) (x 
 /-- **[Stacks, Tag 0BS2], clause (2), coherence.** `ω_X = H^{-1}(ω_X^•)` is a coherent
 `𝒪_X`-module. -/
 theorem isCoherent_dualizingSheafOverField_of_isProper :
-    _root_.SheafOfModules.IsCoherent (dualizingSheafOverField f) :=
+    Root.SheafOfModules.IsCoherent (dualizingSheafOverField f) :=
   let := LocallyOfFiniteType.isLocallyNoetherian f
   isCoherent_homology_of_isDualizingComplex (isDualizingComplex_dualizingComplexOverField f) (-1)
 
@@ -151,7 +151,7 @@ theorem isCoherent_dualizingSheafOverField_of_isProper :
 support of each of its stalks has dimension at most one. -/
 private theorem sheafIsCohenMacaulay_of_sheafHasPropertySk_two (hdim : topologicalKrullDim X ≤ 1)
     (F : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
-    (hF : SheafHasPropertySk X F 2) : SheafIsCohenMacaulay X F := by
+    (hF : AlgebraicGeometry.SheafHasPropertySk X F 2) : AlgebraicGeometry.SheafIsCohenMacaulay X F := by
   intro n x
   have hs : Module.supportDim (X.presheaf.stalk x)
       (↑(TopCat.Presheaf.stalk F.val.presheaf x)) ≤ 2 :=
@@ -165,7 +165,7 @@ private theorem sheafIsCohenMacaulay_of_sheafHasPropertySk_two (hdim : topologic
 /-- **[Stacks, Tag 0BS2], clause (2), the Cohen--Macaulay property.** On a proper scheme of
 dimension at most one over a field, `ω_X = H^{-1}(ω_X^•)` is a Cohen--Macaulay `𝒪_X`-module. -/
 theorem sheafIsCohenMacaulay_dualizingSheafOverField (hdim : topologicalKrullDim X ≤ 1) :
-    SheafIsCohenMacaulay X (dualizingSheafOverField f) := by
+    AlgebraicGeometry.SheafIsCohenMacaulay X (dualizingSheafOverField f) := by
   rcases topologicalKrullDim_eq_one_or_le_zero hdim with h | h
   · rw [dualizingSheafOverField_eq_relativeDualizingModule f h]
     exact sheafIsCohenMacaulay_of_sheafHasPropertySk_two hdim _
@@ -182,13 +182,13 @@ theorem sheafIsCohenMacaulay_dualizingSheafOverField (hdim : topologicalKrullDim
 over a field, the support of `ω_X = H^{-1}(ω_X^•)` is the union of the irreducible components of
 `X` of dimension `1`. -/
 theorem supp_dualizingSheafOverField (hdim : topologicalKrullDim X ≤ 1) :
-    _root_.SheafOfModules.supp (dualizingSheafOverField f) =
+    SheafOfModules.supp (dualizingSheafOverField f) =
       ⋃₀ {C ∈ irreducibleComponents X | topologicalKrullDim C = 1} := by
   rcases topologicalKrullDim_eq_one_or_le_zero hdim with h | h
   · rw [dualizingSheafOverField_eq_relativeDualizingModule f h,
       (relativeDualizingModule_of_isProper f).2.2, h]
   · have hz := isZero_dualizingSheafOverField_of_le_zero f h
-    have hl : _root_.SheafOfModules.supp (dualizingSheafOverField f) = ∅ := by
+    have hl : SheafOfModules.supp (dualizingSheafOverField f) = ∅ := by
       refine Set.eq_empty_iff_forall_notMem.mpr fun x ⟨a, ha⟩ => ?_
       exact ha (@Subsingleton.elim _ (subsingleton_stalk_of_isZero _ hz x) a 0)
     rw [hl, eq_comm, Set.sUnion_eq_empty]
@@ -203,9 +203,9 @@ theorem supp_dualizingSheafOverField (hdim : topologicalKrullDim X ≤ 1) :
 irreducible components of dimension `1`. -/
 @[stacks 0BS2 "clause (2), at the constructed ω_X = H^{-1}(f^× O_{Spec k})"]
 theorem dualizingSheafOverField_clauseTwo (hdim : topologicalKrullDim X ≤ 1) :
-    _root_.SheafOfModules.IsCoherent (dualizingSheafOverField f) ∧
-      SheafIsCohenMacaulay X (dualizingSheafOverField f) ∧
-      _root_.SheafOfModules.supp (dualizingSheafOverField f) =
+    Root.SheafOfModules.IsCoherent (dualizingSheafOverField f) ∧
+      AlgebraicGeometry.SheafIsCohenMacaulay X (dualizingSheafOverField f) ∧
+      SheafOfModules.supp (dualizingSheafOverField f) =
         ⋃₀ {C ∈ irreducibleComponents X | topologicalKrullDim C = 1} :=
   ⟨isCoherent_dualizingSheafOverField_of_isProper f,
     sheafIsCohenMacaulay_dualizingSheafOverField f hdim, supp_dualizingSheafOverField f hdim⟩
@@ -224,7 +224,7 @@ theorem nontrivial_stalk_homology_zero_dualizingComplexOverField_iff
           ¬ IsCohenMacaulayLocalRing (X.presheaf.stalk x) := by
   let := LocallyOfFiniteType.isLocallyNoetherian f
   have h := exists_nontrivial_stalk_homology_iff_depth_le_of_isProper f hx 0
-  rw [← _root_.Dualizing.depth_eq_zero_iff_of_ringKrullDim_le_one
+  rw [← Dualizing.depth_eq_zero_iff_of_ringKrullDim_le_one
     ((ringKrullDim_stalk_le_topologicalKrullDim' x).trans hdim)]
   refine ⟨fun hn => by simpa using (h.1 ⟨0, le_rfl, le_rfl, hn⟩).2, fun hd => ?_⟩
   obtain ⟨j, hj, hj', hn⟩ := h.2 ⟨le_rfl, by simp [hd]⟩

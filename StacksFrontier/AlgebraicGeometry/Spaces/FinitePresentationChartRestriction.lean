@@ -82,15 +82,17 @@ Stacks 05WV and Stacks 0DLR — and not an assertion of any tag of its own.  In 
 * [Stacks Project, Tag 05VR](https://stacks.math.columbia.edu/tag/05VR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- **The sections of the chart restriction over an affine Zariski open of the chart's scheme
 form a finitely presented module.**  They are the sections of the module over the étale chart
@@ -101,7 +103,7 @@ on the chart.
 The scalars of the two readings differ by `AlgebraicGeometry.Scheme.Opens.topIso`, along which
 `ULift.up` is a semilinear additive equivalence. -/
 theorem moduleFinitePresentation_sections_chartRestrictionSheaf
-    (M : Modules.{u, u} B S hS X.obj X.property) (hqc : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS X.obj X.property) (hqc : (SheafOfModules.IsQuasicoherentOnSite M))
     (hfp : SheafOfModules.IsFinitePresentationOnSite M)
     (A : SmallEtale B S hS X.obj) (V : (chartScheme A).affineOpens) :
     Module.FinitePresentation Γ(chartScheme A, V.val)
@@ -132,7 +134,7 @@ The restriction needs no sheafification, so it is
 every affine open of the chart's scheme are finitely presented; (5) ⇒ (3) of Stacks 01XZ
 concludes. -/
 theorem isFinitePresentation_restrictToChart (M : Modules.{u, u} B S hS X.obj X.property)
-    (hqc : M.IsQuasicoherentOnSite) (hfp : SheafOfModules.IsFinitePresentationOnSite M)
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite M)) (hfp : SheafOfModules.IsFinitePresentationOnSite M)
     (A : SmallEtale B S hS X.obj) :
     (restrictToChart B S hS X.property M A).IsFinitePresentation := by
   have : (chartRestrictionSheaf B S hS X M A).IsQuasicoherent :=
@@ -140,7 +142,7 @@ theorem isFinitePresentation_restrictToChart (M : Modules.{u, u} B S hS X.obj X.
   refine SheafOfModules.IsFinitePresentation.of_iso
     (Stacks.AlgebraicGeometry.FinitePresentationLocal.isFinitePresentation_of_affineCover
       (chartRestrictionSheaf B S hS X M A) (fun V : (chartScheme A).affineOpens => V.val)
-      (TopologicalSpace.IsOpenCover.mk (iSup_affineOpens_eq_top (chartScheme A)))
+      (TopologicalSpace.IsOpenCover.mk (AlgebraicGeometry.iSup_affineOpens_eq_top (chartScheme A)))
       (fun V => V.property)
       (fun V => moduleFinitePresentation_sections_chartRestrictionSheaf B S hS X M hqc hfp A V))
     (restrictToChartIsoChartRestrictionSheaf B S hS X M A).symm
@@ -150,7 +152,7 @@ quasi-coherent module.  This is the passage the implementation notes of
 `StacksFrontier/AlgebraicGeometry/Spaces/FlatFinitePresentationModuleLocus.lean` record as
 missing. -/
 theorem isFinitePresentationOnCharts_of_isFinitePresentationOnSite
-    (M : Modules.{u, u} B S hS X.obj X.property) (hqc : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS X.obj X.property) (hqc : (SheafOfModules.IsQuasicoherentOnSite M))
     (hfp : SheafOfModules.IsFinitePresentationOnSite M) :
     IsFinitePresentationOnCharts B S hS X.property M :=
   fun A => isFinitePresentation_restrictToChart B S hS X M hqc hfp A
@@ -158,3 +160,4 @@ theorem isFinitePresentationOnCharts_of_isFinitePresentationOnSite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

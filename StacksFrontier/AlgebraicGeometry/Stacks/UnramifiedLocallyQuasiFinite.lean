@@ -99,15 +99,17 @@ the fibre. None of that is assembled here.
 * [Stacks Project, Tag 0H2Z](https://stacks.math.columbia.edu/tag/0H2Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The quasi-DM conjunct of Stacks 0H2Z.** An unramified 1-morphism of algebraic stacks over
 `S` is quasi-DM, with a representable relative diagonal.
@@ -152,3 +154,4 @@ theorem hasPropertyOnSomeSmoothDiagram_of_isUnramified
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

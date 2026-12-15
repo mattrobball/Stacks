@@ -115,9 +115,9 @@ theorem isLocalizedModule_restriction_basicOpenSection (M : (pullback a b).Modul
       Module.compHom _ ((pullback a b).presheaf.map
         (homOfLE ((pullback a b).basicOpen_le (c.basicOpenSection f g))).op).hom
     IsLocalizedModule.Away (c.basicOpenSection f g)
-      (Scheme.Modules.restrictionLinearMap M
+      (AlgebraicGeometry.Scheme.Modules.restrictionLinearMap M
         (homOfLE ((pullback a b).basicOpen_le (c.basicOpenSection f g)))) :=
-  isLocalizedModule_restriction_basicOpen_of_qcqs M c.isAffineOpen_opensRange_ι.isCompact
+  AlgebraicGeometry.isLocalizedModule_restriction_basicOpen_of_qcqs M c.isAffineOpen_opensRange_ι.isCompact
     c.isAffineOpen_opensRange_ι.isQuasiSeparated (c.basicOpenSection f g)
 
 /-- **The overlap of two charts is covered by charts cut out of both of them.** A point lying in

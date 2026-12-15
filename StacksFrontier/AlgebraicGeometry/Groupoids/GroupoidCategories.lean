@@ -38,11 +38,13 @@ the section are the lemmas registered below by `add_to_stacks`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe v v' u u'
 
 namespace CategoryTheory.Groupoid
+open scoped _root_.CategoryTheory.Groupoid
 
 variable {C : Type u} [Groupoid.{v} C]
 
@@ -64,6 +66,7 @@ theorem eq_inv_of_comp_eq_id (i : ∀ {X Y : C}, (X ⟶ Y) → (Y ⟶ X))
 end CategoryTheory.Groupoid
 
 namespace Prefunctor
+open scoped _root_.Prefunctor
 
 variable {C : Type u} [Groupoid.{v} C] {D : Type u'} [Groupoid.{v'} D]
 
@@ -82,7 +85,7 @@ def toFunctorOfMapComp (F : C ⥤q D)
     (hF : ∀ {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z), F.map (f ≫ g) = F.map f ≫ F.map g) : C ⥤ D where
   obj := F.obj
   map := F.map
-  map_id := F.map_id_of_map_comp hF
+  map_id := (Prefunctor.map_id_of_map_comp F hF)
   map_comp := hF
 
 /-- A map of groupoids compatible with composition preserves inverses. -/
@@ -91,7 +94,7 @@ theorem map_inv_of_map_comp (F : C ⥤q D)
     (hF : ∀ {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z), F.map (f ≫ g) = F.map f ≫ F.map g)
     {X Y : C} (f : X ⟶ Y) : F.map (Groupoid.inv f) = Groupoid.inv (F.map f) := by
   simp only [Groupoid.inv_eq_inv]
-  exact (F.toFunctorOfMapComp hF).map_inv f
+  exact ((Prefunctor.toFunctorOfMapComp F hF)).map_inv f
 
 end Prefunctor
 
@@ -111,3 +114,4 @@ add_to_stacks 0230 "the identity morphism is a section of the target"
   Stacks.Groupoids.identity_left_comp_target_left
 add_to_stacks 0230 "a morphism of groupoid schemes is compatible with the inverses"
   AlgebraicGeometry.groupoidHom_map_inverse
+end Stacks

@@ -137,44 +137,44 @@ sheaf of modules on the divisor `D i` which is finite locally free of rank `i + 
 In the indexing used here `D i` is the source's `D_{i+1}` and `Fⁱ⁺¹/Fⁱ` is the source's graded
 piece in degree `i + 1`, so the rank `i + 1` is the source's rank `i` on `D_i` read at
 `i ↦ i + 1`. -/
-theorem exists_isFiniteLocallyFreeOfRank_submoduleGraded_fittingIncr [F.IsFiniteType]
+theorem _root_.Stacks.AlgebraicGeometry.exists_isFiniteLocallyFreeOfRank_submoduleGraded_fittingIncr [F.IsFiniteType]
     [F.IsQuasicoherent] {D : ℕ → X.IdealSheafData} (hD : IsLocallyFiniteFamily D)
     (hchart : ∀ x : X, ∃ V : X.affineOpens, x ∈ (V.val : Set X) ∧ ∃ (N : ℕ) (e : ℕ → Γ(X, V.val)),
       (∀ j, j + 1 ≤ N → (D j).ideal V = Ideal.span {e (j + 1)}) ∧
       (∀ j, N ≤ j → (D j).ideal V = ⊤) ∧
       (∀ j, e j ∈ nonZeroDivisors Γ(X, V.val)) ∧
       (∀ j, N < j → IsUnit (e j)) ∧
-      (∀ k : ℕ, (fittingIdeal F (k : ℤ)).ideal V =
+      (∀ k : ℕ, (Stacks.AlgebraicGeometry.fittingIdeal F (k : ℤ)).ideal V =
         ∏ j ∈ Finset.Icc (k + 1) N, Ideal.span {e j} ^ (j - k)))
-    (i : ℕ) (hle : fittingIncr D F i ≤ fittingIncr D F (i + 1)) :
+    (i : ℕ) (hle : Stacks.AlgebraicGeometry.fittingIncr D F i ≤ Stacks.AlgebraicGeometry.fittingIncr D F (i + 1)) :
     ∃ G : (D i).subscheme.Modules,
-      AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} G (i + 1) ∧
-        Nonempty (submoduleGraded hle ≅
+      Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} G (i + 1) ∧
+        Nonempty (Stacks.AlgebraicGeometry.submoduleGraded hle ≅
           (Scheme.Modules.pushforward (D i).subschemeι).obj G) := by
-  have := isQuasicoherent_fittingIncr D F i
-  have := isQuasicoherent_fittingIncr D F (i + 1)
+  have := Stacks.AlgebraicGeometry.isQuasicoherent_fittingIncr D F i
+  have := Stacks.AlgebraicGeometry.isQuasicoherent_fittingIncr D F (i + 1)
   have hweak : ∀ x : X, ∃ V : X.affineOpens, x ∈ (V.val : Set X) ∧ ∃ (N : ℕ) (e : ℕ → Γ(X, V.val)),
       (∀ j, j + 1 ≤ N → (D j).ideal V = Ideal.span {e (j + 1)}) ∧
       (∀ j, N ≤ j → (D j).ideal V = ⊤) := fun x => by
     obtain ⟨V, hxV, N, e, hlow, htop, -, -, -⟩ := hchart x
     exact ⟨V, hxV, N, e, hlow, htop⟩
-  have : (submoduleGraded hle).IsQuasicoherent :=
+  have : (Stacks.AlgebraicGeometry.submoduleGraded hle).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_cokernel
-      (SheafOfModules.Submodule.homOfLEModules hle)
+      (Stacks.AlgebraicGeometry.SheafOfModules.Submodule.homOfLEModules hle)
   have hiso : IsIso ((Scheme.Modules.pullbackPushforwardAdjunction (D i).subschemeι).unit.app
-      (submoduleGraded hle)) :=
+      (Stacks.AlgebraicGeometry.submoduleGraded hle)) :=
     Stacks.ClosedImmersion.isIso_unit_app_of_smul_eq_zero _ _
-      (annihilatedByKer_submoduleGraded_fittingIncr hD hweak i hle)
+      (Stacks.AlgebraicGeometry.annihilatedByKer_submoduleGraded_fittingIncr hD hweak i hle)
   let iso := @asIso _ _ _ _ _ hiso
-  refine ⟨(Scheme.Modules.pullback (D i).subschemeι).obj (submoduleGraded hle), ?_, ⟨iso⟩⟩
-  rw [← Scheme.Modules.isFiniteLocallyFreeOfRank_iff]
+  refine ⟨(Scheme.Modules.pullback (D i).subschemeι).obj (Stacks.AlgebraicGeometry.submoduleGraded hle), ?_, ⟨iso⟩⟩
+  rw [← Stacks.AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff]
   refine Stacks.Modules.isFiniteLocallyFreeOfRank_of_module_affineOpens _ (i + 1) fun y => ?_
   obtain ⟨V, hxV, N, e, hlow, htop, hmem, hunit, hprod⟩ := hchart ((D i).subschemeι.base y)
   refine ⟨⟨(D i).subschemeι ⁻¹ᵁ V.val, V.property.preimage (D i).subschemeι⟩, hxV, ?_⟩
-  have : Module.Finite Γ(X, V.val) Γ(F, V.val) := moduleFinite_sections_on_affine F V.val V.property
-  have hprodM : ∀ k : ℕ, _root_.fittingIdeal (R := Γ(X, V.val)) (M := Γ(F, V.val)) (k : ℤ) =
+  have : Module.Finite Γ(X, V.val) Γ(F, V.val) := Stacks.AlgebraicGeometry.moduleFinite_sections_on_affine F V.val V.property
+  have hprodM : ∀ k : ℕ, Stacks.fittingIdeal (R := Γ(X, V.val)) (M := Γ(F, V.val)) (k : ℤ) =
       ∏ j ∈ Finset.Icc (k + 1) N, Ideal.span {e j} ^ (j - k) := fun k => by
-    rw [← fittingIdeal_ideal F (k : ℤ) V]
+    rw [← Stacks.AlgebraicGeometry.fittingIdeal_ideal F (k : ℤ) V]
     exact hprod k
   -- The local equation of `D i` generates its ideal in every degree, degenerate ones included.
   have hDi : (D i).ideal V = Ideal.span {e (i + 1)} := by
@@ -182,27 +182,27 @@ theorem exists_isFiniteLocallyFreeOfRank_submoduleGraded_fittingIncr [F.IsFinite
     · exact hlow i h
     · rw [htop i (by omega)]
       exact (Ideal.span_singleton_eq_top.mpr (hunit (i + 1) (by omega))).symm
-  have hsec := sectionsSubmodule_fittingIncr (F := F) hD V hlow htop
+  have hsec := Stacks.AlgebraicGeometry.sectionsSubmodule_fittingIncr (F := F) hD V hlow htop
   have hT := isTorsionBySet_gradedQuot_incr_of_eq (hsec i) (hsec (i + 1))
   let := hT.module
-  have hFLF : Module.IsFiniteLocallyFreeOfRank (Γ(X, V.val) ⧸ Ideal.span {e (i + 1)})
-      (gradedQuot (sectionsSubmodule (fittingIncr D F i) V.val)
-        (sectionsSubmodule (fittingIncr D F (i + 1)) V.val)) (i + 1) :=
+  have hFLF : Stacks.Module.IsFiniteLocallyFreeOfRank (Γ(X, V.val) ⧸ Ideal.span {e (i + 1)})
+      (gradedQuot (Stacks.AlgebraicGeometry.sectionsSubmodule (Stacks.AlgebraicGeometry.fittingIncr D F i) V.val)
+        (Stacks.AlgebraicGeometry.sectionsSubmodule (Stacks.AlgebraicGeometry.fittingIncr D F (i + 1)) V.val)) (i + 1) :=
     isFiniteLocallyFreeOfRank_gradedQuot_incr_of_eq hmem hunit hprodM (hsec i) (hsec (i + 1))
   -- The sections of the graded piece over `V`, read on the divisor.
-  let eval : Γ(submoduleGraded hle, V.val) ≃ₗ[Γ(X, V.val)]
+  let eval : Γ(Stacks.AlgebraicGeometry.submoduleGraded hle, V.val) ≃ₗ[Γ(X, V.val)]
       Γ((Scheme.Modules.pushforward (D i).subschemeι).obj
-        ((Scheme.Modules.pullback (D i).subschemeι).obj (submoduleGraded hle)), V.val) :=
+        ((Scheme.Modules.pullback (D i).subschemeι).obj (Stacks.AlgebraicGeometry.submoduleGraded hle)), V.val) :=
     ((SheafOfModules.evaluation _ (op V.val)).mapIso iso).toLinearEquiv
-  let eSec : gradedQuot (sectionsSubmodule (fittingIncr D F i) V.val)
-      (sectionsSubmodule (fittingIncr D F (i + 1)) V.val) ≃ₗ[Γ(X, V.val)]
+  let eSec : gradedQuot (Stacks.AlgebraicGeometry.sectionsSubmodule (Stacks.AlgebraicGeometry.fittingIncr D F i) V.val)
+      (Stacks.AlgebraicGeometry.sectionsSubmodule (Stacks.AlgebraicGeometry.fittingIncr D F (i + 1)) V.val) ≃ₗ[Γ(X, V.val)]
       Γ((Scheme.Modules.pushforward (D i).subschemeι).obj
-        ((Scheme.Modules.pullback (D i).subschemeι).obj (submoduleGraded hle)), V.val) :=
-    (submoduleGradedSectionsEquiv hle V).trans eval
+        ((Scheme.Modules.pullback (D i).subschemeι).obj (Stacks.AlgebraicGeometry.submoduleGraded hle)), V.val) :=
+    (Stacks.AlgebraicGeometry.submoduleGradedSectionsEquiv hle V).trans eval
   -- The sections of the direct image over `V` are the sections over `(D i).subschemeι ⁻¹ᵁ V`.
-  let eAdd : gradedQuot (sectionsSubmodule (fittingIncr D F i) V.val)
-      (sectionsSubmodule (fittingIncr D F (i + 1)) V.val) ≃+
-      Γ((Scheme.Modules.pullback (D i).subschemeι).obj (submoduleGraded hle),
+  let eAdd : gradedQuot (Stacks.AlgebraicGeometry.sectionsSubmodule (Stacks.AlgebraicGeometry.fittingIncr D F i) V.val)
+      (Stacks.AlgebraicGeometry.sectionsSubmodule (Stacks.AlgebraicGeometry.fittingIncr D F (i + 1)) V.val) ≃+
+      Γ((Scheme.Modules.pullback (D i).subschemeι).obj (Stacks.AlgebraicGeometry.submoduleGraded hle),
         (D i).subschemeι ⁻¹ᵁ V.val) := eSec.toAddEquiv
   -- The two presentations of the ring of functions on the divisor.
   let eRing : (Γ(X, V.val) ⧸ Ideal.span {e (i + 1)}) ≃+*
@@ -216,7 +216,7 @@ theorem exists_isFiniteLocallyFreeOfRank_submoduleGraded_fittingIncr [F.IsFinite
       ((Ideal.quotEquivOfEq hDi.symm) (Ideal.Quotient.mk _ a)) = _
     rw [Ideal.quotEquivOfEq_mk, (D i).subschemeι_app V]
     rfl
-  refine Module.IsFiniteLocallyFreeOfRank.of_ringEquiv eRing eAdd ?_ hFLF
+  refine Stacks.Module.IsFiniteLocallyFreeOfRank.of_ringEquiv eRing eAdd ?_ hFLF
   intro r m
   obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective r
   rw [hRing a]

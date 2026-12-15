@@ -34,9 +34,10 @@ zero.
 * [The Stacks Project, Tag 0A6C](https://stacks.math.columbia.edu/tag/0A6C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory MonoidalCategory
 
 universe u
 
@@ -68,7 +69,7 @@ public noncomputable def derivedHom_localization_comp {A : Type u} [CommRing A]
     · exact Module.Flat.of_linearEquiv
         (HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) 0
           (ModuleCat.of A (Localization.Away g)) n h).isoZero.toLinearEquiv
-  have hg : sg.KFlat :=
+  have hg : (CochainComplex.KFlat sg) :=
     (CochainComplex.KFlat.kFlat_of_flat sg 0)
   let e₁ := StacksDraft.TorAmplitude.FaithfullyFlat.singleTensorLeftMapHomologicalComplexIso
     (ModuleCat.of A (Localization.Away f)) sg
@@ -100,3 +101,4 @@ public noncomputable def derivedHom_localization_comp {A : Type u} [CommRing A]
 end DerivedHomLocalization
 
 end
+end Stacks

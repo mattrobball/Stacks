@@ -17,13 +17,15 @@ internal Hom of the sheaves `ℱ_M` and `ℱ_W` attached to them by Tag 0DV5 is 
 `Hom_ℤ(M, W)` with the conjugation action.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.ConstantSheaf Stacks.GroupCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Stacks.ConstantSheaf Stacks.GroupCohomology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj]
   (x : GeometricPoint X.obj) (Λ : Type) [Ring Λ] [Finite Λ]
@@ -111,7 +113,7 @@ def internalHomRepresentationSmallIso
         (isFiniteLocallyConstantAbelianSheaf.{u, u + 1, u + 1}
           (SmallEtale.topology B X.obj X.property)).FullSubcategory) ≅
       (finiteLocallyConstantAbelianSheafEquivalence B X x).inverse.obj
-        (ContinuousGAddCommGrp.homIsFinite
+        (CategoryTheory.ContinuousGAddCommGrp.homIsFinite
           ((finiteTypeContinuousModuleForgetAbelian Λ (EtaleFundamentalGroup X.obj x)).obj M)
           ((finiteTypeContinuousModuleForgetAbelian (ZMod n)
             (EtaleFundamentalGroup X.obj x)).obj W)) :=
@@ -135,7 +137,7 @@ underlying `homDualFunctor`**: the same additive maps with the same conjugation 
 def homIsFiniteForgetAbelianIso
     (M : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj x))
     (W : FiniteTypeContinuousModule.{0, u + 1, u + 1} (ZMod n) (EtaleFundamentalGroup X.obj x)) :
-    ContinuousGAddCommGrp.homIsFinite
+    CategoryTheory.ContinuousGAddCommGrp.homIsFinite
         ((finiteTypeContinuousModuleForgetAbelian Λ (EtaleFundamentalGroup X.obj x)).obj M)
         ((finiteTypeContinuousModuleForgetAbelian (ZMod n) (EtaleFundamentalGroup X.obj x)).obj W) ≅
       (finiteTypeContinuousModuleForgetAbelian Λᵐᵒᵖ (EtaleFundamentalGroup X.obj x)).obj
@@ -304,3 +306,4 @@ end Small
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -41,16 +41,18 @@ and its surjective étale scheme atlas.
 * [Stacks Project, Tag 025Y](https://stacks.math.columbia.edu/tag/025Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The product of a sheaf on the big fppf site with itself is a sheaf. -/
-public theorem isSheaf_prod_self (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+public theorem isSheaf_prod_self (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F) :
     Presheaf.IsSheaf (BigFppfOver.topology B S hS) (F ⨯ F) := by
@@ -65,8 +67,8 @@ affine-property version and derives this from it, but instance search cannot con
 without being told which affine property to use. -/
 @[sga "3 XIX 5.13" "Reduction step"]
 public theorem isZariskiLocalAtTarget_isAffineHom :
-    IsZariskiLocalAtTarget (@IsAffineHom.{u} : MorphismProperty Scheme.{u}) :=
-  @HasAffineProperty.instIsZariskiLocalAtTarget _ _ instHasAffinePropertyIsAffineHomIsAffine
+    AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+  @AlgebraicGeometry.HasAffineProperty.instIsZariskiLocalAtTarget _ _ AlgebraicGeometry.instHasAffinePropertyIsAffineHomIsAffine
 
 /-- Transporting a subfunctor along an equality and then including it is the original
 inclusion. -/
@@ -80,20 +82,20 @@ public lemma subfunctor_eqToHom_ι {C : Type*} [Category C] {F : C ⥤ Type*}
 `MorphismProperty.IsMultiplicative` for them but does not expose this half as an instance. -/
 @[sga "1 I 4.6"]
 public instance etale_isStableUnderComposition :
-    MorphismProperty.IsStableUnderComposition (@Etale.{u}) :=
-  (inferInstance : MorphismProperty.IsMultiplicative (@Etale.{u})).toIsStableUnderComposition
+    MorphismProperty.IsStableUnderComposition (@AlgebraicGeometry.Etale.{u}) :=
+  (inferInstance : MorphismProperty.IsMultiplicative (@AlgebraicGeometry.Etale.{u})).toIsStableUnderComposition
 
 /-- Étale morphisms of schemes are invariant under isomorphism, by Mathlib's stability under
 base change. -/
 public instance etale_respectsIso :
-    MorphismProperty.RespectsIso (@Etale.{u} : MorphismProperty Scheme.{u}) :=
+    MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   MorphismProperty.IsStableUnderBaseChange.respectsIso
 
 /-- **Stacks 025Y.** A presheaf of sets on the big fppf site of `S` is an *algebraic space*
 over `S` when it is an fppf sheaf, has representable diagonal, and admits a surjective
 étale morphism from a representable presheaf. -/
 @[stacks 025Y]
-structure IsAlgebraicSpace (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+structure IsAlgebraicSpace (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) : Prop where
   /-- The fppf sheaf condition. -/
   isSheaf : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F
@@ -102,12 +104,13 @@ structure IsAlgebraicSpace (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contai
   /-- A scheme atlas, surjective and étale after every representable base change. -/
   exists_atlas : ∃ (U : BigFppfOver B S hS) (f : yoneda.obj U ⟶ F),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) f ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) f
 
 end AlgebraicGeometry
 
 end
+end Stacks

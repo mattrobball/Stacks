@@ -146,14 +146,14 @@ variable {A : Type u} [Category.{v} A] [Preadditive A] {B : Type u'} [Category.{
 
 omit [HasCokernel d] in
 /-- The transpose of a homomorphism out of `coker (F d)` kills `d`. -/
-theorem comp_homEquiv_eq_zero (k : cokernel (F.map d) ⟶ G) :
+theorem _root_.Stacks.CategoryTheory.Adjunction.comp_homEquiv_eq_zero (k : cokernel (F.map d) ⟶ G) :
     d ≫ adj.homEquiv M₁ G (cokernel.π (F.map d) ≫ k) = 0 := by
   rw [← adj.homEquiv_naturality_left, ← Category.assoc, cokernel.condition, zero_comp,
     adj.homAddEquiv_zero]
 
 omit [HasCokernel (F.map d)] in
 /-- The transpose of a homomorphism out of `coker d` with values in `R G` kills `F d`. -/
-theorem comp_homEquiv_symm_eq_zero (l : cokernel d ⟶ R.obj G) :
+theorem _root_.Stacks.CategoryTheory.Adjunction.comp_homEquiv_symm_eq_zero (l : cokernel d ⟶ R.obj G) :
     F.map d ≫ (adj.homEquiv M₁ G).symm (cokernel.π d ≫ l) = 0 := by
   rw [← adj.homEquiv_naturality_left_symm, ← Category.assoc, cokernel.condition, zero_comp,
     adj.homAddEquiv_symm_zero]
@@ -163,9 +163,9 @@ preadditive categories and a morphism `d` of the source category, the homomorphi
 `coker (F d)` are the homomorphisms out of `coker d` with values in `R` of the target: both
 are the homomorphisms out of the codomain of `d` killing `d`, matched by the hom-set
 bijection. -/
-def cokernelHomAddEquiv : (cokernel (F.map d) ⟶ G) ≃+ (cokernel d ⟶ R.obj G) where
-  toFun k := cokernel.desc d _ (comp_homEquiv_eq_zero adj d G k)
-  invFun l := cokernel.desc (F.map d) _ (comp_homEquiv_symm_eq_zero adj d G l)
+def _root_.Stacks.CategoryTheory.Adjunction.cokernelHomAddEquiv : (cokernel (F.map d) ⟶ G) ≃+ (cokernel d ⟶ R.obj G) where
+  toFun k := cokernel.desc d _ (Stacks.CategoryTheory.Adjunction.comp_homEquiv_eq_zero adj d G k)
+  invFun l := cokernel.desc (F.map d) _ (Stacks.CategoryTheory.Adjunction.comp_homEquiv_symm_eq_zero adj d G l)
   left_inv k := by
     refine (cancel_epi (cokernel.π (F.map d))).1 ?_
     rw [cokernel.π_desc, cokernel.π_desc, Equiv.symm_apply_apply]
@@ -179,7 +179,7 @@ def cokernelHomAddEquiv : (cokernel (F.map d) ⟶ G) ≃+ (cokernel d ⟶ R.obj 
 /-- Precomposition with an isomorphism, as an isomorphism of additive groups. This is
 `StacksDraft.TwoTermExt.precompAddEquiv` without the hypothesis that the ambient category is
 abelian, which a derived category is not. -/
-def _root_.CategoryTheory.Iso.precompHomAddEquiv {C : Type u} [Category.{v} C] [Preadditive C]
+def _root_.Stacks.CategoryTheory.Iso.precompHomAddEquiv {C : Type u} [Category.{v} C] [Preadditive C]
     {P Q : C} (e : P ≅ Q) (G : C) : (Q ⟶ G) ≃+ (P ⟶ G) where
   toFun k := e.hom ≫ k
   invFun k := e.inv ≫ k
@@ -193,7 +193,7 @@ end CategoryTheory.Adjunction
 
 namespace Stacks.SheafOfModules
 
-open AlgebraicGeometry.SheafOfModules ( moduleOfDifferentialsOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleOfDifferentialsOfSite)
 
 universe w z
 
@@ -217,9 +217,9 @@ def canonicalConormalCokernelAdjEquiv {D : Type u'} [Category.{v'} D] [Preadditi
     [HasCokernel (F.map (canonicalConormalSequence.{v, u, w, z} J A B a).f)] :
     (cokernel (F.map (canonicalConormalSequence.{v, u, w, z} J A B a).f) ⟶ G) ≃+
       (moduleOfDifferentialsOfSite.{v, u, w, z} A B a ⟶ R.obj G) :=
-  (Adjunction.cokernelHomAddEquiv adj (canonicalConormalSequence.{v, u, w, z} J A B a).f G).trans
-    ((canonicalConormalCokernelIsoDifferentials.{v, u, w, z} J A B a).precompHomAddEquiv
-      (R.obj G)).symm
+  (CategoryTheory.Adjunction.cokernelHomAddEquiv adj (canonicalConormalSequence.{v, u, w, z} J A B a).f G).trans
+    ((CategoryTheory.Iso.precompHomAddEquiv (canonicalConormalCokernelIsoDifferentials.{v, u, w, z} J A B a)
+      (R.obj G))).symm
 
 end Stacks.SheafOfModules
 
@@ -228,7 +228,7 @@ end Stacks.SheafOfModules
 namespace AlgebraicGeometry.RingedSpaceThickening
 
 open TopologicalSpace
-open AlgebraicGeometry.SheafOfModules ( underlyingRingHomOfSite
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules ( underlyingRingHomOfSite
   inverseImageRingHom moduleOfDifferentialsOfSite)
 open Stacks.SheafOfModules (towerExtendScalars towerExtendRestrictAdjunction
   inverseImageMiddleRing ringedSpaceStructureMap inverseImageBaseRingOnMiddle
@@ -244,17 +244,17 @@ built: inverse image of modules followed by extension of scalars. Its source and
 written with the ring sheaves `Stacks.SheafOfModules.Tensor.ringSheaf` of the two structure
 sheaves, the spelling `𝖭𝖫_{X₁/S₁}` and `𝒢₂` are stated in. -/
 @[ega "0 12.1.3" "partial", ega "0 4.3.1"]
-abbrev pulledModuleFunctor :
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledModuleFunctor :
     SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
         (J := Opens.grothendieckTopology X₁.carrier) X₁.sheaf) ⥤
       SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
         (J := Opens.grothendieckTopology X₂.carrier) X₂.sheaf) :=
-  inverseImageModulePullback g ⋙ inverseImageExtendScalars g
+  Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageModulePullback g ⋙ Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageExtendScalars g
 
 /-- The pushforward `g_*` of sheaves of modules, in the spelling adjoint to the `g^*` of
 `pulledNaiveCotangentComplex`: restriction of scalars along `g^♯` followed by pushforward of
 modules along `g⁻¹`. -/
-abbrev pushedModuleFunctor :
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.pushedModuleFunctor :
     SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
         (J := Opens.grothendieckTopology X₂.carrier) X₂.sheaf) ⥤
       SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -264,12 +264,12 @@ abbrev pushedModuleFunctor :
     SheafOfModules.pushforward.{u} (inverseImageRingHom g.hom.base X₁.sheaf)
 
 /-- `g_*𝒢`, the pushforward of an `𝒪_{X₂}`-module along `g : X₂ ⟶ X₁`. -/
-abbrev pushedModule := (pushedModuleFunctor g).obj G
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.pushedModule := (Stacks.AlgebraicGeometry.RingedSpaceThickening.pushedModuleFunctor g).obj G
 
 /-- The adjunction `g^* ⊣ g_*` for sheaves of modules on ringed spaces, in the spelling in
 which `g^*𝖭𝖫_{X₁/S₁}` is built: the composite of the inverse image/pushforward adjunction for
 modules and the extension/restriction of scalars adjunction of **Stacks 03CZ**. -/
-def pulledModuleAdjunction : pulledModuleFunctor g ⊣ pushedModuleFunctor g :=
+def _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledModuleAdjunction : Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledModuleFunctor g ⊣ Stacks.AlgebraicGeometry.RingedSpaceThickening.pushedModuleFunctor g :=
   (SheafOfModules.pullbackPushforwardAdjunction.{u}
       (inverseImageRingHom g.hom.base X₁.sheaf)).comp
     (towerExtendRestrictAdjunction.{u, u, u} (Opens.grothendieckTopology X₂.carrier)
@@ -280,52 +280,52 @@ a composite is applied rather than searched for, as in
 `RingedSpaceModuleAdjunction.twoStepPullback_additive`: the two factors reach the preadditive
 structure of the middle category through two spellings of the inverse-image sheaf of rings,
 which instance search does not identify. -/
-instance pulledModuleFunctor_additive : (pulledModuleFunctor g).Additive :=
-  RingedSpaceModuleAdjunction.twoStepPullback_additive g
+instance _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledModuleFunctor_additive : (Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledModuleFunctor g).Additive :=
+  Stacks.RingedSpaceModuleAdjunction.twoStepPullback_additive g
 
 /-- The conormal map of the canonical polynomial presentation of `𝒪_{X₁}` over `f₁⁻¹𝒪_{S₁}`,
 the differential of `𝖭𝖫_{X₁/S₁}`. -/
-abbrev canonicalConormalMap :=
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.canonicalConormalMap :=
   (canonicalConormalSequence.{u, u, u, u} (Opens.grothendieckTopology X₁.carrier)
     (inverseImageBaseRingOnMiddle f₁) X₁.sheaf (ringedSpaceStructureMap f₁)).f
 
 /-- The differential of `g^*𝖭𝖫_{X₁/S₁}` is `g^*` of the conormal map. -/
-theorem pulledConormalMap_eq :
-    pulledConormalMap g f₁ = (pulledModuleFunctor g).map (canonicalConormalMap f₁) := rfl
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledConormalMap_eq :
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledConormalMap g f₁ = (Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledModuleFunctor g).map (Stacks.AlgebraicGeometry.RingedSpaceThickening.canonicalConormalMap f₁) := rfl
 
 /-- `Ω_{X₁/S₁}`, the sheaf of relative differentials of `𝒪_{X₁}` over `f₁⁻¹𝒪_{S₁}`, in the
 spelling in which `𝖭𝖫_{X₁/S₁}` is built. -/
-abbrev relativeDifferentials :=
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.relativeDifferentials :=
   moduleOfDifferentialsOfSite.{u, u, u, u} (inverseImageBaseRingOnMiddle f₁) X₁.sheaf
     (ringedSpaceStructureMap f₁)
 
 /-- The acting group of clause (2) with the adjunction `g^* ⊣ g_*` not yet applied: a
 homomorphism out of `H⁰(g^*𝖭𝖫_{X₁/S₁})` is a homomorphism out of `H⁰(𝖭𝖫_{X₁/S₁})` with values
 in `g_*𝒢₂`. -/
-def actingGroupEquivCokernel :
-    (cokernel ((pulledModuleFunctor g).map (canonicalConormalMap f₁)) ⟶ G) ≃+
-      (cokernel (canonicalConormalMap f₁) ⟶ pushedModule g G) :=
-  Adjunction.cokernelHomAddEquiv (pulledModuleAdjunction g) (canonicalConormalMap f₁) G
+def _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.actingGroupEquivCokernel :
+    (cokernel ((Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledModuleFunctor g).map (Stacks.AlgebraicGeometry.RingedSpaceThickening.canonicalConormalMap f₁)) ⟶ G) ≃+
+      (cokernel (Stacks.AlgebraicGeometry.RingedSpaceThickening.canonicalConormalMap f₁) ⟶ Stacks.AlgebraicGeometry.RingedSpaceThickening.pushedModule g G) :=
+  Stacks.CategoryTheory.Adjunction.cokernelHomAddEquiv (Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledModuleAdjunction g) (Stacks.AlgebraicGeometry.RingedSpaceThickening.canonicalConormalMap f₁) G
 
 /-- **Stacks Project, Tag 08U8**, clause (2): the first identification of the acting group.
 The group `Hom_{𝒪_{X₂}}(H⁰(g^*𝖭𝖫_{X₁/S₁}), 𝒢₂)` under which the morphisms `X'₂ ⟶ X'₁` fitting
 into the source's diagram form a principal homogeneous space is
 `Hom_{𝒪_{X₁}}(Ω_{X₁/S₁}, g_*𝒢₂)`. -/
-def actingGroupEquivPushforward :
-    (cokernel ((pulledModuleFunctor g).map (canonicalConormalMap f₁)) ⟶ G) ≃+
-      (relativeDifferentials f₁ ⟶ pushedModule g G) :=
+def _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.actingGroupEquivPushforward :
+    (cokernel ((Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledModuleFunctor g).map (Stacks.AlgebraicGeometry.RingedSpaceThickening.canonicalConormalMap f₁)) ⟶ G) ≃+
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.relativeDifferentials f₁ ⟶ Stacks.AlgebraicGeometry.RingedSpaceThickening.pushedModule g G) :=
   canonicalConormalCokernelAdjEquiv (Opens.grothendieckTopology X₁.carrier)
     (inverseImageBaseRingOnMiddle f₁) X₁.sheaf (ringedSpaceStructureMap f₁)
-    (pulledModuleAdjunction g) G
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledModuleAdjunction g) G
 
 /-- **Stacks Project, Tag 08U8**, clause (2): the second identification of the acting group.
 The adjunction `g^* ⊣ g_*` rewrites `Hom_{𝒪_{X₁}}(Ω_{X₁/S₁}, g_*𝒢₂)` as
 `Hom_{𝒪_{X₂}}(g^*Ω_{X₁/S₁}, 𝒢₂)`. -/
-def actingGroupEquivPullback :
-    (cokernel ((pulledModuleFunctor g).map (canonicalConormalMap f₁)) ⟶ G) ≃+
-      ((pulledModuleFunctor g).obj (relativeDifferentials f₁) ⟶ G) :=
-  (actingGroupEquivPushforward g f₁ G).trans
-    ((pulledModuleAdjunction g).homAddEquiv (relativeDifferentials f₁) G).symm
+def _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.actingGroupEquivPullback :
+    (cokernel ((Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledModuleFunctor g).map (Stacks.AlgebraicGeometry.RingedSpaceThickening.canonicalConormalMap f₁)) ⟶ G) ≃+
+      ((Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledModuleFunctor g).obj (Stacks.AlgebraicGeometry.RingedSpaceThickening.relativeDifferentials f₁) ⟶ G) :=
+  (Stacks.AlgebraicGeometry.RingedSpaceThickening.actingGroupEquivPushforward g f₁ G).trans
+    ((Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledModuleAdjunction g).homAddEquiv (Stacks.AlgebraicGeometry.RingedSpaceThickening.relativeDifferentials f₁) G).symm
 
 /-! ### The acting group as an `Ext⁰` group -/
 
@@ -342,12 +342,12 @@ cokernel of its differential. Read at `pulledNaiveCotangentTwoTerm g f₁`, whos
 object is `g^*𝖭𝖫_{X₁/S₁}` and whose differential is `pulledConormalMap g f₁`, this is the
 identification `Hom_{𝒪_{X₂}}(H⁰(g^*𝖭𝖫_{X₁/S₁}), 𝒢₂) = Ext⁰_{𝒪_{X₂}}(g^*𝖭𝖫_{X₁/S₁}, 𝒢₂)` of
 the source's display. -/
-def twoTermExtZeroAddEquivCokernel {M₀ M₁ : C} (d : M₀ ⟶ M₁) {Z : DerivedCategory C}
-    (e : Z ≅ DerivedCategory.Q.obj (StacksDraft.TwoTermExt.twoTermComplex d)) (G : C) :
+def _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.twoTermExtZeroAddEquivCokernel {M₀ M₁ : C} (d : M₀ ⟶ M₁) {Z : DerivedCategory C}
+    (e : Z ≅ DerivedCategory.Q.obj (Stacks.StacksDraft.TwoTermExt.twoTermComplex d)) (G : C) :
     (Z ⟶ ((DerivedCategory.singleFunctor C 0).obj G)⟦(0 : ℤ)⟧) ≃+ (cokernel d ⟶ G) :=
-  (e.precompHomAddEquiv
-      (((DerivedCategory.singleFunctor C 0).obj G)⟦(0 : ℤ)⟧)).symm.trans
-    (StacksDraft.TwoTermExt.twoTermExtZeroAddEquiv.{v, u, t} d G)
+  ((Stacks.CategoryTheory.Iso.precompHomAddEquiv e
+      (((DerivedCategory.singleFunctor C 0).obj G)⟦(0 : ℤ)⟧))).symm.trans
+    (Stacks.StacksDraft.TwoTermExt.twoTermExtZeroAddEquiv.{v, u, t} d G)
 
 end Derived
 
@@ -360,9 +360,9 @@ pullback of the naive cotangent complex: the group `Hom(H⁰(g^*𝖭𝖫_{X₁/S
 morphisms `X'₂ ⟶ X'₁` is `Ext⁰_{𝒪_{X₂}}(g^*𝖭𝖫_{X₁/S₁}, 𝒢₂)`. This is
 `twoTermExtZeroAddEquivCokernel` read at the two-term structure
 `pulledNaiveCotangentTwoTerm g f₁` of `g^*𝖭𝖫_{X₁/S₁}`. -/
-def extZeroPulledNaiveCotangentAddEquiv :=
-  twoTermExtZeroAddEquivCokernel (pulledConormalMap g f₁)
-    (DerivedCategory.Q.mapIso (pulledNaiveCotangentIsoDouble g f₁)).symm G
+def _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.extZeroPulledNaiveCotangentAddEquiv :=
+  Stacks.AlgebraicGeometry.RingedSpaceThickening.twoTermExtZeroAddEquivCokernel (Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledConormalMap g f₁)
+    (DerivedCategory.Q.mapIso (Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledNaiveCotangentIsoDouble g f₁)).symm G
 
 end RingedSpaceDerived
 

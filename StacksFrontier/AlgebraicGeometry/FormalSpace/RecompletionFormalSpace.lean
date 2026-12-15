@@ -79,15 +79,17 @@ library; this is also how Stacks 0GVQ and Stacks 0GVT are stated in the library.
 * [Stacks Project, Tag 0GVV](https://stacks.math.columbia.edu/tag/0GVV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Clause (1) of Stacks 0GVV**, in the ambient spelling: the completion of an affine formal
 algebraic space `Y` over `S` along a closed set of points of `Y` is again an affine formal
@@ -136,29 +138,29 @@ theorem isFormalAlgebraicSpace_completionSheafULift {X : FppfSheaf B S hS}
     exact hT.preimage (Space.continuous_pointsMapULift.{u + 1} B S hS (g k).hom)
   · exact fun k ↦ isRepresentableEtale_of_isPullback B S hS (hsq k) (hg k)
   · set φ := Space.completionSheafULiftInclusion B S hS X T with hφ
-    let e : ∀ k, Space.completionSheafULift B S hS (Xi k) (Ti k) ≅ pullback (g k) φ :=
+    let e : ∀ k, Space.completionSheafULift B S hS (Xi k) (Ti k) ≅ Limits.pullback (g k) φ :=
       fun k ↦ (hsq k).isoPullback
     let t : (∐ fun k ↦ Space.completionSheafULift B S hS (Xi k) (Ti k)) ⟶
-        (∐ fun k ↦ pullback (g k) φ) :=
-      Sigma.desc fun k ↦ (e k).hom ≫ Sigma.ι (fun j ↦ pullback (g j) φ) k
+        (∐ fun k ↦ Limits.pullback (g k) φ) :=
+      Limits.Sigma.desc fun k ↦ (e k).hom ≫ Sigma.ι (fun j ↦ Limits.pullback (g j) φ) k
     have hts : IsSplitEpi t :=
-      ⟨⟨Sigma.desc fun k ↦ (e k).inv ≫ Sigma.ι
+      ⟨⟨Limits.Sigma.desc fun k ↦ (e k).inv ≫ Sigma.ι
           (fun j ↦ Space.completionSheafULift B S hS (Xi j) (Ti j)) k, by
         apply Sigma.hom_ext
         intro k
         simp [t]⟩⟩
-    have hbase : Sheaf.IsLocallySurjective (Sigma.desc fun k ↦ pullback.snd (g k) φ) :=
-      Sheaf.isLocallySurjective_sigmaDesc_pullback_snd φ g hcov
-    have hfac : (Sigma.desc fun k ↦
+    have hbase : Sheaf.IsLocallySurjective (Limits.Sigma.desc fun k ↦ pullback.snd (g k) φ) :=
+      CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd φ g hcov
+    have hfac : (Limits.Sigma.desc fun k ↦
           Space.completionSheafMapULift B S hS (g k) (Ti k) T (hsub k)) =
-        t ≫ Sigma.desc fun k ↦ pullback.snd (g k) φ := by
+        t ≫ Limits.Sigma.desc fun k ↦ pullback.snd (g k) φ := by
       apply Sigma.hom_ext
       intro k
       simp only [t, Sigma.ι_comp_desc_assoc, Sigma.ι_comp_desc, Category.assoc]
       exact ((hsq k).isoPullback_hom_snd).symm
     rw [hfac, Sheaf.isLocallySurjective_iff_epi]
     let _ : Epi t := hts.epi
-    let _ : Epi (Sigma.desc fun k ↦ pullback.snd (g k) φ) :=
+    let _ : Epi (Limits.Sigma.desc fun k ↦ pullback.snd (g k) φ) :=
       (Sheaf.isLocallySurjective_iff_epi _).mp hbase
     exact epi_comp _ _
 
@@ -229,3 +231,4 @@ theorem isFormalAlgebraicSpace_completionAlong {X Xred : FppfSheaf B S hS}
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

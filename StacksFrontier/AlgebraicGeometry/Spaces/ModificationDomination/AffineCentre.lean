@@ -33,15 +33,17 @@ support of `K`.
   points of the space over the support of `K`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The closed subspace of the algebraic space represented by `T` cut out by a quasi-coherent
 sheaf of ideals `K` on its underlying scheme: the range of the inclusion `V(K) ⟶ T`. -/
@@ -67,7 +69,7 @@ theorem ker_rep_snd_closedSubspaceOfIdeal (T : BigFppfOver B S hS)
 
 /-- The identity of a represented presheaf satisfies the relatively representable form of any
 base-change stable property of scheme morphisms that identities have. -/
-theorem presheaf_inverseImage_id (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
+theorem presheaf_inverseImage_id (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange]
     (T : BigFppfOver B S hS) (hP : P (𝟙 ((BigFppfOver.toScheme B S hS).obj T))) :
     (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf
       (𝟙 (yoneda.obj T)) := by
@@ -93,3 +95,4 @@ theorem isFinitePresentation_closedSubspaceOfIdeal (T : BigFppfOver B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

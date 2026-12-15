@@ -34,15 +34,17 @@ images, which is the language of descent data.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.Pseudofunctor
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CategoryTheory.Pseudofunctor
 open CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat
 open scoped Simplicial
 
 universe u
 
 namespace AlgebraicGeometry.Space.EtaleComponent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : SimplicialObject.Augmented (AlgebraicSpaces B S hS)}
 
 /-- The compositor of the pseudofunctor of spaces-étale inverse images is the compositor of the
@@ -88,7 +90,7 @@ abbrev face₁ (i : Fin 2) : A.left.obj (op ⦋1⦌) ⟶ A.left.obj (op ⦋0⦌)
 section Cartesian
 
 variable (G : Sheaf (situation A).totalTopology (Type (u + 1)))
-  (hG : SimplicialSiteSituation.IsCartesianSheaf (situation A) G)
+  (hG : CategoryTheory.SimplicialSiteSituation.IsCartesianSheaf (situation A) G)
 
 /-- The component of degree `n` of a sheaf on `U_étale`, as an object of the fibre of the
 pseudofunctor of spaces-étale inverse images. -/
@@ -227,7 +229,7 @@ theorem cartesianComparison_cocycle_pullHom {W : AlgebraicSpaces B S hS}
   have := congrArg (fun t => pullHom (F := spacesEtalePseudofunctor B S hS) t σ
     (σ ≫ A.left.map (vertex₂ 0).op) (σ ≫ A.left.map (vertex₂ 2).op) rfl rfl)
     (cartesianComparison_cocycle G hG)
-  simp only [pullHom_comp (gf₂ := σ ≫ A.left.map (vertex₂ 1).op) (hgf₂ := rfl),
+  simp only [CategoryTheory.Pseudofunctor.pullHom_comp (gf₂ := σ ≫ A.left.map (vertex₂ 1).op) (hgf₂ := rfl),
     pullHom_pullHom] at this
   exact this
 
@@ -336,7 +338,7 @@ set_option maxHeartbeats 1000000 in
 /-- **The comparison isomorphism of `a⁻¹F` is the canonical comparison of the descent datum of
 `F` along `a_0`**, under the identification of the degree-zero component with `a_0^* F`. -/
 theorem cartesianComparison_inverseImage
-    (hF : SimplicialSiteSituation.IsCartesianSheaf (situation A) (invImage A F))
+    (hF : CategoryTheory.SimplicialSiteSituation.IsCartesianSheaf (situation A) (invImage A F))
     (h₁ : (augF A ⦋0⦌).op.toLoc ≫ (face₁ A 1).op.toLoc = (augF A ⦋1⦌).op.toLoc)
     (h₀ : (augF A ⦋0⦌).op.toLoc ≫ (face₁ A 0).op.toLoc = (augF A ⦋1⦌).op.toLoc) :
     cartesianComparison (invImage A F) hF =
@@ -367,3 +369,4 @@ theorem cartesianComparison_inverseImage
 end InverseImage
 
 end AlgebraicGeometry.Space.EtaleComponent
+end Stacks

@@ -105,7 +105,7 @@ of `StacksFrontier/CategoryTheory/Sites/Cohomology/InternalHom/SliceDerivedSheaf
 theorem derivedSheafHomCounit_eq_derivedCurryHomEquiv_id
     (K M : DerivedCategory (StructureSheafModules Rc)) :
     derivedSheafHomCounit Rc K M =
-      RingedSite.derivedCurryHomEquiv (ringedSite Rc)
+      AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (ringedSite Rc)
         (((derivedSheafHom Rc).obj (op K)).obj M) K M
         (𝟙 (((derivedSheafHom Rc).obj (op K)).obj M)) := rfl
 
@@ -115,13 +115,13 @@ from `AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_apply` and functoriality
 tensor product rather than by conversion, which does not finish at these objects. -/
 theorem derivedSheafHomCounit_eq_ringedSite
     (K M : DerivedCategory (StructureSheafModules Rc)) :
-    derivedSheafHomCounit Rc K M = RingedSite.derivedSheafHomCounit (ringedSite Rc) K M := by
+    derivedSheafHomCounit Rc K M = AlgebraicGeometry.RingedSite.derivedSheafHomCounit (ringedSite Rc) K M := by
   refine (derivedSheafHomCounit_eq_derivedCurryHomEquiv_id Rc K M).trans ?_
   -- The bijection's defining equation is instantiated at explicit arguments and composed in
   -- term position. Left to `rw` it is matched against the target, and the match asks whether
   -- `Rc` has the slice site's structure-sheaf type -- a question only `TopCat.Sheaf`'s
   -- definition answers, which the rewrite's type-correctness check does not unfold.
-  refine (RingedSite.derivedCurryHomEquiv_apply (ringedSite Rc)
+  refine (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_apply (ringedSite Rc)
     (((derivedSheafHom Rc).obj (op K)).obj M) K M
     (𝟙 (((derivedSheafHom Rc).obj (op K)).obj M))).trans ?_
   have h : (derivedTensorProductFunctor (ringedSite Rc)).map
@@ -134,7 +134,7 @@ theorem derivedSheafHomCounit_eq_ringedSite
       𝟙 (((derivedTensorProductFunctor (ringedSite Rc)).obj
         (((derivedSheafHom Rc).obj (op K)).obj M)).obj K) :=
     (congrArg (fun t => NatTrans.app t K) h).trans (NatTrans.id_app _ _)
-  exact (congrArg (fun m => m ≫ RingedSite.derivedSheafHomCounit (ringedSite Rc) K M) hK).trans
+  exact (congrArg (fun m => m ≫ AlgebraicGeometry.RingedSite.derivedSheafHomCounit (ringedSite Rc) K M) hK).trans
     (Category.id_comp _)
 
 /-! ### Glueing over a covering family of opens -/

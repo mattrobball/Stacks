@@ -70,13 +70,15 @@ conclusion; what is proved is that it is *equivalent* to the tag's assertion, no
 * [Stacks Project, Tag 0A0G](https://stacks.math.columbia.edu/tag/0A0G)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Stacks.Cohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Stacks.Cohomology
 
 universe u
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -223,3 +225,4 @@ end Commutation
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

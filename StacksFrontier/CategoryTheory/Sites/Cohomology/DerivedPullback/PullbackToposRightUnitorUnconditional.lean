@@ -121,7 +121,7 @@ end AbstractAdjunction
 
 universe w w' v u v' u'
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -152,7 +152,7 @@ written as `inverseImageStructureUnit`. -/
 def fSharpModulesHom : inverseImageStructureUnit g ⟶
     (SheafOfModules.restrictScalars g.fSharpInverseImage).obj
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :=
-  unitToRestrictScalarsUnit g.fSharpInverseImage
+  Stacks.SheafOfModules.ChangeOfRings.unitToRestrictScalarsUnit g.fSharpInverseImage
 
 omit [X.J.HasSheafCompose (forget AddCommGrpCat.{w})] [HasWeakSheafify X.J AddCommGrpCat.{w}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify Y.J AddCommGrpCat.{w'}]
@@ -169,7 +169,7 @@ omit [HasWeakSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCom
 /-- The underlying morphism of sheaves of sets of
 `Stacks.Sheaves.RingedToposModules.fSharpModulesHom` is `f♯`. -/
 theorem moduleSheafFunctor_map_fSharpModulesHom :
-    (Sheaf.moduleSheafFunctor
+    (CategoryTheory.Sheaf.moduleSheafFunctor
           (inverseImageRingSheaf g.toToposHom
             (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map (fSharpModulesHom g) =
       (sheafCompose X.J (forget RingCat.{w})).map g.fSharpInverseImage :=
@@ -231,7 +231,7 @@ omit [HasWeakSheafify Y.J AddCommGrpCat.{w'}] [Y.J.WEqualsLocallyBijective AddCo
 /-- **The adjunct of the unit comparison across the adjunction of Stacks 03D7 is the
 direct-image form `f♯ : O_D ⟶ f_*O_C` of the structure map**, on underlying sheaves of sets. -/
 theorem moduleSheafFunctor_map_homEquiv_pullbackModulesUnitComparison :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
         ((pullbackAdjPushforwardModules g).homEquiv
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
@@ -261,34 +261,34 @@ theorem moduleSheafFunctor_map_homEquiv_pullbackModulesUnitComparison :
             (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
         (homEquiv_pullbackModulesUnitComparison g))
   refine Eq.trans
-    (congrArg (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map h1) ?_
+    (congrArg (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map h1) ?_
   refine Eq.trans
-    (congrArg (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+    (congrArg (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
     (Adjunction.homEquiv_unit
       (inverseImageAdjDirectImageModules g.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       ((SheafOfModules.restrictScalars g.fSharpInverseImage).obj
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
       (fSharpModulesHom g))) ?_
-  refine Eq.trans ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map_comp
+  refine Eq.trans ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map_comp
     ((inverseImageAdjDirectImageModules g.toToposHom
         (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).unit.app
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
     ((directImageModules g.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
       (fSharpModulesHom g))) ?_
   refine Eq.trans (congrArg (fun m ↦ m ≫
-      (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
         ((directImageModules g.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
           (fSharpModulesHom g)))
     (moduleSheafFunctor_map_inverseImageAdjDirectImageModules_unit_app' g.toToposHom
       (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))) ?_
   refine Eq.trans (congrArg (fun m ↦ g.toToposHom.adj.unit.app
-      (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ≫ m)
+      (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ≫ m)
     (moduleSheafFunctor_map_directImageModules_map g.toToposHom
       (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) (fSharpModulesHom g))) ?_
   refine Eq.trans (congrArg (fun m ↦ g.toToposHom.adj.unit.app
-      (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ≫
+      (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ≫
         g.toToposHom.pushforward.map m)
     (moduleSheafFunctor_map_fSharpModulesHom g)) ?_
   refine Eq.trans (congrArg (fun m ↦ m ≫ g.toToposHom.pushforward.map
@@ -305,7 +305,7 @@ theorem homEquiv_pullbackModulesUnitComparison_val_app (W : Y.Cᵒᵖ)
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
           (pullbackModulesUnitComparison g)).val.app W r =
       g.fSharp.hom.app W r :=
-  congrArg (fun m ↦ (Sheaf.sectionsFunctor Y.J W).map m r)
+  congrArg (fun m ↦ (CategoryTheory.Sheaf.sectionsFunctor Y.J W).map m r)
     (moduleSheafFunctor_map_homEquiv_pullbackModulesUnitComparison g)
 
 /-- **The right-unitor coherence of Stacks 03EL for an arbitrary morphism of ringed topoi, at the
@@ -331,7 +331,7 @@ theorem pullbackTensorIso_hom_app_comp_rightUnitor_unitComparison
 
 section UnitComparisonEq
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasWeakSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -346,20 +346,20 @@ section of the terminal sheaf under `MorphismOfTopoi.pushforwardTerminalSection`
 `f♯(1) = 1`. -/
 theorem pushforward_unitTerminal_val_app_terminalSection (W : Y.Cᵒᵖ) :
     (g.toToposHom.pushforward.map
-          (unitTerminalHomEquiv (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+          (CategoryTheory.Sheaf.unitTerminalHomEquiv (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
             (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (𝟙 _))).hom.app W
         ((MorphismOfTopoi.pushforwardTerminalSection g.toToposHom).hom.app W
-          (terminalSheafSection Y.J W)) =
+          (CategoryTheory.Sheaf.terminalSheafSection Y.J W)) =
       g.fSharp.hom.app W (1 : (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj.obj W) := by
   have h : (MorphismOfTopoi.pushforwardTerminalSection g.toToposHom).hom.app W
-        (terminalSheafSection Y.J W) =
-      (default : (g.toToposHom.pushforward ⋙ Sheaf.sectionsFunctor Y.J W).obj
+        (CategoryTheory.Sheaf.terminalSheafSection Y.J W) =
+      (default : (g.toToposHom.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor Y.J W).obj
         (⊤_ (Sheaf X.J (Type u)))) :=
-    Subsingleton.elim (α := (g.toToposHom.pushforward ⋙ Sheaf.sectionsFunctor Y.J W).obj
+    Subsingleton.elim (α := (g.toToposHom.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor Y.J W).obj
       (⊤_ (Sheaf X.J (Type u)))) _ _
   rw [map_one]
-  exact congrArg ((g.toToposHom.pushforward ⋙ Sheaf.sectionsFunctor Y.J W).map
-      (unitTerminalHomEquiv (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+  exact congrArg ((g.toToposHom.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor Y.J W).map
+      (CategoryTheory.Sheaf.unitTerminalHomEquiv (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (𝟙 _))) h
 
 omit [HasWeakSheafify Y.J AddCommGrpCat.{u}]
@@ -393,7 +393,7 @@ namespace AlgebraicGeometry.RingedToposHom
 
 universe wb wb' vb ub vb' ub'
 
-variable {X : RingedSite.{ub, vb, wb}} {Y : RingedSite.{ub', vb', wb'}}
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{ub, vb, wb}} {Y : Stacks.AlgebraicGeometry.RingedSite.{ub', vb', wb'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{wb} RingCat.{wb})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{wb'} RingCat.{wb'})]
   [X.J.HasSheafCompose (forget RingCat.{wb})] [Y.J.HasSheafCompose (forget RingCat.{wb'})]
@@ -401,67 +401,67 @@ variable {X : RingedSite.{ub, vb, wb}} {Y : RingedSite.{ub', vb', wb'}}
   [Y.J.HasSheafCompose (forget AddCommGrpCat.{wb'})]
   [HasWeakSheafify X.J AddCommGrpCat.{wb}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{wb}]
   [HasWeakSheafify Y.J AddCommGrpCat.{wb'}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{wb'}]
-  (f : AlgebraicGeometry.RingedToposHom X Y)
+  (f : Stacks.AlgebraicGeometry.RingedToposHom X Y)
 
 omit [HasWeakSheafify Y.J AddCommGrpCat.{wb'}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{wb'}] in
 /-- **The two canonical comparisons `f^*𝒪_D ⟶ 𝒪_C` of a morphism of ringed topoi agree:**
 `AlgebraicGeometry.RingedToposHom.pullbackUnitStructureMap` is
 `Stacks.Sheaves.RingedToposModules.pullbackModulesUnitComparison` at `toModulesHom`. -/
-theorem pullbackUnitStructureMap_eq :
-    AlgebraicGeometry.RingedToposHom.pullbackUnitStructureMap f =
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.pullbackUnitStructureMap_eq :
+    Stacks.AlgebraicGeometry.RingedToposHom.pullbackUnitStructureMap f =
       Stacks.Sheaves.RingedToposModules.pullbackModulesUnitComparison f.toModulesHom := by
-  have h0 : (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f).homEquiv
+  have h0 : (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f).homEquiv
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-        (AlgebraicGeometry.RingedToposHom.pullbackUnitStructureMap f) =
+        (Stacks.AlgebraicGeometry.RingedToposHom.pullbackUnitStructureMap f) =
       (Stacks.Sheaves.RingedToposModules.pullbackAdjPushforwardModules f.toModulesHom).homEquiv
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-          (AlgebraicGeometry.RingedToposHom.pullbackUnitStructureMap f) ≫
+          (Stacks.AlgebraicGeometry.RingedToposHom.pullbackUnitStructureMap f) ≫
         f.toModulesPushforwardIso.hom.app
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :=
     Adjunction.homEquiv_ofNatIsoRight_apply
       (Stacks.Sheaves.RingedToposModules.pullbackAdjPushforwardModules f.toModulesHom)
       f.toModulesPushforwardIso
-      (AlgebraicGeometry.RingedToposHom.pullbackUnitStructureMap f)
+      (Stacks.AlgebraicGeometry.RingedToposHom.pullbackUnitStructureMap f)
   have h1 : (Stacks.Sheaves.RingedToposModules.pullbackAdjPushforwardModules
           f.toModulesHom).homEquiv
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-          (AlgebraicGeometry.RingedToposHom.pullbackUnitStructureMap f) ≫
+          (Stacks.AlgebraicGeometry.RingedToposHom.pullbackUnitStructureMap f) ≫
         f.toModulesPushforwardIso.hom.app
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) =
-      AlgebraicGeometry.RingedToposHom.unitStructureMap f :=
-    h0.symm.trans (AlgebraicGeometry.RingedToposHom.homEquiv_pullbackUnitStructureMap f)
+      Stacks.AlgebraicGeometry.RingedToposHom.unitStructureMap f :=
+    h0.symm.trans (Stacks.AlgebraicGeometry.RingedToposHom.homEquiv_pullbackUnitStructureMap f)
   refine ((Stacks.Sheaves.RingedToposModules.pullbackAdjPushforwardModules
     f.toModulesHom).homEquiv (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))).injective ?_
-  refine hom_ext_moduleSheafFunctor (Sheaf.hom_ext_sections fun W r ↦ ?_)
+  refine hom_ext_moduleSheafFunctor (Stacks.CategoryTheory.Sheaf.hom_ext_sections fun W r ↦ ?_)
   refine Eq.trans ?_ (homEquiv_pullbackModulesUnitComparison_val_app f.toModulesHom W r).symm
-  refine Eq.trans ?_ (AlgebraicGeometry.RingedToposHom.unitStructureMap_val_app f W r)
+  refine Eq.trans ?_ (Stacks.AlgebraicGeometry.RingedToposHom.unitStructureMap_val_app f W r)
   refine Eq.trans ?_ (val_app_congr h1 W r)
   refine Eq.trans ?_ (comp_val_app
     ((Stacks.Sheaves.RingedToposModules.pullbackAdjPushforwardModules f.toModulesHom).homEquiv
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-      (AlgebraicGeometry.RingedToposHom.pullbackUnitStructureMap f))
+      (Stacks.AlgebraicGeometry.RingedToposHom.pullbackUnitStructureMap f))
     (f.toModulesPushforwardIso.hom.app
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) W r).symm
-  exact (AlgebraicGeometry.RingedToposHom.toModulesPushforwardIso_hom_app_val_app f
+  exact (Stacks.AlgebraicGeometry.RingedToposHom.toModulesPushforwardIso_hom_app_val_app f
     (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) W _).symm
 
 omit [HasWeakSheafify Y.J AddCommGrpCat.{wb'}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{wb'}] in
 /-- **The two-field comparison `f^*𝒪_D ⟶ 𝒪_C` on local sections**: it carries the image of a
 local section `s` of `f⁻¹𝒪_D` under the unit of extension of scalars of Stacks 03CZ to `f♯(s)`. -/
-theorem pullbackUnitStructureMap_val_app_extendUnit (V : X.Cᵒᵖ)
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.pullbackUnitStructureMap_val_app_extendUnit (V : X.Cᵒᵖ)
     (s : (inverseImageStructureUnit f.toModulesHom).val.obj V) :
-    (AlgebraicGeometry.RingedToposHom.pullbackUnitStructureMap f).val.app V
+    (Stacks.AlgebraicGeometry.RingedToposHom.pullbackUnitStructureMap f).val.app V
         (((extendRestrictScalarsFSharpAdjunction f.toModulesHom).unit.app
           (inverseImageStructureUnit f.toModulesHom)).val.app V s) =
       f.fSharpInverseImageRing.hom.app V s :=
-  (val_app_congr (pullbackUnitStructureMap_eq f) V _).trans
+  (val_app_congr (Stacks.AlgebraicGeometry.RingedToposHom.pullbackUnitStructureMap_eq f) V _).trans
     (pullbackModulesUnitComparison_val_app_extendUnit f.toModulesHom V s)
 
 end AlgebraicGeometry.RingedToposHom
@@ -480,12 +480,12 @@ section SiteMorphism
 
 universe u
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
 
 /- Since Mathlib v4.35.0 instance search reaches weak sheafification through the section
 variables `HasSheafify _ AddCommGrpCat` (via `instHasWeakSheafifyOfHasSheafify`), which would make
@@ -494,19 +494,19 @@ found instead, as before the bump. -/
 attribute [-instance] instHasWeakSheafifyOfHasSheafify
 
 /-- The right unitor `sheafTensorUnitNatIso` is `tensorSheafUnitRightIso`. -/
-private lemma sheafTensorUnitNatIso_hom_app_eq (R : RingedSite.{u, u, u})
+private lemma sheafTensorUnitNatIso_hom_app_eq (R : AlgebraicGeometry.RingedSite.{u, u, u})
     (A : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf R.O)) :
     (Stacks.SheafOfModules.sheafTensorUnitNatIso R.O).hom.app A =
       (Stacks.SheafOfModules.tensorSheafUnitRightIso R.O.obj
         (Stacks.SheafOfModules.Tensor.ringSheaf R.O).property A).hom := by
-  rw [← _root_.SheafOfModules.rightUnitor_sheafTensor_eq R.O A]
+  rw [← Stacks.SheafOfModules.rightUnitor_sheafTensor_eq R.O A]
   rfl
 
 omit [HasSheafify X.J AddCommGrpCat.{u}] [HasSheafify Y.J AddCommGrpCat.{u}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- **The unit comparison of Stacks 03CZ is the comparison of Stacks 03LU**, for a morphism of
 ringed topoi presented by a morphism of sites. -/
-theorem pullbackModulesUnitComparison_eq (hmos : f.u.IsMorphismOfSites Y.J X.J) :
+theorem pullbackModulesUnitComparison_eq (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J)) :
     pullbackModulesUnitComparison (modulesHomOfSiteHom f hmos) =
       (pullbackModulesObjUnitIso (modulesHomOfSiteHom f hmos)).inv :=
   pullbackModulesUnitComparison_eq_inv (modulesHomOfSiteHom f hmos)
@@ -514,7 +514,7 @@ theorem pullbackModulesUnitComparison_eq (hmos : f.u.IsMorphismOfSites Y.J X.J) 
 omit [HasSheafify X.J AddCommGrpCat.{u}] [HasSheafify Y.J AddCommGrpCat.{u}] in
 /-- **The four-field right-unitor coherence of Stacks 03EL at the comparison of Stacks 03LU**,
 with `Stacks.SheafOfModules.sheafTensorUnitNatIso` as the right unitor. -/
-theorem fourFieldRightUnitorCoherence (hmos : f.u.IsMorphismOfSites Y.J X.J)
+theorem fourFieldRightUnitorCoherence (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (A : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) :
     (Stacks.SheafOfModules.pullbackTensorIso (modulesHomOfSiteHom f hmos)).hom.app
           (A, SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ≫

@@ -91,13 +91,15 @@ that the locally small model arriving with the imports does not compete.
 * [Stacks Project, Tag 08KS](https://stacks.math.columbia.edu/tag/08KS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 -- The priority selects the standard model of the derived categories, the one the diagonal
 -- kernel is read at, over the locally small model arriving with the imports.
@@ -116,10 +118,10 @@ with the single-degree functors, which is `CategoryTheory.Functor.mapDerivedCate
 
 This is the identification the source performs silently when it writes `Δ_*𝒪_X = RΔ_*𝒪_X` in
 Example 0FYV and in Section 0G0F. -/
-def derivedPushforwardSingleIso {Z W : Scheme.{u}} (i : Z ⟶ W) [IsClosedImmersion i]
+def derivedPushforwardSingleIso {Z W : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ W) [AlgebraicGeometry.IsClosedImmersion i]
     (M : Z.Modules) :
     (derivedPushforwardModules i).obj ((DerivedCategory.singleFunctor Z.Modules 0).obj M) ≅
-      (DerivedCategory.singleFunctor W.Modules 0).obj ((Scheme.Modules.pushforward i).obj M) :=
+      (DerivedCategory.singleFunctor W.Modules 0).obj ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj M) :=
   ((Stacks.ClosedImmersion.mapDerivedCategoryIsoTotalRightDerived
       (RingedSpaceModuleAdjunction.modulePushforward i.toLRSHom.toShHom)).app _).symm ≪≫
     (Functor.mapDerivedCategorySingleFunctor
@@ -127,7 +129,7 @@ def derivedPushforwardSingleIso {Z W : Scheme.{u}} (i : Z ⟶ W) [IsClosedImmers
 
 /-! ### The diagonal of a smooth morphism is perfect -/
 
-variable {S X : Scheme.{u}} (f : X ⟶ S)
+variable {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- **The diagonal of a smooth separated morphism is a perfect morphism.** This is the input
 Section 0G0F cites for clause (4), namely [Stacks, Tag 067U] followed by [Stacks, Tag 068C].
@@ -139,10 +141,10 @@ smooth `f`, and `Δ ≫ (pr_1 ≫ f) = f` is smooth by hypothesis. So `Δ` is a 
 
 No `@[stacks]` attribute: this is an application of those two tags at one morphism, not a
 clause of either statement. -/
-instance perfect_diagonal [IsSeparated f] [Smooth f] : Perfect (Limits.pullback.diagonal f) := by
+instance perfect_diagonal [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.Smooth f] : Perfect (Limits.pullback.diagonal f) := by
   have hcomp : Limits.pullback.diagonal f ≫ (Limits.pullback.fst f f ≫ f) = f := by
     rw [← Category.assoc, Limits.pullback.diagonal_fst, Category.id_comp]
-  have : Smooth (Limits.pullback.diagonal f ≫ (Limits.pullback.fst f f ≫ f)) := by
+  have : AlgebraicGeometry.Smooth (Limits.pullback.diagonal f ≫ (Limits.pullback.fst f f ≫ f)) := by
     rw [hcomp]; infer_instance
   exact perfect_of_isRegularImmersion _
     (Stacks.AlgebraicGeometry.isRegularImmersion_of_smooth_of_smooth
@@ -167,11 +169,11 @@ No `@[stacks 0G0F]` attribute: Tag 0G0F is the existence of the category, and th
 four clauses of its construction — see the implementation notes of this file for the three that
 are missing. -/
 @[sga "6 III 1.1.2" "special case"]
-theorem isPerfect_diagonalKernel_ringedSpace [IsSeparated f] [Smooth f] :
+theorem isPerfect_diagonalKernel_ringedSpace [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.Smooth f] :
     RingedSpace.IsPerfect (X := (Limits.pullback f f).toRingedSpace) (diagonalKernel f) := by
   have h : RingedSpace.IsPerfect (X := (Limits.pullback f f).toRingedSpace)
       ((DerivedCategory.singleFunctor (Limits.pullback f f).Modules 0).obj
-        ((Scheme.Modules.pushforward (Limits.pullback.diagonal f)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pushforward (Limits.pullback.diagonal f)).obj
           (SheafOfModules.unit X.ringCatSheaf))) :=
     isPerfect_pushforward_structureSheaf (Limits.pullback.diagonal f)
   exact h.of_iso
@@ -181,3 +183,4 @@ theorem isPerfect_diagonalKernel_ringedSpace [IsSeparated f] [Smooth f] :
 end AlgebraicGeometry
 
 end
+end Stacks

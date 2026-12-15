@@ -36,15 +36,17 @@ equality.
 * [Stacks Project, Tag 06WI](https://stacks.math.columbia.edu/tag/06WI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
 
 /-- Passing from the big fppf site of the scheme of `T` to the localization at `T` is continuous,
 with the source site written as the big fppf category over that scheme. -/
@@ -165,3 +167,4 @@ public theorem associatedModuleObjRestrictIso_eq :
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

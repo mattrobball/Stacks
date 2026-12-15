@@ -59,17 +59,19 @@ are discharged.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
   wEqualsLocallyBijective_fppfAssociatedTopology_succ
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- **`QCoh(𝒪_𝒳)` at module universe `u + 1`**: the quasi-coherent modules (**Stacks 06WG**) on
 the fppf site of `𝒳`, as an object property of `Mod(𝒪_𝒳)`. -/
@@ -112,16 +114,16 @@ formula of **Stacks 07B1** (2)(c). -/
 abbrev coherator :
     (sheafFlatBaseChangeModulesSucc B E h S hS 𝒳).FullSubcategory ⥤
       (quasicoherentModulesSucc B S hS 𝒳).FullSubcategory :=
-  ObjectProperty.coreflectorOfLeftAdjoint G (moduleInverseImage B S hS 𝒳) _ _ hA
+  CategoryTheory.ObjectProperty.coreflectorOfLeftAdjoint G (moduleInverseImage B S hS 𝒳) _ _ hA
 
 /-- **Stacks 0778, the adjunction**: the coherator is right adjoint to the inclusion
 `QCoh(𝒪_𝒳) ⊆ LQCoh^fbc(𝒪_𝒳)`; its counit `Q 𝓕 ⟶ 𝓕` is the counit `g_! g^* 𝓕 ⟶ 𝓕`. -/
 abbrev coheratorAdjunction : ObjectProperty.ιOfLE hQL ⊣ coherator hA :=
-  ObjectProperty.coreflectorOfLeftAdjointAdjunction adj hQL hA hB
+  CategoryTheory.ObjectProperty.coreflectorOfLeftAdjointAdjunction adj hQL hA hB
 
 /-- **Stacks 0778, `Q ∘ i = id`.** -/
 abbrev coheratorCompIso : ObjectProperty.ιOfLE hQL ⋙ coherator hA ≅ 𝟭 _ :=
-  ObjectProperty.coreflectorOfLeftAdjointCompIso adj hQL hA hB
+  CategoryTheory.ObjectProperty.coreflectorOfLeftAdjointCompIso adj hQL hA hB
 
 include adj in
 /-- **Stacks 0779 (1)**: an object of `LQCoh^fbc(𝒪_𝒳)` is in the kernel of the coherator if and
@@ -131,7 +133,7 @@ theorem isZero_coherator_obj_iff_isParasitic
     IsZero ((coherator hA).obj F) ↔ IsParasitic.{u, w, u + 1} B S hS 𝒳 .fppf F.obj.val := by
   have : G.IsLeftAdjoint := adj.isLeftAdjoint
   have : (moduleInverseImage B S hS 𝒳).IsRightAdjoint := adj.isRightAdjoint
-  rw [ObjectProperty.isZero_coreflectorOfLeftAdjoint_obj_iff adj,
+  rw [CategoryTheory.ObjectProperty.isZero_coreflectorOfLeftAdjoint_obj_iff adj,
     isParasitic_iff_isZero_moduleInverseImage]
 
 /-- `g^*` inverts the adjunction map `Q 𝓕 ⟶ 𝓕`. -/
@@ -139,8 +141,8 @@ private theorem isIso_moduleInverseImage_map_coheratorCounit
     (F : (sheafFlatBaseChangeModulesSucc B E h S hS 𝒳).FullSubcategory) :
     IsIso ((moduleInverseImage B S hS 𝒳).map
       (((coheratorAdjunction adj hQL hA hB).counit.app F).hom)) := by
-  rw [ObjectProperty.coreflectorOfLeftAdjointAdjunction_counit_app_hom]
-  exact ObjectProperty.isIso_map_counit_of_isIso_unit adj F.obj
+  rw [CategoryTheory.ObjectProperty.coreflectorOfLeftAdjointAdjunction_counit_app_hom]
+  exact CategoryTheory.ObjectProperty.isIso_map_counit_of_isIso_unit adj F.obj
 
 include adj hB in
 /-- **Stacks 0779 (2), the kernel**: the kernel of the adjunction map `Q 𝓕 ⟶ 𝓕`, computed in
@@ -170,7 +172,7 @@ theorem isParasitic_of_isColimit_cokernelCofork_coheratorCounit
   exact CokernelCofork.IsColimit.isZero_of_epi
     (CokernelCofork.mapIsColimit c hc (moduleInverseImage B S hS 𝒳))
 
-variable [(sheafFlatBaseChangeModulesSucc B E h S hS 𝒳).IsWeakSerreClass]
+variable [(CategoryTheory.ObjectProperty.IsWeakSerreClass (sheafFlatBaseChangeModulesSucc B E h S hS 𝒳))]
 
 include adj hQL hB in
 /-- **`QCoh(𝒪_𝒳)` is abelian** (the abelian structure of Remark 0GQL): the coherator is a right
@@ -180,27 +182,27 @@ def abelianQuasicoherentModulesSucc :
     Abelian (quasicoherentModulesSucc B S hS 𝒳).FullSubcategory :=
   haveI : G.IsLeftAdjoint := adj.isLeftAdjoint
   haveI : (moduleInverseImage B S hS 𝒳).IsRightAdjoint := adj.isRightAdjoint
-  ObjectProperty.abelianOfCoreflectorOfLeftAdjoint adj hQL hA hB
+  CategoryTheory.ObjectProperty.abelianOfCoreflectorOfLeftAdjoint adj hQL hA hB
 
 include adj in
 omit [IsIso adj.unit] in
 /-- **Stacks 0779 (3), right exactness of the coherator.** -/
 theorem preservesFiniteColimits_coherator : PreservesFiniteColimits (coherator hA) :=
-  ObjectProperty.preservesFiniteColimits_coreflectorOfLeftAdjoint adj hA
+  CategoryTheory.ObjectProperty.preservesFiniteColimits_coreflectorOfLeftAdjoint adj hA
 
 include adj hQL hB in
-omit [(sheafFlatBaseChangeModulesSucc B E h S hS 𝒳).IsWeakSerreClass] in
+omit [(CategoryTheory.ObjectProperty.IsWeakSerreClass (sheafFlatBaseChangeModulesSucc B E h S hS 𝒳))] in
 /-- **Stacks 0779 (3), left exactness of the coherator**, a right adjoint. -/
 theorem preservesFiniteLimits_coherator : PreservesFiniteLimits (coherator hA) :=
-  ObjectProperty.preservesFiniteLimits_coreflectorOfLeftAdjoint adj hQL hA hB
+  CategoryTheory.ObjectProperty.preservesFiniteLimits_coreflectorOfLeftAdjoint adj hQL hA hB
 
 include adj in
-omit [IsIso adj.unit] [(sheafFlatBaseChangeModulesSucc B E h S hS 𝒳).IsWeakSerreClass] in
+omit [IsIso adj.unit] [(CategoryTheory.ObjectProperty.IsWeakSerreClass (sheafFlatBaseChangeModulesSucc B E h S hS 𝒳))] in
 /-- The coherator preserves zero morphisms. -/
 theorem preservesZeroMorphisms_coherator : (coherator hA).PreservesZeroMorphisms :=
   have : G.IsLeftAdjoint := adj.isLeftAdjoint
   have : (moduleInverseImage B S hS 𝒳).IsRightAdjoint := adj.isRightAdjoint
-  ObjectProperty.preservesZeroMorphisms_coreflectorOfLeftAdjoint (G := G)
+  CategoryTheory.ObjectProperty.preservesZeroMorphisms_coreflectorOfLeftAdjoint (G := G)
     (R := moduleInverseImage B S hS 𝒳) hA
 
 variable [HasDerivedCategory.{u + 2} (SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳))]
@@ -226,7 +228,7 @@ abbrev parasiticSheafFlatBaseChangeModulesSucc :
   parasiticModulesSucc B S hS 𝒳 ⊓ sheafFlatBaseChangeModulesSucc B E h S hS 𝒳
 
 include adj in
-omit [(sheafFlatBaseChangeModulesSucc B E h S hS 𝒳).IsWeakSerreClass]
+omit [(CategoryTheory.ObjectProperty.IsWeakSerreClass (sheafFlatBaseChangeModulesSucc B E h S hS 𝒳))]
   [HasDerivedCategory.{u + 2} (SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳))] in
 /-- The coherator kills `Parasitic(𝒪_𝒳) ∩ LQCoh^fbc(𝒪_𝒳)`. -/
 theorem isZero_coherator_obj_of_parasitic
@@ -264,3 +266,4 @@ def quasicoherentCohomologyFac (n : ℤ) :
     (isZero_coherator_obj_of_parasitic adj hA) n
 
 end AlgebraicGeometry.Stack.FlatFppf
+end Stacks

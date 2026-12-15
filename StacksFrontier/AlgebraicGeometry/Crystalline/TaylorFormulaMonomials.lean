@@ -102,6 +102,7 @@ its docstring and is in each case either the source's own or a property of the m
 * [Stacks Project, Tag 07HM](https://stacks.math.columbia.edu/tag/07HM)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -111,7 +112,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 open Finset.HasAntidiagonal
 
@@ -163,7 +164,7 @@ theorem map_taylorMonomial_eq_sum
   rw [map_taylorMonomial f hx K]
   have hfun : (fun i ↦ f (x i)) = fun i ↦ (f (x i) - g (x i)) + g (x i) :=
     funext fun i ↦ (sub_add_cancel _ _).symm
-  rw [hfun, taylorMonomial, B.dividedPowers.prod_dpow_add_support hxi hgm K]
+  rw [hfun, taylorMonomial, (DividedPowers.prod_dpow_add_support B.dividedPowers hxi hgm K)]
   exact Finset.sum_congr rfl fun P _ ↦ by
     rw [map_taylorMonomial g hx P.2, taylorMonomial, taylorMonomial]
 
@@ -171,7 +172,7 @@ end Monomial
 
 section Polynomial
 
-open DividedPowers
+open _root_.DividedPowers
 
 /-- **The divided power monomial of the variables is the divided power polynomial monomial.**
 The divided powers induced on the divided power polynomial algebra send a variable to its divided
@@ -179,22 +180,22 @@ power monomial (`DividedPowers.setIndexedDividedPowerPolynomialDividedPowers_dpo
 the product `Crystalline.taylorMonomial` takes over the support of `K` is
 `DividedPowers.dividedPowerPolynomialMonomial`. -/
 theorem taylorMonomial_variable (A : DividedPowerRing.{u}) {W : Type u} (K : W →₀ ℕ) :
-    taylorMonomial (setIndexedDividedPowerPolynomialDividedPowerRing A W)
-        (fun i ↦ dividedPowerPolynomialVariable A i) K =
-      dividedPowerPolynomialMonomial A K := by
+    taylorMonomial (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing A W)
+        (fun i ↦ DividedPowers.dividedPowerPolynomialVariable A i) K =
+      DividedPowers.dividedPowerPolynomialMonomial A K := by
   change ∏ i ∈ K.support, _ = _
-  rw [dividedPowerPolynomialMonomial, Finsupp.prod]
+  rw [DividedPowers.dividedPowerPolynomialMonomial, Finsupp.prod]
   refine Finset.prod_congr rfl fun i _ ↦ ?_
-  simpa [setIndexedDividedPowerPolynomialDividedPowerRing,
-    dividedPowerPolynomialVariableMonomial] using
-    setIndexedDividedPowerPolynomialDividedPowers_dpow_variable A i (K i)
+  simpa [DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing,
+    DividedPowers.dividedPowerPolynomialVariableMonomial] using
+    DividedPowers.setIndexedDividedPowerPolynomialDividedPowers_dpow_variable A i (K i)
 
 /-- A variable lies in the divided power ideal of the divided power polynomial ring, which is what
 `Crystalline.map_taylorMonomial_eq_sum` requires of the coordinate family. -/
 theorem variable_mem_ideal (A : DividedPowerRing.{u}) {W : Type u} (i : W) :
-    dividedPowerPolynomialVariable A i ∈
-      (setIndexedDividedPowerPolynomialDividedPowerRing A W).ideal :=
-  variable_mem_polynomialIdeal A i
+    DividedPowers.dividedPowerPolynomialVariable A i ∈
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing A W).ideal :=
+  DividedPowers.variable_mem_polynomialIdeal A i
 
 /-- **The first-order divided power partial derivative `∂_i` of the divided power polynomial
 algebra**, with the divided power *ring*'s own carrier for its domain and codomain.  This is
@@ -202,18 +203,18 @@ algebra**, with the divided power *ring*'s own carrier for its domain and codoma
 repackaging is what lets it be the `delta` of `Crystalline.IsThetaMonomialFamily`, whose operators
 act on the carrier. -/
 noncomputable def polynomialDelta (A : DividedPowerRing.{u}) (W : Type u) [DecidableEq W] (i : W)
-    (y : (setIndexedDividedPowerPolynomialDividedPowerRing A W : Type u)) :
-    (setIndexedDividedPowerPolynomialDividedPowerRing A W : Type u) :=
-  dividedPowerPolynomialPartial (A : Type u) W (Finsupp.single i 1) y
+    (y : (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing A W : Type u)) :
+    (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing A W : Type u) :=
+  DividedPowers.dividedPowerPolynomialPartial (A : Type u) W (Finsupp.single i 1) y
 
 /-- **The iterated divided power partial derivative `∂_J` of the divided power polynomial
 algebra**, with the divided power ring's own carrier for its domain and codomain; the `deltaPow`
 of `Crystalline.IsThetaMonomialFamily`.  On the divided power monomials it is
 `∂_J(x^{[K]}) = x^{[K - J]}` for `J ≤ K` and `0` otherwise. -/
 noncomputable def polynomialDeltaPow (A : DividedPowerRing.{u}) (W : Type u) [DecidableEq W]
-    (J : W →₀ ℕ) (y : (setIndexedDividedPowerPolynomialDividedPowerRing A W : Type u)) :
-    (setIndexedDividedPowerPolynomialDividedPowerRing A W : Type u) :=
-  dividedPowerPolynomialPartial (A : Type u) W J y
+    (J : W →₀ ℕ) (y : (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing A W : Type u)) :
+    (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing A W : Type u) :=
+  DividedPowers.dividedPowerPolynomialPartial (A : Type u) W J y
 
 variable {A : DividedPowerRing.{u}} {W : Type u} [DecidableEq W] {B : DividedPowerRing.{u}}
 
@@ -241,20 +242,20 @@ annihilates `x^{[K]}` when `J ≰ K`.  The freedom in `t` is what makes the form
 monomials of a general element. -/
 theorem map_monomial_eq_sum_partial
     (f g : DividedPowers.DPMorphism
-      (setIndexedDividedPowerPolynomialDividedPowerRing A W).dividedPowers B.dividedPowers)
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing A W).dividedPowers B.dividedPowers)
     (K : W →₀ ℕ) (t : Finset (W →₀ ℕ)) (ht : ∀ J ≤ K, J ∈ t) :
-    f (dividedPowerPolynomialMonomial A K) =
-      ∑ J ∈ t, g (dividedPowerPolynomialPartial A W J (dividedPowerPolynomialMonomial A K)) *
-        taylorMonomial B (fun i ↦ f (dividedPowerPolynomialVariable A i) -
-          g (dividedPowerPolynomialVariable A i)) J := by
+    f (DividedPowers.dividedPowerPolynomialMonomial A K) =
+      ∑ J ∈ t, g (DividedPowers.dividedPowerPolynomialPartial A W J (DividedPowers.dividedPowerPolynomialMonomial A K)) *
+        taylorMonomial B (fun i ↦ f (DividedPowers.dividedPowerPolynomialVariable A i) -
+          g (DividedPowers.dividedPowerPolynomialVariable A i)) J := by
   classical
-  set xi : W → (B : Type u) := fun i ↦ f (dividedPowerPolynomialVariable A i) -
-    g (dividedPowerPolynomialVariable A i)
+  set xi : W → (B : Type u) := fun i ↦ f (DividedPowers.dividedPowerPolynomialVariable A i) -
+    g (DividedPowers.dividedPowerPolynomialVariable A i)
   set H : (W →₀ ℕ) → (B : Type u) := fun J ↦
-    g (dividedPowerPolynomialPartial A W J (dividedPowerPolynomialMonomial A K)) *
+    g (DividedPowers.dividedPowerPolynomialPartial A W J (DividedPowers.dividedPowerPolynomialMonomial A K)) *
       taylorMonomial B xi J with hH
-  have hx : ∀ i : W, dividedPowerPolynomialVariable A i ∈
-      (setIndexedDividedPowerPolynomialDividedPowerRing A W).ideal := variable_mem_ideal A
+  have hx : ∀ i : W, DividedPowers.dividedPowerPolynomialVariable A i ∈
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing A W).ideal := variable_mem_ideal A
   have hstep := map_taylorMonomial_eq_sum f g hx K
   rw [taylorMonomial_variable A K] at hstep
   have hinj : ∀ P ∈ antidiagonal K, ∀ P' ∈ antidiagonal K,
@@ -267,25 +268,25 @@ theorem map_monomial_eq_sum_partial
     rw [h1, hfst, h2]
   have hcongr : ∀ P ∈ antidiagonal K,
       taylorMonomial B xi P.1 *
-          g (taylorMonomial (setIndexedDividedPowerPolynomialDividedPowerRing A W)
-            (fun i ↦ dividedPowerPolynomialVariable A i) P.2) = H P.1 := by
+          g (taylorMonomial (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing A W)
+            (fun i ↦ DividedPowers.dividedPowerPolynomialVariable A i) P.2) = H P.1 := by
     intro P hP
     have hsum : P.1 + P.2 = K := mem_antidiagonal.mp hP
     have hle : P.1 ≤ K := le_of_le_of_eq le_self_add hsum
     have h2 : P.2 = K - P.1 := by rw [← hsum, add_tsub_cancel_left]
     rw [hH, taylorMonomial_variable A P.2, h2,
-      ← dividedPowerPolynomialPartial_monomial_of_le A W hle, mul_comm]
+      ← DividedPowers.dividedPowerPolynomialPartial_monomial_of_le A W hle, mul_comm]
   have himg : ∑ J ∈ (antidiagonal K).image Prod.fst, H J = ∑ P ∈ antidiagonal K, H P.1 :=
     Finset.sum_image hinj
   have hext : ∑ J ∈ (antidiagonal K).image Prod.fst, H J = ∑ J ∈ t, H J := by
     refine Finset.sum_subset (fun J hJ ↦ ht J (mem_image_fst_antidiagonal_iff.mp hJ))
       fun J _ hJ ↦ ?_
-    have hzero : @Eq (setIndexedDividedPowerPolynomialDividedPowerRing A W : Type u)
-        (dividedPowerPolynomialPartial A W J (dividedPowerPolynomialMonomial A K)) 0 :=
-      dividedPowerPolynomialPartial_monomial_of_not_le A W
+    have hzero : @Eq (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing A W : Type u)
+        (DividedPowers.dividedPowerPolynomialPartial A W J (DividedPowers.dividedPowerPolynomialMonomial A K)) 0 :=
+      DividedPowers.dividedPowerPolynomialPartial_monomial_of_not_le A W
         (fun h ↦ hJ (mem_image_fst_antidiagonal_iff.mpr h))
     simp only [hH]
-    rw [hzero, show g (0 : (setIndexedDividedPowerPolynomialDividedPowerRing A W : Type u)) = 0
+    rw [hzero, show g (0 : (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing A W : Type u)) = 0
       from map_zero g.toRingHom, zero_mul]
   rw [hstep, Finset.sum_congr rfl hcongr, ← himg, hext]
 
@@ -309,91 +310,91 @@ base.  It is not a convenience: the two sides of the formula differ by exactly
 `∑_K (f - g)(c_K) f(x^{[K]})` without it. -/
 theorem taylorFormula_polynomial
     (f g : DividedPowers.DPMorphism
-      (setIndexedDividedPowerPolynomialDividedPowerRing A W).dividedPowers B.dividedPowers)
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing A W).dividedPowers B.dividedPowers)
     (hfg : ∀ c : (A : Type u),
-      f (algebraMap (A : Type u) (setIndexedDividedPowerPolynomialAlgebra A W) c) =
-        g (algebraMap (A : Type u) (setIndexedDividedPowerPolynomialAlgebra A W) c))
-    (a : setIndexedDividedPowerPolynomialAlgebra A W) :
+      f (algebraMap (A : Type u) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W) c) =
+        g (algebraMap (A : Type u) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W) c))
+    (a : DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W) :
     ∃ t : Finset (W →₀ ℕ),
-      (f a = ∑ J ∈ t, g (dividedPowerPolynomialPartial A W J a) *
-          taylorMonomial B (fun i ↦ f (dividedPowerPolynomialVariable A i) -
-            g (dividedPowerPolynomialVariable A i)) J) ∧
-        ∀ J ∉ t, g (dividedPowerPolynomialPartial A W J a) *
-          taylorMonomial B (fun i ↦ f (dividedPowerPolynomialVariable A i) -
-            g (dividedPowerPolynomialVariable A i)) J = 0 := by
+      (f a = ∑ J ∈ t, g (DividedPowers.dividedPowerPolynomialPartial A W J a) *
+          taylorMonomial B (fun i ↦ f (DividedPowers.dividedPowerPolynomialVariable A i) -
+            g (DividedPowers.dividedPowerPolynomialVariable A i)) J) ∧
+        ∀ J ∉ t, g (DividedPowers.dividedPowerPolynomialPartial A W J a) *
+          taylorMonomial B (fun i ↦ f (DividedPowers.dividedPowerPolynomialVariable A i) -
+            g (DividedPowers.dividedPowerPolynomialVariable A i)) J = 0 := by
   classical
-  set bs := dividedPowerPolynomialMonomialBasis (A : Type u) W with hbs
+  set bs := DividedPowers.dividedPowerPolynomialMonomialBasis (A : Type u) W with hbs
   set s := (bs.repr a).support
   set t := s.biUnion fun K ↦ (antidiagonal K).image Prod.fst
-  set xi : W → (B : Type u) := fun i ↦ f (dividedPowerPolynomialVariable A i) -
-    g (dividedPowerPolynomialVariable A i)
+  set xi : W → (B : Type u) := fun i ↦ f (DividedPowers.dividedPowerPolynomialVariable A i) -
+    g (DividedPowers.dividedPowerPolynomialVariable A i)
   have hmem : ∀ K ∈ s, ∀ J ≤ K, J ∈ t := fun K hK J hJ ↦
     Finset.mem_biUnion.mpr ⟨K, hK, mem_image_fst_antidiagonal_iff.mpr hJ⟩
-  have hbsapply : ∀ K : W →₀ ℕ, bs K = dividedPowerPolynomialMonomial (A : Type u) K := fun K ↦ by
+  have hbsapply : ∀ K : W →₀ ℕ, bs K = DividedPowers.dividedPowerPolynomialMonomial (A : Type u) K := fun K ↦ by
     rw [hbs]
-    exact dividedPowerPolynomialMonomialBasis_apply _ K
-  have hrepr : ∑ K ∈ s, bs.repr a K • dividedPowerPolynomialMonomial (A : Type u) K = a := by
+    exact DividedPowers.dividedPowerPolynomialMonomialBasis_apply _ K
+  have hrepr : ∑ K ∈ s, bs.repr a K • DividedPowers.dividedPowerPolynomialMonomial (A : Type u) K = a := by
     conv_rhs => rw [← bs.linearCombination_repr a]
     rw [Finsupp.linearCombination_apply, Finsupp.sum]
     exact Finset.sum_congr rfl fun K _ ↦ by rw [hbsapply]
   have hsmul : ∀ (h : DividedPowers.DPMorphism
-        (setIndexedDividedPowerPolynomialDividedPowerRing A W).dividedPowers B.dividedPowers)
-      (c : (A : Type u)) (y : setIndexedDividedPowerPolynomialAlgebra A W),
+        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing A W).dividedPowers B.dividedPowers)
+      (c : (A : Type u)) (y : DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W),
       h (c • y) =
-        h (algebraMap (A : Type u) (setIndexedDividedPowerPolynomialAlgebra A W) c) * h y := by
+        h (algebraMap (A : Type u) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W) c) * h y := by
     intro h c y
     rw [Algebra.smul_def]
     exact map_mul h.toRingHom _ _
-  have hpartial : ∀ J : W →₀ ℕ, dividedPowerPolynomialPartial A W J a =
-      ∑ K ∈ s, bs.repr a K • dividedPowerPolynomialPartial A W J
-        (dividedPowerPolynomialMonomial (A : Type u) K) := by
+  have hpartial : ∀ J : W →₀ ℕ, DividedPowers.dividedPowerPolynomialPartial A W J a =
+      ∑ K ∈ s, bs.repr a K • DividedPowers.dividedPowerPolynomialPartial A W J
+        (DividedPowers.dividedPowerPolynomialMonomial (A : Type u) K) := by
     intro J
     conv_lhs => rw [← hrepr]
     rw [map_sum]
     exact Finset.sum_congr rfl fun K _ ↦ map_smul _ _ _
   have hkey : ∀ J : W →₀ ℕ,
-      ∑ K ∈ s, g (algebraMap (A : Type u) (setIndexedDividedPowerPolynomialAlgebra A W)
+      ∑ K ∈ s, g (algebraMap (A : Type u) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W)
             (bs.repr a K)) *
-          g (dividedPowerPolynomialPartial A W J
-            (dividedPowerPolynomialMonomial (A : Type u) K)) =
-        g (dividedPowerPolynomialPartial A W J a) := by
+          g (DividedPowers.dividedPowerPolynomialPartial A W J
+            (DividedPowers.dividedPowerPolynomialMonomial (A : Type u) K)) =
+        g (DividedPowers.dividedPowerPolynomialPartial A W J a) := by
     intro J
     refine Eq.trans ?_ (congrArg (fun y ↦ g y) (hpartial J)).symm
     refine Eq.trans ?_ (map_sum g.toRingHom
-      (fun K ↦ bs.repr a K • dividedPowerPolynomialPartial A W J
-        (dividedPowerPolynomialMonomial (A : Type u) K)) s).symm
+      (fun K ↦ bs.repr a K • DividedPowers.dividedPowerPolynomialPartial A W J
+        (DividedPowers.dividedPowerPolynomialMonomial (A : Type u) K)) s).symm
     exact Finset.sum_congr rfl fun K _ ↦ (hsmul g _ _).symm
   refine ⟨t, ?_, fun J hJ ↦ ?_⟩
-  · have hfa : f a = ∑ K ∈ s, f (bs.repr a K • dividedPowerPolynomialMonomial (A : Type u) K) := by
+  · have hfa : f a = ∑ K ∈ s, f (bs.repr a K • DividedPowers.dividedPowerPolynomialMonomial (A : Type u) K) := by
       conv_lhs => rw [← hrepr]
       exact map_sum f.toRingHom _ _
     rw [hfa]
-    calc ∑ K ∈ s, f (bs.repr a K • dividedPowerPolynomialMonomial (A : Type u) K)
+    calc ∑ K ∈ s, f (bs.repr a K • DividedPowers.dividedPowerPolynomialMonomial (A : Type u) K)
         = ∑ K ∈ s, ∑ J ∈ t,
-            g (algebraMap (A : Type u) (setIndexedDividedPowerPolynomialAlgebra A W)
+            g (algebraMap (A : Type u) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W)
                 (bs.repr a K)) *
-              (g (dividedPowerPolynomialPartial A W J
-                (dividedPowerPolynomialMonomial (A : Type u) K)) * taylorMonomial B xi J) := by
+              (g (DividedPowers.dividedPowerPolynomialPartial A W J
+                (DividedPowers.dividedPowerPolynomialMonomial (A : Type u) K)) * taylorMonomial B xi J) := by
           refine Finset.sum_congr rfl fun K hK ↦ ?_
           rw [hsmul f, hfg, map_monomial_eq_sum_partial f g K t (hmem K hK), Finset.mul_sum]
       _ = ∑ J ∈ t, ∑ K ∈ s,
-            g (algebraMap (A : Type u) (setIndexedDividedPowerPolynomialAlgebra A W)
+            g (algebraMap (A : Type u) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W)
                 (bs.repr a K)) *
-              (g (dividedPowerPolynomialPartial A W J
-                (dividedPowerPolynomialMonomial (A : Type u) K)) * taylorMonomial B xi J) :=
+              (g (DividedPowers.dividedPowerPolynomialPartial A W J
+                (DividedPowers.dividedPowerPolynomialMonomial (A : Type u) K)) * taylorMonomial B xi J) :=
           Finset.sum_comm
-      _ = ∑ J ∈ t, g (dividedPowerPolynomialPartial A W J a) * taylorMonomial B xi J :=
+      _ = ∑ J ∈ t, g (DividedPowers.dividedPowerPolynomialPartial A W J a) * taylorMonomial B xi J :=
           Finset.sum_congr rfl fun J _ ↦
             ((Finset.sum_congr rfl fun K _ ↦ (mul_assoc _ _ _).symm).trans
               (Finset.sum_mul _ _ _).symm).trans
                 (congrArg (fun y ↦ y * taylorMonomial B xi J) (hkey J))
-  · have hza : @Eq (setIndexedDividedPowerPolynomialAlgebra A W)
-        (dividedPowerPolynomialPartial A W J a) 0 := by
+  · have hza : @Eq (DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W)
+        (DividedPowers.dividedPowerPolynomialPartial A W J a) 0 := by
       rw [hpartial J]
       refine Finset.sum_eq_zero fun K hK ↦ ?_
-      rw [dividedPowerPolynomialPartial_monomial_of_not_le A W (fun h ↦ hJ (hmem K hK J h)),
+      rw [DividedPowers.dividedPowerPolynomialPartial_monomial_of_not_le A W (fun h ↦ hJ (hmem K hK J h)),
         smul_zero]
-    rw [hza, show g (0 : setIndexedDividedPowerPolynomialAlgebra A W) = 0
+    rw [hza, show g (0 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W) = 0
       from map_zero g.toRingHom, zero_mul]
 
 /-- **The divided power partial derivatives are a composite coordinate operator family.**  This is
@@ -402,21 +403,21 @@ discharged: `∂_0` is the identity and `∂_{K + e_i} = ∂_i ∘ ∂_K`, which
 `DividedPowers.dividedPowerPolynomialPartial_apply_zero` and
 `DividedPowers.dividedPowerPolynomialPartial_succ`. -/
 theorem isThetaMonomialFamily_partial :
-    IsThetaMonomialFamily (setIndexedDividedPowerPolynomialDividedPowerRing A W : Type u)
+    IsThetaMonomialFamily (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing A W : Type u)
       (polynomialDelta A W) (polynomialDeltaPow A W) :=
-  ⟨dividedPowerPolynomialPartial_apply_zero (A : Type u) W,
-    fun i k ↦ dividedPowerPolynomialPartial_succ (A : Type u) W i k⟩
+  ⟨DividedPowers.dividedPowerPolynomialPartial_apply_zero (A : Type u) W,
+    fun i k ↦ DividedPowers.dividedPowerPolynomialPartial_succ (A : Type u) W i k⟩
 
 end Polynomial
 
 section Comparison
 
-open DividedPowers
+open _root_.DividedPowers
 
 variable {A : DividedPowerRing.{u}} {W : Type u} [DecidableEq W] {B : DividedPowerRing.{u}}
-  [Algebra (setIndexedDividedPowerPolynomialDividedPowerRing A W : Type u) (B : Type u)]
+  [Algebra (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing A W : Type u) (B : Type u)]
   {M : Type u} [AddCommGroup M]
-  [Module (setIndexedDividedPowerPolynomialDividedPowerRing A W : Type u) M]
+  [Module (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing A W : Type u) M]
   {theta : W → (M → M)} {thetaPow : (W →₀ ℕ) → (M → M)}
 
 /-- **The corrected Taylor comparison predicate of [Stacks, Tag 07JH] is inhabited for the divided
@@ -444,41 +445,41 @@ theorem exists_isTwistedTaylorComparison_dividedPowerPolynomial (p : ℕ)
     (hfamM : IsThetaMonomialFamily M theta thetaPow)
     (hthAdd : ∀ (i : W) (x y : M), theta i (x + y) = theta i x + theta i y)
     (hleib : ∀ (i : W)
-      (a : (setIndexedDividedPowerPolynomialDividedPowerRing A W : Type u)) (m : M),
+      (a : (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing A W : Type u)) (m : M),
       theta i (a • m) = a • theta i m + polynomialDelta A W i a • m)
-    (f : SecondDividedPowerMap (setIndexedDividedPowerPolynomialDividedPowerRing A W) B)
+    (f : SecondDividedPowerMap (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing A W) B)
     (g : DividedPowers.DPMorphism
-      (setIndexedDividedPowerPolynomialDividedPowerRing A W).dividedPowers B.dividedPowers)
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing A W).dividedPowers B.dividedPowers)
     (hg : ∀ y, g y =
-      algebraMap (setIndexedDividedPowerPolynomialDividedPowerRing A W : Type u) (B : Type u) y)
+      algebraMap (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing A W : Type u) (B : Type u) y)
     (hfg : ∀ c : (A : Type u),
-      f.hom (algebraMap (A : Type u) (setIndexedDividedPowerPolynomialAlgebra A W) c) =
-        g (algebraMap (A : Type u) (setIndexedDividedPowerPolynomialAlgebra A W) c))
+      f.hom (algebraMap (A : Type u) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W) c) =
+        g (algebraMap (A : Type u) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W) c))
     {N : ℕ} (hpB : ((p : (B : Type u))) ^ N = 0)
     (hfin : ∀ m : M, {L : W →₀ ℕ | thetaPow L m ∉
-      pPowSmul p (setIndexedDividedPowerPolynomialDividedPowerRing A W : Type u) M N}.Finite) :
+      pPowSmul p (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing A W : Type u) M N}.Finite) :
     ∃ T : M →ₛₗ[f.ringHom]
-        ((B : Type u) ⊗[(setIndexedDividedPowerPolynomialDividedPowerRing A W : Type u)] M),
-      IsTwistedTaylorComparison p (setIndexedDividedPowerPolynomialDividedPowerRing A W) B M f
-        thetaPow (f.diffFamily (fun i ↦ dividedPowerPolynomialVariable A i)) T := by
+        ((B : Type u) ⊗[(DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing A W : Type u)] M),
+      IsTwistedTaylorComparison p (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing A W) B M f
+        thetaPow (f.diffFamily (fun i ↦ DividedPowers.dividedPowerPolynomialVariable A i)) T := by
   classical
-  have hxifun : f.diffFamily (fun i ↦ dividedPowerPolynomialVariable A i) =
-      fun i ↦ f.hom (dividedPowerPolynomialVariable A i) -
-        g (dividedPowerPolynomialVariable A i) :=
-    funext fun i ↦ congrArg (fun y ↦ f.hom (dividedPowerPolynomialVariable A i) - y)
-      (hg (dividedPowerPolynomialVariable A i)).symm
+  have hxifun : f.diffFamily (fun i ↦ DividedPowers.dividedPowerPolynomialVariable A i) =
+      fun i ↦ f.hom (DividedPowers.dividedPowerPolynomialVariable A i) -
+        g (DividedPowers.dividedPowerPolynomialVariable A i) :=
+    funext fun i ↦ congrArg (fun y ↦ f.hom (DividedPowers.dividedPowerPolynomialVariable A i) - y)
+      (hg (DividedPowers.dividedPowerPolynomialVariable A i)).symm
   refine exists_isTwistedTaylorComparison_of_taylorFormula p hfamM
     isThetaMonomialFamily_partial hthAdd hleib
-    (fun i ↦ f.diffFamily_mem (fun i ↦ dividedPowerPolynomialVariable A i) i) hpB f
+    (fun i ↦ f.diffFamily_mem (fun i ↦ DividedPowers.dividedPowerPolynomialVariable A i) i) hpB f
     (fun a ↦ ?_) hfin
   obtain ⟨t, h1, h2⟩ := taylorFormula_polynomial f.hom g hfg a
   have hterm : ∀ J : W →₀ ℕ,
       g (polynomialDeltaPow A W J a) *
-          taylorMonomial B (fun i ↦ f.hom (dividedPowerPolynomialVariable A i) -
-            g (dividedPowerPolynomialVariable A i)) J =
-        algebraMap (setIndexedDividedPowerPolynomialDividedPowerRing A W : Type u) (B : Type u)
+          taylorMonomial B (fun i ↦ f.hom (DividedPowers.dividedPowerPolynomialVariable A i) -
+            g (DividedPowers.dividedPowerPolynomialVariable A i)) J =
+        algebraMap (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing A W : Type u) (B : Type u)
             (polynomialDeltaPow A W J a) *
-          taylorMonomial B (f.diffFamily (fun i ↦ dividedPowerPolynomialVariable A i)) J :=
+          taylorMonomial B (f.diffFamily (fun i ↦ DividedPowers.dividedPowerPolynomialVariable A i)) J :=
     fun J ↦ congrArg₂ (· * ·) (hg _)
       (congrArg (fun φ ↦ taylorMonomial B φ J) hxifun).symm
   exact ⟨t, h1.trans (Finset.sum_congr rfl fun J _ ↦ hterm J),
@@ -489,3 +490,4 @@ end Comparison
 end Crystalline
 
 end
+end Stacks

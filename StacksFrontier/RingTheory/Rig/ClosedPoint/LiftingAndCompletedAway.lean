@@ -51,6 +51,7 @@ and the extension of a prime to the completed principal localization `A[1/f]^` o
 `I`-adically complete Noetherian ring.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig
@@ -362,7 +363,7 @@ end
 
 noncomputable section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -756,3 +757,4 @@ end
 end Rig
 
 end
+end Stacks

@@ -40,20 +40,22 @@ strictly full saturated triangulated subcategory `D_QCoh(𝒪_F)` of `D(𝒪_F)`
   `D(𝒪_F)` given the uniform form of Stacks 03DW.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     [HasSheafify (smallEtaleRingedSite B S hS F hF).J AddCommGrpCat.{m}]
     [(smallEtaleRingedSite B S hS F hF).J.WEqualsLocallyBijective AddCommGrpCat.{m}]
@@ -77,9 +79,9 @@ theorem isWeakSerre_quasicoherentSheaves :
     WeakSerre.IsWeakSerre
       (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, m}
         ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))) := by
-  refine ⟨inferInstance, ObjectProperty.exists_prop_of_isWeakSerreClass _,
+  refine ⟨inferInstance, CategoryTheory.ObjectProperty.exists_prop_of_isWeakSerreClass _,
     fun E h₀ h₁ h₃ h₄ => ?_⟩
-  exact ObjectProperty.prop_mid_of_exact₄ (ObjectProperty.prop_obj₂_of_exact _)
+  exact CategoryTheory.ObjectProperty.prop_mid_of_exact₄ (CategoryTheory.ObjectProperty.prop_obj₂_of_exact _)
     E.zero₀ E.zero₁ E.zero₂ E.exact₁ E.exact₂ E.exact₃ h₀ h₁ h₃ h₄
 
 /-- **`D_QCoh(𝒪_F)` is a triangulated subcategory of `D(𝒪_F)`**, by Stacks 06UQ applied to the
@@ -116,12 +118,13 @@ attribute [local instance]
   AlgebraicGeometry.Space.isTriangulated_quasicoherentDerivedCategory_of_qcohKernels
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Opposite
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **Stacks 03M1 as a weak Serre class at the universe of the schemes, on the uniform form of
@@ -130,11 +133,11 @@ space is a weak Serre class in the sense of Stacks 0754, with no hypothesis beyo
 theorem isWeakSerreClass_quasicoherentSheaves_of_h03DW
     (h03DW : ∀ {P Q : Modules.{u, u} B S hS F hF} (q : P ⟶ Q), Epi q →
       IsCartesianOnAffineCharts (kernel q) → ∀ W : SmallEtale B S hS F,
-        IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
           Function.Surjective (q.val.app (op W))) :
-    (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS F hF).O))).IsWeakSerreClass :=
+        (smallEtaleRingedSite B S hS F hF).O)))) :=
   let := isClosedUnderKernels_quasicoherentSheaves_schemeUniverse B S hS F hF
   let := isClosedUnderCokernels_quasicoherentSheaves B S hS F hF
   let := isClosedUnderExtensions_quasicoherentSheaves_of_h03DW B S hS F hF h03DW
@@ -146,7 +149,7 @@ to `AlgebraicGeometry.Space.isWeakSerreClass_quasicoherentSheaves_of_h03DW`. -/
 theorem quasicoherentDerivedCategory_isTriangulated_saturated_of_h03DW
     (h03DW : ∀ {P Q : Modules.{u, u} B S hS F hF} (q : P ⟶ Q), Epi q →
       IsCartesianOnAffineCharts (kernel q) → ∀ W : SmallEtale B S hS F,
-        IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
           Function.Surjective (q.val.app (op W))) :
     (DerivedCategoryB.derivedCategoryB
         (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
@@ -170,3 +173,4 @@ end AlgebraicGeometry.Space
 
 end
 
+end Stacks

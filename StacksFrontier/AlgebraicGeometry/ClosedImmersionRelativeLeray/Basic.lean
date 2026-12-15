@@ -97,8 +97,8 @@ is right acyclic for `f_*`: all its positive higher direct images along `f` vani
 @[ega "0 12.2.4" "special case"]
 theorem rightAcyclic_pushforward_pushforward_obj_of_injective {Z X S : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ X) (f : X ⟶ S) (I : Z.Modules) (hI : Injective I) :
-    (AlgebraicGeometry.Scheme.Modules.pushforward f).rightAcyclic
-      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj I) := by
+    (CategoryTheory.Functor.rightAcyclic (AlgebraicGeometry.Scheme.Modules.pushforward f)
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj I)) := by
   rw [Stacks.DerivedIndexing.rightAcyclic_iff_forall_nat]
   intro n hn
   refine (Stacks.DerivedIndexing.isZero_rightDerived_obj_iff _ n _).2 ?_
@@ -135,7 +135,7 @@ noncomputable def rightDerivedPushforwardObjIso {Z X S : AlgebraicGeometry.Schem
 
 /-- Coherence of a module on a scheme is invariant under isomorphism. -/
 private theorem isCoherent_iff_of_iso {S : AlgebraicGeometry.Scheme.{u}} {M N : S.Modules}
-    (e : M ≅ N) : M.IsCoherent ↔ N.IsCoherent :=
+    (e : M ≅ N) : (Root.SheafOfModules.IsCoherent M) ↔ (Root.SheafOfModules.IsCoherent N) :=
   ⟨fun h => have := h
     Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso (R := S.ringCatSheaf) e.symm,
    fun h => have := h
@@ -145,10 +145,10 @@ private theorem isCoherent_iff_of_iso {S : AlgebraicGeometry.Scheme.{u}} {M N : 
 `Rⁿ (i ≫ f)_* G` is. -/
 theorem isCoherent_rightDerived_pushforward_iff {Z X S : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ X) (f : X ⟶ S) [AlgebraicGeometry.IsClosedImmersion i] (G : Z.Modules) (n : ℕ) :
-    (((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived n).obj
-        ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G)).IsCoherent ↔
-      (((AlgebraicGeometry.Scheme.Modules.pushforward (i ≫ f)).rightDerived n).obj
-        G).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived n).obj
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G))) ↔
+      (Root.SheafOfModules.IsCoherent (((AlgebraicGeometry.Scheme.Modules.pushforward (i ≫ f)).rightDerived n).obj
+        G)) :=
   isCoherent_iff_of_iso (rightDerivedPushforwardObjIso i f G n).symm
 
 /-- **Vanishing transports across the comparison.** `Rⁿ f_* (i_* G)` vanishes if and only if
@@ -168,10 +168,10 @@ morphism are coherent. For `i : Z ⟶ X` a closed immersion and `f : X ⟶ S` ar
 `G` along `i ≫ f` if and only if it holds for `i_* G` along `f`. -/
 theorem forall_isCoherent_rightDerived_pushforward_iff {Z X S : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ X) (f : X ⟶ S) [AlgebraicGeometry.IsClosedImmersion i] (G : Z.Modules) :
-    (∀ n : ℕ, (((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived n).obj
-        ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G)).IsCoherent) ↔
-      (∀ n : ℕ, (((AlgebraicGeometry.Scheme.Modules.pushforward (i ≫ f)).rightDerived n).obj
-        G).IsCoherent) :=
+    (∀ n : ℕ, (Root.SheafOfModules.IsCoherent (((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived n).obj
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G)))) ↔
+      (∀ n : ℕ, (Root.SheafOfModules.IsCoherent (((AlgebraicGeometry.Scheme.Modules.pushforward (i ≫ f)).rightDerived n).obj
+        G))) :=
   ⟨fun h n => (isCoherent_rightDerived_pushforward_iff i f G n).1 (h n),
    fun h n => (isCoherent_rightDerived_pushforward_iff i f G n).2 (h n)⟩
 
@@ -183,10 +183,10 @@ theorem forall_isCoherent_rightDerived_pushforward_pushforward
     [AlgebraicGeometry.IsClosedImmersion i] (G : Z.Modules)
     (hvanish : ∀ n : ℕ, 0 < n →
       IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward (i ≫ f)).rightDerived n).obj G))
-    (hzero : ((AlgebraicGeometry.Scheme.Modules.pushforward (i ≫ f)).obj G).IsCoherent)
+    (hzero : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward (i ≫ f)).obj G)))
     (n : ℕ) :
-    (((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived n).obj
-      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G)).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent (((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived n).obj
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G))) := by
   refine (isCoherent_rightDerived_pushforward_iff i f G n).2 ?_
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · exact (isCoherent_iff_of_iso

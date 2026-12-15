@@ -118,7 +118,7 @@ end SepClosed
 section Fibre
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {ℓ : ℕ} [Fact ℓ.Prime] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f] [IsProper f]
+  (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f]
 
 /-- **The duality map of a smooth proper curve over an algebraically closed field is an
 isomorphism**: for `ℓ` invertible in `k`, every invertible multiplication `w : E ⊗^L E ⟶ E` of

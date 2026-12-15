@@ -229,7 +229,7 @@ its localizations at primes are normal domains, then so is `R`. -/
   Mathlib having no predicate for a normal ring; the ring map `R → S` is an `Algebra R S` \
   instance and its faithful flatness is `Module.FaithfullyFlat R S`. See the module docstring.",
   ega "IV 6.5.4" "(i), affine case", ega "IV 2.1.13" "special case", ega "IV 7.5.3" "(vi)"]
-public theorem isDomain_and_isIntegrallyClosed_atPrime_of_faithfullyFlat {R : Type*} [CommRing R]
+public theorem _root_.Stacks.isDomain_and_isIntegrallyClosed_atPrime_of_faithfullyFlat {R : Type*} [CommRing R]
     {S : Type*} [CommRing S] [Algebra R S] [Module.FaithfullyFlat R S]
     (hS : ∀ (q : Ideal S) [q.IsPrime],
       IsDomain (Localization.AtPrime q) ∧ IsIntegrallyClosed (Localization.AtPrime q)) :

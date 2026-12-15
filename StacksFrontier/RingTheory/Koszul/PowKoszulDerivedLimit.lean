@@ -67,9 +67,10 @@ be derived limits; `hK` and `hK'` do exactly that.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 /- This file is stated against the admissible-sequence pretriangulated structure of Tag 09KH,
 which is not an instance; it is activated here explicitly. -/
@@ -157,8 +158,8 @@ theorem nonempty_iso_of_isDerivedLimit_powKoszulTensorBalance
     [HasProduct fun n : ℕ =>
       (powBaseDegreeZeroDerivedTensorTower f t ht M.obj bimodTrans).tower.obj (op n)]
     (K K' : derivedCategory' B)
-    (hK : Pretriangulated.IsDerivedLimit (M.tower (powRestrictedModuleSystem f ht)) K)
-    (hK' : Pretriangulated.IsDerivedLimit
+    (hK : CategoryTheory.Pretriangulated.IsDerivedLimit (M.tower (powRestrictedModuleSystem f ht)) K)
+    (hK' : CategoryTheory.Pretriangulated.IsDerivedLimit
       (powBaseDegreeZeroDerivedTensorTower f t ht M.obj bimodTrans).tower K') :
     Nonempty (K ≅ K') :=
   InverseSequence.ProIso.Interleaving.nonempty_iso_of_isDerivedLimit
@@ -167,3 +168,4 @@ theorem nonempty_iso_of_isDerivedLimit_powKoszulTensorBalance
 end Koszul
 
 end
+end Stacks

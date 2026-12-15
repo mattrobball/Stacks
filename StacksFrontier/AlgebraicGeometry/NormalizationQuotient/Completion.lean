@@ -70,13 +70,13 @@ Tag 0C3S(4) read through the identification of the normalization stalk with the 
 of the local ring in its total ring of fractions, and in dimension zero the local ring is a
 field, so the quotient vanishes. -/
 public theorem isFiniteLength_quotient_range_normalizationPushforwardStalk (X : Scheme.{u})
-    [IsReduced X] (hNagata : IsNagataScheme X) (hdim : topologicalKrullDim X = 1)
+    [AlgebraicGeometry.IsReduced X] (hNagata : IsNagataScheme X) (hdim : topologicalKrullDim X = 1)
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) (x : X) :
     IsFiniteLength (X.presheaf.stalk x)
       (normalizationPushforwardStalk X hX x ⧸
         LinearMap.range (Algebra.linearMap (X.presheaf.stalk x)
           (normalizationPushforwardStalk X hX x))) := by
-  let : IsReduced (X.presheaf.stalk x) := AlgebraicGeometry.isReduced_stalk_of_isReduced X x
+  let : _root_.IsReduced (X.presheaf.stalk x) := AlgebraicGeometry.isReduced_stalk_of_isReduced X x
   have hA : IsNagataRing (X.presheaf.stalk x) := stalk_isNagataRing X hNagata x
   let : IsNoetherianRing (X.presheaf.stalk x) := hA.isNoetherianRing
   have hdimLE : ringKrullDim (X.presheaf.stalk x) ≤ 1 :=
@@ -136,7 +136,7 @@ compatible with the canonical maps to the completions.
 The closedness of the point assumed in the source is not used; the dimension hypothesis is. -/
 @[stacks 0C1R "quotient_completion"]
 public theorem existsUnique_linearEquiv_quotient_adicCompletion_normalizationPushforwardStalk
-    (X : Scheme.{u}) [IsReduced X] (hNagata : IsNagataScheme X)
+    (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X] (hNagata : IsNagataScheme X)
     (hdim : topologicalKrullDim X = 1)
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) (x : X) :
     letI : Algebra (X.presheaf.stalk x) (normalizationPushforwardStalk X hX x) :=

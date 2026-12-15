@@ -79,11 +79,13 @@ space (Stacks 03KS).
 * [Stacks Project, Tag 06Q2](https://stacks.math.columbia.edu/tag/06Q2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -91,19 +93,19 @@ universe u w
 
 section QuasiCompactDiagonal
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- The structure 1-morphism to the final object of a category fibred in groupoids represented by
 an absolutely quasi-separated algebraic space is quasi-separated in the relative sense of
 Stacks 03YK: the morphism of representing presheaves leaves a quasi-separated algebraic space
 (Stacks 073B). -/
 theorem hasRelativeProperty_quasiSeparated_toTerminalCFG
-    (𝒲 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒲 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : IsAlgebraicSpace B S hS U)
     (hUqs : Space.IsAbsolutelyQuasiSeparated B S hS hZ U)
     (eU : StacksRepresentableCFG.EquivalenceOver 𝒲.val.p
-      (presheafOfCategories (U ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (U ⋙ typeToCat)).p) :
     HasRelativeProperty.{u, u, u + 1, u} B S hS (Space.quasiSeparatedProperty B S hS)
       (Bicategory.InducedBicategory.mkHom (toTerminalCFG B S hS 𝒲))
       (isRepresentableByAlgebraicSpaces_toTerminalCFG B S hS 𝒲 ⟨U, hU, ⟨eU⟩⟩) := by
@@ -115,16 +117,16 @@ theorem hasRelativeProperty_quasiSeparated_toTerminalCFG
 absolutely quasi-separated algebraic space induces a quasi-separated morphism of representing
 algebraic spaces: it is a base change of the structure 1-morphism to the final object. -/
 theorem isQuasiSeparated_representingMap_productFstHom
-    (𝒲 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒲 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : IsAlgebraicSpace B S hS U)
     (hUqs : Space.IsAbsolutelyQuasiSeparated B S hS hZ U)
     (eU : StacksRepresentableCFG.EquivalenceOver 𝒲.val.p
-      (presheafOfCategories (U ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (U ⋙ typeToCat)).p)
     (W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hW : IsAlgebraicSpace B S hS W)
     (eW : StacksRepresentableCFG.EquivalenceOver
-      (CatFiberedInGroupoids.product 𝒲 𝒲).val.p (presheafOfCategories (W ⋙ typeToCat)).p) :
+      (CategoryTheory.CatFiberedInGroupoids.product 𝒲 𝒲).val.p (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p) :
     Space.IsQuasiSeparated B S hS
-      (representingMap B S hS (CatFiberedInGroupoids.product 𝒲 𝒲) 𝒲 W U eW eU
+      (representingMap B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒲 𝒲) 𝒲 W U eW eU
         (productFstHom B S hS 𝒲 𝒲)) := by
   have hrepT := isRepresentableByAlgebraicSpaces_toTerminalCFG B S hS 𝒲 ⟨U, hU, ⟨eU⟩⟩
   have hrep : IsRepresentableByAlgebraicSpaces B S hS (productFstHom B S hS 𝒲 𝒲).hom :=
@@ -136,10 +138,10 @@ theorem isQuasiSeparated_representingMap_productFstHom
       𝒲 (terminalCFG B S hS) 𝒲
       (Bicategory.InducedBicategory.mkHom (toTerminalCFG B S hS 𝒲))
       (Bicategory.InducedBicategory.mkHom (toTerminalCFG B S hS 𝒲))
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (Bicategory.InducedBicategory.mkHom (toTerminalCFG B S hS 𝒲))
         (Bicategory.InducedBicategory.mkHom (toTerminalCFG B S hS 𝒲)))
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         (Bicategory.InducedBicategory.mkHom (toTerminalCFG B S hS 𝒲))
         (Bicategory.InducedBicategory.mkHom (toTerminalCFG B S hS 𝒲)))
       (hasRelativeProperty_quasiSeparated_toTerminalCFG B S hS hZ 𝒲 U hU hUqs eU))
@@ -150,26 +152,26 @@ let `V` and `W` represent `𝒲 ×_𝒳 𝒲` and `𝒲 × 𝒲`. If the first p
 quasi-compact relatively, then so is the morphism `V ⟶ W` induced by the projection to the
 product: its composite with the quasi-separated first projection `W ⟶ U` is (Stacks 03KS). -/
 theorem isQuasiCompact_representingMap_relativeDiagonalSquare_fst
-    (𝒲 𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) (f : 𝒲 ⟶ 𝒳)
+    (𝒲 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) (f : 𝒲 ⟶ 𝒳)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
     (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : IsAlgebraicSpace B S hS U)
     (hUqs : Space.IsAbsolutelyQuasiSeparated B S hS hZ U)
     (eU : StacksRepresentableCFG.EquivalenceOver 𝒲.val.p
-      (presheafOfCategories (U ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (U ⋙ typeToCat)).p)
     (V W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hV : IsAlgebraicSpace B S hS V) (hW : IsAlgebraicSpace B S hS W)
     (eV : StacksRepresentableCFG.EquivalenceOver
       (relativeDiagonalSquare.{u, u, u} B S hS 𝒲 𝒲 𝒳 f f).pt.val.p
-      (presheafOfCategories (V ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (V ⋙ typeToCat)).p)
     (eW : StacksRepresentableCFG.EquivalenceOver
-      (CatFiberedInGroupoids.product 𝒲 𝒲).val.p
-      (presheafOfCategories (W ⋙ typeToCat)).p)
+      (CategoryTheory.CatFiberedInGroupoids.product 𝒲 𝒲).val.p
+      (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p)
     (hP : HasRelativeProperty.{u, u, u + 1, u} B S hS (Space.quasiCompactProperty B S hS)
       (Bicategory.InducedBicategory.mkHom (twoFibreProductFst B S hS 𝒳 𝒲 𝒲 f.hom f.hom))
       (isRepresentableByAlgebraicSpaces_twoFibreProductFst B S hS 𝒳 𝒲 𝒲 f.hom f.hom hf)) :
     Space.quasiCompactProperty B S hS (ObjectProperty.homMk
         (representingMap B S hS (relativeDiagonalSquare.{u, u, u} B S hS 𝒲 𝒲 𝒳 f f).pt
-          (CatFiberedInGroupoids.product 𝒲 𝒲) V W eV eW
+          (CategoryTheory.CatFiberedInGroupoids.product 𝒲 𝒲) V W eV eW
           (relativeDiagonalSquare.{u, u, u} B S hS 𝒲 𝒲 𝒳 f f).fst) :
       (⟨V, hV⟩ : AlgebraicSpaces B S hS) ⟶ (⟨W, hW⟩ : AlgebraicSpaces B S hS)) := by
   have hrep : IsRepresentableByAlgebraicSpaces B S hS
@@ -198,7 +200,7 @@ theorem hasRelativeProperty_quasiCompact_diagonal_of_flatCover
     (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : IsAlgebraicSpace B S hS U)
     (hUqs : Space.IsAbsolutelyQuasiSeparated B S hS hZ U)
     (eU : StacksRepresentableCFG.EquivalenceOver 𝒲.val.val.p
-      (presheafOfCategories (U ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (U ⋙ typeToCat)).p)
     (hSurj : IsSurjective B S hS f)
     (hFlat : AlgebraicStacks.IsFlat B S hS f)
     (hLfp : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS f)
@@ -216,8 +218,8 @@ theorem hasRelativeProperty_quasiCompact_diagonal_of_flatCover
     𝒳.val 𝒲.val 𝒲.val f.hom.hom f.hom.hom hfr h𝒲
   exact hasRelativeProperty_of_prop_representingMap_of_localEssSurj B S hS
     (Space.quasiCompactProperty B S hS) 𝒳.val
-    (CatFiberedInGroupoids.product 𝒳.val 𝒳.val) (CatFiberedInGroupoids.product 𝒲.val 𝒲.val)
-    (diagonal.{u, u, u + 1} B S hS 𝒳.val) (CatFiberedInGroupoids.productMap f.hom f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.product 𝒳.val 𝒳.val) (CategoryTheory.CatFiberedInGroupoids.product 𝒲.val 𝒲.val)
+    (diagonal.{u, u, u + 1} B S hS 𝒳.val) (CategoryTheory.CatFiberedInGroupoids.productMap f.hom f.hom)
     (isRepresentableByAlgebraicSpaces_diagonal_algebraicStack.{u, w} B S hS 𝒳)
     (localEssSurj_productMap_of_flatCover B S hS f h𝒲 hSurj hFlat hLfp)
     (relativeDiagonalSquare.{u, u, u} B S hS 𝒲.val 𝒲.val 𝒳.val f.hom f.hom)
@@ -227,16 +229,16 @@ theorem hasRelativeProperty_quasiCompact_diagonal_of_flatCover
       U hU hUqs eU V W hV hW eV eW
       (relativeProperty_baseChange.{u, u, u + 1} B S hS (Space.quasiCompactProperty B S hS)
         𝒲.val 𝒳.val 𝒲.val f.hom f.hom
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom f.hom)
-        (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom f.hom)
+        (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
           f.hom f.hom) hP))
 
 end QuasiCompactDiagonal
 
 namespace QuotientStackModel
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {hZ : B.Contains (⊤_ Scheme.{u})} {Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {Y : AlgebraicSpaces B S hS}
     {G : GroupoidInAlgebraicSpaces B S hS Y} (M : QuotientStackModel.{u, w} Y G)
 
 /-- The atlas `U ⟶ [U/R]` of Stacks 044R read on the model: the canonical projection of the
@@ -252,7 +254,7 @@ equivalence onto the model. -/
 noncomputable def projectionSquareIso :
     BasedFunctor.comp (liftedFibredCategoryUp G.objects) (quotientStackProjectionHom G).hom ≅
       BasedFunctor.comp M.projection.hom.hom M.equivOver.equiv.inverse :=
-  (BasedCategory.isoWhiskerLeft (quotientStackProjection G) M.equivOver.equiv.unitIso).symm
+  (CategoryTheory.BasedCategory.isoWhiskerLeft (quotientStackProjection G) M.equivOver.equiv.unitIso).symm
 
 variable {M} in
 /-- The canonical projection of an algebraic quotient stack is representable by algebraic spaces:
@@ -268,7 +270,7 @@ theorem representable_quotientStackProjectionHom_of_isAlgebraicStack
 equivalences. -/
 private theorem isEquivalence_inverse_and_liftedFibredCategoryUp :
     Functor.IsEquivalence (show M.stack.val.val ⥤ᵇ
-      (CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G)).val
+      (CategoryTheory.CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G)).val
       from M.equivOver.equiv.inverse).toFunctor ∧
     Functor.IsEquivalence (show (fibredCategory B S hS G.objects.obj).val ⥤ᵇ
       (liftedObjectSpace G).val from liftedFibredCategoryUp G.objects).toFunctor :=
@@ -307,7 +309,7 @@ object space. -/
 noncomputable def projectionCompIso :
     BasedFunctor.comp M.projection.hom.hom M.structureMorphism.hom.hom ≅
       (associatedMap B S hS G.objectsToBase.hom).val.hom :=
-  BasedCategory.isoWhiskerLeft (quotientStackProjection G) M.equivOver.compIso ≪≫
+  CategoryTheory.BasedCategory.isoWhiskerLeft (quotientStackProjection G) M.equivOver.compIso ≪≫
     eqToIso (quotientStackProjection_comp_toBase G)
 
 /-- The model atlas is smooth in the relative sense of Stacks 04XB. -/
@@ -323,7 +325,7 @@ theorem isSurjectiveOnObjects_projection
     (halg : IsAlgebraicStack.{u, w} B S hS (quotientStack G)) :
     IsSurjectiveOnObjects B S hS
       (algebraicSpaceStack.{u, w} B S hS G.objects.obj G.objects.property).val.val.p
-      M.stack.val.val.p (CatFiberedInGroupoids.homFunctor M.projection.hom) :=
+      M.stack.val.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor M.projection.hom) :=
   (isSurjectiveOnObjects_iff_isRelativelySurjective.{u, u, u + 1, u + 1} B S hS M.projection.hom
     (M.representable_projection halg)).2
     (M.hasRelativeProperty_projection halg (Space.surjectiveMorphismProperty B S hS)
@@ -525,8 +527,8 @@ end QuotientStackModel
 
 namespace StackDescentSystem
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
     [Nonempty I]
 
 variable (C : StackDescentSystem B S hS hZ I) in
@@ -545,3 +547,4 @@ end StackDescentSystem
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

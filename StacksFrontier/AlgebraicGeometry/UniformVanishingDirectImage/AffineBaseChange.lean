@@ -24,37 +24,40 @@ it is `A ×_{S₀} V`, a fibre product of affine schemes.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Taking preimages of opens commutes with nonempty finite intersections. -/
-theorem Scheme.Hom.finsetInf_preimage {X Y : Scheme.{u}} (f : X ⟶ Y) {ι : Type*}
+theorem Scheme.Hom.finsetInf_preimage {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {ι : Type*}
     (U : ι → Y.Opens) {s : Finset ι} (hs : s.Nonempty) :
     s.inf (fun i ↦ f ⁻¹ᵁ U i) = f ⁻¹ᵁ s.inf U := by
   classical
   induction hs using Finset.Nonempty.cons_induction with
   | singleton i => simp
   | cons i s hi hs ih =>
-      rw [Finset.inf_cons, Finset.inf_cons, ih, Scheme.Hom.preimage_inf]
+      rw [Finset.inf_cons, Finset.inf_cons, ih, AlgebraicGeometry.Scheme.Hom.preimage_inf]
 
 /-- **An affine open lying over an affine open of the base meets the preimage of an affine open
 of that base in an affine open.** If `S₀` and `V ≤ S₀` are affine opens of `S` and `A` is an
 affine open of `X` with `A ≤ f⁻¹(S₀)`, then `A ⊓ f⁻¹(V)` is an affine open of `X`. -/
-theorem isAffineOpen_inf_preimage_of_le {X S : Scheme.{u}} (f : X ⟶ S) {S₀ V : S.Opens}
-    {A : X.Opens} (hS₀ : IsAffineOpen S₀) (hV : IsAffineOpen V) (hA : IsAffineOpen A)
+theorem isAffineOpen_inf_preimage_of_le {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {S₀ V : S.Opens}
+    {A : X.Opens} (hS₀ : AlgebraicGeometry.IsAffineOpen S₀) (hV : AlgebraicGeometry.IsAffineOpen V) (hA : AlgebraicGeometry.IsAffineOpen A)
     (hVS₀ : V ≤ S₀) (hAS₀ : A ≤ f ⁻¹ᵁ S₀) :
-    IsAffineOpen (A ⊓ f ⁻¹ᵁ V) := by
-  have : IsAffine A.toScheme := hA
-  have : IsAffine S₀.toScheme := hS₀
-  have hV' : IsAffineOpen (S₀.ι ⁻¹ᵁ V) :=
+    AlgebraicGeometry.IsAffineOpen (A ⊓ f ⁻¹ᵁ V) := by
+  have : AlgebraicGeometry.IsAffine A.toScheme := hA
+  have : AlgebraicGeometry.IsAffine S₀.toScheme := hS₀
+  have hV' : AlgebraicGeometry.IsAffineOpen (S₀.ι ⁻¹ᵁ V) :=
     hV.preimage_of_isOpenImmersion S₀.ι (by simpa using hVS₀)
   have heq : f.resLE S₀ A hAS₀ ⁻¹ᵁ (S₀.ι ⁻¹ᵁ V) = A.ι ⁻¹ᵁ (f ⁻¹ᵁ V) := by
-    rw [← Scheme.Hom.comp_preimage, Scheme.Hom.resLE_comp_ι, Scheme.Hom.comp_preimage]
-  have hpre : IsAffineOpen (A.ι ⁻¹ᵁ (f ⁻¹ᵁ V)) := heq ▸ hV'.preimage (f.resLE S₀ A hAS₀)
-  rw [← Scheme.Opens.opensRange_ι A, ← Scheme.Hom.image_preimage_eq_opensRange_inf]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, AlgebraicGeometry.Scheme.Hom.comp_preimage]
+  have hpre : AlgebraicGeometry.IsAffineOpen (A.ι ⁻¹ᵁ (f ⁻¹ᵁ V)) := heq ▸ hV'.preimage (f.resLE S₀ A hAS₀)
+  rw [← AlgebraicGeometry.Scheme.Opens.opensRange_ι A, ← AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf]
   exact hpre.image_of_isOpenImmersion A.ι
 
 end AlgebraicGeometry
+end Stacks

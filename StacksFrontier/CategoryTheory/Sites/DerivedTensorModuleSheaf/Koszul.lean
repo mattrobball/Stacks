@@ -38,7 +38,7 @@ variable {C₁ C₂ D : Type*} [Category C₁] [Category C₂] [Category D] [Pre
 /-- **Removing the shift from the second factor of a total complex is natural in the first
 factor.** -/
 @[reassoc]
-theorem mapBifunctorShift₂Iso_hom_naturality₁ {K₁ L₁ : CochainComplex C₁ ℤ} (f₁ : K₁ ⟶ L₁)
+theorem _root_.Stacks.CochainComplex.mapBifunctorShift₂Iso_hom_naturality₁ {K₁ L₁ : CochainComplex C₁ ℤ} (f₁ : K₁ ⟶ L₁)
     (K₂ : CochainComplex C₂ ℤ) (F : C₁ ⥤ C₂ ⥤ D) [F.Additive] [∀ X₁, (F.obj X₁).Additive]
     (y : ℤ) [K₁.HasMapBifunctor K₂ F] [L₁.HasMapBifunctor K₂ F]
     [K₁.HasMapBifunctor (K₂⟦y⟧) F] [L₁.HasMapBifunctor (K₂⟦y⟧) F] :
@@ -56,7 +56,7 @@ theorem mapBifunctorShift₂Iso_hom_naturality₁ {K₁ L₁ : CochainComplex C�
 /-- **The shift isomorphisms of the functors `K₁ ⊗ -` on cochain complexes are natural in
 `K₁`.** -/
 @[reassoc]
-theorem map₂CochainComplex_map_app_commShiftIso_hom_app {K₁ L₁ : CochainComplex C₁ ℤ}
+theorem _root_.Stacks.CochainComplex.map₂CochainComplex_map_app_commShiftIso_hom_app {K₁ L₁ : CochainComplex C₁ ℤ}
     (f₁ : K₁ ⟶ L₁) (K₂ : CochainComplex C₂ ℤ) (F : C₁ ⥤ C₂ ⥤ D) [F.Additive]
     [∀ X₁, (F.obj X₁).Additive]
     [∀ (X₁ : CochainComplex C₁ ℤ) (X₂ : CochainComplex C₂ ℤ), X₁.HasMapBifunctor X₂ F] (y : ℤ) :
@@ -66,7 +66,7 @@ theorem map₂CochainComplex_map_app_commShiftIso_hom_app {K₁ L₁ : CochainCo
         ((F.map₂CochainComplex.map f₁).app K₂)⟦y⟧' := by
   rw [Functor.commShiftIso_map₂CochainComplex_hom_app,
     Functor.commShiftIso_map₂CochainComplex_hom_app]
-  exact mapBifunctorShift₂Iso_hom_naturality₁ f₁ K₂ F y
+  exact Stacks.CochainComplex.mapBifunctorShift₂Iso_hom_naturality₁ f₁ K₂ F y
 
 end CochainComplex
 
@@ -78,7 +78,7 @@ variable {𝒞 𝒟 ℰ : Type*} [Category 𝒞] [Category 𝒟] [Category ℰ] 
 /-- Composing a map `Z ⟶ Y⟦1⟧` with the shift isomorphisms of two functors related by a
 transformation compatible with the shift at `Y`, and then with a functor commuting with shifts,
 is natural along the transformation. -/
-theorem map_comp_commShiftIso_naturality {F G : 𝒞 ⥤ 𝒟} [F.CommShift ℤ] [G.CommShift ℤ]
+theorem _root_.Stacks.CategoryTheory.Functor.map_comp_commShiftIso_naturality {F G : 𝒞 ⥤ 𝒟} [F.CommShift ℤ] [G.CommShift ℤ]
     (α : F ⟶ G) {Y Z : 𝒞} (f : Z ⟶ Y⟦(1 : ℤ)⟧)
     (hα : α.app (Y⟦(1 : ℤ)⟧) ≫ (G.commShiftIso (1 : ℤ)).hom.app Y =
       (F.commShiftIso (1 : ℤ)).hom.app Y ≫ (α.app Y)⟦(1 : ℤ)⟧')
@@ -166,7 +166,7 @@ theorem Q_map₂CochainComplex_mappingConeδ_naturality
     Q_map₂CochainComplex_mappingConeδ φ X ≫
       (DerivedCategory.Q.map (((curriedTensor (Sheaf J (ModuleCat.{w} Λ))).map₂CochainComplex.map
         g).app Y))⟦(1 : ℤ)⟧' :=
-  Functor.map_comp_commShiftIso_naturality _ _
+  CategoryTheory.Functor.map_comp_commShiftIso_naturality _ _
     (CochainComplex.map₂CochainComplex_map_app_commShiftIso_hom_app g Y _ 1) _
 
 /-- **Tensoring on the right with a cone of an endomorphism preserves the products that
@@ -184,7 +184,7 @@ theorem isIso_lift_Q_map_map₂CochainComplex_mappingCone {ι : Type} [HasProduc
       (((curriedTensor (Sheaf J (ModuleCat.{w} Λ))).map₂CochainComplex.map (π j)).app
         (CochainComplex.mappingCone φ))) := by
   let B := (curriedTensor (Sheaf J (ModuleCat.{w} Λ))).map₂CochainComplex
-  exact isIso_lift_map_of_distTriang (F := B.flip.obj Y ⋙ DerivedCategory.Q)
+  exact CategoryTheory.Pretriangulated.isIso_lift_map_of_distTriang (F := B.flip.obj Y ⋙ DerivedCategory.Q)
     (G := B.flip.obj (CochainComplex.mappingCone φ) ⋙ DerivedCategory.Q) π
     (Functor.whiskerRight (B.flip.map φ) DerivedCategory.Q)
     (Functor.whiskerRight (B.flip.map (CochainComplex.mappingCone.inr φ)) DerivedCategory.Q)

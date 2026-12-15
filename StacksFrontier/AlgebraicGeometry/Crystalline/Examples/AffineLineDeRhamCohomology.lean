@@ -93,6 +93,7 @@ degree).
 * [Stacks Project, Tag 07LG](https://stacks.math.columbia.edu/tag/07LG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Crystalline
@@ -651,3 +652,4 @@ end AffineLineDeRham
 end Crystalline
 
 end
+end Stacks

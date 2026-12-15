@@ -48,9 +48,10 @@ Nothing here is K-flatness-specific; the file carries no mathematical content be
 identification of the two ring sheaves.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 noncomputable section
 
@@ -132,3 +133,4 @@ end StacksDraft.KFlat
 end
 
 end
+end Stacks

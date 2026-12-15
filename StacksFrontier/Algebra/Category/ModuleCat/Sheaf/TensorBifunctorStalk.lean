@@ -150,14 +150,16 @@ so no import cycle is created by a consumer of this file.
 * [Stacks Project, Tag 0GMW](https://stacks.math.columbia.edu/tag/0GMW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite CategoryTheory.Sheaf TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.CategoryTheory.Sheaf TopologicalSpace
 open scoped TensorProduct
 
 universe u
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {X : TopCat.{u}} (Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u})
 
@@ -167,7 +169,7 @@ variable {X : TopCat.{u}} (Osharp : Sheaf (Opens.grothendieckTopology ↥X) Comm
   presheaf := Osharp.obj
   IsSheaf := Osharp.property
 
-variable (F G : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)) (x : ↥X)
+variable (F G : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)) (x : ↥X)
 
 /-- The tensor product sheaf of `F` and `G`, as a presheaf of `Osharp.obj`-modules. -/
 @[reducible] noncomputable def tensorSheafVal :
@@ -179,7 +181,7 @@ noncomputable def tensorSheafGerm (U : Opens ↥X) (hx : x ∈ U)
     (m : F.val.obj (op U)) (n : G.val.obj (op U)) :
     ↑(TopCat.Presheaf.stalk (tensorSheafVal Osharp F G).presheaf x) :=
   TopCat.Presheaf.germ (tensorSheafVal Osharp F G).presheaf U x hx
-    (Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction Osharp).unit.app
+    (PresheafOfModules.Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction Osharp).unit.app
       (PresheafOfModules.tensorObj F.val G.val))
       (op U) (m ⊗ₜ[Osharp.obj.obj (op U)] n))
 
@@ -261,3 +263,4 @@ theorem tensorSheafStalkEquiv_tensorSheafGerm (U : Opens ↥X) (hx : x ∈ U)
 end PresheafOfModules
 
 end
+end Stacks

@@ -36,11 +36,13 @@ inclusion is witnessed by a closed point — while surjectivity lifts a construc
 
 @[expose] public section
 
+namespace Stacks
 open Set Topology
 
 variable {X : Type*} [TopologicalSpace X]
 
 namespace Topology.IsConstructible
+open scoped _root_.Topology.IsConstructible
 
 /-- A constructible set is locally cut out by locally closed sets: given a locally closed `Z` and
 a point `x ∈ Z`, the set `Z` can be shrunk to a locally closed `W` with `x ∈ W ⊆ Z` that lies
@@ -84,7 +86,7 @@ lemma exists_isLocallyClosed_subset {E : Set X} (hE : IsConstructible E) (hne : 
     ∃ Z, IsLocallyClosed Z ∧ Z.Nonempty ∧ Z ⊆ E := by
   obtain ⟨x, hx⟩ := hne
   obtain ⟨W, hWlc, hxW, -, hW⟩ :=
-    hE.exists_isLocallyClosed_subset_or_subset_compl univ isOpen_univ.isLocallyClosed x (mem_univ x)
+    (Topology.IsConstructible.exists_isLocallyClosed_subset_or_subset_compl hE univ isOpen_univ.isLocallyClosed x (mem_univ x))
   rcases hW with h | h
   · exact ⟨W, hWlc, ⟨x, hxW⟩, h⟩
   · exact absurd hx (h hxW)
@@ -92,6 +94,7 @@ lemma exists_isLocallyClosed_subset {E : Set X} (hE : IsConstructible E) (hne : 
 end Topology.IsConstructible
 
 namespace JacobsonSpace
+open scoped _root_.JacobsonSpace
 
 /-- The map `E ↦ E ∩ X₀` of Stacks 005Y, realized as the preimage of `E` under the inclusion
 `X₀ = closedPoints X ↪ X`. -/
@@ -174,7 +177,7 @@ lemma isRetrocompact_iff_isRetrocompact_restrictToClosedPoints [JacobsonSpace X]
 @[ega "IV 10.3.1" "partial", ega "IV 8.1.3" "more general"]
 lemma nonempty_inter_closedPoints_of_isConstructible [JacobsonSpace X] {E : Set X}
     (hE : IsConstructible E) (hne : E.Nonempty) : (E ∩ closedPoints X).Nonempty := by
-  obtain ⟨Z, hZlc, hZne, hZE⟩ := hE.exists_isLocallyClosed_subset hne
+  obtain ⟨Z, hZlc, hZne, hZE⟩ := (Topology.IsConstructible.exists_isLocallyClosed_subset hE hne)
   obtain ⟨y, hyZ, hycp⟩ := nonempty_inter_closedPoints hZne hZlc
   exact ⟨y, hZE hyZ, hycp⟩
 
@@ -287,3 +290,4 @@ theorem isOpen_compl_and_isRetrocompact_compl_iff_on_closedPoints [JacobsonSpace
   exact isOpen_and_isRetrocompact_iff_on_closedPoints hE.compl
 
 end JacobsonSpace
+end Stacks

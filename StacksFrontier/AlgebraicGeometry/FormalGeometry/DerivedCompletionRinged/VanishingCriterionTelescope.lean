@@ -105,15 +105,17 @@ enters it: the telescope resolution is needed only for the equivalence with (3).
 * [Stacks Project, Tag 08JC](https://stacks.math.columbia.edu/tag/08JC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
-open CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
+open _root_.CochainComplex.HomComplex
 open scoped IsMulCommutative
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u})
 
@@ -203,7 +205,7 @@ attribute [local instance high] hasWeakSheafifyAddCommGrpCatTelescope
 
 variable [HasWeakSheafify X.J CommRingCat.{u}] [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 omit [HasWeakSheafify X.J CommRingCat] [HasSheafify X.J AddCommGrpCat]
   [X.J.WEqualsLocallyBijective AddCommGrpCat] in
@@ -218,7 +220,7 @@ short complex whose short-exactness is `AlgebraicGeometry.RingedSite.awayTelesco
 abbrev awayTelescope :
     ShortComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :=
   ShortComplex.mk (awayTelescopeMap X h)
-    (Sigma.desc fun n : ℕ => colimit.ι (awayTelescopeSequence X h) n)
+    (Limits.Sigma.desc fun n : ℕ => colimit.ι (awayTelescopeSequence X h) n)
     (Stacks.MappingTelescope.telescope_general_hz (awayTelescopeSequence X h))
 
 /-- The colimit of `𝒪 --f--> 𝒪 --f--> ⋯` is `𝒪_f`. -/
@@ -267,10 +269,10 @@ def awaySigmaULiftCofanIsColimit :
         show SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⟶ _ from
           Sigma.ι (fun n : ℕ => (awaySequence X (awaySmulUnit X h)).obj n) i.down)) :=
   Cofan.IsColimit.mk _
-    (fun s => Sigma.desc fun n : ℕ => s.inj (ULift.up n))
+    (fun s => Limits.Sigma.desc fun n : ℕ => s.inj (ULift.up n))
     (fun s i => Sigma.ι_comp_desc _ i.down)
     (fun s m hm => by
-      refine Sigma.hom_ext m (Sigma.desc fun n : ℕ => s.inj (ULift.up n)) fun n => ?_
+      refine Sigma.hom_ext m (Limits.Sigma.desc fun n : ℕ => s.inj (ULift.up n)) fun n => ?_
       rw [Sigma.ι_comp_desc]
       exact hm (ULift.up n))
 
@@ -622,3 +624,4 @@ end Telescope
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

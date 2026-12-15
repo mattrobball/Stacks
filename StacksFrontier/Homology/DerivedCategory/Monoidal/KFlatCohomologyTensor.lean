@@ -71,15 +71,17 @@ without the formula that pins it down.
 * [The Stacks Project, Tag 068H](https://stacks.math.columbia.edu/tag/068H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open CategoryTheory.Category
 open CochainComplex.KFlatBifunctor
 
 universe w v u
 
 namespace CochainComplex.KFlatMonoidal
+open scoped _root_.CochainComplex
 
 variable {A : Type u} [Category.{v} A] [Abelian A] [MonoidalCategory A]
   [MonoidalPreadditive A]
@@ -545,3 +547,4 @@ end Derived
 end CochainComplex.KFlatMonoidal
 
 end
+end Stacks

@@ -93,7 +93,7 @@ theorem exists_mem_restrict_isoUnit_twistingSheaf {d : ℕ} {n c : ℤ} (hc : (n
     {x : AlgebraicGeometry.Proj 𝒜} (hx : x ∈ ProjShared.ratioLocus 𝒜 d) :
     ∃ V : (AlgebraicGeometry.Proj 𝒜).Opens, x ∈ V ∧
       Nonempty (Scheme.Modules.restrict (Y := AlgebraicGeometry.Proj 𝒜)
-          (twistingSheaf 𝒜 c) V.ι ≅
+          (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 c) V.ι ≅
         SheafOfModules.unit V.toScheme.ringCatSheaf) := by
   obtain ⟨e, f, g, hf, hg, hfx, hgx⟩ := (ProjShared.mem_ratioLocus_iff 𝒜 d x).mp hx
   exact ⟨ProjectiveSpectrum.basicOpen 𝒜 (f * g),
@@ -108,7 +108,7 @@ theorem exists_mem_restrict_isoUnit_twistingSheaf_of_adjoin
     (x : AlgebraicGeometry.Proj 𝒜) :
     ∃ V : (AlgebraicGeometry.Proj 𝒜).Opens, x ∈ V ∧
       Nonempty (Scheme.Modules.restrict (Y := AlgebraicGeometry.Proj 𝒜)
-          (twistingSheaf 𝒜 n) V.ι ≅
+          (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) V.ι ≅
         SheafOfModules.unit V.toScheme.ringCatSheaf) :=
   exists_mem_restrict_isoUnit_twistingSheaf 𝒜 (d := 1) (n := n) (c := n) (by simp)
     ((ProjTwistMono.ratioLocus_eq_top_of_adjoin_coe_degree_one 𝒜 hgen 1).ge
@@ -120,7 +120,7 @@ Tag 01MW at `d = 1` and `Y = Proj S`, stated on `Proj S` itself: the standard op
 @[ega "II 2.6.1" "more general", ega "II 3.2.5" "special case"]
 theorem isInvertibleModule_twistingSheaf_of_adjoin
     (hgen : Algebra.adjoin (𝒜 0) (𝒜 1 : Set A) = ⊤) (n : ℤ) :
-    Stacks.Ample.IsInvertibleModule (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 n) :=
+    Stacks.Ample.IsInvertibleModule (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) :=
   isInvertibleModule_of_forall_exists_restrict_isoUnit _
     (exists_mem_restrict_isoUnit_twistingSheaf_of_adjoin 𝒜 hgen n)
 

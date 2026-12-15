@@ -38,4 +38,4 @@ Lean.
 
 @[expose] public section
 
-add_to_stacks 08FL "a complex of `O`-modules is strictly perfect" IsStrictlyPerfect
+add_to_stacks 08FL "a complex of `O`-modules is strictly perfect" Stacks.IsStrictlyPerfect

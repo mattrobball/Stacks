@@ -45,7 +45,7 @@ variable {k k' : Type u} [Field k] [Field k'] [Algebra k k']
 /-- A smooth projective scheme over a field is quasi-separated. -/
 instance quasiSeparatedSpace_toScheme (X : (SmoothProjectiveScheme k).FullSubcategory) :
     QuasiSeparatedSpace ((toScheme k).obj X) := by
-  have := (isProjective X).isProper
+  have := (WeilCohomology.SmoothProjectiveScheme.isProjective X).isProper
   exact quasiSeparatedSpace_of_quasiSeparated X.obj.hom
 
 /-- **The square of global sections of a base change along `Spec(k') → Spec(k)` is a pushout**,

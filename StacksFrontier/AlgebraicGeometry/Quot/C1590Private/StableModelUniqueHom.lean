@@ -22,11 +22,13 @@ point (Stacks 0E89), and the local isomorphisms glue.
 * [Stacks Project, Tag 0E89](https://stacks.math.columbia.edu/tag/0E89)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -51,3 +53,4 @@ theorem IsStableModel.exists_hom (h0E6F : HasEtaleLocalSchemeCharts B hZ) {g : â
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

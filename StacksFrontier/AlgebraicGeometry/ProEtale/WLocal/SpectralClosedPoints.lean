@@ -30,9 +30,11 @@ closedness in the subspace topology of the connected component and is what the c
 * [Stacks Project, Tag 004T](https://stacks.math.columbia.edu/tag/004T)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace SpectralSpace
+open scoped _root_.SpectralSpace
 
 /-- Every connected component of a spectral space contains a point that is closed in the
 ambient space. -/
@@ -44,3 +46,4 @@ theorem exists_isClosed_singleton_mem_connectedComponent
 end SpectralSpace
 
 end
+end Stacks

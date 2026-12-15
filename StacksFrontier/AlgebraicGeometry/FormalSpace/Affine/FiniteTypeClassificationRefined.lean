@@ -67,9 +67,10 @@ is the diagram of spectra of a `FiniteTypeAlgebraSystem`.
   structure map of `ofAffineSchemeDiagram` is the given structure morphism, up to `isoSpec`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -81,7 +82,7 @@ namespace FiniteTypeAlgebraSystem
 
 attribute [local instance] bigFppfOver_subcanonical
 
-attribute [local instance] Sheaf.sheafifiedYoneda_full Sheaf.sheafifiedYoneda_faithful
+attribute [local instance] CategoryTheory.Sheaf.sheafifiedYoneda_full CategoryTheory.Sheaf.sheafifiedYoneda_faithful
 
 attribute [local instance] idealBasisFunctor_final
 
@@ -202,8 +203,8 @@ end FiniteTypeAlgebraSystem
 
 namespace FiniteTypeAlgebraSystem
 
-attribute [local instance] bigFppfOver_subcanonical Sheaf.sheafifiedYoneda_full
-  Sheaf.sheafifiedYoneda_faithful
+attribute [local instance] bigFppfOver_subcanonical CategoryTheory.Sheaf.sheafifiedYoneda_full
+  CategoryTheory.Sheaf.sheafifiedYoneda_faithful
 
 end FiniteTypeAlgebraSystem
 
@@ -214,3 +215,4 @@ end FiniteTypeAlgebraSystem
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -11,15 +11,17 @@ slice-as-a-ringed-site spelling: sheafification of abelian sheaves on the slice 
 the cocontinuity of the functor of the chart-scheme identification.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (U : AlgebraicSpaces B S hS) (W : (smallEtaleRingedSite B S hS U.obj U.property).C)
 
 /-- Sheafification of abelian sheaves on the slice at a chart, in the same slice-as-a-ringed-site
@@ -41,3 +43,4 @@ theorem isCocontinuous_chartSchemeIdentification_functor :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

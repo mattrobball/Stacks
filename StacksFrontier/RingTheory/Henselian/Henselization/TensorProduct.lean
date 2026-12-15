@@ -38,8 +38,9 @@ structure of `S^h` over its localization extends the canonical map from the tens
 
 @[expose] public section
 
-open IsLocalRing
-open scoped TensorProduct
+namespace Stacks
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u v
 
@@ -418,3 +419,4 @@ theorem exists_unique_prime_isHenselization_tensorProduct [Algebra R Sq] [Algebr
     hleft hl (hright.trans hr.symm)
 
 end IsLocalRing.IsHenselization
+end Stacks

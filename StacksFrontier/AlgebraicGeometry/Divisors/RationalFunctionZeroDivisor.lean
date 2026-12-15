@@ -71,14 +71,14 @@ section ZeroDivisor
 variable {X : Scheme.{u}}
 
 /-- On a reduced scheme the ring of sections over an empty open is the zero ring. -/
-theorem subsingleton_sections_of_not_nonempty [IsReduced X] (U : X.Opens) (hU : ¬ Nonempty U) :
+theorem subsingleton_sections_of_not_nonempty [AlgebraicGeometry.IsReduced X] (U : X.Opens) (hU : ¬ Nonempty U) :
     Subsingleton Γ(X, U) := by
   have hbot : X.basicOpen (1 : Γ(X, U)) = ⊥ := by
     rw [Scheme.basicOpen_one]
     exact eq_bot_iff.2 fun x hx => (hU ⟨⟨x, hx⟩⟩).elim
   exact subsingleton_of_zero_eq_one ((AlgebraicGeometry.basicOpen_eq_bot_iff _).1 hbot).symm
 
-variable [IsIntegral X]
+variable [AlgebraicGeometry.IsIntegral X]
 
 /-- The image of a section in the function field does not change under restriction. -/
 theorem germToFunctionField_map {U V : X.Opens} (i : V ⟶ U) [Nonempty U] [Nonempty V]
@@ -283,13 +283,13 @@ variable [IsEffectiveCartierDivisor D]
 
 /-- **`𝒪_X(D)` is invertible**, at the index `X.presheaf`, `X.ringCatSheaf.2`. -/
 instance isInvertible_modulesInvertibleSheaf :
-    _root_.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
+    AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
       (modulesInvertibleSheaf D) :=
   stacksIsInvertible_invertibleSheaf D
 
 /-- **The pullback of `𝒪_X(D)` along any morphism is invertible.** -/
 theorem isInvertible_pullback_modulesInvertibleSheaf {Z : Scheme.{u}} (g : Z ⟶ X) :
-    _root_.AlgebraicGeometry.SheafOfModules.IsInvertible Z.toRingedSpace.presheaf
+    AlgebraicGeometry.SheafOfModules.IsInvertible Z.toRingedSpace.presheaf
       (structureSheafRing Z.toRingedSpace).property
       ((Scheme.Modules.pullback g).obj (modulesInvertibleSheaf D)) :=
   @Stacks.RingedSpace.algebraicGeometryIsInvertible_modulePullback Z.toRingedSpace
@@ -311,7 +311,7 @@ pullback of `1_D` to `g^* 𝒪_X(D)` does not vanish at `z` exactly when `g z �
 theorem nonvanishingLocus_pullbackGlobalSections_canonicalSections {Z : Scheme.{u}}
     (g : Z ⟶ X) :
     Stacks.Ample.nonvanishingLocus ((Scheme.Modules.pullback g).obj (modulesInvertibleSheaf D))
-        (pullbackGlobalSections g (modulesInvertibleSheaf D) (canonicalGlobalSection D)) =
+        (AlgebraicGeometry.pullbackGlobalSections g (modulesInvertibleSheaf D) (canonicalGlobalSection D)) =
       g.base ⁻¹' (D.supportSet)ᶜ := by
   rw [← Stacks.NonvanishingPullback.preimage_nonvanishingLocus_pullbackGlobalSections,
     nonvanishingLocus_canonicalGlobalSection]
@@ -322,7 +322,7 @@ theorem exists_section_pullback_modulesInvertibleSheaf {Z : Scheme.{u}} (g : Z �
       z ∈ Stacks.Ample.nonvanishingLocus
           ((Scheme.Modules.pullback g).obj (modulesInvertibleSheaf D)) s ↔
         g z ∉ D.supportSet :=
-  ⟨pullbackGlobalSections g (modulesInvertibleSheaf D) (canonicalGlobalSection D),
+  ⟨AlgebraicGeometry.pullbackGlobalSections g (modulesInvertibleSheaf D) (canonicalGlobalSection D),
     fun z => by
     rw [nonvanishingLocus_pullbackGlobalSections_canonicalSections]
     exact Iff.rfl⟩

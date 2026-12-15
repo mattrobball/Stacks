@@ -42,15 +42,17 @@ to `V` is induced by a separated quasi-compact morphism of schemes locally of fi
 * [Stacks Project, Tag 0512](https://stacks.math.columbia.edu/tag/0512)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace AlgebraicStacks
 
@@ -59,9 +61,9 @@ section Represented
 variable {𝒜 𝒞 : AlgebraicStacks.{u, w} B S hS} (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
   (eF : StacksRepresentableCFG.EquivalenceOver
-    𝒜.val.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+    𝒜.val.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
   (eG : StacksRepresentableCFG.EquivalenceOver
-    𝒞.val.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
+    𝒞.val.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
   (k : 𝒜 ⟶ 𝒞)
 
 include hF hG eF eG in
@@ -138,7 +140,7 @@ surjective, universally closed 1-morphism `p : X' ⟶ 𝒳` satisfying the exist
 valuative criterion, and a separated quasi-compact morphism `φ : X' ⟶ Spec A` locally of finite
 type with `p ≫ f` 2-isomorphic to the 1-morphism induced by `φ`. -/
 theorem exists_schemeCover_of_algebraicSpaceCover
-    (A : CommRingCat.{u}) (hA : B.Contains (Spec A)) (a₀ : Spec A ⟶ S)
+    (A : CommRingCat.{u}) (hA : B.Contains (AlgebraicGeometry.Spec A)) (a₀ : AlgebraicGeometry.Spec A ⟶ S)
     {𝒳 : AlgebraicStacks.{u, w} B S hS}
     (f : 𝒳 ⟶ schemeStack.{u, w} B S hS (siteObject B S hS hA a₀))
     (hsep : IsSeparated B S hS f) (hft : IsFiniteType B S hS f)
@@ -150,44 +152,44 @@ theorem exists_schemeCover_of_algebraicSpaceCover
       UniversallyClosed B S hS p ∧ ValuativeCriterion.Existence B S hS p ∧
       Stack.IsSurjective B S hS p ∧
       _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map φ) ∧
-      LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map φ) ∧
-      QuasiCompact ((BigFppfOver.toScheme B S hS).map φ) ∧
+      AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map φ) ∧
+      AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map φ) ∧
       Nonempty (p ≫ f ≅ schemeStackMap.{u, w} B S hS φ) := by
   let V := siteObject B S hS hA a₀
   let k := a ≫ f
   let eX : StacksRepresentableCFG.EquivalenceOver
       (algebraicSpaceStack.{u, w} B S hS X hX).val.val.p
-      (presheafOfCategories (X ⋙ typeToCat)).p := StacksRepresentableCFG.EquivalenceOver.refl _
-  let eV := PresheafOfCategories.sliceElementsEquivalenceOver V
+      (CategoryTheory.presheafOfCategories (X ⋙ typeToCat)).p := StacksRepresentableCFG.EquivalenceOver.refl _
+  let eV := CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V
   have hyV := isAlgebraicSpace_yoneda B S hS V
   have hksep : IsSeparated B S hS k := isSeparated_comp B S hS a f ha.1 hsep
   have hkft : IsFiniteType B S hS k := isFiniteType_comp B S hS a f ha.2.1 hft
   let gX := representingMap B S hS (algebraicSpaceStack.{u, w} B S hS X hX).val
-    (schemeStack.{u, w} B S hS V).val X (yoneda.obj V) eX eV k.hom
-  have hgsep := (isSeparated_iff_representingMap B S hS X (yoneda.obj V) hX hyV eX eV k).1 hksep
+    (schemeStack.{u, w} B S hS V).val X (CategoryTheory.yoneda.obj V) eX eV k.hom
+  have hgsep := (isSeparated_iff_representingMap B S hS X (CategoryTheory.yoneda.obj V) hX hyV eX eV k).1 hksep
   have hglft :=
-    (isLocallyOfFiniteType_iff_representingMap B S hS X (yoneda.obj V) hX hyV eX eV k).1 hkft.1
+    (isLocallyOfFiniteType_iff_representingMap B S hS X (CategoryTheory.yoneda.obj V) hX hyV eX eV k).1 hkft.1
   have hgqc :=
-    (isQuasiCompactMorphism_iff_representingMap B S hS X (yoneda.obj V) hX hyV eX eV k).1 hkft.2
+    (isQuasiCompactMorphism_iff_representingMap B S hS X (CategoryTheory.yoneda.obj V) hX hyV eX eV k).1 hkft.2
   obtain ⟨X', ψ, p₀, hp₀, hp₀s, hp₀g, hψ⟩ :=
     Space.exists_chowSchemeCover_over_spec B S hS A hA a₀ hX gX hgsep ⟨hglft, hgqc⟩
-  let eX' := PresheafOfCategories.sliceElementsEquivalenceOver X'
+  let eX' := CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver X'
   have hyX' := isAlgebraicSpace_yoneda B S hS X'
   obtain ⟨c, hc⟩ := exists_oneMorphism_representingMap_eq B S hS
     (𝒳 := schemeStack.{u, w} B S hS X') (𝒴 := algebraicSpaceStack.{u, w} B S hS X hX)
-    (yoneda.obj X') X eX' eX p₀
+    (CategoryTheory.yoneda.obj X') X eX' eX p₀
   have hcUC : UniversallyClosed B S hS c :=
-    universallyClosed_of_representingMap B S hS (yoneda.obj X') X hyX' hX eX' eX c
+    universallyClosed_of_representingMap B S hS (CategoryTheory.yoneda.obj X') X hyX' hX eX' eX c
       (hc ▸ hp₀.2.2)
   have hcsep : IsSeparated B S hS c :=
-    (isSeparated_iff_representingMap B S hS (yoneda.obj X') X hyX' hX eX' eX c).2 (hc ▸ hp₀.1)
+    (isSeparated_iff_representingMap B S hS (CategoryTheory.yoneda.obj X') X hyX' hX eX' eX c).2 (hc ▸ hp₀.1)
   have hcex : ValuativeCriterion.Existence B S hS c :=
     valuativeCriterionExistence_of_universallyClosed B S hS
       (isQuasiSeparated_of_isSeparated B S hS hcsep) hcUC
   have haex : ValuativeCriterion.Existence B S hS a :=
     (valuativeCriterion_of_isProper B S hS a (isQuasiSeparated_of_isSeparated B S hS ha.1) ha).2
   have hcsurj : Stack.IsSurjective B S hS c :=
-    isSurjective_of_isSurjective_representingMap B S hS (yoneda.obj X') X hyX' hX eX' eX c
+    isSurjective_of_isSurjective_representingMap B S hS (CategoryTheory.yoneda.obj X') X hyX' hX eX' eX c
       (hc ▸ hp₀s)
   refine ⟨X', c ≫ a, ψ, universallyClosed_comp B S hS c a hcUC ha.2.2,
     valuativeCriterionExistence_comp B S hS c a hcex haex, ?_, hψ.isSeparated,
@@ -197,11 +199,11 @@ theorem exists_schemeCover_of_algebraicSpaceCover
     obtain ⟨z, hz⟩ := hcsurj y
     exact ⟨z, by rw [pointsMap_comp, Function.comp_apply, hz, hy]⟩
   · have h1 : representingMap B S hS (schemeStack.{u, w} B S hS X').val
-        (schemeStack.{u, w} B S hS V).val (yoneda.obj X') (yoneda.obj V) eX' eV
-        (c.hom ≫ k.hom) = yoneda.map ψ := by
-      rw [representingMap_comp B S hS (yoneda.obj X') X (yoneda.obj V) eX' eX eV c.hom k.hom, hc]
+        (schemeStack.{u, w} B S hS V).val (CategoryTheory.yoneda.obj X') (CategoryTheory.yoneda.obj V) eX' eV
+        (c.hom ≫ k.hom) = CategoryTheory.yoneda.map ψ := by
+      rw [representingMap_comp B S hS (CategoryTheory.yoneda.obj X') X (CategoryTheory.yoneda.obj V) eX' eX eV c.hom k.hom, hc]
       exact hp₀g
-    have h3 : siteMap B S hS (c ≫ k) = ψ := Functor.map_injective yoneda
+    have h3 : siteMap B S hS (c ≫ k) = ψ := Functor.map_injective CategoryTheory.yoneda
       ((representingMap_eq_yoneda_map_baseMap B S hS ((c ≫ k).hom.hom)).symm.trans h1)
     exact ⟨α_ c a f ≪≫ schemeStackMapIso B S hS (c ≫ k) ≪≫
       eqToIso (congrArg (schemeStackMap.{u, w} B S hS) h3)⟩
@@ -211,3 +213,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -25,13 +25,15 @@ map of Stacks 0DJ7.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
-open scoped TensorProduct ChangeOfRings
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
+open scoped _root_.TensorProduct ChangeOfRings
 open CochainComplex.DerivedExtensionScalars StacksDraft.DerivedExtensionScalarsComp
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
@@ -62,7 +64,7 @@ up to isomorphisms `Q N ≅ K` with `N` K-flat and `K' ≅ Q Z`, the class of a 
 theorem exists_complexDatum (K : DerivedCategory (ModuleCat.{u} A))
     (K' : DerivedCategory (ModuleCat.{u} A'))
     (φ : (totalDerivedExtensionScalars.{u, u, u} (algebraMap A A')).functor.obj K ⟶ K') :
-    ∃ (N : CochainComplex (ModuleCat.{u} A) ℤ) (_ : N.KFlat) (e : DerivedCategory.Q.obj N ≅ K)
+    ∃ (N : CochainComplex (ModuleCat.{u} A) ℤ) (_ : (Stacks.CochainComplex.KFlat N)) (e : DerivedCategory.Q.obj N ≅ K)
       (Z : CochainComplex (ModuleCat.{u} A') ℤ) (v : K' ≅ DerivedCategory.Q.obj Z)
       (α : ((ModuleCat.extendScalars (algebraMap A A')).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj N ⟶ Z),
@@ -305,13 +307,13 @@ omit [Algebra R A'] [IsScalarTower R A A'] [IsScalarTower R R' A'] [Algebra R A'
 isomorphism. -/
 theorem isIso_extendScalars_unit (hτ : Function.Bijective (algebraMap A' A'₂))
     (Z : CochainComplex (ModuleCat.{u} A') ℤ) :
-    IsIso ((Adjunction.mapHomologicalComplexAdjunction
+    IsIso ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
       (ModuleCat.extendRestrictScalarsAdj (algebraMap A' A'₂))
         (ComplexShape.up ℤ)).unit.app Z) := by
   let e := RingEquiv.ofBijective (algebraMap A' A'₂) hτ
   have : (ModuleCat.restrictScalars (algebraMap A' A'₂)).IsEquivalence :=
     (ModuleCat.restrictScalarsEquivalenceOfRingEquiv e).isEquivalence_functor
-  have : ∀ i, IsIso (((Adjunction.mapHomologicalComplexAdjunction
+  have : ∀ i, IsIso (((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
       (ModuleCat.extendRestrictScalarsAdj (algebraMap A' A'₂)) (ComplexShape.up ℤ)).unit.app Z).f
         i) := fun i =>
     (ModuleCat.extendRestrictScalarsAdj (algebraMap A' A'₂)).isIso_unit_app_of_iso
@@ -435,7 +437,7 @@ theorem isIso_ringBaseChangeCohomologyMap_target (hτ : Function.Bijective (alge
   have := hε
   let ζ : Z ⟶ ((ModuleCat.restrictScalars (algebraMap A' A'₂)).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj Z₂ :=
-    (Adjunction.mapHomologicalComplexAdjunction
+    (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
       (ModuleCat.extendRestrictScalarsAdj (algebraMap A' A'₂)) (ComplexShape.up ℤ)).unit.app Z
   have : IsIso ζ := isIso_extendScalars_unit hτ Z
   have hinv : ∀ i (m : N.X i), ((inv τN).f i).hom ((1 : A'₂) ⊗ₜ[A, algebraMap A A'₂] m) =
@@ -495,3 +497,4 @@ theorem isLocalization_bot_of_bijective {C D : Type u} [CommRing C] [CommRing D]
     exact isUnit_one) h
 
 end RingTheory.TorIndependence
+end Stacks

@@ -13,11 +13,13 @@ interchange law holds.
 
 @[expose] public section
 
+namespace Stacks
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.NatTrans
+open scoped _root_.CategoryTheory.NatTrans
 
 variable {A : Type u₁} {B : Type u₂} {C : Type u₃} {D : Type u₄}
   [Category.{v₁} A] [Category.{v₂} B] [Category.{v₃} C] [Category.{v₄} D]
@@ -74,3 +76,4 @@ theorem vcomp_hcomp_formal_properties :
     fun t t' s s' => horiz_vert_interchange t t' s s'⟩
 
 end CategoryTheory.NatTrans
+end Stacks

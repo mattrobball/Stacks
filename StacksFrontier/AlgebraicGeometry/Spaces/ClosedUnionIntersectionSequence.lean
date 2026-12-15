@@ -103,21 +103,23 @@ checks types at a reduced transparency.
 * [Stacks Project, Tag 03MB](https://stacks.math.columbia.edu/tag/03MB)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Quotients by a meet and by a join -/
 
 section Lattice
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **The kernel of a morphism into a biproduct is the meet of the kernels of its two
@@ -278,7 +280,7 @@ end Lattice
 
 section Restriction
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- A smaller closed subspace has a larger kernel of the structure projection.  This is
@@ -335,7 +337,7 @@ end Restriction
 
 section Sequence
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (Y Z : ClosedSubspaces B S hS X.obj)
 
 /-- **The first map of the sequence of Stacks 0CZ1**, `𝒪_{Y ∪ Z} ⟶ 𝒪_Y × 𝒪_Z`: the lift of the
@@ -445,3 +447,4 @@ end Sequence
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -22,13 +22,13 @@ categories of schemes in the duality library (the locally small model) need.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open RingedSpaceModuleAdjunction AlgebraicGeometry.RingedSpace.KFlatDerivedPullback
+open _root_.Stacks.RingedSpaceModuleAdjunction _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback
 
 namespace Stacks.AlgebraicGeometry.TopDegreeBaseChange
 
 universe w₁ w₂ u
 
-open DerivedCategory
+open _root_.DerivedCategory
 
 variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
   [HasDerivedCategory.{w₁} (SheafOfModules.{u} (structureSheafRing X))]
@@ -48,7 +48,7 @@ def homologyDerivedPullbackSingleIsoAnyModel
     (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullbackComparison f).app
       ((HomotopyCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing Y)) d).obj M) ≫
     DerivedCategory.Qh.map
-      ((Functor.mapHomotopyCategorySingleFunctor (modulePullback f) d).hom.app M) ≫
+      ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePullback f) d).hom.app M) ≫
     (singleFunctorIsoCompQh (SheafOfModules.{u} (structureSheafRing X)) d).inv.app
       ((modulePullback f).obj M)
   -- the comparison `Lf^*(Q P) ⟶ Q(f^* P)` is invertible on degree-`d` cohomology for every

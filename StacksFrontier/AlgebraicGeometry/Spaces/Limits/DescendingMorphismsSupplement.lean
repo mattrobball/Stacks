@@ -48,21 +48,23 @@ The declarations below restate, under weaker hypotheses or at more general unive
 of this file whose statements are kept as they are above. Each carries the name of the declaration
 it generalizes with the suffix `_of_chartsBounded` (or `OfChartsBounded` for a definition). -/
 
+namespace Stacks
 universe u
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 084W.** The standing situation for descending a property of a
 morphism of algebraic spaces along a directed limit: a directed inverse system of algebraic
 spaces over `S` with affine transition morphisms and algebraic limit, a distinguished stage of
 the system, and a morphism of quasi-compact quasi-separated algebraic spaces over that
 stage. -/
-structure MorphismDescentSystemOfChartsBounded (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (hZ : B.Contains (⊤_ Scheme.{u})) (I : Type u) [Preorder I]
+structure MorphismDescentSystemOfChartsBounded (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (I : Type u) [Preorder I]
     [IsDirected I (· ≤ ·)] where
   /-- The inverse system `(B_i)` of presheaves on the big fppf site over `S`. -/
   base : Iᵒᵖ ⥤ ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
@@ -108,8 +110,8 @@ structure MorphismDescentSystemOfChartsBounded (B : BigFppfSite.{u}) (S : Scheme
 
 namespace MorphismDescentSystemOfChartsBounded
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : MorphismDescentSystemOfChartsBounded B S hS hZ I)
 
 /-- The transition morphism `B_i ⟶ B₀` from a stage `i` at or beyond the distinguished stage
@@ -248,3 +250,4 @@ end MorphismDescentSystemOfChartsBounded
 end AlgebraicGeometry.Space
 
 end
+end Stacks

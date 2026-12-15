@@ -31,7 +31,8 @@ fibre functors from a section of the pro-representing cofiltered system.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
 open scoped FintypeCatDiscrete
 
 universe u v
@@ -146,7 +147,7 @@ private theorem nonempty_fiberFunctor_iso
   have : IsIso (f ≫ g) := PreGaloisCategory.FibreFunctor.end_isIso F (End.of (f ≫ g))
   have : IsIso (g ≫ f) := PreGaloisCategory.FibreFunctor.end_isIso H (End.of (g ≫ f))
   have : Mono f := mono_of_mono f g
-  have : IsSplitEpi f := IsSplitEpi.mk' ⟨inv (g ≫ f) ≫ g, by simp⟩
+  have : IsSplitEpi f := IsSplitEpi.mk' ⟨CategoryTheory.inv (g ≫ f) ≫ g, by simp⟩
   have : IsIso f := isIso_of_mono_of_isSplitEpi f
   exact ⟨asIso f⟩
 
@@ -184,3 +185,4 @@ public theorem nonempty_iso_forget_of_preservesFiniteLimits_and_colimits
   exact ⟨isoWhiskerRight e FintypeCat.incl⟩
 
 end CategoryTheory
+end Stacks

@@ -64,6 +64,7 @@ canonical.
 * [Stacks Project, Tag 07N5](https://stacks.math.columbia.edu/tag/07N5)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -76,8 +77,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -277,7 +278,7 @@ end Kaehler
 
 section Family
 
-open DeRhamPair DividedPowers
+open DeRhamPair _root_.DividedPowers
 
 variable {A : Type u} [CommRing A] {B : DividedPowerRing.{u}} [Algebra A B] {ι : Type*}
   [Fintype ι] [DecidableEq ι] {R : ι → Type*}
@@ -522,7 +523,7 @@ end Envelope
 
 section Crystalline
 
-open DeRhamPair DividedPowers
+open DeRhamPair _root_.DividedPowers
 
 variable {S : GlobalCrystallineSituation.{u}} [IsAffine S.S.scheme]
   (hp : IsNilpotent (S.p : Γ(S.S.scheme, ⊤))) {n : ℕ} {U : Fin (n + 1) → S.X.Opens}
@@ -699,3 +700,5 @@ theorem slotSum_oneFormsMap {m : ℕ} (h : Fin (m + 1) → Fin (n + 1)) {T' : Th
 end Crystalline
 
 end Crystalline.GlobalCrystallineSituation.CechEnvelope
+end
+end Stacks

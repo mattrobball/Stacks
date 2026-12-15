@@ -86,13 +86,13 @@ theorem gradedAlgebraSheafMap_right_ungradedIncl {Z : Scheme.{u}}
 truncating `ψ` and including `ℬ_{≥0}` in `ℬ`. -/
 theorem algebraPullback_map_inclusion_comp :
     (algebraPullback g).map
-        (gradedAlgebraSheafMap Y (inclusion 𝒞) (isCommutative_nonnegTruncation 𝒞 hc) hc) ≫
+        (gradedAlgebraSheafMap Y (AlgebraicGeometry.NonnegTruncation.inclusion 𝒞) (isCommutative_nonnegTruncation 𝒞 hc) hc) ≫
         comparison g 𝒞 hc ≫ gradedAlgebraSheafMap X ψ (pbGraded_mul_comm g 𝒞 hc) hb =
       comparison g (nonnegTruncation 𝒞) (isCommutative_nonnegTruncation 𝒞 hc) ≫
         gradedAlgebraSheafMap X (nonnegTruncationComm g 𝒞) _
           (isCommutative_nonnegTruncation (pbGraded g 𝒞) (pbGraded_mul_comm g 𝒞 hc)) ≫
         gradedAlgebraSheafMap X (unitalHom ψ) _ (isCommutative_nonnegTruncation ℬ hb) ≫
-        gradedAlgebraSheafMap X (inclusion ℬ) _ hb := by
+        gradedAlgebraSheafMap X (AlgebraicGeometry.NonnegTruncation.inclusion ℬ) _ hb := by
   apply ((algebraPullbackPushforwardAdjunction g).homEquiv _ _).injective
   rw [Adjunction.homEquiv_unit, Adjunction.homEquiv_unit, Functor.map_comp, ← Category.assoc,
     Adjunction.unit_naturality, Category.assoc, Functor.map_comp, ← Category.assoc
@@ -106,10 +106,10 @@ theorem algebraPullback_map_inclusion_comp :
   change ((gradedAlgebraSheafMap X ψ (pbGraded_mul_comm g 𝒞 hc) hb).right.hom.app
         (op (g ⁻¹ᵁ V))).hom
       (((pushforwardHom g 𝒞 hc).right.hom.app (op V)).hom
-        (((gradedAlgebraSheafMap Y (inclusion 𝒞) (isCommutative_nonnegTruncation 𝒞 hc)
+        (((gradedAlgebraSheafMap Y (AlgebraicGeometry.NonnegTruncation.inclusion 𝒞) (isCommutative_nonnegTruncation 𝒞 hc)
             hc).right.hom.app (op V)).hom
           ((nonnegTruncation 𝒞).ungradedIncl n x))) =
-    ((gradedAlgebraSheafMap X (inclusion ℬ) (isCommutative_nonnegTruncation ℬ hb) hb).right.hom.app
+    ((gradedAlgebraSheafMap X (AlgebraicGeometry.NonnegTruncation.inclusion ℬ) (isCommutative_nonnegTruncation ℬ hb) hb).right.hom.app
         (op (g ⁻¹ᵁ V))).hom
       (((gradedAlgebraSheafMap X (unitalHom ψ)
           (isCommutative_nonnegTruncation (pbGraded g 𝒞) (pbGraded_mul_comm g 𝒞 hc))
@@ -121,7 +121,7 @@ theorem algebraPullback_map_inclusion_comp :
           (((pushforwardHom g (nonnegTruncation 𝒞)
               (isCommutative_nonnegTruncation 𝒞 hc)).right.hom.app (op V)).hom
             ((nonnegTruncation 𝒞).ungradedIncl n x))))
-  rw [gradedAlgebraSheafMap_right_ungradedIncl (inclusion 𝒞)
+  rw [gradedAlgebraSheafMap_right_ungradedIncl (AlgebraicGeometry.NonnegTruncation.inclusion 𝒞)
       (isCommutative_nonnegTruncation 𝒞 hc) hc (op V) n x,
     pushforwardHom_ungradedIncl g 𝒞 hc V n]
   erw [gradedAlgebraSheafMap_right_ungradedIncl ψ (pbGraded_mul_comm g 𝒞 hc) hb]
@@ -141,13 +141,13 @@ theorem algebraPullback_map_inclusion_comp :
 shape in which they are assembled downstream. -/
 theorem algebraPullback_map_inclusion_comp_hom [hψ : ∀ n, IsIso (ψ.app n)] :
     (algebraPullback g).map
-        (gradedAlgebraSheafMap Y (inclusion 𝒞) (isCommutative_nonnegTruncation 𝒞 hc) hc) ≫
+        (gradedAlgebraSheafMap Y (AlgebraicGeometry.NonnegTruncation.inclusion 𝒞) (isCommutative_nonnegTruncation 𝒞 hc) hc) ≫
         (comparisonIso g 𝒞 hc ≪≫
           gradedAlgebraSheafIso X (pbGraded_mul_comm g 𝒞 hc) hb ψ).hom =
       (nonnegTruncationAlgebraSheafComparisonIso g 𝒞 hc ≪≫
           nonnegTruncationAlgebraSheafIso (pbGraded g 𝒞) ℬ (pbGraded_mul_comm g 𝒞 hc) hb ψ
             (fun _ => inferInstance)).hom ≫
-        gradedAlgebraSheafMap X (inclusion ℬ) (isCommutative_nonnegTruncation ℬ hb) hb := by
+        gradedAlgebraSheafMap X (AlgebraicGeometry.NonnegTruncation.inclusion ℬ) (isCommutative_nonnegTruncation ℬ hb) hb := by
   rw [Iso.trans_hom, Iso.trans_hom]
   exact (algebraPullback_map_inclusion_comp g 𝒞 hc ℬ hb ψ).trans
     ((Category.assoc _ _ _).symm.trans (Category.assoc _ _ _).symm)

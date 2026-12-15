@@ -61,10 +61,11 @@ derived categories.
 * [Stacks Project, Tag 08CZ](https://stacks.math.columbia.edu/tag/08CZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits ComplexShape Opposite
-open CochainComplex.HomComplex
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.ComplexShape Opposite
+open _root_.CochainComplex.HomComplex
 
 universe u
 
@@ -435,3 +436,4 @@ end Diagram
 end Koszul.DerivedSystem
 
 end
+end Stacks

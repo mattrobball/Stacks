@@ -38,18 +38,20 @@ the statement is the specialisation of
 * [Stacks Project, Tag 06W0](https://stacks.math.columbia.edu/tag/06W0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : Type v} [Category.{w} 𝒳] [Category.{w} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p)
 
 include hp hq hf in
@@ -97,7 +99,7 @@ variable [EssentiallySmall.{u} 𝒳] [EssentiallySmall.{u} 𝒴]
 
 /-- The associated sites of an essentially small fibred category are essentially small. -/
 local instance essentiallySmall_ringedSite_C {𝒵 : Type v} [Category.{w} 𝒵]
-    [EssentiallySmall.{u} 𝒵] (r : 𝒵 ⥤ BigFppfOver B S hS) (hr : r.IsFiberedInGroupoids)
+    [EssentiallySmall.{u} 𝒵] (r : 𝒵 ⥤ BigFppfOver B S hS) (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r))
     (τ : SiteKind) : EssentiallySmall.{u} (FibredSite.ringedSite B S hS r hr τ).C :=
   inferInstanceAs (EssentiallySmall.{u} 𝒵)
 
@@ -136,10 +138,11 @@ def modulePullbackInternalHomSheafSmallIso
 end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.Stack.essentiallySmall_ringedSite_C
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
 
 /-- **The inverse image along a 1-morphism of algebraic stacks commutes with the internal Hom**
@@ -153,8 +156,9 @@ def fppfModulesPullbackInternalHomIso (F G : Stack.fppfModules B S hS 𝒴) :
         ((fppfModulesPullback B S hS f).obj F) ((fppfModulesPullback B S hS f).obj G) :=
   modulePullbackInternalHomSheafSmallIso B S hS 𝒳.val.val.p 𝒴.val.val.p
     𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-    (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor_comp_p f.hom) F G
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) F G
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

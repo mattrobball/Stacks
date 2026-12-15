@@ -19,15 +19,17 @@ a base-changed covering with the base changes of the overlaps.
   square of test schemes over `Y` with cartesian underlying square to a cartesian square.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The algebraic spaces represented by a cartesian square of schemes of the site form a
 cartesian square.**  The Yoneda embedding preserves fibre products and the algebraic spaces are
@@ -65,3 +67,4 @@ theorem isPullback_baseChangeMap_of_isPullback {X Y : AlgebraicSpaces B S hS} (f
 end AlgebraicGeometry.Space
 
 end
+end Stacks

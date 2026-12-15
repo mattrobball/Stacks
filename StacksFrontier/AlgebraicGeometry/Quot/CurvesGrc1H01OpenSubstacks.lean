@@ -28,13 +28,15 @@ and isomorphic, along every base change, to the pullback of `R¹f_*𝒪_X`.
 * [Stacks Project, Tag 0E6L](https://stacks.math.columbia.edu/tag/0E6L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -84,3 +86,4 @@ theorem curvesGrc1_le_curvesH01_isOpenSubstack_and_firstHigherDirectImage :
 end AlgebraicGeometry
 
 end
+end Stacks

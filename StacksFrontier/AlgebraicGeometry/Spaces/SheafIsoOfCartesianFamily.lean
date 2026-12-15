@@ -24,6 +24,7 @@ chart.
 * `CategoryTheory.Presheaf.isIso_of_isPullback_family`: the criterion.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite
@@ -31,6 +32,7 @@ open CategoryTheory Opposite
 universe w v u
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 
@@ -110,3 +112,4 @@ theorem isIso_of_isPullback_family {A Y X : Cᵒᵖ ⥤ Type v}
 end CategoryTheory.Presheaf
 
 end
+end Stacks

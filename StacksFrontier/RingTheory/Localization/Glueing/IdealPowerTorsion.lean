@@ -58,6 +58,7 @@ deleted.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 open scoped ChangeOfRings
 
@@ -1081,3 +1082,4 @@ open scoped DirectSum
 
 
 end IPowerTorsion
+end Stacks

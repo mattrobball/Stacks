@@ -92,12 +92,13 @@ formula is an isomorphism, which is
 * [The Stacks Project, Tag 0BZI](https://stacks.math.columbia.edu/tag/0BZI) for `φ^!`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory
+open _root_.CategoryTheory.MonoidalCategory
 open CochainComplex.DerivedTensor
-open scoped TensorProduct ChangeOfRings
+open scoped _root_.TensorProduct ChangeOfRings
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -523,7 +524,7 @@ for, so this is exactly that statement with its perfectness rewritten. -/
 @[stacks 0BZU "for a perfect homomorphism, at an arbitrary polynomial presentation and an \
 arbitrary module universe"]
 public theorem upperShriekFunctor_iso_derivedTensorProduct_of_perfect
-    (p : PolynomialPresentation f) (hf : f.Perfect) :
+    (p : PolynomialPresentation f) (hf : (RingHom.Perfect f)) :
     letI : MonoidalCategoryStruct (ModuleCat.{max v u} R) :=
       ModuleCat.liftedModuleMonoidalStruct.{u, max v u}
     letI : MonoidalCategory (ModuleCat.{max v u} R) :=
@@ -672,3 +673,4 @@ end PolynomialPresentation
 end Dualizing
 
 end
+end Stacks

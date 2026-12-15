@@ -353,18 +353,18 @@ theorem fittingIdeal_pi_quotient_span_singleton (r : ℕ) (a : R) (k : ℕ) :
     fittingIdeal (R := R) (M := (Fin r → R ⧸ Ideal.span {a})) (k : ℤ)
       = Ideal.span {a} ^ (r - k) := by
   have hcol : Stacks.ScaledPresentation.smulSubmodule r a
-      = (a • (1 : Matrix (Fin r) (Fin r) R)).columnSpan := by
+      = (Stacks.Matrix.columnSpan (a • (1 : Matrix (Fin r) (Fin r) R))) := by
     rw [Matrix.columnSpan_eq_range_mulVecLin, mulVecLin_smul_one]
-  have hone : (1 : Matrix (Fin r) (Fin r) R).columnSpan = ⊤ := by
+  have hone : (Stacks.Matrix.columnSpan (1 : Matrix (Fin r) (Fin r) R)) = ⊤ := by
     rw [Matrix.columnSpan_eq_range_mulVecLin]
     refine LinearMap.range_eq_top.mpr fun v => ⟨v, ?_⟩
     simp
-  have : Subsingleton ((Fin r → R) ⧸ (1 : Matrix (Fin r) (Fin r) R).columnSpan) :=
+  have : Subsingleton ((Fin r → R) ⧸ (Stacks.Matrix.columnSpan (1 : Matrix (Fin r) (Fin r) R))) :=
     subsingleton_quotient_of_eq_top hone
   have hfitone : fittingIdeal (R := R)
-      (M := (Fin r → R) ⧸ (1 : Matrix (Fin r) (Fin r) R).columnSpan) (k : ℤ) = ⊤ := by
+      (M := (Fin r → R) ⧸ (Stacks.Matrix.columnSpan (1 : Matrix (Fin r) (Fin r) R))) (k : ℤ) = ⊤ := by
     rw [fittingIdeal_eq_of_linearEquiv
-        (subsingletonEquiv ((Fin r → R) ⧸ (1 : Matrix (Fin r) (Fin r) R).columnSpan)
+        (subsingletonEquiv ((Fin r → R) ⧸ (Stacks.Matrix.columnSpan (1 : Matrix (Fin r) (Fin r) R)))
           (Fin 0 → R)) k,
       fittingIdeal_fin_eq_bot_or_top 0 (k : ℤ), ite_eq_right (by push_cast; omega)]
   rw [← fittingIdeal_eq_of_linearEquiv (Stacks.ScaledPresentation.quotSmulEquivFree r a) k, hcol,

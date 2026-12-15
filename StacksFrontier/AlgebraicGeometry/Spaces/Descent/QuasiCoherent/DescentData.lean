@@ -52,15 +52,17 @@ The module universe is the universe of the structure rings, because
 * [Stacks Project, Tag 02X2](https://stacks.math.columbia.edu/tag/02X2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {I : Type v} {X : AlgebraicSpaces B S hS}
 
 /-- The fibre product `Y i ×_X Y j` of two members of a family of algebraic spaces over `X`. -/
@@ -110,7 +112,7 @@ structure DescentDatum (Y : I → AlgebraicSpaces B S hS) (f : ∀ i, Y i ⟶ X)
   /-- The module on the `i`-th member of the family. -/
   F : ∀ i, Modules.{u, u} B S hS (Y i).obj (Y i).property
   /-- Each member module is quasi-coherent. -/
-  quasicoherent : ∀ i, (F i).IsQuasicoherentOnSite
+  quasicoherent : ∀ i, (SheafOfModules.IsQuasicoherentOnSite (F i))
   /-- The isomorphism of the two inverse images on the pairwise fibre product. -/
   transition : ∀ i j, (modulePullback B S hS (pairFst B S hS Y f i j)).obj (F i) ≅
     (modulePullback B S hS (pairSnd B S hS Y f i j)).obj (F j)
@@ -193,3 +195,4 @@ end DescentDatum
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 end
+end Stacks

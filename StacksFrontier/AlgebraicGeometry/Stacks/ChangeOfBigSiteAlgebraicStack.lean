@@ -86,11 +86,13 @@ with the two categories in independent universes.
 * [Stacks Project, Tag 04XC](https://stacks.math.columbia.edu/tag/04XC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -101,8 +103,8 @@ self-intersection of `f` build the groupoid (Stacks 04T4), part (1) of Stacks 04
 smooth and part (2) identifies its quotient stack with `𝒳`. When the atlas is moreover étale, so
 is the source map of the groupoid, by Stacks 04XC at étaleness. -/
 theorem exists_groupoid_equivalenceOver_quotientStack_of_atlas
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val) {V : BigFppfOver B S hS}
     (f : schemeFibredCategory B S hS V ⟶ 𝒳)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
@@ -127,7 +129,7 @@ theorem exists_groupoid_equivalenceOver_quotientStack_of_atlas
       f.hom f.hom
   let Uspace : AlgebraicSpaces B S hS := ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
   let Rspace : AlgebraicSpaces B S hS := ⟨RF, hRF⟩
-  let eU := PresheafOfCategories.sliceElementsEquivalenceOver V
+  let eU := CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V
   obtain ⟨eSmall, -⟩ := SelfIntersection.exists_equivalenceOver_canonicalMap_of_isSmooth
     (f := f) (U := Uspace) (R := Rspace) eU eR h𝒳 hsmooth hsurj
   refine ⟨_, (SelfIntersection.selfIntersectionPresentation
@@ -141,16 +143,16 @@ theorem exists_groupoid_equivalenceOver_quotientStack_of_atlas
   exact (hasRelativeProperty_iff_forall_space_baseChange.{u, u} B S hS
       (Space.etaleMorphisms B S hS) f hf).mp het
     (schemeFibredCategory B S hS V) ⟨Uspace.obj, Uspace.property, ⟨eU⟩⟩ f
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f f).swap
-    (Bicategory.isTwoFibreProduct_swap
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f f))
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f f).swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f f))
     Rspace.obj Uspace.obj Rspace.property Uspace.property eR eU
 
 /-- **The inverse image of a quotient stack is the quotient stack of the inverse image**, as an
 equivalence over the enlarged localized big fppf site in the bundled sense: Stacks 04WX read
 through `AlgebraicGeometry.Stack.pullbackStack_quotientStack`. -/
 theorem nonempty_equivalenceOver_changeBigSiteQuotient {B B' : BigFppfSite.{u}}
-    (h : IsContained (τ := .fppf) B B') (S : Scheme.{u}) (hS : B.Contains S)
+    (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver
       (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p
@@ -162,8 +164,8 @@ theorem nonempty_equivalenceOver_changeBigSiteQuotient {B B' : BigFppfSite.{u}}
 /-- An equivalence `[U/R] ≃ 𝒳` induces one from the quotient stack of the inverse-image groupoid
 to `f⁻¹𝒳`: Stacks 04WX followed by the congruence of inverse images. -/
 private theorem nonempty_equivalenceOver_changeBigSiteQuotient_pullbackStack
-    {B B' : BigFppfSite.{u}} (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
-    (hS : B.Contains S) (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    {B B' : BigFppfSite.{u}} (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     [𝒳.val.p.IsFibered] {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
     (e : StacksRepresentableCFG.EquivalenceOver (quotientStack G).p 𝒳.val.p) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver
@@ -180,8 +182,8 @@ The inverse image `f⁻¹𝒳` of an algebraic stack `𝒳` over the localized b
 algebraic stack over the enlarged localized big fppf site. -/
 @[stacks 04X2 "part (3)"]
 theorem isAlgebraicStack_pullbackStack {B B' : BigFppfSite.{u}}
-    (h : IsContained (τ := .fppf) B B') (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val) :
     letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
     IsAlgebraicStack.{u, w} B' S (largerContains h hS) (pullbackStack h S hS 𝒳.val) := by
@@ -215,8 +217,8 @@ stack of a groupoid in algebraic spaces with étale source map is presented éta
 atlas of its object space followed by the canonical projection (Stacks 04X0 at étaleness). -/
 @[stacks 04X2 "part (4)"]
 theorem isDeligneMumfordStack_pullbackStack {B B' : BigFppfSite.{u}}
-    (h : IsContained (τ := .fppf) B B') (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsDeligneMumfordStack.{u, w} B S hS 𝒳.val) :
     letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
     IsDeligneMumfordStackUniv.{u, w} B' S (largerContains h hS) (pullbackStack h S hS 𝒳.val) := by
@@ -276,3 +278,4 @@ theorem isDeligneMumfordStack_pullbackStack {B B' : BigFppfSite.{u}}
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

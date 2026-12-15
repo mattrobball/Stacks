@@ -48,13 +48,15 @@ biproduct projections.
 * [Stacks Project, Tag 0F69](https://stacks.math.columbia.edu/tag/0F69)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigProetaleSite.{u})
 
@@ -193,8 +195,9 @@ public noncomputable def restrictionIso {X Y : B.Scheme} (a : X ⟶ Y) :
     (Functor.isoWhiskerLeft
       (sheafCompose (BigProetaleOver.topology B Y.obj Y.property)
         (forget AddCommGrpCat.{u + 1}))
-      (F.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Type (u + 1)) _ _))
+      ((CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous F (Type (u + 1)) _ _)))
 
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

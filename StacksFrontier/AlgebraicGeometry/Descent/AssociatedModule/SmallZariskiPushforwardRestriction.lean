@@ -90,13 +90,15 @@ functors formed from it.
 * [Stacks Project, Tag 020X](https://stacks.math.columbia.edu/tag/020X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallZariski
+open scoped _root_.AlgebraicGeometry
 
 /-- **Pulling a section back to a global function, two ways round a square.**  Let `jX` and
 `jY` be open immersions and let `n` carry `jX` to `jY` over `g`, that is `n ≫ jY = jX ≫ g`.  For
@@ -106,24 +108,24 @@ pulling it back along `g` and then reading it as a global function on the source
 
 Both composites are `AlgebraicGeometry.Scheme.Hom.appLE` of the common composite
 `n ≫ jY = jX ≫ g` over `V`, by `AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE`. -/
-public theorem appTop_square_of_comp {X Y S' T' : Scheme.{u}} (g : T' ⟶ S')
-    (jX : X ⟶ T') (jY : Y ⟶ S') [IsOpenImmersion jX] [IsOpenImmersion jY]
+public theorem appTop_square_of_comp {X Y S' T' : AlgebraicGeometry.Scheme.{u}} (g : T' ⟶ S')
+    (jX : X ⟶ T') (jY : Y ⟶ S') [AlgebraicGeometry.IsOpenImmersion jX] [AlgebraicGeometry.IsOpenImmersion jY]
     (n : X ⟶ Y) (w : n ≫ jY = jX ≫ g) (V : S'.Opens)
     (h₁ : jY.opensRange ≤ V) (h₂ : jX.opensRange ≤ g ⁻¹ᵁ V) :
-    (S'.presheaf.map (homOfLE h₁).op ≫ (IsOpenImmersion.ΓIsoTop jY).inv) ≫ n.appTop =
-      g.app V ≫ (T'.presheaf.map (homOfLE h₂).op ≫ (IsOpenImmersion.ΓIsoTop jX).inv) := by
+    (S'.presheaf.map (homOfLE h₁).op ≫ (AlgebraicGeometry.IsOpenImmersion.ΓIsoTop jY).inv) ≫ n.appTop =
+      g.app V ≫ (T'.presheaf.map (homOfLE h₂).op ≫ (AlgebraicGeometry.IsOpenImmersion.ΓIsoTop jX).inv) := by
   have key : ∀ {k l : X ⟶ S'} (_ : k = l) (e : (⊤ : X.Opens) ≤ k ⁻¹ᵁ V)
       (e' : (⊤ : X.Opens) ≤ l ⁻¹ᵁ V), k.appLE V ⊤ e = l.appLE V ⊤ e' := by
     intro k l hk e e'
     subst hk
     rfl
   have hn : n.appTop = n.appLE ⊤ ⊤ (by simp) := by
-    rw [Scheme.Hom.appTop, Scheme.Hom.app_eq_appLE]
+    rw [AlgebraicGeometry.Scheme.Hom.appTop, AlgebraicGeometry.Scheme.Hom.app_eq_appLE]
     congr 1
-  rw [openImmersion_ΓIsoTop_inv, openImmersion_ΓIsoTop_inv, Scheme.Hom.map_appLE,
-    Scheme.Hom.map_appLE, hn, Scheme.Hom.app_eq_appLE]
-  exact (Scheme.Hom.appLE_comp_appLE n jY V ⊤ ⊤ _ _).trans
-    ((key w _ _).trans (Scheme.Hom.appLE_comp_appLE jX g V (g ⁻¹ᵁ V) ⊤ _ _).symm)
+  rw [openImmersion_ΓIsoTop_inv, openImmersion_ΓIsoTop_inv, AlgebraicGeometry.Scheme.Hom.map_appLE,
+    AlgebraicGeometry.Scheme.Hom.map_appLE, hn, AlgebraicGeometry.Scheme.Hom.app_eq_appLE]
+  exact (AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE n jY V ⊤ ⊤ _ _).trans
+    ((key w _ _).trans (AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE jX g V (g ⁻¹ᵁ V) ⊤ _ _).symm)
 
 variable (B : BigZariskiSite.{u}) {S T : B.Schemes} (f : T ⟶ S)
 
@@ -137,7 +139,7 @@ variable (W : SmallZariski B S.obj S.property)
 /-- The structure morphism of an object of the small Zariski site of `S` is an open
 immersion. -/
 public instance isOpenImmersion_smallZariskiHom :
-    IsOpenImmersion (B.inclusion.map W.obj.hom) := W.property
+    AlgebraicGeometry.IsOpenImmersion (B.inclusion.map W.obj.hom) := W.property
 
 /-- The comparison of the base change of `W` along `f` with the fibre product `T ×_S W`, read on
 schemes.  It is the only data `AlgebraicGeometry.smallZariskiBaseChange` carries, that functor
@@ -165,7 +167,7 @@ public theorem smallZariskiToOpens_baseChange :
   have h : (baseChangeLeft B f W ≫
         pullback.snd (B.inclusion.map W.obj.hom) (schemeHom B f)).opensRange =
       (schemeHom B f) ⁻¹ᵁ (B.inclusion.map W.obj.hom).opensRange := by
-    rw [Scheme.Hom.opensRange_comp_of_isIso, Scheme.Hom.opensRange_pullbackSnd]
+    rw [AlgebraicGeometry.Scheme.Hom.opensRange_comp_of_isIso, AlgebraicGeometry.Scheme.Hom.opensRange_pullbackSnd]
   have h2 : (B.inclusion.map ((smallZariskiBaseChange B f).obj W).obj.hom).opensRange =
       (schemeHom B f) ⁻¹ᵁ (B.inclusion.map W.obj.hom).opensRange := by
     simpa only [baseChangeLeft_snd] using h
@@ -181,7 +183,7 @@ public theorem baseChangeLeft_fst_comp :
 end Geometric
 
 /-- The open image of the object of the small Zariski site attached to an open is that open. -/
-public theorem smallZariskiToOpens_opensToSmallZariski (S' : Scheme.{u}) (hS' : B.Contains S')
+public theorem smallZariskiToOpens_opensToSmallZariski (S' : AlgebraicGeometry.Scheme.{u}) (hS' : B.Contains S')
     (V : S'.Opens) :
     (smallZariskiToOpens B S' hS').obj ((opensToSmallZariski B S' hS').obj V) = V :=
   le_antisymm (leOfHom ((smallZariskiSiteEquiv B S' hS').counitIso.app V).hom)
@@ -258,7 +260,7 @@ public noncomputable def structureMapRing :
 public theorem structureMapRing_hom_app (W : SmallZariski B S.obj S.property) :
     (structureMapRing B f).hom.app (op W) =
       (forget₂ CommRingCat.{u} RingCat.{u}).map
-        (Scheme.Γ.map (op (baseChangeLeft B f W ≫
+        (AlgebraicGeometry.Scheme.Γ.map (op (baseChangeLeft B f W ≫
           pullback.fst (B.inclusion.map W.obj.hom) (schemeHom B f)))) :=
   rfl
 
@@ -272,7 +274,7 @@ as a global function on the object attached to `f⁻¹(V)`. -/
 public theorem appTop_baseChangeOpens (V : S.obj.Opens) :
     (S.obj.presheaf.map (homOfLE
             (smallZariskiToOpens_opensToSmallZariski B S.obj S.property V).le).op ≫
-          (IsOpenImmersion.ΓIsoTop (smallZariskiOpenImmersion B S.obj S.property
+          (AlgebraicGeometry.IsOpenImmersion.ΓIsoTop (smallZariskiOpenImmersion B S.obj S.property
             ((opensToSmallZariski B S.obj S.property).obj V))).inv) ≫
         (B.inclusion.map ((baseChangeOpensIso B f).hom.app V).hom.left ≫
           (baseChangeLeft B f ((opensToSmallZariski B S.obj S.property).obj V) ≫
@@ -283,7 +285,7 @@ public theorem appTop_baseChangeOpens (V : S.obj.Opens) :
         (T.obj.presheaf.map (homOfLE
               (smallZariskiToOpens_opensToSmallZariski B T.obj T.property
                 ((schemeHom B f) ⁻¹ᵁ V)).le).op ≫
-          (IsOpenImmersion.ΓIsoTop (smallZariskiOpenImmersion B T.obj T.property
+          (AlgebraicGeometry.IsOpenImmersion.ΓIsoTop (smallZariskiOpenImmersion B T.obj T.property
             ((opensToSmallZariski B T.obj T.property).obj ((schemeHom B f) ⁻¹ᵁ V)))).inv) := by
   refine appTop_square_of_comp (schemeHom B f) _ _ _ ?_ V _ _
   have h₂ : B.inclusion.map ((baseChangeOpensIso B f).hom.app V).hom.left ≫
@@ -322,7 +324,7 @@ public instance pushforward_structureMapRing_isRightAdjoint :
 `𝒪`-modules of a morphism of schemes, restated at the spelling the square consumes. -/
 public instance pushforward_toRingCatSheafHom_isRightAdjoint :
     (SheafOfModules.pushforward.{u} (schemeHom B f).toRingCatSheafHom).IsRightAdjoint :=
-  inferInstanceAs (Scheme.Modules.pushforward (schemeHom B f)).IsRightAdjoint
+  inferInstanceAs (AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B f)).IsRightAdjoint
 
 /-- **The direct image along `f_small` commutes with restriction to the opens of the space.**
 For an `𝒪`-module `𝓖` on the small Zariski site of `T`, the restriction to the opens of `S` of
@@ -336,7 +338,7 @@ Both routes round the square are pushforwards of sheaves of modules, so this is
 `AlgebraicGeometry.SmallZariski.structureMap_comp_baseChangeOpensIso` in the middle. -/
 public noncomputable def restrictModulePushforwardSquareIso :
     SheafOfModules.pushforward.{u} (structureMapRing B f) ⋙ restrictModule B S.obj S.property ≅
-      restrictModule B T.obj T.property ⋙ Scheme.Modules.pushforward (schemeHom B f) :=
+      restrictModule B T.obj T.property ⋙ AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B f) :=
   SheafOfModules.pushforwardComp.{u} (structureMap B S.obj S.property)
       (structureMapRing B f) ≪≫
     SheafOfModules.pushforwardCongr₂.{u}
@@ -351,10 +353,11 @@ public noncomputable def restrictModulePushforwardObjIso
     (𝓖 : SheafOfModules.{u} (structureSheaf B T.obj T.property)) :
     (restrictModule B S.obj S.property).obj
         ((SheafOfModules.pushforward.{u} (structureMapRing B f)).obj 𝓖) ≅
-      (Scheme.Modules.pushforward (schemeHom B f)).obj
+      (AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B f)).obj
         ((restrictModule B T.obj T.property).obj 𝓖) :=
   (restrictModulePushforwardSquareIso B f).app 𝓖
 
 end AlgebraicGeometry.SmallZariski
 
 end
+end Stacks

@@ -188,7 +188,7 @@ add_to_ega "IV 1.2.7" AlgebraicGeometry.quasiSeparatedSpace_iff_quasiCompact_pro
 add_to_ega "IV 1.2.7" AlgebraicGeometry.quasiSeparatedSpace_iff_quasiSeparated
 add_to_ega "IV 1.2.7" IsRetrocompact
 add_to_ega "IV 1.2.7" IsRetrocompact_iff_isSpectralMap_subtypeVal
-add_to_ega "IV 1.2.7" "partial" IsSpectralMap.isRetrocompact_range
+add_to_ega "IV 1.2.7" "partial" Stacks.IsSpectralMap.isRetrocompact_range
 add_to_ega "IV 1.2.7" "special case" QuasiSeparatedSpace.of_isTopologicalBasis
 add_to_ega "IV 1.2.8" "special case" AlgebraicGeometry.IsLocallyNoetherian.quasiSeparatedSpace
 add_to_ega "IV 1.2.8" "special case" NoetherianSpace.to_quasiSeparatedSpace
@@ -365,11 +365,11 @@ add_to_ega "IV 1.8.1" "partial" Topology.IsLocallyConstructible.inter_of_isOpen_
 add_to_ega "IV 1.8.1" "partial" Topology.IsLocallyConstructible.isConstructible
 add_to_ega "IV 1.8.1" "partial"
   Topology.IsLocallyConstructible.isConstructible_of_subset_of_isCompact
-add_to_ega "IV 1.8.1" "special case" noetherianSpace_isRetrocompact
+add_to_ega "IV 1.8.1" "special case" Stacks.noetherianSpace_isRetrocompact
 add_to_ega "IV 1.8.2" AlgebraicGeometry.Scheme.Hom.isConstructible_preimage
 add_to_ega "IV 1.8.2" "special case" Topology.IsConstructible.preimage_of_isOpenEmbedding
 add_to_ega "IV 1.8.2" "special case" Topology.IsLocallyConstructible.preimage_of_isOpenEmbedding
-add_to_ega "IV 1.8.2" "special case" isConstructibleSet_preimage
+add_to_ega "IV 1.8.2" "special case" Stacks.isConstructibleSet_preimage
 add_to_ega "IV 1.8.4" "special case" AlgebraicGeometry.Scheme.Hom.isConstructible_image
 add_to_ega "IV 1.8.4" "more general" AlgebraicGeometry.Scheme.Hom.isLocallyConstructible_image
 add_to_ega "IV 1.8.4" "Affine schemes; Z = X" PrimeSpectrum.isConstructible_range_comap
@@ -623,9 +623,9 @@ add_to_ega "IV 2.5.8.8" "partial" RingHom.FaithfullyFlat.isStableUnderBaseChange
 add_to_ega "IV 2.5.8.8" Subalgebra.center
 add_to_ega "IV 2.5.8.8" "partial, special case"
   Submodule.exists_injOn_mkQ_image_span_eq_of_span_eq_map_mkQ_of_le_jacobson
-add_to_ega "IV 2.5.8.8" "partial, special case" Submodule.exists_mem_addIdeal_and_span_image_eq_top
+add_to_ega "IV 2.5.8.8" "partial, special case" Stacks.Submodule.exists_mem_addIdeal_and_span_image_eq_top
 add_to_ega "IV 2.5.8.8" "partial, special case"
-  Submodule.span_image_eq_top_of_span_image_toLocalizedQuotient'_eq_top
+  Stacks.Submodule.span_image_eq_top_of_span_image_toLocalizedQuotient'_eq_top
 add_to_ega "IV 2.5.8.8" Subring.center
 add_to_ega "IV 2.5.8.9" "the case B = A" FiniteDimensional.nonempty_linearEquiv_iff_finrank_eq
 add_to_ega "IV 2.5.8.9" "special case" FiniteDimensional.nonempty_linearEquiv_of_finrank_eq
@@ -634,10 +634,10 @@ add_to_ega "IV 2.5.8.9" "partial" IsSemisimpleRing.exists_linearEquiv_ideal_of_i
 add_to_ega "IV 2.5.8.9" "partial" IsSemisimpleRing.isSemisimpleModule
 add_to_ega "IV 2.5.8.9" "special case" IsSimpleRing.nonempty_linearEquiv_of_isSimpleModule
 add_to_ega "IV 2.5.8.9" "the equalities [W'" Module.finrank_baseChange
-add_to_ega "IV 2.5.8.9" "partial" directSum_simple_module_over_simple_algebra
-add_to_ega "IV 2.5.8.9" "more general" directSum_simple_module_over_simple_algebra'
-add_to_ega "IV 2.5.8.9" "partial" directSum_simple_module_over_simple_ring
-add_to_ega "IV 2.5.8.9" "more general" linearEquiv_iff_finrank_eq_over_simple_ring
+add_to_ega "IV 2.5.8.9" "partial" Stacks.directSum_simple_module_over_simple_algebra
+add_to_ega "IV 2.5.8.9" "more general" Stacks.directSum_simple_module_over_simple_algebra'
+add_to_ega "IV 2.5.8.9" "partial" Stacks.directSum_simple_module_over_simple_ring
+add_to_ega "IV 2.5.8.9" "more general" Stacks.linearEquiv_iff_finrank_eq_over_simple_ring
 add_to_ega "IV 2.6.1" "clause (i), special case"
   AlgebraicGeometry.Flat.surjective_descendsAlong_surjective_inf_flat_inf_quasicompact
 add_to_ega "IV 2.6.1" "(ii), special case" AlgebraicGeometry.injective_isZariskiLocalAtTarget

@@ -23,9 +23,10 @@ no compatibility with the connecting morphisms required.
   effaceability along isomorphisms of the component functors.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w
 
@@ -73,3 +74,4 @@ end ElementwiseEffaceable
 end CategoryTheory.DeltaFunctor
 
 end
+end Stacks

@@ -51,19 +51,21 @@ among them `𝒪_X`.
 * [Stacks Project, Tag 08K6](https://stacks.math.columbia.edu/tag/08K6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 attribute [local implicit_reducible] AlgebraicGeometry.Space.QuotSituation.toCoherentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuotSituation
 
@@ -89,7 +91,7 @@ theorem isAlgebraicSpace_quotSitePresheafModel_of_isSeparated
 `B`** (both assertions of Stacks 09TU for `F` of finite presentation), for `f : X ⟶ B` of finite
 presentation and separated. -/
 theorem isLocallyOfFinitePresentation_toBase_of_isSeparated
-    (hsep : IsSeparated B S hS D.f.hom) (hF : D.F.IsFinitePresentationOnSite)
+    (hsep : IsSeparated B S hS D.f.hom) (hF : (SheafOfModules.IsFinitePresentationOnSite D.F))
     (N : QuotSitePresheafModel D) :
     IsAlgebraicSpace B S hS N.presheaf ∧ IsLocallyOfFinitePresentation B S hS N.toBase :=
   have hN := D.isAlgebraicSpace_quotSitePresheafModel_of_isSeparated hsep
@@ -102,3 +104,4 @@ end QuotSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

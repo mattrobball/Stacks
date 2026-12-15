@@ -122,13 +122,13 @@ relative to `Γ(S, W) ⟶ Γ(Y, V)` instead of relative to `S`. -/
 theorem rightOrder_iff
     (E : DiffOp.GlobalOp ((Scheme.Modules.pullback c.fromSpecRight).obj G)
       ((Scheme.Modules.pullback c.fromSpecRight).obj G')) :
-    DiffOp.IsGlobalDiffOpOfOrder (c.fromSpecRight ≫ b).relativeStructureSheafMap k E ↔
+    DiffOp.IsGlobalDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (c.fromSpecRight ≫ b)) k E ↔
       DiffOp.IsGlobalDiffOpOfOrder
-        (Spec.map (ofHom (algebraMap Γ(S, c.base) Γ(Y, c.right)))).relativeStructureSheafMap k E :=
+        (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (Spec.map (ofHom (algebraMap Γ(S, c.base) Γ(Y, c.right))))) k E :=
   have : IsOpenImmersion c.fromSpecBase := c.isAffineOpen_base.isOpenImmersion_fromSpec
   (Iff.of_eq (congrArg (fun m ↦ DiffOp.IsGlobalDiffOpOfOrder
-      (Scheme.Hom.relativeStructureSheafMap m) k E) (c.fromSpecRight_comp_eq hr))).trans
-    (isGlobalDiffOpOfOrder_comp_isOpenImmersion_iff
+      (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap m) k E) (c.fromSpecRight_comp_eq hr))).trans
+    (AlgebraicGeometry.isGlobalDiffOpOfOrder_comp_isOpenImmersion_iff
       (Spec.map (ofHom (algebraMap Γ(S, c.base) Γ(Y, c.right)))) c.fromSpecBase k E)
 
 include hr in
@@ -138,13 +138,13 @@ second factor of a chart, are the differential operators of order at most `k` re
 `Γ(S, W) ⟶ Γ(Y, V)` between the two modules of sections on `Spec Γ(Y, V)`. -/
 noncomputable def rightDiffOpEquiv :
     {E : DiffOp.RawOp G G' c.fromSpecRight.opensRange //
-        DiffOp.IsDiffOpOfOrder b.relativeStructureSheafMap k E} ≃
+        DiffOp.IsDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap b) k E} ≃
       {E : Γ((Scheme.Modules.pullback c.fromSpecRight).obj G, ⊤) →ₗ[Γ(S, c.base)]
           Γ((Scheme.Modules.pullback c.fromSpecRight).obj G', ⊤) //
-        E.IsDifferentialOperatorOfOrderLE Γ(Y, c.right) k} :=
-  (diffOpEquivGlobalDiffOpPullback c.fromSpecRight b G G' k).trans
+        Stacks.LinearMap.IsDifferentialOperatorOfOrderLE Γ(Y, c.right) k E} :=
+  (AlgebraicGeometry.diffOpEquivGlobalDiffOpPullback c.fromSpecRight b G G' k).trans
     ((Equiv.subtypeEquivRight (c.rightOrder_iff hr G G' k)).trans
-      (AffineDiffOp.globalDiffOpEquiv (R := Γ(S, c.base))
+      (AlgebraicGeometry.AffineDiffOp.globalDiffOpEquiv (R := Γ(S, c.base))
         ((Scheme.Modules.pullback c.fromSpecRight).obj G)
         ((Scheme.Modules.pullback c.fromSpecRight).obj G') k).val)
 
@@ -154,7 +154,7 @@ operator on `Y/S` is the operator's action on those sections, read through the c
 restriction with the inverse image. -/
 theorem rightDiffOpEquiv_apply
     (E : {E : DiffOp.RawOp G G' c.fromSpecRight.opensRange //
-        DiffOp.IsDiffOpOfOrder b.relativeStructureSheafMap k E})
+        DiffOp.IsDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap b) k E})
     (x : Γ((Scheme.Modules.pullback c.fromSpecRight).obj G, ⊤)) :
     (rightDiffOpEquiv c hr G G' k E).val x =
       Scheme.Modules.Hom.app
@@ -162,12 +162,12 @@ theorem rightDiffOpEquiv_apply
         (E.val (AlgebraicGeometry.imageOver c.fromSpecRight ⊤)
           (Scheme.Modules.Hom.app
             ((Scheme.Modules.restrictFunctorIsoPullback c.fromSpecRight).app G).inv ⊤ x)) :=
-  ((AffineDiffOp.globalDiffOpEquiv (R := Γ(S, c.base))
+  ((AlgebraicGeometry.AffineDiffOp.globalDiffOpEquiv (R := Γ(S, c.base))
       ((Scheme.Modules.pullback c.fromSpecRight).obj G)
       ((Scheme.Modules.pullback c.fromSpecRight).obj G') k).property
     (Equiv.subtypeEquivRight (c.rightOrder_iff hr G G' k)
-      (diffOpEquivGlobalDiffOpPullback c.fromSpecRight b G G' k E)) x).trans
-    (diffOpEquivGlobalDiffOpPullback_coe_apply c.fromSpecRight b G G' k E ⊤ x)
+      (AlgebraicGeometry.diffOpEquivGlobalDiffOpPullback c.fromSpecRight b G G' k E)) x).trans
+    (AlgebraicGeometry.diffOpEquivGlobalDiffOpPullback_coe_apply c.fromSpecRight b G G' k E ⊤ x)
 
 include hr in
 /-- **A differential operator on the second factor of a chart, on the section coming from an open
@@ -176,7 +176,7 @@ section `t` of `G` over an open `V'` of `Y` whose preimage in the chart's second
 everything, the operator on `Γ(Spec Γ(Y, V), G)` attached to `E` carries the global section of
 the inverse image coming from `t` to the one coming from `E t`. -/
 theorem rightDiffOpEquiv_apply_modulesPullbackUnitTop (E : DiffOp.GlobalOp G G')
-    (hE : DiffOp.IsGlobalDiffOpOfOrder b.relativeStructureSheafMap k E)
+    (hE : DiffOp.IsGlobalDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap b) k E)
     (V' : Y.Opens) (hV : c.fromSpecRight ⁻¹ᵁ V' = ⊤) (t : Γ(G, V')) :
     (c.rightDiffOpEquiv hr G G' k
           ⟨E.restrict c.fromSpecRight.opensRange, hE c.fromSpecRight.opensRange⟩).val
@@ -198,7 +198,7 @@ theorem rightDiffOpEquiv_apply_modulesPullbackUnitTop (E : DiffOp.GlobalOp G G')
           Scheme.Modules.restrict G c.fromSpecRight ↦
         Scheme.Modules.Hom.app φ ⊤ (G.presheaf.map (homOfLE hle).op t))
       ((Scheme.Modules.restrictFunctorIsoPullback c.fromSpecRight).app G).hom_inv_id
-  have hnat := DiffOp.RawOp.isNatural_of_isDiffOpOfOrder b.relativeStructureSheafMap k _ (hE ⊤)
+  have hnat := DiffOp.RawOp.isNatural_of_isDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap b) k _ (hE ⊤)
     (Over.mk (homOfLE (le_top : c.fromSpecRight ''ᵁ (⊤ : (Spec Γ(Y, c.right)).Opens) ≤ ⊤)))
     (Over.mk (homOfLE (le_top : V' ≤ ⊤))) (Over.homMk (homOfLE hle) (Subsingleton.elim _ _)) t
   refine (c.rightDiffOpEquiv_apply hr G G' k _ _).trans (Eq.trans ?_ htgt.symm)
@@ -227,8 +227,8 @@ variable [Algebra Γ(S, c.base) Γ(X, c.left)] [Algebra Γ(S, c.base) Γ(Y, c.ri
   {F F' : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a}
   {G G' : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b}
   (D : F ⟶ F') (E : G ⟶ G') (k l : ℕ)
-  (hD : DiffOp.IsGlobalDiffOpOfOrder a.relativeStructureSheafMap k D.val)
-  (hE : DiffOp.IsGlobalDiffOpOfOrder b.relativeStructureSheafMap l E.val)
+  (hD : DiffOp.IsGlobalDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap a) k D.val)
+  (hE : DiffOp.IsGlobalDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap b) l E.val)
 
 /-- The chart lies inside the preimage of its first factor under the first projection. -/
 theorem image_specIso_inv_ι_le_preimage_fst :
@@ -417,8 +417,8 @@ section Canonical
 variable {F F' : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a}
   {G G' : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b}
   (D : F ⟶ F') (E : G ⟶ G') (k l : ℕ)
-  (hD : DiffOp.IsGlobalDiffOpOfOrder a.relativeStructureSheafMap k D.val)
-  (hE : DiffOp.IsGlobalDiffOpOfOrder b.relativeStructureSheafMap l E.val)
+  (hD : DiffOp.IsGlobalDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap a) k D.val)
+  (hE : DiffOp.IsGlobalDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap b) l E.val)
 
 omit [Algebra Γ(S, c.base) Γ(X, c.left)] [Algebra Γ(S, c.base) Γ(Y, c.right)] in
 /-- **The affine description of the box product on morphisms, at the chart's own algebra

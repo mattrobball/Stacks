@@ -14,6 +14,7 @@ For objects of `D(𝒜)` concentrated in the degree `a`, the functor `H^a` is a 
 morphisms, so such a system of objects is naturally the `singleFunctor` of its cohomology there.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
@@ -22,6 +23,7 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 universe w v u v' u'
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {𝒜 : Type u'} [Category.{v'} 𝒜] [Abelian 𝒜] [HasDerivedCategory.{w} 𝒜]
 
@@ -46,23 +48,23 @@ public theorem bijective_map_of_iso {C : Type u} [Category.{v} C] {D : Type u'}
 /-- `H^a` computes the morphisms between two objects concentrated in degree `a`. -/
 public theorem bijective_homologyFunctor_map (a : ℤ) (Y Z : DerivedCategory 𝒜)
     (hY : t.IsLE Y a) (hY' : t.IsGE Y a) (hZ : t.IsLE Z a) (hZ' : t.IsGE Z a) :
-    Function.Bijective (fun f : Y ⟶ Z => (homologyFunctor 𝒜 a).map f) := by
+    Function.Bijective (fun f : Y ⟶ Z => (_root_.DerivedCategory.homologyFunctor 𝒜 a).map f) := by
   have := hY; have := hY'; have := hZ; have := hZ'
-  obtain ⟨Y₀, ⟨eY⟩⟩ := exists_iso_singleFunctor_obj_of_isGE_of_isLE Y a
-  obtain ⟨Z₀, ⟨eZ⟩⟩ := exists_iso_singleFunctor_obj_of_isGE_of_isLE Z a
+  obtain ⟨Y₀, ⟨eY⟩⟩ := _root_.DerivedCategory.exists_iso_singleFunctor_obj_of_isGE_of_isLE Y a
+  obtain ⟨Z₀, ⟨eZ⟩⟩ := _root_.DerivedCategory.exists_iso_singleFunctor_obj_of_isGE_of_isLE Z a
   refine bijective_map_of_iso _ eY eZ ?_
-  set ε := singleFunctorCompHomologyFunctorIso 𝒜 a with hε
-  have key : ∀ {P Q : 𝒜} (g : P ⟶ Q), (homologyFunctor 𝒜 a).map ((singleFunctor 𝒜 a).map g) =
+  set ε := _root_.DerivedCategory.singleFunctorCompHomologyFunctorIso 𝒜 a with hε
+  have key : ∀ {P Q : 𝒜} (g : P ⟶ Q), (_root_.DerivedCategory.homologyFunctor 𝒜 a).map ((_root_.DerivedCategory.singleFunctor 𝒜 a).map g) =
       ε.hom.app P ≫ g ≫ ε.inv.app Q := by
     intro P Q g
     rw [← Category.assoc]
     exact (Iso.eq_comp_inv (ε.app Q)).2 (ε.hom.naturality g)
   refine ⟨fun f g hfg => ?_, fun m => ?_⟩
-  · obtain ⟨f', rfl⟩ := (singleFunctor 𝒜 a).map_surjective f
-    obtain ⟨g', rfl⟩ := (singleFunctor 𝒜 a).map_surjective g
+  · obtain ⟨f', rfl⟩ := (_root_.DerivedCategory.singleFunctor 𝒜 a).map_surjective f
+    obtain ⟨g', rfl⟩ := (_root_.DerivedCategory.singleFunctor 𝒜 a).map_surjective g
     simp only [key] at hfg
     exact congrArg _ ((cancel_mono (ε.inv.app Z₀)).mp ((cancel_epi (ε.hom.app Y₀)).mp hfg))
-  · refine ⟨(singleFunctor 𝒜 a).map (ε.inv.app Y₀ ≫ m ≫ ε.hom.app Z₀), ?_⟩
+  · refine ⟨(_root_.DerivedCategory.singleFunctor 𝒜 a).map (ε.inv.app Y₀ ≫ m ≫ ε.hom.app Z₀), ?_⟩
     dsimp only
     rw [key]
     simp
@@ -72,15 +74,15 @@ is bijective on morphisms, so every map of cohomology objects in degree `a` is `
 one morphism; this is that morphism. -/
 public noncomputable def homOfHomologyMap (a : ℤ) {Y Z : DerivedCategory 𝒜}
     (hY : t.IsLE Y a) (hY' : t.IsGE Y a) (hZ : t.IsLE Z a) (hZ' : t.IsGE Z a)
-    (m : (homologyFunctor 𝒜 a).obj Y ⟶ (homologyFunctor 𝒜 a).obj Z) : Y ⟶ Z :=
+    (m : (_root_.DerivedCategory.homologyFunctor 𝒜 a).obj Y ⟶ (_root_.DerivedCategory.homologyFunctor 𝒜 a).obj Z) : Y ⟶ Z :=
   (Equiv.ofBijective _ (bijective_homologyFunctor_map a Y Z hY hY' hZ hZ')).symm m
 
 /-- The defining property of `DerivedCategory.homOfHomologyMap`. -/
 @[simp]
 public theorem homologyFunctor_map_homOfHomologyMap (a : ℤ) {Y Z : DerivedCategory 𝒜}
     (hY : t.IsLE Y a) (hY' : t.IsGE Y a) (hZ : t.IsLE Z a) (hZ' : t.IsGE Z a)
-    (m : (homologyFunctor 𝒜 a).obj Y ⟶ (homologyFunctor 𝒜 a).obj Z) :
-    (homologyFunctor 𝒜 a).map (homOfHomologyMap a hY hY' hZ hZ' m) = m :=
+    (m : (_root_.DerivedCategory.homologyFunctor 𝒜 a).obj Y ⟶ (_root_.DerivedCategory.homologyFunctor 𝒜 a).obj Z) :
+    (_root_.DerivedCategory.homologyFunctor 𝒜 a).map (homOfHomologyMap a hY hY' hZ hZ' m) = m :=
   (Equiv.ofBijective _ (bijective_homologyFunctor_map a Y Z hY hY' hZ hZ')).apply_symm_apply m
 
 /-- A system of objects of `D(𝒜)` concentrated in the single degree `a` is naturally the
@@ -94,42 +96,42 @@ round trips, together with naturality, is an equality of morphisms that `H^a` ma
 public noncomputable def isoCompSingleFunctorOfIsLEOfIsGE {J : Type u} [Category.{v} J]
     (B : J ⥤ DerivedCategory 𝒜) (a : ℤ)
     (hLE : ∀ j, t.IsLE (B.obj j) a) (hGE : ∀ j, t.IsGE (B.obj j) a) :
-    B ≅ (B ⋙ homologyFunctor 𝒜 a) ⋙ singleFunctor 𝒜 a := by
-  let ε := singleFunctorCompHomologyFunctorIso 𝒜 a
+    B ≅ (B ⋙ _root_.DerivedCategory.homologyFunctor 𝒜 a) ⋙ _root_.DerivedCategory.singleFunctor 𝒜 a := by
+  let ε := _root_.DerivedCategory.singleFunctorCompHomologyFunctorIso 𝒜 a
   have hbij : ∀ (Y Z : DerivedCategory 𝒜), t.IsLE Y a → t.IsGE Y a → t.IsLE Z a → t.IsGE Z a →
-      Function.Bijective (fun f : Y ⟶ Z => (homologyFunctor 𝒜 a).map f) :=
+      Function.Bijective (fun f : Y ⟶ Z => (_root_.DerivedCategory.homologyFunctor 𝒜 a).map f) :=
     bijective_homologyFunctor_map a
-  have hLE' : ∀ j, t.IsLE (((B ⋙ homologyFunctor 𝒜 a) ⋙ singleFunctor 𝒜 a).obj j) a := fun j =>
-    inferInstanceAs (t.IsLE ((singleFunctor 𝒜 a).obj ((homologyFunctor 𝒜 a).obj (B.obj j))) a)
-  have hGE' : ∀ j, t.IsGE (((B ⋙ homologyFunctor 𝒜 a) ⋙ singleFunctor 𝒜 a).obj j) a := fun j =>
-    inferInstanceAs (t.IsGE ((singleFunctor 𝒜 a).obj ((homologyFunctor 𝒜 a).obj (B.obj j))) a)
-  let f : ∀ j, B.obj j ⟶ ((B ⋙ homologyFunctor 𝒜 a) ⋙ singleFunctor 𝒜 a).obj j := fun j =>
+  have hLE' : ∀ j, t.IsLE (((B ⋙ _root_.DerivedCategory.homologyFunctor 𝒜 a) ⋙ _root_.DerivedCategory.singleFunctor 𝒜 a).obj j) a := fun j =>
+    inferInstanceAs (t.IsLE ((_root_.DerivedCategory.singleFunctor 𝒜 a).obj ((_root_.DerivedCategory.homologyFunctor 𝒜 a).obj (B.obj j))) a)
+  have hGE' : ∀ j, t.IsGE (((B ⋙ _root_.DerivedCategory.homologyFunctor 𝒜 a) ⋙ _root_.DerivedCategory.singleFunctor 𝒜 a).obj j) a := fun j =>
+    inferInstanceAs (t.IsGE ((_root_.DerivedCategory.singleFunctor 𝒜 a).obj ((_root_.DerivedCategory.homologyFunctor 𝒜 a).obj (B.obj j))) a)
+  let f : ∀ j, B.obj j ⟶ ((B ⋙ _root_.DerivedCategory.homologyFunctor 𝒜 a) ⋙ _root_.DerivedCategory.singleFunctor 𝒜 a).obj j := fun j =>
     homOfHomologyMap a (hLE j) (hGE j) (hLE' j) (hGE' j)
-      (ε.inv.app ((homologyFunctor 𝒜 a).obj (B.obj j)))
-  let g : ∀ j, ((B ⋙ homologyFunctor 𝒜 a) ⋙ singleFunctor 𝒜 a).obj j ⟶ B.obj j := fun j =>
+      (ε.inv.app ((_root_.DerivedCategory.homologyFunctor 𝒜 a).obj (B.obj j)))
+  let g : ∀ j, ((B ⋙ _root_.DerivedCategory.homologyFunctor 𝒜 a) ⋙ _root_.DerivedCategory.singleFunctor 𝒜 a).obj j ⟶ B.obj j := fun j =>
     homOfHomologyMap a (hLE' j) (hGE' j) (hLE j) (hGE j)
-      (ε.hom.app ((homologyFunctor 𝒜 a).obj (B.obj j)))
-  have hf : ∀ j, (homologyFunctor 𝒜 a).map (f j) =
-      ε.inv.app ((homologyFunctor 𝒜 a).obj (B.obj j)) := fun j =>
+      (ε.hom.app ((_root_.DerivedCategory.homologyFunctor 𝒜 a).obj (B.obj j)))
+  have hf : ∀ j, (_root_.DerivedCategory.homologyFunctor 𝒜 a).map (f j) =
+      ε.inv.app ((_root_.DerivedCategory.homologyFunctor 𝒜 a).obj (B.obj j)) := fun j =>
     homologyFunctor_map_homOfHomologyMap a (hLE j) (hGE j) (hLE' j) (hGE' j) _
-  have hg : ∀ j, (homologyFunctor 𝒜 a).map (g j) =
-      ε.hom.app ((homologyFunctor 𝒜 a).obj (B.obj j)) := fun j =>
+  have hg : ∀ j, (_root_.DerivedCategory.homologyFunctor 𝒜 a).map (g j) =
+      ε.hom.app ((_root_.DerivedCategory.homologyFunctor 𝒜 a).obj (B.obj j)) := fun j =>
     homologyFunctor_map_homOfHomologyMap a (hLE' j) (hGE' j) (hLE j) (hGE j) _
   have hfg : ∀ j, f j ≫ g j = 𝟙 (B.obj j) := fun j => by
     refine (hbij (B.obj j) (B.obj j) (hLE j) (hGE j) (hLE j) (hGE j)).injective ?_
     rw [Functor.map_comp, hf, hg, CategoryTheory.Functor.map_id]
     simp
-  have hgf : ∀ j, g j ≫ f j = 𝟙 (((B ⋙ homologyFunctor 𝒜 a) ⋙ singleFunctor 𝒜 a).obj j) :=
+  have hgf : ∀ j, g j ≫ f j = 𝟙 (((B ⋙ _root_.DerivedCategory.homologyFunctor 𝒜 a) ⋙ _root_.DerivedCategory.singleFunctor 𝒜 a).obj j) :=
     fun j => by
       refine (hbij _ _ (hLE' j) (hGE' j) (hLE' j) (hGE' j)).injective ?_
       rw [Functor.map_comp, hf, hg, CategoryTheory.Functor.map_id]
       simp
   have hnat : ∀ {j k : J} (u : j ⟶ k),
-      B.map u ≫ f k = f j ≫ ((B ⋙ homologyFunctor 𝒜 a) ⋙ singleFunctor 𝒜 a).map u :=
+      B.map u ≫ f k = f j ≫ ((B ⋙ _root_.DerivedCategory.homologyFunctor 𝒜 a) ⋙ _root_.DerivedCategory.singleFunctor 𝒜 a).map u :=
     fun {j k} u => by
       refine (hbij (B.obj j) _ (hLE j) (hGE j) (hLE' k) (hGE' k)).injective ?_
       rw [Functor.map_comp, Functor.map_comp, hf, hf]
-      exact ε.inv.naturality ((homologyFunctor 𝒜 a).map (B.map u))
+      exact ε.inv.naturality ((_root_.DerivedCategory.homologyFunctor 𝒜 a).map (B.map u))
   exact NatIso.ofComponents (fun j => ⟨f j, g j, hfg j, hgf j⟩) hnat
 
 /-- **The defining property of `DerivedCategory.isoCompSingleFunctorOfIsLEOfIsGE`.** In degree
@@ -142,13 +144,14 @@ composite through it is determined by the statement that it exists. -/
 public theorem homologyFunctor_map_isoCompSingleFunctorOfIsLEOfIsGE_hom_app
     {J : Type u} [Category.{v} J] (B : J ⥤ DerivedCategory 𝒜) (a : ℤ)
     (hLE : ∀ j, t.IsLE (B.obj j) a) (hGE : ∀ j, t.IsGE (B.obj j) a) (j : J) :
-    (homologyFunctor 𝒜 a).map ((isoCompSingleFunctorOfIsLEOfIsGE B a hLE hGE).hom.app j) =
-      (singleFunctorCompHomologyFunctorIso 𝒜 a).inv.app
-        ((homologyFunctor 𝒜 a).obj (B.obj j)) :=
+    (_root_.DerivedCategory.homologyFunctor 𝒜 a).map ((isoCompSingleFunctorOfIsLEOfIsGE B a hLE hGE).hom.app j) =
+      (_root_.DerivedCategory.singleFunctorCompHomologyFunctorIso 𝒜 a).inv.app
+        ((_root_.DerivedCategory.homologyFunctor 𝒜 a).obj (B.obj j)) :=
   homologyFunctor_map_homOfHomologyMap a (hLE j) (hGE j)
-    (inferInstanceAs (t.IsLE ((singleFunctor 𝒜 a).obj ((homologyFunctor 𝒜 a).obj (B.obj j))) a))
-    (inferInstanceAs (t.IsGE ((singleFunctor 𝒜 a).obj ((homologyFunctor 𝒜 a).obj (B.obj j))) a)) _
+    (inferInstanceAs (t.IsLE ((_root_.DerivedCategory.singleFunctor 𝒜 a).obj ((_root_.DerivedCategory.homologyFunctor 𝒜 a).obj (B.obj j))) a))
+    (inferInstanceAs (t.IsGE ((_root_.DerivedCategory.singleFunctor 𝒜 a).obj ((_root_.DerivedCategory.homologyFunctor 𝒜 a).obj (B.obj j))) a)) _
 
 end DerivedCategory
 
 end
+end Stacks

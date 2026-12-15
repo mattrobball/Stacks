@@ -113,9 +113,10 @@ Stacks 02ZW and 04SV require.
 * [Stacks Project, Tag 045G](https://stacks.math.columbia.edu/tag/045G)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe v₁ u₁ v₂ u₂ v₃ u₃ v₄ u₄ t
 
@@ -142,13 +143,13 @@ lemma map_eq (h₁ : Y₁ ⋙ p = p𝒯) (h₂ : Y₂ ⋙ p = p𝒯) {a : 𝒯} 
 /-- A vertical morphism is invertible when `p` is fibred in groupoids: it lies over an
 identity, hence over an isomorphism, and a strongly cartesian morphism over an isomorphism is
 an isomorphism. -/
-lemma isIso (hp : p.IsFiberedInGroupoids) {a : 𝒯} (m : VertHom p p𝒯 Y₁ Y₂ a) : IsIso m.val := by
+lemma isIso (hp : (Functor.IsFiberedInGroupoids p)) {a : 𝒯} (m : VertHom p p𝒯 Y₁ Y₂ a) : IsIso m.val := by
   have hm := m.property
   have := hp.isStronglyCartesian_homLift (𝟙 (p𝒯.obj a)) m.val
   exact Functor.IsStronglyCartesian.isIso_of_base_isIso p (𝟙 (p𝒯.obj a)) m.val
 
 /-- The image under `p` of the inverse of a vertical morphism. -/
-lemma map_inv_eq (hp : p.IsFiberedInGroupoids) (h₁ : Y₁ ⋙ p = p𝒯) (h₂ : Y₂ ⋙ p = p𝒯)
+lemma map_inv_eq (hp : (Functor.IsFiberedInGroupoids p)) (h₁ : Y₁ ⋙ p = p𝒯) (h₂ : Y₂ ⋙ p = p𝒯)
     {a : 𝒯} (m : VertHom p p𝒯 Y₁ Y₂ a) :
     letI := isIso hp m
     p.map (CategoryTheory.inv m.val) = eqToHom (Functor.congr_obj h₂ a) ≫
@@ -174,7 +175,7 @@ def pushforward (hF : F ⋙ q = p) {a : 𝒯} (m : VertHom p p𝒯 Y₁ Y₂ a) 
 /-- **Pushing forward along `F` commutes with restriction.** Both sides are vertical fill-ins of
 `F (Y₁ h) ≫ F m` against `F (Y₂ h)`, which is strongly cartesian in `𝒴` because `q` is fibred
 in groupoids, so they agree. -/
-lemma pushforward_restrict (hq : q.IsFiberedInGroupoids) (hp : p.IsFiberedInGroupoids)
+lemma pushforward_restrict (hq : (Functor.IsFiberedInGroupoids q)) (hp : (Functor.IsFiberedInGroupoids p))
     (h₁ : Y₁ ⋙ p = p𝒯) (h₂ : Y₂ ⋙ p = p𝒯) (hF : F ⋙ q = p)
     (h₁' : (Y₁ ⋙ F) ⋙ q = p𝒯) (h₂' : (Y₂ ⋙ F) ⋙ q = p𝒯)
     {a' a : 𝒯} (h : a' ⟶ a) (m : VertHom p p𝒯 Y₁ Y₂ a) :
@@ -194,7 +195,7 @@ Stated for a target whose morphism universe is that of the source, which is what
 presheaves needs both presheaves to take values in one `Type`, while
 `CategoryTheory.TwoFibreProductOver.DiagonalFibre.VertHom.pushforward` itself is universe
 polymorphic. -/
-noncomputable def presheafMap (hq : q'.IsFiberedInGroupoids) (hp : p.IsFiberedInGroupoids)
+noncomputable def presheafMap (hq : (Functor.IsFiberedInGroupoids q')) (hp : (Functor.IsFiberedInGroupoids p))
     (h₁ : Y₁ ⋙ p = p𝒯) (h₂ : Y₂ ⋙ p = p𝒯) (hF : F' ⋙ q' = p)
     (h₁' : (Y₁ ⋙ F') ⋙ q' = p𝒯) (h₂' : (Y₂ ⋙ F') ⋙ q' = p𝒯) :
     presheaf hp h₁ h₂ ⟶ presheaf hq h₁' h₂' where
@@ -204,7 +205,7 @@ noncomputable def presheafMap (hq : q'.IsFiberedInGroupoids) (hp : p.IsFiberedIn
     exact pushforward_restrict hq hp h₁ h₂ hF h₁' h₂' h.unop m
 
 /-- The components of `presheafMap` are `pushforward`. -/
-@[simp] lemma presheafMap_app (hq : q'.IsFiberedInGroupoids) (hp : p.IsFiberedInGroupoids)
+@[simp] lemma presheafMap_app (hq : (Functor.IsFiberedInGroupoids q')) (hp : (Functor.IsFiberedInGroupoids p))
     (h₁ : Y₁ ⋙ p = p𝒯) (h₂ : Y₂ ⋙ p = p𝒯) (hF : F' ⋙ q' = p)
     (h₁' : (Y₁ ⋙ F') ⋙ q' = p𝒯) (h₂' : (Y₂ ⋙ F') ⋙ q' = p𝒯) (a : 𝒯ᵒᵖ)
     (m : VertHom p p𝒯 Y₁ Y₂ a.unop) :
@@ -222,9 +223,9 @@ variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {X : Type u₃} [Category.{v�
   {𝒯 : Type u₂} [Category.{v₂} 𝒯] {𝒴 : Type u₄} [Category.{v₄} 𝒴]
 variable {p : X ⥤ 𝒞} {p𝒯 : 𝒯 ⥤ 𝒞} {q : 𝒴 ⥤ 𝒞} {F : X ⥤ 𝒴}
 
-attribute [local implicit_reducible] _root_.CategoryTheory.TwoFibreProductOver.fst
-  _root_.CategoryTheory.TwoFibreProductOver.snd
-  _root_.CategoryTheory.TwoFibreProductOver.diagonal
+attribute [local implicit_reducible] fst
+  snd
+  diagonal
 
 /-- The 2-fibre product `X ×_{F, 𝒴, F} X` over `𝒞`. -/
 abbrev RelProd (p : X ⥤ 𝒞) (q : 𝒴 ⥤ 𝒞) (F : X ⥤ 𝒴) := TwoFibreProductOver p p q F F
@@ -320,7 +321,7 @@ lemma isHomLift_comp_q (hY : Y ⋙ RelProdP p q F = p𝒯) (hF : F ⋙ q = p)
 /-- **Restriction preserves the fibre condition.** If a vertical morphism `m : Y₁ a ⟶ Y₂ a` has
 `F m` equal to the comparison isomorphism of `Y` at `a`, so does its restriction along
 `h : a' ⟶ a`. -/
-lemma map_restrict (hq : q.IsFiberedInGroupoids) (hp : p.IsFiberedInGroupoids)
+lemma map_restrict (hq : (Functor.IsFiberedInGroupoids q)) (hp : (Functor.IsFiberedInGroupoids p))
     (hY : Y ⋙ RelProdP p q F = p𝒯) (hF : F ⋙ q = p)
     {a' a : 𝒯} (h : a' ⟶ a) (m : VertHom p p𝒯 (Y₁' Y) (Y₂' Y) a)
     (hm : F.map m.val = (Y.obj a).iso.hom) :
@@ -353,14 +354,14 @@ namespace RelVertHom
   Subtype.ext (Subtype.ext h)
 
 /-- Restriction of an element of `RelVertHom` along `h : a' ⟶ a`. -/
-noncomputable def restrict (hq : q.IsFiberedInGroupoids) (hp : p.IsFiberedInGroupoids)
+noncomputable def restrict (hq : (Functor.IsFiberedInGroupoids q)) (hp : (Functor.IsFiberedInGroupoids p))
     (hY : Y ⋙ RelProdP p q F = p𝒯) (hF : F ⋙ q = p) {a' a : 𝒯} (h : a' ⟶ a)
     (m : RelVertHom p𝒯 Y a) : RelVertHom p𝒯 Y a' :=
   ⟨VertHom.restrict hp (h1' hY) (h2' hY) h m.val, map_restrict hq hp hY hF h m.val m.property⟩
 
 /-- Restriction is the unique vertical fill-in: an element of `RelVertHom` over `a'` whose
 composite with `Y₂ h` is `Y₁ h` followed by a given element over `a` is its restriction. -/
-lemma restrict_uniq (hq : q.IsFiberedInGroupoids) (hp : p.IsFiberedInGroupoids)
+lemma restrict_uniq (hq : (Functor.IsFiberedInGroupoids q)) (hp : (Functor.IsFiberedInGroupoids p))
     (hY : Y ⋙ RelProdP p q F = p𝒯) (hF : F ⋙ q = p) {a' a : 𝒯} (h : a' ⟶ a)
     (m : RelVertHom p𝒯 Y a) (n : RelVertHom p𝒯 Y a')
     (hn : n.val.val ≫ (Y₂' Y).map h = (Y₁' Y).map h ≫ m.val.val) :
@@ -368,13 +369,13 @@ lemma restrict_uniq (hq : q.IsFiberedInGroupoids) (hp : p.IsFiberedInGroupoids)
   Subtype.ext (VertHom.restrict_uniq hp (h1' hY) (h2' hY) h m.val n.val hn)
 
 /-- Restriction along an identity is the identity. -/
-lemma restrict_id (hq : q.IsFiberedInGroupoids) (hp : p.IsFiberedInGroupoids)
+lemma restrict_id (hq : (Functor.IsFiberedInGroupoids q)) (hp : (Functor.IsFiberedInGroupoids p))
     (hY : Y ⋙ RelProdP p q F = p𝒯) (hF : F ⋙ q = p) {a : 𝒯} (m : RelVertHom p𝒯 Y a) :
     restrict hq hp hY hF (𝟙 a) m = m :=
   Subtype.ext (VertHom.restrict_id hp (h1' hY) (h2' hY) m.val)
 
 /-- Restriction along a composite is the composite of restrictions. -/
-lemma restrict_comp (hq : q.IsFiberedInGroupoids) (hp : p.IsFiberedInGroupoids)
+lemma restrict_comp (hq : (Functor.IsFiberedInGroupoids q)) (hp : (Functor.IsFiberedInGroupoids p))
     (hY : Y ⋙ RelProdP p q F = p𝒯) (hF : F ⋙ q = p) {a'' a' a : 𝒯} (g : a'' ⟶ a') (f : a' ⟶ a)
     (m : RelVertHom p𝒯 Y a) :
     restrict hq hp hY hF (g ≫ f) m
@@ -383,7 +384,7 @@ lemma restrict_comp (hq : q.IsFiberedInGroupoids) (hp : p.IsFiberedInGroupoids)
 
 /-- The presheaf on `𝒯` whose sections over `a` are the vertical morphisms `Y₁ a ⟶ Y₂ a` whose
 image under `F` is the comparison isomorphism of `Y` at `a`. -/
-noncomputable def presheaf (hq : q.IsFiberedInGroupoids) (hp : p.IsFiberedInGroupoids)
+noncomputable def presheaf (hq : (Functor.IsFiberedInGroupoids q)) (hp : (Functor.IsFiberedInGroupoids p))
     (hY : Y ⋙ RelProdP p q F = p𝒯) (hF : F ⋙ q = p) : 𝒯ᵒᵖ ⥤ Type v₃ where
   obj a := RelVertHom p𝒯 Y a.unop
   map h := ↾fun m => restrict hq hp hY hF h.unop m
@@ -396,7 +397,7 @@ noncomputable def presheaf (hq : q.IsFiberedInGroupoids) (hp : p.IsFiberedInGrou
       (congrArg Subtype.val (restrict_comp hq hp hY hF g.unop f.unop m))
 
 /-- The restriction maps of `presheaf` are `restrict`. -/
-@[simp] lemma presheaf_map (hq : q.IsFiberedInGroupoids) (hp : p.IsFiberedInGroupoids)
+@[simp] lemma presheaf_map (hq : (Functor.IsFiberedInGroupoids q)) (hp : (Functor.IsFiberedInGroupoids p))
     (hY : Y ⋙ RelProdP p q F = p𝒯) (hF : F ⋙ q = p) {a' a : 𝒯} (h : a' ⟶ a)
     (m : RelVertHom p𝒯 Y a) :
     (presheaf hq hp hY hF).map h.op m = restrict hq hp hY hF h m := rfl
@@ -412,7 +413,7 @@ lemma base_eq_of_obj (hY : Y ⋙ RelProdP p q F = p𝒯) (a : 𝒯) :
 
 /-- The object of `𝒯 ×_{Y, X ×_𝒴 X, Δ_F} X` attached to a vertical morphism `m : Y₁ a ⟶ Y₂ a`
 with `F m` the comparison isomorphism of `Y` at `a`. -/
-noncomputable def objOf (hp : p.IsFiberedInGroupoids) (hY : Y ⋙ RelProdP p q F = p𝒯)
+noncomputable def objOf (hp : (Functor.IsFiberedInGroupoids p)) (hY : Y ⋙ RelProdP p q F = p𝒯)
     (hF : F ⋙ q = p) (a : 𝒯) (m : RelVertHom p𝒯 Y a) :
     TwoFibreProductOver p𝒯 p (RelProdP p q F) Y (RelDiag hF) where
   base := p𝒯.obj a
@@ -467,36 +468,36 @@ noncomputable def objOf (hp : p.IsFiberedInGroupoids) (hY : Y ⋙ RelProdP p q F
     exact (eqToHom_trans _ _).symm
 
 /-- The base object of `objOf`. -/
-@[simp] lemma objOf_base (hp : p.IsFiberedInGroupoids) (hY : Y ⋙ RelProdP p q F = p𝒯)
+@[simp] lemma objOf_base (hp : (Functor.IsFiberedInGroupoids p)) (hY : Y ⋙ RelProdP p q F = p𝒯)
     (hF : F ⋙ q = p) (a : 𝒯) (m : RelVertHom p𝒯 Y a) :
     (objOf hp hY hF a m).base = p𝒯.obj a := rfl
 
 /-- The `𝒯`-component of `objOf`. -/
-@[simp] lemma objOf_x (hp : p.IsFiberedInGroupoids) (hY : Y ⋙ RelProdP p q F = p𝒯)
+@[simp] lemma objOf_x (hp : (Functor.IsFiberedInGroupoids p)) (hY : Y ⋙ RelProdP p q F = p𝒯)
     (hF : F ⋙ q = p) (a : 𝒯) (m : RelVertHom p𝒯 Y a) : (objOf hp hY hF a m).x = a := rfl
 
 /-- The `X`-component of `objOf`. -/
-@[simp] lemma objOf_y (hp : p.IsFiberedInGroupoids) (hY : Y ⋙ RelProdP p q F = p𝒯)
+@[simp] lemma objOf_y (hp : (Functor.IsFiberedInGroupoids p)) (hY : Y ⋙ RelProdP p q F = p𝒯)
     (hF : F ⋙ q = p) (a : 𝒯) (m : RelVertHom p𝒯 Y a) :
     (objOf hp hY hF a m).y = (Y₂' Y).obj a := rfl
 
 /-- The first component of the comparison isomorphism of `objOf`. -/
-@[simp] lemma objOf_iso_hom_a (hp : p.IsFiberedInGroupoids) (hY : Y ⋙ RelProdP p q F = p𝒯)
+@[simp] lemma objOf_iso_hom_a (hp : (Functor.IsFiberedInGroupoids p)) (hY : Y ⋙ RelProdP p q F = p𝒯)
     (hF : F ⋙ q = p) (a : 𝒯) (m : RelVertHom p𝒯 Y a) :
     (objOf hp hY hF a m).iso.hom.a = m.val.val := rfl
 
 /-- The second component of the comparison isomorphism of `objOf`. -/
-@[simp] lemma objOf_iso_hom_b (hp : p.IsFiberedInGroupoids) (hY : Y ⋙ RelProdP p q F = p𝒯)
+@[simp] lemma objOf_iso_hom_b (hp : (Functor.IsFiberedInGroupoids p)) (hY : Y ⋙ RelProdP p q F = p𝒯)
     (hF : F ⋙ q = p) (a : 𝒯) (m : RelVertHom p𝒯 Y a) :
     (objOf hp hY hF a m).iso.hom.b = 𝟙 ((Y₂' Y).obj a) := rfl
 
 /-- The second component of the inverse comparison isomorphism of `objOf`. -/
-@[simp] lemma objOf_iso_inv_b (hp : p.IsFiberedInGroupoids) (hY : Y ⋙ RelProdP p q F = p𝒯)
+@[simp] lemma objOf_iso_inv_b (hp : (Functor.IsFiberedInGroupoids p)) (hY : Y ⋙ RelProdP p q F = p𝒯)
     (hF : F ⋙ q = p) (a : 𝒯) (m : RelVertHom p𝒯 Y a) :
     (objOf hp hY hF a m).iso.inv.b = 𝟙 ((Y₂' Y).obj a) := rfl
 
 /-- The section of the object attached to a vertical morphism is that morphism. -/
-@[simp] lemma sectOf_objOf (hp : p.IsFiberedInGroupoids) (hY : Y ⋙ RelProdP p q F = p𝒯)
+@[simp] lemma sectOf_objOf (hp : (Functor.IsFiberedInGroupoids p)) (hY : Y ⋙ RelProdP p q F = p𝒯)
     (hF : F ⋙ q = p) (a : 𝒯) (m : RelVertHom p𝒯 Y a) :
     sectOf (objOf hp hY hF a m) = m.val.val := by
   rw [sectOf_def]
@@ -559,14 +560,14 @@ section Equivalence
 
 /-- The presheaf on `𝒯` of vertical morphisms `Y₁ ⟶ Y₂` lying over the comparison isomorphism
 of `Y`. -/
-noncomputable abbrev relVertHomPresheaf (hq : q.IsFiberedInGroupoids)
-    (hp : p.IsFiberedInGroupoids) (hY : Y ⋙ RelProdP p q F = p𝒯) (hF : F ⋙ q = p) :
+noncomputable abbrev relVertHomPresheaf (hq : (Functor.IsFiberedInGroupoids q))
+    (hp : (Functor.IsFiberedInGroupoids p)) (hY : Y ⋙ RelProdP p q F = p𝒯) (hF : F ⋙ q = p) :
     𝒯ᵒᵖ ⥤ Type v₃ :=
   RelVertHom.presheaf hq hp hY hF
 
 /-- The comparison functor from `𝒯 ×_{Y, X ×_𝒴 X, Δ_F} X` to the category of elements of
 `relVertHomPresheaf`. -/
-noncomputable def toElements (hq : q.IsFiberedInGroupoids) (hp : p.IsFiberedInGroupoids)
+noncomputable def toElements (hq : (Functor.IsFiberedInGroupoids q)) (hp : (Functor.IsFiberedInGroupoids p))
     (hY : Y ⋙ RelProdP p q F = p𝒯) (hF : F ⋙ q = p) :
     TwoFibreProductOver p𝒯 p (RelProdP p q F) Y (RelDiag hF) ⥤
       (presheafOfCategories (relVertHomPresheaf hq hp hY hF ⋙ typeToCat)).obj where
@@ -579,7 +580,7 @@ noncomputable def toElements (hq : q.IsFiberedInGroupoids) (hp : p.IsFiberedInGr
   map_comp _ _ := PresheafOfCategories.elements_hom_ext _ _ rfl
 
 /-- The comparison functor back from the category of elements. -/
-noncomputable def ofElements (hq : q.IsFiberedInGroupoids) (hp : p.IsFiberedInGroupoids)
+noncomputable def ofElements (hq : (Functor.IsFiberedInGroupoids q)) (hp : (Functor.IsFiberedInGroupoids p))
     (hY : Y ⋙ RelProdP p q F = p𝒯) (hF : F ⋙ q = p) :
     (presheafOfCategories (relVertHomPresheaf hq hp hY hF ⋙ typeToCat)).obj ⥤
       TwoFibreProductOver p𝒯 p (RelProdP p q F) Y (RelDiag hF) where
@@ -603,13 +604,13 @@ noncomputable def ofElements (hq : q.IsFiberedInGroupoids) (hp : p.IsFiberedInGr
           exact (Category.comp_id _).trans (Category.id_comp _).symm }
   map_id P := Hom.ext' rfl (by
     change (Y₂' Y).map (𝟙 P.base) = _
-    exact Functor.map_id _ _)
+    exact CategoryTheory.Functor.map_id _ _)
   map_comp u v := Hom.ext' rfl (by
     change (Y₂' Y).map (u.base ≫ v.base) = _
     exact Functor.map_comp _ _ _)
 
 /-- The unit of the equivalence. -/
-noncomputable def unitIso (hq : q.IsFiberedInGroupoids) (hp : p.IsFiberedInGroupoids)
+noncomputable def unitIso (hq : (Functor.IsFiberedInGroupoids q)) (hp : (Functor.IsFiberedInGroupoids p))
     (hY : Y ⋙ RelProdP p q F = p𝒯) (hF : F ⋙ q = p) :
     𝟭 (TwoFibreProductOver p𝒯 p (RelProdP p q F) Y (RelDiag hF)) ≅
       toElements hq hp hY hF ⋙ ofElements hq hp hY hF :=
@@ -626,9 +627,9 @@ noncomputable def unitIso (hq : q.IsFiberedInGroupoids) (hp : p.IsFiberedInGroup
             w := by
               refine Hom.ext' ?_ ?_
               · change (Y.map (𝟙 A.x)).a ≫ sectOf A = A.iso.hom.a ≫ A.iso.inv.b
-                rw [Functor.map_id, id_a, Category.id_comp, sectOf_def]
+                rw [CategoryTheory.Functor.map_id, id_a, Category.id_comp, sectOf_def]
               · change (Y.map (𝟙 A.x)).b ≫ 𝟙 ((Y₂' Y).obj A.x) = A.iso.hom.b ≫ A.iso.inv.b
-                rw [Functor.map_id, id_b, Category.id_comp, iso_hom_b_comp_inv_b A] }
+                rw [CategoryTheory.Functor.map_id, id_b, Category.id_comp, iso_hom_b_comp_inv_b A] }
         inv :=
           { hbase := eqToHom A.hx
             a := 𝟙 A.x
@@ -640,12 +641,12 @@ noncomputable def unitIso (hq : q.IsFiberedInGroupoids) (hp : p.IsFiberedInGroup
             w := by
               refine Hom.ext' ?_ ?_
               · change (Y.map (𝟙 A.x)).a ≫ A.iso.hom.a = sectOf A ≫ A.iso.hom.b
-                rw [Functor.map_id, id_a, Category.id_comp, sectOf_def, Category.assoc,
+                rw [CategoryTheory.Functor.map_id, id_a, Category.id_comp, sectOf_def, Category.assoc,
                   iso_inv_b_comp_hom_b A]
                 exact (Category.comp_id _).symm
               · change (Y.map (𝟙 A.x)).b ≫ A.iso.hom.b
                   = 𝟙 ((Y₂' Y).obj A.x) ≫ A.iso.hom.b
-                rw [Functor.map_id, id_b]
+                rw [CategoryTheory.Functor.map_id, id_b]
                 rfl }
         hom_inv_id := Hom.ext' (Category.id_comp _) (iso_inv_b_comp_hom_b A)
         inv_hom_id := Hom.ext' (Category.id_comp _) (iso_hom_b_comp_inv_b A) })
@@ -658,7 +659,7 @@ noncomputable def unitIso (hq : q.IsFiberedInGroupoids) (hp : p.IsFiberedInGroup
         exact (inv_b_naturality u).symm)
 
 /-- The counit of the equivalence. -/
-noncomputable def counitIso (hq : q.IsFiberedInGroupoids) (hp : p.IsFiberedInGroupoids)
+noncomputable def counitIso (hq : (Functor.IsFiberedInGroupoids q)) (hp : (Functor.IsFiberedInGroupoids p))
     (hY : Y ⋙ RelProdP p q F = p𝒯) (hF : F ⋙ q = p) :
     ofElements hq hp hY hF ⋙ toElements hq hp hY hF ≅
       𝟭 (presheafOfCategories (relVertHomPresheaf hq hp hY hF ⋙ typeToCat)).obj :=
@@ -689,7 +690,7 @@ noncomputable def counitIso (hq : q.IsFiberedInGroupoids) (hp : p.IsFiberedInGro
 with the relative diagonal `Δ_F` is equivalent, over the base, to the category of elements of
 the presheaf of vertical morphisms `Y₁ ⟶ Y₂` whose image under `F` is the comparison
 isomorphism of `Y`. -/
-noncomputable def equivalenceOver (hq : q.IsFiberedInGroupoids) (hp : p.IsFiberedInGroupoids)
+noncomputable def equivalenceOver (hq : (Functor.IsFiberedInGroupoids q)) (hp : (Functor.IsFiberedInGroupoids p))
     (hY : Y ⋙ RelProdP p q F = p𝒯) (hF : F ⋙ q = p) :
     StacksRepresentableCFG.EquivalenceOver
       (fst p𝒯 p (RelProdP p q F) Y (RelDiag hF))
@@ -729,8 +730,8 @@ conclusion is what lets a caller use it: the 2-fibre product appearing in Stacks
 with the category of a `CategoryTheory.BasedCategory.ofFunctor`, which is not reducible, so its
 category structure is found by unification against this conclusion rather than by instance
 search. -/
-theorem nonempty_equivalenceOver_fst_iff (hq : q.IsFiberedInGroupoids)
-    (hp : p.IsFiberedInGroupoids) (hY : Y ⋙ RelProdP p q F = p𝒯) (hF : F ⋙ q = p)
+theorem nonempty_equivalenceOver_fst_iff (hq : (Functor.IsFiberedInGroupoids q))
+    (hp : (Functor.IsFiberedInGroupoids p)) (hY : Y ⋙ RelProdP p q F = p𝒯) (hF : F ⋙ q = p)
     (G : 𝒯ᵒᵖ ⥤ Type t) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver
         (fst p𝒯 p (RelProdP p q F) Y (RelDiag hF))
@@ -769,7 +770,7 @@ lemma pushforward_eq_alphaSection_iff (hY : Y ⋙ RelProdP p q F = p𝒯) (hF : 
 /-- **The `α`-section is a section of the presheaf**, i.e. it is compatible with restriction.
 This is the naturality square of the comparison isomorphism of `Y` together with uniqueness of
 vertical fill-ins in `𝒴`. -/
-lemma restrict_alphaSection (hq : q.IsFiberedInGroupoids)
+lemma restrict_alphaSection (hq : (Functor.IsFiberedInGroupoids q))
     (hY : Y ⋙ RelProdP p q F = p𝒯)
     (h₁' : (Y₁' Y ⋙ F) ⋙ q = p𝒯) (h₂' : (Y₂' Y ⋙ F) ⋙ q = p𝒯)
     {a' a : 𝒯} (h : a' ⟶ a) :
@@ -783,3 +784,4 @@ end AlphaSection
 end CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre
 
 end
+end Stacks

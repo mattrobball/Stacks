@@ -66,9 +66,10 @@ universe.
 * [Stacks Project, Tag 056V](https://stacks.math.columbia.edu/tag/056V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u v
 
@@ -81,11 +82,12 @@ theorem exists_mem_genericPoints_specializes {α : Type*} [TopologicalSpace α] 
     (genericPoints.isGenericPoint_ofComponent c).specializes mem_irreducibleComponent⟩
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The local ring at a generalization which is a field is the fraction field: if `η ⤳ y` and
 the local ring at `η` is a field while the local ring at `y` is a domain, then the
 specialization map exhibits `𝒪_{X, η}` as the fraction field of `𝒪_{X, y}`. -/
-theorem isFractionRing_stalkSpecializes {X : Scheme.{u}} {η y : X} (h : η ⤳ y)
+theorem isFractionRing_stalkSpecializes {X : AlgebraicGeometry.Scheme.{u}} {η y : X} (h : η ⤳ y)
     [IsDomain (X.presheaf.stalk y)] (hη : IsField (X.presheaf.stalk η)) :
     letI : Algebra (X.presheaf.stalk y) (X.presheaf.stalk η) :=
       (X.presheaf.stalkSpecializes h).hom.toAlgebra
@@ -109,7 +111,7 @@ theorem isFractionRing_stalkSpecializes {X : Scheme.{u}} {η y : X} (h : η ⤳ 
 section Separability
 
 variable {R : Type u} [CommRing R] [IsDedekindDomain R] (K : Type u) [Field K] [Algebra R K]
-  [IsFractionRing R K] {Y : Scheme.{u}} (g : Y ⟶ Spec (.of R))
+  [IsFractionRing R K] {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ AlgebraicGeometry.Spec (.of R))
 
 /-- At a point over the generic point of a domain, the structure map of the fraction field over
 the local ring of the base is bijective. -/
@@ -134,7 +136,7 @@ theorem bijective_algebraLocalizationAtPrimeBase (η : Y) (h : (g.base η).asIde
   congr 1
   exact IsLocalization.mk'_spec (Localization.AtPrime (g.base η).asIdeal) r ⟨s, hs⟩
 
-variable [Flat g] [LocallyOfFiniteType g] [IsNormal Y]
+variable [AlgebraicGeometry.Flat g] [AlgebraicGeometry.LocallyOfFiniteType g] [IsNormal Y]
 
 /-- **A dense smooth open of the generic fibre makes every local ring's fraction field separable
 over `K`.** Let `R` be a Dedekind domain with fraction field `K` and let `g : Y ⟶ Spec R` be
@@ -148,9 +150,9 @@ locus of `g`. So `K ⟶ 𝒪_{Y, η}` is formally smooth, and `𝒪_{Y, η}` is 
 the domain `𝒪_{Y, y}`; a formally smooth field extension is separable. -/
 @[sga "1 II 5.7" "partial"]
 theorem isTranscendentalSeparable_stalkFractionRing_of_dense_open_smooth
-    (U : (g.fiber (genericPoint (Spec (.of R)))).Opens)
-    (hU : Dense (U : Set (g.fiber (genericPoint (Spec (.of R))))))
-    (hsmooth : Smooth (U.ι ≫ g.fiberToSpecResidueField (genericPoint (Spec (.of R)))))
+    (U : (g.fiber (genericPoint (AlgebraicGeometry.Spec (.of R)))).Opens)
+    (hU : Dense (U : Set (g.fiber (genericPoint (AlgebraicGeometry.Spec (.of R))))))
+    (hsmooth : AlgebraicGeometry.Smooth (U.ι ≫ g.fiberToSpecResidueField (genericPoint (AlgebraicGeometry.Spec (.of R)))))
     (y : Y) :
     letI : (g.base y).asIdeal.IsPrime := (g.base y).isPrime
     letI := algebraStalkFractionRing K g y
@@ -164,21 +166,21 @@ theorem isTranscendentalSeparable_stalkFractionRing_of_dense_open_smooth
   have := isScalarTower_stalkFractionRing K g y
   obtain ⟨η, hη, hηy⟩ := exists_mem_genericPoints_specializes y
   -- the generic point `η` lies over the generic point of the base, and in the smooth locus
-  have hgη : g.base η = genericPoint (Spec (.of R)) := by
-    have h := g.mem_genericPoints_of_flat hη
+  have hgη : g.base η = genericPoint (AlgebraicGeometry.Spec (.of R)) := by
+    have h := (AlgebraicGeometry.Scheme.Hom.mem_genericPoints_of_flat g hη)
     rwa [genericPoints_eq_singleton] at h
   have hgηbot : (g.base η).asIdeal = ⊥ := by
-    rw [hgη, genericPoint_eq_bot_of_affine]
+    rw [hgη, AlgebraicGeometry.genericPoint_eq_bot_of_affine]
     rfl
   have hgen : g.asFiber η ∈ genericPoints (g.fiber (g.base η)) := by
-    refine (mem_genericPoints_iff_forall_specializes_eq _).2 fun b hb ↦
+    refine (TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq _).2 fun b hb ↦
       (g.fiberι _).isEmbedding.injective ?_
     rw [g.fiberι_asFiber]
-    refine (mem_genericPoints_iff_forall_specializes_eq η).1 hη _ ?_
+    refine (TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq η).1 hη _ ?_
     simpa [g.fiberι_asFiber] using hb.map (g.fiberι _).continuous
   have hsm := mem_smoothLocus_of_mem_genericPoints_fiber_of_dense_open_smooth g _ U hU hsmooth
     hgη hgen
-  rw [Scheme.Hom.mem_smoothLocus] at hsm
+  rw [AlgebraicGeometry.Scheme.Hom.mem_smoothLocus] at hsm
   let : (g.base η).asIdeal.IsPrime := (g.base η).isPrime
   have H1 : (localizationAtPrimeToStalk g η).hom.FormallySmooth :=
     (formallySmooth_comp_iff_of_isIso_left _ _).2 hsm
@@ -186,7 +188,7 @@ theorem isTranscendentalSeparable_stalkFractionRing_of_dense_open_smooth
   let : Algebra (Y.presheaf.stalk y) (Y.presheaf.stalk η) :=
     (Y.presheaf.stalkSpecializes hηy).hom.toAlgebra
   have := isFractionRing_stalkSpecializes hηy
-    (isField_stalk_of_closure_mem_irreducibleComponents Y η hη)
+    (AlgebraicGeometry.isField_stalk_of_closure_mem_irreducibleComponents Y η hη)
   let eF : FractionRing (Y.presheaf.stalk y) ≃ₐ[Y.presheaf.stalk y] Y.presheaf.stalk η :=
     IsLocalization.algEquiv (nonZeroDivisors _) _ _
   -- the fraction field of `A` is the local ring of the base at the generic point
@@ -200,19 +202,19 @@ theorem isTranscendentalSeparable_stalkFractionRing_of_dense_open_smooth
       CommRingCat.ofHom
         (algebraMap (CommRingCat.of R) (Localization.AtPrime (g.base η).asIdeal)) ≫
         localizationAtPrimeToStalk g η := by
-    have h1 := Spec.algebraMap_stalkIso_inv (R := CommRingCat.of R) (g.base y)
-    have h2 := Spec.algebraMap_stalkIso_inv (R := CommRingCat.of R) (g.base η)
+    have h1 := AlgebraicGeometry.Spec.algebraMap_stalkIso_inv (R := CommRingCat.of R) (g.base y)
+    have h2 := AlgebraicGeometry.Spec.algebraMap_stalkIso_inv (R := CommRingCat.of R) (g.base η)
     have e1 := congrArg (· ≫ g.stalkMap y ≫ Y.presheaf.stalkSpecializes hηy) h1
     have e2 := congrArg (· ≫ g.stalkMap η) h2
     simp only [Category.assoc] at e1 e2
     simp only [localizationAtPrimeToStalk, Category.assoc]
-    have e3 : (Spec (.of R)).presheaf.germ ⊤ (g.base y) (by simp) ≫ g.stalkMap y ≫
+    have e3 : (AlgebraicGeometry.Spec (.of R)).presheaf.germ ⊤ (g.base y) (by simp) ≫ g.stalkMap y ≫
         Y.presheaf.stalkSpecializes hηy =
-        (Spec (.of R)).presheaf.germ ⊤ (g.base η) (by simp) ≫ g.stalkMap η := by
-      rw [Scheme.Hom.germ_stalkMap_assoc, Scheme.Hom.germ_stalkMap]
+        (AlgebraicGeometry.Spec (.of R)).presheaf.germ ⊤ (g.base η) (by simp) ≫ g.stalkMap η := by
+      rw [AlgebraicGeometry.Scheme.Hom.germ_stalkMap_assoc, AlgebraicGeometry.Scheme.Hom.germ_stalkMap]
       congr 1
       exact TopCat.Presheaf.germ_stalkSpecializes _ _ _
-    exact (e1.trans (congrArg (fun φ ↦ (Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ φ) e3)).trans
+    exact (e1.trans (congrArg (fun φ ↦ (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ φ) e3)).trans
       e2.symm
   have key : (eF.toRingEquiv.toRingHom.comp
       (algebraMap K (FractionRing (Y.presheaf.stalk y)))).comp ea.toRingHom =
@@ -250,7 +252,7 @@ section BadPoints
 
 variable {A : Type u} [CommRing A] [IsDedekindDomain A]
   (K : Type u) [Field K] [Algebra A K] [IsFractionRing A K]
-  {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [Flat f] [LocallyOfFiniteType f] [IsNormal X]
+  {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFiniteType f] [IsNormal X]
 
 /-- **One finite separable extension solving every bad generic point at once.** Let `A` be a
 Nagata Dedekind domain with fraction field `K` and let `f : X ⟶ Spec A` be flat, quasi-compact
@@ -266,18 +268,18 @@ local ring is separable over `K`
 separable form of elimination of ramification, Tag 0BRP, applies to all of them at once
 (`AlgebraicGeometry.exists_finite_extension_forall_isSeparableSolution_stalk`). -/
 theorem exists_finite_separable_forall_isSeparableSolution_of_dense_open_smooth
-    [QuasiCompact f] (hA : IsNagataRing A)
-    (U : (f.fiber (genericPoint (Spec (.of A)))).Opens)
-    (hU : Dense (U : Set (f.fiber (genericPoint (Spec (.of A))))))
-    (hsmooth : Smooth (U.ι ≫ f.fiberToSpecResidueField (genericPoint (Spec (.of A))))) :
-    letI : LocallyOfFinitePresentation f := inferInstance
+    [AlgebraicGeometry.QuasiCompact f] (hA : IsNagataRing A)
+    (U : (f.fiber (genericPoint (AlgebraicGeometry.Spec (.of A)))).Opens)
+    (hU : Dense (U : Set (f.fiber (genericPoint (AlgebraicGeometry.Spec (.of A))))))
+    (hsmooth : AlgebraicGeometry.Smooth (U.ι ≫ f.fiberToSpecResidueField (genericPoint (AlgebraicGeometry.Spec (.of A))))) :
+    letI : AlgebraicGeometry.LocallyOfFinitePresentation f := inferInstance
     ∃ (K₁ : Type u) (_ : Field K₁) (_ : Algebra K K₁) (_ : Module.Finite K K₁)
       (_ : Algebra.IsSeparable K K₁),
       ∀ x : X, x ∉ f.smoothLocus → ∀ (hs : (f.base x).asIdeal ≠ ⊥)
         (hg : f.asFiber x ∈ genericPoints (f.fiber (f.base x))),
         IsSeparableSolutionForStalk K f x hs hg K₁ := by
   classical
-  have _ : LocallyOfFinitePresentation f := inferInstance
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation f := inferInstance
   set S : Set X := {x : X | (x ∉ f.smoothLocus ∧
     f.asFiber x ∈ genericPoints (f.fiber (f.base x))) ∧ (f.base x).asIdeal ≠ ⊥} with hS
   have hSfin : S.Finite :=
@@ -321,29 +323,29 @@ and the two normalized base changes are composed as in the main theorem
 (`AlgebraicGeometry.smoothAt_asFiber_genericPoints_normalization_pullback_of_tower`). -/
 theorem exists_finiteSeparableExtension_smoothAt_asFiber_genericPoints_normalization_pullback
     {A : Type u} [CommRing A] [IsDedekindDomain A] (K : Type u) [Field K]
-    [Algebra A K] [IsFractionRing A K] (hA : IsNagataRing A) {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of A)) [Flat f] [LocallyOfFiniteType f] [QuasiCompact f]
+    [Algebra A K] [IsFractionRing A K] (hA : IsNagataRing A) {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     (hsep : ∀ x : X, x ∈ genericPoints X →
-      letI : Algebra ((Spec (.of A)).residueField (f x)) (X.residueField x) :=
+      letI : Algebra ((AlgebraicGeometry.Spec (.of A)).residueField (f x)) (X.residueField x) :=
         (f.residueFieldMap x).hom.toAlgebra
-      Algebra.IsTranscendentalSeparable ((Spec (.of A)).residueField (f x)) (X.residueField x)) :
+      Algebra.IsTranscendentalSeparable ((AlgebraicGeometry.Spec (.of A)).residueField (f x)) (X.residueField x)) :
     ∃ (L : Type u) (_ : Field L) (_ : Algebra K L) (_ : FiniteDimensional K L)
       (_ : Algebra.IsSeparable K L) (_ : Algebra A L) (_ : IsScalarTower A K L),
-      ∀ hW : ∀ U : (pullback f (Spec.map (CommRingCat.ofHom
-          (algebraMap A ↥(integralClosure A L)))) : Scheme.{u}).Opens,
-        IsCompact (U : Set (pullback f (Spec.map (CommRingCat.ofHom
-          (algebraMap A ↥(integralClosure A L)))) : Scheme.{u})) →
+      ∀ hW : ∀ U : (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+          (algebraMap A ↥(integralClosure A L)))) : AlgebraicGeometry.Scheme.{u}).Opens,
+        IsCompact (U : Set (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+          (algebraMap A ↥(integralClosure A L)))) : AlgebraicGeometry.Scheme.{u})) →
         (irreducibleComponents U).Finite,
-      ∀ z : (pullback f (Spec.map (CommRingCat.ofHom
-        (algebraMap A ↥(integralClosure A L)))) : Scheme.{u}).normalizationScheme hW,
-      (Scheme.normalization _ hW ≫ pullback.snd f (Spec.map (CommRingCat.ofHom
+      ∀ z : (AlgebraicGeometry.Scheme.normalizationScheme (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+        (algebraMap A ↥(integralClosure A L)))) : AlgebraicGeometry.Scheme.{u}) hW),
+      (Scheme.normalization _ hW ≫ pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap A ↥(integralClosure A L))))).asFiber z ∈
-        genericPoints ↥((Scheme.normalization _ hW ≫ pullback.snd f (Spec.map
+        genericPoints ↥((Scheme.normalization _ hW ≫ pullback.snd f (AlgebraicGeometry.Spec.map
           (CommRingCat.ofHom (algebraMap A ↥(integralClosure A L))))).fiber
-            ((Scheme.normalization _ hW ≫ pullback.snd f (Spec.map (CommRingCat.ofHom
+            ((Scheme.normalization _ hW ≫ pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
               (algebraMap A ↥(integralClosure A L))))).base z)) →
       InfinitesimalLifting.SmoothAt (Scheme.normalization _ hW ≫ pullback.snd f
-        (Spec.map (CommRingCat.ofHom (algebraMap A ↥(integralClosure A L))))) z := by
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A ↥(integralClosure A L))))) z := by
   -- the first paragraph: the reduction of the generic fibre has a dense smooth open already
   obtain ⟨Z, ρ, hci, hsurj, hZred, -, U, hU, hsm⟩ :=
     exists_dense_open_smooth_reduction_pullback_of_isTranscendentalSeparable K f hsep
@@ -356,11 +358,11 @@ theorem exists_finiteSeparableExtension_smoothAt_asFiber_genericPoints_normaliza
   have hB₀ : IsNagataRing ↥(integralClosure A K) := isNagataRing_integralClosure K K hA
   obtain ⟨Z', ρ', hci', hker', U', hU', hsm'⟩ :=
     exists_reduction_dense_open_smooth_pullbackLeftPullbackSndIso f
-      (Spec.map (CommRingCat.ofHom (algebraMap A ↥(integralClosure A K))))
-      (Spec.map (CommRingCat.ofHom (algebraMap ↥(integralClosure A K) K)))
-      (Spec.map (CommRingCat.ofHom (algebraMap A K)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A ↥(integralClosure A K))))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ↥(integralClosure A K) K)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)))
       (by
-        rw [← Spec.map_comp, ← CommRingCat.ofHom_comp,
+        rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp,
           ← IsScalarTower.algebraMap_eq A ↥(integralClosure A K) K])
       ρ hsurj U hU hsm
   have := hci'
@@ -410,27 +412,27 @@ transported along the `A`-algebra isomorphism `K ≃ₐ[A] FractionRing A`, as f
 @[stacks 0BRR]
 theorem exists_finiteSeparableExtension_smoothAt_genericPoints_fiber_normalization_pullback
     {A : Type u} [CommRing A] [IsDedekindDomain A] (K : Type v) [Field K]
-    [Algebra A K] [IsFractionRing A K] (hA : IsNagataRing A) {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of A)) [Flat f] [LocallyOfFiniteType f] [QuasiCompact f]
+    [Algebra A K] [IsFractionRing A K] (hA : IsNagataRing A) {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     (hsep : ∀ x : X, x ∈ genericPoints X →
-      letI : Algebra ((Spec (.of A)).residueField (f x)) (X.residueField x) :=
+      letI : Algebra ((AlgebraicGeometry.Spec (.of A)).residueField (f x)) (X.residueField x) :=
         (f.residueFieldMap x).hom.toAlgebra
-      Algebra.IsTranscendentalSeparable ((Spec (.of A)).residueField (f x)) (X.residueField x)) :
+      Algebra.IsTranscendentalSeparable ((AlgebraicGeometry.Spec (.of A)).residueField (f x)) (X.residueField x)) :
     ∃ (L : Type u) (_ : Field L) (_ : Algebra K L) (_ : FiniteDimensional K L)
       (_ : Algebra.IsSeparable K L) (_ : Algebra A L) (_ : IsScalarTower A K L),
-      ∃ hW : ∀ U : (pullback f (Spec.map (CommRingCat.ofHom
-          (algebraMap A ↥(integralClosure A L)))) : Scheme.{u}).Opens,
-        IsCompact (U : Set (pullback f (Spec.map (CommRingCat.ofHom
-          (algebraMap A ↥(integralClosure A L)))) : Scheme.{u})) →
+      ∃ hW : ∀ U : (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+          (algebraMap A ↥(integralClosure A L)))) : AlgebraicGeometry.Scheme.{u}).Opens,
+        IsCompact (U : Set (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+          (algebraMap A ↥(integralClosure A L)))) : AlgebraicGeometry.Scheme.{u})) →
         (irreducibleComponents U).Finite,
-      ∀ b : Spec (.of ↥(integralClosure A L)),
-      ∀ y : (Scheme.normalization _ hW ≫ pullback.snd f (Spec.map (CommRingCat.ofHom
+      ∀ b : AlgebraicGeometry.Spec (.of ↥(integralClosure A L)),
+      ∀ y : (Scheme.normalization _ hW ≫ pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap A ↥(integralClosure A L))))).fiber b,
-      y ∈ genericPoints ↥((Scheme.normalization _ hW ≫ pullback.snd f (Spec.map
+      y ∈ genericPoints ↥((Scheme.normalization _ hW ≫ pullback.snd f (AlgebraicGeometry.Spec.map
         (CommRingCat.ofHom (algebraMap A ↥(integralClosure A L))))).fiber b) →
       InfinitesimalLifting.SmoothAt (Scheme.normalization _ hW ≫ pullback.snd f
-          (Spec.map (CommRingCat.ofHom (algebraMap A ↥(integralClosure A L)))))
-        ((Scheme.normalization _ hW ≫ pullback.snd f (Spec.map (CommRingCat.ofHom
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A ↥(integralClosure A L)))))
+        ((Scheme.normalization _ hW ≫ pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap A ↥(integralClosure A L))))).fiberι b y) := by
   obtain ⟨L, hLfield, hFL, hFLfin, hFLsep, hAL, hAFL, hconc⟩ :=
     exists_finiteSeparableExtension_smoothAt_asFiber_genericPoints_normalization_pullback
@@ -466,10 +468,11 @@ theorem exists_finiteSeparableExtension_smoothAt_genericPoints_fiber_normalizati
     isDedekindDomain_integralClosure_of_isNagataRing K L hA
   refine ⟨L, hLfield, inferInstance, inferInstance, inferInstance, hAL, inferInstance,
     finite_irreducibleComponents_isCompact_of_locallyOfFiniteType
-      (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap A ↥(integralClosure A L))))),
+      (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A ↥(integralClosure A L))))),
     fun b y hy ↦ ?_⟩
   exact hconc _ _ (mem_genericPoints_asFiber_fiberι _ b y hy)
 
 end AlgebraicGeometry
 
 end
+end Stacks

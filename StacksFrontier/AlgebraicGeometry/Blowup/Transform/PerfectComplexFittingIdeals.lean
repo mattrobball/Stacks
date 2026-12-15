@@ -35,18 +35,20 @@ rests on the independence of the ideal of minors from the representing complex.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits StrictlyPerfect
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits StrictlyPerfect
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.ComplexAndDivisorSituation
+open scoped _root_.AlgebraicGeometry
 
 variable {S : ComplexAndDivisorSituation.{u, u + 1}}
 
 /-- Restriction along `U ≤ U` is the identity. -/
-theorem _root_.AlgebraicGeometry.Scheme.presheaf_map_homOfLE_refl_hom {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.presheaf_map_homOfLE_refl_hom {X : AlgebraicGeometry.Scheme.{u}}
     (U : X.Opens) : (X.presheaf.map (homOfLE (le_refl U)).op).hom = RingHom.id _ := by
   have : X.presheaf.map (homOfLE (le_refl U)).op = 𝟙 _ := by
     rw [show (homOfLE (le_refl U)) = 𝟙 U from rfl, op_id]
@@ -55,7 +57,7 @@ theorem _root_.AlgebraicGeometry.Scheme.presheaf_map_homOfLE_refl_hom {X : Schem
   rfl
 
 /-- Extending an ideal along the restriction `Γ(X, U) → Γ(X, U)` does nothing. -/
-private theorem map_presheaf_map_homOfLE_refl {X : Scheme.{u}} (U : X.Opens) (I : Ideal Γ(X, U)) :
+private theorem map_presheaf_map_homOfLE_refl {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) (I : Ideal Γ(X, U)) :
     Ideal.map (X.presheaf.map (homOfLE (le_refl U)).op).hom I = I := by
   rw [Scheme.presheaf_map_homOfLE_refl_hom, Ideal.map_id]
 
@@ -137,3 +139,4 @@ theorem ideal_chartFittingIdeal_self (i k : ℤ) (C : AffineChart S) :
   rw [ideal_chartFittingIdeal hS i k C C.U le_rfl, map_presheaf_map_homOfLE_refl]
 
 end AlgebraicGeometry.ComplexAndDivisorSituation
+end Stacks

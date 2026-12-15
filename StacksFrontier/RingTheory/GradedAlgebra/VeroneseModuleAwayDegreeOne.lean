@@ -231,11 +231,11 @@ public theorem mem_veroneseSubmodule_of_mem_mul {n : ℕ} {x : M}
 omit [DirectSum.Decomposition (veroneseModuleGrading 𝒜 ℳ d)] in
 /-- **The homogeneous projection onto degree `n · d`, as a map into the Veronese part.** -/
 public def veroneseModuleProj (n : ℕ) : M →+ veroneseSubmodule 𝒜 ℳ d where
-  toFun x := ⟨decompositionProj ℳ ((n : ℤ) * (d : ℤ)) x,
+  toFun x := ⟨DirectSum.decompositionProj ℳ ((n : ℤ) * (d : ℤ)) x,
     mem_veroneseSubmodule_of_mem 𝒜 d ℳ (n := (n : ℤ))
-      (by rw [decompositionProj_apply]; exact SetLike.coe_mem _)⟩
-  map_zero' := Subtype.ext (map_zero (decompositionProj ℳ ((n : ℤ) * (d : ℤ))))
-  map_add' x y := Subtype.ext (map_add (decompositionProj ℳ ((n : ℤ) * (d : ℤ))) x y)
+      (by rw [DirectSum.decompositionProj_apply]; exact SetLike.coe_mem _)⟩
+  map_zero' := Subtype.ext (map_zero (DirectSum.decompositionProj ℳ ((n : ℤ) * (d : ℤ))))
+  map_add' x y := Subtype.ext (map_add (DirectSum.decompositionProj ℳ ((n : ℤ) * (d : ℤ))) x y)
 
 omit [AddSubgroupClass σ A] [GradedRing 𝒜] [GradedRing (veroneseGrading 𝒜 d)]
   [SetLike.GradedSMul 𝒜 ℳ] [DirectSum.Decomposition (veroneseModuleGrading 𝒜 ℳ d)] in
@@ -243,7 +243,7 @@ omit [AddSubgroupClass σ A] [GradedRing 𝒜] [GradedRing (veroneseGrading 𝒜
 degree `n · d`. -/
 public theorem coe_veroneseModuleProj (n : ℕ) (x : M) :
     ((veroneseModuleProj 𝒜 d ℳ n x : veroneseSubmodule 𝒜 ℳ d) : M) =
-      decompositionProj ℳ ((n : ℤ) * (d : ℤ)) x :=
+      DirectSum.decompositionProj ℳ ((n : ℤ) * (d : ℤ)) x :=
   rfl
 
 /-! #### Degrees on the two sides -/
@@ -277,7 +277,7 @@ public theorem veroneseModuleProj_mem (n : ℕ) (x : M) :
     veroneseModuleProj 𝒜 d ℳ n x ∈ veroneseModuleGrading 𝒜 ℳ d ((n * 1 : ℕ) : ℤ) := by
   refine mem_veroneseModuleGrading_mul_one 𝒜 d ℳ ?_
   rw [coe_veroneseModuleProj,
-    show ((n * d : ℕ) : ℤ) = (n : ℤ) * (d : ℤ) by push_cast; ring, decompositionProj_apply]
+    show ((n * d : ℕ) : ℤ) = (n : ℤ) * (d : ℤ) by push_cast; ring, DirectSum.decompositionProj_apply]
   exact SetLike.coe_mem _
 
 omit [AddSubgroupClass σ A] [GradedRing 𝒜] [GradedRing (veroneseGrading 𝒜 d)]
@@ -288,7 +288,7 @@ public theorem veroneseModuleProj_of_mem {n : ℕ} {x : M} (hx : x ∈ ℳ ((n *
       ⟨x, mem_veroneseSubmodule_of_mem_mul 𝒜 d ℳ hx⟩ := by
   refine Subtype.ext ?_
   rw [coe_veroneseModuleProj]
-  refine decompositionProj_of_mem_same ℳ ?_
+  refine DirectSum.decompositionProj_of_mem_same ℳ ?_
   rwa [show (n : ℤ) * (d : ℤ) = ((n * d : ℕ) : ℤ) by push_cast; ring]
 
 /-! #### The fraction calculus of the target -/

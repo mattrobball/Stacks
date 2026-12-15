@@ -41,15 +41,17 @@ affine charts form a pushout.
 * [Stacks Project, Tag 03ZP](https://stacks.math.columbia.edu/tag/03ZP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-! ### The base-change square of schemes -/
@@ -120,16 +122,16 @@ theorem baseChangeChartAlgebra_algebraMap (f : X ⟶ Y)
 a finite module over the regular functions on the chart.** -/
 theorem moduleFinite_chartRing_smallBaseChange (f : X ⟶ Y)
     (hf : yoneda.relativelyRepresentable f.hom) (hfin : IsFinite B S hS f.hom)
-    (A : SmallEtale B S hS Y.obj) (hA : IsAffine (chartScheme A)) :
+    (A : SmallEtale B S hS Y.obj) (hA : AlgebraicGeometry.IsAffine (chartScheme A)) :
     letI := baseChangeChartAlgebra B S hS f hf A
     Module.Finite (chartRing B S hS Y.obj Y.property A)
       (chartRing B S hS X.obj X.property ((smallBaseChange B S hS f hf).obj A)) := by
   let := baseChangeChartAlgebra B S hS f hf A
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left) := hA
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left) := hA
   have _ : _root_.AlgebraicGeometry.IsFinite
       ((BigFppfOver.toScheme B S hS).map (hf.snd A.obj.hom)) :=
     isFinite_toScheme_smallBaseChange_snd B S hS f hf hfin A
-  exact Scheme.Hom.finite_appTop ((BigFppfOver.toScheme B S hS).map (hf.snd A.obj.hom))
+  exact AlgebraicGeometry.Scheme.Hom.finite_appTop ((BigFppfOver.toScheme B S hS).map (hf.snd A.obj.hom))
 
 /-! ### The base-change square of rings -/
 
@@ -144,7 +146,7 @@ theorem appTop_smallBaseChange_square (f : X ⟶ Y)
         (((BigFppfOver.toScheme B S hS).map k.hom.left).appTop).hom :=
   congrArg
     (fun g : (BigFppfOver.toScheme B S hS).obj ((smallBaseChange B S hS f hf).obj Z).obj.left ⟶
-        (BigFppfOver.toScheme B S hS).obj A.obj.left ↦ (Scheme.Hom.appTop g).hom)
+        (BigFppfOver.toScheme B S hS).obj A.obj.left ↦ (AlgebraicGeometry.Scheme.Hom.appTop g).hom)
     (isPullback_toScheme_smallBaseChange_snd B S hS f hf k).w
 
 /-- **The four rings of the base-change square of a morphism of affine charts form a pushout**:
@@ -153,8 +155,8 @@ are the maps of global functions of the square. -/
 theorem algebra_isPushout_appTop_smallBaseChange (f : X ⟶ Y)
     (hf : yoneda.relativelyRepresentable f.hom) (haff : IsAffineHom B S hS f.hom)
     {A Z : SmallEtale B S hS Y.obj} (k : Z ⟶ A)
-    (hA : IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left))
-    (hZ : IsAffine ((BigFppfOver.toScheme B S hS).obj Z.obj.left))
+    (hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left))
+    (hZ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z.obj.left))
     [Algebra Γ((BigFppfOver.toScheme B S hS).obj A.obj.left, ⊤)
       Γ((BigFppfOver.toScheme B S hS).obj ((smallBaseChange B S hS f hf).obj A).obj.left, ⊤)]
     [Algebra Γ((BigFppfOver.toScheme B S hS).obj A.obj.left, ⊤)
@@ -191,7 +193,7 @@ theorem algebra_isPushout_appTop_smallBaseChange (f : X ⟶ Y)
       Γ((BigFppfOver.toScheme B S hS).obj ((smallBaseChange B S hS f hf).obj Z).obj.left, ⊤) :=
   have _ := hA
   have _ := hZ
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((smallBaseChange B S hS f hf).obj A).obj.left) :=
     isAffine_smallBaseChange_obj B S hS f hf haff A hA
   algebra_isPushout_appTop_of_isPullback
@@ -200,3 +202,4 @@ theorem algebra_isPushout_appTop_smallBaseChange (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

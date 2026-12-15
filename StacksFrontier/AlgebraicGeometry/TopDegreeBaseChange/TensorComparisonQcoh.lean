@@ -99,7 +99,7 @@ instance isQuasicoherent_topDirectImageTensorSource [QuasiCompact f] [QuasiSepar
 instance isQuasicoherent_topDirectImageTensor [QuasiCompact f] [QuasiSeparated f]
     [F.IsQuasicoherent] [G.IsQuasicoherent] :
     (topDirectImageTensor f F G n).IsQuasicoherent :=
-  inferInstanceAs ((((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj
+  inferInstanceAs ((((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj
     (tensorPullbackObj f F G)).IsQuasicoherent)
 
 /-- **Conclusion (b) of [Stacks, Tag 0EX3] from the invertibility of the restrictions of the

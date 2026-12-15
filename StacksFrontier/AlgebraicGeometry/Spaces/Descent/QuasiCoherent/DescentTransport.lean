@@ -28,15 +28,17 @@ descent datum of `𝒢` along `u`, transported to `ℳ`.
   identifications are compatible with reindexing.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.AlgebraicGeometry.EquivariantQuasicoherentPullback
+open _root_.CategoryTheory Stacks.AlgebraicGeometry.EquivariantQuasicoherentPullback
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Reindexing morphisms between inverse images of two modules -/
 
@@ -75,7 +77,7 @@ def modulePullbackFlattenHom (f : X ⟶ Y) {a : Y ⟶ Z} {b : Y ⟶ Z'}
     (ψ : (modulePullback B S hS f).obj ((modulePullback B S hS a).obj M) ⟶
       (modulePullback B S hS f).obj ((modulePullback B S hS b).obj N)) :
     (modulePullback B S hS (f ≫ a)).obj M ⟶ (modulePullback B S hS (f ≫ b)).obj N :=
-  comp₃ ((modulePullbackCompIso B S hS f a).inv.app M) ψ
+  CategoryTheory.comp₃ ((modulePullbackCompIso B S hS f a).inv.app M) ψ
     ((modulePullbackCompIso B S hS f b).hom.app N)
 
 /-- `AlgebraicGeometry.Space.modulePullbackFlattenHom` as a composite. -/
@@ -85,7 +87,7 @@ theorem modulePullbackFlattenHom_eq (f : X ⟶ Y) {a : Y ⟶ Z} {b : Y ⟶ Z'}
       (modulePullback B S hS f).obj ((modulePullback B S hS b).obj N)) :
     modulePullbackFlattenHom f ψ = (modulePullbackCompIso B S hS f a).inv.app M ≫ ψ ≫
       (modulePullbackCompIso B S hS f b).hom.app N :=
-  comp₃_eq ((modulePullbackCompIso B S hS f a).inv.app M) ψ
+  CategoryTheory.comp₃_eq ((modulePullbackCompIso B S hS f a).inv.app M) ψ
     ((modulePullbackCompIso B S hS f b).hom.app N)
 
 /-- A morphism `(f ≫ a)^*ℳ ⟶ (f ≫ b)^*𝒩`, read through the comparisons of Stacks 03LU as a
@@ -95,7 +97,7 @@ def modulePullbackUnflattenHom (f : X ⟶ Y) {a : Y ⟶ Z} {b : Y ⟶ Z'}
     (θ : (modulePullback B S hS (f ≫ a)).obj M ⟶ (modulePullback B S hS (f ≫ b)).obj N) :
     (modulePullback B S hS f).obj ((modulePullback B S hS a).obj M) ⟶
       (modulePullback B S hS f).obj ((modulePullback B S hS b).obj N) :=
-  comp₃ ((modulePullbackCompIso B S hS f a).hom.app M) θ
+  CategoryTheory.comp₃ ((modulePullbackCompIso B S hS f a).hom.app M) θ
     ((modulePullbackCompIso B S hS f b).inv.app N)
 
 /-- Flattening is left inverse to unflattening. -/
@@ -104,7 +106,7 @@ theorem modulePullbackFlattenHom_unflattenHom (f : X ⟶ Y) {a : Y ⟶ Z} {b : Y
     (θ : (modulePullback B S hS (f ≫ a)).obj M ⟶ (modulePullback B S hS (f ≫ b)).obj N) :
     modulePullbackFlattenHom f (modulePullbackUnflattenHom f θ) = θ := by
   rw [modulePullbackFlattenHom_eq, modulePullbackUnflattenHom,
-    comp₃_eq ((modulePullbackCompIso B S hS f a).hom.app M) θ
+    CategoryTheory.comp₃_eq ((modulePullbackCompIso B S hS f a).hom.app M) θ
       ((modulePullbackCompIso B S hS f b).inv.app N)]
   simp only [Iso.inv_hom_id_app_assoc, Category.assoc, Iso.inv_hom_id_app, Category.comp_id]
 
@@ -134,7 +136,7 @@ theorem modulePullbackFlattenHom_homTransport {A P T : AlgebraicSpaces B S hS} (
     simp only [Iso.symm_hom, Iso.symm_inv, Iso.app_hom, Iso.app_inv, Functor.map_comp,
       Category.assoc]
     rw [reassoc_of% (hassoc.inv_app g p a M), hassoc.hom_app g p b N]
-  exact key.trans (id_comp_comp_id _)
+  exact key.trans (CategoryTheory.id_comp_comp_id _)
 
 /-- Reindexing along `f` is compatible with composition of morphisms. -/
 theorem modulePullbackReindexHom_comp_morphism {Z'' : AlgebraicSpaces B S hS} (f : X ⟶ Y)
@@ -221,7 +223,7 @@ variable {U Y Z : AlgebraicSpaces B S hS} (π : U ⟶ Z) (u : U ⟶ Y)
 through `ι : π^*ℳ ≅ u^*𝒢` as a morphism `(x ≫ π)^*ℳ ⟶ (y ≫ π)^*ℳ`. -/
 def descentTransportCore {P : AlgebraicSpaces B S hS} {x y : P ⟶ U} (h : x ≫ u = y ≫ u) :
     (modulePullback B S hS (x ≫ π)).obj M ⟶ (modulePullback B S hS (y ≫ π)).obj M :=
-  comp₃ (modulePullbackReindexHom x ι.hom) (pullbackTransport G h)
+  CategoryTheory.comp₃ (modulePullbackReindexHom x ι.hom) (pullbackTransport G h)
     (modulePullbackReindexHom y ι.inv)
 
 /-- `AlgebraicGeometry.Space.descentTransportCore`, read as a morphism `a^*ℳ ⟶ b^*ℳ` for
@@ -229,7 +231,7 @@ def descentTransportCore {P : AlgebraicSpaces B S hS} {x y : P ⟶ U} (h : x ≫
 def descentTransport {P : AlgebraicSpaces B S hS} {x y : P ⟶ U} {a b : P ⟶ Z}
     (ha : x ≫ π = a) (hb : y ≫ π = b) (h : x ≫ u = y ≫ u) :
     (modulePullback B S hS a).obj M ⟶ (modulePullback B S hS b).obj M :=
-  comp₃ (pullbackTransport M ha.symm) (descentTransportCore π u ι h) (pullbackTransport M hb)
+  CategoryTheory.comp₃ (pullbackTransport M ha.symm) (descentTransportCore π u ι h) (pullbackTransport M hb)
 
 variable {π u}
 
@@ -238,7 +240,7 @@ theorem descentTransportCore_eq {P : AlgebraicSpaces B S hS} {x y : P ⟶ U}
     (h : x ≫ u = y ≫ u) :
     descentTransportCore π u ι h = modulePullbackReindexHom x ι.hom ≫ pullbackTransport G h ≫
       modulePullbackReindexHom y ι.inv :=
-  comp₃_eq (modulePullbackReindexHom x ι.hom) (pullbackTransport G h)
+  CategoryTheory.comp₃_eq (modulePullbackReindexHom x ι.hom) (pullbackTransport G h)
     (modulePullbackReindexHom y ι.inv)
 
 /-- `AlgebraicGeometry.Space.descentTransport` as a composite. -/
@@ -246,7 +248,7 @@ theorem descentTransport_eq {P : AlgebraicSpaces B S hS} {x y : P ⟶ U} {a b : 
     (ha : x ≫ π = a) (hb : y ≫ π = b) (h : x ≫ u = y ≫ u) :
     descentTransport π u ι ha hb h =
       pullbackTransport M ha.symm ≫ descentTransportCore π u ι h ≫ pullbackTransport M hb :=
-  comp₃_eq (pullbackTransport M ha.symm) (descentTransportCore π u ι h) (pullbackTransport M hb)
+  CategoryTheory.comp₃_eq (pullbackTransport M ha.symm) (descentTransportCore π u ι h) (pullbackTransport M hb)
 
 /-- **The transported identifications compose.** -/
 theorem descentTransportCore_comp {P : AlgebraicSpaces B S hS} {x y z : P ⟶ U}
@@ -311,7 +313,7 @@ theorem pullbackTransport_comp_descentTransport_comp {P : AlgebraicSpaces B S hS
       descentTransport π u ι ha' hb' h :=
   (congrArg (fun z => pullbackTransport M e₁ ≫ z ≫ pullbackTransport M e₂)
       (descentTransport_eq ι ha hb h)).trans <|
-    (comp_transport_merge _ _ _ _ _ _ _ (pullbackTransport_comp M e₁ ha.symm ha'.symm)
+    (CategoryTheory.comp_transport_merge _ _ _ _ _ _ _ (pullbackTransport_comp M e₁ ha.symm ha'.symm)
       (pullbackTransport_comp M hb e₂ hb')).trans (descentTransport_eq ι ha' hb' h).symm
 
 /-- An identification of inverse images on the left is absorbed into the transported
@@ -365,10 +367,10 @@ theorem modulePullbackReindex_descentTransport {P P' : AlgebraicSpaces B S hS} (
   have k₂ : f ≫ y ≫ π = f ≫ b := congrArg (f ≫ ·) hb
   refine (congrArg (fun z => modulePullbackReindex f z) (descentTransport_eq ι ha hb h)).trans ?_
   refine (modulePullbackReindex_comp₃ B S hS f _ _ _).trans ?_
-  refine (comp₃_congr (modulePullbackReindex_pullbackTransport f ha.symm M k₁)
+  refine (CategoryTheory.comp₃_congr (modulePullbackReindex_pullbackTransport f ha.symm M k₁)
     (modulePullbackReindex_descentTransportCore ι f h hx hy h' e₁ e₂)
     (modulePullbackReindex_pullbackTransport f hb M k₂)).trans ?_
-  refine (comp_transport_merge _ _ _ _ _ _ _ (pullbackTransport_comp M k₁ e₁ ha'.symm)
+  refine (CategoryTheory.comp_transport_merge _ _ _ _ _ _ _ (pullbackTransport_comp M k₁ e₁ ha'.symm)
     (pullbackTransport_comp M e₂ k₂ hb')).trans ?_
   exact (descentTransport_eq ι ha' hb' h').symm
 
@@ -770,3 +772,4 @@ end Change
 end AlgebraicGeometry.Space
 
 end
+end Stacks

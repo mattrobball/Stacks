@@ -34,9 +34,10 @@ subcategory of `F` whose objects lie over objects of `C'`, and `p` restricts to 
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
-open CategoryTheory Functor
+open _root_.CategoryTheory Functor
 
 universe v₁ v₂ u₁ u₂
 
@@ -53,7 +54,7 @@ theorem isCofiberedInGroupoids_mk {p : F ⥤ C}
     IsCofiberedInGroupoids p := by
   refine ⟨fun {V U} f x hx ↦ ?_, fun {x y z} φ ψ f hf ↦ ?_⟩
   · obtain ⟨y, φ, hφ⟩ := h₁ f.unop x.unop (congrArg Opposite.unop hx)
-    exact ⟨Opposite.op y, φ.op, isHomLift_op p f.unop φ⟩
+    exact ⟨Opposite.op y, φ.op, CategoryTheory.isHomLift_op p f.unop φ⟩
   · obtain ⟨c, ⟨hc, hca⟩, huniq⟩ :=
       h₂ φ.unop ψ.unop f.unop (congrArg Quiver.Hom.unop hf)
     refine ⟨c.op, ⟨congrArg Quiver.Hom.op hc, congrArg Quiver.Hom.op hca⟩, fun χ hχ ↦ ?_⟩
@@ -114,3 +115,4 @@ theorem isCofiberedInGroupoids_restrictBase {P : ObjectProperty C} {p : F ⥤ C}
       (huniq χ.hom ⟨congrArg (fun g ↦ P.ι.map g) hχ.1, congrArg (fun g ↦ g.hom) hχ.2⟩)
 
 end Deformation
+end Stacks

@@ -77,16 +77,16 @@ variable {A : Type u} [Category.{v} A] [Abelian A]
 
 /-- Any morphism into the target of an epimorphism factors through it after an epimorphism of its
 source: the refinement of `τ` by `σ` is the pullback of the two. -/
-public lemma exists_epi_fac_of_epi {T V W : A} (τ : T ⟶ W) (σ : V ⟶ W) [Epi σ] :
+public lemma _root_.Stacks.CategoryTheory.ObjectProperty.exists_epi_fac_of_epi {T V W : A} (τ : T ⟶ W) (σ : V ⟶ W) [Epi σ] :
     ∃ (T' : A) (p : T' ⟶ T) (_ : Epi p) (v : T' ⟶ V), p ≫ τ = v ≫ σ :=
   ⟨pullback τ σ, pullback.fst τ σ, inferInstance, pullback.snd τ σ, pullback.condition⟩
 
-private lemma isZero_extend_X_of_not_le (K : ChainComplex A ℕ) (a i : ℤ) (hi : ¬ i ≤ a) :
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.isZero_extend_X_of_not_le (K : ChainComplex A ℕ) (a i : ℤ) (hi : ¬ i ≤ a) :
     IsZero ((K.extend (embeddingUpIntLE a)).X i) :=
   HomologicalComplex.isZero_extend_X K (embeddingUpIntLE a) i
     (fun n => by rw [embeddingUpIntLE_f]; omega)
 
-private lemma embeddingUpIntLE_f_toNat {a i : ℤ} (hi : i ≤ a) :
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.embeddingUpIntLE_f_toNat {a i : ℤ} (hi : i ≤ a) :
     (embeddingUpIntLE a).f (a - i).toNat = i := by
   rw [embeddingUpIntLE_f]; omega
 section Desc
@@ -95,41 +95,41 @@ variable (X : CochainComplex A ℤ) (K : ChainComplex A ℕ) (a : ℤ)
   (φ : K ⟶ X.restriction (embeddingUpIntLE a))
 
 /-- Auxiliary definition for `descExtend`. -/
-public noncomputable def descF (i : ℤ) : (K.extend (embeddingUpIntLE a)).X i ⟶ X.X i :=
+public noncomputable def _root_.Stacks.CategoryTheory.ObjectProperty.descF (i : ℤ) : (K.extend (embeddingUpIntLE a)).X i ⟶ X.X i :=
   if hi : i ≤ a then
-    (K.extendXIso _ (embeddingUpIntLE_f_toNat hi)).hom ≫ φ.f (a - i).toNat ≫
-      (X.restrictionXIso _ (embeddingUpIntLE_f_toNat hi)).hom
+    (K.extendXIso _ (Stacks.CategoryTheory.ObjectProperty.embeddingUpIntLE_f_toNat hi)).hom ≫ φ.f (a - i).toNat ≫
+      (X.restrictionXIso _ (Stacks.CategoryTheory.ObjectProperty.embeddingUpIntLE_f_toNat hi)).hom
   else 0
 
 /-- In a degree `i = (embeddingUpIntLE a).f n` coming from `n : ℕ`, the component `descF X K a φ i`
 is `φ.f n`, transported along the identifications of the degree-`i` objects of the extension of `K`
 and of `X` with the degree-`n` objects of `K` and of the restriction of `X`. -/
-public lemma descF_eq {n : ℕ} {i : ℤ} (h : (embeddingUpIntLE a).f n = i) :
-    descF X K a φ i =
+public lemma _root_.Stacks.CategoryTheory.ObjectProperty.descF_eq {n : ℕ} {i : ℤ} (h : (embeddingUpIntLE a).f n = i) :
+    Stacks.CategoryTheory.ObjectProperty.descF X K a φ i =
       (K.extendXIso _ h).hom ≫ φ.f n ≫ (X.restrictionXIso _ h).hom := by
   have hi : i ≤ a := by rw [embeddingUpIntLE_f] at h; omega
-  have h1 : descF X K a φ i = (K.extendXIso _ (embeddingUpIntLE_f_toNat hi)).hom ≫
-      φ.f (a - i).toNat ≫ (X.restrictionXIso _ (embeddingUpIntLE_f_toNat hi)).hom :=
+  have h1 : Stacks.CategoryTheory.ObjectProperty.descF X K a φ i = (K.extendXIso _ (Stacks.CategoryTheory.ObjectProperty.embeddingUpIntLE_f_toNat hi)).hom ≫
+      φ.f (a - i).toNat ≫ (X.restrictionXIso _ (Stacks.CategoryTheory.ObjectProperty.embeddingUpIntLE_f_toNat hi)).hom :=
     dite_eq_left hi
   obtain rfl : (a - i).toNat = n :=
-    (embeddingUpIntLE a).injective_f ((embeddingUpIntLE_f_toNat hi).trans h.symm)
+    (embeddingUpIntLE a).injective_f ((Stacks.CategoryTheory.ObjectProperty.embeddingUpIntLE_f_toNat hi).trans h.symm)
   rw [h1]
 
-private lemma descF_eq_zero {i : ℤ} (hi : ¬ i ≤ a) : descF X K a φ i = 0 := dite_eq_right hi
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.descF_eq_zero {i : ℤ} (hi : ¬ i ≤ a) : Stacks.CategoryTheory.ObjectProperty.descF X K a φ i = 0 := dite_eq_right hi
 
 /-- The maps `descF X K a φ i` commute with the differentials of the extension of `K` and of `X`,
 when `X` is strictly `≤ a`. -/
-public lemma descF_comm [X.IsStrictlyLE a] (i j : ℤ) (hij : (ComplexShape.up ℤ).Rel i j) :
-    descF X K a φ i ≫ X.d i j = (K.extend (embeddingUpIntLE a)).d i j ≫ descF X K a φ j := by
+public lemma _root_.Stacks.CategoryTheory.ObjectProperty.descF_comm [X.IsStrictlyLE a] (i j : ℤ) (hij : (ComplexShape.up ℤ).Rel i j) :
+    Stacks.CategoryTheory.ObjectProperty.descF X K a φ i ≫ X.d i j = (K.extend (embeddingUpIntLE a)).d i j ≫ Stacks.CategoryTheory.ObjectProperty.descF X K a φ j := by
   change i + 1 = j at hij
   by_cases hi : i ≤ a
-  · have hn := embeddingUpIntLE_f_toNat (a := a) hi
+  · have hn := Stacks.CategoryTheory.ObjectProperty.embeddingUpIntLE_f_toNat (a := a) hi
     by_cases hj : j ≤ a
-    · have hm := embeddingUpIntLE_f_toNat (a := a) hj
+    · have hm := Stacks.CategoryTheory.ObjectProperty.embeddingUpIntLE_f_toNat (a := a) hj
       obtain ⟨m, hm2⟩ : ∃ m : ℕ, (a - j).toNat = m := ⟨_, rfl⟩
       rw [hm2] at hm
       rw [show (a - i).toNat = m + 1 by omega] at hn
-      rw [descF_eq X K a φ hn, descF_eq X K a φ hm,
+      rw [Stacks.CategoryTheory.ObjectProperty.descF_eq X K a φ hn, Stacks.CategoryTheory.ObjectProperty.descF_eq X K a φ hm,
         HomologicalComplex.extend_d_eq K (embeddingUpIntLE a) hn hm]
       have hc := φ.comm (m + 1) m
       rw [HomologicalComplex.restriction_d_eq X (embeddingUpIntLE a) hn hm] at hc
@@ -139,20 +139,20 @@ public lemma descF_comm [X.IsStrictlyLE a] (i j : ℤ) (hij : (ComplexShape.up �
       simp only [Category.assoc, Iso.inv_hom_id_assoc]
       rw [hc']
     · rw [(X.isZero_of_isStrictlyLE a j (by omega)).eq_of_tgt (X.d i j) 0, comp_zero,
-        descF_eq_zero X K a φ hj, comp_zero]
-  · rw [descF_eq_zero X K a φ hi, zero_comp,
-      (isZero_extend_X_of_not_le K a i hi).eq_of_src
+        Stacks.CategoryTheory.ObjectProperty.descF_eq_zero X K a φ hj, comp_zero]
+  · rw [Stacks.CategoryTheory.ObjectProperty.descF_eq_zero X K a φ hi, zero_comp,
+      (Stacks.CategoryTheory.ObjectProperty.isZero_extend_X_of_not_le K a i hi).eq_of_src
           ((K.extend (embeddingUpIntLE a)).d i j) 0, zero_comp]
 
 /-- A morphism out of an extended complex, from a morphism to the restriction. -/
-@[expose] public noncomputable def descExtend [X.IsStrictlyLE a] :
+@[expose] public noncomputable def _root_.Stacks.CategoryTheory.ObjectProperty.descExtend [X.IsStrictlyLE a] :
     K.extend (embeddingUpIntLE a) ⟶ X where
-  f i := descF X K a φ i
-  comm' i j hij := descF_comm X K a φ i j hij
+  f i := Stacks.CategoryTheory.ObjectProperty.descF X K a φ i
+  comm' i j hij := Stacks.CategoryTheory.ObjectProperty.descF_comm X K a φ i j hij
 
 /-- The degree-`i` component of `descExtend X K a φ` is `descF X K a φ i`. -/
-public lemma descExtend_f [X.IsStrictlyLE a] (i : ℤ) :
-    (descExtend X K a φ).f i = descF X K a φ i := rfl
+public lemma _root_.Stacks.CategoryTheory.ObjectProperty.descExtend_f [X.IsStrictlyLE a] (i : ℤ) :
+    (Stacks.CategoryTheory.ObjectProperty.descExtend X K a φ).f i = Stacks.CategoryTheory.ObjectProperty.descF X K a φ i := rfl
 end Desc
 
 end CategoryTheory.ObjectProperty
@@ -214,7 +214,7 @@ private lemma quasiIso_of_epi_of_cover {X Y : CochainComplex A ℤ} (φ : Y ⟶ 
   have hM : Mono (HomologicalComplex.homologyMap φ i) := by
     rw [Preadditive.mono_iff_cancel_zero]
     intro T t ht
-    obtain ⟨T₀, π, hπ, q, hq⟩ := ObjectProperty.exists_epi_fac_of_epi t (Y.homologyπ i)
+    obtain ⟨T₀, π, hπ, q, hq⟩ := CategoryTheory.ObjectProperty.exists_epi_fac_of_epi t (Y.homologyπ i)
     have hz : (q ≫ HomologicalComplex.cyclesMap φ i) ≫ X.homologyπ i = 0 := by
       rw [Category.assoc, ← HomologicalComplex.homologyπ_naturality, ← reassoc_of% hq, ht,
         comp_zero]
@@ -239,7 +239,7 @@ private lemma quasiIso_of_epi_of_cover {X Y : CochainComplex A ℤ} (φ : Y ⟶ 
 
 section Resolution
 
-variable (R : ObjectProperty A) [R.IsWeakSerreClass] (G : A → Prop) (X : CochainComplex A ℤ)
+variable (R : ObjectProperty A) [(CategoryTheory.ObjectProperty.IsWeakSerreClass R)] (G : A → Prop) (X : CochainComplex A ℤ)
 
 /-- The data produced by one step of the descending induction: an object `Y₀` of the ambient
 class, a differential `d₀` into the previous layer, a map `f₀` to the degree-`i` term of `X`
@@ -340,7 +340,7 @@ private lemma exists_prop_boundary_cover (hP : CoversEpis R G)
         _ = (v ≫ X.toCycles (j - 1) j) ≫ X.homologyπ j := by rw [hk]
         _ = 0 := by rw [Category.assoc, X.toCycles_comp_homologyπ, comp_zero]
     let w := kernel.lift m k hzT
-    obtain ⟨T', p, hp, s, hs⟩ := ObjectProperty.exists_epi_fac_of_epi w (σ ≫ e)
+    obtain ⟨T', p, hp, s, hs⟩ := CategoryTheory.ObjectProperty.exists_epi_fac_of_epi w (σ ≫ e)
     refine ⟨T', p, hp, s, ?_⟩
     have hkι : k ≫ kernel.ι d₁ = t := kernel.lift_ι d₁ t ht
     have hwι : w ≫ kernel.ι m = k := kernel.lift_ι m k hzT
@@ -534,15 +534,15 @@ private lemma resolution_extend_d_eq (n : ℕ) {i j : ℤ}
   exact HomologicalComplex.extend_d_eq _ _ hi hj
 
 private lemma descExtend_resolution_f [X.IsStrictlyLE a] (n : ℕ) :
-    (ObjectProperty.descExtend X (resolution R G X hP hQzero hQbiprod hX a) a
+    (CategoryTheory.ObjectProperty.descExtend X (resolution R G X hP hQzero hQbiprod hX a) a
       (resolutionHom R G X hP hQzero hQbiprod hX a)).f (a - (n : ℤ)) =
       (layerExtendXIso R G X hP hQzero hQbiprod hX a (embeddingUpIntLE_f a n)).hom ≫
         (layer R G X hP hQzero hQbiprod hX a n).f := by
   have h : (resolutionHom R G X hP hQzero hQbiprod hX a).f n ≫
       (X.restrictionXIso (embeddingUpIntLE a) (embeddingUpIntLE_f a n)).hom =
       (layer R G X hP hQzero hQbiprod hX a n).f := Category.comp_id _
-  rw [ObjectProperty.descExtend_f,
-    ObjectProperty.descF_eq X (resolution R G X hP hQzero hQbiprod hX a) a
+  rw [CategoryTheory.ObjectProperty.descExtend_f,
+    CategoryTheory.ObjectProperty.descF_eq X (resolution R G X hP hQzero hQbiprod hX a) a
       (resolutionHom R G X hP hQzero hQbiprod hX a) (embeddingUpIntLE_f a n), h]
   rfl
 
@@ -578,7 +578,7 @@ private lemma comp_extend_d_eq_zero (n : ℕ) {C : A}
         (a - (n : ℤ)) (a - (n : ℤ) + 1) = 0 := by
   cases n with
   | zero =>
-      exact (ObjectProperty.isZero_extend_X_of_not_le
+      exact (CategoryTheory.ObjectProperty.isZero_extend_X_of_not_le
         (resolution R G X hP hQzero hQbiprod hX a) a _ (by omega)).eq_of_tgt _ 0
   | succ m =>
       have h2 : (embeddingUpIntLE a).f m = a - ((m + 1 : ℕ) : ℤ) + 1 := by
@@ -630,7 +630,7 @@ private lemma exists_complex_of_coversEpis (hP : CoversEpis R G) (hQzero : G (0 
           p ≫ t = s ≫ Y.d (i - 1) i) := by
   refine ⟨(resolution R G X hP hQzero hQbiprod hX a).extend (embeddingUpIntLE a),
     inferInstance,
-    ObjectProperty.descExtend X (resolution R G X hP hQzero hQbiprod hX a) a
+    CategoryTheory.ObjectProperty.descExtend X (resolution R G X hP hQzero hQbiprod hX a) a
       (resolutionHom R G X hP hQzero hQbiprod hX a), ?_, ?_, ?_⟩
   · intro i
     by_cases hi : i ≤ a
@@ -639,7 +639,7 @@ private lemma exists_complex_of_coversEpis (hP : CoversEpis R G) (hQzero : G (0 
       let e := (layerExtendXIso R G X hP hQzero hQbiprod hX a
         (embeddingUpIntLE_f a n)).symm
       exact hQiso e.hom inferInstance (layer R G X hP hQzero hQbiprod hX a n).hQ
-    · have hzero := ObjectProperty.isZero_extend_X_of_not_le
+    · have hzero := CategoryTheory.ObjectProperty.isZero_extend_X_of_not_le
         (resolution R G X hP hQzero hQbiprod hX a) a i hi
       exact hQiso (IsZero.iso (isZero_zero _) hzero).hom inferInstance hQzero
   · intro i
@@ -681,7 +681,7 @@ private lemma exists_complex_of_coversEpis (hP : CoversEpis R G) (hQzero : G (0 
       simp
     · refine ⟨T, 𝟙 T, inferInstance, 0, ?_⟩
       rw [Category.id_comp, zero_comp]
-      exact (ObjectProperty.isZero_extend_X_of_not_le
+      exact (CategoryTheory.ObjectProperty.isZero_extend_X_of_not_le
         (resolution R G X hP hQzero hQbiprod hX a) a i hi).eq_of_tgt t 0
 
 /-- **The bounded above resolution engine.** Let `A` be an abelian category, let `R` be a weak

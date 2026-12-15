@@ -97,6 +97,7 @@ stays unavailable is the discharge of these three hypotheses, not the clause.
 * [Stacks Project, Tag 03DE](https://stacks.math.columbia.edu/tag/03DE)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -104,6 +105,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u v r m t
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {R : Sheaf J RingCat.{r}}
@@ -171,7 +173,7 @@ theorem HasGlobalPresentation.of_iso {M N : SheafOfModules.{m} R} (e : M ≅ N)
 to a slice site is a functor, so an isomorphism restricts to one on every member of a
 covering. -/
 theorem IsQuasicoherentOnSite.of_iso {M N : SheafOfModules.{m} R} (e : M ≅ N)
-    (h : M.IsQuasicoherentOnSite) : N.IsQuasicoherentOnSite where
+    (h : (IsQuasicoherentOnSite M)) : (IsQuasicoherentOnSite N) where
   locally_hasGlobalPresentation U := by
     obtain ⟨I, V, f, hcover, hpres⟩ := h.locally_hasGlobalPresentation U
     exact ⟨I, V, f, hcover,
@@ -230,6 +232,7 @@ noncomputable def isColimitCokernelCoforkCompOfLift {Q P N M T F : D} {a : Q ⟶
 end CategoryTheory.Limits
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {R : Sheaf J RingCat.{r}}
@@ -316,9 +319,10 @@ theorem HasGlobalPresentation.of_isColimit_cokernelCofork_of_lift
     ⟨isColimitCofanSumOfBinaryCofan hQ hF
       (bc := BinaryCofan.mk coprod.inl coprod.inr) (coprodIsCoprod Q F)⟩,
     coprod.desc a l, b ≫ uliftForPresentationMap.{u, v, r, m, max u v r} π,
-    coprod_desc_comp_comp_eq_zero hab hfπ hl,
-    ⟨isColimitCokernelCoforkCompOfLift hab hb hfπ hπ hl⟩⟩
+    CategoryTheory.Limits.coprod_desc_comp_comp_eq_zero hab hfπ hl,
+    ⟨CategoryTheory.Limits.isColimitCokernelCoforkCompOfLift hab hb hfπ hπ hl⟩⟩
 
 end SheafOfModules
 
 end
+end Stacks

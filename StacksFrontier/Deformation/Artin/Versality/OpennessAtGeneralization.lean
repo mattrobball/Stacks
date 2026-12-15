@@ -52,8 +52,9 @@ retraction `Stacks.MonicExtension.retraction` solves the original problem
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Functor Opposite
-  Polynomial
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor Opposite
+  _root_.Polynomial _root_.AlgebraicGeometry.Polynomial
 
 namespace Deformation.Artin
 
@@ -84,7 +85,7 @@ theorem contains_spec_subring_prod {R₁ R₂ : Type u} [CommRing R₁] [CommRin
     (h₁ : B.Contains (Spec (.of R₁))) (h₂ : B.Contains (Spec (.of R₂)))
     (R : Subring (R₁ × R₂)) : B.Contains (Spec (.of R)) := by
   have hmk : Cardinal.mk R ≤ Cardinal.mk (R₁ × R₂) := Cardinal.mk_subtype_le _
-  rw [BigFppfSite.Contains, Scheme.size_Spec] at h₁ h₂ ⊢
+  rw [AlgebraicGeometry.BigFppfSite.Contains, AlgebraicGeometry.Scheme.size_Spec] at h₁ h₂ ⊢
   refine lt_of_le_of_lt (max_le_max le_rfl hmk) ?_
   rw [Cardinal.mk_prod, Cardinal.lift_id, Cardinal.lift_id]
   refine lt_of_le_of_lt (max_le_max le_rfl (Cardinal.mul_le_max _ _)) ?_
@@ -93,7 +94,7 @@ theorem contains_spec_subring_prod {R₁ R₂ : Type u} [CommRing R₁] [CommRin
     (le_max_of_le_left (le_max_right _ _)) (le_max_of_le_right (le_max_right _ _)))
     (le_max_of_le_left (le_max_left _ _)))
 
-variable (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS))
+variable (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS))
 
 /-- **The finite type thickening of the proof of Stacks 0G2K.** Let `B' ⟶ A` be a surjection of
 `Λ`-algebras with square-zero kernel, let `i : y ⟶ z` lie over `Spec A ⟶ Spec B'` and
@@ -112,9 +113,9 @@ theorem exists_finiteType_thickening (hRS : SatisfiesRSStar B S hS 𝒳.val.p �
     (hker : RingHom.ker f.toRingHom ^ 2 = ⊥)
     {x y z : 𝒳.val.obj}
     (hx : 𝒳.val.p.obj x =
-      siteObject B S hS hR₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ))
+      AlgebraicGeometry.siteObject B S hS hR₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ))
     (hz : 𝒳.val.p.obj z =
-      siteObject B S hS hA' (Spec.map (CommRingCat.ofHom (algebraMap Λ A')) ≫ iΛ))
+      AlgebraicGeometry.siteObject B S hS hA' (Spec.map (CommRingCat.ofHom (algebraMap Λ A')) ≫ iΛ))
     (i : y ⟶ z) (a : y ⟶ x)
     (hi : 𝒳.val.p.IsHomLift (specAlgSiteHom B S hS iΛ hA hA' f) i)
     (ha : 𝒳.val.p.IsHomLift (specAlgSiteHom B S hS iΛ hA hR₀ φ) a) :
@@ -123,7 +124,7 @@ theorem exists_finiteType_thickening (hRS : SatisfiesRSStar B S hS 𝒳.val.p �
       (_ : Function.Surjective gU) (_ : φ.comp gU = f.comp gZ)
       (x' : 𝒳.val.obj)
       (_ : 𝒳.val.p.obj x' =
-        siteObject B S hS hR' (Spec.map (CommRingCat.ofHom (algebraMap Λ R')) ≫ iΛ))
+        AlgebraicGeometry.siteObject B S hS hR' (Spec.map (CommRingCat.ofHom (algebraMap Λ R')) ≫ iΛ))
       (κ : x ⟶ x') (ζ : z ⟶ x'),
       𝒳.val.p.IsHomLift (specAlgSiteHom B S hS iΛ hR₀ hR' gU) κ ∧
       𝒳.val.p.IsHomLift (specAlgSiteHom B S hS iΛ hA' hR' gZ) ζ ∧
@@ -173,10 +174,10 @@ theorem exists_finiteType_thickening (hRS : SatisfiesRSStar B S hS 𝒳.val.p �
       (Ideal.quotientKerAlgEquivOfSurjective (f := fstA) hfst).symm
   have hRP : B.Contains (Spec (.of RP)) := contains_spec_subring_prod B hR₀ hA' RP
   -- the four objects of the site and the square
-  let UaS := siteObject B S hS hR₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ)
-  let AS := siteObject B S hS hA (Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ)
-  let A'S := siteObject B S hS hA' (Spec.map (CommRingCat.ofHom (algebraMap Λ A')) ≫ iΛ)
-  let TS := siteObject B S hS hRP (Spec.map (CommRingCat.ofHom (algebraMap Λ RP)) ≫ iΛ)
+  let UaS := AlgebraicGeometry.siteObject B S hS hR₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ)
+  let AS := AlgebraicGeometry.siteObject B S hS hA (Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ)
+  let A'S := AlgebraicGeometry.siteObject B S hS hA' (Spec.map (CommRingCat.ofHom (algebraMap Λ A')) ≫ iΛ)
+  let TS := AlgebraicGeometry.siteObject B S hS hRP (Spec.map (CommRingCat.ofHom (algebraMap Λ RP)) ≫ iΛ)
   let fT := specAlgSiteHom B S hS iΛ hA hR₀ φ
   let gT := specAlgSiteHom B S hS iΛ hA hA' f
   let iT := specAlgSiteHom B S hS iΛ hR₀ hRP fstA
@@ -210,14 +211,14 @@ theorem exists_finiteType_thickening (hRS : SatisfiesRSStar B S hS 𝒳.val.p �
   have hE := hRS AA UU BB TT (ObjectProperty.homMk fT) (ObjectProperty.homMk gT)
     (ObjectProperty.homMk iT) (ObjectProperty.homMk jT)
     (ObjectProperty.hom_ext _ hsq) hpb hsurj hker'
-  have : (fiberSquareComparison p (Functor.chosenPullbacks p) fT gT iT jT hsq).IsEquivalence :=
+  have : (fiberSquareComparison p (CategoryTheory.Functor.chosenPullbacks p) fT gT iT jT hsq).IsEquivalence :=
     hE
-  have : (fiberSquareComparison p (Functor.chosenPullbacks p) fT gT iT jT hsq).EssSurj :=
+  have : (fiberSquareComparison p (CategoryTheory.Functor.chosenPullbacks p) fT gT iT jT hsq).EssSurj :=
     inferInstance
   have : p.IsHomLift fT a := ha
   have : p.IsHomLift gT i := hi
   obtain ⟨yT, hyT, r, s, hr, hs, hrs⟩ := exists_glued_object_of_fiberSquareComparison_essSurj
-    p hp (Functor.chosenPullbacks p) fT gT iT jT hsq hx hz a i
+    p hp (CategoryTheory.Functor.chosenPullbacks p) fT gT iT jT hsq hx hz a i
   -- descent to a finite type stage
   obtain ⟨Asub, x'f, δ, hδ, -⟩ := exists_finiteTypeCover_thickening_descent B S hS 𝒳 hlim iΛ hΛ
     hRP I hI ⟨yT, hyT⟩
@@ -318,10 +319,10 @@ private theorem iteratedSliceBackward_hom_eq {Λ T₀ T : Type u} [CommRing Λ] 
     [CommRing T] [Algebra Λ T₀] [Algebra Λ T] [Algebra T₀ T] [IsScalarTower Λ T₀ T]
     (iΛ : Spec (.of Λ) ⟶ S) (hT₀ : B.Contains (Spec (.of T₀))) (hT : B.Contains (Spec (.of T)))
     {U' : AlgebraicGeometry.BigFppfOver B S hS}
-    (m : siteObject B S hS hT₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ T₀)) ≫ iΛ) ⟶ U')
+    (m : AlgebraicGeometry.siteObject B S hS hT₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ T₀)) ≫ iΛ) ⟶ U')
     {V : AlgebraicGeometry.BigFppfOver B U'.left.obj U'.left.property}
     (hV : (Over.map U'.hom).obj V =
-      siteObject B S hS hT (Spec.map (CommRingCat.ofHom (algebraMap Λ T)) ≫ iΛ))
+      AlgebraicGeometry.siteObject B S hS hT (Spec.map (CommRingCat.ofHom (algebraMap Λ T)) ≫ iΛ))
     (eV : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj ((Over.map U'.hom).obj V) =
       Spec (.of T))
     (hs : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
@@ -359,21 +360,21 @@ theorem exists_lift_of_chartSection
     (hA'' : B.Contains (Spec (.of (AdjoinRoot (G.map f.toRingHom)))))
     (hB'' : B.Contains (Spec (.of (AdjoinRoot G))))
     {U' : AlgebraicGeometry.BigFppfOver B S hS}
-    (g : siteObject B S hS hR₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ) ⟶ U')
+    (g : AlgebraicGeometry.siteObject B S hS hR₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ) ⟶ U')
     (hgmono : Mono g)
     {x x' y z : 𝒳.val.obj}
     (hx : 𝒳.val.p.obj x =
-      siteObject B S hS hR₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ))
+      AlgebraicGeometry.siteObject B S hS hR₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ))
     (hx' : 𝒳.val.p.obj x' = U')
-    (hy : 𝒳.val.p.obj y = siteObject B S hS hA (Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ))
+    (hy : 𝒳.val.p.obj y = AlgebraicGeometry.siteObject B S hS hA (Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ))
     (hz : 𝒳.val.p.obj z =
-      siteObject B S hS hA' (Spec.map (CommRingCat.ofHom (algebraMap Λ A')) ≫ iΛ))
+      AlgebraicGeometry.siteObject B S hS hA' (Spec.map (CommRingCat.ofHom (algebraMap Λ A')) ≫ iΛ))
     (i : y ⟶ z) (hi : 𝒳.val.p.IsHomLift (specAlgSiteHom B S hS iΛ hA hA' f) i)
-    (mA : siteObject B S hS hA (Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ) ⟶
-      siteObject B S hS hR₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ))
+    (mA : AlgebraicGeometry.siteObject B S hS hA (Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ) ⟶
+      AlgebraicGeometry.siteObject B S hS hR₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ))
     (a : y ⟶ x) (ha : 𝒳.val.p.IsHomLift mA a)
     (κ : x ⟶ x') (hκ : 𝒳.val.p.IsHomLift g κ)
-    (mZ : siteObject B S hS hA' (Spec.map (CommRingCat.ofHom (algebraMap Λ A')) ≫ iΛ) ⟶ U')
+    (mZ : AlgebraicGeometry.siteObject B S hS hA' (Spec.map (CommRingCat.ofHom (algebraMap Λ A')) ≫ iΛ) ⟶ U')
     (ζ : z ⟶ x') (hζ : 𝒳.val.p.IsHomLift mZ ζ) (hcompat : a ≫ κ = i ≫ ζ)
     (F : (AlgebraicGeometry.BigFppfOver B U'.left.obj U'.left.property)ᵒᵖ ⥤ Type u)
     (e : BaseChangeEquivalence B S hS 𝒳 _ U' x hx (twoYoneda B S hS 𝒳 U' x' hx') F)
@@ -384,9 +385,9 @@ theorem exists_lift_of_chartSection
     {AV A''V B''V : AlgebraicGeometry.BigFppfOver B U'.left.obj U'.left.property}
     (hAV : AV ⟶ overObj B S hS g) (pA : A''V ⟶ AV) (i'' : A''V ⟶ B''V)
     (c'' : F.obj (op B''V)) (hc'' : F.map i''.op c'' = F.map (pA ≫ hAV).op s₀)
-    (hA''eq : (Over.map U'.hom).obj A''V = siteObject B S hS hA''
+    (hA''eq : (Over.map U'.hom).obj A''V = AlgebraicGeometry.siteObject B S hS hA''
       (Spec.map (CommRingCat.ofHom (algebraMap Λ (AdjoinRoot (G.map f.toRingHom)))) ≫ iΛ))
-    (hB''eq : (Over.map U'.hom).obj B''V = siteObject B S hS hB''
+    (hB''eq : (Over.map U'.hom).obj B''V = AlgebraicGeometry.siteObject B S hS hB''
       (Spec.map (CommRingCat.ofHom (algebraMap Λ (AdjoinRoot G))) ≫ iΛ))
     (eA : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj ((Over.map U'.hom).obj A''V) =
       Spec (.of (AdjoinRoot (G.map f.toRingHom))))
@@ -471,21 +472,21 @@ theorem exists_lift_of_smoothChart
     (hgmono : Mono (specAlgSiteHom B S hS iΛ hR₀ hR' gU))
     {x x' y z : 𝒳.val.obj}
     (hx : 𝒳.val.p.obj x =
-      siteObject B S hS hR₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ))
+      AlgebraicGeometry.siteObject B S hS hR₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ))
     (hx' : 𝒳.val.p.obj x' =
-      siteObject B S hS hR' (Spec.map (CommRingCat.ofHom (algebraMap Λ R')) ≫ iΛ))
+      AlgebraicGeometry.siteObject B S hS hR' (Spec.map (CommRingCat.ofHom (algebraMap Λ R')) ≫ iΛ))
     (hyS : 𝒳.val.p.obj y =
-      siteObject B S hS hA (Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ))
+      AlgebraicGeometry.siteObject B S hS hA (Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ))
     (hzS : 𝒳.val.p.obj z =
-      siteObject B S hS hA' (Spec.map (CommRingCat.ofHom (algebraMap Λ A')) ≫ iΛ))
+      AlgebraicGeometry.siteObject B S hS hA' (Spec.map (CommRingCat.ofHom (algebraMap Λ A')) ≫ iΛ))
     (i : y ⟶ z) (hi' : 𝒳.val.p.IsHomLift (specAlgSiteHom B S hS iΛ hA hA' f) i)
     (a : y ⟶ x) (ha' : 𝒳.val.p.IsHomLift (specAlgSiteHom B S hS iΛ hA hR₀ φ) a)
     (κ' : x ⟶ x') (hκ' : 𝒳.val.p.IsHomLift (specAlgSiteHom B S hS iΛ hR₀ hR' gU) κ')
     (ζ : z ⟶ x') (hζ : 𝒳.val.p.IsHomLift (specAlgSiteHom B S hS iΛ hA' hR' gZ) ζ)
     (hcompat : a ≫ κ' = i ≫ ζ)
     (F : (AlgebraicGeometry.BigFppfOver B
-      (siteObject B S hS hR' (Spec.map (CommRingCat.ofHom (algebraMap Λ R')) ≫ iΛ)).left.obj
-      (siteObject B S hS hR'
+      (AlgebraicGeometry.siteObject B S hS hR' (Spec.map (CommRingCat.ofHom (algebraMap Λ R')) ≫ iΛ)).left.obj
+      (AlgebraicGeometry.siteObject B S hS hR'
           (Spec.map (CommRingCat.ofHom (algebraMap Λ R')) ≫ iΛ)).left.property)ᵒᵖ ⥤
         Type u)
     (e : BaseChangeEquivalence B S hS 𝒳 _ _ x hx (twoYoneda B S hS 𝒳 _ x' hx') F)
@@ -497,7 +498,7 @@ theorem exists_lift_of_smoothChart
           ⟨overObj B S hS (specAlgSiteHom B S hS iΛ hR₀ hR' gU), Discrete.mk s₀⟩ ≫ κ' =
         cartArrow B S hS 𝒳 _ x' hx' ((Over.iteratedSliceBackward _).obj
           (overObj B S hS (specAlgSiteHom B S hS iΛ hR₀ hR' gU))))
-    (u : (siteObject B S hS hR₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ)).left.obj)
+    (u : (AlgebraicGeometry.siteObject B S hS hR₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ)).left.obj)
     (hfac : ∀ (Y : AlgebraicGeometry.BigFppfOver B _ _)
         (h : Y ⟶ overObj B S hS (specAlgSiteHom B S hS iΛ hR₀ hR' gU)),
         (∀ y, (AlgebraicGeometry.BigFppfOver.toScheme B _ _).map h y = u) →
@@ -507,8 +508,8 @@ theorem exists_lift_of_smoothChart
   classical
   let p := 𝒳.val.p
   have hp := 𝒳.isFiberedInGroupoids
-  let UaS := siteObject B S hS hR₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ)
-  let U'S := siteObject B S hS hR' (Spec.map (CommRingCat.ofHom (algebraMap Λ R')) ≫ iΛ)
+  let UaS := AlgebraicGeometry.siteObject B S hS hR₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ)
+  let U'S := AlgebraicGeometry.siteObject B S hS hR' (Spec.map (CommRingCat.ofHom (algebraMap Λ R')) ≫ iΛ)
   let gS : UaS ⟶ U'S := specAlgSiteHom B S hS iΛ hR₀ hR' gU
   -- `Spec A` as an object over `U'`, and the point of `Z₀` over it
   let fT := specAlgSiteHom B S hS iΛ hA hR₀ φ
@@ -581,14 +582,14 @@ theorem exists_lift_of_smoothChart
   have hAVhom : B.inclusion.map AV.hom = Spec.map (CommRingCat.ofHom φ.toRingHom) ≫
       Spec.map (CommRingCat.ofHom gU.toRingHom) := Functor.map_comp _ _ _
   have hA''eq : (Over.map U'S.hom).obj A''V =
-      siteObject B S hS hA''
+      AlgebraicGeometry.siteObject B S hS hA''
         (Spec.map (CommRingCat.ofHom (algebraMap Λ (AdjoinRoot gA))) ≫ iΛ) := by
     refine congrArg Over.mk (ObjectProperty.hom_ext _ ?_)
     change Spec.map _ ≫ B.inclusion.map AV.hom ≫ Spec.map _ ≫ iΛ = _
     rw [hAVhom, Category.assoc, specMap_algHom_comp_assoc gU, specMap_algHom_comp_assoc φ]
     exact specMap_algHom_comp_assoc (IsScalarTower.toAlgHom Λ A (AdjoinRoot gA)) iΛ
   have hB''eq : (Over.map U'S.hom).obj B''V =
-      siteObject B S hS hB'' (Spec.map (CommRingCat.ofHom (algebraMap Λ (AdjoinRoot G))) ≫ iΛ) := by
+      AlgebraicGeometry.siteObject B S hS hB'' (Spec.map (CommRingCat.ofHom (algebraMap Λ (AdjoinRoot G))) ≫ iΛ) := by
     refine congrArg Over.mk (ObjectProperty.hom_ext _ ?_)
     change (Spec.map _ ≫ B.inclusion.map A'V.hom) ≫ Spec.map _ ≫ iΛ = _
     rw [show B.inclusion.map A'V.hom = Spec.map (CommRingCat.ofHom gZ.toRingHom) from rfl,
@@ -622,7 +623,7 @@ theorem liftsAlong_of_isVersalAt_of_specializes [IsLocallyNoetherian S]
     (hR₀ : B.Contains (Spec (.of R₀)))
     (x : 𝒳.val.obj)
     (hx : 𝒳.val.p.obj x =
-      siteObject B S hS hR₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ))
+      AlgebraicGeometry.siteObject B S hS hR₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ))
     (u₀ : Spec (.of R₀)) (hu₀ : AlgebraicGeometry.IsFiniteTypePoint u₀)
     (hversal : IsVersalAt (Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ))
       (𝒳.val.p ⋙ Over.post B.inclusion) u₀ x (congrArg (Over.post B.inclusion).obj hx))
@@ -661,8 +662,8 @@ theorem liftsAlong_of_isVersalAt_of_specializes [IsLocallyNoetherian S]
     exists_finiteType_thickening B S hS 𝒳 hRS hlim iΛ hΛ hR₀ hA hA' φ f.hom hfs hker hx hzS
       i a hi' ha'
   -- the smooth locus of the base change
-  let UaS := siteObject B S hS hR₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ)
-  let U'S := siteObject B S hS hR' (Spec.map (CommRingCat.ofHom (algebraMap Λ R')) ≫ iΛ)
+  let UaS := AlgebraicGeometry.siteObject B S hS hR₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ)
+  let U'S := AlgebraicGeometry.siteObject B S hS hR' (Spec.map (CommRingCat.ofHom (algebraMap Λ R')) ≫ iΛ)
   have hlftAlg : ∀ (T : Type u) [CommRing T] [Algebra Λ T] [Algebra.FiniteType Λ T],
       LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ T)) ≫ iΛ) := by
     intro T _ _ _
@@ -703,7 +704,7 @@ theorem isVersalAt_of_specializes_chart [IsLocallyNoetherian S]
     (hR₀ : B.Contains (Spec (.of R₀)))
     (x : 𝒳.val.obj)
     (hx : 𝒳.val.p.obj x =
-      siteObject B S hS hR₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ))
+      AlgebraicGeometry.siteObject B S hS hR₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ))
     (u₀ : Spec (.of R₀)) (hu₀ : AlgebraicGeometry.IsFiniteTypePoint u₀)
     (hversal : IsVersalAt (Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ))
       (𝒳.val.p ⋙ Over.post B.inclusion) u₀ x (congrArg (Over.post B.inclusion).obj hx))
@@ -755,7 +756,7 @@ public theorem isVersalAt_of_specializes [IsLocallyNoetherian S]
   let iΛ := D.chart.immersion
   have hΛ : B.Contains (Spec (.of D.chart.ring)) :=
     contains_of_isOpenImmersion B iΛ inferInstance hS
-  have hxa : p.obj obj.val = siteObject B S hS D.mem
+  have hxa : p.obj obj.val = AlgebraicGeometry.siteObject B S hS D.mem
       (Spec.map (CommRingCat.ofHom (algebraMap D.chart.ring D.ring)) ≫ iΛ) := by
     refine obj.property.trans (eq_siteObject_of_post B S hS D.mem _ _ ?_)
     change Over.mk (restrictedSiteAlgebra B S hS p x D.mem D.immersion).toScheme = _
@@ -797,3 +798,4 @@ public theorem isVersalAt_of_specializes [IsLocallyNoetherian S]
     hversal' t htw
 
 end Deformation.Artin
+end Stacks

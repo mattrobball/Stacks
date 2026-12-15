@@ -44,20 +44,22 @@ instance, so `T` is closed in the topology detected by scheme-valued points.
 * [Stacks Project, Tag 0CZD](https://stacks.math.columbia.edu/tag/0CZD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 /-- **Stacks 0CZD.** A closed subset of the points of an algebraic space `X` is *proper over
 `Y`* when the reduced induced closed subspace of `X` supported on it is proper over `Y`. -/
 @[stacks 0CZD]
-abbrev IsProperOver (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev IsProperOver (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (_hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (_hf : IsLocallyOfFiniteType B S hS f) (T : Set (points B S hS X))
@@ -67,3 +69,4 @@ abbrev IsProperOver (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

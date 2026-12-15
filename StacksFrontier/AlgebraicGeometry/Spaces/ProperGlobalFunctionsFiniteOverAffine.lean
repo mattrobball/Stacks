@@ -59,19 +59,21 @@ comparison `R`-linear.
 * [Stacks Project, Tag 04ZL](https://stacks.math.columbia.edu/tag/04ZL)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isCoherent_structureSheaf
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {W : AlgebraicSpaces B S hS} {T : BigFppfOver B S hS} (q : W ⟶ schemeSpace T)
 
 /-- The ring of global regular functions of `W`, read as the ring of global sections of its
@@ -200,10 +202,10 @@ private def unitSectionsLinearEquiv :
 /-- **The structure sheaf of a reduced algebraic space proper over `T` has the property.**  Its
 global sections are the global regular functions, to which
 `AlgebraicGeometry.Space.isNoetherian_globalFunctions_of_isProper_of_isReduced` applies. -/
-theorem hasNoetherianSectionsOverBase_unit [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+theorem hasNoetherianSectionsOverBase_unit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (hq : IsProper B S hS q.hom)
     (hred : HasEtaleLocalProperty B S hS W.obj
-      (fun X : Scheme.{u} => _root_.AlgebraicGeometry.IsReduced X)) :
+      (fun X : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsReduced X)) :
     HasNoetherianSectionsOverBase B S hS q
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS W.obj W.property).O)) := by
@@ -277,7 +279,7 @@ theorem hasNoetherianSectionsOverBase_pushforwardModules {Z : AlgebraicSpaces B 
 `i : Z ⟶ W` and a quasi-coherent sheaf of ideals `I ⊆ 𝒪_Z`, the global sections of `i_* I` form
 a Noetherian module over the functions of `T`. -/
 theorem hasNoetherianSectionsOverBase_idealPushforward
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (hq : IsProper B S hS q.hom) (Z : Subfunctor W.obj) (closed : IsClosedSubspace B S hS Z)
     (hZ : IsReducedIrreducible B S hS Z)
     (I : QuasicoherentIdeals B S hS (closedSubfunctorSpace B S hS closed)) :
@@ -322,21 +324,21 @@ theorem hasNoetherianSectionsOverBase_of_isZero (M : Modules.{u, u} B S hS W.obj
   infer_instance
 
 /-- A Noetherian affine scheme of the site is a Noetherian algebraic space. -/
-theorem isNoetherian_yoneda_of_isAffine (hZ : B.Contains (⊤_ Scheme.{u}))
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] :
+theorem isNoetherian_yoneda_of_isAffine (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] :
     IsNoetherian B S hS hZ (yoneda.obj T) :=
   ⟨isQuasiCompactSpace_yoneda_of_isAffine B S hS T inferInstance,
     isAbsolutelyQuasiSeparated_of_isQuasiSeparatedScheme B S hS (yoneda.obj T) hZ
       ⟨T, inferInstance, ⟨Functor.RepresentableBy.yoneda T⟩⟩,
     (exists_atlas_iff_of_representable B S hS (yoneda.obj T)
-      (fun X : Scheme.{u} => IsLocallyNoetherian X) T (Iso.refl _)).2
-      (isLocallyNoetherian_of_affine_cover
-        (S := fun _ : Unit ↦ ⟨⊤, isAffineOpen_top ((BigFppfOver.toScheme B S hS).obj T)⟩)
+      (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X) T (Iso.refl _)).2
+      (AlgebraicGeometry.isLocallyNoetherian_of_affine_cover
+        (S := fun _ : Unit ↦ ⟨⊤, AlgebraicGeometry.isAffineOpen_top ((BigFppfOver.toScheme B S hS).obj T)⟩)
         (by simp) fun _ ↦ inferInstance)⟩
 
 /-- An algebraic space proper over a Noetherian affine scheme of the site is Noetherian. -/
-theorem isNoetherian_of_isProper_of_isAffine (hZ : B.Contains (⊤_ Scheme.{u}))
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (hq : IsProper B S hS q.hom) :
+theorem isNoetherian_of_isProper_of_isAffine (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (hq : IsProper B S hS q.hom) :
     IsNoetherian B S hS hZ W.obj := by
   have hT := isNoetherian_yoneda_of_isAffine B S hS (T := T) hZ
   exact isNoetherian_of_isFinitePresentation B S hS hZ q.hom W.property (schemeSpace T).property
@@ -351,13 +353,13 @@ is affine with Noetherian ring `R` of functions and let `q : W ⟶ T` be proper.
 property `AlgebraicGeometry.Space.HasNoetherianSectionsOverBase`, applied to the structure
 sheaf, which is coherent on the Noetherian algebraic space `W`. -/
 @[ega "II 7.3.12" "more general"]
-theorem isNoetherian_globalFunctions_of_isProper [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+theorem isNoetherian_globalFunctions_of_isProper [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (hq : IsProper B S hS q.hom) :
     @_root_.IsNoetherian (↑Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) : Type u)
       (globalFunctions B S hS W.obj) _ _ (globalFunctionsModuleOfHom B S hS W T q) := by
   have hW := isNoetherian_of_isProper_of_isAffine B S hS q B.contains_terminal hq
   have : Fact (HasEtaleLocalProperty B S hS W.obj
-    (fun V : Scheme.{u} ↦ IsLocallyNoetherian V)) := ⟨hW.2.2⟩
+    (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨hW.2.2⟩
   have h := property_of_ideal_pushforward_and_extensions B S hS W hW
     (HasNoetherianSectionsOverBase B S hS q)
     (Or.inr (hasNoetherianSectionsOverBase_of_isZero B S hS q))
@@ -375,3 +377,4 @@ theorem isNoetherian_globalFunctions_of_isProper [IsAffine ((BigFppfOver.toSchem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

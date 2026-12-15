@@ -18,6 +18,7 @@ so that map is both a monomorphism and an epimorphism.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory
@@ -37,3 +38,4 @@ lemma quasiIso_of_shortExact_of_isZero_homology {C : Type*} [Category C] [Abelia
   exact isIso_of_mono_of_epi _
 
 end CategoryTheory
+end Stacks

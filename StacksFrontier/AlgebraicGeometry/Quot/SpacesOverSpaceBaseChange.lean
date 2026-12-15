@@ -49,11 +49,13 @@ The base change of `x : X ⟶ T` along a point `t` is the presheaf fibre product
 * [Stacks Project, Tag 0E93](https://stacks.math.columbia.edu/tag/0E93)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.SpacesOverSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -68,7 +70,7 @@ universe u
 attribute [local implicit_reducible] Stack.fibredCategory BasedCategory.ofFunctor
   AlgebraicSpaces.fiberProduct schemeSpace
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Families of algebraic spaces over a scheme of the site whose structure morphism, read as a
 morphism of algebraic spaces, has the property `P`. -/
@@ -379,3 +381,4 @@ def baseChangeFunctor :
 end AlgebraicGeometry.SpacesOverSpace
 
 end
+end Stacks

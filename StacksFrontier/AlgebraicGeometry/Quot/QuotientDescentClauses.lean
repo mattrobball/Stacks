@@ -68,6 +68,7 @@ stops at an unsolvable universe constraint.
 * [Stacks Project, Tag 03M1](https://stacks.math.columbia.edu/tag/03M1)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_preservesEpimorphisms
@@ -79,7 +80,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -119,6 +120,7 @@ theorem comp_isoOfKernelSubobjectEq_hom {A Q Q' : C} (p : A ⟶ Q) (p' : A ⟶ Q
 end CategoryTheory.Limits
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
   [∀ V : C, HasSheafify (J.over V) AddCommGrpCat.{w}]
@@ -128,8 +130,9 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J
 end SheafOfModules
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {I : Type v} {X : AlgebraicSpaces B S hS} {Y : I → AlgebraicSpaces B S hS}
   {f : ∀ i, Y i ⟶ X}
 
@@ -165,7 +168,7 @@ pairwise fibre products under the pairwise isomorphisms of `D`, the quotients fo
 datum: its cocycle condition is that of `D`, read through the epimorphisms `π i`. -/
 def DescentDatum.quotientDatum (D : DescentDatum B S hS Y f)
     (Q : ∀ i, Modules.{u, u} B S hS (Y i).obj (Y i).property) (hQ : ∀ i,
-        (Q i).IsQuasicoherentOnSite)
+        (SheafOfModules.IsQuasicoherentOnSite (Q i)))
     (π : ∀ i, D.F i ⟶ Q i) (hπ : ∀ i, Epi (π i))
     (φ : ∀ i j, (modulePullback B S hS (pairFst B S hS Y f i j)).obj (Q i) ≅
       (modulePullback B S hS (pairSnd B S hS Y f i j)).obj (Q j))
@@ -189,7 +192,7 @@ def DescentDatum.quotientDatum (D : DescentDatum B S hS Y f)
 /-- The projection of a descent datum onto its quotient, as a morphism of descent data. -/
 def DescentDatum.quotientHom (D : DescentDatum B S hS Y f)
     (Q : ∀ i, Modules.{u, u} B S hS (Y i).obj (Y i).property) (hQ : ∀ i,
-        (Q i).IsQuasicoherentOnSite)
+        (SheafOfModules.IsQuasicoherentOnSite (Q i)))
     (π : ∀ i, D.F i ⟶ Q i) (hπ : ∀ i, Epi (π i))
     (φ : ∀ i j, (modulePullback B S hS (pairFst B S hS Y f i j)).obj (Q i) ≅
       (modulePullback B S hS (pairSnd B S hS Y f i j)).obj (Q j))
@@ -202,7 +205,7 @@ def DescentDatum.quotientHom (D : DescentDatum B S hS Y f)
 @[simp]
 theorem DescentDatum.quotientHom_app (D : DescentDatum B S hS Y f)
     (Q : ∀ i, Modules.{u, u} B S hS (Y i).obj (Y i).property) (hQ : ∀ i,
-        (Q i).IsQuasicoherentOnSite)
+        (SheafOfModules.IsQuasicoherentOnSite (Q i)))
     (π : ∀ i, D.F i ⟶ Q i) (hπ : ∀ i, Epi (π i))
     (φ : ∀ i j, (modulePullback B S hS (pairFst B S hS Y f i j)).obj (Q i) ≅
       (modulePullback B S hS (pairSnd B S hS Y f i j)).obj (Q j))
@@ -214,8 +217,9 @@ theorem DescentDatum.quotientHom_app (D : DescentDatum B S hS Y f)
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The kernel clause of Stacks 03M1.**  The kernel of a quotient `M ⟶ M/K` of a quasi-coherent
 module whose quotient module is quasi-coherent is quasi-coherent: `K` is the kernel of the
@@ -272,31 +276,31 @@ theorem quotientRestrictOver_quotientRestrict {X W W' : AlgebraicSpaces B S hS} 
   have hc : (modulePullback B S hS a').map (cokernel.π K.arrow) ≫
       ((modulePullbackTriangle B S hS h).hom.app (cokernel K.arrow) ≫
         (modulePullback B S hS g).map (quotientRestrictCokernelIso a K).inv) =
-      Functor.conjQuotientProjection (modulePullbackTriangle B S hS h) (quotientRestrict a K) := by
-    rw [Functor.conjQuotientProjection, ← cokernel_π_comp_quotientRestrictCokernelIso_inv,
+      CategoryTheory.Functor.conjQuotientProjection (modulePullbackTriangle B S hS h) (quotientRestrict a K) := by
+    rw [CategoryTheory.Functor.conjQuotientProjection, ← cokernel_π_comp_quotientRestrictCokernelIso_inv,
       Functor.map_comp, ← Category.assoc, ← Category.assoc]
     congr 1
     exact (modulePullbackTriangle B S hS h).hom.naturality (cokernel.π K.arrow)
-  exact kernelSubobject_eq_of_comp_mono _ _ _ hc
+  exact CategoryTheory.Limits.kernelSubobject_eq_of_comp_mono _ _ _ hc
 
 /-- **Restriction of a quotient commutes with transport along an isomorphism.** -/
 theorem quotientRestrict_quotientTransport {X W : AlgebraicSpaces B S hS} (g : W ⟶ X)
     {F F' : Modules.{u, u} B S hS X.obj X.property} (ι : F' ≅ F) (K : Subobject F) :
-    quotientRestrict g (quotientTransport ι K) =
-      quotientTransport ((modulePullback B S hS g).mapIso ι) (quotientRestrict g K) := by
+    quotientRestrict g (CategoryTheory.Limits.quotientTransport ι K) =
+      CategoryTheory.Limits.quotientTransport ((modulePullback B S hS g).mapIso ι) (quotientRestrict g K) := by
   have h₁ : ((modulePullback B S hS g).map ι.hom ≫
         (modulePullback B S hS g).map (cokernel.π K.arrow)) ≫
-      (modulePullback B S hS g).map (quotientTransportCokernelIso ι K).inv =
-      (modulePullback B S hS g).map (cokernel.π (quotientTransport ι K).arrow) := by
-    rw [← Functor.map_comp, ← Functor.map_comp, ← comp_quotientTransportCokernelIso_inv]
+      (modulePullback B S hS g).map (CategoryTheory.Limits.quotientTransportCokernelIso ι K).inv =
+      (modulePullback B S hS g).map (cokernel.π (CategoryTheory.Limits.quotientTransport ι K).arrow) := by
+    rw [← Functor.map_comp, ← Functor.map_comp, ← CategoryTheory.Limits.comp_quotientTransportCokernelIso_inv]
   have h₂ : ((modulePullback B S hS g).map ι.hom ≫
         (modulePullback B S hS g).map (cokernel.π K.arrow)) ≫
       (quotientRestrictCokernelIso g K).inv =
       ((modulePullback B S hS g).mapIso ι).hom ≫ cokernel.π (quotientRestrict g K).arrow := by
     rw [Category.assoc, cokernel_π_comp_quotientRestrictCokernelIso_inv]
     rfl
-  exact (kernelSubobject_eq_of_comp_mono _ _ _ h₁).trans
-    (kernelSubobject_eq_of_comp_mono _ _ _ h₂).symm
+  exact (CategoryTheory.Limits.kernelSubobject_eq_of_comp_mono _ _ _ h₁).trans
+    (CategoryTheory.Limits.kernelSubobject_eq_of_comp_mono _ _ _ h₂).symm
 
 /-- The two composites `X ijk ⟶ X i ×_X X j ⟶ X i ⟶ X` and `X ijk ⟶ X i ×_X X j ⟶ X j ⟶ X`
 agree. -/
@@ -323,16 +327,16 @@ and is killed by the covering. -/
 theorem exists_quotientRestrict_eq_of_isFpqcCovering {I : Type v} {W : AlgebraicSpaces B S hS}
     {Z : I → AlgebraicSpaces B S hS} (p : ∀ i, Z i ⟶ W)
     (hp : IsFpqcCovering B S hS fun i ↦ (p i).hom)
-    (G : Modules.{u, u} B S hS W.obj W.property) (hG : G.IsQuasicoherentOnSite)
+    (G : Modules.{u, u} B S hS W.obj W.property) (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (K : ∀ i, Subobject ((modulePullback B S hS (p i)).obj G))
-    (hK : ∀ i, (cokernel (K i).arrow).IsQuasicoherentOnSite)
+    (hK : ∀ i, (SheafOfModules.IsQuasicoherentOnSite (cokernel (K i).arrow)))
     (hcompat : ∀ i j, quotientRestrict (QuasiCoherentDescent.pairFst B S hS Z p i j) (K i) =
-      quotientTransport (QuasiCoherentDescent.canonicalComparison
+      CategoryTheory.Limits.quotientTransport (QuasiCoherentDescent.canonicalComparison
           (QuasiCoherentDescent.pairFst B S hS Z p i j)
           (QuasiCoherentDescent.pairSnd B S hS Z p i j) (p i) (p j)
           (QuasiCoherentDescent.pair_condition B S hS Z p i j) G)
         (quotientRestrict (QuasiCoherentDescent.pairSnd B S hS Z p i j) (K j))) :
-    ∃ K₀ : Subobject G, (cokernel K₀.arrow).IsQuasicoherentOnSite ∧
+    ∃ K₀ : Subobject G, (SheafOfModules.IsQuasicoherentOnSite (cokernel K₀.arrow)) ∧
       ∀ i, quotientRestrict (p i) K₀ = K i := by
   classical
   have hker : ∀ i j, kernelSubobject ((modulePullback B S hS
@@ -344,7 +348,7 @@ theorem exists_quotientRestrict_eq_of_isFpqcCovering {I : Type v} {W : Algebraic
         (QuasiCoherentDescent.pairSnd B S hS Z p i j)).map (cokernel.π (K j).arrow)) := by
     intro i j
     refine (hcompat i j).trans ?_
-    refine kernelSubobject_eq_of_comp_mono _ _
+    refine CategoryTheory.Limits.kernelSubobject_eq_of_comp_mono _ _
       (quotientRestrictCokernelIso (QuasiCoherentDescent.pairSnd B S hS Z p i j) (K j)).inv ?_
     rw [Category.assoc, cokernel_π_comp_quotientRestrictCokernelIso_inv]
   have hepi : ∀ i j, Epi ((QuasiCoherentDescent.canonicalComparison
@@ -365,8 +369,8 @@ theorem exists_quotientRestrict_eq_of_isFpqcCovering {I : Type v} {W : Algebraic
           (QuasiCoherentDescent.pairSnd B S hS Z p i j) (p i) (p j)
           (QuasiCoherentDescent.pair_condition B S hS Z p i j) G).hom ≫ (modulePullback B S hS
         (QuasiCoherentDescent.pairSnd B S hS Z p i j)).map (cokernel.π (K j).arrow) :=
-    ⟨fun i j ↦ @isoOfKernelSubobjectEq _ _ _ _ _ _ _ _ inferInstance (hepi i j) (hker i j),
-      fun i j ↦ @comp_isoOfKernelSubobjectEq_hom _ _ _ _ _ _ _ _ inferInstance (hepi i j)
+    ⟨fun i j ↦ @CategoryTheory.Limits.isoOfKernelSubobjectEq _ _ _ _ _ _ _ _ inferInstance (hepi i j) (hker i j),
+      fun i j ↦ @CategoryTheory.Limits.comp_isoOfKernelSubobjectEq_hom _ _ _ _ _ _ _ _ inferInstance (hepi i j)
         (hker i j)⟩
   obtain ⟨N, hN, ⟨e⟩⟩ := QuasiCoherentDescent.forall_isEffective_of_isFpqcCovering B S hS Z p hp
     ((QuasiCoherentDescent.canonicalDescentDatum' B S hS Z p G hG).quotientDatum
@@ -384,7 +388,7 @@ theorem exists_quotientRestrict_eq_of_isFpqcCovering {I : Type v} {W : Algebraic
     @epi_comp _ _ _ _ _ _ (hπ i) _ (@IsIso.epi_of_iso _ _ _ _ _ (hεiso i))
   have hεker : ∀ i, kernelSubobject (cokernel.π (K i).arrow ≫ ε i) = K i := fun i ↦ by
     have := hεiso i
-    exact (kernelSubobject_comp_mono _ _).trans (kernelSubobject_cokernel_π (K i))
+    exact (kernelSubobject_comp_mono _ _).trans (CategoryTheory.Limits.kernelSubobject_cokernel_π (K i))
   obtain ⟨ψ, hψ⟩ : ∃ ψ : G ⟶ N, ∀ i,
       (modulePullback B S hS (p i)).map ψ = cokernel.π (K i).arrow ≫ ε i :=
     ⟨((QuasiCoherentDescent.canonicalDescentFunctor' B S hS Z p).preimage χ).hom,
@@ -393,37 +397,37 @@ theorem exists_quotientRestrict_eq_of_isFpqcCovering {I : Type v} {W : Algebraic
   clear_value ε
   have : Epi ψ := by
     have := isClosedUnderCokernels_quasicoherentSheaves B S hS W.obj W.property
-    have hC : (cokernel ψ).IsQuasicoherentOnSite := ObjectProperty.prop_cokernel _ ψ hG hN
+    have hC : (SheafOfModules.IsQuasicoherentOnSite (cokernel ψ)) := ObjectProperty.prop_cokernel _ ψ hG hN
     refine Preadditive.epi_of_cokernel_zero (reflectsZeroAlongFpqcCovering.{u, v} p hp N
       (cokernel ψ) hN hC (cokernel.π ψ) fun i ↦ ?_)
     have : Epi ((modulePullback B S hS (p i)).map ψ) := by rw [hψ i]; exact hεepi i
     rw [← cancel_epi ((modulePullback B S hS (p i)).map ψ), ← Functor.map_comp,
       cokernel.condition, Functor.map_zero, comp_zero]
   refine ⟨kernelSubobject ψ, SheafOfModules.IsQuasicoherentOnSite.of_iso
-    (Abelian.cokernelKernelSubobjectIso ψ).symm hN, fun i ↦ ?_⟩
+    (CategoryTheory.Abelian.cokernelKernelSubobjectIso ψ).symm hN, fun i ↦ ?_⟩
   have h1 : quotientRestrict (p i) (kernelSubobject ψ) =
       kernelSubobject ((modulePullback B S hS (p i)).map ψ) := by
     have hc : (modulePullback B S hS (p i)).map ψ ≫
-        (modulePullback B S hS (p i)).map (Abelian.cokernelKernelSubobjectIso ψ).inv =
+        (modulePullback B S hS (p i)).map (CategoryTheory.Abelian.cokernelKernelSubobjectIso ψ).inv =
         (modulePullback B S hS (p i)).map (cokernel.π (kernelSubobject ψ).arrow) := by
-      rw [← Functor.map_comp, Abelian.cokernelKernelSubobjectIso_inv_comp]
-    exact kernelSubobject_eq_of_comp_mono _ _ _ hc
+      rw [← Functor.map_comp, CategoryTheory.Abelian.cokernelKernelSubobjectIso_inv_comp]
+    exact CategoryTheory.Limits.kernelSubobject_eq_of_comp_mono _ _ _ hc
   rw [h1, hψ i, hεker i]
 
 /-- A quotient restricted along `g` is the transport of its restriction over the base. -/
 private theorem quotientRestrict_eq_quotientTransport_quotientRestrictOver
     {X W W' : AlgebraicSpaces B S hS} {a : W ⟶ X} {a' : W' ⟶ X} (g : W' ⟶ W) (h : g ≫ a = a')
     (F : Modules.{u, u} B S hS X.obj X.property) (K : Subobject ((modulePullback B S hS a).obj F)) :
-    quotientRestrict g K = quotientTransport ((modulePullbackTriangle B S hS h).app F).symm
+    quotientRestrict g K = CategoryTheory.Limits.quotientTransport ((modulePullbackTriangle B S hS h).app F).symm
       (quotientRestrictOver g h F K) := by
-  rw [quotientRestrictOver_eq_quotientTransport, quotientTransport_symm_quotientTransport]
+  rw [quotientRestrictOver_eq_quotientTransport, CategoryTheory.Limits.quotientTransport_symm_quotientTransport]
 
 /-- The quotient by a restricted subobject is quasi-coherent when the original quotient is. -/
 private theorem isQuasicoherentOnSite_cokernel_quotientRestrictOver'
     {X W W' : AlgebraicSpaces B S hS} {a : W ⟶ X} {a' : W' ⟶ X} (g : W' ⟶ W) (h : g ≫ a = a')
     (F : Modules.{u, u} B S hS X.obj X.property) {K : Subobject ((modulePullback B S hS a).obj F)}
-    (hK : (cokernel K.arrow).IsQuasicoherentOnSite) :
-    (cokernel (quotientRestrictOver g h F K).arrow).IsQuasicoherentOnSite :=
+    (hK : (SheafOfModules.IsQuasicoherentOnSite (cokernel K.arrow))) :
+    (SheafOfModules.IsQuasicoherentOnSite (cokernel (quotientRestrictOver g h F K).arrow)) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso (quotientRestrictOverCokernelIso g h F K).symm
     (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ _ hK)
 
@@ -436,18 +440,18 @@ This is the first step of Remark 08IU, by the full faithfulness in Stacks 04W8: 
 are compared through their kernels, which are quasi-coherent. -/
 theorem quotientRestrict_pairFst_eq_of_refinement {I : Type v} {J : Type w}
     {X : AlgebraicSpaces B S hS} {Xi : I → AlgebraicSpaces B S hS} (f : ∀ i, Xi i ⟶ X)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite) (i j : I)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (i j : I)
     {Xk : J → AlgebraicSpaces B S hS} (g : ∀ k, Xk k ⟶ QuasiCoherentDescent.pair B S hS Xi f i j)
     (hg : IsFpqcCovering B S hS fun k ↦ (g k).hom)
     (Ki : Subobject ((modulePullback B S hS (f i)).obj F))
     (Kj : Subobject ((modulePullback B S hS (f j)).obj F))
-    (hKi : (cokernel Ki.arrow).IsQuasicoherentOnSite)
-    (hKj : (cokernel Kj.arrow).IsQuasicoherentOnSite)
+    (hKi : (SheafOfModules.IsQuasicoherentOnSite (cokernel Ki.arrow)))
+    (hKj : (SheafOfModules.IsQuasicoherentOnSite (cokernel Kj.arrow)))
     (h : ∀ k, quotientRestrictOver (g k ≫ QuasiCoherentDescent.pairFst B S hS Xi f i j) rfl F Ki =
       quotientRestrictOver (g k ≫ QuasiCoherentDescent.pairSnd B S hS Xi f i j)
         (pair_comp_condition f i j (g k)) F Kj) :
     quotientRestrict (QuasiCoherentDescent.pairFst B S hS Xi f i j) Ki =
-      quotientTransport (QuasiCoherentDescent.canonicalComparison
+      CategoryTheory.Limits.quotientTransport (QuasiCoherentDescent.canonicalComparison
           (QuasiCoherentDescent.pairFst B S hS Xi f i j)
           (QuasiCoherentDescent.pairSnd B S hS Xi f i j) (f i) (f j)
           (QuasiCoherentDescent.pair_condition B S hS Xi f i j) F)
@@ -456,8 +460,8 @@ theorem quotientRestrict_pairFst_eq_of_refinement {I : Type v} {J : Type w}
   have hd : QuasiCoherentDescent.pairSnd B S hS Xi f i j ≫ f j =
       QuasiCoherentDescent.pairFst B S hS Xi f i j ≫ f i :=
     (QuasiCoherentDescent.pair_condition B S hS Xi f i j).symm
-  have hdF : ((modulePullback B S hS
-      (QuasiCoherentDescent.pairFst B S hS Xi f i j ≫ f i)).obj F).IsQuasicoherentOnSite :=
+  have hdF : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS
+      (QuasiCoherentDescent.pairFst B S hS Xi f i j ≫ f i)).obj F)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ F hF
   have hQi := isQuasicoherentOnSite_cokernel_quotientRestrictOver'
     (QuasiCoherentDescent.pairFst B S hS Xi f i j) rfl F hKi
@@ -472,17 +476,17 @@ theorem quotientRestrict_pairFst_eq_of_refinement {I : Type v} {J : Type w}
       (pair_comp_condition f i j (g k))]
     exact h k
   calc quotientRestrict (QuasiCoherentDescent.pairFst B S hS Xi f i j) Ki
-      = quotientTransport ((modulePullbackTriangle B S hS
+      = CategoryTheory.Limits.quotientTransport ((modulePullbackTriangle B S hS
           (rfl : QuasiCoherentDescent.pairFst B S hS Xi f i j ≫ f i = _)).app F).symm
           (quotientRestrictOver (QuasiCoherentDescent.pairFst B S hS Xi f i j) rfl F Ki) :=
         quotientRestrict_eq_quotientTransport_quotientRestrictOver _ _ F Ki
-    _ = quotientTransport ((modulePullbackTriangle B S hS
+    _ = CategoryTheory.Limits.quotientTransport ((modulePullbackTriangle B S hS
           (rfl : QuasiCoherentDescent.pairFst B S hS Xi f i j ≫ f i = _)).app F).symm
-          (quotientTransport ((modulePullbackTriangle B S hS hd).app F)
+          (CategoryTheory.Limits.quotientTransport ((modulePullbackTriangle B S hS hd).app F)
             (quotientRestrict (QuasiCoherentDescent.pairSnd B S hS Xi f i j) Kj)) := by
         rw [hAB, quotientRestrictOver_eq_quotientTransport]
     _ = _ := by
-        rw [quotientTransport_trans, modulePullbackTriangle_symm_trans_eq_canonicalComparison]
+        rw [CategoryTheory.Limits.quotientTransport_trans, modulePullbackTriangle_symm_trans_eq_canonicalComparison]
 
 /-- **Stacks 08IU.**  Let `X` be an algebraic space over a scheme `S` of a big fppf site, let
 `F` be a quasi-coherent `𝒪_X`-module, let `{f i : X i ⟶ X}` be an fpqc covering and for each
@@ -502,15 +506,15 @@ quasi-coherent.  For surjectivity, agreement on the `X ijk` gives agreement on `
 by `AlgebraicGeometry.Space.exists_quotientRestrict_eq_of_isFpqcCovering`. -/
 @[stacks 08IU, sga "1 VIII 1.8" "more general"]
 theorem bijOn_quotientRestrict_of_isFpqcCovering {I : Type v} {X : AlgebraicSpaces B S hS}
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     {Xi : I → AlgebraicSpaces B S hS} (f : ∀ i, Xi i ⟶ X)
     (hf : IsFpqcCovering B S hS fun i ↦ (f i).hom)
     {J : I → I → Type w} {Xijk : ∀ i j, J i j → AlgebraicSpaces B S hS}
     (g : ∀ i j k, Xijk i j k ⟶ QuasiCoherentDescent.pair B S hS Xi f i j)
     (hg : ∀ i j, IsFpqcCovering B S hS fun k ↦ (g i j k).hom) :
     Set.BijOn (fun (K : Subobject F) i ↦ quotientRestrict (f i) K)
-      {K | (cokernel K.arrow).IsQuasicoherentOnSite}
-      {Q | (∀ i, (cokernel (Q i).arrow).IsQuasicoherentOnSite) ∧
+      {K | (SheafOfModules.IsQuasicoherentOnSite (cokernel K.arrow))}
+      {Q | (∀ i, (SheafOfModules.IsQuasicoherentOnSite (cokernel (Q i).arrow))) ∧
         ∀ i j k, quotientRestrictOver (g i j k ≫ QuasiCoherentDescent.pairFst B S hS Xi f i j)
             rfl F (Q i) =
           quotientRestrictOver (g i j k ≫ QuasiCoherentDescent.pairSnd B S hS Xi f i j)
@@ -569,17 +573,17 @@ theorem descendsQuotientsAlongFpqcCovering_of_isQuasicoherentOnSite {I : Type v}
     (hcov : IsFpqcCovering B S hS fun i ↦ (p i).hom)
     (hpb : ∀ i j, IsPullback (r₀ i j) (r₁ i j) (p i) (p j))
     (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : ((modulePullback B S hS a).obj F).IsQuasicoherentOnSite)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS a).obj F)))
     (K : ∀ i, Subobject ((modulePullback B S hS (aZ i)).obj F))
-    (hK : ∀ i, (cokernel (K i).arrow).IsQuasicoherentOnSite)
+    (hK : ∀ i, (SheafOfModules.IsQuasicoherentOnSite (cokernel (K i).arrow)))
     (hcompat : ∀ i j, quotientRestrictOver (r₀ i j) (h₀ i j) F (K i) =
       quotientRestrictOver (r₁ i j) (h₁ i j) F (K j)) :
     ∃ K₀ : Subobject ((modulePullback B S hS a).obj F),
-      (cokernel K₀.arrow).IsQuasicoherentOnSite ∧
+      (SheafOfModules.IsQuasicoherentOnSite (cokernel K₀.arrow)) ∧
         ∀ i, quotientRestrictOver (p i) (hp i) F K₀ = K i := by
   have hc := modulePushforwardCoherence B S hS
   obtain ⟨K₀, hK₀, hres⟩ := exists_quotientRestrict_eq_of_isFpqcCovering p hcov _ hF
-    (fun i ↦ quotientTransport ((modulePullbackTriangle B S hS (hp i)).app F).symm (K i))
+    (fun i ↦ CategoryTheory.Limits.quotientTransport ((modulePullbackTriangle B S hS (hp i)).app F).symm (K i))
     (fun i ↦ isQuasicoherentOnSite_cokernel_quotientTransport _ (hK i)) fun i j ↦ by
       set Fst := QuasiCoherentDescent.pairFst B S hS Z p i j
       set Snd := QuasiCoherentDescent.pairSnd B S hS Z p i j
@@ -597,11 +601,11 @@ theorem descendsQuotientsAlongFpqcCovering_of_isQuasicoherentOnSite {I : Type v}
       have Ei := modulePullbackTriangle_app_trans_mapIso (rfl : Fst ≫ p i = _) (hp i) hb₀ hkr F
       have Ej := modulePullbackTriangle_app_trans_mapIso hk' (hp j) hb₁ hkr F
       have hi : quotientRestrict Fst (K i) =
-          quotientTransport ((modulePullbackTriangle B S hS hb₀).app F).symm
+          CategoryTheory.Limits.quotientTransport ((modulePullbackTriangle B S hS hb₀).app F).symm
             (quotientRestrictOver Fst hb₀ F (K i)) :=
         quotientRestrict_eq_quotientTransport_quotientRestrictOver _ _ F _
       have hj : quotientRestrict Snd (K j) =
-          quotientTransport ((modulePullbackTriangle B S hS hb₁).app F).symm
+          CategoryTheory.Limits.quotientTransport ((modulePullbackTriangle B S hS hb₁).app F).symm
             (quotientRestrictOver Snd hb₁ F (K j)) :=
         quotientRestrict_eq_quotientTransport_quotientRestrictOver _ _ F _
       have e₁ : (modulePullback B S hS Fst).mapIso
@@ -630,11 +634,11 @@ theorem descendsQuotientsAlongFpqcCovering_of_isQuasicoherentOnSite {I : Type v}
         simp only [Iso.trans_symm, Iso.trans_hom, Iso.symm_hom, Category.assoc,
           Iso.hom_inv_id_assoc]
       rw [quotientRestrict_quotientTransport, quotientRestrict_quotientTransport, hi, hj, hAB,
-        quotientTransport_trans, quotientTransport_trans, quotientTransport_trans, hiso,
+        CategoryTheory.Limits.quotientTransport_trans, CategoryTheory.Limits.quotientTransport_trans, CategoryTheory.Limits.quotientTransport_trans, hiso,
         Iso.trans_assoc]
   refine ⟨K₀, hK₀, fun i ↦ ?_⟩
-  rw [quotientRestrictOver_eq_quotientTransport, hres i, quotientTransport_trans,
-    Iso.self_symm_id, quotientTransport_refl]
+  rw [quotientRestrictOver_eq_quotientTransport, hres i, CategoryTheory.Limits.quotientTransport_trans,
+    Iso.self_symm_id, CategoryTheory.Limits.quotientTransport_refl]
 
 /-- **Fpqc descent of quasi-coherent quotients along a covering of an algebraic space over `X`**,
 in the shape of `AlgebraicGeometry.Space.DescendsQuotientsAlongFpqcCovering`, for a module `F`
@@ -648,13 +652,13 @@ theorem descendsQuotientsAlongFpqcCovering_of_isQuasicoherentOnSite' {I : Type v
     (h₀ : ∀ i j, r₀ i j ≫ aZ i = aP i j) (h₁ : ∀ i j, r₁ i j ≫ aZ j = aP i j)
     (hcov : IsFpqcCovering B S hS fun i ↦ (p i).hom)
     (hpb : ∀ i j, IsPullback (r₀ i j) (r₁ i j) (p i) (p j))
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (K : ∀ i, Subobject ((modulePullback B S hS (aZ i)).obj F))
-    (hK : ∀ i, (cokernel (K i).arrow).IsQuasicoherentOnSite)
+    (hK : ∀ i, (SheafOfModules.IsQuasicoherentOnSite (cokernel (K i).arrow)))
     (hcompat : ∀ i j, quotientRestrictOver (r₀ i j) (h₀ i j) F (K i) =
       quotientRestrictOver (r₁ i j) (h₁ i j) F (K j)) :
     ∃ K₀ : Subobject ((modulePullback B S hS a).obj F),
-      (cokernel K₀.arrow).IsQuasicoherentOnSite ∧
+      (SheafOfModules.IsQuasicoherentOnSite (cokernel K₀.arrow)) ∧
         ∀ i, quotientRestrictOver (p i) (hp i) F K₀ = K i :=
   descendsQuotientsAlongFpqcCovering_of_isQuasicoherentOnSite p r₀ r₁ hp h₀ h₁ hcov hpb F
     (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS a F hF) K hK hcompat
@@ -670,7 +674,7 @@ a point of some `|V i|`, because an fpqc covering is jointly surjective, and the
 equivalence of Stacks 05VY for the flat morphism `p i` applies. -/
 theorem flatOverDescendsAlongFpqcCovering : FlatOverDescendsAlongFpqcCovering.{u, v} B S hS := by
   intro I W Z V w v p hpv hcov M hM hflat
-  have : M.IsQuasicoherentOnSite := hM
+  have : (SheafOfModules.IsQuasicoherentOnSite M) := hM
   refine (isFlatOver_iff_forall_isFlatOverAtPoint B S hS w M hM).2 fun y ↦ ?_
   obtain ⟨i, x, rfl⟩ := (isJointlySurjective_iff B S hS _ _).1
     (isJointlySurjective_of_isFpqcCovering B S hS _ hcov) y
@@ -697,6 +701,8 @@ theorem finitePresentationOnSiteDescendsAlongFpqcCovering :
   intro I W V p hp M hM hfp
   have := isFinitePresentation_of_pullback_fpqc B S hS V p M hM hp fun i ↦
     SheafOfModules.isFinitePresentation_of_isFinitePresentationOnSite' _ (hfp i)
-  exact SheafOfModules.isFinitePresentationOnSite_of_isFinitePresentation M
+  exact Root.SheafOfModules.isFinitePresentationOnSite_of_isFinitePresentation M
 
 end AlgebraicGeometry.Space
+end
+end Stacks

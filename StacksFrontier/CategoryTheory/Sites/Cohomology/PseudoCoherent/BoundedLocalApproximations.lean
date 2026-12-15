@@ -401,41 +401,41 @@ namespace AlgebraicGeometry.RingedSite
 /-- Strict perfectness transported along a degreewise isomorphism of complexes: the two
 conditions are a finiteness condition on the terms and a retract condition on each term, and an
 isomorphism preserves both. -/
-theorem isStrictlyPerfect_of_isoX {C : Type} [SmallCategory C]
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isStrictlyPerfect_of_isoX {C : Type} [SmallCategory C]
     {J : GrothendieckTopology C} {R : Sheaf J RingCat.{0}}
     {P Q : CochainComplex (SheafOfModules.{0} R) ℤ} (e : ∀ i : ℤ, P.X i ≅ Q.X i)
-    (hP : IsStrictlyPerfect R P) : IsStrictlyPerfect R Q where
+    (hP : Stacks.IsStrictlyPerfect R P) : Stacks.IsStrictlyPerfect R Q where
   bounded := hP.bounded.subset fun i hi hz => hi ((e i).symm.isZero_iff.mpr hz)
   termDirectSummand i :=
-    IsDirectSummandOfFiniteFree.of_retract R ⟨(e i).inv, (e i).hom, (e i).inv_hom_id⟩
+    Stacks.IsDirectSummandOfFiniteFree.of_retract R ⟨(e i).inv, (e i).hom, (e i).inv_hom_id⟩
       (hP.termDirectSummand i)
 
-variable (X : RingedSite.{u, v, 0})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, 0})
 variable [HasSheafify X.J AddCommGrpCat.{0}]
 variable [X.J.WEqualsLocallyBijective AddCommGrpCat.{0}]
 variable [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{0}]
 variable [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{0}]
 
 /-- Restriction to a slice of the site preserves finite limits. -/
-local instance preservesFiniteLimitsOverFunctor (U : X.C) :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.preservesFiniteLimitsOverFunctor (U : X.C) :
     PreservesFiniteLimits
       (SheafOfModules.overFunctor.{0} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U) :=
   Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteLimits U
 
 /-- Restriction to a slice of the site preserves finite colimits. -/
-local instance preservesFiniteColimitsOverFunctor (U : X.C) :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.preservesFiniteColimitsOverFunctor (U : X.C) :
     PreservesFiniteColimits
       (SheafOfModules.overFunctor.{0} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U) :=
   Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteColimits U
 
 /-- Restriction along an arrow of the site preserves finite limits. -/
-local instance preservesFiniteLimitsOverMap' {U V : X.C} (g : V ⟶ U) :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.preservesFiniteLimitsOverMap' {U V : X.C} (g : V ⟶ U) :
     PreservesFiniteLimits
       (SheafOfModules.overMap.{0} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) g) :=
   Stacks.SheafOfModules.LocalCokernel.overMap_preservesFiniteLimits g
 
 /-- Restriction along an arrow of the site preserves finite colimits. -/
-local instance preservesFiniteColimitsOverMap' {U V : X.C} (g : V ⟶ U) :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.preservesFiniteColimitsOverMap' {U V : X.C} (g : V ⟶ U) :
     PreservesFiniteColimits
       (SheafOfModules.overMap.{0} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) g) :=
   Stacks.SheafOfModules.LocalCokernel.overMap_preservesFiniteColimits g
@@ -443,7 +443,7 @@ local instance preservesFiniteColimitsOverMap' {U V : X.C} (g : V ⟶ U) :
 /-- Restriction to a slice of the site carries a complex of `O`-modules whose cohomology
 vanishes in a degree to one whose cohomology vanishes in that degree: restriction is exact, and
 an additive functor carries a zero object to a zero object. -/
-theorem isZero_homology_restrictComplex (U : X.C)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isZero_homology_restrictComplex (U : X.C)
     (E : CochainComplex (SheafOfModules.{0} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) (i : ℤ)
     (h : IsZero (E.homology i)) : IsZero ((X.restrictComplex E U).homology i) :=
   IsZero.of_iso
@@ -462,7 +462,7 @@ summand of a finite free module — with the truncation
 `SheafOfModules.exists_isStrictlyPerfect_boundedAbove_of_approximation`. The approximation is
 carried to the members of the refined covering by the exactness of restriction, and the
 pseudo-coherence covering is composed with the refinements by `Sieve.bind`. -/
-theorem exists_local_strictlyPerfect_approximation_boundedAbove
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.exists_local_strictlyPerfect_approximation_boundedAbove
     [HasDerivedCategory.{d} (SheafOfModules.{0} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))]
     (K : DerivedCategory (SheafOfModules.{0} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (m a : ℤ) (hma : m ≤ a) (hK : X.IsPseudoCoherentFrom K m)
@@ -475,7 +475,7 @@ theorem exists_local_strictlyPerfect_approximation_boundedAbove
         ∀ ⦃V : X.C⦄ (f : V ⟶ U), S f →
           ∃ P : CochainComplex
               (SheafOfModules.{0} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over V)) ℤ,
-            IsStrictlyPerfect ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over V) P ∧
+            Stacks.IsStrictlyPerfect ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over V) P ∧
             (∀ i : ℤ, a < i → IsZero (P.X i)) ∧
             ∃ α : P ⟶ X.restrictComplex E V,
               (∀ i : ℤ, m < i → IsIso (HomologicalComplex.homologyMap α i)) ∧
@@ -494,7 +494,7 @@ theorem exists_local_strictlyPerfect_approximation_boundedAbove
       ∃ T : Sieve V, T ∈ X.J V ∧ ∀ ⦃W : X.C⦄ (g : W ⟶ V), T g →
         ∃ P : CochainComplex
             (SheafOfModules.{0} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over W)) ℤ,
-          IsStrictlyPerfect ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over W) P ∧
+          Stacks.IsStrictlyPerfect ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over W) P ∧
           (∀ i : ℤ, a < i → IsZero (P.X i)) ∧
           ∃ α : P ⟶ X.restrictComplex E W,
             (∀ i : ℤ, m < i → IsIso (HomologicalComplex.homologyMap α i)) ∧
@@ -531,16 +531,16 @@ theorem exists_local_strictlyPerfect_approximation_boundedAbove
           (ComplexShape.up ℤ)).map α₀ ≫
           (Stacks.SheafOfModules.restrictComplexAlongOverIso
             (Stacks.SheafOfModules.Tensor.ringSheaf X.O) g E).hom, fun i hi => ?_, ?_⟩
-      · have := AlgebraicGeometry.RingedSpace.isIso_homologyMap_map
+      · have := Stacks.AlgebraicGeometry.RingedSpace.isIso_homologyMap_map
           (SheafOfModules.overMap.{0} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) g) α₀ i
           (hiso₀ i hi)
         rw [HomologicalComplex.homologyMap_comp]
         infer_instance
-      · have := AlgebraicGeometry.RingedSpace.epi_homologyMap_map
+      · have := Stacks.AlgebraicGeometry.RingedSpace.epi_homologyMap_map
           (SheafOfModules.overMap.{0} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) g) α₀ m hepi₀
         rw [HomologicalComplex.homologyMap_comp]
         infer_instance
-    exact SheafOfModules.exists_isStrictlyPerfect_boundedAbove_of_approximation
+    exact Stacks.SheafOfModules.exists_isStrictlyPerfect_boundedAbove_of_approximation
       (Stacks.SheafOfModules.isStrictlyPerfect_restrictComplexAlong
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O) g hP₀) m a hma
       (fun i hi => X.isZero_homology_restrictComplex W E i (hEzero i hi)) αW hαWiso hαWepi

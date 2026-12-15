@@ -60,8 +60,8 @@ file declares no `HasDerivedCategory` instance of its own.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -92,7 +92,7 @@ quasi-coherent module, in the `ℤ`-indexed spelling. This is
 transported along `Stacks.DerivedIndexing.isZero_rightDerivedPlus_obj_iff`. -/
 private theorem isZero_rightDerivedPlus_sectionsFunctor_of_isAffineOpen (U : X.Opens)
     (hU : IsAffineOpen U) (M : X.Modules) [M.IsQuasicoherent] (p : ℤ) (hp : 0 < p) :
-    IsZero (((Stacks.Cohomology.sectionsFunctor X U).rightDerivedPlus p).obj M) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.sectionsFunctor X U) p)).obj M) := by
   rw [Stacks.DerivedIndexing.isZero_rightDerivedPlus_obj_iff _
     (show p = (p.toNat : ℤ) by omega) M]
   exact AlgebraicGeometry.isZero_rightDerived_evaluation_of_isAffineOpen X M U hU p.toNat

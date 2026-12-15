@@ -60,15 +60,17 @@ chain, which is a special case and so is not the paragraph.
 * [Stacks Project, Tag 02OS](https://stacks.math.columbia.edu/tag/02OS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- A centre pulled back from the base factors off the exceptional divisor trivially: its
 inverse image on the blowup is the zeroth power of the exceptional ideal times itself. This is
@@ -90,7 +92,7 @@ public theorem supportSet_subset_union_image_comap (I J : X.IdealSheafData) :
   · obtain ⟨y, hy⟩ := exists_blowUpToBase_eq_of_notMem_support I hxI
     refine Set.mem_union_right _ ⟨y, ?_, hy⟩
     change y ∈ ((J.comap (blowUpToBase I)).support : Set (blowUp I))
-    rw [Scheme.IdealSheafData.support_comap, TopologicalSpace.Closeds.coe_preimage]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap, TopologicalSpace.Closeds.coe_preimage]
     change (blowUpToBase I).base y ∈ (J.support : Set X)
     rw [hy]
     exact hx
@@ -122,11 +124,11 @@ public theorem isAdmissibleBlowup_blowUpToBase_mul (U : X.Opens) (I J : X.IdealS
     (hJU : Disjoint (U : Set X) (J.support : Set X)) :
     Stacks.Blowup.IsAdmissibleBlowup U (blowUpToBase (I * J)) := by
   have hJfg : ∀ V : X.affineOpens, (J.ideal V).FG := by
-    rw [finitePresentation_iff_fg_ker, Scheme.IdealSheafData.ker_subschemeι] at hJ
+    rw [finitePresentation_iff_fg_ker, AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι] at hJ
     exact hJ
   have hfp : FinitePresentation (I * J).subschemeι := finitePresentation_mul_subschemeι I J hI hJfg
   have hdisj : Disjoint (U : Set X) (((I * J).support : Set X)) := by
-    rw [Scheme.IdealSheafData.support_mul, TopologicalSpace.Closeds.coe_sup]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.support_mul, TopologicalSpace.Closeds.coe_sup]
     exact Set.disjoint_union_right.mpr ⟨hIU, hJU⟩
   exact (Stacks.Blowup.isAdmissibleBlowup_iff U _).mpr
     ⟨I * J, hfp, hdisj, Iso.refl _, Category.id_comp _⟩
@@ -134,3 +136,4 @@ public theorem isAdmissibleBlowup_blowUpToBase_mul (U : X.Opens) (I J : X.IdealS
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -86,9 +86,10 @@ equivalence on all coherent reflexive modules, 0EBJ, is already carried by
 * [Stacks Project, Tag 0EBN](https://stacks.math.columbia.edu/tag/0EBN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Order TopologicalSpace
+open _root_.CategoryTheory _root_.Order _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ReflexiveModules (IsReflexive ReflexiveCoherentModules
   reflexiveCoherentEquivalence)
 open Stacks.AlgebraicGeometry.ReflexiveHull (CoherentReflexiveModules)
@@ -96,33 +97,34 @@ open Stacks.AlgebraicGeometry.ReflexiveHull (CoherentReflexiveModules)
 universe u
 
 namespace AlgebraicGeometry.CoherentReflexive
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]
 
 /-! ### The underlying module -/
 
 /-- The underlying `𝒪_X`-module of a coherent reflexive module, as a functor.  Objects of
 `CoherentReflexiveModules X` are modules carrying two proofs, so this forgets only proofs. -/
-def coherentReflexiveForget (X : Scheme.{u}) : CoherentReflexiveModules X ⥤ X.Modules where
+def coherentReflexiveForget (X : AlgebraicGeometry.Scheme.{u}) : CoherentReflexiveModules X ⥤ X.Modules where
   obj F := F.obj.obj
   map f := f.hom.hom
 
 /-- The underlying `𝒪_X`-module of a rank one coherent reflexive module, as a functor. -/
-def rankOneForget (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian X] :
+def rankOneForget (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X] :
     RankOneReflexiveModules X ⥤ X.Modules :=
   ObjectProperty.ι _ ⋙ coherentReflexiveForget X
 
 /-- The underlying `𝒪_X`-module functor on rank one coherent reflexive modules is fully
 faithful: on either side a morphism is a morphism of `𝒪_X`-modules, and the three layers of
 full subcategory only carry proofs. -/
-def rankOneForgetFullyFaithful (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian X] :
+def rankOneForgetFullyFaithful (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X] :
     (rankOneForget X).FullyFaithful where
   preimage f := ObjectProperty.homMk (ObjectProperty.homMk (ObjectProperty.homMk f))
 
 /-- **Rank one is an isomorphism-invariant property** of a coherent reflexive module: isomorphic
 modules have the same fibre rank at the generic point. -/
-instance isClosedUnderIsomorphisms_hasRankOne (X : Scheme.{u}) [IsIntegral X]
-    [IsLocallyNoetherian X] :
+instance isClosedUnderIsomorphisms_hasRankOne (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsLocallyNoetherian X] :
     ObjectProperty.IsClosedUnderIsomorphisms
       (fun F : CoherentReflexiveModules X => HasRankOne F) where
   of_iso {_ _} e hA :=
@@ -141,14 +143,14 @@ on underlying modules and on morphisms. -/
 
 /-- From the nested presentation of the category of coherent reflexive modules to the flattened
 one. -/
-def flattenFunctor (X : Scheme.{u}) :
+def flattenFunctor (X : AlgebraicGeometry.Scheme.{u}) :
     CoherentReflexiveModules X ⥤ ReflexiveCoherentModules X where
   obj F := ⟨F.obj.obj, F.obj.property, F.property⟩
   map f := ⟨f.hom.hom⟩
 
 /-- From the flattened presentation of the category of coherent reflexive modules to the nested
 one. -/
-def nestFunctor (X : Scheme.{u}) :
+def nestFunctor (X : AlgebraicGeometry.Scheme.{u}) :
     ReflexiveCoherentModules X ⥤ CoherentReflexiveModules X where
   obj F := ⟨⟨F.obj, F.property.1⟩, F.property.2⟩
   map f := ⟨⟨f.hom⟩⟩
@@ -156,7 +158,7 @@ def nestFunctor (X : Scheme.{u}) :
 /-- **The nested and the flattened presentations of the category of coherent reflexive modules
 agree.**  On either side an object is a module carrying proofs and a morphism is a morphism of
 `𝒪_X`-modules, so the two functors are mutually inverse on the nose. -/
-def flattenEquiv (X : Scheme.{u}) :
+def flattenEquiv (X : AlgebraicGeometry.Scheme.{u}) :
     CoherentReflexiveModules X ≌ ReflexiveCoherentModules X where
   functor := flattenFunctor X
   inverse := nestFunctor X
@@ -167,7 +169,7 @@ def flattenEquiv (X : Scheme.{u}) :
 
 section Depth
 
-variable (V : X.Opens) [IsIntegral V.toScheme] [IsLocallyNoetherian V.toScheme]
+variable (V : X.Opens) [AlgebraicGeometry.IsIntegral V.toScheme] [AlgebraicGeometry.IsLocallyNoetherian V.toScheme]
   (hdepth : ∀ x : X, x ∉ (V : Set X) →
     (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
       (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x))
@@ -187,14 +189,14 @@ isomorphism that [Stacks, Tag 0EBJ] supplies alongside its equivalence, composed
 comparison of restriction and pullback. -/
 def coherentReflexiveRestrictForgetIso :
     (coherentReflexiveRestrictEquiv V hdepth).functor ⋙ coherentReflexiveForget V.toScheme ≅
-      coherentReflexiveForget X ⋙ Scheme.Modules.restrictFunctor V.ι :=
+      coherentReflexiveForget X ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι :=
   (flattenFunctor X).isoWhiskerLeft (reflexiveCoherentEquivalence X V hdepth).2.1 ≪≫
     (coherentReflexiveForget X).isoWhiskerLeft
-      (Scheme.Modules.restrictFunctorIsoPullback V.ι).symm
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V.ι).symm
 
-variable [IsDominant V.ι]
+variable [AlgebraicGeometry.IsDominant V.ι]
 
-omit [IsLocallyNoetherian V.toScheme] in
+omit [AlgebraicGeometry.IsLocallyNoetherian V.toScheme] in
 /-- **The equivalence of [Stacks, Tag 0EBJ] does not change the fibre rank at the generic
 point.**  Its functor is restriction up to isomorphism, the fibre rank is an isomorphism
 invariant, and an open immersion of integral schemes carries the generic point to the generic
@@ -205,16 +207,16 @@ theorem fiberRank_genericPoint_coherentReflexiveRestrict (A : CoherentReflexiveM
         (genericPoint V.toScheme) =
       Scheme.Modules.fiberRank A.obj.obj (genericPoint X) := by
   set M : X.Modules := (coherentReflexiveForget X).obj A with hM
-  have hcoh : _root_.SheafOfModules.IsCoherent M := A.obj.property
-  have : (M.restrict V.ι).IsCoherent :=
+  have hcoh : Root.SheafOfModules.IsCoherent M := A.obj.property
+  have : (Root.SheafOfModules.IsCoherent (M.restrict V.ι)) :=
     Stacks.AlgebraicGeometry.ReflexiveModules.isCoherent_restrict_of_isCoherent X V M hcoh
-  have : M.IsFiniteType := _root_.IsCoherent.toIsFiniteType _
-  have : (M.restrict V.ι).IsFiniteType := _root_.IsCoherent.toIsFiniteType _
+  have : M.IsFiniteType := IsCoherent.toIsFiniteType _
+  have : (M.restrict V.ι).IsFiniteType := IsCoherent.toIsFiniteType _
   refine (Scheme.Modules.fiberRank_eq_of_iso
     ((coherentReflexiveRestrictForgetIso V hdepth).app A) (genericPoint V.toScheme)).trans ?_
   exact fiberRank_genericPoint_restrict V.ι M
 
-omit [IsLocallyNoetherian V.toScheme] in
+omit [AlgebraicGeometry.IsLocallyNoetherian V.toScheme] in
 /-- **Rank one is exactly the inverse image of rank one** along the functor of [Stacks, Tag
 0EBJ]: the functor both preserves and reflects rank one, because it does not change the fibre
 rank at the generic point. -/
@@ -240,7 +242,7 @@ functor of `CategoryTheory.Equivalence.congrFullSubcategory` is the ambient func
 subcategory, so this is `coherentReflexiveRestrictForgetIso` whiskered by the inclusion. -/
 def rankOneRestrictForgetIso :
     (rankOneRestrictEquiv V hdepth).functor ⋙ rankOneForget V.toScheme ≅
-      rankOneForget X ⋙ Scheme.Modules.restrictFunctor V.ι :=
+      rankOneForget X ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι :=
   (ObjectProperty.ι (fun F : CoherentReflexiveModules X => HasRankOne F)).isoWhiskerLeft
     (coherentReflexiveRestrictForgetIso V hdepth)
 
@@ -251,14 +253,14 @@ isomorphic* to restriction.  Below, restriction itself is assembled as a functor
 categories of rank one coherent reflexive modules and shown to be an equivalence, so that no
 identification is needed to read the conclusion. -/
 
-omit [IsIntegral V.toScheme] [IsLocallyNoetherian V.toScheme] [IsDominant V.ι] in
+omit [AlgebraicGeometry.IsIntegral V.toScheme] [AlgebraicGeometry.IsLocallyNoetherian V.toScheme] [AlgebraicGeometry.IsDominant V.ι] in
 /-- The restriction of a rank one coherent reflexive module is coherent. -/
 theorem isCoherent_restrict_rankOne (A : RankOneReflexiveModules X) :
-    (((rankOneForget X).obj A).restrict V.ι).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (((rankOneForget X).obj A).restrict V.ι)) :=
   Stacks.AlgebraicGeometry.ReflexiveModules.isCoherent_restrict_of_isCoherent X V _
     A.obj.obj.property
 
-omit [IsIntegral V.toScheme] [IsLocallyNoetherian V.toScheme] [IsDominant V.ι] in
+omit [AlgebraicGeometry.IsIntegral V.toScheme] [AlgebraicGeometry.IsLocallyNoetherian V.toScheme] [AlgebraicGeometry.IsDominant V.ι] in
 /-- The restriction of a rank one coherent reflexive module is reflexive: reflexivity of a
 coherent module is a condition on stalks, and the stalks of a restriction are stalks of the
 module. -/
@@ -267,17 +269,17 @@ theorem isReflexive_restrict_rankOne (A : RankOneReflexiveModules X) :
   Stacks.AlgebraicGeometry.ReflexiveModules.isReflexive_restrict_of_isOpenImmersion V.ι _
     A.obj.obj.property A.obj.property
 
-omit [IsLocallyNoetherian V.toScheme] in
+omit [AlgebraicGeometry.IsLocallyNoetherian V.toScheme] in
 /-- The restriction of a rank one coherent reflexive module has rank one: an open immersion of
 integral schemes carries the generic point to the generic point. -/
 theorem fiberRank_genericPoint_restrict_rankOne (A : RankOneReflexiveModules X) :
     Scheme.Modules.fiberRank (((rankOneForget X).obj A).restrict V.ι)
       (genericPoint V.toScheme) = 1 := by
-  have hcoh : ((rankOneForget X).obj A).IsCoherent := A.obj.obj.property
-  have : (((rankOneForget X).obj A).restrict V.ι).IsCoherent := isCoherent_restrict_rankOne V A
-  have : ((rankOneForget X).obj A).IsFiniteType := _root_.IsCoherent.toIsFiniteType _
+  have hcoh : (Root.SheafOfModules.IsCoherent ((rankOneForget X).obj A)) := A.obj.obj.property
+  have : (Root.SheafOfModules.IsCoherent (((rankOneForget X).obj A).restrict V.ι)) := isCoherent_restrict_rankOne V A
+  have : ((rankOneForget X).obj A).IsFiniteType := IsCoherent.toIsFiniteType _
   have : (((rankOneForget X).obj A).restrict V.ι).IsFiniteType :=
-    _root_.IsCoherent.toIsFiniteType _
+    IsCoherent.toIsFiniteType _
   exact (fiberRank_genericPoint_restrict V.ι _).trans A.property
 
 /-- **Restriction, as a functor from the rank one coherent reflexive `𝒪_X`-modules to the rank
@@ -288,7 +290,7 @@ def rankOneRestrictFunctor :
     RankOneReflexiveModules X ⥤ RankOneReflexiveModules V.toScheme :=
   ObjectProperty.lift _
     (ObjectProperty.lift _
-      (ObjectProperty.lift _ (rankOneForget X ⋙ Scheme.Modules.restrictFunctor V.ι)
+      (ObjectProperty.lift _ (rankOneForget X ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι)
         (isCoherent_restrict_rankOne V))
       (isReflexive_restrict_rankOne V))
     (fiberRank_genericPoint_restrict_rankOne V)
@@ -297,7 +299,7 @@ def rankOneRestrictFunctor :
 restriction functor, with no comparison isomorphism intervening. -/
 def rankOneRestrictFunctorForgetIso :
     rankOneRestrictFunctor V ⋙ rankOneForget V.toScheme ≅
-      rankOneForget X ⋙ Scheme.Modules.restrictFunctor V.ι :=
+      rankOneForget X ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι :=
   Iso.refl _
 
 /-- **Restriction agrees with the functor of the equivalence built from [Stacks, Tag 0EBJ]**,
@@ -338,7 +340,7 @@ end Depth
 section Codimension
 
 variable [IsNormal X] (V : X.Opens)
-  (hV : ∀ x : X, x ∉ V → (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x))
+  (hV : ∀ x : X, x ∉ V → (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x))
 
 /-- **Restriction is an equivalence of categories between the rank one coherent reflexive
 modules on `X` and those on `V`**, for `X` an integral locally Noetherian normal scheme and
@@ -360,21 +362,21 @@ The functor is `rankOneRestrictFunctor`, that is restriction, *on the nose*; see
 `AlgebraicGeometry.CoherentReflexive.rankOneRestrictFunctorForgetIso` for the statement that
 reading that functor on underlying modules gives `Scheme.Modules.restrictFunctor`. -/
 def rankOneCodimTwoRestrictEquiv :
-    haveI : IsIntegral V.toScheme := isIntegral_of_two_le_codimension_compl V hV
-    haveI : IsLocallyNoetherian V.toScheme := isLocallyNoetherian_of_isOpenImmersion V.ι
+    haveI : AlgebraicGeometry.IsIntegral V.toScheme := isIntegral_of_two_le_codimension_compl V hV
+    haveI : AlgebraicGeometry.IsLocallyNoetherian V.toScheme := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion V.ι
     RankOneReflexiveModules X ≌ RankOneReflexiveModules V.toScheme :=
-  have : IsIntegral V.toScheme := isIntegral_of_two_le_codimension_compl V hV
-  have : IsLocallyNoetherian V.toScheme := isLocallyNoetherian_of_isOpenImmersion V.ι
-  have : IsDominant V.ι := isDominant_opensι (U := V)
+  have : AlgebraicGeometry.IsIntegral V.toScheme := isIntegral_of_two_le_codimension_compl V hV
+  have : AlgebraicGeometry.IsLocallyNoetherian V.toScheme := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion V.ι
+  have : AlgebraicGeometry.IsDominant V.ι := isDominant_opensι (U := V)
   rankOneRestrictEquivalence V (two_le_depth_stalk_of_notMem_of_two_le_codimension V hV)
 
 /-- **The functor of `rankOneCodimTwoRestrictEquiv` is the restriction functor**, by definition.
 This is what makes the equivalence an assertion about *restriction* rather than about some
 abstract functor. -/
 theorem rankOneCodimTwoRestrictEquiv_functor :
-    haveI : IsIntegral V.toScheme := isIntegral_of_two_le_codimension_compl V hV
-    haveI : IsLocallyNoetherian V.toScheme := isLocallyNoetherian_of_isOpenImmersion V.ι
-    haveI : IsDominant V.ι := isDominant_opensι (U := V)
+    haveI : AlgebraicGeometry.IsIntegral V.toScheme := isIntegral_of_two_le_codimension_compl V hV
+    haveI : AlgebraicGeometry.IsLocallyNoetherian V.toScheme := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion V.ι
+    haveI : AlgebraicGeometry.IsDominant V.ι := isDominant_opensι (U := V)
     (rankOneCodimTwoRestrictEquiv V hV).functor = rankOneRestrictFunctor V :=
   rfl
 
@@ -382,13 +384,13 @@ theorem rankOneCodimTwoRestrictEquiv_functor :
 rank one coherent reflexive modules**, stated as `IsEquivalence` of the restriction functor
 itself. -/
 theorem isEquivalence_rankOneCodimTwoRestrictFunctor :
-    haveI : IsIntegral V.toScheme := isIntegral_of_two_le_codimension_compl V hV
-    haveI : IsLocallyNoetherian V.toScheme := isLocallyNoetherian_of_isOpenImmersion V.ι
-    haveI : IsDominant V.ι := isDominant_opensι (U := V)
+    haveI : AlgebraicGeometry.IsIntegral V.toScheme := isIntegral_of_two_le_codimension_compl V hV
+    haveI : AlgebraicGeometry.IsLocallyNoetherian V.toScheme := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion V.ι
+    haveI : AlgebraicGeometry.IsDominant V.ι := isDominant_opensι (U := V)
     (rankOneRestrictFunctor V).IsEquivalence :=
-  have : IsIntegral V.toScheme := isIntegral_of_two_le_codimension_compl V hV
-  have : IsLocallyNoetherian V.toScheme := isLocallyNoetherian_of_isOpenImmersion V.ι
-  have : IsDominant V.ι := isDominant_opensι (U := V)
+  have : AlgebraicGeometry.IsIntegral V.toScheme := isIntegral_of_two_le_codimension_compl V hV
+  have : AlgebraicGeometry.IsLocallyNoetherian V.toScheme := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion V.ι
+  have : AlgebraicGeometry.IsDominant V.ι := isDominant_opensι (U := V)
   isEquivalence_rankOneRestrictFunctor V
     (two_le_depth_stalk_of_notMem_of_two_le_codimension V hV)
 
@@ -397,3 +399,4 @@ end Codimension
 end AlgebraicGeometry.CoherentReflexive
 
 end
+end Stacks

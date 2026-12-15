@@ -84,15 +84,17 @@ condition (3), `AlgebraicGeometry.Space.isBootstrapAlgebraicSpaceAlongFlatSurjec
 * [Stacks Project, Tag 02WQ](https://stacks.math.columbia.edu/tag/02WQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Two sections of a binary product of presheaves over the same object agree as soon as
 their two components do. -/
@@ -109,7 +111,7 @@ jointly surjective family of open subobjects are equal. -/
 private lemma section_ext_of_openCover {H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hH : Presieve.IsSheaf (BigFppfOver.topology B S hS) H) {K : Type w}
     {T : BigFppfOver B S hS} {W : K → BigFppfOver B S hS} (p : ∀ k, W k ⟶ T)
-    (hoi : ∀ k, IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (p k)))
+    (hoi : ∀ k, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (p k)))
     (hcov : ∀ t : (BigFppfOver.toScheme B S hS).obj T,
       ∃ k, t ∈ Set.range ((BigFppfOver.toScheme B S hS).map (p k)))
     {τ₁ τ₂ : H.obj (op T)} (h : ∀ k, H.map (p k).op τ₁ = H.map (p k).op τ₂) : τ₁ = τ₂ := by
@@ -182,8 +184,8 @@ private theorem injective_hom_app_of_isColimit_cofan {I : Type w}
         rw [NatTrans.naturality_apply, hzi]
       rw [← hκθ k (Y k) wk, ← hκθ i (Y k) ((Fi i).obj.map (q k).op zi), hwk, hR]
       exact key.symm
-    exact (hGs.subsingleton_obj_of_bot_mem _
-      (BigFppfOver.bot_mem_topology (Y k) hempty)).elim _ _
+    exact ((CategoryTheory.Presieve.IsSheaf.subsingleton_obj_of_bot_mem (hA := hGs) _
+      (BigFppfOver.bot_mem_topology (Y k) hempty))).elim _ _
 
 /-- **A cofan of sheaves which decomposes every section locally is a coproduct.**
 
@@ -212,7 +214,7 @@ theorem isIso_hom_desc_of_decomposition {I : Type w}
       IsEmpty ((BigFppfOver.toScheme B S hS).obj T))
     (hdecomp : ∀ (T : BigFppfOver B S hS) (y : X.obj.obj (op T)),
       ∃ (W : I → BigFppfOver B S hS) (p : ∀ i, W i ⟶ T),
-        (∀ i, IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (p i))) ∧
+        (∀ i, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (p i))) ∧
         (∀ i i', i ≠ i' → ∀ (y₁ : (BigFppfOver.toScheme B S hS).obj (W i))
           (y₂ : (BigFppfOver.toScheme B S hS).obj (W i')),
           (BigFppfOver.toScheme B S hS).map (p i) y₁ ≠
@@ -278,26 +280,26 @@ private theorem snd_app_prod_map_yoneda_map {U V : BigFppfOver B S hS} (f : U �
 /-- A morphism of the big fppf site of `S` whose image lies in the image of an open
 immersion `j` factors through `j`. -/
 private theorem exists_hom_comp_eq_of_range_subset {U V W : BigFppfOver B S hS} (j : U ⟶ V)
-    [IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j)] (f : W ⟶ V)
+    [AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j)] (f : W ⟶ V)
     (h : Set.range ((BigFppfOver.toScheme B S hS).map f) ⊆
       Set.range ((BigFppfOver.toScheme B S hS).map j)) :
     ∃ c : W ⟶ U, c ≫ j = f := by
-  have hφ : IsOpenImmersion.lift ((BigFppfOver.toScheme B S hS).map j)
+  have hφ : AlgebraicGeometry.IsOpenImmersion.lift ((BigFppfOver.toScheme B S hS).map j)
       ((BigFppfOver.toScheme B S hS).map f) h ≫ (BigFppfOver.toScheme B S hS).map j
       = (BigFppfOver.toScheme B S hS).map f :=
-    IsOpenImmersion.lift_fac _ _ _
+    AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   have e : ∀ {A : BigFppfOver B S hS} (g : A ⟶ V),
       B.inclusion.map A.hom = (BigFppfOver.toScheme B S hS).map g ≫ B.inclusion.map V.hom :=
     fun g => by
       simp only [Functor.comp_map, ← Functor.map_comp]
       exact congrArg B.inclusion.map (Over.w g).symm
-  have hcompat : IsOpenImmersion.lift ((BigFppfOver.toScheme B S hS).map j)
+  have hcompat : AlgebraicGeometry.IsOpenImmersion.lift ((BigFppfOver.toScheme B S hS).map j)
       ((BigFppfOver.toScheme B S hS).map f) h ≫ B.inclusion.map U.hom
       = B.inclusion.map W.hom := by
     rw [e j, e f, ← Category.assoc, hφ]
   obtain ⟨c, hcmap⟩ := BigFppfOver.exists_hom_of_comp_eq B S hS _ hcompat
   refine ⟨c, (BigFppfOver.toScheme B S hS).map_injective ?_⟩
-  rw [Functor.map_comp, hcmap, IsOpenImmersion.lift_fac]
+  rw [Functor.map_comp, hcmap, AlgebraicGeometry.IsOpenImmersion.lift_fac]
 
 /-- Every point of a coproduct in the big fppf site of `S` lies in the image of some member. -/
 private theorem exists_mem_range_of_isColimit_cofan {I : Type w}
@@ -314,7 +316,7 @@ private theorem exists_decomposition_prod_yoneda_obj_of_isColimit_cofan {I : Typ
     (hV : IsColimit (Cofan.mk V j)) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (T : BigFppfOver B S hS) (y : (yoneda.obj V ⨯ F).obj (op T)) :
     ∃ (W : I → BigFppfOver B S hS) (p : ∀ i, W i ⟶ T),
-      (∀ i, IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (p i))) ∧
+      (∀ i, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (p i))) ∧
       (∀ i i', i ≠ i' → ∀ (y₁ : (BigFppfOver.toScheme B S hS).obj (W i))
         (y₂ : (BigFppfOver.toScheme B S hS).obj (W i')),
         (BigFppfOver.toScheme B S hS).map (p i) y₁ ≠
@@ -324,7 +326,7 @@ private theorem exists_decomposition_prod_yoneda_obj_of_isColimit_cofan {I : Typ
       (∀ i, ∃ z : (yoneda.obj (U i) ⨯ F).obj (op (W i)),
         (prod.map (yoneda.map (j i)) (𝟙 F)).app (op (W i)) z
           = (yoneda.obj V ⨯ F).map (p i).op y) := by
-  have hoi : ∀ i, IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (j i)) := fun i =>
+  have hoi : ∀ i, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (j i)) := fun i =>
     isOpenImmersion_toScheme_map_cofan hV i
   set s : T ⟶ V := (prod.fst : yoneda.obj V ⨯ F ⟶ yoneda.obj V).app (op T) y with hsdef
   set x : F.obj (op T) := (prod.snd : yoneda.obj V ⨯ F ⟶ F).app (op T) y
@@ -334,7 +336,7 @@ private theorem exists_decomposition_prod_yoneda_obj_of_isColimit_cofan {I : Typ
     have := hoi i
     refine IsOpen.preimage ((BigFppfOver.toScheme B S hS).map s).continuous ?_
     have h := ((BigFppfOver.toScheme B S hS).map (j i)).opensRange.isOpen
-    rwa [Scheme.Hom.coe_opensRange] at h
+    rwa [AlgebraicGeometry.Scheme.Hom.coe_opensRange] at h
   choose W p hpoi hprange hpuniv using fun i =>
     exists_restrict_bigFppfOver T ⟨_, hopenpre i⟩
   have hmem : ∀ i w, (BigFppfOver.toScheme B S hS).map s ((BigFppfOver.toScheme B S hS).map (p i) w)
@@ -345,7 +347,7 @@ private theorem exists_decomposition_prod_yoneda_obj_of_isColimit_cofan {I : Typ
   have hps : ∀ i, Set.range ((BigFppfOver.toScheme B S hS).map (p i ≫ s)) ⊆
       Set.range ((BigFppfOver.toScheme B S hS).map (j i)) := by
     rintro i _ ⟨w, rfl⟩
-    rw [Functor.map_comp, Scheme.Hom.comp_apply]
+    rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact hmem i w
   have hc : ∀ i, ∃ c : W i ⟶ U i, c ≫ j i = p i ≫ s := fun i =>
     have := hoi i
@@ -399,11 +401,11 @@ theorem exists_iso_prod_yoneda_obj_of_isColimit_cofan {I : Type w}
     ∃ e : G.obj ≅ yoneda.obj V ⨯ F,
       ∀ i, (ι i).hom ≫ e.hom = prod.map (yoneda.map (j i)) (𝟙 F) := by
   classical
-  have hoi : ∀ i, IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (j i)) := fun i =>
+  have hoi : ∀ i, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (j i)) := fun i =>
     isOpenImmersion_toScheme_map_cofan hV i
   have hjmono : ∀ i, Mono (j i) := fun i =>
     have := hoi i
-    (BigFppfOver.toScheme B S hS).mono_of_mono_map (IsOpenImmersion.mono _)
+    (BigFppfOver.toScheme B S hS).mono_of_mono_map (AlgebraicGeometry.IsOpenImmersion.mono _)
   set κ : ∀ i, (⟨yoneda.obj (U i) ⨯ F, hFi i⟩ :
       Sheaf (BigFppfOver.topology B S hS) (Type u)) ⟶ ⟨yoneda.obj V ⨯ F, hVF⟩ := fun i =>
     ObjectProperty.homMk (prod.map (yoneda.map (j i)) (𝟙 F))
@@ -441,7 +443,7 @@ theorem exists_iso_prod_yoneda_obj_of_isColimit_cofan {I : Type w}
         ((prod.fst : yoneda.obj (U i) ⨯ F ⟶ yoneda.obj (U i)).app (op T) a) t)
       ((BigFppfOver.toScheme B S hS).map
         ((prod.fst : yoneda.obj (U i') ⨯ F ⟶ yoneda.obj (U i')).app (op T) b) t) ?_
-    rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, ← Functor.map_comp,
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp,
       ← Functor.map_comp, h₁]
   have hiso := isIso_hom_desc_of_decomposition ι hcoprod κ hinj hdisj
     (exists_decomposition_prod_yoneda_obj_of_isColimit_cofan hV F)
@@ -460,14 +462,14 @@ source, and the summands form an open cover of the coproduct. -/
 theorem surjective_inf_flat_inf_locallyOfFinitePresentation_desc {K : Type u}
     {W : K → BigFppfOver B S hS} {Z U : BigFppfOver B S hS} {c : ∀ k, W k ⟶ Z}
     (hZ : IsColimit (Cofan.mk Z c)) (g : ∀ k, W k ⟶ U)
-    (hflat : ∀ k, Flat ((BigFppfOver.toScheme B S hS).map (g k)))
-    (hlfp : ∀ k, LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (g k)))
+    (hflat : ∀ k, AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (g k)))
+    (hlfp : ∀ k, AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (g k)))
     (hsurj : ∀ x : (BigFppfOver.toScheme B S hS).obj U, ∃ k,
       x ∈ Set.range ((BigFppfOver.toScheme B S hS).map (g k))) :
-    (@Surjective.{u} ⊓ @Flat.{u} ⊓ @LocallyOfFinitePresentation.{u} :
-        MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Surjective.{u} ⊓ @AlgebraicGeometry.Flat.{u} ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation.{u} :
+        MorphismProperty AlgebraicGeometry.Scheme.{u})
       ((BigFppfOver.toScheme B S hS).map (Cofan.IsColimit.desc hZ g)) := by
-  have hoi : ∀ k, IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (c k)) := fun k =>
+  have hoi : ∀ k, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (c k)) := fun k =>
     isOpenImmersion_toScheme_map_cofan hZ k
   have hcmap : ∀ k, (BigFppfOver.toScheme B S hS).map (c k) ≫
       (BigFppfOver.toScheme B S hS).map (Cofan.IsColimit.desc hZ g) =
@@ -478,21 +480,21 @@ theorem surjective_inf_flat_inf_locallyOfFinitePresentation_desc {K : Type u}
   have hcovZ : ∀ x : (BigFppfOver.toScheme B S hS).obj Z,
       ∃ k y, (BigFppfOver.toScheme B S hS).map (c k) y = x := fun x =>
     exists_mem_range_of_isColimit_cofan hZ x
-  have _hflatloc : IsZariskiLocalAtSource (@Flat.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (P := @Flat.{u})
-  have _hlfploc : IsZariskiLocalAtSource (@LocallyOfFinitePresentation.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (P := @LocallyOfFinitePresentation.{u})
-  let 𝒰 : Scheme.OpenCover.{u} ((BigFppfOver.toScheme B S hS).obj Z) :=
-    Scheme.Cover.mkOfCovers K (fun k => (BigFppfOver.toScheme B S hS).obj (W k))
+  have _hflatloc : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Flat.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Flat.{u})
+  have _hlfploc : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.LocallyOfFinitePresentation.{u})
+  let 𝒰 : AlgebraicGeometry.Scheme.OpenCover.{u} ((BigFppfOver.toScheme B S hS).obj Z) :=
+    AlgebraicGeometry.Scheme.Cover.mkOfCovers K (fun k => (BigFppfOver.toScheme B S hS).obj (W k))
       (fun k => (BigFppfOver.toScheme B S hS).map (c k)) hcovZ fun k => hoi k
   refine ⟨⟨?_, ?_⟩, ?_⟩
   · constructor
     intro x
     obtain ⟨k, w, hw⟩ := hsurj x
     refine ⟨(BigFppfOver.toScheme B S hS).map (c k) w, ?_⟩
-    rwa [← Scheme.Hom.comp_apply, hcmap k]
-  · exact IsZariskiLocalAtSource.of_openCover 𝒰 fun k => hcmap k ▸ hflat k
-  · exact IsZariskiLocalAtSource.of_openCover 𝒰 fun k => hcmap k ▸ hlfp k
+    rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, hcmap k]
+  · exact AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover 𝒰 fun k => hcmap k ▸ hflat k
+  · exact AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover 𝒰 fun k => hcmap k ▸ hlfp k
 
 end SpacesDescent
 
@@ -502,7 +504,7 @@ private theorem exists_mem_range_and_fppf_of_isCovering
     {E : PreZeroHypercover.{u + 1} (Over.mk (𝟙 (B.obj hS)))}
     (hE : BigFppfOver.IsCovering B S hS ⟨Over.mk (𝟙 (B.obj hS)), E⟩) :
     (∀ x, ∃ i, x ∈ Set.range ((BigFppfOver.toScheme B S hS).map (E.f i))) ∧
-      ∀ i, (@Flat.{u} ⊓ @LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
+      ∀ i, (@AlgebraicGeometry.Flat.{u} ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         ((BigFppfOver.toScheme B S hS).map (E.f i)) := by
   have hfp := B.isFppfCovering_of_isCovering hE
   rw [IsFppfCovering, Precoverage.mem_comap_iff, ← PreZeroHypercover.presieve₀_map] at hfp
@@ -510,16 +512,16 @@ private theorem exists_mem_range_and_fppf_of_isCovering
       (schemeBelowInclusion B.cutoff)).presieve₀) =
       Presieve.ofArrows (fun i => (BigFppfOver.toScheme B S hS).obj (E.X i))
         (fun i => (BigFppfOver.toScheme B S hS).map (E.f i)) from rfl,
-    Scheme.fppfPrecoverage, Scheme.ofArrows_mem_precoverage_iff] at hfp
+    AlgebraicGeometry.Scheme.fppfPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff] at hfp
 
 /-- An affine object of the big fppf site of `S` with an open immersion `j` into an object
 which is locally of finite presentation over `Y` has size at most that of `Y`. -/
 private theorem size_le_of_isAffine_of_isOpenImmersion {W X Y : BigFppfOver B S hS} (j : W ⟶ X)
-    (f : X ⟶ Y) [IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
-    [IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j)]
-    [LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map f)] :
-    ((BigFppfOver.toScheme B S hS).obj W).size ≤ ((BigFppfOver.toScheme B S hS).obj Y).size := by
-  have : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (j ≫ f)) := by
+    (f : X ⟶ Y) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
+    [AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j)]
+    [AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map f)] :
+    (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj W)) ≤ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Y)) := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (j ≫ f)) := by
     rw [Functor.map_comp]
     infer_instance
   have : CompactSpace ((BigFppfOver.toScheme B S hS).obj W) := inferInstance
@@ -535,19 +537,19 @@ private theorem exists_affine_refinement_of_isCovering
     ∃ (i₀ : (BigFppfOver.toScheme B S hS).obj (Over.mk (𝟙 (B.obj hS))) → E.I₀)
       (W : (BigFppfOver.toScheme B S hS).obj (Over.mk (𝟙 (B.obj hS))) → BigFppfOver B S hS)
       (j : ∀ s, W s ⟶ E.X (i₀ s)),
-      (∀ s, IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (j s))) ∧
-      (∀ s, IsAffine ((BigFppfOver.toScheme B S hS).obj (W s))) ∧
-      (∀ s, Flat ((BigFppfOver.toScheme B S hS).map (j s ≫ E.f (i₀ s)))) ∧
-      (∀ s, LocallyOfFinitePresentation
+      (∀ s, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (j s))) ∧
+      (∀ s, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (W s))) ∧
+      (∀ s, AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (j s ≫ E.f (i₀ s)))) ∧
+      (∀ s, AlgebraicGeometry.LocallyOfFinitePresentation
         ((BigFppfOver.toScheme B S hS).map (j s ≫ E.f (i₀ s)))) ∧
-      (∀ s, ((BigFppfOver.toScheme B S hS).obj (W s)).size ≤
-        ((BigFppfOver.toScheme B S hS).obj (Over.mk (𝟙 (B.obj hS)))).size) ∧
+      (∀ s, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (W s))) ≤
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (Over.mk (𝟙 (B.obj hS)))))) ∧
       ∀ x, ∃ s, x ∈ Set.range ((BigFppfOver.toScheme B S hS).map (j s ≫ E.f (i₀ s))) := by
   obtain ⟨hcov, hfl⟩ := exists_mem_range_and_fppf_of_isCovering hE
   have hpt : ∀ s : (BigFppfOver.toScheme B S hS).obj (Over.mk (𝟙 (B.obj hS))), ∃ (i : E.I₀)
       (O : ((BigFppfOver.toScheme B S hS).obj (E.X i)).Opens)
       (y : (BigFppfOver.toScheme B S hS).obj (E.X i)),
-      IsAffineOpen O ∧ y ∈ O ∧ (BigFppfOver.toScheme B S hS).map (E.f i) y = s := by
+      AlgebraicGeometry.IsAffineOpen O ∧ y ∈ O ∧ (BigFppfOver.toScheme B S hS).map (E.f i) y = s := by
     intro s
     obtain ⟨i, y, hy⟩ := hcov s
     obtain ⟨O, hO, hyO, -⟩ := (TopologicalSpace.Opens.isBasis_iff_nbhd.mp
@@ -556,17 +558,17 @@ private theorem exists_affine_refinement_of_isCovering
     exact ⟨i, O, y, hO, hyO, hy⟩
   choose i₀ O y₀ hOaff hyO hy₀ using hpt
   choose W j hjoi hjrange _ using fun s => exists_restrict_bigFppfOver (E.X (i₀ s)) (O s)
-  have hWaff : ∀ s, IsAffine ((BigFppfOver.toScheme B S hS).obj (W s)) := fun s => by
+  have hWaff : ∀ s, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (W s)) := fun s => by
     have := hjoi s
-    have h : IsAffineOpen ((BigFppfOver.toScheme B S hS).map (j s)).opensRange := by
+    have h : AlgebraicGeometry.IsAffineOpen ((BigFppfOver.toScheme B S hS).map (j s)).opensRange := by
       rw [show ((BigFppfOver.toScheme B S hS).map (j s)).opensRange = O s from
-        TopologicalSpace.Opens.ext (by rw [Scheme.Hom.coe_opensRange, hjrange s])]
+        TopologicalSpace.Opens.ext (by rw [AlgebraicGeometry.Scheme.Hom.coe_opensRange, hjrange s])]
       exact hOaff s
-    rw [← Scheme.Hom.image_top_eq_opensRange,
-      Scheme.Hom.isAffineOpen_iff_of_isOpenImmersion] at h
-    have : IsAffine (⊤ : ((BigFppfOver.toScheme B S hS).obj (W s)).Opens).toScheme := h
-    exact IsAffine.of_isIso (Scheme.topIso _).inv
-  have hlfp : ∀ s, LocallyOfFinitePresentation
+    rw [← AlgebraicGeometry.Scheme.Hom.image_top_eq_opensRange,
+      AlgebraicGeometry.Scheme.Hom.isAffineOpen_iff_of_isOpenImmersion] at h
+    have : AlgebraicGeometry.IsAffine (⊤ : ((BigFppfOver.toScheme B S hS).obj (W s)).Opens).toScheme := h
+    exact AlgebraicGeometry.IsAffine.of_isIso (AlgebraicGeometry.Scheme.topIso _).inv
+  have hlfp : ∀ s, AlgebraicGeometry.LocallyOfFinitePresentation
       ((BigFppfOver.toScheme B S hS).map (j s ≫ E.f (i₀ s))) := fun s => by
     have := hjoi s
     have := (hfl (i₀ s)).2
@@ -585,7 +587,7 @@ private theorem exists_affine_refinement_of_isCovering
       rw [hjrange x]
       exact hyO x
     refine ⟨x, w, ?_⟩
-    rw [Functor.map_comp, Scheme.Hom.comp_apply, hw]
+    rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hw]
     exact hy₀ x
 
 /-- Let `Z` be a coproduct in the big fppf site of `S` of objects `W s`, each mapping by `j s`
@@ -603,21 +605,21 @@ private theorem isAlgebraicSpace_pullback_of_isColimit_cofan
     {v : Z ⟶ Over.mk (𝟙 (B.obj hS))} (hcv : ∀ s, c s ≫ v = j s ≫ E.f (i₀ s))
     {μ : Cardinal.{u}} (hℵ : ℵ₀ ≤ μ) (hμ : μ < B.cutoff) (hK : #K ≤ μ)
     (hatlas : ∀ s, ∃ (Y : BigFppfOver B S hS)
-      (b : yoneda.obj Y ⟶ pullback
+      (b : yoneda.obj Y ⟶ Limits.pullback
         (prod.fst : yoneda.obj (E.X (i₀ s)) ⨯ F ⟶ yoneda.obj (E.X (i₀ s))) (yoneda.map (j s))),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) b ∧
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) b ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) b ∧
-      ((BigFppfOver.toScheme B S hS).obj Y).size ≤ μ) :
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) b ∧
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Y)) ≤ μ) :
     IsAlgebraicSpace B S hS
-      (pullback ((Space.isTerminal_yoneda_obj_base B S hS).from F) (yoneda.map v)) := by
+      (Limits.pullback ((Space.isTerminal_yoneda_obj_base B S hS).from F) (yoneda.map v)) := by
   classical
   let J := BigFppfOver.topology B S hS
   let T₀ : BigFppfOver B S hS := Over.mk (𝟙 (B.obj hS))
   let π : F ⟶ yoneda.obj T₀ := (Space.isTerminal_yoneda_obj_base B S hS).from F
   let X : K → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u := fun s =>
-    pullback (prod.fst : yoneda.obj (E.X (i₀ s)) ⨯ F ⟶ yoneda.obj (E.X (i₀ s)))
+    Limits.pullback (prod.fst : yoneda.obj (E.X (i₀ s)) ⨯ F ⟶ yoneda.obj (E.X (i₀ s)))
       (yoneda.map (j s))
   have hX : ∀ s, IsAlgebraicSpace B S hS (X s) := fun s =>
     isAlgebraicSpace_of_relativelyRepresentable B S hS (pullback.fst _ _)
@@ -635,7 +637,7 @@ private theorem isAlgebraicSpace_pullback_of_isColimit_cofan
       (yoneda.map (j s))).paste_horiz hB
   choose Yat b hbsurj hbet hYsize using hatlas
   obtain ⟨hZs⟩ := nonempty_isColimit_cofan_toScheme (B := B) (S := S) (hS := hS) hZ
-  let pp : ∀ s, X s ⟶ pullback π (yoneda.map v) := fun s =>
+  let pp : ∀ s, X s ⟶ Limits.pullback π (yoneda.map v) := fun s =>
     pullback.lift (ζ s) (q s ≫ yoneda.map (c s)) (by
       rw [Category.assoc (q s), ← Functor.map_comp, hcv]
       exact (hsq s).w)
@@ -644,8 +646,8 @@ private theorem isAlgebraicSpace_pullback_of_isColimit_cofan
     refine IsPullback.of_right ?_ (pullback.lift_snd _ _ _) (IsPullback.of_hasPullback π _)
     rw [pullback.lift_fst, ← Functor.map_comp, hcv]
     exact hsq s
-  let Gsh : Sheaf J (Type u) := ⟨pullback π (yoneda.map v),
-    Presheaf.isSheaf_pullback _ π (yoneda.map v) hF (isAlgebraicSpace_yoneda B S hS Z).isSheaf
+  let Gsh : Sheaf J (Type u) := ⟨Limits.pullback π (yoneda.map v),
+    CategoryTheory.Presheaf.isSheaf_pullback _ π (yoneda.map v) hF (isAlgebraicSpace_yoneda B S hS Z).isSheaf
       (isAlgebraicSpace_yoneda B S hS T₀).isSheaf⟩
   exact isAlgebraicSpace_coproduct_of_size_le B S hS X hX Gsh
     (fun s => (ObjectProperty.homMk (pp s) : (⟨X s, (hX s).isSheaf⟩ : Sheaf J (Type u)) ⟶ Gsh))
@@ -684,34 +686,34 @@ theorem isAlgebraicSpace_of_isCovering_of_atlas_size_le
     (hFi : ∀ i : E.I₀, IsAlgebraicSpace B S hS (yoneda.obj (E.X i) ⨯ F))
     {κ : Cardinal.{u}} (hκ : κ < B.cutoff)
     (hatlas : ∀ (i : E.I₀) (W : BigFppfOver B S hS) (j : W ⟶ E.X i),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj W) →
-      IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j) →
       ∃ (Y : BigFppfOver B S hS)
-        (b : yoneda.obj Y ⟶ pullback (prod.fst : yoneda.obj (E.X i) ⨯ F ⟶ yoneda.obj (E.X i))
+        (b : yoneda.obj Y ⟶ Limits.pullback (prod.fst : yoneda.obj (E.X i) ⨯ F ⟶ yoneda.obj (E.X i))
           (yoneda.map j)),
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) b ∧
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) b ∧
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) b ∧
-        ((BigFppfOver.toScheme B S hS).obj Y).size ≤ κ) :
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) b ∧
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Y)) ≤ κ) :
     IsAlgebraicSpace B S hS F := by
   classical
   let T₀ : BigFppfOver B S hS := Over.mk (𝟙 (B.obj hS))
   have hPbc : MorphismProperty.IsStableUnderBaseChange
-      (@Surjective.{u} ⊓ @Flat.{u} ⊓ @LocallyOfFinitePresentation.{u} :
-        MorphismProperty Scheme.{u}) := by
+      (@AlgebraicGeometry.Surjective.{u} ⊓ @AlgebraicGeometry.Flat.{u} ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation.{u} :
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) := by
     have h₁ : MorphismProperty.IsStableUnderBaseChange
-        (@Surjective.{u} ⊓ @Flat.{u} : MorphismProperty Scheme.{u}) :=
+        (@AlgebraicGeometry.Surjective.{u} ⊓ @AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
       MorphismProperty.IsStableUnderBaseChange.inf
     exact MorphismProperty.IsStableUnderBaseChange.inf
-      (P := (@Surjective.{u} ⊓ @Flat.{u} : MorphismProperty Scheme.{u}))
+      (P := (@AlgebraicGeometry.Surjective.{u} ⊓ @AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
   obtain ⟨i₀, W, j, hjoi, hWaff, hgflat, hglfp, hWsize, hgsurj⟩ :=
     exists_affine_refinement_of_isCovering hE
   let g : ∀ s, W s ⟶ T₀ := fun s => j s ≫ E.f (i₀ s)
   -- the size bounds
-  set μ : Cardinal.{u} := 2 ^ max ((BigFppfOver.toScheme B S hS).obj T₀).size κ
+  set μ : Cardinal.{u} := 2 ^ max (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T₀)) κ
   have hle : ∀ c : Cardinal.{u},
-      c ≤ max ((BigFppfOver.toScheme B S hS).obj T₀).size κ → c ≤ μ :=
+      c ≤ max (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T₀)) κ → c ≤ μ :=
     fun c hc => hc.trans (Cardinal.cantor _).le
   have hℵ : ℵ₀ ≤ μ := hle _ ((Scheme.aleph0_le_size _).trans (le_max_left _ _))
   have hμ : μ < B.cutoff :=
@@ -725,7 +727,7 @@ theorem isAlgebraicSpace_of_isCovering_of_atlas_size_le
       hle _ ((hWsize s).trans (le_max_left _ _))).trans_lt hμ)
   let v : Z ⟶ T₀ := Cofan.IsColimit.desc hZ g
   let π : F ⟶ yoneda.obj T₀ := (Space.isTerminal_yoneda_obj_base B S hS).from F
-  have hGalg : IsAlgebraicSpace B S hS (pullback π (yoneda.map v)) :=
+  have hGalg : IsAlgebraicSpace B S hS (Limits.pullback π (yoneda.map v)) :=
     isAlgebraicSpace_pullback_of_isColimit_cofan hF hFi j hZ (v := v)
       (fun s => Cofan.IsColimit.fac hZ g s) hℵ hμ hK fun s =>
         let ⟨Y, b, hb₁, hb₂, hb₃⟩ := hatlas (i₀ s) (W s) (j s) (hWaff s) (hjoi s)
@@ -800,16 +802,16 @@ theorem isAlgebraicSpace_of_isCovering
     simpa only [Equiv.symm_apply_apply] using
       isPullback_yoneda_clopen_piece ι hcoprod (p i) (hpoi i) (yonedaEquiv f) (z i) (hz i)
         (hpuniv i)
-  have _ : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  have _ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
-  have _ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have _ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   let σ : ∀ i, Up i ⟶ E.X i := fun i => yoneda.preimage (a i ≫ prod.fst)
   have hσ : ∀ i, yoneda.map (σ i) = a i ≫ prod.fst := fun i => yoneda.map_preimage _
-  have hUpsize : ∀ i, ((BigFppfOver.toScheme B S hS).obj (Up i)).size ≤
-      ((BigFppfOver.toScheme B S hS).obj U).size := fun i =>
+  have hUpsize : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (Up i))) ≤
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) := fun i =>
     have := hpoi i
     Scheme.size_le_of_isOpenImmersion ((BigFppfOver.toScheme B S hS).map (p i))
   -- the atlas of the restriction to an affine open `W` of a member is the base change of `U_i`
@@ -818,18 +820,18 @@ theorem isAlgebraicSpace_of_isCovering
   have : HasPullbacks (BigFppfOver B S hS) := inferInstance
   have : HasLimit (cospan j (σ i)) := HasLimitsOfShape.has_limit _
   let b : yoneda.obj (Limits.pullback j (σ i)) ⟶
-      pullback (prod.fst : yoneda.obj (E.X i) ⨯ F ⟶ yoneda.obj (E.X i)) (yoneda.map j) :=
+      Limits.pullback (prod.fst : yoneda.obj (E.X i) ⨯ F ⟶ yoneda.obj (E.X i)) (yoneda.map j) :=
     pullback.lift (yoneda.map (pullback.snd j (σ i)) ≫ a i)
       (yoneda.map (pullback.fst j (σ i))) (by
         rw [Category.assoc, ← hσ, ← Functor.map_comp, ← Functor.map_comp, pullback.condition])
   have hb : IsPullback (yoneda.map (pullback.snd j (σ i))) b (a i)
-      (pullback.fst _ _ : pullback (prod.fst : yoneda.obj (E.X i) ⨯ F ⟶ yoneda.obj (E.X i))
+      (pullback.fst _ _ : Limits.pullback (prod.fst : yoneda.obj (E.X i) ⨯ F ⟶ yoneda.obj (E.X i))
         (yoneda.map j) ⟶ _) := by
     refine IsPullback.of_bot ?_ (pullback.lift_fst _ _ _).symm (IsPullback.of_hasPullback _ _)
     simp only [b, pullback.lift_snd, ← hσ]
     exact (IsPullback.of_hasPullback j (σ i)).flip.map yoneda
-  have hWsize : ((BigFppfOver.toScheme B S hS).obj W).size ≤
-      ((BigFppfOver.toScheme B S hS).obj T₀).size := by
+  have hWsize : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj W)) ≤
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T₀)) := by
     have := (hfl i).2
     exact size_le_of_isAffine_of_isOpenImmersion j (E.f i)
   exact ⟨Limits.pullback j (σ i), b,
@@ -842,3 +844,4 @@ theorem isAlgebraicSpace_of_isCovering
 end AlgebraicGeometry
 
 end
+end Stacks

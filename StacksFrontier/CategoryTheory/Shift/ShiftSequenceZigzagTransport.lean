@@ -32,11 +32,13 @@ of every triangle; no compatibility of `α` or `β` with the shift is needed.
   images of a triangle under `π₁` and `π₂`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Category Pretriangulated
+open _root_.CategoryTheory Category Pretriangulated
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂
 
@@ -107,7 +109,7 @@ shift sequence `CategoryTheory.Functor.ShiftSequence.leftComp` of `π ⋙ H`. -/
 theorem homologySequenceδ_leftComp (T : Triangle C) (n₀ n₁ : ℤ) (h : n₀ + 1 = n₁) :
     (π ⋙ H).homologySequenceδ T n₀ n₁ h =
       H.homologySequenceδ (π.mapTriangle.obj T) n₀ n₁ h := by
-  simp only [homologySequenceδ, shiftMap]
+  simp only [Functor.homologySequenceδ, Functor.shiftMap]
   change (H.shift n₀).map (π.map T.mor₃) ≫ (𝟙 _ ≫ (H.shift n₀).map ((π.commShiftIso 1).hom.app _) ≫
       𝟙 _ ≫ (H.shiftIso 1 n₀ n₁ _).hom.app _) = _
   simp only [Category.id_comp]
@@ -177,3 +179,4 @@ end CompositeZigzag
 end CategoryTheory.Functor
 
 end
+end Stacks

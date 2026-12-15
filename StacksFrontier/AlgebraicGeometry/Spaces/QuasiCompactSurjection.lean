@@ -40,17 +40,19 @@ are algebraic spaces by Tag 02X2, `AlgebraicGeometry.isAlgebraicSpace_pullback`.
 * [Stacks Project, Tag 04Z9](https://stacks.math.columbia.edu/tag/04Z9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 040W, part (1).** The image of a quasi-compact algebraic space under a
@@ -86,3 +88,4 @@ theorem IsQuasiCompact.of_isSurjective_comp {f : X ⟶ Y} {p : X ⟶ Z} {q : Y �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

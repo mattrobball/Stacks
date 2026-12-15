@@ -84,15 +84,17 @@ in Decent Spaces, Section 68.13 — the reference Stacks 0H21 gives for this ass
 * [Stacks Project, Tag 0H21](https://stacks.math.columbia.edu/tag/0H21)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Full faithfulness of the functor induced by a monomorphism of the site -/
 
@@ -118,13 +120,13 @@ theorem faithful_overMap {U V : BigFppfOver B S hS} (g : U ⟶ V) : (Over.map g)
 algebraic stacks.** The underlying functor of that 1-morphism is composition with the
 monomorphism on slices. -/
 theorem full_homFunctor_schemeStackMap {U V : BigFppfOver B S hS} (g : U ⟶ V) (hg : Mono g) :
-    (CatFiberedInGroupoids.homFunctor (schemeStackMap.{u, w} B S hS g).hom).Full :=
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (schemeStackMap.{u, w} B S hS g).hom).Full :=
   full_overMap_of_mono B S hS g hg
 
 /-- **A morphism of the big fppf category of `S` induces a faithful 1-morphism of the associated
 algebraic stacks.** -/
 theorem faithful_homFunctor_schemeStackMap {U V : BigFppfOver B S hS} (g : U ⟶ V) :
-    (CatFiberedInGroupoids.homFunctor (schemeStackMap.{u, w} B S hS g).hom).Faithful :=
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (schemeStackMap.{u, w} B S hS g).hom).Faithful :=
   faithful_overMap B S hS g
 
 /-- **Stacks 04ZW for a monomorphism of the big fppf category of `S`.** The induced 1-morphism of
@@ -160,10 +162,10 @@ theorem isResidualGerbeAt_essImage_schemeStackMap
     (q : AlgebraicStacks.points B S hS (schemeStack.{u, w} B S hS F.base))
     (hx : AlgebraicStacks.pointsMap B S hS (schemeStackMap.{u, w} B S hS g) q = x) :
     IsResidualGerbeAt B S hS (schemeStack.{u, w} B S hS X) x
-      (CatFiberedInGroupoids.homFunctor (schemeStackMap.{u, w} B S hS g).hom).essImage := by
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (schemeStackMap.{u, w} B S hS g).hom).essImage := by
   classical
   set i := schemeStackMap.{u, w} B S hS g
-  set P := (CatFiberedInGroupoids.homFunctor i.hom).essImage
+  set P := (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage
   have hequiv : Functor.IsEquivalence (AlgebraicStacks.toEssImageBased i).toFunctor :=
     isEquivalence_toEssImageBased_of_full_of_faithful B S hS i
       (full_homFunctor_schemeStackMap.{u, w} B S hS g hg)
@@ -209,7 +211,7 @@ of its underlying scheme, as an object of that site over `X`, together with the 
 its underlying scheme with the spectrum of that field. -/
 noncomputable def residueFieldSpectrum
     (X : BigFppfOver B S hS) (x : (BigFppfOver.toScheme B S hS).obj X)
-    (hx : B.Contains (Spec (((BigFppfOver.toScheme B S hS).obj X).residueField x))) :
+    (hx : B.Contains (AlgebraicGeometry.Spec (((BigFppfOver.toScheme B S hS).obj X).residueField x))) :
     FieldSpectrum B S hS where
   carrier := ((BigFppfOver.toScheme B S hS).obj X).residueField x
   base := Over.mk ((B.inclusion.preimage
@@ -221,7 +223,7 @@ noncomputable def residueFieldSpectrum
 `AlgebraicGeometry.Stack.residueFieldSpectrum`, as a morphism of the big fppf site of `S`. -/
 noncomputable def residueFieldInclusion (X : BigFppfOver B S hS)
     (x : (BigFppfOver.toScheme B S hS).obj X)
-    (hx : B.Contains (Spec (((BigFppfOver.toScheme B S hS).obj X).residueField x))) :
+    (hx : B.Contains (AlgebraicGeometry.Spec (((BigFppfOver.toScheme B S hS).obj X).residueField x))) :
     (residueFieldSpectrum B S hS X x hx).base ⟶ X :=
   Over.homMk (B.inclusion.preimage
     (((BigFppfOver.toScheme B S hS).obj X).fromSpecResidueField x) :
@@ -232,7 +234,7 @@ class of the tautological field-valued point of `Spec (κ(x))` pushed forward al
 `AlgebraicGeometry.Stack.residueFieldInclusion`. -/
 noncomputable def residueFieldPointClass (X : BigFppfOver B S hS)
     (x : (BigFppfOver.toScheme B S hS).obj X)
-    (hx : B.Contains (Spec (((BigFppfOver.toScheme B S hS).obj X).residueField x))) :
+    (hx : B.Contains (AlgebraicGeometry.Spec (((BigFppfOver.toScheme B S hS).obj X).residueField x))) :
     AlgebraicStacks.points B S hS (schemeStack.{u, w} B S hS X) :=
   AlgebraicStacks.pointsMap B S hS
     (schemeStackMap.{u, w} B S hS (residueFieldInclusion B S hS X x hx))
@@ -245,7 +247,7 @@ hence a monomorphism of schemes; the canonical inclusion of the site and the for
 the slice are both faithful, so each reflects monomorphy. -/
 theorem mono_residueFieldInclusion (X : BigFppfOver B S hS)
     (x : (BigFppfOver.toScheme B S hS).obj X)
-    (hx : B.Contains (Spec (((BigFppfOver.toScheme B S hS).obj X).residueField x))) :
+    (hx : B.Contains (AlgebraicGeometry.Spec (((BigFppfOver.toScheme B S hS).obj X).residueField x))) :
     Mono (residueFieldInclusion B S hS X x hx) := by
   have hmono : Mono (B.inclusion.map (B.inclusion.preimage
       (((BigFppfOver.toScheme B S hS).obj X).fromSpecResidueField x) :
@@ -271,12 +273,12 @@ the usual identification of the points of `(Sch/X)_fppf` with the points of `X`.
 field at a point x of a scheme X is the residual gerbe of X at x"]
 theorem isMonomorphism_and_isResidualGerbeAt_residueField
     (X : BigFppfOver B S hS) (x : (BigFppfOver.toScheme B S hS).obj X)
-    (hx : B.Contains (Spec (((BigFppfOver.toScheme B S hS).obj X).residueField x))) :
+    (hx : B.Contains (AlgebraicGeometry.Spec (((BigFppfOver.toScheme B S hS).obj X).residueField x))) :
     AlgebraicStacks.IsMonomorphism B S hS
         (schemeStackMap.{u, w} B S hS (residueFieldInclusion B S hS X x hx)) ∧
       IsResidualGerbeAt B S hS (schemeStack.{u, w} B S hS X)
         (residueFieldPointClass.{u, w} B S hS X x hx)
-        (CatFiberedInGroupoids.homFunctor
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor
           (schemeStackMap.{u, w} B S hS (residueFieldInclusion B S hS X x hx)).hom).essImage :=
   ⟨AlgebraicStacks.isMonomorphism_schemeStackMap_of_mono.{u, w} B S hS _
       (mono_residueFieldInclusion B S hS X x hx),
@@ -307,3 +309,4 @@ theorem hasSingletonPointMonomorphism_algebraicSpaceStack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

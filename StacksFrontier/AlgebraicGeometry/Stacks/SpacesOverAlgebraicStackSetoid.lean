@@ -79,22 +79,24 @@ isomorphism-class form is the one the source names, so it is the one taken as th
 * [Stacks Project, Tag 04ZQ](https://stacks.math.columbia.edu/tag/04ZQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry.Stack.SpacesOverStack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {𝒴 : AlgebraicStacks.{u, w} B S hS}
 
 /-- The functor underlying the structure 1-morphism of an object of `Spaces/𝒴` is faithful: that
 1-morphism is representable by algebraic spaces, and **Stacks 04Y5**, the implication (3) ⟹ (2),
 turns representability into faithfulness. -/
 theorem faithful_homFunctor_map (F : SpacesOverStack B S hS 𝒴) :
-    (CatFiberedInGroupoids.homFunctor F.map.hom).Faithful :=
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor F.map.hom).Faithful :=
   AlgebraicGeometry.Stack.AlgebraicStacks.faithful_homFunctor_of_isRepresentableByAlgebraicSpaces
     B S hS F.map F.representable
 
@@ -115,7 +117,7 @@ theorem hom₂_ext {F G : SpacesOverStack B S hS 𝒴} {f g : F ⟶ G} (α β : 
   have hw : α.map ▷ G.map = β.map ▷ G.map :=
     (cancel_epi f.comm).mp (α.compat.trans β.compat.symm)
   exact Hom₂.ext (Bicategory.InducedBicategory.hom₂_ext
-    (CatFiberedInGroupoids.hom₂_ext_of_whiskerRight_faithful G.map.hom
+    (CategoryTheory.CatFiberedInGroupoids.hom₂_ext_of_whiskerRight_faithful G.map.hom
       (congrArg (fun t => t.hom) hw)))
 
 /-- **The hom-categories of `Spaces/𝒴` are groupoids.** A 2-morphism of `Spaces/𝒴` whose
@@ -140,7 +142,7 @@ theorem isSetoidCategory_hom (F G : SpacesOverStack B S hS 𝒴) :
 /-- The isomorphism class of a 1-morphism of `Spaces/𝒴`, i.e. its image in the morphisms of
 `AlgebraicGeometry.Stack.SpacesOverStack.isoClassCategory`. -/
 def homClass {F G : SpacesOverStack B S hS 𝒴} (f : F ⟶ G) :
-    Quotient (isIsomorphicSetoid (F ⟶ G)) :=
+    _root_.Quotient (isIsomorphicSetoid (F ⟶ G)) :=
   Quotient.mk _ f
 
 /-- **Stacks 04ZQ.** Replacing the 1-morphisms of `Spaces/𝒴` by their isomorphism classes gives a
@@ -153,7 +155,7 @@ composites, and the three category laws hold because the unitors and the associa
 `Spaces/𝒴` become equalities of isomorphism classes. -/
 @[instance_reducible, stacks 04ZQ "the category of isomorphism classes of 1-morphisms"]
 def isoClassCategory : Category.{u + 1} (SpacesOverStack B S hS 𝒴) where
-  Hom F G := Quotient (isIsomorphicSetoid (F ⟶ G))
+  Hom F G := _root_.Quotient (isIsomorphicSetoid (F ⟶ G))
   id F := homClass (𝟙 F)
   comp := Quotient.map₂ (· ≫ ·) fun _ _ ⟨e⟩ _ _ ⟨e'⟩ =>
     ⟨whiskerRightIso e _ ≪≫ whiskerLeftIso _ e'⟩
@@ -166,7 +168,7 @@ def isoClassCategory : Category.{u + 1} (SpacesOverStack B S hS 𝒴) where
 class of 1-morphisms of `Spaces/𝒴`. -/
 theorem isoClassCategory_hom (F G : SpacesOverStack B S hS 𝒴) :
     isoClassCategory.toCategoryStruct.toQuiver.Hom F G =
-      Quotient (isIsomorphicSetoid (F ⟶ G)) :=
+      _root_.Quotient (isIsomorphicSetoid (F ⟶ G)) :=
   rfl
 
 /-- Every morphism of `AlgebraicGeometry.Stack.SpacesOverStack.isoClassCategory` is the
@@ -200,3 +202,4 @@ theorem homClass_eq_iff {F G : SpacesOverStack B S hS 𝒴} (f g : F ⟶ G) :
 end AlgebraicGeometry.Stack.SpacesOverStack
 
 end
+end Stacks

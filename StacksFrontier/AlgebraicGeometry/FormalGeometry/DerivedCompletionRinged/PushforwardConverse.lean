@@ -42,10 +42,11 @@ the restriction along a dense subsite in
 * [Stacks Project, Tag 0D6G](https://stacks.math.columbia.edu/tag/0D6G)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 open Stacks.Cohomology.Localization
 open scoped IsMulCommutative
@@ -197,3 +198,4 @@ theorem isDerivedCompleteAtSection_derivedPushforward
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

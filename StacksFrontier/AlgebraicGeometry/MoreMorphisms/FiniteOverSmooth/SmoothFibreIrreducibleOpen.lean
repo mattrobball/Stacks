@@ -38,24 +38,26 @@ record their residue field extensions.
 * [Stacks Project, Tag 05HE](https://stacks.math.columbia.edu/tag/05HE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- If `κ(h v)` is algebraically closed in `κ(v)`, then a connected open of the fibre of `h`
 through `v` containing `v` is geometrically connected over `κ(h v)`. -/
-theorem geometricallyConnected_fibre_open_of_isAlgClosedIn {V U : Scheme.{u}} (h : V ⟶ U)
+theorem geometricallyConnected_fibre_open_of_isAlgClosedIn {V U : AlgebraicGeometry.Scheme.{u}} (h : V ⟶ U)
     (v : V)
     (hclosed :
       letI : Algebra (U.residueField (h v)) (V.residueField v) :=
         ((U.residueFieldCongr rfl).inv ≫ h.residueFieldMap v).hom.toAlgebra
       IsAlgClosedIn (U.residueField (h v)) (V.residueField v))
     (T : (h.fiber (h v)).Opens) [ConnectedSpace T.toScheme] (hv : h.asFiber v ∈ T) :
-    GeometricallyConnected (T.ι ≫ h.fiberToSpecResidueField (h v)) := by
+    AlgebraicGeometry.GeometricallyConnected (T.ι ≫ h.fiberToSpecResidueField (h v)) := by
   classical
   set pT : T.toScheme := ⟨h.asFiber v, hv⟩
   set gT := T.ι ≫ h.fiberToSpecResidueField (h v) with hgT
@@ -69,19 +71,19 @@ theorem geometricallyConnected_fibre_open_of_isAlgClosedIn {V U : Scheme.{u}} (h
   set m : T.toScheme ⟶ V := T.ι ≫ h.fiberι (h v) with hm
   have hmpt : m pT = v := by
     change h.fiberι (h v) (T.ι pT) = v
-    exact Scheme.Hom.fiberι_asFiber h v
-  have : IsPreimmersion m := IsPreimmersion.comp T.ι (h.fiberι (h v))
+    exact AlgebraicGeometry.Scheme.Hom.fiberι_asFiber h v
+  have : AlgebraicGeometry.IsPreimmersion m := AlgebraicGeometry.IsPreimmersion.comp T.ι (h.fiberι (h v))
   have hmres : IsIso (m.residueFieldMap pT) := isIso_residueFieldMap_of_isPreimmersion m pT
   set eTopIso : CommRingCat.of E ≅ CommRingCat.of KT :=
     (V.residueFieldCongr hmpt).symm ≪≫ asIso (m.residueFieldMap pT) with heTopIso
   set q := gT pT
   have hqa : U.fromSpecResidueField (h v) q = h v := by
     rw [show q = default from Subsingleton.elim _ _]
-    exact Scheme.fromSpecResidueField_apply (h v) default
+    exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply (h v) default
   have : q.asIdeal.IsPrime := q.isPrime
   set φnew : CommRingCat.of k ⟶ CommRingCat.of KT :=
     CommRingCat.ofHom (algebraMap k q.asIdeal.ResidueField) ≫
-      (Scheme.Spec.residueFieldIso (.of k) q).inv ≫ gT.residueFieldMap pT with hφnew
+      (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of k) q).inv ≫ gT.residueFieldMap pT with hφnew
   have hcomm : m ≫ h = gT ≫ U.fromSpecResidueField (h v) := by
     simp only [hm, hgT, Category.assoc, h.fiber_fac (h v)]
   have hfield : φnew = φold ≫ eTopIso.hom := calc
@@ -104,30 +106,30 @@ theorem geometricallyConnected_fibre_open_of_isAlgClosedIn {V U : Scheme.{u}} (h
 /-- A smooth quasi-compact morphism whose residue field extension at a point `v` is relatively
 algebraically closed has a geometrically irreducible open neighbourhood of `v` in the fibre of
 `h` through `v`. -/
-theorem exists_geometricallyIrreducible_open_fibre_of_isAlgClosedIn {V U : Scheme.{u}}
-    (h : V ⟶ U) [Smooth h] [QuasiCompact h] (v : V)
+theorem exists_geometricallyIrreducible_open_fibre_of_isAlgClosedIn {V U : AlgebraicGeometry.Scheme.{u}}
+    (h : V ⟶ U) [AlgebraicGeometry.Smooth h] [AlgebraicGeometry.QuasiCompact h] (v : V)
     (hclosed :
       letI : Algebra (U.residueField (h v)) (V.residueField v) :=
         ((U.residueFieldCongr rfl).inv ≫ h.residueFieldMap v).hom.toAlgebra
       IsAlgClosedIn (U.residueField (h v)) (V.residueField v)) :
     ∃ T : (h.fiber (h v)).Opens, h.asFiber v ∈ T ∧
-      GeometricallyIrreducible (T.ι ≫ h.fiberToSpecResidueField (h v)) := by
-  have hfibSmooth : Smooth (h.fiberToSpecResidueField (h v)) :=
-    inferInstanceAs (Smooth (pullback.snd h (U.fromSpecResidueField (h v))))
-  have hfibLFT : LocallyOfFiniteType (h.fiberToSpecResidueField (h v)) :=
-    inferInstanceAs (LocallyOfFiniteType (pullback.snd h (U.fromSpecResidueField (h v))))
-  have hfibQC : QuasiCompact (h.fiberToSpecResidueField (h v)) :=
-    inferInstanceAs (QuasiCompact (pullback.snd h (U.fromSpecResidueField (h v))))
-  have : IsNoetherian (h.fiber (h v) : Scheme.{u}) := by
-    have : IsLocallyNoetherian (h.fiber (h v) : Scheme.{u}) :=
-      LocallyOfFiniteType.isLocallyNoetherian (h.fiberToSpecResidueField (h v))
-    have : CompactSpace (h.fiber (h v) : Scheme.{u}) :=
-      (quasiCompact_iff_compactSpace (h.fiberToSpecResidueField (h v))).mp hfibQC
+      AlgebraicGeometry.GeometricallyIrreducible (T.ι ≫ h.fiberToSpecResidueField (h v)) := by
+  have hfibSmooth : AlgebraicGeometry.Smooth (h.fiberToSpecResidueField (h v)) :=
+    inferInstanceAs (AlgebraicGeometry.Smooth (pullback.snd h (U.fromSpecResidueField (h v))))
+  have hfibLFT : AlgebraicGeometry.LocallyOfFiniteType (h.fiberToSpecResidueField (h v)) :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (pullback.snd h (U.fromSpecResidueField (h v))))
+  have hfibQC : AlgebraicGeometry.QuasiCompact (h.fiberToSpecResidueField (h v)) :=
+    inferInstanceAs (AlgebraicGeometry.QuasiCompact (pullback.snd h (U.fromSpecResidueField (h v))))
+  have : AlgebraicGeometry.IsNoetherian (h.fiber (h v) : AlgebraicGeometry.Scheme.{u}) := by
+    have : AlgebraicGeometry.IsLocallyNoetherian (h.fiber (h v) : AlgebraicGeometry.Scheme.{u}) :=
+      AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (h.fiberToSpecResidueField (h v))
+    have : CompactSpace (h.fiber (h v) : AlgebraicGeometry.Scheme.{u}) :=
+      (AlgebraicGeometry.quasiCompact_iff_compactSpace (h.fiberToSpecResidueField (h v))).mp hfibQC
     exact ⟨⟩
-  have : Finite (_root_.ConnectedComponents (h.fiber (h v) : Scheme.{u})) :=
-    NoetherianSpace.finite_connectedComponents _
+  have : Finite (_root_.ConnectedComponents (h.fiber (h v) : AlgebraicGeometry.Scheme.{u})) :=
+    TopologicalSpace.NoetherianSpace.finite_connectedComponents _
   set T : (h.fiber (h v)).Opens := ⟨connectedComponent (h.asFiber v),
-    (isClopen_connectedComponent_of_finite_connectedComponents _).2⟩
+    (TopologicalSpace.isClopen_connectedComponent_of_finite_connectedComponents _).2⟩
   have : ConnectedSpace T.toScheme :=
     isConnected_iff_connectedSpace.mp isConnected_connectedComponent
   refine ⟨T, mem_connectedComponent, ?_⟩
@@ -137,3 +139,4 @@ theorem exists_geometricallyIrreducible_open_fibre_of_isAlgClosedIn {V U : Schem
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -59,21 +59,23 @@ followed by the counit `c^*c_*Ker(i^♯) ⟶ Ker(i^♯)`.
 * [Stacks Project, Tag 09RS](https://stacks.math.columbia.edu/tag/09RS)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.preservesZeroMorphisms_modulePullback
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] preservesZeroMorphisms_modulePullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z Y U : AlgebraicSpaces B S hS}
 
 /-- The degree-one kernel ideal sheaf of a morphism, as an `𝒪`-module of the target. -/
@@ -206,7 +208,7 @@ theorem moduleChartProjection_modulePushforward_map_ι
       (moduleSetSheaf B S hS Y N.toSheafOfModules) x).val := by
   have h := ConcreteCategory.congr_hom
     ((moduleChartProjection B S hS c V j).naturality
-      ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map N.ι)) x
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map N.ι)) x
   exact h
 
 /-- The map `Ker((i ≫ c)^♯) ⟶ c_*Ker(i^♯)` is surjective when `c` is a closed immersion. -/
@@ -250,7 +252,7 @@ theorem epi_kernelIdealSheafPushforwardMap (hc : IsClosedImmersion B S hS c.hom)
       exact (mem_kernelIdealSheafZPow_one_iff B S hS i _ _).1 (Subtype.prop _)
     have hkill := kernelIdealSheaf_le_ker_of_lift B S hS i
       ((smallBaseChange B S hS c hc.rep).obj W) _ (unop k.right).obj.hom hℓfst hK
-    have hkill' : (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map ℓ).op).hom
+    have hkill' : (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map ℓ).op).hom
         (chartPullbackRingHom B S hS c W (chartBaseChangeArrow B S hS c hc.rep W) s) = 0 := hkill
     refine RingHom.mem_ker.2 (Eq.trans ?_ hkill')
     rw [chartPullbackRingHom, chartPullbackRingHom, hj₀, ← hℓsnd, Functor.map_comp, op_comp,
@@ -428,3 +430,5 @@ theorem kernelConormalSequenceShortComplex_exact (hc : IsClosedImmersion B S hS 
 end Pushforward
 
 end AlgebraicGeometry.Space
+end
+end Stacks

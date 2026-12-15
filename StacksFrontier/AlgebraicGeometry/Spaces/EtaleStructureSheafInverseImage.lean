@@ -75,15 +75,17 @@ morphism it is pullback of regular functions along the identity.
 * [Stacks Project, Tag 03G3](https://stacks.math.columbia.edu/tag/03G3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-! ### Naturality of the chart correspondence in the sheaf on the source -/
@@ -411,10 +413,10 @@ theorem isIso_fSharpInverseImage_of_isEtale :
   refine congrArg (fun t ↦ k.hom.app U t) ?_
   refine (smallEtaleRingedToposHom_chart B S hS f
     (identityChartDiagram B S hS f hf U.unop) s).trans ?_
-  change Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map (𝟙 _))) s = s
+  change AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map (𝟙 _))) s = s
   rw [(BigFppfOver.toScheme B S hS).map_id]
-  change Scheme.Γ.map (𝟙 _) s = s
-  rw [Scheme.Γ.map_id]
+  change AlgebraicGeometry.Scheme.Γ.map (𝟙 _) s = s
+  rw [AlgebraicGeometry.Scheme.Γ.map_id]
   rfl
 
 /-- **Stacks 03LV.** For an étale morphism of algebraic spaces the inverse image of the
@@ -440,3 +442,4 @@ theorem etaleStructureSheafIso_hom :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

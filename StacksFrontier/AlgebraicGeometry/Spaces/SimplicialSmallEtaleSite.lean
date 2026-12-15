@@ -34,13 +34,15 @@ restriction to degree `n` is the structure sheaf of `X_n`.
 
 @[expose] public section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The spaces-étale site of a simplicial algebraic space -/
 
@@ -111,7 +113,7 @@ end SimplicialSpacesEtaleSite
 
 namespace SimplicialSpacesEtaleSite
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 variable {B S hS} {X : SimplicialObject (AlgebraicSpaces B S hS)}
 
@@ -197,7 +199,7 @@ variable {C D : Type*} [Category* C] [Category* D]
 /-- A presheaf on `D` is a sheaf for the image of a family of arrows under a functor
 `F : C ⥤ D` as soon as its restriction along `F` is a sheaf for the family. -/
 theorem
-    _root_.CategoryTheory.Presieve.isSheafFor_ofArrows_map_of_isSheafFor_simplicialSmallEtaleSite
+    _root_.Stacks.CategoryTheory.Presieve.isSheafFor_ofArrows_map_of_isSheafFor_simplicialSmallEtaleSite
     (F : C ⥤ D) (P : Dᵒᵖ ⥤ Type*) {X : C} {ι : Type*} (Y : ι → C) (f : ∀ i, Y i ⟶ X)
     (h : Presieve.IsSheafFor (F.op ⋙ P) (Presieve.ofArrows Y f)) :
     Presieve.IsSheafFor P (Presieve.ofArrows (fun i => F.obj (Y i)) (fun i => F.map (f i))) := by
@@ -233,7 +235,7 @@ theorem isSheaf_yoneda (A : BigFppfOver B S hS) :
       ((toSpaces X).op ⋙ yoneda.obj (representedAlgebraicSpace B S hS A)) := by
   rw [Presieve.isSheaf_coverage]
   rintro U R ⟨E, hE, rfl⟩
-  exact Presieve.isSheafFor_ofArrows_map_of_isSheafFor_simplicialSmallEtaleSite
+  exact CategoryTheory.Presieve.isSheafFor_ofArrows_map_of_isSheafFor_simplicialSmallEtaleSite
     (degreeInclusion X U.degree) _ E.X E.f <| (Presieve.isSheafFor_iff_generate _).2
       (SpacesEtale.isSheaf_yoneda B S hS (X.obj (op U.degree)) A _
         (Precoverage.generate_mem_toGrothendieck
@@ -260,7 +262,7 @@ end SimplicialSpacesEtaleSite
 
 namespace SimplicialSpacesEtaleSite
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 variable {B S hS} {X Y : SimplicialObject (AlgebraicSpaces B S hS)} (h : X ⟶ Y)
 
@@ -300,7 +302,7 @@ end SimplicialSpacesEtaleSite
 
 namespace SimplicialSpacesEtaleSite
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 variable {B S hS} {X Y : SimplicialObject (AlgebraicSpaces B S hS)} (h : X ⟶ Y)
 
@@ -341,7 +343,7 @@ end SimplicialSpacesEtaleSite
 
 namespace SimplicialSpacesEtaleSite
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 variable {B S hS} {X Y : SimplicialObject (AlgebraicSpaces B S hS)} (h : X ⟶ Y)
 
@@ -383,7 +385,7 @@ end SimplicialSpacesEtaleSite
 
 namespace SimplicialSpacesEtaleSite
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 variable {B S hS} {X Y : SimplicialObject (AlgebraicSpaces B S hS)} (h : X ⟶ Y)
 
@@ -485,7 +487,7 @@ end SimplicialSpacesEtaleSite
 
 namespace SimplicialSpacesEtaleSite
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 variable {B S hS} {X Y : SimplicialObject (AlgebraicSpaces B S hS)} (h : X ⟶ Y)
 
@@ -505,3 +507,4 @@ noncomputable def structureSharp :
 end SimplicialSpacesEtaleSite
 
 end AlgebraicGeometry.Space
+end Stacks

@@ -41,23 +41,25 @@ surjective and therefore an epimorphism (`CategoryTheory.Sheaf.epi_of_isLocallyS
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
-  {Z : Scheme.{u}} (hZ : B.Contains Z) (z : B.obj hZ ⟶ B.obj hS)
+variable (B : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S)
+  {Z : AlgebraicGeometry.Scheme.{u}} (hZ : B.Contains Z) (z : B.obj hZ ⟶ B.obj hS)
 
 /-- If the first projection `U ×_S Z ⟶ U` is a first-order thickening, then so is the first
 projection `T ×_S Z ⟶ T` for every `T` mapping to `U`: it is the base change of the former along
 `T ⟶ U`. -/
 theorem isFirstOrderThickening_baseChangeFst_of_hom {T U : BigFppfOver B S hS} (g : T ⟶ U)
     (hU : Stacks.Thickenings.IsFirstOrderThickening
-      (B.inclusion.map (Sheaf.baseChangeFst z U).left)) :
+      (B.inclusion.map (CategoryTheory.Sheaf.baseChangeFst z U).left)) :
     Stacks.Thickenings.IsFirstOrderThickening
-      (B.inclusion.map (Sheaf.baseChangeFst z T).left) := by
+      (B.inclusion.map (CategoryTheory.Sheaf.baseChangeFst z T).left) := by
   have hsq : IsPullback (pullback.fst T.hom z)
       (pullback.lift (pullback.fst T.hom z ≫ g.left) (pullback.snd T.hom z)
         (by rw [Category.assoc, Over.w g, pullback.condition]))
@@ -72,19 +74,19 @@ theorem isFirstOrderThickening_baseChangeFst_of_hom {T U : BigFppfOver B S hS} (
 /-- **Infinitesimal lifting for a smooth scheme over `S`.** If `T` is affine and the first
 projection `T ×_S Z ⟶ T` is a first-order thickening, every `S`-morphism `T ×_S Z ⟶ G` to a
 smooth `S`-scheme `G` is the restriction of an `S`-morphism `T ⟶ G`. -/
-theorem exists_baseChangeFst_comp_eq_of_smooth (G : Over S) [Smooth G.hom]
-    (T : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+theorem exists_baseChangeFst_comp_eq_of_smooth (G : Over S) [AlgebraicGeometry.Smooth G.hom]
+    (T : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (hT : Stacks.Thickenings.IsFirstOrderThickening
-      (B.inclusion.map (Sheaf.baseChangeFst z T).left))
+      (B.inclusion.map (CategoryTheory.Sheaf.baseChangeFst z T).left))
     (σ : (Over.post B.inclusion).obj ((Over.map z).obj ((Over.pullback z).obj T)) ⟶ G) :
     ∃ τ : (Over.post B.inclusion).obj T ⟶ G,
-      (Over.post B.inclusion).map (Sheaf.baseChangeFst z T) ≫ τ = σ := by
+      (Over.post B.inclusion).map (CategoryTheory.Sheaf.baseChangeFst z T) ≫ τ = σ := by
   have := hT.1
-  have hTa : IsAffine (B.inclusion.obj T.left) := ‹_›
-  have : IsAffine (B.inclusion.obj (pullback T.hom z)) :=
-    isAffine_of_isAffineHom (B.inclusion.map (Sheaf.baseChangeFst z T).left)
+  have hTa : AlgebraicGeometry.IsAffine (B.inclusion.obj T.left) := ‹_›
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj (pullback T.hom z)) :=
+    AlgebraicGeometry.isAffine_of_isAffineHom (B.inclusion.map (CategoryTheory.Sheaf.baseChangeFst z T).left)
   obtain ⟨g', hg'1, hg'2⟩ := Stacks.Smooth.formallySmoothScheme_of_smooth G.hom ‹_› ‹_›
-    (B.inclusion.map (Sheaf.baseChangeFst z T).left) hT σ.left (B.inclusion.map T.hom) (by
+    (B.inclusion.map (CategoryTheory.Sheaf.baseChangeFst z T).left) hT σ.left (B.inclusion.map T.hom) (by
       refine (Over.w σ).trans ?_
       change B.inclusion.map (pullback.snd T.hom z ≫ z) = _
       rw [← pullback.condition, Functor.map_comp]
@@ -99,7 +101,7 @@ theorem ofArrows_opensObjectι_affineOpens_mem_topology (T : BigFppfOver B S hS)
       (fun W => Space.opensObjectι B S hS T W.val) ∈ BigFppfOver.topology B S hS T := by
   refine BigFppfOver.sieve_ofArrows_mem_topology_of_jointlySurjective B S hS _ _ _
     (fun W => ?_) (fun y => ?_)
-  · exact inferInstanceAs (IsOpenImmersion W.val.ι)
+  · exact inferInstanceAs (AlgebraicGeometry.IsOpenImmersion W.val.ι)
   · obtain ⟨W, hW, hyW, -⟩ := (TopologicalSpace.Opens.isBasis_iff_nbhd.mp
       ((BigFppfOver.toScheme B S hS).obj T).isBasis_affineOpens)
       (show y ∈ (⊤ : ((BigFppfOver.toScheme B S hS).obj T).Opens) from trivial)
@@ -111,13 +113,13 @@ theorem ofArrows_opensObjectι_affineOpens_mem_topology (T : BigFppfOver B S hS)
 section of the sheaf of points of a smooth commutative group scheme over `T ×_S Z` is the
 restriction of a section over `T`. -/
 theorem exists_toBaseChangePushforward_pointsSheaf_eq (G : Over S) [GrpObj G]
-    [IsCommMonObj G] [Smooth G.hom] (hG : B.Contains G.left) {T : BigFppfOver B S hS}
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    [IsCommMonObj G] [AlgebraicGeometry.Smooth G.hom] (hG : B.Contains G.left) {T : BigFppfOver B S hS}
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (hTz : Stacks.Thickenings.IsFirstOrderThickening
-      (B.inclusion.map (Sheaf.baseChangeFst z T).left))
-    (s : ((pointsSheaf B S hS G hG).baseChangePushforward z).obj.obj (op T)) :
+      (B.inclusion.map (CategoryTheory.Sheaf.baseChangeFst z T).left))
+    (s : ((CategoryTheory.Sheaf.baseChangePushforward (F := (pointsSheaf B S hS G hG)) z)).obj.obj (op T)) :
     ∃ r : (pointsSheaf B S hS G hG).obj.obj (op T),
-      ((pointsSheaf B S hS G hG).toBaseChangePushforward z).hom.app (op T) r = s := by
+      ((CategoryTheory.Sheaf.toBaseChangePushforward (F := (pointsSheaf B S hS G hG)) z)).hom.app (op T) r = s := by
   obtain ⟨τ, hτ⟩ := exists_baseChangeFst_comp_eq_of_smooth B hS hZ z G T hTz
     (Additive.toMul s)
   exact ⟨Additive.ofMul τ, congrArg Additive.ofMul hτ⟩
@@ -126,23 +128,23 @@ theorem exists_toBaseChangePushforward_pointsSheaf_eq (G : Over S) [GrpObj G]
 `T ×_S Z` of the sheaf of points of a smooth commutative group scheme, for `T` mapping to `U`,
 lifts to a section over `T` locally on `T` in the big fppf topology. -/
 theorem exists_mem_topology_toBaseChangePushforward_pointsSheaf_eq (G : Over S) [GrpObj G]
-    [IsCommMonObj G] [Smooth G.hom] (hG : B.Contains G.left) (U : BigFppfOver B S hS)
+    [IsCommMonObj G] [AlgebraicGeometry.Smooth G.hom] (hG : B.Contains G.left) (U : BigFppfOver B S hS)
     (hU : Stacks.Thickenings.IsFirstOrderThickening
-      (B.inclusion.map (Sheaf.baseChangeFst z U).left))
+      (B.inclusion.map (CategoryTheory.Sheaf.baseChangeFst z U).left))
     ⦃T : BigFppfOver B S hS⦄ (g : T ⟶ U)
-    (s : ((pointsSheaf B S hS G hG).baseChangePushforward z).obj.obj (op T)) :
+    (s : ((CategoryTheory.Sheaf.baseChangePushforward (F := (pointsSheaf B S hS G hG)) z)).obj.obj (op T)) :
     ∃ R ∈ BigFppfOver.topology B S hS T, ∀ ⦃Y : BigFppfOver B S hS⦄ (h : Y ⟶ T), R h →
       ∃ r : (pointsSheaf B S hS G hG).obj.obj (op Y),
-        ((pointsSheaf B S hS G hG).toBaseChangePushforward z).hom.app (op Y) r =
-          ((pointsSheaf B S hS G hG).baseChangePushforward z).obj.map h.op s := by
-  refine ⟨Presheaf.imageSieve ((pointsSheaf B S hS G hG).toBaseChangePushforward z).hom s,
+        ((CategoryTheory.Sheaf.toBaseChangePushforward (F := (pointsSheaf B S hS G hG)) z)).hom.app (op Y) r =
+          ((CategoryTheory.Sheaf.baseChangePushforward (F := (pointsSheaf B S hS G hG)) z)).obj.map h.op s := by
+  refine ⟨Presheaf.imageSieve ((CategoryTheory.Sheaf.toBaseChangePushforward (F := (pointsSheaf B S hS G hG)) z)).hom s,
     ?_, fun Y h hh => hh⟩
   refine GrothendieckTopology.superset_covering _ ?_
     (ofArrows_opensObjectι_affineOpens_mem_topology B hS T)
   rintro Y h ⟨Y', k, l, ⟨i⟩, rfl⟩
   exact Sieve.downward_closed _
     (exists_toBaseChangePushforward_pointsSheaf_eq B hS hZ z G hG
-      (T := Space.opensObject B S hS T i.val) (i.property : IsAffineOpen i.val)
+      (T := Space.opensObject B S hS T i.val) (i.property : AlgebraicGeometry.IsAffineOpen i.val)
       (isFirstOrderThickening_baseChangeFst_of_hom B hS hZ z
         (Space.opensObjectι B S hS T i.val ≫ g) hU) _) k
 
@@ -150,13 +152,13 @@ theorem exists_mem_topology_toBaseChangePushforward_pointsSheaf_eq (G : Over S) 
 the sheaf of points of a smooth commutative group scheme `G` over `S` is an epimorphism of
 abelian sheaves on the slice of the big fppf site over `U`. -/
 theorem epi_overPullback_toBaseChangePushforward_pointsSheaf (G : Over S) [GrpObj G]
-    [IsCommMonObj G] [Smooth G.hom] (hG : B.Contains G.left) (U : BigFppfOver B S hS)
+    [IsCommMonObj G] [AlgebraicGeometry.Smooth G.hom] (hG : B.Contains G.left) (U : BigFppfOver B S hS)
     (hU : Stacks.Thickenings.IsFirstOrderThickening
-      (B.inclusion.map (Sheaf.baseChangeFst z U).left)) :
+      (B.inclusion.map (CategoryTheory.Sheaf.baseChangeFst z U).left)) :
     Epi (((BigFppfOver.topology B S hS).overPullback AddCommGrpCat.{u} U).map
-      ((pointsSheaf B S hS G hG).toBaseChangePushforward z)) := by
+      ((CategoryTheory.Sheaf.toBaseChangePushforward (F := (pointsSheaf B S hS G hG)) z))) := by
   have : Sheaf.IsLocallySurjective (((BigFppfOver.topology B S hS).overPullback
-      AddCommGrpCat.{u} U).map ((pointsSheaf B S hS G hG).toBaseChangePushforward z)) := by
+      AddCommGrpCat.{u} U).map ((CategoryTheory.Sheaf.toBaseChangePushforward (F := (pointsSheaf B S hS G hG)) z))) := by
     constructor
     intro V s
     obtain ⟨R, hR, hRs⟩ := exists_mem_topology_toBaseChangePushforward_pointsSheaf_eq
@@ -169,3 +171,4 @@ theorem epi_overPullback_toBaseChangePushforward_pointsSheaf (G : Over S) [GrpOb
 
 end AlgebraicGeometry
 
+end Stacks

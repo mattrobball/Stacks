@@ -168,9 +168,10 @@ is `congrArg ULift.down` of `HomologicalComplex.Hom.comm`, with no rewriting at 
 * [Stacks Project, Tag 0GM7](https://stacks.math.columbia.edu/tag/0GM7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite CochainComplex.HomComplex
 
 namespace AlgebraicGeometry.RingedSite
 
@@ -464,3 +465,4 @@ end Source
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

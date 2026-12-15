@@ -78,9 +78,10 @@ alternating sum of lengths being formed in `ℚ`; the comparison is therefore st
 * [Stacks Project, Tag 0AZT](https://stacks.math.columbia.edu/tag/0AZT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -224,8 +225,8 @@ theorem torSubvarietyProductOfBound_apply_eq_localIntersectionMultiplicity
     (hz : Stacks.Chow.relativeDimension C.dimensionFunction f z = k)
     (hzx : z ∈ closure ({x} : Set X)) (hzy : z ∈ closure ({y} : Set X)) :
     ((torSubvarietyProductOfBound C f hX k h z : ℤ) : ℚ) =
-      (localIdealAt x z).localIntersectionMultiplicity
-        (X.presheaf.stalk z ⧸ localIdealAt y z) := by
+      (Ideal.localIntersectionMultiplicity (localIdealAt x z)
+        (X.presheaf.stalk z ⧸ localIdealAt y z)) := by
   have hreg : ∀ w : X, IsRegularLocalRing (X.presheaf.stalk w) :=
     fun w => AlgebraicGeometry.IsRegular.isRegularLocalRing_stalk hX w
   have htail : ∀ i : ℕ, i ∉ Finset.range (d + 2) →
@@ -423,3 +424,4 @@ theorem torFormulaCycleIntersectionProduct_apply_eq_mul (C : Stacks.Chow.ChowSit
 end AlgebraicGeometry.TorFormula
 
 end
+end Stacks

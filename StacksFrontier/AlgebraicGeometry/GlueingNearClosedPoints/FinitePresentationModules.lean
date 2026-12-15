@@ -51,14 +51,16 @@ presentation.
 * [Stacks Project, Tag 05B0](https://stacks.math.columbia.edu/tag/05B0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat
 
 universe w z t v u
 
 namespace AlgebraicGeometry.GlueingNearPoint
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Descent data for a two-member family with monomorphic structure morphisms -/
 
@@ -297,24 +299,24 @@ open BinaryDescent
 /-! ### Modules of finite presentation and their restrictions -/
 
 /-- The category of modules of finite presentation on a scheme. -/
-abbrev FinitePresentationModules (X : Scheme.{u}) :=
+abbrev FinitePresentationModules (X : AlgebraicGeometry.Scheme.{u}) :=
   (SheafOfModules.isFinitePresentation X.ringCatSheaf).FullSubcategory
 
 /-- Restriction of a module of finite presentation along a morphism of schemes, taking values in
 all modules on the source. -/
-noncomputable abbrev finitePresentationModuleRestriction {X Y : Scheme.{u}} (f : X ⟶ Y) :
+noncomputable abbrev finitePresentationModuleRestriction {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
     FinitePresentationModules Y ⥤ X.Modules :=
-  (SheafOfModules.isFinitePresentation Y.ringCatSheaf).ι ⋙ Scheme.Modules.pullback f
+  (SheafOfModules.isFinitePresentation Y.ringCatSheaf).ι ⋙ AlgebraicGeometry.Scheme.Modules.pullback f
 
 /-- Restriction of a module of finite presentation along a morphism of schemes. -/
-noncomputable def finitePresentationModulePullback {X Y : Scheme.{u}} (f : X ⟶ Y) :
+noncomputable def finitePresentationModulePullback {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
     FinitePresentationModules Y ⥤ FinitePresentationModules X :=
   (SheafOfModules.isFinitePresentation X.ringCatSheaf).lift
     (finitePresentationModuleRestriction f)
     fun M ↦ Stacks.Modules.isFinitePresentation_pullback f M.obj M.property
 
 /-- A module of finite presentation is quasi-coherent, functorially. -/
-noncomputable def finitePresentationToQuasicoherent (X : Scheme.{u}) :
+noncomputable def finitePresentationToQuasicoherent (X : AlgebraicGeometry.Scheme.{u}) :
     FinitePresentationModules X ⥤
       (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory :=
   (SheafOfModules.isQuasicoherent X.ringCatSheaf).lift
@@ -323,37 +325,37 @@ noncomputable def finitePresentationToQuasicoherent (X : Scheme.{u}) :
 
 /-- The canonical identification of the two restrictions to `V = f⁻¹(U)` of a module on `S`:
 restrict to `U` and then to `V`, or restrict along `f` and then to `V`. -/
-noncomputable def moduleOverlapNatIso {S T : Scheme.{u}} (f : T ⟶ S) (U : S.Opens) :
-    Scheme.Modules.pullback U.ι ⋙ Scheme.Modules.pullback (f ∣_ U) ≅
-      Scheme.Modules.pullback f ⋙ Scheme.Modules.pullback (f ⁻¹ᵁ U).ι :=
-  Scheme.Modules.pullbackComp (f ∣_ U) U.ι ≪≫
-    Scheme.Modules.pullbackCongr (morphismRestrict_ι f U) ≪≫
-      (Scheme.Modules.pullbackComp (f ⁻¹ᵁ U).ι f).symm
+noncomputable def moduleOverlapNatIso {S T : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ S) (U : S.Opens) :
+    AlgebraicGeometry.Scheme.Modules.pullback U.ι ⋙ AlgebraicGeometry.Scheme.Modules.pullback (f ∣_ U) ≅
+      AlgebraicGeometry.Scheme.Modules.pullback f ⋙ AlgebraicGeometry.Scheme.Modules.pullback (f ⁻¹ᵁ U).ι :=
+  AlgebraicGeometry.Scheme.Modules.pullbackComp (f ∣_ U) U.ι ≪≫
+    AlgebraicGeometry.Scheme.Modules.pullbackCongr (AlgebraicGeometry.morphismRestrict_ι f U) ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp (f ⁻¹ᵁ U).ι f).symm
 
 /-- The canonical identification of the two restrictions to `V = f⁻¹(U)` of a module on `S`. -/
-noncomputable def moduleOverlapIso {S T : Scheme.{u}} (f : T ⟶ S) (U : S.Opens)
+noncomputable def moduleOverlapIso {S T : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ S) (U : S.Opens)
     (M : S.Modules) :
-    (Scheme.Modules.pullback (f ∣_ U)).obj ((Scheme.Modules.pullback U.ι).obj M) ≅
-      (Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj ((Scheme.Modules.pullback f).obj M) :=
+    (AlgebraicGeometry.Scheme.Modules.pullback (f ∣_ U)).obj ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj M) ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj ((AlgebraicGeometry.Scheme.Modules.pullback f).obj M) :=
   (moduleOverlapNatIso f U).app M
 
 /-- Glueing data for modules near a point: a module of finite presentation on `U`, one on
 `Spec 𝒪_{S, s}`, and an isomorphism `α` of their restrictions to the punctured local scheme. -/
-noncomputable abbrev moduleGlueingDataNearPoint (S : Scheme.{u}) (U : S.Opens) (s : S) :=
+noncomputable abbrev moduleGlueingDataNearPoint (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :=
   IsoComma (finitePresentationModuleRestriction (S.fromSpecStalk s ∣_ U))
     (finitePresentationModuleRestriction ((S.fromSpecStalk s) ⁻¹ᵁ U).ι)
 
 /-- The projection of a module glueing datum to its component on the open `U`. -/
-noncomputable def moduleOpenComponent (S : Scheme.{u}) (U : S.Opens) (s : S) :
+noncomputable def moduleOpenComponent (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :
     moduleGlueingDataNearPoint S U s ⥤ FinitePresentationModules U.toScheme :=
   (show ObjectProperty (Comma (finitePresentationModuleRestriction (S.fromSpecStalk s ∣_ U))
       (finitePresentationModuleRestriction ((S.fromSpecStalk s) ⁻¹ᵁ U).ι)) from
     fun X ↦ IsIso X.hom).ι ⋙ Comma.fst _ _
 
 /-- The projection of a module glueing datum to its component on `Spec 𝒪_{S, s}`. -/
-noncomputable def moduleLocalComponent (S : Scheme.{u}) (U : S.Opens) (s : S) :
+noncomputable def moduleLocalComponent (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :
     moduleGlueingDataNearPoint S U s ⥤
-      FinitePresentationModules (Spec (S.presheaf.stalk s)) :=
+      FinitePresentationModules (AlgebraicGeometry.Spec (S.presheaf.stalk s)) :=
   (show ObjectProperty (Comma (finitePresentationModuleRestriction (S.fromSpecStalk s ∣_ U))
       (finitePresentationModuleRestriction ((S.fromSpecStalk s) ⁻¹ᵁ U).ι)) from
     fun X ↦ IsIso X.hom).ι ⋙ Comma.snd _ _
@@ -362,7 +364,7 @@ noncomputable def moduleLocalComponent (S : Scheme.{u}) (U : S.Opens) (s : S) :
 restriction to `U`, its restriction to `Spec 𝒪_{S, s}`, and the canonical identification of the
 two restrictions to the punctured local scheme. -/
 @[stacks 0F21 "the canonical functor"]
-noncomputable def moduleRestrictionFunctorAtPoint (S : Scheme.{u}) (U : S.Opens) (s : S) :
+noncomputable def moduleRestrictionFunctorAtPoint (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :
     FinitePresentationModules S ⥤ moduleGlueingDataNearPoint S U s :=
   (show ObjectProperty (Comma (finitePresentationModuleRestriction (S.fromSpecStalk s ∣_ U))
       (finitePresentationModuleRestriction ((S.fromSpecStalk s) ⁻¹ᵁ U).ι)) from
@@ -378,7 +380,7 @@ noncomputable def moduleRestrictionFunctorAtPoint (S : Scheme.{u}) (U : S.Opens)
     fun M ↦ ((moduleOverlapNatIso (S.fromSpecStalk s) U).app M.obj).isIso_hom
 
 /-- The component of the canonical functor on the open `U` is restriction to `U`. -/
-theorem moduleOpenComponent_comp_moduleRestrictionFunctorAtPoint (S : Scheme.{u})
+theorem moduleOpenComponent_comp_moduleRestrictionFunctorAtPoint (S : AlgebraicGeometry.Scheme.{u})
     (U : S.Opens) (s : S) :
     moduleRestrictionFunctorAtPoint S U s ⋙ moduleOpenComponent S U s =
       finitePresentationModulePullback U.ι :=
@@ -386,7 +388,7 @@ theorem moduleOpenComponent_comp_moduleRestrictionFunctorAtPoint (S : Scheme.{u}
 
 /-- The component of the canonical functor on `Spec 𝒪_{S, s}` is restriction along
 `Spec 𝒪_{S, s} ⟶ S`. -/
-theorem moduleLocalComponent_comp_moduleRestrictionFunctorAtPoint (S : Scheme.{u})
+theorem moduleLocalComponent_comp_moduleRestrictionFunctorAtPoint (S : AlgebraicGeometry.Scheme.{u})
     (U : S.Opens) (s : S) :
     moduleRestrictionFunctorAtPoint S U s ⋙ moduleLocalComponent S U s =
       finitePresentationModulePullback (S.fromSpecStalk s) :=
@@ -394,7 +396,7 @@ theorem moduleLocalComponent_comp_moduleRestrictionFunctorAtPoint (S : Scheme.{u
 
 /-- The comparison morphism of the glueing datum produced by the canonical functor is the
 canonical identification of the two restrictions. -/
-theorem moduleRestrictionFunctorAtPoint_obj_hom (S : Scheme.{u}) (U : S.Opens) (s : S)
+theorem moduleRestrictionFunctorAtPoint_obj_hom (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S)
     (M : FinitePresentationModules S) :
     ((moduleRestrictionFunctorAtPoint S U s).obj M).obj.hom =
       (moduleOverlapIso (S.fromSpecStalk s) U M.obj).hom :=
@@ -404,65 +406,65 @@ theorem moduleRestrictionFunctorAtPoint_obj_hom (S : Scheme.{u}) (U : S.Opens) (
 
 /-- Composing the canonical identification with the comparison for the second member of the
 family gives the comparison for the first member. -/
-theorem moduleOverlapIso_hom_comp {S T : Scheme.{u}} (f : T ⟶ S) (U : S.Opens)
+theorem moduleOverlapIso_hom_comp {S T : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ S) (U : S.Opens)
     (M : S.Modules) :
     (moduleOverlapIso f U M).hom ≫
-        ((Scheme.Modules.pullbackComp (f ⁻¹ᵁ U).ι f).app M ≪≫
-          (Scheme.Modules.pullbackCongr (morphismRestrict_ι f U).symm).app M).hom =
+        ((AlgebraicGeometry.Scheme.Modules.pullbackComp (f ⁻¹ᵁ U).ι f).app M ≪≫
+          (AlgebraicGeometry.Scheme.Modules.pullbackCongr (AlgebraicGeometry.morphismRestrict_ι f U).symm).app M).hom =
       Stacks.Descent.pullbackCompHom (f ∣_ U) U.ι ((f ∣_ U) ≫ U.ι) rfl M := by
-  have hsymm : Scheme.Modules.pullbackCongr (morphismRestrict_ι f U).symm =
-      (Scheme.Modules.pullbackCongr (morphismRestrict_ι f U)).symm := rfl
-  have hrfl : Scheme.Modules.pullbackCongr (rfl : (f ∣_ U) ≫ U.ι = (f ∣_ U) ≫ U.ι) =
-      Iso.refl (Scheme.Modules.pullback ((f ∣_ U) ≫ U.ι)) := rfl
+  have hsymm : AlgebraicGeometry.Scheme.Modules.pullbackCongr (AlgebraicGeometry.morphismRestrict_ι f U).symm =
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr (AlgebraicGeometry.morphismRestrict_ι f U)).symm := rfl
+  have hrfl : AlgebraicGeometry.Scheme.Modules.pullbackCongr (rfl : (f ∣_ U) ≫ U.ι = (f ∣_ U) ≫ U.ι) =
+      Iso.refl (AlgebraicGeometry.Scheme.Modules.pullback ((f ∣_ U) ≫ U.ι)) := rfl
   rw [Stacks.Descent.pullbackCompHom_eq_hom, hsymm, hrfl]
   simp [moduleOverlapIso, moduleOverlapNatIso]
 
 /-- The comparison morphism of the canonical descent datum of `M`, over the pullback of the two
 members of the family, is the canonical identification of the two restrictions. -/
-theorem ofObj_hom_eq_moduleOverlapIso {S T : Scheme.{u}} (f : T ⟶ S) (U : S.Opens)
+theorem ofObj_hom_eq_moduleOverlapIso {S T : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ S) (U : S.Opens)
     (M : S.Modules) :
     (Pseudofunctor.DescentData.ofObj (F := modulePullbackPseudofunctor)
         (f := arrows U.ι f) M).hom (i₁ := false) (i₂ := true)
-        ((f ∣_ U) ≫ U.ι) (f ∣_ U) (f ⁻¹ᵁ U).ι rfl (morphismRestrict_ι f U).symm =
+        ((f ∣_ U) ≫ U.ι) (f ∣_ U) (f ⁻¹ᵁ U).ι rfl (AlgebraicGeometry.morphismRestrict_ι f U).symm =
       (moduleOverlapIso f U M).hom := by
   have key := Stacks.Descent.ofObj_hom_comp_pullbackCompHom (f := arrows U.ι f) M
     ((f ∣_ U) ≫ U.ι) (i₁ := false) (i₂ := true) (f ∣_ U) (f ⁻¹ᵁ U).ι rfl
-    (morphismRestrict_ι f U).symm
-  exact (cancel_mono (((Scheme.Modules.pullbackComp (f ⁻¹ᵁ U).ι f).app M ≪≫
-    (Scheme.Modules.pullbackCongr (morphismRestrict_ι f U).symm).app M).hom)).mp
+    (AlgebraicGeometry.morphismRestrict_ι f U).symm
+  exact (cancel_mono (((AlgebraicGeometry.Scheme.Modules.pullbackComp (f ⁻¹ᵁ U).ι f).app M ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr (AlgebraicGeometry.morphismRestrict_ι f U).symm).app M).hom)).mp
       (key.trans (moduleOverlapIso_hom_comp f U M).symm)
 
 /-- The comparison morphism of the canonical quasi-coherent descent datum of `M`, over the
 pullback of the two members of the family. -/
-theorem canonicalDescentFunctor_obj_hom_overlap {S T : Scheme.{u}} (f : T ⟶ S) (U : S.Opens)
+theorem canonicalDescentFunctor_obj_hom_overlap {S T : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ S) (U : S.Opens)
     (M : (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory) :
     ((canonicalDescentFunctor (arrows U.ι f)).obj M).obj.hom (i₁ := false) (i₂ := true)
-        ((f ∣_ U) ≫ U.ι) (f ∣_ U) (f ⁻¹ᵁ U).ι rfl (morphismRestrict_ι f U).symm =
+        ((f ∣_ U) ≫ U.ι) (f ∣_ U) (f ⁻¹ᵁ U).ι rfl (AlgebraicGeometry.morphismRestrict_ι f U).symm =
       (moduleOverlapIso f U M.obj).hom :=
   ofObj_hom_eq_moduleOverlapIso f U M.obj
 
 /-! ### The two-member flat covering of `S` -/
 
-variable {S : Scheme.{u}} {s : S}
+variable {S : AlgebraicGeometry.Scheme.{u}} {s : S}
 
 /-- `U = S \ {s}` together with `Spec 𝒪_{S, s} ⟶ S` is a quasi-compact flat covering of `S`. -/
 noncomputable def puncturedCover (hs : IsClosed ({s} : Set S))
-    [QuasiCompact (puncturedOpen hs).ι] : S.Cover.{0} Scheme.fpqcPrecoverage := by
-  have : Flat (S.fromSpecStalk s) := flat_fromSpecStalk S s
-  let cover : S.Cover.{0} (Scheme.precoverage @Flat) :=
-    Scheme.Cover.mkOfCovers Bool (pieces (puncturedOpen hs).toScheme
-        (Spec (S.presheaf.stalk s))) (arrows (puncturedOpen hs).ι (S.fromSpecStalk s))
+    [AlgebraicGeometry.QuasiCompact (puncturedOpen hs).ι] : S.Cover.{0} AlgebraicGeometry.Scheme.fpqcPrecoverage := by
+  have : AlgebraicGeometry.Flat (S.fromSpecStalk s) := flat_fromSpecStalk S s
+  let cover : S.Cover.{0} (AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Flat) :=
+    AlgebraicGeometry.Scheme.Cover.mkOfCovers Bool (pieces (puncturedOpen hs).toScheme
+        (AlgebraicGeometry.Spec (S.presheaf.stalk s))) (arrows (puncturedOpen hs).ι (S.fromSpecStalk s))
       (fun x => by
         obtain rfl | hxs := eq_or_ne x s
-        · exact ⟨true, IsLocalRing.closedPoint _, Scheme.fromSpecStalk_closedPoint⟩
+        · exact ⟨true, IsLocalRing.closedPoint _, AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint⟩
         · exact ⟨false, ⟨x, hxs⟩, rfl⟩)
       (fun index => by cases index <;> infer_instance)
-  have : QuasiCompactCover cover.toPreZeroHypercover := by
+  have : AlgebraicGeometry.QuasiCompactCover cover.toPreZeroHypercover := by
     refine ⟨fun {W} hW => ?_⟩
     classical
-    let localOpen : (Spec (S.presheaf.stalk s)).Opens := if s ∈ W then ⊤ else ⊥
+    let localOpen : (AlgebraicGeometry.Spec (S.presheaf.stalk s)).Opens := if s ∈ W then ⊤ else ⊥
     let opens : ∀ index,
-        (pieces (puncturedOpen hs).toScheme (Spec (S.presheaf.stalk s)) index).Opens
+        (pieces (puncturedOpen hs).toScheme (AlgebraicGeometry.Spec (S.presheaf.stalk s)) index).Opens
       | false => (puncturedOpen hs).ι ⁻¹ᵁ W
       | true => localOpen
     apply IsCompactOpenCovered.of_finite (fun index : Bool => index) opens
@@ -482,11 +484,11 @@ noncomputable def puncturedCover (hs : IsClosed ({s} : Set S))
             by_contra hsW
             simp [opens, localOpen, hsW] at hy
           have hmem : S.fromSpecStalk s y ∈ Set.range (S.fromSpecStalk s) := ⟨y, rfl⟩
-          rw [Scheme.range_fromSpecStalk] at hmem
+          rw [AlgebraicGeometry.Scheme.range_fromSpecStalk] at hmem
           exact hmem.mem_open W.is_open' hsW
       · intro hx
         obtain rfl | hxs := eq_or_ne x s
-        · refine ⟨true, IsLocalRing.closedPoint _, ?_, Scheme.fromSpecStalk_closedPoint⟩
+        · refine ⟨true, IsLocalRing.closedPoint _, ?_, AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint⟩
           simp only [opens, localOpen, ite_eq_left (show x ∈ W from hx)]
           trivial
         · exact ⟨false, ⟨x, hxs⟩, hx, rfl⟩
@@ -499,7 +501,7 @@ noncomputable def glueingDescentDatum (hs : IsClosed ({s} : Set S))
     (D : moduleGlueingDataNearPoint S (puncturedOpen hs) s) :
     QuasicoherentDescentData (arrows (puncturedOpen hs).ι (S.fromSpecStalk s)) :=
   ⟨datum (F := modulePullbackPseudofunctor)
-      (isPullback_morphismRestrict (S.fromSpecStalk s) (puncturedOpen hs))
+      (AlgebraicGeometry.isPullback_morphismRestrict (S.fromSpecStalk s) (puncturedOpen hs))
       (@asIso _ _ _ _ D.obj.hom D.property),
     fun index => by
       cases index
@@ -516,44 +518,44 @@ theorem glueingDescentDatum_overlap (hs : IsClosed ({s} : Set S))
         ((S.fromSpecStalk s ∣_ puncturedOpen hs) ≫ (puncturedOpen hs).ι)
         (S.fromSpecStalk s ∣_ puncturedOpen hs)
         (S.fromSpecStalk s ⁻¹ᵁ puncturedOpen hs).ι rfl
-        (morphismRestrict_ι (S.fromSpecStalk s) (puncturedOpen hs)).symm = D.obj.hom :=
+        (AlgebraicGeometry.morphismRestrict_ι (S.fromSpecStalk s) (puncturedOpen hs)).symm = D.obj.hom :=
   datum_overlap (F := modulePullbackPseudofunctor)
-    (isPullback_morphismRestrict (S.fromSpecStalk s) (puncturedOpen hs))
+    (AlgebraicGeometry.isPullback_morphismRestrict (S.fromSpecStalk s) (puncturedOpen hs))
     (@asIso _ _ _ _ D.obj.hom D.property)
 
 /-- An isomorphism from the canonical descent datum of a quasi-coherent module to an arbitrary
 quasi-coherent descent datum gives the compatibility square over the pullback.  The comparison
 of the target datum is taken as a separate argument `α`. -/
-theorem descentData_comparison_square {T : Scheme.{u}} (f : T ⟶ S) (U : S.Opens)
+theorem descentData_comparison_square {T : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ S) (U : S.Opens)
     (M : (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory)
     (E : QuasicoherentDescentData (arrows U.ι f))
-    (α : (Scheme.Modules.pullback (f ∣_ U)).obj (E.obj.obj false) ⟶
-      (Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj (E.obj.obj true))
+    (α : (AlgebraicGeometry.Scheme.Modules.pullback (f ∣_ U)).obj (E.obj.obj false) ⟶
+      (AlgebraicGeometry.Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj (E.obj.obj true))
     (hα : E.obj.hom (i₁ := false) (i₂ := true) ((f ∣_ U) ≫ U.ι) (f ∣_ U) (f ⁻¹ᵁ U).ι rfl
-      (morphismRestrict_ι f U).symm = α)
+      (AlgebraicGeometry.morphismRestrict_ι f U).symm = α)
     (cmp : (canonicalDescentFunctor (arrows U.ι f)).obj M ≅ E) :
-    (Scheme.Modules.pullback (f ∣_ U)).map (cmp.hom.hom.hom false) ≫ α =
+    (AlgebraicGeometry.Scheme.Modules.pullback (f ∣_ U)).map (cmp.hom.hom.hom false) ≫ α =
       (moduleOverlapIso f U M.obj).hom ≫
-        (Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).map (cmp.hom.hom.hom true) := by
+        (AlgebraicGeometry.Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).map (cmp.hom.hom.hom true) := by
   have hcomm := cmp.hom.hom.comm (i₁ := false) (i₂ := true) ((f ∣_ U) ≫ U.ι) (f ∣_ U)
-    (f ⁻¹ᵁ U).ι rfl (morphismRestrict_ι f U).symm
+    (f ⁻¹ᵁ U).ι rfl (AlgebraicGeometry.morphismRestrict_ι f U).symm
   rwa [hα, canonicalDescentFunctor_obj_hom_overlap] at hcomm
 
 /-- A pair of morphisms of modules compatible with the canonical identifications on the overlap
 is a morphism of the canonical descent data. -/
-noncomputable def canonicalDescentHomOfGluing {T : Scheme.{u}}
+noncomputable def canonicalDescentHomOfGluing {T : AlgebraicGeometry.Scheme.{u}}
     (f : T ⟶ S) [Mono f] (U : S.Opens)
     (M N : (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory)
-    (left : (Scheme.Modules.pullback U.ι).obj M.obj ⟶
-      (Scheme.Modules.pullback U.ι).obj N.obj)
-    (right : (Scheme.Modules.pullback f).obj M.obj ⟶
-      (Scheme.Modules.pullback f).obj N.obj)
-    (comm : (Scheme.Modules.pullback (f ∣_ U)).map left ≫ (moduleOverlapIso f U N.obj).hom =
+    (left : (AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj M.obj ⟶
+      (AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj N.obj)
+    (right : (AlgebraicGeometry.Scheme.Modules.pullback f).obj M.obj ⟶
+      (AlgebraicGeometry.Scheme.Modules.pullback f).obj N.obj)
+    (comm : (AlgebraicGeometry.Scheme.Modules.pullback (f ∣_ U)).map left ≫ (moduleOverlapIso f U N.obj).hom =
       (moduleOverlapIso f U M.obj).hom ≫
-        (Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).map right) :
+        (AlgebraicGeometry.Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).map right) :
     (canonicalDescentFunctor (arrows U.ι f)).obj M ⟶
       (canonicalDescentFunctor (arrows U.ι f)).obj N := by
-  refine ⟨homMk (isPullback_morphismRestrict f U) _ _ left right ?_⟩
+  refine ⟨homMk (AlgebraicGeometry.isPullback_morphismRestrict f U) _ _ left right ?_⟩
   rwa [canonicalDescentFunctor_obj_hom_overlap f U N,
     canonicalDescentFunctor_obj_hom_overlap f U M]
 
@@ -573,7 +575,7 @@ noncomputable def glueingDescentLift (hs : IsClosed ({s} : Set S))
 
 /-- The canonical descent functor for the two-member covering is fully faithful. -/
 noncomputable def puncturedDescentFullyFaithful (hs : IsClosed ({s} : Set S))
-    [QuasiCompact (puncturedOpen hs).ι] :
+    [AlgebraicGeometry.QuasiCompact (puncturedOpen hs).ι] :
     (canonicalDescentFunctor
       (arrows (puncturedOpen hs).ι (S.fromSpecStalk s))).FullyFaithful :=
   (QuasicoherentDescentData.nonempty_fullyFaithful_canonicalDescentFunctor_of_mem_fpqcPrecoverage
@@ -581,7 +583,7 @@ noncomputable def puncturedDescentFullyFaithful (hs : IsClosed ({s} : Set S))
 
 /-- The canonical functor is fully faithful. -/
 noncomputable def moduleRestrictionFunctorAtPoint_fullyFaithful
-    (hs : IsClosed ({s} : Set S)) [QuasiCompact (puncturedOpen hs).ι] :
+    (hs : IsClosed ({s} : Set S)) [AlgebraicGeometry.QuasiCompact (puncturedOpen hs).ι] :
     (moduleRestrictionFunctorAtPoint S (puncturedOpen hs) s).FullyFaithful := by
   let fullyFaithful := puncturedDescentFullyFaithful hs
   refine
@@ -611,7 +613,7 @@ noncomputable def moduleRestrictionFunctorAtPoint_fullyFaithful
 
 /-- The canonical functor is essentially surjective. -/
 lemma moduleRestrictionFunctorAtPoint_essSurj (hs : IsClosed ({s} : Set S))
-    [QuasiCompact (puncturedOpen hs).ι] :
+    [AlgebraicGeometry.QuasiCompact (puncturedOpen hs).ι] :
     (moduleRestrictionFunctorAtPoint S (puncturedOpen hs) s).EssSurj := by
   refine ⟨fun D => ?_⟩
   obtain ⟨M, ⟨comparison⟩⟩ := QuasicoherentDescentData.isEffective_fpqcPrecoverage
@@ -620,7 +622,7 @@ lemma moduleRestrictionFunctorAtPoint_essSurj (hs : IsClosed ({s} : Set S))
       (arrows (puncturedOpen hs).ι (S.fromSpecStalk s))).obj M ≅ glueingDescentDatum hs D :=
     comparison
   let componentIso (index : Bool) :
-      ((Scheme.Modules.pullback
+      ((AlgebraicGeometry.Scheme.Modules.pullback
           (arrows (puncturedOpen hs).ι (S.fromSpecStalk s) index)).obj M.obj) ≅
         (glueingDescentDatum hs D).obj.obj index :=
     { hom := cmp.hom.hom.hom index
@@ -634,7 +636,7 @@ lemma moduleRestrictionFunctorAtPoint_essSurj (hs : IsClosed ({s} : Set S))
       · exact (SheafOfModules.isFinitePresentation
           (puncturedOpen hs).toScheme.ringCatSheaf).prop_of_iso
             (componentIso false).symm D.obj.left.property
-      · exact (SheafOfModules.isFinitePresentation (Spec (S.presheaf.stalk s)).ringCatSheaf)
+      · exact (SheafOfModules.isFinitePresentation (AlgebraicGeometry.Spec (S.presheaf.stalk s)).ringCatSheaf)
           |>.prop_of_iso (componentIso true).symm D.obj.right.property)
   let ambient : FinitePresentationModules S := ⟨M.obj, finitePresentation⟩
   let leftIso : ((moduleRestrictionFunctorAtPoint S (puncturedOpen hs) s).obj
@@ -645,7 +647,7 @@ lemma moduleRestrictionFunctorAtPoint_essSurj (hs : IsClosed ({s} : Set S))
   let rightIso : ((moduleRestrictionFunctorAtPoint S (puncturedOpen hs) s).obj
       ambient).obj.right ≅ D.obj.right :=
     ObjectProperty.isoMk
-      (SheafOfModules.isFinitePresentation (Spec (S.presheaf.stalk s)).ringCatSheaf)
+      (SheafOfModules.isFinitePresentation (AlgebraicGeometry.Spec (S.presheaf.stalk s)).ringCatSheaf)
       (componentIso true)
   exact ⟨ambient, ⟨ObjectProperty.isoMk (fun X => IsIso X.hom)
     (Comma.isoMk leftIso rightIso
@@ -658,8 +660,8 @@ module of finite presentation on `S` to `U` and to `Spec 𝒪_{S, s}`, together 
 identification `α` of the two induced restrictions to `V`, is an equivalence onto the category
 of triples `(𝒢, ℋ, α)`. -/
 @[stacks 0F21]
-noncomputable def moduleGlueingEquivalenceNearClosedPoint (S : Scheme.{u}) (s : S)
-    (hs : IsClosed ({s} : Set S)) (hqc : QuasiCompact (puncturedOpen hs).ι) :
+noncomputable def moduleGlueingEquivalenceNearClosedPoint (S : AlgebraicGeometry.Scheme.{u}) (s : S)
+    (hs : IsClosed ({s} : Set S)) (hqc : AlgebraicGeometry.QuasiCompact (puncturedOpen hs).ι) :
     FinitePresentationModules S ≌ moduleGlueingDataNearPoint S (puncturedOpen hs) s := by
   have := hqc
   have : (moduleRestrictionFunctorAtPoint S (puncturedOpen hs) s).Full :=
@@ -672,8 +674,8 @@ noncomputable def moduleGlueingEquivalenceNearClosedPoint (S : Scheme.{u}) (s : 
   exact (moduleRestrictionFunctorAtPoint S (puncturedOpen hs) s).asEquivalence
 
 /-- The forward direction of the glueing equivalence is the canonical restriction functor. -/
-theorem moduleGlueingEquivalenceNearClosedPoint_functor (S : Scheme.{u}) (s : S)
-    (hs : IsClosed ({s} : Set S)) (hqc : QuasiCompact (puncturedOpen hs).ι) :
+theorem moduleGlueingEquivalenceNearClosedPoint_functor (S : AlgebraicGeometry.Scheme.{u}) (s : S)
+    (hs : IsClosed ({s} : Set S)) (hqc : AlgebraicGeometry.QuasiCompact (puncturedOpen hs).ι) :
     (moduleGlueingEquivalenceNearClosedPoint S s hs hqc).functor =
       moduleRestrictionFunctorAtPoint S (puncturedOpen hs) s :=
   rfl
@@ -681,3 +683,4 @@ theorem moduleGlueingEquivalenceNearClosedPoint_functor (S : Scheme.{u}) (s : S)
 end AlgebraicGeometry.GlueingNearPoint
 
 end
+end Stacks

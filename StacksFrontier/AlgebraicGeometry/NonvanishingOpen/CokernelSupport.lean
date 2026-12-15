@@ -39,12 +39,12 @@ nonvanishing locus.** -/
 theorem supp_cokernel_unitHomEquiv_symm
     (L : _root_.SheafOfModules.{u} (structureSheafRing X))
     [IsInvertible X.presheaf (structureSheafRing X).property L] (s : L.sections) :
-    _root_.SheafOfModules.supp (cokernel (L.unitHomEquiv.symm s)) =
+    supp (cokernel (L.unitHomEquiv.symm s)) =
       (nonvanishingLocus L s)ᶜ := by
   ext x
   let T := AlgebraicGeometry.SheafOfModules.stalkFunctor (structureSheafRing X) x
   set φ := L.unitHomEquiv.symm s
-  have key : x ∉ _root_.SheafOfModules.supp (cokernel φ) ↔ Epi (T.map φ) := by
+  have key : x ∉ supp (cokernel φ) ↔ Epi (T.map φ) := by
     rw [Preadditive.epi_iff_isZero_cokernel, ← (PreservesCokernel.iso T φ).isZero_iff,
       ModuleCat.isZero_iff_subsingleton]
     exact ⟨fun hx => ⟨fun a b => by_contra fun hab => hx ⟨a - b, sub_ne_zero.mpr hab⟩⟩,

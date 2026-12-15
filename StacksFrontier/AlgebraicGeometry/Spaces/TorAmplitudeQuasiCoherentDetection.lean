@@ -38,6 +38,7 @@ The hypothesis `a ≤ b` of the source is not used.
 * [Stacks Project, Tag 08E9](https://stacks.math.columbia.edu/tag/08E9)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
@@ -45,18 +46,19 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u d
 
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules (DerivedTensorProduct)
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Condition (2) of Stacks 08IL does not depend on the derived tensor product it is read
 against. -/
@@ -82,7 +84,7 @@ quasi-separated (`AlgebraicGeometry.Space.hasTorAmplitudeOnQuasicoherent_chart`)
 `AlgebraicGeometry.Space.hasTorAmplitude_of_hasTorAmplitudeOnQuasicoherent_representedAffine`. -/
 @[stacks 08IL]
 theorem hasTorAmplitude_iff_hasTorAmplitudeOnQuasicoherent_standardModel
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (T : DerivedTensorProduct (smallEtaleRingedSite B S hS X.obj X.property))
     (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property)) (hE : QcohDerived B S hS X E)
@@ -94,7 +96,7 @@ theorem hasTorAmplitude_iff_hasTorAmplitudeOnQuasicoherent_standardModel
     E a b).mp ?_
   have h₀ := h.of_derivedTensorProduct (smallEtaleDerivedTensorProduct B S hS X)
   refine hasTorAmplitude_of_forall_isAffineChart B S hS X E a b fun A hA => ?_
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj A)) := hA
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj A)) := hA
   exact hasTorAmplitude_of_hasTorAmplitudeOnQuasicoherent_representedAffine B S hS
     ((SmallEtale.toOver B S hS X.obj).obj A) _
     (derivedQuasicoherent_smallEtaleDerivedModulePullback _ _ _ (chartToSpace B S hS X A) E hE) a b
@@ -103,3 +105,4 @@ theorem hasTorAmplitude_iff_hasTorAmplitudeOnQuasicoherent_standardModel
 end AlgebraicGeometry.Space
 
 end
+end Stacks

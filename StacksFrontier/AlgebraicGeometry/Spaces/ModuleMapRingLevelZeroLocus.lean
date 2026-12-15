@@ -33,19 +33,21 @@ test schemes.
 * [Stacks Project, Tag 01YW](https://stacks.math.columbia.edu/tag/01YW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace ModuleMapSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The ring-level reading of the vanishing locus of a situation of Stacks 083F.**
 
@@ -85,7 +87,7 @@ structure RingLevelZeroLocus (D : ModuleMapSituation.{u, u} B S hS) where
   map : source →ₗ[chart] target
   /-- Vanishing of the base change of `u` at an affine test scheme `T` is vanishing of the base
   change of `map` to `chart ⊗_{base} 𝒪(T)`. -/
-  zero_iff : ∀ T : D.SchemesOver, IsAffine (D.testScheme.obj T) →
+  zero_iff : ∀ T : D.SchemesOver, AlgebraicGeometry.IsAffine (D.testScheme.obj T) →
     (D.IsZeroAt (modulePullbackSystem B S hS) T ↔
       letI := algebra_sections T
       LinearMap.baseChange (chart ⊗[base] (Γ(D.testScheme.obj T, ⊤) : Type u)) map = 0)
@@ -107,7 +109,7 @@ theorem descendsAlongAffineLimits_isZeroAt_of_ringLevelZeroLocus
   obtain ⟨α, _, _, _, F, _⟩ := CategoryTheory.IsFiltered.exists_directed_final Iᵒᵖ
   have hc' : IsLimit ((D.testScheme.mapCone c).whisker F.leftOp) :=
     (Functor.Initial.isLimitWhiskerEquiv F.leftOp (D.testScheme.mapCone c)).symm hc
-  have : ∀ a : αᵒᵖ, IsAffine ((F.leftOp ⋙ E ⋙ D.testScheme).obj a) := fun a ↦ hE _
+  have : ∀ a : αᵒᵖ, AlgebraicGeometry.IsAffine ((F.leftOp ⋙ E ⋙ D.testScheme).obj a) := fun a ↦ hE _
   let : ∀ a : α, Algebra Q.base
       (Γ((F.leftOp ⋙ E ⋙ D.testScheme).obj (op a), ⊤) : Type u) := fun a ↦
     Q.algebra_sections (E.obj (F.leftOp.obj (op a)))
@@ -132,3 +134,4 @@ end ModuleMapSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

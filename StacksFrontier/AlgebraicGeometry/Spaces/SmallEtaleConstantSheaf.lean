@@ -23,11 +23,13 @@ the global sections `Γ(X, -)` of sheaves of commutative rings on `X_et`
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.Functor.IsDenseSubsite
+open scoped _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.IsDenseSubsite
 
 variable {C D : Type*} [Category* C] [Category* D] (J : GrothendieckTopology C)
   (K : GrothendieckTopology D) (G : C ⥤ D) [G.IsDenseSubsite J K] (A : Type*) [Category* A]
@@ -40,7 +42,7 @@ value. Restriction along a dense subsite commutes with sheafification
 the constant presheaf to the constant presheaf. -/
 def constantSheafCompSheafPushforwardContinuousIso :
     constantSheaf K A ⋙ G.sheafPushforwardContinuous A J K ≅ constantSheaf J A :=
-  Functor.isoWhiskerLeft (Functor.const Dᵒᵖ) (sheafEquivSheafificationCompatibility J K G A).symm ≪≫
+  Functor.isoWhiskerLeft (Functor.const Dᵒᵖ) (Functor.IsDenseSubsite.sheafEquivSheafificationCompatibility J K G A).symm ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight (NatIso.ofComponents
       (fun M => NatIso.ofComponents (fun _ => Iso.refl M)) (fun _ => by ext; simp))
@@ -49,8 +51,9 @@ def constantSheafCompSheafPushforwardContinuousIso :
 end CategoryTheory.Functor.IsDenseSubsite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The comma categories indexing the right Kan extension along the comparison functor of
 Stacks 03G1 have limits of commutative rings in universe `u`: they are essentially small. -/
@@ -110,7 +113,7 @@ the constant sheaf on the spaces-étale site, naturally in the value. -/
 def constantSheafRestrictionIso (Z : AlgebraicSpaces B S hS) :
     constantSheaf (SpacesEtale.topology B S hS Z) CommRingCat.{u} ⋙ ringRestriction Z ≅
       constantSheaf (SmallEtale.topology B S hS Z.obj) CommRingCat.{u} :=
-  Functor.IsDenseSubsite.constantSheafCompSheafPushforwardContinuousIso
+  CategoryTheory.Functor.IsDenseSubsite.constantSheafCompSheafPushforwardContinuousIso
     (SmallEtale.topology B S hS Z.obj) (SpacesEtale.topology B S hS Z) (comparisonFunctor B S hS Z)
     CommRingCat.{u}
 
@@ -187,3 +190,4 @@ abbrev inverseImageConstantSheafIso (M : CommRingCat.{u}) :
 end InverseImage
 
 end AlgebraicGeometry.Space
+end Stacks

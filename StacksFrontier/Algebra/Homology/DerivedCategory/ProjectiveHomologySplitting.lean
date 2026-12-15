@@ -39,11 +39,13 @@ splitting is the morphism out of the biproduct whose components are these.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 universe w v u
 
 namespace DerivedCategory.Plus
+open scoped _root_.DerivedCategory _root_.DerivedCategory.Plus
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
 
@@ -90,97 +92,98 @@ end Biproduct
 cohomology in degree `a` is a bijection `Hom(P[-a], K) ≅ Hom(P, Hᵃ(K))`. This is
 `DerivedCategory.homologyFromSingleAddEquiv` read through the fully faithful inclusion
 `D⁺(𝒜) ⥤ D(𝒜)`. -/
-def homologyFromSingleAddEquiv (P : C) [Projective P] (K : Plus C) (a : ℤ) :
-    ((singleFunctor C a).obj P ⟶ K) ≃+ (P ⟶ (homologyFunctor C a).obj K) :=
+def homologyFromSingleAddEquiv (P : C) [Projective P] (K : DerivedCategory.Plus C) (a : ℤ) :
+    ((DerivedCategory.Plus.singleFunctor C a).obj P ⟶ K) ≃+ (P ⟶ (DerivedCategory.Plus.homologyFunctor C a).obj K) :=
   (AddEquiv.mk' (DerivedCategory.TStructure.t.plus.fullyFaithfulι.homEquiv)
-    (fun _ _ ↦ ι.map_add)).trans
-      (DerivedCategory.homologyFromSingleAddEquiv P (ι.obj K) a)
+    (fun _ _ ↦ DerivedCategory.Plus.ι.map_add)).trans
+      (DerivedCategory.homologyFromSingleAddEquiv P (DerivedCategory.Plus.ι.obj K) a)
 
 /-- The bijection `homologyFromSingleAddEquiv P K a` sends `f : P[-a] ⟶ K` to `Hᵃ(f)` precomposed
 with the identification `P ≅ Hᵃ(P[-a])`. -/
-theorem homologyFromSingleAddEquiv_apply (P : C) [Projective P] (K : Plus C) (a : ℤ)
-    (f : (singleFunctor C a).obj P ⟶ K) :
+theorem homologyFromSingleAddEquiv_apply (P : C) [Projective P] (K : DerivedCategory.Plus C) (a : ℤ)
+    (f : (DerivedCategory.Plus.singleFunctor C a).obj P ⟶ K) :
     homologyFromSingleAddEquiv P K a f =
-      (singleFunctorCompHomologyFunctorIso (C := C) a).inv.app P ≫ (homologyFunctor C a).map f :=
+      (singleFunctorCompHomologyFunctorIso (C := C) a).inv.app P ≫ (DerivedCategory.Plus.homologyFunctor C a).map f :=
   rfl
 
 /-- The bijection `homologyFromSingleAddEquiv` is natural in the target: postcomposing with
 `g : K ⟶ K'` corresponds to postcomposing with `Hᵃ(g)`. -/
-theorem homologyFromSingleAddEquiv_comp (P : C) [Projective P] {K K' : Plus C} (a : ℤ)
-    (f : (singleFunctor C a).obj P ⟶ K) (g : K ⟶ K') :
+theorem homologyFromSingleAddEquiv_comp (P : C) [Projective P] {K K' : DerivedCategory.Plus C} (a : ℤ)
+    (f : (DerivedCategory.Plus.singleFunctor C a).obj P ⟶ K) (g : K ⟶ K') :
     homologyFromSingleAddEquiv P K' a (f ≫ g) =
-      homologyFromSingleAddEquiv P K a f ≫ (homologyFunctor C a).map g := by
+      homologyFromSingleAddEquiv P K a f ≫ (DerivedCategory.Plus.homologyFunctor C a).map g := by
   simp [homologyFromSingleAddEquiv_apply]
 
 /-! ### The section of a projective cohomology object -/
 
-variable (L : Plus C) (q : ℤ)
+variable (L : DerivedCategory.Plus C) (q : ℤ)
 
 /-- **The canonical morphism `Hᑫ(L)[-q] ⟶ L`** for `Hᑫ(L)` projective: the unique one inducing
 the identity on `Hᑫ` (`DerivedCategory.Plus.homologyFromSingleAddEquiv`). -/
-def homologySection [Projective ((homologyFunctor C q).obj L)] :
-    (singleFunctor C q).obj ((homologyFunctor C q).obj L) ⟶ L :=
-  (homologyFromSingleAddEquiv ((homologyFunctor C q).obj L) L q).symm (𝟙 _)
+def homologySection [Projective ((DerivedCategory.Plus.homologyFunctor C q).obj L)] :
+    (DerivedCategory.Plus.singleFunctor C q).obj ((DerivedCategory.Plus.homologyFunctor C q).obj L) ⟶ L :=
+  (homologyFromSingleAddEquiv ((DerivedCategory.Plus.homologyFunctor C q).obj L) L q).symm (𝟙 _)
 
 /-- **On `Hᑫ` the section is the canonical identification `Hᑫ(Hᑫ(L)[-q]) ≅ Hᑫ(L)`.** -/
-theorem homologyFunctor_map_homologySection [Projective ((homologyFunctor C q).obj L)] :
-    (homologyFunctor C q).map (homologySection L q) =
-      (singleFunctorCompHomologyFunctorIso (C := C) q).hom.app ((homologyFunctor C q).obj L) := by
-  have h := (homologyFromSingleAddEquiv ((homologyFunctor C q).obj L) L q).apply_symm_apply (𝟙 _)
+theorem homologyFunctor_map_homologySection [Projective ((DerivedCategory.Plus.homologyFunctor C q).obj L)] :
+    (DerivedCategory.Plus.homologyFunctor C q).map (homologySection L q) =
+      (singleFunctorCompHomologyFunctorIso (C := C) q).hom.app ((DerivedCategory.Plus.homologyFunctor C q).obj L) := by
+  have h := (homologyFromSingleAddEquiv ((DerivedCategory.Plus.homologyFunctor C q).obj L) L q).apply_symm_apply (𝟙 _)
   rw [homologyFromSingleAddEquiv_apply, ← Iso.app_inv, Iso.inv_comp_eq] at h
   exact h.trans (Category.comp_id _)
 
 /-- The section `homologySection L q` induces an isomorphism on `Hᑫ`. -/
-instance isIso_homologyFunctor_map_homologySection [Projective ((homologyFunctor C q).obj L)] :
-    IsIso ((homologyFunctor C q).map (homologySection L q)) := by
+instance isIso_homologyFunctor_map_homologySection [Projective ((DerivedCategory.Plus.homologyFunctor C q).obj L)] :
+    IsIso ((DerivedCategory.Plus.homologyFunctor C q).map (homologySection L q)) := by
   rw [homologyFunctor_map_homologySection]
   exact ((singleFunctorCompHomologyFunctorIso (C := C) q).app _).isIso_hom
 
 /-- Cohomology of a single complex vanishes away from its degree. -/
 theorem isZero_homologyFunctor_singleFunctor_obj (X : C) {n q : ℤ} (h : n ≠ q) :
-    IsZero ((homologyFunctor C n).obj ((singleFunctor C q).obj X)) := by
+    IsZero ((DerivedCategory.Plus.homologyFunctor C n).obj ((DerivedCategory.Plus.singleFunctor C q).obj X)) := by
   rcases lt_or_gt_of_ne h with h | h
-  · exact isZero_homology_of_isGE _ q n h
-  · exact isZero_homology_of_isLE _ q n h
+  · exact DerivedCategory.Plus.isZero_homology_of_isGE _ q n h
+  · exact DerivedCategory.Plus.isZero_homology_of_isLE _ q n h
 
 /-! ### The splitting -/
 
 variable (I : Finset ℤ)
-  (hP : ∀ q ∈ I, Projective ((homologyFunctor C q).obj L))
+  (hP : ∀ q ∈ I, Projective ((DerivedCategory.Plus.homologyFunctor C q).obj L))
 
 /-- The summands `Hᑫ(L)[-q]`, `q ∈ I`, of the splitting. -/
-abbrev homologySummand (q : I) : Plus C :=
-  (singleFunctor C q).obj ((homologyFunctor C q).obj L)
+abbrev homologySummand (q : I) : DerivedCategory.Plus C :=
+  (DerivedCategory.Plus.singleFunctor C q).obj ((DerivedCategory.Plus.homologyFunctor C q).obj L)
 
 /-- **A bounded below complex with projective cohomology in finitely many degrees is the sum of
 its shifted cohomology objects**: the morphism `⨁_{q ∈ I} Hᑫ(L)[-q] ⟶ L` with components the
 sections `homologySection L q` is an isomorphism, provided `Hᑫ(L) = 0` for `q ∉ I`. -/
 theorem isIso_biproduct_desc_homologySection
-    (hZ : ∀ q, q ∉ I → IsZero ((homologyFunctor C q).obj L)) :
+    (hZ : ∀ q, q ∉ I → IsZero ((DerivedCategory.Plus.homologyFunctor C q).obj L)) :
     IsIso (biproduct.desc (f := homologySummand L I)
       fun q : I ↦ @homologySection _ _ _ _ L q (hP q q.property)) := by
   classical
-  rw [isIso_iff]
+  rw [DerivedCategory.Plus.isIso_iff]
   intro n
   by_cases hn : n ∈ I
   · have := hP n hn
-    have hz : ∀ j : I, j ≠ ⟨n, hn⟩ → IsZero ((homologyFunctor C n).obj (homologySummand L I j)) :=
+    have hz : ∀ j : I, j ≠ ⟨n, hn⟩ → IsZero ((DerivedCategory.Plus.homologyFunctor C n).obj (homologySummand L I j)) :=
       fun j hj ↦ isZero_homologyFunctor_singleFunctor_obj _ fun h ↦ hj (Subtype.ext h.symm)
-    have hπ := isIso_map_biproduct_π_of_forall_ne (homologyFunctor C n)
+    have hπ := isIso_map_biproduct_π_of_forall_ne (DerivedCategory.Plus.homologyFunctor C n)
       (homologySummand L I) ⟨n, hn⟩ hz
-    rw [map_biproduct_desc_eq_of_forall_ne (homologyFunctor C n) (homologySummand L I) ⟨n, hn⟩ hz]
+    rw [map_biproduct_desc_eq_of_forall_ne (DerivedCategory.Plus.homologyFunctor C n) (homologySummand L I) ⟨n, hn⟩ hz]
     infer_instance
-  · have hX := isZero_map_biproduct_of_forall (homologyFunctor C n) (homologySummand L I)
+  · have hX := isZero_map_biproduct_of_forall (DerivedCategory.Plus.homologyFunctor C n) (homologySummand L I)
       fun j ↦ isZero_homologyFunctor_singleFunctor_obj _ fun h ↦ hn (h ▸ j.property)
     exact ⟨⟨0, hX.eq_of_src _ _, (hZ n hn).eq_of_src _ _⟩⟩
 
 /-- **The splitting** `L ≅ ⨁_{q ∈ I} Hᑫ(L)[-q]` of a bounded below complex whose cohomology is
 projective and vanishes outside the finite set `I`. -/
 def homologySplitting
-    (hZ : ∀ q, q ∉ I → IsZero ((homologyFunctor C q).obj L)) :
+    (hZ : ∀ q, q ∉ I → IsZero ((DerivedCategory.Plus.homologyFunctor C q).obj L)) :
     L ≅ ⨁ homologySummand L I :=
   have := isIso_biproduct_desc_homologySection L I hP hZ
   (asIso (biproduct.desc (f := homologySummand L I)
     fun q : I ↦ @homologySection _ _ _ _ L q (hP q q.property))).symm
 
 end DerivedCategory.Plus
+end Stacks

@@ -27,9 +27,11 @@ homogeneous. Neither relates the values at two different families of arguments.
 * [Stacks Project, Tag 01N8](https://stacks.math.columbia.edu/tag/01N8)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace MvPolynomial.IsHomogeneous
+open scoped _root_.MvPolynomial _root_.MvPolynomial.IsHomogeneous
 
 variable {σ R S : Type*} [CommSemiring R] [CommSemiring S]
 
@@ -49,8 +51,9 @@ theorem eval₂_const_mul {φ : MvPolynomial σ R} {n : ℕ} (hφ : φ.IsHomogen
 theorem eval₂Hom_const_mul {φ : MvPolynomial σ R} {n : ℕ} (hφ : φ.IsHomogeneous n) (g : R →+* S)
     (v : σ → S) (u : S) :
     MvPolynomial.eval₂Hom g (fun k => u * v k) φ = u ^ n * MvPolynomial.eval₂Hom g v φ :=
-  hφ.eval₂_const_mul g v u
+  (IsHomogeneous.eval₂_const_mul hφ g v u)
 
 end MvPolynomial.IsHomogeneous
 
 end
+end Stacks

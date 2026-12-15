@@ -48,20 +48,22 @@ essential-finite-type disjunction rather than finite generation of the extension
 
 @[expose] public section
 
-open CategoryTheory Limits
-open RingTheory.Sequence
-open IsLocalRing
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory Limits
+open _root_.RingTheory.Sequence
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 attribute [local instance] Localization.AtPrime.algebraOfLiesOver
 
 /-- Cohen–Macaulayness of a stalk transports along an isomorphism of schemes. -/
-private theorem isCohenMacaulayLocalRing_stalk_iso {A B : Scheme.{u}}
+private theorem isCohenMacaulayLocalRing_stalk_iso {A B : AlgebraicGeometry.Scheme.{u}}
     (e : A ≅ B) (x : A)
     [IsNoetherianRing (A.presheaf.stalk x)]
     [IsNoetherianRing (B.presheaf.stalk (e.hom x))]
@@ -77,11 +79,11 @@ private theorem isCohenMacaulayLocalRing_stalk_iso {A B : Scheme.{u}}
 /-- The fibre local rings of a morphism and of its base change along a locally finite type
 morphism have the same Cohen–Macaulayness. -/
 private theorem fiber_stalk_isCohenMacaulay_iff_pullback
-    {X Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y)
-    [LocallyOfFiniteType g]
-    (hf : ∀ y : Y, IsLocallyNoetherian (f.fiber y))
-    (x' : (pullback f g : Scheme.{u}))
-    [IsLocallyNoetherian
+    {X Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType g]
+    (hf : ∀ y : Y, AlgebraicGeometry.IsLocallyNoetherian (f.fiber y))
+    (x' : (pullback f g : AlgebraicGeometry.Scheme.{u}))
+    [AlgebraicGeometry.IsLocallyNoetherian
       ((pullback.snd f g).fiber ((pullback.snd f g) x'))] :
     IsCohenMacaulayLocalRing
         ((f.fiber (f ((pullback.fst f g) x'))).presheaf.stalk
@@ -98,19 +100,19 @@ private theorem fiber_stalk_isCohenMacaulay_iff_pullback
   let eFiber := fiberIsoOfEq f hxy
   let oldPoint := eFiber.hom (f.asFiber (pX x'))
   let F := f.fiberToSpecResidueField y
-  let G := Spec.map (g.residueFieldMap y')
-  let hpb := isPullback_fiberToSpecResidueField_of_isPullback
+  let G := AlgebraicGeometry.Spec.map (g.residueFieldMap y')
+  let hpb := AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback
     (IsPullback.of_hasPullback f g) y'
   let e := hpb.isoPullback
   let z := pY.asFiber x'
   let z' := e.hom z
   have hefst : e.hom ≫
       pullback.fst (f.fiberToSpecResidueField (g y'))
-        (Spec.map (g.residueFieldMap y')) =
+        (AlgebraicGeometry.Spec.map (g.residueFieldMap y')) =
       pullback.map pY (Y'.fromSpecResidueField y') f
-        (Y.fromSpecResidueField (g y')) pX (Spec.map (g.residueFieldMap y')) g
+        (Y.fromSpecResidueField (g y')) pX (AlgebraicGeometry.Spec.map (g.residueFieldMap y')) g
         pullback.condition.symm
-        (Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField g y').symm :=
+        (AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField g y').symm :=
     hpb.isoPullback_hom_fst
   have hFiberι : eFiber.hom ≫ f.fiberι y = f.fiberι (f (pX x')) :=
     fiberIsoOfEq_hom_fiberι f hxy
@@ -118,18 +120,18 @@ private theorem fiber_stalk_isCohenMacaulay_iff_pullback
     apply (f.fiberι y).isEmbedding.injective
     have hold : f.fiberι y oldPoint = pX x' := by
       have h := congrArg (fun k => k (f.asFiber (pX x'))) hFiberι
-      simpa [oldPoint, Scheme.Hom.fiberι_asFiber] using h
+      simpa [oldPoint, AlgebraicGeometry.Scheme.Hom.fiberι_asFiber] using h
     have hnew : f.fiberι y (pullback.fst F G z') = pX x' := by
       have hm :
           (pullback.map pY (Y'.fromSpecResidueField y') f
             (Y.fromSpecResidueField y) pX G g
             pullback.condition.symm
-            (Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField g y').symm) ≫
+            (AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField g y').symm) ≫
               f.fiberι y = pY.fiberι y' ≫ pX := by
         change (pullback.map pY (Y'.fromSpecResidueField y') f
           (Y.fromSpecResidueField y) pX G g
           pullback.condition.symm
-          (Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField g y').symm) ≫
+          (AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField g y').symm) ≫
             pullback.fst f (Y.fromSpecResidueField y) =
           pullback.fst pY (Y'.fromSpecResidueField y') ≫ pX
         dsimp only [pullback.map]
@@ -140,7 +142,7 @@ private theorem fiber_stalk_isCohenMacaulay_iff_pullback
         _ = ((e.hom ≫ pullback.fst F G ≫ f.fiberι y) z) := rfl
         _ = ((pullback.map pY (Y'.fromSpecResidueField y') f
               (Y.fromSpecResidueField y) pX G g pullback.condition.symm
-              (Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField g y').symm ≫
+              (AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField g y').symm ≫
                 f.fiberι y) z) := by
           dsimp only [F, G, y]
           exact congrArg (fun k => k z)
@@ -149,22 +151,22 @@ private theorem fiber_stalk_isCohenMacaulay_iff_pullback
         _ = pX x' := by
           change pX ((pullback.snd f g).fiberι y'
             ((pullback.snd f g).asFiber x')) = pX x'
-          rw [Scheme.Hom.fiberι_asFiber]
+          rw [AlgebraicGeometry.Scheme.Hom.fiberι_asFiber]
     exact hold.trans hnew.symm
   let K := Y.residueField y
   let L := Y'.residueField y'
   let _ : Algebra K L := (g.residueFieldMap y').hom.toAlgebra
   have hess : Algebra.EssFiniteType K L :=
     residueField_essFiniteType_of_locallyOfFiniteType g y'
-  let _ : IsLocallyNoetherian (f.fiber y) := hf y
-  let _ : IsLocallyNoetherian (f.fiber (f (pX x'))) := hf (f (pX x'))
-  let _ : IsLocallyNoetherian (pY.fiber y') :=
+  let _ : AlgebraicGeometry.IsLocallyNoetherian (f.fiber y) := hf y
+  let _ : AlgebraicGeometry.IsLocallyNoetherian (f.fiber (f (pX x'))) := hf (f (pX x'))
+  let _ : AlgebraicGeometry.IsLocallyNoetherian (pY.fiber y') :=
     isLocallyNoetherian_fiber_pullback f g hf y'
   have he : CommRingCat.ofHom (algebraMap K L) = g.residueFieldMap y' := by
     ext r
     rfl
-  have hG : G = Spec.map (CommRingCat.ofHom (algebraMap K L)) := congrArg Spec.map he.symm
-  let G₀ := Spec.map (CommRingCat.ofHom (algebraMap K L))
+  have hG : G = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) := congrArg AlgebraicGeometry.Spec.map he.symm
+  let G₀ := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L))
   let e₀ : pullback F G ≅ pullback F G₀ := pullback.congrHom rfl hG
   have he₀fst : e₀.hom ≫ pullback.fst F G₀ = pullback.fst F G := by
     dsimp [e₀, pullback.congrHom, pullback.map]
@@ -174,9 +176,9 @@ private theorem fiber_stalk_isCohenMacaulay_iff_pullback
   let z₀ := e₀.hom z'
   have hpoint₀ : pullback.fst F G₀ z₀ = oldPoint :=
     (congrArg (fun k => k z') he₀fst).trans hpoint.symm
-  let _ : IsOpenImmersion eTarget.inv := IsOpenImmersion.of_isIso eTarget.inv
-  let _ : IsLocallyNoetherian (pullback F G₀) :=
-    isLocallyNoetherian_of_isOpenImmersion eTarget.inv
+  let _ : AlgebraicGeometry.IsOpenImmersion eTarget.inv := AlgebraicGeometry.IsOpenImmersion.of_isIso eTarget.inv
+  let _ : AlgebraicGeometry.IsLocallyNoetherian (pullback F G₀) :=
+    AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion eTarget.inv
   have hcm : IsCohenMacaulayLocalRing ((f.fiber y).presheaf.stalk oldPoint) ↔
       IsCohenMacaulayLocalRing ((pullback F G₀).presheaf.stalk z₀) :=
     isCohenMacaulayLocalRing_stalk_baseChange_iff
@@ -187,8 +189,8 @@ private theorem fiber_stalk_isCohenMacaulay_iff_pullback
 
 /-- Over the stalks of a base change, flatness of the first projection at `x'` over the base point
 gives flatness of the second projection, and conversely when `g` is flat at the image point. -/
-private theorem isFlatAt_pullback_snd_of_isFlatAt_fst_and_converse {X Y Y' : Scheme.{u}}
-    (f : X ⟶ Y) (g : Y' ⟶ Y) (x' : (pullback f g : Scheme)) :
+private theorem isFlatAt_pullback_snd_of_isFlatAt_fst_and_converse {X Y Y' : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) (g : Y' ⟶ Y) (x' : (pullback f g : AlgebraicGeometry.Scheme)) :
     (IsFlatAt f.toLRSHom.toShHom ((pullback.fst f g).base x') →
       IsFlatAt (pullback.snd f g).toLRSHom.toShHom x') ∧
     (IsFlatAt g.toLRSHom.toShHom ((pullback.snd f g).base x') →
@@ -240,16 +242,16 @@ private theorem isFlatAt_pullback_snd_of_isFlatAt_fst_and_converse {X Y Y' : Sch
 
 /-- Unfolding `IsCohenMacaulayAt` for `f` and for its base change: both are flatness together with
 the same Cohen–Macaulayness of a fibre local ring. -/
-private theorem isCohenMacaulayAt_iff_isFlatAt_and {X Y Y' : Scheme.{u}}
-    (f : X ⟶ Y) (g : Y' ⟶ Y) [LocallyOfFiniteType g]
-    (hf : ∀ y : Y, IsLocallyNoetherian (f.fiber y)) (x' : (pullback f g : Scheme)) :
+private theorem isCohenMacaulayAt_iff_isFlatAt_and {X Y Y' : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) (g : Y' ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType g]
+    (hf : ∀ y : Y, AlgebraicGeometry.IsLocallyNoetherian (f.fiber y)) (x' : (pullback f g : AlgebraicGeometry.Scheme)) :
     ∃ P : Prop,
       (Scheme.Hom.IsCohenMacaulayAt f hf ((pullback.fst f g).base x') ↔
         IsFlatAt f.toLRSHom.toShHom ((pullback.fst f g).base x') ∧ P) ∧
       (Scheme.Hom.IsCohenMacaulayAt (pullback.snd f g)
           (fun y' => isLocallyNoetherian_fiber_pullback f g hf y') x' ↔
         IsFlatAt (pullback.snd f g).toLRSHom.toShHom x' ∧ P) := by
-  let _ : IsLocallyNoetherian ((pullback.snd f g).fiber ((pullback.snd f g) x')) :=
+  let _ : AlgebraicGeometry.IsLocallyNoetherian ((pullback.snd f g).fiber ((pullback.snd f g) x')) :=
     isLocallyNoetherian_fiber_pullback f g hf ((pullback.snd f g) x')
   refine ⟨_, ?_, Iff.rfl⟩
   change _ ↔ _ ∧ IsCohenMacaulayLocalRing
@@ -260,9 +262,9 @@ private theorem isCohenMacaulayAt_iff_isFlatAt_and {X Y Y' : Scheme.{u}}
 /-- **Stacks Project, Tag 045T (1).** Cohen–Macaulayness at a point is preserved under locally
 finite-type base change. -/
 @[stacks 045T "part (1)", ega "IV 6.8.3" "(iii) CM, h loc fin type"]
-public theorem isCohenMacaulayAt_pullback {X Y Y' : Scheme.{u}}
-    (f : X ⟶ Y) (g : Y' ⟶ Y) [LocallyOfFiniteType g]
-    (hf : ∀ y : Y, IsLocallyNoetherian (f.fiber y)) (x' : (pullback f g : Scheme))
+public theorem isCohenMacaulayAt_pullback {X Y Y' : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) (g : Y' ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType g]
+    (hf : ∀ y : Y, AlgebraicGeometry.IsLocallyNoetherian (f.fiber y)) (x' : (pullback f g : AlgebraicGeometry.Scheme))
     (h : Scheme.Hom.IsCohenMacaulayAt f hf ((pullback.fst f g).base x')) :
     Scheme.Hom.IsCohenMacaulayAt (pullback.snd f g)
       (fun y' => isLocallyNoetherian_fiber_pullback f g hf y') x' := by
@@ -273,9 +275,9 @@ public theorem isCohenMacaulayAt_pullback {X Y Y' : Scheme.{u}}
 /-- **Stacks Project, Tag 045T (2).** Cohen–Macaulayness descends from a base change when the
 original morphism is flat at the point in question. -/
 @[stacks 045T "part (2)"]
-public theorem isCohenMacaulayAt_of_pullback_of_flat {X Y Y' : Scheme.{u}}
-    (f : X ⟶ Y) (g : Y' ⟶ Y) [LocallyOfFiniteType g]
-    (hf : ∀ y : Y, IsLocallyNoetherian (f.fiber y)) (x' : (pullback f g : Scheme))
+public theorem isCohenMacaulayAt_of_pullback_of_flat {X Y Y' : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) (g : Y' ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType g]
+    (hf : ∀ y : Y, AlgebraicGeometry.IsLocallyNoetherian (f.fiber y)) (x' : (pullback f g : AlgebraicGeometry.Scheme))
     (hflat : IsFlatAt f.toLRSHom.toShHom ((pullback.fst f g).base x'))
     (h : Scheme.Hom.IsCohenMacaulayAt (pullback.snd f g)
       (fun y' => isLocallyNoetherian_fiber_pullback f g hf y') x') :
@@ -286,9 +288,9 @@ public theorem isCohenMacaulayAt_of_pullback_of_flat {X Y Y' : Scheme.{u}}
 /-- **Stacks Project, Tag 045T (3).** Cohen–Macaulayness descends from a base change flat at the
 relevant base point. -/
 @[stacks 045T "part (3)", ega "IV 6.8.3" "(iii) converse, CM"]
-public theorem isCohenMacaulayAt_of_pullback_of_flat_base {X Y Y' : Scheme.{u}}
-    (f : X ⟶ Y) (g : Y' ⟶ Y) [LocallyOfFiniteType g]
-    (hf : ∀ y : Y, IsLocallyNoetherian (f.fiber y)) (x' : (pullback f g : Scheme))
+public theorem isCohenMacaulayAt_of_pullback_of_flat_base {X Y Y' : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) (g : Y' ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType g]
+    (hf : ∀ y : Y, AlgebraicGeometry.IsLocallyNoetherian (f.fiber y)) (x' : (pullback f g : AlgebraicGeometry.Scheme))
     (hflat : IsFlatAt g.toLRSHom.toShHom ((pullback.snd f g).base x'))
     (h : Scheme.Hom.IsCohenMacaulayAt (pullback.snd f g)
       (fun y' => isLocallyNoetherian_fiber_pullback f g hf y') x') :
@@ -298,3 +300,4 @@ public theorem isCohenMacaulayAt_of_pullback_of_flat_base {X Y Y' : Scheme.{u}}
   exact h₁.mpr ⟨(isFlatAt_pullback_snd_of_isFlatAt_fst_and_converse f g x').2 hflat h'.1, h'.2⟩
 
 end AlgebraicGeometry
+end Stacks

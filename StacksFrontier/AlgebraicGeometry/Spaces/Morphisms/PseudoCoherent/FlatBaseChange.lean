@@ -119,13 +119,15 @@ spelling is the special case of it at the chosen fibre product.
 * [Stacks Project, Tag 0AMM](https://stacks.math.columbia.edu/tag/0AMM)
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Étale locality of pseudo-coherence on the source and target -/
 
@@ -133,10 +135,10 @@ namespace AlgebraicGeometry
 and locally of finite presentation, hence pseudo-coherent by Stacks 0695, and pseudo-coherent
 morphisms of schemes compose by Stacks 0681. -/
 theorem PseudoCoherent.respectsRight_etale :
-    MorphismProperty.RespectsRight (@PseudoCoherent.{u} : MorphismProperty Scheme.{u})
-      (@Etale.{u} : MorphismProperty Scheme.{u}) where
+    MorphismProperty.RespectsRight (@PseudoCoherent.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) where
   postcomp i hi f hf := by
-    let : Etale i := hi
+    let : AlgebraicGeometry.Etale i := hi
     let : PseudoCoherent f := hf
     exact inferInstance
 
@@ -149,15 +151,15 @@ is flat, and the chart criterion is assembled from the two using preservation un
 postcomposition with an étale morphism. -/
 theorem pseudoCoherent_isEtaleLocalOnSourceAndTarget
     (hsrc : MorphismProperty.IsLocalAtSource
-      (@PseudoCoherent.{u} : MorphismProperty Scheme.{u}) Scheme.etalePrecoverage) :
-    IsEtaleLocalOnSourceAndTarget (@PseudoCoherent.{u} : MorphismProperty Scheme.{u}) := by
+      (@PseudoCoherent.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) AlgebraicGeometry.Scheme.etalePrecoverage) :
+    IsEtaleLocalOnSourceAndTarget (@PseudoCoherent.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) := by
   let := hsrc
   let := PseudoCoherent.respectsRight_etale.{u}
   refine
     { precomp := respectsLeft_etale_of_isLocalAtSource _
       pullbackSnd_of_etale := fun f hf g hg => ?_
       iff_forall_exists_etale_neighborhood := fun f => ?_ }
-  · let : Etale g := hg
+  · let : AlgebraicGeometry.Etale g := hg
     let : PseudoCoherent f := hf
     exact pseudoCoherent_pullback_snd f g
   · classical
@@ -168,11 +170,11 @@ theorem pseudoCoherent_isEtaleLocalOnSourceAndTarget
       (ofArrows_mem_etalePrecoverage_iff.mpr ⟨fun x => ⟨x, u x, hu x⟩, ha⟩) ?_
     rintro W g ⟨x⟩
     rw [← hcomm x]
-    exact MorphismProperty.RespectsRight.postcomp (Q := @Etale) (b x) (hb x) (k x) (hP x)
+    exact MorphismProperty.RespectsRight.postcomp (Q := @AlgebraicGeometry.Etale) (b x) (hb x) (k x) (hP x)
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -197,16 +199,16 @@ unconditional statement, which carries the `@[stacks 06BS]` registration, is
 discharging `hsrc`. -/
 theorem isPseudoCoherent_of_isPullback_of_isFlat
     (hsrc : MorphismProperty.IsLocalAtSource
-      (@_root_.AlgebraicGeometry.PseudoCoherent.{u} : MorphismProperty Scheme.{u})
-      Scheme.etalePrecoverage)
+      (@AlgebraicGeometry.PseudoCoherent.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.etalePrecoverage)
     {X Y Y' Z : AlgebraicSpaces B S hS} {f : X ⟶ Z} {g : Y ⟶ Z} {f' : Y' ⟶ Y} {g' : Y' ⟶ X}
     (sq : IsPullback f' g' g f) (hflat : IsFlat B S hS f.hom)
     (hf : IsPseudoCoherent B S hS g.hom) :
     IsPseudoCoherent B S hS g'.hom :=
   holdsOnEveryEtaleChart_of_isPullback_of_isFlat B S hS
-    (@_root_.AlgebraicGeometry.PseudoCoherent.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.PseudoCoherent.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (pseudoCoherent_isEtaleLocalOnSourceAndTarget hsrc)
-    (fun a c hc ha => @_root_.AlgebraicGeometry.pseudoCoherent_pullback_snd _ _ _ a c hc ha)
+    (fun a c hc ha => @pseudoCoherent_pullback_snd _ _ _ a c hc ha)
     sq hflat hf
 
 /-- **Stacks Project, Tag 06BS**, in the `pullback` spelling: if `f : X ⟶ Y` is a pseudo-coherent
@@ -218,8 +220,8 @@ and is likewise dischargeable by
 `AlgebraicGeometry.PseudoCoherent.isLocalAtSource_etalePrecoverage`. -/
 theorem isPseudoCoherent_pullback_snd
     (hsrc : MorphismProperty.IsLocalAtSource
-      (@_root_.AlgebraicGeometry.PseudoCoherent.{u} : MorphismProperty Scheme.{u})
-      Scheme.etalePrecoverage)
+      (@AlgebraicGeometry.PseudoCoherent.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.etalePrecoverage)
     {X Y Y' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y)
     (hg : IsFlat B S hS g.hom)
     (hf : IsPseudoCoherent B S hS f.hom) :
@@ -237,7 +239,7 @@ theorem isPseudoCoherent_baseChange_of_isFlat
     (hf : IsPseudoCoherent B S hS g.hom) :
     IsPseudoCoherent B S hS g'.hom :=
   isPseudoCoherent_of_isPullback_of_isFlat B S hS
-    _root_.AlgebraicGeometry.PseudoCoherent.isLocalAtSource_etalePrecoverage.{u} sq hflat hf
+    AlgebraicGeometry.PseudoCoherent.isLocalAtSource_etalePrecoverage.{u} sq hflat hf
 
 /-- **Stacks 06BS** in the `pullback` spelling: if `f : X ⟶ Y` is a pseudo-coherent morphism of
 algebraic spaces over `S` and `g : Y' ⟶ Y` is flat, then the projection `X ×_Y Y' ⟶ Y'` is
@@ -247,10 +249,11 @@ theorem isPseudoCoherent_pullback_snd_of_isFlat
     (hg : IsFlat B S hS g.hom) (hf : IsPseudoCoherent B S hS f.hom) :
     IsPseudoCoherent B S hS (Limits.pullback.snd f.hom g.hom) :=
   isPseudoCoherent_pullback_snd B S hS
-    _root_.AlgebraicGeometry.PseudoCoherent.isLocalAtSource_etalePrecoverage.{u} f g hg hf
+    AlgebraicGeometry.PseudoCoherent.isLocalAtSource_etalePrecoverage.{u} f g hg hf
 
 end Space
 
 end AlgebraicGeometry
 
 end
+end Stacks

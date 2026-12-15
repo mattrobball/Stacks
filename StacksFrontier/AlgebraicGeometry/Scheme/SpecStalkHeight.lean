@@ -35,6 +35,7 @@ point.
 * [Stacks Project, Tag 0A21](https://stacks.math.columbia.edu/tag/0A21)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -42,54 +43,56 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The Krull dimension of the stalk of `Spec R` at a point is the height of the corresponding
 prime of `R`. -/
-public theorem ringKrullDim_stalk_spec (R : CommRingCat.{u}) (x : Spec R) :
-    ringKrullDim ((Spec R).presheaf.stalk x) = x.asIdeal.height := by
+public theorem ringKrullDim_stalk_spec (R : CommRingCat.{u}) (x : AlgebraicGeometry.Spec R) :
+    ringKrullDim ((AlgebraicGeometry.Spec R).presheaf.stalk x) = x.asIdeal.height := by
   have := x.isPrime
-  let _ : Algebra ↥R ↥((Spec R).presheaf.stalk x) := StructureSheaf.stalkAlgebra (↥R) x
-  have : IsLocalization.AtPrime (↥((Spec R).presheaf.stalk x)) x.asIdeal :=
-    StructureSheaf.IsLocalization.to_stalk R x
+  let _ : Algebra ↥R ↥((AlgebraicGeometry.Spec R).presheaf.stalk x) := AlgebraicGeometry.StructureSheaf.stalkAlgebra (↥R) x
+  have : IsLocalization.AtPrime (↥((AlgebraicGeometry.Spec R).presheaf.stalk x)) x.asIdeal :=
+    AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk R x
   exact IsLocalization.AtPrime.ringKrullDim_eq_height x.asIdeal _
 
 /-- The canonical isomorphism between the residue field of the prime of `x` and the residue
 field of `Spec R` at `x` is linear over any base ring `k` mapping to `R`. -/
 public theorem algebraMap_spec_residueField (k R : Type u) [CommRing k] [CommRing R]
-    [Algebra k R] (x : Spec (.of R)) :
+    [Algebra k R] (x : AlgebraicGeometry.Spec (.of R)) :
     haveI := x.isPrime
     CommRingCat.ofHom (algebraMap k x.asIdeal.ResidueField) ≫
-        (Scheme.Spec.residueFieldIso (.of R) x).inv =
-      (Scheme.ΓSpecIso (.of k)).inv ≫
-        (Spec.map (CommRingCat.ofHom (algebraMap k R))).appTop ≫
-        (Spec (.of R)).Γevaluation x := by
+        (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of R) x).inv =
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k R))).appTop ≫
+        (AlgebraicGeometry.Spec (.of R)).Γevaluation x := by
   have := x.isPrime
-  have h0 : (Scheme.ΓSpecIso (.of R)).inv ≫ (Spec (.of R)).Γevaluation x =
+  have h0 : (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫ (AlgebraicGeometry.Spec (.of R)).Γevaluation x =
       CommRingCat.ofHom (algebraMap R x.asIdeal.ResidueField) ≫
-        (Scheme.Spec.residueFieldIso (.of R) x).inv :=
-    (Scheme.Spec.algebraMap_residueFieldIso_inv (.of R) x).symm
-  rw [← Scheme.ΓSpecIso_inv_naturality_assoc, h0, ← Category.assoc]
+        (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of R) x).inv :=
+    (AlgebraicGeometry.Scheme.Spec.algebraMap_residueFieldIso_inv (.of R) x).symm
+  rw [← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality_assoc, h0, ← Category.assoc]
   congr 1
 
 /-- The residue field of `Spec R` at a point `x` has the same transcendence degree over a base
 ring `k` mapping to `R` as the residue field of the prime of `x`. -/
 public theorem trdeg_spec_residueField (k R : Type u) [CommRing k] [CommRing R] [Algebra k R]
-    (x : Spec (.of R)) :
+    (x : AlgebraicGeometry.Spec (.of R)) :
     haveI := x.isPrime
-    letI : Algebra k ((Spec (.of R)).residueField x) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫
-        (Spec.map (CommRingCat.ofHom (algebraMap k R))).appTop ≫
-        (Spec (.of R)).Γevaluation x).hom.toAlgebra
-    Algebra.trdeg k ((Spec (.of R)).residueField x) = Algebra.trdeg k x.asIdeal.ResidueField := by
+    letI : Algebra k ((AlgebraicGeometry.Spec (.of R)).residueField x) :=
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k R))).appTop ≫
+        (AlgebraicGeometry.Spec (.of R)).Γevaluation x).hom.toAlgebra
+    Algebra.trdeg k ((AlgebraicGeometry.Spec (.of R)).residueField x) = Algebra.trdeg k x.asIdeal.ResidueField := by
   have := x.isPrime
-  let _ : Algebra k ((Spec (.of R)).residueField x) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫
-      (Spec.map (CommRingCat.ofHom (algebraMap k R))).appTop ≫
-      (Spec (.of R)).Γevaluation x).hom.toAlgebra
+  let _ : Algebra k ((AlgebraicGeometry.Spec (.of R)).residueField x) :=
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k R))).appTop ≫
+      (AlgebraicGeometry.Spec (.of R)).Γevaluation x).hom.toAlgebra
   exact (AlgEquiv.trdeg_eq (AlgEquiv.ofCommutes
-    (Scheme.Spec.residueFieldIso (.of R) x).symm.commRingCatIsoToRingEquiv
+    (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of R) x).symm.commRingCatIsoToRingEquiv
     fun a ↦ congr($(algebraMap_spec_residueField k R x).hom a))).symm
 
 end AlgebraicGeometry
 
 end
+end Stacks

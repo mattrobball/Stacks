@@ -294,7 +294,7 @@ public theorem cohomology_derivedLimit_projection_mono_on_stalk {X : TopCat.{u}}
       epi_map_difference (K ⋙ R)
         (DerivedCategory.homologyFunctor P (m - 1) ⋙ E) (hlimOne U hU)
     have : Mono ((DerivedCategory.homologyFunctor P m ⋙ E).map T'.mor₁) :=
-      _root_.mono_homology_eval_of_epi E T' hT m
+      mono_homology_eval_of_epi E T' hT m
     have hproj : Mono ((DerivedCategory.homologyFunctor P m ⋙ E).map
         (T'.mor₁ ≫ Pi.π (fun n : ℕ ↦ (K ⋙ R).obj (⟨n⟩ : ℕᵒᵖ)) n₀)) :=
       mono_projection_of_difference (K ⋙ R) T'.mor₁ (comp_distTriang_mor_zero₁₂ T' hT)
@@ -320,7 +320,7 @@ public theorem cohomology_derivedLimit_projection_mono_on_stalk {X : TopCat.{u}}
         ((PresheafOfModules.toPresheaf O.obj).map (H.map φ))))
     exact mono_stalkFunctor_map_sheafifyMap x _ hstalk
   let e := sheafificationCohomologyPresheafIso O m
-  exact (NatIso.mono_map_iff (Functor.isoWhiskerRight e T) φ).1 hsheafify
+  exact (CategoryTheory.NatIso.mono_map_iff (Functor.isoWhiskerRight e T) φ).1 hsheafify
 
 /-! ### Convergence of the truncation tower -/
 
@@ -503,7 +503,7 @@ public theorem isIso_to_isDerivedLimit_truncGETower_of_local_vanishing {X : TopC
   have hcomp : IsIso (S.map (H.map c) ≫
       S.map (H.map (pr ≫ Pi.π (fun n : ℕ ↦ K.obj ⟨n⟩) N))) := by
     rw [← S.map_comp, ← H.map_comp, hc N]
-    have := DerivedCategory.isIso_homologyMap_truncGEπ_app (-(N : ℤ)) m hN E
+    have := Root.DerivedCategory.isIso_homologyMap_truncGEπ_app (-(N : ℤ)) m hN E
     exact Functor.map_isIso S (H.map ((DerivedCategory.TStructure.t.truncGEπ (-(N : ℤ))).app E))
   have : Epi (S.map (H.map (pr ≫ Pi.π (fun n : ℕ ↦ K.obj ⟨n⟩) N))) :=
     epi_of_epi (S.map (H.map c)) _

@@ -89,9 +89,10 @@ differential graded `R`-algebra.
 * [Stacks Project, Tag 09K8](https://stacks.math.columbia.edu/tag/09K8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open CochainComplex.HomComplex
 
 /- This file is stated against the admissible-sequence pretriangulated structure of Tag 09KH,
@@ -627,3 +628,4 @@ end DGFunctor
 end DifferentialGradedModule
 
 end
+end Stacks

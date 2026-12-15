@@ -72,28 +72,28 @@ variable {A : Type u} {σ : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClas
 /-- The ring of functions on the part of the cone lying over an open of `P`. The sections of
 `π_* 𝒪_L` over that open are the same thing, read as a module over the sections of `𝒪_P`. -/
 abbrev coneSections (U : Opens (ProjectiveSpectrum.top 𝒜)) : Type u :=
-  (AlgebraicGeometry.Proj (grading 𝒜)).presheaf.obj (op (pi 𝒜 ⁻¹ᵁ U))
+  (AlgebraicGeometry.Proj (Truncation.grading 𝒜)).presheaf.obj (op (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ U))
 
 /-- **Restriction in the direct image of a structure sheaf is a ring homomorphism**: it is the
 restriction map of `𝒪_L` along the inclusion of preimages. -/
 theorem pushforwardStructureSheaf_map_mul {V U : Opens (ProjectiveSpectrum.top 𝒜)} (h : V ≤ U)
     (s t : coneSections 𝒜 U) :
     (show coneSections 𝒜 V from
-        (Stacks.Morphisms.pushforwardStructureSheaf (pi 𝒜)).val.map (homOfLE h).op (s * t)) =
+        (Stacks.Morphisms.pushforwardStructureSheaf (ProjAndSpecTruncation.pi 𝒜)).val.map (homOfLE h).op (s * t)) =
       (show coneSections 𝒜 V from
-          (Stacks.Morphisms.pushforwardStructureSheaf (pi 𝒜)).val.map (homOfLE h).op s) *
+          (Stacks.Morphisms.pushforwardStructureSheaf (ProjAndSpecTruncation.pi 𝒜)).val.map (homOfLE h).op s) *
         (show coneSections 𝒜 V from
-          (Stacks.Morphisms.pushforwardStructureSheaf (pi 𝒜)).val.map (homOfLE h).op t) :=
-  map_mul ((AlgebraicGeometry.Proj (grading 𝒜)).presheaf.map
-    ((Opens.map (pi 𝒜).base).map (homOfLE h)).op).hom s t
+          (Stacks.Morphisms.pushforwardStructureSheaf (ProjAndSpecTruncation.pi 𝒜)).val.map (homOfLE h).op t) :=
+  map_mul ((AlgebraicGeometry.Proj (Truncation.grading 𝒜)).presheaf.map
+    ((Opens.map (ProjAndSpecTruncation.pi 𝒜).base).map (homOfLE h)).op).hom s t
 
 /-- **The glued degreewise inclusion is multiplicative over a standard open** of a
 positive-degree homogeneous element. -/
 @[stacks 0EKG "the glued degreewise inclusion O_P(m) to pi_* O_L is multiplicative over a \
 standard open of a positive-degree homogeneous element"]
 theorem coneTwistHom_mul {f : A} {d : ℕ} (hf : f ∈ 𝒜 d) (hd : 0 < d) (i j : ℕ)
-    (x : (twistingSheaf 𝒜 (i : ℤ)).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f)))
-    (y : (twistingSheaf 𝒜 (j : ℤ)).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
+    (x : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (i : ℤ)).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f)))
+    (y : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (j : ℤ)).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
     (show coneSections 𝒜 (ProjectiveSpectrum.basicOpen 𝒜 f) from
         (coneTwistHom 𝒜 (i + j)).val.app (op (ProjectiveSpectrum.basicOpen 𝒜 f))
           (natTwistMulSection 𝒜 i j (op (ProjectiveSpectrum.basicOpen 𝒜 f)) x y)) =
@@ -114,14 +114,14 @@ restrict to them as the standard-open statement says. -/
 @[stacks 0EKG "the glued degreewise inclusion O_P(m) to pi_* O_L is multiplicative over every \
 open of P, in nonnegative degrees"]
 theorem coneTwistHom_mul_app (i j : ℕ) (U : Opens (ProjectiveSpectrum.top 𝒜))
-    (a : (twistingSheaf 𝒜 (i : ℤ)).val.obj (op U))
-    (b : (twistingSheaf 𝒜 (j : ℤ)).val.obj (op U)) :
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (i : ℤ)).val.obj (op U))
+    (b : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (j : ℤ)).val.obj (op U)) :
     (show coneSections 𝒜 U from
         (coneTwistHom 𝒜 (i + j)).val.app (op U) (natTwistMulSection 𝒜 i j (op U) a b)) =
       (show coneSections 𝒜 U from (coneTwistHom 𝒜 i).val.app (op U) a) *
         (show coneSections 𝒜 U from (coneTwistHom 𝒜 j).val.app (op U) b) := by
   refine Stacks.BasisRestriction.moduleSheafSection_ext_onBasis
-    (Stacks.Morphisms.pushforwardStructureSheaf (pi 𝒜)) (positiveBasicOpen 𝒜)
+    (Stacks.Morphisms.pushforwardStructureSheaf (ProjAndSpecTruncation.pi 𝒜)) (positiveBasicOpen 𝒜)
     (isBasis_positiveBasicOpen 𝒜) _ _ fun p hle => ?_
   have hd : 0 < Classical.choose p.property := (Classical.choose_spec p.property).1
   have hf : p.val ∈ 𝒜 (Classical.choose p.property) := (Classical.choose_spec p.property).2
@@ -133,8 +133,8 @@ theorem coneTwistHom_mul_app (i j : ℕ) (U : Opens (ProjectiveSpectrum.top 𝒜
   have hring := pushforwardStructureSheaf_map_mul 𝒜 hle
     ((coneTwistHom 𝒜 i).val.app (op U) a) ((coneTwistHom 𝒜 j).val.app (op U) b)
   have hloc := coneTwistHom_mul 𝒜 hf hd i j
-    ((twistingSheaf 𝒜 (i : ℤ)).val.map (homOfLE hle).op a)
-    ((twistingSheaf 𝒜 (j : ℤ)).val.map (homOfLE hle).op b)
+    ((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (i : ℤ)).val.map (homOfLE hle).op a)
+    ((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (j : ℤ)).val.map (homOfLE hle).op b)
   refine hL.symm.trans (Eq.trans ?_ hring.symm)
   refine Eq.trans ?_ (congrArg₂ (· * ·) hRa hRb)
   exact (congrArg _ hbil).trans hloc

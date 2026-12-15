@@ -98,9 +98,9 @@ namespace TopCat.Presheaf
 /-- **The germ of the global sections of a presheaf on a one-point space is an isomorphism.** The
 whole space is the only open neighbourhood of the point, so the colimit computing the stalk is
 attained at `⊤`. -/
-theorem isIso_Γgerm_of_subsingleton {C : Type u} [Category.{v} C] [HasColimits.{v} C]
+theorem _root_.Stacks.TopCat.Presheaf.isIso_Γgerm_of_subsingleton {C : Type u} [Category.{v} C] [HasColimits.{v} C]
     {X : TopCat.{v}} [Subsingleton X] (F : X.Presheaf C) (x : X) : IsIso (F.Γgerm x) :=
-  isIso_Γgerm_of_forall_eq_top F x (forall_eq_top_of_specializes x fun z => by
+  Stacks.TopCat.Presheaf.isIso_Γgerm_of_forall_eq_top F x (Stacks.TopCat.Presheaf.forall_eq_top_of_specializes x fun z => by
     have hz : z = x := Subsingleton.elim z x
     subst hz
     exact specializes_rfl)
@@ -118,9 +118,9 @@ variable {X U : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.
 isomorphism.** The generic fibre of an étale morphism of integral schemes is a one-point scheme,
 so its global functions are its local ring at that point. -/
 theorem isIso_germ_top_genericFibrePoint :
-    IsIso ((pullback g (genericPointInclusion X)).presheaf.germ ⊤
-      (genericFibrePoint g) trivial) :=
-  have : Subsingleton ↥(pullback g (genericPointInclusion X)) :=
+    IsIso ((Limits.pullback g (genericPointInclusion X)).presheaf.germ ⊤
+      (genericFibrePoint g) _root_.trivial) :=
+  have : Subsingleton ↥(Limits.pullback g (genericPointInclusion X)) :=
     subsingleton_pullback_genericPointInclusion g
   TopCat.Presheaf.isIso_Γgerm_of_subsingleton _ _
 
@@ -182,27 +182,27 @@ it produces is the image of a section of `j_* 𝐆_{m,K}` over `U`, which is the
 of the fundamental exact sequence of Stacks 03RI consumes. -/
 theorem exists_genericFibreOrd_eq_and_forall_ord_eq_zero {y : U} (hco : coheight y = 1)
     (hdvr : IsDiscreteValuationRing (U.presheaf.stalk y)) (n : ℤ) :
-    ∃ (V : U.Opens) (a : (Γ(pullback g (genericPointInclusion X), ⊤))ˣ),
+    ∃ (V : U.Opens) (a : (Γ(Limits.pullback g (genericPointInclusion X), ⊤))ˣ),
       y ∈ V ∧ genericFibreOrd g y (Additive.ofMul a) = n ∧
         ∀ z ∈ V, z ≠ y → genericFibreOrd g z (Additive.ofMul a) = 0 := by
   obtain ⟨V, f, hyV, hf0, hfy, hfz⟩ :=
-    Scheme.exists_ord_eq_and_forall_ord_eq_zero_of_isDiscreteValuationRing hco hdvr n
+    AlgebraicGeometry.Scheme.exists_ord_eq_and_forall_ord_eq_zero_of_isDiscreteValuationRing hco hdvr n
   obtain ⟨a, ha⟩ := surjective_units_map_genericFibreToFunctionField g (Units.mk0 f hf0)
-  have hav : genericFibreToFunctionField g (a : Γ(pullback g (genericPointInclusion X), ⊤))
+  have hav : genericFibreToFunctionField g (a : Γ(Limits.pullback g (genericPointInclusion X), ⊤))
       = f := congrArg Units.val ha
   exact ⟨V, a, hyV, by simpa [hav] using hfy, fun z hz hzy => by simpa [hav] using hfz z hz hzy⟩
 
 /-- **The same with the discrete valuation hypothesis discharged from normality of the base.** An
 étale `X`-scheme over a normal `X` is normal by Stacks 0BQL, and the local ring of a locally
 Noetherian normal scheme at a codimension-one point is a discrete valuation ring. -/
-theorem exists_genericFibreOrd_eq_and_forall_ord_eq_zero_of_isNormal [IsNormal X] {y : U}
+theorem exists_genericFibreOrd_eq_and_forall_ord_eq_zero_of_isNormal [AlgebraicGeometry.IsNormal X] {y : U}
     (hco : coheight y = 1) (n : ℤ) :
-    ∃ (V : U.Opens) (a : (Γ(pullback g (genericPointInclusion X), ⊤))ˣ),
+    ∃ (V : U.Opens) (a : (Γ(Limits.pullback g (genericPointInclusion X), ⊤))ˣ),
       y ∈ V ∧ genericFibreOrd g y (Additive.ofMul a) = n ∧
         ∀ z ∈ V, z ≠ y → genericFibreOrd g z (Additive.ofMul a) = 0 :=
-  have : IsNormal U := isNormal_of_etale g
+  have : AlgebraicGeometry.IsNormal U := AlgebraicGeometry.isNormal_of_etale g
   exists_genericFibreOrd_eq_and_forall_ord_eq_zero g hco
-    (isDiscreteValuationRing_stalk_of_coheight_eq_one hco) n
+    (AlgebraicGeometry.isDiscreteValuationRing_stalk_of_coheight_eq_one hco) n
 
 end Ord
 

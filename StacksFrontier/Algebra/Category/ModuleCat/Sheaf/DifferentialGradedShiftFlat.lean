@@ -64,13 +64,15 @@ identity below is checked on local sections `x ⊗ y`.
 * [Stacks Project, Tag 0FRY](https://stacks.math.columbia.edu/tag/0FRY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe t m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})] {Osharp : Sheaf J CommRingCat.{t}}
@@ -182,7 +184,7 @@ namespace RelativeTensor
 
 section Graded
 
-variable {A : GradedAlgebra.{t, m} (toRingCat J Osharp)}
+variable {A : GradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- The datum exhibiting a right graded `A`-module `Q` as the degree `k` shift of a right graded
 `A`-module `P`: degree `n` of `Q` is degree `n + k` of `P`, compatibly with the right actions. -/
@@ -458,7 +460,7 @@ end Graded
 section DifferentialGraded
 
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{m}] [HasSheafify J AddCommGrpCat.{m}]
-  {A : DifferentialGradedAlgebra.{t, m} (toRingCat J Osharp)}
+  {A : DifferentialGradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- A local section `x ⊗ y` of the relative tensor product is linear in the first factor. -/
 theorem tmul_zsmul_left (P : GradedModule.{t, m, m} A.toGradedAlgebra)
@@ -499,12 +501,12 @@ theorem dgTensor_d_tmul_of_eq (P : DifferentialGradedModule.{t, m, m} A)
             (PresheafOfModules.Hom.app (gdN N b).val X w) := by
   subst hn
   have hd : (dgTensor P N).d n (n + 1) =
-      (PresheafOfModules.sheafification (R := toRingCat J Osharp)
-        (𝟙 (toRingCat J Osharp).obj)).map (dgTensorDiffPre P N n) :=
-    congrArg (fun φ ↦ (PresheafOfModules.sheafification (R := toRingCat J Osharp)
-      (𝟙 (toRingCat J Osharp).obj)).map φ) (CochainComplex.of_d _ _ n)
+      (PresheafOfModules.sheafification (R := CategoryTheory.Sheaf.toRingCat J Osharp)
+        (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).map (dgTensorDiffPre P N n) :=
+    congrArg (fun φ ↦ (PresheafOfModules.sheafification (R := CategoryTheory.Sheaf.toRingCat J Osharp)
+      (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).map φ) (CochainComplex.of_d _ _ n)
   rw [hd]
-  refine (PresheafOfModules.unit_naturality_apply (α := 𝟙 (toRingCat J Osharp).obj)
+  refine (PresheafOfModules.unit_naturality_apply (α := 𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
     (φ := dgTensorDiffPre P N n) X _).trans ?_
   refine (congrArg (PresheafOfModules.Hom.app (gradedTensorUnit (gP P) (gN N) (n + 1)) X)
     (PresheafOfModules.hom_congr_apply' (gradedTensorπ_dgTensorDiffPre (P := P) N n) X
@@ -587,7 +589,7 @@ tensor product**, as complexes of `O`-modules: `Q ⊗_A N ≅ (P ⊗_A N)[k]`. -
 @[ega "II 2.1.2" "special case"]
 noncomputable def dgTensorIso :
     dgTensor Q N ≅
-      (CochainComplex.shiftFunctor (SheafOfModules.{m} (toRingCat J Osharp)) k).obj
+      (CochainComplex.shiftFunctor (SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp)) k).obj
         (dgTensor P N) :=
   HomologicalComplex.Hom.isoOfComponents
     (fun n ↦ D.toIsGradedShift.gradedTensorIso (gN N) (rfl : n + k = n + k))
@@ -601,7 +603,7 @@ theorem isKFlat (hP : IsKFlat P) : IsKFlat Q := by
   intro N hN i
   rw [HomologicalComplex.exactAt_iff_isZero_homology]
   refine (Iso.isZero_iff ((HomologicalComplex.homologyFunctor
-    (SheafOfModules.{m} (toRingCat J Osharp)) (ComplexShape.up ℤ) i).mapIso
+    (SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp)) (ComplexShape.up ℤ) i).mapIso
       (D.dgTensorIso N))).2 ?_
   exact (HomologicalComplex.exactAt_iff_isZero_homology _ i).1
     (acyclic_shiftFunctor_obj k (hP N hN) i)
@@ -617,14 +619,14 @@ end RelativeTensor
 namespace DifferentialGradedModule
 
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{m}] [HasSheafify J AddCommGrpCat.{m}]
-  {A : DifferentialGradedAlgebra.{t, m} (toRingCat J Osharp)}
+  {A : DifferentialGradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 omit [J.WEqualsLocallyBijective AddCommGrpCat.{m}] [HasSheafify J AddCommGrpCat.{m}] in
 /-- Degree `n` of the degree-one shift of a right differential graded module is degree `n + 1`
 of that module. -/
 theorem shift_piece_eq (P : DifferentialGradedModule.{t, m, m} A) {n p : ℤ} (h : n + 1 = p) :
     (RelativeTensor.gP (shift P)).piece n = (RelativeTensor.gP P).piece p :=
-  (congrArg (fun T : CochainComplex (SheafOfModules.{m} (toRingCat J Osharp)) ℤ ↦ T.X n)
+  (congrArg (fun T : CochainComplex (SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp)) ℤ ↦ T.X n)
     (shiftPackage P).shifted_complex).trans (congrArg P.complex.X h)
 
 /-- **The degree-one shift of a right differential graded module is its degree-one shift as a
@@ -683,3 +685,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

@@ -57,20 +57,20 @@ theorem coe_support_prod {W : Scheme.{u}} (F : Finset W.IdealSheafData) :
 
 /-- The stalk of an ideal sheaf at a point outside its support is the unit ideal. -/
 private theorem stalk_eq_one_of_not_mem_support {W : Scheme.{u}} (Y : W.IdealSheafData) (x : W)
-    (h : x ∉ (Y.support : Set W)) : IdealSheafData.stalk Y x = 1 := by
+    (h : x ∉ (Y.support : Set W)) : AlgebraicGeometry.IdealSheafData.stalk Y x = 1 := by
   rw [Ideal.one_eq_top]
-  exact (IdealSheafData.stalk_eq_top_iff_not_mem_support Y x).mpr h
+  exact (AlgebraicGeometry.IdealSheafData.stalk_eq_top_iff_not_mem_support Y x).mpr h
 
 /-- The stalk of a finite product of ideal sheaves is the product of the stalks. -/
 private theorem stalk_prod {W : Scheme.{u}} (F : Finset W.IdealSheafData) (x : W) :
-    IdealSheafData.stalk (∏ Y ∈ F, Y) x = ∏ Y ∈ F, IdealSheafData.stalk Y x := by
+    AlgebraicGeometry.IdealSheafData.stalk (∏ Y ∈ F, Y) x = ∏ Y ∈ F, AlgebraicGeometry.IdealSheafData.stalk Y x := by
   classical
   induction F using Finset.induction_on with
   | empty =>
     rw [Finset.prod_empty, Finset.prod_empty, Scheme.IdealSheafData.one_eq_top]
     exact stalk_eq_one_of_not_mem_support _ x fun h => h
   | insert Y F hY ih =>
-    rw [Finset.prod_insert hY, Finset.prod_insert hY, IdealSheafData.stalk_mul, ih]
+    rw [Finset.prod_insert hY, Finset.prod_insert hY, AlgebraicGeometry.IdealSheafData.stalk_mul, ih]
 
 /-- **A transversal family of regular divisors has strict normal crossings.** On a locally
 Noetherian scheme, let `F` be a finite family of effective Cartier divisors which are
@@ -115,8 +115,8 @@ theorem isStrictNormalCrossingsDivisor_prod_of_transverse
     obtain ⟨g, -, -, hg⟩ :=
       Stacks.Divisors.exists_regular_generator_at_support Y₂ x (hcart Y₂ hY₂) hx₂
     have hY₂' : Y₂ ∈ F.erase Y₁ := Finset.mem_erase.mpr ⟨hne, hY₂⟩
-    have hprod : ∏ Y ∈ F, IdealSheafData.stalk Y x =
-        IdealSheafData.stalk Y₁ x * IdealSheafData.stalk Y₂ x := by
+    have hprod : ∏ Y ∈ F, AlgebraicGeometry.IdealSheafData.stalk Y x =
+        AlgebraicGeometry.IdealSheafData.stalk Y₁ x * AlgebraicGeometry.IdealSheafData.stalk Y₂ x := by
       rw [← Finset.mul_prod_erase _ _ hY₁, ← Finset.mul_prod_erase _ _ hY₂',
         Finset.prod_eq_one, mul_one]
       intro Y hY
@@ -136,7 +136,7 @@ theorem isStrictNormalCrossingsDivisor_prod_of_transverse
       simp only [List.take_succ_cons, List.take_zero, List.prod_cons, List.prod_nil, mul_one]
       rfl
   · push Not at h2
-    have hprod : ∏ Y ∈ F, IdealSheafData.stalk Y x = IdealSheafData.stalk Y₁ x :=
+    have hprod : ∏ Y ∈ F, AlgebraicGeometry.IdealSheafData.stalk Y x = AlgebraicGeometry.IdealSheafData.stalk Y₁ x :=
       Finset.prod_eq_single_of_mem Y₁ hY₁ fun Y hY hne =>
         stalk_eq_one_of_not_mem_support Y x (h2 Y hY hne)
     have hquot : IsRegularLocalRing (W.presheaf.stalk x ⧸ Ideal.ofList [f]) := by

@@ -46,16 +46,18 @@ then live in that universe, so the abelian comparison used is Stacks 07AK at tho
 * [Stacks Project, Tag 0GR0](https://stacks.math.columbia.edu/tag/0GR0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.BiggerSiteModules Stacks.Cohomology.ModuleAbelianComparison
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The lisse-étale site -/
 
@@ -161,3 +163,4 @@ end FlatFppf
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

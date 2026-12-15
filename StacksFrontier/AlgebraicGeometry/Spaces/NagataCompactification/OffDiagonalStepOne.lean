@@ -26,15 +26,17 @@ subset of the image of `V ×_U V` whose first coordinate lies in `V` lies in tha
 * [Stacks Project, Tag 0F4B](https://stacks.math.columbia.edu/tag/0F4B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -83,11 +85,11 @@ theorem mem_range_of_mem_closure_of_fst_mem {V U X Y : (BigFppfOver B S hS)ᵒ�
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     {ψ : V ⟶ U} {ι : V ⟶ X} {q : U ⟶ Y} {π : X ⟶ Y} (hψ : IsProper B S hS ψ)
     (hπ : IsSeparated B S hS π) (hι : IsOpenImmersion B S hS ι) (h : ψ ≫ q = ι ≫ π)
-    {O : Set (points B S hS (pullback π π))}
+    {O : Set (points B S hS (Limits.pullback π π))}
     (hO : O ⊆ Set.range (pointsMap B S hS _
       (pullback.map ψ ψ (ι ≫ π) π (𝟙 V) ι q (by simp [h]) h ≫
         pullback.map (ι ≫ π) π π π ι (𝟙 X) (𝟙 Y) (by simp) (by simp))))
-    {w : points B S hS (pullback π π)} (hw : w ∈ closure O)
+    {w : points B S hS (Limits.pullback π π)} (hw : w ∈ closure O)
     (hw₁ : pointsMap B S hS _ (pullback.fst π π) w ∈ Set.range (pointsMap B S hS V ι)) :
     w ∈ Set.range (pointsMap B S hS _
       (pullback.map ψ ψ (ι ≫ π) π (𝟙 V) ι q (by simp [h]) h ≫
@@ -98,7 +100,7 @@ theorem mem_range_of_mem_closure_of_fst_mem {V U X Y : (BigFppfOver B S hS)ᵒ�
   have hj : IsOpenImmersion B S hS j :=
     (MorphismProperty.relative_isStableUnderBaseChange
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))).of_isPullback sq.flip hι
   have hjmono : Mono j := mono_of_presheaf_isOpenImmersion hj
   have hrange : Set.range (pointsMap B S hS _ j) =
@@ -128,3 +130,4 @@ end PointTopology
 end AlgebraicGeometry.Space
 
 end
+end Stacks

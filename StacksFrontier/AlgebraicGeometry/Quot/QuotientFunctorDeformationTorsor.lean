@@ -37,6 +37,7 @@ ideal (`AlgebraicGeometry.Space.QuotientSituation.relativeSquareBasePullbackIdea
 * [Stacks Project, Tag 0CZV](https://stacks.math.columbia.edu/tag/0CZV)
 -/
 
+namespace Stacks
 attribute [local instance 10000]
   AlgebraicGeometry.Space.QuotientSituation.mono_restrictBaseChangeModuleIso_inv
 attribute [local instance 10000]
@@ -49,7 +50,7 @@ attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Deformation.ToposThickening
 
 namespace CategoryTheory
@@ -84,8 +85,9 @@ attribute [-instance] CategoryTheory.IsGrothendieckAbelian.hasExt
 universe e u
 
 namespace AlgebraicGeometry.Space.QuotientSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : QuotientSituation B S hS) (hF : IsFlatOver B S hS D.X.property D.f.hom D.F)
   {T T' : SchemesOver D.Y} (h : T ⟶ T')
   (hh : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h.left))
@@ -108,7 +110,7 @@ noncomputable def deformationGroupEquiv (K : Subobject (D.baseChangeModule T)) :
       ((baseIdealTensor.{u, u + 1, u, u, u + 1, u, u, u + 1, u} (D.relativeSquareThickening h)
           (D.relativeSquareLeft h) (D.relativeSquareThickeningFirstOrderThickening h hh)).obj
           (cokernel (D.obstructionKernel h K).arrow)) :=
-  Subobject.mapHomAddEquiv (D.restrictBaseChangeModuleIso h).inv K
+  CategoryTheory.Subobject.mapHomAddEquiv (D.restrictBaseChangeModuleIso h).inv K
     ((((Stacks.SheafOfModules.Tensor.sheafTensor
         (smallEtaleRingedTopos B S hS (D.space T)).O).obj (D.quotientModule T K)).mapIso
         (D.relativeSquareBasePullbackIdealIso h hh).symm) ≪≫
@@ -198,3 +200,4 @@ theorem exists_addTorsor_quotientLifts {K : Subobject (D.baseChangeModule T)}
 end AlgebraicGeometry.Space.QuotientSituation
 
 end
+end Stacks

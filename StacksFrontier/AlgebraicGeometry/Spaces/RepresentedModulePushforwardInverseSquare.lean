@@ -157,7 +157,7 @@ universe u
 
 namespace AlgebraicGeometry.SmallEtale
 
-variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (a : X ⟶ Y)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme} (a : X ⟶ Y)
 
 /-- **The comparison of the two composite restrictions is restriction along the base change of an
 open**, in the `.hom` direction.  Over an open `V` of `Y` it is the restriction map of `𝓕^a` along
@@ -166,10 +166,10 @@ the identification of the preimage open with the base change of `V`.
 This is `AlgebraicGeometry.SmallEtale.restrictModuleBaseChangeIso_inv_app_app` for the other
 direction of the same isomorphism; the two spellings of its source and target agree by
 unfolding. -/
-public theorem restrictModuleBaseChangeIso_hom_app_app
-    (M : SheafOfModules.{u} (structureSheaf B X.obj X.property)) (V : Y.obj.Opens) :
-    Scheme.Modules.Hom.app ((restrictModuleBaseChangeIso B a).hom.app M) V =
-      M.val.presheaf.map ((baseChangeOpensIso B a).hom.app V).op :=
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.restrictModuleBaseChangeIso_hom_app_app
+    (M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B X.obj X.property)) (V : Y.obj.Opens) :
+    Scheme.Modules.Hom.app ((Stacks.AlgebraicGeometry.SmallEtale.restrictModuleBaseChangeIso B a).hom.app M) V =
+      M.val.presheaf.map ((Stacks.AlgebraicGeometry.SmallEtale.baseChangeOpensIso B a).hom.app V).op :=
   rfl
 
 end AlgebraicGeometry.SmallEtale
@@ -252,10 +252,10 @@ end Stacks.SectionsComponents
 
 namespace AlgebraicGeometry.Space
 
-attribute [local instance] BigFppfSite.hasPullbacks_schemes
+attribute [local instance] Stacks.AlgebraicGeometry.BigFppfSite.hasPullbacks_schemes
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {U' U : BigFppfOver B S hS} (k : U' ⟶ U)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {U' U : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (k : U' ⟶ U)
   (hk : yoneda.relativelyRepresentable (yoneda.map k))
 
 /-- **The comparison of the two routes round the square of small étale sites, written with the
@@ -267,51 +267,51 @@ changing it along `k` as a scheme and reading the result on the small étale sit
 
 The conjugate of `AlgebraicGeometry.Space.representedSmallEtaleBaseChangeIso` by the two
 identifications: the unit for `U'`, the comparison, and the counit for `U`. -/
-def representedSmallEtaleBaseChangeInverseIso :
-    (representedSmallEtaleEquivalence B S hS U).inverse ⋙
-        smallBaseChange B S hS (representedSpaceMap B S hS k) hk ≅
-      representedSchemeBaseChange B S hS k ⋙
-        (representedSmallEtaleEquivalence B S hS U').inverse := by
-  refine Iso.trans (Y := (representedSmallEtaleEquivalence B S hS U).inverse ⋙
-      smallBaseChange B S hS (representedSpaceMap B S hS k) hk ⋙
-      (representedSmallEtaleEquivalence B S hS U').functor ⋙
-      (representedSmallEtaleEquivalence B S hS U').inverse)
-    (Functor.isoWhiskerLeft ((representedSmallEtaleEquivalence B S hS U).inverse ⋙
-      smallBaseChange B S hS (representedSpaceMap B S hS k) hk)
-      (representedSmallEtaleEquivalence B S hS U').unitIso) ?_
-  refine Iso.trans (Y := (representedSmallEtaleEquivalence B S hS U).inverse ⋙
-      (representedSmallEtaleEquivalence B S hS U).functor ⋙
-      representedSchemeBaseChange B S hS k ⋙
-      (representedSmallEtaleEquivalence B S hS U').inverse)
+def _root_.Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeInverseIso :
+    (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse ⋙
+        Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS k) hk ≅
+      Stacks.AlgebraicGeometry.Space.representedSchemeBaseChange B S hS k ⋙
+        (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U').inverse := by
+  refine Iso.trans (Y := (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse ⋙
+      Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS k) hk ⋙
+      (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U').functor ⋙
+      (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U').inverse)
+    (Functor.isoWhiskerLeft ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse ⋙
+      Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS k) hk)
+      (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U').unitIso) ?_
+  refine Iso.trans (Y := (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse ⋙
+      (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).functor ⋙
+      Stacks.AlgebraicGeometry.Space.representedSchemeBaseChange B S hS k ⋙
+      (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U').inverse)
     (Functor.isoWhiskerRight (Functor.isoWhiskerLeft
-      (representedSmallEtaleEquivalence B S hS U).inverse
-      (representedSmallEtaleBaseChangeIso B S hS k hk))
-      (representedSmallEtaleEquivalence B S hS U').inverse) ?_
-  exact Functor.isoWhiskerRight (representedSmallEtaleEquivalence B S hS U).counitIso
-    (representedSchemeBaseChange B S hS k ⋙
-      (representedSmallEtaleEquivalence B S hS U').inverse)
+      (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse
+      (Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeIso B S hS k hk))
+      (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U').inverse) ?_
+  exact Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).counitIso
+    (Stacks.AlgebraicGeometry.Space.representedSchemeBaseChange B S hS k ⋙
+      (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U').inverse)
 
 /-- Reading an object of the small étale site of the scheme `U` on the small étale site of
 `yoneda.obj U` and base changing it is continuous. -/
-instance isContinuous_representedInverse_comp_smallBaseChange :
-    ((representedSmallEtaleEquivalence B S hS U).inverse ⋙
-        smallBaseChange B S hS (representedSpaceMap B S hS k) hk).IsContinuous
-      (representedSchemeSmallEtaleTopology B S hS U)
-      (SmallEtale.topology B S hS (yoneda.obj U')) :=
+instance _root_.Stacks.AlgebraicGeometry.Space.isContinuous_representedInverse_comp_smallBaseChange :
+    ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse ⋙
+        Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS k) hk).IsContinuous
+      (Stacks.AlgebraicGeometry.Space.representedSchemeSmallEtaleTopology B S hS U)
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj U')) :=
   @Functor.isContinuous_comp _ _ _ _ _ _ _ _ _ _ _
-    (isContinuous_representedSmallEtaleEquivalence_inverse B S hS U)
-    (isContinuous_representedSmallBaseChange B S hS k hk)
+    (Stacks.AlgebraicGeometry.Space.isContinuous_representedSmallEtaleEquivalence_inverse B S hS U)
+    (Stacks.AlgebraicGeometry.Space.isContinuous_representedSmallBaseChange B S hS k hk)
 
 /-- Base changing an object of the small étale site of the scheme `U` along `k` and reading the
 result on the small étale site of `yoneda.obj U'` is continuous. -/
-instance isContinuous_representedSchemeBaseChange_comp_representedInverse :
-    (representedSchemeBaseChange B S hS k ⋙
-        (representedSmallEtaleEquivalence B S hS U').inverse).IsContinuous
-      (representedSchemeSmallEtaleTopology B S hS U)
-      (SmallEtale.topology B S hS (yoneda.obj U')) :=
+instance _root_.Stacks.AlgebraicGeometry.Space.isContinuous_representedSchemeBaseChange_comp_representedInverse :
+    (Stacks.AlgebraicGeometry.Space.representedSchemeBaseChange B S hS k ⋙
+        (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U').inverse).IsContinuous
+      (Stacks.AlgebraicGeometry.Space.representedSchemeSmallEtaleTopology B S hS U)
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj U')) :=
   @Functor.isContinuous_comp _ _ _ _ _ _ _ _ _ _ _
-    (isContinuous_representedSchemeBaseChange B S hS k)
-    (isContinuous_representedSmallEtaleEquivalence_inverse B S hS U')
+    (Stacks.AlgebraicGeometry.Space.isContinuous_representedSchemeBaseChange B S hS k)
+    (Stacks.AlgebraicGeometry.Space.isContinuous_representedSmallEtaleEquivalence_inverse B S hS U')
 
 /-- **The functor of the identification carries the inverse-direction comparison back to
 `AlgebraicGeometry.Space.representedSmallEtaleBaseChangeIso`**, up to the counit of the
@@ -325,53 +325,53 @@ three whiskered factors only the comparison and the counit survive.
 The counit is the identity by
 `AlgebraicGeometry.Space.representedSmallEtaleEquivalence_counit_app`, but it is kept in the
 statement rather than cancelled here; see the implementation notes. -/
-theorem functor_map_representedSmallEtaleBaseChangeInverseIso_hom
-    (T : _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
-      ((BigFppfOver.toScheme B S hS).obj U) U.left.property) :
-    (representedSmallEtaleEquivalence B S hS U').functor.map
-        ((representedSmallEtaleBaseChangeInverseIso B S hS k hk).hom.app T) =
-      (representedSmallEtaleBaseChangeIso B S hS k hk).hom.app
-          ((representedSmallEtaleEquivalence B S hS U).inverse.obj T) ≫
-        (representedSchemeBaseChange B S hS k).map
-          ((representedSmallEtaleEquivalence B S hS U).counitIso.hom.app T) := by
-  change (representedSmallEtaleEquivalence B S hS U').functor.map
-      ((representedSmallEtaleEquivalence B S hS U').unitIso.hom.app
-          ((smallBaseChange B S hS (representedSpaceMap B S hS k) hk).obj
-            ((representedSmallEtaleEquivalence B S hS U).inverse.obj T)) ≫
-        (representedSmallEtaleEquivalence B S hS U').inverse.map
-          ((representedSmallEtaleBaseChangeIso B S hS k hk).hom.app
-            ((representedSmallEtaleEquivalence B S hS U).inverse.obj T)) ≫
-        (representedSmallEtaleEquivalence B S hS U').inverse.map
-          ((representedSchemeBaseChange B S hS k).map
-            ((representedSmallEtaleEquivalence B S hS U).counitIso.hom.app T))) = _
-  simp only [Functor.map_comp, representedSmallEtaleEquivalence_functor_map_unit,
-    representedSmallEtaleEquivalence_functor_map_inverse_map]
+theorem _root_.Stacks.AlgebraicGeometry.Space.functor_map_representedSmallEtaleBaseChangeInverseIso_hom
+    (T : Stacks.AlgebraicGeometry.SmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property) :
+    (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U').functor.map
+        ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeInverseIso B S hS k hk).hom.app T) =
+      (Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeIso B S hS k hk).hom.app
+          ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse.obj T) ≫
+        (Stacks.AlgebraicGeometry.Space.representedSchemeBaseChange B S hS k).map
+          ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).counitIso.hom.app T) := by
+  change (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U').functor.map
+      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U').unitIso.hom.app
+          ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS k) hk).obj
+            ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse.obj T)) ≫
+        (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U').inverse.map
+          ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeIso B S hS k hk).hom.app
+            ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse.obj T)) ≫
+        (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U').inverse.map
+          ((Stacks.AlgebraicGeometry.Space.representedSchemeBaseChange B S hS k).map
+            ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).counitIso.hom.app T))) = _
+  simp only [Functor.map_comp, Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence_functor_map_unit,
+    Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence_functor_map_inverse_map]
   exact Category.id_comp _
 
 /-- **The inverse-direction comparison composed with the comparison is the identity**, after the
 functor of the identification has been applied.  This is the form in which the compatibility of
 the two structure maps round the square consumes
 `AlgebraicGeometry.Space.functor_map_representedSmallEtaleBaseChangeInverseIso_hom`. -/
-theorem functor_map_representedSmallEtaleBaseChangeInverseIso_inv_comp
-    (T : _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
-      ((BigFppfOver.toScheme B S hS).obj U) U.left.property) :
-    (representedSmallEtaleEquivalence B S hS U').functor.map
-          ((representedSmallEtaleBaseChangeInverseIso B S hS k hk).inv.app T) ≫
-        (representedSmallEtaleBaseChangeIso B S hS k hk).hom.app
-            ((representedSmallEtaleEquivalence B S hS U).inverse.obj T) ≫
-          (representedSchemeBaseChange B S hS k).map
-            ((representedSmallEtaleEquivalence B S hS U).counitIso.hom.app T) =
-      𝟙 ((representedSmallEtaleEquivalence B S hS U').functor.obj
-        ((representedSchemeBaseChange B S hS k ⋙
-          (representedSmallEtaleEquivalence B S hS U').inverse).obj T)) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.functor_map_representedSmallEtaleBaseChangeInverseIso_inv_comp
+    (T : Stacks.AlgebraicGeometry.SmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property) :
+    (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U').functor.map
+          ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeInverseIso B S hS k hk).inv.app T) ≫
+        (Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeIso B S hS k hk).hom.app
+            ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse.obj T) ≫
+          (Stacks.AlgebraicGeometry.Space.representedSchemeBaseChange B S hS k).map
+            ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).counitIso.hom.app T) =
+      𝟙 ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U').functor.obj
+        ((Stacks.AlgebraicGeometry.Space.representedSchemeBaseChange B S hS k ⋙
+          (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U').inverse).obj T)) := by
   refine Eq.trans (congrArg
-    (fun m ↦ (representedSmallEtaleEquivalence B S hS U').functor.map
-      ((representedSmallEtaleBaseChangeInverseIso B S hS k hk).inv.app T) ≫ m)
-    (functor_map_representedSmallEtaleBaseChangeInverseIso_hom B S hS k hk T).symm) ?_
+    (fun m ↦ (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U').functor.map
+      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeInverseIso B S hS k hk).inv.app T) ≫ m)
+    (Stacks.AlgebraicGeometry.Space.functor_map_representedSmallEtaleBaseChangeInverseIso_hom B S hS k hk T).symm) ?_
   refine Eq.trans
-    (((representedSmallEtaleEquivalence B S hS U').functor.map_comp _ _).symm) ?_
-  refine Eq.trans (congrArg (representedSmallEtaleEquivalence B S hS U').functor.map
-    ((representedSmallEtaleBaseChangeInverseIso B S hS k hk).inv_hom_id_app T)) ?_
+    (((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U').functor.map_comp _ _).symm) ?_
+  refine Eq.trans (congrArg (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U').functor.map
+    ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeInverseIso B S hS k hk).inv_hom_id_app T)) ?_
   exact CategoryTheory.Functor.map_id _ _
 
 /-- **The comparison of the two base changes absorbs the counit of the identification for `U`.**
@@ -381,18 +381,18 @@ so base changing it along `k` is an identity.  It is kept in the statement of
 `CategoryTheory.Functor.map_id` cannot be made to fire there, and this is where it is cancelled —
 with both arguments of `CategoryTheory.Functor.map_id` supplied explicitly, which is what keeps
 the unifier away from the two spellings of the object. -/
-theorem representedSmallEtaleBaseChangeIso_hom_app_comp_counit
-    (T : _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
-      ((BigFppfOver.toScheme B S hS).obj U) U.left.property) :
-    (representedSmallEtaleBaseChangeIso B S hS k hk).hom.app
-          ((representedSmallEtaleEquivalence B S hS U).inverse.obj T) ≫
-        (representedSchemeBaseChange B S hS k).map
-          ((representedSmallEtaleEquivalence B S hS U).counitIso.hom.app T) =
-      (representedSmallEtaleBaseChangeIso B S hS k hk).hom.app
-        ((representedSmallEtaleEquivalence B S hS U).inverse.obj T) := by
-  refine Eq.trans (congrArg (fun m ↦ (representedSmallEtaleBaseChangeIso B S hS k hk).hom.app
-    ((representedSmallEtaleEquivalence B S hS U).inverse.obj T) ≫ m)
-    (CategoryTheory.Functor.map_id (representedSchemeBaseChange B S hS k) T)) ?_
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeIso_hom_app_comp_counit
+    (T : Stacks.AlgebraicGeometry.SmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property) :
+    (Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeIso B S hS k hk).hom.app
+          ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse.obj T) ≫
+        (Stacks.AlgebraicGeometry.Space.representedSchemeBaseChange B S hS k).map
+          ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).counitIso.hom.app T) =
+      (Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeIso B S hS k hk).hom.app
+        ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse.obj T) := by
+  refine Eq.trans (congrArg (fun m ↦ (Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeIso B S hS k hk).hom.app
+    ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse.obj T) ≫ m)
+    (CategoryTheory.Functor.map_id (Stacks.AlgebraicGeometry.Space.representedSchemeBaseChange B S hS k) T)) ?_
   exact Category.comp_id _
 
 /-- The structure sheaf of the small étale site of `yoneda.obj V` acts on a morphism of that site
@@ -401,11 +401,11 @@ identification of the two sites.  The two sheaves of rings are the same sheaf �
 `AlgebraicGeometry.Space.representedEquivSharp` being the identity says — so the statement is a
 reindexing of one restriction map and holds by unfolding.  It is stated with the morphism a
 variable, which is what makes it affordable at a use site where that morphism is a large term. -/
-theorem representedStructureRingSheaf_map_op
-    (V : BigFppfOver B S hS) {W₁ W₂ : SmallEtale B S hS (yoneda.obj V)} (g : W₁ ⟶ W₂) :
-    (representedStructureRingSheaf B S hS V).obj.map g.op =
-      (representedSchemeStructureSheaf B S hS V).obj.map
-        ((representedSmallEtaleEquivalence B S hS V).functor.map g).op := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedStructureRingSheaf_map_op
+    (V : Stacks.AlgebraicGeometry.BigFppfOver B S hS) {W₁ W₂ : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (yoneda.obj V)} (g : W₁ ⟶ W₂) :
+    (Stacks.AlgebraicGeometry.Space.representedStructureRingSheaf B S hS V).obj.map g.op =
+      (Stacks.AlgebraicGeometry.Space.representedSchemeStructureSheaf B S hS V).obj.map
+        ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS V).functor.map g).op := rfl
 
 /-- **The two routes round the square of small étale ringed sites carry the structure sheaf of the
 scheme `U` to the structure sheaf of the small étale site of `yoneda.obj U'` by the same map**, in
@@ -421,30 +421,30 @@ comparison of the index functors is carried by the functor of the identification
 one (`AlgebraicGeometry.Space.functor_map_representedSmallEtaleBaseChangeInverseIso_hom`) up to the
 counit, which
 `AlgebraicGeometry.Space.representedSmallEtaleBaseChangeIso_hom_app_comp_counit` absorbs. -/
-theorem representedStructureMapRing_inverse_square :
-    SheafOfModules.comparisonComp (representedSchemeStructureMapRing B S hS k)
-          (representedStructureMapInverse B S hS U') ≫
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedStructureMapRing_inverse_square :
+    Stacks.SheafOfModules.comparisonComp (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS k)
+          (Stacks.AlgebraicGeometry.Space.representedStructureMapInverse B S hS U') ≫
         (Functor.sheafPushforwardContinuousNatTrans
-          (representedSmallEtaleBaseChangeInverseIso B S hS k hk).hom RingCat.{u}
-          (representedSchemeSmallEtaleTopology B S hS U)
-          (SmallEtale.topology B S hS (yoneda.obj U'))).app
-          (representedStructureRingSheaf B S hS U') =
-      SheafOfModules.comparisonComp (representedStructureMapInverse B S hS U)
-        (smallBaseChangeSharp B S hS (representedSpaceMap B S hS k) hk) := by
+          (Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeInverseIso B S hS k hk).hom RingCat.{u}
+          (Stacks.AlgebraicGeometry.Space.representedSchemeSmallEtaleTopology B S hS U)
+          (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj U'))).app
+          (Stacks.AlgebraicGeometry.Space.representedStructureRingSheaf B S hS U') =
+      Stacks.SheafOfModules.comparisonComp (Stacks.AlgebraicGeometry.Space.representedStructureMapInverse B S hS U)
+        (Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS k) hk) := by
   ext : 2
   funext T
   have hJ' := Eq.trans
-    (functor_map_representedSmallEtaleBaseChangeInverseIso_hom B S hS k hk T.unop)
-    (representedSmallEtaleBaseChangeIso_hom_app_comp_counit B S hS k hk T.unop)
-  refine Eq.trans (congrArg (fun m ↦ (SheafOfModules.comparisonComp
-        (representedSchemeStructureMapRing B S hS k)
-        (representedStructureMapInverse B S hS U')).hom.app T ≫ m)
-    (representedStructureRingSheaf_map_op B S hS U'
-      ((representedSmallEtaleBaseChangeInverseIso B S hS k hk).hom.app T.unop))) ?_
+    (Stacks.AlgebraicGeometry.Space.functor_map_representedSmallEtaleBaseChangeInverseIso_hom B S hS k hk T.unop)
+    (Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeIso_hom_app_comp_counit B S hS k hk T.unop)
+  refine Eq.trans (congrArg (fun m ↦ (Stacks.SheafOfModules.comparisonComp
+        (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS k)
+        (Stacks.AlgebraicGeometry.Space.representedStructureMapInverse B S hS U')).hom.app T ≫ m)
+    (Stacks.AlgebraicGeometry.Space.representedStructureRingSheaf_map_op B S hS U'
+      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeInverseIso B S hS k hk).hom.app T.unop))) ?_
   simp only [hJ']
   exact congrArg (fun m ↦ m.hom.app
-      (op ((representedSmallEtaleEquivalence B S hS U).inverse.obj T.unop)))
-    (representedStructureMapRing_square B S hS k hk)
+      (op ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse.obj T.unop)))
+    (Stacks.AlgebraicGeometry.Space.representedStructureMapRing_square B S hS k hk)
 
 /-- **The two routes round the square of small étale ringed sites have the same direct image of
 modules**, in the orientation in which the identifications of the two sites are taken backwards:
@@ -461,19 +461,19 @@ isomorphism occurs anywhere in it, and its action on sections is
 along the component of
 `AlgebraicGeometry.Space.representedSmallEtaleBaseChangeInverseIso`.  That reading has not been
 recorded as a lemma of its own — see the implementation notes. -/
-def representedModulePushforwardInverseSquareIso :
-    smallBaseChangeModulePushforward.{u, u} B S hS (representedSpaceMap B S hS k) hk ⋙
-        representedModuleRestriction B S hS U ≅
-      representedModuleRestriction B S hS U' ⋙
-        SheafOfModules.pushforward.{u} (representedSchemeStructureMapRing B S hS k) :=
-  SheafOfModules.pushforwardComp.{u} (representedStructureMapInverse B S hS U)
-      (smallBaseChangeSharp B S hS (representedSpaceMap B S hS k) hk) ≪≫
-    (SheafOfModules.pushforwardCongr₂.{u} (SheafOfModules.comparisonComp
-        (representedSchemeStructureMapRing B S hS k) (representedStructureMapInverse B S hS U'))
-        (representedSmallEtaleBaseChangeInverseIso B S hS k hk)
-        (representedStructureMapRing_inverse_square B S hS k hk)).symm ≪≫
-    (SheafOfModules.pushforwardComp.{u} (representedSchemeStructureMapRing B S hS k)
-      (representedStructureMapInverse B S hS U')).symm
+def _root_.Stacks.AlgebraicGeometry.Space.representedModulePushforwardInverseSquareIso :
+    Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS k) hk ⋙
+        Stacks.AlgebraicGeometry.Space.representedModuleRestriction B S hS U ≅
+      Stacks.AlgebraicGeometry.Space.representedModuleRestriction B S hS U' ⋙
+        SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS k) :=
+  SheafOfModules.pushforwardComp.{u} (Stacks.AlgebraicGeometry.Space.representedStructureMapInverse B S hS U)
+      (Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS k) hk) ≪≫
+    (SheafOfModules.pushforwardCongr₂.{u} (Stacks.SheafOfModules.comparisonComp
+        (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS k) (Stacks.AlgebraicGeometry.Space.representedStructureMapInverse B S hS U'))
+        (Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeInverseIso B S hS k hk)
+        (Stacks.AlgebraicGeometry.Space.representedStructureMapRing_inverse_square B S hS k hk)).symm ≪≫
+    (SheafOfModules.pushforwardComp.{u} (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS k)
+      (Stacks.AlgebraicGeometry.Space.representedStructureMapInverse B S hS U')).symm
 
 end AlgebraicGeometry.Space
 

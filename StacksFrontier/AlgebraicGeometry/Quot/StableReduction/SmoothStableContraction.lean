@@ -44,20 +44,20 @@ rational bridge, and the identity is the empty chain of contractions of rational
 ([Stacks, Tag 0E3Q]). -/
 theorem isStableContraction_id_of_smooth (f : X ⟶ Spec (.of k)) [IsProper f] [Smooth f]
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X = 1)
-    (hg : 2 ≤ genus f) : IsStableContraction f f (𝟙 X) := by
-  have := irreducibleSpace_of_smooth_of_isIso_appTop k f inferInstance
+    (hg : 2 ≤ AlgebraicGeometry.genus f) : IsStableContraction f f (𝟙 X) := by
+  have := AlgebraicGeometry.irreducibleSpace_of_smooth_of_isIso_appTop k f inferInstance
   let : X.Over (Spec (.of k)) := ⟨f⟩
   have : Smooth (X ↘ Spec (.of k)) := ‹Smooth f›
   have hnod := Stacks.Curves.hasAtWorstNodalSingularities_of_smooth k X
-  exact (IsIteratedContractionOfRationalBridges.identity (k := k) X f).isStableContraction hdim
-    hnod (not_isRationalTail_of_irreducibleSpace k X) hg
-    (fun C _ => not_isRationalBridge_of_irreducibleSpace k X C)
+  exact (AlgebraicGeometry.IsIteratedContractionOfRationalBridges.identity (k := k) X f).isStableContraction hdim
+    hnod (AlgebraicGeometry.not_isRationalTail_of_irreducibleSpace k X) hg
+    (fun C _ => AlgebraicGeometry.not_isRationalBridge_of_irreducibleSpace k X C)
 
 /-- **A contraction of a smooth curve of genus at least two to a stable curve is an
 isomorphism**, by the uniqueness in [Stacks, Tag 0E7Q] compared with the identity. -/
 theorem isIso_of_isStableContraction_of_smooth (f : X ⟶ Spec (.of k)) [IsProper f] [Smooth f]
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X = 1)
-    (hg : 2 ≤ genus f) {gY : Y ⟶ Spec (.of k)} {c : X ⟶ Y} (hc : IsStableContraction f gY c) :
+    (hg : 2 ≤ AlgebraicGeometry.genus f) {gY : Y ⟶ Spec (.of k)} {c : X ⟶ Y} (hc : IsStableContraction f gY c) :
     IsIso c := by
   let : X.Over (Spec (.of k)) := ⟨f⟩
   have : Smooth (X ↘ Spec (.of k)) := ‹Smooth f›

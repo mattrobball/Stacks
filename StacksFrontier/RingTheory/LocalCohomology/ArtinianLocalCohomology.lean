@@ -140,7 +140,7 @@ theorem subsingleton_cechTerm_of_isIPowerTorsion (f : Fin r → A)
     (M : Type w) [AddCommGroup M] [Module A M]
     (hM : IsIPowerTorsion A M (Ideal.span (Set.range f)))
     {p : ℕ} (hp : 0 < p) :
-    Subsingleton (Cech.cechTerm f M p) := by
+    Subsingleton (Root.Cech.cechTerm f M p) := by
   refine ⟨fun x y => DFinsupp.ext fun s => ?_⟩
   have : Subsingleton (Cech.cechMod f M s.val) :=
     subsingleton_cechMod_of_isIPowerTorsion f M hM
@@ -161,9 +161,9 @@ theorem isArtinian_extendedCechComplex_X (f : Fin r → A) (M : ModuleCat.{max u
   · exact isArtinian_of_moduleCatIso (extendedCechXZeroIso f M) hA
   · obtain ⟨n, rfl⟩ : ∃ n : ℕ, i = (n : ℤ) := ⟨i.toNat, by omega⟩
     have hn : 0 < n := by exact_mod_cast hi
-    have hsub : Subsingleton ((Cech.cechComplex f M).X n) :=
+    have hsub : Subsingleton ((Root.Cech.cechComplex f M).X n) :=
       subsingleton_cechTerm_of_isIPowerTorsion f M hM hn
-    exact isArtinian_of_moduleCatIso (HomologicalComplex.extendXIso (Cech.cechComplex f M)
+    exact isArtinian_of_moduleCatIso (HomologicalComplex.extendXIso (Root.Cech.cechComplex f M)
       ComplexShape.embeddingUpNat (i := n) (i' := (n : ℤ)) (by simp)) inferInstance
 
 /-! ### The base case of Stacks 0DX0 (1) -/

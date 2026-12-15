@@ -45,9 +45,10 @@ the wanted `k[Γ]`-linear map.
   `Ext¹_{k[Γ]}(M, N) ≃ H¹(Γ, Hom_k(M, N))`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidAlgebra
+open _root_.CategoryTheory _root_.MonoidAlgebra
 
 attribute [local instance] ModuleCat.moduleOfAlgebraModule
   ModuleCat.isScalarTower_of_algebra_moduleCat
@@ -586,12 +587,12 @@ def extOneEquivGroupCohomologyOneOfBasis :
       (groupCohomology.H1π (Rep.of (Representation.linHom ρ σ))).hom :=
     (ModuleCat.epi_iff_surjective _).1 inferInstance
   have hmap : Submodule.map Φ.toLinearMap
-      (LinearMap.range (Abelian.Ext.restrictHom (k := k) (S := S) N)) =
+      (LinearMap.range (CategoryTheory.Abelian.Ext.restrictHom (k := k) (S := S) N)) =
       LinearMap.ker (groupCohomology.H1π (Rep.of (Representation.linHom ρ σ))).hom := by
     apply le_antisymm
     · rintro y ⟨x, ⟨χ, rfl⟩, rfl⟩
       rw [LinearMap.mem_ker, groupCohomology.H1π_eq_zero_iff, LinearEquiv.coe_toLinearMap]
-      have hcoe : ((Φ (Abelian.Ext.restrictHom (k := k) (S := S) N χ) :
+      have hcoe : ((Φ (CategoryTheory.Abelian.Ext.restrictHom (k := k) (S := S) N χ) :
             Γ → (V →ₗ[k] W))) =
           cocycleHom b e eV eW (ρ := ρ) (χ.hom.comp (relationModule b e).subtype) := rfl
       rw [hcoe, cocycleHom_comp_subtype b e eV eW heV heW]
@@ -607,7 +608,7 @@ def extOneEquivGroupCohomologyOneOfBasis :
       change cocycleHom b e eV eW (ρ := ρ) (ψ.comp (relationModule b e).subtype) = _
       rw [hψ, hf]
       rfl
-  exact ((Abelian.Ext.extOneQuotientEquiv (k := k) hS N).symm.trans
+  exact ((CategoryTheory.Abelian.Ext.extOneQuotientEquiv (k := k) hS N).symm.trans
     ((Submodule.Quotient.equiv _ _ Φ hmap).trans
       (LinearMap.quotKerEquivOfSurjective _ hsurj)))
 
@@ -628,3 +629,4 @@ end Main
 end MonoidAlgebra
 
 end
+end Stacks

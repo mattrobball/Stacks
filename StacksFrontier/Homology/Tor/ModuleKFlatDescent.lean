@@ -33,15 +33,17 @@ complexes of `𝒪_Y`-modules on a ringed space.
 * [Stacks Project, Tag 064M](https://stacks.math.columbia.edu/tag/064M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 open CochainComplex.KFlatBifunctor
 open scoped CategoryTheory.Prod
 
 universe v w u
 
 namespace CochainComplex.DerivedTensor.OneSided
+open scoped _root_.CochainComplex
 
 variable (R : Type u) [CommRing R] [HasDerivedCategory.{w} (ModuleCat.{u} R)]
 
@@ -113,3 +115,4 @@ theorem natTrans_ext_of_kFlatPair {E : Type*} [Category E]
 end CochainComplex.DerivedTensor.OneSided
 
 end
+end Stacks

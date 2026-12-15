@@ -91,7 +91,7 @@ The source writes the last expression of part (3) as `pr_Y^*(α) · pr_X^*(β)`;
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open Stacks.Chow AlgebraicGeometry.TorFormula
+open Stacks.Chow _root_.Stacks.AlgebraicGeometry.TorFormula
 
 universe u
 
@@ -101,7 +101,7 @@ namespace Stacks.Intersection.ExteriorProductProjections
 
 /-- A closed subscheme which is reduced is cut out by the vanishing ideal of its support. -/
 theorem vanishingIdeal_support_of_isReduced {Z : Scheme.{u}} (I : Z.IdealSheafData)
-    [IsReduced I.subscheme] : Scheme.IdealSheafData.vanishingIdeal I.support = I := by
+    [AlgebraicGeometry.IsReduced I.subscheme] : Scheme.IdealSheafData.vanishingIdeal I.support = I := by
   have h : Closeds.closure (I.subschemeι.base '' ((⊤ : Closeds I.subscheme) : Set I.subscheme)) =
       I.support := by
     apply SetLike.coe_injective
@@ -115,7 +115,7 @@ theorem vanishingIdeal_support_of_isReduced {Z : Scheme.{u}} (I : Z.IdealSheafDa
 /-- The closure of the image of the generic point of an integral closed subscheme is its
 support. -/
 theorem closure_singleton_subschemeι_genericPoint {Z : Scheme.{u}} (I : Z.IdealSheafData)
-    [IsIntegral I.subscheme] :
+    [AlgebraicGeometry.IsIntegral I.subscheme] :
     closure ({I.subschemeι.base (genericPoint I.subscheme)} : Set Z) = I.support := by
   rw [← Set.image_singleton, I.subschemeι.isClosedEmbedding.closure_image_eq,
     genericPoint_spec, Set.image_univ]
@@ -123,7 +123,7 @@ theorem closure_singleton_subschemeι_genericPoint {Z : Scheme.{u}} (I : Z.Ideal
 
 /-- An integral closed subscheme is the reduced closure of the image of its generic point. -/
 theorem integralComponentAt_subschemeι_genericPoint {Z : Scheme.{u}} (I : Z.IdealSheafData)
-    [IsIntegral I.subscheme] :
+    [AlgebraicGeometry.IsIntegral I.subscheme] :
     integralComponentAt (I.subschemeι.base (genericPoint I.subscheme)) = I := by
   have h : Closeds.closure ({I.subschemeι.base (genericPoint I.subscheme)} : Set Z) =
       I.support := SetLike.coe_injective (closure_singleton_subschemeι_genericPoint I)
@@ -133,7 +133,7 @@ theorem integralComponentAt_subschemeι_genericPoint {Z : Scheme.{u}} (I : Z.Ide
 in the image of `f`, the generic point of the subscheme lies over `x`: it lies over a point of
 the closure of `x`, and it specializes to a point lying over `x`. -/
 theorem map_subschemeι_genericPoint_eq {P Z : Scheme.{u}} (f : P ⟶ Z) (I : P.IdealSheafData)
-    [IsIntegral I.subscheme] (x : Z)
+    [AlgebraicGeometry.IsIntegral I.subscheme] (x : Z)
     (hI : (I.support : Set P) = f.base ⁻¹' closure ({x} : Set Z))
     (hx : x ∈ Set.range f.base) :
     f.base (I.subschemeι.base (genericPoint I.subscheme)) = x := by
@@ -182,16 +182,16 @@ theorem schemeDeltaDimension_subschemeι_le (k : Type u) [Field k] {Z : Scheme.{
 
 /-- A closed subscheme of a variety which is integral is again a variety. -/
 theorem isVariety_subschemeι_comp (k : Type u) [Field k] {Z : Scheme.{u}}
-    (p : Z ⟶ Spec (.of k)) [IsVariety k p] (I : Z.IdealSheafData) [IsIntegral I.subscheme] :
-    IsVariety k (I.subschemeι ≫ p) := by
+    (p : Z ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k p] (I : Z.IdealSheafData) [AlgebraicGeometry.IsIntegral I.subscheme] :
+    AlgebraicGeometry.IsVariety k (I.subschemeι ≫ p) := by
   constructor
 
 /-- The reduced closure of a point of a variety, over the base, is a variety. -/
 private theorem isVariety_closure_subschemeι_comp (k : Type u) [Field k] {Z : Scheme.{u}}
-    (p : Z ⟶ Spec (.of k)) [IsVariety k p] (z : Z) :
-    IsVariety k ((Scheme.IdealSheafData.vanishingIdeal
+    (p : Z ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k p] (z : Z) :
+    AlgebraicGeometry.IsVariety k ((Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({z} : Set Z))).subschemeι ≫ p) :=
-  haveI := Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure z
+  haveI := AlgebraicGeometry.Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure z
   isVariety_subschemeι_comp k p _
 
 /-! ### The products `V × Y` and `X × W` -/
@@ -213,20 +213,20 @@ theorem mem_range_snd [Nonempty X] (y : Y) : y ∈ Set.range (pullback.snd sX sY
     (Subsingleton.elim (α := Spec (.of k)) _ _)
   exact ⟨z, hz⟩
 
-variable [IsAlgClosed k] [IsVariety k sX] [IsVariety k sY]
+variable [IsAlgClosed k] [AlgebraicGeometry.IsVariety k sX] [AlgebraicGeometry.IsVariety k sY]
 
 /-- **`V × Y` is integral.** Over an algebraically closed field the inverse image under `pr_X` of
 the reduced closure `V` of a point of `X` is the product `V ×_k Y` of two varieties, which is a
 variety by Tag 05P3. -/
 instance isIntegral_comap_fst (x : X) :
-    IsIntegral ((Scheme.IdealSheafData.vanishingIdeal
+    AlgebraicGeometry.IsIntegral ((Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({x} : Set X))).comap (pullback.fst sX sY)).subscheme := by
-  have : IsIntegral (Scheme.IdealSheafData.vanishingIdeal
+  have : AlgebraicGeometry.IsIntegral (Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({x} : Set X))).subscheme :=
-    Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x
+    AlgebraicGeometry.Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x
   have := isVariety_subschemeι_comp k sX
     (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X)))
-  have := isVariety_pullback k ((Scheme.IdealSheafData.vanishingIdeal
+  have := AlgebraicGeometry.isVariety_pullback k ((Scheme.IdealSheafData.vanishingIdeal
     (Closeds.closure ({x} : Set X))).subschemeι ≫ sX) sY
   have : Nonempty ((Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({x} : Set X))).comap (pullback.fst sX sY)).subscheme :=
@@ -238,7 +238,7 @@ subscheme of `X ×_S Y`, is the fibre product `X ×_S closure {y}`. -/
 def pointClosureFibreSndIso {S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (y : Y) :
     (((Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure ({y} : Set Y))).comap (pullback.snd f g)).subscheme) ≅
-      pullback f ((Scheme.IdealSheafData.vanishingIdeal
+      Limits.pullback f ((Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure ({y} : Set Y))).subschemeι ≫ g) :=
   ((Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({y} : Set Y))).comapIso (pullback.snd f g)).trans
@@ -247,14 +247,14 @@ def pointClosureFibreSndIso {S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (y : Y)
 
 /-- **`X × W` is integral**, by Tag 05P3. -/
 instance isIntegral_comap_snd (y : Y) :
-    IsIntegral ((Scheme.IdealSheafData.vanishingIdeal
+    AlgebraicGeometry.IsIntegral ((Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({y} : Set Y))).comap (pullback.snd sX sY)).subscheme := by
-  have : IsIntegral (Scheme.IdealSheafData.vanishingIdeal
+  have : AlgebraicGeometry.IsIntegral (Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({y} : Set Y))).subscheme :=
-    Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure y
+    AlgebraicGeometry.Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure y
   have := isVariety_subschemeι_comp k sY
     (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({y} : Set Y)))
-  have := isVariety_pullback k sX ((Scheme.IdealSheafData.vanishingIdeal
+  have := AlgebraicGeometry.isVariety_pullback k sX ((Scheme.IdealSheafData.vanishingIdeal
     (Closeds.closure ({y} : Set Y))).subschemeι ≫ sY)
   have : Nonempty ((Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({y} : Set Y))).comap (pullback.snd sX sY)).subscheme :=
@@ -270,7 +270,7 @@ theorem topologicalKrullDim_comap_fst (x : X) :
   have := isVariety_closure_subschemeι_comp k sX x
   rw [IsHomeomorph.topologicalKrullDim_eq _
       (pointClosureFibreIso sX sY x).hom.homeomorph.isHomeomorph,
-    topologicalKrullDim_pullback_of_isVariety, topologicalKrullDim_subscheme,
+    AlgebraicGeometry.topologicalKrullDim_pullback_of_isVariety, topologicalKrullDim_subscheme,
     Scheme.IdealSheafData.coe_support_vanishingIdeal, Closeds.coe_closure]
 
 omit [IsAlgClosed k] in
@@ -282,7 +282,7 @@ theorem topologicalKrullDim_comap_snd (y : Y) :
   have := isVariety_closure_subschemeι_comp k sY y
   rw [IsHomeomorph.topologicalKrullDim_eq _
       (pointClosureFibreSndIso sX sY y).hom.homeomorph.isHomeomorph,
-    topologicalKrullDim_pullback_of_isVariety, topologicalKrullDim_subscheme,
+    AlgebraicGeometry.topologicalKrullDim_pullback_of_isVariety, topologicalKrullDim_subscheme,
     Scheme.IdealSheafData.coe_support_vanishingIdeal, Closeds.coe_closure]
 
 /-- **`dim(V × W) ≤ dim V + dim W`.** The support of the product `closure {x} ×_k closure {y}`
@@ -294,21 +294,21 @@ theorem topologicalKrullDim_support_exteriorProductIdeal_le (x : X) (y : Y) (r s
     (hx : topologicalKrullDim (closure ({x} : Set X)) = (r : WithBot ℕ∞))
     (hy : topologicalKrullDim (closure ({y} : Set Y)) ≤ (s : WithBot ℕ∞)) :
     topologicalKrullDim ((exteriorProductIdeal sX sY x y).support :
-      Set (pullback sX sY : Scheme.{u})) ≤ ((s + r : ℕ) : WithBot ℕ∞) := by
+      Set (Limits.pullback sX sY : Scheme.{u})) ≤ ((s + r : ℕ) : WithBot ℕ∞) := by
   set V := (Scheme.IdealSheafData.vanishingIdeal
     (Closeds.closure ({x} : Set X))).comap (pullback.fst sX sY) with hV
   set q : V.subscheme ⟶ Y := V.subschemeι ≫ pullback.snd sX sY with hq
   have : Flat q := flat_pointClosurePullback_snd sX sY x
-  have : IsVariety k (q ≫ sY) := by constructor
+  have : AlgebraicGeometry.IsVariety k (q ≫ sY) := by constructor
   have he : topologicalKrullDim V.subscheme = topologicalKrullDim Y + (r : WithBot ℕ∞) := by
     rw [hV, topologicalKrullDim_comap_fst, hx, add_comm]
   have hpre := Stacks.Intersection.CycleFlatPullback.topologicalKrullDim_preimage_le k (q ≫ sY)
     sY q rfl r he (Closeds.closure ({y} : Set Y)) s (by rw [Closeds.coe_closure]; exact hy)
-  have hset : ((exteriorProductIdeal sX sY x y).support : Set (pullback sX sY : Scheme.{u})) =
+  have hset : ((exteriorProductIdeal sX sY x y).support : Set (Limits.pullback sX sY : Scheme.{u})) =
       V.subschemeι.base '' (V.subschemeι.base ⁻¹'
         ((pullback.snd sX sY).base ⁻¹' (Closeds.closure ({y} : Set Y) : Set Y))) := by
     rw [Set.image_preimage_eq_range_inter, show Set.range V.subschemeι.base =
-        (V.support : Set (pullback sX sY : Scheme.{u})) from V.range_subschemeι,
+        (V.support : Set (Limits.pullback sX sY : Scheme.{u})) from V.range_subschemeι,
       exteriorProductIdeal, Scheme.IdealSheafData.support_sup, ← hV]
     simp [Scheme.IdealSheafData.support_comap, Scheme.IdealSheafData.coe_support_vanishingIdeal]
   rw [hset]
@@ -370,16 +370,16 @@ theorem cycleIntersectionProduct_eq_sum_of_reindex {P A B : Scheme.{u}}
 section GenericPoints
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {X Y : Scheme.{u}} (sX : X ⟶ Spec (.of k))
-  (sY : Y ⟶ Spec (.of k)) [IsVariety k sX] [IsVariety k sY]
+  (sY : Y ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k sX] [AlgebraicGeometry.IsVariety k sY]
 
 /-- The generic point of `closure {x} × Y`, the component of `[closure {x}] × [Y]`. -/
-def fstFibreGenericPoint (x : X) : (pullback sX sY : Scheme.{u}) :=
+def fstFibreGenericPoint (x : X) : (Limits.pullback sX sY : Scheme.{u}) :=
   ((Scheme.IdealSheafData.vanishingIdeal
     (Closeds.closure ({x} : Set X))).comap (pullback.fst sX sY)).subschemeι.base
       (genericPoint _)
 
 /-- The generic point of `X × closure {y}`, the component of `[X] × [closure {y}]`. -/
-def sndFibreGenericPoint (y : Y) : (pullback sX sY : Scheme.{u}) :=
+def sndFibreGenericPoint (y : Y) : (Limits.pullback sX sY : Scheme.{u}) :=
   ((Scheme.IdealSheafData.vanishingIdeal
     (Closeds.closure ({y} : Set Y))).comap (pullback.snd sX sY)).subschemeι.base
       (genericPoint _)
@@ -472,7 +472,7 @@ theorem relativeDimension_sndFibreGenericPoint (y : Y) (s dX : ℕ)
 
 omit [IsAlgClosed k] in
 /-- The generic point of a variety of dimension `d` has relative dimension `d`. -/
-theorem relativeDimension_genericPoint {Z : Scheme.{u}} (p : Z ⟶ Spec (.of k)) [IsVariety k p]
+theorem relativeDimension_genericPoint {Z : Scheme.{u}} (p : Z ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k p]
     (d : ℕ) (hd : topologicalKrullDim Z = (d : WithBot ℕ∞)) :
     relativeDimension (fieldChowSituation k).dimensionFunction p (genericPoint Z) = d :=
   relativeDimension_eq_of_topologicalKrullDim_closure k p _ d (by
@@ -484,7 +484,7 @@ end GenericPoints
 /-- The fundamental cycle of a variety of dimension `d` has coefficient one at the generic
 point. -/
 private theorem fundamentalCycle_apply_genericPoint {k : Type u} [Field k] {Z : Scheme.{u}}
-    (p : Z ⟶ Spec (.of k)) [IsVariety k p] (d : ℕ) (hd : topologicalKrullDim Z = (d : WithBot ℕ∞)) :
+    (p : Z ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k p] (d : ℕ) (hd : topologicalKrullDim Z = (d : WithBot ℕ∞)) :
     (cycleAssociatedToClosedSubscheme (fieldChowSituation k) p (𝟙 Z) (d : ℤ)).val
       (genericPoint Z) = 1 :=
   cycleAssociatedToClosedSubscheme_isIntegral_apply_genericPoint (fieldChowSituation k) p (𝟙 Z)
@@ -494,7 +494,7 @@ private theorem fundamentalCycle_apply_genericPoint {k : Type u} [Field k] {Z : 
 generic point. -/
 private theorem eq_genericPoint_of_cycleAssociatedToClosedSubscheme_ne_zero
     (C : ChowSituation.{u}) {Y Z : Scheme.{u}} (sY : Y ⟶ C.S) [LocallyOfFiniteType sY]
-    (i : Z ⟶ Y) [IsClosedImmersion i] [IsIntegral Z] (n : ℤ) {y : Y}
+    (i : Z ⟶ Y) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z] (n : ℤ) {y : Y}
     (h : (cycleAssociatedToClosedSubscheme C sY i n).val y ≠ 0) :
     y = i (genericPoint Z) :=
   of_not_not fun hne ↦
@@ -504,8 +504,8 @@ private theorem eq_genericPoint_of_cycleAssociatedToClosedSubscheme_ne_zero
 private theorem exteriorProductWeight_apply_genericPoint (C : ChowSituation.{u})
     {X Y : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (g : Y ⟶ C.S)
     [LocallyOfFiniteType g] (n : ℤ) (x : X) (y : Y)
-    (I : (pullback f g : Scheme.{u}).IdealSheafData) [IsIntegral I.subscheme]
-    (h : exteriorProductIdeal f g x y = I) {z : (pullback f g : Scheme.{u})}
+    (I : (Limits.pullback f g : Scheme.{u}).IdealSheafData) [AlgebraicGeometry.IsIntegral I.subscheme]
+    (h : exteriorProductIdeal f g x y = I) {z : (Limits.pullback f g : Scheme.{u})}
     (hz : z = I.subschemeι (genericPoint I.subscheme))
     (hdim : relativeDimension C.dimensionFunction (pullback.fst f g ≫ f) z = n) :
     exteriorProductWeight C f g n x y z = 1 := by
@@ -518,8 +518,8 @@ integral component. -/
 private theorem eq_genericPoint_of_exteriorProductWeight_ne_zero (C : ChowSituation.{u})
     {X Y : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (g : Y ⟶ C.S)
     [LocallyOfFiniteType g] (n : ℤ) (x : X) (y : Y)
-    (I : (pullback f g : Scheme.{u}).IdealSheafData) [IsIntegral I.subscheme]
-    (h : exteriorProductIdeal f g x y = I) {z : (pullback f g : Scheme.{u})}
+    (I : (Limits.pullback f g : Scheme.{u}).IdealSheafData) [AlgebraicGeometry.IsIntegral I.subscheme]
+    (h : exteriorProductIdeal f g x y = I) {z : (Limits.pullback f g : Scheme.{u})}
     (hz : exteriorProductWeight C f g n x y z ≠ 0) :
     z = I.subschemeι (genericPoint I.subscheme) := by
   rw [exteriorProductWeight, closedSubschemeCycleCoeff_congr _ _ h] at hz
@@ -536,7 +536,7 @@ private theorem relativeDimension_eq_of_cycle_apply_ne_zero (C : ChowSituation.{
 section Coefficients
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {X Y : Scheme.{u}} (sX : X ⟶ Spec (.of k))
-  (sY : Y ⟶ Spec (.of k)) [IsVariety k sX] [IsVariety k sY]
+  (sY : Y ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k sX] [AlgebraicGeometry.IsVariety k sY]
 
 /-- The coefficient of `α × [Y]` at the generic point of `closure {x} × Y` is `α x`. -/
 theorem exteriorProduct_fundamentalCycle_apply_fstFibreGenericPoint (dY : ℕ)
@@ -576,7 +576,7 @@ theorem fundamentalCycle_exteriorProduct_apply_sndFibreGenericPoint (dX : ℕ)
 
 /-- The only components of `α × [Y]` are the products `closure {x} × Y`. -/
 theorem eq_fstFibreGenericPoint_of_exteriorProduct_fundamentalCycle_ne_zero (dY r : ℕ)
-    (α : CycleGroup (fieldChowSituation k) sX (r : ℤ)) (p : (pullback sX sY : Scheme.{u}))
+    (α : CycleGroup (fieldChowSituation k) sX (r : ℤ)) (p : (Limits.pullback sX sY : Scheme.{u}))
     (hp : (exteriorProduct (fieldChowSituation k) sX sY (r : ℤ) (dY : ℤ) α
         (cycleAssociatedToClosedSubscheme (fieldChowSituation k) sY (𝟙 Y) (dY : ℤ))).val p ≠ 0) :
     p = fstFibreGenericPoint sX sY ((pullback.fst sX sY).base p) := by
@@ -591,7 +591,7 @@ theorem eq_fstFibreGenericPoint_of_exteriorProduct_fundamentalCycle_ne_zero (dY 
 
 /-- The only components of `[X] × β` are the products `X × closure {y}`. -/
 theorem eq_sndFibreGenericPoint_of_fundamentalCycle_exteriorProduct_ne_zero (dX s : ℕ)
-    (β : CycleGroup (fieldChowSituation k) sY (s : ℤ)) (q : (pullback sX sY : Scheme.{u}))
+    (β : CycleGroup (fieldChowSituation k) sY (s : ℤ)) (q : (Limits.pullback sX sY : Scheme.{u}))
     (hq : (exteriorProduct (fieldChowSituation k) sX sY (dX : ℤ) (s : ℤ)
         (cycleAssociatedToClosedSubscheme (fieldChowSituation k) sX (𝟙 X) (dX : ℤ)) β).val q ≠ 0) :
     q = sndFibreGenericPoint sX sY ((pullback.snd sX sY).base q) := by
@@ -616,10 +616,10 @@ variable {k : Type u} [Field k] {X Y : Scheme.{u}} (sX : X ⟶ Spec (.of k))
 /-- A product of two schemes locally of finite type over a field is locally Noetherian. -/
 @[ega "I 6.6.7" "special case"]
 instance isLocallyNoetherian_pullback_of_field [LocallyOfFiniteType sX]
-    [LocallyOfFiniteType sY] : IsLocallyNoetherian (pullback sX sY : Scheme.{u}) :=
+    [LocallyOfFiniteType sY] : IsLocallyNoetherian (Limits.pullback sX sY : Scheme.{u}) :=
   LocallyOfFiniteType.isLocallyNoetherian (pullback.fst sX sY ≫ sX)
 
-variable [IsAlgClosed k] [IsVariety k sX] [IsVariety k sY]
+variable [IsAlgClosed k] [AlgebraicGeometry.IsVariety k sX] [AlgebraicGeometry.IsVariety k sY]
 
 /-- A point carrying a nonzero coefficient in the product `[closure {x} × closure {y}]_{r+s}`
 lies over `y`, for `x` of relative dimension `r` and `y` of relative dimension `s`: such a point
@@ -628,7 +628,7 @@ lie on `closure {x} × closure {y'}`, whose dimension is smaller than `r + s`. -
 theorem snd_eq_of_exteriorProductWeight_ne_zero (x : X) (y : Y) (r s : ℕ)
     (hx : relativeDimension (fieldChowSituation k).dimensionFunction sX x = r)
     (hy : relativeDimension (fieldChowSituation k).dimensionFunction sY y = s)
-    (z : (pullback sX sY : Scheme.{u}))
+    (z : (Limits.pullback sX sY : Scheme.{u}))
     (hz : exteriorProductWeight (fieldChowSituation k) sX sY ((r : ℤ) + (s : ℤ)) x y z ≠ 0) :
     (pullback.snd sX sY).base z = y := by
   obtain ⟨hzE, hzdim⟩ :=
@@ -646,7 +646,7 @@ theorem snd_eq_of_exteriorProductWeight_ne_zero (x : X) (y : Y) (r s : ℕ)
   obtain ⟨t, ht⟩ : ∃ t : ℕ, topologicalKrullDim (closure ({y'} : Set Y)) = (t : WithBot ℕ∞) :=
     ⟨_, topologicalKrullDim_closure_singleton_eq k sY y'⟩
   -- `closure {y'}` is strictly smaller than `closure {y}`
-  have hlt : IrreducibleCloseds.closureSingleton y' < IrreducibleCloseds.closureSingleton y := by
+  have hlt : TopologicalSpace.IrreducibleCloseds.closureSingleton y' < TopologicalSpace.IrreducibleCloseds.closureSingleton y := by
     refine lt_of_le_of_ne (fun a ha ↦ ?_) fun h ↦ hne ?_
     · exact closure_minimal (Set.singleton_subset_iff.2 hzy) isClosed_closure ha
     · have h' := congrArg (fun W : IrreducibleCloseds Y ↦ (W : Set Y)) h
@@ -661,8 +661,8 @@ theorem snd_eq_of_exteriorProductWeight_ne_zero (x : X) (y : Y) (r s : ℕ)
     topologicalKrullDim (closure ({y} : Set Y)) at hdimlt
   rw [ht, hsy, Nat.cast_lt] at hdimlt
   -- `z` lies on `closure {x} × closure {y'}`, which is too small
-  have hzE' : closure ({z} : Set (pullback sX sY : Scheme.{u})) ⊆
-      ((exteriorProductIdeal sX sY x y').support : Set (pullback sX sY : Scheme.{u})) := by
+  have hzE' : closure ({z} : Set (Limits.pullback sX sY : Scheme.{u})) ⊆
+      ((exteriorProductIdeal sX sY x y').support : Set (Limits.pullback sX sY : Scheme.{u})) := by
     refine closure_minimal (Set.singleton_subset_iff.2 ?_)
       (exteriorProductIdeal sX sY x y').support.isClosed
     rw [exteriorProductIdeal, Scheme.IdealSheafData.support_sup]
@@ -682,7 +682,7 @@ the two closed subvarieties `closure {x} × Y` and `X × closure {y}` of the non
 `X × Y` is the cycle of their scheme-theoretic intersection `closure {x} × closure {y}`. The two
 are Tor independent, so only `Tor_0` contributes. -/
 theorem torFormulaSubvarietyProductTotal_fibreGenericPoints
-    (hP : IsRegular (pullback sX sY : Scheme.{u})) (x : X) (y : Y) (r s : ℕ)
+    (hP : AlgebraicGeometry.IsRegular (Limits.pullback sX sY : Scheme.{u})) (x : X) (y : Y) (r s : ℕ)
     (hx : relativeDimension (fieldChowSituation k).dimensionFunction sX x = r)
     (hy : relativeDimension (fieldChowSituation k).dimensionFunction sY y = s) :
     torFormulaSubvarietyProductTotal (fieldChowSituation k) (pullback.fst sX sY ≫ sX) hP
@@ -699,7 +699,7 @@ theorem torFormulaSubvarietyProductTotal_fibreGenericPoints
     integralComponentAt_sndFibreGenericPoint sX sY y
   have hVW : V ⊔ W = exteriorProductIdeal sX sY x y := by rw [hV, hW]; rfl
   have hdimE : topologicalKrullDim ((exteriorProductIdeal sX sY x y).support :
-      Set (pullback sX sY : Scheme.{u})) ≤ ((r + s : ℕ) : WithBot ℕ∞) := by
+      Set (Limits.pullback sX sY : Scheme.{u})) ≤ ((r + s : ℕ) : WithBot ℕ∞) := by
     rw [add_comm r s]
     exact topologicalKrullDim_support_exteriorProductIdeal_le sX sY x y r s
       (topologicalKrullDim_closure_of_relativeDimension_eq k sX x r hx)
@@ -712,7 +712,7 @@ theorem torFormulaSubvarietyProductTotal_fibreGenericPoints
     rw [← coe_support_integralComponentAt, ← coe_support_integralComponentAt, ← hVdef, ← hWdef,
       ← Closeds.coe_inf, ← Scheme.IdealSheafData.support_sup, hVW]
     exact hdimE
-  obtain ⟨d, hd⟩ := exists_topologicalKrullDim_eq_natCast_of_isVariety k
+  obtain ⟨d, hd⟩ := AlgebraicGeometry.exists_topologicalKrullDim_eq_natCast_of_isVariety k
     (pullback.fst sX sY ≫ sX)
   rw [torFormulaSubvarietyProductTotal_eq_of_bound _ _ _ _ hbound, ← hVW]
   refine (cycleAssociatedToClosedSubscheme_eq_intersectionProductCycle_of_tor_subsingleton
@@ -723,7 +723,7 @@ theorem torFormulaSubvarietyProductTotal_fibreGenericPoints
   · intro z _ hzV hzW i hi
     rw [hV] at hzV ⊢
     rw [hW] at hzW ⊢
-    exact tor_subsingleton_stalk_comap_fst_comap_snd k sX sY _ _ z hzV hzW i hi
+    exact AlgebraicGeometry.tor_subsingleton_stalk_comap_fst_comap_snd k sX sY _ _ z hzV hzW i hi
 
 end Product
 
@@ -731,7 +731,7 @@ end Product
 the product of the two reduced closures. -/
 theorem exteriorProductWeight_eq_cycleAssociatedToClosedSubscheme (C : ChowSituation.{u})
     {X Y : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (g : Y ⟶ C.S)
-    [LocallyOfFiniteType g] (j : ℤ) (x : X) (y : Y) (z : (pullback f g : Scheme.{u})) :
+    [LocallyOfFiniteType g] (j : ℤ) (x : X) (y : Y) (z : (Limits.pullback f g : Scheme.{u})) :
     exteriorProductWeight C f g j x y z =
       (cycleAssociatedToClosedSubscheme C (pullback.fst f g ≫ f)
         (exteriorProductIdeal f g x y).subschemeι j).val z :=
@@ -742,21 +742,21 @@ theorem exteriorProductWeight_eq_cycleAssociatedToClosedSubscheme (C : ChowSitua
 section Main
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {X Y : Scheme.{u}} (sX : X ⟶ Spec (.of k))
-  (sY : Y ⟶ Spec (.of k)) [IsVariety k sX] [IsVariety k sY]
+  (sY : Y ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k sX] [AlgebraicGeometry.IsVariety k sY]
 
 /-- The first projection `X × Y ⟶ X` of a product of varieties is flat of relative dimension
 `dim Y`. -/
 theorem relativeDimension_pullbackFst (dY : ℕ) (hdY : topologicalKrullDim Y = (dY : WithBot ℕ∞)) :
     AlgebraicGeometry.RelativeDimension (pullback.fst sX sY) dY :=
-  relativeDimension_of_flat_of_isVariety k (pullback.fst sX sY ≫ sX) sX (pullback.fst sX sY) rfl
-    dY (by rw [topologicalKrullDim_pullback_of_isVariety, hdY])
+  AlgebraicGeometry.relativeDimension_of_flat_of_isVariety k (pullback.fst sX sY ≫ sX) sX (pullback.fst sX sY) rfl
+    dY (by rw [AlgebraicGeometry.topologicalKrullDim_pullback_of_isVariety, hdY])
 
 /-- The second projection `X × Y ⟶ Y` of a product of varieties is flat of relative dimension
 `dim X`. -/
 theorem relativeDimension_pullbackSnd (dX : ℕ) (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞)) :
     AlgebraicGeometry.RelativeDimension (pullback.snd sX sY) dX :=
-  relativeDimension_of_flat_of_isVariety k (pullback.fst sX sY ≫ sX) sY (pullback.snd sX sY)
-    pullback.condition.symm dX (by rw [topologicalKrullDim_pullback_of_isVariety, hdX, add_comm])
+  AlgebraicGeometry.relativeDimension_of_flat_of_isVariety k (pullback.fst sX sY ≫ sX) sY (pullback.snd sX sY)
+    pullback.condition.symm dX (by rw [AlgebraicGeometry.topologicalKrullDim_pullback_of_isVariety, hdX, add_comm])
 
 /-- **Stacks 0B0R, part (1)**, for varieties over an algebraically closed field:
 `pr_Y^*(β) = [X] × β` and `pr_X^*(α) = α × [Y]`. -/
@@ -786,7 +786,7 @@ theorem intersectProperly_exteriorProduct_fundamentalCycle (dX dY : ℕ)
     (hdY : topologicalKrullDim Y = (dY : WithBot ℕ∞)) (r s : ℕ)
     (α : CycleGroup (fieldChowSituation k) sX (r : ℤ))
     (β : CycleGroup (fieldChowSituation k) sY (s : ℤ)) :
-    AlgebraicCycle.IntersectProperly
+    AlgebraicGeometry.AlgebraicCycle.IntersectProperly
       (exteriorProduct (fieldChowSituation k) sX sY (r : ℤ) (dY : ℤ) α
         (cycleAssociatedToClosedSubscheme (fieldChowSituation k) sY (𝟙 Y) (dY : ℤ))).val
       (exteriorProduct (fieldChowSituation k) sX sY (dX : ℤ) (s : ℤ)
@@ -808,24 +808,24 @@ theorem intersectProperly_exteriorProduct_fundamentalCycle (dX dY : ℕ)
     relativeDimension_eq_of_cycle_apply_ne_zero (fieldChowSituation k) sX α hαx
   have hsy : relativeDimension (fieldChowSituation k).dimensionFunction sY y = s :=
     relativeDimension_eq_of_cycle_apply_ne_zero (fieldChowSituation k) sY β hβy
-  have hWset : (W : Set (pullback sX sY : Scheme.{u})) =
+  have hWset : (W : Set (Limits.pullback sX sY : Scheme.{u})) =
       closure {fstFibreGenericPoint sX sY x} := by
     rw [CycleFlatPullback.coe_eq_closure_genericPoint W, ← hw]
-  have hVset : (V : Set (pullback sX sY : Scheme.{u})) =
+  have hVset : (V : Set (Limits.pullback sX sY : Scheme.{u})) =
       closure {sndFibreGenericPoint sX sY y} := by
     rw [CycleFlatPullback.coe_eq_closure_genericPoint V, ← hv]
-  have hdimW : topologicalKrullDim (W : Set (pullback sX sY : Scheme.{u})) =
+  have hdimW : topologicalKrullDim (W : Set (Limits.pullback sX sY : Scheme.{u})) =
       ((r + dY : ℕ) : WithBot ℕ∞) := by
     rw [hWset]
     exact topologicalKrullDim_closure_of_relativeDimension_eq k _ _ _
       (by rw [relativeDimension_fstFibreGenericPoint sX sY x r dY hrx hdY]; push_cast; rfl)
-  have hdimV : topologicalKrullDim (V : Set (pullback sX sY : Scheme.{u})) =
+  have hdimV : topologicalKrullDim (V : Set (Limits.pullback sX sY : Scheme.{u})) =
       ((dX + s : ℕ) : WithBot ℕ∞) := by
     rw [hVset]
     exact topologicalKrullDim_closure_of_relativeDimension_eq k _ _ _
       (by rw [relativeDimension_sndFibreGenericPoint sX sY y s dX hsy hdX]; push_cast; rfl)
-  have hinter : ((W : Set (pullback sX sY : Scheme.{u})) ∩ (V : Set (pullback sX sY : Scheme.{u})))
-      = ((exteriorProductIdeal sX sY x y).support : Set (pullback sX sY : Scheme.{u})) := by
+  have hinter : ((W : Set (Limits.pullback sX sY : Scheme.{u})) ∩ (V : Set (Limits.pullback sX sY : Scheme.{u})))
+      = ((exteriorProductIdeal sX sY x y).support : Set (Limits.pullback sX sY : Scheme.{u})) := by
     rw [hWset, hVset, fstFibreGenericPoint, sndFibreGenericPoint,
       closure_singleton_subschemeι_genericPoint, closure_singleton_subschemeι_genericPoint,
       exteriorProductIdeal, Scheme.IdealSheafData.support_sup, Closeds.coe_inf]
@@ -833,8 +833,8 @@ theorem intersectProperly_exteriorProduct_fundamentalCycle (dX dY : ℕ)
     (topologicalKrullDim_closure_of_relativeDimension_eq k sX x r hrx)
     (topologicalKrullDim_closure_of_relativeDimension_eq k sY y s hsy).le
   have hdimP :
-      topologicalKrullDim (pullback sX sY : Scheme.{u}) = ((dX + dY : ℕ) : WithBot ℕ∞) := by
-    rw [topologicalKrullDim_pullback_of_isVariety, hdX, hdY]; push_cast; rfl
+      topologicalKrullDim (Limits.pullback sX sY : Scheme.{u}) = ((dX + dY : ℕ) : WithBot ℕ∞) := by
+    rw [AlgebraicGeometry.topologicalKrullDim_pullback_of_isVariety, hdX, hdY]; push_cast; rfl
   rw [AlgebraicGeometry.intersectProperly_iff, hinter, hdimW, hdimV, hdimP]
   refine (add_le_add hdimWV le_rfl).trans ?_
   rw [← Nat.cast_add, ← Nat.cast_add, Nat.cast_le]
@@ -844,14 +844,14 @@ theorem intersectProperly_exteriorProduct_fundamentalCycle (dX dY : ℕ)
 `Z_{r+s}(X × Y)`, the intersection product being the one of Section 43.17 on the nonsingular
 variety `X × Y`. By linearity, `(α × [Y]) · ([X] × β) = ∑ nᵢ mⱼ (Vᵢ × Y) · (X × Wⱼ)`, and each
 `(Vᵢ × Y) · (X × Wⱼ)` is `[Vᵢ × Wⱼ]`. -/
-theorem exteriorProduct_eq_intersectionProduct (hX : IsRegular X) (hY : IsRegular Y) (dX dY : ℕ)
+theorem exteriorProduct_eq_intersectionProduct (hX : AlgebraicGeometry.IsRegular X) (hY : AlgebraicGeometry.IsRegular Y) (dX dY : ℕ)
     (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞))
     (hdY : topologicalKrullDim Y = (dY : WithBot ℕ∞)) (r s : ℕ)
     (α : CycleGroup (fieldChowSituation k) sX (r : ℤ))
     (β : CycleGroup (fieldChowSituation k) sY (s : ℤ)) :
     (exteriorProduct (fieldChowSituation k) sX sY (r : ℤ) (s : ℤ) α β).val =
       torFormulaCycleIntersectionProduct (fieldChowSituation k) (pullback.fst sX sY ≫ sX)
-        (isRegular_pullback_of_isRegular sX sY hX hY) ((r : ℤ) + (s : ℤ))
+        (AlgebraicGeometry.isRegular_pullback_of_isRegular sX sY hX hY) ((r : ℤ) + (s : ℤ))
         (exteriorProduct (fieldChowSituation k) sX sY (r : ℤ) (dY : ℤ) α
           (cycleAssociatedToClosedSubscheme (fieldChowSituation k) sY (𝟙 Y) (dY : ℤ))).val
         (exteriorProduct (fieldChowSituation k) sX sY (dX : ℤ) (s : ℤ)
@@ -861,7 +861,7 @@ theorem exteriorProduct_eq_intersectionProduct (hX : IsRegular X) (hY : IsRegula
   have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace sY
   have hαfin := finite_support_of_compactSpace α.val
   have hβfin := finite_support_of_compactSpace β.val
-  have hP := isRegular_pullback_of_isRegular sX sY hX hY
+  have hP := AlgebraicGeometry.isRegular_pullback_of_isRegular sX sY hX hY
   rw [torFormulaCycleIntersectionProduct, cycleIntersectionProduct_eq_sum_of_reindex _ _ _
     α.val β.val hαfin.toFinset hβfin.toFinset (fun x hx ↦ hαfin.mem_toFinset.2 hx)
     (fun y hy ↦ hβfin.mem_toFinset.2 hy) (fstFibreGenericPoint sX sY)
@@ -932,7 +932,7 @@ pullbacks of cycles of Tag 02RB along these flat morphisms of relative dimension
 groups `Z_{dX+s}`, `Z_{s+dX}` (and their analogues) are distinct types carrying the same cycles,
 so the identities are equalities of the underlying algebraic cycles. -/
 @[stacks 0B0R]
-theorem exteriorProduct_projections (hX : IsRegular X) (hY : IsRegular Y) (dX dY : ℕ)
+theorem exteriorProduct_projections (hX : AlgebraicGeometry.IsRegular X) (hY : AlgebraicGeometry.IsRegular Y) (dX dY : ℕ)
     (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞))
     (hdY : topologicalKrullDim Y = (dY : WithBot ℕ∞)) (r s : ℕ)
     (α : CycleGroup (fieldChowSituation k) sX (r : ℤ))
@@ -947,7 +947,7 @@ theorem exteriorProduct_projections (hX : IsRegular X) (hY : IsRegular Y) (dX dY
       (exteriorProduct (fieldChowSituation k) sX sY (r : ℤ) (dY : ℤ) α
         (cycleAssociatedToClosedSubscheme (fieldChowSituation k) sY (𝟙 Y) (dY : ℤ))).val) ∧
     -- (2)
-    AlgebraicCycle.IntersectProperly
+    AlgebraicGeometry.AlgebraicCycle.IntersectProperly
       (exteriorProduct (fieldChowSituation k) sX sY (r : ℤ) (dY : ℤ) α
         (cycleAssociatedToClosedSubscheme (fieldChowSituation k) sY (𝟙 Y) (dY : ℤ))).val
       (exteriorProduct (fieldChowSituation k) sX sY (dX : ℤ) (s : ℤ)
@@ -955,14 +955,14 @@ theorem exteriorProduct_projections (hX : IsRegular X) (hY : IsRegular Y) (dX dY
     -- (3)
     ((exteriorProduct (fieldChowSituation k) sX sY (r : ℤ) (s : ℤ) α β).val =
       torFormulaCycleIntersectionProduct (fieldChowSituation k) (pullback.fst sX sY ≫ sX)
-        (isRegular_pullback_of_isRegular sX sY hX hY) ((r : ℤ) + (s : ℤ))
+        (AlgebraicGeometry.isRegular_pullback_of_isRegular sX sY hX hY) ((r : ℤ) + (s : ℤ))
         (exteriorProduct (fieldChowSituation k) sX sY (r : ℤ) (dY : ℤ) α
           (cycleAssociatedToClosedSubscheme (fieldChowSituation k) sY (𝟙 Y) (dY : ℤ))).val
         (exteriorProduct (fieldChowSituation k) sX sY (dX : ℤ) (s : ℤ)
           (cycleAssociatedToClosedSubscheme (fieldChowSituation k) sX (𝟙 X) (dX : ℤ)) β).val ∧
     (exteriorProduct (fieldChowSituation k) sX sY (r : ℤ) (s : ℤ) α β).val =
       torFormulaCycleIntersectionProduct (fieldChowSituation k) (pullback.fst sX sY ≫ sX)
-        (isRegular_pullback_of_isRegular sX sY hX hY) ((r : ℤ) + (s : ℤ))
+        (AlgebraicGeometry.isRegular_pullback_of_isRegular sX sY hX hY) ((r : ℤ) + (s : ℤ))
         (flatPullback (fieldChowSituation k) (pullback.fst sX sY ≫ sX) sX (pullback.fst sX sY)
           rfl dY (relativeDimension_pullbackFst sX sY dY hdY) (r : ℤ) α).val
         (flatPullback (fieldChowSituation k) (pullback.fst sX sY ≫ sX) sY (pullback.snd sX sY)

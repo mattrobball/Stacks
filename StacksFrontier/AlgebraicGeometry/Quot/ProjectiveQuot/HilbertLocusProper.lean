@@ -30,36 +30,38 @@ of the proof of Stacks 0DPA.
 * [Stacks Project, Tag 0BX5](https://stacks.math.columbia.edu/tag/0BX5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ProjectiveQuot
+open scoped _root_.AlgebraicGeometry
 
 variable {n r : ℕ} {P : Polynomial ℚ}
 
 /-- The inclusion of `Z_P` in the flat locus is quasi-compact: it is an open immersion with closed
 image, hence a closed embedding. -/
 instance quasiCompact_hilbertLocus_ι :
-    QuasiCompact (hilbertLocus.{u} n r P).ι := by
+    AlgebraicGeometry.QuasiCompact (hilbertLocus.{u} n r P).ι := by
   have hcl : Topology.IsClosedEmbedding (hilbertLocus.{u} n r P).ι :=
     ⟨(hilbertLocus.{u} n r P).ι.isOpenEmbedding.isEmbedding, by
-      rw [Scheme.Opens.range_ι]
+      rw [AlgebraicGeometry.Scheme.Opens.range_ι]
       exact (isClopen_hilbertLocusSet.{u} n r P).isClosed⟩
   exact ⟨fun _ _ hU => hcl.isCompact_preimage hU⟩
 
 /-- The morphism `Z_P ⟶ G` is quasi-compact. -/
-instance quasiCompact_hilbertLocusHom : QuasiCompact (hilbertLocusHom.{u} n r P) := by
+instance quasiCompact_hilbertLocusHom : AlgebraicGeometry.QuasiCompact (hilbertLocusHom.{u} n r P) := by
   have := (finitePresentation_flatLocus_hom.{u} n r P).2.1
   unfold hilbertLocusHom
   infer_instance
 
 /-- The morphism `Z_P ⟶ G` is locally of finite type. -/
 instance locallyOfFiniteType_hilbertLocusHom :
-    LocallyOfFiniteType (hilbertLocusHom.{u} n r P) := by
-  have : LocallyOfFinitePresentation (flatLocus.{u} n r P).hom :=
+    AlgebraicGeometry.LocallyOfFiniteType (hilbertLocusHom.{u} n r P) := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (flatLocus.{u} n r P).hom :=
     (finitePresentation_flatLocus_hom.{u} n r P).1
   unfold hilbertLocusHom
   infer_instance
@@ -67,25 +69,25 @@ instance locallyOfFiniteType_hilbertLocusHom :
 /-- **Valuative existence for `Z_P ⟶ G`.** -/
 theorem valuativeCriterionExistence_hilbertLocusHom
     (hp : quotRank.{u} n r P ≤ freeRank.{u} n r (regularityIndex.{u} n r P)) :
-    ValuativeCriterion.Existence (hilbertLocusHom.{u} n r P) := by
+    AlgebraicGeometry.ValuativeCriterion.Existence (hilbertLocusHom.{u} n r P) := by
   intro S
-  let ι := Spec.map (CommRingCat.ofHom (algebraMap S.R S.K))
+  let ι := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap S.R S.K))
   let e := hilbertLocusEquiv hp
-  set K₀ := (e (Spec (.of S.K))).symm S.i₁
+  set K₀ := (e (AlgebraicGeometry.Spec (.of S.K))).symm S.i₁
   obtain ⟨K₁, hK₁, hbc⟩ :=
     exists_baseChange_eq_of_valuationRing (n := n) (r := r) P S.R S.K K₀.val K₀.property
   have hK₀ : toGrassmannian hp K₀.property = S.i₁ ≫ hilbertLocusHom.{u} n r P := by
     rw [← toHilbertLocus_comp]
-    exact congrArg (· ≫ hilbertLocusHom.{u} n r P) ((e (Spec (.of S.K))).apply_symm_apply S.i₁)
+    exact congrArg (· ≫ hilbertLocusHom.{u} n r P) ((e (AlgebraicGeometry.Spec (.of S.K))).apply_symm_apply S.i₁)
   have hι : ι ≫ toGrassmannian hp hK₁ = toGrassmannian hp K₀.property := by
     rw [comp_toGrassmannian]
     congr 1
   have hbot : toGrassmannian hp hK₁ = S.i₂ := by
     let s := terminal.from (quotGrassmannian.{u} n r P)
-    let S' : ValuativeCommSq s :=
+    let S' : AlgebraicGeometry.ValuativeCommSq s :=
       { R := S.R, K := S.K, i₁ := S.i₁ ≫ hilbertLocusHom.{u} n r P,
         i₂ := S.i₂ ≫ s, commSq := ⟨by rw [← Category.assoc, S.commSq.w, Category.assoc]⟩ }
-    have := IsSeparated.valuativeCriterion s S'
+    have := AlgebraicGeometry.IsSeparated.valuativeCriterion s S'
     let l₁ : S'.commSq.LiftStruct :=
       { l := toGrassmannian hp hK₁, fac_left := hι.trans hK₀,
         fac_right := terminal.hom_ext _ _ }
@@ -100,14 +102,14 @@ theorem valuativeCriterionExistence_hilbertLocusHom
 /-- **`Z_P ⟶ G` is proper.** -/
 theorem isProper_hilbertLocusHom
     (hp : quotRank.{u} n r P ≤ freeRank.{u} n r (regularityIndex.{u} n r P)) :
-    IsProper (hilbertLocusHom.{u} n r P) :=
-  IsProper.of_valuativeCriterion _ (ValuativeCriterion.iff.2
-    ⟨valuativeCriterionExistence_hilbertLocusHom hp, IsSeparated.valuativeCriterion _⟩)
+    AlgebraicGeometry.IsProper (hilbertLocusHom.{u} n r P) :=
+  AlgebraicGeometry.IsProper.of_valuativeCriterion _ (AlgebraicGeometry.ValuativeCriterion.iff.2
+    ⟨valuativeCriterionExistence_hilbertLocusHom hp, AlgebraicGeometry.IsSeparated.valuativeCriterion _⟩)
 
 /-- **`Z_P` is proper over `Spec ℤ`.** -/
 theorem isProper_hilbertLocus_terminalFrom
     (hp : quotRank.{u} n r P ≤ freeRank.{u} n r (regularityIndex.{u} n r P)) :
-    IsProper (terminal.from (hilbertLocus.{u} n r P).toScheme) := by
+    AlgebraicGeometry.IsProper (terminal.from (hilbertLocus.{u} n r P).toScheme) := by
   have := isProper_hilbertLocusHom hp
   rw [← terminal.comp_from (hilbertLocusHom.{u} n r P)]
   infer_instance
@@ -115,3 +117,4 @@ theorem isProper_hilbertLocus_terminalFrom
 end AlgebraicGeometry.ProjectiveQuot
 
 end
+end Stacks

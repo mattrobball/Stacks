@@ -54,9 +54,10 @@ of that transition and why the route through it is not the transposition carried
 * [Stacks Project, Tag 0D70](https://stacks.math.columbia.edu/tag/0D70)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u v' u' v'' u'' v₃ u₃
 
@@ -311,3 +312,4 @@ end CocontinuousSimplicialSite
 end CategoryTheory
 
 end
+end Stacks

@@ -67,9 +67,10 @@ laws are `DifferentialGradedModule.homogeneousMapToCochain_id`,
   identification of left modules with right modules over the opposite.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CochainComplex.HomComplex
+open _root_.CategoryTheory CochainComplex.HomComplex
 
 universe u
 
@@ -470,3 +471,4 @@ def flipFunctor (A : DifferentialGradedAlgebra.{u, u} R) :
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

@@ -43,20 +43,22 @@ makes it quasi-coherent.
 * [Stacks Project, Tag 03DM](https://stacks.math.columbia.edu/tag/03DM)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.PresheafOfModules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **Restriction of `𝒪_F`-modules to the affine étale charts**, for module sections in any
@@ -84,8 +86,8 @@ restriction to the affine étale charts, over the restricted structure sheaf, is
 quasi-coherent; the module sections lie in any universe containing that of the schemes. -/
 theorem isQuasicoherentOnSite_of_isQuasicoherentOnSite_affineEtalePushforward
     (G : Modules.{u, max u m} B S hS F hF)
-    (hG : ((affineEtaleModulePushforward.{u, max u m} B S hS F hF).obj G).IsQuasicoherentOnSite) :
-    G.IsQuasicoherentOnSite := by
+    (hG : (SheafOfModules.IsQuasicoherentOnSite ((affineEtaleModulePushforward.{u, max u m} B S hS F hF).obj G))) :
+    (SheafOfModules.IsQuasicoherentOnSite G) := by
   have hds : (AffineEtale.inclusion B S hS F).IsDenseSubsite
       (AffineEtale.topology B S hS F) (SmallEtale.topology B S hS F) :=
     (AffineEtale.inclusion_isSpecialCocontinuous B S hS F hF).2
@@ -100,7 +102,7 @@ theorem isQuasicoherentOnSite_of_isQuasicoherentOnSite_affineEtalePushforward
         Sheaf (AffineEtale.topology B S hS F) RingCat.{u}) :=
     (affineEtaleModulePushforward.{u, max u m} B S hS F hF).obj G
   -- raise its sections to the universe of the charts
-  have h₂ := _root_.SheafOfModules.isQuasicoherentOnSite_uliftForPresentation (M := N) hG
+  have h₂ := SheafOfModules.isQuasicoherentOnSite_uliftForPresentation (M := N) hG
   -- Stacks 0H04 for the chart rings
   have h₃ := isIso_restrictionBaseChange_affineEtaleChart_of_isQuasicoherentOnSite.{u, max u m}
     B S hS F hRing _ h₂
@@ -122,8 +124,8 @@ theorem isQuasicoherentOnSite_of_isQuasicoherentOnSite_affineEtalePushforward
 universe: Stacks 03DM for clause (6) of Stacks 03DL along the dense subsite inclusion of
 Stacks 04JS (`Stacks.SheafOfModules.isQuasicoherentOnSite_restriction`). -/
 theorem isQuasicoherentOnSite_affineEtaleModulePushforward (G : Modules.{u, m} B S hS F hF)
-    (hG : G.IsQuasicoherentOnSite) :
-    ((affineEtaleModulePushforward.{u, m} B S hS F hF).obj G).IsQuasicoherentOnSite := by
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((affineEtaleModulePushforward.{u, m} B S hS F hF).obj G)) := by
   have hd : (AffineEtale.inclusion B S hS F).IsDenseSubsite
       (AffineEtale.topology B S hS F) (SmallEtale.topology B S hS F) :=
     (AffineEtale.inclusion_isSpecialCocontinuous B S hS F hF).2
@@ -146,8 +148,8 @@ theorem isQuasicoherentOnSite_affineEtaleModulePushforward (G : Modules.{u, m} B
 sections in any universe containing that of the schemes. -/
 theorem isQuasicoherentOnSite_affineEtaleModulePushforward_iff
     (G : Modules.{u, max u m} B S hS F hF) :
-    ((affineEtaleModulePushforward.{u, max u m} B S hS F hF).obj G).IsQuasicoherentOnSite ↔
-      G.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((affineEtaleModulePushforward.{u, max u m} B S hS F hF).obj G)) ↔
+      (SheafOfModules.IsQuasicoherentOnSite G) :=
   ⟨isQuasicoherentOnSite_of_isQuasicoherentOnSite_affineEtalePushforward B S hS F hF G,
     isQuasicoherentOnSite_affineEtaleModulePushforward B S hS F hF G⟩
 
@@ -158,8 +160,8 @@ quasi-coherent**, at the universe of the schemes and in terms of
 theorem isQuasicoherentOnSite_of_isQuasicoherentOnSite_affineEtaleModuleRestriction
     (M : SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)))
-    (hM : ((affineEtaleModuleRestriction B S hS F hF).obj M).IsQuasicoherentOnSite) :
-    M.IsQuasicoherentOnSite :=
+    (hM : (SheafOfModules.IsQuasicoherentOnSite ((affineEtaleModuleRestriction B S hS F hF).obj M))) :
+    (SheafOfModules.IsQuasicoherentOnSite M) :=
   isQuasicoherentOnSite_of_isQuasicoherentOnSite_affineEtalePushforward.{u, u} B S hS F hF M hM
 
 /-- **Categories (1) and (2) of Stacks 0H06 are equivalent, at the universe of the schemes**:
@@ -184,3 +186,4 @@ noncomputable def quasicoherentDerivedAffineEtaleRestrictionEquivalence :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

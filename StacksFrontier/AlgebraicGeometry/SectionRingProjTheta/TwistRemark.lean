@@ -79,8 +79,8 @@ variable [IsOpenImmersion (projHomOfIsAmple L hL)]
 /-! ### Tag 01QJ's comparison on a pulled-back fraction -/
 
 /-- The standard open `D₊(s)` of a good chart. -/
-abbrev chartOpen (c : GoodChart L hL) : (AlgebraicGeometry.Proj (grading L)).Opens :=
-  AlgebraicGeometry.Proj.basicOpen (grading L) (DirectSum.of (powSections L) c.val.deg c.val.val)
+abbrev chartOpen (c : GoodChart L hL) : (AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L)).Opens :=
+  AlgebraicGeometry.Proj.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) c.val.deg c.val.val)
 
 /-- The chart `X_s` lies in the preimage of `D₊(s)` under `f`. -/
 theorem nvOpen_le_preimage (c : GoodChart L hL) :
@@ -93,10 +93,10 @@ theorem gluedComparison_app_eq (F : X.Modules) (c : GoodChart L hL)
     (x : Γ((tildeModule L F).restrict (projHomOfIsAmple L hL), nvOpen L c.val.val)) :
     (gluedComparison L hL F).app (nvOpen L c.val.val) x =
       localDivision L F c.val.val le_rfl
-        (ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (grading L)
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L)
           (moduleGrading F L) (Stacks.ExternalGrading.of_mem_summand c.val.deg c.val.val)
           c.val.deg_pos
-          ((ProjectiveSpectrum.Proj.imageSectionsIso (projHomOfIsAmple L hL)
+          ((AlgebraicGeometry.ProjectiveSpectrum.Proj.imageSectionsIso (projHomOfIsAmple L hL)
             (tildeModule L F) (nvOpen L c.val.val) _
             (Stacks.SectionRingProjQuasicoherent.image_nvOpen L hL c)).hom x)) := by
   have hg := Stacks.SectionRingProjQuasicoherent.gluedComparison_app L hL F c
@@ -113,7 +113,7 @@ private theorem presheaf_map_map_self {Y : Scheme.{u}} (M : Y.Modules) {U V : Y.
 /-- `imageSectionsIso` undoes the restriction from `D₊(s)` to the image of `X_s`. -/
 theorem imageSectionsIso_hom_map (F : X.Modules) (c : GoodChart L hL)
     (y : Γ(tildeModule L F, chartOpen L hL c)) :
-    (ProjectiveSpectrum.Proj.imageSectionsIso (projHomOfIsAmple L hL)
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.imageSectionsIso (projHomOfIsAmple L hL)
         (tildeModule L F) (nvOpen L c.val.val) _
         (Stacks.SectionRingProjQuasicoherent.image_nvOpen L hL c)).hom
       ((tildeModule L F).val.map (homOfLE
@@ -126,38 +126,38 @@ powers of `s` of the fraction the section names. -/
 theorem pullbackTildeComparison_app_pullbackSection (F : X.Modules) (c : GoodChart L hL)
     (y : Γ((tildeFunctor L).obj F, chartOpen L hL c)) :
     ((pullbackTildeComparison L hL).app F).app (nvOpen L c.val.val)
-        (Scheme.Modules.pullbackSection (projHomOfIsAmple L hL) ((tildeFunctor L).obj F)
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (projHomOfIsAmple L hL) ((tildeFunctor L).obj F)
           (chartOpen L hL c) (nvOpen L c.val.val) (nvOpen_le_preimage L hL c) y) =
       localDivision L F c.val.val le_rfl
-        (ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (grading L)
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L)
           (moduleGrading F L) (Stacks.ExternalGrading.of_mem_summand c.val.deg c.val.val)
           c.val.deg_pos y) := by
   have h := Stacks.SectionRingProjQuasicoherent.pullbackTildeComparison_app L hL F
-  have h2 := Scheme.Modules.restrictFunctorIsoPullback_inv_pullbackSection
+  have h2 := AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback_inv_pullbackSection
     (projHomOfIsAmple L hL) ((tildeFunctor L).obj F) (chartOpen L hL c) (nvOpen L c.val.val)
     (nvOpen_le_preimage L hL c)
     (le_of_eq (Stacks.SectionRingProjQuasicoherent.image_nvOpen L hL c)) y
   refine (congrArg (fun φ : (pullbackTildeFunctor L hL).obj F ⟶ F => φ.app (nvOpen L c.val.val)
-    (Scheme.Modules.pullbackSection (projHomOfIsAmple L hL) ((tildeFunctor L).obj F)
+    (AlgebraicGeometry.Scheme.Modules.pullbackSection (projHomOfIsAmple L hL) ((tildeFunctor L).obj F)
       (chartOpen L hL c) (nvOpen L c.val.val) (nvOpen_le_preimage L hL c) y)) h).trans ?_
   refine (congrArg ((gluedComparison L hL F).app (nvOpen L c.val.val)) h2).trans ?_
   refine (gluedComparison_app_eq L hL F c _).trans ?_
   exact congrArg (fun w => localDivision L F c.val.val le_rfl
-    (ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (grading L)
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L)
       (moduleGrading F L) (Stacks.ExternalGrading.of_mem_summand c.val.deg c.val.val)
       c.val.deg_pos w)) (imageSectionsIso_hom_map L hL F c y)
 
 /-- **Every section of `f^*A` over `X_s` is pulled back from `D₊(s)`.** -/
-theorem pullbackSection_surjective (A : (AlgebraicGeometry.Proj (grading L)).Modules)
+theorem pullbackSection_surjective (A : (AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L)).Modules)
     (c : GoodChart L hL) :
-    Function.Surjective (Scheme.Modules.pullbackSection (projHomOfIsAmple L hL) A
+    Function.Surjective (AlgebraicGeometry.Scheme.Modules.pullbackSection (projHomOfIsAmple L hL) A
       (chartOpen L hL c) (nvOpen L c.val.val) (nvOpen_le_preimage L hL c)) := by
   intro y
   have him := Stacks.SectionRingProjQuasicoherent.image_nvOpen L hL c
   refine ⟨A.val.map (homOfLE (le_of_eq him.symm)).op
     (Scheme.Modules.Hom.app ((Scheme.Modules.restrictFunctorIsoPullback
       (projHomOfIsAmple L hL)).inv.app A) (nvOpen L c.val.val) y), ?_⟩
-  have h2 := Scheme.Modules.restrictFunctorIsoPullback_inv_pullbackSection
+  have h2 := AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback_inv_pullbackSection
     (projHomOfIsAmple L hL) A (chartOpen L hL c) (nvOpen L c.val.val)
     (nvOpen_le_preimage L hL c) (le_of_eq him)
     (A.val.map (homOfLE (le_of_eq him.symm)).op
@@ -233,11 +233,11 @@ open Stacks.TwistedSections (twistCongr) in
 `t' / s^q` is `z / s^{p + q}` whenever `z` is the external product of `t` and `t'`. -/
 theorem tensorSection_localDivision (F G : X.Modules) {d : ℕ} (a : powSections L d) {U : X.Opens}
     (hU : U ≤ nvOpen L a) (p q : ℕ)
-    (u : GradedModuleDegreeZeroLocalization (grading L) (moduleGrading F L)
+    (u : GradedModuleDegreeZeroLocalization (AmpleFiniteAvoidance.grading L) (moduleGrading F L)
       (DirectSum.of (powSections L) d a))
-    (v : GradedModuleDegreeZeroLocalization (grading L) (moduleGrading G L)
+    (v : GradedModuleDegreeZeroLocalization (AmpleFiniteAvoidance.grading L) (moduleGrading G L)
       (DirectSum.of (powSections L) d a))
-    (w : GradedModuleDegreeZeroLocalization (grading L) (moduleGrading (F ⊗ G) L)
+    (w : GradedModuleDegreeZeroLocalization (AmpleFiniteAvoidance.grading L) (moduleGrading (F ⊗ G) L)
       (DirectSum.of (powSections L) d a))
     (t : twistSections F L (p * d)) (t' : twistSections G L (q * d))
     (z : twistSections (F ⊗ G) L ((p + q) * d))
@@ -282,66 +282,66 @@ open Stacks.AlgebraicGeometry.ProjSheafFunctoriality (associatedModuleSheafMap
 open Stacks.AlgebraicGeometry.ProjStalkGlobalSections
   (isIso_associatedModuleSheafMap_of_eventually_bijective)
 open Stacks.GradedModule (shiftedGrading)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf twistingSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf twistingSheaf)
 
 variable (F N : X.Modules) {e k : ℕ} (β : natTensorPow L e ≅ twistPow N L k) {n : ℤ}
   (he : (e : ℤ) = n + k)
 
 /-- The left leg of `M(n)~ ≅ (Γ_*(X, 𝓛, 𝓕 ⊗ N))~`, on the associated sheaves. -/
 def identSheafLeft :
-    (associatedModuleSheaf (grading L)
+    (associatedModuleSheaf (AmpleFiniteAvoidance.grading L)
         (shiftedGrading (moduleGrading (twistPow (F ⊗ N) L k) L) (-(k : ℤ))) :
-          (AlgebraicGeometry.Proj (grading L)).Modules) ⟶
-      (associatedModuleSheaf (grading L) (shiftedGrading (moduleGrading F L) n) :
-          (AlgebraicGeometry.Proj (grading L)).Modules) :=
-  associatedModuleSheafMap (grading L) _ _ (identLeft F N β) (identLeft_mem F N β he)
+          (AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L)).Modules) ⟶
+      (associatedModuleSheaf (AmpleFiniteAvoidance.grading L) (shiftedGrading (moduleGrading F L) n) :
+          (AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L)).Modules) :=
+  associatedModuleSheafMap (AmpleFiniteAvoidance.grading L) _ _ (identLeft F N β) (identLeft_mem F N β he)
 
 /-- `identSheafLeft` is an isomorphism. -/
 theorem isIso_identSheafLeft : IsIso (identSheafLeft L F N β he) :=
-  isIso_associatedModuleSheafMap_of_eventually_bijective (grading L) _ _ _ _ (N₀ := k)
+  isIso_associatedModuleSheafMap_of_eventually_bijective (AmpleFiniteAvoidance.grading L) _ _ _ _ (N₀ := k)
     (fun j _ x hx h => identLeft_injective F N β j x hx h)
     (fun j hj y hy => identLeft_surjective F N β he j hj y hy)
 
 /-- The right leg of the identifications, on the associated sheaves: the shift by `k`. -/
 def identSheafRight (G : X.Modules) (k : ℕ) :
-    (associatedModuleSheaf (grading L)
+    (associatedModuleSheaf (AmpleFiniteAvoidance.grading L)
         (shiftedGrading (moduleGrading (twistPow G L k) L) (-(k : ℤ))) :
-          (AlgebraicGeometry.Proj (grading L)).Modules) ⟶ (tildeFunctor L).obj G :=
-  associatedModuleSheafMap (grading L) _ _ (twistShiftLinearMap G L k) (identRight_mem G k)
+          (AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L)).Modules) ⟶ (tildeFunctor L).obj G :=
+  associatedModuleSheafMap (AmpleFiniteAvoidance.grading L) _ _ (twistShiftLinearMap G L k) (identRight_mem G k)
 
 /-- `identSheafRight` is an isomorphism. -/
 theorem isIso_identSheafRight (G : X.Modules) (k : ℕ) : IsIso (identSheafRight L G k) :=
-  isIso_associatedModuleSheafMap_of_eventually_bijective (grading L) _ _ _ _ (N₀ := k)
+  isIso_associatedModuleSheafMap_of_eventually_bijective (AmpleFiniteAvoidance.grading L) _ _ _ _ (N₀ := k)
     (fun j _ x hx h => identRight_injective G k j x hx h)
     (fun j hj y hy => identRight_surjective G k j hj y hy)
 
 /-- **The obvious identification `M(n)~ ≅ (Γ_*(X, 𝓛, 𝓕 ⊗ N))~`** of Stacks Tag 01QK, for
 `β : 𝓛^{⊗ e} ≅ N ⊙ k` with `e = n + k`. -/
 def twistIdent :
-    (associatedModuleSheaf (grading L) (shiftedGrading (moduleGrading F L) n) :
-        (AlgebraicGeometry.Proj (grading L)).Modules) ≅ (tildeFunctor L).obj (F ⊗ N) :=
+    (associatedModuleSheaf (AmpleFiniteAvoidance.grading L) (shiftedGrading (moduleGrading F L) n) :
+        (AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L)).Modules) ≅ (tildeFunctor L).obj (F ⊗ N) :=
   haveI := isIso_identSheafLeft L F N β he
   haveI := isIso_identSheafRight L (F ⊗ N) k
   (asIso (identSheafLeft L F N β he)).symm ≪≫ asIso (identSheafRight L (F ⊗ N) k)
 
 /-- The left leg of `𝒪_Y(n) ≅ (Γ_*(X, 𝓛, N))~`, on the associated sheaves. -/
 def unitSheafLeft :
-    (associatedModuleSheaf (grading L)
+    (associatedModuleSheaf (AmpleFiniteAvoidance.grading L)
         (shiftedGrading (moduleGrading (twistPow N L k) L) (-(k : ℤ))) :
-          (AlgebraicGeometry.Proj (grading L)).Modules) ⟶
-      (twistingSheaf (grading L) n : (AlgebraicGeometry.Proj (grading L)).Modules) :=
-  associatedModuleSheafMap (grading L) _ _ (unitIdent N β) (unitIdent_mem N β he)
+          (AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L)).Modules) ⟶
+      (twistingSheaf (AmpleFiniteAvoidance.grading L) n : (AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L)).Modules) :=
+  associatedModuleSheafMap (AmpleFiniteAvoidance.grading L) _ _ (unitIdent N β) (unitIdent_mem N β he)
 
 /-- `unitSheafLeft` is an isomorphism. -/
 theorem isIso_unitSheafLeft : IsIso (unitSheafLeft L N β he) :=
-  isIso_associatedModuleSheafMap_of_eventually_bijective (grading L) _ _ _ _ (N₀ := k)
+  isIso_associatedModuleSheafMap_of_eventually_bijective (AmpleFiniteAvoidance.grading L) _ _ _ _ (N₀ := k)
     (fun j _ x hx h => unitIdent_injective N β j x hx h)
     (fun j hj y hy => unitIdent_surjective N β he j hj y hy)
 
 /-- **The identification `𝒪_Y(n) ≅ (Γ_*(X, 𝓛, N))~`** that Stacks Tag 01QK uses to read Tag
 01QI's map as `θ_N`, for `β : 𝓛^{⊗ e} ≅ N ⊙ k` with `e = n + k`. -/
 def unitTwistIdent :
-    (twistingSheaf (grading L) n : (AlgebraicGeometry.Proj (grading L)).Modules) ≅
+    (twistingSheaf (AmpleFiniteAvoidance.grading L) n : (AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L)).Modules) ≅
       (tildeFunctor L).obj N :=
   haveI := isIso_unitSheafLeft L N β he
   haveI := isIso_identSheafRight L N k
@@ -351,13 +351,13 @@ def unitTwistIdent :
 `n ≥ 0`. It is an isomorphism (`isIso_identSheafNat`). -/
 def identSheafNat (F : X.Modules) (n : ℕ) :
     (tildeFunctor L).obj (F ⊗ natTensorPow L n) ⟶
-      (associatedModuleSheaf (grading L) (shiftedGrading (moduleGrading F L) n) :
-          (AlgebraicGeometry.Proj (grading L)).Modules) :=
-  associatedModuleSheafMap (grading L) _ _ (identNat F n) (identNat_mem F n)
+      (associatedModuleSheaf (AmpleFiniteAvoidance.grading L) (shiftedGrading (moduleGrading F L) n) :
+          (AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L)).Modules) :=
+  associatedModuleSheafMap (AmpleFiniteAvoidance.grading L) _ _ (identNat F n) (identNat_mem F n)
 
 /-- `identSheafNat` is an isomorphism. -/
 instance isIso_identSheafNat (F : X.Modules) (n : ℕ) : IsIso (identSheafNat L F n) :=
-  isIso_associatedModuleSheafMap_of_eventually_bijective (grading L) _ _ _ _ (N₀ := 0)
+  isIso_associatedModuleSheafMap_of_eventually_bijective (AmpleFiniteAvoidance.grading L) _ _ _ _ (N₀ := 0)
     (fun j _ x hx h => identNat_injective F n j x hx h)
     (fun j hj y hy => identNat_surjective F n j hj y hy)
 
@@ -365,12 +365,12 @@ instance isIso_identSheafNat (F : X.Modules) (n : ℕ) : IsIso (identSheafNat L 
 Tag 01QI's map as `θ_{𝓛^{⊗ n}}`, for `n ≥ 0`. It is an isomorphism (`isIso_unitSheafNat`). -/
 def unitSheafNat (n : ℕ) :
     (tildeFunctor L).obj (natTensorPow L n) ⟶
-      (twistingSheaf (grading L) n : (AlgebraicGeometry.Proj (grading L)).Modules) :=
-  associatedModuleSheafMap (grading L) _ _ (unitShiftLinearMap L n) (unitShiftLinearMap_mem n)
+      (twistingSheaf (AmpleFiniteAvoidance.grading L) n : (AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L)).Modules) :=
+  associatedModuleSheafMap (AmpleFiniteAvoidance.grading L) _ _ (unitShiftLinearMap L n) (unitShiftLinearMap_mem n)
 
 /-- `unitSheafNat` is an isomorphism. -/
 instance isIso_unitSheafNat (n : ℕ) : IsIso (unitSheafNat L n) :=
-  isIso_associatedModuleSheafMap_of_eventually_bijective (grading L) _ _ _ _ (N₀ := 0)
+  isIso_associatedModuleSheafMap_of_eventually_bijective (AmpleFiniteAvoidance.grading L) _ _ _ _ (N₀ := 0)
     (fun j _ x hx h => unitShiftLinearMap_injective n j x hx h)
     (fun j hj y hy => unitShiftLinearMap_surjective n j hj y hy)
 
@@ -382,7 +382,7 @@ section Fraction
 
 open Stacks.AlgebraicGeometry.ProjSheafFunctoriality (associatedModuleSheafMap
   associatedModuleSheafMap_standardOpen)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf
   associatedModuleSheafStandardOpenEquiv degreeZeroFraction)
 
 variable {S M N : Type u} {σ τ υ : Type*} [CommRing S] [AddCommGroup M] [Module S M]
@@ -409,7 +409,7 @@ theorem associatedModuleSheafMap_fraction (φ : M →ₗ[S] N) (hφ : ∀ i (m :
 
 open Stacks.AlgebraicGeometry.ProjShifted (moduleTwistMap) in
 open Stacks.GradedModule (shiftedGrading) in
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistGrading twistingSheaf) in
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistGrading twistingSheaf) in
 /-- **Equation 01MQ's multiplication on a pure tensor of homogeneous fractions** over `D₊(f)`:
 `m / fᵖ ⊗ r / f^q ↦ r m / f^{p + q}`. -/
 theorem moduleTwistMap_fraction (n : ℤ) {f : S} {d : ℕ} (hf : f ∈ 𝒮 d) (hd : 0 < d) (p q : ℕ)
@@ -450,12 +450,12 @@ end Fraction
 /-! ### The sheaves on `Proj Γ_*(X, 𝓛)` the square involves -/
 
 /-- `𝒪_Y(n)`, as a module on the scheme `Y = Proj Γ_*(X, 𝓛)`. -/
-abbrev twistY (n : ℤ) : (AlgebraicGeometry.Proj (grading L)).Modules :=
-  AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (grading L) n
+abbrev twistY (n : ℤ) : (AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L)).Modules :=
+  AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (AmpleFiniteAvoidance.grading L) n
 
 /-- `M(n)~` for `M = Γ_*(X, 𝓛, 𝓕)`, as a module on the scheme `Y = Proj Γ_*(X, 𝓛)`. -/
-abbrev shiftY (F : X.Modules) (n : ℤ) : (AlgebraicGeometry.Proj (grading L)).Modules :=
-  AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (grading L)
+abbrev shiftY (F : X.Modules) (n : ℤ) : (AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L)).Modules :=
+  AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (AmpleFiniteAvoidance.grading L)
     (Stacks.GradedModule.shiftedGrading (moduleGrading F L) n)
 
 /-! ### The top arrow of the Remark's square -/
@@ -463,7 +463,7 @@ abbrev shiftY (F : X.Modules) (n : ℤ) : (AlgebraicGeometry.Proj (grading L)).M
 section Top
 
 open Stacks.GradedModule (shiftedGrading)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf twistingSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf twistingSheaf)
 open Stacks.SectionTensorFormula (tensorSheafIsoTensorObj schemeSheafCondition)
 
 /-- **The top arrow of Stacks Tag 01QK's square**: `f^*M̃ ⊗ f^*𝒪_Y(n) ⟶ f^*(M(n)~)`, the
@@ -473,14 +473,14 @@ pullback along `f` of Equation 01MQ's multiplication `M̃ ⊗ 𝒪_Y(n) ⟶ M(n)
 product with the monoidal one. -/
 def twistTop (F : X.Modules) (n : ℤ) :
     (pullbackTildeFunctor L hL).obj F ⊗
-        (Scheme.Modules.pullback (projHomOfIsAmple L hL)).obj (twistingSheaf (grading L) n) ⟶
+        (Scheme.Modules.pullback (projHomOfIsAmple L hL)).obj (twistingSheaf (AmpleFiniteAvoidance.grading L) n) ⟶
       (Scheme.Modules.pullback (projHomOfIsAmple L hL)).obj
-        (associatedModuleSheaf (grading L) (shiftedGrading (moduleGrading F L) n)) :=
+        (associatedModuleSheaf (AmpleFiniteAvoidance.grading L) (shiftedGrading (moduleGrading F L) n)) :=
   (tensorSheafIsoTensorObj X.presheaf (schemeSheafCondition X) _ _).inv ≫
     (Stacks.Tag01VSPullbackTensor.schemePullbackTensorIso (projHomOfIsAmple L hL)
-      ((tildeFunctor L).obj F) (twistingSheaf (grading L) n)).inv ≫
+      ((tildeFunctor L).obj F) (twistingSheaf (AmpleFiniteAvoidance.grading L) n)).inv ≫
     (Scheme.Modules.pullback (projHomOfIsAmple L hL)).map
-      (Stacks.AlgebraicGeometry.ProjShifted.moduleTwistMap (grading L) (moduleGrading F L) n)
+      (Stacks.AlgebraicGeometry.ProjShifted.moduleTwistMap (AmpleFiniteAvoidance.grading L) (moduleGrading F L) n)
 
 end Top
 
@@ -489,7 +489,7 @@ end Top
 section IdentFraction
 
 open Stacks.AlgebraicGeometry.ProjSheafFunctoriality (associatedModuleSheafMap)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf
   associatedModuleSheafStandardOpenEquiv degreeZeroFraction twistGrading)
 open Stacks.GradedModule (shiftedGrading)
 
@@ -501,27 +501,27 @@ theorem inv_app_fraction {M₁ M₂ : Type u} {τ₁ τ₂ : Type*} [AddCommGrou
     [Module (sectionRing L) M₁]
     [AddCommGroup M₂] [Module (sectionRing L) M₂] [SetLike τ₁ M₁] [AddSubgroupClass τ₁ M₁]
     [SetLike τ₂ M₂] [AddSubgroupClass τ₂ M₂] (𝒨₁ : ℤ → τ₁) [DirectSum.Decomposition 𝒨₁]
-    [SetLike.GradedSMul (grading L) 𝒨₁] (𝒨₂ : ℤ → τ₂) [DirectSum.Decomposition 𝒨₂]
-    [SetLike.GradedSMul (grading L) 𝒨₂] (φ : M₁ →ₗ[sectionRing L] M₂)
+    [SetLike.GradedSMul (AmpleFiniteAvoidance.grading L) 𝒨₁] (𝒨₂ : ℤ → τ₂) [DirectSum.Decomposition 𝒨₂]
+    [SetLike.GradedSMul (AmpleFiniteAvoidance.grading L) 𝒨₂] (φ : M₁ →ₗ[sectionRing L] M₂)
     (hφ : ∀ i (m : M₁), m ∈ 𝒨₁ i → φ m ∈ 𝒨₂ i)
-    [IsIso (associatedModuleSheafMap (grading L) 𝒨₁ 𝒨₂ φ hφ)]
-    {f : sectionRing L} {d : ℕ} (hf : f ∈ grading L d) (hd : 0 < d) (p : ℕ) (m : M₁)
+    [IsIso (associatedModuleSheafMap (AmpleFiniteAvoidance.grading L) 𝒨₁ 𝒨₂ φ hφ)]
+    {f : sectionRing L} {d : ℕ} (hf : f ∈ AmpleFiniteAvoidance.grading L d) (hd : 0 < d) (p : ℕ) (m : M₁)
     (hm : m ∈ 𝒨₁ (p • (d : ℤ))) :
-    (inv (associatedModuleSheafMap (grading L) 𝒨₁ 𝒨₂ φ hφ)).val.app
-        (op (ProjectiveSpectrum.basicOpen (grading L) f))
-        ((associatedModuleSheafStandardOpenEquiv (grading L) 𝒨₂ hf hd).symm
-          (degreeZeroFraction (grading L) 𝒨₂ hf p (φ m) (hφ _ m hm))) =
-      (associatedModuleSheafStandardOpenEquiv (grading L) 𝒨₁ hf hd).symm
-        (degreeZeroFraction (grading L) 𝒨₁ hf p m hm) := by
-  refine (congrArg (ConcreteCategory.hom ((inv (associatedModuleSheafMap (grading L) 𝒨₁ 𝒨₂ φ
-    hφ)).val.app (op (ProjectiveSpectrum.basicOpen (grading L) f))))
-      (associatedModuleSheafMap_fraction (grading L) 𝒨₁ 𝒨₂ φ hφ hf hd p m hm).symm).trans ?_
-  exact congrArg (fun ψ : associatedModuleSheaf (grading L) 𝒨₁ ⟶
-      associatedModuleSheaf (grading L) 𝒨₁ => (ψ.val.app
-      (op (ProjectiveSpectrum.basicOpen (grading L) f))).hom
-      ((associatedModuleSheafStandardOpenEquiv (grading L) 𝒨₁ hf hd).symm
-        (degreeZeroFraction (grading L) 𝒨₁ hf p m hm)))
-    (IsIso.hom_inv_id (associatedModuleSheafMap (grading L) 𝒨₁ 𝒨₂ φ hφ))
+    (inv (associatedModuleSheafMap (AmpleFiniteAvoidance.grading L) 𝒨₁ 𝒨₂ φ hφ)).val.app
+        (op (ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L) f))
+        ((associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L) 𝒨₂ hf hd).symm
+          (degreeZeroFraction (AmpleFiniteAvoidance.grading L) 𝒨₂ hf p (φ m) (hφ _ m hm))) =
+      (associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L) 𝒨₁ hf hd).symm
+        (degreeZeroFraction (AmpleFiniteAvoidance.grading L) 𝒨₁ hf p m hm) := by
+  refine (congrArg (ConcreteCategory.hom ((inv (associatedModuleSheafMap (AmpleFiniteAvoidance.grading L) 𝒨₁ 𝒨₂ φ
+    hφ)).val.app (op (ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L) f))))
+      (associatedModuleSheafMap_fraction (AmpleFiniteAvoidance.grading L) 𝒨₁ 𝒨₂ φ hφ hf hd p m hm).symm).trans ?_
+  exact congrArg (fun ψ : associatedModuleSheaf (AmpleFiniteAvoidance.grading L) 𝒨₁ ⟶
+      associatedModuleSheaf (AmpleFiniteAvoidance.grading L) 𝒨₁ => (ψ.val.app
+      (op (ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L) f))).hom
+      ((associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L) 𝒨₁ hf hd).symm
+        (degreeZeroFraction (AmpleFiniteAvoidance.grading L) 𝒨₁ hf p m hm)))
+    (IsIso.hom_inv_id (associatedModuleSheafMap (AmpleFiniteAvoidance.grading L) 𝒨₁ 𝒨₂ φ hφ))
 
 end IdentFraction
 
@@ -538,9 +538,9 @@ theorem schemePullbackTensorIso_inv_pullbackSection {Y : Scheme.{u}} (g : X ⟶ 
     Scheme.Modules.Hom.app (Stacks.Tag01VSPullbackTensor.schemePullbackTensorIso g A B).inv V
         (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection X.toRingedSpace
           ((Scheme.Modules.pullback g).obj A) ((Scheme.Modules.pullback g).obj B) (op V)
-          (Scheme.Modules.pullbackSection g A U V h a ⊗ₜ
-            Scheme.Modules.pullbackSection g B U V h b)) =
-      Scheme.Modules.pullbackSection g _ U V h
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection g A U V h a ⊗ₜ
+            AlgebraicGeometry.Scheme.Modules.pullbackSection g B U V h b)) =
+      AlgebraicGeometry.Scheme.Modules.pullbackSection g _ U V h
         (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection Y.toRingedSpace A B
           (op U) (a ⊗ₜ b)) := by
   have hv := Stacks.Veronese.schemePullbackTensorIso_inv_toTensorSheafSection g A B U a b
@@ -560,37 +560,37 @@ end PullbackSection
 section Remark
 
 open Stacks.GradedModule (shiftedGrading)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf twistingSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf twistingSheaf)
 
 variable [IsOpenImmersion (projHomOfIsAmple L hL)]
 
 /-- **The lower-left path of the square on the section of a pure tensor of pulled-back
 sections.** -/
 theorem tensorHom_app_pullbackSection (F N : X.Modules) (c : GoodChart L hL)
-    {B : (AlgebraicGeometry.Proj (grading L)).Modules} (κ : B ⟶ (tildeFunctor L).obj N)
+    {B : (AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L)).Modules} (κ : B ⟶ (tildeFunctor L).obj N)
     (a : Γ((tildeFunctor L).obj F, chartOpen L hL c)) (b : Γ(B, chartOpen L hL c)) :
     Scheme.Modules.Hom.app ((pullbackTildeComparison L hL).app F ⊗ₘ
           ((Scheme.Modules.pullback (projHomOfIsAmple L hL)).map κ ≫
             (pullbackTildeComparison L hL).app N)) (nvOpen L c.val.val)
       (Stacks.SectionTensorFormula.tensorSection ((pullbackTildeFunctor L hL).obj F)
         ((Scheme.Modules.pullback (projHomOfIsAmple L hL)).obj B)
-        (Scheme.Modules.pullbackSection (projHomOfIsAmple L hL) ((tildeFunctor L).obj F)
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (projHomOfIsAmple L hL) ((tildeFunctor L).obj F)
             (chartOpen L hL c) (nvOpen L c.val.val) (nvOpen_le_preimage L hL c) a)
-        (Scheme.Modules.pullbackSection (projHomOfIsAmple L hL) B (chartOpen L hL c)
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (projHomOfIsAmple L hL) B (chartOpen L hL c)
             (nvOpen L c.val.val) (nvOpen_le_preimage L hL c) b)) =
       Stacks.SectionTensorFormula.tensorSection F N
         (localDivision L F c.val.val le_rfl
-          (ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (grading L)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L)
             (moduleGrading F L) (Stacks.ExternalGrading.of_mem_summand c.val.deg c.val.val)
             c.val.deg_pos a))
         (localDivision L N c.val.val le_rfl
-          (ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (grading L)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L)
             (moduleGrading N L) (Stacks.ExternalGrading.of_mem_summand c.val.deg c.val.val)
             c.val.deg_pos (κ.app (chartOpen L hL c) b))) := by
   refine (tensorSection_tensorHom _ _ _ _).trans ?_
   congr 1
   · exact pullbackTildeComparison_app_pullbackSection L hL F c a
-  · have hn := Scheme.Modules.pullbackSection_naturality (projHomOfIsAmple L hL) κ
+  · have hn := AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality (projHomOfIsAmple L hL) κ
       (chartOpen L hL c) (nvOpen L c.val.val) (nvOpen_le_preimage L hL c) b
     exact (congrArg (Scheme.Modules.Hom.app ((pullbackTildeComparison L hL).app N)
       (nvOpen L c.val.val)) hn).trans (pullbackTildeComparison_app_pullbackSection L hL N c _)
@@ -603,9 +603,9 @@ pullback of Equation 01MQ's multiplication. -/
 theorem tensorSheafIsoTensorObj_hom_twistTop (F : X.Modules) (n : ℤ) :
     (tensorSheafIsoTensorObj X.presheaf (schemeSheafCondition X) _ _).hom ≫ twistTop L hL F n =
       (Stacks.Tag01VSPullbackTensor.schemePullbackTensorIso (projHomOfIsAmple L hL)
-        ((tildeFunctor L).obj F) (twistingSheaf (grading L) n)).inv ≫
+        ((tildeFunctor L).obj F) (twistingSheaf (AmpleFiniteAvoidance.grading L) n)).inv ≫
       (Scheme.Modules.pullback (projHomOfIsAmple L hL)).map
-        (Stacks.AlgebraicGeometry.ProjShifted.moduleTwistMap (grading L) (moduleGrading F L) n) :=
+        (Stacks.AlgebraicGeometry.ProjShifted.moduleTwistMap (AmpleFiniteAvoidance.grading L) (moduleGrading F L) n) :=
   Iso.hom_inv_id_assoc _ _
 
 /-- **The upper-right path of the square on the product of two pulled-back sections.** -/
@@ -616,19 +616,19 @@ theorem twistTop_comp_app_pullbackSection (F G : X.Modules) (n : ℤ) (c : GoodC
         (Scheme.Modules.pullback (projHomOfIsAmple L hL)).map κ ≫
           (pullbackTildeComparison L hL).app G) (nvOpen L c.val.val)
       (Stacks.SectionTensorFormula.tensorSection ((pullbackTildeFunctor L hL).obj F)
-        ((Scheme.Modules.pullback (projHomOfIsAmple L hL)).obj (twistingSheaf (grading L) n))
-        (Scheme.Modules.pullbackSection (projHomOfIsAmple L hL) ((tildeFunctor L).obj F)
+        ((Scheme.Modules.pullback (projHomOfIsAmple L hL)).obj (twistingSheaf (AmpleFiniteAvoidance.grading L) n))
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (projHomOfIsAmple L hL) ((tildeFunctor L).obj F)
             (chartOpen L hL c) (nvOpen L c.val.val) (nvOpen_le_preimage L hL c) a)
-        (Scheme.Modules.pullbackSection (projHomOfIsAmple L hL) _ (chartOpen L hL c)
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (projHomOfIsAmple L hL) _ (chartOpen L hL c)
             (nvOpen L c.val.val) (nvOpen_le_preimage L hL c) b)) =
       localDivision L G c.val.val le_rfl
-        (ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (grading L)
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L)
           (moduleGrading G L) (Stacks.ExternalGrading.of_mem_summand c.val.deg c.val.val)
           c.val.deg_pos (Scheme.Modules.Hom.app κ (chartOpen L hL c)
             (Scheme.Modules.Hom.app (Stacks.AlgebraicGeometry.ProjShifted.moduleTwistMap
-              (grading L) (moduleGrading F L) n) (chartOpen L hL c)
+              (AmpleFiniteAvoidance.grading L) (moduleGrading F L) n) (chartOpen L hL c)
               (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection
-                (AlgebraicGeometry.Proj (grading L)).toRingedSpace _ _
+                (AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L)).toRingedSpace _ _
                 (op (chartOpen L hL c)) (a ⊗ₜ b))))) := by
   have h1 := congrArg (fun (φ : (((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj
@@ -640,9 +640,9 @@ theorem twistTop_comp_app_pullbackSection (F G : X.Modules) (n : ℤ) (c : GoodC
         (pullbackTildeComparison L hL).app G) (nvOpen L c.val.val)
       (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection X.toRingedSpace _ _
         (op (nvOpen L c.val.val))
-        (Scheme.Modules.pullbackSection (projHomOfIsAmple L hL) ((tildeFunctor L).obj F)
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (projHomOfIsAmple L hL) ((tildeFunctor L).obj F)
             (chartOpen L hL c) (nvOpen L c.val.val) (nvOpen_le_preimage L hL c) a ⊗ₜ
-          Scheme.Modules.pullbackSection (projHomOfIsAmple L hL) _ (chartOpen L hL c)
+          AlgebraicGeometry.Scheme.Modules.pullbackSection (projHomOfIsAmple L hL) _ (chartOpen L hL c)
             (nvOpen L c.val.val) (nvOpen_le_preimage L hL c) b)))
     (tensorSheafIsoTensorObj_hom_twistTop L hL F n)
   simp only at h1
@@ -654,22 +654,22 @@ theorem twistTop_comp_app_pullbackSection (F G : X.Modules) (n : ℤ) (c : GoodC
   have e1 := schemePullbackTensorIso_inv_pullbackSection (projHomOfIsAmple L hL)
     ((tildeFunctor L).obj F) (twistY L n) (chartOpen L hL c) (nvOpen L c.val.val)
     (nvOpen_le_preimage L hL c) a b
-  have e2 := Scheme.Modules.pullbackSection_naturality (projHomOfIsAmple L hL)
-    (Stacks.AlgebraicGeometry.ProjShifted.moduleTwistMap (grading L) (moduleGrading F L) n)
+  have e2 := AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality (projHomOfIsAmple L hL)
+    (Stacks.AlgebraicGeometry.ProjShifted.moduleTwistMap (AmpleFiniteAvoidance.grading L) (moduleGrading F L) n)
     (chartOpen L hL c) (nvOpen L c.val.val) (nvOpen_le_preimage L hL c)
     (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection
-      (AlgebraicGeometry.Proj (grading L)).toRingedSpace _ _ (op (chartOpen L hL c)) (a ⊗ₜ b))
-  have e3 := Scheme.Modules.pullbackSection_naturality (projHomOfIsAmple L hL) κ
+      (AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L)).toRingedSpace _ _ (op (chartOpen L hL c)) (a ⊗ₜ b))
+  have e3 := AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality (projHomOfIsAmple L hL) κ
     (chartOpen L hL c) (nvOpen L c.val.val) (nvOpen_le_preimage L hL c)
     (Scheme.Modules.Hom.app (Stacks.AlgebraicGeometry.ProjShifted.moduleTwistMap
-      (grading L) (moduleGrading F L) n) (chartOpen L hL c)
+      (AmpleFiniteAvoidance.grading L) (moduleGrading F L) n) (chartOpen L hL c)
       (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection
-        (AlgebraicGeometry.Proj (grading L)).toRingedSpace _ _ (op (chartOpen L hL c)) (a ⊗ₜ b)))
+        (AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L)).toRingedSpace _ _ (op (chartOpen L hL c)) (a ⊗ₜ b)))
   refine (congrArg (fun z => Scheme.Modules.Hom.app ((pullbackTildeComparison L hL).app G)
     (nvOpen L c.val.val) (Scheme.Modules.Hom.app ((Scheme.Modules.pullback
       (projHomOfIsAmple L hL)).map κ) (nvOpen L c.val.val) (Scheme.Modules.Hom.app
         ((Scheme.Modules.pullback (projHomOfIsAmple L hL)).map
-          (Stacks.AlgebraicGeometry.ProjShifted.moduleTwistMap (grading L) (moduleGrading F L) n))
+          (Stacks.AlgebraicGeometry.ProjShifted.moduleTwistMap (AmpleFiniteAvoidance.grading L) (moduleGrading F L) n))
         (nvOpen L c.val.val) z))) e1).trans ?_
   refine (congrArg (fun z => Scheme.Modules.Hom.app ((pullbackTildeComparison L hL).app G)
     (nvOpen L c.val.val) (Scheme.Modules.Hom.app ((Scheme.Modules.pullback

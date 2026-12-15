@@ -19,6 +19,7 @@ homomorphisms `q^*E_i ⟶ N` killing the `q^*κ_{i, r}` descends uniquely to `q^
   uniquely to the pullback of `F`.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -27,13 +28,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 section ModuleLevel
 
@@ -58,7 +60,7 @@ theorem existsUnique_modulePullback_desc_of_relations {W : AlgebraicSpaces B S h
     ∃! φ : (modulePullback B S hS q).obj F ⟶ N,
       ∀ i, (modulePullback B S hS q).map (π.app i) ≫ φ = ψ i := by
   let := isGrothendieckAbelian_modules B S hS X.obj X.property
-  have : IsConnected I := IsFiltered.isConnected I
+  have : CategoryTheory.IsConnected I := IsFiltered.isConnected I
   let adj := modulePullbackAdjunction B S hS q
   let ψ' : E ⟶ (Functor.const I).obj ((modulePushforward B S hS q).obj N) :=
     { app := fun i => adj.homEquiv _ _ (ψ i)
@@ -75,7 +77,7 @@ theorem existsUnique_modulePullback_desc_of_relations {W : AlgebraicSpaces B S h
     change κ i r ≫ adj.homEquiv _ _ (ψ i) = 0
     rw [← adj.homEquiv_naturality_left, hkill, hzero]
   obtain ⟨φ', hφ', huniq⟩ :=
-    Abelian.existsUnique_desc_of_relations E π hπ P κ hκπ hκ ψ' hψ'
+    CategoryTheory.Abelian.existsUnique_desc_of_relations E π hπ P κ hκπ hκ ψ' hψ'
   refine ⟨(adj.homEquiv _ _).symm φ', fun i => ?_, fun φ hφ => ?_⟩
   · apply (adj.homEquiv _ _).injective
     rw [adj.homEquiv_naturality_left]
@@ -91,3 +93,4 @@ end ModuleLevel
 end AlgebraicGeometry.Space
 
 end
+end Stacks

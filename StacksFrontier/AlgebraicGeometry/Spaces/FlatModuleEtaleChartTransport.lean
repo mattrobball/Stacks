@@ -57,15 +57,17 @@ this is that statement read at one chart of a morphism with represented target.
 * [Stacks Project, Tag 03LW](https://stacks.math.columbia.edu/tag/03LW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The chart diagram cut out by an étale chart and a factorization -/
 
@@ -94,10 +96,10 @@ def etaleChartDiagramOfFactorization {V : BigFppfOver B S hS} {X : AlgebraicSpac
 the big fppf site is the sheaf itself. -/
 def pullbackToSchemeMapIdIso (U : BigFppfOver B S hS)
     (M : ((BigFppfOver.toScheme B S hS).obj U).Modules) :
-    (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map (𝟙 U))).obj M ≅ M :=
-  eqToIso (congrArg (fun φ => (Scheme.Modules.pullback φ).obj M)
+    (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map (𝟙 U))).obj M ≅ M :=
+  eqToIso (congrArg (fun φ => (AlgebraicGeometry.Scheme.Modules.pullback φ).obj M)
       ((BigFppfOver.toScheme B S hS).map_id U)) ≪≫
-    (Scheme.Modules.pullbackId ((BigFppfOver.toScheme B S hS).obj U)).app M
+    (AlgebraicGeometry.Scheme.Modules.pullbackId ((BigFppfOver.toScheme B S hS).obj U)).app M
 
 /-- The restriction of `F` to an étale scheme chart `a` of `X` is isomorphic to the represented
 comparison of the pullback of `F` along `a`.
@@ -107,7 +109,7 @@ identity chart of `U` to the chart `a` by the identity of `U`, whose Zariski inv
 stripped by `AlgebraicGeometry.Space.pullbackToSchemeMapIdIso`. -/
 def restrictToChartIsoRepresentedZariskiRestrictionPullback {X : AlgebraicSpaces B S hS}
     {U : BigFppfOver B S hS} (a : yoneda.obj U ⟶ X.obj) (ha : IsEtale B S hS a)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite) :
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     restrictToChart B S hS X.property F (etaleChartOfIsEtale B S hS a ha) ≅
       representedZariskiRestriction B S hS U (isAlgebraicSpace_yoneda B S hS U)
         ((modulePullback B S hS
@@ -132,16 +134,16 @@ This is the chart independence of Stacks 05VU on the square
 comparison `AlgebraicGeometry.Space.restrictToChartIsoRepresentedZariskiRestrictionPullback` of
 the restriction of `F` to the chart with the comparison module of the pullback. -/
 theorem isFlatOverAt_representedZariskiRestriction_of_isFlatOverAtPoint
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {V : BigFppfOver B S hS} {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace V)
     {U : BigFppfOver B S hS} (a : yoneda.obj U ⟶ X.obj) (ha : IsEtale B S hS a)
     (α : U ⟶ V) (hcomm : a ≫ f.hom = yoneda.map α)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (u : (BigFppfOver.toScheme B S hS).obj U)
     (h : IsFlatOverAtPoint B S hS X.property f.hom F
       (pointsMap B S hS (yoneda.obj U) a ((pointsEquivScheme B S hS U).symm u))) :
     AlgebraicGeometry.IsFlatOverAt
-      (LocallyRingedSpace.forgetToSheafedSpace.map
+      (AlgebraicGeometry.LocallyRingedSpace.forgetToSheafedSpace.map
         ((BigFppfOver.toScheme B S hS).map α).toLRSHom)
       (representedZariskiRestriction B S hS U (isAlgebraicSpace_yoneda B S hS U)
         ((modulePullback B S hS
@@ -155,3 +157,4 @@ end AlgebraicGeometry.Space
 
 end
 
+end Stacks

@@ -54,7 +54,7 @@ tensor of the two pullback-unit images is the comparison. For the oplax tensorat
 @[expose] public section
 
 open CategoryTheory MonoidalCategory CategoryTheory.Sheaf PresheafOfModules AlgebraicGeometry
-open RingedSpaceModuleAdjunction Stacks.RingedSpace Stacks.PullbackMonoidalSheaf
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace Stacks.PullbackMonoidalSheaf
 open TopologicalSpace
 open Stacks.SheafOfModules.TensorSheafification
 open Stacks.PullbackMonoidalSite Stacks.PullbackTensorSectionsSite

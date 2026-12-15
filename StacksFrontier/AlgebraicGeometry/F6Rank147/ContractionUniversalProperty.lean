@@ -48,23 +48,25 @@ from `φ`, and uniqueness holds because `b.c` is a monomorphism.
 * [Stacks Project, Tag 0C5J](https://stacks.math.columbia.edu/tag/0C5J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Finite type of a vanishing ideal -/
 
 /-- On a Noetherian scheme the vanishing ideal sheaf of a closed subset is of finite type: its
 ideal on an affine open is an ideal of a Noetherian ring. -/
-public theorem Scheme.IdealSheafData.isFiniteType_vanishingIdeal {Z : Scheme.{u}}
-    [IsNoetherian Z] (T : Closeds Z) :
-    Scheme.IdealSheafData.IsFiniteType (Scheme.IdealSheafData.vanishingIdeal T) := by
+public theorem Scheme.IdealSheafData.isFiniteType_vanishingIdeal {Z : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsNoetherian Z] (T : Closeds Z) :
+    Scheme.IdealSheafData.IsFiniteType (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T) := by
   intro U
-  let _ := IsLocallyNoetherian.component_noetherian U
+  let _ := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
   exact Ideal.fg_of_isNoetherianRing _
 
 /-! ### Recognising an isomorphism of structure sheaves -/
@@ -73,11 +75,11 @@ public theorem Scheme.IdealSheafData.isFiniteType_vanishingIdeal {Z : Scheme.{u}
 of `U` is an isomorphism and that of the inclusion of `b ⁻¹ᵁ U` is a monomorphism, then the
 comparison map of `b` is an isomorphism. -/
 public theorem isIso_c_of_isIso_morphismRestrict
-    {X Z : Scheme.{u}} (b : X ⟶ Z) (U : Z.Opens)
+    {X Z : AlgebraicGeometry.Scheme.{u}} (b : X ⟶ Z) (U : Z.Opens)
     [IsIso (b ∣_ U)] [IsIso U.ι.c] [Mono (b ⁻¹ᵁ U).ι.c] : IsIso b.c := by
   let j := (b ⁻¹ᵁ U).ι
   have hcomp : IsIso (j ≫ b).c := by
-    rw [← morphismRestrict_ι b U]
+    rw [← AlgebraicGeometry.morphismRestrict_ι b U]
     change IsIso (U.ι.c ≫
       (TopCat.Presheaf.pushforward CommRingCat U.ι.base).map (b ∣_ U).c)
     infer_instance
@@ -95,7 +97,7 @@ public theorem isIso_c_of_isIso_morphismRestrict
 /-- A morphism which is constant on the closed subscheme cut out by an ideal sheaf takes the
 same value at every point of the support of that ideal sheaf. -/
 public theorem eq_of_mem_support_of_const_on_subscheme
-    {X Y : Scheme.{u}} (D : X.IdealSheafData) (φ : X ⟶ Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData) (φ : X ⟶ Y)
     (hφ : ∃ y : Y, ∀ z : D.subscheme, φ (D.subschemeι z) = y)
     {x : X} (hx : x ∈ D.support) : φ x = Classical.choose hφ := by
   obtain ⟨z, rfl⟩ : x ∈ Set.range D.subschemeι := by
@@ -106,24 +108,24 @@ public theorem eq_of_mem_support_of_const_on_subscheme
 closed point `x`, being constant on the associated closed subscheme is the same as being constant
 on the fibre over `x`. -/
 public theorem exists_const_on_fibre_of_const_on_subscheme
-    {X X' Y : Scheme.{u}} (D : X.IdealSheafData) (b : X ⟶ X') (φ : X ⟶ Y)
+    {X X' Y : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData) (b : X ⟶ X') (φ : X ⟶ Y)
     (x : X') (hx : IsClosed ({x} : Set X'))
-    (hD : D = (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X')).comap b)
+    (hD : D = (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X')).comap b)
     (hφ : ∃ y : Y, ∀ z : D.subscheme, φ (D.subschemeι z) = y) :
     ∃ y : Y, ∀ z : X, b z = x → φ z = y := by
   classical
   refine ⟨Classical.choose hφ, fun z hz => eq_of_mem_support_of_const_on_subscheme D φ hφ ?_⟩
   change z ∈ (D.support : Set X)
-  rw [hD, Scheme.IdealSheafData.support_comap]
+  rw [hD, AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
   change b z ∈
-    ((Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X')).support : Set X')
-  rw [Scheme.IdealSheafData.coe_support_vanishingIdeal]
+    ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X')).support : Set X')
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
   exact hz
 
 /-- A morphism constant on the fibre over a closed point factors through a morphism that is an
 isomorphism over the complement of that point. -/
 public theorem factorsThrough_of_isIso_morphismRestrict_compl
-    {X Z Y : Scheme.{u}} (b : X ⟶ Z) (φ : X ⟶ Y) (x : Z) (hx : IsClosed ({x} : Set Z))
+    {X Z Y : AlgebraicGeometry.Scheme.{u}} (b : X ⟶ Z) (φ : X ⟶ Y) (x : Z) (hx : IsClosed ({x} : Set Z))
     (hIso : IsIso (b ∣_ (⟨({x} : Set Z)ᶜ, hx.isOpen_compl⟩ : Z.Opens)))
     (hφ : ∃ y : Y, ∀ z : X, b z = x → φ z = y) :
     Function.FactorsThrough φ b := by
@@ -139,8 +141,8 @@ public theorem factorsThrough_of_isIso_morphismRestrict_compl
       let _ : IsIso f := hIso
       exact (TopCat.mono_iff_injective f.base).mp inferInstance
     have hfg : f.base ⟨z, hzU⟩ = f.base ⟨w, hwU⟩ :=
-      Subtype.ext ((morphismRestrict_base_coe b U ⟨z, hzU⟩).trans
-        (hzw.trans (morphismRestrict_base_coe b U ⟨w, hwU⟩).symm))
+      Subtype.ext ((AlgebraicGeometry.morphismRestrict_base_coe b U ⟨z, hzU⟩).trans
+        (hzw.trans (AlgebraicGeometry.morphismRestrict_base_coe b U ⟨w, hwU⟩).symm))
     exact congrArg φ (congrArg Subtype.val (hf hfg))
 
 /-! ### Surjectivity -/
@@ -149,17 +151,17 @@ public theorem factorsThrough_of_isIso_morphismRestrict_compl
 surjective as soon as `x` is not a maximal point of the target, for instance when the local ring
 at `x` has positive Krull dimension. -/
 public theorem surjective_of_isClosedMap_of_isIso_morphismRestrict_compl
-    {X Z : Scheme.{u}} (b : X ⟶ Z) (hclosed : IsClosedMap b.base)
+    {X Z : AlgebraicGeometry.Scheme.{u}} (b : X ⟶ Z) (hclosed : IsClosedMap b.base)
     (x : Z) (hx : IsClosed ({x} : Set Z)) (hdim : ringKrullDim (Z.presheaf.stalk x) ≠ 0)
     (hoff : IsIso (b ∣_ (⟨({x} : Set Z)ᶜ, hx.isOpen_compl⟩ : Z.Opens))) :
-    Surjective b := by
+    AlgebraicGeometry.Surjective b := by
   classical
   let U : Z.Opens := ⟨({x} : Set Z)ᶜ, hx.isOpen_compl⟩
   have := hoff
   have hoffRange (y : Z) (hy : y ≠ x) : y ∈ Set.range b := by
     obtain ⟨xU, hxU⟩ := (b ∣_ U).surjective (⟨y, hy⟩ : U.toScheme)
     refine ⟨(b ⁻¹ᵁ U).ι xU, ?_⟩
-    have hw := congrArg (fun f => f xU) (morphismRestrict_ι b U)
+    have hw := congrArg (fun f => f xU) (AlgebraicGeometry.morphismRestrict_ι b U)
     change U.ι ((b ∣_ U) xU) = b ((b ⁻¹ᵁ U).ι xU) at hw
     simpa [hxU] using hw.symm
   have hxRange : x ∈ Set.range b := by
@@ -174,22 +176,22 @@ public theorem surjective_of_isClosedMap_of_isIso_morphismRestrict_compl
       have hy : y = x := (hxy : y ⤳ x).mem_open hopen rfl
       simp [hy]
     refine hdim ?_
-    rw [ringKrullDim_stalk_eq_coheight, Order.coheight_eq_zero.mpr hmax]
+    rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight, Order.coheight_eq_zero.mpr hmax]
     rfl
-  exact (surjective_iff b).mpr fun y => if hy : y = x then hy ▸ hxRange else hoffRange y hy
+  exact (AlgebraicGeometry.surjective_iff b).mpr fun y => if hy : y = x then hy ▸ hxRange else hoffRange y hy
 
 /-! ### The factorisation -/
 
 /-- A continuous map factors uniquely through a topological quotient map through which it
 factors setwise. -/
 private theorem existsUnique_continuous_comp_eq
-    {X X' Y : Scheme.{u}} (b : X ⟶ X') (φ : X ⟶ Y)
+    {X X' Y : AlgebraicGeometry.Scheme.{u}} (b : X ⟶ X') (φ : X ⟶ Y)
     (hb : Topology.IsQuotientMap b.base)
     (hφ : Function.FactorsThrough φ b) :
     ∃! ψ : TopCat.of X' ⟶ TopCat.of Y,
-      TopCat.ofHom ⟨b.base, Scheme.Hom.continuous b⟩ ≫ ψ =
-        TopCat.ofHom ⟨φ.base, Scheme.Hom.continuous φ⟩ := by
-  let fφ : C(X, Y) := ⟨fun x => φ x, Scheme.Hom.continuous φ⟩
+      TopCat.ofHom ⟨b.base, AlgebraicGeometry.Scheme.Hom.continuous b⟩ ≫ ψ =
+        TopCat.ofHom ⟨φ.base, AlgebraicGeometry.Scheme.Hom.continuous φ⟩ := by
+  let fφ : C(X, Y) := ⟨fun x => φ x, AlgebraicGeometry.Scheme.Hom.continuous φ⟩
   let hFib : ∀ x x' : X, b x = b x' → fφ x = fφ x' := fun x x' hxx' => @hφ x x' hxx'
   let ψ : X' → Y := hb.lift fφ hFib
   have hcomp : (fun x : X => ψ (b x)) = (fun x => fφ x) :=
@@ -207,7 +209,7 @@ private theorem existsUnique_continuous_comp_eq
 the level of presheafed spaces, among the morphisms out of its source that factor through it on
 the underlying spaces: the sheaf component of the factorisation is forced. -/
 private theorem exists_presheafedSpace_hom_comp_eq
-    {A B C : PresheafedSpace.{u} CommRingCat.{u}} (b : A ⟶ B) [IsIso b.c]
+    {A B C : AlgebraicGeometry.PresheafedSpace.{u} CommRingCat.{u}} (b : A ⟶ B) [IsIso b.c]
     (f : A ⟶ C) (t : (B : TopCat) ⟶ (C : TopCat)) (ht : b.base ≫ t = f.base) :
     ∃ g : B ⟶ C, g.base = t ∧ b ≫ g = f := by
   have key : ∀ m : C.presheaf ⟶ (TopCat.Presheaf.pushforward CommRingCat t).obj
@@ -220,20 +222,20 @@ private theorem exists_presheafedSpace_hom_comp_eq
   dsimp only at ht
   subst ht
   refine ⟨⟨t, fc ≫ (TopCat.Presheaf.pushforward CommRingCat t).map (inv b.c)⟩, rfl, ?_⟩
-  exact PresheafedSpace.hext _ _ rfl (heq_of_eq (key fc))
+  exact AlgebraicGeometry.PresheafedSpace.hext _ _ rfl (heq_of_eq (key fc))
 
 /-- Two morphisms of presheafed spaces out of the target of a morphism whose sheaf comparison
 map is an isomorphism agree as soon as they agree on the base and after composing with that
 morphism. -/
 private theorem presheafedSpace_hom_ext_of_comp_eq
-    {A B C : PresheafedSpace.{u} CommRingCat.{u}}
+    {A B C : AlgebraicGeometry.PresheafedSpace.{u} CommRingCat.{u}}
     (b : A ⟶ B) [IsIso b.c] (f g : B ⟶ C)
     (hbase : f.base = g.base) (hcomp : b ≫ f = b ≫ g) : f = g := by
   obtain ⟨fb, fc⟩ := f
   obtain ⟨gb, gc⟩ := g
   dsimp only at hbase
   subst hbase
-  refine PresheafedSpace.hext _ _ rfl (heq_of_eq ?_)
+  refine AlgebraicGeometry.PresheafedSpace.hext _ _ rfl (heq_of_eq ?_)
   have h : fc ≫ (TopCat.Presheaf.pushforward CommRingCat fb).map b.c =
       gc ≫ (TopCat.Presheaf.pushforward CommRingCat fb).map b.c := by
     injection hcomp
@@ -244,7 +246,7 @@ sheaves.** If `b : X ⟶ X'` is a quotient map on points and its comparison map 
 sheaves is an isomorphism, then every morphism `φ : X ⟶ Y` that factors through `b` setwise
 factors through `b` uniquely as a morphism of schemes. -/
 public theorem existsUnique_comp_eq_of_isQuotientMap_of_isIso_c
-    {X X' Y : Scheme.{u}} (b : X ⟶ X') (φ : X ⟶ Y)
+    {X X' Y : AlgebraicGeometry.Scheme.{u}} (b : X ⟶ X') (φ : X ⟶ Y)
     (hQuot : Topology.IsQuotientMap b.base)
     (hFactor : Function.FactorsThrough φ b)
     (hO : IsIso b.c) :
@@ -256,17 +258,17 @@ public theorem existsUnique_comp_eq_of_isQuotientMap_of_isIso_c
     intro x'
     obtain ⟨x, rfl⟩ := hQuot.surjective x'
     have hφlocal : IsLocalHom ((φ.toPshHom).stalkMap x).hom := φ.toLRSHom.prop x
-    rw [← hψP, PresheafedSpace.stalkMap.comp] at hφlocal
+    rw [← hψP, AlgebraicGeometry.PresheafedSpace.stalkMap.comp] at hφlocal
     let _ : IsLocalHom (((b.toPshHom).stalkMap x).hom.comp (ψP.stalkMap (b x)).hom) := hφlocal
     exact isLocalHom_of_comp (ψP.stalkMap (b x)).hom ((b.toPshHom).stalkMap x).hom
   refine ⟨⟨⟨ψP, hlocal⟩⟩, ?_, ?_⟩
-  · exact Scheme.Hom.ext' (LocallyRingedSpace.Hom.ext' hψP)
+  · exact AlgebraicGeometry.Scheme.Hom.ext' (AlgebraicGeometry.LocallyRingedSpace.Hom.ext' hψP)
   · intro ψ' hψ'
     have htop : ψ'.toPshHom.base = ψP.base := by
       rw [hψPbase]
       exact hψTopUnique _ (congrArg (fun f : X ⟶ Y => f.toPshHom.base) hψ')
-    apply Scheme.Hom.ext'
-    apply LocallyRingedSpace.Hom.ext'
+    apply AlgebraicGeometry.Scheme.Hom.ext'
+    apply AlgebraicGeometry.LocallyRingedSpace.Hom.ext'
     refine presheafedSpace_hom_ext_of_comp_eq b.toPshHom _ _ htop ?_
     rw [hψP]
     exact congrArg (fun f : X ⟶ Y => f.toPshHom) hψ'
@@ -276,7 +278,7 @@ isomorphism over the complement of a closed point `x` whose local ring has posit
 dimension, and whose comparison map of structure sheaves is an isomorphism, is initial among
 morphisms out of `X` that are constant on the fibre of `b` over `x`. -/
 public theorem existsUnique_comp_eq_of_isIso_morphismRestrict_compl
-    {X X' Y : Scheme.{u}} (b : X ⟶ X') (φ : X ⟶ Y)
+    {X X' Y : AlgebraicGeometry.Scheme.{u}} (b : X ⟶ X') (φ : X ⟶ Y)
     (hclosed : IsClosedMap b.base) (x : X') (hx : IsClosed ({x} : Set X'))
     (hdim : ringKrullDim (X'.presheaf.stalk x) ≠ 0)
     (hoff : IsIso (b ∣_ (⟨({x} : Set X')ᶜ, hx.isOpen_compl⟩ : X'.Opens)))
@@ -284,10 +286,11 @@ public theorem existsUnique_comp_eq_of_isIso_morphismRestrict_compl
     (hφ : ∃ y : Y, ∀ z : X, b z = x → φ z = y) :
     ∃! ψ : X' ⟶ Y, b ≫ ψ = φ := by
   exact existsUnique_comp_eq_of_isQuotientMap_of_isIso_c b φ
-    (hclosed.isQuotientMap (Scheme.Hom.continuous b) ((surjective_iff b).mp
+    (hclosed.isQuotientMap (AlgebraicGeometry.Scheme.Hom.continuous b) ((AlgebraicGeometry.surjective_iff b).mp
       (surjective_of_isClosedMap_of_isIso_morphismRestrict_compl b hclosed x hx hdim hoff)))
     (factorsThrough_of_isIso_morphismRestrict_compl b φ x hx hoff hφ) hO
 
 end AlgebraicGeometry
 
 end
+end Stacks

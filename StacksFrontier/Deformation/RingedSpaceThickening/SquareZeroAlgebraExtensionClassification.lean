@@ -55,14 +55,15 @@ uses; hence the pushout is taken along `-δ`.
 * [Stacks Project, Tag 08UC](https://stacks.math.columbia.edu/tag/08UC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Sites.Conormal (IdealRestriction kernelIdeal conormalClass)
 open Stacks.Sites.FreeAlgebra (underlyingPresheaf freeAlgebraSheaf freeAlgebraSheafDesc
   freeAlgebraSheafVariable freeAlgebraSheafCoefficientMap)
 open Stacks.Sites.SqZeroPushout
-open _root_.PresheafOfModules (sqZeroExtMk)
+open _root_.Stacks.PresheafOfModules (sqZeroExtMk)
 open _root_.Stacks.Sheaves.Differentials (sqZeroExtSheafInl)
 
 universe u
@@ -158,7 +159,7 @@ abbrev pushoutRing : Sheaf (Opens.grothendieckTopology X.carrier) CommRingCat.{u
 projection. -/
 def pushoutIdealHom (U : (Opens X.carrier)ᵒᵖ) :
     G.val.obj U →+ kernelIdeal (pushoutProj.{u} _ _ (pushoutDatum E α δ)).hom U where
-  toFun n := ⟨pushoutInr.{u} _ _ (pushoutDatum E α δ) U n,
+  toFun n := ⟨Sites.SqZeroPushout.pushoutInr.{u} _ _ (pushoutDatum E α δ) U n,
     pushoutProj_pushoutInr.{u} _ _ (pushoutDatum E α δ) U n⟩
   map_zero' := Subtype.ext (pushoutInr_zero.{u} _ _ (pushoutDatum E α δ) U)
   map_add' n m := Subtype.ext (pushoutInr_add.{u} _ _ (pushoutDatum E α δ) U n m)
@@ -175,7 +176,7 @@ def pushoutIdealEquiv (U : (Opens X.carrier)ᵒᵖ) :
 
 /-- The image of a section `n` of `𝒢` in the pushout is `pushoutInr n`. -/
 theorem pushoutIdealEquiv_apply (U : (Opens X.carrier)ᵒᵖ) (n : G.val.obj U) :
-    (pushoutIdealEquiv E α δ U n).val = pushoutInr.{u} _ _ (pushoutDatum E α δ) U n :=
+    (pushoutIdealEquiv E α δ U n).val = Sites.SqZeroPushout.pushoutInr.{u} _ _ (pushoutDatum E α δ) U n :=
   rfl
 
 /-- The inverse of `pushoutIdealEquiv` commutes with restriction of sections. -/
@@ -264,7 +265,7 @@ theorem conormalToIdeal_presentedPushout : (presentedPushout E α δ).conormalTo
   refine (Stacks.Sites.Conormal.conormalDesc_toAssociatedModule.{u, u, u, u} _ G _ U x).trans ?_
   rw [PresentedSquareZeroExtension.idealRestriction_app]
   have hL : ((presentedPushout E α δ).lift.hom.app U).hom x.val =
-      pushoutInr.{u} _ _ (pushoutDatum E α δ) U ((pushoutDatum E α δ).app U x) :=
+      Sites.SqZeroPushout.pushoutInr.{u} _ _ (pushoutDatum E α δ) U ((pushoutDatum E α δ).app U x) :=
     (congrArg (fun t : freeAlgebraSheaf (Opens.grothendieckTopology X.carrier)
       (inverseImageBaseRing f) E ⟶ pushoutRing E α δ ↦ (t.hom.app U).hom x.val)
         (lift_presentedPushout E α δ)).trans
@@ -355,3 +356,4 @@ theorem isomorphismClassesEquivExt_mk (P : SquareZeroAlgebraExtension f G) :
 end AlgebraicGeometry.RingedSpaceThickening.SquareZeroAlgebraExtension
 
 end
+end Stacks

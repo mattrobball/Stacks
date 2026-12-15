@@ -99,7 +99,7 @@ sheaves.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.OpenSubspace
 open Stacks.Cohomology.Localization (derivedUnit_isIsoOnKInjective rightDerived_of_kInjectives)
 open Stacks.Cohomology.UnderlyingAbelianSheaf

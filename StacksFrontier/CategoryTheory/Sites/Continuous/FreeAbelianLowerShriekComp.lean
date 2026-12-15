@@ -84,23 +84,25 @@ second.
 * [Stacks Project, Tag 0D85](https://stacks.math.columbia.edu/tag/0D85)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe t u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C₀ : Type*} [Category C₀] {C₁ : Type*} [Category C₁] {C₂ : Type*} [Category C₂]
   {C₃ : Type*} [Category C₃]
 
 /-- **The comparison of a left adjoint with itself is the identity.** -/
 theorem leftAdjointUniq_self {F : C₀ ⥤ C₁} {G : C₁ ⥤ C₀} (adj : F ⊣ G) :
-    leftAdjointUniq adj adj = Iso.refl F := by
+    Adjunction.leftAdjointUniq adj adj = Iso.refl F := by
   refine Iso.ext (NatTrans.ext (funext fun x => ?_))
   refine (adj.homEquiv x (F.obj x)).injective ?_
-  rw [homEquiv_unit, homEquiv_unit, unit_leftAdjointUniq_hom_app adj adj]
+  rw [Adjunction.homEquiv_unit, Adjunction.homEquiv_unit, Adjunction.unit_leftAdjointUniq_hom_app adj adj]
   simp
 
 /-- **Reading the second of two composable adjunctions through an isomorphism of its right
@@ -132,6 +134,7 @@ theorem comp_assoc' {F₀ : C₀ ⥤ C₁} {G₀ : C₁ ⥤ C₀} (adj₀ : F₀
 end CategoryTheory.Adjunction
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 section One
 
@@ -403,3 +406,4 @@ theorem freeSheafPushforwardIso_eq :
 end CategoryTheory.SemiRepresentable
 
 end
+end Stacks

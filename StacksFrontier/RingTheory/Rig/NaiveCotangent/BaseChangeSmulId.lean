@@ -32,9 +32,10 @@ lands in `I₂`. They are not recoverable from a `Rig.CompletedBaseChange` alone
 * [The Stacks Project, Lemma 15.85.9 (0G9I)](https://stacks.math.columbia.edu/tag/0G9I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Rig
 
@@ -177,3 +178,4 @@ end Functor
 end Rig
 
 end
+end Stacks

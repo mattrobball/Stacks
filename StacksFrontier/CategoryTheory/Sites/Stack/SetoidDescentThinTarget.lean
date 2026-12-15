@@ -48,17 +48,20 @@ used, so the local step is stated with that alone, as in
 * [Stacks Project, Tag 05W9](https://stacks.math.columbia.edu/tag/05W9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v u₁ u₂ u₃ u₄
 
-variable {𝒞 : Type u₁} [Category.{v} 𝒞]
-variable {𝒮₁ : Type u₂} [Category.{v} 𝒮₁] {𝒮₂ : Type u₃} [Category.{v} 𝒮₂]
-  {𝒯₁ : Type u₄} [Category.{v} 𝒯₁]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v} 𝒞]
+variable {𝒮₁ : Type u₂} [CategoryTheory.Category.{v} 𝒮₁] {𝒮₂ : Type u₃} [CategoryTheory.Category.{v} 𝒮₂]
+  {𝒯₁ : Type u₄} [CategoryTheory.Category.{v} 𝒯₁]
   {p𝒮₁ : 𝒮₁ ⥤ 𝒞} {p𝒮₂ : 𝒮₂ ⥤ 𝒞} {p𝒯₁ : 𝒯₁ ⥤ 𝒞} {F : 𝒮₂ ⥤ 𝒮₁} {G : 𝒯₁ ⥤ 𝒮₁}
 
 /-- Every endomorphism `γ` of an object `y` of a fibre of `𝒯₁` is the identity, when the fibres of
@@ -72,9 +75,9 @@ supplied by local essential surjectivity there are an object `z` of `𝒮₂` an
 the 2-fibre product precisely because `G (f^* γ)` is the identity on the thin fibre of `𝒮₁` over
 `V`. -/
 theorem eq_id_of_isThin_of_locallyEssSurj (hFeq : F ⋙ p𝒮₁ = p𝒮₂)
-    (hGeq : G ⋙ p𝒮₁ = p𝒯₁) (hgpd₁ : p𝒮₁.IsFiberedInGroupoids)
+    (hGeq : G ⋙ p𝒮₁ = p𝒯₁) (hgpd₁ : (IsFiberedInGroupoids p𝒮₁))
     (hthin₁ : ∀ V : 𝒞, Quiver.IsThin (p𝒮₁.Fiber V))
-    {J : GrothendieckTopology 𝒞} (hstack : p𝒯₁.IsStack J)
+    {J : CategoryTheory.GrothendieckTopology 𝒞} (hstack : (IsStack p𝒯₁ J))
     (hloc : LocallyEssSurjOnFibers hgpd₁.isFibered hFeq J)
     (hthin : ∀ V : 𝒞,
       Quiver.IsThin ((TwoFibreProductOver.structureFunctor p𝒮₂ p𝒯₁ p𝒮₁ F G).Fiber V))
@@ -91,33 +94,33 @@ theorem eq_id_of_isThin_of_locallyEssSurj (hFeq : F ⋙ p𝒮₁ = p𝒮₂)
   obtain ⟨z, ⟨e⟩⟩ := hRess f hf
   have hGγV : (Fiber.mapOfComp p𝒯₁ p𝒮₁ G hGeq V).map (pullbackFiberHom γ f) = 𝟙 _ :=
     (hthin₁ V _ _).elim _ _
-  have hGmap : G.map (Fiber.fiberInclusion.map (pullbackFiberHom γ f)) = 𝟙 _ :=
-    (congrArg Fiber.fiberInclusion.map hGγV).trans (Fiber.fiberInclusion.map_id _)
+  have hGmap : G.map (CategoryTheory.Functor.Fiber.fiberInclusion.map (pullbackFiberHom γ f)) = 𝟙 _ :=
+    (congrArg CategoryTheory.Functor.Fiber.fiberInclusion.map hGγV).trans (CategoryTheory.Functor.Fiber.fiberInclusion.map_id _)
   have hw : F.map (𝟙 z.val) ≫
-        (Fiber.fiberInclusion.mapIso (e ≪≫ mapPullbackFiberIso' hG y f)).hom =
-      (Fiber.fiberInclusion.mapIso (e ≪≫ mapPullbackFiberIso' hG y f)).hom ≫
-        G.map (Fiber.fiberInclusion.map (pullbackFiberHom γ f)) := by
+        (CategoryTheory.Functor.Fiber.fiberInclusion.mapIso (e ≪≫ mapPullbackFiberIso' hG y f)).hom =
+      (CategoryTheory.Functor.Fiber.fiberInclusion.mapIso (e ≪≫ mapPullbackFiberIso' hG y f)).hom ≫
+        G.map (CategoryTheory.Functor.Fiber.fiberInclusion.map (pullbackFiberHom γ f)) := by
     rw [hGmap, F.map_id]
-    exact (Category.id_comp _).trans (Category.comp_id _).symm
-  refine Fiber.hom_ext ?_
+    exact (CategoryTheory.Category.id_comp _).trans (CategoryTheory.Category.comp_id _).symm
+  refine CategoryTheory.Functor.Fiber.hom_ext ?_
   let P : TwoFibreProductOver p𝒮₂ p𝒯₁ p𝒮₁ F G :=
     { base := V
       x := z.val
       y := (pullbackFiber p𝒯₁ y f).val
       hx := z.property
       hy := (pullbackFiber p𝒯₁ y f).property
-      iso := Fiber.fiberInclusion.mapIso (e ≪≫ mapPullbackFiberIso' hG y f)
+      iso := CategoryTheory.Functor.Fiber.fiberInclusion.mapIso (e ≪≫ mapPullbackFiberIso' hG y f)
       vertical := (e ≪≫ mapPullbackFiberIso' hG y f).hom.property }
   let Φ : P ⟶ P :=
     { hbase := 𝟙 V
       a := 𝟙 z.val
-      b := Fiber.fiberInclusion.map (pullbackFiberHom γ f)
-      ha := IsHomLift.id z.property
+      b := CategoryTheory.Functor.Fiber.fiberInclusion.map (pullbackFiberHom γ f)
+      ha := CategoryTheory.IsHomLift.id z.property
       hb := (pullbackFiberHom γ f).property
       w := hw }
   have hlift : (TwoFibreProductOver.structureFunctor p𝒮₂ p𝒯₁ p𝒮₁ F G).IsHomLift (𝟙 V) Φ := by
-    refine IsHomLift.of_fac' _ (𝟙 V) Φ rfl rfl ?_
-    change (𝟙 V) = eqToHom rfl ≫ (𝟙 V) ≫ eqToHom rfl
+    refine CategoryTheory.IsHomLift.of_fac' _ (𝟙 V) Φ rfl rfl ?_
+    change (𝟙 V) = CategoryTheory.eqToHom rfl ≫ (𝟙 V) ≫ CategoryTheory.eqToHom rfl
     simp
   let Pf : (TwoFibreProductOver.structureFunctor p𝒮₂ p𝒯₁ p𝒮₁ F G).Fiber V := ⟨P, rfl⟩
   have hΦ : Φ = 𝟙 P := congrArg Subtype.val ((hthin V Pf Pf).elim ⟨Φ, hlift⟩ (𝟙 Pf))
@@ -133,18 +136,18 @@ a stack and having groupoid fibres are hypotheses, so the content is thinness of
 `𝒯₁`, and that is `CategoryTheory.Functor.eq_id_of_isThin_of_locallyEssSurj` applied to
 `β ∘ α⁻¹`, the fibres of `𝒯₁` being groupoids. -/
 theorem isStackInSetoids_of_isThin_of_locallyEssSurj (hFeq : F ⋙ p𝒮₁ = p𝒮₂)
-    (hGeq : G ⋙ p𝒮₁ = p𝒯₁) (hgpd₁ : p𝒮₁.IsFiberedInGroupoids)
+    (hGeq : G ⋙ p𝒮₁ = p𝒯₁) (hgpd₁ : (IsFiberedInGroupoids p𝒮₁))
     (hthin₁ : ∀ V : 𝒞, Quiver.IsThin (p𝒮₁.Fiber V))
-    (hgpdT : p𝒯₁.IsFiberedInGroupoids) {J : GrothendieckTopology 𝒞} (hstack : p𝒯₁.IsStack J)
+    (hgpdT : (IsFiberedInGroupoids p𝒯₁)) {J : CategoryTheory.GrothendieckTopology 𝒞} (hstack : (IsStack p𝒯₁ J))
     (hloc : LocallyEssSurjOnFibers hgpd₁.isFibered hFeq J)
-    (hT₂ : (TwoFibreProductOver.structureFunctor p𝒮₂ p𝒯₁ p𝒮₁ F G).IsStackInSetoids J) :
-    p𝒯₁.IsStackInSetoids J where
+    (hT₂ : (Functor.IsStackInSetoids (TwoFibreProductOver.structureFunctor p𝒮₂ p𝒯₁ p𝒮₁ F G) J)) :
+    (Functor.IsStackInSetoids p𝒯₁ J) where
   isStack := hstack
   fiber_isGroupoid := hgpdT.fiber_isGroupoid
   fiber_isThin U y y' := by
     refine ⟨fun α β ↦ ?_⟩
-    have : IsGroupoid (p𝒯₁.Fiber U) := hgpdT.fiber_isGroupoid U
-    have hα : IsIso α := IsGroupoid.all_isIso α
+    have : CategoryTheory.IsGroupoid (p𝒯₁.Fiber U) := hgpdT.fiber_isGroupoid U
+    have hα : CategoryTheory.IsIso α := CategoryTheory.IsGroupoid.all_isIso α
     have hid := eq_id_of_isThin_of_locallyEssSurj hFeq hGeq hgpd₁ hthin₁ hstack hloc
       hT₂.fiber_isThin (β ≫ CategoryTheory.inv α)
     exact (show β = α by simpa using hid).symm
@@ -154,3 +157,4 @@ end Functor
 end CategoryTheory
 
 end
+end Stacks

@@ -106,16 +106,16 @@ the degree `k` component of a lift to `F_k K'₀(X)` of `cls k α` is `1 ⊗ α`
   composition and reduces the proposition to, are hypotheses: none of the three legs of the \
   composition is constructed in this repository, `A^*` carrying no multiplication"]
 theorem chowToGradedCoherentKZero_injective
-    (ch : CoherentKZero X →+ DirectSum ℤ fun j => TensorProduct ℤ ℚ (chowGroup C f j))
+    (ch : AlgebraicGeometry.CoherentKZero X →+ DirectSum ℤ fun j => TensorProduct ℤ ℚ (chowGroup C f j))
     (hch_triangular : ∀ (j j' : ℤ) (F : CoherentModulesDimLE C f j), j < j' →
       ch (KZero.mk _ F.obj) j' = 0)
     (cls : ∀ j : ℤ, chowGroup C f j →+ gradedCoherentKZero C f j) (k : ℤ)
     (hch_diagonal : ∀ (α : chowGroup C f k) (x : coherentKZeroFiltration C f k),
       toGradedCoherentKZero C f k x = cls k α →
-        ch (x : CoherentKZero X) k = (1 : ℚ) ⊗ₜ[ℤ] α) :
+        ch (x : AlgebraicGeometry.CoherentKZero X) k = (1 : ℚ) ⊗ₜ[ℤ] α) :
     Function.Injective
       (TensorProduct.map (LinearMap.id : ℚ →ₗ[ℤ] ℚ) (cls k).toIntLinearMap) := by
-  let θ : CoherentKZero X →+ TensorProduct ℤ ℚ (chowGroup C f k) :=
+  let θ : AlgebraicGeometry.CoherentKZero X →+ TensorProduct ℤ ℚ (chowGroup C f k) :=
     { toFun := fun x ↦ ch x k
       map_zero' := by simp
       map_add' := fun x y ↦ by simp }
@@ -153,20 +153,20 @@ becomes surjective after tensoring the source with `𝐐`, provided `δ_{X/S}` i
   the injectivity of the composition is not proved, needing the surjectivity of the canonical \
   maps and hence the unformalized half of Tag 02S9"]
 theorem rationalCoherentKZeroToChowHomology_surjective
-    (ch : CoherentKZero X →+ DirectSum ℤ fun j => TensorProduct ℤ ℚ (chowGroup C f j))
+    (ch : AlgebraicGeometry.CoherentKZero X →+ DirectSum ℤ fun j => TensorProduct ℤ ℚ (chowGroup C f j))
     (hch_triangular : ∀ (j j' : ℤ) (F : CoherentModulesDimLE C f j), j < j' →
       ch (KZero.mk _ F.obj) j' = 0)
     (cls : ∀ j : ℤ, chowGroup C f j →+ gradedCoherentKZero C f j)
     (hch_diagonal : ∀ (k : ℤ) (α : chowGroup C f k) (x : coherentKZeroFiltration C f k),
       toGradedCoherentKZero C f k x = cls k α →
-        ch (x : CoherentKZero X) k = (1 : ℚ) ⊗ₜ[ℤ] α)
+        ch (x : AlgebraicGeometry.CoherentKZero X) k = (1 : ℚ) ⊗ₜ[ℤ] α)
     (lo : ℤ) (hlo : ∀ x : X, lo ≤ relativeDimension C.dimensionFunction f x) :
     Function.Surjective (ch.toIntLinearMap.liftBaseChange ℚ) := by
   have htri : ∀ (k j : ℤ), k < j → ∀ z ∈ coherentKZeroFiltration C f k, ch z j = 0 :=
     fun k j hkj z hz ↦ by
       simpa using coherentKZeroFiltration_le_ker C f
         ({ toFun := fun w ↦ ch w j, map_zero' := by simp, map_add' := fun _ _ ↦ by simp } :
-          CoherentKZero X →+ TensorProduct ℤ ℚ (chowGroup C f j)) k
+          AlgebraicGeometry.CoherentKZero X →+ TensorProduct ℤ ℚ (chowGroup C f j)) k
         (fun F ↦ hch_triangular k j F hkj) hz
   refine surjective_of_exists_triangular_preimage _ lo ?_ ?_
   · intro j hj m
@@ -178,12 +178,12 @@ theorem rationalCoherentKZeroToChowHomology_surjective
     induction m with
     | tmul q α =>
       obtain ⟨x, hx⟩ := toGradedCoherentKZero_surjective C f k (cls k α)
-      refine ⟨q ⊗ₜ[ℤ] (x : CoherentKZero X), ?_, fun j hj ↦ ?_⟩
+      refine ⟨q ⊗ₜ[ℤ] (x : AlgebraicGeometry.CoherentKZero X), ?_, fun j hj ↦ ?_⟩
       · rw [LinearMap.liftBaseChange_tmul]
-        change q • (ch (x : CoherentKZero X)) k = _
+        change q • (ch (x : AlgebraicGeometry.CoherentKZero X)) k = _
         rw [hch_diagonal k α x hx, TensorProduct.smul_tmul', smul_eq_mul, mul_one]
       · rw [LinearMap.liftBaseChange_tmul]
-        change q • (ch (x : CoherentKZero X)) j = 0
+        change q • (ch (x : AlgebraicGeometry.CoherentKZero X)) j = 0
         rw [htri k j hj _ x.property, smul_zero]
     | add a b ha hb =>
       obtain ⟨v, hv1, hv2⟩ := ha

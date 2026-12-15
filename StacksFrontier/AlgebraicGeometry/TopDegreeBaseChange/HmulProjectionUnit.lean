@@ -54,7 +54,7 @@ the first.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open AlgebraicGeometry.IntegralTransformQcoh
+open _root_.Stacks.AlgebraicGeometry.IntegralTransformQcoh
 open Stacks.Cohomology.AffineBase
 open scoped ChangeOfRings
 

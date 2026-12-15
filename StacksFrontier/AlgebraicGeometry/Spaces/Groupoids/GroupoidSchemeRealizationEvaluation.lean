@@ -29,13 +29,13 @@ under that bijection the evaluated functor of the realization is the evaluated f
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.Space
+open _root_.Stacks.AlgebraicGeometry.Space
 
 universe u
 
 namespace Stacks.Groupoids.GroupoidScheme.Hom
 
-variable {S : Scheme.{u}} {C : BigFppfSite.{u}} (hS : C.Contains S)
+variable {S : Scheme.{u}} {C : AlgebraicGeometry.BigFppfSite.{u}} (hS : C.Contains S)
   {G H : GroupoidScheme S} (φ : Hom G H)
   (hUG : C.Contains G.objects.left) (hRG : C.Contains G.arrows.left)
   (hPG : C.Contains (pullback G.source G.target).left)
@@ -45,7 +45,7 @@ variable {S : Scheme.{u}} {C : BigFppfSite.{u}} (hS : C.Contains S)
 /-- **The evaluated functors of the realization of a morphism of groupoid schemes are faithful**
 when those of the morphism of groupoid schemes are, at every test scheme over `S`. -/
 theorem realization_evaluation_faithful
-    (hfaith : ∀ T : Over S, (φ.evaluation T).Faithful) (T : (BigFppfOver C S hS)ᵒᵖ) :
+    (hfaith : ∀ T : Over S, (φ.evaluation T).Faithful) (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ) :
     ((φ.realization C hS hUG hRG hPG hUH hRH hPH).toGroupoidHom.evaluation T).Faithful := by
   let RG := (G.realization C hS hUG hRG hPG).toGroupoidInFunctors
   let RH := (H.realization C hS hUH hRH hPH).toGroupoidInFunctors
@@ -80,7 +80,7 @@ theorem realization_evaluation_faithful
 /-- **The evaluated functors of the realization of a morphism of groupoid schemes are full**
 when those of the morphism of groupoid schemes are, at every test scheme over `S`. -/
 theorem realization_evaluation_full
-    (hfull : ∀ T : Over S, (φ.evaluation T).Full) (T : (BigFppfOver C S hS)ᵒᵖ) :
+    (hfull : ∀ T : Over S, (φ.evaluation T).Full) (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ) :
     ((φ.realization C hS hUG hRG hPG hUH hRH hPH).toGroupoidHom.evaluation T).Full := by
   let RG := (G.realization C hS hUG hRG hPG).toGroupoidInFunctors
   let RH := (H.realization C hS hUH hRH hPH).toGroupoidInFunctors

@@ -31,15 +31,17 @@ sections are the group `Γ_{V, V ⊓ U}(𝓕)` of sections over `V` vanishing on
   `𝒦_U(𝓕)` are `Γ_{V, V ⊓ U}(𝓕)`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable {X : Scheme.{u}} (U : X.Opens)
+variable {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens)
 
 /-- An object of `X_ét` *lands in* `U` when it maps to the open subscheme `U`. -/
 def LandsIn (W : X.Etale) : Prop := Nonempty (W ⟶ (opensToEtale X).obj U)
@@ -240,7 +242,7 @@ theorem isZero_etaleRestriction_supportedSubsheaf
     rintro _ ⟨y, rfl⟩
     change U.ι (W'.hom y) ∈ U
     have := Set.mem_range_self (f := U.ι.base) (W'.hom y)
-    rwa [Scheme.Opens.range_ι] at this
+    rwa [AlgebraicGeometry.Scheme.Opens.range_ι] at this
   exact Subtype.ext ((eq_zero_of_landsIn_of_mem_supportedSubgroup U s.property hl).trans
     (eq_zero_of_landsIn_of_mem_supportedSubgroup U t.property hl).symm)
 
@@ -250,12 +252,12 @@ section Injective
 
 /-- The reduced closed subscheme structure on the complement `X ∖ U`. -/
 abbrev supportComplementIdeal : X.IdealSheafData :=
-  Scheme.IdealSheafData.vanishingIdeal (⟨(U : Set X)ᶜ, U.isOpen.isClosed_compl⟩ : Closeds X)
+  AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨(U : Set X)ᶜ, U.isOpen.isClosed_compl⟩ : Closeds X)
 
 /-- The closed immersion of `supportComplementIdeal U` has image the complement of `U`. -/
 theorem range_supportComplementIdeal_subschemeι :
     Set.range (supportComplementIdeal U).subschemeι.base = (U : Set X)ᶜ := by
-  rw [Scheme.IdealSheafData.range_subschemeι, Scheme.IdealSheafData.coe_support_vanishingIdeal]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
   rfl
 
 /-- Over an object landing in `U`, a direct image from `X ∖ U` has zero sections. -/
@@ -265,8 +267,8 @@ theorem subsingleton_sections_pushforward_complement {W' : X.Etale} (hW' : Lands
       (supportComplementIdeal U).subschemeι).obj B).obj.obj (op W')) := by
   refine AddCommGrpCat.subsingleton_of_isZero
     (Stacks.EtaleCohomology.isZero_sections_of_isEmpty.{u, 0} B _ ?_)
-  change IsEmpty (Limits.pullback (C := Scheme.{u}) W'.hom (supportComplementIdeal U).subschemeι)
-  refine Scheme.isEmpty_pullback _ _ (Set.disjoint_left.2 ?_)
+  change IsEmpty (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) W'.hom (supportComplementIdeal U).subschemeι)
+  refine AlgebraicGeometry.Scheme.isEmpty_pullback _ _ (Set.disjoint_left.2 ?_)
   rintro x hx hx'
   rw [range_supportComplementIdeal_subschemeι] at hx'
   exact hx' (range_subset_of_hom_opensToEtale hW'.some hx)
@@ -357,3 +359,4 @@ end Injective
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

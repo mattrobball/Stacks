@@ -91,23 +91,25 @@ being a section of the module itself rather than a meromorphic one.
 * [Stacks Project, Tag 0AD4](https://stacks.math.columbia.edu/tag/0AD4)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.regularSectionsLocalizationAlgebra
 attribute [local instance] AlgebraicGeometry.Space.regularSectionsLocalizationIsLocalization
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TensorProduct
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 attribute [local instance] chartMeromorphicAlgebra
 attribute [local instance] meromorphicSectionModuleRingedSiteModule
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Two auxiliary facts about charts -/
 
@@ -135,7 +137,7 @@ theorem ne_zero_of_isRegularSection (W : SmallEtale B S hS F)
     (mem_nonZeroDivisors_iff.mp (regularSections_le_nonZeroDivisors B S hS F W hb)).2 1
       (by rw [hb0, mul_zero])
   have hbot : (⊤ : (chartScheme W).Opens) = ⊥ := by
-    rw [← Scheme.basicOpen_one (X := chartScheme W) (U := ⊤), h1, Scheme.basicOpen_zero]
+    rw [← AlgebraicGeometry.Scheme.basicOpen_one (X := chartScheme W) (U := ⊤), h1, AlgebraicGeometry.Scheme.basicOpen_zero]
   have hx : x ∈ (⊥ : (chartScheme W).Opens) :=
     hbot ▸ (show x ∈ (⊤ : (chartScheme W).Opens) from trivial)
   simp at hx
@@ -189,7 +191,7 @@ regular function too, and so is `b · d`.  On the non-vanishing locus of `b · d
 open of the chart, because the chart of a reduced algebraic space is a reduced scheme — both `b`
 and `d` restrict to units of `𝒪_X`, and `c` is the image of `b · d⁻¹`. -/
 theorem exists_chart_isUnit_eq_algebraMap_of_isUnit
-    (hred : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsReduced Y))
+    (hred : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsReduced Y))
     (W : SmallEtale B S hS X)
     (c : (Stacks.SheafOfModules.Tensor.ringSheaf
       (meromorphicRingedSite B S hS X hX).O).obj.obj (op W))
@@ -242,7 +244,7 @@ theorem exists_chart_isUnit_eq_algebraMap_of_isUnit
     rw [hnat j b]
     exact (hbunit.map _).mul_left_injective
   -- the non-vanishing locus of `b · d` is a nonempty open of the chart
-  have _ : IsReduced (chartScheme W₁) :=
+  have _ : AlgebraicGeometry.IsReduced (chartScheme W₁) :=
     isReduced_chartScheme B S hS (⟨X, hX⟩ : AlgebraicSpaces B S hS) hred W₁
   set g : (structureSheaf B S hS X hX).obj.obj (op W₁) :=
     (b : (structureSheaf B S hS X hX).obj.obj (op W₁)) *
@@ -362,7 +364,7 @@ over a chart of a covering of `W` the unit `c` becomes the image of a unit regul
 (`AlgebraicGeometry.Space.exists_chart_isUnit_eq_algebraMap_of_isUnit`), and there
 `c ⊗ e = 1 ⊗ (y · e)` with `y · e` again a free generator. -/
 theorem exists_generatesOnChart_of_isRegularMeromorphicSection
-    (hred : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsReduced Y))
+    (hred : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsReduced Y))
     (hne : Nonempty (points B S hS X))
     (hL : IsInvertibleModule (⟨X, hX⟩ : AlgebraicSpaces B S hS) L)
     (s : MeromorphicSection.{u, u} B S hS X hX L)
@@ -431,7 +433,7 @@ include hX in
 /-- The generating locus of a regular meromorphic section of an invertible `𝒪_X`-module is
 nonempty, for `X` reduced with a nonempty space of points. -/
 theorem nonempty_generatingLocus_of_isRegularMeromorphicSection
-    (hred : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsReduced Y))
+    (hred : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsReduced Y))
     (hne : Nonempty (points B S hS X))
     (hL : IsInvertibleModule (⟨X, hX⟩ : AlgebraicSpaces B S hS) L)
     (s : MeromorphicSection.{u, u} B S hS X hX L)
@@ -449,7 +451,7 @@ include hX in
 open `U ⊆ |X|` each of whose points lies in the image of an étale chart over which `s` generates
 `ℒ`. -/
 theorem exists_isOpen_nonempty_generatesOnChart
-    (hred : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsReduced Y))
+    (hred : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsReduced Y))
     (hne : Nonempty (points B S hS X))
     (hL : IsInvertibleModule (⟨X, hX⟩ : AlgebraicSpaces B S hS) L)
     (s : MeromorphicSection.{u, u} B S hS X hX L)
@@ -484,3 +486,4 @@ theorem exists_isOpen_nonempty_generatesOnChart_of_isIntegralSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

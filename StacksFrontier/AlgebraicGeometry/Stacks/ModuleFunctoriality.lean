@@ -46,7 +46,8 @@ step states the instance explicitly.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w m v' w'
 
@@ -363,7 +364,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {X : Type v} [Category.{w} X] {Y : Type v'} [Category.{w'} Y]
   (pX : X ⥤ BigFppfOver B S hS)
   (pY : Y ⥤ BigFppfOver B S hS)
-  (hpX : pX.IsFiberedInGroupoids) (hpY : pY.IsFiberedInGroupoids)
+  (hpX : (CategoryTheory.Functor.IsFiberedInGroupoids pX)) (hpY : (CategoryTheory.Functor.IsFiberedInGroupoids pY))
   (f : X ⥤ Y)
 
 /-- The inverse- and direct-image functors of presheaves of modules along a
@@ -425,3 +426,4 @@ noncomputable def moduleFunctoriality (hf : f ⋙ pY = pX) :
       adjunction := d.2.2 }
 
 end AlgebraicGeometry.Stack
+end Stacks

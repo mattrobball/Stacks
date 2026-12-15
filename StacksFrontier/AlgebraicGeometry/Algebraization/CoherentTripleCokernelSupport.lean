@@ -106,9 +106,9 @@ finite type is of finite type. -/
 public theorem CoherentTriple.isClosed_supp_cokernelTriple_F {T S : CoherentTriple A f}
     (φ : T.Hom S) (htf : IsFTorsionFree A f (cokernel φ.onPunctured)) :
     IsClosed (SheafOfModules.supp (CoherentTriple.cokernelTriple φ htf).F) :=
-  have : _root_.SheafOfModules.IsCoherent S.F := S.coherent_F
+  have : Root.SheafOfModules.IsCoherent S.F := S.coherent_F
   AlgebraicGeometry.Scheme.Modules.isClosed_supp_cokernel φ.onPunctured
-    _root_.SheafOfModules.IsCoherent.isFiniteType
+    Root.SheafOfModules.IsCoherent.isFiniteType
 
 /-! ### The support of the quotient of a morphism of twists -/
 
@@ -216,7 +216,7 @@ public theorem CoherentTriple.forall_irreducibleComponents_notSubset_of_notMem_a
         (Stacks.Divisors.puncturedSpectrum A).toScheme) '' Z ⊆ S) := by
   have : IsLocallyNoetherian (Stacks.Divisors.puncturedSpectrum A).toScheme :=
     isLocallyNoetherian_of_isOpenImmersion (Stacks.Divisors.puncturedSpectrum A).ι
-  have : _root_.SheafOfModules.IsCoherent T.F := T.coherent_F
+  have : Root.SheafOfModules.IsCoherent T.F := T.coherent_F
   intro Z hZ hsub
   have hclosed : IsClosed (SheafOfModules.supp T.F) :=
     Stacks.AlgebraicGeometry.DevissageNoetherian.isClosed_supp_of_isCoherent T.F T.coherent_F
@@ -228,7 +228,7 @@ public theorem CoherentTriple.forall_irreducibleComponents_notSubset_of_notMem_a
       (Stacks.Divisors.puncturedSpectrum A).toScheme) '' Z) :=
     hZ.1.image _ continuous_subtypeVal.continuousOn
   obtain ⟨x, hx⟩ := QuasiSober.sober hirr himg
-  refine hS x (mem_associatedPoints_of_isGenericPoint_irreducibleComponent_supp
+  refine hS x (AlgebraicGeometry.mem_associatedPoints_of_isGenericPoint_irreducibleComponent_supp
     (Stacks.Divisors.puncturedSpectrum A).toScheme T.F hZ hx) (hsub ?_)
   rw [← hx.def]
   exact subset_closure (by simp)

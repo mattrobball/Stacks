@@ -22,6 +22,7 @@ closed.
 * [Stacks Project, Tag 02JY](https://stacks.math.columbia.edu/tag/02JY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -29,22 +30,24 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] [QuasiCompact f] [Surjective f]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.Surjective f]
 
 /-- A subset of the target of a quasi-compact, surjective, flat morphism of schemes is open if and
 only if its preimage is open. -/
 @[stacks 02JY "the open half: `T` is open if and only if `f ⁻¹' T` is open"]
 public theorem Flat.isOpen_iff_isOpen_preimage {T : Set Y} : IsOpen T ↔ IsOpen (f ⁻¹' T) :=
-  (Flat.isQuotientMap_of_surjective f).isCoinducing.isOpen_preimage.symm
+  (AlgebraicGeometry.Flat.isQuotientMap_of_surjective f).isCoinducing.isOpen_preimage.symm
 
 /-- A subset of the target of a quasi-compact, surjective, flat morphism of schemes is closed if
 and only if its preimage is closed. -/
 @[stacks 02JY "the closed half: `T` is closed if and only if `f ⁻¹' T` is closed"]
 public theorem Flat.isClosed_iff_isClosed_preimage {T : Set Y} :
     IsClosed T ↔ IsClosed (f ⁻¹' T) :=
-  (Flat.isQuotientMap_of_surjective f).isCoinducing.isClosed_preimage.symm
+  (AlgebraicGeometry.Flat.isQuotientMap_of_surjective f).isCoinducing.isClosed_preimage.symm
 
 end AlgebraicGeometry
 
 end
+end Stacks

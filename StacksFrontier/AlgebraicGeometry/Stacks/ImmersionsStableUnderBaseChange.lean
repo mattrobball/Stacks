@@ -85,15 +85,17 @@ second projection at all.
 * [Stacks Project, Tag 0501](https://stacks.math.columbia.edu/tag/0501)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The open-immersion property of Stacks 04XB for a second projection -/
 
@@ -109,18 +111,18 @@ square over the exchanged cospan `(f, g)` have equivalent base changes along eve
 scheme-valued point of their common target, and the relative property transports along such a
 family with no hypothesis on the property. -/
 theorem isOpenImmersion_twoFibreProductSnd
-    {𝒵 𝒴 𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒵 𝒴 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (g : 𝒵 ⟶ 𝒴) (f : 𝒳 ⟶ 𝒴) (hg : Stack.IsOpenImmersion B S hS g) :
     Stack.IsOpenImmersion B S hS
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).snd :=
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).snd :=
   relativeProperty_of_forall_nonempty_equivalenceOver_fst B S hS
     (Space.openImmersionProperty B S hS)
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).fst
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).snd
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).fst
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).snd
     (nonempty_equivalenceOver_twoFibreProductSnd B S hS g f)
     (isOpenImmersion_baseChange.{u, u, u + 1} B S hS 𝒵 𝒴 𝒳 g f
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g)
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f g) hg)
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g)
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f g) hg)
 
 section AlgebraicStacksLevel
 
@@ -135,12 +137,12 @@ The statement is obtained at the canonical square — where the stronger termina
 of Stacks 045C holds unconditionally — and transported to `P` along the comparison 1-morphism by
 Stacks 0457 for the relative property. -/
 theorem isOpenImmersion_snd_of_isTwoFibreProduct
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hg : Stack.IsOpenImmersion B S hS g.hom) :
     Stack.IsOpenImmersion B S hS P.snd.hom := by
   classical
   have hQ := isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS g f
-  let d : Bicategory.TwoCommSq.PreHom P (twoFibreProductSquareAlgebraicStacks B S hS g f) :=
+  let d : CategoryTheory.Bicategory.TwoCommSq.PreHom P (twoFibreProductSquareAlgebraicStacks B S hS g f) :=
     Quotient.out (hQ.from P)
   have hd : Functor.IsEquivalence d.hom.hom.hom.toFunctor :=
     isEquivalence_of_isTwoFibreProductAlgebraicStacks B S hS hP hQ d
@@ -164,7 +166,7 @@ Stated at an arbitrary 2-fibre product square `P` of the cospan `(g, f)` in the 
 algebraic stacks; the source's `𝒵 ×_𝒴 𝒳` is the canonical such square. -/
 @[stacks 0501 "closed immersions"]
 theorem isClosedImmersion_baseChange_snd
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hg : IsClosedImmersion B S hS g) :
     IsClosedImmersion B S hS P.snd :=
   ⟨isRepresentableByAlgebraicSpaces_snd_of_isTwoFibreProduct B S hS P hP hg.1,
@@ -178,7 +180,7 @@ Stated at an arbitrary 2-fibre product square `P` of the cospan `(g, f)` in the 
 algebraic stacks; the source's `𝒵 ×_𝒴 𝒳` is the canonical such square. -/
 @[stacks 0501 "open immersions"]
 theorem isOpenImmersion_baseChange_snd
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hg : IsOpenImmersion B S hS g) :
     IsOpenImmersion B S hS P.snd :=
   ⟨isRepresentableByAlgebraicSpaces_snd_of_isTwoFibreProduct B S hS P hP hg.1,
@@ -191,3 +193,4 @@ end AlgebraicStacksLevel
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

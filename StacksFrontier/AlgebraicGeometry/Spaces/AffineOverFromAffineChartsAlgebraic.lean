@@ -51,15 +51,17 @@ opens may reach the cofinality of `κ`.
 * [Stacks Project, Tag 081V](https://stacks.math.columbia.edu/tag/081V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A sheaf over an algebraic space which is a bounded affine scheme over the affine opens of an
 atlas is an algebraic space, affine over the base.**  Let `a : U ⟶ Y` be a surjective étale atlas
@@ -72,20 +74,20 @@ theorem isAlgebraicSpace_and_presheaf_isAffineHom_of_atlas
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F) (π : F ⟶ Y)
     {U : BigFppfOver B S hS} {a : yoneda.obj U ⟶ Y}
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a)
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a)
     (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a)
     {μ : Cardinal.{u}} (hμ : μ < B.cutoff)
     (h : ∀ (V : BigFppfOver B S hS) (u : V ⟶ U),
       _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map u) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
       ∃ (W : BigFppfOver B S hS) (p : yoneda.obj W ⟶ F) (q : W ⟶ V),
         IsPullback p (yoneda.map q) π (yoneda.map u ≫ a) ∧
-          IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
-          ((BigFppfOver.toScheme B S hS).obj W).size ≤ μ) :
+          AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
+          (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj W)) ≤ μ) :
     IsAlgebraicSpace B S hS F ∧
       (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.IsAffineHom.{u} :
-        MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf π := by
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf π := by
   have hRI : MorphismProperty.RespectsIso (@_root_.AlgebraicGeometry.IsAffineHom.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   -- the affine opens of the atlas, as objects of the site
@@ -107,16 +109,16 @@ theorem isAlgebraicSpace_and_presheaf_isAffineHom_of_atlas
     (BigFppfOver.isSheaf_pullback_yoneda_obj π a hF hY.isSheaf) (pullback.snd π a)
     hu (fun y => by
       have hy : y ∈ (⊤ : ((BigFppfOver.toScheme B S hS).obj U).Opens) := trivial
-      rw [← iSup_affineOpens_eq_top] at hy
+      rw [← AlgebraicGeometry.iSup_affineOpens_eq_top] at hy
       obtain ⟨O, hO⟩ := TopologicalSpace.Opens.mem_iSup.1 hy
       exact ⟨O, by rw [hurange O]; exact hO⟩)
     hpb' hQp hμ hWsize
   -- so `F ×_Y U ⟶ U` is representable and affine
   have hV : (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.IsAffineHom.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf
         (pullback.snd π a) := by
     have h1 : (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.IsAffineHom.{u} :
-        MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map P) :=
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map P) :=
       (presheaf_yoneda_map_iff B S hS inferInstance P).2 hQP
     have h2 : pullback.snd π a = e.hom ≫ yoneda.map P := by
       rw [← hP, Iso.hom_inv_id_assoc]
@@ -134,17 +136,17 @@ theorem exists_isPullback_of_affineChart {X : AlgebraicSpaces B S hS}
       ∃ (W : BigAffineFppf B S hS) (p : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj W) ⟶ F)
         (q : (BigAffineFppf.inclusion B S hS).obj W ⟶ V.obj.left),
         IsPullback p (yoneda.map q) π V.obj.hom ∧
-          ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj W)).size ≤ μ)
+          (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj W))) ≤ μ)
     {U : BigFppfOver B S hS} {a : yoneda.obj U ⟶ X.obj}
     (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a)
     (V : BigFppfOver B S hS) (u : V ⟶ U)
     (hu : _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map u))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
     ∃ (W : BigFppfOver B S hS) (p : yoneda.obj W ⟶ F) (q : W ⟶ V),
       IsPullback p (yoneda.map q) π (yoneda.map u ≫ a) ∧
-        IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
-        ((BigFppfOver.toScheme B S hS).obj W).size ≤ μ := by
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj W)) ≤ μ := by
   have hchart : IsEtaleChart B S hS X.obj (CostructuredArrow.mk (yoneda.map u ≫ a)) :=
     etale_comp_of_scheme B S hS u a inferInstance he
   obtain ⟨W, p, q, hpb, hsize⟩ := h ⟨CostructuredArrow.mk (yoneda.map u ≫ a), hchart⟩ hV
@@ -168,7 +170,7 @@ theorem isAlgebraicSpace_and_isAffineHom_of_affineChart {X : AlgebraicSpaces B S
       ∃ (W : BigAffineFppf B S hS) (p : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj W) ⟶ F)
         (q : (BigAffineFppf.inclusion B S hS).obj W ⟶ V.obj.left),
         IsPullback p (yoneda.map q) π V.obj.hom ∧
-          ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj W)).size ≤ μ) :
+          (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj W))) ≤ μ) :
     IsAlgebraicSpace B S hS F ∧ IsAffineHom B S hS π := by
   obtain ⟨U, a, hs, he⟩ := X.property.exists_atlas
   obtain ⟨hFalg,
@@ -187,10 +189,11 @@ theorem isAlgebraicSpace_of_affineChart {X : AlgebraicSpaces B S hS}
       ∃ (W : BigAffineFppf B S hS) (p : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj W) ⟶ F)
         (q : (BigAffineFppf.inclusion B S hS).obj W ⟶ V.obj.left),
         IsPullback p (yoneda.map q) π V.obj.hom ∧
-          ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj W)).size ≤ μ) :
+          (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj W))) ≤ μ) :
     IsAlgebraicSpace B S hS F :=
   (isAlgebraicSpace_and_isAffineHom_of_affineChart B S hS hF π hμ h).1
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

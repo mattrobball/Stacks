@@ -115,8 +115,8 @@ ideal sheaf cutting out a closed subscheme `Z` is the direct image of a coherent
 `𝒪_Z`-module. -/
 theorem exists_coherent_pushforward_iso (i : Z ⟶ X)
     [AlgebraicGeometry.IsClosedImmersion i] [IsLocallyNoetherian X] [IsLocallyNoetherian Z]
-    (N : X.Modules) [N.IsCoherent] (hN : AnnihilatedByKer i N) :
-    ∃ G : Z.Modules, G.IsCoherent ∧
+    (N : X.Modules) [(Root.SheafOfModules.IsCoherent N)] (hN : AnnihilatedByKer i N) :
+    ∃ G : Z.Modules, (Root.SheafOfModules.IsCoherent G) ∧
       Nonempty ((Scheme.Modules.pushforward i).obj G ≅ N) := by
   let N' : (coherentAnnihilatedByKer i).FullSubcategory := ⟨N, ⟨inferInstance, hN⟩⟩
   let G₀ := (pushforwardCoh i).objPreimage N'
@@ -138,21 +138,21 @@ monomorphism `ℐ^{⊕ r} ⟶ 𝒢` invertible over an open `V ∋ ξ`, and its 
 `V`. -/
 theorem exists_idealCoproduct_pushforward_of_annihilator [AlgebraicGeometry.IsNoetherian X]
     (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] [IsLocallyNoetherian Z] (ξ : Z)
-    (F : X.Modules) [F.IsCoherent]
-    (A : F.Submodule) (hAcoh : A.toSheafOfModules.IsCoherent)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    (A : F.Submodule) (hAcoh : (Root.SheafOfModules.IsCoherent A.toSheafOfModules))
     (hAkill : AnnihilatedByKer i A.toSheafOfModules)
     (Uξ : X.Opens) (hUξ : i.base ξ ∈ Uξ)
     (hAiso : IsIso ((Scheme.Modules.restrictFunctor Uξ.ι).map A.ι))
-    (hB : ∀ G : Z.Modules, G.IsCoherent →
+    (hB : ∀ G : Z.Modules, (Root.SheafOfModules.IsCoherent G) →
       ∃ (r : ℕ) (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
-        I.toSheafOfModules.IsCoherent ∧
+        (Root.SheafOfModules.IsCoherent I.toSheafOfModules) ∧
         ∃ β : (∐ fun _ : Fin r => I.toSheafOfModules) ⟶ G, Mono β ∧
           ∃ V : Z.Opens, ξ ∈ V ∧
             IsIso ((Scheme.Modules.restrictFunctor V.ι).map β)) :
     ∃ (r : ℕ) (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
-      I.toSheafOfModules.IsCoherent ∧
-      ((Scheme.Modules.pushforward i).obj
-        (∐ fun _ : Fin r => I.toSheafOfModules)).IsCoherent ∧
+      (Root.SheafOfModules.IsCoherent I.toSheafOfModules) ∧
+      (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj
+        (∐ fun _ : Fin r => I.toSheafOfModules))) ∧
       ∃ φ : (Scheme.Modules.pushforward i).obj
           (∐ fun _ : Fin r => I.toSheafOfModules) ⟶ F,
         Mono φ ∧ ∃ U : X.Opens, i.base ξ ∈ U ∧
@@ -165,10 +165,10 @@ theorem exists_idealCoproduct_pushforward_of_annihilator [AlgebraicGeometry.IsNo
   have hIqc : I.toSheafOfModules.IsQuasicoherent := by
     have := hIcoh
     exact isQuasicoherent_of_isCoherent _
-  have hMI : ((Scheme.Modules.pushforward i).obj I.toSheafOfModules).IsCoherent :=
+  have hMI : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj I.toSheafOfModules)) :=
     AlgebraicGeometry.ClosedImmersionCoherentImage.isCoherent_pushforward_submodule_unit i I hIqc
-  have hM : ((Scheme.Modules.pushforward i).obj
-      (∐ fun _ : Fin r => I.toSheafOfModules)).IsCoherent :=
+  have hM : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj
+      (∐ fun _ : Fin r => I.toSheafOfModules))) :=
     Stacks.AlgebraicGeometry.IrreducibleDevissage.isCoherent_pushforward_coproduct_const i
       I.toSheafOfModules hMI r
   -- the morphism
@@ -227,11 +227,11 @@ theorem exists_idealCoproduct_pushforward_mono_isIso_near_genericPoint
     [AlgebraicGeometry.IsNoetherian X] (i : Z ⟶ X)
     [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
     (ξ : Z) (hξ : IsGenericPoint ξ (Set.univ : Set Z))
-    (F : X.Modules) [F.IsCoherent] (hF : StalkKilledByMaximalIdeal F (i ξ)) :
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (hF : StalkKilledByMaximalIdeal F (i ξ)) :
     ∃ (r : ℕ) (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
-      I.toSheafOfModules.IsCoherent ∧
-      ((Scheme.Modules.pushforward i).obj
-        (∐ fun _ : Fin r => I.toSheafOfModules)).IsCoherent ∧
+      (Root.SheafOfModules.IsCoherent I.toSheafOfModules) ∧
+      (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj
+        (∐ fun _ : Fin r => I.toSheafOfModules))) ∧
       ∃ φ : (Scheme.Modules.pushforward i).obj
           (∐ fun _ : Fin r => I.toSheafOfModules) ⟶ F,
         Mono φ ∧ ∃ U : X.Opens, i ξ ∈ U ∧

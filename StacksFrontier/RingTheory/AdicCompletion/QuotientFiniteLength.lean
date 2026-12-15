@@ -39,9 +39,11 @@ proof uses neither.
   maximal ideal annihilating a module of finite length
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AdicCompletion
+open scoped _root_.AdicCompletion
 
 /-- A quotient of finite length over a local ring is unchanged by adic completion: there is
 exactly one `R`-linear isomorphism `N / f(M) ≅ N^∧ / f^∧(M^∧)` compatible with the canonical
@@ -66,18 +68,18 @@ public theorem existsUnique_linearEquiv_quotientRange_of_isFiniteLength
       (LinearMap.exact_map_mkQ_range f) (Submodule.mkQ_surjective _) hpow
   let : IsAdicComplete I (N ⧸ LinearMap.range f) := hcomplete
   -- The completed sequence identifies the target with the completion of the quotient.
-  let qc : (AdicCompletion I N ⧸ LinearMap.range (map I f)) ≃ₗ[AdicCompletion I R]
+  let qc : (AdicCompletion I N ⧸ LinearMap.range (AdicCompletion.map I f)) ≃ₗ[AdicCompletion I R]
       AdicCompletion I (N ⧸ LinearMap.range f) :=
     (Submodule.quotEquivOfEq _ _ (LinearMap.exact_iff.mp hexact).symm).trans
-      ((map I g).quotKerEquivOfSurjective hsurj)
+      ((AdicCompletion.map I g).quotKerEquivOfSurjective hsurj)
   let e : (N ⧸ LinearMap.range f) ≃ₗ[R]
-      (AdicCompletion I N ⧸ LinearMap.range (map I f)) :=
-    (ofLinearEquiv I (N ⧸ LinearMap.range f)).trans (qc.restrictScalars R).symm
+      (AdicCompletion I N ⧸ LinearMap.range (AdicCompletion.map I f)) :=
+    (AdicCompletion.ofLinearEquiv I (N ⧸ LinearMap.range f)).trans (qc.restrictScalars R).symm
   have he : ∀ a : N, e (Submodule.mkQ _ a) =
       Submodule.mkQ _ (AdicCompletion.of I N a) := by
     intro a
     apply (qc.restrictScalars R).injective
-    simp [e, qc, ofLinearEquiv, AdicCompletion.map_of, hg]
+    simp [e, qc, AdicCompletion.ofLinearEquiv, AdicCompletion.map_of, hg]
   refine ⟨e, he, fun e' he' => LinearEquiv.ext fun z => ?_⟩
   obtain ⟨a, rfl⟩ := Submodule.mkQ_surjective (LinearMap.range f) z
   exact (he' a).trans (he a).symm
@@ -85,3 +87,4 @@ public theorem existsUnique_linearEquiv_quotientRange_of_isFiniteLength
 end AdicCompletion
 
 end
+end Stacks

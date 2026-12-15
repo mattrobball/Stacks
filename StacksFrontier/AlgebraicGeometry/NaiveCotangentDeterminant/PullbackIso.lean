@@ -39,17 +39,19 @@ is open in the fibre product (`AlgebraicGeometry.Scheme.Hom.exists_isGoodChartSq
   `δ(NL_{Y/X})` to `δ(NL_{Y'/X'})`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.ChartModuleSystem.MapData
+open scoped _root_.AlgebraicGeometry
 
-open AlgebraicGeometry.Scheme
+open _root_.AlgebraicGeometry.Scheme
 
-variable {Y' Y : Scheme.{u}} {b : Y' ⟶ Y} {I' : Y'.AffineChartIndex} {I : Y.AffineChartIndex}
+variable {Y' Y : AlgebraicGeometry.Scheme.{u}} {b : Y' ⟶ Y} {I' : (AlgebraicGeometry.Scheme.AffineChartIndex Y')} {I : (AlgebraicGeometry.Scheme.AffineChartIndex Y)}
   {D : I'.MapData b I} {S : ChartModuleSystem I} {S' : ChartModuleSystem I'}
 
 /-- **Global sections under `pushforwardMap`**: a global section of `S.sheaf` whose values on the
@@ -71,7 +73,7 @@ theorem pushforwardMap_app_top_eq (T : MapData D S S') (s : Γ(S.sheaf, ⊤)) (s
     rw [← sectionsEquiv_restrict, ← sectionsEquiv_restrict]
     have key := T.sectionsEquiv_pushforwardMap_app he'
       (S.sheaf.presheaf.map (homOfLE le_top).op s)
-    rw [T.pushforwardMap.app_presheaf_map (homOfLE (le_top : (I.V c).val ≤ ⊤)) s] at key
+    rw [(_root_.Stacks.AlgebraicGeometry.Scheme.Modules.Hom.app_presheaf_map T.pushforwardMap) (homOfLE (le_top : (I.V c).val ≤ ⊤)) s] at key
     refine Eq.trans ?_ (key.trans ((h he').trans ?_))
     · rfl
     · rfl
@@ -79,14 +81,15 @@ theorem pushforwardMap_app_top_eq (T : MapData D S S') (s : Γ(S.sheaf, ⊤)) (s
 end AlgebraicGeometry.ChartModuleSystem.MapData
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X Y X' Y' : Scheme.{u}} {f : Y ⟶ X} {f' : Y' ⟶ X'} {a : X' ⟶ X} {b : Y' ⟶ Y}
-  (w : b ≫ f = f' ≫ a) [IsOpenImmersion (pullback.lift b f' w)] (hf : Syntomic f)
+variable {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X} {f' : Y' ⟶ X'} {a : X' ⟶ X} {b : Y' ⟶ Y}
+  (w : b ≫ f = f' ≫ a) [AlgebraicGeometry.IsOpenImmersion (pullback.lift b f' w)] (hf : Syntomic f)
   (hf' : Syntomic f')
 
 /-- The charts of `f'` lying over the charts of `f` along a square which induces an open
 immersion of `Y'` into `X' ×_X Y`. -/
-def detNLChartMapData : f'.chartIndex.MapData b f.chartIndex where
+def detNLChartMapData : (chartIndex f').MapData b (chartIndex f) where
   Over c' c := ChartOver w c' c
   le_preimage h := h.snd.fst
   over_of_refines h h' := h.of_refines w hf hf' h'
@@ -98,7 +101,7 @@ def detNLChartMapData : f'.chartIndex.MapData b f.chartIndex where
 /-- The base change maps of determinants along the charts of `f'` lying over the charts of `f`,
 a morphism of chart module systems along `b`. -/
 def detNLMapData :
-    ChartModuleSystem.MapData (detNLChartMapData w hf hf') (f.detNLSystem hf) (f'.detNLSystem hf')
+    ChartModuleSystem.MapData (detNLChartMapData w hf hf') ((detNLSystem f hf)) ((detNLSystem f' hf'))
     where
   τ h := ChartOver.map w hf hf' h
   τ_ρ h h₁ hc hc' x := ChartOver.map_detNLChartRestrict w hf hf' h h₁ hc hc' x
@@ -107,7 +110,7 @@ def detNLMapData :
 for a commutative square `b ≫ f = f' ≫ a` of syntomic morphisms inducing an isomorphism of `Y'`
 with an open subscheme of `X' ×_X Y`: on charts of `f'` lying over charts of `f` it is the base
 change map of determinants of naive cotangent complexes. -/
-def detNLPullbackIso : (Scheme.Modules.pullback b).obj (f.detNL hf) ≅ f'.detNL hf' :=
+def detNLPullbackIso : (AlgebraicGeometry.Scheme.Modules.pullback b).obj ((detNL f hf)) ≅ (detNL f' hf') :=
   (detNLMapData w hf hf').pullbackIso fun _ _ h =>
     isBaseChangeAlong_detNLSquareMap w hf hf' _ _ h.fst h.snd.fst h.snd.snd
 
@@ -115,7 +118,7 @@ def detNLPullbackIso : (Scheme.Modules.pullback b).obj (f.detNL hf) ≅ f'.detNL
 /-- The adjoint transpose `det(NL_{Y/X}) ⟶ b_*det(NL_{Y'/X'})` of `detNLPullbackIso` is the
 morphism of glued sheaves induced by the base change maps. -/
 theorem homEquiv_detNLPullbackIso_hom :
-    (Scheme.Modules.pullbackPushforwardAdjunction b).homEquiv _ _ (detNLPullbackIso w hf hf').hom =
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction b).homEquiv _ _ (detNLPullbackIso w hf hf').hom =
       (detNLMapData w hf hf').pushforwardMap :=
   Equiv.apply_symm_apply _ _
 
@@ -123,12 +126,12 @@ theorem homEquiv_detNLPullbackIso_hom :
 section of `det(NL_{Y/X})` over `V` is carried, through the adjoint transpose of
 `detNLPullbackIso` and restriction to `V'`, to its image under the base change map
 `det(NL_{Γ(V)/Γ(U)}) → det(NL_{Γ(V')/Γ(U')})`. -/
-theorem detNLSectionsEquiv_homEquiv_detNLPullbackIso_hom {c' : f'.chartIndex.ι}
-    {c : f.chartIndex.ι} (h : ChartOver w c' c) (s : Γ(f.detNL hf, c.val.2.val)) :
-    f'.detNLSectionsEquiv hf' c' ((f'.detNL hf').presheaf.map (homOfLE h.snd.fst).op
-      (((Scheme.Modules.pullbackPushforwardAdjunction b).homEquiv _ _
-        (detNLPullbackIso w hf hf').hom).app c.val.2.val s)) =
-      h.map w hf hf' (f.detNLSectionsEquiv hf c s) := by
+theorem detNLSectionsEquiv_homEquiv_detNLPullbackIso_hom {c' : (chartIndex f').ι}
+    {c : (chartIndex f).ι} (h : ChartOver w c' c) (s : Γ((detNL f hf), c.val.2.val)) :
+    (detNLSectionsEquiv f' hf' c' (((detNL f' hf')).presheaf.map (homOfLE h.snd.fst).op
+      (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction b).homEquiv _ _
+        (detNLPullbackIso w hf hf').hom).app c.val.2.val s))) =
+      h.map w hf hf' ((detNLSectionsEquiv f hf c s)) := by
   rw [homEquiv_detNLPullbackIso_hom]
   exact (detNLMapData w hf hf').sectionsEquiv_pushforwardMap_app (D := detNLChartMapData w hf hf')
     (c' := c') (c := c) h s
@@ -138,16 +141,17 @@ theorem detNLSectionsEquiv_homEquiv_detNLPullbackIso_hom {c' : f'.chartIndex.ι}
 Section 0FKB): through the adjoint transpose `det(NL_{Y/X}) ⟶ b_*det(NL_{Y'/X'})` of
 `detNLPullbackIso`, the global section `δ(NL_{Y/X})` goes to `δ(NL_{Y'/X'})`, for `f` and `f'`
 locally quasi-finite and syntomic. -/
-theorem homEquiv_detNLPullbackIso_hom_deltaNL [LocallyQuasiFinite f] [LocallyQuasiFinite f'] :
-    ((Scheme.Modules.pullbackPushforwardAdjunction b).homEquiv _ _
-      (detNLPullbackIso w hf hf').hom).app ⊤ (f.deltaNL hf) =
-      (f'.detNL hf').presheaf.map (homOfLE le_top).op (f'.deltaNL hf') := by
+theorem homEquiv_detNLPullbackIso_hom_deltaNL [AlgebraicGeometry.LocallyQuasiFinite f] [AlgebraicGeometry.LocallyQuasiFinite f'] :
+    ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction b).homEquiv _ _
+      (detNLPullbackIso w hf hf').hom).app ⊤ ((deltaNL f hf)) =
+      ((detNL f' hf')).presheaf.map (homOfLE le_top).op ((deltaNL f' hf')) := by
   rw [homEquiv_detNLPullbackIso_hom]
   refine (detNLMapData w hf hf').pushforwardMap_app_top_eq _ _ fun {c' c} h => ?_
-  exact (congrArg (h.map w hf hf') (f.detNLSectionsEquiv_deltaNL hf c)).trans
+  exact (congrArg (h.map w hf hf') ((detNLSectionsEquiv_deltaNL f hf c))).trans
     ((detNLSquareMap_deltaNLChart w hf hf' c c' h.fst h.snd.fst h.snd.snd).trans
-      (f'.detNLSectionsEquiv_deltaNL hf' c').symm)
+      ((detNLSectionsEquiv_deltaNL f' hf' c')).symm)
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

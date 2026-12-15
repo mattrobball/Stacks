@@ -25,11 +25,12 @@ graded pieces of a strict monomorphism with filtered injective target form a sho
 in each degree.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u
 
-open CategoryTheory Limits Opposite HomologicalComplex
+open _root_.CategoryTheory Limits Opposite _root_.HomologicalComplex
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 
@@ -37,8 +38,9 @@ variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 section FilteredInjectiveResolutionDegreeZero
 
 namespace CochainComplex.FilteredInjective.Resolution
+open scoped _root_.CochainComplex
 
-open CategoryTheory Limits Opposite CategoryTheory.FilteredObject
+open _root_.CategoryTheory Limits Opposite _root_.CategoryTheory.FilteredObject
 
 section Resolution
 
@@ -50,32 +52,32 @@ resolution* of the filtered object `A` of `𝒜`: every `I^n` is a filtered inje
 `gr^p A → gr^p I^0 → gr^p I^1 → ⋯` is exact, i.e. an injective resolution of `gr^p A`. -/
 private def IsFilteredResolution (A : FilteredObject 𝒜 ℤᵒᵖ) (I : ℕ → FilteredObject 𝒜 ℤᵒᵖ)
     (α : A ⟶ I 0) (d : ∀ n : ℕ, I n ⟶ I (n + 1)) : Prop :=
-  (∀ n : ℕ, (I n).IsFilteredInjective) ∧
+  (∀ n : ℕ, (CategoryTheory.FilteredObject.IsFilteredInjective (I n))) ∧
   (α ≫ d 0).hom = 0 ∧
   (∀ n : ℕ, (d n ≫ d (n + 1)).hom = 0) ∧
-  (∀ p : ℤ, Mono ((gr p).map α)) ∧
-  (∀ (p : ℤ) (h : (gr p).map α ≫ (gr p).map (d 0) = 0),
+  (∀ p : ℤ, Mono ((CategoryTheory.FilteredObject.gr p).map α)) ∧
+  (∀ (p : ℤ) (h : (CategoryTheory.FilteredObject.gr p).map α ≫ (CategoryTheory.FilteredObject.gr p).map (d 0) = 0),
     (ShortComplex.mk _ _ h).Exact) ∧
-  (∀ (n : ℕ) (p : ℤ) (h : (gr p).map (d n) ≫ (gr p).map (d (n + 1)) = 0),
+  (∀ (n : ℕ) (p : ℤ) (h : (CategoryTheory.FilteredObject.gr p).map (d n) ≫ (CategoryTheory.FilteredObject.gr p).map (d (n + 1)) = 0),
     (ShortComplex.mk _ _ h).Exact)
 
 /-- **Stacks 05TS.** Let `𝒜` be an abelian category with enough injectives. Every object `A` of
 `Fil^f(𝒜)` admits a strict monomorphism `u : A ⟶ I` into a filtered injective object `I`: the
 underlying morphism of `u` is a monomorphism of `𝒜` and `u` is strict. -/
 @[stacks 05TS]
-public theorem _root_.CategoryTheory.FilteredObject.exists_mono_isStrict_isFilteredInjective
-    [EnoughInjectives 𝒜] (A : FilteredObject 𝒜 ℤᵒᵖ) (hA : A.filtration.IsFinite) :
-    ∃ (I : FilteredObject 𝒜 ℤᵒᵖ) (u : A ⟶ I), Mono u.hom ∧ IsStrict u ∧ I.IsFilteredInjective := by
+public theorem _root_.Stacks.CategoryTheory.FilteredObject.exists_mono_isStrict_isFilteredInjective
+    [EnoughInjectives 𝒜] (A : FilteredObject 𝒜 ℤᵒᵖ) (hA : (CategoryTheory.Filtration.IsFinite A.filtration)) :
+    ∃ (I : FilteredObject 𝒜 ℤᵒᵖ) (u : A ⟶ I), Mono u.hom ∧ CategoryTheory.FilteredObject.IsStrict u ∧ (CategoryTheory.FilteredObject.IsFilteredInjective I) := by
   obtain ⟨a, b, hab, hiso, hzero⟩ := exists_bounds A.filtration hA
   obtain ⟨I, u, hpb, hmono, hIiso, hIzero, hinj⟩ :=
     exists_biprodInjective (b - a).toNat A a b (by omega) hzero
   have hstrict : IsStrictHom u := ⟨fun i => by
     rcases lt_or_ge i.unop (a + 1) with h | h
     · have : IsIso (A.filtration.ι.app i) :=
-        Filtration.isIso_ι_app_of_le A.filtration (show i.unop ≤ a by omega) hiso
+        CategoryTheory.Filtration.isIso_ι_app_of_le A.filtration (show i.unop ≤ a by omega) hiso
       exact isPullback_of_isIso_of_mono _ _ _ _ (u.comm i)
     · exact hpb i.unop h⟩
-  exact ⟨I, u, hmono, (isStrict_iff_isStrictHom_of_mono u).2 hstrict,
+  exact ⟨I, u, hmono, (CategoryTheory.FilteredObject.isStrict_iff_isStrictHom_of_mono u).2 hstrict,
     ⟨.of_exists ⟨a, hIiso⟩ ⟨b + 1, hIzero⟩, hinj⟩⟩
 
 /-- Iterating the embedding of a finitely filtered object into a filtered injective object
@@ -84,26 +86,26 @@ cokernels `Coker(u_n)` produces a filtered injective resolution of `A`: the grad
 strict short exact sequences `0 → Coker(u_n) → I^{n + 1} → Coker(u_{n + 1}) → 0` are short exact
 ([Stacks, Tag 0127]), and splicing them gives exactness of `gr^p A → gr^p I^0 → gr^p I^1 → ⋯`. -/
 private theorem exists_isFilteredResolution
-    (h05TS : ∀ A : FilteredObject 𝒜 ℤᵒᵖ, A.filtration.IsFinite →
-      ∃ (I : FilteredObject 𝒜 ℤᵒᵖ) (u : A ⟶ I), Mono u.hom ∧ IsStrict u ∧ I.IsFilteredInjective)
-    (A : FilteredObject 𝒜 ℤᵒᵖ) (hA : A.filtration.IsFinite) :
+    (h05TS : ∀ A : FilteredObject 𝒜 ℤᵒᵖ, (CategoryTheory.Filtration.IsFinite A.filtration) →
+      ∃ (I : FilteredObject 𝒜 ℤᵒᵖ) (u : A ⟶ I), Mono u.hom ∧ CategoryTheory.FilteredObject.IsStrict u ∧ (CategoryTheory.FilteredObject.IsFilteredInjective I))
+    (A : FilteredObject 𝒜 ℤᵒᵖ) (hA : (CategoryTheory.Filtration.IsFinite A.filtration)) :
     ∃ (I : ℕ → FilteredObject 𝒜 ℤᵒᵖ) (α : A ⟶ I 0) (d : ∀ n : ℕ, I n ⟶ I (n + 1)),
       IsFilteredResolution A I α d := by
   -- Make the choice of an embedding total, so that the source's iteration is a plain recursion on
   -- `ℕ`: for a filtered object whose filtration is infinite the identity is a strict monomorphism
   -- and serves, the conclusion at such an object being unused.
   have htotal : ∀ C : FilteredObject 𝒜 ℤᵒᵖ, ∃ (I : FilteredObject 𝒜 ℤᵒᵖ) (u : C ⟶ I),
-      IsStrictHom u ∧ Mono u.hom ∧ (C.filtration.IsFinite → I.IsFilteredInjective) := by
+      IsStrictHom u ∧ Mono u.hom ∧ ((CategoryTheory.Filtration.IsFinite C.filtration) → (CategoryTheory.FilteredObject.IsFilteredInjective I)) := by
     intro C
-    by_cases hC : C.filtration.IsFinite
+    by_cases hC : (CategoryTheory.Filtration.IsFinite C.filtration)
     · obtain ⟨I, u, h1, h2, h3⟩ := h05TS C hC
-      exact ⟨I, u, (isStrict_iff_isStrictHom_of_mono u).1 h2, h1, fun _ => h3⟩
+      exact ⟨I, u, (CategoryTheory.FilteredObject.isStrict_iff_isStrictHom_of_mono u).1 h2, h1, fun _ => h3⟩
     · exact ⟨C, 𝟙 C, inferInstance, inferInstanceAs (Mono (𝟙 C.X)), fun h => absurd h hC⟩
   choose Iof uof hstrict hmono hfin using htotal
   -- `C n` is the object resolved at stage `n`: `C 0 = A` and `C (n + 1) = Coker(u_n)`.
   let C : ℕ → FilteredObject 𝒜 ℤᵒᵖ := fun n =>
     Nat.rec (motive := fun _ => FilteredObject 𝒜 ℤᵒᵖ) A (fun _ D => cokernelObj (uof D)) n
-  have hCfin : ∀ n, (C n).filtration.IsFinite := by
+  have hCfin : ∀ n, (CategoryTheory.Filtration.IsFinite (C n).filtration) := by
     intro n
     induction n with
     | zero => exact hA
@@ -119,21 +121,21 @@ private theorem exists_isFilteredResolution
     rw [Category.assoc, ← Category.assoc (uof (C (n + 1))).hom, hom_comp_cokernelπ_hom, zero_comp,
       comp_zero]
   · intro p _
-    have hm : Mono ((gr p).map (uof (C 1))) := mono_gradedPiece_map _ p
-    have hz : (gr p).map (uof (C 0)) ≫ (gr p).map (cokernelπ (uof (C 0))) ≫
-        (gr p).map (uof (C 1)) = 0 := by
+    have hm : Mono ((CategoryTheory.FilteredObject.gr p).map (uof (C 1))) := mono_gradedPiece_map _ p
+    have hz : (CategoryTheory.FilteredObject.gr p).map (uof (C 0)) ≫ (CategoryTheory.FilteredObject.gr p).map (cokernelπ (uof (C 0))) ≫
+        (CategoryTheory.FilteredObject.gr p).map (uof (C 1)) = 0 := by
       rw [← Category.assoc, gradedPiece_map_comp_cokernelπ, zero_comp]
     exact exact_of_eq (h := hz) rfl (Functor.map_comp _ _ _).symm
       (exact_comp_mono (h' := hz) (shortExact_gradedPiece_cokernelπ (uof (C 0)) p
         (gradedPiece_map_comp_cokernelπ _ p)).exact)
   · intro n p _
     have he := epi_gradedPiece_map_cokernelπ (uof (C n)) p
-    have hm : Mono ((gr p).map (uof (C (n + 1 + 1)))) := mono_gradedPiece_map _ p
-    have hz : ((gr p).map (cokernelπ (uof (C n))) ≫
-          (gr p).map (uof (C (n + 1)))) ≫
-        (gr p).map (cokernelπ (uof (C (n + 1)))) ≫
-          (gr p).map (uof (C (n + 1 + 1))) = 0 := by
-      rw [Category.assoc, ← Category.assoc ((gr p).map (uof (C (n + 1)))),
+    have hm : Mono ((CategoryTheory.FilteredObject.gr p).map (uof (C (n + 1 + 1)))) := mono_gradedPiece_map _ p
+    have hz : ((CategoryTheory.FilteredObject.gr p).map (cokernelπ (uof (C n))) ≫
+          (CategoryTheory.FilteredObject.gr p).map (uof (C (n + 1)))) ≫
+        (CategoryTheory.FilteredObject.gr p).map (cokernelπ (uof (C (n + 1)))) ≫
+          (CategoryTheory.FilteredObject.gr p).map (uof (C (n + 1 + 1))) = 0 := by
+      rw [Category.assoc, ← Category.assoc ((CategoryTheory.FilteredObject.gr p).map (uof (C (n + 1)))),
         gradedPiece_map_comp_cokernelπ, zero_comp, comp_zero]
     exact exact_of_eq (h := hz) (Functor.map_comp _ _ _).symm (Functor.map_comp _ _ _).symm
       (exact_epi_comp_comp_mono (h' := hz) (shortExact_gradedPiece_cokernelπ (uof (C (n + 1))) p
@@ -150,15 +152,15 @@ private theorem exists_filteredQuasiIso_towerFilteredComplex
     (I : ℕ → FilteredObject 𝒜 ℤᵒᵖ) (α : evalFil K 0 ⟶ I 0) (d : ∀ n : ℕ, I n ⟶ I (n + 1))
     (h : IsFilteredResolution (evalFil K 0) I α d) (hd : ∀ n : ℕ, (d n ≫ d (n + 1)).hom = 0) :
     ∃ β : K ⟶ towerFilteredComplex I d hd, CochainComplex.filteredQuasiIso 𝒜 β ∧
-      ∀ p n : ℤ, Injective (((FilteredObject.gr p).obj
+      ∀ p n : ℤ, Injective (((CategoryTheory.FilteredObject.gr p).obj
         (towerFilteredComplex I d hd)).X n) := by
-  obtain ⟨hIinj, hαd, -, hmono, hex0, hexn⟩ := id h
+  obtain ⟨hIinj, hαd, -, hmono, hex0, hexn⟩ := _root_.id h
   have hK : ∀ n : ℤ, n ≠ 0 → IsZero (K.X.X n) := by
     intro n hn
     rcases lt_or_gt_of_ne hn with hlt | hgt
     · exact K.X.isZero_of_isStrictlyGE 0 n hlt
     · exact K.X.isZero_of_isStrictlyLE 0 n hgt
-  have hKz : ∀ (p n : ℤ), n ≠ 0 → IsZero (((gr p).obj K).X n) := fun p n hn =>
+  have hKz : ∀ (p n : ℤ), n ≠ 0 → IsZero (((CategoryTheory.FilteredObject.gr p).obj K).X n) := fun p n hn =>
     isZero_gradedPiece_X K p n (isZero_filtration_obj_X K hK (op p) hn)
   refine ⟨towerHom K I α d hd hK hαd, fun p => ?_, fun p n => ?_⟩
   · rw [← quasiIso_iff_comp_right _ (gradedPieceTowerIso I d hd p).hom, quasiIso_iff]
@@ -174,15 +176,15 @@ private theorem exists_filteredQuasiIso_towerFilteredComplex
           ((hKz p 1 (by decide)).eq_of_tgt _ _)
           (hz3.eq_of_src _ _)]
       have hτ : ((HomologicalComplex.shortComplexFunctor' 𝒜 (ComplexShape.up ℤ) (-1) 0 1).map
-            ((gr p).map (towerHom K I α d hd hK hαd) ≫
+            ((CategoryTheory.FilteredObject.gr p).map (towerHom K I α d hd hK hαd) ≫
               (gradedPieceTowerIso I d hd p).hom)).τ₂ =
-          (evalGradedPieceIso K p 0).hom ≫ (gr p).map α ≫
+          (evalGradedPieceIso K p 0).hom ≫ (CategoryTheory.FilteredObject.gr p).map α ≫
             (gradedPieceTowerXIso I d hd p (k := 0) (n := 0) rfl).inv :=
         towerHom_gradedPiece_f_zero K I α d hd hK hαd p
       have hg2 : ((HomologicalComplex.shortComplexFunctor' 𝒜 (ComplexShape.up ℤ) (-1) 0 1).obj
             (gradedPieceTower I d hd p)).g =
           (gradedPieceTowerXIso I d hd p (k := 0) (n := 0) rfl).hom ≫
-            (gr p).map (d 0) ≫
+            (CategoryTheory.FilteredObject.gr p).map (d 0) ≫
             (gradedPieceTowerXIso I d hd p (k := 0 + 1) (n := 1) rfl).inv :=
         gradedPieceTower_d I d hd p 0 (i := 0) (j := 1) rfl rfl
       refine ⟨ShortComplex.exact_of_iso (ShortComplex.isoMk
@@ -195,10 +197,10 @@ private theorem exists_filteredQuasiIso_towerFilteredComplex
       · dsimp only [Iso.symm_hom]
         rw [hg2]
         exact inv_comp_hom_comp _ _
-      · have hm : Mono ((gr p).map α) := hmono p
-        have h2 : Mono ((gr p).map α ≫
+      · have hm : Mono ((CategoryTheory.FilteredObject.gr p).map α) := hmono p
+        have h2 : Mono ((CategoryTheory.FilteredObject.gr p).map α ≫
             (gradedPieceTowerXIso I d hd p (k := 0) (n := 0) rfl).inv) := mono_comp _ _
-        have h3 : Mono ((evalGradedPieceIso K p 0).hom ≫ (gr p).map α ≫
+        have h3 : Mono ((evalGradedPieceIso K p 0).hom ≫ (CategoryTheory.FilteredObject.gr p).map α ≫
             (gradedPieceTowerXIso I d hd p (k := 0) (n := 0) rfl).inv) := mono_comp _ _
         rwa [hτ]
     · refine (quasiIsoAt_iff_exactAt _ n (exactAt_of_isZero_X _ n (hKz p n hn))).mpr ?_
@@ -225,8 +227,8 @@ private theorem exists_filteredQuasiIso_of_isFilteredResolution
       (_ : CochainComplex.filteredQuasiIso 𝒜 β) (_ : J.X.IsStrictlyGE 0)
       (_ : ∀ n : ℤ, ∃ p q : ℤ, IsIso ((J.filtration.ι.app (op p)).f n) ∧
             IsZero ((J.filtration.obj (op q)).X n)),
-      ∀ p n : ℤ, Injective (((FilteredObject.gr p).obj J).X n) := by
-  obtain ⟨hI, -, hdd, -, -, -⟩ := id h
+      ∀ p n : ℤ, Injective (((CategoryTheory.FilteredObject.gr p).obj J).X n) := by
+  obtain ⟨hI, -, hdd, -, -, -⟩ := _root_.id h
   obtain ⟨β, hβ, hinj⟩ := exists_filteredQuasiIso_towerFilteredComplex K I α d h hdd
   exact ⟨towerFilteredComplex I d hdd, β, hβ, isStrictlyGE_towerFilteredComplex I d hdd,
     exists_isIso_isZero_towerFilteredComplex I d hdd fun n => (hI n).isFinite, hinj⟩
@@ -236,6 +238,7 @@ end Resolution
 end CochainComplex.FilteredInjective.Resolution
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 open FilteredInjective.Resolution in
 /-- **Stacks 05TT.** Let `𝒜` be an abelian category with enough injectives and let `K^•` be a
@@ -248,12 +251,12 @@ filtered cochain complex of `𝒜` concentrated in degree `0` with finite filtra
 public theorem exists_filteredQuasiIso_isStrictlyGE_injective_gradedPiece {𝒜 : Type u}
     [Category.{v} 𝒜] [Abelian 𝒜] [EnoughInjectives 𝒜]
     (K : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ) [K.X.IsStrictlyGE 0] [K.X.IsStrictlyLE 0]
-    (hK : K.filtration.IsFinite) :
+    (hK : (CategoryTheory.Filtration.IsFinite K.filtration)) :
     ∃ (I : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ) (α : K ⟶ I)
       (_ : CochainComplex.filteredQuasiIso 𝒜 α) (_ : I.X.IsStrictlyGE 0),
-      ∀ n : ℤ, (evalFil I n).IsFilteredInjective := by
+      ∀ n : ℤ, (CategoryTheory.FilteredObject.IsFilteredInjective (evalFil I n)) := by
   obtain ⟨I, α, d, h⟩ :=
-    exists_isFilteredResolution FilteredObject.exists_mono_isStrict_isFilteredInjective
+    exists_isFilteredResolution CategoryTheory.FilteredObject.exists_mono_isStrict_isFilteredInjective
       (evalFil K 0) (isFinite_eval hK 0)
   obtain ⟨J, β, hβ, hJ, hfin, hinj⟩ := exists_filteredQuasiIso_of_isFilteredResolution K I α d h
   exact ⟨J, β, hβ, hJ, fun n => (isFilteredInjective_evalFil_iff J n).2 ⟨hfin n, fun p => hinj p n⟩⟩
@@ -263,3 +266,4 @@ end CochainComplex
 end FilteredInjectiveResolutionDegreeZero
 
 end
+end Stacks

@@ -37,17 +37,19 @@ algebraicity hypothesis on the source.
 * [Stacks Project, Tag 04NX](https://stacks.math.columbia.edu/tag/04NX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### A universally closed morphism is closed -/
 
@@ -99,3 +101,4 @@ theorem isClosed_range_of_comp_of_isSeparated {X Y Z : (BigFppfOver B S hS)แต’แต
 end AlgebraicGeometry.Space
 
 end
+end Stacks

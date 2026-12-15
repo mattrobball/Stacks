@@ -39,15 +39,17 @@ image, so the latter misses the complement of `T`.
 * [Stacks Project, Tag 082Z](https://stacks.math.columbia.edu/tag/082Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -70,7 +72,7 @@ of `V`; and the point set of an inverse image is the preimage of the point set b
 private theorem preimage_range_pointsMap_ι_schemeTheoreticImage_eq_empty
     {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) (g : V ⟶ Y)
     (hV : IsAlgebraicSpace B S hS V)
-    (hempty : IsEmpty (points B S hS (pullback f g)))
+    (hempty : IsEmpty (points B S hS (Limits.pullback f g)))
     (hbc : schemeTheoreticImageSubfunctor B S hS (pullback.snd f g) =
       (schemeTheoreticImageSubfunctor B S hS f).preimage g) :
     pointsMap B S hS V g ⁻¹'
@@ -85,7 +87,7 @@ private theorem preimage_range_pointsMap_ι_schemeTheoreticImage_eq_empty
       (schemeTheoreticImageSubfunctor B S hS f).toFunctor
       (schemeTheoreticImageSubfunctor B S hS f).ι),
     preimage_image_pointsMap_of_isPullback B S hS
-      (Subfunctor.isPullback_preimage g (schemeTheoreticImageSubfunctor B S hS f)) Set.univ,
+      (CategoryTheory.Subfunctor.isPullback_preimage g (schemeTheoreticImageSubfunctor B S hS f)) Set.univ,
     Set.preimage_univ, Set.image_univ]
   exact range_pointsMap_ι_eq_empty_of_le_sheafify_bot B S hS hle
 
@@ -120,15 +122,15 @@ theorem range_pointsMap_ι_schemeTheoreticImage_eq_closure (f : X ⟶ Y)
     range_pointsMap_ι_openSubspaceOfPoints B S hS _
   -- A point of `X ×_Y W` would give a point of `X` whose image lies both in the closure of the
   -- image of `f` and in its complement.
-  have hempty : IsEmpty (points B S hS (pullback f W.ι)) := by
+  have hempty : IsEmpty (points B S hS (Limits.pullback f W.ι)) := by
     refine ⟨fun w => ?_⟩
     have hmem : pointsMap B S hS W.toFunctor W.ι
-        (pointsMap B S hS (pullback f W.ι) (pullback.snd f W.ι) w) ∈
+        (pointsMap B S hS (Limits.pullback f W.ι) (pullback.snd f W.ι) w) ∈
           (closure (Set.range (pointsMap B S hS X f)))ᶜ := by
       rw [← hWrange]
       exact Set.mem_range_self _
     have hclosure : pointsMap B S hS X f
-        (pointsMap B S hS (pullback f W.ι) (pullback.fst f W.ι) w) ∈
+        (pointsMap B S hS (Limits.pullback f W.ι) (pullback.fst f W.ι) w) ∈
           closure (Set.range (pointsMap B S hS X f)) :=
       subset_closure (Set.mem_range_self _)
     rw [pointsMap_apply_comm B S hS (pullback.condition (f := f) (g := W.ι)) w] at hclosure
@@ -171,3 +173,4 @@ theorem denseRange_pointsMap_toSchemeTheoreticImage (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

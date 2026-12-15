@@ -25,39 +25,41 @@ bounds the degrees of all of them.
 * [Stacks Project, Tag 03J4](https://stacks.math.columbia.edu/tag/03J4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An isomorphism of schemes induces an isomorphism on rings of global sections. -/
-theorem isIso_appTop {Z W : Scheme.{u}} (g : Z ⟶ W) [IsIso g] :
-    IsIso (Scheme.Hom.appTop g) :=
-  have h : Scheme.Γ.map g.op = Scheme.Hom.appTop g := rfl
+theorem isIso_appTop {Z W : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ W) [IsIso g] :
+    IsIso (AlgebraicGeometry.Scheme.Hom.appTop g) :=
+  have h : AlgebraicGeometry.Scheme.Γ.map g.op = AlgebraicGeometry.Scheme.Hom.appTop g := rfl
   have : IsIso g.op := inferInstance
-  h ▸ Functor.map_isIso Scheme.Γ g.op
+  h ▸ Functor.map_isIso AlgebraicGeometry.Scheme.Γ g.op
 
 /-- An immersion of schemes has universally bounded fibres; the integer one bounds the degrees of
 its fibres. -/
 @[stacks 03J9]
-theorem hasUniversallyBoundedFibers_of_isImmersion {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsImmersion f] : HasUniversallyBoundedFibers f := by
+theorem hasUniversallyBoundedFibers_of_isImmersion {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsImmersion f] : HasUniversallyBoundedFibers f := by
   refine ⟨1, fun y ↦ ?_⟩
-  have hgi : IsImmersion (f.fiberToSpecResidueField y) := by
-    change IsImmersion (pullback.snd f (Y.fromSpecResidueField y))
+  have hgi : AlgebraicGeometry.IsImmersion (f.fiberToSpecResidueField y) := by
+    change AlgebraicGeometry.IsImmersion (pullback.snd f (Y.fromSpecResidueField y))
     infer_instance
   let : Algebra ↑(Y.residueField y) ↑Γ(f.fiber y, ⊤) :=
-    ((Scheme.ΓSpecIso (Y.residueField y)).inv ≫
-      Scheme.Hom.appTop (f.fiberToSpecResidueField y)).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (Y.residueField y)).inv ≫
+      AlgebraicGeometry.Scheme.Hom.appTop (f.fiberToSpecResidueField y)).hom.toAlgebra
   by_cases hempty : IsEmpty (f.fiber y)
-  · have hci : IsClosedImmersion (f.fiberToSpecResidueField y) := inferInstance
-    have haff : IsAffineHom (f.fiberToSpecResidueField y) :=
-      (isClosedImmersion_iff_isAffineHom.mp hci).1
+  · have hci : AlgebraicGeometry.IsClosedImmersion (f.fiberToSpecResidueField y) := inferInstance
+    have haff : AlgebraicGeometry.IsAffineHom (f.fiberToSpecResidueField y) :=
+      (AlgebraicGeometry.isClosedImmersion_iff_isAffineHom.mp hci).1
     have hsub : Subsingleton ↑Γ(f.fiber y, ⊤) := by
-      have : IsAffine (f.fiber y) := isAffine_of_isAffineHom (f.fiberToSpecResidueField y)
+      have : AlgebraicGeometry.IsAffine (f.fiber y) := AlgebraicGeometry.isAffine_of_isAffineHom (f.fiberToSpecResidueField y)
       exact PrimeSpectrum.isEmpty_iff_subsingleton.mp
         ⟨fun p ↦ hempty.elim ((f.fiber y).isoSpec.inv p)⟩
     exact ⟨0, by norm_num, Stacks.Morphisms.isFiniteLocallyFreeOfRank_of_basis _ 0
@@ -65,14 +67,14 @@ theorem hasUniversallyBoundedFibers_of_isImmersion {X Y : Scheme.{u}} (f : X ⟶
   · have hsurj : Function.Surjective (f.fiberToSpecResidueField y) := by
       obtain ⟨x⟩ := not_isEmpty_iff.mp hempty
       exact fun z ↦ ⟨x, Subsingleton.elim _ _⟩
-    have hci : IsClosedImmersion (f.fiberToSpecResidueField y) :=
-      IsClosedImmersion.of_isPreimmersion _ (Set.range_eq_univ.mpr hsurj ▸ isClosed_univ)
-    have hsur : Surjective (f.fiberToSpecResidueField y) := ⟨hsurj⟩
+    have hci : AlgebraicGeometry.IsClosedImmersion (f.fiberToSpecResidueField y) :=
+      AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion _ (Set.range_eq_univ.mpr hsurj ▸ isClosed_univ)
+    have hsur : AlgebraicGeometry.Surjective (f.fiberToSpecResidueField y) := ⟨hsurj⟩
     have hiso : IsIso (f.fiberToSpecResidueField y) :=
-      isIso_of_isClosedImmersion_of_surjective _
-    have happ : IsIso (Scheme.Hom.appTop (f.fiberToSpecResidueField y)) := isIso_appTop _
-    have hbij : Function.Bijective ((Scheme.ΓSpecIso (Y.residueField y)).inv ≫
-        Scheme.Hom.appTop (f.fiberToSpecResidueField y)).hom :=
+      AlgebraicGeometry.isIso_of_isClosedImmersion_of_surjective _
+    have happ : IsIso (AlgebraicGeometry.Scheme.Hom.appTop (f.fiberToSpecResidueField y)) := isIso_appTop _
+    have hbij : Function.Bijective ((AlgebraicGeometry.Scheme.ΓSpecIso (Y.residueField y)).inv ≫
+        AlgebraicGeometry.Scheme.Hom.appTop (f.fiberToSpecResidueField y)).hom :=
       (ConcreteCategory.isIso_iff_bijective _).1 inferInstance
     exact ⟨1, le_rfl, Stacks.Morphisms.isFiniteLocallyFreeOfRank_of_basis _ 1
       ⟨(Module.Basis.singleton (Fin 1) ↑(Y.residueField y)).map
@@ -81,3 +83,4 @@ theorem hasUniversallyBoundedFibers_of_isImmersion {X Y : Scheme.{u}} (f : X ⟶
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -28,8 +28,8 @@ universe v u w v' u' w' v'' u'' w''
 
 noncomputable section
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
-  {Z : RingedSite.{u'', v'', w''}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
+  {Z : AlgebraicGeometry.RingedSite.{u'', v'', w''}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [Z.J.HasSheafCompose (forget RingCat.{w''})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -41,7 +41,7 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [HasSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   [HasSheafify Y.J AddCommGrpCat.{w'}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w'}]
   [HasSheafify Z.J AddCommGrpCat.{w''}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{w''}]
-  (f : RingedToposHom X Y) (g : RingedToposHom Y Z)
+  (f : AlgebraicGeometry.RingedToposHom X Y) (g : AlgebraicGeometry.RingedToposHom Y Z)
 
 omit [HasSheafify Z.J AddCommGrpCat.{w''}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{w''}] in
 /-- **The compositor of degreewise pullbacks on homotopy categories, at the quotient of a
@@ -54,7 +54,7 @@ theorem pullbackMapHomotopyCompIso_trans_hom_app_quotient {P : SheafOfModules.{w
     [P.Additive] (t : (g.comp f).toModulesHom.pullbackModules ≅ P)
     (N : CochainComplex (SheafOfModules.{w''} (SheafOfModules.Tensor.ringSheaf Z.O)) ℤ)
     (τ : g.toModulesHom.pullbackModules ⋙ f.toModulesHom.pullbackModules ⟶ P)
-    (hτ : ((RingedToposHom.pullbackModulesCompIso f g).symm ≪≫ t).hom = τ) :
+    (hτ : ((AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso f g).symm ≪≫ t).hom = τ) :
     (pullbackMapHomotopyCompIso f g ≪≫
         Stacks.Homology.mapHomotopyCategoryIso t (ComplexShape.up ℤ)).hom.app
           ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj N) =
@@ -62,7 +62,7 @@ theorem pullbackMapHomotopyCompIso_trans_hom_app_quotient {P : SheafOfModules.{w
         ((NatTrans.mapHomologicalComplex τ (ComplexShape.up ℤ)).app N) := by
   subst hτ
   change (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map
-      ((Functor.mapHomologicalComplexCompIso (RingedToposHom.pullbackModulesCompIso f g).symm
+      ((Functor.mapHomologicalComplexCompIso (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso f g).symm
         (ComplexShape.up ℤ)).hom.app N) ≫
     (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map
       ((NatTrans.mapHomologicalComplex t.hom (ComplexShape.up ℤ)).app N) = _

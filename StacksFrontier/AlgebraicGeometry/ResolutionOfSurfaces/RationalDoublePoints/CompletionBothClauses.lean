@@ -41,13 +41,15 @@ The statement of [Stacks, Tag 0BG7] with no carried hypotheses is
 * [Stacks Project, Tag 081S](https://stacks.math.columbia.edu/tag/081S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- For a local normal Nagata domain `A` of dimension two defining a rational singularity whose
 completion `A^` is a normal domain, assuming [Stacks, Tag 0B4Z] (`h0B4Z`), [Stacks, Tag 081S]
@@ -58,7 +60,7 @@ public theorem isNormalDomain_adicCompletion_stalk_blowUp_maximalIdeal_of_define
     [IsNormalDomain (AdicCompletion (maximalIdeal A) A)]
     (hNagata : IsNagataRing A) (hdim : ringKrullDim A = 2)
     (hrat : DefinesRationalSingularity A)
-    (h081S : ∀ ⦃Y : Scheme.{u}⦄ (q : Y ⟶ Spec (.of (AdicCompletion (maximalIdeal A) A))),
+    (h081S : ∀ ⦃Y : AlgebraicGeometry.Scheme.{u}⦄ (q : Y ⟶ AlgebraicGeometry.Spec (.of (AdicCompletion (maximalIdeal A) A))),
       IsModification q →
         StrictTransformOpenImmersion q
           (Stacks.puncturedSpectrum (AdicCompletion (maximalIdeal A) A)))
@@ -84,7 +86,7 @@ public theorem definesRationalSingularity_and_isNormalDomain_stalk_blowUp_maxima
     [IsNormalDomain (AdicCompletion (maximalIdeal A) A)]
     (hNagata : IsNagataRing A) (hdim : ringKrullDim A = 2)
     (hrat : DefinesRationalSingularity A)
-    (h081S : ∀ ⦃Y : Scheme.{u}⦄ (q : Y ⟶ Spec (.of (AdicCompletion (maximalIdeal A) A))),
+    (h081S : ∀ ⦃Y : AlgebraicGeometry.Scheme.{u}⦄ (q : Y ⟶ AlgebraicGeometry.Spec (.of (AdicCompletion (maximalIdeal A) A))),
       IsModification q →
         StrictTransformOpenImmersion q
           (Stacks.puncturedSpectrum (AdicCompletion (maximalIdeal A) A)))
@@ -103,3 +105,4 @@ public theorem definesRationalSingularity_and_isNormalDomain_stalk_blowUp_maxima
 end AlgebraicGeometry
 
 end
+end Stacks

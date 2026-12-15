@@ -14,9 +14,10 @@ that module whose statement the round strengthened keeps its original statement 
 strengthened form lives here under a primed name.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -50,7 +51,7 @@ theorem exists_finite_subfamily_pullback_cover_of_compactSpace {X : FppfSheaf B 
         (fun _ _ g ↦ Space.IsEtaleULift.{u + 1} B S hS g.hom) (f i).hom hfi)
     (hcover : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc f))
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc f))
     {T : BigFppfOver B S hS}
     [CompactSpace ((BigFppfOver.toScheme B S hS).obj T)]
     (c : uliftYoneda.{u + 1}.obj T ⟶ X.obj) :
@@ -142,3 +143,4 @@ theorem exists_finite_subfamily_pullback_cover_of_compactSpace {X : FppfSheaf B 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

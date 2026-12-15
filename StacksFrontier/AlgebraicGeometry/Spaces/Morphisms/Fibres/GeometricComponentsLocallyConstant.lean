@@ -44,17 +44,19 @@ functions of the fibre.
 * [Stacks Project, Tag 0E0R](https://stacks.math.columbia.edu/tag/0E0R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The count at a geometric point is the dimension of the global functions -/
 
@@ -70,20 +72,20 @@ theorem numberGeometricConnectedComponents_class_eq_finrank (hX : IsAlgebraicSpa
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) (p : FieldValuedPoint B S hS Y)
     [IsAlgClosed p.carrier]
     (z : fibreOverFieldValuedPoint B S hS f p ⟶ yoneda.obj (baseObject p.carrier B p.contained))
-    (hz : IsProper B (Spec (.of p.carrier)) p.contained z)
-    (hred : HasEtaleLocalProperty B (Spec (.of p.carrier)) p.contained
+    (hz : IsProper B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained z)
+    (hred : HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
       (fibreOverFieldValuedPoint B S hS f p)
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsReduced T)) :
+      (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsReduced T)) :
     numberGeometricConnectedComponents B S hS f (p.class B S hS Y) =
-      (Module.finrank p.carrier (globalFunctions B (Spec (.of p.carrier)) p.contained
+      (Module.finrank p.carrier (globalFunctions B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
         (fibreOverFieldValuedPoint B S hS f p)) : ℕ∞) := by
   have hF := isAlgebraicSpace_fibreOverFieldValuedPoint B S hS f hX hY p
   have := finite_connectedComponents_points_of_isProper p.carrier B p.contained _ hF z hz
   rw [finrank_globalFunctions_eq_card_connectedComponents p.carrier B p.contained _ hF z hz hred,
     numberGeometricConnectedComponents_eq B S hS hX hY f ⟨p, inferInstance⟩,
     geometricFiberComponentCount_eq_overField B S hS hX hY f p]
-  change Cardinal.toENat (Cardinal.mk (ConnectedComponents
-    (points B (Spec (.of p.carrier)) p.contained (fibreOverFieldValuedPoint B S hS f p)))) = _
+  change Cardinal.toENat (Cardinal.mk (_root_.ConnectedComponents
+    (points B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained (fibreOverFieldValuedPoint B S hS f p)))) = _
   rw [← Nat.cast_card, Cardinal.toENat_nat]
 
 end GlobalFunctions
@@ -183,3 +185,4 @@ end Topology
 end AlgebraicGeometry.Space
 
 end
+end Stacks

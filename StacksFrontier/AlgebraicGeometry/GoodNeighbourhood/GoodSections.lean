@@ -51,17 +51,19 @@ section of the family.
 * SGA 4, Tome 3, Exposé XI, Proposition 3.3.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.GoodNeighbourhood
+open scoped _root_.AlgebraicGeometry
 
 /-- **The ideal of `V(v₁, …, v_m)`**: the supremum of the zero schemes of the first `m` of the
 sections `v`. For `m = 0` it is `⊥`, cutting out the whole scheme. -/
-noncomputable def partialIdeal {X : Scheme.{u}} (L : X.Modules)
+noncomputable def partialIdeal {X : AlgebraicGeometry.Scheme.{u}} (L : X.Modules)
     [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L] {c : ℕ}
     (v : Fin c → Γ(L, ⊤)) (m : ℕ) : X.IdealSheafData :=
   ⨆ (j : Fin c) (_ : j.val < m), zeroScheme X L (v j)
@@ -69,10 +71,10 @@ noncomputable def partialIdeal {X : Scheme.{u}} (L : X.Modules)
 /-- **A closed subscheme is smooth of relative dimension `n` at a point `z` of the ambient
 scheme**: `z` lies on the subscheme cut out by `I`, and the subscheme is smooth of relative
 dimension `n` over the base on an open neighbourhood of `z`. -/
-def SubschemeSmoothAt {X S : Scheme.{u}} (f : X ⟶ S) (I : X.IdealSheafData) (n : ℕ) (z : X) :
+def SubschemeSmoothAt {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (I : X.IdealSheafData) (n : ℕ) (z : X) :
     Prop :=
   ∃ y : I.subscheme, I.subschemeι y = z ∧
-    ∃ U : I.subscheme.Opens, y ∈ U ∧ SmoothOfRelativeDimension n (U.ι ≫ I.subschemeι ≫ f)
+    ∃ U : I.subscheme.Opens, y ∈ U ∧ AlgebraicGeometry.SmoothOfRelativeDimension n (U.ι ≫ I.subschemeι ≫ f)
 
 /-- **Good sections through a point** (SGA 4, Exposé XI, Proposition 3.3, the genericity of the
 projection). Let `p̄ : X̄ ⟶ Spec k`, `W ⊆ X̄` open, `x ∈ W`, and let `v₁, …, v_{d-1}, w₀` be
@@ -82,7 +84,7 @@ intersection `V(v₁, …, v_m)` is smooth of relative dimension `d - m` along `
 `Y ∩ V(v₁, …, v_m)` is smooth of relative dimension `d - 1 - m` along `C ∖ W`, the points of `C`
 where `w₀` vanishes lie in `W` and `V(v₁, …, v_{d-1}, w₀)` is smooth of relative dimension `0`
 there, and there is such a point. -/
-def GoodSections (k : Type u) [Field k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) (d : ℕ)
+def GoodSections (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k)) (d : ℕ)
     (L : X.Modules) [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (W : X.Opens) (x : X) (v : Fin (d - 1) → Γ(L, ⊤)) (w₀ : Γ(L, ⊤)) : Prop :=
   x ∈ (partialIdeal L v (d - 1)).support ∧ x ∉ (zeroScheme X L w₀).support ∧
@@ -90,7 +92,7 @@ def GoodSections (k : Type u) [Field k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k)
     SubschemeSmoothAt p (partialIdeal L v m) (d - m) z) ∧
   (∀ z ∈ (partialIdeal L v (d - 1)).support, z ∉ W → ∀ m ≤ d - 1,
     SubschemeSmoothAt p
-      (Scheme.IdealSheafData.vanishingIdeal ⟨(W : Set X)ᶜ, W.isOpen.isClosed_compl⟩ ⊔
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨(W : Set X)ᶜ, W.isOpen.isClosed_compl⟩ ⊔
         partialIdeal L v m) (d - 1 - m) z) ∧
   (∀ z ∈ (partialIdeal L v (d - 1)).support, z ∈ (zeroScheme X L w₀).support →
     z ∈ W ∧ SubschemeSmoothAt p (partialIdeal L v (d - 1) ⊔ zeroScheme X L w₀) 0 z) ∧
@@ -103,8 +105,8 @@ over `k` and every closed point `x ∈ W`, some invertible module on `X̄` has g
 the `vᵢ` are general members of a very ample system vanishing at `x`, and `w₀` a general member
 not vanishing at `x`. -/
 def ExistsGoodSections (k : Type u) [Field k] : Prop :=
-  ∀ (X : Scheme.{u}) (p : X ⟶ Spec (.of k)) (d : ℕ), IsProjectiveMorphism p → IsIntegral X →
-    IsNormal X → ∀ W : X.Opens, SmoothOfRelativeDimension d (W.ι ≫ p) → 1 ≤ d →
+  ∀ (X : AlgebraicGeometry.Scheme.{u}) (p : X ⟶ AlgebraicGeometry.Spec (.of k)) (d : ℕ), IsProjectiveMorphism p → AlgebraicGeometry.IsIntegral X →
+    IsNormal X → ∀ W : X.Opens, AlgebraicGeometry.SmoothOfRelativeDimension d (W.ι ≫ p) → 1 ≤ d →
     ∀ x ∈ W, IsClosed ({x} : Set X) →
     ∃ (L : X.Modules) (_ : SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
       (v : Fin (d - 1) → Γ(L, ⊤)) (w₀ : Γ(L, ⊤)), GoodSections k p d L W x v w₀
@@ -112,3 +114,4 @@ def ExistsGoodSections (k : Type u) [Field k] : Prop :=
 end AlgebraicGeometry.GoodNeighbourhood
 
 end
+end Stacks

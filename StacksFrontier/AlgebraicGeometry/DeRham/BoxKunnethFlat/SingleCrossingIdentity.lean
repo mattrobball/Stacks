@@ -22,9 +22,10 @@ crossing legs, transported into `𝓕 ⊠ 𝓖`.
 * [Stacks Project, Tag 0FLR](https://stacks.math.columbia.edu/tag/0FLR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPullbackTensor
 open Stacks.Cohomology.NaiveCupProductOnRingedSpaces
@@ -104,13 +105,13 @@ theorem ι_naiveCrossing_pushforwardTotalSingleIso :
             ((Stacks.Cohomology.NaiveCupProductOnRingedSpaces.pushforwardComplex
             (toInverseImageBase b)).obj ((HomologicalComplex.single Y.Modules (ComplexShape.up ℤ)
             j).obj G.module))).X j)).hom ≫ ((Stacks.SheafOfModules.Tensor.sheafTensor
-            (pullback a b).toRingedSpace.sheaf).map
+            (Limits.pullback a b).toRingedSpace.sheaf).map
             ((Stacks.Cohomology.KunnethNaive.naiveCrossingLeg (toInverseImageBase a)
             (toInverseImageBase (pullback.fst a b ≫ a)) (pullback.fst a b).toLRSHom.toShHom
             (Stacks.Cohomology.BoxKunneth.fstProjection a b)
             (toInverseImageBase_comp_relativeInverseImageProjection (pullback.fst a b) a)
             ((HomologicalComplex.single X.Modules (ComplexShape.up ℤ) i).obj F.module)).f i)).app _
-            ≫ ((Stacks.SheafOfModules.Tensor.sheafTensor (pullback a b).toRingedSpace.sheaf).obj
+            ≫ ((Stacks.SheafOfModules.Tensor.sheafTensor (Limits.pullback a b).toRingedSpace.sheaf).obj
             _).map ((Stacks.Cohomology.KunnethNaive.naiveCrossingLeg (toInverseImageBase b)
             (toInverseImageBase (pullback.fst a b ≫ a)) (pullback.snd a b).toLRSHom.toShHom
             (relativeInverseImageProjectionOfFactors (pullback.snd a b) b (pullback.fst a b ≫ a)
@@ -256,3 +257,4 @@ end SingleBox
 end AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
 
 end
+end Stacks

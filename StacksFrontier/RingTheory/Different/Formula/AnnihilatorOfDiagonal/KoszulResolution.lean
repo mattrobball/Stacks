@@ -53,7 +53,7 @@ universe u v w
 
 namespace Stacks.Discriminant
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 /-- An alternating map out of a finite free module is determined by its value
 on a basis and the determinant of the coordinate matrix. -/
@@ -267,14 +267,14 @@ theorem quasiIso_tensorModule_map
     (hD : CochainComplex.KFlat.{u, v} D) :
     QuasiIso (((CategoryTheory.MonoidalCategory.tensorLeft N).mapHomologicalComplex
       (ComplexShape.up ℤ)).map f) := by
-  open CategoryTheory TotalTensorComplex.SingleTensor in
+  open _root_.CategoryTheory TotalTensorComplex.SingleTensor in
   have ht := CochainComplex.DerivedTensor.quasiIso_tleftCochain_map f hC hD
     ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj N)
-  open CategoryTheory TotalTensorComplex.SingleTensor in
+  open _root_.CategoryTheory TotalTensorComplex.SingleTensor in
   have hcomp : QuasiIso ((singleTensorIso N C).inv ≫
       (TleftCochain ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj N)).map f) :=
     inferInstance
-  open CategoryTheory TotalTensorComplex.SingleTensor in
+  open _root_.CategoryTheory TotalTensorComplex.SingleTensor in
   rw [singleTensorIso_naturality] at hcomp
   exact (quasiIso_iff_comp_right _
     (TotalTensorComplex.SingleTensor.singleTensorIso N D).inv).mp hcomp
@@ -357,7 +357,7 @@ noncomputable def koszulHomologyZeroIso {R : Type u} [CommRing R] {n : ℕ}
 
 section KoszulH0
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 /-- The zeroth-homology isomorphism sends a degree-zero element to its
 class in the quotient by the Koszul relations. -/
@@ -406,7 +406,7 @@ private theorem koszulAugmentation_f_zero
 
 section KoszulAugmentation
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 private theorem koszulAugmentation_homologyMap_zero_isIso
     {R : Type u} [CommRing R] {n : ℕ} (f : Fin n → R) :

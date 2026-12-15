@@ -69,17 +69,19 @@ sheaves of not necessarily commutative rings.
 * [Stacks Project, Tag 08AI](https://stacks.math.columbia.edu/tag/08AI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Y X : AlgebraicSpaces B S hS}
 
 /-- **The ring-level counit `f⁻¹(f_*𝒪_Y) ⟶ 𝒪_Y`** of a morphism `f : Y ⟶ X` of algebraic
@@ -126,3 +128,4 @@ noncomputable def directImageAlgebraPullbackAdjunction (f : Y ⟶ X) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

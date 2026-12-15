@@ -35,7 +35,8 @@ redundant, and `Deformation.groupoidMap_id_of_comp` derives it from the other th
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Deformation
 
@@ -385,3 +386,4 @@ public noncomputable def completionRestrictionIso
 end GroupoidInFunctors
 
 end Deformation
+end Stacks

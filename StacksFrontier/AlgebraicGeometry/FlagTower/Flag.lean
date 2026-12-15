@@ -128,7 +128,7 @@ theorem mono_pullback_map_arrow {T' : Scheme.{u}} (k : T' ⟶ T) {M : T.Modules}
     (h : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (cokernel S.arrow) r) :
     Mono ((Scheme.Modules.pullback k).map S.arrow) :=
-  (shortExact_map_pullback_of_isLocallyFree k (shortExact_arrow_cokernel S)
+  (AlgebraicGeometry.shortExact_map_pullback_of_isLocallyFree k (shortExact_arrow_cokernel S)
     (isLocallyFree_of_rank h)).mono_f
 
 end Rank

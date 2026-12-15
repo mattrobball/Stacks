@@ -89,15 +89,17 @@ Stacks 0GXN.
 * [Stacks Project, Tag 0GXS](https://stacks.math.columbia.edu/tag/0GXS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Stacks 0GXR and Stacks 0AKW -/
 
@@ -186,3 +188,4 @@ theorem isNoetherian_of_isLocallyNoetherian_of_isRepresentableEtale
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

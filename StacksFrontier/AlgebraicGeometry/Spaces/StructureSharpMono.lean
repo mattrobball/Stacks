@@ -48,15 +48,17 @@ topoi.
 * [Stacks Project, Tag 0B8B](https://stacks.math.columbia.edu/tag/0B8B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X Y : AlgebraicSpaces B S hS}
 
 /-- If the structure map of the morphism of small étale ringed topoi of Stacks 03G8 is a
@@ -80,3 +82,4 @@ theorem mono_fSharp_iff_mono_structureSharp (f : X ⟶ Y) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

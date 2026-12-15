@@ -38,7 +38,7 @@ with more than one Čech index) is exhibited here.
 
 namespace Stacks.RingHomGluing.Witness
 
-open CategoryTheory Cech TensorProduct FormalGlueing
+open CategoryTheory Cech _root_.Stacks.Root.Cech TensorProduct FormalGlueing
 
 attribute [local instance] localPieceRing
 
@@ -99,7 +99,7 @@ theorem span_two_ne_span_three : Ideal.span {(2 : ℤ)} ≠ Ideal.span {(3 : ℤ
   omega
 
 /-- The family of maximal ideals is pairwise distinct. -/
-theorem pairwise_ne : Pairwise fun i j ↦ maximalIdeals i ≠ maximalIdeals j := by
+theorem pairwise_ne : _root_.Pairwise fun i j ↦ maximalIdeals i ≠ maximalIdeals j := by
   intro i j hij
   fin_cases i <;> fin_cases j
   · exact absurd rfl hij

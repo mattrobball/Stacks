@@ -39,15 +39,17 @@ surjectivity half of condition (2) in [Stacks, Tag 0BE9].
 * [Stacks Project, Tag 01WX](https://stacks.math.columbia.edu/tag/01WX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Order TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.Order _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The ideal sheaf of the positive part of a Weil divisor -/
 
@@ -101,7 +103,7 @@ def positiveWeilIdeal (D : WeilDivisor X) : X.IdealSheafData where
           (Z.idealSheaf.ideal U ^ (D.val Z).toNat).map
             (X.presheaf.map (homOfLE (X.basicOpen_le f)).op).hom from
       map_prod (Ideal.mapHom _) _ _]
-    simp_rw [Ideal.map_pow, Scheme.IdealSheafData.map_ideal_basicOpen]
+    simp_rw [Ideal.map_pow, AlgebraicGeometry.Scheme.IdealSheafData.map_ideal_basicOpen]
     refine (Finset.prod_subset hsub ?_).symm
     intro Z hZU hZV
     have hne : D.val Z ≠ 0 := ((Set.Finite.mem_toFinset _).mp hZU).1
@@ -127,7 +129,7 @@ theorem ideal_finsetProd {ι : Type*} (T : Finset ι) (I : ι → X.IdealSheafDa
   induction T using Finset.induction_on with
   | empty => simp
   | @insert i T hi ih =>
-    simp only [Finset.prod_insert hi, Scheme.IdealSheafData.ideal_mul, Pi.mul_apply, ih]
+    simp only [Finset.prod_insert hi, AlgebraicGeometry.Scheme.IdealSheafData.ideal_mul, Pi.mul_apply, ih]
 
 /-- A finite product of powers of effective Cartier divisors is an effective Cartier divisor. -/
 theorem isEffectiveCartierDivisor_finsetProd_pow {ι : Type*} (T : Finset ι)
@@ -137,7 +139,7 @@ theorem isEffectiveCartierDivisor_finsetProd_pow {ι : Type*} (T : Finset ι)
   classical
   induction T using Finset.induction_on with
   | empty =>
-    simpa only [Finset.prod_empty, Scheme.IdealSheafData.one_eq_top] using
+    simpa only [Finset.prod_empty, AlgebraicGeometry.Scheme.IdealSheafData.one_eq_top] using
       Stacks.Divisors.IsEffectiveCartierDivisor.top (X := X)
   | @insert i T hi ih =>
     rw [Finset.prod_insert hi]
@@ -145,7 +147,7 @@ theorem isEffectiveCartierDivisor_finsetProd_pow {ι : Type*} (T : Finset ι)
     have := ih fun j hj => hI j (Finset.mem_insert_of_mem hj)
     exact Stacks.Divisors.IsEffectiveCartierDivisor.mul _ _
 
-variable [IsLocallyNoetherian X]
+variable [AlgebraicGeometry.IsLocallyNoetherian X]
 
 /-- When the local rings of `X` are unique factorization domains, the ideal sheaf of every prime
 divisor is an effective Cartier divisor. -/
@@ -177,7 +179,7 @@ theorem positiveWeilIdeal_isEffectiveCartierDivisor
     (hX : ∀ x : X, UniqueFactorizationMonoid (X.presheaf.stalk x)) (D : WeilDivisor X) :
     Stacks.Divisors.IsEffectiveCartierDivisor (positiveWeilIdeal D) := by
   refine isEffectiveCartierDivisor_of_stalk_regular_principal _ fun x _ => ?_
-  obtain ⟨W, hW, hxW, -⟩ := exists_isAffineOpen_mem_and_subset (U := ⊤) (x := x) trivial
+  obtain ⟨W, hW, hxW, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤) (x := x) trivial
   obtain ⟨J, hJ, hEq⟩ := exists_isEffectiveCartierDivisor_ideal_eq hX D ⟨W, hW⟩
   obtain ⟨f, hf, hfspan⟩ := exists_isRegular_stalk_eq_span_of_isEffectiveCartierDivisor J hJ x
   refine ⟨f, hf, ?_⟩
@@ -186,41 +188,41 @@ theorem positiveWeilIdeal_isEffectiveCartierDivisor
 
 /-! ### The stalk of the positive part at the generic point of a prime divisor -/
 
-omit [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsLocallyNoetherian X] in
 /-- A prime divisor whose support contains the generic point of a prime divisor `Z` is `Z`. -/
 theorem PrimeDivisor.eq_of_genericPoint_mem_support {Z W : PrimeDivisor X}
     (h : Z.genericPoint ∈ W.support) : Z = W := by
   have hle : Z.genericPoint ≤ W.genericPoint := by
-    rw [Scheme.le_iff_specializes, specializes_iff_mem_closure, ← W.support_eq_closure]
+    rw [AlgebraicGeometry.Scheme.le_iff_specializes, specializes_iff_mem_closure, ← W.support_eq_closure]
     exact h
   by_contra hne
   have hgp : Z.genericPoint ≠ W.genericPoint := fun hEq =>
     hne (PrimeDivisor.genericPoint_injective hEq)
   have hnot : ¬ W.genericPoint ≤ Z.genericPoint := fun hge =>
-    hgp ((Scheme.le_iff_specializes.mp hge).antisymm (Scheme.le_iff_specializes.mp hle)).eq
+    hgp ((AlgebraicGeometry.Scheme.le_iff_specializes.mp hge).antisymm (AlgebraicGeometry.Scheme.le_iff_specializes.mp hle)).eq
   have hcoh := Order.coheight_add_one_le (lt_of_le_not_ge hle hnot)
   rw [PrimeDivisor.coheight_genericPoint, PrimeDivisor.coheight_genericPoint] at hcoh
   norm_num at hcoh
 
-omit [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsLocallyNoetherian X] in
 /-- The ideal a prime divisor induces in the local ring at its generic point is the maximal
 ideal. -/
 theorem PrimeDivisor.stalk_idealSheaf_genericPoint (Z : PrimeDivisor X) :
     IdealSheafData.stalk Z.idealSheaf Z.genericPoint =
       IsLocalRing.maximalIdeal (X.presheaf.stalk Z.genericPoint) := by
   have := Z.integral
-  rw [show Z.idealSheaf = Scheme.IdealSheafData.vanishingIdeal
+  rw [show Z.idealSheaf = AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({Z.genericPoint} : Set X)) from
     (Stacks.Chow.integralComponentAt_genericPointOf Z.idealSheaf Z.integral).symm]
   exact Stacks.Divisors.stalk_vanishingIdeal_closure_singleton Z.genericPoint
 
-omit [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsLocallyNoetherian X] in
 /-- The ideal an ideal sheaf induces at a point outside its support is the unit ideal. -/
 theorem IdealSheafData.stalk_eq_top_of_notMem_support (I : X.IdealSheafData) {x : X}
     (hx : x ∉ I.support) : IdealSheafData.stalk I x = ⊤ :=
   (IdealSheafData.stalk_eq_top_iff_notMem_support I x).mpr hx
 
-omit [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsLocallyNoetherian X] in
 /-- The ideal that `positiveWeilIdeal D` induces in the local ring at the generic point of a prime
 divisor `Z` is the `D_Z`-th power of the maximal ideal. -/
 theorem positiveWeilIdeal_stalk_genericPoint (D : WeilDivisor X) (Z : PrimeDivisor X) :
@@ -228,7 +230,7 @@ theorem positiveWeilIdeal_stalk_genericPoint (D : WeilDivisor X) (Z : PrimeDivis
       IsLocalRing.maximalIdeal (X.presheaf.stalk Z.genericPoint) ^ (D.val Z).toNat := by
   classical
   obtain ⟨W, hW, hxW, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (U := ⊤) (x := Z.genericPoint) trivial
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤) (x := Z.genericPoint) trivial
   have hother : ∀ V ∈ (finite_primeDivisors_meeting_affine D ⟨W, hW⟩).toFinset, V ≠ Z →
       IdealSheafData.stalk V.idealSheaf Z.genericPoint ^ (D.val V).toNat = 1 := by
     intro V _ hV
@@ -276,14 +278,14 @@ def positiveWeilDivisor (D : WeilDivisor X) : WeilDivisor X := by
   · simp only [h, ite_false]
     split_ifs <;> simp
 
-omit [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsLocallyNoetherian X] in
 /-- The coefficient of `positiveWeilDivisor D` at a prime divisor `Z` is `(D.val Z).toNat`. -/
 @[simp]
 theorem positiveWeilDivisor_apply (D : WeilDivisor X) (Z : PrimeDivisor X) :
     (positiveWeilDivisor D).val Z = ((D.val Z).toNat : ℤ) :=
   rfl
 
-omit [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsLocallyNoetherian X] in
 /-- A Weil divisor is the difference of the positive parts of itself and of its negative. -/
 theorem positiveWeilDivisor_sub_neg (D : WeilDivisor X) :
     positiveWeilDivisor D - positiveWeilDivisor (-D) = D := by
@@ -294,7 +296,7 @@ theorem positiveWeilDivisor_sub_neg (D : WeilDivisor X) :
 
 /-! ### The Weil divisor class of the positive part -/
 
-variable [IsIntegral X]
+variable [AlgebraicGeometry.IsIntegral X]
 
 /-- In a discrete valuation ring, a generator of the `n`-th power of the maximal ideal has order
 `n`. -/
@@ -313,7 +315,7 @@ theorem ord_algebraMap_eq_of_span_eq_maximalIdeal_pow (x : X)
   rw [(IsDiscreteValuationRing.irreducible_iff_uniformizer ϖ).mp hϖ, Ideal.span_singleton_pow,
     Ideal.span_singleton_eq_span_singleton] at hb
   obtain ⟨u, hu⟩ := hb.symm
-  exact Scheme.ord_algebraMap_eq_of_eq_unit_mul_pow b u hϖ n (by rw [← hu, mul_comm])
+  exact AlgebraicGeometry.Scheme.ord_algebraMap_eq_of_eq_unit_mul_pow b u hϖ n (by rw [← hu, mul_comm])
 
 /-- When the local rings of `X` are unique factorization domains, the Weil divisor class of the
 invertible sheaf `Stacks.Divisors.modulesInvertibleSheaf (positiveWeilIdeal D)` is the class of
@@ -370,3 +372,4 @@ theorem picardToWeilDivisorClassGroup_surjective
 end AlgebraicGeometry
 
 end
+end Stacks

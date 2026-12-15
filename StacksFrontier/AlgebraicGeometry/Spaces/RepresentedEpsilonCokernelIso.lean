@@ -36,6 +36,7 @@ the statement that this restriction of derivations is bijective.
 * [Stacks Project, Tag 04BL](https://stacks.math.columbia.edu/tag/04BL)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasSheafify_representedSmallEtale_addCommGrpCat
 attribute [local instance] AlgebraicGeometry.Space.hasSheafify_representedZariski_addCommGrpCat
 attribute [local instance]
@@ -45,15 +46,16 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] isContinuous_representedToZariskiRingedToposSiteHom_u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {U V : BigFppfOver B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {U V : BigFppfOver B S hS}
   (φ : U ⟶ V)
 
 /-- **The restriction of derivations along `ε`**: a `f^{-1}𝒪_Y`-derivation `D` of `𝒪_X` with
@@ -76,7 +78,7 @@ def representedEpsilonDerivationRestriction
 theorem representedEpsilonNaiveCotangentPushforwardMap_eq :
     representedEpsilonNaiveCotangentPushforwardMap B S hS φ =
       Stacks.SheafOfModules.naiveCotangentComplexPushforwardSquareMap.{u, u, u, u + 1, u, u}
-        ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.J
+        (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).J
         (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).J
         (representedToZariskiRingedToposSiteHom B S hS U).u _ _ _ _ _ _ _ _
         (representedEpsilonPushforwardSquare_commutes B S hS φ) :=
@@ -87,11 +89,11 @@ theorem representedEpsilonNaiveCotangentPushforwardMap_eq :
 theorem representedEpsilonModulePushforward_eq :
     representedEpsilonModulePushforward B S hS U =
       SheafOfModules.pushforward.{u + 1} (Stacks.SheafOfModules.pushforwardRingHomOfSquare.{u, u, u,
-        u + 1, u} ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.J
+        u + 1, u} (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).J
         (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).J
         (representedToZariskiRingedToposSiteHom B S hS U).u
         (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O
-        ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.O
+        (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).O
         (representedToZariskiRingedToposSiteHom B S hS U).fSharp) :=
   rfl
 
@@ -103,7 +105,7 @@ theorem isIso_representedEpsilonCokernelHom_adjunct_iff :
       ∀ T : _root_.SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O),
         Function.Bijective (representedEpsilonDerivationRestriction B S hS φ T) := by
-  rw [Adjunction.isIso_homEquiv_symm_iff_bijective]
+  rw [CategoryTheory.Adjunction.isIso_homEquiv_symm_iff_bijective]
   refine forall_congr' fun T => ?_
   exact Stacks.SheafOfModules.bijective_comp_map_iff_of_eq.{u, u, u, u + 1, u, u} _ _ _ _ _
     (representedToZariskiRingedToposSiteHom B S hS U).u _ _ _ _ _
@@ -116,3 +118,4 @@ theorem isIso_representedEpsilonCokernelHom_adjunct_iff :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

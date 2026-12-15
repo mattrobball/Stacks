@@ -69,11 +69,12 @@ be destructured outside its own module; nothing else about it changed.
 * [Stacks Project, Tag 09EN](https://stacks.math.columbia.edu/tag/09EN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -82,17 +83,18 @@ attribute [local instance] Algebra.TensorProduct.rightAlgebra
   IsDiscreteValuationRing.algebraIntegralClosure
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Plumbing
 
 variable {R : Type u} [CommRing R] (K : Type u) [Field K] [Algebra R K]
-  {Y : Scheme.{u}} (g : Y ⟶ Spec (.of R)) (x : Y)
+  {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ AlgebraicGeometry.Spec (.of R)) (x : Y)
 
 /-- The local ring of `Y` at `x` is an `R`-algebra through the germ at `x` of the structure
 map of `R`. -/
 @[instance_reducible]
 def algebraStalkOfBase : Algebra R (Y.presheaf.stalk x) :=
-  ((Scheme.ΓSpecIso (.of R)).inv ≫ g.appTop ≫ Y.presheaf.germ ⊤ x trivial).hom.toAlgebra
+  ((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫ g.appTop ≫ Y.presheaf.germ ⊤ x trivial).hom.toAlgebra
 
 /-- The germ of the structure map of `R` factors through the localization of `R` at the prime
 under `x`. -/
@@ -107,9 +109,9 @@ theorem isScalarTower_algebraStalkOfBase :
   IsScalarTower.of_algebraMap_eq fun r ↦
     DFunLike.congr_fun (CommRingCat.hom_ext_iff.mp (germ_structureMap_eq g x)) r
 
-variable [IsDedekindDomain R] [IsFractionRing R K] [Flat g] [LocallyOfFiniteType g] [IsNormal Y]
+variable [IsDedekindDomain R] [IsFractionRing R K] [AlgebraicGeometry.Flat g] [AlgebraicGeometry.LocallyOfFiniteType g] [IsNormal Y]
 
-omit [LocallyOfFiniteType g] in
+omit [AlgebraicGeometry.LocallyOfFiniteType g] in
 /-- The structure map `R → Frac 𝒪_{Y, x}` factors through `K`. -/
 theorem isScalarTower_algebraStalkFractionRing :
     letI : (g.base x).asIdeal.IsPrime := (g.base x).isPrime
@@ -235,26 +237,26 @@ theorem formallySmoothNAdic_localRingHom_of_isSolutionForStalk
 
 
 /-- The local ring of the spectrum of a domain at a point is a domain. -/
-theorem isDomain_stalk_spec {B : Type u} [CommRing B] [IsDomain B] (b : Spec (.of B)) :
-    IsDomain ((Spec (.of B)).presheaf.stalk b) :=
+theorem isDomain_stalk_spec {B : Type u} [CommRing B] [IsDomain B] (b : AlgebraicGeometry.Spec (.of B)) :
+    IsDomain ((AlgebraicGeometry.Spec (.of B)).presheaf.stalk b) :=
   let : b.asIdeal.IsPrime := b.isPrime
   Function.Injective.isDomain
-    ((Spec.stalkIso (.of B) b).commRingCatIsoToRingEquiv : _ →+* Localization.AtPrime b.asIdeal)
-    (Spec.stalkIso (.of B) b).commRingCatIsoToRingEquiv.injective
+    ((AlgebraicGeometry.Spec.stalkIso (.of B) b).commRingCatIsoToRingEquiv : _ →+* Localization.AtPrime b.asIdeal)
+    (AlgebraicGeometry.Spec.stalkIso (.of B) b).commRingCatIsoToRingEquiv.injective
 
 /-- The local ring of the spectrum of a Dedekind domain at a nonzero prime is a discrete
 valuation ring. -/
 theorem isDiscreteValuationRing_stalk_spec {B : Type u} [CommRing B] [IsDedekindDomain B]
-    (b : Spec (.of B)) (hb : b.asIdeal ≠ ⊥) :
+    (b : AlgebraicGeometry.Spec (.of B)) (hb : b.asIdeal ≠ ⊥) :
     letI := isDomain_stalk_spec b
-    IsDiscreteValuationRing ((Spec (.of B)).presheaf.stalk b) :=
+    IsDiscreteValuationRing ((AlgebraicGeometry.Spec (.of B)).presheaf.stalk b) :=
   let := isDomain_stalk_spec b
   let : b.asIdeal.IsPrime := b.isPrime
   have : IsDiscreteValuationRing (Localization.AtPrime b.asIdeal) :=
     IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain
       (A := CommRingCat.of B) hb _
   IsDiscreteValuationRing.RingEquivClass.isDiscreteValuationRing
-    (Spec.stalkIso (.of B) b).commRingCatIsoToRingEquiv.symm
+    (AlgebraicGeometry.Spec.stalkIso (.of B) b).commRingCatIsoToRingEquiv.symm
 
 omit [Module.Finite R ↥(integralClosure R K₁)] in
 /-- **Smoothness of the normalized base change at a point over a solved bad point.**  Let `R` be
@@ -265,36 +267,36 @@ which is a generic point of an irreducible component of its own fibre over `Spec
 not the generic one, and suppose `K₁` is a solution for the extension of discrete valuation rings
 at the point `x` of `Y` below `y`.  Then `Y₁ ⟶ Spec B` is smooth at `y`. -/
 theorem smoothAt_normalization_pullback_of_isSolutionForStalk (hR : IsNagataRing R)
-    [QuasiCompact g]
-    (hW : ∀ U : (pullback g (Spec.map (CommRingCat.ofHom
-        (algebraMap R ↥(integralClosure R K₁)))) : Scheme.{u}).Opens,
-      IsCompact (U : Set (pullback g (Spec.map (CommRingCat.ofHom
-        (algebraMap R ↥(integralClosure R K₁)))) : Scheme.{u})) →
+    [AlgebraicGeometry.QuasiCompact g]
+    (hW : ∀ U : (Limits.pullback g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+        (algebraMap R ↥(integralClosure R K₁)))) : AlgebraicGeometry.Scheme.{u}).Opens,
+      IsCompact (U : Set (Limits.pullback g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+        (algebraMap R ↥(integralClosure R K₁)))) : AlgebraicGeometry.Scheme.{u})) →
       (irreducibleComponents U).Finite)
-    (y : (pullback g (Spec.map (CommRingCat.ofHom
-      (algebraMap R ↥(integralClosure R K₁)))) : Scheme.{u}).normalizationScheme hW)
-    (hyne : ((Scheme.normalization _ hW ≫ pullback.snd g (Spec.map (CommRingCat.ofHom
+    (y : (AlgebraicGeometry.Scheme.normalizationScheme (Limits.pullback g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+      (algebraMap R ↥(integralClosure R K₁)))) : AlgebraicGeometry.Scheme.{u}) hW))
+    (hyne : ((Scheme.normalization _ hW ≫ pullback.snd g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap R ↥(integralClosure R K₁))))).base y).asIdeal ≠ ⊥)
-    (hygen : (Scheme.normalization _ hW ≫ pullback.snd g (Spec.map (CommRingCat.ofHom
+    (hygen : (Scheme.normalization _ hW ≫ pullback.snd g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap R ↥(integralClosure R K₁))))).asFiber y ∈
-      genericPoints ↥((Scheme.normalization _ hW ≫ pullback.snd g (Spec.map (CommRingCat.ofHom
+      genericPoints ↥((Scheme.normalization _ hW ≫ pullback.snd g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap R ↥(integralClosure R K₁))))).fiber
-          ((Scheme.normalization _ hW ≫ pullback.snd g (Spec.map (CommRingCat.ofHom
+          ((Scheme.normalization _ hW ≫ pullback.snd g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
             (algebraMap R ↥(integralClosure R K₁))))).base y)))
-    (hs : (g.base ((pullback.fst g (Spec.map (CommRingCat.ofHom
+    (hs : (g.base ((pullback.fst g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap R ↥(integralClosure R K₁))))).base
       ((Scheme.normalization _ hW).base y))).asIdeal ≠ ⊥)
-    (hg : g.asFiber ((pullback.fst g (Spec.map (CommRingCat.ofHom
+    (hg : g.asFiber ((pullback.fst g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap R ↥(integralClosure R K₁))))).base
       ((Scheme.normalization _ hW).base y)) ∈
-      genericPoints ↥(g.fiber (g.base ((pullback.fst g (Spec.map (CommRingCat.ofHom
+      genericPoints ↥(g.fiber (g.base ((pullback.fst g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap R ↥(integralClosure R K₁))))).base
           ((Scheme.normalization _ hW).base y)))))
-    (hsol : IsSolutionForStalk K g ((pullback.fst g (Spec.map (CommRingCat.ofHom
+    (hsol : IsSolutionForStalk K g ((pullback.fst g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap R ↥(integralClosure R K₁))))).base
       ((Scheme.normalization _ hW).base y)) hs hg K₁) :
     InfinitesimalLifting.SmoothAt (Scheme.normalization _ hW ≫ pullback.snd g
-      (Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R K₁))))) y := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R K₁))))) y := by
   have : Module.Finite R ↥(integralClosure R K₁) :=
     module_finite_integralClosure_of_isNagataRing K K₁ hR
   have : IsDedekindDomain ↥(integralClosure R K₁) :=
@@ -312,35 +314,35 @@ theorem smoothAt_normalization_pullback_of_isSolutionForStalk (hR : IsNagataRing
   have := hlft
   have := hqc
   have := isDomain_stalk_spec ((Scheme.normalization _ hW ≫ pullback.snd g
-    (Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R K₁))))).base y)
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R K₁))))).base y)
   have := isDiscreteValuationRing_stalk_spec ((Scheme.normalization _ hW ≫ pullback.snd g
-    (Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R K₁))))).base y) hyne
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R K₁))))).base y) hyne
   have := isDiscreteValuationRing_stalk_of_mem_genericPoints (Scheme.normalization _ hW ≫
-    pullback.snd g (Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R K₁))))) y
+    pullback.snd g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R ↥(integralClosure R K₁))))) y
     hyne hygen
-  let : (g.base ((pullback.fst g (Spec.map (CommRingCat.ofHom
+  let : (g.base ((pullback.fst g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap R ↥(integralClosure R K₁))))).base
     ((Scheme.normalization _ hW).base y))).asIdeal.IsPrime := PrimeSpectrum.isPrime _
-  let := algebraStalkOfBase g ((pullback.fst g (Spec.map (CommRingCat.ofHom
+  let := algebraStalkOfBase g ((pullback.fst g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (algebraMap R ↥(integralClosure R K₁))))).base ((Scheme.normalization _ hW).base y))
-  let := algebraStalkFractionRing K g ((pullback.fst g (Spec.map (CommRingCat.ofHom
+  let := algebraStalkFractionRing K g ((pullback.fst g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (algebraMap R ↥(integralClosure R K₁))))).base ((Scheme.normalization _ hW).base y))
-  have := isScalarTower_algebraStalkFractionRing K g ((pullback.fst g (Spec.map
+  have := isScalarTower_algebraStalkFractionRing K g ((pullback.fst g (AlgebraicGeometry.Spec.map
     (CommRingCat.ofHom (algebraMap R ↥(integralClosure R K₁))))).base
       ((Scheme.normalization _ hW).base y))
-  have := isDiscreteValuationRing_stalk_of_mem_genericPoints g ((pullback.fst g (Spec.map
+  have := isDiscreteValuationRing_stalk_of_mem_genericPoints g ((pullback.fst g (AlgebraicGeometry.Spec.map
     (CommRingCat.ofHom (algebraMap R ↥(integralClosure R K₁))))).base
       ((Scheme.normalization _ hW).base y)) hs hg
   let := algebraIntegralClosureCompositumOfBase R (Y.presheaf.stalk
-    ((pullback.fst g (Spec.map (CommRingCat.ofHom
+    ((pullback.fst g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap R ↥(integralClosure R K₁))))).base ((Scheme.normalization _ hW).base y))) K
-    (FractionRing (Y.presheaf.stalk ((pullback.fst g (Spec.map (CommRingCat.ofHom
+    (FractionRing (Y.presheaf.stalk ((pullback.fst g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap R ↥(integralClosure R K₁))))).base ((Scheme.normalization _ hW).base y)))) K₁
   obtain ⟨p, hpmax, φ, hφ⟩ :=
     Scheme.exists_isMaximal_ringEquiv_stalk_normalizationScheme_pullback_localizationAtPrime_germ
-      R (Y.presheaf.stalk ((pullback.fst g (Spec.map (CommRingCat.ofHom
+      R (Y.presheaf.stalk ((pullback.fst g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap R ↥(integralClosure R K₁))))).base ((Scheme.normalization _ hW).base y))) K
-      (FractionRing (Y.presheaf.stalk ((pullback.fst g (Spec.map (CommRingCat.ofHom
+      (FractionRing (Y.presheaf.stalk ((pullback.fst g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap R ↥(integralClosure R K₁))))).base ((Scheme.normalization _ hW).base y))))
       ↥(integralClosure R K₁) K₁ g hW ((Scheme.normalization _ hW).base y)
       (RingEquiv.refl _) (fun _ ↦ rfl) y rfl
@@ -352,3 +354,4 @@ end Plumbing
 end AlgebraicGeometry
 
 end
+end Stacks

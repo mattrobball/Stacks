@@ -104,8 +104,8 @@ public theorem isRegularLocalRing_localization_nodalChartRing_of_ne {π : R} (h�
   suffices h : ∃ i : Fin 2, MvPolynomial.pderiv (R := R) i (nodalEquation R (π ^ n)) ∉ p by
     obtain ⟨i, hi⟩ := h
     exact notMem_sq_of_derivation ((MvPolynomial.pderiv (R := R) i).restrictScalars ℤ) hi
-  by_cases hx0 : X 0 ∈ p
-  · by_cases hx1 : X 1 ∈ p
+  by_cases hx0 : MvPolynomial.X 0 ∈ p
+  · by_cases hx1 : MvPolynomial.X 1 ∈ p
     · exfalso
       have heq : nodalOriginIdeal R π = p := (isMaximal_nodalOriginIdeal hmax).eq_of_le
         (Ideal.IsPrime.ne_top inferInstance) (nodalOriginIdeal_le_of_mem hfp hx0 hx1)
@@ -156,7 +156,7 @@ public theorem exists_isOpenImmersion_nodalModel_sub_two_of_not_isRegularLocalRi
       exact ⟨u, hu⟩
     refine ⟨z, rfl, ?_⟩
     by_contra hz
-    exact hy ((isRegularLocalRing_stalk_iff_of_isOpenImmersion jc z).mp
+    exact hy ((AlgebraicGeometry.isRegularLocalRing_stalk_iff_of_isOpenImmersion jc z).mp
       (isRegularLocalRing_stalk_nodalModel_of_asIdeal_ne hπ (n - 2) z hz))
   · exfalso
     have hring : IsRegularRing
@@ -168,7 +168,7 @@ public theorem exists_isOpenImmersion_nodalModel_sub_two_of_not_isRegularLocalRi
       · obtain ⟨ee, -⟩ := exists_ringEquiv_affineBlowup_nodalCenterGen_two hπ.ne_zero hn
         exact (isRegularRing_nodalChartRing hπ).of_ringEquiv ee.symm
     subst hu
-    exact hy ((isRegularLocalRing_stalk_iff_of_isOpenImmersion
+    exact hy ((AlgebraicGeometry.isRegularLocalRing_stalk_iff_of_isOpenImmersion
       (nodalModelBlowupChart R π n i) u).mp
         ((@isRegular_spec_of_isRegularRing _ _ hring).isRegularLocalRing_stalk u))
 

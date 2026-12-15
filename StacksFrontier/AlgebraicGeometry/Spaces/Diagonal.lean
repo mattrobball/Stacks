@@ -145,7 +145,7 @@ namespace CategoryTheory
 variable {C : Type u} [Category.{v} C]
 
 /-- A cartesian square may be transported along an isomorphism of its bottom-left corner. -/
-theorem IsPullback.of_isoBotLeft {P X Y Y' Z : C} {fst : P ⟶ X} {snd : P ⟶ Y} {f : X ⟶ Z}
+theorem _root_.Stacks.CategoryTheory.IsPullback.of_isoBotLeft {P X Y Y' Z : C} {fst : P ⟶ X} {snd : P ⟶ Y} {f : X ⟶ Z}
     {g : Y ⟶ Z} (h : IsPullback fst snd f g) (e : Y' ≅ Y) :
     IsPullback fst (snd ≫ e.inv) f (e.hom ≫ g) := by
   have hw : fst ≫ f = (snd ≫ e.inv) ≫ e.hom ≫ g := by
@@ -167,7 +167,7 @@ namespace Limits
 absolute diagonal of `F` and the map `A ⨯ A ⟶ F ⨯ F` induced by `q`. This is the cartesian
 square used to prove properties of the diagonal of an algebraic space from a presentation. -/
 @[ega "I 5.3.5" "special case"]
-theorem isPullback_diag_prodLift {R A F : C} {a b : R ⟶ A} {q : A ⟶ F}
+theorem _root_.Stacks.CategoryTheory.Limits.isPullback_diag_prodLift {R A F : C} {a b : R ⟶ A} {q : A ⟶ F}
     (h : IsPullback a b q q) [HasBinaryProduct A A] [HasBinaryProduct F F] :
     IsPullback (a ≫ q) (prod.lift a b) (diag F) (prod.map q q) := by
   have hdf : diag F ≫ prod.fst = 𝟙 F := prod.lift_fst _ _
@@ -198,7 +198,7 @@ theorem isPullback_diag_prodLift {R A F : C} {a b : R ⟶ A} {q : A ⟶ F}
 /-- A kernel pair `s, t : R ⟶ V` of `q : V ⟶ F` is a base change of the diagonal of `F`: if
 `π₁, π₂ : W ⟶ V` is a jointly monic pair and `j : R ⟶ W` has components `s` and `t`, then `j`
 is the base change of `diag F` along `prod.lift (π₁ ≫ q) (π₂ ≫ q)`. -/
-theorem isPullback_diag_of_isPullback {F V R W : C} [HasBinaryProduct F F] [HasBinaryProduct V V]
+theorem _root_.Stacks.CategoryTheory.Limits.isPullback_diag_of_isPullback {F V R W : C} [HasBinaryProduct F F] [HasBinaryProduct V V]
     (q : V ⟶ F) {s t : R ⟶ V} (hst : IsPullback s t q q)
     {π₁ π₂ : W ⟶ V} (hW : Mono (prod.lift π₁ π₂))
     {j : R ⟶ W} (h₁ : j ≫ π₁ = s) (h₂ : j ≫ π₂ = t) :
@@ -246,28 +246,28 @@ end Stacks.Descent
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Two general steps -/
 
 /-- Two objects of the big fppf category over `S` representing the base change of the same
 morphism of presheaves along the same morphism have the same properties as schemes over the
 base. -/
-theorem property_of_isPullback_of_isPullback {Q : MorphismProperty Scheme.{u}} [Q.RespectsIso]
-    {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y} {a : BigFppfOver B S hS}
-    {g : yoneda.obj a ⟶ Y} {b₁ b₂ : BigFppfOver B S hS} {u₁ : b₁ ⟶ a} {u₂ : b₂ ⟶ a}
+theorem _root_.Stacks.AlgebraicGeometry.Space.property_of_isPullback_of_isPullback {Q : MorphismProperty Scheme.{u}} [Q.RespectsIso]
+    {X Y : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y} {a : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+    {g : yoneda.obj a ⟶ Y} {b₁ b₂ : Stacks.AlgebraicGeometry.BigFppfOver B S hS} {u₁ : b₁ ⟶ a} {u₂ : b₂ ⟶ a}
     {α₁ : yoneda.obj b₁ ⟶ X} {α₂ : yoneda.obj b₂ ⟶ X}
     (h₁ : IsPullback α₁ (yoneda.map u₁) f g) (h₂ : IsPullback α₂ (yoneda.map u₂) f g)
-    (hu : Q ((BigFppfOver.toScheme B S hS).map u₂)) :
-    Q ((BigFppfOver.toScheme B S hS).map u₁) := by
+    (hu : Q ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map u₂)) :
+    Q ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map u₁) := by
   have he : (h₁.isoIsPullback _ _ h₂).hom ≫ yoneda.map u₂ = yoneda.map u₁ :=
     h₁.isoIsPullback_hom_snd _ _ h₂
   have he' : (yoneda.preimageIso (h₁.isoIsPullback _ _ h₂)).hom ≫ u₂ = u₁ :=
     yoneda.map_injective (by simp [he])
   refine (Q.arrow_mk_iso_iff (Arrow.isoMk
-    ((BigFppfOver.toScheme B S hS).mapIso (yoneda.preimageIso (h₁.isoIsPullback _ _ h₂)))
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).mapIso (yoneda.preimageIso (h₁.isoIsPullback _ _ h₂)))
       (Iso.refl _) ?_)).2 hu
-  simpa [← Functor.map_comp] using congrArg (BigFppfOver.toScheme B S hS).map he'
+  simpa [← Functor.map_comp] using congrArg (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map he'
 
 /-- **Stacks 02WZ** in the case needed here. A property `Q` of scheme morphisms which is fppf
 local on the target holds for every represented base change of a representable morphism of
@@ -277,39 +277,39 @@ change.
 This is not Stacks 02WZ itself, which asserts an equivalence for one surjective étale chart of
 the target, and it is not tagged as such; it is the implication that argument supplies, in the
 form in which the proof of Stacks 02X4 uses it. -/
-theorem presheaf_of_etale_cover (Q : MorphismProperty Scheme.{u})
+theorem _root_.Stacks.AlgebraicGeometry.Space.presheaf_of_etale_cover (Q : MorphismProperty Scheme.{u})
     [MorphismProperty.IsLocalAtTarget Q Scheme.fppfPrecoverage]
-    {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
+    {X Y : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
     (hf : yoneda.relativelyRepresentable f)
-    (h : ∀ (a : BigFppfOver B S hS) (g : yoneda.obj a ⟶ Y),
-      ∃ (b : BigFppfOver B S hS) (c : b ⟶ a),
-        Surjective ((BigFppfOver.toScheme B S hS).map c) ∧
-        Etale ((BigFppfOver.toScheme B S hS).map c) ∧
-        Q ((BigFppfOver.toScheme B S hS).map (hf.snd (yoneda.map c ≫ g)))) :
-    (MorphismProperty.presheaf (Q.inverseImage (BigFppfOver.toScheme B S hS))) f := by
-  have : (Q.inverseImage (BigFppfOver.toScheme B S hS)).RespectsIso :=
+    (h : ∀ (a : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (g : yoneda.obj a ⟶ Y),
+      ∃ (b : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (c : b ⟶ a),
+        Surjective ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map c) ∧
+        Etale ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map c) ∧
+        Q ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hf.snd (yoneda.map c ≫ g)))) :
+    (MorphismProperty.presheaf (Q.inverseImage (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) f := by
+  have : (Q.inverseImage (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   refine MorphismProperty.relative_of_snd hf fun a g => ?_
   obtain ⟨b, c, hsurj, hetale, hQ⟩ := h a g
   have hD : IsPullback (Limits.pullback.fst (hf.snd g) c) (Limits.pullback.snd (hf.snd g) c)
       (hf.snd g) c := IsPullback.of_hasPullback _ _
-  have hsnd : Q ((BigFppfOver.toScheme B S hS).map (Limits.pullback.snd (hf.snd g) c)) :=
-    property_of_isPullback_of_isPullback B S hS
+  have hsnd : Q ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Limits.pullback.snd (hf.snd g) c)) :=
+    Stacks.AlgebraicGeometry.Space.property_of_isPullback_of_isPullback B S hS
       ((yoneda.map_isPullback hD).paste_horiz (hf.isPullback g))
       (hf.isPullback (yoneda.map c ≫ g)) hQ
-  have : Etale ((BigFppfOver.toScheme B S hS).map c) := hetale
-  have : Surjective ((BigFppfOver.toScheme B S hS).map c) := hsurj
-  change Q ((BigFppfOver.toScheme B S hS).map (hf.snd g))
+  have : Etale ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map c) := hetale
+  have : Surjective ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map c) := hsurj
+  change Q ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hf.snd g))
   refine MorphismProperty.IsLocalAtTarget.of_forall_pullbackSnd
     (K := Scheme.fppfPrecoverage)
-    (Scheme.Hom.singleton_mem_fppfPrecoverage ((BigFppfOver.toScheme B S hS).map c)) ?_
+    (Scheme.Hom.singleton_mem_fppfPrecoverage ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map c)) ?_
   intro V gg _ hgg
   cases hgg
-  have hDS := (BigFppfOver.toScheme B S hS).map_isPullback hD
+  have hDS := (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_isPullback hD
   rw [← hDS.isoPullback_inv_snd, Q.cancel_left_of_respectsIso]
   exact hsnd
 
-variable {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable {F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### The monomorphism and separatedness assertions -/
 
@@ -317,11 +317,11 @@ variable {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 monomorphism of schemes. No algebraicity is used: the diagonal is a split monomorphism, and
 monomorphisms are stable under base change, reflected by `yoneda` and preserved by
 `AlgebraicGeometry.BigFppfOver.toScheme`. -/
-theorem mono_toScheme_map_of_isPullback_diag {a b : BigFppfOver B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Space.mono_toScheme_map_of_isPullback_diag {a b : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
     (g : yoneda.obj a ⟶ F ⨯ F) (fst : yoneda.obj b ⟶ F) (snd : b ⟶ a)
     (sq : IsPullback fst (yoneda.map snd) (diag F) g) :
-    Mono ((BigFppfOver.toScheme B S hS).map snd) := by
-  have hdiag : (MorphismProperty.monomorphisms ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u)) (diag F) :=
+    Mono ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map snd) := by
+  have hdiag : (MorphismProperty.monomorphisms ((Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u)) (diag F) :=
     inferInstanceAs (Mono (diag F))
   have : Mono (yoneda.map snd) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback sq hdiag
@@ -331,38 +331,38 @@ theorem mono_toScheme_map_of_isPullback_diag {a b : BigFppfOver B S hS}
 /-- The diagonal of a presheaf on the big fppf category over `S` with representable diagonal is
 a monomorphism: each of its represented base changes is a monomorphism of schemes. Algebraicity
 of the presheaf is not needed. -/
-theorem monomorphisms_diag_of_representable
+theorem _root_.Stacks.AlgebraicGeometry.Space.monomorphisms_diag_of_representable
     (hdiag : yoneda.relativelyRepresentable (diag F)) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (MorphismProperty.monomorphisms Scheme.{u})
-      (BigFppfOver.toScheme B S hS))) (diag F) :=
-  ⟨hdiag, fun _ _ g fst snd sq ↦ mono_toScheme_map_of_isPullback_diag B S hS g fst snd sq⟩
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) (diag F) :=
+  ⟨hdiag, fun _ _ g fst snd sq ↦ Stacks.AlgebraicGeometry.Space.mono_toScheme_map_of_isPullback_diag B S hS g fst snd sq⟩
 
 /-- The diagonal of a presheaf on the big fppf category over `S` with representable diagonal is
 separated: each of its represented base changes is a separated morphism of schemes. Algebraicity
 of the presheaf is not needed. -/
-theorem isSeparated_diag_of_representable
+theorem _root_.Stacks.AlgebraicGeometry.Space.isSeparated_diag_of_representable
     (hdiag : yoneda.relativelyRepresentable (diag F)) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@_root_.AlgebraicGeometry.IsSeparated.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS))) (diag F) :=
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) (diag F) :=
   ⟨hdiag, fun _ _ g fst snd sq ↦
-    have := mono_toScheme_map_of_isPullback_diag B S hS g fst snd sq
+    have := Stacks.AlgebraicGeometry.Space.mono_toScheme_map_of_isPullback_diag B S hS g fst snd sq
     _root_.AlgebraicGeometry.IsSeparated.isSeparated_of_mono _⟩
 
 /-! ### The chart `U ⨯ U ⟶ F ⨯ F` attached to a chart of `F` -/
 
 /-- The Yoneda embedding of the big fppf site over `S` carries binary products to binary
 products. -/
-def yonedaProdIso (U V : BigFppfOver B S hS) :
+def _root_.Stacks.AlgebraicGeometry.Space.yonedaProdIso (U V : Stacks.AlgebraicGeometry.BigFppfOver B S hS) :
     yoneda.obj (U ⨯ V) ≅ yoneda.obj U ⨯ yoneda.obj V :=
   preservesLimitIso yoneda (pair U V) ≪≫ HasLimit.isoOfNatIso (pairComp U V yoneda)
 
 /-- The isomorphism `yonedaProdIso` followed by the first projection is the image under the Yoneda
 embedding of the first projection `U ⨯ V ⟶ U`. -/
 @[reassoc (attr := simp)]
-theorem yonedaProdIso_hom_fst (U V : BigFppfOver B S hS) :
-    (yonedaProdIso B S hS U V).hom ≫ prod.fst = yoneda.map prod.fst := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.yonedaProdIso_hom_fst (U V : Stacks.AlgebraicGeometry.BigFppfOver B S hS) :
+    (Stacks.AlgebraicGeometry.Space.yonedaProdIso B S hS U V).hom ≫ prod.fst = yoneda.map prod.fst := by
   change (preservesLimitIso yoneda (pair U V)).hom ≫
     (HasLimit.isoOfNatIso (pairComp U V yoneda)).hom ≫
       limit.π (pair (yoneda.obj U) (yoneda.obj V)) ⟨WalkingPair.left⟩ = _
@@ -373,8 +373,8 @@ theorem yonedaProdIso_hom_fst (U V : BigFppfOver B S hS) :
 /-- The isomorphism `yonedaProdIso` followed by the second projection is the image under the
 Yoneda embedding of the second projection `U ⨯ V ⟶ V`. -/
 @[reassoc (attr := simp)]
-theorem yonedaProdIso_hom_snd (U V : BigFppfOver B S hS) :
-    (yonedaProdIso B S hS U V).hom ≫ prod.snd = yoneda.map prod.snd := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.yonedaProdIso_hom_snd (U V : Stacks.AlgebraicGeometry.BigFppfOver B S hS) :
+    (Stacks.AlgebraicGeometry.Space.yonedaProdIso B S hS U V).hom ≫ prod.snd = yoneda.map prod.snd := by
   change (preservesLimitIso yoneda (pair U V)).hom ≫
     (HasLimit.isoOfNatIso (pairComp U V yoneda)).hom ≫
       limit.π (pair (yoneda.obj U) (yoneda.obj V)) ⟨WalkingPair.right⟩ = _
@@ -383,26 +383,26 @@ theorem yonedaProdIso_hom_snd (U V : BigFppfOver B S hS) :
   simp [pairComp]
 
 /-- The chart of `F ⨯ F` attached to a chart `q : yoneda.obj U ⟶ F` of `F`. -/
-def atlasProd {U : BigFppfOver B S hS} (q : yoneda.obj U ⟶ F) : yoneda.obj (U ⨯ U) ⟶ F ⨯ F :=
+def _root_.Stacks.AlgebraicGeometry.Space.atlasProd {U : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (q : yoneda.obj U ⟶ F) : yoneda.obj (U ⨯ U) ⟶ F ⨯ F :=
   prod.lift (yoneda.map prod.fst ≫ q) (yoneda.map prod.snd ≫ q)
 
 /-- The chart `atlasProd q` is the composite of `yonedaProdIso` with the product map `q ⨯ q`. -/
-theorem atlasProd_eq {U : BigFppfOver B S hS} (q : yoneda.obj U ⟶ F) :
-    atlasProd B S hS q = (yonedaProdIso B S hS U U).hom ≫ prod.map q q := by
-  refine prod.hom_ext ?_ ?_ <;> simp [atlasProd]
+theorem _root_.Stacks.AlgebraicGeometry.Space.atlasProd_eq {U : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (q : yoneda.obj U ⟶ F) :
+    Stacks.AlgebraicGeometry.Space.atlasProd B S hS q = (Stacks.AlgebraicGeometry.Space.yonedaProdIso B S hS U U).hom ≫ prod.map q q := by
+  refine prod.hom_ext ?_ ?_ <;> simp [Stacks.AlgebraicGeometry.Space.atlasProd]
 
 /-- The chart of `F ⨯ F` attached to a chart of `F` inherits every relative property of the
 chart whose tested property of morphisms of schemes is stable under composition. No base-change
 hypothesis is needed: the relative property attached to *any* property of morphisms of schemes
 is stable under base change. -/
-theorem presheaf_atlasProd (Q : MorphismProperty Scheme.{u})
-    [Q.IsStableUnderComposition] {U : BigFppfOver B S hS} (q : yoneda.obj U ⟶ F)
+theorem _root_.Stacks.AlgebraicGeometry.Space.presheaf_atlasProd (Q : MorphismProperty Scheme.{u})
+    [Q.IsStableUnderComposition] {U : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (q : yoneda.obj U ⟶ F)
     (hq : (MorphismProperty.presheaf
-      (Q.inverseImage (BigFppfOver.toScheme B S hS))) q) :
-    (MorphismProperty.presheaf (Q.inverseImage (BigFppfOver.toScheme B S hS)))
-      (atlasProd B S hS q) := by
-  let P : MorphismProperty (BigFppfOver B S hS) :=
-    Q.inverseImage (BigFppfOver.toScheme B S hS)
+      (Q.inverseImage (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) q) :
+    (MorphismProperty.presheaf (Q.inverseImage (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)))
+      (Stacks.AlgebraicGeometry.Space.atlasProd B S hS q) := by
+  let P : MorphismProperty (Stacks.AlgebraicGeometry.BigFppfOver B S hS) :=
+    Q.inverseImage (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)
   have : P.IsStableUnderComposition := MorphismProperty.IsStableUnderComposition.inverseImage _
   have hbc := MorphismProperty.relative_isStableUnderBaseChange (F := yoneda) P
   have h₁ : P.presheaf (prod.map q (𝟙 (yoneda.obj U))) :=
@@ -422,53 +422,53 @@ theorem presheaf_atlasProd (Q : MorphismProperty Scheme.{u})
       refine prod.hom_ext ?_ ?_ <;> simp
     rw [heq]
     exact MorphismProperty.comp_mem _ _ _ h₁ h₂
-  rw [atlasProd_eq]
+  rw [Stacks.AlgebraicGeometry.Space.atlasProd_eq]
   exact MorphismProperty.RespectsIso.precomp P.presheaf _ _ hprod
 
 /-! ### The kernel pair of a chart -/
 
 /-- The morphism `R ⟶ U ⨯ U` of the site induced by the kernel pair of a chart
 `q : yoneda.obj U ⟶ F`. -/
-def kernelPairToProd {U : BigFppfOver B S hS} {q : yoneda.obj U ⟶ F}
+def _root_.Stacks.AlgebraicGeometry.Space.kernelPairToProd {U : Stacks.AlgebraicGeometry.BigFppfOver B S hS} {q : yoneda.obj U ⟶ F}
     (hq : yoneda.relativelyRepresentable q) : hq.pullback q ⟶ U ⨯ U :=
   prod.lift (hq.fst' q) (hq.snd q)
 
 /-- The cartesian square of the source's proof, in the site: the kernel pair of a chart of `F`
 is the fibre product of the diagonal of `F` and the induced chart of `F ⨯ F`. -/
-theorem isPullback_kernelPairToProd {U : BigFppfOver B S hS} {q : yoneda.obj U ⟶ F}
+theorem _root_.Stacks.AlgebraicGeometry.Space.isPullback_kernelPairToProd {U : Stacks.AlgebraicGeometry.BigFppfOver B S hS} {q : yoneda.obj U ⟶ F}
     (hq : yoneda.relativelyRepresentable q) :
-    IsPullback (yoneda.map (hq.fst' q) ≫ q) (yoneda.map (kernelPairToProd B S hS hq))
-      (diag F) (atlasProd B S hS q) := by
-  have hmap : yoneda.map (kernelPairToProd B S hS hq) =
+    IsPullback (yoneda.map (hq.fst' q) ≫ q) (yoneda.map (Stacks.AlgebraicGeometry.Space.kernelPairToProd B S hS hq))
+      (diag F) (Stacks.AlgebraicGeometry.Space.atlasProd B S hS q) := by
+  have hmap : yoneda.map (Stacks.AlgebraicGeometry.Space.kernelPairToProd B S hS hq) =
       prod.lift (yoneda.map (hq.fst' q)) (yoneda.map (hq.snd q)) ≫
-        (yonedaProdIso B S hS U U).inv := by
+        (Stacks.AlgebraicGeometry.Space.yonedaProdIso B S hS U U).inv := by
     rw [Iso.eq_comp_inv]
-    refine prod.hom_ext ?_ ?_ <;> simp [kernelPairToProd, ← Functor.map_comp]
-  rw [hmap, atlasProd_eq]
-  exact (isPullback_diag_prodLift (hq.isPullback' q)).of_isoBotLeft _
+    refine prod.hom_ext ?_ ?_ <;> simp [Stacks.AlgebraicGeometry.Space.kernelPairToProd, ← Functor.map_comp]
+  rw [hmap, Stacks.AlgebraicGeometry.Space.atlasProd_eq]
+  exact (Stacks.CategoryTheory.IsPullback.of_isoBotLeft (Stacks.CategoryTheory.Limits.isPullback_diag_prodLift (hq.isPullback' q)) _)
 
 /-- The morphism `R ⟶ U ⨯ U` induced by the kernel pair of a chart is a monomorphism: the two
 projections of a kernel pair are jointly monomorphic. -/
-theorem mono_kernelPairToProd {U : BigFppfOver B S hS} {q : yoneda.obj U ⟶ F}
-    (hq : yoneda.relativelyRepresentable q) : Mono (kernelPairToProd B S hS hq) where
+theorem _root_.Stacks.AlgebraicGeometry.Space.mono_kernelPairToProd {U : Stacks.AlgebraicGeometry.BigFppfOver B S hS} {q : yoneda.obj U ⟶ F}
+    (hq : yoneda.relativelyRepresentable q) : Mono (Stacks.AlgebraicGeometry.Space.kernelPairToProd B S hS hq) where
   right_cancellation x y hxy := by
     refine hq.hom_ext' ?_ ?_
-    · simpa [kernelPairToProd] using congrArg (fun k ↦ k ≫ prod.fst) hxy
-    · simpa [kernelPairToProd] using congrArg (fun k ↦ k ≫ prod.snd) hxy
+    · simpa [Stacks.AlgebraicGeometry.Space.kernelPairToProd] using congrArg (fun k ↦ k ≫ prod.fst) hxy
+    · simpa [Stacks.AlgebraicGeometry.Space.kernelPairToProd] using congrArg (fun k ↦ k ≫ prod.snd) hxy
 
 /-- The morphism of schemes underlying the morphism `R ⟶ U ⨯ U` induced by the kernel pair of a
 surjective étale chart is a monomorphism which is locally of finite type, hence also locally
 quasi-finite. -/
-theorem locallyOfFiniteType_and_mono_toScheme_kernelPairToProd {U : BigFppfOver B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Space.locallyOfFiniteType_and_mono_toScheme_kernelPairToProd {U : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
     (q : yoneda.obj U ⟶ F)
     (hqEtale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS))) q) :
-    LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
-        (kernelPairToProd B S hS hqEtale.rep)) ∧
-      Mono ((BigFppfOver.toScheme B S hS).map (kernelPairToProd B S hS hqEtale.rep)) := by
-  set T := BigFppfOver.toScheme B S hS with hT
-  set j := kernelPairToProd B S hS hqEtale.rep with hj
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) q) :
+    LocallyOfFiniteType ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
+        (Stacks.AlgebraicGeometry.Space.kernelPairToProd B S hS hqEtale.rep)) ∧
+      Mono ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Stacks.AlgebraicGeometry.Space.kernelPairToProd B S hS hqEtale.rep)) := by
+  set T := Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS with hT
+  set j := Stacks.AlgebraicGeometry.Space.kernelPairToProd B S hS hqEtale.rep with hj
   have hfst : j ≫ prod.fst = hqEtale.rep.fst' q := prod.lift_fst _ _
   have : Etale (T.map (hqEtale.rep.fst' q)) :=
     hqEtale.property q (yoneda.map (hqEtale.rep.snd q)) (hqEtale.rep.fst' q)
@@ -476,7 +476,7 @@ theorem locallyOfFiniteType_and_mono_toScheme_kernelPairToProd {U : BigFppfOver 
   have hcomp : LocallyOfFiniteType (T.map j ≫ T.map (prod.fst (X := U) (Y := U))) := by
     rw [← T.map_comp, hfst]
     infer_instance
-  have : Mono j := mono_kernelPairToProd B S hS hqEtale.rep
+  have : Mono j := Stacks.AlgebraicGeometry.Space.mono_kernelPairToProd B S hS hqEtale.rep
   exact ⟨locallyOfFiniteType_of_comp (T.map j) (T.map prod.fst),
     preserves_mono_of_preservesLimit _ j⟩
 
@@ -487,27 +487,27 @@ with representable diagonal and a surjective étale atlas `q : h_U ⟶ F`, and l
 be the kernel pair of `q`. A property `Q` of scheme morphisms which is stable under base change
 and fppf local on the target holds for every represented base change of `diag F` as soon as it
 holds for `R ⟶ U ×_S U`. -/
-theorem presheaf_diag_of_kernelPair (Q : MorphismProperty Scheme.{u})
+theorem _root_.Stacks.AlgebraicGeometry.Space.presheaf_diag_of_kernelPair (Q : MorphismProperty Scheme.{u})
     [Q.IsStableUnderBaseChange] [MorphismProperty.IsLocalAtTarget Q Scheme.fppfPrecoverage]
     (hdiag : yoneda.relativelyRepresentable (diag F))
-    {U R : BigFppfOver B S hS} {q : yoneda.obj U ⟶ F} {s t : R ⟶ U}
+    {U R : Stacks.AlgebraicGeometry.BigFppfOver B S hS} {q : yoneda.obj U ⟶ F} {s t : R ⟶ U}
     (hst : IsPullback (yoneda.map s) (yoneda.map t) q q)
     (hqSurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS))) q)
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) q)
     (hqEtale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS))) q)
-    (hQ : Q ((BigFppfOver.toScheme B S hS).map (prod.lift s t))) :
-    (MorphismProperty.presheaf (Q.inverseImage (BigFppfOver.toScheme B S hS))) (diag F) := by
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) q)
+    (hQ : Q ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (prod.lift s t))) :
+    (MorphismProperty.presheaf (Q.inverseImage (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) (diag F) := by
   have hq : yoneda.relativelyRepresentable q := hdiag.of_diag q
   have hmono : Mono (prod.lift (yoneda.map (prod.fst : U ⨯ U ⟶ U)) (yoneda.map prod.snd)) :=
     inferInstanceAs (Mono (prodComparison yoneda U U))
   have hjSq : IsPullback (yoneda.map s ≫ q) (yoneda.map (prod.lift s t)) (diag F)
       (prod.lift (yoneda.map (prod.fst : U ⨯ U ⟶ U) ≫ q) (yoneda.map prod.snd ≫ q)) :=
-    isPullback_diag_of_isPullback q hst hmono
+    Stacks.CategoryTheory.Limits.isPullback_diag_of_isPullback q hst hmono
       (by rw [← Functor.map_comp, prod.lift_fst]) (by rw [← Functor.map_comp, prod.lift_snd])
-  refine presheaf_of_etale_cover B S hS Q hdiag fun a g => ?_
+  refine Stacks.AlgebraicGeometry.Space.presheaf_of_etale_cover B S hS Q hdiag fun a g => ?_
   obtain ⟨b₁, c₁, α₁, hsq₁⟩ := hq (g ≫ (prod.fst : F ⨯ F ⟶ F))
   obtain ⟨b₂, c₂, α₂, hsq₂⟩ := hq (yoneda.map c₁ ≫ g ≫ (prod.snd : F ⨯ F ⟶ F))
   rw [← yoneda.map_preimage α₁] at hsq₁
@@ -546,9 +546,9 @@ theorem presheaf_diag_of_kernelPair (Q : MorphismProperty Scheme.{u})
       IsPullback.of_hasPullback _ _
     have hbig := (yoneda.map_isPullback hpb).paste_horiz hjSq
     rw [← hfac] at hbig
-    refine property_of_isPullback_of_isPullback B S hS
+    refine Stacks.AlgebraicGeometry.Space.property_of_isPullback_of_isPullback B S hS
       (hdiag.isPullback (yoneda.map (c₂ ≫ c₁) ≫ g)) hbig ?_
-    exact Q.of_isPullback ((BigFppfOver.toScheme B S hS).map_isPullback hpb) hQ
+    exact Q.of_isPullback ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_isPullback hpb) hQ
 
 /-! ### The local finiteness assertions -/
 
@@ -569,60 +569,60 @@ as `AlgebraicGeometry.Space.presheafImpliesHoldsOnEveryEtaleChart_of_etale_preco
 explicit hypothesis by the two statements below, because that module imports this one and so
 cannot be used from here. The same file restates both of them with the hypothesis
 discharged. -/
-abbrev PresheafImpliesHoldsOnEveryEtaleChart (P : MorphismProperty Scheme.{u}) : Prop :=
-  ∀ {G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (φ : G ⟶ H),
-    (MorphismProperty.presheaf (P.inverseImage (BigFppfOver.toScheme B S hS))) φ →
-    HoldsOnEveryEtaleChart B S hS P φ
+abbrev _root_.Stacks.AlgebraicGeometry.Space.PresheafImpliesHoldsOnEveryEtaleChart (P : MorphismProperty Scheme.{u}) : Prop :=
+  ∀ {G H : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (φ : G ⟶ H),
+    (MorphismProperty.presheaf (P.inverseImage (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) φ →
+    Stacks.AlgebraicGeometry.Space.HoldsOnEveryEtaleChart B S hS P φ
 
 /-! ### The comparison of two fibre products -/
 
-variable {X Y Z T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable {X Y Z T : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 03KN, part (1).** The comparison `X ×[Z] Y ⟶ X ×[T] Y` is locally of finite type:
 each of its represented base changes is a morphism of schemes which is locally of finite
 type. -/
-theorem locallyOfFiniteType_presheaf_mapDesc (f : X ⟶ Z) (g : Y ⟶ Z) (h : Z ⟶ T)
-    (hZ : IsAlgebraicSpace B S hS Z) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.locallyOfFiniteType_presheaf_mapDesc (f : X ⟶ Z) (g : Y ⟶ Z) (h : Z ⟶ T)
+    (hZ : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Z) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS))) (pullback.mapDesc f g h) :=
-  presheaf_of_isPullback B S hS (isPullback_mapDesc B S hS f g h)
-    (presheaf_of_isPullback B S hS (isPullback_pullbackDiagonal_diag B S hS h)
-      (presheaf_locallyOfFiniteType_diag B S hS Z hZ))
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) (pullback.mapDesc f g h) :=
+  Stacks.AlgebraicGeometry.Space.presheaf_of_isPullback B S hS (Stacks.AlgebraicGeometry.Space.isPullback_mapDesc B S hS f g h)
+    (Stacks.AlgebraicGeometry.Space.presheaf_of_isPullback B S hS (Stacks.AlgebraicGeometry.isPullback_pullbackDiagonal_diag B S hS h)
+      (Stacks.AlgebraicGeometry.presheaf_locallyOfFiniteType_diag B S hS Z hZ))
 
 /-- **Stacks 03KN, part (1).** The comparison `X ×[Z] Y ⟶ X ×[T] Y` is locally quasi-finite:
 each of its represented base changes is a morphism of schemes which is locally of finite type
 and locally quasi-finite. -/
-theorem locallyQuasiFinite_presheaf_mapDesc (f : X ⟶ Z) (g : Y ⟶ Z) (h : Z ⟶ T)
-    (hZ : IsAlgebraicSpace B S hS Z) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.locallyQuasiFinite_presheaf_mapDesc (f : X ⟶ Z) (g : Y ⟶ Z) (h : Z ⟶ T)
+    (hZ : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Z) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
       ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
         (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
-      (BigFppfOver.toScheme B S hS))) (pullback.mapDesc f g h) :=
-  presheaf_of_isPullback B S hS (isPullback_mapDesc B S hS f g h)
-    (presheaf_of_isPullback B S hS (isPullback_pullbackDiagonal_diag B S hS h)
-      (presheaf_locallyQuasiFinite_diag B S hS Z hZ))
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) (pullback.mapDesc f g h) :=
+  Stacks.AlgebraicGeometry.Space.presheaf_of_isPullback B S hS (Stacks.AlgebraicGeometry.Space.isPullback_mapDesc B S hS f g h)
+    (Stacks.AlgebraicGeometry.Space.presheaf_of_isPullback B S hS (Stacks.AlgebraicGeometry.isPullback_pullbackDiagonal_diag B S hS h)
+      (Stacks.AlgebraicGeometry.presheaf_locallyQuasiFinite_diag B S hS Z hZ))
 
 /-- **Stacks 03KN, part (1).** The comparison `X ×[Z] Y ⟶ X ×[T] Y` is locally of finite type in
 the sense of Stacks 03XF, granted the half of Stacks 03MJ named by
 `AlgebraicGeometry.Space.PresheafImpliesHoldsOnEveryEtaleChart`. -/
-theorem isLocallyOfFiniteType_mapDesc
-    (hbridge : PresheafImpliesHoldsOnEveryEtaleChart B S hS
+theorem _root_.Stacks.AlgebraicGeometry.Space.isLocallyOfFiniteType_mapDesc
+    (hbridge : Stacks.AlgebraicGeometry.Space.PresheafImpliesHoldsOnEveryEtaleChart B S hS
       (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}))
-    (f : X ⟶ Z) (g : Y ⟶ Z) (h : Z ⟶ T) (hZ : IsAlgebraicSpace B S hS Z) :
-    IsLocallyOfFiniteType B S hS (pullback.mapDesc f g h) :=
-  hbridge _ (locallyOfFiniteType_presheaf_mapDesc B S hS f g h hZ)
+    (f : X ⟶ Z) (g : Y ⟶ Z) (h : Z ⟶ T) (hZ : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Z) :
+    Stacks.AlgebraicGeometry.Space.IsLocallyOfFiniteType B S hS (pullback.mapDesc f g h) :=
+  hbridge _ (Stacks.AlgebraicGeometry.Space.locallyOfFiniteType_presheaf_mapDesc B S hS f g h hZ)
 
 /-- **Stacks 03KN, part (1).** The comparison `X ×[Z] Y ⟶ X ×[T] Y` is locally quasi-finite in
 the sense of Stacks 03XJ, granted the half of Stacks 03MJ named by
 `AlgebraicGeometry.Space.PresheafImpliesHoldsOnEveryEtaleChart`. -/
-theorem isLocallyQuasiFinite_mapDesc
-    (hbridge : PresheafImpliesHoldsOnEveryEtaleChart B S hS
+theorem _root_.Stacks.AlgebraicGeometry.Space.isLocallyQuasiFinite_mapDesc
+    (hbridge : Stacks.AlgebraicGeometry.Space.PresheafImpliesHoldsOnEveryEtaleChart B S hS
       ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
         (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u})))
-    (f : X ⟶ Z) (g : Y ⟶ Z) (h : Z ⟶ T) (hZ : IsAlgebraicSpace B S hS Z) :
-    IsLocallyQuasiFinite B S hS (pullback.mapDesc f g h) :=
-  hbridge _ (locallyQuasiFinite_presheaf_mapDesc B S hS f g h hZ)
+    (f : X ⟶ Z) (g : Y ⟶ Z) (h : Z ⟶ T) (hZ : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Z) :
+    Stacks.AlgebraicGeometry.Space.IsLocallyQuasiFinite B S hS (pullback.mapDesc f g h) :=
+  hbridge _ (Stacks.AlgebraicGeometry.Space.locallyQuasiFinite_presheaf_mapDesc B S hS f g h hZ)
 
 end AlgebraicGeometry.Space
 

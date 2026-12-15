@@ -58,7 +58,7 @@ namespace GysinAtInfinity
 variable {X W U : Scheme.{u}} (π : W ⟶ X) (j : U ⟶ W)
 
 /-- The base change `U ×_X T ⟶ W ×_X T` of `j : U ⟶ W` along a test scheme `g : T ⟶ X`. -/
-abbrev openBaseChange {T : Scheme.{u}} (g : T ⟶ X) : pullback (j ≫ π) g ⟶ pullback π g :=
+abbrev openBaseChange {T : Scheme.{u}} (g : T ⟶ X) : Limits.pullback (j ≫ π) g ⟶ Limits.pullback π g :=
   pullback.map (j ≫ π) g π g j (𝟙 T) (𝟙 X) (by simp) (by simp)
 
 /-- The base change of `j` lies over `j` on the first factors. -/
@@ -133,11 +133,11 @@ variable (C : ChowSituation.{u}) {X W U : Scheme.{u}} (f : X ⟶ C.S) [LocallyOf
   (hU : AlgebraicGeometry.RelativeDimension (j ≫ π) 1)
 
 /-- The structure morphism of `W ×_X T` over the base, through `W`. -/
-abbrev testStr {T : Scheme.{u}} (g : T ⟶ X) : pullback π g ⟶ C.S :=
+abbrev testStr {T : Scheme.{u}} (g : T ⟶ X) : Limits.pullback π g ⟶ C.S :=
   pullback.fst π g ≫ (π ≫ f)
 
 /-- The structure morphism of `U ×_X T` over the base, through `T`. -/
-abbrev openStr {T : Scheme.{u}} (g : T ⟶ X) : pullback (j ≫ π) g ⟶ C.S :=
+abbrev openStr {T : Scheme.{u}} (g : T ⟶ X) : Limits.pullback (j ≫ π) g ⟶ C.S :=
   pullback.snd (j ≫ π) g ≫ (g ≫ f)
 
 omit [LocallyOfFiniteType f] [LocallyOfFiniteType π] [IsOpenImmersion j] [Flat (j ≫ π)] in
@@ -343,8 +343,8 @@ theorem IsLift.flatPullbackChow {T T' : Scheme.{u}} {g : T ⟶ X} [LocallyOfFini
 `W ×_X T`. -/
 abbrev testDivisor {T : Scheme.{u}} (g : T ⟶ X) (M : T.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj T.ringCatSheaf.property M]
-    (t : Γ(M, ⊤)) : (pullback π g).IdealSheafData :=
-  Stacks.Divisors.zeroScheme (pullback π g) ((Scheme.Modules.pullback (pullback.snd π g)).obj M)
+    (t : Γ(M, ⊤)) : (Limits.pullback π g).IdealSheafData :=
+  Stacks.Divisors.zeroScheme (Limits.pullback π g) ((Scheme.Modules.pullback (pullback.snd π g)).obj M)
     (AlgebraicGeometry.pullbackGlobalSections (pullback.snd π g) M t)
 
 omit [LocallyOfFiniteType π] [IsOpenImmersion j] [Flat (j ≫ π)] in

@@ -9,6 +9,7 @@ import StacksCore.Tactic.StacksAttribute
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 037I "(1)" algebraicClosure
 add_to_stacks 037I "(1), correctness" mem_algebraicClosure_iff
 
@@ -74,3 +75,4 @@ instance finiteDimensional_algebraicClosure_of_essFiniteType
   have : Algebra.IsAlgebraic ks K := by convert hks.isAlgebraic_field <;> simp
   -- Then use finitely generated + algebraic to conclude that `K / ks` is finite
   exact Algebra.finite_of_essFiniteType_of_isAlgebraic
+end Stacks

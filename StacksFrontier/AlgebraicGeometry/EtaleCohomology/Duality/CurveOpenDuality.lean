@@ -46,7 +46,7 @@ namespace CategoryTheory.Abelian.Ext
 
 /-- If `Ext^q(X₂, Z) = 0` and `Ext^{q+1}(X₃, Z) = 0` for a short exact sequence
 `0 → X₁ → X₂ → X₃ → 0`, then `Ext^q(X₁, Z) = 0`. -/
-theorem subsingleton_ext_left_X₁_of_shortExact {C : Type*} [Category C] [Abelian C]
+theorem _root_.Stacks.CategoryTheory.Abelian.Ext.subsingleton_ext_left_X₁_of_shortExact {C : Type*} [Category C] [Abelian C]
     [HasExt.{u + 1} C] {S : ShortComplex C} (hS : S.ShortExact) (Z : C) (q : ℕ)
     (h₂ : Subsingleton (Ext S.X₂ Z q)) (h₃ : Subsingleton (Ext S.X₃ Z (q + 1))) :
     Subsingleton (Ext S.X₁ Z q) := by
@@ -106,8 +106,8 @@ theorem nonempty_extensionByZeroOfRestriction_iso_opensRange {U W : Scheme.{u}} 
 
 /-- `Ext^q(-, Z)` vanishes on `X` if it vanishes on `Y` and `X ⟶ Y` is an isomorphism. -/
 private theorem subsingleton_ext_of_isIso_left {C : Type*} [Category C] [Abelian C]
-    [HasExt.{u + 1} C] {X Y Z : C} (g : X ⟶ Y) [IsIso g] (q : ℕ) [Subsingleton (Ext Y Z q)] :
-    Subsingleton (Ext X Z q) :=
+    [HasExt.{u + 1} C] {X Y Z : C} (g : X ⟶ Y) [IsIso g] (q : ℕ) [Subsingleton (Abelian.Ext Y Z q)] :
+    Subsingleton (Abelian.Ext X Z q) :=
   (Stacks.ExtAdjunction.precomp_mk₀_bijective_of_isIso (Z := Z) g q).2.subsingleton
 
 end Helpers
@@ -115,7 +115,7 @@ end Helpers
 section Curve
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {Y : Scheme.{u}} (f : Y ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [IsProper f]
+  [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f]
 
 include f in
 /-- **Poincaré duality for `ℤ/ℓ` on an open of a smooth proper curve.** For a nonempty open `V`
@@ -123,17 +123,17 @@ of `Y` whose complement is a finite set `S` of closed points, and an injective t
 `H²(Y, Λ)`, duality holds on `Y` at `j_{V!} Λ_V` and `Ext^q(j_{V!} Λ_V, Λ_Y) = 0` for `q > 2`,
 given local purity. -/
 theorem isDualityPerfect_extensionByZeroOfRestriction_unitSheaf_of_curve (hℓ : IsUnit (ℓ : k))
-    (hpurity : LocalPurity ℓ k) (t : Ext (unitSheaf (X := Y) ℓ) (unitSheaf ℓ) 2 →+ ZMod ℓ)
+    (hpurity : LocalPurity ℓ k) (t : Abelian.Ext (unitSheaf (X := Y) ℓ) (unitSheaf ℓ) 2 →+ ZMod ℓ)
     (ht : Function.Injective t) (S : Finset Y) (hS : ∀ y ∈ S, IsClosed ({y} : Set Y))
     (V : Y.Opens) (hV : (V : Set Y) = (↑S : Set Y)ᶜ) [Nonempty V] :
-    Ext.IsDualityPerfect (unitSheaf (X := Y) ℓ) (unitSheaf ℓ) 2 t
+    CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := Y) ℓ) (unitSheaf ℓ) 2 t
         ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) V.ι).obj (unitSheaf (X := Y) ℓ)) ∧
-      ∀ q, 2 < q → Subsingleton (Ext ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ)
+      ∀ q, 2 < q → Subsingleton (Abelian.Ext ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ)
         V.ι).obj (unitSheaf (X := Y) ℓ)) (unitSheaf (X := Y) ℓ) q) := by
   classical
   have hp : ℓ.Prime := Fact.out
   have hdim : topologicalKrullDim Y ≤ 1 :=
-    (IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)).le
+    (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)).le
   induction S using Finset.induction_on generalizing V with
   | empty =>
     have hVtop : V = ⊤ := by
@@ -143,9 +143,9 @@ theorem isDualityPerfect_extensionByZeroOfRestriction_unitSheaf_of_curve (hℓ :
     have := isIso_etaleModuleExtensionByZeroAdj_counit_app_top (ZMod ℓ) (unitSheaf (X := Y) ℓ)
     let e := asIso ((etaleModuleExtensionByZeroAdj.{u, 0} (ZMod ℓ) (⊤ : Y.Opens).ι).counit.app
       (unitSheaf (X := Y) ℓ))
-    refine ⟨Ext.isDualityPerfect_of_iso e.symm (isDualityPerfect_unitSheaf f hℓ t ht),
+    refine ⟨CategoryTheory.Abelian.Ext.isDualityPerfect_of_iso e.symm (isDualityPerfect_unitSheaf f hℓ t ht),
       fun q hq => ?_⟩
-    have : Subsingleton (Ext ((𝟭 _).obj (unitSheaf (X := Y) ℓ)) (unitSheaf (X := Y) ℓ) q) :=
+    have : Subsingleton (Abelian.Ext ((𝟭 _).obj (unitSheaf (X := Y) ℓ)) (unitSheaf (X := Y) ℓ) q) :=
       subsingleton_ext_unitSheaf_of_curve f hdim (unitSheaf (X := Y) ℓ) q hq
     exact subsingleton_ext_of_isIso_left e.hom q
   | insert z s hzs ih =>
@@ -185,7 +185,7 @@ theorem isDualityPerfect_extensionByZeroOfRestriction_unitSheaf_of_curve (hℓ :
     let i := pointOfClosedPoint p z' hz'
     have hip : i ≫ p = 𝟙 _ := pointOfClosedPoint_comp p z' hz'
     have : IsClosedImmersion i := isClosedImmersion_of_comp_eq_id p i hip
-    have : SmoothOfRelativeDimension 1 f := smoothOfRelativeDimension_one_of_isCurve k f
+    have : SmoothOfRelativeDimension 1 f := AlgebraicGeometry.smoothOfRelativeDimension_one_of_isCurve k f
     have : SmoothOfRelativeDimension (0 + 1) p := inferInstance
     have : SmoothOfRelativeDimension 0 (i ≫ p) := by rw [hip]; infer_instance
     obtain ⟨N, hzN, γ, hγ⟩ := hpurity V' (Spec (.of k)) p i 0 1 (Classical.arbitrary _)
@@ -277,36 +277,36 @@ theorem isDualityPerfect_extensionByZeroOfRestriction_unitSheaf_of_curve (hℓ :
         simp only [Finset.coe_insert, Set.mem_compl_iff, Set.mem_insert_iff, not_or]
         exact ⟨hyz, hy⟩
     rw [hsup] at e₂
-    have h₂ := Ext.isDualityPerfect_of_iso e₂.symm ih₁
-    have h₃ := Ext.isDualityPerfect_of_iso e₃.symm hPt₁
-    have hv₃ : Subsingleton (Ext S'.X₃ (unitSheaf (X := Y) ℓ) (2 + 1)) :=
+    have h₂ := CategoryTheory.Abelian.Ext.isDualityPerfect_of_iso e₂.symm ih₁
+    have h₃ := CategoryTheory.Abelian.Ext.isDualityPerfect_of_iso e₃.symm hPt₁
+    have hv₃ : Subsingleton (Abelian.Ext S'.X₃ (unitSheaf (X := Y) ℓ) (2 + 1)) :=
       have := hPt₂ (2 + 1) (by omega)
       subsingleton_ext_of_isIso_left e₃.hom (2 + 1)
-    refine ⟨Ext.isDualityPerfect_of_iso e₁ (Ext.isDualityPerfect_X₁ hS' h₂ h₃ hv₃
+    refine ⟨CategoryTheory.Abelian.Ext.isDualityPerfect_of_iso e₁ (CategoryTheory.Abelian.Ext.isDualityPerfect_X₁ hS' h₂ h₃ hv₃
       (fun M j H φ => exists_extend_zmod H φ)), fun q hq => ?_⟩
-    have hX₂ : Subsingleton (Ext S'.X₂ (unitSheaf (X := Y) ℓ) q) :=
+    have hX₂ : Subsingleton (Abelian.Ext S'.X₂ (unitSheaf (X := Y) ℓ) q) :=
       have := ih₂ q hq
       subsingleton_ext_of_isIso_left e₂.hom q
-    have hX₃ : Subsingleton (Ext S'.X₃ (unitSheaf (X := Y) ℓ) (q + 1)) :=
+    have hX₃ : Subsingleton (Abelian.Ext S'.X₃ (unitSheaf (X := Y) ℓ) (q + 1)) :=
       have := hPt₂ (q + 1) (by omega)
       subsingleton_ext_of_isIso_left e₃.hom (q + 1)
-    have := Ext.subsingleton_ext_left_X₁_of_shortExact hS' (unitSheaf (X := Y) ℓ) q hX₂ hX₃
+    have := CategoryTheory.Abelian.Ext.subsingleton_ext_left_X₁_of_shortExact hS' (unitSheaf (X := Y) ℓ) q hX₂ hX₃
     exact subsingleton_ext_of_isIso_left e₁.inv q
 
 include f in
 /-- **`H²(Y, Λ)` has an injective trace**: it has `ℓ` elements, so it is isomorphic to `ℤ/ℓ`. -/
 theorem exists_injective_trace_of_curve (hℓ : IsUnit (ℓ : k)) :
-    ∃ t : Ext (unitSheaf (X := Y) ℓ) (unitSheaf ℓ) 2 →+ ZMod ℓ, Function.Injective t := by
+    ∃ t : Abelian.Ext (unitSheaf (X := Y) ℓ) (unitSheaf ℓ) 2 →+ ZMod ℓ, Function.Injective t := by
   have hp : ℓ.Prime := Fact.out
   have h2 := natCard_ext_two_unitSheaf f hℓ
-  have : Finite (Ext (unitSheaf (X := Y) ℓ) (unitSheaf (X := Y) ℓ) 2) :=
+  have : Finite (Abelian.Ext (unitSheaf (X := Y) ℓ) (unitSheaf (X := Y) ℓ) 2) :=
     Nat.finite_of_card_ne_zero (by rw [h2]; exact hp.ne_zero)
-  have : Module.Finite (ZMod ℓ) (Ext (unitSheaf (X := Y) ℓ) (unitSheaf (X := Y) ℓ) 2) :=
+  have : Module.Finite (ZMod ℓ) (Abelian.Ext (unitSheaf (X := Y) ℓ) (unitSheaf (X := Y) ℓ) 2) :=
     Module.Finite.of_finite
-  have hr : Module.finrank (ZMod ℓ) (Ext (unitSheaf (X := Y) ℓ) (unitSheaf (X := Y) ℓ) 2) =
+  have hr : Module.finrank (ZMod ℓ) (Abelian.Ext (unitSheaf (X := Y) ℓ) (unitSheaf (X := Y) ℓ) 2) =
       Module.finrank (ZMod ℓ) (ZMod ℓ) := by
     have h := Module.natCard_eq_pow_finrank (K := ZMod ℓ)
-      (V := Ext (unitSheaf (X := Y) ℓ) (unitSheaf (X := Y) ℓ) 2)
+      (V := Abelian.Ext (unitSheaf (X := Y) ℓ) (unitSheaf (X := Y) ℓ) 2)
     rw [h2, Nat.card_zmod] at h
     rw [Module.finrank_self]
     exact (Nat.pow_eq_self_iff hp.one_lt).1 h.symm
@@ -318,13 +318,13 @@ include f in
 `j : U → Y` from a nonempty `U` whose image has finite complement of closed points. -/
 theorem isDualityPerfect_extensionByZeroOfRestriction_unitSheaf_of_isOpenImmersion
     (hℓ : IsUnit (ℓ : k)) (hpurity : LocalPurity ℓ k)
-    (t : Ext (unitSheaf (X := Y) ℓ) (unitSheaf ℓ) 2 →+ ZMod ℓ) (ht : Function.Injective t)
+    (t : Abelian.Ext (unitSheaf (X := Y) ℓ) (unitSheaf ℓ) 2 →+ ZMod ℓ) (ht : Function.Injective t)
     (S : Finset Y) (hS : ∀ y ∈ S, IsClosed ({y} : Set Y))
     {U : Scheme.{u}} (V : U ⟶ Y) [IsOpenImmersion V] (hV : Set.range V.base = (↑S : Set Y)ᶜ)
     [Nonempty U] :
-    Ext.IsDualityPerfect (unitSheaf (X := Y) ℓ) (unitSheaf ℓ) 2 t
+    CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := Y) ℓ) (unitSheaf ℓ) 2 t
         ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) V).obj (unitSheaf (X := Y) ℓ)) ∧
-      ∀ q, 2 < q → Subsingleton (Ext ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ)
+      ∀ q, 2 < q → Subsingleton (Abelian.Ext ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ)
         V).obj (unitSheaf (X := Y) ℓ)) (unitSheaf (X := Y) ℓ) q) := by
   obtain ⟨e⟩ := nonempty_extensionByZeroOfRestriction_iso_opensRange (ℓ := ℓ) V
     (unitSheaf (X := Y) ℓ)
@@ -332,7 +332,7 @@ theorem isDualityPerfect_extensionByZeroOfRestriction_unitSheaf_of_isOpenImmersi
   have : Nonempty V.opensRange := ⟨⟨V.base x, x, rfl⟩⟩
   obtain ⟨h₁, h₂⟩ := isDualityPerfect_extensionByZeroOfRestriction_unitSheaf_of_curve f hℓ hpurity
     t ht S hS V.opensRange (by rw [Scheme.Hom.coe_opensRange]; exact hV)
-  exact ⟨Ext.isDualityPerfect_of_iso e.symm h₁, fun q hq =>
+  exact ⟨CategoryTheory.Abelian.Ext.isDualityPerfect_of_iso e.symm h₁, fun q hq =>
     have := h₂ q hq
     subsingleton_ext_of_isIso_left e.hom q⟩
 
@@ -345,7 +345,7 @@ theorem bijective_comp_counit_ext_two_of_curve (hℓ : IsUnit (ℓ : k)) (hpurit
     (S : Finset Y) (hS : ∀ y ∈ S, IsClosed ({y} : Set Y))
     {U : Scheme.{u}} (V : U ⟶ Y) [IsOpenImmersion V] (hV : Set.range V.base = (↑S : Set Y)ᶜ)
     [Nonempty U] :
-    Function.Bijective (fun x : Ext (unitSheaf (X := Y) ℓ)
+    Function.Bijective (fun x : Abelian.Ext (unitSheaf (X := Y) ℓ)
         ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) V).obj (unitSheaf (X := Y) ℓ))
           2 =>
       x.comp (Ext.mk₀ ((etaleModuleExtensionByZeroAdj.{u, 0} (ZMod ℓ) V).counit.app
@@ -359,24 +359,24 @@ theorem bijective_comp_counit_ext_two_of_curve (hℓ : IsUnit (ℓ : k)) (hpurit
   let A := (etaleModuleRestriction.{u, 0} (ZMod ℓ) V).obj ΛY
   let adj := etaleModuleExtensionByZeroAdj.{u, 0} (ZMod ℓ) V
   let c := adj.counit.app ΛY
-  have : IsIntegral Y := IsCurve.toIsVariety.toIsIntegral (k := k) (f := f)
-  have : IsIntegral U := isIntegral_of_isOpenImmersion V
+  have : AlgebraicGeometry.IsIntegral Y := AlgebraicGeometry.IsCurve.toIsVariety.toIsIntegral (k := k) (f := f)
+  have : AlgebraicGeometry.IsIntegral U := isIntegral_of_isOpenImmersion V
   have : ConnectedSpace U := inferInstance
   let eA := unitSheafIsoRestrictionOfIsOpenImmersion (ℓ := ℓ) V
   -- `Ext⁰(F, Λ_Y) ≅ End(A)` has `ℓ` elements
-  have hA0 : Nat.card (Ext A A 0) = ℓ := by
+  have hA0 : Nat.card (Abelian.Ext A A 0) = ℓ := by
     rw [Nat.card_congr (Ext.homEquiv₀ (X := A) (Y := A)),
       ← Nat.card_congr (Iso.homCongr eA eA)]
     exact natCard_end_unitSheaf (X := U) ℓ
-  have hF0 : Nat.card (Ext F ΛY 0) = ℓ :=
+  have hF0 : Nat.card (Abelian.Ext F ΛY 0) = ℓ :=
     (Nat.card_eq_of_bijective _ (Stacks.ExtAdjunction.extMap_bijective adj A ΛY 0)).symm.trans hA0
-  have hY2 : Nat.card (Ext ΛY ΛY 2) = ℓ := natCard_ext_two_unitSheaf f hℓ
-  have : Finite (Ext F ΛY 0) := Nat.finite_of_card_ne_zero (by rw [hF0]; exact hp.ne_zero)
-  have hc2 : Nat.card (Ext ΛY F 2) = ℓ := by
+  have hY2 : Nat.card (Abelian.Ext ΛY ΛY 2) = ℓ := natCard_ext_two_unitSheaf f hℓ
+  have : Finite (Abelian.Ext F ΛY 0) := Nat.finite_of_card_ne_zero (by rw [hF0]; exact hp.ne_zero)
+  have hc2 : Nat.card (Abelian.Ext ΛY F 2) = ℓ := by
     rw [Nat.card_eq_of_bijective _ hPD, ExtensionTorsor.natCard_addMonoidHom_zmod, hF0]
-  have : Finite (Ext ΛY ΛY 2) := Nat.finite_of_card_ne_zero (by rw [hY2]; exact hp.ne_zero)
+  have : Finite (Abelian.Ext ΛY ΛY 2) := Nat.finite_of_card_ne_zero (by rw [hY2]; exact hp.ne_zero)
   -- every class in `Ext⁰(F, Λ_Y)` is a multiple of `ε`
-  have hgen : ∀ y : Ext F ΛY 0, ∃ a : ℕ, y = a • Ext.mk₀ c := by
+  have hgen : ∀ y : Abelian.Ext F ΛY 0, ∃ a : ℕ, y = a • Ext.mk₀ c := by
     intro y
     obtain ⟨w, rfl⟩ := (Stacks.ExtAdjunction.extMap_bijective adj A ΛY 0).2 y
     obtain ⟨g, rfl⟩ := (Ext.mk₀_bijective A A).2 w
@@ -399,13 +399,13 @@ theorem bijective_comp_counit_ext_two_of_curve (hℓ : IsUnit (ℓ : k)) (hpurit
     obtain ⟨a, rfl⟩ := (hinj.bijective_of_nat_card_le (by rw [hcard, Nat.card_zmod])).2 g
     refine ⟨a.val, ?_⟩
     change Stacks.ExtAdjunction.extMap adj A ΛY 0 (Ext.mk₀ (a • 𝟙 A)) = _
-    have hval : a • (Ext.mk₀ (𝟙 A) : Ext A A 0) = a.val • Ext.mk₀ (𝟙 A) := by
+    have hval : a • (Ext.mk₀ (𝟙 A) : Abelian.Ext A A 0) = a.val • Ext.mk₀ (𝟙 A) := by
       rw [← Nat.cast_smul_eq_nsmul (ZMod ℓ), ZMod.natCast_zmod_val]
     rw [Ext.mk₀_smul, hval, map_nsmul, Stacks.ExtAdjunction.extMap_apply, Ext.mapExactFunctor_mk₀,
       (etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) V).map_id, Ext.mk₀_id_comp]
-  have : Finite (Ext ΛY ((𝟭 _).obj ΛY) 2) := ‹Finite (Ext ΛY ΛY 2)›
+  have : Finite (Abelian.Ext ΛY ((𝟭 _).obj ΛY) 2) := ‹Finite (Abelian.Ext ΛY ΛY 2)›
   refine (Function.Injective.bijective_of_nat_card_le ?_
-    (by rw [hc2, show Nat.card (Ext ΛY ((𝟭 _).obj ΛY) 2) = ℓ from hY2]))
+    (by rw [hc2, show Nat.card (Abelian.Ext ΛY ((𝟭 _).obj ΛY) 2) = ℓ from hY2]))
   change Function.Injective ((Ext.mk₀ c).postcomp ΛY (add_zero 2))
   rw [injective_iff_map_eq_zero]
   intro x hx
@@ -414,7 +414,7 @@ theorem bijective_comp_counit_ext_two_of_curve (hℓ : IsUnit (ℓ : k)) (hpurit
   rw [map_zero]
   ext y
   obtain ⟨a, rfl⟩ := hgen y
-  rw [Ext.dualityPairing_apply, AddMonoidHom.zero_apply]
+  rw [CategoryTheory.Abelian.Ext.dualityPairing_apply, AddMonoidHom.zero_apply]
   have hsm : x.comp (a • Ext.mk₀ c) (add_zero 2) = a • x.comp (Ext.mk₀ c) (add_zero 2) := by
     have := map_nsmul (Ext.bilinearComp ΛY F ΛY 2 0 2 (add_zero 2) x) a (Ext.mk₀ c)
     simpa using this

@@ -106,7 +106,7 @@ abbrev localizationTopology (F : Sheaf J (Type v)) :=
 /-- The localization projection is continuous. -/
 theorem localizationProjection_isContinuous (F : Sheaf J (Type v)) :
     (localizationProjection J F).IsContinuous (localizationTopology J F) J :=
-  (F.property.exists_sheafEquivalence_costructuredArrow_yoneda).2.2.choose
+  ((CategoryTheory.Presheaf.IsSheaf.exists_sheafEquivalence_costructuredArrow_yoneda F.property)).2.2.choose
 
 private abbrev localizationSiteObject (F : Sheaf J (Type v)) (U : C)
     (s : F.obj.obj (op U)) : LocalizationSite J F :=

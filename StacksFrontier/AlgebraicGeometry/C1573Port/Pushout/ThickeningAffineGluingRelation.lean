@@ -167,11 +167,11 @@ theorem C1573.isIso_of_etale_of_isThickening_comp {Z W U : Scheme.{u}} (m : W �
     (j : Z ⟶ W) (hjm : IsThickening (j ≫ m)) (hj : IsThickening j) : IsIso m := by
   have : Surjective j := ⟨hj.2⟩
   have : IsClosedImmersion (j ≫ m) := hjm.1
-  have : UniversallyInjective m := by
+  have : AlgebraicGeometry.UniversallyInjective m := by
     constructor
     intro W' U' s t m' h
     have hsurj : Surjective (pullback.snd j s) := inferInstance
-    have hinj := (inferInstance : UniversallyInjective (j ≫ m)).universally_injective
+    have hinj := (inferInstance : AlgebraicGeometry.UniversallyInjective (j ≫ m)).universally_injective
       _ _ _ ((IsPullback.of_hasPullback j s).flip.paste_horiz h)
     intro x y hxy
     obtain ⟨a, rfl⟩ := hsurj.surj x
@@ -250,13 +250,13 @@ theorem C1573.eq_of_comp_eq_of_surjective {W W₀ R P : Scheme.{u}} (s : R ⟶ P
 ([Stacks Project, Tag 07RT]). -/
 theorem C1573.size_le_of_isPushout {X X' Y P : Scheme.{u}} {i : X ⟶ X'} {f : X ⟶ Y}
     {a : X' ⟶ P} {b : Y ⟶ P} (hi : IsThickening i) [IsAffineHom f] (hP : IsPushout i f a b) :
-    P.size ≤ max X'.size Y.size := by
+    (AlgebraicGeometry.Scheme.size P) ≤ max (AlgebraicGeometry.Scheme.size X') (AlgebraicGeometry.Scheme.size Y) := by
   classical
   have hb : IsThickening b := isThickening_of_isPushout_of_isThickening hP hi
   have : IsAffineHom a := isAffineHom_of_isPushout_of_isThickening hP hi
   have : IsClosedImmersion b := hb.1
-  have h0 : ℵ₀ ≤ max X'.size Y.size := (Scheme.aleph0_le_size Y).trans (le_max_right _ _)
-  refine Scheme.size_le_of_bounds h0 ?_ ?_
+  have h0 : ℵ₀ ≤ max (AlgebraicGeometry.Scheme.size X') (AlgebraicGeometry.Scheme.size Y) := (AlgebraicGeometry.Scheme.aleph0_le_size Y).trans (le_max_right _ _)
+  refine AlgebraicGeometry.Scheme.size_le_of_bounds h0 ?_ ?_
   · let φ : P.affineOpens → Y.affineOpens := fun U ↦ ⟨b ⁻¹ᵁ U.val, U.property.preimage b⟩
     have hφ : Function.Injective φ := by
       intro U V h
@@ -267,7 +267,7 @@ theorem C1573.size_le_of_isPushout {X X' Y P : Scheme.{u}} {i : X ⟶ X'} {f : X
       change y ∈ (b ⁻¹ᵁ U.val : Set Y) ↔ y ∈ (b ⁻¹ᵁ V.val : Set Y)
       rw [hpre]
     exact (Cardinal.mk_le_of_injective hφ).trans
-      ((Scheme.mk_affineOpens_le_size Y).trans (le_max_right _ _))
+      ((AlgebraicGeometry.Scheme.mk_affineOpens_le_size Y).trans (le_max_right _ _))
   · intro U
     let hPB := (AlgebraicGeometry.ThickeningAffinePushoutSituation.sections_isPullback_of_isPushout
       hi hP U.val).map (forget CommRingCat)
@@ -275,21 +275,21 @@ theorem C1573.size_le_of_isPushout {X X' Y P : Scheme.{u}} {i : X ⟶ X'} {f : X
       (b.app U.val x, a.app U.val x)
     have hg : Function.Injective g := fun x y hxy ↦
       PullbackCone.IsLimit.type_ext hPB.isLimit (congrArg Prod.fst hxy) (congrArg Prod.snd hxy)
-    have hY : #Γ(Y, b ⁻¹ᵁ U.val) ≤ max X'.size Y.size :=
-      (Scheme.mk_sections_le_size Y ⟨b ⁻¹ᵁ U.val, U.property.preimage b⟩).trans (le_max_right _ _)
-    have hX : #Γ(X', a ⁻¹ᵁ U.val) ≤ max X'.size Y.size :=
-      (Scheme.mk_sections_le_size X' ⟨a ⁻¹ᵁ U.val, U.property.preimage a⟩).trans (le_max_left _ _)
+    have hY : #Γ(Y, b ⁻¹ᵁ U.val) ≤ max (AlgebraicGeometry.Scheme.size X') (AlgebraicGeometry.Scheme.size Y) :=
+      (AlgebraicGeometry.Scheme.mk_sections_le_size Y ⟨b ⁻¹ᵁ U.val, U.property.preimage b⟩).trans (le_max_right _ _)
+    have hX : #Γ(X', a ⁻¹ᵁ U.val) ≤ max (AlgebraicGeometry.Scheme.size X') (AlgebraicGeometry.Scheme.size Y) :=
+      (AlgebraicGeometry.Scheme.mk_sections_le_size X' ⟨a ⁻¹ᵁ U.val, U.property.preimage a⟩).trans (le_max_left _ _)
     calc #(Γ(P, U.val)) ≤ #(Γ(Y, b ⁻¹ᵁ U.val) × Γ(X', a ⁻¹ᵁ U.val)) :=
           Cardinal.mk_le_of_injective hg
       _ = #Γ(Y, b ⁻¹ᵁ U.val) * #Γ(X', a ⁻¹ᵁ U.val) := by simp [Cardinal.mk_prod]
       _ ≤ max (max #Γ(Y, b ⁻¹ᵁ U.val) #Γ(X', a ⁻¹ᵁ U.val)) ℵ₀ := Cardinal.mul_le_max _ _
-      _ ≤ max X'.size Y.size := max_le (max_le hY hX) h0
+      _ ≤ max (AlgebraicGeometry.Scheme.size X') (AlgebraicGeometry.Scheme.size Y) := max_le (max_le hY hX) h0
 
 /-! ### Gluing an equivalence relation across the pushout -/
 
 /-- Transitivity of an internal equivalence relation `p₁, p₂ : R ⇉ U`, read on points: two points
 `x, y` of `R` with `p₂ x = p₁ y` compose to a point of `R` from `p₁ x` to `p₂ y`. -/
-theorem _root_.CategoryTheory.EquivalenceRelation.C1573.exists_trans {C : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.EquivalenceRelation.C1573.exists_trans {C : Type*} [Category C]
     {R U : C} {p₁ p₂ : R ⟶ U} (e : EquivalenceRelation p₁ p₂) {Z : C} (x y : Z ⟶ R)
     (h : x ≫ p₂ = y ≫ p₁) : ∃ z : Z ⟶ R, z ≫ p₁ = x ≫ p₁ ∧ z ≫ p₂ = y ≫ p₂ := by
   let m := PullbackCone.IsLimit.lift e.isLimit x y h
@@ -424,7 +424,7 @@ theorem C1573.isEquivalenceRelation_of_isPushout (hk : IsThickening k) [IsAffine
     · rw [reassoc_of% hσ₁, has, reassoc_of% ER.symmetry₂, hat]
     · rw [reassoc_of% hσ₂, hbs, reassoc_of% ET.symmetry₂, hbt]
   -- transitivity
-  let μ : pullback s t ⟶ P := pullback.fst s t ≫ s
+  let μ : Limits.pullback s t ⟶ P := pullback.fst s t ≫ s
   have : Etale (pullback.fst s t) :=
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback s t).flip inferInstance
   have : Etale μ := inferInstance
@@ -438,7 +438,7 @@ theorem C1573.isEquivalenceRelation_of_isPushout (hk : IsThickening k) [IsAffine
   have hfE : (iE ≫ ι₁) ≫ μ = (p₀ ≫ g) ≫ b := by
     rw [Category.assoc, pullback.condition, ← Category.assoc, pullback.condition,
       Category.assoc, hP.w, Category.assoc]
-  let fE : pullback σ₁ k ⟶ pullback μ b := pullback.lift (iE ≫ ι₁) (p₀ ≫ g) hfE
+  let fE : Limits.pullback σ₁ k ⟶ Limits.pullback μ b := pullback.lift (iE ≫ ι₁) (p₀ ≫ g) hfE
   have hfE₁ : fE ≫ ι₂ = iE ≫ ι₁ := pullback.lift_fst _ _ _
   have hfE₂ : fE ≫ σ₂ = p₀ ≫ g := pullback.lift_snd _ _ _
   have hc₂ : IsPullback fE p₀ σ₂ g := by
@@ -457,7 +457,7 @@ theorem C1573.isEquivalenceRelation_of_isPushout (hk : IsThickening k) [IsAffine
   obtain ⟨z₂, hl₂t, hl₂s⟩ := exists_comp_of_isPullback ET CRbs CRbt (ι₂ ≫ pullback.fst s t)
     (ι₂ ≫ pullback.snd s t) σ₂ (by rw [Category.assoc, pullback.condition])
     (by rw [Category.assoc, ← pullback.condition, pullback.condition])
-  let τ : pullback s t ⟶ Rel := hW.desc (z₁ ≫ aR) (z₂ ≫ bR) (by
+  let τ : Limits.pullback s t ⟶ Rel := hW.desc (z₁ ≫ aR) (z₂ ≫ bR) (by
     apply hjm
     · simp only [Category.assoc, hl₁t, hl₂t]
       rw [reassoc_of% hfE₁]

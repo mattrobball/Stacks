@@ -52,7 +52,7 @@ No shift of the canonical Frobenius is needed.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius CategoryTheory.FilteredDerived
+open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius _root_.Stacks.CategoryTheory.FilteredDerived
 
 universe u
 
@@ -61,7 +61,7 @@ namespace Stacks.EtaleCohomology
 attribute [local instance] HasDerivedCategory.standard
 
 variable (Λ : Type) [Ring Λ] {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}}
-  {f : X ⟶ Spec (.of k)} (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
+  {f : X ⟶ Spec (.of k)} (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
   [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
 
 section TwoOutOfThree
@@ -79,7 +79,7 @@ theorem isPerfect_compactSupportFrobeniusCohomology_X₁
       (compactSupportFrobeniusCohomology.{u, 0} Λ f j kbar ⟨S.X₃, h₃⟩))) :
     StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
       (compactSupportFrobeniusCohomology.{u, 0} Λ f j kbar ⟨S.X₁, h₁⟩)) := by
-  obtain ⟨Rs⟩ := Functor.TwistResolution.nonempty
+  obtain ⟨Rs⟩ := CategoryTheory.Functor.TwistResolution.nonempty
     (etaleModuleDirectImage.{u, 0} Λ
       (geometricFrobeniusBaseChange (Over.mk j.toBase) kbar p q hcard))
     (compactSupportShortComplex_shortExact.{u, 0} Λ f j kbar hS)
@@ -93,7 +93,7 @@ theorem isPerfect_compactSupportFrobeniusCohomology_X₁
         ⟨S.X₃, h₃⟩)).property)
     (compactSupportShortComplexTwist.{u, 0} Λ f j kbar p q hcard S)
   exact (StacksDraft.Perfect.isPerfect_of_distinguished _
-    (Functor.twistTriangle_distinguished
+    (CategoryTheory.Functor.twistTriangle_distinguished
       (etaleModuleDirectImage.{u, 0} Λ
         (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar)))
       (etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar))) _ _ _ Rs)).2.2 hp₂ hp₃
@@ -107,7 +107,7 @@ theorem isPerfect_compactSupportFrobeniusCohomology_X₃
       (compactSupportFrobeniusCohomology.{u, 0} Λ f j kbar ⟨S.X₂, h₂⟩))) :
     StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
       (compactSupportFrobeniusCohomology.{u, 0} Λ f j kbar ⟨S.X₃, h₃⟩)) := by
-  obtain ⟨Rs⟩ := Functor.TwistResolution.nonempty
+  obtain ⟨Rs⟩ := CategoryTheory.Functor.TwistResolution.nonempty
     (etaleModuleDirectImage.{u, 0} Λ
       (geometricFrobeniusBaseChange (Over.mk j.toBase) kbar p q hcard))
     (compactSupportShortComplex_shortExact.{u, 0} Λ f j kbar hS)
@@ -121,7 +121,7 @@ theorem isPerfect_compactSupportFrobeniusCohomology_X₃
         ⟨S.X₃, h₃⟩)).property)
     (compactSupportShortComplexTwist.{u, 0} Λ f j kbar p q hcard S)
   exact (StacksDraft.Perfect.isPerfect_of_distinguished _
-    (Functor.twistTriangle_distinguished
+    (CategoryTheory.Functor.twistTriangle_distinguished
       (etaleModuleDirectImage.{u, 0} Λ
         (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar)))
       (etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar))) _ _ _ Rs)).1 hp₁ hp₂
@@ -153,12 +153,12 @@ theorem isZero_compactSupportFrobeniusCohomology_of_homotopy
   let F₁ := etaleModuleDirectImage.{u, 0} Λ
     (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar))
   let F₂ := etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar))
-  let : F₁.rightDerivedFunctorPlus.CommShift ℤ := Functor.commShiftRightDerivedFunctorPlus F₁
+  let : F₁.rightDerivedFunctorPlus.CommShift ℤ := DerivedIndexing.commShiftRightDerivedFunctorPlus F₁
   have : F₁.rightDerivedFunctorPlus.IsTriangulated :=
-    Functor.isTriangulated_rightDerivedFunctorPlus F₁
-  let : F₂.rightDerivedFunctorPlus.CommShift ℤ := Functor.commShiftRightDerivedFunctorPlus F₂
+    DerivedIndexing.isTriangulated_rightDerivedFunctorPlus F₁
+  let : F₂.rightDerivedFunctorPlus.CommShift ℤ := DerivedIndexing.commShiftRightDerivedFunctorPlus F₂
   have : F₂.rightDerivedFunctorPlus.IsTriangulated :=
-    Functor.isTriangulated_rightDerivedFunctorPlus F₂
+    DerivedIndexing.isTriangulated_rightDerivedFunctorPlus F₂
   exact DerivedCategory.Plus.ι.map_isZero
     ((etaleModuleDerivedGlobalSections.{u, 0} Λ (Spec (.of kbar))).map_isZero
       ((etaleModuleDerivedDirectImage.{u, 0} Λ
@@ -305,7 +305,7 @@ end Single
 
 section Bounded
 
-open ComplexShape
+open _root_.ComplexShape _root_.Stacks.CategoryTheory.ComplexShape
 
 variable [Finite Λ]
 
@@ -315,7 +315,7 @@ lemma isZero_stupidTruncLE_X (K : CochainComplex (EtaleModules.{u, 0} Λ X) ℤ)
     [K.IsStrictlyGE a] (i : ℤ) (hi : i ≠ a) :
     IsZero ((K.stupidTrunc (embeddingUpIntLE a)).X i) := by
   rcases lt_or_gt_of_ne hi with h | h
-  · exact Functor.isZero_stupidTrunc_X_of_isZero K _ i (K.isZero_of_isStrictlyGE a i h)
+  · exact CategoryTheory.Functor.isZero_stupidTrunc_X_of_isZero K _ i (K.isZero_of_isStrictlyGE a i h)
   · exact K.isZero_stupidTrunc_X (embeddingUpIntLE a) i
       ((notMem_range_embeddingUpIntLE_iff a i).2 h)
 
@@ -383,20 +383,20 @@ lemma canonicalCompactSupportLefschetzNumber_eq_sum_single_aux (N : ℕ) :
         hba h
     have hab' : a ≤ b := not_lt.mp hba
     -- the stupid truncation sequence `0 → σ^{≥ a+1} K → K → σ^{≤ a} K → 0`
-    let S := Functor.stupidTruncShortComplex K.obj a
+    let S := CategoryTheory.Functor.stupidTruncShortComplex K.obj a
     have hS : S.ShortExact := HomologicalComplex.shortExact_of_degreewise_shortExact _ fun i =>
-      (Functor.stupidTruncSplitting K.obj a i).shortExact
+      (CategoryTheory.Functor.stupidTruncSplitting K.obj a i).shortExact
     let G := K.obj.stupidTrunc (embeddingUpIntGE (a + 1))
     have hGge : CochainComplex.IsStrictlyGE G (a + 1) :=
       inferInstanceAs (CochainComplex.IsStrictlyGE (K.obj.stupidTrunc (embeddingUpIntGE (a + 1)))
         (a + 1))
     have hGle : CochainComplex.IsStrictlyLE G b := by
       rw [CochainComplex.isStrictlyLE_iff]
-      exact fun i hi => Functor.isZero_stupidTrunc_X_of_isZero K.obj _ i
+      exact fun i hi => CategoryTheory.Functor.isZero_stupidTrunc_X_of_isZero K.obj _ i
         (CochainComplex.isZero_of_isStrictlyLE K.obj b i hi)
     have h₁ : CochainComplex.plus _ S.X₁ := ⟨a + 1, hGge⟩
     have h₂ : CochainComplex.plus _ S.X₂ := K.property
-    have h₃ : CochainComplex.plus _ S.X₃ := Functor.plus_stupidTruncLE K.obj K.property a
+    have h₃ : CochainComplex.plus _ S.X₃ := CategoryTheory.Functor.plus_stupidTruncLE K.obj K.property a
     -- the terms of `σ^{≥ a+1} K`
     have eG : ∀ n, a + 1 ≤ n → (G.X n ≅ K.obj.X n) := fun n hn =>
       K.obj.stupidTruncXIso (embeddingUpIntGE (a + 1)) (i := (n - (a + 1)).toNat)

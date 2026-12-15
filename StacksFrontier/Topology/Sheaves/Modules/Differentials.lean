@@ -66,11 +66,13 @@ sheaf type on its own.
 
 @[expose] public section
 
-open CategoryTheory PresheafOfModules TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory PresheafOfModules TopologicalSpace
 
 universe u v w u_1
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 1100] CategoryTheory.CategoryStruct.toQuiver
 
@@ -250,3 +252,4 @@ theorem moduleOfDifferentialsIsoSectionwise_compatible {X : TopCat.{u}}
     (universalDerivation_isUniversal φ _ (sectionwiseDerivation φ))).1
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks

@@ -60,13 +60,15 @@ condition itself, are not addressed here.
 * [Stacks Project, Tag 089J](https://stacks.math.columbia.edu/tag/089J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A morphism whose composite with an open immersion has dense image has dense image.** A
 nonempty open of the intermediate scheme has open nonempty image in the ambient one, which
@@ -75,8 +77,8 @@ meets the image of the first morphism.
 
 This is how Stacks 089J passes from scheme-theoretic density of `V` in the scheme-theoretic
 image `Z` to density of `V` in the open `X' ⊆ Z` out of which the cover is cut. -/
-theorem denseRange_of_denseRange_comp_isOpenImmersion {A T Z : Scheme.{u}} (a : A ⟶ T)
-    (b : T ⟶ Z) (hb : IsOpenImmersion b) (h : DenseRange ⇑(a ≫ b)) : DenseRange ⇑a := by
+theorem denseRange_of_denseRange_comp_isOpenImmersion {A T Z : AlgebraicGeometry.Scheme.{u}} (a : A ⟶ T)
+    (b : T ⟶ Z) (hb : AlgebraicGeometry.IsOpenImmersion b) (h : DenseRange ⇑(a ≫ b)) : DenseRange ⇑a := by
   have hb' := hb
   refine dense_iff_inter_open.2 fun O hO hOne ↦ ?_
   have hOimg : IsOpen (⇑b.base '' O) := hb'.base_open.isOpenMap O hO
@@ -95,7 +97,7 @@ namespace Space
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Density of the image is transported along a commuting square whose sides are
 homeomorphisms. -/
@@ -129,7 +131,7 @@ theorem denseRange_pointsMap_yoneda_map_of_isDominant {U V : BigFppfOver B S hS}
     (h : _root_.AlgebraicGeometry.IsDominant ((BigFppfOver.toScheme B S hS).map f)) :
     DenseRange (pointsMap B S hS (yoneda.obj U) (yoneda.map f)) :=
   (denseRange_pointsMap_yoneda_map_iff B S hS f).2
-    ((isDominant_iff ((BigFppfOver.toScheme B S hS).map f)).1 h)
+    ((AlgebraicGeometry.isDominant_iff ((BigFppfOver.toScheme B S hS).map f)).1 h)
 
 /-- **The hypothesis `hdense` of
 `AlgebraicGeometry.Space.isProper_of_refinedValuativeCriterion`, for the dense open of Stacks
@@ -149,10 +151,11 @@ theorem denseRange_pointsMap_yoneda_map_of_comp_isOpenImmersion
   refine denseRange_of_denseRange_comp_isOpenImmersion
     ((BigFppfOver.toScheme B S hS).map a) ((BigFppfOver.toScheme B S hS).map b) hb ?_
   rw [← Functor.map_comp]
-  exact (isDominant_iff ((BigFppfOver.toScheme B S hS).map (a ≫ b))).1 h
+  exact (AlgebraicGeometry.isDominant_iff ((BigFppfOver.toScheme B S hS).map (a ≫ b))).1 h
 
 end Space
 
 end AlgebraicGeometry
 
 end
+end Stacks

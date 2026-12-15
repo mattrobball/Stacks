@@ -40,6 +40,7 @@ identities. The morphism is built with `CategoryTheory.Limits.pullback.lift` rat
 * [Stacks Project, Tag 0GDX](https://stacks.math.columbia.edu/tag/0GDX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -47,8 +48,9 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {B U A V : Scheme.{u}} (pA : A ⟶ B) (pU : U ⟶ B) (a : U ⟶ A) (ha : a ≫ pA = pU)
+variable {B U A V : AlgebraicGeometry.Scheme.{u}} (pA : A ⟶ B) (pU : U ⟶ B) (a : U ⟶ A) (ha : a ≫ pA = pU)
   (i : V ⟶ B)
 
 /-- The canonical morphism `U ×_B V ⟶ A ×_B V` induced by a morphism `a : U ⟶ A` over `B`, where
@@ -82,19 +84,19 @@ public theorem pullbackMapOver_eq :
       pullbackRightPullbackFstIso_inv_snd_snd]
 
 /-- **The base change of an étale morphism of schemes over `B` along `i : V ⟶ B` is étale.** -/
-public theorem etale_pullbackMapOver [Etale a] : Etale (pullbackMapOver pA pU a ha i) := by
+public theorem etale_pullbackMapOver [AlgebraicGeometry.Etale a] : AlgebraicGeometry.Etale (pullbackMapOver pA pU a ha i) := by
   subst ha
   rw [pullbackMapOver_eq]
-  have : Etale (pullback.snd a (pullback.fst pA i)) := inferInstance
+  have : AlgebraicGeometry.Etale (pullback.snd a (pullback.fst pA i)) := inferInstance
   infer_instance
 
 /-- **The base change of an open immersion of schemes over `B` along `i : V ⟶ B` is an open
 immersion.** -/
-public theorem isOpenImmersion_pullbackMapOver [IsOpenImmersion a] :
-    IsOpenImmersion (pullbackMapOver pA pU a ha i) := by
+public theorem isOpenImmersion_pullbackMapOver [AlgebraicGeometry.IsOpenImmersion a] :
+    AlgebraicGeometry.IsOpenImmersion (pullbackMapOver pA pU a ha i) := by
   subst ha
   rw [pullbackMapOver_eq]
-  have : IsOpenImmersion (pullback.snd a (pullback.fst pA i)) := inferInstance
+  have : AlgebraicGeometry.IsOpenImmersion (pullback.snd a (pullback.fst pA i)) := inferInstance
   infer_instance
 
 /-- **The base change of a morphism trivial on residue fields stays trivial on residue fields**, at
@@ -110,7 +112,7 @@ public theorem isIso_residueFieldMap_pullbackMapOver (u : U)
       ee ≫ (pullbackSymmetry a h).hom ≫ pullback.fst h a := by
     rw [hee, pullbackMapOver_eq, pullbackSymmetry_hom_comp_fst]
   have hpt : pullback.snd h a ((pullbackSymmetry a h).hom (ee w)) = u := by
-    rw [← Scheme.Hom.comp_apply, pullbackSymmetry_hom_comp_snd, ← Scheme.Hom.comp_apply, hee,
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, pullbackSymmetry_hom_comp_snd, ← AlgebraicGeometry.Scheme.Hom.comp_apply, hee,
       pullbackRightPullbackFstIso_inv_fst, hw]
   have hmain : IsIso ((pullback.fst h a).residueFieldMap
       ((pullbackSymmetry a h).hom (ee w))) :=
@@ -118,12 +120,12 @@ public theorem isIso_residueFieldMap_pullbackMapOver (u : U)
   have hsym : IsIso ((pullbackSymmetry a h).hom.residueFieldMap (ee w)) := inferInstance
   have hee' : IsIso (ee.residueFieldMap w) := by
     rw [hee]; infer_instance
-  rw [hfactor, Scheme.residueFieldMap_comp, Scheme.residueFieldMap_comp]
+  rw [hfactor, AlgebraicGeometry.Scheme.residueFieldMap_comp, AlgebraicGeometry.Scheme.residueFieldMap_comp]
   exact IsIso.comp_isIso' (IsIso.comp_isIso' hmain hsym) hee'
 
 section Comparison
 
-variable {X S C Dj : Scheme.{u}} (f : X ⟶ S) (pj : Dj ⟶ S) (pi : C ⟶ Dj)
+variable {X S C Dj : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (pj : Dj ⟶ S) (pi : C ⟶ Dj)
 
 /-- The comparison morphism `X ×_S C ⟶ X ×_S D` attached to a factorization `C ⟶ D ⟶ S` of the
 second leg. -/
@@ -158,3 +160,4 @@ end Comparison
 end AlgebraicGeometry
 
 end
+end Stacks

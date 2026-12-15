@@ -52,16 +52,18 @@ change of `Δ_π` along a point `(x, x', α)` over a scheme `U` is the relative 
 * [Stacks Project, Tag 0DMB](https://stacks.math.columbia.edu/tag/0DMB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] cohCategory cohIsFibered
 
@@ -129,9 +131,9 @@ theorem exists_relVertHomPresheaf_iso (U : BigFppfOver B S hS)
   let hp := (coherentCFG D).isFiberedInGroupoids
   have : (coherentCFG D).val.p.IsFibered := hp.isFibered
   let x : (coherentSiteProjection D.categoryData).Fiber U :=
-    Functor.sliceValue (coherentCFG D).val.p U (Y₁' y) (h1' hy)
+    CategoryTheory.Functor.sliceValue (coherentCFG D).val.p U (Y₁' y) (h1' hy)
   let x' : (coherentSiteProjection D.categoryData).Fiber U :=
-    Functor.sliceValue (coherentCFG D).val.p U (Y₂' y) (h2' hy)
+    CategoryTheory.Functor.sliceValue (coherentCFG D).val.p U (Y₂' y) (h2' hy)
   let o : BigFppfOver B U.left.obj U.left.property := Over.mk (𝟙 U.left)
   let tA' : x.val.T ⟶ x'.val.T := (y.obj o).iso.hom.down
   have htA' : tA'.left =
@@ -153,13 +155,13 @@ theorem exists_relVertHomPresheaf_iso (U : BigFppfOver B S hS)
       (coherentToBaseCFG D).hom.w
     exact Functor.isoWhiskerRight (asIso (relVertHomInclusion (baseCFG D.Y).isFiberedInGroupoids
         hp hy (coherentToBaseCFG D).hom.w) ≪≫
-        Functor.vertHomPresheafIsoIsomPresheafOfFunctors (coherentCFG D).val.p hp U (Y₁' y)
+        CategoryTheory.Functor.vertHomPresheafIsoIsomPresheafOfFunctors (coherentCFG D).val.p hp U (Y₁' y)
           (Y₂' y) (h1' hy) (h2' hy)) uliftFunctor.{u, u + 1} ≪≫
       Functor.associator _ _ _ ≪≫
       Functor.isoWhiskerLeft (Over.iteratedSliceBackward U).op
         (Functor.isoWhiskerRight (Stack.isomPresheafIsoMorPresheaf
             (coherentSiteProjection D.categoryData) hp x x' ≪≫
-          Functor.morPresheafIsoHomOver (coherentSiteProjection D.categoryData) x x')
+          CategoryTheory.Functor.morPresheafIsoHomOver (coherentSiteProjection D.categoryData) x x')
           uliftFunctor.{u, u + 1} ≪≫
         (pointPresheafIso x x' ιi.hom (𝟙 x.val.T)
           ((eqToHom_trans (show x.val.T.left = U from x.property) x.property.symm).trans
@@ -213,3 +215,4 @@ theorem relativeDiagonal_coherentToBaseCFG :
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

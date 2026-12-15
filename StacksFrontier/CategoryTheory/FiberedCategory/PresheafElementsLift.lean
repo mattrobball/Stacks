@@ -28,9 +28,10 @@ if some `s' ∈ P(U)` restricts to the corresponding element.
 * [Stacks Project, Tag 02XN](https://stacks.math.columbia.edu/tag/02XN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe vC uC
 
@@ -49,7 +50,7 @@ along `f` of the element named by `x'`. -/
 theorem discreteFiberEquiv_pullbackFunctor_obj {V U : C} (f : V ⟶ U)
     (x' : (discreteProjection P).Fiber U) :
     discreteFiberEquiv P V
-        (((discreteProjection P).chosenPullbacks.pullbackFunctor f).obj x') =
+        (((Functor.chosenPullbacks (discreteProjection P)).pullbackFunctor f).obj x') =
       P.map f.op (discreteFiberEquiv P U x') :=
   discreteFiberEquiv_eq_map_of_isHomLift P f x'
     (Functor.pullbackFiber (discreteProjection P) x' f)
@@ -62,7 +63,7 @@ of `P(U)`. -/
 theorem nonempty_iso_pullbackFunctor_obj_iff {V U : C} (f : V ⟶ U)
     (x : (discreteProjection P).Fiber V) :
     (∃ x' : (discreteProjection P).Fiber U,
-        Nonempty (((discreteProjection P).chosenPullbacks.pullbackFunctor f).obj x' ≅ x)) ↔
+        Nonempty (((Functor.chosenPullbacks (discreteProjection P)).pullbackFunctor f).obj x' ≅ x)) ↔
       ∃ s' : P.obj (op U), P.map f.op s' = discreteFiberEquiv P V x := by
   constructor
   · rintro ⟨x', ⟨e⟩⟩
@@ -75,3 +76,4 @@ theorem nonempty_iso_pullbackFunctor_obj_iff {V U : C} (f : V ⟶ U)
 end CategoryTheory.PresheafOfCategories
 
 end
+end Stacks

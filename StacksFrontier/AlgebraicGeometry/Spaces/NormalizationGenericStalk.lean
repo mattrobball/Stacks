@@ -67,17 +67,19 @@ splits the chart map up to the spectrum of a residue field, whose stalk maps are
 * [Stacks Project, Tag 0BB4](https://stacks.math.columbia.edu/tag/0BB4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Reducedness of a normal algebraic space -/
 
@@ -86,9 +88,9 @@ reduced scheme, because a normal scheme is, and it witnesses reducedness. -/
 theorem hasEtaleLocalProperty_isReduced_of_isNormal
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsNormal B S hS F) :
     HasEtaleLocalProperty B S hS F
-      (fun Z : Scheme.{u} => _root_.AlgebraicGeometry.IsReduced Z) := by
+      (fun Z : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsReduced Z) := by
   obtain ⟨U, f, hsurjective, hetale, hnormal⟩ := hF
-  let : _root_.AlgebraicGeometry.IsNormal ((BigFppfOver.toScheme B S hS).obj U) := hnormal
+  let : AlgebraicGeometry.IsNormal ((BigFppfOver.toScheme B S hS).obj U) := hnormal
   exact ⟨U, f, hsurjective, hetale, inferInstance⟩
 
 /-! ### Field-valued points along a morphism -/
@@ -148,15 +150,15 @@ theorem isNormal_yoneda_siteObject {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (p : FieldValuedPoint B S hS F) :
     IsNormal B S hS (yoneda.obj (p.siteObject B S hS F)) := by
   refine (isNormal_iff_of_representable B S hS _ (p.siteObject B S hS F) (Iso.refl _)).2 ?_
-  change _root_.AlgebraicGeometry.IsNormal (Spec (.of p.carrier))
+  change AlgebraicGeometry.IsNormal (AlgebraicGeometry.Spec (.of p.carrier))
   constructor
   · intro x
     obtain rfl : x = IsLocalRing.closedPoint p.carrier := Subsingleton.elim _ _
-    exact (stalkClosedPointIso (.of p.carrier)).commRingCatIsoToRingEquiv.toMulEquiv.isDomain _
+    exact (AlgebraicGeometry.stalkClosedPointIso (.of p.carrier)).commRingCatIsoToRingEquiv.toMulEquiv.isDomain _
   · intro x
     obtain rfl : x = IsLocalRing.closedPoint p.carrier := Subsingleton.elim _ _
     exact IsIntegrallyClosed.of_equiv
-      (stalkClosedPointIso (.of p.carrier)).commRingCatIsoToRingEquiv.symm
+      (AlgebraicGeometry.stalkClosedPointIso (.of p.carrier)).commRingCatIsoToRingEquiv.symm
 
 /-- Composing the pullback of a point of `N` along `a` with `ν` gives the point of `F` it maps
 to. -/
@@ -220,13 +222,13 @@ theorem exists_lift_fieldPoint_of_isOpenImmersion
   let t : r.siteObject B S hS F ⟶ W := yoneda.preimage ℓ
   let T := BigFppfOver.toScheme B S hS
   have hj : _root_.AlgebraicGeometry.IsOpenImmersion (T.map j) := hi.2 _ _ _ hpb
-  have hjSurj : Surjective (T.map j) := by
+  have hjSurj : AlgebraicGeometry.Surjective (T.map j) := by
     let : Field p.carrier := p.field
     let : Field r.carrier := r.field
     refine ⟨fun x => ⟨T.map t (IsLocalRing.closedPoint r.carrier), ?_⟩⟩
-    change (_ : Spec (.of p.carrier)) = x
+    change (_ : AlgebraicGeometry.Spec (.of p.carrier)) = x
     exact Subsingleton.elim _ _
-  have : IsIso (T.map j) := (isIso_iff_isOpenImmersion_and_surjective _).2 ⟨hj, hjSurj⟩
+  have : IsIso (T.map j) := (AlgebraicGeometry.isIso_iff_isOpenImmersion_and_surjective _).2 ⟨hj, hjSurj⟩
   have : IsIso j := isIso_of_reflects_iso j T
   refine ⟨inv (yoneda.map j) ≫ k, ?_⟩
   rw [Category.assoc, hpb.w, IsIso.inv_hom_id_assoc]
@@ -250,12 +252,12 @@ theorem schemePointRepresentative_class_map {U V : BigFppfOver B S hS} (j : U �
 
 /-- If the stalk of `X` at `k q` is a field and the stalk map of `k ≫ f` at `q` is surjective,
 then so is the stalk map of `f` at `k q`. -/
-theorem _root_.AlgebraicGeometry.Scheme.Hom.surjective_stalkMap_of_comp {X Y Z : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.surjective_stalkMap_of_comp {X Y Z : AlgebraicGeometry.Scheme.{u}}
     (k : Z ⟶ X) (f : X ⟶ Y) (q : Z) (hfield : IsField (X.presheaf.stalk (k q)))
     (h : Function.Surjective ((k ≫ f).stalkMap q).hom) :
     Function.Surjective (f.stalkMap (k q)).hom := by
   let : Field (X.presheaf.stalk (k q)) := hfield.toField
-  rw [Scheme.Hom.stalkMap_comp] at h
+  rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp] at h
   intro v
   obtain ⟨w, hw⟩ := h ((k.stalkMap q).hom v)
   exact ⟨w, (k.stalkMap q).hom.injective hw⟩
@@ -274,9 +276,9 @@ theorem isField_genericChart_localRing_of_isNormal
   let T := BigFppfOver.toScheme B S hS
   let t := schemePoint B S hS c.U c.point
   have heta := presheaf_etale_of_isOpenImmersion B S hS c.isOpen
-  have hnormalU : _root_.AlgebraicGeometry.IsNormal (T.obj c.U) :=
+  have hnormalU : AlgebraicGeometry.IsNormal (T.obj c.U) :=
     (isNormal_iff_forall_etale B S hS F hF).mp hnormal c.U c.immersion heta
-  let : _root_.AlgebraicGeometry.IsNormal (T.obj c.U) := hnormalU
+  let : AlgebraicGeometry.IsNormal (T.obj c.U) := hnormalU
   have hchart : ChartPoint B S hS c.U c.immersion t x := ⟨c.point, rfl, c.mapsTo⟩
   have hdim : ringKrullDim (c.localRing B S hS) = 0 :=
     (hasChartLocalRingDimension_iff_allChartsLocalRingDimension B S hS hF x 0).mp
@@ -482,3 +484,4 @@ end NormalizationData
 end AlgebraicGeometry.Space
 
 end
+end Stacks

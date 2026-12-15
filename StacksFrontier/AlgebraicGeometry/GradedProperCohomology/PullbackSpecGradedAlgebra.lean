@@ -85,7 +85,7 @@ instance instGradedMonoidIntExtend : SetLike.GradedMonoid (intExtend 𝒜) where
 
 /-- **`B̃`**, the sheaf of graded `𝒪_{Spec A}`-algebras attached to the graded `A`-algebra `B`:
 its degree-`n` homogeneous piece is the associated sheaf of `𝒜ₙ`. -/
-def specGradedAlg : _root_.SheafOfModules.GradedAlgebra.{u, u} (Spec (.of A)).ringCatSheaf :=
+def specGradedAlg : SheafOfModules.GradedAlgebra.{u, u} (Spec (.of A)).ringCatSheaf :=
   Stacks.SpecGraded.specGradedAlgebra (R := CommRingCat.of A) (S := B) (intExtend 𝒜)
 
 /-- `B̃` vanishes in negative degrees. -/
@@ -146,23 +146,23 @@ theorem pullbackSection_add {Z Y : Scheme.{u}} (g : Z ⟶ Y) (N : Y.Modules) (U 
 theorem castHom_pullbackSection {Z Y : Scheme.{u}} (g : Z ⟶ Y) (N : ℤ → Y.Modules)
     {d d' : ℤ} (h : d = d') (U : Y.Opens) {V : Z.Opens} (hV : V ≤ g ⁻¹ᵁ U)
     (z : (N d).val.obj (op U)) :
-    _root_.SheafOfModules.castHom (fun e => (Scheme.Modules.pullback g).obj (N e)) h (op V)
+    SheafOfModules.castHom (fun e => (Scheme.Modules.pullback g).obj (N e)) h (op V)
         (Scheme.Modules.pullbackSection g (N d) U V hV z) =
       Scheme.Modules.pullbackSection g (N d') U V hV
-        (_root_.SheafOfModules.castHom N h (op U) z) := by
+        (SheafOfModules.castHom N h (op U) z) := by
   subst h; rfl
 
 /-- **Transport along an equality of degrees commutes with restriction.** -/
 theorem castHom_naturality {Z : Scheme.{u}} (N : ℤ → Z.Modules) {d d' : ℤ} (h : d = d')
     {U V : (Opens ↥Z)ᵒᵖ} (φ : U ⟶ V) (z : (N d).val.obj U) :
-    ((N d').val.map φ) (_root_.SheafOfModules.castHom N h U z) =
-      _root_.SheafOfModules.castHom N h V (((N d).val.map φ) z) := by
+    ((N d').val.map φ) (SheafOfModules.castHom N h U z) =
+      SheafOfModules.castHom N h V (((N d).val.map φ) z) := by
   subst h; rfl
 
 variable {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
 
 /-- **`𝓑 = f^* B̃`**, the sheaf of graded `𝒪_X`-algebras of [Stacks, Tag 0897]. -/
-def pullbackGradedAlg : _root_.SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf :=
+def pullbackGradedAlg : SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf :=
   Stacks.Conormal.gradedPullback f (specGradedAlg 𝒜)
 
 /-- The homogeneous multiplication of `f^* B̃` is commutative, which is what lets the relative

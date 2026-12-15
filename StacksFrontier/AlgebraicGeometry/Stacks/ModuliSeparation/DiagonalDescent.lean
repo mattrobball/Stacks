@@ -50,15 +50,17 @@ diagonal of `h`. The relative diagonals are related by `Δ_{f ≫ h} ≫ (f × f
 * [Stacks Project, Tag 0DUY](https://stacks.math.columbia.edu/tag/0DUY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace AlgebraicStacks
 
@@ -77,7 +79,7 @@ theorem universallyClosed_id (𝒴 : Stack.AlgebraicStacks.{u, w} B S hS) :
   have h := Stack.isHomeomorph_pointsMap_fst_congr B S hS E.swap.underlying
     (Stack.twoFibreProductSquareAlgebraicStacks B S hS g (𝟙 𝒴)).underlying
     (Stack.isTwoFibreProduct_underlying_algebraicStacks B S hS _
-      (Bicategory.isTwoFibreProduct_swap hE))
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hE))
     (Stack.isTwoFibreProduct_underlying_algebraicStacks B S hS _
       (Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS g (𝟙 𝒴))) hhom
   let := pointTopology B S hS
@@ -106,16 +108,16 @@ factor: it sends `(U, u, x, φ)` to `(U, u, f x, φ)`. -/
 def mapSnd :
     twoFibreProductAlgebraicStack B S hS z (f ≫ g) ⟶ twoFibreProductAlgebraicStack B S hS z g :=
   Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
-    { toFunctor := TwoFibreProductOver.splitSnd 𝒰.val.val.p 𝒳.val.val.p 𝒴.val.val.p
+    { toFunctor := CategoryTheory.TwoFibreProductOver.splitSnd 𝒰.val.val.p 𝒳.val.val.p 𝒴.val.val.p
           𝒵.val.val.p z.hom.hom.toFunctor f.hom.hom.toFunctor g.hom.hom.toFunctor
           f.hom.hom.w ⋙
-        TwoFibreProductOver.fst _ _ _ _ _
+        CategoryTheory.TwoFibreProductOver.fst _ _ _ _ _
       w := rfl })
 
 /-- The square exhibiting `AlgebraicGeometry.Stack.AlgebraicStacks.mapSnd` as a base change of
 `f` along the second projection of `𝒰 ×_𝒵 𝒴`. -/
 def mapSndSquare :
-    Bicategory.TwoCommSq (Stack.twoFibreProductSquareAlgebraicStacks B S hS z g).snd f where
+    CategoryTheory.Bicategory.TwoCommSq (Stack.twoFibreProductSquareAlgebraicStacks B S hS z g).snd f where
   pt := twoFibreProductAlgebraicStack B S hS z (f ≫ g)
   fst := mapSnd B S hS z f g
   snd := (Stack.twoFibreProductSquareAlgebraicStacks B S hS z (f ≫ g)).snd
@@ -124,15 +126,15 @@ def mapSndSquare :
 /-- **`f` on the second factor is a base change of `f`**: the square
 `AlgebraicGeometry.Stack.AlgebraicStacks.mapSndSquare` is a 2-fibre product. -/
 noncomputable def isTwoFibreProduct_mapSndSquare :
-    Bicategory.IsTwoFibreProduct (mapSndSquare B S hS z f g) :=
-  Bicategory.isTwoFibreProduct_of_underlying
-    (Bicategory.isTwoFibreProduct_of_isEquivalence_to
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    CategoryTheory.Bicategory.IsTwoFibreProduct (mapSndSquare B S hS z f g) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_of_underlying
+    (CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         (Stack.twoFibreProductSquareAlgebraicStacks B S hS z g).snd.hom f.hom)
-      (CatFiberedInGroupoids.canonicalPreHom.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.canonicalPreHom.{u, u, u + 1, u + 1}
         (Stack.twoFibreProductSquareAlgebraicStacks B S hS z g).snd.hom f.hom
         (mapSndSquare B S hS z f g).underlying)
-      (TwoFibreProductOver.isEquivalence_splitSnd 𝒰.val.val.p 𝒳.val.val.p 𝒴.val.val.p
+      (CategoryTheory.TwoFibreProductOver.isEquivalence_splitSnd 𝒰.val.val.p 𝒳.val.val.p 𝒴.val.val.p
         𝒵.val.val.p z.hom.hom.toFunctor f.hom.hom.toFunctor g.hom.hom.toFunctor
         f.hom.hom.w g.hom.hom.w))
 
@@ -152,7 +154,7 @@ variable {𝒜 ℬ 𝒵 : Stack.AlgebraicStacks.{u, w} B S hS} (a : 𝒜 ⟶ �
 stacks: `CategoryTheory.TwoFibreProductOver.swap`, which is strictly over the site. -/
 def swapHom : twoFibreProductAlgebraicStack B S hS a b ⟶ twoFibreProductAlgebraicStack B S hS b a :=
   Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
-    { toFunctor := TwoFibreProductOver.swap _ _ _ _ _
+    { toFunctor := CategoryTheory.TwoFibreProductOver.swap _ _ _ _ _
       w := rfl })
 
 /-- Exchanging the factors twice is the identity, on the nose. -/
@@ -194,27 +196,27 @@ theorem relativeDiagonal_comp_comparisonCospanRight (f : 𝒳 ⟶ 𝒴) (h : �
       f ≫ relativeDiagonalAlgebraicStacks B S hS h := by
   apply Bicategory.InducedBicategory.hom_ext
   apply Bicategory.InducedBicategory.hom_ext
-  apply BasedCategory.BasedFunctor.ext'
+  apply CategoryTheory.BasedCategory.BasedFunctor.ext'
   have hobj : ∀ x : 𝒳.val.val.obj,
-      ((TwoFibreProductOver.diagonal (f ≫ h).hom.hom.w) ⋙
-        TwoFibreProductOver.mapBothOver 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p 𝒯.val.val.p
+      ((CategoryTheory.TwoFibreProductOver.diagonal (f ≫ h).hom.hom.w) ⋙
+        CategoryTheory.TwoFibreProductOver.mapBothOver 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p 𝒯.val.val.p
           f.hom.hom.toFunctor f.hom.hom.toFunctor h.hom.hom.toFunctor f.hom.hom.w
           f.hom.hom.w).obj x =
-        (f.hom.hom.toFunctor ⋙ TwoFibreProductOver.diagonal h.hom.hom.w).obj x :=
-    fun x => TwoFibreProductOver.ext_of_heq_iso
+        (f.hom.hom.toFunctor ⋙ CategoryTheory.TwoFibreProductOver.diagonal h.hom.hom.w).obj x :=
+    fun x => CategoryTheory.TwoFibreProductOver.ext_of_heq_iso
       (Functor.congr_obj f.hom.hom.w x).symm rfl rfl HEq.rfl
   refine CategoryTheory.Functor.ext hobj fun x y φ => ?_
-  refine TwoFibreProductOver.Hom.ext' ?_ ?_
+  refine CategoryTheory.TwoFibreProductOver.Hom.ext' ?_ ?_
   · change f.hom.hom.toFunctor.map φ =
       (eqToHom (hobj x)).a ≫ f.hom.hom.toFunctor.map φ ≫ (eqToHom (hobj y).symm).a
-    rw [TwoFibreProductOver.fibreEqToHom_a (hobj x),
-      TwoFibreProductOver.fibreEqToHom_a (hobj y).symm]
+    rw [CategoryTheory.TwoFibreProductOver.fibreEqToHom_a (hobj x),
+      CategoryTheory.TwoFibreProductOver.fibreEqToHom_a (hobj y).symm]
     change _ = 𝟙 _ ≫ _ ≫ 𝟙 _
     simp
   · change f.hom.hom.toFunctor.map φ =
       (eqToHom (hobj x)).b ≫ f.hom.hom.toFunctor.map φ ≫ (eqToHom (hobj y).symm).b
-    rw [TwoFibreProductOver.fibreEqToHom_b (hobj x),
-      TwoFibreProductOver.fibreEqToHom_b (hobj y).symm]
+    rw [CategoryTheory.TwoFibreProductOver.fibreEqToHom_b (hobj x),
+      CategoryTheory.TwoFibreProductOver.fibreEqToHom_b (hobj y).symm]
     change _ = 𝟙 _ ≫ _ ≫ 𝟙 _
     simp
 
@@ -253,3 +255,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

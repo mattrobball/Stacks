@@ -112,15 +112,17 @@ conversion is `SheafOfModules.isCoherent_iff` and nothing below needs it.
 * [Stacks Project, Tag 087T](https://stacks.math.columbia.edu/tag/087T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-! ### Finite dimensionality is closed under finite biproducts -/
 
@@ -149,7 +151,7 @@ theorem finiteDimensional_cohomologyOverField_biprod (A B : X.Modules) (n : ℕ)
 is `Fin r → Hᵐ(X, 𝒢)`. -/
 theorem finiteDimensional_cohomologyOverField_biprodPow (G : X.Modules) (r n : ℕ)
     (h : FiniteDimensional k (cohomologyOverField k f G n)) :
-    FiniteDimensional k (cohomologyOverField k f (G.biprodPow r) n) := by
+    FiniteDimensional k (cohomologyOverField k f ((AlgebraicGeometry.Scheme.Modules.biprodPow G r)) n) := by
   obtain ⟨e⟩ := nonempty_cohomologyOverField_biprodPow_linearEquiv k f G n r
   have := h
   exact Module.Finite.equiv e.symm
@@ -225,16 +227,16 @@ There is no hypothesis on `f`: properness enters only through the vanishing degr
 why it is taken as a hypothesis here and discharged in
 `forall_finiteDimensional_cohomologyOverField_of_exists_epi_of_isProper`. -/
 theorem forall_finiteDimensional_cohomologyOverField_of_exists_epi_of_le (N : ℕ)
-    (hN : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
+    (hN : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       ∀ n : ℕ, N ≤ n → FiniteDimensional k (cohomologyOverField k f G n))
-    (hgen : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
-      ∃ E : X.Modules, SheafOfModules.IsCoherent E ∧
+    (hgen : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
+      ∃ E : X.Modules, Root.SheafOfModules.IsCoherent E ∧
         (∀ n : ℕ, FiniteDimensional k (cohomologyOverField k f E n)) ∧
         ∃ φ : E ⟶ G, Epi φ) :
-    ∀ G : X.Modules, SheafOfModules.IsCoherent G →
+    ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       ∀ n : ℕ, FiniteDimensional k (cohomologyOverField k f G n) := by
   -- the descending induction, on the gap `d` between the degree and the vanishing bound
-  have key : ∀ d : ℕ, ∀ G : X.Modules, SheafOfModules.IsCoherent G →
+  have key : ∀ d : ℕ, ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       ∀ n : ℕ, N ≤ n + d → FiniteDimensional k (cohomologyOverField k f G n) := by
     intro d
     induction d with
@@ -247,7 +249,7 @@ theorem forall_finiteDimensional_cohomologyOverField_of_exists_epi_of_le (N : �
       have := hE
       have := hG
       have := hφ
-      have hker : SheafOfModules.IsCoherent (kernel φ) :=
+      have hker : Root.SheafOfModules.IsCoherent (kernel φ) :=
         SheafOfModules.kernel_isCoherent φ
       exact finiteDimensional_cohomologyOverField_three_of_shortExact k f
         (shortExact_kernelSequence_of_epi φ) n (hEfin n)
@@ -266,12 +268,12 @@ quasi-coherent by [Stacks, Tag 01BW].
 No `@[stacks 02O6]` attribute is attached: the hypothesis is the content of the Čech computation
 of [Stacks, Tag 01XT] together with the "quotient of twists" clause of [Stacks, Tag 01YS], and
 neither is in the library. -/
-theorem forall_finiteDimensional_cohomologyOverField_of_exists_epi_of_isProper [IsProper f]
-    (hgen : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
-      ∃ E : X.Modules, SheafOfModules.IsCoherent E ∧
+theorem forall_finiteDimensional_cohomologyOverField_of_exists_epi_of_isProper [AlgebraicGeometry.IsProper f]
+    (hgen : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
+      ∃ E : X.Modules, Root.SheafOfModules.IsCoherent E ∧
         (∀ n : ℕ, FiniteDimensional k (cohomologyOverField k f E n)) ∧
         ∃ φ : E ⟶ G, Epi φ) :
-    ∀ G : X.Modules, SheafOfModules.IsCoherent G →
+    ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       ∀ n : ℕ, FiniteDimensional k (cohomologyOverField k f G n) := by
   obtain ⟨N, hN⟩ := exists_forall_finiteDimensional_cohomologyOverField_of_le_of_isProper k f
   refine forall_finiteDimensional_cohomologyOverField_of_exists_epi_of_le k f N
@@ -281,7 +283,7 @@ theorem forall_finiteDimensional_cohomologyOverField_of_exists_epi_of_isProper [
 
 /-! ### Transport to a closed subscheme -/
 
-variable {Z : Scheme.{u}}
+variable {Z : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Finite dimensionality of the cohomology of every coherent module transports to a closed
 subscheme.** If `i : Z ⟶ X` is a closed immersion into a locally Noetherian `X` and the
@@ -291,14 +293,14 @@ every coherent module on `Z`, taken over the composite structure morphism `i ≫
 The direct image `i_* 𝒢` is coherent by [Stacks, Tag 087T] and `Hⁿ(Z, 𝒢) ≅ Hⁿ(X, i_* 𝒢)` as
 `k`-vector spaces by `cohomologyOverFieldPushforwardIsoOfIsClosedImmersion`. -/
 theorem forall_finiteDimensional_cohomologyOverField_of_isClosedImmersion
-    [IsLocallyNoetherian X] (i : Z ⟶ X) [IsClosedImmersion i]
-    (h : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
+    [AlgebraicGeometry.IsLocallyNoetherian X] (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
+    (h : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       ∀ n : ℕ, FiniteDimensional k (cohomologyOverField k f G n)) :
-    ∀ G : Z.Modules, SheafOfModules.IsCoherent G →
+    ∀ G : Z.Modules, Root.SheafOfModules.IsCoherent G →
       ∀ n : ℕ, FiniteDimensional k (cohomologyOverField k (i ≫ f) G n) := by
   intro G hG n
   have := hG
-  have hpush := h ((Scheme.Modules.pushforward i).obj G)
+  have hpush := h ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G)
     (isCoherent_pushforward_of_isClosedImmersion i G) n
   exact Module.Finite.equiv
     (cohomologyOverFieldPushforwardIsoOfIsClosedImmersion k i f G n).toLinearEquiv.symm
@@ -307,12 +309,12 @@ theorem forall_finiteDimensional_cohomologyOverField_of_isClosedImmersion
 resolving modules.** The descending induction on `X` composed with the transport along the closed
 immersion `i : Z ⟶ X`. -/
 theorem forall_finiteDimensional_cohomologyOverField_of_isClosedImmersion_of_exists_epi
-    [IsLocallyNoetherian X] [IsProper f] (i : Z ⟶ X) [IsClosedImmersion i]
-    (hgen : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
-      ∃ E : X.Modules, SheafOfModules.IsCoherent E ∧
+    [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsProper f] (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
+    (hgen : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
+      ∃ E : X.Modules, Root.SheafOfModules.IsCoherent E ∧
         (∀ n : ℕ, FiniteDimensional k (cohomologyOverField k f E n)) ∧
         ∃ φ : E ⟶ G, Epi φ) :
-    ∀ G : Z.Modules, SheafOfModules.IsCoherent G →
+    ∀ G : Z.Modules, Root.SheafOfModules.IsCoherent G →
       ∀ n : ℕ, FiniteDimensional k (cohomologyOverField k (i ≫ f) G n) :=
   forall_finiteDimensional_cohomologyOverField_of_isClosedImmersion k f i
     (forall_finiteDimensional_cohomologyOverField_of_exists_epi_of_isProper k f hgen)
@@ -321,13 +323,13 @@ theorem forall_finiteDimensional_cohomologyOverField_of_isClosedImmersion_of_exi
 immersion with the structure morphism of `X`. `Spec k` is not terminal in the category of
 schemes, so the factorisation is a hypothesis and not automatic. -/
 theorem forall_finiteDimensional_cohomologyOverField_of_isClosedImmersion_of_exists_epi_of_eq
-    [IsLocallyNoetherian X] [IsProper f] (i : Z ⟶ X) [IsClosedImmersion i]
-    (g : Z ⟶ Spec (.of k)) (hg : i ≫ f = g)
-    (hgen : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
-      ∃ E : X.Modules, SheafOfModules.IsCoherent E ∧
+    [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsProper f] (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
+    (g : Z ⟶ AlgebraicGeometry.Spec (.of k)) (hg : i ≫ f = g)
+    (hgen : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
+      ∃ E : X.Modules, Root.SheafOfModules.IsCoherent E ∧
         (∀ n : ℕ, FiniteDimensional k (cohomologyOverField k f E n)) ∧
         ∃ φ : E ⟶ G, Epi φ) :
-    ∀ G : Z.Modules, SheafOfModules.IsCoherent G →
+    ∀ G : Z.Modules, Root.SheafOfModules.IsCoherent G →
       ∀ n : ℕ, FiniteDimensional k (cohomologyOverField k g G n) := by
   subst hg
   exact forall_finiteDimensional_cohomologyOverField_of_isClosedImmersion_of_exists_epi k f i hgen
@@ -349,18 +351,19 @@ an instance. The local Noetherianness of `Z` is applied by name because its own 
 deliberately not an instance: its source is determined only by the morphism `i`, so registering
 it would make instance search guess a closed immersion. -/
 theorem forall_finiteDimensional_cohomologyOverField_unit_of_isClosedImmersion_of_exists_epi
-    [IsLocallyNoetherian X] [IsProper f] (i : Z ⟶ X) [IsClosedImmersion i]
-    (g : Z ⟶ Spec (.of k)) (hg : i ≫ f = g)
-    (hgen : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
-      ∃ E : X.Modules, SheafOfModules.IsCoherent E ∧
+    [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsProper f] (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
+    (g : Z ⟶ AlgebraicGeometry.Spec (.of k)) (hg : i ≫ f = g)
+    (hgen : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
+      ∃ E : X.Modules, Root.SheafOfModules.IsCoherent E ∧
         (∀ n : ℕ, FiniteDimensional k (cohomologyOverField k f E n)) ∧
         ∃ φ : E ⟶ G, Epi φ) :
     ∀ n : ℕ,
       FiniteDimensional k (cohomologyOverField k g (SheafOfModules.unit Z.ringCatSheaf) n) :=
-  have : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+  have : AlgebraicGeometry.IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
   forall_finiteDimensional_cohomologyOverField_of_isClosedImmersion_of_exists_epi_of_eq k f i g hg
     hgen _ inferInstance
 
 end AlgebraicGeometry
 
 end
+end Stacks

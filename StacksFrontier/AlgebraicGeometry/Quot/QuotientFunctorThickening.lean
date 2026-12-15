@@ -35,9 +35,10 @@ ringed topoi (the content of Stacks 0D16), and likewise for `T ⊂ T'` itself.
 * [Stacks Project, Tag 09ZX](https://stacks.math.columbia.edu/tag/09ZX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -57,8 +58,9 @@ theorem CategoryTheory.Subfunctor.range_eq_preimage_range_of_isPullback {C : Typ
     exact ⟨p, hp⟩
 
 namespace AlgebraicGeometry.Space.QuotientSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : QuotientSituation B S hS) {T T' : SchemesOver D.Y} (h : T ⟶ T')
 
 /-- **The image of `X_T` in `X_{T'}` is the inverse image of the image of `T` in `T'`**: the
@@ -67,7 +69,7 @@ theorem range_relativeMap :
     Subfunctor.range (D.relativeMap h).hom =
       (Subfunctor.range ((schemeSpaceFunctor B S hS).map h.left).hom).preimage
         (D.projection T').hom :=
-  Subfunctor.range_eq_preimage_range_of_isPullback
+  CategoryTheory.Subfunctor.range_eq_preimage_range_of_isPullback
     (AlgebraicSpaces.isPullback_hom B S hS (isPullback_baseChangeMap D.f h))
 
 variable (hh : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h.left))
@@ -112,3 +114,4 @@ def testSchemeFirstOrderThickening :
 end AlgebraicGeometry.Space.QuotientSituation
 
 end
+end Stacks

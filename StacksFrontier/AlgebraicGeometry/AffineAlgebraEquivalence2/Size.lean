@@ -75,14 +75,14 @@ variable {S : Scheme.{u}} (A : Stacks.RelativeSpec.AlgebraSheaf S)
 /-- The size of the open subscheme of the relative spectrum over an affine open of the base,
 indexed by the directed affine cover. -/
 private theorem size_coe_preimage_toBase (U : S.directedAffineCover.I₀) :
-    ((((relativeSpecGluingData A).toBase ⁻¹ᵁ (coverOpen U : S.Opens)) : Scheme.{u})).size =
+    (AlgebraicGeometry.Scheme.size ((((relativeSpecGluingData A).toBase ⁻¹ᵁ (coverOpen U : S.Opens)) : Scheme.{u}))) =
       max ℵ₀ #(Stacks.RelativeSpec.AlgebraSheaf.sections A (coverOpen U : S.Opens)) := by
   have hrange : (S.directedAffineCover.f U).opensRange = (coverOpen U : S.Opens) :=
     Scheme.Opens.opensRange_ι _
   have hpre := (relativeSpecGluingData A).toBase_preimage_eq_opensRange_ι U
   rw [hrange] at hpre
-  rw [hpre, ← Scheme.size_congr (colimit.ι (relativeSpecGluingData A).functor U).isoOpensRange]
-  exact Scheme.size_Spec _
+  rw [hpre, ← AlgebraicGeometry.Scheme.size_congr (colimit.ι (relativeSpecGluingData A).functor U).isoOpensRange]
+  exact AlgebraicGeometry.Scheme.size_Spec _
 
 /-- **The open subscheme of the relative spectrum over an affine open of the base has size
 `max ℵ₀ #A(U)`.**
@@ -91,7 +91,7 @@ The preimage of `U` is the range of the open immersion `Spec A(U) ⟶ relativeSp
 `U` in the directed affine cover, so it is isomorphic to `Spec A(U)`, whose size is
 `max ℵ₀ #A(U)` by Tag 000P. -/
 theorem size_coe_preimage_relativeSpecToBase (U : S.affineOpens) :
-    (((relativeSpecToBase A ⁻¹ᵁ (U : S.Opens)) : Scheme.{u})).size =
+    (AlgebraicGeometry.Scheme.size (((relativeSpecToBase A ⁻¹ᵁ (U : S.Opens)) : Scheme.{u}))) =
       max ℵ₀ #(Stacks.RelativeSpec.AlgebraSheaf.sections A (U : S.Opens)) :=
   size_coe_preimage_toBase A U
 
@@ -102,17 +102,17 @@ then `size (relativeSpec A) ≤ c`.
 This is clause (6) of Tag 000R applied to the covering of the relative spectrum by the preimages
 of the affine opens of `S`, whose index type is `S.affineOpens` and whose members have size
 `max ℵ₀ #A(U)` by `Stacks.AffineAlgebraEquivalence.size_coe_preimage_relativeSpecToBase`. -/
-theorem size_relativeSpec_le {c : Cardinal.{u}} (hS : S.size ≤ c)
+theorem size_relativeSpec_le {c : Cardinal.{u}} (hS : (AlgebraicGeometry.Scheme.size S) ≤ c)
     (hA : ∀ U : S.affineOpens,
       #(Stacks.RelativeSpec.AlgebraSheaf.sections A (U : S.Opens)) ≤ c) :
-    (relativeSpec A).size ≤ c := by
+    (AlgebraicGeometry.Scheme.size (relativeSpec A)) ≤ c := by
   have : Nonempty S.affineOpens := ⟨⟨⊥, isAffineOpen_bot S⟩⟩
-  refine (Scheme.size_le_of_iSup_eq_top
+  refine (AlgebraicGeometry.Scheme.size_le_of_iSup_eq_top
       (fun U : S.affineOpens => relativeSpecToBase A ⁻¹ᵁ (U : S.Opens))
       ((relativeSpecToBase A).iSup_preimage_eq_top (iSup_affineOpens_eq_top S))).trans
-    (max_le (S.mk_affineOpens_le_size.trans hS) (ciSup_le' fun U => ?_))
+    (max_le ((AlgebraicGeometry.Scheme.mk_affineOpens_le_size S).trans hS) (ciSup_le' fun U => ?_))
   rw [size_coe_preimage_relativeSpecToBase A U]
-  exact max_le (S.aleph0_le_size.trans hS) (hA U)
+  exact max_le ((AlgebraicGeometry.Scheme.aleph0_le_size S).trans hS) (hA U)
 
 /-- **Tag 000R (6) for a relative spectrum.**  Let `κ` be an uncountable strong prelimit and `T`
 a scheme of size below `κ`.  If the base and the sections of the algebra over every affine open
@@ -121,12 +121,12 @@ are bounded by `size(T) ^ ℵ₀`, then the relative spectrum has size below `κ
 This is the shape in which the size bound is read against the cutoff of a big site: a strong
 prelimit above `ℵ₀` is closed under `lam ↦ lam ^ ℵ₀`. -/
 theorem size_relativeSpec_lt {κ : Cardinal.{u}} (hκ : ℵ₀ < κ)
-    (hsl : Cardinal.IsStrongPrelimit κ) {T : Scheme.{u}} (hT : T.size < κ)
-    (hS : S.size ≤ T.size ^ ℵ₀)
+    (hsl : Cardinal.IsStrongPrelimit κ) {T : Scheme.{u}} (hT : (AlgebraicGeometry.Scheme.size T) < κ)
+    (hS : (AlgebraicGeometry.Scheme.size S) ≤ (AlgebraicGeometry.Scheme.size T) ^ ℵ₀)
     (hA : ∀ U : S.affineOpens,
-      #(Stacks.RelativeSpec.AlgebraSheaf.sections A (U : S.Opens)) ≤ T.size ^ ℵ₀) :
-    (relativeSpec A).size < κ :=
-  (size_relativeSpec_le A hS hA).trans_lt (power_aleph0_lt_of_isStrongPrelimit hκ hsl hT)
+      #(Stacks.RelativeSpec.AlgebraSheaf.sections A (U : S.Opens)) ≤ (AlgebraicGeometry.Scheme.size T) ^ ℵ₀) :
+    (AlgebraicGeometry.Scheme.size (relativeSpec A)) < κ :=
+  (size_relativeSpec_le A hS hA).trans_lt (Stacks.Cardinal.power_aleph0_lt_of_isStrongPrelimit hκ hsl hT)
 
 end Stacks.AffineAlgebraEquivalence
 

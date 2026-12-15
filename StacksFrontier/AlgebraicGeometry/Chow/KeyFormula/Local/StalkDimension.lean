@@ -105,7 +105,7 @@ theorem krullDimLE_one_stalk_of_coheight_eq_one {x : X} (hx : coheight x = 1) :
 
 section TameSymbol
 
-variable [IsIntegral X] [IsLocallyNoetherian X]
+variable [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
 
 /-- **The tame symbol of Stacks 0EAH at a codimension-one point.** For `ξ` of codimension one on
 an integral, locally Noetherian scheme the stalk `B_ξ = 𝒪_{X, ξ}` is a one-dimensional
@@ -152,7 +152,7 @@ local identity that the reduction
 input of the key formula Stacks 0AYC: the height-one primes of `𝒪_{X, ξ}` are the
 codimension-one points of `X` specializing to `ξ`, that is, the members `Z_i` of the family
 through `ξ`. -/
-theorem finsum_fracTameSymbolOrderAt_stalk_eq_zero [IsIntegral X] [IsLocallyNoetherian X]
+theorem finsum_fracTameSymbolOrderAt_stalk_eq_zero [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
     {x : X} (hx : coheight x = 2)
     (f g : (FractionRing (X.presheaf.stalk x))ˣ) :
     ∑ᶠ p : HeightOnePrime (X.presheaf.stalk x),

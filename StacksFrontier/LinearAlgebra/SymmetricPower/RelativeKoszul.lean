@@ -52,6 +52,7 @@ right end is the right-exactness of `Sym` from
 `StacksFrontier.LinearAlgebra.SymmetricPower.Presentation`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open scoped TensorProduct
@@ -889,3 +890,4 @@ end Main
 end SymPow
 
 end
+end Stacks

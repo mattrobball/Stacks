@@ -233,7 +233,7 @@ global sections, where it is true and proved.  The same gap is recorded for `pul
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.SupportedComplexes
 open Stacks.Cohomology.UnderlyingAbelianSheaf
 open Stacks.DeRham.CohomologicalGysin
@@ -242,7 +242,7 @@ namespace Stacks.DeRham.GysinCohomologyDeRham
 
 universe u
 
-open DerivedCategory
+open _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Stacks.Topology.RingedSpaceSheafifyOpens.opensHasSheafifyAddCommGrpCat
@@ -709,12 +709,12 @@ theorem gysinCohomologyMap_congr (X : RingedSpace.{u, u}) (Z : Set X.carrier) (h
 
 section DeRham
 
-open AlgebraicGeometry.Scheme.Hom
+open _root_.AlgebraicGeometry.Scheme.Hom
 open Stacks.Perfect.CechDerivedSupport (equationsClosedSet isClosed_equationsClosedSet)
 
 variable {Z X S : Scheme.{u}}
 
-attribute [local instance] isQuasicoherent_relativeDifferentialForms
+attribute [local instance] AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms
 
 /-- **The Gysin edge morphism is natural for morphisms of the underlying abelian sheaves.**
 For `𝒪_X`-modules `ℱ`, `𝒢` satisfying the vanishing hypothesis of
@@ -825,7 +825,7 @@ def forgetLocalCohomologyComparison (H : X.Modules) :
         ((modulePushforward (closedSubsetInclusion X.toRingedSpace T)).obj
           ((localCohomologySheafOfComplexFunctor X.toRingedSpace T
             hT (c : ℤ)).obj H)) ⟶
-      (abelianClosedPushforward X.toRingedSpace T).obj
+      (Perfect.GysinAbelianSquare.abelianClosedPushforward X.toRingedSpace T).obj
         ((DerivedCategory.homologyFunctor
             (Sheaf (Opens.grothendieckTopology (TopCat.of T))
               AddCommGrpCat.{u}) (c : ℤ)).obj
@@ -837,7 +837,7 @@ def forgetLocalCohomologyComparison (H : X.Modules) :
         (closedSubsetInclusion X.toRingedSpace T)).hom.app
       ((localCohomologySheafOfComplexFunctor X.toRingedSpace T
         hT (c : ℤ)).obj H) ≫
-    (abelianClosedPushforward X.toRingedSpace T).map
+    (Perfect.GysinAbelianSquare.abelianClosedPushforward X.toRingedSpace T).map
       ((modelForgetHomology X.toRingedSpace T hT c H).hom ≫
         (DerivedCategory.homologyFunctor
             (Sheaf (Opens.grothendieckTopology (TopCat.of T))
@@ -868,7 +868,7 @@ which carries it across the comparison of the two places at which the degree-`c`
 is taken. -/
 theorem forgetLocalCohomologyComparison_comp (H : X.Modules) :
     forgetLocalCohomologyComparison hT c H ≫
-        (abelianClosedPushforward X.toRingedSpace T).map
+        (Perfect.GysinAbelianSquare.abelianClosedPushforward X.toRingedSpace T).map
             ((DerivedCategory.homologyFunctor
                 (Sheaf (Opens.grothendieckTopology (TopCat.of T))
                   AddCommGrpCat.{u}) (c : ℤ)).map
@@ -882,7 +882,7 @@ theorem forgetLocalCohomologyComparison_comp (H : X.Modules) :
     _ _ _ _ _ _ _ _
     ((abelianSheaf X).mapIso
       (pushHomologySingle hT c H)).inv_hom_id
-    ((abelianClosedPushforward X.toRingedSpace T).map_comp _ _)
+    ((Perfect.GysinAbelianSquare.abelianClosedPushforward X.toRingedSpace T).map_comp _ _)
     (derivedForgetIdentity hT c H)
     (endoForgetIsoApp_hom hT c H)
     (pushHomologySingle_pushIsoApp_eq_endoForgetIsoApp hT c H)
@@ -1007,7 +1007,7 @@ theorem forgetLocalCohomologyComparison_natural {F G : X.Modules}
     (ψ : (forgetModules X.toRingedSpace).obj F ⟶ (forgetModules X.toRingedSpace).obj G) :
     pushforwardLocalCohomologyAbelianMap hT c ψ ≫ forgetLocalCohomologyComparison hT c G =
       forgetLocalCohomologyComparison hT c F ≫
-        (abelianClosedPushforward X.toRingedSpace T).map
+        (Perfect.GysinAbelianSquare.abelianClosedPushforward X.toRingedSpace T).map
           ((DerivedCategory.homologyFunctor
               (Sheaf (Opens.grothendieckTopology (TopCat.of T))
                 AddCommGrpCat.{u}) (c : ℤ)).map
@@ -1020,9 +1020,9 @@ theorem forgetLocalCohomologyComparison_natural {F G : X.Modules}
       DerivedCategory.homologyFunctor
           (Sheaf (Opens.grothendieckTopology (TopCat.of T))
             AddCommGrpCat.{u}) (c : ℤ) ⋙
-        abelianClosedPushforward X.toRingedSpace T).map
+        Perfect.GysinAbelianSquare.abelianClosedPushforward X.toRingedSpace T).map
       (singleForgetMathlib X.toRingedSpace G).inv)
-    ((abelianClosedPushforward X.toRingedSpace T).map
+    ((Perfect.GysinAbelianSquare.abelianClosedPushforward X.toRingedSpace T).map
       ((modelBeta hT c).inv.app
         ((abelianSheaf X).obj G)))
     (forgetLocalCohomologyComparison_comp hT c F) (forgetLocalCohomologyComparison_comp hT c G)
@@ -1033,9 +1033,9 @@ theorem forgetLocalCohomologyComparison_natural {F G : X.Modules}
       (DerivedCategory.homologyFunctor
         (Sheaf (Opens.grothendieckTopology (TopCat.of T))
           AddCommGrpCat.{u}) (c : ℤ))
-      (abelianClosedPushforward X.toRingedSpace T)
+      (Perfect.GysinAbelianSquare.abelianClosedPushforward X.toRingedSpace T)
       _ _ _ _ (forgetSingleMap_comp_singleForget ψ))
-    (map_nat (abelianClosedPushforward X.toRingedSpace T) _ _ _ _
+    (map_nat (Perfect.GysinAbelianSquare.abelianClosedPushforward X.toRingedSpace T) _ _ _ _
       ((modelBeta hT c).hom.naturality ψ))
     ((pushIsoApp hT c G).inv_hom_id)
     (((derivedAbelianSupportedSectionsOnClosed X.toRingedSpace T
@@ -1043,9 +1043,9 @@ theorem forgetLocalCohomologyComparison_natural {F G : X.Modules}
       DerivedCategory.homologyFunctor
           (Sheaf (Opens.grothendieckTopology (TopCat.of T))
             AddCommGrpCat.{u}) (c : ℤ) ⋙
-        abelianClosedPushforward X.toRingedSpace T).mapIso
+        Perfect.GysinAbelianSquare.abelianClosedPushforward X.toRingedSpace T).mapIso
       (singleForgetMathlib X.toRingedSpace G)).hom_inv_id)
-    (((abelianClosedPushforward X.toRingedSpace T).mapIso
+    (((Perfect.GysinAbelianSquare.abelianClosedPushforward X.toRingedSpace T).mapIso
       ((modelBeta hT c).app
         ((abelianSheaf X).obj G))).hom_inv_id)
 
@@ -1096,7 +1096,7 @@ theorem edgeSourceCompare_square {F G : X.Modules}
           (c : ℤ)
           ((DerivedCategory.singleFunctor (RModules X.toRingedSpace) 0).obj F) ≫
         (DerivedCategory.singleFunctor (AbSheaves X.toRingedSpace) (c : ℤ)).map
-          ((abelianClosedPushforward X.toRingedSpace T).map
+          ((Perfect.GysinAbelianSquare.abelianClosedPushforward X.toRingedSpace T).map
             ((DerivedCategory.homologyFunctor
                 (Sheaf (Opens.grothendieckTopology (TopCat.of T))
                   AddCommGrpCat.{u}) (c : ℤ)).map
@@ -1140,25 +1140,25 @@ hypothesis is unfolded once, in a statement that mentions nothing else. -/
 theorem edge_deRham (π : X ⟶ S) {c : ℕ} (f : Fin (c + 1) → Γ(X, ⊤)) (p : ℕ)
     (hvan : SupportVanishing X.toRingedSpace (equationsClosedSet f)
       (isClosed_equationsClosedSet f) (c + 1)
-      (relativeDifferentialForms π ((p : ℤ) + ((c + 1 : ℕ) : ℤ))))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((c + 1 : ℕ) : ℤ))))
     (hvan' : SupportVanishing X.toRingedSpace (equationsClosedSet f)
       (isClosed_equationsClosedSet f) (c + 1)
-      (relativeDifferentialForms π ((p + (c + 1) + 1 : ℕ) : ℤ)))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p + (c + 1) + 1 : ℕ) : ℤ)))
     (hedge : EdgeCommutesWithAbelian (isClosed_equationsClosedSet f) (c + 1)) :
     (derivedForget X.toRingedSpace).map
           (supportedGysinEdge (equationsClosedSet f) (isClosed_equationsClosedSet f)
             ((c + 1 : ℕ) : ℤ)
             ((DerivedCategory.singleFunctor (RModules X.toRingedSpace) (0 : ℤ)).obj
-              (relativeDifferentialForms π ((p : ℤ) + ((c + 1 : ℕ) : ℤ)))) hvan) ≫
-        forgetSingleMap X.toRingedSpace (0 : ℤ) (deRhamDifferentialAbHom π (p + (c + 1))) =
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((c + 1 : ℕ) : ℤ)))) hvan) ≫
+        forgetSingleMap X.toRingedSpace (0 : ℤ) (AlgebraicGeometry.Scheme.Hom.deRhamDifferentialAbHom π (p + (c + 1))) =
       forgetSingleMap X.toRingedSpace ((c + 1 : ℕ) : ℤ)
-          (gysinTargetDeRhamMap π f (p + (c + 1))) ≫
+          (AlgebraicGeometry.Scheme.Hom.gysinTargetDeRhamMap π f (p + (c + 1))) ≫
         (derivedForget X.toRingedSpace).map
           (supportedGysinEdge (equationsClosedSet f) (isClosed_equationsClosedSet f)
             ((c + 1 : ℕ) : ℤ)
             ((DerivedCategory.singleFunctor (RModules X.toRingedSpace) (0 : ℤ)).obj
-              (relativeDifferentialForms π ((p + (c + 1) + 1 : ℕ) : ℤ))) hvan') :=
-  hedge _ _ hvan hvan' (deRhamDifferentialAbHom π (p + (c + 1)))
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p + (c + 1) + 1 : ℕ) : ℤ))) hvan') :=
+  hedge _ _ hvan hvan' (AlgebraicGeometry.Scheme.Hom.deRhamDifferentialAbHom π (p + (c + 1)))
 
 /-- The degree transport `AlgebraicGeometry.Scheme.Hom.gysinTargetReindex` of the square of
 [Stacks, Tag 0G85] is the transport along the equality of the two terms of the de Rham complex
@@ -1166,11 +1166,11 @@ that `gysinCohomologyMap_congr` consumes.  Both are the action of `i_*ℋ ᶜ_Z`
 identification of two terms of equal degree; this is
 `CategoryTheory.eqToHom_map` and proof irrelevance. -/
 theorem gysinTargetReindex_eq_eqToHom (π : X ⟶ S) {c : ℕ} (f : Fin (c + 1) → Γ(X, ⊤)) (p : ℕ) :
-    gysinTargetReindex π f (gysinTargetDegree_eq (c := c) p) =
+    AlgebraicGeometry.Scheme.Hom.gysinTargetReindex π f (AlgebraicGeometry.Scheme.Hom.gysinTargetDegree_eq (c := c) p) =
       eqToHom (congrArg (supportedLocalCohomology X.toRingedSpace (equationsClosedSet f)
         (isClosed_equationsClosedSet f) (c + 1))
-        (congrArg (relativeDifferentialForms π) (gysinTargetDegree_eq (c := c) p))) := by
-  rw [gysinTargetReindex, eqToHom_map]
+        (congrArg (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π) (AlgebraicGeometry.Scheme.Hom.gysinTargetDegree_eq (c := c) p))) := by
+  rw [AlgebraicGeometry.Scheme.Hom.gysinTargetReindex, eqToHom_map]
   rfl
 
 /-- The cohomological Gysin map `γ^{p,q}` of [Stacks, Tag 0G8A] attached to the Gysin map
@@ -1182,14 +1182,14 @@ theorem equationGysinHodgeMap_eq (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶
     (f : Fin (c + 1) → Γ(X, ⊤)) (p : ℕ) (hcut : Stacks.Gysin.IsCutOutByEquations i f)
     (hvan : SupportVanishing X.toRingedSpace (equationsClosedSet f)
       (isClosed_equationsClosedSet f) (c + 1)
-      (relativeDifferentialForms π ((p : ℤ) + ((c + 1 : ℕ) : ℤ))))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((c + 1 : ℕ) : ℤ))))
     (q : ℕ) :
     equationGysinHodgeMap i π f p hcut hvan q =
       ((Stacks.AffineCohomologyResolution.cohomologyPushforwardIso i q).app
-          ⟨relativeDifferentialForms (i ≫ π) (p : ℤ),
-            isQuasicoherent_relativeDifferentialForms (i ≫ π) p⟩).hom ≫
+          ⟨AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ),
+            AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms (i ≫ π) p⟩).hom ≫
         equationGysinCohomologyMap i π f p
-          (formKernelGeneratedByEquations_of_isCutOutByEquations i π hcut p) hvan q := rfl
+          (AlgebraicGeometry.Scheme.Hom.formKernelGeneratedByEquations_of_isCutOutByEquations i π hcut p) hvan q := rfl
 
 /-- **The square of [Stacks, Tag 0G8B] with the degree transport folded into the Gysin map**,
 which is the shape the sheaf-level square of [Stacks, Tag 0G85] is stated in: the right-hand
@@ -1205,43 +1205,43 @@ theorem gysinCohomologyMap_comm_deRham (i : Z ⟶ X) [IsClosedImmersion i] (π :
     (f : Fin (c + 1) → Γ(X, ⊤)) (p q : ℕ) (hcut : Stacks.Gysin.IsCutOutByEquations i f)
     (hvan : SupportVanishing X.toRingedSpace (equationsClosedSet f)
       (isClosed_equationsClosedSet f) (c + 1)
-      (relativeDifferentialForms π ((p : ℤ) + ((c + 1 : ℕ) : ℤ))))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((c + 1 : ℕ) : ℤ))))
     (hvan' : SupportVanishing X.toRingedSpace (equationsClosedSet f)
       (isClosed_equationsClosedSet f) (c + 1)
-      (relativeDifferentialForms π ((p + (c + 1) + 1 : ℕ) : ℤ)))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p + (c + 1) + 1 : ℕ) : ℤ)))
     (hedge : (derivedForget X.toRingedSpace).map
           (supportedGysinEdge (equationsClosedSet f) (isClosed_equationsClosedSet f)
             ((c + 1 : ℕ) : ℤ)
             ((DerivedCategory.singleFunctor (RModules X.toRingedSpace) (0 : ℤ)).obj
-              (relativeDifferentialForms π ((p : ℤ) + ((c + 1 : ℕ) : ℤ)))) hvan) ≫
-        forgetSingleMap X.toRingedSpace (0 : ℤ) (deRhamDifferentialAbHom π (p + (c + 1))) =
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((c + 1 : ℕ) : ℤ)))) hvan) ≫
+        forgetSingleMap X.toRingedSpace (0 : ℤ) (AlgebraicGeometry.Scheme.Hom.deRhamDifferentialAbHom π (p + (c + 1))) =
       forgetSingleMap X.toRingedSpace ((c + 1 : ℕ) : ℤ)
-          (gysinTargetDeRhamMap π f (p + (c + 1))) ≫
+          (AlgebraicGeometry.Scheme.Hom.gysinTargetDeRhamMap π f (p + (c + 1))) ≫
         (derivedForget X.toRingedSpace).map
           (supportedGysinEdge (equationsClosedSet f) (isClosed_equationsClosedSet f)
             ((c + 1 : ℕ) : ℤ)
             ((DerivedCategory.singleFunctor (RModules X.toRingedSpace) (0 : ℤ)).obj
-              (relativeDifferentialForms π ((p + (c + 1) + 1 : ℕ) : ℤ))) hvan')) :
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p + (c + 1) + 1 : ℕ) : ℤ))) hvan')) :
     gysinCohomologyMap (equationsClosedSet f) (isClosed_equationsClosedSet f) (c + 1)
-          ((Scheme.Modules.pushforward i).obj (relativeDifferentialForms (i ≫ π) (p : ℤ)))
-          (relativeDifferentialForms π ((p : ℤ) + ((c + 1 : ℕ) : ℤ))) hvan
-          (gysinMap i π f p hcut) q ≫
+          ((Scheme.Modules.pushforward i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ)))
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((c + 1 : ℕ) : ℤ))) hvan
+          (AlgebraicGeometry.Scheme.Hom.gysinMap i π f p hcut) q ≫
         abelianHgroupMap X.toRingedSpace (0 : ℤ) ((q : ℤ) + ((c + 1 : ℕ) : ℤ)) (q + (c + 1))
-          (by omega) (deRhamDifferentialAbHom π (p + (c + 1))) =
+          (by omega) (AlgebraicGeometry.Scheme.Hom.deRhamDifferentialAbHom π (p + (c + 1))) =
       abelianHgroupMap X.toRingedSpace ((c + 1 : ℕ) : ℤ) ((q : ℤ) + ((c + 1 : ℕ) : ℤ)) q
-          (by omega) (pushforwardDeRhamDifferentialAbHom i π p) ≫
+          (by omega) (AlgebraicGeometry.Scheme.Hom.pushforwardDeRhamDifferentialAbHom i π p) ≫
         gysinCohomologyMap (equationsClosedSet f) (isClosed_equationsClosedSet f) (c + 1)
           ((Scheme.Modules.pushforward i).obj
-            (relativeDifferentialForms (i ≫ π) ((p + 1 : ℕ) : ℤ)))
-          (relativeDifferentialForms π ((p + (c + 1) + 1 : ℕ) : ℤ)) hvan'
-          (gysinMap i π f (p + 1) hcut ≫
-            gysinTargetReindex π f (gysinTargetDegree_eq (c := c) p)) q :=
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) ((p + 1 : ℕ) : ℤ)))
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p + (c + 1) + 1 : ℕ) : ℤ)) hvan'
+          (AlgebraicGeometry.Scheme.Hom.gysinMap i π f (p + 1) hcut ≫
+            AlgebraicGeometry.Scheme.Hom.gysinTargetReindex π f (AlgebraicGeometry.Scheme.Hom.gysinTargetDegree_eq (c := c) p)) q :=
   gysinCohomologyMap_comm X.toRingedSpace (equationsClosedSet f)
-    (isClosed_equationsClosedSet f) (c + 1) q hvan hvan' (gysinMap i π f p hcut)
-    (gysinMap i π f (p + 1) hcut ≫ gysinTargetReindex π f (gysinTargetDegree_eq (c := c) p))
-    (pushforwardDeRhamDifferentialAbHom i π p) (deRhamDifferentialAbHom π (p + (c + 1)))
-    (gysinTargetDeRhamMap π f (p + (c + 1)))
-    (gysinMapCommutesWithDeRham i π f p hcut) hedge
+    (isClosed_equationsClosedSet f) (c + 1) q hvan hvan' (AlgebraicGeometry.Scheme.Hom.gysinMap i π f p hcut)
+    (AlgebraicGeometry.Scheme.Hom.gysinMap i π f (p + 1) hcut ≫ AlgebraicGeometry.Scheme.Hom.gysinTargetReindex π f (AlgebraicGeometry.Scheme.Hom.gysinTargetDegree_eq (c := c) p))
+    (AlgebraicGeometry.Scheme.Hom.pushforwardDeRhamDifferentialAbHom i π p) (AlgebraicGeometry.Scheme.Hom.deRhamDifferentialAbHom π (p + (c + 1)))
+    (AlgebraicGeometry.Scheme.Hom.gysinTargetDeRhamMap π f (p + (c + 1)))
+    (AlgebraicGeometry.Scheme.Hom.gysinMapCommutesWithDeRham i π f p hcut) hedge
 
 /-- **Unfolding the degree transport.**  The cohomological Gysin map attached to `γ^{p+1}`
 followed by `AlgebraicGeometry.Scheme.Hom.gysinTargetReindex` is `γ^{p+1,q}` itself, that is
@@ -1252,24 +1252,24 @@ theorem gysinCohomologyMap_reindex_eq (i : Z ⟶ X) [IsClosedImmersion i] (π : 
     (f : Fin (c + 1) → Γ(X, ⊤)) (p q : ℕ) (hcut : Stacks.Gysin.IsCutOutByEquations i f)
     (hvan₁ : SupportVanishing X.toRingedSpace (equationsClosedSet f)
       (isClosed_equationsClosedSet f) (c + 1)
-      (relativeDifferentialForms π (((p + 1 : ℕ) : ℤ) + ((c + 1 : ℕ) : ℤ))))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (((p + 1 : ℕ) : ℤ) + ((c + 1 : ℕ) : ℤ))))
     (hvan' : SupportVanishing X.toRingedSpace (equationsClosedSet f)
       (isClosed_equationsClosedSet f) (c + 1)
-      (relativeDifferentialForms π ((p + (c + 1) + 1 : ℕ) : ℤ))) :
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p + (c + 1) + 1 : ℕ) : ℤ))) :
     gysinCohomologyMap (equationsClosedSet f) (isClosed_equationsClosedSet f) (c + 1)
           ((Scheme.Modules.pushforward i).obj
-            (relativeDifferentialForms (i ≫ π) ((p + 1 : ℕ) : ℤ)))
-          (relativeDifferentialForms π ((p + (c + 1) + 1 : ℕ) : ℤ)) hvan'
-          (gysinMap i π f (p + 1) hcut ≫
-            gysinTargetReindex π f (gysinTargetDegree_eq (c := c) p)) q =
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) ((p + 1 : ℕ) : ℤ)))
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p + (c + 1) + 1 : ℕ) : ℤ)) hvan'
+          (AlgebraicGeometry.Scheme.Hom.gysinMap i π f (p + 1) hcut ≫
+            AlgebraicGeometry.Scheme.Hom.gysinTargetReindex π f (AlgebraicGeometry.Scheme.Hom.gysinTargetDegree_eq (c := c) p)) q =
       equationGysinCohomologyMap i π f (p + 1)
-          (formKernelGeneratedByEquations_of_isCutOutByEquations i π hcut (p + 1)) hvan₁ q ≫
+          (AlgebraicGeometry.Scheme.Hom.formKernelGeneratedByEquations_of_isCutOutByEquations i π hcut (p + 1)) hvan₁ q ≫
         eqToHom (congrArg (Hgroup X.ringCatSheaf ⊤ (q + (c + 1)))
-          (congrArg (relativeDifferentialForms π) (gysinTargetDegree_eq (c := c) p))) :=
+          (congrArg (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π) (AlgebraicGeometry.Scheme.Hom.gysinTargetDegree_eq (c := c) p))) :=
   (gysinCohomologyMap_congr X.toRingedSpace (equationsClosedSet f)
     (isClosed_equationsClosedSet f) (c + 1) q
-    (congrArg (relativeDifferentialForms π) (gysinTargetDegree_eq (c := c) p)) hvan₁ hvan'
-    (gysinMap i π f (p + 1) hcut) _ (gysinTargetReindex_eq_eqToHom π f p)).symm
+    (congrArg (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π) (AlgebraicGeometry.Scheme.Hom.gysinTargetDegree_eq (c := c) p)) hvan₁ hvan'
+    (AlgebraicGeometry.Scheme.Hom.gysinMap i π f (p + 1) hcut) _ (gysinTargetReindex_eq_eqToHom π f p)).symm
 
 /-- **The square of [Stacks, Tag 0G8B] for the Gysin maps of a global family of equations.**  Let
 `π : X ⟶ S` be a morphism of schemes, let `f₁, …, f_c ∈ Γ(X, 𝒪_X)` with `c = c' + 1` and let
@@ -1301,24 +1301,24 @@ theorem equationGysinCohomologyMap_comm_deRham (i : Z ⟶ X) [IsClosedImmersion 
     (hcut : Stacks.Gysin.IsCutOutByEquations i f)
     (hvan : SupportVanishing X.toRingedSpace (equationsClosedSet f)
       (isClosed_equationsClosedSet f) (c + 1)
-      (relativeDifferentialForms π ((p : ℤ) + ((c + 1 : ℕ) : ℤ))))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((c + 1 : ℕ) : ℤ))))
     (hvan₁ : SupportVanishing X.toRingedSpace (equationsClosedSet f)
       (isClosed_equationsClosedSet f) (c + 1)
-      (relativeDifferentialForms π (((p + 1 : ℕ) : ℤ) + ((c + 1 : ℕ) : ℤ)))) :
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (((p + 1 : ℕ) : ℤ) + ((c + 1 : ℕ) : ℤ)))) :
     equationGysinCohomologyMap i π f p
-          (formKernelGeneratedByEquations_of_isCutOutByEquations i π hcut p) hvan q ≫
+          (AlgebraicGeometry.Scheme.Hom.formKernelGeneratedByEquations_of_isCutOutByEquations i π hcut p) hvan q ≫
         abelianHgroupMap X.toRingedSpace (0 : ℤ) ((q : ℤ) + ((c + 1 : ℕ) : ℤ)) (q + (c + 1))
-          (by omega) (deRhamDifferentialAbHom π (p + (c + 1))) =
+          (by omega) (AlgebraicGeometry.Scheme.Hom.deRhamDifferentialAbHom π (p + (c + 1))) =
       abelianHgroupMap X.toRingedSpace ((c + 1 : ℕ) : ℤ) ((q : ℤ) + ((c + 1 : ℕ) : ℤ)) q
-          (by omega) (pushforwardDeRhamDifferentialAbHom i π p) ≫
+          (by omega) (AlgebraicGeometry.Scheme.Hom.pushforwardDeRhamDifferentialAbHom i π p) ≫
         equationGysinCohomologyMap i π f (p + 1)
-            (formKernelGeneratedByEquations_of_isCutOutByEquations i π hcut (p + 1)) hvan₁ q ≫
+            (AlgebraicGeometry.Scheme.Hom.formKernelGeneratedByEquations_of_isCutOutByEquations i π hcut (p + 1)) hvan₁ q ≫
           eqToHom (congrArg (Hgroup X.ringCatSheaf ⊤ (q + (c + 1)))
-            (congrArg (relativeDifferentialForms π) (gysinTargetDegree_eq (c := c) p))) := by
+            (congrArg (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π) (AlgebraicGeometry.Scheme.Hom.gysinTargetDegree_eq (c := c) p))) := by
   have hvan' : SupportVanishing X.toRingedSpace (equationsClosedSet f)
       (isClosed_equationsClosedSet f) (c + 1)
-      (relativeDifferentialForms π ((p + (c + 1) + 1 : ℕ) : ℤ)) := by
-    rw [← gysinTargetDegree_eq (c := c) p]
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p + (c + 1) + 1 : ℕ) : ℤ)) := by
+    rw [← AlgebraicGeometry.Scheme.Hom.gysinTargetDegree_eq (c := c) p]
     exact hvan₁
   refine (gysinCohomologyMap_comm_deRham i π f p q hcut hvan hvan'
     (edge_deRham π f p hvan hvan'

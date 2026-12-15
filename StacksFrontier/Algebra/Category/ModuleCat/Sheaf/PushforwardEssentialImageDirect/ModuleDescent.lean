@@ -99,11 +99,11 @@ variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
 the underlying map of the ring counit is the identity: this is the triangle identity of
 `f⁻¹ ⊣ f_*`, the underlying map of the ring counit being the counit. -/
 theorem unit_comp_pushforward_map_ringCounit :
-    f.adj.unit.app (Sheaf.ringSheaf (pushforwardRingSheaf f O)) ≫
+    f.adj.unit.app (CategoryTheory.Sheaf.ringSheaf (pushforwardRingSheaf f O)) ≫
       f.pushforward.map ((sheafCompose J (forget RingCat.{w})).map (ringCounit f O)) = 𝟙 _ := by
   rw [show (sheafCompose J (forget RingCat.{w})).map (ringCounit f O) =
-    f.adj.counit.app (Sheaf.ringSheaf O) from ringSheafMap_ringCounit f O]
-  exact f.adj.right_triangle_components (Sheaf.ringSheaf O)
+    f.adj.counit.app (CategoryTheory.Sheaf.ringSheaf O) from ringSheafMap_ringCounit f O]
+  exact f.adj.right_triangle_components (CategoryTheory.Sheaf.ringSheaf O)
 
 /-- **The ring counit of a closed immersion is an isomorphism.** If the direct image of sheaves of
 sets along `f` is fully faithful then the canonical map `f⁻¹f_*O ⟶ O` of sheaves of rings is an
@@ -153,31 +153,31 @@ variable {f O} (H : SheafOfModules.{w} (pushforwardRingSheaf f O))
 /-- The underlying sheaf of sets of `inverseImageModuleOverSource` is the inverse image of the
 underlying sheaf of sets. -/
 theorem moduleSheaf_inverseImageModuleOverSource :
-    Sheaf.moduleSheaf O (inverseImageModuleOverSource f O H) =
-      f.inverseImage.obj (Sheaf.moduleSheaf (pushforwardRingSheaf f O) H) :=
+    CategoryTheory.Sheaf.moduleSheaf O (inverseImageModuleOverSource f O H) =
+      f.inverseImage.obj (CategoryTheory.Sheaf.moduleSheaf (pushforwardRingSheaf f O) H) :=
   rfl
 
 /-- The unit of `f⁻¹ ⊣ f_*` is additive for the module structures of `H` and of the direct image of
 `inverseImageModuleOverSource H`. This is the additivity square of a morphism of sheaves of
 modules. -/
 theorem moduleAddHom_comp_unit :
-    Sheaf.moduleAddHom (pushforwardRingSheaf f O) H ≫
-        f.adj.unit.app (Sheaf.moduleSheaf (pushforwardRingSheaf f O) H) =
-      prod.map (f.adj.unit.app (Sheaf.moduleSheaf (pushforwardRingSheaf f O) H))
-          (f.adj.unit.app (Sheaf.moduleSheaf (pushforwardRingSheaf f O) H)) ≫
-        Sheaf.moduleAddHom (pushforwardRingSheaf f O)
+    CategoryTheory.Sheaf.moduleAddHom (pushforwardRingSheaf f O) H ≫
+        f.adj.unit.app (CategoryTheory.Sheaf.moduleSheaf (pushforwardRingSheaf f O) H) =
+      prod.map (f.adj.unit.app (CategoryTheory.Sheaf.moduleSheaf (pushforwardRingSheaf f O) H))
+          (f.adj.unit.app (CategoryTheory.Sheaf.moduleSheaf (pushforwardRingSheaf f O) H)) ≫
+        CategoryTheory.Sheaf.moduleAddHom (pushforwardRingSheaf f O)
           ((pushforwardModuleFunctor f O).obj (inverseImageModuleOverSource f O H)) := by
   have : PreservesLimits f.pushforward := f.adj.rightAdjoint_preservesLimits
-  have key := f.adj.binaryOp_comp_unit_id
-    (Sheaf.moduleAddHom (pushforwardRingSheaf f O) H)
-    (Sheaf.moduleAddHom (pullbackRingSheaf J f.inverseImage (pushforwardRingSheaf f O))
+  have key := (CategoryTheory.Adjunction.binaryOp_comp_unit_id f.adj
+    (CategoryTheory.Sheaf.moduleAddHom (pushforwardRingSheaf f O) H)
+    (CategoryTheory.Sheaf.moduleAddHom (pullbackRingSheaf J f.inverseImage (pushforwardRingSheaf f O))
       (pullbackModuleObj J f.inverseImage (pushforwardRingSheaf f O) H))
-    (moduleAdd_map_aux' J f.inverseImage (pushforwardRingSheaf f O) H)
+    (moduleAdd_map_aux' J f.inverseImage (pushforwardRingSheaf f O) H))
   have htarget := (IsIso.inv_comp_eq _).mpr
     (moduleAdd_map_aux' K f.pushforward O (inverseImageModuleOverSource f O H))
   exact key.trans (congrArg (fun m ↦ prod.map
-    (f.adj.unit.app (Sheaf.moduleSheaf (pushforwardRingSheaf f O) H))
-    (f.adj.unit.app (Sheaf.moduleSheaf (pushforwardRingSheaf f O) H)) ≫ m) htarget)
+    (f.adj.unit.app (CategoryTheory.Sheaf.moduleSheaf (pushforwardRingSheaf f O) H))
+    (f.adj.unit.app (CategoryTheory.Sheaf.moduleSheaf (pushforwardRingSheaf f O) H)) ≫ m) htarget)
 
 /-- The scalar multiplication of `inverseImageModuleOverSource H`, precomposed with the underlying
 map of the ring counit in the ring variable, is the scalar multiplication of the inverse image of
@@ -186,33 +186,33 @@ This is the hypothesis that `CategoryTheory.Adjunction.binaryOp_comp_unit` needs
 multiplication. -/
 theorem prodMap_ringCounit_comp_moduleSMulHom :
     prod.map ((sheafCompose J (forget RingCat.{w})).map (ringCounit f O))
-        (𝟙 (f.inverseImage.obj (Sheaf.moduleSheaf (pushforwardRingSheaf f O) H))) ≫
-      Sheaf.moduleSMulHom O (inverseImageModuleOverSource f O H) =
-        Sheaf.moduleSMulHom (pullbackRingSheaf J f.inverseImage (pushforwardRingSheaf f O))
+        (𝟙 (f.inverseImage.obj (CategoryTheory.Sheaf.moduleSheaf (pushforwardRingSheaf f O) H))) ≫
+      CategoryTheory.Sheaf.moduleSMulHom O (inverseImageModuleOverSource f O H) =
+        CategoryTheory.Sheaf.moduleSMulHom (pullbackRingSheaf J f.inverseImage (pushforwardRingSheaf f O))
           (pullbackModuleObj J f.inverseImage (pushforwardRingSheaf f O) H) := by
-  have hrs : Sheaf.moduleSMulHom O (inverseImageModuleOverSource f O H) =
+  have hrs : CategoryTheory.Sheaf.moduleSMulHom O (inverseImageModuleOverSource f O H) =
       prod.map ((sheafCompose J (forget RingCat.{w})).map (sourceScalarMap f O))
-          (𝟙 (f.inverseImage.obj (Sheaf.moduleSheaf (pushforwardRingSheaf f O) H))) ≫
-        Sheaf.moduleSMulHom (pullbackRingSheaf J f.inverseImage (pushforwardRingSheaf f O))
+          (𝟙 (f.inverseImage.obj (CategoryTheory.Sheaf.moduleSheaf (pushforwardRingSheaf f O) H))) ≫
+        CategoryTheory.Sheaf.moduleSMulHom (pullbackRingSheaf J f.inverseImage (pushforwardRingSheaf f O))
           (pullbackModuleObj J f.inverseImage (pushforwardRingSheaf f O) H) :=
     moduleSMulHom_restrictScalars _ _
   have e : prod.map ((sheafCompose J (forget RingCat.{w})).map (ringCounit f O))
-        (𝟙 (f.inverseImage.obj (Sheaf.moduleSheaf (pushforwardRingSheaf f O) H))) ≫
+        (𝟙 (f.inverseImage.obj (CategoryTheory.Sheaf.moduleSheaf (pushforwardRingSheaf f O) H))) ≫
       prod.map ((sheafCompose J (forget RingCat.{w})).map (sourceScalarMap f O))
-        (𝟙 (f.inverseImage.obj (Sheaf.moduleSheaf (pushforwardRingSheaf f O) H))) = 𝟙 _ := by
+        (𝟙 (f.inverseImage.obj (CategoryTheory.Sheaf.moduleSheaf (pushforwardRingSheaf f O) H))) = 𝟙 _ := by
     rw [prod.map_map, ringSheafMap_ringCounit_comp_sourceScalarMap, Category.comp_id,
       prod.map_id_id]
   refine (congrArg (fun m ↦ prod.map ((sheafCompose J (forget RingCat.{w})).map (ringCounit f O))
-    (𝟙 (f.inverseImage.obj (Sheaf.moduleSheaf (pushforwardRingSheaf f O) H))) ≫ m) hrs).trans ?_
+    (𝟙 (f.inverseImage.obj (CategoryTheory.Sheaf.moduleSheaf (pushforwardRingSheaf f O) H))) ≫ m) hrs).trans ?_
   refine (Category.assoc
     (prod.map ((sheafCompose J (forget RingCat.{w})).map (ringCounit f O))
-      (𝟙 (f.inverseImage.obj (Sheaf.moduleSheaf (pushforwardRingSheaf f O) H))))
+      (𝟙 (f.inverseImage.obj (CategoryTheory.Sheaf.moduleSheaf (pushforwardRingSheaf f O) H))))
     (prod.map ((sheafCompose J (forget RingCat.{w})).map (sourceScalarMap f O))
-      (𝟙 (f.inverseImage.obj (Sheaf.moduleSheaf (pushforwardRingSheaf f O) H))))
-    (Sheaf.moduleSMulHom (pullbackRingSheaf J f.inverseImage (pushforwardRingSheaf f O))
+      (𝟙 (f.inverseImage.obj (CategoryTheory.Sheaf.moduleSheaf (pushforwardRingSheaf f O) H))))
+    (CategoryTheory.Sheaf.moduleSMulHom (pullbackRingSheaf J f.inverseImage (pushforwardRingSheaf f O))
       (pullbackModuleObj J f.inverseImage (pushforwardRingSheaf f O) H))).symm.trans ?_
   refine (congrArg (fun m ↦ m ≫
-    Sheaf.moduleSMulHom (pullbackRingSheaf J f.inverseImage (pushforwardRingSheaf f O))
+    CategoryTheory.Sheaf.moduleSMulHom (pullbackRingSheaf J f.inverseImage (pushforwardRingSheaf f O))
       (pullbackModuleObj J f.inverseImage (pushforwardRingSheaf f O) H)) e).trans ?_
   exact Category.id_comp _
 
@@ -220,41 +220,41 @@ theorem prodMap_ringCounit_comp_moduleSMulHom :
 image of `inverseImageModuleOverSource H`. This is the scalar square of a morphism of sheaves of
 modules. -/
 theorem moduleSMulHom_comp_unit :
-    Sheaf.moduleSMulHom (pushforwardRingSheaf f O) H ≫
-        f.adj.unit.app (Sheaf.moduleSheaf (pushforwardRingSheaf f O) H) =
-      prod.map (𝟙 (Sheaf.ringSheaf (pushforwardRingSheaf f O)))
-          (f.adj.unit.app (Sheaf.moduleSheaf (pushforwardRingSheaf f O) H)) ≫
-        Sheaf.moduleSMulHom (pushforwardRingSheaf f O)
+    CategoryTheory.Sheaf.moduleSMulHom (pushforwardRingSheaf f O) H ≫
+        f.adj.unit.app (CategoryTheory.Sheaf.moduleSheaf (pushforwardRingSheaf f O) H) =
+      prod.map (𝟙 (CategoryTheory.Sheaf.ringSheaf (pushforwardRingSheaf f O)))
+          (f.adj.unit.app (CategoryTheory.Sheaf.moduleSheaf (pushforwardRingSheaf f O) H)) ≫
+        CategoryTheory.Sheaf.moduleSMulHom (pushforwardRingSheaf f O)
           ((pushforwardModuleFunctor f O).obj (inverseImageModuleOverSource f O H)) := by
   have : PreservesLimits f.pushforward := f.adj.rightAdjoint_preservesLimits
-  have key := f.adj.binaryOp_comp_unit
+  have key := (CategoryTheory.Adjunction.binaryOp_comp_unit f.adj
     ((sheafCompose J (forget RingCat.{w})).map (ringCounit f O))
-    (Sheaf.moduleSMulHom (pushforwardRingSheaf f O) H)
-    (Sheaf.moduleSMulHom O (inverseImageModuleOverSource f O H))
+    (CategoryTheory.Sheaf.moduleSMulHom (pushforwardRingSheaf f O) H)
+    (CategoryTheory.Sheaf.moduleSMulHom O (inverseImageModuleOverSource f O H))
     ((moduleSMul_map_aux' J f.inverseImage (pushforwardRingSheaf f O) H).trans
       (congrArg (fun m ↦ prodComparison f.inverseImage
-        (Sheaf.ringSheaf (pushforwardRingSheaf f O))
-        (Sheaf.moduleSheaf (pushforwardRingSheaf f O) H) ≫ m)
-        (prodMap_ringCounit_comp_moduleSMulHom H).symm))
+        (CategoryTheory.Sheaf.ringSheaf (pushforwardRingSheaf f O))
+        (CategoryTheory.Sheaf.moduleSheaf (pushforwardRingSheaf f O) H) ≫ m)
+        (prodMap_ringCounit_comp_moduleSMulHom H).symm)))
   rw [unit_comp_pushforward_map_ringCounit] at key
   have htarget := (IsIso.inv_comp_eq _).mpr
     (moduleSMul_map_aux' K f.pushforward O (inverseImageModuleOverSource f O H))
   exact key.trans (congrArg (fun m ↦ prod.map
-    (𝟙 (Sheaf.ringSheaf (pushforwardRingSheaf f O)))
-    (f.adj.unit.app (Sheaf.moduleSheaf (pushforwardRingSheaf f O) H)) ≫ m) htarget)
+    (𝟙 (CategoryTheory.Sheaf.ringSheaf (pushforwardRingSheaf f O)))
+    (f.adj.unit.app (CategoryTheory.Sheaf.moduleSheaf (pushforwardRingSheaf f O) H)) ≫ m) htarget)
 
 /-- The unit of `f⁻¹ ⊣ f_*` at the underlying sheaf of sets of `H`, read as a morphism of sheaves
 of `f_*O`-modules `H ⟶ f_*(f⁻¹H)`. -/
 noncomputable def unitModuleHom :
     H ⟶ (pushforwardModuleFunctor f O).obj (inverseImageModuleOverSource f O H) :=
-  homEquivSubtype.symm ⟨f.adj.unit.app (Sheaf.moduleSheaf (pushforwardRingSheaf f O) H),
+  homEquivSubtype.symm ⟨f.adj.unit.app (CategoryTheory.Sheaf.moduleSheaf (pushforwardRingSheaf f O) H),
     moduleAddHom_comp_unit H, moduleSMulHom_comp_unit H⟩
 
 /-- The underlying morphism of sheaves of sets of `unitModuleHom` is the unit of `f⁻¹ ⊣ f_*`. -/
 @[simp]
 theorem moduleSheafFunctor_map_unitModuleHom :
-    (Sheaf.moduleSheafFunctor (pushforwardRingSheaf f O)).map (unitModuleHom H) =
-      f.adj.unit.app (Sheaf.moduleSheaf (pushforwardRingSheaf f O) H) :=
+    (CategoryTheory.Sheaf.moduleSheafFunctor (pushforwardRingSheaf f O)).map (unitModuleHom H) =
+      f.adj.unit.app (CategoryTheory.Sheaf.moduleSheaf (pushforwardRingSheaf f O) H) :=
   rfl
 
 /-- **Essential surjectivity of the direct image on sheaves of modules.** If the underlying sheaf
@@ -266,15 +266,15 @@ The module over `O` is `inverseImageModuleOverSource H` and the isomorphism is `
 it is an isomorphism because its underlying morphism of sheaves of sets is the unit of
 `f⁻¹ ⊣ f_*`, which is an isomorphism exactly on the essential image of `f_*`. -/
 theorem essImage_pushforwardModuleFunctor
-    (hH : f.pushforward.essImage (Sheaf.moduleSheaf (pushforwardRingSheaf f O) H)) :
+    (hH : f.pushforward.essImage (CategoryTheory.Sheaf.moduleSheaf (pushforwardRingSheaf f O) H)) :
     (pushforwardModuleFunctor f O).essImage H := by
-  have hunit : IsIso (f.adj.unit.app (Sheaf.moduleSheaf (pushforwardRingSheaf f O) H)) :=
+  have hunit : IsIso (f.adj.unit.app (CategoryTheory.Sheaf.moduleSheaf (pushforwardRingSheaf f O) H)) :=
     f.adj.isIso_unit_app_iff_mem_essImage.mpr hH
-  have : IsIso ((Sheaf.moduleSheafFunctor (pushforwardRingSheaf f O)).map (unitModuleHom H)) := by
+  have : IsIso ((CategoryTheory.Sheaf.moduleSheafFunctor (pushforwardRingSheaf f O)).map (unitModuleHom H)) := by
     rw [moduleSheafFunctor_map_unitModuleHom]
     exact hunit
   have := isIso_of_reflects_iso (unitModuleHom H)
-    (Sheaf.moduleSheafFunctor (pushforwardRingSheaf f O))
+    (CategoryTheory.Sheaf.moduleSheafFunctor (pushforwardRingSheaf f O))
   exact ⟨inverseImageModuleOverSource f O H, ⟨(asIso (unitModuleHom H)).symm⟩⟩
 
 end Stacks.Sheaves.PushforwardEssentialImage

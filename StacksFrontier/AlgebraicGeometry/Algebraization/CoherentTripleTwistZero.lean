@@ -114,7 +114,7 @@ public theorem pullbackTensorModulesIso_rightUnitor {X S : Scheme.{u}} (g : X �
     (Scheme.Modules.pullback g).map (ρ_ A).hom =
       (pullbackTensorModulesIso g A (𝟙_ S.Modules)).hom ≫
         (((Scheme.Modules.pullback g).obj A : X.Modules) ◁
-          (Scheme.Modules.pullbackUnitIso g).hom) ≫
+          (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).hom) ≫
           (ρ_ ((Scheme.Modules.pullback g).obj A : X.Modules)).hom :=
   Stacks.PullbackTensorCoherence.pullbackTensorComparison_rightUnitor g.toLRSHom.toShHom A
 
@@ -146,9 +146,9 @@ public theorem alphaPow_zero {A : Type u} [CommRing A] [IsLocalRing A] {f : A}
     letI := hL.invertible_F
     letI := hL.invertible_F₀
     (hL.alphaPow 0).hom =
-      (Scheme.Modules.pullbackUnitIso (morphismRestrict (closedImmersion A f)
+      (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (morphismRestrict (closedImmersion A f)
           (Stacks.Divisors.puncturedSpectrum A))).hom ≫
-        (Scheme.Modules.pullbackUnitIso (puncturedClosedFibre A f).ι).inv := by
+        (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (puncturedClosedFibre A f).ι).inv := by
   let := hL.invertible_F
   let := hL.invertible_F₀
   let := isEquivalence_tensorRightFunctor_of_isInvertibleModule
@@ -163,11 +163,11 @@ public theorem alphaPow_zero {A : Type u} [CommRing A] [IsLocalRing A] {f : A}
     ((Scheme.Modules.pullback (puncturedClosedFibre A f).ι).obj L.F₀)
   have h1 : pullbackTensorPowSchemeIso (morphismRestrict (closedImmersion A f)
         (Stacks.Divisors.puncturedSpectrum A)) L.F 0 =
-      Scheme.Modules.pullbackUnitIso (morphismRestrict (closedImmersion A f)
+      AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (morphismRestrict (closedImmersion A f)
         (Stacks.Divisors.puncturedSpectrum A)) :=
     Stacks.SheafOfModules.TensorPower.mapTensorPowerIso_zero _ _ _ _ _ _ _ _
   have h2 : pullbackTensorPowSchemeIso (puncturedClosedFibre A f).ι L.F₀ 0 =
-      Scheme.Modules.pullbackUnitIso (puncturedClosedFibre A f).ι :=
+      AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (puncturedClosedFibre A f).ι :=
     Stacks.SheafOfModules.TensorPower.mapTensorPowerIso_zero _ _ _ _ _ _ _ _
   have h3 : tensorPowSchemeCongr (puncturedClosedFibre A f).toScheme L.alpha 0 = Iso.refl _ :=
     Stacks.SheafOfModules.TensorPower.tensorPowerCongr_zero
@@ -240,20 +240,20 @@ private theorem alpha_twistZ_zero_rightUnitor_hmid {A : Type u} [CommRing A]
     letI := hL.invertible_F₀
     (Scheme.Modules.pullback (morphismRestrict (closedImmersion A f)
         (Stacks.Divisors.puncturedSpectrum A))).obj T.F ◁
-        (Scheme.Modules.pullbackUnitIso (morphismRestrict (closedImmersion A f)
+        (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (morphismRestrict (closedImmersion A f)
           (Stacks.Divisors.puncturedSpectrum A))).hom ≫
       (ρ_ ((Scheme.Modules.pullback (morphismRestrict (closedImmersion A f)
           (Stacks.Divisors.puncturedSpectrum A))).obj T.F)).hom ≫ T.alpha.hom =
     (T.alpha.hom ⊗ₘ (hL.alphaPow 0).hom) ≫
       (Scheme.Modules.pullback (puncturedClosedFibre A f).ι).obj T.F₀ ◁
-          (Scheme.Modules.pullbackUnitIso (puncturedClosedFibre A f).ι).hom ≫
+          (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (puncturedClosedFibre A f).ι).hom ≫
         (ρ_ ((Scheme.Modules.pullback (puncturedClosedFibre A f).ι).obj T.F₀)).hom :=
   have := hL.invertible_F
   have := hL.invertible_F₀
   rightUnitor_whiskerLeft_square T.alpha.hom
-    (Scheme.Modules.pullbackUnitIso (morphismRestrict (closedImmersion A f)
+    (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (morphismRestrict (closedImmersion A f)
       (Stacks.Divisors.puncturedSpectrum A))).hom
-    (Scheme.Modules.pullbackUnitIso (puncturedClosedFibre A f).ι)
+    (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (puncturedClosedFibre A f).ι)
     (hL.alphaPow 0).hom (alphaPow_zero hL)
 
 /-- The left-hand half of the assembly of
@@ -272,7 +272,7 @@ private theorem alpha_twistZ_zero_rightUnitor_left {A : Type u} [CommRing A]
           (𝟙_ (Stacks.Divisors.puncturedSpectrum A).toScheme.Modules)).hom ≫
       (T.alpha.hom ⊗ₘ (hL.alphaPow 0).hom) ≫
         (Scheme.Modules.pullback (puncturedClosedFibre A f).ι).obj T.F₀ ◁
-            (Scheme.Modules.pullbackUnitIso (puncturedClosedFibre A f).ι).hom ≫
+            (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (puncturedClosedFibre A f).ι).hom ≫
           (ρ_ ((Scheme.Modules.pullback (puncturedClosedFibre A f).ι).obj T.F₀)).hom :=
   have := hL.invertible_F
   have := hL.invertible_F₀

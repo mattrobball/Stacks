@@ -50,6 +50,7 @@ carries perfect objects to perfect objects.
 * [Stacks Project, Tag 08EB](https://stacks.math.columbia.edu/tag/08EB)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAssociatedModule
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -60,35 +61,36 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped IsMulCommutative
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance] SmallEtale.preservesFiniteLimits_associatedModule
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
 
 /-- The isomorphism `T₀ ≅ Spec Γ(T₀, 𝒪)` of the ringed spaces underlying an affine scheme. -/
-abbrev chartSpecIso [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] :
+abbrev chartSpecIso [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] :
     ((BigFppfOver.toScheme B S hS).obj T).toLocallyRingedSpace.toRingedSpace ≅
-      (Spec Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)).toLocallyRingedSpace.toRingedSpace :=
+      (AlgebraicGeometry.Spec Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)).toLocallyRingedSpace.toRingedSpace :=
   Stacks.Cohomology.TransportAlongIso.ringedSpaceIsoOfSchemeIso
     ((BigFppfOver.toScheme B S hS).obj T).isoSpec
 
-variable [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+variable [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
 
 /-- The associated sheaf on `Spec A`, as a functor to modules over the structure sheaf of the
 underlying ringed space. -/
 abbrev chartTilde :
     ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) ⥤
       SheafOfModules.{u} (structureSheafRing
-        (Spec Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)).toLocallyRingedSpace.toRingedSpace) :=
-  tilde.functor Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)
+        (AlgebraicGeometry.Spec Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)).toLocallyRingedSpace.toRingedSpace) :=
+  AlgebraicGeometry.tilde.functor Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)
 
 /-- The comparison `ε^*`, as a functor out of modules over the structure sheaf of the ringed
 space underlying `T₀`. -/
@@ -100,31 +102,31 @@ abbrev chartAssociated :
 
 /-- The associated-sheaf functor on `Spec A` is additive. -/
 instance : (chartTilde B S hS T).Additive :=
-  inferInstanceAs (tilde.functor _).Additive
+  inferInstanceAs (AlgebraicGeometry.tilde.functor _).Additive
 
 /-- The associated-sheaf functor on `Spec A` preserves finite limits. -/
 instance : PreservesFiniteLimits (chartTilde B S hS T) :=
   have := AlgebraicGeometry.tilde.preservesFiniteLimits Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)
-  inferInstanceAs (PreservesFiniteLimits (tilde.functor _))
+  inferInstanceAs (PreservesFiniteLimits (AlgebraicGeometry.tilde.functor _))
 
 /-- The associated-sheaf functor on `Spec A` preserves finite colimits. -/
 instance : PreservesFiniteColimits (chartTilde B S hS T) :=
   have := Stacks.AffineTilde.preservesFiniteColimits_tildeFunctor
     Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)
-  inferInstanceAs (PreservesFiniteColimits (tilde.functor _))
+  inferInstanceAs (PreservesFiniteColimits (AlgebraicGeometry.tilde.functor _))
 
 /-- The associated-sheaf functor on `Spec A` preserves colimits. -/
 instance : PreservesColimitsOfSize.{u, u} (chartTilde B S hS T) :=
-  inferInstanceAs (PreservesColimitsOfSize.{u, u} (tilde.functor _))
+  inferInstanceAs (PreservesColimitsOfSize.{u, u} (AlgebraicGeometry.tilde.functor _))
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
 /-- The comparison `ε^*` is additive. -/
 theorem additive_chartAssociated : (chartAssociated B S hS T).Additive :=
   inferInstanceAs (representedAssociatedModule B S hS T _).Additive
 
 attribute [local instance] AlgebraicGeometry.Space.additive_chartAssociated
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
 /-- The comparison `ε^*` preserves finite limits. -/
 theorem preservesFiniteLimits_chartAssociated : PreservesFiniteLimits (chartAssociated B S hS T) :=
   inferInstanceAs (PreservesFiniteLimits (SmallEtale.associatedModule (associatedBigEtaleSite B)
@@ -132,7 +134,7 @@ theorem preservesFiniteLimits_chartAssociated : PreservesFiniteLimits (chartAsso
 
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_chartAssociated
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
 /-- The comparison `ε^*` preserves finite colimits. -/
 theorem preservesFiniteColimits_chartAssociated :
     PreservesFiniteColimits (chartAssociated B S hS T) :=
@@ -236,7 +238,7 @@ def chartRingModelDerivedIso (M : DerivedCategory (ModuleCat.{u}
       (representedDerivedAssociatedModule B S hS T).obj
         ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
           (chartSpecIso B S hS T).hom).obj
-          ((tilde.functor Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)).mapDerivedCategory.obj M)) :=
+          ((AlgebraicGeometry.tilde.functor Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)).mapDerivedCategory.obj M)) :=
   (Stacks.DerivedCategoryComparisons.mapDerivedCategoryCompIso (chartTilde B S hS T)
       (RingedSpaceModuleAdjunction.modulePullback (chartSpecIso B S hS T).hom ⋙
         chartAssociated B S hS T)).app M ≪≫
@@ -268,7 +270,7 @@ theorem exists_chartRingModel_iso
       Nonempty ((representedDerivedAssociatedModule B S hS T).obj ω ≅ K) ∧
       Nonempty ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
           (chartSpecIso B S hS T).inv).obj ω ≅
-        (tilde.functor Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)).mapDerivedCategory.obj M) ∧
+        (AlgebraicGeometry.tilde.functor Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)).mapDerivedCategory.obj M) ∧
       Nonempty ((chartRingModel B S hS T).mapDerivedCategory.obj M ≅ K) := by
   obtain ⟨ω, hωqc, ⟨eω⟩⟩ := exists_representedDerivedAssociatedModule_iso B S hS T K hK
   have hqc' := fun i : ℤ =>
@@ -307,7 +309,7 @@ theorem isPseudoCoherent_of_chartRingModel
     (M : DerivedCategory (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)))
     (e : (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
           (chartSpecIso B S hS T).inv).obj ω ≅
-        (tilde.functor Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)).mapDerivedCategory.obj M)
+        (AlgebraicGeometry.tilde.functor Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)).mapDerivedCategory.obj M)
     (hω : RingedSpace.IsPseudoCoherent
       (X := ((BigFppfOver.toScheme B S hS).obj T).toRingedSpace) ω) :
     StacksDraft.PseudoCoherence.IsPseudoCoherent M := by
@@ -318,3 +320,4 @@ theorem isPseudoCoherent_of_chartRingModel
 end AlgebraicGeometry.Space
 
 end
+end Stacks

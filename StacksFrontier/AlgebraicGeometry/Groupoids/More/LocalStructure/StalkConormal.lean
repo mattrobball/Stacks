@@ -44,6 +44,7 @@ it is `ℤ`-linear; an equality of such maps is exactly an equality of the under
 on `I/I²`, which is what the statements about a groupoid scheme at an identity need.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -51,96 +52,97 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- The stalk map of `f : X ⟶ Y` at `x : X`, written out of the stalk of `Y` at a point `y`
 given together with a proof that `f x = y`. -/
-noncomputable def stalkMapAt {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) (y : Y) (h : f x = y) :
+noncomputable def stalkMapAt {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) (y : Y) (h : f x = y) :
     Y.presheaf.stalk y →+* X.presheaf.stalk x :=
   (eqToHom (congrArg Y.presheaf.stalk h.symm) ≫ f.stalkMap x).hom
 
 /-- The underlying ring maps of the stalk maps of `f` and `g` compose to that of `f ≫ g`. -/
-private theorem comp_stalkMap_hom {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (x : X) :
+private theorem comp_stalkMap_hom {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (x : X) :
     (f.stalkMap x).hom.comp (g.stalkMap (f x)).hom = ((f ≫ g).stalkMap x).hom := by
-  rw [Scheme.Hom.stalkMap_comp]
+  rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
   rfl
 
 /-- The stalk maps at prescribed image points compose. -/
-theorem stalkMapAt_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (x : X) (y : Y) (z : Z)
+theorem stalkMapAt_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (x : X) (y : Y) (z : Z)
     (hf : f x = y) (hg : g y = z) :
-    (f.stalkMapAt x y hf).comp (g.stalkMapAt y z hg) =
-      (f ≫ g).stalkMapAt x z (by rw [Scheme.Hom.comp_apply, hf, hg]) := by
+    ((Hom.stalkMapAt f x y hf)).comp ((Hom.stalkMapAt g y z hg)) =
+      (Hom.stalkMapAt (f ≫ g) x z (by rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hf, hg])) := by
   subst y z
   exact comp_stalkMap_hom f g x
 
 /-- For a commuting triangle `d ≫ f = e` the stalk map of `e` at `x` is the stalk map of `f`
 at `d x` followed by the stalk map of `d` at `x`. -/
-theorem stalkMapAt_triangle {X Y Z : Scheme.{u}} (e : X ⟶ Y) (d : X ⟶ Z) (f : Z ⟶ Y)
+theorem stalkMapAt_triangle {X Y Z : AlgebraicGeometry.Scheme.{u}} (e : X ⟶ Y) (d : X ⟶ Z) (f : Z ⟶ Y)
     (h : d ≫ f = e) (x : X) :
-    (d.stalkMap x).hom.comp (f.stalkMapAt (d x) (e x) (by rw [← Scheme.Hom.comp_apply, h])) =
+    (d.stalkMap x).hom.comp ((Hom.stalkMapAt f (d x) (e x) (by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, h]))) =
       (e.stalkMap x).hom := by
   subst e
   exact comp_stalkMap_hom d f x
 
 /-- The stalk map of an identity morphism is the identity. -/
-theorem stalkMapAt_id (X : Scheme.{u}) (x : X) :
-    (𝟙 X : X ⟶ X).stalkMapAt x x rfl = RingHom.id (X.presheaf.stalk x) := by
+theorem stalkMapAt_id (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
+    (Hom.stalkMapAt (𝟙 X : X ⟶ X) x x rfl) = RingHom.id (X.presheaf.stalk x) := by
   unfold stalkMapAt
-  rw [Scheme.Hom.stalkMap_id]
+  rw [AlgebraicGeometry.Scheme.Hom.stalkMap_id]
   change (eqToHom (rfl : X.presheaf.stalk x = X.presheaf.stalk x) ≫ 𝟙 _).hom = _
   simp
 
 /-- Equal morphisms have equal stalk maps at a prescribed image point. -/
-theorem stalkMapAt_congr {X Y : Scheme.{u}} (f g : X ⟶ Y) (e : f = g) (x : X) (y : Y)
-    (hf : f x = y) (hg : g x = y) : f.stalkMapAt x y hf = g.stalkMapAt x y hg := by
+theorem stalkMapAt_congr {X Y : AlgebraicGeometry.Scheme.{u}} (f g : X ⟶ Y) (e : f = g) (x : X) (y : Y)
+    (hf : f x = y) (hg : g x = y) : (Hom.stalkMapAt f x y hf) = (Hom.stalkMapAt g x y hg) := by
   subst g
   obtain rfl : hf = hg := Subsingleton.elim _ _
   rfl
 
 /-- The stalk map of an identity morphism is the identity, for an arbitrary proof that the
 identity fixes the point. -/
-theorem stalkMapAt_id' (X : Scheme.{u}) (x : X) (h : (𝟙 X : X ⟶ X) x = x) :
-    (𝟙 X : X ⟶ X).stalkMapAt x x h = RingHom.id (X.presheaf.stalk x) := by
+theorem stalkMapAt_id' (X : AlgebraicGeometry.Scheme.{u}) (x : X) (h : (𝟙 X : X ⟶ X) x = x) :
+    (Hom.stalkMapAt (𝟙 X : X ⟶ X) x x h) = RingHom.id (X.presheaf.stalk x) := by
   obtain rfl : h = rfl := Subsingleton.elim _ _
   exact stalkMapAt_id X x
 
 /-- The stalk maps of the underlying morphisms of a composite in a slice category compose. -/
-theorem stalkMapAt_comp_left {S : Scheme.{u}} {X Y Z : Over S} (f : X ⟶ Y) (g : Y ⟶ Z)
+theorem stalkMapAt_comp_left {S : AlgebraicGeometry.Scheme.{u}} {X Y Z : Over S} (f : X ⟶ Y) (g : Y ⟶ Z)
     (x : X.left) (y : Y.left) (z : Z.left) (hf : f.left x = y) (hg : g.left y = z) :
-    (f.left.stalkMapAt x y hf).comp (g.left.stalkMapAt y z hg) =
-      (f ≫ g).left.stalkMapAt x z
-        (by rw [Over.comp_left, Scheme.Hom.comp_apply, hf, hg]) := by
+    ((Hom.stalkMapAt f.left x y hf)).comp ((Hom.stalkMapAt g.left y z hg)) =
+      (Hom.stalkMapAt (f ≫ g).left x z
+        (by rw [Over.comp_left, AlgebraicGeometry.Scheme.Hom.comp_apply, hf, hg])) := by
   simpa only [← Over.comp_left] using stalkMapAt_comp f.left g.left x y z hf hg
 
 /-- The conormal ideal of `e : X ⟶ Y` at a point `x` of its source: the kernel of the stalk
 map of `e` at `x`.  When `e` is a section of a morphism `Y ⟶ X`, the quotient `I/I²` by its
 square is the conormal module of `e` at `x`. -/
-noncomputable def conormalIdeal {X Y : Scheme.{u}} (e : X ⟶ Y) (x : X) :
+noncomputable def conormalIdeal {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ⟶ Y) (x : X) :
     Ideal (Y.presheaf.stalk (e x)) := RingHom.ker (e.stalkMap x).hom
 
 /-- The map of conormal modules attached to a commuting triangle `d ≫ f = e`: the stalk map of
 `f` carries the conormal ideal of `e` at `x` into the conormal ideal of `d` at `x`, hence
 induces a `ℤ`-linear map on the conormal modules. -/
-noncomputable def conormalMap {X Y Z : Scheme.{u}} (e : X ⟶ Y) (d : X ⟶ Z) (f : Z ⟶ Y)
+noncomputable def conormalMap {X Y Z : AlgebraicGeometry.Scheme.{u}} (e : X ⟶ Y) (d : X ⟶ Z) (f : Z ⟶ Y)
     (h : d ≫ f = e) (x : X) :
     (conormalIdeal e x).Cotangent →ₗ[ℤ] (conormalIdeal d x).Cotangent :=
   Ideal.mapCotangent _ _
-    (f.stalkMapAt (d x) (e x) (by rw [← Scheme.Hom.comp_apply, h])).toIntAlgHom
+    ((Hom.stalkMapAt f (d x) (e x) (by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, h]))).toIntAlgHom
     (by
       intro b hb
       change (d.stalkMap x).hom
-        (f.stalkMapAt (d x) (e x) (by rw [← Scheme.Hom.comp_apply, h]) b) = 0
+        ((Hom.stalkMapAt f (d x) (e x) (by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, h]) b)) = 0
       rw [← RingHom.comp_apply, stalkMapAt_triangle e d f h x]
       exact hb)
 
 /-- The conormal map of a commuting triangle on the class of an element of the conormal
 ideal. -/
-theorem conormalMap_toCotangent {X Y Z : Scheme.{u}} (e : X ⟶ Y) (d : X ⟶ Z) (f : Z ⟶ Y)
+theorem conormalMap_toCotangent {X Y Z : AlgebraicGeometry.Scheme.{u}} (e : X ⟶ Y) (d : X ⟶ Z) (f : Z ⟶ Y)
     (h : d ≫ f = e) (x : X) (y : conormalIdeal e x) :
     conormalMap e d f h x (Ideal.toCotangent (conormalIdeal e x) y) =
       Ideal.toCotangent (conormalIdeal d x)
-        ⟨f.stalkMapAt (d x) (e x) (by rw [← Scheme.Hom.comp_apply, h]) y, by
+        ⟨(Hom.stalkMapAt f (d x) (e x) (by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, h]) y), by
           change (d.stalkMap x).hom
-            (f.stalkMapAt (d x) (e x) (by rw [← Scheme.Hom.comp_apply, h]) y) = 0
+            ((Hom.stalkMapAt f (d x) (e x) (by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, h]) y)) = 0
           rw [← RingHom.comp_apply, stalkMapAt_triangle e d f h x]
           exact y.property⟩ :=
   rfl
@@ -148,3 +150,4 @@ theorem conormalMap_toCotangent {X Y Z : Scheme.{u}} (e : X ⟶ Y) (d : X ⟶ Z)
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

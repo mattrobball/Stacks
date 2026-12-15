@@ -47,29 +47,31 @@ composite through the residue field of the corresponding point of `Spec k`.
 * [Stacks Project, Tag 0C50](https://stacks.math.columbia.edu/tag/0C50)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The residue field of the spectrum of a field is canonically the field. -/
 noncomputable def specFieldResidueIso (K : Type u) [Field K]
-    (x : Spec (CommRingCat.of K)) :
-    (Spec (CommRingCat.of K)).residueField x ≅ CommRingCat.of K := by
+    (x : AlgebraicGeometry.Spec (CommRingCat.of K)) :
+    (AlgebraicGeometry.Spec (CommRingCat.of K)).residueField x ≅ CommRingCat.of K := by
   let : x.asIdeal.IsPrime := x.isPrime
-  exact Scheme.Spec.residueFieldIso (CommRingCat.of K) x ≪≫
+  exact AlgebraicGeometry.Scheme.Spec.residueFieldIso (CommRingCat.of K) x ≪≫
     (x.asIdeal.algEquivResidueFieldOfField.symm.toRingEquiv.toCommRingCatIso)
 
 /-- The identification of the residue field of `Spec K` with `K` is compatible with
 `Scheme.residueFieldCongr`. -/
 lemma specFieldResidueIso_congr (K : Type u) [Field K]
-    {s t : Spec (CommRingCat.of K)} (h : s = t) :
+    {s t : AlgebraicGeometry.Spec (CommRingCat.of K)} (h : s = t) :
     (specFieldResidueIso K t).inv ≫
-      ((Spec (CommRingCat.of K)).residueFieldCongr h).inv =
+      ((AlgebraicGeometry.Spec (CommRingCat.of K)).residueFieldCongr h).inv =
         (specFieldResidueIso K s).inv := by
   cases h
   simp
@@ -77,7 +79,7 @@ lemma specFieldResidueIso_congr (K : Type u) [Field K]
 /-- The pushout presentation of the base changed stalk agrees with the usual tensor product. -/
 noncomputable def stalkPushoutTensorIso
     {k K : Type u} [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (x : X) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X) :
     let R := X.presheaf.stalk x
     letI : Algebra k R :=
       (fieldToStalk f x).hom.toAlgebra
@@ -91,7 +93,7 @@ noncomputable def stalkPushoutTensorIso
 /-- The pushout presentation of the residue-field base change agrees with the tensor product. -/
 noncomputable def residuePushoutTensorIso
     {k K : Type u} [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (x : X) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X) :
     let R := X.residueField x
     letI : Algebra k R :=
       (fieldToResidue f x).hom.toAlgebra
@@ -106,7 +108,7 @@ noncomputable def residuePushoutTensorIso
 the first pushout inclusion. -/
 lemma stalkPushoutTensorIso_inl
     {k K : Type u} [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (x : X) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X) :
     let R := X.presheaf.stalk x
     letI : Algebra k R :=
       (fieldToStalk f x).hom.toAlgebra
@@ -122,7 +124,7 @@ lemma stalkPushoutTensorIso_inl
 the second pushout inclusion. -/
 lemma stalkPushoutTensorIso_inr
     {k K : Type u} [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (x : X) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X) :
     let R := X.presheaf.stalk x
     letI : Algebra k R :=
       (fieldToStalk f x).hom.toAlgebra
@@ -138,7 +140,7 @@ lemma stalkPushoutTensorIso_inr
 the first pushout inclusion. -/
 lemma residuePushoutTensorIso_inl
     {k K : Type u} [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (x : X) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X) :
     let R := X.residueField x
     letI : Algebra k R :=
       (fieldToResidue f x).hom.toAlgebra
@@ -154,7 +156,7 @@ lemma residuePushoutTensorIso_inl
 the second pushout inclusion. -/
 lemma residuePushoutTensorIso_inr
     {k K : Type u} [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (x : X) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X) :
     let R := X.residueField x
     letI : Algebra k R :=
       (fieldToResidue f x).hom.toAlgebra
@@ -168,50 +170,50 @@ lemma residuePushoutTensorIso_inr
 
 /-- The inverse of the residue field identification of `Spec K` at `s` is the germ followed by the
 residue map. -/
-private lemma specFieldResidueIso_inv_eq (K : Type u) [Field K] (s : Spec (CommRingCat.of K)) :
+private lemma specFieldResidueIso_inv_eq (K : Type u) [Field K] (s : AlgebraicGeometry.Spec (CommRingCat.of K)) :
     (specFieldResidueIso K s).inv =
-      (Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫
-        (Spec (CommRingCat.of K)).presheaf.germ ⊤ s trivial ≫
-          (Spec (CommRingCat.of K)).residue s := by
-  rw [← Scheme.Spec.algebraMap_residueFieldIso_inv]
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫
+        (AlgebraicGeometry.Spec (CommRingCat.of K)).presheaf.germ ⊤ s trivial ≫
+          (AlgebraicGeometry.Spec (CommRingCat.of K)).residue s := by
+  rw [← AlgebraicGeometry.Scheme.Spec.algebraMap_residueFieldIso_inv]
   rfl
 
 /-- The ground-field map to a residue field factors through the residue field of the base. -/
 lemma fieldToResidue_eq_residueFieldMap
-    {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (x : X) :
+    {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X) :
     fieldToResidue f x =
       (specFieldResidueIso k (f x)).inv ≫ f.residueFieldMap x := by
   rw [specFieldResidueIso_inv_eq]
   unfold fieldToResidue fieldToStalk
   have h₁ :
-      (Spec (CommRingCat.of k)).presheaf.germ ⊤ (f x) trivial ≫ f.stalkMap x =
+      (AlgebraicGeometry.Spec (CommRingCat.of k)).presheaf.germ ⊤ (f x) trivial ≫ f.stalkMap x =
         f.appTop ≫ X.presheaf.germ ⊤ x trivial := by
-    simpa only [Scheme.Hom.preimage_top] using f.germ_stalkMap ⊤ x trivial
+    simpa only [AlgebraicGeometry.Scheme.Hom.preimage_top] using f.germ_stalkMap ⊤ x trivial
   simp only [Category.assoc]
-  rw [← reassoc_of% h₁, Scheme.residue_residueFieldMap]
+  rw [← reassoc_of% h₁, AlgebraicGeometry.Scheme.residue_residueFieldMap]
 
 /-- For a map of field spectra, the ground-field map to the residue field is
 the field homomorphism followed by the canonical residue-field isomorphism. -/
 lemma fieldToResidue_specMap
     {k K : Type u} [Field k] [Field K] [Algebra k K]
-    (z : Spec (CommRingCat.of K)) :
+    (z : AlgebraicGeometry.Spec (CommRingCat.of K)) :
     fieldToResidue
-      (Spec.map (CommRingCat.ofHom (algebraMap k K))) z =
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) z =
       CommRingCat.ofHom (algebraMap k K) ≫ (specFieldResidueIso K z).inv := by
   unfold fieldToResidue fieldToStalk
   rw [specFieldResidueIso_inv_eq,
-    ← reassoc_of% Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (algebraMap k K))]
+    ← reassoc_of% AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (algebraMap k K))]
   simp only [Category.assoc]
 
 /-- The ground-field map to a residue field, expressed through the residue field of a point `s`
 of the base equal to the image of `x`. -/
 private lemma fieldToResidue_eq_comp_residueFieldCongr
-    {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (x : X)
-    {s : Spec (.of k)} (h : f x = s) :
+    {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X)
+    {s : AlgebraicGeometry.Spec (.of k)} (h : f x = s) :
     fieldToResidue f x =
       (specFieldResidueIso k s).inv ≫
-        ((Spec (.of k)).residueFieldCongr h).inv ≫ f.residueFieldMap x := by
+        ((AlgebraicGeometry.Spec (.of k)).residueFieldCongr h).inv ≫ f.residueFieldMap x := by
   rw [fieldToResidue_eq_residueFieldMap]
   simpa only [Category.assoc] using
     congrArg (· ≫ f.residueFieldMap x) (specFieldResidueIso_congr k h).symm
@@ -219,59 +221,59 @@ private lemma fieldToResidue_eq_comp_residueFieldCongr
 /-- The ground-field map is compatible with the first leg of the tensor product of residue
 fields attached to a triplet. -/
 lemma residueBaseChangeTensor_condition_left {k K : Type u} [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    (T : Scheme.Pullback.Triplet f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (T : AlgebraicGeometry.Scheme.Pullback.Triplet f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) :
     fieldToResidue f T.x ≫ 𝟙 _ =
       (specFieldResidueIso k T.s).inv ≫
-        ((Spec (.of k)).residueFieldCongr T.hx).inv ≫ f.residueFieldMap T.x := by
+        ((AlgebraicGeometry.Spec (.of k)).residueFieldCongr T.hx).inv ≫ f.residueFieldMap T.x := by
   rw [Category.comp_id, fieldToResidue_eq_comp_residueFieldCongr f T.x T.hx]
 
 /-- The field extension is compatible with the second leg of the tensor product of residue
 fields attached to a triplet. -/
 lemma residueBaseChangeTensor_condition_right {k K : Type u} [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    (T : Scheme.Pullback.Triplet f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (T : AlgebraicGeometry.Scheme.Pullback.Triplet f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) :
     CommRingCat.ofHom (algebraMap k K : k →+* K) ≫ (specFieldResidueIso K T.y).inv =
       (specFieldResidueIso k T.s).inv ≫
-        ((Spec (.of k)).residueFieldCongr T.hy).inv ≫
-          (Spec.map (CommRingCat.ofHom (algebraMap k K))).residueFieldMap T.y := by
+        ((AlgebraicGeometry.Spec (.of k)).residueFieldCongr T.hy).inv ≫
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))).residueFieldMap T.y := by
   rw [← fieldToResidue_specMap, fieldToResidue_eq_comp_residueFieldCongr _ T.y T.hy]
 
 /-- The comparison map from the pushout presentation of `κ(x) ⊗_k K` to the tensor product of
 residue fields attached to a point of the base change. -/
 noncomputable def residueBaseChangeTensorHom
     {k K : Type u} [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    (y : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (y : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u})) :
     pushout (fieldToResidue f
-          ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) y))
+          ((pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) y))
         (CommRingCat.ofHom (algebraMap k K : k →+* K)) ⟶
-      (Scheme.Pullback.Triplet.ofPoint y).tensor :=
+      (AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint y).tensor :=
   pushout.map _ _ _ _ (𝟙 _)
-    (specFieldResidueIso K (Scheme.Pullback.Triplet.ofPoint y).y).inv
-    (specFieldResidueIso k (Scheme.Pullback.Triplet.ofPoint y).s).inv
-    (residueBaseChangeTensor_condition_left f (Scheme.Pullback.Triplet.ofPoint y)).symm
-    (residueBaseChangeTensor_condition_right f (Scheme.Pullback.Triplet.ofPoint y)).symm
+    (specFieldResidueIso K (AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint y).y).inv
+    (specFieldResidueIso k (AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint y).s).inv
+    (residueBaseChangeTensor_condition_left f (AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint y)).symm
+    (residueBaseChangeTensor_condition_right f (AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint y)).symm
 
 /-- The comparison map `residueBaseChangeTensorHom` is an isomorphism. -/
 instance residueBaseChangeTensorHom_isIso
     {k K : Type u} [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    (y : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (y : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u})) :
     IsIso (residueBaseChangeTensorHom f y) :=
   pushout.map_isIso _ _ _ _ _ _ _
-    (residueBaseChangeTensor_condition_left f (Scheme.Pullback.Triplet.ofPoint y)).symm
-    (residueBaseChangeTensor_condition_right f (Scheme.Pullback.Triplet.ofPoint y)).symm
+    (residueBaseChangeTensor_condition_left f (AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint y)).symm
+    (residueBaseChangeTensor_condition_right f (AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint y)).symm
 
 /-- The residue-field tensor in the pullback carrier is the tensor product over the
 original ground field. -/
 noncomputable def residueBaseChangeTensorIso
     {k K : Type u} [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    (y : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (y : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u})) :
     residueBaseChangeRing (K := K) f
-      ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) y) ≅
-        (Scheme.Pullback.Triplet.ofPoint y).tensor :=
+      ((pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) y) ≅
+        (AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint y).tensor :=
   @asIso CommRingCat _ _ _ (residueBaseChangeTensorHom f y)
     (residueBaseChangeTensorHom_isIso f y)
 
@@ -279,20 +281,20 @@ noncomputable def residueBaseChangeTensorIso
 @[simp]
 lemma residueBaseChangeTensorIso_hom
     {k K : Type u} [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    (y : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (y : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u})) :
     (residueBaseChangeTensorIso f y).hom = residueBaseChangeTensorHom f y := rfl
 
 /-- On the residue-field factor, the comparison map is the first leg of the tensor product. -/
 @[simp]
 lemma inl_comp_residueBaseChangeTensorHom
     {k K : Type u} [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    (y : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (y : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u})) :
     pushout.inl (fieldToResidue f
-          ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) y))
+          ((pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) y))
         (CommRingCat.ofHom (algebraMap k K : k →+* K)) ≫
-      residueBaseChangeTensorHom f y = (Scheme.Pullback.Triplet.ofPoint y).tensorInl :=
+      residueBaseChangeTensorHom f y = (AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint y).tensorInl :=
   (pushout.inl_desc _ _ _).trans (Category.id_comp _)
 
 /-- On the extension-field factor, the comparison map is the second leg of the tensor product,
@@ -300,14 +302,14 @@ after identifying the residue field of the corresponding point of `Spec K`. -/
 @[simp]
 lemma inr_comp_residueBaseChangeTensorHom
     {k K : Type u} [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    (y : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (y : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u})) :
     pushout.inr (fieldToResidue f
-          ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) y))
+          ((pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) y))
         (CommRingCat.ofHom (algebraMap k K : k →+* K)) ≫
       residueBaseChangeTensorHom f y =
-        (specFieldResidueIso K (Scheme.Pullback.Triplet.ofPoint y).y).inv ≫
-          (Scheme.Pullback.Triplet.ofPoint y).tensorInr :=
+        (specFieldResidueIso K (AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint y).y).inv ≫
+          (AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint y).tensorInr :=
   pushout.inr_desc _ _ _
 
 /-- A map from the pushout presentation of `κ(x) ⊗_k K` to `κ(y)` whose two legs are the
@@ -315,45 +317,45 @@ residue-field maps of the projections equals `residueBaseChangeTensorIso` follow
 `Scheme.Pullback.ofPointTensor`. -/
 lemma residueBaseChangeTensorIso_comp_ofPointTensor
     {k K : Type u} [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    (y : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}))
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (y : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u}))
     (ψ : residueBaseChangeRing (K := K) f
-      ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) y) ⟶
-        (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}).residueField y)
+      ((pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) y) ⟶
+        (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u}).residueField y)
     (hl : pushout.inl (fieldToResidue f
-        ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) y))
+        ((pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) y))
         (CommRingCat.ofHom (algebraMap k K : k →+* K)) ≫ ψ =
-        (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).residueFieldMap y)
+        (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).residueFieldMap y)
     (hr : pushout.inr (fieldToResidue f
-        ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) y))
+        ((pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) y))
         (CommRingCat.ofHom (algebraMap k K : k →+* K)) ≫ ψ =
         fieldToResidue
-          (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) y) :
-    (residueBaseChangeTensorIso f y).hom ≫ Scheme.Pullback.ofPointTensor y = ψ := by
-  have hfield : (specFieldResidueIso K (Scheme.Pullback.Triplet.ofPoint y).y).inv ≫
-      (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).residueFieldMap y =
-      fieldToResidue (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) y := by
+          (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) y) :
+    (residueBaseChangeTensorIso f y).hom ≫ AlgebraicGeometry.Scheme.Pullback.ofPointTensor y = ψ := by
+  have hfield : (specFieldResidueIso K (AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint y).y).inv ≫
+      (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).residueFieldMap y =
+      fieldToResidue (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) y := by
     rw [fieldToResidue_eq_residueFieldMap]
     rfl
   apply pushout.hom_ext
-  · have hinl : (Scheme.Pullback.Triplet.ofPoint y).tensorInl ≫
-        Scheme.Pullback.ofPointTensor y =
-        (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).residueFieldMap y :=
+  · have hinl : (AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint y).tensorInl ≫
+        AlgebraicGeometry.Scheme.Pullback.ofPointTensor y =
+        (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).residueFieldMap y :=
       pushout.inl_desc _ _ _
     refine (Category.assoc _ _ _).symm.trans ?_
-    refine (congrArg (fun q => q ≫ Scheme.Pullback.ofPointTensor y)
+    refine (congrArg (fun q => q ≫ AlgebraicGeometry.Scheme.Pullback.ofPointTensor y)
       (inl_comp_residueBaseChangeTensorHom f y)).trans ?_
     exact hinl.trans hl.symm
-  · have hinr : (Scheme.Pullback.Triplet.ofPoint y).tensorInr ≫
-        Scheme.Pullback.ofPointTensor y =
-        (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).residueFieldMap y :=
+  · have hinr : (AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint y).tensorInr ≫
+        AlgebraicGeometry.Scheme.Pullback.ofPointTensor y =
+        (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).residueFieldMap y :=
       pushout.inr_desc _ _ _
     refine (Category.assoc _ _ _).symm.trans ?_
-    refine (congrArg (fun q => q ≫ Scheme.Pullback.ofPointTensor y)
+    refine (congrArg (fun q => q ≫ AlgebraicGeometry.Scheme.Pullback.ofPointTensor y)
       (inr_comp_residueBaseChangeTensorHom f y)).trans ?_
     refine (Category.assoc _ _ _).trans ?_
     refine (congrArg (fun q => (specFieldResidueIso K
-      (Scheme.Pullback.Triplet.ofPoint y).y).inv ≫ q) hinr).trans ?_
+      (AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint y).y).inv ≫ q) hinr).trans ?_
     exact hfield.trans hr.symm
 
 /-- A commutative square of local rings induces an equivalence of its special fibres
@@ -526,21 +528,21 @@ induced by `y`. -/
 @[stacks 0C4Y "special_fibre"]
 noncomputable def specialFibreRingEquiv
     (k K : Type u) [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    (y : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})) :
-    let p := RingHom.ker (Scheme.Pullback.ofPointTensor y).hom
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (y : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u})) :
+    let p := RingHom.ker (AlgebraicGeometry.Scheme.Pullback.ofPointTensor y).hom
     letI : p.IsPrime := RingHom.ker_isPrime _
-    ((pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}).presheaf.stalk y ⧸
+    ((pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u}).presheaf.stalk y ⧸
         Ideal.map
-          ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).stalkMap y).hom
+          ((pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).stalkMap y).hom
           (IsLocalRing.maximalIdeal
             (X.presheaf.stalk
-              ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y)))) ≃+*
+              ((pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y)))) ≃+*
       Localization.AtPrime p := by
-  let g := Spec.map (CommRingCat.ofHom (algebraMap k K))
-  let Y := (pullback f g : Scheme.{u})
+  let g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
+  let Y := (pullback f g : AlgebraicGeometry.Scheme.{u})
   let F := pullback.fst f g
-  let x := (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) y
+  let x := (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) y
   have hθl := inl_comp_stalkBaseChangeResidueMap (K := K) f x
   have hθr := inr_comp_stalkBaseChangeResidueMap (K := K) f x
   have hψl := inl_comp_residueBaseChangeToResidueField f x y rfl
@@ -569,12 +571,12 @@ noncomputable def specialFibreRingEquiv
   let eA := stalkPushoutTensorIso (K := K) f x
   let eB := residuePushoutTensorIso (K := K) f x
   let eT := residueBaseChangeTensorIso f y
-  have hψ : eT.hom ≫ Scheme.Pullback.ofPointTensor y =
+  have hψ : eT.hom ≫ AlgebraicGeometry.Scheme.Pullback.ofPointTensor y =
       residueBaseChangeToResidueField f x y rfl := by
     apply residueBaseChangeTensorIso_comp_ofPointTensor f y
       (residueBaseChangeToResidueField f x y rfl)
     · dsimp only [x] at hψl
-      simpa only [Scheme.residueFieldCongr_refl, Iso.refl_hom, Category.id_comp] using hψl
+      simpa only [AlgebraicGeometry.Scheme.residueFieldCongr_refl, Iso.refl_hom, Category.id_comp] using hψl
     · exact hψr
   let J := (IsLocalRing.maximalIdeal R).map (algebraMap R (R ⊗[k] K))
   let τ : R ⊗[k] K →+* (X.residueField x ⊗[k] K) :=
@@ -667,76 +669,76 @@ noncomputable def specialFibreRingEquiv
       (algebraMap R (Localization.AtPrime q)) (RingEquiv.refl R) eS hsource
   let eQuot := localTensorSpecialFibreEquiv k R K (Y.residueField y) ρ ψ' hρ
   let eResid : (IsLocalRing.ResidueField R ⊗[k] K) ≃+*
-      (Scheme.Pullback.Triplet.ofPoint y).tensor :=
+      (AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint y).tensor :=
     (eB ≪≫ eT).commRingCatIsoToRingEquiv
   have hresPrime : RingHom.ker ψ' =
-      (RingHom.ker (Scheme.Pullback.ofPointTensor y).hom).comap eResid.toRingHom := by
+      (RingHom.ker (AlgebraicGeometry.Scheme.Pullback.ofPointTensor y).hom).comap eResid.toRingHom := by
     rw [RingHom.comap_ker]
     exact congrArg RingHom.ker (congrArg CommRingCat.Hom.hom
       (show eB.hom ≫ residueBaseChangeToResidueField f x y rfl =
-          (eB ≪≫ eT).hom ≫ Scheme.Pullback.ofPointTensor y by
+          (eB ≪≫ eT).hom ≫ AlgebraicGeometry.Scheme.Pullback.ofPointTensor y by
         simp only [Iso.trans_hom, Category.assoc, hψ]))
   let q₀ := RingHom.ker ψ'
   have : q₀.IsPrime := RingHom.ker_isPrime _
-  let p := RingHom.ker (Scheme.Pullback.ofPointTensor y).hom
+  let p := RingHom.ker (AlgebraicGeometry.Scheme.Pullback.ofPointTensor y).hom
   have : p.IsPrime := RingHom.ker_isPrime _
   let ePrime : Localization.AtPrime q₀ ≃+* Localization.AtPrime p :=
     Localization.localRingEquiv q₀ p eResid hresPrime
   exact eFibre.trans (eQuot.trans ePrime)
 
 /-- A point of the spectrum of a commutative ring is a prime ideal. -/
-local instance primeSpectrum_isPrime (R : CommRingCat.{u}) (z : Spec R) :
+local instance primeSpectrum_isPrime (R : CommRingCat.{u}) (z : AlgebraicGeometry.Spec R) :
     z.asIdeal.IsPrime := z.isPrime
 
 /-- Under the identifications `k ≃ κ(s)` and `K ≃ κ(y)`, the residue-field map of
 `Spec K → Spec k` at `y` is the field extension `k → K`. -/
 private lemma residueFieldMap_specAlgebraMap_comp_residueFieldEquiv
     (k K : Type u) [Field k] [Field K] [Algebra k K]
-    (s : Spec (.of k)) (y : Spec (.of K)) [s.asIdeal.IsPrime] [y.asIdeal.IsPrime]
-    (h : Spec.map (CommRingCat.ofHom (algebraMap k K)) y = s) :
-    (((Spec.map (CommRingCat.ofHom (algebraMap k K))).residueFieldMap y).hom.comp
-        ((Spec (.of k)).residueFieldCongr h).inv.hom).comp
+    (s : AlgebraicGeometry.Spec (.of k)) (y : AlgebraicGeometry.Spec (.of K)) [s.asIdeal.IsPrime] [y.asIdeal.IsPrime]
+    (h : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)) y = s) :
+    (((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))).residueFieldMap y).hom.comp
+        ((AlgebraicGeometry.Spec (.of k)).residueFieldCongr h).inv.hom).comp
       ((s.asIdeal.algEquivResidueFieldOfField).toRingEquiv.trans
-        (Scheme.Spec.residueFieldIso (.of k) s).symm.commRingCatIsoToRingEquiv) =
+        (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of k) s).symm.commRingCatIsoToRingEquiv) =
       ((y.asIdeal.algEquivResidueFieldOfField).toRingEquiv.trans
-        (Scheme.Spec.residueFieldIso (.of K) y).symm.commRingCatIsoToRingEquiv).toRingHom.comp
+        (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of K) y).symm.commRingCatIsoToRingEquiv).toRingHom.comp
         (algebraMap k K) := by
-  let g := Spec.map (CommRingCat.ofHom (algebraMap k K))
+  let g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
   have : (g y).asIdeal.IsPrime := (g y).isPrime
-  let eR : k ≃+* (Spec (.of k)).residueField s :=
+  let eR : k ≃+* (AlgebraicGeometry.Spec (.of k)).residueField s :=
     (s.asIdeal.algEquivResidueFieldOfField).toRingEquiv.trans
-      (Scheme.Spec.residueFieldIso (.of k) s).symm.commRingCatIsoToRingEquiv
-  let eC : K ≃+* (Spec (.of K)).residueField y :=
+      (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of k) s).symm.commRingCatIsoToRingEquiv
+  let eC : K ≃+* (AlgebraicGeometry.Spec (.of K)).residueField y :=
     (y.asIdeal.algEquivResidueFieldOfField).toRingEquiv.trans
-      (Scheme.Spec.residueFieldIso (.of K) y).symm.commRingCatIsoToRingEquiv
-  let eRg : k ≃+* (Spec (.of k)).residueField (g y) :=
+      (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of K) y).symm.commRingCatIsoToRingEquiv
+  let eRg : k ≃+* (AlgebraicGeometry.Spec (.of k)).residueField (g y) :=
     ((g y).asIdeal.algEquivResidueFieldOfField).toRingEquiv.trans
-      (Scheme.Spec.residueFieldIso (.of k) (g y)).symm.commRingCatIsoToRingEquiv
+      (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of k) (g y)).symm.commRingCatIsoToRingEquiv
   ext z
-  apply (Scheme.Spec.residueFieldIso (.of K) y).commRingCatIsoToRingEquiv.injective
+  apply (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of K) y).commRingCatIsoToRingEquiv.injective
   have hbridge := specResidueFieldMap_bridge
     (CommRingCat.ofHom (algebraMap k K)) y
   have hbridge' := congrArg
     (fun φ => φ ((g y).asIdeal.algEquivResidueFieldOfField z)) hbridge
   have hbridge'' :
-      (Scheme.Spec.residueFieldIso (.of K) y).commRingCatIsoToRingEquiv
+      (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of K) y).commRingCatIsoToRingEquiv
         ((g.residueFieldMap y).hom (eRg z)) =
       y.asIdeal.algEquivResidueFieldOfField (algebraMap k K z) := by
     rw [Ideal.algEquivResidueFieldOfField_apply,
       Ideal.ResidueField.map_algebraMap] at hbridge'
-    change (Scheme.Spec.residueFieldIso (.of K) y).hom.hom
+    change (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of K) y).hom.hom
         ((g.residueFieldMap y).hom
-          ((Scheme.Spec.residueFieldIso (.of k) (g y)).inv.hom
+          ((AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of k) (g y)).inv.hom
             ((g y).asIdeal.algEquivResidueFieldOfField z))) =
       (algebraMap K y.asIdeal.ResidueField) (algebraMap k K z) at hbridge'
     simpa [eRg, CategoryTheory.Iso.commRingCatIsoToRingEquiv,
       Ideal.algEquivResidueFieldOfField_apply] using hbridge'
-  have htransport : (Scheme.residueFieldCongr h).inv.hom (eR z) = eRg z := by
-    simpa [eR, eRg, Scheme.residueFieldCongr] using
+  have htransport : (AlgebraicGeometry.Scheme.residueFieldCongr h).inv.hom (eR z) = eRg z := by
+    simpa [eR, eRg, AlgebraicGeometry.Scheme.residueFieldCongr] using
       spec_residueFieldEquiv_congr k s (g y) h.symm z
-  change (Scheme.Spec.residueFieldIso (.of K) y).commRingCatIsoToRingEquiv
-      (g.residueFieldMap y ((Scheme.residueFieldCongr h).inv (eR z))) =
-    (Scheme.Spec.residueFieldIso (.of K) y).commRingCatIsoToRingEquiv
+  change (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of K) y).commRingCatIsoToRingEquiv
+      (g.residueFieldMap y ((AlgebraicGeometry.Scheme.residueFieldCongr h).inv (eR z))) =
+    (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of K) y).commRingCatIsoToRingEquiv
       (eC (algebraMap k K z))
   rw [htransport]
   exact hbridge''.trans (by
@@ -753,8 +755,8 @@ private lemma add_right_cancel_of_ne_top {a b c : WithBot ℕ∞} (hc : c ≠ �
 
 /-- The residue-field tensor of a triplet is the pushout of the residue-field maps, with the
 base residue field taken at the image of `x`. -/
-private lemma isPushout_residueFieldMap_tensor {X Y S : Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S}
-    (T : Scheme.Pullback.Triplet f g) :
+private lemma isPushout_residueFieldMap_tensor {X Y S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S}
+    (T : AlgebraicGeometry.Scheme.Pullback.Triplet f g) :
     IsPushout (CommRingCat.ofHom (f.residueFieldMap T.x).hom)
       (CommRingCat.ofHom ((g.residueFieldMap T.y).hom.comp
         (S.residueFieldCongr (T.hy.trans T.hx.symm)).inv.hom))
@@ -763,11 +765,11 @@ private lemma isPushout_residueFieldMap_tensor {X Y S : Scheme.{u}} {f : X ⟶ S
       (CommRingCat.ofHom ((f.residueFieldMap T.x).hom.comp (S.residueFieldCongr T.hx).inv.hom))
       (CommRingCat.ofHom ((g.residueFieldMap T.y).hom.comp (S.residueFieldCongr T.hy).inv.hom))
       T.tensorInl T.tensorInr := IsPushout.of_hasPushout _ _
-  apply hpo₀.of_iso (Scheme.residueFieldCongr T.hx.symm) (Iso.refl _) (Iso.refl _) (Iso.refl _)
+  apply hpo₀.of_iso (AlgebraicGeometry.Scheme.residueFieldCongr T.hx.symm) (Iso.refl _) (Iso.refl _) (Iso.refl _)
   · ext z
-    simp [Scheme.residueFieldCongr]
+    simp [AlgebraicGeometry.Scheme.residueFieldCongr]
   · ext z
-    simp [Scheme.residueFieldCongr]
+    simp [AlgebraicGeometry.Scheme.residueFieldCongr]
   · simp
   · simp
 
@@ -776,43 +778,43 @@ extension is the tensor product `κ(x) ⊗[k] K`.** Both are pushouts of the sam
 fields, so the comparison is a ring isomorphism. -/
 theorem nonempty_pullbackPointTensorRingEquiv
     (k K : Type u) [Field k] [Field K] [Algebra k K]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-    (y : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})) :
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (y : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u})) :
     letI x := (pullback.fst f
-      (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y
     letI : (f x).asIdeal.IsPrime := (f x).isPrime
     letI := ((CommRingCat.ofHom (algebraMap k (f x).asIdeal.ResidueField)) ≫
-      (Scheme.Spec.residueFieldIso (.of k) (f x)).inv ≫
+      (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of k) (f x)).inv ≫
       f.residueFieldMap x).hom.toAlgebra
-    Nonempty ((Scheme.Pullback.Triplet.ofPoint y).tensor ≃+*
+    Nonempty ((AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint y).tensor ≃+*
       TensorProduct k (X.residueField x) K) := by
-  let g := Spec.map (CommRingCat.ofHom (algebraMap k K))
-  let T := Scheme.Pullback.Triplet.ofPoint y
-  let R := (Spec (.of k)).residueField (f T.x)
+  let g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
+  let T := AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint y
+  let R := (AlgebraicGeometry.Spec (.of k)).residueField (f T.x)
   let A := X.residueField T.x
-  let C := (Spec (.of K)).residueField T.y
+  let C := (AlgebraicGeometry.Spec (.of K)).residueField T.y
   let hxy : g T.y = f T.x := T.hy.trans T.hx.symm
   let : T.y.asIdeal.IsPrime := T.y.isPrime
   let : (f T.x).asIdeal.IsPrime := (f T.x).isPrime
   let : (g T.y).asIdeal.IsPrime := (g T.y).isPrime
   let eR : k ≃+* R :=
     ((f T.x).asIdeal.algEquivResidueFieldOfField).toRingEquiv.trans
-      (Scheme.Spec.residueFieldIso (.of k) (f T.x)).symm.commRingCatIsoToRingEquiv
+      (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of k) (f T.x)).symm.commRingCatIsoToRingEquiv
   let eC : K ≃+* C :=
     (T.y.asIdeal.algEquivResidueFieldOfField).toRingEquiv.trans
-      (Scheme.Spec.residueFieldIso (.of K) T.y).symm.commRingCatIsoToRingEquiv
-  let eRg : k ≃+* (Spec (.of k)).residueField (g T.y) :=
+      (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of K) T.y).symm.commRingCatIsoToRingEquiv
+  let eRg : k ≃+* (AlgebraicGeometry.Spec (.of k)).residueField (g T.y) :=
     ((g T.y).asIdeal.algEquivResidueFieldOfField).toRingEquiv.trans
-      (Scheme.Spec.residueFieldIso (.of k) (g T.y)).symm.commRingCatIsoToRingEquiv
+      (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of k) (g T.y)).symm.commRingCatIsoToRingEquiv
   let a : R →+* A := (f.residueFieldMap T.x).hom
   let b : R →+* C := (g.residueFieldMap T.y).hom.comp
-    ((Spec (.of k)).residueFieldCongr hxy).inv.hom
+    ((AlgebraicGeometry.Spec (.of k)).residueFieldCongr hxy).inv.hom
   let i : A →+* T.tensor := T.tensorInl.hom
   let j : K →+* T.tensor := T.tensorInr.hom.comp eC
   have hpo : IsPushout (CommRingCat.ofHom a) (CommRingCat.ofHom b)
       T.tensorInl T.tensorInr := isPushout_residueFieldMap_tensor T
   let := ((CommRingCat.ofHom (algebraMap k (f T.x).asIdeal.ResidueField)) ≫
-    (Scheme.Spec.residueFieldIso (.of k) (f T.x)).inv ≫
+    (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of k) (f T.x)).inv ≫
     f.residueFieldMap T.x).hom.toAlgebra
   have hcommf : a.comp eR = algebraMap k A := RingHom.ext fun _ => rfl
   have hcommg : b.comp eR = eC.toRingHom.comp (algebraMap k K) :=
@@ -835,17 +837,17 @@ theorem nonempty_pullbackPointTensorRingEquiv
 
 private lemma pullback_point_tensor_isReduced
     (k K : Type u) [Field k] [Field K] [Algebra k K]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-    (y : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}))
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (y : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u}))
     (hreduced :
       let x := (pullback.fst f
-        (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y
       letI : (f x).asIdeal.IsPrime := (f x).isPrime
       letI := ((CommRingCat.ofHom (algebraMap k (f x).asIdeal.ResidueField)) ≫
-        (Scheme.Spec.residueFieldIso (.of k) (f x)).inv ≫
+        (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of k) (f x)).inv ≫
         f.residueFieldMap x).hom.toAlgebra
       _root_.IsReduced (TensorProduct k (X.residueField x) K)) :
-    _root_.IsReduced (Scheme.Pullback.Triplet.ofPoint y).tensor :=
+    _root_.IsReduced (AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint y).tensor :=
   (nonempty_pullbackPointTensorRingEquiv k K X f y).elim fun e =>
     isReduced_of_ringEquiv e hreduced
 
@@ -857,34 +859,34 @@ maximal ideal of `𝒪_{X, x}` generates the maximal ideal of `𝒪_{Y, y}`. -/
 @[stacks 0C50]
 theorem map_maximalIdeal_stalkMap_eq_of_isReduced_tensorProduct
     (k K : Type u) [Field k] [Field K] [Algebra k K]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f]
-    (y : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}))
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f]
+    (y : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u}))
     (hdim :
       ringKrullDim
           (X.presheaf.stalk
-            ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y)) =
+            ((pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y)) =
         ringKrullDim
-          ((pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).presheaf.stalk y))
+          ((pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).presheaf.stalk y))
     (hreduced :
       let x := (pullback.fst f
-        (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y
       letI : (f x).asIdeal.IsPrime := (f x).isPrime
       letI := ((CommRingCat.ofHom (algebraMap k (f x).asIdeal.ResidueField)) ≫
-        (Scheme.Spec.residueFieldIso (.of k) (f x)).inv ≫
+        (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of k) (f x)).inv ≫
         f.residueFieldMap x).hom.toAlgebra
       _root_.IsReduced (TensorProduct k (X.residueField x) K)) :
     Ideal.map
         ((pullback.fst f
-          (Spec.map (CommRingCat.ofHom (algebraMap k K)))).stalkMap y).hom
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).stalkMap y).hom
         (IsLocalRing.maximalIdeal
           (X.presheaf.stalk
             ((pullback.fst f
-              (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y))) =
+              (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y))) =
       IsLocalRing.maximalIdeal
-        ((pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).presheaf.stalk y) :=
-  let Y := (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})
-  let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  let g : Y ⟶ X := pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))
+        ((pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).presheaf.stalk y) :=
+  let Y := (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u})
+  let : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  let g : Y ⟶ X := pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
   let x := g.base y
   let I := Ideal.map (g.stalkMap y).hom (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
   let B := Y.presheaf.stalk y
@@ -894,7 +896,7 @@ theorem map_maximalIdeal_stalkMap_eq_of_isReduced_tensorProduct
     rw [← hdim] at hformula
     exact add_right_cancel_of_ne_top ringKrullDim_ne_top ringKrullDim_ne_bot
       (by simpa using hformula)
-  let p := RingHom.ker (Scheme.Pullback.ofPointTensor y).hom
+  let p := RingHom.ker (AlgebraicGeometry.Scheme.Pullback.ofPointTensor y).hom
   let : p.IsPrime := RingHom.ker_isPrime _
   let : _root_.IsReduced (B ⧸ I) := isReduced_of_ringEquiv
     (specialFibreRingEquiv k K f y) (isReduced_localizationPreserves (Ideal.primeCompl p) _
@@ -913,3 +915,4 @@ theorem map_maximalIdeal_stalkMap_eq_of_isReduced_tensorProduct
 end AlgebraicGeometry
 
 end
+end Stacks

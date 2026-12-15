@@ -91,13 +91,15 @@ file named above record that square, and the ring-level square it should follow 
 * [Stacks Project, Tag 03MB](https://stacks.math.columbia.edu/tag/03MB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **The transport of a submodule along an equality of submodules carries the inclusion to the
 inclusion.**  With the target submodule generalized the equality can be substituted, after which
@@ -108,7 +110,7 @@ theorem eqToHom_toSheafOfModules_comp_ι {C : Type*} [Category C] {J : Grothendi
   subst e
   simp
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces B S hS X.obj)
 
 /-- **The defining ideal sheaf of a closed subspace is the kernel of the structure projection.**
@@ -164,3 +166,4 @@ end Transport
 end AlgebraicGeometry.Space
 
 end
+end Stacks

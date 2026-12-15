@@ -44,19 +44,21 @@ The module universe is the universe `u` of the structure rings, where
 * [Stacks Project, Tag 0720](https://stacks.math.columbia.edu/tag/0720)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The Leray spectral sequence of a composite with an étale morphism collapses at a module
 acyclic for the étale direct image.**  Let `g : U ⟶ X` be étale, let `f : X ⟶ Y` be any morphism
@@ -76,7 +78,7 @@ noncomputable def rightDerivedModulePushforwardCompIsoOfIsEtale
   have := enoughInjectives_modules B S hS U.obj U.property
   have := enoughInjectives_modules B S hS X.obj X.property
   have := preservesInjectiveObjects_modulePushforward_of_isEtale B S hS g hg
-  (@Functor.rightDerivedIsoOfNatIso (Modules.{u, u} B S hS U.obj U.property) _ _
+  (@CategoryTheory.Functor.rightDerivedIsoOfNatIso (Modules.{u, u} B S hS U.obj U.property) _ _
       (hasInjectiveResolutions_modules B S hS U.obj U.property)
           (Modules.{u, u} B S hS Y.obj Y.property) _ _ _ _
       (modulePushforward_additive B S hS (g ≫ f)) inferInstance
@@ -87,3 +89,4 @@ noncomputable def rightDerivedModulePushforwardCompIsoOfIsEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -130,7 +130,7 @@ private lemma exists_closedSubgroupScheme_of_representsCentralPoints
     [IsClosedImmersion i.left]
     (hZ : ∀ (T : Over S) (h : T ⟶ G.X),
       (∃ z : T ⟶ Z, z ≫ i = h) ↔ IsCentralPoint G h) :
-    ∃ H : ClosedSubgroupScheme G,
+    ∃ H : AlgebraicGeometry.ClosedSubgroupScheme G,
       ∀ (T : Over S) (h : T ⟶ G.X),
         (∃ z : T ⟶ H.carrier.X, z ≫ H.ι.hom.hom = h) ↔ IsCentralPoint G h := by
   classical
@@ -157,7 +157,7 @@ private lemma exists_closedSubgroupScheme_of_representsCentralPoints
         CategoryTheory.Hom.mul_def] at hh
       convert hh using 1
       congr 1
-  let H : ClosedSubgroupScheme G :=
+  let H : AlgebraicGeometry.ClosedSubgroupScheme G :=
     { carrier := Grp.mk Z
       «ι» := Grp.homMk i
       isClosedImmersion := ‹IsClosedImmersion i.left› }
@@ -391,11 +391,11 @@ point of `A`".  The intersection of the `W` over all charts represents the centr
 theorem exists_closedSubgroupScheme_center {k : Type u} [Field k]
     (G : Grp (Over (Spec (.of k))))
     [LocallyOfFiniteType G.X.hom] :
-    ∃ Z : ClosedSubgroupScheme G,
+    ∃ Z : AlgebraicGeometry.ClosedSubgroupScheme G,
       ∀ (T : Over (Spec (.of k))) (h : T ⟶ G.X),
         (∃ z : T ⟶ Z.carrier.X, z ≫ Z.ι.hom.hom = h) ↔ IsCentralPoint G h := by
   classical
-  have : G.X.left.IsSeparated := isSeparated_of_groupScheme_over_field G
+  have : G.X.left.IsSeparated := AlgebraicGeometry.isSeparated_of_groupScheme_over_field G
   have : IsSeparated G.X.hom := inferInstance
   let A (j : G.X.left.affineCover.I₀) : Over (Spec (.of k)) :=
     Over.mk (G.X.left.affineCover.f j ≫ G.X.hom)

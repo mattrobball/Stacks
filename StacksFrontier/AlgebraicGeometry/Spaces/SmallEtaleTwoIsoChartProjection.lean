@@ -64,16 +64,18 @@ the affine charts to a surjective one — which is what finishes Stacks 04M6 —
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- For a representable morphism, the comparison of the direct image of sheaves of sets with
@@ -108,7 +110,7 @@ theorem smallBaseChangeSharp_app_apply (f : X ⟶ Y)
     ((sheafCompose (SmallEtale.topology B S hS Y.obj) (forget RingCat.{u})).map
         (smallBaseChangeSharp B S hS f hf)).hom.app (op V) s =
       (forget CommRingCat.{u}).map
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hf.snd V.obj.hom)).op) s :=
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hf.snd V.obj.hom)).op) s :=
   rfl
 
 /-- **The chart formula for `f^♯`, transported along the chart comparison.** For a representable
@@ -122,7 +124,7 @@ theorem chartComparison_structureSharp (f : X ⟶ Y)
         (((smallEtaleRingedTopos B S hS Y).forgetRing.map
           (smallEtaleRingedToposHom B S hS f).fSharp).hom.app (op V) s) =
       (forget CommRingCat.{u}).map
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hf.snd V.obj.hom)).op) s := by
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hf.snd V.obj.hom)).op) s := by
   let := isContinuous_smallBaseChange B S hS f hf
   have h1 := congrArg (fun m ↦ (sheafCompose (SmallEtale.topology B S hS Y.obj)
     (forget RingCat.{u})).map m) (structureSharp_comp_chartRanIso B S hS f hf)
@@ -149,10 +151,10 @@ theorem exists_smallBaseChange_iso_gamma_projection (a b : X ⟶ Y)
     ∃ e : smallBaseChange B S hS b hb ≅ smallBaseChange B S hS a ha,
       ∀ (V : SmallEtale B S hS Y.obj) (s : (structureSetSheaf B S hS Y).obj.obj (op V)),
         (forget CommRingCat.{u}).map
-            (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+            (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
               ((e.hom.app V).hom.left ≫ ha.snd V.obj.hom)).op) s =
           (forget CommRingCat.{u}).map
-            (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hb.snd V.obj.hom)).op) s := by
+            (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hb.snd V.obj.hom)).op) s := by
   let := isContinuous_smallBaseChange B S hS a ha
   let := isContinuous_smallBaseChange B S hS b hb
   let : (SmallEtale.topology B S hS X.obj).Subcanonical :=
@@ -178,7 +180,7 @@ theorem exists_smallBaseChange_iso_gamma_projection (a b : X ⟶ Y)
   have hLHS : (((chartComparison B S hS a ha).symm ≪≫ te ≪≫
         chartComparison B S hS b hb).hom.app H).hom.app (op V) xa =
       (forget CommRingCat.{u}).map
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hb.snd V.obj.hom)).op) s := by
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hb.snd V.obj.hom)).op) s := by
     have hc : ((chartComparison B S hS a ha).symm ≪≫ te ≪≫
           chartComparison B S hS b hb).hom =
         (chartComparison B S hS a ha).inv ≫ te.hom ≫
@@ -190,7 +192,7 @@ theorem exists_smallBaseChange_iso_gamma_projection (a b : X ⟶ Y)
     exact chartComparison_structureSharp B S hS b hb V s
   have hRHS : H.obj.map (op (e.hom.app V)) xa =
       (forget CommRingCat.{u}).map
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
           ((e.hom.app V).hom.left ≫ ha.snd V.obj.hom)).op) s := by
     rw [hxa, chartComparison_structureSharp B S hS a ha V s]
     rfl
@@ -199,3 +201,4 @@ theorem exists_smallBaseChange_iso_gamma_projection (a b : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

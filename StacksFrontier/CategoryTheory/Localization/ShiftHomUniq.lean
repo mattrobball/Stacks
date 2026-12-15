@@ -35,18 +35,20 @@ themselves.
 * `CategoryTheory.homShiftEquivOfIsLocalization`: the displayed bijection.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v v₁ v₂ u u₁ u₂
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Category
+open _root_.CategoryTheory.Category
 
-variable {S : Type u} [Category.{v} S] [HasShift S ℤ]
-  {D₁ : Type u₁} [Category.{v₁} D₁] [HasShift D₁ ℤ]
-  {D₂ : Type u₂} [Category.{v₂} D₂] [HasShift D₂ ℤ]
-  (W : MorphismProperty S)
+variable {S : Type u} [CategoryTheory.Category.{v} S] [CategoryTheory.HasShift S ℤ]
+  {D₁ : Type u₁} [CategoryTheory.Category.{v₁} D₁] [CategoryTheory.HasShift D₁ ℤ]
+  {D₂ : Type u₂} [CategoryTheory.Category.{v₂} D₂] [CategoryTheory.HasShift D₂ ℤ]
+  (W : CategoryTheory.MorphismProperty S)
   (q₁ : S ⥤ D₁) [q₁.IsLocalization W] [q₁.CommShift ℤ]
   (q₂ : S ⥤ D₂) [q₂.IsLocalization W] [q₂.CommShift ℤ]
 
@@ -61,12 +63,13 @@ The comparison equivalence `CategoryTheory.Localization.uniq` has been contracte
 own full faithfulness, its characteristic isomorphism and its commutation with the shift. -/
 noncomputable def homShiftEquivOfIsLocalization (x y : S) (n : ℤ) :
     (q₁.obj x ⟶ (q₁.obj y)⟦n⟧) ≃ (q₂.obj x ⟶ (q₂.obj y)⟦n⟧) :=
-  letI := Functor.commShiftOfLocalization q₁ W ℤ q₂ (Localization.uniq q₁ q₂ W).functor
-  (Functor.FullyFaithful.ofFullyFaithful (Localization.uniq q₁ q₂ W).functor).homEquiv.trans
-    (Iso.homCongr ((Localization.compUniqFunctor q₁ q₂ W).app x)
-      (((Localization.uniq q₁ q₂ W).functor.commShiftIso n).app (q₁.obj y) ≪≫
-        (shiftFunctor D₂ n).mapIso ((Localization.compUniqFunctor q₁ q₂ W).app y)))
+  letI := CategoryTheory.Functor.commShiftOfLocalization q₁ W ℤ q₂ (CategoryTheory.Localization.uniq q₁ q₂ W).functor
+  (CategoryTheory.Functor.FullyFaithful.ofFullyFaithful (CategoryTheory.Localization.uniq q₁ q₂ W).functor).homEquiv.trans
+    (CategoryTheory.Iso.homCongr ((CategoryTheory.Localization.compUniqFunctor q₁ q₂ W).app x)
+      (((CategoryTheory.Localization.uniq q₁ q₂ W).functor.commShiftIso n).app (q₁.obj y) ≪≫
+        (CategoryTheory.shiftFunctor D₂ n).mapIso ((CategoryTheory.Localization.compUniqFunctor q₁ q₂ W).app y)))
 
 end CategoryTheory
 
 end
+end Stacks

@@ -97,7 +97,7 @@ theorem pullback_snd_comp_eq_pullback_fst_comp {X Y S : Scheme.{u}} (f : Y ⟶ X
 /-- Above every point `y` of `Y` the fibre square has a point whose first projection is `y` and
 whose second projection is the chosen preimage of the image of `y`. -/
 theorem exists_fibrePoint_envelopePointLift {X Y : Scheme.{u}} (f : Y ⟶ X)
-    (hcd : IsCompletelyDecomposed f) (y : Y) :
+    (hcd : AlgebraicGeometry.IsCompletelyDecomposed f) (y : Y) :
     ∃ z : (pullback f f : Scheme), (pullback.fst f f).base z = y ∧
       (pullback.snd f f).base z = envelopePointLift f hcd (f.base y) :=
   Scheme.Pullback.exists_preimage_pullback y (envelopePointLift f hcd (f.base y))
@@ -109,7 +109,7 @@ open scoped Classical in
 /-- The coefficient function of the lifted cycle on the fibre square: at a point whose second
 projection is the chosen preimage of the image of its first projection it is the coefficient of
 `c` at that first projection, and it vanishes elsewhere. -/
-def envelopeFibreCycleCoeff {X Y : Scheme.{u}} (f : Y ⟶ X) (hcd : IsCompletelyDecomposed f)
+def envelopeFibreCycleCoeff {X Y : Scheme.{u}} (f : Y ⟶ X) (hcd : AlgebraicGeometry.IsCompletelyDecomposed f)
     (c : AlgebraicCycle Y ℤ) (z : (pullback f f : Scheme)) : ℤ :=
   if (pullback.snd f f).base z =
       envelopePointLift f hcd (f.base ((pullback.fst f f).base z))
@@ -118,14 +118,14 @@ def envelopeFibreCycleCoeff {X Y : Scheme.{u}} (f : Y ⟶ X) (hcd : IsCompletely
 /-- At a point whose second projection is the chosen preimage of the image of its first
 projection the lifted coefficient is the coefficient of `c`. -/
 theorem envelopeFibreCycleCoeff_of_eq {X Y : Scheme.{u}} (f : Y ⟶ X)
-    (hcd : IsCompletelyDecomposed f) (c : AlgebraicCycle Y ℤ) {z : (pullback f f : Scheme)}
+    (hcd : AlgebraicGeometry.IsCompletelyDecomposed f) (c : AlgebraicCycle Y ℤ) {z : (pullback f f : Scheme)}
     (hz : (pullback.snd f f).base z =
       envelopePointLift f hcd (f.base ((pullback.fst f f).base z))) :
     envelopeFibreCycleCoeff f hcd c z = c ((pullback.fst f f).base z) := ite_eq_left hz
 
 /-- At every other point the lifted coefficient vanishes. -/
 theorem envelopeFibreCycleCoeff_of_ne {X Y : Scheme.{u}} (f : Y ⟶ X)
-    (hcd : IsCompletelyDecomposed f) (c : AlgebraicCycle Y ℤ) {z : (pullback f f : Scheme)}
+    (hcd : AlgebraicGeometry.IsCompletelyDecomposed f) (c : AlgebraicCycle Y ℤ) {z : (pullback f f : Scheme)}
     (hz : (pullback.snd f f).base z ≠
       envelopePointLift f hcd (f.base ((pullback.fst f f).base z))) :
     envelopeFibreCycleCoeff f hcd c z = 0 := ite_eq_right hz
@@ -133,7 +133,7 @@ theorem envelopeFibreCycleCoeff_of_ne {X Y : Scheme.{u}} (f : Y ⟶ X)
 /-- A point carrying a nonzero lifted coefficient has its second projection equal to the chosen
 preimage of the image of its first projection. -/
 theorem envelopeFibreCycleCoeff_snd_eq {X Y : Scheme.{u}} (f : Y ⟶ X)
-    (hcd : IsCompletelyDecomposed f) (c : AlgebraicCycle Y ℤ) {z : (pullback f f : Scheme)}
+    (hcd : AlgebraicGeometry.IsCompletelyDecomposed f) (c : AlgebraicCycle Y ℤ) {z : (pullback f f : Scheme)}
     (hz : envelopeFibreCycleCoeff f hcd c z ≠ 0) :
     (pullback.snd f f).base z =
       envelopePointLift f hcd (f.base ((pullback.fst f f).base z)) :=
@@ -142,7 +142,7 @@ theorem envelopeFibreCycleCoeff_snd_eq {X Y : Scheme.{u}} (f : Y ⟶ X)
 /-- A point carrying a nonzero lifted coefficient has its second projection a point at which `f`
 induces an isomorphism of residue fields. -/
 theorem envelopeFibreCycleCoeff_residueFieldMap_isIso {X Y : Scheme.{u}} (f : Y ⟶ X)
-    (hcd : IsCompletelyDecomposed f) (c : AlgebraicCycle Y ℤ) {z : (pullback f f : Scheme)}
+    (hcd : AlgebraicGeometry.IsCompletelyDecomposed f) (c : AlgebraicCycle Y ℤ) {z : (pullback f f : Scheme)}
     (hz : envelopeFibreCycleCoeff f hcd c z ≠ 0) :
     IsIso (f.residueFieldMap ((pullback.snd f f).base z)) := by
   rw [envelopeFibreCycleCoeff_snd_eq f hcd c hz]
@@ -150,7 +150,7 @@ theorem envelopeFibreCycleCoeff_residueFieldMap_isIso {X Y : Scheme.{u}} (f : Y 
 
 /-- The lifted coefficient function has locally finite support. -/
 theorem envelopeFibreCycleCoeff_locallyFiniteSupport {X Y : Scheme.{u}} (f : Y ⟶ X)
-    (hcd : IsCompletelyDecomposed f) (c : AlgebraicCycle Y ℤ) :
+    (hcd : AlgebraicGeometry.IsCompletelyDecomposed f) (c : AlgebraicCycle Y ℤ) :
     LocallyFiniteSupport (envelopeFibreCycleCoeff f hcd c) := by
   classical
   intro z
@@ -171,7 +171,7 @@ theorem envelopeFibreCycleCoeff_locallyFiniteSupport {X Y : Scheme.{u}} (f : Y �
   · exact hfin
 
 /-- The lifted cycle on the fibre square, as an algebraic cycle. -/
-def envelopeFibreAlgebraicCycle {X Y : Scheme.{u}} (f : Y ⟶ X) (hcd : IsCompletelyDecomposed f)
+def envelopeFibreAlgebraicCycle {X Y : Scheme.{u}} (f : Y ⟶ X) (hcd : AlgebraicGeometry.IsCompletelyDecomposed f)
     (c : AlgebraicCycle Y ℤ) : AlgebraicCycle (pullback f f) ℤ where
   toFun := envelopeFibreCycleCoeff f hcd c
   supportWithinDomain' := by simp
@@ -181,13 +181,13 @@ def envelopeFibreAlgebraicCycle {X Y : Scheme.{u}} (f : Y ⟶ X) (hcd : IsComple
 /-- The lifted cycle on the fibre square has the lifted coefficient at every point. -/
 @[simp]
 theorem envelopeFibreAlgebraicCycle_apply {X Y : Scheme.{u}} (f : Y ⟶ X)
-    (hcd : IsCompletelyDecomposed f) (c : AlgebraicCycle Y ℤ) (z : (pullback f f : Scheme)) :
+    (hcd : AlgebraicGeometry.IsCompletelyDecomposed f) (c : AlgebraicCycle Y ℤ) (z : (pullback f f : Scheme)) :
     envelopeFibreAlgebraicCycle f hcd c z = envelopeFibreCycleCoeff f hcd c z := rfl
 
 /-- The lift of a `k`-cycle on `Y` is a `k`-cycle on the fibre square. -/
 theorem envelopeFibreAlgebraicCycle_mem_cyclesOfDimension (C : ChowSituation.{u})
     {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (f : Y ⟶ X)
-    [LocallyOfFiniteType f] (hcd : IsCompletelyDecomposed f) (k : ℤ)
+    [LocallyOfFiniteType f] (hcd : AlgebraicGeometry.IsCompletelyDecomposed f) (k : ℤ)
     (c : CycleGroup C (f ≫ sX) k) :
     envelopeFibreAlgebraicCycle f hcd c.val ∈
       cyclesOfDimension C (pullback.fst f f ≫ f ≫ sX) k := by
@@ -198,7 +198,7 @@ theorem envelopeFibreAlgebraicCycle_mem_cyclesOfDimension (C : ChowSituation.{u}
     rwa [envelopeFibreCycleCoeff_of_eq f hcd c.val
       (envelopeFibreCycleCoeff_snd_eq f hcd c.val hz')] at hz'
   have hres : IsIso ((pullback.fst f f).residueFieldMap z) :=
-    fst_residueFieldMap_isIso_of_snd f f z
+    AlgebraicGeometry.fst_residueFieldMap_isIso_of_snd f f z
       (envelopeFibreCycleCoeff_residueFieldMap_isIso f hcd c.val hz')
   rw [relativeDimension_eq_of_residueFieldMap_isIso C (f ≫ sX) (pullback.fst f f) z hres]
   exact (mem_cyclesOfDimension_iff_forall_point C (f ≫ sX) k c.val).mp c.property _ hcoeff
@@ -206,7 +206,7 @@ theorem envelopeFibreAlgebraicCycle_mem_cyclesOfDimension (C : ChowSituation.{u}
 /-- The lift of a `k`-cycle on `Y` to the fibre square `Y ×_X Y`. -/
 def envelopeFibreCycle (C : ChowSituation.{u}) {X Y : Scheme.{u}} (sX : X ⟶ C.S)
     [LocallyOfFiniteType sX] (f : Y ⟶ X) [LocallyOfFiniteType f]
-    (hcd : IsCompletelyDecomposed f) (k : ℤ) (c : CycleGroup C (f ≫ sX) k) :
+    (hcd : AlgebraicGeometry.IsCompletelyDecomposed f) (k : ℤ) (c : CycleGroup C (f ≫ sX) k) :
     CycleGroup C (pullback.fst f f ≫ f ≫ sX) k :=
   ⟨envelopeFibreAlgebraicCycle f hcd c.val,
     envelopeFibreAlgebraicCycle_mem_cyclesOfDimension C sX f hcd k c⟩
@@ -216,7 +216,7 @@ def envelopeFibreCycle (C : ChowSituation.{u}) {X Y : Scheme.{u}} (sX : X ⟶ C.
 /-- The first projection pushes the lifted cycle forward to the cycle it was built from. -/
 theorem envelopeFibreCycle_fst_pushforward (C : ChowSituation.{u}) {X Y : Scheme.{u}}
     (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (f : Y ⟶ X) [IsProper f]
-    (hcd : IsCompletelyDecomposed f) (k : ℤ) (c : CycleGroup C (f ≫ sX) k) :
+    (hcd : AlgebraicGeometry.IsCompletelyDecomposed f) (k : ℤ) (c : CycleGroup C (f ≫ sX) k) :
     properPushforward C (pullback.fst f f ≫ f ≫ sX) (f ≫ sX) (pullback.fst f f) rfl k
       (envelopeFibreCycle C sX f hcd k c) = c := by
   classical
@@ -250,7 +250,7 @@ theorem envelopeFibreCycle_fst_pushforward (C : ChowSituation.{u}) {X Y : Scheme
     rw [hz₀snd]
     exact envelopePointLift_residueFieldMap_isIso f hcd _
   have hfstres : IsIso ((pullback.fst f f).residueFieldMap z₀) :=
-    fst_residueFieldMap_isIso_of_snd f f z₀ hsndres
+    AlgebraicGeometry.fst_residueFieldMap_isIso_of_snd f f z₀ hsndres
   have hdim := relativeDimension_eq_of_residueFieldMap_isIso C (f ≫ sX) (pullback.fst f f)
     z₀ hfstres
   have hdeg := residueDegree_eq_one_of_residueFieldMap_isIso (pullback.fst f f) z₀ hfstres
@@ -264,7 +264,7 @@ theorem envelopeFibreCycle_fst_pushforward (C : ChowSituation.{u}) {X Y : Scheme
 /-- A `k`-cycle on `Y` supported on chosen preimages whose pushforward to `X` vanishes is zero. -/
 theorem cycle_eq_zero_of_forall_envelopePointLift (C : ChowSituation.{u}) {X Y : Scheme.{u}}
     (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (f : Y ⟶ X) [IsProper f]
-    (hcd : IsCompletelyDecomposed f) (k : ℤ) (c : CycleGroup C (f ≫ sX) k)
+    (hcd : AlgebraicGeometry.IsCompletelyDecomposed f) (k : ℤ) (c : CycleGroup C (f ≫ sX) k)
     (hsel : ∀ y : Y, c.val y ≠ 0 → envelopePointLift f hcd (f.base y) = y)
     (hpush : properPushforward C (f ≫ sX) sX f rfl k c = 0) : c = 0 := by
   classical
@@ -307,7 +307,7 @@ theorem cycle_eq_zero_of_forall_envelopePointLift (C : ChowSituation.{u}) {X Y :
 preimages only. -/
 theorem envelopeFibreCycle_snd_pushforward_selected (C : ChowSituation.{u}) {X Y : Scheme.{u}}
     (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (f : Y ⟶ X) [IsProper f]
-    (hcd : IsCompletelyDecomposed f) (k : ℤ) (c : CycleGroup C (f ≫ sX) k) (y : Y)
+    (hcd : AlgebraicGeometry.IsCompletelyDecomposed f) (k : ℤ) (c : CycleGroup C (f ≫ sX) k) (y : Y)
     (hy : (properPushforward C (pullback.fst f f ≫ f ≫ sX) (f ≫ sX) (pullback.snd f f)
       (pullback_snd_comp_eq_pullback_fst_comp f sX) k
       (envelopeFibreCycle C sX f hcd k c)).val y ≠ 0) :
@@ -333,7 +333,7 @@ theorem envelopeFibreCycle_snd_pushforward_selected (C : ChowSituation.{u}) {X Y
 `k`-cycle on `Y ×_X Y` along the two projections. -/
 theorem exists_fibre_difference_of_properPushforward_eq_zero (C : ChowSituation.{u})
     {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (f : Y ⟶ X) [IsProper f]
-    (hcd : IsCompletelyDecomposed f) (k : ℤ) (c : CycleGroup C (f ≫ sX) k)
+    (hcd : AlgebraicGeometry.IsCompletelyDecomposed f) (k : ℤ) (c : CycleGroup C (f ≫ sX) k)
     (hpush : properPushforward C (f ≫ sX) sX f rfl k c = 0) :
     ∃ γ : CycleGroup C (pullback.fst f f ≫ f ≫ sX) k,
       c = properPushforward C (pullback.fst f f ≫ f ≫ sX) (f ≫ sX) (pullback.fst f f) rfl k γ -

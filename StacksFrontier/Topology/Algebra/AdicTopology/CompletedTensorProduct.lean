@@ -34,6 +34,7 @@ computes the kernel of the canonical map in terms of the closure of an extended 
 * [Stacks Project, Tag 0AMZ](https://stacks.math.columbia.edu/tag/0AMZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -1227,3 +1228,4 @@ end
 end TopologicalRing
 
 end
+end Stacks

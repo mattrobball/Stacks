@@ -25,34 +25,37 @@ precomposition with it is fully faithful, and that is already enough for
 `CategoryTheory.Functor.LeftExtension.precomp` an equivalence, which is all the proof uses.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- Being a left Kan extension can be tested after precomposing with a functor whose
 whiskering is fully faithful. -/
 lemma isLeftKanExtension_iff_precomp_of_fullyFaithful
     {C C' D H : Type*} [Category C] [Category C'] [Category D] [Category H]
-    (q : C' ⥤ C) [((whiskeringLeft C' C H).obj q).Full]
-    [((whiskeringLeft C' C H).obj q).Faithful]
+    (q : C' ⥤ C) [((Functor.whiskeringLeft C' C H).obj q).Full]
+    [((Functor.whiskeringLeft C' C H).obj q).Faithful]
     {L : C ⥤ D} {F : C ⥤ H} (G : D ⥤ H) (α : F ⟶ L ⋙ G) :
     G.IsLeftKanExtension α ↔
-      G.IsLeftKanExtension (whiskerLeft q α ≫ (Functor.associator _ _ _).inv) := by
-  have : (LeftExtension.precomp L F q).IsEquivalence := StructuredArrow.isEquivalenceMap₂ _ _
-  let E₁ := LeftExtension.mk G α
-  let E₂ := LeftExtension.mk G (whiskerLeft q α ≫ (Functor.associator _ _ _).inv)
-  let e₁ : (LeftExtension.precomp L F q).obj E₁ ≅ E₂ :=
+      G.IsLeftKanExtension (Functor.whiskerLeft q α ≫ (Functor.associator _ _ _).inv) := by
+  have : (Functor.LeftExtension.precomp L F q).IsEquivalence := StructuredArrow.isEquivalenceMap₂ _ _
+  let E₁ := Functor.LeftExtension.mk G α
+  let E₂ := Functor.LeftExtension.mk G (Functor.whiskerLeft q α ≫ (Functor.associator _ _ _).inv)
+  let e₁ : (Functor.LeftExtension.precomp L F q).obj E₁ ≅ E₂ :=
     StructuredArrow.isoMk (Iso.refl G) (by
       ext Y
-      simp [LeftExtension.precomp, E₁, E₂])
+      simp [Functor.LeftExtension.precomp, E₁, E₂])
   let e : E₁.IsUniversal ≃ E₂.IsUniversal :=
-    (IsInitial.isInitialIffObj (LeftExtension.precomp L F q) E₁).trans
+    (IsInitial.isInitialIffObj (Functor.LeftExtension.precomp L F q) E₁).trans
       (IsInitial.equivOfIso e₁)
-  exact ⟨fun _ => ⟨⟨e (isUniversalOfIsLeftKanExtension G α)⟩⟩,
-    fun _ => ⟨⟨e.symm (isUniversalOfIsLeftKanExtension G _)⟩⟩⟩
+  exact ⟨fun _ => ⟨⟨e (Functor.isUniversalOfIsLeftKanExtension G α)⟩⟩,
+    fun _ => ⟨⟨e.symm (Functor.isUniversalOfIsLeftKanExtension G _)⟩⟩⟩
 
 end CategoryTheory.Functor
 
 end
+end Stacks

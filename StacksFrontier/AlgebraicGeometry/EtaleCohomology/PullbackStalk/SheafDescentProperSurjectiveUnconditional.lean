@@ -43,13 +43,15 @@ law), so the two pseudofunctors are equal.
 * [Stacks Project, Tag 0A3U](https://stacks.math.columbia.edu/tag/0A3U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w w' v u
 
 namespace CategoryTheory.Pseudofunctor
+open scoped _root_.CategoryTheory.Pseudofunctor
 
 /-- A pseudofunctor from a locally discrete bicategory to `Cat` is determined by its values on
 objects and on morphisms and by its composition comparisons: its action on 2-morphisms is forced
@@ -91,13 +93,14 @@ public theorem ext_of_locallyDiscrete {C : Type w} [Category.{w'} C]
 end CategoryTheory.Pseudofunctor
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The pseudofunctor of the library's small étale sheaf pullback system is the explicit
 pseudofunctor of small étale sheaves and their inverse images. -/
 public theorem smallEtaleSheafPullbackSystem_pseudofunctor_eq (B : BigEtaleSite.{u}) :
     (smallEtaleSheafPullbackSystem B).pseudofunctor =
       smallEtaleSheafInverseImagePseudofunctor B := by
-  refine Pseudofunctor.ext_of_locallyDiscrete (F := (smallEtaleSheafPullbackSystem B).pseudofunctor)
+  refine CategoryTheory.Pseudofunctor.ext_of_locallyDiscrete (F := (smallEtaleSheafPullbackSystem B).pseudofunctor)
     (G := smallEtaleSheafInverseImagePseudofunctor B)
     (hobj := fun X ↦ (smallEtaleSheafPullbackSystem B).fiber X.as.unop) ?_ ?_
   · intro X Y f
@@ -114,7 +117,7 @@ library's canonical descent functor `smallEtaleSheafDescentFunctor`, whose pseud
 equal to the explicit inverse-image pseudofunctor of small étale sheaves.", sga "4 VIII 9.4"]
 public theorem smallEtaleSheafDescentFunctor_isEquivalence_of_isProper_of_surjective
     (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-    [Surjective (B.inclusion.map f)] [IsProper (B.inclusion.map f)] :
+    [AlgebraicGeometry.Surjective (B.inclusion.map f)] [AlgebraicGeometry.IsProper (B.inclusion.map f)] :
     (smallEtaleSheafDescentFunctor B f).IsEquivalence := by
   have h₀ :=
     smallEtaleSheafInverseImageDescentFunctor_isEquivalence_of_surjective_proper_of_properBaseChange
@@ -136,3 +139,4 @@ public theorem smallEtaleSheafDescentFunctor_isEquivalence_of_isProper_of_surjec
 end AlgebraicGeometry
 
 end
+end Stacks

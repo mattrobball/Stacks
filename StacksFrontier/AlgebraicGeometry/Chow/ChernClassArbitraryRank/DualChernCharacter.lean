@@ -68,7 +68,7 @@ theorem modulePowerSum_dualSheaf (F : X.Modules) (r : ℕ)
       TotalChowClass.signScale (modulePowerSum C sX F r hF p) := by
   let := hF
   rw [modulePowerSum, modulePowerSum, ← TotalChowClass.signScaleRingHom_apply,
-    map_newtonPowerSum, TotalChowClass.signScaleRingHom_apply,
+    AlgebraicGeometry.map_newtonPowerSum, TotalChowClass.signScaleRingHom_apply,
     TotalChowClass.signScale_zsmul_one]
   congr 1
   funext i

@@ -152,7 +152,7 @@ separately is what keeps that unfolding out of the proof below. -/
 public theorem pullbackIsoOfRestrictIso_comp_moduleMap_projMap {t : Situation.{u}}
     (𝒬 : SheafOfModules.LeftGradedModule.{u, u, u} t.algebra)
     [∀ n : ℤ, (𝒬.piece n).IsQuasicoherent] {W W' : t.base.affineOpens} (h : W ≤ W') :
-    (Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart t W') (moduleSheafChartIso 𝒬 W')
+    (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart t W') (moduleSheafChartIso 𝒬 W')
           (AlgebraicGeometry.Proj.map (gradedSectionRestriction t W.val W'.val h)
             (irrelevant_le_map_gradedSectionRestriction t W.val W'.val h W.property W'.property))
           (projMap_comp_relativeProjChart h).symm).hom
@@ -203,7 +203,7 @@ comparison of chart sheaves, which are the values of the two factors of
 defining equation. -/
 public theorem moduleSheafBaseChangeChartHom_eq (p : (baseChangeCover g).I₀) :
     moduleSheafBaseChangeChartHom g Φ hΦ Ψ hΨ p
-      = (Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart s p.val.2)
+      = (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart s p.val.2)
               (moduleSheafChartIso ℳ p.val.2)
               (AlgebraicGeometry.Proj.map (gradedBaseChange g Φ p.val.2.val p.val.1.val p.property)
                 (irrelevant_le_gradedBaseChange g Φ p.val.2 p.val.1 p.property hΦ))
@@ -232,7 +232,7 @@ public theorem moduleSheafBaseChangePullbackHom_eq (p : (baseChangeCover g).I₀
     moduleSheafBaseChangePullbackHom g Φ hΦ Ψ hΨ p
       = (Scheme.Modules.pullbackComp (relativeProjChart s' p.val.1)
             (relativeProjBaseChange g Φ hΦ)).hom.app (moduleSheaf ℳ)
-        ≫ (Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart s p.val.2)
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart s p.val.2)
               (moduleSheafChartIso ℳ p.val.2)
               (AlgebraicGeometry.Proj.map (gradedBaseChange g Φ p.val.2.val p.val.1.val p.property)
                 (irrelevant_le_gradedBaseChange g Φ p.val.2 p.val.1 p.property hΦ))
@@ -295,7 +295,7 @@ public theorem moduleSheafBaseChangePullbackHom_source_le :
                     W₂'.property))).map
             ((Scheme.Modules.pullbackComp (relativeProjChart s' W₂')
                   (relativeProjBaseChange g Φ hΦ)).hom.app (moduleSheaf ℳ)
-              ≫ (Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart s W)
+              ≫ (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart s W)
                     (moduleSheafChartIso ℳ W)
                     (AlgebraicGeometry.Proj.map (gradedBaseChange g Φ W.val W₂'.val h₂)
                       (irrelevant_le_gradedBaseChange g Φ W W₂' h₂ hΦ))
@@ -316,7 +316,7 @@ public theorem moduleSheafBaseChangePullbackHom_source_le :
               (projMap_comp_relativeProjChart h')).hom.app (moduleSheaf ℳ')
       = (Scheme.Modules.pullbackComp (relativeProjChart s' W₁')
             (relativeProjBaseChange g Φ hΦ)).hom.app (moduleSheaf ℳ)
-        ≫ (Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart s W)
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart s W)
               (moduleSheafChartIso ℳ W)
               (AlgebraicGeometry.Proj.map (gradedBaseChange g Φ W.val W₁'.val h₁)
                 (irrelevant_le_gradedBaseChange g Φ W W₁' h₁ hΦ))

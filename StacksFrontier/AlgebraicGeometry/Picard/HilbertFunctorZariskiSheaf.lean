@@ -40,7 +40,7 @@ namespace CategoryTheory.GrothendieckTopology
 /-- Localizing two comparable Grothendieck topologies at an object preserves the comparison: a
 sieve of `Over X` is covering for the localization of `J` exactly when the sieve of `X` it
 corresponds to is covering for `J`. -/
-theorem over_le_over {C : Type u} [Category.{v} C] {J K : GrothendieckTopology C} (h : J ≤ K)
+theorem _root_.Stacks.CategoryTheory.GrothendieckTopology.over_le_over {C : Type u} [Category.{v} C] {J K : GrothendieckTopology C} (h : J ≤ K)
     (X : C) : J.over X ≤ K.over X :=
   fun _ _ hS ↦ h _ hS
 
@@ -53,7 +53,7 @@ the Zariski topology on the schemes over `S`.** -/
 theorem isSheaf_zariskiTopology_hilbertFunctorOfRank {S : Scheme.{u}} (X : Over S) (d : ℕ) :
     Presheaf.IsSheaf (Scheme.zariskiTopology.{u}.over S) (hilbertFunctorOfRank X d) :=
   (isSheaf_fpqcTopology_hilbertFunctorOfRank X d).of_le
-    (GrothendieckTopology.over_le_over Scheme.zariskiTopology_le_fpqcTopology S)
+    (CategoryTheory.GrothendieckTopology.over_le_over Scheme.zariskiTopology_le_fpqcTopology S)
 
 /-- **The total presheaf of the Hilbert functor is a Zariski sheaf.** The total presheaf of the
 degree-`d` Hilbert functor — the presheaf on the category of all schemes sending `T` to the pairs

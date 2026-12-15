@@ -39,9 +39,11 @@ Injectivity is proved with the equational criterion of flatness
 `∑ᵢ cᵢₗ aᵢ ∈ Iʲ⁺¹`, so that every `cᵢₗ ∈ I`.
 -/
 
+namespace Stacks
 open scoped Pointwise
 
 namespace Submodule
+open scoped _root_.Submodule
 
 variable {A : Type*} [CommRing A] {P : Type*} [AddCommGroup P] [Module A P]
 
@@ -114,6 +116,7 @@ theorem mem_map_pow_smul_top_iff {R : Type*} [CommRing R] [Algebra A R] [Module 
 end Submodule
 
 namespace Module.Flat
+open scoped _root_.Module _root_.Module.Flat
 
 variable {A : Type*} [CommRing A] {P : Type*} [AddCommGroup P] [Module A P]
 
@@ -149,6 +152,7 @@ theorem forall_mem_smul_top_of_sum_smul_mem [Module.Flat A P] {I : Ideal A} {j r
 end Module.Flat
 
 namespace Ideal
+open scoped _root_.Ideal
 
 variable {A : Type*} [CommRing A]
 
@@ -197,3 +201,4 @@ theorem exists_pow_basis_lift [IsNoetherianRing A] (I : Ideal A) [I.IsMaximal] (
       (Fintype.linearIndependent_iff.1 bV.linearIndependent _ h0 i)
 
 end Ideal
+end Stacks

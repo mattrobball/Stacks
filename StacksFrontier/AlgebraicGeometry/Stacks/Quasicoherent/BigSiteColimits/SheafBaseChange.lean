@@ -84,13 +84,15 @@ sheaves, mentions one.
 * [Stacks Project, Tag 06WN](https://stacks.math.columbia.edu/tag/06WN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe w u v r t
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{r}}
   {T W : C}
@@ -101,7 +103,7 @@ Restriction carries the tautological generator indexed by `i` over `T` to the on
 (`SheafOfModules.restrict_tautGen`), so it matches the two bases, and a map matching a basis of
 the source with a basis of the target exhibits the target as a base change. -/
 theorem bijective_liftBaseChange_of_tautBasis {I : Type w} {M : SheafOfModules.{max t r} R}
-    (μ : ∀ _ : I, uliftForPresentation.{u, v, r, r, t} (unit R) ⟶ M) (h : W ⟶ T)
+    (μ : ∀ _ : I, uliftForPresentation.{u, v, r, r, t} (SheafOfModules.unit R) ⟶ M) (h : W ⟶ T)
     (A B : Type*) [CommRing A] [CommRing B] [Algebra A B]
     [Module A (M.val.obj (op T))] [Module A (M.val.obj (op W))] [Module B (M.val.obj (op W))]
     [IsScalarTower A B (M.val.obj (op W))]
@@ -116,8 +118,8 @@ theorem bijective_liftBaseChange_of_tautBasis {I : Type w} {M : SheafOfModules.{
 section Presentation
 
 variable {K I : Type w} {Q P N : SheafOfModules.{max t r} R}
-  (κ : ∀ _ : K, uliftForPresentation.{u, v, r, r, t} (unit R) ⟶ Q)
-  (ι : ∀ _ : I, uliftForPresentation.{u, v, r, r, t} (unit R) ⟶ P)
+  (κ : ∀ _ : K, uliftForPresentation.{u, v, r, r, t} (SheafOfModules.unit R) ⟶ Q)
+  (ι : ∀ _ : I, uliftForPresentation.{u, v, r, r, t} (SheafOfModules.unit R) ⟶ P)
   (h : W ⟶ T) (A B : Type*) [CommRing A] [CommRing B] [Algebra A B]
   [Module A (Q.val.obj (op T))] [Module A (P.val.obj (op T))] [Module A (N.val.obj (op T))]
   [Module A (Q.val.obj (op W))] [Module B (Q.val.obj (op W))]
@@ -271,3 +273,4 @@ end Presentation
 end SheafOfModules
 
 end
+end Stacks

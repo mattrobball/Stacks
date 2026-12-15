@@ -110,9 +110,9 @@ copy out and deleting the rest is the right repository-tier fix.
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -267,15 +267,15 @@ theorem essImage_derivedQCohι_of_isDQCoh :
       IsDQCoh (R := (Spec A).ringCatSheaf) E → (derivedQCohι A).essImage E := by
   intro _inst E hE
   let _instSpec : HasDerivedCategory.{u + 1} (Spec A).Modules := HasDerivedCategory.standard _
-  have hiso : IsIso ((derivedTildeGlobalSectionsAdjunction A).val.counit.app E) :=
+  have hiso : IsIso ((AlgebraicGeometry.derivedTildeGlobalSectionsAdjunction A).val.counit.app E) :=
     AlgebraicGeometry.derivedTildeGlobalSectionsAdjunction_counit_isIso A ⟨E, hE⟩
   refine ⟨(derivedTildeEquiv A).functor.obj
-    ((derivedGlobalSectionsOver (𝟙 (Spec A))).obj E), ⟨?_⟩⟩
+    ((AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec A))).obj E), ⟨?_⟩⟩
   exact mapDerivedCategoryObjCompIso (tildeEquiv (R := A)).functor
       (ObjectProperty.ι (SheafOfModules.isQuasicoherent (Spec A).ringCatSheaf))
-      ((derivedGlobalSectionsOver (𝟙 (Spec A))).obj E) ≪≫
+      ((AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec A))).obj E) ≪≫
     ((AlgebraicGeometry.derivedTildeCompι A).app
-      ((derivedGlobalSectionsOver (𝟙 (Spec A))).obj E)).symm ≪≫
+      ((AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec A))).obj E)).symm ≪≫
     @asIso _ _ _ _ _ hiso
 
 /-- **Stacks 06Z0: the essential image of the functor (06VT) is exactly `D_QCoh(𝒪_X)`.** For

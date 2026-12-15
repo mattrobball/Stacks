@@ -64,9 +64,10 @@ with `V` finite-dimensional the hypothesis holds exactly at the closed points, b
 arbitrary field it holds at every `k`-rational point, by
 `AlgebraicGeometry.ProjectiveSpaceOfModule.exists_dual_pointSubmodule_eq_ker`.
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry CategoryTheory IsLocalRing
 open Stacks.AlgebraicGeometry.ProjShared
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
@@ -1023,3 +1024,4 @@ public theorem span_chartGerm_inf_le_map_maximalIdeal {W : Submodule k V}
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

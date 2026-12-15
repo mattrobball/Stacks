@@ -23,6 +23,7 @@ presentation.
   `ℰ ⊗ π_*𝒪_Y` is of finite presentation.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
@@ -31,26 +32,27 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The direct image `π_*𝒪_Y` along a finite morphism onto a locally Noetherian algebraic space
 is of finite presentation. -/
 private theorem isFinitePresentationOnSite_chartBaseChangeStructureModule_of_isFinite
     {X Y : AlgebraicSpaces B S hS} (π : Y ⟶ X) (hπ : IsFinite B S hS π.hom)
     (hπr : yoneda.relativelyRepresentable π.hom)
-    (hX : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T)) :
-    (chartBaseChangeStructureModule B S hS π hπr).IsFinitePresentationOnSite := by
+    (hX : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)) :
+    (SheafOfModules.IsFinitePresentationOnSite (chartBaseChangeStructureModule B S hS π hπr)) := by
   have : Fact (HasEtaleLocalProperty B S hS X.obj
-      (fun T : Scheme.{u} => IsLocallyNoetherian T)) := ⟨hX⟩
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)) := ⟨hX⟩
   let M := SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
     (smallEtaleRingedSite B S hS Y.obj Y.property).O)
-  have hO : M.IsFinitePresentationOnSite := SheafOfModules.isFinitePresentationOnSite_unit
+  have hO : (SheafOfModules.IsFinitePresentationOnSite M) := SheafOfModules.isFinitePresentationOnSite_unit
   have hqc := isQuasicoherentOnSite_smallBaseChangeModulePushforward B S hS π hπ M inferInstance
   have hft := (isFiniteType_iff_smallBaseChangePushforward_of_isQuasicoherentOnSite B S hS π hπ
     M inferInstance).1 (Stacks.SheafOfModules.isFiniteType_of_isFiniteTypeOnSite _ inferInstance)
@@ -66,11 +68,11 @@ presentation. -/
 theorem isFinitePresentationOnSite_sheafTensor_chartBaseChangeStructureModule
     {X Y : AlgebraicSpaces B S hS} (π : Y ⟶ X) (hπ : IsFinite B S hS π.hom)
     (hπr : yoneda.relativelyRepresentable π.hom)
-    (hX : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hX : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (E : Modules.{u, u} B S hS X.obj X.property) (hE : SheafOfModules.IsFiniteLocallyFreeOnSite E) :
-    (((Stacks.SheafOfModules.Tensor.sheafTensor
+    (SheafOfModules.IsFinitePresentationOnSite (((Stacks.SheafOfModules.Tensor.sheafTensor
         (smallEtaleRingedSite B S hS X.obj X.property).O).obj
-      E).obj (chartBaseChangeStructureModule B S hS π hπr)).IsFinitePresentationOnSite :=
+      E).obj (chartBaseChangeStructureModule B S hS π hπr))) :=
   Stacks.SheafOfModules.TensorLocalProperties.tensorSheaf_isFinitePresentationOnSite
     (smallEtaleRingedSite B S hS X.obj X.property) E _
     (SheafOfModules.isFinitePresentationOnSite_of_isFiniteLocallyFreeOnSite hE)
@@ -79,3 +81,4 @@ theorem isFinitePresentationOnSite_sheafTensor_chartBaseChangeStructureModule
 end AlgebraicGeometry.Space
 
 end
+end Stacks

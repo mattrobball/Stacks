@@ -116,9 +116,9 @@ the ideal of global sections of the centre**: `d^* 𝒪_{X'}(n) ≅ 𝒪(n)` for
 `Stacks.Blowup.blowUpTwist (J.ideal ⊤) n`. -/
 def projIsoBlowUpTwistIso :
     (Scheme.Modules.pullback (projIsoBlowUp J).hom).obj (AlgebraicGeometry.blowUpTwist J n)
-      ≅ ProjectiveSpectrum.Proj.twistingSheaf (reesGrading (J.ideal (wholeSpace X))) n :=
+      ≅ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (reesGrading (J.ideal (wholeSpace X))) n :=
   haveI := isIso_twistMap_reesDataIso_hom J n
-  Scheme.Modules.pullbackIsoOfRestrictIso
+  AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso
       (relativeProjChart (AlgebraicGeometry.reesSituation J) (wholeSpace X))
       (AlgebraicGeometry.blowUpTwistChartIso J n (wholeSpace X))
       (AlgebraicGeometry.Proj.map ((AlgebraicGeometry.reesDataIso J).hom (wholeSpace X))
@@ -295,7 +295,7 @@ degree. The right-hand side is `Stacks.Blowup.blowUpTwist m n`. -/
 def specProjTwistIso :
     (Scheme.Modules.pullback (specProjIso m).hom).obj
         (AlgebraicGeometry.blowUpTwist (specIdealSheaf m) n)
-      ≅ ProjectiveSpectrum.Proj.twistingSheaf (reesGrading m) n :=
+      ≅ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (reesGrading m) n :=
   haveI := isIso_twistMap_specReesHom m n
   (Scheme.Modules.pullbackCongr (specProjIso_hom m)).app
       (AlgebraicGeometry.blowUpTwist (specIdealSheaf m) n) ≪≫

@@ -45,15 +45,17 @@ object concentrated in degree `n` with that object.
 * [Stacks Project, Tag 0G0R](https://stacks.math.columbia.edu/tag/0G0R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} (x : X) [HasDerivedCategory.{w} X.Modules]
+variable {X : AlgebraicGeometry.Scheme.{u}} (x : X) [HasDerivedCategory.{w} X.Modules]
   [HasDerivedCategory.{w} (ModuleCat.{u} (X.presheaf.stalk x))]
 
 /-- **The stalk of a cohomology sheaf is the cohomology of the derived stalk.** -/
@@ -102,3 +104,4 @@ theorem annihilator_modulesStalk_zeroHomology_of_derivedStalk_iso_single
 end AlgebraicGeometry
 
 end
+end Stacks

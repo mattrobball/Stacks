@@ -45,9 +45,10 @@ category of abelian sheaves on the total site,
 * [Stacks Project, Tag 070K](https://stacks.math.columbia.edu/tag/070K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pseudofunctor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pseudofunctor
 
 universe u
 
@@ -362,3 +363,4 @@ end SimplicialSite.Morphism
 end CategoryTheory
 
 end
+end Stacks

@@ -85,13 +85,13 @@ retrocompactness of the open complement.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.RestrictionCover (homotopyIdentityIso)
 open Stacks.Cohomology.SupportedComplexes
 open Stacks.SheafOfModules.SupportedSections
@@ -136,13 +136,13 @@ theorem derivedAdjunctionOfExactLeftAdjoint_counit_app (adj : G₀ ⊣ H₀)
       G₀.mapDerivedCategoryFactorsh.hom.app
           ((H₀.mapHomotopyCategory (ComplexShape.up ℤ)).obj M) ≫
         DerivedCategory.Qh.map
-          ((Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).counit.app M) :=
+          ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).counit.app M) :=
   let _ := isLeftDerivedFunctor_mapDerivedCategory_of_exact (G₀ := G₀)
   let _ := isLeftDerivedFunctor_mapDerivedCategory_comp_of_exact (G₀ := G₀) RF
-  let _ := Functor.isRightDerivedFunctor_comp_of_coresolutions
+  let _ := CategoryTheory.Functor.isRightDerivedFunctor_comp_of_coresolutions
     (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) β G₀.mapDerivedCategory
     (exists_quasiIso_qh_map_bijective hres)
-  (Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).derivedε_fac_app
+  (CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).derivedε_fac_app
     (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))
     G₀.mapDerivedCategoryFactorsh.hom β M
 
@@ -169,7 +169,7 @@ theorem derivedPushforwardAdjunction_counit_app
           (((supportedSectionsOnClosedFunctor X T hT).mapHomotopyCategory
             (ComplexShape.up ℤ)).obj M) ≫
         DerivedCategory.Qh.map
-          ((Adjunction.mapHomotopyCategoryAdjunction
+          ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction
             (modulePushforward_supportedSectionsOnClosed_adjunction X T hT)
             (ComplexShape.up ℤ)).counit.app M) :=
   let _ := pushforward_preservesFiniteLimits X T
@@ -203,7 +203,7 @@ private lemma counit_eq_inclusion_complex
       (Functor.mapHomologicalComplexCompIso
           (supportedSectionsOnClosedFunctor_comp_modulePushforward_iso X T hT)
           (ComplexShape.up ℤ)).inv.app K ≫
-        (Adjunction.mapHomologicalComplexAdjunction
+        (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
           (modulePushforward_supportedSectionsOnClosed_adjunction X T hT)
           (ComplexShape.up ℤ)).counit.app K := by
   refine HomologicalComplex.hom_ext _ _ fun i => ?_
@@ -224,7 +224,7 @@ private lemma counit_eq_inclusion_homotopy
       (Functor.mapHomotopyCategoryCompIso
           (supportedSectionsOnClosedFunctor_comp_modulePushforward_iso X T hT)
           (ComplexShape.up ℤ)).inv.app M ≫
-        (Adjunction.mapHomotopyCategoryAdjunction
+        (CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction
           (modulePushforward_supportedSectionsOnClosed_adjunction X T hT)
           (ComplexShape.up ℤ)).counit.app M := by
   have h := congrArg

@@ -47,20 +47,20 @@ every dimension as soon as each `TF_n` does.
 
 open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry AlgebraicGeometry.Scheme
-open CategoryTheory.FilteredDerived Stacks.Frobenius
+open _root_.Stacks.CategoryTheory.FilteredDerived Stacks.Frobenius
 
 universe u
 
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
   etaleModuleInverseImage_preservesFiniteLimits etaleModuleInverseImage_preservesFiniteColimits
 
 section
 
-variable (B : BigEtaleSite.{u}) (Λ : Type) [Ring Λ] [Finite Λ] {k : Type u} [Field k] [Fintype k]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type) [Ring Λ] [Finite Λ] {k : Type u} [Field k] [Fintype k]
   (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime]
   [CharP k p] [CharP kbar p] (hcard : Fintype.card k = p ^ q)
 
@@ -71,7 +71,7 @@ lies in `D_ctf(X, Λ)`, the trace formula `CanonicalTraceFormula` holds. -/
 def TraceFormulaUpToDim (n : ℕ) : Prop :=
   ∀ (X : B.Scheme) (f : X.obj ⟶ Spec (.of k)) [QuasiCompact f] [LocallyOfFiniteType f]
     [IsSeparated f], topologicalKrullDim X.obj ≤ (n : WithBot ℕ∞) →
-    ∀ (j : CompactificationOf (Over.mk f)) (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X.obj)),
+    ∀ (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X.obj)),
       IsCtf B X Λ (DerivedCategory.Q.obj K.obj) → CanonicalTraceFormula Λ kbar p q hcard f j K
 
 variable {B Λ kbar p q hcard}
@@ -115,7 +115,7 @@ theorem traceFormulaUpToDim_succ_of_dense (n : ℕ) (hn : TraceFormulaUpToDim B 
     (hU : ∀ (X : B.Scheme) (f : X.obj ⟶ Spec (.of k)) [QuasiCompact f] [LocallyOfFiniteType f]
       [IsSeparated f], topologicalKrullDim X.obj ≤ ((n + 1 : ℕ) : WithBot ℕ∞) →
       ∃ (U : Scheme.{u}) (jU : U ⟶ X.obj) (_ : IsOpenImmersion jU), Dense (Set.range jU.base) ∧
-        ∀ (j : CompactificationOf (Over.mk f))
+        ∀ (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
           (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X.obj)),
           IsCtf B X Λ (DerivedCategory.Q.obj K.obj) →
           CanonicalTraceFormula Λ kbar p q hcard (jU ≫ f) (j.restrictOpen jU)
@@ -125,25 +125,25 @@ theorem traceFormulaUpToDim_succ_of_dense (n : ℕ) (hn : TraceFormulaUpToDim B 
   obtain ⟨U, jU, _, hdense, hUtf⟩ := hU X f hX
   have : IsLocallyNoetherian X.obj := LocallyOfFiniteType.isLocallyNoetherian f
   have : CompactSpace X.obj := QuasiCompact.compactSpace_of_compactSpace f
-  have : IsNoetherian X.obj := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian X.obj := ⟨⟩
   -- the reduced closed complement `Z` of `U`
   have hC : IsClosed (Set.range jU.base)ᶜ := jU.isOpenEmbedding.isOpen_range.isClosed_compl
   let C : TopologicalSpace.Closeds X.obj := ⟨_, hC⟩
   let Z := (Scheme.IdealSheafData.vanishingIdeal C).subscheme
   let i : Z ⟶ X.obj := (Scheme.IdealSheafData.vanishingIdeal C).subschemeι
   have hrange : Set.range i.base = (Set.range jU.base)ᶜ :=
-    Scheme.IdealSheafData.range_subschemeι_vanishingIdeal _
+    AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι_vanishingIdeal _
   have hij : Set.range jU.base = (Set.range i.base)ᶜ := by rw [hrange, compl_compl]
-  have hZB : B.Contains Z := Scheme.size_lt_of_isClosedImmersion i X.property
+  have hZB : B.Contains Z := AlgebraicGeometry.Scheme.size_lt_of_isClosedImmersion i X.property
   -- `Z` has dimension at most `n`
   have hnd : IsNowhereDense (Set.range i.base) := by
     rw [hrange, hC.isNowhereDense_iff,
       interior_compl, Set.compl_empty_iff]
     exact hdense.closure_eq
   have hZdim : topologicalKrullDim (⟨Z, hZB⟩ : B.Scheme).obj ≤ (n : WithBot ℕ∞) :=
-    (topologicalKrullDim_le_of_range_subset i _ subset_rfl).trans
-      (hnd.topologicalKrullDim_le_of_le_natCast_succ
-        (hrange ▸ hC) n hX)
+    (AlgebraicGeometry.topologicalKrullDim_le_of_range_subset i _ subset_rfl).trans
+      ((IsNowhereDense.topologicalKrullDim_le_of_le_natCast_succ hnd
+        (hrange ▸ hC) n hX))
   have hZ := hn ⟨Z, hZB⟩ (i ≫ f) hZdim (j.restrictClosed i)
     ((etaleModuleInverseImage.{u, 0} Λ i).mapCochainComplexPlus.obj K)
     (isCtf_inverseImage (Y := ⟨Z, hZB⟩) i hK)
@@ -155,12 +155,12 @@ dimension. -/
 theorem canonicalTraceFormula_of_forall_traceFormulaUpToDim
     (h : ∀ n, TraceFormulaUpToDim B Λ kbar p q hcard n) (X : B.Scheme)
     (f : X.obj ⟶ Spec (.of k)) [QuasiCompact f] [LocallyOfFiniteType f] [IsSeparated f]
-    (j : CompactificationOf (Over.mk f)) (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X.obj))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X.obj))
     (hK : IsCtf B X Λ (DerivedCategory.Q.obj K.obj)) :
     CanonicalTraceFormula Λ kbar p q hcard f j K := by
   have : CompactSpace X.obj := QuasiCompact.compactSpace_of_compactSpace f
-  obtain ⟨n, hn⟩ := exists_natCast_le_of_ne_top
-    (topologicalKrullDim_ne_top_of_locallyOfFiniteType k f)
+  obtain ⟨n, hn⟩ := AlgebraicGeometry.exists_natCast_le_of_ne_top
+    (AlgebraicGeometry.topologicalKrullDim_ne_top_of_locallyOfFiniteType k f)
   exact h n X f hn j K hK
 
 variable (B Λ kbar p q hcard) in
@@ -175,7 +175,7 @@ def FibredTraceFormula (n : ℕ) : Prop :=
     [IsSeparated fU] (g : U.obj ⟶ Spec (.of (MvPolynomial (Fin n) k))),
     g ≫ Spec.map (CommRingCat.ofHom (algebraMap k (MvPolynomial (Fin n) k))) = fU →
     (∀ y, topologicalKrullDim (g.fiber y) ≤ 1) →
-    ∀ (j : CompactificationOf (Over.mk fU)) (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ U.obj)),
+    ∀ (j : AlgebraicGeometry.CompactificationOf (Over.mk fU)) (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ U.obj)),
       IsCtf B U Λ (DerivedCategory.Q.obj K.obj) → CanonicalTraceFormula Λ kbar p q hcard fU j K
 
 /-- **The inductive step, with the dense open fibred in curves.** By Noether normalization a
@@ -187,9 +187,9 @@ theorem traceFormulaUpToDim_succ (n : ℕ) (hn : TraceFormulaUpToDim B Λ kbar p
     (hF : FibredTraceFormula B Λ kbar p q hcard n) :
     TraceFormulaUpToDim B Λ kbar p q hcard (n + 1) := by
   refine traceFormulaUpToDim_succ_of_dense n hn fun X f _ _ _ hX => ?_
-  obtain ⟨A, jU, _, g, hdense, hg, hfib⟩ := exists_dense_isOpenImmersion_fiber_le_one f n hX
+  obtain ⟨A, jU, _, g, hdense, hg, hfib⟩ := AlgebraicGeometry.exists_dense_isOpenImmersion_fiber_le_one f n hX
   refine ⟨Spec A, jU, inferInstance, hdense, fun j K hK => ?_⟩
-  have hUB : B.Contains (Spec A) := Scheme.size_lt_of_isOpenImmersion jU X.property
+  have hUB : B.Contains (Spec A) := AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion jU X.property
   have : QuasiCompact (jU ≫ f) := inferInstance
   exact hF ⟨Spec A, hUB⟩ (jU ≫ f) g hg hfib (j.restrictOpen jU) _ (isCtf_restriction hUB jU hK)
 

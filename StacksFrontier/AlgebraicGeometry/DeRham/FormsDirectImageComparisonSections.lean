@@ -31,13 +31,15 @@ isomorphism.
   bijective on sections.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 variable {X Y S : Scheme.{u}}
 
@@ -150,3 +152,4 @@ theorem bijective_formsDirectImageComparison_app_of_isIso_restrict (f : Y ⟶ X)
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

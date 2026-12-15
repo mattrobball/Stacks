@@ -46,9 +46,11 @@ Stacks 08JY.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits
+namespace Stacks
+open _root_.CategoryTheory Category Limits
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 /-- **A natural isomorphism of functors commutes with placing an object in a single degree**:
 the degreewise image of `X[j]` under `e : F ≅ G`, read through `F(X[j]) ≅ (F X)[j]` and
@@ -58,11 +60,11 @@ theorem mapHomologicalComplex_hom_app_single_comp_singleMapHomologicalComplex_ho
     [HasZeroObject W₁] [HasZeroObject W₂] {F G : W₁ ⥤ W₂} [F.PreservesZeroMorphisms]
     [G.PreservesZeroMorphisms] (e : F ≅ G) {ι : Type*} (c : ComplexShape ι) [DecidableEq ι]
     (j : ι) (X : W₁) :
-    (NatIso.mapHomologicalComplex e c).hom.app ((single W₁ c j).obj X) ≫
-        (singleMapHomologicalComplex G c j).hom.app X =
-      (singleMapHomologicalComplex F c j).hom.app X ≫ (single W₂ c j).map (e.hom.app X) := by
-  apply to_single_hom_ext
-  simp [singleMapHomologicalComplex_hom_app_self, single_map_f_self]
+    (NatIso.mapHomologicalComplex e c).hom.app ((HomologicalComplex.single W₁ c j).obj X) ≫
+        (HomologicalComplex.singleMapHomologicalComplex G c j).hom.app X =
+      (HomologicalComplex.singleMapHomologicalComplex F c j).hom.app X ≫ (HomologicalComplex.single W₂ c j).map (e.hom.app X) := by
+  apply HomologicalComplex.to_single_hom_ext
+  simp [HomologicalComplex.singleMapHomologicalComplex_hom_app_self, HomologicalComplex.single_map_f_self]
 
 end HomologicalComplex
 
@@ -180,3 +182,4 @@ theorem bijective_relHomDegreeZero_app_iff (hP : P.IsCoherent) (G : M a₀) (i :
 end DegreeZeroBijection
 
 end CategoryTheory.PullbackData
+end Stacks

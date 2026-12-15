@@ -29,16 +29,19 @@ ranges of the underlying continuous maps.
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A finite family `fᵢ : Uᵢ ⟶ T` of morphisms between affine schemes is a
 **standard smooth covering** if every `fᵢ` is standard smooth and their images
 cover `T`. -/
-@[stacks 0223] public abbrev IsStandardSmoothCovering {T : Scheme.{u}} [IsAffine T]
-    {I : Type v} [Finite I] (U : I → Scheme.{u}) [∀ i, IsAffine (U i)]
+@[stacks 0223] public abbrev IsStandardSmoothCovering {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
+    {I : Type v} [Finite I] (U : I → AlgebraicGeometry.Scheme.{u}) [∀ i, AlgebraicGeometry.IsAffine (U i)]
     (f : ∀ i, U i ⟶ T) : Prop :=
   (∀ i, IsStandardSmooth (f i)) ∧ (⋃ i, Set.range (f i)) = Set.univ
 
 end AlgebraicGeometry
+end Stacks

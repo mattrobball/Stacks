@@ -64,7 +64,7 @@ attribute [local instance] evaluation_additive
 attribute [local instance]
   Stacks.KInjectiveProducts.hasProductsOfShape_derivedCategory_sheafOfModules
 
-variable (X : RingedSite.{u, u, u})
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [IsGrothendieckAbelian.{g} (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))]
@@ -80,9 +80,9 @@ degree-`q` cohomology sheaves are induced by the projections of a derived-limit 
 theorem isLimit_cohomology_of_isDerivedLimit_of_acyclic_cover
     (K : ℕᵒᵖ ⥤ DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (L : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (hL : IsDerivedLimit K L)
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit K L)
     (B : ObjectProperty X.C)
-    (hB : X.J.HasEnoughObjects B)
+    (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects X.J B))
     (hacyclic : ∀ U, B U → ∀ q : ℤ, ∀ n : ℕ, ∀ r : ℕ, 0 < r →
       haveI := evaluation_additive (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U
       IsZero (((SheafOfModules.evaluation

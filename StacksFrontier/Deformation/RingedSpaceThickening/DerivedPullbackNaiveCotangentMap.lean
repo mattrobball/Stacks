@@ -23,9 +23,10 @@ For morphisms of ringed spaces `g : (Y, 𝒪_Y) ⟶ (X, 𝒪_X)` and `f : (X, �
 * [Stacks Project, Tag 06YJ](https://stacks.math.columbia.edu/tag/06YJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
 open RingedSpaceModuleAdjunction Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u
@@ -53,3 +54,4 @@ def derivedPullbackNaiveCotangentMap :
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

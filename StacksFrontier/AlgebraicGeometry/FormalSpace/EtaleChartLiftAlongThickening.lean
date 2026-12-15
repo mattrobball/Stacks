@@ -35,17 +35,19 @@ The base change `P = Z ×_W W₀` is a site object étale over `Z`, and lifts of
 * [Stacks Project, Tag 0GI3](https://stacks.math.columbia.edu/tag/0GI3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Lifting along an étale chart across a universal homeomorphism.** Let `π : W₀ ⟶ W` be étale
 after every representable base change, let `j₀ : Z₀ ⟶ Z` be a morphism of site objects whose
@@ -56,7 +58,7 @@ and `j₀ ≫ l = l₀`. -/
 theorem existsUnique_lift_of_universalHomeomorphism {W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {W₀ Z Z₀ : BigFppfOver B S hS} (π : yoneda.obj W₀ ⟶ W)
     (hπ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf π)
     (j₀ : Z₀ ⟶ Z) [UniversalHomeomorphism ((BigFppfOver.toScheme B S hS).map j₀)]
     (c : yoneda.obj Z ⟶ W) (l₀ : Z₀ ⟶ W₀) (hl₀ : yoneda.map l₀ ≫ π = yoneda.map j₀ ≫ c) :
@@ -67,7 +69,7 @@ theorem existsUnique_lift_of_universalHomeomorphism {W : (BigFppfOver B S hS)ᵒ
   set snd := hrep.snd c
   obtain ⟨fst, hfst⟩ := yoneda.map_surjective (hrep.fst c)
   have hw : yoneda.map fst ≫ π = yoneda.map snd ≫ c := by rw [hfst]; exact hrep.w c
-  have hsnd : Etale (T.map snd) := hπ.property_snd c
+  have hsnd : AlgebraicGeometry.Etale (T.map snd) := hπ.property_snd c
   have lift_fst : ∀ {Y : BigFppfOver B S hS} (a : Y ⟶ W₀) (b : Y ⟶ Z) h,
       hrep.lift (yoneda.map a) b h ≫ fst = a := fun a b h =>
     yoneda.map_injective (by rw [Functor.map_comp, hfst]; exact hrep.lift_fst _ _ _)
@@ -113,3 +115,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

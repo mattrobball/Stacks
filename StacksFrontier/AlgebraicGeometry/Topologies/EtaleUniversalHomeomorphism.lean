@@ -57,37 +57,37 @@ Surjectivity of the diagonal is Mathlib's `UniversallyInjective.iff_diagonal`, t
 
 namespace Stacks.Etale
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 universe u
 
 variable {S S' : Scheme.{u}}
 
 /-- A universal homeomorphism of schemes is integral. -/
-theorem isIntegralHom_of_universalHomeomorphism (g : S' ⟶ S) [UniversalHomeomorphism g] :
+theorem isIntegralHom_of_universalHomeomorphism (g : S' ⟶ S) [AlgebraicGeometry.UniversalHomeomorphism g] :
     IsIntegralHom g :=
-  ((universalHomeomorphism_iff_integral_universallyInjective_surjective g).mp inferInstance).1
+  ((AlgebraicGeometry.universalHomeomorphism_iff_integral_universallyInjective_surjective g).mp inferInstance).1
 
 /-- A universal homeomorphism of schemes is universally injective. -/
 theorem universallyInjective_of_universalHomeomorphism (g : S' ⟶ S)
-    [UniversalHomeomorphism g] : UniversallyInjective g :=
-  ((universalHomeomorphism_iff_integral_universallyInjective_surjective g).mp inferInstance).2.1
+    [AlgebraicGeometry.UniversalHomeomorphism g] : UniversallyInjective g :=
+  ((AlgebraicGeometry.universalHomeomorphism_iff_integral_universallyInjective_surjective g).mp inferInstance).2.1
 
 /-- A universal homeomorphism of schemes is surjective. -/
 @[ega "IV 2.4.5" "(ii)"]
-theorem surjective_of_universalHomeomorphism (g : S' ⟶ S) [UniversalHomeomorphism g] :
+theorem surjective_of_universalHomeomorphism (g : S' ⟶ S) [AlgebraicGeometry.UniversalHomeomorphism g] :
     Surjective g :=
-  ((universalHomeomorphism_iff_integral_universallyInjective_surjective g).mp inferInstance).2.2
+  ((AlgebraicGeometry.universalHomeomorphism_iff_integral_universallyInjective_surjective g).mp inferInstance).2.2
 
 /-- A universal homeomorphism of schemes is separated. -/
-theorem isSeparated_of_universalHomeomorphism (g : S' ⟶ S) [UniversalHomeomorphism g] :
+theorem isSeparated_of_universalHomeomorphism (g : S' ⟶ S) [AlgebraicGeometry.UniversalHomeomorphism g] :
     IsSeparated g :=
   have := isIntegralHom_of_universalHomeomorphism g
   IsSeparated.of_isAffineHom g
 
 /-- The diagonal of a universal homeomorphism is a closed immersion. -/
 theorem isClosedImmersion_diagonal_of_universalHomeomorphism (g : S' ⟶ S)
-    [UniversalHomeomorphism g] : IsClosedImmersion (pullback.diagonal g) :=
+    [AlgebraicGeometry.UniversalHomeomorphism g] : IsClosedImmersion (pullback.diagonal g) :=
   have := isSeparated_of_universalHomeomorphism g
   IsSeparated.isClosedImmersion_diagonal
 
@@ -95,13 +95,13 @@ theorem isClosedImmersion_diagonal_of_universalHomeomorphism (g : S' ⟶ S)
 `isClosedImmersion_diagonal_of_universalHomeomorphism` this says that `S' ⟶ S' ×_S S'` is a
 thickening. -/
 theorem surjective_diagonal_of_universalHomeomorphism (g : S' ⟶ S)
-    [UniversalHomeomorphism g] : Function.Surjective (pullback.diagonal g).base :=
+    [AlgebraicGeometry.UniversalHomeomorphism g] : Function.Surjective (pullback.diagonal g).base :=
   have := universallyInjective_of_universalHomeomorphism g
   ((UniversallyInjective.iff_diagonal g).mp inferInstance).surj
 
 /-- Base change along the diagonal `S' ⟶ S' ×_S S'` of a universal homeomorphism is a bijection
 on morphisms into a scheme étale over `S' ×_S S'`. -/
-theorem bijective_diagonalPullback_hom (g : S' ⟶ S) [UniversalHomeomorphism g]
+theorem bijective_diagonalPullback_hom (g : S' ⟶ S) [AlgebraicGeometry.UniversalHomeomorphism g]
     (X Y : Over (pullback g g)) [Etale X.hom] :
     Function.Bijective
       (fun f : Y ⟶ X => (Over.pullback (pullback.diagonal g)).map f) :=
@@ -139,7 +139,7 @@ theorem injective_baseChange_hom_of_surjective (g : S' ⟶ S) [Surjective g]
 the injectivity half of Stacks Project, Tag 0BTY. -/
 @[ega "IV 2.2.16" "special case"]
 theorem injective_baseChange_hom_of_universalHomeomorphism (g : S' ⟶ S)
-    [UniversalHomeomorphism g] (X Y : Over S) [Etale X.hom] :
+    [AlgebraicGeometry.UniversalHomeomorphism g] (X Y : Over S) [Etale X.hom] :
     Function.Injective (fun f : Y ⟶ X => (Over.pullback g).map f) :=
   have := surjective_of_universalHomeomorphism g
   injective_baseChange_hom_of_surjective g X Y
@@ -233,7 +233,7 @@ theorem etale_pullbackSnd_hom [Etale V.hom] :
   change Etale (pullback.snd V.hom (pullback.snd g g))
   infer_instance
 
-variable [UniversalHomeomorphism g] [Etale V.hom]
+variable [AlgebraicGeometry.UniversalHomeomorphism g] [Etale V.hom]
 
 /-- **The canonical descent datum of an étale scheme along a universal homeomorphism.**
 

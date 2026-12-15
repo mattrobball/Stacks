@@ -59,7 +59,7 @@ def etaleModuleRightDerivedDirectImageRestrictScalarsIso {X Y : Scheme.{u}} (f :
       ((etaleModuleDerivedDirectImageRestrictScalars ρ f).app
           ((DerivedCategory.Plus.singleFunctor _ 0).obj G) ≪≫
         (etaleModuleDerivedDirectImage.{u, 0} Λ f).mapIso
-          (Functor.mapDerivedCategoryPlusObjSingleIso (etaleModuleRestrictScalars ρ X) G)) ≪≫
+          (CategoryTheory.Functor.mapDerivedCategoryPlusObjSingleIso (etaleModuleRestrictScalars ρ X) G)) ≪≫
     CategoryTheory.rightDerivedPlusObjIso (etaleModuleDirectImage.{u, 0} Λ f) _ q
 
 end RestrictScalars
@@ -102,13 +102,13 @@ theorem module_finite_moduleCatQuotientOfTorsionBy (M : ModuleCat.{u + 1} Λ)
 
 end Quotient
 
-attribute [local instance] SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+attribute [local instance] AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
 /-- Constructibility of `R^q f_* M'` over `A` gives that of `R^q f_* M` over `Λ`, for `M` the
 restriction of scalars of `M'` along a surjection `Λ → A`. -/
 private theorem isConstructibleEtaleModule_rightDerived_constantSheaf_of_restrictScalars_aux
-    (B : BigEtaleSite.{u}) {X S : B.Scheme} (f : X.obj ⟶ S.obj)
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) {X S : B.Scheme} (f : X.obj ⟶ S.obj)
     {Λ A : Type} [CommRing Λ] [CommRing A] [IsNoetherianRing Λ] [IsNoetherianRing A]
     (ρ : Λ →+* A) (hρ : Function.Surjective ρ) (M : ModuleCat.{u + 1} Λ)
     (M' : ModuleCat.{u + 1} A) (eM : (ModuleCat.restrictScalars.{u + 1} ρ).obj M' ≅ M) (q : ℕ)
@@ -139,7 +139,7 @@ constructible sheaf of `Λ`-modules for every finite `Λ`-module `M` annihilated
 with value `M`, `R^q f_*` commutes with restriction of scalars, and restriction of scalars along
 the surjection `Λ → Λ/ℓΛ` preserves constructibility. -/
 theorem isConstructibleEtaleModule_rightDerived_constantSheaf_of_quotient
-    (B : BigEtaleSite.{u}) {X S : B.Scheme} (f : X.obj ⟶ S.obj)
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) {X S : B.Scheme} (f : X.obj ⟶ S.obj)
     (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ] (ℓ : ℕ)
     (h : ∀ (M' : ModuleCat.{u + 1} (Λ ⧸ Ideal.span {(ℓ : Λ)})),
       Module.Finite (Λ ⧸ Ideal.span {(ℓ : Λ)}) M' → ∀ q : ℕ,
@@ -174,7 +174,7 @@ isomorphic to `Λ/𝔭` for a prime `𝔭`, then `R^q f_* M` is constructible fo
 subcategory, so that the long exact sequence of `R^• f_*` carries constructibility from the two
 outer terms of a short exact sequence to the middle one. Only the weak Serre property is used. -/
 theorem isConstructibleEtaleModule_rightDerived_constantSheaf_of_quotientPrime
-    (B : BigEtaleSite.{u}) {X S : B.Scheme} (f : X.obj ⟶ S.obj)
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) {X S : B.Scheme} (f : X.obj ⟶ S.obj)
     (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ]
     (h : ∀ (N : ModuleCat.{u + 1} Λ) (𝔭 : PrimeSpectrum Λ), (N ≃ₗ[Λ] Λ ⧸ 𝔭.asIdeal) → ∀ q : ℕ,
       IsBigSiteConstructibleEtaleModule B S Λ
@@ -219,7 +219,7 @@ coefficient rings.** Let `ρ : Λ →+* A` be a surjection of Noetherian rings a
 `Λ`-module isomorphic to the restriction of scalars of an `A`-module `M'`. If `R^q f_* M'` is a
 constructible sheaf of `A`-modules then `R^q f_* M` is a constructible sheaf of `Λ`-modules. -/
 theorem isConstructibleEtaleModule_rightDerived_constantSheaf_of_restrictScalars
-    (B : BigEtaleSite.{u}) {X S : B.Scheme} (f : X.obj ⟶ S.obj)
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) {X S : B.Scheme} (f : X.obj ⟶ S.obj)
     {Λ A : Type} [CommRing Λ] [CommRing A] [IsNoetherianRing Λ] [IsNoetherianRing A]
     (ρ : Λ →+* A) (hρ : Function.Surjective ρ) (M : ModuleCat.{u + 1} Λ)
     (M' : ModuleCat.{u + 1} A) (eM : (ModuleCat.restrictScalars.{u + 1} ρ).obj M' ≅ M) (q : ℕ)
@@ -257,7 +257,7 @@ and to the quotients `(Λ/ℓΛ)/𝔭`, each of which is the restriction of scal
 free module over the Noetherian ring `(Λ/ℓΛ)/𝔭`, in which `ℓ = 0`. -/
 @[sga "4 XIV 1.11" "partial"]
 theorem isConstructibleEtaleModule_rightDerived_constantSheaf_of_unit
-    (B : BigEtaleSite.{u}) {X S : B.Scheme} (f : X.obj ⟶ S.obj)
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) {X S : B.Scheme} (f : X.obj ⟶ S.obj)
     (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ]
     (hunit : ∀ ℓ : ℕ, ℓ.Prime → ∀ (A : Type) [CommRing A] [IsNoetherianRing A], (ℓ : A) = 0 →
       ∀ q : ℕ, IsBigSiteConstructibleEtaleModule B S A

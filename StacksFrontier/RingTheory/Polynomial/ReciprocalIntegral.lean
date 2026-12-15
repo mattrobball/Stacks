@@ -31,48 +31,50 @@ the eigenvalues.
 * `isIntegral_of_prod_one_sub_C_mul_X_eq_map`: the statement above.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Polynomial
+open scoped _root_.Polynomial
 
 variable {R : Type*} [CommRing R]
 
 /-- A linear polynomial `1 - a T` has degree at most one. -/
-public theorem natDegree_one_sub_C_mul_X_le (a : R) : (1 - C a * X).natDegree ≤ 1 := by
-  refine le_trans (natDegree_sub_le _ _) (max_le ?_ ?_)
+public theorem natDegree_one_sub_C_mul_X_le (a : R) : (1 - Polynomial.C a * Polynomial.X).natDegree ≤ 1 := by
+  refine le_trans (Polynomial.natDegree_sub_le _ _) (max_le ?_ ?_)
   · simp
-  · exact le_trans natDegree_mul_le (by simpa using natDegree_X_le)
+  · exact le_trans Polynomial.natDegree_mul_le (by simpa using Polynomial.natDegree_X_le)
 
 /-- Reflecting `1 - a T` at degree one reverses it to `T - a`. -/
-public theorem reflect_one_sub_C_mul_X (a : R) : reflect 1 (1 - C a * X) = X - C a := by
+public theorem reflect_one_sub_C_mul_X (a : R) : Polynomial.reflect 1 (1 - Polynomial.C a * Polynomial.X) = Polynomial.X - Polynomial.C a := by
   ext n
-  rw [coeff_reflect]
+  rw [Polynomial.coeff_reflect]
   match n with
-  | 0 => simp [revAt_le (Nat.zero_le 1), coeff_one, coeff_C, coeff_X]
-  | 1 => simp [revAt_le (le_refl 1), coeff_C, coeff_X]
+  | 0 => simp [Polynomial.revAt_le (Nat.zero_le 1), Polynomial.coeff_one, Polynomial.coeff_C, Polynomial.coeff_X]
+  | 1 => simp [Polynomial.revAt_le (le_refl 1), Polynomial.coeff_C, Polynomial.coeff_X]
   | (m + 2) =>
-      rw [revAt_eq_self_of_lt (by omega)]
-      simp [coeff_X, coeff_one]
+      rw [Polynomial.revAt_eq_self_of_lt (by omega)]
+      simp [Polynomial.coeff_X, Polynomial.coeff_one]
 
 /-- Reflecting a finite product, at the sum of degree bounds for the factors, is the product of
 the reflections of the factors. -/
 public theorem reflect_finsetProd {ι : Type*} (s : Finset ι) (f : ι → R[X]) (D : ι → ℕ)
     (hD : ∀ i ∈ s, (f i).natDegree ≤ D i) :
-    reflect (∑ i ∈ s, D i) (∏ i ∈ s, f i) = ∏ i ∈ s, reflect (D i) (f i) := by
+    Polynomial.reflect (∑ i ∈ s, D i) (∏ i ∈ s, f i) = ∏ i ∈ s, Polynomial.reflect (D i) (f i) := by
   classical
   induction s using Finset.induction_on with
   | empty => simp
   | insert i s hi ih =>
       have hprod : (∏ j ∈ s, f j).natDegree ≤ ∑ j ∈ s, D j :=
-        le_trans (natDegree_prod_le _ _)
+        le_trans (Polynomial.natDegree_prod_le _ _)
           (Finset.sum_le_sum fun j hj => hD j (Finset.mem_insert_of_mem hj))
       rw [Finset.sum_insert hi, Finset.prod_insert hi, Finset.prod_insert hi,
-        reflect_mul _ _ (hD i (Finset.mem_insert_self i s)) hprod,
+        Polynomial.reflect_mul _ _ (hD i (Finset.mem_insert_self i s)) hprod,
         ih fun j hj => hD j (Finset.mem_insert_of_mem hj)]
 
 end Polynomial
 
-open Polynomial
+open Polynomial _root_.Polynomial
 
 /-- Reversing a factorization into reciprocal linear factors.  If a polynomial `P` over `ℤ` of
 degree at most `N = #ι` has constant coefficient `1` and its image in a commutative ring `Ω` is
@@ -121,3 +123,4 @@ public theorem isIntegral_of_prod_one_sub_C_mul_X_eq_map {Ω : Type*} [CommRing 
   exact hzero
 
 end
+end Stacks

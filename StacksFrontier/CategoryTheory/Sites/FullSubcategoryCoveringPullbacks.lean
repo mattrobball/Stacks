@@ -34,15 +34,17 @@ file proves the covering-pullback condition `Stacks.Sites.PreservesCoveringPullb
 * [Stacks Project, Tag 07AK](https://stacks.math.columbia.edu/tag/07AK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 universe v u
 
-variable {C : Type u} [Category.{v} C]
+variable {C : Type u} [CategoryTheory.Category.{v} C]
 
 /-! ### Refinability of the saturation of a coverage -/
 
@@ -50,36 +52,37 @@ variable {C : Type u} [Category.{v} C]
 every generating covering family of the coverage `K` consists of `Q`-morphisms, and `Q` contains
 the identities and is stable under composition, then every covering sieve of the topology `K`
 generates is refinable by `Q`. -/
-theorem Coverage.isRefinableBy_of_mem_toGrothendieck {K : Coverage C} {Q : MorphismProperty C}
+theorem Coverage.isRefinableBy_of_mem_toGrothendieck {K : CategoryTheory.Coverage C} {Q : CategoryTheory.MorphismProperty C}
     [Q.ContainsIdentities] [Q.IsStableUnderComposition]
-    (hgen : ∀ ⦃X : C⦄ (R : Presieve X), R ∈ K X → ∀ ⦃Y : C⦄ (g : Y ⟶ X), R g → Q g)
-    ⦃X : C⦄ (S : Sieve X) (hS : S ∈ K.toGrothendieck X) :
-    K.toGrothendieck.IsRefinableBy Q S := by
+    (hgen : ∀ ⦃X : C⦄ (R : CategoryTheory.Presieve X), R ∈ K X → ∀ ⦃Y : C⦄ (g : Y ⟶ X), R g → Q g)
+    ⦃X : C⦄ (S : CategoryTheory.Sieve X) (hS : S ∈ K.toGrothendieck X) :
+    (CategoryTheory.GrothendieckTopology.IsRefinableBy K.toGrothendieck Q S) := by
   replace hS : K.Saturate X S := hS
   induction hS with
-  | of X R hR => exact ⟨R, Sieve.le_generate R, hgen R hR, Coverage.Saturate.of X R hR⟩
+  | of X R hR => exact ⟨R, CategoryTheory.Sieve.le_generate R, hgen R hR, CategoryTheory.Coverage.Saturate.of X R hR⟩
   | top X =>
-      refine ⟨Presieve.singleton (𝟙 X), le_top, ?_, ?_⟩
+      refine ⟨CategoryTheory.Presieve.singleton (𝟙 X), le_top, ?_, ?_⟩
       · rintro _ _ ⟨⟩
         exact Q.id_mem X
-      · rw [Sieve.id_mem_iff_eq_top.1 (Sieve.le_generate _ _ _ Presieve.singleton.mk)]
+      · rw [CategoryTheory.Sieve.id_mem_iff_eq_top.1 (CategoryTheory.Sieve.le_generate _ _ _ CategoryTheory.Presieve.singleton.mk)]
         exact K.toGrothendieck.top_mem X
   | transitive X R S _ _ ihR ihS =>
       obtain ⟨T, hTR, hTQ, hTJ⟩ := ihR
       refine ⟨fun ⦃_⦄ k ↦ Q k ∧ S.arrows k, fun _ _ hk ↦ hk.2, fun _ _ hk ↦ hk.1, ?_⟩
       refine K.toGrothendieck.transitive hTJ _ ?_
       rintro Y g ⟨W, i, t, ht, rfl⟩
-      rw [Sieve.pullback_comp]
+      rw [CategoryTheory.Sieve.pullback_comp]
       refine K.toGrothendieck.pullback_stable i ?_
       obtain ⟨U, hUS, hUQ, hUJ⟩ := ihS (hTR _ _ ht)
       refine K.toGrothendieck.superset_covering ?_ hUJ
-      rw [Sieve.generate_le_iff]
+      rw [CategoryTheory.Sieve.generate_le_iff]
       intro Z u hu
-      exact Sieve.le_generate _ _ _ ⟨Q.comp_mem _ _ (hUQ u hu) (hTQ t ht), hUS _ _ hu⟩
+      exact CategoryTheory.Sieve.le_generate _ _ _ ⟨Q.comp_mem _ _ (hUQ u hu) (hTQ t ht), hUS _ _ hu⟩
 
 namespace ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
-variable {P : ObjectProperty C} {J : GrothendieckTopology C} {Q : MorphismProperty C}
+variable {P : CategoryTheory.ObjectProperty C} {J : CategoryTheory.GrothendieckTopology C} {Q : CategoryTheory.MorphismProperty C}
 
 /-! ### Refinability on a full subcategory closed under `Q` -/
 
@@ -88,9 +91,9 @@ covering sieve of the topology `P.FullSubcategory` inherits from `J` is refinabl
 of `P.FullSubcategory` whose underlying morphism satisfies `Q`. -/
 theorem isRefinableBy_inheritedTopology [Q.ContainsIdentities] [Q.IsStableUnderComposition]
     (hPQ : ∀ ⦃X Y : C⦄ (f : X ⟶ Y), Q f → P Y → P X)
-    (hJQ : ∀ ⦃X : C⦄ (S : Sieve X), S ∈ J X → J.IsRefinableBy Q S)
-    ⦃x : P.FullSubcategory⦄ (S : Sieve x) (hS : S ∈ P.ι.inheritedTopology J x) :
-    (P.ι.inheritedTopology J).IsRefinableBy (Q.inverseImage P.ι) S := by
+    (hJQ : ∀ ⦃X : C⦄ (S : CategoryTheory.Sieve X), S ∈ J X → (CategoryTheory.GrothendieckTopology.IsRefinableBy J Q S))
+    ⦃x : P.FullSubcategory⦄ (S : CategoryTheory.Sieve x) (hS : S ∈ (Functor.inheritedTopology P.ι J x)) :
+    (CategoryTheory.GrothendieckTopology.IsRefinableBy ((Functor.inheritedTopology P.ι J)) (Q.inverseImage P.ι) S) := by
   rw [← subcategoryCoverage_toGrothendieck hPQ hJQ] at hS ⊢
   refine Coverage.isRefinableBy_of_mem_toGrothendieck ?_ S hS
   exact fun _ _ hR _ g hg ↦ hR.1 g hg
@@ -106,34 +109,34 @@ satisfies `Q` has a fibre product with every morphism of the same target. -/
 theorem hasPullback_over_ι
     (hQpb : ∀ ⦃X Y Z : C⦄ (g : Y ⟶ X) (f : Z ⟶ X), Q g → HasPullback g f)
     (hPQ : ∀ ⦃X Y : C⦄ (f : X ⟶ Y), Q f → P Y → P X)
-    {x : P.FullSubcategory} {U V W : Over x} (f : V ⟶ U) (g : W ⟶ U)
+    {x : P.FullSubcategory} {U V W : CategoryTheory.Over x} (f : V ⟶ U) (g : W ⟶ U)
     (hf : Q (P.ι.map f.left)) :
     HasPullback f g := by
   obtain ⟨w, a, b, hup, -⟩ := exists_isPullback_ι hQpb hPQ f.left g.left hf
-  have : HasPullback ((Over.forget x).map f) ((Over.forget x).map g) := ⟨⟨⟨_, hup.isLimit⟩⟩⟩
-  have : HasLimit (cospan f g ⋙ Over.forget x) :=
-    hasLimit_of_iso (cospanCompIso (Over.forget x) f g).symm
-  exact hasLimit_of_created (cospan f g) (Over.forget x)
+  have : HasPullback ((CategoryTheory.Over.forget x).map f) ((CategoryTheory.Over.forget x).map g) := ⟨⟨⟨_, hup.isLimit⟩⟩⟩
+  have : HasLimit (cospan f g ⋙ CategoryTheory.Over.forget x) :=
+    hasLimit_of_iso (cospanCompIso (CategoryTheory.Over.forget x) f g).symm
+  exact CategoryTheory.hasLimit_of_created (cospan f g) (CategoryTheory.Over.forget x)
 
 /-- `Over.post P.ι` preserves the fibre product of
 `CategoryTheory.ObjectProperty.hasPullback_over_ι`. -/
 theorem preservesLimit_cospan_overPost
     (hQpb : ∀ ⦃X Y Z : C⦄ (g : Y ⟶ X) (f : Z ⟶ X), Q g → HasPullback g f)
     (hPQ : ∀ ⦃X Y : C⦄ (f : X ⟶ Y), Q f → P Y → P X)
-    {x : P.FullSubcategory} {U V W : Over x} (f : V ⟶ U) (g : W ⟶ U)
+    {x : P.FullSubcategory} {U V W : CategoryTheory.Over x} (f : V ⟶ U) (g : W ⟶ U)
     (hf : Q (P.ι.map f.left)) :
-    PreservesLimit (cospan f g) (Over.post (X := x) P.ι) := by
+    PreservesLimit (cospan f g) (CategoryTheory.Over.post (X := x) P.ι) := by
   obtain ⟨w, a, b, hup, hdown⟩ := exists_isPullback_ι hQpb hPQ f.left g.left hf
-  have h₁ : PreservesLimit (cospan ((Over.forget x).map f) ((Over.forget x).map g)) P.ι :=
+  have h₁ : PreservesLimit (cospan ((CategoryTheory.Over.forget x).map f) ((CategoryTheory.Over.forget x).map g)) P.ι :=
     preservesLimit_of_preserves_limit_cone hup.isLimit
       ((isLimitMapConePullbackConeEquiv P.ι hup.w).symm hdown.isLimit)
-  have h₂ : PreservesLimit (cospan f g ⋙ Over.forget x) P.ι :=
-    preservesLimit_of_iso_diagram P.ι (cospanCompIso (Over.forget x) f g).symm
-  have h₃ : PreservesLimit (cospan f g) (Over.post (X := x) P.ι ⋙ Over.forget (P.ι.obj x)) := by
-    rw [Over.post_forget_eq_forget_comp]
+  have h₂ : PreservesLimit (cospan f g ⋙ CategoryTheory.Over.forget x) P.ι :=
+    preservesLimit_of_iso_diagram P.ι (cospanCompIso (CategoryTheory.Over.forget x) f g).symm
+  have h₃ : PreservesLimit (cospan f g) (CategoryTheory.Over.post (X := x) P.ι ⋙ CategoryTheory.Over.forget (P.ι.obj x)) := by
+    rw [CategoryTheory.Over.post_forget_eq_forget_comp]
     infer_instance
-  exact preservesLimit_of_reflects_of_preserves (Over.post (X := x) P.ι)
-    (Over.forget (P.ι.obj x))
+  exact preservesLimit_of_reflects_of_preserves (CategoryTheory.Over.post (X := x) P.ι)
+    (CategoryTheory.Over.forget (P.ι.obj x))
 
 /-- **The covering-pullback condition of Stacks 00WV for the inclusion of a full subsite, localized
 at an object.** Let `(𝒞, J)` be a site, let `Q` be a property of morphisms of `𝒞`, stable under
@@ -145,13 +148,13 @@ clause of continuity on the slice at `x` of the topology `P.FullSubcategory` inh
 theorem preservesCoveringPullbacks_over_ι [Q.ContainsIdentities] [Q.IsStableUnderComposition]
     (hQpb : ∀ ⦃X Y Z : C⦄ (g : Y ⟶ X) (f : Z ⟶ X), Q g → HasPullback g f)
     (hPQ : ∀ ⦃X Y : C⦄ (f : X ⟶ Y), Q f → P Y → P X)
-    (hJQ : ∀ ⦃X : C⦄ (S : Sieve X), S ∈ J X → J.IsRefinableBy Q S)
+    (hJQ : ∀ ⦃X : C⦄ (S : CategoryTheory.Sieve X), S ∈ J X → (CategoryTheory.GrothendieckTopology.IsRefinableBy J Q S))
     (x : P.FullSubcategory) :
-    Stacks.Sites.PreservesCoveringPullbacks ((P.ι.inheritedTopology J).over x)
-      (Over.post (X := x) P.ι) where
+    Stacks.Sites.PreservesCoveringPullbacks (((Functor.inheritedTopology P.ι J)).over x)
+      (CategoryTheory.Over.post (X := x) P.ι) where
   exists_cover U S hS := by
-    obtain ⟨R, hRS, hRQ, hRJ⟩ := (P.ι.inheritedTopology J).isRefinableBy_over
-      (Q.inverseImage P.ι) x (isRefinableBy_inheritedTopology hPQ hJQ) S hS
+    obtain ⟨R, hRS, hRQ, hRJ⟩ := (CategoryTheory.GrothendieckTopology.isRefinableBy_over ((Functor.inheritedTopology P.ι J))
+      (Q.inverseImage P.ι) x (isRefinableBy_inheritedTopology hPQ hJQ) S hS)
     exact ⟨R, hRJ, hRS, fun _ f hf _ g ↦
       ⟨hasPullback_over_ι hQpb hPQ f g (hRQ f hf),
         preservesLimit_cospan_overPost hQpb hPQ f g (hRQ f hf)⟩⟩
@@ -163,3 +166,4 @@ end ObjectProperty
 end CategoryTheory
 
 end
+end Stacks

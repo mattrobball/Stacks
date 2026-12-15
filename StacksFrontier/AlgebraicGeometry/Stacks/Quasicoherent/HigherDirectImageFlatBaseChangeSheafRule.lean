@@ -46,9 +46,10 @@ condition, and the flat base change property is asked of it as a sheaf.
 * [Stacks Project, Tag 076Z](https://stacks.math.columbia.edu/tag/076Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u t s
 
@@ -81,9 +82,9 @@ stacks, as a sheaf of modules on the source's étale site. -/
 private noncomputable abbrev pullbackSheaf {𝒵 𝒳 : AlgebraicStacks.{u, t} B S hS} (g : 𝒵 ⟶ 𝒳)
     (F : SheafOfModules.{u + 1} (ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids (etaleTopology B) (etaleTopology_le_topology B))) :=
-  (modulePullback B S hS (CatFiberedInGroupoids.homFunctor g.hom ⋙ 𝒳.val.val.p)
+  (modulePullback B S hS (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom ⋙ 𝒳.val.val.p)
     𝒳.val.val.p (isFiberedInGroupoids_homFunctor_comp B S hS g.hom)
-    𝒳.val.isFiberedInGroupoids (CatFiberedInGroupoids.homFunctor g.hom) rfl (etaleTopology B)
+    𝒳.val.isFiberedInGroupoids (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) rfl (etaleTopology B)
     (etaleTopology_le_topology B)).obj F
 
 /-- **Hypothesis (2) of Stacks 076Z for the flat base change property on sheaves**, which is
@@ -96,9 +97,9 @@ theorem isStableUnderSmoothPullback_flatBaseChangePropertySheafRule :
   intro _ 𝒳 g _ F hF
   refine ⟨(pullbackSheaf B S hS g F).isSheaf, fun _ => ?_⟩
   exact hasFlatBaseChangePropertySheaf_modulePullback B E h S hS
-    (CatFiberedInGroupoids.homFunctor g.hom ⋙ 𝒳.val.val.p) 𝒳.val.val.p
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom ⋙ 𝒳.val.val.p) 𝒳.val.val.p
     (isFiberedInGroupoids_homFunctor_comp B S hS g.hom) 𝒳.val.isFiberedInGroupoids
-    (CatFiberedInGroupoids.homFunctor g.hom) rfl F (hF.2 F.isSheaf)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) rfl F (hF.2 F.isSheaf)
 
 /-- **Hypothesis (2) of Stacks 076Z for `LQCoh^fbc`.** The inverse image along a smooth
 1-morphism of algebraic stacks of a locally quasi-coherent module with the flat base change
@@ -146,3 +147,4 @@ theorem isSmoothLocal_locallyQuasicoherentFlatBaseChangeSheafRule :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

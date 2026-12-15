@@ -59,7 +59,7 @@ attribute [local instance] CategoryTheory.Functor.commShiftRightDerivedFunctorPl
   CategoryTheory.Functor.natTransCommShiftRightDerivedFunctorPlusUnit
 
 variable (Λ : Type) [Ring Λ] {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f))
+  (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]
   (hcard : Fintype.card k = p ^ q)
 
@@ -83,7 +83,7 @@ public theorem compactSupportFrobeniusTriangle_mor₃_naturality
         (compactSupportComplexMap Λ f j kbar h₁ h₁' φ.τ₁)⟦(1 : ℤ)⟧' =
       compactSupportComplexMap Λ f j kbar h₃ h₃' φ.τ₃ ≫
         (compactSupportFrobeniusTriangle.{u, 0} Λ f j kbar p q hcard hS' h₁' h₂' h₃').mor₃ :=
-  Functor.twistTriangle_mor₃_naturality _ _
+  CategoryTheory.Functor.twistTriangle_mor₃_naturality _ _
     (compactSupportShortComplex_shortExact.{u, 0} Λ f j kbar hS)
     (compactSupportShortComplex_shortExact.{u, 0} Λ f j kbar hS') _ _ _ _ _ _ _ _
     (((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj (Over.mk j.toBase) kbar)

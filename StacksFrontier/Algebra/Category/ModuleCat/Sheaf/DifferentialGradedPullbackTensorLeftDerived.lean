@@ -178,13 +178,15 @@ the morphism of ringed sites relates them, and the two algebras on the source sh
 * [Stacks Project, Tag 0FT5](https://stacks.math.columbia.edu/tag/0FT5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t a a' m m' s z v u v' u'
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -304,12 +306,12 @@ theorem isLeftDerivable_and_computesLeftDerived_pullbackTensor
     {g : GoodResolutionData.{t, a', m', v', u'} B}
     (hE : PullbackTensorExactnessData P D g)
     [(quasiIsomorphisms.{t, a', m'} B).HasRightCalculusOfFractions]
-    (hSat : (quasiIsomorphisms.{t, a', m'} B).IsSaturatedMultiplicative) :
-    (HomotopyCategory.pullbackTensor E D ⋙ toDerivedCategory A').IsLeftDerivable
-        (quasiIsomorphisms.{t, a', m'} B) ∧
+    (hSat : (CategoryTheory.MorphismProperty.IsSaturatedMultiplicative (quasiIsomorphisms.{t, a', m'} B))) :
+    (CategoryTheory.Functor.IsLeftDerivable (HomotopyCategory.pullbackTensor E D ⋙ toDerivedCategory A')
+        (quasiIsomorphisms.{t, a', m'} B)) ∧
       ∀ Q : DifferentialGradedModule.{t, a', m'} B, g.IsGood Q →
-        (HomotopyCategory.pullbackTensor E D ⋙ toDerivedCategory A').ComputesLeftDerived
-          (quasiIsomorphisms.{t, a', m'} B) ((HomotopyCategory.quotient B).obj Q) := by
+        (CategoryTheory.Functor.ComputesLeftDerived (HomotopyCategory.pullbackTensor E D ⋙ toDerivedCategory A')
+          (quasiIsomorphisms.{t, a', m'} B) ((HomotopyCategory.quotient B).obj Q)) := by
   have h1 : ∀ X : HomotopyCategory.{t, a', m'} B,
       ∃ (X' : HomotopyCategory.{t, a', m'} B) (ss : X' ⟶ X),
         quasiIsomorphisms.{t, a', m'} B ss ∧
@@ -344,3 +346,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

@@ -38,8 +38,8 @@ mathematics. The groupoid-valued repackaging that the quotient stack constructio
 @[expose] public section
 
 add_to_stacks 044P "the groupoid data on the fppf site"
-  AlgebraicGeometry.GroupoidInAlgebraicSpaces.toGroupoidInFunctors
-add_to_stacks 044P "the functor of pointwise groupoids" Deformation.evaluationFunctor
-add_to_stacks 044P "each pointwise value is a groupoid" Deformation.evaluationFunctor_groupoid
+  Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.toGroupoidInFunctors
+add_to_stacks 044P "the functor of pointwise groupoids" Stacks.Deformation.evaluationFunctor
+add_to_stacks 044P "each pointwise value is a groupoid" Stacks.Deformation.evaluationFunctor_groupoid
 
 end

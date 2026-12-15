@@ -43,15 +43,17 @@ neighbourhood `Uᵢ` at points over `uᵢ` is lifted to `A` one blowing up at a 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -68,7 +70,7 @@ namespace ClosedPointNeighborhoods
 variable {n : ℕ} (D : ClosedPointNeighborhoods B S hS n)
 
 /-- The scheme of the `i`th chosen neighbourhood. -/
-abbrev neighborhoodScheme (i : Fin n) : Scheme.{u} :=
+abbrev neighborhoodScheme (i : Fin n) : AlgebraicGeometry.Scheme.{u} :=
   (BigFppfOver.toScheme B S hS).obj (D.neighborhood i).scheme
 
 /-- **The base change of `g : A ⟶ X` to the `i`th neighbourhood is represented by the scheme `Z`
@@ -78,7 +80,7 @@ neighbourhood. -/
 def StageRep (i : Fin n) {A : AlgebraicSpaces B S hS} (g : A ⟶ D.space)
     (Z : Over (D.neighborhoodScheme i)) : Prop :=
   ∃ (W : BigFppfOver B S hS) (q : W ⟶ (D.neighborhood i).scheme)
-    (Φ : pullback g.hom (D.toSpaceHom i).hom ≅ yoneda.obj W)
+    (Φ : Limits.pullback g.hom (D.toSpaceHom i).hom ≅ yoneda.obj W)
     (θ : (BigFppfOver.toScheme B S hS).obj W ≅ Z.left),
     Φ.hom ≫ yoneda.map q = pullback.snd g.hom (D.toSpaceHom i).hom ∧
       θ.hom ≫ Z.hom = (BigFppfOver.toScheme B S hS).map q
@@ -101,7 +103,7 @@ normalized blowing up `g₁ : A' ⟶ A` at a closed point of `A` such that the b
 of whose points maps to `xᵢ` the base change of `g₁ ≫ g` is that of `g`. -/
 theorem exists_lift_isNormalizedBlowUpOutside (i : Fin n) {A : AlgebraicSpaces B S hS}
     (g : A ⟶ D.space) (hAn : Space.IsNormal B S hS A.obj)
-    (hAnoeth : HasEtaleLocalProperty B S hS A.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hAnoeth : HasEtaleLocalProperty B S hS A.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     {U : (D.neighborhoodScheme i).Opens} (hU : ∀ y, y ∉ U → y = (D.neighborhood i).point)
     {Z Z' : Over (D.neighborhoodScheme i)} (hZ : D.StageRep i g Z)
     (hstep : IsNormalizedBlowUpOutside U Z Z') :
@@ -111,7 +113,7 @@ theorem exists_lift_isNormalizedBlowUpOutside (i : Fin n) {A : AlgebraicSpaces B
         ∀ {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}, IsAlgebraicSpace B S hS P →
           ∀ (c : P ⟶ D.space.obj), IsEtale B S hS c →
             (∀ p, pointsMap B S hS P c p ≠ D.point i) →
-            ∃ e : pullback (g₁.hom ≫ g.hom) c ≅ pullback g.hom c,
+            ∃ e : Limits.pullback (g₁.hom ≫ g.hom) c ≅ Limits.pullback g.hom c,
               e.hom ≫ pullback.snd g.hom c = pullback.snd (g₁.hom ≫ g.hom) c := by
   obtain ⟨W, q, Φ, θ, hΦ, hθ⟩ := hZ
   obtain ⟨hZfin, x, hx, hxU, e, he⟩ := hstep
@@ -120,18 +122,18 @@ theorem exists_lift_isNormalizedBlowUpOutside (i : Fin n) {A : AlgebraicSpaces B
   obtain ⟨w, rfl⟩ : ∃ w, θ.hom w = x := ⟨θ.inv x, by simp⟩
   have hw : IsClosed ({w} : Set ((BigFppfOver.toScheme B S hS).obj W)) := by
     have h := θ.inv.isClosedEmbedding.isClosedMap _ hx
-    have hww : θ.inv (θ.hom w) = w := by rw [← Scheme.Hom.comp_apply, Iso.hom_inv_id]; rfl
+    have hww : θ.inv (θ.hom w) = w := by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Iso.hom_inv_id]; rfl
     rwa [Set.image_singleton, hww] at h
   have hWfin : ∀ V : ((BigFppfOver.toScheme B S hS).obj W).Opens,
       IsCompact (V : Set ((BigFppfOver.toScheme B S hS).obj W)) →
         (irreducibleComponents V).Finite :=
     finiteIrreducibleComponents_of_etale θ.hom hZfin
   have hWv : (BigFppfOver.toScheme B S hS).map q w = (D.neighborhood i).point := by
-    rw [← hθ, Scheme.Hom.comp_apply]
+    rw [← hθ, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact hU _ hxU
   -- the corresponding point of the base change and of `A`
   set t := pointsMap B S hS _ Φ.inv (schemeSpacePoint W w) with htdef
-  have ht : IsClosed ({t} : Set (points B S hS (pullback g.hom φ.hom))) := by
+  have ht : IsClosed ({t} : Set (points B S hS (Limits.pullback g.hom φ.hom))) := by
     have := isClosedMap_pointsMap_of_isIso B S hS Φ.inv _
       (isClosed_singleton_schemeSpacePoint W hw)
     convert this using 1
@@ -160,16 +162,16 @@ theorem exists_lift_isNormalizedBlowUpOutside (i : Fin n) {A : AlgebraicSpaces B
     exists_isBlowupAlong_of_isLocallyNoetherian hAnoeth (closedPointSubspace B S hS z hz)
   have hAfin : HasLocallyFiniteIrreducibleComponents B S hS A.obj := by
     obtain ⟨V, f, hfs, hfe, hV⟩ := hAnoeth
-    have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) := hV
+    have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) := hV
     exact (exists_surjective_etale_chart_iff_hasLocallyFiniteIrreducibleComponents B S hS
       A.property).mp ⟨V, f, isSurjective_of_presheafSurjective B S hS f hfs,
         isEtale_of_presheaf_etale B S hS hfe, finite_irreducibleComponents_of_isCompact _⟩
-  have hWnoeth : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj W) := by
+  have hWnoeth : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj W) := by
     have hfst : IsEtale B S hS (pullback.fst g.hom φ.hom) :=
       isEtale_pullback_fst B S hS A.property D.space.property (D.neighborhoodSpace i).property
         _ _ (D.neighborhood i).etale_toSpace
     exact (exists_atlas_iff_forall_etale B S hS A.obj
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) A.property).mp hAnoeth W
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) A.property).mp hAnoeth W
       (Φ.inv ≫ pullback.fst g.hom φ.hom)
       (presheaf_etale_of_isEtale B S hS (isEtale_comp B S hS (isEtale_of_iso B S hS Φ.symm) hfst))
   obtain ⟨Dν⟩ := nonempty_normalizationData B S hS Ab.property (hAbfin hAfin)
@@ -206,7 +208,7 @@ theorem exists_lift_isNormalizedBlowUpOutside (i : Fin n) {A : AlgebraicSpaces B
       simp only [Iso.trans_hom, Iso.symm_hom, Category.assoc, Functor.map_comp]
       rw [he₁, ← Category.assoc m.hom, hm, Category.assoc, hθ, ← Category.assoc, hq']
   · intro P hP c hc hcx
-    have hnormal : Space.IsNormal B S hS (pullback g.hom c) :=
+    have hnormal : Space.IsNormal B S hS (Limits.pullback g.hom c) :=
       hasEtaleLocalProperty_of_isEtale B S hS
         (isAlgebraicSpace_pullback B S hS g.hom c A.property hP D.space.property) A.property
         (isEtale_pullback_fst B S hS A.property D.space.property hP _ _ hc) hAn
@@ -217,3 +219,4 @@ theorem exists_lift_isNormalizedBlowUpOutside (i : Fin n) {A : AlgebraicSpaces B
 end ClosedPointNeighborhoods
 
 end AlgebraicGeometry.Space
+end Stacks

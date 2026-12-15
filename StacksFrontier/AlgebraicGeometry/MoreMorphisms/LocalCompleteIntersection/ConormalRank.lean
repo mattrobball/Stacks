@@ -74,9 +74,10 @@ the cotangent fibre is not found for it by instance search.  The two are definit
 * [The Stacks Project, Lemma 31.21.2 (063K)](https://stacks.math.columbia.edu/tag/063K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 open Stacks.Thickenings (universalConormalSheaf)
 
@@ -315,3 +316,4 @@ theorem isFiniteLocallyFreeOfRank_universalConormalSheaf_of_stalk_span {Z S : Sc
 end AlgebraicGeometry
 
 end
+end Stacks

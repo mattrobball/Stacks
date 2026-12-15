@@ -114,9 +114,10 @@ is not an identity between the connection below and that recipe.
 * [Stacks Project, Tag 07MF](https://stacks.math.columbia.edu/tag/07MF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
 open scoped TensorProduct
 
 universe u
@@ -387,3 +388,4 @@ end Crystalline
 end
 
 end
+end Stacks

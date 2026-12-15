@@ -54,13 +54,15 @@ adjunction appearing in `pullbackSquareIso` into something comparable with the u
 * [Stacks Project, Tag 04J0](https://stacks.math.columbia.edu/tag/04J0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe v u u₁ u₂ v₁ v₂
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   {J : GrothendieckTopology C} {K : GrothendieckTopology D} {F : C ⥤ D} [F.IsContinuous J K]
@@ -80,8 +82,8 @@ then restricting to the slice at `X`: both are the direct image along
 `Over.forget X ⋙ u = Over.post u ⋙ Over.forget (u X)`. -/
 @[sga "4 IV 11.2.3" "partial"]
 public theorem overFunctor_comp_pushforward_overComparison :
-    overFunctor.{v} R' (F.obj X) ⋙ pushforward.{v} (overComparison φ X) =
-      pushforward.{v} φ ⋙ overFunctor.{v} R X := rfl
+    _root_.SheafOfModules.overFunctor.{v} R' (F.obj X) ⋙ _root_.SheafOfModules.pushforward.{v} (overComparison φ X) =
+      _root_.SheafOfModules.pushforward.{v} φ ⋙ _root_.SheafOfModules.overFunctor.{v} R X := rfl
 
 /-- **The unit of `SheafOfModules.overPushforwardOverAdj` commutes with a direct image.** The
 unit at a direct image is the direct image of the unit, followed by the comparison of the two
@@ -93,23 +95,23 @@ public theorem overPushforwardOverAdj_unit_pushforward
     (e : Over.star X ⋙ Over.post F ≅ F ⋙ Over.star (F.obj X))
     (hleft : ∀ Y : C, (e.hom.app Y).left = prodComparison F X Y)
     (Z : SheafOfModules.{v} R') :
-    (pushforward.{v} φ).map ((overPushforwardOverAdj.{v} (F.obj X)).unit.app Z) ≫
-        (pushforwardComp.{v} φ (pushforwardOver (F.obj X)) ≪≫
-          pushforwardCongr₂.{v} _ e
+    (_root_.SheafOfModules.pushforward.{v} φ).map ((_root_.SheafOfModules.overPushforwardOverAdj.{v} (F.obj X)).unit.app Z) ≫
+        (_root_.SheafOfModules.pushforwardComp.{v} φ (_root_.SheafOfModules.pushforwardOver (F.obj X)) ≪≫
+          _root_.SheafOfModules.pushforwardCongr₂.{v} _ e
             (comparisonComp_overComparison φ X e hleft) ≪≫
-          (pushforwardComp.{v} (pushforwardOver X) (overComparison φ X)).symm).hom.app
-          ((overFunctor.{v} R' (F.obj X)).obj Z) =
-      (overPushforwardOverAdj.{v} X).unit.app ((pushforward.{v} φ).obj Z) := by
+          (_root_.SheafOfModules.pushforwardComp.{v} (_root_.SheafOfModules.pushforwardOver X) (overComparison φ X)).symm).hom.app
+          ((_root_.SheafOfModules.overFunctor.{v} R' (F.obj X)).obj Z) =
+      (_root_.SheafOfModules.overPushforwardOverAdj.{v} X).unit.app ((_root_.SheafOfModules.pushforward.{v} φ).obj Z) := by
   ext V z
-  have hL : (((pushforward.{v} φ).map ((overPushforwardOverAdj.{v} (F.obj X)).unit.app Z) ≫
-      (pushforwardComp.{v} φ (pushforwardOver (F.obj X)) ≪≫
-        pushforwardCongr₂.{v} _ e
+  have hL : (((_root_.SheafOfModules.pushforward.{v} φ).map ((_root_.SheafOfModules.overPushforwardOverAdj.{v} (F.obj X)).unit.app Z) ≫
+      (_root_.SheafOfModules.pushforwardComp.{v} φ (_root_.SheafOfModules.pushforwardOver (F.obj X)) ≪≫
+        _root_.SheafOfModules.pushforwardCongr₂.{v} _ e
           (comparisonComp_overComparison φ X e hleft) ≪≫
-        (pushforwardComp.{v} (pushforwardOver X) (overComparison φ X)).symm).hom.app
-        ((overFunctor.{v} R' (F.obj X)).obj Z)).val.app V) z =
+        (_root_.SheafOfModules.pushforwardComp.{v} (_root_.SheafOfModules.pushforwardOver X) (overComparison φ X)).symm).hom.app
+        ((_root_.SheafOfModules.overFunctor.{v} R' (F.obj X)).obj Z)).val.app V) z =
       Z.val.map ((e.hom.app V.unop).left).op
         (Z.val.map ((Over.forgetAdjStar (F.obj X)).counit.app (F.obj V.unop)).op z) := rfl
-  have hR : (((overPushforwardOverAdj.{v} X).unit.app ((pushforward.{v} φ).obj Z)).val.app V) z =
+  have hR : (((_root_.SheafOfModules.overPushforwardOverAdj.{v} X).unit.app ((_root_.SheafOfModules.pushforward.{v} φ).obj Z)).val.app V) z =
       Z.val.map (F.map ((Over.forgetAdjStar X).counit.app V.unop)).op z := rfl
   have key : (e.hom.app V.unop).left ≫
       (Over.forgetAdjStar (F.obj X)).counit.app (F.obj V.unop) =
@@ -121,8 +123,8 @@ public theorem overPushforwardOverAdj_unit_pushforward
   rw [← key]
   exact (Z.val.map_comp_apply _ _ z).symm
 
-variable [(pushforward.{v} φ).IsRightAdjoint]
-  [(pushforward.{v} (overComparison φ X)).IsRightAdjoint]
+variable [(_root_.SheafOfModules.pushforward.{v} φ).IsRightAdjoint]
+  [(_root_.SheafOfModules.pushforward.{v} (overComparison φ X)).IsRightAdjoint]
 
 /-- **The localization square of the pullback is the mate of the identification of the two direct
 images.** Under the adjunction of the localized pullback, the comparison
@@ -132,79 +134,80 @@ public theorem homEquiv_overFunctorPullbackIso_hom_app
     (e : Over.star X ⋙ Over.post F ≅ F ⋙ Over.star (F.obj X))
     (hleft : ∀ Y : C, (e.hom.app Y).left = prodComparison F X Y)
     (M : SheafOfModules.{v} R) :
-    (pullbackPushforwardAdjunction.{v} (overComparison φ X)).homEquiv _ _
+    (_root_.SheafOfModules.pullbackPushforwardAdjunction.{v} (overComparison φ X)).homEquiv _ _
         ((overFunctorPullbackIso.{v} φ X e hleft).hom.app M) =
-      (overFunctor.{v} R X).map ((pullbackPushforwardAdjunction.{v} φ).unit.app M) := by
+      (_root_.SheafOfModules.overFunctor.{v} R X).map ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{v} φ).unit.app M) := by
   have hdec : (overFunctorPullbackIso.{v} φ X e hleft).hom.app M =
-      (pullback.{v} (overComparison φ X)).map
+      (_root_.SheafOfModules.pullback.{v} (overComparison φ X)).map
           ((pullbackPushforwardOverIso.{v} (R := R) X).inv.app M) ≫
-        (pullbackSquareIso.{v} (pushforwardOver X) (overComparison φ X) φ
-            (pushforwardOver (F.obj X)) e
+        (pullbackSquareIso.{v} (_root_.SheafOfModules.pushforwardOver X) (overComparison φ X) φ
+            (_root_.SheafOfModules.pushforwardOver (F.obj X)) e
             (comparisonComp_overComparison φ X e hleft)).hom.app M ≫
           (pullbackPushforwardOverIso.{v} (R := R') (F.obj X)).hom.app
-            ((pullback.{v} φ).obj M) := rfl
-  set α := pushforwardComp.{v} φ (pushforwardOver (F.obj X)) ≪≫
-    pushforwardCongr₂.{v} _ e (comparisonComp_overComparison φ X e hleft) ≪≫
-    (pushforwardComp.{v} (pushforwardOver X) (overComparison φ X)).symm
-  set A := ((pullbackPushforwardAdjunction.{v} φ).comp
-    (pullbackPushforwardAdjunction.{v} (pushforwardOver (F.obj X)))).ofNatIsoRight α
-  set B := (pullbackPushforwardAdjunction.{v} (pushforwardOver X)).comp
-    (pullbackPushforwardAdjunction.{v} (overComparison φ X))
+            ((_root_.SheafOfModules.pullback.{v} φ).obj M) := rfl
+  set α := _root_.SheafOfModules.pushforwardComp.{v} φ (_root_.SheafOfModules.pushforwardOver (F.obj X)) ≪≫
+    _root_.SheafOfModules.pushforwardCongr₂.{v} _ e (comparisonComp_overComparison φ X e hleft) ≪≫
+    (_root_.SheafOfModules.pushforwardComp.{v} (_root_.SheafOfModules.pushforwardOver X) (overComparison φ X)).symm
+  set A := ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{v} φ).comp
+    (_root_.SheafOfModules.pullbackPushforwardAdjunction.{v} (_root_.SheafOfModules.pushforwardOver (F.obj X)))).ofNatIsoRight α
+  set B := (_root_.SheafOfModules.pullbackPushforwardAdjunction.{v} (_root_.SheafOfModules.pushforwardOver X)).comp
+    (_root_.SheafOfModules.pullbackPushforwardAdjunction.{v} (overComparison φ X))
   rw [hdec, Adjunction.homEquiv_naturality_left, Adjunction.homEquiv_naturality_right]
-  refine ((overPushforwardOverAdj.{v} X).homEquiv _ _).injective ?_
+  refine ((_root_.SheafOfModules.overPushforwardOverAdj.{v} X).homEquiv _ _).injective ?_
   refine Eq.trans
-    (Adjunction.homEquiv_naturality_right (overPushforwardOverAdj.{v} X) _ _) ?_
-  have h1 : ((overPushforwardOverAdj.{v} X).homEquiv _ _)
+    (Adjunction.homEquiv_naturality_right (_root_.SheafOfModules.overPushforwardOverAdj.{v} X) _ _) ?_
+  have h1 : ((_root_.SheafOfModules.overPushforwardOverAdj.{v} X).homEquiv _ _)
         ((pullbackPushforwardOverIso.{v} (R := R) X).inv.app M) =
-      (pullbackPushforwardAdjunction.{v} (pushforwardOver X)).unit.app M :=
-    Adjunction.homEquiv_leftAdjointUniq_hom_app (overPushforwardOverAdj.{v} X)
-      (pullbackPushforwardAdjunction.{v} (pushforwardOver X)) M
+      (_root_.SheafOfModules.pullbackPushforwardAdjunction.{v} (_root_.SheafOfModules.pushforwardOver X)).unit.app M :=
+    Adjunction.homEquiv_leftAdjointUniq_hom_app (_root_.SheafOfModules.overPushforwardOverAdj.{v} X)
+      (_root_.SheafOfModules.pullbackPushforwardAdjunction.{v} (_root_.SheafOfModules.pushforwardOver X)) M
   rw [h1]
-  have hpsi : (pullbackSquareIso.{v} (pushforwardOver X) (overComparison φ X) φ
-        (pushforwardOver (F.obj X)) e (comparisonComp_overComparison φ X e hleft)).hom.app M =
+  have hpsi : (pullbackSquareIso.{v} (_root_.SheafOfModules.pushforwardOver X) (overComparison φ X) φ
+        (_root_.SheafOfModules.pushforwardOver (F.obj X)) e (comparisonComp_overComparison φ X e hleft)).hom.app M =
       (Adjunction.leftAdjointUniq B A).hom.app M := rfl
-  have hkey : ((pullbackPushforwardAdjunction.{v} (pushforwardOver X)).homEquiv _ _)
-        (((pullbackPushforwardAdjunction.{v} (overComparison φ X)).homEquiv _ _)
+  have hkey : ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{v} (_root_.SheafOfModules.pushforwardOver X)).homEquiv _ _)
+        (((_root_.SheafOfModules.pullbackPushforwardAdjunction.{v} (overComparison φ X)).homEquiv _ _)
           ((Adjunction.leftAdjointUniq B A).hom.app M)) = A.unit.app M := by
     refine Eq.trans ?_ (Adjunction.homEquiv_leftAdjointUniq_hom_app B A M)
     rw [Adjunction.comp_homEquiv]
     rfl
   rw [hpsi, Functor.map_comp, ← Category.assoc, ← Adjunction.homEquiv_unit, hkey]
   have hunit2 : A.unit.app M =
-      ((pullbackPushforwardAdjunction.{v} φ).unit.app M ≫
-        (pushforward.{v} φ).map
-          ((pullbackPushforwardAdjunction.{v} (pushforwardOver (F.obj X))).unit.app
-            ((pullback.{v} φ).obj M))) ≫
-        α.hom.app ((pullback.{v} (pushforwardOver (F.obj X))).obj ((pullback.{v} φ).obj M)) := by
+      ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{v} φ).unit.app M ≫
+        (_root_.SheafOfModules.pushforward.{v} φ).map
+          ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{v} (_root_.SheafOfModules.pushforwardOver (F.obj X))).unit.app
+            ((_root_.SheafOfModules.pullback.{v} φ).obj M))) ≫
+        α.hom.app ((_root_.SheafOfModules.pullback.{v} (_root_.SheafOfModules.pushforwardOver (F.obj X))).obj ((_root_.SheafOfModules.pullback.{v} φ).obj M)) := by
     rw [← Adjunction.homEquiv_id, Adjunction.homEquiv_ofNatIsoRight_apply,
       Adjunction.homEquiv_id, Adjunction.comp_unit_app]
     rfl
-  have hrhs : ((overPushforwardOverAdj.{v} X).homEquiv _ _)
-        ((overFunctor.{v} R X).map ((pullbackPushforwardAdjunction.{v} φ).unit.app M)) =
-      (pullbackPushforwardAdjunction.{v} φ).unit.app M ≫
-        (overPushforwardOverAdj.{v} X).unit.app
-          ((pushforward.{v} φ).obj ((pullback.{v} φ).obj M)) :=
-    ((overPushforwardOverAdj.{v} X).unit.naturality
-      ((pullbackPushforwardAdjunction.{v} φ).unit.app M)).symm
+  have hrhs : ((_root_.SheafOfModules.overPushforwardOverAdj.{v} X).homEquiv _ _)
+        ((_root_.SheafOfModules.overFunctor.{v} R X).map ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{v} φ).unit.app M)) =
+      (_root_.SheafOfModules.pullbackPushforwardAdjunction.{v} φ).unit.app M ≫
+        (_root_.SheafOfModules.overPushforwardOverAdj.{v} X).unit.app
+          ((_root_.SheafOfModules.pushforward.{v} φ).obj ((_root_.SheafOfModules.pullback.{v} φ).obj M)) :=
+    ((_root_.SheafOfModules.overPushforwardOverAdj.{v} X).unit.naturality
+      ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{v} φ).unit.app M)).symm
   rw [hunit2]
   refine Eq.trans ?_ hrhs.symm
   rw [Category.assoc, Category.assoc]
-  refine congrArg (fun t => (pullbackPushforwardAdjunction.{v} φ).unit.app M ≫ t) ?_
-  have h2 : ((pullbackPushforwardAdjunction.{v} (pushforwardOver (F.obj X))).homEquiv _ _)
-        ((pullbackPushforwardOverIso.{v} (R := R') (F.obj X)).hom.app ((pullback.{v} φ).obj M)) =
-      (overPushforwardOverAdj.{v} (F.obj X)).unit.app ((pullback.{v} φ).obj M) :=
+  refine congrArg (fun t => (_root_.SheafOfModules.pullbackPushforwardAdjunction.{v} φ).unit.app M ≫ t) ?_
+  have h2 : ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{v} (_root_.SheafOfModules.pushforwardOver (F.obj X))).homEquiv _ _)
+        ((pullbackPushforwardOverIso.{v} (R := R') (F.obj X)).hom.app ((_root_.SheafOfModules.pullback.{v} φ).obj M)) =
+      (_root_.SheafOfModules.overPushforwardOverAdj.{v} (F.obj X)).unit.app ((_root_.SheafOfModules.pullback.{v} φ).obj M) :=
     Adjunction.homEquiv_leftAdjointUniq_hom_app
-      (pullbackPushforwardAdjunction.{v} (pushforwardOver (F.obj X)))
-      (overPushforwardOverAdj.{v} (F.obj X)) ((pullback.{v} φ).obj M)
+      (_root_.SheafOfModules.pullbackPushforwardAdjunction.{v} (_root_.SheafOfModules.pushforwardOver (F.obj X)))
+      (_root_.SheafOfModules.overPushforwardOverAdj.{v} (F.obj X)) ((_root_.SheafOfModules.pullback.{v} φ).obj M)
   rw [← Functor.comp_map,
     ← α.hom.naturality
-      ((pullbackPushforwardOverIso.{v} (R := R') (F.obj X)).hom.app ((pullback.{v} φ).obj M)),
+      ((pullbackPushforwardOverIso.{v} (R := R') (F.obj X)).hom.app ((_root_.SheafOfModules.pullback.{v} φ).obj M)),
     ← Category.assoc, Functor.comp_map, ← Functor.map_comp,
-    ← Adjunction.homEquiv_unit (pullbackPushforwardAdjunction.{v} (pushforwardOver (F.obj X))),
+    ← Adjunction.homEquiv_unit (_root_.SheafOfModules.pullbackPushforwardAdjunction.{v} (_root_.SheafOfModules.pushforwardOver (F.obj X))),
     h2]
-  exact overPushforwardOverAdj_unit_pushforward φ X e hleft ((pullback.{v} φ).obj M)
+  exact overPushforwardOverAdj_unit_pushforward φ X e hleft ((_root_.SheafOfModules.pullback.{v} φ).obj M)
 
 end SheafOfModules
 
 end
 
+end Stacks

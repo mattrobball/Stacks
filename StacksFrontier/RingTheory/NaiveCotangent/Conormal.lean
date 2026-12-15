@@ -47,6 +47,7 @@ variables changes `I/I²` only by free summands.
 
 @[expose] public section
 
+namespace Stacks
 namespace NaiveCotangent.Conormal
 
 section Ring
@@ -226,7 +227,7 @@ variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 `P : Algebra.Generators R S (Fin n)`, viewed as an `S`-module. Here
 `I = Ker(MvPolynomial (Fin n) R → S)` is the kernel of the (surjective)
 evaluation map associated to `P`. -/
-abbrev _root_.NaiveCotangent.Conormal {n : ℕ} (P : Algebra.Generators R S (Fin n)) : Type _ :=
+abbrev _root_.Stacks.NaiveCotangent.Conormal {n : ℕ} (P : Algebra.Generators R S (Fin n)) : Type _ :=
   P.toExtension.Cotangent
 
 /-- The free `S`-module `S^{⊕k}` of rank `k`. -/
@@ -714,3 +715,5 @@ theorem exact_mapCotangent_kerCotangentToTensor_and_surjective
   ext x
   simp only [Submodule.restrictScalars_mem, LinearMap.mem_ker, Submodule.mem_top, iff_true]
   exact Subsingleton.elim _ _
+end
+end Stacks

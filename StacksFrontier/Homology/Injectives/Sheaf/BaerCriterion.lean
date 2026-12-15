@@ -335,7 +335,7 @@ theorem colimitDesc_DtoG_mono (g : F ⟶ 𝒥) (f : F ⟶ G) (c : Set (PartialEx
   have hmono : Mono ((colim (J := IdxT J g f c) (C := Sheaf J Ab.{u})).map (DtoG J g f c)) :=
     preserves_mono_of_preservesLimit _ _
   have : Mono (colimMap (DtoG J g f c)) := hmono
-  have : IsConnected (IdxT J g f c) := IsFiltered.isConnected _
+  have : CategoryTheory.IsConnected (IdxT J g f c) := IsFiltered.isConnected _
   have hfac : colimit.desc (Ddiag J g f c) (Cocone.mk G (DtoG J g f c))
       = colimMap (DtoG J g f c)
         ≫ (colimit.isoColimitCocone

@@ -19,6 +19,7 @@ public import StacksFrontier.RingTheory.Koszul.Cone
 public import StacksFrontier.RingTheory.Koszul.Homotopy
 public import StacksCore.Tactic.StacksAttribute
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-!
@@ -67,7 +68,7 @@ in degree zero, and vanishing is the invariant predicate `IsZero`.
 * [Dwyer--Greenlees, *Complete modules and torsion modules*][Dwyer-Greenlees]
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open CochainComplex.DerivedTensor StacksDraft.PowerTorsionVanishing
 open scoped ZeroObject
 
@@ -307,7 +308,7 @@ private theorem nonpositive_tensor_module {A : Type u} [CommRing A]
 
 section ConeBridgeSection
 
-open HomologicalComplex CochainComplex MonoidalCategory
+open _root_.HomologicalComplex _root_.CochainComplex MonoidalCategory
 
 namespace ConeBridge
 
@@ -682,7 +683,7 @@ theorem isZero_of_isDerivedComplete_of_derivedTensorProduct_mod_ideal_isZero
     A (Ideal.span (Set.range f))).1
   let C : ObjectProperty (ModuleCat.{u} A) := fun M =>
     IsDerivedCompleteModule (Ideal.span (Set.range f)) M
-  let : C.IsWeakSerreClass := hweak
+  let : (CategoryTheory.ObjectProperty.IsWeakSerreClass C) := hweak
   have hcomps : IsDerivedComplete (Ideal.span (Set.range f)) Ks := by
     apply (AdicWeakSerre.derivedCompleteModules_isWeakSerreClass_and_homology_iff
       A (Ideal.span (Set.range f))).2 Ks |>.mp
@@ -710,3 +711,4 @@ theorem isZero_of_isDerivedComplete_of_derivedTensorProduct_mod_ideal_isZero
 end KoszulTensorVanishing
 
 end
+end Stacks

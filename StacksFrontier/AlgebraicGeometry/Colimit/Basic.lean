@@ -149,7 +149,7 @@ def isColimit_of_affineSections (F : X.Modules) [F.IsQuasicoherent]
     IsFiltered.of_equivalence (equivSmallModel _)
   have : HasExactColimitsOfShape (FiniteTypeQuasicoherentSubobject F) X.Modules :=
     HasExactColimitsOfShape.of_domain_equivalence X.Modules (equivSmallModel _).symm
-  have : IsConnected (FiniteTypeQuasicoherentSubobject F) := IsFiltered.isConnected _
+  have : CategoryTheory.IsConnected (FiniteTypeQuasicoherentSubobject F) := IsFiltered.isConnected _
   have : ∀ G : FiniteTypeQuasicoherentSubobject F,
       Mono ((finiteTypeQuasicoherentSubobjectCocone F).ι.app G) :=
     fun G => Subobject.arrow_mono G.obj

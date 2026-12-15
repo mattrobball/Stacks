@@ -110,13 +110,15 @@ scheme-level file above is organized the same way for the same reason.
 * [Stacks Project, Tag 0AZ2](https://stacks.math.columbia.edu/tag/0AZ2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -128,7 +130,7 @@ closed subspace.
 The set of points of an integral closed subspace is an irreducible closed subset of the space,
 in particular nonempty, so in a subsingleton space it is everything; and an integral closed
 subspace is determined by its set of points, which is the injectivity clause of Stacks 0ENF. -/
-theorem IntegralClosedSubspace.eq_of_subsingleton_points (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem IntegralClosedSubspace.eq_of_subsingleton_points (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY : IsAlgebraicSpace B S hS Y) (hpt : Subsingleton (points B S hS Y))
     (W W' : IntegralClosedSubspace B S hS Y) : W = W' := by
@@ -263,3 +265,4 @@ end Degree
 end AlgebraicGeometry.Space
 
 end
+end Stacks

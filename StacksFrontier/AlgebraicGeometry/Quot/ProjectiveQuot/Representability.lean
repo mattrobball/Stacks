@@ -34,15 +34,17 @@ This is the representability of `Quot^P` by a scheme in the proof of Stacks 0DPA
 * [Stacks Project, Tag 0DPA](https://stacks.math.columbia.edu/tag/0DPA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 /-! ### Generic facts in an abelian category -/
 
 namespace CategoryTheory.Abelian
+open scoped _root_.CategoryTheory.Abelian
 
 variable {C : Type*} [Category* C] [Abelian C]
 
@@ -62,6 +64,7 @@ theorem eq_of_cokernel_iso {X : C} (K K' : Subobject X) (e : cokernel K.arrow �
 end CategoryTheory.Abelian
 
 namespace AlgebraicGeometry.ProjectiveQuot
+open scoped _root_.AlgebraicGeometry
 
 variable {n r : ℕ} {P : Polynomial ℚ}
 
@@ -78,33 +81,33 @@ theorem comp_comp_eq_of_eq {C : Type*} [Category* C] {W X Y Z V : C} (a : W ⟶ 
   rw [← Category.assoc, h₁, Category.assoc, h₂]
 
 /-- The quotient map `𝒪^{⊕ r}(m) ⟶ ℱ_t = (ℙⁿ_t)^* ℱ_G` for `t : T ⟶ G`. -/
-def familyπ {T : Scheme.{u}} (t : T ⟶ quotGrassmannian.{u} n r P) :
+def familyπ {T : AlgebraicGeometry.Scheme.{u}} (t : T ⟶ quotGrassmannian.{u} n r P) :
     twist (regularityIndex.{u} n r P : ℤ) (freeModule n r T) ⟶
-      (Scheme.Modules.pullback (projectiveSpaceOverMap n t)).obj (universalFamily.{u} n r P) :=
+      (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n t)).obj (universalFamily.{u} n r P) :=
   (freeTwistPullbackIso n r t _).inv ≫
-    (Scheme.Modules.pullback (projectiveSpaceOverMap n t)).map (presentationCokernelπ _ _)
+    (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n t)).map (presentationCokernelπ _ _)
 
 /-- The quotient map `𝒪^{⊕ r}(m) ⟶ ℱ_t` is an epimorphism. -/
-instance {T : Scheme.{u}} (t : T ⟶ quotGrassmannian.{u} n r P) : Epi (familyπ t) := by
-  have : PreservesColimitsOfSize.{0, 0} (Scheme.Modules.pullback (projectiveSpaceOverMap n t)) :=
-    (Scheme.Modules.pullbackPushforwardAdjunction
+instance {T : AlgebraicGeometry.Scheme.{u}} (t : T ⟶ quotGrassmannian.{u} n r P) : Epi (familyπ t) := by
+  have : PreservesColimitsOfSize.{0, 0} (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n t)) :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
       (projectiveSpaceOverMap n t)).leftAdjoint_preservesColimits
   exact @epi_comp _ _ _ _ _ _ (@IsIso.epi_of_iso _ _ _ _ _ (Iso.isIso_inv _)) _
-    (@Functor.map_epi _ _ _ _ (Scheme.Modules.pullback (projectiveSpaceOverMap n t)) inferInstance
+    (@Functor.map_epi _ _ _ _ (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n t)) inferInstance
       _ _ (presentationCokernelπ _ _) inferInstance)
 
 /-- **`ℱ_{toGrassmannian K} ≅ 𝒬(m)`** under `𝒪^{⊕ r}(m)`, for `K ∈ Quot^P(T)`. -/
 theorem exists_family_iso_twist_quotient
     (hp : quotRank.{u} n r P ≤ freeRank.{u} n r (regularityIndex.{u} n r P))
-    {T : Scheme.{u}} {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T) :
-    ∃ e : (Scheme.Modules.pullback (projectiveSpaceOverMap n (toGrassmannian hp hK))).obj
+    {T : AlgebraicGeometry.Scheme.{u}} {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T) :
+    ∃ e : (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n (toGrassmannian hp hK))).obj
         (universalFamily.{u} n r P) ≅ twist (regularityIndex.{u} n r P : ℤ) (quotient K),
       familyπ (toGrassmannian hp hK) ≫ e.hom =
         twistMap (regularityIndex.{u} n r P : ℤ) (quotientπ K) := by
   obtain ⟨e₁, he₁⟩ := exists_pullback_universalFamily_iso hp hK
   obtain ⟨e₂, he₂⟩ := exists_presentationCokernel_iso_twist_quotient hp hK
   refine ⟨e₁ ≪≫ e₂, ?_⟩
-  have h : (Scheme.Modules.pullback (projectiveSpaceOverMap n (toGrassmannian hp hK))).map
+  have h : (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n (toGrassmannian hp hK))).map
       (presentationCokernelπ _ _) ≫ e₁.hom ≫ e₂.hom =
         (freeTwistPullbackIso n r (toGrassmannian hp hK) _).hom ≫
           twistMap (regularityIndex.{u} n r P : ℤ) (quotientπ K) :=
@@ -129,7 +132,7 @@ theorem comp_comp_comp_map_eq {C D : Type*} [Category* C] [Category* D] (F : C �
 /-- **`toGrassmannian K` factors through `Z_P`.** -/
 theorem exists_lift_toGrassmannian
     (hp : quotRank.{u} n r P ≤ freeRank.{u} n r (regularityIndex.{u} n r P))
-    {T : Scheme.{u}} {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T) :
+    {T : AlgebraicGeometry.Scheme.{u}} {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T) :
     ∃ w : T ⟶ (hilbertLocus.{u} n r P).toScheme,
       w ≫ hilbertLocusHom.{u} n r P = toGrassmannian hp hK := by
   obtain ⟨e, -⟩ := exists_family_iso_twist_quotient hp hK
@@ -143,60 +146,60 @@ theorem exists_lift_toGrassmannian
 /-- **The morphism `T ⟶ Z_P` classifying `K ∈ Quot^P(T)`.** -/
 def toHilbertLocus
     (hp : quotRank.{u} n r P ≤ freeRank.{u} n r (regularityIndex.{u} n r P))
-    {T : Scheme.{u}} {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T) :
+    {T : AlgebraicGeometry.Scheme.{u}} {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T) :
     T ⟶ (hilbertLocus.{u} n r P).toScheme :=
   (exists_lift_toGrassmannian hp hK).choose
 
 /-- The composite of `toHilbertLocus K` with `Z_P ⟶ G` is `toGrassmannian K`. -/
 theorem toHilbertLocus_comp
     (hp : quotRank.{u} n r P ≤ freeRank.{u} n r (regularityIndex.{u} n r P))
-    {T : Scheme.{u}} {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T) :
+    {T : AlgebraicGeometry.Scheme.{u}} {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T) :
     toHilbertLocus hp hK ≫ hilbertLocusHom.{u} n r P = toGrassmannian hp hK :=
   (exists_lift_toGrassmannian hp hK).choose_spec
 
 /-- The untwisting `ℱ_t(m)(-m) ≅ ℱ_t`. -/
-abbrev familyUntwistIso {T : Scheme.{u}} (t : T ⟶ quotGrassmannian.{u} n r P) :=
+abbrev familyUntwistIso {T : AlgebraicGeometry.Scheme.{u}} (t : T ⟶ quotGrassmannian.{u} n r P) :=
   twistTwistNegIso T (regularityIndex.{u} n r P : ℤ)
-    ((Scheme.Modules.pullback (projectiveSpaceOverMap n t)).obj (universalFamily.{u} n r P))
+    ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n t)).obj (universalFamily.{u} n r P))
 
 /-- The untwisted quotient map `ρ_t : 𝒪^{⊕ r} ⟶ ℱ_t(-m)`, whose twist by `m` is `ℱ_t`'s quotient
 map. -/
-def familyQuotientMap {T : Scheme.{u}} (t : T ⟶ quotGrassmannian.{u} n r P) :
+def familyQuotientMap {T : AlgebraicGeometry.Scheme.{u}} (t : T ⟶ quotGrassmannian.{u} n r P) :
     freeModule n r T ⟶ twist (-(regularityIndex.{u} n r P : ℤ))
-      ((Scheme.Modules.pullback (projectiveSpaceOverMap n t)).obj (universalFamily.{u} n r P)) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n t)).obj (universalFamily.{u} n r P)) :=
   (twistFunctor n T (regularityIndex.{u} n r P : ℤ)).preimage
     (familyπ t ≫ (familyUntwistIso t).inv)
 
 /-- The twist by `m` of `ρ_t` is the quotient map `𝒪^{⊕ r}(m) ⟶ ℱ_t` followed by the inverse of the
 untwisting `ℱ_t(m)(-m) ≅ ℱ_t`. -/
-theorem twistFunctor_map_familyQuotientMap {T : Scheme.{u}}
+theorem twistFunctor_map_familyQuotientMap {T : AlgebraicGeometry.Scheme.{u}}
     (t : T ⟶ quotGrassmannian.{u} n r P) :
     (twistFunctor n T (regularityIndex.{u} n r P : ℤ)).map (familyQuotientMap t) =
       familyπ t ≫ (familyUntwistIso t).inv :=
   Functor.map_preimage _ _
 
 /-- The untwisted quotient map `ρ_t : 𝒪^{⊕ r} ⟶ ℱ_t(-m)` is an epimorphism. -/
-instance {T : Scheme.{u}} (t : T ⟶ quotGrassmannian.{u} n r P) :
+instance {T : AlgebraicGeometry.Scheme.{u}} (t : T ⟶ quotGrassmannian.{u} n r P) :
     Epi (familyQuotientMap t) := by
   refine epi_of_epi_twistMap (regularityIndex.{u} n r P : ℤ) _ ?_
   rw [twistFunctor_map_familyQuotientMap]
   infer_instance
 
 /-- **The kernel `K_t ⊆ 𝒪^{⊕ r}`** read off `t : T ⟶ G`: the kernel of `𝒪^{⊕ r} ⟶ ℱ_t(-m)`. -/
-def ofFamily {T : Scheme.{u}} (t : T ⟶ quotGrassmannian.{u} n r P) :
+def ofFamily {T : AlgebraicGeometry.Scheme.{u}} (t : T ⟶ quotGrassmannian.{u} n r P) :
     Subobject (freeModule n r T) :=
   kernelSubobject (familyQuotientMap t)
 
 /-- The quotient `𝒪^{⊕ r}/K_t` is isomorphic to `ℱ_t(-m)` under `𝒪^{⊕ r}`. -/
-theorem exists_quotient_ofFamily_iso {T : Scheme.{u}} (t : T ⟶ quotGrassmannian.{u} n r P) :
+theorem exists_quotient_ofFamily_iso {T : AlgebraicGeometry.Scheme.{u}} (t : T ⟶ quotGrassmannian.{u} n r P) :
     ∃ c : quotient (ofFamily t) ≅ twist (-(regularityIndex.{u} n r P : ℤ))
-        ((Scheme.Modules.pullback (projectiveSpaceOverMap n t)).obj (universalFamily.{u} n r P)),
+        ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n t)).obj (universalFamily.{u} n r P)),
       quotientπ (ofFamily t) ≫ c.hom = familyQuotientMap t :=
-  ⟨Abelian.cokernelKernelSubobjectIso (familyQuotientMap t),
-    ((Iso.comp_inv_eq _).1 (Abelian.cokernelKernelSubobjectIso_inv_comp _)).symm⟩
+  ⟨CategoryTheory.Abelian.cokernelKernelSubobjectIso (familyQuotientMap t),
+    ((Iso.comp_inv_eq _).1 (CategoryTheory.Abelian.cokernelKernelSubobjectIso_inv_comp _)).symm⟩
 
 /-- **`K_t ∈ Quot^P(T)` for `t` factoring through `Z_P`.** -/
-theorem ofFamily_mem {T : Scheme.{u}} (t : T ⟶ quotGrassmannian.{u} n r P)
+theorem ofFamily_mem {T : AlgebraicGeometry.Scheme.{u}} (t : T ⟶ quotGrassmannian.{u} n r P)
     (ht : ∃ w : T ⟶ (hilbertLocus.{u} n r P).toScheme, w ≫ hilbertLocusHom.{u} n r P = t) :
     ofFamily t ∈ hilbertFamilies n r P T := by
   obtain ⟨hflat, hhil⟩ := (exists_lift_hilbertLocusHom_iff t).1 ht
@@ -214,10 +217,10 @@ theorem ofFamily_mem {T : Scheme.{u}} (t : T ⟶ quotGrassmannian.{u} n r P)
 
 /-- Any iso from `A` to `ℱ_t` compatible with a map `a` out of `𝒪^{⊕ r}(m)` and `familyπ` yields an
 iso `A ≅ (𝒪^{⊕ r}/K_t)(m)` compatible with `a` and the twisted projection. -/
-private theorem exists_iso_twist_quotient_ofFamily {T : Scheme.{u}}
+private theorem exists_iso_twist_quotient_ofFamily {T : AlgebraicGeometry.Scheme.{u}}
     (t : T ⟶ quotGrassmannian.{u} n r P) {A : (projectiveSpaceOver n T).Modules}
     (a : twist (regularityIndex.{u} n r P : ℤ) (freeModule n r T) ⟶ A)
-    (e : A ≅ (Scheme.Modules.pullback (projectiveSpaceOverMap n t)).obj
+    (e : A ≅ (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n t)).obj
       (universalFamily.{u} n r P)) (h : a ≫ e.hom = familyπ t) :
     ∃ γ : A ≅ (twistFunctor n T (regularityIndex.{u} n r P : ℤ)).obj
         (quotient (ofFamily t)),
@@ -232,7 +235,7 @@ private theorem exists_iso_twist_quotient_ofFamily {T : Scheme.{u}}
 /-- **The Grassmannian point of `K_t` is `t`.** -/
 theorem toGrassmannian_ofFamily
     (hp : quotRank.{u} n r P ≤ freeRank.{u} n r (regularityIndex.{u} n r P))
-    {T : Scheme.{u}} (t : T ⟶ quotGrassmannian.{u} n r P)
+    {T : AlgebraicGeometry.Scheme.{u}} (t : T ⟶ quotGrassmannian.{u} n r P)
     (ht : ∃ w : T ⟶ (hilbertLocus.{u} n r P).toScheme, w ≫ hilbertLocusHom.{u} n r P = t) :
     toGrassmannian hp (ofFamily_mem t ht) = t := by
   obtain ⟨e₁, he₁⟩ := exists_pullback_presentationCokernel_iso (regularityIndex.{u} n r P) t
@@ -245,7 +248,7 @@ theorem toGrassmannian_ofFamily
 /-- **`K_{toGrassmannian K} = K`.** -/
 theorem ofFamily_toGrassmannian
     (hp : quotRank.{u} n r P ≤ freeRank.{u} n r (regularityIndex.{u} n r P))
-    {T : Scheme.{u}} {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T) :
+    {T : AlgebraicGeometry.Scheme.{u}} {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T) :
     ofFamily (toGrassmannian hp hK) = K := by
   obtain ⟨e, he⟩ := exists_family_iso_twist_quotient (hp := hp) hK
   obtain ⟨γ, hγ⟩ := exists_iso_twist_quotient_ofFamily (toGrassmannian hp hK)
@@ -256,13 +259,13 @@ theorem ofFamily_toGrassmannian
       quotientπ (ofFamily (toGrassmannian hp hK)) := by
     apply (twistFunctor n T (regularityIndex.{u} n r P : ℤ)).map_injective
     rwa [Functor.map_comp, Functor.map_preimage]
-  exact (Abelian.eq_of_cokernel_iso (C := (projectiveSpaceOver n T).Modules) K _
+  exact (CategoryTheory.Abelian.eq_of_cokernel_iso (C := (projectiveSpaceOver n T).Modules) K _
     ((twistFunctor n T (regularityIndex.{u} n r P : ℤ)).preimageIso γ) hγ').symm
 
 /-- **`Quot^P(T) ≃ Hom(T, Z_P)`.** -/
 def hilbertLocusEquiv
     (hp : quotRank.{u} n r P ≤ freeRank.{u} n r (regularityIndex.{u} n r P))
-    (T : Scheme.{u}) :
+    (T : AlgebraicGeometry.Scheme.{u}) :
     hilbertFamilies n r P T ≃ (T ⟶ (hilbertLocus.{u} n r P).toScheme) where
   toFun K := toHilbertLocus hp K.property
   invFun w := ⟨ofFamily (w ≫ hilbertLocusHom.{u} n r P), ofFamily_mem _ ⟨w, rfl⟩⟩
@@ -292,3 +295,4 @@ def hilbertFunctorIso
 end AlgebraicGeometry.ProjectiveQuot
 
 end
+end Stacks

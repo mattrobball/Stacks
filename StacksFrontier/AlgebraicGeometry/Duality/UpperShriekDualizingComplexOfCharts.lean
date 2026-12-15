@@ -32,7 +32,7 @@ dualizing ([Stacks, Tag 0BZL]), and being dualizing is local ([Stacks, Tag 0A86]
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -47,8 +47,8 @@ open ChartCompactification Stacks.Duality.ProjectiveSpace AlgebraicGeometry.Proj
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
-variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
-  (j : CompactificationOf (Over.mk f.left))
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
 
 /-- The chart description `Stacks.Duality.UpperShriekCharts` of `f^!E`, read with the model of
 `D(𝒪_U)` of `Stacks.Duality.IsTildeModelOnAnyModel` and with some presentation of each chart ring
@@ -79,7 +79,7 @@ theorem isDualizingComplex_upperShriek_obj
 /-- A morphism `f : X ⟶ S` of finite type and separated, as a morphism of `FTS S` from `X` to the
 terminal object `S`. -/
 abbrev ftsHomToBase {S X : Scheme.{u}} (f : X ⟶ S) [IsSeparated f] [LocallyOfFiniteType f]
-    [QuasiCompact f] : FTS.mk f ⟶ FTS.mk (𝟙 S) :=
+    [QuasiCompact f] : AlgebraicGeometry.FTS.mk f ⟶ AlgebraicGeometry.FTS.mk (𝟙 S) :=
   MorphismProperty.Over.homMk f (Category.comp_id f) trivial
 
 end Stacks.Duality

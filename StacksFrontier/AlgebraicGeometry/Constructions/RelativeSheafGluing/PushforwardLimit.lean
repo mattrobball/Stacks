@@ -31,7 +31,7 @@ variable {d : Scheme.Cover.RelativeGluingData 𝒰} (D : RelativeSheafGluingData
 
 section Glueing
 
-open AlgebraicGeometry.Scheme.Modules
+open _root_.AlgebraicGeometry.Scheme.Modules
 
 variable {M N : d.glued.Modules}
   (c : ∀ i, (Scheme.Modules.pullback (colimit.ι d.functor i)).obj M ⟶

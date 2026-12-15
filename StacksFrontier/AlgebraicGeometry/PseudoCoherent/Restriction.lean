@@ -53,11 +53,13 @@ has only the definitions, in
 * [The Stacks Project, Definition 20.46.4 (08CB)](https://stacks.math.columbia.edu/tag/08CB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u d
 
@@ -68,12 +70,12 @@ structure morphism of that affine space.
 
 This is the shape of the conclusion of Stacks 09VD and of each clause of Stacks 09VE; neither
 asks for a *particular* closed immersion, and by Stacks 09VC the choice does not matter. -/
-public theorem exists_isClosedImmersion_affineSpace_ι_comp {X S : Scheme.{u}} [IsAffine S]
-    (f : X ⟶ S) [LocallyOfFiniteType f] (U : X.affineOpens) :
-    ∃ (n : ℕ) (i : (U.val : Scheme.{u}) ⟶ AffineSpace (ULift.{u} (Fin n)) S),
-      IsClosedImmersion i ∧
-        i ≫ (AffineSpace.over (ULift.{u} (Fin n)) S).hom = U.val.ι ≫ f :=
-  have : IsAffine (U.val : Scheme.{u}) := U.property
+public theorem exists_isClosedImmersion_affineSpace_ι_comp {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S]
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (U : X.affineOpens) :
+    ∃ (n : ℕ) (i : (U.val : AlgebraicGeometry.Scheme.{u}) ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) S),
+      AlgebraicGeometry.IsClosedImmersion i ∧
+        i ≫ (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin n)) S).hom = U.val.ι ≫ f :=
+  have : AlgebraicGeometry.IsAffine (U.val : AlgebraicGeometry.Scheme.{u}) := U.property
   exists_isClosedImmersion_affineSpace (U.val.ι ≫ f)
 
 /-- **The remark preceding Stacks 09UI, in the form Stacks 09VD consumes.** Let `S` be affine,
@@ -81,17 +83,18 @@ let `V` be an affine open of `S`, let `f : X ⟶ V` be locally of finite type an
 affine open of `X`. Then `U.ι ≫ f ≫ V.ι`, the restriction of `f` to `U` viewed as a morphism to
 `S`, factors as a closed immersion of `U` into an affine space over `S` followed by the structure
 morphism of that affine space. -/
-public theorem exists_isClosedImmersion_affineSpace_ι_comp_ι {S X : Scheme.{u}} [IsAffine S]
-    (V : S.affineOpens) (f : X ⟶ (V.val : Scheme.{u})) [LocallyOfFiniteType f]
+public theorem exists_isClosedImmersion_affineSpace_ι_comp_ι {S X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S]
+    (V : S.affineOpens) (f : X ⟶ (V.val : AlgebraicGeometry.Scheme.{u})) [AlgebraicGeometry.LocallyOfFiniteType f]
     (U : X.affineOpens) :
-    ∃ (n : ℕ) (i : (U.val : Scheme.{u}) ⟶ AffineSpace (ULift.{u} (Fin n)) S),
-      IsClosedImmersion i ∧
-        i ≫ (AffineSpace.over (ULift.{u} (Fin n)) S).hom = U.val.ι ≫ f ≫ V.val.ι :=
+    ∃ (n : ℕ) (i : (U.val : AlgebraicGeometry.Scheme.{u}) ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) S),
+      AlgebraicGeometry.IsClosedImmersion i ∧
+        i ≫ (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin n)) S).hom = U.val.ι ≫ f ≫ V.val.ι :=
   exists_isClosedImmersion_affineSpace_ι_comp (f ≫ V.val.ι) U
 
 namespace RingedSpace
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
   [HasDerivedCategory.{d} (StrictlyPerfect.OXMod.{u, u} X)]
 
 /-- An object of the derived category of `𝒪_X`-modules represented by an `m`-pseudo-coherent
@@ -107,3 +110,4 @@ end RingedSpace
 end AlgebraicGeometry
 
 end
+end Stacks

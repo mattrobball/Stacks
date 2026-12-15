@@ -50,27 +50,29 @@ given by `stageConeIsLimit`, so no limit is constructed and no smallness of the 
 * [Stacks Project, Tag 0CNQ](https://stacks.math.columbia.edu/tag/0CNQ).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.LimitNoetherianSituation.GoodDiagram
+open scoped _root_.AlgebraicGeometry
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-  {D : LimitNoetherianSituation.{v, u} I} {X : Scheme.{u}} {f : X ⟶ D.limitScheme}
+  {D : LimitNoetherianSituation.{v, u} I} {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ D.limitScheme}
   (G : GoodDiagram D f)
 
 /-- The projections of `S ×_{S_i} W` to the base changes of the model are affine, being the
 projections of a cofiltered limit with affine transitions. -/
-instance isAffineHom_stageProj (j : Over (op G.index)) : IsAffineHom (G.stageProj j) :=
+instance isAffineHom_stageProj (j : Over (op G.index)) : AlgebraicGeometry.IsAffineHom (G.stageProj j) :=
   EventualLimit.isAffineHom_π_app G.stageSystem G.stageCone G.stageConeIsLimit j
 
 /-- The legs of `stageCone` are the projections, so instance search must see them as affine
 under that spelling too. -/
 instance isAffineHom_stageCone_π_app (j : Over (op G.index)) :
-    IsAffineHom (G.stageCone.π.app j) :=
+    AlgebraicGeometry.IsAffineHom (G.stageCone.π.app j) :=
   G.isAffineHom_stageProj j
 
 /-- Every stage map is quasi-compact: it is a closed immersion followed by an affine
@@ -81,7 +83,7 @@ of its hypotheses dropped: neither `CategoryTheory.FinallySmall` on the index no
 quasi-compactness of `f` is needed once the projections out of `S ×_{S_i} W` are known to be
 affine, which `isAffineHom_stageProj` supplies from the limit cone itself. It is also an
 instance, which that statement is not. -/
-instance quasiCompact_stageMap' (j : Over (op G.index)) : QuasiCompact (G.stageMap j) := by
+instance quasiCompact_stageMap' (j : Over (op G.index)) : AlgebraicGeometry.QuasiCompact (G.stageMap j) := by
   rw [← G.induced_comp_stageProj j]
   infer_instance
 
@@ -97,13 +99,14 @@ theorem kerDetectedOnStages : G.KerDetectedOnStages := fun w hw => by
   refine (le_iSup_comap_map_of_isLimit G.stageSystem G.stageCone G.stageConeIsLimit
     G.induced.ker).trans (iSup_le fun j => ?_)
   have hmap : G.induced.ker.map (G.stageProj j) = (G.stageMap j).ker :=
-    (Scheme.Hom.ker_comp G.induced (G.stageProj j)).symm.trans
-      (congrArg Scheme.Hom.ker (G.induced_comp_stageProj j))
+    (AlgebraicGeometry.Scheme.Hom.ker_comp G.induced (G.stageProj j)).symm.trans
+      (congrArg AlgebraicGeometry.Scheme.Hom.ker (G.induced_comp_stageProj j))
   refine (congrArg (fun J => J.comap (G.stageProj j)) hmap).le.trans ?_
-  refine Scheme.IdealSheafData.le_map_iff_comap_le.mp ?_
-  rw [← Scheme.Hom.ker_comp]
+  refine AlgebraicGeometry.Scheme.IdealSheafData.le_map_iff_comap_le.mp ?_
+  rw [← AlgebraicGeometry.Scheme.Hom.ker_comp]
   exact hw j
 
 end AlgebraicGeometry.LimitNoetherianSituation.GoodDiagram
 
 end
+end Stacks

@@ -143,7 +143,7 @@ variable {U X : Scheme.{u}} (j : U ⟶ X) [Etale j]
 morphism of schemes, being a left adjoint and so preserving all colimits. -/
 instance etaleModuleRestrictScalars_preservesLeftKanExtensions :
     (ModuleCat.restrictScalars.{max (u + 1) r} φ).PreservesLeftKanExtensions
-      (Scheme.Etale.smallEtaleCompose j).op :=
+      (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).op :=
   fun _ => inferInstance
 
 /-- Restriction of scalars preserves sheafification on the small étale site, being a left
@@ -160,7 +160,7 @@ preserves both the left Kan extension and the sheafification out of which `j_!` 
 def etaleModuleExtensionByZeroRestrictScalarsIso :
     etaleModuleExtensionByZero.{u, r} Λ₂ j ⋙ etaleModuleRestrictScalarsUniv.{u, r} φ X ≅
       etaleModuleRestrictScalarsUniv.{u, r} φ U ⋙ etaleModuleExtensionByZero.{u, r} Λ₁ j :=
-  (asIso (coefficientPullbackTwoSquare (Scheme.Etale.smallEtaleCompose j)
+  (asIso (coefficientPullbackTwoSquare (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j)
     U.smallEtaleTopology X.smallEtaleTopology
     (ModuleCat.restrictScalars.{max (u + 1) r} φ) : _ ⋙ _ ⟶ _ ⋙ _)).symm
 
@@ -206,7 +206,7 @@ torsion hypothesis of the remark is consumed by Tag 0GL5, which only the second 
 res_φ along φ : Λ₁ → Λ₂, for a chosen compactification. The second diagram, that Rf_! commutes
 with - ⊗^L_{Λ₁} Λ₂, is isIso_derivedLowerShriekUnboundedExtendScalarsMap_of_torsion."]
 def derivedLowerShriekUnboundedRestrictScalarsIso {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (j : CompactificationOf (Over.mk f)) :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     derivedLowerShriekUnbounded.{u, r} f j Λ₂ ⋙
         etaleModuleDerivedRestrictScalars.{u, r} φ Y ≅
       etaleModuleDerivedRestrictScalars.{u, r} φ X ⋙ derivedLowerShriekUnbounded.{u, r} f j Λ₁ :=

@@ -95,9 +95,10 @@ changes nothing about that.
 * [Stacks Project, Tag 02O6](https://stacks.math.columbia.edu/tag/02O6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules (nonvanishingLocus nonvanishingOpen)
 open Stacks.SheafOfModules.Invertible (tensorPower tensorPower_isInvertible)
 -- (open removed: its only name was the merged moduleGlobalSections)
@@ -105,8 +106,9 @@ open Stacks.SheafOfModules.Invertible (tensorPower tensorPower_isInvertible)
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **The first half of the vanishing paragraph of [Stacks, Tag 0B5X].** If the degree of `𝓛`
 is positive then some positive tensor power of `𝓛` has a global section whose nonvanishing
@@ -120,7 +122,7 @@ affine. Its owed inputs are [Stacks, Tag 0B40], [Stacks, Tag 02O6] and [Stacks, 
 The nonemptiness of the nonvanishing locus is the formal reading of "nonzero section" that the
 proved forward direction already uses, in the `hpos` hypothesis of
 `invertibleCurveDegree_pos_of_isAmple_of_devissage`. -/
-public def HasAffinePowerOfDegreePos [IsProper f] (hdim : topologicalKrullDim X ≤ 1)
+public def HasAffinePowerOfDegreePos [AlgebraicGeometry.IsProper f] (hdim : topologicalKrullDim X ≤ 1)
     (L : X.Modules) [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] : Prop :=
   0 < invertibleCurveDegree k f hdim L →
     ∃ n : ℕ, 1 ≤ n ∧ ∃ s : (tensorPower X.toRingedSpace.presheaf
@@ -128,7 +130,7 @@ public def HasAffinePowerOfDegreePos [IsProper f] (hdim : topologicalKrullDim X 
       (∃ x : X, x ∈ nonvanishingLocus (X := X.toRingedSpace)
           (tensorPower X.toRingedSpace.presheaf
             (structureSheafRing X.toRingedSpace).property L (n : ℤ)) s) ∧
-        IsAffineOpen (nonvanishingOpen (X := X.toRingedSpace)
+        AlgebraicGeometry.IsAffineOpen (nonvanishingOpen (X := X.toRingedSpace)
           (tensorPower X.toRingedSpace.presheaf
             (structureSheafRing X.toRingedSpace).property L (n : ℤ)) s)
 
@@ -147,7 +149,7 @@ The conclusion is the hypothesis of
 `AlgebraicGeometry.Scheme.Modules.isAmple_of_forall_exists_isZero_h1_idealSheaf`, written out
 character for character, so that it feeds the criterion of [Stacks, Tag 0B5P] with no
 intervening step. -/
-public def HasIdealSheafH1VanishingOfAffinePower [IsProper f]
+public def HasIdealSheafH1VanishingOfAffinePower [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] : Prop :=
   0 < invertibleCurveDegree k f hdim L →
@@ -156,10 +158,10 @@ public def HasIdealSheafH1VanishingOfAffinePower [IsProper f]
       (∃ x : X, x ∈ nonvanishingLocus (X := X.toRingedSpace)
           (tensorPower X.toRingedSpace.presheaf
             (structureSheafRing X.toRingedSpace).property L (n : ℤ)) s) ∧
-        IsAffineOpen (nonvanishingOpen (X := X.toRingedSpace)
+        AlgebraicGeometry.IsAffineOpen (nonvanishingOpen (X := X.toRingedSpace)
           (tensorPower X.toRingedSpace.presheaf
             (structureSheafRing X.toRingedSpace).property L (n : ℤ)) s)) →
-    ∀ {Z : Scheme.{u}} (i : Z ⟶ X), IsClosedImmersion i → ∃ m : ℕ, 1 ≤ m ∧
+    ∀ {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X), AlgebraicGeometry.IsClosedImmersion i → ∃ m : ℕ, 1 ≤ m ∧
       IsZero (((moduleGlobalSections X).rightDerived 1).obj
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj
@@ -170,13 +172,13 @@ public def HasIdealSheafH1VanishingOfAffinePower [IsProper f]
 /-- **The rejoin.** The two halves compose to the `hvan` hypothesis of
 `AlgebraicGeometry.isAmple_iff_degree_pos`: positivity of the degree is handed to the first
 half, and its output to the second. -/
-public theorem forall_exists_isZero_h1_idealSheaf_of_degree_pos [IsProper f]
+public theorem forall_exists_isZero_h1_idealSheaf_of_degree_pos [AlgebraicGeometry.IsProper f]
     {hdim : topologicalKrullDim X ≤ 1} {L : X.Modules}
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (h₁ : HasAffinePowerOfDegreePos k f hdim L)
     (h₂ : HasIdealSheafH1VanishingOfAffinePower k f hdim L) :
     0 < invertibleCurveDegree k f hdim L →
-      ∀ {Z : Scheme.{u}} (i : Z ⟶ X), IsClosedImmersion i → ∃ n : ℕ, 1 ≤ n ∧
+      ∀ {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X), AlgebraicGeometry.IsClosedImmersion i → ∃ n : ℕ, 1 ≤ n ∧
         IsZero (((moduleGlobalSections X).rightDerived 1).obj
           ((((Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj
@@ -188,14 +190,14 @@ public theorem forall_exists_isZero_h1_idealSheaf_of_degree_pos [IsProper f]
 /-- **The first half holds at non-positive degree.** Half of the gated control: the hypothesis
 is an implication out of positivity, so where positivity fails it is inhabited and forces
 nothing. -/
-public theorem hasAffinePowerOfDegreePos_of_not_pos [IsProper f]
+public theorem hasAffinePowerOfDegreePos_of_not_pos [AlgebraicGeometry.IsProper f]
     {hdim : topologicalKrullDim X ≤ 1} {L : X.Modules}
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hneg : ¬ 0 < invertibleCurveDegree k f hdim L) : HasAffinePowerOfDegreePos k f hdim L :=
   fun h => absurd h hneg
 
 /-- **The second half holds at non-positive degree.** The other half of the gated control. -/
-public theorem hasIdealSheafH1VanishingOfAffinePower_of_not_pos [IsProper f]
+public theorem hasIdealSheafH1VanishingOfAffinePower_of_not_pos [AlgebraicGeometry.IsProper f]
     {hdim : topologicalKrullDim X ≤ 1} {L : X.Modules}
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hneg : ¬ 0 < invertibleCurveDegree k f hdim L) :
@@ -210,7 +212,7 @@ This is the non-vacuity guard that a biconditional with a positivity condition o
 needs. It does not exhibit a module at which the halves hold *and* the degree is positive; that
 is precisely the content the two halves defer. -/
 public theorem hasAffinePowerOfDegreePos_and_hasIdealSheafH1VanishingOfAffinePower_of_not_pos
-    [IsProper f] {hdim : topologicalKrullDim X ≤ 1} {L : X.Modules}
+    [AlgebraicGeometry.IsProper f] {hdim : topologicalKrullDim X ≤ 1} {L : X.Modules}
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hneg : ¬ 0 < invertibleCurveDegree k f hdim L) :
     HasAffinePowerOfDegreePos k f hdim L ∧
@@ -226,18 +228,18 @@ and are discharged by the same work.
 
 This is the weaker of the two statements: the bundled `hvan` does not recover the first half,
 so the hypothesis set here is strictly stronger. See the implementation notes of this file. -/
-public theorem isAmple_iff_degree_pos_of_split [IsCurve k f] [IsProper f]
+public theorem isAmple_iff_degree_pos_of_split [IsCurve k f] [AlgebraicGeometry.IsProper f]
     (hdev : ∀ P : X.Modules → Prop,
-      (∀ T : ShortComplex X.Modules, T.ShortExact → SheafOfModules.IsCoherent T.X₁ →
-        SheafOfModules.IsCoherent T.X₂ → SheafOfModules.IsCoherent T.X₃ →
+      (∀ T : ShortComplex X.Modules, T.ShortExact → Root.SheafOfModules.IsCoherent T.X₁ →
+        Root.SheafOfModules.IsCoherent T.X₂ → Root.SheafOfModules.IsCoherent T.X₃ →
         ((P T.X₁ ∧ P T.X₂ → P T.X₃) ∧ (P T.X₁ ∧ P T.X₃ → P T.X₂) ∧
           (P T.X₂ ∧ P T.X₃ → P T.X₁))) →
       (∀ (G : X.Modules) (Z : Set X), IsClosed Z → Z ≠ Set.univ →
-        _root_.SheafOfModules.supp G ⊆ Z → P G) →
+        SheafOfModules.supp G ⊆ Z → P G) →
       P (SheafOfModules.unit X.ringCatSheaf) →
-      ∀ G : X.Modules, SheafOfModules.IsCoherent G → P G)
+      ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G → P G)
     (hclosed : ∀ (G : X.Modules) (Z : Set X), IsClosed Z → Z ≠ Set.univ →
-      _root_.SheafOfModules.supp G ⊆ Z → SheafOfModules.IsCoherent G →
+      SheafOfModules.supp G ⊆ Z → Root.SheafOfModules.IsCoherent G →
         ∀ m, FiniteDimensional k (cohomologyOverField k f G m))
     (hunit : ∀ m,
       FiniteDimensional k (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) m))
@@ -265,3 +267,4 @@ public theorem isAmple_iff_degree_pos_of_split [IsCurve k f] [IsProper f]
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -44,23 +44,25 @@ the residue field map.
 * [Stacks Project, Tag 0BA0](https://stacks.math.columbia.edu/tag/0BA0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.RingedSpace (structureIsSheaf)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The degree of a Picard class is invariant under extension of the ground field.** Let `k'/k`
 be a field extension, let `X` be proper of dimension at most one over `k` and let `X'` be its base
 change to `k'`. The degree on `X'` of the pullback of a Picard class `x` on `X` is the degree of
 `x`. This is the invertible case of [Stacks, Tag 0B59], read on Picard classes. -/
 theorem invertibleCurveDegreeHom_schemePullbackClass_of_isPullback (k k' : Type u) [Field k]
-    [Field k'] [Algebra k k'] {X' X : Scheme.{u}} {g' : X' ⟶ X} {f' : X' ⟶ Spec (.of k')}
-    {f : X ⟶ Spec (.of k)} (h : IsPullback g' f' f (Spec.map (CommRingCat.ofHom (algebraMap k k'))))
-    [hf : IsProper f] [hf' : IsProper f'] (hdim : topologicalKrullDim X ≤ 1)
+    [Field k'] [Algebra k k'] {X' X : AlgebraicGeometry.Scheme.{u}} {g' : X' ⟶ X} {f' : X' ⟶ AlgebraicGeometry.Spec (.of k')}
+    {f : X ⟶ AlgebraicGeometry.Spec (.of k)} (h : IsPullback g' f' f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))))
+    [hf : AlgebraicGeometry.IsProper f] [hf' : AlgebraicGeometry.IsProper f'] (hdim : topologicalKrullDim X ≤ 1)
     (hdim' : topologicalKrullDim X' ≤ 1) (x : Stacks.Picard.ofScheme X) :
     invertibleCurveDegreeHom k' f' hdim' (Stacks.Picard.schemePullbackClass g' x) =
       invertibleCurveDegreeHom k f hdim x := by
@@ -81,13 +83,13 @@ theorem invertibleCurveDegreeHom_schemePullbackClass_of_isPullback (k k' : Type 
     ((curveDegree_baseChange_field k k' g' f' f h hdim L.obj 1).trans
       (invertibleCurveDegree_eq_curveDegree_one k f hdim _).symm)
 
-variable {Y T Y' T' : Scheme.{u}} {g' : Y' ⟶ Y} {π' : Y' ⟶ T'} {π : Y ⟶ T} {g : T' ⟶ T}
+variable {Y T Y' T' : AlgebraicGeometry.Scheme.{u}} {g' : Y' ⟶ Y} {π' : Y' ⟶ T'} {π : Y ⟶ T} {g : T' ⟶ T}
 
 /-- **The degree of a Picard class on a relative curve commutes with base change, pointwise.**
 For a cartesian square `Y' = Y ×_T T'`, a Picard class `x` on `Y` and a point `t'` of `T'`, the
 degree of `g'^* x` on the fibre over `t'` is the degree of `x` on the fibre over `g(t')`. -/
 theorem relativeInvertibleDegreeHomAt_schemePullbackClass_of_isPullback
-    (h : IsPullback g' π' π g) [IsProper π] [IsProper π']
+    (h : IsPullback g' π' π g) [AlgebraicGeometry.IsProper π] [AlgebraicGeometry.IsProper π']
     (hdim : ∀ t : T, topologicalKrullDim ↥(π.fiber t) ≤ 1)
     (hdim' : ∀ t' : T', topologicalKrullDim ↥(π'.fiber t') ≤ 1) (t' : T')
     (x : Stacks.Picard.ofScheme Y) :
@@ -95,9 +97,9 @@ theorem relativeInvertibleDegreeHomAt_schemePullbackClass_of_isPullback
       relativeInvertibleDegreeHomAt π hdim (g t') x := by
   let : Algebra (T.residueField (g t')) (T'.residueField t') :=
     (g.residueFieldMap t').hom.toAlgebra
-  have hfib := isPullback_fiberToSpecResidueField_of_isPullback h t'
+  have hfib := AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback h t'
   have hι : π'.fiberι t' ≫ g' =
-      pullback.map _ _ _ _ g' (Spec.map (g.residueFieldMap t')) g h.w.symm (by simp) ≫
+      pullback.map _ _ _ _ g' (AlgebraicGeometry.Spec.map (g.residueFieldMap t')) g h.w.symm (by simp) ≫
         π.fiberι (g t') :=
     (pullback.lift_fst _ _ _).symm
   rw [relativeInvertibleDegreeHomAt_apply, relativeInvertibleDegreeHomAt_apply]
@@ -113,7 +115,7 @@ theorem relativeInvertibleDegreeHomAt_schemePullbackClass_of_isPullback
 `Y' = Y ×_T T'` and a Picard class `x` on `Y`, the degree function of `g'^* x` on `T'` is the
 degree function of `x` on `T` composed with `g`. -/
 theorem relativeInvertibleDegreeHom_schemePullbackClass_of_isPullback
-    (h : IsPullback g' π' π g) [IsProper π] [IsProper π']
+    (h : IsPullback g' π' π g) [AlgebraicGeometry.IsProper π] [AlgebraicGeometry.IsProper π']
     (hdim : ∀ t : T, topologicalKrullDim ↥(π.fiber t) ≤ 1)
     (hdim' : ∀ t' : T', topologicalKrullDim ↥(π'.fiber t') ≤ 1)
     (x : Stacks.Picard.ofScheme Y) :
@@ -125,3 +127,4 @@ theorem relativeInvertibleDegreeHom_schemePullbackClass_of_isPullback
 end AlgebraicGeometry
 
 end
+end Stacks

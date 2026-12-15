@@ -25,6 +25,7 @@ fibres of `Spec(Bᵢ) → Spec(R)` are geometrically irreducible, hence nonempty
 * [Stacks Project, Tag 05I5](https://stacks.math.columbia.edu/tag/05I5)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open AlgebraicGeometry
@@ -40,6 +41,7 @@ public theorem Ideal.comap_map_eq_of_comap_eq {R B : Type*} [CommRing R] [CommRi
     Ideal.le_comap_map
 
 namespace Module.CompleteDevissage
+open scoped _root_.Module
 
 variable {R : Type u} {S : Type v} {N : Type w} [CommRing R] [CommRing S] [Algebra R S]
   [Algebra.FiniteType R S] [AddCommGroup N] [Module S N] [Module.Finite S N] {r : Ideal R}
@@ -67,3 +69,4 @@ public theorem disjoint_map (D : CompleteDevissage R S N r) (i : Fin (D.stepCoun
 end Module.CompleteDevissage
 
 end
+end Stacks

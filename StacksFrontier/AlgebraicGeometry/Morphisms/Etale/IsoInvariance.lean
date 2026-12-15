@@ -31,6 +31,7 @@ is étale by `AlgebraicGeometry.Etale.etale_appLE`.
 * [Stacks Project, Tag 02GI](https://stacks.math.columbia.edu/tag/02GI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -38,15 +39,16 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y S T : Scheme.{u}}
+variable {X Y S T : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Étaleness at a point ascends along an isomorphism of the source.** -/
 theorem etaleAt_isIso_comp (u : X ⟶ Y) [IsIso u] (f : Y ⟶ S) {x : X}
     (h : EtaleAt f (u.base x)) : EtaleAt (u ≫ f) x := by
   obtain ⟨U, hU, hxU, V, hV, hUV, hEt⟩ := h
   refine ⟨u ⁻¹ᵁ U, hU.preimage_of_isIso u, hxU, V, hV, fun z hz => hUV hz, ?_⟩
-  rw [← Scheme.Hom.appLE_comp_appLE u f V U (u ⁻¹ᵁ U) hUV le_rfl]
+  rw [← AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE u f V U (u ⁻¹ᵁ U) hUV le_rfl]
   simpa only [CommRingCat.hom_comp] using
     RingHom.Etale.stableUnderComposition _ _ hEt
       (u.etale_appLE hU (hU.preimage_of_isIso u) le_rfl)
@@ -56,11 +58,11 @@ private theorem etaleAt_comp_isIso (f : X ⟶ S) (v : S ⟶ T) [IsIso v] {x : X}
     (h : EtaleAt f x) : EtaleAt (f ≫ v) x := by
   obtain ⟨U, hU, hxU, V, hV, hUV, hEt⟩ := h
   have hpre : v ⁻¹ᵁ (inv v ⁻¹ᵁ V) = V := by
-    rw [← Scheme.Hom.comp_preimage, IsIso.hom_inv_id, Scheme.Hom.id_preimage]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, IsIso.hom_inv_id, AlgebraicGeometry.Scheme.Hom.id_preimage]
   have hUV₂ : U ≤ (f ≫ v) ⁻¹ᵁ (inv v ⁻¹ᵁ V) := by
-    rwa [Scheme.Hom.comp_preimage, hpre]
+    rwa [AlgebraicGeometry.Scheme.Hom.comp_preimage, hpre]
   refine ⟨U, hU, hxU, inv v ⁻¹ᵁ V, hV.preimage_of_isIso (inv v), hUV₂, ?_⟩
-  rw [← Scheme.Hom.appLE_comp_appLE f v (inv v ⁻¹ᵁ V) V U hpre.ge hUV]
+  rw [← AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE f v (inv v ⁻¹ᵁ V) V U hpre.ge hUV]
   simpa only [CommRingCat.hom_comp] using
     RingHom.Etale.stableUnderComposition _ _
       (v.etale_appLE (hV.preimage_of_isIso (inv v)) hV hpre.ge) hEt
@@ -86,7 +88,7 @@ theorem etaleAt_of_isIso_square {f : X ⟶ S} {g : Y ⟶ T} (u : X ⟶ Y) [IsIso
     [IsIso v] (w : f ≫ v = u ≫ g) {x : X} (h : EtaleAt f x) : EtaleAt g (u.base x) := by
   have hg : inv u ≫ f ≫ v = g := by rw [w, IsIso.inv_hom_id_assoc]
   have hx : (inv u).base (u.base x) = x := by
-    rw [← Scheme.Hom.comp_apply, IsIso.hom_inv_id]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, IsIso.hom_inv_id]
     rfl
   have h2 : EtaleAt (f ≫ v) ((inv u).base (u.base x)) := by
     rw [hx]; exact etaleAt_comp_isIso f v h
@@ -95,3 +97,4 @@ theorem etaleAt_of_isIso_square {f : X ⟶ S} {g : Y ⟶ T} (u : X ⟶ Y) [IsIso
 end AlgebraicGeometry
 
 end
+end Stacks

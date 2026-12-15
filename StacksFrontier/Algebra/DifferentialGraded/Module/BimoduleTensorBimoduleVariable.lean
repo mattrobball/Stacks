@@ -67,9 +67,10 @@ too.
   this frame serves is carried out.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -279,3 +280,4 @@ theorem tensorBimoduleNatTrans_app_pure
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

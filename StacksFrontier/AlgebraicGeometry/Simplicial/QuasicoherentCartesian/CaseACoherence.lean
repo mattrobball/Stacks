@@ -21,7 +21,8 @@ to the total slice at `Q`, once the two pullbacks are compared by the Beck–Che
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -157,3 +158,4 @@ theorem sliceTransitionModules_app_over (F : SheafOfModules.{u} O) :
     (h2.trans (homEquiv_beckChevalleyA_comp C O φ Q F).symm)
 
 end CategoryTheory.SimplicialSite.CartesianSlice
+end Stacks

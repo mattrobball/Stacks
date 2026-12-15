@@ -123,13 +123,13 @@ theorem isIso_topDirectImageBaseChangeMap_of_isPullback_of_one_tmul
       Function.Bijective (baseChangeSectionsMap S F' h' f'' h sq hWV))
     (hone : ∀ (V : S.Y'.Opens) (W : Y''.Opens) [IsAffine (V : Scheme)] [IsAffine (W : Scheme)]
       (hWV : W ≤ h ⁻¹ᵁ V)
-      (a : Γ(((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F', V)),
+      (a : Γ(((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F', V)),
       baseChangeSectionsMap S F' h' f'' h sq hWV
           ((1 : Γ(Y'', W)) ⊗ₜ[Γ(S.Y', V), (h.appLE V W hWV).hom] a) =
         (topDirectImageBaseChangeMapPlus S F' h' f'' h
             (toShHom_comm_of_isPullback h' f'' h sq)).val.app (op W)
           (Scheme.Modules.pullbackSection h
-            (((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F')
+            (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F')
             V W hWV a)) :
     IsIso (topDirectImageBaseChangeMap S F' h' f'' h
       (toShHom_comm_of_isPullback h' f'' h sq)) := by

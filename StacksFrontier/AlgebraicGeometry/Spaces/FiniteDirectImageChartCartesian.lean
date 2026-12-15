@@ -64,15 +64,17 @@ between `V ×_Y X` and `W ×_Y X`.
 * [Stacks Project, Tag 01Y6](https://stacks.math.columbia.edu/tag/01Y6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- The chart-level structure map of small-chart base change commutes with restriction between
@@ -90,8 +92,8 @@ of étale charts of `Y` with `V`, `W` and `W ×_Y X` affine, the two chart-level
 and the two chart restrictions form a pushout square of rings. -/
 theorem isPushout_smallBaseChangeChartRingHom (f : X ⟶ Y)
     (hrep : yoneda.relativelyRepresentable f.hom) {V W : SmallEtale B S hS Y.obj} (k : V ⟶ W)
-    (hXW : IsAffine (chartScheme ((smallBaseChange B S hS f hrep).obj W)))
-    (hV : IsAffine (chartScheme V)) (hW : IsAffine (chartScheme W)) :
+    (hXW : AlgebraicGeometry.IsAffine (chartScheme ((smallBaseChange B S hS f hrep).obj W)))
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V)) (hW : AlgebraicGeometry.IsAffine (chartScheme W)) :
     IsPushout (CommRingCat.ofHom (smallBaseChangeChartRingHom B S hS f hrep W))
       (CommRingCat.ofHom (chartRestrict (hF := Y.property) k))
       (CommRingCat.ofHom (chartRestrict (hF := X.property) ((smallBaseChange B S hS f hrep).map k)))
@@ -126,9 +128,9 @@ theorem isCartesianOnAffineCharts_modulePushforward_of_isAffineHom (f : X ⟶ Y)
   refine IsCartesianOnAffineCharts.of_iso
     ((modulePushforwardChartIso B S hS f hrep).app G).symm ?_
   intro W V hW hV k
-  have hXW : IsAffine (chartScheme ((smallBaseChange B S hS f hrep).obj W)) :=
+  have hXW : AlgebraicGeometry.IsAffine (chartScheme ((smallBaseChange B S hS f hrep).obj W)) :=
     isAffine_smallBaseChange_obj B S hS f hrep haff W hW
-  have hXV : IsAffine (chartScheme ((smallBaseChange B S hS f hrep).obj V)) :=
+  have hXV : AlgebraicGeometry.IsAffine (chartScheme ((smallBaseChange B S hS f hrep).obj V)) :=
     isAffine_smallBaseChange_obj B S hS f hrep haff V hV
   obtain ⟨hinj, hsurj⟩ := hG _ _ hXW hXV ((smallBaseChange B S hS f hrep).map k)
   let := chartAlgebra (hF := Y.property) k
@@ -200,8 +202,8 @@ The direct image of a quasi-coherent module along a representable affine morphis
 spaces is quasi-coherent. -/
 theorem isQuasicoherentOnSite_modulePushforward_of_isAffineHom_of_relativelyRepresentable
     (f : X ⟶ Y) (hrep : yoneda.relativelyRepresentable f.hom) (haff : IsAffineHom B S hS f.hom)
-    (G : Modules.{u, u} B S hS X.obj X.property) (hG : G.IsQuasicoherentOnSite) :
-    ((modulePushforward B S hS f).obj G).IsQuasicoherentOnSite :=
+    (G : Modules.{u, u} B S hS X.obj X.property) (hG : (SheafOfModules.IsQuasicoherentOnSite G)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS f).obj G)) :=
   isQuasicoherentOnSite_of_isCartesianOnAffineCharts _
     (isCartesianOnAffineCharts_modulePushforward_of_isAffineHom B S hS f hrep haff G
       (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS X.obj X.property G hG))
@@ -214,11 +216,11 @@ theorem isQuasicoherentOnSite_modulePushforward_of_isAffineHom_of_relativelyRepr
 on the slice at `V`. -/
 theorem isCoherentOnSite_chartLocalizedModulePushforward_of_isFinite (f : X ⟶ Y)
     (hf : IsFinite B S hS f.hom)
-    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : Scheme.{u} ↦ IsLocallyNoetherian T))
+    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T))
     (G : Modules.{u, u} B S hS X.obj X.property) (hG : IsCoherent B S hS X.obj X.property G)
     (V : SmallEtale B S hS Y.obj) :
-    ((chartLocalizedModulePushforward B S hS f V).obj
-      ((moduleChartBaseChangeRestriction B S hS f V).obj G)).IsCoherentOnSite :=
+    (SheafOfModules.IsCoherentOnSite ((chartLocalizedModulePushforward B S hS f V).obj
+      ((moduleChartBaseChangeRestriction B S hS f V).obj G))) :=
   isCoherentOnSite_chartLocalizedModulePushforward_of_isCoherentOnSite B S hS f G
     (isCoherent_modulePushforward_of_isFinite' B S hS f hf hY G hG).toIsCoherentOnSite V
 
@@ -231,21 +233,21 @@ and let `f' : Z' ⟶ Z` be the base change of `f` along `i`.  Then `𝒢 = f'_*�
 theorem isCoherent_modulePushforward_structureSheaf_preimage' {Z Z' : AlgebraicSpaces B S hS}
     (f : Y ⟶ X) (i : Z ⟶ X) {i' : Z' ⟶ Y} {f' : Z' ⟶ Z} (sq : IsPullback i' f' f i)
     (hf : IsFinite B S hS f.hom)
-    (hX : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} ↦ IsLocallyNoetherian T))
+    (hX : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T))
     (hi : IsClosedImmersion B S hS i.hom) :
     IsCoherent B S hS Z.obj Z.property ((modulePushforward B S hS f').obj
       (SheafOfModules.unit (structureRingSheaf B S hS Z'))) := by
-  have hZ : HasEtaleLocalProperty B S hS Z.obj (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) :=
+  have hZ : HasEtaleLocalProperty B S hS Z.obj (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) :=
     isLocallyNoetherian_of_isLocallyOfFiniteType B S hS Z.property X.property i.hom
       (isLocallyOfFiniteType_of_isImmersion B S hS i.hom
         (isImmersion_of_isClosedImmersion B S hS hi)) hX
   have hf' : IsFinite B S hS f'.hom :=
     isFinite_of_isPullback B S hS (AlgebraicSpaces.isPullback_hom B S hS sq) hf
-  have hZ' : HasEtaleLocalProperty B S hS Z'.obj (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) :=
+  have hZ' : HasEtaleLocalProperty B S hS Z'.obj (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) :=
     isLocallyNoetherian_of_isLocallyOfFiniteType B S hS Z'.property Z.property f'.hom
       (isLocallyOfFiniteType_of_isFinite B S hS Z'.property Z.property hf') hZ
   have : Fact (HasEtaleLocalProperty B S hS Z'.obj
-    (fun T : Scheme.{u} ↦ IsLocallyNoetherian T)) := ⟨hZ'⟩
+    (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T)) := ⟨hZ'⟩
   exact isCoherent_modulePushforward_of_isFinite' B S hS f' hf' hZ _
     (isCoherent_structureSheaf B S hS Z'.obj Z'.property)
 
@@ -264,7 +266,7 @@ theorem isCoherent_and_supportOfSheaf_eq_univ_modulePushforward_structureSheaf_p
     {Z Z' : AlgebraicSpaces B S hS} (f : Y ⟶ X) (i : Z ⟶ X) {i' : Z' ⟶ Y} {f' : Z' ⟶ Z}
     (sq : IsPullback i' f' f i) (hf : IsFinite B S hS f.hom)
     (hsurj : IsSurjective B S hS f.hom)
-    (hX : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} ↦ IsLocallyNoetherian T))
+    (hX : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T))
     (hi : IsClosedImmersion B S hS i.hom) :
     IsCoherent B S hS Z.obj Z.property ((modulePushforward B S hS f').obj
         (SheafOfModules.unit (structureRingSheaf B S hS Z'))) ∧
@@ -277,3 +279,4 @@ theorem isCoherent_and_supportOfSheaf_eq_univ_modulePushforward_structureSheaf_p
 end AlgebraicGeometry.Space
 
 end
+end Stacks

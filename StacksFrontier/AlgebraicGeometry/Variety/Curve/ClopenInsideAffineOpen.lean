@@ -21,52 +21,54 @@ Equivalently, every connected component of `Y` meets the complement of `V`.
   of `Y` lies in the image of an open immersion from an affine scheme.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **No nonempty clopen subset of a proper smooth curve lies in an affine open.** -/
-theorem eq_empty_of_isClopen_of_subset_range_of_isAffine {K : Type u} [Field K] {Y V : Scheme.{u}}
-    (g : Y ⟶ Spec (.of K)) [IsProper g] [SmoothOfRelativeDimension 1 g] (o : V ⟶ Y)
-    [IsOpenImmersion o] [IsAffine V] (Z : Set Y) (hZ : IsClopen Z)
+theorem eq_empty_of_isClopen_of_subset_range_of_isAffine {K : Type u} [Field K] {Y V : AlgebraicGeometry.Scheme.{u}}
+    (g : Y ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.IsProper g] [AlgebraicGeometry.SmoothOfRelativeDimension 1 g] (o : V ⟶ Y)
+    [AlgebraicGeometry.IsOpenImmersion o] [AlgebraicGeometry.IsAffine V] (Z : Set Y) (hZ : IsClopen Z)
     (hZV : Z ⊆ Set.range o) : Z = ∅ := by
   by_contra hne
   obtain ⟨z, hz⟩ := Set.ne_empty_iff_nonempty.1 hne
   let W : Y.Opens := ⟨Z, hZ.isOpen⟩
   have : Nonempty W := ⟨⟨z, hz⟩⟩
-  have : SmoothOfRelativeDimension 1 (W.ι ≫ g) := SmoothOfRelativeDimension.etale_comp 1 W.ι g
+  have : AlgebraicGeometry.SmoothOfRelativeDimension 1 (W.ι ≫ g) := SmoothOfRelativeDimension.etale_comp 1 W.ι g
   have h1 : topologicalKrullDim W = ((1 : ℕ) : WithBot ℕ∞) :=
     topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 (W.ι ≫ g)
-  have : IsClosedImmersion W.ι := IsClosedImmersion.of_isPreimmersion _ (by
-    rw [Scheme.Opens.range_ι]; exact hZ.isClosed)
-  have hWV : Set.range W.ι ⊆ Set.range o := by rwa [Scheme.Opens.range_ι]
-  let l : (W : Scheme.{u}) ⟶ V := IsOpenImmersion.lift o W.ι hWV
-  have hl : l ≫ o = W.ι := IsOpenImmersion.lift_fac o W.ι hWV
-  have : IsOpenImmersion (l ≫ o) := by rw [hl]; infer_instance
-  have : IsOpenImmersion l := IsOpenImmersion.of_comp l o
+  have : AlgebraicGeometry.IsClosedImmersion W.ι := AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion _ (by
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]; exact hZ.isClosed)
+  have hWV : Set.range W.ι ⊆ Set.range o := by rwa [AlgebraicGeometry.Scheme.Opens.range_ι]
+  let l : (W : AlgebraicGeometry.Scheme.{u}) ⟶ V := AlgebraicGeometry.IsOpenImmersion.lift o W.ι hWV
+  have hl : l ≫ o = W.ι := AlgebraicGeometry.IsOpenImmersion.lift_fac o W.ι hWV
+  have : AlgebraicGeometry.IsOpenImmersion (l ≫ o) := by rw [hl]; infer_instance
+  have : AlgebraicGeometry.IsOpenImmersion l := AlgebraicGeometry.IsOpenImmersion.of_comp l o
   have hrange : Set.range l = o ⁻¹' Z := by
     ext v
     constructor
     · rintro ⟨w, rfl⟩
       change o (l w) ∈ Z
-      rw [← Scheme.Hom.comp_apply, hl]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hl]
       exact w.property
     · intro hv
-      obtain ⟨w, hw⟩ : o v ∈ Set.range W.ι := by rwa [Scheme.Opens.range_ι]
+      obtain ⟨w, hw⟩ : o v ∈ Set.range W.ι := by rwa [AlgebraicGeometry.Scheme.Opens.range_ι]
       refine ⟨w, o.isOpenEmbedding.injective ?_⟩
-      rw [← Scheme.Hom.comp_apply, hl, hw]
-  have : IsClosedImmersion l := IsClosedImmersion.of_isPreimmersion _ (by
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hl, hw]
+  have : AlgebraicGeometry.IsClosedImmersion l := AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion _ (by
     rw [hrange]; exact hZ.isClosed.preimage o.continuous)
-  have : IsAffine (W : Scheme.{u}) := isAffine_of_isAffineHom l
-  have : IsIntegralHom (W.ι ≫ g) := by
-    rw [IsIntegralHom.iff_universallyClosed_and_isAffineHom]
+  have : AlgebraicGeometry.IsAffine (W : AlgebraicGeometry.Scheme.{u}) := AlgebraicGeometry.isAffine_of_isAffineHom l
+  have : AlgebraicGeometry.IsIntegralHom (W.ι ≫ g) := by
+    rw [AlgebraicGeometry.IsIntegralHom.iff_universallyClosed_and_isAffineHom]
     exact ⟨inferInstance, inferInstance⟩
   have h0 := topologicalKrullDim_le_of_isIntegralHom (W.ι ≫ g)
-  have hK : topologicalKrullDim (Spec (.of K)) = 0 := by
+  have hK : topologicalKrullDim (AlgebraicGeometry.Spec (.of K)) = 0 := by
     change topologicalKrullDim (PrimeSpectrum K) = 0
     rw [PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim, ringKrullDim_eq_zero_of_field]
   rw [h1, hK] at h0
@@ -75,3 +77,4 @@ theorem eq_empty_of_isClopen_of_subset_range_of_isAffine {K : Type u} [Field K] 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -26,36 +26,38 @@ over `y` on algebras, in the sense of `Stacks.ChartGlue.FormallyEtaleChart`.
   surjection with square-zero kernel is a square-zero closed immersion.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.ChartGlue
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T' : BigFppfOver B S hS)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (T' : BigFppfOver B S hS)
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
 
 /-- **A morphism of spectra over `T'` is the spectrum of exactly one algebra map.** -/
 theorem existsUnique_specMap_eq {C D : Type u} [CommRing C] [Algebra (ringOf B S hS T') C]
-    [CommRing D] [Algebra (ringOf B S hS T') D] (hC : B.Contains (Spec (CommRingCat.of C)))
-    (hD : B.Contains (Spec (CommRingCat.of D)))
+    [CommRing D] [Algebra (ringOf B S hS T') D] (hC : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of C)))
+    (hD : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of D)))
     (h : specObj B S hS T' D hD ⟶ specObj B S hS T' C hC)
     (hh : h ≫ specToT B S hS T' C hC = specToT B S hS T' D hD) :
     ∃! φ : C →ₐ[ringOf B S hS T'] D, specMap B S hS T' hC hD φ = h := by
   let φ₀ : CommRingCat.of C ⟶ CommRingCat.of D :=
-    Spec.preimage ((BigFppfOver.toScheme B S hS).map h)
-  have hφ₀ : Spec.map φ₀ = (BigFppfOver.toScheme B S hS).map h := Spec.map_preimage _
+    AlgebraicGeometry.Spec.preimage ((BigFppfOver.toScheme B S hS).map h)
+  have hφ₀ : AlgebraicGeometry.Spec.map φ₀ = (BigFppfOver.toScheme B S hS).map h := AlgebraicGeometry.Spec.map_preimage _
   have hcomm : ∀ a, φ₀ (algebraMap (ringOf B S hS T') C a) = algebraMap (ringOf B S hS T') D a := by
-    have h1 : Spec.map φ₀ ≫ specStr B S hS T' C = specStr B S hS T' D := by
+    have h1 : AlgebraicGeometry.Spec.map φ₀ ≫ specStr B S hS T' C = specStr B S hS T' D := by
       rw [hφ₀]
       exact ((BigFppfOver.toScheme B S hS).map_comp _ _).symm.trans
         (congrArg (BigFppfOver.toScheme B S hS).map hh)
     simp only [specStr] at h1
-    rw [← Category.assoc, cancel_mono, ← Spec.map_comp] at h1
+    rw [← Category.assoc, cancel_mono, ← AlgebraicGeometry.Spec.map_comp] at h1
     exact fun a ↦ congrArg (fun ψ : CommRingCat.of (ringOf B S hS T') ⟶ CommRingCat.of D ↦ ψ a)
-      (Spec.map_injective h1)
+      (AlgebraicGeometry.Spec.map_injective h1)
   let φ : C →ₐ[ringOf B S hS T'] D :=
     { toRingHom := φ₀.hom, commutes' := hcomm }
   refine ⟨φ, ?_, fun ψ hψ ↦ ?_⟩
@@ -65,35 +67,35 @@ theorem existsUnique_specMap_eq {C D : Type u} [CommRing C] [Algebra (ringOf B S
   · apply AlgHom.toRingHom_injective
     have h1 := congrArg (BigFppfOver.toScheme B S hS).map hψ
     rw [toScheme_map_specMap, ← hφ₀] at h1
-    exact congrArg CommRingCat.Hom.hom (Spec.map_injective h1)
+    exact congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Spec.map_injective h1)
 
 /-- **The spectrum of a surjection with square-zero kernel is a square-zero closed immersion.** -/
 theorem isSquareZeroClosedImmersion_specMap {C D : Type u} [CommRing C]
     [Algebra (ringOf B S hS T') C] [CommRing D] [Algebra (ringOf B S hS T') D]
-    (hC : B.Contains (Spec (CommRingCat.of C))) (hD : B.Contains (Spec (CommRingCat.of D)))
+    (hC : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of C))) (hD : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of D)))
     (π : C →ₐ[ringOf B S hS T'] D) (hπ : Function.Surjective π)
     (hsq : RingHom.ker π ^ 2 = ⊥) :
     IsSquareZeroClosedImmersion B S hS (specMap B S hS T' hC hD π) := by
   refine ⟨AlgebraicGeometry.IsClosedImmersion.spec_of_surjective
     (CommRingCat.ofHom (π : C →+* D)) hπ, ?_⟩
-  suffices H : (Spec.map (CommRingCat.ofHom (π : C →+* D))).ker ^ 2 = ⊥ from H
+  suffices H : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (π : C →+* D))).ker ^ 2 = ⊥ from H
   rw [Stacks.Smooth.ker_pow_eq_bot_iff_of_isAffine]
-  have hker : RingHom.ker (Spec.map (CommRingCat.ofHom (π : C →+* D))).appTop.hom =
-      (RingHom.ker (π : C →+* D)).comap (Scheme.ΓSpecIso (CommRingCat.of C)).hom.hom := by
+  have hker : RingHom.ker (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (π : C →+* D))).appTop.hom =
+      (RingHom.ker (π : C →+* D)).comap (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of C)).hom.hom := by
     have e := congrArg CommRingCat.Hom.hom
-      (Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (π : C →+* D)))
+      (AlgebraicGeometry.Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (π : C →+* D)))
     rw [← RingHom.ker_comp_of_injective _
-      (Scheme.ΓSpecIso (CommRingCat.of D)).commRingCatIsoToRingEquiv.injective,
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of D)).commRingCatIsoToRingEquiv.injective,
       RingHom.comap_ker]
     exact congrArg RingHom.ker e
   rw [hker, pow_two, eq_bot_iff, Ideal.mul_le]
   intro x hx y hy
   rw [Ideal.mem_comap] at hx hy
   rw [Ideal.mem_bot]
-  have hxy : (Scheme.ΓSpecIso (CommRingCat.of C)).hom.hom (x * y) = 0 := by
+  have hxy : (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of C)).hom.hom (x * y) = 0 := by
     rw [map_mul, ← Ideal.mem_bot, ← show RingHom.ker (π : C →+* D) ^ 2 = ⊥ from hsq, pow_two]
     exact Ideal.mul_mem_mul hx hy
-  exact (Scheme.ΓSpecIso (CommRingCat.of C)).commRingCatIsoToRingEquiv.injective
+  exact (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of C)).commRingCatIsoToRingEquiv.injective
     (hxy.trans (map_zero _).symm)
 
 section Chart
@@ -105,17 +107,17 @@ for every square-zero closed immersion `j : D₀ ⟶ C₀` of affine objects ove
 `g` of `X` over `C₀` lying over `y`, and every `e₀ : D₀ ⟶ E` over `T'` with `g₀|_{e₀} = g|_{D₀}`,
 there is exactly one `e : C₀ ⟶ E` over `T'` extending `e₀` with `g₀|_e = g`. -/
 def RelFormallyEtale {E : BigFppfOver B S hS} (eT : E ⟶ T') (g₀ : X.obj (op E)) : Prop :=
-  ∀ (C₀ D₀ : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj C₀) →
-    IsAffine ((BigFppfOver.toScheme B S hS).obj D₀) → ∀ (j : D₀ ⟶ C₀),
+  ∀ (C₀ D₀ : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj C₀) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj D₀) → ∀ (j : D₀ ⟶ C₀),
       IsSquareZeroClosedImmersion B S hS j → ∀ (c : C₀ ⟶ T') (g : X.obj (op C₀)),
         f.app _ g = Y.map c.op y → ∀ (e₀ : D₀ ⟶ E), e₀ ≫ eT = j ≫ c →
           X.map e₀.op g₀ = X.map j.op g →
             ∃! e : C₀ ⟶ E, j ≫ e = e₀ ∧ e ≫ eT = c ∧ X.map e.op g₀ = g
 
 variable (P : ObjectProperty (CommAlgCat.{u} (ringOf B S hS T')))
-  (hP : ∀ C : P.FullSubcategory, B.Contains (Spec (CommRingCat.of C.obj)))
+  (hP : ∀ C : P.FullSubcategory, B.Contains (AlgebraicGeometry.Spec (CommRingCat.of C.obj)))
   (R : Type u) [CommRing R] [Algebra (ringOf B S hS T') R]
-  (hR : B.Contains (Spec (CommRingCat.of R))) (g₀ : X.obj (op (specObj B S hS T' R hR)))
+  (hR : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of R))) (g₀ : X.obj (op (specObj B S hS T' R hR)))
   (hg₀ : f.app _ g₀ = Y.map (specToT B S hS T' R hR).op y)
   (hrel : RelFormallyEtale B S hS T' f y (specToT B S hS T' R hR) g₀)
 
@@ -142,8 +144,8 @@ def algChart : Stacks.ChartGlue.FormallyEtaleChart P (algFunctor B S hS T' P hP 
         X.map (specMap B S hS T' (hP C) (hP D) π.hom.hom).op g.val := congrArg Subtype.val hw₀
     obtain ⟨e, ⟨he₁, he₂, he₃⟩, heu⟩ := hrel (specObj B S hS T' C.obj (hP C))
       (specObj B S hS T' D.obj (hP D))
-      (inferInstanceAs (IsAffine (Spec (CommRingCat.of C.obj))))
-      (inferInstanceAs (IsAffine (Spec (CommRingCat.of D.obj))))
+      (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of C.obj))))
+      (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of D.obj))))
       (specMap B S hS T' (hP C) (hP D) π.hom.hom)
       (isSquareZeroClosedImmersion_specMap B S hS T' (hP C) (hP D) π.hom.hom hπ hsq)
       (specToT B S hS T' C.obj (hP C)) g.val g.property
@@ -167,3 +169,4 @@ end Chart
 end AlgebraicGeometry.Space.ChartGlue
 
 end
+end Stacks

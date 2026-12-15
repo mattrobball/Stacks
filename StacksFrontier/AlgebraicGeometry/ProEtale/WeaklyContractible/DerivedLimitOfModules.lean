@@ -101,16 +101,16 @@ theorem isZero_homology_of_isDerivedLimit_single
     [HasDerivedCategory (SheafOfModules.{t} S.O)]
     (G : ℕᵒᵖ ⥤ SheafOfModules.{t} S.O)
     (L : DerivedCategory (SheafOfModules.{t} S.O))
-    (hL : IsDerivedLimit (G ⋙ DerivedCategory.singleFunctor (SheafOfModules.{t} S.O) 0) L)
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit (G ⋙ DerivedCategory.singleFunctor (SheafOfModules.{t} S.O) 0) L)
     (p : ℤ) (hp₀ : p ≠ 0) (hp₁ : p ≠ 1) :
     IsZero ((DerivedCategory.homologyFunctor (SheafOfModules.{t} S.O) p).obj L) := by
   obtain ⟨a, b, hT, h⟩ :=
     exists_milnor_shortExact_of_weaklyContractibleObjectsSituation S _ L hL
   obtain ⟨e, i, q, w, he, hi, hq, hse⟩ := h p
-  refine isZero_X₂_of_shortExact hse (isZero_cokernel_of_isZero ?_ _) ?_
-  · exact isZero_limit_of_forall_isZero _ fun _ ↦
+  refine CategoryTheory.Limits.isZero_X₂_of_shortExact hse (CategoryTheory.Limits.isZero_cokernel_of_isZero ?_ _) ?_
+  · exact CategoryTheory.Limits.isZero_limit_of_forall_isZero _ fun _ ↦
       isZero_homology_singleFunctor_obj _ (by omega : p - 1 ≠ 0)
-  · exact isZero_limit_of_forall_isZero _ fun _ ↦ isZero_homology_singleFunctor_obj _ hp₀
+  · exact CategoryTheory.Limits.isZero_limit_of_forall_isZero _ fun _ ↦ isZero_homology_singleFunctor_obj _ hp₀
 
 /-- **Stacks 0947(6).** On a ringed site with a covering collection of weakly contractible
 objects, the first derived limit of a countable inverse system `(Fₙ)` of sheaves of modules is
@@ -121,7 +121,7 @@ theorem nonempty_cokernel_iso_homology_one_of_isDerivedLimit_single
     [HasDerivedCategory (SheafOfModules.{t} S.O)]
     (G : ℕᵒᵖ ⥤ SheafOfModules.{t} S.O)
     (L : DerivedCategory (SheafOfModules.{t} S.O))
-    (hL : IsDerivedLimit (G ⋙ DerivedCategory.singleFunctor (SheafOfModules.{t} S.O) 0) L) :
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit (G ⋙ DerivedCategory.singleFunctor (SheafOfModules.{t} S.O) 0) L) :
     Nonempty (cokernel (Pi.lift fun n : ℕ ↦ Pi.π (fun n : ℕ ↦ G.obj ⟨n⟩) n -
         Pi.π (fun n : ℕ ↦ G.obj ⟨n⟩) (n + 1) ≫ G.map (homOfLE (Nat.le_succ n)).op) ≅
       (DerivedCategory.homologyFunctor (SheafOfModules.{t} S.O) 1).obj L) := by
@@ -130,7 +130,7 @@ theorem nonempty_cokernel_iso_homology_one_of_isDerivedLimit_single
   obtain ⟨e, i, q, w, he, hi, hq, hse⟩ := h 1
   have h₃ : IsZero (limit ((G ⋙ DerivedCategory.singleFunctor (SheafOfModules.{t} S.O) 0) ⋙
       DerivedCategory.homologyFunctor (SheafOfModules.{t} S.O) 1)) :=
-    isZero_limit_of_forall_isZero _ fun _ ↦ isZero_homology_singleFunctor_obj _ one_ne_zero
+    CategoryTheory.Limits.isZero_limit_of_forall_isZero _ fun _ ↦ isZero_homology_singleFunctor_obj _ one_ne_zero
   have : Mono i := hse.mono_f
   have : Epi i := hse.exact.epi_f (h₃.eq_zero_of_tgt q)
   have : IsIso i := isIso_of_mono_of_epi i

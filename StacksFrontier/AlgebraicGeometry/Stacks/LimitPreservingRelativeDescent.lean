@@ -56,16 +56,18 @@ to the later stage given as arbitrary morphisms lying over the cone and transiti
 * [Stacks Project, Tag 0CMW](https://stacks.math.columbia.edu/tag/0CMW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v' w'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 𝒴 : CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w} (BigFppfOver B S hS)}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w} (BigFppfOver B S hS)}
 
 /-- **Relative descent of morphisms.** Let `a₁`, `a₂` be objects of `𝒳` over a stage `Uᵢ`, with
 pullbacks `δ₁ : x₁ ⟶ a₁`, `δ₂ : x₂ ⟶ a₂` to the limit `U`; let `β : f a₁ ⟶ f a₂` be vertical and
@@ -79,13 +81,13 @@ def RelativeDescentHom (f : 𝒳 ⟶ 𝒴) {I : Type v'} [Category.{w'} I]
     (δ₁ : x₁.val ⟶ a₁.val) (δ₂ : x₂.val ⟶ a₂.val),
     𝒳.val.p.IsHomLift ((BigAffineFppf.inclusion B S hS).map (c.π.app i)) δ₁ →
     𝒳.val.p.IsHomLift ((BigAffineFppf.inclusion B S hS).map (c.π.app i)) δ₂ →
-    ∀ (β : (CatFiberedInGroupoids.homFunctor f).obj a₁.val ⟶
-        (CatFiberedInGroupoids.homFunctor f).obj a₂.val),
+    ∀ (β : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj a₁.val ⟶
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj a₂.val),
       𝒴.val.p.IsHomLift (𝟙 ((BigAffineFppf.inclusion B S hS).obj (D.obj i))) β →
     ∀ (α : x₁.val ⟶ x₂.val),
       𝒳.val.p.IsHomLift (𝟙 ((BigAffineFppf.inclusion B S hS).obj c.pt)) α →
-      (CatFiberedInGroupoids.homFunctor f).map α ≫ (CatFiberedInGroupoids.homFunctor f).map δ₂ =
-        (CatFiberedInGroupoids.homFunctor f).map δ₁ ≫ β →
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f).map α ≫ (CategoryTheory.CatFiberedInGroupoids.homFunctor f).map δ₂ =
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f).map δ₁ ≫ β →
     ∃ (k : I) (s : k ⟶ i) (b₁ b₂ : 𝒳.val.p.Fiber ((BigAffineFppf.inclusion B S hS).obj (D.obj k)))
       (d₁ : b₁.val ⟶ a₁.val) (d₂ : b₂.val ⟶ a₂.val) (ε : x₁.val ⟶ b₁.val) (m : b₁.val ⟶ b₂.val),
       𝒳.val.p.IsHomLift ((BigAffineFppf.inclusion B S hS).map (D.map s)) d₁ ∧
@@ -93,8 +95,8 @@ def RelativeDescentHom (f : 𝒳 ⟶ 𝒴) {I : Type v'} [Category.{w'} I]
       𝒳.val.p.IsHomLift ((BigAffineFppf.inclusion B S hS).map (c.π.app k)) ε ∧
       𝒳.val.p.IsHomLift (𝟙 ((BigAffineFppf.inclusion B S hS).obj (D.obj k))) m ∧
       ε ≫ d₁ = δ₁ ∧ ε ≫ m ≫ d₂ = α ≫ δ₂ ∧
-      (CatFiberedInGroupoids.homFunctor f).map m ≫ (CatFiberedInGroupoids.homFunctor f).map d₂ =
-        (CatFiberedInGroupoids.homFunctor f).map d₁ ≫ β
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f).map m ≫ (CategoryTheory.CatFiberedInGroupoids.homFunctor f).map d₂ =
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f).map d₁ ≫ β
 
 /-- **Relative descent of equalities.** Two vertical morphisms `m, m' : b₁ ⟶ b₂` over a stage
 `Uᵢ` which have the same image under `f` and agree after pulling back along some `δ : x ⟶ b₁` over
@@ -108,7 +110,7 @@ def RelativeDescentEq (f : 𝒳 ⟶ 𝒴) {I : Type v'} [Category.{w'} I]
       𝒳.val.p.IsHomLift (𝟙 ((BigAffineFppf.inclusion B S hS).obj (D.obj i))) m →
       𝒳.val.p.IsHomLift (𝟙 ((BigAffineFppf.inclusion B S hS).obj (D.obj i))) m' →
       δ ≫ m = δ ≫ m' →
-      (CatFiberedInGroupoids.homFunctor f).map m = (CatFiberedInGroupoids.homFunctor f).map m' →
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f).map m = (CategoryTheory.CatFiberedInGroupoids.homFunctor f).map m' →
     ∃ (k : I) (s : k ⟶ i) (b : 𝒳.val.p.Fiber ((BigAffineFppf.inclusion B S hS).obj (D.obj k)))
       (d : b.val ⟶ b₁.val),
       𝒳.val.p.IsHomLift ((BigAffineFppf.inclusion B S hS).map (D.map s)) d ∧ d ≫ m = d ≫ m'
@@ -127,14 +129,14 @@ theorem relativeDescentHom_of_isLimitPreservingOnObjects_diagonal (f : 𝒳 ⟶ 
     RelativeDescentHom B S hS f D c := by
   intro i a₁ a₂ x₁ x₂ δ₁ δ₂ hδ₁ hδ₂ β hβ α hα hw
   let inc := BigAffineFppf.inclusion B S hS
-  let F := CatFiberedInGroupoids.homFunctor f
-  have hF : F ⋙ 𝒴.val.p = 𝒳.val.p := CatFiberedInGroupoids.homFunctor_comp_p f
+  let F := CategoryTheory.CatFiberedInGroupoids.homFunctor f
+  have hF : F ⋙ 𝒴.val.p = 𝒳.val.p := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f
   have hβc : 𝒴.val.p.IsStronglyCartesian (𝟙 (inc.obj (D.obj i))) β :=
     𝒴.property.isStronglyCartesian_homLift _ _
   have : IsIso β := Functor.IsStronglyCartesian.isIso_of_base_isIso (p := 𝒴.val.p)
     (f := 𝟙 (inc.obj (D.obj i))) β
   let P := BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f
-  let yP : TwoFibreProductOver 𝒳.val.p 𝒳.val.p 𝒴.val.p F F :=
+  let yP : CategoryTheory.TwoFibreProductOver 𝒳.val.p 𝒳.val.p 𝒴.val.p F F :=
     { base := inc.obj (D.obj i)
       x := a₁.val
       y := a₂.val
@@ -146,9 +148,9 @@ theorem relativeDescentHom_of_isLimitPreservingOnObjects_diagonal (f : 𝒳 ⟶ 
   have hδ₂' : 𝒳.val.p.IsHomLift (inc.map (c.π.app i)) (α ≫ δ₂) := by
     have h := IsHomLift.comp (p := 𝒳.val.p) (𝟙 (inc.obj c.pt)) (inc.map (c.π.app i)) α δ₂
     rwa [Category.id_comp] at h
-  let γ : (CatFiberedInGroupoids.homFunctor
+  let γ : (CategoryTheory.CatFiberedInGroupoids.homFunctor
       (BigFppfOver.twoFibreProductDiagonal.{u, v, w} B S hS 𝒳 𝒴 f)).obj x₁.val ⟶ y.val :=
-    TwoFibreProductOver.Hom.mk' δ₁ (α ≫ δ₂)
+    CategoryTheory.TwoFibreProductOver.Hom.mk' δ₁ (α ≫ δ₂)
       (by
         have h₁ := IsHomLift.fac' 𝒳.val.p (inc.map (c.π.app i)) δ₁
         have h₂ := IsHomLift.fac' 𝒳.val.p (inc.map (c.π.app i)) (α ≫ δ₂)
@@ -161,17 +163,17 @@ theorem relativeDescentHom_of_isLimitPreservingOnObjects_diagonal (f : 𝒳 ⟶ 
         rw [Category.id_comp, F.map_comp, hw])
   have hγ : P.val.p.IsStronglyCartesian (inc.map (c.π.app i)) γ := by
     have : P.val.p.IsHomLift (inc.map (c.π.app i)) γ :=
-      TwoFibreProductOver.structureFunctor_isHomLift γ _ hδ₁
+      CategoryTheory.TwoFibreProductOver.structureFunctor_isHomLift γ _ hδ₁
     exact P.property.isStronglyCartesian_homLift _ _
   obtain ⟨k, s, b, xU, δ, β', γ', hδ, hβ', hβ'iso, hγ', hcomm⟩ :=
     hΔ I D c hc i y x₁ γ hγ
   have hγ'l : P.val.p.IsHomLift (inc.map (D.map s)) γ' := hγ'.toIsHomLift
   have hd₁ : 𝒳.val.p.IsHomLift (inc.map (D.map s)) γ'.a :=
-    TwoFibreProductOver.isHomLift_a γ' _ hγ'l
+    CategoryTheory.TwoFibreProductOver.isHomLift_a γ' _ hγ'l
   have hd₂ : 𝒳.val.p.IsHomLift (inc.map (D.map s)) γ'.b :=
-    TwoFibreProductOver.isHomLift_b γ' _ hγ'l
-  have hca := congrArg TwoFibreProductOver.Hom.a hcomm
-  have hcb := congrArg TwoFibreProductOver.Hom.b hcomm
+    CategoryTheory.TwoFibreProductOver.isHomLift_b γ' _ hγ'l
+  have hca := congrArg CategoryTheory.TwoFibreProductOver.Hom.a hcomm
+  have hcb := congrArg CategoryTheory.TwoFibreProductOver.Hom.b hcomm
   change δ ≫ γ'.a = β' ≫ δ₁ at hca
   change δ ≫ γ'.b = β' ≫ (α ≫ δ₂) at hcb
   have hε : 𝒳.val.p.IsHomLift (inc.map (c.π.app k)) (inv β' ≫ δ) := by
@@ -212,10 +214,10 @@ theorem relativeDescentEq_of_isLimitPreservingOnObjects_diagonal_diagonal (f : �
     RelativeDescentEq B S hS f D c := by
   intro i b₁ b₂ x δ hδ m m' hm hm' hδm hfm
   let inc := BigAffineFppf.inclusion B S hS
-  let F := CatFiberedInGroupoids.homFunctor f
+  let F := CategoryTheory.CatFiberedInGroupoids.homFunctor f
   let P := BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f
   let Δ := BigFppfOver.twoFibreProductDiagonal.{u, v, w} B S hS 𝒳 𝒴 f
-  let G := CatFiberedInGroupoids.homFunctor Δ
+  let G := CategoryTheory.CatFiberedInGroupoids.homFunctor Δ
   let Q := BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 P 𝒳 Δ Δ
   have hbase : ∀ (n : b₁.val ⟶ b₂.val),
       𝒳.val.p.IsHomLift (𝟙 (inc.obj (D.obj i))) n →
@@ -224,7 +226,7 @@ theorem relativeDescentEq_of_isLimitPreservingOnObjects_diagonal_diagonal (f : �
     rw [IsHomLift.fac' 𝒳.val.p (𝟙 (inc.obj (D.obj i))) n]
     simp
   let φ : G.obj b₁.val ⟶ G.obj b₂.val :=
-    TwoFibreProductOver.Hom.mk' m m'
+    CategoryTheory.TwoFibreProductOver.Hom.mk' m m'
       (by
         change eqToHom rfl ≫ 𝒳.val.p.map m' ≫ eqToHom rfl =
           eqToHom rfl ≫ 𝒳.val.p.map m ≫ eqToHom rfl
@@ -233,9 +235,9 @@ theorem relativeDescentEq_of_isLimitPreservingOnObjects_diagonal_diagonal (f : �
         change F.map m ≫ 𝟙 _ = 𝟙 _ ≫ F.map m'
         rw [Category.comp_id, Category.id_comp, hfm])
   have hφ : P.val.p.IsHomLift (𝟙 (inc.obj (D.obj i))) φ :=
-    TwoFibreProductOver.structureFunctor_isHomLift φ _ hm
-  have : IsIso φ := TwoFibreProductOver.isIso_of_isHomLift_id 𝒳.property 𝒳.property φ hφ
-  let yQ : TwoFibreProductOver 𝒳.val.p 𝒳.val.p P.val.p G G :=
+    CategoryTheory.TwoFibreProductOver.structureFunctor_isHomLift φ _ hm
+  have : IsIso φ := CategoryTheory.TwoFibreProductOver.isIso_of_isHomLift_id 𝒳.property 𝒳.property φ hφ
+  let yQ : CategoryTheory.TwoFibreProductOver 𝒳.val.p 𝒳.val.p P.val.p G G :=
     { base := inc.obj (D.obj i)
       x := b₁.val
       y := b₂.val
@@ -248,9 +250,9 @@ theorem relativeDescentEq_of_isLimitPreservingOnObjects_diagonal_diagonal (f : �
     have h := IsHomLift.comp (p := 𝒳.val.p) (inc.map (c.π.app i))
       (𝟙 (inc.obj (D.obj i))) δ m
     rwa [Category.comp_id] at h
-  let γ : (CatFiberedInGroupoids.homFunctor
+  let γ : (CategoryTheory.CatFiberedInGroupoids.homFunctor
       (BigFppfOver.twoFibreProductDiagonal.{u, v, w} B S hS 𝒳 P Δ)).obj x.val ⟶ y.val :=
-    TwoFibreProductOver.Hom.mk' δ (δ ≫ m)
+    CategoryTheory.TwoFibreProductOver.Hom.mk' δ (δ ≫ m)
       (by
         have h₁ := IsHomLift.fac' 𝒳.val.p (inc.map (c.π.app i)) δ
         have h₂ := IsHomLift.fac' 𝒳.val.p (inc.map (c.π.app i)) (δ ≫ m)
@@ -261,25 +263,25 @@ theorem relativeDescentEq_of_isLimitPreservingOnObjects_diagonal_diagonal (f : �
       (by
         change G.map δ ≫ φ = 𝟙 _ ≫ G.map (δ ≫ m)
         rw [Category.id_comp]
-        refine TwoFibreProductOver.Hom.ext' ?_ ?_
+        refine CategoryTheory.TwoFibreProductOver.Hom.ext' ?_ ?_
         · change δ ≫ m = δ ≫ m
           rfl
         · change δ ≫ m' = δ ≫ m
           exact hδm.symm)
   have hγ : Q.val.p.IsStronglyCartesian (inc.map (c.π.app i)) γ := by
     have : Q.val.p.IsHomLift (inc.map (c.π.app i)) γ :=
-      TwoFibreProductOver.structureFunctor_isHomLift γ _ hδ
+      CategoryTheory.TwoFibreProductOver.structureFunctor_isHomLift γ _ hδ
     exact Q.property.isStronglyCartesian_homLift _ _
   obtain ⟨k, s, b, xU, ε, β', γ', hε, hβ', hβ'iso, hγ', hcomm⟩ :=
     hΔΔ I D c hc i y x γ hγ
   have hγ'l : Q.val.p.IsHomLift (inc.map (D.map s)) γ' := hγ'.toIsHomLift
   have hd : 𝒳.val.p.IsHomLift (inc.map (D.map s)) γ'.a :=
-    TwoFibreProductOver.isHomLift_a γ' _ hγ'l
+    CategoryTheory.TwoFibreProductOver.isHomLift_a γ' _ hγ'l
   have hw := γ'.w
   change G.map γ'.a ≫ φ = 𝟙 _ ≫ G.map γ'.b at hw
   rw [Category.id_comp] at hw
-  have ha := congrArg TwoFibreProductOver.Hom.a hw
-  have hb := congrArg TwoFibreProductOver.Hom.b hw
+  have ha := congrArg CategoryTheory.TwoFibreProductOver.Hom.a hw
+  have hb := congrArg CategoryTheory.TwoFibreProductOver.Hom.b hw
   change γ'.a ≫ m = γ'.b at ha
   change γ'.a ≫ m' = γ'.b at hb
   exact ⟨k, s, b, γ'.a, hd, ha.trans hb.symm⟩
@@ -287,3 +289,4 @@ theorem relativeDescentEq_of_isLimitPreservingOnObjects_diagonal_diagonal (f : �
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -32,7 +32,7 @@ open AlgebraicGeometry CategoryTheory Limits TensorProduct
 namespace Stacks.Models.InseparableModel
 
 /-- The generic fibre `X_K`. -/
-abbrev genericFibre : Scheme := pullback X_to_R (Spec.map (CommRingCat.ofHom (algebraMap R K)))
+abbrev genericFibre : Scheme := Limits.pullback X_to_R (Spec.map (CommRingCat.ofHom (algebraMap R K)))
 
 /-- The structure morphism `X_K ⟶ Spec K`. -/
 abbrev genericFibreToK : genericFibre ⟶ Spec (.of K) := pullback.snd _ _
@@ -45,7 +45,7 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 private abbrev genericFibreToX : genericFibre ⟶ XR := pullback.fst _ _
 
 /-- The chart of `X_K` over the chart `D₊(z)` of `X`. -/
-private abbrev chartK (c : Fin 3) : Scheme := pullback genericFibreToX (chartι c)
+private abbrev chartK (c : Fin 3) : Scheme := Limits.pullback genericFibreToX (chartι c)
 
 /-- The open immersion of a chart of `X_K`. -/
 private abbrev chartKι (c : Fin 3) : chartK c ⟶ genericFibre := pullback.fst _ _
@@ -84,7 +84,7 @@ private theorem chartKIso_hom_comp (c : Fin 3) :
 
 private instance (c : Fin 3) : IsDomain (K ⊗[R] chartRing c) := isDomain_tensor_chartRing c
 
-private instance isIntegral_chartK (c : Fin 3) : IsIntegral (chartK c) :=
+private instance isIntegral_chartK (c : Fin 3) : AlgebraicGeometry.IsIntegral (chartK c) :=
   haveI : Nonempty (chartK c) := ⟨(chartKIso c).inv (⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum _)⟩
   isIntegral_of_isOpenImmersion (chartKIso c).hom
 
@@ -181,8 +181,8 @@ private theorem exists_mem_range_chartKι :
 private def chartCover : genericFibre.OpenCover :=
   Scheme.Cover.mkOfCovers (Fin 3) chartK chartKι exists_chartKι_eq
 
-private instance isReduced_genericFibre : IsReduced genericFibre :=
-  haveI : ∀ i : chartCover.I₀, IsReduced (chartCover.X i) := fun (c : Fin 3) =>
+private instance isReduced_genericFibre : AlgebraicGeometry.IsReduced genericFibre :=
+  haveI : ∀ i : chartCover.I₀, AlgebraicGeometry.IsReduced (chartCover.X i) := fun (c : Fin 3) =>
     isReduced_of_isIntegral (X := chartK c)
   IsReduced.of_openCover (𝒰 := chartCover)
 
@@ -204,7 +204,7 @@ private instance irreducibleSpace_genericFibre : IrreducibleSpace genericFibre :
   exact (hirr 0).closure
 
 /-- The generic fibre `X_K` is an integral scheme. -/
-instance isIntegral_genericFibre : IsIntegral genericFibre :=
+instance isIntegral_genericFibre : AlgebraicGeometry.IsIntegral genericFibre :=
   isIntegral_of_irreducibleSpace_of_isReduced _
 
 private theorem topologicalKrullDim_range_chartKι (c : Fin 3) :
@@ -233,7 +233,7 @@ instance isProper_genericFibreToK : IsProper genericFibreToK := by
   infer_instance
 
 /-- The generic fibre `X_K` is a curve over `K`. -/
-instance isCurve_genericFibre : IsCurve K genericFibreToK :=
+instance isCurve_genericFibre : AlgebraicGeometry.IsCurve K genericFibreToK :=
   { toIsVariety := { }
     topologicalKrullDim_eq_one := topologicalKrullDim_genericFibre }
 
@@ -249,7 +249,7 @@ instance smooth_genericFibre : Smooth genericFibreToK := by
 
 /-- The structure morphism `X_K ⟶ Spec K` is H-projective. -/
 theorem isHProjective_genericFibre : Stacks.HProjective.IsHProjective genericFibreToK :=
-  (isProjectiveMorphism_iff_isHQuasiProjective_and_isProper (f := genericFibreToK)).mpr
+  (AlgebraicGeometry.isProjectiveMorphism_iff_isHQuasiProjective_and_isProper (f := genericFibreToK)).mpr
     ⟨Stacks.HQuasiProjectiveDimensionOne.isHQuasiProjective_of_isIntegral genericFibreToK
       topologicalKrullDim_genericFibre, inferInstance⟩
 
@@ -263,7 +263,7 @@ instance isIso_globalSections_genericFibre :
     IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ genericFibreToK.appTop) :=
   isIso_globalSections_of_isField_of_isRationalPoint genericFibreToK
     (isField_globalSections_of_connectedSpace K genericFibreToK) _
-    (isRationalPoint_base_of_comp_eq_id genericFibreToK
+    (AlgebraicGeometry.isRationalPoint_base_of_comp_eq_id genericFibreToK
       (p := genericFibreSection) (pullback.lift_snd _ _ _)
       (⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum K))
 

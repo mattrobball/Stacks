@@ -44,10 +44,10 @@ variable {k : Type u} [Field k] {k' : Type u} [Field k'] [Algebra k k']
 cohomological Chern character `ch` of `𝔇'`. -/
 theorem isCohomologicalChernCharacter_baseChangeData
     {ch : ∀ X : (SmoothProjectiveScheme k').FullSubcategory,
-      VectorBundleKZero ((toScheme k').obj X) → ∀ n : ℕ, tateTwist F' 𝔇'.tate (𝔇'.H X) n}
+      AlgebraicGeometry.VectorBundleKZero ((toScheme k').obj X) → ∀ n : ℕ, tateTwist F' 𝔇'.tate (𝔇'.H X) n}
     (h : 𝔇'.IsCohomologicalChernCharacter ch) :
     (𝔇'.baseChangeData k).IsCohomologicalChernCharacter fun X α =>
-      ch ((baseChange k k').obj X) (VectorBundleKZero.pullbackRingHom (baseChangeProj X) α) := by
+      ch ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X) (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (baseChangeProj X) α) := by
   refine ⟨fun X α n => h.1 _ _ n, fun X α β => ?_, fun X α β => ?_, fun X => ?_,
     fun {X Y} f α n => ?_, fun X L hL => ?_⟩
   · dsimp only
@@ -60,11 +60,11 @@ theorem isCohomologicalChernCharacter_baseChangeData
     rw [map_one]
     exact h.2.2.2.1 _
   · dsimp only
-    rw [← VectorBundleKZero.pullbackRingHom_comp_apply, ← baseChangeProj_naturality,
-      VectorBundleKZero.pullbackRingHom_comp_apply]
+    rw [← AlgebraicGeometry.VectorBundleKZero.pullbackRingHom_comp_apply, ← baseChangeProj_naturality,
+      AlgebraicGeometry.VectorBundleKZero.pullbackRingHom_comp_apply]
     exact h.2.2.2.2.1 _ _ n
   · dsimp only
-    rw [VectorBundleKZero.pullbackRingHom_classOf _ L
+    rw [AlgebraicGeometry.VectorBundleKZero.pullbackRingHom_classOf _ L
       (@Stacks.Divisors.isFiniteLocallyFree_of_isInvertible _ L hL),
       h.2.2.2.2.2 _ _ (isInvertible_pullback_obj _ L hL), baseChangeData_c₁_picardClassOf,
       baseChangeData_expTw]
@@ -83,7 +83,7 @@ variable (Φ : FieldExtensionComparison 𝔇 𝔇')
 cohomological Chern character `ch` of `𝔇`. -/
 theorem isCohomologicalChernCharacter_twist
     {ch : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
-      VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
+      AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
     (h : 𝔇.IsCohomologicalChernCharacter ch) :
     (𝔇'.baseChangeData k).IsCohomologicalChernCharacter fun X α =>
       Φ.twistFamily X (ch X α) := by
@@ -120,10 +120,10 @@ variable [CharZero F] [CharZero F']
 theorem chernCharacterOf_baseChange (hA1 : 𝔇.CoproductAxiom) (hA2 : 𝔇.PullbackAxiom)
     (hA3 : 𝔇.ProjectiveBundleAxiom) (hA4 : 𝔇.DivisorAxiom) (h'A1 : 𝔇'.CoproductAxiom)
     (h'A2 : 𝔇'.PullbackAxiom) (h'A3 : 𝔇'.ProjectiveBundleAxiom) (h'A4 : 𝔇'.DivisorAxiom)
-    (X : (SmoothProjectiveScheme k).FullSubcategory) (α : VectorBundleKZero ((toScheme k).obj X))
+    (X : (SmoothProjectiveScheme k).FullSubcategory) (α : AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X))
     (n : ℕ) :
-    𝔇'.chernCharacterOf h'A1 h'A2 h'A3 h'A4 ((baseChange k k').obj X)
-        (VectorBundleKZero.pullbackRingHom (baseChangeProj X) α) n =
+    𝔇'.chernCharacterOf h'A1 h'A2 h'A3 h'A4 ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X)
+        (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (baseChangeProj X) α) n =
       Φ.twist X n (𝔇.chernCharacterOf hA1 hA2 hA3 hA4 X α n) := by
   have bA1 : (𝔇'.baseChangeData k).CoproductAxiom :=
     FirstChernClassData.coproductAxiom_baseChangeData 𝔇' h'A1
@@ -145,10 +145,10 @@ theorem chernCharacterOf_baseChange (hA1 : 𝔇.CoproductAxiom) (hA2 : 𝔇.Pull
 theorem
   _root_.Stacks.WeilCohomology.FirstChernClassData.IsCohomologicalChernCharacter.cycleClassMap_tmul
     {ch : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
-      VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
+      AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
     (h : 𝔇.IsCohomologicalChernCharacter ch) (X : (SmoothProjectiveScheme k).FullSubcategory)
-    (q : ℚ) (a : VectorBundleKZero ((toScheme k).obj X)) (n : ℕ) :
-    h.cycleClassMap X (rationalChernCharacterAlgEquiv (isRegular_of_smooth_over_field X.obj.hom)
+    (q : ℚ) (a : AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X)) (n : ℕ) :
+    h.cycleClassMap X (rationalChernCharacterAlgEquiv (AlgebraicGeometry.isRegular_of_smooth_over_field X.obj.hom)
       (exists_bounds_relativeDimension_fieldChowSituation k X.obj.hom) (q ⊗ₜ[ℤ] a)) n =
       algebraMap ℚ F q • ch X a n := by
   apply (𝔇.κ X n).injective
@@ -163,34 +163,34 @@ theorem cycleClassMap_baseChange (hA1 : 𝔇.CoproductAxiom) (hA2 : 𝔇.Pullbac
     (hA3 : 𝔇.ProjectiveBundleAxiom) (hA4 : 𝔇.DivisorAxiom) (h'A1 : 𝔇'.CoproductAxiom)
     (h'A2 : 𝔇'.PullbackAxiom) (h'A3 : 𝔇'.ProjectiveBundleAxiom) (h'A4 : 𝔇'.DivisorAxiom)
     (X : (SmoothProjectiveScheme k).FullSubcategory)
-    (β : ℚ ⊗[ℤ] VectorBundleKZero ((toScheme k).obj X)) (n : ℕ) :
+    (β : ℚ ⊗[ℤ] AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X)) (n : ℕ) :
     (𝔇'.isCohomologicalChernCharacter_chernCharacterOf h'A1 h'A2 h'A3 h'A4).cycleClassMap
-        ((baseChange k k').obj X)
+        ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X)
         (rationalChernCharacterAlgEquiv
-          (isRegular_of_smooth_over_field ((baseChange k k').obj X).obj.hom)
+          (AlgebraicGeometry.isRegular_of_smooth_over_field ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X).obj.hom)
           (exists_bounds_relativeDimension_fieldChowSituation k'
-            ((baseChange k k').obj X).obj.hom)
-          ((VectorBundleKZero.pullback (baseChangeProj X)).toIntLinearMap.baseChange ℚ β)) n =
+            ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X).obj.hom)
+          ((AlgebraicGeometry.VectorBundleKZero.pullback (baseChangeProj X)).toIntLinearMap.baseChange ℚ β)) n =
       Φ.twist X n ((𝔇.isCohomologicalChernCharacter_chernCharacterOf hA1 hA2 hA3 hA4).cycleClassMap
-        X (rationalChernCharacterAlgEquiv (isRegular_of_smooth_over_field X.obj.hom)
+        X (rationalChernCharacterAlgEquiv (AlgebraicGeometry.isRegular_of_smooth_over_field X.obj.hom)
           (exists_bounds_relativeDimension_fieldChowSituation k X.obj.hom) β) n) := by
-  have htmul : ∀ (q : ℚ) (a : VectorBundleKZero ((toScheme k).obj X)),
+  have htmul : ∀ (q : ℚ) (a : AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X)),
       (𝔇'.isCohomologicalChernCharacter_chernCharacterOf h'A1 h'A2 h'A3 h'A4).cycleClassMap
-        ((baseChange k k').obj X)
+        ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X)
         (rationalChernCharacterAlgEquiv
-          (isRegular_of_smooth_over_field ((baseChange k k').obj X).obj.hom)
+          (AlgebraicGeometry.isRegular_of_smooth_over_field ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X).obj.hom)
           (exists_bounds_relativeDimension_fieldChowSituation k'
-            ((baseChange k k').obj X).obj.hom)
-          ((VectorBundleKZero.pullback (baseChangeProj X)).toIntLinearMap.baseChange ℚ
+            ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X).obj.hom)
+          ((AlgebraicGeometry.VectorBundleKZero.pullback (baseChangeProj X)).toIntLinearMap.baseChange ℚ
             (q ⊗ₜ[ℤ] a))) n =
       Φ.twist X n ((𝔇.isCohomologicalChernCharacter_chernCharacterOf hA1 hA2 hA3 hA4).cycleClassMap
-        X (rationalChernCharacterAlgEquiv (isRegular_of_smooth_over_field X.obj.hom)
+        X (rationalChernCharacterAlgEquiv (AlgebraicGeometry.isRegular_of_smooth_over_field X.obj.hom)
           (exists_bounds_relativeDimension_fieldChowSituation k X.obj.hom) (q ⊗ₜ[ℤ] a)) n) := by
     intro q a
     rw [LinearMap.baseChange_tmul, AddMonoidHom.coe_toIntLinearMap,
       FirstChernClassData.IsCohomologicalChernCharacter.cycleClassMap_tmul,
       FirstChernClassData.IsCohomologicalChernCharacter.cycleClassMap_tmul,
-      VectorBundleKZero.pullback_eq_pullbackRingHom,
+      AlgebraicGeometry.VectorBundleKZero.pullback_eq_pullbackRingHom,
       Φ.chernCharacterOf_baseChange hA1 hA2 hA3 hA4 h'A1 h'A2 h'A3 h'A4, twist_smul,
       (algebraMap F F').map_rat_algebraMap]
   induction β using TensorProduct.inductionOn with

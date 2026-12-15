@@ -112,7 +112,7 @@ private lemma mem_supp_pushforward_iff {V Y : Scheme.{u}} (j : V ⟶ Y) [IsOpenI
 
 /-- The support of the sheaf associated with a module over a commutative ring is the support of
 the module: the stalk at a prime is the localisation there. -/
-private alias supp_tilde := _root_.AlgebraicGeometry.supp_tilde
+private alias supp_tilde := AlgebraicGeometry.supp_tilde
 
 /-- The support of a quasi-coherent module on an affine scheme is the support of its module of
 global sections. -/
@@ -126,9 +126,9 @@ private lemma supp_eq_module_support {R : CommRingCat.{u}} (Q : (Spec R).Modules
 finite `R`-module. -/
 private lemma finite_complementGlobalSections (R : Type u) [CommRing R] [IsNoetherianRing R]
     (I : Ideal R) (F : (Stacks.LocalCohomology.complementZeroLocus R I : Scheme).Modules)
-    [F.IsCoherent]
-    (hQ : ((Scheme.Modules.pushforward
-      (Stacks.LocalCohomology.complementZeroLocus R I).ι).obj F).IsCoherent) :
+    [(Root.SheafOfModules.IsCoherent F)]
+    (hQ : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward
+      (Stacks.LocalCohomology.complementZeroLocus R I).ι).obj F))) :
     Module.Finite R (Stacks.LocalCohomology.complementGlobalSections R I F) :=
   (Stacks.LocalCohomology.isCoherent_pushforward_iff_module_finite_sections (CommRingCat.of R)
     (Stacks.LocalCohomology.complementZeroLocus R I) F).mp hQ
@@ -172,9 +172,9 @@ and that support is the support of the direct image, which contains `U` because 
 support. So the support of the direct image is exactly `U`, and it is closed because the direct
 image is of finite type. -/
 private theorem isFinite_complementZeroLocus_ι (R : Type u) [CommRing R] [IsNoetherianRing R]
-    (I : Ideal R) (F : (complementZeroLocus R I : Scheme).Modules) [F.IsCoherent]
+    (I : Ideal R) (F : (complementZeroLocus R I : Scheme).Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hsupp : SheafOfModules.supp F = Set.univ)
-    (hQ : ((Scheme.Modules.pushforward (complementZeroLocus R I).ι).obj F).IsCoherent)
+    (hQ : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (complementZeroLocus R I).ι).obj F)))
     (hvanish : ∀ n : ℕ, 1 ≤ n → IsZero
       (((SheafOfModules.evaluation (complementZeroLocus R I : Scheme).ringCatSheaf
         (op ⊤)).rightDerived n).obj F)) :
@@ -243,9 +243,9 @@ direct image and vanishing positive cohomology. Then `U ⟶ Spec R` is finite.
 Every open of `Spec R` is the complement of the zero locus of an ideal, so this is
 `isFinite_complementZeroLocus_ι`. -/
 private theorem isFinite_opens_ι (R : Type u) [CommRing R] [IsNoetherianRing R]
-    (U : (Spec (CommRingCat.of R)).Opens) (F : (U : Scheme).Modules) [F.IsCoherent]
+    (U : (Spec (CommRingCat.of R)).Opens) (F : (U : Scheme).Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hsupp : SheafOfModules.supp F = Set.univ)
-    (hQ : ((Scheme.Modules.pushforward U.ι).obj F).IsCoherent)
+    (hQ : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward U.ι).obj F)))
     (hvanish : ∀ n : ℕ, 1 ≤ n → IsZero
       (((SheafOfModules.evaluation (U : Scheme).ringCatSheaf (op ⊤)).rightDerived n).obj F)) :
     IsFinite U.ι := by
@@ -258,9 +258,9 @@ carried along that identification; coherence, full support and the vanishing of 
 cohomology all transport, the last by
 `AlgebraicGeometry.Scheme.Modules.rightDerivedEvaluationTopPushforwardIso`. -/
 private theorem isFinite_isOpenImmersion_of_isAffine {V Y : Scheme.{u}}
-    [IsNoetherian Y] [IsAffine Y] (j : V ⟶ Y) [IsOpenImmersion j]
-    (K : V.Modules) [K.IsCoherent] (hsupp : SheafOfModules.supp K = Set.univ)
-    (hjK : ((Scheme.Modules.pushforward j).obj K).IsCoherent)
+    [AlgebraicGeometry.IsNoetherian Y] [IsAffine Y] (j : V ⟶ Y) [IsOpenImmersion j]
+    (K : V.Modules) [(Root.SheafOfModules.IsCoherent K)] (hsupp : SheafOfModules.supp K = Set.univ)
+    (hjK : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj K)))
     (hvanish : ∀ n : ℕ, 1 ≤ n → IsZero
       (((SheafOfModules.evaluation V.ringCatSheaf (op ⊤)).rightDerived n).obj K)) :
     IsFinite j := by
@@ -268,7 +268,7 @@ private theorem isFinite_isOpenImmersion_of_isAffine {V Y : Scheme.{u}}
     IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top Y⟩
   set g : V ⟶ Spec Γ(Y, ⊤) := j ≫ Y.isoSpec.hom with hgdef
   have hei : g.isoOpensRange.hom ≫ g.opensRange.ι = g := Scheme.Hom.isoOpensRange_hom_ι g
-  have hGc : ((Scheme.Modules.pushforward g.isoOpensRange.hom).obj K).IsCoherent :=
+  have hGc : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward g.isoOpensRange.hom).obj K)) :=
     Stacks.AlgebraicGeometry.FiniteDirectImageCoherent.isCoherent_pushforward_of_isFinite
       g.isoOpensRange.hom K
   have hGs : SheafOfModules.supp
@@ -277,10 +277,10 @@ private theorem isFinite_isOpenImmersion_of_isAffine {V Y : Scheme.{u}}
     obtain ⟨x, rfl⟩ := g.isoOpensRange.hom.surjective y
     rw [mem_supp_pushforward_iff g.isoOpensRange.hom K x, hsupp]
     exact Set.mem_univ _
-  have hGQ : ((Scheme.Modules.pushforward g.opensRange.ι).obj
-      ((Scheme.Modules.pushforward g.isoOpensRange.hom).obj K)).IsCoherent := by
+  have hGQ : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward g.opensRange.ι).obj
+      ((Scheme.Modules.pushforward g.isoOpensRange.hom).obj K))) := by
     refine ObjectProperty.prop_of_iso
-      (P := fun M : SheafOfModules.{u} (Spec Γ(Y, ⊤)).ringCatSheaf => M.IsCoherent)
+      (P := fun M : SheafOfModules.{u} (Spec Γ(Y, ⊤)).ringCatSheaf => (Root.SheafOfModules.IsCoherent M))
       ((Scheme.Modules.pushforwardComp j Y.isoSpec.hom).app K ≪≫
         ((Scheme.Modules.pushforwardCongr hei).app K).symm ≪≫
         ((Scheme.Modules.pushforwardComp g.isoOpensRange.hom g.opensRange.ι).app K).symm)
@@ -309,42 +309,42 @@ the target; that scheme is affine and Noetherian. The direct image `j_*𝒦` is 
 cohomology of `𝒦` vanishes because the target is affine [Stacks, Tag 01XK]. So `j` is finite by
 `isFinite_isOpenImmersion_of_isAffine`, and `f = j ≫ π` is finite. -/
 private theorem isFinite_of_isAffine_target {V X : Scheme.{u}} (f : V ⟶ X)
-    [IsNoetherian V] [IsNoetherian X] [IsAffine X]
+    [AlgebraicGeometry.IsNoetherian V] [AlgebraicGeometry.IsNoetherian X] [IsAffine X]
     [LocallyOfFiniteType f] [LocallyQuasiFinite f] [QuasiCompact f] [IsSeparated f]
-    (K : V.Modules) [K.IsCoherent] (hsupp : SheafOfModules.supp K = Set.univ)
-    (hpush : ((Scheme.Modules.pushforward f).obj K).IsCoherent)
+    (K : V.Modules) [(Root.SheafOfModules.IsCoherent K)] (hsupp : SheafOfModules.supp K = Set.univ)
+    (hpush : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj K)))
     (hvanish : ∀ q : ℤ, 0 < q →
-      IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus q).obj K)) :
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) q)).obj K)) :
     IsFinite f := by
   obtain ⟨Y, j, π, hj, hjqc, hπ, hfactor⟩ := exists_isOpenImmersion_isFinite_factorization f
   have : IsAffine Y := isAffine_of_isAffineHom π
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian π
-  have : IsNoetherian Y := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian Y := ⟨⟩
   have : K.IsQuasicoherent := isQuasicoherent_of_isCoherent K
   have : ((Scheme.Modules.pushforward j).obj K).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.FlatBaseChange.isQuasicoherent_pushforward_of_qcqs j K
-  have hcomp : ((Scheme.Modules.pushforward π).obj
-      ((Scheme.Modules.pushforward j).obj K)).IsCoherent :=
+  have hcomp : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward π).obj
+      ((Scheme.Modules.pushforward j).obj K))) :=
     ObjectProperty.prop_of_iso
-      (P := fun M : SheafOfModules.{u} X.ringCatSheaf => M.IsCoherent)
+      (P := fun M : SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent M))
       ((Scheme.Modules.pushforwardCongr hfactor).app K ≪≫
         ((Scheme.Modules.pushforwardComp j π).app K).symm) hpush
   have : ((Scheme.Modules.pushforward j).obj K).IsFiniteType :=
     (AlgebraicGeometry.isFiniteType_iff_pushforward_isFiniteType π
       ((Scheme.Modules.pushforward j).obj K)).mpr hcomp.isFiniteType
-  have hjK : ((Scheme.Modules.pushforward j).obj K).IsCoherent :=
+  have hjK : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj K)) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isQuasicoherent_of_isFiniteType _
   have hcoh : ∀ n : ℕ, 1 ≤ n → IsZero
       (((SheafOfModules.evaluation V.ringCatSheaf (op ⊤)).rightDerived n).obj K) := by
     intro n hn
-    have hz : IsZero ((moduleGlobalSections X).obj
-        (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj K)) :=
-      (moduleGlobalSections X).map_isZero (hvanish (n : ℤ) (by exact_mod_cast hn))
+    have hz : IsZero ((Cohomology.AffineBase.moduleGlobalSections X).obj
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj K)) :=
+      (Cohomology.AffineBase.moduleGlobalSections X).map_isZero (hvanish (n : ℤ) (by exact_mod_cast hn))
     have hz1 := IsZero.of_iso hz
       ((cohomologyIsoGlobalSectionsRightDerivedPushforward f (n : ℤ)).app ⟨K, inferInstance⟩)
     have h0 := ModuleCat.isZero_iff_subsingleton.mp hz1
     exact IsZero.of_iso (ModuleCat.isZero_iff_subsingleton.mpr h0)
-      ((Stacks.DerivedIndexing.rightDerivedIso (moduleGlobalSections V) n).app K)
+      ((Stacks.DerivedIndexing.rightDerivedIso (Cohomology.AffineBase.moduleGlobalSections V) n).app K)
   rw [hfactor]
   have : IsFinite j := isFinite_isOpenImmersion_of_isAffine j K hsupp hjK hcoh
   infer_instance
@@ -367,25 +367,25 @@ higher direct images by the comparison `R^q(f|_U)_*(𝒦|_{f^{-1}U}) ≅ (R^q f_
 `isFinite_of_isAffine_target`. -/
 @[stacks 0FZM]
 public theorem isFinite_of_isCoherent_pushforward_of_isZero_higherDirectImages
-    {V X : Scheme.{u}} (f : V ⟶ X) [IsNoetherian V] [IsNoetherian X]
+    {V X : Scheme.{u}} (f : V ⟶ X) [AlgebraicGeometry.IsNoetherian V] [AlgebraicGeometry.IsNoetherian X]
     [LocallyOfFiniteType f] [LocallyQuasiFinite f] [QuasiCompact f] [IsSeparated f]
-    (K : V.Modules) [K.IsCoherent] (hsupp : SheafOfModules.supp K = Set.univ)
-    (hpush : ((Scheme.Modules.pushforward f).obj K).IsCoherent)
+    (K : V.Modules) [(Root.SheafOfModules.IsCoherent K)] (hsupp : SheafOfModules.supp K = Set.univ)
+    (hpush : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj K)))
     (hvanish : ∀ q : ℤ, 0 < q →
-      IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus q).obj K)) :
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) q)).obj K)) :
     IsFinite f := by
-  have : K.IsFiniteType := ‹K.IsCoherent›.isFiniteType
+  have : K.IsFiniteType := ‹(Root.SheafOfModules.IsCoherent K)›.isFiniteType
   have : IsZariskiLocalAtTarget (@IsFinite : MorphismProperty Scheme.{u}) :=
     Stacks.Morphisms.isFinite_isZariskiLocalAtTarget
   refine IsZariskiLocalAtTarget.of_iSup_eq_top (P := @IsFinite)
     (fun U : X.affineOpens => (U : X.Opens)) (iSup_affineOpens_eq_top X) fun U => ?_
   have : IsAffine (U.val : Scheme) := U.property
-  have : IsNoetherian (U.val : Scheme) := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian (U.val : Scheme) := ⟨⟩
   have : TopologicalSpace.NoetherianSpace (f ⁻¹ᵁ U.val : Scheme) :=
     (f ⁻¹ᵁ U.val).ι.isOpenEmbedding.isInducing.noetherianSpace
   have : CompactSpace (f ⁻¹ᵁ U.val : Scheme) := TopologicalSpace.NoetherianSpace.compactSpace _
-  have : IsNoetherian (f ⁻¹ᵁ U.val : Scheme) := ⟨⟩
-  have hK'c : ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ U.val).ι).obj K).IsCoherent :=
+  have : AlgebraicGeometry.IsNoetherian (f ⁻¹ᵁ U.val : Scheme) := ⟨⟩
+  have hK'c : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ U.val).ι).obj K)) :=
     AlgebraicGeometry.Modules.isCoherent_restrict K (f ⁻¹ᵁ U.val)
   have hK's : SheafOfModules.supp
       ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ U.val).ι).obj K) = Set.univ := by
@@ -394,17 +394,17 @@ public theorem isFinite_of_isCoherent_pushforward_of_isZero_higherDirectImages
     refine (Stacks.Modules.supp_pullback (f ⁻¹ᵁ U.val).ι K).trans ?_
     rw [hsupp]
     exact Set.preimage_univ
-  have hK'p : ((Scheme.Modules.pushforward (f ∣_ U.val)).obj
-      ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ U.val).ι).obj K)).IsCoherent := by
+  have hK'p : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (f ∣_ U.val)).obj
+      ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ U.val).ι).obj K))) := by
     refine ObjectProperty.prop_of_iso
-      (P := fun M : SheafOfModules.{u} (U.val : Scheme).ringCatSheaf => M.IsCoherent)
+      (P := fun M : SheafOfModules.{u} (U.val : Scheme).ringCatSheaf => (Root.SheafOfModules.IsCoherent M))
       (((Scheme.Modules.restrictFunctor U.val.ι).mapIso (higherDirectImageZeroIso f K)).symm ≪≫
         (rightDerivedPlusRestrictObjIso f U.val 0 K).symm ≪≫
         higherDirectImageZeroIso (f ∣_ U.val) _)
       (AlgebraicGeometry.Modules.isCoherent_restrict
         ((Scheme.Modules.pushforward f).obj K) U.val)
-  have hK'v : ∀ q : ℤ, 0 < q → IsZero (((Scheme.Modules.pushforward (f ∣_ U.val)).rightDerivedPlus
-      q).obj ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ U.val).ι).obj K)) := by
+  have hK'v : ∀ q : ℤ, 0 < q → IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ U.val))
+      q)).obj ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ U.val).ι).obj K)) := by
     intro q hq
     obtain ⟨n, rfl⟩ : ∃ n : ℕ, q = (n : ℤ) := ⟨q.toNat, (Int.toNat_of_nonneg hq.le).symm⟩
     exact IsZero.of_iso

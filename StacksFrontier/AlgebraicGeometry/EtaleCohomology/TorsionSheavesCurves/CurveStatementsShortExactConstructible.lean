@@ -30,8 +30,8 @@ coefficients in `AddCommGrpCat.{u + 1}` for `X : Scheme.{u}`.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -44,7 +44,7 @@ namespace Stacks.EtaleCohomology
 
 section Constructible
 
-variable (B : BigEtaleSite.{u}) {X : Scheme.{u}} (hX : B.Contains X) [IsNoetherian X]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X : Scheme.{u}} (hX : B.Contains X) [AlgebraicGeometry.IsNoetherian X]
   [∀ (T T' : B.Scheme) (f : T' ⟶ T),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       AddCommGrpCat.{u + 1}
@@ -61,11 +61,11 @@ theorem isConstructibleEtaleAbelianSheaf_of_mono
     {F G : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}} (i : G ⟶ F) [Mono i]
     (hF : IsConstructibleEtaleAbelianSheaf.{u, 0} B X hX F) :
     IsConstructibleEtaleAbelianSheaf.{u, 0} B X hX G := by
-  exact isConstructibleAbelianSheaf_of_mono B (B.obj X hX)
-    (smallEtaleUnderlyingSetCommutes B (B.obj X hX))
-    (representableIsConstructibleSetSheaf B (B.obj X hX))
-    (hasFiniteRepresentableCover B (B.obj X hX))
-    ((SmallEtale.sheafEquiv B X hX AddCommGrpCat.{u + 1}).inverse.map i) hF
+  exact AlgebraicGeometry.isConstructibleAbelianSheaf_of_mono B (B.obj X hX)
+    (AlgebraicGeometry.smallEtaleUnderlyingSetCommutes B (B.obj X hX))
+    (AlgebraicGeometry.representableIsConstructibleSetSheaf B (B.obj X hX))
+    (AlgebraicGeometry.hasFiniteRepresentableCover B (B.obj X hX))
+    ((AlgebraicGeometry.SmallEtale.sheafEquiv B X hX AddCommGrpCat.{u + 1}).inverse.map i) hF
 
 /-- **Proposition 09BH (2), quotient sheaves, on Mathlib's small étale site.** A quotient of a
 constructible abelian sheaf on the small étale site of a Noetherian scheme is constructible. -/
@@ -73,11 +73,11 @@ theorem isConstructibleEtaleAbelianSheaf_of_epi
     {F Q : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}} (p : F ⟶ Q) [Epi p]
     (hF : IsConstructibleEtaleAbelianSheaf.{u, 0} B X hX F) :
     IsConstructibleEtaleAbelianSheaf.{u, 0} B X hX Q := by
-  exact isConstructibleAbelianSheaf_of_epi B (B.obj X hX)
-    (smallEtaleUnderlyingSetCommutes B (B.obj X hX))
-    (representableIsConstructibleSetSheaf B (B.obj X hX))
-    (hasFiniteRepresentableCover B (B.obj X hX))
-    ((SmallEtale.sheafEquiv B X hX AddCommGrpCat.{u + 1}).inverse.map p) hF
+  exact AlgebraicGeometry.isConstructibleAbelianSheaf_of_epi B (B.obj X hX)
+    (AlgebraicGeometry.smallEtaleUnderlyingSetCommutes B (B.obj X hX))
+    (AlgebraicGeometry.representableIsConstructibleSetSheaf B (B.obj X hX))
+    (AlgebraicGeometry.hasFiniteRepresentableCover B (B.obj X hX))
+    ((AlgebraicGeometry.SmallEtale.sheafEquiv B X hX AddCommGrpCat.{u + 1}).inverse.map p) hF
 
 /-- The sub- and the quotient sheaf of a short exact sequence whose middle term is constructible
 are constructible, on the small étale site of a Noetherian scheme. -/
@@ -94,7 +94,7 @@ theorem isConstructibleEtaleAbelianSheaf_of_shortExact
 
 end Constructible
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} [IsNoetherian X] {π : X ⟶ Spec (.of k)}
+variable {k : Type u} [Field k] {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {π : X ⟶ Spec (.of k)}
   [HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})]
   {S : ShortComplex (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})}
 

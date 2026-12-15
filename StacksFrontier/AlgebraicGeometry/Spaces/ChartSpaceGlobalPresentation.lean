@@ -69,18 +69,20 @@ in this directory.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- **Quasi-coherence of the pullback of an `𝒪_X`-module to a chart space.**  The pullback of
@@ -91,9 +93,9 @@ The pullback *is* that restriction read through the comparison equivalence of St
 this is `AlgebraicGeometry.Space.isQuasicoherentOnSite_chartSmallEtaleRestriction_iff`. -/
 theorem isQuasicoherentOnSite_etaleModulePullback_chartToSpace_iff
     (M : SheafOfModules.{u} (structureRingSheaf B S hS X)) (W : SmallEtale B S hS X.obj) :
-    ((etaleModulePullback B S hS (chartToSpace B S hS X W)
-        (isEtale_chartToSpace B S hS X W)).obj M).IsQuasicoherentOnSite ↔
-      (M.over W).IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((etaleModulePullback B S hS (chartToSpace B S hS X W)
+        (isEtale_chartToSpace B S hS X W)).obj M)) ↔
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite (M.over W)) :=
   isQuasicoherentOnSite_chartSmallEtaleRestriction_iff B S hS X M W
 
 /-- **A global presentation on the slice at a chart is a global presentation on the chart
@@ -106,9 +108,9 @@ Stacks 04M0, along which a global presentation is carried by
 `Stacks.SheafOfModules.hasGlobalPresentation_map`. -/
 theorem hasGlobalPresentation_etaleModulePullback_chartToSpace
     (M : SheafOfModules.{u} (structureRingSheaf B S hS X)) (W : SmallEtale B S hS X.obj)
-    (h : (M.over W).HasGlobalPresentation) :
-    ((etaleModulePullback B S hS (chartToSpace B S hS X W)
-      (isEtale_chartToSpace B S hS X W)).obj M).HasGlobalPresentation := by
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation (M.over W))) :
+    (Stacks.SheafOfModules.HasGlobalPresentation ((etaleModulePullback B S hS (chartToSpace B S hS X W)
+      (isEtale_chartToSpace B S hS X W)).obj M)) := by
   let E : SmallEtale B S hS (chartSpace B S hS X W).obj ≌ Over W :=
     SmallEtale.chartLocalizationEquivalence B S hS X.obj W
   have hc1 : E.functor.IsContinuous
@@ -140,7 +142,7 @@ theorem hasGlobalPresentation_etaleModulePullback_chartToSpace
   let F := SheafOfModules.pushforward.{u + 1} φ
   have hFadj : F.IsLeftAdjoint := eHi.isLeftAdjoint_functor
   have hFzero : F.PreservesZeroMorphisms := ⟨fun _ _ => rfl⟩
-  have step : (F₀.obj (M.over W)).HasGlobalPresentation :=
+  have step : (Stacks.SheafOfModules.HasGlobalPresentation (F₀.obj (M.over W))) :=
     Stacks.SheafOfModules.hasGlobalPresentation_map (F₀ := F₀) (F := F) _
       (Stacks.SheafOfModules.pushforwardUliftIso.{u + 1, u, u, u, u + 1} φ
         (SheafOfModules.unit (RX.over W)))
@@ -160,9 +162,9 @@ This is `AlgebraicGeometry.Space.hasAffineChartPresentations` with the module se
 universe `u` of the structure rings rather than in `max (u + 1) m`; both of its inputs are
 stated at an arbitrary module universe. -/
 theorem hasGlobalPresentation_over_of_isAffine (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) (W : (smallEtaleRingedSite B S hS X.obj X.property).C)
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj W))) :
-    (M.over W).HasGlobalPresentation := by
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (W : (smallEtaleRingedSite B S hS X.obj X.property).C)
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj W))) :
+    (Stacks.SheafOfModules.HasGlobalPresentation (M.over W)) := by
   obtain ⟨_, _, g, hcov, hbc⟩ :=
     SmallEtale.exists_hasSectionBaseChangeOn_of_isQuasicoherentOnSite B S hS X.obj X.property M hM
       W hW
@@ -179,9 +181,9 @@ global presentation on the chart space, and the small étale site of the chart s
 essentially small in the module universe, which is what turns a
 `SheafOfModules.HasGlobalPresentation` back into a `SheafOfModules.Presentation`. -/
 theorem nonempty_presentation_modulePullback_chartToSpace_of_isAffine
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS X.obj X.property) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M))
     (W : SmallEtale B S hS X.obj)
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj W))) :
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj W))) :
     Nonempty ((modulePullback B S hS (chartToSpace B S hS X W)).obj M).Presentation := by
   have hws : HasWeakSheafify
       (smallEtaleRingedSite B S hS (chartSpace B S hS X W).obj
@@ -219,9 +221,9 @@ theorem isQuasicoherentOnSite_of_coversTop_etaleModulePullback {I : Type (u + 1)
     (W : I → SmallEtale B S hS X.obj)
     (hcov : (SmallEtale.topology B S hS X.obj).CoversTop W)
     (M : SheafOfModules.{u} (structureRingSheaf B S hS X))
-    (h : ∀ i, ((etaleModulePullback B S hS (chartToSpace B S hS X (W i))
-      (isEtale_chartToSpace B S hS X (W i))).obj M).IsQuasicoherentOnSite) :
-    M.IsQuasicoherentOnSite :=
+    (h : ∀ i, (Stacks.SheafOfModules.IsQuasicoherentOnSite ((etaleModulePullback B S hS (chartToSpace B S hS X (W i))
+      (isEtale_chartToSpace B S hS X (W i))).obj M))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) :=
   (Stacks.SheafOfModules.isQuasicoherentOnSite_iff_exists_cover_isQuasicoherentOnSite M).2
     ⟨I, W, hcov, fun i =>
       (isQuasicoherentOnSite_etaleModulePullback_chartToSpace_iff B S hS X M (W i)).1 (h i)⟩
@@ -229,3 +231,4 @@ theorem isQuasicoherentOnSite_of_coversTop_etaleModulePullback {I : Type (u + 1)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

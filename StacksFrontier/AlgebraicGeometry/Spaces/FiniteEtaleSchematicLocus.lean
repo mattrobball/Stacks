@@ -69,17 +69,19 @@ case is used here, and for it the effective descent of open immersions,
 * [Stacks Project, Tag 07TW](https://stacks.math.columbia.edu/tag/07TW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {U : BigFppfOver B S hS}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
@@ -99,17 +101,17 @@ theorem isRepresentable_of_isAffine_atlas_of_isFiniteLocallyFree_relation
     (hF : IsAlgebraicSpace B S hS F) {R : BigFppfOver B S hS} (q : yoneda.obj U ⟶ F)
     (t s : R ⟶ U) (hR : IsPullback (yoneda.map t) (yoneda.map s) q q)
     (hqsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) q)
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) q)
     (hqetale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) q)
-    (hUaff : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (hRaff : IsAffine ((BigFppfOver.toScheme B S hS).obj R))
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) q)
+    (hUaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hRaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj R))
     (hflfs : Stacks.Morphisms.IsFiniteLocallyFree ((BigFppfOver.toScheme B S hS).map s))
     (hflft : Stacks.Morphisms.IsFiniteLocallyFree ((BigFppfOver.toScheme B S hS).map t)) :
     F.IsRepresentable := by
   classical
-  have _ : IsAffine ((Over.post B.inclusion).obj U).left := hUaff
-  have _ : IsAffine ((Over.post B.inclusion).obj R).left := hRaff
+  have _ : AlgebraicGeometry.IsAffine ((Over.post B.inclusion).obj U).left := hUaff
+  have _ : AlgebraicGeometry.IsAffine ((Over.post B.inclusion).obj R).left := hRaff
   have _ : Stacks.Morphisms.IsFiniteLocallyFree ((Over.post B.inclusion).map s).left := hflfs
   have _ : Stacks.Morphisms.IsFiniteLocallyFree ((Over.post B.inclusion).map t).left := hflft
   have _ : IsEquivalenceRelation ((Over.post B.inclusion).map t)
@@ -117,7 +119,7 @@ theorem isRepresentable_of_isAffine_atlas_of_isFiniteLocallyFree_relation
   obtain ⟨A, _, g, π, hsize, hflf, hsurjπ, hpb⟩ :=
     exists_quotient_of_isFiniteLocallyFree_relation S
       ((Over.post B.inclusion).map t) ((Over.post B.inclusion).map s)
-  have hAcontains : B.Contains (Spec (CommRingCat.of A)) := lt_of_le_of_lt hsize U.left.property
+  have hAcontains : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)) := lt_of_le_of_lt hsize U.left.property
   obtain ⟨m, e, -, -⟩ :=
     exists_iso_yoneda_of_isPullback B S hS hF q t s hR hqsurj hqetale
       (U' := Over.mk (⟨g⟩ : B.obj hAcontains ⟶ B.obj hS)) π
@@ -130,15 +132,15 @@ of a pullback square of it with itself is finite locally free. -/
 private theorem isFiniteLocallyFree_map_of_isPullback
     {q : yoneda.obj U ⟶ F} {R : BigFppfOver B S hS} {t s : R ⟶ U}
     (hqfinite : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) q)
     (hqetale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) q)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) q)
     (hR : IsPullback (yoneda.map t) (yoneda.map s) q q) :
     Stacks.Morphisms.IsFiniteLocallyFree ((BigFppfOver.toScheme B S hS).map s) := by
   have : _root_.AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme B S hS).map s) :=
     hqfinite.property q _ _ hR
-  have : Etale ((BigFppfOver.toScheme B S hS).map s) := hqetale.property q _ _ hR
+  have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map s) := hqetale.property q _ _ hR
   exact (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation
     _).mpr ⟨inferInstance, inferInstance, inferInstance⟩
 
@@ -155,19 +157,19 @@ projections. -/
 theorem isOpenSubspace_and_isRepresentable_invariantSubspace
     (hF : IsAlgebraicSpace B S hS F) (q : yoneda.obj U ⟶ F)
     (hqsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) q)
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) q)
     (hqetale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) q)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) q)
     (hqfinite : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) q)
-    (W : ((BigFppfOver.toScheme B S hS).obj U).Opens) (hWaff : IsAffineOpen W)
+    (W : ((BigFppfOver.toScheme B S hS).obj U).Opens) (hWaff : AlgebraicGeometry.IsAffineOpen W)
     (hWinv : IsInvariantSubscheme B S hS hqsurj (Subobject.mk W.ι)) :
     IsOpenSubspace B S hS (invariantSubspace B S hS q (Subobject.mk W.ι)) ∧
       (invariantSubspace B S hS q (Subobject.mk W.ι)).toFunctor.IsRepresentable := by
   classical
   have hZopen : _root_.AlgebraicGeometry.IsOpenImmersion (Subobject.mk W.ι).arrow :=
-    _root_.AlgebraicGeometry.isOpenImmersion_subobjectMk_opens_arrow W
+    isOpenImmersion_subobjectMk_opens_arrow W
   have hZimm : _root_.AlgebraicGeometry.IsImmersion (Subobject.mk W.ι).arrow := inferInstance
   obtain ⟨hGalg, hGι⟩ := isAlgebraicSpace_and_presheaf_invariantSubspace B S hS hqsurj hqetale
     (isEffectiveDescentAlongSurjectiveEtale_isOpenImmersion B S hS)
@@ -177,24 +179,24 @@ theorem isOpenSubspace_and_isRepresentable_invariantSubspace
   obtain ⟨k, hksq⟩ :=
     exists_isPullback_yoneda_presentation B S hS hqsurj (Subobject.mk W.ι) hWinv i e hei
   have hksurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) k :=
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) k :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback hksq.flip hqsurj
   have hketale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) k :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) k :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback hksq.flip hqetale
   have hkfinite : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) k :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback hksq.flip hqfinite
   have hA : IsPullback (yoneda.map (hksurj.rep.fst' k)) (yoneda.map (hksurj.rep.snd k)) k k :=
     hksurj.rep.isPullback' k
   have hflfs := isFiniteLocallyFree_map_of_isPullback B S hS hkfinite hketale hA
   have hflft := isFiniteLocallyFree_map_of_isPullback B S hS hkfinite hketale hA.flip
-  have hWaff' : IsAffine (W : Scheme.{u}) := hWaff
-  have hZaff : IsAffine ((Subobject.mk W.ι : Scheme.{u})) :=
-    IsAffine.of_isIso (Subobject.underlyingIso W.ι).hom
-  have hVaff : IsAffine ((BigFppfOver.toScheme B S hS).obj V) := IsAffine.of_isIso e.hom
-  have hAaff : IsAffine ((BigFppfOver.toScheme B S hS).obj (hksurj.rep.pullback k)) :=
+  have hWaff' : AlgebraicGeometry.IsAffine (W : AlgebraicGeometry.Scheme.{u}) := hWaff
+  have hZaff : AlgebraicGeometry.IsAffine ((Subobject.mk W.ι : AlgebraicGeometry.Scheme.{u})) :=
+    AlgebraicGeometry.IsAffine.of_isIso (Subobject.underlyingIso W.ι).hom
+  have hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) := AlgebraicGeometry.IsAffine.of_isIso e.hom
+  have hAaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (hksurj.rep.pullback k)) :=
     isAffine_of_isFinite ((BigFppfOver.toScheme B S hS).map (hksurj.rep.snd k))
       (hkfinite.property k _ _ hA) hVaff
   exact isRepresentable_of_isAffine_atlas_of_isFiniteLocallyFree_relation B S hS hGalg k
@@ -215,22 +217,22 @@ theorem exists_isRepresentable_isOpenSubspace_mem_range
       x ∈ Set.range (pointsMap B S hS G.toFunctor G.ι) := by
   classical
   have hqsurj' : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) q :=
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) q :=
     (surjective_iff_surjective_pointsMap B S hS F hF U q).2 hqsurj
   have hqetale' : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) q :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) q :=
     presheaf_etale_of_isEtale B S hS hqetale
   have hqfinite' : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) q :=
     ((isFinite_iff_representable B S hS q
-      (_root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U) hF).mp hqfinite).2
+      (isAlgebraicSpace_yoneda B S hS U) hF).mp hqfinite).2
   have hR : IsPullback (yoneda.map (atlasRelationTarget B S hS hqsurj'))
       (yoneda.map (atlasRelationSource B S hS hqsurj')) q q := hqsurj'.rep.isPullback' q
-  have hsE' : Etale ((Over.post B.inclusion).map
+  have hsE' : AlgebraicGeometry.Etale ((Over.post B.inclusion).map
       (atlasRelationSource B S hS hqsurj')).left :=
     hqetale'.property q _ _ hR
-  have htE' : Etale ((Over.post B.inclusion).map
+  have htE' : AlgebraicGeometry.Etale ((Over.post B.inclusion).map
       (atlasRelationTarget B S hS hqsurj')).left :=
     hqetale'.property q _ _ hR.flip
   have hflfs : Stacks.Morphisms.IsFiniteLocallyFree ((Over.post B.inclusion).map
@@ -244,12 +246,12 @@ theorem exists_isRepresentable_isOpenSubspace_mem_range
       ((Over.post B.inclusion).map (atlasRelationSource B S hS hqsurj')) :=
     isEquivalenceRelation_of_isPullback B S hS q _ _ hR
   have hle : MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS) ≤ MorphismProperty.inverseImage
-      (@QuasiCompact.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS) := by
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS) := by
     intro A A' f hf
     have _ : _root_.AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme B S hS).map f) := hf
-    change QuasiCompact ((BigFppfOver.toScheme B S hS).map f)
+    change AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map f)
     infer_instance
   have hqcfst : IsQuasiCompact B S hS (pullback.fst q q) :=
     isQuasiCompact_of_presheaf_quasiCompact B S hS
@@ -281,7 +283,7 @@ theorem exists_isRepresentable_isOpenSubspace_mem_range
     have hmem := hW₀mem _ hbt
     rwa [pointsToScheme_pointsMap, hb] at hmem
   obtain ⟨W, hWaff, hWmem, hWinvset⟩ :
-      ∃ W : ((BigFppfOver.toScheme B S hS).obj U).Opens, IsAffineOpen W ∧
+      ∃ W : ((BigFppfOver.toScheme B S hS).obj U).Opens, AlgebraicGeometry.IsAffineOpen W ∧
         pointsToScheme B S hS U a₀ ∈ W ∧
         ∀ r : (BigFppfOver.toScheme B S hS).obj (atlasRelation B S hS hqsurj'),
           (((BigFppfOver.toScheme B S hS).map
@@ -306,7 +308,7 @@ theorem exists_isRepresentable_isOpenSubspace_mem_range
     hqsurj' hqetale' hqfinite' W hWaff hWinv
   refine ⟨invariantSubspace B S hS q (Subobject.mk W.ι), hGopen, hGrep, ?_⟩
   have hZimm : _root_.AlgebraicGeometry.IsImmersion (Subobject.mk W.ι).arrow := by
-    have := _root_.AlgebraicGeometry.isOpenImmersion_subobjectMk_opens_arrow W
+    have := isOpenImmersion_subobjectMk_opens_arrow W
     infer_instance
   obtain ⟨V, i, e, hei⟩ := exists_presentation B S hS (Subobject.mk W.ι) hZimm
   obtain ⟨k, hksq⟩ :=
@@ -366,3 +368,4 @@ theorem denseRange_schematicLocus (hF : IsAlgebraicSpace B S hS F)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

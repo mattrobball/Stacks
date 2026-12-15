@@ -94,7 +94,7 @@ The dimensions along the progression are eventually equal to some `N`
 `H¹` in one degree and vanishing at no associated point of `ℱ` — forces `N = 0`. -/
 theorem exists_forall_le_isZero_cohomologyOverField_one_twistPow_residue (k : Type u) [Field k]
     (f : X ⟶ Spec (.of k)) [IsProper f] (hL : Stacks.Ample.IsAmple X L) (F : X.Modules)
-    [F.IsCoherent]
+    [(Root.SheafOfModules.IsCoherent F)]
     (hdepth : ∀ y : X, IsClosed ({y} : Set X) → (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk y)
       (IsLocalRing.maximalIdeal (X.presheaf.stalk y)) (F.presheaf.stalk y))
     {e : ℕ} (he : 1 ≤ e) (σ : Stacks.Divisors.powSection L (e : ℤ)) (j₀ : ℤ)
@@ -116,7 +116,7 @@ theorem exists_forall_le_isZero_cohomologyOverField_one_twistPow_residue (k : Ty
   obtain ⟨J, N, hJN⟩ :=
     exists_forall_eq_finrank_cohomologyOverField_twistPow L k f F he σ j₀ m hm hinj
   have hN : N = 0 := by
-    have hLmod : Scheme.Modules.IsAmple X L := (Stacks.AmpleBridge.isAmple_iff_isAmple X L).1 hL
+    have hLmod : AlgebraicGeometry.Scheme.Modules.IsAmple X L := (Stacks.AmpleBridge.isAmple_iff_isAmple X L).1 hL
     set t : Finset X := (AlgebraicGeometry.associatedPoints_finite F).toFinset
     have hmem : ∀ x : X, x ∈ t ↔ x ∈ Stacks.Divisors.associatedPoints F := fun x =>
       Set.Finite.mem_toFinset _
@@ -194,7 +194,7 @@ for all `m ≪ 0`. -/
 theorem exists_forall_le_isZero_cohomologyOverField_one_twistedGradedModuleTwist (k : Type u)
     [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] (L : X.Modules)
     [Stacks.Ample.IsInvertibleModule X L] (hL : Stacks.Ample.IsAmple X L) (F : X.Modules)
-    [F.IsCoherent]
+    [(Root.SheafOfModules.IsCoherent F)]
     (hdepth : ∀ x : X, IsClosed ({x} : Set X) → (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
       (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
       (TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf x)) :

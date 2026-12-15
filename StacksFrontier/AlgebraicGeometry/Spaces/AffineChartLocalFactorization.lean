@@ -27,16 +27,18 @@ the coproduct of the neighbourhoods maps to the coproduct of the summands they u
 * [Stacks Project, Tag 03FX](https://stacks.math.columbia.edu/tag/03FX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite Cardinal Limits
+open _root_.CategoryTheory Opposite _root_.Cardinal Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **An affine étale neighbourhood of a point on which a section factors through one summand of
 an atlas.** Let `f : h_U ⟶ X` be a representable, surjective, étale atlas whose underlying scheme
@@ -45,9 +47,9 @@ is covered by the open immersions `j i : W i ⟶ U`. For a section `x` of `X` ov
 `W i` and a morphism `m : V ⟶ W i` through which `x` restricted to `V` factors. -/
 theorem exists_affine_etale_nbhd_through_atlas {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {U : BigFppfOver B S hS} (f : yoneda.obj U ⟶ X)
-    (hfS : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hfS : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f)
-    (hfE : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hfE : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f)
     {I : Type u} {W : I → BigFppfOver B S hS} (j : ∀ i, W i ⟶ U)
     (hj : ∀ i, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (j i)))
@@ -55,8 +57,8 @@ theorem exists_affine_etale_nbhd_through_atlas {X : (BigFppfOver B S hS)ᵒᵖ �
       ∃ i, y ∈ Set.range ((BigFppfOver.toScheme B S hS).map (j i)))
     {TA : BigFppfOver B S hS} (x : X.obj (op TA)) (t : (BigFppfOver.toScheme B S hS).obj TA) :
     ∃ (V : BigFppfOver B S hS) (ev : V ⟶ TA) (i : I) (m : V ⟶ W i),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
-      Etale ((BigFppfOver.toScheme B S hS).map ev) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ev) ∧
       t ∈ Set.range ((BigFppfOver.toScheme B S hS).map ev) ∧
       f.app _ (m ≫ j i) = X.map ev.op x := by
   let G := BigFppfOver.toScheme B S hS
@@ -65,14 +67,14 @@ theorem exists_affine_etale_nbhd_through_atlas {X : (BigFppfOver B S hS)ᵒᵖ �
   let snd : P ⟶ TA := hfE.1.snd g
   let q : yoneda.obj P ⟶ yoneda.obj U := hfE.1.fst g
   have hpb : IsPullback q (yoneda.map snd) f g := hfE.1.isPullback g
-  have hsndE : Etale (G.map snd) := hfE.property g q snd hpb
+  have hsndE : AlgebraicGeometry.Etale (G.map snd) := hfE.property g q snd hpb
   have hsndS : Function.Surjective (G.map snd).base := (hfS.property g q snd hpb).surj
   obtain ⟨p, hp⟩ := hsndS t
   let q' : P ⟶ U := yoneda.preimage q
   have hq' : yoneda.map q' = q := yoneda.map_preimage q
   obtain ⟨i, w, hw⟩ := hcov (G.map q' p)
   have := hj i
-  obtain ⟨Vo, hVo, hpV, hVsub⟩ := exists_isAffineOpen_mem_and_subset (X := G.obj P) (x := p)
+  obtain ⟨Vo, hVo, hpV, hVsub⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := G.obj P) (x := p)
     (U := (G.map q') ⁻¹ᵁ (G.map (j i)).opensRange) ⟨w, hw⟩
   have hcont : B.Contains Vo.toScheme := Scheme.size_lt_of_isOpenImmersion Vo.ι P.left.property
   let V : BigFppfOver B S hS := BigFppfOver.mk B S hS hcont (Vo.ι ≫ B.inclusion.map P.hom)
@@ -126,9 +128,9 @@ theorem eq_of_map_sigmaIncl_op_eq {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A finite coproduct of affine objects of the big fppf site is affine. -/
 theorem isAffine_toScheme_sigmaObj {K : Type u} [Finite K] [B.AdmitsCoproductIndex K]
-    {V : K → BigFppfOver B S hS} (h : ∀ k, IsAffine ((BigFppfOver.toScheme B S hS).obj (V k))) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (BigFppfOver.sigmaObj B S hS V)) :=
-  inferInstanceAs (IsAffine (∐ fun k => (BigFppfOver.toScheme B S hS).obj (V k)))
+    {V : K → BigFppfOver B S hS} (h : ∀ k, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V k))) :
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (BigFppfOver.sigmaObj B S hS V)) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (∐ fun k => (BigFppfOver.toScheme B S hS).obj (V k)))
 
 /-- Morphisms out of the coproduct of a family of the big fppf site are determined by the family of
 their restrictions to the summands, which can be prescribed. -/
@@ -144,13 +146,13 @@ affine object `U₀` with an étale morphism `a₀ : h_{U₀} ⟶ X`, and a morp
 `a₀(g) = x|_{T₁}`. -/
 theorem exists_affine_etale_cover_through_affine_chart {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) {TA : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj TA)] (x : X.obj (op TA)) :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj TA)] (x : X.obj (op TA)) :
     ∃ (T₁ U₀ : BigFppfOver B S hS) (w : T₁ ⟶ TA) (g : T₁ ⟶ U₀) (a₀ : yoneda.obj U₀ ⟶ X),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj T₁) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U₀) ∧
-      Etale ((BigFppfOver.toScheme B S hS).map w) ∧
-      Surjective ((BigFppfOver.toScheme B S hS).map w) ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₁) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map w) ∧
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map w) ∧
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf a₀ ∧
       a₀.app _ g = X.map w.op x := by
   classical
@@ -173,7 +175,7 @@ theorem exists_affine_etale_cover_through_affine_chart {X : (BigFppfOver B S hS)
   obtain ⟨g, hg⟩ := exists_sigmaIncl_comp_eq Vk fun k =>
     m k.val ≫ BigFppfOver.sigmaIncl B S hS Wk k
   obtain ⟨σ, hσ⟩ := exists_sigmaIncl_comp_eq Wk fun k => j (i k.val)
-  have hσE : Etale (G.map σ) := by
+  have hσE : AlgebraicGeometry.Etale (G.map σ) := by
     refine etale_toScheme_of_sigmaIncl B S hS Wk σ fun k => ?_
     rw [hσ]
     have := hjopen (i k.val)
@@ -187,9 +189,9 @@ theorem exists_affine_etale_cover_through_affine_chart {X : (BigFppfOver B S hS)
     obtain ⟨t', ht's, v, rfl⟩ := Set.mem_iUnion₂.1 (hs (Set.mem_univ t))
     let k : K := ⟨t', ht's⟩
     refine ⟨(G.map (BigFppfOver.sigmaIncl B S hS Vk k)) v, ?_⟩
-    rw [← Scheme.Hom.comp_apply, ← G.map_comp, hw]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← G.map_comp, hw]
   · exact MorphismProperty.comp_mem _ _ _
-      ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS (@Etale.{u}) σ).2 hσE) hfE
+      ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS (@AlgebraicGeometry.Etale.{u}) σ).2 hσE) hfE
   · refine eq_of_map_sigmaIncl_op_eq hX fun k => ?_
     rw [← NatTrans.naturality_apply, ← Functor.map_comp_apply, ← op_comp, hw]
     change f.app _ ((BigFppfOver.sigmaIncl B S hS Vk k ≫ g) ≫ σ) = _
@@ -199,3 +201,4 @@ theorem exists_affine_etale_cover_through_affine_chart {X : (BigFppfOver B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -141,7 +141,7 @@ theorem supp_structureModule (f : X ⟶ S) (Z : HilbertCycleDatum f r) :
 0H4S: for every `s : S`, the fibre product `Z ×_X X_s` has dimension at most `r`. -/
 theorem topologicalKrullDim_pullback_fiberι_le (f : X ⟶ S) [LocallyOfFinitePresentation f]
     (Z : HilbertCycleDatum f r) (s : S) :
-    topologicalKrullDim (pullback Z.ideal.subschemeι (f.fiberι s) : Scheme.{u}) ≤
+    topologicalKrullDim (Limits.pullback Z.ideal.subschemeι (f.fiberι s) : Scheme.{u}) ≤
       (r : WithBot ℕ∞) := by
   refine le_of_eq_of_le ?_ (Z.structureModule_fiberSupport_dimension_le f s)
   rw [structureModule_eq, supp_pullback_fiberι_pushforwardStructureSheaf Z.ideal.subschemeι f s]
@@ -206,10 +206,10 @@ theorem restrictedFamily_cycleFamily_extend {U V : Scheme.{u}} (f : X ⟶ S)
     (h : j ≫ f = fU ≫ i) (Z : HilbertCycleDatum fU r) :
     (restrictedFamily f fU j i h r ((extend f fU j i r Z h).cycleFamily f)).val =
       Z.cycleFamily fU := by
-  have hsq : IsPullback (Scheme.IdealSheafData.mapSubschemeIso Z.ideal j).hom
+  have hsq : IsPullback (AlgebraicGeometry.Scheme.IdealSheafData.mapSubschemeIso Z.ideal j).hom
       Z.ideal.subschemeι (Z.ideal.map j).subschemeι j :=
     IsPullback.of_horiz_isIso_mono
-      ⟨Scheme.IdealSheafData.mapSubschemeIso_hom_subschemeι Z.ideal j⟩
+      ⟨AlgebraicGeometry.Scheme.IdealSheafData.mapSubschemeIso_hom_subschemeι Z.ideal j⟩
   rw [restrictedFamily_cycleFamily f fU j i h (extend f fU j i r Z h),
     Z.cycleFamily_eq_familyAssociatedToClosedSubscheme fU]
   exact (familyAssociatedToClosedSubscheme_eq_of_iso fU Z.ideal.subschemeι
@@ -223,16 +223,16 @@ theorem range_subschemeι_map_subset {Y : Scheme.{u}} (I : Y.IdealSheafData) (j 
     Set.range (ConcreteCategory.hom (I.map j).subschemeι.base) ⊆
       Set.range (ConcreteCategory.hom j.base) := by
   rintro _ ⟨z, rfl⟩
-  refine ⟨I.subschemeι ((Scheme.IdealSheafData.mapSubschemeIso I j).inv z), ?_⟩
-  have hz : (Scheme.IdealSheafData.mapSubschemeIso I j).hom
-      ((Scheme.IdealSheafData.mapSubschemeIso I j).inv z) = z := by
-    change ((Scheme.IdealSheafData.mapSubschemeIso I j).inv ≫
-      (Scheme.IdealSheafData.mapSubschemeIso I j).hom) z = z
+  refine ⟨I.subschemeι ((AlgebraicGeometry.Scheme.IdealSheafData.mapSubschemeIso I j).inv z), ?_⟩
+  have hz : (AlgebraicGeometry.Scheme.IdealSheafData.mapSubschemeIso I j).hom
+      ((AlgebraicGeometry.Scheme.IdealSheafData.mapSubschemeIso I j).inv z) = z := by
+    change ((AlgebraicGeometry.Scheme.IdealSheafData.mapSubschemeIso I j).inv ≫
+      (AlgebraicGeometry.Scheme.IdealSheafData.mapSubschemeIso I j).hom) z = z
     rw [Iso.inv_hom_id]
     rfl
   have := congrArg (fun m : I.subscheme ⟶ X =>
-      m ((Scheme.IdealSheafData.mapSubschemeIso I j).inv z))
-    (Scheme.IdealSheafData.mapSubschemeIso_hom_subschemeι I j)
+      m ((AlgebraicGeometry.Scheme.IdealSheafData.mapSubschemeIso I j).inv z))
+    (AlgebraicGeometry.Scheme.IdealSheafData.mapSubschemeIso_hom_subschemeι I j)
   simpa only [Scheme.Hom.comp_apply, hz] using this.symm
 
 end HilbertCycleDatum
@@ -359,10 +359,10 @@ bottom edge. -/
 theorem range_eq_preimage_range_of_isPullback {P W A B : Scheme.{u}} {q : P ⟶ W} {w' : P ⟶ A}
     {w : W ⟶ B} {g : A ⟶ B} (L : IsPullback q w' w g) :
     Set.range (q : P → W) = (w : W → B) ⁻¹' Set.range (g : A → B) := by
-  have hsurj : Function.Surjective (L.isoPullback.hom : P → (pullback w g : Scheme.{u})) :=
+  have hsurj : Function.Surjective (L.isoPullback.hom : P → (Limits.pullback w g : Scheme.{u})) :=
     (TopCat.homeoOfIso (Scheme.forgetToTop.mapIso L.isoPullback)).surjective
   have h1 : (q : P → W) =
-      (fun z : (pullback w g : Scheme.{u}) => (pullback.fst w g) z) ∘
+      (fun z : (Limits.pullback w g : Scheme.{u}) => (pullback.fst w g) z) ∘
         (fun z : P => (L.isoPullback.hom) z) := by
     funext z
     exact (congrArg (fun m : P ⟶ W => m z) L.isoPullback_hom_fst).symm
@@ -376,7 +376,7 @@ theorem surjective_restrictedFiberMap_of_preimage_subset_range {W T W₁ T₁ : 
     (p : W ⟶ T) [LocallyOfFiniteType p] (p₁ : W₁ ⟶ T₁) [LocallyOfFiniteType p₁] (j : W₁ ⟶ W)
     [IsOpenImmersion j] (i : T₁ ⟶ T) [IsOpenImmersion i] (h : j ≫ p = p₁ ≫ i)
     (hrange : (p : W → T) ⁻¹' Set.range (i : T₁ → T) ⊆ Set.range (j : W₁ → W)) (t : T₁) :
-    Function.Surjective (restrictedFiberMap p p₁ j i h t) := by
+    Function.Surjective (AlgebraicGeometry.restrictedFiberMap p p₁ j i h t) := by
   intro x
   have hpw : p (p.fiberι (i t) x) = i t := (p.range_fiberι (i t)).le ⟨x, rfl⟩
   have hmem : p.fiberι (i t) x ∈ (p : W → T) ⁻¹' Set.range (i : T₁ → T) := by
@@ -389,7 +389,7 @@ theorem surjective_restrictedFiberMap_of_preimage_subset_range {W T W₁ T₁ : 
     (Scheme.Hom.isOpenEmbedding i).injective (by rw [hsquare, hv, hpw])
   obtain ⟨y, hy⟩ := (p₁.range_fiberι t).ge hpv
   refine ⟨y, (Scheme.Hom.isEmbedding (p.fiberι (i t))).injective ?_⟩
-  have hfib := congrArg (fun m : p₁.fiber t ⟶ W => m y) (restrictedFiberMap_fiberι p p₁ j i h t)
+  have hfib := congrArg (fun m : p₁.fiber t ⟶ W => m y) (AlgebraicGeometry.restrictedFiberMap_fiberι p p₁ j i h t)
   simp only [Scheme.Hom.comp_apply] at hfib
   rw [hfib, hy, hv]
 
@@ -454,14 +454,14 @@ theorem isClosedImmersion_coprodInr (A B : Scheme.{u}) :
 /-- The base change of `X` along the first summand `g₁`, viewed inside the base change along
 `coprod.desc g₁ g₂`. -/
 def coprodBaseChangeInl :
-    (pullback f g₁ : Scheme.{u}) ⟶ pullback f (coprod.desc g₁ g₂) :=
+    (Limits.pullback f g₁ : Scheme.{u}) ⟶ Limits.pullback f (coprod.desc g₁ g₂) :=
   pullback.lift (pullback.fst f g₁) (pullback.snd f g₁ ≫ coprod.inl)
     (by rw [Category.assoc, coprod.inl_desc]; exact pullback.condition)
 
 /-- The base change of `X` along the second summand `g₂`, viewed inside the base change along
 `coprod.desc g₁ g₂`. -/
 def coprodBaseChangeInr :
-    (pullback f g₂ : Scheme.{u}) ⟶ pullback f (coprod.desc g₁ g₂) :=
+    (Limits.pullback f g₂ : Scheme.{u}) ⟶ Limits.pullback f (coprod.desc g₁ g₂) :=
   pullback.lift (pullback.fst f g₂) (pullback.snd f g₂ ≫ coprod.inr)
     (by rw [Category.assoc, coprod.inr_desc]; exact pullback.condition)
 

@@ -170,7 +170,7 @@ generalized point by `Stacks.Etale.comp_descentUComp`.
 
 The cocycle condition is *not* among the conclusions and does not follow from the isomorphism
 alone. -/
-theorem exists_gluing_of_descentIso (f : X ⟶ Y) [UniversalHomeomorphism f]
+theorem exists_gluing_of_descentIso (f : X ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism f]
     {U W T : Scheme.{u}} (p : U ⟶ X) (w : W ⟶ Y) (t : T ⟶ W) [Etale t]
     (e : pullback t (pullback.snd f w) ≅ pullback p (pullback.fst f w))
     (he : e.hom ≫ pullback.snd p (pullback.fst f w) = pullback.snd t (pullback.snd f w)) :
@@ -218,7 +218,7 @@ theorem exists_gluing_of_descentIso (f : X ⟶ Y) [UniversalHomeomorphism f]
   set ξ : pullback (pullback.fst w w ≫ w) f ⟶ X :=
     pullback.snd (pullback.fst w w ≫ w) f with hξdef
   have hgc : g ≫ pullback.fst w w ≫ w = ξ ≫ f := pullback.condition
-  have hg : UniversalHomeomorphism g :=
+  have hg : AlgebraicGeometry.UniversalHomeomorphism g :=
     universalHomeomorphism_of_isPullback (IsPullback.of_hasPullback (pullback.fst w w ≫ w) f)
   -- the two tautological lifts of `X ×_Y (W ×_Y W)` to `W_X`
   have hz₀c : ξ ≫ f = (g ≫ pullback.fst w w) ≫ w := by

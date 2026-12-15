@@ -173,7 +173,7 @@ include radj
 local sections. -/
 theorem epsilon_eta_apply (W : Dᵒᵖ)
     (z : ((inverseImageModules α hO hP).obj
-      (𝟙_ (SheafOfModules.{u} (toRingCat J Osharp)))).val.obj W) :
+      (𝟙_ (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J Osharp)))).val.obj W) :
     (Functor.LaxMonoidal.ε (inverseImageModules α hO hP)).val.app W
         ((Functor.OplaxMonoidal.η (inverseImageModules α hO hP)).val.app W z) = z :=
   (SheafOfModules.comp_val_app_apply (Functor.OplaxMonoidal.η (inverseImageModules α hO hP))
@@ -185,27 +185,27 @@ theorem epsilon_eta_apply (W : Dᵒᵖ)
 image of the unit morphism of the strong monoidal inverse image over `F V`. -/
 theorem unit_val_app_oneSec (V : Cᵒᵖ) :
     (((inverseImageAdjunction α hO hP).unit.app
-          (𝟙_ (SheafOfModules.{u} (toRingCat J Osharp)))).val.app V (oneSec V)) =
+          (𝟙_ (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J Osharp)))).val.app V (oneSec V)) =
       (Functor.LaxMonoidal.ε (inverseImageModules α hO hP)).val.app (F.op.obj V)
-        (1 : (toRingCat K Psharp).obj.obj (F.op.obj V)) :=
+        (1 : (CategoryTheory.Sheaf.toRingCat K Psharp).obj.obj (F.op.obj V)) :=
   (epsilon_eta_apply α hO hP (F.op.obj V) _).symm.trans
     (congrArg ((Functor.LaxMonoidal.ε (inverseImageModules α hO hP)).val.app (F.op.obj V))
       ((SheafOfModules.comp_val_app_apply
             ((inverseImageAdjunction α hO hP).unit.app
-              (𝟙_ (SheafOfModules.{u} (toRingCat J Osharp))))
+              (𝟙_ (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J Osharp))))
             ((SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP)).map
               (Functor.OplaxMonoidal.η (inverseImageModules α hO hP))) V (oneSec V)).symm.trans
         ((SheafOfModules.hom_congr_app_apply
             (Adjunction.unit_app_unit_comp_map_η (inverseImageAdjunction α hO hP)) V
             (oneSec V)).trans (isPushforwardEpsilonSections α hO hP V))))
 
-variable {A' : SheafOfModules.DifferentialGradedAlgebra.{u, u} (toRingCat J Osharp)}
-  {A : SheafOfModules.DifferentialGradedAlgebra.{u, u} (toRingCat K Psharp)}
+variable {A' : SheafOfModules.DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat J Osharp)}
+  {A : SheafOfModules.DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat K Psharp)}
 
 /-- **The unit of `f⁻¹A'` is the unit of `A'`, read through the unit of the adjunction**: the
 unit section of `A'` over `V` is carried to the unit section of `f⁻¹A'` over `F V`. -/
 theorem unit_val_app_one_eval
-    (A' : SheafOfModules.DifferentialGradedAlgebra.{u, u} (toRingCat J Osharp)) (V : Cᵒᵖ) :
+    (A' : SheafOfModules.DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat J Osharp)) (V : Cᵒᵖ) :
     ((inverseImageAdjunction α hO hP).unit.app (A'.complex.X 0)).val.app V (A'.one.eval V) =
       (inverseImageAlgebra α hO hP A').one.eval (F.op.obj V) := by
   have hone : (SheafOfModules.GradedAlgebra.oneHom A'.toGradedAlgebra).val.app V (oneSec V) =
@@ -214,7 +214,7 @@ theorem unit_val_app_one_eval
   have hnat : (SheafOfModules.GradedAlgebra.oneHom A'.toGradedAlgebra ≫
         (inverseImageAdjunction α hO hP).unit.app (A'.complex.X 0)).val.app V (oneSec V) =
       ((inverseImageAdjunction α hO hP).unit.app
-            (𝟙_ (SheafOfModules.{u} (toRingCat J Osharp))) ≫
+            (𝟙_ (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J Osharp))) ≫
           (SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP)).map
             ((inverseImageModules α hO hP).map
               (SheafOfModules.GradedAlgebra.oneHom A'.toGradedAlgebra))).val.app V (oneSec V) :=
@@ -229,7 +229,7 @@ theorem unit_val_app_one_eval
   refine Eq.trans hnat ?_
   refine Eq.trans (SheafOfModules.comp_val_app_apply
     ((inverseImageAdjunction α hO hP).unit.app
-      (𝟙_ (SheafOfModules.{u} (toRingCat J Osharp))))
+      (𝟙_ (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J Osharp))))
     ((SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP)).map
       ((inverseImageModules α hO hP).map
         (SheafOfModules.GradedAlgebra.oneHom A'.toGradedAlgebra))) V (oneSec V)) ?_
@@ -344,7 +344,7 @@ omit [RepresentablyFlat F] [F.Final] [J.WEqualsLocallyBijective AddCommGrpCat]
   [HasSheafify J AddCommGrpCat] [K.WEqualsLocallyBijective AddCommGrpCat]
   [HasSheafify K AddCommGrpCat] in
 /-- The adjoint transpose of an identity morphism is the unit of the adjunction. -/
-theorem homEquiv_id (X : SheafOfModules.{u} (toRingCat J Osharp)) :
+theorem homEquiv_id (X : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J Osharp)) :
     (inverseImageAdjunction α hO hP).homEquiv X ((inverseImageModules α hO hP).obj X)
         (𝟙 ((inverseImageModules α hO hP).obj X)) =
       (inverseImageAdjunction α hO hP).unit.app X := by
@@ -603,7 +603,7 @@ the sense of `SheafOfModules.DifferentialGradedModule.IsPullback`, so every `φ`
 out of `M` factors uniquely through the unit by a morphism of right differential graded
 `A`-modules. -/
 noncomputable def isPullback_pullbackUnit :
-    IsPullback (pullbackUnit α hO hP φ₀ hφ₀ M) :=
+    Stacks.SheafOfModules.DifferentialGradedModule.IsPullback (pullbackUnit α hO hP φ₀ hφ₀ M) :=
   IsPullback.ofHomEquiv (pullbackHomEquiv α hO hP φ₀ hφ₀ M)
     fun _ _ g h => pullbackHomEquiv_comp α hO hP φ₀ hφ₀ M _ _ g h
 

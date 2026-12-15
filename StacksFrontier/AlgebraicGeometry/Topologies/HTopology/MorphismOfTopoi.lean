@@ -33,7 +33,8 @@ restriction along a continuous functor preserves all limits.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -51,7 +52,8 @@ public noncomputable def bigHMorphismOfTopoi (B : BigHSite.{u}) {T S : B.Schemes
     (B.topology.over S) (B.topology.over T)
   inverseImage := (Over.map f).sheafPushforwardContinuous (Type (u + 1))
     (B.topology.over T) (B.topology.over S)
-  adj := (Over.mapPullbackAdj f).sheafPushforwardAdjunction (Type (u + 1))
+  adj := (CategoryTheory.Adjunction.sheafPushforwardAdjunction (adj := (Over.mapPullbackAdj f)) (Type (u + 1)))
   preservesFiniteLimits := inferInstance
 
 end AlgebraicGeometry
+end Stacks

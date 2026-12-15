@@ -80,7 +80,7 @@ universe u
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
+variable {τ : AlgebraicGeometry.CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
 
 /-! ### Closure of adequacy on the algebras of the site -/
 
@@ -90,10 +90,10 @@ theorem `Stacks.Adequate.affineAdequateKernels`, packaged as the closure propert
 structure of the subcategory consumes. -/
 public theorem adequateOn_isClosedUnderKernels :
     ObjectProperty.IsClosedUnderKernels
-      (adequateOn.{u, u} A (schemeSizeBelow B.cutoff)) where
+      (adequateOn.{u, u} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) where
   kernels_le := by
     rintro _ ⟨φ, k, hk, hF, hG⟩
-    exact (adequateOn.{u, u} A (schemeSizeBelow B.cutoff)).prop_of_iso
+    exact (adequateOn.{u, u} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).prop_of_iso
       (IsLimit.conePointUniqueUpToIso (limit.isLimit (parallelPair φ 0)) hk)
       (affineAdequateKernels.{u, u} B A B.base_mem φ hF hG)
 
@@ -102,10 +102,10 @@ is closed under cokernels: this is [Stacks, Tag 06V2] on that domain of algebras
 theorem `Stacks.Adequate.affineAdequateCokernels`. -/
 public theorem adequateOn_isClosedUnderCokernels :
     ObjectProperty.IsClosedUnderCokernels
-      (adequateOn.{u, u} A (schemeSizeBelow B.cutoff)) where
+      (adequateOn.{u, u} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) where
   cokernels_le := by
     rintro _ ⟨φ, k, hk, hF, hG⟩
-    exact (adequateOn.{u, u} A (schemeSizeBelow B.cutoff)).prop_of_iso
+    exact (adequateOn.{u, u} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).prop_of_iso
       (IsColimit.coconePointUniqueUpToIso (colimit.isColimit (parallelPair φ 0)) hk)
       (affineAdequateCokernels.{u, u} B A B.base_mem φ hF hG)
 
@@ -121,8 +121,8 @@ public theorem preservesFiniteLimits_affineSections :
   let := adequateOn_isClosedUnderCokernels B
   let := isEquivalence_adequateComparison B
   rw [← adequateComparison_ι.{u, u} B]
-  have : PreservesFiniteLimits (adequateOn.{u, u} A (schemeSizeBelow B.cutoff)).ι :=
-    have := (adequateOn.{u, u} A (schemeSizeBelow B.cutoff)).preservesKernels_ι
+  have : PreservesFiniteLimits (adequateOn.{u, u} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).ι :=
+    have := (adequateOn.{u, u} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).preservesKernels_ι
     Functor.preservesFiniteLimits_of_preservesKernels _
   exact comp_preservesFiniteLimits _ _
 
@@ -140,13 +140,13 @@ public theorem preservesFiniteColimits_affineSections :
   let := adequateOn_isClosedUnderCokernels B
   let := isEquivalence_adequateComparison B
   rw [← adequateComparison_ι.{u, u} B]
-  have : PreservesFiniteColimits (adequateOn.{u, u} A (schemeSizeBelow B.cutoff)).ι :=
-    have := (adequateOn.{u, u} A (schemeSizeBelow B.cutoff)).preservesCokernels_ι
-    have : HasFiniteProducts (adequateOn.{u, u} A (schemeSizeBelow B.cutoff)).FullSubcategory :=
+  have : PreservesFiniteColimits (adequateOn.{u, u} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).ι :=
+    have := (adequateOn.{u, u} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).preservesCokernels_ι
+    have : HasFiniteProducts (adequateOn.{u, u} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).FullSubcategory :=
       inferInstance
-    have : HasFiniteBiproducts (adequateOn.{u, u} A (schemeSizeBelow B.cutoff)).FullSubcategory :=
+    have : HasFiniteBiproducts (adequateOn.{u, u} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).FullSubcategory :=
       HasFiniteBiproducts.of_hasFiniteProducts
-    have : HasFiniteCoproducts (adequateOn.{u, u} A (schemeSizeBelow B.cutoff)).FullSubcategory :=
+    have : HasFiniteCoproducts (adequateOn.{u, u} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).FullSubcategory :=
       hasFiniteCoproducts_of_hasFiniteBiproducts _
     Functor.preservesFiniteColimits_of_preservesCokernels _
   exact comp_preservesFiniteColimits _ _
@@ -173,8 +173,8 @@ public theorem reflectsIsomorphisms_affineSections :
   rw [← adequateComparison_ι.{u, u} B]
   have h₁ : (adequateComparison.{u, u} B).ReflectsIsomorphisms :=
     (Functor.FullyFaithful.ofFullyFaithful (adequateComparison.{u, u} B)).reflectsIsomorphisms
-  have h₂ : (adequateOn.{u, u} A (schemeSizeBelow B.cutoff)).ι.ReflectsIsomorphisms :=
-    (adequateOn.{u, u} A (schemeSizeBelow B.cutoff)).fullyFaithfulι.reflectsIsomorphisms
+  have h₂ : (adequateOn.{u, u} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).ι.ReflectsIsomorphisms :=
+    (adequateOn.{u, u} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).fullyFaithfulι.reflectsIsomorphisms
   exact reflectsIsomorphisms_comp _ _
 
 /-! ### Acyclicity across an exact functor that reflects isomorphisms -/

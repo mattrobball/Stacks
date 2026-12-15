@@ -45,13 +45,15 @@ are the Chern classes `c_n(ℰ)` of Stacks 0ERZ (for `n > r` they vanish, Stacks
 * W. Fulton, *Intersection theory*, Section 3.2.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 variable (D : BaseSpaceDimensionSituation.{u}) {X : D.Ambient} (sX : X ⟶ D.space)
   (hX : D.IsGood sX)
@@ -76,7 +78,7 @@ theorem isFiniteLocallyFreeOnSite_of_rank {r : ℕ} (hr : IsFiniteLocallyFreeOfR
 
 /-- A module of rank `r` on a good space is quasi-coherent on its small étale site. -/
 theorem isQuasicoherentOnSite_of_rank {r : ℕ} (hr : IsFiniteLocallyFreeOfRank D sX hX E r) :
-    E.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite E) :=
   isQuasicoherentOnSite_of_isFiniteLocallyFreeOnSite (X := goodSpace hX) E
     (isFiniteLocallyFreeOnSite_of_rank E hr)
 
@@ -141,3 +143,4 @@ theorem chernCap_zero (r : ℕ) (hr : IsFiniteLocallyFreeOfRank D sX hX E r) :
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

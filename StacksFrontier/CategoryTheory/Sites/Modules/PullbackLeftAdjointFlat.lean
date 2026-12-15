@@ -173,7 +173,7 @@ theorem modelAdjunction_counit_app_app_tmul
         (Stacks.PullbackModel.tmul ((transposeRingHom adj φ).app V).hom 1 x) = x :=
     fun x => Stacks.PullbackModel.transposeApp_tmul (transposeRingHom adj φ) (𝟙 _) V x
   have e2 : N.map (𝟙 (op (F.obj (L.obj V.unop)))) n = n :=
-    _root_.PresheafOfModules.map_id_apply N _ n
+    PresheafOfModules.map_id_apply N _ n
   change ((Stacks.PullbackModel.extendScalarsAdjunction
       (transposeRingHom adj φ)).counit.app N).app V
         (Stacks.PullbackModel.tmul ((transposeRingHom adj φ).app V).hom 1

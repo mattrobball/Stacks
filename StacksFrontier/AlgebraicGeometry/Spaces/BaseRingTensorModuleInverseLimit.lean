@@ -25,20 +25,22 @@ Let `X` be an algebraic space, `R` a ring with a ring map to `Γ(X, 𝒪_X)` and
   row.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
 
 universe u
 
 attribute [-instance] CategoryTheory.Limits.hasProduct_comp_obj
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
   {R : Type u} [CommRing R] (φ : R →+* modelGlobalFunctions B S hS X)
 
 /-- `M ↦ 𝒪_X ⊗_R M` is a left adjoint. -/
@@ -63,7 +65,7 @@ theorem shortExact_inverseLimitSequence_baseRingTensorModule (Msys : ℕᵒᵖ �
     (hsurj : ∀ n : ℕ, Function.Surjective (Msys.map (homOfLE (Nat.le_succ n)).op))
     [HasProduct fun n : ℕ => (Msys ⋙ baseRingTensorModule B S hS X φ).obj ⟨n⟩]
     [HasLimit (Msys ⋙ baseRingTensorModule B S hS X φ)] :
-    (inverseLimitSequence (Msys ⋙ baseRingTensorModule B S hS X φ)).ShortExact := by
+    (CategoryTheory.inverseLimitSequence (Msys ⋙ baseRingTensorModule B S hS X φ)).ShortExact := by
   have hU : ∀ U : SmallEtale B S hS X.obj, IsAffineChart B S hS X.obj U → ∀ n : ℕ,
       Function.Surjective (((Msys ⋙ baseRingTensorModule B S hS X φ).map
         (homOfLE (Nat.le_succ n)).op).val.app (op U)) := by
@@ -87,23 +89,24 @@ variable {B S hS X} {T : BigFppfOver B S hS}
 a tower `(M_n)` of `R`-modules with surjective transition maps, `𝒪_X ⊗_R -` carries the short exact
 sequence `lim M_n ⟶ ∏ M_n ⟶ ∏ M_n` to a short exact sequence. -/
 theorem shortExact_map_inverseLimitSequence_baseRingTensorModule (f : X ⟶ schemeSpace T)
-    (hflat : IsFlat B S hS f.hom) (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hflat : IsFlat B S hS f.hom) (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (Msys : ℕᵒᵖ ⥤ ModuleCat.{u} (baseRing B S hS T))
     (hsurj : ∀ n : ℕ, Function.Surjective (Msys.map (homOfLE (Nat.le_succ n)).op)) :
     ((baseRingTensorModule B S hS X (baseRingHomOfMap f)).mapShortComplex.obj
-      (inverseLimitSequence Msys)).ShortExact := by
-  have hM := shortExact_inverseLimitSequence_of_surjective Msys hsurj
+      (CategoryTheory.inverseLimitSequence Msys)).ShortExact := by
+  have hM := CategoryTheory.Limits.shortExact_inverseLimitSequence_of_surjective Msys hsurj
   have := hM.epi_g
   have hex := hM.exact.map_of_epi_of_preservesCokernel
     (baseRingTensorModule B S hS X (baseRingHomOfMap f)) inferInstance inferInstance
   have hmono : Mono ((baseRingTensorModule B S hS X (baseRingHomOfMap f)).map
-      (inverseLimitSequence Msys).f) :=
+      (CategoryTheory.inverseLimitSequence Msys).f) :=
     mono_baseRingTensorModule_map f hflat hT _ ((ModuleCat.mono_iff_injective _).1 hM.mono_f)
   have hepi : Epi ((baseRingTensorModule B S hS X (baseRingHomOfMap f)).map
-      (inverseLimitSequence Msys).g) :=
+      (CategoryTheory.inverseLimitSequence Msys).g) :=
     (baseRingTensorModule B S hS X (baseRingHomOfMap f)).map_epi _
   exact { exact := hex, mono_f := hmono, epi_g := hepi }
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

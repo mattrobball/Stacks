@@ -111,7 +111,7 @@ private lemma mem_genericFiber_of_specializes_genericFiber
 private lemma minimal_support_stalk_of_genericFiber
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) [LocallyOfFiniteType f]
-    (F : X.Modules) (hF : F.IsCoherent) (r : ℕ)
+    (F : X.Modules) (hF : (Root.SheafOfModules.IsCoherent F)) (r : ℕ)
     (hK : fiberSupportDimension f F hF (genericPoint (Spec (.of R))) ≤ ((r : ℤ) : EInt))
     (x : X) (ξ : f.fiber (genericPoint (Spec (.of R))))
     (hξ : ξ ∈ SheafOfModules.supp (fiberModule f F (genericPoint (Spec (.of R)))))
@@ -150,7 +150,7 @@ private lemma minimal_support_stalk_of_genericFiber
 private lemma exists_minimalSupportEquiv_genericFiber
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) [LocallyOfFiniteType f]
-    (F : X.Modules) (hF : F.IsCoherent) (r : ℕ)
+    (F : X.Modules) (hF : (Root.SheafOfModules.IsCoherent F)) (r : ℕ)
     (hK : fiberSupportDimension f F hF (genericPoint (Spec (.of R))) ≤ ((r : ℤ) : EInt))
     (x : f.fiber (IsLocalRing.closedPoint R))
     (hδx : fiberPointDimension f (IsLocalRing.closedPoint R) x = (r : ℤ))
@@ -224,7 +224,7 @@ private lemma exists_minimalSupportEquiv_genericFiber
 
 private theorem fiberCycle_apply {R : Type u} [CommRing R] [IsDomain R]
     [IsDiscreteValuationRing R] {X : Scheme.{u}} (f : X ⟶ Spec (.of R))
-    [LocallyOfFiniteType f] (F : X.Modules) (hF : F.IsCoherent) (r : ℕ)
+    [LocallyOfFiniteType f] (F : X.Modules) (hF : (Root.SheafOfModules.IsCoherent F)) (r : ℕ)
     (s : Spec (.of R))
     (hdim : fiberSupportDimension f F hF s ≤ ((r : ℤ) : EInt))
     (x : f.fiber s)
@@ -239,7 +239,7 @@ private theorem fiberCycle_apply {R : Type u} [CommRing R] [IsDomain R]
   let C := fieldChowSituation
     ((Spec (.of R)).residueField s)
   let g := f.fiberToSpecResidueField s
-  have hcoh : (fiberModule f F s).IsCoherent := fiberModule_isCoherent f F s
+  have hcoh : (Root.SheafOfModules.IsCoherent (fiberModule f F s)) := fiberModule_isCoherent f F s
   have hbound : Stacks.Chow.schemeDeltaDimension C
       ((@reducedSupport _ (fiberModule f F s) hcoh).subschemeι ≫ g) ≤
         ((r : ℤ) : EInt) := by
@@ -346,7 +346,7 @@ the support of the generic fibre has delta-dimension at most `r` over `K`, so do
 the special fibre over `kappa`. -/
 private theorem fiberSupportDimension_le_of_genericFibre {R : Type u} [CommRing R] [IsDomain R]
     [IsDiscreteValuationRing R] {X : Scheme.{u}} (f : X ⟶ Spec (.of R))
-    [LocallyOfFiniteType f] (F : X.Modules) (hF : F.IsCoherent)
+    [LocallyOfFiniteType f] (F : X.Modules) (hF : (Root.SheafOfModules.IsCoherent F))
     (hflat : AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom F) (r : ℕ)
     (hK : topologicalKrullDim (SheafOfModules.supp
       (fiberModule f F (genericPoint (Spec (.of R))))) ≤ (r : WithBot ℕ∞))
@@ -372,7 +372,7 @@ parameter cutting out the fibre, the left side is
 of `M`, and the right side is `length_A (M / pi M)`; the identity is Stacks 02QG. -/
 private theorem tsum_specializationCoeff_eq_fiberCycle_apply_of_mem_supp {R : Type u}
     [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of R)) [LocallyOfFiniteType f] (F : X.Modules) (hF : F.IsCoherent)
+    (f : X ⟶ Spec (.of R)) [LocallyOfFiniteType f] (F : X.Modules) (hF : (Root.SheafOfModules.IsCoherent F))
     (hflat : AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom F) (r : ℕ)
     (hK : fiberSupportDimension f F hF (genericPoint (Spec (.of R))) ≤ ((r : ℤ) : EInt))
     (hs : fiberSupportDimension f F hF (IsLocalRing.closedPoint R) ≤ ((r : ℤ) : EInt))
@@ -395,7 +395,7 @@ private theorem tsum_specializationCoeff_eq_fiberCycle_apply_of_mem_supp {R : Ty
   let G := fiberModule f F s
   have : F.IsFiniteType := hF.isFiniteType
   have : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
-  have hG : G.IsCoherent := fiberModule_isCoherent f F s
+  have hG : (Root.SheafOfModules.IsCoherent G) := fiberModule_isCoherent f F s
   have : G.IsFiniteType := hG.isFiniteType
   have : G.IsQuasicoherent := isQuasicoherent_of_isCoherent G
   have hbound : Stacks.Chow.schemeDeltaDimension C
@@ -414,7 +414,7 @@ private theorem tsum_specializationCoeff_eq_fiberCycle_apply_of_mem_supp {R : Ty
   let : Module A M :=
     PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
       (R := X.presheaf) F.val z
-  have : Module.Finite A M := _root_.SheafOfModules.finite_stalk X.sheaf F z
+  have : Module.Finite A M := SheafOfModules.finite_stalk X.sheaf F z
   obtain ⟨a, ha, hreg, hker⟩ := exists_regular_fiber_parameter f F hflat x
   rw [fiberCycle_apply f F hF r s hs x hδx,
     ite_eq_left (show x ∈ SheafOfModules.supp (fiberModule f F s) from hx),
@@ -488,14 +488,14 @@ private theorem tsum_specializationCoeff_eq_fiberCycle_apply_of_mem_supp {R : Ty
           hs
           (e p).val (e p).property.2.1 x hδx p.val (he p).symm a hker]
       exact mul_comm _ _
-    _ = _ := (toNat_finsum_mul_eq_tsum _ (finite_minimal_support (R := A) (M := M))
+    _ = _ := (toNat_finsum_mul_eq_tsum _ (AlgebraicGeometry.finite_minimal_support (R := A) (M := M))
       (fun p ↦ Module.length A (A ⧸ (Ideal.span {a} ⊔ p.asIdeal)))
       (fun p ↦ Module.length (Localization.AtPrime p.asIdeal)
         (LocalizedModule p.asIdeal.primeCompl M)) hsumfin).symm
 
 private theorem specializationCycle_fiberCycle {R : Type u} [CommRing R] [IsDomain R]
     [IsDiscreteValuationRing R] {X : Scheme.{u}} (f : X ⟶ Spec (.of R))
-    [LocallyOfFiniteType f] (F : X.Modules) (hF : F.IsCoherent)
+    [LocallyOfFiniteType f] (F : X.Modules) (hF : (Root.SheafOfModules.IsCoherent F))
     (hflat : AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom F) (r : ℕ)
     (hK : fiberSupportDimension f F hF (genericPoint (Spec (.of R))) ≤ ((r : ℤ) : EInt))
     (hs : fiberSupportDimension f F hF (IsLocalRing.closedPoint R) ≤ ((r : ℤ) : EInt)) :
@@ -624,7 +624,7 @@ theorem specializationCycle_familyAssociatedToModule
         (topologicalKrullDim_supp_fiberModule_le_of_genericFibre f F hflat r hK)
         (IsLocalRing.closedPoint R) := by
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  let hF : F.IsCoherent :=
+  let hF : (Root.SheafOfModules.IsCoherent F) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isQuasicoherent_of_isFiniteType F
   exact ModuleSpecialization.specializationCycle_fiberCycle f F hF hflat r
     (ModuleSpecialization.fiberSupportDimension_le_of_genericFibre f F hF hflat r hK

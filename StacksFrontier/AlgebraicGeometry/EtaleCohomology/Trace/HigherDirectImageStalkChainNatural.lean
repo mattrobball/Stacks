@@ -26,8 +26,8 @@ endomorphism induced by any `φ : G ⟶ G` on `R` to the one induced on `G|_{U_w
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.LAdicTower
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits Opposite _root_.Stacks.CategoryTheory.LAdicTower
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
@@ -35,16 +35,16 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
 /-! ### Whiskering isomorphisms along lifted towers -/
@@ -81,11 +81,11 @@ end Generic
 
 section Chain
 
-variable {U W : B.Scheme} [IsNoetherian U.obj] [IsNoetherian W.obj] (g : U ⟶ W)
+variable {U W : B.Scheme} [AlgebraicGeometry.IsNoetherian U.obj] [AlgebraicGeometry.IsNoetherian W.obj] (g : U ⟶ W)
   [LocallyOfFiniteType (B.inclusion.map g)] [QuasiCompact (B.inclusion.map g)]
-  [IsSeparated (B.inclusion.map g)] (jg : CompactificationOf (Over.mk (B.inclusion.map g)))
+  [IsSeparated (B.inclusion.map g)] (jg : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g)))
   (w : W.obj) [Fintype (W.obj.residueField w)] (hB : B.Contains ((B.inclusion.map g).fiber w))
-  [IsNoetherian ((B.inclusion.map g).fiber w)]
+  [AlgebraicGeometry.IsNoetherian ((B.inclusion.map g).fiber w)]
   [LocallyOfFiniteType ((B.inclusion.map g).fiberToSpecResidueField w)]
   [QuasiCompact ((B.inclusion.map g).fiberToSpecResidueField w)]
   [IsSeparated ((B.inclusion.map g).fiberToSpecResidueField w)]
@@ -97,7 +97,7 @@ variable {U W : B.Scheme} [IsNoetherian U.obj] [IsNoetherian W.obj] (g : U ⟶ W
 abbrev residuePointCohomology : EtaleModules.{u, 0} ℤ_[ℓ] W.obj ⥤ ModuleCat.{u + 1} ℤ_[ℓ] :=
   etaleModuleInverseImage.{u, 0} ℤ_[ℓ] (B.inclusion.map (residueFieldPointHom B w)) ⋙
     compactSupportSheafCohomology ℤ_[ℓ] (𝟙 (Spec (.of (W.obj.residueField w))))
-      (CompactificationOf.ofProper (𝟙 _)) kbar 0
+      (AlgebraicGeometry.CompactificationOf.ofProper (𝟙 _)) kbar 0
 
 /-- The Frobenius of `κ(w)` on `M ↦ H⁰_c(Spec κ̄, i⁻¹ M)`. -/
 abbrev residuePointFrobenius :
@@ -105,7 +105,7 @@ abbrev residuePointFrobenius :
   Functor.whiskerLeft
     (etaleModuleInverseImage.{u, 0} ℤ_[ℓ] (B.inclusion.map (residueFieldPointHom B w)))
     (compactSupportSheafFrobenius ℤ_[ℓ] (𝟙 (Spec (.of (W.obj.residueField w))))
-      (CompactificationOf.ofProper (𝟙 _)) kbar p n hcard 0)
+      (AlgebraicGeometry.CompactificationOf.ofProper (𝟙 _)) kbar p n hcard 0)
 
 /-- The structure morphism of the fibre `U_w` over `κ(w)`, as used by the Leray comparison. -/
 abbrev fibreStructureResidueField : (B.inclusion.map g).fiber w ⟶ Spec (.of
@@ -114,12 +114,12 @@ abbrev fibreStructureResidueField : (B.inclusion.map g).fiber w ⟶ Spec (.of
 
 variable (G : LAdicSheaf.{u, u + 1} B U ℓ) (r : ℕ)
   (hcond : LAdicSheaf.HigherDirectImageShriekCondition B ℓ g jg G r)
-  (jgw : CompactificationOf (Over.mk ((B.inclusion.map g).fiberToSpecResidueField w)))
-  (jU : CompactificationOf (Over.mk (fibreStructureResidueField B g w)))
+  (jgw : AlgebraicGeometry.CompactificationOf (Over.mk ((B.inclusion.map g).fiberToSpecResidueField w)))
+  (jU : AlgebraicGeometry.CompactificationOf (Over.mk (fibreStructureResidueField B g w)))
   (Ψ : (IsLPowerTorsion ℓ ((B.inclusion.map g).fiber w)).ι ⋙
         lowerShriekHomology ℤ_[ℓ] ((B.inclusion.map g).fiberToSpecResidueField w) jgw r ⋙
         compactSupportSheafCohomology ℤ_[ℓ] (𝟙 (Spec (.of (W.obj.residueField w))))
-          (CompactificationOf.ofProper (𝟙 _)) kbar 0 ≅
+          (AlgebraicGeometry.CompactificationOf.ofProper (𝟙 _)) kbar 0 ≅
       (IsLPowerTorsion ℓ ((B.inclusion.map g).fiber w)).ι ⋙
         compactSupportSheafCohomology ℤ_[ℓ] (fibreStructureResidueField B g w) jU kbar r)
 
@@ -130,7 +130,7 @@ abbrev fibreFlatModelTorsionTower :
       etaleModuleInverseImage.{u, 0} ℤ_[ℓ] (B.inclusion.map (fibreι B g w hB)))
     (fun m => ⟨m.unop + 1, by
       change ℓ ^ (m.unop + 1) • 𝟙 ((etaleModuleInverseImage.{u, 0} ℤ_[ℓ]
-        (B.inclusion.map (fibreι B g w hB))).obj (towerObj (LAdicSheaf.padicTower B U ℓ
+        (B.inclusion.map (fibreι B g w hB))).obj (CategoryTheory.towerObj (LAdicSheaf.padicTower B U ℓ
           (LAdicSheaf.flatModel B ℓ G)) m.unop)) = 0
       rw [← CategoryTheory.Functor.map_id, ← Functor.map_nsmul,
         LAdicSheaf.padicTower_annihilated B U ℓ _ m.unop, Functor.map_zero]⟩)
@@ -157,11 +157,11 @@ def higherDirectImageStalkBaseChangeIso :
         (IsLPowerTorsion ℓ ((B.inclusion.map g).fiber w)).ι ⋙
         lowerShriekHomology ℤ_[ℓ] ((B.inclusion.map g).fiberToSpecResidueField w) jgw r ⋙
         compactSupportSheafCohomology ℤ_[ℓ] (𝟙 (Spec (.of (W.obj.residueField w))))
-          (CompactificationOf.ofProper (𝟙 _)) kbar 0 :=
+          (AlgebraicGeometry.CompactificationOf.ofProper (𝟙 _)) kbar 0 :=
   (Functor.isoWhiskerLeft (LAdicSheaf.flatModelTorsionTower G)
     (Functor.isoWhiskerRight (fibreLowerShriekBaseChangeIso B ℓ g jg w hB r jgw)
       (compactSupportSheafCohomology ℤ_[ℓ] (𝟙 (Spec (.of (W.obj.residueField w))))
-        (CompactificationOf.ofProper (𝟙 _)) kbar 0))).symm
+        (AlgebraicGeometry.CompactificationOf.ofProper (𝟙 _)) kbar 0))).symm
 
 /-- The stable images of `n ↦ Rʳ g_! G'ₙ` are the levels of `Rʳ g_! G`, read through
 `M ↦ H⁰_c(Spec κ̄, i⁻¹ M)`. -/
@@ -198,7 +198,7 @@ def higherDirectImageStalkLerayIso :
         (IsLPowerTorsion ℓ ((B.inclusion.map g).fiber w)).ι ⋙
         lowerShriekHomology ℤ_[ℓ] ((B.inclusion.map g).fiberToSpecResidueField w) jgw r ⋙
         compactSupportSheafCohomology ℤ_[ℓ] (𝟙 (Spec (.of (W.obj.residueField w))))
-          (CompactificationOf.ofProper (𝟙 _)) kbar 0 ≅
+          (AlgebraicGeometry.CompactificationOf.ofProper (𝟙 _)) kbar 0 ≅
       fibreFlatModelTorsionTower B ℓ g w hB G ⋙
         (IsLPowerTorsion ℓ ((B.inclusion.map g).fiber w)).ι ⋙
         compactSupportSheafCohomology ℤ_[ℓ] (fibreStructureResidueField B g w) jU kbar r :=
@@ -349,7 +349,7 @@ theorem higherDirectImageStalkBaseChangeIso_naturality :
       fibreFlatModelTowerEnd B ℓ g w hB G φ
         (lowerShriekHomology ℤ_[ℓ] ((B.inclusion.map g).fiberToSpecResidueField w) jgw r ⋙
           compactSupportSheafCohomology ℤ_[ℓ] (𝟙 (Spec (.of (W.obj.residueField w))))
-            (CompactificationOf.ofProper (𝟙 _)) kbar 0) :=
+            (AlgebraicGeometry.CompactificationOf.ofProper (𝟙 _)) kbar 0) :=
   isoWhiskerLeft_lift_isoWhiskerRight_symm_hom_naturality (IsLPowerTorsion ℓ U.obj)
     (LAdicSheaf.padicTower B U ℓ (LAdicSheaf.flatModel B ℓ G))
     (fun m => ⟨m.unop + 1, LAdicSheaf.padicTower_annihilated B U ℓ _ m.unop⟩)
@@ -359,7 +359,7 @@ theorem higherDirectImageStalkBaseChangeIso_naturality :
     (etaleModuleInverseImage.{u, 0} ℤ_[ℓ] (B.inclusion.map (fibreι B g w hB)))
     (lowerShriekHomology ℤ_[ℓ] ((B.inclusion.map g).fiberToSpecResidueField w) jgw r)
     (compactSupportSheafCohomology ℤ_[ℓ] (𝟙 (Spec (.of (W.obj.residueField w))))
-      (CompactificationOf.ofProper (𝟙 _)) kbar 0)
+      (AlgebraicGeometry.CompactificationOf.ofProper (𝟙 _)) kbar 0)
     (fibreLowerShriekBaseChangeIso B ℓ g jg w hB r jgw)
 
 omit [AlgebraicGeometry.IsNoetherian W.obj] [LocallyOfFiniteType (B.inclusion.map g)]
@@ -374,7 +374,7 @@ theorem higherDirectImageStalkLerayIso_naturality :
     fibreFlatModelTowerEnd B ℓ g w hB G φ
         (lowerShriekHomology ℤ_[ℓ] ((B.inclusion.map g).fiberToSpecResidueField w) jgw r ⋙
           compactSupportSheafCohomology ℤ_[ℓ] (𝟙 (Spec (.of (W.obj.residueField w))))
-            (CompactificationOf.ofProper (𝟙 _)) kbar 0) ≫
+            (AlgebraicGeometry.CompactificationOf.ofProper (𝟙 _)) kbar 0) ≫
       (higherDirectImageStalkLerayIso B ℓ g w hB kbar G r jgw jU Ψ).hom =
     (higherDirectImageStalkLerayIso B ℓ g w hB kbar G r jgw jU Ψ).hom ≫
       fibreFlatModelTowerEnd B ℓ g w hB G φ
@@ -585,12 +585,12 @@ theorem higherDirectImageStalkBaseChangeIso_frobenius :
           (Functor.whiskerLeft
             (lowerShriekHomology ℤ_[ℓ] ((B.inclusion.map g).fiberToSpecResidueField w) jgw r)
             (compactSupportSheafFrobenius ℤ_[ℓ] (𝟙 (Spec (.of (W.obj.residueField w))))
-              (CompactificationOf.ofProper (𝟙 _)) kbar p n hcard 0))) := by
+              (AlgebraicGeometry.CompactificationOf.ofProper (𝟙 _)) kbar p n hcard 0))) := by
   exact Functor.whiskerLeft_comp_whiskerRight
     (Functor.whiskerLeft (LAdicSheaf.flatModelTorsionTower G)
       (fibreLowerShriekBaseChangeIso B ℓ g jg w hB r jgw).inv)
     (compactSupportSheafFrobenius ℤ_[ℓ] (𝟙 (Spec (.of (W.obj.residueField w))))
-      (CompactificationOf.ofProper (𝟙 _)) kbar p n hcard 0)
+      (AlgebraicGeometry.CompactificationOf.ofProper (𝟙 _)) kbar p n hcard 0)
 
 omit [AlgebraicGeometry.IsNoetherian W.obj] [LocallyOfFiniteType (B.inclusion.map g)]
   [QuasiCompact (B.inclusion.map g)] [IsSeparated (B.inclusion.map g)]
@@ -605,7 +605,7 @@ theorem higherDirectImageStalkLerayIso_frobenius
         (Functor.whiskerLeft
           (lowerShriekHomology ℤ_[ℓ] ((B.inclusion.map g).fiberToSpecResidueField w) jgw r)
           (compactSupportSheafFrobenius ℤ_[ℓ] (𝟙 (Spec (.of (W.obj.residueField w))))
-            (CompactificationOf.ofProper (𝟙 _)) kbar p n hcard 0)) ≫ Ψ.hom =
+            (AlgebraicGeometry.CompactificationOf.ofProper (𝟙 _)) kbar p n hcard 0)) ≫ Ψ.hom =
       Ψ.hom ≫ Functor.whiskerLeft (IsLPowerTorsion ℓ ((B.inclusion.map g).fiber w)).ι
         (compactSupportSheafFrobenius ℤ_[ℓ]
           (fibreStructureResidueField B g w) jU kbar p n hcard r)) :
@@ -614,7 +614,7 @@ theorem higherDirectImageStalkLerayIso_frobenius
           (Functor.whiskerLeft
             (lowerShriekHomology ℤ_[ℓ] ((B.inclusion.map g).fiberToSpecResidueField w) jgw r)
             (compactSupportSheafFrobenius ℤ_[ℓ] (𝟙 (Spec (.of (W.obj.residueField w))))
-              (CompactificationOf.ofProper (𝟙 _)) kbar p n hcard 0))) ≫
+              (AlgebraicGeometry.CompactificationOf.ofProper (𝟙 _)) kbar p n hcard 0))) ≫
       (higherDirectImageStalkLerayIso B ℓ g w hB kbar G r jgw jU Ψ).hom =
     (higherDirectImageStalkLerayIso B ℓ g w hB kbar G r jgw jU Ψ).hom ≫
       Functor.whiskerLeft (fibreFlatModelTorsionTower B ℓ g w hB G)
@@ -712,7 +712,7 @@ theorem LAdicSheaf.higherDirectImageStalkChainIso_frobenius
         (Functor.whiskerLeft
           (lowerShriekHomology ℤ_[ℓ] ((B.inclusion.map g).fiberToSpecResidueField w) jgw r)
           (compactSupportSheafFrobenius ℤ_[ℓ] (𝟙 (Spec (.of (W.obj.residueField w))))
-            (CompactificationOf.ofProper (𝟙 _)) kbar p n hcard 0)) ≫ Ψ.hom =
+            (AlgebraicGeometry.CompactificationOf.ofProper (𝟙 _)) kbar p n hcard 0)) ≫ Ψ.hom =
       Ψ.hom ≫ Functor.whiskerLeft (IsLPowerTorsion ℓ ((B.inclusion.map g).fiber w)).ι
         (compactSupportSheafFrobenius ℤ_[ℓ]
           (fibreStructureResidueField B g w) jU kbar p n hcard r)) :

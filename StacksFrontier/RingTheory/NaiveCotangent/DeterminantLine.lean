@@ -63,9 +63,10 @@ conormal and cotangent modules of `P` lie in the universe of `B`.
 * [Stacks Project, Tag 00S1](https://stacks.math.columbia.edu/tag/00S1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Algebra
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Algebra _root_.CategoryTheory.Algebra
 
 namespace NaiveCotangent
 
@@ -233,7 +234,7 @@ theorem exists_generators_finite_projective [Algebra.Syntomic A B] :
   have hlci : RingHom.IsLocalCompleteIntersection (algebraMap A B) :=
     (hasTorAmplitude_tfae_syntomic A B (Algebra.Syntomic A B) (by simp)
       (RingHom.IsLocalCompleteIntersection (algebraMap A B)) (by simp)).mp ‹_›
-  exact ⟨n, P, P.cotangent_finite_projective_of_isLocalCompleteIntersection hlci⟩
+  exact ⟨n, P, (Stacks.Algebra.Generators.cotangent_finite_projective_of_isLocalCompleteIntersection P hlci)⟩
 
 /-- `NL_{B/A}` is perfect of Tor-amplitude in `[-1, 0]` as soon as it has a two-term
 presentation by finite projective modules. -/
@@ -291,3 +292,4 @@ theorem detNLPresentationEquiv_deltaNL [Algebra.Syntomic A B] [Algebra.QuasiFini
 end NaiveCotangent
 
 end
+end Stacks

@@ -128,10 +128,10 @@ see `not_hasIdealDevissage_of_isEmpty`. -/
 def HasIdealFiltration (F : X.Modules) : Prop :=
   ∃ (n : ℕ) (G : ℕ → X.Modules) (f : ∀ i, G i ⟶ G (i + 1)),
     (∀ i < n, Mono (f i)) ∧ IsZero (G 0) ∧
-      (∀ i ≤ n, _root_.SheafOfModules.IsCoherent (G i)) ∧
-      (∀ i < n, _root_.SheafOfModules.IsCoherent (cokernel (f i))) ∧
+      (∀ i ≤ n, Root.SheafOfModules.IsCoherent (G i)) ∧
+      (∀ i < n, Root.SheafOfModules.IsCoherent (cokernel (f i))) ∧
       Nonempty (G n ≅ F) ∧
-      ∀ i < n, ∃ (Z : Scheme.{u}) (ι : Z ⟶ X) (_ : IsClosedImmersion ι) (_ : IsIntegral Z)
+      ∀ i < n, ∃ (Z : Scheme.{u}) (ι : Z ⟶ X) (_ : IsClosedImmersion ι) (_ : AlgebraicGeometry.IsIntegral Z)
         (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
         I.toSheafOfModules.IsQuasicoherent ∧
           Nonempty (cokernel (f i) ≅
@@ -151,10 +151,10 @@ so it need not be supplied. -/
 theorem hasIdealFiltration_of_chain {F : X.Modules}
     (n : ℕ) (G : ℕ → X.Modules) (f : ∀ i, G i ⟶ G (i + 1))
     (hmono : ∀ i < n, Mono (f i)) (hzeroG : IsZero (G 0))
-    (hcoh : ∀ i ≤ n, _root_.SheafOfModules.IsCoherent (G i))
+    (hcoh : ∀ i ≤ n, Root.SheafOfModules.IsCoherent (G i))
     (he : Nonempty (G n ≅ F))
     (hquot : ∀ i < n, ∃ (Z : Scheme.{u}) (ι : Z ⟶ X) (_ : IsClosedImmersion ι)
-      (_ : IsIntegral Z) (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
+      (_ : AlgebraicGeometry.IsIntegral Z) (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
       I.toSheafOfModules.IsQuasicoherent ∧
         Nonempty (cokernel (f i) ≅
           (Scheme.Modules.pushforward ι).obj I.toSheafOfModules)) :
@@ -179,7 +179,7 @@ theorem not_hasIdealDevissage_of_isEmpty [IsEmpty X] (F : X.Modules) :
 
 /-- The same statement in the form [Stacks, Tag 01YF] would have to supply. -/
 theorem not_forall_hasIdealDevissage_of_isEmpty [IsEmpty X] :
-    ¬ ∀ F : X.Modules, _root_.SheafOfModules.IsCoherent F → HasIdealDevissage F :=
+    ¬ ∀ F : X.Modules, Root.SheafOfModules.IsCoherent F → HasIdealDevissage F :=
   fun h => not_hasIdealDevissage_of_isEmpty (⊤_ X.Modules) (h _ isCoherent_terminal)
 
 /-- **[Stacks, Tag 01YF], read as `HasIdealDevissage`, is false.** `Spec` of the zero ring is a
@@ -187,8 +187,8 @@ Noetherian scheme with empty underlying space, so it carries a coherent module �
 — for which the predicate fails. The source asserts nothing about a quotient in this case: it
 takes the filtration to have length `0`. -/
 theorem not_forall_isNoetherian_hasIdealDevissage :
-    ¬ ∀ (X : Scheme.{u}) (_ : IsNoetherian X) (F : X.Modules),
-        _root_.SheafOfModules.IsCoherent F → HasIdealDevissage F :=
+    ¬ ∀ (X : Scheme.{u}) (_ : AlgebraicGeometry.IsNoetherian X) (F : X.Modules),
+        Root.SheafOfModules.IsCoherent F → HasIdealDevissage F :=
   fun h => not_forall_hasIdealDevissage_of_isEmpty
     (X := Spec (CommRingCat.of PUnit.{u + 1})) (h _ inferInstance)
 
@@ -215,12 +215,12 @@ variable (P : X.Modules → Prop)
 only below the cut-off `n`, which is all the induction reads. -/
 theorem property_of_monoChain_lt (hzero : P (⊤_ X.Modules))
     (hext : ∀ S : ShortComplex X.Modules, S.ShortExact →
-      _root_.SheafOfModules.IsCoherent S.X₁ → _root_.SheafOfModules.IsCoherent S.X₂ →
-      _root_.SheafOfModules.IsCoherent S.X₃ → P S.X₁ → P S.X₃ → P S.X₂)
+      Root.SheafOfModules.IsCoherent S.X₁ → Root.SheafOfModules.IsCoherent S.X₂ →
+      Root.SheafOfModules.IsCoherent S.X₃ → P S.X₁ → P S.X₃ → P S.X₂)
     {n : ℕ} (G : ℕ → X.Modules) (f : ∀ i, G i ⟶ G (i + 1))
     (hmono : ∀ i < n, Mono (f i)) (hzeroG : IsZero (G 0))
-    (hcoh : ∀ i ≤ n, _root_.SheafOfModules.IsCoherent (G i))
-    (hcoker : ∀ i < n, _root_.SheafOfModules.IsCoherent (cokernel (f i)))
+    (hcoh : ∀ i ≤ n, Root.SheafOfModules.IsCoherent (G i))
+    (hcoker : ∀ i < n, Root.SheafOfModules.IsCoherent (cokernel (f i)))
     (hP : ∀ i < n, P (cokernel (f i))) :
     ∀ m ≤ n, P (G m) := by
   intro m
@@ -241,9 +241,9 @@ theorem property_of_monoChain_lt (hzero : P (⊤_ X.Modules))
 01YG give `P F` for every `F` carrying a filtration as in `HasIdealFiltration`. -/
 theorem property_of_hasIdealFiltration (hzero : P (⊤_ X.Modules))
     (hext : ∀ S : ShortComplex X.Modules, S.ShortExact →
-      _root_.SheafOfModules.IsCoherent S.X₁ → _root_.SheafOfModules.IsCoherent S.X₂ →
-      _root_.SheafOfModules.IsCoherent S.X₃ → P S.X₁ → P S.X₃ → P S.X₂)
-    (hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
+      Root.SheafOfModules.IsCoherent S.X₁ → Root.SheafOfModules.IsCoherent S.X₂ →
+      Root.SheafOfModules.IsCoherent S.X₃ → P S.X₁ → P S.X₃ → P S.X₂)
+    (hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
       (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
       I.toSheafOfModules.IsQuasicoherent →
       P ((Scheme.Modules.pushforward i).obj I.toSheafOfModules))
@@ -267,16 +267,16 @@ This is
 that a proof of [Stacks, Tag 01YF] can actually deliver; the hypothesis of that version is
 false, by `not_forall_isNoetherian_hasIdealDevissage`. -/
 theorem property_of_forall_hasIdealFiltration
-    (hfil : ∀ F : X.Modules, _root_.SheafOfModules.IsCoherent F → HasIdealFiltration F)
+    (hfil : ∀ F : X.Modules, Root.SheafOfModules.IsCoherent F → HasIdealFiltration F)
     (hzero : P (⊤_ X.Modules))
     (hext : ∀ S : ShortComplex X.Modules, S.ShortExact →
-      _root_.SheafOfModules.IsCoherent S.X₁ → _root_.SheafOfModules.IsCoherent S.X₂ →
-      _root_.SheafOfModules.IsCoherent S.X₃ → P S.X₁ → P S.X₃ → P S.X₂)
-    (hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
+      Root.SheafOfModules.IsCoherent S.X₁ → Root.SheafOfModules.IsCoherent S.X₂ →
+      Root.SheafOfModules.IsCoherent S.X₃ → P S.X₁ → P S.X₃ → P S.X₂)
+    (hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
       (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
       I.toSheafOfModules.IsQuasicoherent →
       P ((Scheme.Modules.pushforward i).obj I.toSheafOfModules)) :
-    ∀ F : X.Modules, _root_.SheafOfModules.IsCoherent F → P F :=
+    ∀ F : X.Modules, Root.SheafOfModules.IsCoherent F → P F :=
   fun F hF => property_of_hasIdealFiltration P hzero hext hideal F (hfil F hF)
 
 /-! ### From a chain of subobjects, as in the statement of Tag 01YF -/
@@ -302,10 +302,10 @@ does not include, is derived from the coherence of the terms. -/
 theorem hasIdealFiltration_of_subobjectFiltration {F : X.Modules}
     (n : ℕ) (G : Fin (n + 1) → Subobject F) (hG : Monotone G)
     (hbot : G 0 = ⊥) (htop : G (Fin.last n) = ⊤)
-    (hcoh : ∀ j : Fin (n + 1), _root_.SheafOfModules.IsCoherent (G j : X.Modules))
+    (hcoh : ∀ j : Fin (n + 1), Root.SheafOfModules.IsCoherent (G j : X.Modules))
     (hquot : ∀ j : Fin n, ∃ (Z : Scheme.{u}) (i : Z ⟶ X) (_ : IsClosedImmersion i)
-      (_ : IsIntegral Z) (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
-      _root_.SheafOfModules.IsCoherent I.toSheafOfModules ∧ ¬ IsZero I.toSheafOfModules ∧
+      (_ : AlgebraicGeometry.IsIntegral Z) (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
+      Root.SheafOfModules.IsCoherent I.toSheafOfModules ∧ ¬ IsZero I.toSheafOfModules ∧
         Nonempty (cokernel (Subobject.ofLE (G j.castSucc) (G j.succ) (hG j.castSucc_le_succ)) ≅
           (Scheme.Modules.pushforward i).obj I.toSheafOfModules)) :
     HasIdealFiltration F := by
@@ -319,7 +319,7 @@ theorem hasIdealFiltration_of_subobjectFiltration {F : X.Modules}
     fun i j h => congrArg G (Fin.ext h.symm)
   -- The quotients below the cut-off, transported from the tag's spelling.
   have hq : ∀ i < n, ∃ (Z : Scheme.{u}) (ι : Z ⟶ X) (_ : IsClosedImmersion ι)
-      (_ : IsIntegral Z) (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
+      (_ : AlgebraicGeometry.IsIntegral Z) (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
       I.toSheafOfModules.IsQuasicoherent ∧
         Nonempty (cokernel (Subobject.ofLE (g i) (g (i + 1)) (hstep i)) ≅
           (Scheme.Modules.pushforward ι).obj I.toSheafOfModules) := by
@@ -328,7 +328,7 @@ theorem hasIdealFiltration_of_subobjectFiltration {F : X.Modules}
     obtain ⟨c⟩ := cokernel_ofLE_congr (hg i _ (by simp [hi.le])) (hg _ _ (by simp; omega))
       (hstep i)
       (hG (Fin.castSucc_le_succ ⟨i, hi⟩))
-    exact ⟨Z, ι, hι, hZ, I, @_root_.isQuasicoherent_of_isCoherent _ _ _ _ hIcoh, ⟨c.trans e⟩⟩
+    exact ⟨Z, ι, hι, hZ, I, @isQuasicoherent_of_isCoherent _ _ _ _ hIcoh, ⟨c.trans e⟩⟩
   refine hasIdealFiltration_of_chain n (fun i => (g i : X.Modules))
     (fun i => Subobject.ofLE (g i) (g (i + 1)) (hstep i)) (fun i _ => inferInstance) ?_
     (fun i _ => hcoh _) ?_ hq

@@ -41,17 +41,19 @@ being fibred in groupoids over `(Sch/S)_fppf`, and it is stated in that generali
 * [Stacks Project, Tag 03DA](https://stacks.math.columbia.edu/tag/03DA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳]
-  {p : 𝒳 ⥤ BigFppfOver B S hS} {hp : p.IsFiberedInGroupoids}
+  {p : 𝒳 ⥤ BigFppfOver B S hS} {hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)}
 
 /-- **Stacks 06WV (7).**  Let `𝒳` be a category fibred in groupoids over `(Sch/S)_fppf`, for
 instance an algebraic stack, and let `0 → 𝓕₁ → 𝓕₂ → 𝓕₃ → 0` be a short exact sequence in
@@ -67,11 +69,11 @@ exact sequence on `(Sch/U)_fppf`, whose middle term is quasi-coherent by Stacks 
   stack"]
 theorem isQuasicoherentOnSite_X₂_of_shortExact
     {C : ShortComplex (SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf))}
-    (hC : C.ShortExact) (h₁ : C.X₁.IsQuasicoherentOnSite) (h₃ : C.X₃.IsQuasicoherentOnSite) :
-    C.X₂.IsQuasicoherentOnSite := by
+    (hC : C.ShortExact) (h₁ : (SheafOfModules.IsQuasicoherentOnSite C.X₁)) (h₃ : (SheafOfModules.IsQuasicoherentOnSite C.X₃)) :
+    (SheafOfModules.IsQuasicoherentOnSite C.X₂) := by
   have := Stack.hasSheafify_associatedTopology_siteKind B S hS p hp .fppf
   have := (have : ∀ x : 𝒳, EssentiallySmall.{u} (Over x) := essentiallySmall_over B S hS p hp
-    GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_of_essentiallySmall_over.{u}
+    CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_of_essentiallySmall_over.{u}
       (BigFppfOver.associatedTopology B S hS p .fppf))
   rw [isQuasicoherentOnSite_iff_forall_objectInverseImage] at h₁ h₃ ⊢
   intro x
@@ -100,3 +102,4 @@ instance isClosedUnderExtensions_isQuasicoherentOnSite :
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

@@ -61,10 +61,11 @@ available in this library.
 * [Stacks Project, Tag 0A23](https://stacks.math.columbia.edu/tag/0A23): curves.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Order TopologicalSpace WithZero
-open AlgebraicGeometry AlgebraicGeometry.Scheme
+open _root_.CategoryTheory Order _root_.TopologicalSpace WithZero
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 universe u
 
@@ -153,3 +154,4 @@ end IsCurve
 end AlgebraicGeometry
 
 end
+end Stacks

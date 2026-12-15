@@ -53,7 +53,7 @@ category, where the derived internal hom and the derived pullback defining it li
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -65,7 +65,7 @@ namespace Stacks.Duality
 
 namespace NormalizedOnOpens
 
-variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → CompactificationOf (Over.mk f))
+variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → AlgebraicGeometry.CompactificationOf (Over.mk f))
   {X Y S : Scheme.{u}} {f : X ⟶ Y} {q : Y ⟶ S} {p : X ⟶ S}
   {hp : IsFiniteTypeOverNoetherian p} {hq : IsFiniteTypeOverNoetherian q}
   {ωS : quasiCoherentDerivedCategoryPlusOfModel.{u, u} S}
@@ -99,45 +99,45 @@ theorem newShriekStructureSheaf_spec :
     -- Lemma 0BV5
     (∀ (x : X) (d : ℕ), topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = (d : WithBot ℕ∞) →
       ∀ i : ℤ, Nontrivial (((@DerivedCategory.homologyFunctor X.Modules _ _
-        (PerfectApproximation.standardModel X) i).obj
+        (AlgebraicGeometry.PerfectApproximation.standardModel X) i).obj
           (newShriekStructureSheaf c f 𝒦X 𝒦Y)).presheaf.stalk x) → -(d : ℤ) ≤ i) ∧
     -- Lemma 0BV6
     (Flat f →
       (∀ (x : X) (d : ℕ),
         topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = (d : WithBot ℕ∞) →
         ∀ i : ℤ, Nontrivial (((@DerivedCategory.homologyFunctor X.Modules _ _
-          (PerfectApproximation.standardModel X) i).obj
+          (AlgebraicGeometry.PerfectApproximation.standardModel X) i).obj
             (newShriekStructureSheaf c f 𝒦X 𝒦Y)).presheaf.stalk x) → -(d : ℤ) ≤ i ∧ i ≤ 0) ∧
       ∀ d : ℕ, (∀ y : Y, topologicalKrullDim (f.fiber y) ≤ (d : WithBot ℕ∞)) →
         letI := HasDerivedCategory.standard (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace)
         letI := HasDerivedCategory.standard
-          (StrictlyPerfect.OXMod.{u, u} (RingedSpace.inverseImage Y.toRingedSpace f.base))
+          (StrictlyPerfect.OXMod.{u, u} (AlgebraicGeometry.RingedSpace.inverseImage Y.toRingedSpace f.base))
         Stacks.Cohomology.TorAmplitude.HasTorAmplitude
-          (RingedSpace.inverseImage Y.toRingedSpace f.base)
-          ((Scheme.Hom.derivedScalarRestriction f).obj (newShriekStructureSheaf c f 𝒦X 𝒦Y))
+          (AlgebraicGeometry.RingedSpace.inverseImage Y.toRingedSpace f.base)
+          ((AlgebraicGeometry.Scheme.Hom.derivedScalarRestriction f).obj (newShriekStructureSheaf c f 𝒦X 𝒦Y))
           (-(d : ℤ)) 0) ∧
     -- Lemma 0BV7
     (Flat f → LocallyQuasiFinite f →
-      letI := PerfectApproximation.standardModel X
-      ∃ ω : X.Modules, ω.IsCoherent ∧ IsFlatOver f.toLRSHom.toShHom ω ∧
+      letI := AlgebraicGeometry.PerfectApproximation.standardModel X
+      ∃ ω : X.Modules, (Root.SheafOfModules.IsCoherent ω) ∧ AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom ω ∧
         Nonempty ((newShriekStructureSheaf c f 𝒦X 𝒦Y : DerivedCategory X.Modules) ≅
           (DerivedCategory.singleFunctor X.Modules 0).obj ω)) ∧
     -- Lemma 0BV8
-    (∀ hCM : f.IsCohenMacaulay
-        (isLocallyNoetherian_fiber_of_isFiniteTypeOverNoetherian (hp := hp) hpe),
-      letI h := (isCohenMacaulay_iff_flat_and_fibers f
+    (∀ hCM : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f
+        (isLocallyNoetherian_fiber_of_isFiniteTypeOverNoetherian (hp := hp) hpe)),
+      letI h := (AlgebraicGeometry.isCohenMacaulay_iff_flat_and_fibers f
         (isLocallyNoetherian_fiber_of_isFiniteTypeOverNoetherian (hp := hp) hpe)).mp hCM
       letI : Flat f := h.1
       letI := locallyOfFinitePresentation_of_isFiniteTypeOverNoetherian (hp := hp) (hq := hq) hpe
-      letI := PerfectApproximation.standardModel X
-      ∃ ω : X.Modules, ω.IsCoherent ∧ IsFlatOver f.toLRSHom.toShHom ω ∧
+      letI := AlgebraicGeometry.PerfectApproximation.standardModel X
+      ∃ ω : X.Modules, (Root.SheafOfModules.IsCoherent ω) ∧ AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom ω ∧
         ∀ d : ℕ,
-          letI := PerfectApproximation.standardModel (relativeDimensionOpen f h.2 d).toScheme
-          Nonempty ((Scheme.Modules.restrictFunctor (relativeDimensionOpen f h.2 d).ι
+          letI := AlgebraicGeometry.PerfectApproximation.standardModel (AlgebraicGeometry.relativeDimensionOpen f h.2 d).toScheme
+          Nonempty ((Scheme.Modules.restrictFunctor (AlgebraicGeometry.relativeDimensionOpen f h.2 d).ι
               ).mapDerivedCategory.obj
                 (newShriekStructureSheaf c f 𝒦X 𝒦Y : DerivedCategory X.Modules) ≅
             ((DerivedCategory.singleFunctor _ 0).obj
-              ((Scheme.Modules.restrictFunctor (relativeDimensionOpen f h.2 d).ι).obj ω))⟦
+              ((Scheme.Modules.restrictFunctor (AlgebraicGeometry.relativeDimensionOpen f h.2 d).ι).obj ω))⟦
                 (d : ℤ)⟧)) :=
   ⟨fun x d hd i hi =>
       neg_fibreDim_le_of_nontrivial_stalk_homology_newShriek c 𝒦X 𝒦Y hpe hωS x d hd i hi,

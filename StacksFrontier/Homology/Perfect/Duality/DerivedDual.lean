@@ -59,10 +59,11 @@ composed with the canonical identification of `H⁰(X)` with `Hom_{D(A)}(A[0], X
 * [Stacks Project, Tag 07VI](https://stacks.math.columbia.edu/tag/07VI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory CochainComplex CochainComplex.HomComplex
-  HomologicalComplex
+open _root_.CategoryTheory MonoidalCategory _root_.CochainComplex CochainComplex.HomComplex
+  _root_.HomologicalComplex
 
 universe u v w
 
@@ -240,23 +241,23 @@ def cochainSingleEquiv (P : CochainComplex (ModuleCat R) ℤ)
 
 theorem homComplex_unit_finite_projective (P : CochainComplex (ModuleCat R) ℤ)
     [∀ i, Module.Finite R (P.X i)] [∀ i, Module.Projective R (P.X i)] (n : ℤ) :
-    Module.Finite R ((HomComplexR R P (𝟙_ _)).X n) ∧
-      Module.Projective R ((HomComplexR R P (𝟙_ _)).X n) := by
+    Module.Finite R ((Stacks.CochainComplex.HomComplexR R P (𝟙_ _)).X n) ∧
+      Module.Projective R ((Stacks.CochainComplex.HomComplexR R P (𝟙_ _)).X n) := by
   let e := cochainSingleEquiv P (ModuleCat.of R R) n
   exact ⟨Module.Finite.equiv e.symm, Module.Projective.of_equiv e.symm⟩
 
 private theorem homComplex_unit_isZero (P : CochainComplex (ModuleCat R) ℤ)
     (n : ℤ) (h : CategoryTheory.Limits.IsZero (P.X (-n))) :
-    CategoryTheory.Limits.IsZero ((HomComplexR R P (𝟙_ _)).X n) := by
+    CategoryTheory.Limits.IsZero ((Stacks.CochainComplex.HomComplexR R P (𝟙_ _)).X n) := by
   let e := cochainSingleEquiv P (ModuleCat.of R R) n
   have : Subsingleton (P.X (-n)) := ModuleCat.subsingleton_of_isZero h
-  have : Subsingleton ((HomComplexR R P (𝟙_ _)).X n) := e.injective.subsingleton
+  have : Subsingleton ((Stacks.CochainComplex.HomComplexR R P (𝟙_ _)).X n) := e.injective.subsingleton
   exact ModuleCat.isZero_of_subsingleton _
 
 theorem homComplex_unit_bounded (P : CochainComplex (ModuleCat R) ℤ)
     (a b : ℤ) [P.IsStrictlyGE a] [P.IsStrictlyLE b] :
-    (HomComplexR R P (𝟙_ _)).IsStrictlyGE (-b) ∧
-      (HomComplexR R P (𝟙_ _)).IsStrictlyLE (-a) := by
+    (Stacks.CochainComplex.HomComplexR R P (𝟙_ _)).IsStrictlyGE (-b) ∧
+      (Stacks.CochainComplex.HomComplexR R P (𝟙_ _)).IsStrictlyLE (-a) := by
   constructor
   · rw [CochainComplex.isStrictlyGE_iff]
     intro n hn
@@ -276,7 +277,7 @@ variable {R : Type u} [CommRing R]
 of flat modules is K-flat. -/
 theorem kFlatOfFlat
     (P : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ) (d : ℤ) [P.IsStrictlyLE d]
-    [∀ n : ℤ, Module.Flat (ULift.{v} R) (P.X n)] : P.KFlat :=
+    [∀ n : ℤ, Module.Flat (ULift.{v} R) (P.X n)] : (Stacks.CochainComplex.KFlat P) :=
   CochainComplex.KFlat.kFlat_of_flat.{max u v, max u v} P d
 
 end KFlatInputs
@@ -484,3 +485,4 @@ theorem exists_extZeroEquiv_of
 end StacksDraft.Perfect
 
 end
+end Stacks

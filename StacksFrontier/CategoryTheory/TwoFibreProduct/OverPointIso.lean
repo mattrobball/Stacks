@@ -38,9 +38,10 @@ products, which is computed on the section named by an object.
 * [Stacks Project, Tag 02ZW](https://stacks.math.columbia.edu/tag/02ZW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -200,3 +201,4 @@ end Presheaf
 end CategoryTheory.TwoFibreProductOver
 
 end
+end Stacks

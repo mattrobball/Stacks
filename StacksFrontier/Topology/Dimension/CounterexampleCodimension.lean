@@ -61,6 +61,7 @@ strictly increasing chain of irreducible closed subsets starting at `{0}`.
   closed subset of infinite codimension.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TopologicalSpace
@@ -405,3 +406,4 @@ theorem noetherianSpace_and_coheight_zeroAsIC_eq_top :
 end X
 
 end
+end Stacks

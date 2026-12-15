@@ -76,9 +76,10 @@ private plumbing of this file and nothing downstream unfolds it.
 * [Stacks Project, Tag 09QI](https://stacks.math.columbia.edu/tag/09QI), direct sums in `D(A, d)`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace DifferentialGradedModule
 
@@ -101,7 +102,7 @@ variable {D : Type u₂} [Category.{u₁} D]
 subset of the index type. -/
 private lemma exists_factorization_through_finite_cofan [Preadditive D] [HasFiniteCoproducts D]
     {J : Type u} (G : J → D) (c : Cocone (Discrete.functor G)) (hS : IsColimit c)
-    {E : D} (hE : IsCompactObject.{u} E) (f : E ⟶ c.pt) :
+    {E : D} (hE : CategoryTheory.IsCompactObject.{u} E) (f : E ⟶ c.pt) :
     ∃ (s : Finset J) (g : E ⟶ ∐ fun j : s => G j.val),
       g ≫ Limits.Sigma.desc (fun j : s => c.ι.app (Discrete.mk j.val)) = f := by
   classical
@@ -752,7 +753,7 @@ graded modules factors through the image of a finite subsum: direct sums in `D(A
 sums of modules (**Tag 09QI**). -/
 lemma exists_factorization_through_finite_coproduct_in_derived {I : Type u}
     (G : I → DifferentialGradedModule.{u, u, u} A) (E : derivedCategory' A)
-    [IsCompactObject.{u} E]
+    [CategoryTheory.IsCompactObject.{u} E]
     (f : E ⟶ (toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj (∐ G)) :
     ∃ (s : Finset I) (g : E ⟶ (toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj
         (∐ fun j : s => G j.val)),
@@ -762,7 +763,7 @@ lemma exists_factorization_through_finite_coproduct_in_derived {I : Type u}
   let Q := toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q
   obtain ⟨s, g, hg⟩ := exists_factorization_through_finite_cofan
     (fun j => Q.obj (G j)) (Cofan.mk _ fun j => Q.map (Limits.Sigma.ι G j))
-    (isColimitOfHasCoproductOfPreservesColimit Q G) ‹IsCompactObject.{u} E› f
+    (isColimitOfHasCoproductOfPreservesColimit Q G) ‹CategoryTheory.IsCompactObject.{u} E› f
   refine ⟨s, g ≫ (PreservesCoproduct.iso Q (fun j : s => G j.val)).inv, ?_⟩
   rw [Category.assoc, PreservesCoproduct.iso_inv, sigmaComparison_map_desc]
   exact hg
@@ -770,3 +771,4 @@ lemma exists_factorization_through_finite_coproduct_in_derived {I : Type u}
 end DifferentialGradedModule
 
 end
+end Stacks

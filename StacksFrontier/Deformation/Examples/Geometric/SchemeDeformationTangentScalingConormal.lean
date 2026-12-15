@@ -75,9 +75,10 @@ dual-number object.
 * [Stacks Project, Tag 0CK2](https://stacks.math.columbia.edu/tag/0CK2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
@@ -228,3 +229,4 @@ theorem conormalSelfMap_tangentScaling_eq_smul
 end Deformation.Examples
 
 end
+end Stacks

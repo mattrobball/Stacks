@@ -81,7 +81,7 @@ omit hτ in
 /-- On `Z(t)` the section `j^* σ` is killed by `j^* τ`. -/
 theorem pullback_τ_app_pullbackGlobalSections :
     ((Scheme.Modules.pullback (hyperplane τ σ).subschemeι).map τ).app ⊤
-        (pullbackGlobalSections (hyperplane τ σ).subschemeι E σ) = 0 := by
+        (AlgebraicGeometry.pullbackGlobalSections (hyperplane τ σ).subschemeι E σ) = 0 := by
   rw [pullback_map_app_pullbackGlobalSections]
   exact (Stacks.Divisors.pullbackSection_eq_zero_iff_factorsThrough_zeroScheme Y L _
     (hyperplane τ σ).subschemeι).2 ⟨𝟙 _, by simp⟩
@@ -91,7 +91,7 @@ omit hτ in
 theorem exists_liftSection :
     ∃ s' : Γ(liftModule τ σ, ⊤),
       (kernel.ι ((Scheme.Modules.pullback (hyperplane τ σ).subschemeι).map τ)).app ⊤ s' =
-        pullbackGlobalSections (hyperplane τ σ).subschemeι E σ :=
+        AlgebraicGeometry.pullbackGlobalSections (hyperplane τ σ).subschemeι E σ :=
   Stacks.SheafOfModules.exists_kernel_section _ (Opposite.op ⊤) _
     (pullback_τ_app_pullbackGlobalSections τ σ)
 
@@ -103,20 +103,20 @@ omit hτ in
 theorem kernel_ι_app_liftSection :
     (kernel.ι ((Scheme.Modules.pullback (hyperplane τ σ).subschemeι).map τ)).app ⊤
         (liftSection τ σ) =
-      pullbackGlobalSections (hyperplane τ σ).subschemeι E σ :=
+      AlgebraicGeometry.pullbackGlobalSections (hyperplane τ σ).subschemeι E σ :=
   (exists_liftSection τ σ).choose_spec
 
 /-- If `K.subscheme` factors through `I.subscheme`, then `I ≤ K`. -/
 private theorem le_of_subschemeι_factorsThrough {X : Scheme.{u}} {I K : X.IdealSheafData}
     (h : ∃ g : K.subscheme ⟶ I.subscheme, g ≫ I.subschemeι = K.subschemeι) : I ≤ K := by
-  have := (_root_.AlgebraicGeometry.factorsThrough_ideal_iff_ideal_le_ker _ _).1 h
+  have := (AlgebraicGeometry.factorsThrough_ideal_iff_ideal_le_ker _ _).1 h
   rwa [Scheme.IdealSheafData.ker_subschemeι] at this
 
 /-- For `f : T ⟶ Z(t)`, `f^* σ'` vanishes exactly when `(f ≫ j)^* σ` does. -/
 theorem pullbackGlobalSections_liftSection_eq_zero_iff {T : Scheme.{u}}
     (f : T ⟶ (hyperplane τ σ).subscheme) :
-    pullbackGlobalSections f (liftModule τ σ) (liftSection τ σ) = 0 ↔
-      pullbackGlobalSections (f ≫ (hyperplane τ σ).subschemeι) E σ = 0 := by
+    AlgebraicGeometry.pullbackGlobalSections f (liftModule τ σ) (liftSection τ σ) = 0 ↔
+      AlgebraicGeometry.pullbackGlobalSections (f ≫ (hyperplane τ σ).subschemeι) E σ = 0 := by
   set j := (hyperplane τ σ).subschemeι
   set ι := kernel.ι ((Scheme.Modules.pullback j).map τ)
   have hmono : Mono ((Scheme.Modules.pullback f).map ι) :=
@@ -146,7 +146,7 @@ theorem zeroSchemeOfSection_liftSection (r : ℕ)
     refine (pullbackGlobalSections_eq_zero_iff_factorsThrough E (r + 2) σ _).2 ?_
     exact ⟨Stacks.Chow.comapSubschemeMap I j, Stacks.Chow.comapSubschemeMap_comp_subschemeι I j⟩
   · have h : I ≤ (I'.subschemeι ≫ j).ker := by
-      refine (_root_.AlgebraicGeometry.factorsThrough_ideal_iff_ideal_le_ker I _).1 ?_
+      refine (AlgebraicGeometry.factorsThrough_ideal_iff_ideal_le_ker I _).1 ?_
       refine (pullbackGlobalSections_eq_zero_iff_factorsThrough E (r + 2) σ _).1 ?_
       exact (pullbackGlobalSections_liftSection_eq_zero_iff τ σ _).1
         (pullbackGlobalSections_subschemeι_eq_zero (liftModule τ σ) (r + 1) (liftSection τ σ))

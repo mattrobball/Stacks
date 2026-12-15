@@ -142,11 +142,11 @@ theorem toNat_relativeDimension_le_topologicalKrullDim_of_mem (C : ChowSituation
     (hx : x ∈ S) :
     (((relativeDimension C.dimensionFunction f x).toNat : ℕ) : WithBot ℕ∞) ≤
       topologicalKrullDim S := by
-  have hint := Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x
+  have hint := AlgebraicGeometry.Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x
   set I : X.IdealSheafData :=
     Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X)) with hI
   have hgen : I.subschemeι (genericPoint I.subscheme) = x :=
-    Scheme.IdealSheafData.subschemeι_genericPoint_vanishingIdeal_closure x
+    AlgebraicGeometry.Scheme.IdealSheafData.subschemeι_genericPoint_vanishingIdeal_closure x
   have hdim : topologicalKrullDim I.subscheme =
       (((relativeDimension C.dimensionFunction f x).toNat : ℕ) : WithBot ℕ∞) := by
     rw [topologicalKrullDim_eq_relativeDimension_toNat C hδ f I.subschemeι
@@ -179,7 +179,7 @@ ambient integral scheme.**
 `dim_δ` is by definition the supremum over the components; nonemptiness of `D` is what makes that
 supremum a supremum over a nonempty type, hence equal to the common value rather than to `⊥`. -/
 theorem schemeDeltaDimension_subscheme_of_isEffectiveCartierDivisor (C : ChowSituation.{u})
-    {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] [IsIntegral X] (D : X.IdealSheafData)
+    {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] [AlgebraicGeometry.IsIntegral X] (D : X.IdealSheafData)
     (hD : Stacks.Divisors.IsEffectiveCartierDivisor D) [Nonempty D.subscheme] :
     schemeDeltaDimension C (D.subschemeι ≫ f) = schemeDeltaDimension C f + (-1 : ℤ) := by
   have hne : Nonempty (irreducibleComponents (D.subscheme : Type u)) := by
@@ -207,7 +207,7 @@ the upper one through [Stacks, Tag 02QO] read as a bound
 irreducible component of `D`, whose coheight in `X` is one by [Stacks, Tag 0BCN]. -/
 theorem topologicalKrullDim_subscheme_eq_of_isEffectiveCartierDivisor (C : ChowSituation.{u})
     [JacobsonSpace C.S] (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0)
-    {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] [IsIntegral X] (D : X.IdealSheafData)
+    {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] [AlgebraicGeometry.IsIntegral X] (D : X.IdealSheafData)
     (hD : Stacks.Divisors.IsEffectiveCartierDivisor D) [Nonempty D.subscheme] {d : ℕ}
     (hn : schemeDeltaDimension C f = (((d + 1 : ℕ) : ℤ) : EInt)) :
     topologicalKrullDim (D.subscheme : Type u) = (d : WithBot ℕ∞) := by
@@ -224,7 +224,7 @@ theorem topologicalKrullDim_subscheme_eq_of_isEffectiveCartierDivisor (C : ChowS
   have hco : Order.coheight (D.subschemeι.base hW.1.genericPoint) = 1 := by
     exact_mod_cast
       (ringKrullDim_stalk_eq_coheight (D.subschemeι.base hW.1.genericPoint)).symm.trans
-        (ringKrullDim_stalk_eq_one_of_isEffectiveCartierDivisor D hD hW.1.genericPoint
+        (AlgebraicGeometry.ringKrullDim_stalk_eq_one_of_isEffectiveCartierDivisor D hD hW.1.genericPoint
           ⟨⟨W, hW⟩, hW.1.isGenericPoint_genericPoint (isClosed_of_mem_irreducibleComponents W hW)⟩)
   have hrel : relativeDimension C.dimensionFunction f
       (D.subschemeι.base hW.1.genericPoint) = ((d + 1 : ℕ) : ℤ) - 1 :=
@@ -255,7 +255,7 @@ This is the shape an induction on the dimension of a variety consumes: the ambie
 pinned by an equality at `d + 1` and the divisor's dimension comes out as the equality at `d`,
 with no case analysis. -/
 theorem topologicalKrullDim_subscheme_eq_of_isEffectiveCartierDivisor_field {k : Type u} [Field k]
-    {X : Scheme.{u}} (f : X ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType f] [IsIntegral X]
+    {X : Scheme.{u}} (f : X ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType f] [AlgebraicGeometry.IsIntegral X]
     (D : X.IdealSheafData) (hD : Stacks.Divisors.IsEffectiveCartierDivisor D)
     [Nonempty D.subscheme] {d : ℕ}
     (hdim : topologicalKrullDim X = ((d + 1 : ℕ) : WithBot ℕ∞)) :
@@ -279,7 +279,7 @@ Nonemptiness is still a hypothesis and is still not removable: on projective spa
 a line bundle has nonempty zero scheme, but on an affine scheme a unit section has empty zero
 scheme while being nonzero. -/
 theorem topologicalKrullDim_zeroScheme_eq_of_ne_zero {k : Type u} [Field k] {X : Scheme.{u}}
-    [IsIntegral X] (f : X ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType f] (L : X.Modules)
+    [AlgebraicGeometry.IsIntegral X] (f : X ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType f] (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (s : Γ(L, ⊤)) (hs : s ≠ 0)
     [Nonempty (Stacks.Divisors.zeroScheme X L s).subscheme] {d : ℕ}

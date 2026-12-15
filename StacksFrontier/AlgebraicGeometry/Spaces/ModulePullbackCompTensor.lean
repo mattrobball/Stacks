@@ -55,9 +55,10 @@ transports at the concrete small étale ringed topoi instead does not terminate.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules (pushforwardModules pullbackAdjPushforwardModules)
 
@@ -83,10 +84,11 @@ theorem CategoryTheory.Functor.comp_hom_app_eq_of_eqToIso
   simpa [Functor.compIsoCongr] using key M
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y Z : AlgebraicSpaces B S hS}
 
 /-- The composition comparison `smallToposMorphismTypeU_comp` of the small étale direct images of
@@ -114,7 +116,7 @@ theorem fSharpSetComp_smallEtaleCompPushforwardIso (f : X ⟶ Y) (g : Y ⟶ Z) :
     Stacks.Sheaves.RingedToposModules.fSharpSetComp (smallEtaleRingedToposModulesHom B S hS f)
         (smallEtaleRingedToposModulesHom B S hS g) ≫
       (smallEtaleCompPushforwardIso B S hS f g).hom.app
-        (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O).ringSheaf =
+        (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O)) =
     Stacks.Sheaves.RingedToposModules.fSharpSet
       (smallEtaleRingedToposModulesHom B S hS (f ≫ g)) := by
   have h1 := RingedToposHom.comp_fSharp_forget
@@ -155,7 +157,7 @@ theorem modulePushforwardIso_comp_modulePushforwardCompIso (f : X ⟶ Y) (g : Y 
         (modulePushforwardCompIso B S hS f g).hom.app M =
       (smallEtalePushforwardModulesCompIso B S hS f g).hom.app M ≫
         (modulePushforwardIso B S hS (f ≫ g)).hom.app M :=
-  Functor.comp_hom_app_eq_of_eqToIso
+  CategoryTheory.Functor.comp_hom_app_eq_of_eqToIso
     (smallEtaleRingedToposHom B S hS f).pushforwardModulesIso
     (smallEtaleRingedToposHom B S hS g).pushforwardModulesIso
     (smallEtaleRingedToposHom B S hS (f ≫ g)).pushforwardModulesIso
@@ -208,9 +210,10 @@ theorem modulePullbackCompIso_eq_pullbackModulesCompIso (f : X ⟶ Y) (g : Y ⟶
     modulePullbackAdjunction_eq_ofNatIsoRight B S hS f,
     modulePullbackAdjunction_eq_ofNatIsoRight B S hS g,
     modulePullbackAdjunction_eq_ofNatIsoRight B S hS (f ≫ g)]
-  exact Adjunction.leftAdjointUniq_ofNatIsoRight_comp_eq_symm _ _ _ _ _ _ _ _
+  exact CategoryTheory.Adjunction.leftAdjointUniq_ofNatIsoRight_comp_eq_symm _ _ _ _ _ _ _ _
     (modulePushforwardIso_comp_modulePushforwardCompIso B S hS f g)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

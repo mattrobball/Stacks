@@ -86,7 +86,7 @@ of building it from `h` and `hr`.
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
 open Stacks.AlgebraicGeometry.ProjSheafFunctoriality
-open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistSheafOfModules
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistSheafOfModules
   degreeSection multiplyHomogeneousSections multiplyHomogeneousSections')
 open Stacks.AlgebraicGeometry.ProjTwistedSections (homogeneousScalarTwistedSections)
 

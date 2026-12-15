@@ -39,6 +39,7 @@ is how the proof goes. Stacks Tag 0EBV, with `A` acting on the target factor, is
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 universe u v
@@ -152,3 +153,4 @@ theorem free_of_frobenius_baseChange_equiv
         ((IsLocalRing.maximalIdeal_sq_lt_maximalIdeal A).mpr h)
     let := hfield.toField
     infer_instance
+end Stacks

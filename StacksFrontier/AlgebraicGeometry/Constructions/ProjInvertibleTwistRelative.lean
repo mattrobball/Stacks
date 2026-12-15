@@ -66,11 +66,11 @@ variable {S : Scheme.{u}} (L : S.Modules)
   [Stacks.SheafOfModules.IsInvertible S.sheaf.obj S.ringCatSheaf.property L]
 
 /-- The `n`-th integer tensor power of the twisting module. -/
-abbrev tp (n : ℤ) : SheafOfModules.{u} (structureSheaf S.sheaf.obj S.ringCatSheaf.property) :=
+abbrev tp (n : ℤ) : SheafOfModules.{u} (TensorSheafification.structureSheaf S.sheaf.obj S.ringCatSheaf.property) :=
   TensorPower.tensorPower S.sheaf.obj S.ringCatSheaf.property L n
 
 /-- The multiplication of the Laurent algebra of the twisting module, on local sections. -/
-abbrev lmul (n m : ℤ) : (tp L n).BilinearMap (tp L m) (tp L (n + m)) :=
+abbrev lmul (n m : ℤ) : (SheafOfModules.BilinearMap (tp L n) (tp L m) (tp L (n + m))) :=
   TensorPower.mulBilinear S.sheaf.obj S.ringCatSheaf.property L n m
 
 /-- Reindexing a tensor power along an equality of exponents. -/
@@ -156,7 +156,7 @@ theorem heq_powSec_mul (ℓ : (tp L 1).sections) (U : (Opens S)ᵒᵖ) :
 
 /-- The morphism `𝒪_S ⟶ ℒ^{⊗ d}` determined by the `d`-th power of `ℓ`. -/
 def powHom (ℓ : (tp L 1).sections) (d : ℕ) :
-    SheafOfModules.unit (structureSheaf S.sheaf.obj S.ringCatSheaf.property) ⟶ tp L (d : ℤ) :=
+    SheafOfModules.unit (TensorSheafification.structureSheaf S.sheaf.obj S.ringCatSheaf.property) ⟶ tp L (d : ℤ) :=
   (tp L (d : ℤ)).unitHomEquiv.symm (powSec L ℓ d)
 
 /-- The morphism determined by the `d`-th power of `ℓ` sends the unit section to that power. -/
@@ -170,8 +170,8 @@ theorem powHom_app (ℓ : (tp L 1).sections) (d : ℕ) (U : (Opens S)ᵒᵖ) :
 
 /-- **Two morphisms out of the structure sheaf agree as soon as they agree on the unit section
 over every open.** -/
-theorem unitHom_ext {M : SheafOfModules.{u} (structureSheaf S.sheaf.obj S.ringCatSheaf.property)}
-    (f g : SheafOfModules.unit (structureSheaf S.sheaf.obj S.ringCatSheaf.property) ⟶ M)
+theorem unitHom_ext {M : SheafOfModules.{u} (TensorSheafification.structureSheaf S.sheaf.obj S.ringCatSheaf.property)}
+    (f g : SheafOfModules.unit (TensorSheafification.structureSheaf S.sheaf.obj S.ringCatSheaf.property) ⟶ M)
     (h : ∀ U : (Opens S)ᵒᵖ, f.val.app U
         (Stacks.AlgebraicGeometry.GradedAlgebraTwist.unitSection
           S.sheaf.obj S.ringCatSheaf.property U) =
@@ -189,46 +189,46 @@ theorem powSec_one (ℓ : (tp L 1).sections) : powSec L ℓ 1 = ℓ :=
 
 section MulRight
 
-variable (M A : SheafOfModules.{u} (structureSheaf S.sheaf.obj S.ringCatSheaf.property))
+variable (M A : SheafOfModules.{u} (TensorSheafification.structureSheaf S.sheaf.obj S.ringCatSheaf.property))
 
 /-- **Multiplication on the right by a global section of `A`**, as a morphism `M ⟶ M ⊗ A`:
 write `M` as `M ⊗ 𝒪_S` and tensor the morphism into the second factor. -/
-def mulRightHom (s : SheafOfModules.unit (structureSheaf S.sheaf.obj
+def mulRightHom (s : SheafOfModules.unit (TensorSheafification.structureSheaf S.sheaf.obj
     S.ringCatSheaf.property) ⟶ A) :
     M ⟶ (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨S.sheaf.obj,
       Presheaf.isSheaf_of_isSheaf_comp _ (S.sheaf.obj) (forget₂ CommRingCat RingCat)
         (S.ringCatSheaf.property)⟩).obj (M)).obj (A)) :=
   (Invertible.tensorProductRightUnitor S.sheaf.obj S.ringCatSheaf.property M).inv ≫
     (Invertible.tensorProductBifunctor S.sheaf.obj S.ringCatSheaf.property).map
-      (X := (M, SheafOfModules.unit (structureSheaf S.sheaf.obj S.ringCatSheaf.property)))
+      (X := (M, SheafOfModules.unit (TensorSheafification.structureSheaf S.sheaf.obj S.ringCatSheaf.property)))
       (Y := (M, A)) (𝟙 M, s)
 
 /-- **Multiplication on the right, on local sections**: it pairs the section with the value of
 the morphism on the unit section. -/
-theorem mulRightHom_app (s : SheafOfModules.unit (structureSheaf S.sheaf.obj
+theorem mulRightHom_app (s : SheafOfModules.unit (TensorSheafification.structureSheaf S.sheaf.obj
     S.ringCatSheaf.property) ⟶ A) (U : (Opens S)ᵒᵖ) (x : M.val.obj U) :
     (mulRightHom M A s).val.app U x =
       tensorSectionsAt S.sheaf.obj S.ringCatSheaf.property U M A x
         (s.val.app U (Stacks.AlgebraicGeometry.GradedAlgebraTwist.unitSection
           S.sheaf.obj S.ringCatSheaf.property U)) := by
   change ((Invertible.tensorProductBifunctor S.sheaf.obj S.ringCatSheaf.property).map
-      (X := (M, SheafOfModules.unit (structureSheaf S.sheaf.obj S.ringCatSheaf.property)))
+      (X := (M, SheafOfModules.unit (TensorSheafification.structureSheaf S.sheaf.obj S.ringCatSheaf.property)))
       (Y := (M, A)) (𝟙 M, s)).val.app U
       ((Invertible.tensorProductRightUnitor S.sheaf.obj
         S.ringCatSheaf.property M).inv.val.app U x) = _
   refine Eq.trans (congrArg (((Invertible.tensorProductBifunctor S.sheaf.obj
       S.ringCatSheaf.property).map
-      (X := (M, SheafOfModules.unit (structureSheaf S.sheaf.obj S.ringCatSheaf.property)))
+      (X := (M, SheafOfModules.unit (TensorSheafification.structureSheaf S.sheaf.obj S.ringCatSheaf.property)))
       (Y := (M, A)) (𝟙 M, s)).val.app U)
     (Stacks.AlgebraicGeometry.GradedAlgebraTwist.tensorSections_rightUnitorInvAt
       S.sheaf.obj S.ringCatSheaf.property U M x)) ?_
   exact tensorSections_tensorMapAt S.sheaf.obj S.ringCatSheaf.property U M M
-    (SheafOfModules.unit (structureSheaf S.sheaf.obj S.ringCatSheaf.property)) A (𝟙 M) s x
+    (SheafOfModules.unit (TensorSheafification.structureSheaf S.sheaf.obj S.ringCatSheaf.property)) A (𝟙 M) s x
     (Stacks.AlgebraicGeometry.GradedAlgebraTwist.unitSection
       S.sheaf.obj S.ringCatSheaf.property U)
 
 /-- **Multiplication by a global section that trivializes `A` is an isomorphism.** -/
-instance isIso_mulRightHom (s : SheafOfModules.unit (structureSheaf S.sheaf.obj
+instance isIso_mulRightHom (s : SheafOfModules.unit (TensorSheafification.structureSheaf S.sheaf.obj
     S.ringCatSheaf.property) ⟶ A) [IsIso s] : IsIso (mulRightHom M A s) :=
   ((Invertible.tensorProductRightUnitor S.sheaf.obj S.ringCatSheaf.property M).symm ≪≫
     Invertible.tensorProductIso S.sheaf.obj S.ringCatSheaf.property
@@ -315,7 +315,7 @@ instance isIso_psiNat (ℓ : (tp L 1).sections) (d : ℕ) [IsIso (powHom L ℓ d
   isIso_mulRightHom (𝒜.piece (d : ℤ)) (tp L (d : ℤ)) (powHom L ℓ d)
 
 /-- A local section of a sheaf of modules that is a zero object vanishes. -/
-theorem eq_zero_of_isZero {M : SheafOfModules.{u} (structureSheaf S.sheaf.obj
+theorem eq_zero_of_isZero {M : SheafOfModules.{u} (TensorSheafification.structureSheaf S.sheaf.obj
     S.ringCatSheaf.property)} (h : IsZero M) (U : (Opens S)ᵒᵖ) (a : M.val.obj U) : a = 0 := by
   have h1 : (𝟙 M) = (0 : M ⟶ M) := h.eq_of_src _ _
   have h2 := congrArg (fun f : M ⟶ M => (SheafOfModules.Hom.val f).app U a) h1

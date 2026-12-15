@@ -109,10 +109,11 @@ arbitrary element of `K`.
 * [Stacks Project, Tag 07HV](https://stacks.math.columbia.edu/tag/07HV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -612,3 +613,4 @@ end SquareZeroDividedPowers
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

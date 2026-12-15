@@ -40,6 +40,7 @@ A ring extension `R' ⊂ R` is an `Algebra R' R` instance with injective `algebr
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 /-- Every `a ∈ A` becomes, after multiplying by a sufficiently high power of `f`, the image of an
@@ -471,3 +472,4 @@ lemma bSubalg_finite (A' : Type u) (A : Type v) [CommRing A'] [CommRing A] [Alge
     rw [hbeq', ← mul_assoc, mul_comm ginv (G ^ t), hGt, one_mul]
   have hNfin : Module.Finite B' ↥N := Module.Finite.iff_fg.mpr hNFG
   exact Module.Finite.of_surjective mkBmap hsurj
+end Stacks

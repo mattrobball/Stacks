@@ -105,9 +105,10 @@ stalk.
 * [The Stacks Project, Lemma 23.9.5 (09PW)](https://stacks.math.columbia.edu/tag/09PW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CategoryTheory.MonoidalCategory
 open StacksDraft.TorAmplitude
 
@@ -532,3 +533,4 @@ end AlgebraicGeometry.Perfect
 
 
 end
+end Stacks

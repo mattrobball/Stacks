@@ -63,31 +63,31 @@ namespace AlgebraicGeometry
 
 /-- **Relative dimension is local on the source.** If the open subschemes `U i` cover `X` and
 each restriction `U i ⟶ S` of `f` has relative dimension `d` (Tag 02NJ), then so does `f`. -/
-public theorem RelativeDimension.of_opensCover {X S : Scheme.{u}} (f : X ⟶ S)
+public theorem _root_.Stacks.AlgebraicGeometry.RelativeDimension.of_opensCover {X S : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFiniteType f] {ι : Type*} (U : ι → X.Opens) (hU : ∀ x : X, ∃ i, x ∈ U i) {d : ℕ}
-    (h : ∀ i, RelativeDimension ((U i).ι ≫ f) d) : RelativeDimension f d := by
+    (h : ∀ i, Stacks.AlgebraicGeometry.RelativeDimension ((U i).ι ≫ f) d) : Stacks.AlgebraicGeometry.RelativeDimension f d := by
   intro s hs
   have hFT : LocallyOfFiniteType (f.fiberToSpecResidueField s) := by
     change LocallyOfFiniteType (Limits.pullback.snd f (S.fromSpecResidueField s))
     infer_instance
-  have hlocal : ∀ w : f.fiber s, topologicalKrullDimAt (f.fiber s) w = (d : WithBot ℕ∞) := by
+  have hlocal : ∀ w : f.fiber s, Stacks.topologicalKrullDimAt (f.fiber s) w = (d : WithBot ℕ∞) := by
     intro w
     obtain ⟨i, hi⟩ := hU (f.fiberι s w)
-    rw [← Scheme.Hom.topologicalKrullDimAt_fiber_fiberι f s w]
-    exact topologicalKrullDimAt_fiber_eq_of_relativeDimension f (U i) d (h i) _ hi
-  refine ⟨equidimensional_of_topologicalKrullDimAt_eq (S.residueField s) (f.fiber s)
+    rw [← Stacks.AlgebraicGeometry.Scheme.Hom.topologicalKrullDimAt_fiber_fiberι f s w]
+    exact Stacks.AlgebraicGeometry.topologicalKrullDimAt_fiber_eq_of_relativeDimension f (U i) d (h i) _ hi
+  refine ⟨Stacks.AlgebraicGeometry.equidimensional_of_topologicalKrullDimAt_eq (S.residueField s) (f.fiber s)
     (f.fiberToSpecResidueField s) hlocal, ?_⟩
-  rw [topologicalKrullDim_eq_iSup_localKrullDim]
-  have hloc : ∀ w : f.fiber s, localKrullDim (f.fiber s) w = (d : WithBot ℕ∞) := fun w ↦ by
-    rw [← topologicalKrullDimAt_eq_localKrullDim, hlocal w]
+  rw [Stacks.TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
+  have hloc : ∀ w : f.fiber s, Stacks.TopologicalSpace.localKrullDim (f.fiber s) w = (d : WithBot ℕ∞) := fun w ↦ by
+    rw [← Stacks.TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim, hlocal w]
   simp_rw [hloc]
   have : Nonempty (f.fiber s) := hs
   exact iSup_const
 
 /-- Relative dimension depends only on the morphism. -/
-public theorem RelativeDimension.congr {X S : Scheme.{u}} {f f' : X ⟶ S}
+public theorem _root_.Stacks.AlgebraicGeometry.RelativeDimension.congr {X S : Scheme.{u}} {f f' : X ⟶ S}
     [LocallyOfFiniteType f] [LocallyOfFiniteType f'] (hff' : f = f') {d : ℕ}
-    (h : RelativeDimension f d) : RelativeDimension f' d :=
+    (h : Stacks.AlgebraicGeometry.RelativeDimension f d) : Stacks.AlgebraicGeometry.RelativeDimension f' d :=
   hff' ▸ h
 
 end AlgebraicGeometry
@@ -179,14 +179,14 @@ theorem exists_properPushforward_fundamentalCycle_eq (n : ℤ) (r : ℕ) (hrn : 
   let J : Type u := Σ x : ↥(Function.support (b.val : X → ℤ)), Fin (b.val x).toNat
   let Z : J → Scheme.{u} := fun j ↦ (integralComponentAt (j.1 : X)).subscheme
   let v : ∀ j, Z j ⟶ X := fun j ↦ (integralComponentAt (j.1 : X)).subschemeι
-  have hZint : ∀ j, IsIntegral (Z j) := fun j ↦ isIntegral_integralComponentAt (j.1 : X)
+  have hZint : ∀ j, AlgebraicGeometry.IsIntegral (Z j) := fun j ↦ isIntegral_integralComponentAt (j.1 : X)
   have hvgen : ∀ j, (v j).base (genericPoint (Z j)) = (j.1 : X) := fun j ↦
     genericPointOf_integralComponentAt (j.1 : X)
   have hlf : LocallyFinite fun j : J ↦ Set.range (v j) :=
     LocallyFinite.sigma_fin (locallyFinite_range_subschemeι_support (fieldChowSituation k) sX n b)
       (fun x ↦ (b.val x).toNat)
-  have hproper : IsProper (Sigma.desc v) := isProper_sigmaDesc_of_locallyFinite Z v hlf
-  set g := Sigma.desc v with hgdef
+  have hproper : IsProper (Limits.Sigma.desc v) := isProper_sigmaDesc_of_locallyFinite Z v hlf
+  set g := Limits.Sigma.desc v with hgdef
   have hdimx : ∀ j : J,
       relativeDimension (fieldChowSituation k).dimensionFunction sX (j.1 : X) = n := fun j ↦
     (mem_cyclesOfDimension_iff_forall_point (fieldChowSituation k) sX n

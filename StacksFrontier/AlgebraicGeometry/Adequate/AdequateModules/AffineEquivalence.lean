@@ -75,7 +75,7 @@ full faithfulness and essential surjectivity are
 `Stacks.Adequate.fullyFaithful_of_affineSectionsFunctor` and
 `Stacks.Adequate.essSurj_of_affineSectionsFunctor`, the latter being the quasi-inverse the
 source builds from an exact sequence 0 → F → M̲ → N̲"]
-public theorem isEquivalence_adequateComparison {τ : CoveringTopology} {A : CommRingCat.{u}}
+public theorem isEquivalence_adequateComparison {τ : AlgebraicGeometry.CoveringTopology} {A : CommRingCat.{u}}
     (B : BigSite τ (Spec A)) : (adequateComparison.{u, u} B).IsEquivalence :=
   isEquivalence_of_affineSectionsFunctor B (eqToIso (adequateComparison_ι.{u, u} B))
 

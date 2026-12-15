@@ -49,11 +49,13 @@ not containing `u`.
 * [Stacks Project, Tag 00NL](https://stacks.math.columbia.edu/tag/00NL)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
 
 namespace Ring
+open scoped _root_.Ring
 
 /-- Catenarity is a condition on the poset of primes, so it transfers along any order
 isomorphism between the prime spectra, in particular between rings in different universes. -/
@@ -124,3 +126,4 @@ theorem isUniversallyCatenary_iff_forall_finiteType {R : Type u} [CommRing R] :
 end Ring
 
 end
+end Stacks

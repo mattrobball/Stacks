@@ -96,6 +96,7 @@ an index of the first block has value `< r` and an index of the second has value
   cohomological dimension, for which this is the combinatorial input.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Finset
@@ -579,7 +580,7 @@ spellings of a summand agree only propositionally (`Cech.leftPart_joinParts` is 
 `Finset.ext`, not by `rfl`), so the pair-indexed form needs an explicit transport, whereas in this
 form every summand's type is the one the construction produces. -/
 noncomputable def appendTermEquiv (f : Fin r → R) (g : Fin m → R) (n : ℕ) :
-    cechTerm (Fin.append f g) M n ≃ₗ[R]
+    Root.Cech.cechTerm (Fin.append f g) M n ≃ₗ[R]
       DirectSum (ExtendedAlternatingCech.Idx (r + m) n)
         fun u => cechMod f (cechMod g M (rightPart u.val)) (leftPart u.val) :=
   DirectSum.congrLinearEquiv fun u => appendModEquiv M f g u.val
@@ -609,3 +610,4 @@ theorem appendTermEquiv_lof_mk_one (f : Fin r → R) (g : Fin m → R) (n : ℕ)
 end Cech
 
 end
+end Stacks

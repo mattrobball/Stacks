@@ -42,6 +42,7 @@ base change therefore has at the Lean index `n` the term `X.B (c * (n + 1) - 1)`
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TensorProduct
 
 universe u v u₁ u₂
@@ -655,3 +656,4 @@ public noncomputable def adicBaseChange :
 end Statement
 
 end Rig
+end Stacks

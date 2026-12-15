@@ -85,9 +85,9 @@ theorem hom_eq_zero_of_eq_zero_on_nonempty_open [PreirreducibleSpace X] {F G : X
 
 /-- On an integral scheme, a morphism into the structure sheaf from a module whose sections over
 every open contained in a nonempty open `W` are zero is itself zero. -/
-theorem hom_unitModule_eq_zero_of_eq_zero_on_nonempty_open [IsIntegral X] {F : X.Modules}
+theorem hom_unitModule_eq_zero_of_eq_zero_on_nonempty_open [AlgebraicGeometry.IsIntegral X] {F : X.Modules}
     {W : X.Opens} [Nonempty W] (hF : ∀ V ≤ W, ∀ s : Γ(F, V), s = 0)
-    (φ : F ⟶ X.unitModule) : φ = 0 :=
+    (φ : F ⟶ (Scheme.unitModule X)) : φ = 0 :=
   hom_eq_zero_of_eq_zero_on_nonempty_open
     (fun i hV ↦ let := hV; (map_injective_of_isIntegral _) i) (W := W) hF φ
 

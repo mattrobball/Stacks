@@ -32,24 +32,26 @@ representing the schematic locus, at the point of `X'` over the generic point of
 * [Stacks Project, Tag 0ENM](https://stacks.math.columbia.edu/tag/0ENM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Order
+open _root_.CategoryTheory _root_.Order
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
 
 section Restriction
 
 variable {V : BigFppfOver B S hS} (β : yoneda.obj V ⟶ X) (hβ : IsOpenImmersion B S hS β)
-    [IsIntegral ((BigFppfOver.toScheme B S hS).obj V)]
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsIntegral ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)]
 
 /-- **The restriction of a rational function to an open chart.** A rational function `g` of
 the scheme `V` of an open chart `β : h_V ⟶ X` is the restriction `f|_V` of a rational function
@@ -59,7 +61,7 @@ is the restriction of `g` to `U`. Such a `g` exists by
 the restriction of rational functions to a nonempty open being injective. -/
 def IsOpenChartRestriction (f : rationalFunctions B S hS hX)
     (g : ((BigFppfOver.toScheme B S hS).obj V).functionField) : Prop :=
-  ∀ (U : ((BigFppfOver.toScheme B S hS).obj V).Opens) (hU : IsAffineOpen U)
+  ∀ (U : ((BigFppfOver.toScheme B S hS).obj V).Opens) (hU : AlgebraicGeometry.IsAffineOpen U)
     (w : (BigFppfOver.toScheme B S hS).obj (openChartObject B S hS V U)),
     haveI : Nonempty ((BigFppfOver.toScheme B S hS).obj (openChartObject B S hS V U)) := ⟨w⟩
     haveI := isIntegral_toScheme_obj_openChartObject B S hS U
@@ -106,7 +108,7 @@ preserves the lengths both orders of vanishing are differences of. -/
   the order of vanishing, in the sense of Divisors 02RJ, of the restriction of `f` to a scheme
   `X'` representing the schematic locus, at the point of `X'` over the generic point of `Z`"]
 theorem PrimeDivisor.ord_eq_ord_schematicLocus (hInt : IsIntegralSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} => IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y))
     (Z : PrimeDivisor B S hS X)
     (hmeet : (Z.support B S hS X ∩
       subspacePointSet B S hS X (schematicLocus B S hS X)).Nonempty)
@@ -118,8 +120,8 @@ theorem PrimeDivisor.ord_eq_ord_schematicLocus (hInt : IsIntegralSpace B S hS X)
     ∀ ξ' : (BigFppfOver.toScheme B S hS).obj W,
       pointsMap B S hS (yoneda.obj W) (e.hom ≫ (schematicLocus B S hS X).ι)
         ((pointsEquivScheme B S hS W).symm ξ') = Z.genericPoint B S hS X →
-      ∃ (_ : IsIntegral ((BigFppfOver.toScheme B S hS).obj W))
-        (_ : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj W)),
+      ∃ (_ : AlgebraicGeometry.IsIntegral ((BigFppfOver.toScheme B S hS).obj W))
+        (_ : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj W)),
         coheight ξ' = 1 ∧
         (∃ f' : ((BigFppfOver.toScheme B S hS).obj W).functionField,
           IsOpenChartRestriction B S hS hX (e.hom ≫ (schematicLocus B S hS X).ι)
@@ -177,3 +179,4 @@ theorem PrimeDivisor.ord_eq_ord_schematicLocus (hInt : IsIntegralSpace B S hS X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

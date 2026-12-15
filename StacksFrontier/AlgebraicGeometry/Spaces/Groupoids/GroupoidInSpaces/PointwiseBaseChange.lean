@@ -15,17 +15,19 @@ induced map on composable pairs, and the transport
 `AlgebraicGeometry.Space.transportPointwise` of a pointwise groupoid along bijections.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace Space
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-! ### Base change -/
@@ -34,7 +36,7 @@ variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
 /-- Base change of a morphism over the base: a morphism `g` of algebraic spaces over `B`
 induces a morphism between the fibre products of the two structure morphisms with `f`. -/
 noncomputable def pullbackMapOver
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B B' U R : AlgebraicSpaces C S hS}
     (f : B' ⟶ B) (qU : U ⟶ B) (qR : R ⟶ B)
     (g : R ⟶ U) (hg : g ≫ qU = qR) :
@@ -59,7 +61,7 @@ noncomputable def pullbackMapOver
 /-- The base change of a morphism over the base commutes with the projections to the new
 base. -/
 theorem pullbackMapOver_fst
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B B' U R : AlgebraicSpaces C S hS}
     (f : B' ⟶ B) (qU : U ⟶ B) (qR : R ⟶ B)
     (g : R ⟶ U) (hg : g ≫ qU = qR) :
@@ -72,7 +74,7 @@ theorem pullbackMapOver_fst
 
 /-- The base change of a morphism over the base covers that morphism. -/
 theorem pullbackMapOver_snd
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B B' U R : AlgebraicSpaces C S hS}
     (f : B' ⟶ B) (qU : U ⟶ B) (qR : R ⟶ B)
     (g : R ⟶ U) (hg : g ≫ qU = qR) :
@@ -88,7 +90,7 @@ projection.** `AlgebraicGeometry.Space.pullbackMapOver_fst` with both sides mapp
 category of presheaves, where the chosen fibre product of algebraic spaces is the presheaf
 pullback. -/
 theorem pullbackMapOver_hom_comp_fst
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B B' U R : AlgebraicSpaces C S hS}
     (f : B' ⟶ B) (qU : U ⟶ B) (qR : R ⟶ B)
     (g : R ⟶ U) (hg : g ≫ qU = qR) :
@@ -100,7 +102,7 @@ theorem pullbackMapOver_hom_comp_fst
 projection.** `AlgebraicGeometry.Space.pullbackMapOver_snd` with both sides mapped into the
 category of presheaves. -/
 theorem pullbackMapOver_hom_comp_snd
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B B' U R : AlgebraicSpaces C S hS}
     (f : B' ⟶ B) (qU : U ⟶ B) (qR : R ⟶ B)
     (g : R ⟶ U) (hg : g ≫ qU = qR) :
@@ -120,7 +122,7 @@ Base changes are built in this library in two ways: as
 descends. This lemma identifies the two, so a property of morphisms proved for either form holds
 of the other with no comparison isomorphism to transport along. -/
 theorem pullbackMapOver_hom_eq
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B B' U R : AlgebraicSpaces C S hS}
     (f : B' ⟶ B) (qU : U ⟶ B) (qR : R ⟶ B)
     (g : R ⟶ U) (hg : g ≫ qU = qR)
@@ -247,7 +249,7 @@ end FiberBaseChange
 /-- The sections of a fibre product of algebraic spaces over a test object are the pairs of
 sections with the same image, limits of presheaves being computed pointwise. -/
 noncomputable def fiberProductAtEquiv
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {F G H : AlgebraicSpaces C S hS}
     (f : F ⟶ H) (g : G ⟶ H)
     (T : (BigFppfOver C S hS)ᵒᵖ) :
@@ -260,7 +262,7 @@ noncomputable def fiberProductAtEquiv
 
 /-- The first component of a section of a fibre product is its first projection. -/
 theorem fiberProductAtEquiv_fst
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {F G H : AlgebraicSpaces C S hS}
     (f : F ⟶ H) (g : G ⟶ H)
     (T : (BigFppfOver C S hS)ᵒᵖ)
@@ -272,7 +274,7 @@ theorem fiberProductAtEquiv_fst
 
 /-- The second component of a section of a fibre product is its second projection. -/
 theorem fiberProductAtEquiv_snd
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {F G H : AlgebraicSpaces C S hS}
     (f : F ⟶ H) (g : G ⟶ H)
     (T : (BigFppfOver C S hS)ᵒᵖ)
@@ -343,7 +345,7 @@ theorem mapIdentityOfMapComp
 /-- The map from the composable pairs of a base-changed groupoid to the composable pairs of
 the original one, induced by the projections. -/
 noncomputable def mapComposableToOld
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {U R : AlgebraicSpaces C S hS}
     {U' R' : AlgebraicSpaces C S hS}
     (s t : R ⟶ U)
@@ -437,3 +439,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

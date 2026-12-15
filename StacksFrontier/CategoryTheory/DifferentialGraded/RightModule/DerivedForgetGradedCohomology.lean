@@ -74,13 +74,14 @@ This settles the *source* of `(*)`, and nothing else. Two things remain, and nei
 * [Stacks Project, Tag 09LK](https://stacks.math.columbia.edu/tag/09LK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace DGCategory
 
 universe w v u v₁ v₂ r
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace RightModule
 
@@ -218,3 +219,4 @@ end Reflector
 end DGCategory
 
 end
+end Stacks

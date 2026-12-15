@@ -55,19 +55,21 @@ it is below the universe of the site, so the coproduct lemma is applied through
 * [Stacks Project, Tag 01LA](https://stacks.math.columbia.edu/tag/01LA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 open Stacks.SheafOfModules.InternalHom
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- Quasi-coherence of modules on a scheme is transported along isomorphisms. -/
-private theorem isQuasicoherent_of_iso {Y : Scheme.{u}} {M N : SheafOfModules Y.ringCatSheaf}
+private theorem isQuasicoherent_of_iso {Y : AlgebraicGeometry.Scheme.{u}} {M N : SheafOfModules Y.ringCatSheaf}
     (e : M ≅ N) (h : M.IsQuasicoherent) : N.IsQuasicoherent :=
   (SheafOfModules.isQuasicoherent Y.ringCatSheaf).prop_of_iso e h
 
@@ -83,11 +85,11 @@ quasi-coherent on the open subscheme: restriction preserves quasi-coherence, and
 across. -/
 theorem isQuasicoherent_overEquiv_finCoprod (U : X.Opens) (G : X.Modules) [G.IsQuasicoherent]
     (m : ℕ) :
-    ((Scheme.Modules.overEquiv U).functor.obj (∐ fun _ : Fin m => G.over U)).IsQuasicoherent := by
-  have hG : ((Scheme.Modules.overEquiv U).functor.obj (G.over U)).IsQuasicoherent :=
-    isQuasicoherent_of_iso ((Scheme.Modules.overFunctorEquiv U).app G).symm inferInstance
+    ((AlgebraicGeometry.Scheme.Modules.overEquiv U).functor.obj (∐ fun _ : Fin m => G.over U)).IsQuasicoherent := by
+  have hG : ((AlgebraicGeometry.Scheme.Modules.overEquiv U).functor.obj (G.over U)).IsQuasicoherent :=
+    isQuasicoherent_of_iso ((AlgebraicGeometry.Scheme.Modules.overFunctorEquiv U).app G).symm inferInstance
   exact isQuasicoherent_of_iso
-    (PreservesCoproduct.iso (Scheme.Modules.overEquiv U).functor
+    (PreservesCoproduct.iso (AlgebraicGeometry.Scheme.Modules.overEquiv U).functor
       (fun _ : Fin m => G.over U)).symm
     (isQuasicoherent_finCoprod _)
 
@@ -95,13 +97,13 @@ theorem isQuasicoherent_overEquiv_finCoprod (U : X.Opens) (G : X.Modules) [G.IsQ
 quasi-coherent module is quasi-coherent on the open subscheme. -/
 theorem isQuasicoherent_overEquiv_kernel (U : X.Opens) (G : X.Modules) [G.IsQuasicoherent]
     {m n : ℕ} (f : (∐ fun _ : Fin m => G.over U) ⟶ (∐ fun _ : Fin n => G.over U)) :
-    ((Scheme.Modules.overEquiv U).functor.obj (kernel f)).IsQuasicoherent := by
+    ((AlgebraicGeometry.Scheme.Modules.overEquiv U).functor.obj (kernel f)).IsQuasicoherent := by
   have := isQuasicoherent_overEquiv_finCoprod U G m
   have := isQuasicoherent_overEquiv_finCoprod U G n
   exact isQuasicoherent_of_iso
-    (PreservesKernel.iso (Scheme.Modules.overEquiv U).functor f).symm
+    (PreservesKernel.iso (AlgebraicGeometry.Scheme.Modules.overEquiv U).functor f).symm
     (Stacks.AlgebraicGeometry.QcohLimits.isQuasicoherent_kernel
-      ((Scheme.Modules.overEquiv U).functor.map f))
+      ((AlgebraicGeometry.Scheme.Modules.overEquiv U).functor.map f))
 
 /-- **A module which is locally a kernel of a morphism between finite direct sums of copies of a
 quasi-coherent module is quasi-coherent.**
@@ -116,8 +118,8 @@ theorem isQuasicoherent_of_locally_isoKernel (H G : X.Modules) [G.IsQuasicoheren
   have key : ∀ x : X, ∃ U : X.Opens, x ∈ U ∧ (H.restrict U.ι).IsQuasicoherent := by
     intro x
     obtain ⟨U, hxU, m, n, f, ⟨e⟩⟩ := h x
-    exact ⟨U, hxU, isQuasicoherent_of_iso ((Scheme.Modules.overFunctorEquiv U).app H)
-      (isQuasicoherent_of_iso ((Scheme.Modules.overEquiv U).functor.mapIso e).symm
+    exact ⟨U, hxU, isQuasicoherent_of_iso ((AlgebraicGeometry.Scheme.Modules.overFunctorEquiv U).app H)
+      (isQuasicoherent_of_iso ((AlgebraicGeometry.Scheme.Modules.overEquiv U).functor.mapIso e).symm
         (isQuasicoherent_overEquiv_kernel U G f))⟩
   choose U hU hqc using key
   exact Stacks.Modules.isQuasicoherent_of_restrict H U
@@ -145,3 +147,4 @@ theorem sheafHom_isQuasicoherent (F G : X.Modules)
 end AlgebraicGeometry
 
 end
+end Stacks

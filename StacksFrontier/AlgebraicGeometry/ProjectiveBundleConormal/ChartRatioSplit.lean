@@ -198,7 +198,7 @@ theorem appLE_splitChartMap_awayToSection
         Γ(Spec (symRing A (LinearMap.ker p)), ⊤) =>
       φ.hom ((Scheme.ΓSpecIso (CommRingCat.of (HomogeneousLocalization.Away
         (SymmetricAlgebra.grading A M) (SymmetricAlgebra.ι A M s)))).inv.hom z))
-    (Scheme.Hom.appLE_top_top (Spec.map (splitChartRingIso p s hps).hom) le_top)
+    (AlgebraicGeometry.Scheme.Hom.appLE_top_top (Spec.map (splitChartRingIso p s hps).hom) le_top)
 
 /-- **An affine coordinate of the chart is a degree-one generator.** For `k` in the kernel of the
 linear form, the fraction `ι k / ι s` pulls back along

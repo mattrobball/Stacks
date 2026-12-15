@@ -35,11 +35,13 @@ colimit cocone is the tautological one whose leg at `s` sends `f` to the left fr
   [Stacks, Tag 05Q1].
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.MorphismProperty
+open scoped _root_.CategoryTheory.MorphismProperty
 
 universe v v₂ u u₂
 
@@ -58,10 +60,11 @@ relates the universe of the morphisms of `D` to that of the morphisms of `C`. -/
 LMS1-LMS3; the filteredness of Y/S is isFiltered_under_of_hasLeftCalculusOfFractions and formula \
 05Q1 is isColimitUnderHomCoconeULift, for any localization L of C at W"]
 theorem isFiltered_under_and_nonempty_isColimit_underHomCoconeULift (X Y : C) :
-    IsFiltered (W.Under ⊤ Y) ∧ Nonempty (IsColimit (W.underHomCoconeULift L X Y)) :=
-  ⟨W.isFiltered_under_of_hasLeftCalculusOfFractions Y,
-    ⟨W.isColimitUnderHomCoconeULift L X Y⟩⟩
+    IsFiltered (W.Under ⊤ Y) ∧ Nonempty (IsColimit ((underHomCoconeULift W L X Y))) :=
+  ⟨(isFiltered_under_of_hasLeftCalculusOfFractions W Y),
+    ⟨(isColimitUnderHomCoconeULift W L X Y)⟩⟩
 
 end CategoryTheory.MorphismProperty
 
 end
+end Stacks

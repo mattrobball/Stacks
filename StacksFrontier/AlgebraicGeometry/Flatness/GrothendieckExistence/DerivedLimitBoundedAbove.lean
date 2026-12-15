@@ -55,16 +55,18 @@ at each spelling of the category of `𝒪_{Xₙ}`-modules it is needed at.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 open RingedSpaceModuleAdjunction Stacks.Duality.Coherator
 
 universe u
 
 namespace AlgebraicGeometry.GrothendieckExistence.DerivedExistenceSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (S : DerivedExistenceSituation.{u})
 
@@ -108,7 +110,7 @@ theorem isLE_K_succ_of_isLE (n : ℕ) (a : ℤ)
       @DerivedCategory.isZero_of_isLE _ _ _ _ (S.K (n + 1)) m i hi hKm
     have hft := RingedSpace.isFiniteType_homology_of_isPseudoCoherentFrom (S.K (n + 1)) m
       ⟨E, hE m, e⟩ habove
-    have htop : IsZero ((Scheme.Modules.pullback (S.transitionScheme n)).obj
+    have htop : IsZero ((AlgebraicGeometry.Scheme.Modules.pullback (S.transitionScheme n)).obj
         ((DerivedCategory.homologyFunctor
           (StrictlyPerfect.OXMod.{u, u, u} (schemeAt S.system S.X (n + 1)).toRingedSpace) m).obj
             (S.K (n + 1)))) :=
@@ -182,7 +184,7 @@ The proof is the source's, see the module documentation and that of
 @[stacks 0DIC]
 theorem limitObject_spec :
     (∃ _ : HasProduct fun n : ℕ => S.qcohTower.obj (op n),
-      IsDerivedLimit S.qcohTower S.coheratorLimit) ∧
+      CategoryTheory.Pretriangulated.IsDerivedLimit S.qcohTower S.coheratorLimit) ∧
     letI := HasDerivedCategory.standard
       (StrictlyPerfect.OXMod.{u, u, u} S.X.left.toRingedSpace)
     (∀ j : ℤ, ((DerivedCategory.homologyFunctor _ j).obj S.limitObject).IsQuasicoherent) ∧
@@ -193,3 +195,4 @@ theorem limitObject_spec :
 end AlgebraicGeometry.GrothendieckExistence.DerivedExistenceSituation
 
 end
+end Stacks

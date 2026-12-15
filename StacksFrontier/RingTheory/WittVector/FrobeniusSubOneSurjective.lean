@@ -101,7 +101,7 @@ theorem exists_pow_sub_self_eq_of_finite_of_isSepClosed {k : Type v} {B : Type u
   choose d hd using hm
   refine ⟨e.symm d, e.injective ?_⟩
   rw [map_sub, map_pow, e.apply_symm_apply]
-  exact funext hd
+  exact _root_.funext hd
 
 /-- Let `R` be a henselian local ring of characteristic `p` whose residue field is separably
 closed. Then every element of a finite `R`-algebra `T` has the form `b ^ p - b`. -/
@@ -133,12 +133,12 @@ variable [Fact p.Prime] {R : Type u} [CommRing R]
 Witt vector `a` over `R` has the form `F b - b`, where `F` is the Witt vector Frobenius. -/
 theorem exists_frobenius_sub_self_eq (hchar : (p : R) = 0)
     (h : ∀ c : R, ∃ d, d ^ p - d = c) (a : WittVector p R) :
-    ∃ b : WittVector p R, frobenius b - b = a := by
+    ∃ b : WittVector p R, _root_.WittVector.frobenius b - b = a := by
   rcases subsingleton_or_nontrivial R with hR | hR
   · exact ⟨0, WittVector.ext fun _ ↦ Subsingleton.elim _ _⟩
   have : CharP R p := (CharP.charP_iff_prime_eq_zero Fact.out).mpr hchar
   choose s hs using h
-  let D : WittVector p R → WittVector p R := fun x ↦ frobenius x - x - a
+  let D : WittVector p R → WittVector p R := fun x ↦ _root_.WittVector.frobenius x - x - a
   let t : WittVector p R → ℕ → WittVector p R := fun x n ↦ teichmuller p (s (-(D x).coeff n))
   let b : ℕ → WittVector p R := fun n ↦
     Nat.rec 0 (fun n x ↦ x + verschiebung^[n] (t x n)) n
@@ -148,9 +148,9 @@ theorem exists_frobenius_sub_self_eq (hchar : (p : R) = 0)
     | zero => intro i hi; exact absurd hi (Nat.not_lt_zero i)
     | succ n ih =>
       set z := (D (b n)).shift n
-      set w := z + (frobenius (t (b n) n) - t (b n) n)
-      have hcomm : frobenius (verschiebung^[n] (t (b n) n)) =
-          verschiebung^[n] (frobenius (t (b n) n)) :=
+      set w := z + (_root_.WittVector.frobenius (t (b n) n) - t (b n) n)
+      have hcomm : _root_.WittVector.frobenius (verschiebung^[n] (t (b n) n)) =
+          verschiebung^[n] (_root_.WittVector.frobenius (t (b n) n)) :=
         ((verschiebung_frobenius_comm (p := p) (R := R)).iterate_left n _).symm
       have hDn : D (b (n + 1)) = verschiebung^[n] w := by
         rw [iterate_map_add, ← eq_iterate_verschiebung ih, iterate_map_sub, ← hcomm]
@@ -167,13 +167,13 @@ theorem exists_frobenius_sub_self_eq (hchar : (p : R) = 0)
       rcases Nat.lt_succ_iff_lt_or_eq.mp hi with hi | rfl
       · exact iterate_verschiebung_coeff_eq_zero _ hi
       · simpa using (iterate_verschiebung_coeff w i 0).trans hw
-  have hB := truncate_truncLimit (p := p) (x := b) fun n ↦ by
-    rw [hb, map_add, truncate_iterate_verschiebung, add_zero]
-  refine ⟨truncLimit p b, sub_eq_zero.mp (WittVector.ext fun n ↦ ?_)⟩
-  have hDB : truncate (n + 1) (D (truncLimit p b)) = truncate (n + 1) (D (b (n + 1))) := by
-    simp only [D, map_sub, truncate_frobenius_eq_of_truncate_eq (hB (n + 1)), hB (n + 1)]
+  have hB := Stacks.WittVector.truncate_truncLimit (p := p) (x := b) fun n ↦ by
+    rw [hb, map_add, Stacks.WittVector.truncate_iterate_verschiebung, add_zero]
+  refine ⟨Stacks.WittVector.truncLimit p b, sub_eq_zero.mp (WittVector.ext fun n ↦ ?_)⟩
+  have hDB : truncate (n + 1) (D (Stacks.WittVector.truncLimit p b)) = truncate (n + 1) (D (b (n + 1))) := by
+    simp only [D, map_sub, Stacks.WittVector.truncate_frobenius_eq_of_truncate_eq (hB (n + 1)), hB (n + 1)]
   rw [zero_coeff]
-  exact (truncate_eq_truncate_iff.1 hDB n (Nat.lt_succ_self n)).trans
+  exact (Stacks.WittVector.truncate_eq_truncate_iff.1 hDB n (Nat.lt_succ_self n)).trans
     (hD (n + 1) n (Nat.lt_succ_self n))
 
 /-- Let `R` be a henselian local ring of characteristic `p` whose residue field is separably
@@ -182,7 +182,7 @@ closed, and let `T` be a finite `R`-algebra. Then every Witt vector `a` over `T`
 theorem exists_frobenius_sub_self_eq_of_henselianLocalRing
     (R : Type u) [CommRing R] [HenselianLocalRing R] [IsSepClosed (ResidueField R)] [CharP R p]
     {T : Type v} [CommRing T] [Algebra R T] [Module.Finite R T] (a : WittVector p T) :
-    ∃ b : WittVector p T, frobenius b - b = a :=
+    ∃ b : WittVector p T, _root_.WittVector.frobenius b - b = a :=
   exists_frobenius_sub_self_eq
     (by rw [← map_natCast (algebraMap R T), CharP.cast_eq_zero, map_zero])
     (exists_pow_sub_self_eq_of_henselianLocalRing p R) a

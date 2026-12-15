@@ -52,11 +52,13 @@ has a disjoint union in the site along which sections of spaces-étale sheaves g
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace CategoryTheory.Limits.CategoricalPullback
+open scoped _root_.CategoryTheory.Limits.CategoricalPullback
 
 variable {A B C : Type*} [Category* A] [Category* B] [Category* C] {F : A ⥤ B} {G : C ⥤ B}
 
@@ -65,14 +67,15 @@ epimorphism. -/
 theorem epi_of_epi_fst_of_epi_snd {x y : CategoricalPullback F G} (a : x ⟶ y) [Epi a.fst]
     [Epi a.snd] : Epi a :=
   ⟨fun {z} b c h => CategoricalPullback.hom_ext
-    ((cancel_epi a.fst).1 (by simpa using congrArg Hom.fst h))
-    ((cancel_epi a.snd).1 (by simpa using congrArg Hom.snd h))⟩
+    ((cancel_epi a.fst).1 (by simpa using congrArg Limits.CategoricalPullback.Hom.fst h))
+    ((cancel_epi a.snd).1 (by simpa using congrArg Limits.CategoricalPullback.Hom.snd h))⟩
 
 end CategoryTheory.Limits.CategoricalPullback
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Bounded charts -/
 
@@ -86,14 +89,14 @@ variable {X : AlgebraicSpaces B S hS}
 the chart factors as an étale morphism of schemes `T ⟶ X₀` followed by the chart `X₀`. -/
 def IsCompactChartOver (X₀ T : SmallEtale B S hS X.obj) : Prop :=
   CompactSpace ((BigFppfOver.toScheme B S hS).obj T.obj.left) ∧
-    ∃ d : T.obj.left ⟶ X₀.obj.left, Etale ((BigFppfOver.toScheme B S hS).map d) ∧
+    ∃ d : T.obj.left ⟶ X₀.obj.left, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map d) ∧
       T.obj.hom = yoneda.map d ≫ X₀.obj.hom
 
 /-- A chart over `X₀` is at most as large as `X₀`. -/
 theorem IsCompactChartOver.size_le {X₀ T : SmallEtale B S hS X.obj}
     (h : IsCompactChartOver B S hS X₀ T) :
-    ((BigFppfOver.toScheme B S hS).obj T.obj.left).size ≤
-      ((BigFppfOver.toScheme B S hS).obj X₀.obj.left).size := by
+    (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T.obj.left)) ≤
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj X₀.obj.left)) := by
   obtain ⟨hc, d, hd, -⟩ := h
   exact Scheme.size_le_of_locallyOfFiniteType ((BigFppfOver.toScheme B S hS).map d)
 
@@ -118,7 +121,7 @@ theorem exists_isCompactChartOver_hom (X₀ : SmallEtale B S hS X.obj)
   let Q := hrep.pullback g
   have hsq : IsPullback (hrep.fst g) (yoneda.map (hrep.snd g)) U₁.obj.hom g :=
     hrep.isPullback g
-  have hQ : Etale ((BigFppfOver.toScheme B S hS).map (hrep.snd g)) :=
+  have hQ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (hrep.snd g)) :=
     hP g (hrep.fst g) (hrep.snd g) hsq
   obtain ⟨u₀, hu₀⟩ : ∃ u₀ : points B S hS (yoneda.obj U₁.obj.left),
       pointsMap B S hS _ φU u₀ = u := hU₀ u
@@ -127,11 +130,11 @@ theorem exists_isCompactChartOver_hom (X₀ : SmallEtale B S hS X.obj)
   set q' := schemePointsHomeomorph B S hS Q q with hq'
   obtain ⟨O, hO, hqO, -⟩ : ∃ O ∈ ((BigFppfOver.toScheme B S hS).obj Q).affineOpens,
       q' ∈ O ∧ O ≤ ⊤ :=
-    TopologicalSpace.Opens.isBasis_iff_nbhd.1 (Scheme.isBasis_affineOpens _)
+    TopologicalSpace.Opens.isBasis_iff_nbhd.1 (AlgebraicGeometry.Scheme.isBasis_affineOpens _)
       (show q' ∈ (⊤ : ((BigFppfOver.toScheme B S hS).obj Q).Opens) from trivial)
   let ι₀ := openSubHom Q O
   let d := ι₀ ≫ hrep.snd g
-  have hd : Etale ((BigFppfOver.toScheme B S hS).map d) := by
+  have hd : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map d) := by
     have := etale_toScheme_map_openSubHom B S hS Q O
     rw [Functor.map_comp]
     infer_instance
@@ -140,8 +143,8 @@ theorem exists_isCompactChartOver_hom (X₀ : SmallEtale B S hS X.obj)
       etale_comp_of_scheme B S hS d X₀.obj.hom hd X₀.property⟩
   have hT : IsCompactChartOver B S hS X₀ T := by
     refine ⟨?_, d, hd, rfl⟩
-    have : IsAffine (O : Scheme.{u}) := hO
-    change CompactSpace (O : Scheme.{u})
+    have : AlgebraicGeometry.IsAffine (O : AlgebraicGeometry.Scheme.{u}) := hO
+    change CompactSpace (O : AlgebraicGeometry.Scheme.{u})
     infer_instance
   have hw : (yoneda.map ι₀ ≫ hrep.fst g ≫ φU) ≫ U.obj.hom.hom = yoneda.map d ≫ X₀.obj.hom := by
     rw [Category.assoc, Category.assoc, hφU, hsq.w, Functor.map_comp, Category.assoc]
@@ -293,7 +296,7 @@ spaces-étale sheaf `G` is the restriction of a section `h_V ⟶ G`. -/
 theorem exists_glued_isCompactChartOver (X₀ : SmallEtale B S hS X.obj) {ι : Type u}
     (T : ι → SmallEtale B S hS X.obj) (hT : ∀ i, IsCompactChartOver B S hS X₀ (T i))
     {μ : Cardinal.{u}} (hμ : μ < B.cutoff) (hι : #ι ≤ μ)
-    (hX₀ : ((BigFppfOver.toScheme B S hS).obj X₀.obj.left).size ≤ μ) :
+    (hX₀ : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj X₀.obj.left)) ≤ μ) :
     ∃ (V : SmallEtale B S hS X.obj) (c : ∀ i, T i ⟶ V),
       ∀ (G : Sheaf (SpacesEtale.topology B S hS X) (Type (u + 1)))
         (e : ∀ i, (SpacesEtale.topology B S hS X).yoneda.obj
@@ -303,12 +306,12 @@ theorem exists_glued_isCompactChartOver (X₀ : SmallEtale B S hS X.obj) {ι : T
           ∀ i, (SpacesEtale.topology B S hS X).yoneda.map
             ((comparisonFunctor B S hS X).map (c i)) ≫ e' = e i := by
   classical
-  have hsize : ∀ i, ((BigFppfOver.toScheme B S hS).obj (T i).obj.left).size ≤ μ :=
+  have hsize : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (T i).obj.left)) ≤ μ :=
     fun i => (hT i).size_le.trans hX₀
   have hℵ : ℵ₀ ≤ μ := (Scheme.aleph0_le_size _).trans hX₀
   obtain ⟨Z, j, hjopen, hjdisj, hjcov⟩ :=
     BigFppfOver.exists_coproduct_of_size_le B S hS (fun i => (T i).obj.left) hℵ hμ hι hsize
-  have hT' : ∀ i, ∃ d : (T i).obj.left ⟶ X₀.obj.left, Etale ((BigFppfOver.toScheme B S hS).map d) ∧
+  have hT' : ∀ i, ∃ d : (T i).obj.left ⟶ X₀.obj.left, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map d) ∧
       (T i).obj.hom = yoneda.map d ≫ X₀.obj.hom := fun i => (hT i).2
   choose d hd hTd using hT'
   have hH : Presieve.IsSheaf (BigFppfOver.topology B S hS) (yoneda.obj X₀.obj.left) :=
@@ -316,17 +319,17 @@ theorem exists_glued_isCompactChartOver (X₀ : SmallEtale B S hS X.obj) {ι : T
   obtain ⟨dd, hdd⟩ := BigFppfOver.exists_section_of_disjoint_openCover hH j hjopen hjdisj
     hjcov (H := yoneda.obj X₀.obj.left) d
   have hdd' : ∀ i, j i ≫ dd = d i := hdd
-  have hdde : Etale ((BigFppfOver.toScheme B S hS).map dd) := by
+  have hdde : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map dd) := by
     let 𝒰 : ((BigFppfOver.toScheme B S hS).obj Z).OpenCover.{u} :=
       { I₀ := ι
         X := fun i => (BigFppfOver.toScheme B S hS).obj (T i).obj.left
         f := fun i => (BigFppfOver.toScheme B S hS).map (j i)
         mem₀ := by
-          rw [Scheme.presieve₀_mem_precoverage_iff]
+          rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
           exact ⟨hjcov, hjopen⟩ }
-    have : IsZariskiLocalAtSource (@Etale.{u}) :=
-      HasRingHomProperty.instIsZariskiLocalAtSource (P := @Etale.{u}) (Q := RingHom.Etale)
-    refine IsZariskiLocalAtSource.of_openCover 𝒰 fun i => ?_
+    have : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Etale.{u}) :=
+      AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Etale.{u}) (Q := RingHom.Etale)
+    refine AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover 𝒰 fun i => ?_
     have hfac : 𝒰.f i ≫ (BigFppfOver.toScheme B S hS).map dd =
         (BigFppfOver.toScheme B S hS).map (d i) := by
       change (BigFppfOver.toScheme B S hS).map (j i) ≫ _ = _
@@ -345,7 +348,7 @@ theorem exists_glued_isCompactChartOver (X₀ : SmallEtale B S hS X.obj) {ι : T
   let p : ∀ k : ULift.{u + 1} ι, C.obj (T k.down) ⟶ C.obj V := fun k => C.map (c k.down)
   have hpmono : ∀ i, Mono (j i) := fun i =>
     have := hjopen i
-    (BigFppfOver.toScheme B S hS).mono_of_mono_map (IsOpenImmersion.mono _)
+    (BigFppfOver.toScheme B S hS).mono_of_mono_map (AlgebraicGeometry.IsOpenImmersion.mono _)
   have hcov : SpacesEtale.IsCovering B S hS X
       ⟨C.obj V, ⟨ULift.{u + 1} ι, fun k => C.obj (T k.down), p⟩⟩ := by
     intro y
@@ -505,8 +508,8 @@ theorem exists_iso_yoneda_of_spacesModificationRestriction
   let e : ∀ k, J.yoneda.obj (C.obj (T k)) ⟶ G := fun k => match k with
     | .inl v => e₁ v
     | .inr v => e₂ v
-  let μ : Cardinal.{u} := max ((BigFppfOver.toScheme B S hS).obj X₀.obj.left).size
-    (max (2 ^ P₁.size) (2 ^ P₂.size))
+  let μ : Cardinal.{u} := max (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj X₀.obj.left))
+    (max (2 ^ (AlgebraicGeometry.Scheme.size P₁)) (2 ^ (AlgebraicGeometry.Scheme.size P₂)))
   have hμ : μ < B.cutoff := max_lt X₀.obj.left.left.property
     (max_lt (B.cutoff_isStrongPrelimit C₁.obj.left.left.property)
       (B.cutoff_isStrongPrelimit C₂.obj.left.left.property))
@@ -525,7 +528,7 @@ theorem exists_iso_yoneda_of_spacesModificationRestriction
   have : Epi (R.map e').fst := epi_map_of_surjective_restrictArrow B S hS f εf e' hsf
   have : Epi (R.map e').snd := epi_map_of_surjective_restrictArrow B S hS i εi e' hsi
   have : R.ReflectsEpimorphisms := Functor.reflectsEpimorphisms_of_faithful R
-  have : Epi e' := R.epi_of_epi_map (CategoricalPullback.epi_of_epi_fst_of_epi_snd _)
+  have : Epi e' := R.epi_of_epi_map (CategoryTheory.Limits.CategoricalPullback.epi_of_epi_fst_of_epi_snd _)
   obtain ⟨W, ⟨α⟩⟩ := exists_iso_yoneda_of_epi B S hS G Vsm
     ((sheafificationIso (J.yoneda.obj (C.obj Vsm))).inv ≫ e')
   exact ⟨W, ⟨α ≪≫ (sheafificationIso (J.yoneda.obj W)).symm⟩⟩
@@ -543,3 +546,4 @@ theorem isEquivalence_spacesEtaleModificationRestriction_of_isEquivalence
 end Representable
 
 end AlgebraicGeometry.Space
+end Stacks

@@ -68,9 +68,10 @@ In each case the implication from `f'` to `f` is base change along the cartesian
 * [Stacks Project, Tag 0A4X](https://stacks.math.columbia.edu/tag/0A4X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Thickenings
 
 universe u
@@ -175,9 +176,9 @@ theorem isImmersion_right_of_isClosedImmersion_into_openSubspace
   let V'sp : AlgebraicSpaces B S hS := ⟨V'.toFunctor, hV'open.1⟩
   let W : Subfunctor V'sp.obj := M.Y.preimage V'.ι
   have hA : IsPullback (V'.fromPreimage M.Y.ι) (V'.preimage M.Y.ι).ι V'.ι M.Y.ι :=
-    Subfunctor.isPullback_preimage M.Y.ι V'
+    CategoryTheory.Subfunctor.isPullback_preimage M.Y.ι V'
   have hB : IsPullback (M.Y.fromPreimage V'.ι) W.ι M.Y.ι V'.ι :=
-    Subfunctor.isPullback_preimage V'.ι M.Y
+    CategoryTheory.Subfunctor.isPullback_preimage V'.ι M.Y
   -- The two descriptions of `V ∩ V'` as a fibre product agree.
   let e : (V'.preimage M.Y.ι).toFunctor ≅ W.toFunctor := hA.flip.isoIsPullback _ _ hB
   have hmaps : (c ≫ V'.fromPreimage M.Y.ι) ≫ V'.ι = M.X.ι ≫ M.f' := by
@@ -251,7 +252,7 @@ immersion property to the first projection. -/
 theorem mono_pullback_fst_of_mono (M : CartesianSourceFiniteOrderMorphismOfThickenings B S hS)
     (hf : Mono M.f) : Mono (pullback.fst M.f' M.f') := by
   let P : AlgebraicSpaces B S hS :=
-    ⟨pullback M.f' M.f',
+    ⟨Limits.pullback M.f' M.f',
         isAlgebraicSpace_pullback B S hS M.f' M.f' M.X'.property M.X'.property M.Y'.property⟩
   let p₁ : P ⟶ M.X' := ObjectProperty.homMk (pullback.fst M.f' M.f')
   let Z : Subfunctor P.obj := M.X.preimage (pullback.fst M.f' M.f')
@@ -265,7 +266,7 @@ theorem mono_pullback_fst_of_mono (M : CartesianSourceFiniteOrderMorphismOfThick
       targetFiniteOrder := M.sourceFiniteOrder
       morphism := Arrow.homMk (M.X.fromPreimage (pullback.fst M.f' M.f'))
         (pullback.fst M.f' M.f') (Subfunctor.fromPreimage_ι M.X _)
-      cartesian := Subfunctor.isPullback_preimage (pullback.fst M.f' M.f') M.X }
+      cartesian := CategoryTheory.Subfunctor.isPullback_preimage (pullback.fst M.f' M.f') M.X }
   -- The diagonal of `f'` on `X` lands in `Z`.
   have hrange : Subfunctor.range (M.X.ι ≫ pullback.diagonal M.f') ≤ Z := by
     rw [← Subfunctor.image_le_iff, ← Subfunctor.range_comp,
@@ -317,3 +318,4 @@ theorem mono_iff (M : CartesianSourceFiniteOrderMorphismOfThickenings B S hS) :
 end AlgebraicGeometry.Space.CartesianSourceFiniteOrderMorphismOfThickenings
 
 end
+end Stacks

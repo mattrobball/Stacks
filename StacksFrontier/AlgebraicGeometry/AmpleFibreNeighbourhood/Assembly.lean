@@ -113,30 +113,30 @@ namespace Stacks.AmpleFibreNeighbourhood
 
 section Restrict
 
-variable (n : ℕ) {X S : Scheme.{u}} (φ : X ⟶ projectiveSpaceOver n S) (V : S.Opens)
+variable (n : ℕ) {X S : Scheme.{u}} (φ : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S) (V : S.Opens)
 
 /-- **A morphism `X ⟶ ℙⁿ_S` restricts, over an open `V ⊆ S`, to a morphism into `ℙⁿ_V`.** It is
 the restriction `φ ∣_ ((ℙⁿ_S ↘ S)⁻¹V)` followed by the identification
 `Stacks.AlgebraicGeometry.ProjectiveSpaceHigherDirectImage.preimageProjectiveSpaceIso` of that
 preimage with `ℙⁿ_V`. -/
 def restrictToProjectiveSpaceOver :
-    (φ ⁻¹ᵁ ((projectiveSpaceOver n S ↘ S) ⁻¹ᵁ V)).toScheme ⟶ projectiveSpaceOver n V.toScheme :=
-  φ ∣_ ((projectiveSpaceOver n S ↘ S) ⁻¹ᵁ V) ≫ (preimageProjectiveSpaceIso n V).hom
+    (φ ⁻¹ᵁ ((AlgebraicGeometry.projectiveSpaceOver n S ↘ S) ⁻¹ᵁ V)).toScheme ⟶ AlgebraicGeometry.projectiveSpaceOver n V.toScheme :=
+  φ ∣_ ((AlgebraicGeometry.projectiveSpaceOver n S ↘ S) ⁻¹ᵁ V) ≫ (preimageProjectiveSpaceIso n V).hom
 
 /-- `Stacks.AmpleFibreNeighbourhood.restrictToProjectiveSpaceOver` lies over `V`: its composite
 with the structure morphism of `ℙⁿ_V` is the restriction of `φ ≫ (ℙⁿ_S ↘ S)`. -/
 theorem restrictToProjectiveSpaceOver_over :
     restrictToProjectiveSpaceOver n φ V ≫
-        (projectiveSpaceOver n V.toScheme ↘ V.toScheme) =
-      (φ ≫ (projectiveSpaceOver n S ↘ S)) ∣_ V := by
+        (AlgebraicGeometry.projectiveSpaceOver n V.toScheme ↘ V.toScheme) =
+      (φ ≫ (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)) ∣_ V := by
   rw [restrictToProjectiveSpaceOver, Category.assoc,
     preimageProjectiveSpaceIso_hom_comp_structureMorphism, morphismRestrict_comp]
 
 /-- `Stacks.AmpleFibreNeighbourhood.restrictToProjectiveSpaceOver` is `φ` itself once `ℙⁿ_V` is
 pushed into `ℙⁿ_S`. This is the equation the hyperplane sheaf is transported along. -/
 theorem restrictToProjectiveSpaceOver_comp_projectiveSpaceOverMap :
-    restrictToProjectiveSpaceOver n φ V ≫ projectiveSpaceOverMap n V.ι =
-      (φ ⁻¹ᵁ ((projectiveSpaceOver n S ↘ S) ⁻¹ᵁ V)).ι ≫ φ := by
+    restrictToProjectiveSpaceOver n φ V ≫ AlgebraicGeometry.projectiveSpaceOverMap n V.ι =
+      (φ ⁻¹ᵁ ((AlgebraicGeometry.projectiveSpaceOver n S ↘ S) ⁻¹ᵁ V)).ι ≫ φ := by
   rw [restrictToProjectiveSpaceOver, Category.assoc,
     preimageProjectiveSpaceIso_hom_comp_ι, morphismRestrict_ι]
 
@@ -144,9 +144,9 @@ theorem restrictToProjectiveSpaceOver_comp_projectiveSpaceOverMap :
 identification of `(ℙⁿ_S ↘ S)⁻¹V` with `ℙⁿ_V` is an isomorphism, and affine morphisms contain the
 isomorphisms and are stable under composition. -/
 theorem isAffineHom_restrictToProjectiveSpaceOver
-    [IsAffineHom (φ ∣_ ((projectiveSpaceOver n S ↘ S) ⁻¹ᵁ V))] :
+    [IsAffineHom (φ ∣_ ((AlgebraicGeometry.projectiveSpaceOver n S ↘ S) ⁻¹ᵁ V))] :
     IsAffineHom (restrictToProjectiveSpaceOver n φ V) := by
-  change IsAffineHom (φ ∣_ ((projectiveSpaceOver n S ↘ S) ⁻¹ᵁ V) ≫
+  change IsAffineHom (φ ∣_ ((AlgebraicGeometry.projectiveSpaceOver n S ↘ S) ⁻¹ᵁ V) ≫
     (preimageProjectiveSpaceIso n V).hom)
   infer_instance
 
@@ -165,21 +165,21 @@ twist being the hyperplane sheaf by `Stacks.AlgebraicGeometry.ProjTwistTensorPow
 which is `rfl`. -/
 def restrictToProjectiveSpaceOverTwistIso (d : ℕ) (L : X.Modules) [IsInvertibleModule X L]
     (e : tensorPowModule X L (d : ℤ) ≅ pullbackModule φ (projectiveSpaceTwistingSheaf n S)) :
-    tensorPowModule (φ ⁻¹ᵁ ((projectiveSpaceOver n S ↘ S) ⁻¹ᵁ V)).toScheme
-        (pullbackModule (φ ⁻¹ᵁ ((projectiveSpaceOver n S ↘ S) ⁻¹ᵁ V)).ι L) (d : ℤ) ≅
+    tensorPowModule (φ ⁻¹ᵁ ((AlgebraicGeometry.projectiveSpaceOver n S ↘ S) ⁻¹ᵁ V)).toScheme
+        (pullbackModule (φ ⁻¹ᵁ ((AlgebraicGeometry.projectiveSpaceOver n S ↘ S) ⁻¹ᵁ V)).ι L) (d : ℤ) ≅
       pullbackModule (restrictToProjectiveSpaceOver n φ V)
         (projectiveSpaceTwistingSheaf n V.toScheme) :=
   (Stacks.RelativeVeryAmple.pullbackTensorPowModuleIso
-      (φ ⁻¹ᵁ ((projectiveSpaceOver n S ↘ S) ⁻¹ᵁ V)).ι L d).symm ≪≫
-    (Scheme.Modules.pullback (φ ⁻¹ᵁ ((projectiveSpaceOver n S ↘ S) ⁻¹ᵁ V)).ι).mapIso e ≪≫
+      (φ ⁻¹ᵁ ((AlgebraicGeometry.projectiveSpaceOver n S ↘ S) ⁻¹ᵁ V)).ι L d).symm ≪≫
+    (Scheme.Modules.pullback (φ ⁻¹ᵁ ((AlgebraicGeometry.projectiveSpaceOver n S ↘ S) ⁻¹ᵁ V)).ι).mapIso e ≪≫
     (Stacks.RelativeAmpleBaseChange.pullbackModuleCompIso
-        (φ ⁻¹ᵁ ((projectiveSpaceOver n S ↘ S) ⁻¹ᵁ V)).ι φ
+        (φ ⁻¹ᵁ ((AlgebraicGeometry.projectiveSpaceOver n S ↘ S) ⁻¹ᵁ V)).ι φ
         (projectiveSpaceTwistingSheaf n S)).symm ≪≫
     Stacks.RelativeAmpleBaseChange.pullbackModuleCongr
       (restrictToProjectiveSpaceOver_comp_projectiveSpaceOverMap n φ V).symm
       (projectiveSpaceTwistingSheaf n S) ≪≫
     Stacks.RelativeAmpleBaseChange.pullbackModuleCompIso (restrictToProjectiveSpaceOver n φ V)
-      (projectiveSpaceOverMap n V.ι) (projectiveSpaceTwistingSheaf n S) ≪≫
+      (AlgebraicGeometry.projectiveSpaceOverMap n V.ι) (projectiveSpaceTwistingSheaf n S) ≪≫
     (Scheme.Modules.pullback (restrictToProjectiveSpaceOver n φ V)).mapIso
       (twistOverPullbackIso n V.ι 1)
 
@@ -210,29 +210,29 @@ fibres, which are the first half of the source's proof, are hypotheses here.  Th
 (`AmpleFibreNeighbourhood/RelativelyAmpleNeighbourhood.lean`). -/
 theorem exists_mem_isRelativelyAmple_morphismRestrict {X S : Scheme.{u}} {f : X ⟶ S}
     (L : X.Modules) [IsInvertibleModule X L] [IsProper f] [IsLocallyNoetherian S]
-    {n d : ℕ} (hd : 1 ≤ d) (φ : X ⟶ projectiveSpaceOver n S)
-    (hφ : φ ≫ (projectiveSpaceOver n S ↘ S) = f)
+    {n d : ℕ} (hd : 1 ≤ d) (φ : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S)
+    (hφ : φ ≫ (AlgebraicGeometry.projectiveSpaceOver n S ↘ S) = f)
     (e : tensorPowModule X L (d : ℤ) ≅ pullbackModule φ (projectiveSpaceTwistingSheaf n S))
     (y : S)
-    (hfin : ∀ z : projectiveSpaceOver n S, (projectiveSpaceOver n S ↘ S).base z = y →
+    (hfin : ∀ z : AlgebraicGeometry.projectiveSpaceOver n S, (AlgebraicGeometry.projectiveSpaceOver n S ↘ S).base z = y →
       (φ ⁻¹' {z}).Finite) :
     ∃ V : S.Opens, y ∈ V ∧
       Stacks.RelativeAmple.IsRelativelyAmple (f ∣_ V) (pullbackModule (f ⁻¹ᵁ V).ι L) := by
   subst hφ
-  have : IsProper φ := IsProper.of_comp φ (projectiveSpaceOver n S ↘ S)
-  have : IsLocallyNoetherian (projectiveSpaceOver n S) :=
-    projectiveSpaceOver_isLocallyNoetherian n S
+  have : IsProper φ := IsProper.of_comp φ (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)
+  have : IsLocallyNoetherian (AlgebraicGeometry.projectiveSpaceOver n S) :=
+    AlgebraicGeometry.projectiveSpaceOver_isLocallyNoetherian n S
   obtain ⟨V, hyV, hfinite⟩ :=
-    exists_isFinite_morphismRestrict_preimage φ (projectiveSpaceOver n S ↘ S) y hfin
+    exists_isFinite_morphismRestrict_preimage φ (AlgebraicGeometry.projectiveSpaceOver n S ↘ S) y hfin
   have := hfinite
-  have : IsInvertibleModule (φ ⁻¹ᵁ ((projectiveSpaceOver n S ↘ S) ⁻¹ᵁ V)).toScheme
-      (pullbackModule (φ ⁻¹ᵁ ((projectiveSpaceOver n S ↘ S) ⁻¹ᵁ V)).ι L) :=
+  have : IsInvertibleModule (φ ⁻¹ᵁ ((AlgebraicGeometry.projectiveSpaceOver n S ↘ S) ⁻¹ᵁ V)).toScheme
+      (pullbackModule (φ ⁻¹ᵁ ((AlgebraicGeometry.projectiveSpaceOver n S ↘ S) ⁻¹ᵁ V)).ι L) :=
     Stacks.InvertiblePullback.isInvertibleModule_pullback _ L
   have : IsAffineHom (restrictToProjectiveSpaceOver n φ V) :=
     isAffineHom_restrictToProjectiveSpaceOver n φ V
   refine ⟨V, hyV, ?_⟩
   exact isRelativelyAmple_of_isAffineHom_toProjectiveSpaceOver
-    (pullbackModule (φ ⁻¹ᵁ ((projectiveSpaceOver n S ↘ S) ⁻¹ᵁ V)).ι L) hd
+    (pullbackModule (φ ⁻¹ᵁ ((AlgebraicGeometry.projectiveSpaceOver n S ↘ S) ⁻¹ᵁ V)).ι L) hd
     (restrictToProjectiveSpaceOver n φ V) (restrictToProjectiveSpaceOver_over n φ V)
     (restrictToProjectiveSpaceOverTwistIso n φ V d L e)
 

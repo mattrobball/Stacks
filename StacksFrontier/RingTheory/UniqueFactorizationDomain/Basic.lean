@@ -66,6 +66,7 @@ satisfies ACCP.
 The definitions of associates, irreducible elements and prime elements of a domain, each compared
 with Mathlib's notion (`Associated`, `Irreducible`, `Prime`). -/
 
+namespace Stacks
 section Elements
 
 variable {R : Type*} [CommRing R]
@@ -320,3 +321,5 @@ theorem accp_of_existsUnique_irreducible_factors {R : Type*} [CommRing R] [IsDom
   have : WfDvdMonoid R :=
     .of_exists_prime_factors fun _ ha ↦ UniqueFactorizationMonoid.exists_prime_factors _ ha
   accp_of_wfDvdMonoid f hp hm
+end
+end Stacks

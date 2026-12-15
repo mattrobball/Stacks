@@ -134,7 +134,7 @@ theorem exists_localEquation_ringKrullDim_quotient_le_zero_zeroFiber
       ringKrullDim ((projectiveLineProduct f).presheaf.stalk
             (zeroSection f ((zeroFiber f Z).subschemeι y.val)) ⧸
           (Ideal.span {t} ⊔
-            IdealSheafData.stalk Z (zeroSection f ((zeroFiber f Z).subschemeι y.val)))) ≤ 0 :=
+            AlgebraicGeometry.IdealSheafData.stalk Z (zeroSection f ((zeroFiber f Z).subschemeι y.val)))) ≤ 0 :=
   exists_le_zero_of_exists_eq_stalk y
     (exists_localEquation_ringKrullDim_quotient_eq_zeroFiber f Z y.val)
 
@@ -153,7 +153,7 @@ theorem exists_localEquation_ringKrullDim_quotient_le_zero_infinityFiber
       ringKrullDim ((projectiveLineProduct f).presheaf.stalk
             (infinitySection f ((infinityFiber f Z).subschemeι y.val)) ⧸
           (Ideal.span {t} ⊔
-            IdealSheafData.stalk Z
+            AlgebraicGeometry.IdealSheafData.stalk Z
               (infinitySection f ((infinityFiber f Z).subschemeι y.val)))) ≤ 0 :=
   exists_le_zero_of_exists_eq_stalk y
     (exists_localEquation_ringKrullDim_quotient_eq_infinityFiber f Z y.val)
@@ -210,7 +210,7 @@ theorem ringKrullDim_stalk_subscheme_eq_one (C : ChowSituation.{u}) {X : Scheme.
   have hnotmax : ¬ IsMax ξ := by
     intro hmax
     have hgen : ξ ∈ genericPoints Z.subscheme := mem_genericPoints_of_isMax hmax
-    rcases hAssociated (mem_schemeAssociatedPoints_of_isGenericPoint_irreducibleComponent
+    rcases hAssociated (AlgebraicGeometry.mem_schemeAssociatedPoints_of_isGenericPoint_irreducibleComponent
         Z.subscheme hgen (genericPoints.isGenericPoint ⟨ξ, hgen⟩)) with ⟨h0, hInf⟩ | hlt
     · exact hrange.elim h0 hInf
     · omega
@@ -251,7 +251,7 @@ theorem ringKrullDim_quotient_idealStalk_eq_one (C : ChowSituation.{u}) {X : Sch
         relativeDimension C.dimensionFunction
           (Z.subschemeι ≫ pullback.fst f (relativeProjectiveLine C.S ↘ C.S) ≫ f) ξ < k)) :
     ringKrullDim ((projectiveLineProduct f).presheaf.stalk (Z.subschemeι ξ) ⧸
-      IdealSheafData.stalk Z (Z.subschemeι ξ)) = 1 :=
+      AlgebraicGeometry.IdealSheafData.stalk Z (Z.subschemeι ξ)) = 1 :=
   (ringKrullDim_quotient_idealStalk_eq Z ξ).trans
     (ringKrullDim_stalk_subscheme_eq_one C f Z k hZ hξ hrange hAssociated)
 

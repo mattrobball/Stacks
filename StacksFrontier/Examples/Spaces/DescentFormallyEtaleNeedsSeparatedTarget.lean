@@ -63,17 +63,19 @@ labelled false, which agrees with `𝟙 T'` labelled true on the covering by `X`
 * [Stacks Project, Tag 04CY](https://stacks.math.columbia.edu/tag/04CY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace DoubledSection
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {T T' X : BigFppfOver B S hS} (i : T ⟶ T') (π : X ⟶ T')
 
 /-- The transformation from the functor of points of `T'` to `doubled`, labelling every section
@@ -100,7 +102,7 @@ problem for it has a unique solution on underlying sections of `T'`, and the tar
 then factors through `X`, so its label is false. -/
 public theorem formallyEtale_fromSource
     (hpres : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS))
-    (hπet : Etale ((BigFppfOver.toScheme B S hS).map π)) :
+    (hπet : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map π)) :
     FormallyEtale (fromSource i π) := by
   have hπ := formallyEtale_fromSource_comp_toTarget i π hpres hπet
   intro V₀ V hV₀ hV j hj x y hxy
@@ -125,8 +127,8 @@ public theorem formallyUnramified_ofTarget : FormallyUnramified (ofTarget i π) 
 labelled true restricts over `T` to the image of `i`, but it is not the image of any section of
 the functor of points of `T'`. -/
 public theorem not_formallyEtale_ofTarget
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
     (hi : IsSquareZeroClosedImmersion B S hS i)
     (hπ : ∀ ξ : T' ⟶ X, ξ ≫ π ≠ 𝟙 T')
     (hret : ∀ g : T' ⟶ T, g ≫ i ≠ 𝟙 T') :
@@ -153,7 +155,7 @@ omit [HasPullbacks (BigFppfOver B S hS)] in
 /-- The inverse image, along the functor to schemes, of a property of schemes which is stable
 under base change is stable under base change in the site. -/
 public theorem isStableUnderBaseChange_inverseImage_toScheme
-    (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange]
     (hpres : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS)) :
     (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
   ⟨by
@@ -165,7 +167,7 @@ public theorem isStableUnderBaseChange_inverseImage_toScheme
 /-- The morphism of functors of points induced by a morphism of the site whose underlying
 morphism of schemes has a property stable under base change has that property relatively. -/
 public theorem relative_yoneda_map
-    (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange]
     (hpres : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS))
     (hπ : P ((BigFppfOver.toScheme B S hS).map π)) :
     (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).relative yoneda
@@ -178,8 +180,8 @@ public theorem relative_yoneda_map
 of `X` and of `T'`, and the doubled functor of points of `T'`. -/
 public def situationTarget
     (hpres : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS))
-    (hπet : Etale ((BigFppfOver.toScheme B S hS).map π))
-    (hπsurj : Surjective ((BigFppfOver.toScheme B S hS).map π)) :
+    (hπet : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map π))
+    (hπsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map π)) :
     RepresentableSurjectiveEtaleSituation.{u} where
   B := B
   S := S
@@ -189,9 +191,9 @@ public def situationTarget
   H := doubled i π
   a := yoneda.map π
   b := ofTarget i π
-  representable_a := (relative_yoneda_map π @Etale hpres hπet).1
-  surjective_a := relative_yoneda_map π @Surjective hpres hπsurj
-  etale_a := relative_yoneda_map π @Etale hpres hπet
+  representable_a := (relative_yoneda_map π @AlgebraicGeometry.Etale hpres hπet).1
+  surjective_a := relative_yoneda_map π @AlgebraicGeometry.Surjective hpres hπsurj
+  etale_a := relative_yoneda_map π @AlgebraicGeometry.Etale hpres hπet
 
 /-- **Part (6) of Stacks 04CY needs a hypothesis on the target functor.** In a big fppf site
 over `S` containing a square-zero closed immersion `i : T ⟶ T'` of affines with no retraction
@@ -205,11 +207,11 @@ So the separatedness hypothesis on the target presheaf in that corrected form of
 cannot be removed, even when the intermediate presheaf is representable. -/
 public theorem exists_not_formallyEtale_of_isSheaf
     (hpres : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS))
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
     (hi : IsSquareZeroClosedImmersion B S hS i)
-    (hπet : Etale ((BigFppfOver.toScheme B S hS).map π))
-    (hπsurj : Surjective ((BigFppfOver.toScheme B S hS).map π))
+    (hπet : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map π))
+    (hπsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map π))
     (hπ : ∀ ξ : T' ⟶ X, ξ ≫ π ≠ 𝟙 T')
     (hret : ∀ g : T' ⟶ T, g ≫ i ≠ 𝟙 T') :
     ∃ s : RepresentableSurjectiveEtaleSituation.{u},
@@ -246,8 +248,8 @@ public theorem exists_not_formallyEtale_of_isSheaf :
         FormallyEtale (s.a ≫ s.b) ∧ FormallyUnramified s.b ∧ ¬ FormallyEtale s.b := by
   obtain ⟨s, -, -, hF, hG, hH, het, hnu, hne⟩ := DoubledSection.exists_not_formallyEtale_of_isSheaf
     i π (preservesLimitsOfShape_walkingCospan_toScheme site S site_contains_Q)
-    (inferInstanceAs (IsAffine (Spec (CommRingCat.of ℚ))))
-    (inferInstanceAs (IsAffine (Spec (CommRingCat.of D))))
+    (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of ℚ))))
+    (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of D))))
     isFirstOrderThickening_fstC etale_piC surjective_piC
     (fun ξ _ => not_hom_spec ((BigFppfOver.toScheme site S site_contains_Q).map ξ))
     (fun g hg => not_retraction_spec ((BigFppfOver.toScheme site S site_contains_Q).map g)
@@ -279,3 +281,4 @@ end DoubledSection.Rational
 end AlgebraicGeometry.Space
 
 end
+end Stacks

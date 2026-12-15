@@ -46,7 +46,7 @@ attribute [local instance] AlgebraicGeometry.SmallEtale.zariskiPicardAddCommGrou
 
 section Divisor
 
-variable {K : Type u} [Field K] {C : Scheme.{u}} (g : C ⟶ Spec (.of K)) [IsCurve K g] [Smooth g]
+variable {K : Type u} [Field K] {C : Scheme.{u}} (g : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K g] [Smooth g]
   [IsLocallyNoetherian C] [AlgebraicGeometry.IsNoetherian C]
 
 /-- `Cl(C) ≅ Pic(C)` for a smooth curve, in the model `Stacks.Picard.ofScheme` of `Pic(C)`. -/
@@ -85,7 +85,7 @@ end Divisor
 section OpenImmersion
 
 variable {K : Type u} [Field K] {C S : Scheme.{u}} (g : C ⟶ Spec (.of K)) (gS : S ⟶ Spec (.of K))
-  [IsCurve K g] [IsCurve K gS] (j : S ⟶ C) [IsOpenImmersion j]
+  [AlgebraicGeometry.IsCurve K g] [AlgebraicGeometry.IsCurve K gS] (j : S ⟶ C) [IsOpenImmersion j]
   [IsLocallyNoetherian C] [AlgebraicGeometry.IsNoetherian C] [IsLocallyNoetherian S]
   [AlgebraicGeometry.IsNoetherian S]
 
@@ -98,7 +98,7 @@ theorem isClosed_singleton_base_of_isOpenImmersion (x : closedPoints S) :
   have : IsDominant j := ⟨(j.isOpenMap.isOpen_range).dense (Set.range_nonempty _)⟩
   refine isClosed_singleton_of_coheight_eq_one g ?_
   rw [Stacks.Chow.coheight_eq_of_isDominant_of_isPreimmersion j]
-  exact IsCurve.coheight_eq_one (f := gS) (ne_genericPoint_of_mem_closedPoints_of_isCurve gS x)
+  exact AlgebraicGeometry.IsCurve.coheight_eq_one (f := gS) (ne_genericPoint_of_mem_closedPoints_of_isCurve gS x)
 
 /-- The closed point `j x` of `C`, for a closed point `x` of an open subcurve `S`. -/
 def closedPointOfOpenImmersion (x : closedPoints S) : closedPoints C :=
@@ -140,7 +140,7 @@ vanishing. -/
 theorem restrictCurveDivisor_closedPointDivisorOfUnit (f : Additive C.functionFieldˣ) :
     haveI : IsDominant j := ⟨(j.isOpenMap.isOpen_range).dense (Set.range_nonempty _)⟩
     restrictCurveDivisor g gS j (closedPointDivisorOfUnit C f) = closedPointDivisorOfUnit S
-      (Additive.ofMul (Units.map (dominantFunctionFieldMap j).toMonoidHom (Additive.toMul f))) := by
+      (Additive.ofMul (Units.map (AlgebraicGeometry.dominantFunctionFieldMap j).toMonoidHom (Additive.toMul f))) := by
   have : IsDominant j := ⟨(j.isOpenMap.isOpen_range).dense (Set.range_nonempty _)⟩
   ext x
   rw [restrictCurveDivisor_apply, closedPointDivisorOfUnit_apply, closedPointDivisorOfUnit_apply]
@@ -174,7 +174,7 @@ theorem schemePullbackClassHom_curveDivisorPicardHom (D : closedPoints C →₀ 
       have hcomap : (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure
           ({(closedPointOfOpenImmersion g gS j x').val} : Set C))).comap j =
           Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x'.val} : Set S)) := by
-        refine Scheme.IdealSheafData.comap_vanishingIdeal_of_smooth j _ _ ?_
+        refine AlgebraicGeometry.Scheme.IdealSheafData.comap_vanishingIdeal_of_smooth j _ _ ?_
         rw [Closeds.coe_closure, Closeds.coe_closure, x'.property.closure_eq,
           (closedPointOfOpenImmersion g gS j x').property.closure_eq]
         ext y
@@ -185,7 +185,7 @@ theorem schemePullbackClassHom_curveDivisorPicardHom (D : closedPoints C →₀ 
         curveDivisorPicardHom_single]
     · have hcomap : (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure
           ({x.val} : Set C))).comap j = ⊤ := by
-        rw [Scheme.IdealSheafData.comap_vanishingIdeal_of_smooth j _ ⊥ ?_,
+        rw [AlgebraicGeometry.Scheme.IdealSheafData.comap_vanishingIdeal_of_smooth j _ ⊥ ?_,
           Scheme.IdealSheafData.vanishingIdeal_bot]
         rw [Closeds.coe_closure, x.property.closure_eq, Closeds.coe_bot, eq_comm,
           Set.eq_empty_iff_forall_notMem]
@@ -221,11 +221,11 @@ theorem exists_curveDivisorPicardHom_eq_of_schemePullbackClassHom_eq_zero
   set e := Stacks.Chow.functionFieldEquiv_openImmersion j
   set f' : Additive C.functionFieldˣ :=
     Additive.ofMul (Units.map e.symm.toRingHom.toMonoidHom (Additive.toMul f))
-  have hf' : Additive.ofMul (Units.map (dominantFunctionFieldMap j).toMonoidHom
+  have hf' : Additive.ofMul (Units.map (AlgebraicGeometry.dominantFunctionFieldMap j).toMonoidHom
       (Additive.toMul f')) = f := by
     apply Additive.toMul.injective
     apply Units.ext
-    change dominantFunctionFieldMap j (e.symm _) = _
+    change AlgebraicGeometry.dominantFunctionFieldMap j (e.symm _) = _
     rw [← Stacks.Chow.functionFieldEquiv_openImmersion_eq_dominantFunctionFieldMap,
       RingEquiv.apply_symm_apply]
   have hres : restrictCurveDivisor g gS j (D - closedPointDivisorOfUnit C f') = 0 := by
@@ -262,7 +262,7 @@ theorem schemePullbackClass_eq_self_of_schemePullbackClassHom_eq_zero (σ : C �
       ((Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({b.val} : Set C))).comap σ) := hpd
   have hcomap : (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({b.val} : Set C))).comap σ =
       Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({b.val} : Set C)) := by
-    refine Scheme.IdealSheafData.comap_vanishingIdeal_of_smooth σ _ _ ?_
+    refine AlgebraicGeometry.Scheme.IdealSheafData.comap_vanishingIdeal_of_smooth σ _ _ ?_
     rw [Closeds.coe_closure, b.property.closure_eq]
     ext y
     simp only [Set.mem_singleton_iff, Set.mem_preimage]

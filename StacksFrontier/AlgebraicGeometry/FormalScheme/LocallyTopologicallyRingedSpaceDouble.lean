@@ -68,6 +68,7 @@ immersion. The stalks of `𝔇` are then those of `X`, hence local.
 * [Stacks Project, Section 87.2 (Tag 0AHY)](https://stacks.math.columbia.edu/tag/0AHY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite Topology
@@ -75,6 +76,7 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite Topology
 universe u
 
 namespace AlgebraicGeometry.LocallyTopologicallyRingedSpace
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The underlying space -/
 
@@ -98,7 +100,7 @@ def doubleSetoid : Setoid (Bool × X) where
 
 /-- The underlying space of the double of `X` along `W`: two copies of `X` glued along `W`,
 with the quotient topology. -/
-def doubleSpace : TopCat.{u} := TopCat.of (Quotient (doubleSetoid X W))
+def doubleSpace : TopCat.{u} := TopCat.of (_root_.Quotient (doubleSetoid X W))
 
 /-- The inclusion of the `b`-th copy of `X` into the double. -/
 def doubleSpaceι (b : Bool) : X.carrier ⟶ doubleSpace X W :=
@@ -256,7 +258,7 @@ theorem doublePresheaf_isSheaf : (doublePresheaf X W φ hφ).IsSheaf := by
   exacts [hP, hQ]
 
 /-- The double of `X` along `W` twisted by `φ`, as a sheafed space of topological rings. -/
-noncomputable def doubleSheafedSpace : SheafedSpace TopCommRingCat.{u} where
+noncomputable def doubleSheafedSpace : AlgebraicGeometry.SheafedSpace TopCommRingCat.{u} where
   carrier := doubleSpace X W
   presheaf := doublePresheaf X W φ hφ
   IsSheaf := doublePresheaf_isSheaf X W φ hφ
@@ -352,7 +354,7 @@ theorem isIso_doubleιHom_c_app (b : Bool) (V : Opens (doubleSpace X W))
 /-- The inclusion of each copy of `X` into the double is an open immersion of presheafed
 spaces. -/
 instance isOpenImmersion_doubleιHom (b : Bool) :
-    PresheafedSpace.IsOpenImmersion (doubleιHom X W φ hφ b) where
+    AlgebraicGeometry.PresheafedSpace.IsOpenImmersion (doubleιHom X W φ hφ b) where
   base_open := isOpenEmbedding_doubleSpaceι X W b
   c_iso U := isIso_doubleιHom_c_app X W φ hφ b _
     (preimage_doubleSpaceι_image_subset X W (by cases b <;> decide) _)
@@ -376,7 +378,7 @@ noncomputable def double : LTRS.{u} where
   toSheafedSpace := doubleSheafedSpace X W φ hφ
   isLocalRing y := by
     obtain ⟨b, x, rfl⟩ := exists_doubleSpaceι_eq X W y
-    have := PresheafedSpace.IsOpenImmersion.stalk_iso (doubleιHom X W φ hφ b) x
+    have := AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.stalk_iso (doubleιHom X W φ hφ b) x
     exact (TopCommRingCat.ringEquivOfIso
       (asIso ((doubleιHom X W φ hφ b).stalkMap x))).symm.isLocalRing
 
@@ -386,11 +388,11 @@ noncomputable def doubleι (b : Bool) : X ⟶ double X W φ hφ where
   toHom := doubleιHom X W φ hφ b
   isLocalHom x :=
     @TopCommRingCat.isLocalHom_val_of_isIso _ _ _
-      (PresheafedSpace.IsOpenImmersion.stalk_iso (doubleιHom X W φ hφ b) x)
+      (AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.stalk_iso (doubleιHom X W φ hφ b) x)
 
 /-- The inclusion of each copy of `X` into the double is an open immersion. -/
 instance isOpenImmersion_doubleι (b : Bool) :
-    PresheafedSpace.IsOpenImmersion (doubleι X W φ hφ b).toHom :=
+    AlgebraicGeometry.PresheafedSpace.IsOpenImmersion (doubleι X W φ hφ b).toHom :=
   isOpenImmersion_doubleιHom X W φ hφ b
 
 /-- On points, the inclusion of the `b`-th copy of `X` into the double. -/
@@ -420,7 +422,7 @@ theorem ofRestrict_comp_doubleι_true :
     X.ofRestrict W ≫ doubleι X W φ hφ true = φ.hom ≫ X.ofRestrict W ≫ doubleι X W φ hφ false := by
   refine Hom.ext' ?_
   rw [comp_toHom, comp_toHom, comp_toHom]
-  refine (PresheafedSpace.ext _ _ (doubleSpaceι_twist X W φ hφ) ?_).symm
+  refine (AlgebraicGeometry.PresheafedSpace.ext _ _ (doubleSpaceι_twist X W φ hφ) ?_).symm
   refine NatTrans.ext (funext fun U => ?_)
   have h := congr_app (equalizer.condition (doubleTwistLeg X W φ hφ) (doubleRestrictLeg X W)) U
   exact h
@@ -439,9 +441,9 @@ as a presheafed space of topological rings, to `X`, by the inclusion of the `b`-
 noncomputable def doubleChartIso (b : Bool) :
     (double X W φ hφ).toPresheafedSpace.restrict (f := (doubleOpen X W φ hφ b).inclusion')
       (doubleOpen X W φ hφ b).isOpenEmbedding' ≅ X.toPresheafedSpace :=
-  haveI := PresheafedSpace.IsOpenImmersion.ofRestrict (double X W φ hφ).toPresheafedSpace
+  haveI := AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.ofRestrict (double X W φ hφ).toPresheafedSpace
     (f := (doubleOpen X W φ hφ b).inclusion') (doubleOpen X W φ hφ b).isOpenEmbedding'
-  PresheafedSpace.IsOpenImmersion.isoOfRangeEq
+  AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.isoOfRangeEq
     ((double X W φ hφ).toPresheafedSpace.ofRestrict (f := (doubleOpen X W φ hφ b).inclusion')
       (doubleOpen X W φ hφ b).isOpenEmbedding')
     (doubleι X W φ hφ b).toHom Subtype.range_coe
@@ -451,9 +453,9 @@ inclusion of the `b`-th copy of `X`. -/
 theorem doubleChartIso_inv_comp_ofRestrict (b : Bool) :
     (doubleChartIso X W φ hφ b).inv ≫ (double X W φ hφ).toPresheafedSpace.ofRestrict
       (doubleOpen X W φ hφ b).isOpenEmbedding' = (doubleι X W φ hφ b).toHom := by
-  have := PresheafedSpace.IsOpenImmersion.ofRestrict (double X W φ hφ).toPresheafedSpace
+  have := AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.ofRestrict (double X W φ hφ).toPresheafedSpace
     (f := (doubleOpen X W φ hφ b).inclusion') (doubleOpen X W φ hφ b).isOpenEmbedding'
-  exact PresheafedSpace.IsOpenImmersion.lift_fac
+  exact AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.lift_fac
     ((double X W φ hφ).toPresheafedSpace.ofRestrict (f := (doubleOpen X W φ hφ b).inclusion')
       (doubleOpen X W φ hφ b).isOpenEmbedding') (doubleι X W φ hφ b).toHom
     (le_of_eq Subtype.range_coe.symm)
@@ -466,26 +468,26 @@ theorem isFormalScheme_double (hX : IsFormalScheme X) : IsFormalScheme (double X
   obtain ⟨b, x, rfl⟩ := exists_doubleι_base_eq X W φ hφ y
   obtain ⟨U, hxU, A, hlin, hA, ⟨χ⟩⟩ := hX x
   let V : Opens (double X W φ hφ) :=
-    (PresheafedSpace.IsOpenImmersion.base_open (f := (doubleι X W φ hφ b).toHom)).functor.obj U
+    (AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.base_open (f := (doubleι X W φ hφ b).toHom)).functor.obj U
   have e : Set.range ((double X W φ hφ).toPresheafedSpace.ofRestrict (f := V.inclusion')
         V.isOpenEmbedding').base =
       Set.range (X.toPresheafedSpace.ofRestrict (f := U.inclusion') U.isOpenEmbedding' ≫
         (doubleι X W φ hφ b).toHom).base := by
     ext z
-    simp only [PresheafedSpace.comp_base, TopCat.hom_comp, ContinuousMap.coe_comp, Set.range_comp]
+    simp only [AlgebraicGeometry.PresheafedSpace.comp_base, TopCat.hom_comp, ContinuousMap.coe_comp, Set.range_comp]
     change z ∈ Set.range Subtype.val ↔ z ∈ _ '' Set.range Subtype.val
     rw [Subtype.range_coe, Subtype.range_coe]
     rfl
-  have := PresheafedSpace.IsOpenImmersion.ofRestrict (double X W φ hφ).toPresheafedSpace
+  have := AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.ofRestrict (double X W φ hφ).toPresheafedSpace
     (f := V.inclusion') V.isOpenEmbedding'
-  have := PresheafedSpace.IsOpenImmersion.ofRestrict X.toPresheafedSpace
+  have := AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.ofRestrict X.toPresheafedSpace
     (f := U.inclusion') U.isOpenEmbedding'
   exact ⟨V, ⟨x, hxU, rfl⟩, A, hlin, hA,
-    ⟨PresheafedSpace.IsOpenImmersion.isoOfRangeEq _ _ e ≪≫ χ⟩⟩
+    ⟨AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.isoOfRangeEq _ _ e ≪≫ χ⟩⟩
 
 /-- The double of a quasi-compact space is quasi-compact: it is the image of two copies. -/
 instance compactSpace_double [CompactSpace X] : CompactSpace (double X W φ hφ) :=
-  inferInstanceAs (CompactSpace (Quotient (doubleSetoid X W)))
+  inferInstanceAs (CompactSpace (_root_.Quotient (doubleSetoid X W)))
 
 end Double
 
@@ -493,3 +495,4 @@ end Double
 end AlgebraicGeometry.LocallyTopologicallyRingedSpace
 
 end
+end Stacks

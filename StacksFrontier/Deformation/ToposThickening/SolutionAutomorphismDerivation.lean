@@ -49,11 +49,12 @@ are in the universe of the site the lift is trivial up to `ULift`.
 * [Stacks Project, Tag 04BL](https://stacks.math.columbia.edu/tag/04BL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open AlgebraicGeometry (RingedSite RingedToposHom)
-open AlgebraicGeometry.SheafOfModules (moduleOfDifferentialsOfSite)
+open _root_.CategoryTheory
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleOfDifferentialsOfSite)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 
 universe t v u w v' u' w' t'
@@ -263,3 +264,4 @@ end RingedToposExtensionProblem.CompatibleFirstOrderThickening
 end Deformation.ToposThickening
 
 end
+end Stacks

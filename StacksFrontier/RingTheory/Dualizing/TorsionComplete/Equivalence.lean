@@ -38,9 +38,10 @@ derived complete objects — and such a complex is derived complete itself, so i
 * [Stacks Project, Tag 0A6X](https://stacks.math.columbia.edu/tag/0A6X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open scoped ZeroObject
 
 attribute [local instance] HasDerivedCategory.standard
@@ -297,3 +298,4 @@ def torsionCompleteEquivalence (A : Type u) [CommRing A] (I : Ideal A) (hI : I.F
 end Dualizing
 
 end
+end Stacks

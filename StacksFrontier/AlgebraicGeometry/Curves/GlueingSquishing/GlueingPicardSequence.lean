@@ -142,7 +142,7 @@ def picardModelEquiv (R : RingedSpace.{u, u}) :
 
 /-- The translation sends a class to the class of the same module. -/
 theorem picardModelEquiv_classOf (R : RingedSpace.{u, u})
-    (L : SheafOfModules.{u} (structureSheaf R.presheaf (structureIsSheaf R)))
+    (L : SheafOfModules.{u} (SheafOfModules.TensorSheafification.structureSheaf R.presheaf (structureIsSheaf R)))
     (hL : IsInvertible R.presheaf (structureIsSheaf R) L) :
     picardModelEquiv R (Stacks.SheafOfModules.picardClass R.presheaf (structureIsSheaf R) L hL) =
       Stacks.SheafOfModules.Picard.classOf R.presheaf (structureIsSheaf R) L hL := by
@@ -156,7 +156,7 @@ theorem picardModelEquiv_classOf (R : RingedSpace.{u, u})
 
 /-- Every Picard class is the class of an invertible module. -/
 theorem exists_classOf (R : RingedSpace.{u, u}) (x : Stacks.Picard.ofRingedSpace R) :
-    ∃ (L : SheafOfModules.{u} (structureSheaf R.presheaf (structureIsSheaf R)))
+    ∃ (L : SheafOfModules.{u} (SheafOfModules.TensorSheafification.structureSheaf R.presheaf (structureIsSheaf R)))
       (hL : IsInvertible R.presheaf (structureIsSheaf R) L),
       Stacks.SheafOfModules.picardClass R.presheaf (structureIsSheaf R) L hL = x :=
   ⟨_, _, Stacks.Picard.classOf_picardRepresentative R x⟩
@@ -183,7 +183,7 @@ def picardModelAddEquiv (R : RingedSpace.{u, u}) :
 
 /-- The translation of abelian groups sends a class to the class of the same module. -/
 theorem picardModelAddEquiv_classOf (R : RingedSpace.{u, u})
-    (L : SheafOfModules.{u} (structureSheaf R.presheaf (structureIsSheaf R)))
+    (L : SheafOfModules.{u} (SheafOfModules.TensorSheafification.structureSheaf R.presheaf (structureIsSheaf R)))
     (hL : IsInvertible R.presheaf (structureIsSheaf R) L) :
     picardModelAddEquiv R (Stacks.SheafOfModules.picardClass R.presheaf (structureIsSheaf R) L hL) =
       Stacks.SheafOfModules.Picard.classOf R.presheaf (structureIsSheaf R) L hL :=
@@ -417,7 +417,7 @@ theorem exists_globalUnit_unitRatioAt_eq_of_picardGluingHom_eq_zero
 scheme followed by restriction. -/
 private theorem constHom_eq {k : Type u} [Field k] (Y : Scheme.{u}) [Y.Over (Spec (.of k))]
     (U : Y.Opens) (hU : U ≤ (Y ↘ Spec (.of k)) ⁻¹ᵁ ⊤) :
-    constHom Y U hU =
+    AlgebraicGeometry.constHom Y U hU =
       ((((Scheme.ΓSpecIso (.of k)).inv ≫ (Y ↘ Spec (.of k)).appTop) ≫
         Y.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op)).hom := by
   change (((Scheme.ΓSpecIso (.of k)).inv ≫ (Y ↘ Spec (.of k)).app ⊤ ≫
@@ -441,37 +441,37 @@ that field. -/
 private theorem isIntegral_constHom_connectedComponentOpens {k : Type u} [Field k]
     {Y : Scheme.{u}} [Y.Over (Spec (.of k))] [IsProper (Y ↘ Spec (.of k))]
     [LocallyConnectedSpace Y] (c : ConnectedComponents Y)
-    (hU : Y.connectedComponentOpens c ≤ (Y ↘ Spec (.of k)) ⁻¹ᵁ ⊤) :
-    (constHom Y (Y.connectedComponentOpens c) hU).IsIntegral := by
-  have hci : IsClosedImmersion (Y.connectedComponentOpens c).ι :=
-    ⟨⟨(Y.connectedComponentOpens c).ι.isOpenEmbedding.isEmbedding, by
-      rw [(Y.connectedComponentOpens c).range_ι]
-      exact Y.isClosed_connectedComponentOpens c⟩⟩
-  have hpr : IsProper ((Y.connectedComponentOpens c).ι ≫ (Y ↘ Spec (.of k))) := inferInstance
+    (hU : (AlgebraicGeometry.Scheme.connectedComponentOpens Y c) ≤ (Y ↘ Spec (.of k)) ⁻¹ᵁ ⊤) :
+    (AlgebraicGeometry.constHom Y ((AlgebraicGeometry.Scheme.connectedComponentOpens Y c)) hU).IsIntegral := by
+  have hci : IsClosedImmersion ((AlgebraicGeometry.Scheme.connectedComponentOpens Y c)).ι :=
+    ⟨⟨((AlgebraicGeometry.Scheme.connectedComponentOpens Y c)).ι.isOpenEmbedding.isEmbedding, by
+      rw [((AlgebraicGeometry.Scheme.connectedComponentOpens Y c)).range_ι]
+      exact (AlgebraicGeometry.Scheme.isClosed_connectedComponentOpens Y c)⟩⟩
+  have hpr : IsProper (((AlgebraicGeometry.Scheme.connectedComponentOpens Y c)).ι ≫ (Y ↘ Spec (.of k))) := inferInstance
   have heq : ((Scheme.ΓSpecIso (.of k)).inv ≫ (Y ↘ Spec (.of k)).appTop) ≫
-      Y.presheaf.map (homOfLE (le_top (a := Y.connectedComponentOpens c))).op =
+      Y.presheaf.map (homOfLE (le_top (a := (AlgebraicGeometry.Scheme.connectedComponentOpens Y c)))).op =
       ((Scheme.ΓSpecIso (.of k)).inv ≫
-        ((Y.connectedComponentOpens c).ι ≫ (Y ↘ Spec (.of k))).appTop) ≫
-          (Y.connectedComponentOpens c).topIso.hom := by
-    rw [← ι_appTop_comp_topIso_hom' (Y.connectedComponentOpens c),
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens Y c)).ι ≫ (Y ↘ Spec (.of k))).appTop) ≫
+          ((AlgebraicGeometry.Scheme.connectedComponentOpens Y c)).topIso.hom := by
+    rw [← ι_appTop_comp_topIso_hom' ((AlgebraicGeometry.Scheme.connectedComponentOpens Y c)),
       Scheme.Hom.comp_appTop]
     simp only [Category.assoc]
   rw [constHom_eq, heq]
   refine RingHom.IsIntegral.trans _ _ ?_ ?_
   · exact Stacks.AlgebraicGeometry.ProperGeomConnected.isIntegral_toSpecΓ_algebraMap
-      ((Y.connectedComponentOpens c).ι ≫ (Y ↘ Spec (.of k)))
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens Y c)).ι ≫ (Y ↘ Spec (.of k)))
   · exact RingHom.isIntegral_of_surjective _
-      (ConcreteCategory.bijective_of_isIso (Y.connectedComponentOpens c).topIso.hom).2
+      (ConcreteCategory.bijective_of_isIso ((AlgebraicGeometry.Scheme.connectedComponentOpens Y c)).topIso.hom).2
 
 /-- **The functions on a connected open of a scheme over `k` which are integral over `k` form a
 local ring.** A preconnected open carries no idempotent sections besides `0` and `1`, and a
 nontrivial algebra integral over a field with only trivial idempotents is local. -/
 private theorem isLocalRing_sections_of_isPreconnected {k : Type u} [Field k]
     {Y : Scheme.{u}} [Y.Over (Spec (.of k))] (U : Y.Opens)
-    (hU : U ≤ (Y ↘ Spec (.of k)) ⁻¹ᵁ ⊤) (hint : (constHom Y U hU).IsIntegral)
+    (hU : U ≤ (Y ↘ Spec (.of k)) ⁻¹ᵁ ⊤) (hint : (AlgebraicGeometry.constHom Y U hU).IsIntegral)
     (hconn : _root_.IsPreconnected (U : Set Y)) (hne : Nontrivial Γ(Y, U)) :
     IsLocalRing Γ(Y, U) := by
-  let : Algebra k Γ(Y, U) := (constHom Y U hU).toAlgebra
+  let : Algebra k Γ(Y, U) := (AlgebraicGeometry.constHom Y U hU).toAlgebra
   have hia : Algebra.IsIntegral k Γ(Y, U) := ⟨fun x => by
     rw [_root_.IsIntegral, RingHom.algebraMap_toAlgebra]
     exact hint x⟩
@@ -495,15 +495,15 @@ private theorem sectionAt_eq_of_isLocalRing {k : Type u} [Field k] {Y : Scheme.{
   have := hloc
   have hker : ∀ (p : Spec (.of k) ⟶ Y) (hp : p.IsOver (Spec (.of k)))
       (hpU : p.base (IsLocalRing.closedPoint k) ∈ U),
-      RingHom.ker (sectionAtHom p U hpU) = IsLocalRing.maximalIdeal Γ(Y, U) := fun p hp hpU =>
+      RingHom.ker (AlgebraicGeometry.sectionAtHom p U hpU) = IsLocalRing.maximalIdeal Γ(Y, U) := fun p hp hpU =>
     IsLocalRing.eq_maximalIdeal (RingHom.ker_isMaximal_of_surjective _ fun c =>
-      ⟨constHom Y U hU c, sectionAt_constHom p hp U hpU hU c⟩)
-  have hkey : t - constHom Y U hU (AlgebraicGeometry.sectionAt a U haU t) ∈
-      RingHom.ker (sectionAtHom a U haU) := by
-    rw [RingHom.mem_ker, map_sub, sectionAtHom_apply, sectionAtHom_apply,
-      sectionAt_constHom a ha U haU hU, sub_self]
-  rw [hker a ha haU, ← hker b hb hbU, RingHom.mem_ker, map_sub, sectionAtHom_apply,
-    sectionAtHom_apply, sectionAt_constHom b hb U hbU hU, sub_eq_zero] at hkey
+      ⟨AlgebraicGeometry.constHom Y U hU c, AlgebraicGeometry.sectionAt_constHom p hp U hpU hU c⟩)
+  have hkey : t - AlgebraicGeometry.constHom Y U hU (AlgebraicGeometry.sectionAt a U haU t) ∈
+      RingHom.ker (AlgebraicGeometry.sectionAtHom a U haU) := by
+    rw [RingHom.mem_ker, map_sub, AlgebraicGeometry.sectionAtHom_apply, AlgebraicGeometry.sectionAtHom_apply,
+      AlgebraicGeometry.sectionAt_constHom a ha U haU hU, sub_self]
+  rw [hker a ha haU, ← hker b hb hbU, RingHom.mem_ker, map_sub, AlgebraicGeometry.sectionAtHom_apply,
+    AlgebraicGeometry.sectionAtHom_apply, AlgebraicGeometry.sectionAt_constHom b hb U hbU hU, sub_eq_zero] at hkey
   exact hkey.symm
 
 /-- **Two rational points on the same connected component of a scheme proper over a field have
@@ -523,24 +523,24 @@ private theorem sectionAt_eq_of_connectedComponents_eq {k : Type u} [Field k]
   have hlN : IsLocallyNoetherian Y :=
     LocallyOfFiniteType.isLocallyNoetherian (Y ↘ Spec (.of k))
   have hlc : LocallyConnectedSpace Y :=
-    (isLocallyNoetherianSpace_of_isLocallyNoetherian Y).locallyConnectedSpace Y
+    (AlgebraicGeometry.isLocallyNoetherianSpace_of_isLocallyNoetherian Y).locallyConnectedSpace Y
   set c := ConnectedComponents.mk (a.base (IsLocalRing.closedPoint k)) with hc
-  set U := Y.connectedComponentOpens c with hU
+  set U := (AlgebraicGeometry.Scheme.connectedComponentOpens Y c) with hU
   have hUle : U ≤ (Y ↘ Spec (.of k)) ⁻¹ᵁ ⊤ := by simp
-  have haU : a.base (IsLocalRing.closedPoint k) ∈ U := Y.mem_connectedComponentOpens.2 rfl
-  have hbU : b.base (IsLocalRing.closedPoint k) ∈ U := Y.mem_connectedComponentOpens.2 hab.symm
+  have haU : a.base (IsLocalRing.closedPoint k) ∈ U := (AlgebraicGeometry.Scheme.mem_connectedComponentOpens Y).2 rfl
+  have hbU : b.base (IsLocalRing.closedPoint k) ∈ U := (AlgebraicGeometry.Scheme.mem_connectedComponentOpens Y).2 hab.symm
   have hconn : _root_.IsPreconnected (U : Set Y) := by
-    rw [hU, Y.coe_connectedComponentOpens, connectedComponents_preimage_singleton]
+    rw [hU, (AlgebraicGeometry.Scheme.coe_connectedComponentOpens Y), connectedComponents_preimage_singleton]
     exact isPreconnected_connectedComponent
   have hne : Nontrivial Γ(Y, U) := by
     refine ⟨0, 1, fun hcon => zero_ne_one (α := k) ?_⟩
-    have hz := congrArg (sectionAtHom a U haU) hcon
+    have hz := congrArg (AlgebraicGeometry.sectionAtHom a U haU) hcon
     rwa [map_zero, map_one] at hz
   have hloc := isLocalRing_sections_of_isPreconnected U hUle
     (isIntegral_constHom_connectedComponentOpens _ hUle) hconn hne
   have hres := sectionAt_eq_of_isLocalRing U hUle a b ha hb haU hbU hloc
     (Y.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op s)
-  rwa [sectionAt_map a (homOfLE le_top) haU s, sectionAt_map b (homOfLE le_top) hbU s] at hres
+  rwa [AlgebraicGeometry.sectionAt_map a (homOfLE le_top) haU s, AlgebraicGeometry.sectionAt_map b (homOfLE le_top) hbU s] at hres
 
 /-- **Two rational points on the same connected component of a scheme proper over a field have
 the same value on every global function.**

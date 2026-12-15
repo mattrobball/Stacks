@@ -53,13 +53,15 @@ the corepresentable criterion for `(g')⁻¹ I` to compute `Rf'_*`
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Sites.CoverDescent CategoryTheory.Abelian
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Sites.CoverDescent _root_.CategoryTheory.Abelian
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
   (hf : AlgebraicStacks.IsFlat B S hS f)
 
@@ -70,19 +72,19 @@ abbrev directImageCorep (y : FlatFppf B S hS 𝒴) :
     Sheaf (inclusionTopology B S hS 𝒳) AddCommGrpCat.{u + 1} :=
   Stacks.Cohomology.CocontinuousPushforwardCorep.pushforwardCorep.{u}
     (inclusionTopology B S hS 𝒳)
-    (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
+    (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
       (flatObject_map B S hS f hf)) y
 
 /-- `directImageCorep` is the free abelian sheaf on the restriction to the flat-fppf site of the
 presheaf `x ↦ Hom_𝒴(f(x), y)` on `𝒳`. -/
 def directImageCorepIso (y : FlatFppf B S hS 𝒴) :
     directImageCorep B S hS f hf y ≅
-      (Presheaf.freeAbelianSheaf.{u + 1} (inclusionTopology B S hS 𝒳)).obj
+      (CategoryTheory.Presheaf.freeAbelianSheaf.{u + 1} (inclusionTopology B S hS 𝒳)).obj
         ((objectProperty B S hS 𝒳).ι.op ⋙
           (f.hom.hom.toFunctor.op ⋙ uliftYoneda.{u + 1}.obj y.obj)) :=
-  (Presheaf.freeAbelianSheaf.{u + 1} (inclusionTopology B S hS 𝒳)).mapIso
+  (CategoryTheory.Presheaf.freeAbelianSheaf.{u + 1} (inclusionTopology B S hS 𝒳)).mapIso
     (Functor.isoWhiskerLeft
-      (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
+      (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
         (flatObject_map B S hS f hf)).op
       (uliftYonedaRestrictIso (u := (objectProperty B S hS 𝒴).ι) y).symm)
 
@@ -100,7 +102,7 @@ theorem ext_pushforwardCorep_restriction_eq_zero (y : FlatFppf B S hS 𝒴)
     (E : Sheaf (associatedTopology B S hS 𝒳.val.val.p B.topology) AddCommGrpCat.{u + 1})
     (hE : Injective E) (n : ℕ) :
     haveI := isContinuous_inclusion B S hS 𝒳 (closedUnderFlatMorphisms B S hS 𝒳)
-    ∀ a : Ext (directImageCorep B S hS f hf y)
+    ∀ a : Abelian.Ext (directImageCorep B S hS f hf y)
       ((subsiteRestriction B S hS 𝒳.val.val.p B.topology
         (flatObject B S hS 𝒳.val)).obj E) (n + 1), a = 0 := by
   have hcl := FlatFppf.isClosedUnderSitePullback B S hS 𝒳
@@ -140,13 +142,13 @@ theorem isIso_derivedPushforwardUnit_restriction
     (Rf' : DerivedCategory (Sheaf (inclusionTopology B S hS 𝒳) AddCommGrpCat.{u + 1}) ⥤
       DerivedCategory (Sheaf (inclusionTopology B S hS 𝒴) AddCommGrpCat.{u + 1}))
     (αf' : haveI := isCocontinuous_subsiteFunctor B S hS f hf
-      haveI : ((SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
+      haveI : ((CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
           (flatObject B S hS 𝒳.val)
           (flatObject_map B S hS f hf)).sheafPushforwardCocontinuous
         AddCommGrpCat.{u + 1} (inclusionTopology B S hS 𝒳)
         (inclusionTopology B S hS 𝒴)).Additive :=
-        Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
-      ((SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
+        CategoryTheory.Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
+      ((CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
           (flatObject_map B S hS f hf)).sheafPushforwardCocontinuous
         AddCommGrpCat.{u + 1} (inclusionTopology B S hS 𝒳)
         (inclusionTopology B S hS 𝒴)).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
@@ -163,12 +165,12 @@ theorem isIso_derivedPushforwardUnit_restriction
   have := isContinuous_inclusion B S hS 𝒳 (closedUnderFlatMorphisms B S hS 𝒳)
   have := isCocontinuous_inclusion B S hS 𝒳 (closedUnderFlatMorphisms B S hS 𝒳)
   have := isCocontinuous_subsiteFunctor B S hS f hf
-  have : ((SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
+  have : ((CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
       (flatObject B S hS 𝒳.val)
       (flatObject_map B S hS f hf)).sheafPushforwardCocontinuous
     AddCommGrpCat.{u + 1} (inclusionTopology B S hS 𝒳)
     (inclusionTopology B S hS 𝒴)).Additive :=
-    Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
+    CategoryTheory.Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
   have := abelianLowerShriek_hasPointwiseLeftDerivedFunctor B S hS 𝒳
   open Stacks.Cohomology in
   have := DerivedLowerShriek.isLeftDerivedFunctor_abelianLowerShriek_comp_of_acyclic.{u + 1}
@@ -184,7 +186,7 @@ theorem isIso_derivedPushforwardUnit_restriction
   have := hI
   refine Stacks.Cohomology.CocontinuousPushforwardCorep.isIso_rightDerivedUnit_of_qh_bijective.{u}
     (inclusionTopology B S hS 𝒳) (inclusionTopology B S hS 𝒴)
-    (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
+    (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
       (flatObject_map B S hS f hf)) Rf' αf' _ (fun y n => ?_)
   have : (I⟦n⟧).IsKInjective := inferInstance
   have h := Stacks.Cohomology.DerivedLowerShriek.qh_map_bijective_single_restriction.{u + 1, u + 1}
@@ -208,7 +210,7 @@ def lowerShriekDirectImageCorepIso (y : FlatFppf B S hS 𝒴) :
         (inclusionTopology B S hS 𝒳)
         (associatedTopology B S hS 𝒳.val.val.p B.topology)).obj
         (directImageCorep B S hS f hf y) ≅
-      (Presheaf.freeAbelianSheaf.{u + 1} (associatedTopology B S hS 𝒳.val.val.p
+      (CategoryTheory.Presheaf.freeAbelianSheaf.{u + 1} (associatedTopology B S hS 𝒳.val.val.p
         B.topology)).obj (f.hom.hom.toFunctor.op ⋙ uliftYoneda.{u + 1}.obj y.obj) :=
   haveI := isContinuous_inclusion B S hS 𝒳 (closedUnderFlatMorphisms B S hS 𝒳)
   haveI := isCocontinuous_inclusion B S hS 𝒳 (closedUnderFlatMorphisms B S hS 𝒳)
@@ -218,12 +220,12 @@ def lowerShriekDirectImageCorepIso (y : FlatFppf B S hS 𝒴) :
     𝒳.val.val.p (objectProperty B S hS 𝒳) .fppf 𝒳.val.isFiberedInGroupoids hcl
   have hiso := isIso_freeComparison.{u + 1, u, u + 1, u + 1}
     (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf)
-    ((objectProperty B S hS 𝒳).ι.inheritedTopology
-      (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf))
+    ((CategoryTheory.Functor.inheritedTopology (objectProperty B S hS 𝒳).ι
+      (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf)))
     (objectProperty B S hS 𝒳).ι (f.hom.hom.toFunctor.op ⋙ uliftYoneda.{u + 1}.obj y.obj)
     (fun F hF => restrictHom_bijective_of_mem.{u + 1, u, u + 1, u + 1}
-      ((objectProperty B S hS 𝒳).ι.inheritedTopology
-        (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf))
+      ((CategoryTheory.Functor.inheritedTopology (objectProperty B S hS 𝒳).ι
+        (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf)))
       (isClosedUnderRepresentableCovers_flatRepresented 𝒳)
       (flatRepresented_homPresheaf f y) F hF)
   ((objectProperty B S hS 𝒳).ι.sheafPullback AddCommGrpCat.{u + 1}
@@ -231,8 +233,8 @@ def lowerShriekDirectImageCorepIso (y : FlatFppf B S hS 𝒴) :
       (associatedTopology B S hS 𝒳.val.val.p B.topology)).mapIso
       (directImageCorepIso B S hS f hf y) ≪≫
     @asIso _ _ _ _ (freeComparison (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf)
-      ((objectProperty B S hS 𝒳).ι.inheritedTopology
-        (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf))
+      ((CategoryTheory.Functor.inheritedTopology (objectProperty B S hS 𝒳).ι
+        (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf)))
       (objectProperty B S hS 𝒳).ι
       (f.hom.hom.toFunctor.op ⋙ uliftYoneda.{u + 1}.obj y.obj)) hiso
 
@@ -270,7 +272,7 @@ theorem qh_map_bijective_directImageCorep_restriction
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
           ((CochainComplex.singleFunctor _ 0).obj
             (Stacks.Cohomology.CocontinuousPushforwardCorep.pushforwardCorep.{u} K'
-              (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
+              (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
                 (flatObject B S hS 𝒳.val) (flatObject_map B S hS f hf)) y)) ⟶
         (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
           ((((objectProperty B S hS 𝒳).ι.sheafPushforwardContinuous AddCommGrpCat.{u + 1}
@@ -342,3 +344,4 @@ theorem qh_map_bijective_directImageCorep_restriction
 end Derived
 
 end AlgebraicGeometry.Stack.FlatFppf
+end Stacks

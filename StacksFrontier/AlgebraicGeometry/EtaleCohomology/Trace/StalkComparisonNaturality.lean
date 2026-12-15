@@ -24,11 +24,13 @@ the canonical map `geometricPointStalkMap` of [Stacks, Tag 04FN].
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w r z uC vC uD vD uA vA
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section General
 
@@ -141,14 +143,14 @@ theorem toPresheafFiber_sheafEquivCompSheafFiberIso_inv (s : GeometricPoint X.ob
     (geometricSitePoint B X s).toPresheafFiber U x F.obj ≫
         (sheafEquivCompSheafFiberIso B X Λ s).inv.app F =
       ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{w} Λ)).unit.app F).hom.app (op U) ≫
-        (Scheme.pointSmallEtale s.hom).toPresheafFiber
+        (AlgebraicGeometry.Scheme.pointSmallEtale s.hom).toPresheafFiber
           ((SmallEtale.toEtaleSite B X.obj X.property).obj U)
           ((toEtaleSiteFiberIso B X.obj X.property s).inv.app U x)
           ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{w} Λ)).functor.obj F).obj :=
   (congrArg ((geometricSitePoint B X s).toPresheafFiber U x F.obj ≫ ·)
       (Category.id_comp _)).symm.trans
     (toPresheafFiber_sheafFiberIsoOfAdjOfFiberIso_inv (geometricSitePoint B X s)
-      (Scheme.pointSmallEtale s.hom) (SmallEtale.toEtaleSite B X.obj X.property)
+      (AlgebraicGeometry.Scheme.pointSmallEtale s.hom) (SmallEtale.toEtaleSite B X.obj X.property)
       (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{w} Λ)).toAdjunction
       (toEtaleSiteFiberIso B X.obj X.property s) F U x)
 
@@ -167,12 +169,12 @@ theorem sheafEquivCompSheafFiberIso_inv_naturality {s t : GeometricPoint X.obj}
   ext F : 2
   refine (geometricSitePoint B X t).presheafFiber_hom_ext (fun U x => ?_)
   let L := (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{w} Λ)).functor
-  have h2 := (Scheme.pointSmallEtale t.hom).toPresheafFiber_presheafFiberDesc
+  have h2 := (AlgebraicGeometry.Scheme.pointSmallEtale t.hom).toPresheafFiber_presheafFiberDesc
     (A := ModuleCat.{w} Λ) (P := (L.obj F).obj)
-    (fun V v => (Scheme.pointSmallEtale s.hom).toPresheafFiber V
+    (fun V v => (AlgebraicGeometry.Scheme.pointSmallEtale s.hom).toPresheafFiber V
       ((smallEtalePointHom X.obj a).hom.app V v) (L.obj F).obj) (by
         intro V W g v
-        exact ((Scheme.pointSmallEtale s.hom).toPresheafFiber_w g _ _).trans (by congr 1))
+        exact ((AlgebraicGeometry.Scheme.pointSmallEtale s.hom).toPresheafFiber_w g _ _).trans (by congr 1))
     ((SmallEtale.toEtaleSite B X.obj X.property).obj U)
     ((toEtaleSiteFiberIso B X.obj X.property t).inv.app U x)
   have hl := (Category.assoc _ _ _).symm.trans
@@ -191,3 +193,4 @@ theorem sheafEquivCompSheafFiberIso_inv_naturality {s t : GeometricPoint X.obj}
 end SmallEtale
 
 end AlgebraicGeometry
+end Stacks

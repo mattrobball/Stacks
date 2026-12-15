@@ -100,7 +100,7 @@ The finiteness is essential: in `𝔸²` over a field every closed point is clos
 proper generalization inside its own closure, and none of them is isolated — what fails there is
 that `{x}` is not a component of `𝔸²`. -/
 @[sga "1 IV 6.3" "special case"]
-theorem isOpen_singleton_of_isClosed_of_forall_specializes_eq {α : Type*} [TopologicalSpace α]
+theorem _root_.Stacks.TopologicalSpace.isOpen_singleton_of_isClosed_of_forall_specializes_eq {α : Type*} [TopologicalSpace α]
     [NoetherianSpace α] [QuasiSober α] {x : α} (hcl : IsClosed ({x} : Set α))
     (hgen : ∀ y : α, y ⤳ x → y = x) : IsOpen ({x} : Set α) := by
   have hmem : ({x} : Set α) ∈ irreducibleComponents α := by
@@ -126,13 +126,13 @@ variable {X : Scheme.{u}} (I : X.IdealSheafData)
 /-- **The local ring of `V(I)` at a point where the stalk of `I` is the whole maximal ideal is
 the residue field there.** The stalk map of the closed immersion `V(I) ⟶ X` is surjective with
 kernel the stalk of `I`, so the target is `𝒪_{X,x}/𝔪_x`. -/
-theorem isField_stalk_subscheme_of_stalk_eq_maximalIdeal (a : I.subscheme)
-    (h : IdealSheafData.stalk I (I.subschemeι a) =
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.isField_stalk_subscheme_of_stalk_eq_maximalIdeal (a : I.subscheme)
+    (h : Stacks.AlgebraicGeometry.IdealSheafData.stalk I (I.subschemeι a) =
       IsLocalRing.maximalIdeal (X.presheaf.stalk (I.subschemeι a))) :
     IsField ↑(I.subscheme.presheaf.stalk a) := by
   have hker : RingHom.ker (I.subschemeι.stalkMap a).hom =
       IsLocalRing.maximalIdeal ↑(X.presheaf.stalk (I.subschemeι a)) := by
-    rw [AlgebraicGeometry.IdealSheafData.ker_stalkMap_subschemeι_eq_stalk I a, h]
+    rw [Stacks.AlgebraicGeometry.IdealSheafData.ker_stalkMap_subschemeι_eq_stalk I a, h]
   have h1 := Ideal.map_comap_of_surjective (I.subschemeι.stalkMap a).hom
     (I.subschemeι.stalkMap_surjective a)
     (IsLocalRing.maximalIdeal ↑(I.subscheme.presheaf.stalk a))
@@ -146,12 +146,12 @@ theorem isField_stalk_subscheme_of_stalk_eq_maximalIdeal (a : I.subscheme)
 /-- **A point where the stalk of `I` is the whole maximal ideal has no proper generalization in
 `V(I)`.** Its local ring there is a field, so the spectrum of that local ring is a single point,
 and the points of `V(I)` specializing to it are exactly the image of that spectrum. -/
-theorem eq_of_specializes_of_stalk_eq_maximalIdeal (a : I.subscheme)
-    (h : IdealSheafData.stalk I (I.subschemeι a) =
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.eq_of_specializes_of_stalk_eq_maximalIdeal (a : I.subscheme)
+    (h : Stacks.AlgebraicGeometry.IdealSheafData.stalk I (I.subschemeι a) =
       IsLocalRing.maximalIdeal (X.presheaf.stalk (I.subschemeι a)))
     (b : I.subscheme) (hb : b ⤳ a) : b = a := by
   let : Field ↑(I.subscheme.presheaf.stalk a) :=
-    (I.isField_stalk_subscheme_of_stalk_eq_maximalIdeal a h).toField
+    ((Stacks.AlgebraicGeometry.Scheme.IdealSheafData.isField_stalk_subscheme_of_stalk_eq_maximalIdeal I a h)).toField
   have : Subsingleton ↥(Spec (I.subscheme.presheaf.stalk a)) :=
     inferInstanceAs (Subsingleton (PrimeSpectrum ↑(I.subscheme.presheaf.stalk a)))
   obtain ⟨q, hq⟩ : b ∈ Set.range (I.subscheme.fromSpecStalk a) := by
@@ -165,37 +165,37 @@ theorem eq_of_specializes_of_stalk_eq_maximalIdeal (a : I.subscheme)
 /-- **A closed point where the stalk of `I` is the whole maximal ideal is isolated in `V(I)`.**
 It is closed there because `V(I) ⟶ X` is an embedding, it has no proper generalization there by
 `eq_of_specializes_of_stalk_eq_maximalIdeal`, and the topology of `V(I)` is Noetherian. -/
-theorem isClopen_singleton_subscheme [IsNoetherian X] (a : I.subscheme)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.isClopen_singleton_subscheme [IsNoetherian X] (a : I.subscheme)
     (hcl : IsClosed ({I.subschemeι a} : Set X))
-    (h : IdealSheafData.stalk I (I.subschemeι a) =
+    (h : Stacks.AlgebraicGeometry.IdealSheafData.stalk I (I.subschemeι a) =
       IsLocalRing.maximalIdeal (X.presheaf.stalk (I.subschemeι a))) :
     IsClopen ({a} : Set I.subscheme) := by
   have : NoetherianSpace I.subscheme :=
     Topology.IsInducing.noetherianSpace I.subschemeι.isClosedEmbedding.isInducing
   have hclA : IsClosed ({a} : Set I.subscheme) :=
     I.subschemeι.isClosedEmbedding.isClosed_iff_image_isClosed.mpr (by rwa [Set.image_singleton])
-  exact ⟨hclA, TopologicalSpace.isOpen_singleton_of_isClosed_of_forall_specializes_eq hclA
-    (I.eq_of_specializes_of_stalk_eq_maximalIdeal a h)⟩
+  exact ⟨hclA, Stacks.TopologicalSpace.isOpen_singleton_of_isClosed_of_forall_specializes_eq hclA
+    ((Stacks.AlgebraicGeometry.Scheme.IdealSheafData.eq_of_specializes_of_stalk_eq_maximalIdeal I a h))⟩
 
 /-- **A closed point where the stalk of `I` is the whole maximal ideal lies in the support of
 `I`.** The stalk of an ideal sheaf is the unit ideal exactly off the support, and the maximal
 ideal is not the unit ideal. -/
-theorem mem_support_of_stalk_eq_maximalIdeal (x : X)
-    (h : IdealSheafData.stalk I x = IsLocalRing.maximalIdeal ↑(X.presheaf.stalk x)) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.mem_support_of_stalk_eq_maximalIdeal (x : X)
+    (h : Stacks.AlgebraicGeometry.IdealSheafData.stalk I x = IsLocalRing.maximalIdeal ↑(X.presheaf.stalk x)) :
     x ∈ I.support := by
   by_contra hns
-  rw [← AlgebraicGeometry.IdealSheafData.stalk_eq_top_iff_not_mem_support, h] at hns
+  rw [← Stacks.AlgebraicGeometry.IdealSheafData.stalk_eq_top_iff_not_mem_support, h] at hns
   exact (IsLocalRing.maximalIdeal.isMaximal ↑(X.presheaf.stalk x)).ne_top hns
 
 /-- **The open subscheme of `V(I)` on an isolated point with field local ring is reduced.** Every
 point of that open subscheme is the given one, and its stalk there is the stalk of `V(I)`, a
 field. -/
-theorem isReduced_opens_singleton_subscheme (a : I.subscheme)
-    (h : IdealSheafData.stalk I (I.subschemeι a) =
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.isReduced_opens_singleton_subscheme (a : I.subscheme)
+    (h : Stacks.AlgebraicGeometry.IdealSheafData.stalk I (I.subschemeι a) =
       IsLocalRing.maximalIdeal ↑(X.presheaf.stalk (I.subschemeι a)))
     (U : I.subscheme.Opens) (hU : ∀ z : I.subscheme, z ∈ U → z = a) :
     IsReduced U.toScheme := by
-  have hfield := I.isField_stalk_subscheme_of_stalk_eq_maximalIdeal a h
+  have hfield := (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.isField_stalk_subscheme_of_stalk_eq_maximalIdeal I a h)
   have : ∀ z : U.toScheme, _root_.IsReduced ↑(U.toScheme.presheaf.stalk z) := by
     intro z
     have hz : z.val = a := hU z.val z.property
@@ -215,9 +215,9 @@ into `X` cuts out `Stacks.Chow.integralComponentAt x`, and the second is support
 The pieces are presented as open immersions into `V(I)` whose composites with `V(I) ⟶ X` are
 closed immersions, which is the shape
 `Stacks.Chow.cycleAssociatedToClosedSubscheme_eq_add_of_isOpenImmersion_pieces` consumes. -/
-theorem exists_isOpenImmersion_pieces_of_stalk_eq_maximalIdeal [IsNoetherian X] (x : X)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.exists_isOpenImmersion_pieces_of_stalk_eq_maximalIdeal [IsNoetherian X] (x : X)
     (hx : IsClosed ({x} : Set X))
-    (h : IdealSheafData.stalk I x = IsLocalRing.maximalIdeal ↑(X.presheaf.stalk x)) :
+    (h : Stacks.AlgebraicGeometry.IdealSheafData.stalk I x = IsLocalRing.maximalIdeal ↑(X.presheaf.stalk x)) :
     ∃ (A₁ A₂ : Scheme.{u}) (g₁ : A₁ ⟶ I.subscheme) (g₂ : A₂ ⟶ I.subscheme),
       ∃ (_ : IsOpenImmersion g₁) (_ : IsOpenImmersion g₂)
         (_ : IsClosedImmersion (g₁ ≫ I.subschemeι))
@@ -228,10 +228,10 @@ theorem exists_isOpenImmersion_pieces_of_stalk_eq_maximalIdeal [IsNoetherian X] 
           Set.range g₁.base ∪ Set.range g₂.base = Set.univ := by
   obtain ⟨a, ha⟩ : x ∈ Set.range I.subschemeι := by
     rw [IdealSheafData.range_subschemeι]
-    exact I.mem_support_of_stalk_eq_maximalIdeal x h
-  have h' : IdealSheafData.stalk I (I.subschemeι a) =
+    exact (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.mem_support_of_stalk_eq_maximalIdeal I x h)
+  have h' : Stacks.AlgebraicGeometry.IdealSheafData.stalk I (I.subschemeι a) =
       IsLocalRing.maximalIdeal ↑(X.presheaf.stalk (I.subschemeι a)) := by rwa [ha]
-  have hclopen := I.isClopen_singleton_subscheme a (by rwa [ha]) h'
+  have hclopen := (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.isClopen_singleton_subscheme I a (by rwa [ha]) h')
   let U₁ : I.subscheme.Opens := ⟨{a}, hclopen.2⟩
   let U₂ : I.subscheme.Opens := ⟨{a}ᶜ, hclopen.1.isOpen_compl⟩
   have hci : ∀ U : I.subscheme.Opens, IsClosed (U : Set I.subscheme) → IsClosedImmersion U.ι :=
@@ -241,7 +241,7 @@ theorem exists_isOpenImmersion_pieces_of_stalk_eq_maximalIdeal [IsNoetherian X] 
     intro U
     simp [Set.range_comp, Scheme.Opens.range_ι]
   have : IsReduced U₁.toScheme :=
-    I.isReduced_opens_singleton_subscheme a h' U₁ fun z hz ↦ hz
+    (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.isReduced_opens_singleton_subscheme I a h' U₁) fun z hz ↦ hz
   have hrange₁ : Set.range (U₁.ι ≫ I.subschemeι).base = ({x} : Set X) := by
     rw [himg]
     change I.subschemeι.base '' ({a} : Set I.subscheme) = _
@@ -250,7 +250,7 @@ theorem exists_isOpenImmersion_pieces_of_stalk_eq_maximalIdeal [IsNoetherian X] 
   have := hci U₂ hclopen.2.isClosed_compl
   refine ⟨U₁.toScheme, U₂.toScheme, U₁.ι, U₂.ι, inferInstance, inferInstance, inferInstance,
     inferInstance, ?_, ?_, ?_, ?_⟩
-  · rw [ker_eq_vanishingIdeal_of_reduced_closed_immersion, Stacks.Chow.integralComponentAt]
+  · rw [Stacks.AlgebraicGeometry.ker_eq_vanishingIdeal_of_reduced_closed_immersion, Stacks.Chow.integralComponentAt]
     congr 1
     refine TopologicalSpace.Closeds.ext ?_
     rw [Scheme.Hom.support_ker, hrange₁]
@@ -279,7 +279,7 @@ and the additivity of the fundamental cycle over such a splitting,
 `Stacks.Chow.cycleAssociatedToClosedSubscheme_eq_add_of_isOpenImmersion_pieces`. -/
 theorem exists_cycleAssociatedToClosedSubscheme_eq_add_integralComponentAt
     (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p]
-    [IsNoetherian X] (I : X.IdealSheafData) (x : X) (hx : IsClosed ({x} : Set X))
+    [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData) (x : X) (hx : IsClosed ({x} : Set X))
     (h : AlgebraicGeometry.IdealSheafData.stalk I x =
       IsLocalRing.maximalIdeal ↑(X.presheaf.stalk x)) (k : ℤ) :
     ∃ (Z : Scheme.{u}) (ι₂ : Z ⟶ X) (_ : IsClosedImmersion ι₂),
@@ -288,7 +288,7 @@ theorem exists_cycleAssociatedToClosedSubscheme_eq_add_integralComponentAt
           cycleAssociatedToClosedSubscheme C p (integralComponentAt x).subschemeι k +
             cycleAssociatedToClosedSubscheme C p ι₂ k := by
   obtain ⟨A₁, A₂, g₁, g₂, _, _, _, hc₂, hker, hrange₂, hdisj, hcover⟩ :=
-    I.exists_isOpenImmersion_pieces_of_stalk_eq_maximalIdeal x hx h
+    (AlgebraicGeometry.Scheme.IdealSheafData.exists_isOpenImmersion_pieces_of_stalk_eq_maximalIdeal I x hx h)
   refine ⟨A₂, g₂ ≫ I.subschemeι, hc₂, hrange₂, ?_⟩
   rw [cycleAssociatedToClosedSubscheme_eq_add_of_isOpenImmersion_pieces C p I.subschemeι
     (g₁ ≫ I.subschemeι) (g₂ ≫ I.subschemeι) g₁ g₂ rfl rfl hdisj hcover k]
@@ -300,7 +300,7 @@ theorem exists_cycleAssociatedToClosedSubscheme_eq_add_integralComponentAt
 closed point plus the class of the residual closed subscheme. -/
 theorem exists_mk_cycleAssociatedToClosedSubscheme_eq_add_integralComponentAt
     (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p]
-    [IsNoetherian X] (I : X.IdealSheafData) (x : X) (hx : IsClosed ({x} : Set X))
+    [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData) (x : X) (hx : IsClosed ({x} : Set X))
     (h : AlgebraicGeometry.IdealSheafData.stalk I x =
       IsLocalRing.maximalIdeal ↑(X.presheaf.stalk x)) (k : ℤ) :
     ∃ (Z : Scheme.{u}) (ι₂ : Z ⟶ X) (_ : IsClosedImmersion ι₂),

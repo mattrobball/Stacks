@@ -62,17 +62,19 @@ presentation's own `quotientIso`.
 * [Stacks Project, Tag 0AIF](https://stacks.math.columbia.edu/tag/0AIF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] sheaf_hasColimits
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : Type u} [CommRing A] [TopologicalSpace A] {X : FppfSheaf B S hS}
 
 namespace WeakIdealColimitPresentation
@@ -81,9 +83,9 @@ namespace WeakIdealColimitPresentation
 corresponding stage of the presentation does, and the two are isomorphic. -/
 theorem contains_quotient (P : WeakIdealColimitPresentation B S hS A X)
     (J : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I }) :
-    B.Contains (Spec (.of (A ⧸ J.val))) := by
-  have h : ((BigAffineFppf.toScheme B S hS).obj
-      (P.diagram.obj (OrderDual.toDual J))).size < B.cutoff :=
+    B.Contains (AlgebraicGeometry.Spec (.of (A ⧸ J.val))) := by
+  have h : (AlgebraicGeometry.Scheme.size ((BigAffineFppf.toScheme B S hS).obj
+      (P.diagram.obj (OrderDual.toDual J)))) < B.cutoff :=
     (P.diagram.obj (OrderDual.toDual J)).obj.left.property
   rwa [Scheme.size_congr (P.quotientIso (OrderDual.toDual J))] at h
 
@@ -92,7 +94,7 @@ presentation carries, read through the identification of the stage with the quot
 spectrum. -/
 def overS (P : WeakIdealColimitPresentation B S hS A X)
     (J : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I }) :
-    Spec (.of (A ⧸ J.val)) ⟶ S :=
+    AlgebraicGeometry.Spec (.of (A ⧸ J.val)) ⟶ S :=
   (P.quotientIso (OrderDual.toDual J)).inv ≫
     B.inclusion.map (P.diagram.obj (OrderDual.toDual J)).obj.hom
 
@@ -114,9 +116,9 @@ def quotientSystem' (P : WeakIdealColimitPresentation B S hS A X) :
         (congrArg B.inclusion.map (Over.w (P.diagram.map f).hom))
     refine (cancel_epi (P.quotientIso (OrderDual.toDual L)).hom).mp ?_
     calc (P.quotientIso (OrderDual.toDual L)).hom ≫
-            Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)) ≫ P.overS J
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)) ≫ P.overS J
         = ((P.quotientIso (OrderDual.toDual L)).hom ≫
-            Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h))) ≫ P.overS J :=
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h))) ≫ P.overS J :=
           (Category.assoc _ _ _).symm
       _ = ((BigAffineFppf.toScheme B S hS).map (P.diagram.map f) ≫
             (P.quotientIso (OrderDual.toDual J)).hom) ≫ P.overS J :=
@@ -162,7 +164,7 @@ def isoFormalSpectrum (P : WeakIdealColimitPresentation B S hS A X) :
     X ≅ formalSpectrum P.quotientSystem' :=
   P.colimitIso ≪≫ (HasColimit.isoOfNatIso (Functor.isoWhiskerRight P.diagramIso'
     (BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))).symm
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))).symm
 
 end WeakIdealColimitPresentation
 
@@ -177,3 +179,4 @@ theorem exists_quotientSystem_iso_formalSpectrum_of_isPresentingRing
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

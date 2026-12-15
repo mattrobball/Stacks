@@ -41,10 +41,11 @@ hand `F ⊗_P P'` resolves `A'` (`Dualizing.nonempty_extendScalars_resolution_is
 * [Stacks Project, Tag 0A66](https://stacks.math.columbia.edu/tag/0A66)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -378,3 +379,4 @@ theorem nonempty_homology_iso_relativeDualizing_baseChange_of_flatAlgebra [IsNoe
 end Dualizing
 
 end
+end Stacks

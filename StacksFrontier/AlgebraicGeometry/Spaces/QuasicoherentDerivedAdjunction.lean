@@ -24,21 +24,23 @@ adjoints `DQ_X`, `DQ_Y`, then `Rf_* ∘ DQ_X = DQ_Y ∘ Rf_*` (Stacks 0CR5).
 * [Stacks Project, Tag 0CR5](https://stacks.math.columbia.edu/tag/0CR5)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- **The derived adjunction `Lf^* ⊣ Rf_*` restricted to the quasi-coherent derived categories**,
@@ -119,3 +121,4 @@ def quasicoherentDerivedPushforwardCompCoheratorIso (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

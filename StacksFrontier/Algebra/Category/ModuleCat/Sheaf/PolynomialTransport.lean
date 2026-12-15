@@ -55,11 +55,13 @@ recorded at `CategoryTheory.Sheaf.hom_mul_comm`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe t w v u u'
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget RingCat.{w})] {R : Sheaf J RingCat.{w}}
@@ -187,3 +189,4 @@ theorem sectionsFunctor_map_evalHom (κ : A →+* (H ⟶ ringSheaf R)) (Q : MvPo
 end Polynomial
 
 end CategoryTheory.Sheaf
+end Stacks

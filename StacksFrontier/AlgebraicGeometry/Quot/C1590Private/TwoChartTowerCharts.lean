@@ -23,19 +23,21 @@ gluing needs of the homogeneous localizations `S_(s)` and `S_(t)`:
 * `…CompatibleCharts.evalU_surjective`, `…CompatibleCharts.ker_evalU` and their `V` versions.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Deformation.Artin.SquareZeroTower HomogeneousLocalization
+open _root_.CategoryTheory Opposite Deformation.Artin.SquareZeroTower _root_.HomogeneousLocalization
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private.TwoChartTower
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Two localization facts about a two-chart datum -/
 
 section Local
 
-variable {X : Scheme.{u}} (D : TwoChartDatum X)
+variable {X : AlgebraicGeometry.Scheme.{u}} (D : TwoChartDatum X)
 
 /-- Restriction `Γ(X, V) → Γ(X, U ∩ V)` is the localization away from `a`. -/
 theorem isLocalization_resV :
@@ -97,7 +99,7 @@ end Local
 
 section Fractions
 
-variable {X : ℕ → Scheme.{u}} {ι : ∀ n, X n ⟶ X (n + 1)}
+variable {X : ℕ → AlgebraicGeometry.Scheme.{u}} {ι : ∀ n, X n ⟶ X (n + 1)}
 
 namespace CompatibleCharts
 
@@ -243,12 +245,12 @@ end Fractions
 section Base
 
 variable {R : ℕ → Type u} [∀ n, CommRing (R n)] {f : ∀ n, R (n + 1) →+* R n}
-  {X : ℕ → Scheme.{u}} {π : ∀ n, X n ⟶ Spec (.of (R n))} {ι : ∀ n, X n ⟶ X (n + 1)}
+  {X : ℕ → AlgebraicGeometry.Scheme.{u}} {π : ∀ n, X n ⟶ AlgebraicGeometry.Spec (.of (R n))} {ι : ∀ n, X n ⟶ X (n + 1)}
 
 namespace CompatibleCharts
 
 variable (C : CompatibleCharts ι)
-  (hpb : ∀ n, IsPullback (ι n) (π n) (π (n + 1)) (Spec.map (CommRingCat.ofHom (f n))))
+  (hpb : ∀ n, IsPullback (ι n) (π n) (π (n + 1)) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (f n))))
 
 /-- The constant `r ∈ lim Rₙ` in degree zero of `S`. -/
 def ofκ (r : limit f) : C.ring :=
@@ -362,12 +364,12 @@ end Base
 section Evaluation
 
 variable {R : ℕ → Type u} [∀ n, CommRing (R n)] {f : ∀ n, R (n + 1) →+* R n}
-  {X : ℕ → Scheme.{u}} {π : ∀ n, X n ⟶ Spec (.of (R n))} {ι : ∀ n, X n ⟶ X (n + 1)}
+  {X : ℕ → AlgebraicGeometry.Scheme.{u}} {π : ∀ n, X n ⟶ AlgebraicGeometry.Spec (.of (R n))} {ι : ∀ n, X n ⟶ X (n + 1)}
 
 namespace CompatibleCharts
 
 variable (C : CompatibleCharts ι)
-  (hpb : ∀ n, IsPullback (ι n) (π n) (π (n + 1)) (Spec.map (CommRingCat.ofHom (f n))))
+  (hpb : ∀ n, IsPullback (ι n) (π n) (π (n + 1)) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (f n))))
 
 /-- Evaluation at level `n` sends `c / s^k` to the `U`-coordinate of `c` at level `n`. -/
 theorem evalU_mkX (n k : ℕ) (c : C.Amb) (hc : c ∈ C.grade k) :
@@ -568,3 +570,4 @@ end Evaluation
 end AlgebraicGeometry.C1590Private.TwoChartTower
 
 end
+end Stacks

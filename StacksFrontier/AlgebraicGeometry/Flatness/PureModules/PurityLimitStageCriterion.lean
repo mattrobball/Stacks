@@ -57,13 +57,15 @@ it.
 * [Stacks Project, Tag 05MA](https://stacks.math.columbia.edu/tag/05MA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Topology TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The fibrewise containment condition as a condition on the relative assassin -/
 
@@ -71,8 +73,8 @@ namespace AlgebraicGeometry
 inverse image of `U` exactly when every point of the relative assassin of `G` lying over `y`
 lies in `U`. -/
 public theorem associatedPoints_fiber_subset_preimage_iff_forall_relativeAssassin
-    {P B : Scheme.{u}} (p : P ⟶ B) (G : P.Modules) (U : Set P) (y : B) :
-    Stacks.Divisors.associatedPoints ((Scheme.Modules.pullback (p.fiberι y)).obj G) ⊆
+    {P B : AlgebraicGeometry.Scheme.{u}} (p : P ⟶ B) (G : P.Modules) (U : Set P) (y : B) :
+    Stacks.Divisors.associatedPoints ((AlgebraicGeometry.Scheme.Modules.pullback (p.fiberι y)).obj G) ⊆
         p.fiberι y ⁻¹' U ↔
       ∀ x : P, x ∈ Stacks.Divisors.relativeAssassin p G → p x = y → x ∈ U := by
   refine ⟨fun h x hx hxy => ?_, fun h z hz => h _
@@ -84,27 +86,27 @@ public theorem associatedPoints_fiber_subset_preimage_iff_forall_relativeAssassi
 
 /-- Along an isomorphism of schemes over the base, the relative assassin of the pullback of a
 module is the inverse image of the relative assassin of the module. -/
-public theorem mem_relativeAssassin_isoOver_iff {Z Z' B : Scheme.{u}} (e : Z ≅ Z')
-    (h : Z' ⟶ B) [LocallyOfFiniteType h] (G : Z'.Modules) [G.IsQuasicoherent] (z : Z) :
+public theorem mem_relativeAssassin_isoOver_iff {Z Z' B : AlgebraicGeometry.Scheme.{u}} (e : Z ≅ Z')
+    (h : Z' ⟶ B) [AlgebraicGeometry.LocallyOfFiniteType h] (G : Z'.Modules) [G.IsQuasicoherent] (z : Z) :
     z ∈ Stacks.Divisors.relativeAssassin (e.hom ≫ h)
-        ((Scheme.Modules.pullback e.hom).obj G) ↔
+        ((AlgebraicGeometry.Scheme.Modules.pullback e.hom).obj G) ↔
       e.hom z ∈ Stacks.Divisors.relativeAssassin h G := by
   refine ⟨fun hz => mem_relativeAssassin_map_of_isIso e.hom h G hz, fun hz => ?_⟩
   have hcomp : e.inv ≫ e.hom ≫ h = h := by
     rw [← Category.assoc, e.inv_hom_id, Category.id_comp]
-  have hmod : (Scheme.Modules.pullback e.inv).obj
-      ((Scheme.Modules.pullback e.hom).obj G) ≅ G :=
-    (Scheme.Modules.pullbackComp e.inv e.hom).app G ≪≫
-      eqToIso (by rw [e.inv_hom_id]) ≪≫ (Scheme.Modules.pullbackId Z').app G
+  have hmod : (AlgebraicGeometry.Scheme.Modules.pullback e.inv).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback e.hom).obj G) ≅ G :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp e.inv e.hom).app G ≪≫
+      eqToIso (by rw [e.inv_hom_id]) ≪≫ (AlgebraicGeometry.Scheme.Modules.pullbackId Z').app G
   have hzz : e.inv (e.hom z) = z := by simp
-  have hGz : ((Scheme.Modules.pullback e.hom).obj G).IsQuasicoherent :=
+  have hGz : ((AlgebraicGeometry.Scheme.Modules.pullback e.hom).obj G).IsQuasicoherent :=
     @SheafOfModules.modulePullback_isQuasicoherent Z.toRingedSpace Z'.toRingedSpace
       e.hom.toLRSHom.toShHom G (show G.IsQuasicoherent from inferInstance)
   have hstart : e.hom z ∈ Stacks.Divisors.relativeAssassin (e.inv ≫ e.hom ≫ h)
-      ((Scheme.Modules.pullback e.inv).obj ((Scheme.Modules.pullback e.hom).obj G)) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback e.inv).obj ((AlgebraicGeometry.Scheme.Modules.pullback e.hom).obj G)) := by
     rwa [relativeAssassin_eq_of_moduleIso (e.inv ≫ e.hom ≫ h) hmod, hcomp]
   have hback := mem_relativeAssassin_map_of_isIso (e := e.inv) (h := e.hom ≫ h)
-    ((Scheme.Modules.pullback e.hom).obj G) hstart
+    ((AlgebraicGeometry.Scheme.Modules.pullback e.hom).obj G) hstart
   rwa [hzz] at hback
 
 /-! ### The fibrewise containment locus of a chart -/
@@ -112,22 +114,22 @@ public theorem mem_relativeAssassin_isoOver_iff {Z Z' B : Scheme.{u}} (e : Z ≅
 /-- The fibrewise containment locus of the chart: the set of points of the elementary étale
 neighbourhood over which every associated point of the fibre of `ℱ ×_S S'` lies in the image of
 `X' ⟶ X ×_S S'`. -/
-public def chartContainmentLocus {X S X' : Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
+public def chartContainmentLocus {X S X' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
     {s : S} (U : EtaleNeighborhood S s) (p : X' ⟶ U.scheme) (g : X' ⟶ X)
     (hcomm : g ≫ f = p ≫ U.toBase) : Set U.scheme :=
   {y : U.scheme | Stacks.Divisors.associatedPoints
-    ((Scheme.Modules.pullback ((pullback.snd f U.toBase).fiberι y)).obj
-      ((Scheme.Modules.pullback (pullback.fst f U.toBase)).obj F)) ⊆
+    ((AlgebraicGeometry.Scheme.Modules.pullback ((pullback.snd f U.toBase).fiberι y)).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f U.toBase)).obj F)) ⊆
     (pullback.snd f U.toBase).fiberι y ⁻¹' Set.range ⇑(pullback.lift g p hcomm)}
 
 /-- Membership of the fibrewise containment locus, as a condition on the relative assassin. -/
-public theorem mem_chartContainmentLocus_iff {X S X' : Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
+public theorem mem_chartContainmentLocus_iff {X S X' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
     {s : S} (U : EtaleNeighborhood S s) (p : X' ⟶ U.scheme) (g : X' ⟶ X)
     (hcomm : g ≫ f = p ≫ U.toBase) (y : U.scheme) :
     y ∈ chartContainmentLocus f F U p g hcomm ↔
-      ∀ x : (pullback f U.toBase : Scheme.{u}),
+      ∀ x : (Limits.pullback f U.toBase : AlgebraicGeometry.Scheme.{u}),
         x ∈ Stacks.Divisors.relativeAssassin (pullback.snd f U.toBase)
-            ((Scheme.Modules.pullback (pullback.fst f U.toBase)).obj F) →
+            ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f U.toBase)).obj F) →
           pullback.snd f U.toBase x = y → x ∈ Set.range ⇑(pullback.lift g p hcomm) :=
   associatedPoints_fiber_subset_preimage_iff_forall_relativeAssassin _ _ _ y
 
@@ -140,22 +142,22 @@ neighbourhood, then `ℱ` is pure along `X_s`.
 No constructibility is needed: a point specializing to `s'` lies in every open set containing
 `s'`. -/
 public theorem isPureAlong_of_isOpen_subset_chartContainmentLocus
-    {X S X' : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] [QuasiCompact f]
+    {X S X' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     (F : X.Modules) [F.IsFiniteType] [F.IsQuasicoherent]
     (s : S) (U : EtaleNeighborhood S s) (hU : U.IsElementary)
-    (p : X' ⟶ U.scheme) [LocallyOfFiniteType p] [QuasiCompact p]
-    (g : X' ⟶ X) [Etale g] (hcomm : g ≫ f = p ≫ U.toBase)
+    (p : X' ⟶ U.scheme) [AlgebraicGeometry.LocallyOfFiniteType p] [AlgebraicGeometry.QuasiCompact p]
+    (g : X' ⟶ X) [AlgebraicGeometry.Etale g] (hcomm : g ≫ f = p ≫ U.toBase)
     (hflat : ∀ x : f.fiber s, IsFlatOverAt f.toLRSHom.toShHom F (f.fiberι s x))
     (hpure' : IsPureAlong
       ({ S := U.scheme
          X := X'
          f := p
-         F := (Scheme.Modules.pullback g).obj F
+         F := (AlgebraicGeometry.Scheme.Modules.pullback g).obj F
          s := U.point } : PrePureSituation.{u}))
     (hcover : ∀ z : (pullback.snd f U.toBase).fiber U.point,
       z ∈ Stacks.Divisors.associatedPoints
-          ((Scheme.Modules.pullback ((pullback.snd f U.toBase).fiberι U.point)).obj
-            ((Scheme.Modules.pullback (pullback.fst f U.toBase)).obj F)) →
+          ((AlgebraicGeometry.Scheme.Modules.pullback ((pullback.snd f U.toBase).fiberι U.point)).obj
+            ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f U.toBase)).obj F)) →
         ∃ y : X', pullback.lift g p hcomm y =
           (pullback.snd f U.toBase).fiberι U.point z)
     (V : Set U.scheme) (hVopen : IsOpen V) (hVmem : U.point ∈ V)
@@ -170,22 +172,22 @@ public theorem isPureAlong_of_isOpen_subset_chartContainmentLocus
 containment locus of the chart is locally constructible — which is Tag 05KR — then that locus
 is a neighbourhood of the distinguished point of the elementary étale neighbourhood. -/
 public theorem chartContainmentLocus_mem_nhds_of_isPureAlong
-    {X S X' : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] [QuasiCompact f]
+    {X S X' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     (F : X.Modules) [F.IsFiniteType] [F.IsQuasicoherent]
     (s : S) (U : EtaleNeighborhood S s) (hU : U.IsElementary)
-    (p : X' ⟶ U.scheme) [LocallyOfFiniteType p] [QuasiCompact p]
-    (g : X' ⟶ X) [Etale g] (hcomm : g ≫ f = p ≫ U.toBase)
+    (p : X' ⟶ U.scheme) [AlgebraicGeometry.LocallyOfFiniteType p] [AlgebraicGeometry.QuasiCompact p]
+    (g : X' ⟶ X) [AlgebraicGeometry.Etale g] (hcomm : g ≫ f = p ≫ U.toBase)
     (hflat : ∀ x : f.fiber s, IsFlatOverAt f.toLRSHom.toShHom F (f.fiberι s x))
     (hpure' : IsPureAlong
       ({ S := U.scheme
          X := X'
          f := p
-         F := (Scheme.Modules.pullback g).obj F
+         F := (AlgebraicGeometry.Scheme.Modules.pullback g).obj F
          s := U.point } : PrePureSituation.{u}))
     (hcover : ∀ z : (pullback.snd f U.toBase).fiber U.point,
       z ∈ Stacks.Divisors.associatedPoints
-          ((Scheme.Modules.pullback ((pullback.snd f U.toBase).fiberι U.point)).obj
-            ((Scheme.Modules.pullback (pullback.fst f U.toBase)).obj F)) →
+          ((AlgebraicGeometry.Scheme.Modules.pullback ((pullback.snd f U.toBase).fiberι U.point)).obj
+            ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f U.toBase)).obj F)) →
         ∃ y : X', pullback.lift g p hcomm y =
           (pullback.snd f U.toBase).fiberι U.point z)
     (hE : IsLocallyConstructible (chartContainmentLocus f F U p g hcomm))
@@ -199,3 +201,4 @@ public theorem chartContainmentLocus_mem_nhds_of_isPureAlong
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -17,15 +17,17 @@ variant of the declaration `X` there.
 * `isFormalAlgebraicSpace_pullback_of_representable'`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The pullback square of fppf sheaves stays a pullback square after passing to the underlying
 presheaves. -/
@@ -58,10 +60,10 @@ theorem isFormalAlgebraicSpace_of_representable_over_formal'
     IsFormalAlgebraicSpace B S hS X := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   obtain ⟨-, I, V, v, hVaffine, hVetale, hVsurj⟩ := hY
-  refine isFormalAlgebraicSpace_of_etaleCover B S hS X (fun i ↦ pullback (v i) f)
+  refine isFormalAlgebraicSpace_of_etaleCover B S hS X (fun i ↦ Limits.pullback (v i) f)
     (fun i ↦ pullback.snd (v i) f) (fun i ↦ ?_)
     (fun i ↦ isRepresentableEtale_pullback_snd B S hS (v i) f (hVetale i))
-    (Sheaf.isLocallySurjective_sigmaDesc_pullback_snd f v hVsurj) hXset
+    (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd f v hVsurj) hXset
   have het := isRepresentableEtale_pullback_snd B S hS (v i) f (hVetale i)
   exact isFormalAlgebraicSpace_of_representable_over_affineFormal B S hS
     (pullback.fst (v i) f) (hVaffine i)
@@ -79,7 +81,7 @@ theorem isFormalAlgebraicSpace_pullback_of_representable'
     {X Y V : FppfSheaf B S hS} (v : V ⟶ Y) (f : X ⟶ Y)
     (hX : IsFormalAlgebraicSpace B S hS X)
     (hv : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS v.hom)
-    (hset : SatisfiesSetTheoreticCondition B S hS (pullback v f))
+    (hset : SatisfiesSetTheoreticCondition B S hS (Limits.pullback v f))
     (h0AIU : ∀ (Λ : Type (u + 1)) [Preorder Λ] [Nonempty Λ] [IsDirected Λ (· ≤ ·)]
       (E : Λ ⥤ FppfSheaf B S hS),
       (∀ i : Λ, Space.IsAlgebraicSpaceULift.{u + 1} B S hS (E.obj i).obj) →
@@ -87,7 +89,7 @@ theorem isFormalAlgebraicSpace_pullback_of_representable'
         Space.IsRepresentableThickeningULift.{u + 1} B S hS (E.map g).hom) →
       ∀ Z : FppfSheaf B S hS, SatisfiesSetTheoreticCondition B S hS Z →
         Nonempty (Z ≅ colimit E) → IsFormalAlgebraicSpace B S hS Z) :
-    IsFormalAlgebraicSpace B S hS (pullback v f) :=
+    IsFormalAlgebraicSpace B S hS (Limits.pullback v f) :=
   isFormalAlgebraicSpace_of_representable_over_formal' B S hS (pullback.snd v f) hX
     (Space.isRepresentableByAlgebraicSpacesULift_of_isPullback B S hS _ _ _ _
       (isPullback_pullback_hom B S hS v f) hv)
@@ -101,3 +103,4 @@ variable (C : ∀ (R : Type u) [CommRing R] [TopologicalSpace R] [IsTopologicalR
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

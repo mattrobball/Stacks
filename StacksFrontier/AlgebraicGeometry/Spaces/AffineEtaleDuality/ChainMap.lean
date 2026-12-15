@@ -32,20 +32,22 @@ global section of the internal Hom complex whose local cochain over `⊤` is `ι
   is `ψ` itself in that degree, by `AlgebraicGeometry.AffineEtaleDuality.compMap_f`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.AffineEtaleDuality.epsT_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CochainComplex.HomComplex
 
 universe u
 
 namespace AlgebraicGeometry.AffineEtaleDuality
+open scoped _root_.AlgebraicGeometry
 
-variable (A : CommRingCat.{u}) (B : BigEtaleSite.{u}) (hX : B.Contains (Spec A))
+variable (A : CommRingCat.{u}) (B : BigEtaleSite.{u}) (hX : B.Contains (AlgebraicGeometry.Spec A))
 
 /-- The small étale ringed site of `Spec A`. -/
-abbrev Xs : RingedSite.{u + 1, u, u} := smallEtaleRingedSite B (Spec A) hX
+abbrev Xs : RingedSite.{u + 1, u, u} := smallEtaleRingedSite B (AlgebraicGeometry.Spec A) hX
 
 /-- The universe lift of sheaves of `𝒪_étale`-modules into the module universe of the internal
 Hom. -/
@@ -287,3 +289,4 @@ lemma compMap_f (n : ℤ) : (compMap (P := P) ι).f n = phiN (P := P) ι n := rf
 end AlgebraicGeometry.AffineEtaleDuality
 
 end
+end Stacks

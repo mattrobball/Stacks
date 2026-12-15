@@ -62,9 +62,10 @@ All rings and modules live in one universe.
 * [The Stacks Project, Lemma 15.85.13 (0E1U)](https://stacks.math.columbia.edu/tag/0E1U)
 -/
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CochainComplex.DerivedExtensionScalars
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 namespace StacksDraft.RelativelyPerfect
 
@@ -259,3 +260,4 @@ theorem relativeHomComplex_represents_RHom [Module.Flat R A]
     fun n ↦ homComplexR_finitePresentation P F a c n⟩
 
 end StacksDraft.RelativelyPerfect
+end Stacks

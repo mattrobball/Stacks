@@ -128,12 +128,14 @@ Stacks Project, tag 08LW (`sites-lemma-open-subtopos`); Stacks 08LX defines an *
 be one of the subtopoi produced here, and Stacks 08LY constructs its closed complement.
 -/
 
+namespace Stacks
 namespace CategoryTheory.Sites.Subtopos
+open scoped _root_.CategoryTheory
 
 section
 
 universe v u
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 namespace Stacks.Subtopos.SubterminalCriterion
 
@@ -186,7 +188,7 @@ public theorem MorphismOfTopoi.isEmbedding_overLocalization_iff_isSubterminal {E
     (MorphismOfTopoi.overLocalization F adj).IsEmbedding ↔ IsSubterminal F :=
   calc (MorphismOfTopoi.overLocalization F adj).IsEmbedding
       ↔ (Over.forget F).Full ∧ (Over.forget F).Faithful :=
-        (full_and_faithful_iff_of_triple (overLocalizationTriple F adj)).symm
+        (Stacks.Subtopos.SubterminalCriterion.full_and_faithful_iff_of_triple (Stacks.Subtopos.SubterminalCriterion.overLocalizationTriple F adj)).symm
     _ ↔ (Over.forget F).Full := and_iff_left inferInstance
     _ ↔ IsSubterminal F := full_overForget_iff_isSubterminal F
 end
@@ -269,12 +271,13 @@ properties of its inclusion.
 -/
 
 namespace CategoryTheory.Sites.Subtopos
+open scoped _root_.CategoryTheory
 
 section
 
 universe v u w v' u'
-open CategoryTheory
-open CategoryTheory Limits Opposite
+open CategoryTheory _root_.CategoryTheory
+open CategoryTheory _root_.CategoryTheory Limits Opposite
 
 namespace Stacks.Subtopos.ClosedComplement
 
@@ -585,9 +588,10 @@ final object being unused in its proof.",
 public theorem isSubtopos_closedComplement {C : Type u} [Category.{v} C]
     {J : GrothendieckTopology C} (F : Sheaf J (Type (max u v))) :
     IsSubtopos J (closedComplement F) :=
-  ⟨C, inferInstance, supportTopology J F.obj, morphism F, isEmbedding F, essImage_incl F⟩
+  ⟨C, inferInstance, Stacks.Subtopos.ClosedComplement.supportTopology J F.obj, Stacks.Subtopos.ClosedComplement.morphism F, Stacks.Subtopos.ClosedComplement.isEmbedding F, Stacks.Subtopos.ClosedComplement.essImage_incl F⟩
 end
 
 end
 
 end CategoryTheory.Sites.Subtopos
+end Stacks

@@ -90,13 +90,14 @@ would otherwise choose the locally small global instances of
 * [Stacks Project, Tag 08EB](https://stacks.math.columbia.edu/tag/08EB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
-open CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
-open AlgebraicGeometry.Scheme.Modules
-open StrictlyPerfect (OXMod)
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
+open _root_.AlgebraicGeometry.Scheme.Modules
+open _root_.Stacks.StrictlyPerfect (OXMod)
 
 universe d' u
 
@@ -271,7 +272,7 @@ theorem exists_away_isPerfect_derivedPullback_of_isGE (R : CommRingCat.{u})
       IsZero.of_iso (DerivedCategory.isZero_of_isGE E c j hj)
         ((DerivedCategory.homologyFunctor (Spec R).Modules j).mapIso e)
     exact isZero_of_isZero_obj_of_faithful (tilde.functor R)
-      (IsZero.of_iso hz (((tilde.functor R).mapDerivedCategoryHomologyFunctorIso j).app M).symm)
+      (IsZero.of_iso hz (((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (tilde.functor R) j)).app M).symm)
   have hvan : ∀ i : ℤ, i < a →
       IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} p.asIdeal.ResidueField) i).obj
         ((totalDerivedExtensionScalars.{u, u, u}
@@ -312,14 +313,14 @@ theorem mem_singleDegreeRankOpen_of_mem_derivedPullback {X W : Scheme.{u}}
       letI := HasDerivedCategory.standard (OXMod.{u, u} W.toRingedSpace)
       letI := HasDerivedCategory.standard (SheafOfModules (structureSheafRing X.toSheafedSpace))
       letI := HasDerivedCategory.standard (SheafOfModules (structureSheafRing W.toSheafedSpace))
-      w ∈ singleDegreeRankOpen ((derivedPullback h.toLRSHom.toShHom).obj E) i r) :
+      w ∈ AlgebraicGeometry.Scheme.Modules.singleDegreeRankOpen ((derivedPullback h.toLRSHom.toShHom).obj E) i r) :
     letI := HasDerivedCategory.standard (X.Modules)
     letI := HasDerivedCategory.standard (OXMod.{u, u} X.toRingedSpace)
     letI := HasDerivedCategory.standard (W.Modules)
     letI := HasDerivedCategory.standard (OXMod.{u, u} W.toRingedSpace)
     letI := HasDerivedCategory.standard (SheafOfModules (structureSheafRing X.toSheafedSpace))
     letI := HasDerivedCategory.standard (SheafOfModules (structureSheafRing W.toSheafedSpace))
-    h.base w ∈ singleDegreeRankOpen E i r := by
+    h.base w ∈ AlgebraicGeometry.Scheme.Modules.singleDegreeRankOpen E i r := by
   let (T : Scheme.{u}) := HasDerivedCategory.standard (OXMod.{u, u} T.toRingedSpace)
   let (T : Scheme.{u}) := HasDerivedCategory.standard T.Modules
   let (T : Scheme.{u}) :=
@@ -334,11 +335,11 @@ theorem mem_singleDegreeRankOpen_of_mem_derivedPullback {X W : Scheme.{u}}
   let := HasDerivedCategory.standard (SheafOfModules.{u} (structureSheafRing X.toSheafedSpace))
   let := HasDerivedCategory.standard (SheafOfModules.{u} (structureSheafRing W.toSheafedSpace))
   let EW := (derivedPullback h.toLRSHom.toShHom).obj E
-  let U' : W.Opens := singleDegreeRankOpen EW i r
-  obtain ⟨M, hM, ⟨e⟩⟩ := (nonempty_iso_singleFunctor_restrict_iff_le EW i r U').2 le_rfl
-  exact mem_singleDegreeRankOpen_of_isOpenImmersion E i r (U'.ι ≫ h)
-    ⟨M, hM, ⟨derivedRestrictCompIsoOfDerivedPullback E i U'.ι h M
-      (((derivedRestrictIsoDerivedPullback U'.ι).app EW).symm ≪≫ e)⟩⟩ ⟨⟨w, hw⟩, rfl⟩
+  let U' : W.Opens := AlgebraicGeometry.Scheme.Modules.singleDegreeRankOpen EW i r
+  obtain ⟨M, hM, ⟨e⟩⟩ := (AlgebraicGeometry.Scheme.Modules.nonempty_iso_singleFunctor_restrict_iff_le EW i r U').2 le_rfl
+  exact AlgebraicGeometry.Scheme.Modules.mem_singleDegreeRankOpen_of_isOpenImmersion E i r (U'.ι ≫ h)
+    ⟨M, hM, ⟨AlgebraicGeometry.Scheme.Modules.derivedRestrictCompIsoOfDerivedPullback E i U'.ι h M
+      (((AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback U'.ι).app EW).symm ≪≫ e)⟩⟩ ⟨⟨w, hw⟩, rfl⟩
 
 /-- **[Stacks 0BDK] through an open immersion on which `E` becomes perfect.** Let `E` be a
 pseudo-coherent object of `D(𝒪_X)`, `h : W ⟶ X` an open immersion along which the derived
@@ -384,7 +385,7 @@ theorem mem_singleDegreeRankOpen_of_isPerfect_derivedPullback {X W : Scheme.{u}}
     letI := HasDerivedCategory.standard (OXMod.{u, u} W.toRingedSpace)
     letI := HasDerivedCategory.standard (SheafOfModules (structureSheafRing X.toSheafedSpace))
     letI := HasDerivedCategory.standard (SheafOfModules (structureSheafRing W.toSheafedSpace))
-    h.base w ∈ singleDegreeRankOpen E i r := by
+    h.base w ∈ AlgebraicGeometry.Scheme.Modules.singleDegreeRankOpen E i r := by
   let (T : Scheme.{u}) := HasDerivedCategory.standard (OXMod.{u, u} T.toRingedSpace)
   let (T : Scheme.{u}) := HasDerivedCategory.standard T.Modules
   let (T : Scheme.{u}) :=
@@ -404,7 +405,7 @@ theorem mem_singleDegreeRankOpen_of_isPerfect_derivedPullback {X W : Scheme.{u}}
       DerivedFibreBetti.derivedFiberBetti X E hE j (h.base w) := fun j =>
     congrFun (DerivedFibreBetti.derivedFiberBetti_derivedPullback h E hE j) w
   exact mem_singleDegreeRankOpen_of_mem_derivedPullback E h i r
-    (mem_singleDegreeRankOpen_of_derivedFiberBetti _ hW
+    (AlgebraicGeometry.Scheme.Modules.mem_singleDegreeRankOpen_of_derivedFiberBetti _ hW
       (DerivedFibreBetti.isPseudoCoherent_derivedPullback h E hE) i r
       (fun j hj => (hbc j).trans (hvanish j hj)) ((hbc i).trans hrank))
 
@@ -452,15 +453,15 @@ theorem isGE_derivedPullback_of_isGE_restrict {X W : Scheme.{u}} (E : 𝔻ˢ[X.M
   have hV : IsZero ((restrictFunctor V.ι).obj
       ((DerivedCategory.homologyFunctor X.Modules j).obj E)) :=
     IsZero.of_iso (DerivedCategory.isZero_of_isGE _ c j hj)
-      ((homologyFunctor_mapDerivedCategory_restrictFunctor_iso V.ι j).app E).symm
+      ((AlgebraicGeometry.Scheme.Modules.homologyFunctor_mapDerivedCategory_restrictFunctor_iso V.ι j).app E).symm
   have hW : IsZero ((restrictFunctor h).obj
       ((DerivedCategory.homologyFunctor X.Modules j).obj E)) :=
     IsZero.of_iso (Functor.map_isZero (restrictFunctor a) hV)
       ((restrictFunctorCongr ha.symm).app _ ≪≫ (restrictFunctorComp a V.ι).app _)
   exact IsZero.of_iso hW
     ((DerivedCategory.homologyFunctor W.Modules j).mapIso
-        ((derivedRestrictIsoDerivedPullback h).app E).symm ≪≫
-      (homologyFunctor_mapDerivedCategory_restrictFunctor_iso h j).app E)
+        ((AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback h).app E).symm ≪≫
+      (AlgebraicGeometry.Scheme.Modules.homologyFunctor_mapDerivedCategory_restrictFunctor_iso h j).app E)
 
 /-- **[Stacks 0BDK] for a pseudo-coherent object which is bounded below near the point.** Let `E`
 be a pseudo-coherent object of `D(𝒪_X)` whose restriction to an open `V ∋ x` lies in `D^{≥ c}`.
@@ -486,7 +487,7 @@ theorem mem_singleDegreeRankOpen_of_isGE {X : Scheme.{u}} (E : 𝔻ˢ[X.Modules]
     letI := HasDerivedCategory.standard (X.Modules)
     letI := HasDerivedCategory.standard (OXMod.{u, u} X.toRingedSpace)
     letI := HasDerivedCategory.standard (V.toScheme.Modules)
-    x ∈ singleDegreeRankOpen E i r := by
+    x ∈ AlgebraicGeometry.Scheme.Modules.singleDegreeRankOpen E i r := by
   let (T : Scheme.{u}) := HasDerivedCategory.standard (OXMod.{u, u} T.toRingedSpace)
   let (T : Scheme.{u}) := HasDerivedCategory.standard T.Modules
   let (T : Scheme.{u}) :=
@@ -520,7 +521,7 @@ theorem mem_singleDegreeRankOpen_of_isGE {X : Scheme.{u}} (E : 𝔻ˢ[X.Modules]
       (algebraMap (Γ(X, U.val) : Type u) (Localization.Away g)))).base := by
     have hb : y ∈ PrimeSpectrum.basicOpen g := hg
     rwa [← Scheme.Hom.opensRange_localizationAway (R := Γ(X, U.val)) g] at hb
-  have hyU : y ∈ singleDegreeRankOpen EV i r := by
+  have hyU : y ∈ AlgebraicGeometry.Scheme.Modules.singleDegreeRankOpen EV i r := by
     have := mem_singleDegreeRankOpen_of_isPerfect_derivedPullback EV hPCV
       (Spec.map (CommRingCat.ofHom
         (algebraMap (Γ(X, U.val) : Type u) (Localization.Away g)))) hperf i r (w := z)
@@ -547,7 +548,7 @@ theorem singleDegreeRankOpen_eq_top_of_forall_derivedFiberBetti {X : Scheme.{u}}
       if j = i then r else 0) :
     letI := HasDerivedCategory.standard (X.Modules)
     letI := HasDerivedCategory.standard (OXMod.{u, u} X.toRingedSpace)
-    singleDegreeRankOpen E i r = ⊤ := by
+    AlgebraicGeometry.Scheme.Modules.singleDegreeRankOpen E i r = ⊤ := by
   let (T : Scheme.{u}) := HasDerivedCategory.standard (OXMod.{u, u} T.toRingedSpace)
   let (T : Scheme.{u}) := HasDerivedCategory.standard T.Modules
   let (T : Scheme.{u}) :=
@@ -603,8 +604,8 @@ def restrictCompSingleIso {X Y Z : Scheme.{u}} (E : 𝔻ˢ[X.Modules]) (i : ℤ)
   letI := HasDerivedCategory.standard (X.Modules)
   letI := HasDerivedCategory.standard (Y.Modules)
   letI := HasDerivedCategory.standard (Z.Modules)
-  ((Functor.mapDerivedCategoryCompIsoOfCompIso (restrictFunctorComp h g).symm ≪≫
-      Functor.mapDerivedCategoryCongr (restrictFunctorCongr hk)).app E).symm ≪≫
+  ((CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (restrictFunctorComp h g).symm ≪≫
+      CategoryTheory.Functor.mapDerivedCategoryCongr (restrictFunctorCongr hk)).app E).symm ≪≫
     (restrictFunctor h).mapDerivedCategory.mapIso e ≪≫
       ((restrictFunctor h).mapDerivedCategorySingleFunctor i).app M
 
@@ -615,7 +616,7 @@ invertible module is trivial near each point. -/
 theorem exists_restrict_iso_singleFunctor_unit_of_mem {X : Scheme.{u}}
     (E : 𝔻ˢ[X.Modules]) (i : ℤ) {x : X} (hx : letI := HasDerivedCategory.standard (X.Modules)
       letI := HasDerivedCategory.standard (OXMod.{u, u} X.toRingedSpace)
-      x ∈ singleDegreeRankOpen E i 1) :
+      x ∈ AlgebraicGeometry.Scheme.Modules.singleDegreeRankOpen E i 1) :
     letI := HasDerivedCategory.standard (X.Modules)
     letI := HasDerivedCategory.standard (OXMod.{u, u} X.toRingedSpace)
     ∃ U : X.Opens, x ∈ U ∧
@@ -633,9 +634,9 @@ theorem exists_restrict_iso_singleFunctor_unit_of_mem {X : Scheme.{u}}
   let := HasDerivedCategory.standard (X.Modules)
   let := HasDerivedCategory.standard (OXMod.{u, u} X.toRingedSpace)
   obtain ⟨N, hN, ⟨e₀⟩⟩ :=
-    (nonempty_iso_singleFunctor_restrict_iff_le E i 1 (singleDegreeRankOpen E i 1)).2 le_rfl
-  obtain ⟨V, hV, ⟨ε⟩⟩ := (isFiniteLocallyFreeOfRank_iff N 1).2 hN ⟨x, hx⟩
-  let U₀ := singleDegreeRankOpen E i 1
+    (AlgebraicGeometry.Scheme.Modules.nonempty_iso_singleFunctor_restrict_iff_le E i 1 (AlgebraicGeometry.Scheme.Modules.singleDegreeRankOpen E i 1)).2 le_rfl
+  obtain ⟨V, hV, ⟨ε⟩⟩ := (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff N 1).2 hN ⟨x, hx⟩
+  let U₀ := AlgebraicGeometry.Scheme.Modules.singleDegreeRankOpen E i 1
   refine ⟨U₀.ι ''ᵁ V, ⟨⟨x, hx⟩, hV, rfl⟩, ?_⟩
   have hrange : Set.range (U₀.ι ''ᵁ V).ι.base = Set.range (V.ι ≫ U₀.ι).base := by
     simp [Set.range_comp]
@@ -648,7 +649,7 @@ theorem exists_restrict_iso_singleFunctor_unit_of_mem {X : Scheme.{u}}
   refine ⟨restrictCompSingleIso E i U₀.ι (φ.hom ≫ V.ι) (U₀.ι ''ᵁ V).ι hφ N e₀ ≪≫
     (DerivedCategory.singleFunctor _ i).mapIso ?_⟩
   exact (restrictFunctorComp φ.hom V.ι).app N ≪≫ (restrictFunctor φ.hom).mapIso ε ≪≫
-    (restrictFreeIso φ.hom _).symm ≪≫ Stacks.SheafOfModules.Invertible.freeUniqueIso _
+    (AlgebraicGeometry.Scheme.Modules.restrictFreeIso φ.hom _).symm ≪≫ Stacks.SheafOfModules.Invertible.freeUniqueIso _
 
 /-! ### The pointwise statements -/
 
@@ -697,7 +698,7 @@ theorem exists_derivedPullback_iso_singleFunctor_unit_of_isGE {X : Scheme.{u}}
   have hmem := mem_singleDegreeRankOpen_of_isGE E hE V c hc (-1) 1 hxV
     (fun j hj => by rw [hx, ite_eq_right hj]) (by rw [hx, ite_eq_left rfl])
   obtain ⟨U, hxU, ⟨e⟩⟩ := exists_restrict_iso_singleFunctor_unit_of_mem E (-1) hmem
-  exact ⟨U, hxU, ⟨((derivedRestrictIsoDerivedPullback U.ι).app E).symm ≪≫ e⟩⟩
+  exact ⟨U, hxU, ⟨((AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback U.ι).app E).symm ≪≫ e⟩⟩
 
 /-- The special case of `exists_derivedPullback_iso_singleFunctor_unit_of_isGE` for `E` bounded
 below on all of `X`. -/
@@ -736,7 +737,7 @@ theorem exists_derivedPullback_iso_singleFunctor_unit_of_isGE_global {X : Scheme
   intro j hj
   exact IsZero.of_iso (Functor.map_isZero (restrictFunctor (⊤ : X.Opens).ι)
       (DerivedCategory.isZero_of_isGE E c j hj))
-    ((homologyFunctor_mapDerivedCategory_restrictFunctor_iso (⊤ : X.Opens).ι j).app E)
+    ((AlgebraicGeometry.Scheme.Modules.homologyFunctor_mapDerivedCategory_restrictFunctor_iso (⊤ : X.Opens).ι j).app E)
 
 /-- **A pseudo-coherent object whose derived fibres are all lines in degree `-1` is locally
 `𝒪[1]`.** If at every point of `X` the derived fibre of the pseudo-coherent object `E` has
@@ -770,11 +771,11 @@ theorem exists_derivedPullback_iso_singleFunctor_unit_of_forall {X : Scheme.{u}}
   let (A : Type u) [Ring A] := HasDerivedCategory.standard (ModuleCat.{u} A)
   let := HasDerivedCategory.standard (X.Modules)
   let := HasDerivedCategory.standard (OXMod.{u, u} X.toRingedSpace)
-  have hmem : x ∈ singleDegreeRankOpen E (-1) 1 := by
+  have hmem : x ∈ AlgebraicGeometry.Scheme.Modules.singleDegreeRankOpen E (-1) 1 := by
     rw [singleDegreeRankOpen_eq_top_of_forall_derivedFiberBetti E hE (-1) 1 h]
     trivial
   obtain ⟨U, hxU, ⟨e⟩⟩ := exists_restrict_iso_singleFunctor_unit_of_mem E (-1) hmem
-  exact ⟨U, hxU, ⟨((derivedRestrictIsoDerivedPullback U.ι).app E).symm ≪≫ e⟩⟩
+  exact ⟨U, hxU, ⟨((AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback U.ι).app E).symm ≪≫ e⟩⟩
 
 /-! ### The global corollaries -/
 
@@ -791,7 +792,7 @@ theorem isSingleDegreeRank_top_of_forall_derivedFiberBetti {X : Scheme.{u}}
       if j = i then r else 0) :
     letI := HasDerivedCategory.standard (X.Modules)
     letI := HasDerivedCategory.standard (OXMod.{u, u} X.toRingedSpace)
-    IsSingleDegreeRank E i r ⊤ :=
+    AlgebraicGeometry.Scheme.Modules.IsSingleDegreeRank E i r ⊤ :=
   let (T : Scheme.{u}) := HasDerivedCategory.standard (OXMod.{u, u} T.toRingedSpace)
   let (T : Scheme.{u}) := HasDerivedCategory.standard T.Modules
   letI (T : Scheme.{u}) :=
@@ -801,7 +802,7 @@ theorem isSingleDegreeRank_top_of_forall_derivedFiberBetti {X : Scheme.{u}}
   let (A : Type u) [Ring A] := HasDerivedCategory.standard (ModuleCat.{u} A)
   let := HasDerivedCategory.standard (X.Modules)
   let := HasDerivedCategory.standard (OXMod.{u, u} X.toRingedSpace)
-  (le_singleDegreeRankOpen_iff E i r ⊤).2
+  (AlgebraicGeometry.Scheme.Modules.le_singleDegreeRankOpen_iff E i r ⊤).2
     (singleDegreeRankOpen_eq_top_of_forall_derivedFiberBetti E hE i r h).ge
 
 /-- **Corollary (a), vanishing.** If at every point the derived fibre of the pseudo-coherent
@@ -828,7 +829,7 @@ theorem isZero_homology_of_forall_derivedFiberBetti {X : Scheme.{u}}
   let := HasDerivedCategory.standard (X.Modules)
   let := HasDerivedCategory.standard (OXMod.{u, u} X.toRingedSpace)
   have : IsIso (⊤ : X.Opens).ι := inferInstanceAs (IsIso X.topIso.hom)
-  exact isZero_of_isZero_restrict_isIso (⊤ : X.Opens).ι
+  exact AlgebraicGeometry.Scheme.Modules.isZero_of_isZero_restrict_isIso (⊤ : X.Opens).ι
     ((isSingleDegreeRank_top_of_forall_derivedFiberBetti E hE (-1) 1 h).1 j hj)
 
 /-- **Corollary (a), rank one.** If at every point the derived fibre of the pseudo-coherent object
@@ -857,9 +858,9 @@ theorem isFiniteLocallyFreeOfRank_homology_of_forall_derivedFiberBetti {X : Sche
   let := HasDerivedCategory.standard (X.Modules)
   let := HasDerivedCategory.standard (OXMod.{u, u} X.toRingedSpace)
   have : IsIso (⊤ : X.Opens).ι := inferInstanceAs (IsIso X.topIso.hom)
-  exact (isFiniteLocallyFreeOfRank_iff _ 1).1
-    (isFiniteLocallyFreeOfRank_of_restrict_isIso (⊤ : X.Opens).ι
-      ((isFiniteLocallyFreeOfRank_iff _ 1).2
+  exact (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ 1).1
+    (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_of_restrict_isIso (⊤ : X.Opens).ι
+      ((AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ 1).2
         (isSingleDegreeRank_top_of_forall_derivedFiberBetti E hE (-1) 1 h).2))
 
 /-- **Corollary (a), invertibility.** If at every point the derived fibre of the pseudo-coherent
@@ -938,13 +939,13 @@ theorem isRelativeDualizingComplex_shape_of_forall_derivedFiberBetti {X S : Sche
         (RingedSpace.inverseImage S.toRingedSpace f.base).carrier,
       RingedSpace.CertifiedDerivedSheafTensoring.{d', u}
         ((RingedSpace.inverseImage S.toRingedSpace f.base).restrict U.isOpenEmbedding))
-    (D : f.DiagonalOpen) (K : 𝔻ˢ[(OXMod.{u, u} X.toRingedSpace)])
+    (D : (AlgebraicGeometry.Scheme.Hom.DiagonalOpen f)) (K : 𝔻ˢ[(OXMod.{u, u} X.toRingedSpace)])
     (ξ : letI := HasDerivedCategory.standard (OXMod.{u, u} X.toRingedSpace)
       letI := HasDerivedCategory.standard (X.Modules)
       D.diagonalObject ⟶ D.derivedPullbackProj K)
     (hK : letI := HasDerivedCategory.standard (OXMod.{u, u} X.toRingedSpace)
       letI := HasDerivedCategory.standard (X.Modules)
-      f.IsRelativeDualizingComplex Dten D K ξ)
+      (_root_.Stacks.AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex f) Dten D K ξ)
     (h : letI := HasDerivedCategory.standard (OXMod.{u, u} X.toRingedSpace)
       letI := HasDerivedCategory.standard (X.Modules)
       ∀ (x : X) (j : ℤ),
@@ -976,3 +977,4 @@ theorem isRelativeDualizingComplex_shape_of_forall_derivedFiberBetti {X S : Sche
 end AlgebraicGeometry.PseudoCoherentFibreInvertible
 
 end
+end Stacks

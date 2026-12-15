@@ -107,10 +107,10 @@ namespace AlgebraicGeometry
 
 namespace PureSpreadout
 
-variable (Y : FinitelyPresentedLocalizedModuleSituation.{v₁, v₂, v₃, v₄})
+variable (Y : Stacks.AlgebraicGeometry.FinitelyPresentedLocalizedModuleSituation.{v₁, v₂, v₃, v₄})
 
 /-- Every power of an element of the multiplicative subset is a unit in the localization. -/
-theorem isUnit_algebraMap_powers {t : Y.B} (ht : t ∈ Y.S) (y : Submonoid.powers t) :
+theorem _root_.Stacks.AlgebraicGeometry.PureSpreadout.isUnit_algebraMap_powers {t : Y.B} (ht : t ∈ Y.S) (y : Submonoid.powers t) :
     IsUnit (algebraMap Y.B Y.Bₛ (y : Y.B)) :=
   IsLocalization.map_units Y.Bₛ (⟨(y : Y.B), Submonoid.powers_le.2 ht y.property⟩ : Y.S)
 
@@ -120,18 +120,18 @@ variable {t : Y.B} (C : Type v₂) [CommRing C] [Algebra Y.B C] [IsLocalization.
 situation is an algebra over the coordinate ring of the open cut out by an element of the
 multiplicative subset, because that element is already invertible in the localization. -/
 @[instance_reducible]
-noncomputable def algebraAwayLocalized (ht : t ∈ Y.S) : Algebra C Y.Bₛ :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.PureSpreadout.algebraAwayLocalized (ht : t ∈ Y.S) : Algebra C Y.Bₛ :=
   (IsLocalization.lift (M := Submonoid.powers t) (S := C)
-    (isUnit_algebraMap_powers Y ht)).toAlgebra
+    (Stacks.AlgebraicGeometry.PureSpreadout.isUnit_algebraMap_powers Y ht)).toAlgebra
 
 /-- The factorization of the localization map through the coordinate ring of the affine open is a
 tower. -/
-theorem isScalarTower_algebraAwayLocalized (ht : t ∈ Y.S) :
-    letI := algebraAwayLocalized Y C ht
+theorem _root_.Stacks.AlgebraicGeometry.PureSpreadout.isScalarTower_algebraAwayLocalized (ht : t ∈ Y.S) :
+    letI := Stacks.AlgebraicGeometry.PureSpreadout.algebraAwayLocalized Y C ht
     IsScalarTower Y.B C Y.Bₛ := by
-  let := algebraAwayLocalized Y C ht
+  let := Stacks.AlgebraicGeometry.PureSpreadout.algebraAwayLocalized Y C ht
   exact IsScalarTower.of_algebraMap_eq'
-    (IsLocalization.lift_comp (isUnit_algebraMap_powers Y ht)).symm
+    (IsLocalization.lift_comp (Stacks.AlgebraicGeometry.PureSpreadout.isUnit_algebraMap_powers Y ht)).symm
 
 variable [Algebra Y.A C] [IsScalarTower Y.A Y.B C]
 
@@ -142,7 +142,7 @@ relative to the universe of the situation's module. If `M` is the localization a
 `t` of a module whose localization at the whole multiplicative subset is the situation's module,
 and every element of the multiplicative subset acts injectively on the closed fibre of `M`, then
 the situation has a pure spreadout, for an arbitrary test-module universe `u₅`. -/
-theorem nonempty_of_isLocalizedModule_away [IsLocalRing Y.A] (ht : t ∈ Y.S)
+theorem _root_.Stacks.AlgebraicGeometry.PureSpreadout.nonempty_of_isLocalizedModule_away [IsLocalRing Y.A] (ht : t ∈ Y.S)
     (M : Type w) [AddCommGroup M] [Module C M] [Module Y.B M] [Module Y.A M]
     [IsScalarTower Y.B C M] [IsScalarTower Y.A C M] [Small.{v₄} M]
     [Module.FinitePresentation C M] [Module.Projective Y.A M]
@@ -152,9 +152,9 @@ theorem nonempty_of_isLocalizedModule_away [IsLocalRing Y.A] (ht : t ∈ Y.S)
     (hfib : ∀ u ∈ Y.S, ∀ y : M,
       u • y ∈ IsLocalRing.maximalIdeal Y.A • (⊤ : Submodule Y.A M) →
         y ∈ IsLocalRing.maximalIdeal Y.A • (⊤ : Submodule Y.A M)) :
-    Nonempty (PureSpreadout.{v₁, v₂, v₃, v₄, u₅} Y) := by
-  let _iaC := algebraAwayLocalized Y C ht
-  have _itC := isScalarTower_algebraAwayLocalized Y C ht
+    Nonempty (Stacks.AlgebraicGeometry.PureSpreadout.{v₁, v₂, v₃, v₄, u₅} Y) := by
+  let _iaC := Stacks.AlgebraicGeometry.PureSpreadout.algebraAwayLocalized Y C ht
+  have _itC := Stacks.AlgebraicGeometry.PureSpreadout.isScalarTower_algebraAwayLocalized Y C ht
   let _imC : Module C Y.N := Module.compHom Y.N (algebraMap C Y.Bₛ)
   have _itCN : IsScalarTower C Y.Bₛ Y.N := IsScalarTower.of_algebraMap_smul fun _ _ => rfl
   have _itBCN : IsScalarTower Y.B C Y.N := by
@@ -180,8 +180,8 @@ theorem nonempty_of_isLocalizedModule_away [IsLocalRing Y.A] (ht : t ∈ Y.S)
     rw [hgr, hg₀]
     infer_instance
   have _iloc2 : IsLocalizedModule Y.S (g.restrictScalars Y.B) :=
-    IsLocalizedModule.of_comp_of_le (Submonoid.powers_le.2 ht) f (g.restrictScalars Y.B)
-  exact nonempty_of_small Y t C M g hfib
+    Stacks.IsLocalizedModule.of_comp_of_le (Submonoid.powers_le.2 ht) f (g.restrictScalars Y.B)
+  exact Stacks.AlgebraicGeometry.PureSpreadout.nonempty_of_small Y t C M g hfib
 
 end PureSpreadout
 
@@ -189,15 +189,15 @@ namespace FinitelyPresentedLocalizedModuleSituation
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
-variable (X : FinitelyPresentedLocalizedModuleSituation.{u₁, u₂, u₃, u₄})
+variable (X : Stacks.AlgebraicGeometry.FinitelyPresentedLocalizedModuleSituation.{u₁, u₂, u₃, u₄})
 
 /-- **Step 1 of the proof of Stacks 0AT8 for a local quotient base change.** The module of the
 base-changed situation is the localization, at the base-changed multiplicative subset, of the base
 change of the module step 1 produces. -/
-theorem exists_isLocalizedModule_localQuotientBaseChange
+theorem _root_.Stacks.AlgebraicGeometry.FinitelyPresentedLocalizedModuleSituation.exists_isLocalizedModule_localQuotientBaseChange
     {p : Ideal X.A} [p.IsPrime] {I : Ideal (Localization.AtPrime p)}
-    {Y : FinitelyPresentedLocalizedModuleSituation.{u₁, max u₁ u₂, max u₁ u₃, max u₁ (max u₃ u₄)}}
-    (hbc : LocalQuotientBaseChange X Y p I)
+    {Y : Stacks.AlgebraicGeometry.FinitelyPresentedLocalizedModuleSituation.{u₁, max u₁ u₂, max u₁ u₃, max u₁ (max u₃ u₄)}}
+    (hbc : Stacks.AlgebraicGeometry.LocalQuotientBaseChange X Y p I)
     (N₀ : Type u₂) [AddCommGroup N₀] [Module X.B N₀]
     (φ₀ : N₀ →ₗ[X.B] X.N) [IsLocalizedModule X.S φ₀] :
     letI := hbc.algebraB
@@ -231,18 +231,18 @@ theorem exists_isLocalizedModule_localQuotientBaseChange
 section LocalQuotient
 
 variable {p : Ideal X.A} [p.IsPrime] {I : Ideal (Localization.AtPrime p)}
-  {Y : FinitelyPresentedLocalizedModuleSituation.{u₁, max u₁ u₂, max u₁ u₃, max u₁ (max u₃ u₄)}}
-  (hbc : LocalQuotientBaseChange X Y p I)
+  {Y : Stacks.AlgebraicGeometry.FinitelyPresentedLocalizedModuleSituation.{u₁, max u₁ u₂, max u₁ u₃, max u₁ (max u₃ u₄)}}
+  (hbc : Stacks.AlgebraicGeometry.LocalQuotientBaseChange X Y p I)
 
 /-- The local ring of the base at the prime acts on the base ring of a local quotient base change,
 through the quotient map and the structure's identification of that base ring. -/
 @[instance_reducible]
-noncomputable def algebraLocalizationBase : Algebra (Localization.AtPrime p) Y.A :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.FinitelyPresentedLocalizedModuleSituation.algebraLocalizationBase : Algebra (Localization.AtPrime p) Y.A :=
   ((hbc.baseEquiv.symm.toRingHom).comp (Ideal.Quotient.mk I)).toAlgebra
 
 /-- The base ring of a local quotient base change is an algebra over the base through the local
 ring at the prime. -/
-theorem isScalarTower_algebraLocalizationBase :
+theorem _root_.Stacks.AlgebraicGeometry.FinitelyPresentedLocalizedModuleSituation.isScalarTower_algebraLocalizationBase :
     letI := hbc.algebraBase
     letI := X.algebraLocalizationBase hbc
     IsScalarTower X.A (Localization.AtPrime p) Y.A := by
@@ -255,7 +255,7 @@ theorem isScalarTower_algebraLocalizationBase :
 
 /-- The algebra of a local quotient base change is an algebra over the local ring at the prime. -/
 @[instance_reducible]
-noncomputable def algebraLocalizationAlgebra : Algebra (Localization.AtPrime p) Y.B :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.FinitelyPresentedLocalizedModuleSituation.algebraLocalizationAlgebra : Algebra (Localization.AtPrime p) Y.B :=
   letI := X.algebraLocalizationBase hbc
   ((algebraMap Y.A Y.B).comp (algebraMap (Localization.AtPrime p) Y.A)).toAlgebra
 
@@ -264,7 +264,7 @@ attribute [local instance] Algebra.TensorProduct.rightAlgebra
 /-- **The algebra of a local quotient base change receives the base change to the local ring.**
 The map `A_𝔭 ⊗_A B → Y.B` is the one `AlgHom.liftEquiv` produces out of `B → Y.B`. -/
 @[instance_reducible]
-noncomputable def algebraLocalizationBaseChangeAlgebra :
+noncomputable def _root_.Stacks.AlgebraicGeometry.FinitelyPresentedLocalizedModuleSituation.algebraLocalizationBaseChangeAlgebra :
     Algebra ((Localization.AtPrime p) ⊗[X.A] X.B) Y.B :=
   letI := hbc.algebraBase
   letI := hbc.algebraB
@@ -282,7 +282,7 @@ noncomputable def algebraLocalizationBaseChangeAlgebra :
 
 /-- The scalar towers on the algebra of a local quotient base change: through `Y.A`, through `A_𝔭`
 over `X.A`, and through the base change `A_𝔭 ⊗_A B` over `A_𝔭` and over `X.B`. -/
-private theorem isScalarTower_algebraLocalizationBaseChangeAlgebra_aux :
+private theorem _root_.Stacks.AlgebraicGeometry.FinitelyPresentedLocalizedModuleSituation.isScalarTower_algebraLocalizationBaseChangeAlgebra_aux :
     letI := hbc.algebraBase
     letI := hbc.algebraB
     letI := hbc.algebraAB'
@@ -318,7 +318,7 @@ private theorem isScalarTower_algebraLocalizationBaseChangeAlgebra_aux :
 
 /-- **The algebra of a local quotient base change is the pushout along the quotient.** Over the
 local ring `A_𝔭` of the base, `Y.B` is `Y.A ⊗_{A_𝔭} (A_𝔭 ⊗_A B)`. -/
-theorem isScalarTower_algebraLocalizationBaseChangeAlgebra :
+theorem _root_.Stacks.AlgebraicGeometry.FinitelyPresentedLocalizedModuleSituation.isScalarTower_algebraLocalizationBaseChangeAlgebra :
     letI := X.algebraLocalizationBase hbc
     letI := X.algebraLocalizationAlgebra hbc
     letI := X.algebraLocalizationBaseChangeAlgebra hbc
@@ -327,7 +327,7 @@ theorem isScalarTower_algebraLocalizationBaseChangeAlgebra :
 
 /-- The algebra of a local quotient base change receives the original algebra through the base
 change to the local ring at the prime. -/
-theorem isScalarTower_algebraLocalizationBaseChangeAlgebra' :
+theorem _root_.Stacks.AlgebraicGeometry.FinitelyPresentedLocalizedModuleSituation.isScalarTower_algebraLocalizationBaseChangeAlgebra' :
     letI := hbc.algebraB
     letI := X.algebraLocalizationBase hbc
     letI := X.algebraLocalizationAlgebra hbc
@@ -336,7 +336,7 @@ theorem isScalarTower_algebraLocalizationBaseChangeAlgebra' :
   (X.isScalarTower_algebraLocalizationBaseChangeAlgebra_aux hbc).2.2.2
 
 /-- **The algebra of a local quotient base change is the pushout along the quotient.** -/
-theorem isPushout_algebraLocalizationBaseChangeAlgebra :
+theorem _root_.Stacks.AlgebraicGeometry.FinitelyPresentedLocalizedModuleSituation.isPushout_algebraLocalizationBaseChangeAlgebra :
     letI := hbc.algebraBase
     letI := X.algebraLocalizationBase hbc
     letI := X.algebraLocalizationAlgebra hbc
@@ -372,7 +372,7 @@ from the image of `s'` and `M₁ = C₁ ⊗_B N₀`:
 
 * every element of the multiplicative subset acts injectively on the closed fibre `M₁ ⧸ 𝔪 M₁`;
 * `(A₁ ⧸ I) ⊗_{A₁} M₁` is a free `A₁ ⧸ I`-module. -/
-theorem exists_fg_ideal_fibre_free (A₁ : Type u₁) [CommRing A₁] [Algebra X.A A₁] [IsLocalRing A₁]
+theorem _root_.Stacks.AlgebraicGeometry.FinitelyPresentedLocalizedModuleSituation.exists_fg_ideal_fibre_free (A₁ : Type u₁) [CommRing A₁] [Algebra X.A A₁] [IsLocalRing A₁]
     (N₀ : Type u₂) [AddCommGroup N₀] [Module X.B N₀] [Module.FinitePresentation X.B N₀] :
     ∃ s' ∈ X.S, ∃ I : Ideal A₁, I.FG ∧ I ≤ IsLocalRing.maximalIdeal A₁ ∧
       (∀ u ∈ X.S,
@@ -383,8 +383,8 @@ theorem exists_fg_ideal_fibre_free (A₁ : Type u₁) [CommRing A₁] [Algebra X
         ((A₁ ⧸ I) ⊗[A₁] (Localization.Away (algebraMap X.B (A₁ ⊗[X.A] X.B) s') ⊗[X.B] N₀)) := by
   have _noeth : IsNoetherianRing ((A₁ ⊗[X.A] X.B) ⧸
       Ideal.map (algebraMap A₁ (A₁ ⊗[X.A] X.B)) (IsLocalRing.maximalIdeal A₁)) :=
-    isNoetherianRing_quotient_map_maximalIdeal (A₁ ⊗[X.A] X.B)
-  obtain ⟨s, hsS, habs⟩ := exists_mem_smul_mem_smul_top_of_isNoetherianRing_quotient
+    Stacks.AlgebraicGeometry.isNoetherianRing_quotient_map_maximalIdeal (A₁ ⊗[X.A] X.B)
+  obtain ⟨s, hsS, habs⟩ := Stacks.AlgebraicGeometry.exists_mem_smul_mem_smul_top_of_isNoetherianRing_quotient
     (B := A₁ ⊗[X.A] X.B)
     (Ideal.map (algebraMap A₁ (A₁ ⊗[X.A] X.B)) (IsLocalRing.maximalIdeal A₁))
     (X.S.map (algebraMap X.B (A₁ ⊗[X.A] X.B)))
@@ -398,11 +398,11 @@ theorem exists_fg_ideal_fibre_free (A₁ : Type u₁) [CommRing A₁] [Algebra X
         algebraMap X.B (A₁ ⊗[X.A] X.B) s' • n ∈ IsLocalRing.maximalIdeal A₁ •
           (⊤ : Submodule A₁ ((A₁ ⊗[X.A] X.B) ⊗[X.B] N₀)) := by
     intro u hu n hn
-    rw [PureSpreadout.mem_maximalIdeal_smul_top_iff (S := A₁ ⊗[X.A] X.B)] at hn ⊢
+    rw [Stacks.AlgebraicGeometry.PureSpreadout.mem_maximalIdeal_smul_top_iff (S := A₁ ⊗[X.A] X.B)] at hn ⊢
     exact habs u hu n hn
   have _fpC : Algebra.FinitePresentation A₁
       (Localization.Away (algebraMap X.B (A₁ ⊗[X.A] X.B) s')) :=
-    Algebra.FinitePresentation.of_isLocalization_away A₁ (A₁ ⊗[X.A] X.B)
+    Stacks.Algebra.FinitePresentation.of_isLocalization_away A₁ (A₁ ⊗[X.A] X.B)
       (algebraMap X.B (A₁ ⊗[X.A] X.B) s')
       (Localization.Away (algebraMap X.B (A₁ ⊗[X.A] X.B) s'))
   have _fpM := Stacks.Flatness.finitePresentation_tensorProduct X.B
@@ -412,7 +412,7 @@ theorem exists_fg_ideal_fibre_free (A₁ : Type u₁) [CommRing A₁] [Algebra X
       (A := A₁) (Localization.Away (algebraMap X.B (A₁ ⊗[X.A] X.B) s'))
       (Localization.Away (algebraMap X.B (A₁ ⊗[X.A] X.B) s') ⊗[X.B] N₀)
   refine ⟨I, hIfg, hIle, fun u hu y hy => ?_, hfree⟩
-  exact PureSpreadout.fibre_smul_maximalIdeal_mem_of_absorbing
+  exact Stacks.AlgebraicGeometry.PureSpreadout.fibre_smul_maximalIdeal_mem_of_absorbing
     (A := A₁) (B := A₁ ⊗[X.A] X.B) (X.S.map (algebraMap X.B (A₁ ⊗[X.A] X.B)))
     (N₀ := (A₁ ⊗[X.A] X.B) ⊗[X.B] N₀)
     (M₁ := Localization.Away (algebraMap X.B (A₁ ⊗[X.A] X.B) s') ⊗[X.B] N₀)

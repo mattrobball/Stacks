@@ -71,8 +71,8 @@ namespace AlgebraicGeometry
 /-- A completely decomposed morphism has a point with separable residue field extension over
 every point of the target: an isomorphism of fields is a separable extension, being formally
 smooth. -/
-theorem IsCompletelyDecomposed.hasSeparableResidueFieldPoints {X Y : Scheme.{u}} {g : X ⟶ Y}
-    (hg : IsCompletelyDecomposed g) : Stacks.Chow.HasSeparableResidueFieldPoints g := by
+theorem _root_.Stacks.AlgebraicGeometry.IsCompletelyDecomposed.hasSeparableResidueFieldPoints {X Y : Scheme.{u}} {g : X ⟶ Y}
+    (hg : Stacks.AlgebraicGeometry.IsCompletelyDecomposed g) : Stacks.Chow.HasSeparableResidueFieldPoints g := by
   intro y
   obtain ⟨x, hx, hiso⟩ := hg y
   refine ⟨x, hx, ?_⟩
@@ -82,21 +82,21 @@ theorem IsCompletelyDecomposed.hasSeparableResidueFieldPoints {X Y : Scheme.{u}}
   let e := AlgEquiv.ofBijective (Algebra.ofId (Y.residueField (g x)) (X.residueField x)) hbij
   have : Algebra.FormallySmooth (Y.residueField (g x)) (X.residueField x) :=
     Algebra.FormallySmooth.of_equiv e
-  exact Algebra.FormallySmooth.isTranscendentalSeparable _ _
+  exact Stacks.Algebra.FormallySmooth.isTranscendentalSeparable _ _
 
 /-- If a closed subset of a stage of a cofiltered system with affine transition morphisms, base
 changed to a scheme `T` over that stage, contains the image of `(lim S_j) ×_{S_i} T`, then it
 contains the image of `S_j ×_{S_i} T` for some later stage `j`, as soon as its complement is
 quasi-compact. -/
-theorem exists_forall_pullback_snd_mem_of_isLimit {I : Type u} [Category.{u} I] [IsCofiltered I]
+theorem _root_.Stacks.AlgebraicGeometry.exists_forall_pullback_snd_mem_of_isLimit {I : Type u} [Category.{u} I] [IsCofiltered I]
     (D : I ⥤ Scheme.{u}) [∀ {i j : I} (v : i ⟶ j), IsAffineHom (D.map v)] (c : Cone D)
     (hc : IsLimit c) {i : I} {T : Scheme.{u}} (h : T ⟶ D.obj i) (E : Set T) (hE : IsClosed E)
     (hEc : IsCompact Eᶜ) (H : ∀ y : (pullback (c.π.app i) h : Scheme.{u}),
       pullback.snd (c.π.app i) h y ∈ E) :
     ∃ (j : I) (v : j ⟶ i), ∀ y : (pullback (D.map v) h : Scheme.{u}),
       pullback.snd (D.map v) h y ∈ E := by
-  let D' := pullbackDiagram D i h
-  let c' := pullbackCone D c i h
+  let D' := Stacks.AlgebraicGeometry.pullbackDiagram D i h
+  let c' := Stacks.AlgebraicGeometry.pullbackCone D c i h
   have : ∀ {j k : Over i} (q : j ⟶ k), IsAffineHom (D'.map q) := by
     intro j k q
     have hq : IsAffineHom ((Over.post D).map q).left := by
@@ -108,7 +108,7 @@ theorem exists_forall_pullback_snd_mem_of_isLimit {I : Type u} [Category.{u} I] 
   have hU : IsCompact (U : Set (D'.obj k₀)) :=
     QuasiCompact.isCompact_preimage (f := pullback.snd (D.map (𝟙 i)) h) _
       hE.isOpen_compl hEc
-  obtain ⟨j, fj, hj⟩ := exists_map_preimage_le_map_preimage D' c' (isLimitPullbackCone D c hc i h)
+  obtain ⟨j, fj, hj⟩ := exists_map_preimage_le_map_preimage D' c' (Stacks.AlgebraicGeometry.isLimitPullbackCone D c hc i h)
     (V := ⊥) hU (by
     intro y hy
     exfalso
@@ -143,7 +143,7 @@ theorem baseChangeFamilyOfIsPullback_congr {X S T P : Scheme.{u}} (f : X ⟶ S)
 
 /-- A cartesian square stays cartesian after precomposing its top and left edges with an
 isomorphism. -/
-theorem _root_.CategoryTheory.IsPullback.of_isIso_comp {X S T P P' : Scheme.{u}} {f : X ⟶ S}
+theorem _root_.Stacks.CategoryTheory.IsPullback.of_isIso_comp {X S T P P' : Scheme.{u}} {f : X ⟶ S}
     {g : T ⟶ S} {a : P ⟶ X} {p : P ⟶ T} (sq : IsPullback a p f g) (ψ : P' ⟶ P) [IsIso ψ]
     {p' : P' ⟶ T} (hψ : ψ ≫ p = p') : IsPullback (ψ ≫ a) p' f g :=
   IsPullback.of_iso sq (asIso ψ).symm (Iso.refl _) (Iso.refl _) (Iso.refl _) (by simp)
@@ -152,7 +152,7 @@ theorem _root_.CategoryTheory.IsPullback.of_isIso_comp {X S T P P' : Scheme.{u}}
 /-- The isomorphism of fibres `Stacks.Chow.overlapFiberComparison` is the restriction to the
 fibres of `Stacks.Chow.overlapComparison`. -/
 theorem overlapFiberComparison_hom_eq_fiberRestrict {X S S' : Scheme.{u}} (f : X ⟶ S)
-    (g : S' ⟶ S) (t : (pullback g g : Scheme.{u})) :
+    (g : S' ⟶ S) (t : (Limits.pullback g g : Scheme.{u})) :
     (overlapFiberComparison f g t).hom =
       fiberRestrict (pullback.snd (pullback.snd f g) (pullback.snd g g))
         (pullback.snd (pullback.snd f g) (pullback.fst g g)) (overlapComparison f g).hom
@@ -197,7 +197,7 @@ private theorem baseChangeFamilyOfIsPullback_lift_paste {P P' X Y Y' Z R : Schem
 cartesianly over `g₁`. -/
 private theorem exists_isPullback_pullback_snd_comp {X B C A : Scheme.{u}} (f : X ⟶ C) (g₂ : B ⟶ C)
     (g₁ : A ⟶ B) (s : A ⟶ C) (hs : g₁ ≫ g₂ = s) :
-    ∃ θ : pullback f s ⟶ pullback f g₂, IsPullback θ (pullback.snd f s) (pullback.snd f g₂) g₁ ∧
+    ∃ θ : Limits.pullback f s ⟶ Limits.pullback f g₂, IsPullback θ (pullback.snd f s) (pullback.snd f g₂) g₁ ∧
       θ ≫ pullback.fst f g₂ = pullback.fst f s := by
   subst hs
   refine ⟨pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ g₁) (by
@@ -213,13 +213,13 @@ section Overlap
 variable {S₁ T X₁ S X : Scheme.{u}} (fi : X₁ ⟶ S₁) [LocallyOfFiniteType fi] (gᵢ : T ⟶ S₁)
   (π : S ⟶ S₁) (fX : X ⟶ S) [LocallyOfFiniteType fX] (θ : X ⟶ X₁) (r : ℕ)
   (α : FamilyOfCycles fX r) (α' : FamilyOfCycles (pullback.snd fi gᵢ) r)
-  (Φ : pullback (pullback.snd fi gᵢ) (pullback.snd π gᵢ) ⟶ pullback fX (pullback.fst π gᵢ))
+  (Φ : Limits.pullback (pullback.snd fi gᵢ) (pullback.snd π gᵢ) ⟶ Limits.pullback fX (pullback.fst π gᵢ))
   [IsIso Φ] (hΦ₂ : Φ ≫ pullback.snd fX (pullback.fst π gᵢ) =
     pullback.snd (pullback.snd fi gᵢ) (pullback.snd π gᵢ))
   (hΦθ : Φ ≫ pullback.fst fX (pullback.fst π gᵢ) ≫ θ =
     pullback.fst (pullback.snd fi gᵢ) (pullback.snd π gᵢ) ≫ pullback.fst fi gᵢ)
   (h : baseChangeFamily (pullback.snd fi gᵢ) (pullback.snd π gᵢ) r α' =
-    baseChangeFamilyOfIsPullback fX ((IsPullback.of_hasPullback fX _).of_isIso_comp Φ hΦ₂) r α)
+    baseChangeFamilyOfIsPullback fX ((CategoryTheory.IsPullback.of_isIso_comp (IsPullback.of_hasPullback fX _) Φ hΦ₂)) r α)
 
 include hΦθ h in
 /-- One of the two pullbacks of `α'` to the overlap `T ×_{S₁} T`, given through a square `sq`
@@ -227,11 +227,11 @@ over a morphism `q : T ×_{S₁} T ⟶ T` with `q ≫ gᵢ = pr₁ ≫ gᵢ`, ba
 `S ×_{S₁} (T ×_{S₁} T)`, is the base change of `α` through a square whose top edge is
 determined by its composite with `θ`. -/
 theorem exists_baseChangeFamilyOfIsPullback_overlap_eq
-    {a : pullback (pullback.snd fi gᵢ) (pullback.fst gᵢ gᵢ) ⟶ pullback fi gᵢ}
-    {q : pullback gᵢ gᵢ ⟶ T}
+    {a : Limits.pullback (pullback.snd fi gᵢ) (pullback.fst gᵢ gᵢ) ⟶ Limits.pullback fi gᵢ}
+    {q : Limits.pullback gᵢ gᵢ ⟶ T}
     (sq : IsPullback a (pullback.snd (pullback.snd fi gᵢ) (pullback.fst gᵢ gᵢ))
       (pullback.snd fi gᵢ) q) (hq : q ≫ gᵢ = pullback.fst gᵢ gᵢ ≫ gᵢ) :
-    ∃ (A : pullback (pullback.snd (pullback.snd fi gᵢ) (pullback.fst gᵢ gᵢ))
+    ∃ (A : Limits.pullback (pullback.snd (pullback.snd fi gᵢ) (pullback.fst gᵢ gᵢ))
           (pullback.snd π (pullback.fst gᵢ gᵢ ≫ gᵢ)) ⟶ X)
       (sqA : IsPullback A (pullback.snd _ (pullback.snd π (pullback.fst gᵢ gᵢ ≫ gᵢ))) fX
         (pullback.fst π (pullback.fst gᵢ gᵢ ≫ gᵢ))),
@@ -241,14 +241,14 @@ theorem exists_baseChangeFamilyOfIsPullback_overlap_eq
           (baseChangeFamilyOfIsPullback (pullback.snd fi gᵢ) sq r α') =
         baseChangeFamilyOfIsPullback fX sqA r α := by
   let ρ := pullback.snd π (pullback.fst gᵢ gᵢ ≫ gᵢ)
-  let σ : pullback π (pullback.fst gᵢ gᵢ ≫ gᵢ) ⟶ pullback π gᵢ :=
+  let σ : Limits.pullback π (pullback.fst gᵢ gᵢ ≫ gᵢ) ⟶ Limits.pullback π gᵢ :=
     pullback.lift (pullback.fst _ _) (ρ ≫ q) (by
       rw [Category.assoc, hq]
       exact pullback.condition)
   have hσρ : ρ ≫ q = σ ≫ pullback.snd π gᵢ := (pullback.lift_snd _ _ _).symm
   have sqτ := IsPullback.of_hasPullback (pullback.snd fi gᵢ) (pullback.snd π gᵢ)
   have sqσ := isPullback_lift_paste sq sqτ ρ σ hσρ
-  let sqΦ := (IsPullback.of_hasPullback fX (pullback.fst π gᵢ)).of_isIso_comp Φ hΦ₂
+  let sqΦ := (CategoryTheory.IsPullback.of_isIso_comp (IsPullback.of_hasPullback fX (pullback.fst π gᵢ)) Φ hΦ₂)
   have hσg : σ ≫ pullback.fst π gᵢ = pullback.fst π (pullback.fst gᵢ gᵢ ≫ gᵢ) :=
     pullback.lift_fst _ _ _
   have sqA := sqσ.paste_horiz sqΦ
@@ -267,19 +267,19 @@ include hΦθ h in
 of `S ×_{S₁} (T ×_{S₁} T)`: both base change to that scheme as base changes of `α`, through two
 squares with the same top edge. -/
 theorem baseChangeFamilyOfIsPullback_overlap_apply_eq (sqθ : IsPullback θ fX fi π)
-    (z : (pullback π (pullback.fst gᵢ gᵢ ≫ gᵢ) : Scheme.{u})) :
+    (z : (Limits.pullback π (pullback.fst gᵢ gᵢ ≫ gᵢ) : Scheme.{u})) :
     baseChangeFamilyOfIsPullback (pullback.snd fi gᵢ)
         (IsPullback.of_hasPullback (pullback.snd fi gᵢ) (pullback.fst gᵢ gᵢ)) r α'
         (pullback.snd π (pullback.fst gᵢ gᵢ ≫ gᵢ) z) =
       baseChangeFamilyOfIsPullback (pullback.snd fi gᵢ)
-        ((IsPullback.of_hasPullback (pullback.snd fi gᵢ) (pullback.snd gᵢ gᵢ)).of_isIso_comp
-          (overlapComparison fi gᵢ).hom (overlapComparison_hom_snd fi gᵢ)) r α'
+        ((CategoryTheory.IsPullback.of_isIso_comp (IsPullback.of_hasPullback (pullback.snd fi gᵢ) (pullback.snd gᵢ gᵢ))
+          (overlapComparison fi gᵢ).hom (overlapComparison_hom_snd fi gᵢ))) r α'
         (pullback.snd π (pullback.fst gᵢ gᵢ ≫ gᵢ) z) := by
   obtain ⟨A₁, sqA₁, hA₁, e₁⟩ := exists_baseChangeFamilyOfIsPullback_overlap_eq fi gᵢ π fX θ r α α'
     Φ hΦ₂ hΦθ h (IsPullback.of_hasPullback (pullback.snd fi gᵢ) (pullback.fst gᵢ gᵢ)) rfl
   obtain ⟨A₂, sqA₂, hA₂, e₂⟩ := exists_baseChangeFamilyOfIsPullback_overlap_eq fi gᵢ π fX θ r α α'
-    Φ hΦ₂ hΦθ h ((IsPullback.of_hasPullback (pullback.snd fi gᵢ) (pullback.snd gᵢ gᵢ)).of_isIso_comp
-      (overlapComparison fi gᵢ).hom (overlapComparison_hom_snd fi gᵢ))
+    Φ hΦ₂ hΦθ h ((CategoryTheory.IsPullback.of_isIso_comp (IsPullback.of_hasPullback (pullback.snd fi gᵢ) (pullback.snd gᵢ gᵢ))
+      (overlapComparison fi gᵢ).hom (overlapComparison_hom_snd fi gᵢ)))
     pullback.condition.symm
   have hA : A₁ = A₂ := by
     refine sqθ.hom_ext ?_ ?_
@@ -300,7 +300,7 @@ variable {S₁ T X₁ S₂ X₂ T₂ : Scheme.{u}} (fi : X₁ ⟶ S₁) (gᵢ : 
 /-- The morphism `X₂ ×_{S₂} T₂ ⟶ X₁ ×_{S₁} T` induced by `ψ : X₂ ⟶ X₁` and `κ : T₂ ⟶ T` over
 `w : S₂ ⟶ S₁`. -/
 def stageLift (hT : κ ≫ gᵢ = g₂ ≫ w) (hψ : ψ ≫ fi = fj ≫ w) :
-    pullback fj g₂ ⟶ pullback fi gᵢ :=
+    Limits.pullback fj g₂ ⟶ Limits.pullback fi gᵢ :=
   pullback.lift (pullback.fst _ _ ≫ ψ) (pullback.snd _ _ ≫ κ) (by
     rw [Category.assoc, hψ, ← Category.assoc, pullback.condition, Category.assoc,
       Category.assoc, hT])
@@ -336,17 +336,17 @@ and `α' ∈ z(X₁ ×_{S₁} T / T, r)`. Let `w : S₂ ⟶ S₁` with `S₂` lo
 relative `r`-cycle on `X₂/S₂` (Lemmas 0H4X and 0H52). -/
 theorem exists_relativeCycles_baseChangeFamily_eq_stageLift [IsLocallyNoetherian T]
     [IsLocallyNoetherian S₂] [LocallyOfFiniteType fi] [LocallyOfFiniteType fj] [IsProper gᵢ]
-    (hgᵢ : IsCompletelyDecomposed gᵢ) (sqT : IsPullback κ g₂ gᵢ w) (sqψ : IsPullback ψ fj fi w)
+    (hgᵢ : AlgebraicGeometry.IsCompletelyDecomposed gᵢ) (sqT : IsPullback κ g₂ gᵢ w) (sqψ : IsPullback ψ fj fi w)
     (r : ℕ)
     (α' : FamilyOfCycles (pullback.snd fi gᵢ) r)
     (hα' : α' ∈ relativeCycles (pullback.snd fi gᵢ) r)
-    (himg : ∀ y : (pullback w (pullback.fst gᵢ gᵢ ≫ gᵢ) : Scheme.{u}),
+    (himg : ∀ y : (Limits.pullback w (pullback.fst gᵢ gᵢ ≫ gᵢ) : Scheme.{u}),
       baseChangeFamilyOfIsPullback (pullback.snd fi gᵢ)
           (IsPullback.of_hasPullback (pullback.snd fi gᵢ) (pullback.fst gᵢ gᵢ)) r α'
           (pullback.snd w (pullback.fst gᵢ gᵢ ≫ gᵢ) y) =
         baseChangeFamilyOfIsPullback (pullback.snd fi gᵢ)
-          ((IsPullback.of_hasPullback (pullback.snd fi gᵢ) (pullback.snd gᵢ gᵢ)).of_isIso_comp
-            (overlapComparison fi gᵢ).hom (overlapComparison_hom_snd fi gᵢ)) r α'
+          ((CategoryTheory.IsPullback.of_isIso_comp (IsPullback.of_hasPullback (pullback.snd fi gᵢ) (pullback.snd gᵢ gᵢ))
+            (overlapComparison fi gᵢ).hom (overlapComparison_hom_snd fi gᵢ))) r α'
           (pullback.snd w (pullback.fst gᵢ gᵢ ≫ gᵢ) y)) :
     ∃ α₂ : FamilyOfCycles fj r, α₂ ∈ relativeCycles fj r ∧
       baseChangeFamily fj g₂ r α₂ =
@@ -354,22 +354,22 @@ theorem exists_relativeCycles_baseChangeFamily_eq_stageLift [IsLocallyNoetherian
           (isPullback_stageLift fi gᵢ w fj ψ κ g₂ sqT sqψ) r α' := by
   have : IsProper g₂ := MorphismProperty.of_isPullback sqT ‹IsProper gᵢ›
   have : IsLocallyNoetherian T₂ := LocallyOfFiniteType.isLocallyNoetherian g₂
-  have : IsLocallyNoetherian (pullback gᵢ gᵢ : Scheme.{u}) :=
+  have : IsLocallyNoetherian (Limits.pullback gᵢ gᵢ : Scheme.{u}) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.fst gᵢ gᵢ)
-  have hg₂ : IsCompletelyDecomposed g₂ := IsCompletelyDecomposed.of_isPullback sqT hgᵢ
+  have hg₂ : AlgebraicGeometry.IsCompletelyDecomposed g₂ := AlgebraicGeometry.IsCompletelyDecomposed.of_isPullback sqT hgᵢ
   have : Surjective g₂ := hg₂.toSurjective
   let sqj := isPullback_stageLift fi gᵢ w fj ψ κ g₂ sqT sqψ
   let α'₂ := baseChangeFamilyOfIsPullback (pullback.snd fi gᵢ) sqj r α'
   have hα'₂ : IsRelativeCycle (pullback.snd fj g₂) r α'₂ :=
     isRelativeCycle_baseChangeFamilyOfIsPullback (pullback.snd fi gᵢ) sqj r hα'
   -- The comparison of the overlap of `T₂` with the overlap of `T`.
-  let ρ₂ : pullback g₂ g₂ ⟶ pullback gᵢ gᵢ :=
+  let ρ₂ : Limits.pullback g₂ g₂ ⟶ Limits.pullback gᵢ gᵢ :=
     pullback.map g₂ g₂ gᵢ gᵢ κ κ w sqT.w.symm sqT.w.symm
   have hρ₁ : pullback.fst g₂ g₂ ≫ κ = ρ₂ ≫ pullback.fst gᵢ gᵢ := (pullback.lift_fst _ _ _).symm
   have hρ₂ : pullback.snd g₂ g₂ ≫ κ = ρ₂ ≫ pullback.snd gᵢ gᵢ := (pullback.lift_snd _ _ _).symm
   let sq₁ := IsPullback.of_hasPullback (pullback.snd fi gᵢ) (pullback.fst gᵢ gᵢ)
-  let sq₂ := (IsPullback.of_hasPullback (pullback.snd fi gᵢ) (pullback.snd gᵢ gᵢ)).of_isIso_comp
-    (overlapComparison fi gᵢ).hom (overlapComparison_hom_snd fi gᵢ)
+  let sq₂ := (CategoryTheory.IsPullback.of_isIso_comp (IsPullback.of_hasPullback (pullback.snd fi gᵢ) (pullback.snd gᵢ gᵢ))
+    (overlapComparison fi gᵢ).hom (overlapComparison_hom_snd fi gᵢ))
   have sqρ := isPullback_lift_paste sqj sq₁ (pullback.fst g₂ g₂) ρ₂ hρ₁
   -- The first pullback of `α'₂` to the overlap.
   have e₁ : baseChangeFamily (pullback.snd fj g₂) (pullback.fst g₂ g₂) r α'₂ =
@@ -379,8 +379,8 @@ theorem exists_relativeCycles_baseChangeFamily_eq_stageLift [IsLocallyNoetherian
       baseChangeFamilyOfIsPullback_lift_paste sqj sq₁ _ ρ₂ hρ₁]
   -- The second pullback, read through the overlap comparison.
   let Ω₂ := (overlapComparison fj g₂).hom
-  let sqΩ₂ := (IsPullback.of_hasPullback (pullback.snd fj g₂) (pullback.snd g₂ g₂)).of_isIso_comp
-    Ω₂ (overlapComparison_hom_snd fj g₂)
+  let sqΩ₂ := (CategoryTheory.IsPullback.of_isIso_comp (IsPullback.of_hasPullback (pullback.snd fj g₂) (pullback.snd g₂ g₂))
+    Ω₂ (overlapComparison_hom_snd fj g₂))
   have e₂ : (fun t => fiberCycleRestrict (pullback.snd (pullback.snd fj g₂) (pullback.snd g₂ g₂))
         (pullback.snd (pullback.snd fj g₂) (pullback.fst g₂ g₂)) Ω₂
         (overlapComparison_hom_snd fj g₂) t r
@@ -405,7 +405,7 @@ theorem exists_relativeCycles_baseChangeFamily_eq_stageLift [IsLocallyNoetherian
         IsPullback.lift_snd_assoc]
       simp only [Category.assoc]
   -- The descent condition of Tag 0H4X (2).
-  have hcond : ∀ (t : (pullback g₂ g₂ : Scheme.{u}))
+  have hcond : ∀ (t : (Limits.pullback g₂ g₂ : Scheme.{u}))
       (x : (pullback.snd (pullback.snd fj g₂) (pullback.fst g₂ g₂)).fiber t),
       (baseChangeFamily (pullback.snd fj g₂) (pullback.fst g₂ g₂) r α'₂ t :
           AlgebraicCycle ((pullback.snd (pullback.snd fj g₂) (pullback.fst g₂ g₂)).fiber t) ℤ) x =
@@ -441,13 +441,13 @@ section OverlapStage
 variable {S₁ T X₁ S X : Scheme.{u}} (fi : X₁ ⟶ S₁) [LocallyOfFiniteType fi] (gᵢ : T ⟶ S₁)
   (π : S ⟶ S₁) (fX : X ⟶ S) [LocallyOfFiniteType fX] (θ : X ⟶ X₁) (r : ℕ)
   (α : FamilyOfCycles fX r) (α' : FamilyOfCycles (pullback.snd fi gᵢ) r)
-  (Φ : pullback (pullback.snd fi gᵢ) (pullback.snd π gᵢ) ⟶ pullback fX (pullback.fst π gᵢ))
+  (Φ : Limits.pullback (pullback.snd fi gᵢ) (pullback.snd π gᵢ) ⟶ Limits.pullback fX (pullback.fst π gᵢ))
   [IsIso Φ] (hΦ₂ : Φ ≫ pullback.snd fX (pullback.fst π gᵢ) =
     pullback.snd (pullback.snd fi gᵢ) (pullback.snd π gᵢ))
   (hΦθ : Φ ≫ pullback.fst fX (pullback.fst π gᵢ) ≫ θ =
     pullback.fst (pullback.snd fi gᵢ) (pullback.snd π gᵢ) ≫ pullback.fst fi gᵢ)
   (h : baseChangeFamily (pullback.snd fi gᵢ) (pullback.snd π gᵢ) r α' =
-    baseChangeFamilyOfIsPullback fX ((IsPullback.of_hasPullback fX _).of_isIso_comp Φ hΦ₂) r α)
+    baseChangeFamilyOfIsPullback fX ((CategoryTheory.IsPullback.of_isIso_comp (IsPullback.of_hasPullback fX _) Φ hΦ₂)) r α)
 
 include hΦθ h in
 /-- **The descended family base changes to the given one.** In the situation of
@@ -458,10 +458,10 @@ isomorphism `LC` over `S` and `X₁`. If `α₂` on `X₂/S₂` pulls back to th
 to `S' = S ×_{S₁} T`, along which base change is injective because `S' ⟶ S` is completely
 decomposed. -/
 theorem baseChangeFamily_eq_fiberCycleRestrict_of_stage (sqθ : IsPullback θ fX fi π) [IsProper gᵢ]
-    (hgᵢ : IsCompletelyDecomposed gᵢ) {S₂ X₂ : Scheme.{u}} (w : S₂ ⟶ S₁) (fj : X₂ ⟶ S₂)
+    (hgᵢ : AlgebraicGeometry.IsCompletelyDecomposed gᵢ) {S₂ X₂ : Scheme.{u}} (w : S₂ ⟶ S₁) (fj : X₂ ⟶ S₂)
     [LocallyOfFiniteType fj] (ψ : X₂ ⟶ X₁) (sqψ : IsPullback ψ fj fi w) {T₂ : Scheme.{u}}
     (κ : T₂ ⟶ T) (g₂ : T₂ ⟶ S₂) (sqT : IsPullback κ g₂ gᵢ w) (π₂ : S ⟶ S₂)
-    (hπ : π₂ ≫ w = π) (LC : pullback fj π₂ ⟶ X) [IsIso LC] (hLC₁ : LC ≫ fX = pullback.snd fj π₂)
+    (hπ : π₂ ≫ w = π) (LC : Limits.pullback fj π₂ ⟶ X) [IsIso LC] (hLC₁ : LC ≫ fX = pullback.snd fj π₂)
     (hLC₂ : LC ≫ θ = pullback.fst fj π₂ ≫ ψ) (α₂ : FamilyOfCycles fj r)
     (hα₂ : baseChangeFamily fj g₂ r α₂ =
       baseChangeFamilyOfIsPullback (pullback.snd fi gᵢ)
@@ -469,10 +469,10 @@ theorem baseChangeFamily_eq_fiberCycleRestrict_of_stage (sqθ : IsPullback θ fX
     baseChangeFamily fj π₂ r α₂ = fun s => fiberCycleRestrict fX (pullback.snd fj π₂) LC hLC₁ s r
       (α s) := by
   have : Surjective (pullback.fst π gᵢ) :=
-    (isCompletelyDecomposed_pullback_fst π gᵢ hgᵢ).toSurjective
+    (AlgebraicGeometry.isCompletelyDecomposed_pullback_fst π gᵢ hgᵢ).toSurjective
   refine baseChangeFamily_injective (pullback.snd fj π₂) (pullback.fst π gᵢ) r _ _ ?_
   -- The left-hand side.
-  let μ : pullback π gᵢ ⟶ T₂ :=
+  let μ : Limits.pullback π gᵢ ⟶ T₂ :=
     sqT.lift (pullback.snd π gᵢ) (pullback.fst π gᵢ ≫ π₂) (by
       rw [Category.assoc, hπ, pullback.condition])
   have hμ₁ : μ ≫ κ = pullback.snd π gᵢ := sqT.lift_fst _ _ _
@@ -484,10 +484,10 @@ theorem baseChangeFamily_eq_fiberCycleRestrict_of_stage (sqθ : IsPullback θ fX
   let ψ' := big₂.isoPullback.hom
   have hψ' : ψ' ≫ pullback.snd (pullback.snd fi gᵢ) (pullback.snd π gᵢ) =
       pullback.snd (pullback.snd fj π₂) (pullback.fst π gᵢ) := big₂.isoPullback_hom_snd
-  let sqΦ := (IsPullback.of_hasPullback fX (pullback.fst π gᵢ)).of_isIso_comp Φ hΦ₂
+  let sqΦ := (CategoryTheory.IsPullback.of_isIso_comp (IsPullback.of_hasPullback fX (pullback.fst π gᵢ)) Φ hΦ₂)
   have eL : baseChangeFamily (pullback.snd fj π₂) (pullback.fst π gᵢ) r
         (baseChangeFamily fj π₂ r α₂) =
-      baseChangeFamilyOfIsPullback fX (sqΦ.of_isIso_comp ψ' hψ') r α := by
+      baseChangeFamilyOfIsPullback fX ((CategoryTheory.IsPullback.of_isIso_comp sqΦ ψ' hψ')) r α := by
     rw [← baseChangeFamilyOfIsPullback_of_hasPullback fj r α₂,
       ← baseChangeFamilyOfIsPullback_of_hasPullback (pullback.snd fj π₂) r,
       baseChangeFamilyOfIsPullback_lift_paste (IsPullback.of_hasPullback fj π₂)
@@ -495,7 +495,7 @@ theorem baseChangeFamily_eq_fiberCycleRestrict_of_stage (sqθ : IsPullback θ fX
       baseChangeFamilyOfIsPullback_of_hasPullback fj r α₂, hα₂,
       baseChangeFamilyOfIsPullback_baseChangeFamilyOfIsPullback,
       baseChangeFamilyOfIsPullback_congr (pullback.snd fi gᵢ) _
-        ((IsPullback.of_hasPullback (pullback.snd fi gᵢ) (pullback.snd π gᵢ)).of_isIso_comp ψ' hψ')
+        ((CategoryTheory.IsPullback.of_isIso_comp (IsPullback.of_hasPullback (pullback.snd fi gᵢ) (pullback.snd π gᵢ)) ψ' hψ'))
         big₂.isoPullback_hom_fst.symm hμ₁,
       ← fiberCycleRestrict_baseChangeFamilyOfIsPullback (pullback.snd fi gᵢ)
         (IsPullback.of_hasPullback _ _) r ψ' hψ',
@@ -509,7 +509,7 @@ theorem baseChangeFamily_eq_fiberCycleRestrict_of_stage (sqθ : IsPullback θ fX
   have : IsIso pR := by
     dsimp only [pR, pullbackRestrict]
     infer_instance
-  let sqR := (IsPullback.of_hasPullback fX (pullback.fst π gᵢ)).of_isIso_comp pR hpR
+  let sqR := (CategoryTheory.IsPullback.of_isIso_comp (IsPullback.of_hasPullback fX (pullback.fst π gᵢ)) pR hpR)
   have eR : baseChangeFamily (pullback.snd fj π₂) (pullback.fst π gᵢ) r
         (fun s => fiberCycleRestrict fX (pullback.snd fj π₂) LC hLC₁ s r (α s)) =
       baseChangeFamilyOfIsPullback fX sqR r α := by
@@ -522,7 +522,7 @@ theorem baseChangeFamily_eq_fiberCycleRestrict_of_stage (sqθ : IsPullback θ fX
   · rw [Category.assoc, Category.assoc, hΦθ, ← Category.assoc ψ',
       big₂.isoPullback_hom_fst, Category.assoc, stageLift_fst, IsPullback.lift_fst_assoc]
     simp only [pR, Category.assoc, pullbackRestrict_fst_assoc, hLC₂]
-  · rw [(sqΦ.of_isIso_comp ψ' hψ').w, sqR.w]
+  · rw [((CategoryTheory.IsPullback.of_isIso_comp sqΦ ψ' hψ')).w, sqR.w]
 
 end OverlapStage
 
@@ -539,14 +539,14 @@ Noetherian, and let `α'` be a relative `r`-cycle on `X_i ×_{S_i} T / T` whose 
 change to `S` is `α`, read through `AlgebraicGeometry.limitComparison`. -/
 theorem exists_relativeCycles_baseChangeFamily_eq_of_stage {I : Type u} [Category.{u} I]
     [IsCofiltered I] (D : I ⥤ Scheme.{u}) [∀ {i j : I} (v : i ⟶ j), IsAffineHom (D.map v)]
-    [∀ i, IsNoetherian (D.obj i)] (c : Cone D) (hc : IsLimit c) {i₀ : I} {X₀ : Scheme.{u}}
+    [∀ i, AlgebraicGeometry.IsNoetherian (D.obj i)] (c : Cone D) (hc : IsLimit c) {i₀ : I} {X₀ : Scheme.{u}}
     (f₀ : X₀ ⟶ D.obj i₀) [LocallyOfFiniteType f₀] [QuasiCompact f₀] (r : ℕ)
     (α : FamilyOfCycles (pullback.snd f₀ (c.π.app i₀)) r) {i : I} (u : i ⟶ i₀) {T : Scheme.{u}}
-    (gᵢ : T ⟶ D.obj i) [IsProper gᵢ] (hgᵢ : IsCompletelyDecomposed gᵢ) [IsNoetherian T]
+    (gᵢ : T ⟶ D.obj i) [IsProper gᵢ] (hgᵢ : AlgebraicGeometry.IsCompletelyDecomposed gᵢ) [AlgebraicGeometry.IsNoetherian T]
     (α' : FamilyOfCycles (pullback.snd (pullback.snd f₀ (D.map u)) gᵢ) r)
     (hα' : α' ∈ relativeCycles (pullback.snd (pullback.snd f₀ (D.map u)) gᵢ) r)
-    (Φ : pullback (pullback.snd (pullback.snd f₀ (D.map u)) gᵢ) (pullback.snd (c.π.app i) gᵢ) ⟶
-      pullback (pullback.snd f₀ (c.π.app i₀)) (pullback.fst (c.π.app i) gᵢ)) [IsIso Φ]
+    (Φ : Limits.pullback (pullback.snd (pullback.snd f₀ (D.map u)) gᵢ) (pullback.snd (c.π.app i) gᵢ) ⟶
+      Limits.pullback (pullback.snd f₀ (c.π.app i₀)) (pullback.fst (c.π.app i) gᵢ)) [IsIso Φ]
     (hΦ₁ : Φ ≫ pullback.fst _ _ ≫ pullback.fst f₀ (c.π.app i₀) =
       pullback.fst _ _ ≫ pullback.fst _ _ ≫ pullback.fst f₀ (D.map u))
     (hΦ₂ : Φ ≫ pullback.snd _ _ = pullback.snd _ _)
@@ -561,7 +561,7 @@ theorem exists_relativeCycles_baseChangeFamily_eq_of_stage {I : Type u} [Categor
       baseChangeFamily (pullback.snd f₀ (D.map (v ≫ u))) (c.π.app j) r αⱼ = fun s =>
         fiberCycleRestrict (pullback.snd f₀ (c.π.app i₀))
           (pullback.snd (pullback.snd f₀ (D.map (v ≫ u))) (c.π.app j))
-          (limitComparison D c (v ≫ u) f₀) (limitComparison_snd D c (v ≫ u) f₀) s r (α s) := by
+          (AlgebraicGeometry.limitComparison D c (v ≫ u) f₀) (AlgebraicGeometry.limitComparison_snd D c (v ≫ u) f₀) s r (α s) := by
   -- `X = X_i ×_{S_i} S`.
   obtain ⟨θ, sqθ, hθ⟩ := exists_isPullback_pullback_snd_comp f₀ (D.map u) (c.π.app i)
     (c.π.app i₀) (c.w u)
@@ -577,18 +577,18 @@ theorem exists_relativeCycles_baseChangeFamily_eq_of_stage {I : Type u} [Categor
   have h' : baseChangeFamily (pullback.snd (pullback.snd f₀ (D.map u)) gᵢ)
       (pullback.snd (c.π.app i) gᵢ) r α' =
       baseChangeFamilyOfIsPullback (pullback.snd f₀ (c.π.app i₀))
-        ((IsPullback.of_hasPullback _ _).of_isIso_comp Φ hΦ₂) r α := by
+        ((CategoryTheory.IsPullback.of_isIso_comp (IsPullback.of_hasPullback _ _) Φ hΦ₂)) r α := by
     rw [h, baseChangeFamilyOfIsPullback_eq _ _ r Φ rfl hΦ₂]
   -- The overlap condition holds over the limit, hence over a later stage.
-  have : IsNoetherian (pullback gᵢ gᵢ : Scheme.{u}) :=
-    isNoetherian_of_locallyOfFiniteType (pullback.fst gᵢ gᵢ)
+  have : AlgebraicGeometry.IsNoetherian (Limits.pullback gᵢ gᵢ : Scheme.{u}) :=
+    AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType (pullback.fst gᵢ gᵢ)
   have hγ₁ := isRelativeCycle_baseChangeFamilyOfIsPullback (pullback.snd (pullback.snd f₀
     (D.map u)) gᵢ) (IsPullback.of_hasPullback _ (pullback.fst gᵢ gᵢ)) r hα'
   have hγ₂ := isRelativeCycle_baseChangeFamilyOfIsPullback (pullback.snd (pullback.snd f₀
-    (D.map u)) gᵢ) ((IsPullback.of_hasPullback _ (pullback.snd gᵢ gᵢ)).of_isIso_comp
-      (overlapComparison _ gᵢ).hom (overlapComparison_hom_snd _ gᵢ)) r hα'
+    (D.map u)) gᵢ) ((CategoryTheory.IsPullback.of_isIso_comp (IsPullback.of_hasPullback _ (pullback.snd gᵢ gᵢ))
+      (overlapComparison _ gᵢ).hom (overlapComparison_hom_snd _ gᵢ))) r hα'
   have hE := isClosed_setOf_fiberCycle_eq _ ⟨_, hγ₁⟩ ⟨_, hγ₂⟩
-  obtain ⟨j, v, hj⟩ := exists_forall_pullback_snd_mem_of_isLimit D c hc
+  obtain ⟨j, v, hj⟩ := AlgebraicGeometry.exists_forall_pullback_snd_mem_of_isLimit D c hc
     (pullback.fst gᵢ gᵢ ≫ gᵢ) _ hE (TopologicalSpace.NoetherianSpace.isCompact _)
     (baseChangeFamilyOfIsPullback_overlap_apply_eq _ gᵢ (c.π.app i) _ θ r α α' Φ hΦ₂ hΦθ h' sqθ)
   -- The stage `j`.
@@ -602,10 +602,10 @@ theorem exists_relativeCycles_baseChangeFamily_eq_of_stage {I : Type u} [Categor
   refine baseChangeFamily_eq_fiberCycleRestrict_of_stage _ gᵢ (c.π.app i) _ θ r α α' Φ hΦ₂ hΦθ
     h' sqθ hgᵢ (D.map v) _ ψ sqψ (pullback.fst gᵢ (D.map v)) (pullback.snd gᵢ (D.map v))
     (IsPullback.of_hasPullback gᵢ (D.map v)) (c.π.app j) (c.w v)
-    (limitComparison D c (v ≫ u) f₀) _ ?_ αⱼ hbase
+    (AlgebraicGeometry.limitComparison D c (v ≫ u) f₀) _ ?_ αⱼ hbase
   refine pullback.hom_ext ?_ ?_
-  · simp only [Category.assoc, hθ, hψ, limitComparison_fst]
-  · simp only [Category.assoc, sqθ.w, sqψ.w, limitComparison_snd_assoc]
+  · simp only [Category.assoc, hθ, hψ, AlgebraicGeometry.limitComparison_fst]
+  · simp only [Category.assoc, sqθ.w, sqψ.w, AlgebraicGeometry.limitComparison_snd_assoc]
     rw [pullback.condition_assoc, c.w v]
 
 end Stacks.Chow

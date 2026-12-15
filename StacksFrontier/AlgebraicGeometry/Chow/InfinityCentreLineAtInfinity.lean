@@ -113,7 +113,7 @@ pulls back to the zero ideal on `𝐏¹_Z`. -/
 theorem comap_residualIdealAtInfinity_lineToBlowupAtInfinity :
     (residualIdealAtInfinity ℐ ℐ).comap (lineToBlowupAtInfinity ℐ) = ⊥ := by
   have hZ : ℐ.comap ℐ.subschemeι = ⊥ := by
-    have := ker_comap_self ℐ.subschemeι
+    have := AlgebraicGeometry.ker_comap_self ℐ.subschemeι
     rwa [Scheme.IdealSheafData.ker_subschemeι] at this
   have h := congrArg (fun J => J.comap (lineToBlowupAtInfinity ℐ))
     (comap_blowupAtInfinityToBase_eq_mul_residualIdealAtInfinity (le_refl ℐ))
@@ -143,10 +143,10 @@ theorem lineInfinitySection_lineToBlowupAtInfinity :
   obtain ⟨ψ, hψ⟩ : ∃ ψ, ψ = i.toImage ≫ lineInfinitySection i.ker.subscheme ≫
       lineToBlowupAtInfinity i.ker := ⟨_, rfl⟩
   have hE : (exceptionalIdealAtInfinity i.ker).subschemeι.ker ≤ ψ.ker := by
-    rw [Scheme.IdealSheafData.ker_subschemeι, le_ker_iff_comap_eq_bot, hψ,
+    rw [Scheme.IdealSheafData.ker_subschemeι, AlgebraicGeometry.le_ker_iff_comap_eq_bot, hψ,
       Scheme.IdealSheafData.comap_comp, Scheme.IdealSheafData.comap_comp,
       comap_exceptionalIdealAtInfinity_lineToBlowupAtInfinity, lineInfinityDivisor,
-      ker_comap_self, Scheme.IdealSheafData.comap_bot]
+      AlgebraicGeometry.ker_comap_self, Scheme.IdealSheafData.comap_bot]
   obtain ⟨ψE, hψE⟩ : ∃ ψE, ψE = IsClosedImmersion.lift _ ψ hE := ⟨_, rfl⟩
   have hψE' : ψE ≫ (exceptionalIdealAtInfinity i.ker).subschemeι = ψ := by
     rw [hψE]
@@ -164,7 +164,7 @@ theorem lineInfinitySection_lineToBlowupAtInfinity :
     rw [hψC, normalConeToExceptionalDivisor, Category.assoc, Iso.inv_hom_id_assoc]
     exact IsOpenImmersion.lift_fac _ _ _
   have hO : (normalConeZeroSection i).ker ≤ ψC.ker := by
-    rw [ker_normalConeZeroSection, le_ker_iff_comap_eq_bot, normalConeZeroSectionIdeal,
+    rw [ker_normalConeZeroSection, AlgebraicGeometry.le_ker_iff_comap_eq_bot, normalConeZeroSectionIdeal,
       ← Scheme.IdealSheafData.comap_comp, reassoc_of% hψC', hψE', hψ,
       Scheme.IdealSheafData.comap_comp, Scheme.IdealSheafData.comap_comp,
       comap_residualIdealAtInfinity_lineToBlowupAtInfinity, Scheme.IdealSheafData.comap_bot,

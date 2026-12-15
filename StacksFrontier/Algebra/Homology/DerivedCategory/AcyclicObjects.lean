@@ -24,6 +24,7 @@ This file collects the formalizations of [Stacks, Tag 0157], [Stacks, Tag 05T8],
 * [Stacks, Tag 05T9](https://stacks.math.columbia.edu/tag/05T9)
 -/
 
+namespace Stacks
 section
 
 /-!
@@ -84,9 +85,10 @@ degree zero, computes `RF`.
 universe w w' v v' u u'
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-variable {C : Type u} {D : Type u'} [Category.{v} C] [Category.{v'} D]
-  [Abelian C] [Abelian D] [HasDerivedCategory.{w} C] [HasDerivedCategory.{w'} D]
+variable {C : Type u} {D : Type u'} [CategoryTheory.Category.{v} C] [CategoryTheory.Category.{v'} D]
+  [CategoryTheory.Abelian C] [CategoryTheory.Abelian D] [HasDerivedCategory.{w} C] [HasDerivedCategory.{w'} D]
 
 /-- An object `A` of an abelian category `C` is **right acyclic** for an additive functor
 `F : C ⥤ D` to an abelian category, or **acyclic for `RF`**, if the complex `A[0]` with `A` in
@@ -98,8 +100,8 @@ isomorphism. -/
   "(ii)", sga "4 V 0.4"]
 public def rightAcyclic (F : C ⥤ D) [F.Additive]
     [(F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).HasRightDerivedFunctor
-      (HomotopyCategory.Plus.quasiIso C)] : ObjectProperty C := fun A ↦
-  IsIso (((F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).totalRightDerivedUnit
+      (HomotopyCategory.Plus.quasiIso C)] : CategoryTheory.ObjectProperty C := fun A ↦
+  CategoryTheory.IsIso (((F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).totalRightDerivedUnit
     DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso C)).app
     ((HomotopyCategory.Plus.singleFunctor C 0).obj A))
 
@@ -109,9 +111,9 @@ natural, so it is invertible at one exactly when it is at the other. -/
 public instance rightAcyclic_isClosedUnderIsomorphisms (F : C ⥤ D) [F.Additive]
     [(F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).HasRightDerivedFunctor
       (HomotopyCategory.Plus.quasiIso C)] :
-    (F.rightAcyclic).IsClosedUnderIsomorphisms where
+    ((Functor.rightAcyclic F)).IsClosedUnderIsomorphisms where
   of_iso e hA :=
-    (NatTrans.isIso_app_iff_of_iso _ ((HomotopyCategory.Plus.singleFunctor C 0).mapIso e)).1 hA
+    (CategoryTheory.NatTrans.isIso_app_iff_of_iso _ ((HomotopyCategory.Plus.singleFunctor C 0).mapIso e)).1 hA
 
 end CategoryTheory.Functor
 
@@ -200,9 +202,10 @@ hypotheses, so the hypotheses do not force `I` to be small.
 
 @[expose] public section
 
-open CategoryTheory Limits
+open CategoryTheory _root_.CategoryTheory Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe w w' v v' u u'
 
@@ -360,7 +363,7 @@ public lemma map_quasiIso (F : C ⥤ D) [F.Additive] (I : ObjectProperty C)
     (hIK : ∀ n, I (K.X n)) (hIL : ∀ n, I (L.X n)) :
     QuasiIso ((F.mapHomologicalComplex (ComplexShape.up ℤ)).map f) := by
   have hI₀ : ∀ {Z : C}, IsZero Z → I Z := zero_mem F I hI₁ hI₂
-  have : I.ContainsZero := ⟨0, isZero_zero C, hI₀ (isZero_zero C)⟩
+  have : I.ContainsZero := ⟨0, Limits.isZero_zero C, hI₀ (Limits.isZero_zero C)⟩
   let M := CochainComplex.mappingCone (𝟙 K) ⊞ L
   let e := coneBiprodHomotopyEquiv K L
   let i : K ⟶ M := biprod.lift (CochainComplex.mappingCone.inr (𝟙 K)) f
@@ -592,8 +595,8 @@ public lemma isRightDerivabilityStructure_and_derives_of_adapted
         (termwise I)).IsRightDerivabilityStructure ∧
       (inclusionLocalizerMorphism (HomotopyCategory.Plus.quasiIso C) (termwise I)).Derives
         (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh) := by
-  have hI₀ : ∀ {Z : C}, IsZero Z → I Z := zero_mem F I hI₁ hI₂
-  have : I.ContainsZero := ⟨0, isZero_zero C, hI₀ (isZero_zero C)⟩
+  have hI₀ : ∀ {Z : C}, IsZero Z → I Z := RightAcyclicCriterion.zero_mem F I hI₁ hI₂
+  have : I.ContainsZero := ⟨0, Limits.isZero_zero C, hI₀ (Limits.isZero_zero C)⟩
   have : (HomotopyCategory.Plus.quasiIso C).HasLeftCalculusOfFractions := by
     rw [HomotopyCategory.Plus.quasiIso_eq_subcategoryAcyclic_trW]
     infer_instance
@@ -628,12 +631,12 @@ public theorem hasPointwiseRightDerivedFunctor_and_le_rightAcyclic
     ∃ h : (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).HasPointwiseRightDerivedFunctor
         (HomotopyCategory.Plus.quasiIso C),
       letI := h
-      I ≤ F.rightAcyclic := by
+      I ≤ (Functor.rightAcyclic F) := by
   obtain ⟨hΦ, hderive⟩ := isRightDerivabilityStructure_and_derives_of_adapted F I hI₁ hI₂
   have h := hderive.hasPointwiseRightDerivedFunctor
   refine ⟨h, fun A hA ↦ ?_⟩
   exact hderive.isIso_of_isRightDerivedFunctor _
-    ⟨_, termwise_singleFunctor I (zero_mem F I hI₁ hI₂) hA⟩
+    ⟨_, termwise_singleFunctor I (RightAcyclicCriterion.zero_mem F I hI₁ hI₂) hA⟩
 
 /-- **Stacks 05T8.** Let `F : C ⥤ D` be an additive functor between abelian categories whose
 right derived functor `RF : D⁺(C) ⥤ D⁺(D)` exists, and let `I` be a class of objects of `C` such
@@ -648,10 +651,10 @@ public theorem le_rightAcyclic (F : C ⥤ D) [F.Additive]
     (hI₁ : ∀ X : C, ∃ (Y : C) (_ : I Y) (i : X ⟶ Y), Mono i)
     (hI₂ : ∀ S : ShortComplex C, S.ShortExact → I S.X₁ → I S.X₂ →
       I S.X₃ ∧ (S.map F).ShortExact) :
-    I ≤ F.rightAcyclic := by
+    I ≤ (Functor.rightAcyclic F) := by
   obtain ⟨hΦ, hderive⟩ := isRightDerivabilityStructure_and_derives_of_adapted F I hI₁ hI₂
   exact fun A hA ↦ hderive.isIso_of_isRightDerivedFunctor _
-    ⟨_, termwise_singleFunctor I (zero_mem F I hI₁ hI₂) hA⟩
+    ⟨_, termwise_singleFunctor I (RightAcyclicCriterion.zero_mem F I hI₁ hI₂) hA⟩
 
 end
 
@@ -739,7 +742,7 @@ rather than as an unfolding.
 
 @[expose] public section
 
-open CategoryTheory Limits Opposite
+open CategoryTheory _root_.CategoryTheory Limits Opposite
 
 namespace CategoryTheory
 
@@ -784,6 +787,7 @@ private lemma shortExact_map_op (F : C ⥤ D) [F.Additive] (P : ObjectProperty C
 end
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- **Stacks 05T9.** Let `F : C ⥤ D` be an additive functor between abelian categories and let
 `P` be a class of objects of `C` such that every object of `C` is a quotient of an object
@@ -805,9 +809,9 @@ public theorem hasPointwiseRightDerivedFunctor_op_and_le_rightAcyclic_op {C : Ty
     ∃ h : (F.op.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).HasPointwiseRightDerivedFunctor
         (HomotopyCategory.Plus.quasiIso Cᵒᵖ),
       letI := h
-      P.op ≤ F.op.rightAcyclic :=
-  F.op.hasPointwiseRightDerivedFunctor_and_le_rightAcyclic P.op (exists_mono_op P hP₁)
-    (shortExact_map_op F P hP₂)
+      P.op ≤ (Functor.rightAcyclic F.op) :=
+  (hasPointwiseRightDerivedFunctor_and_le_rightAcyclic F.op P.op (exists_mono_op P hP₁)
+    (shortExact_map_op F P hP₂))
 
 /-- Let `F : C ⥤ D` be an additive functor between abelian categories whose left derived
 functor `LF`, encoded as the right derived functor of `F.op` on `K⁺(Cᵒᵖ)`, is assumed to exist,
@@ -824,8 +828,8 @@ public theorem le_rightAcyclic_op {C : Type u} {D : Type u'} [Category.{v} C] [C
     (hP₁ : ∀ X : C, ∃ (Y : C) (_ : P Y) (p : Y ⟶ X), Epi p)
     (hP₂ : ∀ S : ShortComplex C, S.ShortExact → P S.X₂ → P S.X₃ →
       P S.X₁ ∧ (S.map F).ShortExact) :
-    P.op ≤ F.op.rightAcyclic :=
-  F.op.le_rightAcyclic P.op (exists_mono_op P hP₁) (shortExact_map_op F P hP₂)
+    P.op ≤ (Functor.rightAcyclic F.op) :=
+  (Functor.le_rightAcyclic F.op P.op (exists_mono_op P hP₁) (shortExact_map_op F P hP₂))
 
 end Functor
 
@@ -834,3 +838,4 @@ end CategoryTheory
 end
 
 end
+end Stacks

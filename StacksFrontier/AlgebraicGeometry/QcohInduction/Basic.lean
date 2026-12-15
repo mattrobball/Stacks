@@ -116,7 +116,7 @@ instance in Mathlib.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.RelativeMayerVietoris
 
 universe u
@@ -187,13 +187,13 @@ transports under `simp only` because `Functor.rightDerivedPlus` depends on its f
 through a `Prop`-valued class, and by `Scheme.Modules.pullbackComp`. -/
 theorem isQuasicoherent_nested {Y Z : Scheme.{u}} (f : X ⟶ S) (j : Y ⟶ X) (i : Z ⟶ Y)
     (F : X.Modules) (n : ℤ)
-    (h : (((Scheme.Modules.pushforward ((i ≫ j) ≫ f)).rightDerivedPlus n).obj
+    (h : (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward ((i ≫ j) ≫ f)) n)).obj
       ((Scheme.Modules.pullback (i ≫ j)).obj F)).IsQuasicoherent) :
-    (((Scheme.Modules.pushforward (i ≫ j ≫ f)).rightDerivedPlus n).obj
+    (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (i ≫ j ≫ f)) n)).obj
       ((Scheme.Modules.pullback i).obj ((Scheme.Modules.pullback j).obj F))).IsQuasicoherent := by
   simp only [Category.assoc] at h
   exact (SheafOfModules.isQuasicoherent S.ringCatSheaf).prop_of_iso
-    (((Scheme.Modules.pushforward (i ≫ j ≫ f)).rightDerivedPlus n).mapIso
+    (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (i ≫ j ≫ f)) n)).mapIso
       ((Scheme.Modules.pullbackComp i j).app F).symm) h
 
 section Step
@@ -210,14 +210,14 @@ Because `A` and `B` cover the *whole* of `Y`, the relative Mayer-Vietoris sequen
 is `Set.range iU ∪ Set.range iV = Set.univ`. -/
 theorem isQuasicoherent_succ_of_cover (f : X ⟶ S) (F : X.Modules) {Y : Scheme.{u}} (j : Y ⟶ X)
     (A B : Y.Opens) (hcover : A ⊔ B = ⊤) (m : ℤ)
-    (hA : ∀ k : ℤ, (((Scheme.Modules.pushforward (A.ι ≫ j ≫ f)).rightDerivedPlus k).obj
+    (hA : ∀ k : ℤ, (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (A.ι ≫ j ≫ f)) k)).obj
       ((Scheme.Modules.pullback A.ι).obj ((Scheme.Modules.pullback j).obj F))).IsQuasicoherent)
-    (hB : ∀ k : ℤ, (((Scheme.Modules.pushforward (B.ι ≫ j ≫ f)).rightDerivedPlus k).obj
+    (hB : ∀ k : ℤ, (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (B.ι ≫ j ≫ f)) k)).obj
       ((Scheme.Modules.pullback B.ι).obj ((Scheme.Modules.pullback j).obj F))).IsQuasicoherent)
-    (hI : ∀ k : ℤ, (((Scheme.Modules.pushforward ((A ⊓ B).ι ≫ j ≫ f)).rightDerivedPlus k).obj
+    (hI : ∀ k : ℤ, (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward ((A ⊓ B).ι ≫ j ≫ f)) k)).obj
       ((Scheme.Modules.pullback (A ⊓ B).ι).obj
         ((Scheme.Modules.pullback j).obj F))).IsQuasicoherent) :
-    (((Scheme.Modules.pushforward (j ≫ f)).rightDerivedPlus (m + 1)).obj
+    (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (j ≫ f)) (m + 1))).obj
       ((Scheme.Modules.pullback j).obj F)).IsQuasicoherent := by
   have hcov : Set.range (A.ι.toLRSHom.toShHom).hom.base ∪
       Set.range (B.ι.toLRSHom.toShHom).hom.base = Set.univ := by
@@ -245,7 +245,7 @@ higher direct image along `j ≫ f`, for `j` an open immersion with image `U`, o
 of `F`, is quasi-coherent. -/
 def QcohImage (f : X ⟶ S) (F : X.Modules) (U : X.Opens) : Prop :=
   ∀ ⦃Y : Scheme.{u}⦄ (j : Y ⟶ X), IsOpenImmersion j → Set.range j.base = U → ∀ n : ℤ,
-    (((Scheme.Modules.pushforward (j ≫ f)).rightDerivedPlus n).obj
+    (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (j ≫ f)) n)).obj
       ((Scheme.Modules.pullback j).obj F)).IsQuasicoherent
 
 /-- The image of the inclusion of `j ⁻¹ᵁ U` followed by `j` is `U`, when `U` is contained in the
@@ -313,11 +313,11 @@ theorem qcohImage_top (f : X ⟶ S) [IsAffine S] [QuasiCompact f] [QuasiSeparate
 identity open immersion `𝟙 X`, whose image is all of `X`. -/
 theorem isQuasicoherent_rightDerivedPlus_of_isAffine (f : X ⟶ S) [IsAffine S] [QuasiCompact f]
     [QuasiSeparated f] (F : X.Modules) [F.IsQuasicoherent] (p : ℤ) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F).IsQuasicoherent := by
+    (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F).IsQuasicoherent := by
   have h := qcohImage_top f F (𝟙 X) inferInstance (by simp) p
   simp only [Category.id_comp] at h
   exact (SheafOfModules.isQuasicoherent S.ringCatSheaf).prop_of_iso
-    (((Scheme.Modules.pushforward f).rightDerivedPlus p).mapIso
+    (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).mapIso
       ((Scheme.Modules.pullbackId X).app F)) h
 
 /-- **Stacks Project, Tag 01XJ (quasicoherence).** The higher direct images of a quasi-coherent
@@ -331,7 +331,7 @@ with affine target, so the statement reduces to
 @[stacks 01XJ "quasicoherence", ega "III 6.2.3" "special case"]
 instance higherDirectImage_isQuasicoherent (f : X ⟶ S) [QuasiCompact f] [QuasiSeparated f]
     (F : X.Modules) [F.IsQuasicoherent] (p : ℤ) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F).IsQuasicoherent :=
+    (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F).IsQuasicoherent :=
   HigherDirectImageQcoh.isQuasicoherent_rightDerivedPlus_of_affineOpens f F p fun V => by
     have : IsAffine (V : S.Opens).toScheme := V.property
     exact isQuasicoherent_rightDerivedPlus_of_isAffine (f ∣_ (V : S.Opens)) _ p

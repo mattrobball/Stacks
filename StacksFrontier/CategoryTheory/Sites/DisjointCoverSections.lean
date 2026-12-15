@@ -36,6 +36,7 @@ the definition of `CategoryTheory.Presheaf.IsSheaf`, so no concreteness is neede
 resulting universal property is the one of a product fan.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -83,13 +84,14 @@ noncomputable def Presheaf.IsSheaf.isLimitFanSectionsOfDisjointArrows
       gi ≫ π i = gj ≫ π j → (⊥ : Sieve Z) ∈ J Z) :
     IsLimit (Fan.mk (F.obj (op B)) fun i ↦ F.map (π i).op) := by
   refine Fan.IsLimit.mk _
-    (fun s ↦ ((hF s.pt).existsUnique_section_of_disjoint_arrows π hcov hmono hdisj
-      (fun i ↦ s.proj i)).choose) (fun s i ↦ ?_) (fun s m hm ↦ ?_)
-  · exact ((hF s.pt).existsUnique_section_of_disjoint_arrows π hcov hmono hdisj
-      (fun i ↦ s.proj i)).choose_spec.1 i
-  · exact ((hF s.pt).existsUnique_section_of_disjoint_arrows π hcov hmono hdisj
-      (fun i ↦ s.proj i)).choose_spec.2 m hm
+    (fun s ↦ ((Presieve.IsSheaf.existsUnique_section_of_disjoint_arrows (hF s.pt) π hcov hmono hdisj
+      (fun i ↦ s.proj i))).choose) (fun s i ↦ ?_) (fun s m hm ↦ ?_)
+  · exact ((Presieve.IsSheaf.existsUnique_section_of_disjoint_arrows (hF s.pt) π hcov hmono hdisj
+      (fun i ↦ s.proj i))).choose_spec.1 i
+  · exact ((Presieve.IsSheaf.existsUnique_section_of_disjoint_arrows (hF s.pt) π hcov hmono hdisj
+      (fun i ↦ s.proj i))).choose_spec.2 m hm
 
 end CategoryTheory
 
 end
+end Stacks

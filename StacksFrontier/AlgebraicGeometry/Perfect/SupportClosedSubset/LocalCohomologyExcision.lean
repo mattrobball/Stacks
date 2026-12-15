@@ -111,7 +111,7 @@ Everything below is stated in that one spelling.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.SupportedSections
 open scoped AlgebraicGeometry
 

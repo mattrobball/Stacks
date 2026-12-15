@@ -61,6 +61,7 @@ budget.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CochainComplex.HomComplex
 
 namespace DifferentialGradedModule
@@ -581,3 +582,4 @@ theorem shiftHomModuleIso (k : ℤ) :
   rfl
 
 end DifferentialGradedModule
+end Stacks

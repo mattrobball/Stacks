@@ -30,6 +30,7 @@ difference of their values lies in every power of `J`.
   on the image of `R` and carry `I` into an ideal of Hausdorffness are equal.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-- A ring is adically complete along a nilpotent ideal: the filtration is eventually zero, so
@@ -52,6 +53,7 @@ theorem IsAdicComplete.of_isNilpotent {R : Type*} [CommRing R] (I : Ideal R)
   exact ⟨⟩
 
 namespace AdicCompletion
+open scoped _root_.AdicCompletion
 
 private theorem factorₐ_mk {A R : Type*} [CommRing A] [CommRing R] [Algebra A R]
     {I J : Ideal R} (hIJ : I ≤ J) (x : R) :
@@ -69,10 +71,10 @@ private theorem eq_of_sub_mem_pow {T : Type*} [CommRing T] (J : Ideal T) [IsHaus
 the quotients by the powers of the ideal. -/
 theorem factorₐ_evalₐ {A R : Type*} [CommRing A] [CommRing R] [Algebra A R] (I : Ideal R)
     {m n : ℕ} (hmn : m ≤ n) (x : AdicCompletion I R) :
-    Ideal.Quotient.factorₐ A (Ideal.pow_le_pow_right hmn) (evalₐ I n x) = evalₐ I m x := by
+    Ideal.Quotient.factorₐ A (Ideal.pow_le_pow_right hmn) (_root_.AdicCompletion.evalₐ I n x) = _root_.AdicCompletion.evalₐ I m x := by
   induction x using AdicCompletion.induction_on with
   | h a =>
-    rw [evalₐ_mk, evalₐ_mk, factorₐ_mk, Ideal.Quotient.mk_eq_mk_iff_sub_mem,
+    rw [_root_.AdicCompletion.evalₐ_mk, _root_.AdicCompletion.evalₐ_mk, factorₐ_mk, Ideal.Quotient.mk_eq_mk_iff_sub_mem,
       ← Submodule.neg_mem_iff, neg_sub]
     simpa using SModEq.sub_mem.mp (a.property hmn)
 
@@ -81,7 +83,7 @@ theorem factorₐ_evalₐ {A R : Type*} [CommRing A] [CommRing R] [Algebra A R] 
 theorem exists_algHom_of_isAdicComplete {A R T : Type*} [CommRing A] [CommRing R] [CommRing T]
     [Algebra A R] [Algebra A T] (I : Ideal R) (J : Ideal T) [IsAdicComplete J T]
     (h : R →ₐ[A] T) (hIJ : I.map h ≤ J) :
-    ∃ H : AdicCompletion I R →ₐ[A] T, ∀ x : R, H (of I R x) = h x := by
+    ∃ H : AdicCompletion I R →ₐ[A] T, ∀ x : R, H (_root_.AdicCompletion.of I R x) = h x := by
   have hle : ∀ n : ℕ, I ^ n ≤ Ideal.comap h (J ^ n) := by
     intro n
     rw [← Ideal.map_le_iff_le_comap, Ideal.map_pow]
@@ -89,7 +91,7 @@ theorem exists_algHom_of_isAdicComplete {A R T : Type*} [CommRing A] [CommRing R
   set q : (n : ℕ) → (R ⧸ I ^ n) →ₐ[A] (T ⧸ J ^ n) := fun n =>
     Ideal.quotientMapₐ (J ^ n) h (hle n)
   set fam : (n : ℕ) → AdicCompletion I R →ₐ[A] (T ⧸ J ^ n) := fun n =>
-    (q n).comp ((evalₐ I n).restrictScalars A)
+    (q n).comp ((_root_.AdicCompletion.evalₐ I n).restrictScalars A)
   have hsq : ∀ (m n : ℕ) (hmn : m ≤ n) (w : R ⧸ I ^ n),
       Ideal.Quotient.factorₐ A (Ideal.pow_le_pow_right hmn) (q n w) =
         q m (Ideal.Quotient.factorₐ A (Ideal.pow_le_pow_right hmn) w) := by
@@ -100,18 +102,18 @@ theorem exists_algHom_of_isAdicComplete {A R T : Type*} [CommRing A] [CommRing R
       (Ideal.Quotient.factorₐ A (Ideal.pow_le_pow_right hmn)).comp (fam n) = fam m := by
     intro m n hmn
     refine AlgHom.ext fun z => ?_
-    have h1 : fam n z = q n (evalₐ I n z) := rfl
-    have h2 : fam m z = q m (evalₐ I m z) := rfl
+    have h1 : fam n z = q n (_root_.AdicCompletion.evalₐ I n z) := rfl
+    have h2 : fam m z = q m (_root_.AdicCompletion.evalₐ I m z) := rfl
     rw [AlgHom.comp_apply, h1, h2, hsq m n hmn, factorₐ_evalₐ I hmn]
   refine ⟨IsAdicComplete.liftAlgHom J fam hcompat, fun x => ?_⟩
   have hmk : ∀ n : ℕ, Ideal.Quotient.mk (J ^ n)
-      (IsAdicComplete.liftAlgHom J fam hcompat (of I R x)) =
+      (IsAdicComplete.liftAlgHom J fam hcompat (_root_.AdicCompletion.of I R x)) =
       Ideal.Quotient.mk (J ^ n) (h x) := by
     intro n
-    have hn := AlgHom.congr_fun (IsAdicComplete.mkₐ_comp_liftAlgHom J fam hcompat n) (of I R x)
-    have h2 : fam n (of I R x) = Ideal.Quotient.mk (J ^ n) (h x) := by
-      have h3 : fam n (of I R x) = q n (evalₐ I n (of I R x)) := rfl
-      rw [h3, evalₐ_of]
+    have hn := AlgHom.congr_fun (IsAdicComplete.mkₐ_comp_liftAlgHom J fam hcompat n) (_root_.AdicCompletion.of I R x)
+    have h2 : fam n (_root_.AdicCompletion.of I R x) = Ideal.Quotient.mk (J ^ n) (h x) := by
+      have h3 : fam n (_root_.AdicCompletion.of I R x) = q n (_root_.AdicCompletion.evalₐ I n (_root_.AdicCompletion.of I R x)) := rfl
+      rw [h3, _root_.AdicCompletion.evalₐ_of]
       rfl
     exact hn.trans h2
   have hhaus : IsHausdorff J T := IsAdicComplete.toIsHausdorff
@@ -123,12 +125,12 @@ equal as soon as they agree on the image of `R` and carry `I` into an ideal `J` 
 target is Hausdorff. -/
 theorem algHom_ext_of_isHausdorff {A R T : Type*} [CommRing A] [CommRing R] [CommRing T]
     [Algebra A R] [Algebra A T] (I : Ideal R) (hI : I.FG) (J : Ideal T) [IsHausdorff J T]
-    (f g : AdicCompletion I R →ₐ[A] T) (hfg : ∀ x : R, f (of I R x) = g (of I R x))
-    (hfJ : ∀ x ∈ I, f (of I R x) ∈ J) :
+    (f g : AdicCompletion I R →ₐ[A] T) (hfg : ∀ x : R, f (_root_.AdicCompletion.of I R x) = g (_root_.AdicCompletion.of I R x))
+    (hfJ : ∀ x ∈ I, f (_root_.AdicCompletion.of I R x) ∈ J) :
     f = g := by
-  have hof : ∀ x : R, algebraMap R (AdicCompletion I R) x = of I R x := fun x => by
-    rw [algebraMap_apply, Algebra.algebraMap_self_apply]
-  have key : ∀ φ : AdicCompletion I R →ₐ[A] T, (∀ x ∈ I, φ (of I R x) ∈ J) →
+  have hof : ∀ x : R, algebraMap R (AdicCompletion I R) x = _root_.AdicCompletion.of I R x := fun x => by
+    rw [_root_.AdicCompletion.algebraMap_apply, Algebra.algebraMap_self_apply]
+  have key : ∀ φ : AdicCompletion I R →ₐ[A] T, (∀ x ∈ I, φ (_root_.AdicCompletion.of I R x) ∈ J) →
       ∀ (n : ℕ) (z : AdicCompletion I R),
         z ∈ (I ^ n).map (algebraMap R (AdicCompletion I R)) → φ z ∈ J ^ n := by
     intro φ hφ n z hz
@@ -153,3 +155,4 @@ theorem algHom_ext_of_isHausdorff {A R T : Type*} [CommRing A] [CommRing R] [Com
 end AdicCompletion
 
 end
+end Stacks

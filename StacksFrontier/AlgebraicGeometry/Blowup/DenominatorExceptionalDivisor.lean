@@ -108,7 +108,7 @@ namespace Stacks.DenominatorBlowup
 section Blowup
 
 variable {X : Scheme.{u}} (L : SheafOfModules.{u} (Stacks.DenominatorIdeal.O X))
-  (s : MeromorphicSection.{u, u} X.sheaf L)
+  (s : AlgebraicGeometry.MeromorphicSection.{u, u} X.sheaf L)
   (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf
     (Stacks.DenominatorIdeal.O X).property L)
 
@@ -143,7 +143,7 @@ theorem exceptionalTensorSections_eval_top :
 include hL in
 /-- **The section `t` is a regular section of `b^* L ⊗ 𝒪_{X'}(E)`.** -/
 theorem isRegularSection_exceptionalTensorSections
-    (hs : IsRegularMeromorphicSection X.sheaf L s) :
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) :
     AlgebraicGeometry.IsRegularSection (blow L s).presheaf
       (structureSheafRing (blow L s).toRingedSpace).property
       (exceptionalTensorSections L s hL) := by
@@ -200,7 +200,7 @@ include hL in
 /-- **`D` is an effective Cartier divisor**, by [Stacks, Tag 02OR] (4): `t` is a regular
 section. -/
 theorem isEffectiveCartierDivisor_denominatorDivisor
-    (hs : IsRegularMeromorphicSection X.sheaf L s) :
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) :
     Stacks.Divisors.IsEffectiveCartierDivisor (denominatorDivisor L s hL) :=
   (@AlgebraicGeometry.isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection (blow L s)
       (pullLTensorExceptionalTwist L s) (isInvertible_pullLTensorExceptionalTwist L s hL)
@@ -249,7 +249,7 @@ meromorphic sections, is the ideal inclusion `ℐ_E ⟶ 𝒪_{X'}` followed by m
 `1_E` cleared, which is the identity the source's own proof establishes — namely that `b^* s` is
 a global regular section of `b^* L(E)` whose zero scheme is `D`. -/
 theorem exists_isEffectiveCartierDivisor_pullL_iso_differenceTwist
-    (hs : IsRegularMeromorphicSection X.sheaf L s) :
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) :
     ∃ D : (blow L s).IdealSheafData, Stacks.Divisors.IsEffectiveCartierDivisor D ∧
       ∃ (i : pullL L s ≅ Stacks.Divisors.differenceTwist D (exceptional L s))
         (e : Stacks.Divisors.invertibleSheaf' D ≅ pullLTensorExceptionalTwist L s),
@@ -301,7 +301,7 @@ U-admissible, and there is an effective Cartier divisor D with b^* L = O(D - E) 
 last clause in the form the source's own proof gives it, that b^* s is the regular global \
 section of b^* L(E) whose zero scheme is D"]
 theorem isSectionOver_and_isAdmissibleBlowup_and_exists_differenceTwist
-    [IsLocallyNoetherian X] (hs : IsRegularMeromorphicSection X.sheaf L s) :
+    [IsLocallyNoetherian X] (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) :
     (IsSectionOver L s (sectionOpens L s) ∧
         ∀ V : Opens X, IsSectionOver L s V → V ≤ sectionOpens L s) ∧
       Stacks.Blowup.IsAdmissibleBlowup (sectionOpens L s) (blowHom L s) ∧

@@ -82,11 +82,11 @@ variable {A : Type u} [Category.{v} A] [Abelian A]
 /-- A homotopy equivalence of simplicial objects is inverted by the homology of the Moore
 complex in every degree. -/
 lemma isIso_mooreHomologyFunctor_map_of_homotopyEquivalences {P P' : SimplicialObject A}
-    {a : P ⟶ P'} (ha : SimplicialObject.homotopyEquivalences A a) (n : ℕ) :
+    {a : P ⟶ P'} (ha : CategoryTheory.SimplicialObject.homotopyEquivalences A a) (n : ℕ) :
     IsIso ((mooreHomologyFunctor A n).map a) := by
   have hq : QuasiIso ((alternatingFaceMapComplex A).map a) :=
     homotopyEquivalences_le_quasiIso A (ComplexShape.down ℕ) _
-      (homotopyEquivalences_alternatingFaceMapComplex_map ha)
+      (AlgebraicTopology.homotopyEquivalences_alternatingFaceMapComplex_map ha)
   exact (quasiIsoAt_iff_isIso_homologyMap _ n).mp (hq.quasiIsoAt n)
 
 omit [Abelian A] in
@@ -116,9 +116,9 @@ inverted after multiplication by the constant simplicial set on a singleton. -/
 private lemma isIso_mooreHomologyFunctor_map_copowerMap_const (n : ℕ)
     (hψ : IsIso ((mooreHomologyFunctor A n).map ψ)) :
     IsIso ((mooreHomologyFunctor A n).map
-      (Functor.copowerMap ψ (𝟙 ((Functor.const SimplexCategoryᵒᵖ).obj PUnit.{w + 1})))) := by
+      (CategoryTheory.Functor.copowerMap ψ (𝟙 ((Functor.const SimplexCategoryᵒᵖ).obj PUnit.{w + 1})))) := by
   exact isIso_map_of_sq (mooreHomologyFunctor A n) _ _ _ _
-    (Functor.copowerMap_comp_copowerProj ψ
+    (CategoryTheory.Functor.copowerMap_comp_copowerProj ψ
       (𝟙 ((Functor.const SimplexCategoryᵒᵖ).obj PUnit.{w + 1})))
 
 /-- **A map of simplicial objects inverted in degree `n` by the homology of the Moore complex
@@ -126,22 +126,22 @@ stays inverted after multiplication by a contractible simplicial set.** Here `S`
 together with a homotopy equivalence `S ⟶ ∗` onto the constant simplicial set on a
 singleton. -/
 theorem isIso_mooreHomologyFunctor_map_copowerMap
-    (ha : SimplicialObject.homotopyEquivalences (Type w) a) (n : ℕ)
+    (ha : CategoryTheory.SimplicialObject.homotopyEquivalences (Type w) a) (n : ℕ)
     (hψ : IsIso ((mooreHomologyFunctor A n).map ψ)) :
-    IsIso ((mooreHomologyFunctor A n).map (Functor.copowerMap ψ (𝟙 S))) := by
-  have hsq : Functor.copowerMap ψ (𝟙 S) ≫ Functor.copowerMap (𝟙 P') a =
-      Functor.copowerMap (𝟙 P) a ≫
-        Functor.copowerMap ψ (𝟙 ((Functor.const SimplexCategoryᵒᵖ).obj PUnit.{w + 1})) := by
-    rw [Functor.copowerMap_comp, Functor.copowerMap_comp, Category.comp_id, Category.id_comp,
+    IsIso ((mooreHomologyFunctor A n).map (CategoryTheory.Functor.copowerMap ψ (𝟙 S))) := by
+  have hsq : CategoryTheory.Functor.copowerMap ψ (𝟙 S) ≫ CategoryTheory.Functor.copowerMap (𝟙 P') a =
+      CategoryTheory.Functor.copowerMap (𝟙 P) a ≫
+        CategoryTheory.Functor.copowerMap ψ (𝟙 ((Functor.const SimplexCategoryᵒᵖ).obj PUnit.{w + 1})) := by
+    rw [CategoryTheory.Functor.copowerMap_comp, CategoryTheory.Functor.copowerMap_comp, Category.comp_id, Category.id_comp,
       Category.comp_id, Category.id_comp]
-  have : IsIso ((mooreHomologyFunctor A n).map (Functor.copowerMap (𝟙 P) a)) :=
+  have : IsIso ((mooreHomologyFunctor A n).map (CategoryTheory.Functor.copowerMap (𝟙 P) a)) :=
     isIso_mooreHomologyFunctor_map_of_homotopyEquivalences
-      (SimplicialObject.homotopyEquivalences_copowerMap_id P ha) n
-  have : IsIso ((mooreHomologyFunctor A n).map (Functor.copowerMap (𝟙 P') a)) :=
+      (CategoryTheory.SimplicialObject.homotopyEquivalences_copowerMap_id P ha) n
+  have : IsIso ((mooreHomologyFunctor A n).map (CategoryTheory.Functor.copowerMap (𝟙 P') a)) :=
     isIso_mooreHomologyFunctor_map_of_homotopyEquivalences
-      (SimplicialObject.homotopyEquivalences_copowerMap_id P' ha) n
+      (CategoryTheory.SimplicialObject.homotopyEquivalences_copowerMap_id P' ha) n
   have : IsIso ((mooreHomologyFunctor A n).map
-      (Functor.copowerMap ψ (𝟙 ((Functor.const SimplexCategoryᵒᵖ).obj PUnit.{w + 1})))) :=
+      (CategoryTheory.Functor.copowerMap ψ (𝟙 ((Functor.const SimplexCategoryᵒᵖ).obj PUnit.{w + 1})))) :=
     isIso_mooreHomologyFunctor_map_copowerMap_const ψ n hψ
   exact isIso_map_of_sq (mooreHomologyFunctor A n) _ _ _ _ hsq
 
@@ -174,11 +174,11 @@ theorem isIso_leftDerivedColimit_map_copowerMap (hU : IsPointResolution U) (W : 
       (((colim : (Cᵒᵖ ⥤ AddCommGrpCat.{u}) ⥤ AddCommGrpCat.{u}).leftDerived n).map φ))
     (n : ℕ) :
     IsIso (((colim : (Cᵒᵖ ⥤ AddCommGrpCat.{u}) ⥤ AddCommGrpCat.{u}).leftDerived n).map
-      (Functor.copowerMap φ (𝟙 (yoneda.obj W)))) := by
+      (CategoryTheory.Functor.copowerMap φ (𝟙 (yoneda.obj W)))) := by
   obtain ⟨a, ha⟩ := hU W
   rw [isIso_leftDerivedColimit_map_iff U hU]
-  have hwl : Functor.whiskerLeft U.op (Functor.copowerMap φ (𝟙 (yoneda.obj W))) =
-      Functor.copowerMap (Functor.whiskerLeft U.op φ) (𝟙 (U.op ⋙ yoneda.obj W)) := rfl
+  have hwl : Functor.whiskerLeft U.op (CategoryTheory.Functor.copowerMap φ (𝟙 (yoneda.obj W))) =
+      CategoryTheory.Functor.copowerMap (Functor.whiskerLeft U.op φ) (𝟙 (U.op ⋙ yoneda.obj W)) := rfl
   rw [hwl]
   exact isIso_mooreHomologyFunctor_map_copowerMap _ ha n
     ((isIso_leftDerivedColimit_map_iff U hU φ n).mp (hφ n))
@@ -197,7 +197,7 @@ theorem isIso_leftDerivedColimit_map_freeModule (hU : IsPointResolution U) (W : 
         (Functor.whiskerRight f (forget₂ RingCat.{u} AddCommGrpCat.{u}))))
     (n : ℕ) :
     IsIso (((colim : (Cᵒᵖ ⥤ AddCommGrpCat.{u}) ⥤ AddCommGrpCat.{u}).leftDerived n).map
-      (Functor.copowerMap (Functor.whiskerRight f (forget₂ RingCat.{u} AddCommGrpCat.{u}))
+      (CategoryTheory.Functor.copowerMap (Functor.whiskerRight f (forget₂ RingCat.{u} AddCommGrpCat.{u}))
         (𝟙 (yoneda.obj W)))) :=
   isIso_leftDerivedColimit_map_copowerMap U hU W _ hf n
 
@@ -222,7 +222,7 @@ private def yonedaZeroIsoConst :
 /-- **`Δ` with `U_• = 𝟭` is a cosimplicial point resolution.** -/
 theorem isPointResolution_id_simplexCategory :
     IsPointResolution (𝟭 SimplexCategory) := fun W =>
-  ⟨_, SimplicialObject.homotopyEquivalences_iso_comp_iso (yonedaIsoStdSimplex W)
+  ⟨_, CategoryTheory.SimplicialObject.homotopyEquivalences_iso_comp_iso (yonedaIsoStdSimplex W)
     ((SSet.stdSimplex.{0}).map (default : W ⟶ ⦋0⦌))
     ((yonedaIsoStdSimplex ⦋0⦌).symm ≪≫ yonedaZeroIsoConst)
     ((SSet.stdSimplex.homotopyEquivalences_hom_obj₀ W.len).1 _)⟩
@@ -239,7 +239,7 @@ theorem isIso_leftDerivedColimit_map_simplicialFreeModule (m : ℕ)
         n).map (Functor.whiskerRight f (forget₂ RingCat.{0} AddCommGrpCat.{0}))))
     (n : ℕ) :
     IsIso (((colim : (SimplexCategoryᵒᵖ ⥤ AddCommGrpCat.{0}) ⥤ AddCommGrpCat.{0}).leftDerived
-      n).map (Functor.copowerMap
+      n).map (CategoryTheory.Functor.copowerMap
         (Functor.whiskerRight f (forget₂ RingCat.{0} AddCommGrpCat.{0}))
         (𝟙 (yoneda.obj ⦋m⦌)))) :=
   isIso_leftDerivedColimit_map_freeModule (𝟭 SimplexCategory)

@@ -77,7 +77,7 @@ stated at the locally small model `AlgebraicGeometry.Scheme.Modules.hasDerivedCa
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.RelativeMayerVietoris
 

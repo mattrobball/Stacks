@@ -118,8 +118,8 @@ This generalises `Stacks.LocalCohomology.module_finite_sections_of_isCoherent` a
 are the two directions for `F = 𝒪_V`, from the structure sheaf to an arbitrary coherent module. -/
 @[ega "IV 7.2.4" "(e)"]
 theorem isCoherent_pushforward_iff_module_finite_sections (R : CommRingCat.{u})
-    [IsNoetherianRing R] (V : (Spec R).Opens) (F : (V : Scheme).Modules) [F.IsCoherent] :
-    ((Scheme.Modules.pushforward V.ι).obj F).IsCoherent ↔
+    [IsNoetherianRing R] (V : (Spec R).Opens) (F : (V : Scheme).Modules) [(Root.SheafOfModules.IsCoherent F)] :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward V.ι).obj F)) ↔
       Module.Finite (ToType R)
         Γ((Scheme.Modules.pushforward V.ι).obj F, (⊤ : (Spec R).Opens)) := by
   have : F.IsQuasicoherent :=
@@ -141,8 +141,8 @@ left exact (`AlgebraicGeometry.CoherentAbelian.isCoherent_higherDirectImage_zero
 `isCoherent_pushforward_iff_module_finite_sections` read in the tag's indexing. The clauses in
 degrees `p ≥ 1` are not proved; see the module docstring. -/
 theorem isCoherent_higherDirectImage_zero_iff_module_finite_sections (R : CommRingCat.{u})
-    [IsNoetherianRing R] (V : (Spec R).Opens) (F : (V : Scheme).Modules) [F.IsCoherent] :
-    (((Scheme.Modules.pushforward V.ι).rightDerivedPlus 0).obj F).IsCoherent ↔
+    [IsNoetherianRing R] (V : (Spec R).Opens) (F : (V : Scheme).Modules) [(Root.SheafOfModules.IsCoherent F)] :
+    (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward V.ι) 0)).obj F)) ↔
       Module.Finite (ToType R)
         Γ((Scheme.Modules.pushforward V.ι).obj F, (⊤ : (Spec R).Opens)) :=
   (AlgebraicGeometry.CoherentAbelian.isCoherent_higherDirectImage_zero_iff V.ι F).trans

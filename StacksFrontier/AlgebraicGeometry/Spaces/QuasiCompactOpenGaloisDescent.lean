@@ -44,9 +44,10 @@ under an open subgroup of `Gal(K/k)`, namely the subgroup fixing `E` pointwise.
 * [Stacks Project, Tag 04KU](https://stacks.math.columbia.edu/tag/04KU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
@@ -179,17 +180,18 @@ private theorem mem_range_relocalize_congr {S T U : C} (g : U ⟶ S) (p : U ⟶ 
 end CategoryTheory.OverShriek
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Intermediate fields inside the chosen big fppf site -/
 
 /-- The spectrum of an intermediate field of a field extension whose spectrum lies in the chosen
 big fppf site again lies in that site. -/
 theorem contains_specIntermediateField (B : BigFppfSite.{u}) {k K : Type u} [Field k] [Field K]
-    [Algebra k K] (hK : B.Contains (Spec (.of K))) (E : IntermediateField k K) :
-    B.Contains (Spec (.of E)) := by
+    [Algebra k K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (E : IntermediateField k K) :
+    B.Contains (AlgebraicGeometry.Spec (.of E)) := by
   have hmk : Cardinal.mk E ≤ Cardinal.mk K :=
     Cardinal.mk_le_of_injective (f := (Subtype.val : E → K)) Subtype.val_injective
-  have hsize : (Spec (CommRingCat.of E)).size ≤ (Spec (CommRingCat.of K)).size := by
+  have hsize : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of E))) ≤ (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of K))) := by
     rw [Scheme.size_Spec, Scheme.size_Spec]
     exact max_le_max le_rfl hmk
   exact lt_of_le_of_lt hsize hK
@@ -198,25 +200,25 @@ theorem contains_specIntermediateField (B : BigFppfSite.{u}) {k K : Type u} [Fie
 an intermediate field `E`. -/
 theorem relocalizeRestrict_fieldExtensionMap_comp (B : BigFppfSite.{u}) (k E K : Type u)
     [Field k] [Field E] [Field K] [Algebra k E] [Algebra E K] [Algebra k K]
-    [IsScalarTower k E K] (hk : B.Contains (Spec (.of k))) (hE : B.Contains (Spec (.of E)))
-    (hK : B.Contains (Spec (.of K)))
-    (X : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u) :
-    (OverShriek.relocalizeRestrict (fieldExtensionMap B E K hE hK)).obj
-        ((OverShriek.relocalizeRestrict (fieldExtensionMap B k E hk hE)).obj X) =
-      (OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).obj X :=
-  OverShriek.relocalizeRestrict_obj_comp _ _ _ (fieldExtensionMap_comp B k E K hk hE hK) X
+    [IsScalarTower k E K] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (hE : B.Contains (AlgebraicGeometry.Spec (.of E)))
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u) :
+    (CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B E K hE hK)).obj
+        ((CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k E hk hE)).obj X) =
+      (CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).obj X :=
+  CategoryTheory.OverShriek.relocalizeRestrict_obj_comp _ _ _ (fieldExtensionMap_comp B k E K hk hE hK) X
 
 /-- The automorphism of `Spec K` attached to an automorphism fixing an intermediate field `E` lies
 over `Spec E`. -/
 theorem siteMapAlgAut_comp_fieldExtensionMap_of_mem_fixingSubgroup (B : BigFppfSite.{u})
-    {k K : Type u} [Field k] [Field K] [Algebra k K] (hK : B.Contains (Spec (.of K)))
-    (E : IntermediateField k K) (hE : B.Contains (Spec (.of E))) (σ : K ≃ₐ[k] K)
+    {k K : Type u} [Field k] [Field K] [Algebra k K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
+    (E : IntermediateField k K) (hE : B.Contains (AlgebraicGeometry.Spec (.of E))) (σ : K ≃ₐ[k] K)
     (hσ : σ ∈ E.fixingSubgroup) :
     siteMapAlgAut B k K hK σ ≫ fieldExtensionMap B E K hE hK =
       fieldExtensionMap B E K hE hK := by
   apply B.inclusion.map_injective
   rw [B.inclusion.map_comp, map_siteMapAlgAut, map_fieldExtensionMap, specMapAlgAut,
-    ← Spec.map_comp, Spec.map_inj]
+    ← AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_inj]
   rw [IntermediateField.mem_fixingSubgroup_iff] at hσ
   refine CommRingCat.hom_ext ?_
   ext x
@@ -224,7 +226,7 @@ theorem siteMapAlgAut_comp_fieldExtensionMap_of_mem_fixingSubgroup (B : BigFppfS
 
 /-- A morphism of the big fppf category over `S` commutes with the structure morphisms to the base,
 read on underlying schemes. -/
-private theorem toScheme_map_comp_hom (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+private theorem toScheme_map_comp_hom (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {W W' : BigFppfOver B S hS} (m : W ⟶ W') :
     (BigFppfOver.toScheme B S hS).map m ≫ B.inclusion.map W'.hom = B.inclusion.map W.hom := by
   change B.inclusion.map m.left ≫ _ = _
@@ -238,14 +240,14 @@ attribute [local instance] pointTopology
 /-! ### Open subspaces with equal point sets -/
 
 /-- The image on points of a composite. -/
-private theorem range_pointsMap_comp (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+private theorem range_pointsMap_comp (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G) (g : G ⟶ H) :
     Set.range (pointsMap B S hS F (f ≫ g)) =
       pointsMap B S hS G g '' Set.range (pointsMap B S hS F f) := by
   rw [pointsMap_comp, Set.range_comp]
 
 /-- Two open subspaces of an algebraic space over `S` with the same set of points are equal. -/
-private theorem subfunctor_eq_of_range_pointsMap_eq (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem subfunctor_eq_of_range_pointsMap_eq (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {A A' : Subfunctor F}
     (hA : IsOpenSubspace B S hS A) (hA' : IsOpenSubspace B S hS A')
     (h : Set.range (pointsMap B S hS A.toFunctor A.ι) =
@@ -254,14 +256,14 @@ private theorem subfunctor_eq_of_range_pointsMap_eq (B : BigFppfSite.{u}) (S : S
     (le_of_range_pointsMap_ι_subset B S hS hA h.ge)
 
 /-- Transporting an open subspace along an equality of presheaves gives an open subspace. -/
-private theorem isOpenSubspace_transport (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem isOpenSubspace_transport (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : F = G) (A : Subfunctor F)
     (hA : IsOpenSubspace B S hS A) : IsOpenSubspace B S hS (e ▸ A) := by
   cases e
   exact hA
 
 /-- The point set of a transported open subspace, read through the transport. -/
-private theorem range_pointsMap_transport (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem range_pointsMap_transport (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : F = G) (A : Subfunctor F) :
     Set.range (pointsMap B S hS A.toFunctor (A.ι ≫ eqToHom e)) =
       Set.range (pointsMap B S hS (e ▸ A).toFunctor (e ▸ A).ι) := by
@@ -269,7 +271,7 @@ private theorem range_pointsMap_transport (B : BigFppfSite.{u}) (S : Scheme.{u})
   simp
 
 /-- The comparison homeomorphism of Stacks 03BX is the comparison bijection. -/
-private theorem coe_schemePointsHomeomorph (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem coe_schemePointsHomeomorph (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (U : BigFppfOver B S hS) :
     (schemePointsHomeomorph B S hS U :
         points B S hS (yoneda.obj U) → (BigFppfOver.toScheme B S hS).obj U) =
@@ -307,7 +309,7 @@ private theorem exists_isCompact_isOpen_image_eq {A P F : Type*} [TopologicalSpa
     exact ⟨q, Set.mem_iUnion.mpr ⟨i, Set.mem_iUnion.mpr ⟨hit, hq⟩⟩, hqy⟩
 
 /-- The affine opens of a scheme form a basis of compact open sets. -/
-private theorem exists_isOpen_isCompact_mem_subset {Y : Scheme.{u}} {O : Set Y} (hO : IsOpen O)
+private theorem exists_isOpen_isCompact_mem_subset {Y : AlgebraicGeometry.Scheme.{u}} {O : Set Y} (hO : IsOpen O)
     {a : Y} (ha : a ∈ O) :
     ∃ W : Set Y, IsOpen W ∧ IsCompact W ∧ a ∈ W ∧ W ⊆ O := by
   obtain ⟨W, hWaff, haW, hWO⟩ :=
@@ -315,17 +317,17 @@ private theorem exists_isOpen_isCompact_mem_subset {Y : Scheme.{u}} {O : Set Y} 
   exact ⟨(W : Set Y), W.is_open', hWaff.isCompact, haW, hWO⟩
 
 /-- The underlying set of the preimage of an open set along a morphism of schemes. -/
-private theorem coe_preimage_opens {Y Z : Scheme.{u}} (f : Y ⟶ Z) (W : Z.Opens) :
+private theorem coe_preimage_opens {Y Z : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ Z) (W : Z.Opens) :
     (f ⁻¹ᵁ W).carrier = f ⁻¹' W.carrier := rfl
 
 /-- The point set of a quasi-compact open subspace of an algebraic space over `S` is the image of
 the points of a compact open subset of a surjective étale atlas. -/
-private theorem exists_isCompact_isOpen_atlas_image (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem exists_isCompact_isOpen_atlas_image (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     (U : BigFppfOver B S hS) (q : yoneda.obj U ⟶ F)
-    (hqS : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hqS : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
-    (hqE : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hqE : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
     (V : Subfunctor F) (hV : IsOpenSubspace B S hS V)
     (hVqc : IsQuasiCompactSpace B S hS V.toFunctor) :
@@ -362,9 +364,9 @@ private theorem exists_isCompact_isOpen_atlas_image (B : BigFppfSite.{u}) (S : S
 /-- A compact open of an étale atlas sweeps out a quasi-compact open subspace, which comes with a
 surjective chart from the open subobject of the atlas cutting out that compact open. -/
 private theorem exists_isOpenSubspace_isQuasiCompact_image (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F) (U : BigFppfOver B S hS) (q : yoneda.obj U ⟶ F)
-    (hqE : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hqE : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
     {W : Set ((BigFppfOver.toScheme B S hS).obj U)} (hWopen : IsOpen W)
     (hWcompact : IsCompact W) (UW : BigFppfOver B S hS) (iW : UW ⟶ U)
@@ -372,7 +374,7 @@ private theorem exists_isOpenSubspace_isQuasiCompact_image (B : BigFppfSite.{u})
     ∃ VE : Subfunctor F, IsOpenSubspace B S hS VE ∧
       IsQuasiCompactSpace B S hS VE.toFunctor ∧
       ∃ factorVE : yoneda.obj UW ⟶ VE.toFunctor, factorVE ≫ VE.ι = yoneda.map iW ≫ q ∧
-        (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf factorVE := by
   classical
   have hWptsOpen : IsOpen (pointsToScheme B S hS U ⁻¹' W) :=
@@ -418,56 +420,56 @@ private theorem exists_isOpenSubspace_isQuasiCompact_image (B : BigFppfSite.{u})
 
 /-- Étaleness of morphisms of schemes is invariant under isomorphisms. -/
 private theorem respectsIso_etale :
-    MorphismProperty.RespectsIso (@Etale.{u} : MorphismProperty Scheme.{u}) :=
+    MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   MorphismProperty.IsStableUnderBaseChange.respectsIso
 
 /-- The base change of a morphism of presheaves along a morphism of the base inherits any property
 of morphisms of schemes invariant under isomorphisms. -/
-private theorem presheaf_relocalizeRestrict_atlas (B : BigFppfSite.{u}) (S S' : Scheme.{u})
+private theorem presheaf_relocalizeRestrict_atlas (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (hS' : B.Contains S') (g : B.obj hS ⟶ B.obj hS')
-    (Q : MorphismProperty Scheme.{u}) (hQ : Q.RespectsIso)
+    (Q : MorphismProperty AlgebraicGeometry.Scheme.{u}) (hQ : Q.RespectsIso)
     {F : (BigFppfOver B S' hS')ᵒᵖ ⥤ Type u} (U : BigFppfOver B S' hS')
     (q : yoneda.obj U ⟶ F)
     (hq : (MorphismProperty.inverseImage Q (BigFppfOver.toScheme B S' hS')).presheaf q)
     (UB : BigFppfOver B S hS)
-    (iso : yoneda.obj UB ≅ (OverShriek.relocalizeRestrict g).obj (yoneda.obj U)) :
+    (iso : yoneda.obj UB ≅ (CategoryTheory.OverShriek.relocalizeRestrict g).obj (yoneda.obj U)) :
     (MorphismProperty.inverseImage Q (BigFppfOver.toScheme B S hS)).presheaf
-      (iso.hom ≫ (OverShriek.relocalizeRestrict g).map q) := by
+      (iso.hom ≫ (CategoryTheory.OverShriek.relocalizeRestrict g).map q) := by
   have _ : Q.RespectsIso := hQ
   have _ : (MorphismProperty.inverseImage Q (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   exact MorphismProperty.RespectsIso.precomp _ _ _
-    (OverShriek.relative_relocalizeRestrict_map g
+    (CategoryTheory.OverShriek.relative_relocalizeRestrict_map g
       (inverseImage_restrictReindexSnd B S S' hS hS' g Q) hq)
 
 /-- An étale atlas of a presheaf over `S'` base changes to an étale atlas of its restriction to a
 smaller base `S`, represented by an object of the site over `S` sitting in a Cartesian square over
 the original atlas. The comparison isomorphism acts on a section by composing with the horizontal
 edge of that square. -/
-private theorem exists_relocalizeRestrict_atlas (B : BigFppfSite.{u}) (S S' : Scheme.{u})
+private theorem exists_relocalizeRestrict_atlas (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (hS' : B.Contains S') (g : B.obj hS ⟶ B.obj hS')
     {F : (BigFppfOver B S' hS')ᵒᵖ ⥤ Type u} (U : BigFppfOver B S' hS')
     (q : yoneda.obj U ⟶ F)
-    (hqS : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hqS : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S' hS')).presheaf q)
-    (hqE : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hqE : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S' hS')).presheaf q) :
     ∃ (UB : BigFppfOver B S hS) (p : UB.left ⟶ U.left)
-      (iso : yoneda.obj UB ≅ (OverShriek.relocalizeRestrict g).obj (yoneda.obj U)),
+      (iso : yoneda.obj UB ≅ (CategoryTheory.OverShriek.relocalizeRestrict g).obj (yoneda.obj U)),
       IsPullback (B.inclusion.map p) (B.inclusion.map UB.hom) (B.inclusion.map U.hom)
           (B.inclusion.map g) ∧
         (∀ (T : BigFppfOver B S hS) (t : T ⟶ UB),
           (iso.hom.app (op T) t).left = t.left ≫ p) ∧
-        (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf
-          (iso.hom ≫ (OverShriek.relocalizeRestrict g).map q) ∧
-        (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+          (iso.hom ≫ (CategoryTheory.OverShriek.relocalizeRestrict g).map q) ∧
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf
-          (iso.hom ≫ (OverShriek.relocalizeRestrict g).map q) := by
+          (iso.hom ≫ (CategoryTheory.OverShriek.relocalizeRestrict g).map q) := by
   have _ : HasPullbacks B.Schemes := inferInstance
-  exact ⟨(Over.pullback g).obj U, pullback.fst U.hom g, OverShriek.restrictYonedaIso g U,
+  exact ⟨(Over.pullback g).obj U, pullback.fst U.hom g, CategoryTheory.OverShriek.restrictYonedaIso g U,
     IsPullback.map B.inclusion (IsPullback.of_hasPullback U.hom g),
-    fun T t ↦ OverShriek.restrictYonedaIso_hom_app_left g U T t,
+    fun T t ↦ CategoryTheory.OverShriek.restrictYonedaIso_hom_app_left g U T t,
     presheaf_relocalizeRestrict_atlas B S S' hS hS' g _
         MorphismProperty.IsStableUnderBaseChange.respectsIso U q hqS _ _,
     presheaf_relocalizeRestrict_atlas B S S' hS hS' g _ respectsIso_etale U q hqE _ _⟩
@@ -475,13 +477,13 @@ private theorem exists_relocalizeRestrict_atlas (B : BigFppfSite.{u}) (S S' : Sc
 /-- If an object of the site over `S` sits in a Cartesian square over an object of the site over
 `S'`, then the presheaf it represents is the restriction of the presheaf represented by the latter,
 and the comparison isomorphism acts by composing with the horizontal edge. -/
-private theorem exists_isIso_relocalizeRestrictYoneda (B : BigFppfSite.{u}) (S S' : Scheme.{u})
+private theorem exists_isIso_relocalizeRestrictYoneda (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (hS' : B.Contains S') (g : B.obj hS ⟶ B.obj hS')
     (U : BigFppfOver B S' hS') (UB : BigFppfOver B S hS) (ρ : UB.left ⟶ U.left)
     (hρ : ρ ≫ U.hom = UB.hom ≫ g)
     (hpb : IsPullback (B.inclusion.map ρ) (B.inclusion.map UB.hom) (B.inclusion.map U.hom)
       (B.inclusion.map g)) :
-    ∃ iso : yoneda.obj UB ≅ (OverShriek.relocalizeRestrict g).obj (yoneda.obj U),
+    ∃ iso : yoneda.obj UB ≅ (CategoryTheory.OverShriek.relocalizeRestrict g).obj (yoneda.obj U),
       ∀ (T : BigFppfOver B S hS) (t : T ⟶ UB),
         (iso.hom.app (op T) t).left = t.left ≫ ρ := by
   have _ : HasPullbacks B.Schemes := inferInstance
@@ -500,9 +502,9 @@ private theorem exists_isIso_relocalizeRestrictYoneda (B : BigFppfSite.{u}) (S S
   have hleft : IsIso n.left := isIso_of_reflects_iso n.left B.inclusion
   have _ : IsIso ((Over.forget (B.obj hS)).map n) := hleft
   have _ : IsIso n := isIso_of_reflects_iso n (Over.forget (B.obj hS))
-  refine ⟨yoneda.mapIso (asIso n) ≪≫ OverShriek.restrictYonedaIso g U, fun T t ↦ ?_⟩
-  change ((OverShriek.restrictYonedaIso g U).hom.app (op T) (t ≫ n)).left = _
-  rw [OverShriek.restrictYonedaIso_hom_app_left, Over.comp_left, Category.assoc, hfst]
+  refine ⟨yoneda.mapIso (asIso n) ≪≫ CategoryTheory.OverShriek.restrictYonedaIso g U, fun T t ↦ ?_⟩
+  change ((CategoryTheory.OverShriek.restrictYonedaIso g U).hom.app (op T) (t ≫ n)).left = _
+  rw [CategoryTheory.OverShriek.restrictYonedaIso_hom_app_left, Over.comp_left, Category.assoc, hfst]
 
 /-! ### The descent criterion -/
 
@@ -511,97 +513,97 @@ subspace `V` of the restriction of `X` to `SK` is the base change of an open sub
 restriction of `X` to `SE` as soon as a surjective chart of `VE` coming from an open subobject of
 the base-changed atlas base changes to a chart of `V` with the same point set. -/
 private theorem subfunctor_eq_relocalizeRestrictSubfunctor (B : BigFppfSite.{u})
-    (Sk SE SK : Scheme.{u}) (hk : B.Contains Sk) (hE : B.Contains SE) (hK : B.Contains SK)
+    (Sk SE SK : AlgebraicGeometry.Scheme.{u}) (hk : B.Contains Sk) (hE : B.Contains SE) (hK : B.Contains SK)
     (gE : B.obj hE ⟶ B.obj hk) (gEK : B.obj hK ⟶ B.obj hE) (gK : B.obj hK ⟶ B.obj hk)
     (hgcomp : gEK ≫ gE = gK) (X : (BigFppfOver B Sk hk)ᵒᵖ ⥤ Type u)
-    (he : (OverShriek.relocalizeRestrict gEK).obj ((OverShriek.relocalizeRestrict gE).obj X) =
-      (OverShriek.relocalizeRestrict gK).obj X)
+    (he : (CategoryTheory.OverShriek.relocalizeRestrict gEK).obj ((CategoryTheory.OverShriek.relocalizeRestrict gE).obj X) =
+      (CategoryTheory.OverShriek.relocalizeRestrict gK).obj X)
     (U0 : BigFppfOver B Sk hk) (q0 : yoneda.obj U0 ⟶ X)
     {UE : BigFppfOver B SE hE} {pE : UE.left ⟶ U0.left}
-    {isoE : yoneda.obj UE ≅ (OverShriek.relocalizeRestrict gE).obj (yoneda.obj U0)}
+    {isoE : yoneda.obj UE ≅ (CategoryTheory.OverShriek.relocalizeRestrict gE).obj (yoneda.obj U0)}
     (hisoE : ∀ (T : BigFppfOver B SE hE) (t : T ⟶ UE),
       (isoE.hom.app (op T) t).left = t.left ≫ pE)
     {UK : BigFppfOver B SK hK} {pK : UK.left ⟶ U0.left}
-    {isoK : yoneda.obj UK ≅ (OverShriek.relocalizeRestrict gK).obj (yoneda.obj U0)}
+    {isoK : yoneda.obj UK ≅ (CategoryTheory.OverShriek.relocalizeRestrict gK).obj (yoneda.obj U0)}
     (hisoK : ∀ (T : BigFppfOver B SK hK) (t : T ⟶ UK),
       (isoK.hom.app (op T) t).left = t.left ≫ pK)
-    {VE : Subfunctor ((OverShriek.relocalizeRestrict gE).obj X)}
+    {VE : Subfunctor ((CategoryTheory.OverShriek.relocalizeRestrict gE).obj X)}
     (hVE : IsOpenSubspace B SE hE VE)
-    {V : Subfunctor ((OverShriek.relocalizeRestrict gK).obj X)}
+    {V : Subfunctor ((CategoryTheory.OverShriek.relocalizeRestrict gK).obj X)}
     (hV : IsOpenSubspace B SK hK V)
     {UW : BigFppfOver B SE hE} (iW : UW ⟶ UE)
     {UWK : BigFppfOver B SK hK} (iWK : UWK ⟶ UK) {ρ : UWK.left ⟶ UW.left}
-    {jIso : yoneda.obj UWK ≅ (OverShriek.relocalizeRestrict gEK).obj (yoneda.obj UW)}
+    {jIso : yoneda.obj UWK ≅ (CategoryTheory.OverShriek.relocalizeRestrict gEK).obj (yoneda.obj UW)}
     (hjIso : ∀ (T : BigFppfOver B SK hK) (t : T ⟶ UWK),
       (jIso.hom.app (op T) t).left = t.left ≫ ρ)
     (factorVE : yoneda.obj UW ⟶ VE.toFunctor)
     (hfactorVE : factorVE ≫ VE.ι =
-      yoneda.map iW ≫ isoE.hom ≫ (OverShriek.relocalizeRestrict gE).map q0)
+      yoneda.map iW ≫ isoE.hom ≫ (CategoryTheory.OverShriek.relocalizeRestrict gE).map q0)
     (hfactorVEpresheaf : (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B SE hE)).presheaf factorVE)
     (hbcleft : ρ ≫ iW.left ≫ pE = iWK.left ≫ pK)
     (hrange : Set.range (pointsMap B SK hK (yoneda.obj UWK)
-        (yoneda.map iWK ≫ isoK.hom ≫ (OverShriek.relocalizeRestrict gK).map q0)) =
+        (yoneda.map iWK ≫ isoK.hom ≫ (CategoryTheory.OverShriek.relocalizeRestrict gK).map q0)) =
       Set.range (pointsMap B SK hK V.toFunctor V.ι)) :
     Subfunctor.preimage V (eqToHom he) =
-      OverShriek.relocalizeRestrictSubfunctor gEK VE := by
+      CategoryTheory.OverShriek.relocalizeRestrictSubfunctor gEK VE := by
   classical
   set e := he
-  set Vbase := OverShriek.relocalizeRestrictSubfunctor gEK VE
+  set Vbase := CategoryTheory.OverShriek.relocalizeRestrictSubfunctor gEK VE
   have hVbaseAlg : IsAlgebraicSpace B SK hK Vbase.toFunctor :=
     isAlgebraicSpace_relocalizeRestrict B SK SE hK hE gEK VE.toFunctor hVE.1
   have hVbaseOpen : IsOpenSubspace B SK hK Vbase := by
     refine ⟨hVbaseAlg, ?_⟩
     have _ : (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B SK hK)).RespectsIso :=
       MorphismProperty.RespectsIso.inverseImage _ _
-    exact OverShriek.relative_relocalizeRestrict_map gEK
+    exact CategoryTheory.OverShriek.relative_relocalizeRestrict_map gEK
       (inverseImage_restrictReindexSnd B SK SE hK hE gEK
         (@_root_.AlgebraicGeometry.IsOpenImmersion.{u})) hVE.2
-  set fVK := jIso.hom ≫ (OverShriek.relocalizeRestrict gEK).map factorVE with hfVKdef
+  set fVK := jIso.hom ≫ (CategoryTheory.OverShriek.relocalizeRestrict gEK).map factorVE with hfVKdef
   have hfVKsurj : Function.Surjective (pointsMap B SK hK (yoneda.obj UWK) fVK) := by
     exact (surjective_iff_surjective_pointsMap B SK hK Vbase.toFunctor hVbaseAlg UWK fVK).1
       (presheaf_relocalizeRestrict_atlas B SK SE hK hE gEK _
         MorphismProperty.IsStableUnderBaseChange.respectsIso UW factorVE hfactorVEpresheaf _ jIso)
   have hcomparison : fVK ≫ Vbase.ι ≫ eqToHom e =
-      yoneda.map iWK ≫ isoK.hom ≫ (OverShriek.relocalizeRestrict gK).map q0 := by
+      yoneda.map iWK ≫ isoK.hom ≫ (CategoryTheory.OverShriek.relocalizeRestrict gK).map q0 := by
     have hTfun : Over.map gEK ⋙ Over.map gE = Over.map gK := by
       rw [← Over.mapComp_eq, hgcomp]
     have hT : (Over.map gE).obj ((Over.map gEK).obj UWK) = (Over.map gK).obj UWK :=
       congrArg (fun Φ : Over (B.obj hK) ⥤ Over (B.obj hk) ↦ Φ.obj UWK) hTfun
-    have hstep : fVK ≫ Vbase.ι = jIso.hom ≫ (OverShriek.relocalizeRestrict gEK).map
-        (yoneda.map iW ≫ isoE.hom ≫ (OverShriek.relocalizeRestrict gE).map q0) := by
-      change (jIso.hom ≫ (OverShriek.relocalizeRestrict gEK).map factorVE) ≫
-        (OverShriek.relocalizeRestrict gEK).map VE.ι = _
+    have hstep : fVK ≫ Vbase.ι = jIso.hom ≫ (CategoryTheory.OverShriek.relocalizeRestrict gEK).map
+        (yoneda.map iW ≫ isoE.hom ≫ (CategoryTheory.OverShriek.relocalizeRestrict gE).map q0) := by
+      change (jIso.hom ≫ (CategoryTheory.OverShriek.relocalizeRestrict gEK).map factorVE) ≫
+        (CategoryTheory.OverShriek.relocalizeRestrict gEK).map VE.ι = _
       rw [Category.assoc, ← Functor.map_comp, hfactorVE]
-    have hkey : (jIso.hom ≫ (OverShriek.relocalizeRestrict gEK).map
-        (yoneda.map iW ≫ isoE.hom ≫ (OverShriek.relocalizeRestrict gE).map q0)) ≫ eqToHom e =
-        yoneda.map iWK ≫ isoK.hom ≫ (OverShriek.relocalizeRestrict gK).map q0 := by
-      refine OverShriek.natTrans_eq_of_app_id_heq e _ _ ?_
-      have hLapp : (jIso.hom ≫ (OverShriek.relocalizeRestrict gEK).map
+    have hkey : (jIso.hom ≫ (CategoryTheory.OverShriek.relocalizeRestrict gEK).map
+        (yoneda.map iW ≫ isoE.hom ≫ (CategoryTheory.OverShriek.relocalizeRestrict gE).map q0)) ≫ eqToHom e =
+        yoneda.map iWK ≫ isoK.hom ≫ (CategoryTheory.OverShriek.relocalizeRestrict gK).map q0 := by
+      refine CategoryTheory.OverShriek.natTrans_eq_of_app_id_heq e _ _ ?_
+      have hLapp : (jIso.hom ≫ (CategoryTheory.OverShriek.relocalizeRestrict gEK).map
           (yoneda.map iW ≫ isoE.hom ≫
-            (OverShriek.relocalizeRestrict gE).map q0)).app (op UWK) (𝟙 UWK) =
+            (CategoryTheory.OverShriek.relocalizeRestrict gE).map q0)).app (op UWK) (𝟙 UWK) =
           q0.app (op ((Over.map gE).obj ((Over.map gEK).obj UWK)))
             (isoE.hom.app (op ((Over.map gEK).obj UWK))
               (jIso.hom.app (op UWK) (𝟙 UWK) ≫ iW)) := rfl
       have hRapp : (yoneda.map iWK ≫ isoK.hom ≫
-          (OverShriek.relocalizeRestrict gK).map q0).app (op UWK) (𝟙 UWK) =
+          (CategoryTheory.OverShriek.relocalizeRestrict gK).map q0).app (op UWK) (𝟙 UWK) =
           q0.app (op ((Over.map gK).obj UWK)) (isoK.hom.app (op UWK) iWK) :=
-        OverShriek.yoneda_map_comp_app_id iWK _
+        CategoryTheory.OverShriek.yoneda_map_comp_app_id iWK _
       rw [hLapp, hRapp]
-      refine OverShriek.natTrans_app_heq q0 (congrArg op hT) ?_
-      refine OverShriek.overHom_heq_of_left hT _ _ (heq_of_eq ?_)
+      refine CategoryTheory.OverShriek.natTrans_app_heq q0 (congrArg op hT) ?_
+      refine CategoryTheory.OverShriek.overHom_heq_of_left hT _ _ (heq_of_eq ?_)
       rwa [hisoE, hisoK, Over.comp_left, hjIso, Over.id_left, Category.id_comp, Category.assoc]
     exact (Category.assoc _ _ _).symm.trans (hstep ▸ hkey)
   have hfinal : Set.range (pointsMap B SK hK
-      ((OverShriek.relocalizeRestrict gEK).obj VE.toFunctor) (Vbase.ι ≫ eqToHom e)) =
+      ((CategoryTheory.OverShriek.relocalizeRestrict gEK).obj VE.toFunctor) (Vbase.ι ≫ eqToHom e)) =
       Set.range (pointsMap B SK hK V.toFunctor V.ι) := by
     have h₁ := range_pointsMap_comp B SK hK fVK (Vbase.ι ≫ eqToHom e)
     rw [hfVKsurj.range_eq, Set.image_univ] at h₁
     rwa [← h₁, hcomparison]
-  refine (OverShriek.preimage_eqToHom_eq_iff_eq_transport e Vbase V).mpr ?_
+  refine (CategoryTheory.OverShriek.preimage_eqToHom_eq_iff_eq_transport e Vbase V).mpr ?_
   refine subfunctor_eq_of_range_pointsMap_eq B SK hK hV
     (isOpenSubspace_transport B SK hK e Vbase hVbaseOpen) ?_
   rw [← range_pointsMap_transport B SK hK e Vbase]
@@ -615,34 +617,34 @@ open subspace of the base change of `X` to a finite subextension of `K/k`. -/
 @[stacks 0A15 "part (1)"]
 theorem exists_finite_subextension_descending_isQuasiCompact_open (B : BigFppfSite.{u})
     (k K : Type u) [Field k] [Field K] [Algebra k K] [Algebra.IsAlgebraic k K]
-    (hk : B.Contains (Spec (.of k))) (hK : B.Contains (Spec (.of K)))
-    (X : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X)
-    (V : Subfunctor ((OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).obj X))
-    (hV : IsOpenSubspace B (Spec (.of K)) hK V)
-    (hVqc : IsQuasiCompactSpace B (Spec (.of K)) hK V.toFunctor) :
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X)
+    (V : Subfunctor ((CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).obj X))
+    (hV : IsOpenSubspace B (AlgebraicGeometry.Spec (.of K)) hK V)
+    (hVqc : IsQuasiCompactSpace B (AlgebraicGeometry.Spec (.of K)) hK V.toFunctor) :
     ∃ (E : IntermediateField k K) (_ : FiniteDimensional k E)
-      (hE : B.Contains (Spec (.of E)))
+      (hE : B.Contains (AlgebraicGeometry.Spec (.of E)))
       (V' : Subfunctor
-        ((OverShriek.relocalizeRestrict (fieldExtensionMap B k E hk hE)).obj X)),
-      IsOpenSubspace B (Spec (.of E)) hE V' ∧
-        IsQuasiCompactSpace B (Spec (.of E)) hE V'.toFunctor ∧
+        ((CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k E hk hE)).obj X)),
+      IsOpenSubspace B (AlgebraicGeometry.Spec (.of E)) hE V' ∧
+        IsQuasiCompactSpace B (AlgebraicGeometry.Spec (.of E)) hE V'.toFunctor ∧
         Subfunctor.preimage V
             (eqToHom (relocalizeRestrict_fieldExtensionMap_comp B k E K hk hE hK X)) =
-          OverShriek.relocalizeRestrictSubfunctor (fieldExtensionMap B E K hE hK) V' := by
+          CategoryTheory.OverShriek.relocalizeRestrictSubfunctor (fieldExtensionMap B E K hE hK) V' := by
   classical
   revert V
   set gK := fieldExtensionMap B k K hk hK
   intro V hV hVqc
   obtain ⟨U0, q0, hq0S, hq0E⟩ := hX.exists_atlas
   obtain ⟨UK, pK, isoK, hpbK, hisoK, hqKS, hqKE⟩ :=
-    exists_relocalizeRestrict_atlas B (Spec (.of K)) (Spec (.of k)) hK hk gK U0 q0 hq0S hq0E
-  have hXK : IsAlgebraicSpace B (Spec (.of K)) hK
-      ((OverShriek.relocalizeRestrict gK).obj X) :=
-    isAlgebraicSpace_relocalizeRestrict B (Spec (.of K)) (Spec (.of k)) hK hk gK X hX
+    exists_relocalizeRestrict_atlas B (AlgebraicGeometry.Spec (.of K)) (AlgebraicGeometry.Spec (.of k)) hK hk gK U0 q0 hq0S hq0E
+  have hXK : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of K)) hK
+      ((CategoryTheory.OverShriek.relocalizeRestrict gK).obj X) :=
+    isAlgebraicSpace_relocalizeRestrict B (AlgebraicGeometry.Spec (.of K)) (AlgebraicGeometry.Spec (.of k)) hK hk gK X hX
   obtain ⟨W, hWopen, hWcompact, hWimage⟩ :=
-    exists_isCompact_isOpen_atlas_image B (Spec (.of K)) hK hXK UK
-      (isoK.hom ≫ (OverShriek.relocalizeRestrict gK).map q0) hqKS hqKE V hV hVqc
+    exists_isCompact_isOpen_atlas_image B (AlgebraicGeometry.Spec (.of K)) hK hXK UK
+      (isoK.hom ≫ (CategoryTheory.OverShriek.relocalizeRestrict gK).map q0) hqKS hqKE V hV hVqc
   have hmapK : B.inclusion.map gK = spectrumMap k K := map_fieldExtensionMap B k K hk hK
   have hpbK' : IsPullback (B.inclusion.map pK) (B.inclusion.map UK.hom)
       (B.inclusion.map U0.hom) (spectrumMap k K) := by
@@ -651,19 +653,19 @@ theorem exists_finite_subextension_descending_isQuasiCompact_open (B : BigFppfSi
     exists_finite_subextension_descending_isCompact_open
       (B.inclusion.obj U0.left) (B.inclusion.map U0.hom)
       (hpbK'.isoPullback.inv ⁻¹ᵁ (⟨W, hWopen⟩ :
-        ((BigFppfOver.toScheme B (Spec (.of K)) hK).obj UK).Opens))
+        ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).obj UK).Opens))
       (hpbK'.isoPullback.inv.homeomorph.isCompact_preimage.mpr hWcompact)
   have _ : FiniteDimensional k E := hEfin
-  have hE : B.Contains (Spec (.of E)) := contains_specIntermediateField B hK E
+  have hE : B.Contains (AlgebraicGeometry.Spec (.of E)) := contains_specIntermediateField B hK E
   refine ⟨E, hEfin, hE, ?_⟩
   set gE := fieldExtensionMap B k E hk hE
   set gEK := fieldExtensionMap B E K hE hK with hgEKdef
   have hgcomp : gEK ≫ gE = gK := fieldExtensionMap_comp B k E K hk hE hK
   obtain ⟨UE, pE, isoE, hpbE, hisoE, hqES, hqEE⟩ :=
-    exists_relocalizeRestrict_atlas B (Spec (.of E)) (Spec (.of k)) hE hk gE U0 q0 hq0S hq0E
-  have hXE : IsAlgebraicSpace B (Spec (.of E)) hE
-      ((OverShriek.relocalizeRestrict gE).obj X) :=
-    isAlgebraicSpace_relocalizeRestrict B (Spec (.of E)) (Spec (.of k)) hE hk gE X hX
+    exists_relocalizeRestrict_atlas B (AlgebraicGeometry.Spec (.of E)) (AlgebraicGeometry.Spec (.of k)) hE hk gE U0 q0 hq0S hq0E
+  have hXE : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of E)) hE
+      ((CategoryTheory.OverShriek.relocalizeRestrict gE).obj X) :=
+    isAlgebraicSpace_relocalizeRestrict B (AlgebraicGeometry.Spec (.of E)) (AlgebraicGeometry.Spec (.of k)) hE hk gE X hX
   have hmapE : B.inclusion.map gE = spectrumMap k E := map_fieldExtensionMap B k E hk hE
   have hpbE' : IsPullback (B.inclusion.map pE) (B.inclusion.map UE.hom)
       (B.inclusion.map U0.hom) (spectrumMap k E) := by
@@ -672,7 +674,7 @@ theorem exists_finite_subextension_descending_isQuasiCompact_open (B : BigFppfSi
       ∃ rAtlas : B.inclusion.obj UK.left ⟶ B.inclusion.obj UE.left,
         rAtlas = hpbK'.isoPullback.hom ≫ r ≫ hpbE'.isoPullback.inv := ⟨_, rfl⟩
   obtain ⟨WE, hWEdef⟩ :
-      ∃ WE : ((BigFppfOver.toScheme B (Spec (.of E)) hE).obj UE).Opens,
+      ∃ WE : ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of E)) hE).obj UE).Opens,
         WE = hpbE'.isoPullback.hom ⁻¹ᵁ W' := ⟨_, rfl⟩
   have hWEcompact : IsCompact WE.carrier := by
     rw [hWEdef]
@@ -686,67 +688,67 @@ theorem exists_finite_subextension_descending_isQuasiCompact_open (B : BigFppfSi
       ← Category.assoc, hpbK'.isoPullback_hom_snd, hgEKdef, map_fieldExtensionMap]
     rfl
   have hWpull : rAtlas ⁻¹ᵁ WE = (⟨W, hWopen⟩ :
-      ((BigFppfOver.toScheme B (Spec (.of K)) hK).obj UK).Opens) := by
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).obj UK).Opens) := by
     have h₁ : hpbE'.isoPullback.inv ⁻¹ᵁ WE = W' := by
-      rw [hWEdef, ← Scheme.Hom.comp_preimage, Iso.inv_hom_id]
-      exact Scheme.Hom.id_preimage _
-    rw [hrAtlasdef, Scheme.Hom.comp_preimage, Scheme.Hom.comp_preimage, h₁, ← hrPre,
-      ← Scheme.Hom.comp_preimage, Iso.hom_inv_id]
-    exact Scheme.Hom.id_preimage _
+      rw [hWEdef, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, Iso.inv_hom_id]
+      exact AlgebraicGeometry.Scheme.Hom.id_preimage _
+    rw [hrAtlasdef, AlgebraicGeometry.Scheme.Hom.comp_preimage, AlgebraicGeometry.Scheme.Hom.comp_preimage, h₁, ← hrPre,
+      ← AlgebraicGeometry.Scheme.Hom.comp_preimage, Iso.hom_inv_id]
+    exact AlgebraicGeometry.Scheme.Hom.id_preimage _
   have hWpullSet : rAtlas ⁻¹' WE.carrier = W :=
     (coe_preimage_opens rAtlas WE).symm.trans
-      (congrArg (fun T : ((BigFppfOver.toScheme B (Spec (.of K)) hK).obj UK).Opens ↦ T.carrier)
+      (congrArg (fun T : ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).obj UK).Opens ↦ T.carrier)
         hWpull)
   obtain ⟨UW, iW, hiWoi, hiWrange, hiWuniv⟩ := exists_restrict_bigFppfOver UE WE
   have _ : _root_.AlgebraicGeometry.IsOpenImmersion
-    ((BigFppfOver.toScheme B (Spec (.of E)) hE).map iW) := hiWoi
-  have hiWrange' : Set.range ((BigFppfOver.toScheme B (Spec (.of E)) hE).map iW) =
+    ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of E)) hE).map iW) := hiWoi
+  have hiWrange' : Set.range ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of E)) hE).map iW) =
     WE.carrier := hiWrange
   obtain ⟨UWK, iWK, hiWKoi, hiWKrange, -⟩ :=
     exists_restrict_bigFppfOver UK (⟨W, hWopen⟩ :
-      ((BigFppfOver.toScheme B (Spec (.of K)) hK).obj UK).Opens)
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).obj UK).Opens)
   have _ : _root_.AlgebraicGeometry.IsOpenImmersion
-    ((BigFppfOver.toScheme B (Spec (.of K)) hK).map iWK) := hiWKoi
-  have hiWKrange' : Set.range ((BigFppfOver.toScheme B (Spec (.of K)) hK).map iWK) = W :=
+    ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).map iWK) := hiWKoi
+  have hiWKrange' : Set.range ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).map iWK) = W :=
     hiWKrange
   obtain ⟨VE, hVE, hVEqc, factorVE, hfactorVE, hfactorVEpresheaf⟩ :=
-    exists_isOpenSubspace_isQuasiCompact_image B (Spec (.of E)) hE hXE UE
-      (isoE.hom ≫ (OverShriek.relocalizeRestrict gE).map q0) hqEE WE.is_open' hWEcompact UW iW
+    exists_isOpenSubspace_isQuasiCompact_image B (AlgebraicGeometry.Spec (.of E)) hE hXE UE
+      (isoE.hom ≫ (CategoryTheory.OverShriek.relocalizeRestrict gE).map q0) hqEE WE.is_open' hWEcompact UW iW
       hiWrange'
   refine ⟨VE, hVE, hVEqc, ?_⟩
   obtain ⟨rSite, hrSiteScheme⟩ : ∃ rSite : (Over.map gEK).obj UK ⟶ UE,
-      (BigFppfOver.toScheme B (Spec (.of E)) hE).map rSite = rAtlas := by
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of E)) hE).map rSite = rAtlas := by
     refine ⟨Over.homMk (B.inclusion.preimage rAtlas) (B.inclusion.map_injective ?_),
       B.inclusion.map_preimage rAtlas⟩
     rwa [B.inclusion.map_comp, B.inclusion.map_preimage]
-  have hfWScheme : (BigFppfOver.toScheme B (Spec (.of E)) hE).map
+  have hfWScheme : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of E)) hE).map
       ((Over.map gEK).map iWK ≫ rSite) =
-      (BigFppfOver.toScheme B (Spec (.of K)) hK).map iWK ≫ rAtlas := by
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).map iWK ≫ rAtlas := by
     rw [Functor.map_comp, hrSiteScheme]
     rfl
-  have hfWrange : Set.range ((BigFppfOver.toScheme B (Spec (.of E)) hE).map
+  have hfWrange : Set.range ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of E)) hE).map
       ((Over.map gEK).map iWK ≫ rSite)) ⊆ WE.carrier := by
     rw [hfWScheme, Set.range_subset_iff]
     intro x
-    have hx : (BigFppfOver.toScheme B (Spec (.of K)) hK).map iWK x ∈ W :=
+    have hx : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).map iWK x ∈ W :=
       hiWKrange' ▸ Set.mem_range_self x
     rw [← hWpullSet] at hx
-    rw [Scheme.Hom.comp_apply]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact hx
   obtain ⟨rW, hrW⟩ := hiWuniv ((Over.map gEK).map iWK ≫ rSite) hfWrange
   have hpbAtlas : IsPullback rAtlas (B.inclusion.map UK.hom) (B.inclusion.map UE.hom)
       (B.inclusion.map gEK) := by
     refine IsPullback.of_right ?_ hrAtlasOver hpbE
     rwa [hrAtlasFst, ← B.inclusion.map_comp, hgcomp]
-  have hpbOpen : IsPullback ((BigFppfOver.toScheme B (Spec (.of E)) hE).map rW)
-      ((BigFppfOver.toScheme B (Spec (.of K)) hK).map iWK)
-      ((BigFppfOver.toScheme B (Spec (.of E)) hE).map iW) rAtlas := by
-    refine IsOpenImmersion.isPullback _ _ _ rAtlas ?_ ?_
+  have hpbOpen : IsPullback ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of E)) hE).map rW)
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).map iWK)
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of E)) hE).map iW) rAtlas := by
+    refine AlgebraicGeometry.IsOpenImmersion.isPullback _ _ _ rAtlas ?_ ?_
     · rw [← hfWScheme, ← hrW, Functor.map_comp]
-    · have hoW : ((BigFppfOver.toScheme B (Spec (.of E)) hE).map iW).opensRange = WE :=
+    · have hoW : ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of E)) hE).map iW).opensRange = WE :=
         TopologicalSpace.Opens.ext hiWrange'
-      have hoWK : ((BigFppfOver.toScheme B (Spec (.of K)) hK).map iWK).opensRange =
-          (⟨W, hWopen⟩ : ((BigFppfOver.toScheme B (Spec (.of K)) hK).obj UK).Opens) :=
+      have hoWK : ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).map iWK).opensRange =
+          (⟨W, hWopen⟩ : ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).obj UK).Opens) :=
         TopologicalSpace.Opens.ext hiWKrange'
       rw [hoW, hoWK]
       exact hWpull
@@ -755,19 +757,19 @@ theorem exists_finite_subextension_descending_isQuasiCompact_open (B : BigFppfSi
     have h := hpbOpen.paste_vert hpbAtlas
     rwa [toScheme_map_comp_hom B _ _ iWK, toScheme_map_comp_hom B _ _ iW] at h
   obtain ⟨jIso, hjIso⟩ :=
-    exists_isIso_relocalizeRestrictYoneda B (Spec (.of K)) (Spec (.of E)) hK hE gEK UW UWK
+    exists_isIso_relocalizeRestrictYoneda B (AlgebraicGeometry.Spec (.of K)) (AlgebraicGeometry.Spec (.of E)) hK hE gEK UW UWK
       rW.left (Over.w rW) hpbW
   have hbcleft : rW.left ≫ iW.left ≫ pE = iWK.left ≫ pK := by
     apply B.inclusion.map_injective
     rw [B.inclusion.map_comp, B.inclusion.map_comp, B.inclusion.map_comp]
     have h₁ : B.inclusion.map rW.left ≫ B.inclusion.map iW.left =
-        (BigFppfOver.toScheme B (Spec (.of K)) hK).map iWK ≫ rAtlas := by
+        (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).map iWK ≫ rAtlas := by
       rw [← B.inclusion.map_comp]
       exact (congrArg B.inclusion.map (congrArg Over.Hom.left hrW)).trans hfWScheme
     rw [← Category.assoc, h₁, Category.assoc, hrAtlasFst]
     rfl
-  refine subfunctor_eq_relocalizeRestrictSubfunctor B (Spec (.of k)) (Spec (.of E))
-    (Spec (.of K)) hk hE hK gE gEK gK hgcomp X
+  refine subfunctor_eq_relocalizeRestrictSubfunctor B (AlgebraicGeometry.Spec (.of k)) (AlgebraicGeometry.Spec (.of E))
+    (AlgebraicGeometry.Spec (.of K)) hk hE hK gE gEK gK hgcomp X
     (relocalizeRestrict_fieldExtensionMap_comp B k E K hk hE hK X) U0 q0 hisoE hisoK hVE hV
     iW iWK hjIso factorVE hfactorVE hfactorVEpresheaf hbcleft ?_
   rwa [range_pointsMap_comp, range_pointsMap_yoneda_eq_preimage, hiWKrange']
@@ -779,28 +781,28 @@ end Descent
 section GaloisInvariance
 
 variable (B : BigFppfSite.{u}) (k K : Type u) [Field k] [Field K] [Algebra k K]
-  (hk : B.Contains (Spec (.of k))) (hK : B.Contains (Spec (.of K)))
+  (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
 
 /-- An open subspace of the base change `X_K`, viewed as a subfunctor of the presheaf over `k` on
 which the opposite automorphism group acts: the image of the subspace under the lower-shriek
 extension along `Spec K ⟶ Spec k`. -/
-noncomputable def galoisOpenSubfunctor (X : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
-    (V : Subfunctor ((OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).obj X)) :
-    Subfunctor ((OverShriek.relocalizePresheafFunctor (fieldExtensionMap B k K hk hK)).obj
-      ((OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).obj X)) :=
+noncomputable def galoisOpenSubfunctor (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
+    (V : Subfunctor ((CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).obj X)) :
+    Subfunctor ((CategoryTheory.OverShriek.relocalizePresheafFunctor (fieldExtensionMap B k K hk hK)).obj
+      ((CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).obj X)) :=
   Subfunctor.range
-    ((OverShriek.relocalizePresheafFunctor (fieldExtensionMap B k K hk hK)).map V.ι)
+    ((CategoryTheory.OverShriek.relocalizePresheafFunctor (fieldExtensionMap B k K hk hK)).map V.ι)
 
 /-- Let `X` be an algebraic space over a field `k` and let `K/k` be a Galois extension. A
 quasi-compact open subspace of the base change of `X` to `K` is fixed by an open subgroup of
 `Gal(K/k)`. -/
 @[stacks 0A15 "part (2)"]
 theorem exists_open_subgroup_fixing_isQuasiCompact_open [IsGalois k K]
-    (X : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X)
-    (V : Subfunctor ((OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).obj X))
-    (hV : IsOpenSubspace B (Spec (.of K)) hK V)
-    (hVqc : IsQuasiCompactSpace B (Spec (.of K)) hK V.toFunctor) :
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X)
+    (V : Subfunctor ((CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).obj X))
+    (hV : IsOpenSubspace B (AlgebraicGeometry.Spec (.of K)) hK V)
+    (hVqc : IsQuasiCompactSpace B (AlgebraicGeometry.Spec (.of K)) hK V.toFunctor) :
     ∃ H : Subgroup Gal(K/k), IsOpen (H : Set Gal(K/k)) ∧
       ∀ σ : Gal(K/k), σ ∈ H →
         Subfunctor.preimage (galoisOpenSubfunctor B k K hk hK X V)
@@ -812,14 +814,14 @@ theorem exists_open_subgroup_fixing_isQuasiCompact_open [IsGalois k K]
     exists_finite_subextension_descending_isQuasiCompact_open B k K hk hK X hX V hV hVqc
   have _ : FiniteDimensional k E := hEfin
   refine ⟨E.fixingSubgroup, E.fixingSubgroup_isOpen, fun σ hσ ↦ ?_⟩
-  have key := OverShriek.mem_range_relocalize_congr (fieldExtensionMap B k K hk hK)
+  have key := CategoryTheory.OverShriek.mem_range_relocalize_congr (fieldExtensionMap B k K hk hK)
     (fieldExtensionMap B E K hE hK)
     (relocalizeRestrict_fieldExtensionMap_comp B k E K hk hE hK X) V' V hdesc
   refine Subfunctor.ext (funext fun W ↦ ?_)
   change ((galoisActionOnBaseChange B k K hk hK X).ρ (MulOpposite.op σ)).asHom.app W ⁻¹'
-      (Subfunctor.range ((OverShriek.relocalizePresheafFunctor
+      (Subfunctor.range ((CategoryTheory.OverShriek.relocalizePresheafFunctor
         (fieldExtensionMap B k K hk hK)).map V.ι)).obj W =
-    (Subfunctor.range ((OverShriek.relocalizePresheafFunctor
+    (Subfunctor.range ((CategoryTheory.OverShriek.relocalizePresheafFunctor
       (fieldExtensionMap B k K hk hK)).map V.ι)).obj W
   refine Set.ext fun x ↦ ?_
   rw [Set.mem_preimage]
@@ -834,3 +836,4 @@ end GaloisInvariance
 end AlgebraicGeometry.Space
 
 end
+end Stacks

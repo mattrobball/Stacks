@@ -58,17 +58,19 @@ lies in the closure of `U'_d`.
 * [Stacks Project, Tag 0E7W](https://stacks.math.columbia.edu/tag/0E7W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
   AlgebraicGeometry.FiniteFreeAlgebra
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open scoped BigOperators
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- A syntomic algebra over a field is a local complete intersection. -/
 private theorem syntomic_field_algebra_isLocalCompleteIntersection (k : Type u) [Field k]
@@ -200,9 +202,9 @@ private theorem quotient_powerSeries_algebraMap {k B : Type*} [Field k] [CommRin
 /-- The generic point of `Spec K` maps under `Spec R ← Spec K` to a point specializing to every
 point of `Spec R`, when `R → K` is injective. -/
 private theorem spec_map_bot_specializes {R K : Type u} [CommRing R] [Field K] [Algebra R K]
-    (h : Function.Injective (algebraMap R K)) (p : Spec (CommRingCat.of R)) :
-    Spec.map (CommRingCat.ofHom (algebraMap R K))
-      (⟨⊥, inferInstance⟩ : Spec (CommRingCat.of K)) ⤳ p := by
+    (h : Function.Injective (algebraMap R K)) (p : AlgebraicGeometry.Spec (CommRingCat.of R)) :
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K))
+      (⟨⊥, inferInstance⟩ : AlgebraicGeometry.Spec (CommRingCat.of K)) ⤳ p := by
   apply (PrimeSpectrum.le_iff_specializes _ _).mp
   change RingHom.ker (algebraMap R K) ≤ p.asIdeal
   rw [(RingHom.injective_iff_ker_eq_bot _).mp h]
@@ -238,7 +240,7 @@ private theorem exists_powerSeries_deformation_basis {k A : Type u} [Field k] [C
 
 /-- Pulling back the morphism classifying a multiplication table along `i` gives the table of a
 basis that a ring map compatible with `i` carries the first basis to. -/
-private theorem representation_equiv_comp_symm_ofBasis {T T' : Scheme.{u}} (i : T ⟶ T')
+private theorem representation_equiv_comp_symm_ofBasis {T T' : AlgebraicGeometry.Scheme.{u}} (i : T ⟶ T')
     {A B : Type u} [CommRing A] [CommRing B] [Algebra Γ(T, ⊤) A] [Algebra Γ(T', ⊤) B]
     (bB : Module.Basis (Fin d) Γ(T', ⊤) B) (hbB : bB 0 = 1)
     (bA : Module.Basis (Fin d) Γ(T, ⊤) A) (hbA : bA 0 = 1) (q : B →+* A)
@@ -273,10 +275,10 @@ is finite. -/
 theorem universalEtaleLocus_isOpen : IsOpen (universalEtaleLocus.{u} d) := by
   let π := universalFamily.{u} d (universalAlgebraStructure d)
   have hprops := universalFamily_isFinite_flat_locallyOfFinitePresentation.{u} d
-  have : IsFinite π := hprops.1
-  have : IsIntegralHom π := ((IsFinite.iff_isIntegralHom_and_locallyOfFiniteType π).mp hprops.1).1
-  have : UniversallyClosed π :=
-    (IsIntegralHom.iff_universallyClosed_and_isAffineHom).mp inferInstance |>.1
+  have : AlgebraicGeometry.IsFinite π := hprops.1
+  have : AlgebraicGeometry.IsIntegralHom π := ((AlgebraicGeometry.IsFinite.iff_isIntegralHom_and_locallyOfFiniteType π).mp hprops.1).1
+  have : AlgebraicGeometry.UniversallyClosed π :=
+    (AlgebraicGeometry.IsIntegralHom.iff_universallyClosed_and_isAffineHom).mp inferInstance |>.1
   have hEq : universalEtaleLocus.{u} d = (π '' {y | EtaleAt π y}ᶜ)ᶜ := by
     ext b
     exact ⟨fun hb ⟨y, hy, hyb⟩ ↦ hy (hb y hyb),
@@ -296,39 +298,39 @@ free family of rank `d` factors through the open subscheme
 `AlgebraicGeometry.universalEtaleOpen` exactly when the base change of the family along `g` is
 étale. -/
 @[stacks 0FL2 "universal property of the étale open"]
-theorem factorsThrough_universalEtaleOpen_iff (T : Scheme.{u}) (g : T ⟶ scheme.{u} d) :
+theorem factorsThrough_universalEtaleOpen_iff (T : AlgebraicGeometry.Scheme.{u}) (g : T ⟶ scheme.{u} d) :
     (∃ ĝ : T ⟶ (universalEtaleOpen.{u} d).toScheme,
         ĝ ≫ (universalEtaleOpen.{u} d).ι = g) ↔
-      Etale (pullback.snd (universalFamily.{u} d (universalAlgebraStructure d)) g) := by
+      AlgebraicGeometry.Etale (pullback.snd (universalFamily.{u} d (universalAlgebraStructure d)) g) := by
   let π := universalFamily.{u} d (universalAlgebraStructure d)
   let U := universalEtaleOpen.{u} d
   let p := pullback.snd π g
   have hprops := universalFamily_isFinite_flat_locallyOfFinitePresentation.{u} d
-  have : Flat π := hprops.2.1
-  have : LocallyOfFinitePresentation π := hprops.2.2
+  have : AlgebraicGeometry.Flat π := hprops.2.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation π := hprops.2.2
   have hpull : IsPullback (pullback.fst π g) p π g := IsPullback.of_hasPullback π g
-  have hbase := setOf_etaleAt_eq_preimage_of_isPullback hpull (Or.inl ‹Flat π›)
+  have hbase := setOf_etaleAt_eq_preimage_of_isPullback hpull (Or.inl ‹AlgebraicGeometry.Flat π›)
   have hFactor : (∃ ĝ : T ⟶ U.toScheme, ĝ ≫ U.ι = g) ↔ Set.range g.base ⊆ (U : Set _) := by
-    refine ⟨?_, fun hg ↦ ⟨IsOpenImmersion.lift U.ι g
-      (by simpa only [Scheme.Opens.range_ι] using hg), IsOpenImmersion.lift_fac _ _ _⟩⟩
+    refine ⟨?_, fun hg ↦ ⟨AlgebraicGeometry.IsOpenImmersion.lift U.ι g
+      (by simpa only [AlgebraicGeometry.Scheme.Opens.range_ι] using hg), AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩⟩
     rintro ⟨ĝ, hĝ⟩ _ ⟨t, rfl⟩
     have ht : g.base t ∈ Set.range U.ι :=
       ⟨ĝ.base t, by simpa using congrArg (fun k : T ⟶ _ ↦ k.base t) hĝ⟩
-    simpa only [Scheme.Opens.range_ι] using ht
-  have hRange : Set.range g.base ⊆ (U : Set _) ↔ Etale p := by
+    simpa only [AlgebraicGeometry.Scheme.Opens.range_ι] using ht
+  have hRange : Set.range g.base ⊆ (U : Set _) ↔ AlgebraicGeometry.Etale p := by
     rw [Set.range_subset_iff, etale_iff_forall_etaleAt p]
-    show (∀ t : T, g t ∈ (U : Set _)) ↔ ∀ z : (pullback π g : Scheme), EtaleAt p z
+    show (∀ t : T, g t ∈ (U : Set _)) ↔ ∀ z : (pullback π g : AlgebraicGeometry.Scheme), EtaleAt p z
     rw [universalEtaleOpen_coe_eq.{u} d]
-    have hbaseAt (z : (pullback π g : Scheme)) :
+    have hbaseAt (z : (pullback π g : AlgebraicGeometry.Scheme)) :
         EtaleAt p z ↔ EtaleAt π ((pullback.fst π g).base z) := by
-      simpa using congrArg (fun W : Set (pullback π g : Scheme) ↦ z ∈ W) hbase
+      simpa using congrArg (fun W : Set (pullback π g : AlgebraicGeometry.Scheme) ↦ z ∈ W) hbase
     refine ⟨fun hg z ↦ ?_, fun hz t y hy ↦ ?_⟩
     · have hz : π ((pullback.fst π g).base z) = g ((pullback.snd π g).base z) := by
         simpa using congrArg (fun k : pullback π g ⟶ scheme.{u} d ↦ k.base z)
           (pullback.condition (f := π) (g := g))
       exact (hbaseAt z).mpr (hg ((pullback.snd π g).base z) ((pullback.fst π g).base z) hz)
     · obtain ⟨z, hzfst, _⟩ :=
-        Scheme.Pullback.exists_preimage_pullback (f := π) (g := g) y t hy
+        AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := π) (g := g) y t hy
       simpa only [hzfst] using (hbaseAt z).mp (hz z)
   exact hFactor.trans hRange
 
@@ -347,13 +349,13 @@ theorem universalEtaleOpen_le_universalSyntomicOpen :
 
 /-- The universal total scheme is affine. -/
 private theorem isAffine_universalTotalScheme :
-    IsAffine (universalTotalScheme.{u} d (universalAlgebraStructure d)) := by
+    AlgebraicGeometry.IsAffine (universalTotalScheme.{u} d (universalAlgebraStructure d)) := by
   dsimp [universalTotalScheme]
   infer_instance
 
 /-- Over an affine scheme `T`, the global sections of the base change of the universal family
 along `f` have a basis beginning with `1` whose multiplication table is `f`. -/
-private theorem exists_basis_ofBasis_eq_table {T : Scheme.{u}} [IsAffine T]
+private theorem exists_basis_ofBasis_eq_table {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
     (f : T ⟶ scheme.{u} d) :
     letI : Algebra Γ(T, ⊤) Γ(pullback (universalFamily.{u} d (universalAlgebraStructure d)) f, ⊤) :=
       (pullback.snd (universalFamily.{u} d (universalAlgebraStructure d)) f).appTop.hom.toAlgebra
@@ -371,43 +373,43 @@ private theorem exists_basis_ofBasis_eq_table {T : Scheme.{u}} [IsAffine T]
 its global sections are an étale algebra on a basis realizing the multiplication table of that
 morphism. -/
 private theorem etale_pullback_of_basis_table
-    {T : Scheme.{u}} [IsAffine T] (f : T ⟶ scheme.{u} d)
+    {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] (f : T ⟶ scheme.{u} d)
     {B : Type u} [CommRing B] [Algebra Γ(T, ⊤) B] [Algebra.Etale Γ(T, ⊤) B]
     (b : Module.Basis (Fin d) Γ(T, ⊤) B) (hb : b 0 = 1)
     (h : ofBasis b hb = (representation.{u} d).equiv T f) :
-    Etale (pullback.snd (universalFamily.{u} d (universalAlgebraStructure d)) f) := by
+    AlgebraicGeometry.Etale (pullback.snd (universalFamily.{u} d (universalAlgebraStructure d)) f) := by
   let π := universalFamily.{u} d (universalAlgebraStructure d)
   have := isAffine_universalTotalScheme.{u} d
   let : Algebra Γ(T, ⊤) Γ(pullback π f, ⊤) := (pullback.snd π f).appTop.hom.toAlgebra
   obtain ⟨bP, hbP, hP⟩ := exists_basis_ofBasis_eq_table.{u} d f
   have hEt : Algebra.Etale Γ(T, ⊤) Γ(pullback π f, ⊤) :=
     Algebra.Etale.of_equiv (algEquivOfBasisEq bP b hbP hb (hP.trans h.symm)).symm
-  exact (HasRingHomProperty.iff_of_isAffine (P := @Etale) (f := pullback.snd π f)).mpr hEt
+  exact (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Etale) (f := pullback.snd π f)).mpr hEt
 
 /-- If the generic fibre of an `R`-algebra `B` is étale, then every point of `Spec R` maps into
 the closure of the étale open under the morphism classifying the table of a basis of `B`. -/
 private theorem mem_closure_universalEtaleOpen_of_etale_genericFiber
     {R K B : Type u} [CommRing R] [Field K] [Algebra R K]
     (hRK : Function.Injective (algebraMap R K)) [CommRing B] [Algebra R B]
-    [Algebra.Etale K (TensorProduct R K B)] [Algebra Γ(Spec (CommRingCat.of R), ⊤) B]
-    (hB : ∀ r, algebraMap Γ(Spec (CommRingCat.of R), ⊤) B r =
-      algebraMap R B ((Scheme.ΓSpecIso (CommRingCat.of R)).commRingCatIsoToRingEquiv r))
-    (b : Module.Basis (Fin d) R B) (bR : Module.Basis (Fin d) Γ(Spec (CommRingCat.of R), ⊤) B)
-    (hbR : bR 0 = 1) (hbRb : ∀ j, bR j = b j) (p : Spec (CommRingCat.of R)) :
-    ((representation.{u} d).equiv (Spec (CommRingCat.of R))).symm (ofBasis bR hbR) p ∈
+    [Algebra.Etale K (TensorProduct R K B)] [Algebra Γ(AlgebraicGeometry.Spec (CommRingCat.of R), ⊤) B]
+    (hB : ∀ r, algebraMap Γ(AlgebraicGeometry.Spec (CommRingCat.of R), ⊤) B r =
+      algebraMap R B ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).commRingCatIsoToRingEquiv r))
+    (b : Module.Basis (Fin d) R B) (bR : Module.Basis (Fin d) Γ(AlgebraicGeometry.Spec (CommRingCat.of R), ⊤) B)
+    (hbR : bR 0 = 1) (hbRb : ∀ j, bR j = b j) (p : AlgebraicGeometry.Spec (CommRingCat.of R)) :
+    ((representation.{u} d).equiv (AlgebraicGeometry.Spec (CommRingCat.of R))).symm (ofBasis bR hbR) p ∈
       closure (universalEtaleOpen.{u} d : Set (scheme.{u} d)) := by
   let U := universalEtaleOpen.{u} d
   let X := scheme.{u} d
-  let TR := Spec (CommRingCat.of R)
+  let TR := AlgebraicGeometry.Spec (CommRingCat.of R)
   let fR : TR ⟶ X := ((representation.{u} d).equiv TR).symm (ofBasis bR hbR)
-  let ρR := (Scheme.ΓSpecIso (CommRingCat.of R)).commRingCatIsoToRingEquiv
+  let ρR := (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).commRingCatIsoToRingEquiv
   have hb : b 0 = 1 := (hbRb 0).symm.trans hbR
-  let TK := Spec (CommRingCat.of K)
-  let η : TK ⟶ TR := Spec.map (CommRingCat.ofHom (algebraMap R K))
-  let ρK := (Scheme.ΓSpecIso (CommRingCat.of K)).commRingCatIsoToRingEquiv
+  let TK := AlgebraicGeometry.Spec (CommRingCat.of K)
+  let η : TK ⟶ TR := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K))
+  let ρK := (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of K)).commRingCatIsoToRingEquiv
   have hη (r : Γ(TR, ⊤)) : ρK (η.appTop.hom r) = algebraMap R K (ρR r) :=
     congrArg (fun φ : Γ(TR, ⊤) ⟶ CommRingCat.of K => φ.hom r)
-      (Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (algebraMap R K)))
+      (AlgebraicGeometry.Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (algebraMap R K)))
   let C := TensorProduct R K B
   let : Algebra Γ(TK, ⊤) K := ρK.toRingHom.toAlgebra
   let : Algebra Γ(TK, ⊤) C := Algebra.TensorProduct.leftAlgebra
@@ -447,7 +449,7 @@ private theorem mem_closure_universalEtaleOpen_of_etale_genericFiber
 
 /-- A morphism from an affine scheme with a field of global sections to the base of the universal
 family, along which the family is syntomic, lands in the closure of the étale open. -/
-private theorem apply_mem_closure_universalEtaleOpen_of_syntomic {T : Scheme.{u}} [IsAffine T]
+private theorem apply_mem_closure_universalEtaleOpen_of_syntomic {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
     (hT : IsField Γ(T, ⊤)) (f₀ : T ⟶ scheme.{u} d)
     (hsyn : Syntomic (pullback.snd (universalFamily.{u} d (universalAlgebraStructure d)) f₀))
     (t : T) : f₀ t ∈ closure (universalEtaleOpen.{u} d : Set (scheme.{u} d)) := by
@@ -462,8 +464,8 @@ private theorem apply_mem_closure_universalEtaleOpen_of_syntomic {T : Scheme.{u}
   obtain ⟨B, _, _, _, _, _, eSpecial, b, hb, hbe⟩ :=
     exists_powerSeries_deformation_basis d hsynA bA hbA
   let R := PowerSeries k
-  let TR := Spec (CommRingCat.of R)
-  let ρR := (Scheme.ΓSpecIso (CommRingCat.of R)).commRingCatIsoToRingEquiv
+  let TR := AlgebraicGeometry.Spec (CommRingCat.of R)
+  let ρR := (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).commRingCatIsoToRingEquiv
   let : Algebra Γ(TR, ⊤) B := Algebra.compHom B ρR.toRingHom
   let bR : Module.Basis (Fin d) Γ(TR, ⊤) B := b.mapCoeffs ρR.symm (by
     intro c y
@@ -471,11 +473,11 @@ private theorem apply_mem_closure_universalEtaleOpen_of_syntomic {T : Scheme.{u}
     rw [RingEquiv.apply_symm_apply])
   have hbR : bR 0 = 1 := by simpa [bR, Module.Basis.mapCoeffs_apply] using hb
   have hbRb (j : Fin d) : bR j = b j := Module.Basis.mapCoeffs_apply _ _ _ _
-  let i : T ⟶ TR := ΓSpec.adjunction.homEquiv T (.op (CommRingCat.of R))
+  let i : T ⟶ TR := AlgebraicGeometry.ΓSpec.adjunction.homEquiv T (.op (CommRingCat.of R))
     (CommRingCat.ofHom (R := R) (S := k) (PowerSeries.constantCoeff (R := k))).op
   have hi (r : Γ(TR, ⊤)) : i.appTop.hom r = PowerSeries.constantCoeff (ρR r) := by
     have h := congrArg (fun φ : CommRingCat.of R ⟶ Γ(T, ⊤) => φ.hom (ρR r))
-      (ΓSpecIso_inv_ΓSpec_adjunction_homEquiv
+      (AlgebraicGeometry.ΓSpecIso_inv_ΓSpec_adjunction_homEquiv
         (X := T) (CommRingCat.ofHom (R := R) (S := k) (PowerSeries.constantCoeff (R := k))))
     change i.appTop.hom (ρR.symm (ρR r)) = PowerSeries.constantCoeff (ρR r) at h
     simpa only [RingEquiv.symm_apply_apply] using h
@@ -509,16 +511,17 @@ theorem dense_universalEtaleOpen_in_universalSyntomicOpen :
   let x : X := S.ι.base z
   have hrange : Set.range (X.fromSpecResidueField x).base ⊆ Set.range S.ι := by
     rintro y ⟨t, rfl⟩
-    exact ⟨z, (Scheme.fromSpecResidueField_apply x t).symm⟩
+    exact ⟨z, (AlgebraicGeometry.Scheme.fromSpecResidueField_apply x t).symm⟩
   have hsyn := (factorsThrough_universalSyntomicOpen_iff.{u} d _ (X.fromSpecResidueField x)).mp
-    ⟨IsOpenImmersion.lift S.ι _ hrange, IsOpenImmersion.lift_fac _ _ _⟩
-  have hT : IsField Γ(Spec (X.residueField x), ⊤) := MulEquiv.isField (Field.toIsField _)
-    (Scheme.ΓSpecIso (X.residueField x)).commRingCatIsoToRingEquiv.toMulEquiv
+    ⟨AlgebraicGeometry.IsOpenImmersion.lift S.ι _ hrange, AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩
+  have hT : IsField Γ(AlgebraicGeometry.Spec (X.residueField x), ⊤) := MulEquiv.isField (Field.toIsField _)
+    (AlgebraicGeometry.Scheme.ΓSpecIso (X.residueField x)).commRingCatIsoToRingEquiv.toMulEquiv
   have hx := apply_mem_closure_universalEtaleOpen_of_syntomic d hT _ hsyn ⟨⊥, inferInstance⟩
   rw [show X.fromSpecResidueField x ⟨⊥, inferInstance⟩ = x from
-    Scheme.fromSpecResidueField_apply x _] at hx
+    AlgebraicGeometry.Scheme.fromSpecResidueField_apply x _] at hx
   exact S.ι.isOpenEmbedding.isOpenMap.preimage_closure_subset_closure_preimage hx
 
 end AlgebraicGeometry
 
 end
+end Stacks

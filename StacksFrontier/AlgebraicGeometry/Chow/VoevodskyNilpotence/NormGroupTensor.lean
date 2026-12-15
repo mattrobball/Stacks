@@ -37,7 +37,7 @@ identification `π^*(Norm_π ℒ) = ∑_{σ ∈ G} (a σ)^*ℒ` in `Pic(P)` of
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Nat RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Nat _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules
 open Stacks.Norm (MorphismNorm MorphismNormMap)
 
@@ -54,7 +54,7 @@ the tensor product being taken over `Finset.univ.toList`. -/
 def HasNormGroupProductTensor {P Q : Scheme.{u}} (π : P ⟶ Q) [IsFinite π] {d : ℕ}
     (N : MorphismNorm π d) {G : Type*} [Fintype G] (a : G → (P ⟶ P)) : Prop :=
   ∀ (L : SheafOfModules.{u} (structureSheafRing P.toRingedSpace))
-    (_ : IsInvertible P.presheaf P.ringCatIsSheaf L),
+    (_ : IsInvertible P.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf P) L),
     Nonempty ((modulePullback π.toLRSHom.toShHom).obj (normInvertible π N.toMorphismNormMap L) ≅
       schemeTensorList P (fun σ : G => (modulePullback (a σ).toLRSHom.toShHom).obj L)
         Finset.univ.toList)
@@ -67,16 +67,16 @@ theorem hasNormGroupProductPullback_of_hasNormGroupProductTensor {P Q : Scheme.{
     (h : HasNormGroupProductTensor π N a) :
     HasNormGroupProductPullback π N a := by
   intro L hL
-  have hpb : ∀ σ : G, IsInvertible P.presheaf P.ringCatIsSheaf
+  have hpb : ∀ σ : G, IsInvertible P.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf P)
       ((modulePullback (a σ).toLRSHom.toShHom).obj L) :=
     fun σ ↦ Stacks.RingedSpace.modulePullback_isInvertible _ L
   have hnorm := isInvertible_normInvertible π N.toMorphismNormMap L
     (hasTrivializingTargetCover_of_isFinite_of_isInvertible π L hL)
-  have hnormpb : IsInvertible P.presheaf P.ringCatIsSheaf
+  have hnormpb : IsInvertible P.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf P)
       ((modulePullback π.toLRSHom.toShHom).obj (normInvertible π N.toMorphismNormMap L)) :=
     Stacks.RingedSpace.modulePullback_isInvertible _ _
   rw [pullbackPicardClass_eq_picardClass π _ hnorm hnormpb,
-    (picardClass_eq_iff P.presheaf P.ringCatIsSheaf _ _ hnormpb
+    (picardClass_eq_iff P.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf P) _ _ hnormpb
       (isInvertible_schemeTensorList P _ hpb Finset.univ.toList)).2 (h L hL),
     picardClass_schemeTensorList_toList P _ hpb Finset.univ]
   exact Finset.sum_congr rfl fun σ _ ↦ (pullbackPicardClass_eq_picardClass (a σ) L hL (hpb σ)).symm
@@ -97,14 +97,14 @@ theorem pullbackPicardClass_normInvertible_fibrePower_eq_factorial_nsmul_sum_of_
     (π : (∏ᶜ fun _ : Fin n => Y).left ⟶ Q) [IsFinite π] {d : ℕ} (N : MorphismNorm π d)
     (i₀ : Fin n)
     (M : SheafOfModules.{u} (structureSheafRing Y.left.toRingedSpace))
-    (hM : IsInvertible Y.left.presheaf Y.left.ringCatIsSheaf M)
+    (hM : IsInvertible Y.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y.left) M)
     (L : Fin n → SheafOfModules.{u}
       (structureSheafRing (∏ᶜ fun _ : Fin n => Y).left.toRingedSpace))
     (hL : ∀ i, IsInvertible (∏ᶜ fun _ : Fin n => Y).left.presheaf
-      (∏ᶜ fun _ : Fin n => Y).left.ringCatIsSheaf (L i))
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (∏ᶜ fun _ : Fin n => Y).left) (L i))
     (hpull : ∀ i, pullbackPicardClass (Pi.π (fun _ : Fin n => Y) i).left M hM =
       picardClass (∏ᶜ fun _ : Fin n => Y).left.presheaf
-        (∏ᶜ fun _ : Fin n => Y).left.ringCatIsSheaf (L i) (hL i))
+        (AlgebraicGeometry.Scheme.ringCatIsSheaf (∏ᶜ fun _ : Fin n => Y).left) (L i) (hL i))
     (hhint : Stacks.Divisors.HasNormGroupProductTensor π N
       fun σ : Equiv.Perm (Fin n) => (fibrePowerPerm Y n σ).left) :
     pullbackPicardClass π (Stacks.Divisors.normInvertible π N.toMorphismNormMap (L i₀))
@@ -112,7 +112,7 @@ theorem pullbackPicardClass_normInvertible_fibrePower_eq_factorial_nsmul_sum_of_
           (Stacks.Divisors.hasTrivializingTargetCover_of_isFinite_of_isInvertible π (L i₀)
             (hL i₀))) =
       (n - 1)! • ∑ i, picardClass (∏ᶜ fun _ : Fin n => Y).left.presheaf
-        (∏ᶜ fun _ : Fin n => Y).left.ringCatIsSheaf (L i) (hL i) :=
+        (AlgebraicGeometry.Scheme.ringCatIsSheaf (∏ᶜ fun _ : Fin n => Y).left) (L i) (hL i) :=
   pullbackPicardClass_normInvertible_fibrePower_eq_factorial_nsmul_sum Y π N i₀ M hM L hL hpull
     (Stacks.Divisors.hasNormGroupProductPullback_of_hasNormGroupProductTensor π N _ hhint)
 

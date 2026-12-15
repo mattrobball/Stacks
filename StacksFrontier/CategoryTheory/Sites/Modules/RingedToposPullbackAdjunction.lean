@@ -47,9 +47,10 @@ with its naturality in both variables, rather than only as the adjunction datum.
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 add_to_stacks 03D7 "ringed sites: the adjunction attached to a continuous functor of sites \
 together with a morphism of sheaves of rings" SheafOfModules.pullbackPushforwardAdjunction
@@ -99,3 +100,4 @@ theorem homEquivModules_naturality_right (f : RingedToposSiteHom X Y)
 end AlgebraicGeometry.RingedToposSiteHom
 
 end
+end Stacks

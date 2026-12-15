@@ -47,15 +47,17 @@ holding a `CategoryTheory.MorphismProperty.presheaf` hypothesis gets its pullbac
 * [Stacks Project, Tag 02WR](https://stacks.math.columbia.edu/tag/02WR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace Space
 
@@ -75,7 +77,7 @@ theorem nonempty_isColimit_cofanMk_of_isPullback (ι : ∀ i, Fᵢ i ⟶ G)
     (q : ∀ i, Aᵢ i ⟶ Fᵢ i) (hpb : ∀ i, IsPullback (p i) (q i) t (ι i)) :
     Nonempty (IsColimit (Cofan.mk A p)) :=
   let := BigFppfOver.hasSheafify_type B S hS
-  Sheaf.nonempty_isColimit_cofanMk_of_isPullback _ ι hcoprod t p q hpb
+  CategoryTheory.Sheaf.nonempty_isColimit_cofanMk_of_isPullback _ ι hcoprod t p q hpb
 
 /-- **Pulling back a coproduct of fppf sheaves decomposes the source as a coproduct.** The
 chosen-pullback form of `AlgebraicGeometry.Space.nonempty_isColimit_cofanMk_of_isPullback`. -/
@@ -92,3 +94,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

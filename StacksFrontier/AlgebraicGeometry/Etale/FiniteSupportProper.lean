@@ -54,21 +54,23 @@ the immersion, and the equivalence is a statement about subsets of `X_V`.
 * [Stacks Project, Tag 02OH](https://stacks.math.columbia.edu/tag/02OH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
 
 /-- The structure morphism `X_V = V ×_Y X ⟶ V` of a base change of a locally quasi-finite
 morphism is locally quasi-finite. -/
 public theorem locallyQuasiFinite_baseChangeProjection
-    [LocallyQuasiFinite (B.inclusion.map f)] (V : SmallEtale B Y.obj Y.property) :
-    LocallyQuasiFinite (B.inclusion.map (pullback.fst V.obj.hom f)) := by
+    [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] (V : SmallEtale B Y.obj Y.property) :
+    AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map (pullback.fst V.obj.hom f)) := by
   have := preservesPullbacks_bigEtaleSiteInclusion B
   exact MorphismProperty.of_isPullback
     ((IsPullback.of_hasPullback V.obj.hom f).flip.map B.inclusion) inferInstance
@@ -76,11 +78,11 @@ public theorem locallyQuasiFinite_baseChangeProjection
 /-- An immersion into `X_V` followed by the structure morphism `X_V ⟶ V` is locally
 quasi-finite, `f` being locally quasi-finite. -/
 public theorem locallyQuasiFinite_immersion_comp_baseChangeProjection
-    [LocallyQuasiFinite (B.inclusion.map f)] (V : SmallEtale B Y.obj Y.property)
-    {Z : Scheme.{u}} (i : Z ⟶ (SmallEtale.toScheme B X.obj X.property).obj (baseChange B f V))
-    (hi : IsImmersion i) :
-    LocallyQuasiFinite (i ≫ B.inclusion.map (pullback.fst V.obj.hom f)) := by
-  have : IsImmersion i := hi
+    [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] (V : SmallEtale B Y.obj Y.property)
+    {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ (SmallEtale.toScheme B X.obj X.property).obj (baseChange B f V))
+    (hi : AlgebraicGeometry.IsImmersion i) :
+    AlgebraicGeometry.LocallyQuasiFinite (i ≫ B.inclusion.map (pullback.fst V.obj.hom f)) := by
+  have : AlgebraicGeometry.IsImmersion i := hi
   exact MorphismProperty.comp_mem _ _ _ inferInstance
     (locallyQuasiFinite_baseChangeProjection B f V)
 
@@ -89,31 +91,31 @@ proper. -/
 public theorem isProper_of_isFiniteSupport (V : SmallEtale B Y.obj Y.property)
     {E : Set ((SmallEtale.toScheme B X.obj X.property).obj (baseChange B f V))}
     (hE : IsFiniteSupport B f V E) :
-    ∃ (Z : Scheme.{u})
+    ∃ (Z : AlgebraicGeometry.Scheme.{u})
       (i : Z ⟶ (SmallEtale.toScheme B X.obj X.property).obj (baseChange B f V)),
-      IsImmersion i ∧
-        IsProper (i ≫ B.inclusion.map (pullback.fst V.obj.hom f)) ∧
+      AlgebraicGeometry.IsImmersion i ∧
+        AlgebraicGeometry.IsProper (i ≫ B.inclusion.map (pullback.fst V.obj.hom f)) ∧
         Set.range i.base = E := by
   obtain ⟨Z, i, hi, hfin, hrange⟩ := hE
-  have : IsFinite (i ≫ B.inclusion.map (pullback.fst V.obj.hom f)) := hfin
+  have : AlgebraicGeometry.IsFinite (i ≫ B.inclusion.map (pullback.fst V.obj.hom f)) := hfin
   exact ⟨Z, i, hi, inferInstance, hrange⟩
 
 /-- A subset of `X_V` which is the range of an immersion proper over `V` is an eligible
 support: a proper locally quasi-finite morphism is finite, which is Zariski's main theorem. -/
 public theorem isFiniteSupport_of_exists_isProper
-    [LocallyQuasiFinite (B.inclusion.map f)] (V : SmallEtale B Y.obj Y.property)
+    [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] (V : SmallEtale B Y.obj Y.property)
     {E : Set ((SmallEtale.toScheme B X.obj X.property).obj (baseChange B f V))}
-    (hE : ∃ (Z : Scheme.{u})
+    (hE : ∃ (Z : AlgebraicGeometry.Scheme.{u})
       (i : Z ⟶ (SmallEtale.toScheme B X.obj X.property).obj (baseChange B f V)),
-      IsImmersion i ∧
-        IsProper (i ≫ B.inclusion.map (pullback.fst V.obj.hom f)) ∧
+      AlgebraicGeometry.IsImmersion i ∧
+        AlgebraicGeometry.IsProper (i ≫ B.inclusion.map (pullback.fst V.obj.hom f)) ∧
         Set.range i.base = E) :
     IsFiniteSupport B f V E := by
   obtain ⟨Z, i, hi, hproper, hrange⟩ := hE
-  have : LocallyQuasiFinite (i ≫ B.inclusion.map (pullback.fst V.obj.hom f)) :=
+  have : AlgebraicGeometry.LocallyQuasiFinite (i ≫ B.inclusion.map (pullback.fst V.obj.hom f)) :=
     locallyQuasiFinite_immersion_comp_baseChangeProjection B f V i hi
-  have : IsProper (i ≫ B.inclusion.map (pullback.fst V.obj.hom f)) := hproper
-  exact ⟨Z, i, hi, IsFinite.of_isProper_of_locallyQuasiFinite _, hrange⟩
+  have : AlgebraicGeometry.IsProper (i ≫ B.inclusion.map (pullback.fst V.obj.hom f)) := hproper
+  exact ⟨Z, i, hi, AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite _, hrange⟩
 
 /-- **Stacks 0F6E, the footnote.** For a locally quasi-finite `f`, a subset of `X_V` is an
 eligible support of the finite-support direct image — the range of an immersion finite over
@@ -121,13 +123,13 @@ eligible support of the finite-support direct image — the range of an immersio
 "since `f` is locally quasi-finite, `Z → V` is finite if and only if it is proper". -/
 @[stacks 0F6E "the footnote: a support is finite over the base exactly when it is proper"]
 public theorem isFiniteSupport_iff_exists_isProper
-    [LocallyQuasiFinite (B.inclusion.map f)] (V : SmallEtale B Y.obj Y.property)
+    [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] (V : SmallEtale B Y.obj Y.property)
     (E : Set ((SmallEtale.toScheme B X.obj X.property).obj (baseChange B f V))) :
     IsFiniteSupport B f V E ↔
-      ∃ (Z : Scheme.{u})
+      ∃ (Z : AlgebraicGeometry.Scheme.{u})
         (i : Z ⟶ (SmallEtale.toScheme B X.obj X.property).obj (baseChange B f V)),
-        IsImmersion i ∧
-          IsProper (i ≫ B.inclusion.map (pullback.fst V.obj.hom f)) ∧
+        AlgebraicGeometry.IsImmersion i ∧
+          AlgebraicGeometry.IsProper (i ≫ B.inclusion.map (pullback.fst V.obj.hom f)) ∧
           Set.range i.base = E :=
   ⟨isProper_of_isFiniteSupport B f V, isFiniteSupport_of_exists_isProper B f V⟩
 
@@ -158,3 +160,4 @@ add_to_stacks 0F6E "the finite-support direct image presheaf as a functor"
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

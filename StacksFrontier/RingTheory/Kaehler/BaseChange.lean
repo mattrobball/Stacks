@@ -84,7 +84,7 @@ injectivity of `mapBaseChange R A B`, and the first splits the surjection.
 units of `B`, so that `B` is an `Aₛ = S⁻¹A`-algebra. Then the canonical `B`-linear map
 `Ω_{B/A} → Ω_{B/Aₛ}` is bijective. -/
 @[stacks 00RT "(1)", ega "0 20.5.5" "special case"]
-theorem omega_localization_base
+theorem _root_.Stacks.omega_localization_base
     (A : Type*) [CommRing A] (B : Type*) [CommRing B] [Algebra A B]
     (S : Submonoid A) (Aₛ : Type*) [CommRing Aₛ] [Algebra A Aₛ] [IsLocalization S Aₛ]
     [Algebra Aₛ B] [IsScalarTower A Aₛ B] :
@@ -103,7 +103,7 @@ theorem omega_localization_base
 /-- Let `A → B` be a ring map, let `S ⊆ B` be a multiplicative subset and `Bₛ = S⁻¹B`. Then the
 canonical map `Ω_{B/A} → Ω_{Bₛ/A}` exhibits `Ω_{Bₛ/A}` as the localization `S⁻¹ Ω_{B/A}`. -/
 @[stacks 00RT "(2)", ega "0 20.5.9"]
-theorem omega_localization_total
+theorem _root_.Stacks.omega_localization_total
     (A : Type*) [CommRing A] (B : Type*) [CommRing B] [Algebra A B]
     (S : Submonoid B) (Bₛ : Type*) [CommRing Bₛ] [Algebra B Bₛ] [IsLocalization S Bₛ]
     [Algebra A Bₛ] [IsScalarTower A B Bₛ] :
@@ -169,7 +169,7 @@ public theorem solution (R : Type*) [CommRing R]
       r ∘ₗ KaehlerDifferential.mapBaseChange R A B = LinearMap.id :=
   have ⟨_, _⟩ := (Algebra.formallySmooth_iff A B).mp ‹_›
   exists_retraction_of_exact_of_projective (KaehlerDifferential.exact_mapBaseChange_map R A B)
-    (_root_.KaehlerDifferential.mapBaseChange_injective R A B)
+    (mapBaseChange_injective R A B)
     (KaehlerDifferential.map_surjective R A B)
 
 end Stacks.KaehlerDifferential.TowerSplitting
@@ -196,7 +196,7 @@ injection: that is at once its injectivity and the splitting. See the module doc
   sga "1 II 4.3" "(i) inj., affine case",
   sga "1 II 4.4" "special case",
   sga "6 VIII 2.6" "partial"]
-public theorem KaehlerDifferential.exists_retraction_mapBaseChange (R : Type*) [CommRing R]
+public theorem _root_.Stacks.KaehlerDifferential.exists_retraction_mapBaseChange (R : Type*) [CommRing R]
     (A B : Type*) [CommRing A] [CommRing B] [Algebra R A] [Algebra A B] [Algebra R B]
     [IsScalarTower R A B] [Algebra.FormallySmooth A B] :
     ∃ r : Ω[B⁄R] →ₗ[B] B ⊗[A] Ω[A⁄R],

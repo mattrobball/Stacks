@@ -57,7 +57,8 @@ arbitrary category over `𝒞_Λ` and no particular example of one.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Deformation.Examples
 
@@ -81,7 +82,7 @@ surjective on objects again gives a functor fibered in groupoids. -/
 public theorem isFiberedInGroupoids_comp {C : Type u₁} {D : Type u₂} {B : Type u₃}
     [Category.{v₁} C] [Category.{v₂} D] [Category.{v₃} B]
     (F : C ⥤ D) [F.Full] [F.Faithful] (hF : Function.Surjective F.obj)
-    (p : D ⥤ B) (hp : p.IsFiberedInGroupoids) : (F ⋙ p).IsFiberedInGroupoids := by
+    (p : D ⥤ B) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) : (CategoryTheory.Functor.IsFiberedInGroupoids (F ⋙ p)) := by
   constructor
   · intro V U f x hx
     obtain ⟨y, g, hg⟩ := hp.exists_lift f (F.obj x) hx
@@ -207,7 +208,7 @@ universe u w u₁ u₂ v₁ v₂
 /-- A morphism between objects with terminal image, over a category cofibered in groupoids, is an
 isomorphism. -/
 private theorem isIso_of_isTerminal_obj {F : Type u₁} [Category.{v₁} F] {C : Type u₂}
-    [Category.{v₂} C] (p : F ⥤ C) (hp : p.op.IsFiberedInGroupoids) {a b : F}
+    [Category.{v₂} C] (p : F ⥤ C) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p.op)) {a b : F}
     (ha : IsTerminal (p.obj a)) (hb : IsTerminal (p.obj b)) (g : a ⟶ b) : IsIso g :=
   have := isIso_of_isTerminal ha hb (p.map g)
   isIso_of_isCofiberedInGroupoids_of_map_isIso hp g
@@ -216,7 +217,7 @@ private theorem isIso_of_isTerminal_obj {F : Type u₁} [Category.{v₁} F] {C :
 `S` the fibre over `S` of `objectsOverFunctor p x` is equivalent to the one-point category. -/
 public theorem objectsOverFunctor_fiber_equiv_punit_of_isTerminal
     {F : Type u₁} [Category.{v₁} F] {C : Type u₂} [Category.{v₂} C]
-    (p : F ⥤ C) (hp : p.op.IsFiberedInGroupoids) (x : F)
+    (p : F ⥤ C) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p.op)) (x : F)
     (ht : IsTerminal (p.obj x)) (S : C) (hs : IsTerminal S) :
     Nonempty ((objectsOverFunctor p x).Fiber S ≌
       Discrete PUnit.{u₁ + 1}) := by
@@ -307,3 +308,4 @@ public theorem satisfiesRS_objectsOverFunctor_of_isTerminal
   exact IsLimit.ofIsoLimit hcp hi
 
 end Deformation
+end Stacks

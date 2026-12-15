@@ -37,38 +37,40 @@ arbitrary base `S`, which is the generality its consumers need, and is used belo
 * [Stacks Project, Tag 08AN](https://stacks.math.columbia.edu/tag/08AN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The global functions on the algebraic space of an affine locally Noetherian object of the
 site form a Noetherian ring**: they are the functions on the scheme
 (`AlgebraicGeometry.Space.globalSectionsChartRingEquiv` at the terminal identity chart). -/
 theorem isNoetherianRing_globalSections_schemeSpace (T : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     [_root_.AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T)] :
     IsNoetherianRing (RingCat.sectionsSubring
       (ringSheaf
           (smallEtaleRingedSite B S hS (schemeSpace T).obj (schemeSpace T).property).O).obj) := by
   have : IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) :=
     _root_.AlgebraicGeometry.IsLocallyNoetherian.component_noetherian
-      ⟨⊤, isAffineOpen_top _⟩
+      ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
   exact @isNoetherianRing_of_ringEquiv _ _ _ _
     (globalSectionsChartRingEquiv B S hS (schemeSpace T) (isTerminalIdEtaleChart B S hS T)).symm
     this
 
 /-- **An algebraic space proper over the space of an affine locally Noetherian object of the site
 is Noetherian.** -/
-theorem isNoetherian_of_isProper_schemeSpace (hZtop : B.Contains (⊤_ Scheme.{u}))
+theorem isNoetherian_of_isProper_schemeSpace (hZtop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X : AlgebraicSpaces B S hS} {T : BigFppfOver B S hS}
-    (hTa : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hTa : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (hTn : _root_.AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))
     (f : X ⟶ schemeSpace T) (hf : IsProper B S hS f.hom) :
     IsNoetherian B S hS hZtop X.obj :=
@@ -84,9 +86,9 @@ theorem isNoetherian_of_isProper_schemeSpace (hZtop : B.Contains (⊤_ Scheme.{u
 base is finite** ([Stacks, Tag 08AS]).  For a proper `f : X ⟶ h_T`, `T` an affine locally
 Noetherian object of the site, and a coherent `𝒪_X`-module `F`, every `H^n(X, F)` is a finite
 `Γ(h_T, 𝒪)`-module along the ring map of [Stacks, Tag 0732]. -/
-theorem hasFiniteGlobalCohomologyOver_of_isProper (hZtop : B.Contains (⊤_ Scheme.{u}))
+theorem hasFiniteGlobalCohomologyOver_of_isProper (hZtop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X : AlgebraicSpaces B S hS} {T : BigFppfOver B S hS}
-    [hTa : IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [hTa : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     [hTn : _root_.AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T)]
     (f : X ⟶ schemeSpace T) (hf : IsProper B S hS f.hom)
     (F : Modules.{u, u} B S hS X.obj X.property) (hF : IsCoherent B S hS X.obj X.property F) :
@@ -99,3 +101,4 @@ theorem hasFiniteGlobalCohomologyOver_of_isProper (hZtop : B.Contains (⊤_ Sche
 end AlgebraicGeometry.Space
 
 end
+end Stacks

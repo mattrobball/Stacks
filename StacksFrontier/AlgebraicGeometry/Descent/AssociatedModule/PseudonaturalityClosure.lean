@@ -238,77 +238,77 @@ end Stacks.Scheme.Modules
 
 namespace AlgebraicGeometry.BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The mate of the comparison of Stacks 03DV on the localization -/
 
 /-- The pushforward of sheaves of modules along the comparison of ringed sites of the structure
 morphism of `T`, read on sheaves of rings, is a right adjoint. -/
-public instance sheafPushforward_objHom_isRightAdjoint (T : BigFppfOver B S hS) :
-    (SheafOfModules.pushforward.{u} (objHom B S hS T).toRingCatSheafHom).IsRightAdjoint :=
-  inferInstanceAs (Scheme.Modules.pushforward (objHom B S hS T)).IsRightAdjoint
+public instance _root_.Stacks.AlgebraicGeometry.BigFppfOver.sheafPushforward_objHom_isRightAdjoint (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) :
+    (SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.BigFppfOver.objHom B S hS T).toRingCatSheafHom).IsRightAdjoint :=
+  inferInstanceAs (Scheme.Modules.pushforward (Stacks.AlgebraicGeometry.BigFppfOver.objHom B S hS T)).IsRightAdjoint
 
 /-- With respect to the two composite pullback–pushforward adjunctions, the mate of
 `AlgebraicGeometry.BigFppfOver.associatedModuleObjIso` is the composite of the comparisons of
 pushforwards of sheaves of modules supplied by the square of ringed sites of
 `AlgebraicGeometry.BigFppfOver.comparisonComp_objStarIso`. -/
-public theorem conjugateIsoEquiv_associatedModuleObjIso (T : BigFppfOver B S hS) :
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.conjugateIsoEquiv_associatedModuleObjIso (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) :
     conjugateIsoEquiv
-        ((SheafOfModules.pullbackPushforwardAdjunction.{u} (structureMap B S hS)).comp
-          (SheafOfModules.overPushforwardOverAdj.{u} (R := structureSheaf B S hS) T))
+        ((SheafOfModules.pullbackPushforwardAdjunction.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureMap B S hS)).comp
+          (SheafOfModules.overPushforwardOverAdj.{u} (R := Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS) T))
         ((SheafOfModules.pullbackPushforwardAdjunction.{u}
-            (objHom B S hS T).toRingCatSheafHom).comp
-          (SheafOfModules.pullbackPushforwardAdjunction.{u} (objSliceStructureMap B S hS T)))
-        (associatedModuleObjIso B S hS T) =
-      SheafOfModules.pushforwardComp.{u} (structureMap B S hS)
+            (Stacks.AlgebraicGeometry.BigFppfOver.objHom B S hS T).toRingCatSheafHom).comp
+          (SheafOfModules.pullbackPushforwardAdjunction.{u} (Stacks.AlgebraicGeometry.BigFppfOver.objSliceStructureMap B S hS T)))
+        (Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleObjIso B S hS T) =
+      SheafOfModules.pushforwardComp.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureMap B S hS)
           (SheafOfModules.pushforwardOver T) ≪≫
-        SheafOfModules.pushforwardCongr₂.{u} _ (objStarIso B S hS T)
-            (comparisonComp_objStarIso B S hS T) ≪≫
-          (SheafOfModules.pushforwardComp.{u} (objHom B S hS T).toRingCatSheafHom
-            (objSliceStructureMap B S hS T)).symm := by
+        SheafOfModules.pushforwardCongr₂.{u} _ (Stacks.AlgebraicGeometry.BigFppfOver.objStarIso B S hS T)
+            (Stacks.AlgebraicGeometry.BigFppfOver.comparisonComp_objStarIso B S hS T) ≪≫
+          (SheafOfModules.pushforwardComp.{u} (Stacks.AlgebraicGeometry.BigFppfOver.objHom B S hS T).toRingCatSheafHom
+            (Stacks.AlgebraicGeometry.BigFppfOver.objSliceStructureMap B S hS T)).symm := by
   have hA : conjugateIsoEquiv
-      ((SheafOfModules.pullbackPushforwardAdjunction.{u} (structureMap B S hS)).comp
-        (SheafOfModules.overPushforwardOverAdj.{u} (R := structureSheaf B S hS) T))
-      ((SheafOfModules.pullbackPushforwardAdjunction.{u} (structureMap B S hS)).comp
+      ((SheafOfModules.pullbackPushforwardAdjunction.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureMap B S hS)).comp
+        (SheafOfModules.overPushforwardOverAdj.{u} (R := Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS) T))
+      ((SheafOfModules.pullbackPushforwardAdjunction.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureMap B S hS)).comp
         (SheafOfModules.pullbackPushforwardAdjunction.{u}
-          (SheafOfModules.pushforwardOver (R := structureSheaf B S hS) T)))
-      (Functor.isoWhiskerLeft (SheafOfModules.pullback.{u} (structureMap B S hS))
-        (SheafOfModules.pullbackPushforwardOverIso.{u} (R := structureSheaf B S hS) T)) =
+          (SheafOfModules.pushforwardOver (R := Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS) T)))
+      (Functor.isoWhiskerLeft (SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureMap B S hS))
+        (Stacks.SheafOfModules.pullbackPushforwardOverIso.{u} (R := Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS) T)) =
         Iso.refl _ := by
     refine Eq.trans (Stacks.Mates.conjugateIsoEquiv_isoWhiskerLeft _ _ _ _) ?_
     refine Eq.trans (congrArg (fun α => Functor.isoWhiskerRight α
-        (SheafOfModules.pushforward.{u} (structureMap B S hS)))
+        (SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureMap B S hS)))
       (Stacks.SheafOfModules.conjugateIsoEquiv_pullbackPushforwardOverIso
-        (R := structureSheaf B S hS) T)) ?_
+        (R := Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS) T)) ?_
     exact Iso.ext (by simp)
   refine Eq.trans (Stacks.Mates.conjugateIsoEquiv_trans _
-    ((SheafOfModules.pullbackPushforwardAdjunction.{u} (structureMap B S hS)).comp
+    ((SheafOfModules.pullbackPushforwardAdjunction.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureMap B S hS)).comp
       (SheafOfModules.pullbackPushforwardAdjunction.{u}
-        (SheafOfModules.pushforwardOver (R := structureSheaf B S hS) T))) _ _ _) ?_
+        (SheafOfModules.pushforwardOver (R := Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS) T))) _ _ _) ?_
   refine Eq.trans (congrArg (fun x => x ≪≫ conjugateIsoEquiv
-      ((SheafOfModules.pullbackPushforwardAdjunction.{u} (structureMap B S hS)).comp
+      ((SheafOfModules.pullbackPushforwardAdjunction.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureMap B S hS)).comp
         (SheafOfModules.pullbackPushforwardAdjunction.{u}
-          (SheafOfModules.pushforwardOver (R := structureSheaf B S hS) T)))
+          (SheafOfModules.pushforwardOver (R := Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS) T)))
       ((SheafOfModules.pullbackPushforwardAdjunction.{u}
-          (objHom B S hS T).toRingCatSheafHom).comp
-        (SheafOfModules.pullbackPushforwardAdjunction.{u} (objSliceStructureMap B S hS T)))
-      (SheafOfModules.pullbackSquareIso.{u} (objHom B S hS T).toRingCatSheafHom
-        (objSliceStructureMap B S hS T) (structureMap B S hS)
-        (SheafOfModules.pushforwardOver T) (objStarIso B S hS T)
-        (comparisonComp_objStarIso B S hS T))) hA) ?_
+          (Stacks.AlgebraicGeometry.BigFppfOver.objHom B S hS T).toRingCatSheafHom).comp
+        (SheafOfModules.pullbackPushforwardAdjunction.{u} (Stacks.AlgebraicGeometry.BigFppfOver.objSliceStructureMap B S hS T)))
+      (Stacks.SheafOfModules.pullbackSquareIso.{u} (Stacks.AlgebraicGeometry.BigFppfOver.objHom B S hS T).toRingCatSheafHom
+        (Stacks.AlgebraicGeometry.BigFppfOver.objSliceStructureMap B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.structureMap B S hS)
+        (SheafOfModules.pushforwardOver T) (Stacks.AlgebraicGeometry.BigFppfOver.objStarIso B S hS T)
+        (Stacks.AlgebraicGeometry.BigFppfOver.comparisonComp_objStarIso B S hS T))) hA) ?_
   exact Eq.trans (Iso.refl_trans _)
     (Stacks.SheafOfModules.conjugateIsoEquiv_pullbackSquareIso _ _ _ _ _
-      (comparisonComp_objStarIso B S hS T))
+      (Stacks.AlgebraicGeometry.BigFppfOver.comparisonComp_objStarIso B S hS T))
 
 /-! ### The two spellings of restriction to an object, on the adjunctions -/
 
 /-- The adjunction `AlgebraicGeometry.BigFppfOver.objRestrictOverPullbackAdjunction` between
 restriction to an object and `SheafOfModules.overPullback` is, up to `HEq`, the adjunction
 `SheafOfModules.overMapPushforwardAdj` at the structure morphism. -/
-public theorem objRestrictOverPullbackAdjunction_heq (T : BigFppfOver B S hS) :
-    HEq (objRestrictOverPullbackAdjunction B S hS T)
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.objRestrictOverPullbackAdjunction_heq (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) :
+    HEq (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictOverPullbackAdjunction B S hS T)
       (SheafOfModules.overMapPushforwardAdj.{u} B.structureSheaf T.hom) := by
-  unfold objRestrictOverPullbackAdjunction
+  unfold Stacks.AlgebraicGeometry.BigFppfOver.objRestrictOverPullbackAdjunction
   simp only [eq_mpr_eq_cast]
   exact cast_heq _ _
 
@@ -318,25 +318,25 @@ public theorem objRestrictOverPullbackAdjunction_heq (T : BigFppfOver B S hS) :
 along `g`, contracted by `AlgebraicGeometry.Scheme.Modules.pullbackComp` and transported to the
 structure morphism of `T'` along `AlgebraicGeometry.BigFppfOver.objHom_comp`, has as mate the
 transport of the pushforward followed by the contraction of the iterated pushforward. -/
-public theorem conjugateIsoEquiv_pullbackComp_objHom {T T' : BigFppfOver B S hS} (g : T' ⟶ T) :
-    conjugateIsoEquiv (Scheme.Modules.pullbackPushforwardAdjunction (objHom B S hS T'))
-        ((Scheme.Modules.pullbackPushforwardAdjunction (objHom B S hS T)).comp
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.conjugateIsoEquiv_pullbackComp_objHom {T T' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (g : T' ⟶ T) :
+    conjugateIsoEquiv (Scheme.Modules.pullbackPushforwardAdjunction (Stacks.AlgebraicGeometry.BigFppfOver.objHom B S hS T'))
+        ((Scheme.Modules.pullbackPushforwardAdjunction (Stacks.AlgebraicGeometry.BigFppfOver.objHom B S hS T)).comp
           (Scheme.Modules.pullbackPushforwardAdjunction
-            (objHom B (objScheme B S hS T) (contains_objScheme B S hS T) (Over.mk g.left))))
+            (Stacks.AlgebraicGeometry.BigFppfOver.objHom B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) (Over.mk g.left))))
         (Scheme.Modules.pullbackComp
-            (objHom B (objScheme B S hS T) (contains_objScheme B S hS T) (Over.mk g.left))
-            (objHom B S hS T) ≪≫
-          Scheme.Modules.pullbackCongr (objHom_comp B S hS g)) =
+            (Stacks.AlgebraicGeometry.BigFppfOver.objHom B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) (Over.mk g.left))
+            (Stacks.AlgebraicGeometry.BigFppfOver.objHom B S hS T) ≪≫
+          Scheme.Modules.pullbackCongr (Stacks.AlgebraicGeometry.BigFppfOver.objHom_comp B S hS g)) =
       eqToIso (congrArg
-          (fun k : objScheme B S hS T' ⟶ S => Scheme.Modules.pushforward k)
-          (objHom_comp B S hS g)).symm ≪≫
+          (fun k : Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T' ⟶ S => Scheme.Modules.pushforward k)
+          (Stacks.AlgebraicGeometry.BigFppfOver.objHom_comp B S hS g)).symm ≪≫
         (Scheme.Modules.pushforwardComp
-          (objHom B (objScheme B S hS T) (contains_objScheme B S hS T) (Over.mk g.left))
-          (objHom B S hS T)).symm := by
+          (Stacks.AlgebraicGeometry.BigFppfOver.objHom B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) (Over.mk g.left))
+          (Stacks.AlgebraicGeometry.BigFppfOver.objHom B S hS T)).symm := by
   refine Eq.trans (Stacks.Mates.conjugateIsoEquiv_trans _
     (Scheme.Modules.pullbackPushforwardAdjunction
-      (objHom B (objScheme B S hS T) (contains_objScheme B S hS T) (Over.mk g.left) ≫
-        objHom B S hS T)) _ _ _) ?_
+      (Stacks.AlgebraicGeometry.BigFppfOver.objHom B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) (Over.mk g.left) ≫
+        Stacks.AlgebraicGeometry.BigFppfOver.objHom B S hS T)) _ _ _) ?_
   rw [Stacks.Scheme.Modules.conjugateIsoEquiv_pullbackCongr,
     Stacks.Scheme.Modules.conjugateIsoEquiv_pullbackComp]
 
@@ -347,32 +347,32 @@ public theorem conjugateIsoEquiv_pullbackComp_objHom {T T' : BigFppfOver B S hS}
 functors `SheafOfModules.overPullback` along the structure morphisms, the mate of
 `AlgebraicGeometry.BigFppfOver.objRestrictComp` at `g : T' ⟶ T` is the congruence isomorphism of
 `CategoryTheory.Over.w` for `g` followed by `Stacks.SheafOfModules.overPullbackComp`. -/
-public theorem conjugateIsoEquiv_objRestrictComp {T T' : BigFppfOver B S hS} (g : T' ⟶ T) :
-    conjugateIsoEquiv (objRestrictOverPullbackAdjunction B S hS T')
-        ((objRestrictOverPullbackAdjunction B S hS T).comp
-          (objRestrictOverPullbackAdjunction B (objScheme B S hS T)
-            (contains_objScheme B S hS T) (Over.mk g.left)))
-        (objRestrictComp B S hS g) =
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.conjugateIsoEquiv_objRestrictComp {T T' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (g : T' ⟶ T) :
+    conjugateIsoEquiv (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictOverPullbackAdjunction B S hS T')
+        ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrictOverPullbackAdjunction B S hS T).comp
+          (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictOverPullbackAdjunction B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T)
+            (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) (Over.mk g.left)))
+        (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictComp B S hS g) =
       Stacks.SheafOfModules.overPullbackCongr B.structureSheaf (Over.w g).symm ≪≫
         Stacks.SheafOfModules.overPullbackComp B.structureSheaf T.hom g.left := by
   refine Eq.trans (congrArg
-    (fun α => conjugateIsoEquiv (objRestrictOverPullbackAdjunction B S hS T')
-      ((objRestrictOverPullbackAdjunction B S hS T).comp
-        (objRestrictOverPullbackAdjunction B (objScheme B S hS T)
-          (contains_objScheme B S hS T) (Over.mk g.left))) α)
-    (objRestrictComp_eq B S hS g)) ?_
+    (fun α => conjugateIsoEquiv (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictOverPullbackAdjunction B S hS T')
+      ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrictOverPullbackAdjunction B S hS T).comp
+        (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictOverPullbackAdjunction B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T)
+          (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) (Over.mk g.left))) α)
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictComp_eq B S hS g)) ?_
   refine Eq.trans (Stacks.Mates.conjugateIsoEquiv_of_heq_adjunction
-    (objRestrict_eq_overMap B S hS T') (objRestrict_comp_eq_overMap_comp B S hS g) _
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_eq_overMap B S hS T') (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_comp_eq_overMap_comp B S hS g) _
     (SheafOfModules.overMapPushforwardAdj.{u} B.structureSheaf T'.hom) _
     ((SheafOfModules.overMapPushforwardAdj.{u} B.structureSheaf T.hom).comp
       (SheafOfModules.overMapPushforwardAdj.{u} B.structureSheaf g.left))
-    (objRestrictOverPullbackAdjunction_heq B S hS T')
-    (Stacks.Mates.heq_adjunction_comp (objRestrict_eq_overMap B S hS T)
-      (objRestrict_eq_overMap B (objScheme B S hS T) (contains_objScheme B S hS T)
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictOverPullbackAdjunction_heq B S hS T')
+    (Stacks.Mates.heq_adjunction_comp (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_eq_overMap B S hS T)
+      (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_eq_overMap B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)
         (Over.mk g.left)) _ _ _ _
-      (objRestrictOverPullbackAdjunction_heq B S hS T)
-      (objRestrictOverPullbackAdjunction_heq B (objScheme B S hS T)
-        (contains_objScheme B S hS T) (Over.mk g.left))) _) ?_
+      (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictOverPullbackAdjunction_heq B S hS T)
+      (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictOverPullbackAdjunction_heq B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T)
+        (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) (Over.mk g.left))) _) ?_
   exact Stacks.SheafOfModules.conjugateIsoEquiv_overMapCompIso_trans_overMapCongrIso
     B.structureSheaf T.hom g.left (Over.w g)
 

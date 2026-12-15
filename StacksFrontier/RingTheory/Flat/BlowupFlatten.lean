@@ -269,7 +269,7 @@ hypothesis `𝔪 ≠ 0`), and the finitely many charts so obtained have a common
 chart system is directed.  This is `Stacks.Flatness.BlowupFlattening.exists_stage_map_eq_family`
   instantiated at that
 system. -/
-theorem exists_chart_relGenTop_eq (hm : IsLocalRing.maximalIdeal R ≠ ⊥) (hdom : Dominates R A)
+theorem exists_chart_relGenTop_eq (hm : IsLocalRing.maximalIdeal R ≠ ⊥) (hdom : AffineBlowup.Dominates R A)
     {n r m : ℕ} (k : Fin m → (Fin r → MvPolynomial (Fin n) (valRing A))) :
     ∃ (c₀ : AdmissibleChart R A) (k₀ : Fin m → (Fin r → MvPolynomial (Fin n) (chartRing c₀))),
       relGenTop k₀ = k := by
@@ -283,7 +283,7 @@ theorem exists_chart_relGenTop_eq (hm : IsLocalRing.maximalIdeal R ≠ ⊥) (hdo
       (κ := Fin m × Fin r) c₀ fun z => k z.1 z.2
   exact ⟨c, fun j i => q (j, i), funext fun j => funext fun i => hq (j, i)⟩
 
-variable (hdom : Dominates R A)
+variable (hdom : AffineBlowup.Dominates R A)
 
 omit [IsDomain R] in
 /-- **A common denominator in `R` for finitely many polynomials over `A`.** For `R` a domain with

@@ -17,9 +17,10 @@ Galois-equivariant cohomology of the sheaf attached to `Hom(M, μ_n)`.
   `RH⁰(π₁(X_k̄), Hom(M, μ_n)) ≅ RΓ^{Gal}(X_k̄, ℱ_{Hom(M, μ_n)})`, naturally in `M`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.GroupCohomology Stacks.ContinuousCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.GroupCohomology Stacks.ContinuousCohomology
 open Stacks.GroupHomology Stacks.Frobenius
 
 universe u
@@ -27,9 +28,10 @@ universe u
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [GeometricallyConnected f] (K : Type u) [Field K] [Algebra k K]
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k))
+  [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f] (K : Type u) [Field K] [Algebra k K]
   [IsAlgClosure k K] [Algebra.IsSeparable k K]
   (y : GeometricPoint (fieldBaseChange (Over.mk f) K)) (Λ : Type) [Ring Λ] [Finite Λ]
 
@@ -38,8 +40,8 @@ discrete `Λᵐᵒᵖ`-modules with a continuous action of `Aut(k̄/k)`: the coh
 of Tag 03VM (`AlgebraicGeometry.geometricGaloisDerivedInvariantsIso`) at the coefficient ring
 `Λᵐᵒᵖ`, applied to `Hom(M, μ_n)` (`AlgebraicGeometry.cyclotomicDual`). -/
 def geometricDualDerivedInvariantsIso (hΛ : IsUnit ((Nat.card Λ : ℕ) : k))
-    (hP : ¬ ∃ e : fieldBaseChange (Over.mk f) K ≅ projectiveSpaceOver 1 (Spec (.of K)),
-      e.hom ≫ (projectiveSpaceOver 1 (Spec (.of K)) ↘ Spec (.of K)) =
+    (hP : ¬ ∃ e : fieldBaseChange (Over.mk f) K ≅ projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of K)),
+      e.hom ≫ (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of K)) ↘ AlgebraicGeometry.Spec (.of K)) =
         pullback.snd (Over.mk f).hom (specAlgebraMap k K)) :
     letI := connectedSpace_of_isCurve B X f
     letI := connectedSpace_fieldBaseChange f K
@@ -77,8 +79,8 @@ def zmodNatCardAlgebra : Algebra (ZMod (Nat.card Λ)) Λ :=
 previous isomorphism followed by `ℱ_{Hom(M, μ_n)} ≅ ℋom(ℱ_M, μ_n)`
 (`AlgebraicGeometry.representationSheafHomOpNatIso`), as sheaves of `Λᵐᵒᵖ`-modules. -/
 def geometricDualDerivedInvariantsHomOpIso (hΛ : IsUnit ((Nat.card Λ : ℕ) : k))
-    (hP : ¬ ∃ e : fieldBaseChange (Over.mk f) K ≅ projectiveSpaceOver 1 (Spec (.of K)),
-      e.hom ≫ (projectiveSpaceOver 1 (Spec (.of K)) ↘ Spec (.of K)) =
+    (hP : ¬ ∃ e : fieldBaseChange (Over.mk f) K ≅ projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of K)),
+      e.hom ≫ (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of K)) ↘ AlgebraicGeometry.Spec (.of K)) =
         pullback.snd (Over.mk f).hom (specAlgebraMap k K)) :
     letI := connectedSpace_of_isCurve B X f
     letI := connectedSpace_fieldBaseChange f K
@@ -106,8 +108,8 @@ def geometricDualDerivedInvariantsHomOpIso (hΛ : IsUnit ((Nat.card Λ : ℕ) : 
 naturally in `M`: the group side of the derived clause of Tag 03VM, in the form in which it meets
 the derived Poincaré duality. -/
 def geometricDerivedHomologyTwistGaloisIso (hΛ : IsUnit ((Nat.card Λ : ℕ) : k))
-    (hP : ¬ ∃ e : fieldBaseChange (Over.mk f) K ≅ projectiveSpaceOver 1 (Spec (.of K)),
-      e.hom ≫ (projectiveSpaceOver 1 (Spec (.of K)) ↘ Spec (.of K)) =
+    (hP : ¬ ∃ e : fieldBaseChange (Over.mk f) K ≅ projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of K)),
+      e.hom ≫ (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of K)) ↘ AlgebraicGeometry.Spec (.of K)) =
         pullback.snd (Over.mk f).hom (specAlgebraMap k K)) :
     letI := connectedSpace_of_isCurve B X f
     letI := connectedSpace_fieldBaseChange f K
@@ -173,7 +175,7 @@ def geometricGaloisCompactSupportDerived :
     DerivedCategory.Plus.ι ⋙
     (discreteToCompletedGroupAlgebra.{0, u, u + 1} Λ (K ≃ₐ[k] K)).mapDerivedCategory
 
-omit [Smooth f] [GeometricallyConnected f] in
+omit [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f] in
 /-- The left-hand side at `ρ` is `RΓ^{Gal}_c(X_k̄, ℱ_ρ)`, by definition. -/
 theorem geometricGaloisCompactSupportDerived_obj
     (M : letI := connectedSpace_of_isCurve B X f
@@ -223,3 +225,4 @@ def geometricGaloisDualCohomology :
 end AlgebraicGeometry
 
 end
+end Stacks

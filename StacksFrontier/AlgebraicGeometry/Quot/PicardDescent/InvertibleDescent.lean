@@ -33,15 +33,17 @@ and invertibility descends along fpqc coverings of schemes.
   quasi-coherent module on an algebraic space descends along fpqc coverings.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Invertibility of a quasi-coherent module descends along fpqc coverings.**  Let `𝓕` be a
 quasi-coherent `𝒪_X`-module on an algebraic space `X` and let `{f i : X i ⟶ X}` be an fpqc
@@ -49,13 +51,13 @@ covering such that every pullback `(f i)^*𝓕` is invertible.  Then `𝓕` is i
 theorem isInvertibleModule_of_pullback_isFpqcCovering
     {I : Type v} {X : AlgebraicSpaces B S hS} {Xi : I → AlgebraicSpaces B S hS}
     (f : ∀ i, Xi i ⟶ X) (hf : IsFpqcCovering B S hS fun i ↦ (f i).hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (hinv : ∀ i, IsInvertibleModule (Xi i) ((modulePullback B S hS (f i)).obj F)) :
     IsInvertibleModule X F := by
   refine (isInvertibleModule_iff_isFiniteLocallyFreeOfRank_one F).2 ?_
   refine (RingedSite.isFiniteLocallyFreeOfRank_iff_exists_cover
       (smallEtaleRingedSite B S hS X.obj X.property) F 1).2
-    ⟨{T : SmallEtale B S hS X.obj // IsAffine (chartScheme T)}, fun T ↦ T.val,
+    ⟨{T : SmallEtale B S hS X.obj // AlgebraicGeometry.IsAffine (chartScheme T)}, fun T ↦ T.val,
       SmallEtale.coversTop_affineCharts B S hS X.obj, ?_⟩
   rintro ⟨A, hA⟩
   refine isFiniteLocallyFreeOfRank_over_of_isFiniteLocallyFreeOfRank_chartSchemeModule B S hS X
@@ -67,7 +69,7 @@ theorem isInvertibleModule_of_pullback_isFpqcCovering
     obtain ⟨E, _, hmem, hfactor⟩ :=
       hf.2 (⟨(SmallEtale.toOver B S hS X.obj).obj A, hA⟩ : BigAffineFppf B S hS) A.obj.hom
     have hmem' : (E.map (BigAffineFppf.toScheme B S hS)).presieve₀ ∈
-        Scheme.fpqcPrecoverage (chartScheme A) := by
+        AlgebraicGeometry.Scheme.fpqcPrecoverage (chartScheme A) := by
       rw [PreZeroHypercover.presieve₀_map]
       exact hmem
     refine Stacks.Picard.isInvertible_of_pullback_fpqcCover _ inferInstance
@@ -78,12 +80,12 @@ theorem isInvertibleModule_of_pullback_isFpqcCovering
     let g : T' ⟶ (SmallEtale.toOver B S hS X.obj).obj A :=
       (BigAffineFppf.inclusion B S hS).map (E.f j)
     change Stacks.SheafOfModules.IsInvertible _ _
-      ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj
         (chartSchemeModule B S hS X F hF A))
     set abar : (⟨yoneda.obj T', isAlgebraicSpace_yoneda B S hS T'⟩ : AlgebraicSpaces B S hS) ⟶
         Xi i := ObjectProperty.homMk a with habar
     have : SheafOfModules.IsQuasicoherent
-        ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj
           (chartSchemeModule B S hS X F hF A)) :=
       Stacks.SheafOfModules.schemePullback_isQuasicoherent _ _
     have hA' : IsInvertibleModule _
@@ -102,7 +104,7 @@ theorem isInvertibleModule_of_pullback_isFpqcCovering
         ((modulePullbackCompIso B S hS abar (f i)).app F) hA'
     let eF : (representedSmallEtaleModuleEquivalence B S hS
           ((SmallEtale.toOver B S hS X.obj).obj A)).functor.obj
-          ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+          ((SmallEtale.associatedModule (associatedBigEtaleSite B)
             (chartScheme A) ((SmallEtale.toOver B S hS X.obj).obj A).left.property).obj
             (chartSchemeModule B S hS X F hF A)) ≅
         (modulePullback B S hS (chartToSpace B S hS X A)).obj F :=
@@ -114,9 +116,9 @@ theorem isInvertibleModule_of_pullback_isFpqcCovering
         ((modulePullbackIsoEtaleModulePullback B S hS (chartToSpace B S hS X A)
           (isEtale_chartToSpace B S hS X A)).app F).symm
     have hC : IsInvertibleModule _ (representedSmallEtaleModule B S hS T'
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj T') T'.left.property).obj
-          ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj
             (chartSchemeModule B S hS X F hF A)))) :=
       isInvertibleModule_of_iso
         (representedAssociatedModulePullbackIso B S hS g
@@ -128,13 +130,14 @@ theorem isInvertibleModule_of_pullback_isFpqcCovering
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj T') T'.left.property _
       ((isFiniteLocallyFreeOfRank_representedSmallEtaleModule_iff B S hS T' _ 1).1
         ((isInvertibleModule_iff_isFiniteLocallyFreeOfRank_one _).1 hC))
-  have : Stacks.SheafOfModules.IsInvertible (chartScheme A).zariskiRingedSite.O.obj
-      (Stacks.SheafOfModules.Tensor.ringSheaf (chartScheme A).zariskiRingedSite.O).property
+  have : Stacks.SheafOfModules.IsInvertible (AlgebraicGeometry.Scheme.zariskiRingedSite (chartScheme A)).O.obj
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite (chartScheme A)).O).property
       (chartSchemeModule B S hS X F hF A) := hMinv
   exact RingedSite.isFiniteLocallyFreeOfRank_one_of_isInvertible'
-    (chartScheme A).zariskiRingedSite _
+    (AlgebraicGeometry.Scheme.zariskiRingedSite (chartScheme A)) _
     (Stacks.Picard.ZariskiSite.schemeRingedSite_isLocallyRinged (chartScheme A))
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -67,6 +67,7 @@ colimits by lifting through the underlying `ModuleCat K`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe v u w
@@ -1008,3 +1009,4 @@ theorem AlgebraicStructureType.isTypeOfAlgebraicStructure (A : AlgebraicStructur
     hasFilteredColimits := inferInstance
     preservesFilteredColimits := inferInstance
     reflectsIsomorphisms := inferInstance }
+end Stacks

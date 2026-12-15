@@ -101,7 +101,7 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
 
 /-- A covering of a quasi-compact object has a finite subfamily which is still a covering. -/
 theorem exists_finite_restrictIndex_sieve₀_mem {U : C}
-    (hU : J.IsQuasiCompactObject U) (𝒰 : PreZeroHypercover.{max u₁ v₁} U)
+    (hU : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J U)) (𝒰 : PreZeroHypercover.{max u₁ v₁} U)
     (h𝒰 : 𝒰.sieve₀ ∈ J U) :
     ∃ T : Set 𝒰.I₀, T.Finite ∧
       (𝒰.restrictIndex (Subtype.val : T → 𝒰.I₀)).sieve₀ ∈ J U := by
@@ -182,7 +182,7 @@ is already an epimorphism, i.e. the sequence of the source is exact at `j_{U!} O
 @[stacks 0G1W "the surjectivity half: a finite subfamily of a covering of a quasi-compact
   object already gives an epimorphism onto the extension by zero"]
 theorem exists_finite_epi_sigmaDesc_extensionByZeroUnitMap {U : C}
-    (hU : J.IsQuasiCompactObject U) (𝒰 : PreZeroHypercover.{max u₁ v₁} U)
+    (hU : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J U)) (𝒰 : PreZeroHypercover.{max u₁ v₁} U)
     (h𝒰 : 𝒰.sieve₀ ∈ J U) :
     ∃ T : Set 𝒰.I₀, T.Finite ∧
       Epi (Sigma.desc fun i : T => extensionByZeroUnitMap.{u₁, v₁, w, t} R (𝒰.f i.val)) := by

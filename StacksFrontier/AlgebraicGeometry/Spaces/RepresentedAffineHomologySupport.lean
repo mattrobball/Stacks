@@ -25,6 +25,7 @@ of the cohomology sheaves `Hⁱ(E)` with the supports of the `R`-modules `Hⁱ(R
 * `AlgebraicGeometry.Space.pointsEquivScheme_symm_mem_of_mem_support_homology`
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.moduleChartSections
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -32,23 +33,24 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 attribute [local instance] HasDerivedCategory.standard
 
 section Chart
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- A point of an affine chart whose prime lies in the support of a module linearly isomorphic to
 the sections over the chart of a quasi-coherent module lies in the support of its restriction. -/
 theorem mem_supp_restrictToChart_of_linearEquiv (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) (A : SmallEtale B S hS X.obj) [IsAffine (chartScheme A)]
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (A : SmallEtale B S hS X.obj) [AlgebraicGeometry.IsAffine (chartScheme A)]
     {N : Type u} [AddCommGroup N] {_ : Module Γ(chartScheme A, ⊤) N}
     (ψ : M.val.obj (op A) ≃ₗ[Γ(chartScheme A, ⊤)] N) (x : chartScheme A)
     (hx : (chartScheme A).isoSpec.hom x ∈ Module.support Γ(chartScheme A, ⊤) N) :
@@ -76,8 +78,8 @@ theorem smul_eq_zero_of_linearEquiv (M : Modules.{u, u} B S hS X.obj X.property)
 
 end Chart
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
 
 /-- The sections over the self chart of `Hⁱ(E)` are `Hⁱ(RΓ(E))`, linearly over `Γ(U, 𝒪)`. -/
 def selfChartHomologyIso
@@ -89,7 +91,7 @@ def selfChartHomologyIso
   (selfChartSectionsIso B S hS U).app _ ≪≫
     (representedAffineDerivedSectionsHomologyIso B S hS U E hE i).symm
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)] in
 /-- On the self chart, `pointsMap` of the chart morphism is the identification of points. -/
 theorem pointsMap_selfChart (y : (BigFppfOver.toScheme B S hS).obj U) :
     pointsMap B S hS (yoneda.obj ((SmallEtale.toOver B S hS (yoneda.obj U)).obj
@@ -114,9 +116,9 @@ theorem cohomologySupportedOn_range_idealQuotientSpecMap
   intro i p hp
   let X : AlgebraicSpaces B S hS := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩
   let F := (DerivedCategory.homologyFunctor _ i).obj E
-  have hFq : F.IsQuasicoherentOnSite := hE i
-  have : IsAffine (chartScheme (selfChart B S hS U)) :=
-    inferInstanceAs (IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+  have hFq : (SheafOfModules.IsQuasicoherentOnSite F) := hE i
+  have : AlgebraicGeometry.IsAffine (chartScheme (selfChart B S hS U)) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
   let y := pointsEquivScheme B S hS U p
   have hpy := pointsMap_selfChart B S hS U y
   rw [Equiv.symm_apply_apply] at hpy
@@ -149,9 +151,9 @@ theorem pointsEquivScheme_symm_mem_of_mem_support_homology
     (pointsEquivScheme B S hS U).symm x ∈ T := by
   let X : AlgebraicSpaces B S hS := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩
   let M := (DerivedCategory.homologyFunctor _ i).obj E
-  have hMq : M.IsQuasicoherentOnSite := hE i
-  have : IsAffine (chartScheme (selfChart B S hS U)) :=
-    inferInstanceAs (IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+  have hMq : (SheafOfModules.IsQuasicoherentOnSite M) := hE i
+  have : AlgebraicGeometry.IsAffine (chartScheme (selfChart B S hS U)) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
   have hxM : x ∈ SheafOfModules.supp (restrictToChart B S hS X.property M (selfChart B S hS U)) :=
     mem_supp_restrictToChart_of_linearEquiv B S hS X M hMq (selfChart B S hS U)
       (selfChartHomologyIso B S hS U E hE i).toLinearEquiv x hx
@@ -163,3 +165,4 @@ theorem pointsEquivScheme_symm_mem_of_mem_support_homology
 end AlgebraicGeometry.Space
 
 end
+end Stacks

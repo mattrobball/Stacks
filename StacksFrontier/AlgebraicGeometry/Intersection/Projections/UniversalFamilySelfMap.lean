@@ -65,9 +65,10 @@ glueings of one object.
 * [Stacks Project, Tag 07ZG](https://stacks.math.columbia.edu/tag/07ZG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.SymGraded
 open Stacks.AlgebraicGeometry.ProjectiveSpaceSections
 
@@ -81,7 +82,7 @@ variable (k V : Type u) [Field k] [AddCommGroup V] [Module k V] [Module.Finite k
 /-- **The product `𝐏 × 𝐏(V)`** of Tag 0B2W's display: the fibre product of the parameter space
 `𝐏 = 𝐏(Eᵛ)` with the projective space of `V`, over `Spec k`. -/
 abbrev universalProductSpace : Scheme.{u} :=
-  pullback (projectiveSpaceOfModuleToSpec k (dualEndSpace k V))
+  Limits.pullback (projectiveSpaceOfModuleToSpec k (dualEndSpace k V))
     (schemeProjectiveBundle (AlgebraicGeometry.tilde (ModuleCat.of (CommRingCat.of k) V))
       (isQuasicoherentPieces_of_isQuasicoherent _)).toBase
 
@@ -166,3 +167,4 @@ theorem exists_iso_universalEndFamily_selfMap :
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

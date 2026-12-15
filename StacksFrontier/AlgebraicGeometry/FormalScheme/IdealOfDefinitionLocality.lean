@@ -56,11 +56,13 @@ ideals of definition this is part of the first half.
 * [Stacks Project, Tag 0AIW](https://stacks.math.columbia.edu/tag/0AIW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 
 namespace AlgebraicGeometry.LocallyTopologicallyRingedSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -146,3 +148,4 @@ theorem isFundamentalSystemOfIdealsOfDefinitionOn_of_cover_of_isFormalScheme {X 
 end AlgebraicGeometry.LocallyTopologicallyRingedSpace
 
 end
+end Stacks

@@ -76,7 +76,7 @@ the definition, is not needed to form the limit, exactly as for the ordinary var
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
@@ -84,7 +84,7 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
 
 /-- The reduction `ℤ_[ℓ] → ℤ/ℓⁿ⁺¹ℤ` is the next one followed by the quotient map of coefficient
 rings. -/
@@ -96,23 +96,23 @@ public theorem toZModPow_succ_comp [Fact ℓ.Prime] (n : ℕ) :
 variable [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
   ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+variable [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+  HasWeakSheafify ((topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.obj X.property)
+  (topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-variable [IsNoetherian X.obj] [Fact ℓ.Prime]
+variable [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
 
 /-! ### The finite levels as sheaves of `ℤ_[ℓ]`-modules -/
 
 /-- The level `n` of an ℓ-adic sheaf, read as a sheaf of `ℤ_[ℓ]`-modules through the reduction
 `ℤ_[ℓ] → ℤ/ℓⁿ⁺¹ℤ`. -/
 public def LAdicSheaf.padicLevel (F : LAdicSheaf B X ℓ) (n : ℕ) :
-    Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} ℤ_[ℓ]) :=
-  (sheafCompose (SmallEtale.topology B X.obj X.property)
+    Sheaf (topology B X.obj X.property) (ModuleCat.{u + 1} ℤ_[ℓ]) :=
+  (sheafCompose (topology B X.obj X.property)
     (ModuleCat.restrictScalars.{u + 1, 0, 0} (PadicInt.toZModPow (n + 1)))).obj (F.level n)
 
 /-- The transition map of an ℓ-adic sheaf, read on the levels as sheaves of `ℤ_[ℓ]`-modules:
@@ -120,10 +120,10 @@ restricting the scalars of a level to the coefficient ring of the previous one l
 `ℤ_[ℓ]`-module structure unchanged, so the transition goes from level `n + 1` to level `n`. -/
 public def LAdicSheaf.padicTransition (F : LAdicSheaf B X ℓ) (n : ℕ) :
     LAdicSheaf.padicLevel B X ℓ F (n + 1) ⟶ LAdicSheaf.padicLevel B X ℓ F n :=
-  (sheafCompose (SmallEtale.topology B X.obj X.property)
+  (sheafCompose (topology B X.obj X.property)
         (ModuleCat.restrictScalars.{u + 1, 0, 0} (PadicInt.toZModPow (n + 2)))).map
       (F.transition n) ≫
-    (sheafCompose_map (SmallEtale.topology B X.obj X.property)
+    (sheafCompose_map (topology B X.obj X.property)
       (ModuleCat.restrictScalarsComp'.{u + 1} (PadicInt.toZModPow (n + 2))
         (finiteLevelRingHom ℓ n) (PadicInt.toZModPow (n + 1))
         (toZModPow_succ_comp ℓ n)).inv).app (F.level n)
@@ -132,7 +132,7 @@ public def LAdicSheaf.padicTransition (F : LAdicSheaf B X ℓ) (n : ℕ) :
 of the ℓ-adic sheaf. -/
 @[simp]
 public theorem LAdicSheaf.padicTransition_hom_app_apply (F : LAdicSheaf B X ℓ) (n : ℕ)
-    (V : (SmallEtale B X.obj X.property)ᵒᵖ) (x : (F.level (n + 1)).obj.obj V) :
+    (V : (AlgebraicGeometry.SmallEtale B X.obj X.property)ᵒᵖ) (x : (F.level (n + 1)).obj.obj V) :
     ((LAdicSheaf.padicTransition B X ℓ F n).hom.app V).hom x =
       ((F.transition n).hom.app V).hom x :=
   rfl
@@ -141,16 +141,16 @@ public theorem LAdicSheaf.padicTransition_hom_app_apply (F : LAdicSheaf B X ℓ)
 
 variable (k : Type u) [Field k] (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f))
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- **Stacks Project, Tag 0GJZ.** Compactly supported étale cohomology `Hⁱ_c(X, -)` of a sheaf
 of `ℤ_[ℓ]`-modules on the small étale site of Stacks 021B of a separated finite type
 `k`-scheme `X`, through a compactification `j`. -/
 @[sga "7 XXII 3.4"]
 public def compactlySupportedPadicCohomology (i : ℤ) :
-    Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} ℤ_[ℓ]) ⥤
+    Sheaf (topology B X.obj X.property) (ModuleCat.{u + 1} ℤ_[ℓ]) ⥤
       ModuleCat.{u + 1} ℤ_[ℓ] :=
-  (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor ⋙
+  (sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor ⋙
     DerivedCategory.Plus.singleFunctor (EtaleModules.{u, 0} ℤ_[ℓ] X.obj) 0 ⋙
     compactlySupportedCohomologyGroup.{u, 0} k f j ℤ_[ℓ] i
 

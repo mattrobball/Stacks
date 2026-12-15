@@ -73,11 +73,12 @@ that `x₀` lies over the residue field is therefore not needed.
 * [Stacks Project, Tag 07W6](https://stacks.math.columbia.edu/tag/07W6)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w u₁ v₁ u₂ v₂ u₃ v₃
 
@@ -710,3 +711,4 @@ end LinearComposition
 end Deformation
 
 end
+end Stacks

@@ -47,23 +47,25 @@ many covers, and the stabilizers meeting it are produced by one product of cover
 * [Stacks Project, Tag 03VF](https://stacks.math.columbia.edu/tag/03VF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.EtaleFundamentalGroup
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 03VE.** A subgroup of the étale fundamental group is open if it is
 the stabilizer of a point of the geometric fibre of some finite étale cover. -/
 @[stacks 03VE]
-public abbrev IsOpenSubgroup {X : Scheme.{u}} [ConnectedSpace X]
+public abbrev IsOpenSubgroup {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X]
     (x : GeometricPoint X) (H : Subgroup (EtaleFundamentalGroup X x)) : Prop :=
   ∃ (Y : FiniteEtaleOver X) (y : (finiteEtaleFiberFunctor x).obj Y),
     H = MulAction.stabilizer (EtaleFundamentalGroup X x) y
 
-variable {X : Scheme.{u}} [ConnectedSpace X] {x : GeometricPoint X}
+variable {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X] {x : GeometricPoint X}
 
 /-- The stabilizer of a point of a geometric fibre is an open subset of `π₁(X, x)`: it is the
 preimage of a point of a discrete space under a continuous evaluation map. -/
@@ -74,11 +76,11 @@ private lemma isOpen_stabilizer (Y : FiniteEtaleOver X)
   let (Z : FiniteEtaleOver X) : TopologicalSpace ((finiteEtaleFiberFunctor x).obj Z) := ⊥
   let (Z : FiniteEtaleOver X) : DiscreteTopology ((finiteEtaleFiberFunctor x).obj Z) := ⟨rfl⟩
   have h1 : Continuous fun σ : EtaleFundamentalGroup X x ↦
-      componentEmbedding (finiteEtaleFiberFunctor x) σ := continuous_induced_dom
+      CategoryTheory.componentEmbedding (finiteEtaleFiberFunctor x) σ := continuous_induced_dom
   have h2 : Continuous fun σ : EtaleFundamentalGroup X x ↦
-      componentEmbedding (finiteEtaleFiberFunctor x) σ Y := (continuous_apply Y).comp h1
+      CategoryTheory.componentEmbedding (finiteEtaleFiberFunctor x) σ Y := (continuous_apply Y).comp h1
   have h3 : Continuous fun σ : EtaleFundamentalGroup X x ↦
-      ((componentEmbedding (finiteEtaleFiberFunctor x) σ Y :
+      ((CategoryTheory.componentEmbedding (finiteEtaleFiberFunctor x) σ Y :
         Equiv.Perm ((finiteEtaleFiberFunctor x).obj Y)) :
         (finiteEtaleFiberFunctor x).obj Y → (finiteEtaleFiberFunctor x).obj Y) :=
     continuous_induced_dom.comp h2
@@ -160,7 +162,7 @@ of a connected scheme, the open subgroups — the stabilizers of points of geome
 a fundamental system of neighbourhoods of the identity. -/
 @[stacks 03VF "(1) the open subgroups are a neighbourhood basis of the identity; that each of \
 them is an open subset is `isOpen_coe_of_isOpenSubgroup`, and (2) and (3) are not covered here"]
-theorem nhds_one_hasBasis_isOpenSubgroup (X : Scheme.{u}) [ConnectedSpace X]
+theorem nhds_one_hasBasis_isOpenSubgroup (X : AlgebraicGeometry.Scheme.{u}) [ConnectedSpace X]
     (x : GeometricPoint X) :
     (nhds (1 : EtaleFundamentalGroup X x)).HasBasis (IsOpenSubgroup x)
       fun H ↦ (H : Set (EtaleFundamentalGroup X x)) := by
@@ -169,7 +171,7 @@ theorem nhds_one_hasBasis_isOpenSubgroup (X : Scheme.{u}) [ConnectedSpace X]
   let (Z : FiniteEtaleOver X) : DiscreteTopology ((finiteEtaleFiberFunctor x).obj Z) := ⟨rfl⟩
   refine Filter.hasBasis_iff.mpr fun V ↦ ⟨fun hV ↦ ?_, ?_⟩
   · obtain ⟨U, hU, hUV⟩ :=
-      (mem_nhds_induced (componentEmbedding (finiteEtaleFiberFunctor x)) 1 V).mp hV
+      (mem_nhds_induced (CategoryTheory.componentEmbedding (finiteEtaleFiberFunctor x)) 1 V).mp hV
     rw [map_one, nhds_pi, Filter.mem_pi] at hU
     obtain ⟨I, hIfin, t, ht, hIt⟩ := hU
     have : Finite ↥I := hIfin.to_subtype
@@ -177,7 +179,7 @@ theorem nhds_one_hasBasis_isOpenSubgroup (X : Scheme.{u}) [ConnectedSpace X]
       MulAction.stabilizer (EtaleFundamentalGroup X x) p.2,
       isOpenSubgroup_iInf fun p ↦ ⟨_, p.2, rfl⟩, fun σ hσ ↦ ?_⟩
     refine hUV (hIt fun Z hZ ↦ ?_)
-    have hone : componentEmbedding (finiteEtaleFiberFunctor x) σ Z = 1 := by
+    have hone : CategoryTheory.componentEmbedding (finiteEtaleFiberFunctor x) σ Z = 1 := by
       ext s
       exact MulAction.mem_stabilizer_iff.mp (Subgroup.mem_iInf.mp hσ ⟨⟨Z, hZ⟩, s⟩)
     rw [hone]
@@ -188,3 +190,4 @@ theorem nhds_one_hasBasis_isOpenSubgroup (X : Scheme.{u}) [ConnectedSpace X]
 end AlgebraicGeometry.EtaleFundamentalGroup
 
 end
+end Stacks

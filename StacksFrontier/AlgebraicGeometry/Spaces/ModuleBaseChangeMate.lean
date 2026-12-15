@@ -91,178 +91,178 @@ namespace AlgebraicGeometry.Space
 /-- The transport along an equality of functors, componentwise, is the canonical identification
 of the two functors.  The componentwise form is a projection out of an explicit structure and so
 reduces, which the canonical identification does not while the equality is a variable. -/
-theorem eqToHom_eq_transportNatTrans {A C : Type*} [Category A] [Category C] {F G : A ⥤ C}
+theorem _root_.Stacks.AlgebraicGeometry.Space.eqToHom_eq_transportNatTrans {A C : Type*} [Category A] [Category C] {F G : A ⥤ C}
     (e : F = G) : eqToHom e = transportNatTrans e := by
   subst e
   ext M
   simp [transportNatTrans]
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 section Conjugate
 
-variable {X Y Z : AlgebraicSpaces B S hS}
+variable {X Y Z : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- **The comparison of direct images along a composite is the conjugate of the comparison of
 inverse images.**  The inverse image comparison of **Stacks 03LU** is the comparison of left
 adjoints induced by the direct image comparison, and the conjugate of such a comparison is the
 morphism it was induced by. -/
-theorem conjugateEquiv_modulePullbackCompIso_inv (f : X ⟶ Y) (g : Y ⟶ Z) :
-    conjugateEquiv ((modulePullbackAdjunction B S hS g).comp (modulePullbackAdjunction B S hS f))
-        (modulePullbackAdjunction B S hS (f ≫ g)) (modulePullbackCompIso B S hS f g).inv =
-      (modulePushforwardCompIso B S hS f g).hom := by
-  rw [modulePullbackCompIso_eq_leftAdjointCompIso]
+theorem _root_.Stacks.AlgebraicGeometry.Space.conjugateEquiv_modulePullbackCompIso_inv (f : X ⟶ Y) (g : Y ⟶ Z) :
+    conjugateEquiv ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS g).comp (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f))
+        (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS (f ≫ g)) (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS f g).inv =
+      (Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso B S hS f g).hom := by
+  rw [Stacks.AlgebraicGeometry.Space.modulePullbackCompIso_eq_leftAdjointCompIso]
   exact Adjunction.conjugateEquiv_leftAdjointCompIso_inv _ _ _ _
 
 /-- The conjugate of the forward direction of the comparison of inverse images along a composite
 is the inverse of the comparison of direct images. -/
-theorem conjugateEquiv_modulePullbackCompIso_hom (f : X ⟶ Y) (g : Y ⟶ Z) :
-    conjugateEquiv (modulePullbackAdjunction B S hS (f ≫ g))
-        ((modulePullbackAdjunction B S hS g).comp (modulePullbackAdjunction B S hS f))
-        (modulePullbackCompIso B S hS f g).hom =
-      (modulePushforwardCompIso B S hS f g).inv := by
-  refine (Iso.comp_hom_eq_id (modulePushforwardCompIso B S hS f g)).1 ?_
-  rw [← conjugateEquiv_modulePullbackCompIso_inv f g, conjugateEquiv_comp]
+theorem _root_.Stacks.AlgebraicGeometry.Space.conjugateEquiv_modulePullbackCompIso_hom (f : X ⟶ Y) (g : Y ⟶ Z) :
+    conjugateEquiv (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS (f ≫ g))
+        ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS g).comp (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f))
+        (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS f g).hom =
+      (Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso B S hS f g).inv := by
+  refine (Iso.comp_hom_eq_id (Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso B S hS f g)).1 ?_
+  rw [← Stacks.AlgebraicGeometry.Space.conjugateEquiv_modulePullbackCompIso_inv f g, conjugateEquiv_comp]
   simp
 
 end Conjugate
 
 section Square
 
-variable {X Y X' Y' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y')
+variable {X Y X' Y' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y')
     (g' : X' ⟶ X)
 
 /-- The comparison of the two composite direct images around a commutative square is the
 conjugate of the comparison of the two composite inverse images. -/
-theorem conjugateEquiv_modulePullbackSquareComparison_inv (comm : g' ≫ f = f' ≫ g) :
-    conjugateEquiv ((modulePullbackAdjunction B S hS f).comp
-          (modulePullbackAdjunction B S hS g'))
-        ((modulePullbackAdjunction B S hS g).comp (modulePullbackAdjunction B S hS f'))
-        (modulePullbackSquareComparison f g f' g' comm).inv =
-      (modulePushforwardCompIso B S hS g' f).hom ≫
-        eqToHom (congrArg (fun k : X' ⟶ Y => modulePushforward B S hS k) comm) ≫
-        (modulePushforwardCompIso B S hS f' g).inv := by
-  have hα : (modulePullbackSquareComparison f g f' g' comm).inv =
-      (modulePullbackCompIso B S hS f' g).hom ≫
-        eqToHom (congrArg (fun k : X' ⟶ Y => modulePullback B S hS k) comm).symm ≫
-        (modulePullbackCompIso B S hS g' f).inv := by
-    rw [modulePullbackSquareComparison]
+theorem _root_.Stacks.AlgebraicGeometry.Space.conjugateEquiv_modulePullbackSquareComparison_inv (comm : g' ≫ f = f' ≫ g) :
+    conjugateEquiv ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f).comp
+          (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS g'))
+        ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS g).comp (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f'))
+        (Stacks.AlgebraicGeometry.Space.modulePullbackSquareComparison f g f' g' comm).inv =
+      (Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso B S hS g' f).hom ≫
+        eqToHom (congrArg (fun k : X' ⟶ Y => Stacks.AlgebraicGeometry.Space.modulePushforward B S hS k) comm) ≫
+        (Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso B S hS f' g).inv := by
+  have hα : (Stacks.AlgebraicGeometry.Space.modulePullbackSquareComparison f g f' g' comm).inv =
+      (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS f' g).hom ≫
+        eqToHom (congrArg (fun k : X' ⟶ Y => Stacks.AlgebraicGeometry.Space.modulePullback B S hS k) comm).symm ≫
+        (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS g' f).inv := by
+    rw [Stacks.AlgebraicGeometry.Space.modulePullbackSquareComparison]
     simp
-  rw [hα, ← conjugateEquiv_comp _ (modulePullbackAdjunction B S hS (f' ≫ g)),
-    ← conjugateEquiv_comp _ (modulePullbackAdjunction B S hS (g' ≫ f)),
-    conjugateEquiv_modulePullbackCompIso_inv, conjugateEquiv_eqToHom_modulePullback comm,
-    conjugateEquiv_modulePullbackCompIso_hom, Category.assoc]
+  rw [hα, ← conjugateEquiv_comp _ (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS (f' ≫ g)),
+    ← conjugateEquiv_comp _ (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS (g' ≫ f)),
+    Stacks.AlgebraicGeometry.Space.conjugateEquiv_modulePullbackCompIso_inv, Stacks.AlgebraicGeometry.Space.conjugateEquiv_eqToHom_modulePullback comm,
+    Stacks.AlgebraicGeometry.Space.conjugateEquiv_modulePullbackCompIso_hom, Category.assoc]
 
 /-- **The base change map is the mate of the comparison of the two composite inverse images**
 around the square, under the two adjunctions of the vertical morphisms.  It is defined as the
 mate of the comparison of the two composite direct images under the two adjunctions of the
 horizontal morphisms, and the two descriptions agree because iterating the mates operation on a
 square all of whose four functors are left adjoints gives the conjugate. -/
-theorem moduleBaseChangeMap_eq_mateEquiv (comm : g' ≫ f = f' ≫ g) :
-    moduleBaseChangeMap f g f' g' comm =
-      mateEquiv (modulePullbackAdjunction B S hS f) (modulePullbackAdjunction B S hS f')
-        (TwoSquare.mk (modulePullback B S hS g) (modulePullback B S hS f)
-          (modulePullback B S hS f') (modulePullback B S hS g')
-          (modulePullbackSquareComparison f g f' g' comm).inv) := by
-  refine (mateEquiv (modulePullbackAdjunction B S hS g')
-    (modulePullbackAdjunction B S hS g)).injective ?_
-  rw [moduleBaseChangeMap, Equiv.apply_symm_apply]
-  exact ((iterated_mateEquiv_conjugateEquiv (modulePullbackAdjunction B S hS f)
-        (modulePullbackAdjunction B S hS f') (modulePullbackAdjunction B S hS g)
-        (modulePullbackAdjunction B S hS g') _).trans
-      (conjugateEquiv_modulePullbackSquareComparison_inv f g f' g' comm)).symm
+theorem _root_.Stacks.AlgebraicGeometry.Space.moduleBaseChangeMap_eq_mateEquiv (comm : g' ≫ f = f' ≫ g) :
+    Stacks.AlgebraicGeometry.Space.moduleBaseChangeMap f g f' g' comm =
+      mateEquiv (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f) (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f')
+        (TwoSquare.mk (Stacks.AlgebraicGeometry.Space.modulePullback B S hS g) (Stacks.AlgebraicGeometry.Space.modulePullback B S hS f)
+          (Stacks.AlgebraicGeometry.Space.modulePullback B S hS f') (Stacks.AlgebraicGeometry.Space.modulePullback B S hS g')
+          (Stacks.AlgebraicGeometry.Space.modulePullbackSquareComparison f g f' g' comm).inv) := by
+  refine (mateEquiv (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS g')
+    (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS g)).injective ?_
+  rw [Stacks.AlgebraicGeometry.Space.moduleBaseChangeMap, Equiv.apply_symm_apply]
+  exact ((iterated_mateEquiv_conjugateEquiv (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f)
+        (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f') (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS g)
+        (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS g') _).trans
+      (Stacks.AlgebraicGeometry.Space.conjugateEquiv_modulePullbackSquareComparison_inv f g f' g' comm)).symm
 
 /-- The comparison of the two composite inverse images around a square, backwards, written out as
 its three factors. -/
-theorem modulePullbackSquareComparison_inv_eq (comm : g' ≫ f = f' ≫ g) :
-    (modulePullbackSquareComparison f g f' g' comm).inv =
-      (modulePullbackCompIso B S hS f' g).hom ≫
-        transportNatTrans (congrArg (fun k : X' ⟶ Y => modulePullback B S hS k) comm).symm ≫
-        (modulePullbackCompIso B S hS g' f).inv := by
-  rw [modulePullbackSquareComparison, ← eqToHom_eq_transportNatTrans]
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackSquareComparison_inv_eq (comm : g' ≫ f = f' ≫ g) :
+    (Stacks.AlgebraicGeometry.Space.modulePullbackSquareComparison f g f' g' comm).inv =
+      (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS f' g).hom ≫
+        transportNatTrans (congrArg (fun k : X' ⟶ Y => Stacks.AlgebraicGeometry.Space.modulePullback B S hS k) comm).symm ≫
+        (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS g' f).inv := by
+  rw [Stacks.AlgebraicGeometry.Space.modulePullbackSquareComparison, ← Stacks.AlgebraicGeometry.Space.eqToHom_eq_transportNatTrans]
   simp
 
 /-- The comparison of the two composite inverse images around a square, at a module, written out
 as its three factors. -/
-theorem modulePullbackSquareComparison_inv_app (comm : g' ≫ f = f' ≫ g)
-    (M : Modules.{u, u} B S hS Y.obj Y.property) :
-    (modulePullbackSquareComparison f g f' g' comm).inv.app M =
-      (modulePullbackCompIso B S hS f' g).hom.app M ≫
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackSquareComparison_inv_app (comm : g' ≫ f = f' ≫ g)
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property) :
+    (Stacks.AlgebraicGeometry.Space.modulePullbackSquareComparison f g f' g' comm).inv.app M =
+      (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS f' g).hom.app M ≫
         (transportNatTrans
-          (congrArg (fun k : X' ⟶ Y => modulePullback B S hS k) comm).symm).app M ≫
-        (modulePullbackCompIso B S hS g' f).inv.app M :=
-  NatTrans.congr_app (modulePullbackSquareComparison_inv_eq f g f' g' comm) M
+          (congrArg (fun k : X' ⟶ Y => Stacks.AlgebraicGeometry.Space.modulePullback B S hS k) comm).symm).app M ≫
+        (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS g' f).inv.app M :=
+  NatTrans.congr_app (Stacks.AlgebraicGeometry.Space.modulePullbackSquareComparison_inv_eq f g f' g' comm) M
 
 /-- **The adjoint characterization of the base change map.**  Under the adjunction of the
 base-changed vertical morphism `f'`, the base change map is the inverse image along `g'` of the
 counit of the adjunction of `f`, transported across the comparison of the two composite inverse
 images around the square.  Since the adjunct is a bijection this pins the map down, and it is the
 description the source gives the map by. -/
-theorem moduleBaseChangeMap_adjoint_split (comm : g' ≫ f = f' ≫ g)
-    (K : Modules.{u, u} B S hS X.obj X.property) :
-    ((modulePullbackAdjunction B S hS f').homEquiv _ _).symm
-        ((moduleBaseChangeMap f g f' g' comm).app K) =
-      (modulePullbackSquareComparison f g f' g' comm).inv.app
-          ((modulePushforward B S hS f).obj K) ≫
-        (modulePullback B S hS g').map
-          ((modulePullbackAdjunction B S hS f).counit.app K) := by
-  rw [moduleBaseChangeMap_eq_mateEquiv, Adjunction.homEquiv_counit,
-    mateEquiv_counit (modulePullbackAdjunction B S hS f) (modulePullbackAdjunction B S hS f')]
+theorem _root_.Stacks.AlgebraicGeometry.Space.moduleBaseChangeMap_adjoint_split (comm : g' ≫ f = f' ≫ g)
+    (K : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) :
+    ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f').homEquiv _ _).symm
+        ((Stacks.AlgebraicGeometry.Space.moduleBaseChangeMap f g f' g' comm).app K) =
+      (Stacks.AlgebraicGeometry.Space.modulePullbackSquareComparison f g f' g' comm).inv.app
+          ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj K) ≫
+        (Stacks.AlgebraicGeometry.Space.modulePullback B S hS g').map
+          ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f).counit.app K) := by
+  rw [Stacks.AlgebraicGeometry.Space.moduleBaseChangeMap_eq_mateEquiv, Adjunction.homEquiv_counit,
+    mateEquiv_counit (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f) (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f')]
 
 /-- The adjoint characterization of the base change map, with the comparison of the two composite
 inverse images written out as its three factors.  This is the shape the pasting argument
 consumes. -/
-theorem moduleBaseChangeMap_adjoint_split' (comm : g' ≫ f = f' ≫ g)
-    (K : Modules.{u, u} B S hS X.obj X.property) :
-    ((modulePullbackAdjunction B S hS f').homEquiv _ _).symm
-        ((moduleBaseChangeMap f g f' g' comm).app K) =
-      ((modulePullbackCompIso B S hS f' g).hom.app ((modulePushforward B S hS f).obj K) ≫
+theorem _root_.Stacks.AlgebraicGeometry.Space.moduleBaseChangeMap_adjoint_split' (comm : g' ≫ f = f' ≫ g)
+    (K : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) :
+    ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f').homEquiv _ _).symm
+        ((Stacks.AlgebraicGeometry.Space.moduleBaseChangeMap f g f' g' comm).app K) =
+      ((Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS f' g).hom.app ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj K) ≫
           (transportNatTrans
-            (congrArg (fun k : X' ⟶ Y => modulePullback B S hS k) comm).symm).app
-            ((modulePushforward B S hS f).obj K) ≫
-          (modulePullbackCompIso B S hS g' f).inv.app
-            ((modulePushforward B S hS f).obj K)) ≫
-        (modulePullback B S hS g').map
-          ((modulePullbackAdjunction B S hS f).counit.app K) := by
-  rw [moduleBaseChangeMap_adjoint_split, modulePullbackSquareComparison_inv_app]
+            (congrArg (fun k : X' ⟶ Y => Stacks.AlgebraicGeometry.Space.modulePullback B S hS k) comm).symm).app
+            ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj K) ≫
+          (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS g' f).inv.app
+            ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj K)) ≫
+        (Stacks.AlgebraicGeometry.Space.modulePullback B S hS g').map
+          ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f).counit.app K) := by
+  rw [Stacks.AlgebraicGeometry.Space.moduleBaseChangeMap_adjoint_split, Stacks.AlgebraicGeometry.Space.modulePullbackSquareComparison_inv_app]
 
 end Square
 
 section Paste
 
-variable {X X' X'' Y Y' Y'' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y')
+variable {X X' X'' Y Y' Y'' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y')
     (g' : X' ⟶ X) (h : Y'' ⟶ Y') (f'' : X'' ⟶ Y'') (h' : X'' ⟶ X')
 
 /-- **Stacking two commutative squares along the base**: the outer rectangle commutes. -/
-theorem pasteBaseComm (comm₁ : g' ≫ f = f' ≫ g) (comm₂ : h' ≫ f' = f'' ≫ h) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.pasteBaseComm (comm₁ : g' ≫ f = f' ≫ g) (comm₂ : h' ≫ f' = f'' ≫ h) :
     (h' ≫ g') ≫ f = f'' ≫ (h ≫ g) := by
   rw [Category.assoc, comm₁, ← Category.assoc, comm₂, Category.assoc]
 
 /-- The comparison of inverse images along a composite is compatible with an equality of its
 first morphism. -/
-theorem modulePullbackCompIso_congr_left {V W Z : AlgebraicSpaces B S hS} {k₁ k₂ : V ⟶ W}
-    (e : k₁ = k₂) (a : W ⟶ Z) (M : Modules.{u, u} B S hS Z.obj Z.property) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackCompIso_congr_left {V W Z : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {k₁ k₂ : V ⟶ W}
+    (e : k₁ = k₂) (a : W ⟶ Z) (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Z.obj Z.property) :
     (transportNatTrans
-          (congrArg (fun k : V ⟶ W => modulePullback B S hS k) e)).app
-          ((modulePullback B S hS a).obj M) ≫
-        (modulePullbackCompIso B S hS k₂ a).hom.app M =
-      (modulePullbackCompIso B S hS k₁ a).hom.app M ≫
+          (congrArg (fun k : V ⟶ W => Stacks.AlgebraicGeometry.Space.modulePullback B S hS k) e)).app
+          ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS a).obj M) ≫
+        (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS k₂ a).hom.app M =
+      (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS k₁ a).hom.app M ≫
         (transportNatTrans
-          (congrArg (fun k : V ⟶ W => modulePullback B S hS (k ≫ a)) e)).app M := by
+          (congrArg (fun k : V ⟶ W => Stacks.AlgebraicGeometry.Space.modulePullback B S hS (k ≫ a)) e)).app M := by
   subst e
   simp [transportNatTrans]
 
 /-- The comparison of inverse images along a composite is compatible with an equality of its
 second morphism. -/
-theorem modulePullbackCompIso_congr_right {V W Z : AlgebraicSpaces B S hS} (a : V ⟶ W)
-    {k₁ k₂ : W ⟶ Z} (e : k₁ = k₂) (M : Modules.{u, u} B S hS Z.obj Z.property) :
-    (modulePullback B S hS a).map
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackCompIso_congr_right {V W Z : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (a : V ⟶ W)
+    {k₁ k₂ : W ⟶ Z} (e : k₁ = k₂) (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Z.obj Z.property) :
+    (Stacks.AlgebraicGeometry.Space.modulePullback B S hS a).map
           ((transportNatTrans
-            (congrArg (fun k : W ⟶ Z => modulePullback B S hS k) e)).app M) ≫
-        (modulePullbackCompIso B S hS a k₂).hom.app M =
-      (modulePullbackCompIso B S hS a k₁).hom.app M ≫
+            (congrArg (fun k : W ⟶ Z => Stacks.AlgebraicGeometry.Space.modulePullback B S hS k) e)).app M) ≫
+        (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS a k₂).hom.app M =
+      (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS a k₁).hom.app M ≫
         (transportNatTrans
-          (congrArg (fun k : W ⟶ Z => modulePullback B S hS (a ≫ k)) e)).app M := by
+          (congrArg (fun k : W ⟶ Z => Stacks.AlgebraicGeometry.Space.modulePullback B S hS (a ≫ k)) e)).app M := by
   subst e
   simp [transportNatTrans]
 

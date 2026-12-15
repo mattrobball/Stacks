@@ -41,6 +41,7 @@ because it is the identity on the underlying presheaves of modules.
 * [Stacks Project, Tag 01AH](https://stacks.math.columbia.edu/tag/01AH)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -74,3 +75,4 @@ theorem forget_preservesFiniteBiproducts :
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

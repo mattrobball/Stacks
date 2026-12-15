@@ -133,17 +133,19 @@ it rests on — Stacks 0506, 0457, 04XB, 04SW, 050E, 003Z, 0CIT — is registere
 * [Stacks Project, Tag 0CIT](https://stacks.math.columbia.edu/tag/0CIT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The morphism of presheaves underlying the 1-morphism of Stacks 0458 -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The morphism of presheaves underlying the 1-morphism of Stacks 0458 attached to a morphism
 of presheaves is that morphism.** The 1-morphism of **Stacks 0458** sends the object `(T, s)` of
@@ -152,7 +154,7 @@ the category of elements to `(T, a_T(s))`, and
 theorem presheafMapOfBasedFunctor_associatedMap
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : F ⟶ G) :
     presheafMapOfBasedFunctor ((associatedMap B S hS a).val.hom) = a := by
-  have key : ∀ x : (presheafOfCategories (G ⋙ typeToCat)).obj,
+  have key : ∀ x : (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).obj,
       elementSection G x x.base rfl = x.fiber.as := by
     intro x
     simp [elementSection]
@@ -184,14 +186,14 @@ theorem spacePointMap_algebraicSpaceStackMap
 
 variable (𝒳 : AlgebraicStacks.{u, w} B S hS)
   (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : IsAlgebraicSpace B S hS U)
-  (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (toBase : Spec (.of k) ⟶ S)
+  (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
   (f : algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
   (g : schemeStack.{u, w} B S hS (fieldPointObject B S hS k hk toBase) ⟶ 𝒳)
 
 variable (Fsp : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hFsp : IsAlgebraicSpace B S hS Fsp)
   (eF : StacksRepresentableCFG.EquivalenceOver
     (fibreOverFieldPoint B S hS 𝒳 U hU k hk toBase f g).val.val.p
-    (presheafOfCategories (Fsp ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (Fsp ⋙ typeToCat)).p)
 
 /-- **The chart of the fibre by a representing algebraic space**, as a 1-morphism of algebraic
 stacks: the backward 1-morphism `AlgebraicGeometry.Stack.equivalenceOverInvMap` of the
@@ -228,7 +230,7 @@ theorem representingMap_openSubspaceFibreMap_comp :
         (schemeStack.{u, w} B S hS (fieldPointObject B S hS k hk toBase)).val
         W.toFunctor (yoneda.obj (fieldPointObject B S hS k hk toBase))
         (StacksRepresentableCFG.EquivalenceOver.refl _)
-        (PresheafOfCategories.sliceElementsEquivalenceOver _)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)
         (openSubspaceFibreMap.{u, w} B S hS 𝒳 U hU k hk toBase f g Fsp hFsp eF W hWsp ≫
           fibreStructureMorphism B S hS 𝒳 U hU k hk toBase f g).hom =
       W.ι ≫ fibreSpaceStructureMorphism B S hS 𝒳 U hU k hk toBase f g Fsp eF := by
@@ -249,7 +251,7 @@ theorem representingMap_openSubspaceFibreMap_comp :
   have h₄ := representingMap_comp B S hS W.toFunctor Fsp
     (yoneda.obj (fieldPointObject B S hS k hk toBase))
     (StacksRepresentableCFG.EquivalenceOver.refl _) eF
-    (PresheafOfCategories.sliceElementsEquivalenceOver _)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)
     (openSubspaceFibreMap.{u, w} B S hS 𝒳 U hU k hk toBase f g Fsp hFsp eF W hWsp).hom
     (fibreStructureMorphism B S hS 𝒳 U hU k hk toBase f g).hom
   rw [h₃] at h₄
@@ -293,11 +295,11 @@ theorem isRepresentableByAlgebraicSpace_essImage_of_isImmersion
     {𝒵 𝒲 : AlgebraicStacks.{u, w} B S hS} (i : 𝒵 ⟶ 𝒲)
     (hi : AlgebraicStacks.IsImmersion B S hS i)
     (hP : IsAlgebraicStack.{u, w} B S hS (fullSubcategoryBased 𝒲
-      (CatFiberedInGroupoids.homFunctor i.hom).essImage))
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage))
     (h𝒵 : IsRepresentableByAlgebraicSpace B S hS 𝒵.val) :
     IsRepresentableByAlgebraicSpace B S hS
       (fullSubcategoryAlgebraicStack 𝒲
-        (CatFiberedInGroupoids.homFunctor i.hom).essImage hP).val := by
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage hP).val := by
   obtain ⟨F', hF', ⟨e'⟩⟩ := h𝒵
   obtain ⟨ec⟩ := StacksRepresentableCFG.nonempty_equivalenceOver_of_isEquivalence
     𝒵.val.property (AlgebraicStacks.isFiberedInGroupoids_essImage i)
@@ -339,7 +341,7 @@ theorem relativeProperty_unramified_openSubspaceFibreMap_comp
     (yoneda.obj (fieldPointObject B S hS k hk toBase)) hWsp
     (isAlgebraicSpace_yoneda B S hS _)
     (StacksRepresentableCFG.EquivalenceOver.refl _)
-    (PresheafOfCategories.sliceElementsEquivalenceOver _)).mpr ?_
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)).mpr ?_
   rw [representingMap_openSubspaceFibreMap_comp.{u, w} B S hS 𝒳 U hU k hk toBase f g
     Fsp hFsp eF W hWsp]
   exact hun
@@ -413,7 +415,7 @@ theorem fibreIsUnramifiedNear_of_isUnramified_isOpenSubspace
     (openSubspaceFibreMap.{u, w} B S hS 𝒳 U hU k hk toBase f g Fsp hFsp eF W hWsp) hiImm
   obtain ⟨c, hce, ⟨hcα⟩⟩ := AlgebraicStacks.exists_isEquivalence_to_essImage
     (openSubspaceFibreMap.{u, w} B S hS 𝒳 U hU k hk toBase f g Fsp hFsp eF W hWsp) hiImm hP
-  refine ⟨⟨(CatFiberedInGroupoids.homFunctor
+  refine ⟨⟨(CategoryTheory.CatFiberedInGroupoids.homFunctor
       (openSubspaceFibreMap.{u, w} B S hS 𝒳 U hU k hk toBase f g
         Fsp hFsp eF W hWsp).hom).essImage, inferInstance, hP,
     AlgebraicStacks.isOpenImmersion_essImageInclusion
@@ -514,3 +516,4 @@ theorem fibreIsUnramifiedNear_of_unramifiedAt
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

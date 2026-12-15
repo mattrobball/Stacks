@@ -107,7 +107,7 @@ cohomological dimension of projective space over an affine base is `n`, and conc
 @[sga "6 III 2.2.2" "special case", sga "7 XI 1.1" "partial"]
 theorem isZero_rightDerivedPlus_pushforward_twistOver
     (n : ℕ) (S : Scheme.{u}) (d : ℤ) (q : ℤ) (hq : q < 0 ∨ (n : ℤ) < q) :
-    IsZero (((Scheme.Modules.pushforward (projectiveSpaceOver n S ↘ S)).rightDerivedPlus q).obj
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (projectiveSpaceOver n S ↘ S)) q)).obj
       (twistOver n S d)) := by
   rcases hq with hq | hq
   · exact Stacks.RightDerivedPlus.isZero_rightDerivedPlus_obj _ q hq _

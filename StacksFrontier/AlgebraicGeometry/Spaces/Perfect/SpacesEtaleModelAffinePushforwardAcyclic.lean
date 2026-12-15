@@ -37,6 +37,7 @@ whose base changes along `g` are affine étale scheme charts of `X`; the coverin
 * [Stacks Project, Tag 0CTM](https://stacks.math.columbia.edu/tag/0CTM)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_spacesEtaleModelModulesEquiv_functor
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -44,15 +45,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Sections
 
@@ -71,7 +73,7 @@ def abSectionsIsoOfIso {W W' : C} (i : W ≅ W') : abSections R W ≅ abSections
 /-- Sections as modules, followed by the underlying abelian group, are sections as abelian
 groups. -/
 def evaluationForgetIso (W : C) :
-    SheafOfModules.evaluation.{u} R (op W) ⋙
+    _root_.SheafOfModules.evaluation.{u} R (op W) ⋙
         forget₂ (ModuleCat.{u} (R.obj.obj (op W))) AddCommGrpCat.{u} ≅
       abSections R W :=
   NatIso.ofComponents (fun _ => Iso.refl _) (fun _ => rfl)
@@ -94,7 +96,7 @@ covered by objects with property `P` and `G : (C, J) ⥤ (D, K)` is a dense subs
 object `V` of `D` is covered by the arrows out of objects isomorphic to some `G(U)` with `P U`. -/
 theorem generate_mem_of_hasEnoughObjects_of_isDenseSubsite {D : Type*} [Category* D]
     (K : GrothendieckTopology D) (G : C ⥤ D) [G.IsDenseSubsite J K] (P : ObjectProperty C)
-    (hP : J.HasEnoughObjects P) (V : D) :
+    (hP : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J P)) (V : D) :
     Sieve.generate (fun W (_ : W ⟶ V) => ∃ U, P U ∧ Nonempty (W ≅ G.obj U)) ∈ K V := by
   have := Functor.IsDenseSubsite.isCoverDense J K G
   refine K.transitive (G.is_cover_of_isCoverDense K V) _ ?_
@@ -167,12 +169,12 @@ injectives, and on the `𝒪_X`-modules the vanishing is
 `AlgebraicGeometry.Space.isZero_rightDerived_evaluation_of_isAffineChart`. -/
 theorem isZero_rightDerived_evaluation_spacesEtaleModel_of_isAffineChart
     (N : (spacesEtaleModelRingedTopos B S hS X).Modules)
-    (hN : ((spacesEtaleModelModulesEquiv B S hS X).functor.obj N).IsQuasicoherentOnSite)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite ((spacesEtaleModelModulesEquiv B S hS X).functor.obj N)))
     (W : SmallModel.{u} (SpacesEtale B S hS X)) (U : SmallEtale B S hS X.obj)
     (hU : IsAffineChart B S hS X.obj U)
     (i : W ≅ (equivSmallModel.{u} (SpacesEtale B S hS X)).functor.obj
       ((comparisonFunctor B S hS X).obj U)) (p : ℕ) (hp : 0 < p) :
-    IsZero (((SheafOfModules.evaluation.{u}
+    IsZero (((_root_.SheafOfModules.evaluation.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (spacesEtaleModelRingedTopos B S hS X).O)
       (op W)).rightDerived p).obj N) := by
   let Rm := Stacks.SheafOfModules.Tensor.ringSheaf (spacesEtaleModelRingedTopos B S hS X).O
@@ -182,8 +184,8 @@ theorem isZero_rightDerived_evaluation_spacesEtaleModel_of_isAffineChart
   have h₁ : IsZero (((abSections Rs U).rightDerived p).obj M) :=
     IsZero.of_iso ((forget₂ (ModuleCat.{u} (Rs.obj.obj (op U))) AddCommGrpCat.{u}).map_isZero
         (isZero_rightDerived_evaluation_of_isAffineChart B S hS X.obj X.property M hN U hU p hp))
-      ((Functor.rightDerivedIsoOfNatIso (evaluationForgetIso Rs U).symm p).app M ≪≫
-        (Functor.rightDerivedCompIso (SheafOfModules.evaluation.{u} Rs (op U))
+      ((CategoryTheory.Functor.rightDerivedIsoOfNatIso (evaluationForgetIso Rs U).symm p).app M ≪≫
+        (CategoryTheory.Functor.rightDerivedCompIso (_root_.SheafOfModules.evaluation.{u} Rs (op U))
           (forget₂ (ModuleCat.{u} (Rs.obj.obj (op U))) AddCommGrpCat.{u}) p).app M)
   let ε := Stacks.Cohomology.RightDerivedEdgeIso.rightDerivedIsoOfExactOfIso e.functor
     (abSections Rs U) (abSections Rm ((equivSmallModel.{u} (SpacesEtale B S hS X)).functor.obj
@@ -191,10 +193,10 @@ theorem isZero_rightDerived_evaluation_spacesEtaleModel_of_isAffineChart
     ((abSectionsSpacesEtaleModelIso B S hS U).symm ≪≫ (Functor.rightUnitor _).symm) p
   exact ModuleCat.isZero_iff_subsingleton.2 (AddCommGrpCat.isZero_iff_subsingleton.1
     (IsZero.of_iso h₁
-      (((Functor.rightDerivedCompIso (SheafOfModules.evaluation.{u} Rm (op W))
+      (((CategoryTheory.Functor.rightDerivedCompIso (_root_.SheafOfModules.evaluation.{u} Rm (op W))
         (forget₂ (ModuleCat.{u} (Rm.obj.obj (op W))) AddCommGrpCat.{u}) p).app N).symm ≪≫
-        (Functor.rightDerivedIsoOfNatIso (evaluationForgetIso Rm W) p).app N ≪≫
-        (Functor.rightDerivedIsoOfNatIso (abSectionsIsoOfIso Rm i) p).app N ≪≫ (ε.app N).symm)))
+        (CategoryTheory.Functor.rightDerivedIsoOfNatIso (evaluationForgetIso Rm W) p).app N ≪≫
+        (CategoryTheory.Functor.rightDerivedIsoOfNatIso (abSectionsIsoOfIso Rm i) p).app N ≪≫ (ε.app N).symm)))
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [-instance] SheafOfModules.hasCoproducts_derivedCategory
@@ -225,16 +227,16 @@ model of `Y` is covered by affine étale scheme charts, their base changes along
 theorem rightAcyclic_spacesEtaleModelHom_pushforwardTopos_of_isAffineHom
     {Y : AlgebraicSpaces B S hS} (g : X ⟶ Y) (hg : IsAffineHom B S hS g.hom)
     (N : (spacesEtaleModelRingedTopos B S hS X).Modules)
-    (hN : ((spacesEtaleModelModulesEquiv B S hS X).functor.obj N).IsQuasicoherentOnSite) :
-    (spacesEtaleModelHom B S hS g).pushforwardTopos.rightAcyclic N := by
+    (hN : (SheafOfModules.IsQuasicoherentOnSite ((spacesEtaleModelModulesEquiv B S hS X).functor.obj N))) :
+    (CategoryTheory.Functor.rightAcyclic (spacesEtaleModelHom B S hS g).pushforwardTopos N) := by
   have hr := relativelyRepresentable_of_isAffineHom B S hS g hg
   let Ey := equivSmallModel.{u} (SpacesEtale B S hS Y)
   let c' := comparisonFunctor B S hS Y ⋙ Ey.functor
   have : c'.IsDenseSubsite (SmallEtale.topology B S hS Y.obj) (smallModelTopology B S hS Y) :=
-    Functor.isDenseSubsite_comp _ (SpacesEtale.topology B S hS Y) _ _ _
+    CategoryTheory.Functor.isDenseSubsite_comp _ (SpacesEtale.topology B S hS Y) _ _ _
   have key : ∀ p : ℕ, 0 < p → ∀ V : SmallModel.{u} (SpacesEtale B S hS Y), ∃ R : Presieve V,
       Sieve.generate R ∈ smallModelTopology B S hS Y V ∧ ∀ ⦃W⦄ (k : W ⟶ V), R k →
-        IsZero (((SheafOfModules.evaluation.{u}
+        IsZero (((_root_.SheafOfModules.evaluation.{u}
           (Stacks.SheafOfModules.Tensor.ringSheaf (spacesEtaleModelRingedTopos B S hS X).O)
           (op ((spacesEtaleModelHom B S hS g).u.obj W))).rightDerived p).obj N) := by
     intro p hp V
@@ -260,7 +262,7 @@ theorem rightAcyclic_spacesEtaleModelHom_pushforwardTopos_of_isAffineHom
 the unit of the derived direct image at the complexes `τ(c)[0]` is invertible. -/
 def singleDerivedPushforwardIsoOfRightAcyclic {Y : AlgebraicSpaces B S hS} (g : X ⟶ Y)
     {𝒞 : Type*} [Category* 𝒞] (τ : 𝒞 ⥤ (spacesEtaleModelRingedTopos B S hS X).Modules)
-    (hτ : ∀ c, (spacesEtaleModelHom B S hS g).pushforwardTopos.rightAcyclic (τ.obj c)) :
+    (hτ : ∀ c, (CategoryTheory.Functor.rightAcyclic (spacesEtaleModelHom B S hS g).pushforwardTopos (τ.obj c))) :
     τ ⋙ DerivedCategory.singleFunctor _ 0 ⋙
         Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.derivedPushforward.{u}
           (spacesEtaleModelHom B S hS g) ≅
@@ -270,7 +272,7 @@ def singleDerivedPushforwardIsoOfRightAcyclic {Y : AlgebraicSpaces B S hS} (g : 
   let RF := Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.derivedPushforward.{u} f
   let ν := Stacks.DerivedFunctor.singleUnit f.pushforwardTopos RF α
   haveI : ∀ c, IsIso ((Functor.whiskerLeft τ ν).app c) := fun c => by
-    have := Functor.isIso_app_single_of_rightAcyclic f.pushforwardTopos RF α
+    have := CategoryTheory.Functor.isIso_app_single_of_rightAcyclic f.pushforwardTopos RF α
       (Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.exists_quasiIso_isKInjective
         (spacesEtaleModelRingedTopos B S hS X))
       (τ.obj c) (hτ c)
@@ -284,8 +286,8 @@ affine `g` and a functor `τ` whose values are quasi-coherent on the `𝒪_X`-si
 def singleDerivedPushforwardIsoOfIsAffineHom {Y : AlgebraicSpaces B S hS} (g : X ⟶ Y)
     (hg : IsAffineHom B S hS g.hom)
     {𝒞 : Type*} [Category* 𝒞] (τ : 𝒞 ⥤ (spacesEtaleModelRingedTopos B S hS X).Modules)
-    (hτ : ∀ c, ((spacesEtaleModelModulesEquiv B S hS X).functor.obj
-      (τ.obj c)).IsQuasicoherentOnSite) :
+    (hτ : ∀ c, (SheafOfModules.IsQuasicoherentOnSite ((spacesEtaleModelModulesEquiv B S hS X).functor.obj
+      (τ.obj c)))) :
     τ ⋙ DerivedCategory.singleFunctor _ 0 ⋙
         Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.derivedPushforward.{u}
           (spacesEtaleModelHom B S hS g) ≅
@@ -315,3 +317,4 @@ def singleDerivedPushforwardPullbackToBaseRingIso {T : BigFppfOver B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

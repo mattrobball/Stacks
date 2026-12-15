@@ -34,27 +34,29 @@ The divisor is the zero scheme of a nonzero global section of `ℒ`, which exist
 * [Stacks Project, Tag 02UZ](https://stacks.math.columbia.edu/tag/02UZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
-variable [IsProper f] (hdim : topologicalKrullDim X ≤ 1)
+variable [AlgebraicGeometry.IsProper f] (hdim : topologicalKrullDim X ≤ 1)
 
 /-- **The degree of an invertible module with a nonzero global section is the dimension of the
 ring of functions on the zero scheme of that section**, here the subscheme of `D`. -/
-theorem invertibleCurveDegree_eq_finrank_globalSections_zeroScheme [IsIntegral X]
+theorem invertibleCurveDegree_eq_finrank_globalSections_zeroScheme [AlgebraicGeometry.IsIntegral X]
     (L : X.Modules)
     [hL : SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L] (s : L.sections)
     (hs : s.eval (op ⊤) ≠ 0) (D : X.IdealSheafData)
     (hD : zeroScheme X L (s.eval (op ⊤)) = D) :
     letI : Algebra k Γ(D.subscheme, ⊤) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop).hom.toAlgebra
     @invertibleCurveDegree k _ X f _ hdim L hL =
       (Module.finrank k Γ(D.subscheme, ⊤) : ℤ) := by
   subst hD
@@ -70,8 +72,8 @@ whose only global regular functions are the constants, and let `g` be its genus.
 `𝒪_X`-module of degree `d ≥ g` is `𝒪_X(D)` for an effective Cartier divisor `D` on `X` that is
 finite locally free of rank `d` over `k`. On `k`-points, this is the surjectivity of `γ_d` in
 [Stacks, Tag 0BA0] (5). -/
-theorem exists_isEffectiveCartierDivisor_of_genus_le_invertibleCurveDegree [IsIntegral X]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (L : X.Modules)
+theorem exists_isEffectiveCartierDivisor_of_genus_le_invertibleCurveDegree [AlgebraicGeometry.IsIntegral X]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (L : X.Modules)
     [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hdeg : (genus f : ℤ) ≤ @invertibleCurveDegree k _ X f _ hdim L hL) :
     ∃ (D : X.IdealSheafData) (d : ℕ), Stacks.Divisors.IsEffectiveCartierDivisor D ∧
@@ -82,7 +84,7 @@ theorem exists_isEffectiveCartierDivisor_of_genus_le_invertibleCurveDegree [IsIn
   have hL' : SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L := hL
   set D := zeroScheme X L (s.eval (op ⊤))
   let _ : Algebra k Γ(D.subscheme, ⊤) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop).hom.toAlgebra
   have hcart : Stacks.Divisors.IsEffectiveCartierDivisor D :=
     isEffectiveCartierDivisor_zeroScheme_of_ne_zero L (s.eval (op ⊤)) hs
   exact ⟨D, Module.finrank k Γ(D.subscheme, ⊤), hcart,
@@ -94,3 +96,4 @@ theorem exists_isEffectiveCartierDivisor_of_genus_le_invertibleCurveDegree [IsIn
 end AlgebraicGeometry
 
 end
+end Stacks

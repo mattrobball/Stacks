@@ -82,7 +82,7 @@ universe u
 
 namespace Stacks.AlgebraDescent
 
-open TensorProduct AlgebraicGeometry
+open TensorProduct _root_.AlgebraicGeometry
 
 variable (R : Type u) [CommRing R]
 
@@ -256,11 +256,11 @@ lemma cocycleAlg_comp_of_cocycle
 cocycle condition commutes as soon as it commutes after applying `Spec`, because `Spec` is
 faithful on algebra maps over the base. -/
 theorem cocycle_of_specOverMap
-    (h : specOverMap ((cocycleAlg12 R A B θ).comp (cocycleAlg01 R A B θ)) =
-      specOverMap (cocycleAlg02 R A B θ)) :
+    (h : AlgebraicGeometry.specOverMap ((cocycleAlg12 R A B θ).comp (cocycleAlg01 R A B θ)) =
+      AlgebraicGeometry.specOverMap (cocycleAlg02 R A B θ)) :
     cocycle12 R A B θ.toLinearMap ∘ₗ cocycle01 R A B θ.toLinearMap =
       cocycle02 R A B θ.toLinearMap :=
-  cocycle_of_cocycleAlg R A B θ (specOverMap_injective h)
+  cocycle_of_cocycleAlg R A B θ (AlgebraicGeometry.specOverMap_injective h)
 
 end Cocycle
 
@@ -322,13 +322,13 @@ include hleft hright in
 reduction to one generator with faithfulness of `Spec`, the cocycle condition holds as soon as
 the two threefold transports of the `Spec B`-component agree. -/
 theorem cocycle_of_specOverMapGenerator
-    (h : specOverMap ((cocycleAlg12 R A B θ).comp
+    (h : AlgebraicGeometry.specOverMap ((cocycleAlg12 R A B θ).comp
           ((cocycleAlg01 R A B θ).comp (tripleIncludeB R A B))) =
-      specOverMap ((cocycleAlg02 R A B θ).comp (tripleIncludeB R A B))) :
+      AlgebraicGeometry.specOverMap ((cocycleAlg02 R A B θ).comp (tripleIncludeB R A B))) :
     cocycle12 R A B θ.toLinearMap ∘ₗ cocycle01 R A B θ.toLinearMap =
       cocycle02 R A B θ.toLinearMap := by
   refine cocycle_of_flipGenerator R A B θ hleft hright fun b ↦ ?_
-  have h' := specOverMap_injective h
+  have h' := AlgebraicGeometry.specOverMap_injective h
   have := congrArg (fun k ↦ (k : B →ₐ[R] (A ⊗[R] A) ⊗[R] B) b) h'
   rw [AlgHom.comp_apply, AlgHom.comp_apply, AlgHom.comp_apply, tripleIncludeB_apply,
     cocycleAlg01_apply, cocycleAlg12_apply, cocycleAlg02_apply] at this

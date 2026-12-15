@@ -41,13 +41,15 @@ Nothing here carries a `stacks` attribute: the identity is a step inside the pro
 * [Stacks Project, Tag 0932](https://stacks.math.columbia.edu/tag/0932)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Stacks.SheafOfModules.CoextendScalars
+open _root_.CategoryTheory Opposite Stacks.SheafOfModules.CoextendScalars
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
 
@@ -61,7 +63,7 @@ abbrev forgetCommRingHom {R S : Sheaf X.J CommRingCat.{u}} (φ : R ⟶ S) :
 /-- Inverting `g` and then `f` is inverting `f g`, read on the two factorizations of the
 canonical map `𝒪 ⟶ (𝒪_g)_f` through `𝒪_g` and through `𝒪_{f g}`. -/
 theorem forgetCommRingHom_toAwayAway
-    (f g : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
+    (f g : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
     forgetCommRingHom X (toAwaySheaf g) ≫ forgetCommRingHom X (toAwayAwaySheaf X f g) =
       forgetCommRingHom X (toAwaySheaf (mulGlobalSection X f g)) ≫
         forgetCommRingHom X (awaySheafMulIso X f g).hom := by
@@ -74,7 +76,7 @@ theorem forgetCommRingHom_toAwayAway
 along the identification `𝒪_{f g} ≅ (𝒪_g)_f` of sheaves of rings. This is the identity used in
 the proof of Stacks Tag 0996(3). -/
 def awayIteratedCoextendIso
-    (f g : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
+    (f g : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
     coextendScalars.{u} (forgetCommRingHom X (toAwaySheaf g)) ⋙
         coextendScalars.{u} (forgetCommRingHom X (toAwayAwaySheaf X f g)) ≅
       coextendScalars.{u} (forgetCommRingHom X (toAwaySheaf (mulGlobalSection X f g))) ⋙
@@ -89,3 +91,4 @@ def awayIteratedCoextendIso
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -40,6 +40,7 @@ one universe up, and proves that they are coherent.
 * [Stacks Project, Tag 05ZE](https://stacks.math.columbia.edu/tag/05ZE)
 -/
 
+namespace Stacks
 attribute [local instance high] AlgebraicGeometry.Space.modelWEqualsLocallyBijectiveULift
 
 attribute [local instance high]
@@ -49,13 +50,14 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
   (f : X ⟶ Y)
 
 /-! ### The two universes of the cohomology sheaves -/
@@ -91,10 +93,10 @@ def modelNaiveCotangentHomologyZeroIso :
 quasi-coherent (Stacks 04CV) and of finite type (Stacks 05ZE), and on a locally Noetherian
 algebraic space that is coherence (Stacks 07UB). -/
 theorem isCoherent_sheafOfDifferentials (hf : IsLocallyOfFiniteType B S hS f.hom)
-    (hX : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V)) :
+    (hX : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) :
     IsCoherent B S hS X.obj X.property (sheafOfDifferentials B S hS f) := by
   have : Fact (HasEtaleLocalProperty B S hS X.obj
-    (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨hX⟩
+    (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨hX⟩
   exact (isCoherent_iff_isQuasicoherentOnSite_and_isFiniteType B S hS X.obj X.property _).2
     ⟨isQuasicoherentOnSite_sheafOfDifferentials B S hS f,
       Stacks.SheafOfModules.presheaf_isFiniteType_of_isFiniteTypeOnSite _
@@ -103,7 +105,7 @@ theorem isCoherent_sheafOfDifferentials (hf : IsLocallyOfFiniteType B S hS f.hom
 /-- **The degree `0` cohomology sheaf of `NL_{X/Y}` on the model is coherent**, for `f` locally of
 finite type and `X` locally Noetherian. -/
 theorem isCoherent_modelNaiveCotangentHomology_zero (hf : IsLocallyOfFiniteType B S hS f.hom)
-    (hX : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V)) :
+    (hX : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) :
     IsCoherent B S hS X.obj X.property (modelNaiveCotangentHomology B S hS f 0) :=
   isCoherent_of_iso B S hS X.property (modelNaiveCotangentHomologyZeroIso B S hS f).symm
     (isCoherent_sheafOfDifferentials B S hS f hf hX)
@@ -111,3 +113,4 @@ theorem isCoherent_modelNaiveCotangentHomology_zero (hf : IsLocallyOfFiniteType 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

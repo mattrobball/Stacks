@@ -44,15 +44,17 @@ special case of the tag, the summands being assumed algebraic spaces.
 * [Stacks Project, Tag 02WQ](https://stacks.math.columbia.edu/tag/02WQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0F15 in an arbitrary value universe.** The inclusion of a summand into a
 coproduct of algebraic spaces over `S`, with values in `Type (max w u)` and indexed by a
@@ -68,10 +70,10 @@ theorem relative_isOpenImmersion_coproductIncl {I : Type v} [Small.{u} I]
     {G : Sheaf (BigFppfOver.topology B S hS) (Type (max w u))} (ι : ∀ i, Fᵢ i ⟶ G)
     (hG : IsColimit (Cofan.mk G ι)) (i : I) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w}) (ι i).hom := by
   let P := MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   let H := (Functor.whiskeringRight (BigFppfOver B S hS)ᵒᵖ (Type u) (Type (max w u))).obj
     uliftFunctor.{w}
@@ -89,3 +91,4 @@ theorem relative_isOpenImmersion_coproductIncl {I : Type v} [Small.{u} I]
 end AlgebraicGeometry.Space
 
 end
+end Stacks

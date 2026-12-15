@@ -53,9 +53,10 @@ the final sheaf, the coproduct of the final sheaves over the `[n] ⟶ [m]` not b
 * [Stacks Project, Tag 002Y](https://stacks.math.columbia.edu/tag/002Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor Opposite
 
 universe u
 
@@ -75,7 +76,7 @@ lemma preservesLimitsOfShape_transitionInverseImageType (S : SimplicialSiteSitua
 commutes with finite connected limits. -/
 @[stacks 09WG "sheaf_connected_limits"]
 theorem componentLowerShriek_preservesLimitsOfShape (S : SimplicialSiteSituation.{u})
-    (n : SimplexCategory) (L : Type) [SmallCategory L] [FinCategory L] [IsConnected L] :
+    (n : SimplexCategory) (L : Type) [SmallCategory L] [FinCategory L] [CategoryTheory.IsConnected L] :
     PreservesLimitsOfShape L (componentLowerShriek.{u, u} S n) := by
   refine preservesLimitsOfShape_of_componentRestriction S L _ fun m => ?_
   have : ∀ φ : n ⟶ m, PreservesLimitsOfShape L (transitionInverseImageType S φ) :=
@@ -83,13 +84,14 @@ theorem componentLowerShriek_preservesLimitsOfShape (S : SimplicialSiteSituation
   have : PreservesLimitsOfShape L
       (colim : (Discrete (n ⟶ m) ⥤ Sheaf (S.componentTopology m) (Type u)) ⥤
         Sheaf (S.componentTopology m) (Type u)) :=
-    preservesLimitsOfShape_colim_discrete_sheaf.{u, u, u, 0, 0}
+    Limits.preservesLimitsOfShape_colim_discrete_sheaf.{u, u, u, 0, 0}
       (S.componentTopology m) (n ⟶ m) L
   have : PreservesLimitsOfShape L (∐ fun φ : n ⟶ m => transitionInverseImageType S φ) :=
-    preservesLimitsOfShape_sigma _ L
+    Limits.preservesLimitsOfShape_sigma _ L
   exact preservesLimitsOfShape_of_natIso
     (componentLowerShriekRestrictionIsoCoproductType S n m).symm
 
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

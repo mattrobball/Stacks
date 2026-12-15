@@ -104,7 +104,7 @@ theorem exists_eq_algebraMap_of_mem_grade_zero [IsAlgClosed k] (hA5 : 𝔇.Kunne
   have : IrreducibleSpace Y.obj.left := ‹IrreducibleSpace ((toScheme k).obj Y)›
   have : AlgebraicGeometry.IsIntegral Y.obj.left :=
     isIntegral_of_irreducibleSpace_of_isReduced _
-  have : IsProper Y.obj.hom := (isProjective Y).isProper
+  have : IsProper Y.obj.hom := (WeilCohomology.SmoothProjectiveScheme.isProjective Y).isProper
   have h0 := AlgebraicGeometry.isIso_globalSections_of_isAlgClosed k Y.obj.hom
   have hiso : IsIso ((toScheme k).map (toPoint Y)).appTop :=
     IsIso.of_isIso_comp_left (Scheme.ΓSpecIso (.of k)).inv Y.obj.hom.appTop
@@ -134,17 +134,17 @@ private theorem pull_eq_one_of_pointEval_eq_one [IsAlgClosed k] (hA5 : 𝔇.Kunn
 private theorem irreducibleSpace_clopen_connectedComponentOpens
     (X : (SmoothProjectiveScheme k).FullSubcategory) [LocallyConnectedSpace X.obj.left]
     (i : _root_.ConnectedComponents X.obj.left)
-    (hU : IsClopen (X.obj.left.connectedComponentOpens i : Set X.obj.left)) :
-    IrreducibleSpace ((toScheme k).obj (clopen X (X.obj.left.connectedComponentOpens i) hU)) := by
-  have : ConnectedSpace (clopen X (X.obj.left.connectedComponentOpens i) hU).obj.left := by
+    (hU : IsClopen ((AlgebraicGeometry.Scheme.connectedComponentOpens X.obj.left i) : Set X.obj.left)) :
+    IrreducibleSpace ((toScheme k).obj (clopen X ((AlgebraicGeometry.Scheme.connectedComponentOpens X.obj.left i)) hU)) := by
+  have : ConnectedSpace (clopen X ((AlgebraicGeometry.Scheme.connectedComponentOpens X.obj.left i)) hU).obj.left := by
     obtain ⟨z, rfl⟩ := ConnectedComponents.surjective_coe i
-    have hz : (X.obj.left.connectedComponentOpens (ConnectedComponents.mk z) : Set X.obj.left) =
+    have hz : ((AlgebraicGeometry.Scheme.connectedComponentOpens X.obj.left (ConnectedComponents.mk z)) : Set X.obj.left) =
         connectedComponent z := by
       change ConnectedComponents.mk ⁻¹' {ConnectedComponents.mk z} = _
       rw [connectedComponents_preimage_singleton]
     exact isConnected_iff_connectedSpace.1 (hz ▸ isConnected_connectedComponent)
-  have h := irreducibleSpace_of_smooth_of_connectedSpace_of_compactSpace
-    (clopen X (X.obj.left.connectedComponentOpens i) hU).obj.hom
+  have h := AlgebraicGeometry.irreducibleSpace_of_smooth_of_connectedSpace_of_compactSpace
+    (clopen X ((AlgebraicGeometry.Scheme.connectedComponentOpens X.obj.left i)) hU).obj.hom
   exact h
 
 /-! ### Pulling back along `x × id` -/
@@ -152,7 +152,7 @@ private theorem irreducibleSpace_clopen_connectedComponentOpens
 section PointCross
 
 variable [CharZero F] {ch : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
-    VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
+    AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
   (h : 𝔇.IsCohomologicalChernCharacter ch) (hA1 : 𝔇.CoproductAxiom)
   (hA3 : 𝔇.ProjectiveBundleAxiom) (hA5 : 𝔇.KunnethAxiom)
   {X : (SmoothProjectiveScheme k).FullSubcategory}
@@ -160,17 +160,17 @@ variable [CharZero F] {ch : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
 /-- **`ε_x((1 ⊗ λ)γ([Δ])) = λ(γ([x]))`** for a rational point `x` of `X`, equidimensional of
 dimension `d`: pull `γ([Δ])` back along `x × id`
 (`Stacks.WeilCohomology.SmoothProjectiveScheme.prodLift`), which gives `γ([x])`. -/
-theorem pointEval_traceContract_diagonalClass {d : ℕ} (hd : RelativeDimension X.obj.hom d)
+theorem pointEval_traceContract_diagonalClass {d : ℕ} (hd : AlgebraicGeometry.RelativeDimension X.obj.hom d)
     (x : Spec (.of k) ⟶ (toScheme k).obj X) (hx : x ≫ X.obj.hom = 𝟙 _)
     (l : tateTwist F 𝔇.tate (𝔇.grade X (2 * (d : ℤ))) (d : ℤ) →ₗ[F] F) :
     pointEval hA5 (pointHom x hx)
-        (𝔇.traceContract hA5 X d l (h.codimensionCycleClass (prod X X) d (diagonalClass X d))) =
+        (𝔇.traceContract hA5 X d l (h.codimensionCycleClass (WeilCohomology.SmoothProjectiveScheme.prod X X) d (diagonalClass X d))) =
       l (h.cycleClassGrade hA1 hA3 X d (pointChowClass x hx d)) := by
   have hjp := prodLift_fst (toPoint X ≫ pointHom x hx) (𝟙 X)
   have hjq := prodLift_snd (toPoint X ≫ pointHom x hx) (𝟙 X)
-  change pointEval hA5 (pointHom x hx) (contractRight (𝔇.untwistTrace X d l)
+  change pointEval hA5 (pointHom x hx) (DiagonalExpansion.contractRight (𝔇.untwistTrace X d l)
     ((𝔇.kunnethEquiv hA5 X X).symm
-      (𝔇.untwistClass X d (h.codimensionCycleClass (prod X X) d (diagonalClass X d))))) = _
+      (𝔇.untwistClass X d (h.codimensionCycleClass (WeilCohomology.SmoothProjectiveScheme.prod X X) d (diagonalClass X d))))) = _
   rw [pointEval_contractRight_eq hA5 (pointHom x hx) hjp hjq,
     pull_untwistClass_diagonalClass h hd x hx hjp hjq,
     ← coe_tateTwistCoordinates_cycleClassGrade h hA1 hA3, ← trace_eq_untwistTrace]
@@ -179,11 +179,11 @@ include hA1 hA3 in
 /-- **`(1 ⊗ λ)γ([Δ])` lies in `H^0(X)`.** -/
 theorem traceContract_diagonalClass_mem_grade_zero (X : (SmoothProjectiveScheme k).FullSubcategory)
     (d : ℕ) (l : tateTwist F 𝔇.tate (𝔇.grade X (2 * (d : ℤ))) (d : ℤ) →ₗ[F] F) :
-    𝔇.traceContract hA5 X d l (h.codimensionCycleClass (prod X X) d (diagonalClass X d)) ∈
+    𝔇.traceContract hA5 X d l (h.codimensionCycleClass (WeilCohomology.SmoothProjectiveScheme.prod X X) d (diagonalClass X d)) ∈
       𝔇.grade X 0 :=
   contractRight_kunnethEquiv_symm_mem_grade_zero hA5 X (2 * (d : ℤ))
     (𝔇.untwistClass_mem_of_mem_range X d
-      (h.codimensionCycleClass_mem hA1 hA3 (prod X X) d (diagonalClass X d))) _ fun y => by
+      (h.codimensionCycleClass_mem hA1 hA3 (WeilCohomology.SmoothProjectiveScheme.prod X X) d (diagonalClass X d))) _ fun y => by
       rw [untwistTrace_decompose, _root_.GradedAlgebra.proj_apply]
 
 end PointCross
@@ -194,7 +194,7 @@ end PointCross
 uses): `γ([y]) = d! · ch^H_d(𝒪(1))`, which is nonzero by (A2), (A3) and (A5). -/
 theorem cycleClass_pointChowClass_projectiveSpace_ne_zero [CharZero F]
     {ch : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
-      VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
+      AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
     (h : 𝔇.IsCohomologicalChernCharacter ch) (hA1 : 𝔇.CoproductAxiom) (hA2 : 𝔇.PullbackAxiom)
     (hA3 : 𝔇.ProjectiveBundleAxiom) (hA5 : 𝔇.KunnethAxiom) (d : ℕ)
     (y : Spec (.of k) ⟶ (toScheme k).obj (projectiveSpace k d))
@@ -210,7 +210,7 @@ equidimensional of dimension `d`, has a morphism `f : X ⟶ ℙ^d_k` with `f^*` 
 `H^{2d}(ℙ^d_k)`. -/
 def FiniteProjectionInjective (𝔇 : FirstChernClassData k F) : Prop :=
   ∀ (X : (SmoothProjectiveScheme k).FullSubcategory) (d : ℕ),
-    IrreducibleSpace ((toScheme k).obj X) → RelativeDimension X.obj.hom d →
+    IrreducibleSpace ((toScheme k).obj X) → AlgebraicGeometry.RelativeDimension X.obj.hom d →
       ∃ f : X ⟶ projectiveSpace k d, ∀ a ∈ 𝔇.grade (projectiveSpace k d) (2 * (d : ℤ)),
         𝔇.pull f a = 0 → a = 0
 
@@ -219,7 +219,7 @@ def FiniteProjectionInjective (𝔇 : FirstChernClassData k F) : Prop :=
 section Irreducible
 
 variable [CharZero F] {ch : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
-    VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
+    AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
   (h : 𝔇.IsCohomologicalChernCharacter ch) (hA1 : 𝔇.CoproductAxiom)
   (hA2 : 𝔇.PullbackAxiom) (hA3 : 𝔇.ProjectiveBundleAxiom) (hA5 : 𝔇.KunnethAxiom)
   (hA8 : 𝔇.GlobalSectionsAxiom)
@@ -230,7 +230,7 @@ include hA5 hA8 in
 `(1 ⊗ λ)γ([Δ]) ∈ H^0(X) = F` has the same value at every point. -/
 theorem cycleClass_pointChowClass_eq_of_irreducible [IsAlgClosed k]
     (X : (SmoothProjectiveScheme k).FullSubcategory) [IrreducibleSpace ((toScheme k).obj X)]
-    {d : ℕ} (hd : RelativeDimension X.obj.hom d) (x x' : Spec (.of k) ⟶ (toScheme k).obj X)
+    {d : ℕ} (hd : AlgebraicGeometry.RelativeDimension X.obj.hom d) (x x' : Spec (.of k) ⟶ (toScheme k).obj X)
     (hx : x ≫ X.obj.hom = 𝟙 _) (hx' : x' ≫ X.obj.hom = 𝟙 _) :
     h.cycleClassGrade hA1 hA3 X d (pointChowClass x hx d) =
       h.cycleClassGrade hA1 hA3 X d (pointChowClass x' hx' d) := by
@@ -251,7 +251,7 @@ class `γ([x])`. -/
 theorem cycleClass_pointChowClass_ne_zero_of_irreducible [IsAlgClosed k]
     (hFIN : FiniteProjectionInjective 𝔇)
     (X : (SmoothProjectiveScheme k).FullSubcategory) [IrreducibleSpace ((toScheme k).obj X)]
-    {d : ℕ} (hd : RelativeDimension X.obj.hom d) (x : Spec (.of k) ⟶ (toScheme k).obj X)
+    {d : ℕ} (hd : AlgebraicGeometry.RelativeDimension X.obj.hom d) (x : Spec (.of k) ⟶ (toScheme k).obj X)
     (hx : x ≫ X.obj.hom = 𝟙 _) :
     h.cycleClassGrade hA1 hA3 X d (pointChowClass x hx d) ≠ 0 := by
   intro h0
@@ -290,7 +290,7 @@ given (FIN), since `γ([x]) ≠ 0`. -/
 private theorem exists_dual_cycleClassGrade_pointChowClass_eq_one [IsAlgClosed k]
     (hFIN : FiniteProjectionInjective 𝔇)
     (X : (SmoothProjectiveScheme k).FullSubcategory) [IrreducibleSpace ((toScheme k).obj X)]
-    {d : ℕ} (hd : RelativeDimension X.obj.hom d) (x : Spec (.of k) ⟶ (toScheme k).obj X)
+    {d : ℕ} (hd : AlgebraicGeometry.RelativeDimension X.obj.hom d) (x : Spec (.of k) ⟶ (toScheme k).obj X)
     (hx : x ≫ X.obj.hom = 𝟙 _) :
     ∃ μ : tateTwist F 𝔇.tate (𝔇.grade X (2 * (d : ℤ))) (d : ℤ) →ₗ[F] F,
       μ (h.cycleClassGrade hA1 hA3 X d (pointChowClass x hx d)) = 1 := by
@@ -309,25 +309,25 @@ connected components `X_i` of `X`, given (FIN): `λ_i(γ([x_i])) = 1` on `X_i`, 
 private theorem exists_dual_cycleClassGrade_pointChowClass_components_eq_one [IsAlgClosed k]
     (hFIN : FiniteProjectionInjective 𝔇) (X : (SmoothProjectiveScheme k).FullSubcategory)
     [LocallyConnectedSpace X.obj.left] [Finite (_root_.ConnectedComponents X.obj.left)]
-    {d : ℕ} (hd : RelativeDimension X.obj.hom d)
-    (hU : ∀ i, IsClopen (X.obj.left.connectedComponentOpens i : Set X.obj.left))
-    (x : ∀ i, Spec (.of k) ⟶ (toScheme k).obj (clopen X (X.obj.left.connectedComponentOpens i)
+    {d : ℕ} (hd : AlgebraicGeometry.RelativeDimension X.obj.hom d)
+    (hU : ∀ i, IsClopen ((AlgebraicGeometry.Scheme.connectedComponentOpens X.obj.left i) : Set X.obj.left))
+    (x : ∀ i, Spec (.of k) ⟶ (toScheme k).obj (clopen X ((AlgebraicGeometry.Scheme.connectedComponentOpens X.obj.left i))
       (hU i)))
-    (hx : ∀ i, x i ≫ (clopen X (X.obj.left.connectedComponentOpens i) (hU i)).obj.hom = 𝟙 _)
+    (hx : ∀ i, x i ≫ (clopen X ((AlgebraicGeometry.Scheme.connectedComponentOpens X.obj.left i)) (hU i)).obj.hom = 𝟙 _)
     (hx₁ : ∀ i, (x i ≫ (toScheme k).map (clopenInclusion X _ (hU i))) ≫ X.obj.hom = 𝟙 _) :
     ∃ l : tateTwist F 𝔇.tate (𝔇.grade X (2 * (d : ℤ))) (d : ℤ) →ₗ[F] F, ∀ i,
       l (h.cycleClassGrade hA1 hA3 X d
         (pointChowClass (x i ≫ (toScheme k).map (clopenInclusion X _ (hU i))) (hx₁ i) d)) = 1 := by
   have : Fintype (_root_.ConnectedComponents X.obj.left) := Fintype.ofFinite _
   set S : Scheme.{u} := X.obj.left
-  set U : _root_.ConnectedComponents S → S.Opens := S.connectedComponentOpens
+  set U : _root_.ConnectedComponents S → S.Opens := (AlgebraicGeometry.Scheme.connectedComponentOpens S)
   set γ := h.cycleClassGrade hA1 hA3
   set ι := fun i => clopenInclusion X (U i) (hU i)
   -- linear forms `λ_i` with `λ_i(γ([x_i])) = 1`
   have hμ : ∀ i, ∃ μ : tateTwist F 𝔇.tate (𝔇.grade (clopen X (U i) (hU i)) (2 * (d : ℤ))) (d : ℤ)
       →ₗ[F] F, μ (γ (clopen X (U i) (hU i)) d (pointChowClass (x i) (hx i) d)) = 1 := fun i => by
     have := irreducibleSpace_clopen_connectedComponentOpens X i (hU i)
-    have hdi := RelativeDimension.comp_of_flat (U i).ι X.obj.hom
+    have hdi := AlgebraicGeometry.RelativeDimension.comp_of_flat (U i).ι X.obj.hom
       (Stacks.Chow.relativeDimension_of_isOpenImmersion (U i).ι) hd
     rw [zero_add] at hdi
     exact exists_dual_cycleClassGrade_pointChowClass_eq_one h hA1 hA2 hA3 hA5 hA8 hFIN _ hdi
@@ -349,8 +349,8 @@ private theorem exists_dual_cycleClassGrade_pointChowClass_components_eq_one [Is
       rw [hres, codimensionGysin_clopen_pointChowClass_of_not_mem X hd (U j) (hU j) _ (hx₁ i)
         (fun z hz => ?_), map_zero]
       have h1 : ((x i ≫ (toScheme k).map (ι i)).base z : S) ∈ U i := ((x i).base z).property
-      exact hji ((S.mem_connectedComponentOpens.1 hz).symm.trans
-        (S.mem_connectedComponentOpens.1 h1))
+      exact hji (((AlgebraicGeometry.Scheme.mem_connectedComponentOpens S).1 hz).symm.trans
+        ((AlgebraicGeometry.Scheme.mem_connectedComponentOpens S).1 h1))
   refine ⟨∑ i, μ i ∘ₗ restr i, fun i => ?_⟩
   simp only [LinearMap.sum_apply, LinearMap.comp_apply]
   rw [Finset.sum_eq_single i (fun j _ hji => by rw [hres_ne i j hji, map_zero])
@@ -371,7 +371,7 @@ the source gets from Proposition 0FLC), then (A6) holds: for every nonempty equi
 there is `λ` with `(1 ⊗ λ)γ([Δ]) = 1`. -/
 theorem traceAxiom_cycleClass_of_isAlgClosed [IsAlgClosed k] [CharZero F]
     {ch : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
-      VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
+      AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
     (h : 𝔇.IsCohomologicalChernCharacter ch) (hA1 : 𝔇.CoproductAxiom) (hA2 : 𝔇.PullbackAxiom)
     (hA3 : 𝔇.ProjectiveBundleAxiom) (hA5 : 𝔇.KunnethAxiom) (hA8 : 𝔇.GlobalSectionsAxiom)
     (hFIN : FiniteProjectionInjective 𝔇) :
@@ -384,9 +384,9 @@ theorem traceAxiom_cycleClass_of_isAlgClosed [IsAlgClosed k] [CharZero F]
     Stacks.AlgebraicGeometry.ProperGeomConnected.finite_connectedComponents_of_noetherianSpace
   have : Fintype (_root_.ConnectedComponents S) := Fintype.ofFinite _
   -- the connected components `X_i`
-  set U : _root_.ConnectedComponents S → S.Opens := S.connectedComponentOpens
+  set U : _root_.ConnectedComponents S → S.Opens := (AlgebraicGeometry.Scheme.connectedComponentOpens S)
   have hU : ∀ i, IsClopen (U i : Set S) := fun i =>
-    ⟨S.isClosed_connectedComponentOpens i, (U i).isOpen⟩
+    ⟨(AlgebraicGeometry.Scheme.isClosed_connectedComponentOpens S i), (U i).isOpen⟩
   -- a rational point of each `X_i`
   have hpt : ∀ i, ∃ x : Spec (.of k) ⟶ (toScheme k).obj (clopen X (U i) (hU i)),
       x ≫ (clopen X (U i) (hU i)).obj.hom = 𝟙 _ := fun i => by
@@ -402,7 +402,7 @@ theorem traceAxiom_cycleClass_of_isAlgClosed [IsAlgClosed k] [CharZero F]
     exists_dual_cycleClassGrade_pointChowClass_components_eq_one h hA1 hA2 hA3 hA5 hA8 hFIN X hd
       hU x hx hx₁
   refine ⟨l, ?_⟩
-  set c := 𝔇.traceContract hA5 X d l (h.codimensionCycleClass (prod X X) d (diagonalClass X d))
+  set c := 𝔇.traceContract hA5 X d l (h.codimensionCycleClass (WeilCohomology.SmoothProjectiveScheme.prod X X) d (diagonalClass X d))
   have hmem : c ∈ 𝔇.grade X 0 := traceContract_diagonalClass_mem_grade_zero h hA1 hA3 hA5 X d l
   -- `ι_i^* c = 1` on each component
   have hcomp : ∀ i, 𝔇.pull (ι i) c = 𝔇.pull (ι i) 1 := fun i => by
@@ -414,9 +414,9 @@ theorem traceAxiom_cycleClass_of_isAlgClosed [IsAlgClosed k] [CharZero F]
   -- `c = 1` by (A1)
   obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin (_root_.ConnectedComponents S)
   exact (𝔇.bijective_pull_clopen hA1 X (Fin n) (fun j => U (e.symm j)) (fun j => hU (e.symm j))
-    (fun j j' hjj' => S.disjoint_connectedComponentOpens (e.symm.injective.ne hjj'))
+    (fun j j' hjj' => (AlgebraicGeometry.Scheme.disjoint_connectedComponentOpens S (e.symm.injective.ne hjj')))
     (by
-      rw [← S.iSup_connectedComponentOpens]
+      rw [← (AlgebraicGeometry.Scheme.iSup_connectedComponentOpens S)]
       exact e.symm.surjective.iSup_comp fun i => U i)).1 (funext fun j => hcomp (e.symm j))
 
 end Stacks.WeilDeRham

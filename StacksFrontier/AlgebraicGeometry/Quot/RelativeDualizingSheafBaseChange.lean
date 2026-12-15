@@ -51,6 +51,7 @@ canonical base change map is an isomorphism.
 * [Stacks Project, Tag 0E61](https://stacks.math.columbia.edu/tag/0E61)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -60,11 +61,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Space
 
@@ -139,7 +141,7 @@ over `S` and a morphism of families of curves `X' ⟶ X` with projection `g'` (S
 comparison map from the derived to the underived pullback, an isomorphism by flatness. -/
 def CurveFamily.smallEtaleDerivedModulePullbackSingleIso {X X' : CurveFamily B hZ} (φ : X' ⟶ X)
     (F : Space.Modules.{u, u} B integerBase hZ X.total.obj X.total.property)
-    (hFq : F.IsQuasicoherentOnSite)
+    (hFq : (SheafOfModules.IsQuasicoherentOnSite F))
     (hflat : Space.IsFlatOver B integerBase hZ X.total.property X.toBase.hom F) :
     (smallEtaleDerivedModulePullback B integerBase hZ φ.totalMap).obj
         ((DerivedCategory.singleFunctor
@@ -147,7 +149,7 @@ def CurveFamily.smallEtaleDerivedModulePullbackSingleIso {X X' : CurveFamily B h
       (DerivedCategory.singleFunctor
         (SheafOfModules.{u} (ringedToposStructureRingSheaf B integerBase hZ X'.total)) 0).obj
         ((modulePullback B integerBase hZ φ.totalMap).obj F) :=
-  haveI : F.IsQuasicoherentOnSite := hFq
+  haveI : (SheafOfModules.IsQuasicoherentOnSite F) := hFq
   let pb :=
     (Space.smallEtaleRingedToposHom B integerBase hZ φ.totalMap).toModulesHom.pullbackModules
   haveI : pb.Additive := RingedToposHom.pullbackModules_additive
@@ -261,3 +263,4 @@ theorem CurveFamily.isInvertibleModule_relativeDualizingSheaf_and_baseChangeIso
 end AlgebraicGeometry
 
 end
+end Stacks

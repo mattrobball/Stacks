@@ -78,9 +78,10 @@ flat the cohomology of that derived base change is the extension of scalars of t
   `Algebra.Smooth.exists_span_eq_top_isStandardSmooth`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open scoped TensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
@@ -88,20 +89,22 @@ attribute [local instance] HasDerivedCategory.standard
 universe u
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 /-- An object of the derived category which is a single module in degree `0` has no cohomology
 outside degree `0`. -/
 theorem isZero_homologyFunctor_singleFunctor_obj (R : Type u) [CommRing R] (M : ModuleCat.{u} R)
     (i : ℤ) (hi : i ≠ 0) :
-    IsZero ((homologyFunctor (ModuleCat.{u} R) i).obj
-      ((singleFunctor (ModuleCat.{u} R) 0).obj M)) := by
+    IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) i).obj
+      ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj M)) := by
   rcases lt_or_gt_of_ne hi with h | h
-  · exact isZero_of_isGE _ 0 i h
-  · exact isZero_of_isLE _ 0 i h
+  · exact DerivedCategory.isZero_of_isGE _ 0 i h
+  · exact DerivedCategory.isZero_of_isLE _ 0 i h
 
 end DerivedCategory
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- A module over `R` is zero as soon as its localizations at the elements of a family generating
 the unit ideal are all zero. -/
@@ -109,15 +112,16 @@ theorem isZero_of_span_eq_top_of_isZero_localizedModule {R : Type u} [CommRing R
     (M : ModuleCat.{u} R) (s : Set R) (hs : Ideal.span s = ⊤)
     (h : ∀ f ∈ s, IsZero (ModuleCat.of R (LocalizedModule (Submonoid.powers f) M))) :
     IsZero M := by
-  refine isZero_iff_subsingleton.mpr (subsingleton_of_forall_eq 0 fun x => ?_)
+  refine _root_.ModuleCat.isZero_iff_subsingleton.mpr (subsingleton_of_forall_eq 0 fun x => ?_)
   refine Module.eq_zero_of_isLocalized_span s hs
     (fun r : s => LocalizedModule (Submonoid.powers r.val) M)
     (fun r : s => LocalizedModule.mkLinearMap (Submonoid.powers r.val) M) x (fun r => ?_)
-  exact (isZero_iff_subsingleton.mp (h r.val r.property)).elim _ _
+  exact (_root_.ModuleCat.isZero_iff_subsingleton.mp (h r.val r.property)).elim _ _
 
 end ModuleCat
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 attribute [local instance] diagonalAlgebra
 
@@ -298,3 +302,4 @@ noncomputable def cotangentComplexDerivedIsoKaehlerDifferentialOfSmooth
 end CommAlgCat
 
 end
+end Stacks

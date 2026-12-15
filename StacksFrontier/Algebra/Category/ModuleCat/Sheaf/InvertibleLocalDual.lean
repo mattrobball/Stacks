@@ -168,7 +168,7 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 /-- **Local injectivity descends along a family of objects covering the final object.** If the
 restriction of `φ` to the localized site over each `Y i` is locally injective, so is `φ`. The
 converse is `CategoryTheory.Presheaf.isLocallyInjective_whisker`. -/
-lemma isLocallyInjective_of_coversTop {I : Type*} {Y : I → C} (hY : J.CoversTop Y)
+lemma _root_.Stacks.CategoryTheory.Presheaf.isLocallyInjective_of_coversTop {I : Type*} {Y : I → C} (hY : J.CoversTop Y)
     (h : ∀ i, IsLocallyInjective (J.over (Y i))
       (Functor.whiskerLeft (Over.forget (Y i)).op φ)) :
     IsLocallyInjective J φ where
@@ -191,7 +191,7 @@ lemma isLocallyInjective_of_coversTop {I : Type*} {Y : I → C} (hY : J.CoversTo
 /-- **Local surjectivity descends along a family of objects covering the final object.** If the
 restriction of `φ` to the localized site over each `Y i` is locally surjective, so is `φ`. The
 converse is `CategoryTheory.Presheaf.isLocallySurjective_whisker`. -/
-lemma isLocallySurjective_of_coversTop {I : Type*} {Y : I → C} (hY : J.CoversTop Y)
+lemma _root_.Stacks.CategoryTheory.Presheaf.isLocallySurjective_of_coversTop {I : Type*} {Y : I → C} (hY : J.CoversTop Y)
     (h : ∀ i, IsLocallySurjective (J.over (Y i))
       (Functor.whiskerLeft (Over.forget (Y i)).op φ)) :
     IsLocallySurjective J φ where
@@ -232,7 +232,7 @@ theorem isSheaf_commRingCat : Presheaf.IsSheaf J 𝒪 :=
 /-- The ringed site attached to a presheaf of commutative rings which is a sheaf. Its sheaf of
 rings is `Stacks.SheafOfModules.TensorSheafification.structureSheaf` on the nose, which is what
 makes the Tag 0E8H isomorphism available in the spellings used here. -/
-def ringedSiteOf : RingedSite.{u, v, max u v} := ⟨C, J, ⟨𝒪, isSheaf_commRingCat 𝒪 h𝒪⟩⟩
+def ringedSiteOf : AlgebraicGeometry.RingedSite.{u, v, max u v} := ⟨C, J, ⟨𝒪, isSheaf_commRingCat 𝒪 h𝒪⟩⟩
 
 /-- The sheaf of rings of `Stacks.SheafOfModules.ringedSiteOf` is the structure sheaf of the
 tensor-sheafification development. -/
@@ -569,9 +569,9 @@ theorem isIso_sheafify_map_evaluationPresheaf_of_coversTop_isInvertible
       ((restrOver 𝒪 h𝒪 (X i) (hU i)).map (evaluationPresheaf 𝒪 h𝒪 M))) := fun i =>
     isIso_sheafify_map_restrOver_map_evaluationPresheaf 𝒪 h𝒪 M (X i) (hU i) (hM i)
   refine isIso_sheafify_map_of_isLocallyBijective 𝒪 h𝒪 (evaluationPresheaf 𝒪 h𝒪 M)
-    (Presheaf.isLocallyInjective_of_coversTop J _ hX fun i =>
+    (CategoryTheory.Presheaf.isLocallyInjective_of_coversTop J _ hX fun i =>
       isLocallyInjective_whiskerLeft_of_isIso_sheafify_map_restrOver 𝒪 h𝒪 (X i) (hU i) _ (key i))
-    (Presheaf.isLocallySurjective_of_coversTop J _ hX fun i =>
+    (CategoryTheory.Presheaf.isLocallySurjective_of_coversTop J _ hX fun i =>
       isLocallySurjective_whiskerLeft_of_isIso_sheafify_map_restrOver 𝒪 h𝒪 (X i) (hU i) _ (key i))
 
 attribute [local instance] symmetricCategoryPresheafOfModules

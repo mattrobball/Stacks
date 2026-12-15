@@ -53,10 +53,11 @@ a category cofibered in groupoids every arrow is strongly cocartesian over its i
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 section
-open CategoryTheory CategoryTheory.Limits InfinitesimalLifting
+open _root_.CategoryTheory CategoryTheory.Limits InfinitesimalLifting
 universe u v w u₁ v₁ u₂ v₂
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -309,3 +310,4 @@ public theorem isSmooth_iff_inducedFunctorToPullback_essSurj_smallExtension
 end
 
 end Deformation
+end Stacks

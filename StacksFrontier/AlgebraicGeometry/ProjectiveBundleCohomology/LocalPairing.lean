@@ -210,7 +210,7 @@ end Evaluation
 
 section Absolute
 
-open AlgebraicGeometry.ProjectiveSpectrum.Proj Stacks.AlgebraicGeometry.ProjTwistSections
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj Stacks.AlgebraicGeometry.ProjTwistSections
 open Stacks.AlgebraicGeometry.RelativeProjTwists
 
 
@@ -232,12 +232,12 @@ theorem mul_mk_eq_map_mulLeft {p : Submonoid R} (a : R) (z : LocalizedModule p R
 multiplication by that element.** -/
 theorem eqToHom_absoluteTwistProduct_degreeSection {k : ℕ} (a : 𝒮 k) (d e : ℤ)
     (he : (k : ℤ) + d = e) (hde : d + k = e) (W : (AlgebraicGeometry.Proj 𝒮).Opens)
-    (c : (twistingSheaf 𝒮 d).val.obj (op W)) :
-    (eqToHom (congrArg (twistingSheaf 𝒮) hde)).val.app (op W)
+    (c : (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 d).val.obj (op W)) :
+    (eqToHom (congrArg (ProjectiveSpectrum.Proj.twistingSheaf 𝒮) hde)).val.app (op W)
         (absoluteTwistProduct 𝒮 d k W c
-          ((twistingSheaf 𝒮 k).val.map (homOfLE le_top).op
+          ((ProjectiveSpectrum.Proj.twistingSheaf 𝒮 k).val.map (homOfLE le_top).op
             (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒮 k a))) =
-      (twistMulLeftIntOf 𝒮 a d e he).val.app (op W) c := by
+      (ProjectiveSpectrum.Proj.twistMulLeftIntOf 𝒮 a d e he).val.app (op W) c := by
   subst hde
   apply Subtype.ext
   funext x
@@ -282,7 +282,7 @@ end PullbackSection
 
 section Chart
 
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 open Stacks.AlgebraicGeometry.RelativeProjTwists Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProj
 
@@ -291,23 +291,23 @@ variable {S : Scheme.{u}} {A : SheafGradedAlgebra S} (D : TwistData A) {V : S.Op
 
 /-- The chart comparison of sections commutes with restriction. -/
 theorem map_mapSection (n : ℤ) {W W' : (AlgebraicGeometry.Proj (A.grading V)).Opens}
-    (h : W ≤ W') (a : (twistingSheaf (A.grading V) n).val.obj (op W')) :
+    (h : W ≤ W') (a : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) n).val.obj (op W')) :
     letI := D.chartData.chart_isOpenImmersion V hV
     (D.algebra.piece n).val.map (homOfLE (((relativeProj A).chart V hV).image_mono h)).op
         (D.chartData.mapSection V hV n W' a) =
-      D.chartData.mapSection V hV n W ((twistingSheaf (A.grading V) n).val.map (homOfLE h).op a) :=
+      D.chartData.mapSection V hV n W ((ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) n).val.map (homOfLE h).op a) :=
   let := D.chartData.chart_isOpenImmersion V hV
   (PresheafOfModules.naturality_apply (D.chartData.chartIso V hV n).inv.val (homOfLE h).op a).symm
 
 /-- The chart comparison of sections commutes with the identifications of equal degrees. -/
 theorem eqToHom_mapSection {n n' : ℤ} (hn : n = n')
     (W : (AlgebraicGeometry.Proj (A.grading V)).Opens)
-    (a : (twistingSheaf (A.grading V) n).val.obj (op W)) :
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) n).val.obj (op W)) :
     letI := D.chartData.chart_isOpenImmersion V hV
     (eqToHom (congrArg D.algebra.piece hn)).val.app (op (((relativeProj A).chart V hV) ''ᵁ W))
         (D.chartData.mapSection V hV n W a) =
       D.chartData.mapSection V hV n' W
-        ((eqToHom (congrArg (twistingSheaf (A.grading V)) hn)).val.app (op W) a) := by
+        ((eqToHom (congrArg (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V)) hn)).val.app (op W) a) := by
   subst hn
   rfl
 
@@ -328,7 +328,7 @@ theorem map_psi_eq_mapSection (k : ℕ) (W : (AlgebraicGeometry.Proj (A.grading 
     letI := D.chartData.chart_isOpenImmersion V hV
     (D.algebra.piece (k : ℤ)).val.map (homOfLE hW).op ((D.ψ k).val.app (op V) s) =
       D.chartData.mapSection V hV (k : ℤ) W
-        ((twistingSheaf (A.grading V) (k : ℤ)).val.map (homOfLE le_top).op
+        ((ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) (k : ℤ)).val.map (homOfLE le_top).op
           (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (A.grading V) k
             ⟨DirectSum.of (A.sectionPieces V) k s, A.of_mem_grading V s⟩)) := by
   let := D.chartData.chart_isOpenImmersion V hV
@@ -344,7 +344,7 @@ end Chart
 section Bundle
 
 open ProjectiveSpacePairing
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 open Stacks.AlgebraicGeometry.RelativeProjTwists Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProj
 
@@ -376,7 +376,7 @@ theorem psiFlat_chartPullbackSection (k : ℕ)
       (op (((relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).chart V hV) ''ᵁ W))
       (resImage _ _ (chartPullbackSection E hqc D hV k s) W) =
       D.chartData.mapSection V hV (k : ℤ) W
-        ((twistingSheaf ((Stacks.SymGraded.schemeSheafGradedAlgebra E hqc).grading V)
+        ((ProjectiveSpectrum.Proj.twistingSheaf ((Stacks.SymGraded.schemeSheafGradedAlgebra E hqc).grading V)
           (k : ℤ)).val.map (homOfLE le_top).op
           (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection
             ((Stacks.SymGraded.schemeSheafGradedAlgebra E hqc).grading V) k
@@ -421,7 +421,7 @@ theorem sheafHomEval_twistPairingCurry (k : ℕ) (d e : ℤ) (he : d + k = e)
     (s : Γ((Stacks.SymGraded.schemeSheafGradedAlgebra E hqc).piece (k : ℤ), V))
     (W : (AlgebraicGeometry.Proj
       ((Stacks.SymGraded.schemeSheafGradedAlgebra E hqc).grading V)).Opens)
-    (c : (twistingSheaf ((Stacks.SymGraded.schemeSheafGradedAlgebra E hqc).grading V) d).val.obj
+    (c : (ProjectiveSpectrum.Proj.twistingSheaf ((Stacks.SymGraded.schemeSheafGradedAlgebra E hqc).grading V) d).val.obj
       (op W)) :
     letI := D.chartData.chart_isOpenImmersion V hV
     (sheafHomEval ((relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).chart V hV)
@@ -433,7 +433,7 @@ theorem sheafHomEval_twistPairingCurry (k : ℕ) (d e : ℤ) (he : d + k = e)
           (op (((relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).chart V hV) ''ᵁ W))
           (D.chartData.mapSection V hV d W c)) =
       D.chartData.mapSection V hV e W
-        ((twistMulLeftIntOf ((Stacks.SymGraded.schemeSheafGradedAlgebra E hqc).grading V)
+        ((ProjectiveSpectrum.Proj.twistMulLeftIntOf ((Stacks.SymGraded.schemeSheafGradedAlgebra E hqc).grading V)
           ⟨DirectSum.of ((Stacks.SymGraded.schemeSheafGradedAlgebra E hqc).sectionPieces V) k s,
             (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc).of_mem_grading V s⟩
           d e he').val.app (op W) c) :=
@@ -469,7 +469,7 @@ theorem restrict_twistPairingCurry_sheafHomEval (k : ℕ) (d e : ℤ) (he : d + 
           ((Stacks.SymGraded.schemeSheafGradedAlgebra E hqc).piece (k : ℤ)))
         (D.algebra.piece e) (chartPullbackSection E hqc D hV k s) =
       (D.chartData.chartIso V hV d).hom ≫
-        twistMulLeftIntOf ((Stacks.SymGraded.schemeSheafGradedAlgebra E hqc).grading V)
+        ProjectiveSpectrum.Proj.twistMulLeftIntOf ((Stacks.SymGraded.schemeSheafGradedAlgebra E hqc).grading V)
           ⟨DirectSum.of ((Stacks.SymGraded.schemeSheafGradedAlgebra E hqc).sectionPieces V) k s,
             (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc).of_mem_grading V s⟩ d e he' ≫
         (D.chartData.chartIso V hV e).inv := by
@@ -554,7 +554,7 @@ theorem isIso_hfunctor_preimage_twistPairingCurry {m : ℕ}
           (chartPullbackSection E hqc D hV k (sectionMonomialBasis E hqc hV b k α))) ≫
         biproduct.π _ α =
       (D.chartData.chartIso V hV d).hom ≫
-        twistMulLeftIntOf ((Stacks.SymGraded.schemeSheafGradedAlgebra E hqc).grading V)
+        ProjectiveSpectrum.Proj.twistMulLeftIntOf ((Stacks.SymGraded.schemeSheafGradedAlgebra E hqc).grading V)
           (Stacks.ProjTwistComparison.mapHomogeneous (ofPolyGrading E hqc hV b)
             (monomialElt (A := Γ(S, V)) α)) d _ hd ≫
         (D.chartData.chartIso V hV _).inv := by
@@ -590,9 +590,9 @@ For `E` finite locally free of constant rank `n + 1`, `n ≥ 1`, and `k + d = -n
 theorem isIso_rightDerivedPlus_twistPairingCurry {n : ℕ} (hn : 1 ≤ n)
     (hfree : Scheme.Modules.IsFiniteLocallyFreeOfRank E (n + 1)) (k : ℕ) (d e : ℤ)
     (he : d + k = e) (hd : (k : ℤ) + d = -(n : ℤ) - 1) :
-    IsIso (((Scheme.Modules.pushforward
-        (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).toBase).rightDerivedPlus
-      (n : ℤ)).map (twistPairingCurry E hqc D k d e he)) := by
+    IsIso (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward
+        (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).toBase)
+      (n : ℤ))).map (twistPairingCurry E hqc D k d e he)) := by
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
   refine Stacks.AffineHigherDirectImage.isIso_rightDerivedPlus_pushforward_map_of_isIso_hgroup _ _
     (m + 1) (ProjectiveBundleVanishing.isBasis_trivializing E hfree) fun V hV => ?_

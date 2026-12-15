@@ -50,6 +50,7 @@ with enough limits and colimits.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopCat
 
 universe v u
@@ -80,3 +81,4 @@ theorem pushforward_comp_sheaf
     TopCat.Sheaf.pushforward A (f ≫ g) =
       (TopCat.Sheaf.pushforward A f) ⋙ (TopCat.Sheaf.pushforward A g) :=
   rfl
+end Stacks

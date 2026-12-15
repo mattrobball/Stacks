@@ -55,13 +55,15 @@ nothing, being empty — and no clause of the stratification is about it.
 * [Stacks Project, Tag 0ET9](https://stacks.math.columbia.edu/tag/0ET9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The family form of Stacks 0DES.** A finite family of proper morphisms with a common target
 which is jointly surjective is a ph covering.
@@ -70,16 +72,16 @@ The morphism from the coproduct of the sources is proper by
 `AlgebraicGeometry.isProper_sigmaDesc` and surjective because every point of the target lies in
 the image of some member; a proper surjection is a ph covering by Stacks 0DES, and a family whose
 coproduct morphism is a ph covering is one by Stacks 0ET9. -/
-theorem isPHCovering_of_isProper_of_exists_mem_range {T : Scheme.{u}} {I : Type v} [Finite I]
-    [Small.{u} I] (X : I → Scheme.{u}) (f : ∀ i, X i ⟶ T) [∀ i, IsProper (f i)]
+theorem isPHCovering_of_isProper_of_exists_mem_range {T : AlgebraicGeometry.Scheme.{u}} {I : Type v} [Finite I]
+    [Small.{u} I] (X : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, X i ⟶ T) [∀ i, AlgebraicGeometry.IsProper (f i)]
     (hsurj : ∀ t : T, ∃ i, t ∈ Set.range (f i).base) :
     IsPHCovering X f := by
-  have _ : IsProper (Sigma.desc f) := isProper_sigmaDesc f
-  have _ : Surjective (Sigma.desc f) := by
+  have _ : AlgebraicGeometry.IsProper (Sigma.desc f) := isProper_sigmaDesc f
+  have _ : AlgebraicGeometry.Surjective (Sigma.desc f) := by
     refine ⟨fun t ↦ ?_⟩
     obtain ⟨i, x, hx⟩ := hsurj t
     refine ⟨(Sigma.ι X i).base x, ?_⟩
-    rw [← Scheme.Hom.comp_apply]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply]
     simpa using hx
   exact ((isPHCovering_tfae X f fun i ↦ inferInstance).out 3 1).1
     (surjective_proper_isPHCovering (Sigma.desc f))
@@ -93,14 +95,14 @@ subschemes `S_0, …, S_{t-1}` cut out by `I 0, …, I (t-1)` form a ph covering
 Every point of `S` lies in one of the strata `S_i ∖ S_{i+1}` by
 `AlgebraicGeometry.Scheme.IdealSheafData.exists_mem_stratum_of_isThickening`, hence in `S_i`, so
 the family is jointly surjective; its members are closed immersions, hence proper. -/
-theorem Scheme.IdealSheafData.isPHCovering_subschemeι_castSucc {S : Scheme.{u}} {t : ℕ}
+theorem Scheme.IdealSheafData.isPHCovering_subschemeι_castSucc {S : AlgebraicGeometry.Scheme.{u}} {t : ℕ}
     (I : Fin (t + 1) → S.IdealSheafData)
     (h0 : Stacks.Thickenings.IsThickening (I 0).subschemeι) (hlast : I (Fin.last t) = ⊤) :
     IsPHCovering (fun i : Fin t ↦ (I i.castSucc).subscheme)
       (fun i : Fin t ↦ (I i.castSucc).subschemeι) := by
   refine isPHCovering_of_isProper_of_exists_mem_range _ _ fun s ↦ ?_
   obtain ⟨i, hi, -⟩ := Scheme.IdealSheafData.exists_mem_stratum_of_isThickening I h0 hlast s
-  exact ⟨i, by rw [Scheme.IdealSheafData.range_subschemeι]; exact hi⟩
+  exact ⟨i, by rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]; exact hi⟩
 
 /-- **The covering step of the proofs of Stacks 0ETR and Stacks 0ETT.** A morphism `f : X ⟶ S`
 with a flat stratification of its base admits a finite ph covering `{Z k ⟶ S}` of that base by
@@ -121,12 +123,12 @@ inside the flat locus. That replacement is
 `AlgebraicGeometry.HasFlatStratification.exists_isPHCovering_dense_flat_stratum` in
 `StacksFrontier/AlgebraicGeometry/GenericFlatness/StratificationDensePhCovering.lean`, which is this
 statement with the density clause added, over a Noetherian base. -/
-theorem HasFlatStratification.exists_isPHCovering_flat_stratum {X S : Scheme.{u}} {f : X ⟶ S}
+theorem HasFlatStratification.exists_isPHCovering_flat_stratum {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     (h : HasFlatStratification f) :
-    ∃ (K : Type) (_ : Finite K) (Z : K → Scheme.{u}) (z : ∀ k, Z k ⟶ S)
+    ∃ (K : Type) (_ : Finite K) (Z : K → AlgebraicGeometry.Scheme.{u}) (z : ∀ k, Z k ⟶ S)
       (U : ∀ k, (Z k).Opens),
-      IsPHCovering Z z ∧ (∀ k, IsClosedImmersion (z k)) ∧
-        (∀ k, Flat (pullback.snd f ((U k).ι ≫ z k))) ∧
+      IsPHCovering Z z ∧ (∀ k, AlgebraicGeometry.IsClosedImmersion (z k)) ∧
+        (∀ k, AlgebraicGeometry.Flat (pullback.snd f ((U k).ι ≫ z k))) ∧
         ∀ s : S, ∃ (k : K) (x : Z k), x ∈ U k ∧ (z k).base x = s := by
   obtain ⟨t, I, h0, -, -, hlast, hflat⟩ := h
   refine ⟨Fin t, inferInstance, fun i ↦ (I i.castSucc).subscheme,
@@ -135,7 +137,7 @@ theorem HasFlatStratification.exists_isPHCovering_flat_stratum {X S : Scheme.{u}
     Scheme.IdealSheafData.isPHCovering_subschemeι_castSucc I h0 hlast, fun _ ↦ inferInstance,
     fun i ↦ hflat i, fun s ↦ ?_⟩
   obtain ⟨i, hi, hi'⟩ := Scheme.IdealSheafData.exists_mem_stratum_of_isThickening I h0 hlast s
-  obtain ⟨x, hx⟩ := (Scheme.IdealSheafData.range_subschemeι (I i.castSucc)).ge hi
+  obtain ⟨x, hx⟩ := (AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι (I i.castSucc)).ge hi
   have hxmem : x ∈ (I i.castSucc).subschemeι ⁻¹ᵁ (I i.succ).support.compl := by
     change (I i.castSucc).subschemeι x ∈ (I i.succ).support.compl
     rw [hx]
@@ -145,3 +147,4 @@ theorem HasFlatStratification.exists_isPHCovering_flat_stratum {X S : Scheme.{u}
 end AlgebraicGeometry
 
 end
+end Stacks

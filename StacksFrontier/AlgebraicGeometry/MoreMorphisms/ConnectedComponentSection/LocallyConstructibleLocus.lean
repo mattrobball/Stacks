@@ -57,11 +57,13 @@ the target with affine opens.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace ConnectedAlongSection
 
@@ -72,22 +74,22 @@ noncomputable section
 /-- A sectioned morphism of finite presentation over `Spec R` is the base change of a sectioned
 morphism of finite presentation over a Noetherian scheme, and the section downstairs induces
 the given one. -/
-private theorem exists_noetherian_section_model {X : Scheme.{u}}
-    (R : CommRingCat.{u}) (f : X ⟶ Spec R) (s : Spec R ⟶ X)
+private theorem exists_noetherian_section_model {X : AlgebraicGeometry.Scheme.{u}}
+    (R : CommRingCat.{u}) (f : X ⟶ AlgebraicGeometry.Spec R) (s : AlgebraicGeometry.Spec R ⟶ X)
     (hsec : s ≫ f = 𝟙 _) (hf : FinitePresentation f) :
-    ∃ (Y₀ X₀ : Scheme.{u}) (g : Spec R ⟶ Y₀) (f₀ : X₀ ⟶ Y₀) (s₀ : Y₀ ⟶ X₀),
-      IsNoetherian Y₀ ∧ FinitePresentation f₀ ∧
+    ∃ (Y₀ X₀ : AlgebraicGeometry.Scheme.{u}) (g : AlgebraicGeometry.Spec R ⟶ Y₀) (f₀ : X₀ ⟶ Y₀) (s₀ : Y₀ ⟶ X₀),
+      AlgebraicGeometry.IsNoetherian Y₀ ∧ FinitePresentation f₀ ∧
       ∃ (hsec₀ : s₀ ≫ f₀ = 𝟙 Y₀),
       ∃ (e : Over.mk f ≅ (Over.pullback g).obj (Over.mk f₀)),
         s ≫ e.hom.left = (overPullbackIdIso g).inv.left ≫
           ((Over.pullback g).map (Over.homMk s₀ hsec₀)).left := by
-  let D := R.finiteSubalgebras.op ⋙ Scheme.Spec
-  let cBase := Scheme.Spec.mapCone R.finiteSubalgebrasCocone.op
-  let c : Cone D := { pt := Spec R, π := cBase.π }
+  let D := (Stacks.CommRingCat.finiteSubalgebras R).op ⋙ AlgebraicGeometry.Scheme.Spec
+  let cBase := AlgebraicGeometry.Scheme.Spec.mapCone (Stacks.CommRingCat.finiteSubalgebrasCocone R).op
+  let c : Cone D := { pt := AlgebraicGeometry.Spec R, π := cBase.π }
   have hc : IsLimit c := by
     change IsLimit cBase
-    exact isLimitOfPreserves _ R.finiteSubalgebrasIsColimit.op
-  have : ∀ i, IsAffine (D.obj i) := fun i => inferInstanceAs (IsAffine (Spec _))
+    exact isLimitOfPreserves _ (Stacks.CommRingCat.finiteSubalgebrasIsColimit R).op
+  have : ∀ i, AlgebraicGeometry.IsAffine (D.obj i) := fun i => inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
   obtain ⟨i, Xi, hXi, eX⟩ :=
     LimitDescent.exists_model_of_finitePresentation_of_essentiallySmall D c hc (Over.mk f) hf
   let s' : c.pt ⟶ X := s
@@ -117,9 +119,9 @@ private theorem exists_noetherian_section_model {X : Scheme.{u}}
   let sj := uIsoj.inv ≫ gj
   let e : Over.mk f ≅ (Over.pullback πj).obj Xj := eX.some ≪≫ β.symm
   have hXj : FinitePresentation Xj.hom := by
-    have : LocallyOfFinitePresentation Xi.hom := hXi.1
-    have : QuasiCompact Xi.hom := hXi.2.1
-    have : QuasiSeparated Xi.hom := hXi.2.2
+    have : AlgebraicGeometry.LocallyOfFinitePresentation Xi.hom := hXi.1
+    have : AlgebraicGeometry.QuasiCompact Xi.hom := hXi.2.1
+    have : AlgebraicGeometry.QuasiSeparated Xi.hom := hXi.2.2
     change FinitePresentation (pullback.snd Xi.hom (D.map eij))
     exact ⟨inferInstance, inferInstance, inferInstance⟩
   refine ⟨D.obj j, Xj.left, πj, Xj.hom, sj.left, ?_, hXj, ⟨Over.w sj, e, ?_⟩⟩
@@ -127,7 +129,7 @@ private theorem exists_noetherian_section_model {X : Scheme.{u}}
       (Subalgebra.fg_iff_finiteType _).mp (Subalgebra.fg_adjoin_finset _)
     have : IsNoetherianRing (Algebra.adjoin ℤ (j.unop : Set R)) :=
       Algebra.FiniteType.isNoetherianRing ℤ (Algebra.adjoin ℤ (j.unop : Set R))
-    change IsNoetherian (Spec (CommRingCat.of (Algebra.adjoin ℤ (j.unop : Set R))))
+    change AlgebraicGeometry.IsNoetherian (AlgebraicGeometry.Spec (CommRingCat.of (Algebra.adjoin ℤ (j.unop : Set R))))
     exact AlgebraicGeometry.IsNoetherian.mk
   · have h1 : α.hom ≫ fLim ≫ β.inv = (Over.pullback πj).map gj := by
       calc
@@ -177,7 +179,7 @@ private theorem exists_noetherian_section_model {X : Scheme.{u}}
 
 /-- The base change of a section, followed by the first projection, is the first projection
 followed by the section. -/
-private theorem pullback_map_homMk_left_comp_fst {Y₀ X₀ S : Scheme.{u}} (f₀ : X₀ ⟶ Y₀)
+private theorem pullback_map_homMk_left_comp_fst {Y₀ X₀ S : AlgebraicGeometry.Scheme.{u}} (f₀ : X₀ ⟶ Y₀)
     (s₀ : Y₀ ⟶ X₀) (hsec₀ : s₀ ≫ f₀ = 𝟙 Y₀) (g : S ⟶ Y₀) :
     ((Over.pullback g).map (Over.homMk s₀ hsec₀ : Over.mk (𝟙 Y₀) ⟶ Over.mk f₀)).left ≫
         pullback.fst f₀ g = pullback.fst (𝟙 Y₀) g ≫ s₀ := by
@@ -194,7 +196,7 @@ the locus `X⁰` is open and closed in the inverse image.
 This is the one input of Tag 055P which is not yet available in the library, so the results
 below take it as a hypothesis. -/
 def ClopenLocusAfterShrinking : Prop :=
-  ∀ D : ConnectedAlongSection.{u}, LocallyOfFiniteType D.f → QuasiCompact D.f → ∀ y : D.Y,
+  ∀ D : ConnectedAlongSection.{u}, AlgebraicGeometry.LocallyOfFiniteType D.f → AlgebraicGeometry.QuasiCompact D.f → ∀ y : D.Y,
     ∃ V : TopologicalSpace.Opens (↑(closure ({y} : Set D.Y))), Nonempty V ∧
       IsClopen {x : {x : D.X // D.f x ∈ Set.range (fun z : V ↦ (z.val.val : D.Y))} |
         (x.val : D.X) ∈ D.locus}
@@ -214,7 +216,7 @@ every irreducible closed subset of the source: shrinking the closure of the imag
 generic point makes `X⁰` clopen there, and a clopen set is either everything or nothing. -/
 private theorem containsNonemptyOpenOf_or_not_isDenseIn_locus
     (H : ClopenLocusAfterShrinking.{u}) (D : ConnectedAlongSection.{u})
-    [LocallyOfFiniteType D.f] [QuasiCompact D.f] (Z : Set D.X) (hZ : IsIrreducible Z)
+    [AlgebraicGeometry.LocallyOfFiniteType D.f] [AlgebraicGeometry.QuasiCompact D.f] (Z : Set D.X) (hZ : IsIrreducible Z)
     (hZclosed : IsClosed Z) : ContainsNonemptyOpenOf D.locus Z ∨ ¬ IsDenseIn D.locus Z := by
   let x : D.X := hZ.genericPoint
   have hxZ : x ∈ Z := by
@@ -269,7 +271,7 @@ private theorem containsNonemptyOpenOf_or_not_isDenseIn_locus
 a Noetherian space. -/
 private theorem isConstructible_locus_of_noetherianSpace
     (H : ClopenLocusAfterShrinking.{u}) (D : ConnectedAlongSection.{u})
-    [TopologicalSpace.NoetherianSpace D.X] [LocallyOfFiniteType D.f] [QuasiCompact D.f] :
+    [TopologicalSpace.NoetherianSpace D.X] [AlgebraicGeometry.LocallyOfFiniteType D.f] [AlgebraicGeometry.QuasiCompact D.f] :
     Topology.IsConstructible D.locus := by
   obtain ⟨n, U, V, hU, hUr, hV, hVr, e⟩ :=
     (constructible_iff_dichotomy_irreducible_closed D.locus).2
@@ -283,31 +285,31 @@ private theorem isConstructible_locus_of_noetherianSpace
 /-- Granted the conclusion of Tag 055N, the locus `X⁰` is locally constructible for a sectioned
 morphism of finite presentation over an affine base. -/
 private theorem isLocallyConstructible_locus_over_spec
-    (H : ClopenLocusAfterShrinking.{u}) (X : Scheme.{u}) (R : CommRingCat.{u})
-    (f : X ⟶ Spec R) (s : Spec R ⟶ X) (hsec : s ≫ f = 𝟙 (Spec R))
-    [LocallyOfFinitePresentation f] [QuasiCompact f] [QuasiSeparated f] :
-    Topology.IsLocallyConstructible (ConnectedAlongSection.locus ⟨X, Spec R, f, s, hsec⟩) := by
-  let D : ConnectedAlongSection := ⟨X, Spec R, f, s, hsec⟩
+    (H : ClopenLocusAfterShrinking.{u}) (X : AlgebraicGeometry.Scheme.{u}) (R : CommRingCat.{u})
+    (f : X ⟶ AlgebraicGeometry.Spec R) (s : AlgebraicGeometry.Spec R ⟶ X) (hsec : s ≫ f = 𝟙 (AlgebraicGeometry.Spec R))
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] :
+    Topology.IsLocallyConstructible (ConnectedAlongSection.locus ⟨X, AlgebraicGeometry.Spec R, f, s, hsec⟩) := by
+  let D : ConnectedAlongSection := ⟨X, AlgebraicGeometry.Spec R, f, s, hsec⟩
   have hf : FinitePresentation D.f := ⟨inferInstance, inferInstance, inferInstance⟩
   obtain ⟨Y₀, X₀, g, f₀, s₀, hY₀, hf₀, ⟨hsec₀, e, hcompat⟩⟩ :=
     exists_noetherian_section_model R D.f D.s D.section_fac hf
   let D₀ : ConnectedAlongSection := ⟨X₀, Y₀, f₀, s₀, hsec₀⟩
-  let : IsNoetherian Y₀ := hY₀
-  let : LocallyOfFinitePresentation f₀ := hf₀.1
-  let : QuasiCompact f₀ := hf₀.2.1
-  let : QuasiSeparated f₀ := hf₀.2.2
-  let : CompactSpace X₀ := QuasiCompact.compactSpace_of_compactSpace f₀
-  let : LocallyOfFiniteType f₀ := inferInstance
-  let : IsLocallyNoetherian X₀ := LocallyOfFiniteType.isLocallyNoetherian f₀
-  let : IsNoetherian X₀ := AlgebraicGeometry.IsNoetherian.mk
+  let : AlgebraicGeometry.IsNoetherian Y₀ := hY₀
+  let : AlgebraicGeometry.LocallyOfFinitePresentation f₀ := hf₀.1
+  let : AlgebraicGeometry.QuasiCompact f₀ := hf₀.2.1
+  let : AlgebraicGeometry.QuasiSeparated f₀ := hf₀.2.2
+  let : CompactSpace X₀ := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f₀
+  let : AlgebraicGeometry.LocallyOfFiniteType f₀ := inferInstance
+  let : AlgebraicGeometry.IsLocallyNoetherian X₀ := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f₀
+  let : AlgebraicGeometry.IsNoetherian X₀ := AlgebraicGeometry.IsNoetherian.mk
   have hD₀ : Topology.IsConstructible D₀.locus := isConstructible_locus_of_noetherianSpace H D₀
   let P₀ := (Over.pullback g).obj (Over.mk f₀)
   let p₀fst : P₀.left ⟶ X₀ := pullback.fst f₀ g
   let g' : D.X ⟶ X₀ := e.hom.left ≫ p₀fst
-  let eX : D.X ≅ P₀.left := (Over.forget (Spec R)).mapIso e
+  let eX : D.X ≅ P₀.left := (Over.forget (AlgebraicGeometry.Spec R)).mapIso e
   have hP : IsPullback p₀fst P₀.hom f₀ g := IsPullback.of_hasPullback f₀ g
   have hpb : IsPullback g' D.f f₀ g := by
-    refine hP.of_iso eX.symm (Iso.refl X₀) (Iso.refl (Spec R)) (Iso.refl Y₀) ?_ ?_ ?_ ?_
+    refine hP.of_iso eX.symm (Iso.refl X₀) (Iso.refl (AlgebraicGeometry.Spec R)) (Iso.refl Y₀) ?_ ?_ ?_ ?_
     · change p₀fst = eX.inv ≫ eX.hom ≫ p₀fst
       simp
     · have hw : eX.hom ≫ P₀.hom = D.f := Over.w e.hom
@@ -331,38 +333,38 @@ presentation with a specified section, the union of the connected components of 
 containing the section is locally constructible in the source. -/
 theorem isLocallyConstructible_locus_of_clopenLocus
     (H : ClopenLocusAfterShrinking.{u}) (D : ConnectedAlongSection.{u})
-    [LocallyOfFinitePresentation D.f] [QuasiCompact D.f] [QuasiSeparated D.f] :
+    [AlgebraicGeometry.LocallyOfFinitePresentation D.f] [AlgebraicGeometry.QuasiCompact D.f] [AlgebraicGeometry.QuasiSeparated D.f] :
     Topology.IsLocallyConstructible D.locus := by
   let 𝒰 := D.Y.affineCover
   let 𝒱 : D.X.OpenCover := 𝒰.pullback₁ D.f
   have hCover : TopologicalSpace.IsOpenCover (fun i => (𝒱.f i).opensRange) :=
     TopologicalSpace.IsOpenCover.mk <| TopologicalSpace.Opens.ext <| by
       rw [TopologicalSpace.Opens.coe_iSup]
-      exact Scheme.Cover.iUnion_range 𝒱
+      exact AlgebraicGeometry.Scheme.Cover.iUnion_range 𝒱
   refine Topology.IsLocallyConstructible.of_isOpenCover hCover fun i => ?_
   let Rᵢ : CommRingCat := Classical.choose (Classical.choose_spec (D.Y.local_affine i))
-  let g : Spec Rᵢ ⟶ D.Y := 𝒰.f i
+  let g : AlgebraicGeometry.Spec Rᵢ ⟶ D.Y := 𝒰.f i
   let g' : 𝒱.X i ⟶ D.X := 𝒱.f i
-  let fᵢ : 𝒱.X i ⟶ Spec Rᵢ := 𝒰.pullbackHom D.f i
-  let sᵢ : Spec Rᵢ ⟶ 𝒱.X i :=
-    pullback.lift (g ≫ D.s) (𝟙 (Spec Rᵢ))
+  let fᵢ : 𝒱.X i ⟶ AlgebraicGeometry.Spec Rᵢ := 𝒰.pullbackHom D.f i
+  let sᵢ : AlgebraicGeometry.Spec Rᵢ ⟶ 𝒱.X i :=
+    pullback.lift (g ≫ D.s) (𝟙 (AlgebraicGeometry.Spec Rᵢ))
       (by rw [Category.assoc, D.section_fac, Category.comp_id]; exact (Category.id_comp _).symm)
-  have hsecᵢ : sᵢ ≫ fᵢ = 𝟙 (Spec Rᵢ) := pullback.lift_snd _ _ _
-  have : MorphismProperty.IsStableUnderBaseChangeAlong (@LocallyOfFinitePresentation) g :=
+  have hsecᵢ : sᵢ ≫ fᵢ = 𝟙 (AlgebraicGeometry.Spec Rᵢ) := pullback.lift_snd _ _ _
+  have : MorphismProperty.IsStableUnderBaseChangeAlong (@AlgebraicGeometry.LocallyOfFinitePresentation) g :=
     ⟨fun h hp => MorphismProperty.IsStableUnderBaseChange.of_isPullback h hp⟩
-  have : MorphismProperty.IsStableUnderBaseChangeAlong (@QuasiCompact) g :=
+  have : MorphismProperty.IsStableUnderBaseChangeAlong (@AlgebraicGeometry.QuasiCompact) g :=
     ⟨fun h hp => MorphismProperty.IsStableUnderBaseChange.of_isPullback h hp⟩
-  have : MorphismProperty.IsStableUnderBaseChangeAlong (@QuasiSeparated) g :=
+  have : MorphismProperty.IsStableUnderBaseChangeAlong (@AlgebraicGeometry.QuasiSeparated) g :=
     ⟨fun h hp => MorphismProperty.IsStableUnderBaseChange.of_isPullback h hp⟩
-  have : LocallyOfFinitePresentation fᵢ := MorphismProperty.pullback_snd D.f g inferInstance
-  have : QuasiCompact fᵢ := MorphismProperty.pullback_snd D.f g inferInstance
-  have : QuasiSeparated fᵢ := MorphismProperty.pullback_snd D.f g inferInstance
-  let Dᵢ : ConnectedAlongSection := ⟨𝒱.X i, Spec Rᵢ, fᵢ, sᵢ, hsecᵢ⟩
+  have : AlgebraicGeometry.LocallyOfFinitePresentation fᵢ := MorphismProperty.pullback_snd D.f g inferInstance
+  have : AlgebraicGeometry.QuasiCompact fᵢ := MorphismProperty.pullback_snd D.f g inferInstance
+  have : AlgebraicGeometry.QuasiSeparated fᵢ := MorphismProperty.pullback_snd D.f g inferInstance
+  let Dᵢ : ConnectedAlongSection := ⟨𝒱.X i, AlgebraicGeometry.Spec Rᵢ, fᵢ, sᵢ, hsecᵢ⟩
   have hLocᵢ : Topology.IsLocallyConstructible Dᵢ.locus :=
     isLocallyConstructible_locus_over_spec H (𝒱.X i) Rᵢ fᵢ sᵢ hsecᵢ
   have hPB : IsPullback g' fᵢ D.f g := IsPullback.of_hasPullback D.f g
   have hSecPB : sᵢ ≫ g' = g ≫ D.s := pullback.lift_fst _ _ _
-  let eᵣ := Scheme.homeoOfIso g'.isoOpensRange
+  let eᵣ := AlgebraicGeometry.Scheme.homeoOfIso g'.isoOpensRange
   have hLocRange := hLocᵢ.preimage_of_isOpenEmbedding eᵣ.symm.isOpenEmbedding
   have hSet : eᵣ.symm ⁻¹' Dᵢ.locus = {z : ↥(g'.opensRange) | (z.val : D.X) ∈ D.locus} := by
     ext z
@@ -372,9 +374,9 @@ theorem isLocallyConstructible_locus_of_clopenLocus
     have hv : g' (eᵣ.symm z) = z.val := by
       calc
         g' (eᵣ.symm z) = (g'.isoOpensRange.inv ≫ g') z := by
-          rw [show eᵣ.symm z = g'.isoOpensRange.inv z by simp [eᵣ, Scheme.homeoOfIso_symm],
-            Scheme.Hom.comp_apply]
-        _ = g'.opensRange.ι z := congrArg (fun k => k z) (Scheme.Hom.isoOpensRange_inv_comp g')
+          rw [show eᵣ.symm z = g'.isoOpensRange.inv z by simp [eᵣ, AlgebraicGeometry.Scheme.homeoOfIso_symm],
+            AlgebraicGeometry.Scheme.Hom.comp_apply]
+        _ = g'.opensRange.ι z := congrArg (fun k => k z) (AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp g')
         _ = z.val := rfl
     rw [hv]
   rwa [hSet] at hLocRange
@@ -384,3 +386,4 @@ end
 end ConnectedAlongSection
 
 end AlgebraicGeometry
+end Stacks

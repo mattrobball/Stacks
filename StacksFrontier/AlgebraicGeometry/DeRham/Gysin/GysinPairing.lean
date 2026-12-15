@@ -102,18 +102,20 @@ no equations at all. That statement also subsumes the degree-zero case
 * [Stacks Project, Tag 0G75](https://stacks.math.columbia.edu/tag/0G75)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Perfect.CechDerivedSupport Stacks.Perfect.SupportedFraction
 open Stacks.Perfect.CechPairing
-open scoped AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S Z : Scheme.{u}} {d : ℕ}
+variable {X S Z : AlgebraicGeometry.Scheme.{u}} {d : ℕ}
 
 attribute [local instance] isQuasicoherent_relativeDifferentialForms
 
@@ -162,7 +164,7 @@ theorem rightMulHom_formSupportWedgePair (π : X ⟶ S) (f : Fin (d + 1) → Γ(
     Stacks.Cohomology.rightMulHom (formSupportWedgePair π f p hT hTf hTsub)
         (supportedGysinUnitClass π f hT hTf) =
       supportedGysinFormulaHom π f p hT hTf := by
-  refine Scheme.Modules.hom_ext _ _ fun V => ?_
+  refine AlgebraicGeometry.Scheme.Modules.hom_ext _ _ fun V => ?_
   refine AddCommGrpCat.hom_ext (AddMonoidHom.ext fun ω => ?_)
   exact formSupportWedgePair_supportedFractionSource π f p hT hTf hTsub V ω
     ((equationsWedge π f).eval (op V))
@@ -176,7 +178,7 @@ theorem rightMulHom_flip_mul (π : X ⟶ S) (p q : ℤ)
     Stacks.Cohomology.rightMulHom
         ((relativeDifferentialFormsAlgebra π).mul p q).flip ω =
       formLeftWedgeHom π ω q := by
-  refine Scheme.Modules.hom_ext _ _ fun V => ?_
+  refine AlgebraicGeometry.Scheme.Modules.hom_ext _ _ fun V => ?_
   exact AddCommGrpCat.hom_ext (AddMonoidHom.ext fun a => rfl)
 
 /-- **The wedge pairing with a global first argument is the canonical functorial action.** For
@@ -242,9 +244,9 @@ theorem cupDegreeZero_supportedGysinUnitClass (π : X ⟶ S) (f : Fin (d + 1) �
     (hTsub : T ⊆ equationsClosedSet f) (q : ℕ) :
     Stacks.Cohomology.cupDegreeZero X.ringCatSheaf (formSupportWedgePair π f p hT hTf hTsub)
         (supportedGysinUnitClass π f hT hTf) q =
-      (_root_.Hfunctor X.ringCatSheaf ⊤ q).map
+      (Hfunctor X.ringCatSheaf ⊤ q).map
         (supportedGysinFormulaHom π f p hT hTf) :=
-  congrArg (_root_.Hfunctor X.ringCatSheaf ⊤ q).map
+  congrArg (Hfunctor X.ringCatSheaf ⊤ q).map
     (rightMulHom_formSupportWedgePair π f p hT hTf hTsub)
 
 /-- **Stacks Project, Tag 0G88.** Let `γ` be any morphism
@@ -272,17 +274,17 @@ rather than carried, is `gysinMap_formRestriction_cupDegreeZero`. -/
 theorem gysin_formRestriction_cupDegreeZero (i : Z ⟶ X) (π : X ⟶ S)
     (f : Fin (d + 1) → Γ(X, ⊤)) (p : ℕ) {T : Set X} (hT : IsClosed T)
     (hTf : equationsClosedSet f ⊆ T) (hTsub : T ⊆ equationsClosedSet f)
-    (γ : (Scheme.Modules.pushforward i).obj (relativeDifferentialForms (i ≫ π) (p : ℤ)) ⟶
+    (γ : (AlgebraicGeometry.Scheme.Modules.pushforward i).obj (relativeDifferentialForms (i ≫ π) (p : ℤ)) ⟶
       supportCohomologySheaf hT
         (relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))) ((d + 1 : ℕ) : ℤ))
     (hγ : formRestriction i π (p : ℤ) ≫ γ = supportedGysinFormulaHom π f p hT hTf) (q : ℕ) :
-    (_root_.Hfunctor X.ringCatSheaf ⊤ q).map (formRestriction i π (p : ℤ)) ≫
-        (_root_.Hfunctor X.ringCatSheaf ⊤ q).map γ =
+    (Hfunctor X.ringCatSheaf ⊤ q).map (formRestriction i π (p : ℤ)) ≫
+        (Hfunctor X.ringCatSheaf ⊤ q).map γ =
       Stacks.Cohomology.cupDegreeZero X.ringCatSheaf (formSupportWedgePair π f p hT hTf hTsub)
         (supportedGysinUnitClass π f hT hTf) q := by
-  refine Eq.trans ((_root_.Hfunctor X.ringCatSheaf ⊤ q).map_comp
+  refine Eq.trans ((Hfunctor X.ringCatSheaf ⊤ q).map_comp
     (formRestriction i π (p : ℤ)) γ).symm ?_
-  exact Eq.trans (congrArg (_root_.Hfunctor X.ringCatSheaf ⊤ q).map hγ)
+  exact Eq.trans (congrArg (Hfunctor X.ringCatSheaf ⊤ q).map hγ)
     (cupDegreeZero_supportedGysinUnitClass π f p hT hTf hTsub q).symm
 
 /-! ### The Gysin map of Tag 0G83 satisfies the characterising equation -/
@@ -304,7 +306,7 @@ So the hypothesis `hγ` of `gysin_formRestriction_cupDegreeZero` holds for the G
 it is the equation `AlgebraicGeometry.Scheme.Hom.formRestriction_comp_gysinMap` of
 [Stacks, Tag 0G83], transported. -/
 theorem formRestriction_comp_gysinMap_comp_supportCohomologyToPushforward_inv (i : Z ⟶ X)
-    [IsClosedImmersion i] (π : X ⟶ S) (f : Fin (d + 1) → Γ(X, ⊤)) (p : ℕ)
+    [AlgebraicGeometry.IsClosedImmersion i] (π : X ⟶ S) (f : Fin (d + 1) → Γ(X, ⊤)) (p : ℕ)
     (hcut : Stacks.Gysin.IsCutOutByEquations i f) :
     formRestriction i π (p : ℤ) ≫ gysinMap i π f p hcut ≫
         (Stacks.Perfect.CechSupportTransport.supportCohomologyToPushforward f
@@ -341,10 +343,10 @@ they cut it out, by `Stacks.Gysin.equationsClosedSet_eq_range`.
 stated in the setting of [Stacks, Tag 0G86], where `Z` is only *locally* cut out by `c` equations,
 and it is proved there by `Stacks.Gysin.conormalGysin_formRestriction_cupDegreeZero`, which
 carries `@[stacks 0G88]`. -/
-theorem gysinMap_formRestriction_cupDegreeZero (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S)
+theorem gysinMap_formRestriction_cupDegreeZero (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (π : X ⟶ S)
     (f : Fin (d + 1) → Γ(X, ⊤)) (p : ℕ) (hcut : Stacks.Gysin.IsCutOutByEquations i f) (q : ℕ) :
-    (_root_.Hfunctor X.ringCatSheaf ⊤ q).map (formRestriction i π (p : ℤ)) ≫
-        (_root_.Hfunctor X.ringCatSheaf ⊤ q).map
+    (Hfunctor X.ringCatSheaf ⊤ q).map (formRestriction i π (p : ℤ)) ≫
+        (Hfunctor X.ringCatSheaf ⊤ q).map
           (gysinMap i π f p hcut ≫
             (Stacks.Perfect.CechSupportTransport.supportCohomologyToPushforward f
               (relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)))).inv) =
@@ -358,3 +360,4 @@ theorem gysinMap_formRestriction_cupDegreeZero (i : Z ⟶ X) [IsClosedImmersion 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

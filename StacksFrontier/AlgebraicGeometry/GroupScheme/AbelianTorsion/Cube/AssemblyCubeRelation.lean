@@ -49,7 +49,7 @@ cube class vanishes on the three coordinates of `A × A × A`, and the class of 
 factors is the pullback class along the corresponding coordinate sum. -/
 theorem nonempty_cubeRelation_of_hasCubeRelation (hcr : HasCubeRelation A)
     (L : SheafOfModules.{u} (structureSheafRing A.left.toRingedSpace))
-    (hL : Stacks.SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatIsSheaf L) :
+    (hL : Stacks.SheafOfModules.IsInvertible A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L) :
     Nonempty
       (schemeTensor (cubeObj A).left
           (schemeTensor (cubeObj A).left
@@ -73,7 +73,7 @@ theorem nonempty_cubeRelation_of_hasCubeRelation (hcr : HasCubeRelation A)
   have h₁₃ := isInvertible_pullbackOver (cubeProj₁ A * cubeProj₃ A) L hL
   have h₂₃ := isInvertible_pullbackOver (cubeProj₂ A * cubeProj₃ A) L hL
   refine (Stacks.SheafOfModules.picardClass_eq_iff (cubeObj A).left.presheaf
-    (cubeObj A).left.ringCatIsSheaf _ _
+    (AlgebraicGeometry.Scheme.ringCatIsSheaf (cubeObj A).left) _ _
     (Stacks.SheafOfModules.isInvertible_schemeTensor₄ (cubeObj A).left _ _ _ _ h₁₂₃ h₁ h₂ h₃)
     (Stacks.SheafOfModules.isInvertible_schemeTensor₃ (cubeObj A).left _ _ _ h₁₂ h₁₃ h₂₃)).mp ?_
   rw [Stacks.SheafOfModules.picardClass_schemeTensor₄ (cubeObj A).left _ _ _ _ h₁₂₃ h₁ h₂ h₃,
@@ -106,7 +106,7 @@ on `A × A × A`, the conclusion of `Stacks.Groupoids.nonempty_cubeRelation` wit
 beyond the algebraic closedness of `k`. -/
 theorem nonempty_cubeRelation_of_isAlgClosed [AlgebraicGeometry.IsAbelianVariety k A]
     (L : SheafOfModules.{u} (structureSheafRing A.left.toRingedSpace))
-    (hL : Stacks.SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatIsSheaf L) :
+    (hL : Stacks.SheafOfModules.IsInvertible A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L) :
     Nonempty
       (schemeTensor (cubeObj A).left
           (schemeTensor (cubeObj A).left

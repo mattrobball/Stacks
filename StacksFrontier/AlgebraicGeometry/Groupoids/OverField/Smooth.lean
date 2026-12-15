@@ -79,33 +79,33 @@ namespace AlgebraicGeometry
 /-- A quasi-coherent module on a scheme isomorphic to the spectrum of a field is free: its
 inverse image on the spectrum of the field is quasi-coherent, hence free, and the module is the
 inverse image of that along the isomorphism, while the inverse image of a free module is free. -/
-private theorem exists_free_iso_of_isQuasicoherent_of_iso_spec_field {Y : Scheme.{u}}
+private theorem _root_.Stacks.AlgebraicGeometry.exists_free_iso_of_isQuasicoherent_of_iso_spec_field {Y : Scheme.{u}}
     (k : Type u) [Field k] (e : Y ≅ Spec (.of k)) (N : Y.Modules) (hN : N.IsQuasicoherent) :
     ∃ I : Type u, Nonempty (N ≅ SheafOfModules.free (R := Y.ringCatSheaf) I) := by
   have := hN
-  obtain ⟨I, ⟨h⟩⟩ := GroupSchemeDifferentials.exists_free_iso_of_isQuasicoherent_spec_field k
+  obtain ⟨I, ⟨h⟩⟩ := Stacks.AlgebraicGeometry.GroupSchemeDifferentials.exists_free_iso_of_isQuasicoherent_spec_field k
     ((Scheme.Modules.pullback e.inv).obj N)
   exact ⟨I, ⟨((Scheme.Modules.pullbackId Y).app N).symm ≪≫
     (Scheme.Modules.pullbackCongr (show 𝟙 Y = e.hom ≫ e.inv by simp)).app N ≪≫
     ((Scheme.Modules.pullbackComp e.hom e.inv).app N).symm ≪≫
-    (Scheme.Modules.pullback e.hom).mapIso h ≪≫ Scheme.Modules.pullbackFreeIso e.hom I⟩⟩
+    (Scheme.Modules.pullback e.hom).mapIso h ≪≫ Stacks.AlgebraicGeometry.Scheme.Modules.pullbackFreeIso e.hom I⟩⟩
 
 /-- A module isomorphic to a free module is locally free: its restriction to any open is the
 inverse image of a free module, hence free. -/
-private theorem isLocallyFree_of_free_iso {X : Scheme.{u}} (F : X.Modules) {I : Type u}
+private theorem _root_.Stacks.AlgebraicGeometry.isLocallyFree_of_free_iso {X : Scheme.{u}} (F : X.Modules) {I : Type u}
     (h : F ≅ SheafOfModules.free (R := X.ringCatSheaf) I) :
     SheafOfModules.IsLocallyFree.{u, u, u} F :=
   (Stacks.Modules.isLocallyFree_iff_localGenerators F).mp fun _ =>
     ⟨⊤, trivial, I, ⟨(Scheme.Modules.restrictFunctorIsoPullback (⊤ : X.Opens).ι).app F ≪≫
       (Scheme.Modules.pullback (⊤ : X.Opens).ι).mapIso h ≪≫
-      Scheme.Modules.pullbackFreeIso (⊤ : X.Opens).ι I⟩⟩
+      Stacks.AlgebraicGeometry.Scheme.Modules.pullbackFreeIso (⊤ : X.Opens).ι I⟩⟩
 
 /-- A morphism into a scheme isomorphic to the spectrum of a field is flat: the local rings of
 the spectrum of a field are fields, and a module over a field is flat. -/
 @[ega "IV 11.9.9" "Parenthetical clause"]
-private theorem flat_of_iso_spec_field {X Y : Scheme.{u}} {k : Type u} [Field k]
+private theorem _root_.Stacks.AlgebraicGeometry.flat_of_iso_spec_field {X Y : Scheme.{u}} {k : Type u} [Field k]
     (e : Y ≅ Spec (.of k)) (f : X ⟶ Y) : Flat f := by
-  have : Flat (f ≫ e.hom) := flat_of_isField_stalk _ fun _ => isField_stalk_Spec_field k _
+  have : Flat (f ≫ e.hom) := Stacks.AlgebraicGeometry.flat_of_isField_stalk _ fun _ => Stacks.AlgebraicGeometry.isField_stalk_Spec_field k _
   have h : Flat ((f ≫ e.hom) ≫ e.inv) := inferInstance
   simpa using h
 
@@ -113,17 +113,17 @@ private theorem flat_of_iso_spec_field {X Y : Scheme.{u}} {k : Type u} [Field k]
 change them: the square with top edge the identity, left edge `a ≫ b`, right edge `a` and bottom
 edge the inverse of `b` is cartesian, so the base change map of [Stacks Project, Tag 01V0] for it
 is an isomorphism. -/
-private noncomputable def relativeDifferentialsIsoCompIsIso {X Y Z : Scheme.{u}} (a : X ⟶ Y)
+private noncomputable def _root_.Stacks.AlgebraicGeometry.relativeDifferentialsIsoCompIsIso {X Y Z : Scheme.{u}} (a : X ⟶ Y)
     (b : Y ⟶ Z) [IsIso b] :
-    Scheme.Hom.relativeDifferentials a ≅ Scheme.Hom.relativeDifferentials (a ≫ b) :=
+    Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials a ≅ Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (a ≫ b) :=
   let hsq : IsPullback (𝟙 X) (a ≫ b) a (inv b) := IsPullback.of_horiz_isIso ⟨by simp⟩
-  let : IsIso (Scheme.Hom.relativeDifferentialsMap (𝟙 X) a (a ≫ b) (inv b) hsq.w) :=
-    Scheme.Hom.isIso_relativeDifferentialsMap_of_isPullback (𝟙 X) (a ≫ b) a (inv b) hsq
-  ((Scheme.Modules.pullbackId X).app (Scheme.Hom.relativeDifferentials a)).symm ≪≫
-    asIso (Scheme.Hom.relativeDifferentialsMap (𝟙 X) a (a ≫ b) (inv b) hsq.w)
+  let : IsIso (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap (𝟙 X) a (a ≫ b) (inv b) hsq.w) :=
+    Stacks.AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialsMap_of_isPullback (𝟙 X) (a ≫ b) a (inv b) hsq
+  ((Scheme.Modules.pullbackId X).app (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials a)).symm ≪≫
+    asIso (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap (𝟙 X) a (a ≫ b) (inv b) hsq.w)
 
 /-- A morphism is smooth if its composite with an isomorphism is smooth. -/
-private theorem smooth_of_smooth_comp_iso {X Y Z : Scheme.{u}} {f : X ⟶ Y} (g : Y ⟶ Z) [IsIso g]
+private theorem _root_.Stacks.AlgebraicGeometry.smooth_of_smooth_comp_iso {X Y Z : Scheme.{u}} {f : X ⟶ Y} (g : Y ⟶ Z) [IsIso g]
     (h : Smooth (f ≫ g)) : Smooth f := by
   have : Smooth ((f ≫ g) ≫ inv g) := inferInstance
   simpa using this
@@ -146,16 +146,16 @@ identity section is quasi-coherent, hence free on the spectrum of a field, and t
 of a free module is free. -/
 theorem exists_free_iso_relativeDifferentials_source_left
     (e : G.objects.left ≅ Spec (.of k)) :
-    ∃ I : Type u, Nonempty (Scheme.Hom.relativeDifferentials G.source.left ≅
+    ∃ I : Type u, Nonempty (AlgebraicGeometry.Scheme.Hom.relativeDifferentials G.source.left ≅
       SheafOfModules.free (R := G.arrows.left.ringCatSheaf) I) := by
-  have : Flat G.source.left := flat_of_iso_spec_field e G.source.left
-  obtain ⟨I, ⟨hc⟩⟩ := exists_free_iso_of_isQuasicoherent_of_iso_spec_field k e
+  have : Flat G.source.left := AlgebraicGeometry.flat_of_iso_spec_field e G.source.left
+  obtain ⟨I, ⟨hc⟩⟩ := AlgebraicGeometry.exists_free_iso_of_isQuasicoherent_of_iso_spec_field k e
     (Stacks.Conormal.conormalSheaf G.identity.left)
     (Stacks.Conormal.conormalSheaf_isQuasicoherent G.identity.left)
   have hiso := G.isIso_conormalToDifferentials
   refine ⟨I, ⟨(@asIso _ _ _ _ G.conormalToDifferentials hiso).symm ≪≫ ?_⟩⟩
   exact (Scheme.Modules.pullback G.target.left).mapIso hc ≪≫
-    Scheme.Modules.pullbackFreeIso G.target.left I
+    AlgebraicGeometry.Scheme.Modules.pullbackFreeIso G.target.left I
 
 /-- The sheaf of differentials of the scheme of arrows relative to the spectrum of the field
 itself is locally free, read off the freeness of `Ω_{R/U}` through the base change isomorphism of
@@ -163,10 +163,10 @@ itself is locally free, read off the freeness of `Ω_{R/U}` through the base cha
 private theorem isLocallyFree_relativeDifferentials_source_left_comp
     (e : G.objects.left ≅ Spec (.of k)) :
     SheafOfModules.IsLocallyFree.{u, u, u}
-      (Scheme.Hom.relativeDifferentials (G.source.left ≫ e.hom)) := by
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (G.source.left ≫ e.hom)) := by
   obtain ⟨I, ⟨hfree⟩⟩ := G.exists_free_iso_relativeDifferentials_source_left e
-  exact isLocallyFree_of_free_iso _
-    ((relativeDifferentialsIsoCompIsIso G.source.left e.hom).symm ≪≫ hfree)
+  exact AlgebraicGeometry.isLocallyFree_of_free_iso _
+    ((AlgebraicGeometry.relativeDifferentialsIsoCompIsIso G.source.left e.hom).symm ≪≫ hfree)
 
 /-- Smoothness of the target morphism follows from smoothness of the source morphism: the target
 morphism is the source morphism precomposed with the inverse, which is an automorphism of the
@@ -174,7 +174,7 @@ scheme of arrows. -/
 private theorem smooth_target_left_of_smooth_source_left (h : Smooth G.source.left) :
     Smooth G.target.left := by
   have := h
-  have := groupoidInverse_left_isIso G
+  have := AlgebraicGeometry.groupoidInverse_left_isIso G
   have hcomp : G.inverse.left ≫ G.source.left = G.target.left := by
     rw [← Over.comp_left, G.source_inverse]
   rw [← hcomp]
@@ -194,8 +194,8 @@ free is smooth by [Stacks Project, Tag 04QN]. -/
 @[stacks 04RA "the source morphism", sga "3 VIB 1.6" "special case", sga "3 XVII 5.5" "partial"]
 theorem smooth_source_left_of_charZero [CharZero k] (e : G.objects.left ≅ Spec (.of k))
     [LocallyOfFiniteType G.source.left] : Smooth G.source.left := by
-  exact smooth_of_smooth_comp_iso e.hom
-    (smooth_of_isLocallyFree_relativeDifferentials_of_charZero _
+  exact AlgebraicGeometry.smooth_of_smooth_comp_iso e.hom
+    (AlgebraicGeometry.smooth_of_isLocallyFree_relativeDifferentials_of_charZero _
       (G.isLocallyFree_relativeDifferentials_source_left_comp e))
 
 /-- **[Stacks Project, Tag 04RA]: the target morphism of a groupoid scheme on a field of
@@ -220,10 +220,10 @@ reduced scheme locally of finite type over a perfect field whose differentials a
 is smooth by [Stacks Project, Tag 04QP]. -/
 @[stacks 04RB "the source morphism"]
 theorem smooth_source_left_of_isReduced_of_perfectField [PerfectField k]
-    (e : G.objects.left ≅ Spec (.of k)) [IsReduced G.arrows.left]
+    (e : G.objects.left ≅ Spec (.of k)) [AlgebraicGeometry.IsReduced G.arrows.left]
     [LocallyOfFiniteType G.source.left] : Smooth G.source.left := by
-  exact smooth_of_smooth_comp_iso e.hom
-    (smooth_of_isLocallyFree_relativeDifferentials_of_perfectField _
+  exact AlgebraicGeometry.smooth_of_smooth_comp_iso e.hom
+    (AlgebraicGeometry.smooth_of_isLocallyFree_relativeDifferentials_of_perfectField _
       (G.isLocallyFree_relativeDifferentials_source_left_comp e))
 
 /-- **[Stacks Project, Tag 04RB]: the target morphism of a groupoid scheme with reduced scheme of
@@ -232,7 +232,7 @@ inverse, which is an automorphism of the scheme of arrows carrying the source mo
 target morphism. -/
 @[stacks 04RB "the target morphism"]
 theorem smooth_target_left_of_isReduced_of_perfectField [PerfectField k]
-    (e : G.objects.left ≅ Spec (.of k)) [IsReduced G.arrows.left]
+    (e : G.objects.left ≅ Spec (.of k)) [AlgebraicGeometry.IsReduced G.arrows.left]
     [LocallyOfFiniteType G.source.left] : Smooth G.target.left :=
   G.smooth_target_left_of_smooth_source_left
     (G.smooth_source_left_of_isReduced_of_perfectField e)

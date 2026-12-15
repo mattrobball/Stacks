@@ -55,15 +55,17 @@ the statement here.
 * [Stacks Project, Tag 0AIU](https://stacks.math.columbia.edu/tag/0AIU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A point of a directed colimit along representable thickenings, indexed by a quasi-compact
 object of the site, factors through a stage.** This is the step the proof of Stacks 0AIU omits,
@@ -80,7 +82,7 @@ theorem exists_factor_through_stage_of_isQuasiCompactObject
     (hthick : ∀ ⦃i j : Λ⦄ (g : i ⟶ j),
       Space.IsRepresentableThickeningULift.{u + 1} B S hS (E.map g).hom)
     (U : BigFppfOver B S hS)
-    (hU : (BigFppfOver.topology B S hS).IsQuasiCompactObject U)
+    (hU : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject (BigFppfOver.topology B S hS) U))
     (ξ : (uliftYoneda.{u + 1}).obj U ⟶ (colimit E).obj) :
     ∃ (i : Λ) (ξ' : (uliftYoneda.{u + 1}).obj U ⟶ (E.obj i).obj),
       ξ = ξ' ≫ (colimit.ι E i).hom := by
@@ -89,29 +91,30 @@ theorem exists_factor_through_stage_of_isQuasiCompactObject
     let : Mono (E.map g).hom := mono_of_isRepresentableThickeningULift B S hS (hthick g)
     Sheaf.Hom.mono_of_presheaf_mono (BigFppfOver.topology B S hS) (Type (u + 1)) (E.map g)
   obtain ⟨i, g, hg⟩ := compact_map_factors_through_filtered_colimit E hmono U hU
-    ((Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm (uliftYonedaEquiv.{u + 1} ξ))
+    ((CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm (uliftYonedaEquiv.{u + 1} ξ))
   refine ⟨i, uliftYonedaEquiv.{u + 1}.symm
-    (Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g), ?_⟩
+    (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g), ?_⟩
   refine uliftYonedaEquiv.{u + 1}.injective ?_
   calc uliftYonedaEquiv.{u + 1} ξ
-      = Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
-          ((Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
+      = CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
+          ((CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
             (uliftYonedaEquiv.{u + 1} ξ)) :=
-        ((Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).apply_symm_apply _).symm
-    _ = Sheaf.sectionEquiv (BigFppfOver.topology B S hS) (g ≫ colimit.ι E i) :=
-        congrArg (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)) hg.symm
+        ((CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).apply_symm_apply _).symm
+    _ = CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) (g ≫ colimit.ι E i) :=
+        congrArg (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)) hg.symm
     _ = (colimit.ι E i).hom.app (op U)
-          (Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g) :=
-        Sheaf.sectionEquiv_comp (BigFppfOver.topology B S hS) g (colimit.ι E i)
+          (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g) :=
+        CategoryTheory.Sheaf.sectionEquiv_comp (BigFppfOver.topology B S hS) g (colimit.ι E i)
     _ = (colimit.ι E i).hom.app (op U)
           (uliftYonedaEquiv.{u + 1} (uliftYonedaEquiv.{u + 1}.symm
-            (Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g))) :=
+            (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g))) :=
         congrArg ((colimit.ι E i).hom.app (op U))
           (uliftYonedaEquiv.{u + 1}.apply_symm_apply _).symm
     _ = uliftYonedaEquiv.{u + 1} (uliftYonedaEquiv.{u + 1}.symm
-          (Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g) ≫ (colimit.ι E i).hom) :=
+          (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g) ≫ (colimit.ι E i).hom) :=
         (uliftYonedaEquiv_comp _ _).symm
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

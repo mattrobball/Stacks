@@ -59,7 +59,7 @@ stalk of an extension by zero vanishes outside the open it is extended from.
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
 open CategoryTheory.Pretriangulated
 open scoped ZeroObject
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 
 universe u
 
@@ -90,7 +90,7 @@ private lemma extensionRestriction_isRightDerivedFunctor {X : TopCat.{u}}
 local instance jShriek_additive {X : TopCat.{u}}
     (O : Sheaf (Opens.grothendieckTopology X) RingCat.{u}) (U : Opens X) :
     (jShriek U O).Additive :=
-  (jShriekAdjunction U O).left_adjoint_additive
+  (ExtensionByZeroModules.jShriekAdjunction U O).left_adjoint_additive
 
 /-- Apply restriction to `U` and extension by zero back to `X` degreewise, then pass to
 the derived category. -/
@@ -118,7 +118,7 @@ public noncomputable def homotopyExtensionRestrictionCounit {X : TopCat.{u}}
     (O : Sheaf (Opens.grothendieckTopology X) RingCat.{u}) (U : Opens X) :
     homotopyExtensionRestriction O U ⟶ DerivedCategory.Qh :=
   Functor.whiskerRight
-    (NatTrans.mapHomotopyCategory (jShriekAdjunction U O).counit (ComplexShape.up ℤ) ≫
+    (NatTrans.mapHomotopyCategory (ExtensionByZeroModules.jShriekAdjunction U O).counit (ComplexShape.up ℤ) ≫
       homotopyIdentityComparison O)
     DerivedCategory.Qh
 
@@ -163,14 +163,14 @@ noncomputable def extensionRestrictionInclusion {X : TopCat.{u}}
   let GU := jStar U O ⋙ jShriek U O
   let e : (GW ⋙ GU) ≅ GW := NatIso.ofComponents
     (fun E => by
-      letI : IsIso ((jShriekAdjunction U O).counit.app (GW.obj E)) :=
+      letI : IsIso ((ExtensionByZeroModules.jShriekAdjunction U O).counit.app (GW.obj E)) :=
         counit_isIso_of_stalk_isZero U O (GW.obj E) (fun x hx =>
           isZero_stalk_jShriek W O ((jStar W O).obj E) x (fun hxW => hx (hWU hxW)))
-      exact asIso ((jShriekAdjunction U O).counit.app (GW.obj E)))
+      exact asIso ((ExtensionByZeroModules.jShriekAdjunction U O).counit.app (GW.obj E)))
     (by
       intro E E' f
       simp [Functor.comp_map])
-  exact e.inv ≫ Functor.whiskerRight (jShriekAdjunction W O).counit GU ≫
+  exact e.inv ≫ Functor.whiskerRight (ExtensionByZeroModules.jShriekAdjunction W O).counit GU ≫
     (Functor.leftUnitor GU).hom
 
 /-- The restriction-inclusion map factors the extension-by-zero counit.  Together with the
@@ -181,10 +181,10 @@ lemma extensionRestrictionInclusion_fac {X : TopCat.{u}}
     (O : Sheaf (Opens.grothendieckTopology X) RingCat.{u})
     (W U : Opens X) (hWU : W ≤ U) (E : SheafOfModules.{u} O) :
     (extensionRestrictionInclusion O W U hWU).app E ≫
-        (jShriekAdjunction U O).counit.app E =
-      (jShriekAdjunction W O).counit.app E := by
+        (ExtensionByZeroModules.jShriekAdjunction U O).counit.app E =
+      (ExtensionByZeroModules.jShriekAdjunction W O).counit.app E := by
   let GW := jStar W O ⋙ jShriek W O
-  have : IsIso ((jShriekAdjunction U O).counit.app (GW.obj E)) :=
+  have : IsIso ((ExtensionByZeroModules.jShriekAdjunction U O).counit.app (GW.obj E)) :=
     counit_isIso_of_stalk_isZero U O (GW.obj E) fun x hx =>
       isZero_stalk_jShriek W O ((jStar W O).obj E) x fun hxW => hx (hWU hxW)
   simp [extensionRestrictionInclusion, NatIso.ofComponents, Category.assoc]
@@ -239,31 +239,31 @@ private lemma homotopyExtensionRestrictionInclusion_counit {X : TopCat.{u}}
       (NatTrans.mapHomotopyCategory (extensionRestrictionInclusion O W U hWU)
         (ComplexShape.up ℤ)) DerivedCategory.Qh ≫
     Functor.whiskerRight
-      (NatTrans.mapHomotopyCategory (jShriekAdjunction U O).counit
+      (NatTrans.mapHomotopyCategory (ExtensionByZeroModules.jShriekAdjunction U O).counit
         (ComplexShape.up ℤ) ≫ homotopyIdentityComparison O) DerivedCategory.Qh = _
   have hcomp : extensionRestrictionInclusion O W U hWU ≫
-      (jShriekAdjunction U O).counit = (jShriekAdjunction W O).counit :=
+      (ExtensionByZeroModules.jShriekAdjunction U O).counit = (ExtensionByZeroModules.jShriekAdjunction W O).counit :=
     NatTrans.ext (funext fun E => extensionRestrictionInclusion_fac O W U hWU E)
   calc
     _ = Functor.whiskerRight
           (NatTrans.mapHomotopyCategory
-            (extensionRestrictionInclusion O W U hWU ≫ (jShriekAdjunction U O).counit)
+            (extensionRestrictionInclusion O W U hWU ≫ (ExtensionByZeroModules.jShriekAdjunction U O).counit)
             (ComplexShape.up ℤ)) DerivedCategory.Qh ≫
         Functor.whiskerRight (homotopyIdentityComparison O) DerivedCategory.Qh := by
           rw [Functor.whiskerRight_comp (α :=
-            NatTrans.mapHomotopyCategory (jShriekAdjunction U O).counit
+            NatTrans.mapHomotopyCategory (ExtensionByZeroModules.jShriekAdjunction U O).counit
               (ComplexShape.up ℤ)) (β := homotopyIdentityComparison O) DerivedCategory.Qh]
           rw [← Category.assoc,
             ← Functor.whiskerRight_comp (α :=
               NatTrans.mapHomotopyCategory (extensionRestrictionInclusion O W U hWU)
                 (ComplexShape.up ℤ)) (β :=
-              NatTrans.mapHomotopyCategory (jShriekAdjunction U O).counit
+              NatTrans.mapHomotopyCategory (ExtensionByZeroModules.jShriekAdjunction U O).counit
                 (ComplexShape.up ℤ)) DerivedCategory.Qh,
             ← NatTrans.mapHomotopyCategory_comp]
     _ = homotopyExtensionRestrictionCounit O W := by
       rw [hcomp]
       exact (Functor.whiskerRight_comp
-        (NatTrans.mapHomotopyCategory (jShriekAdjunction W O).counit
+        (NatTrans.mapHomotopyCategory (ExtensionByZeroModules.jShriekAdjunction W O).counit
           (ComplexShape.up ℤ)) (homotopyIdentityComparison O) DerivedCategory.Qh).symm
 
 /-- The derived inclusion factors the canonical derived counit. -/
@@ -328,8 +328,8 @@ private noncomputable def extensionRestrictionCoverShortComplex {X : TopCat.{u}}
   f := biprod.lift
     ((extensionRestrictionInclusion O (U ⊓ V) U inf_le_left).app E)
     (-((extensionRestrictionInclusion O (U ⊓ V) V inf_le_right).app E))
-  g := biprod.desc ((jShriekAdjunction U O).counit.app E)
-    ((jShriekAdjunction V O).counit.app E)
+  g := biprod.desc ((ExtensionByZeroModules.jShriekAdjunction U O).counit.app E)
+    ((ExtensionByZeroModules.jShriekAdjunction V O).counit.app E)
   zero := by
     simp only [biprod.lift_desc, CategoryTheory.Preadditive.neg_comp,
       extensionRestrictionInclusion_fac]
@@ -340,11 +340,11 @@ private lemma isIso_stalk_extensionRestrictionCounit_of_mem {X : TopCat.{u}}
     (O : Sheaf (Opens.grothendieckTopology X) RingCat.{u}) (U : Opens X)
     (E : SheafOfModules.{u} O) (x : X) (hx : x ∈ U) :
     IsIso ((AlgebraicGeometry.SheafOfModules.stalkAddCommGroupFunctor O x).map
-      ((jShriekAdjunction U O).counit.app E)) := by
-  let φ := (jShriekAdjunction U O).counit.app E
+      ((ExtensionByZeroModules.jShriekAdjunction U O).counit.app E)) := by
+  let φ := (ExtensionByZeroModules.jShriekAdjunction U O).counit.app E
   have := isIso_jShriekAdjunction_unit U O
   have hR : IsIso ((jStar U O).map φ) :=
-    isIso_of_hom_comp_eq_id _ ((jShriekAdjunction U O).right_triangle_components E)
+    isIso_of_hom_comp_eq_id _ ((ExtensionByZeroModules.jShriekAdjunction U O).right_triangle_components E)
   have hab : IsIso ((toAb (resRing U O)).map ((jStar U O).map φ)) :=
     Functor.map_isIso _ _
   have hwhisk : IsIso (Functor.whiskerLeft (TopCat.Presheaf.imF U).op
@@ -376,8 +376,8 @@ private lemma extensionRestrictionInclusion_stalk_isIso_of_mem {X : TopCat.{u}}
       ((extensionRestrictionInclusion O W U hWU).app E)) := by
   let F := AlgebraicGeometry.SheafOfModules.stalkAddCommGroupFunctor O x
   let i := (extensionRestrictionInclusion O W U hWU).app E
-  let cW := (jShriekAdjunction W O).counit.app E
-  let cU := (jShriekAdjunction U O).counit.app E
+  let cW := (ExtensionByZeroModules.jShriekAdjunction W O).counit.app E
+  let cU := (ExtensionByZeroModules.jShriekAdjunction U O).counit.app E
   have hW : IsIso (F.map cW) := isIso_stalk_extensionRestrictionCounit_of_mem O W E x hx
   have hU : IsIso (F.map cU) :=
     isIso_stalk_extensionRestrictionCounit_of_mem O U E x (hWU hx)
@@ -544,21 +544,21 @@ private lemma extensionRestrictionCoverShortComplex_stalk_exact {X : TopCat.{u}}
   let B := (jStar U O ⋙ jShriek U O).obj E
   let C := (jStar V O ⋙ jShriek V O).obj E
   -- if the first term is zero and the sum map is invertible, the stalk sequence is split exact
-  have key : IsZero S.X₁ → IsIso (biprod.desc (F.map ((jShriekAdjunction U O).counit.app E))
-      (F.map ((jShriekAdjunction V O).counit.app E))) → S.ShortExact := fun hX₁ h => by
+  have key : IsZero S.X₁ → IsIso (biprod.desc (F.map ((ExtensionByZeroModules.jShriekAdjunction U O).counit.app E))
+      (F.map ((ExtensionByZeroModules.jShriekAdjunction V O).counit.app E))) → S.ShortExact := fun hX₁ h => by
     have : IsIso (Functor.biprodComparison F B C) := (additiveBiprodComparisonIso F B C).isIso_hom
     have hg : IsIso S.g := by
-      change IsIso (F.map (biprod.desc ((jShriekAdjunction U O).counit.app E)
-        ((jShriekAdjunction V O).counit.app E)))
+      change IsIso (F.map (biprod.desc ((ExtensionByZeroModules.jShriekAdjunction U O).counit.app E)
+        ((ExtensionByZeroModules.jShriekAdjunction V O).counit.app E)))
       rw [← additiveBiprodComparison_map_desc F B C]
       infer_instance
     exact (ShortComplex.Splitting.ofIsZeroOfIsIso S hX₁ hg).shortExact
   by_cases hxU : x ∈ U
   · by_cases hxV : x ∈ V
     · let W := U ⊓ V
-      let cW := F.map ((jShriekAdjunction W O).counit.app E)
-      let cU := F.map ((jShriekAdjunction U O).counit.app E)
-      let cV := F.map ((jShriekAdjunction V O).counit.app E)
+      let cW := F.map ((ExtensionByZeroModules.jShriekAdjunction W O).counit.app E)
+      let cU := F.map ((ExtensionByZeroModules.jShriekAdjunction U O).counit.app E)
+      let cV := F.map ((ExtensionByZeroModules.jShriekAdjunction V O).counit.app E)
       let iU := F.map ((extensionRestrictionInclusion O W U inf_le_left).app E)
       let iV := F.map ((extensionRestrictionInclusion O W V inf_le_right).app E)
       have hW : IsIso cW := isIso_stalk_extensionRestrictionCounit_of_mem O W E x ⟨hxU, hxV⟩
@@ -597,8 +597,8 @@ private lemma extensionRestrictionCoverShortComplex_stalk_exact {X : TopCat.{u}}
         simp only [Iso.refl_hom]
         change Functor.biprodComparison F ((jStar U O ⋙ jShriek U O).obj E)
             ((jStar V O ⋙ jShriek V O).obj E) ≫ biprod.desc cU cV =
-          F.map (biprod.desc ((jShriekAdjunction U O).counit.app E)
-            ((jShriekAdjunction V O).counit.app E))
+          F.map (biprod.desc ((ExtensionByZeroModules.jShriekAdjunction U O).counit.app E)
+            ((ExtensionByZeroModules.jShriekAdjunction V O).counit.app E))
         rw [additiveBiprodComparison_map_desc]
         )
       let r : T.X₂ ⟶ T.X₁ := -(biprod.snd ≫ cV ≫ inv cW)
@@ -692,19 +692,19 @@ private lemma extensionRestrictionCoverShortComplex_stalk_exact {X : TopCat.{u}}
             abel
       exact (ShortComplex.shortExact_iff_of_iso e).2 hs.shortExact
     · have hC : IsZero (F.obj C) := isZero_stalk_extensionRestriction_of_not_mem O V E x hxV
-      have : IsIso (F.map ((jShriekAdjunction U O).counit.app E)) :=
+      have : IsIso (F.map ((ExtensionByZeroModules.jShriekAdjunction U O).counit.app E)) :=
         isIso_stalk_extensionRestrictionCounit_of_mem O U E x hxU
       refine key (isZero_stalk_extensionRestriction_of_not_mem O (U ⊓ V) E x fun hx => hxV hx.2) ?_
-      rw [hC.eq_of_src (F.map ((jShriekAdjunction V O).counit.app E)) 0]
+      rw [hC.eq_of_src (F.map ((ExtensionByZeroModules.jShriekAdjunction V O).counit.app E)) 0]
       exact isIso_biprod_desc_of_isZero_snd hC _
   · have hxV : x ∈ V := by
       have : x ∈ U ⊔ V := by simp [hUV]
       simpa [Opens.mem_sup] using this.resolve_left hxU
     have hB : IsZero (F.obj B) := isZero_stalk_extensionRestriction_of_not_mem O U E x hxU
-    have : IsIso (F.map ((jShriekAdjunction V O).counit.app E)) :=
+    have : IsIso (F.map ((ExtensionByZeroModules.jShriekAdjunction V O).counit.app E)) :=
       isIso_stalk_extensionRestrictionCounit_of_mem O V E x hxV
     refine key (isZero_stalk_extensionRestriction_of_not_mem O (U ⊓ V) E x fun hx => hxU hx.1) ?_
-    rw [hB.eq_of_src (F.map ((jShriekAdjunction U O).counit.app E)) 0]
+    rw [hB.eq_of_src (F.map ((ExtensionByZeroModules.jShriekAdjunction U O).counit.app E)) 0]
     exact isIso_biprod_desc_of_isZero_fst hB _
 
 private lemma extensionRestrictionCoverShortComplex_shortExact {X : TopCat.{u}}
@@ -786,9 +786,9 @@ private noncomputable def extensionRestrictionCoverComplexShortComplex {X : TopC
     (extensionRestrictionInclusion O W U inf_le_left) (ComplexShape.up ℤ)
   let fV := NatTrans.mapHomologicalComplex
     (extensionRestrictionInclusion O W V inf_le_right) (ComplexShape.up ℤ)
-  let cU := NatTrans.mapHomologicalComplex (jShriekAdjunction U O).counit
+  let cU := NatTrans.mapHomologicalComplex (ExtensionByZeroModules.jShriekAdjunction U O).counit
     (ComplexShape.up ℤ)
-  let cV := NatTrans.mapHomologicalComplex (jShriekAdjunction V O).counit
+  let cV := NatTrans.mapHomologicalComplex (ExtensionByZeroModules.jShriekAdjunction V O).counit
     (ComplexShape.up ℤ)
   let eId := Functor.mapHomologicalComplexIdIso (SheafOfModules.{u} O)
     (ComplexShape.up ℤ)
@@ -840,9 +840,9 @@ private lemma extensionRestrictionCoverComplexShortComplex_shortExact {X : TopCa
     (extensionRestrictionInclusion O (U ⊓ V) U inf_le_left) (ComplexShape.up ℤ)
   let fV := NatTrans.mapHomologicalComplex
     (extensionRestrictionInclusion O (U ⊓ V) V inf_le_right) (ComplexShape.up ℤ)
-  let cU := NatTrans.mapHomologicalComplex (jShriekAdjunction U O).counit
+  let cU := NatTrans.mapHomologicalComplex (ExtensionByZeroModules.jShriekAdjunction U O).counit
     (ComplexShape.up ℤ)
-  let cV := NatTrans.mapHomologicalComplex (jShriekAdjunction V O).counit
+  let cV := NatTrans.mapHomologicalComplex (ExtensionByZeroModules.jShriekAdjunction V O).counit
     (ComplexShape.up ℤ)
   let eId := Functor.mapHomologicalComplexIdIso (SheafOfModules.{u} O)
     (ComplexShape.up ℤ)
@@ -881,9 +881,9 @@ private def extensionRestrictionCoverComplexShortComplexMap {X : TopCat.{u}}
     (extensionRestrictionInclusion O (U ⊓ V) U inf_le_left) (ComplexShape.up ℤ)
   let iV := NatTrans.mapHomologicalComplex
     (extensionRestrictionInclusion O (U ⊓ V) V inf_le_right) (ComplexShape.up ℤ)
-  let cU := NatTrans.mapHomologicalComplex (jShriekAdjunction U O).counit
+  let cU := NatTrans.mapHomologicalComplex (ExtensionByZeroModules.jShriekAdjunction U O).counit
     (ComplexShape.up ℤ)
-  let cV := NatTrans.mapHomologicalComplex (jShriekAdjunction V O).counit
+  let cV := NatTrans.mapHomologicalComplex (ExtensionByZeroModules.jShriekAdjunction V O).counit
     (ComplexShape.up ℤ)
   let eId := Functor.mapHomologicalComplexIdIso (SheafOfModules.{u} O)
     (ComplexShape.up ℤ)
@@ -1340,14 +1340,14 @@ private lemma derivedExtensionRestrictionComparisonIso_hom_counit {X : TopCat.{u
     (derivedExtensionRestrictionComparisonIso O U DU aU K).hom ≫
         (derivedExtensionRestrictionCounit O U DU aU).app (DerivedCategory.Q.obj K) =
       DerivedCategory.Q.map
-        (((NatTrans.mapHomologicalComplex (jShriekAdjunction U O).counit
+        (((NatTrans.mapHomologicalComplex (ExtensionByZeroModules.jShriekAdjunction U O).counit
           (ComplexShape.up ℤ)).app K) ≫
           (Functor.mapHomologicalComplexIdIso (SheafOfModules.{u} O)
             (ComplexShape.up ℤ)).hom.app K) := by
   let c := derivedExtensionRestrictionCounit O U DU aU
   let q := HomotopyCategory.quotient (SheafOfModules.{u} O) (ComplexShape.up ℤ)
   let e := DerivedCategory.quotientCompQhIso (SheafOfModules.{u} O)
-  let f := ((NatTrans.mapHomologicalComplex (jShriekAdjunction U O).counit
+  let f := ((NatTrans.mapHomologicalComplex (ExtensionByZeroModules.jShriekAdjunction U O).counit
     (ComplexShape.up ℤ)).app K) ≫
       (Functor.mapHomologicalComplexIdIso (SheafOfModules.{u} O)
         (ComplexShape.up ℤ)).hom.app K
@@ -1361,7 +1361,7 @@ private lemma derivedExtensionRestrictionComparisonIso_hom_counit {X : TopCat.{u
     have h := congr_app (derivedExtensionRestrictionCounit_fac O U DU aU) (q.obj K)
     change aU.app (q.obj K) ≫ c.app (DerivedCategory.Qh.obj (q.obj K)) =
       DerivedCategory.Qh.map
-        (q.map ((NatTrans.mapHomologicalComplex (jShriekAdjunction U O).counit
+        (q.map ((NatTrans.mapHomologicalComplex (ExtensionByZeroModules.jShriekAdjunction U O).counit
           (ComplexShape.up ℤ)).app K) ≫ 𝟙 (q.obj K)) at h
     rw [← hid, ← q.map_comp] at h
     exact h
@@ -1474,11 +1474,11 @@ public theorem distinguished_extensionRestriction_triangle {X : TopCat.{u}}
           simpa only [Functor.map_neg, Preadditive.neg_comp, Preadditive.comp_neg] using
             congrArg Neg.neg (derivedExtensionRestrictionComparisonIso_hom_inclusion
               O W V inf_le_right DUV DV aUV aV K).symm
-      · let cU := ((NatTrans.mapHomologicalComplex (jShriekAdjunction U O).counit
+      · let cU := ((NatTrans.mapHomologicalComplex (ExtensionByZeroModules.jShriekAdjunction U O).counit
           (ComplexShape.up ℤ)).app K) ≫
           (Functor.mapHomologicalComplexIdIso (SheafOfModules.{u} O)
             (ComplexShape.up ℤ)).hom.app K
-        let cV := ((NatTrans.mapHomologicalComplex (jShriekAdjunction V O).counit
+        let cV := ((NatTrans.mapHomologicalComplex (ExtensionByZeroModules.jShriekAdjunction V O).counit
           (ComplexShape.up ℤ)).app K) ≫
           (Functor.mapHomologicalComplexIdIso (SheafOfModules.{u} O)
             (ComplexShape.up ℤ)).hom.app K

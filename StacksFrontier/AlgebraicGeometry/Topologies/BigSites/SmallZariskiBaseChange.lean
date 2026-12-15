@@ -37,7 +37,8 @@ to its fibre product `U ×_S T`, an open subscheme of `T`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -171,7 +172,7 @@ private lemma isCovering_overPullback
     (pullback.lift (pullback.fst (E.X i).hom f ≫ (E.f i).left)
       (pullback.snd (E.X i).hom f) _)
     (pullback.fst (E.X i).hom f) (pullback.fst X.hom f) (E.f i).left
-  exact baseChange_square (E.f i).left X.hom (E.X i).hom f (Over.w (E.f i))
+  exact CategoryTheory.baseChange_square (E.f i).left X.hom (E.X i).hom f (Over.w (E.f i))
 
 /-- Base change on small sites is compatible with the inclusions into schemes over `S` and `T`. -/
 private noncomputable def smallZariskiBaseChangeInclusionIso :
@@ -214,7 +215,7 @@ private lemma coverPreserving_baseChange :
       (smallZariskiBaseChangeFunctor B f) := by
   let := hasPullbacks_smallZariski B S.obj S.property
   let := preservesPullbacks_baseChange B f
-  apply coverPreserving_of_generators
+  apply CategoryTheory.coverPreserving_of_generators
     (smallZariskiBaseChangeFunctor B f)
     (SmallZariski.precoverage B S.obj S.property)
     (SmallZariski.topology B T.obj T.property)
@@ -276,7 +277,7 @@ along `f`. -/
 public theorem exists_smallZariskiBaseChange :
     ∃ F : SmallZariski B S.obj S.property ⥤
         SmallZariski B T.obj T.property,
-      _root_.IsMorphismOfSites.{u + 1} F
+      IsMorphismOfSites.{u + 1} F
         (SmallZariski.topology B S.obj S.property)
         (SmallZariski.topology B T.obj T.property) ∧
       Nonempty (F ⋙ smallSiteInSchemesOver B T ≅
@@ -308,9 +309,10 @@ public noncomputable def smallZariskiBaseChangeIso :
 
 /-- Base change defines a morphism of small Zariski sites. -/
 public instance smallZariskiBaseChange_isMorphismOfSites :
-    _root_.IsMorphismOfSites.{u + 1} (smallZariskiBaseChange B f)
+    IsMorphismOfSites.{u + 1} (smallZariskiBaseChange B f)
       (SmallZariski.topology B S.obj S.property)
       (SmallZariski.topology B T.obj T.property) :=
   (Classical.choose_spec (exists_smallZariskiBaseChange B f)).1
 
 end AlgebraicGeometry
+end Stacks

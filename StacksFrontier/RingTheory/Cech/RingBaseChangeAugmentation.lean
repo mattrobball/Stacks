@@ -124,7 +124,7 @@ variable {A B : Type u} [CommRing A] [CommRing B] {r : ℕ}
 
 /-- The change-of-rings map is `φ` on the degree-zero Čech term, through the identifications of
 that term with the two rings. -/
-theorem cechTermZeroEquiv_termMap (φ : A →+* B) (f : Fin r → A) (x : Cech.cechTerm f A 0) :
+theorem cechTermZeroEquiv_termMap (φ : A →+* B) (f : Fin r → A) (x : Root.Cech.cechTerm f A 0) :
     cechTermZeroEquiv (mapFamily φ f) (ModuleCat.of B B) (termMap φ f 0 x) =
       φ (cechTermZeroEquiv f (ModuleCat.of A A) x) := by
   have key : (restrictHom φ (ModuleCat.ofHom

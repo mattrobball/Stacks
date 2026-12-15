@@ -76,9 +76,9 @@ by 00SF.
 
 namespace Stacks.RingTheory.SpreadingOut
 
-open RingTheory.Sequence IsLocalRing
+open _root_.RingTheory.Sequence _root_.IsLocalRing
 
-open scoped TensorProduct Pointwise
+open scoped _root_.TensorProduct Pointwise
 
 universe u
 
@@ -194,7 +194,7 @@ private lemma exists_isRegular_ofList_eq_map_maximalIdeal {A B : Type u} [CommRi
     [IsScalarTower A B T] [IsLocalization.AtPrime T q] [Algebra P T] [IsScalarTower A P T]
     (hregT : IsRegularLocalRing (T ⧸ (maximalIdeal P).map (algebraMap P T))) :
     ∃ rs : List (T ⧸ (maximalIdeal P).map (algebraMap P T)),
-      IsRegular (T ⧸ (maximalIdeal P).map (algebraMap P T)) rs ∧
+      RingTheory.Sequence.IsRegular (T ⧸ (maximalIdeal P).map (algebraMap P T)) rs ∧
         Ideal.ofList rs = I.map (algebraMap B (T ⧸ (maximalIdeal P).map (algebraMap P T))) := by
   classical
   have : q.LiesOver p := ⟨hpq.symm⟩
@@ -303,9 +303,9 @@ private lemma exists_isRegular_ofList_eq_map_maximalIdeal {A B : Type u} [CommRi
 between the two spellings of the ideal cutting out the fibre. -/
 private lemma exists_isRegular_ofList_eq_map_of_ideal_eq {B T : Type*} [CommRing B] [CommRing T]
     [Algebra B T] (I : Ideal B) {K K' : Ideal T} (h : K = K')
-    (hex : ∃ rs : List (T ⧸ K), IsRegular (T ⧸ K) rs ∧
+    (hex : ∃ rs : List (T ⧸ K), RingTheory.Sequence.IsRegular (T ⧸ K) rs ∧
       Ideal.ofList rs = I.map (algebraMap B (T ⧸ K))) :
-    ∃ rs : List (T ⧸ K'), IsRegular (T ⧸ K') rs ∧
+    ∃ rs : List (T ⧸ K'), RingTheory.Sequence.IsRegular (T ⧸ K') rs ∧
       Ideal.ofList rs = I.map (algebraMap B (T ⧸ K')) := by
   subst h
   exact hex
@@ -332,7 +332,7 @@ theorem exists_isRegular_fibre_of_smooth_of_syntomic
     (q : Ideal B) [q.IsPrime] (hq : RingHom.ker φ ≤ q) :
     ∃ (r : ℕ) (f : Fin r → B),
       (∀ i, f i ∈ RingHom.ker φ) ∧ (∀ i, f i ∈ q) ∧
-      IsRegular
+      RingTheory.Sequence.IsRegular
         (Localization.AtPrime q ⧸
           (q.comap (algebraMap A B)).map (algebraMap A (Localization.AtPrime q)))
         (List.ofFn fun i => algebraMap B (Localization.AtPrime q) (f i)) ∧

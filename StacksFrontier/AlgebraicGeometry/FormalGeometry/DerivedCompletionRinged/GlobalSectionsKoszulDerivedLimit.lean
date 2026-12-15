@@ -37,9 +37,10 @@ side of the identity `RΓ(𝒞, ℱ)^∧ = RΓ(𝒞, ℱ^∧)` of [Stacks, Tag 0
 * [Stacks Project, Tag 0BLX](https://stacks.math.columbia.edu/tag/0BLX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u v
 
@@ -64,6 +65,7 @@ end CategoryTheory.Pretriangulated
 /-! ## The formula -/
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 attribute [local instance] hasFiniteBiproducts_sheafOfModules
@@ -73,7 +75,7 @@ attribute [local instance] isRightAdjoint_ι_isDerivedComplete_generatedIdealShe
 section Formula
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
   (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
 
 /-- **The derived completion along `ℐ = (f_1, …, f_r)` is a derived limit of the tower
@@ -83,9 +85,9 @@ theorem isDerivedLimit_derivedSheafHomSystem_derivedCompletion
     [HasCoproduct ((koszulPowerSystem X f ⋙ DerivedCategory.Q).obj)]
     [HasProduct fun n : ℕ ↦
       (derivedSheafHomSystem X (koszulPowerSystem X f ⋙ DerivedCategory.Q) K).obj (op n)] :
-    IsDerivedLimit (derivedSheafHomSystem X (koszulPowerSystem X f ⋙ DerivedCategory.Q) K)
+    CategoryTheory.Pretriangulated.IsDerivedLimit (derivedSheafHomSystem X (koszulPowerSystem X f ⋙ DerivedCategory.Q) K)
       ((derivedCompletion X (generatedIdealSheaf f)).obj K) :=
-  IsDerivedLimit.of_isoObj (reflectorIsoCompletionFunctor X f K).symm
+  CategoryTheory.Pretriangulated.IsDerivedLimit.of_isoObj (reflectorIsoCompletionFunctor X f K).symm
     (isDerivedLimit_derivedSheafHom_of_isHomotopyColimit' X
       (koszulPowerSystem X f ⋙ DerivedCategory.Q) K (isHomotopyColimit_koszulPowerSystem X f))
 
@@ -104,7 +106,7 @@ theorem isDerivedLimit_derivedGlobalSections_derivedSheafHomSystem
     ∃ _ : HasProduct fun n : ℕ ↦ (derivedSheafHomSystem X
         (koszulPowerSystem X f ⋙ DerivedCategory.Q) K ⋙
           derivedGlobalSectionsOverUnbounded X A ρ).obj (op n),
-      IsDerivedLimit (derivedSheafHomSystem X (koszulPowerSystem X f ⋙ DerivedCategory.Q) K ⋙
+      CategoryTheory.Pretriangulated.IsDerivedLimit (derivedSheafHomSystem X (koszulPowerSystem X f ⋙ DerivedCategory.Q) K ⋙
           derivedGlobalSectionsOverUnbounded X A ρ)
         ((derivedGlobalSectionsOverUnbounded X A ρ).obj
           ((derivedCompletion X (generatedIdealSheaf f)).obj K)) :=
@@ -118,3 +120,4 @@ end AlgebraicGeometry.RingedSite
 
 end
 
+end Stacks

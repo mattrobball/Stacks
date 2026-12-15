@@ -78,15 +78,17 @@ the uniform bound on the atlases needed for that being supplied by properness
 * [Stacks Project, Tag 0ART](https://stacks.math.columbia.edu/tag/0ART)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An affine étale neighbourhood of a point of a scheme-valued point of the target, over
 which the point factors through one member of the covering.** For a covering `{c i : Y_i ⟶ Y}`
@@ -107,18 +109,18 @@ private theorem exists_affine_etale_factorization
         (fun _ _ g ↦ Space.IsEtaleULift.{u + 1} B S hS g.hom) (c i).hom hci)
     (hls : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc c))
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc c))
     (U : BigFppfOver B S hS) (ξ : (uliftYoneda.{u + 1}).obj U ⟶ Y.obj)
     (x : (BigFppfOver.toScheme B S hS).obj U) :
     ∃ (A : BigFppfOver B S hS) (a : A ⟶ U) (i : I)
       (r : (uliftYoneda.{u + 1}).obj A ⟶ (Yi i).obj),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧
-      Etale ((BigFppfOver.toScheme B S hS).map a) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map a) ∧
       x ∈ Set.range ((BigFppfOver.toScheme B S hS).map a) ∧
       r ≫ (c i).hom = (uliftYoneda.{u + 1}).map a ≫ ξ := by
   classical
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
-  have : Epi (Sigma.desc c) := (Sheaf.isLocallySurjective_iff_epi _).1 hls
+  have : Epi (Limits.Sigma.desc c) := (Sheaf.isLocallySurjective_iff_epi _).1 hls
   -- the section of `Y` over `U` carried by `ξ`
   obtain ⟨R, hR, hRfac⟩ := Stacks.Sheaves.TypeSheaf.exists_covering_of_epi_sigmaDesc Yi c U
     (uliftYonedaEquiv.{u + 1} ξ)
@@ -136,22 +138,22 @@ private theorem exists_affine_etale_factorization
     exact uliftYonedaEquiv_naturality.{u + 1} ξ g.op
   -- the base change of `c i` along `ξ`, an algebraic space étale over `U`
   obtain ⟨hci, hcie⟩ := hce i
-  have hPalg : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback ξ (c i).hom) := hci U ξ
+  have hPalg : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback ξ (c i).hom) := hci U ξ
   obtain ⟨V, α, hαsurj, hαet⟩ := hPalg.exists_atlas
   -- the atlas of that base change, as a morphism of the site étale over `U`
   set v : V ⟶ U := (uliftYoneda.{u + 1}).preimage (α ≫ pullback.fst ξ (c i).hom)
   have hvmap : (uliftYoneda.{u + 1}).map v = α ≫ pullback.fst ξ (c i).hom :=
     (uliftYoneda.{u + 1}).map_preimage _
-  have hvet : Etale ((BigFppfOver.toScheme B S hS).map v) :=
+  have hvet : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map v) :=
     (Space.relative_etale_uliftYoneda_map_iff.{u + 1} B S hS v).1
       (by rw [hvmap]; exact hcie U ξ V α hαet)
   -- the point `x` is in the image of the atlas, read through the sieve member `g`
-  set γ : (uliftYoneda.{u + 1}).obj (Over.mk (m k ≫ U.hom)) ⟶ pullback ξ (c i).hom :=
+  set γ : (uliftYoneda.{u + 1}).obj (Over.mk (m k ≫ U.hom)) ⟶ Limits.pullback ξ (c i).hom :=
     pullback.lift ((uliftYoneda.{u + 1}).map g) (uliftYonedaEquiv.{u + 1}.symm a₀) hρ.symm
     with hγ
   have hαrep : (uliftYoneda.{u + 1} (C := BigFppfOver B S hS)).relativelyRepresentable α :=
     hαsurj.1
-  have hssurj : Surjective ((BigFppfOver.toScheme B S hS).map (hαrep.snd γ)) :=
+  have hssurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (hαrep.snd γ)) :=
     hαsurj.2 γ (hαrep.fst γ) (hαrep.snd γ) (hαrep.isPullback γ)
   have htv : hαrep.fst' γ ≫ v = hαrep.snd γ ≫ g := by
     apply (uliftYoneda.{u + 1}).map_injective
@@ -174,8 +176,8 @@ private theorem exists_affine_etale_factorization
   -- an affine open of the atlas around a preimage of `x`, as an object of the site
   obtain ⟨O, hyO⟩ : ∃ O : ((BigFppfOver.toScheme B S hS).obj V).affineOpens, y ∈ O.val :=
     TopologicalSpace.Opens.mem_iSup.mp
-      ((iSup_affineOpens_eq_top ((BigFppfOver.toScheme B S hS).obj V)).ge (Set.mem_univ y))
-  have hcon : B.Contains (O.val : Scheme.{u}) :=
+      ((AlgebraicGeometry.iSup_affineOpens_eq_top ((BigFppfOver.toScheme B S hS).obj V)).ge (Set.mem_univ y))
+  have hcon : B.Contains (O.val : AlgebraicGeometry.Scheme.{u}) :=
     Scheme.size_lt_of_isOpenImmersion O.val.ι V.left.property
   set fO : B.obj hcon ⟶ V.left :=
     B.inclusion.preimage
@@ -183,7 +185,7 @@ private theorem exists_affine_etale_factorization
   set A : BigFppfOver B S hS := Over.mk (fO ≫ V.hom)
   set gA : A ⟶ V := Over.homMk fO rfl
   have hgAmap : (BigFppfOver.toScheme B S hS).map gA = O.val.ι := B.inclusion.map_preimage _
-  have hAaff : IsAffine ((BigFppfOver.toScheme B S hS).obj A) := O.property
+  have hAaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A) := O.property
   refine ⟨A, gA ≫ v, i,
     (uliftYoneda.{u + 1}).map gA ≫ α ≫ pullback.snd ξ (c i).hom, hAaff, ?_, ?_, ?_⟩
   · rw [Functor.map_comp, hgAmap]
@@ -209,13 +211,13 @@ private theorem exists_affine_etale_family
         (fun _ _ g ↦ Space.IsEtaleULift.{u + 1} B S hS g.hom) (c i).hom hci)
     (hls : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc c))
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc c))
     (U : BigFppfOver B S hS) (ξ : (uliftYoneda.{u + 1}).obj U ⟶ Y.obj) :
     ∃ (K : Type u) (A : K → BigFppfOver B S hS) (a : ∀ j, A j ⟶ U) (idx : K → I)
       (r : ∀ j, (uliftYoneda.{u + 1}).obj (A j) ⟶ (Yi (idx j)).obj),
-      #K ≤ ((BigFppfOver.toScheme B S hS).obj U).size ∧
-      (∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (A j))) ∧
-      (∀ j, Etale ((BigFppfOver.toScheme B S hS).map (a j))) ∧
+      #K ≤ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) ∧
+      (∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (A j))) ∧
+      (∀ j, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (a j))) ∧
       (∀ x : (BigFppfOver.toScheme B S hS).obj U,
         ∃ j, x ∈ Set.range ((BigFppfOver.toScheme B S hS).map (a j))) ∧
       ∀ j, r j ≫ (c (idx j)).hom = (uliftYoneda.{u + 1}).map (a j) ≫ ξ := by
@@ -223,8 +225,8 @@ private theorem exists_affine_etale_family
   set Q : ((BigFppfOver.toScheme B S hS).obj U).affineOpens → Prop := fun O =>
     ∃ (A : BigFppfOver B S hS) (a : A ⟶ U) (i : I)
       (r : (uliftYoneda.{u + 1}).obj A ⟶ (Yi i).obj),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧
-      Etale ((BigFppfOver.toScheme B S hS).map a) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map a) ∧
       (O.val : Set ((BigFppfOver.toScheme B S hS).obj U)) ⊆
         Set.range ((BigFppfOver.toScheme B S hS).map a) ∧
       r ≫ (c i).hom = (uliftYoneda.{u + 1}).map a ≫ ξ
@@ -261,22 +263,22 @@ private theorem exists_etale_cover_of_hasProperFormalAtlas
         (fun _ _ g ↦ Space.IsEtaleULift.{u + 1} B S hS g.hom) (c i).hom hci)
     (hls : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc c))
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc c))
     (hprop : ∀ (i : I) (W : FppfSheaf B S hS) (p : W ⟶ Yi i) (q : W ⟶ X),
       IsPullback p q (c i) f → IsProper B S hS p)
     (U : BigFppfOver B S hS) (ξ : (uliftYoneda.{u + 1}).obj U ⟶ Y.obj) :
     ∃ (U' : BigFppfOver B S hS) (q : U' ⟶ U),
-      Surjective ((BigFppfOver.toScheme B S hS).map q) ∧
-      Etale ((BigFppfOver.toScheme B S hS).map q) ∧
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) ∧
       Space.IsAlgebraicSpaceULift.{u + 1} B S hS
-        (pullback ((uliftYoneda.{u + 1}).map q ≫ ξ) f.hom) ∧
+        (Limits.pullback ((uliftYoneda.{u + 1}).map q ≫ ξ) f.hom) ∧
       Space.IsProperULift.{u + 1} B S hS
         (pullback.fst ((uliftYoneda.{u + 1}).map q ≫ ξ) f.hom) := by
   classical
   obtain ⟨K, A, a, idx, r, hK, hAaff, hAet, hAcov, hAfac⟩ :=
     exists_affine_etale_family B S hS c hce hls U ξ
-  have hAsize : ∀ j, ((BigFppfOver.toScheme B S hS).obj (A j)).size ≤
-      ((BigFppfOver.toScheme B S hS).obj U).size := by
+  have hAsize : ∀ j, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (A j))) ≤
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) := by
     intro j
     have _ := hAaff j
     have _ := hAet j
@@ -288,7 +290,7 @@ private theorem exists_etale_cover_of_hasProperFormalAtlas
   have : Small.{u + 1} K := ⟨⟨ULift.{u + 1} K, ⟨Equiv.ulift.symm⟩⟩⟩
   set ζ : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj V ⟶ Y :=
     ObjectProperty.homMk ((uliftYoneda.{u + 1}).map q ≫ ξ)
-  set π : pullback ζ f ⟶ (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj V :=
+  set π : Limits.pullback ζ f ⟶ (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj V :=
     pullback.fst ζ f
   have hApb : IsPullback π (pullback.snd ζ f) ζ f := IsPullback.of_hasPullback ζ f
   set ιj : ∀ j, (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj (A j) ⟶
@@ -304,7 +306,7 @@ private theorem exists_etale_cover_of_hasProperFormalAtlas
       (uliftYoneda.{u + 1}).map (jj j) ≫ (uliftYoneda.{u + 1}).map q ≫ ξ
     rw [hAfac j, ← Category.assoc, ← Functor.map_comp, hjq j]
   -- each summand of that base change is an algebraic space proper over an affine
-  have hsummand : ∀ j, Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback (ιj j) π).obj ∧
+  have hsummand : ∀ j, Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback (ιj j) π).obj ∧
       Space.IsProperULift.{u + 1} B S hS (pullback.fst (ιj j) π).hom := by
     intro j
     have houter : IsPullback (pullback.snd (ιj j) π ≫ pullback.snd ζ f)
@@ -319,12 +321,12 @@ private theorem exists_etale_cover_of_hasProperFormalAtlas
     have hpj : IsProper B S hS (pullback.fst (ιj j) π) :=
       IsProper.of_isPullback B S hS hleft hpi
     exact ((hpj.isProperOnSchemeBaseChanges B S hS).isProperOnAffineBaseChanges B
-      S hS).isAlgebraicAndProper B S hS (A j) (hAaff j) (𝟙 _) (pullback (ιj j) π)
+      S hS).isAlgebraicAndProper B S hS (A j) (hAaff j) (𝟙 _) (Limits.pullback (ιj j) π)
       (pullback.fst (ιj j) π) (𝟙 _) IsPullback.of_id_snd
   -- the base change over the coproduct is the coproduct of those summands
-  have hZcofan : IsColimit (Cofan.mk (pullback ζ f) fun j => pullback.snd (ιj j) π) :=
-    Sheaf.isColimitCofanMkPullback (BigFppfOver.topology B S hS) ιj hjsheaf π
-  have halgZ : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback ζ f).obj := by
+  have hZcofan : IsColimit (Cofan.mk (Limits.pullback ζ f) fun j => pullback.snd (ιj j) π) :=
+    CategoryTheory.Sheaf.isColimitCofanMkPullback (BigFppfOver.topology B S hS) ιj hjsheaf π
+  have halgZ : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback ζ f).obj := by
     choose T atl hTaff hTsurj hTet hTsize using fun j =>
       Space.exists_affine_atlas_size_le_of_isProperULift.{u + 1} B S hS (hAaff j)
         (hsummand j).1 (pullback.fst (ιj j) π).hom (hsummand j).2
@@ -348,7 +350,7 @@ private theorem exists_etale_cover_of_hasProperFormalAtlas
       ((uliftYoneda.{u + 1}).map q ≫ ξ) f.hom :=
     hApb.map (sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
   have halg : Space.IsAlgebraicSpaceULift.{u + 1} B S hS
-      (pullback ((uliftYoneda.{u + 1}).map q ≫ ξ) f.hom) :=
+      (Limits.pullback ((uliftYoneda.{u + 1}).map q ≫ ξ) f.hom) :=
     Space.isAlgebraicSpaceULift_of_iso B S hS hpre.isoPullback halgZ
   refine ⟨V, q, hqsurj, hqet, halg, ?_⟩
   have h1 := Space.isProperULift_precomp.{u + 1} B S hS hpre.isoPullback.symm π.hom halg halgZ
@@ -377,3 +379,4 @@ theorem HasProperFormalAtlas.isProper {X Y : FppfSheaf B S hS} {f : X ⟶ Y}
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -56,13 +56,15 @@ equation for every ordered pair of members of the cover.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable (S : Scheme.{u}) (U₁ U₂ : S.Opens)
+variable (S : AlgebraicGeometry.Scheme.{u}) (U₁ U₂ : S.Opens)
 
 /-- The canonical morphism to `S` from the glueing of two opens along their intersection. -/
 noncomputable def gluePairOpensHom :
@@ -85,17 +87,17 @@ lemma gluePairInr_gluePairOpensHom :
   gluePairInr_desc _ _ _ _ _
 
 /-- The canonical morphism sends a point of the first leg to the underlying point of `S`. -/
-lemma gluePairOpensHom_inl_apply (p : (U₁ : Scheme.{u})) :
+lemma gluePairOpensHom_inl_apply (p : (U₁ : AlgebraicGeometry.Scheme.{u})) :
     gluePairOpensHom S U₁ U₂ (gluePairInl _ _ p) = p.val :=
-  congrArg (fun k : (U₁ : Scheme.{u}) ⟶ S ↦ k p) (gluePairInl_gluePairOpensHom S U₁ U₂)
+  congrArg (fun k : (U₁ : AlgebraicGeometry.Scheme.{u}) ⟶ S ↦ k p) (gluePairInl_gluePairOpensHom S U₁ U₂)
 
 /-- The canonical morphism sends a point of the second leg to the underlying point of `S`. -/
-lemma gluePairOpensHom_inr_apply (q : (U₂ : Scheme.{u})) :
+lemma gluePairOpensHom_inr_apply (q : (U₂ : AlgebraicGeometry.Scheme.{u})) :
     gluePairOpensHom S U₁ U₂ (gluePairInr _ _ q) = q.val :=
-  congrArg (fun k : (U₂ : Scheme.{u}) ⟶ S ↦ k q) (gluePairInr_gluePairOpensHom S U₁ U₂)
+  congrArg (fun k : (U₂ : AlgebraicGeometry.Scheme.{u}) ⟶ S ↦ k q) (gluePairInr_gluePairOpensHom S U₁ U₂)
 
 /-- **Two points of the two opens with the same image are already identified in the glueing.** -/
-lemma gluePairInl_eq_gluePairInr_of_val_eq (p : (U₁ : Scheme.{u})) (q : (U₂ : Scheme.{u}))
+lemma gluePairInl_eq_gluePairInr_of_val_eq (p : (U₁ : AlgebraicGeometry.Scheme.{u})) (q : (U₂ : AlgebraicGeometry.Scheme.{u}))
     (hpq : p.val = q.val) :
     gluePairInl (S.homOfLE (inf_le_left : U₁ ⊓ U₂ ≤ U₁))
         (S.homOfLE (inf_le_right : U₁ ⊓ U₂ ≤ U₂)) p =
@@ -104,8 +106,8 @@ lemma gluePairInl_eq_gluePairInr_of_val_eq (p : (U₁ : Scheme.{u})) (q : (U₂ 
   have hp2 : p.val ∈ U₂ := by rw [hpq]; exact q.property
   refine (gluePairInl_eq_gluePairInr_iff _ _).mpr
     ⟨⟨p.val, ⟨p.property, hp2⟩⟩, Subtype.ext ?_, Subtype.ext ?_⟩
-  · exact Scheme.homOfLE_apply _ _
-  · exact (Scheme.homOfLE_apply _ _).trans hpq
+  · exact AlgebraicGeometry.Scheme.homOfLE_apply _ _
+  · exact (AlgebraicGeometry.Scheme.homOfLE_apply _ _).trans hpq
 
 /-- **The canonical morphism from the glueing of two opens is injective.**  Two points on
 different legs with the same image lie over a point of the intersection, which the glueing has
@@ -122,8 +124,8 @@ lemma injective_gluePairOpensHom : Function.Injective (gluePairOpensHom S U₁ U
   · exact congrArg _ (Subtype.ext htt)
 
 /-- The canonical morphism from the glueing of two opens is an open immersion. -/
-instance isOpenImmersion_gluePairOpensHom : IsOpenImmersion (gluePairOpensHom S U₁ U₂) := by
-  refine IsOpenImmersion.of_forall_source_exists _ (injective_gluePairOpensHom S U₁ U₂) fun t ↦ ?_
+instance isOpenImmersion_gluePairOpensHom : AlgebraicGeometry.IsOpenImmersion (gluePairOpensHom S U₁ U₂) := by
+  refine AlgebraicGeometry.IsOpenImmersion.of_forall_source_exists _ (injective_gluePairOpensHom S U₁ U₂) fun t ↦ ?_
   obtain ⟨p, rfl⟩ | ⟨q, rfl⟩ := gluePair_jointly_surjective _ _ t
   · refine ⟨_, gluePairInl _ _, inferInstance, ⟨p, rfl⟩, ?_⟩
     rw [gluePairInl_gluePairOpensHom]
@@ -189,3 +191,4 @@ lemma preimage_gluePairOpensHom_right :
     exact q.property
 
 end AlgebraicGeometry.Scheme
+end Stacks

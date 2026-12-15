@@ -64,9 +64,10 @@ and of `Stacks.Sheaves.InverseImageExactness.pullbackPreservesShortExact`'s modu
 * [The Stacks Project, Tag 05VD](https://stacks.math.columbia.edu/tag/05VD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open AlgebraicGeometry
 
 universe u
@@ -91,7 +92,7 @@ pullback of a complex with flat terms is flat.
 The term of the degreewise pullback in degree `i` is `f^*(K^i)` on the nose, so this is Stacks
 05VD once per degree; `AlgebraicGeometry.RingedToposSiteHom.pullbackPreservesIsFlat` supplies
 it. -/
-theorem isFlat_pullbackComplex_X (hmos : f.u.IsMorphismOfSites Y.J X.J)
+theorem isFlat_pullbackComplex_X (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (K : CochainComplex
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (hflatK : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.O)
@@ -123,7 +124,7 @@ K-flat complex with flat terms is K-flat.
 `Stacks.Sheaves.InverseImageExactness.kFlat_pullbackComplex` takes universally quantified
 Stacks 05VD as its only hypothesis, and
 `AlgebraicGeometry.RingedToposSiteHom.pullbackPreservesIsFlatUniv` supplies it. -/
-theorem kFlat_pullbackComplex (hmos : f.u.IsMorphismOfSites Y.J X.J)
+theorem kFlat_pullbackComplex (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (K : CochainComplex
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (hK : Stacks.SheafOfModules.KFlat Y.O K)
@@ -141,3 +142,4 @@ end
 end AlgebraicGeometry.RingedToposSiteHom
 
 end
+end Stacks

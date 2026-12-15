@@ -32,16 +32,18 @@ nerve of the base-changed morphism.
 * [Stacks Project, Tag 0DER](https://stacks.math.columbia.edu/tag/0DER)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe v u
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
-open CategoryTheory.SimplicialObject.Truncated
+open _root_.CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory.SimplicialObject.Truncated
 
 namespace CategoryTheory
 
 namespace SimplicialObject.Augmented
+open scoped _root_.CategoryTheory.SimplicialObject _root_.CategoryTheory.SimplicialObject.Augmented
 
 variable {C : Type u} [Category.{v} C] (A : SimplicialObject.Augmented C)
   (π : ∀ n : ℕ, Fin (n + 1) → (A.left.obj (op ⦋n⦌) ⟶ A.left.obj (op ⦋0⦌)))
@@ -51,15 +53,15 @@ variable {C : Type u} [Category.{v} C] (A : SimplicialObject.Augmented C)
 /-- The coordinate projections of a self-product augmented simplicial object, as morphisms over
 the point of the augmentation. -/
 def overProj (n : ℕ) (i : Fin (n + 1)) :
-    A.over.obj (op ⦋n⦌) ⟶ A.over.obj (op ⦋0⦌) :=
+    (over A).obj (op ⦋n⦌) ⟶ (over A).obj (op ⦋0⦌) :=
   Over.homMk (π n i) (hπa n i)
 
 /-- The underlying morphism of `CategoryTheory.SimplicialObject.Augmented.overProj`. -/
 @[simp]
-theorem overProj_left (n : ℕ) (i : Fin (n + 1)) : (A.overProj π hπa n i).left = π n i :=
+theorem overProj_left (n : ℕ) (i : Fin (n + 1)) : ((Augmented.overProj A π hπa n i)).left = π n i :=
   rfl
 
-variable (hU : ∀ n : ℕ, IsLimit (Fan.mk (A.over.obj (op ⦋n⦌)) (A.overProj π hπa n)))
+variable (hU : ∀ n : ℕ, IsLimit (Fan.mk ((over A).obj (op ⦋n⦌)) ((Augmented.overProj A π hπa n))))
   (hπ : ∀ {n m : ℕ} (φ : ⦋n⦌ ⟶ ⦋m⦌) (i : Fin (n + 1)),
     A.left.map φ.op ≫ π n i = π m (φ.toOrderHom i))
 
@@ -70,7 +72,7 @@ theorem hom_ext_of_isLimit_fan {n : ℕ} {Q : C} {g h : Q ⟶ A.left.obj (op ⦋
     (hb : g ≫ A.hom.app (op ⦋n⦌) = h ≫ A.hom.app (op ⦋n⦌))
     (hi : ∀ i, g ≫ π n i = h ≫ π n i) : g = h := by
   have := (hU n).hom_ext (f := (Over.homMk g rfl : Over.mk (g ≫ A.hom.app (op ⦋n⦌)) ⟶
-      A.over.obj (op ⦋n⦌)))
+      (over A).obj (op ⦋n⦌)))
     (f' := Over.homMk h hb.symm) fun j => by
       refine Over.OverMorphism.ext ?_
       change g ≫ π n j.as = h ≫ π n j.as
@@ -91,10 +93,10 @@ include hU in
 /-- The degree-zero coordinate projection of a self-product augmented simplicial object is an
 isomorphism: a product of one copy of `U_0` is `U_0`. -/
 theorem isIso_π_zero_of_isLimit_fan : IsIso (π 0 0) := by
-  obtain ⟨ℓ, hℓb, hℓ⟩ := A.exists_lift_of_isLimit_fan π hπa hU 0 (A.hom.app (op ⦋0⦌))
-    (fun _ => 𝟙 _) (fun _ => Category.id_comp _)
+  obtain ⟨ℓ, hℓb, hℓ⟩ := (Augmented.exists_lift_of_isLimit_fan A π hπa hU 0 (A.hom.app (op ⦋0⦌))
+    (fun _ => 𝟙 _) (fun _ => Category.id_comp _))
   refine ⟨ℓ, ?_, hℓ 0⟩
-  refine A.hom_ext_of_isLimit_fan π hπa hU ?_ fun i => ?_
+  refine (Augmented.hom_ext_of_isLimit_fan A π hπa hU) ?_ fun i => ?_
   · rw [Category.assoc, hℓb, hπa, Category.id_comp]
   · obtain rfl : i = 0 := Fin.fin_one_eq_zero i
     simp [hℓ 0]
@@ -110,9 +112,9 @@ include hU hπ in
 augmentation** (Stacks 0182): over `X`, the term `U_n` is the product of `n + 1` copies of
 `U_0`, so a morphism of simplicial objects over `X` into it is determined by its degree-zero
 component. -/
-theorem isCoskeletal_over_of_isLimit_fan [HasPullbacks C] : A.over.IsCoskeletal 0 := by
-  let K := A.over
-  let π' : ∀ n : ℕ, Fin (n + 1) → (K.obj (op ⦋n⦌) ⟶ K.obj (op ⦋0⦌)) := A.overProj π hπa
+theorem isCoskeletal_over_of_isLimit_fan [HasPullbacks C] : (over A).IsCoskeletal 0 := by
+  let K := (over A)
+  let π' : ∀ n : ℕ, Fin (n + 1) → (K.obj (op ⦋n⦌) ⟶ K.obj (op ⦋0⦌)) := (Augmented.overProj A π hπa)
   have hπ' : ∀ {n m : ℕ} (φ : ⦋n⦌ ⟶ ⦋m⦌) (i : Fin (n + 1)),
       K.map φ.op ≫ π' n i = π' m (φ.toOrderHom i) := by
     intro n m φ i
@@ -122,7 +124,7 @@ theorem isCoskeletal_over_of_isLimit_fan [HasPullbacks C] : A.over.IsCoskeletal 
       Function.Bijective (fun g : G ⟶ K ↦ g.app (op ⦋0⦌) ≫ π' 0 0) :=
     SimplicialObject.bijective_app_zero_comp_π π' hU hπ' G
   have hiso : IsIso (π' 0 0) :=
-    (isIso_iff_of_reflects_iso _ (Over.forget A.right)).mp (A.isIso_π_zero_of_isLimit_fan π hπa hU)
+    (isIso_iff_of_reflects_iso _ (Over.forget A.right)).mp ((Augmented.isIso_π_zero_of_isLimit_fan A π hπa hU))
   let L := (SimplexCategory.Truncated.inclusion 0).op
   let z₀ : (SimplexCategory.Truncated 0)ᵒᵖ := op ⟨⦋0⦌, by simp⟩
   have hz : ∀ z : (SimplexCategory.Truncated 0)ᵒᵖ, z = z₀ := fun z =>
@@ -160,12 +162,12 @@ abbrev vertexMap (n : ℕ) (i : Fin (n + 1)) : A.left.obj (op ⦋n⦌) ⟶ A.lef
 
 /-- The vertex maps lie over the point of the augmentation. -/
 theorem vertexMap_comp_hom (n : ℕ) (i : Fin (n + 1)) :
-    A.vertexMap n i ≫ A.hom.app (op ⦋0⦌) = A.hom.app (op ⦋n⦌) := by
+    (Augmented.vertexMap A n i) ≫ A.hom.app (op ⦋0⦌) = A.hom.app (op ⦋n⦌) := by
   simp
 
 /-- The simplicial structure maps act on the vertex maps by their action on vertices. -/
 theorem map_comp_vertexMap {n m : ℕ} (φ : ⦋n⦌ ⟶ ⦋m⦌) (i : Fin (n + 1)) :
-    A.left.map φ.op ≫ A.vertexMap n i = A.vertexMap m (φ.toOrderHom i) := by
+    A.left.map φ.op ≫ (Augmented.vertexMap A n i) = (Augmented.vertexMap A m (φ.toOrderHom i)) := by
   rw [← A.left.map_comp, ← op_comp, SimplexCategory.const_comp]
 
 end Vertex
@@ -181,7 +183,7 @@ variable {C : Type u} [Category.{v} C] (f : Arrow C)
 is the coordinate of the vertex. -/
 @[reassoc]
 theorem Arrow.augmentedCechNerve_vertexMap_π (n : ℕ) (i : Fin (n + 1)) :
-    f.augmentedCechNerve.vertexMap n i ≫
+    (CategoryTheory.SimplicialObject.Augmented.vertexMap f.augmentedCechNerve n i) ≫
         WidePullback.π (fun _ : Fin 1 => f.hom) 0 =
       WidePullback.π (fun _ : Fin (n + 1) => f.hom) i := by
   change f.cechNerve.map _ ≫ _ = _
@@ -190,18 +192,18 @@ theorem Arrow.augmentedCechNerve_vertexMap_π (n : ℕ) (i : Fin (n + 1)) :
 /-- **The terms of the Čech nerve of `f : U ⟶ X` are, over `X`, the self-products of its
 degree-zero term**, through the vertex maps. -/
 def Arrow.isLimitVertexFanAugmentedCechNerve (n : ℕ) :
-    IsLimit (Fan.mk (f.augmentedCechNerve.over.obj (op ⦋n⦌))
-      (f.augmentedCechNerve.overProj f.augmentedCechNerve.vertexMap
-        f.augmentedCechNerve.vertexMap_comp_hom n)) := by
+    IsLimit (Fan.mk ((CategoryTheory.SimplicialObject.Augmented.over f.augmentedCechNerve).obj (op ⦋n⦌))
+      ((CategoryTheory.SimplicialObject.Augmented.overProj f.augmentedCechNerve (CategoryTheory.SimplicialObject.Augmented.vertexMap f.augmentedCechNerve)
+        (CategoryTheory.SimplicialObject.Augmented.vertexMap_comp_hom f.augmentedCechNerve) n))) := by
   haveI : ∀ k : ℕ, HasWidePullback f.augmentedCechNerve.right
       (fun _ : Fin (k + 1) => f.left) fun _ => f.hom := fun k =>
     (inferInstance : HasWidePullback f.right (fun _ : Fin (k + 1) => f.left) fun _ => f.hom)
-  have hw : ∀ (s : Fan fun _ : Fin (n + 1) => f.augmentedCechNerve.over.obj (op ⦋0⦌))
+  have hw : ∀ (s : Fan fun _ : Fin (n + 1) => (CategoryTheory.SimplicialObject.Augmented.over f.augmentedCechNerve).obj (op ⦋0⦌))
       (i : Fin (n + 1)),
       ((s.proj i).left ≫ WidePullback.π (fun _ : Fin 1 => f.hom) 0) ≫ f.hom = s.pt.hom :=
     fun s i => (Category.assoc _ _ _).trans
       ((congrArg _ (WidePullback.π_arrow _ _)).trans (Over.w (s.proj i)))
-  let ℓ : ∀ s : Fan fun _ : Fin (n + 1) => f.augmentedCechNerve.over.obj (op ⦋0⦌),
+  let ℓ : ∀ s : Fan fun _ : Fin (n + 1) => (CategoryTheory.SimplicialObject.Augmented.over f.augmentedCechNerve).obj (op ⦋0⦌),
       s.pt.left ⟶ widePullback f.right (fun _ : Fin (n + 1) => f.left) fun _ => f.hom :=
     fun s => WidePullback.lift s.pt.hom
       (fun i => (s.proj i).left ≫ WidePullback.π (fun _ : Fin 1 => f.hom) 0) (hw s)
@@ -212,24 +214,24 @@ def Arrow.isLimitVertexFanAugmentedCechNerve (n : ℕ) :
     fun s i => WidePullback.lift_π _ _ _ _ _
   refine Fan.IsLimit.mk _ (fun s => Over.homMk (ℓ s) (hℓb s)) (fun s i => ?_) (fun s m hm => ?_)
   · refine Over.OverMorphism.ext ?_
-    change ℓ s ≫ f.augmentedCechNerve.vertexMap n i = (s.proj i).left
+    change ℓ s ≫ (CategoryTheory.SimplicialObject.Augmented.vertexMap f.augmentedCechNerve n i) = (s.proj i).left
     apply WidePullback.hom_ext
     · intro j
       obtain rfl : j = 0 := Fin.fin_one_eq_zero j
       exact (Category.assoc _ _ _).trans ((congrArg (ℓ s ≫ ·)
         (Arrow.augmentedCechNerve_vertexMap_π f n i)).trans (hℓπ s i))
     · exact (Category.assoc _ _ _).trans ((congrArg (ℓ s ≫ ·)
-        (f.augmentedCechNerve.vertexMap_comp_hom n i)).trans
+        ((CategoryTheory.SimplicialObject.Augmented.vertexMap_comp_hom f.augmentedCechNerve n i))).trans
           ((hℓb s).trans (Over.w (s.proj i)).symm))
   · refine Over.OverMorphism.ext ?_
     change m.left = ℓ s
     apply WidePullback.hom_ext
     · intro i
       calc m.left ≫ WidePullback.π (fun _ : Fin (n + 1) => f.hom) i
-          = m.left ≫ (f.augmentedCechNerve.vertexMap n i ≫
+          = m.left ≫ ((CategoryTheory.SimplicialObject.Augmented.vertexMap f.augmentedCechNerve n i) ≫
               WidePullback.π (fun _ : Fin 1 => f.hom) 0) :=
             congrArg (m.left ≫ ·) (Arrow.augmentedCechNerve_vertexMap_π f n i).symm
-        _ = (m.left ≫ f.augmentedCechNerve.vertexMap n i) ≫
+        _ = (m.left ≫ (CategoryTheory.SimplicialObject.Augmented.vertexMap f.augmentedCechNerve n i)) ≫
               WidePullback.π (fun _ : Fin 1 => f.hom) 0 := (Category.assoc _ _ _).symm
         _ = (s.proj i).left ≫ WidePullback.π (fun _ : Fin 1 => f.hom) 0 :=
             congrArg (· ≫ WidePullback.π (fun _ : Fin 1 => f.hom) 0)
@@ -246,7 +248,7 @@ variable {C : Type u} [Category.{v} C] [HasPullbacks C] (P : MorphismProperty C)
   (π : ∀ n : ℕ, Fin (n + 1) → (A.left.obj (Opposite.op ⦋n⦌) ⟶ A.left.obj (Opposite.op ⦋0⦌)))
   (hπa : ∀ (n : ℕ) (i : Fin (n + 1)),
     π n i ≫ A.hom.app (Opposite.op ⦋0⦌) = A.hom.app (Opposite.op ⦋n⦌))
-  (hU : ∀ n : ℕ, IsLimit (Fan.mk (A.over.obj (Opposite.op ⦋n⦌)) (A.overProj π hπa n)))
+  (hU : ∀ n : ℕ, IsLimit (Fan.mk ((CategoryTheory.SimplicialObject.Augmented.over A).obj (Opposite.op ⦋n⦌)) ((CategoryTheory.SimplicialObject.Augmented.overProj A π hπa n))))
   (hπ : ∀ {n m : ℕ} (φ : ⦋n⦌ ⟶ ⦋m⦌) (i : Fin (n + 1)),
     A.left.map φ.op ≫ π n i = π m (φ.toOrderHom i))
 
@@ -256,17 +258,17 @@ as its degree-zero augmentation belongs to `P`, for a property `P` containing th
 isomorphisms: the canonical degree-one morphism and the higher matching morphisms are
 isomorphisms, the object being `0`-coskeletal over the point of its augmentation. -/
 theorem MorphismProperty.isHypercovering_of_isLimit_fan (h₀ : P (A.hom.app (Opposite.op ⦋0⦌))) :
-    P.IsHypercovering A where
+    (IsHypercovering P A) where
   map_zero := h₀
   map_one := by
-    have hiso := A.isIso_π_zero_of_isLimit_fan π hπa hU
+    have hiso := (CategoryTheory.SimplicialObject.Augmented.isIso_π_zero_of_isLimit_fan A π hπa hU)
     have hδ1 : A.left.δ 1 ≫ π 0 0 = π 1 0 := hπ (SimplexCategory.δ 1) 0
     have hδ0 : A.left.δ 0 ≫ π 0 0 = π 1 1 := hπ (SimplexCategory.δ 0) 0
     have hnat : A.left.δ 1 ≫ A.hom.app (Opposite.op ⦋0⦌) = A.hom.app (Opposite.op ⦋1⦌) := by
       simp [SimplicialObject.δ]
-    obtain ⟨ℓ, hℓb, hℓ⟩ := A.exists_lift_of_isLimit_fan π hπa hU 1
+    obtain ⟨ℓ, hℓb, hℓ⟩ := (CategoryTheory.SimplicialObject.Augmented.exists_lift_of_isLimit_fan A π hπa hU 1
       (pullback.fst (A.hom.app (Opposite.op ⦋0⦌)) (A.hom.app (Opposite.op ⦋0⦌)) ≫
-        A.hom.app (Opposite.op ⦋0⦌))
+        A.hom.app (Opposite.op ⦋0⦌)))
       ![pullback.fst (A.hom.app (Opposite.op ⦋0⦌)) (A.hom.app (Opposite.op ⦋0⦌)) ≫ π 0 0,
         pullback.snd (A.hom.app (Opposite.op ⦋0⦌)) (A.hom.app (Opposite.op ⦋0⦌)) ≫ π 0 0]
       (fun i => by
@@ -275,7 +277,7 @@ theorem MorphismProperty.isHypercovering_of_isLimit_fan (h₀ : P (A.hom.app (Op
         · simp [hπa, pullback.condition])
     have : IsIso (SimplicialObject.Augmented.firstMatchingArrow A).hom := by
       refine ⟨ℓ, ?_, ?_⟩
-      · refine A.hom_ext_of_isLimit_fan π hπa hU ?_ fun i => ?_
+      · refine (CategoryTheory.SimplicialObject.Augmented.hom_ext_of_isLimit_fan A π hπa hU) ?_ fun i => ?_
         · rw [Category.assoc, hℓb, Category.id_comp,
             SimplicialObject.Augmented.firstMatchingArrow_hom_fst_assoc, hnat]
         · rw [Category.assoc, hℓ, Category.id_comp]
@@ -296,17 +298,17 @@ theorem MorphismProperty.isHypercovering_of_isLimit_fan (h₀ : P (A.hom.app (Op
         (SimplexCategory.Truncated.inclusion k).op.HasPointwiseRightKanExtension F := by
       intro k F
       rcases k with _ | k
-      · exact (hasPointwiseRightKanExtension_of_hasBinaryProducts_or_hasFiniteConnectedLimits
+      · exact (CategoryTheory.SimplicialObject.Truncated.hasPointwiseRightKanExtension_of_hasBinaryProducts_or_hasFiniteConnectedLimits
           (C := Over A.right)).1 inferInstance F
-      · exact (hasPointwiseRightKanExtension_of_hasBinaryProducts_or_hasFiniteConnectedLimits
+      · exact (CategoryTheory.SimplicialObject.Truncated.hasPointwiseRightKanExtension_of_hasBinaryProducts_or_hasFiniteConnectedLimits
           (C := Over A.right)).2 (fun _ ↦ inferInstance) (k + 1) (by omega) F
-    have hn : IsIso ((SimplicialObject.coskAdj n).unit.app A.over) :=
+    have hn : IsIso ((SimplicialObject.coskAdj n).unit.app (CategoryTheory.SimplicialObject.Augmented.over A)) :=
       (SimplicialObject.nonempty_truncCoskAdj_and_isIso_coskAdj_unit_app
         (Nat.zero_le n)).2.2 _ ((SimplicialObject.isCoskeletal_iff_isIso _ 0).mp
-          (A.isCoskeletal_over_of_isLimit_fan π hπa hU hπ))
+          ((CategoryTheory.SimplicialObject.Augmented.isCoskeletal_over_of_isLimit_fan A π hπa hU hπ)))
     have : IsIso (SimplicialObject.Augmented.matchingArrow A n).hom := by
       change IsIso ((Over.forget A.right).map
-        (((SimplicialObject.coskAdj n).unit.app A.over).app (Opposite.op ⦋n + 1⦌)))
+        (((SimplicialObject.coskAdj n).unit.app (CategoryTheory.SimplicialObject.Augmented.over A)).app (Opposite.op ⦋n + 1⦌)))
       infer_instance
     exact P.of_isIso _
 
@@ -316,14 +318,15 @@ degree-zero augmentation belongs to `P`:
 `CategoryTheory.MorphismProperty.isHypercovering_of_isLimit_fan`
 with the vertex maps as coordinate projections. -/
 theorem MorphismProperty.isHypercovering_of_isLimit_vertexFan
-    (hV : ∀ n : ℕ, IsLimit (Fan.mk (A.over.obj (Opposite.op ⦋n⦌))
-      (A.overProj A.vertexMap A.vertexMap_comp_hom n)))
-    (h₀ : P (A.hom.app (Opposite.op ⦋0⦌))) : P.IsHypercovering A :=
-  P.isHypercovering_of_isLimit_fan A A.vertexMap A.vertexMap_comp_hom hV
-    (fun φ i => A.map_comp_vertexMap φ i) h₀
+    (hV : ∀ n : ℕ, IsLimit (Fan.mk ((CategoryTheory.SimplicialObject.Augmented.over A).obj (Opposite.op ⦋n⦌))
+      ((CategoryTheory.SimplicialObject.Augmented.overProj A (CategoryTheory.SimplicialObject.Augmented.vertexMap A) (CategoryTheory.SimplicialObject.Augmented.vertexMap_comp_hom A) n))))
+    (h₀ : P (A.hom.app (Opposite.op ⦋0⦌))) : (IsHypercovering P A) :=
+  (isHypercovering_of_isLimit_fan P A (CategoryTheory.SimplicialObject.Augmented.vertexMap A) (CategoryTheory.SimplicialObject.Augmented.vertexMap_comp_hom A) hV
+    (fun φ i => (CategoryTheory.SimplicialObject.Augmented.map_comp_vertexMap A φ i)) h₀)
 
 end Hypercovering
 
 end CategoryTheory
 
 end
+end Stacks

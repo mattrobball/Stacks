@@ -90,8 +90,8 @@ image into a closed immersion. -/
 @[ega "II 5.3.3" "special case", ega "III 5.4.5" "partial", sga "4½ Arcata 3.4.3" "special case"]
 theorem exists_isClosedImmersion_projectiveSpaceOver_of_isAmple [IsAffine S] (f : X ⟶ S)
     [IsProper f] (L : X.Modules) [IsInvertibleModule X L] (hL : IsAmple X L) :
-    ∃ d : ℕ, 1 ≤ d ∧ ∃ (N : ℕ) (ψ : X ⟶ projectiveSpaceOver N S),
-      IsClosedImmersion ψ ∧ ψ ≫ (projectiveSpaceOver N S ↘ S) = f ∧
+    ∃ d : ℕ, 1 ≤ d ∧ ∃ (N : ℕ) (ψ : X ⟶ AlgebraicGeometry.projectiveSpaceOver N S),
+      IsClosedImmersion ψ ∧ ψ ≫ (AlgebraicGeometry.projectiveSpaceOver N S ↘ S) = f ∧
       Nonempty (tensorPowModule X L (d : ℤ) ≅
         (Scheme.Modules.pullback ψ).obj (projectiveSpaceTwistingSheaf N S)) := by
   obtain ⟨d, hd, N, ψ, _, hover, he⟩ :=
@@ -99,7 +99,7 @@ theorem exists_isClosedImmersion_projectiveSpaceOver_of_isAmple [IsAffine S] (f 
   refine ⟨d, hd, N, ψ, ?_, hover, he⟩
   exact (AlgebraicGeometry.isClosedImmersion_iff_isClosed_range ψ).2
     (AlgebraicGeometry.isClosed_range_of_universallyClosed_of_isSeparated ψ
-      (projectiveSpaceOver N S ↘ S) f hover)
+      (AlgebraicGeometry.projectiveSpaceOver N S ↘ S) f hover)
 
 /-- **A scheme proper over an affine base with an ample invertible module is H-projective**, the
 previous theorem read through `Stacks.HProjective.IsHProjective`. -/

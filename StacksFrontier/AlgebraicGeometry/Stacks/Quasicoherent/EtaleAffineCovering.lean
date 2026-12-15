@@ -25,36 +25,38 @@ equivalent to an open cover is an étale covering.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe v w u
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
 
 /-- **Every object of the associated étale site carries a covering family by affine objects.** -/
-theorem exists_affine_etale_ofArrows (hp : p.IsFiberedInGroupoids) (W : 𝒳) :
+theorem exists_affine_etale_ofArrows (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (W : 𝒳) :
     ∃ (I : Type (u + 1)) (y : I → 𝒳) (φ : ∀ j, y j ⟶ W),
-      (∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (y j)))) ∧
+      (∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (y j)))) ∧
         Sieve.ofArrows y φ ∈ BigFppfOver.associatedTopology B S hS p .etale W := by
   classical
   let U := (B.inclusion.obj (p.obj W).left).affineOpenCover.openCover
   obtain ⟨V, hV, hVU⟩ := exists_isCovering_tautologicallyEquivalent_openCover B
     (p.obj W).left U
   obtain ⟨⟨α, hα⟩, β, hβ⟩ := hVU
-  have hVaff (j : V.I₀) : IsAffine (B.inclusion.obj (V.X j)) := by
+  have hVaff (j : V.I₀) : AlgebraicGeometry.IsAffine (B.inclusion.obj (V.X j)) := by
     obtain ⟨e, -⟩ := hβ j
-    exact @IsAffine.of_isIso _ _ e.hom e.isIso_hom (isAffine_Spec _)
+    exact @AlgebraicGeometry.IsAffine.of_isIso _ _ e.hom e.isIso_hom (AlgebraicGeometry.isAffine_Spec _)
   have hVet : IsEtaleCovering ⟨(p.obj W).left, V⟩ := by
-    change (V.map B.inclusion).presieve₀ ∈ Scheme.precoverage @Etale _
-    refine (Scheme.presieve₀_mem_precoverage_iff (V.map B.inclusion)).2 ⟨fun x => ?_, fun j => ?_⟩
+    change (V.map B.inclusion).presieve₀ ∈ AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Etale _
+    refine (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (V.map B.inclusion)).2 ⟨fun x => ?_, fun j => ?_⟩
     · obtain ⟨i, hi⟩ := U.exists_eq x
       obtain ⟨e, he⟩ := hα i
       obtain ⟨z, rfl⟩ := hi
       refine ⟨α i, e.hom.base z, ?_⟩
-      rw [← Scheme.Hom.comp_apply, he]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, he]
     · obtain ⟨e, he⟩ := hβ j
       rw [← he]
       infer_instance
@@ -79,7 +81,7 @@ theorem exists_affine_etale_ofArrows (hp : p.IsFiberedInGroupoids) (W : 𝒳) :
   refine ⟨V.I₀, y, φ, fun j => ?_, ?_⟩
   · rw [hdom j]
     exact hVaff j
-  · refine (Functor.isInheritedTopology_inheritedTopology p
+  · refine (CategoryTheory.Functor.isInheritedTopology_inheritedTopology p
       (BigFppfOver.baseOverTopology B S hS .etale) y φ
       fun j => hp.isStronglyCartesian (φ j)).2 ?_
     refine (BigFppfOver.baseOverTopology B S hS .etale).superset_covering ?_ hBcover
@@ -90,8 +92,8 @@ theorem exists_affine_etale_ofArrows (hp : p.IsFiberedInGroupoids) (W : 𝒳) :
 
 /-- **Every sieve containing all the arrows out of objects lying over affine schemes is a
 covering sieve** of the associated étale site. -/
-theorem mem_etale_of_forall_isAffine (hp : p.IsFiberedInGroupoids) (U : 𝒳) (T : Sieve U)
-    (hT : ∀ ⦃V : 𝒳⦄ (f : V ⟶ U), IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj V)) →
+theorem mem_etale_of_forall_isAffine (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (U : 𝒳) (T : Sieve U)
+    (hT : ∀ ⦃V : 𝒳⦄ (f : V ⟶ U), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj V)) →
       T f) :
     T ∈ BigFppfOver.associatedTopology B S hS p .etale U := by
   obtain ⟨I, y, φ, haff, hcov⟩ := exists_affine_etale_ofArrows B S hS p hp U
@@ -100,3 +102,4 @@ theorem mem_etale_of_forall_isAffine (hp : p.IsFiberedInGroupoids) (U : 𝒳) (T
   exact T.downward_closed (hT (φ j) (haff j)) a
 
 end AlgebraicGeometry.FibredSite
+end Stacks

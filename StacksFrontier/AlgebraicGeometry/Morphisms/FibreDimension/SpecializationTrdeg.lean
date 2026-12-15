@@ -60,6 +60,7 @@ is `AlgebraicGeometry.Scheme.Hom.asFiber` by definition.
 * [Stacks Project, Tag 0A21](https://stacks.math.columbia.edu/tag/0A21)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -67,8 +68,9 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The residue field of a fibre point is the residue field of the point.** The residue field
 of the fibre of `f` through `x` at `f.asFiber x` is `κ(x)` as an algebra over `κ(f x)`, the
@@ -81,7 +83,7 @@ here is its compatibility with the two structure maps, read off
 schemes. -/
 public theorem nonempty_fiberResidueFieldAlgEquiv (f : X ⟶ S) (x : X) :
     letI : Algebra (S.residueField (f x)) ((f.fiber (f x)).residueField (f.asFiber x)) :=
-      ((Scheme.ΓSpecIso (.of (S.residueField (f x)))).inv ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (S.residueField (f x)))).inv ≫
         (f.fiberToSpecResidueField (f x)).appTop ≫
           (f.fiber (f x)).Γevaluation (f.asFiber x)).hom.toAlgebra
     letI : Algebra (S.residueField (f x)) (X.residueField x) :=
@@ -89,26 +91,26 @@ public theorem nonempty_fiberResidueFieldAlgEquiv (f : X ⟶ S) (x : X) :
     Nonempty (((f.fiber (f x)).residueField (f.asFiber x) : Type u) ≃ₐ[S.residueField (f x)]
       (X.residueField x : Type u)) := by
   let k := S.residueField (f x)
-  let g : f.fiber (f x) ⟶ Spec (.of k) := f.fiberToSpecResidueField (f x)
+  let g : f.fiber (f x) ⟶ AlgebraicGeometry.Spec (.of k) := f.fiberToSpecResidueField (f x)
   let : Algebra k ((f.fiber (f x)).residueField (f.asFiber x)) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫
       (f.fiber (f x)).Γevaluation (f.asFiber x)).hom.toAlgebra
   let : Algebra k (X.residueField x) := (f.residueFieldMap x).hom.toAlgebra
   have halg : CommRingCat.ofHom
       (algebraMap k ((f.fiber (f x)).residueField (f.asFiber x))) =
-      (Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫
         (f.fiber (f x)).Γevaluation (f.asFiber x) := rfl
-  have hspec : Spec.map (CommRingCat.ofHom
+  have hspec : AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap k ((f.fiber (f x)).residueField (f.asFiber x)))) =
       (f.fiber (f x)).fromSpecResidueField (f.asFiber x) ≫ g := by
-    rw [← cancel_mono (Spec (CommRingCat.of k)).isoSpec.hom]
-    change _ ≫ (Spec _).toSpecΓ = _ ≫ (Spec _).toSpecΓ
-    conv_rhs => rw [Category.assoc, Scheme.toSpecΓ_naturality]
-    simp only [Scheme.fromSpecResidueField, Category.assoc,
-      Scheme.fromSpecStalk_toSpecΓ_assoc, ← Spec.map_comp]
-    rw [← SpecMap_ΓSpecIso_hom, ← Spec.map_comp, Spec.map_inj, halg]
-    change ((((Scheme.ΓSpecIso (CommRingCat.of k)).hom ≫
-      (Scheme.ΓSpecIso (CommRingCat.of k)).inv) ≫ g.appTop) ≫
+    rw [← cancel_mono (AlgebraicGeometry.Spec (CommRingCat.of k)).isoSpec.hom]
+    change _ ≫ (AlgebraicGeometry.Spec _).toSpecΓ = _ ≫ (AlgebraicGeometry.Spec _).toSpecΓ
+    conv_rhs => rw [Category.assoc, AlgebraicGeometry.Scheme.toSpecΓ_naturality]
+    simp only [AlgebraicGeometry.Scheme.fromSpecResidueField, Category.assoc,
+      AlgebraicGeometry.Scheme.fromSpecStalk_toSpecΓ_assoc, ← AlgebraicGeometry.Spec.map_comp]
+    rw [← AlgebraicGeometry.SpecMap_ΓSpecIso_hom, ← AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_inj, halg]
+    change ((((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).hom ≫
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv) ≫ g.appTop) ≫
         (f.fiber (f x)).Γevaluation (f.asFiber x)) = _
     rw [Iso.hom_inv_id, Category.id_comp]
     rfl
@@ -116,8 +118,8 @@ public theorem nonempty_fiberResidueFieldAlgEquiv (f : X ⟶ S) (x : X) :
   have hh : CommRingCat.ofHom ((fiberResidueFieldEquiv f x).toRingHom.comp
       (algebraMap k ((f.fiber (f x)).residueField (f.asFiber x)))) =
       CommRingCat.ofHom (algebraMap k (X.residueField x)) := by
-    apply Spec.map_injective
-    rw [CommRingCat.ofHom_comp, Spec.map_comp, hspec, ← Category.assoc,
+    apply AlgebraicGeometry.Spec.map_injective
+    rw [CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_comp, hspec, ← Category.assoc,
       fiberResidueFieldEquiv_spec, f.asFiberHom_fiberToSpecResidueField]
     rfl
   exact DFunLike.congr_fun (congrArg CommRingCat.Hom.hom hh) z
@@ -127,7 +129,7 @@ public theorem nonempty_fiberResidueFieldAlgEquiv (f : X ⟶ S) (x : X) :
 algebra over `κ(f x)` through `f.residueFieldMap`. -/
 public theorem trdeg_residueField_asFiber (f : X ⟶ S) (x : X) :
     letI : Algebra (S.residueField (f x)) ((f.fiber (f x)).residueField (f.asFiber x)) :=
-      ((Scheme.ΓSpecIso (.of (S.residueField (f x)))).inv ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (S.residueField (f x)))).inv ≫
         (f.fiberToSpecResidueField (f x)).appTop ≫
           (f.fiber (f x)).Γevaluation (f.asFiber x)).hom.toAlgebra
     letI : Algebra (S.residueField (f x)) (X.residueField x) :=
@@ -135,7 +137,7 @@ public theorem trdeg_residueField_asFiber (f : X ⟶ S) (x : X) :
     Algebra.trdeg (S.residueField (f x)) ((f.fiber (f x)).residueField (f.asFiber x)) =
       Algebra.trdeg (S.residueField (f x)) (X.residueField x) := by
   let : Algebra (S.residueField (f x)) ((f.fiber (f x)).residueField (f.asFiber x)) :=
-    ((Scheme.ΓSpecIso (.of (S.residueField (f x)))).inv ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (S.residueField (f x)))).inv ≫
       (f.fiberToSpecResidueField (f x)).appTop ≫
         (f.fiber (f x)).Γevaluation (f.asFiber x)).hom.toAlgebra
   let : Algebra (S.residueField (f x)) (X.residueField x) :=
@@ -148,7 +150,7 @@ algebra over `κ(s)` through `f.fiberToSpecResidueField`, has the same transcend
 public theorem trdeg_residueField_fiber_point (f : X ⟶ S) {x : X} {s : S} (hx : f x = s) :
     letI : Algebra (S.residueField s)
         ((f.fiber s).residueField ((f.fiberHomeo s).symm ⟨x, hx⟩)) :=
-      ((Scheme.ΓSpecIso (.of (S.residueField s))).inv ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (S.residueField s))).inv ≫
         (f.fiberToSpecResidueField s).appTop ≫
           (f.fiber s).Γevaluation ((f.fiberHomeo s).symm ⟨x, hx⟩)).hom.toAlgebra
     letI : Algebra (S.residueField s) (X.residueField x) :=
@@ -170,7 +172,7 @@ cardinal-valued `Algebra.trdeg`. Parts (1) and (2) are
 `AlgebraicGeometry.topologicalKrullDimAt_fiber_le_of_specialization` and
 `AlgebraicGeometry.ringKrullDim_fiber_stalk_lt_of_specialization`."]
 public theorem trdeg_residueField_fiber_lt_of_specialization (f : X ⟶ S)
-    [LocallyOfFiniteType f] {x x' : X} (hxx' : x ⤳ x') (hne : x ≠ x')
+    [AlgebraicGeometry.LocallyOfFiniteType f] {x x' : X} (hxx' : x ⤳ x') (hne : x ≠ x')
     {s : S} (hx : f x = s) (hx' : f x' = s) :
     letI : Algebra (S.residueField s) (X.residueField x) :=
       ((S.residueFieldCongr hx).inv ≫ f.residueFieldMap x).hom.toAlgebra
@@ -178,8 +180,8 @@ public theorem trdeg_residueField_fiber_lt_of_specialization (f : X ⟶ S)
       ((S.residueFieldCongr hx').inv ≫ f.residueFieldMap x').hom.toAlgebra
     Algebra.trdeg (S.residueField s) (X.residueField x') <
       Algebra.trdeg (S.residueField s) (X.residueField x) := by
-  have hft : LocallyOfFiniteType (f.fiberToSpecResidueField s) := by
-    change LocallyOfFiniteType (pullback.snd f (S.fromSpecResidueField s))
+  have hft : AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField s) := by
+    change AlgebraicGeometry.LocallyOfFiniteType (pullback.snd f (S.fromSpecResidueField s))
     infer_instance
   have hyy' : (f.fiberHomeo s).symm ⟨x, hx⟩ ⤳ (f.fiberHomeo s).symm ⟨x', hx'⟩ := by
     simpa only [((f.fiberHomeo s).symm.isInducing.specializes_iff), subtype_specializes_iff]
@@ -193,3 +195,4 @@ public theorem trdeg_residueField_fiber_lt_of_specialization (f : X ⟶ S)
 end AlgebraicGeometry
 
 end
+end Stacks

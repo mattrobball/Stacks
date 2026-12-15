@@ -117,7 +117,7 @@ theorem locallyOfFinitePresentation_modificationToBase :
 finite presentation, and quasi-compact and quasi-separated because it is proper. This is the
 fourth of the five conditions of `AlgebraicGeometry.IsAlmostBlowUpSquare` for the square. -/
 theorem finitePresentation_modificationToBase :
-    FinitePresentation (modificationToBase A f₁ f₂) := by
+    AlgebraicGeometry.FinitePresentation (modificationToBase A f₁ f₂) := by
   have : IsProper (modificationToBase A f₁ f₂) := isProper_modificationToBase A f₁ f₂
   exact ⟨locallyOfFinitePresentation_modificationToBase A f₁ f₂, inferInstance, inferInstance⟩
 

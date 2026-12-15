@@ -67,7 +67,7 @@ exact, induces on unbounded derived categories. Both are right derived functors 
 restriction followed by localization: for the induced functor the comparison is Mathlib's
 `Functor.mapDerivedCategoryFactorsh`, which is an isomorphism, hence an isomorphism on
 K-injective complexes. -/
-noncomputable def derivedRestrictionIsoMapDerivedCategory (X : RingedSite.{u, u, u}) (U : X.C) :
+noncomputable def derivedRestrictionIsoMapDerivedCategory (X : AlgebraicGeometry.RingedSite.{u, u, u}) (U : X.C) :
     derivedRestriction X U ≅
       (SheafOfModules.overFunctor.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
           U).mapDerivedCategory := by
@@ -89,7 +89,7 @@ restriction on the site localized at `U`. Both sides place the module in degree 
 the `p`-th homology of the corresponding derived sections; the isomorphism is natural in the
 module. -/
 @[stacks 03F3 "part (2)"]
-noncomputable def cohomologyOverObjectIsoSlice (X : RingedSite.{u, u, u}) (U : X.C) (p : ℤ) :
+noncomputable def cohomologyOverObjectIsoSlice (X : AlgebraicGeometry.RingedSite.{u, u, u}) (U : X.C) (p : ℤ) :
     DerivedCategory.singleFunctor (SheafOfModules.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) 0 ⋙
         derivedSectionsOverObject X U ⋙
@@ -117,7 +117,7 @@ noncomputable def cohomologyOverObjectIsoSlice (X : RingedSite.{u, u, u}) (U : X
 /-- **Stacks 03F3 (2)**, for one module: the cohomology of `F` over `U` is the cohomology of
 `F|_U` on the site localized at `U`. -/
 @[stacks 03F3 "part (2), for one module"]
-noncomputable def cohomologyOverObjectIsoSliceOfModule (X : RingedSite.{u, u, u}) (U : X.C)
+noncomputable def cohomologyOverObjectIsoSliceOfModule (X : AlgebraicGeometry.RingedSite.{u, u, u}) (U : X.C)
     (p : ℤ) (F : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     (DerivedCategory.homologyFunctor AddCommGrpCat.{u} p).obj
         ((derivedSectionsOverObject X U).obj

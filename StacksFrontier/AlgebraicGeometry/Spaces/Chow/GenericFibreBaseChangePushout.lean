@@ -42,19 +42,21 @@ is cartesian. For a morphism `b : V ⟶ Y` from a representable space and a poin
 * [Stacks Project, Tag 0EQ4](https://stacks.math.columbia.edu/tag/0EQ4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The residue-field square at a named image point -/
 
 section ResidueSquare
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The residue-field square of a morphism of decent algebraic spaces, at a named image point.
@@ -76,7 +78,7 @@ theorem exists_yoneda_map_comp_residueFieldMorphism (hY : IsAlgebraicSpace B S h
     ∃ (φ : residueField B S hS Y hdecY y →+* residueField B S hS X hdecX x)
       (g : (residueFieldRepresentative B S hS X hdecX x).val.siteObject B S hS X ⟶
         (residueFieldRepresentative B S hS Y hdecY y).val.siteObject B S hS Y),
-      B.inclusion.map g.left = Spec.map (CommRingCat.ofHom φ) ∧
+      B.inclusion.map g.left = AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ∧
         residueFieldMorphism B S hS X hdecX x ≫ f =
           yoneda.map g ≫ residueFieldMorphism B S hS Y hdecY y := by
   subst hy
@@ -128,7 +130,7 @@ end Paste
 
 section Pushout
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] AlgebraicGeometry.preservesPullbacks_bigFppfOverToScheme
 
@@ -138,9 +140,9 @@ cartesian, and whose corners `Q`, `R` and `W` have affine underlying scheme, the
 `Γ(P, 𝒪_P)` is the base change of `Γ(Q, 𝒪_Q)` along `Γ(W, 𝒪_W) → Γ(R, 𝒪_R)`. -/
 theorem algebraIsPushout_appTop_of_isPullback_yoneda {P Q R W : BigFppfOver B S hS} {a : P ⟶ Q}
     {c : P ⟶ R} {d : Q ⟶ W} {e : R ⟶ W}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Q)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj R)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Q)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj R)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
     (h : IsPullback (yoneda.map a) (yoneda.map c) (yoneda.map d) (yoneda.map e)) :
     letI : Algebra Γ((BigFppfOver.toScheme B S hS).obj W, ⊤)
         Γ((BigFppfOver.toScheme B S hS).obj Q, ⊤) :=
@@ -166,7 +168,7 @@ theorem algebraIsPushout_appTop_of_isPullback_yoneda {P Q R W : BigFppfOver B S 
               (BigFppfOver.toScheme B S hS).map d).appTop.hom =
             ((BigFppfOver.toScheme B S hS).map a).appTop.hom.comp
               ((BigFppfOver.toScheme B S hS).map d).appTop.hom by
-          rw [Scheme.Hom.comp_appTop, CommRingCat.hom_comp])
+          rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp])
     haveI : IsScalarTower Γ((BigFppfOver.toScheme B S hS).obj W, ⊤)
         Γ((BigFppfOver.toScheme B S hS).obj R, ⊤)
         Γ((BigFppfOver.toScheme B S hS).obj P, ⊤) :=
@@ -177,7 +179,7 @@ theorem algebraIsPushout_appTop_of_isPullback_yoneda {P Q R W : BigFppfOver B S 
               ((BigFppfOver.toScheme B S hS).map e).appTop.hom by
           have hw : a ≫ d = c ≫ e :=
             yoneda.map_injective (by rw [Functor.map_comp, Functor.map_comp]; exact h.w)
-          rw [← Functor.map_comp, hw, Functor.map_comp, Scheme.Hom.comp_appTop,
+          rw [← Functor.map_comp, hw, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop,
             CommRingCat.hom_comp])
     Algebra.IsPushout Γ((BigFppfOver.toScheme B S hS).obj W, ⊤)
       Γ((BigFppfOver.toScheme B S hS).obj Q, ⊤)
@@ -194,7 +196,7 @@ section Fibre
 
 attribute [local instance] AlgebraicGeometry.hasPullbacks_bigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {p : X ⟶ Y}
 
 /-- The fibre of a base change is the base change of the fibre, for algebraic spaces. Let
@@ -245,7 +247,7 @@ theorem exists_isPullback_toScheme_fibre_baseChange
         residueField B S hS (yoneda.obj V) (isDecentSpace_yoneda B S hS V) w),
       yoneda.map iV = residueFieldMorphism B S hS (yoneda.obj V)
           (isDecentSpace_yoneda B S hS V) w ∧
-        B.inclusion.map e.left = Spec.map (CommRingCat.ofHom φ) ∧
+        B.inclusion.map e.left = AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ∧
         IsPullback (yoneda.map u) (yoneda.map q) (yoneda.map (hrep.snd b)) (yoneda.map iV) ∧
         IsPullback (yoneda.map r) (yoneda.map q) (yoneda.map g) (yoneda.map e) := by
   obtain ⟨φ, e, hφ, he⟩ := exists_yoneda_map_comp_residueFieldMorphism B S hS hY
@@ -270,3 +272,4 @@ end Fibre
 end AlgebraicGeometry.Space
 
 end
+end Stacks

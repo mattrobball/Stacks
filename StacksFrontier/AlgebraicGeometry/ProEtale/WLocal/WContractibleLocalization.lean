@@ -37,9 +37,11 @@ localized ring and every target ring quantified over by the predicate.
 * [Stacks Project, Tag 0987](https://stacks.math.columbia.edu/tag/0987)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -401,3 +403,4 @@ theorem isWContractible_localizationRing
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

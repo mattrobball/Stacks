@@ -173,13 +173,15 @@ equality as an explicit argument, which is the convention of
 * [Stacks Project, Tag 0EPB](https://stacks.math.columbia.edu/tag/0EPB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -187,7 +189,7 @@ attribute [local instance] pointTopology
 
 section Square
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0EPD, first assertion**, by way of Stacks 04WP. In a cartesian square of algebraic
 spaces over `S` the base change `f'` of a proper morphism `f` is proper. -/
@@ -663,3 +665,4 @@ end Commutation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

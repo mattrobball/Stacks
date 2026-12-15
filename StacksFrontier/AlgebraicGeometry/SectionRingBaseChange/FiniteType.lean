@@ -63,8 +63,8 @@ theorem moduleFinite_tailAlgebra_sectionPieces (e : ℕ) (he : 0 < e) (d : ℕ) 
       (LinearMap.toSpanSingleton Γ(Spec (CommRingCat.of R), ⊤) _
         ((tailAlgebra f M e he).one ⊤)) hsurj
   · by_cases hd : e ≤ d
-    · have hcoh : ((Scheme.Modules.pushforward f).obj
-          ((Stacks.RelativeAmple.laurentPowers M).piece (d : ℤ))).IsCoherent := by
+    · have hcoh : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj
+          ((Stacks.RelativeAmple.laurentPowers M).piece (d : ℤ)))) := by
         have := isInvertibleModule_laurentPowers_piece M (d : ℤ)
         have := Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isInvertible Y
           ((Stacks.RelativeAmple.laurentPowers M).piece (d : ℤ))

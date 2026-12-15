@@ -62,13 +62,15 @@ which Mathlib has; they are supplied here as instances.
 * [Stacks Project, Tag 05PG](https://stacks.math.columbia.edu/tag/05PG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u v w x y
 
 namespace ULift
+open scoped _root_.ULift
 
 /-- A universe lift of a local ring is a local ring. -/
 instance instIsLocalRing {R : Type u} [CommRing R] [IsLocalRing R] :
@@ -92,6 +94,7 @@ theorem ker_algebraMap {A : Type u} (R : Type v) [CommRing A] [CommRing R] [Alge
 end ULift
 
 namespace Module.FlatAtPointSituation
+open scoped _root_.Module
 
 /-- The flatness condition of Stacks Tag 05ML is transported along an isomorphism of local
 `A`-algebras; the source and the target may live in different universes. -/
@@ -197,3 +200,4 @@ theorem flattensSInf_iff_flattens_flatteningIdeal (S : FlatAtPointSituation.{u, 
 end Module.FlatAtPointSituation
 
 end
+end Stacks

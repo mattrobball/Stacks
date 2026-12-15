@@ -252,6 +252,8 @@ def buildApp (f : Ident) (args : Array Term) (target? : Option Expr) :
 
 end Stacks.KernelApply
 
+namespace Stacks
+
 open Stacks.KernelApply in
 /-- `kernel_apply f h₁ … hₙ` closes the main goal by the constant `f` applied to the explicit
 arguments `h₁ … hₙ`, reading every implicit argument of `f` off the types of the `hᵢ` and of the
@@ -275,24 +277,28 @@ elab "kernel_have " h:ident " := " f:ident args:(ppSpace colGt term:max)* : tact
     let (_, g'') ← g'.intro1P
     replaceMainGoal [g'']
 
-
+syntax (name := tacticKernel_congr) "kernel_congr" : tactic
+end Stacks
 
 open Stacks.KernelApply in
 /-- Close a goal `HEq a b` or `a = b` in which `a` and `b` are the same term up to the spelling
 of their implicit arguments and up to proofs, by congruence (`Stacks.KernelApply.congrHEq`); the
 remaining definitional checks, between differently spelled arguments, are left to the kernel. -/
-elab "kernel_congr" : tactic => withMainContext do
-  let g ← getMainGoal
-  let t := (← instantiateMVars (← g.getType)).consumeMData
-  if t.isAppOfArity ``HEq 4 then
-    let args := t.getAppArgs
-    g.assign (← congrHEq 1024 args[1]! args[3]!)
-  else if t.isAppOfArity ``Eq 3 then
-    let args := t.getAppArgs
-    let h ← congrHEq 1024 args[1]! args[2]!
-    g.assign (mkApp4 (mkConst ``eq_of_heq t.getAppFn.constLevels!) args[0]! args[1]! args[2]! h)
-  else
-    throwError "kernel_congr: the goal is not an equality"
-  replaceMainGoal []
+@[tactic Stacks.tacticKernel_congr]
+public meta def _root_.Stacks._aux_StacksFrontier_Tactic_KernelApply___elabRules_tacticKernel_congr_1 : Lean.Elab.Tactic.Tactic := fun
+  | `(tactic| kernel_congr) => withMainContext do
+    let g ← getMainGoal
+    let t := (← instantiateMVars (← g.getType)).consumeMData
+    if t.isAppOfArity ``HEq 4 then
+      let args := t.getAppArgs
+      g.assign (← congrHEq 1024 args[1]! args[3]!)
+    else if t.isAppOfArity ``Eq 3 then
+      let args := t.getAppArgs
+      let h ← congrHEq 1024 args[1]! args[2]!
+      g.assign (mkApp4 (mkConst ``eq_of_heq t.getAppFn.constLevels!) args[0]! args[1]! args[2]! h)
+    else
+      throwError "kernel_congr: the goal is not an equality"
+    replaceMainGoal []
+  | _ => Lean.Elab.throwUnsupportedSyntax
 
 end

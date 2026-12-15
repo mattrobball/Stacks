@@ -29,10 +29,11 @@ The derived categories are those of the model `HasDerivedCategory.standard`, in 
 * `AlgebraicGeometry.isIso_smallEtaleSpecializationStalkAb_app_rightDerived_of_smooth_of_isProper`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.Scheme
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 universe u
 
@@ -121,3 +122,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

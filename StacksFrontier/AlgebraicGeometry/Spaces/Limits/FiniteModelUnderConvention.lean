@@ -40,16 +40,18 @@ square.
 * [Stacks Project, Tag 0GV1](https://stacks.math.columbia.edu/tag/0GV1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **A finite morphism of finite presentation onto the limit of a system comes from a stage**,
 under the chapter's convention.  Let `D` be a directed inverse system of quasi-compact,
@@ -140,3 +142,4 @@ theorem exists_isFinite_model_of_siteContainsBaseChangeLimits
 end AlgebraicGeometry.Space
 
 end
+end Stacks

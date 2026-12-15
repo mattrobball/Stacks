@@ -33,10 +33,10 @@ namespace Stacks.BombieriStepanov
 
 /-- The structure map of the function field of a variety is the germ of the constants at the
 generic point. -/
-theorem functionFieldAlgebraMap_eq_fieldToStalk {F : Type u} [Field F] (V : Variety F) (c : F) :
-    functionFieldAlgebraMap V c =
-      (fieldToStalk V.structureMap (genericPoint V.toScheme)).hom c := by
-  rw [DFunLike.congr_fun (functionFieldAlgebraMap_eq_germToFunctionField V) c]
+theorem functionFieldAlgebraMap_eq_fieldToStalk {F : Type u} [Field F] (V : AlgebraicGeometry.Variety F) (c : F) :
+    AlgebraicGeometry.functionFieldAlgebraMap V c =
+      (AlgebraicGeometry.fieldToStalk V.structureMap (genericPoint V.toScheme)).hom c := by
+  rw [DFunLike.congr_fun (AlgebraicGeometry.functionFieldAlgebraMap_eq_germToFunctionField V) c]
   rfl
 
 /-- **The proper model of a function field of one variable.** A finitely generated extension
@@ -44,40 +44,40 @@ theorem functionFieldAlgebraMap_eq_fieldToStalk {F : Type u} [Field F] (V : Vari
 curve over `F` whose local rings at its places are discrete valuation rings. -/
 theorem exists_curve_model (F : Type u) [Field F] (L : Type u) [Field L] [Algebra F L]
     [Algebra.EssFiniteType F L] (htr : Algebra.trdeg F L = 1) :
-    ∃ (M : Scheme.{u}) (p : M ⟶ Spec (.of F)) (_ : IsIntegral M) (_ : IsProper p)
-      (_ : IsCurve F p) (_ : IsLocallyNoetherian M)
+    ∃ (M : Scheme.{u}) (p : M ⟶ Spec (.of F)) (_ : AlgebraicGeometry.IsIntegral M) (_ : IsProper p)
+      (_ : AlgebraicGeometry.IsCurve F p) (_ : IsLocallyNoetherian M)
       (_ : ∀ x : M, coheight x = 1 → IsDiscreteValuationRing (M.presheaf.stalk x))
       (e : L ≃+* M.functionField),
-      ∀ c : F, e (algebraMap F L c) = (fieldToStalk p (genericPoint M)).hom c := by
+      ∀ c : F, e (algebraMap F L c) = (AlgebraicGeometry.fieldToStalk p (genericPoint M)).hom c := by
   -- `L` is the function field of a variety `V`
-  let K₀ : FinitelyGeneratedFieldExtension F :=
+  let K₀ : AlgebraicGeometry.FinitelyGeneratedFieldExtension F :=
     ⟨CommAlgCat.of F L, ⟨Field.toIsField L, inferInstance⟩⟩
-  let V := (functionFieldFunctor F).objPreimage (Opposite.op K₀)
-  let i₁ : (functionFieldFunctor F).obj V ≅ Opposite.op K₀ :=
-    (functionFieldFunctor F).objObjPreimageIso _
+  let V := (AlgebraicGeometry.functionFieldFunctor F).objPreimage (Opposite.op K₀)
+  let i₁ : (AlgebraicGeometry.functionFieldFunctor F).obj V ≅ Opposite.op K₀ :=
+    (AlgebraicGeometry.functionFieldFunctor F).objObjPreimageIso _
   let e₁ : L ≃ₐ[F] V.toScheme.functionField :=
     CommAlgCat.algEquivOfIso ((ObjectProperty.ι _).mapIso i₁.unop)
-  have hV : IsCurve F V.structureMap := by
-    rw [isCurve_iff_trdeg_functionField_eq_one]
+  have hV : AlgebraicGeometry.IsCurve F V.structureMap := by
+    rw [AlgebraicGeometry.isCurve_iff_trdeg_functionField_eq_one]
     exact e₁.trdeg_eq ▸ htr
   -- `V` is isomorphic to a normal projective curve `N`
-  let C : Curve F := ⟨V, hV⟩
-  let N := (normalProjectiveCurveToCurve F).objPreimage C
-  let i₂ : (normalProjectiveCurveToCurve F).obj N ≅ C :=
-    (normalProjectiveCurveToCurve F).objObjPreimageIso C
-  let i₃ := (functionFieldFunctor F).mapIso ((ObjectProperty.ι _).mapIso i₂)
+  let C : AlgebraicGeometry.Curve F := ⟨V, hV⟩
+  let N := (AlgebraicGeometry.normalProjectiveCurveToCurve F).objPreimage C
+  let i₂ : (AlgebraicGeometry.normalProjectiveCurveToCurve F).obj N ≅ C :=
+    (AlgebraicGeometry.normalProjectiveCurveToCurve F).objObjPreimageIso C
+  let i₃ := (AlgebraicGeometry.functionFieldFunctor F).mapIso ((ObjectProperty.ι _).mapIso i₂)
   let e₂ : V.toScheme.functionField ≃ₐ[F]
-      ((normalProjectiveCurveToCurve F).obj N).obj.toScheme.functionField :=
+      ((AlgebraicGeometry.normalProjectiveCurveToCurve F).obj N).obj.toScheme.functionField :=
     CommAlgCat.algEquivOfIso ((ObjectProperty.ι _).mapIso i₃.unop)
-  let NV := ((normalProjectiveCurveToCurve F).obj N).obj
-  have : IsCurve F NV.structureMap := N.property.1
+  let NV := ((AlgebraicGeometry.normalProjectiveCurveToCurve F).obj N).obj
+  have : AlgebraicGeometry.IsCurve F NV.structureMap := N.property.1
   have : IsProper NV.structureMap :=
-    isProper_of_isProjectiveMorphism NV.structureMap N.property.2.1
-  have : IsNormal NV.toScheme := N.property.2.2
+    AlgebraicGeometry.isProper_of_isProjectiveMorphism NV.structureMap N.property.2.1
+  have : AlgebraicGeometry.IsNormal NV.toScheme := N.property.2.2
   have : IsLocallyNoetherian NV.toScheme := LocallyOfFiniteType.isLocallyNoetherian NV.structureMap
   refine ⟨NV.toScheme, NV.structureMap, inferInstance, inferInstance, inferInstance,
     inferInstance, fun x hx => ?_, (e₁.trans e₂).toRingEquiv, fun c => ?_⟩
-  · have hdim := IsCurve.topologicalKrullDim_eq_one (k := F) (f := NV.structureMap)
+  · have hdim := AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := F) (f := NV.structureMap)
     have hxg : x ≠ genericPoint NV.toScheme := by
       intro h
       have hmax : IsMax (genericPoint NV.toScheme) := fun y _ => genericPoint_specializes y
@@ -85,10 +85,10 @@ theorem exists_curve_model (F : Type u) [Field F] (L : Type u) [Field L] [Algebr
       exact zero_ne_one hx
     have hcl := Stacks.AlgebraicGeometry.AmpleDimensionOne.isClosed_singleton_of_ne_genericPoint
       NV.toScheme hdim hxg
-    have hreg := isRegular_of_isNormal_of_topologicalKrullDim_le_one NV.toScheme hdim.le
+    have hreg := AlgebraicGeometry.isRegular_of_isNormal_of_topologicalKrullDim_le_one NV.toScheme hdim.le
     have hx' : IsRegularLocalRing (NV.toScheme.presheaf.stalk x) :=
-      (((isRegular_tfae NV.toScheme).out 1 2 rfl rfl).mp hreg).2 x
-    exact ((isDiscreteValuationRing_stalk_tfae_of_isCurve F NV.structureMap hcl).out 1 3).mp hx'
+      (((AlgebraicGeometry.isRegular_tfae NV.toScheme).out 1 2 rfl rfl).mp hreg).2 x
+    exact ((AlgebraicGeometry.isDiscreteValuationRing_stalk_tfae_of_isCurve F NV.structureMap hcl).out 1 3).mp hx'
   · change e₂ (e₁ (algebraMap F L c)) = _
     rw [AlgEquiv.commutes, AlgEquiv.commutes]
     exact functionFieldAlgebraMap_eq_fieldToStalk NV c

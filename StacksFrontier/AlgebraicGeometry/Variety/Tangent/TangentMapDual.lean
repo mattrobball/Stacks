@@ -63,9 +63,10 @@ is semilinear over it is semilinear over its inverse, as the tangent map is.
 * [Stacks Project, Tag 0B2D](https://stacks.math.columbia.edu/tag/0B2D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory TopologicalSpace Opposite
 open AlgebraicGeometry.SheafOfModules
 open Stacks.RelativeDifferentialStalkMap
 open Stacks.SmoothAtJacobian (relativeDifferentialStalk relativeDifferentialStalkModule)
@@ -74,10 +75,11 @@ open scoped TensorProduct
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] stalkMapAlgebra openNhdsDecidableEq relativeDifferentialStalkModule
 
-variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (p : X ⟶ S) (q : Y ⟶ S)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (p : X ⟶ S) (q : Y ⟶ S)
 
 /-- The inverse of an isomorphism of residue fields undoes it. -/
 lemma inv_residueFieldMap_apply (x : X) [IsIso (f.residueFieldMap x)]
@@ -99,7 +101,7 @@ theorem isScalarTower_stalkMap_comp (x : X) :
       (ToType (X.presheaf.stalk x)) := stalkMapAlgebra (f ≫ q) x
   refine IsScalarTower.of_algebraMap_eq' ?_
   change ((f ≫ q).stalkMap x).hom = (f.stalkMap x).hom.comp (q.stalkMap (f.base x)).hom
-  rw [Scheme.Hom.stalkMap_comp]
+  rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
   rfl
 
 /-- **The map `Ω_{Y/S,f x} → Ω_{X/S,x}` induced by `f` on stalks of relative differentials**,
@@ -169,7 +171,7 @@ theorem relativeDifferentialStalkMap_germ_d (h : f ≫ q = p) (x : X) (U : Y.Ope
     ((LinearEquiv.symm_apply_eq _).mpr ?_)
   refine (congrArg _ hq).trans ((KaehlerDifferential.map_D _ _ _ _ _).trans
     (Eq.trans ?_ hp.symm))
-  exact congrArg (KaehlerDifferential.D _ _) (Scheme.Hom.germ_stalkMap_apply f U x hx a)
+  exact congrArg (KaehlerDifferential.D _ _) (AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply f U x hx a)
 
 /-- On universal differentials of the local ring of `Y` at `f x`, the map on stalks of relative
 differentials is the stalk map of `f`: `d a ↦ d (f^♯ a)`. -/
@@ -197,7 +199,7 @@ attribute [local instance] residueModule residueSMulComm residueSMulComm' baseRe
   baseResidueSMulComm residueIsScalarTower
 
 /-- The Kähler lift of a tangent derivation sends `d a` to the value of the derivation at `a`. -/
-private theorem lift_tangentDerivationsEquiv_D {Z : Scheme.{u}} (g : Z ⟶ S) (z : Z)
+private theorem lift_tangentDerivationsEquiv_D {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ S) (z : Z)
     (D : tangentDerivations g z) (a : Z.presheaf.stalk z) :
     (tangentDerivationsEquiv g z D).liftKaehlerDifferential
         (KaehlerDifferential.D (ToType (S.presheaf.stalk (g.base z)))
@@ -277,7 +279,7 @@ lemma residueFieldMap_algebraMap (x : X) (b : Y.presheaf.stalk (f.base x)) :
         (algebraMap (Y.presheaf.stalk (f.base x)) (Y.residueField (f.base x)) b) =
       algebraMap (X.presheaf.stalk x) (X.residueField x) ((f.stalkMap x).hom b) :=
   congrArg (fun g : Y.presheaf.stalk (f.base x) ⟶ X.residueField x ↦ g.hom b)
-    (Scheme.residue_residueFieldMap f x)
+    (AlgebraicGeometry.Scheme.residue_residueFieldMap f x)
 
 /-- **The map `κ(y) ⊗ Ω_{Y/S,y} → κ(x) ⊗ Ω_{X/S,x}` induced by `f` on residue-field fibres of
 the stalks of relative differentials**, where `y = f x`: it is `c ⊗ ω ↦ c ⊗ f^*ω`, semilinear
@@ -418,3 +420,4 @@ end Fiber
 end AlgebraicGeometry
 
 end
+end Stacks

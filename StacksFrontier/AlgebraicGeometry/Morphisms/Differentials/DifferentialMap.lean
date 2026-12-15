@@ -50,15 +50,17 @@ all; it enters through the commutative square carried by either side of the equa
 * [Stacks Project, Tag 04FB](https://stacks.math.columbia.edu/tag/04FB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X' X S' S : Scheme.{u}} (f : X' ⟶ X) (p : X ⟶ S) (p' : X' ⟶ S')
+variable {X' X S' S : AlgebraicGeometry.Scheme.{u}} (f : X' ⟶ X) (p : X ⟶ S) (p' : X' ⟶ S')
 
 /-- The canonical map on relative differentials of a commutative square is compatible with the
 universal derivations: this is the property that characterizes it. -/
@@ -72,7 +74,7 @@ variable {f p p'}
 /-- A morphism of relative differentials compatible with the universal derivations is the
 canonical map of any commutative square with the same three edges. -/
 theorem IsRelativeDifferentialsMap.eq_relativeDifferentialsMap
-    {c : (Scheme.Modules.pullback f).obj (relativeDifferentials p) ⟶ relativeDifferentials p'}
+    {c : (AlgebraicGeometry.Scheme.Modules.pullback f).obj (relativeDifferentials p) ⟶ relativeDifferentials p'}
     (hc : IsRelativeDifferentialsMap f p p' c) (g : S' ⟶ S) (hcomm : f ≫ p = p' ≫ g) :
     c = relativeDifferentialsMap f p p' g hcomm :=
   (isRelativeDifferentialsMap_iff_eq f p p' g hcomm c).mp hc
@@ -81,7 +83,7 @@ theorem IsRelativeDifferentialsMap.eq_relativeDifferentialsMap
 A commutative square is still required, since without one the compatibility condition can be
 vacuously unsatisfiable. -/
 theorem IsRelativeDifferentialsMap.unique (g : S' ⟶ S) (hcomm : f ≫ p = p' ≫ g)
-    {c d : (Scheme.Modules.pullback f).obj (relativeDifferentials p) ⟶ relativeDifferentials p'}
+    {c d : (AlgebraicGeometry.Scheme.Modules.pullback f).obj (relativeDifferentials p) ⟶ relativeDifferentials p'}
     (hc : IsRelativeDifferentialsMap f p p' c) (hd : IsRelativeDifferentialsMap f p p' d) :
     c = d :=
   (hc.eq_relativeDifferentialsMap g hcomm).trans (hd.eq_relativeDifferentialsMap g hcomm).symm
@@ -100,7 +102,7 @@ transpose across the pullback-pushforward adjunction carries the universal diffe
 local section of `𝒪_X` to the universal differential of its pullback along `f`. -/
 theorem relativeDifferentialsMap_app_d (g : S' ⟶ S) (hcomm : f ≫ p = p' ≫ g) (U : X.Opens)
     (x : Γ(X, U)) :
-    (((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv (relativeDifferentials p)
+    (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv (relativeDifferentials p)
         (relativeDifferentials p') (relativeDifferentialsMap f p p' g hcomm)).val.app
           (.op U)).hom ((universalRelativeDerivation p).d x) =
       (universalRelativeDerivation p').d ((f.app U).hom x) :=
@@ -110,22 +112,23 @@ theorem relativeDifferentialsMap_app_d (g : S' ⟶ S) (hcomm : f ≫ p = p' ≫ 
 subscheme `i : Z ⟶ Z'` of its source, the restriction along `i` of the canonical map
 `(h')^*Ω_{X/S} ⟶ Ω_{Z'/S}`. When `Z ⟶ Z'` is the universal first-order thickening of a formally
 unramified `Z ⟶ X`, Tag 04FB asserts that this morphism is an isomorphism. -/
-noncomputable def thickeningRelativeDifferentialsMap {Z X Z' S : Scheme.{u}} (i : Z ⟶ Z')
+noncomputable def thickeningRelativeDifferentialsMap {Z X Z' S : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ Z')
     (h' : Z' ⟶ X) (p : X ⟶ S) :
-    (Scheme.Modules.pullback i).obj
-        ((Scheme.Modules.pullback h').obj (relativeDifferentials p)) ⟶
-      (Scheme.Modules.pullback i).obj (relativeDifferentials (h' ≫ p)) :=
-  (Scheme.Modules.pullback i).map (relativeDifferentialsMap h' p (h' ≫ p) (𝟙 S) (by simp))
+    (AlgebraicGeometry.Scheme.Modules.pullback i).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback h').obj (relativeDifferentials p)) ⟶
+      (AlgebraicGeometry.Scheme.Modules.pullback i).obj (relativeDifferentials (h' ≫ p)) :=
+  (AlgebraicGeometry.Scheme.Modules.pullback i).map (relativeDifferentialsMap h' p (h' ≫ p) (𝟙 S) (by simp))
 
 /-- The morphism of Tag 04FB is the restriction of the canonical map of *any* commutative square
 with edges `h'`, `p` and `h' ≫ p`, not just of the one whose base morphism is the identity. -/
-theorem thickeningRelativeDifferentialsMap_eq {Z X Z' S : Scheme.{u}} (i : Z ⟶ Z')
+theorem thickeningRelativeDifferentialsMap_eq {Z X Z' S : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ Z')
     (h' : Z' ⟶ X) (p : X ⟶ S) (g : S ⟶ S) (hcomm : h' ≫ p = (h' ≫ p) ≫ g) :
     thickeningRelativeDifferentialsMap i h' p =
-      (Scheme.Modules.pullback i).map (relativeDifferentialsMap h' p (h' ≫ p) g hcomm) :=
-  congrArg (Scheme.Modules.pullback i).map
+      (AlgebraicGeometry.Scheme.Modules.pullback i).map (relativeDifferentialsMap h' p (h' ≫ p) g hcomm) :=
+  congrArg (AlgebraicGeometry.Scheme.Modules.pullback i).map
     (relativeDifferentialsMap_eq_of_comm (𝟙 S) g (by simp) hcomm)
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

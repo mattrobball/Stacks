@@ -99,7 +99,8 @@ but deliberately left untagged, since that tag is not realized by this module.
 * [Stacks Project, Tag 0G9A](https://stacks.math.columbia.edu/tag/0G9A)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 open Stacks.HomologyColimit
 
@@ -227,7 +228,7 @@ section ExtVanishing
 
 variable {R : Type u} [Ring R] [HasDerivedCategory.{w} (ModuleCat.{v} R)]
 
-open StacksDraft.ProjectiveDimension (ext_vanishes_of_hasProjectiveAmplitude
+open _root_.Stacks.StacksDraft.ProjectiveDimension (ext_vanishes_of_hasProjectiveAmplitude
   upperVanishing_of_extOutsideVanishes extOutsideVanishes_of_upperVanishing
   endpointVanishing_of_upperVanishing homologyVanishing_of_endpointVanishing
   hasProjectiveAmplitude_of_endpointVanishing)
@@ -240,30 +241,30 @@ private theorem hasProjectiveAmplitude_iff_ext_vanishing [Small.{v} R]
     (K : DerivedCategory (ModuleCat.{v} R)) (a b : ℤ) :
     (HasProjectiveAmplitude K a b ↔
         ∀ (N : ModuleCat.{v} R) (i : ℤ), i ∉ Set.Icc (-b) (-a) →
-          Subsingleton (DerivedCategory.Ext K
+          Subsingleton (CategoryTheory.DerivedCategory.Ext K
             ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) i)) ∧
       ((∀ (N : ModuleCat.{v} R) (i : ℤ), i ∉ Set.Icc (-b) (-a) →
-          Subsingleton (DerivedCategory.Ext K
+          Subsingleton (CategoryTheory.DerivedCategory.Ext K
             ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) i)) ↔
         (∀ n : ℤ, b < n →
             IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{v} R) n).obj K)) ∧
           ∀ (N : ModuleCat.{v} R) (i : ℤ), -a < i →
-            Subsingleton (DerivedCategory.Ext K
+            Subsingleton (CategoryTheory.DerivedCategory.Ext K
               ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) i)) ∧
       (((∀ n : ℤ, b < n →
             IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{v} R) n).obj K)) ∧
           ∀ (N : ModuleCat.{v} R) (i : ℤ), -a < i →
-            Subsingleton (DerivedCategory.Ext K
+            Subsingleton (CategoryTheory.DerivedCategory.Ext K
               ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) i)) ↔
         (∀ n : ℤ, n ∉ Set.Icc (a - 1) b →
             IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{v} R) n).obj K)) ∧
           ∀ N : ModuleCat.{v} R,
-            Subsingleton (DerivedCategory.Ext K
+            Subsingleton (CategoryTheory.DerivedCategory.Ext K
               ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) (-a + 1))) := by
   have hproj (hend : (∀ n : ℤ, n ∉ Set.Icc (a - 1) b →
             IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{v} R) n).obj K)) ∧
           ∀ N : ModuleCat.{v} R,
-            Subsingleton (DerivedCategory.Ext K
+            Subsingleton (CategoryTheory.DerivedCategory.Ext K
               ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) (-a + 1))) :
       HasProjectiveAmplitude K a b :=
     hasProjectiveAmplitude_of_endpointVanishing K a b
@@ -295,7 +296,7 @@ theorem existsUnique_iso_biprod_truncations_of_ext_map_injective
     {R : Type u} [Ring R] (K : DerivedCategory (ModuleCat.{max u v} R)) (a : ℤ)
     (hK : ∃ n : ℤ, K.IsLE n)
     (hExt : ∀ (M M' : ModuleCat.{max u v} R) (f : M ⟶ M'), Mono f →
-      Function.Injective (fun x : DerivedCategory.Ext K
+      Function.Injective (fun x : CategoryTheory.DerivedCategory.Ext K
           ((DerivedCategory.singleFunctor (ModuleCat.{max u v} R) 0).obj M) (-a) ↦
         x.comp (ShiftedHom.mk₀ 0 rfl
           ((DerivedCategory.singleFunctor (ModuleCat.{max u v} R) 0).map f)) (zero_add _))) :
@@ -321,7 +322,7 @@ theorem existsUnique_iso_biprod_truncations_of_ext_map_injective
     let : K.IsLE b := hKb
     infer_instance
   have hExtL : ∀ M : ModuleCat.{max u v} R,
-      Subsingleton (DerivedCategory.Ext L
+      Subsingleton (CategoryTheory.DerivedCategory.Ext L
         ((DerivedCategory.singleFunctor (ModuleCat.{max u v} R) 0).obj M) (-a)) := by
     intro M
     refine subsingleton_of_forall_eq 0 ?_
@@ -402,7 +403,7 @@ theorem existsUnique_iso_biprod_truncations_of_ext_vanishing
     {R : Type u} [Ring R] (K : DerivedCategory (ModuleCat.{max u v} R)) (a : ℤ)
     (hK : ∃ n : ℤ, K.IsLE n)
     (hExt : ∀ M : ModuleCat.{max u v} R,
-      Subsingleton (DerivedCategory.Ext K
+      Subsingleton (CategoryTheory.DerivedCategory.Ext K
         ((DerivedCategory.singleFunctor (ModuleCat.{max u v} R) 0).obj M) (-a))) :
     ∃ b : ℤ,
       HasProjectiveAmplitude
@@ -420,7 +421,7 @@ theorem existsUnique_iso_biprod_truncations_of_ext_vanishing
   let L := (t.truncLE a).obj K
   let U := (t.truncGE (a + 1)).obj K
   have hExtL (M : ModuleCat.{max u v} R) :
-      Subsingleton (DerivedCategory.Ext L
+      Subsingleton (CategoryTheory.DerivedCategory.Ext L
         ((DerivedCategory.singleFunctor (ModuleCat.{max u v} R) 0).obj M) (-a)) := by
     constructor
     intro x y
@@ -769,7 +770,7 @@ private noncomputable abbrev relations (R : Type u) [CommRing R] [Small.{v} R]
 private noncomputable instance (R : Type u) [CommRing R] [Small.{v} R]
     (M : Type v) [AddCommGroup M] [Module R M] (T : Finset M) :
     HasQuotient (freePart R M T) (Submodule R (freePart R M T)) :=
-  ⟨fun p ↦ Quotient (Submodule.quotientRel (R := R) (M := freePart R M T) p)⟩
+  ⟨fun p ↦ _root_.Quotient (Submodule.quotientRel (R := R) (M := freePart R M T) p)⟩
 
 private noncomputable abbrev presentation (R : Type u) [CommRing R] [Small.{v} R]
     (M : Type v) [AddCommGroup M] [Module R M] (j : PresentationIndex R M) : Type v :=
@@ -931,10 +932,10 @@ private theorem ext_subsingleton_of_finitePresentation
     (K : DerivedCategory (ModuleCat.{v} R))
     (hK : StacksDraft.PseudoCoherence.IsPseudoCoherent K) (i : ℤ)
     (h : ∀ N : ModuleCat.{v} R, Module.FinitePresentation R N →
-      Subsingleton (DerivedCategory.Ext K
+      Subsingleton (CategoryTheory.DerivedCategory.Ext K
         ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) i)) :
     ∀ N : ModuleCat.{v} R,
-      Subsingleton (DerivedCategory.Ext K
+      Subsingleton (CategoryTheory.DerivedCategory.Ext K
         ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) i) := by
   intro N
   let : Category (PresentationIndex R N) := Preorder.smallCategory _
@@ -995,17 +996,17 @@ theorem hasProjectiveAmplitude_iff_perfect_iff_ext_vanishing
     let perfectTorAmplitude := Perfect.IsPerfect K ∧ Perfect.HasFlatRepresentative K a b
     let extOutsideVanishes := ∀ N : ModuleCat.{max u v} R, Module.FinitePresentation R N →
       ∀ i : ℤ, i ∉ Set.Icc (-b) (-a) →
-        Subsingleton (DerivedCategory.Ext K (moduleObject N) i)
+        Subsingleton (CategoryTheory.DerivedCategory.Ext K (moduleObject N) i)
     let upperVanishing :=
       (∀ n : ℤ, b < n →
           IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{max u v} R) n).obj K)) ∧
         ∀ N : ModuleCat.{max u v} R, Module.FinitePresentation R N →
-          ∀ i : ℤ, -a < i → Subsingleton (DerivedCategory.Ext K (moduleObject N) i)
+          ∀ i : ℤ, -a < i → Subsingleton (CategoryTheory.DerivedCategory.Ext K (moduleObject N) i)
     let endpointVanishing :=
       (∀ n : ℤ, n ∉ Set.Icc (a - 1) b →
           IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{max u v} R) n).obj K)) ∧
         ∀ N : ModuleCat.{max u v} R, Module.FinitePresentation R N →
-          Subsingleton (DerivedCategory.Ext K (moduleObject N) (-a + 1))
+          Subsingleton (CategoryTheory.DerivedCategory.Ext K (moduleObject N) (-a + 1))
     (projectiveAmplitude ↔ perfectTorAmplitude) ∧
       (perfectTorAmplitude ↔ extOutsideVanishes) ∧
       (extOutsideVanishes ↔ upperVanishing) ∧
@@ -1032,35 +1033,35 @@ theorem hasProjectiveAmplitude_iff_perfect_iff_ext_vanishing
   -- test them on finitely presented modules only.
   obtain ⟨hAB, hBC, hCD⟩ := hasProjectiveAmplitude_iff_ext_vanishing K a b
   have hBfp : (∀ (N : ModuleCat.{max u v} R) (i : ℤ), i ∉ Set.Icc (-b) (-a) →
-        Subsingleton (DerivedCategory.Ext K
+        Subsingleton (CategoryTheory.DerivedCategory.Ext K
           ((DerivedCategory.singleFunctor (ModuleCat.{max u v} R) 0).obj N) i)) ↔
       ∀ N : ModuleCat.{max u v} R, Module.FinitePresentation R N →
         ∀ i : ℤ, i ∉ Set.Icc (-b) (-a) →
-          Subsingleton (DerivedCategory.Ext K
+          Subsingleton (CategoryTheory.DerivedCategory.Ext K
             ((DerivedCategory.singleFunctor (ModuleCat.{max u v} R) 0).obj N) i) :=
     ⟨fun h N _ i hi ↦ h N i hi,
       fun h N i hi ↦ ext_subsingleton_of_finitePresentation K hK i (fun P hP ↦ h P hP i hi) N⟩
   have hCfp : ((∀ n : ℤ, b < n →
           IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{max u v} R) n).obj K)) ∧
         ∀ (N : ModuleCat.{max u v} R) (i : ℤ), -a < i →
-          Subsingleton (DerivedCategory.Ext K
+          Subsingleton (CategoryTheory.DerivedCategory.Ext K
             ((DerivedCategory.singleFunctor (ModuleCat.{max u v} R) 0).obj N) i)) ↔
       ((∀ n : ℤ, b < n →
           IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{max u v} R) n).obj K)) ∧
         ∀ N : ModuleCat.{max u v} R, Module.FinitePresentation R N →
-          ∀ i : ℤ, -a < i → Subsingleton (DerivedCategory.Ext K
+          ∀ i : ℤ, -a < i → Subsingleton (CategoryTheory.DerivedCategory.Ext K
             ((DerivedCategory.singleFunctor (ModuleCat.{max u v} R) 0).obj N) i)) :=
     ⟨fun h ↦ ⟨h.1, fun N _ i hi ↦ h.2 N i hi⟩,
       fun h ↦ ⟨h.1, fun N i hi ↦ ext_subsingleton_of_finitePresentation K hK i
         (fun P hP ↦ h.2 P hP i hi) N⟩⟩
   have hDfp : ((∀ n : ℤ, n ∉ Set.Icc (a - 1) b →
           IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{max u v} R) n).obj K)) ∧
-        ∀ N : ModuleCat.{max u v} R, Subsingleton (DerivedCategory.Ext K
+        ∀ N : ModuleCat.{max u v} R, Subsingleton (CategoryTheory.DerivedCategory.Ext K
           ((DerivedCategory.singleFunctor (ModuleCat.{max u v} R) 0).obj N) (-a + 1))) ↔
       ((∀ n : ℤ, n ∉ Set.Icc (a - 1) b →
           IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{max u v} R) n).obj K)) ∧
         ∀ N : ModuleCat.{max u v} R, Module.FinitePresentation R N →
-          Subsingleton (DerivedCategory.Ext K
+          Subsingleton (CategoryTheory.DerivedCategory.Ext K
             ((DerivedCategory.singleFunctor (ModuleCat.{max u v} R) 0).obj N) (-a + 1))) :=
     ⟨fun h ↦ ⟨h.1, fun N _ ↦ h.2 N⟩,
       fun h ↦ ⟨h.1, ext_subsingleton_of_finitePresentation K hK (-a + 1) h.2⟩⟩
@@ -1070,3 +1071,4 @@ theorem hasProjectiveAmplitude_iff_perfect_iff_ext_vanishing
 end ProjectiveAmplitudeCriterion
 
 end StacksDraft.ProjectiveAmplitude
+end Stacks

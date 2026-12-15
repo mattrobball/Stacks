@@ -193,7 +193,7 @@ public theorem completedStalkDepth_completionFunctor_eq_depth_stalk
     isLocalizedModule_atPrime_stalkSpecializes G h
   refine (completedStalkDepth_completionFunctor_eq_depth_adicCompletion J F y P).trans
     (((Module.depth_localized_adicCompletion_eq_of_mem_minimalPrimes
-        (IdealSheafData.stalk J y) q P.asIdeal hP).trans
+        (AlgebraicGeometry.IdealSheafData.stalk J y) q P.asIdeal hP).trans
       ((depth_localizedModule_stalkModuleFunctor_eq G y q).trans ?_)).trans
       (depth_stalkModuleFunctor_eq_depth_stalkModule G x).symm)
   exact Module.depth_eq_of_isLocalizedModule q (Localization.AtPrime q)

@@ -31,14 +31,14 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 universe u
 
 /-- Enough injectives for sheaves of `Λ`-modules at coefficient universe `0`, pinned. -/
-local instance (priority := 3000) etaleModulesEnoughInjectivesSmoothModelProper (Λ : Type) [Ring Λ]
+local instance (priority := 3000) _root_.Stacks.etaleModulesEnoughInjectivesSmoothModelProper (Λ : Type) [Ring Λ]
     (Y : Scheme.{u}) : EnoughInjectives (Stacks.EtaleCohomology.EtaleModules.{u, 0} Λ Y) :=
   Stacks.EtaleCohomology.etaleModules_enoughInjectives.{u, 0} Λ Y
 
 namespace Stacks.EtaleCohomology
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f]
-  [GeometricallyConnected f] (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
+variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] [Smooth f]
+  [GeometricallyConnected f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar]
 
 omit [Algebra.IsAlgebraic k kbar] in
@@ -62,9 +62,9 @@ theorem isIso_geometricSmoothModel_j
     infer_instance
   have := UniversallyClosed.of_comp_of_isSeparated (geometricSmoothModel f j kbar).j
     (geometricSmoothModel f j kbar).q
-  have : ConnectedSpace (pullback f (Stacks.Frobenius.specAlgebraMap k kbar) : Scheme.{u}) :=
+  have : ConnectedSpace (Limits.pullback f (Stacks.Frobenius.specAlgebraMap k kbar) : Scheme.{u}) :=
     AlgebraicGeometry.connectedSpace_fieldBaseChange f kbar
-  have : Nonempty (pullback f (Stacks.Frobenius.specAlgebraMap k kbar) : Scheme.{u}) :=
+  have : Nonempty (Limits.pullback f (Stacks.Frobenius.specAlgebraMap k kbar) : Scheme.{u}) :=
     ConnectedSpace.toNonempty
   rw [isIso_iff_isOpenImmersion_and_surjective]
   have hclopen : IsClopen (Set.range (geometricSmoothModel f j kbar).j.base) :=
@@ -79,7 +79,7 @@ variable (Λ : Type) [Ring Λ]
 
 /-- **`j_! G ≅ j_* G`** along the isomorphism `j : X_k̄ ⟶ C` of a proper `X_k̄`. -/
 def geometricSmoothModelProperExtensionByZeroIso
-    (G : EtaleModules.{u, 0} Λ (pullback f (Stacks.Frobenius.specAlgebraMap k kbar))) :
+    (G : EtaleModules.{u, 0} Λ (Limits.pullback f (Stacks.Frobenius.specAlgebraMap k kbar))) :
     (etaleModuleExtensionByZero.{u, 0} Λ (geometricSmoothModel f j kbar).j).obj G ≅
       (etaleModuleDirectImage.{u, 0} Λ (geometricSmoothModel f j kbar).j).obj G :=
   haveI := isIso_geometricSmoothModel_j f j kbar hp
@@ -94,25 +94,25 @@ def geometricSmoothModelProperExtensionByZeroIso
 
 /-- **`H^i(C, j_! G) ≅ H^i(X_k̄, G)`** for a proper `X_k̄`. -/
 def geometricSmoothModelProperRightDerivedPlusIso
-    (G : EtaleModules.{u, 0} Λ (pullback f (Stacks.Frobenius.specAlgebraMap k kbar))) (i : ℤ) :
+    (G : EtaleModules.{u, 0} Λ (Limits.pullback f (Stacks.Frobenius.specAlgebraMap k kbar))) (i : ℤ) :
     letI := HasDerivedCategory.standard (EtaleModules.{u, 0} Λ (geometricSmoothModel f j kbar).Vb)
     letI := HasDerivedCategory.standard (ModuleCat.{u + 1} Λ)
-    ((etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb).rightDerivedPlus i).obj
+    ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb) i)).obj
         ((etaleModuleExtensionByZero.{u, 0} Λ (geometricSmoothModel f j kbar).j).obj G) ≅
       letI := HasDerivedCategory.standard
-        (EtaleModules.{u, 0} Λ (pullback f (Stacks.Frobenius.specAlgebraMap k kbar)))
+        (EtaleModules.{u, 0} Λ (Limits.pullback f (Stacks.Frobenius.specAlgebraMap k kbar)))
       letI := HasDerivedCategory.standard (ModuleCat.{u + 1} Λ)
-      ((etaleModuleGlobalSections.{u, 0} Λ
-        (pullback f (Stacks.Frobenius.specAlgebraMap k kbar))).rightDerivedPlus i).obj G :=
+      ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ
+        (Limits.pullback f (Stacks.Frobenius.specAlgebraMap k kbar))) i)).obj G :=
   letI := HasDerivedCategory.standard (EtaleModules.{u, 0} Λ (geometricSmoothModel f j kbar).Vb)
   letI := HasDerivedCategory.standard
-    (EtaleModules.{u, 0} Λ (pullback f (Stacks.Frobenius.specAlgebraMap k kbar)))
+    (EtaleModules.{u, 0} Λ (Limits.pullback f (Stacks.Frobenius.specAlgebraMap k kbar)))
   letI := HasDerivedCategory.standard (ModuleCat.{u + 1} Λ)
   haveI := isIso_geometricSmoothModel_j f j kbar hp
   haveI : IsIntegralHom (geometricSmoothModel f j kbar).j :=
     inferInstance
-  ((etaleModuleGlobalSections.{u, 0} Λ
-      (geometricSmoothModel f j kbar).Vb).rightDerivedPlus i).mapIso
+  ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ
+      (geometricSmoothModel f j kbar).Vb) i)).mapIso
       (geometricSmoothModelProperExtensionByZeroIso f j kbar Λ hp G) ≪≫
     integralDirectImageCohomologyIso Λ (geometricSmoothModel f j kbar).j G i
 

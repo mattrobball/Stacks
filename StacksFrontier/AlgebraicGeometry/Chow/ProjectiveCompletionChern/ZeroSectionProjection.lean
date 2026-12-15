@@ -122,7 +122,7 @@ variable (C : ChowSituation.{u}) (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
   [LocallyOfFiniteType (proj 𝒞)] [Flat (proj 𝒞)]
   {X' E' C' : Scheme.{u}} {f : X' ⟶ X} [LocallyOfFiniteType f] {g : E' ⟶ space 𝒞}
   {π' : E' ⟶ X'} [LocallyOfFiniteType g] [Flat π'] [IsProper π']
-  (hsq : IsPullback g π' (proj 𝒞) f) {q : C' ⟶ Scheme.Modules.vectorBundle X 𝒞} (j' : C' ⟶ E')
+  (hsq : IsPullback g π' (proj 𝒞) f) {q : C' ⟶ AlgebraicGeometry.Scheme.Modules.vectorBundle X 𝒞} (j' : C' ⟶ E')
   [IsOpenImmersion j'] (hsqC : IsPullback q j' (vectorBundleIncl 𝒞 r) g)
 
 omit [LocallyOfFiniteType sX] [LocallyOfFiniteType (proj 𝒞)] [Flat (proj 𝒞)]
@@ -160,7 +160,7 @@ def pullbackInclTwistIso :
   (Scheme.Modules.pullbackCongr hsqC.w.symm).app _ ≪≫
     ((Scheme.Modules.pullbackComp q (vectorBundleIncl 𝒞 r)).app (twist 𝒞)).symm ≪≫
     (Scheme.Modules.pullback _).mapIso (pullbackTwistIso 𝒞 r) ≪≫
-    Scheme.Modules.pullbackUnitIso _
+    AlgebraicGeometry.Scheme.Modules.pullbackUnitIso _
 
 omit [Flat (proj 𝒞)] in
 include hsqC in
@@ -747,7 +747,7 @@ structure morphism `p : C ⟶ X` of the vector bundle along `f`. -/
 theorem isPullback_incl_snd :
     IsPullback (pullback.fst (vectorBundleIncl 𝒞 r) (pullback.fst (proj 𝒞) f))
       (pullback.snd (vectorBundleIncl 𝒞 r) (pullback.fst (proj 𝒞) f) ≫ pullback.snd (proj 𝒞) f)
-      (Scheme.Modules.vectorBundleToBase X 𝒞) f := by
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞) f := by
   rw [← vectorBundleIncl_proj 𝒞 r]
   exact (IsPullback.of_hasPullback _ _).paste_vert (IsPullback.of_hasPullback _ _)
 
@@ -837,7 +837,7 @@ theorem chernClasses_zeroSecObject :
         perfectChernClass C (proj 𝒞 ≫ sX) (hasDefinedChernClasses_zeroSecObject 𝒞 r) t = 0) ∧
     ∀ {X' E' C' : Scheme.{u}} (f : X' ⟶ X) [LocallyOfFiniteType f] (g : E' ⟶ space 𝒞)
       (π' : E' ⟶ X') (hsq : IsPullback g π' (proj 𝒞) f)
-      (q : C' ⟶ Scheme.Modules.vectorBundle X 𝒞) (j' : C' ⟶ E')
+      (q : C' ⟶ AlgebraicGeometry.Scheme.Modules.vectorBundle X 𝒞) (j' : C' ⟶ E')
       (hsqC : IsPullback q j' (vectorBundleIncl 𝒞 r) g) (k : ℤ),
       haveI := locallyOfFiniteType_proj 𝒞 r
       haveI := flat_proj 𝒞 r

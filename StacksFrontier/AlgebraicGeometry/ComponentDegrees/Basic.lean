@@ -125,11 +125,11 @@ noncomputable abbrev componentMultiplicity (X : Scheme.{u}) (ξ : genericPointsO
 
 /-- A one-dimensional component with its reduced induced structure is an integral scheme. -/
 theorem isIntegral_reducedComponent (X : Scheme.{u}) (ξ : genericPointsOne X) :
-    IsIntegral (reducedComponent X ξ) := by
+    AlgebraicGeometry.IsIntegral (reducedComponent X ξ) := by
   let Z : Closeds X := ⟨closure ({ξ.val} : Set X), isClosed_closure⟩
   let I : X.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal Z
   have hsupport : (I.support : Set X) = closure ({ξ.val} : Set X) := rfl
-  have : IsReduced I.subscheme :=
+  have : AlgebraicGeometry.IsReduced I.subscheme :=
     Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal Z
   have : IrreducibleSpace I.subscheme :=
     Scheme.IdealSheafData.irreducibleSpace_subscheme X I (by
@@ -139,11 +139,11 @@ theorem isIntegral_reducedComponent (X : Scheme.{u}) (ξ : genericPointsOne X) :
 
 /-- The generic point of a reduced component maps to the generic point indexing it. -/
 theorem reducedComponentι_genericPoint (X : Scheme.{u}) (ξ : genericPointsOne X) :
-    (letI : IsIntegral (reducedComponent X ξ) := isIntegral_reducedComponent X ξ
+    (letI : AlgebraicGeometry.IsIntegral (reducedComponent X ξ) := isIntegral_reducedComponent X ξ
      reducedComponentι X ξ (genericPoint (reducedComponent X ξ)) = ξ.val) := by
   let Z : Closeds X := ⟨closure ({ξ.val} : Set X), isClosed_closure⟩
   let I : X.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal Z
-  have : IsIntegral I.subscheme := isIntegral_reducedComponent X ξ
+  have : AlgebraicGeometry.IsIntegral I.subscheme := isIntegral_reducedComponent X ξ
   have hsupport : (I.support : Set X) = closure ({ξ.val} : Set X) := rfl
   have hclosure : closure ({I.subschemeι (genericPoint I.subscheme)} : Set X) =
       closure ({ξ.val} : Set X) := by
@@ -185,7 +185,7 @@ theorem isProper_reducedComponentι_comp (k : Type u) [Field k] {X : Scheme.{u}}
 /-- The support of the kernel ideal sheaf of a closed immersion with integral source is the
 closure of the image of the generic point. -/
 theorem support_ker_eq_closure_genericPoint {X Z : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] [IsIntegral Z] :
+    [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z] :
     i.ker.support = closure ({i (genericPoint Z)} : Set X) := by
   rw [Scheme.Hom.support_ker]
   calc
@@ -204,20 +204,20 @@ theorem support_ker_eq_closure_genericPoint {X Z : Scheme.{u}} (i : Z ⟶ X)
 /-- The image of a closed immersion with integral source is the closure of the image of the
 generic point. -/
 theorem range_eq_closure_genericPoint {X Z : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] [IsIntegral Z] :
+    [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z] :
     Set.range i.base = closure ({i (genericPoint Z)} : Set X) := by
   rw [← support_ker_eq_closure_genericPoint i, Scheme.Hom.support_ker]
   exact i.isClosedEmbedding.isClosed_range.closure_eq.symm
 
 /-- A scheme proper over a field is Noetherian. -/
 theorem isNoetherian_of_isProper_over_field (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] : IsNoetherian X := by
+    (f : X ⟶ Spec (.of k)) [IsProper f] : AlgebraicGeometry.IsNoetherian X := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  exact (isNoetherian_iff X).2 ⟨inferInstance, inferInstance⟩
+  exact (AlgebraicGeometry.isNoetherian_iff X).2 ⟨inferInstance, inferInstance⟩
 
 /-- A Noetherian scheme has only finitely many one-dimensional components. -/
-theorem finite_genericPointsOne (X : Scheme.{u}) [IsNoetherian X] :
+theorem finite_genericPointsOne (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] :
     (genericPointsOne X).Finite :=
   (genericPoints.finite finite_irreducibleComponents_of_isNoetherian).subset fun _ hx => hx.1
 
@@ -240,7 +240,7 @@ Noetherian of Krull dimension zero, hence Artinian. -/
 theorem length_stalk_ne_top (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [IsProper f] (ξ : genericPointsOne X) :
     Module.length (X.presheaf.stalk ξ.val) (X.presheaf.stalk ξ.val) ≠ ⊤ := by
-  have : IsNoetherian X := isNoetherian_of_isProper_over_field k f
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_isProper_over_field k f
   let R := X.presheaf.stalk ξ.val
   have hdim : ringKrullDim R = 0 := by
     rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight]
@@ -262,7 +262,7 @@ theorem componentMultiplicity_cast (k : Type u) [Field k] {X : Scheme.{u}}
 /-- An integral closed subscheme of `X` whose generic point is `ξ` is isomorphic over `X` to the
 reduced component indexed by `ξ`. -/
 theorem exists_isIso_hom_to_reducedComponent {X Z : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] [IsIntegral Z] (ξ : genericPointsOne X)
+    [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z] (ξ : genericPointsOne X)
     (hξ : i (genericPoint Z) = ξ.val) :
     ∃ ψ : Z ⟶ reducedComponent X ξ, IsIso ψ ∧ ψ ≫ reducedComponentι X ξ = i := by
   let ι := reducedComponentι X ξ
@@ -272,9 +272,9 @@ theorem exists_isIso_hom_to_reducedComponent {X Z : Scheme.{u}} (i : Z ⟶ X)
     apply SetLike.coe_injective
     change (i.ker.support : Set X) = closure ({ξ.val} : Set X)
     rw [support_ker_eq_closure_genericPoint, hξ]
-  have : IsReduced i.ker.subscheme :=
+  have : AlgebraicGeometry.IsReduced i.ker.subscheme :=
     ObjectProperty.IsClosedUnderIsomorphisms.of_iso (asIso i.toImage)
-      (inferInstance : IsReduced Z)
+      (inferInstance : AlgebraicGeometry.IsReduced Z)
   have hker : i.ker = J :=
     Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme i.ker V hsupport
   have hkerJ : ι.ker = J := by
@@ -322,7 +322,7 @@ private theorem closure_singleton_mem_irreducibleComponents_of_topologicalKrullD
 /-- If `Z` is an integral closed subscheme of dimension one of a scheme of dimension at most
 one, then the image of its generic point indexes a one-dimensional component. -/
 theorem genericPoint_mem_genericPointsOne {X Z : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] [IsIntegral Z] (hX : topologicalKrullDim X ≤ 1)
+    [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z] (hX : topologicalKrullDim X ≤ 1)
     (hZ : topologicalKrullDim Z = 1) : i (genericPoint Z) ∈ genericPointsOne X := by
   have hdimClosure : topologicalKrullDim (closure ({i (genericPoint Z)} : Set X)) = 1 :=
     calc
@@ -338,7 +338,7 @@ theorem genericPoint_mem_genericPointsOne {X Z : Scheme.{u}} (i : Z ⟶ X)
 /-- A generic point of `X` lying in the image of a closed immersion with integral source is the
 image of the generic point of that source. -/
 theorem genericPoint_eq_of_mem_range {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
-    [IsIntegral Z] (x : X) (hx : x ∈ genericPoints X) (hxi : x ∈ Set.range i.base) :
+    [AlgebraicGeometry.IsIntegral Z] (x : X) (hx : x ∈ genericPoints X) (hxi : x ∈ Set.range i.base) :
     i (genericPoint Z) = x := by
   have hr := range_eq_closure_genericPoint i
   change closure ({x} : Set X) ∈ irreducibleComponents X at hx

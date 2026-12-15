@@ -27,13 +27,13 @@ in Laumon's degeneration argument ([Tag 03VH](https://stacks.math.columbia.edu/t
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
 namespace Stacks.CategoryTheory
 
-open _root_.CategoryTheory
+open _root_.CategoryTheory _root_.Stacks.CategoryTheory
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
@@ -83,21 +83,21 @@ namespace AlgebraicGeometry.SmallEtale
 
 universe v' u'
 
-variable (B : BigEtaleSite.{u}) {S T : B.Scheme} (f : T ⟶ S) (A : Type u') [Category.{v'} A]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {S T : B.Scheme} (f : T ⟶ S) (A : Type u') [Category.{v'} A]
   [HasLimitsOfSize.{u, u} A]
   {LU : Sheaf S.obj.smallEtaleTopology A ⥤ Sheaf T.obj.smallEtaleTopology A}
   {LB : Sheaf (topology B S.obj S.property) A ⥤ Sheaf (topology B T.obj T.property) A}
   (adjU : LU ⊣ (Stacks.EtaleCohomology.smallEtaleBaseChange
       (B.inclusion.map f)).sheafPushforwardContinuous A
       S.obj.smallEtaleTopology T.obj.smallEtaleTopology)
-  (adjB : LB ⊣ (AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous A
+  (adjB : LB ⊣ (Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous A
       (topology B S.obj S.property) (topology B T.obj T.property))
 
 /-- **The comparisons of inverse and direct images of the two presentations of the small étale
 site are compatible with the units**: the unit of the bounded sites, read on Mathlib's site and
 followed by the comparison of direct images, is the unit of Mathlib's sites followed by the
 direct image of the comparison of inverse images. -/
-theorem sheafEquiv_map_unit_comp_pushforwardBaseChangeIso
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.sheafEquiv_map_unit_comp_pushforwardBaseChangeIso
     (P : Sheaf (topology B S.obj S.property) A) :
     (sheafEquiv B S.obj S.property A).functor.map (adjB.unit.app P) ≫
         (sheafEquivFunctorPushforwardBaseChangeIso B f A).hom.app (LB.obj P) =
@@ -118,20 +118,20 @@ attribute [local instance] moduleCat_hasLimitsOfSize
 
 section Level
 
-variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
-omit [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+omit [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))] in
 /-- **The unit of `f⁻¹ ⊣ f_*` at level `n`, read on Mathlib's site**: the unit of the bounded
 sites for a sheaf `G` of `ℤ/ℓⁿ⁺¹`-modules on `Y`, read as a map of sheaves of `ℤ_ℓ`-modules on
@@ -141,18 +141,18 @@ sites followed by the direct image of the comparison of inverse images
 theorem padicSheafEquiv_map_levelUnit_comp (n : ℕ) (G : FiniteLevelSheaf.{u, u + 1} B Y ℓ n) :
     (padicSheafEquiv B ℓ Y).map ((padicRestrict B ℓ Y n).map
         ((LAdicSheaf.levelAdjunction f n).unit.app G)) ≫
-      (SmallEtale.sheafEquivFunctorPushforwardBaseChangeIso B f (ModuleCat.{u + 1} ℤ_[ℓ])).hom.app
+      (sheafEquivFunctorPushforwardBaseChangeIso B f (ModuleCat.{u + 1} ℤ_[ℓ])).hom.app
         ((padicRestrict B ℓ X n).obj ((LAdicSheaf.levelPullback f n).obj G)) =
     (etaleModuleInverseImageAdj.{u, 0} ℤ_[ℓ] (B.inclusion.map f)).unit.app
         ((padicSheafEquiv B ℓ Y).obj ((padicRestrict B ℓ Y n).obj G)) ≫
       (etaleModuleDirectImage.{u, 0} ℤ_[ℓ] (B.inclusion.map f)).map
         (padicLevelInverseImageIso B f ℓ n G).hom := by
   have hu := coefficientSheafPullbackTwoSquare_unit (AlgebraicGeometry.smallEtaleBaseChange B f)
-    (SmallEtale.topology B Y.obj Y.property) (SmallEtale.topology B X.obj X.property)
+    (AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property) (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
     (ModuleCat.restrictScalars.{u + 1, 0, 0} (PadicInt.toZModPow (p := ℓ) (n + 1))) G
-  have hPB := (SmallEtale.sheafEquivFunctorPushforwardBaseChangeIso B f
+  have hPB := (sheafEquivFunctorPushforwardBaseChangeIso B f
     (ModuleCat.{u + 1} ℤ_[ℓ])).hom.naturality ((padicRestrictInverseImage B f ℓ n).app G)
-  have h1 := SmallEtale.sheafEquiv_map_unit_comp_pushforwardBaseChangeIso B f
+  have h1 := sheafEquiv_map_unit_comp_pushforwardBaseChangeIso B f
     (ModuleCat.{u + 1} ℤ_[ℓ]) (etaleModuleInverseImageAdj.{u, 0} ℤ_[ℓ] (B.inclusion.map f))
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafAdjunctionContinuous
       (ModuleCat.{u + 1} ℤ_[ℓ]) _ _) ((padicRestrict B ℓ Y n).obj G)
@@ -162,7 +162,7 @@ theorem padicSheafEquiv_map_levelUnit_comp (n : ℕ) (G : FiniteLevelSheaf.{u, u
             (ModuleCat.{u + 1} ℤ_[ℓ]) _ _).unit.app ((padicRestrict B ℓ Y n).obj G)) ≫
         ((padicSheafEquiv B ℓ Y).map ((B.smallPushforward f (ModuleCat.{u + 1} ℤ_[ℓ])).map
           ((padicRestrictInverseImage B f ℓ n).app G)) ≫
-        (SmallEtale.sheafEquivFunctorPushforwardBaseChangeIso B f
+        (sheafEquivFunctorPushforwardBaseChangeIso B f
           (ModuleCat.{u + 1} ℤ_[ℓ])).hom.app _) :=
         (congrArg (· ≫ _) ((congrArg (padicSheafEquiv B ℓ Y).map hu).trans
           ((padicSheafEquiv B ℓ Y).map_comp _ _))).trans (Category.assoc _ _ _)
@@ -172,7 +172,7 @@ theorem padicSheafEquiv_map_levelUnit_comp (n : ℕ) (G : FiniteLevelSheaf.{u, u
     _ = _ := (Category.assoc _ _ _).trans (congrArg (_ ≫ ·)
         ((etaleModuleDirectImage.{u, 0} ℤ_[ℓ] (B.inclusion.map f)).map_comp _ _).symm)
 
-variable {f} (s : GeometricPoint Y.obj) [IsNoetherian X.obj] [IsNoetherian Y.obj]
+variable {f} (s : AlgebraicGeometry.GeometricPoint Y.obj) [AlgebraicGeometry.IsNoetherian X.obj] [AlgebraicGeometry.IsNoetherian Y.obj]
 
 /-- **The stalk of the unit of the bounded sites through Mathlib's unit**: the stalk at `s̄` of
 `Fₙ → f_* f⁻¹ Fₙ` on the bounded sites, read on Mathlib's site
@@ -188,7 +188,7 @@ theorem levelAdjunctPadicStalkMap_id_apply (F : LAdicSheaf.{u, u + 1} B Y ℓ) (
           (padicLevelInverseImageIso B f ℓ n (F.level n)).hom)).hom
         (((Scheme.pointSmallEtale s.hom).sheafFiber.map
           ((etaleModuleInverseImageAdj.{u, 0} ℤ_[ℓ] (B.inclusion.map f)).unit.app
-            ((SmallEtale.sheafEquiv B Y.obj Y.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.obj
+            ((sheafEquiv B Y.obj Y.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.obj
               (LAdicSheaf.padicLevel B Y ℓ F n)))).hom
           ((padicLevelStalkFiberMap s F n).hom w)) := by
   let Φ := (Scheme.pointSmallEtale s.hom).sheafFiber (A := ModuleCat.{u + 1} ℤ_[ℓ])
@@ -201,7 +201,7 @@ theorem levelAdjunctPadicStalkMap_id_apply (F : LAdicSheaf.{u, u + 1} B Y ℓ) (
       (𝟙 (AlgebraicGeometry.SmallEtale.LAdicSheaf.inverseImage f F)) n).hom.toAddMonoidHom)
     (g₂ := ((padicLevelStalkFiberMap s F n) ≫ Φ.map
         ((etaleModuleInverseImageAdj.{u, 0} ℤ_[ℓ] (B.inclusion.map f)).unit.app
-          ((SmallEtale.sheafEquiv B Y.obj Y.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.obj
+          ((sheafEquiv B Y.obj Y.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.obj
             (LAdicSheaf.padicLevel B Y ℓ F n))) ≫
         Φ.map ((etaleModuleDirectImage.{u, 0} ℤ_[ℓ] (B.inclusion.map f)).map
           (padicLevelInverseImageIso B f ℓ n (F.level n)).hom)).hom.toAddMonoidHom) (fun j x => by
@@ -219,7 +219,7 @@ theorem levelAdjunctPadicStalkMap_id_apply (F : LAdicSheaf.{u, u + 1} B Y ℓ) (
         Adjunction.homEquiv_id _ _
       rw [hid] at e1
       rw [e1, e4, directImageStalkBridge_hom_app]
-      exact (congrArg (Φ.map ((SmallEtale.sheafEquivFunctorPushforwardBaseChangeIso B f
+      exact (congrArg (Φ.map ((sheafEquivFunctorPushforwardBaseChangeIso B f
         (ModuleCat.{u + 1} ℤ_[ℓ])).hom.app ((padicRestrict B ℓ X n).obj
           ((LAdicSheaf.levelPullback f n).obj (F.level n))))).hom e3.symm).trans
         (ConcreteCategory.congr_hom k2 _))
@@ -231,7 +231,7 @@ at `s̄` of the unit `Fₙ → f_* f⁻¹ Fₙ` of Mathlib's sites is injective,
 theorem levelUnitStalkMap_eq_zero_imp (F : LAdicSheaf.{u, u + 1} B Y ℓ) (n : ℕ)
     (hinj : Function.Injective ((Scheme.pointSmallEtale s.hom).sheafFiber.map
       ((etaleModuleInverseImageAdj.{u, 0} ℤ_[ℓ] (B.inclusion.map f)).unit.app
-        ((SmallEtale.sheafEquiv B Y.obj Y.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.obj
+        ((sheafEquiv B Y.obj Y.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.obj
           (LAdicSheaf.padicLevel B Y ℓ F n)))).hom)
     (w : finiteLevelStalk B Y ℓ F s n) (hw : (levelUnitStalkMap f F s n).hom w = 0) : w = 0 := by
   have h0 : (levelAdjunctPadicStalkMap f s F _
@@ -240,7 +240,7 @@ theorem levelUnitStalkMap_eq_zero_imp (F : LAdicSheaf.{u, u + 1} B Y ℓ) (n : �
       rwa [levelAdjunctStalkMap_id]
     change ((preservesColimitIso (ModuleCat.restrictScalars.{u + 1}
         (PadicInt.toZModPow (p := ℓ) (n + 1)))
-      ((Functor.Elements.π (geometricPointFiber B Y.obj Y.property s)).op ⋙
+      ((Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B Y.obj Y.property s)).op ⋙
         ((LAdicSheaf.levelPushforward f n).obj
           ((AlgebraicGeometry.SmallEtale.LAdicSheaf.inverseImage f F).level n)).obj)).hom ≫
       (directImageStalkBridge f s ℓ).hom.app (LAdicSheaf.padicLevel B X ℓ

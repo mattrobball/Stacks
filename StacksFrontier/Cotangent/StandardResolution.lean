@@ -78,13 +78,15 @@ the original algebra, so these maps can also be used directly to extend scalars 
 * [Stacks Project, Tag 08NE](https://stacks.math.columbia.edu/tag/08NE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite Simplicial
+open _root_.CategoryTheory Opposite Simplicial
 
 universe u v
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-- The polynomial-algebra functor, left adjoint to the underlying-type functor on commutative
 `A`-algebras. -/
@@ -140,44 +142,44 @@ theorem polynomialComonad_comul (A : Type u) [CommRing A] (B : CommAlgCat.{max u
 /-- Godement's standard augmented simplicial endofunctor for the polynomial-algebra comonad. -/
 noncomputable def standardEndofunctor (A : Type u) [CommRing A] :
     SimplicialObject.Augmented (CommAlgCat.{max u v} A ⥤ CommAlgCat.{max u v} A) :=
-  (Comonad.standardResolutionFunctorData (polynomialComonad.{u, v} A)).augmentation
+  (CategoryTheory.Comonad.standardResolutionFunctorData (polynomialComonad.{u, v} A)).augmentation
 
 /-- The term in degree `n` of the standard endofunctor is the `(n + 1)`-fold iterate of the
 polynomial-algebra comonad. -/
 theorem standardEndofunctor_obj (A : Type u) [CommRing A] (n : ℕ) :
     (standardEndofunctor.{u, v} A).left.obj (op ⦋n⦌) =
-      ((polynomialComonad.{u, v} A).toFunctor.iterate (n + 1)) :=
-  (Comonad.standardResolutionFunctorData (polynomialComonad.{u, v} A)).obj_eq n
+      ((CategoryTheory.Functor.iterate (polynomialComonad.{u, v} A).toFunctor (n + 1))) :=
+  (CategoryTheory.Comonad.standardResolutionFunctorData (polynomialComonad.{u, v} A)).obj_eq n
 
 /-- The augmentation point of the standard endofunctor is the identity functor. -/
 theorem standardEndofunctor_right (A : Type u) [CommRing A] :
     (standardEndofunctor.{u, v} A).right =
       (𝟭 (CommAlgCat.{max u v} A) : CommAlgCat.{max u v} A ⥤ CommAlgCat.{max u v} A) :=
-  (Comonad.standardResolutionFunctorData (polynomialComonad.{u, v} A)).point_eq
+  (CategoryTheory.Comonad.standardResolutionFunctorData (polynomialComonad.{u, v} A)).point_eq
 
 /-- The faces of the standard endofunctor are Godement's. -/
 theorem standardEndofunctor_face (A : Type u) [CommRing A] (n : ℕ) (j : Fin (n + 2)) :
     (standardEndofunctor.{u, v} A).left.δ j =
       eqToHom (standardEndofunctor_obj.{u, v} A (n + 1)) ≫
-        Godement.face (polynomialComonad.{u, v} A).ε (n + 1) j ≫
+        CategoryTheory.Godement.face (polynomialComonad.{u, v} A).ε (n + 1) j ≫
           eqToHom (standardEndofunctor_obj.{u, v} A n).symm :=
-  (Comonad.standardResolutionFunctorData (polynomialComonad.{u, v} A)).face_eq n j
+  (CategoryTheory.Comonad.standardResolutionFunctorData (polynomialComonad.{u, v} A)).face_eq n j
 
 /-- The degeneracies of the standard endofunctor are Godement's. -/
 theorem standardEndofunctor_degeneracy (A : Type u) [CommRing A] (n : ℕ) (j : Fin (n + 1)) :
     (standardEndofunctor.{u, v} A).left.σ j =
       eqToHom (standardEndofunctor_obj.{u, v} A n) ≫
-        Godement.degeneracy (polynomialComonad.{u, v} A).δ n j ≫
+        CategoryTheory.Godement.degeneracy (polynomialComonad.{u, v} A).δ n j ≫
           eqToHom (standardEndofunctor_obj.{u, v} A (n + 1)).symm :=
-  (Comonad.standardResolutionFunctorData (polynomialComonad.{u, v} A)).degeneracy_eq n j
+  (CategoryTheory.Comonad.standardResolutionFunctorData (polynomialComonad.{u, v} A)).degeneracy_eq n j
 
 /-- The augmentation of the standard endofunctor is the counit in degree zero. -/
 theorem standardEndofunctor_augmentation (A : Type u) [CommRing A] :
     (standardEndofunctor.{u, v} A).hom.app (op ⦋0⦌) =
       eqToHom (standardEndofunctor_obj.{u, v} A 0) ≫
-        Godement.face (polynomialComonad.{u, v} A).ε 0 0 ≫
+        CategoryTheory.Godement.face (polynomialComonad.{u, v} A).ε 0 0 ≫
           eqToHom (standardEndofunctor_right.{u, v} A).symm :=
-  (Comonad.standardResolutionFunctorData (polynomialComonad.{u, v} A)).augmentation_eq
+  (CategoryTheory.Comonad.standardResolutionFunctorData (polynomialComonad.{u, v} A)).augmentation_eq
 
 /-- **Stacks Project, Tag 08PM.** The standard resolution of the commutative `A`-algebra `B`,
 augmented to `B`. Its degree `n` term is the `(n + 1)`-fold iteration of `C ↦ A[C]`. -/
@@ -205,7 +207,7 @@ theorem standardResolution_right (A : Type u) [CommRing A] (B : CommAlgCat.{max 
 polynomial-algebra comonad, evaluated at `B`. -/
 theorem standardResolution_obj (A : Type u) [CommRing A] (B : CommAlgCat.{max u v} A) (n : ℕ) :
     (standardResolution A B).left.obj (op ⦋n⦌) =
-      ((polynomialComonad.{u, v} A).toFunctor.iterate (n + 1)).obj B := by
+      ((CategoryTheory.Functor.iterate (polynomialComonad.{u, v} A).toFunctor (n + 1))).obj B := by
   change ((standardEndofunctor.{u, v} A).left.obj (op ⦋n⦌)).obj B = _
   exact congrArg
     (fun F : CommAlgCat.{max u v} A ⥤ CommAlgCat.{max u v} A => F.obj B)
@@ -263,7 +265,7 @@ theorem standardResolution_face (A : Type u) [CommRing A] (B : CommAlgCat.{max u
     (n : ℕ) (j : Fin (n + 2)) :
     (standardResolution A B).left.δ j =
       eqToHom (standardResolution_obj A B (n + 1)) ≫
-        (Godement.face (polynomialComonad.{u, v} A).ε (n + 1) j).app B ≫
+        (CategoryTheory.Godement.face (polynomialComonad.{u, v} A).ε (n + 1) j).app B ≫
             eqToHom (standardResolution_obj A B n).symm := by
   change ((standardEndofunctor.{u, v} A).left.δ j).app B = _
   rw [congrArg (fun f => f.app B) (standardEndofunctor_face.{u, v} A n j)]
@@ -275,7 +277,7 @@ theorem standardResolution_degeneracy (A : Type u) [CommRing A]
     (B : CommAlgCat.{max u v} A) (n : ℕ) (j : Fin (n + 1)) :
     (standardResolution A B).left.σ j =
       eqToHom (standardResolution_obj A B n) ≫
-        (Godement.degeneracy (polynomialComonad.{u, v} A).δ n j).app B ≫
+        (CategoryTheory.Godement.degeneracy (polynomialComonad.{u, v} A).δ n j).app B ≫
             eqToHom (standardResolution_obj A B (n + 1)).symm := by
   change ((standardEndofunctor.{u, v} A).left.σ j).app B = _
   rw [congrArg (fun f => f.app B) (standardEndofunctor_degeneracy.{u, v} A n j)]
@@ -411,7 +413,7 @@ theorem standardResolution_δ_zero_eq (A : Type u) [CommRing A]
       eqToHom (standardResolution_one A B) ≫
         CommAlgCat.ofHom (MvPolynomial.aeval (id : MvPolynomial B A → MvPolynomial B A)) ≫
         eqToHom (standardResolution_zero A B).symm := by
-  rw [standardResolution_face A B 0 (0 : Fin 2), Godement.Prep.face_zero]
+  rw [standardResolution_face A B 0 (0 : Fin 2), CategoryTheory.Godement.Prep.face_zero]
   rfl
 
 /-- The first face `P₁ → P₀` is the polynomial-algebra functor applied to the counit at `B`:
@@ -423,7 +425,7 @@ theorem standardResolution_δ_one_eq (A : Type u) [CommRing A]
         CommAlgCat.ofHom (MvPolynomial.rename (MvPolynomial.aeval (id : B → B))) ≫
         eqToHom (standardResolution_zero A B).symm := by
   rw [standardResolution_face A B 0 (1 : Fin 2),
-    show (1 : Fin 2) = Fin.succ 0 from rfl, Godement.Prep.face_succ]
+    show (1 : Fin 2) = Fin.succ 0 from rfl, CategoryTheory.Godement.Prep.face_succ]
   rfl
 
 /-- The zeroth face deletes the outermost variable: `δ₀ [p] = p`. -/
@@ -454,7 +456,7 @@ theorem standardResolution_obj_mvPolynomial (A : Type u) [CommRing A]
     (B : CommAlgCat.{max u v} A) (n : ℕ) :
     (standardResolution A B).left.obj (op ⦋n⦌) =
       CommAlgCat.of A
-        (MvPolynomial (((polynomialComonad.{u, v} A).toFunctor.iterate n).obj B) A) := by
+        (MvPolynomial (((CategoryTheory.Functor.iterate (polynomialComonad.{u, v} A).toFunctor n)).obj B) A) := by
   rw [standardResolution_obj]
   rfl
 
@@ -464,7 +466,7 @@ theorem standardResolution_obj_mvPolynomial_succ (A : Type u) [CommRing A]
     (B : CommAlgCat.{max u v} A) (n : ℕ) :
     (standardResolution A B).left.obj (op ⦋n + 1⦌) =
       CommAlgCat.of A (MvPolynomial
-        (MvPolynomial (((polynomialComonad.{u, v} A).toFunctor.iterate n).obj B) A) A) := by
+        (MvPolynomial (((CategoryTheory.Functor.iterate (polynomialComonad.{u, v} A).toFunctor n)).obj B) A) A) := by
   rw [standardResolution_obj]
   rfl
 
@@ -475,10 +477,10 @@ theorem standardResolution_δ_zero_aeval (A : Type u) [CommRing A]
     (standardResolution A B).left.δ (0 : Fin (n + 2)) =
       eqToHom (standardResolution_obj_mvPolynomial_succ A B n) ≫
         CommAlgCat.ofHom (MvPolynomial.aeval
-          (id : MvPolynomial (((polynomialComonad.{u, v} A).toFunctor.iterate n).obj B) A →
-            MvPolynomial (((polynomialComonad.{u, v} A).toFunctor.iterate n).obj B) A)) ≫
+          (id : MvPolynomial (((CategoryTheory.Functor.iterate (polynomialComonad.{u, v} A).toFunctor n)).obj B) A →
+            MvPolynomial (((CategoryTheory.Functor.iterate (polynomialComonad.{u, v} A).toFunctor n)).obj B) A)) ≫
         eqToHom (standardResolution_obj_mvPolynomial A B n).symm := by
-  rw [standardResolution_face A B n (0 : Fin (n + 2)), Godement.Prep.face_zero]
+  rw [standardResolution_face A B n (0 : Fin (n + 2)), CategoryTheory.Godement.Prep.face_zero]
   rfl
 
 /-- The zeroth face is surjective in every degree: it evaluates the variable `[p]` at `p`. -/
@@ -527,23 +529,23 @@ by their values on the variables `[z]`, and they are:
 theorem face_eq_aeval_and_degeneracy_eq_rename (A : Type u) [CommRing A]
     (B : CommAlgCat.{max u v} A) :
     (∀ n : ℕ,
-      ((Godement.face (polynomialComonad.{u, v} A).ε n 0).app B).hom = MvPolynomial.aeval id ∧
+      ((CategoryTheory.Godement.face (polynomialComonad.{u, v} A).ε n 0).app B).hom = MvPolynomial.aeval id ∧
       (∀ j : Fin (n + 1),
-        ((Godement.face (polynomialComonad.{u, v} A).ε (n + 1) j.succ).app B).hom =
-          MvPolynomial.rename ((Godement.face (polynomialComonad.{u, v} A).ε n j).app B).hom) ∧
-      ((Godement.degeneracy (polynomialComonad.{u, v} A).δ n 0).app B).hom =
+        ((CategoryTheory.Godement.face (polynomialComonad.{u, v} A).ε (n + 1) j.succ).app B).hom =
+          MvPolynomial.rename ((CategoryTheory.Godement.face (polynomialComonad.{u, v} A).ε n j).app B).hom) ∧
+      ((CategoryTheory.Godement.degeneracy (polynomialComonad.{u, v} A).δ n 0).app B).hom =
         MvPolynomial.rename MvPolynomial.X ∧
       (∀ j : Fin (n + 1),
-        ((Godement.degeneracy (polynomialComonad.{u, v} A).δ (n + 1) j.succ).app B).hom =
+        ((CategoryTheory.Godement.degeneracy (polynomialComonad.{u, v} A).δ (n + 1) j.succ).app B).hom =
           MvPolynomial.rename
-            ((Godement.degeneracy (polynomialComonad.{u, v} A).δ n j).app B).hom)) ∧
+            ((CategoryTheory.Godement.degeneracy (polynomialComonad.{u, v} A).δ n j).app B).hom)) ∧
     ∀ x : MvPolynomial B A,
-      (Godement.face (polynomialComonad.{u, v} A).ε 1 0).app B (MvPolynomial.X x) = x ∧
-      (Godement.face (polynomialComonad.{u, v} A).ε 1 1).app B (MvPolynomial.X x) =
+      (CategoryTheory.Godement.face (polynomialComonad.{u, v} A).ε 1 0).app B (MvPolynomial.X x) = x ∧
+      (CategoryTheory.Godement.face (polynomialComonad.{u, v} A).ε 1 1).app B (MvPolynomial.X x) =
         MvPolynomial.X (MvPolynomial.aeval (id : B → B) x) ∧
-      (Godement.degeneracy (polynomialComonad.{u, v} A).δ 1 0).app B (MvPolynomial.X x) =
+      (CategoryTheory.Godement.degeneracy (polynomialComonad.{u, v} A).δ 1 0).app B (MvPolynomial.X x) =
         MvPolynomial.X (MvPolynomial.X x) ∧
-      (Godement.degeneracy (polynomialComonad.{u, v} A).δ 1 1).app B (MvPolynomial.X x) =
+      (CategoryTheory.Godement.degeneracy (polynomialComonad.{u, v} A).δ 1 1).app B (MvPolynomial.X x) =
         MvPolynomial.X (MvPolynomial.rename MvPolynomial.X x) := by
   refine ⟨fun n => ⟨by cases n <;> rfl, fun j => rfl, by cases n <;> rfl, fun j => rfl⟩,
     fun x => ⟨?_, ?_, ?_, ?_⟩⟩
@@ -559,33 +561,33 @@ theorem face_eq_aeval_and_degeneracy_eq_rename (A : Type u) [CommRing A]
 /-- In every degree the zeroth face `dⁿ₀` of Godement's resolution for the polynomial-algebra
 comonad is polynomial evaluation `MvPolynomial.aeval id`. -/
 theorem face_zero_hom (A : Type u) [CommRing A] (B : CommAlgCat.{max u v} A) (n : ℕ) :
-    ((Godement.face (polynomialComonad.{u, v} A).ε n 0).app B).hom = MvPolynomial.aeval id :=
+    ((CategoryTheory.Godement.face (polynomialComonad.{u, v} A).ε n 0).app B).hom = MvPolynomial.aeval id :=
   ((face_eq_aeval_and_degeneracy_eq_rename A B).1 n).1
 
 /-- In every degree the zeroth degeneracy `sⁿ₀` of Godement's resolution for the
 polynomial-algebra comonad replaces each variable `[y]` by `[[y]]`. -/
 theorem degeneracy_zero_hom (A : Type u) [CommRing A] (B : CommAlgCat.{max u v} A) (n : ℕ) :
-    ((Godement.degeneracy (polynomialComonad.{u, v} A).δ n 0).app B).hom =
+    ((CategoryTheory.Godement.degeneracy (polynomialComonad.{u, v} A).δ n 0).app B).hom =
       MvPolynomial.rename MvPolynomial.X :=
   ((face_eq_aeval_and_degeneracy_eq_rename A B).1 n).2.2.1
 
 /-- The zeroth face deletes the outer bracket of a variable: `dⁿ₀ [y] = y`. -/
 theorem face_zero_hom_X (A : Type u) [CommRing A] (B : CommAlgCat.{max u v} A) (n : ℕ)
-    (y : ((polynomialComonad.{u, v} A).toFunctor.iterate n).obj B) :
-    ((Godement.face (polynomialComonad.{u, v} A).ε n 0).app B).hom
-      (MvPolynomial.X y : MvPolynomial (((polynomialComonad.{u, v} A).toFunctor.iterate n).obj B)
+    (y : ((CategoryTheory.Functor.iterate (polynomialComonad.{u, v} A).toFunctor n)).obj B) :
+    ((CategoryTheory.Godement.face (polynomialComonad.{u, v} A).ε n 0).app B).hom
+      (MvPolynomial.X y : MvPolynomial (((CategoryTheory.Functor.iterate (polynomialComonad.{u, v} A).toFunctor n)).obj B)
         A) = y := by
   exact (DFunLike.congr_fun (face_zero_hom A B n) _).trans (MvPolynomial.aeval_X _ _)
 
 /-- The zeroth degeneracy doubles the bracket of a variable: `sⁿ₀ [y] = [[y]]`. -/
 theorem degeneracy_zero_hom_X (A : Type u) [CommRing A] (B : CommAlgCat.{max u v} A) (n : ℕ)
-    (y : ((polynomialComonad.{u, v} A).toFunctor.iterate n).obj B) :
-    ((Godement.degeneracy (polynomialComonad.{u, v} A).δ n 0).app B).hom
-      (MvPolynomial.X y : MvPolynomial (((polynomialComonad.{u, v} A).toFunctor.iterate n).obj B)
+    (y : ((CategoryTheory.Functor.iterate (polynomialComonad.{u, v} A).toFunctor n)).obj B) :
+    ((CategoryTheory.Godement.degeneracy (polynomialComonad.{u, v} A).δ n 0).app B).hom
+      (MvPolynomial.X y : MvPolynomial (((CategoryTheory.Functor.iterate (polynomialComonad.{u, v} A).toFunctor n)).obj B)
         A) =
       (MvPolynomial.X (MvPolynomial.X y : MvPolynomial
-        (((polynomialComonad.{u, v} A).toFunctor.iterate n).obj B) A) :
-        MvPolynomial (MvPolynomial (((polynomialComonad.{u, v} A).toFunctor.iterate n).obj B) A)
+        (((CategoryTheory.Functor.iterate (polynomialComonad.{u, v} A).toFunctor n)).obj B) A) :
+        MvPolynomial (MvPolynomial (((CategoryTheory.Functor.iterate (polynomialComonad.{u, v} A).toFunctor n)).obj B) A)
           A) := by
   exact (DFunLike.congr_fun (degeneracy_zero_hom A B n) _).trans (MvPolynomial.rename_X _ _)
 
@@ -594,10 +596,10 @@ the standard resolution: deleting the outer bracket of `ρ 0` recovers the ident
 forgetful functor. -/
 theorem iteratedX_comp_face_zero (A : Type u) [CommRing A]
     (ρ : ∀ n : ℕ, forget (CommAlgCat.{max u v} A) ⟶
-      (polynomialComonad.{u, v} A).toFunctor.iterate (n + 1) ⋙ forget (CommAlgCat.{max u v} A))
+      (CategoryTheory.Functor.iterate (polynomialComonad.{u, v} A).toFunctor (n + 1)) ⋙ forget (CommAlgCat.{max u v} A))
     (hρ₀ : ∀ (B : CommAlgCat.{max u v} A) (x : B),
       (ρ 0).app B x = (MvPolynomial.X x : MvPolynomial B A)) :
-    ρ 0 ≫ Functor.whiskerRight (Godement.face (polynomialComonad.{u, v} A).ε 0 0)
+    ρ 0 ≫ Functor.whiskerRight (CategoryTheory.Godement.face (polynomialComonad.{u, v} A).ε 0 0)
       (forget (CommAlgCat.{max u v} A)) = 𝟙 (forget (CommAlgCat.{max u v} A)) := by
   ext B x
   simp only [NatTrans.comp_app, Functor.whiskerRight_app, TypeCat.Fun.toFun_apply,
@@ -610,18 +612,18 @@ theorem iteratedX_comp_face_zero (A : Type u) [CommRing A]
 degeneracy: doubling the innermost bracket of `ρ n` gives `ρ (n + 1)`. -/
 theorem iteratedX_comp_degeneracy_zero (A : Type u) [CommRing A]
     (ρ : ∀ n : ℕ, forget (CommAlgCat.{max u v} A) ⟶
-      (polynomialComonad.{u, v} A).toFunctor.iterate (n + 1) ⋙ forget (CommAlgCat.{max u v} A))
+      (CategoryTheory.Functor.iterate (polynomialComonad.{u, v} A).toFunctor (n + 1)) ⋙ forget (CommAlgCat.{max u v} A))
     (hρ₀ : ∀ (B : CommAlgCat.{max u v} A) (x : B),
       (ρ 0).app B x = (MvPolynomial.X x : MvPolynomial B A))
     (hρ : ∀ (n : ℕ) (B : CommAlgCat.{max u v} A) (x : B),
       (ρ (n + 1)).app B x = (MvPolynomial.X ((ρ n).app B x) :
-        MvPolynomial (((polynomialComonad.{u, v} A).toFunctor.iterate (n + 1)).obj B) A))
+        MvPolynomial (((CategoryTheory.Functor.iterate (polynomialComonad.{u, v} A).toFunctor (n + 1))).obj B) A))
     (n : ℕ) :
-    ρ n ≫ Functor.whiskerRight (Godement.degeneracy (polynomialComonad.{u, v} A).δ n 0)
+    ρ n ≫ Functor.whiskerRight (CategoryTheory.Godement.degeneracy (polynomialComonad.{u, v} A).δ n 0)
       (forget (CommAlgCat.{max u v} A)) = ρ (n + 1) := by
   ext B x
   obtain ⟨y, hy⟩ : ∃ y, (ρ n).app B x =
-      (MvPolynomial.X y : MvPolynomial (((polynomialComonad.{u, v} A).toFunctor.iterate n).obj B)
+      (MvPolynomial.X y : MvPolynomial (((CategoryTheory.Functor.iterate (polynomialComonad.{u, v} A).toFunctor n)).obj B)
         A) := by
     cases n with
     | zero => exact ⟨x, hρ₀ B x⟩
@@ -636,13 +638,13 @@ standard resolution: deleting the outer bracket of `τ 0` recovers the identity 
 polynomial-algebra functor. -/
 theorem freeIteratedX_comp_face_zero (A : Type u) [CommRing A]
     (τ : ∀ n : ℕ, free.{u, v} A ⟶
-      free.{u, v} A ⋙ (polynomialComonad.{u, v} A).toFunctor.iterate (n + 1))
+      free.{u, v} A ⋙ (CategoryTheory.Functor.iterate (polynomialComonad.{u, v} A).toFunctor (n + 1)))
     (hτ₀ : ∀ (E : Type (max u v)) (e : E),
       ((τ 0).app E).hom (MvPolynomial.X e) =
         (MvPolynomial.X (MvPolynomial.X e : MvPolynomial E A) :
           MvPolynomial (MvPolynomial E A) A)) :
     τ 0 ≫ Functor.whiskerLeft (free.{u, v} A)
-      (Godement.face (polynomialComonad.{u, v} A).ε 0 0) = 𝟙 (free.{u, v} A) := by
+      (CategoryTheory.Godement.face (polynomialComonad.{u, v} A).ε 0 0) = 𝟙 (free.{u, v} A) := by
   refine NatTrans.ext (funext fun E => CommAlgCat.hom_ext
     (MvPolynomial.algHom_ext fun e => ?_))
   rw [NatTrans.comp_app, NatTrans.id_app, CommAlgCat.hom_comp, AlgHom.comp_apply,
@@ -653,7 +655,7 @@ theorem freeIteratedX_comp_face_zero (A : Type u) [CommRing A]
 doubling the innermost bracket of `τ n` gives `τ (n + 1)`. -/
 theorem freeIteratedX_comp_degeneracy_zero (A : Type u) [CommRing A]
     (τ : ∀ n : ℕ, free.{u, v} A ⟶
-      free.{u, v} A ⋙ (polynomialComonad.{u, v} A).toFunctor.iterate (n + 1))
+      free.{u, v} A ⋙ (CategoryTheory.Functor.iterate (polynomialComonad.{u, v} A).toFunctor (n + 1)))
     (hτ₀ : ∀ (E : Type (max u v)) (e : E),
       ((τ 0).app E).hom (MvPolynomial.X e) =
         (MvPolynomial.X (MvPolynomial.X e : MvPolynomial E A) :
@@ -661,16 +663,16 @@ theorem freeIteratedX_comp_degeneracy_zero (A : Type u) [CommRing A]
     (hτ : ∀ (n : ℕ) (E : Type (max u v)) (e : E),
       ((τ (n + 1)).app E).hom (MvPolynomial.X e) =
         (MvPolynomial.X (((τ n).app E).hom (MvPolynomial.X e)) : MvPolynomial
-          (((polynomialComonad.{u, v} A).toFunctor.iterate (n + 1)).obj
+          (((CategoryTheory.Functor.iterate (polynomialComonad.{u, v} A).toFunctor (n + 1))).obj
             ((free.{u, v} A).obj E)) A))
     (n : ℕ) :
     τ n ≫ Functor.whiskerLeft (free.{u, v} A)
-      (Godement.degeneracy (polynomialComonad.{u, v} A).δ n 0) = τ (n + 1) := by
+      (CategoryTheory.Godement.degeneracy (polynomialComonad.{u, v} A).δ n 0) = τ (n + 1) := by
   refine NatTrans.ext (funext fun E => CommAlgCat.hom_ext
     (MvPolynomial.algHom_ext fun e => ?_))
   obtain ⟨y, hy⟩ : ∃ y, ((τ n).app E).hom (MvPolynomial.X e) =
       (MvPolynomial.X y : MvPolynomial
-        (((polynomialComonad.{u, v} A).toFunctor.iterate n).obj ((free.{u, v} A).obj E)) A) := by
+        (((CategoryTheory.Functor.iterate (polynomialComonad.{u, v} A).toFunctor n)).obj ((free.{u, v} A).obj E)) A) := by
     cases n with
     | zero => exact ⟨MvPolynomial.X e, hτ₀ E e⟩
     | succ m => exact ⟨((τ m).app E).hom (MvPolynomial.X e), hτ m E e⟩
@@ -703,16 +705,16 @@ related by the equivalence relation generated by the existence of a simplicial h
 the degree-`n` inverses `b ↦ [⋯[b]⋯]` and `[e] ↦ [⋯[e]⋯]`"]
 theorem exists_homotopyInverse_whiskered_standardResolution (A : Type u) [CommRing A]
     (X : SimplicialObject.Augmented (CommAlgCat.{max u v} A ⥤ CommAlgCat.{max u v} A))
-    (h : ∀ n : ℕ, X.left.obj (op ⦋n⦌) = (polynomialComonad.{u, v} A).toFunctor.iterate (n + 1))
+    (h : ∀ n : ℕ, X.left.obj (op ⦋n⦌) = (CategoryTheory.Functor.iterate (polynomialComonad.{u, v} A).toFunctor (n + 1)))
     (hX : X.right = 𝟭 (CommAlgCat.{max u v} A))
     (hδ : ∀ (n : ℕ) (j : Fin (n + 2)), X.left.δ j =
-      eqToHom (h (n + 1)) ≫ Godement.face (polynomialComonad.{u, v} A).ε (n + 1) j ≫
+      eqToHom (h (n + 1)) ≫ CategoryTheory.Godement.face (polynomialComonad.{u, v} A).ε (n + 1) j ≫
         eqToHom (h n).symm)
     (hσ : ∀ (n : ℕ) (j : Fin (n + 1)), X.left.σ j =
-      eqToHom (h n) ≫ Godement.degeneracy (polynomialComonad.{u, v} A).δ n j ≫
+      eqToHom (h n) ≫ CategoryTheory.Godement.degeneracy (polynomialComonad.{u, v} A).δ n j ≫
         eqToHom (h (n + 1)).symm)
     (hε : X.hom.app (op ⦋0⦌) =
-      eqToHom (h 0) ≫ Godement.face (polynomialComonad.{u, v} A).ε 0 0 ≫ eqToHom hX.symm)
+      eqToHom (h 0) ≫ CategoryTheory.Godement.face (polynomialComonad.{u, v} A).ε 0 0 ≫ eqToHom hX.symm)
     (a : X.left ⋙ (Functor.whiskeringRight (CommAlgCat.{max u v} A) (CommAlgCat.{max u v} A)
         (Type (max u v))).obj (forget (CommAlgCat.{max u v} A)) ⟶
       (Functor.const SimplexCategoryᵒᵖ).obj (X.right ⋙ forget (CommAlgCat.{max u v} A)))
@@ -723,14 +725,14 @@ theorem exists_homotopyInverse_whiskered_standardResolution (A : Type u) [CommRi
       (Functor.const SimplexCategoryᵒᵖ).obj (free.{u, v} A ⋙ X.right))
     (hb : ∀ n : SimplexCategoryᵒᵖ, b.app n = Functor.whiskerLeft (free.{u, v} A) (X.hom.app n))
     (ρ : ∀ n : ℕ, forget (CommAlgCat.{max u v} A) ⟶
-      (polynomialComonad.{u, v} A).toFunctor.iterate (n + 1) ⋙ forget (CommAlgCat.{max u v} A))
+      (CategoryTheory.Functor.iterate (polynomialComonad.{u, v} A).toFunctor (n + 1)) ⋙ forget (CommAlgCat.{max u v} A))
     (hρ₀ : ∀ (B : CommAlgCat.{max u v} A) (x : B),
       (ρ 0).app B x = (MvPolynomial.X x : MvPolynomial B A))
     (hρ : ∀ (n : ℕ) (B : CommAlgCat.{max u v} A) (x : B),
       (ρ (n + 1)).app B x = (MvPolynomial.X ((ρ n).app B x) :
-        MvPolynomial (((polynomialComonad.{u, v} A).toFunctor.iterate (n + 1)).obj B) A))
+        MvPolynomial (((CategoryTheory.Functor.iterate (polynomialComonad.{u, v} A).toFunctor (n + 1))).obj B) A))
     (τ : ∀ n : ℕ, free.{u, v} A ⟶
-      free.{u, v} A ⋙ (polynomialComonad.{u, v} A).toFunctor.iterate (n + 1))
+      free.{u, v} A ⋙ (CategoryTheory.Functor.iterate (polynomialComonad.{u, v} A).toFunctor (n + 1)))
     (hτ₀ : ∀ (E : Type (max u v)) (e : E),
       ((τ 0).app E).hom (MvPolynomial.X e) =
         (MvPolynomial.X (MvPolynomial.X e : MvPolynomial E A) :
@@ -738,7 +740,7 @@ theorem exists_homotopyInverse_whiskered_standardResolution (A : Type u) [CommRi
     (hτ : ∀ (n : ℕ) (E : Type (max u v)) (e : E),
       ((τ (n + 1)).app E).hom (MvPolynomial.X e) =
         (MvPolynomial.X (((τ n).app E).hom (MvPolynomial.X e)) : MvPolynomial
-          (((polynomialComonad.{u, v} A).toFunctor.iterate (n + 1)).obj
+          (((CategoryTheory.Functor.iterate (polynomialComonad.{u, v} A).toFunctor (n + 1))).obj
             ((free.{u, v} A).obj E)) A)) :
     (∃ r : (Functor.const SimplexCategoryᵒᵖ).obj (X.right ⋙ forget (CommAlgCat.{max u v} A)) ⟶
         X.left ⋙ (Functor.whiskeringRight (CommAlgCat.{max u v} A) (CommAlgCat.{max u v} A)
@@ -756,11 +758,12 @@ theorem exists_homotopyInverse_whiskered_standardResolution (A : Type u) [CommRi
           eqToHom (congrArg (fun F => free.{u, v} A ⋙ F) (h n)).symm) ∧
       Relation.EqvGen (fun f g => Nonempty (SimplicialObject.Homotopy f g)) (b ≫ r) (𝟙 _) ∧
       Relation.EqvGen (fun f g => Nonempty (SimplicialObject.Homotopy f g)) (r ≫ b) (𝟙 _)) :=
-  ⟨Godement.exists_homotopyInverse_whiskerRight_eq _ _ _ X h hX hδ hσ hε a ha ρ
+  ⟨CategoryTheory.Godement.exists_homotopyInverse_whiskerRight_eq _ _ _ X h hX hδ hσ hε a ha ρ
       (iteratedX_comp_face_zero A ρ hρ₀) (iteratedX_comp_degeneracy_zero A ρ hρ₀ hρ),
-    Godement.exists_homotopyInverse_whiskerLeft_eq _ _ _ X h hX hδ hσ hε b hb τ
+    CategoryTheory.Godement.exists_homotopyInverse_whiskerLeft_eq _ _ _ X h hX hδ hσ hε b hb τ
       (freeIteratedX_comp_face_zero A τ hτ₀) (freeIteratedX_comp_degeneracy_zero A τ hτ₀ hτ)⟩
 
 end CommAlgCat
 
 end
+end Stacks

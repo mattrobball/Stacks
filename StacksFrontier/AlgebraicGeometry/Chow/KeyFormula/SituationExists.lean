@@ -61,7 +61,7 @@ namespace Stacks.Chow
 
 open Stacks.Divisors
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
 
 /-! ### Where a meromorphic section generates its module -/
 
@@ -69,7 +69,7 @@ section Generates
 
 variable {L : X.Modules}
 
-omit [IsIntegral X] [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] in
 /-- A module trivialized near `x` has a basis of its stalk at `x`. -/
 theorem exists_isStalkBasis {x : X} (hL : IsTrivializedNear L x) :
     ∃ m : L.presheaf.stalk x, IsStalkBasis L x m := by
@@ -151,9 +151,9 @@ Each of the two sections generates over a nonempty open subset, so the generic p
 members of the family all lie outside a nonempty open subset, and near any point of `X` only
 finitely many codimension-one points do. -/
 theorem locallyFinite_support_nonGenerating (hs : s ≠ 0) (ht : t ≠ 0) :
-    LocallyFinite fun Z : {Z : PrimeDivisor X //
+    LocallyFinite fun Z : {Z : AlgebraicGeometry.PrimeDivisor X //
         ¬(IsCoordinateAt L Z.genericPoint s 1 ∧ IsCoordinateAt N Z.genericPoint t 1)} =>
-      (Z : PrimeDivisor X).support := by
+      (Z : AlgebraicGeometry.PrimeDivisor X).support := by
   have := isInvertible_presheaf L
   have := isInvertible_presheaf N
   obtain ⟨U, hηU, hUs⟩ :=
@@ -163,7 +163,7 @@ theorem locallyFinite_support_nonGenerating (hs : s ≠ 0) (ht : t ≠ 0) :
   intro x
   obtain ⟨V, hVopen, hxV, hfin⟩ := exists_isOpen_finite_notMem (U ⊓ U') ⟨hηU, hηU'⟩ x
   refine ⟨V, hVopen.mem_nhds hxV, Set.Finite.of_finite_image (hfin.subset ?_)
-    (PrimeDivisor.genericPoint_injective.comp Subtype.val_injective).injOn⟩
+    (AlgebraicGeometry.PrimeDivisor.genericPoint_injective.comp Subtype.val_injective).injOn⟩
   rintro - ⟨⟨Z, hZ⟩, hmem, rfl⟩
   obtain ⟨p, hpZ, hpV⟩ := hmem
   replace hpZ : p ∈ closure ({Z.genericPoint} : Set X) := Z.support_eq_closure ▸ hpZ
@@ -181,7 +181,7 @@ def keyFormulaSituationOf (hs : s ≠ 0) (ht : t ≠ 0) : KeyFormulaSituation L 
     sectionL_ne_zero := hs
     sectionN := t
     sectionN_ne_zero := ht
-    Index := {Z : PrimeDivisor X //
+    Index := {Z : AlgebraicGeometry.PrimeDivisor X //
       ¬(IsCoordinateAt L Z.genericPoint s 1 ∧ IsCoordinateAt N Z.genericPoint t 1)}
     component := Subtype.val
     component_injective := Subtype.val_injective
@@ -191,16 +191,16 @@ def keyFormulaSituationOf (hs : s ≠ 0) (ht : t ≠ 0) : KeyFormulaSituation L 
       exact hZ ⟨Z, h⟩ rfl
     localGeneratorL := fun i =>
       (exists_isStalkBasis
-        (isTrivializedNear_of_isInvertible L (i : PrimeDivisor X).genericPoint)).choose
+        (isTrivializedNear_of_isInvertible L (i : AlgebraicGeometry.PrimeDivisor X).genericPoint)).choose
     localGeneratorN := fun i =>
       (exists_isStalkBasis
-        (isTrivializedNear_of_isInvertible N (i : PrimeDivisor X).genericPoint)).choose
+        (isTrivializedNear_of_isInvertible N (i : AlgebraicGeometry.PrimeDivisor X).genericPoint)).choose
     isStalkBasis_localGeneratorL := fun i =>
       (exists_isStalkBasis
-        (isTrivializedNear_of_isInvertible L (i : PrimeDivisor X).genericPoint)).choose_spec
+        (isTrivializedNear_of_isInvertible L (i : AlgebraicGeometry.PrimeDivisor X).genericPoint)).choose_spec
     isStalkBasis_localGeneratorN := fun i =>
       (exists_isStalkBasis
-        (isTrivializedNear_of_isInvertible N (i : PrimeDivisor X).genericPoint)).choose_spec }
+        (isTrivializedNear_of_isInvertible N (i : AlgebraicGeometry.PrimeDivisor X).genericPoint)).choose_spec }
 
 /-- The section of `L` of `Stacks.Chow.keyFormulaSituationOf L N s t hs ht` is `s`. -/
 @[simp]

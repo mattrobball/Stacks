@@ -89,13 +89,13 @@ Both are transformations `R₁ ⟶ R₂`, and a conjugate is pinned down by its 
 the two hom-equivalences (`CategoryTheory.conjugateEquiv_eq_of_homEquiv`); the
 hom-equivalence of the re-seated adjunction precomposes with `e`
 (`CategoryTheory.Adjunction.homEquiv_ofNatIsoLeft_apply`), which is exactly the discrepancy. -/
-theorem conjugateEquiv_ofNatIsoLeft {L₁ L₁' L₂ : C ⥤ D} {R₁ R₂ : D ⥤ C}
+theorem _root_.Stacks.Root.CategoryTheory.conjugateEquiv_ofNatIsoLeft {L₁ L₁' L₂ : C ⥤ D} {R₁ R₂ : D ⥤ C}
     (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂) (e : L₁ ≅ L₁') (α : L₂ ⟶ L₁') :
     conjugateEquiv (Adjunction.ofNatIsoLeft adj₁ e) adj₂ α =
       conjugateEquiv adj₁ adj₂ (α ≫ e.inv) :=
-  (conjugateEquiv_eq_of_homEquiv adj₁ adj₂ (α ≫ e.inv)
+  (Stacks.Root.CategoryTheory.conjugateEquiv_eq_of_homEquiv adj₁ adj₂ (α ≫ e.inv)
     (conjugateEquiv (Adjunction.ofNatIsoLeft adj₁ e) adj₂ α) (fun c X f => by
-      have key := homEquiv_comp_conjugateEquiv (Adjunction.ofNatIsoLeft adj₁ e) adj₂ α c X
+      have key := Stacks.CategoryTheory.homEquiv_comp_conjugateEquiv (Adjunction.ofNatIsoLeft adj₁ e) adj₂ α c X
         (e.inv.app c ≫ f)
       rw [Adjunction.homEquiv_ofNatIsoLeft_apply adj₁ e (e.inv.app c ≫ f),
         Iso.hom_inv_id_app_assoc] at key
@@ -116,7 +116,7 @@ has component `α` at the right adjoint followed by the counit
 (`CategoryTheory.conjugateEquiv_adjunction_id`), the counit of a composite adjunction is
 `CategoryTheory.Adjunction.comp_counit_app`, and what is left in front of `adj₂.counit` is the
 right triangle of `adj₁`. -/
-theorem counit_eq_conjugateEquiv_unit {L₁ : C ⥤ D} {R₁ : D ⥤ C} {R₂ : C ⥤ D}
+theorem _root_.Stacks.CategoryTheory.counit_eq_conjugateEquiv_unit {L₁ : C ⥤ D} {R₁ : D ⥤ C} {R₂ : C ⥤ D}
     (adj₁ : L₁ ⊣ R₁) (adj₂ : R₁ ⊣ R₂) :
     adj₂.counit = conjugateEquiv (adj₁.comp adj₂) Adjunction.id adj₁.unit := by
   refine NatTrans.ext (funext fun c => ?_)
@@ -134,21 +134,21 @@ omit [MonoidalCategory C] in
 read backwards. This is `CategoryTheory.Adjunction.rightAdjointUniq` unfolded to the
 `CategoryTheory.conjugateEquiv` it is defined to be, so that it composes with other conjugates
 by `CategoryTheory.conjugateEquiv_comp`. -/
-theorem rightAdjointUniq_inv_eq_conjugateEquiv {D : Type u₂} [Category.{v₂} D] {F : C ⥤ D}
+theorem _root_.Stacks.CategoryTheory.rightAdjointUniq_inv_eq_conjugateEquiv {D : Type u₂} [Category.{v₂} D] {F : C ⥤ D}
     {G G' : D ⥤ C} (adj1 : F ⊣ G) (adj2 : F ⊣ G') :
     (Adjunction.rightAdjointUniq adj1 adj2).inv = conjugateEquiv adj2 adj1 (𝟙 F) :=
   rfl
 
 /-- **Precomposition on the internal hom is the conjugate of the tensor whiskering**, which is
 what `CategoryTheory.MonoidalClosed.pre` is defined to be. -/
-theorem pre_eq_conjugateEquiv {A B : C} [Closed A] [Closed B] (f : B ⟶ A) :
+theorem _root_.Stacks.CategoryTheory.pre_eq_conjugateEquiv {A B : C} [Closed A] [Closed B] (f : B ⟶ A) :
     MonoidalClosed.pre f =
       conjugateEquiv (ihom.adjunction A) (ihom.adjunction B) ((tensoringLeft C).map f) :=
   rfl
 
 /-- **The trivialisation of the internal hom out of the monoidal unit is the conjugate of the
 left unitor**, which is what `CategoryTheory.MonoidalClosed.unitNatIso` is defined to be. -/
-theorem unitNatIso_inv_eq_conjugateEquiv [Closed (𝟙_ C)] :
+theorem _root_.Stacks.CategoryTheory.unitNatIso_inv_eq_conjugateEquiv [Closed (𝟙_ C)] :
     (MonoidalClosed.unitNatIso (C := C)).inv =
       conjugateEquiv (ihom.adjunction (𝟙_ C)) Adjunction.id (leftUnitorNatIso C).inv :=
   rfl
@@ -169,14 +169,14 @@ Stated over an abstract `adj` and at a bare monoidal closed category on purpose:
 closed structure on sheaves of modules the same three rewrites are refused, the goal having two
 spellings of the sheaf condition on the unit which are not interchangeable at the transparency
 `rw` type-checks its motive at. -/
-theorem rightAdjointUniq_inv_comp_pre_comp_unitNatIso_inv [MonoidalClosed C]
+theorem _root_.Stacks.CategoryTheory.rightAdjointUniq_inv_comp_pre_comp_unitNatIso_inv [MonoidalClosed C]
     {A : C} {R : C ⥤ C} (adj : tensorLeft A ⊣ R) (f : 𝟙_ C ⟶ A) :
     (Adjunction.rightAdjointUniq (ihom.adjunction A) adj).inv ≫
         (MonoidalClosed.pre f ≫ (MonoidalClosed.unitNatIso (C := C)).inv) =
       conjugateEquiv adj Adjunction.id
         ((leftUnitorNatIso C).inv ≫ (tensoringLeft C).map f) := by
-  rw [rightAdjointUniq_inv_eq_conjugateEquiv, pre_eq_conjugateEquiv,
-    unitNatIso_inv_eq_conjugateEquiv, conjugateEquiv_comp, conjugateEquiv_comp,
+  rw [Stacks.CategoryTheory.rightAdjointUniq_inv_eq_conjugateEquiv, Stacks.CategoryTheory.pre_eq_conjugateEquiv,
+    Stacks.CategoryTheory.unitNatIso_inv_eq_conjugateEquiv, conjugateEquiv_comp, conjugateEquiv_comp,
     Category.comp_id]
 
 end MonoidalConjugates
@@ -192,8 +192,8 @@ variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
   (O : Sheaf J CommRingCat.{u})
   [HasWeakSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
-attribute [local instance] _root_.SheafOfModules.monoidalCategory
-  _root_.SheafOfModules.monoidalClosed
+attribute [local instance] Root.SheafOfModules.monoidalCategory
+  monoidalClosed
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] in
 /-- **The trivialisation of `ℰom_O(O, -)` is the conjugate of the inverse left unitor.** The
@@ -213,11 +213,11 @@ theorem internalHomSecondFunctorUnitIso_hom_eq :
           (_root_.SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O)))
         Adjunction.id
         ((leftUnitorNatIso _).inv ≫
-          (tensoringLeft _).map (_root_.SheafOfModules.unitIso O).hom) :=
-  rightAdjointUniq_inv_comp_pre_comp_unitNatIso_inv
+          (tensoringLeft _).map (unitIso O).hom) :=
+  CategoryTheory.rightAdjointUniq_inv_comp_pre_comp_unitNatIso_inv
     (tensorLeftAdjunction O
       (_root_.SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O)))
-    (_root_.SheafOfModules.unitIso O).hom
+    (unitIso O).hom
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] in
 /-- **The trivialisation of `ℰom_O(O, -)`, as a conjugate for the adjunction of
@@ -231,19 +231,19 @@ theorem internalHomSecondFunctorUnitIso_hom_eq_sheafTensor :
           (_root_.SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O)))
         Adjunction.id
         (((leftUnitorNatIso _).inv ≫
-            (tensoringLeft _).map (_root_.SheafOfModules.unitIso O).hom) ≫
-          (_root_.SheafOfModules.sheafTensorIsoApp O
+            (tensoringLeft _).map (unitIso O).hom) ≫
+          (sheafTensorIsoApp O
             (_root_.SheafOfModules.unit
               ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O))).hom) := by
   refine Eq.trans (internalHomSecondFunctorUnitIso_hom_eq O) ?_
-  exact conjugateEquiv_ofNatIsoLeft
+  exact Root.CategoryTheory.conjugateEquiv_ofNatIsoLeft
     (sheafTensorHomAdjunction O
       (_root_.SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O)))
     Adjunction.id
-    (_root_.SheafOfModules.sheafTensorIsoApp O
+    (sheafTensorIsoApp O
       (_root_.SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O))).symm
     ((leftUnitorNatIso _).inv ≫
-      (tensoringLeft _).map (_root_.SheafOfModules.unitIso O).hom)
+      (tensoringLeft _).map (unitIso O).hom)
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] in
 /-- **The component of the trivialisation of `ℰom_O(O, -)` at `G`**: the inverse left unitor at
@@ -253,7 +253,7 @@ theorem internalHomSecondFunctorUnitIso_hom_app_eq
     (G : _root_.SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O)) :
     (internalHomSecondFunctorUnitIso O).hom.app G =
       ((leftUnitorNatIso _).inv ≫
-            (tensoringLeft _).map (_root_.SheafOfModules.unitIso O).hom).app
+            (tensoringLeft _).map (unitIso O).hom).app
           ((internalHomSecondFunctor.{u, u, u, u} J O
             (_root_.SheafOfModules.unit
               ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O))).obj G) ≫

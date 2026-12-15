@@ -15,11 +15,13 @@ site, the map `F ×_H G ⟶ H` out of the explicit fibre product
 * `CategoryTheory.Presheaf.isLocallySurjective_fibreProductFst_comp`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 universe v u a
 
@@ -42,3 +44,4 @@ instance isLocallySurjective_fibreProductFst_comp (J : GrothendieckTopology C)
 end CategoryTheory.Presheaf
 
 end
+end Stacks

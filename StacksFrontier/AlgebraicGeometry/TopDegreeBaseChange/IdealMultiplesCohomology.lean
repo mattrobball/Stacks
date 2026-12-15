@@ -108,7 +108,7 @@ instance linear_modules : Linear ↥Γ(X, ⊤) X.Modules :=
 
 /-- **Global sections is `Γ(X, ⊤)`-linear.** A scalar acts on a morphism by multiplying its
 source, and over the whole space that is multiplication by the scalar itself. -/
-instance linear_moduleGlobalSections : Functor.Linear ↥Γ(X, ⊤) (moduleGlobalSections X) := by
+instance linear_moduleGlobalSections : Functor.Linear ↥Γ(X, ⊤) (Cohomology.AffineBase.moduleGlobalSections X) := by
   rw [Functor.linear_iff]
   intro M a
   ext x
@@ -117,7 +117,7 @@ instance linear_moduleGlobalSections : Functor.Linear ↥Γ(X, ⊤) (moduleGloba
 /-- **A scalar acts on `Hᵖ(X, ℱ)` as the cohomology of multiplication by that scalar.** The
 right derived functors of a linear functor are linear. -/
 instance linear_rightDerived_moduleGlobalSections (p : ℕ) :
-    Functor.Linear ↥Γ(X, ⊤) ((moduleGlobalSections X).rightDerived p) :=
+    Functor.Linear ↥Γ(X, ⊤) ((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p) :=
   Stacks.DerivedLinear.rightDerived_linear _ p
 
 /-! ### One window of the long exact sequence -/
@@ -128,10 +128,10 @@ instance linear_rightDerived_moduleGlobalSections (p : ℕ) :
 [Stacks, Tag 010Q], and a map whose composite with the next one is zero and which is exact there
 is an epimorphism. -/
 theorem epi_map_rightDerived_f_of_isZero {S : ShortComplex X.Modules} (hS : S.ShortExact)
-    (p : ℕ) (h : IsZero (((moduleGlobalSections X).rightDerived p).obj S.X₃)) :
-    Epi (((moduleGlobalSections X).rightDerived p).map S.f) :=
+    (p : ℕ) (h : IsZero (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).obj S.X₃)) :
+    Epi (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).map S.f) :=
   ((Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives
-    (moduleGlobalSections X)).exact_map hS p).epi_f (h.eq_of_tgt _ _)
+    (Cohomology.AffineBase.moduleGlobalSections X)).exact_map hS p).epi_f (h.eq_of_tgt _ _)
 
 /-! ### The multiples of a module by an ideal of global functions -/
 
@@ -139,7 +139,7 @@ variable (I : Ideal ↥Γ(X, ⊤)) (F : X.Modules)
 
 /-- **The multiples of `ℱ` by the elements of `I`, assembled into one morphism**
 `⨁_{a ∈ I} ℱ ⟶ ℱ`. Its image is the subsheaf `I ℱ` and its cokernel is `ℱ / I ℱ`. -/
-def idealMultiples : (∐ fun _ : ↥I => F) ⟶ F := Sigma.desc fun a => a.val • 𝟙 F
+def idealMultiples : (∐ fun _ : ↥I => F) ⟶ F := Limits.Sigma.desc fun a => a.val • 𝟙 F
 
 /-- The `a`-th component of `idealMultiples` is multiplication by `a`. -/
 theorem ι_idealMultiples (a : ↥I) :
@@ -159,22 +159,22 @@ projection. The first factor has `Hᵖ` an epimorphism by
 `exact_and_epi_map_rightDerived_of_isZero` applied to `0 → ker ⟶ ⨁ℱ ⟶ Iℱ → 0`, the second by
 `epi_map_rightDerived_f_of_isZero` applied to `0 → Iℱ ⟶ ℱ ⟶ ℱ/Iℱ → 0`. -/
 theorem epi_map_rightDerived_idealMultiples (p : ℕ)
-    (hcoker : IsZero (((moduleGlobalSections X).rightDerived p).obj
+    (hcoker : IsZero (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).obj
       (cokernel (idealMultiples X I F))))
-    (hker : IsZero (((moduleGlobalSections X).rightDerived (p + 1)).obj
+    (hker : IsZero (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived (p + 1)).obj
       (kernel (Abelian.factorThruImage (idealMultiples X I F))))) :
-    Epi (((moduleGlobalSections X).rightDerived p).map (idealMultiples X I F)) := by
+    Epi (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).map (idealMultiples X I F)) := by
   set ψ := idealMultiples X I F
   have hS₂ := shortExact_kernel_ι (cokernel.π ψ)
   have hS₁ := shortExact_kernel_ι (Abelian.factorThruImage ψ)
-  have hker' : IsZero (((moduleGlobalSections X).rightDerivedPlus (((p : ℕ) : ℤ) + 1)).obj
+  have hker' : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X) (((p : ℕ) : ℤ) + 1))).obj
       (kernel (Abelian.factorThruImage ψ))) :=
     hker.of_iso
-      ((Stacks.DerivedIndexing.rightDerivedIso (moduleGlobalSections X) (p + 1)).app _).symm
+      ((Stacks.DerivedIndexing.rightDerivedIso (Cohomology.AffineBase.moduleGlobalSections X) (p + 1)).app _).symm
   have hfac : Abelian.factorThruImage ψ ≫ kernel.ι (cokernel.π ψ) = ψ := kernel.lift_ι _ _ _
   rw [← hfac, Functor.map_comp]
   exact epi_comp'
-    (exact_and_epi_map_rightDerived_of_isZero (moduleGlobalSections X) hS₁ p hker').2
+    (exact_and_epi_map_rightDerived_of_isZero (Cohomology.AffineBase.moduleGlobalSections X) hS₁ p hker').2
     (epi_map_rightDerived_f_of_isZero X hS₂ p hcoker)
 
 /-! ### The Nakayama step -/
@@ -189,26 +189,26 @@ vanishing hypotheses of `epi_map_rightDerived_idealMultiples`.
 `Hᵖ(X, ψ) ≫ q` is `a • q`, which is zero by hypothesis. So `Hᵖ(X, ψ) ≫ q = 0`, and
 `Hᵖ(X, ψ)` is an epimorphism. -/
 theorem eq_zero_of_forall_smul_eq_zero (p : ℕ)
-    (hcoker : IsZero (((moduleGlobalSections X).rightDerived p).obj
+    (hcoker : IsZero (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).obj
       (cokernel (idealMultiples X I F))))
-    (hker : IsZero (((moduleGlobalSections X).rightDerived (p + 1)).obj
+    (hker : IsZero (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived (p + 1)).obj
       (kernel (Abelian.factorThruImage (idealMultiples X I F)))))
-    {Z : ModuleCat.{u} ↥Γ(X, ⊤)} (q : ((moduleGlobalSections X).rightDerived p).obj F ⟶ Z)
+    {Z : ModuleCat.{u} ↥Γ(X, ⊤)} (q : ((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).obj F ⟶ Z)
     (hq : ∀ a ∈ I, a • q = 0) : q = 0 := by
   have hpres : PreservesColimitsOfShape (Discrete ↥I)
-      ((moduleGlobalSections X).rightDerived p) :=
+      ((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p) :=
     preservesColimitsOfShape_discrete_rightDerived_moduleGlobalSections X p ↥I
   have : PreservesColimit (Discrete.functor fun _ : ↥I => F)
-      ((moduleGlobalSections X).rightDerived p) := hpres.preservesColimit
-  have hcolim : IsColimit (((moduleGlobalSections X).rightDerived p).mapCocone
+      ((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p) := hpres.preservesColimit
+  have hcolim : IsColimit (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).mapCocone
       (colimit.cocone (Discrete.functor fun _ : ↥I => F))) :=
     isColimitOfPreserves _ (colimit.isColimit _)
-  have hzero : ((moduleGlobalSections X).rightDerived p).map (idealMultiples X I F) ≫ q = 0 := by
+  have hzero : ((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).map (idealMultiples X I F) ≫ q = 0 := by
     refine hcolim.hom_ext fun j => ?_
     obtain ⟨a⟩ := j
     rw [comp_zero]
-    change ((moduleGlobalSections X).rightDerived p).map (Sigma.ι (fun _ : ↥I => F) a) ≫
-      ((moduleGlobalSections X).rightDerived p).map (idealMultiples X I F) ≫ q = 0
+    change ((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).map (Sigma.ι (fun _ : ↥I => F) a) ≫
+      ((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).map (idealMultiples X I F) ≫ q = 0
     rw [← Category.assoc, ← CategoryTheory.Functor.map_comp, ι_idealMultiples X I F a,
       Functor.map_smul, CategoryTheory.Functor.map_id, Linear.smul_comp, Category.id_comp]
     exact hq a.val a.property
@@ -223,12 +223,12 @@ This is `eq_zero_of_forall_smul_eq_zero` at the projection onto the quotient by
 for a module finite over a ring in which `I` lies in the Jacobson radical, `M = I M` forces
 `M = 0`. -/
 theorem top_le_smul_top_rightDerived (p : ℕ)
-    (hcoker : IsZero (((moduleGlobalSections X).rightDerived p).obj
+    (hcoker : IsZero (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).obj
       (cokernel (idealMultiples X I F))))
-    (hker : IsZero (((moduleGlobalSections X).rightDerived (p + 1)).obj
+    (hker : IsZero (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived (p + 1)).obj
       (kernel (Abelian.factorThruImage (idealMultiples X I F))))) :
-    (⊤ : Submodule ↥Γ(X, ⊤) ↥(((moduleGlobalSections X).rightDerived p).obj F)) ≤ I • ⊤ := by
-  let N : Submodule ↥Γ(X, ⊤) ↥(((moduleGlobalSections X).rightDerived p).obj F) := I • ⊤
+    (⊤ : Submodule ↥Γ(X, ⊤) ↥(((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).obj F)) ≤ I • ⊤ := by
+  let N : Submodule ↥Γ(X, ⊤) ↥(((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).obj F) := I • ⊤
   have hq : ∀ a ∈ I, a • (ModuleCat.ofHom N.mkQ) = 0 := by
     intro a ha
     ext x
@@ -247,16 +247,16 @@ higher direct image replaced by the cohomology over an affine base and the theor
 functions replaced by the acyclicity of `ℱ/Iℱ`. -/
 theorem isZero_rightDerived_of_isZero_cokernel (p : ℕ)
     (hjac : I ≤ Ideal.jacobson (⊥ : Ideal ↥Γ(X, ⊤)))
-    (hfin : Module.Finite ↥Γ(X, ⊤) ↥(((moduleGlobalSections X).rightDerived p).obj F))
-    (hcoker : IsZero (((moduleGlobalSections X).rightDerived p).obj
+    (hfin : Module.Finite ↥Γ(X, ⊤) ↥(((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).obj F))
+    (hcoker : IsZero (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).obj
       (cokernel (idealMultiples X I F))))
-    (hker : IsZero (((moduleGlobalSections X).rightDerived (p + 1)).obj
+    (hker : IsZero (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived (p + 1)).obj
       (kernel (Abelian.factorThruImage (idealMultiples X I F))))) :
-    IsZero (((moduleGlobalSections X).rightDerived p).obj F) := by
-  have hbot : (⊤ : Submodule ↥Γ(X, ⊤) ↥(((moduleGlobalSections X).rightDerived p).obj F)) = ⊥ :=
+    IsZero (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).obj F) := by
+  have hbot : (⊤ : Submodule ↥Γ(X, ⊤) ↥(((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).obj F)) = ⊥ :=
     Submodule.eq_bot_of_le_smul_of_le_jacobson I ⊤ Module.Finite.fg_top
       (top_le_smul_top_rightDerived X I F p hcoker hker) (hjac.trans_eq Ideal.jacobson_bot)
-  have hz : ∀ z : ↥(((moduleGlobalSections X).rightDerived p).obj F), z = 0 := fun z =>
+  have hz : ∀ z : ↥(((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).obj F), z = 0 := fun z =>
     (Submodule.mem_bot _).1 (hbot.le (Submodule.mem_top (x := z)))
   exact ModuleCat.isZero_iff_subsingleton.mpr ⟨fun x y => by rw [hz x, hz y]⟩
 

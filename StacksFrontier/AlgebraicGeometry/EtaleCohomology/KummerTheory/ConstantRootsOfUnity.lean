@@ -55,8 +55,8 @@ Mathlib's small étale site at the étale coefficient universe.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -68,7 +68,7 @@ namespace AlgebraicGeometry
 
 /-- **A (noncanonical) isomorphism `𝐙/n𝐙 ≅ μ_n(k)`** for `k` algebraically closed and `n ≥ 1`
 invertible in `k`: both groups are cyclic of order `n`. -/
-def zmodAddEquivRootsOfUnity (k : Type u) [Field k] [IsAlgClosed k] (n : ℕ) (hn : 0 < n)
+def _root_.Stacks.AlgebraicGeometry.zmodAddEquivRootsOfUnity (k : Type u) [Field k] [IsAlgClosed k] (n : ℕ) (hn : 0 < n)
     (hnk : IsUnit (n : k)) :
     ZMod n ≃+ Additive (rootsOfUnity n k) := by
   letI : NeZero n := ⟨Nat.ne_of_gt hn⟩
@@ -81,21 +81,21 @@ namespace ConstantRootsOfUnity
 
 /-- The root of unity of `k` attached to a residue class by
 `AlgebraicGeometry.zmodAddEquivRootsOfUnity`. -/
-def zeta (k : Type u) [Field k] [IsAlgClosed k] (n : ℕ) (hn : 0 < n) (hnk : IsUnit (n : k))
+def _root_.Stacks.AlgebraicGeometry.ConstantRootsOfUnity.zeta (k : Type u) [Field k] [IsAlgClosed k] (n : ℕ) (hn : 0 < n) (hnk : IsUnit (n : k))
     (j : ZMod n) : kˣ :=
-  ((Additive.toMul (zmodAddEquivRootsOfUnity k n hn hnk j) : rootsOfUnity n k) : kˣ)
+  ((Additive.toMul (Stacks.AlgebraicGeometry.zmodAddEquivRootsOfUnity k n hn hnk j) : rootsOfUnity n k) : kˣ)
 
 /-- Distinct residue classes give distinct roots of unity. -/
-theorem zeta_injective (k : Type u) [Field k] [IsAlgClosed k] (n : ℕ) (hn : 0 < n)
+theorem _root_.Stacks.AlgebraicGeometry.ConstantRootsOfUnity.zeta_injective (k : Type u) [Field k] [IsAlgClosed k] (n : ℕ) (hn : 0 < n)
     (hnk : IsUnit (n : k)) :
-    Function.Injective (fun j : ZMod n => ((zeta k n hn hnk j : kˣ) : k)) := fun _ _ h =>
-  (zmodAddEquivRootsOfUnity k n hn hnk).injective
+    Function.Injective (fun j : ZMod n => ((Stacks.AlgebraicGeometry.ConstantRootsOfUnity.zeta k n hn hnk j : kˣ) : k)) := fun _ _ h =>
+  (Stacks.AlgebraicGeometry.zmodAddEquivRootsOfUnity k n hn hnk).injective
     (Additive.toMul.injective (Subtype.ext (Units.ext h)))
 
 /-- Every `n`-th root of unity of `k` is attached to a residue class. -/
-theorem exists_zeta_eq (k : Type u) [Field k] [IsAlgClosed k] (n : ℕ) (hn : 0 < n)
+theorem _root_.Stacks.AlgebraicGeometry.ConstantRootsOfUnity.exists_zeta_eq (k : Type u) [Field k] [IsAlgClosed k] (n : ℕ) (hn : 0 < n)
     (hnk : IsUnit (n : k)) {x : k} (hx : x ^ n = 1) :
-    ∃ j : ZMod n, ((zeta k n hn hnk j : kˣ) : k) = x := by
+    ∃ j : ZMod n, ((Stacks.AlgebraicGeometry.ConstantRootsOfUnity.zeta k n hn hnk j : kˣ) : k) = x := by
   have hx0 : x ≠ 0 := by
     intro h
     rw [h, zero_pow hn.ne'] at hx
@@ -103,17 +103,17 @@ theorem exists_zeta_eq (k : Type u) [Field k] [IsAlgClosed k] (n : ℕ) (hn : 0 
   have hxu : (Units.mk0 x hx0) ∈ rootsOfUnity n k := by
     rw [mem_rootsOfUnity]
     exact Units.ext (by simpa using hx)
-  refine ⟨(zmodAddEquivRootsOfUnity k n hn hnk).symm
+  refine ⟨(Stacks.AlgebraicGeometry.zmodAddEquivRootsOfUnity k n hn hnk).symm
     (Additive.ofMul (⟨Units.mk0 x hx0, hxu⟩ : rootsOfUnity n k)), ?_⟩
-  change (((Additive.toMul ((zmodAddEquivRootsOfUnity k n hn hnk)
-    ((zmodAddEquivRootsOfUnity k n hn hnk).symm
+  change (((Additive.toMul ((Stacks.AlgebraicGeometry.zmodAddEquivRootsOfUnity k n hn hnk)
+    ((Stacks.AlgebraicGeometry.zmodAddEquivRootsOfUnity k n hn hnk).symm
       (Additive.ofMul (⟨Units.mk0 x hx0, hxu⟩ : rootsOfUnity n k)))) :
       rootsOfUnity n k) : kˣ) : k) = x
   rw [AddEquiv.apply_symm_apply]
   rfl
 
 /-- A scheme whose ring of global functions has `1 = 0` is empty. -/
-theorem isEmpty_of_one_eq_zero {Y : Scheme.{u}} (h : (1 : Γ(Y, ⊤)) = 0) : IsEmpty Y := by
+theorem _root_.Stacks.AlgebraicGeometry.ConstantRootsOfUnity.isEmpty_of_one_eq_zero {Y : Scheme.{u}} (h : (1 : Γ(Y, ⊤)) = 0) : IsEmpty Y := by
   refine ⟨fun y => ?_⟩
   have h1 : (1 : Y.presheaf.stalk y) = 0 := by
     have h2 := congrArg (Y.presheaf.germ ⊤ y trivial).hom h
@@ -121,7 +121,7 @@ theorem isEmpty_of_one_eq_zero {Y : Scheme.{u}} (h : (1 : Γ(Y, ⊤)) = 0) : IsE
   exact one_ne_zero h1
 
 /-- A ring receiving a homomorphism from a field which kills a nonzero element is zero. -/
-theorem one_eq_zero_of_map_eq_zero {K R : Type u} [Field K] [CommRing R]
+theorem _root_.Stacks.AlgebraicGeometry.ConstantRootsOfUnity.one_eq_zero_of_map_eq_zero {K R : Type u} [Field K] [CommRing R]
     (θ : K →+* R) {x : K} (hx : x ≠ 0) (h : θ x = 0) : (1 : R) = 0 := by
   rw [← map_one θ, ← mul_inv_cancel₀ hx, map_mul, h, zero_mul]
 
@@ -130,7 +130,7 @@ constants.** Lagrange interpolation on the `n` roots of `Xⁿ - 1` in `k` writes
 combination `∑ ν · e_ν` of a complete family of orthogonal idempotents, and on the basic open
 `D(e_ν)` around a point where `e_ν` has invertible germ the section `w` restricts to the
 constant `ν`. -/
-theorem exists_basicOpen_res_eq_const
+theorem _root_.Stacks.AlgebraicGeometry.ConstantRootsOfUnity.exists_basicOpen_res_eq_const
     {k : Type u} [Field k] {n : ℕ} (hn : 0 < n) {ζ : k} (hζ : IsPrimitiveRoot ζ n)
     (Y : Scheme.{u}) (φ : k →+* Γ(Y, ⊤)) (w : Γ(Y, ⊤)) (hw : w ^ n = 1) (y : Y) :
     ∃ (V : Y.Opens) (ξ : k), y ∈ V ∧ ξ ^ n = 1 ∧
@@ -260,13 +260,13 @@ theorem exists_basicOpen_res_eq_const
 /-- The form of `AlgebraicGeometry.ConstantRootsOfUnity.exists_basicOpen_res_eq_const` used on
 the small étale site: a morphism landing in the open where `w` is the constant `ξ` pulls `w`
 back to that constant. -/
-theorem exists_open_pullback_eq_const
+theorem _root_.Stacks.AlgebraicGeometry.ConstantRootsOfUnity.exists_open_pullback_eq_const
     {k : Type u} [Field k] {n : ℕ} (hn : 0 < n) {ζ : k} (hζ : IsPrimitiveRoot ζ n)
     (Y : Scheme.{u}) (φ : k →+* Γ(Y, ⊤)) (w : Γ(Y, ⊤)) (hw : w ^ n = 1) (y : Y) :
     ∃ (V : Y.Opens) (ξ : k), y ∈ V ∧ ξ ^ n = 1 ∧
       ∀ (Z : Scheme.{u}) (ψ : Z ⟶ Y), (∀ z : Z, ψ z ∈ V) →
         (Scheme.Γ.map ψ.op).hom w = (Scheme.Γ.map ψ.op).hom (φ ξ) := by
-  obtain ⟨V, ξ, hyV, hξ, hres⟩ := exists_basicOpen_res_eq_const hn hζ Y φ w hw y
+  obtain ⟨V, ξ, hyV, hξ, hres⟩ := Stacks.AlgebraicGeometry.ConstantRootsOfUnity.exists_basicOpen_res_eq_const hn hζ Y φ w hw y
   refine ⟨V, ξ, hyV, hξ, fun Z ψ hψ => ?_⟩
   have he : (ψ ⁻¹ᵁ (⊤ : Y.Opens)) ≤ ψ ⁻¹ᵁ V := fun z _ => hψ z
   have key : Scheme.Γ.map ψ.op =
@@ -283,7 +283,7 @@ end AlgebraicGeometry
 
 namespace Stacks.Kummer
 
-open AlgebraicGeometry AlgebraicGeometry.ConstantRootsOfUnity
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.ConstantRootsOfUnity
 
 variable (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
   (n : ℕ) (hn : 0 < n) (hnk : IsUnit (n : k))
@@ -309,13 +309,13 @@ def constToUnitsApp (U : X.Etale) :
   (AddEquiv.ulift.symm.toAddMonoidHom.comp
     (MonoidHom.toAdditive
       ((Units.map (structHom k f U).toMonoidHom).comp (rootsOfUnity n k).subtype))).comp
-    ((zmodAddEquivRootsOfUnity k n hn hnk).toAddMonoidHom.comp
+    ((AlgebraicGeometry.zmodAddEquivRootsOfUnity k n hn hnk).toAddMonoidHom.comp
       (AddEquiv.ulift (α := ZMod n)).toAddMonoidHom)
 
 /-- The value of `Stacks.Kummer.constToUnitsApp` is the constant root of unity. -/
 theorem constToUnitsApp_eq (U : X.Etale) (j : ZMod n) :
     constToUnitsApp.{u, v} k f n hn hnk U (ULift.up j) =
-      ofUnit (Units.map (structHom k f U).toMonoidHom (zeta k n hn hnk j)) :=
+      ofUnit (Units.map (structHom k f U).toMonoidHom (AlgebraicGeometry.ConstantRootsOfUnity.zeta k n hn hnk j)) :=
   rfl
 
 /-- The comparison from the constant presheaf with value `𝐙/n𝐙` to `𝐆_m`, sending a residue
@@ -386,18 +386,18 @@ theorem constToUnits_isLocallyInjective :
   refine ⟨fun {T} a b hab => ?_⟩
   obtain rfl | hab' := eq_or_ne a b
   · simp
-  · have hne : ((zeta k n hn hnk a.down : kˣ) : k) -
-        ((zeta k n hn hnk b.down : kˣ) : k) ≠ 0 := fun h =>
-      hab' (ULift.ext (zeta_injective k n hn hnk (sub_eq_zero.1 h)))
-    have hval : structHom k f T.unop ((zeta k n hn hnk a.down : kˣ) : k) =
-        structHom k f T.unop ((zeta k n hn hnk b.down : kˣ) : k) :=
+  · have hne : ((AlgebraicGeometry.ConstantRootsOfUnity.zeta k n hn hnk a.down : kˣ) : k) -
+        ((AlgebraicGeometry.ConstantRootsOfUnity.zeta k n hn hnk b.down : kˣ) : k) ≠ 0 := fun h =>
+      hab' (ULift.ext (AlgebraicGeometry.ConstantRootsOfUnity.zeta_injective k n hn hnk (sub_eq_zero.1 h)))
+    have hval : structHom k f T.unop ((AlgebraicGeometry.ConstantRootsOfUnity.zeta k n hn hnk a.down : kˣ) : k) =
+        structHom k f T.unop ((AlgebraicGeometry.ConstantRootsOfUnity.zeta k n hn hnk b.down : kˣ) : k) :=
       congrArg (fun z : ToType ((multiplicativeSheaf.{u, v} X).obj.obj T) =>
         ((Additive.toMul z.down : (Γ(T.unop.left, ⊤))ˣ) : Γ(T.unop.left, ⊤))) hab
     have hzero : (1 : Γ(T.unop.left, ⊤)) = 0 := by
-      refine one_eq_zero_of_map_eq_zero (structHom k f T.unop) hne ?_
+      refine AlgebraicGeometry.ConstantRootsOfUnity.one_eq_zero_of_map_eq_zero (structHom k f T.unop) hne ?_
       rw [map_sub, hval, sub_self]
     exact X.smallEtaleTopology.superset_covering bot_le
-      (smallEtale_bot_mem X (isEmpty_of_one_eq_zero hzero))
+      (AlgebraicGeometry.smallEtale_bot_mem X (AlgebraicGeometry.ConstantRootsOfUnity.isEmpty_of_one_eq_zero hzero))
 
 /-- On sections, the inclusion `μ_n ⟶ 𝐆_m` sends the comparison to `μ_n` to the comparison
 to `𝐆_m`. -/
@@ -426,14 +426,14 @@ theorem exists_cover_const_of_pow_eq_one {ζ : k} (hζ : IsPrimitiveRoot ζ n) (
     ∃ (I : Type (u + 1)) (W : I → X.Etale) (a : ∀ i, W i ⟶ T) (jj : I → ZMod n),
       Sieve.ofArrows W a ∈ X.smallEtaleTopology T ∧
         ∀ i, (a i).left.appTop.hom w =
-          structHom k f (W i) ((zeta k n hn hnk (jj i) : kˣ) : k) := by
+          structHom k f (W i) ((AlgebraicGeometry.ConstantRootsOfUnity.zeta k n hn hnk (jj i) : kˣ) : k) := by
   classical
   choose V ξ hyV hξ hpull using
-    fun y => exists_open_pullback_eq_const hn hζ T.left (structHom k f T) w hw y
+    fun y => AlgebraicGeometry.ConstantRootsOfUnity.exists_open_pullback_eq_const hn hζ T.left (structHom k f T) w hw y
   have hVcover : TopologicalSpace.IsOpenCover V :=
     eq_top_iff.mpr fun x _ => TopologicalSpace.Opens.mem_iSup.mpr ⟨x, hyV x⟩
-  obtain ⟨I, W, a, r, hcover, hmaps⟩ := smallEtaleScheme_openCoverData X V hVcover
-  choose jj hjj using fun i : I => exists_zeta_eq k n hn hnk (hξ (r i))
+  obtain ⟨I, W, a, r, hcover, hmaps⟩ := AlgebraicGeometry.smallEtaleScheme_openCoverData X V hVcover
+  choose jj hjj using fun i : I => AlgebraicGeometry.ConstantRootsOfUnity.exists_zeta_eq k n hn hnk (hξ (r i))
   refine ⟨I, W, a, jj, hcover, fun i => ?_⟩
   rw [hjj i, ← structHom_naturality k f (a i)]
   exact hpull (r i) _ (a i).left (hmaps i)
@@ -484,12 +484,12 @@ The isomorphism depends on the choice of isomorphism `𝐙/n𝐙 ≅ μ_n(k)` ma
   sga "4½ Arcata 6.1" "special case",
   sga "5 VI 3.2" "Local freeness clause"]
 def constantSheafIsoRootsOfUnitySheaf :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
     (constantSheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).obj
         (AddCommGrpCat.of (ULift.{max (u + 1) v} (ZMod n))) ≅
       rootsOfUnitySheaf.{u, v} X n :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
-  haveI := Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, v} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+  haveI := AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, v} X
   by
   let J := X.smallEtaleTopology
   have hα : IsIso ((presheafToSheaf J AddCommGrpCat.{max (u + 1) v}).map
@@ -509,10 +509,10 @@ include f hn hnk in
 @[sga "4 XIX 3.3" "special case", sga "4½ Arcata 3.3.5" "more general"]
 theorem nonempty_constantSheaf_iso_rootsOfUnitySheaf
     (E : AddCommGrpCat.{max (u + 1) v}) (hE : Nonempty (E ≃+ ZMod n)) :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
     Nonempty ((constantSheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).obj E ≅
       rootsOfUnitySheaf.{u, v} X n) :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
   by
   obtain ⟨e⟩ := hE
   exact ⟨(constantSheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).mapIso

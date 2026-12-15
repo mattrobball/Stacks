@@ -70,19 +70,21 @@ and `hQ`, Stacks 0E83), as
 * [Stacks Project, Tag 0ADD](https://stacks.math.columbia.edu/tag/0ADD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Nodal and smooth morphisms of algebraic spaces of relative dimension one -/
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **An at-worst-nodal morphism of relative dimension one has relative dimension one.** -/
@@ -97,7 +99,7 @@ theorem isAtWorstNodalOfRelativeDimensionOne_of_isSmooth {f : F ⟶ G}
     (hs : IsSmooth B S hS f) (hd : HasRelativeDimension 1 B S hS f) :
     IsAtWorstNodalOfRelativeDimensionOne B S hS f := by
   intro U V a b h ha hb hw
-  have hsm : Smooth ((BigFppfOver.toScheme B S hS).map h) := hs U V a b h ha hb hw
+  have hsm : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map h) := hs U V a b h ha hb hw
   have hdim : ∀ x : (BigFppfOver.toScheme B S hS).obj U,
       topologicalKrullDimAt (((BigFppfOver.toScheme B S hS).map h).fiber
           (((BigFppfOver.toScheme B S hS).map h) x))
@@ -134,7 +136,7 @@ theorem globalFunctionsYonedaRingEquiv_globalFunctionsMap {T T' : BigFppfOver B 
     (s : globalFunctions' B S hS (yoneda.obj T')) :
     globalFunctionsYonedaRingEquiv B S hS T
         (globalFunctionsMap B S hS (schemeSpaceMap g) s) =
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom
         (globalFunctionsYonedaRingEquiv B S hS T' s) :=
   globalFunctionsMap_val_chart B S hS (schemeSpaceMap g) (idEtaleChart B S hS T')
     (idEtaleChart B S hS T) g
@@ -145,52 +147,52 @@ end Space
 /-! ### Irreducible curves have no rational tails and no rational bridges -/
 
 /-- The closure of the complement of a closed subscheme supported everywhere is empty. -/
-theorem isEmpty_complementaryCurve_of_support_eq_univ {X : Scheme.{u}} (C : X.IdealSheafData)
+theorem isEmpty_complementaryCurve_of_support_eq_univ {X : AlgebraicGeometry.Scheme.{u}} (C : X.IdealSheafData)
     (hC : (C.support : Set X) = Set.univ) : IsEmpty (complementaryCurve C) := by
   have : IsEmpty C.support.compl := ⟨fun y => y.property (hC ▸ Set.mem_univ y.val)⟩
-  unfold complementaryCurve Scheme.Hom.image
-  rw [Scheme.ker_eq_top_of_isEmpty]
+  unfold complementaryCurve AlgebraicGeometry.Scheme.Hom.image
+  rw [AlgebraicGeometry.Scheme.ker_eq_top_of_isEmpty]
   infer_instance
 
 /-- An irreducible scheme has no irreducible component with nonempty complementary curve. -/
-private theorem false_of_mem_irreducibleComponents_of_nonempty {X : Scheme.{u}} [IrreducibleSpace X]
+private theorem false_of_mem_irreducibleComponents_of_nonempty {X : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace X]
     (C : X.IdealSheafData) (hcomp : (C.support : Set X) ∈ irreducibleComponents X)
     (hne : Nonempty (complementaryCurve C)) : False := by
   rw [irreducibleComponents_eq_singleton, Set.mem_singleton_iff] at hcomp
   exact (isEmpty_complementaryCurve_of_support_eq_univ C hcomp).false hne.some
 
 /-- An irreducible scheme over a field has no rational tail. -/
-theorem not_isRationalTail_of_irreducibleSpace (k : Type u) [Field k] (X : Scheme.{u})
-    [X.Over (Spec (.of k))] [IrreducibleSpace X] (C : X.IdealSheafData) :
+theorem not_isRationalTail_of_irreducibleSpace (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u})
+    [X.Over (AlgebraicGeometry.Spec (.of k))] [IrreducibleSpace X] (C : X.IdealSheafData) :
     ¬ IsRationalTail k X C := by
   rintro ⟨-, hcomp, hne, -⟩
   exact false_of_mem_irreducibleComponents_of_nonempty C hcomp hne
 
 /-- An irreducible scheme proper over a field has no rational bridge. -/
-theorem not_isRationalBridge_of_irreducibleSpace (k : Type u) [Field k] (X : Scheme.{u})
-    [X.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))] [IrreducibleSpace X]
+theorem not_isRationalBridge_of_irreducibleSpace (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u})
+    [X.Over (AlgebraicGeometry.Spec (.of k))] [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))] [IrreducibleSpace X]
     (C : X.IdealSheafData) : ¬ IsRationalBridge k X C := by
   rintro ⟨-, hcomp, hne, -⟩
   exact false_of_mem_irreducibleComponents_of_nonempty C hcomp hne
 
 /-- A smooth proper scheme over a field `k` with `H⁰(X, 𝒪_X) = k` is irreducible. -/
-theorem irreducibleSpace_of_smooth_of_isIso_appTop (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] [Smooth f]
-    (hf : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)) : IrreducibleSpace X := by
-  have : GeometricallyIrreducible f :=
+theorem irreducibleSpace_of_smooth_of_isIso_appTop (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f]
+    (hf : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)) : IrreducibleSpace X := by
+  have : AlgebraicGeometry.GeometricallyIrreducible f :=
     ((isIso_globalSections_tfae_geometricallyConnected_irreducible_integral k f
       (isGeometricallyNormal_of_smooth f)).out 1 3).1 hf
-  exact GeometricallyIrreducible.irreducibleSpace_of_subsingleton f
+  exact AlgebraicGeometry.GeometricallyIrreducible.irreducibleSpace_of_subsingleton f
 
 /- Instance search for pullbacks of presheaves on `BigFppfOver B S hS` times out under Lean
 v4.35.0; supply the functor-category instance. -/
 local instance (priority := high) hasPullbacks_presheaf_moduliSmoothCurvesStable
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   functorCategoryHasLimitsOfShape
 
 local instance (priority := high) hasPullback_presheaf_moduliSmoothCurvesStable
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {Y Z W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : Y ⟶ W) (g : Z ⟶ W) : HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit (cospan f g)
 
@@ -220,7 +222,7 @@ theorem exists_isPullback_fieldValuedPoint (F : CurveFamily B hZ)
       eqToHom h₁ ≫ k ≫ eqToHom h₂ = k := fun _ _ _ => by simp
   replace hfac : p.value = φ.baseMap := hfac.trans (hcancel _ _ _)
   have hspec : p.siteObject = integerSiteObject B hZ p.contained :=
-    congrArg Over.mk (ObjectProperty.hom_ext _ (specULiftZIsTerminal.hom_ext _ _))
+    congrArg Over.mk (ObjectProperty.hom_ext _ (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _))
   have hrep := isRepresentable_total_of_base_eq (K := p.carrier)
     ⟨p.siteObject, Gtotal, GtoBase, Gflat, Gproper, Gfp, Grel⟩
     (congrArg (BigFppfOver.toScheme B integerBase hZ).obj hspec)
@@ -245,7 +247,7 @@ theorem smooth_of_isPullback_fieldValuedPoint {F : CurveFamily B hZ}
     {V : BigFppfOver B integerBase hZ} {v : V ⟶ p.siteObject} {q : schemeSpace V ⟶ F.total}
     (hsq : IsPullback q (schemeSpaceMap v) F.toBase
       (schemeSpaceMap p.value)) :
-    Smooth ((BigFppfOver.toScheme B integerBase hZ).map v) :=
+    AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B integerBase hZ).map v) :=
   have h : MorphismProperty.IsStableUnderBaseChange
       (fun ⦃F G : AlgebraicSpaces B integerBase hZ⦄ (k : F ⟶ G) =>
         Space.IsSmooth B integerBase hZ k.hom) :=
@@ -258,18 +260,18 @@ theorem isProper_of_isPullback_fieldValuedPoint {F : CurveFamily B hZ}
     {V : BigFppfOver B integerBase hZ} {v : V ⟶ p.siteObject} {q : schemeSpace V ⟶ F.total}
     (hsq : IsPullback q (schemeSpaceMap v) F.toBase
       (schemeSpaceMap p.value)) :
-    IsProper ((BigFppfOver.toScheme B integerBase hZ).map v) := by
+    AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map v) := by
   have h₁ : Space.IsProper B integerBase hZ (yoneda.map v) :=
     (Space.isProper_isStableUnderBaseChange B integerBase hZ).of_isPullback hsq F.proper
   have : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B integerBase hZ)).IsStableUnderBaseChange :=
     ⟨fun hsq hg ↦ MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (P := @_root_.AlgebraicGeometry.IsProper)
       (hsq.map (BigFppfOver.toScheme B integerBase hZ)) hg⟩
   exact (MorphismProperty.relative_map_iff (F := yoneda)
     (P := MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B integerBase hZ))).mp
     ((Space.presheaf_isProper_iff B integerBase hZ (yoneda.map v)
       (isAlgebraicSpace_yoneda B integerBase hZ _) (isAlgebraicSpace_yoneda B integerBase hZ _)
@@ -283,7 +285,7 @@ theorem isIso_appTop_of_isPullback_fieldValuedPoint {F : CurveFamily B hZ}
     {V : BigFppfOver B integerBase hZ} {v : V ⟶ p.siteObject} {q : schemeSpace V ⟶ F.total}
     (hsq : IsPullback q (schemeSpaceMap v) F.toBase
       (schemeSpaceMap p.value)) :
-    IsIso ((Scheme.ΓSpecIso (.of p.carrier)).inv ≫
+    IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of p.carrier)).inv ≫
       ((BigFppfOver.toScheme B integerBase hZ).map v).appTop) := by
   have hb := hF (schemeSpace p.siteObject) (schemeSpaceMap p.value)
   let e := (AlgebraicSpaces.isPullback_fiberProduct B integerBase hZ F.toBase
@@ -296,8 +298,8 @@ theorem isIso_appTop_of_isPullback_fieldValuedPoint {F : CurveFamily B hZ}
     rw [he, Space.globalFunctionsMap_comp]
     exact (globalFunctionsMap_bijective_of_iso e.symm).comp hb
   have hΓ : Function.Bijective
-      (Scheme.Γ.map ((BigFppfOver.toScheme B integerBase hZ).map v).op).hom := by
-    have hcomm : ⇑(Scheme.Γ.map ((BigFppfOver.toScheme B integerBase hZ).map v).op).hom ∘
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B integerBase hZ).map v).op).hom := by
+    have hcomm : ⇑(AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B integerBase hZ).map v).op).hom ∘
           ⇑(Space.globalFunctionsYonedaRingEquiv B integerBase hZ p.siteObject) =
         ⇑(Space.globalFunctionsYonedaRingEquiv B integerBase hZ V) ∘
           ⇑(Space.globalFunctionsMap B integerBase hZ (schemeSpaceMap v)) :=
@@ -348,10 +350,10 @@ theorem isStableCurveFamilyOfGenus_of_isSmoothH0Family {g : ℕ} (hg : 2 ≤ g)
   have := irreducibleSpace_of_smooth_of_isIso_appTop p.carrier
     ((BigFppfOver.toScheme B integerBase hZ).map v)
     (CurveFamily.isIso_appTop_of_isPullback_fieldValuedPoint hF.2 hsq)
-  let : ((BigFppfOver.toScheme B integerBase hZ).obj V).Over (Spec (.of p.carrier)) :=
+  let : ((BigFppfOver.toScheme B integerBase hZ).obj V).Over (AlgebraicGeometry.Spec (.of p.carrier)) :=
     ⟨(BigFppfOver.toScheme B integerBase hZ).map v⟩
-  have hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).obj V ↘
-    Spec (.of p.carrier)) := ‹IsProper ((BigFppfOver.toScheme B integerBase hZ).map v)›
+  have hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).obj V ↘
+    AlgebraicGeometry.Spec (.of p.carrier)) := ‹AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map v)›
   refine ⟨?_, not_isRationalTail_of_irreducibleSpace p.carrier _, hproper,
     not_isRationalBridge_of_irreducibleSpace p.carrier _⟩
   rwa [h0E6V F hpre hgen p V v q.hom hsq']
@@ -404,3 +406,4 @@ theorem isOpen_dense_pointSet_moduliSmoothOfGenus_in_stableOfGenus_of_two_le (g 
 end AlgebraicGeometry
 
 end
+end Stacks

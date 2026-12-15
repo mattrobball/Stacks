@@ -13,10 +13,11 @@ agree, local injectivity of the comparison for every `τ`, and **Stacks 070S (1)
 (`AlgebraicGeometry.BigFppfOver.baseAssociatedModuleIsoPullbackSections`).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
-open scoped AlgebraicGeometry ChangeOfRings
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry ChangeOfRings
 
 universe u
 
@@ -24,7 +25,7 @@ namespace AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Restriction of a section of the presheaf-level pullback from the whole space to an open**,
 typed in the module of sections over that open.  Restriction in a presheaf of modules lands in a
@@ -319,12 +320,12 @@ public theorem isFppfCovering_zariskiEqualizerCover (F : S.Modules) (T : BigFppf
   change Presieve.map B.inclusion
     ((zariskiEqualizerCover B S hS F T t t' heq).map
       (Over.forget (B.obj hS))).presieve₀ ∈
-      Scheme.fppfPrecoverage.coverings _
+      AlgebraicGeometry.Scheme.fppfPrecoverage.coverings _
   rw [PreZeroHypercover.presieve₀, Presieve.map_ofArrows]
-  refine Scheme.zariskiPrecoverage_le_fppfPrecoverage _ ?_
-  rw [Scheme.zariskiPrecoverage, Scheme.ofArrows_mem_precoverage_iff]
+  refine AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fppfPrecoverage _ ?_
+  rw [AlgebraicGeometry.Scheme.zariskiPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
   refine ⟨fun z => ⟨⟨z⟩, ⟨⟨z, mem_zariskiEqualizerOpen B S hS F T t t' heq z⟩, rfl⟩⟩, fun i => ?_⟩
-  exact inferInstanceAs (IsOpenImmersion (zariskiEqualizerOpen B S hS F T t t' heq i.down).ι)
+  exact inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (zariskiEqualizerOpen B S hS F T t t' heq i.down).ι)
 
 /-- **The chosen opens of `AlgebraicGeometry.BigFppfOver.zariskiEqualizerCover` cover, for
 each of the five topologies.**  As for
@@ -339,15 +340,15 @@ public theorem mem_baseTopology_sieve₀_zariskiEqualizerCover (τ : SiteKind) (
     (zariskiEqualizerCover B S hS F T t t' heq).sieve₀ ∈ baseOverTopology B S hS τ T := by
   have hfppf : (((zariskiEqualizerCover B S hS F T t t' heq).map
       (Over.forget (B.obj hS))).map B.inclusion).presieve₀ ∈
-      (Scheme.precoverage (@Flat ⊓ @LocallyOfFinitePresentation)).coverings
+      (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)).coverings
         (B.inclusion.obj T.left) := by
     rw [PreZeroHypercover.presieve₀_map]
     exact isFppfCovering_zariskiEqualizerCover B S hS F T t t' heq
   rw [GrothendieckTopology.mem_over_iff, Sieve.overEquiv_ofArrows]
   exact sieve₀_mem_baseTopology_of_isOpenImmersion B τ
     ((zariskiEqualizerCover B S hS F T t t' heq).map (Over.forget (B.obj hS)))
-    ((Scheme.presieve₀_mem_precoverage_iff _).1 hfppf).1
-    (fun i => inferInstanceAs (IsOpenImmersion
+    ((AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff _).1 hfppf).1
+    (fun i => inferInstanceAs (AlgebraicGeometry.IsOpenImmersion
       (zariskiEqualizerOpen B S hS F T t t' heq i.down).ι))
 
 /-- **The comparison of Stacks 070S (1) is locally injective, for every one of the five
@@ -447,3 +448,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

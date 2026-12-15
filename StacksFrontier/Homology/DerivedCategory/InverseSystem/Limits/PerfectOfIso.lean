@@ -22,7 +22,8 @@ isomorphisms `Pₙ ≅ Kₙ` (restricted to `A`) compatible with the transitions
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 namespace CategoryTheory.Pretriangulated
 
@@ -51,7 +52,7 @@ theorem exists_mem_distTriang_pi_map_of_iso (P X : ℕ → C) [HasProduct P] [Ha
       inv_hom_id := Pi.hom_ext _ _ fun n => by simp }
   have ht : ∀ n : ℕ, t n ≫ (ψ n).inv = (ψ (n + 1)).inv ≫ s n := fun n => by
     rw [Iso.comp_inv_eq, Category.assoc, hψ, Iso.inv_hom_id_assoc]
-  refine ⟨e.inv ≫ δ, isomorphic_distinguished _ hT _
+  refine ⟨e.inv ≫ δ, Pretriangulated.isomorphic_distinguished _ hT _
     (Triangle.isoMk _ _ (Iso.refl _) e.symm e.symm ?_ ?_ ?_)⟩
   · exact Pi.hom_ext _ _ fun n => by simp [e]
   · exact Pi.hom_ext _ _ fun n => by simp [e, ht]
@@ -77,7 +78,7 @@ the base change map adjoint to `K ⟶ Pₙ ≅ Kₙ` is an isomorphism for every
 theorem isPerfect_and_isIso_derivedBaseChangeComparison_of_iso (hc : IsLimit c)
     (hSurjective : ∀ n : ℕ, Function.Surjective (A.map (homOfLE (Nat.le_succ n)).op).hom)
     (hLocallyNilpotent : ∀ n : ℕ,
-      (RingHom.ker (A.map (homOfLE (Nat.le_succ n)).op).hom).IsLocallyNilpotent)
+      (Ideal.IsLocallyNilpotent (RingHom.ker (A.map (homOfLE (Nat.le_succ n)).op).hom)))
     (hPerfect : ∀ n : ℕ, StacksDraft.ringIsPerfect (Kₙ n))
     (hBaseChange : ∀ n : ℕ, IsIso (derivedBaseChangeComparison.{u, u, u}
       (A.map (homOfLE (Nat.le_succ n)).op).hom (φ n)))
@@ -98,7 +99,7 @@ theorem isPerfect_and_isIso_derivedBaseChangeComparison_of_iso (hc : IsLimit c)
     (StacksDraft.ringRestrictScalars (c.π.app (op n)).hom).obj (Kₙ n)
   have : HasProduct X := hasLimit_of_iso (F := Discrete.functor P) (G := Discrete.functor X)
     (Discrete.natIso fun i => ψ i.as)
-  obtain ⟨δ', hT'⟩ := exists_mem_distTriang_pi_map_of_iso P X s _ ψ hψ p δ hT
+  obtain ⟨δ', hT'⟩ := CategoryTheory.Pretriangulated.exists_mem_distTriang_pi_map_of_iso P X s _ ψ hψ p δ hT
   have h := derivedLimit_isPerfect_and_baseChange_iso.{u, u} A c hc Kₙ φ hSurjective
     hLocallyNilpotent (Or.inl hPerfect) hBaseChange K (p ≫ Limits.Pi.map fun n => (ψ n).hom) δ' hT'
   refine ⟨h.1, fun n => ?_⟩
@@ -107,3 +108,4 @@ theorem isPerfect_and_isIso_derivedBaseChangeComparison_of_iso (hc : IsLimit c)
   exact e ▸ h.2 n
 
 end StacksDraft.DerivedInverseLimit
+end Stacks

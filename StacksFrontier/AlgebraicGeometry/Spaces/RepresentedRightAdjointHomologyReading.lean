@@ -38,6 +38,7 @@ relative dualizing complex agrees with the relative dualizing complex of Duality
 * [Stacks Project, Tag 0E6N](https://stacks.math.columbia.edu/tag/0E6N)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedZariskiModulePullback
 attribute [local instance]
   AlgebraicGeometry.Space.preservesFiniteColimits_representedZariskiModulePullback
@@ -53,11 +54,12 @@ attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 -- No global `HasDerivedCategory` instance applies to modules on small étale sites, which are not
 -- `SmallCategory`; at low priority the standard model chooses nothing where a global one exists.
@@ -65,7 +67,7 @@ attribute [local instance low] HasDerivedCategory.standard
 
 attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- **`ε^*` followed by the restriction to the Zariski site is the identity on quasi-coherent
 modules**: for a quasi-coherent `𝒪_{X_0}`-module `F`, the restriction of `ε^* F` to the Zariski
@@ -124,7 +126,7 @@ The inverse of the comparison of the standard and the locally small model of `D(
 takes the structure sheaf placed in degree zero to the structure sheaf placed in degree zero:
 both models localize the same category of complexes, and the comparison matches the two
 localization functors on the nose. -/
-def grothendieckModelEquivInverseStructureSheafIso (X : Scheme.{u}) :
+def grothendieckModelEquivInverseStructureSheafIso (X : AlgebraicGeometry.Scheme.{u}) :
     (Stacks.Injectives.grothendieckModelEquiv.{u} X.Modules).inverse.obj
         ((DerivedCategory.singleFunctor X.Modules 0).obj (SheafOfModules.unit X.ringCatSheaf)) ≅
       (@DerivedCategory.singleFunctor X.Modules _ _ (HasDerivedCategory.standard _) 0).obj
@@ -149,7 +151,7 @@ def representedZariskiPullbackUnitIso :
         (smallEtaleRingedSite B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)).O) :=
   (Stacks.Sheaves.RingedToposModules.pullbackModulesObjUnitIso
     (X := smallEtaleRingedTopos B S hS (representedSpace U))
-    (Y := (representedSchemeRepresentedZariskiRingedToposHom B S hS U).zariskiRingedTopos)
+    (Y := (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS U)))
     (representedZariskiRingedToposHomRepresentedZariskiRingedToposHom B S hS U).toModulesHom).symm
 
 open scoped Stacks.StandardDerivedModel in
@@ -171,7 +173,7 @@ def representedEquivalenceStructureSheafIso :
 
 section RightAdjoint
 
-variable {B S hS} (hZ : B.Contains (⊤_ Scheme.{u})) {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
+variable {B S hS} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
   (hXqc : IsQuasiCompactSpace B S hS (yoneda.obj T'))
   (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ (yoneda.obj T'))
   (hYqc : IsQuasiCompactSpace B S hS (yoneda.obj T))
@@ -221,3 +223,4 @@ end RightAdjoint
 end AlgebraicGeometry.Space
 
 end
+end Stacks

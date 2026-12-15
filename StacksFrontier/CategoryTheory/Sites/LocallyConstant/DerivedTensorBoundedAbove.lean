@@ -239,7 +239,7 @@ variable {A B D : Type*} [Category* A] [Category* B] [Category* D]
 /-- A weak Serre class is closed under finite coproducts: it contains zero, is closed under
 isomorphism, and contains the biproduct of any two of its objects. -/
 theorem isClosedUnderFiniteCoproducts_of_isWeakSerreClass {E : Type*} [Category* E] [Abelian E]
-    (W : ObjectProperty E) [W.IsWeakSerreClass] : W.IsClosedUnderFiniteCoproducts := by
+    (W : ObjectProperty E) [(CategoryTheory.ObjectProperty.IsWeakSerreClass W)] : W.IsClosedUnderFiniteCoproducts := by
   have : W.IsClosedUnderBinaryCoproducts :=
     ObjectProperty.IsClosedUnderColimitsOfShape.mk' (fun _ ⟨F, hF⟩ => W.prop_of_iso
       ((biprod.isoCoprod _ _).trans (HasColimit.isoOfNatIso (diagramIsoPair F)).symm)

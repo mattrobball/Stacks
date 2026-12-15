@@ -31,10 +31,11 @@ reflect, whereas the criterion asks only for a lift in `𝓕`.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u w u₁ v₁ u₂ v₂ u₃ v₃
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -67,3 +68,4 @@ public theorem isSmooth_of_differential_surjective_of_comp
 end
 
 end Deformation
+end Stacks

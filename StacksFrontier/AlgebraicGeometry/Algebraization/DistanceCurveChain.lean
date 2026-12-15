@@ -72,7 +72,7 @@ open AlgebraicGeometry TopologicalSpace
 
 universe u
 
-open TopologicalSpace.IrreducibleCloseds (closureSingleton coe_closureSingleton)
+open _root_.Stacks.TopologicalSpace.IrreducibleCloseds (closureSingleton coe_closureSingleton)
 
 namespace Stacks.Algebraization
 
@@ -177,14 +177,14 @@ private lemma sum_ite_le_last' {n : ℕ} (g : Fin n → ℤ) :
 variable {Y : Scheme.{u}}
 
 /-- The generic point of the `i`-th lower endpoint of a zigzag. -/
-public def lowerGenericPoint [IsNoetherian Y] {Z : Closeds Y} {y : Y}
+public def lowerGenericPoint [AlgebraicGeometry.IsNoetherian Y] {Z : Closeds Y} {y : Y}
     (s : DistanceSystem Y Z y) (i : Fin (s.k + 1)) : Y :=
   (s.V i).isIrreducible'.genericPoint
 
 /-- **The telescoping identity.** For every index `i` of a zigzag from `Z` to `y`, the tail
 `cᵢ + ⋯ + cₖ − bᵢ − ⋯ − bₖ₋₁` equals `δ(y) − δ(vᵢ)`, where `vᵢ` is the generic point of `Vᵢ`.
 The upper endpoints cancel in pairs. -/
-public theorem DistanceSystem.sum_sub_eq [IsNoetherian Y] (δ : DimensionFunction Y)
+public theorem DistanceSystem.sum_sub_eq [AlgebraicGeometry.IsNoetherian Y] (δ : TopologicalSpace.DimensionFunction Y)
     {Z : Closeds Y} {y : Y} (s : DistanceSystem Y Z y) (i : Fin (s.k + 1)) :
     (∑ j : Fin (s.k + 1), if i.val ≤ j.val then (s.upCodimension j : ℤ) else 0) -
       (∑ j : Fin s.k, if i.val ≤ j.val then (s.downCodimension j : ℤ) else 0) =
@@ -242,7 +242,7 @@ public theorem DistanceSystem.sum_sub_eq [IsNoetherian Y] (δ : DimensionFunctio
 
 /-- **The weight of a zigzag.** It is `k + maxᵢ (δ(y) − δ(vᵢ))`, where `vᵢ` is the generic
 point of the `i`-th lower endpoint. -/
-public theorem DistanceSystem.weight_eq_add_sup [IsNoetherian Y] (δ : DimensionFunction Y)
+public theorem DistanceSystem.weight_eq_add_sup [AlgebraicGeometry.IsNoetherian Y] (δ : TopologicalSpace.DimensionFunction Y)
     {Z : Closeds Y} {y : Y} (s : DistanceSystem Y Z y) :
     s.weight = s.k + (Finset.univ : Finset (Fin (s.k + 1))).sup
       (fun i => (δ y - δ (lowerGenericPoint s i)).toNat) := by
@@ -265,7 +265,7 @@ public theorem DistanceSystem.weight_eq_add_sup [IsNoetherian Y] (δ : Dimension
 
 /-- A dimension function vanishing at the closed points of a Jacobson scheme is nonnegative:
 every point specializes to a closed point. -/
-public theorem dimensionFunction_nonneg [JacobsonSpace Y] (δ : DimensionFunction Y)
+public theorem dimensionFunction_nonneg [JacobsonSpace Y] (δ : TopologicalSpace.DimensionFunction Y)
     (hδ : ∀ p : Y, IsClosed ({p} : Set Y) → δ p = 0) (x : Y) : 0 ≤ δ x := by
   obtain ⟨p, hpmem, hpcl⟩ := nonempty_inter_closedPoints
     (Set.singleton_nonempty x).closure isClosed_closure.isLocallyClosed
@@ -302,7 +302,7 @@ private lemma mem_connectedComponent_of_curveChain {z y : Y}
 
 /-- The distance from a closed point `z` is at most the supremum over a zigzag from `z` to `y`
 of the quantities `δ(y) − δ(vᵢ)`, as `v₀ = z` and `δ(z) = 0`. -/
-private lemma toNat_le_sup_lowerGenericPoint [IsNoetherian Y] (δ : DimensionFunction Y)
+private lemma toNat_le_sup_lowerGenericPoint [AlgebraicGeometry.IsNoetherian Y] (δ : TopologicalSpace.DimensionFunction Y)
     (hδ : ∀ p : Y, IsClosed ({p} : Set Y) → δ p = 0) {z y : Y} (hz : IsClosed ({z} : Set Y))
     (s : DistanceSystem Y (⟨{z}, hz⟩ : Closeds Y) y) :
     (δ y).toNat ≤ (Finset.univ : Finset (Fin (s.k + 1))).sup
@@ -320,8 +320,8 @@ to `y` by `δ(y) + t`.
 
 The curve condition is not used: the bound holds for a chain of arbitrary integral closed
 subschemes, which is the inequality of Stacks Remark 0EJ0. -/
-public theorem distanceFunction_le_of_curveChain [IsNoetherian Y] [JacobsonSpace Y]
-    (δ : DimensionFunction Y) (hδ : ∀ p : Y, IsClosed ({p} : Set Y) → δ p = 0)
+public theorem distanceFunction_le_of_curveChain [AlgebraicGeometry.IsNoetherian Y] [JacobsonSpace Y]
+    (δ : TopologicalSpace.DimensionFunction Y) (hδ : ∀ p : Y, IsClosed ({p} : Set Y) → δ p = 0)
     (z y : Y) (hz : IsClosed ({z} : Set Y)) (c : CurveChain Y z (closure {y})) :
     distanceFunction Y (⟨{z}, hz⟩ : Closeds Y) y ≤ ((δ y).toNat : ℕ∞) + c.length := by
   classical
@@ -396,8 +396,8 @@ closed point of `closure {y}`.
 
 This is one of the two bounds of the closing sentence of the example; the equality is
 `distanceFunction_eq_topologicalKrullDim_add_curveChainDistance`, which carries the tag. -/
-public theorem distanceFunction_le_add_curveChainDistance [IsNoetherian Y] [JacobsonSpace Y]
-    (δ : DimensionFunction Y) (hδ : ∀ p : Y, IsClosed ({p} : Set Y) → δ p = 0)
+public theorem distanceFunction_le_add_curveChainDistance [AlgebraicGeometry.IsNoetherian Y] [JacobsonSpace Y]
+    (δ : TopologicalSpace.DimensionFunction Y) (hδ : ∀ p : Y, IsClosed ({p} : Set Y) → δ p = 0)
     (z y : Y) (hz : IsClosed ({z} : Set Y)) :
     distanceFunction Y (⟨{z}, hz⟩ : Closeds Y) y ≤
       ((δ y).toNat : ℕ∞) + curveChainDistance Y z (closure {y}) := by
@@ -408,8 +408,8 @@ public theorem distanceFunction_le_add_curveChainDistance [IsNoetherian Y] [Jaco
 
 /-- Every zigzag from a closed point `z` to `y` has weight at least `δ(y) + k`, where `k` is
 its number of descending legs. -/
-public theorem add_distanceSystem_k_le_weight [IsNoetherian Y] [JacobsonSpace Y]
-    (δ : DimensionFunction Y) (hδ : ∀ p : Y, IsClosed ({p} : Set Y) → δ p = 0)
+public theorem add_distanceSystem_k_le_weight [AlgebraicGeometry.IsNoetherian Y] [JacobsonSpace Y]
+    (δ : TopologicalSpace.DimensionFunction Y) (hδ : ∀ p : Y, IsClosed ({p} : Set Y) → δ p = 0)
     (z y : Y) (hz : IsClosed ({z} : Set Y))
     (s : DistanceSystem Y (⟨{z}, hz⟩ : Closeds Y) y) :
     (δ y).toNat + s.k ≤ s.weight := by
@@ -420,8 +420,8 @@ public theorem add_distanceSystem_k_le_weight [IsNoetherian Y] [JacobsonSpace Y]
 /-- **Stacks Project, Tag 0EJ1, closing sentence, lower bound.** The distance from a closed point
 `z` to `y` is at least `δ(y)` plus the least number of descending legs of a zigzag from `z` to
 `y`. -/
-public theorem add_le_distanceFunction [IsNoetherian Y] [JacobsonSpace Y]
-    (δ : DimensionFunction Y) (hδ : ∀ p : Y, IsClosed ({p} : Set Y) → δ p = 0)
+public theorem add_le_distanceFunction [AlgebraicGeometry.IsNoetherian Y] [JacobsonSpace Y]
+    (δ : TopologicalSpace.DimensionFunction Y) (hδ : ∀ p : Y, IsClosed ({p} : Set Y) → δ p = 0)
     (z y : Y) (hz : IsClosed ({z} : Set Y)) :
     ((δ y).toNat : ℕ∞) + (⨅ s : DistanceSystem Y (⟨{z}, hz⟩ : Closeds Y) y, (s.k : ℕ∞)) ≤
       distanceFunction Y (⟨{z}, hz⟩ : Closeds Y) y := by
@@ -549,16 +549,16 @@ On a scheme of finite type over a field such a `δ` is the usual dimension funct
 equality with that function written out. -/
 public theorem distanceFunction_eq_add_curveChainDistance
     {k : Type u} [Field k] (f : Y ⟶ Spec (CommRingCat.of k))
-    [LocallyOfFiniteType f] [QuasiCompact f] (δ : DimensionFunction Y)
+    [LocallyOfFiniteType f] [QuasiCompact f] (δ : TopologicalSpace.DimensionFunction Y)
     (hδ : ∀ p : Y, IsClosed ({p} : Set Y) → δ p = 0)
     (z y : Y) (hz : IsClosed ({z} : Set Y)) :
-    let : IsNoetherian Y :=
+    let : AlgebraicGeometry.IsNoetherian Y :=
       { toIsLocallyNoetherian := LocallyOfFiniteType.isLocallyNoetherian f
         toCompactSpace := QuasiCompact.compactSpace_of_compactSpace f }
     distanceFunction Y (⟨{z}, hz⟩ : Closeds Y) y =
       ((δ y).toNat : ℕ∞) + curveChainDistance Y z (closure {y}) := by
   classical
-  let : IsNoetherian Y :=
+  let : AlgebraicGeometry.IsNoetherian Y :=
     { toIsLocallyNoetherian := LocallyOfFiniteType.isLocallyNoetherian f
       toCompactSpace := QuasiCompact.compactSpace_of_compactSpace f }
   let : JacobsonSpace Y := LocallyOfFiniteType.jacobsonSpace f
@@ -590,7 +590,7 @@ curves connecting z to a closed point of the closure of {y}."]
 public theorem distanceFunction_eq_topologicalKrullDim_add_curveChainDistance
     {k : Type u} [Field k] (f : Y ⟶ Spec (CommRingCat.of k))
     [LocallyOfFiniteType f] [QuasiCompact f] (z y : Y) (hz : IsClosed ({z} : Set Y)) :
-    let : IsNoetherian Y :=
+    let : AlgebraicGeometry.IsNoetherian Y :=
       { toIsLocallyNoetherian := LocallyOfFiniteType.isLocallyNoetherian f
         toCompactSpace := QuasiCompact.compactSpace_of_compactSpace f }
     ((distanceFunction Y (⟨{z}, hz⟩ : Closeds Y) y : ℕ∞) : WithBot ℕ∞) =
@@ -599,20 +599,20 @@ public theorem distanceFunction_eq_topologicalKrullDim_add_curveChainDistance
   intro
   let : Algebra k (Y.residueField y) := CurveThroughPoints.residueAlgebra f y
   have hδ : ∀ p : Y, IsClosed ({p} : Set Y) →
-      residueFieldTrdegDimensionFunction k Y f p = 0 := fun p hp => by
-    change ((natTrdegResidueField k Y f p : ℕ) : ℤ) = 0
-    rw [natTrdegResidueField_eq_zero_of_isClosed k Y f p hp]
+      AlgebraicGeometry.residueFieldTrdegDimensionFunction k Y f p = 0 := fun p hp => by
+    change ((AlgebraicGeometry.natTrdegResidueField k Y f p : ℕ) : ℤ) = 0
+    rw [AlgebraicGeometry.natTrdegResidueField_eq_zero_of_isClosed k Y f p hp]
     rfl
   have h := distanceFunction_eq_add_curveChainDistance f
-    (residueFieldTrdegDimensionFunction k Y f) hδ z y hz
-  rw [h, topologicalKrullDim_closure_singleton_eq_trdeg k Y f y]
-  have : FinTrdeg k (Y.residueField y) := residueField_finTrdeg k f y
+    (AlgebraicGeometry.residueFieldTrdegDimensionFunction k Y f) hδ z y hz
+  rw [h, AlgebraicGeometry.topologicalKrullDim_closure_singleton_eq_trdeg k Y f y]
+  have : FinTrdeg k (Y.residueField y) := AlgebraicGeometry.residueField_finTrdeg k f y
   have hfin : Algebra.trdeg k (Y.residueField y) < Cardinal.aleph0 :=
     trdeg_lt_aleph0 k _
-  change (((((natTrdegResidueField k Y f y : ℕ) : ℤ).toNat : ℕ∞) +
+  change (((((AlgebraicGeometry.natTrdegResidueField k Y f y : ℕ) : ℤ).toNat : ℕ∞) +
       curveChainDistance Y z (closure {y}) : ℕ∞) : WithBot ℕ∞) = _
   rw [Int.toNat_natCast]
-  have hcast : ((natTrdegResidueField k Y f y : ℕ) : ℕ∞) =
+  have hcast : ((AlgebraicGeometry.natTrdegResidueField k Y f y : ℕ) : ℕ∞) =
       Cardinal.toENat (Algebra.trdeg k (Y.residueField y)) := by
     change ((Cardinal.toNat (Algebra.trdeg k (Y.residueField y)) : ℕ) : ℕ∞) = _
     exact Cardinal.natCast_eq_toENat.mpr (Cardinal.cast_toNat_of_lt_aleph0 hfin)

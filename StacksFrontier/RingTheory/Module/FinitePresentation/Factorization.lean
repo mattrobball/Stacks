@@ -333,7 +333,7 @@ open TensorProduct
 `g : P' → M` with `f = g ∘ f'` such that `x` is killed by `f' ⊗ id_Q`. -/
 @[stacks 059L "The kernel conditions are elementwise, `x` being a single element; `f` factors
 through `f'` by the pinned equation `f = g ∘ₗ f'`."]
-public theorem LinearMap.exists_finitePresentation_factorization_of_rTensor_apply_eq_zero
+public theorem _root_.Stacks.LinearMap.exists_finitePresentation_factorization_of_rTensor_apply_eq_zero
     {R : Type u} [CommRing R] [Small.{v} R] {P M : Type v} {Q : Type w} [AddCommGroup P]
     [Module R P] [AddCommGroup M] [Module R M] [AddCommGroup Q] [Module R Q]
     [Module.FinitePresentation R P] (f : P →ₗ[R] M) {x : P ⊗[R] Q}

@@ -162,9 +162,9 @@ for a coherent module on a proper scheme over a field.
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -178,18 +178,18 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsPro
 
 section Linearity
 
-variable [Linear k X.Modules] [Functor.Linear k (globalSectionsOver f)]
+variable [Linear k X.Modules] [Functor.Linear k (Stacks.AlgebraicGeometry.globalSectionsOver f)]
 
 omit [IsProper f] in
 /-- **`Hⁿ(X, a • 𝟙) = a • 𝟙`.** Sheaf cohomology over the base field is the degree-`n`
 hypercohomology of the module placed in degree zero, and both the inclusion in degree zero and
 `RΓ(X, -) ⋙ Hⁿ` are `k`-linear, so the composite sends `a • 𝟙` to `a • 𝟙`. -/
-public theorem cohomologyOverFieldMap_smul_id (F : X.Modules) (n : ℕ) (a : k) :
-    cohomologyOverFieldMap k f (a • 𝟙 F) n = a • 𝟙 (cohomologyOverField k f F n) := by
+public theorem _root_.Stacks.AlgebraicGeometry.cohomologyOverFieldMap_smul_id (F : X.Modules) (n : ℕ) (a : k) :
+    Stacks.AlgebraicGeometry.cohomologyOverFieldMap k f (a • 𝟙 F) n = a • 𝟙 (Stacks.AlgebraicGeometry.cohomologyOverField k f F n) := by
   have hnat :=
     Stacks.Duality.cohomologyOverFieldIsoDerivedCohomologyOverField_cohomologyOverFieldMap
       k f n (a • 𝟙 F)
-  have hmap : (DerivedCategory.singleFunctor X.Modules 0 ⋙ derivedGlobalSectionsOver f ⋙
+  have hmap : (DerivedCategory.singleFunctor X.Modules 0 ⋙ Stacks.AlgebraicGeometry.derivedGlobalSectionsOver f ⋙
       DerivedCategory.homologyFunctor (ModuleCat.{u} k) (n : ℤ)).map (a • 𝟙 F) =
       a • 𝟙 (Stacks.Duality.derivedCohomologyOverField f
         ((DerivedCategory.singleFunctor X.Modules 0).obj F) (n : ℤ)) := by
@@ -200,7 +200,7 @@ public theorem cohomologyOverFieldMap_smul_id (F : X.Modules) (n : ℕ) (a : k) 
   rw [Linear.comp_smul, Category.comp_id] at hnat
   have := hnat.trans (by rw [Linear.smul_comp, Category.id_comp] :
     a • (Stacks.Duality.cohomologyOverFieldIsoDerivedCohomologyOverField k f F n).hom =
-      (a • 𝟙 (cohomologyOverField k f F n)) ≫
+      (a • 𝟙 (Stacks.AlgebraicGeometry.cohomologyOverField k f F n)) ≫
         (Stacks.Duality.cohomologyOverFieldIsoDerivedCohomologyOverField k f F n).hom)
   exact (cancel_mono _).mp this
 
@@ -211,7 +211,7 @@ end AlgebraicGeometry
 namespace Stacks.Duality
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k)) [IsProper f]
-  [Linear k X.Modules] [Functor.Linear k (globalSectionsOver f)]
+  [Linear k X.Modules] [Functor.Linear k (AlgebraicGeometry.globalSectionsOver f)]
 
 /-- **Clause (5) of [Stacks, Tag 0BS2] commutes with the action of `k`.** Writing `a • φ` as
 `(a • 𝟙) ≫ φ` and applying `Stacks.Duality.clauseFiveAddEquiv_naturality` turns the scalar into
@@ -251,7 +251,7 @@ both in Curves/VanishingResults/DualizingSheafCohenMacaulay.lean
 -/
 public def clauseFiveLinearEquiv (hdim : topologicalKrullDim X ≤ (1 : WithBot ℕ∞))
     (F : X.Modules) (hF : F.IsQuasicoherent) :
-    (F ⟶ dualizingSheafOverField f) ≃ₗ[k] (cohomologyOverField k f F 1 →ₗ[k] k) where
+    (F ⟶ dualizingSheafOverField f) ≃ₗ[k] (AlgebraicGeometry.cohomologyOverField k f F 1 →ₗ[k] k) where
   __ := clauseFiveAddEquiv f hdim F hF
   map_smul' := clauseFiveAddEquiv_smul f hdim F hF
 
@@ -260,11 +260,11 @@ end Stacks.Duality
 namespace AlgebraicGeometry
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
-  [Linear k X.Modules] [Functor.Linear k (globalSectionsOver f)]
+  [Linear k X.Modules] [Functor.Linear k (Stacks.AlgebraicGeometry.globalSectionsOver f)]
 
 /-- **A morphism out of `𝒪_X` is its value on the section `1`.** The opens of a scheme have a
 terminal object, so a compatible family of sections is a section over `⊤`. -/
-public def unitHomEquivSectionsTop (M : X.Modules) :
+public def _root_.Stacks.AlgebraicGeometry.unitHomEquivSectionsTop (M : X.Modules) :
     (Stacks.Ample.unitModule X ⟶ M) ≃ Γ(M, ⊤) :=
   (SheafOfModules.unitHomEquiv M).trans
     (Stacks.SheafOfModules.FiniteTypeKernel.sectionsEquivOfTerminal M
@@ -274,13 +274,13 @@ public def unitHomEquivSectionsTop (M : X.Modules) :
 `AlgebraicGeometry.unitHomEquivSectionsTop`, and it is `k`-linear because `k`-linear global
 sections is a `k`-linear functor: evaluating its action on `a • φ` at the section `1` of `𝒪_X`
 is the required equality. -/
-public def unitHomLinearEquivGlobalSections (M : X.Modules) :
-    (Stacks.Ample.unitModule X ⟶ M) ≃ₗ[k] (globalSectionsOver f).obj M where
-  __ := unitHomEquivSectionsTop M
+public def _root_.Stacks.AlgebraicGeometry.unitHomLinearEquivGlobalSections (M : X.Modules) :
+    (Stacks.Ample.unitModule X ⟶ M) ≃ₗ[k] (Stacks.AlgebraicGeometry.globalSectionsOver f).obj M where
+  __ := Stacks.AlgebraicGeometry.unitHomEquivSectionsTop M
   map_add' φ ψ := rfl
   map_smul' a φ := by
-    have h : (globalSectionsOver f).map (a • φ) = a • (globalSectionsOver f).map φ :=
-      Functor.map_smul (globalSectionsOver f) a φ
+    have h : (Stacks.AlgebraicGeometry.globalSectionsOver f).map (a • φ) = a • (Stacks.AlgebraicGeometry.globalSectionsOver f).map φ :=
+      Functor.map_smul (Stacks.AlgebraicGeometry.globalSectionsOver f) a φ
     exact DFunLike.congr_fun (congrArg ConcreteCategory.hom h) _
 
 /-- **`H⁰(X, ℳ) ≃ₗ[k] Γ(X, ℳ)`**, with the target read at the spelling
@@ -288,31 +288,31 @@ public def unitHomLinearEquivGlobalSections (M : X.Modules) :
 `AlgebraicGeometry.cohomologyOverFieldZeroLinearIso` followed by the equality of functors
 `AlgebraicGeometry.sectionsOverBase_eq_globalSectionsOver`, which reconciles the two spellings
 `f.appLE ⊤ ⊤` and `f.appTop` of the structure map. -/
-public def cohomologyOverFieldZeroLinearEquivGlobalSectionsOver (M : X.Modules) :
-    cohomologyOverField k f M 0 ≃ₗ[k] (globalSectionsOver f).obj M :=
-  (cohomologyOverFieldZeroLinearIso k f M).toLinearEquiv.trans
+public def _root_.Stacks.AlgebraicGeometry.cohomologyOverFieldZeroLinearEquivGlobalSectionsOver (M : X.Modules) :
+    Stacks.AlgebraicGeometry.cohomologyOverField k f M 0 ≃ₗ[k] (Stacks.AlgebraicGeometry.globalSectionsOver f).obj M :=
+  (Stacks.AlgebraicGeometry.cohomologyOverFieldZeroLinearIso k f M).toLinearEquiv.trans
     (eqToIso (congrArg (fun G : X.Modules ⥤ ModuleCat.{u} k => G.obj M)
-      (sectionsOverBase_eq_globalSectionsOver f))).toLinearEquiv
+      (Stacks.AlgebraicGeometry.sectionsOverBase_eq_globalSectionsOver f))).toLinearEquiv
 
 omit [IsProper f] in
 /-- **`dim_k H⁰(X, ℳ) = dim_k Hom_{𝒪_X}(𝒪_X, ℳ)`.** -/
-public theorem finrank_cohomologyOverField_zero_eq_finrank_hom_unit (M : X.Modules) :
-    Module.finrank k (cohomologyOverField k f M 0) =
+public theorem _root_.Stacks.AlgebraicGeometry.finrank_cohomologyOverField_zero_eq_finrank_hom_unit (M : X.Modules) :
+    Module.finrank k (Stacks.AlgebraicGeometry.cohomologyOverField k f M 0) =
       Module.finrank k (Stacks.Ample.unitModule X ⟶ M) :=
-  ((cohomologyOverFieldZeroLinearEquivGlobalSectionsOver f M).trans
-    (unitHomLinearEquivGlobalSections f M).symm).finrank_eq
+  ((Stacks.AlgebraicGeometry.cohomologyOverFieldZeroLinearEquivGlobalSectionsOver f M).trans
+    (Stacks.AlgebraicGeometry.unitHomLinearEquivGlobalSections f M).symm).finrank_eq
 
 /-- **`dim_k Hom_{𝒪_X}(ℱ, ω_X) = dim_k H¹(X, ℱ)`** for a coherent quasi-coherent `ℱ` on a proper
 scheme of dimension at most one over a field: clause (5) of [Stacks, Tag 0BS2], read `k`-linearly
 and with the `k`-linear dual of a finite-dimensional space having the dimension of that
 space. -/
-public theorem finrank_hom_dualizingSheafOverField_eq_finrank_cohomologyOverField_one
+public theorem _root_.Stacks.AlgebraicGeometry.finrank_hom_dualizingSheafOverField_eq_finrank_cohomologyOverField_one
     (hdim : topologicalKrullDim X ≤ (1 : WithBot ℕ∞)) (F : X.Modules)
-    (hF : F.IsQuasicoherent) [F.IsCoherent] :
+    (hF : F.IsQuasicoherent) [(Stacks.Root.SheafOfModules.IsCoherent F)] :
     Module.finrank k (F ⟶ Stacks.Duality.dualizingSheafOverField f) =
-      Module.finrank k (cohomologyOverField k f F 1) := by
-  have : FiniteDimensional k (cohomologyOverField k f F 1) :=
-    finiteDimensional_cohomologyOverField_of_isProper k f F 1
+      Module.finrank k (Stacks.AlgebraicGeometry.cohomologyOverField k f F 1) := by
+  have : FiniteDimensional k (Stacks.AlgebraicGeometry.cohomologyOverField k f F 1) :=
+    Stacks.AlgebraicGeometry.finiteDimensional_cohomologyOverField_of_isProper k f F 1
   rw [(Stacks.Duality.clauseFiveLinearEquiv f hdim F hF).finrank_eq]
   exact Subspace.dual_finrank_eq
 
@@ -347,17 +347,17 @@ binders without proving it, so each proves strictly less than the tag says. Clau
 nowhere: it rests on the dualizing character of f^x(O_Spec k), whose one remaining input is Tag
 0AA1 together with the main claim of Tag 0BV2
 -/
-public theorem finrank_cohomologyOverField_zero_dualizingSheafOverField_eq_finrank_one_unit
+public theorem _root_.Stacks.AlgebraicGeometry.finrank_cohomologyOverField_zero_dualizingSheafOverField_eq_finrank_one_unit
     (hdim : topologicalKrullDim X ≤ (1 : WithBot ℕ∞)) :
-    Module.finrank k (cohomologyOverField k f (Stacks.Duality.dualizingSheafOverField f) 0) =
-      Module.finrank k (cohomologyOverField k f (Stacks.Ample.unitModule X) 1) := by
-  let := Scheme.Modules.linearOverBase f
-  let : Functor.Linear k (globalSectionsOver f) := globalSectionsOver_linear_linearOverBase f
+    Module.finrank k (Stacks.AlgebraicGeometry.cohomologyOverField k f (Stacks.Duality.dualizingSheafOverField f) 0) =
+      Module.finrank k (Stacks.AlgebraicGeometry.cohomologyOverField k f (Stacks.Ample.unitModule X) 1) := by
+  let := Stacks.AlgebraicGeometry.Scheme.Modules.linearOverBase f
+  let : Functor.Linear k (Stacks.AlgebraicGeometry.globalSectionsOver f) := Stacks.AlgebraicGeometry.globalSectionsOver_linear_linearOverBase f
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  let : (Stacks.Ample.unitModule X).IsCoherent :=
+  let : (Stacks.Root.SheafOfModules.IsCoherent (Stacks.Ample.unitModule X)) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent X
-  rw [finrank_cohomologyOverField_zero_eq_finrank_hom_unit f,
-    finrank_hom_dualizingSheafOverField_eq_finrank_cohomologyOverField_one f hdim
+  rw [Stacks.AlgebraicGeometry.finrank_cohomologyOverField_zero_eq_finrank_hom_unit f,
+    Stacks.AlgebraicGeometry.finrank_hom_dualizingSheafOverField_eq_finrank_cohomologyOverField_one f hdim
       (Stacks.Ample.unitModule X)
       (Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit X)]
 

@@ -86,13 +86,14 @@ functoriality equations `completionMap_id`, `completionMap_comp`, `completionNat
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Formal objects of a category cofibered in groupoids -/
 
 section
-open CategoryTheory
-open IsLocalRing
+open _root_.CategoryTheory
+open _root_.IsLocalRing
 universe u v w uF vF
 
 
@@ -428,7 +429,7 @@ end
 /-! ### Completion of a category cofibered in groupoids -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w uF vF
 
 
@@ -453,7 +454,7 @@ public lemma map_comp_eq_of_lifts
 
 private lemma hom_ext_of_fibered
     {C D : Type*} [Category C] [Category D] (q : C ⥤ D)
-    (hq : q.IsFiberedInGroupoids) {x y z : C} (φ : y ⟶ x)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) {x y z : C} (φ : y ⟶ x)
     (a b : z ⟶ y) (hmap : q.map a = q.map b) (hcomp : a ≫ φ = b ≫ φ) : a = b := by
   obtain ⟨c, hc, huniq⟩ := hq.unique_lift φ (a ≫ φ) (q.map a) (by simp)
   exact huniq a ⟨rfl, rfl⟩ |>.trans (huniq b ⟨hmap.symm, hcomp.symm⟩).symm
@@ -465,7 +466,7 @@ private lemma isHomLift_of_op_eqToHom
     (d : Opposite.op (p.obj y) ⟶ Opposite.op (p.obj x))
     (hd : d = eqToHom (congrArg Opposite.op hy) ≫ f.op ≫ eqToHom (congrArg Opposite.op hx).symm)
     [p.op.IsHomLift d φ.op] : p.IsHomLift f φ := by
-  have : p.IsHomLift d.unop φ := isHomLift_unop p d φ.op
+  have : p.IsHomLift d.unop φ := CategoryTheory.isHomLift_unop p d φ.op
   refine IsHomLift.of_fac' p f φ hx hy ?_
   simpa [hd] using (IsHomLift.fac p d.unop φ).symm
 
@@ -506,7 +507,7 @@ public theorem formalObjectProjection_isCofiberedInGroupoids
           have hXt := X.unop.transition_lift n
           have h0 := happUnop n
           have h1 := happUnop (n + 1)
-          let := isHomLift_op p
+          let := CategoryTheory.isHomLift_op p
             ((AdicTruncation.transitionNat n).app X.unop.base)
             (X.unop.transition n)
           let : p.op.IsHomLift
@@ -558,9 +559,9 @@ public theorem formalObjectProjection_isCofiberedInGroupoids
       hp.unique_lift (φ.unop.app n).op (ψ.unop.app n).op (d n) (by
         let := φ.unop.app_lift n
         let := ψ.unop.app_lift n
-        let := isHomLift_op p
+        let := CategoryTheory.isHomLift_op p
           ((AdicTruncation.functor n).map φ.unop.base) (φ.unop.app n)
-        let := isHomLift_op p
+        let := CategoryTheory.isHomLift_op p
           ((AdicTruncation.functor n).map ψ.unop.base) (ψ.unop.app n)
         apply map_comp_eq_of_lifts p.op
           ((AdicTruncation.functor n).map φ.unop.base).op
@@ -627,7 +628,7 @@ public theorem formalObjectProjection_isCofiberedInGroupoids
         apply huniq n
         constructor
         · let := χ'.unop.app_lift n
-          have := isHomLift_op p
+          have := CategoryTheory.isHomLift_op p
             ((AdicTruncation.functor n).map χ'.unop.base) (χ'.unop.app n)
           have hb' : χ'.unop.base = b := by
             simpa [b] using congrArg Quiver.Hom.unop hχ'.1
@@ -643,7 +644,7 @@ end
 /-! ### Completion of a morphism of cofibered categories -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w uF vF uG vG uH vH
 
 
@@ -823,7 +824,7 @@ end
 /-! ### Completion of a two-morphism -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w uF vF uG vG
 
 
@@ -1026,3 +1027,4 @@ public theorem completionNatTrans_comp
 end
 
 end Deformation
+end Stacks

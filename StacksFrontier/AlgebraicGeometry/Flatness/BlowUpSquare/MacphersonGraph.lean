@@ -55,40 +55,42 @@ statements as `AlgebraicGeometry.ComplexAndDivisorSituation.divisorComplement`, 
 * [Stacks Project, Tag 0F90](https://stacks.math.columbia.edu/tag/0F90)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits StrictlyPerfect RingedSpaceModuleAdjunction
+open _root_.CategoryTheory _root_.CategoryTheory.Limits StrictlyPerfect RingedSpaceModuleAdjunction
 
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u
 
 namespace AlgebraicGeometry.ComplexAndDivisorSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 /-- The projection `𝐏¹_ℤ ⟶ Spec ℤ`, composed with the terminal morphism, is flat. -/
 instance flat_terminalFrom_projectiveLine :
-    Flat (terminal.from (projectiveLine (ULift.{u} ℤ))) := by
-  rw [← terminal.comp_from (projectiveLine (ULift.{u} ℤ) ↘ Spec (.of (ULift.{u} ℤ)))]
-  have : IsIso (terminal.from (Spec (.of (ULift.{u} ℤ)))) :=
-    isIso_of_isTerminal (specULiftZIsTerminal.{u}) terminalIsTerminal _
+    AlgebraicGeometry.Flat (terminal.from (projectiveLine (ULift.{u} ℤ))) := by
+  rw [← terminal.comp_from (projectiveLine (ULift.{u} ℤ) ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))]
+  have : IsIso (terminal.from (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))) :=
+    isIso_of_isTerminal (AlgebraicGeometry.specULiftZIsTerminal.{u}) terminalIsTerminal _
   infer_instance
 
 /-- The projection `𝐏¹_X ⟶ X` is flat, being a base change of `𝐏¹_ℤ ⟶ Spec ℤ`. -/
 @[ega "IV 14.4.10" "(ii)"]
-instance flat_relativeProjectiveLine_over (X : Scheme.{u}) :
-    Flat (Stacks.Chow.relativeProjectiveLine X ↘ X) :=
-  MorphismProperty.of_isPullback (P := @Flat)
+instance flat_relativeProjectiveLine_over (X : AlgebraicGeometry.Scheme.{u}) :
+    AlgebraicGeometry.Flat (Stacks.Chow.relativeProjectiveLine X ↘ X) :=
+  MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Flat)
     (IsPullback.of_hasPullback (terminal.from X)
       (terminal.from (projectiveLine (ULift.{u} ℤ)))).flip
     inferInstance
 
-variable (X : Scheme.{u}) (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
+variable (X : AlgebraicGeometry.Scheme.{u}) (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
   (hE : RingedSpace.IsPerfect E)
 
 /-- The triple `(𝐏¹_X, (𝐏¹_X)_∞, Lp^*E)` of Situation 0F8S attached to a perfect object `E` of
@@ -146,7 +148,7 @@ theorem isIso_resLE_projectiveLineTriple :
   set S := projectiveLineTriple X E hE
   have hW : IsIso (S.goodBlowupToBase.resLE S.locallyFreeLocus
       (S.goodBlowupToBase ⁻¹ᵁ S.locallyFreeLocus) le_rfl) := by
-    rw [Scheme.Hom.resLE_eq_morphismRestrict]
+    rw [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict]
     exact S.isIso_morphismRestrict_goodBlowupToBase_locallyFreeLocus
   exact S.isGoodBlowup_goodBlowupToBase.isIso_resLE_sup_divisorComplement hW
     (preimage_cohomologyLocallyFreeOpen_le_locallyFreeLocus X E hE)
@@ -202,7 +204,7 @@ theorem exists_isLocallyBoundedFiniteLocallyFree_projectiveLineTriple
   have hrep' : ∃ ℳ : CochainComplex (OXMod.{u, u} S.X.toRingedSpace) ℤ,
       Stacks.Chow.IsLocallyBoundedFiniteLocallyFree ℳ ∧
         Nonempty ((@DerivedCategory.Q _ _ _ S.hasDerivedCategory).obj ℳ ≅ S.M) :=
-    ⟨((Scheme.Modules.pullback p).mapHomologicalComplex (ComplexShape.up ℤ)).obj P,
+    ⟨((AlgebraicGeometry.Scheme.Modules.pullback p).mapHomologicalComplex (ComplexShape.up ℤ)).obj P,
       Stacks.BlowUpComplexes.isLocallyBoundedFiniteLocallyFree_pullback p P hP,
       ⟨(Stacks.Cohomology.derivedPullbackIsoPullbackOfKFlat p.toLRSHom.toShHom P hkf).symm ≪≫
         (derivedPullback p.toLRSHom.toShHom).mapIso e⟩⟩
@@ -227,7 +229,7 @@ along `T → W_∞ → W`"]
 theorem exists_closedSubscheme_projectiveLineTriple :
     ∃ T : ((projectiveLineTriple X E hE).D.comap
         (projectiveLineTriple X E hE).goodBlowupToBase).subscheme.IdealSheafData,
-      LocallyOfFinitePresentation T.subschemeι ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation T.subschemeι ∧
       T.comap ((((projectiveLineTriple X E hE).D.comap
           (projectiveLineTriple X E hE).goodBlowupToBase).subschemeι ≫
           (projectiveLineTriple X E hE).goodBlowupToBase ≫
@@ -302,3 +304,4 @@ theorem exists_closedSubscheme_projectiveLineTriple :
 end AlgebraicGeometry.ComplexAndDivisorSituation
 
 end
+end Stacks

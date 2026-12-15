@@ -70,7 +70,7 @@ public theorem ker_cohomology_idealPowerQuotient_le
           (cokernel.π (C := X.Modules)
             (idealPowerMultiple (baseIdealSheaf A I f) n F).ι)).hom ≤
         I ^ (n - c) • (⊤ : Submodule A (cohomologyOverBase A f p F)) :=
-  have : F.IsCoherent := AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent hF
+  have : (Root.SheafOfModules.IsCoherent F) := AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent hF
   let ⟨c, hker, _, _⟩ :=
     exists_uniform_bound_cohomology_idealPowerQuotient_of_isProper A f I F hX p
   ⟨c, hker⟩

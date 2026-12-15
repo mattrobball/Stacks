@@ -48,9 +48,10 @@ projections to `T` on the nose.
 * [Stacks Project, Tag 02X2](https://stacks.math.columbia.edu/tag/02X2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -412,12 +413,12 @@ theorem isEquivalence_middleComparison :
       exact IsHomLift.map _ _
     · refine Hom.ext' ?_ ?_
       · simp only [middleComparison_obj_x, baseChangeSection_obj_x, middleMap_obj_x,
-          Iso.refl_hom, Functor.map_id, Category.id_comp, hPa, middleComparison_obj_y,
+          Iso.refl_hom, CategoryTheory.Functor.map_id, Category.id_comp, hPa, middleComparison_obj_y,
           middleComparison_obj_iso, comp_a, toBaseChange_obj_x, middleComparisonIso_hom_a,
           middleMap_map_a, D, j, jB]
         exact (Category.comp_id (𝟙 Py.x)).symm
       · simp only [middleComparison_obj_x, baseChangeSection_obj_y, middleMap_obj_y,
-          Iso.refl_hom, Functor.map_id, Category.id_comp, middleComparison_obj_y,
+          Iso.refl_hom, CategoryTheory.Functor.map_id, Category.id_comp, middleComparison_obj_y,
           middleComparison_obj_iso, comp_b, toBaseChange_obj_y, middleComparisonIso_hom_b,
           middleMap_map_b, D, j, jB]
         exact (Category.comp_id Piso.hom.b).symm.trans
@@ -428,3 +429,4 @@ end MiddleComparison
 end CategoryTheory.TwoFibreProductOver
 
 end
+end Stacks

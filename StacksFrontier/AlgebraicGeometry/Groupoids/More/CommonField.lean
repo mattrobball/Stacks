@@ -39,6 +39,7 @@ first pullback projection is that arrow.
 
 @[expose] public section
 
+namespace Stacks
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids
 
 universe u
@@ -226,3 +227,4 @@ public theorem exists_common_field_fiber_iso_mapping_point {S : Scheme.{u}}
     exact hcomp
 
 end AlgebraicGeometry
+end Stacks

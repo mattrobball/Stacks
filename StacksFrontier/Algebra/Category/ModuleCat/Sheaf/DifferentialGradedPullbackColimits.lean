@@ -51,11 +51,13 @@ of modules with the same section universe.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w w' t a m v u a' v' u'
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -95,3 +97,4 @@ end PullbackData
 end DifferentialGradedModule
 
 end SheafOfModules
+end Stacks

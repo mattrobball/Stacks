@@ -112,9 +112,10 @@ ringed topoi are `RingedSite.{u, u, u}`. See the implementation notes of
   [Stacks 00XC](https://stacks.math.columbia.edu/tag/00XC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 attribute [local implicit_reducible] MorphismOfTopoi.pushforwardRing
@@ -191,17 +192,17 @@ theorem exists_twoSided_isDenseSubsite_morphismOfSites (X Y : RingedSite.{u, u, 
       (_ : HasFiniteLimits C') (_ : HasFiniteLimits D') (_ : J'.Subcanonical)
       (_ : K'.Subcanonical) (_ : u.IsContinuous K' J')
       (_ : PreservesFiniteLimits u) (_ : RepresentablyFlat u)
-      (hu : u.IsMorphismOfSites K' J'),
+      (hu : (CategoryTheory.Functor.IsMorphismOfSites u K' J')),
       let X' : RingedSite.{u, u, u} :=
         { C := C', J := J',
-          O := (Functor.IsDenseSubsite.morphismOfTopoi X.J J' v).pushforwardRing.obj X.O }
+          O := (CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi X.J J' v).pushforwardRing.obj X.O }
       let Y' : RingedSite.{u, u, u} :=
         { C := D', J := K',
-          O := (Functor.IsDenseSubsite.morphismOfTopoi Y.J K' w).pushforwardRing.obj Y.O }
+          O := (CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi Y.J K' w).pushforwardRing.obj Y.O }
       let g : RingedToposHom X X' :=
-        { toToposHom := Functor.IsDenseSubsite.morphismOfTopoi X.J J' v, fSharp := 𝟙 _ }
+        { toToposHom := CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi X.J J' v, fSharp := 𝟙 _ }
       let e : RingedToposHom Y Y' :=
-        { toToposHom := Functor.IsDenseSubsite.morphismOfTopoi Y.J K' w, fSharp := 𝟙 _ }
+        { toToposHom := CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi Y.J K' w, fSharp := 𝟙 _ }
       g.toToposHom.pushforward.IsEquivalence ∧ e.toToposHom.pushforward.IsEquivalence ∧
         (∀ i, (g.toToposHom.pushforward.obj (F i)).obj.IsRepresentable) ∧
         (∀ j, (e.toToposHom.pushforward.obj (G j)).obj.IsRepresentable) ∧
@@ -216,10 +217,10 @@ theorem exists_twoSided_isDenseSubsite_morphismOfSites (X Y : RingedSite.{u, u, 
   refine ⟨C', instC', J', D', instD', K', v, w, u, instv, instw, hflC, hflD, hsubJ, hsubK, hcont,
     hpfl, hflat, hu, ?_⟩
   intro X' Y' g e
-  refine ⟨Functor.IsDenseSubsite.morphismOfTopoi_pushforward_isEquivalence X.J J' v,
-    Functor.IsDenseSubsite.morphismOfTopoi_pushforward_isEquivalence Y.J K' w, hrepF, hrepG, ?_⟩
+  refine ⟨CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi_pushforward_isEquivalence X.J J' v,
+    CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi_pushforward_isEquivalence Y.J K' w, hrepF, hrepG, ?_⟩
   obtain ⟨h, hh, -, hsq⟩ := exists_ringedHom_twoIso (X := X) (Y := Y') (C := C') (J := J')
-    (Functor.IsDenseSubsite.morphismOfTopoi X.J J' v) hu.morphismOfTopoi
+    (CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi X.J J' v) hu.morphismOfTopoi
     (RingedToposHom.comp (X := X) (Y := Y) (Z := Y') e f) iso.symm
   exact ⟨h, hh, hsq⟩
 
@@ -249,14 +250,14 @@ theorem exists_oneSided_isDenseSubsite_of_isEquivalence (X Y : RingedSite.{u, u,
       (_ : HasFiniteLimits C') (_ : J'.Subcanonical),
       let X' : RingedSite.{u, u, u} :=
         { C := C', J := J',
-          O := (Functor.IsDenseSubsite.morphismOfTopoi X.J J' v).pushforwardRing.obj X.O }
+          O := (CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi X.J J' v).pushforwardRing.obj X.O }
       let Y' : RingedSite.{u, u, u} :=
         { C := C', J := J',
-          O := (Functor.IsDenseSubsite.morphismOfTopoi Y.J J' w).pushforwardRing.obj Y.O }
+          O := (CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi Y.J J' w).pushforwardRing.obj Y.O }
       let g : RingedToposHom X X' :=
-        { toToposHom := Functor.IsDenseSubsite.morphismOfTopoi X.J J' v, fSharp := 𝟙 _ }
+        { toToposHom := CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi X.J J' v, fSharp := 𝟙 _ }
       let e : RingedToposHom Y Y' :=
-        { toToposHom := Functor.IsDenseSubsite.morphismOfTopoi Y.J J' w, fSharp := 𝟙 _ }
+        { toToposHom := CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi Y.J J' w, fSharp := 𝟙 _ }
       g.toToposHom.pushforward.IsEquivalence ∧ e.toToposHom.pushforward.IsEquivalence ∧
         (∀ i, (g.toToposHom.pushforward.obj (F i)).obj.IsRepresentable) ∧
         (∀ j, (e.toToposHom.pushforward.obj (G j)).obj.IsRepresentable) ∧
@@ -269,8 +270,8 @@ theorem exists_oneSided_isDenseSubsite_of_isEquivalence (X Y : RingedSite.{u, u,
     f.toToposHom.exists_oneSided_isDenseSubsite_of_isEquivalence F G
   refine ⟨C', instC', J', v, w, instv, instw, hflC, hsubJ, ?_⟩
   intro X' Y' g e
-  refine ⟨Functor.IsDenseSubsite.morphismOfTopoi_pushforward_isEquivalence X.J J' v,
-    Functor.IsDenseSubsite.morphismOfTopoi_pushforward_isEquivalence Y.J J' w, hrepF, hrepG, ?_⟩
+  refine ⟨CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi_pushforward_isEquivalence X.J J' v,
+    CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi_pushforward_isEquivalence Y.J J' w, hrepF, hrepG, ?_⟩
   have hef : IsIso (RingedToposHom.comp (X := X) (Y := Y) (Z := Y') e f).fSharp := by
     have h₁ : (RingedToposHom.comp (X := X) (Y := Y) (Z := Y') e f).fSharp =
         ((pushforwardCommRingFunctor e.toToposHom).mapIso (asIso f.fSharp) ≪≫
@@ -279,7 +280,7 @@ theorem exists_oneSided_isDenseSubsite_of_isEquivalence (X Y : RingedSite.{u, u,
     rw [h₁]
     exact Iso.isIso_hom _
   obtain ⟨h, hh, hfs, hsq⟩ := exists_ringedHom_twoIso (X := X) (Y := Y') (C := C') (J := J')
-    (Functor.IsDenseSubsite.morphismOfTopoi X.J J' v) (MorphismOfTopoi.id (Sheaf J' (Type u)))
+    (CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi X.J J' v) (MorphismOfTopoi.id (Sheaf J' (Type u)))
     (RingedToposHom.comp (X := X) (Y := Y) (Z := Y') e f)
     (Functor.rightUnitor _ ≪≫ iso)
   exact ⟨h, hh, hfs hef, hsq⟩
@@ -287,3 +288,4 @@ theorem exists_oneSided_isDenseSubsite_of_isEquivalence (X Y : RingedSite.{u, u,
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

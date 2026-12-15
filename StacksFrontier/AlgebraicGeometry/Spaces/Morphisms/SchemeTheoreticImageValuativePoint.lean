@@ -41,13 +41,15 @@ The names below live in the namespace `AlgebraicGeometry.Space`.
 * [Stacks Project, Tag 0BAQ](https://stacks.math.columbia.edu/tag/0BAQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing TopologicalSpace Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing _root_.TopologicalSpace _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Valuation rings inside a residue field -/
 
@@ -56,55 +58,55 @@ If `m w` specializes to `v`, then the local homomorphism `𝒪_{V, v} → 𝒪_{
 factors through a valuation subring `A` of `κ(w)`, and the resulting `Spec A ⟶ V` carries the
 closed point to `v`, restricts over `κ(w)` to the composite `Spec κ(w) ⟶ W ⟶ V`, and has image
 inside the closure of the image of `m`. -/
-private theorem exists_valuationSubring_of_specializes {V W : Scheme.{u}} (m : W ⟶ V) (w : W)
+private theorem exists_valuationSubring_of_specializes {V W : AlgebraicGeometry.Scheme.{u}} (m : W ⟶ V) (w : W)
     {v : V} (hsp : m w ⤳ v) :
-    ∃ (A : ValuationSubring (W.residueField w)) (vA : Spec (.of A) ⟶ V),
-      Spec.map (CommRingCat.ofHom (algebraMap A (W.residueField w))) ≫ vA =
+    ∃ (A : ValuationSubring (W.residueField w)) (vA : AlgebraicGeometry.Spec (.of A) ⟶ V),
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (W.residueField w))) ≫ vA =
           W.fromSpecResidueField w ≫ m ∧
         vA (closedPoint A) = v ∧
-        Set.range (vA : Spec (.of A) → V) ⊆ closure (Set.range (m : W → V)) := by
+        Set.range (vA : AlgebraicGeometry.Spec (.of A) → V) ⊆ closure (Set.range (m : W → V)) := by
   let φ : V.presheaf.stalk v ⟶ CommRingCat.of (W.residueField w) :=
     V.presheaf.stalkSpecializes hsp ≫ V.residue (m w) ≫ m.residueFieldMap w
   obtain ⟨A, hA, hAlocal⟩ := IsLocalRing.exists_factor_valuationRing φ.hom
   let localMap : CommRingCat.of (V.presheaf.stalk v) ⟶ CommRingCat.of A :=
     CommRingCat.ofHom (φ.hom.codRestrict A.toSubring hA)
   let _ : IsLocalHom localMap.hom := hAlocal
-  set vA : Spec (.of A) ⟶ V := Spec.map localMap ≫ V.fromSpecStalk v with hvAdef
-  have hfac : Spec.map (CommRingCat.ofHom (algebraMap A (W.residueField w))) ≫ vA =
+  set vA : AlgebraicGeometry.Spec (.of A) ⟶ V := AlgebraicGeometry.Spec.map localMap ≫ V.fromSpecStalk v with hvAdef
+  have hfac : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (W.residueField w))) ≫ vA =
       W.fromSpecResidueField w ≫ m := by
     have hring : CommRingCat.ofHom ((algebraMap A (W.residueField w)).comp localMap.hom) = φ :=
       CommRingCat.hom_ext (by ext a; rfl)
-    calc Spec.map (CommRingCat.ofHom (algebraMap A (W.residueField w))) ≫ vA
-        = Spec.map (localMap ≫ CommRingCat.ofHom (algebraMap A (W.residueField w))) ≫
-            V.fromSpecStalk v := by rw [hvAdef, ← Spec.map_comp_assoc]
-      _ = Spec.map φ ≫ V.fromSpecStalk v := by rw [← CommRingCat.ofHom_comp, hring]
+    calc AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (W.residueField w))) ≫ vA
+        = AlgebraicGeometry.Spec.map (localMap ≫ CommRingCat.ofHom (algebraMap A (W.residueField w))) ≫
+            V.fromSpecStalk v := by rw [hvAdef, ← AlgebraicGeometry.Spec.map_comp_assoc]
+      _ = AlgebraicGeometry.Spec.map φ ≫ V.fromSpecStalk v := by rw [← CommRingCat.ofHom_comp, hring]
       _ = W.fromSpecResidueField w ≫ m := by
-            change Spec.map (V.presheaf.stalkSpecializes hsp ≫
+            change AlgebraicGeometry.Spec.map (V.presheaf.stalkSpecializes hsp ≫
               V.residue (m w) ≫ m.residueFieldMap w) ≫ V.fromSpecStalk v = _
-            rw [Spec.map_comp, Spec.map_comp, Category.assoc, Category.assoc,
-              Scheme.SpecMap_stalkSpecializes_fromSpecStalk hsp]
-            exact Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField m w
+            rw [AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_comp, Category.assoc, Category.assoc,
+              AlgebraicGeometry.Scheme.SpecMap_stalkSpecializes_fromSpecStalk hsp]
+            exact AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField m w
   refine ⟨A, vA, hfac, ?_, ?_⟩
   · rw [hvAdef]
-    change V.fromSpecStalk v (Spec.map localMap (closedPoint A)) = v
-    rw [show Spec.map localMap (closedPoint A) = closedPoint (V.presheaf.stalk v) from
+    change V.fromSpecStalk v (AlgebraicGeometry.Spec.map localMap (closedPoint A)) = v
+    rw [show AlgebraicGeometry.Spec.map localMap (closedPoint A) = closedPoint (V.presheaf.stalk v) from
       IsLocalRing.comap_closedPoint localMap.hom]
-    exact Scheme.fromSpecStalk_closedPoint
-  · obtain ⟨t⟩ : Nonempty (Spec (CommRingCat.of (W.residueField w))) :=
+    exact AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint
+  · obtain ⟨t⟩ : Nonempty (AlgebraicGeometry.Spec (CommRingCat.of (W.residueField w))) :=
       ⟨closedPoint (W.residueField w)⟩
-    have ht : Spec.map (CommRingCat.ofHom (algebraMap A (W.residueField w))) t =
-        genericPoint (Spec (CommRingCat.of A)) := by
+    have ht : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (W.residueField w))) t =
+        genericPoint (AlgebraicGeometry.Spec (CommRingCat.of A)) := by
       have : t.asIdeal.IsPrime := t.isPrime
       apply PrimeSpectrum.ext
       change Ideal.comap (algebraMap A (W.residueField w)) t.asIdeal = _
-      rw [genericPoint_eq_bot_of_affine, Ideal.eq_bot_of_prime t.asIdeal]
+      rw [AlgebraicGeometry.genericPoint_eq_bot_of_affine, Ideal.eq_bot_of_prime t.asIdeal]
       ext x
       simp
-    have hgen : vA (genericPoint (Spec (CommRingCat.of A))) = m w := by
-      rw [← ht, ← Scheme.Hom.comp_apply, hfac, Scheme.Hom.comp_apply,
-        Scheme.fromSpecResidueField_apply]
+    have hgen : vA (genericPoint (AlgebraicGeometry.Spec (CommRingCat.of A))) = m w := by
+      rw [← ht, ← AlgebraicGeometry.Scheme.Hom.comp_apply, hfac, AlgebraicGeometry.Scheme.Hom.comp_apply,
+        AlgebraicGeometry.Scheme.fromSpecResidueField_apply]
     rintro _ ⟨p, rfl⟩
-    have hspec : vA (genericPoint (Spec (CommRingCat.of A))) ⤳ vA p :=
+    have hspec : vA (genericPoint (AlgebraicGeometry.Spec (CommRingCat.of A))) ⤳ vA p :=
       (genericPoint_specializes p).map vA.base.hom.continuous
     rw [hgen] at hspec
     exact closure_mono
@@ -112,17 +114,17 @@ private theorem exists_valuationSubring_of_specializes {V W : Scheme.{u}} (m : W
 
 /-- A point of the closure of the image of a quasi-compact morphism of schemes is the image of
 a point of its scheme-theoretic image. -/
-private theorem exists_image_point_of_mem_closure {T U : Scheme.{u}} (m : T ⟶ U)
-    [QuasiCompact m] {x : U} (hx : x ∈ closure (Set.range (m : T → U))) :
+private theorem exists_image_point_of_mem_closure {T U : AlgebraicGeometry.Scheme.{u}} (m : T ⟶ U)
+    [AlgebraicGeometry.QuasiCompact m] {x : U} (hx : x ∈ closure (Set.range (m : T → U))) :
     ∃ p : m.image, m.imageι p = x := by
   have hrange : Set.range (m.imageι : m.image → U) = closure (Set.range (m : T → U)) := by
     change Set.range (m.ker.subschemeι : _ → U) = _
-    rw [Scheme.IdealSheafData.range_subschemeι, Scheme.Hom.support_ker]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, AlgebraicGeometry.Scheme.Hom.support_ker]
   exact Set.mem_range.mp (hrange ▸ hx)
 
 /-! ### Transfer of closures between a represented space and its scheme -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -207,33 +209,33 @@ theorem exists_valuativeSquare_toSchemeTheoreticImage (f : X ⟶ Y)
   obtain ⟨V, g, hVaff, hgPre, v, hv⟩ := exists_affine_etale_chart_at_point B S hS Y hY y
   have hgEt : IsEtale B S hS g := (isEtale_iff_presheaf_of_yoneda B S hS g).2 hgPre
   have hVsp : IsAlgebraicSpace B S hS (yoneda.obj V) := isAlgebraicSpace_yoneda B S hS V
-  have _ : IsAffine (G.obj V) := hVaff
-  have _ : CompactSpace (G.obj V) := Scheme.compactSpace_of_isAffine _
+  have _ : AlgebraicGeometry.IsAffine (G.obj V) := hVaff
+  have _ : CompactSpace (G.obj V) := AlgebraicGeometry.Scheme.compactSpace_of_isAffine _
   have hVqc : IsQuasiCompactSpace B S hS (yoneda.obj V) :=
     (isQuasiCompactSpace_iff_compactSpace_points B S hS (yoneda.obj V) hVsp).2
       (compactSpace_points_yoneda B S hS V)
-  have hPqc : IsQuasiCompactSpace B S hS (pullback g f) := hf (yoneda.obj V) hVsp hVqc g
-  have hP : IsAlgebraicSpace B S hS (pullback g f) :=
+  have hPqc : IsQuasiCompactSpace B S hS (Limits.pullback g f) := hf (yoneda.obj V) hVsp hVqc g
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback g f) :=
     isAlgebraicSpace_pullback B S hS g f hVsp hX hY
   obtain ⟨W, a, hWaff, haSurj, haEt⟩ :=
-    (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS (pullback g f) hP).1
+    (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS (Limits.pullback g f) hP).1
       hPqc
-  have _ : IsAffine (G.obj W) := hWaff
-  have _ : CompactSpace (G.obj W) := Scheme.compactSpace_of_isAffine _
+  have _ : AlgebraicGeometry.IsAffine (G.obj W) := hWaff
+  have _ : CompactSpace (G.obj W) := AlgebraicGeometry.Scheme.compactSpace_of_isAffine _
   set jW : W ⟶ V := yoneda.preimage (a ≫ pullback.fst g f)
   have hjW : yoneda.map jW = a ≫ pullback.fst g f := yoneda.map_preimage _
   set mW : G.obj W ⟶ G.obj V := G.map jW with hmWdef
-  have _ : QuasiCompact mW := (quasiCompact_iff_compactSpace (f := mW)).mpr inferInstance
+  have _ : AlgebraicGeometry.QuasiCompact mW := (AlgebraicGeometry.quasiCompact_iff_compactSpace (f := mW)).mpr inferInstance
   have hsq : IsPullback (pullback.snd g f) (pullback.fst g f) f g :=
     (IsPullback.of_hasPullback g f).flip
   have hrangeW : Set.range (pointsMap B S hS (yoneda.obj W) (yoneda.map jW)) =
-      Set.range (pointsMap B S hS (pullback g f) (pullback.fst g f)) := by
+      Set.range (pointsMap B S hS (Limits.pullback g f) (pullback.fst g f)) := by
     rw [hjW, pointsMap_comp, Set.range_comp,
       Set.range_eq_univ.2 ((presheafSurjective_iff_isSurjective_yoneda B S hS
-        (pullback g f) hP W a).mp haSurj), Set.image_univ]
+        (Limits.pullback g f) hP W a).mp haSurj), Set.image_univ]
   have hvcl : v ∈ closure (Set.range (pointsMap B S hS (yoneda.obj W) (yoneda.map jW))) := by
-    rw [hrangeW, ← Set.image_univ (f := pointsMap B S hS (pullback g f) (pullback.fst g f)),
-      ← Set.preimage_univ (f := pointsMap B S hS (pullback g f) (pullback.snd g f)),
+    rw [hrangeW, ← Set.image_univ (f := pointsMap B S hS (Limits.pullback g f) (pullback.fst g f)),
+      ← Set.preimage_univ (f := pointsMap B S hS (Limits.pullback g f) (pullback.snd g f)),
       ← preimage_image_pointsMap_of_isPullback B S hS hsq Set.univ, Set.image_univ,
       ← (isOpenMap_pointsMap_of_isEtale B S hS g hVsp hY
           hgEt).preimage_closure_eq_closure_preimage (continuous_pointsMap B S hS g)]
@@ -244,21 +246,21 @@ theorem exists_valuativeSquare_toSchemeTheoreticImage (f : X ⟶ Y)
   obtain ⟨w₀, hw₀⟩ := exists_specializes_of_image_point mW zimg
   rw [hzimg] at hw₀
   obtain ⟨A, vA, hfac, hclosedA, hrangeA⟩ := exists_valuationSubring_of_specializes mW w₀ hw₀
-  have hKmem : B.Contains (Spec (.of ((G.obj W).residueField w₀))) :=
+  have hKmem : B.Contains (AlgebraicGeometry.Spec (.of ((G.obj W).residueField w₀))) :=
     B.residueField_spec_contains W.left.property w₀
-  have hAmem : B.Contains (Spec (.of A)) := by
-    change (Spec (.of A)).size < B.cutoff
+  have hAmem : B.Contains (AlgebraicGeometry.Spec (.of A)) := by
+    change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of A))) < B.cutoff
     rw [Scheme.size_Spec]
     refine max_lt B.aleph0_lt_cutoff ?_
     have hK : Cardinal.mk ((G.obj W).residueField w₀) < B.cutoff := by
       have hcon := hKmem
-      change (Spec (.of ((G.obj W).residueField w₀))).size < B.cutoff at hcon
+      change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of ((G.obj W).residueField w₀)))) < B.cutoff at hcon
       rw [Scheme.size_Spec] at hcon
       exact (le_max_right _ _).trans_lt hcon
     exact (Cardinal.mk_le_of_injective Subtype.val_injective).trans_lt hK
-  set baseA : Spec (.of A) ⟶ S := vA ≫ B.inclusion.map V.hom with hbaseAdef
-  set baseK : Spec (.of ((G.obj W).residueField w₀)) ⟶ S :=
-    Spec.map (CommRingCat.ofHom (algebraMap A ((G.obj W).residueField w₀))) ≫ baseA with hbaseK
+  set baseA : AlgebraicGeometry.Spec (.of A) ⟶ S := vA ≫ B.inclusion.map V.hom with hbaseAdef
+  set baseK : AlgebraicGeometry.Spec (.of ((G.obj W).residueField w₀)) ⟶ S :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A ((G.obj W).residueField w₀))) ≫ baseA with hbaseK
   set OA := siteObject B S hS hAmem baseA with hOAdef
   set OK := siteObject B S hS hKmem baseK with hOKdef
   set vV : B.obj hAmem ⟶ V.left := B.inclusion.preimage vA with hvVdef
@@ -287,20 +289,20 @@ theorem exists_valuativeSquare_toSchemeTheoreticImage (f : X ⟶ Y)
             rw [hvK, hjWbase]
       _ = ((G.obj W).fromSpecResidueField w₀ ≫ mW) ≫ B.inclusion.map V.hom :=
             (Category.assoc _ _ _).symm
-      _ = (Spec.map (CommRingCat.ofHom (algebraMap A ((G.obj W).residueField w₀))) ≫ vA) ≫
+      _ = (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A ((G.obj W).residueField w₀))) ≫ vA) ≫
             B.inclusion.map V.hom := by rw [hfac]
       _ = baseK := by rw [hbaseK, hbaseAdef, Category.assoc]) with hcKdef
   set fracHom : OK ⟶ OA := Over.homMk
     (ObjectProperty.homMk
-      (Spec.map (CommRingCat.ofHom (algebraMap A ((G.obj W).residueField w₀)))) :
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A ((G.obj W).residueField w₀)))) :
       B.obj hKmem ⟶ B.obj hAmem) with hfracdef
   set specialY : yoneda.obj OA ⟶ Y := yoneda.map specialV ≫ g with hspecialYdef
-  have hOAredScheme : IsReduced ((BigFppfOver.toScheme B S hS).obj OA) :=
-    inferInstanceAs (IsReduced (Spec (CommRingCat.of A)))
+  have hOAredScheme : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj OA) :=
+    inferInstanceAs (AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (CommRingCat.of A)))
   have hOAred : HasEtaleLocalProperty B S hS (yoneda.obj OA)
-      (fun T : Scheme.{u} => IsReduced T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) :=
     hasEtaleLocalProperty_of_representable B S hS (yoneda.obj OA)
-      (fun T : Scheme.{u} => IsReduced T) OA (Iso.refl _) hOAredScheme
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) OA (Iso.refl _) hOAredScheme
   have hsubV : Set.range (pointsMap B S hS (yoneda.obj OA) (yoneda.map specialV)) ⊆
       closure (Set.range (pointsMap B S hS (yoneda.obj W) (yoneda.map jW))) := by
     intro p hp
@@ -361,11 +363,11 @@ theorem exists_valuativeSquare_toSchemeTheoreticImage (f : X ⟶ Y)
       apply Over.OverMorphism.ext
       apply ObjectProperty.hom_ext
       change B.inclusion.map vK ≫ B.inclusion.map jW.left =
-        Spec.map (CommRingCat.ofHom (algebraMap A ((G.obj W).residueField w₀))) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A ((G.obj W).residueField w₀))) ≫
           B.inclusion.map vV
       rw [hvK, hvV]
       have hfac' : (G.obj W).fromSpecResidueField w₀ ≫ G.map jW =
-          Spec.map (CommRingCat.ofHom (algebraMap A ((G.obj W).residueField w₀))) ≫ vA := by
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A ((G.obj W).residueField w₀))) ≫ vA := by
         rw [← hmWdef]
         exact hfac.symm
       exact hfac'
@@ -425,10 +427,10 @@ private theorem exists_fieldValuedPoint_of_mem_genericPoints {T : BigFppfOver B 
   let qX : FieldValuedPoint B S hS X :=
     { carrier := q.K
       contained := q.field_mem
-      toBase := Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base
+      toBase := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base
       value := yonedaEquiv q.generic }
   let g : qX.siteObject B S hS X ⟶ siteObject B S hS q.ring_mem q.base :=
-    Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K))))
+    Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K))))
   have hgen : fieldMorphism B S hS X qX = q.generic := Equiv.symm_apply_apply _ _
   set s := yoneda.preimage (q.special ≫ Z.ι) with hsdef
   have hs : yoneda.map s = q.special ≫ Z.ι := yoneda.map_preimage _
@@ -450,7 +452,7 @@ private theorem exists_fieldValuedPoint_of_mem_genericPoints {T : BigFppfOver B 
           (pointsToScheme B S hS (qX.siteObject B S hS X)
             ((qX.tautologicalPoint B S hS X).class B S hS
               (yoneda.obj (qX.siteObject B S hS X))))) := by
-    rw [hleft, pointsToScheme_pointsMap_yoneda, Functor.map_comp, Scheme.Hom.comp_apply]
+    rw [hleft, pointsToScheme_pointsMap_yoneda, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
   have hR : pointsToScheme B S hS T (p.class B S hS (yoneda.obj T)) =
       (BigFppfOver.toScheme B S hS).map s (closedPoint q.R) := by
     rw [hright, pointsToScheme_pointsMap_yoneda, hw1]
@@ -473,7 +475,7 @@ theorem exists_fieldValuedPoint_of_localRingDimension_eq_zero (f : X ⟶ Y)
     ∃ p : FieldValuedPoint B S hS X, pointsMap B S hS X f (p.class B S hS X) = x := by
   obtain ⟨T, a, u, ha, ⟨p, hpu, hpx⟩, hgen⟩ :=
     (localRingDimension_eq_zero_iff_exists_etale_genericPoint B S hS hY x).1 hx
-  have hP : IsAlgebraicSpace B S hS (pullback f a) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback f a) :=
     isAlgebraicSpace_pullback B S hS f a hX (isAlgebraicSpace_yoneda B S hS T) hY
   have hf' : IsQuasiCompact B S hS (pullback.snd f a) :=
     isQuasiCompact_of_isPullback B S hS (IsPullback.of_hasPullback f a) hf
@@ -507,3 +509,4 @@ theorem exists_fieldValuedPoint_toSchemeTheoreticImage_of_localRingDimension_eq_
 end AlgebraicGeometry.Space
 
 end
+end Stacks

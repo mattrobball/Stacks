@@ -88,7 +88,7 @@ Read in the localizations: the submodules `M[1/Tᵢ]` and `M[1/Tⱼ]` of `M[1/(T
 the common element being `w`. The cofactor is produced coordinatewise by
 `MvPolynomial.exists_eq_mul_X_pow_of_mul_X_pow_eq_mul_X_pow` and is the monomial quotient of the
 coordinates of `u`, so the coordinate vectors are reassembled by `Finsupp.mapRange`. -/
-theorem exists_eq_smul_X_pow_of_smul_eq_smul {ι : Type*}
+theorem _root_.Stacks.MvPolynomial.exists_eq_smul_X_pow_of_smul_eq_smul {ι : Type*}
     (B : Module.Basis ι (MvPolynomial σ R) M) {i j : σ} (hij : i ≠ j) {u v : M} {k l : ℕ}
     (h : (X j : MvPolynomial σ R) ^ l • u = (X i : MvPolynomial σ R) ^ k • v) :
     ∃ w : M, u = (X i : MvPolynomial σ R) ^ k • w ∧ v = (X j : MvPolynomial σ R) ^ l • w := by
@@ -102,7 +102,7 @@ theorem exists_eq_smul_X_pow_of_smul_eq_smul {ι : Type*}
         (B.repr v) p * (X i : MvPolynomial σ R) ^ k := by
       have := congrArg (fun z => (B.repr z) p) h
       simpa [mul_comm] using this
-    obtain ⟨w, hu, hv⟩ := exists_eq_mul_X_pow_of_mul_X_pow_eq_mul_X_pow hij hp
+    obtain ⟨w, hu, hv⟩ := Stacks.MvPolynomial.exists_eq_mul_X_pow_of_mul_X_pow_eq_mul_X_pow hij hp
     have hdiv : ((B.repr u) p).divMonomial d = w := by
       rw [hu, hd, X_pow_eq_monomial, divMonomial_monomial_mul]
     rw [hdiv]
@@ -115,11 +115,11 @@ theorem exists_eq_smul_X_pow_of_smul_eq_smul {ι : Type*}
 
 /-- **`MvPolynomial.exists_eq_smul_X_pow_of_smul_eq_smul` for a free module**, with the basis
 chosen by `Module.Free.chooseBasis`. -/
-theorem exists_eq_smul_X_pow_of_smul_eq_smul_of_free [Module.Free (MvPolynomial σ R) M]
+theorem _root_.Stacks.MvPolynomial.exists_eq_smul_X_pow_of_smul_eq_smul_of_free [Module.Free (MvPolynomial σ R) M]
     {i j : σ} (hij : i ≠ j) {u v : M} {k l : ℕ}
     (h : (X j : MvPolynomial σ R) ^ l • u = (X i : MvPolynomial σ R) ^ k • v) :
     ∃ w : M, u = (X i : MvPolynomial σ R) ^ k • w ∧ v = (X j : MvPolynomial σ R) ^ l • w :=
-  exists_eq_smul_X_pow_of_smul_eq_smul (Module.Free.chooseBasis (MvPolynomial σ R) M) hij h
+  Stacks.MvPolynomial.exists_eq_smul_X_pow_of_smul_eq_smul (Module.Free.chooseBasis (MvPolynomial σ R) M) hij h
 
 end MvPolynomial
 

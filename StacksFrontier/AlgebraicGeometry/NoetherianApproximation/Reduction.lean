@@ -21,21 +21,23 @@ covered by finitely many affine opens.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- In a quasi-compact scheme, finitely many affine opens can be added to any open subscheme
 so as to cover the whole scheme. -/
-lemma exists_finite_affineOpens_sup_eq_top (S : Scheme.{u}) [CompactSpace S] (U : S.Opens) :
+lemma exists_finite_affineOpens_sup_eq_top (S : AlgebraicGeometry.Scheme.{u}) [CompactSpace S] (U : S.Opens) :
     ∃ (n : ℕ) (A : Fin n → S.affineOpens), U ⊔ ⨆ l, (A l : S.Opens) = ⊤ := by
   classical
   have hcover : (U : Set S)ᶜ ⊆ ⋃ V : S.affineOpens, (V : Set S) := by
     intro x _
     have hx : x ∈ (⨆ V : S.affineOpens, (V : S.Opens)) := by
-      rw [iSup_affineOpens_eq_top]
+      rw [AlgebraicGeometry.iSup_affineOpens_eq_top]
       trivial
     obtain ⟨V, hV⟩ := TopologicalSpace.Opens.mem_iSup.mp hx
     exact Set.mem_iUnion.mpr ⟨V, hV⟩
@@ -50,3 +52,4 @@ lemma exists_finite_affineOpens_sup_eq_top (S : Scheme.{u}) [CompactSpace S] (U 
     simpa using hxV
 
 end AlgebraicGeometry.Scheme
+end Stacks

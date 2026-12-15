@@ -36,15 +36,17 @@ the pullback of global regular functions, `AlgebraicGeometry.Space.globalFunctio
 * [Stacks Project, Tag 02X1](https://stacks.math.columbia.edu/tag/02X1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
 
 /-- The structure map of the four-field morphism of small étale ringed topoi of a morphism of
 algebraic spaces, read on underlying sheaves of sets, is the structure map of Stacks 03G8. -/
@@ -57,12 +59,12 @@ theorem sheafCompose_forget_map_smallEtaleRingedToposModulesHom_fSharp (f : X �
       (smallEtaleRingedTopos B S hS Y).forgetRing.map
         (smallEtaleRingedToposHom B S hS f).fSharp := by
     rw [← forgetCommRingSheaf_map_fSharp B S hS f]
-    exact Sheaf.hom_ext_sections fun _ _ ↦ rfl
+    exact CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
   have hfi : (sheafCompose (SmallEtale.topology B S hS X.obj) (forget RingCat.{u})).map
       (smallEtaleRingedToposHom B S hS f).ringFsharpInverseImage =
       (smallEtaleRingedTopos B S hS X).forgetRing.map
         (smallEtaleRingedToposHom B S hS f).fSharpInverseImage :=
-    Sheaf.hom_ext_sections fun _ _ ↦ rfl
+    CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
   change _ = (sheafCompose (SmallEtale.topology B S hS Y.obj) (forget RingCat.{u})).map
     (structureSharp B S hS f)
   rw [h3]
@@ -100,7 +102,7 @@ function `b` of `Y` is the pullback of `b|_V` along `U ⟶ V`. -/
 theorem globalFunctionsMap_val_chartDiagram (f : X ⟶ Y) (d : ChartDiagram B S hS X.obj Y.obj f.hom)
     (b : globalFunctions B S hS Y.obj) :
     (globalFunctionsMap B S hS f b).val (op d.U) =
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op).hom (b.val (op d.V)) := by
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op).hom (b.val (op d.V)) := by
   rw [← globalFunctionsChartEquiv_val_etale B S hS X, globalFunctionsMap_chart,
     ← globalFunctionsChartEquiv_val_etale B S hS Y b d.V]
   exact (((globalFunctionsChartEquiv B S hS Y).val b).property
@@ -143,3 +145,4 @@ theorem globalSectionsRingHom_eq_globalFunctionsMap (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

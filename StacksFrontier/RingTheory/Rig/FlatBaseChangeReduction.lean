@@ -73,11 +73,12 @@ rings, with `C` Noetherian, and `f ∈ C`, this gives an identification
 * [Stacks Project, Tag 0316](https://stacks.math.columbia.edu/tag/0316)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -521,14 +522,14 @@ theorem completedAway_adicFiniteType_comp {A C : Type u} [CommRing A] [Topologic
     [IsTopologicalRing A] [IsLinearTopology A A] [CommRing C] [TopologicalSpace C]
     [IsTopologicalRing C] [IsLinearTopology C C] [IsNoetherianRing C] (φ : A →+* C)
     (hφ : Continuous φ)
-    (hP : _root_.RingHom.IsAdic φ ∧ TopologicalRing.IsTopologicallyOfFiniteType φ)
+    (hP : RingHom.IsAdic φ ∧ TopologicalRing.IsTopologicallyOfFiniteType φ)
     (I : Ideal C) (hI : IsAdic I) (f : C) :
     letI : TopologicalSpace (CompletedAway I f) :=
       (I.map (algebraMap C (CompletedAway I f))).adicTopology
     letI : IsTopologicalRing (CompletedAway I f) :=
       (I.map (algebraMap C (CompletedAway I f))).nonarchimedean.toIsTopologicalRing
     Continuous ((algebraMap C (CompletedAway I f)).comp φ) ∧
-      _root_.RingHom.IsAdic ((algebraMap C (CompletedAway I f)).comp φ) ∧
+      RingHom.IsAdic ((algebraMap C (CompletedAway I f)).comp φ) ∧
       TopologicalRing.IsTopologicallyOfFiniteType ((algebraMap C (CompletedAway I f)).comp φ) := by
   let target := CompletedAway I f
   let targetIdeal := I.map (algebraMap C target)
@@ -536,7 +537,7 @@ theorem completedAway_adicFiniteType_comp {A C : Type u} [CommRing A] [Topologic
   let : IsTopologicalRing target := targetIdeal.nonarchimedean.toIsTopologicalRing
   let : IsLinearTopology target target := targetIdeal.isLinearTopology
   obtain ⟨hcont, hadic, hft, -, -⟩ := completedAway_canonical_properties I f hI
-  exact ⟨hcont.comp hφ, _root_.RingHom.isAdic_comp φ (algebraMap C target) hP.1 hadic,
+  exact ⟨hcont.comp hφ, RingHom.isAdic_comp φ (algebraMap C target) hP.1 hadic,
     TopologicalRing.isTopologicallyOfFiniteType_comp (algebraMap C target) φ hcont hft hP.2⟩
 
 /-! ### The comparisons on the images of the uncompleted rings -/
@@ -590,7 +591,7 @@ theorem nonempty_ringEquiv_completedTensorProduct_completedAway {A B C : Type u}
     [IsTopologicalRing A] [IsLinearTopology A A] [TopologicalSpace B] [IsTopologicalRing B]
     [IsLinearTopology B B] [TopologicalSpace C] [IsTopologicalRing C] [IsLinearTopology C C]
     [IsNoetherianRing C] (I : Ideal A) (hIadic : IsAdic I)
-    (hB : IsAdic (I.map (algebraMap A B))) (hAC : _root_.RingHom.IsAdic (algebraMap A C))
+    (hB : IsAdic (I.map (algebraMap A B))) (hAC : RingHom.IsAdic (algebraMap A C))
     (hcontAC : Continuous (algebraMap A C))
     (hftAC : TopologicalRing.IsTopologicallyOfFiniteType (algebraMap A C))
     (J : Ideal C) (hJ : IsAdic J) (f : C) :
@@ -641,15 +642,15 @@ theorem nonempty_ringEquiv_completedTensorProduct_completedAway {A B C : Type u}
   let : IsUniformAddGroup (B ⊗[A] CompletedAway J f) :=
     TopologicalRing.tensorProduct_isUniformAddGroup (R := A) (M := B) (N := CompletedAway J f)
   have hC : IsAdic (I.map (algebraMap A C)) :=
-    _root_.RingHom.isAdic_map_of_isAdic (algebraMap A C) hAC hIadic
+    RingHom.isAdic_map_of_isAdic (algebraMap A C) hAC hIadic
   have hJfg : J.FG := J.fg_of_isNoetherianRing
   have hLJ : (J.map (algebraMap C (Localization.Away f))).map
       (algebraMap (Localization.Away f) (CompletedAway J f)) =
       J.map (algebraMap C (CompletedAway J f)) := map_map_algebraMap_completedAway J f
-  have hAC' : _root_.RingHom.IsAdic (algebraMap A (CompletedAway J f)) :=
+  have hAC' : RingHom.IsAdic (algebraMap A (CompletedAway J f)) :=
     ((completedAway_adicFiniteType_comp (algebraMap A C) hcontAC ⟨hAC, hftAC⟩ J hJ f).2.1)
   have hC'base : IsAdic (I.map (algebraMap A (CompletedAway J f))) :=
-    _root_.RingHom.isAdic_map_of_isAdic _ hAC' hIadic
+    RingHom.isAdic_map_of_isAdic _ hAC' hIadic
   have hJC' : IsAdic (J.map (algebraMap C (CompletedAway J f))) := rfl
   have hKadic : IsAdic (J.map
       (Algebra.TensorProduct.includeRight : C →ₐ[A] B ⊗[A] C).toRingHom) :=
@@ -691,10 +692,10 @@ theorem completedAway_baseChange_hypotheses {A C : Type u} [CommRing A] [Topolog
     [IsTopologicalRing (CompletedAway J f)]
     (hCf : IsAdic (J.map (algebraMap C (CompletedAway J f)))) (φ : A →+* C)
     (hφ : Continuous φ)
-    (hP : _root_.RingHom.IsAdic φ ∧ TopologicalRing.IsTopologicallyOfFiniteType φ) :
+    (hP : RingHom.IsAdic φ ∧ TopologicalRing.IsTopologicallyOfFiniteType φ) :
     IsNoetherianRing (CompletedAway J f) ∧ TopologicalRing.IsAdic (CompletedAway J f) ∧
       Continuous ((algebraMap C (CompletedAway J f)).comp φ) ∧
-      _root_.RingHom.IsAdic ((algebraMap C (CompletedAway J f)).comp φ) ∧
+      RingHom.IsAdic ((algebraMap C (CompletedAway J f)).comp φ) ∧
       TopologicalRing.IsTopologicallyOfFiniteType
         ((algebraMap C (CompletedAway J f)).comp φ) := by
   subst hCf
@@ -758,7 +759,7 @@ theorem exists_ringEquiv_completedTensorProduct_completedAway_apply {A B C : Typ
     [IsTopologicalRing (CompletedAway J f)]
     [IsLinearTopology (CompletedAway J f) (CompletedAway J f)]
     (hCf : IsAdic (J.map (algebraMap C (CompletedAway J f)))) (I : Ideal A) (hIadic : IsAdic I)
-    (hB : IsAdic (I.map (algebraMap A B))) (hAC : _root_.RingHom.IsAdic (algebraMap A C))
+    (hB : IsAdic (I.map (algebraMap A B))) (hAC : RingHom.IsAdic (algebraMap A C))
     (hcontAC : Continuous (algebraMap A C))
     (hftAC : TopologicalRing.IsTopologicallyOfFiniteType (algebraMap A C))
     :
@@ -810,16 +811,16 @@ theorem exists_ringEquiv_completedTensorProduct_completedAway_apply {A B C : Typ
   let : IsUniformAddGroup (B ⊗[A] CompletedAway J f) :=
     TopologicalRing.tensorProduct_isUniformAddGroup (R := A) (M := B) (N := CompletedAway J f)
   have hC : IsAdic (I.map (algebraMap A C)) :=
-    _root_.RingHom.isAdic_map_of_isAdic (algebraMap A C) hAC hIadic
+    RingHom.isAdic_map_of_isAdic (algebraMap A C) hAC hIadic
   have hJfg : J.FG := J.fg_of_isNoetherianRing
   have hLJ : (J.map (algebraMap C (Localization.Away f))).map
       (algebraMap (Localization.Away f) (CompletedAway J f)) =
       J.map (algebraMap C (CompletedAway J f)) := by
     rw [Ideal.map_map, ← IsScalarTower.algebraMap_eq C (Localization.Away f) (CompletedAway J f)]
-  have hAC' : _root_.RingHom.IsAdic (algebraMap A (CompletedAway J f)) :=
+  have hAC' : RingHom.IsAdic (algebraMap A (CompletedAway J f)) :=
     ((completedAway_adicFiniteType_comp (algebraMap A C) hcontAC ⟨hAC, hftAC⟩ J hJ f).2.1)
   have hC'base : IsAdic (I.map (algebraMap A (CompletedAway J f))) :=
-    _root_.RingHom.isAdic_map_of_isAdic _ hAC' hIadic
+    RingHom.isAdic_map_of_isAdic _ hAC' hIadic
   have hJC' : IsAdic (J.map (algebraMap C (CompletedAway J f))) := rfl
   have hKadic : IsAdic (J.map
       (Algebra.TensorProduct.includeRight : C →ₐ[A] B ⊗[A] C).toRingHom) :=
@@ -938,7 +939,7 @@ theorem exists_ringEquiv_comp_algebraMap_eq_completedAwayMap {A B C : Type u} [C
     [TopologicalSpace (CompletedAway J f)] [IsTopologicalRing (CompletedAway J f)]
     [IsLinearTopology (CompletedAway J f) (CompletedAway J f)]
     (hCf : IsAdic (J.map (algebraMap C (CompletedAway J f)))) (I : Ideal A) (hIadic : IsAdic I)
-    (hB : IsAdic (I.map (algebraMap A B))) (hAC : _root_.RingHom.IsAdic (algebraMap A C))
+    (hB : IsAdic (I.map (algebraMap A B))) (hAC : RingHom.IsAdic (algebraMap A C))
     (hcontAC : Continuous (algebraMap A C))
     (hftAC : TopologicalRing.IsTopologicallyOfFiniteType (algebraMap A C)) :
     letI : TopologicalSpace (B ⊗[A] C) :=
@@ -1049,3 +1050,4 @@ end BaseChange
 end Rig
 
 end
+end Stacks

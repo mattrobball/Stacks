@@ -100,16 +100,16 @@ add_to_stacks 0A9D "section tag; 0A9E (Lemma 48.3.1), Rf_* has a right adjoint f
   Stacks.Duality.DerivedPushforward.isLeftAdjoint_qcqsRestrictedDerivedPushforward_of_qcqs
 add_to_stacks 0A9D "section tag; 0A9F (Example 48.3.2), the affine case: Rf_* is restriction of \
 scalars and the adjoint is R Hom_A(B, -)"
-  AlgebraicGeometry.exists_adj_derivedQuasicoherentPushforward_isoDerivedHom
+  Stacks.AlgebraicGeometry.exists_adj_derivedQuasicoherentPushforward_isoDerivedHom
 add_to_stacks 0A9D "section tag; 0A9G (Example 48.3.3), the adjoint of the affine line does not \
 preserve coherence"
-  AlgebraicGeometry.polynomialRightAdjoint_homologyZero_not_isCoherent
+  Stacks.AlgebraicGeometry.polynomialRightAdjoint_homologyZero_not_isCoherent
 add_to_stacks 0A9D "section tag; 0A9H (Example 48.3.4), the dual numbers: a(O_Y) is unbounded \
 above"
-  AlgebraicGeometry.dualNumberRightAdjoint_not_minus
+  Stacks.AlgebraicGeometry.dualNumberRightAdjoint_not_minus
 add_to_stacks 0A9D "section tag; 0A9H (Example 48.3.4), so the adjoint does not preserve \
 D-minus-QCoh even for a finite morphism"
-  AlgebraicGeometry.dualNumberRightAdjoint_not_preserves_minus
+  Stacks.AlgebraicGeometry.dualNumberRightAdjoint_not_preserves_minus
 add_to_stacks 0A9D "section tag; 0A9I (Lemma 48.3.5), the adjoint preserves D-plus-QCoh, with \
 the shift bound N"
   Stacks.Duality.isBoundedBelow_twistedInverseImage_obj_and_exists_bound

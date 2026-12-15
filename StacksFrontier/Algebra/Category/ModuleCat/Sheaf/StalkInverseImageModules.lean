@@ -116,8 +116,8 @@ omit [J.HasSheafCompose (forget AddCommGrpCat.{w})] in
 /-- The comparison of stalks of a sheaf of rings carries a germ to the corresponding germ,
 stated with the bundled ring homomorphism `Stacks.Sheaves.StalkTransport.ringGerm`. -/
 lemma ringStalkComparison_ringGerm (U : C) (z : Φ.fiber.obj U)
-    (s : (Sheaf.ringSheaf R).obj.obj (op U)) :
-    ringStalkComparison Φ R (Φ.toPresheafFiber U z (Sheaf.ringSheaf R).obj s) =
+    (s : (CategoryTheory.Sheaf.ringSheaf R).obj.obj (op U)) :
+    ringStalkComparison Φ R (Φ.toPresheafFiber U z (CategoryTheory.Sheaf.ringSheaf R).obj s) =
       ringGerm Φ R U z s :=
   ringStalkComparison_germ Φ R U z s
 
@@ -125,65 +125,65 @@ omit [LocallySmall.{w} C] [J.HasSheafCompose (forget AddCommGrpCat.{w})] in
 /-- The germ of a section of the product of the underlying sheaves of sets of a sheaf of rings
 with itself has the germ of its first component as its image under the first projection. -/
 lemma map_fst_toPresheafFiber_ring (U : C) (z : Φ.fiber.obj U)
-    (p : (Sheaf.ringSheaf R ⨯ Sheaf.ringSheaf R).obj.obj (op U)) :
-    (Φ.sheafFiber (A := Type w)).map (prod.fst : Sheaf.ringSheaf R ⨯ Sheaf.ringSheaf R ⟶ _)
-        (Φ.toPresheafFiber U z (Sheaf.ringSheaf R ⨯ Sheaf.ringSheaf R).obj p) =
-      Φ.toPresheafFiber U z (Sheaf.ringSheaf R).obj
-        ((prod.fst : Sheaf.ringSheaf R ⨯ Sheaf.ringSheaf R ⟶ _).hom.app (op U) p) :=
+    (p : (CategoryTheory.Sheaf.ringSheaf R ⨯ CategoryTheory.Sheaf.ringSheaf R).obj.obj (op U)) :
+    (Φ.sheafFiber (A := Type w)).map (prod.fst : CategoryTheory.Sheaf.ringSheaf R ⨯ CategoryTheory.Sheaf.ringSheaf R ⟶ _)
+        (Φ.toPresheafFiber U z (CategoryTheory.Sheaf.ringSheaf R ⨯ CategoryTheory.Sheaf.ringSheaf R).obj p) =
+      Φ.toPresheafFiber U z (CategoryTheory.Sheaf.ringSheaf R).obj
+        ((prod.fst : CategoryTheory.Sheaf.ringSheaf R ⨯ CategoryTheory.Sheaf.ringSheaf R ⟶ _).hom.app (op U) p) :=
   Φ.toPresheafFiber_naturality_apply
-    (prod.fst : Sheaf.ringSheaf R ⨯ Sheaf.ringSheaf R ⟶ _).hom U z p
+    (prod.fst : CategoryTheory.Sheaf.ringSheaf R ⨯ CategoryTheory.Sheaf.ringSheaf R ⟶ _).hom U z p
 
 omit [LocallySmall.{w} C] [J.HasSheafCompose (forget AddCommGrpCat.{w})] in
 /-- The germ of a section of the product of the underlying sheaves of sets of a sheaf of rings
 with itself has the germ of its second component as its image under the second projection. -/
 lemma map_snd_toPresheafFiber_ring (U : C) (z : Φ.fiber.obj U)
-    (p : (Sheaf.ringSheaf R ⨯ Sheaf.ringSheaf R).obj.obj (op U)) :
-    (Φ.sheafFiber (A := Type w)).map (prod.snd : Sheaf.ringSheaf R ⨯ Sheaf.ringSheaf R ⟶ _)
-        (Φ.toPresheafFiber U z (Sheaf.ringSheaf R ⨯ Sheaf.ringSheaf R).obj p) =
-      Φ.toPresheafFiber U z (Sheaf.ringSheaf R).obj
-        ((prod.snd : Sheaf.ringSheaf R ⨯ Sheaf.ringSheaf R ⟶ _).hom.app (op U) p) :=
+    (p : (CategoryTheory.Sheaf.ringSheaf R ⨯ CategoryTheory.Sheaf.ringSheaf R).obj.obj (op U)) :
+    (Φ.sheafFiber (A := Type w)).map (prod.snd : CategoryTheory.Sheaf.ringSheaf R ⨯ CategoryTheory.Sheaf.ringSheaf R ⟶ _)
+        (Φ.toPresheafFiber U z (CategoryTheory.Sheaf.ringSheaf R ⨯ CategoryTheory.Sheaf.ringSheaf R).obj p) =
+      Φ.toPresheafFiber U z (CategoryTheory.Sheaf.ringSheaf R).obj
+        ((prod.snd : CategoryTheory.Sheaf.ringSheaf R ⨯ CategoryTheory.Sheaf.ringSheaf R ⟶ _).hom.app (op U) p) :=
   Φ.toPresheafFiber_naturality_apply
-    (prod.snd : Sheaf.ringSheaf R ⨯ Sheaf.ringSheaf R ⟶ _).hom U z p
+    (prod.snd : CategoryTheory.Sheaf.ringSheaf R ⨯ CategoryTheory.Sheaf.ringSheaf R ⟶ _).hom U z p
 
 omit [J.HasSheafCompose (forget AddCommGrpCat.{w})] in /-- Two ring germs come from one section. -/
   private lemma exists_germ_pair_ring
-    (x y : (Φ.sheafFiber (A := Type w)).obj (Sheaf.ringSheaf R)) :
-    ∃ (U : C) (z : Φ.fiber.obj U) (p : (Sheaf.ringSheaf R ⨯ Sheaf.ringSheaf R).obj.obj (op U)),
-      x = Φ.toPresheafFiber U z (Sheaf.ringSheaf R).obj
-        ((prod.fst : Sheaf.ringSheaf R ⨯ Sheaf.ringSheaf R ⟶ _).hom.app (op U) p) ∧
-      y = Φ.toPresheafFiber U z (Sheaf.ringSheaf R).obj
-        ((prod.snd : Sheaf.ringSheaf R ⨯ Sheaf.ringSheaf R ⟶ _).hom.app (op U) p) ∧
-      ∀ f : Sheaf.ringSheaf R ⨯ Sheaf.ringSheaf R ⟶ Sheaf.ringSheaf R,
-        (Φ.sheafFiber (A := Type w)).map f (Functor.prodObjMk x y) =
-          Φ.toPresheafFiber U z (Sheaf.ringSheaf R).obj (f.hom.app (op U) p) := by
+    (x y : (Φ.sheafFiber (A := Type w)).obj (CategoryTheory.Sheaf.ringSheaf R)) :
+    ∃ (U : C) (z : Φ.fiber.obj U) (p : (CategoryTheory.Sheaf.ringSheaf R ⨯ CategoryTheory.Sheaf.ringSheaf R).obj.obj (op U)),
+      x = Φ.toPresheafFiber U z (CategoryTheory.Sheaf.ringSheaf R).obj
+        ((prod.fst : CategoryTheory.Sheaf.ringSheaf R ⨯ CategoryTheory.Sheaf.ringSheaf R ⟶ _).hom.app (op U) p) ∧
+      y = Φ.toPresheafFiber U z (CategoryTheory.Sheaf.ringSheaf R).obj
+        ((prod.snd : CategoryTheory.Sheaf.ringSheaf R ⨯ CategoryTheory.Sheaf.ringSheaf R ⟶ _).hom.app (op U) p) ∧
+      ∀ f : CategoryTheory.Sheaf.ringSheaf R ⨯ CategoryTheory.Sheaf.ringSheaf R ⟶ CategoryTheory.Sheaf.ringSheaf R,
+        (Φ.sheafFiber (A := Type w)).map f (CategoryTheory.Functor.prodObjMk x y) =
+          Φ.toPresheafFiber U z (CategoryTheory.Sheaf.ringSheaf R).obj (f.hom.app (op U) p) := by
   obtain ⟨U, z, p, hp⟩ := Φ.toPresheafFiber_jointly_surjective
-    (P := (Sheaf.ringSheaf R ⨯ Sheaf.ringSheaf R).obj)
-    (Functor.prodObjMk (P := Φ.sheafFiber (A := Type w)) x y)
+    (P := (CategoryTheory.Sheaf.ringSheaf R ⨯ CategoryTheory.Sheaf.ringSheaf R).obj)
+    (CategoryTheory.Functor.prodObjMk (P := Φ.sheafFiber (A := Type w)) x y)
   refine ⟨U, z, p, ?_, ?_, fun f ↦ ?_⟩
-  · rw [← map_fst_toPresheafFiber_ring Φ R U z p, hp, Functor.map_fst_prodObjMk]
-  · rw [← map_snd_toPresheafFiber_ring Φ R U z p, hp, Functor.map_snd_prodObjMk]
+  · rw [← map_fst_toPresheafFiber_ring Φ R U z p, hp, CategoryTheory.Functor.map_fst_prodObjMk]
+  · rw [← map_snd_toPresheafFiber_ring Φ R U z p, hp, CategoryTheory.Functor.map_snd_prodObjMk]
   · rw [← hp]
     exact Φ.toPresheafFiber_naturality_apply f.hom U z p
 
 omit [J.HasSheafCompose (forget AddCommGrpCat.{w})] in
 /-- **The comparison of stalk rings is additive.** -/
 lemma ringStalkComparison_ringAddObj
-    (x y : (Φ.sheafFiber (A := Type w)).obj (Sheaf.ringSheaf R)) :
-    ringStalkComparison Φ R (Sheaf.ringAddObj R (Φ.sheafFiber (A := Type w)) x y) =
+    (x y : (Φ.sheafFiber (A := Type w)).obj (CategoryTheory.Sheaf.ringSheaf R)) :
+    ringStalkComparison Φ R (CategoryTheory.Sheaf.ringAddObj R (Φ.sheafFiber (A := Type w)) x y) =
       ringStalkComparison Φ R x + ringStalkComparison Φ R y := by
   obtain ⟨U, z, p, hx, hy, hf⟩ := exists_germ_pair_ring Φ R x y
-  rw [Sheaf.ringAddObj, hf, hx, hy, ringStalkComparison_ringGerm, ringStalkComparison_ringGerm,
+  rw [CategoryTheory.Sheaf.ringAddObj, hf, hx, hy, ringStalkComparison_ringGerm, ringStalkComparison_ringGerm,
     ringStalkComparison_ringGerm]
   exact map_add (ringGerm Φ R U z) _ _
 
 omit [J.HasSheafCompose (forget AddCommGrpCat.{w})] in
 /-- **The comparison of stalk rings is multiplicative.** -/
 lemma ringStalkComparison_ringMulObj
-    (x y : (Φ.sheafFiber (A := Type w)).obj (Sheaf.ringSheaf R)) :
-    ringStalkComparison Φ R (Sheaf.ringMulObj R (Φ.sheafFiber (A := Type w)) x y) =
+    (x y : (Φ.sheafFiber (A := Type w)).obj (CategoryTheory.Sheaf.ringSheaf R)) :
+    ringStalkComparison Φ R (CategoryTheory.Sheaf.ringMulObj R (Φ.sheafFiber (A := Type w)) x y) =
       ringStalkComparison Φ R x * ringStalkComparison Φ R y := by
   obtain ⟨U, z, p, hx, hy, hf⟩ := exists_germ_pair_ring Φ R x y
-  rw [Sheaf.ringMulObj, hf, hx, hy, ringStalkComparison_ringGerm, ringStalkComparison_ringGerm,
+  rw [CategoryTheory.Sheaf.ringMulObj, hf, hx, hy, ringStalkComparison_ringGerm, ringStalkComparison_ringGerm,
     ringStalkComparison_ringGerm]
   exact map_mul (ringGerm Φ R U z) _ _
 
@@ -208,9 +208,9 @@ lemma bijective_moduleStalkComparison :
 omit [J.HasSheafCompose (forget RingCat.{w})] in
 /-- The comparison of stalks of a sheaf of modules is natural in the sheaf of modules. -/
 lemma moduleStalkComparison_naturality {G G' : SheafOfModules.{w} R} (α : G ⟶ G')
-    (m : (Φ.sheafFiber (A := Type w)).obj (Sheaf.moduleSheaf R G)) :
+    (m : (Φ.sheafFiber (A := Type w)).obj (CategoryTheory.Sheaf.moduleSheaf R G)) :
     moduleStalkComparison Φ R G'
-        ((Φ.sheafFiber (A := Type w)).map ((Sheaf.moduleSheafFunctor R).map α) m) =
+        ((Φ.sheafFiber (A := Type w)).map ((CategoryTheory.Sheaf.moduleSheafFunctor R).map α) m) =
       (Stacks.sheafModuleFiber Φ R).map α (moduleStalkComparison Φ R G m) :=
   ConcreteCategory.congr_hom
     ((Φ.presheafFiberCompIso (forget AddCommGrpCat.{w})).hom.naturality
@@ -222,7 +222,7 @@ end Stacks.Sheaves.StalkTransport
 
 namespace Stacks.Sheaves.ToposPullback
 
-open CategoryTheory.Sheaf
+open _root_.CategoryTheory.Sheaf
 
 universe t ww ww' vv uu vv' uu'
 
@@ -236,18 +236,18 @@ variable {C : Type uu} [Category.{vv} C] {D : Type uu'} [Category.{vv'} D]
 operation `f` on `O` is the product comparison followed by `f'`, is read through `P` as `f`
 read through `Φ ⋙ P`. -/
 private lemma map_prodObjMk_pullbackRingSheaf (P : Sheaf J (Type ww) ⥤ Type t)
-    [PreservesFiniteProducts P] (f : Sheaf.ringSheaf O ⨯ Sheaf.ringSheaf O ⟶ Sheaf.ringSheaf O)
-    (f' : Sheaf.ringSheaf (pullbackRingSheaf J Φ O) ⨯ Sheaf.ringSheaf (pullbackRingSheaf J Φ O) ⟶
-      Sheaf.ringSheaf (pullbackRingSheaf J Φ O))
-    (h : Φ.map f = prodComparison Φ _ _ ≫ f') (x y : P.obj (Φ.obj (Sheaf.ringSheaf O))) :
-    P.map f' (Functor.prodObjMk (P := P) x y) =
-      (Φ ⋙ P).map f (Functor.prodObjMk (P := Φ ⋙ P) x y) := by
+    [PreservesFiniteProducts P] (f : CategoryTheory.Sheaf.ringSheaf O ⨯ CategoryTheory.Sheaf.ringSheaf O ⟶ CategoryTheory.Sheaf.ringSheaf O)
+    (f' : CategoryTheory.Sheaf.ringSheaf (pullbackRingSheaf J Φ O) ⨯ CategoryTheory.Sheaf.ringSheaf (pullbackRingSheaf J Φ O) ⟶
+      CategoryTheory.Sheaf.ringSheaf (pullbackRingSheaf J Φ O))
+    (h : Φ.map f = prodComparison Φ _ _ ≫ f') (x y : P.obj (Φ.obj (CategoryTheory.Sheaf.ringSheaf O))) :
+    P.map f' (CategoryTheory.Functor.prodObjMk (P := P) x y) =
+      (Φ ⋙ P).map f (CategoryTheory.Functor.prodObjMk (P := Φ ⋙ P) x y) := by
   have : PreservesFiniteProducts (Φ ⋙ P) := inferInstance
   refine Eq.symm (Eq.trans (congrArg
-    (fun n ↦ P.map n (Functor.prodObjMk (P := Φ ⋙ P) x y)) h) ?_)
+    (fun n ↦ P.map n (CategoryTheory.Functor.prodObjMk (P := Φ ⋙ P) x y)) h) ?_)
   refine Eq.trans (P.map_comp_apply _ _ _) ?_
   congr 1
-  rw [Functor.map_prodComparison_apply, Functor.map_fst_prodObjMk, Functor.map_snd_prodObjMk]
+  rw [CategoryTheory.Functor.map_prodComparison_apply, CategoryTheory.Functor.map_fst_prodObjMk, CategoryTheory.Functor.map_snd_prodObjMk]
   rfl
 
 /-- **Stacks 03D2**, ring addition read through a further functor.  The addition of the
@@ -258,8 +258,8 @@ functor `P` to types, is the addition of the original sheaf of rings transported
 This is the ring-level counterpart of
 `Stacks.Sheaves.ToposPullback.moduleAddObj_pullbackModuleObj`. -/
 lemma ringAddObj_pullbackRingSheaf (P : Sheaf J (Type ww) ⥤ Type t)
-    [PreservesFiniteProducts P] (x y : P.obj (Φ.obj (Sheaf.ringSheaf O))) :
-    Sheaf.ringAddObj (pullbackRingSheaf J Φ O) P x y = Sheaf.ringAddObj O (Φ ⋙ P) x y :=
+    [PreservesFiniteProducts P] (x y : P.obj (Φ.obj (CategoryTheory.Sheaf.ringSheaf O))) :
+    CategoryTheory.Sheaf.ringAddObj (pullbackRingSheaf J Φ O) P x y = CategoryTheory.Sheaf.ringAddObj O (Φ ⋙ P) x y :=
   map_prodObjMk_pullbackRingSheaf J Φ O P _ _ (ringAdd_map_aux' J Φ O) x y
 
 /-- **Stacks 03D2**, ring multiplication read through a further functor.  The multiplication of
@@ -267,8 +267,8 @@ the inverse-image sheaf of rings along `Φ`, transported to the image of a
 finite-product-preserving functor `P` to types, is the multiplication of the original sheaf of
 rings transported along `Φ ⋙ P`. -/
 lemma ringMulObj_pullbackRingSheaf (P : Sheaf J (Type ww) ⥤ Type t)
-    [PreservesFiniteProducts P] (x y : P.obj (Φ.obj (Sheaf.ringSheaf O))) :
-    Sheaf.ringMulObj (pullbackRingSheaf J Φ O) P x y = Sheaf.ringMulObj O (Φ ⋙ P) x y :=
+    [PreservesFiniteProducts P] (x y : P.obj (Φ.obj (CategoryTheory.Sheaf.ringSheaf O))) :
+    CategoryTheory.Sheaf.ringMulObj (pullbackRingSheaf J Φ O) P x y = CategoryTheory.Sheaf.ringMulObj O (Φ ⋙ P) x y :=
   map_prodObjMk_pullbackRingSheaf J Φ O P _ _ (ringMul_map_aux' J Φ O) x y
 
 end Stacks.Sheaves.ToposPullback
@@ -303,9 +303,9 @@ The two spellings of the inverse-image sheaf of rings — the transported struct
 `g⁻¹O` and the sheaf of rings `inverseImageRingSheaf g O` — are definitionally equal, and this
 is where they are identified, once; every statement below is in the first spelling. -/
 private lemma ringCmp_add
-    (x y : (g.inverseImage ⋙ Φ.sheafFiber (A := Type w)).obj (Sheaf.ringSheaf O)) :
+    (x y : (g.inverseImage ⋙ Φ.sheafFiber (A := Type w)).obj (CategoryTheory.Sheaf.ringSheaf O)) :
     ringStalkComparison Φ (inverseImageRingSheaf g O)
-        (Sheaf.ringAddObj O (g.inverseImage ⋙ Φ.sheafFiber (A := Type w)) x y) =
+        (CategoryTheory.Sheaf.ringAddObj O (g.inverseImage ⋙ Φ.sheafFiber (A := Type w)) x y) =
       ringStalkComparison Φ (inverseImageRingSheaf g O) x +
         ringStalkComparison Φ (inverseImageRingSheaf g O) y :=
   (congrArg (ringStalkComparison Φ (inverseImageRingSheaf g O))
@@ -318,9 +318,9 @@ omit [LocallySmall.{w} D] [J.HasSheafCompose (forget AddCommGrpCat.{w})]
 /-- The comparison of stalk rings at `Φ` is multiplicative, read on the inverse image along `g`
 of the underlying sheaf of sets of `O`. -/
 private lemma ringCmp_mul
-    (x y : (g.inverseImage ⋙ Φ.sheafFiber (A := Type w)).obj (Sheaf.ringSheaf O)) :
+    (x y : (g.inverseImage ⋙ Φ.sheafFiber (A := Type w)).obj (CategoryTheory.Sheaf.ringSheaf O)) :
     ringStalkComparison Φ (inverseImageRingSheaf g O)
-        (Sheaf.ringMulObj O (g.inverseImage ⋙ Φ.sheafFiber (A := Type w)) x y) =
+        (CategoryTheory.Sheaf.ringMulObj O (g.inverseImage ⋙ Φ.sheafFiber (A := Type w)) x y) =
       ringStalkComparison Φ (inverseImageRingSheaf g O) x *
         ringStalkComparison Φ (inverseImageRingSheaf g O) y :=
   (congrArg (ringStalkComparison Φ (inverseImageRingSheaf g O))
@@ -336,7 +336,7 @@ of a sheaf of rings. -/
 def stalkRingMap : (Ψ.presheafFiber (A := RingCat.{w})).obj O.obj →
     (Φ.presheafFiber (A := RingCat.{w})).obj (inverseImageRingSheaf g O).obj :=
   fun r ↦ ringStalkComparison Φ (inverseImageRingSheaf g O)
-    (e.hom.app (Sheaf.ringSheaf O)
+    (e.hom.app (CategoryTheory.Sheaf.ringSheaf O)
       ((Equiv.ofBijective _ (bijective_ringStalkComparison Ψ O)).symm r))
 
 omit [J.HasSheafCompose (forget AddCommGrpCat.{w})] [K.HasSheafCompose (forget AddCommGrpCat.{w})]
@@ -344,12 +344,12 @@ omit [J.HasSheafCompose (forget AddCommGrpCat.{w})] [K.HasSheafCompose (forget A
 /-- The comparison of stalk rings, evaluated on a germ presented through the comparison of the
 two stalks at `Ψ`. -/
 lemma stalkRingMap_ringStalkComparison
-    (x : (Ψ.sheafFiber (A := Type w)).obj (Sheaf.ringSheaf O)) :
+    (x : (Ψ.sheafFiber (A := Type w)).obj (CategoryTheory.Sheaf.ringSheaf O)) :
     stalkRingMap g O Φ Ψ e (ringStalkComparison Ψ O x) =
-      ringStalkComparison Φ (inverseImageRingSheaf g O) (e.hom.app (Sheaf.ringSheaf O) x) :=
+      ringStalkComparison Φ (inverseImageRingSheaf g O) (e.hom.app (CategoryTheory.Sheaf.ringSheaf O) x) :=
   congrArg
     (fun u ↦ ringStalkComparison Φ (inverseImageRingSheaf g O)
-      (e.hom.app (Sheaf.ringSheaf O) u))
+      (e.hom.app (CategoryTheory.Sheaf.ringSheaf O) u))
     ((Equiv.ofBijective _ (bijective_ringStalkComparison Ψ O)).symm_apply_apply x)
 
 omit [J.HasSheafCompose (forget AddCommGrpCat.{w})] [K.HasSheafCompose (forget AddCommGrpCat.{w})]
@@ -357,7 +357,7 @@ omit [J.HasSheafCompose (forget AddCommGrpCat.{w})] [K.HasSheafCompose (forget A
 /-- The comparison of stalk rings is bijective. -/
 lemma bijective_stalkRingMap : Function.Bijective (stalkRingMap g O Φ Ψ e) :=
   (bijective_ringStalkComparison Φ (inverseImageRingSheaf g O)).comp
-    (((isIso_iff_bijective (e.hom.app (Sheaf.ringSheaf O))).1 inferInstance).comp
+    (((isIso_iff_bijective (e.hom.app (CategoryTheory.Sheaf.ringSheaf O))).1 inferInstance).comp
       (Equiv.ofBijective _ (bijective_ringStalkComparison Ψ O)).symm.bijective)
 
 omit [J.HasSheafCompose (forget AddCommGrpCat.{w})]
@@ -372,7 +372,7 @@ lemma stalkRingMap_add (a b : (Ψ.presheafFiber (A := RingCat.{w})).obj O.obj) :
   subst hy
   rw [← ringStalkComparison_ringAddObj Ψ O x y, stalkRingMap_ringStalkComparison,
     stalkRingMap_ringStalkComparison, stalkRingMap_ringStalkComparison,
-    Sheaf.ringAddObj_naturality O e.hom x y, ringCmp_add]
+    CategoryTheory.Sheaf.ringAddObj_naturality O e.hom x y, ringCmp_add]
 
 omit [J.HasSheafCompose (forget AddCommGrpCat.{w})]
   [K.HasSheafCompose (forget AddCommGrpCat.{w})] in
@@ -386,7 +386,7 @@ lemma stalkRingMap_mul (a b : (Ψ.presheafFiber (A := RingCat.{w})).obj O.obj) :
   subst hy
   rw [← ringStalkComparison_ringMulObj Ψ O x y, stalkRingMap_ringStalkComparison,
     stalkRingMap_ringStalkComparison, stalkRingMap_ringStalkComparison,
-    Sheaf.ringMulObj_naturality O e.hom x y, ringCmp_mul]
+    CategoryTheory.Sheaf.ringMulObj_naturality O e.hom x y, ringCmp_mul]
 
 /-- **The isomorphism `O_Ψ ≅ (g⁻¹O)_Φ` of stalk rings.** -/
 def stalkRingEquiv :
@@ -413,9 +413,9 @@ omit [LocallySmall.{w} D] [J.HasSheafCompose (forget RingCat.{w})] in
 /-- The comparison of stalk modules at `Φ` is additive, read on the inverse image along `g` of
 the underlying sheaf of sets of `G`. -/
 private lemma moduleCmp_add
-    (m n : (g.inverseImage ⋙ Φ.sheafFiber (A := Type w)).obj (Sheaf.moduleSheaf O G)) :
+    (m n : (g.inverseImage ⋙ Φ.sheafFiber (A := Type w)).obj (CategoryTheory.Sheaf.moduleSheaf O G)) :
     moduleStalkComparison Φ (inverseImageRingSheaf g O) ((inverseImageModules g O).obj G)
-        (Sheaf.moduleAddObj O G (g.inverseImage ⋙ Φ.sheafFiber (A := Type w)) m n) =
+        (CategoryTheory.Sheaf.moduleAddObj O G (g.inverseImage ⋙ Φ.sheafFiber (A := Type w)) m n) =
       moduleStalkComparison Φ (inverseImageRingSheaf g O) ((inverseImageModules g O).obj G) m +
         moduleStalkComparison Φ (inverseImageRingSheaf g O)
           ((inverseImageModules g O).obj G) n :=
@@ -430,10 +430,10 @@ omit [LocallySmall.{w} D] in
 /-- The comparison of stalk modules at `Φ` is semilinear over the comparison of stalk rings at
 `Φ`, read on the inverse images along `g` of the underlying sheaves of sets. -/
 private lemma moduleCmp_smul
-    (r : (g.inverseImage ⋙ Φ.sheafFiber (A := Type w)).obj (Sheaf.ringSheaf O))
-    (m : (g.inverseImage ⋙ Φ.sheafFiber (A := Type w)).obj (Sheaf.moduleSheaf O G)) :
+    (r : (g.inverseImage ⋙ Φ.sheafFiber (A := Type w)).obj (CategoryTheory.Sheaf.ringSheaf O))
+    (m : (g.inverseImage ⋙ Φ.sheafFiber (A := Type w)).obj (CategoryTheory.Sheaf.moduleSheaf O G)) :
     moduleStalkComparison Φ (inverseImageRingSheaf g O) ((inverseImageModules g O).obj G)
-        (Sheaf.moduleSMulObj O G (g.inverseImage ⋙ Φ.sheafFiber (A := Type w)) r m) =
+        (CategoryTheory.Sheaf.moduleSMulObj O G (g.inverseImage ⋙ Φ.sheafFiber (A := Type w)) r m) =
       ringStalkComparison Φ (inverseImageRingSheaf g O) r •
         moduleStalkComparison Φ (inverseImageRingSheaf g O)
           ((inverseImageModules g O).obj G) m :=
@@ -449,20 +449,20 @@ def stalkModuleMap : (Stacks.sheafModuleFiber Ψ O).obj G →
     (Stacks.sheafModuleFiber Φ (inverseImageRingSheaf g O)).obj
       ((inverseImageModules g O).obj G) :=
   fun m ↦ moduleStalkComparison Φ (inverseImageRingSheaf g O) ((inverseImageModules g O).obj G)
-    (e.hom.app (Sheaf.moduleSheaf O G)
+    (e.hom.app (CategoryTheory.Sheaf.moduleSheaf O G)
       ((Equiv.ofBijective _ (bijective_moduleStalkComparison Ψ O G)).symm m))
 
 omit [J.HasSheafCompose (forget RingCat.{w})] [PreservesFiniteLimits g.inverseImage] in
 /-- The comparison of stalk modules, evaluated on a germ presented through the comparison of
 the two stalks at `Ψ`. -/
 lemma stalkModuleMap_moduleStalkComparison
-    (x : (Ψ.sheafFiber (A := Type w)).obj (Sheaf.moduleSheaf O G)) :
+    (x : (Ψ.sheafFiber (A := Type w)).obj (CategoryTheory.Sheaf.moduleSheaf O G)) :
     stalkModuleMap g O Φ Ψ e G (moduleStalkComparison Ψ O G x) =
       moduleStalkComparison Φ (inverseImageRingSheaf g O) ((inverseImageModules g O).obj G)
-        (e.hom.app (Sheaf.moduleSheaf O G) x) :=
+        (e.hom.app (CategoryTheory.Sheaf.moduleSheaf O G) x) :=
   congrArg
     (fun u ↦ moduleStalkComparison Φ (inverseImageRingSheaf g O)
-      ((inverseImageModules g O).obj G) (e.hom.app (Sheaf.moduleSheaf O G) u))
+      ((inverseImageModules g O).obj G) (e.hom.app (CategoryTheory.Sheaf.moduleSheaf O G) u))
     ((Equiv.ofBijective _ (bijective_moduleStalkComparison Ψ O G)).symm_apply_apply x)
 
 omit [J.HasSheafCompose (forget RingCat.{w})] [PreservesFiniteLimits g.inverseImage] in
@@ -470,7 +470,7 @@ omit [J.HasSheafCompose (forget RingCat.{w})] [PreservesFiniteLimits g.inverseIm
 lemma bijective_stalkModuleMap : Function.Bijective (stalkModuleMap g O Φ Ψ e G) :=
   (bijective_moduleStalkComparison Φ (inverseImageRingSheaf g O)
       ((inverseImageModules g O).obj G)).comp
-    (((isIso_iff_bijective (e.hom.app (Sheaf.moduleSheaf O G))).1 inferInstance).comp
+    (((isIso_iff_bijective (e.hom.app (CategoryTheory.Sheaf.moduleSheaf O G))).1 inferInstance).comp
       (Equiv.ofBijective _ (bijective_moduleStalkComparison Ψ O G)).symm.bijective)
 
 omit [J.HasSheafCompose (forget RingCat.{w})] in
@@ -484,7 +484,7 @@ lemma stalkModuleMap_add (a b : (Stacks.sheafModuleFiber Ψ O).obj G) :
   subst hy
   rw [← moduleStalkComparison_moduleAddObj Ψ O G x y, stalkModuleMap_moduleStalkComparison,
     stalkModuleMap_moduleStalkComparison, stalkModuleMap_moduleStalkComparison,
-    Sheaf.moduleAddObj_naturality O G e.hom x y, moduleCmp_add]
+    CategoryTheory.Sheaf.moduleAddObj_naturality O G e.hom x y, moduleCmp_add]
 
 /-- The stalk at `Φ` of the inverse image along `g` of a sheaf of `O`-modules is the stalk of
 that sheaf at `Ψ`, as an isomorphism of additive groups. It is semilinear over
@@ -517,7 +517,7 @@ theorem stalkModuleMap_smul (r : (Ψ.presheafFiber (A := RingCat.{w})).obj O.obj
   subst hx
   rw [← moduleStalkComparison_moduleSMulObj Ψ O G ρ x, stalkModuleMap_moduleStalkComparison,
     stalkModuleMap_moduleStalkComparison, stalkRingMap_ringStalkComparison,
-    Sheaf.moduleSMulObj_naturality O G e.hom ρ x, moduleCmp_smul]
+    CategoryTheory.Sheaf.moduleSMulObj_naturality O G e.hom ρ x, moduleCmp_smul]
 
 /-- The isomorphism of stalk modules is semilinear over the isomorphism of stalk rings: the
 stalk at `Φ` of the inverse image of `G` is the stalk of `G` at `Ψ`, with the scalars carried
@@ -542,10 +542,10 @@ omit [LocallySmall.{w} D] [J.HasSheafCompose (forget RingCat.{w})]
 /-- The comparison of stalk modules at `Φ` is natural in the sheaf of modules, read on the
 inverse images along `g` of the underlying sheaves of sets. -/
 private lemma moduleCmp_naturality
-    (m : (g.inverseImage ⋙ Φ.sheafFiber (A := Type w)).obj (Sheaf.moduleSheaf O G)) :
+    (m : (g.inverseImage ⋙ Φ.sheafFiber (A := Type w)).obj (CategoryTheory.Sheaf.moduleSheaf O G)) :
     moduleStalkComparison Φ (inverseImageRingSheaf g O) ((inverseImageModules g O).obj G')
         ((g.inverseImage ⋙ Φ.sheafFiber (A := Type w)).map
-          ((Sheaf.moduleSheafFunctor O).map α) m) =
+          ((CategoryTheory.Sheaf.moduleSheafFunctor O).map α) m) =
       (Stacks.sheafModuleFiber Φ (inverseImageRingSheaf g O)).map
         ((inverseImageModules g O).map α)
         (moduleStalkComparison Φ (inverseImageRingSheaf g O)
@@ -566,7 +566,7 @@ theorem stalkModuleMap_naturality (m : (Stacks.sheafModuleFiber Ψ O).obj G) :
   refine congrArg
     (moduleStalkComparison Φ (inverseImageRingSheaf g O) ((inverseImageModules g O).obj G')) ?_
   rw [← types_comp_apply ((Ψ.sheafFiber (A := Type w)).map
-      ((Sheaf.moduleSheafFunctor O).map α)) (e.hom.app (Sheaf.moduleSheaf O G')),
+      ((CategoryTheory.Sheaf.moduleSheafFunctor O).map α)) (e.hom.app (CategoryTheory.Sheaf.moduleSheaf O G')),
     e.hom.naturality, types_comp_apply]
 
 omit [J.HasSheafCompose (forget RingCat.{w})] in

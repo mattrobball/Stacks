@@ -61,12 +61,12 @@ theorem etaleModuleBaseChangeTwist_app_eq (L : EtaleModules.{u, r} Λ Y) :
   simp [etaleModuleBaseChangeTwistAdj, mateEquiv_symm_apply]
 
 /-- **The base change twist along universal homeomorphisms is an isomorphism**, when `ψ` is. -/
-public theorem isIso_etaleModuleBaseChangeTwist [UniversalHomeomorphism a]
-    [UniversalHomeomorphism b] [IsIso ψ] :
+public theorem isIso_etaleModuleBaseChangeTwist [AlgebraicGeometry.UniversalHomeomorphism a]
+    [AlgebraicGeometry.UniversalHomeomorphism b] [IsIso ψ] :
     IsIso (etaleModuleBaseChangeTwist.{u, r} Λ g a b w ψ) := by
   have := etaleModuleDirectImage_isEquivalence_of_universalHomeomorphism Λ a
   have := etaleModuleDirectImage_isEquivalence_of_universalHomeomorphism Λ b
-  have := isIso_mateEquiv_symm_of_isEquivalence (etaleModuleInverseImageAdj.{u, r} Λ g)
+  have := CategoryTheory.isIso_mateEquiv_symm_of_isEquivalence (etaleModuleInverseImageAdj.{u, r} Λ g)
     (etaleModuleInverseImageAdj.{u, r} Λ g) (etaleModuleDirectImageCompSquare Λ g a b w)
   refine @NatIso.isIso_of_isIso_app _ _ _ _ _ _ _ fun L => ?_
   rw [etaleModuleBaseChangeTwist_app_eq]

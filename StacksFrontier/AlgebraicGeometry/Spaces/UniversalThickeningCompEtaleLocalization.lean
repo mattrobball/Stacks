@@ -119,13 +119,15 @@ produced there is also sharper than the shape of this file in one respect: `hiU`
   étale extensions are produced from.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Two identities for inverse images of subfunctors -/
 
@@ -151,9 +153,9 @@ private theorem isPullback_of_preimage_eq {C : Type v} [Category.{w} C] {F F' : 
     IsPullback c H.ι G.ι p := by
   subst hH
   obtain rfl : c = G.fromPreimage p := (cancel_mono G.ι).1 (by rwa [Subfunctor.fromPreimage_ι])
-  exact Subfunctor.isPullback_preimage p G
+  exact CategoryTheory.Subfunctor.isPullback_preimage p G
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Clause (2) of Stacks 060D at the canonical inverse image -/
 
@@ -174,7 +176,7 @@ theorem IsUniversalFirstOrderThickening.etaleLocalizationPreimage
     (g : W'U ⟶ W') (hg : IsEtale B S hS g.hom) (r : W'U ⟶ U) (hr : r ≫ φ = g ≫ p) :
     IsUniversalFirstOrderThickening B S hS (W.preimage g.hom) r :=
   IsUniversalFirstOrderThickening.etaleLocalization B S hS W p hW φ hφ g hg r hr
-    (W.preimage g.hom) (W.fromPreimage g.hom) (Subfunctor.isPullback_preimage g.hom W)
+    (W.preimage g.hom) (W.fromPreimage g.hom) (CategoryTheory.Subfunctor.isPullback_preimage g.hom W)
 
 /-! ### The composite square and its compatible localization -/
 
@@ -258,7 +260,7 @@ by the projection `gY⁻¹(Y) ⟶ Y`, and to the inclusion of the localized fibr
 noncomputable def universalThickeningCompFibreLocalizationProjection :
     (universalThickeningCompFibre B S hS iU hZU hYU hfacU).obj ⟶
       (universalThickeningCompFibre B S hS i hZ hY hfac).obj :=
-  (Subfunctor.isPullback_preimage (universalThickeningCompMap B S hS i hZ hY hfac).hom Y).lift
+  (CategoryTheory.Subfunctor.isPullback_preimage (universalThickeningCompMap B S hS i hZ hY hfac).hom Y).lift
     ((Y.preimage gY.hom).fromPreimage (universalThickeningCompMap B S hS iU hZU hYU hfacU).hom ≫
       Y.fromPreimage gY.hom)
     ((universalThickeningCompFibreSubspace B S hS iU hZU hYU hfacU).val.ι ≫ gZ.hom)
@@ -296,7 +298,7 @@ theorem universalThickeningCompFibreLocalizationProjection_ι :
           hZU hYU iU hiU hfacU ≫
         (universalThickeningCompFibreSubspace B S hS i hZ hY hfac).val.ι =
       (universalThickeningCompFibreSubspace B S hS iU hZU hYU hfacU).val.ι ≫ gZ.hom :=
-  (Subfunctor.isPullback_preimage (universalThickeningCompMap B S hS i hZ hY hfac).hom
+  (CategoryTheory.Subfunctor.isPullback_preimage (universalThickeningCompMap B S hS i hZ hY hfac).hom
     Y).lift_snd _ _ _
 
 include hrZ hrY hiU in
@@ -309,7 +311,7 @@ theorem universalThickeningCompFibreLocalizationProjection_structure :
         (universalThickeningCompStructure B S hS i hZ hY hfac).hom =
       (universalThickeningCompStructure B S hS iU hZU hYU hfacU).hom ≫
         Y.fromPreimage gY.hom :=
-  (Subfunctor.isPullback_preimage (universalThickeningCompMap B S hS i hZ hY hfac).hom
+  (CategoryTheory.Subfunctor.isPullback_preimage (universalThickeningCompMap B S hS i hZ hY hfac).hom
     Y).lift_fst _ _ _
 
 include hrZ hrY hiU in
@@ -374,3 +376,4 @@ theorem universalThickeningCompSub_etaleLocalization :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

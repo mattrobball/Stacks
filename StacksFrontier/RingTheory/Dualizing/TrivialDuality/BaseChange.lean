@@ -70,7 +70,8 @@ of Stacks Project, Tag 0661.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 open scoped ChangeOfRings
 
 attribute [local instance] HasDerivedCategory.standard
@@ -319,3 +320,4 @@ theorem derivedHomBaseChange_eq
   rfl
 
 end Dualizing
+end Stacks

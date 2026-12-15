@@ -52,7 +52,7 @@ surjective, with `B₀` acting on `J = ker(B → B₀)` compatibly with `B`. Let
 `f : I = ker(A → A₀) → J` be injective and induced by `A → B`, and let `M` be its image, an
 `A₀`-submodule of `J`. If the multiplication map `B₀ ⊗_{A₀} M → J` is bijective, then `f`
 exhibits `J` as the base change of `I` along `A → B`. -/
-theorem IsBaseChange.of_bijective_liftBaseChange_reduction
+theorem _root_.Stacks.IsBaseChange.of_bijective_liftBaseChange_reduction
     (hA : Function.Surjective (algebraMap A A₀)) (hB : Function.Surjective (algebraMap B B₀))
     [Module B₀ J] (hJs : ∀ (b : B) (j : J), algebraMap B B₀ b • j = b • j)
     [Module A₀ J] [IsScalarTower A₀ B₀ J]

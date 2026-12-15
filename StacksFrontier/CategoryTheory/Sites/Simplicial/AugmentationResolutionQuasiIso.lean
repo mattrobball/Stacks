@@ -34,9 +34,10 @@ three statements as the one statement they amount to: the augmentation is a quas
 * [Stacks Project, Tag 09WI](https://stacks.math.columbia.edu/tag/09WI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped Simplicial
 
 universe u
@@ -82,3 +83,4 @@ instance quasiIso_resolutionChainAugmentation :
 end CategoryTheory.SimplicialSiteSituation.Augmentation
 
 end
+end Stacks

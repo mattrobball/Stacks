@@ -53,13 +53,15 @@ the elementary reason Stacks 07SR applies in the source.
 * [Stacks Project, Tag 0EQC](https://stacks.math.columbia.edu/tag/0EQC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -143,7 +145,7 @@ theorem exists_isRepresentable_preimage_of_deltaValue_drop
   have hP : IsOpenSubspace D.site D.base D.base_mem P :=
     isOpenSubspace_preimage D.site D.base D.base_mem q U₀ hW'.1 hW.1 hU₀
   set q₀ : P.toFunctor ⟶ U₀.toFunctor := U₀.fromPreimage q with hq₀def
-  have hsq : IsPullback q₀ P.ι U₀.ι q := Subfunctor.isPullback_preimage q U₀
+  have hsq : IsPullback q₀ P.ι U₀.ι q := CategoryTheory.Subfunctor.isPullback_preimage q U₀
   have hq₀ : IsProper D.site D.base D.base_mem q₀ :=
     isProper_of_isPullback' hP.1 hW.1 hU₀.1 hW'.1 hsq.flip hqp
   -- `P` is separated and locally Noetherian
@@ -154,7 +156,7 @@ theorem exists_isRepresentable_preimage_of_deltaValue_drop
   have hPet : IsEtale D.site D.base D.base_mem P.ι :=
     isEtale_of_isOpenImmersion D.site D.base D.base_mem hP.2
   have hnoeth : HasEtaleLocalProperty D.site D.base D.base_mem P.toFunctor
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
     isLocallyNoetherian_of_isLocallyOfFiniteType D.site D.base D.base_mem hP.1 hW.1 P.ι
       (isLocallyOfFiniteType_of_isEtale D.site D.base D.base_mem hW.1 hPet)
       (hasEtaleLocalProperty_isLocallyNoetherian_of_isGood D sW hW)
@@ -253,3 +255,4 @@ theorem exists_isRepresentable_preimage_of_deltaValue_drop
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -35,25 +35,27 @@ curve with the same contracted locus differ by a unique isomorphism.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace Topology
+namespace Stacks
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X Y : Scheme.{u}} (c : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (c : X ⟶ Y)
 
 /-- **The fibres of a contraction are connected.** If `c` is proper and an isomorphism on the
 sections over every open of the target, then every fibre of `c` is connected. -/
-theorem isConnected_preimage_singleton_of_isIso_app [IsProper c]
+theorem isConnected_preimage_singleton_of_isIso_app [AlgebraicGeometry.IsProper c]
     (hiso : ∀ U : Y.Opens, IsIso (c.app U)) (y : Y) : _root_.IsConnected (c ⁻¹' {y}) := by
-  obtain ⟨U, hU, hyU, -⟩ := exists_isAffineOpen_mem_and_subset (x := y) (U := ⊤) trivial
-  have : IsAffine U := hU
+  obtain ⟨U, hU, hyU, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := y) (U := ⊤) trivial
+  have : AlgebraicGeometry.IsAffine U := hU
   let h := c ∣_ U
   have hΓ : IsIso h.appTop := by
-    rw [morphismRestrict_appTop]
+    rw [AlgebraicGeometry.morphismRestrict_appTop]
     exact @IsIso.comp_isIso _ _ _ _ _ _ _ (hiso _)
-      (X.presheaf.mapIso (eqToIso (image_morphismRestrict_preimage c U ⊤)).op).isIso_hom
+      (X.presheaf.mapIso (eqToIso (AlgebraicGeometry.image_morphismRestrict_preimage c U ⊤)).op).isIso_hom
   have := Stacks.SteinFactorization.isIso_fromNormalization_of_isIso_appTop h hΓ
   have := Stacks.SteinFactorization.geometricallyConnected_toNormalization_of_isProper h
   let p : U := ⟨y, hyU⟩
@@ -62,7 +64,7 @@ theorem isConnected_preimage_singleton_of_isIso_app [IsProper c]
     ext x
     have hx := congrArg (fun φ : (c ⁻¹ᵁ U).toScheme ⟶ U.toScheme ↦ φ.base x)
       h.toNormalization_fromNormalization
-    simp only [Scheme.Hom.comp_base, TopCat.comp_app] at hx
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.comp_app] at hx
     simp only [Set.mem_preimage, Set.mem_singleton_iff]
     rw [← hx, ← hq]
     exact (ConcreteCategory.bijective_of_isIso h.fromNormalization.base).1.eq_iff
@@ -73,8 +75,8 @@ theorem isConnected_preimage_singleton_of_isIso_app [IsProper c]
     ext x
     constructor
     · rintro ⟨x', hx', rfl⟩
-      have := congrArg (fun φ : (c ⁻¹ᵁ U).toScheme ⟶ Y ↦ φ.base x') (morphismRestrict_ι c U)
-      simp only [Scheme.Hom.comp_base, TopCat.comp_app] at this
+      have := congrArg (fun φ : (c ⁻¹ᵁ U).toScheme ⟶ Y ↦ φ.base x') (AlgebraicGeometry.morphismRestrict_ι c U)
+      simp only [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.comp_app] at this
       rw [Set.mem_preimage, Set.mem_singleton_iff, ← this, Set.mem_singleton_iff.1 hx']
       rfl
     · intro hx
@@ -84,8 +86,8 @@ theorem isConnected_preimage_singleton_of_isIso_app [IsProper c]
         exact hyU
       refine ⟨⟨x, hxU⟩, ?_, rfl⟩
       have := congrArg (fun φ : (c ⁻¹ᵁ U).toScheme ⟶ Y ↦ φ.base ⟨x, hxU⟩)
-        (morphismRestrict_ι c U)
-      simp only [Scheme.Hom.comp_base] at this
+        (AlgebraicGeometry.morphismRestrict_ι c U)
+      simp only [AlgebraicGeometry.Scheme.Hom.comp_base] at this
       refine Set.mem_singleton_iff.2 (Subtype.ext ?_)
       exact this.trans (Set.mem_singleton_iff.1 hx)
   rw [← himage]
@@ -93,9 +95,9 @@ theorem isConnected_preimage_singleton_of_isIso_app [IsProper c]
 
 /-- A proper morphism which is an isomorphism on the sections over every open of the target is
 surjective. -/
-theorem surjective_of_isIso_app [IsProper c] (hiso : ∀ U : Y.Opens, IsIso (c.app U)) :
-    Surjective c :=
-  ⟨fun y ↦ (c.isConnected_preimage_singleton_of_isIso_app hiso y).nonempty⟩
+theorem surjective_of_isIso_app [AlgebraicGeometry.IsProper c] (hiso : ∀ U : Y.Opens, IsIso (c.app U)) :
+    AlgebraicGeometry.Surjective c :=
+  ⟨fun y ↦ ((isConnected_preimage_singleton_of_isIso_app c hiso y)).nonempty⟩
 
 /-- **A contraction of a curve is determined by its contracted locus.** Let `X` be a Noetherian
 scheme in which every point is closed or the generic point of an irreducible component, and let
@@ -104,23 +106,23 @@ scheme in which every point is closed or the generic point of an irreducible com
 `e : Y₁ ≅ Y₂` with `c₁ ≫ e.hom = c₂`. -/
 theorem existsUnique_iso_of_contractedLocus_eq [NoetherianSpace X]
     (hdim : ∀ x : X, IsClosed ({x} : Set X) ∨ closure {x} ∈ irreducibleComponents X)
-    {Y₁ Y₂ : Scheme.{u}} (c₁ : X ⟶ Y₁) (c₂ : X ⟶ Y₂) [IsProper c₁] [IsProper c₂]
+    {Y₁ Y₂ : AlgebraicGeometry.Scheme.{u}} (c₁ : X ⟶ Y₁) (c₂ : X ⟶ Y₂) [AlgebraicGeometry.IsProper c₁] [AlgebraicGeometry.IsProper c₂]
     (hiso₁ : ∀ U : Y₁.Opens, IsIso (c₁.app U)) (hiso₂ : ∀ U : Y₂.Opens, IsIso (c₂.app U))
     (h : contractedLocus c₁.base = contractedLocus c₂.base) :
     ∃! e : Y₁ ≅ Y₂, c₁ ≫ e.hom = c₂ := by
-  have := c₁.surjective_of_isIso_app hiso₁
-  have := c₂.surjective_of_isIso_app hiso₂
+  have := (Hom.surjective_of_isIso_app c₁ hiso₁)
+  have := (Hom.surjective_of_isIso_app c₂ hiso₂)
   refine existsUnique_iso_of_fibres_eq c₁ c₂ c₁.isClosedMap c₂.isClosedMap hiso₁ hiso₂ ?_
   exact apply_eq_apply_iff_of_contractedLocus_eq hdim c₁.continuous c₁.isClosedMap
-    (fun y ↦ (c₁.isConnected_preimage_singleton_of_isIso_app hiso₁ y).isPreconnected)
+    (fun y ↦ ((isConnected_preimage_singleton_of_isIso_app c₁ hiso₁ y)).isPreconnected)
     c₂.continuous c₂.isClosedMap
-    (fun y ↦ (c₂.isConnected_preimage_singleton_of_isIso_app hiso₂ y).isPreconnected) h
+    (fun y ↦ ((isConnected_preimage_singleton_of_isIso_app c₂ hiso₂ y)).isPreconnected) h
 
 /-- **A contraction of a curve is determined by its contracted locus**, for `X` Noetherian of
 dimension at most one. -/
 theorem existsUnique_iso_of_contractedLocus_eq_of_topologicalKrullDim_le_one [NoetherianSpace X]
-    (hdim : topologicalKrullDim X ≤ 1) {Y₁ Y₂ : Scheme.{u}} (c₁ : X ⟶ Y₁) (c₂ : X ⟶ Y₂)
-    [IsProper c₁] [IsProper c₂] (hiso₁ : ∀ U : Y₁.Opens, IsIso (c₁.app U))
+    (hdim : topologicalKrullDim X ≤ 1) {Y₁ Y₂ : AlgebraicGeometry.Scheme.{u}} (c₁ : X ⟶ Y₁) (c₂ : X ⟶ Y₂)
+    [AlgebraicGeometry.IsProper c₁] [AlgebraicGeometry.IsProper c₂] (hiso₁ : ∀ U : Y₁.Opens, IsIso (c₁.app U))
     (hiso₂ : ∀ U : Y₂.Opens, IsIso (c₂.app U))
     (h : contractedLocus c₁.base = contractedLocus c₂.base) :
     ∃! e : Y₁ ≅ Y₂, c₁ ≫ e.hom = c₂ :=
@@ -128,3 +130,4 @@ theorem existsUnique_iso_of_contractedLocus_eq_of_topologicalKrullDim_le_one [No
     (isClosed_singleton_or_closure_mem_irreducibleComponents hdim) c₁ c₂ hiso₁ hiso₂ h
 
 end AlgebraicGeometry.Scheme.Hom
+end Stacks

@@ -81,7 +81,7 @@ open scoped AlgebraicGeometry ZeroObject
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
@@ -135,7 +135,7 @@ private lemma isZero_of_isZero_obj_op_zero {X : Scheme.{u}} (I : X.IdealSheafDat
 
 section Levelwise
 
-variable {X : Scheme.{u}} [IsNoetherian X] (I : X.IdealSheafData)
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData)
 
 /-- The support of the middle term of an exact short complex of coherent adic systems is contained
 in the union of the supports of the first terms of its outer two systems. -/
@@ -150,10 +150,10 @@ private lemma supp_middle_subset_of_exact
   obtain ⟨hxF, hxH⟩ := hxUnion
   set F₀ := T.X₁.obj.obj (op 0)
   set H₀ := T.X₃.obj.obj (op 0)
-  have : _root_.SheafOfModules.IsCoherent.{u} F₀ := T.X₁.property.isCoherent 0
-  have : _root_.SheafOfModules.IsCoherent.{u} H₀ := T.X₃.property.isCoherent 0
-  have : F₀.IsFiniteType := _root_.SheafOfModules.IsCoherent.isFiniteType (M := F₀)
-  have : H₀.IsFiniteType := _root_.SheafOfModules.IsCoherent.isFiniteType (M := H₀)
+  have : Root.SheafOfModules.IsCoherent.{u} F₀ := T.X₁.property.isCoherent 0
+  have : Root.SheafOfModules.IsCoherent.{u} H₀ := T.X₃.property.isCoherent 0
+  have : F₀.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType (M := F₀)
+  have : H₀.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType (M := H₀)
   let UF : X.Opens := ⟨(SheafOfModules.supp F₀)ᶜ,
     isOpen_compl_iff.mpr (SheafOfModules.isClosed_supp F₀)⟩
   let UH : X.Opens := ⟨(SheafOfModules.supp H₀)ᶜ,
@@ -163,7 +163,7 @@ private lemma supp_middle_subset_of_exact
   let : IsLocallyNoetherian U.toScheme := isLocallyNoetherian_of_isOpenImmersion U.ι
   let : CompactSpace U :=
     isCompact_iff_compactSpace.mp (TopologicalSpace.NoetherianSpace.isCompact (U : Set X))
-  let : IsNoetherian U.toScheme := AlgebraicGeometry.IsNoetherian.mk
+  let : AlgebraicGeometry.IsNoetherian U.toScheme := AlgebraicGeometry.IsNoetherian.mk
   let R := restrictFunctor I U.ι
   obtain ⟨hlim, hcolim⟩ := (CategoryTheory.exactFunctor_iff R).1 (restrictFunctor_exact I U.ι)
   let : PreservesFiniteLimits R := hlim
@@ -398,15 +398,15 @@ section Proper
 variable {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (J : X.IdealSheafData)
 
 /-- A closed subscheme whose closed subset is proper over the base is proper over the base. -/
-private lemma isProper_subschemeι_comp (h : IsProperOver f J.support) :
+private lemma isProper_subschemeι_comp (h : AlgebraicGeometry.IsProperOver f J.support) :
     IsProper (J.subschemeι ≫ f) :=
-  (exists_isProper_iff_forall_isProper f J.support).1
-    ((isProperOver_iff_exists_isProper f J.support).1 h) J rfl
+  (AlgebraicGeometry.exists_isProper_iff_forall_isProper f J.support).1
+    ((AlgebraicGeometry.isProperOver_iff_exists_isProper f J.support).1 h) J rfl
 
 /-- The closed subset of a closed subscheme proper over the base is proper over the base. -/
 private lemma isProperOver_support (h : IsProper (J.subschemeι ≫ f)) :
-    IsProperOver f J.support :=
-  (isProperOver_iff_exists_isProper f J.support).2 ⟨J, rfl, h⟩
+    AlgebraicGeometry.IsProperOver f J.support :=
+  (AlgebraicGeometry.isProperOver_iff_exists_isProper f J.support).2 ⟨J, rfl, h⟩
 
 end Proper
 
@@ -419,16 +419,16 @@ All terms of a coherent adic system have the same support, and the support of th
 short exact sequence is the union of the supports of the outer two, which is proper over `S`
 because a finite union of closed subsets proper over the base is proper over the base. -/
 @[stacks 0CYV "proper support"]
-public theorem isSerreClass_hasProperSupport {X S : Scheme.{u}} [IsNoetherian S] (f : X ⟶ S)
+public theorem isSerreClass_hasProperSupport {X S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] (f : X ⟶ S)
     [LocallyOfFiniteType f] [QuasiCompact f] (I : X.IdealSheafData) :
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
     letI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-    letI : IsNoetherian X := AlgebraicGeometry.IsNoetherian.mk
+    letI : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.IsNoetherian.mk
     ObjectProperty.IsSerreClass (C := CoherentAdicSystems I)
       (fun F => Stacks.Algebraization.HasProperSupport f (F.obj.obj (op 0))) := by
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   let : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  let : IsNoetherian X := AlgebraicGeometry.IsNoetherian.mk
+  let : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.IsNoetherian.mk
   set P : ObjectProperty (CoherentAdicSystems I) :=
     fun F => Stacks.Algebraization.HasProperSupport f (F.obj.obj (op 0)) with hP
   have hzero : P 0 := by
@@ -438,17 +438,17 @@ public theorem isSerreClass_hasProperSupport {X S : Scheme.{u}} [IsNoetherian S]
         (Functor.map_isZero (TopCat.Presheaf.stalkFunctor Ab.{u} x)
           (Functor.map_isZero (TopCat.Sheaf.forget Ab.{u} X)
             (Functor.map_isZero (SheafOfModules.toSheaf X.ringCatSheaf) hlevel)))
-    exact ⟨⊥, by rw [hsupp]; rfl, isProperOver_bot f⟩
-  refine (ObjectProperty.isSerreClass_iff_prop_X₂_of_exact P).2 ⟨⟨0, hzero⟩, ?_⟩
+    exact ⟨⊥, by rw [hsupp]; rfl, AlgebraicGeometry.isProperOver_bot f⟩
+  refine (CategoryTheory.ObjectProperty.isSerreClass_iff_prop_X₂_of_exact P).2 ⟨⟨0, hzero⟩, ?_⟩
   intro T hT h₁ h₃
   obtain ⟨Z₁, hZ₁, hP₁⟩ := h₁
   obtain ⟨Z₃, hZ₃, hP₃⟩ := h₃
-  have : _root_.SheafOfModules.IsCoherent.{u} (T.X₂.obj.obj (op 0)) := T.X₂.property.isCoherent 0
+  have : Root.SheafOfModules.IsCoherent.{u} (T.X₂.obj.obj (op 0)) := T.X₂.property.isCoherent 0
   have : (T.X₂.obj.obj (op 0)).IsFiniteType :=
-    _root_.SheafOfModules.IsCoherent.isFiniteType (M := T.X₂.obj.obj (op 0))
-  have hsup : IsProperOver f (Z₁ ⊔ Z₃) := isProperOver_sup f Z₁ Z₃ hP₁ hP₃
+    Root.SheafOfModules.IsCoherent.isFiniteType (M := T.X₂.obj.obj (op 0))
+  have hsup : AlgebraicGeometry.IsProperOver f (Z₁ ⊔ Z₃) := AlgebraicGeometry.isProperOver_sup f Z₁ Z₃ hP₁ hP₃
   refine ⟨⟨SheafOfModules.supp (T.X₂.obj.obj (op 0)),
-    SheafOfModules.isClosed_supp _⟩, rfl, isProperOver_of_le f ?_ hsup⟩
+    SheafOfModules.isClosed_supp _⟩, rfl, AlgebraicGeometry.isProperOver_of_le f ?_ hsup⟩
   change SheafOfModules.supp (T.X₂.obj.obj (op 0)) ⊆ ((Z₁ ⊔ Z₃ : Closeds X) : Set X)
   simpa [hZ₁, hZ₃] using supp_middle_subset_of_exact I T hT
 
@@ -469,19 +469,19 @@ An ideal sheaf annihilating every term of a system annihilates every term of a s
 quotient; for an extension the product of the two ideal sheaves works, and the closed subset it
 cuts out is the union of the two, which is again proper over `S`. -/
 @[stacks 0CYV "common proper annihilator"]
-public theorem isSerreClass_hasProperAnnihilator {X S : Scheme.{u}} [IsNoetherian S] (f : X ⟶ S)
+public theorem isSerreClass_hasProperAnnihilator {X S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] (f : X ⟶ S)
     [LocallyOfFiniteType f] [QuasiCompact f] (I : X.IdealSheafData) :
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
     letI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-    letI : IsNoetherian X := AlgebraicGeometry.IsNoetherian.mk
+    letI : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.IsNoetherian.mk
     (HasProperAnnihilator f I).IsSerreClass := by
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   let : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  let : IsNoetherian X := AlgebraicGeometry.IsNoetherian.mk
+  let : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.IsNoetherian.mk
   let : (HasProperAnnihilator f I).ContainsZero := ⟨0, isZero_zero _, by
     refine ⟨⊤, isProper_subschemeι_comp f ⊤ ?_, fun n => ?_⟩
     · rw [Scheme.IdealSheafData.support_top]
-      exact isProperOver_bot f
+      exact AlgebraicGeometry.isProperOver_bot f
     · exact idealPowerMultiple_eq_bot_of_isZero ⊤ _
         (isZero_obj_obj_of_isZero I 0 (isZero_zero _) n)⟩
   let : (HasProperAnnihilator f I).IsClosedUnderSubobjects := ⟨by
@@ -509,7 +509,7 @@ public theorem isSerreClass_hasProperAnnihilator {X S : Scheme.{u}} [IsNoetheria
     obtain ⟨JH, hJH, hAnnH⟩ := hH
     refine ⟨JG * JH, isProper_subschemeι_comp f _ ?_, fun n => ?_⟩
     · rw [Scheme.IdealSheafData.support_mul]
-      exact isProperOver_sup f _ _ (isProperOver_support f JG hJG)
+      exact AlgebraicGeometry.isProperOver_sup f _ _ (isProperOver_support f JG hJG)
         (isProperOver_support f JH hJH)
     · obtain ⟨hzero, hexact, -⟩ := exact_app_of_shortExact I T hT n
       exact idealPowerMultiple_mul_eq_bot_of_exact (ShortComplex.mk _ _ hzero) hexact

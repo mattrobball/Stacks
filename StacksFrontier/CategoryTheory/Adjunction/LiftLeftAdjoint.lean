@@ -29,9 +29,11 @@ quasi-coherent cohomology sheaves, and `DQ` is the coherator:
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C D : Type*} [Category* C] [Category* D] {P : ObjectProperty C}
   {Λ : D ⥤ C} {Ψ : C ⥤ D}
@@ -71,3 +73,4 @@ theorem isIso_map_counit_app_of_forall {DQ : C ⥤ P.FullSubcategory} (adjQ : P.
     (ObjectProperty.fullyFaithfulι P).homEquiv.symm.bijective
 
 end CategoryTheory.Adjunction
+end Stacks

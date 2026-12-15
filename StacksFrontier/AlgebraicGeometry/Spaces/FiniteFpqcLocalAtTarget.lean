@@ -59,15 +59,17 @@ and Stacks 0427.
 * [Stacks Project, Tag 0A4X](https://stacks.math.columbia.edu/tag/0A4X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Being finite (**Stacks 03ZP**), as a property of morphisms in the category of algebraic
 spaces over `S`. This is the spelling at which locality on the base, Stacks 03YH, is stated. -/
@@ -112,3 +114,4 @@ instance isFinite_isLocalAtTarget_fppf :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -38,13 +38,15 @@ cone on the free commutative ring on one generator, whose points are exactly the
 ring; this is the device of `CommRingCat.Limits.isUnit_iff_forall_isUnit`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u u'
 
 namespace CommRingCat
+open scoped _root_.CommRingCat
 
 /-- A family of elements of the rings of a diagram, compatible with the transition maps, is the
 family of components of an element of the limit.
@@ -56,7 +58,7 @@ theorem exists_cone_lift_of_compatible {J : Type u'} [SmallCategory J] {F : J �
     (ha : ∀ {i j : J} (f : i ⟶ j), (F.map f).hom (a i) = a j) :
     ∃ x : c.pt, ∀ j, (c.π.app j).hom x = a j := by
   let s : Cone F := .mk (CommRingCat.of (FreeCommRing PUnit))
-    { app := fun j ↦ ofHom (FreeCommRing.lift (fun _ ↦ a j))
+    { app := fun j ↦ _root_.CommRingCat.ofHom (FreeCommRing.lift (fun _ ↦ a j))
       naturality := fun i j f ↦ by
         ext1
         change FreeCommRing.lift (fun _ ↦ a j) = _
@@ -126,6 +128,7 @@ theorem surjective_π_app_of_surjective_succ {F : ℕᵒᵖ ⥤ CommRingCat.{u}}
 end CommRingCat
 
 namespace AlgebraicGeometry.GrothendieckExistence
+open scoped _root_.AlgebraicGeometry
 
 variable (F : ℕᵒᵖ ⥤ CommRingCat.{u})
   (hF : ∀ n : ℕ, Function.Surjective (F.map (homOfLE (Nat.le_succ n)).op).hom)
@@ -138,13 +141,14 @@ theorem surjective_limit_π (n : ℕ) : Function.Surjective (limit.π F (op n)).
   CommRingCat.surjective_π_app_of_surjective_succ (limit.isLimit F) hF n
 
 /-- The affine base at level `n` is a closed subscheme of the inverse-limit base. -/
-theorem isClosedImmersion_baseProjection (n : ℕ) : IsClosedImmersion (baseProjection F n) :=
-  IsClosedImmersion.spec_of_surjective _ (surjective_limit_π F hF n)
+theorem isClosedImmersion_baseProjection (n : ℕ) : AlgebraicGeometry.IsClosedImmersion (baseProjection F n) :=
+  AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ (surjective_limit_π F hF n)
 
 /-- The affine base at level `n` is a closed subscheme of the affine base at level `n + 1`. -/
-theorem isClosedImmersion_baseTransition (n : ℕ) : IsClosedImmersion (baseTransition F n) :=
-  IsClosedImmersion.spec_of_surjective _ (hF n)
+theorem isClosedImmersion_baseTransition (n : ℕ) : AlgebraicGeometry.IsClosedImmersion (baseTransition F n) :=
+  AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ (hF n)
 
 end AlgebraicGeometry.GrothendieckExistence
 
 end
+end Stacks

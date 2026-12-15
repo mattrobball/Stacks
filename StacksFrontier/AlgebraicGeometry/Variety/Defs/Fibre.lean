@@ -42,6 +42,7 @@ canonical morphism `Scheme.Hom.fiberToSpecResidueField`.
 * [Stacks Project, Tag 0B2L](https://stacks.math.columbia.edu/tag/0B2L)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -49,48 +50,50 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The fibre of a morphism locally of finite type is locally of finite type over the residue
 field of its base point: the fibre is the base change of `f` along
 `Scheme.fromSpecResidueField`. -/
 @[ega "I 6.4.11" "partial"]
-public instance Scheme.Hom.locallyOfFiniteType_fiberToSpecResidueField {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [LocallyOfFiniteType f] (y : Y) :
-    LocallyOfFiniteType (f.fiberToSpecResidueField y) := by
-  change LocallyOfFiniteType (Limits.pullback.snd f (Y.fromSpecResidueField y))
+public instance Scheme.Hom.locallyOfFiniteType_fiberToSpecResidueField {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] (y : Y) :
+    AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField y) := by
+  change AlgebraicGeometry.LocallyOfFiniteType (Limits.pullback.snd f (Y.fromSpecResidueField y))
   infer_instance
 
 /-- A fibre of a morphism between locally algebraic schemes is locally algebraic over the
 residue field of the corresponding point. -/
 @[stacks 0B2L "locally_algebraic_fibre"]
 public theorem locallyOfFiniteType_fiberToSpecResidueField
-    (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k))
-    [LocallyOfFiniteType pX]
+    (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType pX]
     (f : X ⟶ Y) (hf : f ≫ pY = pX) (y : Y) :
-    LocallyOfFiniteType (f.fiberToSpecResidueField y) := by
-  let _ : LocallyOfFiniteType (f ≫ pY) := by rw [hf]; infer_instance
-  let _ : LocallyOfFiniteType f := locallyOfFiniteType_of_comp f pY
+    AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField y) := by
+  let _ : AlgebraicGeometry.LocallyOfFiniteType (f ≫ pY) := by rw [hf]; infer_instance
+  let _ : AlgebraicGeometry.LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_comp f pY
   infer_instance
 
 /-- **The fibres of a morphism locally of finite type are locally Noetherian.** The fibre over
 `y` is locally of finite type over the residue field at `y`, and a scheme locally of finite type
 over a locally Noetherian scheme is locally Noetherian. -/
-public theorem isLocallyNoetherian_fiber_of_locallyOfFiniteType {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (y : Y) : IsLocallyNoetherian (f.fiber y) :=
-  have : IsLocallyNoetherian (Spec (Y.residueField y)) :=
-    isLocallyNoetherian_Spec.mpr inferInstance
-  LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField y)
+public theorem isLocallyNoetherian_fiber_of_locallyOfFiniteType {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (y : Y) : AlgebraicGeometry.IsLocallyNoetherian (f.fiber y) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (Y.residueField y)) :=
+    AlgebraicGeometry.isLocallyNoetherian_Spec.mpr inferInstance
+  AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField y)
 
 /-- A fibre of a quasi-compact morphism locally of finite type has finitely many irreducible
 components: the fibre is locally Noetherian and compact, hence a Noetherian scheme. -/
-public theorem finite_irreducibleComponents_fiber {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [QuasiCompact f] (y : Y) :
+public theorem finite_irreducibleComponents_fiber {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (y : Y) :
     (irreducibleComponents (f.fiber y)).Finite :=
-  have : IsLocallyNoetherian (f.fiber y) := isLocallyNoetherian_fiber_of_locallyOfFiniteType f y
+  have : AlgebraicGeometry.IsLocallyNoetherian (f.fiber y) := isLocallyNoetherian_fiber_of_locallyOfFiniteType f y
   have : AlgebraicGeometry.IsNoetherian (f.fiber y) := ⟨⟩
-  finite_irreducibleComponents_of_isNoetherian
+  AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian
 
 end AlgebraicGeometry
 
 end
+end Stacks

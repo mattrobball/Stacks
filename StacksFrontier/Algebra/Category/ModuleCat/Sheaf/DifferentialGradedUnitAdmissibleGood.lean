@@ -31,15 +31,17 @@ differential.
 * [Stacks Project, Tag 0FSC](https://stacks.math.columbia.edu/tag/0FSC)
 * [Stacks Project, Tag 0FU1](https://stacks.math.columbia.edu/tag/0FU1)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe w v₁ u₁ v₂ u₂
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
-open HomComplex
+open _root_.CochainComplex.HomComplex
 
 section Split
 
@@ -111,7 +113,7 @@ term has zero differential**: in degree `p` it is `r ∘ d_L ∘ s`. -/
 noncomputable def splitConnecting : (S.X₃⟦(-1 : ℤ)⟧) ⟶ S.X₁ where
   f p := splS S σ (p + -1) ≫ S.X₂.d (p + -1) p ≫ splR S σ p
   comm' p q _ := by
-    rw [shiftFunctor_obj_d', hM, smul_zero, zero_comp]
+    rw [CochainComplex.shiftFunctor_obj_d', hM, smul_zero, zero_comp]
     calc (splS S σ (p + -1) ≫ S.X₂.d (p + -1) p ≫ splR S σ p) ≫ S.X₁.d p q
         = (splS S σ (p + -1) ≫ S.X₂.d (p + -1) p ≫ splR S σ p) ≫ S.X₁.d p q ≫ S.f.f q ≫
             splR S σ q := by
@@ -139,7 +141,7 @@ theorem splitDesc_eq :
     δ (-1) 0 (splitDescCochain S σ) = Cochain.ofHom (splitConnecting S σ hM ≫ S.f) := by
   refine Cochain.ext₀ _ _ fun p => ?_
   rw [δ_v (-1) 0 (by omega) _ p p (add_zero p) (p + -1) (p + 1) (by omega) rfl, Cochain.ofHom_v,
-    shiftFunctor_obj_d', hM, smul_zero, zero_comp, smul_zero, add_zero, splitDescCochain_v,
+    CochainComplex.shiftFunctor_obj_d', hM, smul_zero, zero_comp, smul_zero, add_zero, splitDescCochain_v,
     HomologicalComplex.comp_f]
   change _ = (splS S σ (p + -1) ≫ S.X₂.d (p + -1) p ≫ splR S σ p) ≫ S.f.f p
   rw [HomologicalComplex.XIsoOfEq_rfl, Iso.refl_hom, Category.id_comp]
@@ -152,7 +154,7 @@ noncomputable def splitLiftCocycle : Cocycle S.X₂ (S.X₃⟦(-1 : ℤ)⟧) 1 :
     (by omega) (by
       refine Cochain.ext _ _ fun p q hpq => ?_
       rw [δ_v 1 2 (by omega) _ p q hpq (q - 1) (p + 1) (by omega) rfl, Cochain.mk_v,
-        Cochain.mk_v, shiftFunctor_obj_d', hM, smul_zero, comp_zero, zero_add,
+        Cochain.mk_v, CochainComplex.shiftFunctor_obj_d', hM, smul_zero, comp_zero, zero_add,
         ← Category.assoc, split_d_g S hM, zero_comp, smul_zero, Cochain.zero_v])
 
 omit σ [HasBinaryBiproducts D] in
@@ -195,38 +197,38 @@ theorem splitLift_eq :
       neg_add_cancel]
 
 /-- The comparison `L ⟶ mappingCone (splitConnecting …)`. -/
-noncomputable def splitConeLift : S.X₂ ⟶ mappingCone (splitConnecting S σ hM) :=
-  mappingCone.lift _ (splitLiftCocycle S hM) (Cochain.ofHoms fun p => splR S σ p)
+noncomputable def splitConeLift : S.X₂ ⟶ CochainComplex.mappingCone (splitConnecting S σ hM) :=
+  CochainComplex.mappingCone.lift _ (splitLiftCocycle S hM) (Cochain.ofHoms fun p => splR S σ p)
     (splitLift_eq S σ hM)
 
 /-- The comparison `mappingCone (splitConnecting …) ⟶ L`. -/
-noncomputable def splitConeDesc : mappingCone (splitConnecting S σ hM) ⟶ S.X₂ :=
-  mappingCone.desc _ (splitDescCochain S σ) S.f (splitDesc_eq S σ hM)
+noncomputable def splitConeDesc : CochainComplex.mappingCone (splitConnecting S σ hM) ⟶ S.X₂ :=
+  CochainComplex.mappingCone.desc _ (splitDescCochain S σ) S.f (splitDesc_eq S σ hM)
 
 /-- **A degreewise split short exact sequence whose third term has zero differential has its
 middle term the mapping cone of its connecting morphism.** -/
-noncomputable def splitConeIso : mappingCone (splitConnecting S σ hM) ≅ S.X₂ where
+noncomputable def splitConeIso : CochainComplex.mappingCone (splitConnecting S σ hM) ≅ S.X₂ where
   hom := splitConeDesc S σ hM
   inv := splitConeLift S σ hM
   hom_inv_id := by
     ext n
-    refine mappingCone.ext_from _ (n + 1) n rfl ?_ ?_
+    refine CochainComplex.mappingCone.ext_from _ (n + 1) n rfl ?_ ?_
     · simp only [splitConeDesc, splitConeLift, HomologicalComplex.comp_f,
-        mappingCone.inl_v_desc_f_assoc, mappingCone.lift_f _ _ _ _ n (n + 1) rfl,
+        CochainComplex.mappingCone.inl_v_desc_f_assoc, CochainComplex.mappingCone.lift_f _ _ _ _ n (n + 1) rfl,
         HomologicalComplex.id_f, Category.comp_id, splitDescCochain_v, splitLiftCocycle_v,
         Cochain.ofHoms_v, Preadditive.comp_add, Category.assoc, split_s_g_assoc,
         split_s_r_assoc, zero_comp, comp_zero, add_zero,
         HomologicalComplex.XIsoOfEq_hom_comp_XIsoOfEq_hom_assoc,
         HomologicalComplex.XIsoOfEq_rfl, Iso.refl_hom, Category.id_comp]
     · simp only [splitConeDesc, splitConeLift, HomologicalComplex.comp_f,
-        mappingCone.inr_f_desc_f_assoc, mappingCone.lift_f _ _ _ _ n (n + 1) rfl,
+        CochainComplex.mappingCone.inr_f_desc_f_assoc, CochainComplex.mappingCone.lift_f _ _ _ _ n (n + 1) rfl,
         HomologicalComplex.id_f, Category.comp_id, splitLiftCocycle_v, Cochain.ofHoms_v,
         Preadditive.comp_add, Category.assoc, split_f_g_assoc, zero_comp, zero_add,
         split_f_r_assoc]
   inv_hom_id := by
     ext n
     rw [splitConeDesc, splitConeLift, HomologicalComplex.comp_f,
-      mappingCone.lift_desc_f _ _ _ _ _ _ _ n (n + 1) rfl, splitLiftCocycle_v,
+      CochainComplex.mappingCone.lift_desc_f _ _ _ _ _ _ _ n (n + 1) rfl, splitLiftCocycle_v,
       splitDescCochain_v, Cochain.ofHoms_v, HomologicalComplex.id_f, Category.assoc,
       HomologicalComplex.XIsoOfEq_hom_comp_XIsoOfEq_hom_assoc,
       HomologicalComplex.XIsoOfEq_rfl, Iso.refl_hom, Category.id_comp, add_comm]
@@ -237,8 +239,9 @@ end Split
 end CochainComplex
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
-open CochainComplex DifferentialGradedModule
+open CochainComplex _root_.CochainComplex DifferentialGradedModule
 
 variable {Y : AlgebraicGeometry.RingedSite.{u₂, v₂, w}}
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -262,7 +265,7 @@ noncomputable def freeOnPresheavesComplexShiftIso (P : ℤ → (Y.Cᵒᵖ ⥤ Ty
 good.** The middle term is the cone of the connecting morphism `M[-1] ⟶ K`, and the cone of a
 morphism of good modules is good; `M[-1]` is again a free complex with zero differential. -/
 theorem isGoodToposBaseChange_of_split_freeOnPresheaves
-    {K L : CochainComplex (SheafOfModules.{w} (toRingCat Y.J Y.O)) ℤ}
+    {K L : CochainComplex (SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)) ℤ}
     (P : ℤ → (Y.Cᵒᵖ ⥤ Type w)) (f : K ⟶ L) (g : L ⟶ freeOnPresheavesComplex Y.O P)
     (zero : f ≫ g = 0)
     (σ : ∀ n, ((ShortComplex.mk f g zero).map (HomologicalComplex.eval _ _ n)).Splitting)
@@ -281,3 +284,4 @@ theorem isGoodToposBaseChange_of_split_freeOnPresheaves
 end SheafOfModules
 
 end
+end Stacks

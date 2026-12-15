@@ -58,21 +58,21 @@ taken over the composite functor `L ⋙ S`. -/
 theorem map_preservesLimitPair_iso_inv_prodObjMk (L : A ⥤ B) [PreservesFiniteProducts L]
     (S : B ⥤ Type t) [PreservesFiniteProducts S] [PreservesFiniteProducts (L ⋙ S)]
     (P₁ P₂ : A) (a : S.obj (L.obj P₁)) (b : S.obj (L.obj P₂)) :
-    S.map (PreservesLimitPair.iso L P₁ P₂).inv (Functor.prodObjMk a b) =
-      Functor.prodObjMk (P := L ⋙ S) a b :=
-  Functor.prodObjMk_ext (P := L ⋙ S)
+    S.map (PreservesLimitPair.iso L P₁ P₂).inv (CategoryTheory.Functor.prodObjMk a b) =
+      CategoryTheory.Functor.prodObjMk (P := L ⋙ S) a b :=
+  CategoryTheory.Functor.prodObjMk_ext (P := L ⋙ S)
     (((S.map_comp_apply (PreservesLimitPair.iso L P₁ P₂).inv (L.map prod.fst)
-              (Functor.prodObjMk a b)).symm.trans
-          ((congrArg (fun m ↦ S.map m (Functor.prodObjMk a b))
+              (CategoryTheory.Functor.prodObjMk a b)).symm.trans
+          ((congrArg (fun m ↦ S.map m (CategoryTheory.Functor.prodObjMk a b))
                 (PreservesLimitPair.iso_inv_fst L P₁ P₂)).trans
-            (Functor.map_fst_prodObjMk (P := S) a b))).trans
-      (Functor.map_fst_prodObjMk (P := L ⋙ S) a b).symm)
+            (CategoryTheory.Functor.map_fst_prodObjMk (P := S) a b))).trans
+      (CategoryTheory.Functor.map_fst_prodObjMk (P := L ⋙ S) a b).symm)
     (((S.map_comp_apply (PreservesLimitPair.iso L P₁ P₂).inv (L.map prod.snd)
-              (Functor.prodObjMk a b)).symm.trans
-          ((congrArg (fun m ↦ S.map m (Functor.prodObjMk a b))
+              (CategoryTheory.Functor.prodObjMk a b)).symm.trans
+          ((congrArg (fun m ↦ S.map m (CategoryTheory.Functor.prodObjMk a b))
                 (PreservesLimitPair.iso_inv_snd L P₁ P₂)).trans
-            (Functor.map_snd_prodObjMk (P := S) a b))).trans
-      (Functor.map_snd_prodObjMk (P := L ⋙ S) a b).symm)
+            (CategoryTheory.Functor.map_snd_prodObjMk (P := S) a b))).trans
+      (CategoryTheory.Functor.map_snd_prodObjMk (P := L ⋙ S) a b).symm)
 
 variable {L : A ⥤ B} {R : B ⥤ A}
 
@@ -96,13 +96,13 @@ theorem map_prodComparisonInv_map_comp_counit_prodObjMk (adj : L ⊣ R)
     (g : L.obj (P₁ ⨯ P₂) ⟶ N) (hq : q = adj.unit.app (P₁ ⨯ P₂) ≫ R.map g)
     (a : S.obj (L.obj P₁)) (b : S.obj (L.obj P₂)) :
     S.map ((PreservesLimitPair.iso L P₁ P₂).inv ≫ L.map q ≫ adj.counit.app N)
-        (Functor.prodObjMk a b) =
-      S.map g (Functor.prodObjMk (P := L ⋙ S) a b) :=
+        (CategoryTheory.Functor.prodObjMk a b) =
+      S.map g (CategoryTheory.Functor.prodObjMk (P := L ⋙ S) a b) :=
   (S.map_comp_apply (PreservesLimitPair.iso L P₁ P₂).inv (L.map q ≫ adj.counit.app N)
-        (Functor.prodObjMk a b)).trans
+        (CategoryTheory.Functor.prodObjMk a b)).trans
     ((congrArg
           (fun m ↦ S.map m
-            (S.map (PreservesLimitPair.iso L P₁ P₂).inv (Functor.prodObjMk a b)))
+            (S.map (PreservesLimitPair.iso L P₁ P₂).inv (CategoryTheory.Functor.prodObjMk a b)))
           (map_comp_counit_of_eq adj q g hq)).trans
       (congrArg (S.map g) (map_preservesLimitPair_iso_inv_prodObjMk L S P₁ P₂ a b)))
 
@@ -122,8 +122,8 @@ variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
 source site is sections over `G W` — on the nose, both being evaluation of the underlying
 presheaf at `G W`. -/
 theorem sheafPushforwardContinuous_comp_sectionsFunctor (W : Cᵒᵖ) :
-    G.sheafPushforwardContinuous (Type w) J K ⋙ Sheaf.sectionsFunctor.{w} J W =
-      Sheaf.sectionsFunctor.{w} K (G.op.obj W) :=
+    G.sheafPushforwardContinuous (Type w) J K ⋙ CategoryTheory.Sheaf.sectionsFunctor.{w} J W =
+      CategoryTheory.Sheaf.sectionsFunctor.{w} K (G.op.obj W) :=
   rfl
 
 end Sites

@@ -78,7 +78,7 @@ public theorem top_le_preimage_stalkBaseChangeι (f : X ⟶ Y) (y : Y) (U : Y.Op
     congrArg (fun k : stalkBaseChange f y ⟶ Y => k.base x)
       (pullback.condition (f := f) (g := Y.fromSpecStalk y))
   rw [hx]
-  exact le_preimage_fromSpecStalk_of_mem y U hy (x := (stalkBaseChangeStructure f y).base x)
+  exact AlgebraicGeometry.le_preimage_fromSpecStalk_of_mem y U hy (x := (stalkBaseChangeStructure f y).base x)
     trivial
 
 /-- **The pullback to `X'` of a function on `f ⁻¹ U`**, for `U` an open neighbourhood of `y`. -/
@@ -183,7 +183,7 @@ public theorem stalkBaseChangeRestrictHom_toPushforwardStalk (f : X ⟶ Y) (y : 
     (stalkBaseChangeStructure f y).appTop.hom
       ((Scheme.ΓSpecIso (Y.presheaf.stalk y)).inv.hom ((Y.presheaf.germ U y hyU).hom t))
   rw [hgerm, stalkBaseChangeRestrictHom_germ, pullbackToStalkBaseChange,
-    ← fromSpecStalk_appLE_top_apply, appTop_appLE_apply, ← CommRingCat.comp_apply,
+    ← AlgebraicGeometry.fromSpecStalk_appLE_top_apply, appTop_appLE_apply, ← CommRingCat.comp_apply,
     Scheme.Hom.app_eq_appLE, Scheme.Hom.appLE_comp_appLE]
   exact congrArg (fun φ : Γ(Y, U) ⟶ Γ(stalkBaseChange f y, ⊤) => φ.hom t)
     (appLE_congr_hom (pullback.condition (f := f) (g := Y.fromSpecStalk y)) U ⊤ _ _)
@@ -215,7 +215,7 @@ public theorem appTop_infinitesimalTransition_eq (f : X ⟶ Y) (y : Y) {n m : �
         (infinitesimalNeighbourhoodIsoSubscheme f y n).hom.appTop =
       (infinitesimalNeighbourhoodIsoSubscheme f y m).hom.appTop ≫
         (Scheme.IdealSheafData.inclusion
-          (Scheme.IdealSheafData.pow_le_pow_of_le (infinitesimalBaseIdealSheaf f y) h)).appTop := by
+          (AlgebraicGeometry.Scheme.IdealSheafData.pow_le_pow_of_le (infinitesimalBaseIdealSheaf f y) h)).appTop := by
   rw [← Scheme.Hom.comp_appTop, ← Scheme.Hom.comp_appTop,
     infinitesimalNeighbourhoodIsoSubscheme_hom_comp_transition]
 

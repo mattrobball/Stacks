@@ -97,12 +97,14 @@ universe at `u`.
 * [Stacks Project, Tag 045D](https://stacks.math.columbia.edu/tag/045D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.OverShriek
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite CategoryTheory.OverShriek
 open CategoryTheory.PresheafOfCategories
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w t
 
@@ -121,19 +123,19 @@ change off the quantifier being proved rather than off a global witness, so it i
 that is what lets a consumer with no witness — Stacks 06FH, whose representability input is the
 uncited Stacks 04WZ — descend a property all the same. -/
 theorem relativeProperty_of_baseChange
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
       (BigFppfOver B S hS))
     (P : MorphismProperty (AlgebraicSpaces B S hS))
     [P.IsStableUnderBaseChange]
     [P.IsLocalAtTarget (Space.Topology.fppf.precoverage.{u, max u t} B S hS)]
     (f : 𝒳 ⟶ 𝒴) (g : 𝒵 ⟶ 𝒴)
-    (D : Bicategory.TwoCommSq g f)
-    (hD : Bicategory.IsTwoFibreProduct D)
+    (D : CategoryTheory.Bicategory.TwoCommSq g f)
+    (hD : CategoryTheory.Bicategory.IsTwoFibreProduct D)
     (hg : ∀ (U : BigFppfOver B S hS) (y : 𝒴.val.p.Fiber U),
       ∃ R ∈ BigFppfOver.topology B S hS U,
         ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
-          ∃ z : 𝒵.val.obj, ∃ φ : (CatFiberedInGroupoids.homFunctor g).obj z ⟶ y.val,
+          ∃ z : 𝒵.val.obj, ∃ φ : (CategoryTheory.CatFiberedInGroupoids.homFunctor g).obj z ⟶ y.val,
             𝒴.val.p.IsHomLift k φ)
     (hP : RelativeProperty B S hS P D.fst) :
     RelativeProperty B S hS P f := by
@@ -172,7 +174,7 @@ theorem relativeProperty_of_baseChange
   have hΛF := Space.isAlgebraicSpace_relocalizePresheaf B S hS U F hF
   have hΛFx := Space.isAlgebraicSpace_relocalizePresheaf B S hS (V' x)
     ((relocalizeRestrict (m (ι x))).obj F) hFx
-  have hc := OverShriek.isPullback_relocalizeRestrictMap U.hom (m (ι x)) F
+  have hc := isPullback_relocalizeRestrictMap U.hom (m (ι x)) F
   have hsq : IsPullback
       (ObjectProperty.homMk (relocalizeRestrictMap U.hom (m (ι x)) F) :
         (⟨_, hΛFx⟩ : AlgebraicSpaces B S hS) ⟶ ⟨_, hΛF⟩)
@@ -196,7 +198,7 @@ theorem relativeProperty_of_baseChange
     StacksRepresentableCFG.exists_pointOverMap_of_obj 𝒵.val.p 𝒵.property (V' x) z hz₀
   have hVid : (Over.map (V' x).hom).obj (Over.mk (𝟙 (V' x).left)) = V' x :=
     StacksRepresentableCFG.forget_obj_iteratedSliceBackward_id (V' x)
-  have hu₁ : (zp ⋙ CatFiberedInGroupoids.homFunctor g) ⋙ 𝒴.val.p
+  have hu₁ : (zp ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor g) ⋙ 𝒴.val.p
       = Over.map (V' x).hom := by
     rw [Functor.assoc, g.hom.w, hzp]
   have hu₂ : (Over.map (m (ι x)) ⋙ y) ⋙ 𝒴.val.p = Over.map (V' x).hom := by
@@ -204,11 +206,11 @@ theorem relativeProperty_of_baseChange
     rfl
   -- verticality of the comparison of the two points at the tautological object
   have hξ' : 𝒴.val.p.IsHomLift (𝟙 (V' x))
-      ((CatFiberedInGroupoids.homFunctor g).map ξ.hom) := by
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor g).map ξ.hom) := by
     have _ := hξ
-    exact Functor.isHomLift_map_of_comp_eq g.hom.w (𝟙 (V' x)) ξ.hom
+    exact CategoryTheory.Functor.isHomLift_map_of_comp_eq g.hom.w (𝟙 (V' x)) ξ.hom
   have hψ₁ : 𝒴.val.p.IsHomLift (𝟙 (V' x) ≫ k' x)
-      ((CatFiberedInGroupoids.homFunctor g).map ξ.hom ≫ φ) := by
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor g).map ξ.hom ≫ φ) := by
     have _ := hξ'
     have _ := hφ
     exact CategoryTheory.IsHomLift.comp 𝒴.val.p (𝟙 (V' x)) (k' x) _ _
@@ -225,7 +227,7 @@ theorem relativeProperty_of_baseChange
         ((Over.map (m (ι x))).obj (Over.mk (𝟙 (V' x).left)))) from rfl, hcg]
     refine Over.OverMorphism.ext ?_
     simp [k']
-  obtain ⟨θ, hθ⟩ : ∃ θ : (zp ⋙ CatFiberedInGroupoids.homFunctor g).obj
+  obtain ⟨θ, hθ⟩ : ∃ θ : (zp ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor g).obj
         (Over.mk (𝟙 (V' x).left)) ≅
         (Over.map (m (ι x)) ⋙ y).obj (Over.mk (𝟙 (V' x).left)),
       𝒴.val.p.IsHomLift
@@ -237,21 +239,21 @@ theorem relativeProperty_of_baseChange
       CategoryTheory.IsHomLift.id hid₂
     have hiso := 𝒴.property.isHomLift_twoStepLiftIso_hom (𝟙 (V' x)) (k' x) σ
       (𝟙 ((Over.map (m (ι x)) ⋙ y).obj (Over.mk (𝟙 (V' x).left))))
-      ((CatFiberedInGroupoids.homFunctor g).map ξ.hom ≫ φ)
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor g).map ξ.hom ≫ φ)
     refine ⟨(𝒴.property.twoStepLiftIso (𝟙 (V' x)) (k' x) σ
       (𝟙 ((Over.map (m (ι x)) ⋙ y).obj (Over.mk (𝟙 (V' x).left))))
-      ((CatFiberedInGroupoids.homFunctor g).map ξ.hom ≫ φ)).symm, ?_⟩
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor g).map ξ.hom ≫ φ)).symm, ?_⟩
     rw [hVid]
     have _ := hiso
     exact CategoryTheory.IsHomLift.lift_id_inv 𝒴.val.p (V' x) _
   obtain ⟨α, hα⟩ := StacksRepresentableCFG.exists_natIso_of_iso_at_id (V' x).hom
-    (zp ⋙ CatFiberedInGroupoids.homFunctor g) (Over.map (m (ι x)) ⋙ y) hu₁ hu₂
+    (zp ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor g) (Over.map (m (ι x)) ⋙ y) hu₁ hu₂
     𝒴.property θ hθ
   obtain ⟨E1⟩ := nonempty_baseChangeEquivalenceOver.{u, v, w} B S hS 𝒳 𝒴 𝒵 f g D hD (V' x) zp hzp
   obtain ⟨E3⟩ := nonempty_equivalenceOver_relocalizeRestrict U.hom (m (ι x)) F y
-    (CatFiberedInGroupoids.homFunctor f) hy f.hom.w 𝒳.property 𝒴.property E
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f) hy f.hom.w 𝒳.property 𝒴.property E
   exact hP (V' x) zp hzp _ hFx
-    ⟨E1.trans ((TwoFibreProductOver.reindexEquivalenceOver α hα).trans E3)⟩
+    ⟨E1.trans ((CategoryTheory.TwoFibreProductOver.reindexEquivalenceOver α hα).trans E3)⟩
 
 /-- **Stacks 045D.** Let `P` be a property of morphisms of algebraic spaces over `S` which is
 stable under base change and local on the target for the fppf precoverage, let `f : 𝒳 ⟶ 𝒴` be a
@@ -266,20 +268,20 @@ assumed as the source assumes it, which is what names the relative property of S
 both sides. -/
 @[stacks 045D]
 theorem hasRelativeProperty_of_baseChange
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
       (BigFppfOver B S hS))
     (P : MorphismProperty (AlgebraicSpaces B S hS))
     [P.IsStableUnderBaseChange]
     [P.IsLocalAtTarget (Space.Topology.fppf.precoverage.{u, max u t} B S hS)]
     (f : 𝒳 ⟶ 𝒴) (g : 𝒵 ⟶ 𝒴)
-    (D : Bicategory.TwoCommSq g f)
-    (hD : Bicategory.IsTwoFibreProduct D)
+    (D : CategoryTheory.Bicategory.TwoCommSq g f)
+    (hD : CategoryTheory.Bicategory.IsTwoFibreProduct D)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
     (hg : ∀ (U : BigFppfOver B S hS) (y : 𝒴.val.p.Fiber U),
       ∃ R ∈ BigFppfOver.topology B S hS U,
         ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
-          ∃ z : 𝒵.val.obj, ∃ φ : (CatFiberedInGroupoids.homFunctor g).obj z ⟶ y.val,
+          ∃ z : 𝒵.val.obj, ∃ φ : (CategoryTheory.CatFiberedInGroupoids.homFunctor g).obj z ⟶ y.val,
             𝒴.val.p.IsHomLift k φ)
     (hP : HasRelativeProperty B S hS P D.fst
       (isRepresentableByAlgebraicSpaces_baseChange.{u, v, w} B S hS 𝒳 𝒴 𝒵 f g D hD hf)) :
@@ -289,3 +291,4 @@ theorem hasRelativeProperty_of_baseChange
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

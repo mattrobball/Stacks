@@ -30,18 +30,20 @@ belonging to that topology.
 * [Stacks Project, Tag 06EM](https://stacks.math.columbia.edu/tag/06EM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A property of morphisms of algebraic spaces over `S` which is local on the base for `τ` is
 inherited by the base change along any member of a `τ`-covering presieve of the target. -/
 theorem prop_fiberProduct_fst_of_mem_precoverage
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (τ : Topology) (P : MorphismProperty (AlgebraicSpaces B S hS))
     [P.IsLocalAtTarget (τ.precoverage.{u, v} B S hS)]
     {X Y Y' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y) (hf : P f)
@@ -58,7 +60,7 @@ theorem prop_fiberProduct_fst_of_mem_precoverage
 /-- A morphism of algebraic spaces over `S` of the kind belonging to `τ` is a member of a
 `τ`-covering presieve of its target. -/
 theorem exists_mem_precoverage_containing
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (τ : Topology) {Y Y' : AlgebraicSpaces B S hS} (g : Y' ⟶ Y)
     (hg : match τ with
       | .fpqc => IsFlat B S hS g.hom
@@ -117,7 +119,7 @@ theorem exists_mem_precoverage_containing
 inherited by the base change along any morphism of the kind belonging to `τ`. -/
 @[stacks 06EM]
 theorem prop_fiberProduct_fst_of_isLocalAtTarget
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (τ : Topology) (P : MorphismProperty (AlgebraicSpaces B S hS))
     [P.IsLocalAtTarget (τ.precoverage.{u, v} B S hS)]
     {X Y Y' : AlgebraicSpaces B S hS}
@@ -137,3 +139,4 @@ theorem prop_fiberProduct_fst_of_isLocalAtTarget
 end AlgebraicGeometry.Space
 
 end
+end Stacks

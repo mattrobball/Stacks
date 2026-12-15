@@ -39,50 +39,53 @@ be an associated prime of the stalk of `ℱ'` there, contradicting depth at leas
 * [Stacks Project, Tag 0EJE](https://stacks.math.columbia.edu/tag/0EJE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace Stacks.LocalCohomology
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace Stacks.LocalCohomology
 open Stacks.ModuleStalkSpecialization Module.associatedPrimes
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 namespace IsAffineOpen
+open scoped _root_.AlgebraicGeometry.IsAffineOpen
 
-variable {U : X.Opens} (hU : IsAffineOpen U)
+variable {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
 
 /-- The primes of `Γ(X, U)` whose points lie in a subset `T` of `X`. -/
 def primesOf (T : Set X) : Set (PrimeSpectrum Γ(X, U)) := {p | hU.fromSpec p ∈ T}
 
 /-- The primes of a specialization-stable subset form a specialization-stable set of primes. -/
 theorem stableUnderSpecialization_primesOf {T : Set X} (hT : StableUnderSpecialization T) :
-    StableUnderSpecialization (hU.primesOf T) := fun _ _ h hp =>
+    StableUnderSpecialization ((AlgebraicGeometry.IsAffineOpen.primesOf hU T)) := fun _ _ h hp =>
   hT (h.map hU.fromSpec.continuous) hp
 
 end IsAffineOpen
 
 /-- **The kernel on affine sections of a depth-one quotient map is the submodule of sections with
 support in `T`.** -/
-theorem ker_sectionsLinearMap_eq_sectionsWithSupportIn [IsLocallyNoetherian X] (T : Set X)
+theorem ker_sectionsLinearMap_eq_sectionsWithSupportIn [AlgebraicGeometry.IsLocallyNoetherian X] (T : Set X)
     {E E' : X.Modules} [E.IsQuasicoherent] (φ : E ⟶ E') (hφ : IsDepthOneQuotient T φ)
-    {U : X.Opens} (hU : IsAffineOpen U) :
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
     LinearMap.ker (Scheme.Modules.sectionsLinearMap φ U) =
-      sectionsWithSupportIn Γ(X, U) (hU.primesOf T) Γ(E, U) := by
-  have : E'.IsCoherent := hφ.1
+      sectionsWithSupportIn Γ(X, U) ((AlgebraicGeometry.IsAffineOpen.primesOf hU T)) Γ(E, U) := by
+  have : (Root.SheafOfModules.IsCoherent E') := hφ.1
   have : E'.IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent E').1
   have : E'.IsFiniteType :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent E').2
-  have : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
+  have : IsNoetherianRing Γ(X, U) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
   ext s
   rw [LinearMap.mem_ker, Scheme.Modules.sectionsLinearMap_apply, mem_sectionsWithSupportIn_iff]
   constructor
   · intro hs p hp
     by_contra hpT
-    have hyU := hU.fromSpec_mem p
+    have hyU := (AlgebraicGeometry.IsAffineOpen.fromSpec_mem hU p)
     have hiso := hφ.2.2.1 _ hpT
     have hinj : Function.Injective
         ((TopCat.Presheaf.stalkFunctor Ab.{u} (hU.fromSpec p)).map φ.mapPresheaf) :=
@@ -94,10 +97,10 @@ theorem ker_sectionsLinearMap_eq_sectionsWithSupportIn [IsLocallyNoetherian X] (
       change E'.presheaf.germ U _ hyU (φ.app U s) = _
       rw [hs, map_zero]
     obtain ⟨c, hc, hcs⟩ := exists_smul_eq_of_germ_eq E hU hyU s 0 hgerm
-    rw [smul_zero, hU.primeIdealOf_fromSpec _ (hU.fromSpec_mem p)] at *
+    rw [smul_zero, (AlgebraicGeometry.IsAffineOpen.primeIdealOf_fromSpec hU _ ((AlgebraicGeometry.IsAffineOpen.fromSpec_mem hU p)))] at *
     exact hc (hp ((Ideal.mem_torsionOf_iff s c).mpr hcs))
   · intro hs
-    have hu : φ.app U s ∈ sectionsWithSupportIn Γ(X, U) (hU.primesOf T) Γ(E', U) :=
+    have hu : φ.app U s ∈ sectionsWithSupportIn Γ(X, U) ((AlgebraicGeometry.IsAffineOpen.primesOf hU T)) Γ(E', U) :=
       map_mem_sectionsWithSupportIn _ (Scheme.Modules.sectionsLinearMap φ U)
         ((mem_sectionsWithSupportIn_iff _ _ _ _).mpr hs)
     by_contra hne
@@ -112,7 +115,7 @@ theorem ker_sectionsLinearMap_eq_sectionsWithSupportIn [IsLocallyNoetherian X] (
       (mem_sectionsWithSupportIn_iff _ _ _ _).mp hu hp₀.1.2
     have hass : p₀ ∈ associatedPrimes Γ(X, U) Γ(E', U) :=
       mem_associatedPrimes_of_mem_minimalPrimes_torsionOf _ hp₀
-    have hyU := hU.fromSpec_mem p
+    have hyU := (AlgebraicGeometry.IsAffineOpen.fromSpec_mem hU p)
     set y := hU.fromSpec p
     let := stalkModule E' y
     let := sectionsStalkModule E' hyU
@@ -121,7 +124,7 @@ theorem ker_sectionsLinearMap_eq_sectionsWithSupportIn [IsLocallyNoetherian X] (
     have hloc : IsLocalization.AtPrime (X.presheaf.stalk y) (hU.primeIdealOf ⟨y, hyU⟩).asIdeal :=
       hU.isLocalization_stalk ⟨y, hyU⟩
     have hlocM := isLocalizedModule_germₗ E' hU hyU
-    rw [hU.primeIdealOf_fromSpec _ hyU] at hloc hlocM
+    rw [(AlgebraicGeometry.IsAffineOpen.primeIdealOf_fromSpec hU _ hyU)] at hloc hlocM
     have hmax : IsLocalRing.maximalIdeal (X.presheaf.stalk y) ∈
         associatedPrimes (X.presheaf.stalk y) (E'.presheaf.stalk y) := by
       apply mem_associatedPrimes_of_comap_mem_associatedPrimes_of_isLocalizedModule
@@ -131,7 +134,7 @@ theorem ker_sectionsLinearMap_eq_sectionsWithSupportIn [IsLocallyNoetherian X] (
       rw [h]
       exact hass
     have : Module.Finite (X.presheaf.stalk y) (E'.presheaf.stalk y) :=
-      _root_.SheafOfModules.finite_stalk X.sheaf E' y
+      SheafOfModules.finite_stalk X.sheaf E' y
     have hdepth : (1 : ℕ∞) ≤ Module.depth (X.presheaf.stalk y)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk y)) (E'.presheaf.stalk y) := hφ.2.2.2 y hpT
     have h0 := (Module.depth_eq_zero_iff_maximalIdeal_mem_associatedPrimes).mpr hmax
@@ -141,3 +144,4 @@ theorem ker_sectionsLinearMap_eq_sectionsWithSupportIn [IsLocallyNoetherian X] (
 end AlgebraicGeometry
 
 end
+end Stacks

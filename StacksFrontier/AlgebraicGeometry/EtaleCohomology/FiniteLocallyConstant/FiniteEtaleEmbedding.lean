@@ -38,11 +38,13 @@ finite locally constant sheaves of sets.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.ConstantSheaf
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Stacks.ConstantSheaf
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme)
 
@@ -56,11 +58,11 @@ abbrev FiniteLocallyConstantSheaf :=
 constant sheaf of sets it represents. -/
 def finiteSmallEtaleToFiniteLocallyConstant :
     (finiteSmallEtaleObjects B X).FullSubcategory ⥤ FiniteLocallyConstantSheaf B X where
-  obj U := ⟨(Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj U.obj,
+  obj U := ⟨(CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj U.obj,
     Stacks.EtaleCohomology.isFiniteLocallyConstant_of_finiteEtaleRepresentable B X _
       ⟨U.obj, U.property, ⟨Iso.refl _⟩⟩⟩
   map f := ObjectProperty.homMk
-    ((Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).map f.hom)
+    ((CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).map f.hom)
   map_id _ := by ext; simp
   map_comp _ _ := by ext; simp
 
@@ -72,12 +74,12 @@ def finiteSmallEtaleToFiniteLocallyConstantFullyFaithful :
   set J := SmallEtale.topology B X.obj X.property
   let F := finiteSmallEtaleToFiniteLocallyConstant B X
   let G := (ObjectProperty.ι (fun F : Sheaf J (Type (u + 1)) ↦ IsFiniteLocallyConstant J F))
-  have hComp : F ⋙ G ≅ (finiteSmallEtaleObjects B X).ι ⋙ Sheaf.sheafifiedYoneda J :=
+  have hComp : F ⋙ G ≅ (finiteSmallEtaleObjects B X).ι ⋙ CategoryTheory.Sheaf.sheafifiedYoneda J :=
     NatIso.ofComponents (fun _ ↦ Iso.refl _) fun _ ↦ by
       simp [F, G, J, finiteSmallEtaleToFiniteLocallyConstant]
   exact Functor.FullyFaithful.ofCompFaithful (F := F) (G := G)
     ((((finiteSmallEtaleObjects B X).fullyFaithfulι).comp
-      (Sheaf.fullyFaithfulSheafifiedYoneda J)).ofIso hComp.symm)
+      (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J)).ofIso hComp.symm)
 
 /-- The functor taking a finite étale cover of `X` to the finite locally constant sheaf of sets
 it represents on the small étale site of `X`. -/
@@ -93,3 +95,4 @@ def finiteEtaleToFiniteLocallyConstantFullyFaithful :
     (finiteSmallEtaleToFiniteLocallyConstantFullyFaithful B X)
 
 end AlgebraicGeometry
+end Stacks

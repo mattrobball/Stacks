@@ -74,18 +74,20 @@ groupoids that is exactly an isomorphism in the fibre over `W i`.
 * [Stacks Project, Tag 07AN](https://stacks.math.columbia.edu/tag/07AN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local implicit_reducible] CategoryTheory.BasedCategory.ofFunctor
   CategoryTheory.BasedFunctor.comp CategoryTheory.BasedFunctor.overMap
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The shrinking step of Stacks 055V inside a size-bounded big fppf site.** A point in the
 image of a smooth morphism `m` of objects of a big fppf site is hit by an étale morphism from an
@@ -101,7 +103,7 @@ then smooth as a morphism of schemes. -/
 theorem exists_schemeMap_of_isSmooth {V U : BigFppfOver B S hS}
     (h : schemeStack.{u, w} B S hS V ⟶ schemeStack.{u, w} B S hS U)
     (hsm : AlgebraicStacks.IsSmooth B S hS h) :
-    ∃ q : V ⟶ U, Smooth ((BigFppfOver.toScheme B S hS).map q) ∧
+    ∃ q : V ⟶ U, AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map q) ∧
       Nonempty (h.hom ≅ schemeFibredCategoryMap B S hS q) := by
   obtain ⟨q, hq⟩ : ∃ q : V ⟶ U, yoneda.map q =
       representingMap B S hS (schemeFibredCategory B S hS V) (schemeFibredCategory B S hS U)
@@ -144,15 +146,15 @@ theorem exists_scheme_lift_of_isSmooth_at_point
     (z : AlgebraicStacks.points B S hS (schemeStack.{u, w} B S hS U))
     (hz : AlgebraicStacks.pointsMap B S hS (fibreObjectStackMap B S hS 𝒴 U y) z ∈
       Set.range (AlgebraicStacks.pointsMap B S hS f)) :
-    ∃ (T : B.Schemes) (m : T ⟶ U.left), Smooth (B.inclusion.map m) ∧
+    ∃ (T : B.Schemes) (m : T ⟶ U.left), AlgebraicGeometry.Smooth (B.inclusion.map m) ∧
       pointsHomeomorphScheme B S hS U z ∈ Set.range (B.inclusion.map m) ∧
-      ∃ (x : 𝒳.val.val.obj) (α : (CatFiberedInGroupoids.homFunctor f.hom).obj x ⟶ y.val),
+      ∃ (x : 𝒳.val.val.obj) (α : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj x ⟶ y.val),
         𝒴.val.val.p.IsHomLift
           (Over.homMk m rfl : (Over.mk (m ≫ U.hom) : BigFppfOver B S hS) ⟶ U) α := by
   classical
   let b : schemeStack.{u, w} B S hS U ⟶ 𝒴 := fibreObjectStackMap B S hS 𝒴 U y
-  let P : Bicategory.TwoCommSq b f := twoFibreProductSquareAlgebraicStacks B S hS b f
-  have hP : Bicategory.IsTwoFibreProduct P :=
+  let P : CategoryTheory.Bicategory.TwoCommSq b f := twoFibreProductSquareAlgebraicStacks B S hS b f
+  have hP : CategoryTheory.Bicategory.IsTwoFibreProduct P :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS b f
   obtain ⟨V, c, hcsm, hcsurj⟩ := exists_smooth_surjective_schemeStack.{u, w} B S hS P.pt
   obtain ⟨q, hqsm, ⟨e⟩⟩ := exists_schemeMap_of_isSmooth B S hS (c ≫ P.fst)
@@ -175,10 +177,10 @@ theorem exists_scheme_lift_of_isSmooth_at_point
       (congrArg (pointsHomeomorphScheme B S hS U) ((congrFun hpts t).symm.trans htz))
   · obtain ⟨x, α, hα⟩ := exists_fibre_lift_of_twoCell 𝒳.val.val.p 𝒴.val.val.p
       y q f.hom.hom (c ≫ P.snd).hom.hom
-      (Functor.TwoYoneda.liftBased 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids U y)
-      (Functor.TwoYoneda.chosenLift 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids U y
+      (CategoryTheory.Functor.TwoYoneda.liftBased 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids U y)
+      (CategoryTheory.Functor.TwoYoneda.chosenLift 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids U y
         (Over.mk (𝟙 U))).φ
-      ((Functor.TwoYoneda.chosenLift 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids U y
+      ((CategoryTheory.Functor.TwoYoneda.chosenLift 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids U y
         (Over.mk (𝟙 U))).isStronglyCartesian.toIsHomLift)
       ((Bicategory.whiskerLeft c P.iso.inv).hom.hom ≫
         (Bicategory.whiskerRight e.hom b.hom).hom)
@@ -204,18 +206,18 @@ theorem exists_etaleCovering_family_fibre_lift {J : Type v}
       ⋃ j, Set.range (AlgebraicStacks.pointsMap B S hS (f j)))
     (U : BigFppfOver B S hS) (y : 𝒴.val.val.p.Fiber U) :
     ∃ (I : Type (u + 1)) (W : I → B.Schemes) (e : ∀ i, W i ⟶ U.left) (a : I → J),
-      (∀ i, Etale (B.inclusion.map (e i))) ∧
+      (∀ i, AlgebraicGeometry.Etale (B.inclusion.map (e i))) ∧
         (∀ x : (B.inclusion.obj U.left), ∃ i, x ∈ Set.range (B.inclusion.map (e i))) ∧
           ∀ i, ∃ (x : (𝒳 (a i)).val.val.obj)
-            (α : (CatFiberedInGroupoids.homFunctor (f (a i)).hom).obj x ⟶ y.val),
+            (α : (CategoryTheory.CatFiberedInGroupoids.homFunctor (f (a i)).hom).obj x ⟶ y.val),
             𝒴.val.val.p.IsHomLift
               (Over.homMk (e i) rfl :
                 (Over.mk (e i ≫ U.hom) : BigFppfOver B S hS) ⟶ U) α := by
   classical
   have key : ∀ x : (B.inclusion.obj U.left), ∃ (j : J) (W : B.Schemes) (e : W ⟶ U.left),
-      Etale (B.inclusion.map e) ∧ x ∈ Set.range (B.inclusion.map e) ∧
+      AlgebraicGeometry.Etale (B.inclusion.map e) ∧ x ∈ Set.range (B.inclusion.map e) ∧
         ∃ (x' : (𝒳 j).val.val.obj)
-          (α : (CatFiberedInGroupoids.homFunctor (f j).hom).obj x' ⟶ y.val),
+          (α : (CategoryTheory.CatFiberedInGroupoids.homFunctor (f j).hom).obj x' ⟶ y.val),
           𝒴.val.val.p.IsHomLift
             (Over.homMk e rfl : (Over.mk (e ≫ U.hom) : BigFppfOver B S hS) ⟶ U) α := by
     intro x
@@ -243,20 +245,20 @@ theorem exists_etaleCovering_family_fibre_lift {J : Type v}
         = Over.homMk (ObjectProperty.homMk e) rfl := by
       rw [hbdef]
       exact Over.OverMorphism.ext (by simpa using hfac)
-    have hw : CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒴.val.val.p = (𝒳 j).val.val.p :=
+    have hw : CategoryTheory.CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒴.val.val.p = (𝒳 j).val.val.p :=
       (f j).hom.hom.w
     have hxbase : (𝒳 j).val.val.p.obj x₀ = Over.mk (m ≫ U.hom) := by
       rw [← hw]
       exact IsHomLift.domain_eq 𝒴.val.val.p
         (Over.homMk m rfl : (Over.mk (m ≫ U.hom) : BigFppfOver B S hS) ⟶ U) α
     obtain ⟨x₁, ρ, hρ⟩ := (𝒳 j).val.isFiberedInGroupoids.exists_lift b x₀ hxbase
-    refine ⟨x₁, (CatFiberedInGroupoids.homFunctor (f j).hom).map ρ ≫ α, ?_⟩
+    refine ⟨x₁, (CategoryTheory.CatFiberedInGroupoids.homFunctor (f j).hom).map ρ ≫ α, ?_⟩
     rw [← hb]
-    have h₁ : 𝒴.val.val.p.IsHomLift b ((CatFiberedInGroupoids.homFunctor (f j).hom).map ρ) :=
-      PresheafOfCategories.isHomLift_map_of_comp hw b ρ hρ
+    have h₁ : 𝒴.val.val.p.IsHomLift b ((CategoryTheory.CatFiberedInGroupoids.homFunctor (f j).hom).map ρ) :=
+      CategoryTheory.PresheafOfCategories.isHomLift_map_of_comp hw b ρ hρ
     exact IsHomLift.comp 𝒴.val.val.p b
       (Over.homMk m rfl : (Over.mk (m ≫ U.hom) : BigFppfOver B S hS) ⟶ U)
-      ((CatFiberedInGroupoids.homFunctor (f j).hom).map ρ) α
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor (f j).hom).map ρ) α
   choose jj WW ee hee using key
   exact ⟨ULift.{u + 1} (B.inclusion.obj U.left), fun i => WW i.down, fun i => ee i.down,
     fun i => jj i.down, fun i => (hee i.down).1, fun x => ⟨ULift.up x, (hee x).2.1⟩,
@@ -265,3 +267,4 @@ theorem exists_etaleCovering_family_fibre_lift {J : Type v}
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

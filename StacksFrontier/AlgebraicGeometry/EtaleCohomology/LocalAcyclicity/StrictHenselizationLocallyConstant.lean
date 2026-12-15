@@ -123,7 +123,7 @@ theorem isConstant_of_isLocallyConstant_of_isInitial [HasPullbacks C] (A : Type 
   have := hc i
   have : Sheaf.IsConstant (J.over T) ((J.overPullback A T).obj H) :=
     Localization.isConstant_over_of_isConstant_over J A h H
-  let e := J.sheafOverTerminalEquivalence A hT
+  let e := (CategoryTheory.GrothendieckTopology.sheafOverTerminalEquivalence J A hT)
   have := isConstant_of_pushforward (J.over T) J A (Over.forget T) e.symm.toAdjunction
     (Iso.refl _) Over.mkIdTerminal hT (Iso.refl T) ((J.overPullback A T).obj H)
   obtain ⟨E, ⟨ce⟩⟩ :=
@@ -137,7 +137,7 @@ namespace AlgebraicGeometry
 
 open Stacks.EtaleCohomology AlgebraicGeometry.Scheme
 
-variable (B : BigEtaleSite.{u}) {X : Scheme.{u}} (hX : B.Contains X) (x : GeometricPoint X)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X : Scheme.{u}} (hX : B.Contains X) (x : Stacks.AlgebraicGeometry.GeometricPoint X)
 
 /-- **A locally constant abelian étale sheaf has constant inverse image on the strict
 henselization.** The inverse image is locally constant by Tag 093R, and over the spectrum of the
@@ -146,23 +146,23 @@ canonical geometric point there has the final object of the small étale site as
 neighbourhood. -/
 @[stacks 04HX "a locally constant abelian étale sheaf becomes constant on the strict \
 henselization, because every étale covering of a strictly henselian local scheme splits"]
-theorem isConstant_smallEtalePullbackAb_strictHenselization
+theorem _root_.Stacks.AlgebraicGeometry.isConstant_smallEtalePullbackAb_strictHenselization
     (G : Sheaf (smallEtaleTopology X) Ab.{u + 1})
     (hG : Stacks.ConstantSheaf.IsLocallyConstant (smallEtaleTopology X) G) :
-    Sheaf.IsConstant (smallEtaleTopology (strictHenselization B X hX x))
-      ((smallEtalePullbackAb (strictHenselizationToBase B X hX x)).obj G) := by
+    Sheaf.IsConstant (smallEtaleTopology (Stacks.AlgebraicGeometry.strictHenselization B X hX x))
+      ((smallEtalePullbackAb (Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x)).obj G) := by
   have := hG
   exact Stacks.ConstantSheaf.isConstant_of_isLocallyConstant_of_isInitial Ab.{u + 1}
-    (Φ := Scheme.pointSmallEtale (geometricPointToStrictHenselization B X hX x))
+    (Φ := Scheme.pointSmallEtale (Stacks.AlgebraicGeometry.geometricPointToStrictHenselization B X hX x))
     (isTerminalEtaleMkId _)
     (Stacks.EtaleCohomology.pointSmallEtaleClosedPointElement
-      (geometricPointToStrictHenselization B X hX x))
+      (Stacks.AlgebraicGeometry.geometricPointToStrictHenselization B X hX x))
     (Stacks.EtaleCohomology.isInitialPointSmallEtaleClosedPointElement
-      (geometricPointToStrictHenselization B X hX x)
-      (geometricPointToStrictHenselization_base_default B X hX x)) _
+      (Stacks.AlgebraicGeometry.geometricPointToStrictHenselization B X hX x)
+      (Stacks.AlgebraicGeometry.geometricPointToStrictHenselization_base_default B X hX x)) _
     (Stacks.ConstantSheaf.isLocallyConstant_sheafPullback (smallEtaleTopology X)
-      (smallEtaleTopology (strictHenselization B X hX x)) Ab.{u + 1}
-      (Stacks.EtaleCohomology.smallEtaleBaseChange (strictHenselizationToBase B X hX x))
+      (smallEtaleTopology (Stacks.AlgebraicGeometry.strictHenselization B X hX x)) Ab.{u + 1}
+      (Stacks.EtaleCohomology.smallEtaleBaseChange (Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x))
       (Stacks.EtaleCohomology.coverPreserving_smallEtaleBaseChange _) G)
 
 /-- **The inverse image of a locally constant abelian étale sheaf on the strict henselization is
@@ -173,47 +173,47 @@ The inverse image is constant by
 taking the stalk at the canonical geometric point `σ` of the strict henselization, where the
 stalk of a constant sheaf is its value and the stalk of the inverse image is the stalk of `G` at
 `σ ≫ p = x`. -/
-theorem nonempty_strictHenselizationPullbackConstantAbIso
+theorem _root_.Stacks.AlgebraicGeometry.nonempty_strictHenselizationPullbackConstantAbIso
     (G : Sheaf (smallEtaleTopology X) Ab.{u + 1})
     (hG : Stacks.ConstantSheaf.IsLocallyConstant (smallEtaleTopology X) G) :
-    Nonempty ((smallEtalePullbackAb (strictHenselizationToBase B X hX x)).obj G ≅
-      (smallEtalePullbackAb (strictHenselizationToBase B X hX x)).obj
+    Nonempty ((smallEtalePullbackAb (Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x)).obj G ≅
+      (smallEtalePullbackAb (Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x)).obj
         ((constantSheaf (smallEtaleTopology X) Ab.{u + 1}).obj
           ((smallEtaleStalkAb x.hom).obj G))) := by
-  have := isConstant_smallEtalePullbackAb_strictHenselization B hX x G hG
+  have := Stacks.AlgebraicGeometry.isConstant_smallEtalePullbackAb_strictHenselization B hX x G hG
   obtain ⟨E, ⟨c⟩⟩ := Sheaf.mem_essImage_of_isConstant
-    (smallEtaleTopology (strictHenselization B X hX x))
-    ((smallEtalePullbackAb (strictHenselizationToBase B X hX x)).obj G)
+    (smallEtaleTopology (Stacks.AlgebraicGeometry.strictHenselization B X hX x))
+    ((smallEtalePullbackAb (Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x)).obj G)
   have hval : E ≅ (smallEtaleStalkAb x.hom).obj G :=
-    (GrothendieckTopology.Point.constantFiberIso
-        (smallEtaleTopology (strictHenselization B X hX x)) Ab.{u + 1}
-        (Scheme.pointSmallEtale (geometricPointToStrictHenselization B X hX x)) E).symm ≪≫
-      (smallEtaleStalkAb (geometricPointToStrictHenselization B X hX x)).mapIso c ≪≫
+    (Stacks.CategoryTheory.GrothendieckTopology.Point.constantFiberIso
+        (smallEtaleTopology (Stacks.AlgebraicGeometry.strictHenselization B X hX x)) Ab.{u + 1}
+        (Scheme.pointSmallEtale (Stacks.AlgebraicGeometry.geometricPointToStrictHenselization B X hX x)) E).symm ≪≫
+      (smallEtaleStalkAb (Stacks.AlgebraicGeometry.geometricPointToStrictHenselization B X hX x)).mapIso c ≪≫
       (Stacks.EtaleCohomology.smallEtaleStalkPullbackAbIso
-        (strictHenselizationToBase B X hX x)
-        (geometricPointToStrictHenselization B X hX x)).app G ≪≫
+        (Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x)
+        (Stacks.AlgebraicGeometry.geometricPointToStrictHenselization B X hX x)).app G ≪≫
       eqToIso (congrArg (fun y : x.source ⟶ X => (smallEtaleStalkAb y).obj G)
-        (geometricPointToStrictHenselization_comp B X hX x))
+        (Stacks.AlgebraicGeometry.geometricPointToStrictHenselization_comp B X hX x))
   exact ⟨c.symm ≪≫
-    (constantSheaf (smallEtaleTopology (strictHenselization B X hX x)) Ab.{u + 1}).mapIso hval ≪≫
+    (constantSheaf (smallEtaleTopology (Stacks.AlgebraicGeometry.strictHenselization B X hX x)) Ab.{u + 1}).mapIso hval ≪≫
     ((Stacks.ConstantSheaf.sheafPullbackConstantSheafIso
-      (Stacks.EtaleCohomology.smallEtaleBaseChange (strictHenselizationToBase B X hX x))
+      (Stacks.EtaleCohomology.smallEtaleBaseChange (Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x))
       Ab.{u + 1} (smallEtaleTopology X)
-      (smallEtaleTopology (strictHenselization B X hX x)) (isTerminalEtaleMkId X)
+      (smallEtaleTopology (Stacks.AlgebraicGeometry.strictHenselization B X hX x)) (isTerminalEtaleMkId X)
       (isTerminalEtaleMkId _)
       (((isTerminalEtaleMkId X).isTerminalObj _ _).uniqueUpToIso
         (isTerminalEtaleMkId _))).app ((smallEtaleStalkAb x.hom).obj G)).symm⟩
 
 /-- The isomorphism of
 `AlgebraicGeometry.nonempty_strictHenselizationPullbackConstantAbIso`, chosen. -/
-def strictHenselizationPullbackConstantAbIso
+def _root_.Stacks.AlgebraicGeometry.strictHenselizationPullbackConstantAbIso
     (G : Sheaf (smallEtaleTopology X) Ab.{u + 1})
     (hG : Stacks.ConstantSheaf.IsLocallyConstant (smallEtaleTopology X) G) :
-    (smallEtalePullbackAb (strictHenselizationToBase B X hX x)).obj G ≅
-      (smallEtalePullbackAb (strictHenselizationToBase B X hX x)).obj
+    (smallEtalePullbackAb (Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x)).obj G ≅
+      (smallEtalePullbackAb (Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x)).obj
         ((constantSheaf (smallEtaleTopology X) Ab.{u + 1}).obj
           ((smallEtaleStalkAb x.hom).obj G)) :=
-  (nonempty_strictHenselizationPullbackConstantAbIso B hX x G hG).some
+  (Stacks.AlgebraicGeometry.nonempty_strictHenselizationPullbackConstantAbIso B hX x G hG).some
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -224,20 +224,20 @@ derived inverse image of the constant complex with value the stalk `G_x`.
 This is `AlgebraicGeometry.strictHenselizationPullbackConstantAbIso` read in the unbounded derived
 category: inverse image is exact, so it carries a sheaf placed in degree zero to its inverse image
 placed in degree zero, by `CategoryTheory.Functor.mapDerivedCategorySingleFunctor`. -/
-def strictHenselizationDerivedPullbackConstantComplexIso
+def _root_.Stacks.AlgebraicGeometry.strictHenselizationDerivedPullbackConstantComplexIso
     (G : Sheaf (smallEtaleTopology X) Ab.{u + 1})
     (hG : Stacks.ConstantSheaf.IsLocallyConstant (smallEtaleTopology X) G) :
-    (smallEtaleDerivedPullbackAb (strictHenselizationToBase B X hX x)).obj
+    (smallEtaleDerivedPullbackAb (Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x)).obj
         ((DerivedCategory.singleFunctor (Sheaf (smallEtaleTopology X) Ab.{u + 1}) 0).obj G) ≅
-      (smallEtaleDerivedPullbackAb (strictHenselizationToBase B X hX x)).obj
+      (smallEtaleDerivedPullbackAb (Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x)).obj
         (smallEtaleConstantComplexAb X ((smallEtaleStalkAb x.hom).obj G)) :=
   (Functor.mapDerivedCategorySingleFunctor
-      (smallEtalePullbackAb (strictHenselizationToBase B X hX x)) 0).app G ≪≫
+      (smallEtalePullbackAb (Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x)) 0).app G ≪≫
     (DerivedCategory.singleFunctor
-        (Sheaf (smallEtaleTopology (strictHenselization B X hX x)) Ab.{u + 1}) 0).mapIso
-      (strictHenselizationPullbackConstantAbIso B hX x G hG) ≪≫
+        (Sheaf (smallEtaleTopology (Stacks.AlgebraicGeometry.strictHenselization B X hX x)) Ab.{u + 1}) 0).mapIso
+      (Stacks.AlgebraicGeometry.strictHenselizationPullbackConstantAbIso B hX x G hG) ≪≫
     ((Functor.mapDerivedCategorySingleFunctor
-        (smallEtalePullbackAb (strictHenselizationToBase B X hX x)) 0).app
+        (smallEtalePullbackAb (Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x)) 0).app
       ((constantSheaf (smallEtaleTopology X) Ab.{u + 1}).obj
         ((smallEtaleStalkAb x.hom).obj G))).symm
 

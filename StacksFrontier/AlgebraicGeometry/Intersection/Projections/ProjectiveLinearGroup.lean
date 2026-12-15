@@ -57,11 +57,13 @@ The inversion appearing in `parameterPoint_smul_eq_map` accounts for the contrav
 * [Stacks Project, Tag 0B2U](https://stacks.math.columbia.edu/tag/0B2U)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
 
 namespace LinearEquiv
+open scoped _root_.LinearEquiv
 
 /-- Over a finite-dimensional vector space every automorphism of the dual is the transpose of a
 unique automorphism of the space. -/
@@ -76,6 +78,7 @@ public theorem exists_dualMap_eq {k V : Type*} [Field k] [AddCommGroup V] [Modul
 end LinearEquiv
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -339,3 +342,4 @@ public lemma projGenLinGroup_is_two_pretransitive [IsAlgClosed k] [Module.Finite
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

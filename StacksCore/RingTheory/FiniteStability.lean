@@ -36,6 +36,7 @@ acquire two competing `R'`-actions, one from each tensor factor.
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 variable {R S M R' : Type*} [CommRing R] [CommRing S] [Algebra R S]
@@ -172,3 +173,4 @@ add_to_stacks 05G5 "(3): if `R → S` is of finite type then so is the base chan
   Algebra.FiniteType.baseChange
 add_to_stacks 05G5 "(4): if `R → S` is of finite presentation then so is the base change
   `R' → S'`." Algebra.FinitePresentation.baseChange
+end Stacks

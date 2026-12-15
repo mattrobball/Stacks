@@ -38,15 +38,17 @@ points detect coverings (Stacks 04K5).
   map after the unit on charts is pullback of regular functions.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.GrothendieckTopology Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.GrothendieckTopology Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Local
 
@@ -67,7 +69,7 @@ theorem mem_topology_of_forall_geometricFiber (U : SmallEtale B S hS Z.obj) (R :
   obtain ⟨V, g, hg, q, hq⟩ := hR x p
   refine ⟨V, g, hg, (BigFppfOver.toScheme B S hS).map q.val z', ?_⟩
   have hq' : q.val ≫ (SmallEtale.toOver B S hS Z.obj).map g = p.val := congrArg Subtype.val hq
-  rwa [← Scheme.Hom.comp_apply, ← Functor.map_comp, hq']
+  rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, hq']
 
 /-- **Sections are determined by their geometric germs.**  Two sections over an étale chart of a
 sheaf of commutative rings on the small étale site of an algebraic space with the same germ at
@@ -165,7 +167,7 @@ theorem structureSharpInverseImage_inverseImageChartUnit (d : ChartDiagram B S h
     (s : (smallEtaleRingedTopos B S hS Y).O.obj.obj (op d.V)) :
     (structureSharpInverseImage B S hS f).hom.app (op d.U)
         (inverseImageChartUnitRingHom B S hS f d s) =
-      Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s := by
+      AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s := by
   refine eq_of_forall_toPresheafFiber_eq B S hS X _ d.U _ _ fun x p => ?_
   refine (Point.toPresheafFiber_naturality_apply (etaleSitePoint B S hS X.obj x X.property)
     (structureSharpInverseImage B S hS f).hom d.U p
@@ -177,3 +179,4 @@ theorem structureSharpInverseImage_inverseImageChartUnit (d : ChartDiagram B S h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

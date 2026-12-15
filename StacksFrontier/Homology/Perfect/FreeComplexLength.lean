@@ -57,11 +57,13 @@ that the source defers to a future reference.
 
 @[expose] public section
 
+namespace Stacks
 universe w v u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {R : Type u} [CommRing R] {ι : Type*} {c : ComplexShape ι}
   (K : HomologicalComplex (ModuleCat.{v} R) c)
@@ -71,7 +73,7 @@ zero differentials.** -/
 lemma moduleCat_d_eq_zero_of_forall_length_homology_eq
     (h : ∀ i, Module.length R (K.homology i) = Module.length R (K.X i))
     (htop : ∀ i, Module.length R (K.X i) ≠ ⊤) (i j : ι) : K.d i j = 0 :=
-  (K.moduleCat_d_eq_zero_of_length_homology_eq i (h i) (htop i) j).1
+  ((moduleCat_d_eq_zero_of_length_homology_eq K i (h i) (htop i) j)).1
 
 end HomologicalComplex
 
@@ -82,6 +84,7 @@ lemma Module.length_ulift_fin_pi (R : Type u) [CommRing R] (n : ℕ) :
   simp [Finset.sum_const, nsmul_eq_mul]
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {A : Type u} [CommRing A] (P : CochainComplex (ModuleCat.{max w u} A) ℤ)
   (n : ℤ → ℕ) (hP : ∀ i, Nonempty (P.X i ≅ ModuleCat.of A (ULift.{w} (Fin (n i) → A))))
@@ -96,8 +99,8 @@ lemma moduleCat_length_X_of_free (i : ℤ) :
 /-- **`ℓ(H^i(P)) ≤ n_i · ℓ(A)`** for a complex with `P^i ≅ A^{n_i}`. -/
 lemma moduleCat_length_homology_le_of_free (i : ℤ) :
     Module.length A (P.homology i) ≤ n i * Module.length A A := by
-  rw [← P.moduleCat_length_X_of_free n hP i]
-  exact P.moduleCat_length_homology_le i
+  rw [← (CochainComplex.moduleCat_length_X_of_free P n hP i)]
+  exact (HomologicalComplex.moduleCat_length_homology_le P i)
 
 /-- **The numerical criterion for a finite free complex over a ring of finite length.** If
 `P^i ≅ A^{n_i}`, `ℓ(A)` is finite and `ℓ(H^i(P)) = n_i · ℓ(A)` for every `i`, then every
@@ -105,9 +108,9 @@ differential of `P` vanishes. -/
 lemma moduleCat_d_eq_zero_of_length_homology_eq_of_free (hA : Module.length A A ≠ ⊤)
     (h : ∀ i, Module.length A (P.homology i) = n i * Module.length A A) (i j : ℤ) :
     P.d i j = 0 := by
-  refine P.moduleCat_d_eq_zero_of_forall_length_homology_eq (fun i => ?_) (fun i => ?_) i j
-  · rw [h i, P.moduleCat_length_X_of_free n hP i]
-  · rw [P.moduleCat_length_X_of_free n hP i]
+  refine (HomologicalComplex.moduleCat_d_eq_zero_of_forall_length_homology_eq P (fun i => ?_) (fun i => ?_) i j)
+  · rw [h i, (CochainComplex.moduleCat_length_X_of_free P n hP i)]
+  · rw [(CochainComplex.moduleCat_length_X_of_free P n hP i)]
     obtain ⟨m, hm⟩ := ENat.ne_top_iff_exists.1 hA
     rw [← hm, ← Nat.cast_mul]
     exact ENat.natCast_ne_top _
@@ -135,6 +138,7 @@ private theorem tmul_one_apply_eq_zero_of_extendScalars_map_eq_zero {R S : Type 
   exact hx
 
 namespace LinearMap
+open scoped _root_.LinearMap
 
 variable {A : Type u} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
   {M N : Type*} [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N] [Module.Finite A N]
@@ -176,6 +180,7 @@ lemma eq_zero_of_forall_extendScalars_map_eq_zero {M' N' : ModuleCat.{v} A} [Mod
 end LinearMap
 
 namespace ModuleCat.Hom
+open scoped _root_.ModuleCat _root_.ModuleCat.Hom
 
 variable {R : Type u} [CommRing R]
 
@@ -207,6 +212,7 @@ lemma eq_zero_of_forall_extendScalars_residueField_map_eq_zero [IsReduced R]
 end ModuleCat.Hom
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {R : Type u} [CommRing R] [IsReduced R] (P : CochainComplex (ModuleCat.{max w u} R) ℤ)
   (n : ℤ → ℕ) (hP : ∀ i, Nonempty (P.X i ≅ ModuleCat.of R (ULift.{w} (Fin (n i) → R))))
@@ -246,3 +252,4 @@ theorem moduleCat_d_eq_zero_of_forall_finrank_homology_residueField
       rw [Module.length_eq_finrank, h p k, hlen1, mul_one]) i j
 
 end CochainComplex
+end Stacks

@@ -50,15 +50,17 @@ of `M ⟶ Y` is Stacks 03ZM. The morphism `M ⟶ Y` is a morphism `g` of algebra
 * [Stacks Project, Tag 0DUG](https://stacks.math.columbia.edu/tag/0DUG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0DUZ.** Let `p : 𝒳 ⟶ Y` be a 1-morphism from an algebraic stack to an algebraic
 space. Assume
@@ -75,7 +77,7 @@ theorem isProper_of_isCategoricalModuliSpace_of_isFinite_inertia
     (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (hI : AlgebraicStacks.IsFinite B S hS (inertiaProjectionAlgebraicStacks B S hS 𝒳))
     (Y : AlgebraicSpaces B S hS)
-    (hY : Space.HasEtaleLocalProperty B S hS Y.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hY : Space.HasEtaleLocalProperty B S hS Y.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (p : 𝒳 ⟶ algebraicSpaceStack.{u, w} B S hS Y.obj Y.property)
     (hp : AlgebraicStacks.IsProper B S hS p)
     (M : AlgebraicSpaces B S hS) (f : 𝒳 ⟶ algebraicSpaceStack.{u, w} B S hS M.obj M.property)
@@ -97,3 +99,4 @@ theorem isProper_of_isCategoricalModuliSpace_of_isFinite_inertia
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -109,16 +109,16 @@ end Stacks.SeparationLocal
 
 namespace AlgebraicGeometry.AlgebraicSpaces
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- A property of morphisms of presheaves on the big fppf site of `S` which respects isomorphisms
 holds of the second projection of a fibre product formed in the category of algebraic spaces over
 `S` exactly when it holds of the second projection of the fibre product of presheaves: the two
 are pullbacks of the same cospan of presheaves, so they differ by an isomorphism. -/
-theorem hom_pullback_snd_iff (Q : MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u))
-    [Q.RespectsIso] {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Z) (g : Y ⟶ Z) :
+theorem _root_.Stacks.AlgebraicGeometry.AlgebraicSpaces.hom_pullback_snd_iff (Q : MorphismProperty ((Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u))
+    [Q.RespectsIso] {X Y Z : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Z) (g : Y ⟶ Z) :
     Q (pullback.snd f g).hom ↔ Q (pullback.snd f.hom g.hom) := by
-  have sq := isPullback_hom B S hS (IsPullback.of_hasPullback f g)
+  have sq := Stacks.AlgebraicGeometry.AlgebraicSpaces.isPullback_hom B S hS (IsPullback.of_hasPullback f g)
   have he : (sq.isoIsPullback _ _ (IsPullback.of_hasPullback f.hom g.hom)).hom ≫
       pullback.snd f.hom g.hom = (pullback.snd f g).hom :=
     sq.isoIsPullback_hom_snd _ _ (IsPullback.of_hasPullback f.hom g.hom)

@@ -56,14 +56,14 @@ variable {X : Scheme.{u}} (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
 /-- **`Ψ : G ↦ Γ_*(X, L, G)~|_U`**, from `𝒪_X`-modules to modules on the punctured cone. -/
 abbrev coneFunctor : X.Modules ⥤ (coneSituation L s).U.toScheme.Modules :=
   Stacks.SectionRingProjQuasicoherent.gradedTwistedSectionsFunctor L ⋙
-    GradedModuleCat.toModuleCat (grading L) ⋙ tilde.functor (CommRingCat.of (coneSituation L s).A) ⋙
+    GradedModuleCat.toModuleCat (AmpleFiniteAvoidance.grading L) ⋙ tilde.functor (CommRingCat.of (coneSituation L s).A) ⋙
       Scheme.Modules.restrictFunctor (coneSituation L s).U.ι
 
 omit [IsLocallyNoetherian X] in
 /-- `Ψ(G)` is coherent when `Γ_*(X, L, G)` is a finite module. -/
 theorem isCoherent_coneFunctor_obj (G : X.Modules)
     (hG : Module.Finite (sectionRing L) (Stacks.TwistedSections.twistModule G L)) :
-    ((coneFunctor L s).obj G).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent ((coneFunctor L s).obj G)) := by
   let M : ModuleCat.{u} (CommRingCat.of (coneSituation L s).A) :=
     ModuleCat.of _ (Stacks.TwistedSections.twistModule G L)
   have : Module.Finite (CommRingCat.of (coneSituation L s).A) M := hG
@@ -74,7 +74,7 @@ theorem isCoherent_coneFunctor_obj (G : X.Modules)
       (tilde M))
 
 /-- The projections `Tₙ ⟶ Tₙ / fⁿ⁺¹ Tₙ`, as a map of inverse systems. -/
-def truncatedSystemπ (T : ℕᵒᵖ ⥤ GradedModuleCat.{u, u, u} (grading L)) :
+def truncatedSystemπ (T : ℕᵒᵖ ⥤ GradedModuleCat.{u, u, u} (AmpleFiniteAvoidance.grading L)) :
     T ⟶ truncatedSystem L s T where
   app n := powQuotientπ L s (T.obj n) (n.unop + 1)
   naturality _ _ _ := GradedModuleCat.hom_ext (LinearMap.ext fun _ => rfl)
@@ -82,12 +82,12 @@ def truncatedSystemπ (T : ℕᵒᵖ ⥤ GradedModuleCat.{u, u, u} (grading L)) 
 omit [IsLocallyNoetherian X] in
 /-- **`fⁿ⁺¹ Tₙ` is `A₊`-power torsion**, for `(Tₙ)` whose sheaves on `X` form a coherent adic
 system along the zero scheme of `s`. -/
-theorem isIPowerTorsion_ker_powQuotientπ (T : ℕᵒᵖ ⥤ GradedModuleCat.{u, u, u} (grading L))
-    (hT : Stacks.Coherent.IsCoherentAdicSystem (zeroScheme X L s)
+theorem isIPowerTorsion_ker_powQuotientπ (T : ℕᵒᵖ ⥤ GradedModuleCat.{u, u, u} (AmpleFiniteAvoidance.grading L))
+    (hT : Stacks.Coherent.IsCoherentAdicSystem (AlgebraicGeometry.zeroScheme X L s)
       (T ⋙ restrictedTildeFunctor L hL)) (n : ℕ) :
     IsIPowerTorsion (sectionRing L)
       (LinearMap.ker (powQuotientπ L s (T.obj (op n)) (n + 1)).toLinearMap)
-      (HomogeneousIdeal.irrelevant (grading L)).toIdeal := by
+      (HomogeneousIdeal.irrelevant (AmpleFiniteAvoidance.grading L)).toIdeal := by
   refine Stacks.DegreeOneUnitAway.isIPowerTorsion_of_forall_pow_smul _
     (IsNoetherian.noetherian _) _ (exists_mem_range_gR_notMem L hL) fun x g hg => ?_
   obtain ⟨ch, rfl⟩ := hg
@@ -109,22 +109,22 @@ theorem isIPowerTorsion_ker_powQuotientπ (T : ℕᵒᵖ ⥤ GradedModuleCat.{u,
 omit [IsLocallyNoetherian X] in
 /-- The points of the punctured cone lie off `V(A₊)`. -/
 theorem not_irrelevant_le_coneSituation (y : (coneSituation L s).U.toScheme) :
-    ¬ (HomogeneousIdeal.irrelevant (grading L)).toIdeal ≤
+    ¬ (HomogeneousIdeal.irrelevant (AmpleFiniteAvoidance.grading L)).toIdeal ≤
       ((coneSituation L s).U.ι.base y).asIdeal :=
   y.property
 
 /-- The presentation of the cone system by the truncated twisted sections. -/
-def coneSystemPresIso (F : Stacks.Coherent.CoherentAdicSystems (zeroScheme X L s))
+def coneSystemPresIso (F : Stacks.Coherent.CoherentAdicSystems (AlgebraicGeometry.zeroScheme X L s))
     (hfin : ∀ n : ℕ, Module.Finite (sectionRing L)
       (Stacks.TwistedSections.twistModule (F.obj.obj (op n)) L)) :
     (coneSystem L hL s F hfin).obj ≅
       truncatedSystem L s (twistedSectionsSystem L F.obj (isCoherent_obj L s F)) ⋙
-        (GradedModuleCat.toModuleCat (grading L) ⋙
+        (GradedModuleCat.toModuleCat (AmpleFiniteAvoidance.grading L) ⋙
           tilde.functor (CommRingCat.of (coneSituation L s).A) ⋙
             Scheme.Modules.restrictFunctor (coneSituation L s).U.ι) :=
   (Iso.refl _ : (coneSystem L hL s F hfin).obj ≅
       (truncatedSystem L s (twistedSectionsSystem L F.obj (isCoherent_obj L s F)) ⋙
-        GradedModuleCat.toModuleCat (grading L)) ⋙
+        GradedModuleCat.toModuleCat (AmpleFiniteAvoidance.grading L)) ⋙
           (tilde.functor (CommRingCat.of (coneSituation L s).A) ⋙
             Scheme.Modules.pullback (coneSituation L s).U.ι)) ≪≫
     Functor.associator _ _ _ ≪≫
@@ -133,31 +133,31 @@ def coneSystemPresIso (F : Stacks.Coherent.CoherentAdicSystems (zeroScheme X L s
 
 omit [IsLocallyNoetherian X] in
 /-- `Ψ(Tₙ) ⟶ Ψ(Tₙ / fⁿ⁺¹ Tₙ)` is an isomorphism. -/
-theorem isIso_coneMap_powQuotientπ (T : ℕᵒᵖ ⥤ GradedModuleCat.{u, u, u} (grading L))
-    (hT : Stacks.Coherent.IsCoherentAdicSystem (zeroScheme X L s)
+theorem isIso_coneMap_powQuotientπ (T : ℕᵒᵖ ⥤ GradedModuleCat.{u, u, u} (AmpleFiniteAvoidance.grading L))
+    (hT : Stacks.Coherent.IsCoherentAdicSystem (AlgebraicGeometry.zeroScheme X L s)
       (T ⋙ restrictedTildeFunctor L hL)) (n : ℕ) :
     IsIso ((Scheme.Modules.restrictFunctor (coneSituation L s).U.ι).map
-      (tilde.map ((GradedModuleCat.toModuleCat (grading L)).map
+      (tilde.map ((GradedModuleCat.toModuleCat (AmpleFiniteAvoidance.grading L)).map
         (powQuotientπ L s (T.obj (op n)) (n + 1))))) :=
   isIso_restrict_tilde_map_of_isIPowerTorsion_ker (R := CommRingCat.of (coneSituation L s).A) _
-    (HomogeneousIdeal.irrelevant (grading L)).toIdeal (coneSituation L s).U
+    (HomogeneousIdeal.irrelevant (AmpleFiniteAvoidance.grading L)).toIdeal (coneSituation L s).U
     (not_irrelevant_le_coneSituation L s) (Submodule.mkQ_surjective _)
     (isIPowerTorsion_ker_powQuotientπ L hL s T hT n)
 
 omit [IsLocallyNoetherian X] in
 /-- `Ψ` inverts the projections onto the truncations. -/
-theorem isIso_whiskerRight_truncatedSystemπ (T : ℕᵒᵖ ⥤ GradedModuleCat.{u, u, u} (grading L))
-    (hT : Stacks.Coherent.IsCoherentAdicSystem (zeroScheme X L s)
+theorem isIso_whiskerRight_truncatedSystemπ (T : ℕᵒᵖ ⥤ GradedModuleCat.{u, u, u} (AmpleFiniteAvoidance.grading L))
+    (hT : Stacks.Coherent.IsCoherentAdicSystem (AlgebraicGeometry.zeroScheme X L s)
       (T ⋙ restrictedTildeFunctor L hL)) :
     IsIso (Functor.whiskerRight (truncatedSystemπ L s T)
-      (GradedModuleCat.toModuleCat (grading L) ⋙
+      (GradedModuleCat.toModuleCat (AmpleFiniteAvoidance.grading L) ⋙
           tilde.functor (CommRingCat.of (coneSituation L s).A) ⋙
             Scheme.Modules.restrictFunctor (coneSituation L s).U.ι)) :=
   @NatIso.isIso_of_isIso_app _ _ _ _ _ _ _ fun n => isIso_coneMap_powQuotientπ L hL s T hT n.unop
 
 /-- **`(ℱ_U,ₙ) ≅ (Ψ(ℱₙ))`**: the cone system is the system of the sheaves on the punctured cone of
 the twisted sections. -/
-def coneSystemIso (F : Stacks.Coherent.CoherentAdicSystems (zeroScheme X L s))
+def coneSystemIso (F : Stacks.Coherent.CoherentAdicSystems (AlgebraicGeometry.zeroScheme X L s))
     (hfin : ∀ n : ℕ, Module.Finite (sectionRing L)
       (Stacks.TwistedSections.twistModule (F.obj.obj (op n)) L)) :
     (coneSystem L hL s F hfin).obj ≅ F.obj ⋙ coneFunctor L s :=
@@ -169,7 +169,7 @@ def coneSystemIso (F : Stacks.Coherent.CoherentAdicSystems (zeroScheme X L s))
         Functor.isoWhiskerRight (ObjectProperty.liftCompιIso _ _ _) _
 
 /-- **A pro-isomorphism `(ℱ''ₙ) ≅ (ℱₙ)` gives one `(ℱ_U,ₙ) ≅ (Ψ(ℱ''ₙ))`.** -/
-def coneSystemProIso (F : Stacks.Coherent.CoherentAdicSystems (zeroScheme X L s))
+def coneSystemProIso (F : Stacks.Coherent.CoherentAdicSystems (AlgebraicGeometry.zeroScheme X L s))
     (hfin : ∀ n : ℕ, Module.Finite (sectionRing L)
       (Stacks.TwistedSections.twistModule (F.obj.obj (op n)) L))
     (G : ℕᵒᵖ ⥤ X.Modules) (e : InverseSequence.ProIso G F.obj) :

@@ -78,19 +78,19 @@ Stacks 0A8Z to the derived internal Hom `RSheafHom(E, F)` on a ringed space: the
 the K-injective augmentation of the target, read through the identification of derived internal
 Hom with the internal Hom complex at a K-injective target. -/
 abbrev strictlyPerfectHomComparison :
-    DerivedCategory.Q.obj (RingedSite.sheafHomComplex (ringedSite Rc) E F).obj ⟶
+    DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) E F).obj ⟶
       ((derivedSheafHom Rc).obj (op (DerivedCategory.Q.obj E))).obj
         (DerivedCategory.Q.obj F) :=
-  RingedSite.strictlyPerfectHomComparison (ringedSite Rc) (derivedInternalHom Rc) E F
+  AlgebraicGeometry.RingedSite.strictlyPerfectHomComparison (ringedSite Rc) (derivedInternalHom Rc) E F
 
 /-- **Stacks 08DM, the degreewise description.** The degree-`n` term of the internal Hom complex
 `SheafHom(E, F)` of a bounded complex `E` is the finite direct sum `⊕_q Hom_{O_X}(E^{-q},
 F^{n-q})`, that is `⊕_{n = p + q} Hom_{O_X}(E^{-q}, F^p)`. -/
 @[stacks 08DM "finite direct-sum terms and Hom differential"]
 def strictlyPerfectHomDegreeIso (hE : {i : ℤ | ¬ IsZero (E.X i)}.Finite) (n : ℤ) :
-    (RingedSite.sheafHomComplex (ringedSite Rc) E F).obj.X n ≅
-      ∐ (fun q : ℤ => RingedSite.internalHomSheaf (ringedSite Rc) (E.X (-q)) (F.X (n - q))) :=
-  RingedSite.strictlyPerfectHomDegreeIso (ringedSite Rc) E F hE n
+    (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) E F).obj.X n ≅
+      ∐ (fun q : ℤ => AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) (E.X (-q)) (F.X (n - q))) :=
+  AlgebraicGeometry.RingedSite.strictlyPerfectHomDegreeIso (ringedSite Rc) E F hE n
 
 /-- **Stacks 08DM.** For `E` strictly perfect — bounded, with every term a direct summand of a
 finite free `O_X`-module — the derived internal Hom `RSheafHom(E, F)` is represented by the
@@ -105,9 +105,9 @@ retracts, and the stupid filtration of the bounded complex `E` assembles the ter
 @[stacks 08DM "representation by the finite direct-sum Hom complex"]
 theorem strictlyPerfectHomComparison_isIso
     (hE : {i : ℤ | ¬ IsZero (E.X i)}.Finite)
-    (hterm : ∀ i : ℤ, RingedSite.IsFiniteFreeSummand (ringedSite Rc) (E.X i)) :
+    (hterm : ∀ i : ℤ, AlgebraicGeometry.RingedSite.IsFiniteFreeSummand (ringedSite Rc) (E.X i)) :
     IsIso (strictlyPerfectHomComparison Rc E F) :=
-  RingedSite.strictlyPerfectHomComparison_isIso (ringedSite Rc) (derivedInternalHom Rc) E F
+  AlgebraicGeometry.RingedSite.strictlyPerfectHomComparison_isIso (ringedSite Rc) (derivedInternalHom Rc) E F
     hE hterm
 
 end Stacks.SheafOfModules

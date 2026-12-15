@@ -108,29 +108,29 @@ theorem exists_cechToCohomology_spectralSequence_abutsTo_sheafCohomology
       (∀ p q : ℕ, Nonempty ((S.page 2 zero_le_two).X ((p : ℤ), (q : ℤ)) ≅
         Stacks.CechSite.cechCohomology E (F.cohomologyPresheaf q) p)) ∧
       (∀ p q : ℤ, p < 0 ∨ q < 0 → IsZero ((S.page 2 zero_le_two).X (p, q))) ∧
-      SpectralSequence.AbutsTo S (fun n : ℤ ↦
+      CategoryTheory.SpectralSequence.AbutsTo S (fun n : ℤ ↦
         if n < 0 then ⊥_ AddCommGrpCat.{u} else (F.cohomologyPresheaf n.toNat).obj (op U)) := by
   obtain ⟨S, hE₂, habuts⟩ := exists_cechToCohomology_spectralSequence J E F
   refine ⟨S, fun p q => ?_, fun p q hpq => ?_, habuts.of_iso fun n => ?_⟩
   · obtain ⟨e⟩ := hE₂ (p : ℤ) (q : ℤ)
     refine ⟨e ≪≫ ?_⟩
     refine ((Stacks.CechSite.cechCohomologyIsoRightDerivedPlus.{u, u, u, u} E p).app
-      (((sheafIncl J).rightDerivedPlus (q : ℤ)).obj F)).symm ≪≫ ?_
+      (((CategoryTheory.Functor.rightDerivedPlus (sheafIncl J) (q : ℤ))).obj F)).symm ≪≫ ?_
     exact (Stacks.CechSite.cechComplexFunctor E ⋙
         HomologicalComplex.homologyFunctor AddCommGrpCat.{u} (ComplexShape.up ℕ) p).mapIso
       (rightDerivedPlus_sheafToPresheaf_obj_iso_cohomologyPresheaf J F q)
   · refine IsZero.of_iso ?_ (hE₂ p q).some
     rcases hpq with hp | hq
-    · exact Functor.isZero_rightDerivedPlus_of_neg (cechZeroFunctor E) _ p hp
-    · have : ((cechZeroFunctor E).rightDerivedPlus p).Additive := by
+    · exact CategoryTheory.Functor.isZero_rightDerivedPlus_of_neg (cechZeroFunctor E) _ p hp
+    · have : ((CategoryTheory.Functor.rightDerivedPlus (cechZeroFunctor E) p)).Additive := by
         change (DerivedCategory.Plus.singleFunctor _ 0 ⋙
           (cechZeroFunctor E).rightDerivedFunctorPlus ⋙
             DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} p).Additive
         infer_instance
-      exact ((cechZeroFunctor E).rightDerivedPlus p).map_isZero
-        (Functor.isZero_rightDerivedPlus_of_neg (sheafIncl J) F q hq)
+      exact ((CategoryTheory.Functor.rightDerivedPlus (cechZeroFunctor E) p)).map_isZero
+        (CategoryTheory.Functor.isZero_rightDerivedPlus_of_neg (sheafIncl J) F q hq)
   · split_ifs with hn
-    · exact (Functor.isZero_rightDerivedPlus_of_neg _ F n hn).isoIsInitial initialIsInitial
+    · exact (CategoryTheory.Functor.isZero_rightDerivedPlus_of_neg _ F n hn).isoIsInitial initialIsInitial
     · have e :=
         Stacks.CechSite.rightDerivedPlus_cechZero_obj_iso_cohomologyPresheaf J U E hE n.toNat F
       rwa [Int.toNat_of_nonneg (by omega)] at e

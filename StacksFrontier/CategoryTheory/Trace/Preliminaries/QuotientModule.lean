@@ -29,7 +29,7 @@ commutator quotient `Λⁿᵃᵗ` of `Λ` is an `A`-module, compatibly with the 
 
 @[expose] public section
 
-open CategoryTheory.FilteredDerived
+open _root_.Stacks.CategoryTheory.FilteredDerived
 
 namespace Stacks.Trace
 

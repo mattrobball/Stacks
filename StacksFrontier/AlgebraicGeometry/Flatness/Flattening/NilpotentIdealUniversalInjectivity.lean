@@ -65,11 +65,12 @@ being used.
 * [Stacks Project, Tag 05U9](https://stacks.math.columbia.edu/tag/05U9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u₁ u₂ u₃ u₄ u₅
 
-open TensorProduct
+open _root_.TensorProduct
 
 /-- A module is killed by an ideal exactly when the ideal's action on it is pointwise zero. -/
 theorem Submodule.smul_top_eq_bot_iff {R : Type*} [CommRing R] (I : Ideal R) (P : Type*)
@@ -80,6 +81,7 @@ theorem Submodule.smul_top_eq_bot_iff {R : Type*} [CommRing R] (I : Ideal R) (P 
       (Submodule.mem_bot R).mpr (h a ha x)⟩
 
 namespace Module.Flat
+open scoped _root_.Module _root_.Module.Flat
 
 /-- If `f ⊗ id_P` is injective for every module `P` killed by the ideal `I`, and the flat side
 `M'` of `f` is flat, then `f ⊗ id_Q` is injective for every module `Q` killed by `I ^ n`.
@@ -187,3 +189,4 @@ theorem universallyInjective_of_isNoetherianRing'
 end AlgebraicGeometry
 
 end
+end Stacks

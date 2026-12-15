@@ -44,6 +44,7 @@ closed subscheme.
 * [Stacks Project, Tag 0F2T](https://stacks.math.columbia.edu/tag/0F2T)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace
@@ -52,6 +53,7 @@ open Stacks.ZariskiAndSeparation.ReducedInducedLocallyClosed
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The level of an index in a poset of length `n`: the number of steps from the top. -/
 private noncomputable def stratumLevel {I : Type v} [PartialOrder I]
@@ -99,13 +101,13 @@ private lemma stratumLevel_strictMono {I : Type v} [PartialOrder I] [Finite I]
   omega
 
 /-- The union of the strata of a fixed level. -/
-private def levelStrata {X : Scheme.{u}} {I : Type v} [PartialOrder I]
+private def levelStrata {X : AlgebraicGeometry.Scheme.{u}} {I : Type v} [PartialOrder I]
     [Finite I] (n : ℕ) (s : AffineStratification X I) :
     Fin (n + 1) → Set X := fun k =>
       ⋃ i : {i : I // stratumLevel n i = k}, s.strata i.val
 
 /-- Two strata containing a common point have the same index. -/
-private lemma eq_of_mem_strata {X : Scheme.{u}} {I : Type v} [PartialOrder I]
+private lemma eq_of_mem_strata {X : AlgebraicGeometry.Scheme.{u}} {I : Type v} [PartialOrder I]
     (s : AffineStratification X I) {x : X} {i j : I}
     (hi : x ∈ s.strata i) (hj : x ∈ s.strata j) : i = j := by
   by_contra h
@@ -113,7 +115,7 @@ private lemma eq_of_mem_strata {X : Scheme.{u}} {I : Type v} [PartialOrder I]
     ⟨hi, hj⟩
 
 /-- Every point lies in some stratum. -/
-private lemma exists_mem_strata {X : Scheme.{u}} {I : Type v} [PartialOrder I]
+private lemma exists_mem_strata {X : AlgebraicGeometry.Scheme.{u}} {I : Type v} [PartialOrder I]
     (s : AffineStratification X I) (x : X) : ∃ i, x ∈ s.strata i := by
   have hx : x ∈ ⋃ i, s.strata i := by
     rw [s.isLocallyFiniteStratification.isStratification.isPartition.cover]
@@ -121,13 +123,13 @@ private lemma exists_mem_strata {X : Scheme.{u}} {I : Type v} [PartialOrder I]
   exact Set.mem_iUnion.mp hx
 
 /-- A point in the closure of a stratum lies in a stratum of smaller or equal index. -/
-private lemma exists_le_mem_strata_of_mem_closure {X : Scheme.{u}} {I : Type v}
+private lemma exists_le_mem_strata_of_mem_closure {X : AlgebraicGeometry.Scheme.{u}} {I : Type v}
     [PartialOrder I] (s : AffineStratification X I) {x : X} {i : I}
     (hx : x ∈ closure (s.strata i)) : ∃ j ≤ i, x ∈ s.strata j := by
   have hxLower := s.isLocallyFiniteStratification.isStratification.closure_subset i hx
   simpa only [Set.mem_iUnion, Set.mem_ofPred_eq, exists_prop] using hxLower
 
-private lemma strata_disjoint_closure_of_sameLevel {X : Scheme.{u}} {I : Type v}
+private lemma strata_disjoint_closure_of_sameLevel {X : AlgebraicGeometry.Scheme.{u}} {I : Type v}
     [PartialOrder I] [Finite I] {n : ℕ}
     (s : AffineStratification X I)
     (hn : Order.krullDim I = n) {i j : I}
@@ -139,7 +141,7 @@ private lemma strata_disjoint_closure_of_sameLevel {X : Scheme.{u}} {I : Type v}
   obtain rfl := eq_of_mem_strata s hxk hxi
   exact (stratumLevel_strictMono hn (lt_of_le_of_ne hkj hne)).ne hij
 
-private lemma levelStrata_isLocallyClosed {X : Scheme.{u}} {I : Type v}
+private lemma levelStrata_isLocallyClosed {X : AlgebraicGeometry.Scheme.{u}} {I : Type v}
     [PartialOrder I] [Finite I] {n : ℕ}
     (s : AffineStratification X I)
     (hn : Order.krullDim I = n) (k : Fin (n + 1)) :
@@ -200,7 +202,7 @@ private lemma levelStrata_isLocallyClosed {X : Scheme.{u}} {I : Type v}
         exact Set.mem_iUnion₂.mpr ⟨j, ⟨hj, hji⟩, hxj⟩
   exact ⟨U, C, hU, hC, heq⟩
 
-private lemma levelStrata_isLocallyFiniteStratification {X : Scheme.{u}} {I : Type v}
+private lemma levelStrata_isLocallyFiniteStratification {X : AlgebraicGeometry.Scheme.{u}} {I : Type v}
     [PartialOrder I] [Finite I] {n : ℕ}
     (s : AffineStratification X I)
     (hn : Order.krullDim I = n) :
@@ -241,33 +243,33 @@ private lemma levelStrata_isLocallyFiniteStratification {X : Scheme.{u}} {I : Ty
 
 /-- A closed immersion into a reduced scheme with open image is an open immersion. -/
 private lemma isOpenImmersion_of_isClosedImmersion_isOpenRange
-    {Y Z : Scheme.{u}} (f : Y ⟶ Z) [IsClosedImmersion f]
-    (hopen : IsOpen (Set.range f)) [IsReduced Z] : IsOpenImmersion f := by
+    {Y Z : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ Z) [AlgebraicGeometry.IsClosedImmersion f]
+    (hopen : IsOpen (Set.range f)) [AlgebraicGeometry.IsReduced Z] : AlgebraicGeometry.IsOpenImmersion f := by
   let U : Z.Opens := ⟨Set.range f, hopen⟩
-  let g : Y ⟶ U.toScheme := IsOpenImmersion.lift U.ι f (by
+  let g : Y ⟶ U.toScheme := AlgebraicGeometry.IsOpenImmersion.lift U.ι f (by
     rintro x ⟨y, rfl⟩
     exact ⟨⟨f y, ⟨y, rfl⟩⟩, rfl⟩)
-  have hfac : g ≫ U.ι = f := IsOpenImmersion.lift_fac _ _ _
-  have hgclosed : IsClosedImmersion g := by
-    have hcomp : IsClosedImmersion (g ≫ U.ι) := by rw [hfac]; infer_instance
+  have hfac : g ≫ U.ι = f := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
+  have hgclosed : AlgebraicGeometry.IsClosedImmersion g := by
+    have hcomp : AlgebraicGeometry.IsClosedImmersion (g ≫ U.ι) := by rw [hfac]; infer_instance
     let := hcomp
-    exact IsClosedImmersion.of_comp g U.ι
+    exact AlgebraicGeometry.IsClosedImmersion.of_comp g U.ι
   have hgsurj : Function.Surjective g := by
     intro y
     have hy : U.ι y ∈ Set.range f := y.property
     obtain ⟨x, hx⟩ := hy
     refine ⟨x, ?_⟩
     apply U.ι.isEmbedding.injective
-    simpa only [← Scheme.Hom.comp_apply, hfac] using hx
-  let : IsReduced U.toScheme := isReduced_of_isOpenImmersion U.ι
-  let : IsClosedImmersion g := hgclosed
-  let : Surjective g := ⟨hgsurj⟩
-  have : IsIso g := isIso_of_isClosedImmersion_of_surjective g
-  have : IsOpenImmersion g := inferInstance
+    simpa only [← AlgebraicGeometry.Scheme.Hom.comp_apply, hfac] using hx
+  let : AlgebraicGeometry.IsReduced U.toScheme := AlgebraicGeometry.isReduced_of_isOpenImmersion U.ι
+  let : AlgebraicGeometry.IsClosedImmersion g := hgclosed
+  let : AlgebraicGeometry.Surjective g := ⟨hgsurj⟩
+  have : IsIso g := AlgebraicGeometry.isIso_of_isClosedImmersion_of_surjective g
+  have : AlgebraicGeometry.IsOpenImmersion g := inferInstance
   rw [← hfac]
   infer_instance
 
-private lemma closure_stratum_inter_level_subset {X : Scheme.{u}} {I : Type v}
+private lemma closure_stratum_inter_level_subset {X : AlgebraicGeometry.Scheme.{u}} {I : Type v}
     [PartialOrder I] [Finite I] {n : ℕ}
     (s : AffineStratification X I)
     (hn : Order.krullDim I = n) {k : Fin (n + 1)} {i : I}
@@ -282,14 +284,14 @@ private lemma closure_stratum_inter_level_subset {X : Scheme.{u}} {I : Type v}
     exact (stratumLevel_strictMono hn (lt_of_le_of_ne hji hne)).ne (j.property.trans hi.symm)
   rwa [hji'] at hxj
 
-private lemma levelStratum_isAffine {X : Scheme.{u}} {I : Type v}
+private lemma levelStratum_isAffine {X : AlgebraicGeometry.Scheme.{u}} {I : Type v}
     [PartialOrder I] [Finite I] {n : ℕ}
     (s : AffineStratification X I)
     (hn : Order.krullDim I = n) (k : Fin (n + 1)) :
-    IsAffine
+    AlgebraicGeometry.IsAffine
       (reducedInducedScheme (levelStrata n s k)
         (levelStrata_isLocallyClosed s hn k)) ∧
-    IsAffineHom
+    AlgebraicGeometry.IsAffineHom
       (reducedInducedInclusion (levelStrata n s k)
         (levelStrata_isLocallyClosed s hn k)) := by
   classical
@@ -310,24 +312,24 @@ private lemma levelStratum_isAffine {X : Scheme.{u}} {I : Type v}
     rw [hfirange i]
     intro x hx
     exact Set.mem_iUnion.mpr ⟨⟨i.val, i.property⟩, hx⟩
-  let hYiRed (i : F) : IsReduced (Yi i) :=
+  let hYiRed (i : F) : AlgebraicGeometry.IsReduced (Yi i) :=
     Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal
       (reducedInducedClosed (s.strata i.val)
         (s.isLocallyFiniteStratification.isStratification.isPartition.locallyClosed i.val))
   have hex (i : F) : ∃ g : Yi i ⟶ Y, g ≫ f = fi i :=
     exists_lift_reducedInduced T hT (fi i) (hsubset i)
   choose g hg using hex
-  let hYRed : IsReduced Y :=
+  let hYRed : AlgebraicGeometry.IsReduced Y :=
     Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal
       (reducedInducedClosed T hT)
-  let : IsPreimmersion f := inferInstance
+  let : AlgebraicGeometry.IsPreimmersion f := inferInstance
   have hgf (i : F) (z : Yi i) : f (g i z) = fi i z := by
-    simpa only [← Scheme.Hom.comp_apply] using congrArg (fun q => q z) (hg i)
+    simpa only [← AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun q => q z) (hg i)
   have hfT (y : Y) : f y ∈ T := by
     exact hfrange.le ⟨y, rfl⟩
-  have hgPre (i : F) : IsPreimmersion (g i) := by
-    have hcomp : IsPreimmersion (g i ≫ f) := by rw [hg i]; infer_instance
-    exact IsPreimmersion.of_comp (g i) f
+  have hgPre (i : F) : AlgebraicGeometry.IsPreimmersion (g i) := by
+    have hcomp : AlgebraicGeometry.IsPreimmersion (g i ≫ f) := by rw [hg i]; infer_instance
+    exact AlgebraicGeometry.IsPreimmersion.of_comp (g i) f
   have hgrange (i : F) : Set.range (g i) = f ⁻¹' s.strata i.val := by
     ext y
     constructor
@@ -388,15 +390,15 @@ private lemma levelStratum_isAffine {X : Scheme.{u}} {I : Type v}
       rw [hcompl]
       exact hotherClosed
     simpa only [compl_compl] using hclosed.isOpen_compl
-  have hgOpen (i : F) : IsOpenImmersion (g i) := by
-    let : IsPreimmersion (g i) := hgPre i
-    let : IsClosedImmersion (g i) := IsClosedImmersion.of_isPreimmersion _ (hgrange_closed i)
+  have hgOpen (i : F) : AlgebraicGeometry.IsOpenImmersion (g i) := by
+    let : AlgebraicGeometry.IsPreimmersion (g i) := hgPre i
+    let : AlgebraicGeometry.IsClosedImmersion (g i) := AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion _ (hgrange_closed i)
     exact isOpenImmersion_of_isClosedImmersion_isOpenRange (g i) (hopen i)
-  let U (i : F) : Y.Opens := Scheme.Hom.opensRange (g i)
-  have hUaff (i : F) : IsAffineOpen (U i) := by
-    let : IsAffine (Yi i) := s.isAffine i.val
-    simpa [U] using isAffineOpen_opensRange (g i)
-  have hUdis : Pairwise (fun i j : F => Disjoint (U i) (U j)) := by
+  let U (i : F) : Y.Opens := AlgebraicGeometry.Scheme.Hom.opensRange (g i)
+  have hUaff (i : F) : AlgebraicGeometry.IsAffineOpen (U i) := by
+    let : AlgebraicGeometry.IsAffine (Yi i) := s.isAffine i.val
+    simpa [U] using AlgebraicGeometry.isAffineOpen_opensRange (g i)
+  have hUdis : _root_.Pairwise (fun i j : F => Disjoint (U i) (U j)) := by
     intro i j hij
     apply (Opens.coe_disjoint (s := U i) (t := U j)).1
     simpa [U] using hdis i j hij
@@ -404,22 +406,22 @@ private lemma levelStratum_isAffine {X : Scheme.{u}} {I : Type v}
     apply SetLike.coe_injective
     rw [Opens.coe_iSup]
     ext y
-    simp [U, Scheme.Hom.opensRange, hcover]
-  have htopAffine : IsAffineOpen (⊤ : Y.Opens) := by
+    simp [U, AlgebraicGeometry.Scheme.Hom.opensRange, hcover]
+  have htopAffine : AlgebraicGeometry.IsAffineOpen (⊤ : Y.Opens) := by
     rw [← hUtop]
-    exact IsAffineOpen.iSup_of_disjoint hUaff hUdis
-  let : IsAffine (⊤ : Y.Opens) := htopAffine
-  have hYaffine : IsAffine Y := IsAffine.of_isIso Y.topIso.inv
-  have hfAffineHom : IsAffineHom f := by
+    exact AlgebraicGeometry.IsAffineOpen.iSup_of_disjoint hUaff hUdis
+  let : AlgebraicGeometry.IsAffine (⊤ : Y.Opens) := htopAffine
+  have hYaffine : AlgebraicGeometry.IsAffine Y := AlgebraicGeometry.IsAffine.of_isIso Y.topIso.inv
+  have hfAffineHom : AlgebraicGeometry.IsAffineHom f := by
     constructor
     intro W hW
     let V (i : F) : Y.Opens := g i ''ᵁ ((fi i) ⁻¹ᵁ W)
-    have hVaff (i : F) : IsAffineOpen (V i) := by
-      let : IsAffineHom (fi i) := s.isAffineHom i.val
-      have hpre : IsAffineOpen ((fi i) ⁻¹ᵁ W) := hW.preimage (fi i)
-      let : IsOpenImmersion (g i) := hgOpen i
+    have hVaff (i : F) : AlgebraicGeometry.IsAffineOpen (V i) := by
+      let : AlgebraicGeometry.IsAffineHom (fi i) := s.isAffineHom i.val
+      have hpre : AlgebraicGeometry.IsAffineOpen ((fi i) ⁻¹ᵁ W) := hW.preimage (fi i)
+      let : AlgebraicGeometry.IsOpenImmersion (g i) := hgOpen i
       exact hpre.image_of_isOpenImmersion (g i)
-    have hVdis : Pairwise (fun i j : F => Disjoint (V i) (V j)) := by
+    have hVdis : _root_.Pairwise (fun i j : F => Disjoint (V i) (V j)) := by
       intro i j hij
       apply (Opens.coe_disjoint (s := V i) (t := V j)).1
       apply Set.disjoint_left.mpr
@@ -448,13 +450,13 @@ private lemma levelStratum_isAffine {X : Scheme.{u}} {I : Type v}
         change fi i z ∈ W
         simpa only [← hzy, hgf] using hy
     rw [← hVeq]
-    exact IsAffineOpen.iSup_of_disjoint hVaff hVdis
+    exact AlgebraicGeometry.IsAffineOpen.iSup_of_disjoint hVaff hVdis
   exact ⟨hYaffine, hfAffineHom⟩
 
 /-- A finite affine stratification can be reindexed by the interval from zero
 to the length of its indexing poset. -/
 @[stacks 0F2T]
-theorem exists_affineStratification_fin {X : Scheme.{u}}
+theorem exists_affineStratification_fin {X : AlgebraicGeometry.Scheme.{u}}
     {I : Type v} [PartialOrder I] [Finite I]
     (s : AffineStratification X I) (n : ℕ)
     (hn : (Order.krullDim I = n) ∨ (IsEmpty I ∧ n = 0)) :
@@ -499,12 +501,13 @@ theorem exists_affineStratification_fin {X : Scheme.{u}}
             (tStrata i) hLC) :=
           ⟨fun y => isEmptyElim (reducedInducedInclusion
             (tStrata i) hLC y)⟩
-        let : IsAffine (reducedInducedScheme
+        let : AlgebraicGeometry.IsAffine (reducedInducedScheme
           (tStrata i) hLC) := inferInstance
-        let : IsAffine X := inferInstance
+        let : AlgebraicGeometry.IsAffine X := inferInstance
         infer_instance }
     exact ⟨by simpa using t⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

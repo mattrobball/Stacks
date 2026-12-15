@@ -61,9 +61,10 @@ maps rather than as the existence of unspecified isomorphisms.
 
 @[expose] public section
 
-open Algebra
-open IsLocalRing
-open scoped TensorProduct
+namespace Stacks
+open _root_.Algebra
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct _root_.Algebra.TensorProduct
 
 universe u v w
 
@@ -413,7 +414,7 @@ nonzero determinant. -/
 public theorem exists_embedding_isUnit_det_submatrix_of_linearIndependent_rows
     {K : Type*} [Field K] {r n : ℕ} (M : Matrix (Fin r) (Fin n) K)
     (hli : LinearIndependent K M.row) :
-    ∃ e : Fin r ↪ Fin n, IsUnit (M.submatrix id e).det := by
+    ∃ e : Fin r ↪ Fin n, IsUnit (M.submatrix _root_.id e).det := by
   classical
   have hrank : M.rank = r := by simpa using hli.rank_matrix
   have hspan : Submodule.span K (Set.range M.col) = ⊤ := by
@@ -442,8 +443,8 @@ public theorem exists_embedding_isUnit_det_submatrix_of_linearIndependent_rows
   have hdet : IsUnit (b.det (M.col ∘ g)) :=
     b.is_basis_iff_det.mp ⟨hliCols, hspanCols⟩
   refine ⟨⟨g, hginj⟩, ?_⟩
-  change IsUnit ((M.submatrix id g).det)
-  have hdet' : b.det (M.col ∘ g) = (M.submatrix id g).det := by
+  change IsUnit ((M.submatrix _root_.id g).det)
+  have hdet' : b.det (M.col ∘ g) = (M.submatrix _root_.id g).det := by
     rw [Module.Basis.det_apply]
     rfl
   exact hdet' ▸ hdet
@@ -461,7 +462,7 @@ public theorem exists_polynomial_conormal_jacobian_minor
     ∃ e : Fin m ↪ Fin n,
       IsUnit (((Matrix.of fun i j =>
           algebraMap (MvPolynomial (Fin n) R) B
-            (MvPolynomial.pderiv j (f i).val)).submatrix id e).det) := by
+            (MvPolynomial.pderiv j (f i).val)).submatrix _root_.id e).det) := by
   let A := MvPolynomial (Fin n) R
   let b : Module.Basis (Fin n) A (KaehlerDifferential R A) :=
     KaehlerDifferential.mvPolynomialBasis R (Fin n)
@@ -487,7 +488,7 @@ public theorem exists_polynomial_conormal_jacobian_minor
   have hliM : LinearIndependent B M.row := by
     rwa [← hrow]
   obtain ⟨e, he⟩ := exists_embedding_isUnit_det_submatrix_of_linearIndependent_rows M hliM
-  change ∃ e : Fin m ↪ Fin n, IsUnit (M.submatrix id e).det
+  change ∃ e : Fin m ↪ Fin n, IsUnit (M.submatrix _root_.id e).det
   exact ⟨e, he⟩
 
 /-- Quotienting a surjective presentation by equations whose conormal differentials span the
@@ -777,22 +778,22 @@ public noncomputable def smoothModelPrecompletion
     Algebra.PreSubmersivePresentation.naive e e.injective
   let M₀ : Matrix (Fin m) (Fin n) A := fun i j => MvPolynomial.pderiv j (f i).val
   let M : Matrix (Fin m) (Fin n) k := M₀.map (algebraMap A k)
-  have hmatrix : P₀.jacobiMatrix = (M₀.submatrix id e).transpose := by
+  have hmatrix : P₀.jacobiMatrix = (M₀.submatrix _root_.id e).transpose := by
     apply Matrix.ext
     intro i j
     rw [Algebra.PreSubmersivePresentation.jacobiMatrix_naive]
     change MvPolynomial.pderiv (e i) (f j).val = M₀ j (e i)
     rfl
-  have hjac₀ : P₀.jacobian = algebraMap A A₀ ((M₀.submatrix id e).det) := by
+  have hjac₀ : P₀.jacobian = algebraMap A A₀ ((M₀.submatrix _root_.id e).det) := by
     rw [P₀.jacobian_eq_jacobiMatrix_det, hmatrix, Matrix.det_transpose]
     change algebraMap A A₀ _ = algebraMap A A₀ _
     rfl
-  have hdet : q₀ P₀.jacobian = (M.submatrix id e).det := by
+  have hdet : q₀ P₀.jacobian = (M.submatrix _root_.id e).det := by
     rw [hjac₀]
     calc
-      q₀ (algebraMap A A₀ ((M₀.submatrix id e).det)) =
-          algebraMap A k ((M₀.submatrix id e).det) := DFunLike.congr_fun hq₀A _
-      _ = (M.submatrix id e).det := by
+      q₀ (algebraMap A A₀ ((M₀.submatrix _root_.id e).det)) =
+          algebraMap A k ((M₀.submatrix _root_.id e).det) := DFunLike.congr_fun hq₀A _
+      _ = (M.submatrix _root_.id e).det := by
         rw [RingHom.map_det]
         rfl
   have hunit : IsUnit (q₀ P₀.jacobian) := hdet ▸ he
@@ -993,3 +994,4 @@ public theorem smoothModel_mapBaseChange_bijective :
     inferInstance inferInstance).2.2
 
 end Deformation
+end Stacks

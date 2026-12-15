@@ -140,7 +140,7 @@ theorem quotientSheaf_isRepresentedBy_of_locallySurjective
     toQuotientSheaf_quotientSheafDesc J F j A ff hdesc
   have hηq : η ≫ q.hom = θ :=
     (cancel_epi π).1 (hq.trans (toQuotientPresheaf_quotientToPoints F j f hf).symm)
-  obtain ⟨g, hg, _⟩ := Presheaf.existsUnique_hom_of_isLocallyBijective J θ η Q.property
+  obtain ⟨g, hg, _⟩ := CategoryTheory.Presheaf.existsUnique_hom_of_isLocallyBijective J θ η Q.property
   let inv : A ⟶ Q := ⟨g⟩
   have hqgFac : toQuotientSheaf J F j ≫ (q ≫ inv).hom = toQuotientSheaf J F j := by
     change (toQuotientSheaf J F j ≫ q.hom) ≫ g = π ≫ η
@@ -153,7 +153,7 @@ theorem quotientSheaf_isRepresentedBy_of_locallySurjective
       (quotientSheafDesc_unique J F j Q (toQuotientSheaf J F j)
         (sourceMap_toQuotientSheaf J F j) (𝟙 Q) (Category.comp_id _)).symm)
   obtain ⟨k, -, hkunique⟩ :=
-    Presheaf.existsUnique_hom_of_isLocallyBijective J θ θ hM
+    CategoryTheory.Presheaf.existsUnique_hom_of_isLocallyBijective J θ θ hM
   have hkg : g ≫ q.hom = 𝟙 A.obj :=
     (hkunique _ (by beta_reduce; rw [← Category.assoc, hg, hηq])).trans
       (hkunique _ (Category.comp_id θ)).symm

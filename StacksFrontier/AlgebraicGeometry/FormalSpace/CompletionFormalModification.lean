@@ -32,15 +32,17 @@ hence locally of finite type, morphism `f`, whose restriction `U' → U` is an i
 * [Stacks Project, Tag 0GDK](https://stacks.math.columbia.edu/tag/0GDK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] Space.pointTopology
 
@@ -62,3 +64,4 @@ theorem isFormalModification_completionSheafMap {X' X : (BigFppfOver B S hS)ᵒ�
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

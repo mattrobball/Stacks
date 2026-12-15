@@ -88,7 +88,7 @@ Grothendieck abelian category (Stacks 079P), which this branch does not have.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+open _root_.Stacks.AlgebraicGeometry
 
 namespace Stacks.Cohomology.Localization
 
@@ -137,7 +137,7 @@ noncomputable instance hasRightDerivedFunctorOfGrothendieck
       (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) := by
   have : F.HasPointwiseRightDerivedFunctor
       (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{v₁, v₂,
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{v₁, v₂,
       0, u₁, u₂, 0}
       F (fun K => ⟨_, (Stacks.Injectives.kInjectiveResolutionInclusion A).app K,
         inferInstance, inferInstance⟩)).1
@@ -173,7 +173,7 @@ private theorem restriction_exact_of_univLE [UnivLE.{max u v, v}]
   let R := (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
   have hSheafify : ∀ {D : Type u} [Category.{u} D] (K : GrothendieckTopology D),
       HasSheafify K AddCommGrpCat.{v} ∧ K.WEqualsLocallyBijective AddCommGrpCat.{v} := fun K =>
-    ⟨GrothendieckTopology.hasSheafify_addCommGrpCat.{v, u, u} K,
+    ⟨CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{v, u, u} K,
       SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{v, u, u} K⟩
   obtain ⟨_, _⟩ := hSheafify X.J
   obtain ⟨_, _⟩ := hSheafify (X.J.over U)
@@ -255,7 +255,7 @@ noncomputable def derivedExtensionByZeroRestrictionAdjunction
   let : CatCommSq (restriction.mapHomologicalComplex (ComplexShape.up ℤ))
       DerivedCategory.Q DerivedCategory.Q restriction.mapDerivedCategory :=
     ⟨restriction.mapDerivedCategoryFactors.symm⟩
-  exact (adj.mapHomologicalComplex (ComplexShape.up ℤ)).localization
+  exact ((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).localization
     DerivedCategory.Q (HomologicalComplex.quasiIso _ (ComplexShape.up ℤ))
     DerivedCategory.Q (HomologicalComplex.quasiIso _ (ComplexShape.up ℤ)) _ _
 

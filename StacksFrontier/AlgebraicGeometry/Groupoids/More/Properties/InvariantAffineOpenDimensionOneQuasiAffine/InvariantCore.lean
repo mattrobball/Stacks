@@ -57,20 +57,22 @@ scheme along a morphism, and the invariant core of an open.
 * [Stacks Project, Tag 0BD2](https://stacks.math.columbia.edu/tag/0BD2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidScheme
+open scoped _root_.AlgebraicGeometry
 
 /-- The nonvanishing locus of the norm of a section along a finite morphism is the complement of
 the image of the vanishing locus of that section: the norm vanishes at an image point of a zero
 of the section, and over the open complement the section is invertible, so its norm is too. -/
-private lemma basicOpen_norm_eq_compl_image {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [IsFinite f] (N : Stacks.Norm.MorphismNormMap f)
+private lemma basicOpen_norm_eq_compl_image {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.IsFinite f] (N : Stacks.Norm.MorphismNormMap f)
     (s : Γ(X, f ⁻¹ᵁ (⊤ : Y.Opens))) :
     (Y.basicOpen (N.app ⊤ s) : Set Y) =
       (f '' (X.basicOpen s : Set X)ᶜ)ᶜ := by
@@ -106,7 +108,7 @@ private lemma basicOpen_norm_eq_compl_image {X Y : Scheme.{u}}
 
 /-- Transport of a point along an equality of schemes over a base is the point obtained by
 applying the induced morphism. -/
-lemma over_eqToHom_apply_in_restriction {S : Scheme.{u}} {X Y : Over S}
+lemma over_eqToHom_apply_in_restriction {S : AlgebraicGeometry.Scheme.{u}} {X Y : Over S}
     (e : X = Y) (y : Y.left) :
     (eqToHom e.symm).left y = e.symm ▸ y := by
   cases e
@@ -114,8 +116,8 @@ lemma over_eqToHom_apply_in_restriction {S : Scheme.{u}} {X Y : Over S}
 
 /-- The orbit of a point of the object scheme is finite when the source map is finite: it is
 contained in the image under the target map of the fibre of the source map. -/
-lemma orbit_finite {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
-    [IsFinite G.source.left] (x : G.objects.left) :
+lemma orbit_finite {S : AlgebraicGeometry.Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
+    [AlgebraicGeometry.IsFinite G.source.left] (x : G.objects.left) :
     {y : G.objects.left | ∃ r : G.arrows.left,
       G.source.left.base r = x ∧ G.target.left.base r = y}.Finite := by
   refine ((G.source.left.finite_preimage_singleton x).image G.target.left.base).subset ?_
@@ -128,7 +130,7 @@ alias exists_comp_point := AlgebraicGeometry.exists_arrow_comp
 
 /-- The underlying morphism of schemes of a transport morphism between equal objects over a base
 is an isomorphism. -/
-lemma isIso_over_eqToHom_left {S : Scheme.{u}} {X Y : Over S} (e : X = Y) :
+lemma isIso_over_eqToHom_left {S : AlgebraicGeometry.Scheme.{u}} {X Y : Over S} (e : X = Y) :
     IsIso (eqToHom e).left := by
   cases e
   change IsIso (𝟙 X.left)
@@ -137,45 +139,45 @@ lemma isIso_over_eqToHom_left {S : Scheme.{u}} {X Y : Over S} (e : X = Y) :
 /-- A base change of a finite morphism of schemes over a base is finite, for the second
 projection out of the fibre product. -/
 @[ega "II 1.5.5" "special case"]
-lemma finite_over_pullback_snd {S : Scheme.{u}} {X Y Z : Over S}
-    (f : X ⟶ Z) (g : Y ⟶ Z) [IsFinite f.left] :
-    IsFinite (pullback.snd f g).left := by
+lemma finite_over_pullback_snd {S : AlgebraicGeometry.Scheme.{u}} {X Y Z : Over S}
+    (f : X ⟶ Z) (g : Y ⟶ Z) [AlgebraicGeometry.IsFinite f.left] :
+    AlgebraicGeometry.IsFinite (pullback.snd f g).left := by
   have sq := (IsPullback.of_hasPullback f g).map (Over.forget S)
-  exact MorphismProperty.of_isPullback sq (show IsFinite f.left from inferInstance)
+  exact MorphismProperty.of_isPullback sq (show AlgebraicGeometry.IsFinite f.left from inferInstance)
 
 /-- A base change of a finite morphism of schemes over a base is finite, for the first projection
 out of the fibre product. -/
 @[ega "II 1.5.5" "finite base morphism"]
-private lemma finite_over_pullback_fst {S : Scheme.{u}} {X Y Z : Over S}
-    (f : X ⟶ Z) (g : Y ⟶ Z) [IsFinite g.left] :
-    IsFinite (pullback.fst f g).left := by
+private lemma finite_over_pullback_fst {S : AlgebraicGeometry.Scheme.{u}} {X Y Z : Over S}
+    (f : X ⟶ Z) (g : Y ⟶ Z) [AlgebraicGeometry.IsFinite g.left] :
+    AlgebraicGeometry.IsFinite (pullback.fst f g).left := by
   have sq := (IsPullback.of_hasPullback f g).map (Over.forget S)
-  exact MorphismProperty.of_isPullback sq.flip (show IsFinite g.left from inferInstance)
+  exact MorphismProperty.of_isPullback sq.flip (show AlgebraicGeometry.IsFinite g.left from inferInstance)
 
 /-- The source and target maps of a groupoid scheme realizing a restriction along a finite
 morphism are finite, since they are composites of base changes of the finite source, target and
 restricting maps. -/
-lemma finite_restriction_maps {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
-    [IsFinite G.source.left] [IsFinite G.target.left]
-    {U' : Over S} (g : U' ⟶ G.objects) [IsFinite g.left]
+lemma finite_restriction_maps {S : AlgebraicGeometry.Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
+    [AlgebraicGeometry.IsFinite G.source.left] [AlgebraicGeometry.IsFinite G.target.left]
+    {U' : Over S} (g : U' ⟶ G.objects) [AlgebraicGeometry.IsFinite g.left]
     (R : AlgebraicGeometry.GroupoidScheme.Restriction G g) :
-    IsFinite R.groupoid.source.left ∧ IsFinite R.groupoid.target.left := by
+    AlgebraicGeometry.IsFinite R.groupoid.source.left ∧ AlgebraicGeometry.IsFinite R.groupoid.target.left := by
   have := isIso_over_eqToHom_left R.arrows_eq
   have := isIso_over_eqToHom_left R.objects_eq.symm
-  have : IsFinite (pullback.snd g G.target).left := finite_over_pullback_snd g G.target
-  have : IsFinite (pullback.fst G.source g).left := finite_over_pullback_fst G.source g
-  have : IsFinite (pullback.snd G.source g).left := finite_over_pullback_snd G.source g
-  have : IsFinite (pullback.fst g G.target).left := finite_over_pullback_fst g G.target
-  have : IsFinite (pullback.snd (pullback.snd g G.target)
+  have : AlgebraicGeometry.IsFinite (pullback.snd g G.target).left := finite_over_pullback_snd g G.target
+  have : AlgebraicGeometry.IsFinite (pullback.fst G.source g).left := finite_over_pullback_fst G.source g
+  have : AlgebraicGeometry.IsFinite (pullback.snd G.source g).left := finite_over_pullback_snd G.source g
+  have : AlgebraicGeometry.IsFinite (pullback.fst g G.target).left := finite_over_pullback_fst g G.target
+  have : AlgebraicGeometry.IsFinite (pullback.snd (pullback.snd g G.target)
       (pullback.fst G.source g)).left := finite_over_pullback_snd _ _
-  have : IsFinite (pullback.fst (pullback.snd g G.target)
+  have : AlgebraicGeometry.IsFinite (pullback.fst (pullback.snd g G.target)
       (pullback.fst G.source g)).left := finite_over_pullback_fst _ _
-  have : IsFinite (AlgebraicGeometry.restrictionSource G g).left := by
-    change IsFinite ((pullback.snd (pullback.snd g G.target)
+  have : AlgebraicGeometry.IsFinite (AlgebraicGeometry.restrictionSource G g).left := by
+    change AlgebraicGeometry.IsFinite ((pullback.snd (pullback.snd g G.target)
       (pullback.fst G.source g)).left ≫ (pullback.snd G.source g).left)
     infer_instance
-  have : IsFinite (AlgebraicGeometry.restrictionTarget G g).left := by
-    change IsFinite ((pullback.fst (pullback.snd g G.target)
+  have : AlgebraicGeometry.IsFinite (AlgebraicGeometry.restrictionTarget G g).left := by
+    change AlgebraicGeometry.IsFinite ((pullback.fst (pullback.snd g G.target)
       (pullback.fst G.source g)).left ≫ (pullback.fst g G.target).left)
     infer_instance
   rw [R.source_eq, R.target_eq]
@@ -184,14 +186,14 @@ lemma finite_restriction_maps {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidSch
 
 /-- Transporting a point along an equality of objects over a base and then back is the
 identity. -/
-private lemma over_eqToHom_left_symm_apply {S : Scheme.{u}} {X Y : Over S} (e : X = Y)
+private lemma over_eqToHom_left_symm_apply {S : AlgebraicGeometry.Scheme.{u}} {X Y : Over S} (e : X = Y)
     (y : Y.left) : (eqToHom e).left ((eqToHom e.symm).left y) = y := by
   cases e
   rfl
 
 /-- An arrow of the ambient groupoid between two points in the image of the restricting map comes
 from an arrow of the restricted groupoid between the corresponding points. -/
-private lemma exists_restriction_arrow {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
+private lemma exists_restriction_arrow {S : AlgebraicGeometry.Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
     {U' : Over S} (g : U' ⟶ G.objects)
     (R : AlgebraicGeometry.GroupoidScheme.Restriction G g)
     (x y : U'.left) (r : G.arrows.left)
@@ -221,22 +223,22 @@ private lemma exists_restriction_arrow {S : Scheme.{u}} (G : Stacks.Groupoids.Gr
 restriction onto the source preimage is an isomorphism: invariance makes the target of an arrow
 with source in the image lie in the image, which produces the inverse. -/
 private lemma isIso_restriction_projection_of_invariant_open
-    {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
-    {U' : Over S} (g : U' ⟶ G.objects) [IsOpenImmersion g.left]
+    {S : AlgebraicGeometry.Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
+    {U' : Over S} (g : U' ⟶ G.objects) [AlgebraicGeometry.IsOpenImmersion g.left]
     (hg : Stacks.Groupoids.IsInvariantSet G (Set.range g.left)) :
     IsIso (pullback.snd (pullback.snd g G.target) (pullback.fst G.source g)).left := by
-  have : IsOpenImmersion (pullback.snd g G.target).left :=
+  have : AlgebraicGeometry.IsOpenImmersion (pullback.snd g G.target).left :=
     MorphismProperty.of_isPullback ((IsPullback.of_hasPullback g G.target).map (Over.forget S))
-      (show IsOpenImmersion g.left from inferInstance)
-  have hopen : IsOpenImmersion
+      (show AlgebraicGeometry.IsOpenImmersion g.left from inferInstance)
+  have hopen : AlgebraicGeometry.IsOpenImmersion
       (pullback.snd (pullback.snd g G.target) (pullback.fst G.source g)).left :=
     MorphismProperty.of_isPullback
       ((IsPullback.of_hasPullback (pullback.snd g G.target) (pullback.fst G.source g)).map
-        (Over.forget S)) (show IsOpenImmersion (pullback.snd g G.target).left from inferInstance)
-  refine (isIso_iff_isOpenImmersion_and_surjective _).2 ⟨hopen, ⟨fun b => ?_⟩⟩
+        (Over.forget S)) (show AlgebraicGeometry.IsOpenImmersion (pullback.snd g G.target).left from inferInstance)
+  refine (AlgebraicGeometry.isIso_iff_isOpenImmersion_and_surjective _).2 ⟨hopen, ⟨fun b => ?_⟩⟩
   let r := (pullback.fst G.source g).left b
   have hs : G.source.left r = g.left ((pullback.snd G.source g).left b) :=
-    congrArg (fun k : pullback G.source g ⟶ G.objects => k.left b) pullback.condition
+    congrArg (fun k : Limits.pullback G.source g ⟶ G.objects => k.left b) pullback.condition
   obtain ⟨y, hy⟩ := hg r ⟨(pullback.snd G.source g).left b, hs.symm⟩
   obtain ⟨a, _, har⟩ := exists_point_over_pullback g G.target y r hy
   obtain ⟨p, _, hpb⟩ := exists_point_over_pullback
@@ -247,11 +249,11 @@ private lemma isIso_restriction_projection_of_invariant_open
 holds for the source map of a groupoid scheme realizing the restriction exactly when it holds
 for the base change of the source map along the restricting morphism. -/
 lemma restriction_source_property_iff_of_invariant_open
-    {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
-    {U' : Over S} (g : U' ⟶ G.objects) [IsOpenImmersion g.left]
+    {S : AlgebraicGeometry.Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
+    {U' : Over S} (g : U' ⟶ G.objects) [AlgebraicGeometry.IsOpenImmersion g.left]
     (hg : Stacks.Groupoids.IsInvariantSet G (Set.range g.left))
     (R : AlgebraicGeometry.GroupoidScheme.Restriction G g)
-    (P : MorphismProperty Scheme.{u}) [P.RespectsIso] :
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso] :
     P R.groupoid.source.left ↔ P (pullback.snd G.source g).left := by
   have := isIso_over_eqToHom_left R.arrows_eq
   have := isIso_over_eqToHom_left R.objects_eq.symm
@@ -265,8 +267,8 @@ lemma restriction_source_property_iff_of_invariant_open
 /-- A morphism property stable under isomorphisms holds for the source map of a groupoid scheme
 exactly when it holds for its target map, because the inverse is an isomorphism carrying one to
 the other. -/
-lemma groupoid_source_property_iff_target {S : Scheme.{u}}
-    (G : Stacks.Groupoids.GroupoidScheme S) (P : MorphismProperty Scheme.{u}) [P.RespectsIso] :
+lemma groupoid_source_property_iff_target {S : AlgebraicGeometry.Scheme.{u}}
+    (G : Stacks.Groupoids.GroupoidScheme S) (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso] :
     P G.source.left ↔ P G.target.left := by
   have : IsIso G.inverse.left := groupoidInverse_left_isIso G
   rw [← G.source_inverse]
@@ -276,7 +278,7 @@ lemma groupoid_source_property_iff_target {S : Scheme.{u}}
 /-- An arrow of the ambient groupoid between the images of two points of the restricted groupoid
 comes from an arrow of the restricted groupoid between those points. -/
 lemma exists_restriction_arrow_of_mapObjects
-    {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
+    {S : AlgebraicGeometry.Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
     {U' : Over S} (g : U' ⟶ G.objects)
     (R : AlgebraicGeometry.GroupoidScheme.Restriction G g)
     (x y : R.groupoid.objects.left) (r : G.arrows.left)
@@ -293,7 +295,7 @@ lemma exists_restriction_arrow_of_mapObjects
 /-- The image of an invariant subset of the objects of a restricted groupoid is invariant in the
 ambient groupoid, provided the image of the restricting map is itself invariant. -/
 lemma invariant_image_of_restriction
-    {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
+    {S : AlgebraicGeometry.Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
     {U' : Over S} (g : U' ⟶ G.objects)
     (R : AlgebraicGeometry.GroupoidScheme.Restriction G g)
     (hR : Stacks.Groupoids.IsInvariantSet G (Set.range R.hom.mapObjects.left))
@@ -309,10 +311,10 @@ lemma invariant_image_of_restriction
 /-- A morphism property stable under isomorphisms holds for the map on objects of a groupoid
 scheme realizing a restriction exactly when it holds for the restricting morphism. -/
 lemma restriction_mapObjects_property_iff
-    {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
+    {S : AlgebraicGeometry.Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
     {U' : Over S} (g : U' ⟶ G.objects)
     (R : AlgebraicGeometry.GroupoidScheme.Restriction G g)
-    (P : MorphismProperty Scheme.{u}) [P.RespectsIso] :
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso] :
     P R.hom.mapObjects.left ↔ P g.left := by
   have := isIso_over_eqToHom_left R.objects_eq
   rw [R.mapObjects_eq]
@@ -322,7 +324,7 @@ lemma restriction_mapObjects_property_iff
 /-- The image of the map on objects of a groupoid scheme realizing a restriction is the image of
 the restricting morphism. -/
 lemma range_restriction_mapObjects
-    {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
+    {S : AlgebraicGeometry.Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
     {U' : Over S} (g : U' ⟶ G.objects)
     (R : AlgebraicGeometry.GroupoidScheme.Restriction G g) :
     Set.range R.hom.mapObjects.left = Set.range g.left := by
@@ -336,16 +338,16 @@ lemma range_restriction_mapObjects
 /-- The largest invariant subset of an open subscheme of the objects: the set of points all of
 whose outgoing arrows have target in the open. It is open because the source map is closed and
 the target map continuous. -/
-def invariantCore {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
-    [IsFinite G.source.left] (V : G.objects.left.Opens) : G.objects.left.Opens :=
+def invariantCore {S : AlgebraicGeometry.Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
+    [AlgebraicGeometry.IsFinite G.source.left] (V : G.objects.left.Opens) : G.objects.left.Opens :=
   ⟨(G.source.left '' (G.target.left ⁻¹' (V : Set G.objects.left)ᶜ))ᶜ,
     (G.source.left.isClosedMap _
       (V.isOpen.isClosed_compl.preimage G.target.left.continuous)).isOpen_compl⟩
 
 /-- A point lies in the invariant core of an open exactly when every arrow with that source has
 its target in the open. -/
-lemma mem_invariantCore_iff {S : Scheme.{u}}
-    (G : Stacks.Groupoids.GroupoidScheme S) [IsFinite G.source.left]
+lemma mem_invariantCore_iff {S : AlgebraicGeometry.Scheme.{u}}
+    (G : Stacks.Groupoids.GroupoidScheme S) [AlgebraicGeometry.IsFinite G.source.left]
     (V : G.objects.left.Opens) (x : G.objects.left) :
     x ∈ invariantCore G V ↔
       ∀ r : G.arrows.left, G.source.left r = x → G.target.left r ∈ V := by
@@ -354,8 +356,8 @@ lemma mem_invariantCore_iff {S : Scheme.{u}}
   exact ⟨fun h r hr => not_not.mp fun ht => h ⟨r, ht, hr⟩, fun h ⟨r, ht, hr⟩ => ht (h r hr)⟩
 
 /-- The invariant core of an open is contained in it, as witnessed by the identity arrow. -/
-private lemma invariantCore_le {S : Scheme.{u}}
-    (G : Stacks.Groupoids.GroupoidScheme S) [IsFinite G.source.left]
+private lemma invariantCore_le {S : AlgebraicGeometry.Scheme.{u}}
+    (G : Stacks.Groupoids.GroupoidScheme S) [AlgebraicGeometry.IsFinite G.source.left]
     (V : G.objects.left.Opens) : invariantCore G V ≤ V := by
   intro x hx
   have hs : G.source.left (G.identity.left x) = x :=
@@ -366,8 +368,8 @@ private lemma invariantCore_le {S : Scheme.{u}}
 
 /-- The invariant core of an open is invariant: composing an arrow out of the target with the
 given arrow exhibits the required membership. -/
-lemma invariantCore_invariant {S : Scheme.{u}}
-    (G : Stacks.Groupoids.GroupoidScheme S) [IsFinite G.source.left]
+lemma invariantCore_invariant {S : AlgebraicGeometry.Scheme.{u}}
+    (G : Stacks.Groupoids.GroupoidScheme S) [AlgebraicGeometry.IsFinite G.source.left]
     (V : G.objects.left.Opens) : Stacks.Groupoids.IsInvariantOpen G (invariantCore G V) := by
   intro r hr
   refine (mem_invariantCore_iff G V _).2 fun q hq => ?_
@@ -378,7 +380,7 @@ lemma invariantCore_invariant {S : Scheme.{u}}
 is cut out by a single function, namely the norm along the source map restricted to `K` of the
 pullback of that function along the target map. -/
 private lemma exists_basicOpen_eq_preimage_invariantCore
-    {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S) [IsFinite G.source.left]
+    {S : AlgebraicGeometry.Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S) [AlgebraicGeometry.IsFinite G.source.left]
     (K : G.objects.left.Opens) (N : Stacks.Norm.MorphismNormMap (G.source.left ∣_ K))
     (a : Γ(G.objects.left, ⊤)) :
     ∃ g : Γ(K.toScheme, ⊤),
@@ -391,11 +393,11 @@ private lemma exists_basicOpen_eq_preimage_invariantCore
   rw [basicOpen_norm_eq_compl_image F N s]
   have hbasic : (G.source.left ⁻¹ᵁ K).toScheme.basicOpen s =
       T ⁻¹ᵁ G.objects.left.basicOpen a :=
-    (Scheme.basicOpen_appLE T (F ⁻¹ᵁ ⊤) ⊤ (by simp) a).trans (by simp)
+    (AlgebraicGeometry.Scheme.basicOpen_appLE T (F ⁻¹ᵁ ⊤) ⊤ (by simp) a).trans (by simp)
   rw [hbasic]
   have hF (r : (G.source.left ⁻¹ᵁ K).toScheme) :
       (F r).val = G.source.left r.val :=
-    congrArg (fun f => f r) (morphismRestrict_ι G.source.left K)
+    congrArg (fun f => f r) (AlgebraicGeometry.morphismRestrict_ι G.source.left K)
   ext x
   change (¬ ∃ r, G.target.left r ∉ G.objects.left.basicOpen a ∧
     G.source.left r = x.val) ↔
@@ -415,14 +417,14 @@ private lemma exists_basicOpen_eq_preimage_invariantCore
 /-- The intersection of an affine open with the invariant core of the nonvanishing locus of a
 global function is affine, being a principal open of that affine open. -/
 private lemma isAffineOpen_inf_invariantCore_of_norm
-    {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S) [IsFinite G.source.left]
-    (K : G.objects.left.Opens) (hK : IsAffineOpen K)
+    {S : AlgebraicGeometry.Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S) [AlgebraicGeometry.IsFinite G.source.left]
+    (K : G.objects.left.Opens) (hK : AlgebraicGeometry.IsAffineOpen K)
     (N : Stacks.Norm.MorphismNormMap (G.source.left ∣_ K))
     (a : Γ(G.objects.left, ⊤)) :
-    IsAffineOpen (K ⊓ invariantCore G (G.objects.left.basicOpen a)) := by
+    AlgebraicGeometry.IsAffineOpen (K ⊓ invariantCore G (G.objects.left.basicOpen a)) := by
   obtain ⟨g, hg⟩ := exists_basicOpen_eq_preimage_invariantCore G K N a
-  have : IsAffine K.toScheme := hK
-  have himg := ((isAffineOpen_top K.toScheme).basicOpen g).image_of_isOpenImmersion K.ι
+  have : AlgebraicGeometry.IsAffine K.toScheme := hK
+  have himg := ((AlgebraicGeometry.isAffineOpen_top K.toScheme).basicOpen g).image_of_isOpenImmersion K.ι
   rw [← hg, K.ι.image_preimage_eq_opensRange_inf] at himg
   simpa using himg
 
@@ -430,27 +432,27 @@ private lemma isAffineOpen_inf_invariantCore_of_norm
 of a global function is affine, and the rest of whose image is closed, has affine source. This
 is [Stacks, Tag 0ABH] phrased for a global section instead of a ring element. -/
 private lemma isAffine_of_isImmersion_of_basicOpen_section
-    {X Y : Scheme.{u}} [IsAffine Y] (j : X ⟶ Y) [IsImmersion j] [QuasiCompact j]
-    (f : Γ(Y, ⊤)) (hD : IsAffineOpen (j ⁻¹ᵁ Y.basicOpen f))
-    (hclosed : IsClosed (Set.range j ∩ (Y.basicOpen f : Set Y)ᶜ)) : IsAffine X := by
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y] (j : X ⟶ Y) [AlgebraicGeometry.IsImmersion j] [AlgebraicGeometry.QuasiCompact j]
+    (f : Γ(Y, ⊤)) (hD : AlgebraicGeometry.IsAffineOpen (j ⁻¹ᵁ Y.basicOpen f))
+    (hclosed : IsClosed (Set.range j ∩ (Y.basicOpen f : Set Y)ᶜ)) : AlgebraicGeometry.IsAffine X := by
   let e := Y.isoSpec
   have he : Function.Bijective e.hom :=
     ⟨fun a b h => by simpa using congrArg e.inv h, fun y => ⟨e.inv y, by simp⟩⟩
   apply AlgebraicGeometry.isAffine_of_isImmersion_of_isAffineOpen_preimage_basicOpen (j ≫ e.hom) f
-  · have hcomp := Scheme.Hom.comp_preimage j e.hom (PrimeSpectrum.basicOpen f)
+  · have hcomp := AlgebraicGeometry.Scheme.Hom.comp_preimage j e.hom (PrimeSpectrum.basicOpen f)
     rw [show e.hom ⁻¹ᵁ PrimeSpectrum.basicOpen f = Y.basicOpen f from
       Y.toSpecΓ_preimage_basicOpen f] at hcomp
     exact hcomp.symm ▸ hD
-  · have hbasic : e.hom ⁻¹' ((Spec Γ(Y, ⊤)).basicOpen
-        ((Scheme.ΓSpecIso Γ(Y, ⊤)).inv f) : Set (Spec Γ(Y, ⊤))) =
+  · have hbasic : e.hom ⁻¹' ((AlgebraicGeometry.Spec Γ(Y, ⊤)).basicOpen
+        ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(Y, ⊤)).inv f) : Set (AlgebraicGeometry.Spec Γ(Y, ⊤))) =
           (Y.basicOpen f : Set Y) := by
-      rw [basicOpen_eq_of_affine]
+      rw [AlgebraicGeometry.basicOpen_eq_of_affine]
       exact congrArg Opens.carrier (Y.toSpecΓ_preimage_basicOpen f)
     have hpre : e.hom ⁻¹' Set.range (j ≫ e.hom) = Set.range j := by
       ext y
       exact ⟨fun ⟨x, hx⟩ => ⟨x, he.1 hx⟩, fun ⟨x, hx⟩ => ⟨x, by rw [← hx]; rfl⟩⟩
-    have hEq : Set.range (j ≫ e.hom) ∩ ((Spec Γ(Y, ⊤)).basicOpen
-        ((Scheme.ΓSpecIso Γ(Y, ⊤)).inv f) : Set _)ᶜ =
+    have hEq : Set.range (j ≫ e.hom) ∩ ((AlgebraicGeometry.Spec Γ(Y, ⊤)).basicOpen
+        ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(Y, ⊤)).inv f) : Set _)ᶜ =
           e.hom '' (Set.range j ∩ (Y.basicOpen f : Set Y)ᶜ) := by
       rw [← hpre, ← hbasic, ← Set.preimage_compl, ← Set.preimage_inter]
       exact (Set.image_preimage_eq _ he.2).symm
@@ -461,28 +463,28 @@ nonvanishing loci of `h` and of a second function `f` are affine and that an arr
 lies outside the locus of `f` but inside that of `h` has its target inside the locus of `h`.
 This is the affineness of the open constructed in the last two steps of the source's proof. -/
 lemma isAffineOpen_invariantCore_of_norm_of_invariant_complement
-    {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
-    [IsFinite G.source.left] [IsNoetherian G.objects.left]
+    {S : AlgebraicGeometry.Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
+    [AlgebraicGeometry.IsFinite G.source.left] [AlgebraicGeometry.IsNoetherian G.objects.left]
     (f h : Γ(G.objects.left, ⊤))
-    (hf : IsAffineOpen (G.objects.left.basicOpen f))
-    (hh : IsAffineOpen (G.objects.left.basicOpen h))
+    (hf : AlgebraicGeometry.IsAffineOpen (G.objects.left.basicOpen f))
+    (hh : AlgebraicGeometry.IsAffineOpen (G.objects.left.basicOpen h))
     (N : Stacks.Norm.MorphismNormMap (G.source.left ∣_ G.objects.left.basicOpen f))
     (hres : ∀ r : G.arrows.left,
       G.source.left r ∈ G.objects.left.basicOpen h →
       G.source.left r ∉ G.objects.left.basicOpen f →
       G.target.left r ∈ G.objects.left.basicOpen h) :
-    IsAffineOpen (invariantCore G (G.objects.left.basicOpen h)) := by
+    AlgebraicGeometry.IsAffineOpen (invariantCore G (G.objects.left.basicOpen h)) := by
   let H := G.objects.left.basicOpen h
   let O := invariantCore G H
   let j : O.toScheme ⟶ H.toScheme :=
     G.objects.left.homOfLE (invariantCore_le G H)
-  have : IsAffine H.toScheme := hh
+  have : AlgebraicGeometry.IsAffine H.toScheme := hh
   let fH := H.ι.appTop f
   have hbasic : H.toScheme.basicOpen fH = H.ι ⁻¹ᵁ G.objects.left.basicOpen f :=
-    (Scheme.preimage_basicOpen_top H.ι f).symm
+    (AlgebraicGeometry.Scheme.preimage_basicOpen_top H.ι f).symm
   have hcomp : j ≫ H.ι = O.ι := G.objects.left.homOfLE_ι (invariantCore_le G H)
   apply isAffine_of_isImmersion_of_basicOpen_section j fH
-  · rw [hbasic, ← Scheme.Hom.comp_preimage, hcomp]
+  · rw [hbasic, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, hcomp]
     apply (O.ι.isAffineOpen_iff_of_isOpenImmersion).mp
     rw [O.ι.image_preimage_eq_opensRange_inf]
     simpa [inf_comm] using isAffineOpen_inf_invariantCore_of_norm G _ hf N h
@@ -500,3 +502,4 @@ lemma isAffineOpen_invariantCore_of_norm_of_invariant_complement
 end AlgebraicGeometry.GroupoidScheme
 
 end
+end Stacks

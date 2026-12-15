@@ -81,7 +81,7 @@ open Stacks.Divisors
 attribute [local instance] isDominant_of_flat
 
 variable (C : ChowSituation.{u}) {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
-  (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] [IsIntegral X] [IsIntegral Y] [IsLocallyNoetherian X]
+  (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [IsLocallyNoetherian X]
   [IsLocallyNoetherian Y] (f : X ⟶ Y) [LocallyOfFiniteType f] [Flat f] (hbase : f ≫ sY = sX)
   (r : ℕ) (hf : AlgebraicGeometry.RelativeDimension f r) {n : ℤ}
   (hY : schemeDeltaDimension C sY = (n : EInt)) (L : Y.Modules)
@@ -120,7 +120,7 @@ theorem flatPullback_meromorphicDivisorCycle (hs : s ≠ 0) :
           meromorphicDivisorCycle_apply_eq_principalDivisorCycle_apply C sY hY L s ha]
     _ = (principalDivisorCycle C sX
           (schemeDeltaDimension_eq_add_of_flat C sX sY f hbase r hf hY)
-          (dominantFunctionFieldMap f a)).val x := by
+          (AlgebraicGeometry.dominantFunctionFieldMap f a)).val x := by
         rw [flatPullback_principalDivisorCycle C sX sY f hbase r hf hY a (ha.ne_zero hs)]
     _ = (meromorphicDivisorCycleOfInvertible C sX
           (schemeDeltaDimension_eq_add_of_flat C sX sY f hbase r hf hY)

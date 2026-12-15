@@ -38,7 +38,7 @@ and the isomorphisms `La_m^* ⋙ LX(φ)^* ≅ La_n^*` of the augmentation.
 * [Stacks Project, Tag 0D9P](https://stacks.math.columbia.edu/tag/0D9P)
 -/
 
-open AlgebraicGeometry.Space.SimplicialSpacesEtaleSite in
+open _root_.Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite in
 attribute [local instance]
   hasLeftDerivedFunctor_pullbackOnHomotopy_augmentationRingedToposHom
   hasLeftDerivedFunctor_pullbackOnHomotopy_degreeRingedToposHom
@@ -46,8 +46,8 @@ attribute [local instance]
   hasLeftDerivedFunctor_pullbackOnHomotopy_strictComponentRingedToposHom
   hasLeftDerivedFunctor_pullbackOnHomotopy_strictRingedToposHom
 attribute [local instance]
-  AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleRingedToposHom
-open CategoryTheory.SimplicialSiteSituation in
+  Stacks.AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleRingedToposHom
+open _root_.Stacks.CategoryTheory.SimplicialSiteSituation in
 attribute [local instance]
   componentModulesRestriction_additive
   componentModulesRestriction_preservesFiniteColimits
@@ -57,7 +57,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite CategoryTheory.Limits AlgebraicGeometry.RingedToposHom
+open CategoryTheory Opposite CategoryTheory.Limits _root_.Stacks.AlgebraicGeometry.RingedToposHom
 
 namespace CategoryTheory
 
@@ -77,7 +77,7 @@ variable {H₀ : Type u₀} {H₁ : Type u₁} {H₂ : Type u₂} {H₃ : Type u
 `cm`, `β`, `θ` be transformations of the `L`-functors read upstairs as `τ`, `γn`, `γm`, `β₀`,
 `θ₀`. If upstairs `sn τ ≫ γn = β₀ ≫ x γm ≫ θ₀`, then downstairs, after the comparison of `Lan`,
 `Lsn T ≫ cn = β ≫ Lx cm ≫ θ` at every object `q₀ M`. -/
-theorem transition_transport_comparison
+theorem _root_.Stacks.CategoryTheory.transition_transport_comparison
     {Lb : D₀ ⥤ D₁} {Rm : D₁ ⥤ D₂} {Rn : D₁ ⥤ D₃} {Lf : D₂ ⥤ D₃} {Lsn : D₃ ⥤ D₅}
     {Lsm : D₂ ⥤ D₄} {Lx : D₄ ⥤ D₅} {Lam : D₀ ⥤ D₄} {Lan : D₀ ⥤ D₅}
     {b : H₀ ⥤ H₁} {rm : H₁ ⥤ H₂} {rn : H₁ ⥤ H₃} {f : H₂ ⥤ H₃} {sn : H₃ ⥤ H₅}
@@ -121,14 +121,14 @@ theorem transition_transport_comparison
   simp only [Functor.map_comp]
 
 /-- Precomposing an identity. -/
-theorem chase_one {C : Type*} [Category C] {A B E : C} (e₀ : A ⟶ A) (c : A ⟶ B) (d : B ⟶ E)
+theorem _root_.Stacks.CategoryTheory.chase_one {C : Type*} [Category C] {A B E : C} (e₀ : A ⟶ A) (c : A ⟶ B) (d : B ⟶ E)
     (r : A ⟶ E) (h₀ : e₀ = 𝟙 A) (h : c ≫ d = r) : (e₀ ≫ c) ≫ d = r := by
   rw [h₀, Category.id_comp, h]
 
 /-- **The comparison formula of a composite `Lb ⋙ (R ⋙ Ls) ≅ Lan` assembled from three squares.**
 If `c = Lb σ⁻¹ ≫ Ld ε ≫ ν` with `σ : Le ⋙ Ld ≅ R ⋙ Ls`, `ε : Lb ⋙ Le ≅ La` and `ν : La ⋙ Ld ≅ Lan`
 read upstairs as `σ₀`, `ε₀`, `ν₀`, then `c` is read upstairs as `b σ₀⁻¹ ≫ d ε₀ ≫ ν₀`. -/
-theorem transport_comparison_three {H₀ : Type u₀} {H₁ : Type u₁} {H₂ : Type u₂} {H₃ : Type u₃}
+theorem _root_.Stacks.CategoryTheory.transport_comparison_three {H₀ : Type u₀} {H₁ : Type u₁} {H₂ : Type u₂} {H₃ : Type u₃}
     {H₄ : Type u₄} [Category.{v₀} H₀] [Category.{v₁} H₁] [Category.{v₂} H₂] [Category.{v₃} H₃]
     [Category.{v₄} H₄] {D₀ : Type t₀} {D₁ : Type t₁} {D₂ : Type t₂} {D₃ : Type t₃}
     {D₄ : Type t₄} [Category.{w₀} D₀] [Category.{w₁} D₁] [Category.{w₂} D₂] [Category.{w₃} D₃]
@@ -167,7 +167,7 @@ theorem transport_comparison_three {H₀ : Type u₀} {H₁ : Type u₁} {H₂ :
 
 /-- The chase behind the comparison formula of a square followed by the derived form of an
 isomorphism with an exact functor. -/
-theorem chase_square_exact {D : Type*} [Category D]
+theorem _root_.Stacks.CategoryTheory.chase_square_exact {D : Type*} [Category D]
     {H : Type*} [Category H] {H' : Type*} [Category H'] {D' : Type*} [Category D']
     (F : D ⥤ D') (Q : H ⥤ D) (Q' : H' ⥤ D') (G : H ⥤ H')
     {P₀ P₁ : D} {R₀ R₁ : H} {Y₀ Y₀' Y₀'' Y₁ Y₂ : D'}
@@ -184,7 +184,7 @@ theorem chase_square_exact {D : Type*} [Category D]
 
 
 /-- Equality of morphisms from an equation sandwiched between two heterogeneous equalities. -/
-private theorem eq_of_heq_of_eq_of_heq {α β : Sort u₀} {a d : α} {b c : β} (h₁ : HEq a b)
+private theorem _root_.Stacks.CategoryTheory.eq_of_heq_of_eq_of_heq {α β : Sort u₀} {a d : α} {b c : β} (h₁ : HEq a b)
     (h₂ : b = c) (h₃ : HEq c d) : a = d :=
   eq_of_heq (h₁.trans (heq_of_eq h₂ |>.trans h₃))
 
@@ -200,7 +200,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 namespace CategoryTheory.SimplicialSiteSituation
 
-variable (S : SimplicialSiteSituation.{u}) (O : Sheaf S.totalTopology CommRingCat.{u})
+variable (S : Stacks.CategoryTheory.SimplicialSiteSituation.{u}) (O : Sheaf S.totalTopology CommRingCat.{u})
   [∀ (m n : SimplexCategory) (φ : m ⟶ n),
     (Stacks.Cohomology.DerivedPushforward.pullbackOnHomotopy
       (S.transitionRingedToposHom O φ)).HasLeftDerivedFunctor
@@ -209,7 +209,7 @@ variable (S : SimplicialSiteSituation.{u}) (O : Sheaf S.totalTopology CommRingCa
 /-- **The derived transition of Stacks 0D9P on a complex.** At the image of a complex, the
 derived transition followed by the comparison of the derived restriction is the comparison of the
 derived restriction, then the comparison of `Lf_φ^*`, then the transition of complexes. -/
-theorem derivedComponentModuleTransition_app_Qh {m n : SimplexCategory} (φ : m ⟶ n)
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.derivedComponentModuleTransition_app_Qh {m n : SimplexCategory} (φ : m ⟶ n)
     (M : HomotopyCategory ((S.totalRingedTopos O).Modules) (ComplexShape.up ℤ)) :
     (S.derivedComponentModuleTransition O φ).app (DerivedCategory.Qh.obj M) ≫
         (S.componentModulesRestriction O n).mapDerivedCategoryFactorsh.hom.app M =
@@ -217,14 +217,14 @@ theorem derivedComponentModuleTransition_app_Qh {m n : SimplexCategory} (φ : m 
           ((S.componentModulesRestriction O m).mapDerivedCategoryFactorsh.hom.app M) ≫
         (S.derivedTransitionComparison O φ).app
           (((S.componentModulesRestriction O m).mapHomotopyCategory (ComplexShape.up ℤ)).obj M) ≫
-        DerivedCategory.Qh.map ((mapHomotopyCategoryTransition (ComplexShape.up ℤ)
+        DerivedCategory.Qh.map ((Stacks.CategoryTheory.mapHomotopyCategoryTransition (ComplexShape.up ℤ)
           (S.componentModulesRestriction O m)
           (S.transitionRingedToposHom O φ).toModulesHom.pullbackModules
           (S.componentModulesRestriction O n) (S.componentModulesTransition O φ)).app M) := by
-  have h := liftedTransition_app_q (S.componentModulesRestriction O m).mapDerivedCategoryFactorsh
+  have h := Stacks.CategoryTheory.liftedTransition_app_q (S.componentModulesRestriction O m).mapDerivedCategoryFactorsh
     (S.derivedTransitionComparison O φ)
     (S.componentModulesRestriction O n).mapDerivedCategoryFactorsh
-    (mapHomotopyCategoryTransition (ComplexShape.up ℤ) (S.componentModulesRestriction O m)
+    (Stacks.CategoryTheory.mapHomotopyCategoryTransition (ComplexShape.up ℤ) (S.componentModulesRestriction O m)
       (S.transitionRingedToposHom O φ).toModulesHom.pullbackModules
       (S.componentModulesRestriction O n) (S.componentModulesTransition O φ))
     (HomotopyCategory.quasiIso ((S.totalRingedTopos O).Modules) (ComplexShape.up ℤ)) M
@@ -239,7 +239,7 @@ omit [∀ (m n : SimplexCategory) (φ : m ⟶ n),
 /-- **The derived restriction to a component on a complex.** The isomorphism
 `Lg_n^* ≅ D(g_n^{-1})`, followed by the comparison of the derived restriction, is the comparison
 of `Lg_n^*` followed by the degreewise identification of `g_n^*` with restriction. -/
-theorem derivedPullbackComponentIso_hom_app_Qh (n : SimplexCategory)
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.derivedPullbackComponentIso_hom_app_Qh (n : SimplexCategory)
     (K : HomotopyCategory (S.totalRingedTopos O).Modules (ComplexShape.up ℤ)) :
     (S.derivedPullbackComponentIsoSimplicialSmallEtaleStrictDegree O n).hom.app
       (DerivedCategory.Qh.obj K) ≫
@@ -264,232 +264,232 @@ end CategoryTheory.SimplicialSiteSituation
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  (X : SimplicialObject (AlgebraicSpaces B S hS)) {Z : AlgebraicSpaces B S hS}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  (X : SimplicialObject (Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)) {Z : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 
 /-- Pullback of modules from a strict component to a degree is additive. -/
-theorem pullbackModules_additive_spacesEtale_strictComponent (V : AlgebraicSpaces B S hS)
+theorem _root_.Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.pullbackModules_additive_spacesEtale_strictComponent (V : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
     (m : SimplexCategory)
-    (f : RingedToposHom (spacesEtaleRingedTopos B S hS V)
-      ((strictSituation X).componentRingedTopos (strictStructureSheaf X) m)) :
+    (f : Stacks.AlgebraicGeometry.RingedToposHom (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS V)
+      ((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentRingedTopos (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) m)) :
     f.toModulesHom.pullbackModules.Additive :=
-  pullbackModules_additive (X := spacesEtaleRingedTopos B S hS V)
-    (Y := (strictSituation X).componentRingedTopos (strictStructureSheaf X) m) f
+  pullbackModules_additive (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS V)
+    (Y := (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentRingedTopos (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) m) f
 
-attribute [local instance] pullbackModules_additive_spacesEtale_strictComponent
+attribute [local instance] Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.pullbackModules_additive_spacesEtale_strictComponent
 
-example (V : AlgebraicSpaces B S hS) :
-    (inferInstance : HasDerivedCategory (spacesEtaleRingedTopos B S hS V).Modules) =
+example (V : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) :
+    (inferInstance : HasDerivedCategory (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS V).Modules) =
       HasDerivedCategory.standard _ := rfl
 
 example (m : SimplexCategory) :
     (inferInstance : HasDerivedCategory
-      ((strictSituation X).componentRingedTopos (strictStructureSheaf X) m).Modules) =
+      ((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentRingedTopos (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) m).Modules) =
       HasDerivedCategory.standard _ := rfl
 
 /-- Pullback of modules from the total site of `X` to a spaces-étale topos is additive. -/
-theorem pullbackModules_additive_ringedTopos_spacesEtale (V : AlgebraicSpaces B S hS)
-    (f : RingedToposHom (ringedTopos X) (spacesEtaleRingedTopos B S hS V)) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.pullbackModules_additive_ringedTopos_spacesEtale (V : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (f : Stacks.AlgebraicGeometry.RingedToposHom (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.ringedTopos X) (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS V)) :
     f.toModulesHom.pullbackModules.Additive :=
-  pullbackModules_additive (X := ringedTopos X) (Y := spacesEtaleRingedTopos B S hS V) f
+  pullbackModules_additive (X := Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.ringedTopos X) (Y := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS V) f
 
 attribute [local instance]
-  AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.pullbackModules_additive_ringedTopos_spacesEtale
+  Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.pullbackModules_additive_ringedTopos_spacesEtale
 
 /-- Pullback of modules between spaces-étale topoi is additive. -/
-theorem pullbackModules_additive_spacesEtale_spacesEtale (V W : AlgebraicSpaces B S hS)
-    (f : RingedToposHom (spacesEtaleRingedTopos B S hS V) (spacesEtaleRingedTopos B S hS W)) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.pullbackModules_additive_spacesEtale_spacesEtale (V W : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (f : Stacks.AlgebraicGeometry.RingedToposHom (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS V) (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS W)) :
     f.toModulesHom.pullbackModules.Additive :=
-  pullbackModules_additive (X := spacesEtaleRingedTopos B S hS V)
-    (Y := spacesEtaleRingedTopos B S hS W) f
+  pullbackModules_additive (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS V)
+    (Y := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS W) f
 
 attribute [local instance]
-  AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.pullbackModules_additive_spacesEtale_spacesEtale
+  Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.pullbackModules_additive_spacesEtale_spacesEtale
 
 /-- Pullback of modules from the strict total site to a degree is additive. -/
-theorem pullbackModules_additive_spacesEtale_strictRingedTopos (V : AlgebraicSpaces B S hS)
-    (f : RingedToposHom (spacesEtaleRingedTopos B S hS V) (strictRingedTopos X)) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.pullbackModules_additive_spacesEtale_strictRingedTopos (V : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (f : Stacks.AlgebraicGeometry.RingedToposHom (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS V) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictRingedTopos X)) :
     f.toModulesHom.pullbackModules.Additive :=
-  pullbackModules_additive (X := spacesEtaleRingedTopos B S hS V) (Y := strictRingedTopos X) f
+  pullbackModules_additive (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS V) (Y := Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictRingedTopos X) f
 
-attribute [local instance] pullbackModules_additive_spacesEtale_strictRingedTopos
+attribute [local instance] Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.pullbackModules_additive_spacesEtale_strictRingedTopos
 
 /-- **The derived square of the strict transitions on a complex.** -/
-theorem strictComponentDerivedTransitionIso_hom_app_Qh {m n : SimplexCategory} (φ : m ⟶ n)
+theorem _root_.Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentDerivedTransitionIso_hom_app_Qh {m n : SimplexCategory} (φ : m ⟶ n)
     (N : HomotopyCategory
-      ((strictSituation X).componentRingedTopos (strictStructureSheaf X) m).Modules
+      ((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentRingedTopos (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) m).Modules
       (ComplexShape.up ℤ)) :
-    (strictComponentDerivedTransitionIso X φ).hom.app (DerivedCategory.Qh.obj N) ≫
-        (derivedPullback (X := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-          (Y := spacesEtaleRingedTopos B S hS (X.obj (op m)))
-          (spacesEtaleRingedToposHom (X.map φ.op))).map
-          ((derivedPullbackComparison (strictComponentRingedToposHom X m)).app N) ≫
-        (derivedPullbackComparison (spacesEtaleRingedToposHom (X.map φ.op))).app
+    (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentDerivedTransitionIso X φ).hom.app (DerivedCategory.Qh.obj N) ≫
+        (derivedPullback (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+          (Y := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op m)))
+          (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (X.map φ.op))).map
+          ((derivedPullbackComparison (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X m)).app N) ≫
+        (derivedPullbackComparison (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (X.map φ.op))).app
           ((Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy
-            (strictComponentRingedToposHom X m)).obj N) =
-      (derivedPullback (X := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-          (Y := (strictSituation X).componentRingedTopos (strictStructureSheaf X) n)
-          (strictComponentRingedToposHom X n)).map
-          (((strictSituation X).derivedTransitionComparison (strictStructureSheaf X) φ).app N) ≫
-        (derivedPullbackComparison (strictComponentRingedToposHom X n)).app
+            (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X m)).obj N) =
+      (derivedPullback (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+          (Y := (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentRingedTopos (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) n)
+          (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X n)).map
+          (((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).derivedTransitionComparison (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) φ).app N) ≫
+        (derivedPullbackComparison (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X n)).app
           ((Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy
-            ((strictSituation X).transitionRingedToposHom (strictStructureSheaf X) φ)).obj N) ≫
-        DerivedCategory.Qh.map ((pullbackMapHomotopySquareIso (strictComponentRingedToposHom X n)
-          ((strictSituation X).transitionRingedToposHom (strictStructureSheaf X) φ)
-          (spacesEtaleRingedToposHom (X.map φ.op)) (strictComponentRingedToposHom X m)
-          (strictComponentPullbackModulesTransitionIso X φ)).hom.app N) := by
+            ((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).transitionRingedToposHom (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) φ)).obj N) ≫
+        DerivedCategory.Qh.map ((pullbackMapHomotopySquareIso (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X n)
+          ((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).transitionRingedToposHom (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) φ)
+          (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (X.map φ.op)) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X m)
+          (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentPullbackModulesTransitionIso X φ)).hom.app N) := by
   have := Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
-    (RingedToposHom.comp (X := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-        (Y := (strictSituation X).componentRingedTopos (strictStructureSheaf X) n)
-        (Z := (strictSituation X).componentRingedTopos (strictStructureSheaf X) m)
-        ((strictSituation X).transitionRingedToposHom (strictStructureSheaf X) φ)
-        (strictComponentRingedToposHom X n))
+    (comp (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+        (Y := (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentRingedTopos (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) n)
+        (Z := (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentRingedTopos (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) m)
+        ((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).transitionRingedToposHom (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) φ)
+        (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X n))
   have := Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
-    (RingedToposHom.comp (X := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-        (Y := spacesEtaleRingedTopos B S hS (X.obj (op m)))
-        (Z := (strictSituation X).componentRingedTopos (strictStructureSheaf X) m)
-        (strictComponentRingedToposHom X m) (spacesEtaleRingedToposHom (X.map φ.op)))
-  have h := derivedPullbackSquareIso_hom_app_comparison (strictComponentRingedToposHom X n)
-    ((strictSituation X).transitionRingedToposHom (strictStructureSheaf X) φ)
-    (spacesEtaleRingedToposHom (X.map φ.op)) (strictComponentRingedToposHom X m)
-    (strictComponentPullbackModulesTransitionIso X φ) N
-  have hdef : (strictComponentDerivedTransitionIso X φ).hom.app (DerivedCategory.Qh.obj N) =
-      (derivedPullback (X := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-          (Y := (strictSituation X).componentRingedTopos (strictStructureSheaf X) n)
-          (strictComponentRingedToposHom X n)).map (𝟙 _) ≫
-        (derivedPullbackCompIso (strictComponentRingedToposHom X n)
-          ((strictSituation X).transitionRingedToposHom (strictStructureSheaf X) φ) ≪≫
+    (comp (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+        (Y := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op m)))
+        (Z := (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentRingedTopos (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) m)
+        (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X m) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (X.map φ.op)))
+  have h := derivedPullbackSquareIso_hom_app_comparison (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X n)
+    ((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).transitionRingedToposHom (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) φ)
+    (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (X.map φ.op)) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X m)
+    (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentPullbackModulesTransitionIso X φ) N
+  have hdef : (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentDerivedTransitionIso X φ).hom.app (DerivedCategory.Qh.obj N) =
+      (derivedPullback (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+          (Y := (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentRingedTopos (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) n)
+          (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X n)).map (𝟙 _) ≫
+        (derivedPullbackCompIso (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X n)
+          ((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).transitionRingedToposHom (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) φ) ≪≫
         derivedPullbackIsoOfPullbackModulesIso
-          (φ := RingedToposHom.comp (X := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-            (Y := (strictSituation X).componentRingedTopos (strictStructureSheaf X) n)
-            (Z := (strictSituation X).componentRingedTopos (strictStructureSheaf X) m)
-            ((strictSituation X).transitionRingedToposHom (strictStructureSheaf X) φ)
-            (strictComponentRingedToposHom X n))
-          (ψ := RingedToposHom.comp (X := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-            (Y := spacesEtaleRingedTopos B S hS (X.obj (op m)))
-            (Z := (strictSituation X).componentRingedTopos (strictStructureSheaf X) m)
-            (strictComponentRingedToposHom X m) (spacesEtaleRingedToposHom (X.map φ.op)))
-          (strictComponentPullbackModulesTransitionIso X φ) ≪≫
-        (derivedPullbackCompIso (spacesEtaleRingedToposHom (X.map φ.op))
-          (strictComponentRingedToposHom X m)).symm).hom.app (DerivedCategory.Qh.obj N) := rfl
+          (φ := comp (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+            (Y := (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentRingedTopos (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) n)
+            (Z := (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentRingedTopos (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) m)
+            ((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).transitionRingedToposHom (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) φ)
+            (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X n))
+          (ψ := comp (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+            (Y := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op m)))
+            (Z := (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentRingedTopos (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) m)
+            (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X m) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (X.map φ.op)))
+          (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentPullbackModulesTransitionIso X φ) ≪≫
+        (derivedPullbackCompIso (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (X.map φ.op))
+          (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X m)).symm).hom.app (DerivedCategory.Qh.obj N) := rfl
   exact (eq_whisker hdef _).trans
-    (CategoryTheory.chase_one _ _ _ _ ((derivedPullback
-      (X := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-      (Y := (strictSituation X).componentRingedTopos (strictStructureSheaf X) n)
-      (strictComponentRingedToposHom X n)).map_id _) h)
+    (Stacks.CategoryTheory.chase_one _ _ _ _ ((derivedPullback
+      (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+      (Y := (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentRingedTopos (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) n)
+      (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X n)).map_id _) h)
 
 /-- **The comparison of `Le^* ⋙ Ld_n^* ≅ D(g_n^{-1}) ⋙ L realize_n^*` on a complex.** -/
-theorem strictDegreeDerivedIso_hom_app_Qh (n : SimplexCategory)
-    (N : HomotopyCategory (strictRingedTopos X).Modules (ComplexShape.up ℤ)) :
-    (strictDegreeDerivedIso X n).hom.app (DerivedCategory.Qh.obj N) ≫
-        (derivedPullback (X := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-          (Y := (strictSituation X).componentRingedTopos (strictStructureSheaf X) n)
-          (strictComponentRingedToposHom X n)).map
-          (((strictSituation X).componentModulesRestriction (strictStructureSheaf X)
+theorem _root_.Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictDegreeDerivedIso_hom_app_Qh (n : SimplexCategory)
+    (N : HomotopyCategory (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictRingedTopos X).Modules (ComplexShape.up ℤ)) :
+    (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictDegreeDerivedIso X n).hom.app (DerivedCategory.Qh.obj N) ≫
+        (derivedPullback (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+          (Y := (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentRingedTopos (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) n)
+          (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X n)).map
+          (((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentModulesRestriction (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X)
             n).mapDerivedCategoryFactorsh.hom.app N) ≫
-        (derivedPullbackComparison (strictComponentRingedToposHom X n)).app
-          ((((strictSituation X).componentModulesRestriction (strictStructureSheaf X)
+        (derivedPullbackComparison (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X n)).app
+          ((((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentModulesRestriction (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X)
             n).mapHomotopyCategory (ComplexShape.up ℤ)).obj N) =
-      (derivedPullback (X := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-          (Y := ringedTopos X) (degreeRingedToposHom X n)).map
-          ((derivedPullbackComparison (strictRingedToposHom X)).app N) ≫
-        (derivedPullbackComparison (degreeRingedToposHom X n)).app
+      (derivedPullback (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+          (Y := Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.ringedTopos X) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.degreeRingedToposHom X n)).map
+          ((derivedPullbackComparison (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictRingedToposHom X)).app N) ≫
+        (derivedPullbackComparison (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.degreeRingedToposHom X n)).app
           ((Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy
-            (strictRingedToposHom X)).obj N) ≫
-        (DerivedCategory.Qh.map ((pullbackMapHomotopySquareIso (degreeRingedToposHom X n)
-            (strictRingedToposHom X) (strictComponentRingedToposHom X n)
-            ((strictSituation X).componentRingedToposHom (strictStructureSheaf X) n)
-            (strictDegreeTwoIso X n).pullbackModulesIso).hom.app N) ≫
+            (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictRingedToposHom X)).obj N) ≫
+        (DerivedCategory.Qh.map ((pullbackMapHomotopySquareIso (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.degreeRingedToposHom X n)
+            (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictRingedToposHom X) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X n)
+            ((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentRingedToposHom (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) n)
+            (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictDegreeTwoIso X n).pullbackModulesIso).hom.app N) ≫
           DerivedCategory.Qh.map ((Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy
-              (X := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-              (Y := (strictSituation X).componentRingedTopos (strictStructureSheaf X) n)
-              (strictComponentRingedToposHom X n)).map
+              (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+              (Y := (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentRingedTopos (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) n)
+              (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X n)).map
             ((Stacks.Homology.mapHomotopyCategoryIso
-              ((strictSituation X).componentPullbackModulesRestrictionIso (strictStructureSheaf X)
+              ((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentPullbackModulesRestrictionIso (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X)
                 n).symm (ComplexShape.up ℤ)).inv.app N))) := by
   have := Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
-    (RingedToposHom.comp (X := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-        (Y := ringedTopos X) (Z := strictRingedTopos X)
-        (strictRingedToposHom X) (degreeRingedToposHom X n))
+    (comp (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+        (Y := Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.ringedTopos X) (Z := Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictRingedTopos X)
+        (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictRingedToposHom X) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.degreeRingedToposHom X n))
   have := Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
-    (RingedToposHom.comp (X := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-        (Y := (strictSituation X).componentRingedTopos (strictStructureSheaf X) n)
-        (Z := strictRingedTopos X)
-        ((strictSituation X).componentRingedToposHom (strictStructureSheaf X) n)
-        (strictComponentRingedToposHom X n))
-  have hdef : (strictDegreeDerivedIso X n).hom.app (DerivedCategory.Qh.obj N) =
-      (derivedPullbackCompIso (degreeRingedToposHom X n) (strictRingedToposHom X)).hom.app
+    (comp (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+        (Y := (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentRingedTopos (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) n)
+        (Z := Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictRingedTopos X)
+        ((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentRingedToposHom (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) n)
+        (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X n))
+  have hdef : (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictDegreeDerivedIso X n).hom.app (DerivedCategory.Qh.obj N) =
+      (derivedPullbackCompIso (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.degreeRingedToposHom X n) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictRingedToposHom X)).hom.app
           (DerivedCategory.Qh.obj N) ≫
         (derivedPullbackIsoOfPullbackModulesIso
-          (φ := RingedToposHom.comp (X := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-            (Y := ringedTopos X) (Z := strictRingedTopos X)
-            (strictRingedToposHom X) (degreeRingedToposHom X n))
-          (ψ := RingedToposHom.comp (X := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-            (Y := (strictSituation X).componentRingedTopos (strictStructureSheaf X) n)
-            (Z := strictRingedTopos X)
-            ((strictSituation X).componentRingedToposHom (strictStructureSheaf X) n)
-            (strictComponentRingedToposHom X n))
-          (strictDegreeTwoIso X n).pullbackModulesIso).hom.app (DerivedCategory.Qh.obj N) ≫
-        (derivedPullbackCompIso (strictComponentRingedToposHom X n)
-          ((strictSituation X).componentRingedToposHom (strictStructureSheaf X) n)).inv.app
+          (φ := comp (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+            (Y := Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.ringedTopos X) (Z := Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictRingedTopos X)
+            (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictRingedToposHom X) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.degreeRingedToposHom X n))
+          (ψ := comp (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+            (Y := (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentRingedTopos (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) n)
+            (Z := Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictRingedTopos X)
+            ((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentRingedToposHom (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) n)
+            (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X n))
+          (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictDegreeTwoIso X n).pullbackModulesIso).hom.app (DerivedCategory.Qh.obj N) ≫
+        (derivedPullbackCompIso (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X n)
+          ((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentRingedToposHom (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) n)).inv.app
           (DerivedCategory.Qh.obj N) ≫
-        (derivedPullback (X := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-          (Y := (strictSituation X).componentRingedTopos (strictStructureSheaf X) n)
-          (strictComponentRingedToposHom X n)).map
-          (((strictSituation X).derivedPullbackComponentIsoSimplicialSmallEtaleStrictDegree
-            (strictStructureSheaf X) n).hom.app
+        (derivedPullback (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+          (Y := (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentRingedTopos (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) n)
+          (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X n)).map
+          (((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).derivedPullbackComponentIsoSimplicialSmallEtaleStrictDegree
+            (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) n).hom.app
             (DerivedCategory.Qh.obj N)) := rfl
-  have hsq := derivedPullbackSquareIso_hom_app_comparison (degreeRingedToposHom X n)
-    (strictRingedToposHom X) (strictComponentRingedToposHom X n)
-    ((strictSituation X).componentRingedToposHom (strictStructureSheaf X) n)
-    (strictDegreeTwoIso X n).pullbackModulesIso N
+  have hsq := derivedPullbackSquareIso_hom_app_comparison (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.degreeRingedToposHom X n)
+    (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictRingedToposHom X) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X n)
+    ((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentRingedToposHom (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) n)
+    (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictDegreeTwoIso X n).pullbackModulesIso N
   simp only [Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app, Category.assoc] at hsq
-  have hρ := (strictSituation X).derivedPullbackComponentIso_hom_app_Qh (strictStructureSheaf X) n N
-  have hnat := (derivedPullbackComparison (strictComponentRingedToposHom X n)).naturality
+  have hρ := (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).derivedPullbackComponentIso_hom_app_Qh (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) n N
+  have hnat := (derivedPullbackComparison (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X n)).naturality
     ((Stacks.Homology.mapHomotopyCategoryIso
-      ((strictSituation X).componentPullbackModulesRestrictionIso (strictStructureSheaf X) n).symm
+      ((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentPullbackModulesRestrictionIso (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) n).symm
       (ComplexShape.up ℤ)).inv.app N)
-  exact (eq_whisker hdef _).trans (CategoryTheory.chase_square_exact
-    (derivedPullback (X := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-      (Y := (strictSituation X).componentRingedTopos (strictStructureSheaf X) n)
-      (strictComponentRingedToposHom X n))
+  exact (eq_whisker hdef _).trans (Stacks.CategoryTheory.chase_square_exact
+    (derivedPullback (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+      (Y := (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentRingedTopos (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) n)
+      (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X n))
     DerivedCategory.Qh DerivedCategory.Qh
     (Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy
-      (X := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-      (Y := (strictSituation X).componentRingedTopos (strictStructureSheaf X) n)
-      (strictComponentRingedToposHom X n)) _ _ _ _ _ _ _ _ _ _ _ _ hρ hnat hsq)
+      (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+      (Y := (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentRingedTopos (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) n)
+      (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X n)) _ _ _ _ _ _ _ _ _ _ _ _ hρ hnat hsq)
 
 /-- `strictDegreeDerivedIso_hom_app_Qh` with the degreewise factor written as one isomorphism. -/
-theorem strictDegreeDerivedIso_hom_app_Qh' (n : SimplexCategory)
-    (N : HomotopyCategory (strictRingedTopos X).Modules (ComplexShape.up ℤ)) :
-    (strictDegreeDerivedIso X n).hom.app (DerivedCategory.Qh.obj N) ≫
-        (derivedPullback (X := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-          (Y := (strictSituation X).componentRingedTopos (strictStructureSheaf X) n)
-          (strictComponentRingedToposHom X n)).map
-          (((strictSituation X).componentModulesRestriction (strictStructureSheaf X)
+theorem _root_.Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictDegreeDerivedIso_hom_app_Qh' (n : SimplexCategory)
+    (N : HomotopyCategory (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictRingedTopos X).Modules (ComplexShape.up ℤ)) :
+    (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictDegreeDerivedIso X n).hom.app (DerivedCategory.Qh.obj N) ≫
+        (derivedPullback (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+          (Y := (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentRingedTopos (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) n)
+          (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X n)).map
+          (((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentModulesRestriction (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X)
             n).mapDerivedCategoryFactorsh.hom.app N) ≫
-        (derivedPullbackComparison (strictComponentRingedToposHom X n)).app
-          ((((strictSituation X).componentModulesRestriction (strictStructureSheaf X)
+        (derivedPullbackComparison (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X n)).app
+          ((((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentModulesRestriction (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X)
             n).mapHomotopyCategory (ComplexShape.up ℤ)).obj N) =
-      (derivedPullback (X := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-          (Y := ringedTopos X) (degreeRingedToposHom X n)).map
-          ((derivedPullbackComparison (strictRingedToposHom X)).app N) ≫
-        (derivedPullbackComparison (degreeRingedToposHom X n)).app
+      (derivedPullback (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+          (Y := Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.ringedTopos X) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.degreeRingedToposHom X n)).map
+          ((derivedPullbackComparison (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictRingedToposHom X)).app N) ≫
+        (derivedPullbackComparison (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.degreeRingedToposHom X n)).app
           ((Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy
-            (strictRingedToposHom X)).obj N) ≫
-        DerivedCategory.Qh.map ((pullbackMapHomotopySquareIso (degreeRingedToposHom X n)
-            (strictRingedToposHom X) (strictComponentRingedToposHom X n)
-            ((strictSituation X).componentRingedToposHom (strictStructureSheaf X) n)
-            (strictDegreeTwoIso X n).pullbackModulesIso ≪≫
+            (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictRingedToposHom X)).obj N) ≫
+        DerivedCategory.Qh.map ((pullbackMapHomotopySquareIso (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.degreeRingedToposHom X n)
+            (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictRingedToposHom X) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X n)
+            ((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentRingedToposHom (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) n)
+            (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictDegreeTwoIso X n).pullbackModulesIso ≪≫
           Functor.isoWhiskerRight (Stacks.Homology.mapHomotopyCategoryIso
-            ((strictSituation X).componentPullbackModulesRestrictionIso (strictStructureSheaf X)
+            ((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentPullbackModulesRestrictionIso (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X)
               n).symm (ComplexShape.up ℤ)).symm
             (Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy
-              (X := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-              (Y := (strictSituation X).componentRingedTopos (strictStructureSheaf X) n)
-              (strictComponentRingedToposHom X n))).hom.app N) :=
-  (strictDegreeDerivedIso_hom_app_Qh X n N).trans
+              (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+              (Y := (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentRingedTopos (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) n)
+              (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X n))).hom.app N) :=
+  (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictDegreeDerivedIso_hom_app_Qh X n N).trans
     (whisker_eq _ (whisker_eq _ (DerivedCategory.Qh.map_comp _ _).symm))
 
 section Augmentation
@@ -498,283 +498,283 @@ variable {X} (a : X ⟶ (Functor.const _).obj Z)
 
 /-- The homotopy-level form of `strictAugmentationDegreeDerivedIso a n`: the composite of
 degreewise compositors and degreewise 2-isomorphisms underlying it. -/
-abbrev strictAugmentationDegreeHomotopyHom (n : SimplexCategory) :=
-  ((pullbackMapHomotopySquareIso (degreeRingedToposHom X n)
-      (strictRingedToposHom X) (strictComponentRingedToposHom X n)
-      ((strictSituation X).componentRingedToposHom (strictStructureSheaf X) n)
-      (strictDegreeTwoIso X n).pullbackModulesIso ≪≫
+abbrev _root_.Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictAugmentationDegreeHomotopyHom (n : SimplexCategory) :=
+  ((pullbackMapHomotopySquareIso (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.degreeRingedToposHom X n)
+      (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictRingedToposHom X) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X n)
+      ((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentRingedToposHom (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) n)
+      (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictDegreeTwoIso X n).pullbackModulesIso ≪≫
     Functor.isoWhiskerRight (Stacks.Homology.mapHomotopyCategoryIso
-      ((strictSituation X).componentPullbackModulesRestrictionIso (strictStructureSheaf X)
+      ((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentPullbackModulesRestrictionIso (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X)
         n).symm (ComplexShape.up ℤ)).symm
       (Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy
-        (X := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-        (Y := (strictSituation X).componentRingedTopos (strictStructureSheaf X) n)
-        (strictComponentRingedToposHom X n))).inv)
+        (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+        (Y := (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentRingedTopos (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) n)
+        (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X n))).inv)
 
 /-- The derived pullback along `a ∘ d_n` exists. -/
-theorem hasLeftDerivedFunctor_pullbackOnHomotopy_augmentation_comp_degree (n : SimplexCategory) :
-    (pullbackOnHomotopy (RingedToposHom.comp (X := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-      (Y := ringedTopos X) (Z := spacesEtaleRingedTopos B S hS Z)
-      (augmentationRingedToposHom a) (degreeRingedToposHom X n))).HasLeftDerivedFunctor
-      (quasiIsoTarget (Y := spacesEtaleRingedTopos B S hS Z)) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.hasLeftDerivedFunctor_pullbackOnHomotopy_augmentation_comp_degree (n : SimplexCategory) :
+    (pullbackOnHomotopy (comp (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+      (Y := Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.ringedTopos X) (Z := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS Z)
+      (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentationRingedToposHom a) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.degreeRingedToposHom X n))).HasLeftDerivedFunctor
+      (quasiIsoTarget (Y := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS Z)) :=
   Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
-    (RingedToposHom.comp (X := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-      (Y := ringedTopos X) (Z := spacesEtaleRingedTopos B S hS Z)
-      (augmentationRingedToposHom a) (degreeRingedToposHom X n))
+    (comp (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+      (Y := Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.ringedTopos X) (Z := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS Z)
+      (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentationRingedToposHom a) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.degreeRingedToposHom X n))
 
-attribute [local instance] hasLeftDerivedFunctor_pullbackOnHomotopy_augmentation_comp_degree
+attribute [local instance] Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.hasLeftDerivedFunctor_pullbackOnHomotopy_augmentation_comp_degree
 
 /-- The derived pullback along `b ∘ e` exists. -/
-theorem hasLeftDerivedFunctor_pullbackOnHomotopy_strictAugmentation_comp :
-    (pullbackOnHomotopy (RingedToposHom.comp (X := ringedTopos X) (Y := strictRingedTopos X)
-      (Z := spacesEtaleRingedTopos B S hS Z) (strictAugmentationRingedToposHom a)
-      (strictRingedToposHom X))).HasLeftDerivedFunctor
-      (quasiIsoTarget (Y := spacesEtaleRingedTopos B S hS Z)) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.hasLeftDerivedFunctor_pullbackOnHomotopy_strictAugmentation_comp :
+    (pullbackOnHomotopy (comp (X := Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.ringedTopos X) (Y := Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictRingedTopos X)
+      (Z := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS Z) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictAugmentationRingedToposHom a)
+      (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictRingedToposHom X))).HasLeftDerivedFunctor
+      (quasiIsoTarget (Y := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS Z)) :=
   Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
-    (RingedToposHom.comp (X := ringedTopos X) (Y := strictRingedTopos X)
-      (Z := spacesEtaleRingedTopos B S hS Z) (strictAugmentationRingedToposHom a)
-      (strictRingedToposHom X))
+    (comp (X := Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.ringedTopos X) (Y := Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictRingedTopos X)
+      (Z := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS Z) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictAugmentationRingedToposHom a)
+      (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictRingedToposHom X))
 
-attribute [local instance] hasLeftDerivedFunctor_pullbackOnHomotopy_strictAugmentation_comp
+attribute [local instance] Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.hasLeftDerivedFunctor_pullbackOnHomotopy_strictAugmentation_comp
 
 /-- The comparison formula of `La^* ⋙ Ld_n^* ≅ La_n^*` on a complex. -/
-theorem augmentationDegreeDerivedIso_hom_app_Qh (n : SimplexCategory)
-    (M : HomotopyCategory (spacesEtaleRingedTopos B S hS Z).Modules (ComplexShape.up ℤ)) :
-    (derivedPullbackCompIso (degreeRingedToposHom X n) (augmentationRingedToposHom a) ≪≫
+theorem _root_.Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentationDegreeDerivedIso_hom_app_Qh (n : SimplexCategory)
+    (M : HomotopyCategory (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS Z).Modules (ComplexShape.up ℤ)) :
+    (derivedPullbackCompIso (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.degreeRingedToposHom X n) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentationRingedToposHom a) ≪≫
       derivedPullbackIsoOfPullbackModulesIso
-        (φ := RingedToposHom.comp (X := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-          (Y := ringedTopos X) (Z := spacesEtaleRingedTopos B S hS Z)
-          (augmentationRingedToposHom a) (degreeRingedToposHom X n))
-        (ψ := spacesEtaleRingedToposHom (a.app (op n)))
-        (augmentationDegreeTwoIso a n).pullbackModulesIso).hom.app (DerivedCategory.Qh.obj M) ≫
-      (derivedPullbackComparison (spacesEtaleRingedToposHom (a.app (op n)))).app M =
-    (derivedPullback (X := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-          (Y := ringedTopos X) (degreeRingedToposHom X n)).map
-        ((derivedPullbackComparison (augmentationRingedToposHom a)).app M) ≫
-      (derivedPullbackComparison (degreeRingedToposHom X n)).app
+        (φ := comp (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+          (Y := Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.ringedTopos X) (Z := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS Z)
+          (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentationRingedToposHom a) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.degreeRingedToposHom X n))
+        (ψ := Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (a.app (op n)))
+        (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentationDegreeTwoIso a n).pullbackModulesIso).hom.app (DerivedCategory.Qh.obj M) ≫
+      (derivedPullbackComparison (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (a.app (op n)))).app M =
+    (derivedPullback (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+          (Y := Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.ringedTopos X) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.degreeRingedToposHom X n)).map
+        ((derivedPullbackComparison (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentationRingedToposHom a)).app M) ≫
+      (derivedPullbackComparison (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.degreeRingedToposHom X n)).app
         ((Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy
-          (augmentationRingedToposHom a)).obj M) ≫
-      DerivedCategory.Qh.map ((pullbackMapHomotopyCompIso (degreeRingedToposHom X n)
-        (augmentationRingedToposHom a) ≪≫
-      Stacks.Homology.mapHomotopyCategoryIso (augmentationDegreeTwoIso a n).pullbackModulesIso
+          (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentationRingedToposHom a)).obj M) ≫
+      DerivedCategory.Qh.map ((pullbackMapHomotopyCompIso (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.degreeRingedToposHom X n)
+        (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentationRingedToposHom a) ≪≫
+      Stacks.Homology.mapHomotopyCategoryIso (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentationDegreeTwoIso a n).pullbackModulesIso
         (ComplexShape.up ℤ)).hom.app M) :=
   (Category.assoc _ _ _).trans
     (derivedPullbackCompComparison_app_comp_isoOfPullbackModulesIso_comparison_app
-      (degreeRingedToposHom X n) (augmentationRingedToposHom a)
-      (h := spacesEtaleRingedToposHom (a.app (op n)))
-      (augmentationDegreeTwoIso a n).pullbackModulesIso M)
+      (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.degreeRingedToposHom X n) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentationRingedToposHom a)
+      (h := Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (a.app (op n)))
+      (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentationDegreeTwoIso a n).pullbackModulesIso M)
 
 /-- **The component isomorphism on a complex.** `Lb^* ⋙ D(g_n^{-1}) ⋙ L realize_n^* ≅ La_n^*`,
 followed by the comparison of `La_n^*`, is the composite comparison followed by the degreewise
 isomorphism. -/
-theorem strictAugmentationDegreeDerivedIso_hom_app_Qh (n : SimplexCategory)
-    (M : HomotopyCategory (spacesEtaleRingedTopos B S hS Z).Modules (ComplexShape.up ℤ)) :
-    (strictAugmentationDegreeDerivedIso a n).hom.app (DerivedCategory.Qh.obj M) ≫
-        (derivedPullbackComparison (spacesEtaleRingedToposHom (a.app (op n)))).app M =
-      (derivedPullback (X := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-          (Y := (strictSituation X).componentRingedTopos (strictStructureSheaf X) n)
-          (strictComponentRingedToposHom X n)).map
-          (((strictSituation X).derivedComponentModuleRestriction (strictStructureSheaf X) n).map
-            ((derivedPullbackComparison (strictAugmentationRingedToposHom a)).app M) ≫
-          ((strictSituation X).componentModulesRestriction (strictStructureSheaf X)
+theorem _root_.Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictAugmentationDegreeDerivedIso_hom_app_Qh (n : SimplexCategory)
+    (M : HomotopyCategory (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS Z).Modules (ComplexShape.up ℤ)) :
+    (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictAugmentationDegreeDerivedIso a n).hom.app (DerivedCategory.Qh.obj M) ≫
+        (derivedPullbackComparison (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (a.app (op n)))).app M =
+      (derivedPullback (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+          (Y := (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentRingedTopos (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) n)
+          (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X n)).map
+          (((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).derivedComponentModuleRestriction (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) n).map
+            ((derivedPullbackComparison (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictAugmentationRingedToposHom a)).app M) ≫
+          ((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentModulesRestriction (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X)
             n).mapDerivedCategoryFactorsh.hom.app
             ((Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy
-              (strictAugmentationRingedToposHom a)).obj M)) ≫
-        (derivedPullbackComparison (strictComponentRingedToposHom X n)).app
-          ((((strictSituation X).componentModulesRestriction (strictStructureSheaf X)
+              (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictAugmentationRingedToposHom a)).obj M)) ≫
+        (derivedPullbackComparison (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X n)).app
+          ((((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentModulesRestriction (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X)
             n).mapHomotopyCategory (ComplexShape.up ℤ)).obj
             ((Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy
-              (strictAugmentationRingedToposHom a)).obj M)) ≫
+              (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictAugmentationRingedToposHom a)).obj M)) ≫
         DerivedCategory.Qh.map
-          ((strictAugmentationDegreeHomotopyHom n).app
+          ((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictAugmentationDegreeHomotopyHom n).app
               ((Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy
-                (strictAugmentationRingedToposHom a)).obj M) ≫
+                (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictAugmentationRingedToposHom a)).obj M) ≫
             (Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy
-              (degreeRingedToposHom X n)).map
-              ((pullbackMapHomotopyCompIso (strictRingedToposHom X)
-                (strictAugmentationRingedToposHom a) ≪≫
+              (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.degreeRingedToposHom X n)).map
+              ((pullbackMapHomotopyCompIso (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictRingedToposHom X)
+                (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictAugmentationRingedToposHom a) ≪≫
                 Stacks.Homology.mapHomotopyCategoryIso
-                  (strictAugmentationTwoIso a).pullbackModulesIso
+                  (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictAugmentationTwoIso a).pullbackModulesIso
                   (ComplexShape.up ℤ)).hom.app M) ≫
-            (pullbackMapHomotopyCompIso (degreeRingedToposHom X n)
-                (augmentationRingedToposHom a) ≪≫
+            (pullbackMapHomotopyCompIso (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.degreeRingedToposHom X n)
+                (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentationRingedToposHom a) ≪≫
               Stacks.Homology.mapHomotopyCategoryIso
-                (augmentationDegreeTwoIso a n).pullbackModulesIso
+                (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentationDegreeTwoIso a n).pullbackModulesIso
                 (ComplexShape.up ℤ)).hom.app M) := by
-  have KEY := CategoryTheory.transport_comparison_three
-    (derivedPullbackComparison (strictAugmentationRingedToposHom a))
-    (derivedPullbackComparison (strictRingedToposHom X))
-    (derivedPullbackComparison (augmentationRingedToposHom a))
-    (derivedPullbackComparison (degreeRingedToposHom X n))
-    ((strictSituation X).componentModulesRestriction (strictStructureSheaf X)
+  have KEY := Stacks.CategoryTheory.transport_comparison_three
+    (derivedPullbackComparison (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictAugmentationRingedToposHom a))
+    (derivedPullbackComparison (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictRingedToposHom X))
+    (derivedPullbackComparison (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentationRingedToposHom a))
+    (derivedPullbackComparison (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.degreeRingedToposHom X n))
+    ((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentModulesRestriction (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X)
       n).mapDerivedCategoryFactorsh.hom
-    (derivedPullbackComparison (strictComponentRingedToposHom X n))
-    (derivedPullbackComparison (spacesEtaleRingedToposHom (a.app (op n))))
-    (strictDegreeDerivedIso X n)
-    (pullbackMapHomotopySquareIso (degreeRingedToposHom X n)
-      (strictRingedToposHom X) (strictComponentRingedToposHom X n)
-      ((strictSituation X).componentRingedToposHom (strictStructureSheaf X) n)
-      (strictDegreeTwoIso X n).pullbackModulesIso ≪≫
+    (derivedPullbackComparison (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X n))
+    (derivedPullbackComparison (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (a.app (op n))))
+    (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictDegreeDerivedIso X n)
+    (pullbackMapHomotopySquareIso (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.degreeRingedToposHom X n)
+      (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictRingedToposHom X) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X n)
+      ((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentRingedToposHom (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) n)
+      (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictDegreeTwoIso X n).pullbackModulesIso ≪≫
     Functor.isoWhiskerRight (Stacks.Homology.mapHomotopyCategoryIso
-      ((strictSituation X).componentPullbackModulesRestrictionIso (strictStructureSheaf X)
+      ((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentPullbackModulesRestrictionIso (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X)
         n).symm (ComplexShape.up ℤ)).symm
       (Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy
-        (X := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-        (Y := (strictSituation X).componentRingedTopos (strictStructureSheaf X) n)
-        (strictComponentRingedToposHom X n)))
-    (derivedPullbackCompIso (strictRingedToposHom X) (strictAugmentationRingedToposHom a) ≪≫
+        (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+        (Y := (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentRingedTopos (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) n)
+        (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X n)))
+    (derivedPullbackCompIso (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictRingedToposHom X) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictAugmentationRingedToposHom a) ≪≫
         derivedPullbackIsoOfPullbackModulesIso
-          (φ := RingedToposHom.comp (X := ringedTopos X) (Y := strictRingedTopos X)
-            (Z := spacesEtaleRingedTopos B S hS Z) (strictAugmentationRingedToposHom a)
-            (strictRingedToposHom X))
-          (ψ := augmentationRingedToposHom a)
-          (strictAugmentationTwoIso a).pullbackModulesIso)
-    (pullbackMapHomotopyCompIso (strictRingedToposHom X)
-      (strictAugmentationRingedToposHom a) ≪≫
-      Stacks.Homology.mapHomotopyCategoryIso (strictAugmentationTwoIso a).pullbackModulesIso
+          (φ := comp (X := Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.ringedTopos X) (Y := Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictRingedTopos X)
+            (Z := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS Z) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictAugmentationRingedToposHom a)
+            (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictRingedToposHom X))
+          (ψ := Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentationRingedToposHom a)
+          (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictAugmentationTwoIso a).pullbackModulesIso)
+    (pullbackMapHomotopyCompIso (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictRingedToposHom X)
+      (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictAugmentationRingedToposHom a) ≪≫
+      Stacks.Homology.mapHomotopyCategoryIso (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictAugmentationTwoIso a).pullbackModulesIso
         (ComplexShape.up ℤ)).hom
-    (derivedPullbackCompIso (degreeRingedToposHom X n) (augmentationRingedToposHom a) ≪≫
+    (derivedPullbackCompIso (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.degreeRingedToposHom X n) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentationRingedToposHom a) ≪≫
       derivedPullbackIsoOfPullbackModulesIso
-        (φ := RingedToposHom.comp (X := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-          (Y := ringedTopos X) (Z := spacesEtaleRingedTopos B S hS Z)
-          (augmentationRingedToposHom a) (degreeRingedToposHom X n))
-        (ψ := spacesEtaleRingedToposHom (a.app (op n)))
-        (augmentationDegreeTwoIso a n).pullbackModulesIso)
-    (pullbackMapHomotopyCompIso (degreeRingedToposHom X n)
-        (augmentationRingedToposHom a) ≪≫
-      Stacks.Homology.mapHomotopyCategoryIso (augmentationDegreeTwoIso a n).pullbackModulesIso
+        (φ := comp (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+          (Y := Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.ringedTopos X) (Z := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS Z)
+          (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentationRingedToposHom a) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.degreeRingedToposHom X n))
+        (ψ := Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (a.app (op n)))
+        (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentationDegreeTwoIso a n).pullbackModulesIso)
+    (pullbackMapHomotopyCompIso (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.degreeRingedToposHom X n)
+        (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentationRingedToposHom a) ≪≫
+      Stacks.Homology.mapHomotopyCategoryIso (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentationDegreeTwoIso a n).pullbackModulesIso
         (ComplexShape.up ℤ)).hom
-    (strictAugmentationDegreeDerivedIso a n).hom (fun _ ↦ rfl)
-    (fun N ↦ eq_of_heq_of_eq_of_heq (by heq_congr) (strictDegreeDerivedIso_hom_app_Qh' X n N)
+    (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictAugmentationDegreeDerivedIso a n).hom (fun _ ↦ rfl)
+    (fun N ↦ Stacks.CategoryTheory.eq_of_heq_of_eq_of_heq (by heq_congr) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictDegreeDerivedIso_hom_app_Qh' X n N)
       (by heq_congr))
     (fun M ↦ (Category.assoc _ _ _).trans
       (derivedPullbackCompComparison_app_comp_isoOfPullbackModulesIso_comparison_app
-        (strictRingedToposHom X) (strictAugmentationRingedToposHom a)
-        (h := augmentationRingedToposHom a) (strictAugmentationTwoIso a).pullbackModulesIso M))
-    (augmentationDegreeDerivedIso_hom_app_Qh a n) M
-  exact eq_of_heq_of_eq_of_heq (by heq_congr) KEY (by heq_congr)
+        (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictRingedToposHom X) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictAugmentationRingedToposHom a)
+        (h := Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentationRingedToposHom a) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictAugmentationTwoIso a).pullbackModulesIso M))
+    (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentationDegreeDerivedIso_hom_app_Qh a n) M
+  exact Stacks.CategoryTheory.eq_of_heq_of_eq_of_heq (by heq_congr) KEY (by heq_congr)
 
 /-- The simplicial identity `X(φ) ≫ a_m = a_n` of an augmentation. -/
-theorem augmentation_map_comp_app {m n : SimplexCategory} (φ : m ⟶ n) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentation_map_comp_app {m n : SimplexCategory} (φ : m ⟶ n) :
     X.map φ.op ≫ a.app (op m) = a.app (op n) :=
   (a.naturality φ.op).trans (Category.comp_id _)
 
 /-- **The augmentation commutes with the transitions** as morphisms of ringed topoi:
 `a_m ∘ X(φ) ≅ a_n`, the composition 2-isomorphism of the spaces-étale topoi followed by the
 simplicial identity `X(φ) ≫ a_m = a_n`. -/
-def augmentationTransitionTwoIso {m n : SimplexCategory} (φ : m ⟶ n) :
-    TwoIso (A := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-      (B := spacesEtaleRingedTopos B S hS Z)
-      (RingedToposHom.comp (X := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-        (Y := spacesEtaleRingedTopos B S hS (X.obj (op m))) (Z := spacesEtaleRingedTopos B S hS Z)
-        (spacesEtaleRingedToposHom (a.app (op m))) (spacesEtaleRingedToposHom (X.map φ.op)))
-      (spacesEtaleRingedToposHom (a.app (op n))) :=
-  (spacesEtaleRingedToposHomCompTwoIsoSpacesEtaleRingedToposHomComp (X.map φ.op)
+def _root_.Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentationTransitionTwoIso {m n : SimplexCategory} (φ : m ⟶ n) :
+    TwoIso (A := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+      (B := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS Z)
+      (comp (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+        (Y := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op m))) (Z := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS Z)
+        (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (a.app (op m))) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (X.map φ.op)))
+      (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (a.app (op n))) :=
+  (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedToposHomCompTwoIsoSpacesEtaleRingedToposHomComp (X.map φ.op)
       (a.app (op m))).symm.trans
-    (TwoIso.ofEq (A := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-      (B := spacesEtaleRingedTopos B S hS Z)
-      (congrArg (spacesEtaleRingedToposHom (Z₁ := X.obj (op n)) (Z₂ := Z))
-        (augmentation_map_comp_app a φ)))
+    (TwoIso.ofEq (A := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+      (B := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS Z)
+      (congrArg (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (Z₁ := X.obj (op n)) (Z₂ := Z))
+        (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentation_map_comp_app a φ)))
 
 /-- The derived pullback along `a_m ∘ X(φ)` exists. -/
-theorem hasLeftDerivedFunctor_pullbackOnHomotopy_augmentation_comp_transition
+theorem _root_.Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.hasLeftDerivedFunctor_pullbackOnHomotopy_augmentation_comp_transition
     {m n : SimplexCategory} (φ : m ⟶ n) :
-    (pullbackOnHomotopy (RingedToposHom.comp (X := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-        (Y := spacesEtaleRingedTopos B S hS (X.obj (op m))) (Z := spacesEtaleRingedTopos B S hS Z)
-        (spacesEtaleRingedToposHom (a.app (op m)))
-        (spacesEtaleRingedToposHom (X.map φ.op)))).HasLeftDerivedFunctor
-      (quasiIsoTarget (Y := spacesEtaleRingedTopos B S hS Z)) :=
+    (pullbackOnHomotopy (comp (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+        (Y := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op m))) (Z := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS Z)
+        (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (a.app (op m)))
+        (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (X.map φ.op)))).HasLeftDerivedFunctor
+      (quasiIsoTarget (Y := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS Z)) :=
   Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
-    (RingedToposHom.comp (X := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-        (Y := spacesEtaleRingedTopos B S hS (X.obj (op m))) (Z := spacesEtaleRingedTopos B S hS Z)
-        (spacesEtaleRingedToposHom (a.app (op m))) (spacesEtaleRingedToposHom (X.map φ.op)))
+    (comp (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+        (Y := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op m))) (Z := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS Z)
+        (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (a.app (op m))) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (X.map φ.op)))
 
-attribute [local instance] hasLeftDerivedFunctor_pullbackOnHomotopy_augmentation_comp_transition
+attribute [local instance] Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.hasLeftDerivedFunctor_pullbackOnHomotopy_augmentation_comp_transition
 
 /-- **The derived pullbacks of an augmentation commute with the transitions**:
 `La_m^* ⋙ LX(φ)^* ≅ La_n^*` (Stacks 0D6D and `X(φ) ≫ a_m = a_n`). -/
-def augmentationTransitionDerivedIso {m n : SimplexCategory} (φ : m ⟶ n) :
-    derivedPullback (X := spacesEtaleRingedTopos B S hS (X.obj (op m)))
-        (Y := spacesEtaleRingedTopos B S hS Z) (spacesEtaleRingedToposHom (a.app (op m))) ⋙
-      derivedPullback (X := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-        (Y := spacesEtaleRingedTopos B S hS (X.obj (op m)))
-        (spacesEtaleRingedToposHom (X.map φ.op)) ≅
-      derivedPullback (X := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-        (Y := spacesEtaleRingedTopos B S hS Z) (spacesEtaleRingedToposHom (a.app (op n))) :=
-  derivedPullbackCompIso (spacesEtaleRingedToposHom (X.map φ.op))
-      (spacesEtaleRingedToposHom (a.app (op m))) ≪≫
+def _root_.Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentationTransitionDerivedIso {m n : SimplexCategory} (φ : m ⟶ n) :
+    derivedPullback (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op m)))
+        (Y := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS Z) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (a.app (op m))) ⋙
+      derivedPullback (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+        (Y := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op m)))
+        (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (X.map φ.op)) ≅
+      derivedPullback (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+        (Y := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS Z) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (a.app (op n))) :=
+  derivedPullbackCompIso (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (X.map φ.op))
+      (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (a.app (op m))) ≪≫
     derivedPullbackIsoOfPullbackModulesIso
-      (φ := RingedToposHom.comp (X := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-        (Y := spacesEtaleRingedTopos B S hS (X.obj (op m))) (Z := spacesEtaleRingedTopos B S hS Z)
-        (spacesEtaleRingedToposHom (a.app (op m))) (spacesEtaleRingedToposHom (X.map φ.op)))
-      (ψ := spacesEtaleRingedToposHom (a.app (op n)))
-      (augmentationTransitionTwoIso a φ).pullbackModulesIso
+      (φ := comp (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+        (Y := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op m))) (Z := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS Z)
+        (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (a.app (op m))) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (X.map φ.op)))
+      (ψ := Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (a.app (op n)))
+      (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentationTransitionTwoIso a φ).pullbackModulesIso
 
 /-- The comparison formula of `augmentationTransitionDerivedIso` on a complex. -/
-theorem augmentationTransitionDerivedIso_hom_app_Qh {m n : SimplexCategory} (φ : m ⟶ n)
-    (M : HomotopyCategory (spacesEtaleRingedTopos B S hS Z).Modules (ComplexShape.up ℤ)) :
-    (augmentationTransitionDerivedIso a φ).hom.app (DerivedCategory.Qh.obj M) ≫
-        (derivedPullbackComparison (spacesEtaleRingedToposHom (a.app (op n)))).app M =
-      (derivedPullback (X := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-          (Y := spacesEtaleRingedTopos B S hS (X.obj (op m)))
-          (spacesEtaleRingedToposHom (X.map φ.op))).map
-          ((derivedPullbackComparison (spacesEtaleRingedToposHom (a.app (op m)))).app M) ≫
-        (derivedPullbackComparison (spacesEtaleRingedToposHom (X.map φ.op))).app
+theorem _root_.Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentationTransitionDerivedIso_hom_app_Qh {m n : SimplexCategory} (φ : m ⟶ n)
+    (M : HomotopyCategory (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS Z).Modules (ComplexShape.up ℤ)) :
+    (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentationTransitionDerivedIso a φ).hom.app (DerivedCategory.Qh.obj M) ≫
+        (derivedPullbackComparison (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (a.app (op n)))).app M =
+      (derivedPullback (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+          (Y := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op m)))
+          (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (X.map φ.op))).map
+          ((derivedPullbackComparison (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (a.app (op m)))).app M) ≫
+        (derivedPullbackComparison (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (X.map φ.op))).app
           ((Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy
-            (spacesEtaleRingedToposHom (a.app (op m)))).obj M) ≫
-        DerivedCategory.Qh.map ((pullbackMapHomotopyCompIso (spacesEtaleRingedToposHom (X.map φ.op))
-            (spacesEtaleRingedToposHom (a.app (op m))) ≪≫
+            (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (a.app (op m)))).obj M) ≫
+        DerivedCategory.Qh.map ((pullbackMapHomotopyCompIso (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (X.map φ.op))
+            (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (a.app (op m))) ≪≫
           Stacks.Homology.mapHomotopyCategoryIso
-            (augmentationTransitionTwoIso a φ).pullbackModulesIso
+            (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentationTransitionTwoIso a φ).pullbackModulesIso
             (ComplexShape.up ℤ)).hom.app M) := by
-  have hdef : (augmentationTransitionDerivedIso a φ).hom.app (DerivedCategory.Qh.obj M) =
-      (derivedPullbackCompComparison (spacesEtaleRingedToposHom (X.map φ.op))
-          (spacesEtaleRingedToposHom (a.app (op m)))).app (DerivedCategory.Qh.obj M) ≫
+  have hdef : (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentationTransitionDerivedIso a φ).hom.app (DerivedCategory.Qh.obj M) =
+      (derivedPullbackCompComparison (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (X.map φ.op))
+          (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (a.app (op m)))).app (DerivedCategory.Qh.obj M) ≫
         (derivedPullbackIsoOfPullbackModulesIso
-          (φ := RingedToposHom.comp (X := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-            (Y := spacesEtaleRingedTopos B S hS (X.obj (op m)))
-            (Z := spacesEtaleRingedTopos B S hS Z)
-            (spacesEtaleRingedToposHom (a.app (op m))) (spacesEtaleRingedToposHom (X.map φ.op)))
-          (ψ := spacesEtaleRingedToposHom (a.app (op n)))
-          (augmentationTransitionTwoIso a φ).pullbackModulesIso).hom.app
+          (φ := comp (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+            (Y := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op m)))
+            (Z := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS Z)
+            (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (a.app (op m))) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (X.map φ.op)))
+          (ψ := Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (a.app (op n)))
+          (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentationTransitionTwoIso a φ).pullbackModulesIso).hom.app
           (DerivedCategory.Qh.obj M) := rfl
   have KEY := derivedPullbackCompComparison_app_comp_isoOfPullbackModulesIso_comparison_app
-      (spacesEtaleRingedToposHom (X.map φ.op)) (spacesEtaleRingedToposHom (a.app (op m)))
-      (h := spacesEtaleRingedToposHom (a.app (op n)))
-      (augmentationTransitionTwoIso a φ).pullbackModulesIso M
+      (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (X.map φ.op)) (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (a.app (op m)))
+      (h := Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (a.app (op n)))
+      (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentationTransitionTwoIso a φ).pullbackModulesIso M
   refine (eq_whisker hdef _).trans ((Category.assoc _ _ _).trans ?_)
-  exact eq_of_heq_of_eq_of_heq (by heq_congr) KEY (by heq_congr)
+  exact Stacks.CategoryTheory.eq_of_heq_of_eq_of_heq (by heq_congr) KEY (by heq_congr)
 
 /-- The degreewise map `b^* g_n^* realize_n^* ⟶ a_n^*` underlying
 `strictAugmentationDegreeDerivedIso a n`, at a complex. -/
-abbrev strictAugmentationDegreeHomotopyComp (n : SimplexCategory)
-    (M : HomotopyCategory (spacesEtaleRingedTopos B S hS Z).Modules (ComplexShape.up ℤ)) :
+abbrev _root_.Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictAugmentationDegreeHomotopyComp (n : SimplexCategory)
+    (M : HomotopyCategory (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS Z).Modules (ComplexShape.up ℤ)) :
     (Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy
-        (X := spacesEtaleRingedTopos B S hS (X.obj (op n)))
-        (Y := (strictSituation X).componentRingedTopos (strictStructureSheaf X) n)
-        (strictComponentRingedToposHom X n)).obj
-        ((((strictSituation X).componentModulesRestriction (strictStructureSheaf X)
+        (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n)))
+        (Y := (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentRingedTopos (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X) n)
+        (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom X n)).obj
+        ((((Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictSituation X).componentModulesRestriction (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictStructureSheaf X)
         n).mapHomotopyCategory (ComplexShape.up ℤ)).obj
         ((Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy
-          (X := strictRingedTopos X) (Y := spacesEtaleRingedTopos B S hS Z)
-          (strictAugmentationRingedToposHom a)).obj M)) ⟶
+          (X := Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictRingedTopos X) (Y := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS Z)
+          (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictAugmentationRingedToposHom a)).obj M)) ⟶
       (Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy
-        (X := spacesEtaleRingedTopos B S hS (X.obj (op n))) (Y := spacesEtaleRingedTopos B S hS Z)
-        (spacesEtaleRingedToposHom (a.app (op n)))).obj M :=
-  (strictAugmentationDegreeHomotopyHom n).app
+        (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n))) (Y := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS Z)
+        (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.spacesEtaleRingedToposHom (a.app (op n)))).obj M :=
+  (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictAugmentationDegreeHomotopyHom n).app
       ((Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy
-        (X := strictRingedTopos X) (Y := spacesEtaleRingedTopos B S hS Z)
-        (strictAugmentationRingedToposHom a)).obj M) ≫
+        (X := Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictRingedTopos X) (Y := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS Z)
+        (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictAugmentationRingedToposHom a)).obj M) ≫
     (Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy
-      (X := spacesEtaleRingedTopos B S hS (X.obj (op n))) (Y := ringedTopos X)
-      (degreeRingedToposHom X n)).map
-      ((pullbackMapHomotopyCompIso (strictRingedToposHom X)
-        (strictAugmentationRingedToposHom a) ≪≫
-        Stacks.Homology.mapHomotopyCategoryIso (strictAugmentationTwoIso a).pullbackModulesIso
+      (X := Stacks.AlgebraicGeometry.Space.spacesEtaleRingedTopos B S hS (X.obj (op n))) (Y := Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.ringedTopos X)
+      (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.degreeRingedToposHom X n)).map
+      ((pullbackMapHomotopyCompIso (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictRingedToposHom X)
+        (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictAugmentationRingedToposHom a) ≪≫
+        Stacks.Homology.mapHomotopyCategoryIso (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictAugmentationTwoIso a).pullbackModulesIso
           (ComplexShape.up ℤ)).hom.app M) ≫
-    (pullbackMapHomotopyCompIso (degreeRingedToposHom X n)
-        (augmentationRingedToposHom a) ≪≫
-      Stacks.Homology.mapHomotopyCategoryIso (augmentationDegreeTwoIso a n).pullbackModulesIso
+    (pullbackMapHomotopyCompIso (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.degreeRingedToposHom X n)
+        (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentationRingedToposHom a) ≪≫
+      Stacks.Homology.mapHomotopyCategoryIso (Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.augmentationDegreeTwoIso a n).pullbackModulesIso
         (ComplexShape.up ℤ)).hom.app M
 
 end Augmentation

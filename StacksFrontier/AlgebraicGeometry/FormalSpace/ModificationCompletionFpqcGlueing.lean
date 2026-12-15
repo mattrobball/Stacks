@@ -68,17 +68,19 @@ through `U` (by `hX'h`), on every `Spec (D / I ^ n D)` both are given by `ŵ` (b
 * [Stacks Project, Tag 0APL](https://stacks.math.columbia.edu/tag/0APL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -125,7 +127,7 @@ compatible pair. Let `κ : Vh ⟶ V` be flat and quasi-compact with image contai
 restriction `w'` to `X'` and induces `ŵ`. -/
 theorem exists_morToModificationCompletion_eq_of_flat_cover
     {X' W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hW : IsAlgebraicSpace B S hS W)
-    (V : BigFppfOver B S hS) [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)]
+    (V : BigFppfOver B S hS) [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)]
     {T : Set (points B S hS (yoneda.obj V))} (hT : IsClosed T)
     (f : X' ⟶ yoneda.obj V)
     (hfU : IsIso (pullback.snd f (openSubspaceOfPoints B S hS (yoneda.obj V) Tᶜ).ι))
@@ -173,7 +175,7 @@ theorem exists_morToModificationCompletion_eq_of_flat_cover
     refine exists_lift_compl_of_range_subset B S hS V T ι fun y => ?_
     rw [hι]
     have hy : O.ι y ∈ (O : Set ((BigFppfOver.toScheme B S hS).obj V)) := by
-      rw [← Scheme.Opens.range_ι O]
+      rw [← AlgebraicGeometry.Scheme.Opens.range_ι O]
       exact ⟨y, rfl⟩
     rw [hOeq] at hy
     exact hy
@@ -181,7 +183,7 @@ theorem exists_morToModificationCompletion_eq_of_flat_cover
   let X : Bool → BigFppfOver B S hS := fun b => cond b Uo Vh
   let π : ∀ b, X b ⟶ V := fun b => Bool.rec (motive := fun b => X b ⟶ V) κ ι b
   have hcov : Presieve.ofArrows X π ∈
-      (Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)) V := by
+      (AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)) V := by
     rw [Precoverage.mem_comap_iff, Presieve.map_ofArrows]
     have hflat : ∀ b, AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (π b)) := by
       intro b
@@ -190,9 +192,9 @@ theorem exists_morToModificationCompletion_eq_of_flat_cover
       · change AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map ι)
         rw [hι]
         exact (inferInstance : AlgebraicGeometry.Flat O.ι)
-    let 𝒰 : Scheme.Cover (Scheme.precoverage @AlgebraicGeometry.Flat)
+    let 𝒰 : AlgebraicGeometry.Scheme.Cover (AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Flat)
         ((BigFppfOver.toScheme B S hS).obj V) :=
-      Scheme.Cover.mkOfCovers Bool (fun b => (BigFppfOver.toScheme B S hS).obj (X b))
+      AlgebraicGeometry.Scheme.Cover.mkOfCovers Bool (fun b => (BigFppfOver.toScheme B S hS).obj (X b))
         (fun b => (BigFppfOver.toScheme B S hS).map (π b)) (fun x => by
           by_cases hx : x ∈ (O : Set ((BigFppfOver.toScheme B S hS).obj V))
           · refine ⟨true, ⟨x, hx⟩, ?_⟩
@@ -212,13 +214,13 @@ theorem exists_morToModificationCompletion_eq_of_flat_cover
       · change AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map ι)
         rw [hι]
         exact (inferInstance : AlgebraicGeometry.QuasiCompact O.ι)
-    have : QuasiCompactCover 𝒰.toPreZeroHypercover :=
+    have : AlgebraicGeometry.QuasiCompactCover 𝒰.toPreZeroHypercover :=
       @AlgebraicGeometry.QuasiCompactCover.of_finite _ _ 𝒰
-        Scheme.instJointlySurjectivePrecoverage hqc (inferInstanceAs (Finite Bool))
-    exact ⟨Scheme.presieve₀_mem_qcPrecoverage_iff.mpr this, 𝒰.mem₀⟩
+        AlgebraicGeometry.Scheme.instJointlySurjectivePrecoverage hqc (inferInstanceAs (Finite Bool))
+    exact ⟨AlgebraicGeometry.Scheme.presieve₀_mem_qcPrecoverage_iff.mpr this, 𝒰.mem₀⟩
   -- `W` is a sheaf for the fpqc topology
   have hWs : Presieve.IsSheaf
-      ((Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) W :=
+      ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) W :=
     (isSheaf_iff_isSheaf_of_type _ _).mp hW.isSheaf_fpqc
   have hgen := Precoverage.generate_mem_toGrothendieck hcov
   have hsheafFor : (Presieve.ofArrows X π).IsSheafFor W :=
@@ -357,7 +359,7 @@ complement `U` of `T`, and `ŵ : V_{/T} ⟶ W`, `w' : X' ⟶ W` morphisms to an 
 theorem yoneda_map_comp_eq_of_comp_eq_of_flat_spectrum
     {X' W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX' : IsAlgebraicSpace B S hS X') (hW : IsAlgebraicSpace B S hS W)
-    (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     (I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))
     {T : Set (points B S hS (yoneda.obj V))}
     (hTI : ∀ x, x ∈ T ↔ pointsToScheme B S hS V x ∈
@@ -371,11 +373,11 @@ theorem yoneda_map_comp_eq_of_comp_eq_of_flat_spectrum
     [Algebra Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) R]
     [Module.Flat Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) R]
     {Vh : BigFppfOver B S hS} (κ : Vh ⟶ V)
-    (e : (BigFppfOver.toScheme B S hS).obj Vh ≅ Spec (.of R))
+    (e : (BigFppfOver.toScheme B S hS).obj Vh ≅ AlgebraicGeometry.Spec (.of R))
     (hκ : (BigFppfOver.toScheme B S hS).map κ = e.hom ≫
-      Spec.map (CommRingCat.ofHom (algebraMap Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) R)) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) R)) ≫
         ((BigFppfOver.toScheme B S hS).obj V).isoSpec.inv)
-    (hD : B.Contains (Spec (.of (TensorProduct Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) R R))))
+    (hD : B.Contains (AlgebraicGeometry.Spec (.of (TensorProduct Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) R R))))
     (h : yoneda.obj Vh ⟶ W)
     (hh : ∀ (Zo : BigFppfOver B S hS) (z : Zo ⟶ Vh)
       (hz : HasImageIn B S hS (yoneda.obj V) T Zo (z ≫ κ)),
@@ -393,13 +395,13 @@ theorem yoneda_map_comp_eq_of_comp_eq_of_flat_spectrum
   let sU : U.toFunctor ⟶ X' := inv (pullback.snd f U.ι) ≫ pullback.fst f U.ι
   have hsUf : sU ≫ f = U.ι := inv_snd_comp_fst_comp f U.ι
   -- the two projections `Spec D ⟶ Spec R`
-  let a₀ : Spec (.of R) ⟶ Spec (.of A) := Spec.map (CommRingCat.ofHom (algebraMap A R))
-  let j₁ : Spec (.of D) ⟶ Spec (.of R) := (pullbackSpecIso A R R).inv ≫ pullback.fst a₀ a₀
-  let j₂ : Spec (.of D) ⟶ Spec (.of R) := (pullbackSpecIso A R R).inv ≫ pullback.snd a₀ a₀
-  have hj₁ : j₁ = Spec.map (CommRingCat.ofHom (algebraMap R D)) := pullbackSpecIso_inv_fst' A R R
+  let a₀ : AlgebraicGeometry.Spec (.of R) ⟶ AlgebraicGeometry.Spec (.of A) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A R))
+  let j₁ : AlgebraicGeometry.Spec (.of D) ⟶ AlgebraicGeometry.Spec (.of R) := (AlgebraicGeometry.pullbackSpecIso A R R).inv ≫ pullback.fst a₀ a₀
+  let j₂ : AlgebraicGeometry.Spec (.of D) ⟶ AlgebraicGeometry.Spec (.of R) := (AlgebraicGeometry.pullbackSpecIso A R R).inv ≫ pullback.snd a₀ a₀
+  have hj₁ : j₁ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R D)) := AlgebraicGeometry.pullbackSpecIso_inv_fst' A R R
   have hj : j₁ ≫ a₀ = j₂ ≫ a₀ := by
     simp only [j₁, j₂, Category.assoc]
-    exact (pullbackSpecIso A R R).inv ≫= pullback.condition
+    exact (AlgebraicGeometry.pullbackSpecIso A R R).inv ≫= pullback.condition
   let κs := (BigFppfOver.toScheme B S hS).map κ
   have hjκ : j₁ ≫ e.inv ≫ κs = j₂ ≫ e.inv ≫ κs := by
     simp only [κs, hκ, Iso.inv_hom_id_assoc]
@@ -408,7 +410,7 @@ theorem yoneda_map_comp_eq_of_comp_eq_of_flat_spectrum
     rw [← Over.w κ, Functor.map_comp]
     rfl
   -- `Spec D` as an object of the site, with its two projections to `V̂`
-  let aD : Spec (.of D) ⟶ S := j₁ ≫ e.inv ≫ B.inclusion.map Vh.hom
+  let aD : AlgebraicGeometry.Spec (.of D) ⟶ S := j₁ ≫ e.inv ≫ B.inclusion.map Vh.hom
   let Do := siteObject B S hS hD aD
   let p₁ : Do ⟶ Vh := Over.homMk (ObjectProperty.homMk (j₁ ≫ e.inv))
     (by apply ObjectProperty.hom_ext; rfl)
@@ -429,7 +431,7 @@ theorem yoneda_map_comp_eq_of_comp_eq_of_flat_spectrum
     simp only [Category.assoc, Iso.inv_hom_id_assoc]
     rfl
   -- the points of `Spec D` lying over `T`
-  have hKP : ∀ x : Spec (.of D),
+  have hKP : ∀ x : AlgebraicGeometry.Spec (.of D),
       (j₁ ≫ a₀ ≫ ((BigFppfOver.toScheme B S hS).obj V).isoSpec.inv) x ∈
         ((BigFppfOver.toScheme B S hS).obj V).zeroLocus (I : Set A) ↔ J ≤ x.asIdeal := by
     intro x
@@ -437,7 +439,7 @@ theorem yoneda_map_comp_eq_of_comp_eq_of_flat_spectrum
       (((BigFppfOver.toScheme B S hS).obj V).isoSpec_inv_preimage_zeroLocus (I : Set A))
       (a₀ (j₁ x))
     rw [Set.mem_preimage] at h1
-    rw [Scheme.Hom.comp_apply, Scheme.Hom.comp_apply, h1]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_apply, h1]
     rw [hj₁]
     change (I : Set A) ⊆ Ideal.comap (algebraMap A R) (Ideal.comap (algebraMap R D) x.asIdeal) ↔ _
     rw [SetLike.coe_subset_coe, ← Ideal.map_le_iff_le_comap, ← Ideal.map_le_iff_le_comap]
@@ -449,7 +451,7 @@ theorem yoneda_map_comp_eq_of_comp_eq_of_flat_spectrum
     refine exists_lift_compl_of_range_subset B S hS V T (z ≫ p₁ ≫ κ) fun y hy => ?_
     obtain ⟨t, htT, hteq⟩ := hy
     have hmem := (hTI t).mp htT
-    rw [hteq, Functor.map_comp, hpκs, Scheme.Hom.comp_apply, hKP] at hmem
+    rw [hteq, Functor.map_comp, hpκs, AlgebraicGeometry.Scheme.Hom.comp_apply, hKP] at hmem
     exact hzJ y hmem
   have hcd : yoneda.map p₁ ≫ h = yoneda.map p₂ ≫ h := by
     refine eq_of_eq_off_zeroLocus_of_eq_on_quotients_of_isProper B S hS hW
@@ -473,7 +475,7 @@ theorem yoneda_map_comp_eq_of_comp_eq_of_flat_spectrum
         rw [hasImageIn_iff_range_subset, yonedaEquiv_symm_eq_yoneda_map]
         rintro _ ⟨y, rfl⟩
         rw [hTI, pointsToScheme_pointsMap_yoneda, Category.assoc, Functor.map_comp, hpκs,
-          Scheme.Hom.comp_apply, hKP, ht, Scheme.Hom.comp_apply]
+          AlgebraicGeometry.Scheme.Hom.comp_apply, hKP, ht, AlgebraicGeometry.Scheme.Hom.comp_apply]
         refine Ideal.IsPrime.le_of_pow_le (hP := PrimeSpectrum.isPrime _) (n := n) ?_
         change ((I.map (algebraMap A R)).map (algebraMap R D)) ^ n ≤ _
         rw [← Ideal.map_pow]
@@ -493,24 +495,24 @@ theorem yoneda_map_comp_eq_of_comp_eq_of_flat_spectrum
       rw [completion_app_congr B S hS V T ŵ hzT hzT' heq]
     · -- surjectivity of the base change of `f` off `V(J)`
       intro x hx
-      obtain ⟨OD, hOD⟩ : ∃ OD : (Spec (.of D)).Opens,
-          (OD : Set (Spec (.of D))) = (PrimeSpectrum.zeroLocus (J : Set D))ᶜ :=
+      obtain ⟨OD, hOD⟩ : ∃ OD : (AlgebraicGeometry.Spec (.of D)).Opens,
+          (OD : Set (AlgebraicGeometry.Spec (.of D))) = (PrimeSpectrum.zeroLocus (J : Set D))ᶜ :=
         ⟨⟨_, (PrimeSpectrum.isClosed_zeroLocus _).isOpen_compl⟩, rfl⟩
       let DoU := openSiteObject B S hS Do OD
       let ιD : DoU ⟶ Do := openSiteObjectHom B S hS Do OD
       have hιD : (BigFppfOver.toScheme B S hS).map ιD = OD.ι := map_openSiteObjectHom B S hS Do OD
       obtain ⟨u, hu⟩ := hlift ιD fun y hy => by
-        have hyO : OD.ι y ∈ (OD : Set (Spec (.of D))) := by
-          rw [← Scheme.Opens.range_ι OD]
+        have hyO : OD.ι y ∈ (OD : Set (AlgebraicGeometry.Spec (.of D))) := by
+          rw [← AlgebraicGeometry.Scheme.Opens.range_ι OD]
           exact ⟨y, rfl⟩
         rw [hOD] at hyO
         rw [hιD] at hy
         exact hyO ((PrimeSpectrum.mem_zeroLocus _ _).mpr hy)
-      let L : yoneda.obj DoU ⟶ pullback (yoneda.map (p₁ ≫ κ)) f :=
+      let L : yoneda.obj DoU ⟶ Limits.pullback (yoneda.map (p₁ ≫ κ)) f :=
         pullback.lift (yoneda.map ιD) (u ≫ sU) (by
           simp only [Category.assoc, hsUf, hu, Functor.map_comp])
       obtain ⟨x0, rfl⟩ : x ∈ Set.range OD.ι := by
-        rw [Scheme.Opens.range_ι, hOD]
+        rw [AlgebraicGeometry.Scheme.Opens.range_ι, hOD]
         exact hx
       obtain ⟨w0, hw0⟩ := surjective_pointsToScheme B S hS DoU x0
       refine ⟨pointsMap B S hS _ L w0, ?_⟩
@@ -531,8 +533,8 @@ theorem yoneda_map_comp_eq_of_comp_eq_of_flat_spectrum
     rw [Functor.map_comp, Functor.map_comp, hκ] at h1
     simp only [Category.assoc] at h1 ⊢
     exact (cancel_mono _).mp h1
-  let ls : (BigFppfOver.toScheme B S hS).obj Zo ⟶ Spec (.of D) :=
-    pullback.lift _ _ hzz ≫ (pullbackSpecIso A R R).hom
+  let ls : (BigFppfOver.toScheme B S hS).obj Zo ⟶ AlgebraicGeometry.Spec (.of D) :=
+    pullback.lift _ _ hzz ≫ (AlgebraicGeometry.pullbackSpecIso A R R).hom
   have hls₁ : ls ≫ j₁ = (BigFppfOver.toScheme B S hS).map z₁ ≫ e.hom := by
     simp only [ls, j₁, Category.assoc, Iso.hom_inv_id_assoc, pullback.lift_fst]
   have hls₂ : ls ≫ j₂ = (BigFppfOver.toScheme B S hS).map z₂ ≫ e.hom := by
@@ -556,9 +558,9 @@ theorem yoneda_map_comp_eq_of_comp_eq_of_flat_spectrum
 every point of the zero locus of `I` lies in the image of `Spec Â ⟶ Spec A ≅ X`, where `Â` is
 the `I`-adic completion: a prime containing `I` is the inverse image of a prime of `A / I`, and
 `A ⟶ A / I` factors through `Â`. -/
-theorem zeroLocus_subset_range_specAdicCompletion (X : Scheme.{u}) [IsAffine X]
+theorem zeroLocus_subset_range_specAdicCompletion (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X]
     (I : Ideal Γ(X, ⊤)) :
-    X.zeroLocus (I : Set Γ(X, ⊤)) ⊆ Set.range (Spec.map (CommRingCat.ofHom
+    X.zeroLocus (I : Set Γ(X, ⊤)) ⊆ Set.range (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap Γ(X, ⊤) (AdicCompletion I Γ(X, ⊤)))) ≫ X.isoSpec.inv) := by
   intro x hx
   have hy : X.isoSpec.hom x ∈
@@ -568,10 +570,10 @@ theorem zeroLocus_subset_range_specAdicCompletion (X : Scheme.{u}) [IsAffine X]
     exact ⟨x, hx, rfl⟩
   rw [← _root_.range_comap_of_surjective _ _ Ideal.Quotient.mk_surjective] at hy
   obtain ⟨q, hq⟩ := hy
-  let P : Spec (.of (AdicCompletion I Γ(X, ⊤))) :=
+  let P : AlgebraicGeometry.Spec (.of (AdicCompletion I Γ(X, ⊤))) :=
     PrimeSpectrum.comap (AdicCompletion.evalₐ I 1).toRingHom q
   refine ⟨P, ?_⟩
-  have h1 : (Spec.map (CommRingCat.ofHom (algebraMap Γ(X, ⊤) (AdicCompletion I Γ(X, ⊤))))) P =
+  have h1 : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(X, ⊤) (AdicCompletion I Γ(X, ⊤))))) P =
       X.isoSpec.hom x := by
     rw [← hq]
     apply PrimeSpectrum.ext
@@ -580,24 +582,24 @@ theorem zeroLocus_subset_range_specAdicCompletion (X : Scheme.{u}) [IsAffine X]
         Ideal.comap (Ideal.Quotient.mk (I ^ 1)) q.asIdeal
     rw [Ideal.comap_comap]
     congr 1
-  rw [Scheme.Hom.comp_apply, h1, ← Scheme.Hom.comp_apply, Iso.hom_inv_id]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_apply, h1, ← AlgebraicGeometry.Scheme.Hom.comp_apply, Iso.hom_inv_id]
   rfl
 
 /-- `Spec Â ⟶ Spec A ≅ X` is flat for the adic completion `Â` of the Noetherian ring `A` of an
 affine scheme `X`. -/
-theorem flat_specAdicCompletion (X : Scheme.{u}) [IsAffine X] [IsNoetherianRing Γ(X, ⊤)]
+theorem flat_specAdicCompletion (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X] [IsNoetherianRing Γ(X, ⊤)]
     (I : Ideal Γ(X, ⊤)) :
-    AlgebraicGeometry.Flat (Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap Γ(X, ⊤) (AdicCompletion I Γ(X, ⊤)))) ≫ X.isoSpec.inv) := by
-  have : AlgebraicGeometry.Flat (Spec.map (CommRingCat.ofHom
+  have : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap Γ(X, ⊤) (AdicCompletion I Γ(X, ⊤))))) := by
     rw [AlgebraicGeometry.Flat.SpecMap_iff]
     exact RingHom.flat_algebraMap_iff.mpr inferInstance
   infer_instance
 
 /-- `Spec Â ⟶ Spec A ≅ X` is quasi-compact. -/
-theorem quasiCompact_specAdicCompletion (X : Scheme.{u}) [IsAffine X] (I : Ideal Γ(X, ⊤)) :
-    AlgebraicGeometry.QuasiCompact (Spec.map (CommRingCat.ofHom
+theorem quasiCompact_specAdicCompletion (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X] (I : Ideal Γ(X, ⊤)) :
+    AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap Γ(X, ⊤) (AdicCompletion I Γ(X, ⊤)))) ≫ X.isoSpec.inv) :=
   inferInstance
 
@@ -606,3 +608,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

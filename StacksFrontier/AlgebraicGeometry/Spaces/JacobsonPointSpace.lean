@@ -68,17 +68,19 @@ is exactly the invariance the source extracts from `R`.
 * [Stacks Project, Tag 0BA6](https://stacks.math.columbia.edu/tag/0BA6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An étale chart of a represented presheaf by an affine scheme through a prescribed point
 and with image inside a prescribed open neighbourhood of it: an affine open neighbourhood of
@@ -88,9 +90,9 @@ theorem exists_isAffine_etaleChart_range_subset (U : BigFppfOver B S hS)
     (W : Set (points B S hS (yoneda.obj U))) (hW : IsOpen W)
     (u : points B S hS (yoneda.obj U)) (hu : u ∈ W) :
     ∃ (V : BigFppfOver B S hS) (j : V ⟶ U) (v : points B S hS (yoneda.obj V)),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map j) ∧
       Function.Injective (pointsMap B S hS (yoneda.obj V) (yoneda.map j)) ∧
       Set.range (pointsMap B S hS (yoneda.obj V) (yoneda.map j)) ⊆ W ∧
@@ -98,11 +100,11 @@ theorem exists_isAffine_etaleChart_range_subset (U : BigFppfOver B S hS)
   have hWopen : IsOpen ((schemePointsHomeomorph B S hS U).symm ⁻¹' W) :=
     hW.preimage (schemePointsHomeomorph B S hS U).symm.continuous
   obtain ⟨A, hAaff, hAmem, hAsub⟩ :=
-    exists_isAffineOpen_mem_and_subset (x := schemePointsHomeomorph B S hS U u)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := schemePointsHomeomorph B S hS U u)
       (U := ⟨_, hWopen⟩)
       (show schemePointsHomeomorph B S hS U u ∈ (schemePointsHomeomorph B S hS U).symm ⁻¹' W by
         simpa using hu)
-  have hAsize : B.Contains (↑A : Scheme.{u}) :=
+  have hAsize : B.Contains (↑A : AlgebraicGeometry.Scheme.{u}) :=
     (Scheme.size_coe_opens_le ((BigFppfOver.toScheme B S hS).obj U) A).trans_lt U.left.property
   let hAι : B.inclusion.obj (B.obj hAsize) ⟶ B.inclusion.obj U.left := A.ι
   let ι : (B.obj hAsize : B.Schemes) ⟶ U.left := B.inclusion.preimage hAι
@@ -145,10 +147,10 @@ theorem jacobsonSpace_points_of_exists_jacobson_atlas
     (hdec : IsDecentSpace B S hS X)
     (hJac : ∃ (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) a ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
       JacobsonSpace ((BigFppfOver.toScheme B S hS).obj U)) :
     JacobsonSpace (points B S hS X) := by
   refine ⟨fun {Z} hZ ↦ ?_⟩
@@ -178,7 +180,7 @@ theorem jacobsonSpace_etaleChart_of_jacobsonSpace_points
     (hdec : IsDecentSpace B S hS X) (hJ : JacobsonSpace (points B S hS X))
     (U : BigFppfOver B S hS) (φ : yoneda.obj U ⟶ X)
     (hφ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ) :
     JacobsonSpace ((BigFppfOver.toScheme B S hS).obj U) := by
   classical
@@ -187,7 +189,7 @@ theorem jacobsonSpace_etaleChart_of_jacobsonSpace_points
     hasFiniteChartFibersAtEveryPoint_of_isDecentSpace B S hS hdec
   have hQEc := inverseImage_isStableUnderComposition B S hS etale_isStableUnderComposition.{u}
   have hQEpc : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderComposition :=
     MorphismProperty.relative_isStableUnderComposition _
   suffices h : JacobsonSpace (points B S hS (yoneda.obj U)) by
@@ -207,7 +209,7 @@ theorem jacobsonSpace_etaleChart_of_jacobsonSpace_points
   obtain ⟨V₁, j₁, v₁, hV₁aff, hj₁et, hj₁inj, hj₁rng, hj₁v⟩ :=
     exists_isAffine_etaleChart_range_subset B S hS U O hO u huOZ.1
   have hψ₁ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map j₁ ≫ φ) :=
     MorphismProperty.comp_mem _ (yoneda.map j₁) φ hj₁et hφ
   have hv₁closed : IsClosed ({v₁} : Set (points B S hS (yoneda.obj V₁))) :=
@@ -235,7 +237,7 @@ theorem jacobsonSpace_etaleChart_of_jacobsonSpace_points
   obtain ⟨V₂, j₂, v₂, hV₂aff, hj₂et, hj₂inj, hj₂rng, hj₂v⟩ :=
     exists_isAffine_etaleChart_range_subset B S hS V₁ _ hW₂open v₁ hv₁W₂
   have hψ₂ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map j₂ ≫ yoneda.map j₁ ≫ φ) :=
     MorphismProperty.comp_mem _ (yoneda.map j₂) _ hj₂et hψ₁
   have hv₂closed : IsClosed ({v₂} : Set (points B S hS (yoneda.obj V₂))) :=
@@ -297,16 +299,17 @@ theorem exists_jacobson_atlas_iff_jacobsonSpace_points
     (hdec : IsDecentSpace B S hS X) :
     (∃ (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) a ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
       JacobsonSpace ((BigFppfOver.toScheme B S hS).obj U)) ↔
     JacobsonSpace (points B S hS X) :=
   ⟨jacobsonSpace_points_of_exists_jacobson_atlas B S hS hX hdec, fun hJ ↦
-    (exists_atlas_iff_forall_etale B S hS X (fun Y : Scheme.{u} ↦ JacobsonSpace Y) hX).2
+    (exists_atlas_iff_forall_etale B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ JacobsonSpace Y) hX).2
       fun V g hg ↦ jacobsonSpace_etaleChart_of_jacobsonSpace_points B S hS hX hdec hJ V g hg⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

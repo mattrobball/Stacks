@@ -23,9 +23,11 @@ nonzerodivisor with itself is a sign determined by the length of the quotient mo
 
 noncomputable section
 
+namespace Stacks
 open Module.FiniteLength
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -93,3 +95,4 @@ theorem moduleSymbol_self_eq_negOne_pow_length
   simpa [φ, θ'] using moduleLength_range_mapQ_self φ ha
 
 end AlgebraicGeometry
+end Stacks

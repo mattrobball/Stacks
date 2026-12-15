@@ -41,6 +41,7 @@ sheafification — a stalk, for instance — may be computed on the presheaf-lev
 * [Stacks Project, Tag 0096](https://stacks.math.columbia.edu/tag/0096)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace Functor
@@ -108,3 +109,4 @@ noncomputable def modulePullbackStalkIso {X Y : RingedSpace.{u, u}} (f : X ⟶ Y
 end RingedSpaceModuleAdjunction
 
 end
+end Stacks

@@ -99,9 +99,10 @@ type-correct at implicit transparency; see
 * [Stacks Project, Tag 0CJT](https://stacks.math.columbia.edu/tag/0CJT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Bicategory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Bicategory
 
@@ -192,10 +193,11 @@ theorem comp_eqToHom_whiskerLeft_inv_cancel {𝔅 : Type*} [Bicategory 𝔅] {A 
 end CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace IsThickeningHom
 
@@ -293,7 +295,7 @@ theorem exists_lift_of_isPullback (hi : IsThickeningHom B S hS i)
 over a space `V'` étale over `U'` which agree after restriction along a morphism `k : Y ⟶ Y'`
 surjective on points are equal. This is
 `AlgebraicGeometry.Space.eq_of_comp_eq_of_isSurjective`, an étale morphism being unramified. -/
-theorem _root_.AlgebraicGeometry.Space.hom_ext_of_isEtale_of_isSurjective
+theorem _root_.Stacks.AlgebraicGeometry.Space.hom_ext_of_isEtale_of_isSurjective
     {Y Y' V' U' : AlgebraicSpaces B S hS} {f' : V' ⟶ U'} (hf' : IsEtale B S hS f'.hom)
     {k : Y ⟶ Y'} (hk : IsSurjective B S hS k.hom) {a b : Y' ⟶ V'} (hab : a ≫ f' = b ≫ f')
     (hka : k ≫ a = k ≫ b) : a = b :=
@@ -306,10 +308,11 @@ end IsThickeningHom
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS} {ι : 𝒳 ⟶ 𝒳'} {hι : IsThickening ι}
   {W : AlgebraicSpaces B S hS}
   {x : (algebraicSpaceStackFunctor B S hS).obj W ⟶ 𝒳}
@@ -363,14 +366,14 @@ theorem exists_comp_inclusion_eq {ζ ξ : EtaleSmoothLift B S hS ι hι W x hx} 
       (algebraicSpaceStackFunctor B S hS).map a ≫
         ((algebraicSpaceStackFunctor B S hS).map (Hom.ambient m) ≫ ξ.ambientMap) :=
     by rw [← Category.assoc, ← Category.assoc, map_comp_eq_map_comp _ hab.symm]
-  let Q : TwoCommSq ι ζ.ambientMap :=
+  let Q : CategoryTheory.Bicategory.TwoCommSq ι ζ.ambientMap :=
     ⟨(algebraicSpaceStackFunctor B S hS).obj T,
       (algebraicSpaceStackFunctor B S hS).map b ≫
         ((algebraicSpaceStackFunctor B S hS).map ξ.base.obj.hom ≫ x),
       (algebraicSpaceStackFunctor B S hS).map a,
       whiskerLeftIso ((algebraicSpaceStackFunctor B S hS).map b) ξ.comm ≪≫ eqToIso h₁ ≪≫
         whiskerLeftIso ((algebraicSpaceStackFunctor B S hS).map a) (asIso (Hom.comm m)).symm⟩
-  let d := twoFibreProductPreHom ζ.isTwoFibreProduct Q
+  let d := CategoryTheory.Bicategory.twoFibreProductPreHom ζ.isTwoFibreProduct Q
   let t : T ⟶ ζ.base.obj.left := ObjectProperty.homMk (representingMap B S hS _ _ T.obj
     ζ.base.obj.left.obj (StacksRepresentableCFG.EquivalenceOver.refl _)
     (StacksRepresentableCFG.EquivalenceOver.refl _) d.hom.hom)
@@ -444,7 +447,7 @@ def fillInOf (φ : η ⟶ ξ) (ψ : ζ ⟶ ξ) (h : ζ.base ⟶ η.base) (hh : h
   comm := Hom.comm ψ ≫ eqToHom (congrArg (fun t => (algebraicSpaceStackFunctor B S hS).map t ≫
       ξ.ambientMap) h₁.symm) ≫ (algebraicSpaceStackFunctor B S hS).map h' ◁ inv (Hom.comm φ)
   coherence :=
-    Bicategory.coherence_of_comp_eq ζ.comm.hom η.comm.hom ξ.comm.hom (Hom.comm φ) (Hom.comm ψ)
+    CategoryTheory.Bicategory.coherence_of_comp_eq ζ.comm.hom η.comm.hom ξ.comm.hom (Hom.comm φ) (Hom.comm ψ)
       (congrArg (fun t => (algebraicSpaceStackFunctor B S hS).map t.hom.left) hh.symm)
       (congrArg (algebraicSpaceStackFunctor B S hS).map h₁.symm) (lift_leg ζ η h _ h₂).symm
       (left_leg ζ η h) (left_leg η ξ (Hom.base φ)) (left_leg ζ ξ (Hom.base ψ))
@@ -459,13 +462,13 @@ theorem fillInOf_comp (φ : η ⟶ ξ) (ψ : ζ ⟶ ξ) (h : ζ.base ⟶ η.base
     (h₂ : ζ.inclusion ≫ h' = h.hom.left ≫ η.inclusion) :
     fillInOf φ ψ h hh h' h₁ h₂ ≫ φ = ψ := by
   refine hom_congr _ _ hh h₁ ?_
-  refine heq_of_comp_eqToHom (congrArg (fun t => (algebraicSpaceStackFunctor B S hS).map t ≫
+  refine CategoryTheory.heq_of_comp_eqToHom (congrArg (fun t => (algebraicSpaceStackFunctor B S hS).map t ≫
     ξ.ambientMap) h₁) _ _ ?_
   change ((Hom.comm ψ ≫ eqToHom (congrArg (fun t => (algebraicSpaceStackFunctor B S hS).map t ≫
       ξ.ambientMap) h₁.symm) ≫ (algebraicSpaceStackFunctor B S hS).map h' ◁ inv (Hom.comm φ)) ≫
     (algebraicSpaceStackFunctor B S hS).map h' ◁ Hom.comm φ) ≫ eqToHom (congrArg (fun t =>
       (algebraicSpaceStackFunctor B S hS).map t ≫ ξ.ambientMap) h₁) = Hom.comm ψ
-  exact Bicategory.comp_eqToHom_whiskerLeft_inv_cancel
+  exact CategoryTheory.Bicategory.comp_eqToHom_whiskerLeft_inv_cancel
     (P := (algebraicSpaceStackFunctor B S hS).map (Hom.ambient ψ) ≫ ξ.ambientMap)
     (H := (algebraicSpaceStackFunctor B S hS).map h')
     (v := (algebraicSpaceStackFunctor B S hS).map (Hom.ambient φ) ≫ ξ.ambientMap)
@@ -519,7 +522,7 @@ theorem exists_hom_isHomLift {V : Space.SpacesEtale B S hS W}
     (Space.SpacesEtale.isEtale_toSpaces_map B S hS W f)
   have hTw := map_comp_eq_map_comp (algebraicSpaceStackFunctor.{u, w} B S hS) hpb.w.symm
   have hpb' := AlgebraicSpaces.isPullback_hom B S hS hpb.flip
-  let T : TwoCommSq ((algebraicSpaceStackFunctor B S hS).map ξ.inclusion)
+  let T : CategoryTheory.Bicategory.TwoCommSq ((algebraicSpaceStackFunctor B S hS).map ξ.inclusion)
       ((algebraicSpaceStackFunctor B S hS).map f') :=
     algebraicSpaceStackSquare.{u, w} B S hS ξ.base.obj.left.property V'.property
       ξ.ambient.property V.obj.left.property hpb'.w
@@ -546,7 +549,7 @@ theorem exists_hom_isHomLift {V : Space.SpacesEtale B S hS W}
           f'.hom).2 (Space.isSmooth_of_isEtale B S hS ξ.ambient.property hf'))
         ξ.isSmooth_ambientMap
       comm := γ
-      isTwoFibreProduct := Bicategory.isTwoFibreProduct_of_paste_of_eqToHom _
+      isTwoFibreProduct := CategoryTheory.Bicategory.isTwoFibreProduct_of_paste_of_eqToHom _
         ξ.isTwoFibreProduct T (isTwoFibreProduct_algebraicSpaceStackSquare.{u, w} B S hS
           ξ.base.obj.left.property V'.property ξ.ambient.property V.obj.left.property hpb') hTw
         ((subsingleton_hom₂_algebraicSpaceStackFunctor_obj _ _).elim _ _) ha γ rfl }
@@ -580,7 +583,7 @@ and it is unique by faithfulness of that base change and invertibility of the co
 2-morphism of `φ`. -/
 @[stacks 0CJT "the projection of smooth lifts to the spaces-étale site is fibred in groupoids"]
 theorem isFiberedInGroupoids_proj :
-    (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).IsFiberedInGroupoids where
+    (CategoryTheory.Functor.IsFiberedInGroupoids (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _)) where
   exists_lift {V U} f ξ hξ := by
     subst hξ
     exact exists_hom_isHomLift ξ f
@@ -597,8 +600,8 @@ theorem isFiberedInGroupoids_proj :
 this is the hypothesis `hfib` of `AlgebraicGeometry.Stack.EtaleSmoothLift.isFiberedInGroupoids`,
 discharged by `AlgebraicGeometry.Stack.EtaleSmoothLift.isFiberedInGroupoids_proj`. -/
 theorem isFibredCategory_proj :
-    (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).IsFibredCategory :=
-  (Functor.isFibredCategory_iff_isFibered _).2 isFiberedInGroupoids_proj.isFibered
+    (CategoryTheory.Functor.IsFibredCategory (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _)) :=
+  (CategoryTheory.Functor.isFibredCategory_iff_isFibered _).2 isFiberedInGroupoids_proj.isFibered
 
 /-- **A morphism of smooth lifts with invertible base component has invertible ambient
 component**, with no hypothesis: this is the hypothesis `hiso` of
@@ -634,3 +637,4 @@ end EtaleSmoothLift
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

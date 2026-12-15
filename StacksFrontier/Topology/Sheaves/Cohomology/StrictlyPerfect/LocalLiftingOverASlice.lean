@@ -166,7 +166,7 @@ theorem exists_local_lift {Y : C} {M N P : SheafOfModules.{u} (R.over Y)} (f : M
   let k : free (R := R.over V) I ⟶ (overMap.{u} R g).obj P :=
     ((overMap.{u} R g).obj P).freeHomEquiv.symm τ
   have hk : k ≫ (overMap.{u} R g).map p =
-      (overMapFreeIso R g I).hom ≫ (overMap.{u} R g).map q := by
+      (Stacks.SheafOfModules.overMapFreeIso R g I).hom ≫ (overMap.{u} R g).map q := by
     apply ((overMap.{u} R g).obj N).freeHomEquiv.injective
     funext i
     rw [freeHomEquiv_comp_apply]
@@ -174,8 +174,8 @@ theorem exists_local_lift {Y : C} {M N P : SheafOfModules.{u} (R.over Y)} (f : M
     rw [Equiv.apply_symm_apply]
     change sectionsMap ((overMap.{u} R g).map p) (τ i) =
       ((overMap.{u} R g).obj N).unitHomEquiv
-        (ιFree i ≫ (overMapFreeIso R g I).hom ≫ (overMap.{u} R g).map q)
-    rw [ιFree_overMapFreeIso_hom'_assoc R g I i ((overMap.{u} R g).map q)]
+        (ιFree i ≫ (Stacks.SheafOfModules.overMapFreeIso R g I).hom ≫ (overMap.{u} R g).map q)
+    rw [Stacks.SheafOfModules.ιFree_overMapFreeIso_hom'_assoc R g I i ((overMap.{u} R g).map q)]
     apply PresheafOfModules.sections_ext
     intro W
     change p.val.app (op ((Over.map g).obj W.unop))
@@ -188,7 +188,7 @@ theorem exists_local_lift {Y : C} {M N P : SheafOfModules.{u} (R.over Y)} (f : M
     rw [hti, hsθ]
     exact (s i).property
       (Over.homMk W.unop.hom : (Over.map g).obj W.unop ⟶ Over.mk g).op
-  refine ⟨(overMap.{u} R g).map ρ.i ≫ (overMapFreeIso R g I).inv ≫ k, ?_⟩
+  refine ⟨(overMap.{u} R g).map ρ.i ≫ (Stacks.SheafOfModules.overMapFreeIso R g I).inv ≫ k, ?_⟩
   rw [Category.assoc, Category.assoc, hk, Iso.inv_hom_id_assoc, ← Functor.map_comp]
   congr 1
   rw [show q = ρ.r ≫ f from rfl, ← Category.assoc, ρ.retract, Category.id_comp]

@@ -166,15 +166,17 @@ out of `𝒪_X`, for which the object-level bridge is
 * [Stacks Project, Tag 01CE](https://stacks.math.columbia.edu/tag/01CE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.AffineAlgebraEquivalence
 open Stacks.RelativeSpec (AlgebraSheaf)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Algebraization (HasProperSupport)
 
@@ -195,7 +197,7 @@ than its hypotheses: the transition isomorphisms it yields are exactly the hypot
 of `AlgebraicGeometry.AdicFiniteAlgebraAlgebraization`, which the transport's own hypothesis list
 omits. See the module docstring. -/
 public theorem nonempty_algebraTransition_of_algebraPullback_iso
-    (A : Type u) [CommRing A] (I : Ideal A) {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+    (A : Type u) [CommRing A] (I : Ideal A) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
     (C : AlgebraSheaf X) (B : ∀ n : ℕ, AlgebraSheaf (adicBaseChange A I f n))
     (hC : ∀ n, Nonempty ((algebraPullback (pullback.fst f (adicThickeningι A I n))).obj C ≅ B n))
     (n : ℕ) :
@@ -224,13 +226,13 @@ nonexistence of a ring isomorphism between two concrete finite algebras; what ca
 discharged here is the *antecedent* of the transport, the Stacks 088E equivalence, which is also
 why the conclusion is stated as an implication. -/
 public theorem not_adicAlgebraStructureTransport_of_not_algebraTransition
-    (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f]
+    (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.LocallyOfFiniteType f]
     (h088F : (adicThickeningCompletionFunctor A I f).IsEquivalence)
     (B : ∀ n : ℕ, AlgebraSheaf (adicBaseChange A I f n)) (N : X.Modules)
-    (hN : _root_.SheafOfModules.IsCoherent.{u} N) (hNproper : HasProperSupport f N)
+    (hN : Root.SheafOfModules.IsCoherent.{u} N) (hNproper : HasProperSupport f N)
     (hiso : ∀ n, Nonempty
-      ((Scheme.Modules.pullback (pullback.fst f (adicThickeningι A I n))).obj N ≅
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (adicThickeningι A I n))).obj N ≅
         AlgebraSheaf.underlyingModule (B n)))
     (m : ℕ)
     (hbad : ¬ Nonempty
@@ -269,11 +271,11 @@ where that compatibility is now proved, from these two fields, by
 
 So the strengthening is of a *hypothesis*, in the direction the intended carrier already
 satisfies; no conclusion anywhere below is changed. -/
-public structure AlgebraPullbackModuleIso {T S : Scheme.{u}} (g : T ⟶ S) (E : AlgebraSheaf S)
+public structure AlgebraPullbackModuleIso {T S : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) (E : AlgebraSheaf S)
     where
   /-- The isomorphism of `𝒪_T`-modules itself. -/
   iso : AlgebraSheaf.underlyingModule ((algebraPullback g).obj E) ≅
-    (Scheme.Modules.pullback g).obj (AlgebraSheaf.underlyingModule E)
+    (AlgebraicGeometry.Scheme.Modules.pullback g).obj (AlgebraSheaf.underlyingModule E)
   /-- It intertwines the multiplication of the algebra pullback with the pullback of the
   multiplication of `E`, compared by [Stacks, Tag 01CD]. -/
   multiplication_comp_iso_hom :
@@ -283,14 +285,14 @@ public structure AlgebraPullbackModuleIso {T S : Scheme.{u}} (g : T ⟶ S) (E : 
             ((iso.hom, iso.hom) : (_, _) ⟶ (_, _)) ≫
         (Stacks.Tag01VSPullbackTensor.schemePullbackTensorIso g
             (AlgebraSheaf.underlyingModule E) (AlgebraSheaf.underlyingModule E)).inv ≫
-          (Scheme.Modules.pullback g).map
+          (AlgebraicGeometry.Scheme.Modules.pullback g).map
             (Stacks.RelativeSpec.AlgebraSheaf.multiplication E)
   /-- It intertwines the structure morphism of the algebra pullback with the pullback of the
   structure morphism of `E`. -/
   unitModuleMap_comp_iso_hom :
     Stacks.RelativeSpec.AlgebraSheaf.unitModuleMap ((algebraPullback g).obj E) ≫ iso.hom =
       (Stacks.AlgebraicGeometry.AffineBaseChange.pullbackUnitIso g).inv ≫
-        (Scheme.Modules.pullback g).map (Stacks.RelativeSpec.AlgebraSheaf.unitModuleMap E)
+        (AlgebraicGeometry.Scheme.Modules.pullback g).map (Stacks.RelativeSpec.AlgebraSheaf.unitModuleMap E)
 
 /-- **The system of Stacks 088F underlying a cartesian system of quasi-coherent algebra
 sheaves.** Its terms are the modules `ℳₙ = underlyingModule (B n)`, coherent by hypothesis; its
@@ -312,14 +314,14 @@ multiplicativity cannot be read off it (the note at
 `hom = underlyingModuleMap e.hom` by `rfl`, which is what
 `Stacks.RelativeSpec.AlgebraSheaf.multiplication_comp_underlyingModuleMap` consumes. -/
 public def adicAlgebraModuleSystem (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A)
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f]
-    (hpullback : ∀ {T S : Scheme.{u}} (g : T ⟶ S) (E : AlgebraSheaf S),
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.LocallyOfFiniteType f]
+    (hpullback : ∀ {T S : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) (E : AlgebraSheaf S),
       AlgebraSheaf.IsQuasicoherent E → AlgebraPullbackModuleIso g E)
     (B : ∀ n : ℕ, AlgebraSheaf (adicBaseChange A I f n))
     (hqc : ∀ n, AlgebraSheaf.IsQuasicoherent (B n))
     (hBtrans : ∀ n, Nonempty
       ((algebraPullback (adicBaseChangeSucc A I f n)).obj (B (n + 1)) ≅ B n))
-    (hMcoh : ∀ n, _root_.SheafOfModules.IsCoherent.{u} (AlgebraSheaf.underlyingModule (B n)))
+    (hMcoh : ∀ n, Root.SheafOfModules.IsCoherent.{u} (AlgebraSheaf.underlyingModule (B n)))
     (hM0 : HasProperSupport (pullback.snd f (adicThickeningι A I 0))
       (AlgebraSheaf.underlyingModule (B 0))) :
     AdicCoherentModuleSystem A I f where
@@ -350,15 +352,15 @@ full and faithful, and the counterexample of the module docstring of
 `StacksFrontier/AlgebraicGeometry/FormalGeometry/FiniteAlgebraAlgebraization.lean` shows the
 statement is false without them. -/
 public def AdicAlgebraStructureSystemTransport (A : Type u) [CommRing A] [IsNoetherianRing A]
-    (I : Ideal A) {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f] : Prop :=
+    (I : Ideal A) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.LocallyOfFiniteType f] : Prop :=
   (adicThickeningCompletionFunctor A I f).IsEquivalence →
-  ∀ (hpullback : ∀ {T S : Scheme.{u}} (g : T ⟶ S) (E : AlgebraSheaf S),
+  ∀ (hpullback : ∀ {T S : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) (E : AlgebraSheaf S),
       AlgebraSheaf.IsQuasicoherent E → AlgebraPullbackModuleIso g E)
     (B : ∀ n : ℕ, AlgebraSheaf (adicBaseChange A I f n))
     (hqc : ∀ n, AlgebraSheaf.IsQuasicoherent (B n))
     (hBtrans : ∀ n, Nonempty
       ((algebraPullback (adicBaseChangeSucc A I f n)).obj (B (n + 1)) ≅ B n))
-    (hMcoh : ∀ n, _root_.SheafOfModules.IsCoherent.{u} (AlgebraSheaf.underlyingModule (B n)))
+    (hMcoh : ∀ n, Root.SheafOfModules.IsCoherent.{u} (AlgebraSheaf.underlyingModule (B n)))
     (hM0 : HasProperSupport (pullback.snd f (adicThickeningι A I 0))
       (AlgebraSheaf.underlyingModule (B 0)))
     (P : Stacks.Algebraization.CoherentModulesProperOver f),
@@ -389,20 +391,20 @@ No tag attribute is attached, for the reason recorded at
 conditional on three named inputs. -/
 public theorem adicFiniteAlgebraAlgebraization_of_systemTransport
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
-    [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
+    [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     (h088F : (adicThickeningCompletionFunctor A I f).IsEquivalence)
-    (hpullback : ∀ {T S : Scheme.{u}} (g : T ⟶ S) (E : AlgebraSheaf S),
+    (hpullback : ∀ {T S : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) (E : AlgebraSheaf S),
       AlgebraSheaf.IsQuasicoherent E → AlgebraPullbackModuleIso g E)
     (halgstr : AdicAlgebraStructureSystemTransport A I f) :
     AdicFiniteAlgebraAlgebraization A I f := by
   intro B hqc hBfin hBtrans hB0
-  have hXnoeth : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have hXnoeth : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   -- the underlying modules of the given algebra sheaves, and their coherence
-  have hMcoh : ∀ n, _root_.SheafOfModules.IsCoherent.{u}
+  have hMcoh : ∀ n, Root.SheafOfModules.IsCoherent.{u}
       (AlgebraSheaf.underlyingModule (B n)) := by
     intro n
-    have : IsLocallyNoetherian (adicBaseChange A I f n) :=
+    have : AlgebraicGeometry.IsLocallyNoetherian (adicBaseChange A I f n) :=
       isLocallyNoetherian_of_isClosedImmersion (pullback.fst f (adicThickeningι A I n))
     exact Stacks.RelativeSpec.AlgebraSheaf.isCoherent_underlyingModule_of_isFinite (B n)
       (hqc n) (hBfin n)
@@ -421,7 +423,7 @@ public theorem adicFiniteAlgebraAlgebraization_of_systemTransport
   -- the algebra structure on the algebraization, from the repaired transport
   obtain ⟨C, ⟨eC⟩, hCpull⟩ := halgstr h088F hpullback B hqc hBtrans hMcoh hM0 P e
   -- the underlying module of `C` is coherent, hence `C` is quasi-coherent and finite
-  have hCcoh : _root_.SheafOfModules.IsCoherent.{u} (AlgebraSheaf.underlyingModule C) :=
+  have hCcoh : Root.SheafOfModules.IsCoherent.{u} (AlgebraSheaf.underlyingModule C) :=
     have := P.obj.property
     Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso (R := X.ringCatSheaf) eC
   have hCqc : AlgebraSheaf.IsQuasicoherent C :=
@@ -454,24 +456,24 @@ This is what puts the tensor square of `𝒩` in `Stacks.Algebraization.Coherent
 and so makes the Stacks 088F equivalence applicable to the multiplication `𝒩 ⊗ 𝒩 ⟶ 𝒩`; the
 multiplication of an algebra sheaf is stated for exactly this spelling of the tensor product, in
 `Stacks.RelativeSpec.AlgebraSheaf.multiplication`. -/
-public theorem hasProperSupport_tensorSheaf {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (F G : X.Modules)
-    (hF : _root_.SheafOfModules.IsCoherent.{u} F) (hG : _root_.SheafOfModules.IsCoherent.{u} G)
+public theorem hasProperSupport_tensorSheaf {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (F G : X.Modules)
+    (hF : Root.SheafOfModules.IsCoherent.{u} F) (hG : Root.SheafOfModules.IsCoherent.{u} G)
     (hFp : HasProperSupport f F) :
     HasProperSupport f ((((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj (F)).obj (G))) := by
   have := @SheafOfModules.tensorSheaf_isCoherent X.toRingedSpace F G hF hG
   have : ((((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj (F)).obj (G))).IsFiniteType :=
-    _root_.SheafOfModules.IsCoherent.isFiniteType (M := (((Stacks.SheafOfModules.Tensor.sheafTensor
+    Root.SheafOfModules.IsCoherent.isFiniteType (M := (((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj (F)).obj (G)))
   obtain ⟨Z, hZ, hZproper⟩ := hFp
-  refine ⟨⟨_root_.SheafOfModules.supp ((((Stacks.SheafOfModules.Tensor.sheafTensor
+  refine ⟨⟨SheafOfModules.supp ((((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj (F)).obj (G))),
-    _root_.SheafOfModules.isClosed_supp ((((Stacks.SheafOfModules.Tensor.sheafTensor
+    SheafOfModules.isClosed_supp ((((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj (F)).obj (G)))⟩, rfl, ?_⟩
   refine isProperOver_of_le f ?_ hZproper
-  change _root_.SheafOfModules.supp ((((Stacks.SheafOfModules.Tensor.sheafTensor
+  change SheafOfModules.supp ((((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj (F)).obj (G))) ≤ (Z : Set X)
   rw [hZ]
   intro x hx
@@ -484,8 +486,8 @@ out of the tensor square of its underlying module, so this is the object the des
 multiplication needs: the equivalence of `AlgebraicGeometry.adicThickeningCompletionFunctor` is an
 equivalence of `Stacks.Algebraization.CoherentModulesProperOver f`, and it moves a morphism only
 between objects of that category. -/
-public def tensorSquareProperOver {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
-    (N : X.Modules) (hN : _root_.SheafOfModules.IsCoherent.{u} N)
+public def tensorSquareProperOver {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
+    (N : X.Modules) (hN : Root.SheafOfModules.IsCoherent.{u} N)
     (hNp : HasProperSupport f N) : Stacks.Algebraization.CoherentModulesProperOver f :=
   ⟨⟨(((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj (N)).obj (N)),
@@ -496,8 +498,8 @@ public def tensorSquareProperOver {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFin
 `Stacks.Algebraization.CoherentModulesProperOver f`. Associativity of the multiplication is an
 equality of two morphisms out of this object, so faithfulness of the Stacks 088F equivalence
 applies to it only once it is known to lie in that category. -/
-public def tensorCubeProperOver {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
-    (N : X.Modules) (hN : _root_.SheafOfModules.IsCoherent.{u} N)
+public def tensorCubeProperOver {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
+    (N : X.Modules) (hN : Root.SheafOfModules.IsCoherent.{u} N)
     (hNp : HasProperSupport f N) : Stacks.Algebraization.CoherentModulesProperOver f :=
   ⟨⟨(((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj
@@ -523,10 +525,10 @@ systems itself: building it from the multiplications of the `B n` is where the m
 comparison `Stacks.RingedSpace.comparisonBifunctorIso` of Stacks 01CD and the compatibility of
 the thickening pullbacks with the transitions are needed. -/
 public theorem bijective_adicThickeningCompletionFunctor_map_tensorSquare
-    (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f]
+    (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.LocallyOfFiniteType f]
     (h088F : (adicThickeningCompletionFunctor A I f).IsEquivalence)
-    (N : X.Modules) (hN : _root_.SheafOfModules.IsCoherent.{u} N)
+    (N : X.Modules) (hN : Root.SheafOfModules.IsCoherent.{u} N)
     (hNp : HasProperSupport f N) :
     Function.Bijective
       ((adicThickeningCompletionFunctor A I f).map :
@@ -550,10 +552,10 @@ associativity of the multiplications of the `B n`, and the commutativity law lik
 `StacksFrontier/AlgebraicGeometry/FundamentalGroup/RestrictionEquivalenceOfCompletion.lean`, where
 the separating family is the tower of projections rather than this equivalence. -/
 public theorem injective_adicThickeningCompletionFunctor_map_tensorCube
-    (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f]
+    (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.LocallyOfFiniteType f]
     (h088F : (adicThickeningCompletionFunctor A I f).IsEquivalence)
-    (N : X.Modules) (hN : _root_.SheafOfModules.IsCoherent.{u} N)
+    (N : X.Modules) (hN : Root.SheafOfModules.IsCoherent.{u} N)
     (hNp : HasProperSupport f N) :
     Function.Injective
       ((adicThickeningCompletionFunctor A I f).map :
@@ -569,3 +571,4 @@ end Tensor
 end AlgebraicGeometry
 
 end
+end Stacks

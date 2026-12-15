@@ -38,7 +38,7 @@ about that comparison map, which is where the abstract base change and compositi
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -63,8 +63,8 @@ variable {X Y : Scheme.{u}} (q : X ⟶ Y)
 projection-formula maps of [Stacks, Tag 08EU] built from the tensor comparison of `Lq^*` are. -/
 instance isIso_projectionMap_quasiCoherentDerivedAdjunction (K : quasiCoherentDerivedCategory Y)
     (E : quasiCoherentDerivedCategory X) :
-    IsIso ((quasiCoherentDerivedAdjunction q (isQuasicoherent_homology_derivedPullback' q)
-      hpush).projectionMap K E) :=
+    IsIso ((CategoryTheory.Adjunction.projectionMap (quasiCoherentDerivedAdjunction q (isQuasicoherent_homology_derivedPullback' q)
+      hpush) K E)) :=
   isIso_projectionMap_of_isIso_projectionFormulaMap q hpush _
     (quasiCoherentDerivedPullbackTensorIso_hom_app q) K E
 
@@ -80,7 +80,7 @@ private lemma isIso_comp₅_iff {C : Type*} [Category C] {A B C' D E F : C} (a :
 section BaseChange
 
 variable {U X V Y : Scheme.{u}} (j' : U ⟶ X) (f' : U ⟶ V) (f : X ⟶ Y) (j : V ⟶ Y)
-  [IsOpenImmersion j] [IsNoetherian Y] [IsProper f]
+  [IsOpenImmersion j] [AlgebraicGeometry.IsNoetherian Y] [IsProper f]
 
 /-- **Invertibility of the comparison map is compatible with restriction to an open of the
 base** ([Stacks, Tag 0B6P] read through [Stacks, Tag 0A9P]): for `Y` Noetherian, `f` proper and
@@ -105,17 +105,17 @@ theorem isIso_map_comparisonMap_baseChange_iff (sq : IsPullback j' f' f j)
     haveI : IsProper f' := MorphismProperty.of_isPullback sq inferInstance
     haveI := isNoetherian_of_isProper f'
     IsIso (H.map ((quasiCoherentDerivedPullback' j').map
-        ((quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
-          (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).comparisonMap
+        ((CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
+          (isQuasicoherent_homology_derivedPushforward_of_qcqs f))
           (twistedInverseImageAdjunction f
-            (isQuasicoherent_homology_derivedPushforward_of_qcqs f)) K L))) ↔
-      IsIso (H.map ((quasiCoherentDerivedAdjunction f'
+            (isQuasicoherent_homology_derivedPushforward_of_qcqs f)) K L)))) ↔
+      IsIso (H.map ((CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction f'
           (isQuasicoherent_homology_derivedPullback' f')
-          (isQuasicoherent_homology_derivedPushforward_of_qcqs f')).comparisonMap
+          (isQuasicoherent_homology_derivedPushforward_of_qcqs f'))
           (twistedInverseImageAdjunction f'
             (isQuasicoherent_homology_derivedPushforward_of_qcqs f'))
           ((quasiCoherentDerivedPullback' j).obj K)
-          ((quasiCoherentDerivedPullback' j).obj L))) := by
+          ((quasiCoherentDerivedPullback' j).obj L)))) := by
   have : IsOpenImmersion j' := MorphismProperty.of_isPullback sq.flip inferInstance
   have := isNoetherian_of_isProper f
   have : IsProper f' := MorphismProperty.of_isPullback sq inferInstance
@@ -145,8 +145,8 @@ theorem isIso_map_comparisonMap_baseChange_iff (sq : IsPullback j' f' f j)
     (quasiCoherentDerivedPullbackCompIso f' j)
     (quasiCoherentDerivedPullbackCompIso j' f ≪≫ quasiCoherentDerivedPullbackCongr sq.w)
     (Stacks.CategoryTheory.BaseChange.squareComposite_δ_compat _ _
-      (NatTrans.IsMonoidal.δ_comp_tensorHom (quasiCoherentDerivedPullbackCompIso f' j).hom)
-      (NatTrans.IsMonoidal.δ_comp_tensorHom
+      (CategoryTheory.NatTrans.IsMonoidal.δ_comp_tensorHom (quasiCoherentDerivedPullbackCompIso f' j).hom)
+      (CategoryTheory.NatTrans.IsMonoidal.δ_comp_tensorHom
         (quasiCoherentDerivedPullbackCompIso j' f ≪≫ quasiCoherentDerivedPullbackCongr sq.w).hom))
     (twistedInverseImageAdjunction f (isQuasicoherent_homology_derivedPushforward_of_qcqs f))
     (twistedInverseImageAdjunction f' (isQuasicoherent_homology_derivedPushforward_of_qcqs f'))
@@ -167,10 +167,10 @@ tensor product of `D_QCoh` and the right unitor — are isomorphisms. -/
 theorem isIso_upperShriekCompareWithPullback_iff (K : quasiCoherentDerivedCategory Y.left) :
     IsIso (upperShriekCompareWithPullbackCanonical f j K) ↔
       IsIso ((quasiCoherentDerivedPullback' j.immersion).map
-        ((quasiCoherentDerivedAdjunction j.toBase (isQuasicoherent_homology_derivedPullback' _)
-          (isQuasicoherent_homology_derivedPushforward_of_qcqs j.toBase)).comparisonMap
+        ((CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction j.toBase (isQuasicoherent_homology_derivedPullback' _)
+          (isQuasicoherent_homology_derivedPushforward_of_qcqs j.toBase))
           (twistedInverseImageAdjunction j.toBase
-            (isQuasicoherent_homology_derivedPushforward_of_qcqs j.toBase))
+            (isQuasicoherent_homology_derivedPushforward_of_qcqs j.toBase)))
           K (derivedStructureSheaf Y.left))) := by
   have e := compareWithPullbackTensor_eq_comparisonMap j.toBase
     (isQuasicoherent_homology_derivedPushforward_of_qcqs j.toBase)

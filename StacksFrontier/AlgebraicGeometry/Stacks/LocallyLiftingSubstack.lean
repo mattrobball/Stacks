@@ -69,21 +69,23 @@ is representable by algebraic spaces by the bootstrap theorem Stacks 04S6, and S
 * [Stacks Project, Tag 06FI](https://stacks.math.columbia.edu/tag/06FI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : AlgebraicStacks.{u, w} B S hS}
-  {𝒰 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒰 ⟶ 𝒳.val)
+  {𝒰 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒰 ⟶ 𝒳.val)
 
 /-- The sieve of the arrows along which an object of `𝒳` lifts to `f`. -/
 def liftingSieve (ξ : 𝒳.val.val.obj) : Sieve (𝒳.val.val.p.obj ξ) where
-  arrows V k := ∃ (z : 𝒰.val.obj) (φ : (CatFiberedInGroupoids.homFunctor f).obj z ⟶ ξ),
+  arrows V k := ∃ (z : 𝒰.val.obj) (φ : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj z ⟶ ξ),
     𝒳.val.val.p.IsHomLift k φ
   downward_closed := by
     rintro V W k ⟨z, φ, hφ⟩ g
@@ -91,9 +93,9 @@ def liftingSieve (ξ : 𝒳.val.val.obj) : Sieve (𝒳.val.val.p.obj ξ) where
       rw [← IsHomLift.domain_eq 𝒳.val.val.p k φ]
       exact (Functor.congr_obj f.hom.w z).symm
     obtain ⟨z', ψ, hψ⟩ := 𝒰.property.exists_lift g z hz
-    refine ⟨z', (CatFiberedInGroupoids.homFunctor f).map ψ ≫ φ, ?_⟩
-    have : 𝒳.val.val.p.IsHomLift g ((CatFiberedInGroupoids.homFunctor f).map ψ) :=
-      Functor.isHomLift_map_of_comp_eq f.hom.w g ψ
+    refine ⟨z', (CategoryTheory.CatFiberedInGroupoids.homFunctor f).map ψ ≫ φ, ?_⟩
+    have : 𝒳.val.val.p.IsHomLift g ((CategoryTheory.CatFiberedInGroupoids.homFunctor f).map ψ) :=
+      CategoryTheory.Functor.isHomLift_map_of_comp_eq f.hom.w g ψ
     infer_instance
 
 /-- The objects of `𝒳` which lift to `f` locally for the fppf topology. -/
@@ -116,7 +118,7 @@ theorem locallyLifts_of_hom {a b : 𝒳.val.val.obj} (m : a ⟶ b) (hb : Locally
 
 /-- The image of an object of `𝒰` lifts locally, along the maximal sieve. -/
 theorem locallyLifts_obj (z : 𝒰.val.obj) :
-    LocallyLifts f ((CatFiberedInGroupoids.homFunctor f).obj z) :=
+    LocallyLifts f ((CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj z) :=
   (BigFppfOver.topology B S hS).covering_of_eq_top
     (Sieve.id_mem_iff_eq_top.1 ⟨z, 𝟙 _, inferInstance⟩)
 
@@ -124,18 +126,18 @@ theorem locallyLifts_obj (z : 𝒰.val.obj) :
 locally lifts locally. -/
 theorem locallyLifts_locallyClosed :
     haveI : 𝒳.val.val.p.IsPreFibered := 𝒳.val.property.isFibered.toIsPreFibered
-    Functor.LocallyClosed 𝒳.val.val.p (LocallyLifts f) (BigFppfOver.topology B S hS) := by
+    CategoryTheory.Functor.LocallyClosed 𝒳.val.val.p (LocallyLifts f) (BigFppfOver.topology B S hS) := by
   have : 𝒳.val.val.p.IsFibered := 𝒳.val.property.isFibered
   intro U ι Uᵢ fᵢ hcov x hx
   obtain ⟨x, rfl⟩ := x
-  refine Functor.isoOverId_of_prop ?_
+  refine CategoryTheory.Functor.isoOverId_of_prop ?_
   refine (BigFppfOver.topology B S hS).transitive hcov _ ?_
   rintro W g ⟨W', h, g', ⟨i⟩, rfl⟩
   rw [Sieve.pullback_comp]
   refine (BigFppfOver.topology B S hS).pullback_stable h ?_
   obtain ⟨y', hy', e, he⟩ := hx i
   have hy := locallyLifts_of_hom e.hom hy'
-  set y := Functor.pullbackFiber 𝒳.val.val.p ⟨x, rfl⟩ (fᵢ i)
+  set y := CategoryTheory.Functor.pullbackFiber 𝒳.val.val.p ⟨x, rfl⟩ (fᵢ i)
   have hyU : 𝒳.val.val.p.obj y.val = Uᵢ i := y.property
   refine (BigFppfOver.topology B S hS).superset_covering ?_
     ((BigFppfOver.topology B S hS).pullback_stable (eqToHom hyU.symm) hy)
@@ -150,9 +152,9 @@ theorem locallyLifts_locallyClosed :
 variable (f) in
 /-- **The full subcategory of objects lifting locally to `f` is a stack**, by Stacks 04TU. -/
 theorem isStack_locallyLifts :
-    (fullSubcategoryBased 𝒳 (LocallyLifts f)).p.IsStack (BigFppfOver.topology B S hS) :=
-  Functor.IsStack.fullSubcategory 𝒳.val.val.p _ 𝒳.property.2.1.1 (LocallyLifts f)
-    (fun _ φ _ hx => Functor.isoOverId_of_prop (locallyLifts_of_hom φ hx))
+    (CategoryTheory.Functor.IsStack (fullSubcategoryBased 𝒳 (LocallyLifts f)).p (BigFppfOver.topology B S hS)) :=
+  CategoryTheory.Functor.IsStack.fullSubcategory 𝒳.val.val.p _ 𝒳.property.2.1.1 (LocallyLifts f)
+    (fun _ φ _ hx => CategoryTheory.Functor.isoOverId_of_prop (locallyLifts_of_hom φ hx))
     locallyLifts_locallyClosed
 
 section Diagonal
@@ -162,8 +164,8 @@ variable (𝒳) in
 fibred in groupoids over the big fppf site of `S`. -/
 abbrev fullSubcategoryCFG {P : ObjectProperty 𝒳.val.val.obj}
     (hP : ∀ {a b : 𝒳.val.val.obj}, (a ⟶ b) → P b → P a) :
-    CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk (fullSubcategoryBased 𝒳 P)
+    CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk (fullSubcategoryBased 𝒳 P)
     (isFiberedInGroupoids_fullSubcategoryBased 𝒳 hP)
 
 variable (𝒳) in
@@ -180,21 +182,21 @@ theorem hasRepresentableDiagonal_fullSubcategoryBased {P : ObjectProperty 𝒳.v
   have : 𝒳.val.val.p.IsFibered := 𝒳.val.property.isFibered
   intro U x y
   let ι := fullSubcategoryBasedInclusion 𝒳 P
-  have hF : Functor.IsFibredOneMorphism (fullSubcategoryCFG 𝒳 hP).val.p 𝒳.val.val.p
+  have hF : CategoryTheory.Functor.IsFibredOneMorphism (fullSubcategoryCFG 𝒳 hP).val.p 𝒳.val.val.p
       ι.toFunctor :=
     { comp_eq := ι.w
       map_isStronglyCartesian := fun f _ _ φ _ => by
         have : 𝒳.val.val.p.IsHomLift f (ι.toFunctor.map φ) :=
-          Functor.isHomLift_map_of_comp_eq (p := (fullSubcategoryCFG 𝒳 hP).val.p) ι.w f φ
+          CategoryTheory.Functor.isHomLift_map_of_comp_eq (p := (fullSubcategoryCFG 𝒳 hP).val.p) ι.w f φ
         exact 𝒳.val.property.isStronglyCartesian_homLift f (ι.toFunctor.map φ) }
   have : ι.toFunctor.Full := ObjectProperty.full_ι P
   have : ι.toFunctor.Faithful := ObjectProperty.faithful_ι P
-  let e : (fullSubcategoryCFG 𝒳 hP).val.p.isomPresheaf x y ⋙ uliftFunctor.{u, u} ≅
-      𝒳.val.val.p.isomPresheaf ((Functor.fiberFunctorOfCompEq hF.comp_eq U).obj x)
-        ((Functor.fiberFunctorOfCompEq hF.comp_eq U).obj y) :=
+  let e : (CategoryTheory.Functor.isomPresheaf (fullSubcategoryCFG 𝒳 hP).val.p x y) ⋙ uliftFunctor.{u, u} ≅
+      (CategoryTheory.Functor.isomPresheaf 𝒳.val.val.p ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq U).obj x)
+        ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq U).obj y)) :=
     liftedIsomPresheafIso hF (fullSubcategoryCFG 𝒳 hP).property 𝒳.val.property x y
-  obtain ⟨F, hFalg, ⟨e'⟩⟩ := h𝒳 U ((Functor.fiberFunctorOfCompEq hF.comp_eq U).obj x)
-    ((Functor.fiberFunctorOfCompEq hF.comp_eq U).obj y)
+  obtain ⟨F, hFalg, ⟨e'⟩⟩ := h𝒳 U ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq U).obj x)
+    ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq U).obj y)
   exact ⟨F, hFalg, ⟨e' ≪≫ Functor.isoWhiskerLeft _ uliftFunctorTrivial.{u} ≪≫
     Functor.rightUnitor _ ≪≫ (Functor.isoWhiskerLeft (Over.iteratedSliceBackward U).op e).symm ≪≫
     (Functor.associator _ _ _).symm⟩⟩
@@ -206,7 +208,7 @@ section Lift
 variable (f)
 
 /-- The full subcategory of objects lifting locally to `f`, as a category fibred in groupoids. -/
-abbrev locallyLiftingCFG : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+abbrev locallyLiftingCFG : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
   fullSubcategoryCFG 𝒳 (P := LocallyLifts f) locallyLifts_of_hom
 
 /-- The inclusion of the objects lifting locally to `f`. -/
@@ -216,7 +218,7 @@ abbrev locallyLiftingInclusion : locallyLiftingCFG f ⟶ 𝒳.val :=
 /-- The factorization of `f` through the objects lifting locally to it. -/
 abbrev toLocallyLifting : 𝒰 ⟶ locallyLiftingCFG f :=
   Bicategory.InducedBicategory.mkHom
-    { toFunctor := ObjectProperty.lift _ (CatFiberedInGroupoids.homFunctor f) locallyLifts_obj
+    { toFunctor := ObjectProperty.lift _ (CategoryTheory.CatFiberedInGroupoids.homFunctor f) locallyLifts_obj
       w := f.hom.w }
 
 /-- The factorization `toLocallyLifting f` composed with the inclusion `locallyLiftingInclusion f`
@@ -238,8 +240,8 @@ theorem isHomLift_restrict {P : ObjectProperty 𝒳.val.val.obj} {a b : P.FullSu
 variable (f)
 
 /-- The canonical self-intersection square of `f` over `𝒳`. -/
-abbrev selfSquare : Bicategory.TwoCommSq f f :=
-  CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f f
+abbrev selfSquare : CategoryTheory.Bicategory.TwoCommSq f f :=
+  CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f f
 
 /-- The filler of the self-intersection square of `f`, lifted through the fully faithful
 inclusion of the objects lifting locally to `f`. -/
@@ -247,12 +249,12 @@ noncomputable def liftedSelfIso :
     (selfSquare f).fst ≫ toLocallyLifting f ≅ (selfSquare f).snd ≫ toLocallyLifting f :=
   Bicategory.InducedBicategory.isoMk (BasedNatIso.mkNatIso
     (((ObjectProperty.fullyFaithfulι (LocallyLifts f)).whiskeringRight _).preimageIso
-      (CatFiberedInGroupoids.underlyingIso (selfSquare f).iso))
+      (CategoryTheory.CatFiberedInGroupoids.underlyingIso (selfSquare f).iso))
     (fun t => isHomLift_restrict _ _ ((selfSquare f).iso.hom.hom.isHomLift' t)))
 
 /-- The self-intersection square of `f` read over the objects lifting locally to `f`. -/
 noncomputable def liftedSelfSquare :
-    Bicategory.TwoCommSq (toLocallyLifting f) (toLocallyLifting f) where
+    CategoryTheory.Bicategory.TwoCommSq (toLocallyLifting f) (toLocallyLifting f) where
   pt := (selfSquare f).pt
   fst := (selfSquare f).fst
   snd := (selfSquare f).snd
@@ -261,19 +263,19 @@ noncomputable def liftedSelfSquare :
 /-- The comparison of the lifted square with the canonical 2-fibre product over the objects
 lifting locally to `f` is an equivalence. -/
 theorem isEquivalence_liftLiftedSelfSquare :
-    (CatFiberedInGroupoids.liftTwoFibreProductSquare.{u, u, u + 1, u + 1} (toLocallyLifting f)
+    (CategoryTheory.CatFiberedInGroupoids.liftTwoFibreProductSquare.{u, u, u + 1, u + 1} (toLocallyLifting f)
       (toLocallyLifting f) (liftedSelfSquare f)).hom.toFunctor.IsEquivalence := by
-  set L := (CatFiberedInGroupoids.liftTwoFibreProductSquare.{u, u, u + 1, u + 1}
+  set L := (CategoryTheory.CatFiberedInGroupoids.liftTwoFibreProductSquare.{u, u, u + 1, u + 1}
     (toLocallyLifting f) (toLocallyLifting f) (liftedSelfSquare f)).hom.toFunctor
   have hfaith : L.Faithful := by
     refine ⟨fun {t t'} m m' h => ?_⟩
-    have ha := congrArg TwoFibreProductOver.Hom.a h
-    have hb := congrArg TwoFibreProductOver.Hom.b h
-    exact TwoFibreProductOver.Hom.ext' ha hb
+    have ha := congrArg CategoryTheory.TwoFibreProductOver.Hom.a h
+    have hb := congrArg CategoryTheory.TwoFibreProductOver.Hom.b h
+    exact CategoryTheory.TwoFibreProductOver.Hom.ext' ha hb
   have hfull : L.Full := by
     refine ⟨fun {t t'} Φ => ?_⟩
     refine ⟨{ hbase := Φ.hbase, a := Φ.a, b := Φ.b, ha := Φ.ha, hb := Φ.hb, w := ?_ },
-      TwoFibreProductOver.Hom.ext' rfl rfl⟩
+      CategoryTheory.TwoFibreProductOver.Hom.ext' rfl rfl⟩
     exact congrArg (fun φ => φ.hom) Φ.w
   have hess : L.EssSurj := by
     refine ⟨fun s => ?_⟩
@@ -298,11 +300,11 @@ variable (f)
 /-- The lifted self-intersection square is a 2-fibre product over the objects lifting locally to
 `f`. -/
 noncomputable def isTwoFibreProduct_liftedSelfSquare :
-    Bicategory.IsTwoFibreProduct (liftedSelfSquare f) :=
-  Bicategory.isTwoFibreProduct_of_isEquivalence_to
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    CategoryTheory.Bicategory.IsTwoFibreProduct (liftedSelfSquare f) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       (toLocallyLifting f) (toLocallyLifting f))
-    (CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u, u + 1, u + 1}
       (toLocallyLifting f) (toLocallyLifting f) (liftedSelfSquare f))
     (isEquivalence_liftLiftedSelfSquare f)
 
@@ -369,7 +371,7 @@ theorem isRepresentableByAlgebraicSpaces_locallyLiftingInclusion
   have hWstack := isStack_of_isRepresentableByAlgebraicSpaces B S hS q hq (isStack_locallyLifts f)
   have : (fullSubcategoryBasedInclusion 𝒳 (LocallyLifts f)).toFunctor.Faithful :=
     ObjectProperty.faithful_ι _
-  have hWset := Functor.isStackInSetoids_structureFunctor (BigFppfOver.topology B S hS)
+  have hWset := CategoryTheory.Functor.isStackInSetoids_structureFunctor (BigFppfOver.topology B S hS)
     (locallyLiftingCFG f).property
     (isStackInSetoids_of_isRepresentableByAlgebraicSpace B S hS _
       (isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS V)) hWstack
@@ -434,11 +436,11 @@ variable (f)
 /-- The diagonal of the self-intersection of `f`: the tautological object `(z, z, 𝟙)`. -/
 abbrev selfSquareDiagonal : 𝒰 ⟶ (selfSquare f).pt :=
   Bicategory.InducedBicategory.mkHom
-    { toFunctor := TwoFibreProductOver.lift 𝒰.val.p 𝒰.val.p 𝒳.val.val.p
-        (CatFiberedInGroupoids.homFunctor f) (CatFiberedInGroupoids.homFunctor f) 𝒰.val.p
+    { toFunctor := CategoryTheory.TwoFibreProductOver.lift 𝒰.val.p 𝒰.val.p 𝒳.val.val.p
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f) (CategoryTheory.CatFiberedInGroupoids.homFunctor f) 𝒰.val.p
         (𝟭 _) (𝟭 _) (Functor.id_comp _) (Functor.id_comp _) (Iso.refl _)
         (fun w => IsHomLift.id (f.hom.w_obj w))
-      w := TwoFibreProductOver.lift_comp_structureFunctor .. }
+      w := CategoryTheory.TwoFibreProductOver.lift_comp_structureFunctor .. }
 
 /-- The diagonal is a section of the first projection. -/
 theorem selfSquareDiagonal_comp_fst : selfSquareDiagonal f ≫ (selfSquare f).fst = 𝟙 𝒰 := rfl
@@ -470,7 +472,7 @@ theorem exists_isAlgebraicStack_locallyLifts_of_fieldSpectrum (𝒳 : AlgebraicS
   obtain ⟨R, hR, ⟨eR⟩⟩ := isRepresentableByAlgebraicSpace_twoFibreProduct B S hS 𝒳.val
     (schemeFibredCategory B S hS F.base) (schemeFibredCategory B S hS F.base) f.hom.hom
     f.hom.hom hf h𝒰
-  let eU := PresheafOfCategories.sliceElementsEquivalenceOver F.base
+  let eU := CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver F.base
   obtain ⟨hrep, hlfp'⟩ := hlfp
   have hU := isAlgebraicSpace_yoneda B S hS F.base
   have hflat : ∃ h, HasRelativeProperty.{u, u, u + 1, u} B S hS
@@ -515,10 +517,10 @@ theorem exists_isResidualGerbeAt_of_fieldSpectrum (𝒳 : AlgebraicStacks.{u, w}
       IsResidualGerbeAt B S hS 𝒳 (AlgebraicStacks.pointsMap B S hS f q) P := by
   obtain ⟨hP, g, hg, hglfp, hgsurj, hgflat⟩ :=
     exists_isAlgebraicStack_locallyLifts_of_fieldSpectrum 𝒳 F f hlfp
-  have hfull : (CatFiberedInGroupoids.homFunctor
+  have hfull : (CategoryTheory.CatFiberedInGroupoids.homFunctor
       (fullSubcategoryInclusion 𝒳 (LocallyLifts f.hom) hP).hom).Full :=
     ObjectProperty.full_ι _
-  have hfaith : (CatFiberedInGroupoids.homFunctor
+  have hfaith : (CategoryTheory.CatFiberedInGroupoids.homFunctor
       (fullSubcategoryInclusion 𝒳 (LocallyLifts f.hom) hP).hom).Faithful :=
     ObjectProperty.faithful_ι _
   have hcomp : ∀ q', AlgebraicStacks.pointsMap B S hS
@@ -548,3 +550,4 @@ end Assembly
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

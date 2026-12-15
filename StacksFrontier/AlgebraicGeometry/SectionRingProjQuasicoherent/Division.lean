@@ -318,16 +318,16 @@ variable (F : X.Modules)
 `Γ_*(X, ℱ, L)_{(a)}` maps to `Γ(U, ℱ)`, by sending `t / aⁿ` to the unique section `u` with
 `aⁿ u = t|_U`. -/
 def localDivision {d : ℕ} (a : powSections L d) {U : X.Opens} (hU : U ≤ nvOpen L a) :
-    GradedModuleDegreeZeroLocalization (grading L) (Stacks.TwistedSections.moduleGrading F L)
+    GradedModuleDegreeZeroLocalization (AmpleFiniteAvoidance.grading L) (Stacks.TwistedSections.moduleGrading F L)
       (DirectSum.of (powSections L) d a) →+ Γ(F, U) :=
-  Stacks.SheafOfModules.degreeZeroLocalizationLiftOfDegree (grading L)
+  Stacks.SheafOfModules.degreeZeroLocalizationLiftOfDegree (AmpleFiniteAvoidance.grading L)
     (Stacks.TwistedSections.moduleGrading F L) (Stacks.ExternalGrading.of_mem_summand d a)
     (numer L F a hU) (fun n k x hx => numer_pow_smul L F a hU n k x hx)
 
 /-- **The value of the division on a fraction** `t / aⁿ`. -/
 theorem localDivision_fraction {d : ℕ} (a : powSections L d) {U : X.Opens}
     (hU : U ≤ nvOpen L a)
-    (z : GradedModuleDegreeZeroLocalization (grading L) (Stacks.TwistedSections.moduleGrading F L)
+    (z : GradedModuleDegreeZeroLocalization (AmpleFiniteAvoidance.grading L) (Stacks.TwistedSections.moduleGrading F L)
       (DirectSum.of (powSections L) d a))
     (n : ℕ) (t : twistSections F L (n * d))
     (hz : (z : LocalizedModule.Away (DirectSum.of (powSections L) d a) (twistModule F L)) =
@@ -338,14 +338,14 @@ theorem localDivision_fraction {d : ℕ} (a : powSections L d) {U : X.Opens}
       (divEquiv L F a hU n).symm
         (unitSec (Stacks.TwistedSections.twistCongr (Nat.mul_comm n d) t) U) := by
   rw [localDivision, Stacks.SheafOfModules.degreeZeroLocalizationLiftOfDegree_fraction
-    (grading L) (Stacks.TwistedSections.moduleGrading F L)
+    (AmpleFiniteAvoidance.grading L) (Stacks.TwistedSections.moduleGrading F L)
     (Stacks.ExternalGrading.of_mem_summand d a) _ _ z n _ ⟨t, rfl⟩ hz, numer_of]
 
 /-- **The characterization of the division**: on a fraction `t / aⁿ`, multiplying the value by
 `aⁿ` gives back `t|_U`. -/
 theorem powMul_app_localDivision {d : ℕ} (a : powSections L d) {U : X.Opens}
     (hU : U ≤ nvOpen L a)
-    (z : GradedModuleDegreeZeroLocalization (grading L) (Stacks.TwistedSections.moduleGrading F L)
+    (z : GradedModuleDegreeZeroLocalization (AmpleFiniteAvoidance.grading L) (Stacks.TwistedSections.moduleGrading F L)
       (DirectSum.of (powSections L) d a))
     (n : ℕ) (t : twistSections F L (n * d))
     (hz : (z : LocalizedModule.Away (DirectSum.of (powSections L) d a) (twistModule F L)) =
@@ -360,12 +360,12 @@ theorem powMul_app_localDivision {d : ℕ} (a : powSections L d) {U : X.Opens}
 /-- **The division is compatible with shrinking the open.** -/
 theorem map_localDivision {d : ℕ} (a : powSections L d) {U V : X.Opens} (hU : U ≤ nvOpen L a)
     (i : V ⟶ U)
-    (z : GradedModuleDegreeZeroLocalization (grading L) (Stacks.TwistedSections.moduleGrading F L)
+    (z : GradedModuleDegreeZeroLocalization (AmpleFiniteAvoidance.grading L) (Stacks.TwistedSections.moduleGrading F L)
       (DirectSum.of (powSections L) d a)) :
     F.presheaf.map i.op (localDivision L F a hU z) =
       localDivision L F a ((leOfHom i).trans hU) z := by
   obtain ⟨n, x, hx, hz⟩ := Stacks.SheafOfModules.degreeZeroLocalization_exists_fraction_of_degree
-    (grading L) (Stacks.TwistedSections.moduleGrading F L)
+    (AmpleFiniteAvoidance.grading L) (Stacks.TwistedSections.moduleGrading F L)
     (Stacks.ExternalGrading.of_mem_summand d a) z
   obtain ⟨t, rfl⟩ := Stacks.TwistedSections.mem_moduleGrading_natCast_iff.mp hx
   rw [localDivision_fraction L F a hU z n t hz,
@@ -405,10 +405,10 @@ theorem of_comp_eqToHom {i j : ℕ} (h : i = j) (x : powSections L i) :
 /-- **The ratio property of the chart ring map**: the value `c` of the chart ring map of Stacks
 Tag 01PZ on the fraction `r / aᵐ` satisfies `c · aᵐ|_U = r|_U`. -/
 theorem chartRingMap_smul_unitSec_powSec {d : ℕ} (a : powSections L d) {U : X.Opens}
-    (hU : U ≤ nvOpen L a) (m : ℕ) (r : sectionRing L) (hr : r ∈ grading L (m • d))
+    (hU : U ≤ nvOpen L a) (m : ℕ) (r : sectionRing L) (hr : r ∈ AmpleFiniteAvoidance.grading L (m • d))
     (ρ : powSections L (m • d)) (hρ : DirectSum.of (powSections L) (m • d) ρ = r) :
     Stacks.SectionRingChartMap.chartRingMap L a hU
-        (HomogeneousLocalization.Away.mk (grading L)
+        (HomogeneousLocalization.Away.mk (AmpleFiniteAvoidance.grading L)
           (Stacks.ExternalGrading.of_mem_summand d a) m r hr) •
         unitSec (powSec L a m) U =
       unitSec (ρ ≫ eqToHom (congrArg (natTensorPow L) (by rw [smul_eq_mul, Nat.mul_comm] :
@@ -420,7 +420,7 @@ theorem chartRingMap_smul_unitSec_powSec {d : ℕ} (a : powSections L d) {U : X.
       DirectSum.of (powSections L) d a * r := by
     rw [ht₁def, of_comp_eqToHom L hdeg, Stacks.SectionRingChartMap.of_mul_eq, hρ]
   set c := Stacks.SectionRingChartMap.chartRingMap L a hU
-    (HomogeneousLocalization.Away.mk (grading L)
+    (HomogeneousLocalization.Away.mk (AmpleFiniteAvoidance.grading L)
       (Stacks.ExternalGrading.of_mem_summand d a) m r hr) with hc
   have hratio : c • unitSec (powSec L a (m + 1)) U = unitSec t₁ U := by
     rw [hc, Stacks.SectionRingChartMap.chartRingMap_mk_eq_numMap L a hU m r hr t₁ ht₁,
@@ -457,11 +457,11 @@ theorem chartRingMap_smul_unitSec_powSec {d : ℕ} (a : powSections L d) {U : X.
 
 /-- **The numerator maps are semilinear over the chart ring map of Stacks Tag 01PZ.** -/
 theorem numer_smul {d : ℕ} (a : powSections L d) {U : X.Opens} (hU : U ≤ nvOpen L a)
-    (m n : ℕ) (r : sectionRing L) (x : twistModule F L) (hr : r ∈ grading L (m • d))
+    (m n : ℕ) (r : sectionRing L) (x : twistModule F L) (hr : r ∈ AmpleFiniteAvoidance.grading L (m • d))
     (hx : x ∈ Stacks.TwistedSections.moduleGrading F L ((n * d : ℕ) : ℤ)) :
     numer L F a hU (m + n) (r • x) =
       Stacks.SectionRingChartMap.chartRingMap L a hU
-          (HomogeneousLocalization.Away.mk (grading L)
+          (HomogeneousLocalization.Away.mk (AmpleFiniteAvoidance.grading L)
             (Stacks.ExternalGrading.of_mem_summand d a) m r hr) •
         numer L F a hU n x := by
   obtain ⟨t, rfl⟩ := Stacks.TwistedSections.mem_moduleGrading_natCast_iff.mp hx
@@ -469,7 +469,7 @@ theorem numer_smul {d : ℕ} (a : powSections L d) {U : X.Opens} (hU : U ≤ nvO
   have hratio := chartRingMap_smul_unitSec_powSec L a hU m r ⟨ρ, hρ⟩ ρ hρ
   subst hρ
   set c := Stacks.SectionRingChartMap.chartRingMap L a hU
-    (HomogeneousLocalization.Away.mk (grading L)
+    (HomogeneousLocalization.Away.mk (AmpleFiniteAvoidance.grading L)
       (Stacks.ExternalGrading.of_mem_summand d a) m (DirectSum.of (powSections L) (m • d) ρ)
       ⟨ρ, rfl⟩) with hc
   have hmd : m • d = d * m := by rw [smul_eq_mul, Nat.mul_comm]
@@ -507,12 +507,12 @@ theorem numer_smul {d : ℕ} (a : powSections L d) {U : X.Opens} (hU : U ≤ nvO
 
 /-- **The division is semilinear over the chart ring map of Stacks Tag 01PZ.** -/
 theorem localDivision_smul {d : ℕ} (a : powSections L d) {U : X.Opens} (hU : U ≤ nvOpen L a)
-    (y : HomogeneousLocalization.Away (grading L) (DirectSum.of (powSections L) d a))
-    (z : GradedModuleDegreeZeroLocalization (grading L) (Stacks.TwistedSections.moduleGrading F L)
+    (y : HomogeneousLocalization.Away (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d a))
+    (z : GradedModuleDegreeZeroLocalization (AmpleFiniteAvoidance.grading L) (Stacks.TwistedSections.moduleGrading F L)
       (DirectSum.of (powSections L) d a)) :
     localDivision L F a hU (y • z) =
       Stacks.SectionRingChartMap.chartRingMap L a hU y • localDivision L F a hU z :=
-  Stacks.SheafOfModules.degreeZeroLocalizationLiftOfDegree_smul (grading L)
+  Stacks.SheafOfModules.degreeZeroLocalizationLiftOfDegree_smul (AmpleFiniteAvoidance.grading L)
     (Stacks.TwistedSections.moduleGrading F L) (Stacks.ExternalGrading.of_mem_summand d a) _ _
     (Stacks.SectionRingChartMap.chartRingMap L a hU)
     (fun m n r x hr hx => numer_smul L F a hU m n r x hr hx) y z
@@ -526,9 +526,9 @@ theorem localDivision_change {d e j : ℕ} (a : powSections L d) (q : powSection
     (i : W ⟶ U) (n N : ℕ) (h : d * n + j = e * N)
     (hring : DirectSum.of (powSections L) d a ^ n * DirectSum.of (powSections L) j c =
       DirectSum.of (powSections L) e q ^ N)
-    (z : GradedModuleDegreeZeroLocalization (grading L) (Stacks.TwistedSections.moduleGrading F L)
+    (z : GradedModuleDegreeZeroLocalization (AmpleFiniteAvoidance.grading L) (Stacks.TwistedSections.moduleGrading F L)
       (DirectSum.of (powSections L) d a))
-    (z' : GradedModuleDegreeZeroLocalization (grading L)
+    (z' : GradedModuleDegreeZeroLocalization (AmpleFiniteAvoidance.grading L)
       (Stacks.TwistedSections.moduleGrading F L) (DirectSum.of (powSections L) e q))
     (t : twistSections F L (n * d))
     (hz : (z : LocalizedModule.Away (DirectSum.of (powSections L) d a) (twistModule F L)) =
@@ -565,9 +565,9 @@ theorem powMul_naturality {F G : X.Modules} (φ : F ⟶ G) {d : ℕ} (a : powSec
 /-- **The division is natural in the module.** -/
 theorem localDivision_naturality {G : X.Modules} (φ : F ⟶ G) {d : ℕ} (a : powSections L d)
     {U : X.Opens} (hU : U ≤ nvOpen L a)
-    (z : GradedModuleDegreeZeroLocalization (grading L) (Stacks.TwistedSections.moduleGrading F L)
+    (z : GradedModuleDegreeZeroLocalization (AmpleFiniteAvoidance.grading L) (Stacks.TwistedSections.moduleGrading F L)
       (DirectSum.of (powSections L) d a))
-    (z' : GradedModuleDegreeZeroLocalization (grading L)
+    (z' : GradedModuleDegreeZeroLocalization (AmpleFiniteAvoidance.grading L)
       (Stacks.TwistedSections.moduleGrading G L) (DirectSum.of (powSections L) d a))
     (hz' : (z' : LocalizedModule.Away (DirectSum.of (powSections L) d a) (twistModule G L)) =
       LocalizedModule.map (Submonoid.powers (DirectSum.of (powSections L) d a))
@@ -575,7 +575,7 @@ theorem localDivision_naturality {G : X.Modules} (φ : F ⟶ G) {d : ℕ} (a : p
         (z : LocalizedModule.Away (DirectSum.of (powSections L) d a) (twistModule F L))) :
     localDivision L G a hU z' = φ.app U (localDivision L F a hU z) := by
   obtain ⟨n, x, hx, hz⟩ := Stacks.SheafOfModules.degreeZeroLocalization_exists_fraction_of_degree
-    (grading L) (Stacks.TwistedSections.moduleGrading F L)
+    (AmpleFiniteAvoidance.grading L) (Stacks.TwistedSections.moduleGrading F L)
     (Stacks.ExternalGrading.of_mem_summand d a) z
   obtain ⟨t, rfl⟩ := Stacks.TwistedSections.mem_moduleGrading_natCast_iff.mp hx
   have hz'' : (z' : LocalizedModule.Away (DirectSum.of (powSections L) d a) (twistModule G L)) =

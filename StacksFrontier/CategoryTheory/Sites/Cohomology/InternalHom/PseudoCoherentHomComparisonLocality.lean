@@ -48,15 +48,17 @@ invertible; the truncation estimate gives invertibility on cohomology below `a -
 * [Stacks Project, Tag 08JP](https://stacks.math.columbia.edu/tag/08JP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory Opposite
-open CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory Opposite
+open _root_.CategoryTheory.Pretriangulated
 open Stacks.Cohomology.DerivedInternalHomPullback
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal
@@ -184,19 +186,19 @@ def sliceDerivedRestrictionQIso
 /-- Derived restriction to the slice preserves objects concentrated in degrees `≤ n`. -/
 theorem isLE_sliceDerivedRestriction_obj (K) (n : ℤ) (h : K.IsLE n) :
     ((sliceDerivedRestriction X W).obj K).IsLE n :=
-  Functor.isLE_mapDerivedCategory_obj (Stacks.DerivedTensor.ExtensionByZero.restriction X W) K n h
+  CategoryTheory.Functor.isLE_mapDerivedCategory_obj (Stacks.DerivedTensor.ExtensionByZero.restriction X W) K n h
 
 /-- Derived restriction to the slice preserves objects concentrated in degrees `≥ n`. -/
 theorem isGE_sliceDerivedRestriction_obj (K) (n : ℤ) (h : K.IsGE n) :
     ((sliceDerivedRestriction X W).obj K).IsGE n :=
-  Functor.isGE_mapDerivedCategory_obj (Stacks.DerivedTensor.ExtensionByZero.restriction X W) K n h
+  CategoryTheory.Functor.isGE_mapDerivedCategory_obj (Stacks.DerivedTensor.ExtensionByZero.restriction X W) K n h
 
 /-- If a morphism induces an isomorphism on cohomology in degree `j`, so does its derived
 restriction to the slice. -/
 theorem isIso_homologyMap_sliceDerivedRestriction_map {K L} (g : K ⟶ L) (j : ℤ)
     (h : IsIso ((DerivedCategory.homologyFunctor _ j).map g)) :
     IsIso ((DerivedCategory.homologyFunctor _ j).map ((sliceDerivedRestriction X W).map g)) :=
-  Functor.isIso_homologyMap_mapDerivedCategory_map
+  CategoryTheory.Functor.isIso_homologyMap_mapDerivedCategory_map
     (Stacks.DerivedTensor.ExtensionByZero.restriction X W) g j h
 
 /-- Cohomology commutes with restriction to the slice. -/
@@ -220,13 +222,13 @@ private instance preservesFiniteLimits_sliceExtension :
 /-- Derived extension by zero from the slice preserves objects concentrated in degrees `≤ n`. -/
 theorem isLE_sliceDerivedExtensionByZero_obj (K) (n : ℤ) (h : K.IsLE n) :
     ((sliceDerivedExtensionByZero X W).obj K).IsLE n :=
-  @Functor.isLE_mapDerivedCategory_obj _ _ _ _ _ _ _ _ _
+  @CategoryTheory.Functor.isLE_mapDerivedCategory_obj _ _ _ _ _ _ _ _ _
     (Stacks.Cohomology.Localization.additive_extensionByZero X W) _ _ K n h
 
 /-- Derived extension by zero from the slice preserves objects concentrated in degrees `≥ n`. -/
 theorem isGE_sliceDerivedExtensionByZero_obj (K) (n : ℤ) (h : K.IsGE n) :
     ((sliceDerivedExtensionByZero X W).obj K).IsGE n :=
-  @Functor.isGE_mapDerivedCategory_obj _ _ _ _ _ _ _ _ _
+  @CategoryTheory.Functor.isGE_mapDerivedCategory_obj _ _ _ _ _ _ _ _ _
     (Stacks.Cohomology.Localization.additive_extensionByZero X W) _ _ K n h
 
 /-- If a morphism induces an isomorphism on cohomology in degree `j`, so does its derived
@@ -234,7 +236,7 @@ extension by zero from the slice. -/
 theorem isIso_homologyMap_sliceDerivedExtensionByZero_map {K L} (g : K ⟶ L) (j : ℤ)
     (h : IsIso ((DerivedCategory.homologyFunctor _ j).map g)) :
     IsIso ((DerivedCategory.homologyFunctor _ j).map ((sliceDerivedExtensionByZero X W).map g)) :=
-  @Functor.isIso_homologyMap_mapDerivedCategory_map _ _ _ _ _ _ _ _ _
+  @CategoryTheory.Functor.isIso_homologyMap_mapDerivedCategory_map _ _ _ _ _ _ _ _ _
     (Stacks.Cohomology.Localization.additive_extensionByZero X W) _ _ K L g j h
 
 end Extension
@@ -326,7 +328,7 @@ theorem isIso_homComparisonMonoidal_of_isPseudoCoherent
         ∃ α : P ⟶ X.restrictComplex K W,
           (∀ j : ℤ, a - n - 1 < j → IsIso (HomologicalComplex.homologyMap α j)) ∧
             Epi (HomologicalComplex.homologyMap α (a - n - 1))
-    have hcover := GrothendieckTopology.coversTop_obj_subtype u X.J Y.J hTop p (fun U => by
+    have hcover := CategoryTheory.GrothendieckTopology.coversTop_obj_subtype u X.J Y.J hTop p (fun U => by
       obtain ⟨S, hS, h⟩ := hKpc (a - n - 1) U
       exact ⟨S, hS, fun V g hg => h g hg⟩)
     refine Stacks.AlgebraicGeometry.QcohRestrictEquiv.isIso_of_isIso_over hcover _ ?_
@@ -367,3 +369,4 @@ end Main
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

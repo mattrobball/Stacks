@@ -111,24 +111,26 @@ What is forced and what is chosen.
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace RingedSpaceModuleAdjunction
+open _root_.CategoryTheory Opposite TopologicalSpace RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
 
 /-- The **chosen** package of the tensor, exterior and symmetric algebras of the sheaf of
 relative differentials of `φ`. Every statement below is proved for an arbitrary package and so
 holds for this one; it is recorded because it is what makes the de Rham complex of a *given*
 `φ` an object rather than a family depending on a choice of exterior algebra. -/
 noncomputable def differentialAlgebras (φ : A ⟶ X.sheaf) :
-    _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    SheafOfModules.TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ) :=
-  _root_.SheafOfModules.ringedSpaceAlgebras X (moduleOfDifferentials.{u, u, u} φ)
+  SheafOfModules.ringedSpaceAlgebras X (moduleOfDifferentials.{u, u, u} φ)
 
 /-- The sheaf `Ωᵖ_{B/A} = ⋀ᵖ Ω` of relative differential forms of degree `p`, for the chosen
 package of algebras. -/
@@ -136,7 +138,7 @@ noncomputable abbrev differentialForms (φ : A ⟶ X.sheaf) (p : ℕ) :
     _root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} X.sheaf) :=
   (differentialAlgebras φ).exteriorPower p
 
-variable (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
 
 /-- The degree-one exterior-algebra section `d b` attached to a local section `b` of the target
@@ -336,3 +338,4 @@ theorem deRhamComplex_eq_of_locallyGeneratedByExactWedges
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

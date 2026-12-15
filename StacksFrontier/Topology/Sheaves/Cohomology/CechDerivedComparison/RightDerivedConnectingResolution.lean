@@ -123,7 +123,7 @@ theorem rightDerivedPlusδ_eq_resolutionTriangleδ (n : ℕ) :
             ((F).rightDerivedFunctorPlus.obj
               ((DerivedCategory.Plus.singleFunctor (A) 0).obj S.X₁)))
         (n : ℤ) ((n + 1 : ℕ) : ℤ) (by push_cast; ring) :=
-    Functor.comp_shiftMap DerivedCategory.Plus.ι _ _ _ _ _
+    CategoryTheory.Functor.comp_shiftMap DerivedCategory.Plus.ι _ _ _ _ _
   have key : (resolutionDerivedComparison (F) I₃).inv ≫
       (DerivedCategory.Plus.ι.map
             ((CechDelta.derivedDeltaFunctorStructure (F)).δ hS) ≫

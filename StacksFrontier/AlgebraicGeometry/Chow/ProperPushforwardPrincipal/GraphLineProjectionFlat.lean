@@ -92,7 +92,7 @@ universe u
 
 /-- The Bezout property transports along a ring isomorphism: an isomorphism carries finitely
 generated ideals to finitely generated ideals and principal ideals to principal ideals. -/
-theorem isBezout_of_ringEquiv {R S : Type u} [CommRing R] [CommRing S] (e : R ≃+* S)
+theorem _root_.Stacks.isBezout_of_ringEquiv {R S : Type u} [CommRing R] [CommRing S] (e : R ≃+* S)
     [IsBezout R] : IsBezout S where
   isPrincipal_of_FG J hJ := by
     have h1 : J.map (e.symm : S →+* R) = J.comap (e : R →+* S) := Ideal.map_symm e
@@ -125,13 +125,13 @@ theorem flat_of_injective_of_isBezout {R S : Type u} [CommRing R] [CommRing S] [
 /-- **A dominant morphism of integral schemes whose target has Bezout local rings is flat.** By
 Stacks 0CC1 a dominant morphism of integral schemes is injective on local rings, and the local
 rings of an integral scheme are domains. -/
-theorem flat_of_isDominant_of_isBezout_stalk {P Y : Scheme.{u}} [IsIntegral P] [IsIntegral Y]
+theorem flat_of_isDominant_of_isBezout_stalk {P Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral P] [AlgebraicGeometry.IsIntegral Y]
     (q : Y ⟶ P) [IsDominant q]
     (hbez : ∀ y : P, IsBezout (P.presheaf.stalk y)) : Flat q := by
   refine Flat.of_stalkMap q fun x ↦ ?_
   have _ := hbez (q.base x)
   have hall : ∀ z : Y, Function.Injective (q.stalkMap z) :=
-    ((tfae_isDominant_of_isIntegral q).out 1 6).mp ‹IsDominant q›
+    ((AlgebraicGeometry.tfae_isDominant_of_isIntegral q).out 1 6).mp ‹IsDominant q›
   have hinj : Function.Injective (q.stalkMap x) := hall x
   exact flat_of_injective_of_isBezout (f := (q.stalkMap x).hom) hinj
 
@@ -191,10 +191,10 @@ and the curve lies over the spectrum of a field.
 
 With `Stacks.Chow.isFinite_graphLineProjection` this makes `q` finite flat; what is still missing
 before Stacks 02KB and 02KA apply is the constancy of its rank. See the implementation notes. -/
-theorem flat_graphLineProjection (k : Type u) [Field k] (C : ChowSituation.{u}) [IsIntegral C.S]
+theorem flat_graphLineProjection (k : Type u) [Field k] (C : ChowSituation.{u}) [AlgebraicGeometry.IsIntegral C.S]
     (hS : C.S = AlgebraicGeometry.Spec (.of k))
     {X : Scheme.{u}} (sX : X ⟶ C.S) (U : X.Opens) (g : (Γ(X, U))ˣ)
-    (hYint : IsIntegral (graphClosure sX U ↑g))
+    (hYint : AlgebraicGeometry.IsIntegral (graphClosure sX U ↑g))
     (hdom : IsDominant (graphLineProjection sX U ↑g)) :
     Flat (graphLineProjection sX U ↑g) := by
   have := hYint
@@ -214,11 +214,11 @@ locally of finite presentation, being locally of finite type over the locally No
 The rank is not supplied; see the implementation notes of this file for what is missing between
 here and `Stacks.Morphisms.IsFiniteLocallyFreeOfRank`. -/
 theorem isFiniteLocallyFree_graphLineProjection (k : Type u) [Field k] (C : ChowSituation.{u})
-    [IsIntegral C.S] (hS : C.S = AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsIntegral C.S] (hS : C.S = AlgebraicGeometry.Spec (.of k))
     (hδ : ∀ p : C.S, C.dimensionFunction p = 0)
-    {X : Scheme.{u}} (sX : X ⟶ C.S) [IsProper sX] [IsIntegral X]
+    {X : Scheme.{u}} (sX : X ⟶ C.S) [IsProper sX] [AlgebraicGeometry.IsIntegral X]
     (U : X.Opens) (g : (Γ(X, U))ˣ)
-    (hYint : IsIntegral (graphClosure sX U ↑g))
+    (hYint : AlgebraicGeometry.IsIntegral (graphClosure sX U ↑g))
     (hYft : LocallyOfFiniteType (graphBaseMorphism sX U ↑g))
     (hYdim : schemeDeltaDimension C (graphBaseMorphism sX U ↑g) = (1 : EInt))
     (hdom : IsDominant (graphLineProjection sX U ↑g)) :

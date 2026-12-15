@@ -74,11 +74,13 @@ The derived categories are those of `HasDerivedCategory.standard`, the model in 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.ComparingTopologies
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.ComparingTopologies
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -143,10 +145,10 @@ theorem isIso_fppfBigEtaleAbelianAdjunction_unit_app_projectionPullback
 the unit of the derived adjunction `ε_X^{-1} ⊣ Rε_{X,*}` at `π_X^{-1}K`, followed by `Rε_{X,*}` of
 the identification `ε_X^{-1}(π_X^{-1}K) ≅ a_X^{-1}K` of the derived actions of exact functors. -/
 def fppfSmallEtaleDerivedUnit :
-    (fppfEtaleProjectionPullback B X).mapDerivedCategoryPlus ⟶
-      (fppfSmallEtaleAbelianPullback B X).mapDerivedCategoryPlus ⋙
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (fppfEtaleProjectionPullback B X)) ⟶
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (fppfSmallEtaleAbelianPullback B X)) ⋙
         (fppfBigEtaleAbelianPushforward B X).rightDerivedFunctorPlus :=
-  Functor.whiskerLeft (fppfEtaleProjectionPullback B X).mapDerivedCategoryPlus
+  Functor.whiskerLeft (CategoryTheory.Functor.mapDerivedCategoryPlus (fppfEtaleProjectionPullback B X))
       (derivedPlusAdjunction (fppfBigEtaleAbelianAdjunction B X)).unit ≫
     Functor.whiskerRight (Stacks.DerivedFunctor.mapDerivedCategoryPlusCompIso
         (fppfEtaleProjectionPullback B X) (fppfBigEtaleAbelianPullback B X)).hom
@@ -160,18 +162,18 @@ topologies `AlgebraicGeometry.BigEtaleOver.topology`. The two topologies agree, 
 `Over.map f ⊣ Over.pullback f`; this is `AlgebraicGeometry.fppfEtaleOverMapPushforwardIso` with
 the transport moved to the source. -/
 def fppfEtaleBigPushforwardTransportIso {X Y : B.Schemes} (f : X ⟶ Y) :
-    (sheafEquivOfTopologyEq (bigEtaleOver_topology_eq (associatedBigEtaleSite B) X.obj X.property)
+    (CategoryTheory.sheafEquivOfTopologyEq (bigEtaleOver_topology_eq (associatedBigEtaleSite B) X.obj X.property)
         AddCommGrpCat.{u + 1}).functor ⋙
       (Over.map f).sheafPushforwardCocontinuous AddCommGrpCat.{u + 1}
         ((associatedBigEtaleSite B).topology.over X) ((associatedBigEtaleSite B).topology.over Y) ≅
     (Over.pullback f).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
         (BigEtaleOver.topology (associatedBigEtaleSite B) Y.obj Y.property)
         (BigEtaleOver.topology (associatedBigEtaleSite B) X.obj X.property) ⋙
-      (sheafEquivOfTopologyEq (bigEtaleOver_topology_eq (associatedBigEtaleSite B) Y.obj Y.property)
+      (CategoryTheory.sheafEquivOfTopologyEq (bigEtaleOver_topology_eq (associatedBigEtaleSite B) Y.obj Y.property)
         AddCommGrpCat.{u + 1}).functor :=
   Functor.isoWhiskerLeft _ (fppfEtaleOverMapPushforwardIso f) ≪≫
     (Functor.associator _ _ _).symm ≪≫
-    Functor.isoWhiskerRight (sheafEquivOfTopologyEq
+    Functor.isoWhiskerRight (CategoryTheory.sheafEquivOfTopologyEq
       (bigEtaleOver_topology_eq (associatedBigEtaleSite B) X.obj X.property)
         AddCommGrpCat.{u + 1}).unitIso.symm
       _ ≪≫
@@ -301,8 +303,8 @@ def fppfEtaleBigSmallDerivedBaseChangePlusIso
         (BigEtaleOver.topology (associatedBigEtaleSite B) X.obj X.property)).mapDerivedCategory
             ⋙ RfBig) :
     ((associatedBigEtaleSite B).smallPushforward f AddCommGrpCat.{u + 1}).rightDerivedFunctorPlus ⋙
-        (fppfEtaleProjectionPullback B Y).mapDerivedCategoryPlus ≅
-      (fppfEtaleProjectionPullback B X).mapDerivedCategoryPlus ⋙
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (fppfEtaleProjectionPullback B Y)) ≅
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (fppfEtaleProjectionPullback B X)) ⋙
         ((Over.map f).sheafPushforwardCocontinuous AddCommGrpCat.{u + 1}
           ((associatedBigEtaleSite B).topology.over X)
           ((associatedBigEtaleSite B).topology.over Y)).rightDerivedFunctorPlus := by
@@ -312,19 +314,19 @@ def fppfEtaleBigSmallDerivedBaseChangePlusIso
   haveI := projectionSheafPullback_preservesFiniteLimits Y
   haveI := projectionSheafPullback_preservesFiniteColimits X
   haveI := projectionSheafPullback_preservesFiniteColimits Y
-  haveI : (sheafEquivOfTopologyEq
+  haveI : (CategoryTheory.sheafEquivOfTopologyEq
       (bigEtaleOver_topology_eq (associatedBigEtaleSite B) X.obj X.property)
       AddCommGrpCat.{u + 1}).functor.Additive :=
     Functor.additive_of_preserves_binary_products _
-  haveI : (sheafEquivOfTopologyEq
+  haveI : (CategoryTheory.sheafEquivOfTopologyEq
       (bigEtaleOver_topology_eq (associatedBigEtaleSite B) Y.obj Y.property)
       AddCommGrpCat.{u + 1}).functor.Additive :=
     Functor.additive_of_preserves_binary_products _
-  haveI : (sheafEquivOfTopologyEq
+  haveI : (CategoryTheory.sheafEquivOfTopologyEq
       (bigEtaleOver_topology_eq (associatedBigEtaleSite B) X.obj X.property)
       AddCommGrpCat.{u + 1}).functor.PreservesInjectiveObjects :=
     Functor.preservesInjectiveObjects_of_adjunction_of_preservesMonomorphisms
-      (sheafEquivOfTopologyEq (bigEtaleOver_topology_eq (associatedBigEtaleSite B) X.obj X.property)
+      (CategoryTheory.sheafEquivOfTopologyEq (bigEtaleOver_topology_eq (associatedBigEtaleSite B) X.obj X.property)
         AddCommGrpCat.{u + 1}).symm.toAdjunction
   haveI : (((Over.map f).sheafPushforwardCocontinuous AddCommGrpCat.{u + 1}
         ((associatedBigEtaleSite B).topology.over X)
@@ -345,20 +347,20 @@ def fppfEtaleBigSmallDerivedBaseChangePlusIso
     haveI := bigEtaleOver_abelianSheaves_isGrothendieckAbelian (associatedBigEtaleSite B) X
     Stacks.Injectives.exists_kInjective_resolution_of_grothendieck K
   have hacyclic : ∀ I, Injective I →
-      ((Over.map f).sheafPushforwardCocontinuous AddCommGrpCat.{u + 1}
+      (CategoryTheory.Functor.rightAcyclic ((Over.map f).sheafPushforwardCocontinuous AddCommGrpCat.{u + 1}
         ((associatedBigEtaleSite B).topology.over X)
-        ((associatedBigEtaleSite B).topology.over Y)).rightAcyclic
-        ((sheafEquivOfTopologyEq
+        ((associatedBigEtaleSite B).topology.over Y)))
+        ((CategoryTheory.sheafEquivOfTopologyEq
             (bigEtaleOver_topology_eq (associatedBigEtaleSite B) X.obj X.property)
           AddCommGrpCat.{u + 1}).functor.obj I) := fun I _ ↦
-    haveI : Injective ((sheafEquivOfTopologyEq
+    haveI : Injective ((CategoryTheory.sheafEquivOfTopologyEq
         (bigEtaleOver_topology_eq (associatedBigEtaleSite B) X.obj X.property)
           AddCommGrpCat.{u + 1}).functor.obj I) :=
       Injective.injective_of_adjoint
-        (sheafEquivOfTopologyEq
+        (CategoryTheory.sheafEquivOfTopologyEq
             (bigEtaleOver_topology_eq (associatedBigEtaleSite B) X.obj X.property)
           AddCommGrpCat.{u + 1}).symm.toAdjunction I
-    Functor.rightAcyclic_of_injective _ _
+    CategoryTheory.Functor.rightAcyclic_of_injective _ _
   exact Stacks.DerivedFunctor.boundedBelowBaseChangeIsoOfUnboundedTransport
     ((associatedBigEtaleSite B).smallPushforward f AddCommGrpCat.{u + 1})
     ((Over.pullback f).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
@@ -373,9 +375,9 @@ def fppfEtaleBigSmallDerivedBaseChangePlusIso
     RfSmall αSmall RfBig αBig
     ((Over.map f).sheafPushforwardCocontinuous AddCommGrpCat.{u + 1}
       ((associatedBigEtaleSite B).topology.over X) ((associatedBigEtaleSite B).topology.over Y))
-    (sheafEquivOfTopologyEq (bigEtaleOver_topology_eq (associatedBigEtaleSite B) X.obj X.property)
+    (CategoryTheory.sheafEquivOfTopologyEq (bigEtaleOver_topology_eq (associatedBigEtaleSite B) X.obj X.property)
       AddCommGrpCat.{u + 1}).functor
-    (sheafEquivOfTopologyEq (bigEtaleOver_topology_eq (associatedBigEtaleSite B) Y.obj Y.property)
+    (CategoryTheory.sheafEquivOfTopologyEq (bigEtaleOver_topology_eq (associatedBigEtaleSite B) Y.obj Y.property)
       AddCommGrpCat.{u + 1}).functor
     hA hS e
     (fppfEtaleBigPushforwardTransportIso B f)
@@ -400,8 +402,8 @@ def fppfSmallEtaleDerivedBaseChangeIsoOfUnbounded
         (BigEtaleOver.topology (associatedBigEtaleSite B) X.obj X.property)).mapDerivedCategory
             ⋙ RfBig) :
     ((associatedBigEtaleSite B).smallPushforward f AddCommGrpCat.{u + 1}).rightDerivedFunctorPlus ⋙
-        (fppfSmallEtaleAbelianPullback B Y).mapDerivedCategoryPlus ≅
-      (fppfSmallEtaleAbelianPullback B X).mapDerivedCategoryPlus ⋙
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (fppfSmallEtaleAbelianPullback B Y)) ≅
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (fppfSmallEtaleAbelianPullback B X)) ⋙
         ((Over.map f).sheafPushforwardCocontinuous AddCommGrpCat.{u + 1}
           (B.topology.over X) (B.topology.over Y)).rightDerivedFunctorPlus := by
   let S := fppfEtaleCohomologyComparisonOfFinite B hex hbc
@@ -486,16 +488,16 @@ given the two inputs of Situation 0EZ3 for the fppf and étale topologies. The f
 the derived square of topoi (`CohomologyComparison.derivedPlusComparisonSquareIso`), the second
 is Stacks 0DDS (3). -/
 def fppfSmallEtaleDerivedPushforwardEtaleIso :
-    (fppfSmallEtaleAbelianPullback B X).mapDerivedCategoryPlus ⋙
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (fppfSmallEtaleAbelianPullback B X)) ⋙
         ((Over.map f).sheafPushforwardCocontinuous AddCommGrpCat.{u + 1}
           (B.topology.over X) (B.topology.over Y)).rightDerivedFunctorPlus ⋙
         (fppfBigEtaleAbelianPushforward B Y).rightDerivedFunctorPlus ≅
-      (fppfEtaleProjectionPullback B X).mapDerivedCategoryPlus ⋙
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (fppfEtaleProjectionPullback B X)) ⋙
         ((Over.map f).sheafPushforwardCocontinuous AddCommGrpCat.{u + 1}
           ((associatedBigEtaleSite B).topology.over X)
           ((associatedBigEtaleSite B).topology.over Y)).rightDerivedFunctorPlus :=
   haveI := isIso_fppfSmallEtaleDerivedUnit_of_finite X hex hbc
-  Functor.isoWhiskerLeft (fppfSmallEtaleAbelianPullback B X).mapDerivedCategoryPlus
+  Functor.isoWhiskerLeft (CategoryTheory.Functor.mapDerivedCategoryPlus (fppfSmallEtaleAbelianPullback B X))
       (CohomologyComparison.derivedPlusComparisonSquareIso
         (fppfEtaleCohomologyComparisonOfFinite B hex hbc) f) ≪≫
     (Functor.associator _ _ _).symm ≪≫
@@ -506,3 +508,4 @@ end BaseChange
 end Situation
 
 end AlgebraicGeometry
+end Stacks

@@ -49,23 +49,23 @@ namespace CategoryTheory.FilteredDerived
 /-- **The trace of a finite free module over a commutative ring** is the usual trace, read in the
 additive commutator quotient. -/
 @[sga "5 IIIB 5.0" "special case", sga "5 IIIB 5.7" "special case"]
-theorem projectiveModuleTrace_eq_additiveCommutatorQuotientMk_trace (R : Type u) [CommRing R]
+theorem _root_.Stacks.CategoryTheory.FilteredDerived.projectiveModuleTrace_eq_additiveCommutatorQuotientMk_trace (R : Type u) [CommRing R]
     (P : Type v) [AddCommGroup P] [Module R P] [Module.Free R P] [Module.Finite R P]
     (f : Module.End R P) :
     Stacks.Trace.projectiveModuleTrace R P f =
-      additiveCommutatorQuotientMk R (LinearMap.trace R P f) := by
+      Stacks.CategoryTheory.FilteredDerived.additiveCommutatorQuotientMk R (LinearMap.trace R P f) := by
   classical
   let b := Module.Free.chooseBasis R P
   let e := b.equivFun
-  rw [projectiveModuleTrace_eq_of_split R P f e.symm.toLinearMap e.toLinearMap
-    (by ext x; simp), freeModuleTrace_apply, LinearMap.trace_eq_matrix_trace R b f]
+  rw [Stacks.CategoryTheory.FilteredDerived.projectiveModuleTrace_eq_of_split R P f e.symm.toLinearMap e.toLinearMap
+    (by ext x; simp), Stacks.CategoryTheory.FilteredDerived.freeModuleTrace_apply, LinearMap.trace_eq_matrix_trace R b f]
   congr 1
 
 end CategoryTheory.FilteredDerived
 
 namespace Stacks.EtaleCohomology
 
-open Stacks.Kummer CategoryTheory.FilteredDerived
+open Stacks.Kummer _root_.CategoryTheory.FilteredDerived
 
 attribute [local instance] HasDerivedCategory.standard
   isGrothendieckAbelian_sheaf_smallEtale_objectUniverse Sheaf.monoidalCategory
@@ -128,16 +128,16 @@ theorem curveConstantCohomologyHomologyAddEquiv_map [IsIntegralHom φ] (i : ℕ)
 
 section Curve
 
-variable [IsCurve k f] [Smooth f] [IsProper f]
+variable [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f]
 
-omit [IsAlgClosed k] [IsCurve k f] [Smooth f] [IsProper f] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f] in
 include f in
 /-- `H^i(RΓ(C, ℤ/n)) = 0` for `i < 0`. -/
 theorem isZero_homology_curveConstantCohomology_of_neg (n : ℕ) (i : ℤ) (hi : i < 0) :
     IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u + 1} (ZMod n)) i).obj
       (DerivedCategory.Plus.ι.obj (curveConstantCohomology f n))) :=
   have := etaleModules_enoughInjectives.{u, 0} (ZMod n) C
-  (Functor.isZero_rightDerivedPlus_of_neg _ _ i hi).of_iso
+  (CategoryTheory.Functor.isZero_rightDerivedPlus_of_neg _ _ i hi).of_iso
     (selfMapCohomologySingleIso.{u, 0} (ZMod n) f _ i)
 
 /-- If `ℓ` is a unit in `k`, so is `ℓ ^ m`. -/
@@ -164,7 +164,7 @@ private theorem module_free_finite_homology_curveConstantCohomology (ℓ m : ℕ
 `2g`, the others zero), as a complex of `ℤ/ℓ^m`-modules. -/
 theorem hasFiniteProjectiveHomology_curveConstantCohomology (ℓ m : ℕ) [Fact ℓ.Prime]
     (hℓ : IsUnit (ℓ : k)) :
-    HasFiniteProjectiveHomology.{0, u + 1} (ZMod (ℓ ^ m))
+    CategoryTheory.FilteredDerived.HasFiniteProjectiveHomology.{0, u + 1} (ZMod (ℓ ^ m))
       (DerivedCategory.Plus.ι.obj (curveConstantCohomology f (ℓ ^ m))) := by
   intro i
   rcases lt_or_ge i 0 with hi | hi
@@ -182,18 +182,18 @@ include w in
 /-- **The trace of `φ^*` on `H^i(RΓ(C, ℤ/ℓ^m))` is its trace on `H^i(C, ℤ/ℓ^m)`.** -/
 theorem derivedHomologyTrace_curveConstantCohomologyEndo [IsIntegralHom φ] (ℓ m : ℕ)
     [Fact ℓ.Prime] (hℓ : IsUnit (ℓ : k))
-    (hH : HasFiniteProjectiveHomology.{0, u + 1} (ZMod (ℓ ^ m))
+    (hH : CategoryTheory.FilteredDerived.HasFiniteProjectiveHomology.{0, u + 1} (ZMod (ℓ ^ m))
       (DerivedCategory.Plus.ι.obj (curveConstantCohomology f (ℓ ^ m)))) (i : ℕ) :
-    derivedHomologyTrace _ _ hH
+    CategoryTheory.FilteredDerived.derivedHomologyTrace _ _ hH
         (DerivedCategory.Plus.ι.map (curveConstantCohomologyEndo f φ w (ℓ ^ m))) i =
-      additiveCommutatorQuotientMk _ (LinearMap.trace (ZMod (ℓ ^ m)) _
+      CategoryTheory.FilteredDerived.additiveCommutatorQuotientMk _ (LinearMap.trace (ZMod (ℓ ^ m)) _
         ((etaleConstantCohomologyPullback φ (ZMod (ℓ ^ m)) i).toZModLinearMap (ℓ ^ m))) := by
   have hn := isUnit_natCast_pow_of_isUnit hℓ m
   obtain ⟨ζ, hζ⟩ := exists_isPrimitiveRoot_of_isUnit hn
   have hn0 := ne_zero_of_isUnit_natCast hn
   obtain ⟨_, _⟩ := module_free_finite_homology_curveConstantCohomology f ℓ m hℓ hζ hn0 i
-  unfold derivedHomologyTrace
-  rw [projectiveModuleTrace_eq_additiveCommutatorQuotientMk_trace]
+  unfold CategoryTheory.FilteredDerived.derivedHomologyTrace
+  rw [CategoryTheory.FilteredDerived.projectiveModuleTrace_eq_additiveCommutatorQuotientMk_trace]
   congr 1
   refine trace_toZModLinearMap_eq_of_addEquiv
     (M := (DerivedCategory.homologyFunctor (ModuleCat.{u + 1} (ZMod (ℓ ^ m))) (i : ℤ)).obj
@@ -211,18 +211,18 @@ proper curve `C` over an algebraically closed field `k`,
 `∑_i (-1)^i Tr(φ^* | H^i(RΓ(C, ℤ/ℓ^m))) = 1 - Tr(φ^* | Pic(C)[ℓ^m]) + deg φ`. -/
 theorem finsum_signedByDegree_derivedHomologyTrace_curveConstantCohomologyEndo [IsIntegralHom φ]
     (ℓ m : ℕ) [Fact ℓ.Prime] (hℓ : IsUnit (ℓ : k))
-    (hH : HasFiniteProjectiveHomology.{0, u + 1} (ZMod (ℓ ^ m))
+    (hH : CategoryTheory.FilteredDerived.HasFiniteProjectiveHomology.{0, u + 1} (ZMod (ℓ ^ m))
       (DerivedCategory.Plus.ι.obj (curveConstantCohomology f (ℓ ^ m)))) :
     haveI : NeZero ℓ := ⟨(Fact.out : ℓ.Prime).ne_zero⟩
-    ∑ᶠ i : ℤ, signedByDegree _ i (derivedHomologyTrace _ _ hH
+    ∑ᶠ i : ℤ, CategoryTheory.FilteredDerived.signedByDegree _ i (CategoryTheory.FilteredDerived.derivedHomologyTrace _ _ hH
         (DerivedCategory.Plus.ι.map (curveConstantCohomologyEndo f φ w (ℓ ^ m))) i) =
-      additiveCommutatorQuotientMk _
+      CategoryTheory.FilteredDerived.additiveCommutatorQuotientMk _
         (1 - picardTorsionTrace C (Stacks.Picard.schemePullbackClassHom φ) ℓ m +
         (AlgebraicGeometry.CurveGraph.curveMapDegree f φ w : ZMod (ℓ ^ m))) := by
   have : NeZero ℓ := ⟨(Fact.out : ℓ.Prime).ne_zero⟩
   have hn := isUnit_natCast_pow_of_isUnit hℓ m
   have hzero : ∀ i : ℤ, i ∉ ({0, 1, 2} : Finset ℤ) →
-      derivedHomologyTrace _ _ hH
+      CategoryTheory.FilteredDerived.derivedHomologyTrace _ _ hH
         (DerivedCategory.Plus.ι.map (curveConstantCohomologyEndo f φ w (ℓ ^ m))) i = 0 := by
     intro i hi
     rcases lt_or_ge i 0 with hneg | hnn
@@ -235,8 +235,8 @@ theorem finsum_signedByDegree_derivedHomologyTrace_curveConstantCohomologyEndo [
       have h0 : ((DerivedCategory.homologyFunctor (ModuleCat.{u + 1} (ZMod (ℓ ^ m))) i).map
           (DerivedCategory.Plus.ι.map (curveConstantCohomologyEndo f φ w (ℓ ^ m)))).hom = 0 :=
         Subsingleton.elim _ _
-      unfold derivedHomologyTrace
-      rw [projectiveModuleTrace_eq_additiveCommutatorQuotientMk_trace, h0, map_zero, map_zero]
+      unfold CategoryTheory.FilteredDerived.derivedHomologyTrace
+      rw [CategoryTheory.FilteredDerived.projectiveModuleTrace_eq_additiveCommutatorQuotientMk_trace, h0, map_zero, map_zero]
     · obtain ⟨j, rfl⟩ := Int.eq_ofNat_of_zero_le hnn
       have hj : 3 ≤ j := by
         simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hi
@@ -260,12 +260,12 @@ theorem finsum_signedByDegree_derivedHomologyTrace_curveConstantCohomologyEndo [
     rw [h0, h1, h2, trace_etaleConstantCohomologyPullback_zero f φ hn,
       trace_etaleConstantCohomologyPullback_one f φ w ℓ m hℓ,
       trace_etaleConstantCohomologyPullback_two f φ w hn]
-    rw [signedByDegree, signedByDegree, signedByDegree, ite_eq_left Even.zero,
+    rw [CategoryTheory.FilteredDerived.signedByDegree, CategoryTheory.FilteredDerived.signedByDegree, CategoryTheory.FilteredDerived.signedByDegree, ite_eq_left Even.zero,
       ite_eq_right Int.not_even_one, ite_eq_left even_two, map_add, map_sub]
     abel
   · intro i hi
     by_contra h
-    exact hi (by beta_reduce; rw [hzero i h]; simp [signedByDegree])
+    exact hi (by beta_reduce; rw [hzero i h]; simp [CategoryTheory.FilteredDerived.signedByDegree])
 
 end Curve
 

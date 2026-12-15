@@ -150,28 +150,28 @@ variable (A : Type u) [CommRing A] (B : CommAlgCat.{u} A)
 /-- **The degree-zero homology of `Sym^0_{B̲}(Ω)` on `C_{B/A}` is `B`**:
 `H_0(C_{B/A}, Sym^0_{B̲}(Ω)) = B`, where `Ω = Ω_{𝒪/A} ⊗_𝒪 B̲` and `H_i(C_{B/A}, -) = L_i colim`
 at linear coefficients. -/
-def leftDerivedColimZeroSymmetricPowerPolynomialCotangentZeroIso :
+def _root_.Stacks.CommAlgCat.leftDerivedColimZeroSymmetricPowerPolynomialCotangentZeroIso :
     ((colim :
-          ((smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B))ᵒᵖ ⥤
+          ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))ᵒᵖ ⥤
             ModuleCat.{u} B) ⥤ ModuleCat.{u} B).leftDerived 0).obj
         (Stacks.ChaoticSite.symmetricPowerDiagram
-          (smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B)) (B : Type u)
-          (smallPolynomialCotangentModulePresheaf A B (standardResolutionVarCardinal A B)) 0) ≅
+          (Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)) (B : Type u)
+          (Stacks.CommAlgCat.smallPolynomialCotangentModulePresheaf A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)) 0) ≅
       ModuleCat.of (B : Type u) (B : Type u) :=
   Stacks.ChaoticSite.leftDerivedColimZeroSymmetricPowerDiagramZeroIso _ _ _ _
-    (isPointResolution_standardResolutionSmallCosimplicialObject A B)
+    (Stacks.CommAlgCat.isPointResolution_standardResolutionSmallCosimplicialObject A B)
 
 /-- **The positive-degree homology of `Sym^0_{B̲}(Ω)` on `C_{B/A}` vanishes**:
 `H_i(C_{B/A}, Sym^0_{B̲}(Ω)) = 0` for `i > 0`, where `Ω = Ω_{𝒪/A} ⊗_𝒪 B̲`. -/
-theorem isZero_leftDerivedColimSucc_symmetricPower_polynomialCotangent_zero (i : ℕ) :
+theorem _root_.Stacks.CommAlgCat.isZero_leftDerivedColimSucc_symmetricPower_polynomialCotangent_zero (i : ℕ) :
     IsZero (((colim :
-          ((smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B))ᵒᵖ ⥤
+          ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))ᵒᵖ ⥤
             ModuleCat.{u} B) ⥤ ModuleCat.{u} B).leftDerived (i + 1)).obj
       (Stacks.ChaoticSite.symmetricPowerDiagram
-        (smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B)) (B : Type u)
-        (smallPolynomialCotangentModulePresheaf A B (standardResolutionVarCardinal A B)) 0)) :=
+        (Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)) (B : Type u)
+        (Stacks.CommAlgCat.smallPolynomialCotangentModulePresheaf A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)) 0)) :=
   Stacks.ChaoticSite.isZero_leftDerivedColimSucc_symmetricPowerDiagram_zero _ _ _ _
-    (isPointResolution_standardResolutionSmallCosimplicialObject A B) i
+    (Stacks.CommAlgCat.isPointResolution_standardResolutionSmallCosimplicialObject A B) i
 
 end CommAlgCat
 

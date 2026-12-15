@@ -114,12 +114,12 @@ the same crossing.
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
 open Stacks.AlgebraicGeometry.IdealPower
 open Stacks.SheafOfModules (opensRingedSite)
-open AlgebraicGeometry.RingedSite (restrictModulesToSlice overIdeal)
+open _root_.Stacks.AlgebraicGeometry.RingedSite (restrictModulesToSlice overIdeal)
 open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -138,7 +138,7 @@ The scheme's `𝓘ⁿℱ` is the site's `𝓘ⁿ⊤` by
 by `AlgebraicGeometry.RingedSite.overSubmodule_idealPowSmul`, and `⊤` restricts to `⊤` by
 `AlgebraicGeometry.RingedSite.overSubmodule_top`. -/
 theorem overSubmodule_idealPowerMultiple (n : ℕ) :
-    (idealPowerMultiple I n ℱ).over V =
+    (SheafOfModules.Submodule.over (idealPowerMultiple I n ℱ) V) =
       Stacks.Sites.idealPowSmul (O := ((opensRingedSite X.sheaf).over V).O)
         (overIdeal (idealSheafSiteSubmodule I) V) n ⊤ :=
   ((congrArg (fun N => SheafOfModules.Submodule.over N V)

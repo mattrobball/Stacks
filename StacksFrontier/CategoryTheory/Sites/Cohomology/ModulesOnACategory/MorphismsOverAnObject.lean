@@ -320,7 +320,7 @@ private theorem bijective_rightAdjoint_map_of_isIso_counit
     Function.Bijective (fun f : X ⟶ Y => α.inv ≫ R.map f ≫ β.hom) := by
   have hpre : Function.Bijective (fun f : X ⟶ Y => adj.counit.app X ≫ f) := by
     refine ⟨fun a b hab => (cancel_epi (adj.counit.app X)).mp hab,
-      fun b => ⟨inv (adj.counit.app X) ≫ b, ?_⟩⟩
+      fun b => ⟨CategoryTheory.inv (adj.counit.app X) ≫ b, ?_⟩⟩
     simp
   have hfun : (fun f : X ⟶ Y => α.inv ≫ R.map f ≫ β.hom) =
       (Iso.homCongr α β) ∘ (adj.homEquiv (R.obj X) Y) ∘

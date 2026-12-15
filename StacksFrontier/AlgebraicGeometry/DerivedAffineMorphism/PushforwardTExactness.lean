@@ -68,7 +68,7 @@ statements use it.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
-open TopologicalSpace AlgebraicGeometry RingedSpaceModuleAdjunction
+open TopologicalSpace AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward derivedPushforwardUnit)
 
 universe u

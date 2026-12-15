@@ -87,13 +87,13 @@ built.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedOpenImmersion (derivedPullbackOpenImmersionIso)
 open Stacks.SheafOfModules.SupportedSections
@@ -591,12 +591,12 @@ private theorem counit_compat_complex
                 (Iso.refl (modulePullback f ⋙
                   supportedSectionsOnClosedFunctor X' (closedSubsetPreimage f Z) hZ'))
                 (ComplexShape.up ℤ)).inv.app C) ≫
-            (Adjunction.mapHomologicalComplexAdjunction
+            (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
               (modulePushforward_supportedSectionsOnClosed_adjunction X'
                 (closedSubsetPreimage f Z) hZ') (ComplexShape.up ℤ)).counit.app
               (((modulePullback f).mapHomologicalComplex (ComplexShape.up ℤ)).obj C) =
       ((modulePullback f).mapHomologicalComplex (ComplexShape.up ℤ)).map
-        ((Adjunction.mapHomologicalComplexAdjunction
+        ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
           (modulePushforward_supportedSectionsOnClosed_adjunction X Z hZ)
           (ComplexShape.up ℤ)).counit.app C) := by
   refine HomologicalComplex.hom_ext _ _ fun n => ?_
@@ -639,12 +639,12 @@ private theorem counit_compat_homotopy
                 (Iso.refl (modulePullback f ⋙
                   supportedSectionsOnClosedFunctor X' (closedSubsetPreimage f Z) hZ'))
                 (ComplexShape.up ℤ)).inv.app M) ≫
-            (Adjunction.mapHomotopyCategoryAdjunction
+            (CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction
               (modulePushforward_supportedSectionsOnClosed_adjunction X'
                 (closedSubsetPreimage f Z) hZ') (ComplexShape.up ℤ)).counit.app
               (((modulePullback f).mapHomotopyCategory (ComplexShape.up ℤ)).obj M) =
       ((modulePullback f).mapHomotopyCategory (ComplexShape.up ℤ)).map
-        ((Adjunction.mapHomotopyCategoryAdjunction
+        ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction
           (modulePushforward_supportedSectionsOnClosed_adjunction X Z hZ)
           (ComplexShape.up ℤ)).counit.app M) := by
   have h := congrArg
@@ -719,7 +719,7 @@ private theorem counit_compat_unit_app
     (Stacks.Perfect.SupportCounitComparison.derivedPushforwardAdjunction_counit_app X Z hZ M)
   simp only [CategoryTheory.Functor.map_comp] at h10
   have h11 := (derivedPullbackComparison f).naturality
-    ((Adjunction.mapHomotopyCategoryAdjunction
+    ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction
       (modulePushforward_supportedSectionsOnClosed_adjunction X Z hZ)
       (ComplexShape.up ℤ)).counit.app M)
   have hd : (derivedPullbackComparison f).app M =

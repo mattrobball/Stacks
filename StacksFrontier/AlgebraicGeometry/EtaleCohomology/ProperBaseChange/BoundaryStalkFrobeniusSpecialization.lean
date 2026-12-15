@@ -60,7 +60,7 @@ universe w
 
 /-- **The identification of the fibre of `P ⋙ F` with `F` of the fibre of `P` is natural in the
 point.** -/
-theorem Hom.presheafFiberCompIso_inv_naturality {C : Type*} [Category* C]
+theorem _root_.Stacks.CategoryTheory.GrothendieckTopology.Point.Hom.presheafFiberCompIso_inv_naturality {C : Type*} [Category* C]
     {J : GrothendieckTopology C} {A B : Type*} [Category* A] [Category* B]
     [HasColimitsOfSize.{w, w} A] [HasColimitsOfSize.{w, w} B] (F : A ⥤ B) [LocallySmall.{w} C]
     [PreservesFilteredColimitsOfSize.{w, w} F] {Φ₁ Φ₂ : Point.{w} J} (f : Φ₁ ⟶ Φ₂)
@@ -71,8 +71,8 @@ theorem Hom.presheafFiberCompIso_inv_naturality {C : Type*} [Category* C]
       f.presheafFiber.app (P ⋙ F) ≫ (Φ₁.presheafFiberCompIso F).hom.app P := by
     refine Φ₂.presheafFiber_hom_ext (fun X x => ?_)
     have a1 := toPresheafFiber_presheafFiberCompIso_hom_app Φ₂ F X x P
-    have a2 := Hom.toPresheafFiber_presheafFiber_app f P X x
-    have a3 := Hom.toPresheafFiber_presheafFiber_app f (P ⋙ F) X x
+    have a2 := Stacks.CategoryTheory.GrothendieckTopology.Point.Hom.toPresheafFiber_presheafFiber_app f P X x
+    have a3 := Stacks.CategoryTheory.GrothendieckTopology.Point.Hom.toPresheafFiber_presheafFiber_app f (P ⋙ F) X x
     have a4 := toPresheafFiber_presheafFiberCompIso_hom_app Φ₁ F X
       (ConcreteCategory.hom (f.hom.app X) x) P
     refine (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ _) a1).trans ?_)
@@ -86,15 +86,15 @@ end CategoryTheory.GrothendieckTopology.Point
 
 namespace AlgebraicGeometry
 
-attribute [local instance] GeometricPoint.residueFieldAlgebra in
+attribute [local instance] Stacks.AlgebraicGeometry.GeometricPoint.residueFieldAlgebra in
 /-- **Lifting an automorphism to an algebraic geometric point.** If `t̄` is an algebraic geometric
 point of `Z` (its field `Ω` is an algebraic closure of the residue field `κ(x)` at its image `x`)
 and `b` is an automorphism of `Z` fixing `x`, there is an automorphism `α` of `Spec Ω` with
 `α ≫ t̄ = t̄ ≫ b`: the automorphism of `κ(x)` induced by `b` extends to `Ω`. -/
-theorem GeometricPoint.exists_iso_comp_hom_eq_hom_comp {Z : Scheme.{u}} (t : GeometricPoint Z)
+theorem _root_.Stacks.AlgebraicGeometry.GeometricPoint.exists_iso_comp_hom_eq_hom_comp {Z : Scheme.{u}} (t : Stacks.AlgebraicGeometry.GeometricPoint Z)
     (ht : t.IsAlgebraic) (b : Z ⟶ Z) [IsIso b] (hb : b (t.hom default) = t.hom default) :
     ∃ α : t.source ≅ t.source, α.hom ≫ t.hom = t.hom ≫ b := by
-  let := residueFieldAlgebra t
+  let := Stacks.AlgebraicGeometry.GeometricPoint.residueFieldAlgebra t
   have : IsAlgClosure (Z.residueField (t.hom default)) t.residueField := ht
   let θ' : Z.residueField (t.hom default) ⟶ Z.residueField (t.hom default) :=
     (Z.residueFieldCongr hb.symm).hom ≫ b.residueFieldMap (t.hom default)
@@ -103,24 +103,24 @@ theorem GeometricPoint.exists_iso_comp_hom_eq_hom_comp {Z : Scheme.{u}} (t : Geo
   let ψ : t.residueField ≃+* t.residueField := IsAlgClosure.equivOfEquiv t.residueField
     t.residueField θ
   refine ⟨Scheme.Spec.mapIso ψ.toCommRingCatIso.op, ?_⟩
-  have hring : CommRingCat.ofHom (residueFieldHom t) ≫ ψ.toCommRingCatIso.hom =
-      θ' ≫ CommRingCat.ofHom (residueFieldHom t) := by
+  have hring : CommRingCat.ofHom (Stacks.AlgebraicGeometry.GeometricPoint.residueFieldHom t) ≫ ψ.toCommRingCatIso.hom =
+      θ' ≫ CommRingCat.ofHom (Stacks.AlgebraicGeometry.GeometricPoint.residueFieldHom t) := by
     ext c
     exact IsAlgClosure.equivOfEquiv_algebraMap t.residueField t.residueField θ c
-  have h := specMap_residueFieldHom_comp_fromSpecResidueField t
+  have h := Stacks.AlgebraicGeometry.GeometricPoint.specMap_residueFieldHom_comp_fromSpecResidueField t
   change Spec.map ψ.toCommRingCatIso.hom ≫ t.hom = t.hom ≫ b
   calc Spec.map ψ.toCommRingCatIso.hom ≫ t.hom
-      = Spec.map ψ.toCommRingCatIso.hom ≫ Spec.map (CommRingCat.ofHom (residueFieldHom t)) ≫
+      = Spec.map ψ.toCommRingCatIso.hom ≫ Spec.map (CommRingCat.ofHom (Stacks.AlgebraicGeometry.GeometricPoint.residueFieldHom t)) ≫
           Z.fromSpecResidueField (t.hom default) := by rw [h]
-    _ = Spec.map (CommRingCat.ofHom (residueFieldHom t) ≫ ψ.toCommRingCatIso.hom) ≫
+    _ = Spec.map (CommRingCat.ofHom (Stacks.AlgebraicGeometry.GeometricPoint.residueFieldHom t) ≫ ψ.toCommRingCatIso.hom) ≫
           Z.fromSpecResidueField (t.hom default) := by rw [Spec.map_comp, Category.assoc]
-    _ = Spec.map (θ' ≫ CommRingCat.ofHom (residueFieldHom t)) ≫
+    _ = Spec.map (θ' ≫ CommRingCat.ofHom (Stacks.AlgebraicGeometry.GeometricPoint.residueFieldHom t)) ≫
           Z.fromSpecResidueField (t.hom default) := by rw [hring]
-    _ = Spec.map (CommRingCat.ofHom (residueFieldHom t)) ≫
+    _ = Spec.map (CommRingCat.ofHom (Stacks.AlgebraicGeometry.GeometricPoint.residueFieldHom t)) ≫
           Spec.map (b.residueFieldMap (t.hom default)) ≫
           Spec.map (Z.residueFieldCongr hb.symm).hom ≫ Z.fromSpecResidueField (t.hom default) := by
         refine congrArg (· ≫ Z.fromSpecResidueField (t.hom default)) ((Spec.map_comp _ _).trans
-          (congrArg (Spec.map (CommRingCat.ofHom (residueFieldHom t)) ≫ ·)
+          (congrArg (Spec.map (CommRingCat.ofHom (Stacks.AlgebraicGeometry.GeometricPoint.residueFieldHom t)) ≫ ·)
             (Spec.map_comp _ _))) |>.trans ?_
         simp only [Category.assoc]
     _ = t.hom ≫ b := by
@@ -158,20 +158,20 @@ theorem isoChain₁_hom_app {𝒜 𝒟 𝒯 𝒦 : Type*} [Category* 𝒜] [Cate
 factored through natural isomorphisms, commutes with the induced morphism of abelian groups. -/
 theorem natTransAddHom_comm {C : Type*} [Category* C] [Preadditive C] [HasBinaryBiproducts C]
     (F G : C ⥤ AddCommGrpCat.{v}) [F.Additive] [G.Additive]
-    (a : F ⋙ forget AddCommGrpCat ⟶ G ⋙ forget AddCommGrpCat)
-    {P Q : C ⥤ Type v} (α : F ⋙ forget AddCommGrpCat ≅ P) (β : G ⋙ forget AddCommGrpCat ≅ Q)
+    (a : F ⋙ CategoryTheory.forget AddCommGrpCat ⟶ G ⋙ CategoryTheory.forget AddCommGrpCat)
+    {P Q : C ⥤ Type v} (α : F ⋙ CategoryTheory.forget AddCommGrpCat ≅ P) (β : G ⋙ CategoryTheory.forget AddCommGrpCat ≅ Q)
     (ψ : P ⟶ Q) (ha : a = α.hom ≫ ψ ≫ β.inv) (X : C) (fF : F.obj X ⟶ F.obj X)
     (fG : G.obj X ⟶ G.obj X) (fP : P.obj X ⟶ P.obj X) (fQ : Q.obj X ⟶ Q.obj X)
-    (h1 : α.hom.app X ≫ fP = (forget AddCommGrpCat).map fF ≫ α.hom.app X)
+    (h1 : α.hom.app X ≫ fP = (CategoryTheory.forget AddCommGrpCat).map fF ≫ α.hom.app X)
     (h2 : fP ≫ ψ.app X = ψ.app X ≫ fQ)
-    (h3 : β.inv.app X ≫ (forget AddCommGrpCat).map fG = fQ ≫ β.inv.app X)
+    (h3 : β.inv.app X ≫ (CategoryTheory.forget AddCommGrpCat).map fG = fQ ≫ β.inv.app X)
     (z : F.obj X) :
     ConcreteCategory.hom (natTransAddHom F G a X) (ConcreteCategory.hom fF z) =
       ConcreteCategory.hom fG (ConcreteCategory.hom (natTransAddHom F G a X) z) := by
   subst ha
   exact ConcreteCategory.congr_hom
-    (show (forget AddCommGrpCat).map fF ≫ α.hom.app X ≫ ψ.app X ≫ β.inv.app X =
-      α.hom.app X ≫ ψ.app X ≫ β.inv.app X ≫ (forget AddCommGrpCat).map fG by
+    (show (CategoryTheory.forget AddCommGrpCat).map fF ≫ α.hom.app X ≫ ψ.app X ≫ β.inv.app X =
+      α.hom.app X ≫ ψ.app X ≫ β.inv.app X ≫ (CategoryTheory.forget AddCommGrpCat).map fG by
       rw [h3, ← reassoc_of% h2, ← reassoc_of% h1]) z
 
 /-- `natTransAddHom_comm` for a middle factor whiskered by a functor `E` and source and target
@@ -180,16 +180,16 @@ functors spelled as composites `A ⋙ Φ` and `I ⋙ Ψ`, so that the hypotheses
 theorem natTransAddHom_comm_whiskerLeft {C D₁ D₂ D₃ : Type*} [Category* C] [Preadditive C]
     [HasBinaryBiproducts C] [Category* D₁] [Category* D₂] [Category* D₃]
     (F G : C ⥤ AddCommGrpCat.{v}) [F.Additive] [G.Additive]
-    (a : F ⋙ forget AddCommGrpCat ⟶ G ⋙ forget AddCommGrpCat) (E : C ⥤ D₁) (A : D₁ ⥤ D₂)
+    (a : F ⋙ CategoryTheory.forget AddCommGrpCat ⟶ G ⋙ CategoryTheory.forget AddCommGrpCat) (E : C ⥤ D₁) (A : D₁ ⥤ D₂)
     (Φ : D₂ ⥤ Type v) (I : D₁ ⥤ D₃) (Ψ : D₃ ⥤ Type v)
-    (α : F ⋙ forget AddCommGrpCat ≅ E ⋙ (A ⋙ Φ)) (β : G ⋙ forget AddCommGrpCat ≅ E ⋙ (I ⋙ Ψ))
+    (α : F ⋙ CategoryTheory.forget AddCommGrpCat ≅ E ⋙ (A ⋙ Φ)) (β : G ⋙ CategoryTheory.forget AddCommGrpCat ≅ E ⋙ (I ⋙ Ψ))
     (ψ : A ⋙ Φ ⟶ I ⋙ Ψ) (ha : a = α.hom ≫ Functor.whiskerLeft E ψ ≫ β.inv) (X : C)
     (fF : F.obj X ⟶ F.obj X) (fG : G.obj X ⟶ G.obj X)
     (fP : Φ.obj (A.obj (E.obj X)) ⟶ Φ.obj (A.obj (E.obj X)))
     (fQ : Ψ.obj (I.obj (E.obj X)) ⟶ Ψ.obj (I.obj (E.obj X)))
-    (h1 : α.hom.app X ≫ fP = (forget AddCommGrpCat).map fF ≫ α.hom.app X)
+    (h1 : α.hom.app X ≫ fP = (CategoryTheory.forget AddCommGrpCat).map fF ≫ α.hom.app X)
     (h2 : fP ≫ ψ.app (E.obj X) = ψ.app (E.obj X) ≫ fQ)
-    (h3 : β.inv.app X ≫ (forget AddCommGrpCat).map fG = fQ ≫ β.inv.app X)
+    (h3 : β.inv.app X ≫ (CategoryTheory.forget AddCommGrpCat).map fG = fQ ≫ β.inv.app X)
     (z : F.obj X) :
     ConcreteCategory.hom (natTransAddHom F G a X) (ConcreteCategory.hom fF z) =
       ConcreteCategory.hom fG (ConcreteCategory.hom (natTransAddHom F G a X) z) :=
@@ -198,7 +198,7 @@ theorem natTransAddHom_comm_whiskerLeft {C D₁ D₂ D₃ : Type*} [Category* C]
 section Lift
 
 variable {S U SH : Scheme.{u}} (j : U ⟶ S) (π : SH ⟶ S) {K : Type u} [Field K]
-  (e : pullback j π ≅ Spec (.of K)) {Ω : Type u} [Field Ω] [IsSepClosed Ω]
+  (e : Limits.pullback j π ≅ Spec (.of K)) {Ω : Type u} [Field Ω] [IsSepClosed Ω]
   (t : Spec (.of Ω) ⟶ Spec (.of K))
 
 /-- The left component of the inverse of the lift-matching iso of a base change. -/
@@ -242,7 +242,7 @@ the projection to `SH`, is `t ≫ e⁻¹ ≫ snd`. -/
 theorem pointLiftOfSection_left_fst (ρ : Scheme.Etale.mk (𝟙 (Spec (.of K))) ⟶
       (smallEtaleBaseChange e.inv).obj
         ((smallEtaleBaseChange (pullback.snd j π)).obj (Scheme.Etale.mk (𝟙 SH)))) :
-    (pointLiftOfSection e.inv t _ ρ).left ≫
+    (AlgebraicGeometry.pointLiftOfSection e.inv t _ ρ).left ≫
         pullback.fst (Scheme.Etale.mk (𝟙 SH)).hom (pullback.snd j π) =
       t ≫ e.inv ≫ pullback.snd j π := by
   let W := (smallEtaleBaseChange (pullback.snd j π)).obj (Scheme.Etale.mk (𝟙 SH))
@@ -265,19 +265,19 @@ theorem baseChangeLift_left_fst (V : S.Etale)
       ((pointSmallEtale (t ≫ e.inv)).fiber.map
         ((smallEtaleBaseChangeComp (pullback.fst j π) j).hom.app V)
         ((pointSmallEtale (t ≫ e.inv)).fiber.map
-          (eqToHom (congrArg (fun k : pullback j π ⟶ S ↦ (smallEtaleBaseChange k).obj V)
+          (eqToHom (congrArg (fun k : Limits.pullback j π ⟶ S ↦ (smallEtaleBaseChange k).obj V)
             pullback.condition.symm))
           ((pointSmallEtale (t ≫ e.inv)).fiber.map
             ((smallEtaleBaseChangeComp (pullback.snd j π) π).inv.app V)
             ((pointSmallEtale (t ≫ e.inv)).fiber.map
               ((smallEtaleBaseChange (pullback.snd j π)).map σ)
-              (pointLiftOfSection e.inv t _ ρ)))))).left ≫ pullback.fst V.hom j =
+              (AlgebraicGeometry.pointLiftOfSection e.inv t _ ρ)))))).left ≫ pullback.fst V.hom j =
       t ≫ e.inv ≫ pullback.snd j π ≫ σ.left ≫ pullback.fst V.hom π := by
   rw [pointSmallEtaleBaseChangeFiberIso_inv_app_left]
-  exact chain_lift (pointLiftOfSection e.inv t _ ρ).left
+  exact chain_lift (AlgebraicGeometry.pointLiftOfSection e.inv t _ ρ).left
     ((smallEtaleBaseChange (pullback.snd j π)).map σ).left
     ((smallEtaleBaseChangeComp (pullback.snd j π) π).inv.app V).left
-    (eqToHom (congrArg (fun k : pullback j π ⟶ S ↦ (smallEtaleBaseChange k).obj V)
+    (eqToHom (congrArg (fun k : Limits.pullback j π ⟶ S ↦ (smallEtaleBaseChange k).obj V)
       pullback.condition.symm)).left
     ((smallEtaleBaseChangeComp (pullback.fst j π) j).hom.app V).left
     (pullback.fst (pullback.snd V.hom j) (pullback.fst j π)) (pullback.fst V.hom j)
@@ -295,11 +295,11 @@ end Lift
 
 section Boundary
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
-  (B' : BigEtaleSite.{u}) (U : B'.Scheme) (j : U.obj ⟶ S)
-  (K : Type u) [Field K] (e : pullback j (strictHenselizationToBase B S hS s) ≅ Spec (.of K))
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : AlgebraicGeometry.GeometricPoint S)
+  (B' : AlgebraicGeometry.BigEtaleSite.{u}) (U : B'.Scheme) (j : U.obj ⟶ S)
+  (K : Type u) [Field K] (e : Limits.pullback j (AlgebraicGeometry.strictHenselizationToBase B S hS s) ≅ Spec (.of K))
   (hK : B'.Contains (Spec (.of K))) (g : B'.obj (Spec (.of K)) hK ⟶ U)
-  (hg : B'.inclusion.map g = e.inv ≫ pullback.fst j (strictHenselizationToBase B S hS s))
+  (hg : B'.inclusion.map g = e.inv ≫ pullback.fst j (AlgebraicGeometry.strictHenselizationToBase B S hS s))
 
 /-- `directImageStalkIsoBaseChangeSections` is the composite of the identification of the stalk at
 `s` with sections over the strict henselization, the base change isomorphism of the square formed
@@ -310,17 +310,17 @@ theorem directImageStalkIsoBaseChangeSections_eq [QuasiCompact j] [QuasiSeparate
       Functor.isoWhiskerLeft _ (stalkIsoStrictHenselizationGamma B S hS s) ≪≫
         (Functor.associator _ _ _).symm ≪≫
         @asIso _ _ _ _ (Functor.whiskerRight
-          (smallEtaleSetBaseChange.{u, 0} (pullback.fst j (strictHenselizationToBase B S hS s))
-            (pullback.snd j (strictHenselizationToBase B S hS s)) j
-            (strictHenselizationToBase B S hS s) pullback.condition)
-          (Sheaf.Γ (strictHenselization B S hS s).smallEtaleTopology (Type (u + 1))))
+          (smallEtaleSetBaseChange.{u, 0} (pullback.fst j (AlgebraicGeometry.strictHenselizationToBase B S hS s))
+            (pullback.snd j (AlgebraicGeometry.strictHenselizationToBase B S hS s)) j
+            (AlgebraicGeometry.strictHenselizationToBase B S hS s) pullback.condition)
+          (Sheaf.Γ (AlgebraicGeometry.strictHenselization B S hS s).smallEtaleTopology (Type (u + 1))))
           (@NatIso.isIso_of_isIso_app _ _ _ _ _ _ _
             (fun F => isIso_whiskerRight_smallEtaleSetBaseChange_app B S hS s j F)) ≪≫
         Functor.associator _ _ _ ≪≫
         Functor.isoWhiskerLeft (smallEtaleInverseImage.{u, 0}
-            (pullback.fst j (strictHenselizationToBase B S hS s)))
+            (pullback.fst j (AlgebraicGeometry.strictHenselizationToBase B S hS s)))
           (smallEtalePushforwardGammaIso.{u, 0}
-            (pullback.snd j (strictHenselizationToBase B S hS s))) :=
+            (pullback.snd j (AlgebraicGeometry.strictHenselizationToBase B S hS s))) :=
   rfl
 
 /-- **Stacks 03Q9 in degree zero, on components**: the stalk at `s` of `j_* F` goes to the
@@ -332,14 +332,14 @@ theorem directImageStalkIsoBaseChangeSections_hom_app [QuasiCompact j] [QuasiSep
       (stalkIsoStrictHenselizationGamma B S hS s).hom.app
           (((smallEtaleBaseChange j).sheafPushforwardContinuous (Type (u + 1))
             (smallEtaleTopology S) (smallEtaleTopology U.obj)).obj F) ≫
-        (Sheaf.Γ (strictHenselization B S hS s).smallEtaleTopology (Type (u + 1))).map
-          ((smallEtaleSetBaseChange.{u, 0} (pullback.fst j (strictHenselizationToBase B S hS s))
-            (pullback.snd j (strictHenselizationToBase B S hS s)) j
-            (strictHenselizationToBase B S hS s) pullback.condition).app F) ≫
+        (Sheaf.Γ (AlgebraicGeometry.strictHenselization B S hS s).smallEtaleTopology (Type (u + 1))).map
+          ((smallEtaleSetBaseChange.{u, 0} (pullback.fst j (AlgebraicGeometry.strictHenselizationToBase B S hS s))
+            (pullback.snd j (AlgebraicGeometry.strictHenselizationToBase B S hS s)) j
+            (AlgebraicGeometry.strictHenselizationToBase B S hS s) pullback.condition).app F) ≫
         (smallEtalePushforwardGammaIso.{u, 0}
-          (pullback.snd j (strictHenselizationToBase B S hS s))).hom.app
+          (pullback.snd j (AlgebraicGeometry.strictHenselizationToBase B S hS s))).hom.app
           ((smallEtaleInverseImage.{u, 0}
-            (pullback.fst j (strictHenselizationToBase B S hS s))).obj F) :=
+            (pullback.fst j (AlgebraicGeometry.strictHenselizationToBase B S hS s))).obj F) :=
   (congrArg (fun φ => φ.hom.app F) (directImageStalkIsoBaseChangeSections_eq B S hS s B' U j)).trans
     (isoChain₀_hom_app _ _ _ _ _ _ _ _ _ _ _ F)
 
@@ -350,7 +350,7 @@ theorem directImageStalkIsoFieldSections_hom_app [QuasiCompact j] [QuasiSeparate
       (directImageStalkIsoBaseChangeSections B S hS s j).hom.app F ≫
         (smallEtalePushforwardGammaIso.{u, 0} e.hom).inv.app
           ((smallEtaleInverseImage.{u, 0}
-            (pullback.fst j (strictHenselizationToBase B S hS s))).obj F) ≫
+            (pullback.fst j (AlgebraicGeometry.strictHenselizationToBase B S hS s))).obj F) ≫
         (Sheaf.Γ (Spec (.of K)).smallEtaleTopology (Type (u + 1))).map
           ((baseChangeFieldInverseImageIso B S hS s B' U j K e hK g hg).hom.app F) :=
   isoChain₁_hom_app _ _ _ _ _ _ _ _ _ F
@@ -369,7 +369,7 @@ private theorem chain_F4 {𝒞 : Type*} [Category* 𝒞]
   simp only [Category.assoc]
   rw [reassoc_of% hA, reassoc_of% hB]
 
-variable (t : GeometricPoint (Spec (.of K)))
+variable (t : AlgebraicGeometry.GeometricPoint (Spec (.of K)))
 
 /-- The component at `F` of the specialization map `(j_* F)_s ⟶ F_{g(t̄)}` is the identification
 of `(j_* F)_s` with the sections of `g⁻¹ F` over `Spec K`, followed by the germ at `t̄`, the
@@ -379,10 +379,10 @@ theorem directImageStalkToStalk_app_eq [QuasiCompact j] [QuasiSeparated j]
     (F : Sheaf U.obj.smallEtaleTopology (Type (u + 1))) :
     (directImageStalkToStalk B S hS s B' U j K e hK g hg t).app F =
       (directImageStalkIsoFieldSections B S hS s B' U j K e hK g hg).hom.app F ≫
-        (smallEtaleGlobalGerm t.hom).app
+        (AlgebraicGeometry.smallEtaleGlobalGerm t.hom).app
           ((smallEtaleInverseImage.{u, 0} (B'.inclusion.map g)).obj F) ≫
         (smallEtaleInverseImageStalkIso.{0, u} (B'.inclusion.map g) t.hom).hom.app F ≫
-        (pointSmallEtaleSheafFiberIso B' U.obj U.property (t.map (B'.inclusion.map g))).hom.app F :=
+        (AlgebraicGeometry.pointSmallEtaleSheafFiberIso B' U.obj U.property (t.map (B'.inclusion.map g))).hom.app F :=
   rfl
 
 /-- **The germ formula for the specialization map of `j_* F` at a boundary point.** The germ at
@@ -392,34 +392,34 @@ the lift `y` of `g(t̄)` to `U ×_S V` whose projection to `V` is `t̄ ≫ e⁻�
 theorem toPresheafFiber_directImageStalkToStalk [QuasiCompact j] [QuasiSeparated j]
     (F : Sheaf U.obj.smallEtaleTopology (Type (u + 1))) (V : S.Etale)
     (x : (pointSmallEtale s.hom).fiber.obj V)
-    (σ : Scheme.Etale.mk (𝟙 (strictHenselization B S hS s)) ⟶
-      (smallEtaleBaseChange (strictHenselizationToBase B S hS s)).obj V)
-    (hσ : geometricPointToStrictHenselization B S hS s ≫ σ.left ≫
-      pullback.fst V.hom (strictHenselizationToBase B S hS s) = x.left)
+    (σ : Scheme.Etale.mk (𝟙 (AlgebraicGeometry.strictHenselization B S hS s)) ⟶
+      (smallEtaleBaseChange (AlgebraicGeometry.strictHenselizationToBase B S hS s)).obj V)
+    (hσ : AlgebraicGeometry.geometricPointToStrictHenselization B S hS s ≫ σ.left ≫
+      pullback.fst V.hom (AlgebraicGeometry.strictHenselizationToBase B S hS s) = x.left)
     (y : (pointSmallEtale (t.hom ≫ B'.inclusion.map g)).fiber.obj ((smallEtaleBaseChange j).obj V))
     (hy : y.left ≫ pullback.fst V.hom j = t.hom ≫ e.inv ≫
-      pullback.snd j (strictHenselizationToBase B S hS s) ≫ σ.left ≫
-        pullback.fst V.hom (strictHenselizationToBase B S hS s)) :
+      pullback.snd j (AlgebraicGeometry.strictHenselizationToBase B S hS s) ≫ σ.left ≫
+        pullback.fst V.hom (AlgebraicGeometry.strictHenselizationToBase B S hS s)) :
     (pointSmallEtale s.hom).toPresheafFiber V x
         (((smallEtaleBaseChange j).sheafPushforwardContinuous (Type (u + 1))
           (smallEtaleTopology S) (smallEtaleTopology U.obj)).obj F).obj ≫
       (directImageStalkToStalk B S hS s B' U j K e hK g hg t).app F =
     (pointSmallEtale (t.hom ≫ B'.inclusion.map g)).toPresheafFiber
         ((smallEtaleBaseChange j).obj V) y F.obj ≫
-      (pointSmallEtaleSheafFiberIso B' U.obj U.property
+      (AlgebraicGeometry.pointSmallEtaleSheafFiberIso B' U.obj U.property
           (t.map (B'.inclusion.map g))).hom.app F := by
-  let π := strictHenselizationToBase B S hS s
+  let π := AlgebraicGeometry.strictHenselizationToBase B S hS s
   let fst := pullback.fst j π
   let snd := pullback.snd j π
   let X := (smallEtaleInverseImage.{u, 0} fst).obj F
   let hW := isTerminalSmallEtaleBaseChangeObj snd
-    (isTerminalEtaleMkId (strictHenselization B S hS s))
-  let W := (smallEtaleBaseChange snd).obj (Scheme.Etale.mk (𝟙 (strictHenselization B S hS s)))
+    (isTerminalEtaleMkId (AlgebraicGeometry.strictHenselization B S hS s))
+  let W := (smallEtaleBaseChange snd).obj (Scheme.Etale.mk (𝟙 (AlgebraicGeometry.strictHenselization B S hS s)))
   let ρ := (isTerminalSmallEtaleBaseChangeObj e.inv hW).from (Scheme.Etale.mk (𝟙 (Spec (.of K))))
-  let L := pointLiftOfSection e.inv t.hom W ρ
+  let L := AlgebraicGeometry.pointLiftOfSection e.inv t.hom W ρ
   let k4 := (smallEtaleBaseChange snd).map σ
   let k3 := (smallEtaleBaseChangeComp snd π).inv.app V
-  let k2 := eqToHom (congrArg (fun k : pullback j π ⟶ S ↦ (smallEtaleBaseChange k).obj V)
+  let k2 := eqToHom (congrArg (fun k : Limits.pullback j π ⟶ S ↦ (smallEtaleBaseChange k).obj V)
     (pullback.condition (f := j) (g := π)).symm)
   let k1 := (smallEtaleBaseChangeComp fst j).hom.app V
   let pt := pointSmallEtale (t.hom ≫ e.inv)
@@ -439,12 +439,12 @@ theorem toPresheafFiber_directImageStalkToStalk [QuasiCompact j] [QuasiSeparated
   have hyw : (pointSmallEtaleBaseChangeFiberIso fst (t.hom ≫ e.inv)).hom.app
       ((smallEtaleBaseChange j).obj V) y0 = w1 := by
     simp [y0]
-  have hU := smallEtaleInverseImageStalkIso_hom_germ_unit.{0, u} fst (t.hom ≫ e.inv) F
+  have hU := AlgebraicGeometry.smallEtaleInverseImageStalkIso_hom_germ_unit.{0, u} fst (t.hom ≫ e.inv) F
     ((smallEtaleBaseChange j).obj V) y0
   rw [hyw] at hU
   have e0 : (t.hom ≫ e.inv) ≫ fst = t.hom ≫ B'.inclusion.map g := by
     rw [hg, Category.assoc]
-  have hE := toPresheafFiber_comp_eqToHom.{0, u} e0 ((smallEtaleBaseChange j).obj V) y0 F.obj
+  have hE := AlgebraicGeometry.toPresheafFiber_comp_eqToHom.{0, u} e0 ((smallEtaleBaseChange j).obj V) y0 F.obj
   have hy0 : (CategoryTheory.Over.homMk y0.left (by rw [← e0]; exact CategoryTheory.Over.w y0) :
       (pointSmallEtale (t.hom ≫ B'.inclusion.map g)).fiber.obj ((smallEtaleBaseChange j).obj V)) =
       y :=
@@ -455,34 +455,34 @@ theorem toPresheafFiber_directImageStalkToStalk [QuasiCompact j] [QuasiSeparated
   rw [directImageStalkToStalk_app_eq, directImageStalkIsoFieldSections_hom_app,
     directImageStalkIsoBaseChangeSections_hom_app]
   exact chain_F4 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-    (toPresheafFiber_directImageStalk_baseChange B S hS s j F V x σ hσ)
-    (fieldSections_toPresheafFiber fst F e (B'.inclusion.map g) hg t.hom hW) hWc hU hE
+    (AlgebraicGeometry.toPresheafFiber_directImageStalk_baseChange B S hS s j F V x σ hσ)
+    (AlgebraicGeometry.fieldSections_toPresheafFiber fst F e (B'.inclusion.map g) hg t.hom hW) hWc hU hE
 
 /-- The endomorphism `id ×_S β_a` of `U ×_S Spec 𝒪^{sh}` induced by the endomorphism `β_a` of the
 strict henselization attached to an endomorphism `a` of the geometric point `s`. -/
-def baseChangeStrictHenselizationEndomorphism (a : GeometricPoint.Hom s s) :
-    pullback j (strictHenselizationToBase B S hS s) ⟶
-      pullback j (strictHenselizationToBase B S hS s) :=
-  pullback.map j (strictHenselizationToBase B S hS s) j (strictHenselizationToBase B S hS s)
-    (𝟙 U.obj) (strictHenselizationEndomorphism B S hS a) (𝟙 S)
+def baseChangeStrictHenselizationEndomorphism (a : AlgebraicGeometry.GeometricPoint.Hom s s) :
+    Limits.pullback j (AlgebraicGeometry.strictHenselizationToBase B S hS s) ⟶
+      Limits.pullback j (AlgebraicGeometry.strictHenselizationToBase B S hS s) :=
+  pullback.map j (AlgebraicGeometry.strictHenselizationToBase B S hS s) j (AlgebraicGeometry.strictHenselizationToBase B S hS s)
+    (𝟙 U.obj) (AlgebraicGeometry.strictHenselizationEndomorphism B S hS a) (𝟙 S)
     ((Category.comp_id j).trans (Category.id_comp j).symm)
-    ((Category.comp_id _).trans (strictHenselizationEndomorphism_comp_toBase B S hS a).symm)
+    ((Category.comp_id _).trans (AlgebraicGeometry.strictHenselizationEndomorphism_comp_toBase B S hS a).symm)
 
 /-- The endomorphism `β_a` of the strict henselization induced by an endomorphism `a` of the
 geometric point is an isomorphism: it is the spectrum of the map of Tag 04FN on the étale local
 ring, which is an isomorphism for every morphism of geometric points. -/
-instance isIso_strictHenselizationEndomorphism (a : GeometricPoint.Hom s s) :
-    IsIso (strictHenselizationEndomorphism B S hS a) := by
-  have : IsIso (etaleLocalRingEndomorphism B S hS a) := by
-    have := geometricPointStalkMap_isIso B S hS a RingCat.{u}
+instance isIso_strictHenselizationEndomorphism (a : AlgebraicGeometry.GeometricPoint.Hom s s) :
+    IsIso (AlgebraicGeometry.strictHenselizationEndomorphism B S hS a) := by
+  have : IsIso (AlgebraicGeometry.etaleLocalRingEndomorphism B S hS a) := by
+    have := AlgebraicGeometry.geometricPointStalkMap_isIso B S hS a RingCat.{u}
     exact NatIso.isIso_app_of_isIso _ _
-  have : IsIso (CommRingCat.ofHom (etaleLocalRingEndomorphism B S hS a).hom) :=
-    (asIso (etaleLocalRingEndomorphism B S hS a)).ringCatIsoToRingEquiv.toCommRingCatIso.isIso_hom
-  unfold strictHenselizationEndomorphism
+  have : IsIso (CommRingCat.ofHom (AlgebraicGeometry.etaleLocalRingEndomorphism B S hS a).hom) :=
+    (asIso (AlgebraicGeometry.etaleLocalRingEndomorphism B S hS a)).ringCatIsoToRingEquiv.toCommRingCatIso.isIso_hom
+  unfold AlgebraicGeometry.strictHenselizationEndomorphism
   infer_instance
 
 /-- The endomorphism `id ×_S β_a` of `U ×_S Spec 𝒪^{sh}` is an isomorphism. -/
-instance isIso_baseChangeStrictHenselizationEndomorphism (a : GeometricPoint.Hom s s) :
+instance isIso_baseChangeStrictHenselizationEndomorphism (a : AlgebraicGeometry.GeometricPoint.Hom s s) :
     IsIso (baseChangeStrictHenselizationEndomorphism B S hS s B' U j a) := by
   unfold baseChangeStrictHenselizationEndomorphism
   infer_instance
@@ -491,10 +491,10 @@ instance isIso_baseChangeStrictHenselizationEndomorphism (a : GeometricPoint.Hom
 `a` of `s`, there is an automorphism `ã` of `Spec Ω` lifting the automorphism of `Spec K` induced
 by `id ×_S β_a`, i.e. with `ã ≫ t̄ = t̄ ≫ e⁻¹ ≫ (id ×_S β_a) ≫ e`. -/
 theorem exists_iso_comp_hom_eq_baseChangeStrictHenselizationEndomorphism (ht : t.IsAlgebraic)
-    (a : GeometricPoint.Hom s s) :
+    (a : AlgebraicGeometry.GeometricPoint.Hom s s) :
     ∃ ã : t.source ≅ t.source, ã.hom ≫ t.hom =
       t.hom ≫ e.inv ≫ baseChangeStrictHenselizationEndomorphism B S hS s B' U j a ≫ e.hom :=
-  GeometricPoint.exists_iso_comp_hom_eq_hom_comp t ht _ (Subsingleton.elim _ _)
+  AlgebraicGeometry.GeometricPoint.exists_iso_comp_hom_eq_hom_comp t ht _ (Subsingleton.elim _ _)
 
 /-- If `ã` lifts the endomorphism `e ∘ Φ ∘ e⁻¹` along `t`, and `Φ ≫ q = q'`, then
 `ã ≫ t ≫ e⁻¹ ≫ q = t ≫ e⁻¹ ≫ q'`. -/
@@ -510,7 +510,7 @@ include hg in
 /-- A lift `ã` to `t̄` of the endomorphism `e ∘ (id ×_S β_a) ∘ e⁻¹` of `Spec K` is an endomorphism
 of the geometric point `g(t̄)` of `U`. -/
 theorem comp_inclusion_map_of_comp_baseChangeStrictHenselizationEndomorphism
-    (a : GeometricPoint.Hom s s) (ã : t.source ⟶ t.source)
+    (a : AlgebraicGeometry.GeometricPoint.Hom s s) (ã : t.source ⟶ t.source)
     (hã : ã ≫ t.hom = t.hom ≫ e.inv ≫ baseChangeStrictHenselizationEndomorphism B S hS s B' U j a ≫
       e.hom) :
     ã ≫ t.hom ≫ B'.inclusion.map g = t.hom ≫ B'.inclusion.map g := by
@@ -521,12 +521,12 @@ theorem comp_inclusion_map_of_comp_baseChangeStrictHenselizationEndomorphism
 /-- A lift `ã` to `t̄` of the endomorphism `e ∘ (id ×_S β_a) ∘ e⁻¹` of `Spec K` intertwines the
 projection `t̄ ≫ e⁻¹ ≫ snd` to the strict henselization with `β_a`. -/
 private theorem comp_snd_of_comp_baseChangeStrictHenselizationEndomorphism
-    (a : GeometricPoint.Hom s s) (ã : t.source ⟶ t.source)
+    (a : AlgebraicGeometry.GeometricPoint.Hom s s) (ã : t.source ⟶ t.source)
     (hã : ã ≫ t.hom = t.hom ≫ e.inv ≫ baseChangeStrictHenselizationEndomorphism B S hS s B' U j a ≫
       e.hom) :
-    ã ≫ t.hom ≫ e.inv ≫ pullback.snd j (strictHenselizationToBase B S hS s) =
-      t.hom ≫ e.inv ≫ pullback.snd j (strictHenselizationToBase B S hS s) ≫
-        strictHenselizationEndomorphism B S hS a := by
+    ã ≫ t.hom ≫ e.inv ≫ pullback.snd j (AlgebraicGeometry.strictHenselizationToBase B S hS s) =
+      t.hom ≫ e.inv ≫ pullback.snd j (AlgebraicGeometry.strictHenselizationToBase B S hS s) ≫
+        AlgebraicGeometry.strictHenselizationEndomorphism B S hS a := by
   exact comp_comp_inv_comp_of_comp_eq ã t.hom e _ _ _ hã (pullback.lift_snd _ _ _)
 
 private theorem chain_frob {𝒞 : Type*} [Category* 𝒞] {a b c e : 𝒞}
@@ -543,36 +543,36 @@ endomorphism `ã` of `t̄` lifting the induced endomorphism `e ∘ (id ×_S β_a
 the map of stalks of `j_* F` at `s` induced by `a` corresponds, under the specialization map, to
 the map of Tag 04FN along `ã`, an endomorphism of the geometric point `g(t̄)` of `U`. -/
 theorem pointSmallEtaleHom_sheafFiber_comp_directImageStalkToStalk [QuasiCompact j]
-    [QuasiSeparated j] (a : GeometricPoint.Hom s s) (ã : t.source ⟶ t.source)
+    [QuasiSeparated j] (a : AlgebraicGeometry.GeometricPoint.Hom s s) (ã : t.source ⟶ t.source)
     (hã : ã ≫ t.hom = t.hom ≫ e.inv ≫ baseChangeStrictHenselizationEndomorphism B S hS s B' U j a ≫
       e.hom)
     (hãg : ã ≫ t.hom ≫ B'.inclusion.map g = t.hom ≫ B'.inclusion.map g)
     (F : Sheaf U.obj.smallEtaleTopology (Type (u + 1))) :
-    (pointSmallEtaleHom s.hom s.hom a.hom a.comm).sheafFiber.app
+    (AlgebraicGeometry.pointSmallEtaleHom s.hom s.hom a.hom a.comm).sheafFiber.app
         (((smallEtaleBaseChange j).sheafPushforwardContinuous (Type (u + 1))
           (smallEtaleTopology S) (smallEtaleTopology U.obj)).obj F) ≫
       (directImageStalkToStalk B S hS s B' U j K e hK g hg t).app F =
     (directImageStalkToStalk B S hS s B' U j K e hK g hg t).app F ≫
-      (geometricPointStalkMap B' U.obj U.property
-        (⟨ã, hãg⟩ : GeometricPoint.Hom (t.map (B'.inclusion.map g)) (t.map (B'.inclusion.map g)))
+      (AlgebraicGeometry.geometricPointStalkMap B' U.obj U.property
+        (⟨ã, hãg⟩ : AlgebraicGeometry.GeometricPoint.Hom (t.map (B'.inclusion.map g)) (t.map (B'.inclusion.map g)))
         (Type (u + 1))).app
-          ((SmallEtale.sheafEquiv B' U.obj U.property (Type (u + 1))).inverse.obj F).obj := by
-  let π := strictHenselizationToBase B S hS s
-  let pt := geometricPointToStrictHenselization B S hS s
-  let β := strictHenselizationEndomorphism B S hS a
+          ((AlgebraicGeometry.SmallEtale.sheafEquiv B' U.obj U.property (Type (u + 1))).inverse.obj F).obj := by
+  let π := AlgebraicGeometry.strictHenselizationToBase B S hS s
+  let pt := AlgebraicGeometry.geometricPointToStrictHenselization B S hS s
+  let β := AlgebraicGeometry.strictHenselizationEndomorphism B S hS a
   let gU := B'.inclusion.map g
   refine (pointSmallEtale s.hom).presheafFiber_hom_ext (fun V x => ?_)
-  obtain ⟨τ, hτ1, hτ2⟩ := exists_hom_of_strictlyHenselian s π pt
-    (geometricPointToStrictHenselization_comp B S hS s)
-    (geometricPointToStrictHenselization_base_default B S hS s) V.hom x.left
+  obtain ⟨τ, hτ1, hτ2⟩ := AlgebraicGeometry.exists_hom_of_strictlyHenselian s π pt
+    (AlgebraicGeometry.geometricPointToStrictHenselization_comp B S hS s)
+    (AlgebraicGeometry.geometricPointToStrictHenselization_base_default B S hS s) V.hom x.left
     (CategoryTheory.Over.w x)
-  let mkσ (τ' : strictHenselization B S hS s ⟶ V.left) (h : τ' ≫ V.hom = π) :
-      Scheme.Etale.mk (𝟙 (strictHenselization B S hS s)) ⟶ (smallEtaleBaseChange π).obj V :=
+  let mkσ (τ' : AlgebraicGeometry.strictHenselization B S hS s ⟶ V.left) (h : τ' ≫ V.hom = π) :
+      Scheme.Etale.mk (𝟙 (AlgebraicGeometry.strictHenselization B S hS s)) ⟶ (smallEtaleBaseChange π).obj V :=
     MorphismProperty.Over.homMk (pullback.lift τ' (𝟙 _) (h.trans (Category.id_comp π).symm))
       (pullback.lift_snd _ _ _) trivial
   have hβτ : (β ≫ τ) ≫ V.hom = π :=
     ((Category.assoc _ _ _).trans ((congrArg (β ≫ ·) hτ1).trans
-      (strictHenselizationEndomorphism_comp_toBase B S hS a)))
+      (AlgebraicGeometry.strictHenselizationEndomorphism_comp_toBase B S hS a)))
   let σ := mkσ τ hτ1
   let σ' := mkσ (β ≫ τ) hβτ
   have hσ : pt ≫ σ.left ≫ pullback.fst V.hom π = x.left :=
@@ -581,7 +581,7 @@ theorem pointSmallEtaleHom_sheafFiber_comp_directImageStalkToStalk [QuasiCompact
     (CategoryTheory.Over.homMk a.hom a.comm : Over.mk s.hom ⟶ Over.mk s.hom) ≫ x
   have hσ' : pt ≫ σ'.left ≫ pullback.fst V.hom π = x'.left :=
     (congrArg (pt ≫ ·) (pullback.lift_fst (β ≫ τ) (𝟙 _) _)).trans (((reassoc_of%
-      geometricPointToStrictHenselization_comp_strictHenselizationEndomorphism B S hS a) τ).trans
+      AlgebraicGeometry.geometricPointToStrictHenselization_comp_strictHenselizationEndomorphism B S hS a) τ).trans
         (congrArg (a.hom ≫ ·) hτ2))
   have hyc : (t.hom ≫ e.inv ≫ pullback.snd j π ≫ τ) ≫ V.hom = (t.hom ≫ gU) ≫ j := by
     simp only [Category.assoc]
@@ -601,26 +601,26 @@ theorem pointSmallEtaleHom_sheafFiber_comp_directImageStalkToStalk [QuasiCompact
         t a ã hã) τ).trans (congrArg (fun k => t.hom ≫ e.inv ≫ pullback.snd j π ≫ k)
           (pullback.lift_fst (β ≫ τ) (𝟙 _) _)).symm)
   exact chain_frob _ _ _ _ _ _ _ _ _
-    (toPresheafFiber_pointSmallEtaleHom s.hom s.hom a.hom a.comm
+    (AlgebraicGeometry.toPresheafFiber_pointSmallEtaleHom s.hom s.hom a.hom a.comm
       (((smallEtaleBaseChange j).sheafPushforwardContinuous (Type (u + 1))
         (smallEtaleTopology S) (smallEtaleTopology U.obj)).obj F).obj V x)
     (toPresheafFiber_directImageStalkToStalk B S hS s B' U j K e hK g hg t F V x' σ' hσ' y' hy')
     (toPresheafFiber_directImageStalkToStalk B S hS s B' U j K e hK g hg t F V x σ hσ y hy)
-    (pointSmallEtaleSheafFiberIso_hom_naturality B' U.obj U.property
-      (⟨ã, hãg⟩ : GeometricPoint.Hom (t.map gU) (t.map gU)) F)
-    (toPresheafFiber_pointSmallEtaleHom (t.hom ≫ gU) (t.hom ≫ gU) ã hãg F.obj
+    (AlgebraicGeometry.pointSmallEtaleSheafFiberIso_hom_naturality B' U.obj U.property
+      (⟨ã, hãg⟩ : AlgebraicGeometry.GeometricPoint.Hom (t.map gU) (t.map gU)) F)
+    (AlgebraicGeometry.toPresheafFiber_pointSmallEtaleHom (t.hom ≫ gU) (t.hom ≫ gU) ã hãg F.obj
       ((smallEtaleBaseChange j).obj V) y)
 
 end Boundary
 
 section ModuleFrobenius
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
-  (B' : BigEtaleSite.{u}) (U : B'.Scheme) (j : U.obj ⟶ S)
-  (K : Type u) [Field K] (e : pullback j (strictHenselizationToBase B S hS s) ≅ Spec (.of K))
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : AlgebraicGeometry.GeometricPoint S)
+  (B' : AlgebraicGeometry.BigEtaleSite.{u}) (U : B'.Scheme) (j : U.obj ⟶ S)
+  (K : Type u) [Field K] (e : Limits.pullback j (AlgebraicGeometry.strictHenselizationToBase B S hS s) ≅ Spec (.of K))
   (hK : B'.Contains (Spec (.of K))) (g : B'.obj (Spec (.of K)) hK ⟶ U)
-  (hg : B'.inclusion.map g = e.inv ≫ pullback.fst j (strictHenselizationToBase B S hS s))
-  (t : GeometricPoint (Spec (.of K))) (R : Type) [Ring R]
+  (hg : B'.inclusion.map g = e.inv ≫ pullback.fst j (AlgebraicGeometry.strictHenselizationToBase B S hS s))
+  (t : AlgebraicGeometry.GeometricPoint (Spec (.of K))) (R : Type) [Ring R]
 
 /-- The component at `M` of `directImageStalkAbForgetIso` is the inverse of the identification of
 the fibre at `s` of the underlying presheaf of sets of `j_* M` with the underlying set of its
@@ -628,7 +628,7 @@ fibre. -/
 theorem directImageStalkAbForgetIso_hom_app
     (M : Sheaf U.obj.smallEtaleTopology (ModuleCat.{u + 1} R)) :
     (directImageStalkAbForgetIso S s B' U j R).hom.app M =
-      ((pointSmallEtale s.hom).presheafFiberCompIso (forget (ModuleCat.{u + 1} R))).inv.app
+      ((pointSmallEtale s.hom).presheafFiberCompIso (CategoryTheory.forget (ModuleCat.{u + 1} R))).inv.app
         (((smallEtaleBaseChange j).sheafPushforwardContinuous (ModuleCat.{u + 1} R)
           (smallEtaleTopology S) (smallEtaleTopology U.obj)).obj M).obj := by
   simp only [Functor.comp_obj, directImageStalkAbForgetIso, Functor.isoWhiskerLeft_hom,
@@ -637,21 +637,21 @@ theorem directImageStalkAbForgetIso_hom_app
 
 /-- The identification of the underlying set of `(j_* M)_s` with the stalk of `j_*` of the
 underlying sheaf of sets intertwines the maps induced by an endomorphism of `s`. -/
-theorem directImageStalkAbForgetIso_hom_app_pointSmallEtaleHom (a : GeometricPoint.Hom s s)
+theorem directImageStalkAbForgetIso_hom_app_pointSmallEtaleHom (a : AlgebraicGeometry.GeometricPoint.Hom s s)
     (M : Sheaf U.obj.smallEtaleTopology (ModuleCat.{u + 1} R)) :
     (directImageStalkAbForgetIso S s B' U j R).hom.app M ≫
-      (pointSmallEtaleHom s.hom s.hom a.hom a.comm).sheafFiber.app
+      (AlgebraicGeometry.pointSmallEtaleHom s.hom s.hom a.hom a.comm).sheafFiber.app
         (((smallEtaleBaseChange j).sheafPushforwardContinuous (Type (u + 1))
           (smallEtaleTopology S) (smallEtaleTopology U.obj)).obj
-          ((sheafCompose U.obj.smallEtaleTopology (forget (ModuleCat.{u + 1} R))).obj M)) =
-      (forget AddCommGrpCat.{u + 1}).map ((forget₂ (ModuleCat.{u + 1} R) AddCommGrpCat.{u + 1}).map
-          ((pointSmallEtaleHom s.hom s.hom a.hom a.comm).sheafFiber.app
+          ((sheafCompose U.obj.smallEtaleTopology (CategoryTheory.forget (ModuleCat.{u + 1} R))).obj M)) =
+      (CategoryTheory.forget AddCommGrpCat.{u + 1}).map ((forget₂ (ModuleCat.{u + 1} R) AddCommGrpCat.{u + 1}).map
+          ((AlgebraicGeometry.pointSmallEtaleHom s.hom s.hom a.hom a.comm).sheafFiber.app
             (((smallEtaleBaseChange j).sheafPushforwardContinuous (ModuleCat.{u + 1} R)
               (smallEtaleTopology S) (smallEtaleTopology U.obj)).obj M))) ≫
         (directImageStalkAbForgetIso S s B' U j R).hom.app M := by
   rw [directImageStalkAbForgetIso_hom_app]
-  exact GrothendieckTopology.Point.Hom.presheafFiberCompIso_inv_naturality
-    (forget (ModuleCat.{u + 1} R)) (pointSmallEtaleHom s.hom s.hom a.hom a.comm)
+  exact CategoryTheory.GrothendieckTopology.Point.Hom.presheafFiberCompIso_inv_naturality
+    (CategoryTheory.forget (ModuleCat.{u + 1} R)) (AlgebraicGeometry.pointSmallEtaleHom s.hom s.hom a.hom a.comm)
     (((smallEtaleBaseChange j).sheafPushforwardContinuous (ModuleCat.{u + 1} R)
       (smallEtaleTopology S) (smallEtaleTopology U.obj)).obj M).obj
 
@@ -659,25 +659,25 @@ theorem directImageStalkAbForgetIso_hom_app_pointSmallEtaleHom (a : GeometricPoi
 underlying sheaf of sets intertwines the maps of Tag 04FN, inverse form. -/
 theorem pointStalkAbForgetIso_inv_app_geometricPointStalkMap
     (M : Sheaf U.obj.smallEtaleTopology (ModuleCat.{u + 1} R))
-    (a' : GeometricPoint.Hom (t.map (B'.inclusion.map g)) (t.map (B'.inclusion.map g))) :
+    (a' : AlgebraicGeometry.GeometricPoint.Hom (t.map (B'.inclusion.map g)) (t.map (B'.inclusion.map g))) :
     (pointStalkAbForgetIso B' U K hK g t R).inv.app M ≫
-      (forget AddCommGrpCat.{u + 1}).map ((forget₂ (ModuleCat.{u + 1} R)
+      (CategoryTheory.forget AddCommGrpCat.{u + 1}).map ((forget₂ (ModuleCat.{u + 1} R)
         AddCommGrpCat.{u + 1}).map
-            ((geometricPointStalkMap B' U.obj U.property a' (ModuleCat.{u + 1} R)).app
-          ((SmallEtale.sheafEquiv B' U.obj U.property (ModuleCat.{u + 1} R)).inverse.obj M).obj)) =
-      (geometricPointStalkMap B' U.obj U.property a' (Type (u + 1))).app
-          ((SmallEtale.sheafEquiv B' U.obj U.property (Type (u + 1))).inverse.obj
-            ((sheafCompose U.obj.smallEtaleTopology (forget (ModuleCat.{u + 1} R))).obj M)).obj ≫
+            ((AlgebraicGeometry.geometricPointStalkMap B' U.obj U.property a' (ModuleCat.{u + 1} R)).app
+          ((AlgebraicGeometry.SmallEtale.sheafEquiv B' U.obj U.property (ModuleCat.{u + 1} R)).inverse.obj M).obj)) =
+      (AlgebraicGeometry.geometricPointStalkMap B' U.obj U.property a' (Type (u + 1))).app
+          ((AlgebraicGeometry.SmallEtale.sheafEquiv B' U.obj U.property (Type (u + 1))).inverse.obj
+            ((sheafCompose U.obj.smallEtaleTopology (CategoryTheory.forget (ModuleCat.{u + 1} R))).obj M)).obj ≫
         (pointStalkAbForgetIso B' U K hK g t R).inv.app M := by
-  let Ms := (sheafCompose U.obj.smallEtaleTopology (forget (ModuleCat.{u + 1} R))).obj M
-  have h3' : (forget AddCommGrpCat.{u + 1}).map ((forget₂ (ModuleCat.{u + 1} R)
+  let Ms := (sheafCompose U.obj.smallEtaleTopology (CategoryTheory.forget (ModuleCat.{u + 1} R))).obj M
+  have h3' : (CategoryTheory.forget AddCommGrpCat.{u + 1}).map ((forget₂ (ModuleCat.{u + 1} R)
       AddCommGrpCat.{u + 1}).map
-          ((geometricPointStalkMap B' U.obj U.property a' (ModuleCat.{u + 1} R)).app
-        ((SmallEtale.sheafEquiv B' U.obj U.property (ModuleCat.{u + 1} R)).inverse.obj M).obj)) ≫
+          ((AlgebraicGeometry.geometricPointStalkMap B' U.obj U.property a' (ModuleCat.{u + 1} R)).app
+        ((AlgebraicGeometry.SmallEtale.sheafEquiv B' U.obj U.property (ModuleCat.{u + 1} R)).inverse.obj M).obj)) ≫
       (pointStalkAbForgetIso B' U K hK g t R).hom.app M =
       (pointStalkAbForgetIso B' U K hK g t R).hom.app M ≫
-        (geometricPointStalkMap B' U.obj U.property a' (Type (u + 1))).app
-          ((SmallEtale.sheafEquiv B' U.obj U.property (Type (u + 1))).inverse.obj Ms).obj := by
+        (AlgebraicGeometry.geometricPointStalkMap B' U.obj U.property a' (Type (u + 1))).app
+          ((AlgebraicGeometry.SmallEtale.sheafEquiv B' U.obj U.property (Type (u + 1))).inverse.obj Ms).obj := by
     ext w
     exact pointStalkAbForgetIso_hom_app_geometricPointStalkMap B' U K hK g t R M a' w
   exact (CommSq.horiz_inv (f := (pointStalkAbForgetIso B' U K hK g t R).app M)
@@ -698,25 +698,25 @@ the map of Tag 04FN along a lift `ã` to `t̄` of the endomorphism `id ×_S β_a
 `U ×_S Spec 𝒪^{sh} ≅ Spec K` induced by `a` (for instance `fG` the map of Tag 04FN on `M` itself,
 by `pointStalkAbForgetIso_inv_app_geometricPointStalkMap`). -/
 theorem directImageStalkToStalkHom_pointSmallEtaleHom [QuasiCompact j] [QuasiSeparated j]
-    (a : GeometricPoint.Hom s s) (ã : t.source ⟶ t.source)
+    (a : AlgebraicGeometry.GeometricPoint.Hom s s) (ã : t.source ⟶ t.source)
     (hã : ã ≫ t.hom = t.hom ≫ e.inv ≫ baseChangeStrictHenselizationEndomorphism B S hS s B' U j a ≫
       e.hom)
     (hãg : ã ≫ t.hom ≫ B'.inclusion.map g = t.hom ≫ B'.inclusion.map g)
     (M : Sheaf U.obj.smallEtaleTopology (ModuleCat.{u + 1} R))
     (fG : (pointStalkAb B' U K hK g t R).obj M ⟶ (pointStalkAb B' U K hK g t R).obj M)
     (hG : (pointStalkAbForgetIso B' U K hK g t R).inv.app M ≫
-        (forget AddCommGrpCat.{u + 1}).map fG =
-      (geometricPointStalkMap B' U.obj U.property
-        (⟨ã, hãg⟩ : GeometricPoint.Hom (t.map (B'.inclusion.map g)) (t.map (B'.inclusion.map g)))
-        (Type (u + 1))).app ((SmallEtale.sheafEquiv B' U.obj U.property (Type (u + 1))).inverse.obj
-          ((sheafCompose U.obj.smallEtaleTopology (forget (ModuleCat.{u + 1} R))).obj M)).obj ≫
+        (CategoryTheory.forget AddCommGrpCat.{u + 1}).map fG =
+      (AlgebraicGeometry.geometricPointStalkMap B' U.obj U.property
+        (⟨ã, hãg⟩ : AlgebraicGeometry.GeometricPoint.Hom (t.map (B'.inclusion.map g)) (t.map (B'.inclusion.map g)))
+        (Type (u + 1))).app ((AlgebraicGeometry.SmallEtale.sheafEquiv B' U.obj U.property (Type (u + 1))).inverse.obj
+          ((sheafCompose U.obj.smallEtaleTopology (CategoryTheory.forget (ModuleCat.{u + 1} R))).obj M)).obj ≫
         (pointStalkAbForgetIso B' U K hK g t R).inv.app M)
     (z : (directImageStalkAb S s B' U j R).obj M) :
     ConcreteCategory.hom (directImageStalkToStalkHom B S hS s B' U j K e hK g hg t R M)
         (ConcreteCategory.hom (X := (directImageStalkAb S s B' U j R).obj M)
           (Y := (directImageStalkAb S s B' U j R).obj M)
           ((forget₂ (ModuleCat.{u + 1} R) AddCommGrpCat.{u + 1}).map
-          ((pointSmallEtaleHom s.hom s.hom a.hom a.comm).sheafFiber.app
+          ((AlgebraicGeometry.pointSmallEtaleHom s.hom s.hom a.hom a.comm).sheafFiber.app
             (((smallEtaleBaseChange j).sheafPushforwardContinuous (ModuleCat.{u + 1} R)
               (smallEtaleTopology S) (smallEtaleTopology U.obj)).obj M))) z) =
       ConcreteCategory.hom fG
@@ -724,15 +724,15 @@ theorem directImageStalkToStalkHom_pointSmallEtaleHom [QuasiCompact j] [QuasiSep
           (directImageStalkToStalkHom B S hS s B' U j K e hK g hg t R M) z) := by
   have h1 := directImageStalkAbForgetIso_hom_app_pointSmallEtaleHom S s B' U j R a M
   have h2 := pointSmallEtaleHom_sheafFiber_comp_directImageStalkToStalk B S hS s B' U j K e hK g hg
-    t a ã hã hãg ((sheafCompose U.obj.smallEtaleTopology (forget (ModuleCat.{u + 1} R))).obj M)
+    t a ã hã hãg ((sheafCompose U.obj.smallEtaleTopology (CategoryTheory.forget (ModuleCat.{u + 1} R))).obj M)
   have key := natTransAddHom_comm_whiskerLeft (directImageStalkAb S s B' U j R)
     (pointStalkAb B' U K hK g t R) (directImageStalkToStalkAb B S hS s B' U j K e hK g hg t R)
-    (sheafCompose U.obj.smallEtaleTopology (forget (ModuleCat.{u + 1} R)))
+    (sheafCompose U.obj.smallEtaleTopology (CategoryTheory.forget (ModuleCat.{u + 1} R)))
     ((smallEtaleBaseChange j).sheafPushforwardContinuous (Type (u + 1))
       (smallEtaleTopology S) (smallEtaleTopology U.obj))
     ((pointSmallEtale s.hom).sheafFiber (A := Type (u + 1)))
-    (SmallEtale.sheafEquiv B' U.obj U.property (Type (u + 1))).inverse
-    (geometricPointSitePoint B' U.obj U.property (t.map (B'.inclusion.map g))).sheafFiber
+    (AlgebraicGeometry.SmallEtale.sheafEquiv B' U.obj U.property (Type (u + 1))).inverse
+    (AlgebraicGeometry.geometricPointSitePoint B' U.obj U.property (t.map (B'.inclusion.map g))).sheafFiber
     (directImageStalkAbForgetIso S s B' U j R) (pointStalkAbForgetIso B' U K hK g t R)
     (directImageStalkToStalk B S hS s B' U j K e hK g hg t) rfl M _ fG _ _ h1 h2 hG z
   rw [directImageStalkToStalkHom_eq_natTransAddHom]
@@ -740,7 +740,7 @@ theorem directImageStalkToStalkHom_pointSmallEtaleHom [QuasiCompact j] [QuasiSep
 
 /-- The module-level Frobenius equivariance with the map of Tag 04FN on `M`. -/
 theorem directImageStalkToStalkHom_pointSmallEtaleHom_geometricPointStalkMap [QuasiCompact j]
-    [QuasiSeparated j] (a : GeometricPoint.Hom s s) (ã : t.source ⟶ t.source)
+    [QuasiSeparated j] (a : AlgebraicGeometry.GeometricPoint.Hom s s) (ã : t.source ⟶ t.source)
     (hã : ã ≫ t.hom = t.hom ≫ e.inv ≫ baseChangeStrictHenselizationEndomorphism B S hS s B' U j a ≫
       e.hom)
     (hãg : ã ≫ t.hom ≫ B'.inclusion.map g = t.hom ≫ B'.inclusion.map g)
@@ -750,17 +750,17 @@ theorem directImageStalkToStalkHom_pointSmallEtaleHom_geometricPointStalkMap [Qu
         (ConcreteCategory.hom (X := (directImageStalkAb S s B' U j R).obj M)
           (Y := (directImageStalkAb S s B' U j R).obj M)
           ((forget₂ (ModuleCat.{u + 1} R) AddCommGrpCat.{u + 1}).map
-          ((pointSmallEtaleHom s.hom s.hom a.hom a.comm).sheafFiber.app
+          ((AlgebraicGeometry.pointSmallEtaleHom s.hom s.hom a.hom a.comm).sheafFiber.app
             (((smallEtaleBaseChange j).sheafPushforwardContinuous (ModuleCat.{u + 1} R)
               (smallEtaleTopology S) (smallEtaleTopology U.obj)).obj M))) z) =
       ConcreteCategory.hom (X := (pointStalkAb B' U K hK g t R).obj M)
         (Y := (pointStalkAb B' U K hK g t R).obj M)
         ((forget₂ (ModuleCat.{u + 1} R) AddCommGrpCat.{u + 1}).map
-          ((geometricPointStalkMap B' U.obj U.property
+          ((AlgebraicGeometry.geometricPointStalkMap B' U.obj U.property
             (⟨ã, hãg⟩ :
-              GeometricPoint.Hom (t.map (B'.inclusion.map g)) (t.map (B'.inclusion.map g)))
+              AlgebraicGeometry.GeometricPoint.Hom (t.map (B'.inclusion.map g)) (t.map (B'.inclusion.map g)))
             (ModuleCat.{u + 1} R)).app
-            ((SmallEtale.sheafEquiv B' U.obj U.property (ModuleCat.{u + 1} R)).inverse.obj M).obj))
+            ((AlgebraicGeometry.SmallEtale.sheafEquiv B' U.obj U.property (ModuleCat.{u + 1} R)).inverse.obj M).obj))
         (ConcreteCategory.hom (directImageStalkToStalkHom B S hS s B' U j K e hK g hg t R M) z) :=
   directImageStalkToStalkHom_pointSmallEtaleHom B S hS s B' U j K e hK g hg t R a ã hã hãg M _
     (pointStalkAbForgetIso_inv_app_geometricPointStalkMap B' U K hK g t R M ⟨ã, hãg⟩) z
@@ -771,17 +771,17 @@ section LevelFrobenius
 
 open AlgebraicGeometry.SmallEtale
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
-  (B' : BigEtaleSite.{u}) (U : B'.Scheme) [ConnectedSpace U.obj] (x : GeometricPoint U.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : AlgebraicGeometry.GeometricPoint S)
+  (B' : AlgebraicGeometry.BigEtaleSite.{u}) (U : B'.Scheme) [ConnectedSpace U.obj] (x : AlgebraicGeometry.GeometricPoint U.obj)
   (j : U.obj ⟶ S)
-  (K : Type u) [Field K] (e : pullback j (strictHenselizationToBase B S hS s) ≅ Spec (.of K))
+  (K : Type u) [Field K] (e : Limits.pullback j (AlgebraicGeometry.strictHenselizationToBase B S hS s) ≅ Spec (.of K))
   (hK : B'.Contains (Spec (.of K))) (g : B'.obj (Spec (.of K)) hK ⟶ U)
-  (hg : B'.inclusion.map g = e.inv ≫ pullback.fst j (strictHenselizationToBase B S hS s))
-  (t : GeometricPoint (Spec (.of K)))
+  (hg : B'.inclusion.map g = e.inv ≫ pullback.fst j (AlgebraicGeometry.strictHenselizationToBase B S hS s))
+  (t : AlgebraicGeometry.GeometricPoint (Spec (.of K)))
   {ℓ : ℕ} [Fact ℓ.Prime] {r : ℕ}
-  (ρ : EtaleFundamentalGroup U.obj x →* GL (Fin r) ℤ_[ℓ]) (hρ : Continuous ρ)
-  (p : finiteEtaleFiberFunctor (X := U.obj) (t.map (B'.inclusion.map g)) ≅
-    finiteEtaleFiberFunctor x) (k : ℕ)
+  (ρ : AlgebraicGeometry.EtaleFundamentalGroup U.obj x →* GL (Fin r) ℤ_[ℓ]) (hρ : Continuous ρ)
+  (p : AlgebraicGeometry.finiteEtaleFiberFunctor (X := U.obj) (t.map (B'.inclusion.map g)) ≅
+    AlgebraicGeometry.finiteEtaleFiberFunctor x) (k : ℕ)
 
 /-- **Frobenius on `H⁰_loc` of the `k`-th level of `ℱ_ρ` at a boundary point** (Weil II 1.8): under
 the identification of `(j_* ℱ_k)_s` with a submodule of `(ℤ/ℓ^kℤ)^r`, the map of stalks induced by
@@ -789,13 +789,13 @@ an endomorphism `a` of `s` is `ρ mod ℓ^k` of the element of `π₁(U, x̄)` w
 transports from any `σ ∈ π₁(U, g(t̄))` acting on the fibre functor as the lift `ã` to `t̄` of the
 endomorphism `id ×_S β_a` of `U ×_S Spec 𝒪^{sh} ≅ Spec K`. -/
 theorem representationLevelDirectImageStalkHom_pointSmallEtaleHom [QuasiCompact j]
-    [QuasiSeparated j] (a : GeometricPoint.Hom s s) (ã : t.source ⟶ t.source)
+    [QuasiSeparated j] (a : AlgebraicGeometry.GeometricPoint.Hom s s) (ã : t.source ⟶ t.source)
     (hã : ã ≫ t.hom = t.hom ≫ e.inv ≫ baseChangeStrictHenselizationEndomorphism B S hS s B' U j a ≫
       e.hom)
     (hãg : ã ≫ t.hom ≫ B'.inclusion.map g = t.hom ≫ B'.inclusion.map g)
-    (σ : EtaleFundamentalGroup U.obj (t.map (B'.inclusion.map g)))
-    (hσ : σ.asIso.hom = finiteEtaleFiberMap
-      (⟨ã, hãg⟩ : GeometricPoint.Hom (t.map (B'.inclusion.map g)) (t.map (B'.inclusion.map g))))
+    (σ : AlgebraicGeometry.EtaleFundamentalGroup U.obj (t.map (B'.inclusion.map g)))
+    (hσ : σ.asIso.hom = AlgebraicGeometry.finiteEtaleFiberMap
+      (⟨ã, hãg⟩ : AlgebraicGeometry.GeometricPoint.Hom (t.map (B'.inclusion.map g)) (t.map (B'.inclusion.map g))))
     (y : (directImageStalkAb S s B' U j (ZMod (ℓ ^ k))).obj
       (representationLevelSheafMathlib B' U x ρ hρ k)) :
     (ConcreteCategory.hom
@@ -805,12 +805,12 @@ theorem representationLevelDirectImageStalkHom_pointSmallEtaleHom [QuasiCompact 
           (Y := (directImageStalkAb S s B' U j (ZMod (ℓ ^ k))).obj
             (representationLevelSheafMathlib B' U x ρ hρ k))
           ((forget₂ (ModuleCat.{u + 1} (ZMod (ℓ ^ k))) AddCommGrpCat.{u + 1}).map
-            ((pointSmallEtaleHom s.hom s.hom a.hom a.comm).sheafFiber.app
+            ((AlgebraicGeometry.pointSmallEtaleHom s.hom s.hom a.hom a.comm).sheafFiber.app
               (((smallEtaleBaseChange j).sheafPushforwardContinuous
                 (ModuleCat.{u + 1} (ZMod (ℓ ^ k)))
                 (smallEtaleTopology S) (smallEtaleTopology U.obj)).obj
                 (representationLevelSheafMathlib B' U x ρ hρ k)))) y)).down =
-      levelRepresentation ρ k (etaleFundamentalGroupMulEquiv p σ)
+      levelRepresentation ρ k (AlgebraicGeometry.etaleFundamentalGroupMulEquiv p σ)
         (ConcreteCategory.hom
           (representationLevelDirectImageStalkHom B S hS s B' U x j K e hK g hg t ρ hρ p k)
           y).down := by
@@ -828,8 +828,8 @@ existence form: for an algebraic geometric point `t̄` of `Spec K` and an endomo
 there is `σ ∈ π₁(U, g(t̄))` such that, on the inertia invariants in `(ℤ/ℓ^kℤ)^r`, the map of
 stalks of `j_* ℱ_k` induced by `a` is `ρ mod ℓ^k` of the transport of `σ` along `p`. -/
 theorem exists_representationLevelDirectImageStalkHom_pointSmallEtaleHom [QuasiCompact j]
-    [QuasiSeparated j] (ht : t.IsAlgebraic) (a : GeometricPoint.Hom s s) :
-    ∃ σ : EtaleFundamentalGroup U.obj (t.map (B'.inclusion.map g)),
+    [QuasiSeparated j] (ht : t.IsAlgebraic) (a : AlgebraicGeometry.GeometricPoint.Hom s s) :
+    ∃ σ : AlgebraicGeometry.EtaleFundamentalGroup U.obj (t.map (B'.inclusion.map g)),
       ∀ y : (directImageStalkAb S s B' U j (ZMod (ℓ ^ k))).obj
         (representationLevelSheafMathlib B' U x ρ hρ k),
       (ConcreteCategory.hom
@@ -839,12 +839,12 @@ theorem exists_representationLevelDirectImageStalkHom_pointSmallEtaleHom [QuasiC
             (Y := (directImageStalkAb S s B' U j (ZMod (ℓ ^ k))).obj
               (representationLevelSheafMathlib B' U x ρ hρ k))
             ((forget₂ (ModuleCat.{u + 1} (ZMod (ℓ ^ k))) AddCommGrpCat.{u + 1}).map
-              ((pointSmallEtaleHom s.hom s.hom a.hom a.comm).sheafFiber.app
+              ((AlgebraicGeometry.pointSmallEtaleHom s.hom s.hom a.hom a.comm).sheafFiber.app
                 (((smallEtaleBaseChange j).sheafPushforwardContinuous
                   (ModuleCat.{u + 1} (ZMod (ℓ ^ k)))
                   (smallEtaleTopology S) (smallEtaleTopology U.obj)).obj
                   (representationLevelSheafMathlib B' U x ρ hρ k)))) y)).down =
-        levelRepresentation ρ k (etaleFundamentalGroupMulEquiv p σ)
+        levelRepresentation ρ k (AlgebraicGeometry.etaleFundamentalGroupMulEquiv p σ)
           (ConcreteCategory.hom
             (representationLevelDirectImageStalkHom B S hS s B' U x j K e hK g hg t ρ hρ p k)
             y).down := by
@@ -852,7 +852,7 @@ theorem exists_representationLevelDirectImageStalkHom_pointSmallEtaleHom [QuasiC
     j K e t ht a
   have hãg := comp_inclusion_map_of_comp_baseChangeStrictHenselizationEndomorphism B S hS s B' U j
     K e hK g hg t a ã.hom hã
-  exact ⟨GeometricPoint.sourceAutElement (S := U.obj) (t.map (B'.inclusion.map g)) ã hãg,
+  exact ⟨AlgebraicGeometry.GeometricPoint.sourceAutElement (S := U.obj) (t.map (B'.inclusion.map g)) ã hãg,
     representationLevelDirectImageStalkHom_pointSmallEtaleHom B S hS s B' U x j K e hK g hg t
       ρ hρ p k a ã.hom hã hãg _
       (GeometricPoint.sourceAutElement_hom_eq_finiteEtaleFiberMap (S := U.obj)

@@ -56,11 +56,13 @@ a proof.
 * [Stacks Project, Tag 0DVZ](https://stacks.math.columbia.edu/tag/0DVZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open MvPolynomial TensorProduct
+open _root_.MvPolynomial TensorProduct
 
 namespace GradedAlgebra
+open scoped _root_.GradedAlgebra
 
 universe u v w t
 
@@ -94,7 +96,7 @@ theorem aeval_map_algebraMap_mem_smul_grading (gradingP : ℕ → Submodule k P)
     aeval q (MvPolynomial.map (algebraMap k A) G) ∈ I • gradingQ e' := by
   have hconst := map_algebraMap_of_smul ε π hπsmul
   have hmem : aeval q (MvPolynomial.map (algebraMap k A) G) ∈ gradingQ e' :=
-    aeval_mem_grading_of_isWeightedHomogeneous gradingQ hqmem (hG.map _)
+    aeval_mem_grading_of_isWeightedHomogeneous gradingQ hqmem ((Stacks.MvPolynomial.IsWeightedHomogeneous.map hG _))
   have hzker : π (aeval q (MvPolynomial.map (algebraMap k A) G)) = 0 := by
     rw [MvPolynomial.hom_aeval_eq_aeval_map ε π hconst hq, MvPolynomial.map_map_algebraMap, hG0]
   exact mem_smul_grading_of_map_eq_zero gradingQ π I hπker hmem hzker
@@ -222,3 +224,4 @@ end FieldBase
 end GradedAlgebra
 
 end
+end Stacks

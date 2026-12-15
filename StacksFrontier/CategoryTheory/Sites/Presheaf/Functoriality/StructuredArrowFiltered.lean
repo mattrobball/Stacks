@@ -21,6 +21,7 @@ Tags covered: 00X3.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Opposite
 
 universe v₁ v₂ u₁ u₂
@@ -109,3 +110,4 @@ theorem isFiltered_op_structuredArrow
       cone_maps := structuredArrow_cone_maps u V }
   have : IsCofiltered (StructuredArrow V u) := ⟨⟩
   exact (isFiltered_op_iff_isCofiltered (StructuredArrow V u)).mpr inferInstance
+end Stacks

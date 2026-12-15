@@ -51,7 +51,7 @@ degree zero, and the composite of correspondences of degrees `r` and `s`, formed
 canonical diagonal classes, has degree `r + s`. -/
 @[stacks 0FG2]
 instance canonicalCorrespondences_gradedCategory :
-    GradedCategory ℚ (canonicalCorrespondenceCompositionData k).Obj :=
+    CategoryTheory.GradedCategory ℚ (canonicalCorrespondenceCompositionData k).Obj :=
   GradedCompositionData.gradedCategory _
 
 /-- The contravariant functor from smooth projective schemes over `k` to the category of

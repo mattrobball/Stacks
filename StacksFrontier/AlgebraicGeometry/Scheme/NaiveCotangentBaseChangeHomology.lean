@@ -179,9 +179,10 @@ with no transport.
   criterion for a complex of sheaves of modules.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
 
 universe v u
 
@@ -210,6 +211,7 @@ private theorem epi_map_iff_of_natIso {C : Type*} [Category* C] {D : Type*} [Cat
 end CategoryTheory
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 section Abelian
 
@@ -222,12 +224,12 @@ degree `i` is an epimorphism, so is the map of homology.
 This is the epimorphy counterpart of
 `HomologicalComplex.isIso_homologyMap_of_isIso_cyclesMap`. -/
 theorem epi_homologyMap_of_epi_cyclesMap (φ : K ⟶ L) (i j : ι) (hj : c.prev i = j)
-    (hK : K.d j i = 0) (hL : L.d j i = 0) (h : Epi (cyclesMap φ i)) :
-    Epi (homologyMap φ i) := by
+    (hK : K.d j i = 0) (hL : L.d j i = 0) (h : Epi (HomologicalComplex.cyclesMap φ i)) :
+    Epi (HomologicalComplex.homologyMap φ i) := by
   have h₁ := K.isIso_homologyπ j i hj hK
   have h₂ := L.isIso_homologyπ j i hj hL
-  have e : homologyMap φ i = inv (K.homologyπ i) ≫ cyclesMap φ i ≫ L.homologyπ i := by
-    rw [← homologyπ_naturality, IsIso.inv_hom_id_assoc]
+  have e : HomologicalComplex.homologyMap φ i = inv (K.homologyπ i) ≫ HomologicalComplex.cyclesMap φ i ≫ L.homologyπ i := by
+    rw [← HomologicalComplex.homologyπ_naturality, IsIso.inv_hom_id_assoc]
   rw [e]
   infer_instance
 
@@ -245,15 +247,15 @@ This is the epimorphy counterpart of `HomologicalComplex.isIso_cyclesMap_of_bije
 which it differs in asking nothing about injectivity. -/
 theorem epi_cyclesMap_of_surjective (φ : K ⟶ L) (i j : ι) (hj : c.next i = j)
     (hsurj : ∀ y : L.X i, L.d i j y = 0 → ∃ x : K.X i, K.d i j x = 0 ∧ φ.f i x = y) :
-    Epi (cyclesMap φ i) := by
+    Epi (HomologicalComplex.cyclesMap φ i) := by
   subst hj
   have hLi : Function.Injective (L.iCycles i) :=
     (ModuleCat.mono_iff_injective _).mp inferInstance
-  have hmap : ∀ a : K.cycles i, L.iCycles i (cyclesMap φ i a) = φ.f i (K.iCycles i a) :=
-    fun a => congr($(cyclesMap_i φ i) a)
+  have hmap : ∀ a : K.cycles i, L.iCycles i (HomologicalComplex.cyclesMap φ i a) = φ.f i (K.iCycles i a) :=
+    fun a => congr($(HomologicalComplex.cyclesMap_i φ i) a)
   refine (ModuleCat.epi_iff_surjective _).mpr fun b => ?_
   obtain ⟨x, hx, hxy⟩ := hsurj (L.iCycles i b) (congr($(L.iCycles_d i (c.next i)) b))
-  obtain ⟨a, ha⟩ := K.exists_iCycles_eq i x hx
+  obtain ⟨a, ha⟩ := (exists_iCycles_eq K i x hx)
   exact ⟨a, hLi (by rw [hmap a, ha, hxy])⟩
 
 end ModuleCat
@@ -261,6 +263,7 @@ end ModuleCat
 end HomologicalComplex
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {R : Type u} [Ring R] {K L : CochainComplex (ModuleCat.{v} R) ℤ}
 
@@ -430,6 +433,7 @@ end Composition
 end CochainComplex
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.SheafOfModules
 
 variable {X : TopCat.{u}}
   (𝒪 : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{u})
@@ -456,17 +460,18 @@ theorem epi_homologyMap_iff_forall_stalk
       Epi (HomologicalComplex.homologyMap
         (((stalkFunctor 𝒪 x).mapHomologicalComplex (ComplexShape.up ℤ)).map f) i) := by
   rw [epi_iff_forall_epi_stalkFunctor_map]
-  exact forall_congr' fun x => (epi_map_iff_of_natIso
+  exact forall_congr' fun x => (CategoryTheory.epi_map_iff_of_natIso
     (ShortComplex.homologyFunctorIso (stalkFunctor 𝒪 x))
     ((HomologicalComplex.shortComplexFunctor _ (ComplexShape.up ℤ) i).map f)).symm
 
 end AlgebraicGeometry.SheafOfModules
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 open Stacks.SheafOfModules Stacks.Sheaves.RingedSpaceDifferentials
 
-variable {X X' Y Y' : Scheme.{u}}
+variable {X X' Y Y' : AlgebraicGeometry.Scheme.{u}}
 
 /-- `(g')^*NL_{X/Y}`, the pullback along `g' : X' ⟶ X` of the naive cotangent complex of
 `f : X ⟶ Y`: the inverse image of `NL_{X/Y}` along `g'` with scalars extended to `𝒪_{X'}`,
@@ -617,9 +622,9 @@ Only commutativity of the square is used, exactly as for
 `AlgebraicGeometry.Scheme.isIso_baseChangeNaiveCotangentHomologyZeroMap`. -/
 def baseChangeNaiveCotangentHomologyZeroMap (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y')
     (g' : X' ⟶ X) (w : g' ≫ f = f' ≫ g) :
-    (Modules.pullback g').obj ((naiveCotangentComplex f).homology 0) ⟶
+    (AlgebraicGeometry.Scheme.Modules.pullback g').obj ((naiveCotangentComplex f).homology 0) ⟶
       (naiveCotangentComplex f').homology 0 :=
-  (Modules.pullback g').map (naiveCotangentComplexHomologyZeroIso f).hom ≫
+  (AlgebraicGeometry.Scheme.Modules.pullback g').map (naiveCotangentComplexHomologyZeroIso f).hom ≫
     Hom.relativeDifferentialsMap g' f f' g w ≫
       (naiveCotangentComplexHomologyZeroIso f').inv
 
@@ -629,9 +634,9 @@ morphism is `AlgebraicGeometry.Scheme.baseChangeNaiveCotangentHomologyZeroMap`, 
 `AlgebraicGeometry.Scheme.baseChangeNaiveCotangentHomologyZeroIso_hom`. -/
 def baseChangeNaiveCotangentHomologyZeroIso (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y')
     (g' : X' ⟶ X) (hcart : IsPullback g' f' f g) :
-    (Modules.pullback g').obj ((naiveCotangentComplex f).homology 0) ≅
+    (AlgebraicGeometry.Scheme.Modules.pullback g').obj ((naiveCotangentComplex f).homology 0) ≅
       (naiveCotangentComplex f').homology 0 :=
-  ((Modules.pullback g').mapIso (naiveCotangentComplexHomologyZeroIso f)).trans
+  ((AlgebraicGeometry.Scheme.Modules.pullback g').mapIso (naiveCotangentComplexHomologyZeroIso f)).trans
     ((@asIso _ _ _ _ (Hom.relativeDifferentialsMap g' f f' g hcart.w)
         (Hom.isIso_relativeDifferentialsMap_of_isPullback g' f' f g hcart)).trans
       (naiveCotangentComplexHomologyZeroIso f').symm)
@@ -684,3 +689,4 @@ end AlgebraicGeometry.Scheme
 end
 
 end
+end Stacks

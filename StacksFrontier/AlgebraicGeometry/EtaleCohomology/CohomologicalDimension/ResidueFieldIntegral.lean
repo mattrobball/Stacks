@@ -30,13 +30,15 @@ proves the permanence properties the proof of [Stacks, Tag 0F0X] uses:
 * [Stacks Project, Tag 01JT](https://stacks.math.columbia.edu/tag/01JT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
+open CategoryTheory CategoryTheory.Limits _root_.TensorProduct
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- If `g ∘ f` is integral and `g` is injective, then `f` is integral. -/
 theorem RingHom.isIntegral_of_isIntegral_comp_of_injective {R : Type u} {S : Type v}
@@ -92,7 +94,7 @@ theorem isIntegral_hom_iso_comp_comp_iso {A B C D : CommRingCat.{u}} (e₁ : A �
   exact RingHom.IsIntegral.trans _ _ (isIntegral_hom_of_isIso e₁.hom)
     (RingHom.IsIntegral.trans _ _ hg (isIntegral_hom_of_isIso e₂.hom))
 
-variable {X Y Z : Scheme.{u}}
+variable {X Y Z : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The spectrum of a ring map with integral residue field extensions has integral residue
 field extensions.** The residue field map of `Spec.map φ` at a prime `q` is, up to the
@@ -101,12 +103,12 @@ identifications `AlgebraicGeometry.Scheme.Spec.residueFieldIso`, the residue fie
 theorem isIntegral_residueFieldMap_Spec_map {R S : CommRingCat.{u}} (φ : R ⟶ S)
     (h : ∀ (P : Ideal S) [P.IsPrime],
       (Ideal.ResidueField.map (P.comap φ.hom) P φ.hom rfl).IsIntegral)
-    (q : PrimeSpectrum S) : ((Spec.map φ).residueFieldMap q).hom.IsIntegral := by
-  set z : PrimeSpectrum R := (Spec.map φ) q with hz
+    (q : PrimeSpectrum S) : ((AlgebraicGeometry.Spec.map φ).residueFieldMap q).hom.IsIntegral := by
+  set z : PrimeSpectrum R := (AlgebraicGeometry.Spec.map φ) q with hz
   have hcomp := algebraMap_Spec_map_residueFieldMap φ q z hz.symm
   let g : CommRingCat.of z.asIdeal.ResidueField ⟶ CommRingCat.of q.asIdeal.ResidueField :=
-    (Scheme.Spec.residueFieldIso R z).inv ≫ ((Spec R).residueFieldCongr hz.symm).inv ≫
-      (Spec.map φ).residueFieldMap q ≫ (Scheme.Spec.residueFieldIso S q).hom
+    (AlgebraicGeometry.Scheme.Spec.residueFieldIso R z).inv ≫ ((AlgebraicGeometry.Spec R).residueFieldCongr hz.symm).inv ≫
+      (AlgebraicGeometry.Spec.map φ).residueFieldMap q ≫ (AlgebraicGeometry.Scheme.Spec.residueFieldIso S q).hom
   have hzq : z.asIdeal = q.asIdeal.comap φ.hom := by
     rw [hz]
     rfl
@@ -130,21 +132,21 @@ theorem isIntegral_residueFieldMap_Spec_map {R S : CommRingCat.{u}} (φ : R ⟶ 
       exact h _
     exact key _ hzq
   -- `(Spec.map φ).residueFieldMap q` is `g` up to isomorphisms
-  have heq : (Spec.map φ).residueFieldMap q =
-      ((Spec R).residueFieldCongr hz.symm).hom ≫ (Scheme.Spec.residueFieldIso R z).hom ≫ g ≫
-        (Scheme.Spec.residueFieldIso S q).inv := by
+  have heq : (AlgebraicGeometry.Spec.map φ).residueFieldMap q =
+      ((AlgebraicGeometry.Spec R).residueFieldCongr hz.symm).hom ≫ (AlgebraicGeometry.Scheme.Spec.residueFieldIso R z).hom ≫ g ≫
+        (AlgebraicGeometry.Scheme.Spec.residueFieldIso S q).inv := by
     simp [g]
     rfl
   rw [heq]
   simpa using isIntegral_hom_iso_comp_comp_iso
-    (((Spec R).residueFieldCongr hz.symm) ≪≫ Scheme.Spec.residueFieldIso R z) g
-    (Scheme.Spec.residueFieldIso S q).symm hgint
+    (((AlgebraicGeometry.Spec R).residueFieldCongr hz.symm) ≪≫ AlgebraicGeometry.Scheme.Spec.residueFieldIso R z) g
+    (AlgebraicGeometry.Scheme.Spec.residueFieldIso S q).symm hgint
 
 /-- **Integral residue field extensions compose.** -/
 theorem isIntegral_residueFieldMap_comp (f : X ⟶ Y) (g : Y ⟶ Z) (x : X)
     (hf : (f.residueFieldMap x).hom.IsIntegral) (hg : (g.residueFieldMap (f x)).hom.IsIntegral) :
     ((f ≫ g).residueFieldMap x).hom.IsIntegral := by
-  rw [Scheme.residueFieldMap_comp]
+  rw [AlgebraicGeometry.Scheme.residueFieldMap_comp]
   exact RingHom.IsIntegral.trans _ _ hg hf
 
 /-- **An isomorphism of residue fields is integral.** -/
@@ -170,9 +172,9 @@ theorem isIntegral_inr_of_isPushout {A B C P : CommRingCat.{u}} {f : A ⟶ B} {g
 
 /-- The residue field extensions of the second projection at the points coming from the
 spectrum of `κ(x) ⊗_{κ(s)} κ(y)`. -/
-private theorem isIntegral_residueFieldMap_pullback_snd_specTensorTo {S : Scheme.{u}}
-    (f : X ⟶ S) (g : Y ⟶ S) (T : Scheme.Pullback.Triplet f g)
-    (hT : (f.residueFieldMap T.x).hom.IsIntegral) (p : Spec T.tensor) :
+private theorem isIntegral_residueFieldMap_pullback_snd_specTensorTo {S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) (g : Y ⟶ S) (T : AlgebraicGeometry.Scheme.Pullback.Triplet f g)
+    (hT : (f.residueFieldMap T.x).hom.IsIntegral) (p : AlgebraicGeometry.Spec T.tensor) :
     ((pullback.snd f g).residueFieldMap (T.SpecTensorTo p)).hom.IsIntegral := by
   -- `κ(y) → T.tensor` is integral
   have hinr : T.tensorInr.hom.IsIntegral := by
@@ -181,14 +183,14 @@ private theorem isIntegral_residueFieldMap_pullback_snd_specTensorTo {S : Scheme
     exact RingHom.IsIntegral.trans _ _ (isIntegral_hom_of_isIso _) hT
   -- the composite `κ(y) → κ(q p) → κ_{Spec T.tensor}(p)` is integral
   have hcomp : ((T.SpecTensorTo ≫ pullback.snd f g).residueFieldMap p).hom.IsIntegral := by
-    rw [Scheme.Hom.residueFieldMap_congr T.specTensorTo_snd p, CommRingCat.hom_comp]
+    rw [AlgebraicGeometry.Scheme.Hom.residueFieldMap_congr T.specTensorTo_snd p, CommRingCat.hom_comp]
     refine RingHom.IsIntegral.trans _ _ (isIntegral_hom_of_isIso _) ?_
-    have := isIso_residueFieldMap_fromSpecResidueField Y T.y (Spec.map T.tensorInr p)
+    have := isIso_residueFieldMap_fromSpecResidueField Y T.y (AlgebraicGeometry.Spec.map T.tensorInr p)
     refine isIntegral_residueFieldMap_comp _ _ p ?_
       (isIntegral_residueFieldMap_of_isIso _ _)
     exact isIntegral_residueFieldMap_Spec_map T.tensorInr
       (fun P _ => isIntegral_residueFieldMap_of_isIntegral _ hinr P) p
-  rw [Scheme.residueFieldMap_comp] at hcomp
+  rw [AlgebraicGeometry.Scheme.residueFieldMap_comp] at hcomp
   exact RingHom.isIntegral_of_isIntegral_comp_of_injective
     ((pullback.snd f g).residueFieldMap (T.SpecTensorTo p)).hom
     (T.SpecTensorTo.residueFieldMap p).hom hcomp
@@ -198,37 +200,37 @@ private theorem isIntegral_residueFieldMap_pullback_snd_specTensorTo {S : Scheme
 integral residue field extensions, so does the second projection `X ×_S Y ⟶ Y`: a point of the
 fibre product comes from a prime of `κ(x) ⊗_{κ(s)} κ(y)`, whose residue field it maps into
 isomorphically (Stacks 01JT), and that tensor product is integral over `κ(y)`. -/
-theorem isIntegral_residueFieldMap_pullback_snd {S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+theorem isIntegral_residueFieldMap_pullback_snd {S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
     (hf : ∀ x, (f.residueFieldMap x).hom.IsIntegral) (w : ↑(pullback f g)) :
     ((pullback.snd f g).residueFieldMap w).hom.IsIntegral := by
   have h := isIntegral_residueFieldMap_pullback_snd_specTensorTo f g
-    (Scheme.Pullback.Triplet.ofPoint w) (hf _) (Scheme.Pullback.SpecOfPoint w)
-  rwa [Scheme.Pullback.SpecTensorTo_SpecOfPoint] at h
+    (AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint w) (hf _) (AlgebraicGeometry.Scheme.Pullback.SpecOfPoint w)
+  rwa [AlgebraicGeometry.Scheme.Pullback.SpecTensorTo_SpecOfPoint] at h
 
 /-- **Along a morphism with integral residue field extension at a point, the transcendence
 degree over a base field does not grow.** For `i : W ⟶ X` over a field `K` and a point `w` with
 `κ(i w) → κ(w)` integral, `trdeg_K κ(w) ≤ trdeg_K κ(i w)`. -/
-theorem trdeg_residueField_le_of_isIntegral (K : Type u) [Field K] {W : Scheme.{u}}
-    (gX : X ⟶ Spec (.of K)) (i : W ⟶ X) (w : W) (hw : (i.residueFieldMap w).hom.IsIntegral) :
+theorem trdeg_residueField_le_of_isIntegral (K : Type u) [Field K] {W : AlgebraicGeometry.Scheme.{u}}
+    (gX : X ⟶ AlgebraicGeometry.Spec (.of K)) (i : W ⟶ X) (w : W) (hw : (i.residueFieldMap w).hom.IsIntegral) :
     letI : Algebra K (X.residueField (i w)) :=
-      ((Scheme.ΓSpecIso (.of K)).inv ≫ gX.appTop ≫ X.Γevaluation (i w)).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ gX.appTop ≫ X.Γevaluation (i w)).hom.toAlgebra
     letI : Algebra K (W.residueField w) :=
-      ((Scheme.ΓSpecIso (.of K)).inv ≫ (i ≫ gX).appTop ≫ W.Γevaluation w).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ (i ≫ gX).appTop ≫ W.Γevaluation w).hom.toAlgebra
     Algebra.trdeg K (W.residueField w) ≤ Algebra.trdeg K (X.residueField (i w)) := by
   let : Algebra K (X.residueField (i w)) :=
-    ((Scheme.ΓSpecIso (.of K)).inv ≫ gX.appTop ≫ X.Γevaluation (i w)).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ gX.appTop ≫ X.Γevaluation (i w)).hom.toAlgebra
   let : Algebra K (W.residueField w) :=
-    ((Scheme.ΓSpecIso (.of K)).inv ≫ (i ≫ gX).appTop ≫ W.Γevaluation w).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ (i ≫ gX).appTop ≫ W.Γevaluation w).hom.toAlgebra
   let : Algebra (X.residueField (i w)) (W.residueField w) := (i.residueFieldMap w).hom.toAlgebra
   have : IsScalarTower K (X.residueField (i w)) (W.residueField w) := by
     apply IsScalarTower.of_algebraMap_eq'
-    change ((Scheme.ΓSpecIso (.of K)).inv ≫ (i ≫ gX).appTop ≫ W.Γevaluation w).hom =
+    change ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ (i ≫ gX).appTop ≫ W.Γevaluation w).hom =
       (i.residueFieldMap w).hom.comp
-        ((Scheme.ΓSpecIso (.of K)).inv ≫ gX.appTop ≫ X.Γevaluation (i w)).hom
-    have hcat : (Scheme.ΓSpecIso (.of K)).inv ≫ (i ≫ gX).appTop ≫ W.Γevaluation w =
-        (Scheme.ΓSpecIso (.of K)).inv ≫ gX.appTop ≫ X.Γevaluation (i w) ≫
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ gX.appTop ≫ X.Γevaluation (i w)).hom
+    have hcat : (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ (i ≫ gX).appTop ≫ W.Γevaluation w =
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ gX.appTop ≫ X.Γevaluation (i w) ≫
           i.residueFieldMap w := by
-      rw [Scheme.Hom.comp_appTop, Category.assoc, Scheme.Γevaluation_naturality i w]
+      rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, Category.assoc, AlgebraicGeometry.Scheme.Γevaluation_naturality i w]
     simpa [CommRingCat.hom_comp, RingHom.comp_assoc] using congrArg CommRingCat.Hom.hom hcat
   have : Algebra.IsIntegral (X.residueField (i w)) (W.residueField w) := ⟨hw⟩
   have h := trdeg_add_eq (R := K) (S := X.residueField (i w)) (A := W.residueField w)
@@ -238,3 +240,4 @@ theorem trdeg_residueField_le_of_isIntegral (K : Type u) [Field K] {W : Scheme.{
 end AlgebraicGeometry
 
 end
+end Stacks

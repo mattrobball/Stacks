@@ -60,15 +60,17 @@ two are equivalent and `AlgebraicGeometry.Stack.pointsMap` is invariant under 2-
 * [Stacks Project, Tag 06U6](https://stacks.math.columbia.edu/tag/06U6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 06U6, part (1).** A 1-morphism of algebraic stacks over `S` *is submersive* when the
 map `|𝒳| → |𝒴|` it induces on the topological spaces of points of Stacks 04XG and 04XL is a
@@ -92,3 +94,4 @@ abbrev IsUniversallySubmersive {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

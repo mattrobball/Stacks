@@ -42,13 +42,15 @@ arguments rather than fixed to the standard choice.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory RingedSpaceModuleAdjunction
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 universe u w₁ w₂
 
-variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y)
   [HasDerivedCategory.{w₁} (SheafOfModules.{u} (structureSheafRing X))]
   [HasDerivedCategory.{w₂} (SheafOfModules.{u} (structureSheafRing Y))]
 
@@ -85,3 +87,4 @@ theorem derivedPushforwardPlusObjIsoOfInjective_inv
   rfl
 
 end AlgebraicGeometry.RingedSpace
+end Stacks

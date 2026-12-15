@@ -20,18 +20,20 @@ every cochain complex of them has a K-injective resolution.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.SiteModules
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- `RΓ(X, -) : D(𝒪_X) ⥤ D(Γ(X, 𝒪_X))`, the total right derived functor of global sections of
 `𝒪_X`-modules, at any model of `D(𝒪_X)`; `derivedModuleGlobalSectionsSmallEtale` is the same
@@ -53,3 +55,4 @@ abbrev derivedModuleGlobalSectionsSmallEtaleAtModel (F : (BigFppfOver B S hS)ᵒ
 end AlgebraicGeometry.Space
 
 end
+end Stacks

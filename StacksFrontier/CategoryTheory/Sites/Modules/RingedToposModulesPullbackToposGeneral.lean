@@ -69,15 +69,17 @@ directly.
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.RingedToposModules Stacks.Sheaves.ToposPullback
   Stacks.Sheaves.ToposPushforward
 
 universe uX vX uY vY w
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable {X : RingedSite.{uX, vX, w}} {Y : RingedSite.{uY, vY, w}}
   [X.J.HasSheafCompose (forget RingCat.{w})]
@@ -95,8 +97,8 @@ This transformation is the identity on sections; its purpose is to let
 `CategoryTheory.Sheaf.app_moduleAddObj` and `CategoryTheory.Sheaf.app_moduleSMulObj` read the
 structure transported along the direct image as the structure of the sections over `u(Z)`. -/
 public def HomGeneral.sectionsComparisonGeneral (Z : Y.Cᵒᵖ) :
-    (f.toposHom.pushforward ⋙ Sheaf.sectionsFunctor Y.J Z) ⟶
-      Sheaf.sectionsFunctor X.J (f.u.op.obj Z) where
+    (f.toposHom.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor Y.J Z) ⟶
+      CategoryTheory.Sheaf.sectionsFunctor X.J (f.u.op.obj Z) where
   app _ := 𝟙 _
   naturality _ _ _ := rfl
 
@@ -118,11 +120,11 @@ public def HomGeneral.pushforwardToposObjIsoGeneral
     f.toRingedToposHom.pushforwardModules.obj F ≅
       f.toRingedToposSiteHom.pushforwardTopos.obj F where
   hom := ofSheafHom (𝟙 _)
-    (fun Z x y => Sheaf.app_moduleAddObj _ F (f.sectionsComparisonGeneral Z) x y)
-    (fun Z _ x => Sheaf.app_moduleSMulObj _ F (f.sectionsComparisonGeneral Z) _ x)
+    (fun Z x y => CategoryTheory.Sheaf.app_moduleAddObj _ F (f.sectionsComparisonGeneral Z) x y)
+    (fun Z _ x => CategoryTheory.Sheaf.app_moduleSMulObj _ F (f.sectionsComparisonGeneral Z) _ x)
   inv := ofSheafHom (𝟙 _)
-    (fun Z x y => (Sheaf.app_moduleAddObj _ F (f.sectionsComparisonGeneral Z) x y).symm)
-    (fun Z _ x => (Sheaf.app_moduleSMulObj _ F (f.sectionsComparisonGeneral Z) _ x).symm)
+    (fun Z x y => (CategoryTheory.Sheaf.app_moduleAddObj _ F (f.sectionsComparisonGeneral Z) x y).symm)
+    (fun Z _ x => (CategoryTheory.Sheaf.app_moduleSMulObj _ F (f.sectionsComparisonGeneral Z) _ x).symm)
   hom_inv_id := hom_ext_moduleSheafFunctor rfl
   inv_hom_id := hom_ext_moduleSheafFunctor rfl
 
@@ -179,3 +181,4 @@ public def HomGeneral.pullbackModulesToposIsoGeneral :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

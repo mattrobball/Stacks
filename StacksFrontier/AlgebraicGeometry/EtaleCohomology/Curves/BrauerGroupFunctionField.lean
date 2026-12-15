@@ -32,25 +32,27 @@ Brauer group is trivial.
 * [Stacks Project, Tag 03RC](https://stacks.math.columbia.edu/tag/03RC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open CommRingCat
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The residue field of a curve at its generic point has transcendence degree one over the base
 field. -/
-theorem trdeg_residueField_genericPoint_eq_one (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsCurve k f] :
+theorem trdeg_residueField_genericPoint_eq_one (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] :
     letI : Algebra k (X.residueField (genericPoint X)) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
         X.Γevaluation (genericPoint X)).hom.toAlgebra
     Algebra.trdeg k (X.residueField (genericPoint X)) = 1 := by
   let : Algebra k (X.residueField (genericPoint X)) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
       X.Γevaluation (genericPoint X)).hom.toAlgebra
   have h := topologicalKrullDim_eq_trdeg_residueField k X f (genericPoint X)
     (genericPoint_spec X)
@@ -62,10 +64,10 @@ theorem trdeg_residueField_genericPoint_eq_one (k : Type u) [Field k] {X : Schem
 /-- The residue field of a curve over an algebraically closed field at its generic point is a
 `C₁` field. -/
 theorem isCField_one_residueField_genericPoint (k : Type u) [Field k] [IsAlgClosed k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f] :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] :
     IsCField (X.residueField (genericPoint X)) 1 := by
   let : Algebra k (X.residueField (genericPoint X)) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
       X.Γevaluation (genericPoint X)).hom.toAlgebra
   have : Algebra.EssFiniteType k (X.residueField (genericPoint X)) :=
     residueField_essFiniteType k f (genericPoint X)
@@ -73,8 +75,8 @@ theorem isCField_one_residueField_genericPoint (k : Type u) [Field k] [IsAlgClos
     (trdeg_residueField_genericPoint_eq_one k f)
 
 /-- The function field of a curve over an algebraically closed field is a `C₁` field. -/
-theorem isCField_one_functionField (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsCurve k f] : IsCField X.functionField 1 :=
+theorem isCField_one_functionField (k : Type u) [Field k] [IsAlgClosed k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] : IsCField X.functionField 1 :=
   IsCField.of_ringEquiv (isCField_one_residueField_genericPoint k f)
     (genericResidueEquiv X).symm
 
@@ -82,10 +84,11 @@ theorem isCField_one_functionField (k : Type u) [Field k] [IsAlgClosed k] {X : S
 trivial. -/
 @[stacks 03RF, sga "4½ Arcata 3.2.4" "q = 2 (Brauer group)", sga "4½ Arcata 3.2.2" "special case"]
 theorem brauerGroup_functionField_eq_one (k : Type u) [Field k] [IsAlgClosed k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f]
     (y : BrauerGroup X.functionField) : y = 1 :=
   brauerGroup_eq_one_of_isCField X.functionField (isCField_one_functionField k f) y
 
 end AlgebraicGeometry
 
 end
+end Stacks

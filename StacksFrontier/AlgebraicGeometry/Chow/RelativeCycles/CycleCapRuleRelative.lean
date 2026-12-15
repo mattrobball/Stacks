@@ -85,7 +85,7 @@ theorem CompatibleCycleCapRule.genericFamily_restrictSource (c : CompatibleCycle
 
 /-- An affine scheme locally of finite type over a locally Noetherian scheme is Noetherian. -/
 private theorem isNoetherian_of_locallyOfFiniteType {V S : Scheme.{u}} [IsLocallyNoetherian S]
-    [IsAffine V] (f : V ⟶ S) [LocallyOfFiniteType f] : IsNoetherian V :=
+    [IsAffine V] (f : V ⟶ S) [LocallyOfFiniteType f] : AlgebraicGeometry.IsNoetherian V :=
   have := LocallyOfFiniteType.isLocallyNoetherian f
   {}
 
@@ -95,8 +95,8 @@ with `T` integral and a relative cycle `β` on `X_T/T` agreeing with `b^*α` ove
 of `T`; the rule restricted to `T` minus the rule of `β` has a family vanishing over the generic
 point, hence everywhere by rigidity, so `b^*α = β` is a relative cycle, and so is `α` by
 Lemma 0H52. -/
-theorem CompatibleCycleCapRule.isRelativeCycle_genericFamily_of_isIntegral [IsNoetherian Y]
-    [IsIntegral Y] [QuasiCompact p] (c : CompatibleCycleCapRule C sY p r) :
+theorem CompatibleCycleCapRule.isRelativeCycle_genericFamily_of_isIntegral [AlgebraicGeometry.IsNoetherian Y]
+    [AlgebraicGeometry.IsIntegral Y] [QuasiCompact p] (c : CompatibleCycleCapRule C sY p r) :
     IsRelativeCycle p r c.genericFamily := by
   obtain ⟨T, b, hT, hTN, hb, hsurj, -, cc, hcc⟩ :=
     exists_isProper_cycleClassMap_genericPoint_eq_of_isIntegral p r c.genericFamily
@@ -134,7 +134,7 @@ theorem CompatibleCycleCapRule.isRelativeCycle_genericFamily_of_quasiCompact [Qu
   have := isIntegral_integralComponentAt y
   obtain ⟨c₁, hc₁⟩ : ∃ c₁ : Spec (.of R) ⟶ (integralComponentAt y).subscheme,
       c₁ ≫ (integralComponentAt y).subschemeι = c₀ := by
-    refine (Scheme.IdealSheafData.exists_lift_subschemeι_iff_range_subset_support _ c₀).mpr ?_
+    refine (AlgebraicGeometry.Scheme.IdealSheafData.exists_lift_subschemeι_iff_range_subset_support _ c₀).mpr ?_
     rintro _ ⟨t, rfl⟩
     rw [coe_support_integralComponentAt]
     exact specializes_iff_mem_closure.mp ((genericPoint_specializes t).map c₀.base.hom.continuous)
@@ -147,7 +147,7 @@ theorem CompatibleCycleCapRule.isRelativeCycle_genericFamily_of_quasiCompact [Qu
     exact ((IsLocalRing.specializes_closedPoint t).map
         c₁.base.hom.continuous).mem_open V.is_open' h0V
   have : Nonempty V := ⟨⟨_, h0V⟩⟩
-  have : IsIntegral V := isIntegral_of_isOpenImmersion V.ι
+  have : AlgebraicGeometry.IsIntegral V := isIntegral_of_isOpenImmersion V.ι
   have : IsAffine V := hV
   set v := V.ι ≫ (integralComponentAt y).subschemeι with hv
   have := isNoetherian_of_locallyOfFiniteType (v ≫ sY)

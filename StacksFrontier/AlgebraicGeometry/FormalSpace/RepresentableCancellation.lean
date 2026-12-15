@@ -61,15 +61,17 @@ isomorphism, that being a base change.
 * [Stacks Project, Tag 0AQ0](https://stacks.math.columbia.edu/tag/0AQ0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### From representability by objects of the site to representability by algebraic spaces -/
 
@@ -79,10 +81,10 @@ over `S`: a cartesian square in the sheaf category stays cartesian on underlying
 and a universe-lifted representable presheaf is an algebraic space. -/
 theorem isRepresentableByAlgebraicSpacesULift_hom_of_relativelyRepresentable
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
-    (hf : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable f) :
+    (hf : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable f) :
     Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS f.hom := by
   have _ : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
-  let e := Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS)
+  let e := CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS)
   intro U ξ
   -- Transport the scheme-valued point `ξ` into the sheaf category.
   let ξ₀ : (GrothendieckTopology.uliftYoneda.{u + 1} (BigFppfOver.topology B S hS)).obj U ⟶ Y :=
@@ -145,7 +147,7 @@ The tag sits on the three declarations that discharge it -- `…_of_comp_of_isAf
 the module proving 0AN2. -/
 theorem isRepresentableByAlgebraicSpacesULift_of_comp {X Y Z : FppfSheaf B S hS}
     (f : X ⟶ Y) (g : Y ⟶ Z)
-    (hdiag : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable
+    (hdiag : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable
       (Limits.pullback.diagonal g))
     (hcomp : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS (f.hom ≫ g.hom)) :
     Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS f.hom :=
@@ -180,3 +182,4 @@ theorem isRepresentableByAlgebraicSpacesULift_of_comp_of_mono {X Y Z : FppfSheaf
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

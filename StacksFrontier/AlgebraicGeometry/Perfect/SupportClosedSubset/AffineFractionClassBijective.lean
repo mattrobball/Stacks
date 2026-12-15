@@ -643,7 +643,7 @@ public theorem bijective_targetComparison (f : Fin (d + 1) → R) (M : ModuleCat
 
 /-- **The target comparison, as an isomorphism.** -/
 public def targetEquiv (f : Fin (d + 1) → R) (M : ModuleCat.{u} R) :
-    (Cech.cechTerm f (M : Type u) (d + 1) ⧸
+    (Root.Cech.cechTerm f (M : Type u) (d + 1) ⧸
         LinearMap.range (Cech.cechD f (M : Type u) d)) ≃ₗ[R]
       moduleSpecΓFunctor.obj (cokernel (lastDif (specFun f) (tilde M))) :=
   LinearEquiv.ofBijective (targetComparison f M) (bijective_targetComparison f M)

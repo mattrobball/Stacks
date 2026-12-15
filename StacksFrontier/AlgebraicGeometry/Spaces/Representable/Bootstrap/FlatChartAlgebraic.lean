@@ -57,15 +57,17 @@ quasi-splitting argument.
 * [Stacks Project, Tag 04S6](https://stacks.math.columbia.edu/tag/04S6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -84,12 +86,12 @@ interchange isomorphism of the fibre product. -/
 theorem prop_pullback_snd_of_pullback_fst
     (P : MorphismProperty (AlgebraicSpaces B S hS)) [P.RespectsIso]
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X) (f : X ⟶ Y)
-    (hR : IsAlgebraicSpace B S hS (pullback f f))
+    (hR : IsAlgebraicSpace B S hS (Limits.pullback f f))
     (h : P (ObjectProperty.homMk (pullback.fst f f) :
-      (⟨pullback f f, hR⟩ : AlgebraicSpaces B S hS) ⟶ (⟨X, hX⟩ : AlgebraicSpaces B S hS))) :
+      (⟨Limits.pullback f f, hR⟩ : AlgebraicSpaces B S hS) ⟶ (⟨X, hX⟩ : AlgebraicSpaces B S hS))) :
     P (ObjectProperty.homMk (pullback.snd f f) :
-      (⟨pullback f f, hR⟩ : AlgebraicSpaces B S hS) ⟶ (⟨X, hX⟩ : AlgebraicSpaces B S hS)) := by
-  let Po : AlgebraicSpaces B S hS := ⟨pullback f f, hR⟩
+      (⟨Limits.pullback f f, hR⟩ : AlgebraicSpaces B S hS) ⟶ (⟨X, hX⟩ : AlgebraicSpaces B S hS)) := by
+  let Po : AlgebraicSpaces B S hS := ⟨Limits.pullback f f, hR⟩
   let Xo : AlgebraicSpaces B S hS := ⟨X, hX⟩
   let e : Po ≅ Po :=
     ObjectProperty.isoMk (fun G => IsAlgebraicSpace B S hS G) (pullbackSymmetry f f)
@@ -116,16 +118,16 @@ theorem isBootstrapAlgebraicSpaceAlongFlatSurjection_of_quotientSheaf
   intro X Y f hY hX hf hSurj hFlat hLfp
   let : HasSheafify (BigFppfOver.topology B S hS) (Type u) := hasSheafify_bigFppfOver B S hS
   -- The kernel pair of the chart is an algebraic space over `S`.
-  have hR : IsAlgebraicSpace B S hS (pullback f f) :=
+  have hR : IsAlgebraicSpace B S hS (Limits.pullback f f) :=
     isAlgebraicSpace_pullback_of_isRepresentableByAlgebraicSpaces B S hS f f hf hX
   -- Both projections of the kernel pair inherit any such property of the chart.
   have key (P : MorphismProperty (AlgebraicSpaces B S hS))
       [P.IsLocalAtTarget (Topology.fpqc.precoverage.{u, u} B S hS)]
       [P.IsStableUnderBaseChange] (hP : HasProperty B S hS P f hf) :
       P (ObjectProperty.homMk (pullback.fst f f) :
-        (⟨pullback f f, hR⟩ : AlgebraicSpaces B S hS) ⟶ (⟨X, hX⟩ : AlgebraicSpaces B S hS)) ∧
+        (⟨Limits.pullback f f, hR⟩ : AlgebraicSpaces B S hS) ⟶ (⟨X, hX⟩ : AlgebraicSpaces B S hS)) ∧
       P (ObjectProperty.homMk (pullback.snd f f) :
-        (⟨pullback f f, hR⟩ : AlgebraicSpaces B S hS) ⟶ (⟨X, hX⟩ : AlgebraicSpaces B S hS)) := by
+        (⟨Limits.pullback f f, hR⟩ : AlgebraicSpaces B S hS) ⟶ (⟨X, hX⟩ : AlgebraicSpaces B S hS)) := by
     have : P.IsLocalAtTarget (Topology.fppf.precoverage.{u, u} B S hS) :=
       MorphismProperty.IsLocalAtTarget.of_le
         (L := Topology.fpqc.precoverage.{u, u} B S hS)
@@ -154,3 +156,4 @@ theorem isBootstrapAlgebraicSpaceAlongFlatSurjection_of_quotientSheaf
 end AlgebraicGeometry.Space
 
 end
+end Stacks

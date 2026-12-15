@@ -39,7 +39,7 @@ Their Gysin classes `γ^{0,0}(1)` are the pullbacks `p₁^*ξ` and `p₂^*ξ` of
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction Stacks.Gysin Stacks.DeRham.GysinCohomologyBaseChange
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Gysin Stacks.DeRham.GysinCohomologyBaseChange
 open AlgebraicGeometry.Scheme.Hom Stacks.AlgebraicGeometry.ConormalEquations
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 
@@ -52,11 +52,11 @@ section Squares
 variable {S X : Scheme.{u}} (f : X ⟶ S) (σ : S ⟶ X) (hσ : σ ≫ f = 𝟙 _)
 
 /-- The section `(id, σ ∘ f) : X ⟶ X ×_S X` of the first projection. -/
-abbrev sectionSnd : X ⟶ pullback f f :=
+abbrev sectionSnd : X ⟶ Limits.pullback f f :=
   pullback.lift (𝟙 X) (f ≫ σ) (by rw [Category.assoc, hσ, Category.comp_id, Category.id_comp])
 
 /-- The section `(σ ∘ f, id) : X ⟶ X ×_S X` of the second projection. -/
-abbrev sectionFst : X ⟶ pullback f f :=
+abbrev sectionFst : X ⟶ Limits.pullback f f :=
   pullback.lift (f ≫ σ) (𝟙 X) (by rw [Category.assoc, hσ, Category.comp_id, Category.id_comp])
 
 include hσ in
@@ -234,7 +234,7 @@ theorem pullbackHgroup_diagonalGysinUnitClass' (hσ : σ ≫ f = 𝟙 _) :
     haveI : LocallyOfFinitePresentation (pullback.diagonal f) := by
       have : LocallyOfFinitePresentation (pullback.diagonal f ≫ pullback.fst f f) := by
         rw [pullback.diagonal_fst]; infer_instance
-      exact locallyOfFinitePresentation_of_comp _ (pullback.fst f f)
+      exact AlgebraicGeometry.locallyOfFinitePresentation_of_comp _ (pullback.fst f f)
     haveI : Smooth f := SmoothOfRelativeDimension.smooth n f
     (pullbackHgroup (CohomologyPullbackComparison.canonical
         (sectionSnd f σ hσ).toLRSHom.toShHom) (0 : ℤ)
@@ -248,7 +248,7 @@ theorem pullbackHgroup_diagonalGysinUnitClass' (hσ : σ ≫ f = 𝟙 _) :
   have : LocallyOfFinitePresentation (pullback.diagonal f) := by
     have : LocallyOfFinitePresentation (pullback.diagonal f ≫ pullback.fst f f) := by
       rw [pullback.diagonal_fst]; infer_instance
-    exact locallyOfFinitePresentation_of_comp _ (pullback.fst f f)
+    exact AlgebraicGeometry.locallyOfFinitePresentation_of_comp _ (pullback.fst f f)
   have : Smooth f := SmoothOfRelativeDimension.smooth n f
   have hcart := isPullback_diagonal_section' f σ hσ
   have hE := conormalRank_of_formallyUnramified σ f n

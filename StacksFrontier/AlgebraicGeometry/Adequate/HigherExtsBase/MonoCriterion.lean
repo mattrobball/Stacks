@@ -37,6 +37,7 @@ the filtered union of its finitely generated submodules, over which tensor produ
 * [Stacks Project, Tag 058I](https://stacks.math.columbia.edu/tag/058I)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -202,3 +203,4 @@ public lemma mono_moduleExtension_map_iff_universallyInjective
 end AdequateFunctor
 
 end
+end Stacks

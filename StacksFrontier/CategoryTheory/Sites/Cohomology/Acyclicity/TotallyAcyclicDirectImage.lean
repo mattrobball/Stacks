@@ -142,12 +142,12 @@ theorem isTotallyAcyclic_of_injective {C : Type u} [SmallCategory C]
   intro K p hp
   obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hp)
   have hTF : ∀ U, Module.IsTorsionFree ℤ
-      (((Presheaf.freeAbelianSheaf J).obj K.obj).obj.obj U) := fun U ↦
+      (((CategoryTheory.Presheaf.freeAbelianSheaf J).obj K.obj).obj.obj U) := fun U ↦
     ModuleSheafCohomology.isTorsionFree_sheafify J (K.obj ⋙ AddCommGrpCat.free) (fun V ↦ by
       change Module.IsTorsionFree ℤ (FreeAddCommGroup (K.obj.obj V))
       exact Module.Flat.isTorsionFree) U
   have : HasExt.{u} (Sheaf J AddCommGrpCat.{u}) := inferInstance
-  have : Subsingleton (Ext.{u} ((Presheaf.freeAbelianSheaf J).obj K.obj)
+  have : Subsingleton (Ext.{u} ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj K.obj)
       ((SheafOfModules.toSheaf R).obj I) (n + 1)) :=
     subsingleton_of_forall_eq 0 (ModuleSheafCohomology.ext_eq_zero_of_isTorsionFree J R I _ hTF n)
   exact Ext.chgUniv.{u, x}.subsingleton
@@ -176,19 +176,19 @@ lemma splitEpi_moduleSheafFunctor {C : Type u} [SmallCategory C]
     (R : Sheaf J RingCat.{u})
     (S : ShortComplex (SheafOfModules.{u} R)) (hS : S.ShortExact)
     (h₁ : IsTotallyAcyclic J ((SheafOfModules.toSheaf R).obj S.X₁)) :
-    Nonempty (SplitEpi ((Sheaf.moduleSheafFunctor R).map S.g)) := by
+    Nonempty (SplitEpi ((CategoryTheory.Sheaf.moduleSheafFunctor R).map S.g)) := by
   let toAb := SheafOfModules.toSheaf.{u} R
   let forgetAb := sheafCompose J (forget AddCommGrpCat.{u})
   let K : Sheaf J (Type u) := forgetAb.obj (toAb.obj S.X₃)
-  let adj := Presheaf.freeAbelianSheafAdj.{u} J
-  let a : (Presheaf.freeAbelianSheaf J).obj K.obj ⟶ toAb.obj S.X₃ :=
+  let adj := CategoryTheory.Presheaf.freeAbelianSheafAdj.{u} J
+  let a : (CategoryTheory.Presheaf.freeAbelianSheaf J).obj K.obj ⟶ toAb.obj S.X₃ :=
     (adj.homEquiv K.obj (toAb.obj S.X₃)).symm (𝟙 K.obj)
   obtain ⟨b, hb⟩ := exists_lift_of_shortExact
-    ((Presheaf.freeAbelianSheaf J).obj K.obj) (hS.map_of_exact toAb) (h₁ K 1 le_rfl) a
+    ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj K.obj) (hS.map_of_exact toAb) (h₁ K 1 le_rfl) a
   refine ⟨⟨⟨adj.homEquiv K.obj (toAb.obj S.X₂) b⟩, ?_⟩⟩
   apply Sheaf.hom_ext
   change adj.homEquiv K.obj (toAb.obj S.X₂) b ≫
-      (sheafToPresheaf J AddCommGrpCat.{u} ⋙ Presheaf.forgetAbelian).map (toAb.map S.g) = 𝟙 K.obj
+      (sheafToPresheaf J AddCommGrpCat.{u} ⋙ CategoryTheory.Presheaf.forgetAbelian).map (toAb.map S.g) = 𝟙 K.obj
   rw [← adj.homEquiv_naturality_right]
   change adj.homEquiv K.obj (toAb.obj S.X₃) (b ≫ (S.map toAb).g) = 𝟙 K.obj
   rw [hb]
@@ -198,7 +198,7 @@ lemma splitEpi_moduleSheafFunctor {C : Type u} [SmallCategory C]
 
 section DirectImage
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -227,11 +227,11 @@ private lemma shortExact_map_pushforwardModules
       (pushforwardModules f)).mp inferInstance S hS
   obtain ⟨hsplit⟩ := splitEpi_moduleSheafFunctor X.J
     (Stacks.SheafOfModules.Tensor.ringSheaf X.O) S hS h₁
-  have hepi : Epi ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+  have hepi : Epi ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
       ((pushforwardModules f).map S.g)) :=
     (hsplit.map f.toToposHom.pushforward).epi
   exact ShortComplex.ShortExact.mk' hexact hmono
-    ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).epi_of_epi_map hepi)
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).epi_of_epi_map hepi)
 
 omit [HasExt.{x} (Sheaf X.J AddCommGrpCat.{u})] in
 /-- **The direct image of modules has a right derived functor.** Sheaves of modules on a site
@@ -263,8 +263,8 @@ theorem rightAcyclic_pushforwardModules_of_isTotallyAcyclic
     (N : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     (hN : IsTotallyAcyclic X.J
       ((SheafOfModules.toSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj N)) :
-    (pushforwardModules f).rightAcyclic N :=
-  Functor.le_rightAcyclic (pushforwardModules f)
+    (CategoryTheory.Functor.rightAcyclic (pushforwardModules f) N) :=
+  CategoryTheory.Functor.le_rightAcyclic (pushforwardModules f)
     (fun M ↦ IsTotallyAcyclic X.J
       ((SheafOfModules.toSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj M))
     (fun M ↦ ⟨Injective.under M,

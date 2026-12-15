@@ -85,9 +85,9 @@ most `d`**: the closure of `S` in any compactification (Nagata). -/
 theorem exists_compactification_topologicalKrullDim_le {S : Scheme.{u}} (d : ℕ)
     (q : S ⟶ Spec (.of k)) [SmoothOfRelativeDimension d q] [IrreducibleSpace S] [CompactSpace S]
     [QuasiSeparatedSpace S] [IsSeparated q] [QuasiCompact q] :
-    ∃ jS : CompactificationOf (Over.mk q), topologicalKrullDim jS.space ≤ d := by
+    ∃ jS : AlgebraicGeometry.CompactificationOf (Over.mk q), topologicalKrullDim jS.space ≤ d := by
   have : Smooth q := SmoothOfRelativeDimension.smooth d q
-  obtain ⟨c⟩ : Nonempty (CompactificationOf (Over.mk q)) := IsCofiltered.nonempty
+  obtain ⟨c⟩ : Nonempty (AlgebraicGeometry.CompactificationOf (Over.mk q)) := IsCofiltered.nonempty
   have : SmoothOfRelativeDimension d (𝟙 S ≫ 𝟙 S ≫ q) := by
     simp only [Category.id_comp]; infer_instance
   rw [show q = 𝟙 S ≫ 𝟙 S ≫ q by simp]
@@ -97,9 +97,9 @@ theorem exists_compactification_topologicalKrullDim_le {S : Scheme.{u}} (d : ℕ
 `U` of `W` and a compactification `j : W → X̄`: both groups are `Ext_U(U⁻¹ L, U⁻¹ L)`, `j_!` and
 `U_!` being fully faithful on `Ext` and `U⁻¹` of the counit an isomorphism. -/
 theorem bijective_comp_mk₀_extensionByZero_counit {W : Scheme.{u}} (p : W ⟶ Spec (.of k))
-    (jc : CompactificationOf (Over.mk p)) (U : W.Opens) (L : EtaleModules.{u, 0} (ZMod ℓ) W)
+    (jc : AlgebraicGeometry.CompactificationOf (Over.mk p)) (U : W.Opens) (L : EtaleModules.{u, 0} (ZMod ℓ) W)
     (n : ℕ) :
-    Function.Bijective (fun y : Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj
+    Function.Bijective (fun y : Abelian.Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj
         ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) U.ι).obj L))
         ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj
           ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) U.ι).obj L)) n =>
@@ -113,10 +113,10 @@ theorem bijective_comp_mk₀_extensionByZero_counit {W : Scheme.{u}} (p : W ⟶ 
     ((etaleModuleRestriction.{u, 0} (ZMod ℓ) U.ι).obj L) ε n
   have h₁ := bijective_mapExactFunctor_extensionByZero p jc ℓ A A n
   have h₂ := bijective_mapExactFunctor_extensionByZero p jc ℓ L A n
-  have hsq : (fun y : Ext (Φ.obj A) (Φ.obj A) n => y.comp (Ext.mk₀ (Φ.map ε)) (add_zero n)) ∘
-      (fun e : Ext A A n => (e.mapExactFunctor Φ : Ext _ _ n)) =
-      (fun e : Ext A L n => (e.mapExactFunctor Φ : Ext _ _ n)) ∘
-        (fun w : Ext A A n => w.comp (Ext.mk₀ ε) (add_zero n)) := by
+  have hsq : (fun y : Abelian.Ext (Φ.obj A) (Φ.obj A) n => y.comp (Ext.mk₀ (Φ.map ε)) (add_zero n)) ∘
+      (fun e : Abelian.Ext A A n => (e.mapExactFunctor Φ : Abelian.Ext _ _ n)) =
+      (fun e : Abelian.Ext A L n => (e.mapExactFunctor Φ : Abelian.Ext _ _ n)) ∘
+        (fun w : Abelian.Ext A A n => w.comp (Ext.mk₀ ε) (add_zero n)) := by
     funext y
     simp only [Function.comp_apply]
     rw [Ext.mapExactFunctor_comp, Ext.mapExactFunctor_mk₀]
@@ -136,12 +136,12 @@ theorem isDualityPerfect_lowerShriek_fibration (hV : CohomologicalDimensionInput
     (hL : LisseDualityOfUnitInput ℓ k) (hℓ : IsUnit (ℓ : k)) (d : ℕ)
     (hIH : UnitPoincareDualityUpTo ℓ k d) {U S : Scheme.{u}} (q : S ⟶ Spec (.of k))
     (f : U ⟶ S) [SmoothOfRelativeDimension d q] [IsAffine S] [IrreducibleSpace S]
-    [CompactSpace U] [QuasiSeparatedSpace U] (hfib : IsElementaryFibration f)
-    (g : U ⟶ Spec (.of k)) (hg : f ≫ q = g) (jU : CompactificationOf (Over.mk g))
-    (t : Ext (unitSheaf (X := jU.space) ℓ) ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ)
+    [CompactSpace U] [QuasiSeparatedSpace U] (hfib : AlgebraicGeometry.IsElementaryFibration f)
+    (g : U ⟶ Spec (.of k)) (hg : f ≫ q = g) (jU : AlgebraicGeometry.CompactificationOf (Over.mk g))
+    (t : Abelian.Ext (unitSheaf (X := jU.space) ℓ) ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ)
       jU.immersion).obj ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) f).obj (unitSheaf (X := S) ℓ)))
         (2 * (d + 1)) →+ ZMod ℓ) (ht : Function.Injective t) :
-    Ext.IsDualityPerfect (unitSheaf (X := jU.space) ℓ) ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ)
+    CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := jU.space) ℓ) ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ)
       jU.immersion).obj ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) f).obj (unitSheaf (X := S) ℓ)))
       (2 * (d + 1)) t ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ)
       jU.immersion).obj ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) f).obj
@@ -149,22 +149,22 @@ theorem isDualityPerfect_lowerShriek_fibration (hV : CohomologicalDimensionInput
   subst hg
   have : Smooth q := SmoothOfRelativeDimension.smooth d q
   have : IsLocallyNoetherian S := LocallyOfFiniteType.isLocallyNoetherian q
-  have : IsNoetherian S := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian S := ⟨⟩
   have : QuasiCompact q := inferInstance
   have : IsSeparated q := inferInstance
   -- the compactification of `f` given by the elementary fibration
   obtain ⟨Xbar, Z, j, fbar, iZ, hj, hjf, hsm, hproj, -, -, -, -, -, -, -⟩ :=
     hfib.exists_compactification
   have := hsm
-  have : IsProper fbar := isProper_of_isProjectiveMorphism fbar hproj
-  let jf : CompactificationOf (Over.mk f) :=
+  have : IsProper fbar := AlgebraicGeometry.isProper_of_isProjectiveMorphism fbar hproj
+  let jf : AlgebraicGeometry.CompactificationOf (Over.mk f) :=
     ⟨StructuredArrow.mk (Y := Over.mk fbar) (Over.homMk (U := Over.mk f) j hjf),
       ⟨hj, inferInstanceAs (IsProper fbar)⟩⟩
   have : IsOpenImmersion j := hj
   have : IsSeparated f := by rw [← hjf]; infer_instance
   have : LocallyOfFiniteType f := by rw [← hjf]; infer_instance
   have hf : ∀ y : S, topologicalKrullDim (jf.toBase.fiber y) ≤ (1 : WithBot ℕ∞) := fun y =>
-    topologicalKrullDim_fiber_le_of_smoothOfRelativeDimension 1 fbar y
+    AlgebraicGeometry.topologicalKrullDim_fiber_le_of_smoothOfRelativeDimension 1 fbar y
   -- a compactification of `S` of dimension `≤ d`, and the relative trace
   obtain ⟨jS, hdimS⟩ := exists_compactification_topologicalKrullDim_le d q
   have : NeZero ℓ := ⟨(Fact.out : ℓ.Prime).ne_zero⟩
@@ -218,7 +218,7 @@ theorem poincareDualityFibrationStep_of_inputs (hℓ : IsUnit (ℓ : k))
   -- the scheme-level instances
   have : Smooth fW := SmoothOfRelativeDimension.smooth (d + 1) fW
   have : IsSeparated fW := by
-    rw [← CompactificationOf.immersion_toBase jc]; infer_instance
+    rw [← AlgebraicGeometry.CompactificationOf.immersion_toBase jc]; infer_instance
   have : QuasiCompact fW := inferInstance
   have : TopologicalSpace.NoetherianSpace U.toScheme :=
     U.ι.isOpenEmbedding.isInducing.noetherianSpace
@@ -228,17 +228,17 @@ theorem poincareDualityFibrationStep_of_inputs (hℓ : IsUnit (ℓ : k))
     simpa using QuasiCompact.isCompact_preimage (f := jc.toBase) Set.univ isOpen_univ
       isCompact_univ⟩
   have : IsLocallyNoetherian jc.space := LocallyOfFiniteType.isLocallyNoetherian jc.toBase
-  have : IsNoetherian jc.space := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian jc.space := ⟨⟩
   -- the complement of `U` has dimension at most `d`
-  obtain ⟨Zc, iC, hiC, hrange⟩ := exists_isClosedImmersion_range_eq ((U : Set W)ᶜ)
+  obtain ⟨Zc, iC, hiC, hrange⟩ := AlgebraicGeometry.exists_isClosedImmersion_range_eq ((U : Set W)ᶜ)
     U.isOpen.isClosed_compl
   have := hiC
   have hint : interior ((U : Set W)ᶜ) = ∅ := by
     rw [interior_compl, (U.isOpen.dense hU).closure_eq, Set.compl_univ]
   have : Nonempty W := ⟨hU.some⟩
   have hdimW : topologicalKrullDim W ≤ ((d + 1 : ℕ) : WithBot ℕ∞) :=
-    (topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field (d + 1) fW).le
-  have hlt := topologicalKrullDim_lt_of_isClosed_of_interior_eq_empty U.isOpen.isClosed_compl
+    (AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field (d + 1) fW).le
+  have hlt := AlgebraicGeometry.topologicalKrullDim_lt_of_isClosed_of_interior_eq_empty U.isOpen.isClosed_compl
     hint hdimW iC.isEmbedding.isInducing hrange.le
   have hdimZ : topologicalKrullDim Zc ≤ (d : WithBot ℕ∞) := by
     rcases hZ : topologicalKrullDim Zc with _ | y
@@ -277,8 +277,8 @@ theorem poincareDualityFibrationStep_of_inputs (hℓ : IsUnit (ℓ : k))
   let φ := (etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).map
     ((etaleModuleExtensionByZeroAdj.{u, 0} (ZMod ℓ) U.ι).counit.app (unitSheaf (X := W) ℓ))
   have hφ := bijective_comp_mk₀_extensionByZero_counit ℓ fW jc U (unitSheaf (X := W) ℓ)
-  let t₁ := Ext.pullbackTrace t φ
-  let t₂ := Ext.pullbackTrace t₁ ψ.hom
+  let t₁ := CategoryTheory.Abelian.Ext.pullbackTrace t φ
+  let t₂ := CategoryTheory.Abelian.Ext.pullbackTrace t₁ ψ.hom
   have hψ := fun n : ℕ => Stacks.ExtAdjunction.postcomp_mk₀_bijective_of_isIso
     (X := (etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj
       ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) U.ι).obj
@@ -289,27 +289,27 @@ theorem poincareDualityFibrationStep_of_inputs (hℓ : IsUnit (ℓ : k))
   have hcore := isDualityPerfect_lowerShriek_fibration ℓ hV hPD hR hL hℓ d hIH q f hfib
     (U.ι ≫ fW) hfq (jc.restrictOpen U.ι) t₂ ht₂
   refine ⟨U, U.isOpen.dense hU, ?_, fun q' hq' => ?_⟩
-  · have h₁ : Ext.IsDualityPerfect (unitSheaf (X := jc.space) ℓ)
+  · have h₁ : CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := jc.space) ℓ)
         ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) (U.ι ≫ jc.immersion)).obj
           ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) f).obj (unitSheaf (X := S) ℓ)))
         (2 * (d + 1)) t₂ ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj
           ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) U.ι).obj
             (unitSheaf (X := W) ℓ))) :=
-      Ext.isDualityPerfect_of_iso ψ hcore
-    exact (Ext.isDualityPerfect_pullbackTrace_iff t φ _ hφ).1
-      ((Ext.isDualityPerfect_pullbackTrace_iff t₁ ψ.hom _ hψ).1 h₁)
+      CategoryTheory.Abelian.Ext.isDualityPerfect_of_iso ψ hcore
+    exact (CategoryTheory.Abelian.Ext.isDualityPerfect_pullbackTrace_iff t φ _ hφ).1
+      ((CategoryTheory.Abelian.Ext.isDualityPerfect_pullbackTrace_iff t₁ ψ.hom _ hψ).1 h₁)
   · -- `Ext^q(j_! U_! Λ, j_! Λ_W) = Ext^q_U(Λ, Λ) = 0` for `q > 2d + 2`
     have hdimU : topologicalKrullDim U.toScheme ≤ ((d + 1 : ℕ) : WithBot ℕ∞) :=
-      (topologicalKrullDim_le_of_etale U.ι).trans hdimW
+      (AlgebraicGeometry.topologicalKrullDim_le_of_etale U.ι).trans hdimW
     have := hV U.toScheme (U.ι ≫ fW) (d + 1) hdimU (unitSheaf (X := U.toScheme) ℓ)
       (unitSheaf (X := U.toScheme) ℓ) (isFiniteTypeLocallyConstant_unitSheaf ℓ U.toScheme) q' hq'
-    have : Subsingleton (Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ)
+    have : Subsingleton (Abelian.Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ)
         (U.ι ≫ jc.immersion)).obj (unitSheaf (X := U.toScheme) ℓ))
         ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) (U.ι ≫ jc.immersion)).obj
           (unitSheaf (X := U.toScheme) ℓ)) q') :=
       (bijective_mapExactFunctor_extensionByZero (U.ι ≫ fW) (jc.restrictOpen U.ι) ℓ
         (unitSheaf (X := U.toScheme) ℓ) (unitSheaf (X := U.toScheme) ℓ) q').surjective.subsingleton
-    have : Subsingleton (Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj
+    have : Subsingleton (Abelian.Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj
         ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) U.ι).obj (unitSheaf (X := W) ℓ)))
         ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj
           ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) U.ι).obj

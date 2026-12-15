@@ -84,7 +84,7 @@ hom type is a subsingleton, and no coherence has to be checked.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.Cohomology.HigherDirectImage
 
@@ -181,23 +181,23 @@ underlying continuous map is a homeomorphism onto a closed subset by
 surjective by
 `Stacks.Cohomology.HigherDirectImage.isLocallySurjective_restrictedMorphism`. -/
 @[reducible]
-def restrict : ClosedQuotientMorphismOfRingedSpaces.{u} where
+def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.restrict : ClosedQuotientMorphismOfRingedSpaces.{u} where
   X := restrictToOpen S.X U
   Z := restrictToOpen S.Z (preimageOpen S.i U)
   i := restrictedMorphism S.i U
   isClosedEmbedding :=
-    AlgebraicGeometry.RingedSpace.isClosedEmbedding_restrictHom S.i U S.isClosedEmbedding
+    Stacks.AlgebraicGeometry.RingedSpace.isClosedEmbedding_restrictHom S.i U S.isClosedEmbedding
   isLocallySurjective :=
     isLocallySurjective_restrictedMorphism S.i U S.isLocallySurjective
 
 /-- The ambient ringed space of the restricted situation is the open subspace `U`. -/
-theorem restrict_X : (S.restrict U).X = restrictToOpen S.X U := rfl
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.restrict_X : (S.restrict U).X = restrictToOpen S.X U := rfl
 
 /-- The closed ringed subspace of the restricted situation is the open subspace `i⁻¹U` of `Z`. -/
-theorem restrict_Z : (S.restrict U).Z = restrictToOpen S.Z (preimageOpen S.i U) := rfl
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.restrict_Z : (S.restrict U).Z = restrictToOpen S.Z (preimageOpen S.i U) := rfl
 
 /-- The morphism of the restricted situation is the restriction of `i`. -/
-theorem restrict_i : (S.restrict U).i = restrictedMorphism S.i U := rfl
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.restrict_i : (S.restrict U).i = restrictedMorphism S.i U := rfl
 
 end RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces
 

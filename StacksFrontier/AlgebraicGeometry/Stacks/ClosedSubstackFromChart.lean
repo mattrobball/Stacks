@@ -56,15 +56,17 @@ a closed immersion globally. The closed-substack criterion of
 * [Stacks Project, Tag 0509](https://stacks.math.columbia.edu/tag/0509)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : AlgebraicStacks.{u, w} B S hS} {W₀ : BigFppfOver B S hS}
   (f : (schemeFibredCategory B S hS W₀).val ⥤ᵇ 𝒳.val.val)
   (Z : Subfunctor (yoneda.obj W₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u))
@@ -140,7 +142,7 @@ theorem chartLocus_iff_mem_chartLocusSubfunctor {V T : BigFppfOver B S hS}
     (x : 𝒳.val.val.p.Fiber V) {w : 𝒳.val.val.obj} (g : T ⟶ V) (φ₀ : w ⟶ x.val)
     (hφ₀ : 𝒳.val.val.p.IsHomLift g φ₀) :
     chartLocus f Z w ↔ g ∈ (chartLocusSubfunctor f Z x).obj (op T) := by
-  have hfib : 𝒳.val.val.p.IsFiberedInGroupoids := 𝒳.val.property
+  have hfib : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.val.val.p) := 𝒳.val.property
   have hcart : 𝒳.val.val.p.IsStronglyCartesian g φ₀ := hfib.isStronglyCartesian_homLift g φ₀
   refine ⟨fun hw a h φ _ => hw a (Functor.IsStronglyCartesian.map 𝒳.val.val.p g φ₀ (g := h) rfl φ),
     fun hg a φ' => ?_⟩
@@ -168,7 +170,7 @@ theorem comp_mem_chartLocusSubfunctor_iff (hZ : IsChartInvariant f Z) {V : BigFp
     (x : 𝒳.val.val.p.Fiber V) (a₀ : Over W₀) (k : a₀.left ⟶ V) (ζ : f.obj a₀ ⟶ x.val)
     (hζ : 𝒳.val.val.p.IsHomLift k ζ) {T : BigFppfOver B S hS} (g' : T ⟶ a₀.left) :
     g' ≫ k ∈ (chartLocusSubfunctor f Z x).obj (op T) ↔ g' ≫ a₀.hom ∈ Z.obj (op T) := by
-  have hfib : 𝒳.val.val.p.IsFiberedInGroupoids := 𝒳.val.property
+  have hfib : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.val.val.p) := 𝒳.val.property
   constructor
   · exact fun hg => comp_hom_mem_of_comp_mem_chartLocusSubfunctor x a₀ k ζ hζ g' hg
   · intro hz a h φ hφ
@@ -223,7 +225,7 @@ theorem closedImmersionPresheafProperty_chartLocusSubfunctor (hZ : IsChartInvari
   subst hz
   have : (Space.closedImmersionPresheafProperty B S hS).RespectsIso :=
     (MorphismProperty.relative_isStableUnderBaseChange _ (F := yoneda)).respectsIso
-  have hsq := Subfunctor.isPullback_preimage (yoneda.map q) (chartLocusSubfunctor f Z x)
+  have hsq := CategoryTheory.Subfunctor.isPullback_preimage (yoneda.map q) (chartLocusSubfunctor f Z x)
   have key : Space.closedImmersionPresheafProperty B S hS
       ((chartLocusSubfunctor f Z x).preimage (yoneda.map q)).ι := by
     rw [preimage_chartLocusSubfunctor hZ x z q φ hφ]
@@ -263,7 +265,7 @@ theorem isClosedSubspace_fullSubcategoryBaseChangeSubfunctor_chartLocus
   have hi : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map i) :=
     hprop _ _ _ hpb
   have hQ : chartLocusSubfunctor f Z x = Subfunctor.range (yoneda.map i) := by
-    have h := Subfunctor.range_eq_preimage_of_isPullback hpb.flip
+    have h := CategoryTheory.Subfunctor.range_eq_preimage_of_isPullback hpb.flip
     rw [Subfunctor.range_ι] at h
     rw [h]
     ext T g
@@ -281,7 +283,7 @@ theorem isClosedSubspace_fullSubcategoryBaseChangeSubfunctor_chartLocus
     let e : T ⟶ T₀ := Over.homMk T.hom (by simp [T₀])
     have he : (Over.map V.hom).IsHomLift ((Over.map V.hom).map e) e := IsHomLift.map _ e
     have hφ : 𝒳.val.val.p.IsHomLift ((Over.map V.hom).map e) (z.map e) :=
-      Functor.isHomLift_map_of_comp_eq hz _ e
+      CategoryTheory.Functor.isHomLift_map_of_comp_eq hz _ e
     rw [chartLocus_iff_mem_chartLocusSubfunctor x ((Over.map V.hom).map e) (z.map e) hφ, hQ]
     constructor
     · rintro ⟨c, hc⟩
@@ -320,3 +322,4 @@ theorem isClosedSubstack_chartLocus (hZ : IsChartInvariant f Z)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -60,20 +60,22 @@ Section 0FKU, and hold only through the laws that parameter carries, whereas
 * [Stacks Project, Tag 0FP5](https://stacks.math.columbia.edu/tag/0FP5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.Cohomology.DerivedGlobalCupProduct (cohomologyModule cohomologyCast)
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
   (D : DeRhamDifferential B)
 
@@ -122,3 +124,4 @@ theorem deRhamCohomologyCup_comm (i j : ℤ) (ξ : deRhamCohomology B D i)
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

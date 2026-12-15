@@ -61,14 +61,16 @@ change of topology results of Stacks 0EZF used here
 * [Stacks Project, Tag 0EZA](https://stacks.math.columbia.edu/tag/0EZA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.ComparingTopologies
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.ComparingTopologies
 open Stacks.Cohomology.Localization
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -123,7 +125,7 @@ degree `i` cohomology of the derived base change map
 @[stacks 0EWF "(2)"]
 public theorem isIso_hTorsionHigherSmallEtaleBaseChange
     {X Y : (hAssociatedBigEtaleSite B).Scheme} (f : X ⟶ Y)
-    (hf : IsProper ((hAssociatedBigEtaleSite B).inclusion.map f))
+    (hf : AlgebraicGeometry.IsProper ((hAssociatedBigEtaleSite B).inclusion.map f))
     (F : Sheaf (SmallEtale.topology (hAssociatedBigEtaleSite B) X.obj X.property) Ab.{u + 1})
     (hF : Stacks.Torsion.torsionSheafProperty.{u + 1}
       (SmallEtale.topology (hAssociatedBigEtaleSite B) X.obj X.property) F)
@@ -147,9 +149,9 @@ public theorem isIso_hTorsionDerivedComparisonUnit_app (X : (hAssociatedBigEtale
       (SmallEtale.topology (hAssociatedBigEtaleSite B) X.obj X.property)
       ((DerivedCategory.Plus.homologyFunctor _ i).obj K)) :
     IsIso ((derivedComparisonUnit (hEtaleCohomologyComparison B) X).app
-      (((SmallEtale.inclusion (hAssociatedBigEtaleSite B) X.obj X.property).sheafPullback
+      ((CategoryTheory.Functor.mapDerivedCategoryPlus ((SmallEtale.inclusion (hAssociatedBigEtaleSite B) X.obj X.property).sheafPullback
         Ab.{u + 1} (SmallEtale.topology (hAssociatedBigEtaleSite B) X.obj X.property)
-        ((hAssociatedBigEtaleSite B).topology.over X)).mapDerivedCategoryPlus.obj K)) :=
+        ((hAssociatedBigEtaleSite B).topology.over X))).obj K)) :=
   isIso_derivedComparisonUnit_app_smallEtaleInclusion
     (hAssociatedBigEtaleSite B) B.precoverage
     (BigHSite.etalePrecoverage_le_precoverage B)
@@ -164,7 +166,7 @@ is an isomorphism. -/
 @[stacks 0EWF "(4)"]
 public theorem isIso_hTorsionDerivedSmallEtaleBaseChange
     {X Y : (hAssociatedBigEtaleSite B).Scheme} (f : X ⟶ Y)
-    (hf : IsProper ((hAssociatedBigEtaleSite B).inclusion.map f))
+    (hf : AlgebraicGeometry.IsProper ((hAssociatedBigEtaleSite B).inclusion.map f))
     (K : DerivedCategory.Plus
       (Sheaf (SmallEtale.topology (hAssociatedBigEtaleSite B) X.obj X.property) Ab.{u + 1}))
     (hK : ∀ i : ℤ, Stacks.Torsion.torsionSheafProperty.{u + 1}
@@ -181,3 +183,4 @@ public theorem isIso_hTorsionDerivedSmallEtaleBaseChange
 end AlgebraicGeometry
 
 end
+end Stacks

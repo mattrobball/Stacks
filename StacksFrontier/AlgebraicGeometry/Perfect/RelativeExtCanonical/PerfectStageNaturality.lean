@@ -39,7 +39,7 @@ pushforwards of the duals of the transition maps of the approximation of `E`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry
-open RingedSpaceModuleAdjunction TopologicalSpace
+open _root_.Stacks.RingedSpaceModuleAdjunction TopologicalSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 
 universe u
@@ -68,7 +68,7 @@ def dualMate {P₁ P₂ : Stacks.SheafOfModules.DerivedMonoidal.DerivedModules R
     (h₂ : (Stacks.SheafOfModules.ringedSite Rc).IsPerfect P₂) (p : P₁ ⟶ P₂) :
     Stacks.SheafOfModules.derivedDual Rc P₂ ⟶ Stacks.SheafOfModules.derivedDual Rc P₁ :=
   letI := Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedMonoidal Rc
-  ExactPairing.mate (Stacks.SheafOfModules.exactPairingDerivedDualCanonical Rc P₁ h₁)
+  CategoryTheory.ExactPairing.mate (Stacks.SheafOfModules.exactPairingDerivedDualCanonical Rc P₁ h₁)
     (Stacks.SheafOfModules.exactPairingDerivedDualCanonical Rc P₂ h₂) p
 
 /-- **`Hom(K^∨, N) ≃ Hom(𝒪, K ⊗^L N)` is natural in the perfect object `K`.** For
@@ -92,7 +92,7 @@ theorem dualHomEquiv_dualMate_comp
     tensorLeftHomEquiv (derivedUnit Rc) K₂ (Stacks.SheafOfModules.derivedDual Rc K₂) N
       ((ρ_ _).hom ≫ ψ) ≫ k ▷ N
   rw [← Category.assoc, ← MonoidalCategory.rightUnitor_naturality, Category.assoc]
-  exact ExactPairing.tensorLeftHomEquiv_mate_whiskerRight
+  exact CategoryTheory.ExactPairing.tensorLeftHomEquiv_mate_whiskerRight
     (Stacks.SheafOfModules.exactPairingDerivedDualCanonical Rc K₂ h₂)
     (Stacks.SheafOfModules.exactPairingDerivedDualCanonical Rc K₁ h₁) k ((ρ_ _).hom ≫ ψ)
 
@@ -117,7 +117,7 @@ theorem rightDualHomEquiv_comp {C : Type*} [Category C]
     tensorRightHomEquiv (derivedUnit Rc) P₂ (Stacks.SheafOfModules.derivedDual Rc P₂) (F.obj N)
       ((λ_ _).hom ≫ x) ≫ F.obj N ◁ dualMate Rc h₁ h₂ p
   rw [← Category.assoc, ← MonoidalCategory.leftUnitor_naturality, Category.assoc]
-  exact ExactPairing.tensorRightHomEquiv_whiskerLeft_mate
+  exact CategoryTheory.ExactPairing.tensorRightHomEquiv_whiskerLeft_mate
     (Stacks.SheafOfModules.exactPairingDerivedDualCanonical Rc P₁ h₁)
     (Stacks.SheafOfModules.exactPairingDerivedDualCanonical Rc P₂ h₂) p ((λ_ _).hom ≫ x)
 
@@ -206,9 +206,9 @@ theorem perfectStageHomEquiv_comp
       (perfectStageHomEquiv f hG P₂ hP₂ Q hQ₂).equiv N hN x ≫
         ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor Y.sheaf).map
           (stageKMap f hP₁ hP₂ p)).app N := by
-  simp only [perfectStageHomEquiv, ShiftedHom.NaturalHomEquiv.trans, Equiv.trans_apply]
+  simp only [perfectStageHomEquiv, CategoryTheory.ShiftedHom.NaturalHomEquiv.trans, Equiv.trans_apply]
   rw [rightDualHomEquiv_comp X.sheaf (pullbackTensorDerivedFunctor hG) hP₁ hP₂ p Q N hN x]
-  simp only [ShiftedHom.NaturalHomEquiv.ofIso, ShiftedHom.NaturalHomEquiv.ofIsoSource,
+  simp only [CategoryTheory.ShiftedHom.NaturalHomEquiv.ofIso, CategoryTheory.ShiftedHom.NaturalHomEquiv.ofIsoSource,
     adjunctionHomEquiv, projectionFormulaHomEquiv, Equiv.coe_fn_mk, Category.assoc]
   rw [stageTensorIso_naturality f hG hP₁ hP₂ p N]
   have := hQ₁ N hN

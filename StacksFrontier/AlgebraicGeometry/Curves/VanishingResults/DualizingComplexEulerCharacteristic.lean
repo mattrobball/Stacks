@@ -108,17 +108,19 @@ Euler characteristics; the second formula itself, in
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k))
 
 /-- **The Euler characteristic of an object of `D(𝒪_X)`**: the alternating sum
 `∑_{i ∈ ℤ} (-1)^i dim_k H^i(X, K)` of the dimensions of its hypercohomology over the base field.
@@ -129,7 +131,7 @@ public def eulerCharacteristicDerived (K : DerivedCategory X.Modules) : ℤ :=
 
 section Linearity
 
-variable [IsProper f] [Linear k X.Modules] [Functor.Linear k (globalSectionsOver f)]
+variable [AlgebraicGeometry.IsProper f] [Linear k X.Modules] [Functor.Linear k (globalSectionsOver f)]
 
 /-- `H^i(X, ω_X^•)` is `k`-linearly the dual of `H^{-i}(X, 𝒪_X)`: `Ext^i(𝒪_X, ω_X^•)` and
 clause (4) of [Stacks, Tag 0BS2]. -/
@@ -156,7 +158,7 @@ public theorem finrank_derivedCohomologyOverField_dualizingComplexOverField (i :
   exact (nonempty_derivedCohomologyOverField_dualizingComplexOverField_linearEquiv_dual f i).some
     |>.finrank_eq.trans Subspace.dual_finrank_eq
 
-omit [IsProper f] in
+omit [AlgebraicGeometry.IsProper f] in
 /-- **`H^m(X, 𝒪_X) = 0` in the negative degrees.** Hypercohomology of the structure sheaf placed
 in degree zero is `Ext^m` out of it, and for `m < 0` there is no nonzero morphism from an object
 in degrees `≤ 0` to one in degrees `≥ -m > 0`. -/
@@ -166,7 +168,7 @@ public theorem subsingleton_derivedCohomologyOverField_unit_single_of_neg (m : �
   have := DerivedCategory.TStructure.t.isGE_shift
     ((DerivedCategory.singleFunctor X.Modules 0).obj (Stacks.Ample.unitModule X)) 0 m (-m)
     (by omega)
-  have : Subsingleton (DerivedCategory.Ext
+  have : Subsingleton (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor X.Modules 0).obj (Stacks.Ample.unitModule X))
       ((DerivedCategory.singleFunctor X.Modules 0).obj (Stacks.Ample.unitModule X)) m) :=
     ⟨fun a b => by
@@ -175,7 +177,7 @@ public theorem subsingleton_derivedCohomologyOverField_unit_single_of_neg (m : �
   exact (Stacks.Duality.nonempty_derivedCohomologyOverFieldLinearEquivExtUnit f _ m).some
     |>.toEquiv.subsingleton
 
-omit [IsProper f] in
+omit [AlgebraicGeometry.IsProper f] in
 /-- **`dim_k H^m(X, 𝒪_X) = 0` in the negative degrees**, by
 `AlgebraicGeometry.subsingleton_derivedCohomologyOverField_unit_single_of_neg`. -/
 public theorem finrank_derivedCohomologyOverField_unit_single_eq_zero_of_neg (m : ℤ) (hm : m < 0) :
@@ -184,7 +186,7 @@ public theorem finrank_derivedCohomologyOverField_unit_single_eq_zero_of_neg (m 
   have := subsingleton_derivedCohomologyOverField_unit_single_of_neg f m hm
   Module.finrank_zero_of_subsingleton
 
-omit [IsProper f] [Linear k X.Modules] [Functor.Linear k (globalSectionsOver f)] in
+omit [AlgebraicGeometry.IsProper f] [Linear k X.Modules] [Functor.Linear k (globalSectionsOver f)] in
 /-- **`H^n(X, 𝒪_X) = Hⁿ(X, 𝒪_X)` in the nonnegative degrees**: hypercohomology of the structure
 sheaf placed in degree zero is its sheaf cohomology, by
 `Stacks.Duality.cohomologyOverFieldLinearEquivDerivedCohomologyOverField`. -/
@@ -216,8 +218,8 @@ public theorem finiteDimensional_derivedCohomologyOverField_unit_single (m : ℤ
   · have := subsingleton_derivedCohomologyOverField_unit_single_of_neg f m hm
     infer_instance
   · obtain ⟨n, rfl⟩ : ∃ n : ℕ, m = (n : ℤ) := ⟨m.toNat, by omega⟩
-    let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-    let : (Stacks.Ample.unitModule X).IsCoherent :=
+    let : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+    let : (Root.SheafOfModules.IsCoherent (Stacks.Ample.unitModule X)) :=
       Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent X
     have := finiteDimensional_cohomologyOverField_of_isProper k f (Stacks.Ample.unitModule X) n
     exact Module.Finite.equiv
@@ -309,7 +311,7 @@ public theorem finrank_cohomologyOverField_one_dualizingSheafOverField_eq_zero_u
 
 end Linearity
 
-variable [IsProper f]
+variable [AlgebraicGeometry.IsProper f]
 
 /-- **The first formula of [Stacks, Tag 0BS5]: `χ(X, 𝒪_X) = χ(X, ω_X^•)`** for a proper scheme `X`
 of dimension at most one over a field `k`, with `ω_X^• = f^×(𝒪_{Spec k})` the dualizing complex of
@@ -325,13 +327,13 @@ most one over a field, omega^bullet = f^x(O_Spec k) of Tag 0BS2, and chi(X, omeg
 alternating sum of the dimensions of its hypercohomology, as the source defines it"]
 public theorem eulerCharacteristic_unit_eq_eulerCharacteristicDerived_dualizingComplexOverField
     (hdim : topologicalKrullDim X ≤ (1 : WithBot ℕ∞)) :
-    letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-    letI : (Stacks.Ample.unitModule X).IsCoherent :=
+    letI : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+    letI : (Root.SheafOfModules.IsCoherent (Stacks.Ample.unitModule X)) :=
       Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent X
     eulerCharacteristic k f (Stacks.Ample.unitModule X) =
       eulerCharacteristicDerived f (Stacks.Duality.dualizingComplexOverField f).obj := by
-  let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  let : (Stacks.Ample.unitModule X).IsCoherent :=
+  let : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  let : (Root.SheafOfModules.IsCoherent (Stacks.Ample.unitModule X)) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent X
   let := Scheme.Modules.linearOverBase f
   let : Functor.Linear k (globalSectionsOver f) :=
@@ -381,3 +383,4 @@ public theorem finsum_alternating_finrank_unit_eq_neg_dualizingSheafOverField_of
 end AlgebraicGeometry
 
 end
+end Stacks

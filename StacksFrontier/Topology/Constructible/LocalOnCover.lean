@@ -61,6 +61,7 @@ constructible subspace and pushing one forward along it.
 
 @[expose] public section
 
+namespace Stacks
 open Set Topology TopologicalSpace
 
 
@@ -238,3 +239,4 @@ theorem isConstructible_iff_isConstructible_preimage
   exact IsConstructible.iUnion (fun j => stacks09YJ_image (hE_cons j) (h j))
 
 
+end Stacks

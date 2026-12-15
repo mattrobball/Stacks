@@ -74,33 +74,33 @@ variable {N} {T : Sheaf K CommRingCat.{u}} (d : SqZeroDescData N T)
 
 /-- The homomorphism `(r, n) ↦ q r + ι n` on the sections over one object. -/
 noncomputable def app (X : Cᵒᵖ) : ↥((sqZeroExtSheaf R N).obj.obj X) →+* ↥(T.obj.obj X) where
-  toFun w := d.ringMap.hom.app X (sqZeroExtFst (M := modules N) w) +
-    d.inr X (sqZeroExtSnd (M := modules N) w)
+  toFun w := d.ringMap.hom.app X (PresheafOfModules.sqZeroExtFst (M := modules N) w) +
+    d.inr X (PresheafOfModules.sqZeroExtSnd (M := modules N) w)
   map_one' := by
     change d.ringMap.hom.app X 1 + d.inr X 0 = 1
     rw [map_one, map_zero, add_zero]
   map_mul' w w' := by
     change d.ringMap.hom.app X
-          (sqZeroExtFst (M := modules N) w * sqZeroExtFst (M := modules N) w') +
-        d.inr X (sqZeroExtFst (M := modules N) w • sqZeroExtSnd (M := modules N) w' +
-          sqZeroExtFst (M := modules N) w' • sqZeroExtSnd (M := modules N) w) = _
+          (PresheafOfModules.sqZeroExtFst (M := modules N) w * PresheafOfModules.sqZeroExtFst (M := modules N) w') +
+        d.inr X (PresheafOfModules.sqZeroExtFst (M := modules N) w • PresheafOfModules.sqZeroExtSnd (M := modules N) w' +
+          PresheafOfModules.sqZeroExtFst (M := modules N) w' • PresheafOfModules.sqZeroExtSnd (M := modules N) w) = _
     rw [map_mul, map_add, d.inr_smul, d.inr_smul]
     linear_combination (-1 : ↥(T.obj.obj X)) *
-      d.inr_mul_inr X (sqZeroExtSnd (M := modules N) w) (sqZeroExtSnd (M := modules N) w')
+      d.inr_mul_inr X (PresheafOfModules.sqZeroExtSnd (M := modules N) w) (PresheafOfModules.sqZeroExtSnd (M := modules N) w')
   map_zero' := by
     change d.ringMap.hom.app X 0 + d.inr X 0 = 0
     rw [map_zero, map_zero, add_zero]
   map_add' w w' := by
     change d.ringMap.hom.app X
-          (sqZeroExtFst (M := modules N) w + sqZeroExtFst (M := modules N) w') +
-        d.inr X (sqZeroExtSnd (M := modules N) w + sqZeroExtSnd (M := modules N) w') = _
+          (PresheafOfModules.sqZeroExtFst (M := modules N) w + PresheafOfModules.sqZeroExtFst (M := modules N) w') +
+        d.inr X (PresheafOfModules.sqZeroExtSnd (M := modules N) w + PresheafOfModules.sqZeroExtSnd (M := modules N) w') = _
     rw [map_add, map_add]
     abel
 
 /-- The homomorphism `SqZeroDescData.app` sends a section `w` to `q (w.fst) + ι (w.snd)`. -/
 theorem app_apply (X : Cᵒᵖ) (w : ↥((sqZeroExtSheaf R N).obj.obj X)) :
-    d.app X w = d.ringMap.hom.app X (sqZeroExtFst (M := modules N) w) +
-      d.inr X (sqZeroExtSnd (M := modules N) w) :=
+    d.app X w = d.ringMap.hom.app X (PresheafOfModules.sqZeroExtFst (M := modules N) w) +
+      d.inr X (PresheafOfModules.sqZeroExtSnd (M := modules N) w) :=
   rfl
 
 /-- **The homomorphism `R ⋉ 𝒢 ⟶ 𝒯`**, `(r, n) ↦ q r + ι n`. -/
@@ -109,17 +109,17 @@ noncomputable def toHom : sqZeroExtSheaf R N ⟶ T :=
     { app := fun X => CommRingCat.ofHom (R := ↥((sqZeroExtSheaf R N).obj.obj X))
         (S := ↥(T.obj.obj X)) (d.app X)
       naturality := fun {X Y} f => CommRingCat.hom_ext (RingHom.ext fun w => by
-        change d.ringMap.hom.app Y ((R.obj.map f).hom (sqZeroExtFst (M := modules N) w)) +
-            d.inr Y ((modules N).map f (sqZeroExtSnd (M := modules N) w)) =
-          (T.obj.map f).hom (d.ringMap.hom.app X (sqZeroExtFst (M := modules N) w) +
-            d.inr X (sqZeroExtSnd (M := modules N) w))
+        change d.ringMap.hom.app Y ((R.obj.map f).hom (PresheafOfModules.sqZeroExtFst (M := modules N) w)) +
+            d.inr Y ((modules N).map f (PresheafOfModules.sqZeroExtSnd (M := modules N) w)) =
+          (T.obj.map f).hom (d.ringMap.hom.app X (PresheafOfModules.sqZeroExtFst (M := modules N) w) +
+            d.inr X (PresheafOfModules.sqZeroExtSnd (M := modules N) w))
         rw [map_add, d.inr_map]
-        exact congrArg (· + _) (NatTrans.naturality_apply d.ringMap.hom f (sqZeroExtFst w))) }
+        exact congrArg (· + _) (NatTrans.naturality_apply d.ringMap.hom f (PresheafOfModules.sqZeroExtFst w))) }
 
 /-- The homomorphism `SqZeroDescData.toHom` sends a section `w` to `q (w.fst) + ι (w.snd)`. -/
 theorem toHom_app_apply (X : Cᵒᵖ) (w : ↥((sqZeroExtSheaf R N).obj.obj X)) :
-    d.toHom.hom.app X w = d.ringMap.hom.app X (sqZeroExtFst (M := modules N) w) +
-      d.inr X (sqZeroExtSnd (M := modules N) w) :=
+    d.toHom.hom.app X w = d.ringMap.hom.app X (PresheafOfModules.sqZeroExtFst (M := modules N) w) +
+      d.inr X (PresheafOfModules.sqZeroExtSnd (M := modules N) w) :=
   rfl
 
 end SqZeroDescData
@@ -157,8 +157,8 @@ theorem pushoutMk_comp_pushoutDesc : pushoutMk π N ψ ≫ pushoutDesc N π ψ d
 `q (w.fst) + ι (w.snd)`. -/
 theorem pushoutDesc_pushoutMk_apply (X : Cᵒᵖ) (w : ↥((sqZeroExtSheaf R N).obj.obj X)) :
     (pushoutDesc N π ψ d hd).hom.app X ((pushoutMk π N ψ).hom.app X w) =
-      d.ringMap.hom.app X (sqZeroExtFst (M := modules N) w) +
-        d.inr X (sqZeroExtSnd (M := modules N) w) :=
+      d.ringMap.hom.app X (PresheafOfModules.sqZeroExtFst (M := modules N) w) +
+        d.inr X (PresheafOfModules.sqZeroExtSnd (M := modules N) w) :=
   Stacks.Sites.quotientRingSheafDesc_app_apply _ _ _ X w
 
 /-- The induced homomorphism is `ι` on `𝒢`. -/
@@ -170,10 +170,10 @@ theorem pushoutDesc_pushoutInr (X : Cᵒᵖ) (n : ↥((modules N).obj X)) :
 /-- The induced homomorphism is `q` on the image of `R`. -/
 theorem pushoutDesc_pushoutMk_inl (X : Cᵒᵖ) (r : ↥(R.obj.obj X)) :
     (pushoutDesc N π ψ d hd).hom.app X
-        ((pushoutMk π N ψ).hom.app X (sqZeroExtMk (M := modules N) r 0)) =
+        ((pushoutMk π N ψ).hom.app X (PresheafOfModules.sqZeroExtMk (M := modules N) r 0)) =
       d.ringMap.hom.app X r := by
   refine (pushoutDesc_pushoutMk_apply N π ψ d hd X _).trans ?_
-  rw [sqZeroExtFst_mk, sqZeroExtSnd_mk, map_zero, add_zero]
+  rw [PresheafOfModules.sqZeroExtFst_mk, PresheafOfModules.sqZeroExtSnd_mk, map_zero, add_zero]
 
 /-- **Homomorphisms out of the square-zero pushout are determined by their restriction along
 the quotient map.** -/

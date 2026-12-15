@@ -108,31 +108,33 @@ is available in this library.
 * [Stacks Project, Tag 050U](https://stacks.math.columbia.edu/tag/050U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section SchemePoint
 
-variable (𝒰 𝒴' : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (𝒰 𝒴' : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (f' : 𝒰 ⟶ 𝒴')
     (A H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eA : StacksRepresentableCFG.EquivalenceOver
-      𝒰.val.p (presheafOfCategories (A ⋙ typeToCat)).p)
+      𝒰.val.p (CategoryTheory.presheafOfCategories (A ⋙ typeToCat)).p)
     (eH : StacksRepresentableCFG.EquivalenceOver
-      𝒴'.val.p (presheafOfCategories (H ⋙ typeToCat)).p)
+      𝒴'.val.p (CategoryTheory.presheafOfCategories (H ⋙ typeToCat)).p)
     (hA : IsAlgebraicSpace B S hS A) (hH : IsAlgebraicSpace B S hS H)
     [(twoFibreProductStructureFunctor B S hS 𝒰 𝒰 𝒴' f' f').IsFibered]
     (T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eT : StacksRepresentableCFG.EquivalenceOver
       (twoFibreProductStructureFunctor B S hS 𝒰 𝒰 𝒴' f' f')
-      (presheafOfCategories (T ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).p)
     (hT : IsAlgebraicSpace B S hS T)
 
 include hA hH T eT hT in
@@ -175,9 +177,9 @@ variable {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (U : Bi
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B U.left.obj U.left.property F)
     (e : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y
-        (CatFiberedInGroupoids.homFunctor f.hom))
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom))
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
 
 include hF e in
 /-- **The two conditions of part (2) of Stacks 04YZ agree after base change to a scheme-valued
@@ -216,7 +218,7 @@ theorem isQuasiCompact_relativeDiagonal_baseChange_iff_isQuasiSeparated :
   set g : 𝒴' ⟶ 𝒴 := schemeSliceStackMap B S hS U y hy
   set Q := twoFibreProductAlgebraicStack B S hS f g
   set f' := (twoFibreProductSquareAlgebraicStacks B S hS f g).snd
-  set A := (OverShriek.relocalizePresheafFunctor U.hom).obj F
+  set A := (CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj F
   have hA : IsAlgebraicSpace B S hS A :=
     isAlgebraicSpace_viewOver B U.left.obj S U.left.property hS U.hom F hF
   set eP := relocalizeFibreEquivalence B S hS U f.hom y F e
@@ -233,7 +235,7 @@ theorem isQuasiCompact_relativeDiagonal_baseChange_iff_isQuasiSeparated :
       hQrep (relativeDiagonal.{u, u, u + 1} B S hS Q.val 𝒴'.val f'.hom)
   let _hfib : (twoFibreProductStructureFunctor B S hS Q.val Q.val 𝒴'.val
       f'.hom f'.hom).IsFibered :=
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
       f'.hom f'.hom).pt.property.isFibered
   refine Iff.trans (isQuasiCompact_relativeDiagonal_iff_isQuasiSeparated_representingMap B S hS
     Q.val 𝒴'.val f'.hom A (yoneda.obj U) eQ (schemeSliceEquivalenceOver B S hS U) hA
@@ -291,12 +293,12 @@ theorem isQuasiCompact_relativeDiagonal_iff_isQuasiSeparated :
       (isTwoFibreProduct_diagonalBaseChangeSquare B S hS f
         (schemeSliceStackMap B S hS U y hy)) h
   · rintro h W z hz G hG ⟨eG⟩
-    have hy : (z ⋙ TwoFibreProductOver.fst 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p
+    have hy : (z ⋙ CategoryTheory.TwoFibreProductOver.fst 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p
         f.hom.hom.toFunctor f.hom.hom.toFunctor ⋙ f.hom.hom.toFunctor) ⋙ 𝒴.val.val.p =
         Over.map W.hom :=
-      (congrArg (fun k => (z ⋙ TwoFibreProductOver.fst 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p
+      (congrArg (fun k => (z ⋙ CategoryTheory.TwoFibreProductOver.fst 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p
           f.hom.hom.toFunctor f.hom.hom.toFunctor) ⋙ k) f.hom.hom.w).trans
-        ((congrArg (fun k => z ⋙ k) TwoFibreProductOver.fst_comp_eq).trans hz)
+        ((congrArg (fun k => z ⋙ k) CategoryTheory.TwoFibreProductOver.fst_comp_eq).trans hz)
     obtain ⟨F₀, hF₀, ⟨e₀⟩⟩ := hf W _ hy
     have hbr := (isQuasiCompact_relativeDiagonal_baseChange_iff_isQuasiSeparated B S hS f W _ hy
       F₀ hF₀ e₀).mpr (h W _ hy F₀ hF₀ ⟨e₀⟩)
@@ -347,3 +349,4 @@ end Stacks04Z0
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

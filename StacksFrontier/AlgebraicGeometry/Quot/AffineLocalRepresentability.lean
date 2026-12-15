@@ -81,13 +81,15 @@ presentation by Stacks 03XP, read on the represented base changes.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {Y : AlgebraicSpaces B S hS}
 
 /-- **A presheaf on the test schemes over `Y` is represented over an affine test scheme `Z`**
 by a scheme `W` affine and of finite presentation over `Z`: on the test schemes over `Z` the
@@ -96,7 +98,7 @@ def IsAffineFinitePresentationRepresentedOver (R : (SchemesOver Y)ᵒᵖ ⥤ Typ
     (Z : SchemesOver Y) : Prop :=
   ∃ (W : BigFppfOver B S hS) (w : W ⟶ Z.left),
     _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map w) ∧
-      LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map w) ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map w) ∧
         Nonempty (spacePointsOver ((schemeSpaceFunctor B S hS).map w) ≅
           (CostructuredArrow.map Z.hom).op ⋙ R)
 
@@ -124,11 +126,11 @@ abbrev precompTest (Z : SchemesOver Y) {c : BigFppfOver B S hS} (q : c ⟶ Z.lef
   CostructuredArrow.mk (Y := c) ((schemeSpaceFunctor B S hS).map q ≫ Z.hom)
 
 /-- If the affine opens of `X` are the ranges of morphisms `f U`, the `f U` jointly cover `X`. -/
-private theorem exists_mem_range_of_range_eq_affineOpen {X : Scheme.{u}}
-    {V : X.affineOpens → Scheme.{u}} (f : ∀ U, V U ⟶ X) (hf : ∀ U, Set.range (f U) = U) (y : X) :
+private theorem exists_mem_range_of_range_eq_affineOpen {X : AlgebraicGeometry.Scheme.{u}}
+    {V : X.affineOpens → AlgebraicGeometry.Scheme.{u}} (f : ∀ U, V U ⟶ X) (hf : ∀ U, Set.range (f U) = U) (y : X) :
     ∃ U, y ∈ Set.range (f U) := by
   have hy : y ∈ (⊤ : X.Opens) := trivial
-  rw [← iSup_affineOpens_eq_top] at hy
+  rw [← AlgebraicGeometry.iSup_affineOpens_eq_top] at hy
   obtain ⟨U, hU⟩ := TopologicalSpace.Opens.mem_iSup.1 hy
   exact ⟨U, by rwa [hf U]⟩
 
@@ -137,7 +139,7 @@ indexed by a `u`-small type is `u`-small at `T`. -/
 private theorem small_of_ofArrows_mem_fpqc (R : (SchemesOver Y)ᵒᵖ ⥤ Type (u + 1))
     (hR : Presheaf.IsSheaf (fpqcTopology Y) R) {T : SchemesOver Y} {ι : Type u}
     {TU : ι → SchemesOver Y} (f : ∀ i, TU i ⟶ T)
-    (hcov : Presieve.ofArrows TU f ∈ (Scheme.fpqcPrecoverage.comap (testSchemeFunctor Y)) T)
+    (hcov : Presieve.ofArrows TU f ∈ (AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (testSchemeFunctor Y)) T)
     (hsm : ∀ i, Small.{u} (R.obj (op (TU i)))) : Small.{u} (R.obj (op T)) := by
   have hsheaf : Presieve.IsSheafFor R (Presieve.ofArrows TU f) := by
     rw [Presieve.isSheafFor_iff_generate]
@@ -152,12 +154,12 @@ private theorem small_of_ofArrows_mem_fpqc (R : (SchemesOver Y)ᵒᵖ ⥤ Type (
 of `Z` all of whose members satisfy `P`. -/
 private theorem exists_sieve_of_surjective_etale (Z : SchemesOver Y)
     (P : SchemesOver Y → Prop) {c : BigFppfOver B S hS} (q : c ⟶ Z.left)
-    (hqs : Surjective ((BigFppfOver.toScheme B S hS).map q))
-    (hqe : Etale ((BigFppfOver.toScheme B S hS).map q)) (hrep : P (precompTest Z q)) :
+    (hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q))
+    (hqe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q)) (hrep : P (precompTest Z q)) :
     ∃ T : Presieve Z.left, Sieve.generate T ∈ BigFppfOver.topology B S hS Z.left ∧
       ∀ ⦃c : BigFppfOver B S hS⦄ (q : c ⟶ Z.left), T q → P (precompTest Z q) := by
-  have hqf : Flat ((BigFppfOver.toScheme B S hS).map q) := inferInstance
-  have hqp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map q) := inferInstance
+  have hqf : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map q) := inferInstance
+  have hqp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map q) := inferInstance
   refine ⟨Presieve.singleton q,
     sieve_generate_singleton_mem_topology_over_of_flat B S hS q hqs hqf hqp, ?_⟩
   rintro c' q' ⟨⟩
@@ -167,8 +169,8 @@ private theorem exists_sieve_of_surjective_etale (Z : SchemesOver Y)
 étale. -/
 private theorem exists_surjective_etale_of_self (Z : SchemesOver Y) (P : SchemesOver Y → Prop)
     (h : P Z) : ∃ (c : BigFppfOver B S hS) (q : c ⟶ Z.left),
-      Surjective ((BigFppfOver.toScheme B S hS).map q) ∧
-        Etale ((BigFppfOver.toScheme B S hS).map q) ∧ P (precompTest Z q) := by
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) ∧
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) ∧ P (precompTest Z q) := by
   refine ⟨Z.left, 𝟙 _, ?_, ?_, ?_⟩
   · simp only [CategoryTheory.Functor.map_id]
     infer_instance
@@ -185,7 +187,7 @@ an affine scheme of finite presentation is the functor of points of an algebraic
 of finite presentation over `Y`. -/
 theorem isAffineFinitePresentation_of_sieveLocal (R : (SchemesOver Y)ᵒᵖ ⥤ Type u)
     (hR : Presheaf.IsSheaf (fpqcTopology Y) R)
-    (hloc : ∀ Z : SchemesOver Y, IsAffine ((BigFppfOver.toScheme B S hS).obj Z.left) →
+    (hloc : ∀ Z : SchemesOver Y, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z.left) →
       ∃ T : Presieve Z.left, Sieve.generate T ∈ BigFppfOver.topology B S hS Z.left ∧
         ∀ ⦃c : BigFppfOver B S hS⦄ (q : c ⟶ Z.left), T q →
           IsAffineFinitePresentationRepresentedOver R (precompTest Z q)) :
@@ -198,10 +200,10 @@ theorem isAffineFinitePresentation_of_sieveLocal (R : (SchemesOver Y)ᵒᵖ ⥤ 
   have hH₀ : Presheaf.IsSheaf (BigFppfOver.topology B S hS) H₀ :=
     isSheaf_of_isSheaf_presheafPointsOver p₀ ((Presheaf.isSheaf_of_iso_iff e₀).2 hR)
   -- the local squares
-  have hsq : ∀ Z : SchemesOver Y, IsAffine ((BigFppfOver.toScheme B S hS).obj Z.left) →
+  have hsq : ∀ Z : SchemesOver Y, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z.left) →
       ∃ (W : BigFppfOver B S hS) (w : W ⟶ Z.left) (q : yoneda.obj W ⟶ H₀),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
-        LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map w) ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
+        AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map w) ∧
         IsPullback q (yoneda.map w) p₀ Z.hom.hom := by
     intro Z hZ
     obtain ⟨T, hT, hTloc⟩ := hloc Z hZ
@@ -239,25 +241,25 @@ theorem isAffineFinitePresentation_of_sieveLocal (R : (SchemesOver Y)ᵒᵖ ⥤ 
     have : _root_.AlgebraicGeometry.IsAffineHom
         ((BigFppfOver.toScheme B S hS).map (hP.rep.snd g)) := hPsnd.1
     refine ⟨hP.rep.pullback g, hP.rep.snd g, hP.rep.fst g ≫ pullback.fst p₀ Z.hom.hom,
-      isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map (hP.rep.snd g)), hPsnd.2, ?_⟩
+      AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map (hP.rep.snd g)), hPsnd.2, ?_⟩
     have hg : g ≫ Z.hom.hom = Z.hom.hom := Category.id_comp _
     exact IsPullback.of_iso hsqZ (Iso.refl _) (Iso.refl _) (Iso.refl _) (Iso.refl _)
       (by simp) (by simp) (by simp)
       (((Category.comp_id _).trans hg).trans (Category.id_comp _).symm)
   -- representability, with the represented base changes locally of finite presentation
-  have hZL : IsZariskiLocalAtTarget
-      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget
+  have hZL : AlgebraicGeometry.IsZariskiLocalAtTarget
+      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget
       (P := @AlgebraicGeometry.LocallyOfFinitePresentation.{u}) (Q := RingHom.FinitePresentation)
   have : MorphismProperty.RespectsIso
-      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have hRI : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   have hrep : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p₀ := by
     refine MorphismProperty.relative.of_exists ?_
     intro T g
@@ -268,7 +270,7 @@ theorem isAffineFinitePresentation_of_sieveLocal (R : (SchemesOver Y)ᵒᵖ ⥤ 
     choose W w q hW hw hpb using fun U => hsq (CostructuredArrow.mk (Y := V U)
       ((schemeSpaceFunctor B S hS).map (u U) ≫ (ObjectProperty.homMk g :
         (schemeSpaceFunctor B S hS).obj T ⟶ Y))) (hVaff U)
-    let q' : ∀ U, yoneda.obj (W U) ⟶ pullback p₀ g := fun U =>
+    let q' : ∀ U, yoneda.obj (W U) ⟶ Limits.pullback p₀ g := fun U =>
       pullback.lift (q U) (yoneda.map (w U) ≫ yoneda.map (u U)) (by
         rw [(hpb U).w, Category.assoc]; rfl)
     have hpb' : ∀ U, IsPullback (q' U) (yoneda.map (w U)) (pullback.snd p₀ g) (yoneda.map (u U)) :=
@@ -276,14 +278,14 @@ theorem isAffineFinitePresentation_of_sieveLocal (R : (SchemesOver Y)ᵒᵖ ⥤ 
         (by simp only [q', pullback.lift_snd]) hpbT
     have hucov := exists_mem_range_of_range_eq_affineOpen
       (fun U => (BigFppfOver.toScheme B S hS).map (u U)) hurange
-    have hcont : ∀ (Zg : Scheme.{u}) (k : ∀ U, (BigFppfOver.toScheme B S hS).obj (W U) ⟶ Zg),
+    have hcont : ∀ (Zg : AlgebraicGeometry.Scheme.{u}) (k : ∀ U, (BigFppfOver.toScheme B S hS).obj (W U) ⟶ Zg),
         (∀ U, _root_.AlgebraicGeometry.IsOpenImmersion (k U)) →
           (∀ z : Zg, ∃ U, z ∈ Set.range (k U)) → B.Contains Zg := by
       intro Zg k hk hkcov
       have : Nonempty ((BigFppfOver.toScheme B S hS).obj T).affineOpens :=
-        ⟨⟨⊥, isAffineOpen_bot _⟩⟩
+        ⟨⟨⊥, AlgebraicGeometry.isAffineOpen_bot _⟩⟩
       have := hk
-      refine B.contains_of_openCover_of_size_le (μ := ((BigFppfOver.toScheme B S hS).obj T).size)
+      refine B.contains_of_openCover_of_size_le (μ := (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T)))
         T.left.property (Scheme.mk_affineOpens_le_size _) k hkcov fun U => ?_
       have := hw U
       have := hVaff U
@@ -320,10 +322,10 @@ theorem isAffineFinitePresentation_of_sieveLocal (R : (SchemesOver Y)ᵒᵖ ⥤ 
 representability.** -/
 theorem isAffineFinitePresentation_of_etaleLocal (R : (SchemesOver Y)ᵒᵖ ⥤ Type u)
     (hR : Presheaf.IsSheaf (fpqcTopology Y) R)
-    (hloc : ∀ Z : SchemesOver Y, IsAffine ((BigFppfOver.toScheme B S hS).obj Z.left) →
+    (hloc : ∀ Z : SchemesOver Y, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z.left) →
       ∃ (c : BigFppfOver B S hS) (q : c ⟶ Z.left),
-        Surjective ((BigFppfOver.toScheme B S hS).map q) ∧
-          Etale ((BigFppfOver.toScheme B S hS).map q) ∧
+        AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) ∧
+          AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) ∧
             IsAffineFinitePresentationRepresentedOver R (precompTest Z q)) :
     ∃ (H : AlgebraicSpaces B S hS) (p : H ⟶ Y), IsAffineHom B S hS p.hom ∧
       IsFinitePresentation B S hS p.hom ∧ Nonempty (spacePointsOver p ≅ R) := by
@@ -337,7 +339,7 @@ represented over every affine test scheme by a scheme affine and of finite prese
 is the functor of points of an algebraic space affine and of finite presentation over `Y`. -/
 theorem isAffineFinitePresentation_of_affineLocal (R : (SchemesOver Y)ᵒᵖ ⥤ Type u)
     (hR : Presheaf.IsSheaf (fpqcTopology Y) R)
-    (hloc : ∀ Z : SchemesOver Y, IsAffine ((BigFppfOver.toScheme B S hS).obj Z.left) →
+    (hloc : ∀ Z : SchemesOver Y, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z.left) →
       IsAffineFinitePresentationRepresentedOver R Z) :
     ∃ (H : AlgebraicSpaces B S hS) (p : H ⟶ Y), IsAffineHom B S hS p.hom ∧
       IsFinitePresentation B S hS p.hom ∧ Nonempty (spacePointsOver p ≅ R) := by
@@ -349,17 +351,17 @@ theorem isAffineFinitePresentation_of_affineLocal (R : (SchemesOver Y)ᵒᵖ ⥤
 test scheme embed into the product of the values at its affine opens. -/
 theorem small_of_isSheaf_of_small_affine (R : (SchemesOver Y)ᵒᵖ ⥤ Type (u + 1))
     (hR : Presheaf.IsSheaf (fpqcTopology Y) R)
-    (hsm : ∀ Z : SchemesOver Y, IsAffine ((BigFppfOver.toScheme B S hS).obj Z.left) →
+    (hsm : ∀ Z : SchemesOver Y, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z.left) →
       Small.{u} (R.obj (op Z))) (T : SchemesOver Y) : Small.{u} (R.obj (op T)) := by
   classical
   choose V u hu hurange hVaff using fun U => BigFppfOver.exists_affineOpen_restrict B S hS T.left U
   let TU : ((BigFppfOver.toScheme B S hS).obj T.left).affineOpens → SchemesOver Y := fun U =>
     CostructuredArrow.mk (Y := V U) ((schemeSpaceFunctor B S hS).map (u U) ≫ T.hom)
   let ι : ∀ U, TU U ⟶ T := fun U => liftTestAlong T (u U)
-  have hcov : Presieve.ofArrows TU ι ∈ (Scheme.fpqcPrecoverage.comap (testSchemeFunctor Y)) T := by
+  have hcov : Presieve.ofArrows TU ι ∈ (AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (testSchemeFunctor Y)) T := by
     rw [Precoverage.mem_comap_iff, Presieve.map_ofArrows]
-    refine Scheme.zariskiPrecoverage_le_fpqcPrecoverage _ ?_
-    rw [Scheme.ofArrows_mem_precoverage_iff]
+    refine AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fpqcPrecoverage _ ?_
+    rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
     exact ⟨exists_mem_range_of_range_eq_affineOpen
       (fun U => (BigFppfOver.toScheme B S hS).map (u U)) hurange, fun U => hu U⟩
   exact small_of_ofArrows_mem_fpqc R hR ι hcov fun U => hsm (TU U) (hVaff U)
@@ -371,7 +373,7 @@ def IsAffineFinitePresentationRepresentedOverLift (R : (SchemesOver Y)ᵒᵖ ⥤
     (Z : SchemesOver Y) : Prop :=
   ∃ (W : BigFppfOver B S hS) (w : W ⟶ Z.left),
     _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map w) ∧
-      LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map w) ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map w) ∧
         Nonempty (spacePointsOver ((schemeSpaceFunctor B S hS).map w) ⋙ uliftFunctor.{u + 1, u} ≅
           (CostructuredArrow.map Z.hom).op ⋙ R)
 
@@ -406,13 +408,13 @@ family generating a covering sieve of `Z`, by schemes affine and of finite prese
 them, is an algebraic space affine and of finite presentation over `Y`. -/
 theorem isAffineFinitePresentationAlgebraicSpaceOver_of_sieveLocal
     (R : (SchemesOver Y)ᵒᵖ ⥤ Type (u + 1)) (hR : Presheaf.IsSheaf (fpqcTopology Y) R)
-    (hloc : ∀ Z : SchemesOver Y, IsAffine ((BigFppfOver.toScheme B S hS).obj Z.left) →
+    (hloc : ∀ Z : SchemesOver Y, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z.left) →
       ∃ T : Presieve Z.left, Sieve.generate T ∈ BigFppfOver.topology B S hS Z.left ∧
         ∀ ⦃c : BigFppfOver B S hS⦄ (q : c ⟶ Z.left), T q →
           IsAffineFinitePresentationRepresentedOverLift R (precompTest Z q)) :
     IsAffineFinitePresentationAlgebraicSpaceOver Y R := by
   classical
-  have hsmAff : ∀ Z : SchemesOver Y, IsAffine ((BigFppfOver.toScheme B S hS).obj Z.left) →
+  have hsmAff : ∀ Z : SchemesOver Y, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z.left) →
       Small.{u} (R.obj (op Z)) := by
     intro Z hZ
     obtain ⟨T, hT, hTloc⟩ := hloc Z hZ
@@ -431,10 +433,10 @@ theorem isAffineFinitePresentationAlgebraicSpaceOver_of_sieveLocal
     let TU : {x // x ∈ t} → SchemesOver Y := fun x => precompTest Z (v x.val)
     let ι : ∀ x, TU x ⟶ Z := fun x => precompTestHom Z (v x.val)
     have hcov :
-        Presieve.ofArrows TU ι ∈ (Scheme.fpqcPrecoverage.comap (testSchemeFunctor Y)) Z := by
+        Presieve.ofArrows TU ι ∈ (AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (testSchemeFunctor Y)) Z := by
       rw [Precoverage.mem_comap_iff, Presieve.map_ofArrows]
-      refine Scheme.fppfPrecoverage_le_fpqcPrecoverage _ ?_
-      rw [Scheme.fppfPrecoverage, Scheme.ofArrows_mem_precoverage_iff]
+      refine AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage _ ?_
+      rw [AlgebraicGeometry.Scheme.fppfPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
       refine ⟨fun y => ?_, fun x => ⟨hvflat x.val, hvlfp x.val⟩⟩
       obtain ⟨x, hx, hyx⟩ := Set.mem_iUnion₂.1 (ht (Set.mem_univ y))
       exact ⟨⟨x, hx⟩, hyx⟩
@@ -466,7 +468,7 @@ theorem isAffineFinitePresentationAlgebraicSpaceOver_of_sieveLocal
   have hR' : Presheaf.IsSheaf (fpqcTopology Y) R' := by
     rw [isSheaf_iff_isSheaf_of_type] at hR ⊢
     exact (Presieve.isSheaf_comp_uliftFunctor_iff _).1 (Presieve.isSheaf_iso _ eR.symm hR)
-  have hloc' : ∀ Z : SchemesOver Y, IsAffine ((BigFppfOver.toScheme B S hS).obj Z.left) →
+  have hloc' : ∀ Z : SchemesOver Y, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z.left) →
       ∃ T : Presieve Z.left, Sieve.generate T ∈ BigFppfOver.topology B S hS Z.left ∧
         ∀ ⦃c : BigFppfOver B S hS⦄ (q : c ⟶ Z.left), T q →
           IsAffineFinitePresentationRepresentedOver R' (precompTest Z q) := by
@@ -486,10 +488,10 @@ sheaf, and which over every affine test scheme `Z` becomes, after a surjective �
 space affine and of finite presentation over `Y`. -/
 theorem isAffineFinitePresentationAlgebraicSpaceOver_of_etaleLocal
     (R : (SchemesOver Y)ᵒᵖ ⥤ Type (u + 1)) (hR : Presheaf.IsSheaf (fpqcTopology Y) R)
-    (hloc : ∀ Z : SchemesOver Y, IsAffine ((BigFppfOver.toScheme B S hS).obj Z.left) →
+    (hloc : ∀ Z : SchemesOver Y, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z.left) →
       ∃ (c : BigFppfOver B S hS) (q : c ⟶ Z.left),
-        Surjective ((BigFppfOver.toScheme B S hS).map q) ∧
-          Etale ((BigFppfOver.toScheme B S hS).map q) ∧
+        AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) ∧
+          AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) ∧
             IsAffineFinitePresentationRepresentedOverLift R (precompTest Z q)) :
     IsAffineFinitePresentationAlgebraicSpaceOver Y R := by
   refine isAffineFinitePresentationAlgebraicSpaceOver_of_sieveLocal R hR fun Z hZ => ?_
@@ -502,7 +504,7 @@ and is represented over every affine test scheme by a scheme affine and of finit
 over it is an algebraic space affine and of finite presentation over `Y`. -/
 theorem isAffineFinitePresentationAlgebraicSpaceOver_of_affineLocal
     (R : (SchemesOver Y)ᵒᵖ ⥤ Type (u + 1)) (hR : Presheaf.IsSheaf (fpqcTopology Y) R)
-    (hloc : ∀ Z : SchemesOver Y, IsAffine ((BigFppfOver.toScheme B S hS).obj Z.left) →
+    (hloc : ∀ Z : SchemesOver Y, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z.left) →
       IsAffineFinitePresentationRepresentedOverLift R Z) :
     IsAffineFinitePresentationAlgebraicSpaceOver Y R := by
   exact isAffineFinitePresentationAlgebraicSpaceOver_of_etaleLocal R hR fun Z hZ =>
@@ -510,3 +512,4 @@ theorem isAffineFinitePresentationAlgebraicSpaceOver_of_affineLocal
       (hloc Z hZ)
 
 end AlgebraicGeometry.Space
+end Stacks

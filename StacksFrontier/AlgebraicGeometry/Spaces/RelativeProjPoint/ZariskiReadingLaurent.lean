@@ -52,21 +52,23 @@ through `isInvertible_pointLine` and `pointLaurentHom`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
+open scoped _root_.TensorProduct
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- **The multiplication of the Zariski reading** of a sheaf of graded algebras `ℰ` with
 quasi-coherent pieces is the comparison of the reading with tensor products followed by the
 reading of the multiplication of `ℰ`. -/
 theorem mulSheaf_zariskiReading
     (E : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS (yonedaSpace B S hS U)))
-    (hE : ∀ n, (E.piece n).IsQuasicoherentOnSite) (i j : ℤ) :
+    (hE : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (E.piece n))) (i j : ℤ) :
     SheafOfModules.GradedAlgebra.mulSheaf (zariskiReading U E) i j =
       zariskiReadingTensorHom B S hS U (E.piece i) (E.piece j) (hE i) (hE j) ≫
         (SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS U)).map
@@ -74,7 +76,7 @@ theorem mulSheaf_zariskiReading
   refine PresheafOfModules.tensorSheaf_hom_ext
     (Osharp := (chartScheme (idEtaleChart B S hS U)).sheaf) (fun V x y => ?_)
   refine (SheafOfModules.GradedAlgebra.mulSheaf_unit (zariskiReading U E) i j V x y).trans ?_
-  refine Eq.trans ?_ (SheafOfModules.comp_val_app_apply _ _ V _).symm
+  refine Eq.trans ?_ (Root.SheafOfModules.comp_val_app_apply _ _ V _).symm
   refine Eq.trans ?_ (congrArg _ (zariskiReadingTensorHom_val_app_unit_tmul B S hS U
     (E.piece i) (E.piece j) (hE i) (hE j) V x y).symm)
   exact (SheafOfModules.GradedAlgebra.mulSheaf_unit E i j _ x y).symm
@@ -83,7 +85,7 @@ theorem mulSheaf_zariskiReading
 algebras with quasi-coherent pieces. -/
 theorem isIso_mulSheaf_zariskiReading
     (E : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS (yonedaSpace B S hS U)))
-    (hE : ∀ n, (E.piece n).IsQuasicoherentOnSite)
+    (hE : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (E.piece n)))
     (hmul : ∀ i j : ℤ, IsIso (SheafOfModules.GradedAlgebra.mulSheaf E i j)) (i j : ℤ) :
     IsIso (SheafOfModules.GradedAlgebra.mulSheaf (zariskiReading U E) i j) := by
   rw [mulSheaf_zariskiReading B S hS U E hE i j]
@@ -121,9 +123,9 @@ theorem isInvertibleModule_zariskiReading
     ((modulesTensorObjIso B S hS _ _ N' N).symm ≪≫
       (modulesBraidedCategory B S hS U'.obj U'.property).braiding N' N ≪≫
       modulesTensorObjIso B S hS _ _ N N' ≪≫ e)
-  have qN : N.IsQuasicoherentOnSite :=
+  have qN : (SheafOfModules.IsQuasicoherentOnSite N) :=
     isQuasicoherentOnSite_of_isInvertible B S hS U' N (hN.toAlgebraicGeometry _ _ _)
-  have qN' : N'.IsQuasicoherentOnSite :=
+  have qN' : (SheafOfModules.IsQuasicoherentOnSite N') :=
     isQuasicoherentOnSite_of_isInvertible B S hS _ _ (hN'.toAlgebraicGeometry _ _ _)
   let t := restrictToChartSchemeIdEtaleChartTensorIso B S hS U N N' qN qN'
   let r := restrictToChartSchemeFunctor B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)
@@ -145,11 +147,11 @@ variable (N : Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S 
 /-- The integer tensor powers of an invertible `𝒪`-module on the small étale site of
 `yoneda.obj U` are quasi-coherent. -/
 theorem isQuasicoherentOnSite_laurentAlgebra_piece (n : ℤ) :
-    ((Stacks.SheafOfModules.TensorPower.laurentAlgebra
+    (SheafOfModules.IsQuasicoherentOnSite ((Stacks.SheafOfModules.TensorPower.laurentAlgebra
       (J := SmallEtale.topology B S hS (yoneda.obj U)) (structurePresheaf B S hS (yoneda.obj U))
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS (yoneda.obj U)
-          (isAlgebraicSpace_yoneda B S hS U)).O)).property N).piece n).IsQuasicoherentOnSite :=
+          (isAlgebraicSpace_yoneda B S hS U)).O)).property N).piece n)) :=
   isQuasicoherentOnSite_of_isInvertible B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ _
     ((@Stacks.SheafOfModules.TensorPower.isInvertible_tensorPower _ _
       (SmallEtale.topology B S hS (yoneda.obj U)) (structurePresheaf B S hS (yoneda.obj U))
@@ -323,3 +325,4 @@ attribute [irreducible] pointLine
 end Point
 
 end AlgebraicGeometry.Space
+end Stacks

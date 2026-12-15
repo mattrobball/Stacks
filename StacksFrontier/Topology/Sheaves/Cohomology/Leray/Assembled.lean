@@ -84,7 +84,7 @@ sheaves on the underlying spaces. These four data form the structure
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.LerayTruncation
 
 universe u u' v v' w w'
@@ -114,12 +114,12 @@ At `(p, q)` the second page of the `E₂`-cohomological spectral sequence of
 isomorphism of functors on `D⁺(ℬ)`. -/
 def pageTwoNatIso (Φ : DerivedCategory.Plus B ⥤ DerivedCategory.Plus C)
     [Φ.CommShift ℤ] [Φ.IsTriangulated] (p q : ℤ) :
-    cohomologySpectralObjectFunctor Φ ⋙ Abelian.SpectralObject.E₂SpectralSequenceFunctor C ⋙
+    cohomologySpectralObjectFunctor Φ ⋙ CategoryTheory.Abelian.SpectralObject.E₂SpectralSequenceFunctor C ⋙
         SpectralSequence.pageFunctor _ _ 2 2 ⋙ HomologicalComplex.eval _ _ (p, q) ≅
       DerivedCategory.Plus.TStructure.t.truncGELT q (q + 1) ⋙ Φ ⋙
         DerivedCategory.Plus.homologyFunctor C (p + q) :=
   Functor.isoWhiskerLeft _
-    (Abelian.SpectralObject.spectralSequenceFirstPageXNatIso
+    (CategoryTheory.Abelian.SpectralObject.spectralSequenceFirstPageXNatIso
       Abelian.SpectralObject.coreE₂Cohomological (p, q) (q : EInt) ((q + 1 : ℤ) : EInt)
       rfl rfl (p + q) rfl)
 
@@ -129,7 +129,7 @@ functor computed by `Φ`, naturally in the object. -/
 @[sga "4 XVII 5.1.8.1" "partial"]
 def pageTwoNatIsoDerived (Φ : DerivedCategory.Plus B ⥤ DerivedCategory.Plus C)
     [Φ.CommShift ℤ] [Φ.IsTriangulated] (p q : ℤ) :
-    cohomologySpectralObjectFunctor Φ ⋙ Abelian.SpectralObject.E₂SpectralSequenceFunctor C ⋙
+    cohomologySpectralObjectFunctor Φ ⋙ CategoryTheory.Abelian.SpectralObject.E₂SpectralSequenceFunctor C ⋙
         SpectralSequence.pageFunctor _ _ 2 2 ⋙ HomologicalComplex.eval _ _ (p, q) ≅
       DerivedCategory.Plus.homologyFunctor B q ⋙ DerivedCategory.Plus.singleFunctor B 0 ⋙ Φ ⋙
         DerivedCategory.Plus.homologyFunctor C p :=
@@ -153,7 +153,7 @@ def leraySequence :
     DerivedCategory.Plus (ModuleSheaves X) ⥤
       E₂CohomologicalSpectralSequence
         (ModuleCat.{u} ((structureSheafRing Y).obj.obj (op (⊤ : Opens Y.carrier)))) :=
-  lerayCohomologySpectralObject f ⋙ Abelian.SpectralObject.E₂SpectralSequenceFunctor _
+  lerayCohomologySpectralObject f ⋙ CategoryTheory.Abelian.SpectralObject.E₂SpectralSequenceFunctor _
 
 /-- **The second page of the Leray spectral sequence is `H^p(Y, R^q f_* -)`, naturally**: at
 `(p, q)` it is `R^q f_*` followed by the `p`-th right derived functor of `Γ(Y, -)`. -/
@@ -162,8 +162,8 @@ def leraySpectralSequencePageTwoIso (p q : ℤ) :
         HomologicalComplex.eval _ _ (p, q) ≅
       (modulePushforward f).rightDerivedFunctorPlus ⋙
         DerivedCategory.Plus.homologyFunctor (ModuleSheaves Y) q ⋙
-        (SheafOfModules.evaluation (structureSheafRing Y)
-          (op (⊤ : Opens Y.carrier))).rightDerivedPlus p :=
+        (CategoryTheory.Functor.rightDerivedPlus (SheafOfModules.evaluation (structureSheafRing Y)
+          (op (⊤ : Opens Y.carrier))) p) :=
   Functor.isoWhiskerLeft (modulePushforward f).rightDerivedFunctorPlus
     (pageTwoNatIsoDerived
       (SheafOfModules.evaluation (structureSheafRing Y)
@@ -173,7 +173,7 @@ def leraySpectralSequencePageTwoIso (p q : ℤ) :
 `leraySequence f` at `K` abuts to `n ↦ H^n(R(restrictScalars) (RΓ(X, f^{-1}⊤) K))`, the
 hypercohomology of `X` with scalars restricted along `f`. -/
 theorem abutsTo_leraySequence (K : DerivedCategory.Plus (ModuleSheaves X)) :
-    SpectralSequence.AbutsTo ((leraySequence f).obj K) (fun n ↦
+    CategoryTheory.SpectralSequence.AbutsTo ((leraySequence f).obj K) (fun n ↦
       (DerivedCategory.Plus.homologyFunctor _ n).obj
         (((SheafOfModules.evaluation (structureSheafRing X)
             (op ((opensMap f).obj (⊤ : Opens Y.carrier)))).rightDerivedFunctorPlus ⋙
@@ -205,12 +205,12 @@ structure LeraySpectralSequenceData {X Y : RingedSpace.{u, u}} (f : X ⟶ Y) whe
         HomologicalComplex.eval _ _ (p, q) ≅
       (modulePushforward f).rightDerivedFunctorPlus ⋙
         DerivedCategory.Plus.homologyFunctor (ModuleSheaves Y) q ⋙
-        (SheafOfModules.evaluation (structureSheafRing Y)
-          (op (⊤ : Opens Y.carrier))).rightDerivedPlus p
+        (CategoryTheory.Functor.rightDerivedPlus (SheafOfModules.evaluation (structureSheafRing Y)
+          (op (⊤ : Opens Y.carrier))) p)
   /-- The spectral sequence abuts to the hypercohomology of `X`, with scalars restricted
   along `f`. -/
   abuts (K : DerivedCategory.Plus (ModuleSheaves X)) :
-    SpectralSequence.AbutsTo (sequence.obj K) (fun n ↦
+    CategoryTheory.SpectralSequence.AbutsTo (sequence.obj K) (fun n ↦
       (DerivedCategory.Plus.homologyFunctor _ n).obj
         (((SheafOfModules.evaluation (structureSheafRing X)
             (op ((opensMap f).obj (⊤ : Opens Y.carrier)))).rightDerivedFunctorPlus ⋙
@@ -224,7 +224,7 @@ identification, and the low-degree sequence for abelian sheaves, together with a
 of `leraySequence f` on the hypercohomology of `X`. -/
 def leraySpectralSequenceDataOfAbuts {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
     (habuts : ∀ K : DerivedCategory.Plus (ModuleSheaves X),
-      SpectralSequence.AbutsTo ((leraySequence f).obj K) (fun n ↦
+      CategoryTheory.SpectralSequence.AbutsTo ((leraySequence f).obj K) (fun n ↦
         (DerivedCategory.Plus.homologyFunctor _ n).obj
           (((SheafOfModules.evaluation (structureSheafRing X)
               (op ((opensMap f).obj (⊤ : Opens Y.carrier)))).rightDerivedFunctorPlus ⋙

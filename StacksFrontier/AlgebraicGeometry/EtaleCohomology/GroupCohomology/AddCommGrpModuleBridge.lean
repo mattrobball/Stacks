@@ -31,9 +31,10 @@ equivalence which matches the two conditions. Hence the two encodings are equiva
   topological space.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
@@ -121,3 +122,4 @@ def continuousGModuleEquivContinuousGAddCommGrp (G : Type u) [Group G] [Topologi
 end CategoryTheory
 
 end
+end Stacks

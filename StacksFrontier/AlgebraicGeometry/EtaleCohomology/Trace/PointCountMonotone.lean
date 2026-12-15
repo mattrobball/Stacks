@@ -61,7 +61,7 @@ end
 
 omit [Finite k] in
 /-- **A curve over a field has infinitely many closed points.** -/
-theorem infinite_closedPoints_of_isCurve [IsCurve k f] : (closedPoints X).Infinite := by
+theorem infinite_closedPoints_of_isCurve [AlgebraicGeometry.IsCurve k f] : (closedPoints X).Infinite := by
   intro hfin
   have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace f
   have hclosed : IsClosed (closedPoints X) := by
@@ -76,7 +76,7 @@ theorem infinite_closedPoints_of_isCurve [IsCurve k f] : (closedPoints X).Infini
     have hmem (x : X) : x ∈ ({genericPoint X} : Set X) := by
       rw [← hη.closure_eq, (genericPoint_spec X).def]; exact Set.mem_univ x
     exact ⟨fun x y => (hmem x).trans (hmem y).symm⟩
-  have h1 := IsCurve.topologicalKrullDim_eq_one (k := k) f
+  have h1 := AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k) f
   have : Subsingleton (TopologicalSpace.IrreducibleCloseds X) := ⟨fun A B => by
     obtain ⟨a, ha⟩ := A.isIrreducible.nonempty
     obtain ⟨b, hb⟩ := B.isIrreducible.nonempty
@@ -87,7 +87,7 @@ theorem infinite_closedPoints_of_isCurve [IsCurve k f] : (closedPoints X).Infini
   have h0 : topologicalKrullDim X = 0 := Order.krullDim_eq_zero
   exact zero_ne_one (h0.symm.trans h1)
 
-variable [IsCurve k f] in
+variable [AlgebraicGeometry.IsCurve k f] in
 /-- **The point counts of a curve are unbounded**: for every `C` there is an `m ≠ 0` with
 `C < N m`. -/
 theorem exists_lt_pointCountSum (C : ℕ) : ∃ m : ℕ, m ≠ 0 ∧ C < pointCountSum f m := by

@@ -30,15 +30,17 @@ morphism `π` is a coequalizer of the two projections of `R = Y ×_X Y`.
 * [Stacks Project, Tag 0GG0](https://stacks.math.columbia.edu/tag/0GG0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Condition (2) of Stacks 0GHL for the Čech cocone of `p : Y ⟶ X'` over `ν : X' ⟶ B₀`**:
 for every affine `B'` étale over `B₀`, every affine `Z` over `B'`, and every realization `r` with
@@ -69,7 +71,7 @@ is étale descent of algebraic spaces along the proper surjective `π`, carried 
 condition (2) is `h₂`. -/
 theorem isColimit_kernelPairSpecCofork_of_cechAffineDescent
     (h : EtaleSpaceDescentAlongProperSurjective B S hS) (hg : IsProper B S hS g.hom)
-    (hX : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V))
+    (hX : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V))
     (h₂ : CechAffineDescent (kernelPairSpecπ hg) (kernelPairSpecToTarget hg)) :
     Nonempty (IsColimit (kernelPairSpecCofork hg)) := by
   have h₁ := etaleComparisonIsEquivalence_cechCocone (kernelPairSpecπ hg)
@@ -84,3 +86,4 @@ theorem isColimit_kernelPairSpecCofork_of_cechAffineDescent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

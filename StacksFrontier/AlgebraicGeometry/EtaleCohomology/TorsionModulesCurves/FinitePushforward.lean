@@ -84,17 +84,17 @@ universe u w r
 
 namespace Stacks.EtaleCohomology.TorsionModules
 
-variable (B : BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ]
 
 /-- Global sections of a sheaf of `Λ`-modules on the small étale site of `X`: the sections over
 the final object `X / X` of that site. This is the convention in which étale cohomology is taken
 in `AlgebraicGeometry.smallEtaleGlobalSections`. -/
 @[sga "4½ Arcata 1.6.5" "special case"]
 abbrev moduleGlobalSections (X : B.Scheme) :
-    Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ) ⥤
+    Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ) ⥤
       ModuleCat.{max (u + 1) w} Λ :=
-  (sheafSections (SmallEtale.topology B X.obj X.property)
-    (ModuleCat.{max (u + 1) w} Λ)).obj (op (SmallEtale.final B X.obj X.property))
+  (sheafSections (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+    (ModuleCat.{max (u + 1) w} Λ)).obj (op (AlgebraicGeometry.SmallEtale.final B X.obj X.property))
 
 /-- Global sections of a sheaf of `Λ`-modules are additive in the sheaf. -/
 instance moduleGlobalSections_additive (X : B.Scheme) :
@@ -106,10 +106,10 @@ variable {X Y : B.Scheme} (f : X ⟶ Y)
 /-- Direct image of sheaves of `Λ`-modules along `f`, for the small étale topologies:
 precomposition with base change along `f`. On sections it is `(f_*ℱ)(V) = ℱ(V ×_Y X)`. -/
 abbrev modulePushforward :
-    Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ) ⥤
-      Sheaf (SmallEtale.topology B Y.obj Y.property) (ModuleCat.{max (u + 1) w} Λ) :=
-  (smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{max (u + 1) w} Λ)
-    (SmallEtale.topology B Y.obj Y.property) (SmallEtale.topology B X.obj X.property)
+    Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ) ⥤
+      Sheaf (AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property) (ModuleCat.{max (u + 1) w} Λ) :=
+  (AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{max (u + 1) w} Λ)
+    (AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property) (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
 
 /-- Direct image of sheaves of `Λ`-modules is additive. -/
 instance modulePushforward_additive : (modulePushforward.{u, w} B Λ f).Additive where
@@ -118,25 +118,25 @@ instance modulePushforward_additive : (modulePushforward.{u, w} B Λ f).Additive
 /-- Sections of a direct image over an object `V` of the small étale site of `Y` are the sections
 of the original sheaf over the base change `X ×_Y V`: the underlying presheaf of a direct image
 is restriction along the base-change functor, so this is an identity. -/
-def modulePushforwardCompSectionsIso (V : SmallEtale B Y.obj Y.property) :
+def modulePushforwardCompSectionsIso (V : AlgebraicGeometry.SmallEtale B Y.obj Y.property) :
     modulePushforward.{u, w} B Λ f ⋙
-        (sheafSections (SmallEtale.topology B Y.obj Y.property)
+        (sheafSections (AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
           (ModuleCat.{max (u + 1) w} Λ)).obj (op V) ≅
-      (sheafSections (SmallEtale.topology B X.obj X.property)
-        (ModuleCat.{max (u + 1) w} Λ)).obj (op ((smallEtaleBaseChange B f).obj V)) :=
+      (sheafSections (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+        (ModuleCat.{max (u + 1) w} Λ)).obj (op ((AlgebraicGeometry.smallEtaleBaseChange B f).obj V)) :=
   Iso.refl _
 
 /-- Sections over the base change `X ×_Y Y` of the final object of the small étale site of `Y`
 are global sections on the small étale site of `X`: that base change is again a final object. -/
 def moduleBaseChangeFinalSectionsIso :
-    (sheafSections (SmallEtale.topology B X.obj X.property)
+    (sheafSections (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
           (ModuleCat.{max (u + 1) w} Λ)).obj
-        (op ((smallEtaleBaseChange B f).obj (SmallEtale.final B Y.obj Y.property))) ≅
+        (op ((AlgebraicGeometry.smallEtaleBaseChange B f).obj (AlgebraicGeometry.SmallEtale.final B Y.obj Y.property))) ≅
       moduleGlobalSections.{u, w} B Λ X :=
-  (sheafSections (SmallEtale.topology B X.obj X.property)
+  (sheafSections (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
     (ModuleCat.{max (u + 1) w} Λ)).mapIso
-      (((smallEtaleBaseChange_finalIsTerminal B f).uniqueUpToIso
-        (SmallEtale.finalIsTerminal B X.obj X.property)).symm.op)
+      (((AlgebraicGeometry.smallEtaleBaseChange_finalIsTerminal B f).uniqueUpToIso
+        (AlgebraicGeometry.SmallEtale.finalIsTerminal B X.obj X.property)).symm.op)
 
 /-- **Global sections factor through the direct image.** Global sections of sheaves of
 `Λ`-modules on the small étale site of `Y`, composed with direct image along `f`, are global
@@ -144,18 +144,18 @@ sections on the small étale site of `X`. -/
 def modulePushforwardCompGlobalSectionsIso :
     modulePushforward.{u, w} B Λ f ⋙ moduleGlobalSections.{u, w} B Λ Y ≅
       moduleGlobalSections.{u, w} B Λ X :=
-  modulePushforwardCompSectionsIso.{u, w} B Λ f (SmallEtale.final B Y.obj Y.property) ≪≫
+  modulePushforwardCompSectionsIso.{u, w} B Λ f (AlgebraicGeometry.SmallEtale.final B Y.obj Y.property) ≪≫
     moduleBaseChangeFinalSectionsIso.{u, w} B Λ f
 
 section Collapse
 
 variable
-  [HasSheafify (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)]
-  [HasSheafify (SmallEtale.topology B Y.obj Y.property) (ModuleCat.{max (u + 1) w} Λ)]
+  [HasSheafify (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)]
+  [HasSheafify (AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property) (ModuleCat.{max (u + 1) w} Λ)]
   [HasInjectiveResolutions
-    (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))]
+    (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))]
   [HasInjectiveResolutions
-    (Sheaf (SmallEtale.topology B Y.obj Y.property) (ModuleCat.{max (u + 1) w} Λ))]
+    (Sheaf (AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property) (ModuleCat.{max (u + 1) w} Λ))]
   [(modulePushforward.{u, w} B Λ f).IsRightAdjoint]
 
 attribute [local instance]
@@ -167,9 +167,9 @@ presheaves, and the direct image is precomposition with base change. -/
 instance modulePushforward_preservesFiniteLimits :
     PreservesFiniteLimits (modulePushforward.{u, w} B Λ f) := by
   have : PreservesLimitsOfSize.{0, 0} (modulePushforward.{u, w} B Λ f) :=
-    (Functor.sheafAdjunctionContinuous (smallEtaleBaseChange B f)
-      (ModuleCat.{max (u + 1) w} Λ) (SmallEtale.topology B Y.obj Y.property)
-      (SmallEtale.topology B X.obj X.property)).rightAdjoint_preservesLimits
+    (Functor.sheafAdjunctionContinuous (AlgebraicGeometry.smallEtaleBaseChange B f)
+      (ModuleCat.{max (u + 1) w} Λ) (AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
+      (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)).rightAdjoint_preservesLimits
   exact ⟨fun _ _ _ => inferInstance⟩
 
 /-- The direct image of sheaves of `Λ`-modules preserves injective objects: its left adjoint,
@@ -179,13 +179,13 @@ monomorphisms. -/
 @[sga "4½ Arcata 2.3.3" "more general"]
 instance modulePushforward_preservesInjectiveObjects :
     (modulePushforward.{u, w} B Λ f).PreservesInjectiveObjects :=
-  have : PreservesFiniteLimits ((smallEtaleBaseChange B f).sheafPullback
-      (ModuleCat.{max (u + 1) w} Λ) (SmallEtale.topology B Y.obj Y.property)
-      (SmallEtale.topology B X.obj X.property)) := inferInstance
+  have : PreservesFiniteLimits ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPullback
+      (ModuleCat.{max (u + 1) w} Λ) (AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
+      (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)) := inferInstance
   Functor.preservesInjectiveObjects_of_adjunction_of_preservesMonomorphisms
-    (Functor.sheafAdjunctionContinuous (smallEtaleBaseChange B f)
-      (ModuleCat.{max (u + 1) w} Λ) (SmallEtale.topology B Y.obj Y.property)
-      (SmallEtale.topology B X.obj X.property))
+    (Functor.sheafAdjunctionContinuous (AlgebraicGeometry.smallEtaleBaseChange B f)
+      (ModuleCat.{max (u + 1) w} Λ) (AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
+      (AlgebraicGeometry.SmallEtale.topology B X.obj X.property))
 
 /-- **The collapse isomorphism** `H^q_étale(X, ℱ) ≅ H^q_étale(Y, f_*ℱ)` for a sheaf of
 `Λ`-modules `ℱ` whose higher direct images along `f` vanish.
@@ -196,13 +196,13 @@ resolution of `ℱ`: that complex is an injective resolution of `f_*ℱ` because
 left exact, preserves injective objects, and is acyclic at `ℱ`; and global sections on `Y`
 composed with the direct image are global sections on `X`. -/
 def moduleCohomologyPushforwardIso
-    (ℱ : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))
+    (ℱ : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))
     (hℱ : ∀ q, 0 < q → IsZero (((modulePushforward.{u, w} B Λ f).rightDerived q).obj ℱ))
     (q : ℕ) :
     ((moduleGlobalSections.{u, w} B Λ X).rightDerived q).obj ℱ ≅
       ((moduleGlobalSections.{u, w} B Λ Y).rightDerived q).obj
         ((modulePushforward.{u, w} B Λ f).obj ℱ) :=
-  ((_root_.ModuleSheafCohomology.rightDerivedIso
+  ((ModuleSheafCohomology.rightDerivedIso
       (modulePushforwardCompGlobalSectionsIso.{u, w} B Λ f) q).app ℱ).symm ≪≫
     Stacks.RightDerivedComp.objIso (modulePushforward.{u, w} B Λ f)
       (injectiveResolution ℱ) hℱ (moduleGlobalSections.{u, w} B Λ Y) q
@@ -225,15 +225,15 @@ direct image vanishes. It quantifies over all of its own inputs and is instantia
 the proof, at `f` and `ℱ`. Nothing about `H^q_étale(Y, f_*ℱ)` — the conclusion — is assumed. -/
 theorem module_finite_cohomology_pushforward
     [∀ Z : B.Scheme,
-      HasSheafify (SmallEtale.topology B Z.obj Z.property) (ModuleCat.{max (u + 1) w} Λ)]
+      HasSheafify (AlgebraicGeometry.SmallEtale.topology B Z.obj Z.property) (ModuleCat.{max (u + 1) w} Λ)]
     [∀ Z : B.Scheme, HasInjectiveResolutions
-      (Sheaf (SmallEtale.topology B Z.obj Z.property) (ModuleCat.{max (u + 1) w} Λ))]
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B Z.obj Z.property) (ModuleCat.{max (u + 1) w} Λ))]
     [∀ (Z W : B.Scheme) (g : Z ⟶ W), (modulePushforward.{u, w} B Λ g).IsRightAdjoint]
     (h03QP : ∀ (Z W : B.Scheme) (g : Z ⟶ W), IsFinite (B.inclusion.map g) →
-      ∀ (𝒢 : Sheaf (SmallEtale.topology B Z.obj Z.property) (ModuleCat.{max (u + 1) w} Λ))
+      ∀ (𝒢 : Sheaf (AlgebraicGeometry.SmallEtale.topology B Z.obj Z.property) (ModuleCat.{max (u + 1) w} Λ))
         (q : ℕ), 0 < q → IsZero (((modulePushforward.{u, w} B Λ g).rightDerived q).obj 𝒢))
     (hf : IsFinite (B.inclusion.map f))
-    (ℱ : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))
+    (ℱ : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))
     (q : ℕ)
     (hfin : Module.Finite Λ (((moduleGlobalSections.{u, w} B Λ X).rightDerived q).obj ℱ)) :
     Module.Finite Λ (((moduleGlobalSections.{u, w} B Λ Y).rightDerived q).obj

@@ -15,19 +15,21 @@ exactly one of the following happens.
 
 @[expose] public section
 
-open Module QuadraticAlgebra
+namespace Stacks
+open _root_.Module _root_.QuadraticAlgebra
 
 namespace Algebra.IsQuadraticExtension
+open scoped _root_.Algebra _root_.Algebra.IsQuadraticExtension
 
 /-- A quadratic field extension `L/K` over a field with `2 ≠ 0` is `K`-isomorphic to `K[√a]`
 for a non-square `a ∈ K` whose class in `K/(K^*)^2` is the discriminant `discr' K L`. -/
 theorem exists_mk_eq_discr'_of_two_ne_zero (K L : Type*) [Field K] [Field L] [Algebra K L]
-    [NeZero (2 : K)] [IsQuadraticExtension K L] :
+    [NeZero (2 : K)] [Algebra.IsQuadraticExtension K L] :
     ∃ a : K, QuotSq.mk K a = discr' K L ∧ ¬IsSquare a ∧
       Nonempty (L ≃ₐ[K] QuadraticAlgebra K a 0) := by
   obtain ⟨-, -, -, a, ha, ⟨e⟩⟩ := of_field_two_ne_zero K L
   refine ⟨a, ?_, ha, ⟨e⟩⟩
-  rw [e.discr'_eq, discr'_eq, show (0 : K) ^ 2 + 4 * a = (.mk0 2 (NeZero.ne 2) : Kˣ) ^ 2 * a by
+  rw [(AlgEquiv.discr'_eq e), QuadraticAlgebra.discr'_eq, show (0 : K) ^ 2 + 4 * a = (.mk0 2 (NeZero.ne 2) : Kˣ) ^ 2 * a by
     simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, zero_add, Units.val_mk0,
       mul_eq_mul_right_iff]
     grind, map_mul, map_pow, QuotSq.mk_unit_sq, one_mul]
@@ -43,7 +45,7 @@ following happens:
 @[stacks 0BIN "complete classification: the three cases hold in every characteristic and
 exclude one another, case (3) with `L ≅ K[√a]` for `a` representing the discriminant"]
 theorem classification (K L : Type*) [Field K] [Field L] [Algebra K L]
-    [IsQuadraticExtension K L] :
+    [Algebra.IsQuadraticExtension K L] :
     let P₁ := discr' K L = 0 ∧ ringChar K = 2 ∧ IsPurelyInseparable K L ∧
       ∃ a : K, ¬IsSquare a ∧ Nonempty (L ≃ₐ[K] QuadraticAlgebra K a 0)
     let P₂ := discr' K L = 1 ∧ ringChar K = 2 ∧ Algebra.IsSeparable K L ∧
@@ -67,3 +69,4 @@ theorem classification (K L : Type*) [Field K] [Field L] [Algebra K L]
     exact one_ne_zero h01
 
 end Algebra.IsQuadraticExtension
+end Stacks

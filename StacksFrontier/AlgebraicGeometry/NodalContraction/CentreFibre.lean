@@ -23,22 +23,24 @@ dimension one at some point, then `z` lies over the closed point of `Spec R`.
   the closed point of the base.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The local dimension of a space at a point is at most its dimension. -/
 public alias topologicalKrullDimAt_le_topologicalKrullDim :=
-  _root_.topologicalKrullDimAt_le_topologicalKrullDim
+  Stacks.topologicalKrullDimAt_le_topologicalKrullDim
 
 /-- At a point lying over an open point of the base, the local dimension of the source is the
 local dimension of the fibre through that point. -/
 public theorem topologicalKrullDimAt_eq_fiber_of_isOpen_singleton
-    {X S : Scheme.{u}} (f : X ⟶ S) (x : X) (hopen : IsOpen ({f x} : Set S)) :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X) (hopen : IsOpen ({f x} : Set S)) :
     topologicalKrullDimAt X x =
       topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) := by
   have hpre : IsOpen (f ⁻¹' ({f x} : Set S)) := hopen.preimage f.continuous
@@ -48,7 +50,7 @@ public theorem topologicalKrullDimAt_eq_fiber_of_isOpen_singleton
   calc
     topologicalKrullDimAt X x =
         topologicalKrullDimAt (f ⁻¹' ({f x} : Set S)) ⟨x, hmem⟩ :=
-      hpre.isOpenEmbedding_subtypeVal.topologicalKrullDimAt_eq ⟨x, hmem⟩
+      (Topology.IsOpenEmbedding.topologicalKrullDimAt_eq hpre.isOpenEmbedding_subtypeVal ⟨x, hmem⟩)
     _ = topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) := by
       rw [topologicalKrullDimAt_eq_of_homeomorph (f.fiberHomeo (f x)) (f.asFiber x), hpoint]
 
@@ -59,13 +61,13 @@ of `X'` is an effective Cartier divisor whose subscheme has local dimension one 
 then `z` lies over the closed point of `Spec R`. -/
 public theorem eq_closedPoint_of_isEffectiveCartierDivisor
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    {X X' : Scheme.{u}} (D : X.IdealSheafData)
+    {X X' : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData)
     (hD1 : Stacks.Divisors.IsEffectiveCartierDivisor D)
     (b : X ⟶ X') (z : X') (hz : IsClosed ({z} : Set X'))
-    (hDz : D = (Scheme.IdealSheafData.vanishingIdeal
+    (hDz : D = (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨{z}, hz⟩ : Closeds X')).comap b)
-    (f : X ⟶ Spec (CommRingCat.of R)) (hf : IsAtWorstNodalOfRelativeDimensionOne f)
-    (f' : X' ⟶ Spec (CommRingCat.of R)) (hbase : b ≫ f' = f)
+    (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of R)) (hf : IsAtWorstNodalOfRelativeDimensionOne f)
+    (f' : X' ⟶ AlgebraicGeometry.Spec (CommRingCat.of R)) (hbase : b ≫ f' = f)
     (x : D.subscheme) (hdimE : topologicalKrullDimAt D.subscheme x = 1) :
     f' z = IsLocalRing.closedPoint R := by
   rcases dvr_prime_cases R (f' z) with hgen | hcl
@@ -75,7 +77,7 @@ public theorem eq_closedPoint_of_isEffectiveCartierDivisor
       IsContractionOfExceptionalCurve.eq_centre_of_mem_support hDz
         (by rw [← D.range_subschemeι]; exact ⟨x, rfl⟩)
     have hfd : f d = (⊥ : PrimeSpectrum R) := by
-      rw [← hbase, Scheme.Hom.comp_apply, hbz, hgen]
+      rw [← hbase, AlgebraicGeometry.Scheme.Hom.comp_apply, hbz, hgen]
     have hdimFiber : topologicalKrullDim (f.fiber (f d)) = 1 :=
       (((isAtWorstNodalOfRelativeDimensionOne_iff_fibres f).mp hf).2.2.1 (f d)
         ⟨f.asFiber d⟩).2
@@ -93,3 +95,4 @@ public theorem eq_closedPoint_of_isEffectiveCartierDivisor
 end AlgebraicGeometry
 
 end
+end Stacks

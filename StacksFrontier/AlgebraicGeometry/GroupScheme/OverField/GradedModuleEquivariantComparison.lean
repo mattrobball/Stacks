@@ -65,9 +65,10 @@ exceed the depth allowed for pending instances.
 * [Stacks Project, Tag 0EKL](https://stacks.math.columbia.edu/tag/0EKL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 open MonoidalCategory CartesianMonoidalCategory
 open Stacks.Groupoids
 open scoped DirectSum CategoryTheory.MonObj ChangeOfRings
@@ -809,3 +810,4 @@ end Cocycle
 end AlgebraicGeometry.GmEquivariant
 
 end
+end Stacks

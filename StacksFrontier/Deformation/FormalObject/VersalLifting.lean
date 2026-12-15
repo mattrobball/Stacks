@@ -49,9 +49,10 @@ category of formal objects.
 * [Stacks Project, Tag 06HS](https://stacks.math.columbia.edu/tag/06HS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Deformation
 
@@ -97,7 +98,7 @@ private def basedFunctor_iso_of_images_iso
 /-- For `q.op` fibered in groupoids, an arrow is invertible when its image under `q` is. -/
 private lemma isIso_of_fibered_map_isIso
     {C : Type u₃} [Category.{v₃} C] {P : Type u₄} [Category.{v₄} P]
-    (q : P ⥤ C) (hq : q.op.IsFiberedInGroupoids) {x y : P} (a : x ⟶ y)
+    (q : P ⥤ C) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q.op)) {x y : P} (a : x ⟶ y)
     (h : IsIso (q.map a)) : IsIso a := by
   let : IsIso (q.op.map a.op) := isIso_op (q.map a)
   let : q.op.IsStronglyCartesian (q.op.map a.op) a.op := hq.isStronglyCartesian a.op
@@ -108,7 +109,7 @@ private lemma isIso_of_fibered_map_isIso
 
 private lemma lift_iso
     {C : Type u} [Category.{v} C] {P : Type uF} [Category.{vF} P]
-    (q : P ⥤ C) (hq : q.op.IsFiberedInGroupoids)
+    (q : P ⥤ C) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q.op))
     {R S : C} (e : R ≅ S) {x : P} (hx : q.obj x = S) :
     ∃ (y : P) (l : y ⟶ x), q.IsHomLift e.hom l ∧ IsIso l := by
   subst S
@@ -128,7 +129,7 @@ private lemma lift_iso
 
 private lemma isIso_of_lift_iso
     {C : Type u₃} [Category.{v₃} C] {P : Type u₄} [Category.{v₄} P]
-    (q : P ⥤ C) (hq : q.op.IsFiberedInGroupoids)
+    (q : P ⥤ C) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q.op))
     {R S : C} (f : R ≅ S) {x y : P} (a : x ⟶ y)
     (ha : q.IsHomLift f.hom a) : IsIso a := by
   have hdom : q.obj x = R := IsHomLift.domain_eq q f.hom a
@@ -197,7 +198,7 @@ private lemma lifts_small_chain
       refine ⟨b, ?_⟩
       rw [← huv, ← Category.assoc, hb, ha']
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 -- The proofs below identify morphisms of based categories through the `abbrev`s of Stacks
 -- 06GX/06GW/06H3, whose objects and category instances are reached through
@@ -825,3 +826,4 @@ public theorem isSmooth_associatedMorphism_iff_isVersal
 end Deformation
 
 end
+end Stacks

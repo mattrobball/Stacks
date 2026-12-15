@@ -161,7 +161,7 @@ theorem isConstructibleEtaleModule_homology_derivedDirectImage_constant_of_isUni
     f n (fun ℓ _ hℓ k ↦ ?_) hn M hM q
   exact (IsConstructibleEtaleModule (ZMod ℓ)).prop_of_iso
     ((etaleModuleDerivedDirectImageSingleHomologyIso.{u, 0} (ZMod ℓ) f k).app _)
-    (h0GKV f hd ℓ (isUnit_natCast_of_dvd hℓ hnS) k)
+    (h0GKV f hd ℓ (AlgebraicGeometry.isUnit_natCast_of_dvd hℓ hnS) k)
 
 end Stacks.EtaleCohomology
 

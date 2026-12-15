@@ -34,7 +34,7 @@ This file carries out that reduction:
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.SmallEtale Stacks.Frobenius
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Stacks.Frobenius
 
 universe u
 
@@ -66,27 +66,27 @@ end Subfield
 
 section Reduction
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f]
-  [QuasiCompact f] [IsSeparated f] (j : CompactificationOf (Over.mk f))
+  [QuasiCompact f] [IsSeparated f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar]
   (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
-  [IsNoetherian X.obj]
+  [AlgebraicGeometry.IsNoetherian X.obj]
 
 omit [Fintype k] [IsSeparated f] [AlgebraicGeometry.IsNoetherian X.obj] in
 /-- `X ×_k k'` is noetherian for a finite extension `k'` of `k`. -/
 lemma isNoetherian_fieldExtensionScheme (k' : Type u) [Field k'] [Algebra k k']
-    [Module.Finite k k'] : IsNoetherian (fieldExtensionScheme B X f k').obj :=
+    [Module.Finite k k'] : AlgebraicGeometry.IsNoetherian (fieldExtensionScheme B X f k').obj :=
   { toIsLocallyNoetherian :=
       LocallyOfFiniteType.isLocallyNoetherian (pullback.snd f (specAlgebraMap k k'))
     toCompactSpace :=
@@ -109,7 +109,7 @@ theorem LAdicSheaf.rationalLFunction_eq_gradedCharSeries_of_traceFormula
       (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f j kbar F i)}.Finite)
     (htr : ∀ (k' : Type u) [Field k'] [Fintype k'] [Algebra k k'] [Module.Finite k k']
       [Algebra k' kbar] [IsScalarTower k k' kbar] [CharP k' p]
-      [IsNoetherian (fieldExtensionScheme B X f k').obj] (q' : ℕ)
+      [AlgebraicGeometry.IsNoetherian (fieldExtensionScheme B X f k').obj] (q' : ℕ)
       (hcard' : Fintype.card k' = p ^ q'),
       ∑ᶠ (y : closedPoints (fieldExtensionScheme B X f k').obj)
           (_ : residueDegree (pullback.snd f (specAlgebraMap k k')) y.val = 1),

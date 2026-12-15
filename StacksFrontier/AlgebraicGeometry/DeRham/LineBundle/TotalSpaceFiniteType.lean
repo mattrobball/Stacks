@@ -88,8 +88,8 @@ variable {X : Scheme.{u}} (E : X.Modules) [E.IsQuasicoherent] {V : X.Opens}
 
 /-- The ungraded algebra sheaf of `Sym(ℰ)`, sheafified in `CommRingCat`. -/
 abbrev ungradedSymAlgebraSheaf : Stacks.RelativeSpec.AlgebraSheaf X :=
-  Stacks.RelativeSpec.ungradedAlgebraSheaf X (Scheme.Modules.symmetricAlgebra X E)
-    (Scheme.Modules.symmetricAlgebra_mul_comm X E)
+  Stacks.RelativeSpec.ungradedAlgebraSheaf X (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E)
+    (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra_mul_comm X E)
 
 include hV in
 /-- The graded decomposition of `algebraMap r` is carried to the structure map `r ↦ r • 1` of
@@ -99,8 +99,8 @@ theorem symPowersRingEquiv_decompose_algebraMap (r : Γ(X, V)) :
         (fun n : ℕ => SymPow.symmetricPower n Γ(X, V) Γ(E, V))
         (algebraMap Γ(X, V) (SymmetricAlgebra Γ(X, V) Γ(E, V)) r)) =
       (symPresheafAlgebra E).structureMap (op V) r :=
-  (Stacks.RelativeSpec.totalSectionsRingEquiv X (Scheme.Modules.symmetricAlgebra X E)
-      (Scheme.Modules.symmetricAlgebra_mul_comm X E) hV).injective
+  (Stacks.RelativeSpec.totalSectionsRingEquiv X (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E)
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra_mul_comm X E) hV).injective
     (symSectionsRingEquiv_algebraMap E hV r)
 
 /-- Over an affine open `V`, the sections of the `CommRingCat` ungraded realization of `Sym(ℰ)`
@@ -110,8 +110,8 @@ def ungradedSymSectionsRingEquiv : SymmetricAlgebra Γ(X, V) Γ(E, V) ≃+*
   (DirectSum.decomposeRingEquiv
       (fun n : ℕ => SymPow.symmetricPower n Γ(X, V) Γ(E, V))).trans
     ((symPowersRingEquiv E hV).trans
-      (Stacks.RelativeSpec.ungradedSectionsRingEquiv X (Scheme.Modules.symmetricAlgebra X E)
-        (Scheme.Modules.symmetricAlgebra_mul_comm X E) hV))
+      (Stacks.RelativeSpec.ungradedSectionsRingEquiv X (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E)
+        (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra_mul_comm X E) hV))
 
 /-- The identification `Stacks.SymAlgSections.ungradedSymSectionsRingEquiv` carries `algebraMap`
 to the structural ring map of the algebra sheaf. -/
@@ -120,8 +120,8 @@ theorem ungradedSymSectionsRingEquiv_algebraMap (r : Γ(X, V)) :
         (algebraMap Γ(X, V) (SymmetricAlgebra Γ(X, V) Γ(E, V)) r) =
       ((ungradedSymAlgebraSheaf E).hom.hom.app (op V)).hom r :=
   congrArg
-    (Stacks.RelativeSpec.ungradedCommUnit X (Scheme.Modules.symmetricAlgebra X E)
-      (Scheme.Modules.symmetricAlgebra_mul_comm X E) V).hom
+    (Stacks.RelativeSpec.ungradedCommUnit X (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E)
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra_mul_comm X E) V).hom
     (symPowersRingEquiv_decompose_algebraMap E hV r)
 
 include hV in

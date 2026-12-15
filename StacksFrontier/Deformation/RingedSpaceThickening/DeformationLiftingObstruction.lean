@@ -74,14 +74,16 @@ read on `X₂` as a homomorphism `φ : g⁻¹𝒪_{X'₁} ⟶ 𝒪_{X'₂}`, to 
 * [Stacks Project, Tag 08TY](https://stacks.math.columbia.edu/tag/08TY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Deformation.ToposThickening
 
 universe v u w
 
 namespace AlgebraicGeometry.RingedSpaceThickening
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -303,3 +305,4 @@ end DeformationIdealDiagram
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

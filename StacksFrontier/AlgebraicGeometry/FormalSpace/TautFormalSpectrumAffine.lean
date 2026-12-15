@@ -51,15 +51,17 @@ uniformly. Nothing is assumed about `A`.
 * [Stacks Project, Tag 0AN5](https://stacks.math.columbia.edu/tag/0AN5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Filter
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Filter
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe w₁ w₂ v₁ v₂ u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A point of a formal spectrum out of an *affine* object of the site factors through one of
 the quotient stages, by a morphism of the site. This is **Stacks 0AIA** read at the canonical
@@ -69,10 +71,10 @@ accepts an index in any universe, and `WeakIdeals A` lives in `Type u`. -/
 private theorem exists_weakIdealFactorization_of_isAffine
     {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
     (hA : TopologicalRing.IsWeaklyAdmissible A) (D : QuotientSystem B S hS A)
-    (U : BigFppfOver B S hS) (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (ξ : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ formalSpectrum D) :
+    (U : BigFppfOver B S hS) (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (ξ : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ formalSpectrum D) :
     ∃ (I : WeakIdeals A) (p : U ⟶ (BigAffineFppf.inclusion B S hS).obj (D.stage I)),
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p ≫
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p ≫
         formalSpectrumInclusion D I = ξ := by
   classical
   have _ : Nonempty (WeakIdeals A) := nonempty_weakIdeals hA
@@ -82,7 +84,7 @@ private theorem exists_weakIdealFactorization_of_isAffine
     ⟨U, hU⟩ ξ
   refine ⟨I, (BigAffineFppf.inclusion B S hS).map g, ?_⟩
   refine Eq.trans ?_ hg
-  exact congrArg (fun z ↦ (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+  exact congrArg (fun z ↦ (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
     ((BigAffineFppf.inclusion B S hS).map g) ≫ z)
     (Category.comp_id (formalSpectrumInclusion D I)).symm
 
@@ -105,17 +107,17 @@ private theorem small_sections_formalSpectrum
   classical
   refine CartesianColimit.small_sections_of_affine B S hS (formalSpectrum D) fun U hU ↦ ?_
   let J := BigFppfOver.topology B S hS
-  let F := Sheaf.sheafifiedYoneda J
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda J
   let T := BigAffineFppf.inclusion B S hS
   refine small_of_surjective (f := fun z : Σ I : WeakIdeals A, (U ⟶ T.obj (D.stage I)) ↦
-    Sheaf.sectionEquiv J (F.map z.2 ≫ formalSpectrumInclusion D z.1)) ?_
+    CategoryTheory.Sheaf.sectionEquiv J (F.map z.2 ≫ formalSpectrumInclusion D z.1)) ?_
   intro x
   obtain ⟨I, p, hp⟩ :=
-    exists_weakIdealFactorization_of_isAffine hA D U hU ((Sheaf.sectionEquiv J).symm x)
+    exists_weakIdealFactorization_of_isAffine hA D U hU ((CategoryTheory.Sheaf.sectionEquiv J).symm x)
   refine ⟨⟨I, p⟩, ?_⟩
-  change Sheaf.sectionEquiv J (F.map p ≫ formalSpectrumInclusion D I) = x
+  change CategoryTheory.Sheaf.sectionEquiv J (F.map p ≫ formalSpectrumInclusion D I) = x
   rw [hp]
-  exact (Sheaf.sectionEquiv J).apply_symm_apply x
+  exact (CategoryTheory.Sheaf.sectionEquiv J).apply_symm_apply x
 
 /-- **The affine base change of Stacks 0AN5, (3) ⟹ (2).** For a taut `φ : A ⟶ C` and a point
 of `Spf A` out of an affine object `U` of the site, the base change of `Spf φ` along it is
@@ -136,38 +138,38 @@ private theorem exists_isPullback_isAffineHom_formalSpectrumMap_of_isTaut
     (D : QuotientSystem B S hS A) (E : QuotientSystem B S hS C) (φ : ContinuousHom D E)
     (hφ : RingHom.IsTaut φ.toRingHom) {κ : Cardinal.{u}}
     (hκ : ∀ K : { K : Ideal C // TopologicalRing.IsWeakIdealOfDefinition K },
-      ((BigAffineFppf.toScheme B S hS).obj (E.stage K)).size ≤ κ)
-    (U : BigFppfOver B S hS) (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (ξ : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ formalSpectrum D) :
+      (AlgebraicGeometry.Scheme.size ((BigAffineFppf.toScheme B S hS).obj (E.stage K))) ≤ κ)
+    (U : BigFppfOver B S hS) (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (ξ : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ formalSpectrum D) :
     ∃ (V : BigFppfOver B S hS)
-      (p : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ formalSpectrum E)
+      (p : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ formalSpectrum E)
       (q : V ⟶ U),
-      IsPullback p ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q)
+      IsPullback p ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q)
           (formalSpectrumMap hA φ) ξ ∧
-        IsAffineHom ((BigFppfOver.toScheme B S hS).map q) ∧
-        ((BigFppfOver.toScheme B S hS).obj V).size ≤
-          max κ ((BigFppfOver.toScheme B S hS).obj U).size := by
+        AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map q) ∧
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ≤
+          max κ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) := by
   classical
-  let F := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let T := BigAffineFppf.inclusion B S hS
   have _ : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
   let _ : PreservesLimitsOfShape WalkingCospan F := by
-    dsimp only [F, Sheaf.sheafifiedYoneda]
+    dsimp only [F, CategoryTheory.Sheaf.sheafifiedYoneda]
     infer_instance
   let _ : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS) := by
     dsimp only [BigFppfOver.toScheme]
     infer_instance
   obtain ⟨I, p, hp⟩ := exists_weakIdealFactorization_of_isAffine hA D U hU ξ
   obtain ⟨K, -, hIK, hsq⟩ := isPullback_formalSpectrumMap_stage_of_isTaut B S hS hA hC D E φ hφ I
-  have ha : IsAffineHom ((BigFppfOver.toScheme B S hS).map
+  have ha : AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map
       ((BigAffineFppf.inclusion B S hS).map (φ.stageMap I K hIK))) := by
-    have _ (X) : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    have _ (X) : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         ((BigAffineFppf.inclusion B S hS).obj X)) := BigAffineFppf.isAffine_toScheme_obj B S hS X
     infer_instance
   set w := T.map (φ.stageMap I K hIK)
   have hinner : IsPullback (pullback.fst w p) (pullback.snd w p) w p :=
     IsPullback.of_hasPullback w p
-  refine ⟨pullback w p, F.map (pullback.fst w p) ≫ formalSpectrumInclusion E K,
+  refine ⟨Limits.pullback w p, F.map (pullback.fst w p) ≫ formalSpectrumInclusion E K,
     pullback.snd w p, ?_, MorphismProperty.of_isPullback
       (hinner.map (BigFppfOver.toScheme B S hS)) ha,
     (Space.size_pullback_le B S hS w p).trans (max_le_max (hκ K) le_rfl)⟩
@@ -204,23 +206,23 @@ theorem relative_isAffineHom_formalSpectrumMap_of_isTaut
     (hA : TopologicalRing.IsWeaklyAdmissible A) (hC : TopologicalRing.IsWeaklyAdmissible C)
     {D : QuotientSystem B S hS A} {E : QuotientSystem B S hS C} (hE : E.HasLargeSite)
     (φ : ContinuousHom D E) (hφ : RingHom.IsTaut φ.toRingHom) :
-    (MorphismProperty.inverseImage (@IsAffineHom.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (formalSpectrumMap hA φ) := by
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (formalSpectrumMap hA φ) := by
   classical
-  have _ : MorphismProperty.RespectsIso (@IsAffineHom.{u} : MorphismProperty Scheme.{u}) :=
+  have _ : MorphismProperty.RespectsIso (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have _ : FunctorToTypes.Small.{u} (formalSpectrum E).obj := small_sections_formalSpectrum hC E
-  set Y : { K : Ideal C // TopologicalRing.IsWeakIdealOfDefinition K } → Scheme.{u} :=
-    fun K ↦ Spec (.of (C ⧸ K.val))
-  have hκ : (∐ Y).size < B.cutoff := hE
+  set Y : { K : Ideal C // TopologicalRing.IsWeakIdealOfDefinition K } → AlgebraicGeometry.Scheme.{u} :=
+    fun K ↦ AlgebraicGeometry.Spec (.of (C ⧸ K.val))
+  have hκ : (AlgebraicGeometry.Scheme.size (∐ Y)) < B.cutoff := hE
   have hstage : ∀ K : { K : Ideal C // TopologicalRing.IsWeakIdealOfDefinition K },
-      ((BigAffineFppf.toScheme B S hS).obj (E.stage K)).size ≤ (∐ Y).size := fun K ↦
+      (AlgebraicGeometry.Scheme.size ((BigAffineFppf.toScheme B S hS).obj (E.stage K))) ≤ (AlgebraicGeometry.Scheme.size (∐ Y)) := fun K ↦
     @Scheme.size_le_of_isOpenImmersion _ _ (Sigma.ι Y K)
       ((AlgebraicGeometry.sigmaOpenCover Y).map_prop K)
-  exact CartesianColimit.relative_of_affineBaseChanges B S hS (@IsAffineHom.{u})
-    (@HasAffineProperty.instIsZariskiLocalAtTarget _ _
-      instHasAffinePropertyIsAffineHomIsAffine)
+  exact CartesianColimit.relative_of_affineBaseChanges B S hS (@AlgebraicGeometry.IsAffineHom.{u})
+    (@AlgebraicGeometry.HasAffineProperty.instIsZariskiLocalAtTarget _ _
+      AlgebraicGeometry.instHasAffinePropertyIsAffineHomIsAffine)
     (formalSpectrumMap hA φ) hκ
     fun U hU ξ ↦ exists_isPullback_isAffineHom_formalSpectrumMap_of_isTaut
       hA hC D E φ hφ hstage U hU ξ
@@ -228,3 +230,4 @@ theorem relative_isAffineHom_formalSpectrumMap_of_isTaut
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -41,11 +41,11 @@ for restriction of scalars, then so is the restriction map of the transport of `
 `a'`. -/
 theorem isUniversalArrow_functor_obj_map (M : PresheafOfModules.{m} R) {U' V' : Dᵒᵖ}
     (a' : V' ⟶ U')
-    (h : (ModuleCat.restrictScalars.{m} (R.map (e.inverse.op.map a')).hom).IsUniversalArrow
-      (M.map (e.inverse.op.map a'))) :
-    (ModuleCat.restrictScalars.{m} (R'.map a').hom).IsUniversalArrow
-      ((T.functor.obj M).map a') := by
-  refine Functor.IsUniversalArrow.of_equivalence (T.restrictScalarsSquare.{m} a')
+    (h : (CategoryTheory.Functor.IsUniversalArrow (ModuleCat.restrictScalars.{m} (R.map (e.inverse.op.map a')).hom)
+      (M.map (e.inverse.op.map a')))) :
+    (CategoryTheory.Functor.IsUniversalArrow (ModuleCat.restrictScalars.{m} (R'.map a').hom)
+      ((T.functor.obj M).map a')) := by
+  refine CategoryTheory.Functor.IsUniversalArrow.of_equivalence (T.restrictScalarsSquare.{m} a')
     (Iso.refl _) (Iso.refl _) ?_ h
   ext x
   rfl

@@ -92,8 +92,8 @@ end Transport
 
 section Stalk
 
-variable (B : BigEtaleSite.{u}) {T S : Scheme.{u}} (hS : B.Contains S) (g : T ⟶ S)
-  [QuasiCompact g] [QuasiSeparated g] (s : GeometricPoint S)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {T S : Scheme.{u}} (hS : B.Contains S) (g : T ⟶ S)
+  [QuasiCompact g] [QuasiSeparated g] (s : AlgebraicGeometry.GeometricPoint S)
 
 /-- **Tag 03Q9 for the classical higher direct images.** For `g : T ⟶ S` quasi-compact and
 quasi-separated, a geometric point `s` of `S` and an abelian sheaf `F` on `T_étale`,
@@ -104,8 +104,8 @@ def stalkRightDerivedPushforwardIsoStrictHenselization
     (F : Sheaf (smallEtaleTopology T) Ab.{u + 1}) (q : ℕ) :
     (smallEtaleStalkAb s.hom).obj (((smallEtalePushforwardAb g).rightDerived q).obj F) ≅
       (DerivedCategory.homologyFunctor Ab.{u + 1} (q : ℤ)).obj
-        ((smallEtaleDerivedGlobalSections (strictHenselizationBaseChange B hS g s)).obj
-          ((smallEtaleDerivedPullbackAb (strictHenselizationBaseChangeToSource B hS g s)).obj
+        ((smallEtaleDerivedGlobalSections (AlgebraicGeometry.strictHenselizationBaseChange B hS g s)).obj
+          ((smallEtaleDerivedPullbackAb (AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS g s)).obj
             ((DerivedCategory.singleFunctor _ 0).obj F))) :=
   haveI := isGrothendieckAbelian_sheaf_smallEtale_objectUniverse T
   (smallEtaleStalkAb s.hom).mapIso
@@ -136,7 +136,7 @@ theorem isZero_homology_smallEtaleDerivedGlobalSections_single_of_isSepClosed (k
     preservesFiniteColimits_of_natIso
       (Sheaf.ΓNatIsoSheafSections (smallEtaleTopology (Spec (.of k))) Ab.{u + 1}
         (isTerminalEtaleMkId _)).symm
-  exact (Functor.isZero_rightDerived_of_exact (Sheaf.Γ (smallEtaleTopology (Spec (.of k)))
+  exact (CategoryTheory.Functor.isZero_rightDerived_of_exact (Sheaf.Γ (smallEtaleTopology (Spec (.of k)))
       Ab.{u + 1}) G q hq).of_iso
     (Stacks.DerivedFunctor.homologyTotalRightDerivedSingleIso
       (Sheaf.Γ (smallEtaleTopology (Spec (.of k))) Ab.{u + 1})
@@ -254,8 +254,8 @@ end SeparablyClosed
 
 section Main
 
-variable (B : BigEtaleSite.{u}) {X S T : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
-  (f : X ⟶ S) (g : T ⟶ S) [QuasiCompact g] [QuasiSeparated g] (x : GeometricPoint X)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X S T : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
+  (f : X ⟶ S) (g : T ⟶ S) [QuasiCompact g] [QuasiSeparated g] (x : AlgebraicGeometry.GeometricPoint X)
   (F : Sheaf (smallEtaleTopology T) Ab.{u + 1}) (q : ℕ)
 
 /-- **The two cohomology groups of Lemma 0EZU agree when the base change map is invertible.** In
@@ -274,21 +274,21 @@ theorem nonempty_homology_strictHenselization_iso_of_isIso_higherBaseChangeMapAb
       pullback.condition q).app F)) :
     Nonempty ((DerivedCategory.homologyFunctor Ab.{u + 1} (q : ℤ)).obj
         ((smallEtaleDerivedGlobalSections
-            (pullback (strictHenselizationToBase B X hX x ≫ f) g)).obj
+            (Limits.pullback (AlgebraicGeometry.strictHenselizationToBase B X hX x ≫ f) g)).obj
           ((smallEtaleDerivedPullbackAb
-              (pullback.snd (strictHenselizationToBase B X hX x ≫ f) g)).obj
+              (pullback.snd (AlgebraicGeometry.strictHenselizationToBase B X hX x ≫ f) g)).obj
             ((DerivedCategory.singleFunctor _ 0).obj F))) ≅
       (DerivedCategory.homologyFunctor Ab.{u + 1} (q : ℤ)).obj
         ((smallEtaleDerivedGlobalSections
-            (pullback (strictHenselizationToBase B S hS (x.map f)) g)).obj
+            (Limits.pullback (AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f)) g)).obj
           ((smallEtaleDerivedPullbackAb
-              (pullback.snd (strictHenselizationToBase B S hS (x.map f)) g)).obj
+              (pullback.snd (AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f)) g)).obj
             ((DerivedCategory.singleFunctor _ 0).obj F)))) := by
-  let πX := strictHenselizationToBase B X hX x
-  let πS := strictHenselizationToBase B S hS (x.map f)
+  let πX := AlgebraicGeometry.strictHenselizationToBase B X hX x
+  let πS := AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f)
   let h := pullback.fst f g
   let e := pullback.snd f g
-  let φ : pullback (πX ≫ f) g ≅ pullback h πX :=
+  let φ : Limits.pullback (πX ≫ f) g ≅ Limits.pullback h πX :=
     (pullbackRightPullbackFstIso f g πX).symm ≪≫ pullbackSymmetry πX h
   have hφ : φ.hom ≫ (pullback.fst h πX ≫ e) = pullback.snd (πX ≫ f) g := by
     simp [φ, h, e]
@@ -303,7 +303,7 @@ theorem nonempty_homology_strictHenselization_iso_of_isIso_higherBaseChangeMapAb
   let e1 := homologyDerivedSectionsPullbackIsoOfIso φ hφ
       ((DerivedCategory.singleFunctor _ 0).obj F) (q : ℤ) ≪≫
     (DerivedCategory.homologyFunctor Ab.{u + 1} (q : ℤ)).mapIso
-      ((smallEtaleDerivedGlobalSections (pullback h πX)).mapIso cX)
+      ((smallEtaleDerivedGlobalSections (Limits.pullback h πX)).mapIso cX)
   let e2 := (stalkRightDerivedPushforwardIsoStrictHenselization B hX h x
     ((smallEtalePullbackAb e).obj F) q).symm
   let e3 := (asIso ((smallEtaleStalkAb x.hom).map

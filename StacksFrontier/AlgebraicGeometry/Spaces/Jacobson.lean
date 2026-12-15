@@ -40,33 +40,35 @@ the composite of the atlas of the source with the given morphism is.
 * [Stacks Project, Tag 02J6](https://stacks.math.columbia.edu/tag/02J6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0BA3.** An algebraic space locally of finite type over a Jacobson algebraic
 space is Jacobson: if the algebraic space `X` over `S` has a surjective étale atlas by a
 Jacobson scheme and `f : Y ⟶ X` is locally of finite type, then so does `Y`. -/
 @[stacks 0BA3, ega "IV 10.4.7" "Y Jacobson"]
-theorem exists_jacobson_atlas_of_isLocallyOfFiniteType (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem exists_jacobson_atlas_of_isLocallyOfFiniteType (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : Y ⟶ X)
     (hf : IsLocallyOfFiniteType B S hS f)
     (hJac : ∃ (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
       JacobsonSpace ((BigFppfOver.toScheme B S hS).obj U)) :
     ∃ (V : BigFppfOver B S hS) (b : yoneda.obj V ⟶ Y),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) b ∧
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) b ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) b ∧
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) b ∧
       JacobsonSpace ((BigFppfOver.toScheme B S hS).obj V) := by
   let T := BigFppfOver.toScheme B S hS
   obtain ⟨U, a, haS, haE, haJac⟩ := hJac
@@ -81,7 +83,7 @@ theorem exists_jacobson_atlas_of_isLocallyOfFiniteType (B : BigFppfSite.{u}) (S 
   have hpull := hrep.isPullback a
   let r : W ⟶ V := yoneda.preimage p
   have hr : yoneda.map r = p := yoneda.map_preimage p
-  have key : ∀ (P : MorphismProperty Scheme.{u}) [P.IsStableUnderComposition]
+  have key : ∀ (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderComposition]
       [P.IsStableUnderBaseChange], (MorphismProperty.inverseImage P T).presheaf a →
       (MorphismProperty.inverseImage P T).presheaf b →
       (MorphismProperty.inverseImage P T).presheaf (yoneda.map r ≫ b) := by
@@ -95,22 +97,23 @@ theorem exists_jacobson_atlas_of_isLocallyOfFiniteType (B : BigFppfSite.{u}) (S 
       ha.property gf (yoneda.map q) r (by simpa [hr] using hpull.flip)
     exact MorphismProperty.comp_mem _ _ _
       ((MorphismProperty.relative_map_iff (F := yoneda)).2 hrP) hb
-  let : MorphismProperty.IsStableUnderComposition (@Surjective.{u}) := ⟨by
+  let : MorphismProperty.IsStableUnderComposition (@AlgebraicGeometry.Surjective.{u}) := ⟨by
     intro A C D k l hk hl
-    let : Surjective k := hk
-    let : Surjective l := hl
+    let : AlgebraicGeometry.Surjective k := hk
+    let : AlgebraicGeometry.Surjective l := hl
     infer_instance⟩
   have hWS := key _ haS hbS
   have hWE := key _ haE hbE
-  have hqLft : LocallyOfFiniteType (T.map q) := by
+  have hqLft : AlgebraicGeometry.LocallyOfFiniteType (T.map q) := by
     apply hf W U (yoneda.map r ≫ b) a q hWE haE
     simpa [gf, Category.assoc, hr] using hpull.w.symm
   have hWJac : JacobsonSpace (T.obj W) := by
     let : JacobsonSpace (T.obj U) := haJac
-    let : LocallyOfFiniteType (T.map q) := hqLft
-    exact LocallyOfFiniteType.jacobsonSpace (T.map q)
+    let : AlgebraicGeometry.LocallyOfFiniteType (T.map q) := hqLft
+    exact AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace (T.map q)
   exact ⟨W, yoneda.map r ≫ b, hWS, hWE, hWJac⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

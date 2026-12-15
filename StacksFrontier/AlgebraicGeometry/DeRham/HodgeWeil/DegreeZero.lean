@@ -69,14 +69,14 @@ replaced by the exactness of global sections there, which identifies `RΓ(X, -)`
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
-open AlgebraicGeometry.SheafOfModules (hodgeCohomologyComponent deRhamTerm baseRingedSpace)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (hodgeCohomologyComponent deRhamTerm baseRingedSpace)
 open Stacks.Cohomology.DerivedSectionsLeray (sectionsOverOpen derivedSectionsOverOpen
   derivedSectionsOverOpenUnit homotopySectionsOverOpen)
 
 universe u
 
-attribute [local implicit_reducible] structureSheafRing
-  AlgebraicGeometry.SheafOfModules.baseRingedSpace Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] Stacks.structureSheafRing
+  baseRingedSpace Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace Stacks.HodgeWeil
 
@@ -96,7 +96,7 @@ end Single
 section RingedSpace
 
 variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier)
     (AlgebraicGeometry.SheafOfModules.moduleOfDifferentials.{u, u, u} φ))
 
@@ -110,7 +110,7 @@ private theorem isGE_derivedSections_obj
     (derivedSectionsOverOpen (baseRingedSpace A) ⊤)
     (derivedSectionsOverOpenUnit (baseRingedSpace A) ⊤)
     (fun I hI =>
-      (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+      (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       (homotopySectionsOverOpen (baseRingedSpace A) ⊤)
       (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.exists_quasiIso_isKInjective
         (baseRingedSpace A))).2 DerivedCategory.Qh _ _ I hI) K n hK
@@ -210,7 +210,7 @@ theorem bijective_hodgeSectionClass_smul_one :
     Function.Bijective (fun r : X.sheaf.obj.obj (op ⊤) =>
       hodgeSectionClass B 0 (show globalForms B 0 from r • B.exterior.one.eval (op ⊤))) :=
   (bijective_hodgeSectionClass B 0).comp
-    (_root_.SheafOfModules.GradedAlgebra.bijective_smul_one_of_pieceZeroIsoUnit B.exterior
+    (SheafOfModules.GradedAlgebra.bijective_smul_one_of_pieceZeroIsoUnit B.exterior
       B.exteriorPieceZeroIsoUnit B.exteriorPieceZeroIsoUnit_one (op ⊤))
 
 end RingedSpace
@@ -221,17 +221,17 @@ section Scheme
 morphism `f : X ⟶ S` smooth of relative dimension `e`, in every degree `q`. -/
 theorem isZero_hodgeCohomologyComponent_of_smoothOfRelativeDimension {X S : Scheme.{u}}
     (f : X ⟶ S) (e : ℕ) [SmoothOfRelativeDimension e f] {p : ℕ} (hp : e < p) (q : ℤ) :
-    IsZero (hodgeCohomologyComponent (Scheme.Hom.deRhamAlgebras f) p q) :=
+    IsZero (hodgeCohomologyComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) p q) :=
   isZero_hodgeCohomologyComponent_of_isZero _
     ((_root_.SheafOfModules.restrictScalars _).map_isZero
-      (Scheme.Hom.isZero_relativeDifferentialForms_of_smoothOfRelativeDimension f e p hp)) q
+      (AlgebraicGeometry.Scheme.Hom.isZero_relativeDifferentialForms_of_smoothOfRelativeDimension f e p hp)) q
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k)) [IsIso f]
 
 /-- **The Hodge cohomology of a model of the point vanishes outside bidegree `(0, 0)`**: for
 `f : X ⟶ Spec k` an isomorphism, `H^q(X, Ω^p_{X/k}) = 0` unless `p = q = 0`. -/
 theorem isZero_hodgeCohomologyComponent_of_isIso {p : ℕ} {q : ℤ} (h : p ≠ 0 ∨ q ≠ 0) :
-    IsZero (hodgeCohomologyComponent (Scheme.Hom.deRhamAlgebras f) p q) := by
+    IsZero (hodgeCohomologyComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) p q) := by
   rcases h with hp | hq
   · exact isZero_hodgeCohomologyComponent_of_smoothOfRelativeDimension f 0
       (Nat.pos_of_ne_zero hp) q
@@ -242,12 +242,12 @@ theorem isZero_hodgeCohomologyComponent_of_isIso {p : ℕ} {q : ℤ} (h : p ≠ 
 sending `c` to the class of the degree-zero form `f^♯(c) · 1` is bijective. -/
 theorem bijective_hodgeSectionClass_of_isIso :
     Function.Bijective (fun c : k =>
-      hodgeSectionClass (Scheme.Hom.deRhamAlgebras f) 0
-        (show globalForms (Scheme.Hom.deRhamAlgebras f) 0 from
+      hodgeSectionClass (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) 0
+        (show globalForms (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) 0 from
           (show X.sheaf.obj.obj (op ⊤) from
             (f.app ⊤).hom ((Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom c)) •
-            (Scheme.Hom.deRhamAlgebras f).exterior.one.eval (op ⊤))) :=
-  (bijective_hodgeSectionClass_smul_one (Scheme.Hom.deRhamAlgebras f)).comp
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f).exterior.one.eval (op ⊤))) :=
+  (bijective_hodgeSectionClass_smul_one (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)).comp
     ((ConcreteCategory.bijective_of_isIso (f.app ⊤)).comp
       (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (CommRingCat.of k)).inv))
 

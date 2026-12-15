@@ -43,11 +43,13 @@ trivialisations on different test schemes can be compared.
 * [Stacks Project, Tag 0D28](https://stacks.math.columbia.edu/tag/0D28)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂
 
@@ -65,16 +67,17 @@ theorem exists_mapIso_eq (G : C ⥤ D) {P Q : C}
   obtain ⟨φ', hφ'⟩ := h₂ τ.inv
   simp only at hφ hφ'
   refine ⟨⟨φ, φ', h₃ ?_, h₄ ?_⟩, Iso.ext hφ⟩
-  · simp only [Functor.map_comp, hφ, hφ', Iso.hom_inv_id, Functor.map_id]
-  · simp only [Functor.map_comp, hφ, hφ', Iso.inv_hom_id, Functor.map_id]
+  · simp only [Functor.map_comp, hφ, hφ', Iso.hom_inv_id, CategoryTheory.Functor.map_id]
+  · simp only [Functor.map_comp, hφ, hφ', Iso.inv_hom_id, CategoryTheory.Functor.map_id]
 
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space.PicardSituation
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {s : PicardSituation B S hS} (σ : s.base ⟶ s.X) (hσ : σ ≫ s.f = 𝟙 s.base)
 
 /-- The section square `g ≫ σ_T = σ_U ≫ X_g`, in the orientation the restrictions use. -/
@@ -164,7 +167,7 @@ theorem exists_isNormalized (hV : IsIso (s.structureSheafMap V))
     ∃ ψ, IsNormalized σ hσ R α₁ α₂ a₁ a₂ w hw₁ hw₂ ψ := by
   set τ := restrictPullbackIso (spaceMap a₁) (spaceMap_comp_baseChangeSection σ hσ a₁) hw₁ α₁ ≪≫
     (restrictPullbackIso (spaceMap a₂) (spaceMap_comp_baseChangeSection σ hσ a₂) hw₂ α₂).symm
-  obtain ⟨ψ, hψ⟩ := Functor.exists_mapIso_eq (modulePullback B S hS (baseChangeSection σ hσ V))
+  obtain ⟨ψ, hψ⟩ := CategoryTheory.Functor.exists_mapIso_eq (modulePullback B S hS (baseChangeSection σ hσ V))
     (bijective_sectionPullback_map σ hσ hV hL₁ ψ₀).2
     (bijective_sectionPullback_map σ hσ hV hL₂ ψ₀.symm).2
     (bijective_sectionPullback_map σ hσ hV hL₁ (Iso.refl _)).1
@@ -255,3 +258,4 @@ end Calculus
 end AlgebraicGeometry.Space.PicardSituation
 
 end
+end Stacks

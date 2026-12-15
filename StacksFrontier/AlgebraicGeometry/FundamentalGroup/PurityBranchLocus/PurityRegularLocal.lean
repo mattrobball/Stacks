@@ -100,21 +100,21 @@ public theorem etale_of_isNormalRing_of_two_le_ringKrullDim
       (Spec.map (CommRingCat.ofHom (algebraMap A B))) (Stacks.puncturedSpectrum A)]
     exact (MorphismProperty.cancel_left_of_respectsIso (P := @Etale) _ _).mpr hetale
   -- `B` as an object of the category of [Stacks, Tag 0BM9].
-  let BB : NormalPurity.NormalFiniteEtaleAwayAlgebra A :=
+  let BB : AlgebraicGeometry.NormalPurity.NormalFiniteEtaleAwayAlgebra A :=
     ⟨CommAlgCat.of A B, ⟨inferInstance, hB, inferInstance, hetB⟩⟩
   obtain ⟨F, hF, ⟨nat⟩⟩ :=
-    NormalPurity.globalSections_isEquivalence_normalFiniteEtaleAwayAlgebra A hA hdim
+    AlgebraicGeometry.NormalPurity.globalSections_isEquivalence_normalFiniteEtaleAwayAlgebra A hA hdim
   let : F.IsEquivalence := hF
   obtain ⟨V, ⟨e⟩⟩ := Functor.EssSurj.mem_essImage F BB
   have : IsFinite V.unop.hom := V.unop.prop.1
   have : Etale V.unop.hom := V.unop.prop.2
-  let : Algebra A Γ(V.unop.left, ⊤) := NormalPurity.globalSectionsAlgebra A V.unop
+  let : Algebra A Γ(V.unop.left, ⊤) := AlgebraicGeometry.NormalPurity.globalSectionsAlgebra A V.unop
   obtain ⟨-, hetΓ⟩ :=
-    (NormalPurity.exists_finiteEtale_extension_iff_globalSections_finiteEtale A hA hdim
+    (AlgebraicGeometry.NormalPurity.exists_finiteEtale_extension_iff_globalSections_finiteEtale A hA hdim
       V.unop.left V.unop.hom).mp
       (exists_isPullback_of_mem_essImage _ V.unop
-        ((purityAtRegularLocalRings A hdim).mem_essImage V.unop))
-  have : Algebra.Etale A ↑((NormalPurity.globalSections A).obj V) := hetΓ
+        ((AlgebraicGeometry.purityAtRegularLocalRings A hdim).mem_essImage V.unop))
+  have : Algebra.Etale A ↑((AlgebraicGeometry.NormalPurity.globalSections A).obj V) := hetΓ
   exact Algebra.Etale.of_equiv (R := A)
     (CommAlgCat.algEquivOfIso ((nat.app V).symm ≪≫ (ObjectProperty.ι _).mapIso e))
 
@@ -129,6 +129,6 @@ add_to_stacks 0BMA "clause (1) of the tag, at every `d ≥ 2`: for every regular
   `2 ≤ ringKrullDim A`, `AlgebraicGeometry.HasPurity A`, i.e. essential surjectivity of
   `FÉt_{Spec A} ⟶ FÉt_U` for `U` the punctured spectrum, which is the source's definition of purity
   for `(A, 𝔪)`."
-  AlgebraicGeometry.purityAtRegularLocalRings
+  Stacks.AlgebraicGeometry.purityAtRegularLocalRings
 
 end

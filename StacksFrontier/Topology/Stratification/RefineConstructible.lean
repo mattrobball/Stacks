@@ -71,6 +71,7 @@ are constructible, and, for the pointwise order on `Fin m → Bool`, satisfy the
 
 @[expose] public section
 
+namespace Stacks
 open Set
 
 variable {X : Type*} [TopologicalSpace X]
@@ -465,3 +466,4 @@ theorem exists_finiteStratification_refining_constructible
     }, cellOf_isConstructible U hOpen hRetro,
     fun k => exists_iUnion_cellOf_of_mem_closure U (T k) (hClosure k)⟩
 
+end Stacks

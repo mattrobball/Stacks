@@ -58,9 +58,9 @@ universe u
 
 section FourField
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   (h : Stacks.Sheaves.RingedToposModules.RingedToposHom
-    (RingedSite.ringedTopos X) (RingedSite.ringedTopos Y))
+    (AlgebraicGeometry.RingedSite.ringedTopos X) (AlgebraicGeometry.RingedSite.ringedTopos Y))
   (F G : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
 
 /-- The pullback of sheaves of modules of Stacks 03D6 part (2) along a four-field morphism of
@@ -73,7 +73,7 @@ def modulesPullback :
     SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) ⥤
       SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) :=
   Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules
-    (X := RingedSite.ringedTopos X) (Y := RingedSite.ringedTopos Y) h
+    (X := AlgebraicGeometry.RingedSite.ringedTopos X) (Y := AlgebraicGeometry.RingedSite.ringedTopos Y) h
 
 /-- The pullback of the evaluation morphism of `Hom_{O_Y}(F, G)` along a four-field morphism of
 ringed topoi, read as a morphism out of the tensor product of the pullbacks through the
@@ -114,7 +114,7 @@ presentation `AlgebraicGeometry.RingedToposHom.toModulesHom` produces and
 `AlgebraicGeometry.RingedSite.localizationMorphism`. -/
 theorem isIso_modulesPullbackInternalHomMap_of_eq
     {h' : Stacks.Sheaves.RingedToposModules.RingedToposHom
-      (RingedSite.ringedTopos X) (RingedSite.ringedTopos Y)}
+      (AlgebraicGeometry.RingedSite.ringedTopos X) (AlgebraicGeometry.RingedSite.ringedTopos Y)}
     (e : h = h') (hiso : IsIso (modulesPullbackInternalHomMap h' F G)) :
     IsIso (modulesPullbackInternalHomMap h F G) :=
   Eq.mpr (congrArg (fun k ↦ IsIso (modulesPullbackInternalHomMap k F G)) e) hiso
@@ -123,8 +123,8 @@ end FourField
 
 section TwoField
 
-variable {X Y : RingedSite.{u, u, u}}
-  (φ : RingedToposHom (RingedSite.ringedTopos X) (RingedSite.ringedTopos Y))
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
+  (φ : AlgebraicGeometry.RingedToposHom (AlgebraicGeometry.RingedSite.ringedTopos X) (AlgebraicGeometry.RingedSite.ringedTopos Y))
   (F G : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
 
 /-- The pullback of the evaluation morphism along a two-field morphism of ringed topoi is the
@@ -143,7 +143,7 @@ theorem toposPullbackInternalHomMap_eq_modulesPullbackInternalHomMap :
 
 /-- At the morphism of ringed topoi of a morphism of ringed sites, the canonical map at the
 four-field morphism is the canonical map of Stacks 0GMX. -/
-theorem modulesPullbackInternalHomMap_ringedToposHom (f : RingedSite.Hom X Y) :
+theorem modulesPullbackInternalHomMap_ringedToposHom (f : AlgebraicGeometry.RingedSite.Hom X Y) :
     modulesPullbackInternalHomMap f.ringedToposHom.toModulesHom F G =
       pullbackInternalHomMap f F G :=
   rfl

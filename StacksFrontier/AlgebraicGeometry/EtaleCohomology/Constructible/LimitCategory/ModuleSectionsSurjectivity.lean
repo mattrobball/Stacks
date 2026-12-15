@@ -28,11 +28,13 @@ section of its underlying abelian sheaf.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (Λ : Type (u + 1)) [CommRing Λ]
   [∀ (S T : B.Scheme) (f : T ⟶ S),
@@ -66,7 +68,7 @@ def smallEtaleForget₂PullbackHom {S T : B.Scheme} (f : T ⟶ S)
   letI : (SmallEtale.topology B T.obj T.property).HasSheafCompose
       (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1}) :=
     Stacks.ModuleSheaf.hasSheafCompose_forget₂.{u + 1} Λ _
-  (smallEtaleBaseChange B f).sheafPullbackSheafComposeHom (ModuleCat.{u + 1} Λ)
+  (CategoryTheory.Functor.sheafPullbackSheafComposeHom (smallEtaleBaseChange B f)) (ModuleCat.{u + 1} Λ)
     (SmallEtale.topology B S.obj S.property) (SmallEtale.topology B T.obj T.property)
     (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1}) F
 
@@ -100,7 +102,7 @@ instance isIso_smallEtaleForget₂PullbackHom {S T : B.Scheme} (f : T ⟶ S)
     let := hasColimitsOfShape_of_essentiallySmall.{u + 1}
       (CostructuredArrow (smallEtaleBaseChange B f).op Y) AddCommGrpCat.{u + 1}
     infer_instance
-  exact Functor.isIso_sheafPullbackSheafComposeHom _ _ _ _ _ F
+  exact CategoryTheory.Functor.isIso_sheafPullbackSheafComposeHom _ _ _ _ _ F
 
 /-- **The unit equation of the comparison with the underlying abelian sheaves.** -/
 theorem unit_comp_map_smallEtaleForget₂PullbackHom {S T : B.Scheme} (f : T ⟶ S)
@@ -119,7 +121,7 @@ theorem unit_comp_map_smallEtaleForget₂PullbackHom {S T : B.Scheme} (f : T ⟶
   let : (SmallEtale.topology B T.obj T.property).HasSheafCompose
       (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1}) :=
     Stacks.ModuleSheaf.hasSheafCompose_forget₂.{u + 1} Λ _
-  exact Functor.unit_comp_pushforward_map_sheafPullbackSheafComposeHom _ _ _ _ _ F
+  exact CategoryTheory.Functor.unit_comp_pushforward_map_sheafPullbackSheafComposeHom _ _ _ _ _ F
 
 /-- Passing to underlying abelian sheaves commutes with direct image on the nose. -/
 abbrev smallEtaleForget₂PushforwardHom {S T : B.Scheme} (f : T ⟶ S) :
@@ -168,7 +170,7 @@ theorem smallEtaleStageLeg_forget₂ {X Y Z : B.Scheme} (f : X ⟶ Y) (g : Y ⟶
       smallEtaleStageLeg B AddCommGrpCat.{u + 1} f g h e ((smallEtaleForget₂ B Λ Z).obj G) ≫
         (smallEtaleSheafPushforward B AddCommGrpCat.{u + 1} f).map
           (smallEtaleForget₂PullbackHom B Λ h G) :=
-  Adjunction.unitCharacterized_transport (smallEtaleSheafAdjunction B AddCommGrpCat.{u + 1} g)
+  CategoryTheory.Adjunction.unitCharacterized_transport (smallEtaleSheafAdjunction B AddCommGrpCat.{u + 1} g)
     (smallEtaleSheafAdjunction B AddCommGrpCat.{u + 1} h)
     (smallEtalePushforwardCompHom B AddCommGrpCat.{u + 1} f g h e)
     (smallEtaleSheafAdjunction B (ModuleCat.{u + 1} Λ) g)
@@ -208,7 +210,7 @@ a stage `X_i` and `U` a quasi-compact and quasi-separated object of that site. E
 leg `AlgebraicGeometry.smallEtaleStageLeg` of a section of `f_{ji}⁻¹G` over `U ×_{X_i} X_j` for
 some `j ≥ i`. -/
 theorem exists_smallEtaleStageLeg_eq_module (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e))) {i : I}
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e))) {i : I}
     (G : Sheaf (SmallEtale.topology B (Dg.obj (op i)).obj (Dg.obj (op i)).property)
       (ModuleCat.{u + 1} Λ))
     (U : SmallEtale B (Dg.obj (op i)).obj (Dg.obj (op i)).property)
@@ -265,3 +267,4 @@ theorem exists_smallEtaleStageLeg_eq_module (hc : IsLimit c)
 end Limit
 
 end AlgebraicGeometry
+end Stacks

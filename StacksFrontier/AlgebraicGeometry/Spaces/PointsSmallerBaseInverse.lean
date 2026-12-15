@@ -41,18 +41,20 @@ of the equivalence, so that the point of `X` attached to a section of `X_V` can 
 * [Stacks Project, Tag 04SG](https://stacks.math.columbia.edu/tag/04SG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 
-variable (B : BigFppfSite.{u}) (V S : Scheme.{u}) (hV : B.Contains V) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (V S : AlgebraicGeometry.Scheme.{u}) (hV : B.Contains V) (hS : B.Contains S)
   (g : B.obj hV ⟶ B.obj hS)
 
 /-- The morphism of the big fppf site of `S` from an object `T` to `Over.mk (ψ ≫ g)`, for a
@@ -76,11 +78,11 @@ that section, restricted along the identity of `T`. -/
 noncomputable def smallerBaseInverseRelocalizeEquiv
     (X : Over (yoneda.obj (Over.mk g) : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u))
     (T : (BigFppfOver B S hS)ᵒᵖ) :
-    ((OverShriek.relocalizePresheafFunctor g).obj
+    ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj
         ((smallerBasePresheafEquivalence B V S hV hS g).inverse.obj X)).obj T ≃ X.left.obj T :=
     { toFun := fun y => X.left.map
-        (smallerBaseFactorHom B V S hV hS g (OverShriek.relocalizeFactors g _ y)).op y.val.2.val
-      invFun := fun t => OverShriek.relocalizeMk g _ (X.hom.app T t).left
+        (smallerBaseFactorHom B V S hV hS g (CategoryTheory.OverShriek.relocalizeFactors g _ y)).op y.val.2.val
+      invFun := fun t => CategoryTheory.OverShriek.relocalizeMk g _ (X.hom.app T t).left
         ⟨X.left.map (smallerBaseFactorHomInv B V S hV hS g (Over.w (X.hom.app T t))).op t,
           (NatTrans.naturality_apply X.hom
             (smallerBaseFactorHomInv B V S hV hS g (Over.w (X.hom.app T t))).op t).trans
@@ -101,7 +103,7 @@ noncomputable def smallerBaseInverseRelocalizeEquiv
             (smallerBaseFactorHom B V S hV hS g hψ0).op s.val)).left : Over (B.obj hV)) ⟶
             Over.mk ψ := Over.homMk (𝟙 _) ((Category.id_comp ψ).trans hψ'.symm)
         apply Subtype.ext
-        refine Eq.trans ?_ (OverShriek.sigmaMk_eq_self _ s e rfl)
+        refine Eq.trans ?_ (CategoryTheory.OverShriek.sigmaMk_eq_self _ s e rfl)
         refine congrArg (Sigma.mk _) (Subtype.ext ?_)
         refine (X.left.map_comp_apply
           (smallerBaseFactorHom B V S hV hS g hψ0).op _ s.val).symm.trans
@@ -124,7 +126,7 @@ attaches to a presheaf `X` over the representable presheaf of `g` is `X` again, 
 bijections `AlgebraicGeometry.Space.smallerBaseInverseRelocalizeEquiv`. -/
 noncomputable def smallerBaseInverseRelocalizeIso
     (X : Over (yoneda.obj (Over.mk g) : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)) :
-    (OverShriek.relocalizePresheafFunctor g).obj
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj
         ((smallerBasePresheafEquivalence B V S hV hS g).inverse.obj X) ≅ X.left :=
   NatIso.ofComponents (fun T => (smallerBaseInverseRelocalizeEquiv B V S hV hS g X T).toIso)
     (by
@@ -143,11 +145,11 @@ identity of the underlying scheme. -/
 theorem smallerBaseInverseRelocalizeIso_hom_app
     (X : Over (yoneda.obj (Over.mk g) : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u))
     {T : (BigFppfOver B S hS)ᵒᵖ}
-    (y : ((OverShriek.relocalizePresheafFunctor g).obj
+    (y : ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj
       ((smallerBasePresheafEquivalence B V S hV hS g).inverse.obj X)).obj T) :
     (smallerBaseInverseRelocalizeIso B V S hV hS g X).hom.app T y =
       X.left.map
-        (smallerBaseFactorHom B V S hV hS g (OverShriek.relocalizeFactors g _ y)).op y.val.2.val :=
+        (smallerBaseFactorHom B V S hV hS g (CategoryTheory.OverShriek.relocalizeFactors g _ y)).op y.val.2.val :=
   rfl
 
 /-- **The points of a presheaf over a smaller base.** For a presheaf `X` on the big fppf site of
@@ -184,3 +186,4 @@ theorem isClosed_preimage_pointsSmallerBaseInverseHomeomorph_iff
 end AlgebraicGeometry.Space
 
 end
+end Stacks

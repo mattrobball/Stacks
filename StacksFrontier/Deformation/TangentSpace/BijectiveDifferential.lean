@@ -52,7 +52,8 @@ is exactly bijectivity of the Tag 06II differential.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace Deformation
 
@@ -256,3 +257,4 @@ public theorem hasBijectiveDifferential_iff_differential_bijective
     fun h => ⟨pushforwards, hbijiff.mpr h⟩⟩
 
 end Deformation
+end Stacks

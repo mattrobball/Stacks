@@ -115,6 +115,7 @@ the chartwise descriptions of modules on an algebraic space (Tags 03LY, 03LZ, 03
 * [Stacks Project, Tag 0GWL](https://stacks.math.columbia.edu/tag/0GWL)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite
@@ -334,7 +335,7 @@ noncomputable def rhoIdRetraction (U : C) :
 lemma rho_id_comp_retraction (U : C) : D.rho (𝟙 U) ≫ D.rhoIdRetraction U = 𝟙 _ := by
   rw [rho, rhoIdRetraction, Category.assoc, ← Category.assoc (D.isoApp (𝟙 U) (top U)),
     D.isoApp_isoAppInv, Category.id_comp, ← Functor.map_comp, ← op_comp, IsIso.inv_hom_id,
-    op_id, Functor.map_id]
+    op_id, CategoryTheory.Functor.map_id]
 
 /-- `ρ_{𝟙 U}` is a monomorphism, being a split monomorphism. -/
 instance mono_rho_id (U : C) : Mono (D.rho (𝟙 U)) :=
@@ -461,7 +462,7 @@ lemma GlueingData.isIso_of_isIso_app {D E : GlueingData.{w} J} (α : D ⟶ E)
   refine ⟨⟨{ app := fun U => inv (α.app U), w := fun {V U} f => ?_ }, ?_, ?_⟩⟩
   · have hα := α.w f
     rw [IsIso.eq_comp_inv, Category.assoc, ← hα, ← Category.assoc, ← Functor.map_comp,
-      IsIso.inv_hom_id, Functor.map_id, Category.id_comp]
+      IsIso.inv_hom_id, CategoryTheory.Functor.map_id, Category.id_comp]
   · exact GlueingData.hom_ext fun U => IsIso.hom_inv_id (α.app U)
   · exact GlueingData.hom_ext fun U => IsIso.inv_hom_id (α.app U)
 
@@ -483,7 +484,7 @@ def canonicalGlueingData (F : Sheaf J (Type w)) : GlueingData.{w} J where
       Sheaf.pushforwardOverMapIso_hom_hom_app]
     simp only [Over.map_obj_left, TypeCat.Fun.toFun_apply, Over.mapComp, Functor.comp_obj,
       NatIso.ofComponents_hom_app, Functor.sheafPushforwardContinuous_obj_obj_map, Over.forget_obj,
-      Quiver.Hom.unop_op, Over.forget_map, Over.isoMk_hom_left, Iso.refl_hom, op_id, Functor.map_id]
+      Quiver.Hom.unop_op, Over.forget_map, Over.isoMk_hom_left, Iso.refl_hom, op_id, CategoryTheory.Functor.map_id]
     rfl
 
 /-- **The canonical-glueing-data functor** `Sh(C) ⥤ (absolute glueing data)`. -/
@@ -1195,3 +1196,4 @@ end Modules
 end CategoryTheory.SiteGlueing
 
 end
+end Stacks

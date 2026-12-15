@@ -101,8 +101,8 @@ public inductive SurfacePointBlowupChain (X : Scheme.{u}) : ∀ Y : Scheme.{u}, 
   | step {W : Scheme.{u}} {h : W ⟶ X} (hh : SurfacePointBlowupChain X W h) (w : W)
       (hw : IsClosed ({w} : Set W)) (hdim : ringKrullDim (W.presheaf.stalk w) = 2) :
       SurfacePointBlowupChain X
-        (blowUp (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))
-        (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩) ≫ h)
+        (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))
+        (AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩) ≫ h)
 
 namespace SurfacePointBlowupChain
 
@@ -126,14 +126,14 @@ public theorem comp {X Y Z : Scheme.{u}} {f : Y ⟶ X} {g : Z ⟶ Y}
 
 /-- A chain of blowups at two-dimensional closed points of a Noetherian scheme has Noetherian
 source. -/
-public theorem isNoetherian {X Y : Scheme.{u}} [IsNoetherian X] {f : Y ⟶ X}
-    (hf : SurfacePointBlowupChain X Y f) : IsNoetherian Y :=
+public theorem isNoetherian {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {f : Y ⟶ X}
+    (hf : SurfacePointBlowupChain X Y f) : AlgebraicGeometry.IsNoetherian Y :=
   isNoetherian_of_pointBlowupChain hf.toPointBlowupChain
 
 /-- A chain of blowups at two-dimensional closed points of a regular Noetherian scheme of
 dimension two has source again regular of dimension two. One step is the global form of
 [Stacks, Tag 0AGR]. -/
-public theorem isRegular {X Y : Scheme.{u}} [IsNoetherian X] {f : Y ⟶ X}
+public theorem isRegular {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {f : Y ⟶ X}
     (hf : SurfacePointBlowupChain X Y f) (hX : AlgebraicGeometry.IsRegular X)
     (hdim : topologicalKrullDim X = 2) :
     AlgebraicGeometry.IsRegular Y ∧ topologicalKrullDim Y = 2 := by
@@ -141,7 +141,7 @@ public theorem isRegular {X Y : Scheme.{u}} [IsNoetherian X] {f : Y ⟶ X}
   | refl => exact ⟨hX, hdim⟩
   | step hh w hw _ ih =>
       have := hh.isNoetherian
-      exact isRegular_and_topologicalKrullDim_blowUp_vanishingIdeal_singleton _ ih.1 ih.2 w hw
+      exact AlgebraicGeometry.isRegular_and_topologicalKrullDim_blowUp_vanishingIdeal_singleton _ ih.1 ih.2 w hw
 
 /-- The inverse image of an effective Cartier divisor along a chain of blowups at two-dimensional
 closed points is an effective Cartier divisor. -/
@@ -208,10 +208,10 @@ public theorem exists_surfacePointBlowupChain_isEffectiveCartierDivisor
     obtain ⟨d, S', J', hsplit, hS'closed, hS'reg, hS'dim, hJ'supp, -, hlt⟩ :=
       CartierDescent.pointBlowupColengthDescent X T I hclosed hregular hdim hI x hx hxclosed M hM
     obtain ⟨Y, g, hchain, hcartier⟩ :=
-      ih (totalColength J' S') (hm ▸ hlt) (blowUp M) S' hS'closed hS'reg hS'dim J' hJ'supp rfl
-    have hbase : SurfacePointBlowupChain X (blowUp M) (blowUpToBase M) := by
+      ih (totalColength J' S') (hm ▸ hlt) (AlgebraicGeometry.blowUp M) S' hS'closed hS'reg hS'dim J' hJ'supp rfl
+    have hbase : SurfacePointBlowupChain X (AlgebraicGeometry.blowUp M) (AlgebraicGeometry.blowUpToBase M) := by
       simpa using (SurfacePointBlowupChain.refl (X := X)).step x hxclosed (hdim x hxT)
-    refine ⟨Y, g ≫ blowUpToBase M, hbase.comp hchain, ?_⟩
+    refine ⟨Y, g ≫ AlgebraicGeometry.blowUpToBase M, hbase.comp hchain, ?_⟩
     rw [Scheme.IdealSheafData.comap_comp, ← hsplit]
     exact isEffectiveCartierDivisor_comap_mul hchain
       (Stacks.Divisors.isEffectiveCartierDivisor_pow
@@ -223,7 +223,7 @@ irreducible component of `X`. Then there is a sequence of blowups at closed poin
 two-dimensional local rings along which the inverse image of `Z` becomes an effective Cartier
 divisor. -/
 public theorem exists_surfacePointBlowupChain_comap_isEffectiveCartierDivisor
-    (X : Scheme.{u}) [IsNoetherian X] (hX : AlgebraicGeometry.IsRegular X)
+    (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (hX : AlgebraicGeometry.IsRegular X)
     (hdim : topologicalKrullDim X = 2) (Z : X.IdealSheafData)
     (hZ : IsNowhereDense (Z.support : Set X)) :
     ∃ (Y : Scheme.{u}) (f : Y ⟶ X), SurfacePointBlowupChain X Y f ∧
@@ -268,23 +268,23 @@ reduced: away from the subscheme it is isomorphic to the subscheme, and at a poi
 subscheme it is the blowup of the subscheme there ([Stacks, Tag 080E]), which is reduced
 ([Stacks, Tag 0808]). -/
 private theorem isReduced_subscheme_transformIdeal {X : Scheme.{u}} (I : X.IdealSheafData)
-    [IsReduced I.subscheme] (p : X) (hp : IsClosed ({p} : Set X)) :
-    IsReduced (transformIdeal I p hp).subscheme := by
+    [AlgebraicGeometry.IsReduced I.subscheme] (p : X) (hp : IsClosed ({p} : Set X)) :
+    AlgebraicGeometry.IsReduced (AlgebraicGeometry.transformIdeal I p hp).subscheme := by
   by_cases hIp : p ∈ I.support
   · obtain ⟨y, rfl⟩ : ∃ y : I.subscheme, I.subschemeι y = p := ⟨⟨p, hIp⟩, rfl⟩
     have hy : IsClosed ({y} : Set I.subscheme) :=
-      isClosed_singleton_of_subschemeι_eq I hp y rfl
-    obtain ⟨d⟩ := nonempty_transformIdeal_subscheme_iso_blowUp I y hy hp
+      AlgebraicGeometry.isClosed_singleton_of_subschemeι_eq I hp y rfl
+    obtain ⟨d⟩ := AlgebraicGeometry.nonempty_transformIdeal_subscheme_iso_blowUp I y hy hp
     exact isReduced_of_isOpenImmersion d.hom
-  · obtain ⟨e⟩ := nonempty_transformIdeal_subscheme_iso_self I p hp
-      (transformToCurve_isIso_of_notMem_support I p hp hIp)
+  · obtain ⟨e⟩ := AlgebraicGeometry.nonempty_transformIdeal_subscheme_iso_self I p hp
+      (AlgebraicGeometry.transformToCurve_isIso_of_notMem_support I p hp hIp)
     exact isReduced_of_isOpenImmersion e.hom
 
 /-- **One blowup at a two-dimensional closed point of a regular Noetherian surface.** If every
 one-dimensional irreducible component of a closed subscheme `E` admits a chain of blowups at
 closed points with regular source, then so does every one-dimensional irreducible component of the
 inverse image of `E` under the blowup at a closed point with two-dimensional local ring. -/
-private theorem resolvable_componentIdeal_comap_blowUp {W : Scheme.{u}} [IsNoetherian W]
+private theorem resolvable_componentIdeal_comap_blowUp {W : Scheme.{u}} [AlgebraicGeometry.IsNoetherian W]
     (hW : AlgebraicGeometry.IsRegular W) (hdimW : topologicalKrullDim W = 2) (w : W)
     (hw : IsClosed ({w} : Set W)) (hdim : ringKrullDim (W.presheaf.stalk w) = 2)
     (E : W.IdealSheafData)
@@ -293,13 +293,13 @@ private theorem resolvable_componentIdeal_comap_blowUp {W : Scheme.{u}} [IsNoeth
       ∃ (P : Scheme.{u}) (g : P ⟶ (componentIdeal E C).subscheme),
         PointBlowupChain (componentIdeal E C).subscheme Set.univ P g ∧
           AlgebraicGeometry.IsRegular P)
-    (C : irreducibleComponents (E.comap (blowUpToBase
+    (C : irreducibleComponents (E.comap (AlgebraicGeometry.blowUpToBase
       (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)))).subscheme)
-    (hC : topologicalKrullDim (componentIdeal (E.comap (blowUpToBase
+    (hC : topologicalKrullDim (componentIdeal (E.comap (AlgebraicGeometry.blowUpToBase
       (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)))) C).subscheme = 1) :
-    ∃ (P : Scheme.{u}) (g : P ⟶ (componentIdeal (E.comap (blowUpToBase
+    ∃ (P : Scheme.{u}) (g : P ⟶ (componentIdeal (E.comap (AlgebraicGeometry.blowUpToBase
         (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)))) C).subscheme),
-      PointBlowupChain (componentIdeal (E.comap (blowUpToBase
+      PointBlowupChain (componentIdeal (E.comap (AlgebraicGeometry.blowUpToBase
           (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)))) C).subscheme
         Set.univ P g ∧ AlgebraicGeometry.IsRegular P := by
   obtain hmax | ⟨C', hC'⟩ :=
@@ -307,26 +307,26 @@ private theorem resolvable_componentIdeal_comap_blowUp {W : Scheme.{u}} [IsNoeth
   · have hreg := isRegular_subscheme_vanishingIdeal_of_isExceptionalFibreComponent w hw hW hdimW
       hdim _ hmax
     have hv : Scheme.IdealSheafData.vanishingIdeal
-        (componentIdeal (E.comap (blowUpToBase
+        (componentIdeal (E.comap (AlgebraicGeometry.blowUpToBase
           (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)))) C).support =
-        componentIdeal (E.comap (blowUpToBase
+        componentIdeal (E.comap (AlgebraicGeometry.blowUpToBase
           (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)))) C := by
       rw [componentIdeal]
       exact congrArg Scheme.IdealSheafData.vanishingIdeal
         (Closeds.ext (Scheme.IdealSheafData.coe_support_vanishingIdeal _))
     rw [hv] at hreg
     exact ⟨_, 𝟙 _, .refl, hreg⟩
-  · have hint : IsIntegral (componentIdeal E C').subscheme := isIntegral_componentIdeal E C'
+  · have hint : AlgebraicGeometry.IsIntegral (componentIdeal E C').subscheme := isIntegral_componentIdeal E C'
     have := isReduced_subscheme_transformIdeal (componentIdeal E C') w hw
-    have heq : componentIdeal (E.comap (blowUpToBase
+    have heq : componentIdeal (E.comap (AlgebraicGeometry.blowUpToBase
         (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)))) C =
-        transformIdeal (componentIdeal E C') w hw := by
+        AlgebraicGeometry.transformIdeal (componentIdeal E C') w hw := by
       rw [hC']
       exact reducedStrictTransform_eq_transformIdeal (componentIdeal E C') w hw
     rw [heq] at hC ⊢
     have hdimC' : topologicalKrullDim (componentIdeal E C').subscheme = 1 :=
       topologicalKrullDim_eq_one_of_transformIdeal (componentIdeal E C') w hw hC
-    exact exists_pointBlowupChain_isRegular_transformIdeal (componentIdeal E C') hint hdimC'
+    exact AlgebraicGeometry.exists_pointBlowupChain_isRegular_transformIdeal (componentIdeal E C') hint hdimC'
       (hE C' hdimC') w hw
 
 /-- **Inheritance of resolvability along a chain of blowups at two-dimensional points.** Let `X`
@@ -340,7 +340,7 @@ A component of the inverse image under one blowup is either a component of the e
 which is regular (part (1) of [Stacks, Tag 0AGQ]), or the strict transform of a component of `E`,
 to which the condition passes. -/
 public theorem resolvable_componentIdeal_comap_of_surfacePointBlowupChain
-    {X V : Scheme.{u}} [IsNoetherian X] (hX : AlgebraicGeometry.IsRegular X)
+    {X V : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (hX : AlgebraicGeometry.IsRegular X)
     (hdim : topologicalKrullDim X = 2) {f : V ⟶ X} (hf : SurfacePointBlowupChain X V f)
     (E : X.IdealSheafData)
     (hE : ∀ C : irreducibleComponents E.subscheme,

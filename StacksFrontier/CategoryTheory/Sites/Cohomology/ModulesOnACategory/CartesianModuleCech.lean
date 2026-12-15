@@ -339,7 +339,7 @@ end PowerSections
 
 section CechVanishing
 
-open Stacks.CechSite Stacks.Descent AlgebraicTopology
+open Stacks.CechSite Stacks.Descent _root_.AlgebraicTopology
 
 variable [HasFiniteLimits C]
 
@@ -382,7 +382,7 @@ map `O(A) → O(Z)`.** -/
 noncomputable def sectionsTerminalArrowIso {Z : C} (h : Z ⟶ A) :
     letI := (O.map h.op).hom.toAlgebra
     sectionsTerminalArrow (Over.mk h) (sliceAlgebras O A) ≅
-      algebraMapArrow (O.obj (op A)) (O.obj (op Z)) :=
+      AlgebraicTopology.algebraMapArrow (O.obj (op A)) (O.obj (op Z)) :=
   letI := (O.map h.op).hom.toAlgebra
   letI : Algebra (ULift.{r} (O.obj (op A))) (O.obj (op Z)) := sliceAlgebra O A (Over.mk h)
   Arrow.isoMk ((isInitialSliceAlgebraObj O A (⊤_ (Over A))).uniqueUpToIso

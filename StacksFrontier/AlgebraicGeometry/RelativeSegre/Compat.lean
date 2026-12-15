@@ -207,7 +207,7 @@ theorem comp_fromOfGlobalSections_segre {T : Scheme.{u}}
         (map_irrelevant_segreΓ H G hU a b) =
       Proj.fromOfGlobalSections ((alg (tens H G)).grading U)
         ((fn s).comp (segreRingHom H G hU a b)) (map_irrelevant_fn_segre H G hU a b s) :=
-  Proj.comp_fromOfGlobalSections _ s _ _ _
+  AlgebraicGeometry.Proj.comp_fromOfGlobalSections _ s _ _ _
 
 end Pullback
 
@@ -303,7 +303,7 @@ theorem pieceSegre_compat_sameBase (a a' : (alg H).grading U 1) (b b' : (alg G).
   rw [pieceSegre, pieceSegre, ← Category.assoc, ← Category.assoc,
     comp_fromOfGlobalSections_segre, comp_fromOfGlobalSections_segre]
   congr 1
-  refine Proj.fromOfGlobalSections_congr_unit _ _ _ u ?_ _ _
+  refine AlgebraicGeometry.Proj.fromOfGlobalSections_congr_unit _ _ _ u ?_ _ _
   refine eq_pow_mul_of_generators (tens H G) hU _ _ _ (fun r => ?_) (fun m => ?_)
   · simp only [RingHom.comp_apply, segreRingHom_strHom]
     rw [fn_algebraMap, fn_algebraMap, ← hρA, ← hρA', fn_comp_SpecMap, fn_comp_SpecMap]

@@ -59,7 +59,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-open TensorProduct
+open _root_.TensorProduct
 
 /-- `Spec` of an algebra map is étale exactly when the algebra is étale. -/
 private theorem etale_spec_map_algebraMap_iff {R S : Type u} [CommRing R] [CommRing S]

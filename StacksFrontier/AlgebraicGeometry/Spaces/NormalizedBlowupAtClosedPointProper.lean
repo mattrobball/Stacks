@@ -54,17 +54,19 @@ inside the proof rather than assumed.
 * [Stacks Project, Tag 084Q](https://stacks.math.columbia.edu/tag/084Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A closed subspace of a locally Noetherian algebraic space is of finite presentation.**  If
 `X` has a surjective étale chart by a locally Noetherian scheme, the inclusion of every closed
@@ -76,15 +78,15 @@ the inclusion by Stacks 084Q read on a surjective étale chart,
 `AlgebraicGeometry.Space.isFinitePresentation_iff_fg_ker_of_surjectiveEtaleChart`. -/
 theorem isFinitePresentation_ι_of_hasEtaleLocalProperty_isLocallyNoetherian
     (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces B S hS X.obj)
-    (hLN : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T)) :
+    (hLN : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)) :
     IsFinitePresentation B S hS Z.val.ι := by
   obtain ⟨V, b, hbSurj, hbEtale, hV⟩ := hLN
   refine (isFinitePresentation_iff_fg_ker_of_surjectiveEtaleChart B S hS
     (Z := ⟨Z.val.toFunctor, Z.property.1⟩) (X := X) (ObjectProperty.homMk Z.val.ι) Z.property.2
     hbEtale hbSurj).2 fun A => ?_
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) := hV
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) := hV
   have : IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, A.val) :=
-    IsLocallyNoetherian.component_noetherian A
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian A
   exact IsNoetherian.noetherian _
 
 namespace NormalizedBlowupAtClosedPoint
@@ -101,11 +103,11 @@ finite presentation is proper by Stacks 085Z,
 `X' ⟶ X` of the datum is isomorphic over `X` to such a blowing up, and properness respects
 isomorphisms. -/
 theorem isProper_proj
-    (hNagata : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsNagataScheme T)) :
+    (hNagata : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => IsNagataScheme T)) :
     IsProper B S hS N.proj.hom := by
   let : HasSheafify (BigFppfOver.topology B S hS) (Type u) := hasSheafify_bigFppfOver B S hS
   obtain ⟨V, a, haSurj, haEtale, hV⟩ := hNagata
-  have hLN : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+  have hLN : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
     ⟨V, a, haSurj, haEtale,
       ((isNagataScheme_iff_isLocallyNoetherian_and_isUniversallyJapaneseScheme _).mp hV).1⟩
   obtain ⟨W, b, hb, e, he⟩ := N.isBlowup
@@ -132,11 +134,11 @@ normal by Stacks 0BB4 and Nagata by Stacks 0BAU again. -/
 @[stacks 0BHK "the lemma in full, with NOTHING carried: for a Nagata X, every normalized \
 blowing up of X at a closed point is an algebraic space, normal, Nagata, and proper over X"]
 theorem isNormal_and_isNagata_and_isProper_of_isNagata
-    (hNagata : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsNagataScheme T)) :
+    (hNagata : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => IsNagataScheme T)) :
     IsAlgebraicSpace B S hS N.space.obj ∧
       HasEtaleLocalProperty B S hS N.space.obj
-        (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsNormal T) ∧
-      HasEtaleLocalProperty B S hS N.space.obj (fun T : Scheme.{u} => IsNagataScheme T) ∧
+        (fun T : AlgebraicGeometry.Scheme.{u} => IsNormal T) ∧
+      HasEtaleLocalProperty B S hS N.space.obj (fun T : AlgebraicGeometry.Scheme.{u} => IsNagataScheme T) ∧
       IsProper B S hS N.hom.hom :=
   N.isNormal_and_isNagata_and_isProper hNagata (N.isProper_proj hNagata)
 
@@ -145,3 +147,4 @@ end NormalizedBlowupAtClosedPoint
 end AlgebraicGeometry.Space
 
 end
+end Stacks

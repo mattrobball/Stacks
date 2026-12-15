@@ -54,13 +54,13 @@ theorem transport_w {p' : P' ⟶ X} (hp : ψ ≫ p = p') : ψ ≫ (p ≫ g) = (p
 /-- Pullback of de Rham cohomology commutes with transport along equalities of degrees. -/
 theorem deRhamPullbackSquare_eqToHom {X X' S S' : Scheme.{u}} (g' : X' ⟶ X) (f' : X' ⟶ S')
     (f : X ⟶ S) (g : S' ⟶ S) (w : g' ≫ f = f' ≫ g) {m k : ℤ} (h : m = k)
-    (x : SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras f)
-      (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f)) m) :
+    (x : AlgebraicGeometry.SheafOfModules.deRhamCohomology (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) m) :
     Stacks.DeRhamBaseChange.deRhamPullbackSquare g' f' f g w k
-        ((eqToHom (congrArg (SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras f)
-          (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f))) h)).hom x) =
-      (eqToHom (congrArg (SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras f')
-          (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f'))) h)).hom
+        ((eqToHom (congrArg (AlgebraicGeometry.SheafOfModules.deRhamCohomology (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f))) h)).hom x) =
+      (eqToHom (congrArg (AlgebraicGeometry.SheafOfModules.deRhamCohomology (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f'))) h)).hom
         (Stacks.DeRhamBaseChange.deRhamPullbackSquare g' f' f g w m x) := by
   subst h
   rfl
@@ -68,11 +68,11 @@ theorem deRhamPullbackSquare_eqToHom {X X' S S' : Scheme.{u}} (g' : X' ⟶ X) (f
 omit [IsIso ψ] in
 /-- `ψ^* ∘ p^* = (ψ ≫ p)^*`. -/
 theorem deRhamPullbackSquare_deRhamPullbackModule {p' : P' ⟶ X} (hp : ψ ≫ p = p') (m : ℤ)
-    (a : SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras g)
-      (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras g)) m) :
+    (a : AlgebraicGeometry.SheafOfModules.deRhamCohomology (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)) m) :
     Stacks.DeRhamBaseChange.deRhamPullbackSquare ψ (p' ≫ g) (p ≫ g) (𝟙 S)
-        (transport_w p g ψ hp) m (DeRhamKatzOdaCech.deRhamPullbackModule p g m a) =
-      DeRhamKatzOdaCech.deRhamPullbackModule p' g m a := by
+        (transport_w p g ψ hp) m (AlgebraicGeometry.DeRhamKatzOdaCech.deRhamPullbackModule p g m a) =
+      AlgebraicGeometry.DeRhamKatzOdaCech.deRhamPullbackModule p' g m a := by
   subst hp
   exact (Stacks.DeRhamBaseChange.deRhamPullbackSquare_comp p (p ≫ g) g (𝟙 S) (by simp) ψ
     ((ψ ≫ p) ≫ g) (𝟙 S) (transport_w p g ψ rfl) (by simp) m a).trans
@@ -83,49 +83,49 @@ theorem deRhamPullbackSquare_deRhamPullbackModule {p' : P' ⟶ X} (hp : ψ ≫ p
 `(a_i) ↦ ∑ ξ_i ∪ p^*a_i` is bijective in degree `k`, so is `(a_i) ↦ ∑ ψ^*ξ_i ∪ (ψ ≫ p)^*a_i` for
 an isomorphism `ψ : P' ⟶ P` with `ψ ≫ p = p'`. -/
 theorem bijective_sum_cup_of_iso {p' : P' ⟶ X} (hp : ψ ≫ p = p') {N : ℕ} (n : Fin N → ℕ)
-    (ξ : ∀ i, SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras (p ≫ g))
-      (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (p ≫ g))) (n i : ℤ)) (k : ℤ)
-    (h : Function.Bijective (fun a : ∀ i, SheafOfModules.deRhamCohomology
-        (Scheme.Hom.deRhamAlgebras g)
-        (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras g)) (k - n i) =>
-      ∑ i, (eqToHom (congrArg (SheafOfModules.deRhamCohomology
-          (Scheme.Hom.deRhamAlgebras (p ≫ g))
-          (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (p ≫ g))))
+    (ξ : ∀ i, AlgebraicGeometry.SheafOfModules.deRhamCohomology (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (p ≫ g))
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (p ≫ g))) (n i : ℤ)) (k : ℤ)
+    (h : Function.Bijective (fun a : ∀ i, AlgebraicGeometry.SheafOfModules.deRhamCohomology
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)) (k - n i) =>
+      ∑ i, (eqToHom (congrArg (AlgebraicGeometry.SheafOfModules.deRhamCohomology
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (p ≫ g))
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (p ≫ g))))
           (add_sub_cancel (n i : ℤ) k))).hom
-        (SheafOfModules.deRhamCohomologyCup _ _ (n i) (k - n i) (ξ i)
-          (DeRhamKatzOdaCech.deRhamPullbackModule p g (k - n i) (a i))))) :
-    Function.Bijective (fun a : ∀ i, SheafOfModules.deRhamCohomology
-        (Scheme.Hom.deRhamAlgebras g)
-        (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras g)) (k - n i) =>
-      ∑ i, (eqToHom (congrArg (SheafOfModules.deRhamCohomology
-          (Scheme.Hom.deRhamAlgebras (p' ≫ g))
-          (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (p' ≫ g))))
+        (AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup _ _ (n i) (k - n i) (ξ i)
+          (AlgebraicGeometry.DeRhamKatzOdaCech.deRhamPullbackModule p g (k - n i) (a i))))) :
+    Function.Bijective (fun a : ∀ i, AlgebraicGeometry.SheafOfModules.deRhamCohomology
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)) (k - n i) =>
+      ∑ i, (eqToHom (congrArg (AlgebraicGeometry.SheafOfModules.deRhamCohomology
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (p' ≫ g))
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (p' ≫ g))))
           (add_sub_cancel (n i : ℤ) k))).hom
-        (SheafOfModules.deRhamCohomologyCup _ _ (n i) (k - n i)
+        (AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup _ _ (n i) (k - n i)
           (Stacks.DeRhamBaseChange.deRhamPullbackSquare ψ (p' ≫ g) (p ≫ g) (𝟙 S)
             (transport_w p g ψ hp) _ (ξ i))
-          (DeRhamKatzOdaCech.deRhamPullbackModule p' g (k - n i) (a i)))) := by
-  have e : (fun a : ∀ i, SheafOfModules.deRhamCohomology
-        (Scheme.Hom.deRhamAlgebras g)
-        (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras g)) (k - n i) =>
-      ∑ i, (eqToHom (congrArg (SheafOfModules.deRhamCohomology
-          (Scheme.Hom.deRhamAlgebras (p' ≫ g))
-          (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (p' ≫ g))))
+          (AlgebraicGeometry.DeRhamKatzOdaCech.deRhamPullbackModule p' g (k - n i) (a i)))) := by
+  have e : (fun a : ∀ i, AlgebraicGeometry.SheafOfModules.deRhamCohomology
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)) (k - n i) =>
+      ∑ i, (eqToHom (congrArg (AlgebraicGeometry.SheafOfModules.deRhamCohomology
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (p' ≫ g))
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (p' ≫ g))))
           (add_sub_cancel (n i : ℤ) k))).hom
-        (SheafOfModules.deRhamCohomologyCup _ _ (n i) (k - n i)
+        (AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup _ _ (n i) (k - n i)
           (Stacks.DeRhamBaseChange.deRhamPullbackSquare ψ (p' ≫ g) (p ≫ g) (𝟙 S)
             (transport_w p g ψ hp) _ (ξ i))
-          (DeRhamKatzOdaCech.deRhamPullbackModule p' g (k - n i) (a i)))) =
+          (AlgebraicGeometry.DeRhamKatzOdaCech.deRhamPullbackModule p' g (k - n i) (a i)))) =
       (Stacks.DeRhamBaseChange.deRhamPullbackSquare ψ (p' ≫ g) (p ≫ g) (𝟙 S)
-        (transport_w p g ψ hp) k) ∘ (fun a : ∀ i, SheafOfModules.deRhamCohomology
-        (Scheme.Hom.deRhamAlgebras g)
-        (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras g)) (k - n i) =>
-      ∑ i, (eqToHom (congrArg (SheafOfModules.deRhamCohomology
-          (Scheme.Hom.deRhamAlgebras (p ≫ g))
-          (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (p ≫ g))))
+        (transport_w p g ψ hp) k) ∘ (fun a : ∀ i, AlgebraicGeometry.SheafOfModules.deRhamCohomology
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)) (k - n i) =>
+      ∑ i, (eqToHom (congrArg (AlgebraicGeometry.SheafOfModules.deRhamCohomology
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (p ≫ g))
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (p ≫ g))))
           (add_sub_cancel (n i : ℤ) k))).hom
-        (SheafOfModules.deRhamCohomologyCup _ _ (n i) (k - n i) (ξ i)
-          (DeRhamKatzOdaCech.deRhamPullbackModule p g (k - n i) (a i)))) := by
+        (AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup _ _ (n i) (k - n i) (ξ i)
+          (AlgebraicGeometry.DeRhamKatzOdaCech.deRhamPullbackModule p g (k - n i) (a i)))) := by
     funext a
     simp only [Function.comp_apply, map_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
@@ -155,7 +155,7 @@ theorem deRhamPullbackSquare_projectiveBundleChernClass :
     Stacks.DeRhamBaseChange.deRhamPullbackSquare (Stacks.RelativeProj.bundlePresentationIso E).hom
         (Stacks.Chow.bundleProj E ≫ g) (projectiveBundleToBase X E ≫ g) (𝟙 S)
         (transport_w _ g _ (bundlePresentationIso_hom_comp_projectiveBundleToBase E)) _
-        (DeRhamLerayHirsch.projectiveBundleChernClass g E) =
+        (AlgebraicGeometry.DeRhamLerayHirsch.projectiveBundleChernClass g E) =
       Stacks.DeRhamBaseChange.deRhamFirstChernClassPicard (Stacks.Chow.bundleProj E ≫ g)
         (Stacks.WeilCohomology.picardClassOf _ (Stacks.Chow.bundleTwist E)
           (Stacks.ProjectiveBundleSplitting.isInvertible_tautologicalTwist E

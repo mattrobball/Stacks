@@ -158,7 +158,7 @@ theorem annihilatedByKer_iff_ker_ideal [QuasiCompact i] (M : X.Modules) :
 /-- Coherent `𝒪_X`-modules annihilated by the ideal sheaf cutting out `Z`, as a property of
 objects of the category of `𝒪_X`-modules. -/
 abbrev coherentAnnihilatedByKer : ObjectProperty X.Modules :=
-  fun M => M.IsCoherent ∧ AnnihilatedByKer i M
+  fun M => (Root.SheafOfModules.IsCoherent M) ∧ AnnihilatedByKer i M
 
 variable [AlgebraicGeometry.IsClosedImmersion i]
   [IsLocallyNoetherian X] [IsLocallyNoetherian Z]
@@ -169,10 +169,10 @@ annihilated by the ideal sheaf cutting out `Z`, hence induces a functor
 `Coh(𝒪_Z) ⥤ {ℱ ∈ Coh(𝒪_X) | ℐℱ = 0}`. -/
 @[stacks 087T "the induced functor"]
 def pushforwardCoh :
-    _root_.AlgebraicGeometry.SheafOfModules.CoherentModules Z.ringCatSheaf ⥤
+    AlgebraicGeometry.SheafOfModules.CoherentModules Z.ringCatSheaf ⥤
       (coherentAnnihilatedByKer i).FullSubcategory :=
   ObjectProperty.lift _
-    (ObjectProperty.ι (fun M : Z.Modules => M.IsCoherent) ⋙ Scheme.Modules.pushforward i)
+    (ObjectProperty.ι (fun M : Z.Modules => (Root.SheafOfModules.IsCoherent M)) ⋙ Scheme.Modules.pushforward i)
     fun M => by
       have : M.obj.IsQuasicoherent := isQuasicoherent_of_isCoherent M.obj
       exact ⟨(isCoherent_pushforward_iff i M.obj).mpr M.property,
@@ -182,7 +182,7 @@ def pushforwardCoh :
 with direct image of modules. -/
 lemma pushforwardCoh_comp_ι :
     pushforwardCoh i ⋙ (coherentAnnihilatedByKer i).ι =
-      ObjectProperty.ι (fun M : Z.Modules => M.IsCoherent) ⋙ Scheme.Modules.pushforward i := rfl
+      ObjectProperty.ι (fun M : Z.Modules => (Root.SheafOfModules.IsCoherent M)) ⋙ Scheme.Modules.pushforward i := rfl
 
 /-- Direct image along a closed immersion is fully faithful on coherent modules: it is fully
 faithful on all modules by [Stacks, Tag 08KS], and the inclusion of a full subcategory is
@@ -206,7 +206,7 @@ annihilated by the ideal sheaf cutting out `Z`. Such a module is quasi-coherent,
 coherence of `i_*𝒢` forces `𝒢` to be coherent. -/
 instance pushforwardCoh_essSurj : (pushforwardCoh i).EssSurj where
   mem_essImage N := by
-    have hNc : N.obj.IsCoherent := N.property.1
+    have hNc : (Root.SheafOfModules.IsCoherent N.obj) := N.property.1
     have hNq : N.obj.IsQuasicoherent := isQuasicoherent_of_isCoherent N.obj
     obtain ⟨G, ⟨e⟩⟩ := (pushforwardQcoh_essImage_iff i N.obj hNq).mpr N.property.2
     have : G.obj.IsQuasicoherent := G.property
@@ -229,7 +229,7 @@ the inclusion of the full subcategory *is* `AlgebraicGeometry.Scheme.Modules.pus
 `pushforwardCoh_comp_ι`. -/
 @[stacks 087T "the equivalence"]
 def pushforwardCohEquivalence :
-    _root_.AlgebraicGeometry.SheafOfModules.CoherentModules Z.ringCatSheaf ≌
+    AlgebraicGeometry.SheafOfModules.CoherentModules Z.ringCatSheaf ≌
       (coherentAnnihilatedByKer i).FullSubcategory :=
   (pushforwardCoh i).asEquivalence
 
@@ -251,7 +251,7 @@ variable {Z X : Scheme.{u}} (i : Z ⟶ X)
 The preimages of the affine opens of `X` cover `Z` and are affine, a closed immersion being an
 affine morphism, and `Γ(Z, i⁻¹ U)` is a quotient of the Noetherian ring `Γ(X, U)` because
 `i.app U` is surjective on an affine open. -/
-theorem isLocallyNoetherian_of_isClosedImmersion
+theorem _root_.Stacks.AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion
     [IsClosedImmersion i] [IsLocallyNoetherian X] : IsLocallyNoetherian Z := by
   refine isLocallyNoetherian_of_affine_cover
     (S := fun U : X.affineOpens => ⟨i ⁻¹ᵁ U.val, U.property.preimage i⟩)
@@ -266,11 +266,11 @@ module along a closed immersion into a locally Noetherian scheme is coherent.
 Local Noetherianity of the source is not assumed: it follows from that of the target by
 `isLocallyNoetherian_of_isClosedImmersion`. -/
 @[stacks 087T "coherence of the direct image"]
-theorem isCoherent_pushforward_of_isClosedImmersion
-    [IsClosedImmersion i] [IsLocallyNoetherian X] (G : Z.Modules) [G.IsCoherent] :
-    ((Scheme.Modules.pushforward i).obj G).IsCoherent :=
-  have : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
-  have : G.IsQuasicoherent := isQuasicoherent_of_isCoherent G
+theorem _root_.Stacks.AlgebraicGeometry.isCoherent_pushforward_of_isClosedImmersion
+    [IsClosedImmersion i] [IsLocallyNoetherian X] (G : Z.Modules) [(Stacks.Root.SheafOfModules.IsCoherent G)] :
+    (Stacks.Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj G)) :=
+  have : IsLocallyNoetherian Z := Stacks.AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
+  have : G.IsQuasicoherent := Stacks.isQuasicoherent_of_isCoherent G
   (isCoherent_pushforward_iff i G).mpr inferInstance
 
 /-- **[Stacks, Tag 087T], essential surjectivity.** A coherent module on `X` annihilated,
@@ -281,15 +281,15 @@ The module on `Z` is `i^* M`: it is coherent because `Z` is locally Noetherian a
 of a coherent module is coherent, and the unit `M ⟶ i_* i^* M` is an isomorphism by
 `Stacks.ClosedImmersion.isIso_unit_app_of_smul_eq_zero`. -/
 @[stacks 087T "essential surjectivity onto coherent modules"]
-theorem exists_isCoherent_pushforward_iso_of_smul_eq_zero
-    [IsClosedImmersion i] [IsLocallyNoetherian X] (M : X.Modules) [M.IsCoherent]
+theorem _root_.Stacks.AlgebraicGeometry.exists_isCoherent_pushforward_iso_of_smul_eq_zero
+    [IsClosedImmersion i] [IsLocallyNoetherian X] (M : X.Modules) [(Stacks.Root.SheafOfModules.IsCoherent M)]
     (h : ∀ (U : X.Opens) (a : Γ(X, U)), (i.app U).hom a = 0 → ∀ m : Γ(M, U), a • m = 0) :
-    ∃ G : Z.Modules, G.IsCoherent ∧
+    ∃ G : Z.Modules, (Stacks.Root.SheafOfModules.IsCoherent G) ∧
       Nonempty ((Scheme.Modules.pushforward i).obj G ≅ M) := by
-  have : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+  have : IsLocallyNoetherian Z := Stacks.AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
   have : IsIso ((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app M) :=
     Stacks.ClosedImmersion.isIso_unit_app_of_smul_eq_zero i M h
-  exact ⟨(Scheme.Modules.pullback i).obj M, isCoherent_pullback i M,
+  exact ⟨(Scheme.Modules.pullback i).obj M, Stacks.AlgebraicGeometry.isCoherent_pullback i M,
     ⟨(asIso ((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app M)).symm⟩⟩
 
 /-- **[Stacks, Tag 087T], the essential image on coherent modules.** A coherent module on `X`
@@ -301,13 +301,13 @@ the forward implication is the general essential-image criterion
 `Stacks.ClosedImmersion.pushforward_essImage_iff`, which needs no coherence at all, and the
 reverse one is `exists_isCoherent_pushforward_iso_of_smul_eq_zero`. -/
 @[stacks 087T "the essential image on coherent modules"]
-theorem exists_isCoherent_pushforward_iso_iff_smul_eq_zero
-    [IsClosedImmersion i] [IsLocallyNoetherian X] (M : X.Modules) [M.IsCoherent] :
-    (∃ G : Z.Modules, G.IsCoherent ∧
+theorem _root_.Stacks.AlgebraicGeometry.exists_isCoherent_pushforward_iso_iff_smul_eq_zero
+    [IsClosedImmersion i] [IsLocallyNoetherian X] (M : X.Modules) [(Stacks.Root.SheafOfModules.IsCoherent M)] :
+    (∃ G : Z.Modules, (Stacks.Root.SheafOfModules.IsCoherent G) ∧
         Nonempty ((Scheme.Modules.pushforward i).obj G ≅ M)) ↔
       ∀ (U : X.Opens) (a : Γ(X, U)), (i.app U).hom a = 0 → ∀ m : Γ(M, U), a • m = 0 :=
   ⟨fun ⟨G, _, e⟩ => (Stacks.ClosedImmersion.pushforward_essImage_iff i M).1 ⟨G, e⟩,
-    exists_isCoherent_pushforward_iso_of_smul_eq_zero i M⟩
+    Stacks.AlgebraicGeometry.exists_isCoherent_pushforward_iso_of_smul_eq_zero i M⟩
 
 end AlgebraicGeometry
 

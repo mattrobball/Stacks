@@ -39,39 +39,41 @@ the last step of the proof of [Stacks, Tag 0CEE].
 * [Stacks Project, Tag 0CEE](https://stacks.math.columbia.edu/tag/0CEE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Order
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Order
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (F L : Type u) [Field F] [Field L] [IsAlgClosed L] (φ : F →+* L) {C : Scheme.{u}}
-  (f : C ⟶ Spec (.of F))
+variable (F L : Type u) [Field F] [Field L] [IsAlgClosed L] (φ : F →+* L) {C : AlgebraicGeometry.Scheme.{u}}
+  (f : C ⟶ AlgebraicGeometry.Spec (.of F))
 
 /-- **A proper curve which becomes normal over an algebraically closed field is smooth.** If the
 normalization of the base change `C_L` of a proper scheme `C` of dimension one over `F` to an
 algebraically closed field `L` is an isomorphism, then `C` is smooth over `F`: `C_L` is normal of
 dimension one, hence regular, hence smooth over the perfect field `L`, and smoothness descends
 along `F → L`. -/
-theorem smooth_of_isIso_normalizationOverField_pullback [IsProper f]
+theorem smooth_of_isIso_normalizationOverField_pullback [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim (C : Type u) ≤ 1)
-    [IsReduced (pullback f (Spec.map (CommRingCat.ofHom φ)))]
-    [IsIso (normalizationOverField L (pullback.snd f (Spec.map (CommRingCat.ofHom φ))))] :
-    Smooth f := by
-  set Z := pullback f (Spec.map (CommRingCat.ofHom φ))
-  set c : Z ⟶ Spec (.of L) := pullback.snd f (Spec.map (CommRingCat.ofHom φ))
-  have : LocallyOfFiniteType c := inferInstance
+    [AlgebraicGeometry.IsReduced (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)))]
+    [IsIso (normalizationOverField L (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))))] :
+    AlgebraicGeometry.Smooth f := by
+  set Z := Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))
+  set c : Z ⟶ AlgebraicGeometry.Spec (.of L) := pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))
+  have : AlgebraicGeometry.LocallyOfFiniteType c := inferInstance
   have hZdim : topologicalKrullDim (Z : Type u) ≤ 1 :=
     (topologicalKrullDim_pullback_snd_eq F L φ f).trans_le hdim
   have hfin := finite_irreducibleComponents_of_locallyOfFiniteType L c
-  have : IsNormal (Z.normalizationScheme hfin) :=
+  have : IsNormal ((AlgebraicGeometry.Scheme.normalizationScheme Z hfin)) :=
     Scheme.isNormal_normalizationScheme_of_isReduced Z hfin
   have : IsNormal Z := isNormal_of_iso (asIso (normalizationOverField L c)).symm
-  have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian c
+  have : AlgebraicGeometry.IsLocallyNoetherian Z := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian c
   have hreg := isRegular_of_isNormal_of_topologicalKrullDim_le_one Z hZdim
-  have hc : Smooth c := smooth_of_isRegular_of_perfectField L c hreg
+  have hc : AlgebraicGeometry.Smooth c := smooth_of_isRegular_of_perfectField L c hreg
   let : Algebra F L := φ.toAlgebra
   exact smooth_of_smooth_pullback_snd_spec_algebraMap F L f hc
 
@@ -81,26 +83,26 @@ an algebraically closed field with `C_L` integral. If `g_geom(C_L/L) = g(C_L)`, 
 smooth over `F`: the geometric genus of `C_L` is the genus of its normalization `C_L^ν`, the map
 `H⁰(C_L) → H⁰(C_L^ν)` is onto because both are `L`, so [Stacks, Tag 0CE4] makes the normalization
 an isomorphism. -/
-theorem smooth_of_geometricGenus_pullback_eq_genus [IsProper f]
+theorem smooth_of_geometricGenus_pullback_eq_genus [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim (C : Type u) = 1)
-    [IsIntegral (pullback f (Spec.map (CommRingCat.ofHom φ)))]
-    (heq : geometricGenus L (pullback.snd f (Spec.map (CommRingCat.ofHom φ))) =
-      genus (pullback.snd f (Spec.map (CommRingCat.ofHom φ)))) :
-    Smooth f := by
-  set Z := pullback f (Spec.map (CommRingCat.ofHom φ))
-  set c : Z ⟶ Spec (.of L) := pullback.snd f (Spec.map (CommRingCat.ofHom φ))
-  have : LocallyOfFiniteType c := inferInstance
+    [AlgebraicGeometry.IsIntegral (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)))]
+    (heq : geometricGenus L (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))) =
+      genus (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)))) :
+    AlgebraicGeometry.Smooth f := by
+  set Z := Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))
+  set c : Z ⟶ AlgebraicGeometry.Spec (.of L) := pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))
+  have : AlgebraicGeometry.LocallyOfFiniteType c := inferInstance
   have hZdim : topologicalKrullDim (Z : Type u) = 1 :=
     (topologicalKrullDim_pullback_snd_eq F L φ f).trans hdim
   rw [geometricGenus_eq_ite_genus_normalizationOverField L c hZdim.le, ite_eq_left hZdim] at heq
   have hfin := finite_irreducibleComponents_of_locallyOfFiniteType L c
-  have : IsFinite (normalizationOverField L c) := isFinite_normalizationOverField L c
+  have : AlgebraicGeometry.IsFinite (normalizationOverField L c) := isFinite_normalizationOverField L c
   have hbir : IsBirational (normalizationOverField L c) := Scheme.isBirational_normalization Z hfin
-  have : IsProper (normalizationOverField L c ≫ c) := isProper_normalizationOverField_comp L c
+  have : AlgebraicGeometry.IsProper (normalizationOverField L c ≫ c) := isProper_normalizationOverField_comp L c
   have hsurj : Function.Surjective (normalizationOverField L c).appTop.hom := by
     have : IsProperVariety L (normalizationOverField L c ≫ c) := { }
     have h := surjective_appTop_of_isAlgClosed L (normalizationOverField L c ≫ c)
-    rw [Scheme.Hom.comp_appTop] at h
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop] at h
     intro b
     obtain ⟨a, rfl⟩ := h b
     exact ⟨_, rfl⟩
@@ -120,23 +122,23 @@ the fibres `C_t`, each at most `g` ([Stacks, Tag 0CE5]); equality with `[κ : k]
 over `k̄` by `AlgebraicGeometry.smooth_of_geometricGenus_pullback_eq_genus`, and smoothness
 descends to `C ⟶ Spec κ`. -/
 theorem smooth_toSpecΓ_and_isSeparable_of_geometricGenus_eq (k : Type u) [Field k]
-    {C : Scheme.{u}} (f : C ⟶ Spec (.of k)) [IsCurve k f] [IsProper f] :
-    letI : Field Γ(C, ⊤) := (isField_of_universallyClosed k f).toField
-    letI : Algebra k Γ(C, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+    {C : AlgebraicGeometry.Scheme.{u}} (f : C ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] [AlgebraicGeometry.IsProper f] :
+    letI : Field Γ(C, ⊤) := (AlgebraicGeometry.isField_of_universallyClosed k f).toField
+    letI : Algebra k Γ(C, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
     ∀ c : C, IsRationalPoint C.toSpecΓ c → InfinitesimalLifting.SmoothAt C.toSpecΓ c →
       geometricGenus k f = Module.finrank k Γ(C, ⊤) * genus C.toSpecΓ →
-      Smooth C.toSpecΓ ∧ (genus C.toSpecΓ ≠ 0 → Algebra.IsSeparable k Γ(C, ⊤)) := by
-  let : Field Γ(C, ⊤) := (isField_of_universallyClosed k f).toField
-  let : Algebra k Γ(C, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+      AlgebraicGeometry.Smooth C.toSpecΓ ∧ (genus C.toSpecΓ ≠ 0 → Algebra.IsSeparable k Γ(C, ⊤)) := by
+  let : Field Γ(C, ⊤) := (AlgebraicGeometry.isField_of_universallyClosed k f).toField
+  let : Algebra k Γ(C, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
   intro c hc hsm heq
-  have : IsProper C.toSpecΓ := Stacks.AlgebraicGeometry.ProperGeomConnected.isProper_toSpecΓ f
+  have : AlgebraicGeometry.IsProper C.toSpecΓ := Stacks.AlgebraicGeometry.ProperGeomConnected.isProper_toSpecΓ f
   have : Module.Finite k Γ(C, ⊤) := by
     rw [← RingHom.finite_algebraMap]
-    exact (finite_appTop_of_universallyClosed k f).comp
-      (RingHom.Finite.of_surjective ((Scheme.ΓSpecIso (.of k)).inv.hom) fun x ↦
-        ⟨(Scheme.ΓSpecIso (.of k)).hom.hom x, by simp⟩)
+    exact (AlgebraicGeometry.finite_appTop_of_universallyClosed k f).comp
+      (RingHom.Finite.of_surjective ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom) fun x ↦
+        ⟨(AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom.hom x, by simp⟩)
   have : IsVariety Γ(C, ⊤) C.toSpecΓ := { }
-  have hgi : GeometricallyIntegral C.toSpecΓ :=
+  have hgi : AlgebraicGeometry.GeometricallyIntegral C.toSpecΓ :=
     geometricallyIntegral_of_isVariety_of_smoothAt_rationalPoint C.toSpecΓ
       (ptOfIsRationalPoint _ c hc) (ptOfIsRationalPoint_comp _ c hc)
       (by rwa [ptOfIsRationalPoint_apply])
@@ -146,7 +148,7 @@ theorem smooth_toSpecΓ_and_isSeparable_of_geometricGenus_eq (k : Type u) [Field
   set g := genus C.toSpecΓ
   let G : (Γ(C, ⊤) →ₐ[k] AlgebraicClosure k) → ℕ := fun t =>
     geometricGenus (AlgebraicClosure k)
-      (pullback.snd C.toSpecΓ (Spec.map (CommRingCat.ofHom t.toRingHom)))
+      (pullback.snd C.toSpecΓ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom t.toRingHom)))
   have hle : ∀ t, G t ≤ g := fun t => hgen t ▸ geometricGenus_le_genus_of_dim_le_one _ _
     ((topologicalKrullDim_pullback_snd_eq Γ(C, ⊤) (AlgebraicClosure k) t.toRingHom
       C.toSpecΓ).trans hdim).le
@@ -169,9 +171,9 @@ theorem smooth_toSpecΓ_and_isSeparable_of_geometricGenus_eq (k : Type u) [Field
   refine ⟨?_, fun hg => ?_⟩
   · obtain ⟨t₀⟩ : Nonempty (Γ(C, ⊤) →ₐ[k] AlgebraicClosure k) :=
       ⟨IsAlgClosed.lift (M := AlgebraicClosure k)⟩
-    have : IsIntegral (pullback C.toSpecΓ
-        (Spec.map (CommRingCat.ofHom t₀.toRingHom))) :=
-      pullback_of_geometrically hgi.geometrically_isIntegral (AlgebraicClosure k) _
+    have : AlgebraicGeometry.IsIntegral (Limits.pullback C.toSpecΓ
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom t₀.toRingHom))) :=
+      AlgebraicGeometry.pullback_of_geometrically hgi.geometrically_isIntegral (AlgebraicClosure k) _
     exact smooth_of_geometricGenus_pullback_eq_genus Γ(C, ⊤) (AlgebraicClosure k) t₀.toRingHom
       C.toSpecΓ hdim ((hG t₀).trans (hgen t₀).symm)
   · exact (Field.finSepDegree_eq_finrank_iff k Γ(C, ⊤)).mp
@@ -180,3 +182,4 @@ theorem smooth_toSpecΓ_and_isSeparable_of_geometricGenus_eq (k : Type u) [Field
 end AlgebraicGeometry
 
 end
+end Stacks

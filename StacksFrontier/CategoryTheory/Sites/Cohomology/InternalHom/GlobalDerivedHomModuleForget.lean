@@ -95,9 +95,10 @@ derived hom; see the implementation notes of
 * [Stacks Project, Tag 0D6I](https://stacks.math.columbia.edu/tag/0D6I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.ModuleSections
 open Stacks.Cohomology.SiteModules
 open scoped IsMulCommutative
@@ -464,3 +465,4 @@ theorem homComplexToGlobalDerivedHomModules_forget
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -134,21 +134,21 @@ public theorem notMem_base_of_notMem (ψ : 𝒜 →+*ᵍ ℬ) {k : ℕ} {c : A} 
 /-- In a nonnegative twisted degree, a twisted homogeneous piece is a homogeneous piece of the
 ring. -/
 private theorem mem_twistGrading_iff_of_nonneg (ℛ : ℕ → σ) {n i : ℤ} (hi : 0 ≤ i + n) (x : A) :
-    x ∈ twistGrading (S := A) ℛ n i ↔ x ∈ ℛ (i + n).toNat := by
-  simp [integerGrading, hi]
+    x ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) ℛ n i ↔ x ∈ ℛ (i + n).toNat := by
+  simp [AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading, hi]
 
 /-- In a negative twisted degree, the twisted homogeneous piece is zero. -/
 private theorem eq_zero_of_mem_twistGrading_of_neg (ℛ : ℕ → σ) {n i : ℤ} (hi : ¬ 0 ≤ i + n)
-    {x : A} (hx : x ∈ twistGrading (S := A) ℛ n i) : x = 0 := by
-  simpa [integerGrading, hi] using hx
+    {x : A} (hx : x ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) ℛ n i) : x = 0 := by
+  simpa [AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading, hi] using hx
 
 /-- **Lifting a homogeneous element for a twist.** An element of `B` lying in the degree-`i` piece
 of the `n`-th twist becomes, after multiplication by a power of `ψ g`, the `ψ`-image of an element
 of `A` lying in the degree-`i` piece of the `n`-th twist — the *same* `i`. -/
 public theorem exists_mem_twistGrading_mul_pow (ψ : 𝒜 →+*ᵍ ℬ) {g : A} (hg : g ∈ 𝒜 0)
     [Algebra A B] (halg : (algebraMap A B : A →+* B) = ψ.toRingHom) [IsLocalization.Away g B]
-    (n i : ℤ) {b : B} (hb : b ∈ twistGrading (S := B) ℬ n i) :
-    ∃ (β : A) (k : ℕ), β ∈ twistGrading (S := A) 𝒜 n i ∧ ψ β = b * ψ g ^ k := by
+    (n i : ℤ) {b : B} (hb : b ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n i) :
+    ∃ (β : A) (k : ℕ), β ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n i ∧ ψ β = b * ψ g ^ k := by
   by_cases hi : 0 ≤ i + n
   · obtain ⟨a, k, ha, hak⟩ := exists_mem_graded_mul_pow 𝒜 ℬ ψ hg halg
       ((mem_twistGrading_iff_of_nonneg ℬ hi b).1 hb)
@@ -159,7 +159,7 @@ public theorem exists_mem_twistGrading_mul_pow (ψ : 𝒜 →+*ᵍ ℬ) {g : A} 
 omit [GradedRing ℬ] in
 /-- Multiplying by a degree-zero element does not move the degree in a twisted grading. -/
 public theorem mul_mem_twistGrading {n i : ℤ} {a x : A} (ha : a ∈ 𝒜 0)
-    (hx : x ∈ twistGrading (S := A) 𝒜 n i) : a * x ∈ twistGrading (S := A) 𝒜 n i := by
+    (hx : x ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n i) : a * x ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n i := by
   by_cases hi : 0 ≤ i + n
   · rw [mem_twistGrading_iff_of_nonneg 𝒜 hi] at hx ⊢
     simpa using SetLike.mul_mem_graded ha hx
@@ -173,8 +173,8 @@ denominator in `𝒜 K`, the two being related by `s * ψ β = ψ c * b`; and `�
 power of `ψ g`, hence a unit multiple of `s`. -/
 public theorem exists_fraction_lift (ψ : 𝒜 →+*ᵍ ℬ) {g : A} (hg : g ∈ 𝒜 0) [Algebra A B]
     (halg : (algebraMap A B : A →+* B) = ψ.toRingHom) [IsLocalization.Away g B]
-    (n : ℤ) (K : ℕ) {b s : B} (hb : b ∈ twistGrading (S := B) ℬ n (K : ℤ)) (hs : s ∈ ℬ K) :
-    ∃ (β c : A) (m : ℕ), β ∈ twistGrading (S := A) 𝒜 n (K : ℤ) ∧ c ∈ 𝒜 K ∧
+    (n : ℤ) (K : ℕ) {b s : B} (hb : b ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n (K : ℤ)) (hs : s ∈ ℬ K) :
+    ∃ (β c : A) (m : ℕ), β ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n (K : ℤ) ∧ c ∈ 𝒜 K ∧
       ψ c = s * ψ g ^ m ∧ s * ψ β = ψ c * b := by
   obtain ⟨β₀, j, hβ₀, hβ₀e⟩ := exists_mem_twistGrading_mul_pow 𝒜 ℬ ψ hg halg n (K : ℤ) hb
   obtain ⟨c₀, k, hc₀, hc₀e⟩ := exists_mem_graded_mul_pow 𝒜 ℬ ψ hg halg hs
@@ -207,7 +207,7 @@ public theorem isOpenImmersion_mapHom (ψ : 𝒜 →+*ᵍ ℬ) {g : A} (hg : g �
   have hψ : HomogeneousIdeal.irrelevant ℬ ≤ (HomogeneousIdeal.irrelevant 𝒜).map ψ :=
     irrelevant_le_map_of_isLocalizationAway 𝒜 ℬ ψ hg halg
   have hdom : mapDomain 𝒜 ℬ ψ = ⊤ :=
-    mapDomain_eq_top_of_isLocalizationAway 𝒜 ℬ ψ hg halg
+    RelativeProj.mapDomain_eq_top_of_isLocalizationAway 𝒜 ℬ ψ hg halg
   have htop : IsOpenImmersion (mapHomOfTop 𝒜 ℬ ψ hdom) := by
     rw [mapHomOfTop_eq_map 𝒜 ℬ ψ hψ hdom]
     exact RelativeProjGlue.isOpenImmersion_projMap 𝒜 ℬ ψ hg halg hψ
@@ -224,7 +224,7 @@ element** is the standard open `D₊(g)` of `Proj 𝒜`. -/
 public theorem range_mapHom (ψ : 𝒜 →+*ᵍ ℬ) {g : A} (hg : g ∈ 𝒜 0) [Algebra A B]
     (halg : (algebraMap A B : A →+* B) = ψ.toRingHom) [IsLocalization.Away g B] :
     Set.range (mapHom 𝒜 ℬ ψ).base = (Proj.basicOpen 𝒜 g : Set (AlgebraicGeometry.Proj 𝒜)) := by
-  have hdom : mapDomain 𝒜 ℬ ψ = ⊤ := mapDomain_eq_top_of_isLocalizationAway 𝒜 ℬ ψ hg halg
+  have hdom : mapDomain 𝒜 ℬ ψ = ⊤ := RelativeProj.mapDomain_eq_top_of_isLocalizationAway 𝒜 ℬ ψ hg halg
   have hu : IsUnit (ψ g) := isUnit_of_isLocalizationAway 𝒜 ℬ ψ g halg
   ext p
   constructor

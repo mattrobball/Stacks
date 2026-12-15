@@ -79,17 +79,19 @@ assertion of the Stacks Project in its own right.
 * [Stacks Project, Tag 050U](https://stacks.math.columbia.edu/tag/050U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 attribute [local instance] Space.pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A scheme over `S` belonging to the chosen big fppf site, as an object of the 2-category of
 algebraic stacks over `S` (**Stacks 03YP**): the category fibred in groupoids it represents,
@@ -119,7 +121,7 @@ slice over a scheme, read as the category of elements of the presheaf it represe
 noncomputable abbrev representedChart (U : BigFppfOver B S hS) :
     StacksRepresentableCFG.EquivalenceOver
       (schemeFibredCategory B S hS U).val.p
-      (presheafOfCategories (yoneda.obj U ⋙ typeToCat)).p :=
+      (CategoryTheory.presheafOfCategories (yoneda.obj U ⋙ typeToCat)).p :=
   CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U
 
 /-- The canonical map on points of the chart of a represented category fibred in groupoids. -/
@@ -243,3 +245,4 @@ theorem isQuasiCompactMorphism_schemeAlgebraicStackMap {U V : BigFppfOver B S hS
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

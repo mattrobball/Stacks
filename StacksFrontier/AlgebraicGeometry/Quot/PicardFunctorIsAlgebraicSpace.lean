@@ -36,15 +36,17 @@ scheme `T` over `B`. Then the relative Picard functor `Pic_{X/B}` is an algebrai
 * [Stacks Project, Tag 05UM](https://stacks.math.columbia.edu/tag/05UM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **With a section, the rigidified Picard stack is an algebraic space.**  Let `f : X ⟶ B` be
 flat, of finite presentation and proper with a section `σ`, and assume that
@@ -65,19 +67,19 @@ private theorem isRepresentableByAlgebraicSpace_sectionedPicardCFG_aux
     Stack.isAlgebraicStack_source_of_isRepresentableByAlgebraicSpaces_homUniverse B S hS _ hj
       (isAlgebraicStack_picardCFG.{u, u} D hflat hproper)
   let := Stack.locallySmall_of_isAlgebraicStack B S hS hP
-  let Ps : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
-    CatFiberedInGroupoids.mk P.val.shrinkHoms
-      (BasedCategory.isFiberedInGroupoids_shrinkHoms P.val P.isFiberedInGroupoids)
+  let Ps : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+    CategoryTheory.CatFiberedInGroupoids.mk (CategoryTheory.BasedCategory.shrinkHoms P.val)
+      (CategoryTheory.BasedCategory.isFiberedInGroupoids_shrinkHoms P.val P.isFiberedInGroupoids)
   have hPs : Stack.IsAlgebraicStack.{u, u} B S hS Ps.val :=
     Stack.isAlgebraicStack_shrinkHoms B S hS hP
   have hset := (sectionedPicardCFG_isFiberedInSetoids_and_isoClassEquiv σ hσ hstr).1
-  have hPset : P.val.p.IsStackInSetoids (BigFppfOver.topology B S hS) :=
-    ⟨hP.2.1.1, Functor.IsFiberedInSetoids.fiber_isGroupoid _, hset.fiber_isThin⟩
-  have hPsset : Ps.val.p.IsStackInSetoids (BigFppfOver.topology B S hS) :=
-    (BasedCategory.isStackInSetoids_iff_of_equivalence
-      (BasedCategory.shrinkHomsEquivalenceOver P.val).toBasedEquivalence _).1 hPset
+  have hPset : (CategoryTheory.Functor.IsStackInSetoids P.val.p (BigFppfOver.topology B S hS)) :=
+    ⟨hP.2.1.1, CategoryTheory.Functor.IsFiberedInSetoids.fiber_isGroupoid _, hset.fiber_isThin⟩
+  have hPsset : (CategoryTheory.Functor.IsStackInSetoids Ps.val.p (BigFppfOver.topology B S hS)) :=
+    (CategoryTheory.BasedCategory.isStackInSetoids_iff_of_equivalence
+      (CategoryTheory.StacksRepresentableCFG.EquivalenceOver.toBasedEquivalence (CategoryTheory.BasedCategory.shrinkHomsEquivalenceOver P.val)) _).1 hPset
   exact Stack.isRepresentableByAlgebraicSpace_of_equivalenceOver
-    (BasedCategory.shrinkHomsEquivalenceOver P.val)
+    (CategoryTheory.BasedCategory.shrinkHomsEquivalenceOver P.val)
     (Stack.isRepresentableByAlgebraicSpace_of_isStackInSetoids B S hS Ps hPs hPsset)
 
 /-- **The Picard functor is an algebraic space.**  Let `S` be a scheme and
@@ -111,3 +113,4 @@ theorem isAlgebraicSpaceOver_picardFunctor {X Y : AlgebraicSpaces B S hS} (f : X
 end AlgebraicGeometry.Space
 
 end
+end Stacks

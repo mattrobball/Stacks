@@ -37,13 +37,15 @@ generic points is injectivity on `genericPoints`.
 * [Stacks Project, Tag 09NQ](https://stacks.math.columbia.edu/tag/09NQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open CategoryTheory CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A universally injective étale morphism of schemes is an open immersion. -/
 @[stacks 02LC,
@@ -51,23 +53,24 @@ namespace AlgebraicGeometry
   sga "1 IX 1.4" "étale+radicial ⇒ open",
   sga "1 I 5.1" "sufficiency"]
 public instance isOpenImmersion_of_etale_universallyInjective
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [Etale f] [UniversallyInjective f] :
-    IsOpenImmersion f :=
-  @IsOpenImmersion.of_flat_of_mono.{u} X Y f inferInstance inferInstance
-    ((pullback.isIso_diagonal_iff f).mp ((isIso_iff_isOpenImmersion_and_surjective _).2
-      ⟨inferInstance, (UniversallyInjective.iff_diagonal f).mp inferInstance⟩))
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Etale f] [AlgebraicGeometry.UniversallyInjective f] :
+    AlgebraicGeometry.IsOpenImmersion f :=
+  @AlgebraicGeometry.IsOpenImmersion.of_flat_of_mono.{u} X Y f inferInstance inferInstance
+    ((pullback.isIso_diagonal_iff f).mp ((AlgebraicGeometry.isIso_iff_isOpenImmersion_and_surjective _).2
+      ⟨inferInstance, (AlgebraicGeometry.UniversallyInjective.iff_diagonal f).mp inferInstance⟩))
 
 /-- An étale separated morphism with isomorphic residue fields at, and distinct images of, the
 generic points of its source is an open immersion. -/
 @[stacks 09NQ]
 public theorem isOpenImmersion_of_etale_of_separated_of_genericPoints_injOn
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [Etale f] [IsSeparated f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Etale f] [AlgebraicGeometry.IsSeparated f]
     (hres : ∀ ξ ∈ genericPoints X, IsIso (f.residueFieldMap ξ))
     (hinj : Set.InjOn f (genericPoints X)) :
-    IsOpenImmersion f :=
+    AlgebraicGeometry.IsOpenImmersion f :=
   @isOpenImmersion_of_etale_universallyInjective X Y f inferInstance
     (universallyInjective_of_flat_of_separated_of_genericPoints_injOn f hres hinj)
 
 end AlgebraicGeometry
 
 end
+end Stacks

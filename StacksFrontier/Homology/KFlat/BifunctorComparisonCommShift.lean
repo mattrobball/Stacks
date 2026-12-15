@@ -46,11 +46,13 @@ instance arguments.  This is the same step `kFlatToDerived_commShift₂Int` take
 * [Stacks Project, Tag 079U](https://stacks.math.columbia.edu/tag/079U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Localization
+open _root_.CategoryTheory _root_.CategoryTheory.Localization
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 variable {A B D : Type*} [Category A] [Category B] [Category D]
   [Abelian A] [Abelian B] [Abelian D]
@@ -77,7 +79,7 @@ theorem homotopyBifunctorComparisonIso_commShift₂ :
         (HomologicalComplex.homotopyEquivalences A (ComplexShape.up ℤ))
         (HomologicalComplex.homotopyEquivalences B (ComplexShape.up ℤ))
         (totalToHomotopy F) (homotopyBifunctor F)).hom :=
-  Localization.lifting₂_iso_hom_commShift₂Int
+  CategoryTheory.Localization.lifting₂_iso_hom_commShift₂Int
     (HomotopyCategory.quotient A (ComplexShape.up ℤ))
     (HomotopyCategory.quotient B (ComplexShape.up ℤ))
     (HomologicalComplex.homotopyEquivalences A (ComplexShape.up ℤ))
@@ -99,10 +101,11 @@ theorem derivedBifunctorComparisonIso_commShift₂ :
       inferInstanceAs (((kFlatQLeft F) ⋙ (derivedBifunctor F ⋙
         (Functor.whiskeringLeft _ _ _).obj (kFlatQ F))).CommShift₂Int)
     NatTrans.CommShift₂Int (derivedBifunctorComparisonIso F).hom :=
-  Localization.lifting₂_iso_hom_commShift₂Int
+  CategoryTheory.Localization.lifting₂_iso_hom_commShift₂Int
     (kFlatQLeft F) (kFlatQ F) (kFlatQuasiIsoLeft F) (kFlatQuasiIso F)
     (kFlatToDerived F) (derivedBifunctor F)
 
 end CochainComplex.KFlatBifunctor
 
 end
+end Stacks

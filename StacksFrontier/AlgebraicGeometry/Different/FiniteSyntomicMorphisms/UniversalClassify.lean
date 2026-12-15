@@ -45,15 +45,17 @@ the given algebra structure rather than from instances.
 * [Stacks Project, Tag 0FKZ](https://stacks.math.columbia.edu/tag/0FKZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped BigOperators TensorProduct
+open scoped BigOperators _root_.TensorProduct
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace FiniteFreeAlgebra
 
@@ -270,3 +272,4 @@ theorem isPushout_universalFamily_of_basis_one {A B : CommRingCat.{u}} (Ïˆ : A â
 end AlgebraicGeometry
 
 end
+end Stacks

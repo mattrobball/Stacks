@@ -63,6 +63,7 @@ restriction of scalars along a surjection of Noetherian local rings (Stacks 0AAD
 has its own section docstring below.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open IsLocalRing RingTheory.Sequence
@@ -330,7 +331,7 @@ theorem cohenMacaulay_dimDrop_extends
       rw [List.length_append, hgs_len, hlen_es]; omega
     have hmem_total : ∀ g ∈ gs ++ es, g ∈ maximalIdeal R :=
       List.forall_mem_append.mpr ⟨hgs_mem, hmem_es⟩
-    have hreg : IsRegular M (gs ++ es) :=
+    have hreg : RingTheory.Sequence.IsRegular M (gs ++ es) :=
       isRegular_of_cm_dimDrop_engine d hd hCM (gs ++ es) (by rw [hlen_total]) hmem_total
         (by rw [hlen_total]; exact hassembled)
     -- depth M = d (CM) and finite.
@@ -371,7 +372,7 @@ theorem cohenMacaulay_regularSequence_extend
     (hgs_mem : ∀ g ∈ gs, g ∈ maximalIdeal R)
     (hdim : Module.supportDim R (M ⧸ (Ideal.ofList gs • (⊤ : Submodule R M)))
       = ((d - c : ℕ) : WithBot ℕ∞)) :
-    IsRegular M gs ∧
+    RingTheory.Sequence.IsRegular M gs ∧
     ∃ gs' : List R, (∀ g ∈ gs', g ∈ maximalIdeal R) ∧
       (gs ++ gs').length = d ∧
       IsMaximalRegularSequence R M (gs ++ gs') := by
@@ -937,3 +938,4 @@ theorem isMaximalCohenMacaulay_self_of_isField (A : Type*) [CommRing A] [IsLocal
   rfl
 
 end
+end Stacks

@@ -95,9 +95,10 @@ read it, and no instance has to be transported across the wrapper.
 * [Stacks Project, Tag 00HM](https://stacks.math.columbia.edu/tag/00HM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe v
 
@@ -326,7 +327,7 @@ end Fibre
 
 section LocalCase
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 variable {R : Type*} [CommRing R] [IsLocalRing R]
   {Q M₂ : Type*} [AddCommGroup Q] [Module R Q]
@@ -370,7 +371,7 @@ abbrev ResidueFieldAt (R : Type*) [CommRing R] (p : Ideal R) [p.IsPrime] : Type 
 
 section Global
 
-open IsLocalRing Stacks.UniversalInjectivity Stacks.UniversalInjectivity.LocalizationCriteria
+open _root_.IsLocalRing Stacks.UniversalInjectivity Stacks.UniversalInjectivity.LocalizationCriteria
 
 universe t
 
@@ -458,7 +459,7 @@ theorem injective_rTensor_of_injective_rTensor_residueField (u : Q →ₗ[S] M�
       (LinearMap.rTensor (ResidueFieldAt R p) (u.restrictScalars R)))
     (N : Type t) [AddCommGroup N] [Module R N] :
     Function.Injective (LinearMap.rTensor N (u.restrictScalars R)) := by
-  have hglobal : UniversallyInjective.{t} (u.restrictScalars R) := by
+  have hglobal : LocalizationCriteria.UniversallyInjective.{t} (u.restrictScalars R) := by
     refine universallyInjective_of_localizedMapRp u ?_
     intro q _ N' _ _
     obtain ⟨hinj, _, -⟩ := localized_injective_and_flat u hres q
@@ -550,3 +551,4 @@ end ComplexBridge
 end StacksDraft.DegreewiseChase
 
 end
+end Stacks

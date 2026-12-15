@@ -44,19 +44,21 @@ expands `(G₁ ⊞ G₂).map h` into its matrix entries using `Limits.biprod.tot
 category and naturality of the projections.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Category Limits
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Limits
 
 universe v₁ v₂ u₁ u₂
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
 
 section Preadditive
 
-variable [Preadditive D]
+variable [CategoryTheory.Preadditive D]
 
 /-- The action of a binary biproduct of functors on a morphism, expanded into its matrix
 entries.  This is `Limits.biprod.total` in the functor category combined with naturality of the
@@ -71,27 +73,27 @@ lemma Functor.biprod_map_eq {G₁ G₂ : C ⥤ D} [HasBinaryBiproduct G₁ G₂]
         (biprod.snd : G₁ ⊞ G₂ ⟶ G₂).app Y ≫ (biprod.inr : G₂ ⟶ G₁ ⊞ G₂).app Y := by
     have h0 := congrArg (fun t : (G₁ ⊞ G₂) ⟶ (G₁ ⊞ G₂) => t.app Y)
       (biprod.total (X := G₁) (Y := G₂))
-    simp only [NatTrans.comp_app, NatTrans.app_add, NatTrans.id_app] at h0
+    simp only [CategoryTheory.NatTrans.comp_app, CategoryTheory.NatTrans.app_add, CategoryTheory.NatTrans.id_app] at h0
     exact h0.symm
-  rw [← comp_id ((G₁ ⊞ G₂).map h), ht, Preadditive.comp_add]
+  rw [← comp_id ((G₁ ⊞ G₂).map h), ht, CategoryTheory.Preadditive.comp_add]
   rw [← assoc ((G₁ ⊞ G₂).map h) ((biprod.fst : G₁ ⊞ G₂ ⟶ G₁).app Y),
     ← assoc ((G₁ ⊞ G₂).map h) ((biprod.snd : G₁ ⊞ G₂ ⟶ G₂).app Y),
     (biprod.fst : G₁ ⊞ G₂ ⟶ G₁).naturality h,
     (biprod.snd : G₁ ⊞ G₂ ⟶ G₂).naturality h, assoc, assoc]
 
-variable [Preadditive C]
+variable [CategoryTheory.Preadditive C]
 
 /-- A binary biproduct of additive functors is additive. -/
 instance Functor.additive_biprod {G₁ G₂ : C ⥤ D} [G₁.Additive] [G₂.Additive]
     [HasBinaryBiproduct G₁ G₂] : (G₁ ⊞ G₂).Additive where
   map_add {X Y} f g := by
-    simp only [Functor.biprod_map_eq, Functor.map_add, Preadditive.comp_add,
-      Preadditive.add_comp]
+    simp only [Functor.biprod_map_eq, CategoryTheory.Functor.map_add, CategoryTheory.Preadditive.comp_add,
+      CategoryTheory.Preadditive.add_comp]
     abel
 
 end Preadditive
 
-variable [Abelian C] [HasInjectiveResolutions C] [Abelian D]
+variable [CategoryTheory.Abelian C] [CategoryTheory.HasInjectiveResolutions C] [CategoryTheory.Abelian D]
 
 /-- **The right derived functors of an additive functor vanish on a zero object**, in every
 degree including degree zero.
@@ -104,43 +106,43 @@ supply: `CategoryTheory.Functor.rightDerived` has no `Additive` instance in Math
 @[ega "0 13.7.7.4" "partial"]
 theorem Functor.isZero_rightDerived_obj (F : C ⥤ D) [F.Additive] (n : ℕ) {Z : C}
     (hZ : IsZero Z) : IsZero ((F.rightDerived n).obj Z) := by
-  have : Injective Z := Injective.of_iso hZ.isoZero.symm inferInstance
-  have h0 : IsZero (InjectiveResolution.self Z).cocomplex := by
-    rw [InjectiveResolution.self_cocomplex]
-    exact Functor.map_isZero _ hZ
-  exact IsZero.of_iso (Functor.map_isZero _ (Functor.map_isZero _ h0))
-    ((InjectiveResolution.self Z).isoRightDerivedObj F n)
+  have : CategoryTheory.Injective Z := CategoryTheory.Injective.of_iso hZ.isoZero.symm inferInstance
+  have h0 : IsZero (CategoryTheory.InjectiveResolution.self Z).cocomplex := by
+    rw [CategoryTheory.InjectiveResolution.self_cocomplex]
+    exact CategoryTheory.Functor.map_isZero _ hZ
+  exact IsZero.of_iso (CategoryTheory.Functor.map_isZero _ (CategoryTheory.Functor.map_isZero _ h0))
+    ((CategoryTheory.InjectiveResolution.self Z).isoRightDerivedObj F n)
 
 /-- Right derivation of natural transformations is additive; proved first so that it also
 gives the zero case. -/
 private theorem NatTrans.rightDerived_add_aux {F G : C ⥤ D} [F.Additive] [G.Additive]
     (α β : F ⟶ G) (n : ℕ) :
-    NatTrans.rightDerived (α + β) n =
-      NatTrans.rightDerived α n + NatTrans.rightDerived β n := by
+    CategoryTheory.NatTrans.rightDerived (α + β) n =
+      CategoryTheory.NatTrans.rightDerived α n + CategoryTheory.NatTrans.rightDerived β n := by
   ext X
-  simp only [NatTrans.app_add]
-  rw [InjectiveResolution.rightDerived_app_eq (α + β) (injectiveResolution X) n,
-    InjectiveResolution.rightDerived_app_eq α (injectiveResolution X) n,
-    InjectiveResolution.rightDerived_app_eq β (injectiveResolution X) n]
-  have h : (NatTrans.mapHomologicalComplex (α + β) (ComplexShape.up ℕ)).app
-      (injectiveResolution X).cocomplex =
-      (NatTrans.mapHomologicalComplex α (ComplexShape.up ℕ)).app
-        (injectiveResolution X).cocomplex +
-      (NatTrans.mapHomologicalComplex β (ComplexShape.up ℕ)).app
-        (injectiveResolution X).cocomplex := by ext n; simp
-  rw [h, Functor.map_add]
-  simp only [Preadditive.add_comp, Preadditive.comp_add]
+  simp only [CategoryTheory.NatTrans.app_add]
+  rw [CategoryTheory.InjectiveResolution.rightDerived_app_eq (α + β) (CategoryTheory.injectiveResolution X) n,
+    CategoryTheory.InjectiveResolution.rightDerived_app_eq α (CategoryTheory.injectiveResolution X) n,
+    CategoryTheory.InjectiveResolution.rightDerived_app_eq β (CategoryTheory.injectiveResolution X) n]
+  have h : (CategoryTheory.NatTrans.mapHomologicalComplex (α + β) (ComplexShape.up ℕ)).app
+      (CategoryTheory.injectiveResolution X).cocomplex =
+      (CategoryTheory.NatTrans.mapHomologicalComplex α (ComplexShape.up ℕ)).app
+        (CategoryTheory.injectiveResolution X).cocomplex +
+      (CategoryTheory.NatTrans.mapHomologicalComplex β (ComplexShape.up ℕ)).app
+        (CategoryTheory.injectiveResolution X).cocomplex := by ext n; simp
+  rw [h, CategoryTheory.Functor.map_add]
+  simp only [CategoryTheory.Preadditive.add_comp, CategoryTheory.Preadditive.comp_add]
 
 /-- Right derivation of natural transformations kills the zero transformation. -/
 theorem NatTrans.rightDerived_zero {F G : C ⥤ D} [F.Additive] [G.Additive] (n : ℕ) :
-    NatTrans.rightDerived (0 : F ⟶ G) n = 0 := by
+    CategoryTheory.NatTrans.rightDerived (0 : F ⟶ G) n = 0 := by
   simpa using NatTrans.rightDerived_add_aux (0 : F ⟶ G) 0 n
 
 /-- Right derivation of natural transformations is additive. -/
 theorem NatTrans.rightDerived_add {F G : C ⥤ D} [F.Additive] [G.Additive] (α β : F ⟶ G)
     (n : ℕ) :
-    NatTrans.rightDerived (α + β) n =
-      NatTrans.rightDerived α n + NatTrans.rightDerived β n :=
+    CategoryTheory.NatTrans.rightDerived (α + β) n =
+      CategoryTheory.NatTrans.rightDerived α n + CategoryTheory.NatTrans.rightDerived β n :=
   NatTrans.rightDerived_add_aux α β n
 
 variable (G₁ G₂ : C ⥤ D) [G₁.Additive] [G₂.Additive] [HasBinaryBiproduct G₁ G₂] (n : ℕ)
@@ -150,29 +152,29 @@ structure maps of the biproduct, as a binary bicone on the right derived functor
 `G₂`. -/
 def Functor.rightDerivedBinaryBicone : BinaryBicone (G₁.rightDerived n) (G₂.rightDerived n) where
   pt := (G₁ ⊞ G₂).rightDerived n
-  fst := NatTrans.rightDerived (biprod.fst : G₁ ⊞ G₂ ⟶ G₁) n
-  snd := NatTrans.rightDerived (biprod.snd : G₁ ⊞ G₂ ⟶ G₂) n
-  inl := NatTrans.rightDerived (biprod.inl : G₁ ⟶ G₁ ⊞ G₂) n
-  inr := NatTrans.rightDerived (biprod.inr : G₂ ⟶ G₁ ⊞ G₂) n
+  fst := CategoryTheory.NatTrans.rightDerived (biprod.fst : G₁ ⊞ G₂ ⟶ G₁) n
+  snd := CategoryTheory.NatTrans.rightDerived (biprod.snd : G₁ ⊞ G₂ ⟶ G₂) n
+  inl := CategoryTheory.NatTrans.rightDerived (biprod.inl : G₁ ⟶ G₁ ⊞ G₂) n
+  inr := CategoryTheory.NatTrans.rightDerived (biprod.inr : G₂ ⟶ G₁ ⊞ G₂) n
   inl_fst := by
-    rw [← NatTrans.rightDerived_comp, biprod.inl_fst, NatTrans.rightDerived_id]
+    rw [← CategoryTheory.NatTrans.rightDerived_comp, biprod.inl_fst, CategoryTheory.NatTrans.rightDerived_id]
   inl_snd := by
-    rw [← NatTrans.rightDerived_comp, biprod.inl_snd, NatTrans.rightDerived_zero]
+    rw [← CategoryTheory.NatTrans.rightDerived_comp, biprod.inl_snd, NatTrans.rightDerived_zero]
   inr_fst := by
-    rw [← NatTrans.rightDerived_comp, biprod.inr_fst, NatTrans.rightDerived_zero]
+    rw [← CategoryTheory.NatTrans.rightDerived_comp, biprod.inr_fst, NatTrans.rightDerived_zero]
   inr_snd := by
-    rw [← NatTrans.rightDerived_comp, biprod.inr_snd, NatTrans.rightDerived_id]
+    rw [← CategoryTheory.NatTrans.rightDerived_comp, biprod.inr_snd, CategoryTheory.NatTrans.rightDerived_id]
 
 /-- The `total` condition for `Functor.rightDerivedBinaryBicone`: additivity of right
 derivation applied to `Limits.biprod.total`. -/
 lemma Functor.rightDerived_biprod_total :
-    NatTrans.rightDerived (biprod.fst : G₁ ⊞ G₂ ⟶ G₁) n ≫
-        NatTrans.rightDerived (biprod.inl : G₁ ⟶ G₁ ⊞ G₂) n +
-      NatTrans.rightDerived (biprod.snd : G₁ ⊞ G₂ ⟶ G₂) n ≫
-        NatTrans.rightDerived (biprod.inr : G₂ ⟶ G₁ ⊞ G₂) n =
+    CategoryTheory.NatTrans.rightDerived (biprod.fst : G₁ ⊞ G₂ ⟶ G₁) n ≫
+        CategoryTheory.NatTrans.rightDerived (biprod.inl : G₁ ⟶ G₁ ⊞ G₂) n +
+      CategoryTheory.NatTrans.rightDerived (biprod.snd : G₁ ⊞ G₂ ⟶ G₂) n ≫
+        CategoryTheory.NatTrans.rightDerived (biprod.inr : G₂ ⟶ G₁ ⊞ G₂) n =
       𝟙 ((G₁ ⊞ G₂).rightDerived n) := by
-  rw [← NatTrans.rightDerived_comp, ← NatTrans.rightDerived_comp,
-    ← NatTrans.rightDerived_add, biprod.total, NatTrans.rightDerived_id]
+  rw [← CategoryTheory.NatTrans.rightDerived_comp, ← CategoryTheory.NatTrans.rightDerived_comp,
+    ← NatTrans.rightDerived_add, biprod.total, CategoryTheory.NatTrans.rightDerived_id]
 
 /-- `Functor.rightDerivedBinaryBicone` is a bilimit: its `total` condition is additivity of
 right derivation applied to `Limits.biprod.total`. -/
@@ -193,18 +195,19 @@ def Functor.rightDerivedBiprodIso :
 projections. -/
 lemma Functor.rightDerivedBiprodIso_hom :
     (Functor.rightDerivedBiprodIso G₁ G₂ n).hom =
-      biprod.lift (NatTrans.rightDerived (biprod.fst : G₁ ⊞ G₂ ⟶ G₁) n)
-        (NatTrans.rightDerived (biprod.snd : G₁ ⊞ G₂ ⟶ G₂) n) :=
+      biprod.lift (CategoryTheory.NatTrans.rightDerived (biprod.fst : G₁ ⊞ G₂ ⟶ G₁) n)
+        (CategoryTheory.NatTrans.rightDerived (biprod.snd : G₁ ⊞ G₂ ⟶ G₂) n) :=
   rfl
 
 /-- The inverse of `Functor.rightDerivedBiprodIso` is the description by the right derived
 inclusions. -/
 lemma Functor.rightDerivedBiprodIso_inv :
     (Functor.rightDerivedBiprodIso G₁ G₂ n).inv =
-      biprod.desc (NatTrans.rightDerived (biprod.inl : G₁ ⟶ G₁ ⊞ G₂) n)
-        (NatTrans.rightDerived (biprod.inr : G₂ ⟶ G₁ ⊞ G₂) n) :=
+      biprod.desc (CategoryTheory.NatTrans.rightDerived (biprod.inl : G₁ ⟶ G₁ ⊞ G₂) n)
+        (CategoryTheory.NatTrans.rightDerived (biprod.inr : G₂ ⟶ G₁ ⊞ G₂) n) :=
   rfl
 
 end CategoryTheory
 
 end
+end Stacks

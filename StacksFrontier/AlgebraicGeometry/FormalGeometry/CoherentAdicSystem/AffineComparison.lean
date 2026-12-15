@@ -65,7 +65,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
@@ -124,7 +124,7 @@ over the ring of global sections. -/
 @[ega "I 10.10.5" "(a) ⇒ (c), special case"]
 public theorem coherentAdicTerm_finiteTilde
     (X : Scheme.{u}) [IsAffine X] [IsNoetherianRing Γ(X, ⊤)]
-    (M : X.Modules) [M.IsCoherent] :
+    (M : X.Modules) [(Root.SheafOfModules.IsCoherent M)] :
     Stacks.AlgebraicGeometry.CoherentTFAE.IsFiniteTildeOn M ⊤ (isAffineOpen_top X) := by
   have htfae := @Stacks.AlgebraicGeometry.CoherenceCriteria.coherent_tfae X
     (isLocallyNoetherian_of_isNoetherianRing_top X) M
@@ -133,11 +133,11 @@ public theorem coherentAdicTerm_finiteTilde
 /-- A coherent module on a Noetherian affine scheme has finite module of global sections. -/
 public theorem coherentAdicTerm_finiteSections
     (X : Scheme.{u}) [IsAffine X] [IsNoetherianRing Γ(X, ⊤)]
-    (M : X.Modules) [M.IsCoherent] :
+    (M : X.Modules) [(Root.SheafOfModules.IsCoherent M)] :
     Module.Finite Γ(X, ⊤) Γ(M, ⊤) := by
   have hloc : IsLocallyNoetherian X := isLocallyNoetherian_of_isNoetherianRing_top X
   have htfae := @Stacks.AlgebraicGeometry.CoherenceCriteria.coherent_tfae X hloc M
-  obtain ⟨hqc, hft⟩ := (htfae.out 1 2 (h₁ := rfl) (h₂ := rfl)).mp ‹M.IsCoherent›
+  obtain ⟨hqc, hft⟩ := (htfae.out 1 2 (h₁ := rfl) (h₂ := rfl)).mp ‹(Root.SheafOfModules.IsCoherent M)›
   let f := (isAffineOpen_top X).fromSpec
   have hfi : IsOpenImmersion f := (isAffineOpen_top X).isOpenImmersion_fromSpec
   let F' := M.restrict f
@@ -437,7 +437,7 @@ public noncomputable def affineTildeQuotientIso (X : Scheme.{u}) [IsAffine X]
 sheaf. -/
 public theorem affineTilde_coherent (X : Scheme.{u}) [IsAffine X]
     [IsNoetherianRing Γ(X, ⊤)] (M : ModuleCat.{u} Γ(X, ⊤)) [Module.Finite Γ(X, ⊤) M] :
-    ((affineTilde X).obj M).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent ((affineTilde X).obj M)) := by
   have hloc : IsLocallyNoetherian X := isLocallyNoetherian_of_isNoetherianRing_top X
   have hft : ((affineTilde X).obj M).IsFiniteType :=
     isFiniteType_restrict X.isoSpec.hom (tilde M)

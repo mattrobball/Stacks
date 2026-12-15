@@ -38,24 +38,26 @@ reduce to the case where `k̄` is separable over the base field.
   `X_{k̄} ≇ ℙ¹_{k̄}`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Frobenius Stacks.EtaleCohomology Stacks.GroupCohomology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The isomorphism of étale fundamental groups at two equal geometric points. -/
-def etaleFundamentalGroupContinuousMulEquivOfEq {S : Scheme.{u}} [ConnectedSpace S]
+def etaleFundamentalGroupContinuousMulEquivOfEq {S : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace S]
     {x x' : GeometricPoint S} (h : x = x') :
     EtaleFundamentalGroup S x ≃ₜ* EtaleFundamentalGroup S x' := by
   subst h
   exact ContinuousMulEquiv.refl _
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [GeometricallyConnected f] (K : Type u) [Field K] [Algebra k K]
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k))
+  [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f] (K : Type u) [Field K] [Algebra k K]
   [IsAlgClosure k K]
 
 /-- **The base change `X' = X ×_k k'` to the relative perfect closure `k'` of `k` in `k̄`**, as an
@@ -68,7 +70,7 @@ abbrev perfectClosureModel : B.Scheme :=
 
 /-- The structure morphism `X' ⟶ Spec k'`. -/
 abbrev perfectClosureModelHom :
-    (perfectClosureModel B X f K).obj ⟶ Spec (.of (perfectClosure k K)) :=
+    (perfectClosureModel B X f K).obj ⟶ AlgebraicGeometry.Spec (.of (perfectClosure k K)) :=
   pullback.snd (Over.mk f).hom (specAlgebraMap k (perfectClosure k K))
 
 /-- The projection `X' ⟶ X`. -/
@@ -84,15 +86,15 @@ instance isCurve_perfectClosureModelHom :
   isCurve_fieldBaseChange_of_smooth B X f (perfectClosure k K)
 
 /-- `X'` is smooth over `k'`. -/
-instance smooth_perfectClosureModelHom : Smooth (perfectClosureModelHom B X f K) :=
-  MorphismProperty.of_isPullback (P := @Smooth)
+instance smooth_perfectClosureModelHom : AlgebraicGeometry.Smooth (perfectClosureModelHom B X f K) :=
+  MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Smooth)
     (IsPullback.of_hasPullback (Over.mk f).hom (specAlgebraMap k (perfectClosure k K)))
-    (‹Smooth f› : Smooth (Over.mk f).hom)
+    (‹AlgebraicGeometry.Smooth f› : AlgebraicGeometry.Smooth (Over.mk f).hom)
 
 /-- `X'` is geometrically connected over `k'`. -/
 instance geometricallyConnected_perfectClosureModelHom :
-    GeometricallyConnected (perfectClosureModelHom B X f K) :=
-  have : GeometricallyConnected (Over.mk f).hom := ‹GeometricallyConnected f›
+    AlgebraicGeometry.GeometricallyConnected (perfectClosureModelHom B X f K) :=
+  have : AlgebraicGeometry.GeometricallyConnected (Over.mk f).hom := ‹AlgebraicGeometry.GeometricallyConnected f›
   inferInstance
 
 /-- `k̄` is an algebraic closure of `k'`. -/
@@ -195,16 +197,16 @@ theorem isUnit_natCard_perfectClosure (Λ : Type) (hΛ : IsUnit ((Nat.card Λ : 
     IsUnit ((Nat.card Λ : ℕ) : perfectClosure k K) := by
   simpa using hΛ.map (algebraMap k (perfectClosure k K))
 
-omit [Smooth f] [GeometricallyConnected f] [IsAlgClosure k K] in
+omit [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f] [IsAlgClosure k K] in
 /-- **`X'_{k̄} ≇ ℙ¹_{k̄}` if `X_{k̄} ≇ ℙ¹_{k̄}`**, the two geometric fibres being isomorphic over
 `Spec k̄`. -/
 theorem not_exists_iso_projectiveLine_perfectClosureModel
-    (hP : ¬ ∃ e : fieldBaseChange (Over.mk f) K ≅ projectiveSpaceOver 1 (Spec (.of K)),
-      e.hom ≫ (projectiveSpaceOver 1 (Spec (.of K)) ↘ Spec (.of K)) =
+    (hP : ¬ ∃ e : fieldBaseChange (Over.mk f) K ≅ projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of K)),
+      e.hom ≫ (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of K)) ↘ AlgebraicGeometry.Spec (.of K)) =
         pullback.snd (Over.mk f).hom (specAlgebraMap k K)) :
     ¬ ∃ e : fieldBaseChange (Over.mk (perfectClosureModelHom B X f K)) K ≅
-        projectiveSpaceOver 1 (Spec (.of K)),
-      e.hom ≫ (projectiveSpaceOver 1 (Spec (.of K)) ↘ Spec (.of K)) =
+        projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of K)),
+      e.hom ≫ (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of K)) ↘ AlgebraicGeometry.Spec (.of K)) =
         pullback.snd (Over.mk (perfectClosureModelHom B X f K)).hom
           (specAlgebraMap (perfectClosure k K) K) := by
   rintro ⟨e, he⟩
@@ -215,3 +217,4 @@ theorem not_exists_iso_projectiveLine_perfectClosureModel
 end AlgebraicGeometry
 
 end
+end Stacks

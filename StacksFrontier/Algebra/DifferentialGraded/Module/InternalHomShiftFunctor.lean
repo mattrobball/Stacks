@@ -60,9 +60,10 @@ quotient functor, and `CategoryTheory.Quotient.natIsoLift` lifts it.
 * [Stacks Project, Tag 09JL](https://stacks.math.columbia.edu/tag/09JL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -153,3 +154,4 @@ def homHomotopyCategoryFunctorShiftIso (k : ℤ) :
 end DifferentialGradedModule
 
 end
+end Stacks

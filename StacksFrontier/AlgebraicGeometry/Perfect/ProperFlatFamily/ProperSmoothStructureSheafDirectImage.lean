@@ -43,14 +43,16 @@ immersion of that base change into `X`.
 * [Stacks Project, Tag 0G8H](https://stacks.math.columbia.edu/tag/0G8H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.RelativeSpec Stacks.AffineAlgebraEquivalence
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The direct image of the structure sheaf along a quasi-compact quasi-separated morphism is a
 quasi-coherent algebra** ([Stacks, Tag 01LC]). -/
@@ -60,37 +62,37 @@ quasi-coherent algebra** ([Stacks, Tag 01LC]). -/
   ega "IV 3.1.10.2" "special case",
   sga "3 III 0.13" "F = O_X for qcqs f",
   sga "3 VIB 11.0" "special case"]
-theorem isQuasicoherent_pushforwardAlgebra_of_quasiCompact {X S : Scheme.{u}} (f : X ⟶ S)
-    [QuasiCompact f] [QuasiSeparated f] :
+theorem isQuasicoherent_pushforwardAlgebra_of_quasiCompact {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] :
     Stacks.RelativeSpec.AlgebraSheaf.IsQuasicoherent (pushforwardAlgebra f) :=
   AlgebraicGeometry.pushforward_isQuasicoherent f (SheafOfModules.unit X.ringCatSheaf)
 
 /-- If `X'` is the base change of `X` along `Spec Γ(S, V) ⟶ S` for an affine open `V`, then the
 preimage of `V` in `X` lies in the range of `X' ⟶ X`. -/
-private theorem le_opensRange_of_isPullback {X S X' : Scheme.{u}} {f : X ⟶ S} {V : S.Opens}
-    (hV : IsAffineOpen V) {f' : X' ⟶ Spec Γ(S, V)} {j : X' ⟶ X} [IsOpenImmersion j]
+private theorem le_opensRange_of_isPullback {X S X' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {V : S.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) {f' : X' ⟶ AlgebraicGeometry.Spec Γ(S, V)} {j : X' ⟶ X} [AlgebraicGeometry.IsOpenImmersion j]
     (hsq : IsPullback j f' f hV.fromSpec) : f ⁻¹ᵁ V ≤ j.opensRange := by
   intro x hx
   obtain ⟨y, rfl⟩ : x ∈ Set.range (pullback.fst f hV.fromSpec) := by
-    rwa [Scheme.Pullback.range_fst, hV.range_fromSpec]
-  exact ⟨hsq.isoPullback.inv y, by rw [← Scheme.Hom.comp_apply, hsq.isoPullback_inv_fst]⟩
+    rwa [AlgebraicGeometry.Scheme.Pullback.range_fst, hV.range_fromSpec]
+  exact ⟨hsq.isoPullback.inv y, by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hsq.isoPullback_inv_fst]⟩
 
 /-- Let `V` be an affine open of `S` and let `X'` be the base change of `X` along
 `Spec Γ(S, V) ⟶ S`, with structure morphism `f'`. Any ring-hom property respecting isomorphisms
 that holds for `Γ(S, V) ⟶ Γ(X', 𝒪_{X'})` holds for `Γ(S, V) ⟶ Γ(X, f⁻¹V)`. -/
-private theorem respectsIso_app_of_isPullback {X S X' : Scheme.{u}} {f : X ⟶ S} {V : S.Opens}
-    (hV : IsAffineOpen V) {f' : X' ⟶ Spec Γ(S, V)} {j : X' ⟶ X}
+private theorem respectsIso_app_of_isPullback {X S X' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {V : S.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) {f' : X' ⟶ AlgebraicGeometry.Spec Γ(S, V)} {j : X' ⟶ X}
     (hsq : IsPullback j f' f hV.fromSpec)
     (P : ∀ {R T : Type u} [CommRing R] [CommRing T], (R →+* T) → Prop)
     (hP : RingHom.RespectsIso @P) (hglob : P (Stacks.Cech.globalRingHom f').hom) :
     P (f.app V).hom := by
-  have : IsOpenImmersion j :=
+  have : AlgebraicGeometry.IsOpenImmersion j :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq.flip inferInstance
-  have hjapp := Scheme.Hom.isIso_app j (f ⁻¹ᵁ V) (le_opensRange_of_isPullback hV hsq)
-  have := Scheme.Hom.isIso_app hV.fromSpec V hV.opensRange_fromSpec.ge
+  have hjapp := AlgebraicGeometry.Scheme.Hom.isIso_app j (f ⁻¹ᵁ V) (le_opensRange_of_isPullback hV hsq)
+  have := AlgebraicGeometry.Scheme.Hom.isIso_app hV.fromSpec V hV.opensRange_fromSpec.ge
   have hpre : hV.fromSpec ⁻¹ᵁ V = ⊤ := hV.fromSpec_preimage_self
   have hle' : (⊤ : X'.Opens) ≤ (f' ≫ hV.fromSpec) ⁻¹ᵁ V := by
-    rw [Scheme.Hom.comp_preimage, hpre]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_preimage, hpre]
     exact le_rfl
   have hle : (⊤ : X'.Opens) ≤ (j ≫ f) ⁻¹ᵁ V := hsq.w ▸ hle'
   have hcomm : (j ≫ f).appLE V ⊤ hle = (f' ≫ hV.fromSpec).appLE V ⊤ hle' := by
@@ -99,12 +101,12 @@ private theorem respectsIso_app_of_isPullback {X S X' : Scheme.{u}} {f : X ⟶ S
       rintro k rfl h₁
       rfl
     exact this _ hsq.w hle
-  rw [Scheme.Hom.comp_appLE, Scheme.Hom.comp_appLE] at hcomm
-  have hpre' : (⊤ : (Spec Γ(S, V)).Opens) ≤ hV.fromSpec ⁻¹ᵁ V := hpre.ge
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appLE, AlgebraicGeometry.Scheme.Hom.comp_appLE] at hcomm
+  have hpre' : (⊤ : (AlgebraicGeometry.Spec Γ(S, V)).Opens) ≤ hV.fromSpec ⁻¹ᵁ V := hpre.ge
   have h3 : f'.appLE (hV.fromSpec ⁻¹ᵁ V) ⊤ hle' =
-      (Spec Γ(S, V)).presheaf.map (homOfLE hpre').op ≫ f'.appLE ⊤ ⊤ le_top :=
-    (Scheme.Hom.map_appLE f' le_top (homOfLE hpre').op).symm
-  have h4 : f'.appLE ⊤ ⊤ le_top = f'.appTop := Scheme.Hom.appLE_eq_app (f := f') (U := ⊤)
+      (AlgebraicGeometry.Spec Γ(S, V)).presheaf.map (homOfLE hpre').op ≫ f'.appLE ⊤ ⊤ le_top :=
+    (AlgebraicGeometry.Scheme.Hom.map_appLE f' le_top (homOfLE hpre').op).symm
+  have h4 : f'.appLE ⊤ ⊤ le_top = f'.appTop := AlgebraicGeometry.Scheme.Hom.appLE_eq_app (f := f') (U := ⊤)
   have : IsIso (homOfLE hle) := isIso_homOfLE (le_antisymm hle le_top)
   have : IsIso (homOfLE hpre') := isIso_homOfLE hpre.symm
   have : IsIso (j.appLE (f ⁻¹ᵁ V) ⊤ hle) := by
@@ -117,14 +119,14 @@ private theorem respectsIso_app_of_isPullback {X S X' : Scheme.{u}} {f : X ⟶ S
   rw [h3, CommRingCat.hom_comp]
   refine (hP.cancel_left_isIso _ _).mpr ?_
   rw [h4]
-  exact (hP.cancel_left_isIso (toSpecΓ Γ(S, V)) f'.appTop).mp hglob
+  exact (hP.cancel_left_isIso (AlgebraicGeometry.toSpecΓ Γ(S, V)) f'.appTop).mp hglob
 
 /-- **Global functions over an affine open, from a base change.** Let `V` be an affine open of
 `S` and let `X'` be the base change of `X` along `Spec Γ(S, V) ⟶ S`, with structure morphism
 `f'`. If `Γ(X', 𝒪_{X'})` is étale (respectively finite) over `Γ(S, V)`, then so is
 `Γ(X, f⁻¹V)`. -/
-theorem etale_and_finite_app_of_isPullback {X S X' : Scheme.{u}} {f : X ⟶ S} {V : S.Opens}
-    (hV : IsAffineOpen V) {f' : X' ⟶ Spec Γ(S, V)} {j : X' ⟶ X}
+theorem etale_and_finite_app_of_isPullback {X S X' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {V : S.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) {f' : X' ⟶ AlgebraicGeometry.Spec Γ(S, V)} {j : X' ⟶ X}
     (hsq : IsPullback j f' f hV.fromSpec)
     (hEt : RingHom.Etale (Stacks.Cech.globalRingHom f').hom)
     (hFin : RingHom.Finite (Stacks.Cech.globalRingHom f').hom) :
@@ -134,24 +136,24 @@ theorem etale_and_finite_app_of_isPullback {X S X' : Scheme.{u}} {f : X ⟶ S} {
 
 /-- For `f : X ⟶ S` proper and smooth, every point of `S` has an affine open neighbourhood `V`
 over which `Γ(S, V) ⟶ Γ(X, f⁻¹V)` is étale and finite. -/
-private theorem exists_isAffineOpen_mem_etale_and_finite_app {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsProper f] [Smooth f] (s : S) :
-    ∃ (V : S.Opens) (_ : IsAffineOpen V), s ∈ V ∧
+private theorem exists_isAffineOpen_mem_etale_and_finite_app {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f] (s : S) :
+    ∃ (V : S.Opens) (_ : AlgebraicGeometry.IsAffineOpen V), s ∈ V ∧
       RingHom.Etale (f.app V).hom ∧ RingHom.Finite (f.app V).hom := by
   open Stacks.AlgebraicGeometry.ProperFlatGlobalSections in
   obtain ⟨G, hsG, r, b, H⟩ := exists_nhds_globalFunctions_finiteEtale_and_split f s
-  obtain ⟨V, hV, hsV, hVG⟩ := exists_isAffineOpen_mem_and_subset (x := s) (U := G) hsG
+  obtain ⟨V, hV, hsV, hVG⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := s) (U := G) hsG
   obtain ⟨X', f', j, hsq, ⟨hEt, hFin⟩, -⟩ := H V hV hVG
   exact ⟨V, hV, hsV, etale_and_finite_app_of_isPullback hV hsq hEt hFin⟩
 
 /-- **The direct image of the structure sheaf of a proper smooth morphism is a finite étale
 algebra.** For `f : X ⟶ S` proper and smooth, the structure morphism of the relative spectrum of
 the quasi-coherent `𝒪_S`-algebra `f_*𝒪_X` is finite and étale. -/
-theorem isFinite_and_etale_relativeSpecToBase_pushforwardAlgebra {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsProper f] [Smooth f] :
+theorem isFinite_and_etale_relativeSpecToBase_pushforwardAlgebra {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f] :
     letI := isQuasicoherent_pushforwardAlgebra_of_quasiCompact f
-    IsFinite (relativeSpecToBase (pushforwardAlgebra f)) ∧
-      Etale (relativeSpecToBase (pushforwardAlgebra f)) := by
+    AlgebraicGeometry.IsFinite (relativeSpecToBase (pushforwardAlgebra f)) ∧
+      AlgebraicGeometry.Etale (relativeSpecToBase (pushforwardAlgebra f)) := by
   let := isQuasicoherent_pushforwardAlgebra_of_quasiCompact f
   choose V hV hsV hP using exists_isAffineOpen_mem_etale_and_finite_app f
   let Uaff : S → S.affineOpens := fun s => ⟨V s, hV s⟩
@@ -161,29 +163,30 @@ theorem isFinite_and_etale_relativeSpecToBase_pushforwardAlgebra {X S : Scheme.{
       RingHom.RespectsIso @Q → Q (f.app (V s)).hom →
         Q ((relativeSpecToBase (pushforwardAlgebra f) ∣_ V s).appTop).hom := by
     intro s Q hQ h
-    rw [← Scheme.Hom.resLE_eq_morphismRestrict]
-    refine (hQ.arrow_mk_iso_iff (arrowResLEAppIso _ _ _ _)).mpr ?_
-    rw [Scheme.Hom.appLE_eq_app]
+    rw [← AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict]
+    refine (hQ.arrow_mk_iso_iff (AlgebraicGeometry.arrowResLEAppIso _ _ _ _)).mpr ?_
+    rw [AlgebraicGeometry.Scheme.Hom.appLE_eq_app]
     exact (Stacks.QuasicoherentAlgebraEqualizer.respectsIso_app_relativeSpecToBase
       (pushforwardAlgebra f) hQ (Uaff s)).mpr h
-  have haff : ∀ s, IsAffine (relativeSpecToBase (pushforwardAlgebra f) ⁻¹ᵁ V s) := fun s =>
+  have haff : ∀ s, AlgebraicGeometry.IsAffine (relativeSpecToBase (pushforwardAlgebra f) ⁻¹ᵁ V s) := fun s =>
     (hV s).preimage _
-  have : HasAffineProperty @Etale (sourceAffineLocally RingHom.Etale) :=
-    HasRingHomProperty.HasAffineProperty @Etale
-  have hfinaff : HasAffineProperty @IsFinite.{u}
-      (fun X _ f _ ↦ IsAffine X ∧ RingHom.Finite (f.appTop).hom) := by
+  have : AlgebraicGeometry.HasAffineProperty @AlgebraicGeometry.Etale (AlgebraicGeometry.sourceAffineLocally RingHom.Etale) :=
+    AlgebraicGeometry.HasRingHomProperty.HasAffineProperty @AlgebraicGeometry.Etale
+  have hfinaff : AlgebraicGeometry.HasAffineProperty @AlgebraicGeometry.IsFinite.{u}
+      (fun X _ f _ ↦ AlgebraicGeometry.IsAffine X ∧ RingHom.Finite (f.appTop).hom) := by
     set_option backward.isDefEq.respectTransparency.types false in infer_instance
-  refine ⟨(@HasAffineProperty.iff_of_iSup_eq_top @IsFinite _ hfinaff _ _
+  refine ⟨(@AlgebraicGeometry.HasAffineProperty.iff_of_iSup_eq_top @AlgebraicGeometry.IsFinite _ hfinaff _ _
       (relativeSpecToBase (pushforwardAlgebra f)) _ Uaff hcover).2 fun s =>
     ⟨haff s, hrest s _ RingHom.finite_respectsIso (hP s).2⟩,
-    (HasAffineProperty.iff_of_iSup_eq_top (P := @Etale) (Q := sourceAffineLocally RingHom.Etale)
+    (AlgebraicGeometry.HasAffineProperty.iff_of_iSup_eq_top (P := @AlgebraicGeometry.Etale) (Q := AlgebraicGeometry.sourceAffineLocally RingHom.Etale)
       Uaff hcover).2 fun s => ?_⟩
   have := haff s
-  have : IsAffine (V s : Scheme.{u}) := hV s
-  exact (HasAffineProperty.iff_of_isAffine (P := @Etale)).1
-    ((HasRingHomProperty.iff_of_isAffine (P := @Etale)).2
+  have : AlgebraicGeometry.IsAffine (V s : AlgebraicGeometry.Scheme.{u}) := hV s
+  exact (AlgebraicGeometry.HasAffineProperty.iff_of_isAffine (P := @AlgebraicGeometry.Etale)).1
+    ((AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Etale)).2
       (hrest s _ RingHom.Etale.respectsIso (hP s).1))
 
 end AlgebraicGeometry
 
 end
+end Stacks

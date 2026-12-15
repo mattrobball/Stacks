@@ -56,9 +56,10 @@ Everything is stated both for the underlying sheaf of rings of the structure she
 * [Stacks Project, Tag 04IX](https://stacks.math.columbia.edu/tag/04IX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u v w
@@ -222,3 +223,4 @@ theorem overCommRingFsharpAdjoint_inverseImage :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

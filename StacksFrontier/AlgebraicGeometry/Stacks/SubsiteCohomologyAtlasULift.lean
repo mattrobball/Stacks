@@ -34,18 +34,20 @@ which `Stacks.CechSite.injective_sheaf_subsingleton_ext_of_functor` allows.
 * [Stacks Project, Tag 0D6X](https://stacks.math.columbia.edu/tag/0D6X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.Abelian
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CategoryTheory.Abelian
 open Stacks.Sites.CoverDescent Stacks.Cohomology.DerivedLowerShriek
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w t
 
 section ObjectAcyclic
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS)
 
 /-- **Stacks 0D6X for the inclusion of a full subsite, over an object of the subsite, at
@@ -53,7 +55,7 @@ coefficients in any universe containing the site.** This is
 `AlgebraicGeometry.Stack.subsiteObjectCohomology_eq_zero` with the coefficients in `max v w t`
 rather than `max v w`; the proof is the same, the library's form of Stacks 0D6X having its
 coefficient universe free. -/
-theorem subsiteObjectCohomology_eq_zero_of_le (hp : p.IsFiberedInGroupoids)
+theorem subsiteObjectCohomology_eq_zero_of_le (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (τ : GrothendieckTopology B.Schemes) (P : ObjectProperty X)
     [P.ι.IsContinuous (subsiteTopology B S hS p τ P) (associatedTopology B S hS p τ)]
     [Stacks.Sites.PreservesCoveringPullbacks (subsiteTopology B S hS p τ P) P.ι]
@@ -61,7 +63,7 @@ theorem subsiteObjectCohomology_eq_zero_of_le (hp : p.IsFiberedInGroupoids)
     [HasExt.{max v w t} (Sheaf (subsiteTopology B S hS p τ P) AddCommGrpCat.{max v w t})]
     (I : Sheaf (associatedTopology B S hS p τ) AddCommGrpCat.{max v w t}) [Injective I]
     (x : P.FullSubcategory) (n : ℕ)
-    (a : Ext (extensionByZeroUnitAb.{max v w t} (subsiteTopology B S hS p τ P) x)
+    (a : Abelian.Ext (extensionByZeroUnitAb.{max v w t} (subsiteTopology B S hS p τ P) x)
       ((P.ι.sheafPushforwardContinuous AddCommGrpCat.{max v w t}
         (subsiteTopology B S hS p τ P) (associatedTopology B S hS p τ)).obj I) (n + 1)) :
     a = 0 := by
@@ -70,7 +72,7 @@ theorem subsiteObjectCohomology_eq_zero_of_le (hp : p.IsFiberedInGroupoids)
   have : p.IsFibered := hp.isFibered
   have : HasPullbacks X :=
     @hasPullbacks_of_hasLimit_cospan _ _ fun {_ _ _} {f g} =>
-      p.hasPullback_of_forall_isStronglyCartesian hcart f g
+      (CategoryTheory.Functor.hasPullback_of_forall_isStronglyCartesian p hcart f g)
   set J := subsiteTopology B S hS p τ P with hJ
   set u := P.ι with hu
   set Cov : ∀ U : P.FullSubcategory,
@@ -108,7 +110,7 @@ end ObjectAcyclic
 
 section Atlas
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (𝒳 : AlgebraicStacks.{u, w} B S hS) (τ : SiteKind) (P : ObjectProperty 𝒳.val.val.obj)
 
 /-- Restriction of abelian presheaves along the inclusion of a full subsite of an algebraic stack
@@ -254,3 +256,4 @@ end Atlas
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

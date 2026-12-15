@@ -39,6 +39,7 @@ by the images of the original relations.
 * [Stacks Project, Tag 07HF](https://stacks.math.columbia.edu/tag/07HF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -47,7 +48,7 @@ open scoped TensorProduct
 
 namespace Crystalline
 
-open DividedPowers
+open _root_.DividedPowers
 
 universe u v w
 
@@ -56,10 +57,10 @@ as `B'`-algebras. -/
 private noncomputable def dividedPowerPolynomialBaseChangeEquiv
     (B : DividedPowerRing.{u}) (T : Type w)
     (B' : Type v) [CommRing B'] [Algebra B B'] :
-    (B' ⊗[B] setIndexedDividedPowerPolynomialAlgebra B T) ≃ₐ[B']
-      setIndexedDividedPowerPolynomialAlgebra B' T := by
-  let F := setIndexedDividedPowerPolynomialAlgebra B T
-  let F' := setIndexedDividedPowerPolynomialAlgebra B' T
+    (B' ⊗[B] DividedPowers.setIndexedDividedPowerPolynomialAlgebra B T) ≃ₐ[B']
+      DividedPowers.setIndexedDividedPowerPolynomialAlgebra B' T := by
+  let F := DividedPowers.setIndexedDividedPowerPolynomialAlgebra B T
+  let F' := DividedPowers.setIndexedDividedPowerPolynomialAlgebra B' T
   let φ : F →ₐ[B] F' :=
     DividedPowerAlgebra.map B'
       (Finsupp.mapRange.linearMap (α := T) (Algebra.linearMap B B'))
@@ -93,7 +94,7 @@ private noncomputable def dividedPowerPolynomialBaseChangeEquiv
 
 private lemma dividedPowerPolynomialBaseChangeEquiv_tmul
     (B : DividedPowerRing.{u}) (T : Type w) (B' : Type v) [CommRing B'] [Algebra B B']
-    (b' : B') (p : setIndexedDividedPowerPolynomialAlgebra B T) :
+    (b' : B') (p : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B T) :
     dividedPowerPolynomialBaseChangeEquiv B T B' (b' ⊗ₜ[B] p) =
       algebraMap B' _ b' *
         DividedPowerAlgebra.map B'
@@ -164,8 +165,8 @@ public theorem dividedPowerEnvelope_tensor_equiv_quotient
     (B' : Type v) [CommRing B'] [Algebra B B'] :
     letI : Algebra B D.object := D.algebraMap.toRingHom.toAlgebra
     let ψ := (surjectiveDividedPowerPolynomialMap B T J hJ f hf D).val
-    let F := setIndexedDividedPowerPolynomialAlgebra B T
-    let F' := setIndexedDividedPowerPolynomialAlgebra B' T
+    let F := DividedPowers.setIndexedDividedPowerPolynomialAlgebra B T
+    let F' := DividedPowers.setIndexedDividedPowerPolynomialAlgebra B' T
     let baseChange : F →+* F' :=
       (DividedPowerAlgebra.map B'
         (Finsupp.mapRange.linearMap (α := T) (Algebra.linearMap B B'))).toRingHom
@@ -178,14 +179,14 @@ public theorem dividedPowerEnvelope_tensor_equiv_quotient
   let : Algebra B D.object := D.algebraMap.toRingHom.toAlgebra
   let surj := surjectiveDividedPowerPolynomialMap B T J hJ f hf D
   let ψ := surj.val
-  let F := setIndexedDividedPowerPolynomialAlgebra B T
-  let F' := setIndexedDividedPowerPolynomialAlgebra B' T
+  let F := DividedPowers.setIndexedDividedPowerPolynomialAlgebra B T
+  let F' := DividedPowers.setIndexedDividedPowerPolynomialAlgebra B' T
   let baseChange : F →+* F' :=
     (DividedPowerAlgebra.map B'
       (Finsupp.mapRange.linearMap (α := T) (Algebra.linearMap B B'))).toRingHom
   have hcompat : ψ.toRingHom.comp (algebraMap B F) = algebraMap B D.object := by
     have hcoeff :
-        (setIndexedDividedPowerPolynomialCoefficientDPMorphism B T).toRingHom =
+        (DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism B T).toRingHom =
           algebraMap B F := rfl
     have hstruct' : D.algebraMap.toRingHom = D.structureMap.toRingHom := by
       simpa using D.algebraMap_comp
@@ -204,3 +205,4 @@ end Crystalline
 end
 
 end
+end Stacks

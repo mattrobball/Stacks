@@ -99,18 +99,20 @@ module imports the other, so the duplication is confined to this file.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-! ### A jointly faithfully flat finite family of affine charts inside a covering sieve -/
@@ -132,9 +134,9 @@ applies, the two commuting squares being the naturality of `q`. -/
 theorem jointlyDetectsRange_of_isCartesianOnAffineCharts {P Q : Modules.{u, u} B S hS F hF}
     (q : P ⟶ Q) (hP : IsCartesianOnAffineCharts P) (hQ : IsCartesianOnAffineCharts Q)
     {W : SmallEtale B S hS F}
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
     {n : ℕ} {z : Fin n → SmallEtale B S hS F} (φ : ∀ i, z i ⟶ W)
-    (hz : ∀ i, IsAffine
+    (hz : ∀ i, AlgebraicGeometry.IsAffine
       ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (z i)))
     (hff : (RingHom.pi fun i => chartRestrict (hF := hF) (φ i)).FaithfullyFlat) :
     SheafOfModules.JointlyDetectsRange.{0} q φ := by
@@ -183,7 +185,7 @@ theorem surjective_val_app_of_epi_of_isCartesianOnAffineCharts
     {P Q : Modules.{u, u} B S hS F hF} (q : P ⟶ Q) (hq : Epi q)
     (hP : IsCartesianOnAffineCharts P) (hQ : IsCartesianOnAffineCharts Q)
     (W : SmallEtale B S hS F)
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
     Function.Surjective (q.val.app (op W)) := by
   refine SheafOfModules.surjective_val_app_of_epi_of_jointlyDetectsRange.{0} q fun Sv hSv => ?_
   obtain ⟨n, z, φ, hzaff, hzT, hff⟩ :=
@@ -200,9 +202,9 @@ of its hypotheses supplied by the forward implication of Descent, Proposition 03
 unconditional; so this statement is unconditional. -/
 theorem surjective_val_app_of_epi_of_isQuasicoherentOnSite
     {P Q : Modules.{u, u} B S hS F hF} (q : P ⟶ Q) (hq : Epi q)
-    (hP : P.IsQuasicoherentOnSite) (hQ : Q.IsQuasicoherentOnSite)
+    (hP : (SheafOfModules.IsQuasicoherentOnSite P)) (hQ : (SheafOfModules.IsQuasicoherentOnSite Q))
     (W : SmallEtale B S hS F)
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
     Function.Surjective (q.val.app (op W)) :=
   surjective_val_app_of_epi_of_isCartesianOnAffineCharts q hq
     (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS F hF P hP)
@@ -211,3 +213,4 @@ theorem surjective_val_app_of_epi_of_isQuasicoherentOnSite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

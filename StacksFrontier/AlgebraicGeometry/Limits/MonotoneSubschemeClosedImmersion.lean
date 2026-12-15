@@ -38,21 +38,23 @@ Chow cover and `P` is a projective space over an affine scheme.
 * [Stacks Project, Tag 0A0W](https://stacks.math.columbia.edu/tag/0A0W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} {ι : Type u} [Preorder ι] (K : ι → X.IdealSheafData) (hK : Monotone K)
+variable {X : AlgebraicGeometry.Scheme.{u}} {ι : Type u} [Preorder ι] (K : ι → X.IdealSheafData) (hK : Monotone K)
 
 /-- The inverse system of the closed subschemes cut out by a monotone family of ideal sheaves,
 with the inclusions of closed subschemes as transition morphisms. -/
-noncomputable def monotoneSubschemeDiagram : ιᵒᵖ ⥤ Scheme.{u} where
+noncomputable def monotoneSubschemeDiagram : ιᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} where
   obj i := (K i.unop).subscheme
-  map f := Scheme.IdealSheafData.inclusion (hK (leOfHom f.unop))
+  map f := AlgebraicGeometry.Scheme.IdealSheafData.inclusion (hK (leOfHom f.unop))
   map_id i := (cancel_mono (K i.unop).subschemeι).1 (by simp)
   map_comp f g := (cancel_mono (K _).subschemeι).1 (by simp)
 
@@ -76,7 +78,7 @@ noncomputable def monotoneSubschemeCone (K₀ : X.IdealSheafData) (hle : ∀ i, 
     Cone (monotoneSubschemeDiagram K hK) where
   pt := K₀.subscheme
   π :=
-    { app i := Scheme.IdealSheafData.inclusion (hle i.unop)
+    { app i := AlgebraicGeometry.Scheme.IdealSheafData.inclusion (hle i.unop)
       naturality i j f := (cancel_mono (K j.unop).subschemeι).1 (by
         simp [monotoneSubschemeDiagram]) }
 
@@ -87,11 +89,11 @@ noncomputable def isLimitMonotoneSubschemeCone [IsDirected ι (· ≤ ·)] [None
     IsLimit (monotoneSubschemeCone K hK K₀ hle) :=
   isLimit_of_iSup_ker_eq K₀.subschemeι (monotoneSubschemeDiagramι K hK)
     (monotoneSubschemeCone K hK K₀ hle).π
-    (fun i => Scheme.IdealSheafData.inclusion_subschemeι (hle i.unop))
+    (fun i => AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι (hle i.unop))
     (by
       have hk : ∀ i : ιᵒᵖ, ((monotoneSubschemeDiagramι K hK).app i).ker = K i.unop :=
         fun i => (K i.unop).ker_subschemeι
-      rw [Scheme.IdealSheafData.ker_subschemeι, ← hsup]
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι, ← hsup]
       refine le_antisymm (iSup_le fun i => ?_) (iSup_le fun i => ?_)
       · rw [hk]
         exact le_iSup K i.unop
@@ -110,45 +112,46 @@ This is Tag 0A0N for the inverse system of the closed subschemes cut out by the 
 limit is the closed subscheme cut out by `K₀`
 (`AlgebraicGeometry.isLimitMonotoneSubschemeCone`). -/
 theorem exists_forall_ge_isClosedImmersion_subschemeι_comp [IsDirected ι (· ≤ ·)] [Nonempty ι]
-    {P : Scheme.{u}} (j : X ⟶ P) [IsImmersion j] [CompactSpace P] [QuasiSeparatedSpace P]
+    {P : AlgebraicGeometry.Scheme.{u}} (j : X ⟶ P) [AlgebraicGeometry.IsImmersion j] [CompactSpace P] [QuasiSeparatedSpace P]
     [CompactSpace X] [QuasiSeparatedSpace X] (K₀ : X.IdealSheafData) (hsup : ⨆ i, K i = K₀)
-    (hK₀ : IsClosedImmersion (K₀.subschemeι ≫ j)) :
-    ∃ i₀ : ι, ∀ i, i₀ ≤ i → IsClosedImmersion ((K i).subschemeι ≫ j) := by
+    (hK₀ : AlgebraicGeometry.IsClosedImmersion (K₀.subschemeι ≫ j)) :
+    ∃ i₀ : ι, ∀ i, i₀ ≤ i → AlgebraicGeometry.IsClosedImmersion ((K i).subschemeι ≫ j) := by
   have hle : ∀ i, K i ≤ K₀ := fun i => hsup ▸ le_iSup K i
   have hc := isLimitMonotoneSubschemeCone K hK K₀ hle hsup
   have hf : (monotoneSubschemeCone K hK K₀ hle).π ≫
       (monotoneSubschemeDiagramι K hK ≫ (Functor.const ιᵒᵖ).map j) =
       (Functor.const ιᵒᵖ).map (K₀.subschemeι ≫ j) := by
     ext i
-    change Scheme.IdealSheafData.inclusion (hle i.unop) ≫ (K i.unop).subschemeι ≫ j =
+    change AlgebraicGeometry.Scheme.IdealSheafData.inclusion (hle i.unop) ≫ (K i.unop).subschemeι ≫ j =
       K₀.subschemeι ≫ j
-    rw [Scheme.IdealSheafData.inclusion_subschemeι_assoc]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι_assoc]
   have hD₁ : ∀ i, CompactSpace ((monotoneSubschemeDiagram K hK).obj i) := fun i => by
     change CompactSpace (K i.unop).subscheme
-    exact QuasiCompact.compactSpace_of_compactSpace (K i.unop).subschemeι
+    exact AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (K i.unop).subschemeι
   have hD₂ : ∀ i, QuasiSeparatedSpace ((monotoneSubschemeDiagram K hK).obj i) := fun i => by
     change QuasiSeparatedSpace (K i.unop).subscheme
-    exact quasiSeparatedSpace_of_quasiSeparated (K i.unop).subschemeι
+    exact AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (K i.unop).subschemeι
   have hD₃ : ∀ {i i' : ιᵒᵖ} (g : i ⟶ i'),
-      IsClosedImmersion ((monotoneSubschemeDiagram K hK).map g) := fun {i i'} g => by
-    change IsClosedImmersion (Scheme.IdealSheafData.inclusion (hK (leOfHom g.unop)))
-    have : IsClosedImmersion (Scheme.IdealSheafData.inclusion (hK (leOfHom g.unop)) ≫
+      AlgebraicGeometry.IsClosedImmersion ((monotoneSubschemeDiagram K hK).map g) := fun {i i'} g => by
+    change AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (hK (leOfHom g.unop)))
+    have : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (hK (leOfHom g.unop)) ≫
         (K i'.unop).subschemeι) := by
-      rw [Scheme.IdealSheafData.inclusion_subschemeι]
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι]
       infer_instance
-    exact IsClosedImmersion.of_comp_isClosedImmersion _ (K i'.unop).subschemeι
-  have hD₄ : ∀ i, LocallyOfFiniteType
+    exact AlgebraicGeometry.IsClosedImmersion.of_comp_isClosedImmersion _ (K i'.unop).subschemeι
+  have hD₄ : ∀ i, AlgebraicGeometry.LocallyOfFiniteType
       ((monotoneSubschemeDiagramι K hK ≫ (Functor.const ιᵒᵖ).map j).app i) := fun i => by
-    change LocallyOfFiniteType ((K i.unop).subschemeι ≫ j)
+    change AlgebraicGeometry.LocallyOfFiniteType ((K i.unop).subschemeι ≫ j)
     infer_instance
-  have hK₀' : IsClosedImmersion (X := (monotoneSubschemeCone K hK K₀ hle).pt)
+  have hK₀' : AlgebraicGeometry.IsClosedImmersion (X := (monotoneSubschemeCone K hK K₀ hle).pt)
       (K₀.subschemeι ≫ j) := hK₀
   obtain ⟨i₀, hi₀⟩ := eventually_isClosedImmersion_app_of_isLimit (monotoneSubschemeDiagram K hK)
     (monotoneSubschemeDiagramι K hK ≫ (Functor.const ιᵒᵖ).map j) _ hc
     (K₀.subschemeι ≫ j) hf
-  exact ⟨i₀.unop, fun i hi => (hi₀ (homOfLE hi).op : IsClosedImmersion
+  exact ⟨i₀.unop, fun i hi => (hi₀ (homOfLE hi).op : AlgebraicGeometry.IsClosedImmersion
     ((monotoneSubschemeDiagramι K hK ≫ (Functor.const ιᵒᵖ).map j).app (op i)))⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

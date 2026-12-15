@@ -21,9 +21,10 @@ On one Jacobian chart `H⁰(NL^∧_{B/A})` becomes finite free after inverting i
 Stacks 0GAJ read at a single prime away from the ideal of definition, in both directions.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 open Rig.AdicFiniteTypeAlgebra
 open Rig.CompletedPolynomialPresentation
 open Rig.CompletedNaiveCotangentComplex
@@ -762,3 +763,4 @@ end PrimeLocal
 end Rig
 
 end
+end Stacks

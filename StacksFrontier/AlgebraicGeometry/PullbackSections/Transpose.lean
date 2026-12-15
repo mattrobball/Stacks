@@ -25,28 +25,31 @@ a statement about an ordinary morphism of modules on `X`.
 * [Stacks Project, Tag 01BH](https://stacks.math.columbia.edu/tag/01BH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- **A morphism out of a pullback, evaluated on the pullback of a section, is its transpose.**
 For `g : f^* A ⟶ B` and `a` a section of `A` over an open `U` of `X`, the value of `g` over an
 open `V ⊆ f⁻¹(U)` of `Y` on the pullback of `a` is the restriction to `V` of the value on `a` of
 the adjoint transpose `A ⟶ f_* B` of `g`. -/
-theorem pullbackSection_homEquiv {X Y : Scheme.{u}} (f : Y ⟶ X) (A : X.Modules) (B : Y.Modules)
-    (g : (Scheme.Modules.pullback f).obj A ⟶ B) (U : X.Opens) (V : Y.Opens)
+theorem pullbackSection_homEquiv {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (A : X.Modules) (B : Y.Modules)
+    (g : (AlgebraicGeometry.Scheme.Modules.pullback f).obj A ⟶ B) (U : X.Opens) (V : Y.Opens)
     (hV : V ≤ f ⁻¹ᵁ U) (a : A.val.obj (op U)) :
     g.val.app (op V) (pullbackSection f A U V hV a) =
       B.val.map (homOfLE hV).op
-        (((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv A B g).val.app (op U) a) :=
+        (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv A B g).val.app (op U) a) :=
   Eq.trans (PresheafOfModules.naturality_apply g.val (homOfLE hV).op
-      (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app A).val.app (op U) a))
+      (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app A).val.app (op U) a))
     (congrArg (ConcreteCategory.hom (B.val.map (homOfLE hV).op))
       (by rw [Adjunction.homEquiv_unit]; rfl))
 
@@ -55,3 +58,4 @@ end Scheme.Modules
 end AlgebraicGeometry
 
 end
+end Stacks

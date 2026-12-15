@@ -75,7 +75,8 @@ codimension of `closure {y}` in `closure {x}` along a specialization `x ⤳ y` i
 
 @[expose] public section
 
-open TopologicalSpace.IrreducibleCloseds (closureSingleton coe_closureSingleton)
+namespace Stacks
+open _root_.Stacks.TopologicalSpace.IrreducibleCloseds (closureSingleton coe_closureSingleton)
 
 variable {X : Type*} [TopologicalSpace X]
 
@@ -460,3 +461,4 @@ theorem isCatenarySpace_and_topCodim_eq_of_isDimensionFunction (X : Type*) [Topo
           = ((δ x - δ y).toNat : ℕ∞) :=
   ⟨isCatenary_of_isSober_of_dim δ hδ,
    fun x y hxy => codim_closure_singleton_eq_delta_diff δ hδ x y hxy⟩
+end Stacks

@@ -113,7 +113,7 @@ which exhausts its recursion depth.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory RingedSpaceModuleAdjunction Opposite TopologicalSpace
+open AlgebraicGeometry CategoryTheory _root_.Stacks.RingedSpaceModuleAdjunction Opposite TopologicalSpace
 open Stacks.Immersion
 
 universe u
@@ -562,7 +562,7 @@ private theorem differenceDerivation_congr_lift {T T' : Scheme.{u}} {k : T ⟶ T
 Stated over arbitrary `F₁`, `F₂` so that the defeq check happens on variables: at the point of use
 the two morphisms are large terms. -/
 private theorem derivation_postcomp_congr_app {Y₁ S₁ : Scheme.{u}} {q : Y₁ ⟶ S₁}
-    {M N : Y₁.Modules} (Dv : SheafOfModules.SheafDerivation (inverseImageStructureMap q) M)
+    {M N : Y₁.Modules} (Dv : AlgebraicGeometry.SheafOfModules.SheafDerivation (AlgebraicGeometry.inverseImageStructureMap q) M)
     {F₁ F₂ : M ⟶ N} (h : Dv.postcomp F₁.val = Dv.postcomp F₂.val) (W : Y₁.Opens) (s : Γ(Y₁, W)) :
     (F₁.val.app (op W)).hom (Dv.d s) = (F₂.val.app (op W)).hom (Dv.d s) :=
   PresheafOfModulesOfCommRing.Derivation.congr_d h s
@@ -571,7 +571,7 @@ private theorem derivation_postcomp_congr_app {Y₁ S₁ : Scheme.{u}} {q : Y₁
 private theorem derivationDatum_eq_of_derivationActionSheaf_eq {T T' : Scheme.{u}} {k : T ⟶ T'}
     [IsClosedImmersion k] {aa : T ⟶ Y} {b' : T' ⟶ Y'} (q : Y' ⟶ S) (hk : k.ker ^ 2 = ⊥)
     (cb : k ≫ b' = aa ≫ j)
-    {ψ₁ ψ₂ : (Scheme.Modules.pullback aa).obj (Scheme.Hom.relativeDifferentials (j ≫ q)) ⟶
+    {ψ₁ ψ₂ : (Scheme.Modules.pullback aa).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j ≫ q)) ⟶
       conormalModules k}
     (h : derivationActionSheaf hk q cb ψ₁ = derivationActionSheaf hk q cb ψ₂) : ψ₁ = ψ₂ := by
   have hDD : derivationActionDifferenceDerivation hk q cb ψ₁

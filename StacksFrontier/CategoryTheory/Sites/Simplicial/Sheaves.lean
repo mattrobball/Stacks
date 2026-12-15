@@ -65,7 +65,8 @@ comparisons are therefore the inverse-image comparisons whiskered on both sides.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 open CategoryTheory.Pseudofunctor
 open scoped CategoryTheory.Bicategory CategoryTheory.Lax.LaxTrans
 
@@ -394,3 +395,4 @@ end SimplicialSheafPresentation
 end SimplicialSiteSituation
 
 end CategoryTheory
+end Stacks

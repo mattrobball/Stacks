@@ -16,19 +16,21 @@ this transports the diagonal condition of a relative dualizing complex (Stacks 0
 chart ring to `A ⊗_R A`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Scheme.Hom.DiagonalOpen
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} {f : X ⟶ S} {U : X.Opens} {V : S.Opens} (hU : IsAffineOpen U)
-  (hV : IsAffineOpen V) (hUV : U ≤ f ⁻¹ᵁ V)
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {U : X.Opens} {V : S.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+  (hV : AlgebraicGeometry.IsAffineOpen V) (hUV : U ≤ f ⁻¹ᵁ V)
 
 /-- The map on global sections of the diagonal `U ⟶ U ×_V U`, read into `Γ(X, U)`. -/
 abbrev chartDiagonalRing : Γ(chartSquare hUV, ⊤) ⟶ Γ(X, U) :=
@@ -47,14 +49,14 @@ include hU hV in
 itself. -/
 theorem isPushout_chartProjRing :
     IsPushout (f.appLE V U hUV) (f.appLE V U hUV) (chartProjRing hUV) (chartProjRing₂ hUV) := by
-  have : IsAffine U.toScheme := hU
-  have : IsAffine V.toScheme := hV
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
+  have : AlgebraicGeometry.IsAffine V.toScheme := hV
   let fV := chartMap hUV
   have hpo₀ : IsPushout fV.appTop fV.appTop (pullback.fst fV fV).appTop
       (pullback.snd fV fV).appTop :=
-    isPushout_appTop_of_isPullback (IsPullback.of_hasPullback fV fV)
+    AlgebraicGeometry.isPushout_appTop_of_isPullback (IsPullback.of_hasPullback fV fV)
   refine IsPushout.of_iso hpo₀ V.topIso U.topIso U.topIso (Iso.refl _)
-    (arrowResLEAppIso f V U hUV).hom.w.symm (arrowResLEAppIso f V U hUV).hom.w.symm ?_ ?_
+    (AlgebraicGeometry.arrowResLEAppIso f V U hUV).hom.w.symm (AlgebraicGeometry.arrowResLEAppIso f V U hUV).hom.w.symm ?_ ?_
   · change (pullback.fst fV fV).appTop =
       U.topIso.hom ≫ U.topIso.inv ≫ (pullback.fst fV fV).appTop
     exact (Iso.hom_inv_id_assoc U.topIso _).symm
@@ -129,8 +131,8 @@ theorem chartSquareRingEquiv_symm_comp_chartProjRing :
 private theorem topIso_inv_comp_appTop_comp_chartDiagonalRing (p : chartSquare hUV ⟶ U)
     (hp : chartDiagonal hUV ≫ p = 𝟙 U.toScheme) :
     (U.topIso.inv ≫ p.appTop) ≫ chartDiagonalRing hUV = 𝟙 _ := by
-  rw [Category.assoc, ← Category.assoc p.appTop, ← Scheme.Hom.comp_appTop, hp,
-    Scheme.Hom.id_appTop, Category.id_comp]
+  rw [Category.assoc, ← Category.assoc p.appTop, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, hp,
+    AlgebraicGeometry.Scheme.Hom.id_appTop, Category.id_comp]
   exact Iso.inv_hom_id U.topIso
 
 /-- Under `chartSquareRingEquiv`, the diagonal is the multiplication map. -/
@@ -161,7 +163,7 @@ theorem chartDiagonalRing_comp_ringEquiv :
 open CochainComplex.DerivedExtensionScalars in
 /-- **The diagonal derived base change, read on the chart.** Under `chartSquareRingEquiv` the
 derived extension of `M` along the first projection of `U ×_V U` is `M ⊗ᴸ_A (A ⊗_R A)`. -/
-theorem nonempty_diagonalDerivedExtension_iso_chart [Flat f] [LocallyOfFinitePresentation f]
+theorem nonempty_diagonalDerivedExtension_iso_chart [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (M : DerivedCategory (ModuleCat.{u} Γ(X, U))) :
     letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
     letI : Module.Flat Γ(S, V) Γ(X, U) := moduleFlat_appLE f hV hU hUV rfl
@@ -200,7 +202,7 @@ open CochainComplex.DerivedExtensionScalars in
 /-- **The diagonal condition of Stacks 0E2C, transported from the chart.** If derived Hom from
 `Γ(X, U)` over `Γ(U ×_V U, ⊤)` into the derived pullback of `M` along the first projection is
 `Γ(X, U)` in degree zero, then so is `RHom_{A ⊗_R A}(A, M ⊗ᴸ_A (A ⊗_R A))`. -/
-theorem nonempty_diagonalDerivedHom_iso_of_chart [Flat f] [LocallyOfFinitePresentation f]
+theorem nonempty_diagonalDerivedHom_iso_of_chart [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (M : DerivedCategory (ModuleCat.{u} Γ(X, U)))
     (h : Nonempty ((Dualizing.derivedHom.{u, u} (chartDiagonalRing hUV).hom).obj
         ((totalDerivedExtensionScalars.{u, u, u} (chartProjRing hUV).hom).functor.obj M) ≅
@@ -242,7 +244,7 @@ open CochainComplex.DerivedExtensionScalars in
 include hU hV in
 /-- For `M` perfect relative to `Γ(S, V)`, its derived pullback along the first projection of
 `U ×_V U` is cohomologically bounded below. -/
-theorem isBoundedBelow_chartExtension [Flat f] [LocallyOfFinitePresentation f]
+theorem isBoundedBelow_chartExtension [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (M : DerivedCategory (ModuleCat.{u} Γ(X, U)))
     (hM : letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
       letI : Module.Flat Γ(S, V) Γ(X, U) := moduleFlat_appLE f hV hU hUV rfl
@@ -253,7 +255,7 @@ theorem isBoundedBelow_chartExtension [Flat f] [LocallyOfFinitePresentation f]
         (StacksDraft.TorAmplitude.canonicalTensorComparison Γ(S, V))
         (StacksDraft.TorAmplitude.canonicalTensorIsLeftDerived Γ(S, V)) M) :
     DerivedCategoryB.IsBoundedBelow
-      ((totalDerivedExtensionScalars.{u, u, u} (chartProjRing hUV).hom).functor.obj M) := by
+      ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u} (chartProjRing hUV).hom).functor.obj M) := by
   let : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
   let : Module.Flat Γ(S, V) Γ(X, U) := moduleFlat_appLE f hV hU hUV rfl
   let : Algebra.FinitePresentation Γ(S, V) Γ(X, U) :=
@@ -263,7 +265,7 @@ theorem isBoundedBelow_chartExtension [Flat f] [LocallyOfFinitePresentation f]
   obtain ⟨e₁⟩ := nonempty_diagonalDerivedExtension_iso_chart hU hV hUV M
   let E :=
     ModuleCat.restrictScalarsEquivalenceOfRingEquiv.{u, u, u} (chartSquareRingEquiv hU hV hUV)
-  let N := (totalDerivedExtensionScalars.{u, u, u} (chartProjRing hUV).hom).functor.obj M
+  let N := (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u} (chartProjRing hUV).hom).functor.obj M
   have hGE : (E.functor.mapDerivedCategory.obj N).IsGE a :=
     DerivedCategory.TStructure.t.isGE_of_iso e₁ a
   refine ⟨a, fun n hn => ?_⟩
@@ -274,3 +276,4 @@ theorem isBoundedBelow_chartExtension [Flat f] [LocallyOfFinitePresentation f]
 end AlgebraicGeometry.Scheme.Hom.DiagonalOpen
 
 end
+end Stacks

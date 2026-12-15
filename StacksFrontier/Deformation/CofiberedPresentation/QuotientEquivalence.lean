@@ -22,9 +22,10 @@ quotient of its groupoid in functors is an equivalence.
 * [Stacks Project, Tag 06L1](https://stacks.math.columbia.edu/tag/06L1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w u₁ v₁ uU
 
@@ -54,3 +55,4 @@ theorem presentationMorphism_isEquivalence_of_isSmooth_of_fiber_essSurj
 end Deformation
 
 end
+end Stacks

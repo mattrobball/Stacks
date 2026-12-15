@@ -42,20 +42,22 @@ Then taking sections over `x₀` is an equivalence `QCoh(𝒪_𝒳) ≌ Mod_A`.
 * [Stacks Project, Tag 0H0C](https://stacks.math.columbia.edu/tag/0H0C)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
 open Stack Stack.AffineCategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   [EssentiallySmall.{u} 𝒳] {x₀ : 𝒳} (h₀ : IsTerminal x₀)
-  (ha : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₀)))
+  (ha : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₀)))
 
 omit [EssentiallySmall.{u} 𝒳] in
 include h₀ ha in
@@ -92,7 +94,7 @@ include h₀ ha in
 /-- Extending a linear map `θ : ℱ(x₀) ⟶ 𝒢(x₀)` along the arrow `x₀ ⟶ x₀` gives back `θ`. -/
 theorem extendAlong_from_self_of_isTerminal
     (M : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf))
-    (hM : M.IsQuasicoherentOnSite)
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M))
     (N : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf)) :
     letI := objModule B S hS p hp M x₀
     letI := objModule B S hS p hp N x₀
@@ -199,9 +201,10 @@ theorem isEquivalence_quasicoherentEvaluation_of_isTerminal :
     ((SheafOfModules.isQuasicoherentOnSite.{v, u, u, u}
       (ringStructureSheafCore B S hS p hp .fppf)).ι ⋙ SheafOfModules.forget _ ⋙
         PresheafOfModules.evaluation _ (op x₀))
-    ⟨SheafOfModules.unit _, SheafOfModules.isQuasicoherentOnSite_unit _⟩ (Iso.refl _)
+    ⟨SheafOfModules.unit _, Root.SheafOfModules.isQuasicoherentOnSite_unit _⟩ (Iso.refl _)
   exact { }
 
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

@@ -57,9 +57,10 @@ assertions.
 * [Stacks Project, Tag 0B3T](https://stacks.math.columbia.edu/tag/0B3T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.AlgebraicGeometry Opposite
 open Stacks.AlgebraicGeometry.ReflexiveModules
 open Stacks.ModuleStalkGenericPoint
 open Stacks.ModuleStalkSpecialization
@@ -68,6 +69,7 @@ open Stacks.SheafOfModules.SheafHomStalk
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}}
 
@@ -87,7 +89,7 @@ theorem stalkSpecializes_stalkHom {F G : X.Modules} (f : F ⟶ G) {x y : X} (h :
 /-- **An element of a stalk dies at the generic point exactly when it is torsion.** The stalk
 at the generic point is the localization at all the nonzerodivisors, and an element of a
 localization at a submonoid `S` vanishes exactly when some element of `S` kills it. -/
-theorem stalkSpecializes_genericPoint_eq_zero_iff [IsIntegral X] (F : X.Modules)
+theorem stalkSpecializes_genericPoint_eq_zero_iff [AlgebraicGeometry.IsIntegral X] (F : X.Modules)
     [F.IsQuasicoherent] (x : X) (m : modStalk F x) :
     F.presheaf.stalkSpecializes (genericPoint_specializes x) m = 0 ↔
       m ∈ Submodule.torsion (ringStalk X.sheaf x) (modStalk F x) := by
@@ -100,7 +102,7 @@ theorem stalkSpecializes_genericPoint_eq_zero_iff [IsIntegral X] (F : X.Modules)
 /-- **The kernel of a stalk map is torsion as soon as the stalk map at the generic point is
 injective.** An element of the kernel at `x` has image in `F_η` killed by the injective `f_η`,
 so it dies at the generic point, so it is torsion. -/
-theorem ker_stalkHom_le_torsion [IsIntegral X] {F G : X.Modules} [F.IsQuasicoherent]
+theorem ker_stalkHom_le_torsion [AlgebraicGeometry.IsIntegral X] {F G : X.Modules} [F.IsQuasicoherent]
     (f : F ⟶ G) (hinj : Function.Injective (stalkHom f (genericPoint X))) (x : X) :
     LinearMap.ker (stalkHom f x) ≤
       Submodule.torsion (ringStalk X.sheaf x) (modStalk F x) := by
@@ -116,7 +118,7 @@ theorem ker_stalkHom_le_torsion [IsIntegral X] {F G : X.Modules} [F.IsQuasicoher
 /-- **At the generic point a surjective stalk map between modules of the same generic rank is
 injective.** Both stalks are vector spaces over the function field of the same finite
 dimension. -/
-theorem injective_stalkHom_genericPoint_of_surjective [IsIntegral X] {F G : X.Modules}
+theorem injective_stalkHom_genericPoint_of_surjective [AlgebraicGeometry.IsIntegral X] {F G : X.Modules}
     (f : F ⟶ G) (U : X.Opens) (r : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (F.over U) r]
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (G.over U) r] (hU : ∃ x : X, x ∈ U)
@@ -134,7 +136,7 @@ theorem injective_stalkHom_genericPoint_of_surjective [IsIntegral X] {F G : X.Mo
 
 /-- **The torsion-kernel hypothesis, at every point of the scheme**, for a morphism of modules
 of the same generic rank whose stalk map at the generic point is onto. -/
-theorem ker_stalkHom_le_torsion_of_surjective_genericPoint [IsIntegral X] {F G : X.Modules}
+theorem ker_stalkHom_le_torsion_of_surjective_genericPoint [AlgebraicGeometry.IsIntegral X] {F G : X.Modules}
     [F.IsQuasicoherent] (f : F ⟶ G) (U : X.Opens) (r : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (F.over U) r]
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (G.over U) r] (hU : ∃ x : X, x ∈ U)
@@ -146,7 +148,7 @@ theorem ker_stalkHom_le_torsion_of_surjective_genericPoint [IsIntegral X] {F G :
 /-- **The determinant comparison map of a morphism of modules of the same generic rank whose
 stalk map at the generic point is onto is nonzero.** This is the hypothesis `hf` of
 `AlgebraicGeometry.exists_pow_le_min_tensorIso_detMap`. -/
-theorem detMap_ne_zero_of_surjective_stalkHom_genericPoint [IsIntegral X] {F F' : X.Modules}
+theorem detMap_ne_zero_of_surjective_stalkHom_genericPoint [AlgebraicGeometry.IsIntegral X] {F F' : X.Modules}
     [F.IsQuasicoherent] (f : F ⟶ F') (r : ℕ) (U : X.Opens)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (F.over U) r]
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (F'.over U) r] (hU : ∃ x : X, x ∈ U)
@@ -172,7 +174,7 @@ variable {X : Scheme.{u}}
 `AlgebraicGeometry.exists_pow_le_min_tensorIso_detMap`**, at every point where the stalk map of
 `f` is onto, for a morphism of modules of the same generic rank whose stalk map at the generic
 point is onto. -/
-theorem surjective_mapFun_detMap_of_surjective_of_genericRank [IsIntegral X]
+theorem surjective_mapFun_detMap_of_surjective_of_genericRank [AlgebraicGeometry.IsIntegral X]
     {F F' : X.Modules} [F.IsQuasicoherent] (f : F ⟶ F') (r : ℕ) (U : X.Opens)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (F.over U) r]
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (F'.over U) r] (hU : ∃ x : X, x ∈ U)
@@ -189,3 +191,4 @@ theorem surjective_mapFun_detMap_of_surjective_of_genericRank [IsIntegral X]
 end AlgebraicGeometry
 
 end
+end Stacks

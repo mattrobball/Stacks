@@ -28,8 +28,8 @@ them assemble into the data `CategoryTheory.LAdicTower.LESData` for the towers
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.LAdicTower CategoryTheory.Abelian
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits Opposite _root_.Stacks.CategoryTheory.LAdicTower CategoryTheory.Abelian
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
@@ -37,22 +37,22 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] moduleCat_hasLimitsOfSize
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj] [Fact ℓ.Prime]
+  [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
 
 /-- The levels of an ℓ-adic sheaf are killed by the powers of `ℓ`, on Mathlib's site. -/
 theorem LAdicSheaf.padicTower_annihilated (F : LAdicSheaf B X ℓ) (n : ℕ) :
-    ℓ ^ (n + 1) • 𝟙 (towerObj (LAdicSheaf.padicTower B X ℓ F) n) = 0 := by
+    ℓ ^ (n + 1) • 𝟙 (CategoryTheory.towerObj (LAdicSheaf.padicTower B X ℓ F) n) = 0 := by
   let R := etaleModuleRestrictScalars (PadicInt.toZModPow (p := ℓ) (n + 1)) X.obj
   let eA := (sheafEquivRestrictScalarsIso B X.obj X.property
     (PadicInt.toZModPow (p := ℓ) (n + 1))).app (F.level n)
@@ -60,9 +60,9 @@ theorem LAdicSheaf.padicTower_annihilated (F : LAdicSheaf B X ℓ) (n : ℕ) :
     rw [← R.map_id, ← R.map_nsmul,
       zmodSheaf_nsmul_id X.obj.smallEtaleTopology (ℓ ^ (n + 1)) (LAdicSheaf.etaleLevel B X ℓ F n),
       R.map_zero]
-  change ℓ ^ (n + 1) • 𝟙 ((sheafCompose (SmallEtale.topology B X.obj X.property)
+  change ℓ ^ (n + 1) • 𝟙 ((sheafCompose (topology B X.obj X.property)
     (ModuleCat.restrictScalars.{u + 1} (PadicInt.toZModPow (p := ℓ) (n + 1))) ⋙
-      (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor).obj
+      (sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor).obj
         (F.level n)) = 0
   rw [← cancel_epi eA.hom, comp_zero, Preadditive.comp_nsmul, Category.comp_id,
     ← Category.id_comp eA.hom, ← Preadditive.nsmul_comp]
@@ -86,7 +86,7 @@ def LAdicSheaf.padicTowerIsCokernel (F : LAdicSheaf B X ℓ) (n : ℕ) :
   let c := (etaleModuleRestrictScalarsComp (PadicInt.toZModPow (p := ℓ) (n + 1 + 1))
     (Stacks.InverseSystem.levelCast ℓ n) (PadicInt.toZModPow (p := ℓ) (n + 1))
     (toZModPow_succ_comp ℓ n) X.obj).app (LAdicSheaf.etaleLevel B X ℓ F n)
-  have hf' : ((ℓ ^ (n + 1)) • 𝟙 (towerObj (LAdicSheaf.padicTower B X ℓ F) (n + 1))) ≫
+  have hf' : ((ℓ ^ (n + 1)) • 𝟙 (CategoryTheory.towerObj (LAdicSheaf.padicTower B X ℓ F) (n + 1))) ≫
       eB.symm.hom = eB.symm.hom ≫ ((ℓ ^ (n + 1)) • 𝟙 _) :=
     CategoryTheory.Abelian.nsmul_id_comp eB.symm.hom (ℓ ^ (n + 1))
   have hw : ((ℓ ^ (n + 1)) • 𝟙 (R.obj (LAdicSheaf.etaleLevel B X ℓ F (n + 1)))) ≫
@@ -110,13 +110,13 @@ theorem LAdicSheaf.padicTower_isStrict (F : LAdicSheaf B X ℓ) :
 /-- **The levels of an ℓ-adic sheaf with flat levels stay flat on Mathlib's site as sheaves of
 `ℤ_ℓ`-modules.** -/
 theorem LAdicSheaf.powExact_padicTower (F : LAdicSheaf B X ℓ)
-    (hF : ∀ n, PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B X ℓ F n)) (n : ℕ) :
-    PowExact ℓ (n + 1) (towerObj (LAdicSheaf.padicTower B X ℓ F) n) := by
+    (hF : ∀ n, CategoryTheory.Abelian.PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B X ℓ F n)) (n : ℕ) :
+    CategoryTheory.Abelian.PowExact ℓ (n + 1) (CategoryTheory.towerObj (LAdicSheaf.padicTower B X ℓ F) n) := by
   let R := etaleModuleRestrictScalars (PadicInt.toZModPow (p := ℓ) (n + 1)) X.obj
-  let eA : R.obj (LAdicSheaf.etaleLevel B X ℓ F n) ≅ towerObj (LAdicSheaf.padicTower B X ℓ F) n :=
+  let eA : R.obj (LAdicSheaf.etaleLevel B X ℓ F n) ≅ CategoryTheory.towerObj (LAdicSheaf.padicTower B X ℓ F) n :=
     (sheafEquivRestrictScalarsIso B X.obj X.property (PadicInt.toZModPow (p := ℓ) (n + 1))).app
       (F.level n)
-  exact powExact_of_iso eA (PowExact.map R
+  exact powExact_of_iso eA (CategoryTheory.Abelian.PowExact.map R
     (zmodSheaf_nsmul_id X.obj.smallEtaleTopology (ℓ ^ (n + 1)) (LAdicSheaf.etaleLevel B X ℓ F n))
     (hF n))
 
@@ -127,15 +127,15 @@ section LowerShriek
 attribute [local instance] HasDerivedCategory.standard
 
 variable {Y : Scheme.{u}} (f : X.obj ⟶
-    Y) (j : CompactificationOf (Over.mk f)) (F : LAdicSheaf B X ℓ)
-  (hF : ∀ n, PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B X ℓ F n))
+    Y) (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (F : LAdicSheaf B X ℓ)
+  (hF : ∀ n, CategoryTheory.Abelian.PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B X ℓ F n))
 
 /-- The short exact sequence `0 → F_a → F_{a+b+1} → F_b → 0` of the levels of `F`. -/
 abbrev LAdicSheaf.levelSES (a b : ℕ) : ShortComplex (EtaleModules.{u, 0} ℤ_[ℓ] X.obj) :=
   ShortComplex.mk
     (verschiebungMap (LAdicSheaf.padicTower B X ℓ F)
       (LAdicSheaf.padicTower_isStrict B X ℓ F).verschiebung (show a ≤ a + b + 1 by omega))
-    (towerMap (LAdicSheaf.padicTower B X ℓ F) (show b ≤ a + b + 1 by omega))
+    (CategoryTheory.towerMap (LAdicSheaf.padicTower B X ℓ F) (show b ≤ a + b + 1 by omega))
     ((LAdicSheaf.padicTower_isStrict B X ℓ F).verschiebungMap_towerMap_eq_zero a b _ rfl)
 
 include hF in
@@ -150,15 +150,15 @@ theorem LAdicSheaf.levelSES_shortExact (a b : ℕ) :
 the transitions. -/
 def LAdicSheaf.levelSESMap (a b : ℕ) :
     LAdicSheaf.levelSES B X ℓ F (a + 1) b ⟶ LAdicSheaf.levelSES B X ℓ F a b where
-  τ₁ := towerMap (LAdicSheaf.padicTower B X ℓ F) (Nat.le_succ a)
-  τ₂ := towerMap (LAdicSheaf.padicTower B X ℓ F) (show a + b + 1 ≤ a + 1 + b + 1 by omega)
+  τ₁ := CategoryTheory.towerMap (LAdicSheaf.padicTower B X ℓ F) (Nat.le_succ a)
+  τ₂ := CategoryTheory.towerMap (LAdicSheaf.padicTower B X ℓ F) (show a + b + 1 ≤ a + 1 + b + 1 by omega)
   τ₃ := 𝟙 _
   comm₁₂ := (LAdicSheaf.padicTower_isStrict B X ℓ F).isVerschiebung.towerMap_verschiebungMap
     (Nat.le_succ a) (show a + b + 1 ≤ a + 1 + b + 1 by omega) (show a ≤ a + b + 1 by omega)
     (show a + 1 ≤ a + 1 + b + 1 by omega) (by omega)
   comm₂₃ := by
     dsimp
-    rw [Category.comp_id, towerMap_comp]
+    rw [Category.comp_id, CategoryTheory.towerMap_comp]
 
 /-- **The exact sequences of `R^q f_!` and `R^{q+1} f_!` on the levels of a flat ℓ-adic sheaf**,
 as data `CategoryTheory.LAdicTower.LESData` for the towers `n ↦ R^q f_! Fₙ` and

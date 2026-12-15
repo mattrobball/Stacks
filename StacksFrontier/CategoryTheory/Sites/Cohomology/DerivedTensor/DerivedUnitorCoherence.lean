@@ -28,7 +28,7 @@ isomorphism `Tot(K ⊗_𝒪 𝒪[0]) ≅ K` one complex at a time.  This file pr
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.AlgebraicGeometry
 
 universe v u
 

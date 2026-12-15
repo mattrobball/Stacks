@@ -75,8 +75,8 @@ namespace Stacks.TwistInvertibleOverBase
 variables graded by total degree, which is generated in degree one over its degree-zero part. -/
 @[ega "II 2.6.1" "special case", ega "II 3.2.5" "special case"]
 theorem isInvertible_twistingSheafAtUniverse (n : ℕ) :
-    Stacks.SheafOfModules.IsInvertible (projectiveSpaceAtUniverse.{u} n).presheaf
-      (projectiveSpaceAtUniverse.{u} n).ringCatSheaf.property (twistingSheafAtUniverse.{u} n) := by
+    Stacks.SheafOfModules.IsInvertible (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n).presheaf
+      (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n).ringCatSheaf.property (twistingSheafAtUniverse.{u} n) := by
   let : GradedAlgebra
       (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ)) :=
     MvPolynomial.gradedAlgebra
@@ -86,7 +86,7 @@ theorem isInvertible_twistingSheafAtUniverse (n : ℕ) :
 
 /-- **`𝒪(1)` on `ℙⁿ_ℤ` is invertible**, in the sense of `Stacks.Ample.IsInvertibleModule`. -/
 instance isInvertibleModule_twistingSheafAtUniverse (n : ℕ) :
-    Stacks.Ample.IsInvertibleModule (projectiveSpaceAtUniverse.{u} n)
+    Stacks.Ample.IsInvertibleModule (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)
       (twistingSheafAtUniverse.{u} n) :=
   (Stacks.InvertiblePullback.stacksIsInvertible_iff_algebraicGeometryIsInvertible _ _ _).mp
     (isInvertible_twistingSheafAtUniverse n)
@@ -98,14 +98,14 @@ instance isInvertibleModule_twistingSheafAtUniverse (n : ℕ) :
 The relative hyperplane sheaf is by definition the pullback of the integral model's along
 `ℙⁿ_S ⟶ ℙⁿ_ℤ`, so this is the absolute case together with [Stacks, Tag 0B8L]. -/
 instance isInvertibleModule_projectiveSpaceTwistingSheaf (n : ℕ) (S : Scheme.{u}) :
-    Stacks.Ample.IsInvertibleModule (projectiveSpaceOver n S)
+    Stacks.Ample.IsInvertibleModule (AlgebraicGeometry.projectiveSpaceOver n S)
       (projectiveSpaceTwistingSheaf n S) :=
   Stacks.InvertiblePullback.isInvertibleModule_pullback
-    (projectiveSpaceOver.toIntegralAtUniverse n S) (twistingSheafAtUniverse.{u} n)
+    (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S) (twistingSheafAtUniverse.{u} n)
 
 /-- **`i^* 𝒪(1)` is invertible, for every morphism `i : X ⟶ ℙⁿ_S`.** -/
 instance isInvertibleModule_pullback_projectiveSpaceTwistingSheaf {X S : Scheme.{u}} (n : ℕ)
-    (i : X ⟶ projectiveSpaceOver n S) :
+    (i : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S) :
     Stacks.Ample.IsInvertibleModule X
       ((Scheme.Modules.pullback i).obj (projectiveSpaceTwistingSheaf n S)) :=
   Stacks.InvertiblePullback.isInvertibleModule_pullback i (projectiveSpaceTwistingSheaf n S)
@@ -114,7 +114,7 @@ instance isInvertibleModule_pullback_projectiveSpaceTwistingSheaf {X S : Scheme.
 
 section Reduction
 
-variable {X S : Scheme.{u}} (n : ℕ) (i : X ⟶ projectiveSpaceOver n S) (M : X.Modules)
+variable {X S : Scheme.{u}} (n : ℕ) (i : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S) (M : X.Modules)
   [Stacks.Ample.IsInvertibleModule X M]
 
 /-- **An epimorphism `M ⟶ i^* 𝒪(1)` out of an invertible module `M` gives an isomorphism

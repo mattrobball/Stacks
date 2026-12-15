@@ -49,11 +49,13 @@ the retraction `f`.
 
 @[expose] public section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- **Stacks 00XU.** Let `(C, J)` and `(D, K)` be sites and let `u : C ⥤ D` be a functor such that
 (a) `u` is cocontinuous, (b) `u` is continuous, (c) `u` is fully faithful, (d) fibre products
@@ -79,14 +81,14 @@ public theorem exists_isMorphismOfSites_comp_iso_id_of_isTerminal
     [u.IsCocontinuous J K] [u.IsContinuous J K] [u.Full] [u.Faithful]
     [HasPullbacks C] [PreservesLimitsOfShape WalkingCospan u]
     {e : C} (he : IsTerminal e) (hue : IsTerminal (u.obj e)) :
-    ∃ h : u.IsMorphismOfSites J K,
-      h.morphismOfTopoi.pushforward = (u.morphismOfTopoiOfCocontinuous J K).inverseImage ∧
+    ∃ h : (IsMorphismOfSites u J K),
+      h.morphismOfTopoi.pushforward = ((morphismOfTopoiOfCocontinuous u J K)).inverseImage ∧
       h.morphismOfTopoi.inverseImage = (u.sheafPushforwardContinuous (Type u) J K).leftAdjoint ∧
       Nonempty (h.morphismOfTopoi.inverseImage ⊣
-        (u.morphismOfTopoiOfCocontinuous J K).inverseImage) ∧
-      Nonempty ((h.morphismOfTopoi.comp (u.morphismOfTopoiOfCocontinuous J K)).pushforward ≅
+        ((morphismOfTopoiOfCocontinuous u J K)).inverseImage) ∧
+      Nonempty ((h.morphismOfTopoi.comp ((morphismOfTopoiOfCocontinuous u J K))).pushforward ≅
         (MorphismOfTopoi.id (Sheaf J (Type u))).pushforward) ∧
-      Nonempty ((h.morphismOfTopoi.comp (u.morphismOfTopoiOfCocontinuous J K)).inverseImage ≅
+      Nonempty ((h.morphismOfTopoi.comp ((morphismOfTopoiOfCocontinuous u J K))).inverseImage ≅
         (MorphismOfTopoi.id (Sheaf J (Type u))).inverseImage) ∧
       h.morphismOfTopoi.inverseImage.Full ∧ h.morphismOfTopoi.inverseImage.Faithful :=
   have hff := full_and_faithful_sheafPullback u (Type u) J K
@@ -98,3 +100,4 @@ public theorem exists_isMorphismOfSites_comp_iso_id_of_isTerminal
     ⟨(asIso (u.sheafAdjunctionContinuous (Type u) J K).unit).symm⟩, hff.1, hff.2⟩
 
 end CategoryTheory.Functor
+end Stacks

@@ -28,54 +28,56 @@ becomes constant at the generic point.
 * `AlgebraicGeometry.exists_isIntegralHom_isNormal_isSepClosed_functionField` — such a `Y`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The morphism from the spectrum of the function field of an integral scheme sends every point
 to the generic point. -/
-private theorem fromSpecStalk_genericPoint_apply (Z : Scheme.{u}) [IsIntegral Z]
-    (y : Spec Z.functionField) : Z.fromSpecStalk (genericPoint Z) y = genericPoint Z := by
-  have : Subsingleton ↥(Spec Z.functionField) :=
+private theorem fromSpecStalk_genericPoint_apply (Z : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral Z]
+    (y : AlgebraicGeometry.Spec Z.functionField) : Z.fromSpecStalk (genericPoint Z) y = genericPoint Z := by
+  have : Subsingleton ↥(AlgebraicGeometry.Spec Z.functionField) :=
     inferInstanceAs (Subsingleton (PrimeSpectrum Z.functionField))
-  rw [Subsingleton.elim y (IsLocalRing.closedPoint _), Scheme.fromSpecStalk_closedPoint]
+  rw [Subsingleton.elim y (IsLocalRing.closedPoint _), AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint]
 
 /-- A morphism to the spectrum of the function field gives a morphism landing in every open
 containing the generic point. -/
-private theorem top_le_preimage_fromSpecStalk_genericPoint (Z : Scheme.{u}) [IsIntegral Z]
-    {W : Scheme.{u}} (g : W ⟶ Spec Z.functionField) {U : Z.Opens} (hU : genericPoint Z ∈ U) :
+private theorem top_le_preimage_fromSpecStalk_genericPoint (Z : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral Z]
+    {W : AlgebraicGeometry.Scheme.{u}} (g : W ⟶ AlgebraicGeometry.Spec Z.functionField) {U : Z.Opens} (hU : genericPoint Z ∈ U) :
     ⊤ ≤ (g ≫ Z.fromSpecStalk (genericPoint Z)) ⁻¹ᵁ U := fun y _ => by
   change Z.fromSpecStalk (genericPoint Z) (g y) ∈ U
   rwa [fromSpecStalk_genericPoint_apply]
 
 /-- Restricting a section over a nonempty open of an irreducible scheme to the spectrum of a field
 through the generic point is the germ at the generic point followed by the field map. -/
-theorem appLE_fromSpecStalk_genericPoint_ΓSpecIso (Z : Scheme.{u}) [IsIntegral Z]
+theorem appLE_fromSpecStalk_genericPoint_ΓSpecIso (Z : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral Z]
     {L : CommRingCat.{u}} (φ : Z.functionField ⟶ L) (U : Z.Opens) [Nonempty U]
-    (e : ⊤ ≤ (Spec.map φ ≫ Z.fromSpecStalk (genericPoint Z)) ⁻¹ᵁ U) :
-    (Spec.map φ ≫ Z.fromSpecStalk (genericPoint Z)).appLE U ⊤ e ≫ (Scheme.ΓSpecIso L).hom =
+    (e : ⊤ ≤ (AlgebraicGeometry.Spec.map φ ≫ Z.fromSpecStalk (genericPoint Z)) ⁻¹ᵁ U) :
+    (AlgebraicGeometry.Spec.map φ ≫ Z.fromSpecStalk (genericPoint Z)).appLE U ⊤ e ≫ (AlgebraicGeometry.Scheme.ΓSpecIso L).hom =
       Z.germToFunctionField U ≫ φ := by
   have hU : genericPoint Z ∈ U :=
     ((genericPoint_spec Z).mem_open_set_iff U.isOpen).mpr (by simpa using ‹Nonempty U›)
   have htop : ⊤ ≤ Z.fromSpecStalk (genericPoint Z) ⁻¹ᵁ U :=
     top_le_preimage_fromSpecStalk_genericPoint Z (𝟙 _) hU
-  have h₁ : (Spec.map φ ≫ Z.fromSpecStalk (genericPoint Z)).appLE U ⊤ e =
-      (Z.fromSpecStalk (genericPoint Z)).appLE U ⊤ htop ≫ (Spec.map φ).appTop := by
-    rw [Scheme.Hom.comp_appLE, Scheme.Hom.appLE, Category.assoc]
+  have h₁ : (AlgebraicGeometry.Spec.map φ ≫ Z.fromSpecStalk (genericPoint Z)).appLE U ⊤ e =
+      (Z.fromSpecStalk (genericPoint Z)).appLE U ⊤ htop ≫ (AlgebraicGeometry.Spec.map φ).appTop := by
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appLE, AlgebraicGeometry.Scheme.Hom.appLE, Category.assoc]
     congr 1
-  rw [h₁, Category.assoc, Scheme.ΓSpecIso_naturality, Scheme.Hom.appLE,
-    Scheme.fromSpecStalk_app hU]
+  rw [h₁, Category.assoc, AlgebraicGeometry.Scheme.ΓSpecIso_naturality, AlgebraicGeometry.Scheme.Hom.appLE,
+    AlgebraicGeometry.Scheme.fromSpecStalk_app hU]
   simp only [Category.assoc, ← Functor.map_comp_assoc, ← op_comp, homOfLE_comp, homOfLE_refl,
     op_id, CategoryTheory.Functor.map_id, Category.id_comp, Iso.inv_hom_id_assoc]
 
 /-- `appLE` of two equal morphisms. -/
-theorem appLE_eq_of_eq {X Y : Scheme.{u}} {h₁ h₂ : X ⟶ Y} (h : h₁ = h₂) (U : Y.Opens)
+theorem appLE_eq_of_eq {X Y : AlgebraicGeometry.Scheme.{u}} {h₁ h₂ : X ⟶ Y} (h : h₁ = h₂) (U : Y.Opens)
     (V : X.Opens) (e₁ : V ≤ h₁ ⁻¹ᵁ U) (e₂ : V ≤ h₂ ⁻¹ᵁ U) :
     h₁.appLE U V e₁ = h₂.appLE U V e₂ := by
   subst h
@@ -83,26 +85,26 @@ theorem appLE_eq_of_eq {X Y : Scheme.{u}} {h₁ h₂ : X ⟶ Y} (h : h₁ = h₂
 
 /-- If a morphism from the spectrum of a field lands in `U`, so does its map to the
 normalization, into the preimage of `U`. -/
-private theorem top_le_preimage_toNormalization {Z : Scheme.{u}} {L : Type u} [Field L]
-    (j : Spec (.of L) ⟶ Z) [QuasiCompact j] [QuasiSeparated j] {U : Z.Opens}
+private theorem top_le_preimage_toNormalization {Z : AlgebraicGeometry.Scheme.{u}} {L : Type u} [Field L]
+    (j : AlgebraicGeometry.Spec (.of L) ⟶ Z) [AlgebraicGeometry.QuasiCompact j] [AlgebraicGeometry.QuasiSeparated j] {U : Z.Opens}
     (hjtop : ⊤ ≤ j ⁻¹ᵁ U) : ⊤ ≤ j.toNormalization ⁻¹ᵁ (j.fromNormalization ⁻¹ᵁ U) :=
   fun y hy => by
     change j.fromNormalization (j.toNormalization y) ∈ U
-    rw [← Scheme.Hom.comp_apply, j.toNormalization_fromNormalization]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, j.toNormalization_fromNormalization]
     exact hjtop hy
 
 /-- Evaluating a section of `Z` pulled back to the normalization at the point of `Spec L` is
 evaluating it along `j`. -/
-private theorem appLE_toNormalization_fromNormalization_app_apply {Z : Scheme.{u}} {L : Type u}
-    [Field L] (j : Spec (.of L) ⟶ Z) [QuasiCompact j] [QuasiSeparated j] {U : Z.Opens}
+private theorem appLE_toNormalization_fromNormalization_app_apply {Z : AlgebraicGeometry.Scheme.{u}} {L : Type u}
+    [Field L] (j : AlgebraicGeometry.Spec (.of L) ⟶ Z) [AlgebraicGeometry.QuasiCompact j] [AlgebraicGeometry.QuasiSeparated j] {U : Z.Opens}
     (hjtop : ⊤ ≤ j ⁻¹ᵁ U) (a : Γ(Z, U)) :
     (j.toNormalization.appLE _ ⊤ (top_le_preimage_toNormalization j hjtop) ≫
-      (Scheme.ΓSpecIso (.of L)).hom).hom ((j.fromNormalization.app U).hom a) =
-      (j.appLE U ⊤ hjtop ≫ (Scheme.ΓSpecIso (.of L)).hom).hom a := by
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of L)).hom).hom ((j.fromNormalization.app U).hom a) =
+      (j.appLE U ⊤ hjtop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of L)).hom).hom a := by
   have h : j.fromNormalization.app U ≫
       j.toNormalization.appLE _ ⊤ (top_le_preimage_toNormalization j hjtop) =
       j.appLE U ⊤ hjtop :=
-    (Scheme.Hom.comp_appLE _ _ U ⊤ _).symm.trans
+    (AlgebraicGeometry.Scheme.Hom.comp_appLE _ _ U ⊤ _).symm.trans
       (appLE_eq_of_eq j.toNormalization_fromNormalization _ _ _ _)
   rw [← h]
   rfl
@@ -110,38 +112,38 @@ private theorem appLE_toNormalization_fromNormalization_app_apply {Z : Scheme.{u
 /-- Over an affine open `U` of `Z` that `j : Spec L ⟶ Z` lands in, evaluating sections of the
 normalization at the point of `Spec L` is injective, with image containing every element of `L`
 integral over `Γ(Z, U)`. -/
-private theorem injective_appLE_toNormalization_and_isIntegral_mem_range {Z : Scheme.{u}}
-    {L : Type u} [Field L] (j : Spec (.of L) ⟶ Z) [QuasiCompact j] [QuasiSeparated j] {U : Z.Opens}
-    (hU : IsAffineOpen U) (hjtop : ⊤ ≤ j ⁻¹ᵁ U) (χ : Γ(Z, U) ⟶ .of L)
-    (hχ : j.appLE U ⊤ hjtop ≫ (Scheme.ΓSpecIso (.of L)).hom = χ) :
+private theorem injective_appLE_toNormalization_and_isIntegral_mem_range {Z : AlgebraicGeometry.Scheme.{u}}
+    {L : Type u} [Field L] (j : AlgebraicGeometry.Spec (.of L) ⟶ Z) [AlgebraicGeometry.QuasiCompact j] [AlgebraicGeometry.QuasiSeparated j] {U : Z.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) (hjtop : ⊤ ≤ j ⁻¹ᵁ U) (χ : Γ(Z, U) ⟶ .of L)
+    (hχ : j.appLE U ⊤ hjtop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of L)).hom = χ) :
     letI := χ.hom.toAlgebra
     Function.Injective (j.toNormalization.appLE _ ⊤ (top_le_preimage_toNormalization j hjtop) ≫
-        (Scheme.ΓSpecIso (.of L)).hom).hom ∧
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of L)).hom).hom ∧
       ∀ ℓ : L, _root_.IsIntegral Γ(Z, U) ℓ → ∃ x, (j.toNormalization.appLE _ ⊤
-        (top_le_preimage_toNormalization j hjtop) ≫ (Scheme.ΓSpecIso (.of L)).hom).hom x = ℓ := by
+        (top_le_preimage_toNormalization j hjtop) ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of L)).hom).hom x = ℓ := by
   subst hχ
   let algL : Algebra Γ(Z, U) L :=
-    (j.appLE U ⊤ hjtop ≫ (Scheme.ΓSpecIso (.of L)).hom).hom.toAlgebra
+    (j.appLE U ⊤ hjtop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of L)).hom).hom.toAlgebra
   have hgtop := top_le_preimage_toNormalization j hjtop
-  let algB : Algebra Γ(Z, U) Γ(Spec (.of L), j ⁻¹ᵁ U) := (j.app U).hom.toAlgebra
+  let algB : Algebra Γ(Z, U) Γ(AlgebraicGeometry.Spec (.of L), j ⁻¹ᵁ U) := (j.app U).hom.toAlgebra
   let iso := j.normalizationObjIso hU
   have hjeq : j ⁻¹ᵁ U = ⊤ := le_antisymm le_top hjtop
-  let eR : Γ(Spec (.of L), j ⁻¹ᵁ U) ≃+* L :=
-    ((Spec (.of L)).presheaf.mapIso (eqToIso hjeq.symm).op ≪≫
-      Scheme.ΓSpecIso (.of L)).commRingCatIsoToRingEquiv
+  let eR : Γ(AlgebraicGeometry.Spec (.of L), j ⁻¹ᵁ U) ≃+* L :=
+    ((AlgebraicGeometry.Spec (.of L)).presheaf.mapIso (eqToIso hjeq.symm).op ≪≫
+      AlgebraicGeometry.Scheme.ΓSpecIso (.of L)).commRingCatIsoToRingEquiv
   have heR : ∀ a, eR (algebraMap Γ(Z, U) _ a) = algebraMap Γ(Z, U) L a := fun a => by
-    change ((Spec (.of L)).presheaf.map (eqToIso hjeq.symm).op.hom ≫
-      (Scheme.ΓSpecIso (.of L)).hom).hom ((j.app U).hom a) = _
+    change ((AlgebraicGeometry.Spec (.of L)).presheaf.map (eqToIso hjeq.symm).op.hom ≫
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of L)).hom).hom ((j.app U).hom a) = _
     rw [show (eqToIso hjeq.symm).op.hom = (homOfLE hjtop).op from Subsingleton.elim _ _]
     rfl
-  have hψ : ∀ x, (j.toNormalization.appLE _ ⊤ hgtop ≫ (Scheme.ΓSpecIso (.of L)).hom).hom x =
+  have hψ : ∀ x, (j.toNormalization.appLE _ ⊤ hgtop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of L)).hom).hom x =
       eR (iso.hom x).val := fun x => by
-    change ((j.toNormalization.app _ ≫ (Spec (.of L)).presheaf.map (homOfLE hgtop).op) ≫
-      (Scheme.ΓSpecIso (.of L)).hom).hom x = _
+    change ((j.toNormalization.app _ ≫ (AlgebraicGeometry.Spec (.of L)).presheaf.map (homOfLE hgtop).op) ≫
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of L)).hom).hom x = _
     rw [j.toNormalization_app_preimage ⟨U, hU⟩]
     simp only [Category.assoc, ← Functor.map_comp]
     rfl
-  let eA : Γ(Spec (.of L), j ⁻¹ᵁ U) →ₐ[Γ(Z, U)] L := { eR.toRingHom with commutes' := heR }
+  let eA : Γ(AlgebraicGeometry.Spec (.of L), j ⁻¹ᵁ U) →ₐ[Γ(Z, U)] L := { eR.toRingHom with commutes' := heR }
   refine ⟨fun x y hxy => ?_, fun ℓ hℓ => ?_⟩
   · rw [hψ, hψ] at hxy
     exact iso.commRingCatIsoToRingEquiv.injective (Subtype.ext (eR.injective hxy))
@@ -178,22 +180,22 @@ private theorem isFractionRing_of_isIntegral_mem_range {A B L : Type*} [CommRing
 
 /-- **The normalization of an integral scheme in an algebraic extension `L` of its function field
 has function field `L`**; in particular it is separably closed when `L` is. -/
-theorem isSepClosed_functionField_normalization (Z : Scheme.{u}) [IsIntegral Z]
+theorem isSepClosed_functionField_normalization (Z : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral Z]
     (L : Type u) [Field L] [IsSepClosed L] [Algebra Z.functionField L]
     [Algebra.IsAlgebraic Z.functionField L]
-    [QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Z.functionField L)) ≫
+    [AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Z.functionField L)) ≫
       Z.fromSpecStalk (genericPoint Z))]
-    [QuasiSeparated (Spec.map (CommRingCat.ofHom (algebraMap Z.functionField L)) ≫
+    [AlgebraicGeometry.QuasiSeparated (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Z.functionField L)) ≫
       Z.fromSpecStalk (genericPoint Z))] :
-    IsSepClosed (Spec.map (CommRingCat.ofHom (algebraMap Z.functionField L)) ≫
+    IsSepClosed (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Z.functionField L)) ≫
       Z.fromSpecStalk (genericPoint Z)).normalization.functionField := by
   classical
   set φ := CommRingCat.ofHom (algebraMap Z.functionField L)
-  set j := Spec.map φ ≫ Z.fromSpecStalk (genericPoint Z)
+  set j := AlgebraicGeometry.Spec.map φ ≫ Z.fromSpecStalk (genericPoint Z)
   obtain ⟨_, ⟨U, hU, rfl⟩, hξU, -⟩ := Z.isBasis_affineOpens.exists_subset_of_mem_open
     (Set.mem_univ (genericPoint Z)) isOpen_univ
   have : Nonempty U := ⟨⟨_, hξU⟩⟩
-  have hjtop : ⊤ ≤ j ⁻¹ᵁ U := top_le_preimage_fromSpecStalk_genericPoint Z (Spec.map φ) hξU
+  have hjtop : ⊤ ≤ j ⁻¹ᵁ U := top_le_preimage_fromSpecStalk_genericPoint Z (AlgebraicGeometry.Spec.map φ) hξU
   have hgtop := top_le_preimage_toNormalization j hjtop
   have : Nonempty (j.fromNormalization ⁻¹ᵁ U) :=
     ⟨⟨j.toNormalization (IsLocalRing.closedPoint L), hgtop trivial⟩⟩
@@ -201,11 +203,11 @@ theorem isSepClosed_functionField_normalization (Z : Scheme.{u}) [IsIntegral Z]
   let : Algebra Γ(Z, U) L := (Z.germToFunctionField U ≫ φ).hom.toAlgebra
   have : IsScalarTower Γ(Z, U) Z.functionField L := IsScalarTower.of_algebraMap_eq fun _ => rfl
   have : IsFractionRing Γ(Z, U) Z.functionField :=
-    functionField_isFractionRing_of_isAffineOpen Z U hU
+    AlgebraicGeometry.functionField_isFractionRing_of_isAffineOpen Z U hU
   have : Algebra.IsAlgebraic Γ(Z, U) L :=
     (IsFractionRing.comap_isAlgebraic_iff (K := Z.functionField)).mpr inferInstance
   obtain ⟨hψinj, hint⟩ := injective_appLE_toNormalization_and_isIntegral_mem_range j hU hjtop _ h
-  let ψ := (j.toNormalization.appLE _ ⊤ hgtop ≫ (Scheme.ΓSpecIso (.of L)).hom).hom
+  let ψ := (j.toNormalization.appLE _ ⊤ hgtop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of L)).hom).hom
   let := ψ.toAlgebra
   have : IsFractionRing Γ(j.normalization, j.fromNormalization ⁻¹ᵁ U) L :=
     isFractionRing_of_isIntegral_mem_range ψ hψinj (j.fromNormalization.app U).hom
@@ -214,7 +216,7 @@ theorem isSepClosed_functionField_normalization (Z : Scheme.{u}) [IsIntegral Z]
         (congrArg (fun t => t.hom a) h)) hint
   have : IsFractionRing Γ(j.normalization, j.fromNormalization ⁻¹ᵁ U)
       j.normalization.functionField :=
-    functionField_isFractionRing_of_isAffineOpen _ _ (hU.preimage _)
+    AlgebraicGeometry.functionField_isFractionRing_of_isAffineOpen _ _ (hU.preimage _)
   exact IsSepClosed.of_ringEquiv
     (IsFractionRing.ringEquivOfRingEquiv (A := Γ(j.normalization, j.fromNormalization ⁻¹ᵁ U))
       (B := Γ(j.normalization, j.fromNormalization ⁻¹ᵁ U)) (K := j.normalization.functionField)
@@ -222,10 +224,10 @@ theorem isSepClosed_functionField_normalization (Z : Scheme.{u}) [IsIntegral Z]
 
 /-- The generic point of the normalization of a morphism from the spectrum of a field is the
 image of the unique point. -/
-private theorem genericPoint_normalization_eq_toNormalization {Z : Scheme.{u}} {L : Type u}
-    [Field L] (j : Spec (.of L) ⟶ Z) [QuasiCompact j] [QuasiSeparated j] :
+private theorem genericPoint_normalization_eq_toNormalization {Z : AlgebraicGeometry.Scheme.{u}} {L : Type u}
+    [Field L] (j : AlgebraicGeometry.Spec (.of L) ⟶ Z) [AlgebraicGeometry.QuasiCompact j] [AlgebraicGeometry.QuasiSeparated j] :
     genericPoint j.normalization = j.toNormalization (IsLocalRing.closedPoint L) := by
-  have : Subsingleton ↥(Spec (CommRingCat.of L)) := inferInstanceAs (Subsingleton (PrimeSpectrum L))
+  have : Subsingleton ↥(AlgebraicGeometry.Spec (CommRingCat.of L)) := inferInstanceAs (Subsingleton (PrimeSpectrum L))
   have hr : Set.range j.toNormalization = {j.toNormalization (IsLocalRing.closedPoint L)} := by
     refine Set.eq_singleton_iff_unique_mem.2 ⟨Set.mem_range_self _, ?_⟩
     rintro _ ⟨w, rfl⟩
@@ -242,18 +244,18 @@ normalization of the reduced closure `Z` of `{x}` in a separable closure of its 
 The function field of `Y` is separable over `κ(x)`. -/
 theorem exists_isIntegralHom_isNormal_isSepClosed_functionField [QuasiSeparatedSpace X]
     (x : X) :
-    ∃ (Y : Scheme.{u}) (_ : IsIntegral Y) (f : Y ⟶ X), IsIntegralHom f ∧ IsNormal Y ∧
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (_ : AlgebraicGeometry.IsIntegral Y) (f : Y ⟶ X), AlgebraicGeometry.IsIntegralHom f ∧ IsNormal Y ∧
       IsSepClosed Y.functionField ∧ f (genericPoint Y) = x ∧
       (letI := (f.residueFieldMap (genericPoint Y)).hom.toAlgebra;
         Algebra.IsSeparable (X.residueField (f (genericPoint Y)))
           (Y.residueField (genericPoint Y))) := by
-  let I := Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X))
+  let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X))
   let Z := I.subscheme
-  have : QuasiSeparatedSpace Z := quasiSeparatedSpace_of_quasiSeparated I.subschemeι
+  have : QuasiSeparatedSpace Z := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated I.subschemeι
   let L := SeparableClosure Z.functionField
-  let j := Spec.map (CommRingCat.ofHom (algebraMap Z.functionField L)) ≫
+  let j := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Z.functionField L)) ≫
     Z.fromSpecStalk (genericPoint Z)
-  let pt : ↥(Spec (CommRingCat.of L)) := IsLocalRing.closedPoint L
+  let pt : ↥(AlgebraicGeometry.Spec (CommRingCat.of L)) := IsLocalRing.closedPoint L
   have hgen : genericPoint j.normalization = j.toNormalization pt :=
     genericPoint_normalization_eq_toNormalization j
   have hL : let := (CommRingCat.ofHom (algebraMap Z.functionField L)).hom.toAlgebra
@@ -264,9 +266,9 @@ theorem exists_isIntegralHom_isNormal_isSepClosed_functionField [QuasiSeparatedS
     exact e ▸ (inferInstance : Algebra.IsSeparable Z.functionField L)
   refine ⟨j.normalization, inferInstance, j.fromNormalization ≫ I.subschemeι, inferInstance,
     isNormal_normalization_of_spec_field L j, isSepClosed_functionField_normalization Z L, ?_, ?_⟩
-  · rw [hgen, Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply j.toNormalization,
+  · rw [hgen, AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply j.toNormalization,
       j.toNormalization_fromNormalization]
-    change I.subschemeι (Z.fromSpecStalk (genericPoint Z) (Spec.map _ pt)) = x
+    change I.subschemeι (Z.fromSpecStalk (genericPoint Z) (AlgebraicGeometry.Spec.map _ pt)) = x
     rw [fromSpecStalk_genericPoint_apply]
     exact Stacks.Chow.image_genericPoint_eq_of_range_eq_closure I.subschemeι x
       (Stacks.Chow.range_subschemeι_vanishingIdeal_closure x)
@@ -282,3 +284,4 @@ theorem exists_isIntegralHom_isNormal_isSepClosed_functionField [QuasiSeparatedS
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -41,46 +41,47 @@ Tag 08V5.
 * [Stacks Project, Tag 08V5](https://stacks.math.columbia.edu/tag/08V5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 open Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal Stacks.SheafOfModules
 
 universe t u v' u' w'
 
 namespace Deformation.ToposThickening.CotangentObstruction
 
-open CategoryTheory.Sheaf
+open _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
   [J.WEqualsLocallyBijective CommRingCat.{u}]
   {A' A O : Sheaf J CommRingCat.{u}}
-  [HasDerivedCategory.{t} (targetModules.{u, u, u} J O)] (G : targetModules.{u, u, u} J O)
+  [HasDerivedCategory.{t} (CategoryTheory.Sheaf.targetModules.{u, u, u} J O)] (G : CategoryTheory.Sheaf.targetModules.{u, u, u} J O)
 
 omit [J.WEqualsLocallyBijective CommRingCat.{u}] in
 /-- **Maps `L_{O/A'} ⟶ G[1]` factor through `NL_{O/A'}`.** The canonical map `L ⟶ NL` of Tag 08US
 is an isomorphism on cohomology in degrees `≥ -1`, so it is an isomorphism after `τ_{≥ -1}`, and
 maps into `G[1]` only see that truncation. -/
 theorem exists_Q_map_canonicalNaiveComparison_comp_eq (f : A' ⟶ O)
-    (d : DerivedCategory.Q.obj (cotangentComplex.{u, u, u} J f) ⟶
+    (d : DerivedCategory.Q.obj (CategoryTheory.Sheaf.cotangentComplex.{u, u, u} J f) ⟶
       ((DerivedCategory.singleFunctor _ 0).obj G)⟦(1 : ℤ)⟧) :
     ∃ ζ : DerivedCategory.Q.obj
         (Stacks.SheafOfModules.naiveCotangentComplex.{u, u, max u u u, u} J A' O f) ⟶
           ((DerivedCategory.singleFunctor _ 0).obj G)⟦(1 : ℤ)⟧,
-      DerivedCategory.Q.map (canonicalNaiveComparison.{u, u, u} J f) ≫ ζ = d := by
-  let t := DerivedCategory.TStructure.t (C := targetModules.{u, u, u} J O)
+      DerivedCategory.Q.map (CategoryTheory.Sheaf.canonicalNaiveComparison.{u, u, u} J f) ≫ ζ = d := by
+  let t := DerivedCategory.TStructure.t (C := CategoryTheory.Sheaf.targetModules.{u, u, u} J O)
   have : t.IsGE (((DerivedCategory.singleFunctor _ 0).obj G)⟦(1 : ℤ)⟧) (-1) :=
     t.isGE_shift _ 0 1 (-1) (by decide)
   have : IsIso ((t.truncGE (-1)).map
-      (DerivedCategory.Q.map (canonicalNaiveComparison.{u, u, u} J f))) := by
+      (DerivedCategory.Q.map (CategoryTheory.Sheaf.canonicalNaiveComparison.{u, u, u} J f))) := by
     rw [Stacks.DerivedTruncation.isIso_truncGE_map_iff_forall_isIso_homologyMap]
     intro i hi
     refine (NatIso.isIso_map_iff
-      (DerivedCategory.homologyFunctorFactors (targetModules.{u, u, u} J O) i) _).2 ?_
-    exact canonicalNaiveComparison_isIso_homologyMap J f i hi
+      (DerivedCategory.homologyFunctorFactors (CategoryTheory.Sheaf.targetModules.{u, u, u} J O) i) _).2 ?_
+    exact CategoryTheory.Sheaf.canonicalNaiveComparison_isIso_homologyMap J f i hi
   obtain ⟨d', hd'⟩ := (Stacks.Deformation.truncGEHomAddEquiv t (-1) _ _).surjective d
   refine ⟨(t.truncGEπ (-1)).app _ ≫ inv ((t.truncGE (-1)).map
-    (DerivedCategory.Q.map (canonicalNaiveComparison.{u, u, u} J f))) ≫ d', ?_⟩
+    (DerivedCategory.Q.map (CategoryTheory.Sheaf.canonicalNaiveComparison.{u, u, u} J f))) ≫ d', ?_⟩
   rw [← Category.assoc, ← t.truncGEπ_naturality, Category.assoc, IsIso.hom_inv_id_assoc]
   exact hd'
 
@@ -90,10 +91,10 @@ variable [HasSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrp
 /-- **The map `L_{A/A'} ⊗_A O ⟶ G[1]` attached to an `A`-linear map `c : I/I² ⟶ G`**, on the first
 vertex of the fundamental triangle of `A' ⟶ A ⟶ O`: the inverse of `baseExtEquiv`. -/
 noncomputable def towerBaseClass
-    (c : conormalSheaf.{u, u, max u u u, u} J A' A g ⟶ (squareRestrict.{u, u, u} J h).obj G) :
-    DerivedCategory.Q.obj (baseChangedCotangentComplex.{u, u, u} J g h) ⟶
+    (c : conormalSheaf.{u, u, max u u u, u} J A' A g ⟶ (CategoryTheory.Sheaf.squareRestrict.{u, u, u} J h).obj G) :
+    DerivedCategory.Q.obj (CategoryTheory.Sheaf.baseChangedCotangentComplex.{u, u, u} J g h) ⟶
       ((DerivedCategory.singleFunctor _ 0).obj G)⟦(1 : ℤ)⟧ :=
-  DerivedCategory.Q.map (towerExtendScalarsCotangentComplexIso.{u, u, u} J g h).inv ≫
+  DerivedCategory.Q.map (CategoryTheory.Sheaf.towerExtendScalarsCotangentComplexIso.{u, u, u} J g h).inv ≫
     (baseExtEquiv.{u, u, u} J g h G).symm c
 
 /-- **The class `δ ≫ c[1]` vanishes exactly when `c` comes from `Ext¹_O(NL_{O/A'}, G)`.** For the
@@ -102,20 +103,20 @@ shift of the map attached to `c` vanishes if and only if `c` is the map attached
 composite of the first morphism of the triangle, the canonical map `L ⟶ NL` and a map
 `NL_{O/A'} ⟶ G[1]`. This is the exactness of `Hom(-, G[1])` along the triangle. -/
 theorem comp_shift_towerBaseClass_eq_zero_iff
-    (δ : cotangentComplexDerived.{u, u, u, t} J h ⟶
-      (DerivedCategory.Q.obj (baseChangedCotangentComplex.{u, u, u} J g h))⟦(1 : ℤ)⟧)
-    (hT : Triangle.mk (DerivedCategory.Q.map (towerCotangentBaseChange.{u, u, u} J g h))
-        (DerivedCategory.Q.map (towerCotangentChangeOfBase.{u, u, u} J g h)) δ ∈
-      distTriang (DerivedCategory (targetModules.{u, u, u} J O)))
-    (c : conormalSheaf.{u, u, max u u u, u} J A' A g ⟶ (squareRestrict.{u, u, u} J h).obj G) :
+    (δ : CategoryTheory.Sheaf.cotangentComplexDerived.{u, u, u, t} J h ⟶
+      (DerivedCategory.Q.obj (CategoryTheory.Sheaf.baseChangedCotangentComplex.{u, u, u} J g h))⟦(1 : ℤ)⟧)
+    (hT : Triangle.mk (DerivedCategory.Q.map (CategoryTheory.Sheaf.towerCotangentBaseChange.{u, u, u} J g h))
+        (DerivedCategory.Q.map (CategoryTheory.Sheaf.towerCotangentChangeOfBase.{u, u, u} J g h)) δ ∈
+      distTriang (DerivedCategory (CategoryTheory.Sheaf.targetModules.{u, u, u} J O)))
+    (c : conormalSheaf.{u, u, max u u u, u} J A' A g ⟶ (CategoryTheory.Sheaf.squareRestrict.{u, u, u} J h).obj G) :
     δ ≫ (towerBaseClass G g h c)⟦(1 : ℤ)⟧' = 0 ↔
-      ∃ d : DerivedCategory.Q.obj (cotangentComplex.{u, u, u} J (g ≫ h)) ⟶
+      ∃ d : DerivedCategory.Q.obj (CategoryTheory.Sheaf.cotangentComplex.{u, u, u} J (g ≫ h)) ⟶
           ((DerivedCategory.singleFunctor _ 0).obj G)⟦(1 : ℤ)⟧,
         baseExtEquiv.{u, u, u} J g h G
-          (DerivedCategory.Q.map (towerExtendScalarsCotangentComplexIso.{u, u, u} J g h).hom ≫
-            DerivedCategory.Q.map (towerCotangentBaseChange.{u, u, u} J g h) ≫ d) = c := by
+          (DerivedCategory.Q.map (CategoryTheory.Sheaf.towerExtendScalarsCotangentComplexIso.{u, u, u} J g h).hom ≫
+            DerivedCategory.Q.map (CategoryTheory.Sheaf.towerCotangentBaseChange.{u, u, u} J g h) ≫ d) = c := by
   have hc : (baseExtEquiv.{u, u, u} J g h G).symm c =
-      DerivedCategory.Q.map (towerExtendScalarsCotangentComplexIso.{u, u, u} J g h).hom ≫
+      DerivedCategory.Q.map (CategoryTheory.Sheaf.towerExtendScalarsCotangentComplexIso.{u, u, u} J g h).hom ≫
         towerBaseClass G g h c := by
     rw [towerBaseClass, ← Category.assoc, ← CategoryTheory.Functor.map_comp, Iso.hom_inv_id,
       CategoryTheory.Functor.map_id, Category.id_comp]
@@ -124,7 +125,7 @@ theorem comp_shift_towerBaseClass_eq_zero_iff
     obtain ⟨k, hk⟩ := Triangle.yoneda_exact₃ _ (rot_of_distTriang _ hT)
       ((towerBaseClass G g h c)⟦(1 : ℤ)⟧') h0
     refine ⟨(shiftFunctor _ (1 : ℤ)).preimage (-k), ?_⟩
-    have hd : DerivedCategory.Q.map (towerCotangentBaseChange.{u, u, u} J g h) ≫
+    have hd : DerivedCategory.Q.map (CategoryTheory.Sheaf.towerCotangentBaseChange.{u, u, u} J g h) ≫
         (shiftFunctor _ (1 : ℤ)).preimage (-k) = towerBaseClass G g h c := by
       refine (shiftFunctor _ (1 : ℤ)).map_injective ?_
       refine (CategoryTheory.Functor.map_comp _ _ _).trans ((congrArg (_ ≫ ·)
@@ -134,7 +135,7 @@ theorem comp_shift_towerBaseClass_eq_zero_iff
     rw [hd, ← hc, Equiv.apply_symm_apply]
   · rintro ⟨d, hd⟩
     have hb : towerBaseClass G g h c =
-        DerivedCategory.Q.map (towerCotangentBaseChange.{u, u, u} J g h) ≫ d := by
+        DerivedCategory.Q.map (CategoryTheory.Sheaf.towerCotangentBaseChange.{u, u, u} J g h) ≫ d := by
       rw [← hd, towerBaseClass, Equiv.symm_apply_apply, ← Category.assoc,
         ← CategoryTheory.Functor.map_comp, Iso.inv_hom_id, CategoryTheory.Functor.map_id,
         Category.id_comp]
@@ -147,7 +148,7 @@ end Deformation.ToposThickening.CotangentObstruction
 
 namespace Deformation.ToposThickening.RingedToposExtensionProblem
 
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 
 variable {X : RingedSite.{u, u, u}} {B : RingedSite.{u', v', w'}}
@@ -187,7 +188,7 @@ theorem kernelPreimage_eq {U : X.Cᵒᵖ} (x : kernelIdeal S.baseReductionInvers
 section of the kernel is the image of a unique section of `f⁻¹J`, which `c` sends to `G`. -/
 noncomputable def baseIdealRestriction :
     IdealRestriction S.baseReductionInverseImage
-      ((Sheaf.squareRestrict.{u, u, u} X.J S.f.fSharpInverseImage).obj S.G) where
+      ((CategoryTheory.Sheaf.squareRestrict.{u, u, u} X.J S.f.fSharpInverseImage).obj S.G) where
   app U :=
     { toFun := fun x => S.c.val.app U (S.kernelPreimage x)
       map_zero' := by
@@ -223,7 +224,7 @@ noncomputable def baseIdealRestriction :
 
 variable [HasWeakSheafify X.J CommRingCat.{u}] [X.J.WEqualsLocallyBijective CommRingCat.{u}]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  [HasDerivedCategory.{t} (Sheaf.targetModules.{u, u, u} X.J X.O)]
+  [HasDerivedCategory.{t} (CategoryTheory.Sheaf.targetModules.{u, u, u} X.J X.O)]
 
 /-- The automorphism of `G` relating maps on `H^{-1}` to maps into `G[1]`
 (`DerivedCategory.negOneHomologySingleIso`), for the identification `G[-1] ≅ G[0][1]` of the
@@ -238,9 +239,9 @@ identification of maps into `G[1]` with maps on `H^{-1}`. -/
 noncomputable def baseConormalMap :
     conormalSheaf.{u, u, max u u u, u} X.J S.thickenedBaseInverseImage
         ((inverseImageCommRingFunctor S.f.toToposHom).obj B.O) S.baseReductionInverseImage ⟶
-      (Sheaf.squareRestrict.{u, u, u} X.J S.f.fSharpInverseImage).obj (targetG S) :=
+      (CategoryTheory.Sheaf.squareRestrict.{u, u, u} X.J S.f.fSharpInverseImage).obj (targetG S) :=
   conormalDesc S.baseReductionInverseImage _ S.baseIdealRestriction ≫
-    (Sheaf.squareRestrict.{u, u, u} X.J S.f.fSharpInverseImage).map
+    (CategoryTheory.Sheaf.squareRestrict.{u, u, u} X.J S.f.fSharpInverseImage).map
       (singleShiftAutomorphism S).hom
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] [X.J.WEqualsLocallyBijective CommRingCat.{u}] in
@@ -259,16 +260,16 @@ theorem baseConormalMap_conormalClass (U : X.Cᵒᵖ)
 /-- The connecting morphism `L_{O/f⁻¹O_B} ⟶ (L_{f⁻¹O_B/f⁻¹O_{B'}} ⊗ O)[1]` of the fundamental
 triangle of `f⁻¹O_{B'} ⟶ f⁻¹O_B ⟶ O` (Tags 08SZ and 08V1). -/
 noncomputable def towerConnecting :
-    Sheaf.cotangentComplexDerived.{u, u, u, t} X.J S.f.fSharpInverseImage ⟶
-      (DerivedCategory.Q.obj (Sheaf.baseChangedCotangentComplex.{u, u, u} X.J
+    CategoryTheory.Sheaf.cotangentComplexDerived.{u, u, u, t} X.J S.f.fSharpInverseImage ⟶
+      (DerivedCategory.Q.obj (CategoryTheory.Sheaf.baseChangedCotangentComplex.{u, u, u} X.J
         S.baseReductionInverseImage S.f.fSharpInverseImage))⟦(1 : ℤ)⟧ :=
-  (Sheaf.exists_distTriang_towerCotangent X.J S.baseReductionInverseImage
+  (CategoryTheory.Sheaf.exists_distTriang_towerCotangent X.J S.baseReductionInverseImage
     S.f.fSharpInverseImage).choose
 
 /-- The map `L_{f⁻¹O_B/f⁻¹O_{B'}} ⊗ O ⟶ G[1]` in the derived category attached to the prescribed
 map `c : f⁻¹J ⟶ G`. -/
 noncomputable abbrev obstructionBaseClass :
-    DerivedCategory.Q.obj (Sheaf.baseChangedCotangentComplex.{u, u, u} X.J
+    DerivedCategory.Q.obj (CategoryTheory.Sheaf.baseChangedCotangentComplex.{u, u, u} X.J
         S.baseReductionInverseImage S.f.fSharpInverseImage) ⟶
       ((DerivedCategory.singleFunctor _ 0).obj (targetG.{u, u, u} S))⟦(1 : ℤ)⟧ :=
   CotangentObstruction.towerBaseClass (targetG.{u, u, u} S) S.baseReductionInverseImage
@@ -290,13 +291,13 @@ private theorem baseExtEquiv_conormalClass_eq_idealRestrictionOfExt
     (ha : (show S.thickenedBaseInverseImage.obj.obj U from S.idealInclusion.val.app U a) = x.val) :
     ((CotangentObstruction.baseExtEquiv.{u, u, u} X.J S.baseReductionInverseImage
         S.f.fSharpInverseImage (targetG.{u, u, u} S))
-      (DerivedCategory.Q.map (Sheaf.towerExtendScalarsCotangentComplexIso.{u, u, u} X.J
+      (DerivedCategory.Q.map (CategoryTheory.Sheaf.towerExtendScalarsCotangentComplexIso.{u, u, u} X.J
           S.baseReductionInverseImage S.f.fSharpInverseImage).hom ≫
-        DerivedCategory.Q.map (Sheaf.towerCotangentBaseChange.{u, u, u} X.J
+        DerivedCategory.Q.map (CategoryTheory.Sheaf.towerCotangentBaseChange.{u, u, u} X.J
           S.baseReductionInverseImage S.f.fSharpInverseImage) ≫
-        DerivedCategory.Q.map (eqToHom (congrArg (Sheaf.cotangentComplex.{u, u, u} X.J)
+        DerivedCategory.Q.map (eqToHom (congrArg (CategoryTheory.Sheaf.cotangentComplex.{u, u, u} X.J)
           S.toThickenedBase_fSharpInverseImage.symm)) ≫
-        DerivedCategory.Q.map (Sheaf.canonicalNaiveComparison.{u, u, u} X.J
+        DerivedCategory.Q.map (CategoryTheory.Sheaf.canonicalNaiveComparison.{u, u, u} X.J
           S.toThickenedBase.fSharpInverseImage) ≫ ξ)).val.app U
       (conormalClass.{u, u, max u u u, u} X.J S.thickenedBaseInverseImage
         S.thickenedBaseInverseImage _ (𝟙 _) S.baseReductionInverseImage U x) =
@@ -325,7 +326,7 @@ the obstruction class in `Ext²_O(L_f, G)` vanishes. -/
 vanishes exactly when a solution exists"]
 theorem nonempty_iff_obstructionClass_eq_zero :
     Nonempty S.CompatibleFirstOrderThickening ↔ S.obstructionClass = 0 := by
-  have hT := (Sheaf.exists_distTriang_towerCotangent X.J S.baseReductionInverseImage
+  have hT := (CategoryTheory.Sheaf.exists_distTriang_towerCotangent X.J S.baseReductionInverseImage
     S.f.fSharpInverseImage).choose_spec
   have e0 : S.obstructionClass = 0 ↔ S.towerConnecting ≫ (S.obstructionBaseClass)⟦(1 : ℤ)⟧' = 0 :=
     ⟨fun h0 => (cancel_mono ((shiftFunctorAdd' _ (1 : ℤ) 1 2 (by norm_num)).inv.app _)).1
@@ -336,12 +337,12 @@ theorem nonempty_iff_obstructionClass_eq_zero :
       (targetG.{u, u, u} S) S.baseReductionInverseImage S.f.fSharpInverseImage S.towerConnecting
         hT S.baseConormalMap)).symm)
   have hφ := S.toThickenedBase_fSharpInverseImage
-  have hχ := fun U => _root_.SheafOfModules.injective_app_of_mono
+  have hχ := fun U => Root.SheafOfModules.injective_app_of_mono
     (singleShiftAutomorphism S).hom U
   constructor
   · rintro ⟨ξ, hξ⟩
-    refine ⟨DerivedCategory.Q.map (eqToHom (congrArg (Sheaf.cotangentComplex.{u, u, u} X.J)
-      hφ.symm)) ≫ DerivedCategory.Q.map (Sheaf.canonicalNaiveComparison.{u, u, u} X.J
+    refine ⟨DerivedCategory.Q.map (eqToHom (congrArg (CategoryTheory.Sheaf.cotangentComplex.{u, u, u} X.J)
+      hφ.symm)) ≫ DerivedCategory.Q.map (CategoryTheory.Sheaf.canonicalNaiveComparison.{u, u, u} X.J
         S.toThickenedBase.fSharpInverseImage) ≫ ξ, ?_⟩
     refine conormal_hom_ext S.baseReductionInverseImage _ fun U x => ?_
     refine (S.baseExtEquiv_conormalClass_eq_idealRestrictionOfExt ξ U x _
@@ -351,18 +352,18 @@ theorem nonempty_iff_obstructionClass_eq_zero :
   · rintro ⟨d, hd⟩
     obtain ⟨ξ, hξ⟩ := CotangentObstruction.exists_Q_map_canonicalNaiveComparison_comp_eq
       (targetG.{u, u, u} S) S.toThickenedBase.fSharpInverseImage
-      (DerivedCategory.Q.map (eqToHom (congrArg (Sheaf.cotangentComplex.{u, u, u} X.J) hφ)) ≫ d)
+      (DerivedCategory.Q.map (eqToHom (congrArg (CategoryTheory.Sheaf.cotangentComplex.{u, u, u} X.J) hφ)) ≫ d)
     refine ⟨ξ, fun U a => ?_⟩
     let x : kernelIdeal S.baseReductionInverseImage.hom U :=
       ⟨S.idealInclusion.val.app U a, S.idealZero U a⟩
     have hpre : S.kernelPreimage x = a := S.kernelPreimage_eq x a rfl
-    have hd' : DerivedCategory.Q.map (eqToHom (congrArg (Sheaf.cotangentComplex.{u, u, u} X.J)
-        hφ.symm)) ≫ DerivedCategory.Q.map (Sheaf.canonicalNaiveComparison.{u, u, u} X.J
+    have hd' : DerivedCategory.Q.map (eqToHom (congrArg (CategoryTheory.Sheaf.cotangentComplex.{u, u, u} X.J)
+        hφ.symm)) ≫ DerivedCategory.Q.map (CategoryTheory.Sheaf.canonicalNaiveComparison.{u, u, u} X.J
           S.toThickenedBase.fSharpInverseImage) ≫ ξ = d := by
       refine (congrArg (DerivedCategory.Q.map (eqToHom (congrArg
-        (Sheaf.cotangentComplex.{u, u, u} X.J) hφ.symm)) ≫ ·) hξ).trans ?_
-      have aux : ∀ {K L : CochainComplex (Sheaf.targetModules.{u, u, u} X.J X.O) ℤ}
-          (p : L = K) (q : K = L) {W : DerivedCategory (Sheaf.targetModules.{u, u, u} X.J X.O)}
+        (CategoryTheory.Sheaf.cotangentComplex.{u, u, u} X.J) hφ.symm)) ≫ ·) hξ).trans ?_
+      have aux : ∀ {K L : CochainComplex (CategoryTheory.Sheaf.targetModules.{u, u, u} X.J X.O) ℤ}
+          (p : L = K) (q : K = L) {W : DerivedCategory (CategoryTheory.Sheaf.targetModules.{u, u, u} X.J X.O)}
           (e : DerivedCategory.Q.obj K ⟶ W),
           DerivedCategory.Q.map (eqToHom q) ≫ DerivedCategory.Q.map (eqToHom p) ≫ e = e := by
         intro _ _ p _ _ e
@@ -376,3 +377,4 @@ theorem nonempty_iff_obstructionClass_eq_zero :
 end Deformation.ToposThickening.RingedToposExtensionProblem
 
 end
+end Stacks

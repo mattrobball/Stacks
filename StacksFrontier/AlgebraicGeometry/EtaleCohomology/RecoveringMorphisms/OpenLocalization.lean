@@ -140,13 +140,15 @@ which rests on (1) and (2) — are untouched; see the implementation notes of
 * [Stacks Project, Tag 03A0](https://stacks.math.columbia.edu/tag/03A0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
 
@@ -229,7 +231,7 @@ def inverseImageOpenLocalizedToposEquivalence (X Y : B.Scheme)
 
 namespace SmallEtale
 
-variable (S : Scheme.{u}) (hS : B.Contains S) (U : SmallEtale B S hS)
+variable (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : SmallEtale B S hS)
 
 /-- **`Type u` has limits of the shape of the structured-arrow categories over the localization
 equivalence.** This is the size hypothesis of
@@ -462,3 +464,4 @@ end SmallEtale
 end AlgebraicGeometry
 
 end
+end Stacks

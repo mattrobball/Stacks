@@ -69,12 +69,14 @@ and `CategoryTheory.Over.homOfFiberSec`.
 * [Stacks Project, Tag 06DC](https://stacks.math.columbia.edu/tag/06DC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits Opposite
 open Stacks.Thickenings
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -85,7 +87,7 @@ universe u
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Functor.Fiber.fiberInclusion
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The first-order lifting property of Stacks 06D0 descends from the summands to a
 scheme-valued point out of a coproduct.** Let `𝒴` be a category fibred in groupoids over the big
@@ -100,8 +102,8 @@ the given arrow `U ⟶ W` induces, thickened to `U'` by
 `AlgebraicGeometry.BigFppfOver.exists_thickened_decomposition_of_hom_coproduct`; the piecewise
 solutions are then glued. -/
 theorem hasFirstOrderObjectLifts_of_isColimit_of_forall
-    {𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    (h𝒴 : 𝒴.val.p.IsStack (BigFppfOver.topology B S hS))
+    {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    (h𝒴 : (CategoryTheory.Functor.IsStack 𝒴.val.p (BigFppfOver.topology B S hS)))
     {I : Type u} (Z : I → BigFppfOver B S hS) (W : BigFppfOver B S hS) (jj : ∀ i, Z i ⟶ W)
     (hW : IsColimit (Cofan.mk ((BigFppfOver.toScheme B S hS).obj W)
       (fun i => (BigFppfOver.toScheme B S hS).map (jj i))))
@@ -115,19 +117,19 @@ theorem hasFirstOrderObjectLifts_of_isColimit_of_forall
   have : (schemeFibredCategory B S hS W).val.p.IsFibered :=
     (schemeFibredCategory B S hS W).isFiberedInGroupoids.isFibered
   -- the functor underlying `g`, read on the slice of the site over `W`
-  let GW : Over W ⥤ 𝒴.val.obj := CatFiberedInGroupoids.homFunctor g
-  have hGW : GW ⋙ 𝒴.val.p = Over.forget W := CatFiberedInGroupoids.homFunctor_comp_p g
+  let GW : Over W ⥤ 𝒴.val.obj := CategoryTheory.CatFiberedInGroupoids.homFunctor g
+  have hGW : GW ⋙ 𝒴.val.p = Over.forget W := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g
   -- the image of a lift under `GW`, with the hypothesis explicit
   have hGlift : ∀ {T₁ T₂ : BigFppfOver B S hS} {c₁ c₂ : Over W} (fm : T₁ ⟶ T₂) (φ : c₁ ⟶ c₂),
       (Over.forget W).IsHomLift fm φ → 𝒴.val.p.IsHomLift fm (GW.map φ) := by
     intro _ _ _ _ fm φ hφ
     have := hφ
-    exact Functor.isHomLift_map_of_comp_eq hGW fm φ
+    exact CategoryTheory.Functor.isHomLift_map_of_comp_eq hGW fm φ
   have hGcart : ∀ {T₁ T₂ : BigFppfOver B S hS} {c₁ c₂ : Over W} (fm : T₁ ⟶ T₂) (φ : c₁ ⟶ c₂),
       (Over.forget W).IsHomLift fm φ → 𝒴.val.p.IsStronglyCartesian fm (GW.map φ) := by
     intro _ _ _ _ fm φ hφ
     have : (schemeFibredCategory B S hS W).val.p.IsHomLift fm φ := hφ
-    exact CatFiberedInGroupoids.isStronglyCartesian_map g fm φ
+    exact CategoryTheory.CatFiberedInGroupoids.isStronglyCartesian_map g fm φ
   have hgi : ∀ i, HasFirstOrderObjectLifts B S hS
       (schemeFibredCategoryMap B S hS (jj i) ≫ g) := fun i =>
     hasFirstOrderObjectLifts_of_iso B S hS (hfg i).some.symm (hf i)
@@ -143,7 +145,7 @@ theorem hasFirstOrderObjectLifts_of_isColimit_of_forall
   obtain ⟨σ, hσ, k, Ua, Ua', p, q, ta, w, hUaAff, hUa'Aff, htaThick, htaSq, hwFac,
       hpImm, hpCov, hpDisj, hqImm, hqCov, hqDisj⟩ :=
     BigFppfOver.exists_thickened_decomposition_of_hom_coproduct jj ee hee tk hU hU' ht
-      (Over.fiberSec xA)
+      (CategoryTheory.Over.fiberSec xA)
   have hpSieve : Sieve.ofArrows Ua p ∈ BigFppfOver.topology B S hS U :=
     BigFppfOver.ofArrows_mem_topology_of_isOpenImmersion B S hS p hpImm hpCov
   have hqSieve : Sieve.ofArrows Ua' q ∈ BigFppfOver.topology B S hS U' :=
@@ -161,40 +163,40 @@ theorem hasFirstOrderObjectLifts_of_isColimit_of_forall
           (((BigFppfOver.toScheme B S hS).map u) y) =
         ((BigFppfOver.toScheme B S hS).map (q b₂))
           (((BigFppfOver.toScheme B S hS).map v) y) := by
-      rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, ← Functor.map_comp,
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp,
         ← Functor.map_comp, huv]
     exact Set.disjoint_left.mp (hqDisj hne) ⟨_, rfl⟩ ⟨_, h1.symm⟩
   -- the two descriptions of the piece of `x` over `Ua b`, and their comparison
-  let wb : ∀ b : σ, (Over.forget (Z (k b))).Fiber (Ua b) := fun b => Over.fiberOfSec (w b)
+  let wb : ∀ b : σ, (Over.forget (Z (k b))).Fiber (Ua b) := fun b => CategoryTheory.Over.fiberOfSec (w b)
   let xb : ∀ b : σ, (Over.forget W).Fiber (Ua b) := fun b =>
-    pullbackFiber (Over.forget W) xA (p b)
+    CategoryTheory.Functor.pullbackFiber (Over.forget W) xA (p b)
   let pb : ∀ b : σ, (Over.forget W).Fiber (Ua b) := fun b =>
     ⟨(Over.map (jj (k b))).obj (wb b).val, (wb b).property⟩
-  have hsecxb : ∀ b, Over.fiberSec (xb b) = p b ≫ Over.fiberSec xA := fun b =>
-    Over.fiberSec_pullbackFiber xA (p b)
-  have hsecpb : ∀ b, Over.fiberSec (pb b) = p b ≫ Over.fiberSec xA := fun b =>
-    (Over.fiberSec_fiberOfSec (w b ≫ jj (k b))).trans (hwFac b)
+  have hsecxb : ∀ b, CategoryTheory.Over.fiberSec (xb b) = p b ≫ CategoryTheory.Over.fiberSec xA := fun b =>
+    CategoryTheory.Over.fiberSec_pullbackFiber xA (p b)
+  have hsecpb : ∀ b, CategoryTheory.Over.fiberSec (pb b) = p b ≫ CategoryTheory.Over.fiberSec xA := fun b =>
+    (CategoryTheory.Over.fiberSec_fiberOfSec (w b ≫ jj (k b))).trans (hwFac b)
   let ηb : ∀ b : σ, (pb b).val ⟶ (xb b).val := fun b =>
-    Over.homOfFiberSec (𝟙 (Ua b)) (by rw [hsecpb b, hsecxb b, Category.id_comp])
+    CategoryTheory.Over.homOfFiberSec (𝟙 (Ua b)) (by rw [hsecpb b, hsecxb b, Category.id_comp])
   let ηb' : ∀ b : σ, (xb b).val ⟶ (pb b).val := fun b =>
-    Over.homOfFiberSec (𝟙 (Ua b)) (by rw [hsecpb b, hsecxb b, Category.id_comp])
+    CategoryTheory.Over.homOfFiberSec (𝟙 (Ua b)) (by rw [hsecpb b, hsecxb b, Category.id_comp])
   have hηblift : ∀ b, (Over.forget W).IsHomLift (𝟙 (Ua b)) (ηb b) := fun b =>
-    Over.isHomLift_homOfFiberSec _ _
+    CategoryTheory.Over.isHomLift_homOfFiberSec _ _
   have hηb'lift : ∀ b, (Over.forget W).IsHomLift (𝟙 (Ua b)) (ηb' b) := fun b =>
-    Over.isHomLift_homOfFiberSec _ _
+    CategoryTheory.Over.isHomLift_homOfFiberSec _ _
   have hηb : ∀ b, ηb' b ≫ ηb b = 𝟙 (xb b).val := by
     intro b
-    refine Over.hom_ext_of_isHomLift (𝟙 (Ua b)) ?_ ?_
+    refine CategoryTheory.Over.hom_ext_of_isHomLift (𝟙 (Ua b)) ?_ ?_
     · have := hηb'lift b
       have := hηblift b
       infer_instance
-    · exact (Over.isHomLift_forget_iff (𝟙 (xb b).val) (𝟙 (Ua b)) (xb b).property
+    · exact (CategoryTheory.Over.isHomLift_forget_iff (𝟙 (xb b).val) (𝟙 (Ua b)) (xb b).property
         (xb b).property).2 (by simp)
   -- the data of the lifting problem over a piece
   let ρb : ∀ b : σ, (xb b).val ⟶ xA.val := fun b => IsPreFibered.pullbackMap xA.property (p b)
   have hρlift : ∀ b, (Over.forget W).IsHomLift (p b) (ρb b) := fun b =>
     (IsPreFibered.pullbackMap.IsCartesian xA.property (p b)).toIsHomLift
-  let yb : ∀ b : σ, 𝒴.val.p.Fiber (Ua' b) := fun b => pullbackFiber 𝒴.val.p y' (q b)
+  let yb : ∀ b : σ, 𝒴.val.p.Fiber (Ua' b) := fun b => CategoryTheory.Functor.pullbackFiber 𝒴.val.p y' (q b)
   let κb : ∀ b : σ, (yb b).val ⟶ y'.val := fun b => IsPreFibered.pullbackMap y'.property (q b)
   have hκcart : ∀ b, 𝒴.val.p.IsStronglyCartesian (q b) (κb b) := by
     intro b
@@ -230,65 +232,65 @@ theorem hasFirstOrderObjectLifts_of_isColimit_of_forall
     exact ⟨x'b, bbb, cbb, hbbb, hcbb, (congrArg (· ≫ κb b) hbcb).trans hτfac⟩
   choose x' bbs cbs hbbs hcbs hbcs using hstep
   -- the glued arrow `U' ⟶ W`
-  let sb : ∀ b : σ, Ua' b ⟶ W := fun b => Over.fiberSec (x' b) ≫ jj (k b)
+  let sb : ∀ b : σ, Ua' b ⟶ W := fun b => CategoryTheory.Over.fiberSec (x' b) ≫ jj (k b)
   obtain ⟨xs, hxs, -⟩ := BigFppfOver.existsUnique_section_of_disjoint_openCover
     (BigFppfOver.isSheaf_of_type_yoneda_obj W) q hqImm hqCov hqDisj sb
   have hxs' : ∀ b, q b ≫ xs = sb b := hxs
-  let X' : (Over.forget W).Fiber U' := Over.fiberOfSec xs
-  have hsecX' : Over.fiberSec X' = xs := Over.fiberSec_fiberOfSec xs
-  have hbbsec : ∀ b, ta b ≫ Over.fiberSec (x' b) = w b := fun b =>
-    (Over.fiberSec_eq_of_isHomLift (ta b) (bbs b) (hbbs b)).symm.trans
-      (Over.fiberSec_fiberOfSec (w b))
-  have hlocsec : ∀ b, p b ≫ Over.fiberSec xA = ta b ≫ sb b := by
+  let X' : (Over.forget W).Fiber U' := CategoryTheory.Over.fiberOfSec xs
+  have hsecX' : CategoryTheory.Over.fiberSec X' = xs := CategoryTheory.Over.fiberSec_fiberOfSec xs
+  have hbbsec : ∀ b, ta b ≫ CategoryTheory.Over.fiberSec (x' b) = w b := fun b =>
+    (CategoryTheory.Over.fiberSec_eq_of_isHomLift (ta b) (bbs b) (hbbs b)).symm.trans
+      (CategoryTheory.Over.fiberSec_fiberOfSec (w b))
+  have hlocsec : ∀ b, p b ≫ CategoryTheory.Over.fiberSec xA = ta b ≫ sb b := by
     intro b
     rw [← hwFac b, ← hbbsec b, Category.assoc]
-  have hsecx : Over.fiberSec xA = tk ≫ Over.fiberSec X' := by
+  have hsecx : CategoryTheory.Over.fiberSec xA = tk ≫ CategoryTheory.Over.fiberSec X' := by
     rw [hsecX']
     refine BigFppfOver.section_ext_of_disjoint_openCover
       (BigFppfOver.isSheaf_of_type_yoneda_obj W) p hpImm hpCov hpDisj (fun b => ?_)
-    change p b ≫ Over.fiberSec xA = p b ≫ tk ≫ xs
+    change p b ≫ CategoryTheory.Over.fiberSec xA = p b ≫ tk ≫ xs
     rw [← Category.assoc, ← htaSq b, Category.assoc, hxs' b, ← hlocsec b]
-  have hblift : (Over.forget W).IsHomLift tk (Over.homOfFiberSec tk hsecx) :=
-    Over.isHomLift_homOfFiberSec _ _
+  have hblift : (Over.forget W).IsHomLift tk (CategoryTheory.Over.homOfFiberSec tk hsecx) :=
+    CategoryTheory.Over.isHomLift_homOfFiberSec _ _
   -- the pieces of the lifted object, and their comparisons
   let x'r : ∀ b : σ, (Over.forget W).Fiber (Ua' b) := fun b =>
-    pullbackFiber (Over.forget W) X' (q b)
+    CategoryTheory.Functor.pullbackFiber (Over.forget W) X' (q b)
   let p'b : ∀ b : σ, (Over.forget W).Fiber (Ua' b) := fun b =>
     ⟨(Over.map (jj (k b))).obj (x' b).val, (x' b).property⟩
   let πb : ∀ b : σ, (x'r b).val ⟶ X'.val := fun b => IsPreFibered.pullbackMap X'.property (q b)
   have hπlift : ∀ b, (Over.forget W).IsHomLift (q b) (πb b) := fun b =>
     (IsPreFibered.pullbackMap.IsCartesian X'.property (q b)).toIsHomLift
-  have hsecx'r : ∀ b, Over.fiberSec (x'r b) = sb b := fun b => by
-    rw [Over.fiberSec_pullbackFiber X' (q b), hsecX', hxs' b]
-  have hsecp'b : ∀ b, Over.fiberSec (p'b b) = sb b := fun b =>
+  have hsecx'r : ∀ b, CategoryTheory.Over.fiberSec (x'r b) = sb b := fun b => by
+    rw [CategoryTheory.Over.fiberSec_pullbackFiber X' (q b), hsecX', hxs' b]
+  have hsecp'b : ∀ b, CategoryTheory.Over.fiberSec (p'b b) = sb b := fun b =>
     (Category.assoc (eqToHom (x' b).property.symm) (x' b).val.hom (jj (k b))).symm
   let η'b : ∀ b : σ, (x'r b).val ⟶ (p'b b).val := fun b =>
-    Over.homOfFiberSec (𝟙 (Ua' b)) (by rw [hsecx'r b, hsecp'b b, Category.id_comp])
+    CategoryTheory.Over.homOfFiberSec (𝟙 (Ua' b)) (by rw [hsecx'r b, hsecp'b b, Category.id_comp])
   let ζ'b : ∀ b : σ, (xb b).val ⟶ (x'r b).val := fun b =>
-    Over.homOfFiberSec (ta b) (by rw [hsecxb b, hsecx'r b, hlocsec b])
+    CategoryTheory.Over.homOfFiberSec (ta b) (by rw [hsecxb b, hsecx'r b, hlocsec b])
   have hη'blift : ∀ b, (Over.forget W).IsHomLift (𝟙 (Ua' b)) (η'b b) := fun b =>
-    Over.isHomLift_homOfFiberSec _ _
+    CategoryTheory.Over.isHomLift_homOfFiberSec _ _
   have hζ'blift : ∀ b, (Over.forget W).IsHomLift (ta b) (ζ'b b) := fun b =>
-    Over.isHomLift_homOfFiberSec _ _
+    CategoryTheory.Over.isHomLift_homOfFiberSec _ _
   -- the glued vertical identification
-  let Gx' : 𝒴.val.p.Fiber U' := (Fiber.mapOfComp (Over.forget W) 𝒴.val.p GW hGW U').obj X'
+  let Gx' : 𝒴.val.p.Fiber U' := (CategoryTheory.Functor.Fiber.mapOfComp (Over.forget W) 𝒴.val.p GW hGW U').obj X'
   let Gx'r : ∀ b : σ, 𝒴.val.p.Fiber (Ua' b) := fun b =>
-    (Fiber.mapOfComp (Over.forget W) 𝒴.val.p GW hGW (Ua' b)).obj (x'r b)
+    (CategoryTheory.Functor.Fiber.mapOfComp (Over.forget W) 𝒴.val.p GW hGW (Ua' b)).obj (x'r b)
   have hGXcart : ∀ b, 𝒴.val.p.IsCartesian (q b) (GW.map (πb b)) := by
     intro b
     have := hGcart (q b) (πb b) (hπlift b)
     infer_instance
-  let Ib : ∀ b : σ, pullbackFiber 𝒴.val.p Gx' (q b) ≅ Gx'r b := fun b =>
-    fiberIsoOfCartesian (q b) (IsPreFibered.pullbackMap Gx'.property (q b)) (GW.map (πb b))
+  let Ib : ∀ b : σ, CategoryTheory.Functor.pullbackFiber 𝒴.val.p Gx' (q b) ≅ Gx'r b := fun b =>
+    CategoryTheory.Functor.fiberIsoOfCartesian (q b) (IsPreFibered.pullbackMap Gx'.property (q b)) (GW.map (πb b))
       (IsPreFibered.pullbackMap.IsCartesian _ _) (hGXcart b)
   have hνlift : ∀ b, 𝒴.val.p.IsHomLift (𝟙 (Ua' b)) (GW.map (η'b b) ≫ cbs b) := by
     intro b
     have := hGlift (𝟙 (Ua' b)) (η'b b) (hη'blift b)
     have := hcbs b
     infer_instance
-  let mb : ∀ b : σ, pullbackFiber 𝒴.val.p Gx' (q b) ⟶ yb b := fun b =>
+  let mb : ∀ b : σ, CategoryTheory.Functor.pullbackFiber 𝒴.val.p Gx' (q b) ⟶ yb b := fun b =>
     (Ib b).hom ≫ (⟨GW.map (η'b b) ≫ cbs b, hνlift b⟩ : Gx'r b ⟶ yb b)
-  obtain ⟨c₀, hc₀⟩ := Functor.exists_fiberHom_of_disjointCover 𝒴.val.p
+  obtain ⟨c₀, hc₀⟩ := CategoryTheory.Functor.exists_fiberHom_of_disjointCover 𝒴.val.p
     (h𝒴.isMorSheaf U' Gx' y') Ua' q hqMono hqSieve hqBot mb
   -- the restriction of the glued identification to a piece
   have hrestr : ∀ b, GW.map (η'b b) ≫ cbs b ≫ κb b =
@@ -296,12 +298,12 @@ theorem hasFirstOrderObjectLifts_of_isColimit_of_forall
     intro b
     have h1 : Fiber.fiberInclusion.map (mb b) ≫ κb b =
         IsPreFibered.pullbackMap Gx'.property (q b) ≫ Fiber.fiberInclusion.map c₀ := by
-      have h0 := Functor.pullbackFiberHom_fac c₀ (q b)
+      have h0 := CategoryTheory.Functor.pullbackFiberHom_fac c₀ (q b)
       rw [hc₀ b] at h0
       exact h0
     have h2 : Fiber.fiberInclusion.map ((Ib b).hom) ≫ GW.map (πb b) =
         IsPreFibered.pullbackMap Gx'.property (q b) :=
-      fiberIsoOfCartesian_hom_fac (q b) _ _ _ _
+      CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac (q b) _ _ _ _
     have h5 : Fiber.fiberInclusion.map (mb b) =
         Fiber.fiberInclusion.map ((Ib b).hom) ≫ (GW.map (η'b b) ≫ cbs b) :=
       Fiber.fiberInclusion.map_comp ((Ib b).hom)
@@ -311,23 +313,23 @@ theorem hasFirstOrderObjectLifts_of_isColimit_of_forall
       ← h5, h1, ← h2, Category.assoc]
     rfl
   -- the morphism to the lifted object, restricted to a piece
-  have hpiece : ∀ b, ρb b ≫ Over.homOfFiberSec tk hsecx = ζ'b b ≫ πb b := by
+  have hpiece : ∀ b, ρb b ≫ CategoryTheory.Over.homOfFiberSec tk hsecx = ζ'b b ≫ πb b := by
     intro b
     have := hρlift b
     have := hblift
     have := hζ'blift b
     have := hπlift b
-    refine Over.hom_ext_of_isHomLift (p b ≫ tk) inferInstance ?_
+    refine CategoryTheory.Over.hom_ext_of_isHomLift (p b ≫ tk) inferInstance ?_
     rw [← htaSq b]
     infer_instance
   -- the key equality of two morphisms of `Over W` over one and the same arrow of the site
   have hkey : ∀ b, ζ'b b ≫ η'b b = ηb' b ≫ (Over.map (jj (k b))).map (bbs b) := by
     intro b
     have hbm : (Over.forget W).IsHomLift (ta b) ((Over.map (jj (k b))).map (bbs b)) :=
-      (Over.isHomLift_forget_iff ((Over.map (jj (k b))).map (bbs b)) (ta b)
+      (CategoryTheory.Over.isHomLift_forget_iff ((Over.map (jj (k b))).map (bbs b)) (ta b)
           (wb b).property (x' b).property).2
-        ((Over.isHomLift_forget_iff (bbs b) (ta b) (wb b).property (x' b).property).1 (hbbs b))
-    refine Over.hom_ext_of_isHomLift (ta b) ?_ ?_
+        ((CategoryTheory.Over.isHomLift_forget_iff (bbs b) (ta b) (wb b).property (x' b).property).1 (hbbs b))
+    refine CategoryTheory.Over.hom_ext_of_isHomLift (ta b) ?_ ?_
     · have := hζ'blift b
       have := hη'blift b
       infer_instance
@@ -335,16 +337,16 @@ theorem hasFirstOrderObjectLifts_of_isColimit_of_forall
       have := hbm
       infer_instance
   -- the compatibility equation, checked over the decomposition of `U`
-  refine ⟨X', Over.homOfFiberSec tk hsecx, Fiber.fiberInclusion.map c₀, hblift, c₀.property, ?_⟩
+  refine ⟨X', CategoryTheory.Over.homOfFiberSec tk hsecx, Fiber.fiberInclusion.map c₀, hblift, c₀.property, ?_⟩
   have hφlift : 𝒴.val.p.IsHomLift tk
-      (GW.map (Over.homOfFiberSec tk hsecx) ≫ Fiber.fiberInclusion.map c₀) := by
+      (GW.map (CategoryTheory.Over.homOfFiberSec tk hsecx) ≫ Fiber.fiberInclusion.map c₀) := by
     simpa using @IsHomLift.comp _ _ _ _ 𝒴.val.p _ _ _ _ _ _ tk (𝟙 U')
-      (GW.map (Over.homOfFiberSec tk hsecx)) (Fiber.fiberInclusion.map c₀)
-      (hGlift tk (Over.homOfFiberSec tk hsecx) hblift) c₀.property
-  change GW.map (Over.homOfFiberSec tk hsecx) ≫ Fiber.fiberInclusion.map c₀ = a
-  refine Functor.eq_of_comp_isStronglyCartesian_ofArrows_eq 𝒴.val.p tk
-    (h𝒴.isMorSheaf U ((Fiber.mapOfComp (Over.forget W) 𝒴.val.p GW hGW U).obj xA)
-      (pullbackFiber 𝒴.val.p y' tk))
+      (GW.map (CategoryTheory.Over.homOfFiberSec tk hsecx)) (Fiber.fiberInclusion.map c₀)
+      (hGlift tk (CategoryTheory.Over.homOfFiberSec tk hsecx) hblift) c₀.property
+  change GW.map (CategoryTheory.Over.homOfFiberSec tk hsecx) ≫ Fiber.fiberInclusion.map c₀ = a
+  refine CategoryTheory.Functor.eq_of_comp_isStronglyCartesian_ofArrows_eq 𝒴.val.p tk
+    (h𝒴.isMorSheaf U ((CategoryTheory.Functor.Fiber.mapOfComp (Over.forget W) 𝒴.val.p GW hGW U).obj xA)
+      (CategoryTheory.Functor.pullbackFiber 𝒴.val.p y' tk))
     Ua p hpSieve (fun b => GW.map (ρb b))
     (fun b => hGcart (p b) (ρb b) (hρlift b)) hφlift ha (fun b => ?_)
   erw [← Category.assoc (GW.map (ρb b)), ← GW.map_comp, hpiece b, GW.map_comp,
@@ -361,8 +363,8 @@ topology, let the underlying scheme of `W` be the coproduct of the underlying sc
 restriction along each `jj i` is 2-isomorphic to `f i`. If every `f i` is formally smooth on
 objects, so is `g`. -/
 theorem isFormallySmoothOnObjects_of_isColimit_of_forall
-    {𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    (h𝒴 : 𝒴.val.p.IsStack (BigFppfOver.topology B S hS))
+    {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    (h𝒴 : (CategoryTheory.Functor.IsStack 𝒴.val.p (BigFppfOver.topology B S hS)))
     {I : Type u} (Z : I → BigFppfOver B S hS) (W : BigFppfOver B S hS) (jj : ∀ i, Z i ⟶ W)
     (hW : IsColimit (Cofan.mk ((BigFppfOver.toScheme B S hS).obj W)
       (fun i => (BigFppfOver.toScheme B S hS).map (jj i))))
@@ -379,3 +381,4 @@ theorem isFormallySmoothOnObjects_of_isColimit_of_forall
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

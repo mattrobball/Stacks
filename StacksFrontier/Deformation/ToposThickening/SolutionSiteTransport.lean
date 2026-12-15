@@ -42,15 +42,17 @@ This is how the problem on the small étale site of an algebraic space, whose ob
 * [Stacks Project, Tag 0D17](https://stacks.math.columbia.edu/tag/0D17)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 open Stacks.Sheaves.ToposPullback
 
 universe u v₁ w₁ v₂ w₂ v' u' z t
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{v₁, w₁, u}) {D : Type v₂} [Category.{w₂} D]
   (K : GrothendieckTopology D) (e : X.C ≌ D) [e.inverse.IsDenseSubsite K X.J]
@@ -270,7 +272,7 @@ end Deformation.AlgebraExtension
 
 namespace Deformation.ToposThickening.RingedToposExtensionProblem
 
-open AlgebraicGeometry
+open AlgebraicGeometry _root_.AlgebraicGeometry
 
 variable {X : RingedSite.{v₁, w₁, u}} {B : RingedSite.{u', v', u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [B.J.HasSheafCompose (forget RingCat.{u})]
@@ -483,3 +485,4 @@ end Ext
 end Deformation.ToposThickening.RingedToposExtensionProblem
 
 end
+end Stacks

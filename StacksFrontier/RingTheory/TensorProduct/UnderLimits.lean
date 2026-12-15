@@ -24,29 +24,31 @@ presented `R`-module.
 * [Stacks Project, Tag 059K](https://stacks.math.columbia.edu/tag/059K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
+open CategoryTheory CategoryTheory.Limits _root_.TensorProduct
 
 namespace CommRingCat.Under
+open scoped _root_.CommRingCat _root_.CommRingCat.Under
 
 variable {R S : CommRingCat.{u}} [Algebra R S] {ι : Type u} (P : ι → CategoryTheory.Under R)
 
 /-- The two fans on `i ↦ S ⊗[R] P i` agree for an arbitrary index type when `S` is a finitely
 presented `R`-module. -/
 def tensorProductFanIsoOfFinitePresentation [Module.FinitePresentation R S] :
-    tensorProductFan S P ≅ tensorProductFan' S P :=
+    _root_.CommRingCat.Under.tensorProductFan S P ≅ _root_.CommRingCat.Under.tensorProductFan' S P :=
   Fan.ext (Algebra.TensorProduct.piRightOfFinitePresentation R S S
     (fun i ↦ (P i).right)).toUnder <| fun i ↦ by
-  dsimp only [tensorProductFan, Fan.mk_pt, fan_mk_proj, tensorProductFan']
+  dsimp only [_root_.CommRingCat.Under.tensorProductFan, Fan.mk_pt, fan_mk_proj, _root_.CommRingCat.Under.tensorProductFan']
   apply CommRingCat.mkUnder_ext
   intro c
   induction c with
   | tmul x f =>
     simp only [AlgHom.toUnder_right, Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq,
-      Pi.evalAlgHom_apply, CategoryTheory.Under.comp_right, comp_apply,
+      Pi.evalAlgHom_apply, CategoryTheory.Under.comp_right, _root_.CommRingCat.comp_apply,
       AlgEquiv.toUnder_hom_right_apply,
       Algebra.TensorProduct.piRightOfFinitePresentation_tmul]
   | add x y hx hy => simp_all
@@ -54,36 +56,36 @@ def tensorProductFanIsoOfFinitePresentation [Module.FinitePresentation R S] :
 /-- The fan on `i ↦ S ⊗[R] P i` with vertex `S ⊗[R] ∀ i, P i` is limiting for an arbitrary index
 type when `S` is a finitely presented `R`-module. -/
 def tensorProductFanIsLimitOfFinitePresentation [Module.FinitePresentation R S] :
-    IsLimit (tensorProductFan S P) :=
+    IsLimit (_root_.CommRingCat.Under.tensorProductFan S P) :=
   (IsLimit.equivIsoLimit (tensorProductFanIsoOfFinitePresentation P)).symm
-    (piFanIsLimit _)
+    (_root_.CommRingCat.Under.piFanIsLimit _)
 
 /-- `CommRingCat.tensorProd R S` sends the canonical fan on `P` to a limit fan, for an arbitrary
 index type, when `S` is a finitely presented `R`-module. -/
 def piFanTensorProductIsLimitOfFinitePresentation [Module.FinitePresentation R S] :
-    IsLimit ((tensorProd R S).mapCone (piFan P)) :=
-  (isLimitMapConeFanMkEquiv (tensorProd R S) P _).symm <|
+    IsLimit ((_root_.CommRingCat.tensorProd R S).mapCone (_root_.CommRingCat.Under.piFan P)) :=
+  (isLimitMapConeFanMkEquiv (_root_.CommRingCat.tensorProd R S) P _).symm <|
     tensorProductFanIsLimitOfFinitePresentation P
 
 /-- `CommRingCat.tensorProd R S` preserves the product of an arbitrary family when `S` is a
 finitely presented `R`-module. -/
 instance preservesLimit_discreteFunctor_tensorProd [Module.FinitePresentation R S] :
-    PreservesLimit (Discrete.functor P) (tensorProd R S) :=
-  preservesLimit_of_preserves_limit_cone (piFanIsLimit P)
+    PreservesLimit (Discrete.functor P) (_root_.CommRingCat.tensorProd R S) :=
+  preservesLimit_of_preserves_limit_cone (_root_.CommRingCat.Under.piFanIsLimit P)
     (piFanTensorProductIsLimitOfFinitePresentation P)
 
 /-- `CommRingCat.tensorProd R S` preserves all products indexed by `ι` when `S` is a finitely
 presented `R`-module — with no finiteness hypothesis on `ι`. -/
 instance preservesLimitsOfShape_discrete_tensorProd [Module.FinitePresentation R S] :
-    PreservesLimitsOfShape (Discrete ι) (tensorProd R S) :=
-  preservesLimitsOfShape_of_discrete (tensorProd R S)
+    PreservesLimitsOfShape (Discrete ι) (_root_.CommRingCat.tensorProd R S) :=
+  preservesLimitsOfShape_of_discrete (_root_.CommRingCat.tensorProd R S)
 
 /-- **Base change along a flat, finitely presented ring map preserves all limits**:
 `CommRingCat.tensorProd R S` preserves all limits when `S` is a flat and finitely presented
 `R`-module. -/
 lemma preservesLimits_tensorProd [Module.Flat R S] [Module.FinitePresentation R S] :
-    PreservesLimitsOfSize.{u, u} (tensorProd R S) :=
-  preservesLimits_of_preservesEqualizers_and_products (tensorProd R S)
+    PreservesLimitsOfSize.{u, u} (_root_.CommRingCat.tensorProd R S) :=
+  preservesLimits_of_preservesEqualizers_and_products (_root_.CommRingCat.tensorProd R S)
 
 /-- **`Under.pushout f` preserves all limits** when `f` is flat and makes its target a finitely
 presented module over its source. -/
@@ -94,9 +96,10 @@ lemma preservesLimits_pushout {R S : CommRingCat.{u}} (f : R ⟶ S)
   let : Algebra R S := f.hom.toAlgebra
   have : Module.Flat R S := hflat
   have : Module.FinitePresentation R S := hfp
-  have : PreservesLimitsOfSize.{u, u} (tensorProd R S) := preservesLimits_tensorProd
-  preservesLimits_of_natIso (F := tensorProd R S) (tensorProdIsoPushout R S)
+  have : PreservesLimitsOfSize.{u, u} (_root_.CommRingCat.tensorProd R S) := preservesLimits_tensorProd
+  preservesLimits_of_natIso (F := _root_.CommRingCat.tensorProd R S) (_root_.CommRingCat.tensorProdIsoPushout R S)
 
 end CommRingCat.Under
 
 end
+end Stacks

@@ -59,6 +59,7 @@ two inputs out of which `derivedComponentModuleTransition` is lifted:
 * [Stacks Project, Tag 09WF](https://stacks.math.columbia.edu/tag/09WF)
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_additive
 attribute [local instance]
@@ -72,7 +73,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPushforward
 
 universe u
@@ -215,3 +216,4 @@ theorem isCartesianDerivedModule_iff_faces
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

@@ -49,13 +49,15 @@ module universe is free.
 * [Stacks Project, Tag 06WC](https://stacks.math.columbia.edu/tag/06WC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w m
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (E : BigEtaleSite.{u})
 
@@ -103,12 +105,13 @@ theorem generate_affinePairs_mem {T T' : E.Scheme} (f : T' ⟶ T)
 end AlgebraicGeometry.SmallEtale
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.PresheafOfModules PresheafOfModules.TransposeLocalization
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
 
 /-- **Cartesianness on flat arrows between affine objects.** A presheaf of modules over the
@@ -118,9 +121,9 @@ structure sheaf of `𝒳` is cartesian on flat affine arrows when, for every arr
 def IsCartesianOnFlatAffineArrows
     (F : PresheafOfModules.{max (u + 1) v w m} (ringStructureSheafCore B S hS p hp τ hτ).obj) :
     Prop :=
-  ∀ ⦃x y : 𝒳⦄ (φ : x ⟶ y), Flat (B.inclusion.map (p.map φ).left) →
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)) →
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y)) →
+  ∀ ⦃x y : 𝒳⦄ (φ : x ⟶ y), AlgebraicGeometry.Flat (B.inclusion.map (p.map φ).left) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y)) →
     Function.Bijective (restrictionBaseChange.{v, w, u, max (u + 1) v w m}
       (R := (structureSheaf B S hS p hp τ hτ).obj) F φ.op)
 
@@ -220,12 +223,12 @@ identifications of structure sheaves of Stacks 06W9. -/
 theorem bijective_pairBaseChange_of_isCartesianOnFlatAffineArrows
     (F : PresheafOfModules.{max (u + 1) v w m} (ringStructureSheafCore B S hS p hp τ hτ).obj)
     (hF : IsCartesianOnFlatAffineArrows.{u, v, w, m} B S hS p hp τ hτ F) {x y : 𝒳} (φ : x ⟶ y)
-    (hφ : Flat (B.inclusion.map (p.map φ).left))
+    (hφ : AlgebraicGeometry.Flat (B.inclusion.map (p.map φ).left))
     {W : SmallEtale E (p.obj x).left.obj (contains_base B E h S hS p x)}
     {V' : SmallEtale E (p.obj y).left.obj (contains_base B E h S hS p y)}
     (a : W ⟶ (smallEtaleBaseChange E (smallEtaleBaseMorphism B E h S hS p φ)).obj V')
-    (hW : IsAffine ((SmallEtale.toScheme E _ _).obj W))
-    (hV' : IsAffine ((SmallEtale.toScheme E _ _).obj V')) :
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme E _ _).obj W))
+    (hV' : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme E _ _).obj V')) :
     Function.Bijective (pairBaseChange.{max (u + 1) v w m, u, u, u + 1, u + 1, u}
       (S := SmallEtale.commStructurePresheaf E (p.obj y).left.obj (contains_base B E h S hS p y))
       (R := SmallEtale.commStructurePresheaf E (p.obj x).left.obj (contains_base B E h S hS p x))
@@ -242,21 +245,21 @@ theorem bijective_pairBaseChange_of_isCartesianOnFlatAffineArrows
   let ℓ := (etaleIndex B E h S hS p hp x).map a
   let ψa : (etaleIndex B E h S hS p hp x).obj W ⟶ (etaleIndex B E h S hS p hp y).obj V' :=
     ℓ ≫ φ'
-  have hφ' : Flat (B.inclusion.map (p.map φ').left) := by
-    have : MorphismProperty.RespectsIso @Flat :=
+  have hφ' : AlgebraicGeometry.Flat (B.inclusion.map (p.map φ').left) := by
+    have : MorphismProperty.RespectsIso @AlgebraicGeometry.Flat :=
       MorphismProperty.IsStableUnderBaseChange.respectsIso
-    have hfst : Flat (E.inclusion.map (pullback.fst V'.obj.hom f)) :=
+    have hfst : AlgebraicGeometry.Flat (E.inclusion.map (pullback.fst V'.obj.hom f)) :=
       MorphismProperty.of_isPullback ((IsPullback.of_hasPullback V'.obj.hom f).flip.map
         E.inclusion) hφ
-    have h1 : Flat ((etaleIndexIso B E h S hS p hp x
+    have h1 : AlgebraicGeometry.Flat ((etaleIndexIso B E h S hS p hp x
         ((smallEtaleBaseChange E f).obj V')).hom ≫ E.inclusion.map (pullback.fst V'.obj.hom f)) :=
-      (MorphismProperty.cancel_left_of_respectsIso @Flat _ _).mpr hfst
+      (MorphismProperty.cancel_left_of_respectsIso @AlgebraicGeometry.Flat _ _).mpr hfst
     have h2 : B.inclusion.map (p.map φ').left ≫ (etaleIndexIso B E h S hS p hp y V').hom =
         (etaleIndexIso B E h S hS p hp x ((smallEtaleBaseChange E f).obj V')).hom ≫
           E.inclusion.map (pullback.fst V'.obj.hom f) := hbase
     rw [← h2] at h1
-    exact (MorphismProperty.cancel_right_of_respectsIso @Flat _ _).mp h1
-  have hflat : Flat (B.inclusion.map (p.map ψa).left) := by
+    exact (MorphismProperty.cancel_right_of_respectsIso @AlgebraicGeometry.Flat _ _).mp h1
+  have hflat : AlgebraicGeometry.Flat (B.inclusion.map (p.map ψa).left) := by
     have hℓ := etale_etaleIndex_map B E h S hS p hp x a
     have hc : B.inclusion.map (p.map ψa).left =
         (BigFppfOver.toScheme B S hS).map (p.map ℓ) ≫ B.inclusion.map (p.map φ').left := by
@@ -295,11 +298,11 @@ theorem hasSheafFlatBaseChangePropertyUnivLE_of_isCartesianOnFlatAffineArrows
   let G := smallEtaleBaseChange E f
   let J := SmallEtale.topology E (p.obj x).left.obj (contains_base B E h S hS p x)
   let Aff : SmallEtale E (p.obj x).left.obj (contains_base B E h S hS p x) → Prop := fun W =>
-    IsAffine ((SmallEtale.toScheme E _ _).obj W)
+    AlgebraicGeometry.IsAffine ((SmallEtale.toScheme E _ _).obj W)
   let Good : ∀ {W : SmallEtale E (p.obj x).left.obj (contains_base B E h S hS p x)}
       {V' : SmallEtale E (p.obj y).left.obj (contains_base B E h S hS p y)},
       (W ⟶ G.obj V') → Prop := fun {W V'} _ =>
-    IsAffine ((SmallEtale.toScheme E _ _).obj W) ∧ IsAffine ((SmallEtale.toScheme E _ _).obj V')
+    AlgebraicGeometry.IsAffine ((SmallEtale.toScheme E _ _).obj W) ∧ AlgebraicGeometry.IsAffine ((SmallEtale.toScheme E _ _).obj V')
   have hterm : IsTerminal (G.obj (SmallEtale.final E (p.obj y).left.obj
       (contains_base B E h S hS p y))) :=
     (SmallEtale.finalIsTerminal E _ _).isTerminalObj G
@@ -342,3 +345,4 @@ theorem hasSheafFlatBaseChangePropertyUnivLE_of_isCartesianOnFlatAffineArrows
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

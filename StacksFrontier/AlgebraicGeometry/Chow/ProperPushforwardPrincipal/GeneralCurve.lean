@@ -39,7 +39,7 @@ variable {k : Type u} [Field k]
 `p : X ⟶ ℙ¹_k`. Then the proper pushforward to `Spec k` of the principal divisor of a nonzero
 rational function on `X` vanishes. -/
 theorem properPushforward_principalDivisorCycle_eq_zero_of_properDominant_projectiveLine
-    {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X] (p : X ⟶ projectiveLine k)
+    {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] (p : X ⟶ AlgebraicGeometry.projectiveLine k)
     [IsProper p] [IsDominant p]
     (hnX : schemeDeltaDimension (fieldChowSituation k) (p ≫ projectiveLineOverField k) =
       ((1 : ℤ) : EInt))
@@ -58,9 +58,9 @@ the projective line. Then for every nonzero rational function `f` on `X`
 
   `∑_{x ∈ X} ord_x(f) · [κ(x) : k] = 0`. -/
 theorem principalDivisorDegree_eq_zero_of_properDominant_projectiveLine {X : Scheme.{u}}
-    [IsIntegral X] [IsLocallyNoetherian X] (p : X ⟶ projectiveLine k) [IsProper p] [IsDominant p]
+    [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] (p : X ⟶ AlgebraicGeometry.projectiveLine k) [IsProper p] [IsDominant p]
     (q : X ⟶ AlgebraicGeometry.Spec (.of k))
-    (hq : p ≫ (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) = q)
+    (hq : p ≫ (AlgebraicGeometry.projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) = q)
     (hdim : topologicalKrullDim X = ((1 : ℕ) : WithBot ℕ∞))
     (f : X.functionField) (hf : f ≠ 0) :
     principalDivisorDegree q f = 0 := by

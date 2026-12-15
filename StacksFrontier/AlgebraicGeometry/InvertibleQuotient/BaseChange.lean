@@ -56,8 +56,8 @@ already has the shape of a trivializing pairing.
 @[expose] public section
 
 open CategoryTheory MonoidalCategory Limits AlgebraicGeometry
-open AlgebraicGeometry.SheafOfModules (IsInvertible)
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible)
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

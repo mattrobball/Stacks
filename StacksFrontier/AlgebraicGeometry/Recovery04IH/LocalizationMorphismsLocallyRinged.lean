@@ -60,9 +60,10 @@ takes.
 * [Stacks Project, Tag 04IH](https://stacks.math.columbia.edu/tag/04IH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u v w
@@ -143,3 +144,4 @@ theorem sheafLocalizationMorphism_isLocallyRinged :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

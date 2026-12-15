@@ -94,9 +94,10 @@ lower shriek by fibrewise point resolutions of an arbitrary fibred category in
 * [Stacks Project, Tag 08QI](https://stacks.math.columbia.edu/tag/08QI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry AlgebraicTopology Opposite Simplicial
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.AlgebraicTopology Opposite Simplicial
 
 universe u v w
 
@@ -323,7 +324,7 @@ abbrev openStandardResolution : X.Opensᵒᵖ ⥤ SimplicialObject.Augmented (Co
 
 /-- The set of variables of the degree `n` term of the standard resolution of `𝒪_X(U)`. -/
 abbrev resolutionVariableIndex (U : X.Opens) (n : SimplexCategory) : Type u :=
-  (((CommAlgCat.polynomialComonad.{u, u} Λ).toFunctor.iterate n.len).obj
+  (((CategoryTheory.Functor.iterate (CommAlgCat.polynomialComonad.{u, u} Λ).toFunctor n.len)).obj
     ((openAlgebra Λ X structureMap).obj (op U)) : Type u)
 
 /-- The degree `n` term of the standard resolution of `𝒪_X(U)` is a polynomial algebra. -/
@@ -480,3 +481,4 @@ end AlgebraicGeometry.PolynomialChart
 end
 
 end
+end Stacks

@@ -96,17 +96,19 @@ of the two conditions of this file.
 * [Stacks Project, Tag 0GNC](https://stacks.math.columbia.edu/tag/0GNC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v w u
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **The span condition on the affine slice sites.**  On the slice site at an affine object of
 `𝒳`, whose terminal object is that affine object itself, a quasi-coherent module and the
@@ -119,9 +121,9 @@ def IsAffineLocallySpanned : Prop :=
   ∀ (i : AffineObjects B S hS p)
     (N : SheafOfModules.{u}
       ((ringStructureSheafCore B S hS p hp .fppf).over (affineObj B S hS p i))),
-    N.IsQuasicoherentOnSite →
-      N.IsLocallySpannedBySections (Over.mkIdTerminal (X := affineObj B S hS p i)) ∧
-        N.HasLocallySpannedRelations (Over.mkIdTerminal (X := affineObj B S hS p i))
+    (SheafOfModules.IsQuasicoherentOnSite N) →
+      (SheafOfModules.IsLocallySpannedBySections (N := N) (Over.mkIdTerminal (X := affineObj B S hS p i))) ∧
+        (SheafOfModules.HasLocallySpannedRelations (M := N) (Over.mkIdTerminal (X := affineObj B S hS p i)))
 
 /-- **Global presentations on the affine slice sites are closed under small colimits.**  A
 colimit of globally presented modules on the slice site at an affine object of `𝒳` is globally
@@ -130,8 +132,8 @@ def HasAffineColimitPresentations : Prop :=
   ∀ (K : Type u) [Category.{u} K] (i : AffineObjects B S hS p)
     (D : K ⥤ SheafOfModules.{u}
       ((ringStructureSheafCore B S hS p hp .fppf).over (affineObj B S hS p i)))
-    (c : Cocone D), IsColimit c → (∀ k, (D.obj k).HasGlobalPresentation) →
-      c.pt.HasGlobalPresentation
+    (c : Cocone D), IsColimit c → (∀ k, (SheafOfModules.HasGlobalPresentation (D.obj k))) →
+      (SheafOfModules.HasGlobalPresentation c.pt)
 
 /-- **The closure condition follows from the span condition together with quasi-coherence of the
 colimit.**  The span condition makes every quasi-coherent module on the slice site at an affine
@@ -144,8 +146,8 @@ theorem hasAffineColimitPresentations_of_isAffineLocallySpanned
     (hqc : ∀ (K : Type u) [Category.{u} K] (i : AffineObjects B S hS p)
       (D : K ⥤ SheafOfModules.{u}
         ((ringStructureSheafCore B S hS p hp .fppf).over (affineObj B S hS p i)))
-      (c : Cocone D), IsColimit c → (∀ k, (D.obj k).HasGlobalPresentation) →
-        c.pt.IsQuasicoherentOnSite) :
+      (c : Cocone D), IsColimit c → (∀ k, (SheafOfModules.HasGlobalPresentation (D.obj k))) →
+        (SheafOfModules.IsQuasicoherentOnSite c.pt)) :
     HasAffineColimitPresentations B S hS p hp := by
   intro K _ i D c hc hD
   have h := hspan i c.pt (hqc K i D c hc hD)
@@ -219,7 +221,7 @@ theorem inclusion_preservesColimits
 section SmallSite
 
 variable {𝒴 : Type u} [Category.{u} 𝒴] (q : 𝒴 ⥤ BigFppfOver B S hS)
-  (hq : q.IsFiberedInGroupoids)
+  (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
 
 /-- **Quasi-coherent modules on a category fibred in groupoids whose objects form a `Type u`
 have all colimits.**  This is
@@ -252,3 +254,4 @@ end SmallSite
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

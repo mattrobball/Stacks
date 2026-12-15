@@ -46,6 +46,7 @@ of `A / fA` is the content of `U₀Open_eq_puncturedSpectrumOpen` and uses `f �
 * [Stacks Project, Tag 0BLF](https://stacks.math.columbia.edu/tag/0BLF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace
@@ -53,6 +54,7 @@ open CategoryTheory TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The standing data of the local Lefschetz situation: a Noetherian local ring `A` together
 with an element `f` of its maximal ideal. -/
@@ -103,23 +105,23 @@ instance quotientMap_isLocalHom : IsLocalHom (Ideal.Quotient.mk S.principalIdeal
     Ideal.Quotient.mk_surjective
 
 /-- The affine scheme `X = Spec A`. -/
-abbrev X : Scheme.{u} :=
-  Spec (.of S.A)
+abbrev X : AlgebraicGeometry.Scheme.{u} :=
+  AlgebraicGeometry.Spec (.of S.A)
 
 /-- The closed subscheme `X₀ = Spec (A / fA)`. -/
-abbrev X₀ : Scheme.{u} :=
-  Spec (.of S.quotientRing)
+abbrev X₀ : AlgebraicGeometry.Scheme.{u} :=
+  AlgebraicGeometry.Spec (.of S.quotientRing)
 
 /-- The closed immersion `X₀ ⟶ X` induced by the quotient map `A ⟶ A / fA`. -/
 def X₀ToX : S.X₀ ⟶ S.X :=
-  Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk S.principalIdeal))
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk S.principalIdeal))
 
 /-- The punctured spectrum of `A`, as an open subscheme of `X`. -/
 abbrev UOpen : S.X.Opens :=
   Stacks.Divisors.puncturedSpectrum S.A
 
 /-- The punctured spectrum `U = X ∖ {𝔪}`. -/
-abbrev U : Scheme.{u} :=
+abbrev U : AlgebraicGeometry.Scheme.{u} :=
   S.UOpen.toScheme
 
 /-- The inverse image in `X₀` of the punctured spectrum of `A`. It is the punctured spectrum
@@ -142,7 +144,7 @@ lemma U₀Open_eq_puncturedSpectrumOpen :
     (Ideal.Quotient.mk S.principalIdeal) Ideal.Quotient.mk_surjective).eq_iff)
 
 /-- The punctured spectrum `U₀ = X₀ ∖ {𝔪}` of `A / fA`. -/
-abbrev U₀ : Scheme.{u} :=
+abbrev U₀ : AlgebraicGeometry.Scheme.{u} :=
   S.U₀Open.toScheme
 
 /-- The morphism `U₀ ⟶ U` of punctured spectra induced by `A ⟶ A / fA`. -/
@@ -152,15 +154,16 @@ def U₀ToU : S.U₀ ⟶ S.U :=
 /-- The morphism of punctured spectra commutes with the two open immersions. -/
 @[reassoc]
 lemma U₀ToU_comp_immersion : S.U₀ToU ≫ S.UOpen.ι = S.U₀Open.ι ≫ S.X₀ToX :=
-  morphismRestrict_ι S.X₀ToX S.UOpen
+  AlgebraicGeometry.morphismRestrict_ι S.X₀ToX S.UOpen
 
 /-- The punctured spectrum of `A / fA` is the base change of the punctured spectrum of `A`
 along `X₀ ⟶ X`. -/
 lemma isPullback_U₀ToU : IsPullback S.U₀ToU S.U₀Open.ι S.UOpen.ι S.X₀ToX :=
-  isPullback_morphismRestrict S.X₀ToX S.UOpen
+  AlgebraicGeometry.isPullback_morphismRestrict S.X₀ToX S.UOpen
 
 end LocalLefschetzSituation
 
 end AlgebraicGeometry
 
 end
+end Stacks

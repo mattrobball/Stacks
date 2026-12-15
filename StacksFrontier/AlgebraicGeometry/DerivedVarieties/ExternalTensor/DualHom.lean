@@ -75,14 +75,16 @@ needs it.
 * [Stacks Project, Tag 0G0E](https://stacks.math.columbia.edu/tag/0G0E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 open Stacks.FiniteLocallyFree Stacks.SheafOfModules.TensorStalkRingedSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.AlgebraicGeometry.ReflexiveModules AlgebraicGeometry.VectorBundleKZero
 
@@ -99,7 +101,7 @@ read on hom-sets out of the unit object: `Hom(𝒪_W ⊗ P, ℱ) ≃ Hom(𝒪_W,
 `CategoryTheory.tensorRightHomEquiv` for the pairing
 `AlgebraicGeometry.VectorBundleKZero.dualSheafExactPairing`, and the left unitor identifies
 `𝒪_W ⊗ P` with `P`. -/
-def dualTensorHomEquiv (W : Scheme.{u}) (P F : W.Modules)
+def dualTensorHomEquiv (W : AlgebraicGeometry.Scheme.{u}) (P F : W.Modules)
     (hP : IsFiniteLocallyFree.{u, u, u} (R := W.ringCatSheaf) P) :
     (P ⟶ F) ≃ (Stacks.UnitStalk.unitModule W ⟶
       Scheme.Modules.tensorObjRingedSpace W F (dualSheaf P)) :=
@@ -112,14 +114,14 @@ def dualTensorHomEquiv (W : Scheme.{u}) (P F : W.Modules)
 
 This is `AlgebraicGeometry.dualTensorHomEquiv` read through its injectivity: the images of the
 given morphism and of `0` are both zero by hypothesis, hence equal. -/
-theorem eq_zero_of_forall_hom_unit_tensor_dual_eq_zero (W : Scheme.{u}) (P F : W.Modules)
+theorem eq_zero_of_forall_hom_unit_tensor_dual_eq_zero (W : AlgebraicGeometry.Scheme.{u}) (P F : W.Modules)
     (hP : IsFiniteLocallyFree.{u, u, u} (R := W.ringCatSheaf) P)
     (hvan : ∀ s : Stacks.UnitStalk.unitModule W ⟶
       Scheme.Modules.tensorObjRingedSpace W F (dualSheaf P), s = 0)
     (q : P ⟶ F) : q = 0 :=
   eq_zero_of_equiv_of_forall_eq_zero (dualTensorHomEquiv W P F hP) hvan q
 
-variable {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- **`Hom(ℰ ⊠ 𝒢, ℱ) ≃ Γ(X ×_S Y, ℱ ⊗ (ℰ^∨ ⊠ 𝒢^∨))`** for finite locally free `ℰ` and `𝒢`.
 
@@ -169,7 +171,7 @@ It is what makes the passage to duals in
 `AlgebraicGeometry.eq_zero_of_forall_hom_unit_tensor_externalTensorProduct_dual_eq_zero`
 harmless: the box of the two duals is again a box of two finite locally free modules, so the
 display of [Stacks, Tag 0G0E] applies to it. -/
-theorem isFiniteLocallyFree_dualSheaf' {W : Scheme.{u}} (P : W.Modules)
+theorem isFiniteLocallyFree_dualSheaf' {W : AlgebraicGeometry.Scheme.{u}} (P : W.Modules)
     (hP : IsFiniteLocallyFree.{u, u, u} (R := W.ringCatSheaf) P) :
     IsFiniteLocallyFree.{u, u, u} (R := W.ringCatSheaf) (dualSheaf P) :=
   (isFiniteLocallyFree_iff_algebraicGeometry (dualSheaf P)).2
@@ -179,3 +181,4 @@ theorem isFiniteLocallyFree_dualSheaf' {W : Scheme.{u}} (P : W.Modules)
 end AlgebraicGeometry
 
 end
+end Stacks

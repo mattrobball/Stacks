@@ -39,10 +39,11 @@ polynomial over `C'`.
 * [Stacks Project, Tag 03BK](https://stacks.math.columbia.edu/tag/03BK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
-open scoped TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
+open scoped _root_.TensorProduct
 
 noncomputable section
 
@@ -463,7 +464,7 @@ private theorem exists_pow_eq_map_of_det_idempotents {R T U : Type u} {ι : Type
       ProjectiveDeterminant.det (Algebra.lmul T U y)) (hy : y = algebraMap T U x)
     (hrank : ∀ i (q : PrimeSpectrum T), ψ (d i) ∉ q.asIdeal → Module.rankAtStalk U q = r i) :
     ∃ (n : ℕ) (_ : 0 < n) (q : R), ψ q = x ^ n := by
-  refine ψ.exists_pow_eq_map_of_idempotents x r d p hsum hid hrpos fun i ↦ ?_
+  refine (RingHom.exists_pow_eq_map_of_idempotents ψ x r d p hsum hid hrpos) fun i ↦ ?_
   calc
     ψ (d i) * ψ p = ψ (d i) *
         ProjectiveDeterminant.det (Algebra.lmul T U (algebraMap T U x)) := by rw [hp, hy]
@@ -598,3 +599,4 @@ end AlgebraicGeometry.GroupoidScheme
 end
 
 end
+end Stacks

@@ -48,10 +48,11 @@ statement here takes both hypotheses in the spellings the rest of the library us
 * [Stacks Project, Tag 08M9](https://stacks.math.columbia.edu/tag/08M9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.SheafOfModules.FlatSquareZero (ringMap)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
@@ -134,3 +135,4 @@ theorem isFlat_iff_isIso_canonicalMap_of_isStrict
 end Deformation.ToposThickening
 
 end
+end Stacks

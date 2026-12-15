@@ -109,18 +109,18 @@ carried along by `g⁻¹` and then read in the sectionwise commutative ring obje
 inverse-image sheaf of commutative rings by
 `Stacks.Sheaves.inverseImage_map_evalSystemHom_pullback`. -/
 theorem inverseImagePullbackCoordinates_comp_evalSystemHom
-    (hι : ι ≫ CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf K O) c κ P =
-      ι ≫ CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf K O) κ ν) :
+    (hι : ι ≫ CategoryTheory.CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf K O) c κ P =
+      ι ≫ CategoryTheory.CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf K O) κ ν) :
     inverseImagePullbackCoordinates f O κ ι ≫
-        CommRingObj.evalSystemHom
+        CategoryTheory.CommRingObj.evalSystemHom
           (Stacks.underlyingRingSheaf J (pullbackCommRingSheaf J f.inverseImage O)) c₁ κ P =
       inverseImagePullbackCoordinates f O κ ι ≫
-        CommRingObj.zeroSystemHom
+        CategoryTheory.CommRingObj.zeroSystemHom
           (Stacks.underlyingRingSheaf J (pullbackCommRingSheaf J f.inverseImage O)) κ ν := by
   have hmap : f.inverseImage.map ι ≫ f.inverseImage.map
-        (CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf K O) c κ P) =
+        (CategoryTheory.CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf K O) c κ P) =
       f.inverseImage.map ι ≫ f.inverseImage.map
-        (CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf K O) κ ν) :=
+        (CategoryTheory.CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf K O) κ ν) :=
     ((f.inverseImage.map_comp _ _).symm.trans (congrArg f.inverseImage.map hι)).trans
       (f.inverseImage.map_comp _ _)
   simp only [inverseImagePullbackCoordinates]
@@ -148,8 +148,8 @@ enters twice — once to make the mapped fork a fork
 (`CategoryTheory.Limits.isLimitForkMapOfIsLimit`), and once to make the two power comparisons
 isomorphisms, which is where finiteness of `κ` and `ν` is used. -/
 def isLimitForkInverseImage
-    (hι : ι ≫ CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf K O) c κ P =
-      ι ≫ CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf K O) κ ν)
+    (hι : ι ≫ CategoryTheory.CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf K O) c κ P =
+      ι ≫ CategoryTheory.CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf K O) κ ν)
     (hs : IsLimit (Fork.ofι ι hι)) :
     IsLimit (Fork.ofι (inverseImagePullbackCoordinates f O κ ι)
       (inverseImagePullbackCoordinates_comp_evalSystemHom f O κ ι c c₁ hc₁ P hι)) := by
@@ -182,10 +182,10 @@ theorem inverseImageCoordinates_eq :
 
 variable
   (hc' : ∀ r, c' r = c₁ r ≫ PolynomialSystem.underlyingMap α)
-  {t : Limits.Fork (CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf J O') c' κ P)
-    (CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf J O') κ ν)} (ht : IsLimit t)
-  (hι : ι ≫ CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf K O) c κ P =
-    ι ≫ CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf K O) κ ν)
+  {t : Limits.Fork (CategoryTheory.CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf J O') c' κ P)
+    (CategoryTheory.CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf J O') κ ν)} (ht : IsLimit t)
+  (hι : ι ≫ CategoryTheory.CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf K O) c κ P =
+    ι ≫ CategoryTheory.CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf K O) κ ν)
 
 omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)]
   [K.HasSheafCompose (forget₂ CommRingCat RingCat)] in
@@ -245,7 +245,7 @@ theorem exists_pullbackCoefficients :
         Stacks.underlyingRingSheaf J (pullbackCommRingSheaf J f.inverseImage O)),
       ∀ r, d r = Functor.LaxMonoidal.ε f.inverseImage ≫ f.inverseImage.map (c r) := by
   rw [← commRingObjObj_eq_sheafCommRingObj J f.inverseImage O]
-  exact ⟨(f.inverseImage.mapGlobalRingHom (Stacks.underlyingRingSheaf K O)).comp c,
+  exact ⟨((CategoryTheory.Functor.mapGlobalRingHom f.inverseImage (Stacks.underlyingRingSheaf K O))).comp c,
     fun _ => rfl⟩
 
 variable {O' : Sheaf J CommRingCat.{w}}
@@ -271,10 +271,10 @@ global sections.  It is not asserted to be an isomorphism; see the module docume
 theorem existsUnique_hom_comp_forkι
     (hc' : ∀ r, c' r = (Functor.LaxMonoidal.ε f.inverseImage ≫ f.inverseImage.map (c r)) ≫
       PolynomialSystem.underlyingMap α)
-    {t : Limits.Fork (CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf J O') c' κ P)
-      (CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf J O') κ ν)} (ht : IsLimit t)
-    (hι : ι ≫ CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf K O) c κ P =
-      ι ≫ CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf K O) κ ν) :
+    {t : Limits.Fork (CategoryTheory.CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf J O') c' κ P)
+      (CategoryTheory.CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf J O') κ ν)} (ht : IsLimit t)
+    (hι : ι ≫ CategoryTheory.CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf K O) c κ P =
+      ι ≫ CategoryTheory.CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf K O) κ ν) :
     ∃! m : f.inverseImage.obj H ⟶ t.pt,
       m ≫ Limits.Fork.ι t = inverseImageCoordinates f O α κ ι := by
   obtain ⟨d, hd⟩ := exists_pullbackCoefficients f O c

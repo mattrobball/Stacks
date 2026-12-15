@@ -59,14 +59,16 @@ flat one, which gives the Kunneth spectral sequence of a pair of filtered comple
 * [The Stacks Project, Tag 0H7Y](https://stacks.math.columbia.edu/tag/0H7Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory Opposite
 
 open scoped TensorProduct
 
 namespace CochainComplex.Kunneth
+open scoped _root_.CochainComplex
 
 universe u v
 
@@ -83,7 +85,7 @@ private lemma isZero_page_succ (R : Type u) [CommRing R]
 /-- A finite filtration on a complex is finite in every cohomological degree. -/
 private lemma degreewiseFinite_of_finite (R : Type u) [CommRing R]
     (T : FilteredObject (CochainComplex (ModuleCat.{u} R) ℤ) ℤᵒᵖ)
-    (hT : T.filtration.IsFinite) : T.filtration.IsDegreewiseFinite := by
+    (hT : (CategoryTheory.Filtration.IsFinite T.filtration)) : (CategoryTheory.Filtration.IsDegreewiseFinite T.filtration) := by
   obtain ⟨a, ha⟩ := hT.exists_isIso_ι
   obtain ⟨b, hb⟩ := hT.exists_isZero_obj
   intro n
@@ -108,7 +110,7 @@ finite, the differentials eventually vanish, and the stable cycles and boundarie
 of the cycles and boundaries. -/
 private lemma finite_filtration_consequences (R : Type u) [CommRing R]
     (T : FilteredObject (CochainComplex (ModuleCat.{u} R) ℤ) ℤᵒᵖ)
-    (hT : T.filtration.IsFinite)
+    (hT : (CategoryTheory.Filtration.IsFinite T.filtration))
     (F : ∀ (_p n : ℤ), Subobject (T.X.X n))
     (hF : ∀ p n : ℤ, F p n = Subobject.mk ((T.filtration.ι.app (op p)).f n))
     (Z : ∀ (_r _p n : ℤ), Subobject (T.X.X n))
@@ -342,13 +344,13 @@ private lemma cochain_tensor_zero
 
 /-- The convolution of two finite filtrations is finite. -/
 private lemma tensorConvolution_isFinite
-    (hK : K.filtration.IsFinite) (hL : L.filtration.IsFinite) :
-    (tensorConvolution K L).filtration.IsFinite := by
+    (hK : (CategoryTheory.Filtration.IsFinite K.filtration)) (hL : (CategoryTheory.Filtration.IsFinite L.filtration)) :
+    (CategoryTheory.Filtration.IsFinite (tensorConvolution K L).filtration) := by
   obtain ⟨a, ha⟩ := hK.exists_isIso_ι
   obtain ⟨b, hb⟩ := hL.exists_isIso_ι
   obtain ⟨c, hc⟩ := hK.exists_isZero_obj
   obtain ⟨d, hd⟩ := hL.exists_isZero_obj
-  refine Filtration.IsFinite.of_exists ?_ ?_
+  refine CategoryTheory.Filtration.IsFinite.of_exists ?_ ?_
   · refine ⟨a + b, ?_⟩
     have : IsIso (L.filtration.ι.app (op (a + b - a))) := by
       rw [add_sub_cancel_left]
@@ -400,7 +402,7 @@ private lemma exists_filteredComplex_spectralSequence
       (∀ n p : ℤ, FH n p =
         imageSubobject (HomologicalComplex.homologyMap (T.filtration.ι.app (op p)) n)) ∧
       (∀ p q : ℤ, Nonempty ((E.page 1 (by omega)).X (p, q) ≅
-        ((FilteredObject.gr p).obj T).homology (p + q))) := by
+        ((CategoryTheory.FilteredObject.gr p).obj T).homology (p + q))) := by
   have hF : ∀ p n : ℤ, CochainComplex.filtrationSubobject T p n =
       Subobject.mk ((T.filtration.ι.app (op p)).f n) := fun _ _ => rfl
   obtain ⟨e, -, -, -, -, hone⟩ :=
@@ -472,16 +474,16 @@ private lemma cochain_tensorHom_mono
 
 /-- A tensor product is acyclic if its right factor is acyclic and its left factor is K-flat. -/
 private lemma acyclic_tensor_of_kFlat_left
-    (P Q : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat) (hQ : Q.Acyclic) :
+    (P Q : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) (hQ : Q.Acyclic) :
     (P ⊗ Q).Acyclic := by
   obtain ⟨s, _⟩ := TotalTensorComplex.cochainComplex_symmetricMonoidalCategory R
   let := s
-  exact (hP Q hQ).of_iso (β_ Q P)
+  exact (Stacks.HomologicalComplex.Acyclic.of_iso (h := (hP Q hQ)) (β_ Q P))
 
 /-- Tensoring on the right by a K-flat complex preserves quasi-isomorphisms. -/
 private lemma quasiIso_tensor_id_of_kFlat
     {P Q : CochainComplex (ModuleCat.{u} R) ℤ} (f : P ⟶ Q) [QuasiIso f]
-    (S : CochainComplex (ModuleCat.{u} R) ℤ) (hS : S.KFlat) :
+    (S : CochainComplex (ModuleCat.{u} R) ℤ) (hS : (Stacks.CochainComplex.KFlat S)) :
     QuasiIso (f ⊗ₘ 𝟙 S) := by
   have hf := (HomotopyCategory.quotient_map_mem_quasiIso_iff f).mpr ‹QuasiIso f›
   have h := CochainComplex.KFlat.kFlat_tright_preserves_quasiIso S hS
@@ -494,7 +496,7 @@ private lemma quasiIso_tensor_id_of_kFlat
 
 /-- Tensoring on the left by a K-flat complex preserves quasi-isomorphisms. -/
 private lemma quasiIso_id_tensor_of_kFlat
-    (S : CochainComplex (ModuleCat.{u} R) ℤ) (hS : S.KFlat)
+    (S : CochainComplex (ModuleCat.{u} R) ℤ) (hS : (Stacks.CochainComplex.KFlat S))
     {P Q : CochainComplex (ModuleCat.{u} R) ℤ} (f : P ⟶ Q) [QuasiIso f] :
     QuasiIso (𝟙 S ⊗ₘ f) := by
   obtain ⟨s, _⟩ := TotalTensorComplex.cochainComplex_symmetricMonoidalCategory R
@@ -538,7 +540,7 @@ complexes are K-flat. -/
 private lemma quasiIso_tensorHom_of_kFlat
     {P Q S T : CochainComplex (ModuleCat.{u} R) ℤ}
     (f : P ⟶ Q) (g : S ⟶ T) [QuasiIso f] [QuasiIso g]
-    (hS : S.KFlat) (hQ : Q.KFlat) : QuasiIso (f ⊗ₘ g) := by
+    (hS : (Stacks.CochainComplex.KFlat S)) (hQ : (Stacks.CochainComplex.KFlat Q)) : QuasiIso (f ⊗ₘ g) := by
   have := quasiIso_tensor_id_of_kFlat f S hS
   have := quasiIso_id_tensor_of_kFlat Q hQ g
   have heq : f ⊗ₘ g = (f ⊗ₘ 𝟙 S) ≫ (𝟙 Q ⊗ₘ g) := by
@@ -548,8 +550,8 @@ private lemma quasiIso_tensorHom_of_kFlat
 
 /-- A tensor product of filtration steps above the sum of the acyclicity bounds is acyclic. -/
 private lemma tensor_steps_acyclic_of_add_lt
-    (hkK : ∀ i : ℤ, (K.filtration.obj (op i)).KFlat)
-    (hkL : ∀ j : ℤ, (L.filtration.obj (op j)).KFlat)
+    (hkK : ∀ i : ℤ, (Stacks.CochainComplex.KFlat (K.filtration.obj (op i))))
+    (hkL : ∀ j : ℤ, (Stacks.CochainComplex.KFlat (L.filtration.obj (op j))))
     (b c : ℤ)
     (hK : ∀ i : ℤ, b < i → (K.filtration.obj (op i)).Acyclic)
     (hL : ∀ j : ℤ, c < j → (L.filtration.obj (op j)).Acyclic)
@@ -564,14 +566,14 @@ private lemma imageSubobject_acyclic_of_mono
     {P Q : CochainComplex (ModuleCat.{u} R) ℤ}
     (f : P ⟶ Q) [Mono f] (hP : P.Acyclic) :
     (imageSubobject f : CochainComplex (ModuleCat R) ℤ).Acyclic :=
-  hP.of_iso ((imageMonoIsoSource f).symm ≪≫ (imageSubobjectIso f).symm)
+  (Stacks.HomologicalComplex.Acyclic.of_iso (h := hP) ((imageMonoIsoSource f).symm ≪≫ (imageSubobjectIso f).symm))
 
 /-- The one-term intervals in the convolution construction are acyclic above the sum bound. -/
 private lemma tensor_steps_image_acyclic_of_add_lt
     (hflatK : ∀ n : ℤ, Module.Flat R (K.X.X n))
     (hflatL : ∀ j n : ℤ, Module.Flat R ((L.filtration.obj (op j)).X n))
-    (hkK : ∀ i : ℤ, (K.filtration.obj (op i)).KFlat)
-    (hkL : ∀ j : ℤ, (L.filtration.obj (op j)).KFlat)
+    (hkK : ∀ i : ℤ, (Stacks.CochainComplex.KFlat (K.filtration.obj (op i))))
+    (hkL : ∀ j : ℤ, (Stacks.CochainComplex.KFlat (L.filtration.obj (op j))))
     (b c : ℤ)
     (hK : ∀ i : ℤ, b < i → (K.filtration.obj (op i)).Acyclic)
     (hL : ∀ j : ℤ, c < j → (L.filtration.obj (op j)).Acyclic)
@@ -592,14 +594,14 @@ private lemma quasiIso_filtration_map_of_quasiIso_ι
     [QuasiIso (F.ι.app (op i))] [QuasiIso (F.ι.app (op j))] :
     QuasiIso (F.diagram.map (homOfLE hij).op) := by
   have : QuasiIso (F.diagram.map (homOfLE hij).op ≫ F.ι.app (op i)) := by
-    rw [Filtration.diagram_map_comp_ι_app]
+    rw [CategoryTheory.Filtration.diagram_map_comp_ι_app]
     infer_instance
   exact quasiIso_of_comp_right _ (F.ι.app (op i))
 
 /-- The central one-term interval computes the total tensor product below the sum bound. -/
 private lemma tensor_steps_quasiIso_of_lt
-    (hkK : K.X.KFlat)
-    (hkL : ∀ j : ℤ, (L.filtration.obj (op j)).KFlat)
+    (hkK : (Stacks.CochainComplex.KFlat K.X))
+    (hkL : ∀ j : ℤ, (Stacks.CochainComplex.KFlat (L.filtration.obj (op j))))
     (a c : ℤ)
     (hK : ∀ i : ℤ, i < a → QuasiIso (K.filtration.ι.app (op i)))
     (hL : ∀ j : ℤ, j < c → QuasiIso (L.filtration.ι.app (op j)))
@@ -637,7 +639,7 @@ private lemma acyclic_of_isColimit
 private lemma mono_filtration_diagram_map {C : Type*} [Category C] [Abelian C]
     {X : CochainComplex C ℤ} (F : Filtration X ℤᵒᵖ) {i j : ℤ} (hij : i ≤ j) :
     Mono (F.diagram.map (homOfLE hij).op) :=
-  mono_of_mono_fac (Filtration.diagram_map_comp_ι_app F _)
+  mono_of_mono_fac (CategoryTheory.Filtration.diagram_map_comp_ι_app F _)
 
 /-- Degreewise, a monomorphism of complexes of modules and its cokernel map are exact. -/
 private lemma exact_cokernel_f {P Q : CochainComplex (ModuleCat.{u} R) ℤ} (f : P ⟶ Q) [Mono f]
@@ -654,7 +656,7 @@ private lemma exact_cokernel_f {P Q : CochainComplex (ModuleCat.{u} R) ℤ} (f :
 /-- The inclusion of one filtration step into its predecessor stays monic after tensoring
 with any module when the corresponding graded piece is flat. -/
 private lemma lTensor_filtration_step_injective
-    (hflat : ∀ i n : ℤ, Module.Flat R (((FilteredObject.gr i).obj K).X n))
+    (hflat : ∀ i n : ℤ, Module.Flat R (((CategoryTheory.FilteredObject.gr i).obj K).X n))
     (i n : ℤ) (M : Type*) [AddCommGroup M] [Module R M] :
     Function.Injective ((((K.filtration.diagram.map
       (homOfLE (Int.le_add_one le_rfl) : i ⟶ i + 1).op).f n).hom).lTensor M) := by
@@ -667,7 +669,7 @@ private lemma lTensor_filtration_step_injective
 
 /-- Every finite composite of the step inclusions stays monic after tensoring. -/
 private lemma lTensor_filtration_map_injective
-    (hflat : ∀ i n : ℤ, Module.Flat R (((FilteredObject.gr i).obj K).X n))
+    (hflat : ∀ i n : ℤ, Module.Flat R (((CategoryTheory.FilteredObject.gr i).obj K).X n))
     (n : ℤ) (M : Type*) [AddCommGroup M] [Module R M]
     {i j : ℤ} (hij : i ≤ j) :
     Function.Injective ((((K.filtration.diagram.map (homOfLE hij).op).f n).hom).lTensor M) := by
@@ -704,7 +706,7 @@ private lemma flat_of_exact_of_rTensor_injective
 /-- Quotients of two filtration steps have flat terms when all steps and graded pieces do. -/
 private lemma flat_cokernel_filtration_map
     (hflat : ∀ i n : ℤ, Module.Flat R ((K.filtration.obj (op i)).X n))
-    (hgr : ∀ i n : ℤ, Module.Flat R (((FilteredObject.gr i).obj K).X n))
+    (hgr : ∀ i n : ℤ, Module.Flat R (((CategoryTheory.FilteredObject.gr i).obj K).X n))
     {i j : ℤ} (hij : i ≤ j) (n : ℤ) :
     Module.Flat R ((cokernel (K.filtration.diagram.map (homOfLE hij).op)).X n) := by
   let f := K.filtration.diagram.map (homOfLE hij).op
@@ -944,7 +946,7 @@ private lemma shortExact_inf_biprod_sup {X : A} (P Q : Subobject X) :
     apply biprod.hom_ext <;> simp
   · rw [epi_iff_surjective_up_to_refinements]
     intro T y
-    obtain ⟨T', z, hz, β, γ, fac⟩ := Subobject.exists_refinement_of_factors_sup
+    obtain ⟨T', z, hz, β, γ, fac⟩ := CategoryTheory.Subobject.exists_refinement_of_factors_sup
       (y ≫ (P ⊔ Q).arrow) (Subobject.factors_comp_arrow y)
     refine ⟨T', z, hz, biprod.lift β γ, ?_⟩
     apply (cancel_mono (P ⊔ Q).arrow).mp
@@ -1095,7 +1097,7 @@ private lemma cochain_tensor_isPullback
 private lemma tensorStepImage_inf
     (hK : ∀ n, Module.Flat R (K.X.X n))
     (hFK : ∀ i n, Module.Flat R ((K.filtration.obj (op i)).X n))
-    (hgrK : ∀ i n, Module.Flat R (((FilteredObject.gr i).obj K).X n))
+    (hgrK : ∀ i n, Module.Flat R (((CategoryTheory.FilteredObject.gr i).obj K).X n))
     (hFL : ∀ j n, Module.Flat R ((L.filtration.obj (op j)).X n))
     (i j k l : ℤ) (hki : k ≤ i) (hlj : l ≤ j) :
     imageSubobject (K.filtration.ι.app (op k) ⊗ₘ L.filtration.ι.app (op j)) ⊓
@@ -1117,7 +1119,7 @@ private lemma tensorStepImage_inf
   have heq := congrArg (Subobject.map m).obj (mk_inf_eq_of_isPullback h)
   rw [Subobject.inf_map] at heq
   simp only [Subobject.map_mk, f, g, m, tensorHom_comp_tensorHom,
-    Category.id_comp, Category.comp_id, Filtration.diagram_map_comp_ι_app] at heq
+    Category.id_comp, Category.comp_id, CategoryTheory.Filtration.diagram_map_comp_ι_app] at heq
   have (a b : ℤ) : Mono (K.filtration.ι.app (op a) ⊗ₘ L.filtration.ι.app (op b)) :=
     cochain_tensorHom_mono _ _ hK (hFL b)
   simpa only [imageSubobject_mono] using heq
@@ -1131,7 +1133,7 @@ private lemma tensorStepImage_antitone {i j k l : ℤ} (hki : k ≤ i) (hlj : l 
         L.filtration.diagram.map (homOfLE hlj).op) ≫
         (K.filtration.ι.app (op k) ⊗ₘ L.filtration.ι.app (op l)) =
       K.filtration.ι.app (op i) ⊗ₘ L.filtration.ι.app (op j) := by
-    simp only [tensorHom_comp_tensorHom, Filtration.diagram_map_comp_ι_app]
+    simp only [tensorHom_comp_tensorHom, CategoryTheory.Filtration.diagram_map_comp_ι_app]
   rw [← heq]
   exact imageSubobject_comp_le _ _
 
@@ -1148,7 +1150,7 @@ private lemma tensorFiltrationInterval_le_rectangle (p s t : ℤ) :
 private lemma tensorFiltrationInterval_inf_next
     (hK : ∀ n, Module.Flat R (K.X.X n))
     (hFK : ∀ i n, Module.Flat R ((K.filtration.obj (op i)).X n))
-    (hgrK : ∀ i n, Module.Flat R (((FilteredObject.gr i).obj K).X n))
+    (hgrK : ∀ i n, Module.Flat R (((CategoryTheory.FilteredObject.gr i).obj K).X n))
     (hFL : ∀ j n, Module.Flat R ((L.filtration.obj (op j)).X n))
     (p s t : ℤ) (hst : s ≤ t) :
     tensorFiltrationInterval K L p s t ⊓
@@ -1175,10 +1177,10 @@ private lemma tensorFiltrationInterval_inf_next
 private lemma tensorFiltrationInterval_acyclic_of_add_lt
     (hK : ∀ n, Module.Flat R (K.X.X n))
     (hFK : ∀ i n, Module.Flat R ((K.filtration.obj (op i)).X n))
-    (hgrK : ∀ i n, Module.Flat R (((FilteredObject.gr i).obj K).X n))
+    (hgrK : ∀ i n, Module.Flat R (((CategoryTheory.FilteredObject.gr i).obj K).X n))
     (hFL : ∀ j n, Module.Flat R ((L.filtration.obj (op j)).X n))
-    (hkK : ∀ i : ℤ, (K.filtration.obj (op i)).KFlat)
-    (hkL : ∀ j : ℤ, (L.filtration.obj (op j)).KFlat)
+    (hkK : ∀ i : ℤ, (Stacks.CochainComplex.KFlat (K.filtration.obj (op i))))
+    (hkL : ∀ j : ℤ, (Stacks.CochainComplex.KFlat (L.filtration.obj (op j))))
     (b c : ℤ)
     (haK : ∀ i : ℤ, b < i → (K.filtration.obj (op i)).Acyclic)
     (haL : ∀ j : ℤ, c < j → (L.filtration.obj (op j)).Acyclic)
@@ -1203,10 +1205,10 @@ private lemma tensorFiltrationInterval_acyclic_of_add_lt
 private lemma tensorConvolution_acyclic_of_add_lt
     (hK : ∀ n, Module.Flat R (K.X.X n))
     (hFK : ∀ i n, Module.Flat R ((K.filtration.obj (op i)).X n))
-    (hgrK : ∀ i n, Module.Flat R (((FilteredObject.gr i).obj K).X n))
+    (hgrK : ∀ i n, Module.Flat R (((CategoryTheory.FilteredObject.gr i).obj K).X n))
     (hFL : ∀ j n, Module.Flat R ((L.filtration.obj (op j)).X n))
-    (hkK : ∀ i : ℤ, (K.filtration.obj (op i)).KFlat)
-    (hkL : ∀ j : ℤ, (L.filtration.obj (op j)).KFlat)
+    (hkK : ∀ i : ℤ, (Stacks.CochainComplex.KFlat (K.filtration.obj (op i))))
+    (hkL : ∀ j : ℤ, (Stacks.CochainComplex.KFlat (L.filtration.obj (op j))))
     (b c : ℤ)
     (haK : ∀ i : ℤ, b < i → (K.filtration.obj (op i)).Acyclic)
     (haL : ∀ j : ℤ, c < j → (L.filtration.obj (op j)).Acyclic)
@@ -1322,7 +1324,7 @@ private lemma tensorFiltrationInterval_pred (p s t : ℤ) (hst : s - 1 ≤ t) :
 private lemma tensorFiltrationInterval_inf_prev
     (hK : ∀ n, Module.Flat R (K.X.X n))
     (hFK : ∀ i n, Module.Flat R ((K.filtration.obj (op i)).X n))
-    (hgrK : ∀ i n, Module.Flat R (((FilteredObject.gr i).obj K).X n))
+    (hgrK : ∀ i n, Module.Flat R (((CategoryTheory.FilteredObject.gr i).obj K).X n))
     (hFL : ∀ j n, Module.Flat R ((L.filtration.obj (op j)).X n))
     (p s t : ℤ) (hst : s ≤ t) :
     tensorFiltrationInterval K L p s t ⊓
@@ -1351,7 +1353,7 @@ private lemma tensorStepImage_quasiIso_left
     (hK : ∀ n, Module.Flat R (K.X.X n))
     (hFL : ∀ j n, Module.Flat R ((L.filtration.obj (op j)).X n))
     (i k j : ℤ) (hki : k ≤ i)
-    (hkL : (L.filtration.obj (op j)).KFlat)
+    (hkL : (Stacks.CochainComplex.KFlat (L.filtration.obj (op j))))
     [QuasiIso (K.filtration.diagram.map (homOfLE hki).op)] :
     QuasiIso (Subobject.ofLE
       (imageSubobject (K.filtration.ι.app (op i) ⊗ₘ L.filtration.ι.app (op j)))
@@ -1365,13 +1367,13 @@ private lemma tensorStepImage_quasiIso_left
     (L.filtration.obj (op j)) hkL
   apply quasiIso_ofLE_imageSubobject _ _
     (K.filtration.diagram.map (homOfLE hki).op ⊗ₘ 𝟙 _)
-  simp only [tensorHom_comp_tensorHom, Category.id_comp, Filtration.diagram_map_comp_ι_app]
+  simp only [tensorHom_comp_tensorHom, Category.id_comp, CategoryTheory.Filtration.diagram_map_comp_ι_app]
 
 private lemma tensorStepImage_quasiIso_right
     (hK : ∀ n, Module.Flat R (K.X.X n))
     (hFL : ∀ j n, Module.Flat R ((L.filtration.obj (op j)).X n))
     (i j l : ℤ) (hlj : l ≤ j)
-    (hkK : (K.filtration.obj (op i)).KFlat)
+    (hkK : (Stacks.CochainComplex.KFlat (K.filtration.obj (op i))))
     [QuasiIso (L.filtration.diagram.map (homOfLE hlj).op)] :
     QuasiIso (Subobject.ofLE
       (imageSubobject (K.filtration.ι.app (op i) ⊗ₘ L.filtration.ι.app (op j)))
@@ -1385,7 +1387,7 @@ private lemma tensorStepImage_quasiIso_right
     (L.filtration.diagram.map (homOfLE hlj).op)
   apply quasiIso_ofLE_imageSubobject _ _
     (𝟙 _ ⊗ₘ L.filtration.diagram.map (homOfLE hlj).op)
-  simp only [tensorHom_comp_tensorHom, Category.id_comp, Filtration.diagram_map_comp_ι_app]
+  simp only [tensorHom_comp_tensorHom, Category.id_comp, CategoryTheory.Filtration.diagram_map_comp_ι_app]
 
 private lemma quasiIso_sup_arrow {C : Type*} [Category C] [Abelian C]
     {X : CochainComplex C ℤ} (P Q : Subobject X)
@@ -1405,10 +1407,10 @@ private lemma quasiIso_ofLE_of_eq {C : Type*} [Category C] [Abelian C]
 private lemma tensorFiltrationInterval_quasiIso_of_lt
     (hK : ∀ n, Module.Flat R (K.X.X n))
     (hFK : ∀ i n, Module.Flat R ((K.filtration.obj (op i)).X n))
-    (hgrK : ∀ i n, Module.Flat R (((FilteredObject.gr i).obj K).X n))
+    (hgrK : ∀ i n, Module.Flat R (((CategoryTheory.FilteredObject.gr i).obj K).X n))
     (hFL : ∀ j n, Module.Flat R ((L.filtration.obj (op j)).X n))
-    (hkK : K.X.KFlat) (hkFK : ∀ i, (K.filtration.obj (op i)).KFlat)
-    (hkFL : ∀ j, (L.filtration.obj (op j)).KFlat)
+    (hkK : (Stacks.CochainComplex.KFlat K.X)) (hkFK : ∀ i, (Stacks.CochainComplex.KFlat (K.filtration.obj (op i))))
+    (hkFL : ∀ j, (Stacks.CochainComplex.KFlat (L.filtration.obj (op j))))
     (a c : ℤ)
     (hqK : ∀ i, i < a → QuasiIso (K.filtration.ι.app (op i)))
     (hqL : ∀ j, j < c → QuasiIso (L.filtration.ι.app (op j)))
@@ -1515,10 +1517,10 @@ private lemma quasiIso_iSup_of_filtered
 private lemma tensorConvolution_quasiIso_of_lt
     (hK : ∀ n, Module.Flat R (K.X.X n))
     (hFK : ∀ i n, Module.Flat R ((K.filtration.obj (op i)).X n))
-    (hgrK : ∀ i n, Module.Flat R (((FilteredObject.gr i).obj K).X n))
+    (hgrK : ∀ i n, Module.Flat R (((CategoryTheory.FilteredObject.gr i).obj K).X n))
     (hFL : ∀ j n, Module.Flat R ((L.filtration.obj (op j)).X n))
-    (hkK : K.X.KFlat) (hkFK : ∀ i, (K.filtration.obj (op i)).KFlat)
-    (hkFL : ∀ j, (L.filtration.obj (op j)).KFlat)
+    (hkK : (Stacks.CochainComplex.KFlat K.X)) (hkFK : ∀ i, (Stacks.CochainComplex.KFlat (K.filtration.obj (op i))))
+    (hkFL : ∀ j, (Stacks.CochainComplex.KFlat (L.filtration.obj (op j))))
     (a c : ℤ)
     (hqK : ∀ i, i < a → QuasiIso (K.filtration.ι.app (op i)))
     (hqL : ∀ j, j < c → QuasiIso (L.filtration.ι.app (op j)))
@@ -1830,7 +1832,7 @@ private lemma existsUnique_desc_iSup_of_interval_intersections
 
 private noncomputable abbrev tensorStepQuotient (i j : ℤ) :
     K.filtration.obj (op i) ⊗ L.filtration.obj (op j) ⟶
-      (FilteredObject.gr i).obj K ⊗ (FilteredObject.gr j).obj L :=
+      (CategoryTheory.FilteredObject.gr i).obj K ⊗ (CategoryTheory.FilteredObject.gr j).obj L :=
   cokernel.π (K.filtration.diagram.map (homOfLE (Int.le_add_one le_rfl) : i ⟶ i + 1).op) ⊗ₘ
     cokernel.π (L.filtration.diagram.map (homOfLE (Int.le_add_one le_rfl) : j ⟶ j + 1).op)
 
@@ -1889,7 +1891,7 @@ private noncomputable def tensorStepImageQuotient
     (hK : ∀ n, Module.Flat R (K.X.X n))
     (hFL : ∀ j n, Module.Flat R ((L.filtration.obj (op j)).X n)) (i j : ℤ) :
     (tensorStepImage K L i j : CochainComplex (ModuleCat R) ℤ) ⟶
-      (FilteredObject.gr i).obj K ⊗ (FilteredObject.gr j).obj L := by
+      (CategoryTheory.FilteredObject.gr i).obj K ⊗ (CategoryTheory.FilteredObject.gr j).obj L := by
   have := cochain_tensorHom_mono (K.filtration.ι.app (op i)) (L.filtration.ι.app (op j)) hK (hFL j)
   have := isIso_factorThruImageSubobject (K.filtration.ι.app (op i) ⊗ₘ L.filtration.ι.app (op j))
   exact inv (factorThruImageSubobject (K.filtration.ι.app (op i) ⊗ₘ L.filtration.ι.app (op j))) ≫
@@ -1921,7 +1923,7 @@ private lemma tensorStepImageQuotient_left
     apply (cancel_mono (tensorStepImage K L i j).arrow).mp
     simp only [Category.assoc, Subobject.ofLE_arrow, imageSubobject_arrow_comp]
     change _ = (_ ⊗ₘ 𝟙 _) ≫ (_ ⊗ₘ _)
-    rw [tensorHom_comp_tensorHom, Filtration.diagram_map_comp_ι_app, Category.id_comp]
+    rw [tensorHom_comp_tensorHom, CategoryTheory.Filtration.diagram_map_comp_ι_app, Category.id_comp]
   rw [← Category.assoc, he, Category.assoc, factor_tensorStepImageQuotient,
     tensorStepQuotient_left, comp_zero]
 
@@ -1943,7 +1945,7 @@ private lemma tensorStepImageQuotient_right
     apply (cancel_mono (tensorStepImage K L i j).arrow).mp
     simp only [Category.assoc, Subobject.ofLE_arrow, imageSubobject_arrow_comp]
     change _ = (𝟙 _ ⊗ₘ _) ≫ (_ ⊗ₘ _)
-    rw [tensorHom_comp_tensorHom, Filtration.diagram_map_comp_ι_app, Category.id_comp]
+    rw [tensorHom_comp_tensorHom, CategoryTheory.Filtration.diagram_map_comp_ι_app, Category.id_comp]
   rw [← Category.assoc, he, Category.assoc, factor_tensorStepImageQuotient,
     tensorStepQuotient_right, comp_zero]
 private lemma tensorStepImage_iSup (p : ℤ) :
@@ -2014,15 +2016,15 @@ private lemma tensorStepImageQuotient_epi
 private lemma tensorConvolution_gradedPieceIso
     (hK : ∀ n, Module.Flat R (K.X.X n))
     (hFK : ∀ i n, Module.Flat R ((K.filtration.obj (op i)).X n))
-    (hgrK : ∀ i n, Module.Flat R (((FilteredObject.gr i).obj K).X n))
+    (hgrK : ∀ i n, Module.Flat R (((CategoryTheory.FilteredObject.gr i).obj K).X n))
     (hFL : ∀ j n, Module.Flat R ((L.filtration.obj (op j)).X n)) (p : ℤ) :
-    Nonempty (((FilteredObject.gr p).obj (tensorConvolution K L)) ≅
-      ∐ fun i : ℤ => (FilteredObject.gr i).obj K ⊗
-        (FilteredObject.gr (p - i)).obj L) := by
+    Nonempty (((CategoryTheory.FilteredObject.gr p).obj (tensorConvolution K L)) ≅
+      ∐ fun i : ℤ => (CategoryTheory.FilteredObject.gr i).obj K ⊗
+        (CategoryTheory.FilteredObject.gr (p - i)).obj L) := by
   let P (i : ℤ) := tensorStepImage K L i (p - i)
   let B (i : ℤ) := tensorStepImage K L (i + 1) (p - i)
-  let G (i : ℤ) := (FilteredObject.gr i).obj K ⊗
-    (FilteredObject.gr (p - i)).obj L
+  let G (i : ℤ) := (CategoryTheory.FilteredObject.gr i).obj K ⊗
+    (CategoryTheory.FilteredObject.gr (p - i)).obj L
   have hB (i : ℤ) : B i ≤ P i := tensorStepImage_antitone K L (by omega) le_rfl
   have hB' (i : ℤ) : B i ≤ P (i + 1) := tensorStepImage_antitone K L le_rfl (by omega)
   have hcap (s t : ℤ) (hst : s ≤ t) : (Finset.Icc s t).sup P ⊓ P (t + 1) = B t := by
@@ -2079,7 +2081,7 @@ private lemma tensorConvolution_gradedPieceIso
       apply comp_cokernel_of_image_le S T hTS
       rw [Category.assoc, hf]
       change imageSubobject ((_ ⊗ₘ 𝟙 _) ≫ (_ ⊗ₘ _)) ≤ T
-      simp only [tensorHom_comp_tensorHom, Filtration.diagram_map_comp_ι_app, Category.id_comp]
+      simp only [tensorHom_comp_tensorHom, CategoryTheory.Filtration.diagram_map_comp_ι_app, Category.id_comp]
       exact tensorStepImage_le_convolution K L (p + 1) (i + 1) (p - i) (by omega)
     have hright : (K.filtration.obj (op i) ◁ L.filtration.diagram.map
         (homOfLE (Int.le_add_one le_rfl) : p - i ⟶ p - i + 1).op) ≫ (f ≫ π) = 0 := by
@@ -2087,7 +2089,7 @@ private lemma tensorConvolution_gradedPieceIso
       apply comp_cokernel_of_image_le S T hTS
       rw [Category.assoc, hf]
       change imageSubobject ((𝟙 _ ⊗ₘ _) ≫ (_ ⊗ₘ _)) ≤ T
-      simp only [tensorHom_comp_tensorHom, Filtration.diagram_map_comp_ι_app, Category.id_comp]
+      simp only [tensorHom_comp_tensorHom, CategoryTheory.Filtration.diagram_map_comp_ι_app, Category.id_comp]
       exact tensorStepImage_le_convolution K L (p + 1) i (p - i + 1) (by omega)
     obtain ⟨ψ, hψ, _⟩ := tensorStepQuotient_universal K L i (p - i) (f ≫ π) hleft hright
     refine ⟨ψ, ?_⟩
@@ -2118,12 +2120,12 @@ private lemma tensorConvolution_gradedPieceIso
 private lemma tensorConvolution_graded_homologyIso
     (hK : ∀ n, Module.Flat R (K.X.X n))
     (hFK : ∀ i n, Module.Flat R ((K.filtration.obj (op i)).X n))
-    (hgrK : ∀ i n, Module.Flat R (((FilteredObject.gr i).obj K).X n))
+    (hgrK : ∀ i n, Module.Flat R (((CategoryTheory.FilteredObject.gr i).obj K).X n))
     (hFL : ∀ j n, Module.Flat R ((L.filtration.obj (op j)).X n)) (p q : ℤ) :
-    Nonempty ((((FilteredObject.gr p).obj (tensorConvolution K L)).homology (p + q)) ≅
+    Nonempty ((((CategoryTheory.FilteredObject.gr p).obj (tensorConvolution K L)).homology (p + q)) ≅
       ∐ fun ij : {ij : ℤ × ℤ // ij.1 + ij.2 = p} =>
-        (((FilteredObject.gr ij.val.1).obj K) ⊗
-          ((FilteredObject.gr ij.val.2).obj L)).homology (p + q)) := by
+        (((CategoryTheory.FilteredObject.gr ij.val.1).obj K) ⊗
+          ((CategoryTheory.FilteredObject.gr ij.val.2).obj L)).homology (p + q)) := by
   obtain ⟨e⟩ := tensorConvolution_gradedPieceIso K L hK hFK hgrK hFL p
   let ei : ℤ ≃ {ij : ℤ × ℤ // ij.1 + ij.2 = p} :=
     { toFun i := ⟨(i, p - i), by omega⟩
@@ -2131,11 +2133,11 @@ private lemma tensorConvolution_graded_homologyIso
       left_inv _ := rfl
       right_inv ij := by ext <;> dsimp ; have := ij.property ; omega }
   exact ⟨(HomologicalComplex.homologyFunctor _ _ (p + q)).mapIso e ≪≫
-    homologyCoproductIso (fun i : ℤ => (FilteredObject.gr i).obj K ⊗
-      (FilteredObject.gr (p - i)).obj L) (p + q) ≪≫
+    homologyCoproductIso (fun i : ℤ => (CategoryTheory.FilteredObject.gr i).obj K ⊗
+      (CategoryTheory.FilteredObject.gr (p - i)).obj L) (p + q) ≪≫
     Limits.Sigma.reindex ei (fun ij =>
-      (((FilteredObject.gr ij.val.1).obj K) ⊗
-        ((FilteredObject.gr ij.val.2).obj L)).homology (p + q))⟩
+      (((CategoryTheory.FilteredObject.gr ij.val.1).obj K) ⊗
+        ((CategoryTheory.FilteredObject.gr ij.val.2).obj L)).homology (p + q))⟩
 
 /-- For decreasingly filtered complexes `K` and `L` satisfying the flatness and K-flatness
 assumptions of the Künneth construction, there is a convolution-filtered tensor product `T` and an
@@ -2150,15 +2152,15 @@ public theorem exists_kunneth_convolution_spectral_sequence
     (hflatK :
       (∀ n : ℤ, Module.Flat R (K.X.X n)) ∧
       (∀ i n : ℤ, Module.Flat R ((K.filtration.obj (op i)).X n)) ∧
-      (∀ i n : ℤ, Module.Flat R (((FilteredObject.gr i).obj K).X n)))
+      (∀ i n : ℤ, Module.Flat R (((CategoryTheory.FilteredObject.gr i).obj K).X n)))
     (hflatL :
       (∀ n : ℤ, Module.Flat R (L.X.X n)) ∧
       (∀ i n : ℤ, Module.Flat R ((L.filtration.obj (op i)).X n)) ∧
-      (∀ i n : ℤ, Module.Flat R (((FilteredObject.gr i).obj L).X n)))
-    (hkflatK : K.X.KFlat ∧ (∀ i : ℤ, (K.filtration.obj (op i)).KFlat) ∧
-      (∀ i : ℤ, ((FilteredObject.gr i).obj K).KFlat))
-    (hkflatL : L.X.KFlat ∧ (∀ i : ℤ, (L.filtration.obj (op i)).KFlat) ∧
-      (∀ i : ℤ, ((FilteredObject.gr i).obj L).KFlat)) :
+      (∀ i n : ℤ, Module.Flat R (((CategoryTheory.FilteredObject.gr i).obj L).X n)))
+    (hkflatK : (Stacks.CochainComplex.KFlat K.X) ∧ (∀ i : ℤ, (Stacks.CochainComplex.KFlat (K.filtration.obj (op i)))) ∧
+      (∀ i : ℤ, (Stacks.CochainComplex.KFlat ((CategoryTheory.FilteredObject.gr i).obj K))))
+    (hkflatL : (Stacks.CochainComplex.KFlat L.X) ∧ (∀ i : ℤ, (Stacks.CochainComplex.KFlat (L.filtration.obj (op i)))) ∧
+      (∀ i : ℤ, (Stacks.CochainComplex.KFlat ((CategoryTheory.FilteredObject.gr i).obj L)))) :
     ∃ (T : FilteredObject (CochainComplex (ModuleCat.{u} R) ℤ) ℤᵒᵖ)
       (eT : K.X ⊗ L.X ≅ T.X),
       (∀ p n : ℤ, ∀ Q : Subobject (T.X.X n),
@@ -2182,9 +2184,9 @@ public theorem exists_kunneth_convolution_spectral_sequence
         imageSubobject (HomologicalComplex.homologyMap (T.filtration.ι.app (op p)) n)) ∧
       (∀ p q : ℤ, Nonempty ((E.page 1 (by omega)).X (p, q) ≅
         ∐ fun ij : {ij : ℤ × ℤ // ij.1 + ij.2 = p} ↦
-          (((FilteredObject.gr ij.val.1).obj K) ⊗
-            ((FilteredObject.gr ij.val.2).obj L)).homology (p + q))) ∧
-      (((K.filtration.IsFinite ∧ L.filtration.IsFinite) ∨
+          (((CategoryTheory.FilteredObject.gr ij.val.1).obj K) ⊗
+            ((CategoryTheory.FilteredObject.gr ij.val.2).obj L)).homology (p + q))) ∧
+      ((((CategoryTheory.Filtration.IsFinite K.filtration) ∧ (CategoryTheory.Filtration.IsFinite L.filtration)) ∨
           ∃ a b : ℤ, a < b ∧
             (∀ i : ℤ, b < i → (K.filtration.obj (op i)).Acyclic) ∧
             (∀ i : ℤ, i < a → QuasiIso (K.filtration.ι.app (op i))) ∧
@@ -2300,22 +2302,22 @@ public theorem exists_kunneth_filtered_complex
       (eT : P.X ⊗ Q.X ≅ T.X),
       ((∀ n : ℤ, Module.Flat R (P.X.X n)) ∧
         (∀ i n : ℤ, Module.Flat R ((P.filtration.obj (op i)).X n)) ∧
-        (∀ i n : ℤ, Module.Flat R (((FilteredObject.gr i).obj P).X n)) ∧
-        P.X.KFlat ∧
-        (∀ i : ℤ, (P.filtration.obj (op i)).KFlat) ∧
-        (∀ i : ℤ, ((FilteredObject.gr i).obj P).KFlat) ∧
+        (∀ i n : ℤ, Module.Flat R (((CategoryTheory.FilteredObject.gr i).obj P).X n)) ∧
+        (Stacks.CochainComplex.KFlat P.X) ∧
+        (∀ i : ℤ, (Stacks.CochainComplex.KFlat (P.filtration.obj (op i)))) ∧
+        (∀ i : ℤ, (Stacks.CochainComplex.KFlat ((CategoryTheory.FilteredObject.gr i).obj P))) ∧
         QuasiIso f.hom ∧
         (∀ i : ℤ, QuasiIso (f.natTrans.app (op i))) ∧
-        (∀ i : ℤ, QuasiIso ((FilteredObject.gr i).map f))) ∧
+        (∀ i : ℤ, QuasiIso ((CategoryTheory.FilteredObject.gr i).map f))) ∧
       ((∀ n : ℤ, Module.Flat R (Q.X.X n)) ∧
         (∀ i n : ℤ, Module.Flat R ((Q.filtration.obj (op i)).X n)) ∧
-        (∀ i n : ℤ, Module.Flat R (((FilteredObject.gr i).obj Q).X n)) ∧
-        Q.X.KFlat ∧
-        (∀ i : ℤ, (Q.filtration.obj (op i)).KFlat) ∧
-        (∀ i : ℤ, ((FilteredObject.gr i).obj Q).KFlat) ∧
+        (∀ i n : ℤ, Module.Flat R (((CategoryTheory.FilteredObject.gr i).obj Q).X n)) ∧
+        (Stacks.CochainComplex.KFlat Q.X) ∧
+        (∀ i : ℤ, (Stacks.CochainComplex.KFlat (Q.filtration.obj (op i)))) ∧
+        (∀ i : ℤ, (Stacks.CochainComplex.KFlat ((CategoryTheory.FilteredObject.gr i).obj Q))) ∧
         QuasiIso g.hom ∧
         (∀ i : ℤ, QuasiIso (g.natTrans.app (op i))) ∧
-        (∀ i : ℤ, QuasiIso ((FilteredObject.gr i).map g))) ∧
+        (∀ i : ℤ, QuasiIso ((CategoryTheory.FilteredObject.gr i).map g))) ∧
       (∀ p n : ℤ, ∀ U : Subobject (T.X.X n),
         Subobject.mk ((T.filtration.ι.app (op p)).f n) ≤ U ↔
           ∀ ij : {ij : ℤ × ℤ // ij.1 + ij.2 = p},
@@ -2338,8 +2340,8 @@ public theorem exists_kunneth_filtered_complex
           imageSubobject (HomologicalComplex.homologyMap (T.filtration.ι.app (op p)) n)) ∧
         (∀ p q : ℤ, Nonempty ((E.page 1 (by omega)).X (p, q) ≅
           ∐ fun ij : {ij : ℤ × ℤ // ij.1 + ij.2 = p} ↦
-            (((FilteredObject.gr ij.val.1).obj P) ⊗
-              ((FilteredObject.gr ij.val.2).obj Q)).homology (p + q))) ∧
+            (((CategoryTheory.FilteredObject.gr ij.val.1).obj P) ⊗
+              ((CategoryTheory.FilteredObject.gr ij.val.2).obj Q)).homology (p + q))) ∧
         (((∃ b : ℤ, ∀ i : ℤ, b < i → (K.filtration.obj (op i)).Acyclic) ∧
           (∃ a : ℤ, ∀ i : ℤ, i < a → QuasiIso (K.filtration.ι.app (op i))) ∧
           (∃ b : ℤ, ∀ j : ℤ, b < j → (L.filtration.obj (op j)).Acyclic) ∧
@@ -2386,13 +2388,13 @@ public theorem exists_kunneth_filtered_complex
   have hflatP :
       (∀ n : ℤ, Module.Flat R (P.X.X n)) ∧
       (∀ i n : ℤ, Module.Flat R ((P.filtration.obj (op i)).X n)) ∧
-      (∀ i n : ℤ, Module.Flat R (((FilteredObject.gr i).obj P).X n)) :=
+      (∀ i n : ℤ, Module.Flat R (((CategoryTheory.FilteredObject.gr i).obj P).X n)) :=
     ⟨fun n ↦ Module.Flat.of_free,
     fun i n ↦ Module.Flat.of_free, fun i n ↦ Module.Flat.of_free⟩
   have hflatQ :
       (∀ n : ℤ, Module.Flat R (Q.X.X n)) ∧
       (∀ i n : ℤ, Module.Flat R ((Q.filtration.obj (op i)).X n)) ∧
-      (∀ i n : ℤ, Module.Flat R (((FilteredObject.gr i).obj Q).X n)) :=
+      (∀ i n : ℤ, Module.Flat R (((CategoryTheory.FilteredObject.gr i).obj Q).X n)) :=
     ⟨fun n ↦ Module.Flat.of_free,
     fun i n ↦ Module.Flat.of_free, fun i n ↦ Module.Flat.of_free⟩
   obtain ⟨T, eT, hT, F, Z, D, FH, E, hE, hspec⟩ :=
@@ -2422,3 +2424,4 @@ public theorem exists_kunneth_filtered_complex
 end CochainComplex.Kunneth
 
 end
+end Stacks

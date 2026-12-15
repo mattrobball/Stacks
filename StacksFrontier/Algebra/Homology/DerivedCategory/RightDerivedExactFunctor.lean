@@ -14,11 +14,13 @@ finite colimits has `R ⁿ F = 0` for every `n > 0`.
   is exact.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ u₁ v₂ u₂
 
@@ -52,3 +54,4 @@ theorem isZero_rightDerived_of_exactFunctor (G : A ⥤ B) [G.Additive]
 end CategoryTheory.Functor
 
 end
+end Stacks

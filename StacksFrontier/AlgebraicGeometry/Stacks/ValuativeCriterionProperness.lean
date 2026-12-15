@@ -77,9 +77,10 @@ hypothesis at all.
 * [Stacks Project, Tag 0CMG](https://stacks.math.columbia.edu/tag/0CMG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
 
@@ -167,3 +168,4 @@ theorem isProper_iff_valuativeCriterion (f : 𝒳 ⟶ 𝒴)
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

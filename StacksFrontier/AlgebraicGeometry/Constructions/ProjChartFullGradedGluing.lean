@@ -158,7 +158,7 @@ variable {σ : Type w} {A : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClas
 /-- **Two morphisms into `Proj 𝒜` with the same preimages of the standard opens and the same
 effect on their sections are equal.** The standard opens are indexed by a family of homogeneous
 elements of positive degree whose preimages cover the source. -/
-theorem eq_of_appLE_eq {X : Scheme.{u}} {Φ Φ' : X ⟶ Proj 𝒜} {I : Type*} {d : I → ℕ} {a : I → A}
+theorem eq_of_appLE_eq {X : Scheme.{u}} {Φ Φ' : X ⟶ AlgebraicGeometry.Proj 𝒜} {I : Type*} {d : I → ℕ} {a : I → A}
     (ha : ∀ i, a i ∈ 𝒜 (d i)) (hd : ∀ i, 0 < d i) {W : I → X.Opens}
     (hW : ∀ i, Φ ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 (a i) = W i)
     (hW' : ∀ i, Φ' ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 (a i) = W i)
@@ -178,7 +178,7 @@ theorem eq_of_appLE_eq {X : Scheme.{u}} {Φ Φ' : X ⟶ Proj 𝒜} {I : Type*} {
 /-- **Two morphisms into `Proj 𝒜` with the same preimages of the standard opens and the same
 effect on the fractions `x / (a i) ^ n` of their sections are equal.** The standard opens are
 indexed by a family of homogeneous elements of positive degree whose preimages cover the source. -/
-theorem eq_of_appLE_eq_on_away {X : Scheme.{u}} {Φ Φ' : X ⟶ Proj 𝒜} {I : Type*} {d : I → ℕ}
+theorem eq_of_appLE_eq_on_away {X : Scheme.{u}} {Φ Φ' : X ⟶ AlgebraicGeometry.Proj 𝒜} {I : Type*} {d : I → ℕ}
     {a : I → A} (ha : ∀ i, a i ∈ 𝒜 (d i)) (hd : ∀ i, 0 < d i) {W : I → X.Opens}
     (hW : ∀ i, Φ ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 (a i) = W i)
     (hW' : ∀ i, Φ' ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 (a i) = W i)
@@ -343,7 +343,7 @@ theorem pullback_chartToProj_eq (p q : (k : ℕ) × 𝒜 (k + 1)) :
 /-- **The morphism `r_{L, ψ} : U(ψ) ⟶ Proj 𝒜` of [Stacks, Tag 01NK].** On the member `T_{ψ(f)}` of
 the cover of `U(ψ)` it is the chart of `f`, that is `Spec` of the dehomogenisation ring map
 `A_{(f)} ⟶ Γ(T_{ψ(f)}, 𝒪_T)`, `a / f ^ n ↦ ψ(a) / ψ(f ^ n)`. -/
-def glued : ψ.coveringOpen.toScheme ⟶ Proj 𝒜 :=
+def glued : ψ.coveringOpen.toScheme ⟶ AlgebraicGeometry.Proj 𝒜 :=
   ψ.coveringCover.glueMorphisms
     (fun p => ψ.chartToProj p.2.property (le_refl (ψ.nonvanishingOpenAt (p.1 + 1) p.2))
       (Nat.succ_pos p.1))
@@ -489,7 +489,7 @@ theorem hom_ext_of_homOfLE_eq {Z : Scheme.{u}} {Φ Φ' : ψ.coveringOpen.toSchem
 
 /-- **`r_{L, ψ}` is the unique morphism `U(ψ) ⟶ Proj 𝒜` that restricts on each `T_{ψ(f)}` to the
 dehomogenisation chart of `f`.** -/
-theorem eq_glued_of_homOfLE_eq {Φ : ψ.coveringOpen.toScheme ⟶ Proj 𝒜}
+theorem eq_glued_of_homOfLE_eq {Φ : ψ.coveringOpen.toScheme ⟶ AlgebraicGeometry.Proj 𝒜}
     (h : ∀ (e : ℕ) (f : A) (hf : f ∈ 𝒜 e) (he : 0 < e),
       T.homOfLE (ψ.nonvanishingOpenAt_le_coveringOpen_of_pos hf he) ≫ Φ
         = ψ.chartToProj hf
@@ -503,7 +503,7 @@ theorem eq_glued_of_homOfLE_eq {Φ : ψ.coveringOpen.toScheme ⟶ Proj 𝒜}
 `Φ : U(ψ) ⟶ Proj 𝒜` whose preimages of the standard opens are the `T_{ψ(f)}` — clause (1) — and
 whose effect on the sections `a / f ^ n` of `Γ(Proj 𝒜, D₊(f))` is that of `r_{L, ψ}` equals
 `r_{L, ψ}`. -/
-theorem eq_glued_of_appLE_eq {Φ : ψ.coveringOpen.toScheme ⟶ Proj 𝒜}
+theorem eq_glued_of_appLE_eq {Φ : ψ.coveringOpen.toScheme ⟶ AlgebraicGeometry.Proj 𝒜}
     (hpre : ∀ (e : ℕ) (f : 𝒜 (e + 1)),
       Φ ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 (f : A)
         = ψ.coveringOpen.ι ⁻¹ᵁ ψ.nonvanishingOpenAt (e + 1) f)

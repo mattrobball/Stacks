@@ -57,6 +57,7 @@ main result reads it on `smallEtaleRingedSite`, the two being the same ringed si
 * [Stacks Project, Tag 07A4](https://stacks.math.columbia.edu/tag/07A4)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -66,13 +67,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (Z : AlgebraicSpaces B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (Z : AlgebraicSpaces B S hS)
 
 /-- **`𝒪_Z ⊗^L H` is pseudo-coherent** for `H` pseudo-coherent, by the unit law
 `𝒪_Z[0] ⊗^L H ≅ H`. The derived category is the standard model, the one
@@ -103,7 +105,7 @@ theorem isPseudoCoherent_smallEtaleDerivedTensor_single_unit :
 degree `0`, and `H` pseudo-coherent: it is a retract of a finite sum of copies of `𝒪_Z ⊗^L H`. -/
 theorem isPseudoCoherent_smallEtaleDerivedTensor_single_of_isRetractOfFiniteFree
     (M : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Z))
-    (hM : IsRetractOfFiniteFree
+    (hM : CategoryTheory.IsRetractOfFiniteFree
       (SheafOfModules.unit (ringedToposStructureRingSheaf B S hS Z)) M) :
     letI := HasDerivedCategory.standard
       (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Z))
@@ -146,7 +148,7 @@ one degree. The derived category is the standard model, the one
 `AlgebraicGeometry.Space.smallEtaleDerivedTensor` is stated on. -/
 theorem isPseudoCoherent_smallEtaleDerivedTensor_Q_of_isRetractOfFiniteFree
     (P : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Z)) ℤ)
-    (hP : ∀ j, IsRetractOfFiniteFree
+    (hP : ∀ j, CategoryTheory.IsRetractOfFiniteFree
       (SheafOfModules.unit (ringedToposStructureRingSheaf B S hS Z)) (P.X j))
     (hPb : {i : ℤ | ¬ IsZero (P.X i)}.Finite) :
     letI := HasDerivedCategory.standard
@@ -200,7 +202,7 @@ theorem isPseudoCoherent_smallEtaleDerivedTensor_of_isPerfect
   refine (RingedSite.isPseudoCoherent_iff_forall_isPseudoCoherentFrom _ _).2 fun m => ?_
   refine isPseudoCoherentFrom_of_forall_isAffineChart _ m fun A hA => ?_
   let U₀ := (SmallEtale.toOver B S hS Z.obj).obj A
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U₀) := hA
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀) := hA
   let W := schemeSpace (B := B) (S := S) (hS := hS) U₀
   let := HasDerivedCategory.standard
     (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS W))
@@ -239,3 +241,4 @@ theorem isPseudoCoherent_smallEtaleDerivedTensor_of_isPerfect
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -37,16 +37,18 @@ for the colimit generator of the finite-support direct image presheaf.
 * [Stacks Project, Tag 0F6S](https://stacks.math.columbia.edu/tag/0F6S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X' X Y : B.Scheme} (j : X' ⟶ X)
-  [IsOpenImmersion (B.inclusion.map j)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)]
 
 section Generator
 
@@ -58,8 +60,8 @@ private theorem comp_eqToHom_eq_of_eq {C : Type*} [Category C] {A B X X' Y Y' : 
   subst p q
   simpa using h
 
-variable {S T : B.Scheme} (g : S ⟶ T) [LocallyOfFiniteType (B.inclusion.map g)]
-  [LocallyQuasiFinite (B.inclusion.map g)]
+variable {S T : B.Scheme} (g : S ⟶ T) [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)]
+  [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map g)]
   (F : Sheaf (SmallEtale.topology B S.obj S.property) AddCommGrpCat.{max (u + 1) v})
 
 /-- The colimit generator of the finite-support direct image presheaf attached to a support
@@ -118,11 +120,11 @@ end Generator
 
 section Colimit
 
-variable (f : X ⟶ Y) [LocallyOfFiniteType (B.inclusion.map f)]
-  [LocallyQuasiFinite (B.inclusion.map f)]
+variable (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- The canonical maps on supported sections are compatible with the transition maps of the
 finite-support diagram. -/
 public theorem covarianceSectionMap_transition (V : SmallEtale B Y.obj Y.property)
@@ -141,10 +143,10 @@ public theorem covarianceSectionMap_transition (V : SmallEtale B Y.obj Y.propert
       (homOfLE (imageFiniteSupport_mono B j f V (leOfHom h))))
     (by
       simp only [CategoryTheory.Functor.map_id, Category.comp_id, openObjectHomOfLE_map]
-      exact Scheme.homOfLE_ι _ _)
+      exact AlgebraicGeometry.Scheme.homOfLE_ι _ _)
     (by
       simp only [CategoryTheory.Functor.map_id, Category.comp_id, openObjectHomOfLE_map]
-      exact Scheme.homOfLE_ι _ _)
+      exact AlgebraicGeometry.Scheme.homOfLE_ι _ _)
   exact AddCommGrpCat.hom_ext (covarianceSectionMap_map B j f F V V E E' _ _
     (imageFiniteSupport_coe B j f V E) (imageFiniteSupport_coe B j f V E')
     _ _ hc _ _ (finiteSupportDiagram_map_val B (j ≫ f) _ V h)
@@ -174,7 +176,7 @@ public def covarianceColimitMap (V : SmallEtale B Y.obj Y.property) :
                 (colimit.w (finiteSupportDiagram B f F V)
                   (homOfLE (imageFiniteSupport_mono B j f V (leOfHom h))))) } }
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- The canonical map on finite-support sections on a colimit generator. -/
 public theorem covarianceColimitMap_ι (V : SmallEtale B Y.obj Y.property)
     (E : FiniteSupport B (j ≫ f) V) :
@@ -185,7 +187,7 @@ public theorem covarianceColimitMap_ι (V : SmallEtale B Y.obj Y.property)
         colimit.ι (finiteSupportDiagram B f F V) (imageFiniteSupport B j f V E) :=
   colimit.ι_desc _ E
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- The canonical map on finite-support sections on a colimit generator, for any support
 realizing the image. -/
 public theorem covarianceColimitMap_ι_of_image (V : SmallEtale B Y.obj Y.property)
@@ -286,8 +288,8 @@ end Colimit
 
 section Presheaf
 
-variable (f : X ⟶ Y) [LocallyOfFiniteType (B.inclusion.map f)]
-  [LocallyQuasiFinite (B.inclusion.map f)]
+variable (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
 /-- The covariance map of finite-support direct-image presheaves over an étale test
 object. -/
@@ -318,7 +320,7 @@ public theorem covariancePresheafApp_generator
     (covarianceColimitMap_ι_of_image B j f F V E D hD)) ?_
   exact Category.assoc _ _ _
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- Base change of the image support is the image of the base change of the support. -/
 public theorem baseChange_image_support
     (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
@@ -332,7 +334,7 @@ public theorem baseChange_image_support
     (finiteSupportBaseChange B (j ≫ f) ((openRestriction B j).obj F) g E).support_eq,
     hD, openBaseChangeHom_image_preimage]
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- The canonical map on supported sections commutes with base change along a morphism of
 étale test objects. -/
 private theorem covarianceSectionMap_baseChange
@@ -403,7 +405,7 @@ public def covariancePresheafMap
   app V := covariancePresheafApp B j f F V.unop
   naturality _ _ g := covariancePresheafApp_naturality B j f F g.unop
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- The canonical map on supported sections commutes with a morphism of abelian sheaves. -/
 private theorem covarianceSectionMap_sheaf_comp
     (F G : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
@@ -519,3 +521,4 @@ end Presheaf
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

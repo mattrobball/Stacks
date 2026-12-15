@@ -49,14 +49,16 @@ of [Stacks, Tag 0CE6](https://stacks.math.columbia.edu/tag/0CE6):
 * [Stacks Project, Tag 0C6S](https://stacks.math.columbia.edu/tag/0C6S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Picard (ofScheme schemePullbackClass schemePullbackClassHom zsmulTorsion)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AddSubgroup.torsionBy.zmodModule Ideal.Quotient.field
 
@@ -64,10 +66,10 @@ attribute [local instance] AddSubgroup.torsionBy.zmodModule Ideal.Quotient.field
 
 /-- **The genus of the reduction is at most the genus.** For a proper scheme `X` of dimension at
 most one over a field `k`, `dim_k H¹(X_red, 𝒪_{X_red}) ≤ dim_k H¹(X, 𝒪_X)`. -/
-theorem genus_reduction_le (k : Type u) [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k))
-    [IsProper g] (hdim : topologicalKrullDim (X : Type u) ≤ 1) :
-    genus (X.reductionι ≫ g) ≤ genus g :=
-  genus_le_of_isFinite_of_isClosedImmersion_over_dense_open k g X.reductionι hdim ⊤ (by simp)
+theorem genus_reduction_le (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsProper g] (hdim : topologicalKrullDim (X : Type u) ≤ 1) :
+    genus ((AlgebraicGeometry.Scheme.reductionι X) ≫ g) ≤ genus g :=
+  genus_le_of_isFinite_of_isClosedImmersion_over_dense_open k g (AlgebraicGeometry.Scheme.reductionι X) hdim ⊤ (by simp)
     inferInstance
 
 /-! ### `n`-th powers over an algebraically closed field -/
@@ -98,10 +100,10 @@ theorem exists_pow_eq_of_isIntegral_of_isAlgClosed {k R : Type*} [Field k] [IsAl
 /-- **Every global function on a reduced proper scheme over an algebraically closed field is an
 `n`-th power**, for every `n > 0`. -/
 @[sga "1 XI 6.6" "Example in Cor. 6.6"]
-theorem exists_pow_eq_globalSections (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}}
-    (g : X ⟶ Spec (.of k)) [IsProper g] [IsReduced X] {n : ℕ} (hn : 0 < n) (u : Γ(X, ⊤)) :
+theorem exists_pow_eq_globalSections (k : Type u) [Field k] [IsAlgClosed k] {X : AlgebraicGeometry.Scheme.{u}}
+    (g : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g] [AlgebraicGeometry.IsReduced X] {n : ℕ} (hn : 0 < n) (u : Γ(X, ⊤)) :
     ∃ v : Γ(X, ⊤), v ^ n = u := by
-  let : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
+  let : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
   have : Module.Finite k Γ(X, ⊤) :=
     Stacks.AlgebraicGeometry.ProperSectionsGeom.moduleFinite_globalSections_of_isProper k g
   have : IsArtinianRing Γ(X, ⊤) := isArtinian_of_tower k inferInstance
@@ -111,51 +113,51 @@ theorem exists_pow_eq_globalSections (k : Type u) [Field k] [IsAlgClosed k] {X :
 
 /-- An integer invertible in the base field is invertible in the global functions of a scheme
 over it. -/
-theorem isUnit_intCast_globalSections (k : Type u) [Field k] {Y : Scheme.{u}}
-    (q : Y ⟶ Spec (.of k)) {ℓ : ℕ} (hℓ : IsUnit (ℓ : k)) : IsUnit ((ℓ : ℤ) : Γ(Y, ⊤)) := by
-  simpa using hℓ.map ((Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop).hom
+theorem isUnit_intCast_globalSections (k : Type u) [Field k] {Y : AlgebraicGeometry.Scheme.{u}}
+    (q : Y ⟶ AlgebraicGeometry.Spec (.of k)) {ℓ : ℕ} (hℓ : IsUnit (ℓ : k)) : IsUnit ((ℓ : ℤ) : Γ(Y, ⊤)) := by
+  simpa using hℓ.map ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop).hom
 
 /-! ### The `ℓ`-torsion of the Picard group is unchanged by the reduction -/
 
 /-- **Restriction is a bijection `Pic(X)[ℓ] → Pic(X_red)[ℓ]`** for a proper scheme `X` over an
 algebraically closed field `k` and a positive integer `ℓ` invertible in `k`. -/
 theorem bijOn_schemePullbackClass_reductionι_zsmulTorsion (k : Type u) [Field k] [IsAlgClosed k]
-    {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsProper g] (ℓ : ℕ) (hℓpos : 0 < ℓ)
+    {X : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g] (ℓ : ℕ) (hℓpos : 0 < ℓ)
     (hℓ : IsUnit (ℓ : k)) :
-    Set.BijOn (schemePullbackClass X.reductionι) (zsmulTorsion (ofScheme X) (ℓ : ℤ))
-      (zsmulTorsion (ofScheme X.reduction) (ℓ : ℤ)) := by
-  have key : ∀ u : Γ(X.reduction, (⊤ : X.reduction.Opens))ˣ, ∃ v, u = v ^ (ℓ : ℤ) := by
+    Set.BijOn (schemePullbackClass (AlgebraicGeometry.Scheme.reductionι X)) (zsmulTorsion (ofScheme X) (ℓ : ℤ))
+      (zsmulTorsion (ofScheme (AlgebraicGeometry.Scheme.reduction X)) (ℓ : ℤ)) := by
+  have key : ∀ u : Γ((AlgebraicGeometry.Scheme.reduction X), (⊤ : (AlgebraicGeometry.Scheme.reduction X).Opens))ˣ, ∃ v, u = v ^ (ℓ : ℤ) := by
     intro u
     obtain ⟨v, hv⟩ :=
-      exists_pow_eq_globalSections k (X.reductionι ≫ g) hℓpos (u : Γ(X.reduction, ⊤))
+      exists_pow_eq_globalSections k ((AlgebraicGeometry.Scheme.reductionι X) ≫ g) hℓpos (u : Γ((AlgebraicGeometry.Scheme.reduction X), ⊤))
     have hvu : IsUnit v := (isUnit_pow_iff hℓpos.ne').mp (hv ▸ u.isUnit)
     refine ⟨hvu.unit, Units.ext ?_⟩
     rw [zpow_natCast, Units.val_pow_eq_pow_val, IsUnit.unit_spec]
     exact hv.symm
-  have hpow : ∀ u : Γ(X.reduction, X.reductionι ⁻¹ᵁ (⊤ : X.Opens))ˣ, ∃ v, u = v ^ (ℓ : ℤ) := key
+  have hpow : ∀ u : Γ((AlgebraicGeometry.Scheme.reduction X), (AlgebraicGeometry.Scheme.reductionι X) ⁻¹ᵁ (⊤ : X.Opens))ˣ, ∃ v, u = v ^ (ℓ : ℤ) := key
   exact Stacks.Thickenings.bijOn_schemePullbackClass_zsmulTorsion_of_globalUnitsPowerLift
-    X.reductionι (Scheme.isThickening_reductionι X)
-    (isUnit_intCast_globalSections k (X.reductionι ≫ g) hℓ)
-    (Stacks.Thickenings.globalUnitsPowerLift_of_isPow X.reductionι (ℓ : ℤ) hpow)
+    (AlgebraicGeometry.Scheme.reductionι X) (Scheme.isThickening_reductionι X)
+    (isUnit_intCast_globalSections k ((AlgebraicGeometry.Scheme.reductionι X) ≫ g) hℓ)
+    (Stacks.Thickenings.globalUnitsPowerLift_of_isPow (AlgebraicGeometry.Scheme.reductionι X) (ℓ : ℤ) hpow)
 
 /-- **`dim_{F_ℓ} Pic(X)[ℓ] = dim_{F_ℓ} Pic(X_red)[ℓ]`** for a proper scheme over an algebraically
 closed field and a prime `ℓ` invertible in it. No finiteness hypothesis is needed. -/
 theorem finrank_picardTorsion_reductionι_eq (k : Type u) [Field k] [IsAlgClosed k]
-    {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsProper g] (ℓ : ℕ) [Fact ℓ.Prime]
+    {X : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g] (ℓ : ℕ) [Fact ℓ.Prime]
     (hℓ : IsUnit (ℓ : k)) :
     Module.finrank (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme X) (ℓ : ℤ)) =
-      Module.finrank (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme X.reduction) (ℓ : ℤ)) :=
-  Stacks.Picard.finrank_zmodTorsion_eq_of_bijOn ℓ (schemePullbackClassHom X.reductionι)
+      Module.finrank (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme (AlgebraicGeometry.Scheme.reduction X)) (ℓ : ℤ)) :=
+  Stacks.Picard.finrank_zmodTorsion_eq_of_bijOn ℓ (schemePullbackClassHom (AlgebraicGeometry.Scheme.reductionι X))
     (bijOn_schemePullbackClass_reductionι_zsmulTorsion k g ℓ (Fact.out : ℓ.Prime).pos hℓ)
 
 /-- **Finite-dimensionality of the `ℓ`-torsion transfers from the reduction.** -/
 theorem finiteDimensional_picardTorsion_of_reduction (k : Type u) [Field k] [IsAlgClosed k]
-    {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsProper g] (ℓ : ℕ) [Fact ℓ.Prime]
+    {X : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g] (ℓ : ℕ) [Fact ℓ.Prime]
     (hℓ : IsUnit (ℓ : k))
     (hfin : FiniteDimensional (ZMod ℓ)
-      (AddSubgroup.torsionBy (ofScheme X.reduction) (ℓ : ℤ))) :
+      (AddSubgroup.torsionBy (ofScheme (AlgebraicGeometry.Scheme.reduction X)) (ℓ : ℤ))) :
     FiniteDimensional (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme X) (ℓ : ℤ)) :=
-  Stacks.Picard.finiteDimensional_zmodTorsion_of_bijOn ℓ (schemePullbackClassHom X.reductionι)
+  Stacks.Picard.finiteDimensional_zmodTorsion_of_bijOn ℓ (schemePullbackClassHom (AlgebraicGeometry.Scheme.reductionι X))
     (bijOn_schemePullbackClass_reductionι_zsmulTorsion k g ℓ (Fact.out : ℓ.Prime).pos hℓ) hfin
 
 /-! ### The reduction step of Tag 0CE6 -/
@@ -167,13 +169,13 @@ finite-dimensional over `F_ℓ` and bounded by the genus of `X_red` plus its geo
 the `ℓ`-torsion of `Pic(X)` is finite-dimensional over `F_ℓ` and bounded by the genus of `X` plus
 its geometric genus. -/
 theorem picardTorsion_bound_of_reduction (k : Type u) [Field k] [IsAlgClosed k]
-    {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsProper g]
+    {X : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g]
     (hdim : topologicalKrullDim (X : Type u) ≤ 1) (ℓ : ℕ) [Fact ℓ.Prime] (hℓ : IsUnit (ℓ : k))
     (hfin : FiniteDimensional (ZMod ℓ)
-      (AddSubgroup.torsionBy (ofScheme X.reduction) (ℓ : ℤ)))
+      (AddSubgroup.torsionBy (ofScheme (AlgebraicGeometry.Scheme.reduction X)) (ℓ : ℤ)))
     (hbound : Module.finrank (ZMod ℓ)
-        (AddSubgroup.torsionBy (ofScheme X.reduction) (ℓ : ℤ)) ≤
-      genus (X.reductionι ≫ g) + geometricGenus k (X.reductionι ≫ g)) :
+        (AddSubgroup.torsionBy (ofScheme (AlgebraicGeometry.Scheme.reduction X)) (ℓ : ℤ)) ≤
+      genus ((AlgebraicGeometry.Scheme.reductionι X) ≫ g) + geometricGenus k ((AlgebraicGeometry.Scheme.reductionι X) ≫ g)) :
     FiniteDimensional (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme X) (ℓ : ℤ)) ∧
       Module.finrank (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme X) (ℓ : ℤ)) ≤
         genus g + geometricGenus k g := by
@@ -184,3 +186,4 @@ theorem picardTorsion_bound_of_reduction (k : Type u) [Field k] [IsAlgClosed k]
 end AlgebraicGeometry
 
 end
+end Stacks

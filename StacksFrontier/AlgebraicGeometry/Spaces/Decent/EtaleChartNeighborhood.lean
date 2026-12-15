@@ -38,19 +38,21 @@ field spectra and the composite of the residue-field point with `c` inherits the
 * [Stacks Project, Tag 03E1](https://stacks.math.columbia.edu/tag/03E1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Monicity transports along an equality of morphisms. -/
 theorem mono_of_eq_of_mono {C : Type*} [Category C] {A P : C} {u v : A ⟶ P}
     (h : u = v) (hv : Mono v) : Mono u := by rw [h]; exact hv
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The residue-field point of a scheme of the site -/
 
@@ -58,7 +60,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 scheme is a monomorphism of presheaves: it is one on underlying schemes, the inclusion of the
 site is faithful, and Yoneda preserves monomorphisms. -/
 theorem mono_yoneda_map_residueFieldMap (U : BigFppfOver B S hS) (u : U.left.obj)
-    (hu : B.Contains (Spec (.of (U.left.obj.residueField u)))) :
+    (hu : B.Contains (AlgebraicGeometry.Spec (.of (U.left.obj.residueField u)))) :
     Mono (yoneda.map (residueFieldMap B S hS U u hu)) := by
   have hscheme : Mono ((BigFppfOver.toScheme B S hS).map (residueFieldMap B S hS U u hu)) := by
     change Mono (U.left.obj.fromSpecResidueField u)
@@ -70,16 +72,16 @@ theorem mono_yoneda_map_residueFieldMap (U : BigFppfOver B S hS) (u : U.left.obj
 /-- The scheme point underlying the point of a represented presheaf attached to a point of the
 representing scheme is that point. -/
 theorem pointsToScheme_presheafPoint (U : BigFppfOver B S hS) (u : U.left.obj)
-    (hu : B.Contains (Spec (.of (U.left.obj.residueField u)))) :
+    (hu : B.Contains (AlgebraicGeometry.Spec (.of (U.left.obj.residueField u)))) :
     pointsToScheme B S hS U (presheafPoint B S hS U u hu) = u := by
   change U.left.obj.fromSpecResidueField u (IsLocalRing.closedPoint _) = u
-  exact Scheme.fromSpecResidueField_apply u _
+  exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply u _
 
 /-- The point of a represented presheaf attached to the scheme point underlying a field-valued
 point is the class of that field-valued point. -/
 theorem presheafPoint_pointsToScheme (U : BigFppfOver B S hS)
     (t : FieldValuedPoint B S hS (yoneda.obj U))
-    (hu : B.Contains (Spec (.of (U.left.obj.residueField
+    (hu : B.Contains (AlgebraicGeometry.Spec (.of (U.left.obj.residueField
       (pointsToScheme B S hS U (t.class B S hS (yoneda.obj U))))))) :
     presheafPoint B S hS U (pointsToScheme B S hS U (t.class B S hS (yoneda.obj U))) hu =
       t.class B S hS (yoneda.obj U) :=
@@ -95,7 +97,7 @@ presents the residue-field point at its underlying scheme point monomorphically.
 theorem mono_yoneda_map_residueFieldMap_comp
     (t : FieldValuedPoint B S hS (yoneda.obj U))
     (hmono : Mono (fieldMorphism B S hS (yoneda.obj U) t ≫ c))
-    (hu : B.Contains (Spec (.of (U.left.obj.residueField
+    (hu : B.Contains (AlgebraicGeometry.Spec (.of (U.left.obj.residueField
       (pointsToScheme B S hS U (t.class B S hS (yoneda.obj U))))))) :
     Mono (yoneda.map (residueFieldMap B S hS U
       (pointsToScheme B S hS U (t.class B S hS (yoneda.obj U))) hu) ≫ c) := by
@@ -153,3 +155,4 @@ def elementaryEtaleNeighborhoodOfMono
 end AlgebraicGeometry.Space
 
 end
+end Stacks

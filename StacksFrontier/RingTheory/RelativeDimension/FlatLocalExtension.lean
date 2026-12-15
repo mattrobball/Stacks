@@ -40,7 +40,9 @@ degrees are sent to `WithBot ℕ∞` by `Cardinal.toENat`.
 
 @[expose] public section
 
+namespace Stacks
 namespace IsLocalRing
+open scoped _root_.IsLocalRing
 
 universe u
 
@@ -502,3 +504,4 @@ public theorem ringKrullDim_closedFiber_add_trdeg_eq_trdeg
   exact (closedFiber_dimension_eq A B).trans hbase
 
 end IsLocalRing
+end Stacks

@@ -21,21 +21,23 @@ degree-one element `aᵢ t` of the Rees algebra, which preserves the Rees module
 * `AlgebraicGeometry.Space.exists_comp_eq_idealPowSmul_homOfLE_comp`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.SiteModules (globalSmul)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 /-- **The products `IᵐN₀`, mapped to `V` and multiplied by `ρ m`, factor through `ι`.** -/
 theorem exists_comp_eq_idealPowSmul_homOfLE_comp {F : Modules.{u, u} B S hS X.obj X.property}
@@ -44,7 +46,7 @@ theorem exists_comp_eq_idealPowSmul_homOfLE_comp {F : Modules.{u, u} B S hS X.ob
         RingCat.sectionsSubring (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O).obj)
     (ha : ∀ i (W : SmallEtale B S hS X.obj), (a i).val (op W) ∈ I.obj (op W))
     (hgen : ∀ A : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj A) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj A) →
       ∀ b ∈ I.obj (op A),
           ∃ c : Fin r → (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O).obj.obj
         (op A), b = ∑ i, c i * (a i).val (op A))
@@ -93,3 +95,4 @@ theorem exists_comp_eq_idealPowSmul_homOfLE_comp {F : Modules.{u, u} B S hS X.ob
 end AlgebraicGeometry.Space
 
 end
+end Stacks

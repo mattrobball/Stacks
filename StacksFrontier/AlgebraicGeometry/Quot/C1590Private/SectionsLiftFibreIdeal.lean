@@ -28,18 +28,20 @@ killed by `𝔪`.
   is annihilated by the ideal of the fibre.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (Vb : BigFppfOver B S hS) {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace Vb)
   {T W : BigFppfOver B S hS} (p : T ⟶ Vb) (v : W ⟶ T) (q : yoneda.obj W ⟶ X.obj)
   (hpb : IsPullback q (yoneda.map v) f.hom (yoneda.map p))
@@ -71,9 +73,9 @@ theorem isKilledBy_modulePushforward_fibre
     (fibrePresentationMap q) f N a
   have h2 : fibrePresentationMap q ≫ f = schemeSpaceMap v ≫ schemeSpaceMap p :=
     ObjectProperty.hom_ext _ hpb.w
-  have h3 : Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map p).op a = 0 := ha
+  have h3 : AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map p).op a = 0 := ha
   have h4 : Space.pullbackToGlobalFunctions B S hS (schemeSpace W) T (schemeSpaceMap v)
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map p).op a) =
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map p).op a) =
         (0 : ↥(GlobalSectionRing (Stacks.SheafOfModules.Tensor.ringSheaf
           (Space.smallEtaleRingedSite B S hS (schemeSpace W).obj
               (schemeSpace W).property).O))) := by
@@ -84,7 +86,7 @@ theorem isKilledBy_modulePushforward_fibre
 
 section FibreThickening
 
-variable [IsAffine ((BigFppfOver.toScheme B S hS).obj Vb)]
+variable [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Vb)]
 
 /-- The ideal sheaf of `p` lies in that of `Spec (A / 𝔪) ⟶ V`. -/
 theorem fibreIdeal_ker_le
@@ -92,7 +94,7 @@ theorem fibreIdeal_ker_le
     ((BigFppfOver.toScheme B S hS).map p).ker ≤
       ((BigFppfOver.toScheme B S hS).map
         (Space.adicCompletionQuotientObjHom B S hS Vb (fibreIdeal Vb p) 1)).ker := by
-  rw [Scheme.ker_of_isAffine, Scheme.ker_of_isAffine,
+  rw [AlgebraicGeometry.Scheme.ker_of_isAffine, AlgebraicGeometry.Scheme.ker_of_isAffine,
     Space.ker_appTop_adicCompletionQuotientObjHom, pow_one]
 
 /-- The morphism of schemes `Spec (A / 𝔪) ⟶ T` through which `Spec (A / 𝔪) ⟶ V` factors. -/
@@ -101,7 +103,7 @@ def adicQuotientToFibreBaseScheme
     (BigFppfOver.toScheme B S hS).obj
       (Space.adicCompletionQuotientObj B S hS Vb (fibreIdeal Vb p) 1) ⟶
       (BigFppfOver.toScheme B S hS).obj T :=
-  IsClosedImmersion.lift ((BigFppfOver.toScheme B S hS).map p)
+  AlgebraicGeometry.IsClosedImmersion.lift ((BigFppfOver.toScheme B S hS).map p)
     ((BigFppfOver.toScheme B S hS).map
       (Space.adicCompletionQuotientObjHom B S hS Vb (fibreIdeal Vb p) 1))
     (fibreIdeal_ker_le Vb p hp)
@@ -112,7 +114,7 @@ theorem adicQuotientToFibreBaseScheme_comp
     adicQuotientToFibreBaseScheme Vb p hp ≫ (BigFppfOver.toScheme B S hS).map p =
       (BigFppfOver.toScheme B S hS).map
         (Space.adicCompletionQuotientObjHom B S hS Vb (fibreIdeal Vb p) 1) :=
-  IsClosedImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _
 
 /-- The morphism `Spec (A / 𝔪) ⟶ T` of the site through which `Spec (A / 𝔪) ⟶ V` factors. -/
 def adicQuotientToFibreBase
@@ -188,9 +190,9 @@ theorem mem_idealKernel_of_mem_kerIdeal
     exact hZ.w U.obj.hom
   have hws : hq.rep.lift (hZ.fst U.obj.hom ≫ h) (hZ.snd U.obj.hom) hw ≫ hq.rep.snd U.obj.hom =
       hZ.snd U.obj.hom := hq.rep.lift_snd _ _ hw
-  change (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hZ.snd U.obj.hom)).op).hom s = 0
+  change (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hZ.snd U.obj.hom)).op).hom s = 0
   rw [← hws, Functor.map_comp, op_comp, Functor.map_comp, CommRingCat.hom_comp]
-  exact (congrArg (fun z => (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  exact (congrArg (fun z => (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
     (hq.rep.lift (hZ.fst U.obj.hom ≫ h) (hZ.snd U.obj.hom) hw)).op).hom z) hs).trans (map_zero _)
 
 include hpb in
@@ -234,3 +236,4 @@ end FibreThickening
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

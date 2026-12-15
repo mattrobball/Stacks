@@ -37,11 +37,13 @@ free. It agrees with the pinned form definitionally wherever the latter is state
 * [Stacks Project, Tag 06CU](https://stacks.math.columbia.edu/tag/06CU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v₂ u₂
 
@@ -54,8 +56,8 @@ This is `AlgebraicGeometry.BigFppfOver.IsLimitPreservingOnObjects` of the struct
 those of the identity functor, so nothing in the condition refers to a second category fibred in
 groupoids and the universes of `𝒳` are unconstrained. -/
 public def IsLimitPreservingOverTerminal
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, v₂, u + 1, u₂} (BigFppfOver B S hS)) : Prop :=
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v₂, u + 1, u₂} (BigFppfOver B S hS)) : Prop :=
   ∀ (I : Type v) [Category.{w} I] [IsCofiltered I]
     (D : I ⥤ BigAffineFppf B S hS) (c : Cone D),
     IsLimit ((BigAffineFppf.toScheme B S hS).mapCone c) →
@@ -81,8 +83,8 @@ public def IsLimitPreservingOverTerminal
 
 /-- The free-universe condition is the pinned one, wherever the latter can be stated. -/
 public theorem isLimitPreservingOverTerminal_iff
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) :
     IsLimitPreservingOverTerminal.{u, v, w} B S hS 𝒳 ↔
       BigFppfOver.IsLimitPreservingOnObjects.{u, v, w, u, u + 1} B S hS 𝒳
         (terminalCFG B S hS)
@@ -92,3 +94,4 @@ public theorem isLimitPreservingOverTerminal_iff
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

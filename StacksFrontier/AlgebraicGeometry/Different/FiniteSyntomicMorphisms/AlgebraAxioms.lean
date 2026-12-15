@@ -22,9 +22,11 @@ the free module `B_d` associative, commutative and unital, and make `B_d` an alg
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open scoped BigOperators
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private lemma universalFiniteFreeModule_ext {d : ℕ} [NeZero d]
     {x y : UniversalFiniteFreeModule d} (h : ∀ i, x.coeff i = y.coeff i) : x = y := by
@@ -177,3 +179,4 @@ noncomputable def universalAlgebraStructure (d : ℕ) [NeZero d] :
     algebraMap_coeff _ _ := rfl }
 
 end AlgebraicGeometry
+end Stacks

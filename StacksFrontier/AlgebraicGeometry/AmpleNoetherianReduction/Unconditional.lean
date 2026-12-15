@@ -66,7 +66,7 @@ The hypotheses are on the reduction `X_red = (vanishingIdeal ⊤).subscheme` onl
 not assumed Noetherian. -/
 @[stacks 09P0]
 theorem exists_isAmple_of_reduction_of_topologicalKrullDim_le_one (X : Scheme.{u})
-    [IsNoetherian (vanishingIdeal (⊤ : Closeds X)).subscheme]
+    [AlgebraicGeometry.IsNoetherian (vanishingIdeal (⊤ : Closeds X)).subscheme]
     [(vanishingIdeal (⊤ : Closeds X)).subscheme.IsSeparated]
     (hdim : topologicalKrullDim ((vanishingIdeal (⊤ : Closeds X)).subscheme : Type u) ≤ 1) :
     ∃ (L : X.Modules) (hL : IsInvertibleModule X L), @IsAmple X L hL :=

@@ -74,7 +74,7 @@ The `HasRightDerivedFunctor` hypotheses of the derived functors are not stated: 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.AlgebraicGeometry Opposite
 
 namespace Stacks.Cohomology.ModuleSections
 

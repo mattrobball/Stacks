@@ -41,25 +41,25 @@ private theorem factorsh_inv_comp_idIso_inv_comp_compIsoh_hom {Y : Scheme.{u}}
     [PreservesFiniteLimits F] [PreservesFiniteColimits F] [H.Additive]
     [PreservesFiniteLimits H] [PreservesFiniteColimits H] (e : F ≅ H)
     (M : HomotopyCategory.Plus (EtaleModules.{u, 0} Λ X)) :
-    F.mapDerivedCategoryPlusFactorsh.inv.app M ≫
-        Functor.mapDerivedCategoryPlusIdIso.inv.app
-          (F.mapDerivedCategoryPlus.obj (DerivedCategory.Plus.Qh.obj M)) ≫
-        (Functor.mapDerivedCategoryPlusCompIsoh (Functor.rightUnitor F ≪≫ e)).hom.app
+    (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh F).inv.app M ≫
+        CategoryTheory.Functor.mapDerivedCategoryPlusIdIso.inv.app
+          ((CategoryTheory.Functor.mapDerivedCategoryPlus F).obj (DerivedCategory.Plus.Qh.obj M)) ≫
+        (CategoryTheory.Functor.mapDerivedCategoryPlusCompIsoh (Functor.rightUnitor F ≪≫ e)).hom.app
           (DerivedCategory.Plus.Qh.obj M) =
-      DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusNatIso e).hom.app M) ≫
-        H.mapDerivedCategoryPlusFactorsh.inv.app M := by
-  have h2 := Functor.mapDerivedCategoryPlusIdIso.inv.naturality
-    (F.mapDerivedCategoryPlusFactorsh.inv.app M)
-  have h3 := Functor.mapDerivedCategoryPlusCompIsoh_compatible (Functor.rightUnitor F ≪≫ e) M
-  have hinv : Functor.mapDerivedCategoryPlusIdIso.inv.app (DerivedCategory.Plus.Qh.obj
+      DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso e).hom.app M) ≫
+        (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh H).inv.app M := by
+  have h2 := CategoryTheory.Functor.mapDerivedCategoryPlusIdIso.inv.naturality
+    ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh F).inv.app M)
+  have h3 := CategoryTheory.Functor.mapDerivedCategoryPlusCompIsoh_compatible (Functor.rightUnitor F ≪≫ e) M
+  have hinv : CategoryTheory.Functor.mapDerivedCategoryPlusIdIso.inv.app (DerivedCategory.Plus.Qh.obj
       (F.mapHomotopyCategoryPlus.obj M)) =
-      (𝟭 (EtaleModules.{u, 0} Λ Y)).mapDerivedCategoryPlusFactorsh.inv.app
+      (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (𝟭 (EtaleModules.{u, 0} Λ Y))).inv.app
         (F.mapHomotopyCategoryPlus.obj M) :=
-    (Iso.inv_eq_inv (Functor.mapDerivedCategoryPlusIdIso.app _)
-      ((𝟭 (EtaleModules.{u, 0} Λ Y)).mapDerivedCategoryPlusFactorsh.app _)).2
-      (Functor.mapDerivedCategoryPlusIdIso_hom_app_Qh _)
-  have hNT : (Functor.mapHomotopyCategoryPlusNatTrans (Functor.rightUnitor F ≪≫ e).hom).app M =
-      (Functor.mapHomotopyCategoryPlusNatIso e).hom.app M := by
+    (Iso.inv_eq_inv (CategoryTheory.Functor.mapDerivedCategoryPlusIdIso.app _)
+      ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (𝟭 (EtaleModules.{u, 0} Λ Y))).app _)).2
+      (CategoryTheory.Functor.mapDerivedCategoryPlusIdIso_hom_app_Qh _)
+  have hNT : (CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans (Functor.rightUnitor F ≪≫ e).hom).app M =
+      (CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso e).hom.app M := by
     apply (HomotopyCategory.Plus.ι _).map_injective
     change (NatTrans.mapHomotopyCategory _ (ComplexShape.up ℤ)).app M.obj =
       (NatTrans.mapHomotopyCategory _ (ComplexShape.up ℤ)).app M.obj
@@ -77,19 +77,19 @@ lemma etaleModuleDerivedRestrictionIsoInverseImagePlus_hom_app_Qh
     (etaleModuleRestriction.{u, 0} Λ j).rightDerivedFunctorPlusUnith.app M ≫
         (etaleModuleDerivedRestrictionIsoInverseImagePlus Λ j).hom.app
           (DerivedCategory.Plus.Qh.obj M) =
-      DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusNatIso
+      DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso
           (etaleModuleInverseImageRestrictionIso.{u, 0} Λ j).symm).hom.app M) ≫
-        (etaleModuleInverseImage.{u, 0} Λ j).mapDerivedCategoryPlusFactorsh.inv.app M := by
-  have h1 := Functor.unit_comp_rightDerivedFunctorPlusIsoMapDerivedCategoryPlus_hom_app
+        (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleInverseImage.{u, 0} Λ j)).inv.app M := by
+  have h1 := CategoryTheory.Functor.unit_comp_rightDerivedFunctorPlusIsoMapDerivedCategoryPlus_hom_app
     (etaleModuleRestriction.{u, 0} Λ j) M
   have hρ : (etaleModuleDerivedRestrictionIsoInverseImagePlus Λ j).hom.app
       (DerivedCategory.Plus.Qh.obj M) =
-      (etaleModuleRestriction.{u, 0} Λ j).rightDerivedFunctorPlusIsoMapDerivedCategoryPlus.hom.app
+      (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus (etaleModuleRestriction.{u, 0} Λ j)).hom.app
           (DerivedCategory.Plus.Qh.obj M) ≫
-        Functor.mapDerivedCategoryPlusIdIso.inv.app
-          ((etaleModuleRestriction.{u, 0} Λ j).mapDerivedCategoryPlus.obj
+        CategoryTheory.Functor.mapDerivedCategoryPlusIdIso.inv.app
+          ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestriction.{u, 0} Λ j)).obj
             (DerivedCategory.Plus.Qh.obj M)) ≫
-        (Functor.mapDerivedCategoryPlusCompIsoh (Functor.rightUnitor _ ≪≫
+        (CategoryTheory.Functor.mapDerivedCategoryPlusCompIsoh (Functor.rightUnitor _ ≪≫
           (etaleModuleInverseImageRestrictionIso.{u, 0} Λ j).symm)).hom.app
             (DerivedCategory.Plus.Qh.obj M) := by
     simp [etaleModuleDerivedRestrictionIsoInverseImagePlus]
@@ -128,9 +128,9 @@ lemma etaleModuleDerivedExtensionByZeroCompInverseImagePlusIso_hom_app_Qh
         ((etaleModuleExtensionByZero.{u, 0} Λ j).rightDerivedFunctorPlusUnith.app K) ≫
       (etaleModuleDerivedExtensionByZeroCompInverseImagePlusIso Λ j).hom.app
         (DerivedCategory.Plus.Qh.obj K) =
-    (etaleModuleInverseImage.{u, 0} Λ j).mapDerivedCategoryPlusFactorsh.hom.app
+    (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleInverseImage.{u, 0} Λ j)).hom.app
         ((etaleModuleExtensionByZero.{u, 0} Λ j).mapHomotopyCategoryPlus.obj K) ≫
-      DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusNatIso
+      DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso
         (etaleModuleExtensionByZeroInverseImageIso Λ j)).hom.app K : _ ⟶ K) := by
   let N := (etaleModuleExtensionByZero.{u, 0} Λ j).mapHomotopyCategoryPlus.obj K
   let ρ := etaleModuleDerivedRestrictionIsoInverseImagePlus Λ j
@@ -138,18 +138,18 @@ lemma etaleModuleDerivedExtensionByZeroCompInverseImagePlusIso_hom_app_Qh
       (DerivedCategory.Plus.Qh.obj K) =
       ρ.inv.app
           ((etaleModuleDerivedExtensionByZero.{u, 0} Λ j).obj (DerivedCategory.Plus.Qh.obj K)) ≫
-        (Functor.rightDerivedFunctorPlusCompIsoOfExact (etaleModuleExtensionByZero.{u, 0} Λ j)
+        (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact (etaleModuleExtensionByZero.{u, 0} Λ j)
           (etaleModuleRestriction.{u, 0} Λ j) _ (Iso.refl _)).hom.app
             (DerivedCategory.Plus.Qh.obj K) ≫
-        (Functor.rightDerivedFunctorPlusIdIsoOf _
+        (CategoryTheory.Functor.rightDerivedFunctorPlusIdIsoOf _
           (asIso (etaleModuleExtensionByZeroAdj.{u, 0} Λ j).unit).symm).hom.app
             (DerivedCategory.Plus.Qh.obj K) := by
     simp [etaleModuleDerivedExtensionByZeroCompInverseImagePlusIso,
       etaleModuleDerivedExtensionByZeroCompRestrictionIso, ρ]
   have vρ := etaleModuleDerivedRestrictionIsoInverseImagePlus_hom_app_Qh Λ j N
   have hρinv : ρ.inv.app (DerivedCategory.Plus.Qh.obj N) =
-      (etaleModuleInverseImage.{u, 0} Λ j).mapDerivedCategoryPlusFactorsh.hom.app N ≫
-        DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusNatIso
+      (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleInverseImage.{u, 0} Λ j)).hom.app N ≫
+        DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso
           (etaleModuleInverseImageRestrictionIso.{u, 0} Λ j).symm).inv.app N) ≫
         (etaleModuleRestriction.{u, 0} Λ j).rightDerivedFunctorPlusUnith.app N := by
     rw [← cancel_mono (ρ.hom.app _), Iso.inv_hom_id_app, Category.assoc, Category.assoc, vρ,
@@ -159,15 +159,15 @@ lemma etaleModuleDerivedExtensionByZeroCompInverseImagePlusIso_hom_app_Qh
   have n :=
     ρ.inv.naturality ((etaleModuleExtensionByZero.{u, 0} Λ j).rightDerivedFunctorPlusUnith.app K)
   have f1 :=
-    Functor.rightDerivedFunctorPlusCompIsoOfExact_fac (etaleModuleExtensionByZero.{u, 0} Λ j)
+    CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact_fac (etaleModuleExtensionByZero.{u, 0} Λ j)
       (etaleModuleRestriction.{u, 0} Λ j) _ (Iso.refl _) K
-  have f2 := Functor.rightDerivedFunctorPlusIdIsoOf_fac _
+  have f2 := CategoryTheory.Functor.rightDerivedFunctorPlusIdIsoOf_fac _
     (asIso (etaleModuleExtensionByZeroAdj.{u, 0} Λ j).unit).symm K
   rw [hdef]
   refine value_chain (q23 := DerivedCategory.Plus.Qh.map
     ((Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (etaleModuleExtensionByZero.{u, 0} Λ j ⋙
         etaleModuleRestriction.{u, 0} Λ j))).hom.app K ≫
-      (Functor.mapHomotopyCategoryPlusIdIsoOf _
+      (CategoryTheory.Functor.mapHomotopyCategoryPlusIdIsoOf _
         (asIso (etaleModuleExtensionByZeroAdj.{u, 0} Λ j).unit).symm).hom.app K))
     _ _ _ _ _ _ _ _ _ _ _ _ _ n hρinv f1 f2 ?_ ?_
   · exact (Functor.map_comp _ _ _).symm
@@ -190,33 +190,33 @@ variable (X)
 def etaleModuleDerivedInverseImagePlusIdIso :
     etaleModuleDerivedInverseImagePlus.{u, 0} Λ (𝟙 X) ≅ 𝟭 _ :=
   (Functor.rightUnitor _).symm ≪≫
-    Functor.isoWhiskerLeft _ Functor.mapDerivedCategoryPlusIdIso.symm ≪≫
-    Functor.mapDerivedCategoryPlusCompIsoh
+    Functor.isoWhiskerLeft _ CategoryTheory.Functor.mapDerivedCategoryPlusIdIso.symm ≪≫
+    CategoryTheory.Functor.mapDerivedCategoryPlusCompIsoh
       (Functor.rightUnitor _ ≪≫ etaleModuleInverseImageIdIso.{u, 0} Λ X) ≪≫
-    Functor.mapDerivedCategoryPlusIdIso
+    CategoryTheory.Functor.mapDerivedCategoryPlusIdIso
 
 /-- `etaleModuleDerivedInverseImagePlusIdIso` at the image of a complex: the localization of the
 underived comparison. -/
 lemma etaleModuleDerivedInverseImagePlusIdIso_hom_app_Qh
     (M : HomotopyCategory.Plus (EtaleModules.{u, 0} Λ X)) :
-    (etaleModuleInverseImage.{u, 0} Λ (𝟙 X)).mapDerivedCategoryPlusFactorsh.inv.app M ≫
+    (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleInverseImage.{u, 0} Λ (𝟙 X))).inv.app M ≫
         (etaleModuleDerivedInverseImagePlusIdIso Λ X).hom.app (DerivedCategory.Plus.Qh.obj M) =
-      DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusNatIso
+      DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso
         (etaleModuleInverseImageIdIso.{u, 0} Λ X)).hom.app M : _ ⟶ M) := by
-  have hM := Functor.mapDerivedCategoryPlusIdIso_hom_app_Qh M
+  have hM := CategoryTheory.Functor.mapDerivedCategoryPlusIdIso_hom_app_Qh M
   have hθ : (etaleModuleDerivedInverseImagePlusIdIso Λ X).hom.app (DerivedCategory.Plus.Qh.obj M) =
-      Functor.mapDerivedCategoryPlusIdIso.inv.app
+      CategoryTheory.Functor.mapDerivedCategoryPlusIdIso.inv.app
           ((etaleModuleDerivedInverseImagePlus.{u, 0} Λ (𝟙 X)).obj
             (DerivedCategory.Plus.Qh.obj M)) ≫
-        (Functor.mapDerivedCategoryPlusCompIsoh
+        (CategoryTheory.Functor.mapDerivedCategoryPlusCompIsoh
           (Functor.rightUnitor _ ≪≫ etaleModuleInverseImageIdIso.{u, 0} Λ X)).hom.app
             (DerivedCategory.Plus.Qh.obj M) ≫
-        Functor.mapDerivedCategoryPlusIdIso.hom.app (DerivedCategory.Plus.Qh.obj M) := by
+        CategoryTheory.Functor.mapDerivedCategoryPlusIdIso.hom.app (DerivedCategory.Plus.Qh.obj M) := by
     simp [etaleModuleDerivedInverseImagePlusIdIso]
   rw [hθ, reassoc_of% factorsh_inv_comp_idIso_inv_comp_compIsoh_hom Λ _ _
     (etaleModuleInverseImageIdIso.{u, 0} Λ X) M, hM]
   exact (whisker_eq _ (Iso.inv_hom_id_app
-    (𝟭 (EtaleModules.{u, 0} Λ X)).mapDerivedCategoryPlusFactorsh M)).trans (Category.comp_id _)
+    (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (𝟭 (EtaleModules.{u, 0} Λ X))) M)).trans (Category.comp_id _)
 
 end Identity
 

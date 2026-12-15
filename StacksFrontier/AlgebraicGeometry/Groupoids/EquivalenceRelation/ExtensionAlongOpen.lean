@@ -48,6 +48,7 @@ overlaps by joint monicity, which is
 * [Stacks Project, Tag 01JA](https://stacks.math.columbia.edu/tag/01JA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -55,13 +56,14 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry.RelationExtension
+open scoped _root_.AlgebraicGeometry
 
 /-- **Glueing local solutions of a jointly monic pair.** Let `t, s : Z ⟶ V` be jointly monic and
 let `a, b : Y ⟶ V`. If every point of `Y` has an open neighbourhood `U` with a morphism
 `U ⟶ Z` whose two components are the restrictions of `a` and `b`, then there is a morphism
 `Y ⟶ Z` with components `a` and `b`. The local morphisms agree on overlaps by joint monicity, so
 they glue. -/
-theorem exists_lift_of_locally {Y Z V : Scheme.{u}} (t s : Z ⟶ V) [JointlyMono₂ t s]
+theorem exists_lift_of_locally {Y Z V : AlgebraicGeometry.Scheme.{u}} (t s : Z ⟶ V) [JointlyMono₂ t s]
     (a b : Y ⟶ V)
     (H : ∀ y : Y, ∃ U : Y.Opens, y ∈ U ∧
       ∃ τ : U.toScheme ⟶ Z, τ ≫ t = U.ι ≫ a ∧ τ ≫ s = U.ι ≫ b) :
@@ -72,7 +74,7 @@ theorem exists_lift_of_locally {Y Z V : Scheme.{u}} (t s : Z ⟶ V) [JointlyMono
       X y := U y
       f y := (U y).ι
       mem₀ := by
-        rw [Scheme.presieve₀_mem_precoverage_iff]
+        rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
         refine ⟨fun y ↦ ⟨y, by simpa using hyU y⟩, inferInstance⟩ }
   have hcompat : ∀ x y, pullback.fst (𝒰.f x) (𝒰.f y) ≫ τ x = pullback.snd _ _ ≫ τ y := by
     intro x y
@@ -87,14 +89,14 @@ theorem exists_lift_of_locally {Y Z V : Scheme.{u}} (t s : Z ⟶ V) [JointlyMono
       rw [pullback.condition_assoc]
   refine ⟨𝒰.glueMorphisms τ hcompat, ?_, ?_⟩
   · refine 𝒰.hom_ext _ _ fun y ↦ ?_
-    rw [Scheme.Cover.ι_glueMorphisms_assoc]
+    rw [AlgebraicGeometry.Scheme.Cover.ι_glueMorphisms_assoc]
     exact hτt y
   · refine 𝒰.hom_ext _ _ fun y ↦ ?_
-    rw [Scheme.Cover.ι_glueMorphisms_assoc]
+    rw [AlgebraicGeometry.Scheme.Cover.ι_glueMorphisms_assoc]
     exact hτs y
 
-variable {V W Q : Scheme.{u}} (j : W ⟶ V) [IsOpenImmersion j] (p₁ p₂ : Q ⟶ W)
-  (δ : W ⟶ Q) [IsOpenImmersion δ]
+variable {V W Q : AlgebraicGeometry.Scheme.{u}} (j : W ⟶ V) [AlgebraicGeometry.IsOpenImmersion j] (p₁ p₂ : Q ⟶ W)
+  (δ : W ⟶ Q) [AlgebraicGeometry.IsOpenImmersion δ]
 
 /-- The *target* map of the extended relation: the identity on the chart `V` and `p₁ ≫ j` on
 the chart `Q`. -/
@@ -129,17 +131,17 @@ theorem inr_source (hδ₂ : δ ≫ p₂ = 𝟙 W) : pushout.inr j δ ≫ source
   pushout.inr_desc _ _ _
 
 /-- The chart `V` of the glueing is an open immersion. -/
-instance isOpenImmersion_inl : IsOpenImmersion (pushout.inl j δ) :=
+instance isOpenImmersion_inl : AlgebraicGeometry.IsOpenImmersion (pushout.inl j δ) :=
   isOpenImmersion_inl_of_isPushout (IsPushout.of_hasPushout j δ)
 
 /-- The chart `Q` of the glueing is an open immersion. -/
-instance isOpenImmersion_inr : IsOpenImmersion (pushout.inr j δ) :=
+instance isOpenImmersion_inr : AlgebraicGeometry.IsOpenImmersion (pushout.inr j δ) :=
   isOpenImmersion_inr_of_isPushout (IsPushout.of_hasPushout j δ)
 
-omit [IsOpenImmersion δ] in
+omit [AlgebraicGeometry.IsOpenImmersion δ] in
 /-- A point of `Q` with equal components lies on the diagonal. -/
 theorem eq_comp_δ_of_comp_eq (hQ : JointlyMono₂ p₁ p₂) (hδ₁ : δ ≫ p₁ = 𝟙 W)
-    (hδ₂ : δ ≫ p₂ = 𝟙 W) {T : Scheme.{u}} (q : T ⟶ Q) (h : q ≫ p₁ = q ≫ p₂) :
+    (hδ₂ : δ ≫ p₂ = 𝟙 W) {T : AlgebraicGeometry.Scheme.{u}} (q : T ⟶ Q) (h : q ≫ p₁ = q ≫ p₂) :
     q = q ≫ p₁ ≫ δ := by
   apply hQ.right_cancellation
   · rw [Category.assoc, Category.assoc, hδ₁, Category.comp_id]
@@ -148,7 +150,7 @@ theorem eq_comp_δ_of_comp_eq (hQ : JointlyMono₂ p₁ p₂) (hδ₁ : δ ≫ p
 /-- **Joint monicity, chart by chart.** Two morphisms into the glueing, each factoring through
 one of the two charts, with the same target and source components, are equal. -/
 theorem eq_of_factor (hQ : JointlyMono₂ p₁ p₂) (hδ₁ : δ ≫ p₁ = 𝟙 W) (hδ₂ : δ ≫ p₂ = 𝟙 W)
-    {T : Scheme.{u}} (φ ψ : T ⟶ pushout j δ)
+    {T : AlgebraicGeometry.Scheme.{u}} (φ ψ : T ⟶ pushout j δ)
     (hφ : (∃ x, φ = x ≫ pushout.inl j δ) ∨ (∃ q, φ = q ≫ pushout.inr j δ))
     (hψ : (∃ x, ψ = x ≫ pushout.inl j δ) ∨ (∃ q, ψ = q ≫ pushout.inr j δ))
     (ht : φ ≫ target j p₁ δ hδ₁ = ψ ≫ target j p₁ δ hδ₁)
@@ -179,18 +181,18 @@ theorem eq_of_factor (hQ : JointlyMono₂ p₁ p₂) (hδ₁ : δ ≫ p₁ = �
 
 /-- Every point of a scheme mapping to the glueing has an open neighbourhood on which the map
 factors through one of the two charts. -/
-theorem exists_factor {T : Scheme.{u}} (f : T ⟶ pushout j δ) (y : T) :
+theorem exists_factor {T : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ pushout j δ) (y : T) :
     ∃ U : T.Opens, y ∈ U ∧
       ((∃ x : U.toScheme ⟶ V, U.ι ≫ f = x ≫ pushout.inl j δ) ∨
         (∃ q : U.toScheme ⟶ Q, U.ι ≫ f = q ≫ pushout.inr j δ)) := by
-  have key : ∀ {X : Scheme.{u}} (g : X ⟶ pushout j δ) [IsOpenImmersion g], (∃ v, g v = f y) →
+  have key : ∀ {X : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ pushout j δ) [AlgebraicGeometry.IsOpenImmersion g], (∃ v, g v = f y) →
       ∃ U : T.Opens, y ∈ U ∧ ∃ x : U.toScheme ⟶ X, U.ι ≫ f = x ≫ g := by
     rintro X g _ ⟨v, hv⟩
     have H : Set.range ((f ⁻¹ᵁ g.opensRange).ι ≫ f) ⊆ Set.range g := by
       rintro _ ⟨z, rfl⟩
       exact z.property
-    exact ⟨f ⁻¹ᵁ g.opensRange, ⟨v, hv⟩, IsOpenImmersion.lift _ _ H,
-      (IsOpenImmersion.lift_fac _ _ H).symm⟩
+    exact ⟨f ⁻¹ᵁ g.opensRange, ⟨v, hv⟩, AlgebraicGeometry.IsOpenImmersion.lift _ _ H,
+      (AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ H).symm⟩
   rcases exists_eq_of_isPushout_of_isOpenImmersion (IsPushout.of_hasPushout j δ) (f y) with
     hy | hy
   · obtain ⟨U, hyU, h⟩ := key _ hy
@@ -199,7 +201,7 @@ theorem exists_factor {T : Scheme.{u}} (f : T ⟶ pushout j δ) (y : T) :
     exact ⟨U, hyU, Or.inr h⟩
 
 /-- Restricting a chart factorization to a smaller open. -/
-theorem factor_restrict {T : Scheme.{u}} (f : T ⟶ pushout j δ) {U U' : T.Opens} (hle : U' ≤ U)
+theorem factor_restrict {T : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ pushout j δ) {U U' : T.Opens} (hle : U' ≤ U)
     (h : (∃ x : U.toScheme ⟶ V, U.ι ≫ f = x ≫ pushout.inl j δ) ∨
       (∃ q : U.toScheme ⟶ Q, U.ι ≫ f = q ≫ pushout.inr j δ)) :
     (∃ x : U'.toScheme ⟶ V, U'.ι ≫ f = x ≫ pushout.inl j δ) ∨
@@ -212,7 +214,7 @@ theorem factor_restrict {T : Scheme.{u}} (f : T ⟶ pushout j δ) {U U' : T.Open
 theorem jointlyMono₂ (hQ : JointlyMono₂ p₁ p₂) (hδ₁ : δ ≫ p₁ = 𝟙 W) (hδ₂ : δ ≫ p₂ = 𝟙 W) :
     JointlyMono₂ (target j p₁ δ hδ₁) (source j p₂ δ hδ₂) where
   right_cancellation T f g ht hs := by
-    refine Scheme.hom_ext_of_forall f g fun y ↦ ?_
+    refine AlgebraicGeometry.Scheme.hom_ext_of_forall f g fun y ↦ ?_
     obtain ⟨U, hyU, hU⟩ := exists_factor f y
     obtain ⟨U', hyU', hU'⟩ := exists_factor g y
     refine ⟨U ⊓ U', ⟨hyU, hyU'⟩, ?_⟩
@@ -222,7 +224,7 @@ theorem jointlyMono₂ (hQ : JointlyMono₂ p₁ p₂) (hδ₁ : δ ≫ p₁ = �
     · rw [Category.assoc, ht, Category.assoc]
     · rw [Category.assoc, hs, Category.assoc]
 
-omit [IsOpenImmersion δ] in
+omit [AlgebraicGeometry.IsOpenImmersion δ] in
 /-- The symmetry of `Q` fixes the diagonal. -/
 theorem δ_comp_symm (hQ : JointlyMono₂ p₁ p₂) (hδ₁ : δ ≫ p₁ = 𝟙 W) (hδ₂ : δ ≫ p₂ = 𝟙 W)
     (σ : Q ⟶ Q) (hσ₁ : σ ≫ p₁ = p₂) (hσ₂ : σ ≫ p₂ = p₁) : δ ≫ σ = δ := by
@@ -259,9 +261,9 @@ theorem symm_source (hQ : JointlyMono₂ p₁ p₂) (hδ₁ : δ ≫ p₁ = 𝟙
 given `α, β : Y ⟶ R` with `α ≫ source = β ≫ target`, there is `τ : Y ⟶ R` with target
 `α ≫ target` and source `β ≫ source`. -/
 theorem exists_trans (hQ : JointlyMono₂ p₁ p₂) (hδ₁ : δ ≫ p₁ = 𝟙 W) (hδ₂ : δ ≫ p₂ = 𝟙 W)
-    (hQt : ∀ {T : Scheme.{u}} (q₁ q₂ : T ⟶ Q), q₁ ≫ p₂ = q₂ ≫ p₁ →
+    (hQt : ∀ {T : AlgebraicGeometry.Scheme.{u}} (q₁ q₂ : T ⟶ Q), q₁ ≫ p₂ = q₂ ≫ p₁ →
       ∃ q : T ⟶ Q, q ≫ p₁ = q₁ ≫ p₁ ∧ q ≫ p₂ = q₂ ≫ p₂)
-    {Y : Scheme.{u}} (α β : Y ⟶ pushout j δ)
+    {Y : AlgebraicGeometry.Scheme.{u}} (α β : Y ⟶ pushout j δ)
     (h : α ≫ source j p₂ δ hδ₂ = β ≫ target j p₁ δ hδ₁) :
     ∃ τ : Y ⟶ pushout j δ,
       τ ≫ target j p₁ δ hδ₁ = α ≫ target j p₁ δ hδ₁ ∧
@@ -311,7 +313,7 @@ noncomputable def equivalenceRelation (hQ : EquivalenceRelation p₁ p₂) (hδ�
     (hδ₂ : δ ≫ p₂ = 𝟙 W) :
     EquivalenceRelation (target j p₁ δ hδ₁) (source j p₂ δ hδ₂) :=
   haveI hmono := jointlyMono₂ (j := j) hQ.toJointlyMono₂ hδ₁ hδ₂
-  have hQt : ∀ {T : Scheme.{u}} (q₁ q₂ : T ⟶ Q), q₁ ≫ p₂ = q₂ ≫ p₁ →
+  have hQt : ∀ {T : AlgebraicGeometry.Scheme.{u}} (q₁ q₂ : T ⟶ Q), q₁ ≫ p₂ = q₂ ≫ p₁ →
       ∃ q : T ⟶ Q, q ≫ p₁ = q₁ ≫ p₁ ∧ q ≫ p₂ = q₂ ≫ p₂ := by
     intro T q₁ q₂ h
     let ℓ : T ⟶ hQ.c.pt := PullbackCone.IsLimit.lift hQ.isLimit q₁ q₂ h
@@ -320,7 +322,7 @@ noncomputable def equivalenceRelation (hQ : EquivalenceRelation p₁ p₂) (hδ�
         PullbackCone.IsLimit.lift_fst]
     · rw [Category.assoc, hQ.transitivity₂, ← Category.assoc,
         PullbackCone.IsLimit.lift_snd]
-  have hex := fun {Y : Scheme.{u}} (α β : Y ⟶ pushout j δ) h ↦
+  have hex := fun {Y : AlgebraicGeometry.Scheme.{u}} (α β : Y ⟶ pushout j δ) h ↦
     exists_trans (j := j) hQ.toJointlyMono₂ hδ₁ hδ₂ hQt α β h
   { right_cancellation := hmono.right_cancellation
     r := pushout.inl j δ
@@ -354,16 +356,16 @@ theorem iSup_opensRange_eq_top :
 
 /-- A property of morphisms local on the source holds for a morphism out of the glueing as soon
 as it holds on the two charts. -/
-theorem of_charts (P : MorphismProperty Scheme.{u}) [IsZariskiLocalAtSource P] {Z : Scheme.{u}}
+theorem of_charts (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsZariskiLocalAtSource P] {Z : AlgebraicGeometry.Scheme.{u}}
     (f : pushout j δ ⟶ Z) (hl : P (pushout.inl j δ ≫ f)) (hr : P (pushout.inr j δ ≫ f)) :
     P f := by
-  have key : ∀ {X : Scheme.{u}} (g : X ⟶ pushout j δ) [IsOpenImmersion g], P (g ≫ f) →
+  have key : ∀ {X : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ pushout j δ) [AlgebraicGeometry.IsOpenImmersion g], P (g ≫ f) →
       P (g.opensRange.ι ≫ f) := by
     intro X g _ hg
-    rw [← IsOpenImmersion.isoOfRangeEq_inv_fac g g.opensRange.ι (by simp), Category.assoc,
+    rw [← AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_inv_fac g g.opensRange.ι (by simp), Category.assoc,
       P.cancel_left_of_respectsIso]
     exact hg
-  refine IsZariskiLocalAtSource.of_iSup_eq_top
+  refine AlgebraicGeometry.IsZariskiLocalAtSource.of_iSup_eq_top
     (fun b : Bool ↦ if b then (pushout.inl j δ).opensRange else (pushout.inr j δ).opensRange)
     ?_ fun b ↦ ?_
   · rw [← iSup_opensRange_eq_top (j := j) (δ := δ), iSup_bool_eq]
@@ -373,17 +375,18 @@ theorem of_charts (P : MorphismProperty Scheme.{u}) [IsZariskiLocalAtSource P] {
     · exact key _ hl
 
 /-- **The target map is étale** when `p₁` is. -/
-theorem etale_target [Etale p₁] (hδ₁ : δ ≫ p₁ = 𝟙 W) : Etale (target j p₁ δ hδ₁) :=
-  have : IsZariskiLocalAtSource @Etale.{u} :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := @RingHom.Etale)
-  of_charts @Etale _ (by rw [inl_target]; infer_instance) (by rw [inr_target]; infer_instance)
+theorem etale_target [AlgebraicGeometry.Etale p₁] (hδ₁ : δ ≫ p₁ = 𝟙 W) : AlgebraicGeometry.Etale (target j p₁ δ hδ₁) :=
+  have : AlgebraicGeometry.IsZariskiLocalAtSource @AlgebraicGeometry.Etale.{u} :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := @RingHom.Etale)
+  of_charts @AlgebraicGeometry.Etale _ (by rw [inl_target]; infer_instance) (by rw [inr_target]; infer_instance)
 
 /-- **The source map is étale** when `p₂` is. -/
-theorem etale_source [Etale p₂] (hδ₂ : δ ≫ p₂ = 𝟙 W) : Etale (source j p₂ δ hδ₂) :=
-  have : IsZariskiLocalAtSource @Etale.{u} :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := @RingHom.Etale)
-  of_charts @Etale _ (by rw [inl_source]; infer_instance) (by rw [inr_source]; infer_instance)
+theorem etale_source [AlgebraicGeometry.Etale p₂] (hδ₂ : δ ≫ p₂ = 𝟙 W) : AlgebraicGeometry.Etale (source j p₂ δ hδ₂) :=
+  have : AlgebraicGeometry.IsZariskiLocalAtSource @AlgebraicGeometry.Etale.{u} :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := @RingHom.Etale)
+  of_charts @AlgebraicGeometry.Etale _ (by rw [inl_source]; infer_instance) (by rw [inr_source]; infer_instance)
 
 end AlgebraicGeometry.RelationExtension
 
 end
+end Stacks

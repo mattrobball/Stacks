@@ -31,15 +31,17 @@ uses only that an isomorphism of presheaves is a bijection on sections over ever
 * [Stacks Project, Tag 060B](https://stacks.math.columbia.edu/tag/060B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0600.** A base change of a formally unramified morphism of algebraic spaces is
 formally unramified: in a cartesian square with `f` formally unramified, the opposite side `p`
@@ -88,3 +90,4 @@ theorem formallyUnramified_of_isPullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

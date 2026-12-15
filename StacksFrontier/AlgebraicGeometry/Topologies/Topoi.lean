@@ -41,44 +41,47 @@ API apply directly.
 * [Stacks Project, Tag 04HQ](https://stacks.math.columbia.edu/tag/04HQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 04HQ, part (2).** The small Zariski topos of `S` is the category of set-valued
 sheaves on the small Zariski site of `S`. -/
 @[stacks 04HQ "part (2): the small Zariski topos"]
-public abbrev smallZariskiTopos (B : BigZariskiSite.{u}) (S : Scheme.{u})
+public abbrev smallZariskiTopos (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) := Sheaf (SmallZariski.topology B S hS) (Type v)
 
 /-- **Stacks 04HQ, part (3), the Zariski case.** The big Zariski topos of `S` is the
 category of set-valued sheaves on the big Zariski site over `S`. -/
 @[stacks 04HQ "part (3): the big Zariski topos"]
-public abbrev bigZariskiTopos (B : BigZariskiSite.{u}) (S : Scheme.{u})
+public abbrev bigZariskiTopos (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) := Sheaf (BigZariskiOver.topology B S hS) (Type v)
 
 /-- **Stacks 04HQ, part (3), the smooth case.** The big smooth topos of `S` is the category
 of set-valued sheaves on the big smooth site over `S`. -/
 @[stacks 04HQ "part (3): the big smooth topos"]
-public abbrev bigSmoothTopos (B : BigSmoothSite.{u}) (S : Scheme.{u})
-    (hS : S.size < B.cutoff) := Sheaf (BigSmoothOver.topology B S hS) (Type v)
+public abbrev bigSmoothTopos (B : BigSmoothSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : (Scheme.size S) < B.cutoff) := Sheaf (BigSmoothOver.topology B S hS) (Type v)
 
 /-- **Stacks 04HQ, part (3), the syntomic case.** The big syntomic topos of `S` is the
 category of set-valued sheaves on the big syntomic site over `S`. -/
 @[stacks 04HQ "part (3): the big syntomic topos"]
-public abbrev bigSyntomicTopos (B : BigSyntomicSite.{u}) (S : Scheme.{u})
+public abbrev bigSyntomicTopos (B : BigSyntomicSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) := Sheaf (BigSyntomicOver.topology B S hS) (Type v)
 
 /-- **Stacks 04HQ, part (3), the fppf case.** The big fppf topos of `S` is the category of
 set-valued sheaves on the big fppf site over `S`. -/
 @[stacks 04HQ "part (3): the big fppf topos"]
-public abbrev bigFppfTopos (B : BigFppfSite.{u}) (S : Scheme.{u})
+public abbrev bigFppfTopos (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) := Sheaf (BigFppfOver.topology B S hS) (Type v)
 
 end AlgebraicGeometry
 
 end
+end Stacks

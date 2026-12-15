@@ -49,8 +49,8 @@ curves elsewhere.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -67,12 +67,12 @@ namespace Stacks.EtaleCohomology
 `AddCommGrpCat.{u + 1}`: there the universe `max (u + 1) ?r` of the general instance is not
 solved by unification. -/
 instance (priority := high) isRightAdjoint_sheafPushforwardContinuous_addCommGrpCat_abelianAssembly
-    (X : Scheme.{u}) (S T : (BigEtaleSite.containing X).Scheme) (f : T ⟶ S) :
+    (X : Scheme.{u}) (S T : (AlgebraicGeometry.BigEtaleSite.containing X).Scheme) (f : T ⟶ S) :
     (Functor.sheafPushforwardContinuous
-      (AlgebraicGeometry.smallEtaleBaseChange (BigEtaleSite.containing X) f)
+      (AlgebraicGeometry.smallEtaleBaseChange (AlgebraicGeometry.BigEtaleSite.containing X) f)
       AddCommGrpCat.{u + 1}
-      (AlgebraicGeometry.SmallEtale.topology (BigEtaleSite.containing X) S.obj S.property)
-      (AlgebraicGeometry.SmallEtale.topology (BigEtaleSite.containing X) T.obj
+      (AlgebraicGeometry.SmallEtale.topology (AlgebraicGeometry.BigEtaleSite.containing X) S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology (AlgebraicGeometry.BigEtaleSite.containing X) T.obj
         T.property)).IsRightAdjoint :=
   isRightAdjoint_sheafPushforwardContinuous_addCommGrpCat_containing.{u, 0} X S T f
 
@@ -81,18 +81,18 @@ theorem isConstructibleEtaleAbelianSheaf_of_iso {X : Scheme.{u}}
     {F G : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}} (e : F ≅ G)
     (hF : _root_.Stacks.EtaleCohomology.IsConstructibleSmallEtaleAbelianSheaf.{u, 0} F) :
     _root_.Stacks.EtaleCohomology.IsConstructibleSmallEtaleAbelianSheaf.{u, 0} G :=
-  isConstructibleAbelianSheaf_congr _ _
-    ((SmallEtale.sheafEquiv (BigEtaleSite.containing X) X (BigEtaleSite.contains_containing X)
+  AlgebraicGeometry.isConstructibleAbelianSheaf_congr _ _
+    ((AlgebraicGeometry.SmallEtale.sheafEquiv (AlgebraicGeometry.BigEtaleSite.containing X) X (AlgebraicGeometry.BigEtaleSite.contains_containing X)
       AddCommGrpCat.{u + 1}).inverse.mapIso e) hF
 
 /-- **A zero abelian sheaf on Mathlib's small étale site is constructible.** -/
 theorem isConstructibleEtaleAbelianSheaf_of_isZero {X : Scheme.{u}}
     {F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}} (hF : IsZero F) :
     _root_.Stacks.EtaleCohomology.IsConstructibleSmallEtaleAbelianSheaf.{u, 0} F :=
-  isConstructibleAbelianSheaf_congr _ _
-    (((SmallEtale.sheafEquiv (BigEtaleSite.containing X) X (BigEtaleSite.contains_containing X)
+  AlgebraicGeometry.isConstructibleAbelianSheaf_congr _ _
+    (((AlgebraicGeometry.SmallEtale.sheafEquiv (AlgebraicGeometry.BigEtaleSite.containing X) X (AlgebraicGeometry.BigEtaleSite.contains_containing X)
       AddCommGrpCat.{u + 1}).inverse.map_isZero hF).isoZero.symm)
-    (isConstructibleAbelianSheaf_zero _ _)
+    (AlgebraicGeometry.isConstructibleAbelianSheaf_zero _ _)
 
 end Stacks.EtaleCohomology
 

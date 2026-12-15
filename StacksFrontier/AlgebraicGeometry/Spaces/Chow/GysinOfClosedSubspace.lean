@@ -121,13 +121,15 @@ makes `hnotle` and `hsum` true rather than extra assumptions.
 * [Stacks Project, Tag 03MB](https://stacks.math.columbia.edu/tag/03MB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -215,3 +217,4 @@ end Main
 end AlgebraicGeometry.Space
 
 end
+end Stacks

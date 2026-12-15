@@ -41,34 +41,36 @@ products of copies of `Ω`, the shape the source's Groupoids, Lemma 0B7U asks fo
 * [Stacks Project, Tag 0B8G](https://stacks.math.columbia.edu/tag/0B8G)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space.GroupOverField
+open scoped _root_.AlgebraicGeometry
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
-variable {k : Type u} [Field k] (e : S ≅ Spec (.of k))
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
+variable {k : Type u} [Field k] (e : S ≅ AlgebraicGeometry.Spec (.of k))
 
 /-- The spectrum of a `k`-algebra `A`, as an object of the big fppf site of `S ≅ Spec k`. -/
 noncomputable abbrev algObj (A : Type u) [CommRing A] [Algebra k A]
-    (hA : C.Contains (Spec (.of A))) : BigFppfOver C S hS :=
-  Over.mk (⟨Spec.map (CommRingCat.ofHom (algebraMap k A)) ≫ e.inv⟩ : C.obj hA ⟶ C.obj hS)
+    (hA : C.Contains (AlgebraicGeometry.Spec (.of A))) : BigFppfOver C S hS :=
+  Over.mk (⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A)) ≫ e.inv⟩ : C.obj hA ⟶ C.obj hS)
 
 /-- The morphism `Spec A ⟶ Spec K` of the big fppf site of `S` attached to a `k`-algebra map
 `K ⟶ A` out of a field. -/
 noncomputable def algMap {K A : Type u} [Field K] [Algebra k K] [CommRing A] [Algebra k A]
-    {hK : C.Contains (Spec (.of K))} {hA : C.Contains (Spec (.of A))} (φ : K →ₐ[k] A) :
+    {hK : C.Contains (AlgebraicGeometry.Spec (.of K))} {hA : C.Contains (AlgebraicGeometry.Spec (.of A))} (φ : K →ₐ[k] A) :
     algObj C S hS e A hA ⟶ extObj C S hS e K hK :=
-  Over.homMk ⟨Spec.map (CommRingCat.ofHom φ.toRingHom)⟩ (by
+  Over.homMk ⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ.toRingHom)⟩ (by
     apply ObjectProperty.hom_ext
-    change Spec.map (CommRingCat.ofHom φ.toRingHom) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap k K)) ≫ e.inv =
-      Spec.map (CommRingCat.ofHom (algebraMap k A)) ≫ e.inv
-    rw [← Category.assoc, ← Spec.map_comp]
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ.toRingHom) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)) ≫ e.inv =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A)) ≫ e.inv
+    rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
     congr 2
     exact CommRingCat.hom_ext (RingHom.ext φ.commutes))
 
@@ -77,15 +79,15 @@ field-valued point, attached to a `k`-algebra map `A ⟶ M` for the algebra stru
 point. -/
 noncomputable def pointAlgMap {F : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
     (r : FieldValuedPoint C S hS F) {A : Type u} [CommRing A] [Algebra k A]
-    {hA : C.Contains (Spec (.of A))}
+    {hA : C.Contains (AlgebraicGeometry.Spec (.of A))}
     (γ : letI := pointAlgebra C S hS e r; A →ₐ[k] r.carrier) :
     r.siteObject C S hS F ⟶ algObj C S hS e A hA :=
   letI := pointAlgebra C S hS e r
-  Over.homMk ⟨Spec.map (CommRingCat.ofHom γ.toRingHom)⟩ (by
+  Over.homMk ⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom γ.toRingHom)⟩ (by
     apply ObjectProperty.hom_ext
-    change Spec.map (CommRingCat.ofHom γ.toRingHom) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap k A)) ≫ e.inv = r.toBase
-    rw [toBase_eq_pointAlgebra C S hS e r, ← Category.assoc, ← Spec.map_comp]
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom γ.toRingHom) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A)) ≫ e.inv = r.toBase
+    rw [toBase_eq_pointAlgebra C S hS e r, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
     congr 2
     exact CommRingCat.hom_ext (RingHom.ext γ.commutes))
 
@@ -93,20 +95,20 @@ noncomputable def pointAlgMap {F : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
 the `k`-algebra map `γ ∘ φ`. -/
 theorem pointAlgMap_comp_algMap {F : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
     (r : FieldValuedPoint C S hS F) {K A : Type u} [Field K] [Algebra k K] [CommRing A]
-    [Algebra k A] {hK : C.Contains (Spec (.of K))} {hA : C.Contains (Spec (.of A))}
+    [Algebra k A] {hK : C.Contains (AlgebraicGeometry.Spec (.of K))} {hA : C.Contains (AlgebraicGeometry.Spec (.of A))}
     (γ : letI := pointAlgebra C S hS e r; A →ₐ[k] r.carrier) (φ : K →ₐ[k] A)
     (h : r.siteObject C S hS F ⟶ extObj C S hS e K hK)
     (β : letI := pointAlgebra C S hS e r; K →ₐ[k] r.carrier)
     (hβ : letI := pointAlgebra C S hS e r
-      h.left.hom = Spec.map (CommRingCat.ofHom β.toRingHom))
+      h.left.hom = AlgebraicGeometry.Spec.map (CommRingCat.ofHom β.toRingHom))
     (hγ : letI := pointAlgebra C S hS e r; γ.comp φ = β) :
     pointAlgMap C S hS e r (hA := hA) γ ≫ algMap C S hS e φ = h := by
   let := pointAlgebra C S hS e r
   apply Over.OverMorphism.ext
   apply ObjectProperty.hom_ext
-  change Spec.map (CommRingCat.ofHom γ.toRingHom) ≫
-      Spec.map (CommRingCat.ofHom φ.toRingHom) = h.left.hom
-  rw [hβ, ← Spec.map_comp, ← hγ]
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom γ.toRingHom) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ.toRingHom) = h.left.hom
+  rw [hβ, ← AlgebraicGeometry.Spec.map_comp, ← hγ]
   rfl
 
 /-- **The fibre of `X_Ω ⟶ X` over an `Ω`-valued point.** Let `p : h_Ω ⟶ X` be an `Ω`-valued
@@ -118,9 +120,9 @@ A point of the fibre is represented, over a common field `M`, by a point `(β, x
 with `x = p ∘ α`; the factorisation `γ : A ⟶ M` of `(β, α)` exhibits it as the image of the
 `M`-valued point `Spec γ` of `Spec A`. -/
 theorem mem_range_of_pointsMap_snd_eq (X : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u) (Ω : Type u)
-    [Field Ω] [Algebra k Ω] (hΩ : C.Contains (Spec (.of Ω)))
+    [Field Ω] [Algebra k Ω] (hΩ : C.Contains (AlgebraicGeometry.Spec (.of Ω)))
     (p : yoneda.obj (extObj C S hS e Ω hΩ) ⟶ X) (A : Type u) [CommRing A] [Algebra k A]
-    (hA : C.Contains (Spec (.of A))) (i₁ i₂ : Ω →ₐ[k] A)
+    (hA : C.Contains (AlgebraicGeometry.Spec (.of A))) (i₁ i₂ : Ω →ₐ[k] A)
     (hfac : ∀ (M : Type u) [Field M] [Algebra k M] (α β : Ω →ₐ[k] M),
       ∃ γ : A →ₐ[k] M, γ.comp i₁ = α ∧ γ.comp i₂ = β)
     (y : points C S hS (yoneda.obj (extObj C S hS e Ω hΩ) ⨯ X))
@@ -231,3 +233,4 @@ end PerfectClosureTensor
 end AlgebraicGeometry.Space.GroupOverField
 
 end
+end Stacks

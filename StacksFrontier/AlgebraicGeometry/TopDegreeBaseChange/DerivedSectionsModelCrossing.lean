@@ -113,7 +113,7 @@ covering sets of those tags are discussed in
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedSectionsLeray
   (derivedSectionsOverOpen derivedSectionsOverOpenUnit sectionsOverOpen)
 open Stacks.Cohomology.ModuleComparison (rightDerivedCompIso)

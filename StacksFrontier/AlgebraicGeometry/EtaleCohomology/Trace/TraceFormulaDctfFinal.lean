@@ -38,7 +38,7 @@ in which `perfectDerivedTrace` and `canonicalCompactSupportFrobenius` are define
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.FilteredDerived Opposite
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.CategoryTheory.FilteredDerived Opposite
 open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius
 
 attribute [local instance] HasDerivedCategory.standard
@@ -53,7 +53,7 @@ attribute [local instance] moduleCat_hasLimitsOfSize
 /-- **`R π_*` preserves `D_ctf` along proper morphisms**, for every finite ring `Λ`: for
 `π : X ⟶ Y` proper with `Y` Noetherian, both in the big étale site `B`, and `K ∈ D⁺(X, Λ)` with
 class in `D_ctf(X, Λ)`, the class of `R π_* K` lies in `D_ctf(Y, Λ)`. -/
-theorem properDirectImageCtfInput (B : BigEtaleSite.{u}) (Λ : Type) [Ring Λ] [Finite Λ] :
+theorem properDirectImageCtfInput (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type) [Ring Λ] [Finite Λ] :
     ProperDirectImageCtfInput B Λ :=
   fun π _ _ hX hY K hK => isCtf_etaleModuleDerivedDirectImage_of_isProper B π hX hY Λ
     (lowerShriekConstructibilityInput B) K hK
@@ -61,7 +61,7 @@ theorem properDirectImageCtfInput (B : BigEtaleSite.{u}) (Λ : Type) [Ring Λ] [
 variable (Λ : Type) [Ring Λ] [Finite Λ] {k : Type u} [Field k] [Fintype k] (kbar : Type u)
   [Field kbar] [IsAlgClosed kbar] [Algebra k kbar] [Algebra.IsAlgebraic k kbar] (p q : ℕ)
   [Fact p.Prime] [CharP k p] [CharP kbar p] (hcard : Fintype.card k = p ^ q)
-  (B : BigEtaleSite.{u})
+  (B : AlgebraicGeometry.BigEtaleSite.{u})
 
 variable {Λ kbar p q hcard B} in
 /-- **[Stacks, Tag 03V3]: the trace formula for `D_ctf`.** Let `X` be a separated scheme of finite
@@ -79,7 +79,7 @@ where `RΓ_c` is defined (Definition 03UT); the instance `Fintype (rationalPoint
 theorem perfectDerivedTrace_canonicalCompactSupportFrobenius_eq_sum_of_isCtf_of_isSeparated
     (hΛ : (Nat.card Λ : k) ≠ 0) {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [IsSeparated f] [QuasiCompact f]
-    [Fintype (rationalPoints f)] (J : CompactificationOf (Over.mk f))
+    [Fintype (rationalPoints f)] (J : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X)) (hX : B.Contains X)
     (hK : IsCtf B (B.obj X hX) Λ (DerivedCategory.Q.obj K.obj)) :
     ∃ (hKs : HasPerfectStalks Λ K) (hperf : StacksDraft.Perfect.IsPerfect

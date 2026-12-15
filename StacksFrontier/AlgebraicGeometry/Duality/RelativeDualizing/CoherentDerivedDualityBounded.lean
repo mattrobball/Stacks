@@ -108,7 +108,7 @@ isomorphism, an `𝒪_B`-module whose restriction along `g` is zero is zero. -/
 theorem isZero_of_isZero_restrictFunctor_of_isIso {A B : Scheme.{u}} (g : A ⟶ B) [IsIso g]
     {N : B.Modules} (h : IsZero ((Scheme.Modules.restrictFunctor g).obj N)) : IsZero N :=
   IsZero.of_iso ((Scheme.Modules.restrictFunctor (inv g)).map_isZero h)
-    ((Scheme.Modules.restrictFunctorCompInvIso g).app N).symm
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorCompInvIso g).app N).symm
 
 /-- Vanishing of a cohomology sheaf after restriction to `Spec Γ(X, U)` gives vanishing after
 restriction to the affine open `U` itself. -/
@@ -179,7 +179,7 @@ amplitude `[a, b]`. -/
 private theorem exists_restrictSpec_derivedSheafHom_iso
     {K : DerivedCategory X.Modules} (hK : IsDualizingComplex K)
     (L : DerivedCategory X.Modules)
-    (hLcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj L).IsCoherent)
+    (hLcoh : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj L)))
     (U : X.affineOpens) :
     ∃ (M ω : DerivedCategory (ModuleCat.{u} Γ(X, (U : X.Opens)))) (a b : ℤ),
       StacksDraft.InjectiveDimension.HasInjectiveAmplitude ω a b ∧
@@ -201,8 +201,8 @@ private theorem exists_restrictSpec_derivedSheafHom_iso
     (fun i => isCoherent_homology_restrictFunctor U.property.isoSpec.inv _
       (fun j => isCoherent_homology_restrictFunctor (U : X.Opens).ι L hLcoh j) i)
   obtain ⟨a, b, hab⟩ := hω.finiteInjectiveDimension
-  have hiso : IsIso (affineDerivedTildeHomComparison Γ(X, (U : X.Opens)) M ω) :=
-    isIso_affineDerivedTildeHomComparison_of_finite_homology Γ(X, (U : X.Opens)) M ω hM
+  have hiso : IsIso (AlgebraicGeometry.affineDerivedTildeHomComparison Γ(X, (U : X.Opens)) M ω) :=
+    AlgebraicGeometry.isIso_affineDerivedTildeHomComparison_of_finite_homology Γ(X, (U : X.Opens)) M ω hM
       hω.finiteInjectiveDimension
   have e2 := ((Stacks.SheafOfModules.derivedSheafHom
         (Spec Γ(X, (U : X.Opens))).sheaf).mapIso (Iso.op eL.symm)).app
@@ -212,7 +212,7 @@ private theorem exists_restrictSpec_derivedSheafHom_iso
         ((Scheme.Modules.restrictFunctor (U : X.Opens).ι).mapDerivedCategory.obj L)))).mapIso
           eK.symm
   refine ⟨M, ω, a, b, hab, fun p hLp => ?_, fun p hLp => ?_, ⟨asIso
-    (affineDerivedTildeHomComparison Γ(X, (U : X.Opens)) M ω) ≪≫ e2 ≪≫
+    (AlgebraicGeometry.affineDerivedTildeHomComparison Γ(X, (U : X.Opens)) M ω) ≪≫ e2 ≪≫
       (Stacks.SheafOfModules.derivedSheafHomSchemeIsoIso U.property.isoSpec.inv
         ((Scheme.Modules.restrictFunctor (U : X.Opens).ι).mapDerivedCategory.obj L)
         ((Scheme.Modules.restrictFunctor (U : X.Opens).ι).mapDerivedCategory.obj K)).symm ≪≫
@@ -223,7 +223,7 @@ private theorem exists_restrictSpec_derivedSheafHom_iso
       CategoryTheory.Functor.isGE_obj_mapDerivedCategory _ _ p
         (CategoryTheory.Functor.isGE_obj_mapDerivedCategory _ L p hLp)
     exact (DerivedCategory.isGE_iff _ p).2 fun i hi =>
-      (StandardModel.isZero_homology_mapDerivedCategory_obj_iff _ M i).1 <|
+      (AlgebraicGeometry.StandardModel.isZero_homology_mapDerivedCategory_obj_iff _ M i).1 <|
         IsZero.of_iso ((DerivedCategory.isGE_iff _ p).1 hLp' i hi)
           ((DerivedCategory.homologyFunctor (Spec Γ(X, (U : X.Opens))).Modules i).mapIso eL)
   · have := Stacks.Homology.isLE_mapDerivedCategory_obj
@@ -232,7 +232,7 @@ private theorem exists_restrictSpec_derivedSheafHom_iso
         ((Scheme.Modules.restrictFunctor (U : X.Opens).ι).mapDerivedCategory.obj L)).IsLE p :=
       Stacks.Homology.isLE_mapDerivedCategory_obj _ _ p
     exact (DerivedCategory.isLE_iff _ p).2 fun i hi =>
-      (StandardModel.isZero_homology_mapDerivedCategory_obj_iff _ M i).1 <|
+      (AlgebraicGeometry.StandardModel.isZero_homology_mapDerivedCategory_obj_iff _ M i).1 <|
         IsZero.of_iso (DerivedCategory.isZero_of_isLE _ p i hi)
           ((DerivedCategory.homologyFunctor (Spec Γ(X, (U : X.Opens))).Modules i).mapIso eL)
 
@@ -242,7 +242,7 @@ private theorem exists_restrictSpec_derivedSheafHom_iso
 theorem exists_isLE_restrictSpec_derivedSheafHom
     {K : DerivedCategory X.Modules} (hK : IsDualizingComplex K)
     (L : DerivedCategory X.Modules)
-    (hLcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj L).IsCoherent)
+    (hLcoh : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj L)))
     (p : ℤ) (hLp : L.IsGE p) (U : X.affineOpens) :
     ∃ m : ℤ, ((Scheme.Modules.restrictFunctor U.property.isoSpec.inv).mapDerivedCategory.obj
       ((Scheme.Modules.restrictFunctor (U : X.Opens).ι).mapDerivedCategory.obj
@@ -263,7 +263,7 @@ theorem exists_isLE_restrictSpec_derivedSheafHom
 theorem exists_isGE_restrictSpec_derivedSheafHom
     {K : DerivedCategory X.Modules} (hK : IsDualizingComplex K)
     (L : DerivedCategory X.Modules)
-    (hLcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj L).IsCoherent)
+    (hLcoh : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj L)))
     (p : ℤ) (hLp : L.IsLE p) (U : X.affineOpens) :
     ∃ m : ℤ, ((Scheme.Modules.restrictFunctor U.property.isoSpec.inv).mapDerivedCategory.obj
       ((Scheme.Modules.restrictFunctor (U : X.Opens).ι).mapDerivedCategory.obj

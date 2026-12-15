@@ -53,6 +53,7 @@ form a consumer computing with the mediating 1-morphism uses.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Bicategory CategoryTheory.Limits
 
 namespace CategoryTheory.Bicategory
@@ -490,3 +491,4 @@ noncomputable def isFinalTwoCommSq_of_isTwoFibreProduct_of_legsDetect {P Q : Two
   isFinalTwoCommSq_of_legsDetect hP (legsDetect_of_isTwoFibreProduct hP hQ hdQ)
 
 end CategoryTheory.Bicategory
+end Stacks

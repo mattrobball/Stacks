@@ -126,9 +126,9 @@ theorem tensorHom_of_of {X₁ Y₁ X₂ Y₂ : CorrespondenceCategory k} {r r' :
 
 /-- The tensor product of morphisms of degrees `r` and `r'` has degree `r + r'`. -/
 theorem tensorHom_mem_grade {X₁ Y₁ X₂ Y₂ : CorrespondenceCategory k} {f : X₁ ⟶ Y₁}
-    {g : X₂ ⟶ Y₂} {r r' : ℤ} (hf : f ∈ GradedCategory.grade (R := ℚ) X₁ Y₁ r)
-    (hg : g ∈ GradedCategory.grade (R := ℚ) X₂ Y₂ r') :
-    tensorHom f g ∈ GradedCategory.grade (R := ℚ) (tensorObj X₁ X₂) (tensorObj Y₁ Y₂) (r + r') := by
+    {g : X₂ ⟶ Y₂} {r r' : ℤ} (hf : f ∈ CategoryTheory.GradedCategory.grade (R := ℚ) X₁ Y₁ r)
+    (hg : g ∈ CategoryTheory.GradedCategory.grade (R := ℚ) X₂ Y₂ r') :
+    tensorHom f g ∈ CategoryTheory.GradedCategory.grade (R := ℚ) (tensorObj X₁ X₂) (tensorObj Y₁ Y₂) (r + r') := by
   obtain ⟨a, rfl⟩ := (GradedCompositionData.mem_grade_iff _).1 hf
   obtain ⟨b, rfl⟩ := (GradedCompositionData.mem_grade_iff _).1 hg
   rw [tensorHom_of_of]
@@ -155,13 +155,13 @@ theorem graphIso_inv {X Y : (SmoothProjectiveScheme k).FullSubcategory} (e : X �
 
 /-- The graph of an isomorphism has degree `0`. -/
 theorem graphIso_hom_mem_grade {X Y : (SmoothProjectiveScheme k).FullSubcategory} (e : X ≅ Y) :
-    (graphIso e).hom ∈ GradedCategory.grade (R := ℚ) (GradedCompositionData.Obj.mk X :
+    (graphIso e).hom ∈ CategoryTheory.GradedCategory.grade (R := ℚ) (GradedCompositionData.Obj.mk X :
       CorrespondenceCategory k) (GradedCompositionData.Obj.mk Y) 0 :=
   graphHom_mem_grade e.inv
 
 /-- The inverse of the graph of an isomorphism has degree `0`. -/
 theorem graphIso_inv_mem_grade {X Y : (SmoothProjectiveScheme k).FullSubcategory} (e : X ≅ Y) :
-    (graphIso e).inv ∈ GradedCategory.grade (R := ℚ) (GradedCompositionData.Obj.mk Y :
+    (graphIso e).inv ∈ CategoryTheory.GradedCategory.grade (R := ℚ) (GradedCompositionData.Obj.mk Y :
       CorrespondenceCategory k) (GradedCompositionData.Obj.mk X) 0 :=
   graphHom_mem_grade e.hom
 

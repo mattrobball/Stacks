@@ -43,19 +43,21 @@ inclusion of a subsheaf is a monomorphism, so the uniqueness of epi-mono factori
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X X' : AlgebraicSpaces B S hS} (g : X ⟶ X')
     (𝓘 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf
@@ -105,8 +107,8 @@ theorem isCartesianOnAffineCharts_pullbackIdealImage
 
 /-- **The inverse-image ideal of a quasi-coherent sheaf of ideals is quasi-coherent.** -/
 theorem isQuasicoherentOnSite_pullbackIdealImage
-    (hI : 𝓘.toSheafOfModules.IsQuasicoherentOnSite) :
-    (pullbackIdealImage B S hS g 𝓘).toSheafOfModules.IsQuasicoherentOnSite :=
+    (hI : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules)) :
+    (SheafOfModules.IsQuasicoherentOnSite (pullbackIdealImage B S hS g 𝓘).toSheafOfModules) :=
   (isQuasicoherentOnSite_iff_isCartesianOnAffineCharts B S hS X.obj X.property _).2
     (isCartesianOnAffineCharts_pullbackIdealImage B S hS g 𝓘
       ((isQuasicoherentOnSite_iff_isCartesianOnAffineCharts B S hS X'.obj X'.property _).1 hI))
@@ -114,3 +116,4 @@ theorem isQuasicoherentOnSite_pullbackIdealImage
 end AlgebraicGeometry.Space
 
 end
+end Stacks

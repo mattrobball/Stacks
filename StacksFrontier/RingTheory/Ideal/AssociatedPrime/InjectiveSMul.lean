@@ -31,6 +31,7 @@ statement for the closed-fibre member can genuinely fail. See the implementation
 * [Stacks Project, Tag 00LA](https://stacks.math.columbia.edu/tag/00LA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 variable {R : Type*} [CommRing R] [IsLocalRing R] {M : Type*} [AddCommGroup M] [Module R M]
@@ -53,3 +54,4 @@ public theorem not_isAssociatedPrimeStacks_maximalIdeal_of_isSMulRegular
   simp
 
 end
+end Stacks

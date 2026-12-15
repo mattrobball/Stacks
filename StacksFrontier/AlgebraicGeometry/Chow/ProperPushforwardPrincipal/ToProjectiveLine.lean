@@ -53,9 +53,9 @@ universe u
 namespace AlgebraicGeometry
 
 /-- **An injective map of domains induces a dominant morphism of spectra.** -/
-theorem isDominant_Spec_map_of_injective {R S : CommRingCat.{u}} [IsDomain R] [IsDomain S]
+theorem _root_.Stacks.AlgebraicGeometry.isDominant_Spec_map_of_injective {R S : CommRingCat.{u}} [IsDomain R] [IsDomain S]
     (φ : R ⟶ S) (hφ : Function.Injective φ.hom) : IsDominant (Spec.map φ) := by
-  refine ((tfae_isDominant_of_isIntegral (Spec.map φ)).out 1 2).mpr ?_
+  refine ((Stacks.AlgebraicGeometry.tfae_isDominant_of_isIntegral (Spec.map φ)).out 1 2).mpr ?_
   rw [genericPoint_eq_bot_of_affine R, genericPoint_eq_bot_of_affine S]
   refine PrimeSpectrum.ext ?_
   change Ideal.comap φ.hom (⊥ : PrimeSpectrum S).asIdeal = (⊥ : PrimeSpectrum R).asIdeal
@@ -65,7 +65,7 @@ theorem isDominant_Spec_map_of_injective {R S : CommRingCat.{u}} [IsDomain R] [I
 
 /-- Every morphism to an affine scheme factors through the canonical morphism to the spectrum of
 the global sections of its source. -/
-theorem eq_toSpecΓ_comp_Spec_map {W : Scheme.{u}} {R : CommRingCat.{u}} (g : W ⟶ Spec R) :
+theorem _root_.Stacks.AlgebraicGeometry.eq_toSpecΓ_comp_Spec_map {W : Scheme.{u}} {R : CommRingCat.{u}} (g : W ⟶ Spec R) :
     g = W.toSpecΓ ≫ Spec.map ((Scheme.ΓSpecIso R).inv ≫ g.appTop) := by
   rw [Spec.map_comp, ← Scheme.toSpecΓ_naturality_assoc]
   simp
@@ -91,7 +91,7 @@ theorem injective_eval₂RingHom_of_ne_zero_of_not_isUnit {k : Type u} [Field k]
 
 /-- **An integral affine scheme with more than one point has a nonzero non-unit global
 section.** -/
-theorem exists_ne_zero_not_isUnit_globalSections (W : Scheme.{u}) [IsAffine W] [IsIntegral W]
+theorem exists_ne_zero_not_isUnit_globalSections (W : Scheme.{u}) [IsAffine W] [AlgebraicGeometry.IsIntegral W]
     (hns : ¬ Subsingleton W) : ∃ s : Γ(W, ⊤), s ≠ 0 ∧ ¬ IsUnit s := by
   have _ := not_subsingleton_iff_nontrivial.mp hns
   obtain ⟨w, hw⟩ := (Scheme.homeoOfIso W.isoSpec).injective.exists_ne
@@ -111,7 +111,7 @@ theorem not_subsingleton_of_one_le_topologicalKrullDim {Z : Type u} [Topological
 
 /-- **An integral scheme of dimension at least one has a dense affine open with more than one
 point.** -/
-theorem exists_affineOpen_not_subsingleton {X : Scheme.{u}} [IsIntegral X]
+theorem exists_affineOpen_not_subsingleton {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     (hdim : 1 ≤ topologicalKrullDim X) :
     ∃ U : X.Opens, IsAffineOpen U ∧ Dense (U : Set X) ∧ ¬ Subsingleton U.toScheme := by
   have _ := not_subsingleton_iff_nontrivial.mp
@@ -129,16 +129,16 @@ theorem exists_affineOpen_not_subsingleton {X : Scheme.{u}} [IsIntegral X]
 scheme `X` over a field `k` of dimension at least one there is a dense affine open `U` and a
 dominant morphism `U ⟶ ℙ¹_k` over `k`. -/
 theorem exists_isDominant_partialMap_to_projectiveLine {k : Type u} [Field k] {X : Scheme.{u}}
-    [IsIntegral X] (q : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsIntegral X] (q : X ⟶ AlgebraicGeometry.Spec (.of k))
     (hdim : 1 ≤ topologicalKrullDim X) :
-    ∃ (U : X.Opens) (ψ : U.toScheme ⟶ projectiveLine k),
+    ∃ (U : X.Opens) (ψ : U.toScheme ⟶ AlgebraicGeometry.projectiveLine k),
       Dense (U : Set X) ∧ IsDominant ψ ∧
-        ψ ≫ (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) = U.ι ≫ q := by
+        ψ ≫ (AlgebraicGeometry.projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) = U.ι ≫ q := by
   obtain ⟨U, hU, hdense, hns⟩ := exists_affineOpen_not_subsingleton (X := X) hdim
   have _ : IsAffine U.toScheme := hU
   obtain ⟨u₀, -, -⟩ := not_subsingleton_iff_nontrivial.mp hns
   have _ : Nonempty U := ⟨u₀⟩
-  have _ : IsIntegral U.toScheme := inferInstance
+  have _ : AlgebraicGeometry.IsIntegral U.toScheme := inferInstance
   obtain ⟨s, hs0, hsu⟩ := exists_ne_zero_not_isUnit_globalSections U.toScheme hns
   set ρ : CommRingCat.of k ⟶ Γ(U.toScheme, ⊤) :=
     (Scheme.ΓSpecIso (.of k)).inv ≫ (U.ι ≫ q).appTop
@@ -150,15 +150,15 @@ theorem exists_isDominant_partialMap_to_projectiveLine {k : Type u} [Field k] {X
     refine CommRingCat.hom_ext (RingHom.ext fun c ↦ ?_)
     change Polynomial.eval₂RingHom ρ.hom s (Polynomial.C c) = ρ.hom c
     simp
-  refine ⟨U, U.toScheme.toSpecΓ ≫ Spec.map φ ≫ projectiveLineXChart k, hdense, ?_, ?_⟩
-  · have _ : IsDominant (Spec.map φ) := isDominant_Spec_map_of_injective φ hφinj
+  refine ⟨U, U.toScheme.toSpecΓ ≫ Spec.map φ ≫ AlgebraicGeometry.projectiveLineXChart k, hdense, ?_, ?_⟩
+  · have _ : IsDominant (Spec.map φ) := AlgebraicGeometry.isDominant_Spec_map_of_injective φ hφinj
     have _ : IsDominant U.toScheme.toSpecΓ := by
       have _ : IsIso U.toScheme.toSpecΓ := inferInstance
       infer_instance
     infer_instance
-  · rw [Category.assoc, Category.assoc, projectiveLineXChart_comp_structureMorphism,
-      projectiveLineAffineStructureMorphism, ← Spec.map_comp, hCφ]
-    exact (eq_toSpecΓ_comp_Spec_map (U.ι ≫ q)).symm
+  · rw [Category.assoc, Category.assoc, AlgebraicGeometry.projectiveLineXChart_comp_structureMorphism,
+      AlgebraicGeometry.projectiveLineAffineStructureMorphism, ← Spec.map_comp, hCφ]
+    exact (AlgebraicGeometry.eq_toSpecΓ_comp_Spec_map (U.ι ≫ q)).symm
 
 /-! ### Extending the partial map across the curve -/
 
@@ -175,39 +175,39 @@ normal proper curve `X` over a field `k` there is a proper dominant morphism `X 
 `k`. -/
 theorem exists_isProper_isDominant_to_projectiveLine (k : Type u) [Field k] (X : Scheme.{u})
     [X.Over (AlgebraicGeometry.Spec (.of k))]
-    [IsCurve k (X ↘ AlgebraicGeometry.Spec (.of k))] [IsNormal X]
+    [AlgebraicGeometry.IsCurve k (X ↘ AlgebraicGeometry.Spec (.of k))] [AlgebraicGeometry.IsNormal X]
     [IsProper (X ↘ AlgebraicGeometry.Spec (.of k))] :
-    ∃ p : X ⟶ projectiveLine k, IsProper p ∧ IsDominant p ∧
-      p ≫ (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) =
+    ∃ p : X ⟶ AlgebraicGeometry.projectiveLine k, IsProper p ∧ IsDominant p ∧
+      p ≫ (AlgebraicGeometry.projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) =
         X ↘ AlgebraicGeometry.Spec (.of k) := by
   have hdim : topologicalKrullDim X = 1 :=
-    IsCurve.topologicalKrullDim_eq_one (k := k) (f := X ↘ AlgebraicGeometry.Spec (.of k))
+    AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k) (f := X ↘ AlgebraicGeometry.Spec (.of k))
   obtain ⟨U, ψ, hdense, hψdom, hψover⟩ :=
     exists_isDominant_partialMap_to_projectiveLine (X ↘ AlgebraicGeometry.Spec (.of k))
       (le_of_eq hdim.symm)
-  let pm : Scheme.PartialMap X (projectiveLine k) := ⟨U, hdense, ψ⟩
+  let pm : Scheme.PartialMap X (AlgebraicGeometry.projectiveLine k) := ⟨U, hdense, ψ⟩
   have _ : IsDominant pm.hom := hψdom
   have _ : pm.IsOver (X ↘ AlgebraicGeometry.Spec (.of k))
-      (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) := by
+      (AlgebraicGeometry.projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) := by
     rwa [Scheme.PartialMap.isOver_iff]
   set XO : CategoryTheory.Over (AlgebraicGeometry.Spec (.of k)) :=
     CategoryTheory.Over.mk (X ↘ AlgebraicGeometry.Spec (.of k))
   set YO : CategoryTheory.Over (AlgebraicGeometry.Spec (.of k)) :=
-    CategoryTheory.Over.mk (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k))
-  have _ : IsCurve k XO.hom :=
-    inferInstanceAs (IsCurve k (X ↘ AlgebraicGeometry.Spec (.of k)))
-  have _ : IsNormal XO.left := inferInstanceAs (IsNormal X)
-  have _ : IsProperVariety k YO.hom :=
-    inferInstanceAs (IsProperVariety k (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)))
-  obtain ⟨f, hf⟩ := (toRationalMap_bijective k XO YO).2
+    CategoryTheory.Over.mk (AlgebraicGeometry.projectiveLine k ↘ AlgebraicGeometry.Spec (.of k))
+  have _ : AlgebraicGeometry.IsCurve k XO.hom :=
+    inferInstanceAs (AlgebraicGeometry.IsCurve k (X ↘ AlgebraicGeometry.Spec (.of k)))
+  have _ : AlgebraicGeometry.IsNormal XO.left := inferInstanceAs (AlgebraicGeometry.IsNormal X)
+  have _ : AlgebraicGeometry.IsProperVariety k YO.hom :=
+    inferInstanceAs (AlgebraicGeometry.IsProperVariety k (AlgebraicGeometry.projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)))
+  obtain ⟨f, hf⟩ := (AlgebraicGeometry.toRationalMap_bijective k XO YO).2
     ⟨pm.toRationalMap, Scheme.RationalMap.IsOver.mk ⟨pm, by
       rwa [Scheme.PartialMap.isOver_iff], rfl⟩⟩
   have hrat : f.left.toRationalMap = pm.toRationalMap := congrArg Subtype.val hf
-  have _ : IsProper (f.left ≫ (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k))) := by
-    rw [show f.left ≫ (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) =
+  have _ : IsProper (f.left ≫ (AlgebraicGeometry.projectiveLine k ↘ AlgebraicGeometry.Spec (.of k))) := by
+    rw [show f.left ≫ (AlgebraicGeometry.projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) =
       X ↘ AlgebraicGeometry.Spec (.of k) from f.w]
     infer_instance
-  refine ⟨f.left, IsProper.of_comp f.left (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)),
+  refine ⟨f.left, IsProper.of_comp f.left (AlgebraicGeometry.projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)),
     isDominant_of_isDominant_toRationalMap f.left ?_, f.w⟩
   rw [hrat]
   infer_instance

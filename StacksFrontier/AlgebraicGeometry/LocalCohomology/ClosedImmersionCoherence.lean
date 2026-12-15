@@ -234,7 +234,7 @@ variable {Z X : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] (G : Z.Modules)
 sections, when `G` is coherent: on the affine open `i ⁻¹ᵁ V` of `Z` the module `G` is the sheaf
 associated with a finite module, so it has finitely many global generating sections there, and
 those push forward along the closed immersion `i ∣_ V`. -/
-theorem exists_finite_generatingSections_restrict_pushforward [G.IsCoherent]
+theorem exists_finite_generatingSections_restrict_pushforward [(Root.SheafOfModules.IsCoherent G)]
     (V : X.affineOpens) :
     ∃ σ : (((Scheme.Modules.pushforward i).obj G).restrict (V : X.Opens).ι).GeneratingSections,
       Finite σ.I := by
@@ -254,7 +254,7 @@ theorem exists_finite_generatingSections_restrict_pushforward [G.IsCoherent]
 /-- **The direct image of a coherent module along a closed immersion is of finite type.** Being
 of finite type is checked on the affine opens of `X`, which cover it, by
 `Stacks.AlgebraicGeometry.CoherentTFAE.isFiniteType_of_restrict_generatingSections`. -/
-theorem isFiniteType_pushforward_of_isCoherent (h : G.IsCoherent) :
+theorem isFiniteType_pushforward_of_isCoherent (h : (Root.SheafOfModules.IsCoherent G)) :
     ((Scheme.Modules.pushforward i).obj G).IsFiniteType := by
   choose σ hσ using exists_finite_generatingSections_restrict_pushforward i G
   exact Stacks.AlgebraicGeometry.CoherentTFAE.isFiniteType_of_restrict_generatingSections _
@@ -266,8 +266,8 @@ theorem isFiniteType_pushforward_of_isCoherent (h : G.IsCoherent) :
 immersion is quasi-compact and quasi-separated, it is of finite type by
 `Stacks.ClosedImmersion.isFiniteType_pushforward_of_isCoherent`, and on a locally Noetherian
 scheme a quasi-coherent module of finite type is coherent. -/
-theorem isCoherent_pushforward [IsLocallyNoetherian X] (h : G.IsCoherent) :
-    ((Scheme.Modules.pushforward i).obj G).IsCoherent := by
+theorem isCoherent_pushforward [IsLocallyNoetherian X] (h : (Root.SheafOfModules.IsCoherent G)) :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj G)) := by
   have : G.IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent G).1
   have := AlgebraicGeometry.pushforward_isQuasicoherent i G
@@ -299,17 +299,17 @@ theorem isCoherent_pushforward_pointClosure_of_isCoherent_pushforward {U X : Sch
         (Closeds.closure ({j x} : Set X))).subschemeι =
       (Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure ({x} : Set U))).subschemeι ≫ j)
-    (h : ((Scheme.Modules.pushforward j').obj
+    (h : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j').obj
       (SheafOfModules.unit
         (Scheme.IdealSheafData.vanishingIdeal
-          (Closeds.closure ({x} : Set U))).subscheme.ringCatSheaf)).IsCoherent) :
-    ((Scheme.Modules.pushforward j).obj
+          (Closeds.closure ({x} : Set U))).subscheme.ringCatSheaf)))) :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj
       ((Scheme.Modules.pushforward
         (Scheme.IdealSheafData.vanishingIdeal
           (Closeds.closure ({x} : Set U))).subschemeι).obj
         (SheafOfModules.unit
           (Scheme.IdealSheafData.vanishingIdeal
-            (Closeds.closure ({x} : Set U))).subscheme.ringCatSheaf))).IsCoherent :=
+            (Closeds.closure ({x} : Set U))).subscheme.ringCatSheaf)))) :=
   have := Stacks.ClosedImmersion.isCoherent_pushforward
     (Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({j x} : Set X))).subschemeι _ h

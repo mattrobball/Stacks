@@ -73,7 +73,7 @@ namespace Stacks.AlgebraicGeometry.RelativeProjDescent
 
 universe u
 
-variable {S : Scheme.{u}} (𝒜 : GradedAlgebra S)
+variable {S : Scheme.{u}} (𝒜 : RelativeProj.GradedAlgebra S)
 
 /-- **A chart family on a scheme over the base**: for every affine open `U` of `S` a morphism
 from the absolute `Proj Γ(U, 𝒜)`, cartesian over the inclusion of `U`, and compatible with the

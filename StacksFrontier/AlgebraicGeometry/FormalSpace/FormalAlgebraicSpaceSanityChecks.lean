@@ -71,15 +71,17 @@ surjection of sheaves out of the coproduct
 * [Stacks Project, Tag 0AJA](https://stacks.math.columbia.edu/tag/0AJA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An affine formal algebraic space over `S` is a quasi-compact formal algebraic space over
 `S`: its identity is a morphism from an affine formal algebraic space which is representable
@@ -96,9 +98,9 @@ theorem isSurjectiveOnSchemeBaseChanges_sigmaDesc_of_isLocallySurjective {X : Fp
     {I : Type (u + 1)} {Xi : I → FppfSheaf B S hS} (f : ∀ i, Xi i ⟶ X)
     (hf : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc f)) :
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc f)) :
     letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
-    IsSurjectiveOnSchemeBaseChanges B S hS (Sigma.desc f) := by
+    IsSurjectiveOnSchemeBaseChanges B S hS (Limits.Sigma.desc f) := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   exact fun _ _ _ _ _ sq ↦
     IsSurjective.of_isPullback B S hS sq (isSurjective_of_isLocallySurjective B S hS hf)
@@ -120,15 +122,15 @@ theorem isLocallySurjective_sigmaDesc_of_isSurjectiveOnSchemeBaseChanges
     (hetale : ∀ i, IsRepresentableEtale B S hS (f i))
     (hf : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      IsSurjectiveOnSchemeBaseChanges B S hS (Sigma.desc f)) :
+      IsSurjectiveOnSchemeBaseChanges B S hS (Limits.Sigma.desc f)) :
     letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
-    Sheaf.IsLocallySurjective (Sigma.desc f) := by
+    Sheaf.IsLocallySurjective (Limits.Sigma.desc f) := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
-  have hsurj : IsSurjective B S hS (Sigma.desc f) :=
+  have hsurj : IsSurjective B S hS (Limits.Sigma.desc f) :=
     isSurjective_of_isSurjectiveOnAffineBaseChanges B S hS _ fun T _ g W p q sq ↦ hf T g W p q sq
-  have hid : Sigma.desc (fun i ↦ Sigma.ι Xi i) = 𝟙 (∐ Xi) :=
+  have hid : Limits.Sigma.desc (fun i ↦ Sigma.ι Xi i) = 𝟙 (∐ Xi) :=
     Sigma.hom_ext _ _ fun i ↦ by rw [Sigma.ι_comp_desc, Category.comp_id]
-  have hιsurj : Sheaf.IsLocallySurjective (Sigma.desc (fun i ↦ Sigma.ι Xi i)) := by
+  have hιsurj : Sheaf.IsLocallySurjective (Limits.Sigma.desc (fun i ↦ Sigma.ι Xi i)) := by
     rw [hid]
     infer_instance
   refine isLocallySurjective_sigmaDesc_of_jointly_surjective_points B S hS f haffine hetale
@@ -137,7 +139,7 @@ theorem isLocallySurjective_sigmaDesc_of_isSurjectiveOnSchemeBaseChanges
   obtain ⟨i, w, rfl⟩ := exists_pointsMapULift_eq_of_isLocallySurjective_sigmaDesc B S hS
     (fun i ↦ Sigma.ι Xi i) hιsurj z
   refine ⟨i, w, ?_⟩
-  have hcomp : (f i).hom = (Sigma.ι Xi i).hom ≫ (Sigma.desc f).hom :=
+  have hcomp : (f i).hom = (Sigma.ι Xi i).hom ≫ (Limits.Sigma.desc f).hom :=
     congrArg (fun k : Xi i ⟶ X ↦ k.hom) (Sigma.ι_comp_desc f i).symm
   rw [hcomp, Space.pointsMapULift_comp]
   rfl
@@ -157,7 +159,7 @@ theorem isFormalAlgebraicSpace_iff_surjective_atlas (X : FppfSheaf B S hS) :
           (∀ i, ∃ hfi : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS (f i).hom,
             Space.HasPropertyULift.{u + 1} B S hS
               (fun _ _ g ↦ Space.IsEtaleULift.{u + 1} B S hS g.hom) (f i).hom hfi) ∧
-          IsSurjectiveOnSchemeBaseChanges B S hS (Sigma.desc f) := by
+          IsSurjectiveOnSchemeBaseChanges B S hS (Limits.Sigma.desc f) := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   exact ⟨fun ⟨hset, I, Xi, f, haffine, hetale, hsurj⟩ ↦ ⟨hset, I, Xi, f, haffine, hetale,
       isSurjectiveOnSchemeBaseChanges_sigmaDesc_of_isLocallySurjective B S hS f hsurj⟩,
@@ -203,7 +205,7 @@ theorem formalAlgebraicSpaces_discussion :
             (∀ i, ∃ hfi : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS (f i).hom,
               Space.HasPropertyULift.{u + 1} B S hS
                 (fun _ _ g ↦ Space.IsEtaleULift.{u + 1} B S hS g.hom) (f i).hom hfi) ∧
-            IsSurjectiveOnSchemeBaseChanges B S hS (Sigma.desc f)) ∧
+            IsSurjectiveOnSchemeBaseChanges B S hS (Limits.Sigma.desc f)) ∧
     (∀ X : FppfSheaf B S hS,
       IsAffineFormalAlgebraicSpace B S hS X → IsQuasiCompactSpace B S hS X) :=
   ⟨fun _ hX ↦ isFormalAlgebraicSpace_of_isAffineFormalAlgebraicSpace B S hS hX,
@@ -215,3 +217,4 @@ theorem formalAlgebraicSpaces_discussion :
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

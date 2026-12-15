@@ -70,15 +70,15 @@ site `C` transcribed to `Δ × C`.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open Stacks.PresheafOfModules.ChangeOfRings (unitMap')
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
-open AlgebraicGeometry.SheafOfModules (moduleSheaves)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleSheaves)
 
 universe u
 
@@ -206,19 +206,19 @@ dropped by `Stacks.SimplicialModules.derivedProjectionLowerShriekAugmentationBas
 (Tag 09D2, whose hypothesis is discharged for the standard resolution by
 `CategoryTheory.Sheaf.quasiIso_mooreAbSheafCochain_unitMap_augmentationCommRingMap`), and
 `Lπ_!(π^{-1}ℱ[0]) ≅ ℱ[0]` is `CategoryTheory.Sheaf.resolutionAtiyahTriangleThirdTermIso`. -/
-def atiyahTriangleThirdTermIso (F : SheafOfModules.{u} (targetRing J (B := B))) :
-    (resolutionAtiyahTriangle J f F).obj₃ ≅
+def _root_.Stacks.CategoryTheory.Sheaf.atiyahTriangleThirdTermIso (F : SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.targetRing J (B := B))) :
+    (Stacks.CategoryTheory.Sheaf.resolutionAtiyahTriangle J f F).obj₃ ≅
       DerivedCategory.Q.obj
-        ((HomologicalComplex.single (SheafOfModules.{u} (targetRing J (B := B)))
+        ((HomologicalComplex.single (SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.targetRing J (B := B)))
           (ComplexShape.up ℤ) 0).obj F) :=
-  resolutionAtiyahTriangleThirdTermIso J f F
-    ((resolutionLowerShriek J f).mapIso
-        (DerivedCategory.Q.mapIso (resolutionCoefficientsSingleIso J f F)) ≪≫
-      derivedProjectionLowerShriekAugmentationBaseChangeIso J (resolutionCommAugmentation J f)
-        (quasiIso_mooreAbSheafCochain_unitMap_augmentationCommRingMap J f)
+  Stacks.CategoryTheory.Sheaf.resolutionAtiyahTriangleThirdTermIso J f F
+    ((Stacks.CategoryTheory.Sheaf.resolutionLowerShriek J f).mapIso
+        (DerivedCategory.Q.mapIso (Stacks.CategoryTheory.Sheaf.resolutionCoefficientsSingleIso J f F)) ≪≫
+      derivedProjectionLowerShriekAugmentationBaseChangeIso J (Stacks.CategoryTheory.Sheaf.resolutionCommAugmentation J f)
+        (Stacks.CategoryTheory.Sheaf.quasiIso_mooreAbSheafCochain_unitMap_augmentationCommRingMap J f)
         ((HomologicalComplex.single
-          (SheafOfModules.{u} (projectionRing C J (targetRing J (B := B))))
-          (ComplexShape.up ℤ) 0).obj (projectionCoefficients J (B := B) F)))
+          (SheafOfModules.{u} (projectionRing C J (Stacks.CategoryTheory.Sheaf.targetRing J (B := B))))
+          (ComplexShape.up ℤ) 0).obj (Stacks.CategoryTheory.Sheaf.projectionCoefficients J (B := B) F)))
 
 /-- **The first term of the Atiyah triangle is `L_{ℬ/𝒜} ⊗^𝐋_ℬ ℱ`**, as a constructed isomorphism.
 The first term is the `Lπ_!` of Remark 09D3 of `Ω_{𝒫/π^{-1}𝒜} ⊗_𝒫 ε_*(π^{-1}ℱ)`, which
@@ -227,21 +227,21 @@ The first term is the `Lπ_!` of Remark 09D3 of `Ω_{𝒫/π^{-1}𝒜} ⊗_𝒫 
 `Stacks.SimplicialModules.derivedProjectionLowerShriekAugmentationBaseChangeIso` (Tag 09D2), and
 `CategoryTheory.Sheaf.derivedLowerShriekSimplicialDifferentialsIso` computes what remains as
 `L_{ℬ/𝒜} ⊗^𝐋_ℬ ℱ`. -/
-def atiyahTriangleFirstTermIso (F : SheafOfModules.{u} (targetRing J (B := B))) :
-    (resolutionAtiyahTriangle J f F).obj₁ ≅
+def _root_.Stacks.CategoryTheory.Sheaf.atiyahTriangleFirstTermIso (F : SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.targetRing J (B := B))) :
+    (Stacks.CategoryTheory.Sheaf.resolutionAtiyahTriangle J f F).obj₁ ≅
       ((derivedTensorProductFunctor B).obj
-          (DerivedCategory.Q.obj (cotangentComplex.{u, u, u} J f))).obj
+          (DerivedCategory.Q.obj (Stacks.CategoryTheory.Sheaf.cotangentComplex.{u, u, u} J f))).obj
         (DerivedCategory.Q.obj
           ((HomologicalComplex.single (Stacks.DerivedTensor.RingedSite.Modules B)
             (ComplexShape.up ℤ) 0).obj F)) :=
-  (resolutionLowerShriek J f).mapIso
-      (DerivedCategory.Q.mapIso (resolutionDifferentialsSingleIso J f F)) ≪≫
-    derivedProjectionLowerShriekAugmentationBaseChangeIso J (resolutionCommAugmentation J f)
-      (quasiIso_mooreAbSheafCochain_unitMap_augmentationCommRingMap J f)
+  (Stacks.CategoryTheory.Sheaf.resolutionLowerShriek J f).mapIso
+      (DerivedCategory.Q.mapIso (Stacks.CategoryTheory.Sheaf.resolutionDifferentialsSingleIso J f F)) ≪≫
+    derivedProjectionLowerShriekAugmentationBaseChangeIso J (Stacks.CategoryTheory.Sheaf.resolutionCommAugmentation J f)
+      (Stacks.CategoryTheory.Sheaf.quasiIso_mooreAbSheafCochain_unitMap_augmentationCommRingMap J f)
       ((HomologicalComplex.single
-        (SheafOfModules.{u} (projectionRing C J (targetRing J (B := B))))
-        (ComplexShape.up ℤ) 0).obj (simplicialDifferentialsCoefficients J f F)) ≪≫
-    derivedLowerShriekSimplicialDifferentialsIso J f F
+        (SheafOfModules.{u} (projectionRing C J (Stacks.CategoryTheory.Sheaf.targetRing J (B := B))))
+        (ComplexShape.up ℤ) 0).obj (Stacks.CategoryTheory.Sheaf.simplicialDifferentialsCoefficients J f F)) ≪≫
+    Stacks.CategoryTheory.Sheaf.derivedLowerShriekSimplicialDifferentialsIso J f F
 
 /-- **[Stacks, Tag 09DI], Definition 92.19.1: the Atiyah class of a sheaf of modules.** For a
 homomorphism `f : 𝒜 ⟶ ℬ` of sheaves of commutative rings on a site and a sheaf of `ℬ`-modules `ℱ`,
@@ -255,16 +255,16 @@ standard resolution (Tag 09DG), read through the identifications
 `CategoryTheory.Sheaf.atiyahTriangleFirstTermIso` and
 `CategoryTheory.Sheaf.atiyahTriangleThirdTermIso` of its outer terms. -/
 @[stacks 09DI]
-def sheafAtiyahClass (F : SheafOfModules.{u} (targetRing J (B := B))) :
+def _root_.Stacks.CategoryTheory.Sheaf.sheafAtiyahClass (F : SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.targetRing J (B := B))) :
     DerivedCategory.Q.obj
-        ((HomologicalComplex.single (SheafOfModules.{u} (targetRing J (B := B)))
+        ((HomologicalComplex.single (SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.targetRing J (B := B)))
           (ComplexShape.up ℤ) 0).obj F) ⟶
       (((derivedTensorProductFunctor B).obj
-          (DerivedCategory.Q.obj (cotangentComplex.{u, u, u} J f))).obj
+          (DerivedCategory.Q.obj (Stacks.CategoryTheory.Sheaf.cotangentComplex.{u, u, u} J f))).obj
         (DerivedCategory.Q.obj
           ((HomologicalComplex.single (Stacks.DerivedTensor.RingedSite.Modules B)
             (ComplexShape.up ℤ) 0).obj F)))⟦(1 : ℤ)⟧ :=
-  resolutionAtiyahClass J f F (atiyahTriangleFirstTermIso J f F) (atiyahTriangleThirdTermIso J f F)
+  Stacks.CategoryTheory.Sheaf.resolutionAtiyahClass J f F (Stacks.CategoryTheory.Sheaf.atiyahTriangleFirstTermIso J f F) (Stacks.CategoryTheory.Sheaf.atiyahTriangleThirdTermIso J f F)
 
 /-- **The triangle (92.19.0.2) of [Stacks, Tag 09DH], as the source displays it:**
 
@@ -272,11 +272,11 @@ def sheafAtiyahClass (F : SheafOfModules.{u} (targetRing J (B := B))) :
 
 the Atiyah triangle `CategoryTheory.Sheaf.resolutionAtiyahTriangle` read through the
 identifications of its outer terms; its last arrow is the Atiyah class. -/
-def sheafAtiyahTriangle (F : SheafOfModules.{u} (targetRing J (B := B))) :
-    Triangle (DerivedCategory (SheafOfModules.{u} (targetRing J (B := B)))) :=
-  Triangle.mk ((atiyahTriangleFirstTermIso J f F).inv ≫ (resolutionAtiyahTriangle J f F).mor₁)
-    ((resolutionAtiyahTriangle J f F).mor₂ ≫ (atiyahTriangleThirdTermIso J f F).hom)
-    (sheafAtiyahClass J f F)
+def _root_.Stacks.CategoryTheory.Sheaf.sheafAtiyahTriangle (F : SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.targetRing J (B := B))) :
+    Triangle (DerivedCategory (SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.targetRing J (B := B)))) :=
+  Triangle.mk ((Stacks.CategoryTheory.Sheaf.atiyahTriangleFirstTermIso J f F).inv ≫ (Stacks.CategoryTheory.Sheaf.resolutionAtiyahTriangle J f F).mor₁)
+    ((Stacks.CategoryTheory.Sheaf.resolutionAtiyahTriangle J f F).mor₂ ≫ (Stacks.CategoryTheory.Sheaf.atiyahTriangleThirdTermIso J f F).hom)
+    (Stacks.CategoryTheory.Sheaf.sheafAtiyahClass J f F)
 
 /-- **[Stacks, Tag 09DH], Equation 92.19.0.2.** For a homomorphism `f : 𝒜 ⟶ ℬ` of sheaves of
 commutative rings on a site and a sheaf of `ℬ`-modules `ℱ`,
@@ -288,18 +288,18 @@ is a distinguished triangle in `D(ℬ)`. -/
 (L_{ℬ/𝒜} ⊗^𝐋_ℬ ℱ)[1]` in `D(ℬ)`, for any homomorphism of sheaves of commutative rings on a site \
 and any sheaf of `ℬ`-modules, with the outer terms identified by the constructed isomorphisms \
 `atiyahTriangleFirstTermIso` and `atiyahTriangleThirdTermIso`"]
-theorem sheafAtiyahTriangle_distinguished (F : SheafOfModules.{u} (targetRing J (B := B))) :
-    sheafAtiyahTriangle J f F ∈ distinguishedTriangles :=
-  resolutionAtiyahClass_mem_distinguished J f F _ _
+theorem _root_.Stacks.CategoryTheory.Sheaf.sheafAtiyahTriangle_distinguished (F : SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.targetRing J (B := B))) :
+    Stacks.CategoryTheory.Sheaf.sheafAtiyahTriangle J f F ∈ distinguishedTriangles :=
+  Stacks.CategoryTheory.Sheaf.resolutionAtiyahClass_mem_distinguished J f F _ _
 
 /-- **The Atiyah class of [Stacks, Tag 09DI] is the last arrow of the distinguished triangle of
 [Stacks, Tag 09DH]**, whose first two arrows are those of the Atiyah triangle read through the
 identifications of its outer terms. -/
-theorem sheafAtiyahClass_mem_distinguished (F : SheafOfModules.{u} (targetRing J (B := B))) :
-    Triangle.mk ((atiyahTriangleFirstTermIso J f F).inv ≫ (resolutionAtiyahTriangle J f F).mor₁)
-        ((resolutionAtiyahTriangle J f F).mor₂ ≫ (atiyahTriangleThirdTermIso J f F).hom)
-        (sheafAtiyahClass J f F) ∈ distinguishedTriangles :=
-  sheafAtiyahTriangle_distinguished J f F
+theorem _root_.Stacks.CategoryTheory.Sheaf.sheafAtiyahClass_mem_distinguished (F : SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.targetRing J (B := B))) :
+    Triangle.mk ((Stacks.CategoryTheory.Sheaf.atiyahTriangleFirstTermIso J f F).inv ≫ (Stacks.CategoryTheory.Sheaf.resolutionAtiyahTriangle J f F).mor₁)
+        ((Stacks.CategoryTheory.Sheaf.resolutionAtiyahTriangle J f F).mor₂ ≫ (Stacks.CategoryTheory.Sheaf.atiyahTriangleThirdTermIso J f F).hom)
+        (Stacks.CategoryTheory.Sheaf.sheafAtiyahClass J f F) ∈ distinguishedTriangles :=
+  Stacks.CategoryTheory.Sheaf.sheafAtiyahTriangle_distinguished J f F
 
 end CategoryTheory.Sheaf
 

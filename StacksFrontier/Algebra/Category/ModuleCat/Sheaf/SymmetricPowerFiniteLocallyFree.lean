@@ -39,19 +39,19 @@ variable {C : Type u₁} [Category.{v} C] {J : GrothendieckTopology C}
   [∀ U : C, (J.over U).HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [∀ U : C, (J.over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ U : C, HasWeakSheafify (J.over U) AddCommGrpCat.{u}]
-  {F : _root_.SheafOfModules.{u} (Sheaf.toRingCat J Osharp)}
+  {F : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- The degree-`n` symmetric power of a finite locally free sheaf of modules is finite locally
 free. -/
 @[ega "II 1.7.7" "special case"]
 theorem isFiniteLocallyFree_symmetricPower
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras J F) (n : ℕ)
+    (A : TensorExteriorSymmetricAlgebras J F) (n : ℕ)
     (hF : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, v, u₁} F) :
     Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, v, u₁} (A.symmetricPower n) := by
   classical
   obtain ⟨q, hq, hft⟩ := hF.exists_isFiniteLocallyFreeData
   have E : ∀ i : q.I, (A.symmetricPower n).over (q.X i) ≅
-      _root_.SheafOfModules.free (R := (Sheaf.toRingCat J Osharp).over (q.X i))
+      _root_.SheafOfModules.free (R := (CategoryTheory.Sheaf.toRingCat J Osharp).over (q.X i))
         ↥{d : (q.generators i).I →₀ ℕ | d.degree = n} := fun i =>
     have : IsIso (q.generators i).π := hq.isIso i
     symmetricPowerOverFreeIsoOfIsoFree A (q.X i) n ((q.generators i).I)
@@ -64,7 +64,7 @@ theorem isFiniteLocallyFree_symmetricPower
     change IsIso ((_root_.SheafOfModules.free.generatingSections
       ↥{d : (q.generators i).I →₀ ℕ | d.degree = n}).ofEpi (E i).inv).π
     have h0 : IsIso (_root_.SheafOfModules.free.generatingSections
-        (R := (Sheaf.toRingCat J Osharp).over (q.X i))
+        (R := (CategoryTheory.Sheaf.toRingCat J Osharp).over (q.X i))
         ↥{d : (q.generators i).I →₀ ℕ | d.degree = n}).π := by
       rw [_root_.SheafOfModules.free.generatingSections_π]
       exact IsIso.id _

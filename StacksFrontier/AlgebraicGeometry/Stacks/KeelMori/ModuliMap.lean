@@ -39,15 +39,17 @@ it are étale schemes over its base which cover it.
 * `AlgebraicGeometry.Stack.KeelMoriCover.map_comp_moduliMap`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Groupoids
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace KeelMoriCover
 
@@ -73,12 +75,12 @@ noncomputable def π : yoneda.obj (U hC) ⟶ Mq hC := Space.quotientMap B S hS (
 
 /-- The quotient map `π : U ⟶ M` is surjective. -/
 theorem π_surjective : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) (π hC) :=
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) (π hC) :=
   Space.quotientMap_surjective_unconditional B S hS (tR hC) (sR hC)
 
 /-- The quotient map `π : U ⟶ M` is étale. -/
 theorem π_etale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) (π hC) :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) (π hC) :=
   Space.quotientMap_etale_unconditional B S hS (tR hC) (sR hC)
 
 /-- **`R` is the kernel pair of `U ⟶ M`** (Stacks 02WV). -/
@@ -107,7 +109,7 @@ noncomputable def pairObj {i j : C.ι} (y : (C.obj i).val.val.obj) (y' : (C.obj 
     (V : BigFppfOver B S hS) (θ : (C.map i).hom.hom.obj y ⟶ (C.map j).hom.hom.obj y')
     (hθ : 𝒳.val.val.p.IsHomLift (𝟙 V) θ) : (C.X i j).val.val.obj :=
   have : IsIso θ :=
-    Functor.isIso_of_fiber_isGroupoid (𝒳.val.isFiberedInGroupoids.fiber_isGroupoid V) θ hθ
+    CategoryTheory.Functor.isIso_of_fiber_isGroupoid (𝒳.val.isFiberedInGroupoids.fiber_isGroupoid V) θ hθ
   { base := V
     x := y
     y := y'
@@ -152,7 +154,7 @@ theorem compatibleAlong_φu : CompatibleAlong (g := fun i => (C.map i).hom) (φu
 /-! ### Local lifting along the cover -/
 
 /-- If `eqToHom e ≫ f = g`, then `f = eqToHom e.symm ≫ g`. -/
-theorem _root_.CategoryTheory.eq_eqToHom_comp_of {𝒜 : Type*} [Category 𝒜] {X X' Y : 𝒜}
+theorem _root_.Stacks.CategoryTheory.eq_eqToHom_comp_of {𝒜 : Type*} [Category 𝒜] {X X' Y : 𝒜}
     (e : X' = X) (f : X ⟶ Y) (g : X' ⟶ Y) (h : eqToHom e ≫ f = g) : f = eqToHom e.symm ≫ g := by
   subst e
   simpa using h
@@ -161,7 +163,7 @@ theorem _root_.CategoryTheory.eq_eqToHom_comp_of {𝒜 : Type*} [Category 𝒜] 
 noncomputable def objHom (x : 𝒳.val.val.obj) :
     schemeStack.{u, w} B S hS (𝒳.val.val.p.obj x) ⟶ 𝒳 :=
   Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
-    (Functor.TwoYoneda.liftBased 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (𝒳.val.val.p.obj x)
+    (CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (𝒳.val.val.p.obj x)
       (Functor.Fiber.mk (a := x) rfl)))
 
 variable (C) in
@@ -171,7 +173,7 @@ step); the `W i` cover `T` because the `g i` are jointly surjective on points (S
 along every arrow `V ⟶ W i` the object `x` is the image of an object of `𝒳 i`. -/
 theorem exists_etaleCover_lifts (x : 𝒳.val.val.obj) :
     ∃ (W : C.ι → BigFppfOver B S hS) (fU : ∀ i, W i ⟶ 𝒳.val.val.p.obj x),
-      (∀ i, Etale ((BigFppfOver.toScheme B S hS).map (fU i))) ∧
+      (∀ i, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (fU i))) ∧
       (∀ t : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x),
         ∃ i, t ∈ Set.range ((BigFppfOver.toScheme B S hS).map (fU i)).base) ∧
       ∀ (i : C.ι) {V : BigFppfOver B S hS} (l : V ⟶ W i),
@@ -200,7 +202,7 @@ theorem exists_etaleCover_lifts (x : 𝒳.val.val.obj) :
       apply Yoneda.fullyFaithful.map_injective
       rw [hfU i, ← representingMap_schemeFibredCategoryMap B S hS]
       exact (representingMap_congr_twoIso B S hS _ _ _ _
-        (Bicategory.InducedBicategory.isoHom (schemeStackMapIso B S hS
+        (CategoryTheory.Bicategory.InducedBicategory.isoHom (schemeStackMapIso B S hS
           (Bicategory.InducedBicategory.mkHom
             (ChartBaseChange.chartMap (C.map i) (objHom x) (eK i)))))).symm
     have hpts := AlgebraicStacks.pointsMap_eq_of_iso B S hS (schemeStackMapIso B S hS
@@ -218,28 +220,28 @@ theorem exists_etaleCover_lifts (x : 𝒳.val.val.obj) :
     let c := (eK i).hom.functor.obj (Over.mk l)
     have hcb : c.base = V :=
       ChartBaseChange.comparison_base (C.map i) (objHom x) (eK i) (Over.mk l)
-    have hsec : PresheafOfCategories.sectionOfObj
-        (PresheafOfCategories.sliceElementsEquivalenceOver (𝒳.val.val.p.obj x)) c.y
+    have hsec : CategoryTheory.PresheafOfCategories.sectionOfObj
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver (𝒳.val.val.p.obj x)) c.y
         (c.hy.trans hcb) = l ≫ fU i := by
       refine (representingMap_app_sectionOfObj
-        (PresheafOfCategories.sliceElementsEquivalenceOver (W i))
-        (PresheafOfCategories.sliceElementsEquivalenceOver _)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver (W i))
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)
         (ChartBaseChange.chartMap (C.map i) (objHom x) (eK i)) (Over.mk l) rfl).symm.trans ?_
       rw [← hfU i]
-      change (PresheafOfCategories.sectionOfObj
-        (PresheafOfCategories.sliceElementsEquivalenceOver (W i)) (Over.mk l) rfl) ≫ fU i = _
+      change (CategoryTheory.PresheafOfCategories.sectionOfObj
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver (W i)) (Over.mk l) rfl) ≫ fU i = _
       rw [ChartBaseChange.sectionOfObj_sliceElementsEquivalenceOver']
       simp
     have hsec' := (ChartBaseChange.sectionOfObj_sliceElementsEquivalenceOver' c.y
       (c.hy.trans hcb)).symm.trans hsec
-    let L := Functor.TwoYoneda.chosenLift 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
+    let L := CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
       (𝒳.val.val.p.obj x) (Functor.Fiber.mk (a := x) rfl) c.y
     refine ⟨c.x, c.iso.hom ≫ L.φ, ?_⟩
     have h₁ : 𝒳.val.val.p.IsHomLift (𝟙 V) c.iso.hom := by
       rw [← hcb]
       exact c.vertical
     have hy' : c.y.hom = eqToHom (c.hy.trans hcb) ≫ (l ≫ fU i) :=
-      eq_eqToHom_comp_of _ _ _ hsec'
+      CategoryTheory.eq_eqToHom_comp_of _ _ _ hsec'
     have h₂ : 𝒳.val.val.p.IsHomLift (l ≫ fU i) L.φ :=
       (IsHomLift.lift_eqToHom_comp_iff _ _ _ _).mp (hy' ▸ L.isStronglyCartesian.toIsHomLift)
     have h₃ := @IsHomLift.comp _ _ _ _ 𝒳.val.val.p _ _ _ _ _ _ (𝟙 V) (l ≫ fU i) c.iso.hom L.φ h₁
@@ -262,12 +264,12 @@ variable (C) in
 some member of the cover**, by a morphism over the identity: the étale cover of its base has a
 section. -/
 theorem exists_lift_of_isSpec (x : 𝒳.val.val.obj) {k : Type u} [Field k] [IsSepClosed k]
-    (hV : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x) ≅ Spec (.of k)) :
+    (hV : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x) ≅ AlgebraicGeometry.Spec (.of k)) :
     ∃ (i : C.ι) (y : (C.obj i).val.val.obj) (m : (C.map i).hom.hom.obj y ⟶ x),
       𝒳.val.val.p.IsHomLift (𝟙 (𝒳.val.val.p.obj x)) m := by
   obtain ⟨W, fU, het, hsurj, hlift⟩ := exists_etaleCover_lifts C x
   obtain ⟨i, w, -⟩ := hsurj (hV.inv default)
-  obtain ⟨l, hl, -⟩ := Scheme.exists_fac_of_etale_of_isSepClosed
+  obtain ⟨l, hl, -⟩ := AlgebraicGeometry.Scheme.exists_fac_of_etale_of_isSepClosed
     ((BigFppfOver.toScheme B S hS).map (fU i)) hV.inv w (eq_of_isSpec hV _ _)
   obtain ⟨σ, hσ⟩ := BigFppfOver.exists_hom_of_comp_eq B S hS (X := 𝒳.val.val.p.obj x) (Y := W i)
     (hV.hom ≫ l) (by
@@ -318,8 +320,8 @@ theorem obj_eq_mk_elementOf {𝒜 : AlgebraicStacks.{u, w} B S hS} {N : BigFppfO
     ∃ n : V ⟶ N, F.hom.hom.obj a =
       (⟨V, Discrete.mk n⟩ : (fibredCategory B S hS (yoneda.obj N)).val.obj) := by
   have hb : (F.hom.hom.obj a).base = V := (Functor.congr_obj F.hom.hom.w a).trans ha
-  exact ⟨PresheafOfCategories.elementOf (yoneda.obj N) hb,
-    PresheafOfCategories.obj_eq_of_elementOf_eq (P := yoneda.obj N) hb rfl rfl⟩
+  exact ⟨CategoryTheory.PresheafOfCategories.elementOf (yoneda.obj N) hb,
+    CategoryTheory.PresheafOfCategories.obj_eq_of_elementOf_eq (P := yoneda.obj N) hb rfl rfl⟩
 
 /-- The 1-morphism associated with `u i` sends the object given by `n : V ⟶ M i` to the object
 given by the image of `n` under `u i`. -/
@@ -334,7 +336,7 @@ geometric points with the same image in `M` lift to `𝒳 a` and `𝒳 b`; their
 related by `R = U ×_M U`, hence by a point of `N a b`, which comes from a geometric point of
 `𝒳 a ×_𝒳 𝒳 b` whose components are isomorphic to the two lifts. -/
 theorem moduliMap_injective_geometricPoints (k : Type u) [Field k] [IsAlgClosed k]
-    (V : BigFppfOver B S hS) (hV : (BigFppfOver.toScheme B S hS).obj V ≅ Spec (.of k))
+    (V : BigFppfOver B S hS) (hV : (BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec (.of k))
     (x₁ x₂ : 𝒳.val.val.obj) (h₁ : 𝒳.val.val.p.obj x₁ = V) (h₂ : 𝒳.val.val.p.obj x₂ = V)
     (h : (moduliMap hC).hom.hom.obj x₁ = (moduliMap hC).hom.hom.obj x₂) :
     ∃ α : x₁ ⟶ x₂, 𝒳.val.val.p.IsHomLift (𝟙 V) α := by
@@ -360,7 +362,7 @@ theorem moduliMap_injective_geometricPoints (k : Type u) [Field k] [IsAlgClosed 
         (IsHomLift.domain_eq 𝒳.val.val.p (𝟙 V) m))
       ((Functor.congr_obj (moduliMap hC).hom.hom.w x).trans hx)
       ((moduliMap hC).hom.hom.map m)
-      (by have := hm; exact Functor.isHomLift_map_of_comp_eq (moduliMap hC).hom.hom.w (𝟙 V) m)
+      (by have := hm; exact CategoryTheory.Functor.isHomLift_map_of_comp_eq (moduliMap hC).hom.hom.w (𝟙 V) m)
     refine e₁.symm.trans ((congrArg (fun G => G.hom.obj y) (map_comp_moduliMap hC j)).trans ?_)
     change (associatedMap B S hS (u hC j)).val.hom.obj ((C.f j).hom.hom.obj y) = _
     rw [hn, u_obj]
@@ -400,10 +402,10 @@ theorem moduliMap_injective_geometricPoints (k : Type u) [Field k] [IsAlgClosed 
   have hciso : 𝒳.val.val.p.IsHomLift (𝟙 V) c.iso.hom := by
     rw [← show c.base = V from hc]
     exact c.vertical
-  have hm₁i : IsIso m₁ := Functor.isIso_of_fiber_isGroupoid (hp.fiber_isGroupoid V) m₁ hm₁
+  have hm₁i : IsIso m₁ := CategoryTheory.Functor.isIso_of_fiber_isGroupoid (hp.fiber_isGroupoid V) m₁ hm₁
   have hm₁' := @IsHomLift.lift_id_inv _ _ _ _ 𝒳.val.val.p _ _ _ (asIso m₁) hm₁
-  have hgα₁ := Functor.isHomLift_map_of_comp_eq (C.map a').hom.hom.w (𝟙 V) α₁
-  have hgα₂ := Functor.isHomLift_map_of_comp_eq (C.map b').hom.hom.w (𝟙 V) α₂
+  have hgα₁ := CategoryTheory.Functor.isHomLift_map_of_comp_eq (C.map a').hom.hom.w (𝟙 V) α₁
+  have hgα₂ := CategoryTheory.Functor.isHomLift_map_of_comp_eq (C.map b').hom.hom.w (𝟙 V) α₂
   have l₄ := @IsHomLift.comp_of_lift_id _ _ _ _ 𝒳.val.val.p V _ _ _
     ((C.map b').hom.hom.map α₂) m₂ hgα₂ hm₂
   have l₃ := @IsHomLift.comp_of_lift_id _ _ _ _ 𝒳.val.val.p V _ _ _ c.iso.hom _ hciso l₄
@@ -426,7 +428,7 @@ noncomputable abbrev uSp (i : C.ι) : C.Msp i ⟶ Msp' hC := ObjectProperty.homM
 /-- **The squares (0DUU) are 2-cartesian**: `𝒳 i = M i ×_M 𝒳` (Stacks 0DUD, through the
 cartesian criterion of `AlgebraicGeometry.Stack.nonempty_isTwoFibreProduct_spaceModuliSquare`). -/
 theorem nonempty_isTwoFibreProduct_square (i : C.ι) :
-    Nonempty (Bicategory.IsTwoFibreProduct (spaceModuliSquare B S hS (M := Msp' hC)
+    Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct (spaceModuliSquare B S hS (M := Msp' hC)
       (M' := C.Msp i) (C.map i) (moduliMap hC) (C.f i) (uSp hC i)
       (map_comp_moduliMap hC i).symm)) :=
   nonempty_isTwoFibreProduct_spaceModuliSquare B S hS (M := Msp' hC) (M' := C.Msp i) (C.map i)
@@ -444,3 +446,4 @@ end KeelMoriCover
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

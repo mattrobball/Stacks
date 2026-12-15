@@ -91,15 +91,17 @@ as at `τ = étale`.
 * [Stacks Project, Tag 03DC](https://stacks.math.columbia.edu/tag/03DC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.SmallZariski
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The small Zariski site read as the opens of the space -/
 
@@ -225,3 +227,4 @@ public instance isIso_pullbackObjUnitToUnit :
 end AlgebraicGeometry.SmallZariski
 
 end
+end Stacks

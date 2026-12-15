@@ -84,15 +84,17 @@ smooth case of Stacks 036H directly.
 * [Stacks Project, Tag 06FC](https://stacks.math.columbia.edu/tag/06FC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Stacks 041S -/
 
@@ -104,7 +106,7 @@ instance isLocallyOfFiniteType_isLocalAtTarget_fpqc :
         IsLocallyOfFiniteType B S hS f.hom)
       (Topology.fpqc.precoverage.{u, v} B S hS) :=
   holdsOnEveryEtaleChart_isLocalAtTarget_fpqc B S hS
-    (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget
 
 /-! ### Stacks 06ER, the two finiteness cases at the smooth topology -/
@@ -121,7 +123,7 @@ instance isLocallyOfFiniteType_isLocalAtSource_smooth :
         IsLocallyOfFiniteType B S hS f.hom)
       (Topology.precoverage.{u, v} .smooth B S hS) :=
   isLocalAtSource_smooth_of_schemes B S hS
-    (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget
 
 /-- **Stacks 06ER**, local finite presentation at the smooth topology: being locally of finite
@@ -132,7 +134,7 @@ instance isLocallyOfFinitePresentation_isLocalAtSource_smooth :
         IsLocallyOfFinitePresentation B S hS f.hom)
       (Topology.precoverage.{u, v} .smooth B S hS) :=
   isLocalAtSource_smooth_of_schemes B S hS
-    (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget
 
 /-! ### Stacks 06FC, the two finiteness cases -/
@@ -195,3 +197,4 @@ theorem isSmoothLocalOnSourceAndTarget_locallyOfFinitePresentation :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

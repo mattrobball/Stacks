@@ -40,7 +40,8 @@ with `s` the source morphism.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -256,14 +257,14 @@ a mediating morphism `δ` from the tautological square, followed by the source m
 `s : R ⟶ U`, is the identity. -/
 theorem selfIntersectionDiagonalMap_comp_sourceMap (B : BigFppfSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) {𝒳 : AlgebraicStacks.{u, w} B S hS} (U : BigFppfOver B S hS)
-    (f : schemeStack.{u, w} B S hS U ⟶ 𝒳) (sq : Bicategory.TwoCommSq f f)
+    (f : schemeStack.{u, w} B S hS U ⟶ 𝒳) (sq : CategoryTheory.Bicategory.TwoCommSq f f)
     (R : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eU : StacksRepresentableCFG.EquivalenceOver
       (schemeStack.{u, w} B S hS U).val.val.p
-      (presheafOfCategories (yoneda.obj U ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (yoneda.obj U ⋙ typeToCat)).p)
     (eR : StacksRepresentableCFG.EquivalenceOver
-      sq.pt.val.val.p (presheafOfCategories (R ⋙ typeToCat)).p)
-    (δ : Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS U f) sq) :
+      sq.pt.val.val.p (CategoryTheory.presheafOfCategories (R ⋙ typeToCat)).p)
+    (δ : CategoryTheory.Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS U f) sq) :
     selfIntersectionDiagonalMap B S hS U f sq R eU eR δ ≫
       selfIntersectionSourceMap B S hS U f sq R eU eR = 𝟙 _ := by
   rw [← representingMap_comp B S hS _ _ _ eU eR eU δ.hom.hom sq.snd.hom]
@@ -281,14 +282,14 @@ extension `L/l`, lying over `e(ν)`: an arrow `π : w₀ ⟶ u₀` over `Spec L 
 theorem exists_etaleChart_point_isSeparable_selfIntersection (B : BigFppfSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S) {𝒳 : AlgebraicStacks.{u, w} B S hS}
     (V : BigFppfOver B S hS) (g : schemeStack.{u, w} B S hS V ⟶ 𝒳)
-    (T : Bicategory.TwoCommSq g g) (Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
+    (T : CategoryTheory.Bicategory.TwoCommSq g g) (Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hQ : IsAlgebraicSpace B S hS Q)
     (eV : StacksRepresentableCFG.EquivalenceOver
       (schemeStack.{u, w} B S hS V).val.val.p
-      (presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p)
     (eQ : StacksRepresentableCFG.EquivalenceOver
-      T.pt.val.val.p (presheafOfCategories (Q ⋙ typeToCat)).p)
-    (δ : Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS V g) T)
+      T.pt.val.val.p (CategoryTheory.presheafOfCategories (Q ⋙ typeToCat)).p)
+    (δ : CategoryTheory.Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS V g) T)
     {Λ l : Type u} [CommRing Λ] [Field l] [Algebra Λ l] {iΛ : Spec (.of Λ) ⟶ S}
     (u₀ : Over V)
     (hu₀ : (Over.forget V ⋙ Over.post B.inclusion).obj u₀ =
@@ -319,3 +320,4 @@ theorem exists_etaleChart_point_isSeparable_selfIntersection (B : BigFppfSite.{u
 end Stack
 
 end AlgebraicGeometry
+end Stacks

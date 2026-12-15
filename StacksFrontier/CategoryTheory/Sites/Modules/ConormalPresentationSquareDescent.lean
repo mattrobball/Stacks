@@ -61,7 +61,7 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [HasWeakSheafify J CommRingCat.{w}] [J.WEqualsLocallyBijective CommRingCat.{w}]
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   (A B : Sheaf J CommRingCat.{w}) (a : A ⟶ B)
-  (E₁ E₂ : Functor Cᵒᵖ (Type w)) (h : E₁ ⟶ E₂)
+  (E₁ E₂ : CategoryTheory.Functor Cᵒᵖ (Type w)) (h : E₁ ⟶ E₂)
   (α₁ : E₁ ⟶ underlyingPresheaf J B) (α₂ : E₂ ⟶ underlyingPresheaf J B)
   [Presheaf.IsLocallySurjective J (freeAlgebraSheafDesc J A B E₁ a α₁).hom]
   [Presheaf.IsLocallySurjective J (freeAlgebraSheafDesc J A B E₂ a α₂).hom]

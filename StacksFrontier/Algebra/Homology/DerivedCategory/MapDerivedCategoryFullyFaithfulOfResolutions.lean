@@ -37,11 +37,13 @@ applied to `F.mapHomotopyCategory` and the localizations `DerivedCategory.Qh`.
 * [Stacks Project, Tag 0GYY](https://stacks.math.columbia.edu/tag/0GYY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Category Limits
+open _root_.CategoryTheory Category Limits
 
 namespace CategoryTheory.Localization
+open scoped _root_.CategoryTheory.Localization
 
 variable {C₁ C₂ D₁ D₂ : Type*} [Category* C₁] [Category* C₂] [Category* D₁] [Category* D₂]
   (L₁ : C₁ ⥤ D₁) (W₁ : MorphismProperty C₁) [L₁.IsLocalization W₁]
@@ -157,6 +159,7 @@ theorem faithful_of_rightResolutions
 end CategoryTheory.Localization
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe w₁ w₂ v₁ v₂ u₁ u₂
 
@@ -170,7 +173,7 @@ omit [HasDerivedCategory C₁] [HasDerivedCategory C₂] [F.Full] [F.Faithful] i
 `F`. -/
 theorem essImage_homology_mapHomologicalComplex_obj (N : CochainComplex C₁ ℤ) (n : ℤ) :
     F.essImage (((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj N).homology n) :=
-  ⟨N.homology n, ⟨((F.mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) n).app N).symm⟩⟩
+  ⟨N.homology n, ⟨(((mapHomologicalComplexHomologyIso F (ComplexShape.up ℤ) n)).app N).symm⟩⟩
 
 /-- The resolution property of `F`: every cochain complex of `C₂` whose cohomology objects lie
 in the essential image of `F` receives a quasi-isomorphism from the image of a complex of
@@ -205,7 +208,7 @@ theorem mem_quasiIso_of_mapHomotopyCategory_map {A B : HomotopyCategory C₁ (Co
 
 omit [HasDerivedCategory C₁] [HasDerivedCategory C₂] [F.Full] [F.Faithful] in
 /-- The resolution property of `F`, read in the homotopy categories. -/
-theorem exists_mapHomotopyCategory_resolution (hF : F.HasResolutionsOfEssImageHomology)
+theorem exists_mapHomotopyCategory_resolution (hF : (Functor.HasResolutionsOfEssImageHomology F))
     {M : HomotopyCategory C₂ (ComplexShape.up ℤ)} {K : HomotopyCategory C₁ (ComplexShape.up ℤ)}
     (s : M ⟶ (F.mapHomotopyCategory (ComplexShape.up ℤ)).obj K)
     (hs : HomotopyCategory.quasiIso C₂ (ComplexShape.up ℤ) s) :
@@ -217,7 +220,7 @@ theorem exists_mapHomotopyCategory_resolution (hF : F.HasResolutionsOfEssImageHo
   obtain ⟨s, rfl⟩ := (HomotopyCategory.quotient _ _).map_surjective s
   replace hs : QuasiIso s := (HomologicalComplex.mem_quasiIso_iff _).1
     ((HomotopyCategory.quotient_map_mem_quasiIso_iff _).1 hs)
-  obtain ⟨N, t, ht⟩ := hF M (fun n ↦ (F.essImage_homology_mapHomologicalComplex_obj K n).ofIso
+  obtain ⟨N, t, ht⟩ := hF M (fun n ↦ ((Functor.essImage_homology_mapHomologicalComplex_obj F K n)).ofIso
     (isoOfQuasiIsoAt s n).symm)
   refine ⟨(HomotopyCategory.quotient _ _).obj N, (HomotopyCategory.quotient _ _).map t, ?_⟩
   have h := (HomotopyCategory.quotient_map_mem_quasiIso_iff (t ≫ s)).2
@@ -227,7 +230,7 @@ theorem exists_mapHomotopyCategory_resolution (hF : F.HasResolutionsOfEssImageHo
 
 /-- **`F.mapDerivedCategory` is full** for an exact fully faithful functor with the resolution
 property. -/
-theorem mapDerivedCategory_full_of_resolutions (hF : F.HasResolutionsOfEssImageHomology) :
+theorem mapDerivedCategory_full_of_resolutions (hF : (Functor.HasResolutionsOfEssImageHomology F)) :
     F.mapDerivedCategory.Full :=
   Localization.full_of_rightResolutions DerivedCategory.Qh
     (HomotopyCategory.quasiIso C₁ (ComplexShape.up ℤ)) DerivedCategory.Qh
@@ -238,7 +241,7 @@ theorem mapDerivedCategory_full_of_resolutions (hF : F.HasResolutionsOfEssImageH
 
 /-- **`F.mapDerivedCategory` is faithful** for an exact fully faithful functor with the
 resolution property. -/
-theorem mapDerivedCategory_faithful_of_resolutions (hF : F.HasResolutionsOfEssImageHomology) :
+theorem mapDerivedCategory_faithful_of_resolutions (hF : (Functor.HasResolutionsOfEssImageHomology F)) :
     F.mapDerivedCategory.Faithful :=
   Localization.faithful_of_rightResolutions DerivedCategory.Qh
     (HomotopyCategory.quasiIso C₁ (ComplexShape.up ℤ)) DerivedCategory.Qh
@@ -252,7 +255,7 @@ omit [F.Full] [F.Faithful] in
 whose cohomology objects lie in the essential image of `F`, for an exact fully faithful functor
 with the resolution property. -/
 theorem exists_mapDerivedCategory_obj_iso_of_resolutions
-    (hF : F.HasResolutionsOfEssImageHomology) (L : DerivedCategory C₂)
+    (hF : (Functor.HasResolutionsOfEssImageHomology F)) (L : DerivedCategory C₂)
     (hL : ∀ n : ℤ, F.essImage ((DerivedCategory.homologyFunctor C₂ n).obj L)) :
     ∃ N : CochainComplex C₁ ℤ,
       Nonempty (F.mapDerivedCategory.obj (DerivedCategory.Q.obj N) ≅ L) := by
@@ -269,3 +272,4 @@ theorem exists_mapDerivedCategory_obj_iso_of_resolutions
 end CategoryTheory.Functor
 
 end
+end Stacks

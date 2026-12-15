@@ -158,9 +158,10 @@ rewrites.
 * [Stacks Project, Tag 08KS](https://stacks.math.columbia.edu/tag/08KS)
 * [Stacks Project, Tag 0684](https://stacks.math.columbia.edu/tag/0684)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open RingedSpaceModuleAdjunction
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -189,6 +190,7 @@ end RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces
 namespace AlgebraicGeometry
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 variable {Z X : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
 
@@ -404,21 +406,21 @@ naturality is theirs.
 The adjunction of [Stacks, Tag 0A70] is `Classical.choice` of
 `Dualizing.restrictScalarsDerived_adj_derivedHom`, which proves that one exists. -/
 def affineDerivedSheafHomComparison [IsClosedImmersion (Spec.map φ)] :
-    _root_.Dualizing.derivedHom.{u, u, u} φ.hom ⋙ (tilde.functor B).mapDerivedCategory ⟶
+    Dualizing.derivedHom.{u, u, u} φ.hom ⋙ (tilde.functor B).mapDerivedCategory ⟶
       (tilde.functor A).mapDerivedCategory ⋙
         (Stacks.ClosedImmersion.closedQuotientOfClosedImmersion
           (Spec.map φ)).derivedSheafHomExactSupport :=
   CategoryTheory.Functor.whiskerLeft
-      (_root_.Dualizing.derivedHom.{u, u, u} φ.hom ⋙ (tilde.functor B).mapDerivedCategory)
+      (Dualizing.derivedHom.{u, u, u} φ.hom ⋙ (tilde.functor B).mapDerivedCategory)
       (Stacks.ClosedImmersion.closedQuotientOfClosedImmersion
         (Spec.map φ)).derivedModulePushforwardSheafHomExactSupportAdjunction.unit ≫
-    CategoryTheory.Functor.whiskerLeft (_root_.Dualizing.derivedHom.{u, u, u} φ.hom)
+    CategoryTheory.Functor.whiskerLeft (Dualizing.derivedHom.{u, u, u} φ.hom)
       (CategoryTheory.Functor.whiskerRight (affineDerivedPushforwardTildeIso A B φ).hom
         (Stacks.ClosedImmersion.closedQuotientOfClosedImmersion
           (Spec.map φ)).derivedSheafHomExactSupport) ≫
     CategoryTheory.Functor.whiskerRight
       (Classical.choice
-        (_root_.Dualizing.restrictScalarsDerived_adj_derivedHom.{u, u, u} φ.hom)).counit
+        (Dualizing.restrictScalarsDerived_adj_derivedHom.{u, u, u} φ.hom)).counit
       ((tilde.functor A).mapDerivedCategory ⋙
         (Stacks.ClosedImmersion.closedQuotientOfClosedImmersion
           (Spec.map φ)).derivedSheafHomExactSupport)
@@ -431,24 +433,24 @@ theorem affineDerivedSheafHomComparison_app [IsClosedImmersion (Spec.map φ)]
       ((Stacks.ClosedImmersion.closedQuotientOfClosedImmersion
           (Spec.map φ)).derivedModulePushforwardSheafHomExactSupportAdjunction.homEquiv _ _)
         ((affineDerivedPushforwardTildeIso A B φ).hom.app
-            ((_root_.Dualizing.derivedHom.{u, u, u} φ.hom).obj L) ≫
+            ((Dualizing.derivedHom.{u, u, u} φ.hom).obj L) ≫
           (tilde.functor A).mapDerivedCategory.map ((Classical.choice
-            (_root_.Dualizing.restrictScalarsDerived_adj_derivedHom.{u, u, u} φ.hom)).counit.app
+            (Dualizing.restrictScalarsDerived_adj_derivedHom.{u, u, u} φ.hom)).counit.app
               L)) := by
   let adj := Classical.choice
-    (_root_.Dualizing.restrictScalarsDerived_adj_derivedHom.{u, u, u} φ.hom)
+    (Dualizing.restrictScalarsDerived_adj_derivedHom.{u, u, u} φ.hom)
   refine Eq.trans ?_ (Adjunction.homEquiv_unit
     (Stacks.ClosedImmersion.closedQuotientOfClosedImmersion
       (Spec.map φ)).derivedModulePushforwardSheafHomExactSupportAdjunction _ _ _).symm
   exact (congrArg (fun z => (Stacks.ClosedImmersion.closedQuotientOfClosedImmersion
         (Spec.map φ)).derivedModulePushforwardSheafHomExactSupportAdjunction.unit.app
           ((tilde.functor B).mapDerivedCategory.obj
-            ((_root_.Dualizing.derivedHom.{u, u, u} φ.hom).obj L)) ≫ z)
+            ((Dualizing.derivedHom.{u, u, u} φ.hom).obj L)) ≫ z)
     (CategoryTheory.Functor.map_comp
       (Stacks.ClosedImmersion.closedQuotientOfClosedImmersion
         (Spec.map φ)).derivedSheafHomExactSupport
       ((affineDerivedPushforwardTildeIso A B φ).hom.app
-        ((_root_.Dualizing.derivedHom.{u, u, u} φ.hom).obj L))
+        ((Dualizing.derivedHom.{u, u, u} φ.hom).obj L))
       ((tilde.functor A).mapDerivedCategory.map (adj.counit.app L)))).symm
 
 /-- **The comparison map, tested against a sheafified object.** Composing the comparison of
@@ -459,22 +461,22 @@ This is what makes the comparison an isomorphism: the right-hand side is a compo
 bijections in `g`. -/
 theorem map_comp_affineDerivedSheafHomComparison_app [IsClosedImmersion (Spec.map φ)]
     (L : DerivedCategory (ModuleCat.{u} A)) (T : DerivedCategory (ModuleCat.{u} B))
-    (g : T ⟶ (_root_.Dualizing.derivedHom.{u, u, u} φ.hom).obj L) :
+    (g : T ⟶ (Dualizing.derivedHom.{u, u, u} φ.hom).obj L) :
     (tilde.functor B).mapDerivedCategory.map g ≫
         (affineDerivedSheafHomComparison A B φ).app L =
       ((Stacks.ClosedImmersion.closedQuotientOfClosedImmersion
           (Spec.map φ)).derivedModulePushforwardSheafHomExactSupportAdjunction.homEquiv _ _)
         ((affineDerivedPushforwardTildeIso A B φ).hom.app T ≫
           (tilde.functor A).mapDerivedCategory.map (((Classical.choice
-            (_root_.Dualizing.restrictScalarsDerived_adj_derivedHom.{u, u, u} φ.hom)).homEquiv
+            (Dualizing.restrictScalarsDerived_adj_derivedHom.{u, u, u} φ.hom)).homEquiv
               T L).symm g)) := by
   let adj := Classical.choice
-    (_root_.Dualizing.restrictScalarsDerived_adj_derivedHom.{u, u, u} φ.hom)
+    (Dualizing.restrictScalarsDerived_adj_derivedHom.{u, u, u} φ.hom)
   have hnat : (modulePushforward (Stacks.ClosedImmersion.closedQuotientOfClosedImmersion
           (Spec.map φ)).i).mapDerivedCategory.map
         ((tilde.functor B).mapDerivedCategory.map g) ≫
       (affineDerivedPushforwardTildeIso A B φ).hom.app
-        ((_root_.Dualizing.derivedHom.{u, u, u} φ.hom).obj L) =
+        ((Dualizing.derivedHom.{u, u, u} φ.hom).obj L) =
       (affineDerivedPushforwardTildeIso A B φ).hom.app T ≫
         (tilde.functor A).mapDerivedCategory.map
           ((ModuleCat.restrictScalars φ.hom).mapDerivedCategory.map g) :=
@@ -483,7 +485,7 @@ theorem map_comp_affineDerivedSheafHomComparison_app [IsClosedImmersion (Spec.ma
           (Spec.map φ)).i).mapDerivedCategory.map
         ((tilde.functor B).mapDerivedCategory.map g) ≫
       ((affineDerivedPushforwardTildeIso A B φ).hom.app
-          ((_root_.Dualizing.derivedHom.{u, u, u} φ.hom).obj L) ≫
+          ((Dualizing.derivedHom.{u, u, u} φ.hom).obj L) ≫
         (tilde.functor A).mapDerivedCategory.map (adj.counit.app L)) =
       (affineDerivedPushforwardTildeIso A B φ).hom.app T ≫
         (tilde.functor A).mapDerivedCategory.map ((adj.homEquiv T L).symm g) :=
@@ -531,7 +533,7 @@ theorem isIso_affineDerivedSheafHomComparison_app [IsClosedImmersion (Spec.map �
     (L : DerivedCategory (ModuleCat.{u} A)) (hL : DerivedCategoryB.IsBoundedBelow L) :
     IsIso ((affineDerivedSheafHomComparison A B φ).app L) := by
   let adj := Classical.choice
-    (_root_.Dualizing.restrictScalarsDerived_adj_derivedHom.{u, u, u} φ.hom)
+    (Dualizing.restrictScalarsDerived_adj_derivedHom.{u, u, u} φ.hom)
   obtain ⟨hA⟩ : Nonempty ((tilde.functor A).mapDerivedCategory.FullyFaithful) :=
     ⟨StandardModel.mapDerivedCategoryFullyFaithful A⟩
   obtain ⟨hB⟩ : Nonempty ((tilde.functor B).mapDerivedCategory.FullyFaithful) :=
@@ -583,7 +585,7 @@ theorem isIso_affineDerivedSheafHomComparison_app [IsClosedImmersion (Spec.map �
           ((congrArg (fun z => w ≫ z) eN.inv_hom_id).trans (Category.comp_id w))
         right_inv := fun w => (Category.assoc w eN.hom eN.inv).trans
           ((congrArg (fun z => w ≫ z) eN.hom_inv_id).trans (Category.comp_id w)) }
-    have hfun : (fun (x : T ⟶ (_root_.Dualizing.derivedHom.{u, u, u} φ.hom).obj L) =>
+    have hfun : (fun (x : T ⟶ (Dualizing.derivedHom.{u, u, u} φ.hom).obj L) =>
           x ≫ hB.preimage
             ((affineDerivedSheafHomComparison A B φ).app L ≫ eN.inv)) =
         (adj.homEquiv T L).symm.trans (e₂.trans (e₃.trans
@@ -636,3 +638,4 @@ theorem isIso_affineDerivedSheafHomComparison_app_of_noetherian
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -52,9 +52,10 @@ then transported along that refinement.
 * [Stacks Project, Tag 05VM](https://stacks.math.columbia.edu/tag/05VM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite
 
 universe u
 
@@ -139,3 +140,4 @@ theorem isLocallySurjective_of_representable_flat_locallyOfFinitePresentation_su
 end AlgebraicGeometry.Space
 
 end
+end Stacks

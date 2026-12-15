@@ -41,9 +41,10 @@ definitions here is what lets both be imported at once.
 * [Stacks Project, Tag 0GAY](https://stacks.math.columbia.edu/tag/0GAY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Rig
 
@@ -60,7 +61,7 @@ complex to every `B`-module. -/
 public def IsRigSmooth (B : AdicFiniteTypeAlgebra.{u, v} A I) : Prop :=
   ∃ P : CompletedPolynomialPresentation I B,
     ∃ c : ℕ, ∀ (N : ModuleCat.{max u v} B.carrier)
-      (x : DerivedCategory.Ext
+      (x : CategoryTheory.DerivedCategory.Ext
         (DerivedCategory.Q.obj (completedNaiveCotangentComplex B P).cochainComplex)
         ((DerivedCategory.singleFunctor (ModuleCat.{max u v} B.carrier) 0).obj N) 1),
       ∀ a : A, a ∈ I ^ c → (algebraMap A B.carrier a) • x = 0
@@ -80,3 +81,4 @@ public abbrev IsRigEtale (B : AdicFiniteTypeAlgebra.{u, v} A I) : Prop :=
 end Rig
 
 end
+end Stacks

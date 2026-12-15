@@ -51,8 +51,8 @@ variable {C D : Type*} [Category C] [Category D] [Abelian C] [Abelian D]
 
 /-- **Weak Serre subcategories transfer along an equivalence**: if `P'` is the preimage of a weak
 Serre subcategory `P` under the functor of an equivalence, it is a weak Serre subcategory. -/
-theorem isWeakSerreClass_of_equivalence (e : C ≌ D) (P : ObjectProperty D) (hP : P.IsWeakSerreClass)
-    (P' : ObjectProperty C) (h : ∀ X, P' X ↔ P (e.functor.obj X)) : P'.IsWeakSerreClass where
+theorem _root_.Stacks.CategoryTheory.ObjectProperty.isWeakSerreClass_of_equivalence (e : C ≌ D) (P : ObjectProperty D) (hP : (Stacks.CategoryTheory.ObjectProperty.IsWeakSerreClass P))
+    (P' : ObjectProperty C) (h : ∀ X, P' X ↔ P (e.functor.obj X)) : (Stacks.CategoryTheory.ObjectProperty.IsWeakSerreClass P') where
   exists_zero := by
     obtain ⟨Z, hZ, hPZ⟩ := P.exists_prop_of_containsZero
     refine ⟨e.inverse.obj Z, e.inverse.map_isZero hZ, (h _).2 ?_⟩
@@ -100,7 +100,7 @@ private theorem sheafify_over_of_essentiallySmall {C : Type u₁} [Category.{v�
     [EssentiallySmall.{u} C] (J : GrothendieckTopology C) :
     (∀ V : C, HasWeakSheafify (J.over V) AddCommGrpCat.{u}) ∧
       ∀ V : C, (J.over V).WEqualsLocallyBijective AddCommGrpCat.{u} :=
-  ⟨fun V => (GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u}
+  ⟨fun V => (CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u}
     (J.over V)).isRightAdjoint,
         fun _ => GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall _⟩
 
@@ -119,7 +119,7 @@ theorem cartesianModules_restriction_of_isQuasicoherentOnSite
     (hL : PreservesPullbacksAlong (A.ι ⋙ M) Q)
     (hJ : HasCoverRefinements.{w} (A.ι ⋙ M) Q (A.ι.inducedTopology K))
     (hcov : CoversAreCovering.{w} (A.ι ⋙ M) Q (A.ι.inducedTopology K))
-    (F : SheafOfModules.{u} (ringSheafOfSchemes K M hO)) (hF : F.IsQuasicoherentOnSite) :
+    (F : SheafOfModules.{u} (ringSheafOfSchemes K M hO)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) :
     cartesianModules.{u} (isSheaf_rings_affineSubsite K M hO A)
       ((Stacks.DenseSubsiteModules.moduleRestriction (A.ι.inducedTopology K) K A.ι
         (ringSheafOfSchemes K M hO)).obj F) := by
@@ -132,9 +132,9 @@ theorem cartesianModules_restriction_of_isQuasicoherentOnSite
   obtain ⟨_, _⟩ := sheafify_over_of_essentiallySmall.{u} K
   have hG := (Stacks.Sheaves.SpecialCocontinuous.isQuasicoherentOnSite_iff
     (A.ι.inducedTopology K) K A.ι (ringSheafOfSchemes K M hO) F).1 hF
-  have hG' : (SheafOfModules.uliftForPresentation.{u₁, v₁, u, u, max u₁ v₁ u}
+  have hG' : (Stacks.SheafOfModules.IsQuasicoherentOnSite (SheafOfModules.uliftForPresentation.{u₁, v₁, u, u, max u₁ v₁ u}
       ((Stacks.DenseSubsiteModules.moduleRestriction (A.ι.inducedTopology K) K A.ι
-        (ringSheafOfSchemes K M hO)).obj F)).IsQuasicoherentOnSite :=
+        (ringSheafOfSchemes K M hO)).obj F))) :=
     SheafOfModules.isQuasicoherentOnSite_uliftForPresentation hG
   intro X Y f
   have h3 := isIso_restrictionBaseChange_of_isQuasicoherentOnSite.{w, u, u, u₁, v₁}
@@ -154,7 +154,7 @@ theorem isQuasicoherentOnSite_iff_cartesianModules
     (hJ : HasCoverRefinements.{w} (A.ι ⋙ M) Q (A.ι.inducedTopology K))
     (hcov : CoversAreCovering.{w} (A.ι ⋙ M) Q (A.ι.inducedTopology K))
     (F : SheafOfModules.{u} (ringSheafOfSchemes K M hO)) :
-    F.IsQuasicoherentOnSite ↔ cartesianModules.{u} (isSheaf_rings_affineSubsite K M hO A)
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite F) ↔ cartesianModules.{u} (isSheaf_rings_affineSubsite K M hO A)
       ((Stacks.DenseSubsiteModules.moduleRestriction (A.ι.inducedTopology K) K A.ι
         (ringSheafOfSchemes K M hO)).obj F) :=
   ⟨cartesianModules_restriction_of_isQuasicoherentOnSite K M hO A hQ hL hJ hcov F,
@@ -175,8 +175,8 @@ theorem isWeakSerreClass_isQuasicoherentOnSite_of_affineSubsite
     (hJ : HasCoverRefinements.{w} (A.ι ⋙ M) Q (A.ι.inducedTopology K))
     (hcov : CoversAreCovering.{w} (A.ι ⋙ M) Q (A.ι.inducedTopology K))
     (hfac : HasFlatFactorizations.{w} (A.ι ⋙ M) Q) :
-    (SheafOfModules.isQuasicoherentOnSite (ringSheafOfSchemes K M hO) :
-      ObjectProperty (SheafOfModules.{u} (ringSheafOfSchemes K M hO))).IsWeakSerreClass := by
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (SheafOfModules.isQuasicoherentOnSite (ringSheafOfSchemes K M hO) :
+      ObjectProperty (SheafOfModules.{u} (ringSheafOfSchemes K M hO)))) := by
   have : ∀ X : Dᵒᵖ, HasLimitsOfShape (StructuredArrow X A.ι.op) AddCommGrpCat.{u} :=
     fun _ => hasLimitsOfShape_of_essentiallySmall.{u} _ _
   have : HasSheafify (A.ι.inducedTopology K) AddCommGrpCat.{u} :=
@@ -185,7 +185,7 @@ theorem isWeakSerreClass_isQuasicoherentOnSite_of_affineSubsite
     GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall _
   have := isWeakSerreClass_cartesianModules.{w, u} (isSheaf_rings_affineSubsite K M hO A)
     hQ hL hJ hcov hfac
-  exact ObjectProperty.isWeakSerreClass_of_equivalence
+  exact CategoryTheory.ObjectProperty.isWeakSerreClass_of_equivalence
     (Stacks.DenseSubsiteModules.moduleRestrictionEquivalence (A.ι.inducedTopology K) K A.ι
       (ringSheafOfSchemes K M hO))
     (cartesianModules.{u} (isSheaf_rings_affineSubsite K M hO A)) this _

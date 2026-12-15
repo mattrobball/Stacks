@@ -222,7 +222,7 @@ function of a dualizing complex over `Γ(X, U)` read along the homeomorphism
 `U ≅ Spec Γ(X, U)`, which is the affine case [Stacks, Tag 0A7Z]. -/
 theorem exists_dimensionFunction_of_isDualizingDimensionFunction
     (K : DerivedCategory X.Modules) (δ : X → ℤ) (hδ : IsDualizingDimensionFunction K δ) :
-    ∃ d : DimensionFunction X, ∀ x : X, d x = δ x := by
+    ∃ d : TopologicalSpace.DimensionFunction X, ∀ x : X, d x = δ x := by
   refine TopologicalSpace.exists_dimensionFunction_of_cover δ fun x => ?_
   obtain ⟨U, hU, hxU, ω, ⟨hω, -⟩, hδU⟩ := hδ x
   have hA : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
@@ -246,7 +246,7 @@ over `Γ(X, U)` read along the homeomorphism `U ≅ Spec Γ(X, U)`, which is the
 definitions". -/
 theorem exists_dimensionFunction_of_isDualizingShiftFunction
     (K : DerivedCategory X.Modules) (δ : X → ℤ) (hδ : IsDualizingShiftFunction K δ) :
-    ∃ d : DimensionFunction X, ∀ x : X, d x = δ x :=
+    ∃ d : TopologicalSpace.DimensionFunction X, ∀ x : X, d x = δ x :=
   exists_dimensionFunction_of_isDualizingDimensionFunction K δ
     ((isDualizingShiftFunction_iff_isDualizingDimensionFunction K δ).mp hδ)
 
@@ -262,7 +262,7 @@ over two affine opens at a common point; that is
 theorem exists_isDualizingShiftFunction_of_isAffine [IsAffine X]
     (K : DerivedCategory X.Modules) (hK : IsDualizingComplex K) :
     ∃ δ : X → ℤ, IsDualizingShiftFunction K δ ∧
-      ∃ d : DimensionFunction X, ∀ x : X, d x = δ x := by
+      ∃ d : TopologicalSpace.DimensionFunction X, ∀ x : X, d x = δ x := by
   have hU : IsAffineOpen (⊤ : X.Opens) := isAffineOpen_top X
   have hA : IsNoetherianRing Γ(X, (⊤ : X.Opens)) :=
     IsLocallyNoetherian.component_noetherian ⟨⊤, hU⟩
@@ -282,7 +282,7 @@ theorem isUniversallyCatenary_and_exists_dimensionFunction
     (K : DerivedCategory X.Modules) (hK : IsDualizingComplex K)
     (δ : X → ℤ) (hδ : IsDualizingShiftFunction K δ) :
     AlgebraicGeometry.Scheme.IsUniversallyCatenary X ∧
-      ∃ d : DimensionFunction X, ∀ x : X, d x = δ x :=
+      ∃ d : TopologicalSpace.DimensionFunction X, ∀ x : X, d x = δ x :=
   ⟨isUniversallyCatenary_of_isDualizingComplex hK,
     exists_dimensionFunction_of_isDualizingShiftFunction K δ hδ⟩
 

@@ -127,7 +127,7 @@ immersion `γ : G ⟶ W` into a scheme `W` smooth over `k` of constant dimension
   `γ_*[G]_e · (c ∩ [W]_n) = γ_*(res(c) ∩ [G]_e)`. -/
 theorem selfIntersectionProduct_properChowPushforward_fundamentalChowClass
     {W G : Scheme.{u}} (sW : W ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sW] [Smooth sW]
-    {n : ℕ} (hn : RelativeDimension sW n) (sG : G ⟶ (fieldChowSituation k).S)
+    {n : ℕ} (hn : AlgebraicGeometry.RelativeDimension sW n) (sG : G ⟶ (fieldChowSituation k).S)
     [LocallyOfFiniteType sG] (γ : G ⟶ W) [IsClosedImmersion γ] (hγ : γ ≫ sW = sG) (e p : ℤ)
     (c : chowCohomologyComponent (fieldChowSituation k) (fieldGysinSystem k) sW p) :
     selfIntersectionProduct (fieldChowSituation k)
@@ -164,7 +164,7 @@ the restriction being along `γ ≫ pr₂ : G ⟶ B`. -/
 theorem pullbackCycle_properChowPushforward_fundamentalChowClass_heq {A B G : Scheme.{u}}
     (sA : A ⟶ (fieldChowSituation k).S) (sB : B ⟶ (fieldChowSituation k).S)
     [Smooth sA] [IsSeparated sA] [Smooth sB] [IsSeparated sB] {a b : ℕ}
-    (hA : RelativeDimension sA a) (hB : RelativeDimension sB b)
+    (hA : AlgebraicGeometry.RelativeDimension sA a) (hB : AlgebraicGeometry.RelativeDimension sB b)
     (sG : G ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sG] (γ : G ⟶ Limits.pullback sA sB)
     [IsClosedImmersion γ] (hγ : γ ≫ prodBase sA sB = sG) (hγB : (γ ≫ pullback.snd sA sB) ≫ sB = sG)
     (r p : ℤ) (c : chowCohomologyComponent (fieldChowSituation k) (fieldGysinSystem k) sB p) :
@@ -202,7 +202,7 @@ the restriction being along `γ ≫ pr₁ : G ⟶ A`. -/
 theorem pushforwardCycle_properChowPushforward_fundamentalChowClass_heq {A B G : Scheme.{u}}
     (sA : A ⟶ (fieldChowSituation k).S) (sB : B ⟶ (fieldChowSituation k).S)
     [Smooth sA] [IsSeparated sA] [Smooth sB] [IsSeparated sB] {a b : ℕ}
-    (hA : RelativeDimension sA a) (hB : RelativeDimension sB b)
+    (hA : AlgebraicGeometry.RelativeDimension sA a) (hB : AlgebraicGeometry.RelativeDimension sB b)
     (sG : G ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sG] (γ : G ⟶ Limits.pullback sA sB)
     [IsClosedImmersion γ] (hγ : γ ≫ prodBase sA sB = sG) (hγA : (γ ≫ pullback.fst sA sB) ≫ sA = sG)
     (r p : ℤ) (c : chowCohomologyComponent (fieldChowSituation k) (fieldGysinSystem k) sA p) :
@@ -251,7 +251,7 @@ theorem mk_cycleAssociatedToClosedSubscheme_eq_properChowPushforward {T Z : Sche
 theorem correspondencePullback_tmul_chowCohomologyCapFundamentalClass {A B G : Scheme.{u}}
     (sA : A ⟶ (fieldChowSituation k).S) (sB : B ⟶ (fieldChowSituation k).S)
     [Smooth sA] [IsSeparated sA] [Smooth sB] [IsSeparated sB] [IsProper sB] {a b : ℕ}
-    (hA : RelativeDimension sA a) (hB : RelativeDimension sB b)
+    (hA : AlgebraicGeometry.RelativeDimension sA a) (hB : AlgebraicGeometry.RelativeDimension sB b)
     (sG : G ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sG] (γ : G ⟶ Limits.pullback sA sB)
     [IsClosedImmersion γ] (hγ : γ ≫ prodBase sA sB = sG)
     (hγB : (γ ≫ pullback.snd sA sB) ≫ sB = sG)
@@ -291,7 +291,7 @@ theorem correspondencePullback_tmul_chowCohomologyCapFundamentalClass {A B G : S
 theorem correspondencePushforward_tmul_chowCohomologyCapFundamentalClass {A B G : Scheme.{u}}
     (sA : A ⟶ (fieldChowSituation k).S) (sB : B ⟶ (fieldChowSituation k).S)
     [Smooth sA] [IsSeparated sA] [Smooth sB] [IsSeparated sB] [IsProper sA] {a b : ℕ}
-    (hA : RelativeDimension sA a) (hB : RelativeDimension sB b)
+    (hA : AlgebraicGeometry.RelativeDimension sA a) (hB : AlgebraicGeometry.RelativeDimension sB b)
     (sG : G ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sG] (γ : G ⟶ Limits.pullback sA sB)
     [IsClosedImmersion γ] (hγ : γ ≫ prodBase sA sB = sG)
     (hγA : (γ ≫ pullback.fst sA sB) ≫ sA = sG)
@@ -333,7 +333,7 @@ immersion, the pullback `[G]^* : CH_m(B) ⊗ ℚ ⟶ CH_m(A) ⊗ ℚ` is `β ↦
 theorem correspondencePullback_tmul_of_isOpenImmersion {A B G : Scheme.{u}}
     (sA : A ⟶ (fieldChowSituation k).S) (sB : B ⟶ (fieldChowSituation k).S)
     [Smooth sA] [IsSeparated sA] [Smooth sB] [IsSeparated sB] [IsProper sB] {a b : ℕ}
-    (hA : RelativeDimension sA a) (hB : RelativeDimension sB b)
+    (hA : AlgebraicGeometry.RelativeDimension sA a) (hB : AlgebraicGeometry.RelativeDimension sB b)
     (sG : G ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sG] (γ : G ⟶ Limits.pullback sA sB)
     [IsClosedImmersion γ] (hγ : γ ≫ prodBase sA sB = sG)
     [IsOpenImmersion (γ ≫ pullback.snd sA sB)] (hγB : (γ ≫ pullback.snd sA sB) ≫ sB = sG)
@@ -540,8 +540,8 @@ omit [IsSeparated sX] [IsSeparated sY] in
 /-- **For `X` and `Y` of constant dimensions `d` and `e` the piece `Y_e ∩ f⁻¹(X_d)` is all of
 `Y`**: pushing forward a restriction to it returns the class. -/
 theorem properChowPushforward_chowGroupRestrict_graphPieceι_of_relativeDimension
-    [IsProper sX] [IsProper sY] {d e : ℕ} (hX : RelativeDimension sX d)
-    (hY : RelativeDimension sY e) (m : ℤ) (β : chowGroup (fieldChowSituation k) sY m) :
+    [IsProper sX] [IsProper sY] {d e : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d)
+    (hY : AlgebraicGeometry.RelativeDimension sY e) (m : ℤ) (β : chowGroup (fieldChowSituation k) sY m) :
     properChowPushforward (fieldChowSituation k)
         ((graphPieceOpen sX sY f d e).ι ≫ partBase sY e) sY (graphPieceι sX sY f d e)
         (Category.assoc _ _ _) m (properPushforwardDescends _ _ _ _ _ _)
@@ -680,7 +680,7 @@ omit [IsSeparated sX] in
 /-- For `X` of constant dimension `d` the class of `α ∈ CH^i(X)` in `CH^i(X) ⊗ ℚ` is `1 ⊗ α_d`
 in the summand `d`. -/
 theorem codimensionToCodimChow_of_relativeDimension [CompactSpace X] {d : ℕ}
-    (hX : RelativeDimension sX d) (i : ℤ) (α : codimensionChowGroup k sX i) :
+    (hX : AlgebraicGeometry.RelativeDimension sX d) (i : ℤ) (α : codimensionChowGroup k sX i) :
     codimensionToCodimChow k sX i α =
       DirectSum.lof ℚ ℕ (fun d : ℕ ↦
         TensorProduct ℤ ℚ (chowGroup (fieldChowSituation k) (partBase sX d) ((d : ℤ) - i))) d
@@ -904,7 +904,7 @@ theorem transposeGraphCorr_eq [QuasiCompact sY] {f : Y ⟶ X} (hf : f ≫ sX = s
 pullback of cycles by the transposed graph `[Γ_f]ᵗ ∈ Corr^{d-e}(Y, X)` is the Gysin map
 `f^! : CH_m(X) ⊗ ℚ ⟶ CH_{m-(d-e)}(Y) ⊗ ℚ`. -/
 theorem pullback_transposeGraphCorr [IsProper sX] [IsProper sY] {f : Y ⟶ X} (hf : f ≫ sX = sY)
-    {d e : ℕ} (hX : RelativeDimension sX d) (hY : RelativeDimension sY e) (m : ℤ) :
+    {d e : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d) (hY : AlgebraicGeometry.RelativeDimension sY e) (m : ℤ) :
     haveI := locallyOfFiniteType_of_comp_eq hf
     pullback k sY sX (canonicalDiagonalClassFamily k) ((d : ℤ) - e) m
         (transposeGraphCorr k sX sY f hf d e) =
@@ -1096,8 +1096,8 @@ by the transposed graph `[Γ_f]ᵗ ∈ Corr^{d-e}(Y, X)` of Remark 0FG4,
 @[stacks 0FG5 "(3)(b): for X and Y equidimensional of dimensions d and e, pullback of cycles by \
 the transposed graph [Γ_f]ᵗ ∈ Corr^{d-e}(Y, X) of Remark 0FG4 agrees with the Gysin map f^!, in \
 every dimension, with rational coefficients"]
-theorem pullback_transposeGraphCorrespondenceSP {d e : ℕ} (hX : RelativeDimension X.obj.hom d)
-    (hY : RelativeDimension Y.obj.hom e) (m : ℤ) :
+theorem pullback_transposeGraphCorrespondenceSP {d e : ℕ} (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d)
+    (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom e) (m : ℤ) :
     haveI := locallyOfFiniteType_of_comp_eq (Over.w f.hom)
     pullback k Y.obj.hom X.obj.hom (canonicalDiagonalClassFamily k) ((d : ℤ) - e) m
         (SmoothProjectiveCorr.toCorr Y X _ (transposeGraphCorrespondenceSP f d e)) =
@@ -1125,7 +1125,7 @@ theorem equidimensionalPushforward_apply_self {d e : ℕ} (i q : ℤ) (h : q = i
 `d` and `e`, pushforward of cycles by the transposed graph `[Γ_f]ᵗ ∈ Corr^{d-e}(Y, X)` carries the
 class of `α ∈ CH^i(Y) = CH_{e-i}(Y)` to the class of `f_*α ∈ CH^{i+d-e}(X) = CH_{e-i}(X)`. -/
 theorem pushforward_transposeGraphCorrespondenceSP_codimensionToCodimChow {d e : ℕ}
-    (hX : RelativeDimension X.obj.hom d) (hY : RelativeDimension Y.obj.hom e) (i : ℤ)
+    (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom e) (i : ℤ)
     (α : codimensionChowGroup k Y.obj.hom i) :
     haveI : CompactSpace X.obj.left := QuasiCompact.compactSpace_of_compactSpace X.obj.hom
     haveI : CompactSpace Y.obj.left := QuasiCompact.compactSpace_of_compactSpace Y.obj.hom
@@ -1150,7 +1150,7 @@ cycles by the transposed graph `[Γ_f]ᵗ ∈ Corr^{d-e}(Y, X)` of Remark 0FG4,
 by the transposed graph [Γ_f]ᵗ ∈ Corr^{d-e}(Y, X) of Remark 0FG4 corresponds to pushforward of \
 cycles by f, on CH^i(Y) ⊗ Q for every i"]
 theorem pushforward_transposeGraphCorrespondenceSP {d e : ℕ}
-    (hX : RelativeDimension X.obj.hom d) (hY : RelativeDimension Y.obj.hom e) (i : ℤ) :
+    (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom e) (i : ℤ) :
     haveI : CompactSpace X.obj.left := QuasiCompact.compactSpace_of_compactSpace X.obj.hom
     haveI : CompactSpace Y.obj.left := QuasiCompact.compactSpace_of_compactSpace Y.obj.hom
     pushforward k Y.obj.hom X.obj.hom (canonicalDiagonalClassFamily k) ((d : ℤ) - e) i

@@ -70,7 +70,8 @@ The flat base change property of **Stacks 0762** is about the pullback of sheave
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe t u w
 
@@ -79,7 +80,7 @@ namespace DerivedCategoryB
 section Quotient
 
 variable {𝒜 : Type*} [Category 𝒜] [Abelian 𝒜] [HasDerivedCategory.{t} 𝒜]
-  (L P : ObjectProperty 𝒜) [L.IsWeakSerreClass] [P.IsWeakSerreClass]
+  (L P : ObjectProperty 𝒜) [(CategoryTheory.ObjectProperty.IsWeakSerreClass L)] [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)]
 
 /-- The subcategory of `D_L(𝒜)` of the complexes whose cohomology lies in `P`, which is
 `D_{P ∩ L}(𝒜)` read inside `D_L(𝒜)`. -/
@@ -207,7 +208,7 @@ theorem quotientCohomology_uniq (i : ℤ) [(cohomologyComp L Q i).IsHomological]
     ∃! e : G ≅ quotientCohomology L P Q i hQker,
       Functor.whiskerLeft (quotientW L P).Q e.hom ≫
         (quotientCohomologyFac L P Q i hQker).hom = α.hom :=
-  Localization.existsUnique_isoLift _ _ _ _ G α
+  CategoryTheory.Localization.existsUnique_isoLift _ _ _ _ G α
 
 /-- **An object of the quotient is zero exactly when all its `H^i` vanish.**  Choose a lift `Y`
 to `D_L(𝒜)`; the vanishing of all `Q(H^i(Y))` is `Y` having cohomology in `P`, which is `Y`
@@ -219,8 +220,8 @@ theorem isZero_iff_forall_isZero_quotientCohomology
     (X : (quotientW L P).Localization) :
     IsZero X ↔ ∀ i : ℤ, IsZero ((quotientCohomology L P Q i hQker).obj X) := by
   obtain ⟨-, hleast⟩ :=
-    (quotientSubcategory L P).kernel_iff_exists_isoClosure_biprod_and_isLeast_kernel
-      (quotientW L P).Q
+    (CategoryTheory.ObjectProperty.kernel_iff_exists_isoClosure_biprod_and_isLeast_kernel (quotientSubcategory L P)
+      (quotientW L P).Q)
   obtain ⟨Y, ⟨e⟩⟩ : ∃ Y, Nonempty ((quotientW L P).Q.obj Y ≅ X) :=
     ⟨_, ⟨(quotientW L P).Q.objObjPreimageIso X⟩⟩
   have hzero : IsZero X ↔ IsZero ((quotientW L P).Q.obj Y) :=
@@ -235,11 +236,11 @@ theorem isZero_iff_forall_isZero_quotientCohomology
   constructor
   · intro hz i
     rw [hdeg i]
-    obtain ⟨htri, hsat⟩ := Functor.isTriangulated_and_isSaturated_homologicalKernel
+    obtain ⟨htri, hsat⟩ := CategoryTheory.Functor.isTriangulated_and_isSaturated_homologicalKernel
       (cohomologyComp L Q i)
     have hsub : (cohomologyComp L Q i).homologicalKernel ∈
         {P' : ObjectProperty (derivedCategoryB L).FullSubcategory |
-          P'.IsClosedUnderIsomorphisms ∧ P'.IsTriangulated ∧ P'.IsSaturated ∧
+          P'.IsClosedUnderIsomorphisms ∧ P'.IsTriangulated ∧ (CategoryTheory.ObjectProperty.IsSaturated P') ∧
             quotientSubcategory L P ≤ P'} :=
       ⟨inferInstance, htri, hsat, quotientSubcategory_le_homologicalKernel L P Q i hQker⟩
     have hmem := hleast.2 hsub Y hz
@@ -254,8 +255,9 @@ end Quotient
 end DerivedCategoryB
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-open AlgebraicGeometry
+open AlgebraicGeometry _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
@@ -356,3 +358,4 @@ theorem isZero_iff_forall_isZero_cohomologyDerivedCategoryQuasicoherentSheaf
 end Cohomology
 
 end AlgebraicGeometry.Stack
+end Stacks

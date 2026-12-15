@@ -51,15 +51,17 @@ What the source needs of the family of chart fibre products, beyond the assertio
 * [Stacks Project, Tag 0GBD](https://stacks.math.columbia.edu/tag/0GBD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Representable étale morphisms of fppf sheaves are stable under base change, in the form of
 an arbitrary cartesian square: if the right-hand map of a cartesian square is representable
@@ -205,3 +207,4 @@ end Charts
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

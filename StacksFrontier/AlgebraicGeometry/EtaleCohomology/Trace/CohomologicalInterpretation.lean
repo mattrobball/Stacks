@@ -98,7 +98,7 @@ public theorem constantCoeff_alternatingCharSeries :
 /-- The logarithmic derivative of the alternating product is the alternating sum of the trace
 series of the cohomological Frobenius matrices. -/
 public theorem logDerivative_alternatingCharSeries :
-    logDerivative (alternatingCharSeries deg rk B)
+    PowerSeries.logDerivative (alternatingCharSeries deg rk B)
       = ∑ a : ι, (if Even (deg a) then (1 : Λ⟦X⟧) else -1) * traceSeries (B a) 1 := by
   rw [alternatingCharSeries,
     PowerSeries.logDerivative_finsetProd _ _ fun a _ => constantCoeff_factor deg rk B a]
@@ -114,7 +114,7 @@ public theorem logDerivative_alternatingCharSeries :
 /-- The coefficient of `T ^ m`, for `m ≥ 1`, of the logarithmic derivative of the alternating
 product is `∑_i (-1) ^ i tr((π_X^m)^* |_{H_c^i})`. -/
 public theorem coeff_logDerivative_alternatingCharSeries {m : ℕ} (hm : m ≠ 0) :
-    coeff m (logDerivative (alternatingCharSeries deg rk B))
+    coeff m (PowerSeries.logDerivative (alternatingCharSeries deg rk B))
       = ∑ a : ι, (if Even (deg a) then (1 : Λ) else -1) * ((B a) ^ m).trace := by
   rw [logDerivative_alternatingCharSeries, map_sum]
   refine Finset.sum_congr rfl fun a _ => ?_
@@ -149,7 +149,7 @@ public theorem X_pow_dvd_lFunction_sub_partialProduct (m : ℕ) :
 /-- The coefficient of `T ^ m`, for `m ≥ 1`, of the logarithmic derivative of the L-function is
 `∑_{d ∣ m} d ∑_{deg x = d} tr((π_x^{m / d})^*)`. -/
 public theorem coeff_logDerivative_lFunction {m : ℕ} (hm : m ≠ 0) :
-    coeff m (logDerivative D.lFunction)
+    coeff m (PowerSeries.logDerivative D.lFunction)
       = ∑ x ∈ (D.eulerSystem.support m).filter fun x => residueDegree f x.val ∣ m,
           (residueDegree f x.val : Λ) * ((D.matrix x) ^ (m / residueDegree f x.val)).trace := by
   have hc (x : closedPoints X) (_ : x ∈ D.eulerSystem.support m) :

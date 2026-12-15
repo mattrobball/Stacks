@@ -61,23 +61,25 @@ Stacks 05XQ and the separated case need.
 * [Stacks Project, Tag 05W1](https://stacks.math.columbia.edu/tag/05W1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on `BigFppfOver B U hU`, given directly: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_presheaf_SectionSpaceEtale
-    (B : BigFppfSite.{u}) (U : Scheme.{u}) (hU : B.Contains U) :
+    (B : BigFppfSite.{u}) (U : AlgebraicGeometry.Scheme.{u}) (hU : B.Contains U) :
     HasPullbacks ((BigFppfOver B U hU)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
 local instance (priority := high) hasPullback_presheaf_SectionSpaceEtale
-    {B : BigFppfSite.{u}} {U : Scheme.{u}} {hU : B.Contains U}
+    {B : BigFppfSite.{u}} {U : AlgebraicGeometry.Scheme.{u}} {hU : B.Contains U}
     {X Y Z : (BigFppfOver B U hU)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   (hasPullbacks_presheaf_SectionSpaceEtale B U hU).has_limit _
@@ -85,11 +87,11 @@ local instance (priority := high) hasPullback_presheaf_SectionSpaceEtale
 /-- Discrete limits of presheaves on `BigFppfOver B U hU`, given directly: instance search for
 them times out under Lean v4.35.0. -/
 local instance (priority := high) hasLimitsOfShape_discrete_presheaf_SectionSpaceEtale
-    {B : BigFppfSite.{u}} {U : Scheme.{u}} {hU : B.Contains U} (J : Type) :
+    {B : BigFppfSite.{u}} {U : AlgebraicGeometry.Scheme.{u}} {hU : B.Contains U} (J : Type) :
     HasLimitsOfShape (Discrete J) ((BigFppfOver B U hU)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
-variable {B : BigFppfSite.{u}} {U : Scheme.{u}} {hU : B.Contains U}
+variable {B : BigFppfSite.{u}} {U : AlgebraicGeometry.Scheme.{u}} {hU : B.Contains U}
 
 /-! ### The space of sections is a sheaf -/
 
@@ -232,7 +234,7 @@ variable {Z : BigFppfOver B U hU} {W : (BigFppfOver B U hU)ᵒᵖ ⥤ Type u} {w
 
 /-- Two sections of `W_T ⟶ Z_T`, as one morphism to the fibre square of `w`. -/
 noncomputable def sectionPairLift {T : BigFppfOver B U hU} (σ τ : SectionsOver B U hU Z T W w) :
-    yoneda.obj T ⨯ yoneda.obj Z ⟶ pullback w w :=
+    yoneda.obj T ⨯ yoneda.obj Z ⟶ Limits.pullback w w :=
   pullback.lift σ.val τ.val (by rw [σ.property, τ.property])
 
 /-- **The locus in `T` over which two sections of `W_T ⟶ Z_T` agree**: the locus over which
@@ -266,7 +268,7 @@ theorem isOpenSubspace_sectionEqualizer (hW : IsAlgebraicSpace B U hU W) (hw : I
 
 /-- A morphism to the fibre square of `w` factors through the diagonal exactly when its two
 components agree. -/
-theorem exists_comp_diagonal_iff {P : (BigFppfOver B U hU)ᵒᵖ ⥤ Type u} (m : P ⟶ pullback w w) :
+theorem exists_comp_diagonal_iff {P : (BigFppfOver B U hU)ᵒᵖ ⥤ Type u} (m : P ⟶ Limits.pullback w w) :
     (∃ l : P ⟶ W, l ≫ pullback.diagonal w = m) ↔ m ≫ pullback.fst w w = m ≫ pullback.snd w w := by
   constructor
   · rintro ⟨l, rfl⟩
@@ -431,14 +433,14 @@ theorem isPullback_toScheme_prod (A A' : BigFppfOver B U hU) :
 
 /-- A property of morphisms of schemes stable under base change passes from the structure
 morphism of `A` to the second projection `A × A' ⟶ A'`. -/
-theorem prop_toScheme_prod_snd {P : MorphismProperty Scheme.{u}} [P.IsStableUnderBaseChange]
+theorem prop_toScheme_prod_snd {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [P.IsStableUnderBaseChange]
     {A A' : BigFppfOver B U hU} (h : P ((BigFppfOver.toScheme B U hU).map (toBase A))) :
     P ((BigFppfOver.toScheme B U hU).map (prod.snd : A ⨯ A' ⟶ A')) :=
   MorphismProperty.of_isPullback (isPullback_toScheme_prod A A') h
 
 /-- A property of morphisms of schemes stable under base change passes from the structure
 morphism of `A'` to the first projection `A × A' ⟶ A`. -/
-theorem prop_toScheme_prod_fst {P : MorphismProperty Scheme.{u}} [P.IsStableUnderBaseChange]
+theorem prop_toScheme_prod_fst {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [P.IsStableUnderBaseChange]
     {A A' : BigFppfOver B U hU} (h : P ((BigFppfOver.toScheme B U hU).map (toBase A'))) :
     P ((BigFppfOver.toScheme B U hU).map (prod.fst : A ⨯ A' ⟶ A)) :=
   MorphismProperty.of_isPullback (isPullback_toScheme_prod A A').flip h
@@ -497,7 +499,7 @@ theorem exists_lift_sectionsOver
       (by rwa [toScheme_map_toBase])
   obtain ⟨T', g, t, hgS, hgE, ht⟩ := Space.exists_surjective_etale_lift_of_isFinite B U hU
     (prod.fst : T ⨯ Z ⟶ T) (hrep.snd χ)
-  let k : T' ⨯ Z ⟶ pullback (prod.fst : T ⨯ Z ⟶ T) g :=
+  let k : T' ⨯ Z ⟶ Limits.pullback (prod.fst : T ⨯ Z ⟶ T) g :=
     pullback.lift (prod.map g (𝟙 Z)) prod.fst (by simp)
   let e' := PreservesLimitPair.iso yoneda T' Z
   let τ : yoneda.obj T' ⨯ yoneda.obj Z ⟶ yoneda.obj V := e'.inv ≫ yoneda.map (k ≫ t) ≫ hrep.fst χ
@@ -640,3 +642,4 @@ end Main
 end AlgebraicGeometry.Space
 
 end
+end Stacks

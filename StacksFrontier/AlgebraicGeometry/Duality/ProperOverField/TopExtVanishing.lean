@@ -36,8 +36,8 @@ proper over `k` and `ℱ = Ω_{X/k}` this says: if `X` has no nonzero global `1`
 * [Stacks Project, Tag 0FVZ](https://stacks.math.columbia.edu/tag/0FVZ)
 -/
 
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -54,7 +54,7 @@ variable {C : Type*} [Category.{v} C] [Abelian C] [HasExt.{u} C]
 /-- `Ext^n(A, B)` and `Ext^n(A, B')` are in bijection along an isomorphism `B ≅ B'`, by
 composition with the degree-zero classes of the isomorphism and of its inverse. -/
 def extEquivOfIsoRight {A B B' : C} (e : B ≅ B') (n : ℕ) :
-    Ext.{u} A B n ≃ Ext.{u} A B' n where
+    Abelian.Ext.{u} A B n ≃ Abelian.Ext.{u} A B' n where
   toFun x := x.comp (Ext.mk₀ e.hom) (add_zero n)
   invFun x := x.comp (Ext.mk₀ e.inv) (add_zero n)
   left_inv x := by
@@ -72,10 +72,10 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 global sections (`AlgebraicGeometry.cohomologyOverFieldZeroLinearIso`), and global sections are
 the morphisms out of the structure sheaf (`AlgebraicGeometry.Scheme.Modules.unitHomEquivTop`). -/
 theorem subsingleton_cohomologyOverField_zero_iff (F : X.Modules) :
-    Subsingleton (cohomologyOverField k f F 0) ↔
+    Subsingleton (AlgebraicGeometry.cohomologyOverField k f F 0) ↔
       Subsingleton (SheafOfModules.unit X.ringCatSheaf ⟶ F) :=
-  ((cohomologyOverFieldZeroLinearIso k f F).toLinearEquiv.toEquiv.trans
-    (Scheme.Modules.unitHomEquivTop F)).subsingleton_congr
+  ((AlgebraicGeometry.cohomologyOverFieldZeroLinearIso k f F).toLinearEquiv.toEquiv.trans
+    (AlgebraicGeometry.Scheme.Modules.unitHomEquivTop F)).subsingleton_congr
 
 variable [IsProper f]
 
@@ -86,8 +86,8 @@ with the `k`-dual of `H^i(X, ℱ)`, and a `k`-vector space is zero exactly when 
 theorem subsingleton_ext_dualizingModule_iff (hCM : AlgebraicGeometry.IsCohenMacaulay X)
     (hequi : TopologicalSpace.Equidimensional X) (d : ℕ) (hd : topologicalKrullDim X = d)
     (F : X.Modules) [F.IsQuasicoherent] (n i : ℕ) (hni : n + i = d) :
-    Subsingleton (Ext.{u} F (dualizingModule f) n) ↔
-      Subsingleton (cohomologyOverField k f F i) := by
+    Subsingleton (Abelian.Ext.{u} F (dualizingModule f) n) ↔
+      Subsingleton (AlgebraicGeometry.cohomologyOverField k f F i) := by
   have h : ((d : ℤ) - i) = (n : ℤ) := by omega
   have e := (dualizingModuleExtEquivOfIsProper f hCM hequi d hd F i).toEquiv
   rw [h] at e
@@ -99,7 +99,7 @@ and equidimensional of dimension `d` over a field and `ℱ` quasi-coherent: the 
 theorem subsingleton_ext_dualizingModule_top_iff (hCM : AlgebraicGeometry.IsCohenMacaulay X)
     (hequi : TopologicalSpace.Equidimensional X) (d : ℕ) (hd : topologicalKrullDim X = d)
     (F : X.Modules) [F.IsQuasicoherent] :
-    Subsingleton (Ext.{u} F (dualizingModule f) d) ↔
+    Subsingleton (Abelian.Ext.{u} F (dualizingModule f) d) ↔
       Subsingleton (SheafOfModules.unit X.ringCatSheaf ⟶ F) :=
   (subsingleton_ext_dualizingModule_iff f hCM hequi d hd F d 0 (add_zero d)).trans
     (subsingleton_cohomologyOverField_zero_iff f F)
@@ -111,20 +111,20 @@ proper over a field `k`, equidimensional of dimension `d`. If `H^0(X, Ω_{X/k}) 
 `Ext^d_X(Ω_{X/k}, ω_X) = 0`: it is dual to `H^0(X, Ω_{X/k})` by Serre duality. -/
 theorem subsingleton_ext_relativeDifferentials_dualizingModule
     (hequi : TopologicalSpace.Equidimensional X) (d : ℕ) (hd : topologicalKrullDim X = d)
-    (h0 : Subsingleton (SheafOfModules.unit X.ringCatSheaf ⟶ Scheme.Hom.relativeDifferentials f)) :
-    Subsingleton (Ext.{u} (Scheme.Hom.relativeDifferentials f) (dualizingModule f) d) := by
-  have := Scheme.Hom.isQuasicoherent_relativeDifferentials f
+    (h0 : Subsingleton (SheafOfModules.unit X.ringCatSheaf ⟶ AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)) :
+    Subsingleton (Abelian.Ext.{u} (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) (dualizingModule f) d) := by
+  have := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentials f
   exact (subsingleton_ext_dualizingModule_top_iff f
-    (isCohenMacaulay_of_syntomic_over_field f (syntomic_of_smooth f)) hequi d hd _).2 h0
+    (AlgebraicGeometry.isCohenMacaulay_of_syntomic_over_field f (AlgebraicGeometry.syntomic_of_smooth f)) hequi d hd _).2 h0
 
 /-- **`Ext^d(Ω_{X/k}, M) = 0` for `M ≅ ω_X` when `X` has no nonzero global `1`-forms.** This is
 `Stacks.Duality.subsingleton_ext_relativeDifferentials_dualizingModule` carried along the
 isomorphism `M ≅ ω_X`; for instance `M = 𝒪_X` when `ω_X` is trivial. -/
 theorem subsingleton_ext_relativeDifferentials_of_iso
     (hequi : TopologicalSpace.Equidimensional X) (d : ℕ) (hd : topologicalKrullDim X = d)
-    (h0 : Subsingleton (SheafOfModules.unit X.ringCatSheaf ⟶ Scheme.Hom.relativeDifferentials f))
+    (h0 : Subsingleton (SheafOfModules.unit X.ringCatSheaf ⟶ AlgebraicGeometry.Scheme.Hom.relativeDifferentials f))
     {M : X.Modules} (e : M ≅ dualizingModule f) :
-    Subsingleton (Ext.{u} (Scheme.Hom.relativeDifferentials f) M d) := by
+    Subsingleton (Abelian.Ext.{u} (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) M d) := by
   have := subsingleton_ext_relativeDifferentials_dualizingModule f hequi d hd h0
   exact (extEquivOfIsoRight e d).subsingleton
 

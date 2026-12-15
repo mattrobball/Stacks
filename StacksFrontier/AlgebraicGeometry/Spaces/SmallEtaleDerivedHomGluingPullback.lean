@@ -19,6 +19,7 @@ pullbacks `Lφ_A^*` along the charts and the composition isomorphisms of Stacks 
   `chartMap c ≫ chartToSpace A = chartToSpace C`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.chartRestrictModules_additive
 attribute [local instance] AlgebraicGeometry.Space.chartRestrictModules_preservesFiniteColimits
 attribute [local instance] AlgebraicGeometry.Space.chartRestrictModules_preservesFiniteLimits
@@ -27,15 +28,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X : AlgebraicSpaces B S hS}
 
 /-- The comparison `chartRestrictModulesIso c`, read after the strict composition of étale
 restrictions, is the transport along `chartMap c ≫ chartToSpace A = chartToSpace C`. -/
@@ -262,3 +264,4 @@ end Congr
 end AlgebraicGeometry.Space
 
 end
+end Stacks

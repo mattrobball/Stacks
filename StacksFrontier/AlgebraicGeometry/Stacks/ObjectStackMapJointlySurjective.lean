@@ -26,13 +26,15 @@ enters the locality statements Stacks 075Y, 07AN and 07AQ.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- **Objects over a surjective object, lying over a jointly surjective family of schemes, give
@@ -62,3 +64,4 @@ theorem iUnion_range_pointsMap_objectStackMap (x₀ : 𝒳.val.val.obj)
   rwa [pointsHomeomorphScheme_pointsMap, siteMap_schemeStackMap, Homeomorph.apply_symm_apply]
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
+end Stacks

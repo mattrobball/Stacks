@@ -50,28 +50,28 @@ namespace AlgebraicGeometry.SmallEtale
 
 /-- **The extension by zero of the constant sheaf from the final object is the constant sheaf**,
 read on Mathlib's small étale site. -/
-def sheafEquivModuleShriekConstantFinalIso (B : BigEtaleSite.{u}) (X : B.Scheme) (R : Type)
+def _root_.Stacks.AlgebraicGeometry.SmallEtale.sheafEquivModuleShriekConstantFinalIso (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (R : Type)
     [CommRing R] :
-    (sheafEquiv B X.obj X.property (ModuleCat.{u + 1} R)).functor.obj
-        (moduleShriekConstant.{u, 0, 0} B X R (final B X.obj X.property)) ≅
+    (Stacks.AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} R)).functor.obj
+        (Stacks.AlgebraicGeometry.moduleShriekConstant.{u, 0, 0} B X R (Stacks.AlgebraicGeometry.SmallEtale.final B X.obj X.property)) ≅
       Stacks.Cohomology.GlobalSections.constantModuleSheaf.{0} R X.obj.smallEtaleTopology := by
-  let E := sheafEquiv B X.obj X.property (ModuleCat.{u + 1} R)
-  let hT := isTerminal_toEtaleSite_final B X.obj X.property
+  let E := Stacks.AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} R)
+  let hT := Stacks.AlgebraicGeometry.SmallEtale.isTerminal_toEtaleSite_final B X.obj X.property
   let e₁ : coyoneda.obj (op (E.functor.obj
-      (moduleShriekConstant.{u, 0, 0} B X R (final B X.obj X.property)))) ≅
+      (Stacks.AlgebraicGeometry.moduleShriekConstant.{u, 0, 0} B X R (Stacks.AlgebraicGeometry.SmallEtale.final B X.obj X.property)))) ≅
       (sheafSections X.obj.smallEtaleTopology (ModuleCat.{u + 1} R)).obj
-          (op ((toEtaleSite B X.obj X.property).obj (final B X.obj X.property))) ⋙
-        forget (ModuleCat.{u + 1} R) :=
+          (op ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property).obj (Stacks.AlgebraicGeometry.SmallEtale.final B X.obj X.property))) ⋙
+        CategoryTheory.forget (ModuleCat.{u + 1} R) :=
     E.toAdjunction.compCoyonedaIso.app _ ≪≫
       Functor.isoWhiskerLeft E.inverse
-        (moduleShriekConstantCoyonedaIso.{u, 0, 0} B X R (final B X.obj X.property))
+        (Stacks.AlgebraicGeometry.moduleShriekConstantCoyonedaIso.{u, 0, 0} B X R (Stacks.AlgebraicGeometry.SmallEtale.final B X.obj X.property))
   let e₂ : coyoneda.obj (op (Stacks.Cohomology.GlobalSections.constantModuleSheaf.{0} R
       X.obj.smallEtaleTopology)) ≅
       (sheafSections X.obj.smallEtaleTopology (ModuleCat.{u + 1} R)).obj
-          (op ((toEtaleSite B X.obj X.property).obj (final B X.obj X.property))) ⋙
-        forget (ModuleCat.{u + 1} R) :=
+          (op ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property).obj (Stacks.AlgebraicGeometry.SmallEtale.final B X.obj X.property))) ⋙
+        CategoryTheory.forget (ModuleCat.{u + 1} R) :=
     (constantSheafAdj X.obj.smallEtaleTopology (ModuleCat.{u + 1} R) hT).compCoyonedaIso.app _ ≪≫
-      Functor.isoWhiskerLeft _ (ModuleCat.coyonedaULiftSelfIso.{0, u + 1} R)
+      Functor.isoWhiskerLeft _ (Stacks.ModuleCat.coyonedaULiftSelfIso.{0, u + 1} R)
   exact (Coyoneda.fullyFaithful.preimageIso (e₁ ≪≫ e₂.symm)).unop.symm
 
 end AlgebraicGeometry.SmallEtale
@@ -264,7 +264,7 @@ theorem bijective_unitReduction_comp_map (G : EtaleModules.{u, 0} Λ' Y) :
 /-- `Ext^{n+1}_Λ(Λ_Y, res_ρ I) = 0` for an injective sheaf `I` of `Λ'`-modules. -/
 theorem subsingleton_ext_restrictScalars_of_injective (I : EtaleModules.{u, 0} Λ' Y)
     [Injective I] (n : ℕ) :
-    Subsingleton (Ext.{u + 1}
+    Subsingleton (CategoryTheory.Abelian.Ext.{u + 1}
       (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ Y.smallEtaleTopology)
       ((etaleModuleRestrictScalars ρ Y).obj I) (n + 1)) := by
   have : Subsingleton ((extFunctorObj (Stacks.Cohomology.GlobalSections.constantModuleSheaf
@@ -277,9 +277,9 @@ variable (ρ) in
 /-- **The change of coefficients on cohomology**, `Ext^n_{Λ'}(Λ'_Y, G) ⟶ Ext^n_Λ(Λ_Y, res_ρ G)`,
 `y ↦ u ∘ res_ρ(y)` for the reduction `u : Λ_Y ⟶ res_ρ Λ'_Y`. -/
 def extRestrictScalarsMap (G : EtaleModules.{u, 0} Λ' Y) (n : ℕ) :
-    Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ' Y.smallEtaleTopology) G
+    CategoryTheory.Abelian.Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ' Y.smallEtaleTopology) G
         n →+
-      Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ Y.smallEtaleTopology)
+      CategoryTheory.Abelian.Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ Y.smallEtaleTopology)
         ((etaleModuleRestrictScalars ρ Y).obj G) n :=
   Stacks.Cohomology.ExtComparison.extMapAlong.{u + 1, u + 1} (etaleModuleRestrictScalars ρ Y)
     (unitReduction ρ Y) G n
@@ -296,18 +296,18 @@ theorem extRestrictScalarsMap_bijective (G : EtaleModules.{u, 0} Λ' Y) (n : ℕ
 
 end ChangeOfRings
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj] [Fact ℓ.Prime]
+  [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
 
 /-- **The level `n` of the constant ℓ-adic sheaf is the constant sheaf `ℤ/ℓⁿ⁺¹`** on Mathlib's
 small étale site. -/
@@ -315,7 +315,7 @@ def LAdicSheaf.etaleLevelConstantSystemIso (n : ℕ) :
     LAdicSheaf.etaleLevel B X ℓ (LAdicSheaf.constantSystem B X ℓ) n ≅
       Stacks.Cohomology.GlobalSections.constantModuleSheaf.{0} (ZMod (ℓ ^ (n + 1)))
         X.obj.smallEtaleTopology :=
-  SmallEtale.sheafEquivModuleShriekConstantFinalIso B X (ZMod (ℓ ^ (n + 1)))
+  AlgebraicGeometry.SmallEtale.sheafEquivModuleShriekConstantFinalIso B X (ZMod (ℓ ^ (n + 1)))
 
 variable {k : Type u} [Field k] [Finite k] (f : X.obj ⟶ Spec (.of k)) [QuasiCompact f] [IsProper f]
   (kbar : Type u) [Field kbar] [Algebra k kbar]
@@ -331,7 +331,7 @@ theorem toZModPow_eq_zero_iff [Fact ℓ.Prime] (n : ℕ) (x : ℤ_[ℓ]) :
 `ℤ/ℓⁿ⁺¹` read through `ℤ_ℓ → ℤ/ℓⁿ⁺¹`. -/
 def LAdicSheaf.constantLevelInverseImageIso (n : ℕ) :
     (etaleModuleInverseImage.{u, 0} ℤ_[ℓ] (fieldBaseChangeProj (Over.mk f) kbar)).obj
-        ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.obj
+        ((AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.obj
           (LAdicSheaf.padicLevel B X ℓ (LAdicSheaf.constantSystem B X ℓ) n)) ≅
       (etaleModuleRestrictScalars (PadicInt.toZModPow (n + 1)) _).obj
         (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod (ℓ ^ (n + 1)))
@@ -353,7 +353,7 @@ abelian group, the group of `i`-extensions of the constant sheaf `ℤ/N` on `X_k
 `Ext^i_{ℤ_ℓ}(ℤ_ℓ, (ℤ_ℓ)ₙ|_{X_k̄})` (`extConstantAddEquivCompactSupportCohomology`), followed by the
 change of coefficients along `ℤ_ℓ ↠ ℤ/N` (`extRestrictScalarsMap_bijective`). -/
 def LAdicSheaf.constantLevelCohomologyAddEquiv (i : ℕ) (n : ℕ) :
-    (geometricCompactSupportPadicCohomology B X ℓ f (CompactificationOf.ofProper f) kbar i).obj
+    (geometricCompactSupportPadicCohomology B X ℓ f (AlgebraicGeometry.CompactificationOf.ofProper f) kbar i).obj
         (LAdicSheaf.padicLevel B X ℓ (LAdicSheaf.constantSystem B X ℓ) n) ≃+
       (extFunctorObj (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod (ℓ ^ (n + 1)))
           (fieldBaseChange (Over.mk f) kbar).smallEtaleTopology) i).obj
@@ -363,7 +363,7 @@ def LAdicSheaf.constantLevelCohomologyAddEquiv (i : ℕ) (n : ℕ) :
   let Λ := Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod (ℓ ^ (n + 1)))
     Y.smallEtaleTopology
   (extConstantAddEquivCompactSupportCohomology ℤ_[ℓ] f kbar
-      ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.obj
+      ((AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.obj
         (LAdicSheaf.padicLevel B X ℓ (LAdicSheaf.constantSystem B X ℓ) n)) i).trans
     (((extFunctorObj (Stacks.Cohomology.GlobalSections.constantModuleSheaf ℤ_[ℓ]
         Y.smallEtaleTopology) i).mapIso
@@ -374,14 +374,14 @@ def LAdicSheaf.constantLevelCohomologyAddEquiv (i : ℕ) (n : ℕ) :
 
 /-- Equal extension classes stay equal after composing with a degree-zero class. -/
 private theorem comp_mk₀_congr {C : Type*} [Category C] [Abelian C] [HasExt.{u + 1} C]
-    {X Y Z : C} {i : ℕ} {α β : Ext.{u + 1} X Y i} (a : Y ⟶ Z) (h : α = β) :
+    {X Y Z : C} {i : ℕ} {α β : CategoryTheory.Abelian.Ext.{u + 1} X Y i} (a : Y ⟶ Z) (h : α = β) :
     α.comp (Ext.mk₀ a) (add_zero i) = β.comp (Ext.mk₀ a) (add_zero i) := by
   rw [h]
 
 /-- Composition with `a` followed by `e'` is composition with `e` followed by the conjugate
 `e.inv ≫ a ≫ e'.hom` of `a`. -/
 theorem ext_comp_mk₀_conj {C : Type*} [Category C] [Abelian C] [HasExt.{u + 1} C] {X Y Y' Z Z' : C}
-    {i : ℕ} (α : Ext.{u + 1} X Y i) (a : Y ⟶ Z) (e : Y ≅ Y') (e' : Z ≅ Z') :
+    {i : ℕ} (α : CategoryTheory.Abelian.Ext.{u + 1} X Y i) (a : Y ⟶ Z) (e : Y ≅ Y') (e' : Z ≅ Z') :
     (α.comp (Ext.mk₀ a) (add_zero i)).comp (Ext.mk₀ e'.hom) (add_zero i) =
       (α.comp (Ext.mk₀ e.hom) (add_zero i)).comp (Ext.mk₀ (e.inv ≫ a ≫ e'.hom)) (add_zero i) := by
   rw [Ext.comp_assoc_of_third_deg_zero, Ext.comp_assoc_of_third_deg_zero, Ext.mk₀_comp_mk₀,
@@ -399,7 +399,7 @@ theorem extMapAlong_extMapAlong {C₀ C₁ C₂ : Type*} [Category C₀] [Catego
     (Rn : C₂ ⥤ C₀) [Rn.Additive] [PreservesFiniteLimits Rn] [PreservesFiniteColimits Rn]
     (e : Rc ⋙ R₁ ≅ Rn) {U₀ : C₀} {U₁ : C₁} {U₂ : C₂} (u₁ : U₀ ⟶ R₁.obj U₁)
     (π : U₁ ⟶ Rc.obj U₂) (un : U₀ ⟶ Rn.obj U₂) (hu : u₁ ≫ R₁.map π ≫ e.hom.app U₂ = un)
-    {i : ℕ} (z : Ext.{u + 1} U₂ U₂ i) :
+    {i : ℕ} (z : CategoryTheory.Abelian.Ext.{u + 1} U₂ U₂ i) :
     Stacks.Cohomology.ExtComparison.extMapAlong.{u + 1, u + 1} R₁ u₁ (Rc.obj U₂) i
         (Stacks.Cohomology.ExtComparison.extMapAlong.{u + 1, u + 1} Rc π U₂ i z) =
       (Stacks.Cohomology.ExtComparison.extMapAlong.{u + 1, u + 1} Rn un U₂ i z).comp
@@ -421,29 +421,29 @@ omit [QuasiCompact f] in
 from level `n + 1` to level `n` is composition with the transition of the levels of `ℤ_ℓ`,
 restricted to `X_k̄`. -/
 theorem LAdicSheaf.constantLevel_transition_ext (i n : ℕ)
-    (x : (geometricCompactSupportPadicCohomology B X ℓ f (CompactificationOf.ofProper f) kbar i).obj
+    (x : (geometricCompactSupportPadicCohomology B X ℓ f (AlgebraicGeometry.CompactificationOf.ofProper f) kbar i).obj
         (LAdicSheaf.padicLevel B X ℓ (LAdicSheaf.constantSystem B X ℓ) (n + 1))) :
     (extConstantAddEquivCompactSupportCohomology ℤ_[ℓ] f kbar
-        ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.obj
+        ((AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.obj
           (LAdicSheaf.padicLevel B X ℓ (LAdicSheaf.constantSystem B X ℓ) n)) i
         ((LAdicSheaf.geometricCompactlySupportedCohomologySystem B X ℓ f
-          (CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) i).map
+          (AlgebraicGeometry.CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) i).map
             (homOfLE (n.le_add_right 1)).op x)).comp
         (Ext.mk₀ (LAdicSheaf.constantLevelInverseImageIso B X ℓ f kbar n).hom) (add_zero i) =
       ((extConstantAddEquivCompactSupportCohomology ℤ_[ℓ] f kbar
-          ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.obj
+          ((AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.obj
             (LAdicSheaf.padicLevel B X ℓ (LAdicSheaf.constantSystem B X ℓ) (n + 1))) i x).comp
         (Ext.mk₀ (LAdicSheaf.constantLevelInverseImageIso B X ℓ f kbar (n + 1)).hom)
           (add_zero i)).comp
         (Ext.mk₀ ((LAdicSheaf.constantLevelInverseImageIso B X ℓ f kbar (n + 1)).inv ≫
           (etaleModuleInverseImage.{u, 0} ℤ_[ℓ] (fieldBaseChangeProj (Over.mk f) kbar)).map
-            ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.map
+            ((AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.map
               (LAdicSheaf.padicTransition B X ℓ (LAdicSheaf.constantSystem B X ℓ) n)) ≫
           (LAdicSheaf.constantLevelInverseImageIso B X ℓ f kbar n).hom)) (add_zero i) := by
   have := Fintype.ofFinite k
   rw [LAdicSheaf.geometricCompactlySupportedCohomologySystem_map_succ]
   have h := extConstantAddEquivCompactSupportCohomology_map ℤ_[ℓ] f kbar
-    ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.map
+    ((AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.map
       (LAdicSheaf.padicTransition B X ℓ (LAdicSheaf.constantSystem B X ℓ) n)) i x
   exact (comp_mk₀_congr _ h).trans (ext_comp_mk₀_conj _ _ _ _)
 
@@ -461,7 +461,7 @@ def LAdicSheaf.constantLevelTransitionIsCokernel (n : ℕ) :
             (fieldBaseChange (Over.mk f) kbar).smallEtaleTopology)))
       ((LAdicSheaf.constantLevelInverseImageIso B X ℓ f kbar (n + 1)).inv ≫
         (etaleModuleInverseImage.{u, 0} ℤ_[ℓ] (fieldBaseChangeProj (Over.mk f) kbar)).map
-          ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.map
+          ((AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.map
             (LAdicSheaf.padicTransition B X ℓ (LAdicSheaf.constantSystem B X ℓ) n)) ≫
         (LAdicSheaf.constantLevelInverseImageIso B X ℓ f kbar n).hom)
       (nsmul_id_comp_eq_zero_of_nsmul_id_eq_zero _ _
@@ -476,7 +476,7 @@ def LAdicSheaf.constantLevelTransitionIsCokernel (n : ℕ) :
   let c := etaleModuleRestrictScalarsComp (PadicInt.toZModPow (p := ℓ) (n + 1 + 1)) (levelCast ℓ n)
     (PadicInt.toZModPow (n + 1)) (toZModPow_succ_comp ℓ n) X.obj
   have h₁ := CokernelCofork.mapIsColimit _ (LAdicSheaf.etaleTransitionIsCokernel B X ℓ F₀ n) H
-  let E := (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor
+  let E := (AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor
   let s₂' : (etaleModuleRestrictScalars (PadicInt.toZModPow (p := ℓ) (n + 1 + 1)) X.obj).obj
       (LAdicSheaf.etaleLevel B X ℓ F₀ (n + 1)) ≅ E.obj (LAdicSheaf.padicLevel B X ℓ F₀ (n + 1)) :=
     s₂.app (F₀.level (n + 1))
@@ -545,7 +545,7 @@ theorem LAdicSheaf.exists_constantLevelTransition_eq (n : ℕ) :
         (etaleModuleRestrictScalars (PadicInt.toZModPow (n + 1)) _).map ψ.hom =
       (LAdicSheaf.constantLevelInverseImageIso B X ℓ f kbar (n + 1)).inv ≫
         (etaleModuleInverseImage.{u, 0} ℤ_[ℓ] (fieldBaseChangeProj (Over.mk f) kbar)).map
-          ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.map
+          ((AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.map
             (LAdicSheaf.padicTransition B X ℓ (LAdicSheaf.constantSystem B X ℓ) n)) ≫
         (LAdicSheaf.constantLevelInverseImageIso B X ℓ f kbar n).hom := by
   have hc := constantLevelReductionIsCokernel (ℓ := ℓ) (fieldBaseChange (Over.mk f) kbar) n
@@ -563,7 +563,7 @@ omit [Finite k] [QuasiCompact f] in
 /-- Reading `LAdicSheaf.constantLevelCohomologyAddEquiv` back along the reduction
 `ℤ_ℓ ⟶ ℤ/ℓᵐ⁺¹` recovers the class composed with `LAdicSheaf.constantLevelInverseImageIso`. -/
 theorem LAdicSheaf.extMapAlong_unitReduction_constantLevelCohomologyAddEquiv (i m : ℕ)
-    (y : (geometricCompactSupportPadicCohomology B X ℓ f (CompactificationOf.ofProper f) kbar
+    (y : (geometricCompactSupportPadicCohomology B X ℓ f (AlgebraicGeometry.CompactificationOf.ofProper f) kbar
       i).obj (LAdicSheaf.padicLevel B X ℓ (LAdicSheaf.constantSystem B X ℓ) m)) :
     Stacks.Cohomology.ExtComparison.extMapAlong.{u + 1, u + 1}
         (etaleModuleRestrictScalars (PadicInt.toZModPow (p := ℓ) (m + 1))
@@ -573,7 +573,7 @@ theorem LAdicSheaf.extMapAlong_unitReduction_constantLevelCohomologyAddEquiv (i 
           (fieldBaseChange (Over.mk f) kbar).smallEtaleTopology) i
         (LAdicSheaf.constantLevelCohomologyAddEquiv B X ℓ f kbar i m y) =
       (extConstantAddEquivCompactSupportCohomology ℤ_[ℓ] f kbar
-        ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.obj
+        ((AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.obj
           (LAdicSheaf.padicLevel B X ℓ (LAdicSheaf.constantSystem B X ℓ) m)) i y).comp
         (Ext.mk₀ (LAdicSheaf.constantLevelInverseImageIso B X ℓ f kbar m).hom) (add_zero i) :=
   AddEquiv.apply_symm_apply (AddEquiv.ofBijective
@@ -594,14 +594,14 @@ theorem LAdicSheaf.exists_constantLevelCohomology_transition (i n : ℕ) :
         (fieldBaseChange (Over.mk f) kbar).smallEtaleTopology ≅
       Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod (ℓ ^ (n + 1)))
         (fieldBaseChange (Over.mk f) kbar).smallEtaleTopology,
-    ∀ x : (geometricCompactSupportPadicCohomology B X ℓ f (CompactificationOf.ofProper f) kbar
+    ∀ x : (geometricCompactSupportPadicCohomology B X ℓ f (AlgebraicGeometry.CompactificationOf.ofProper f) kbar
         i).obj (LAdicSheaf.padicLevel B X ℓ (LAdicSheaf.constantSystem B X ℓ) (n + 1)),
       LevelChange.extMap _ (pow_dvd_pow ℓ (by omega : n + 1 ≤ n + 1 + 1))
           (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod (ℓ ^ (n + 1)))
             (fieldBaseChange (Over.mk f) kbar).smallEtaleTopology) i
           (LAdicSheaf.constantLevelCohomologyAddEquiv B X ℓ f kbar i n
             ((LAdicSheaf.geometricCompactlySupportedCohomologySystem B X ℓ f
-              (CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) i).map
+              (AlgebraicGeometry.CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) i).map
                 (homOfLE (n.le_add_right 1)).op x)) =
         (LAdicSheaf.constantLevelCohomologyAddEquiv B X ℓ f kbar i (n + 1) x).comp
           (Ext.mk₀ (LevelChange.reduction _ (pow_dvd_pow ℓ (by omega : n + 1 ≤ n + 1 + 1)) ≫

@@ -51,17 +51,19 @@ locus.
 * [Stacks Project, Tag 0GLR](https://stacks.math.columbia.edu/tag/0GLR)
 -/
 
+namespace Stacks
 public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {A : Type u} [CommRing A] [IsDedekindDomain A]
   (K : Type u) [Field K] [Algebra A K] [IsFractionRing A K]
-  {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [Flat f] [LocallyOfFiniteType f] [IsNormal X]
+  {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFiniteType f] [IsNormal X]
 
 /-- **The solution property only depends on the point.** The two hypotheses of
 `AlgebraicGeometry.IsSolutionForStalk` are propositions, so for equal points the predicate
@@ -95,11 +97,11 @@ generic fibre that is already available. Going down for the integral morphism `Y
 normality of `X`, not on its finiteness: a finite morphism does not preserve coheight, as the
 closed immersion of a closed point into a curve shows. The full statement of that tag is
 `AlgebraicGeometry.exists_finiteExtension_smoothAt_genericPoints_fiber_normalization_pullback`. -/
-theorem exists_finite_extension_forall_isSolution_stalk_of_dense_open_smooth [QuasiCompact f]
-    (U : (f.fiber (genericPoint (Spec (.of A)))).Opens)
-    (hU : Dense (U : Set (f.fiber (genericPoint (Spec (.of A))))))
-    (hsmooth : Smooth (U.ι ≫ f.fiberToSpecResidueField (genericPoint (Spec (.of A))))) :
-    letI : LocallyOfFinitePresentation f := inferInstance
+theorem exists_finite_extension_forall_isSolution_stalk_of_dense_open_smooth [AlgebraicGeometry.QuasiCompact f]
+    (U : (f.fiber (genericPoint (AlgebraicGeometry.Spec (.of A)))).Opens)
+    (hU : Dense (U : Set (f.fiber (genericPoint (AlgebraicGeometry.Spec (.of A))))))
+    (hsmooth : AlgebraicGeometry.Smooth (U.ι ≫ f.fiberToSpecResidueField (genericPoint (AlgebraicGeometry.Spec (.of A))))) :
+    letI : AlgebraicGeometry.LocallyOfFinitePresentation f := inferInstance
     ∃ (K₁ : Type u) (_ : Field K₁) (_ : Algebra K K₁) (_ : Module.Finite K K₁),
       ∀ x : X, x ∉ f.smoothLocus → ∀ (hs : (f.base x).asIdeal ≠ ⊥)
         (hg : f.asFiber x ∈ genericPoints (f.fiber (f.base x))),
@@ -124,3 +126,4 @@ theorem exists_finite_extension_forall_isSolution_stalk_of_dense_open_smooth [Qu
 end AlgebraicGeometry
 
 end
+end Stacks

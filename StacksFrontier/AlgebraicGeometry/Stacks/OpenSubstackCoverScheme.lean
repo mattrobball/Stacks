@@ -102,15 +102,17 @@ restricted section is in the image of `a_i`.
 * [Stacks Project, Tag 05WF](https://stacks.math.columbia.edu/tag/05WF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -136,7 +138,7 @@ theorem isOpenImmersion_of_forall_pullbackFst
       IsOpenImmersion B S hS (pullback.fst v m)) :
     IsOpenImmersion B S hS m := by
   have : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   refine MorphismProperty.relative.of_exists ?_
@@ -181,8 +183,9 @@ theorem isRepresentable_of_forall_le_schematicLocus
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The bridge of Stacks 04XB at the open-immersion property.** A 1-morphism `a : 𝒜 ⟶ 𝒞` of
 categories fibred in groupoids over the big fppf site of `S` which is representable by algebraic
@@ -198,19 +201,19 @@ presheaves (`AlgebraicGeometry.Stack.arrowIsoRelocalizeFibrePullbackOfPullback`)
 change is an open immersion by hypothesis; so the induced morphism is an open immersion by
 `AlgebraicGeometry.Space.isOpenImmersion_of_forall_pullbackFst`. -/
 theorem isOpenImmersion_representingMap
-    {𝒜 𝒞 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒜 𝒞 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (a : 𝒜 ⟶ 𝒞) (ha : IsRepresentableByAlgebraicSpaces B S hS a.hom)
     (hopen : IsOpenImmersion B S hS a)
     (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      𝒜.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+      𝒜.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver
-      𝒞.val.p (presheafOfCategories (G ⋙ typeToCat)).p) :
+      𝒞.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p) :
     Space.IsOpenImmersion B S hS (representingMap B S hS 𝒜 𝒞 F G eF eG a) := by
   refine Space.isOpenImmersion_of_forall_pullbackFst B S hS _ (fun V v => ?_)
-  set u := CatFiberedInGroupoids.homFunctor (schemePointMap B S hS V G eG v)
-  have hup := CatFiberedInGroupoids.homFunctor_comp_p (schemePointMap B S hS V G eG v)
+  set u := CategoryTheory.CatFiberedInGroupoids.homFunctor (schemePointMap B S hS V G eG v)
+  have hup := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (schemePointMap B S hS V G eG v)
   obtain ⟨T, hT, ⟨eT⟩⟩ := ha V u hup
   have h2 := (prop_algebraicSpaceMap_iff B S hS
     (Space.openImmersionProperty B S hS) V T hT).mp (hopen V u hup T hT ⟨eT⟩)
@@ -239,10 +242,10 @@ theorem exists_equivalenceOver_yoneda_of_isOpenSubstackCover
     (hscheme : ∀ i, ∃ T : BigFppfOver B S hS, Nonempty
       (StacksRepresentableCFG.EquivalenceOver
         (fullSubcategoryAlgebraicStack 𝒳 (𝒰 i).property (𝒰 i).isAlgebraic).val.val.p
-        (presheafOfCategories (yoneda.obj T ⋙ typeToCat)).p)) :
+        (CategoryTheory.presheafOfCategories (yoneda.obj T ⋙ typeToCat)).p)) :
     ∃ T : BigFppfOver B S hS, Nonempty
       (StacksRepresentableCFG.EquivalenceOver 𝒳.val.val.p
-        (presheafOfCategories (yoneda.obj T ⋙ typeToCat)).p) := by
+        (CategoryTheory.presheafOfCategories (yoneda.obj T ⋙ typeToCat)).p) := by
   classical
   have : 𝒳.val.val.p.IsFibered := 𝒳.val.isFiberedInGroupoids.isFibered
   choose T eT' using hscheme
@@ -255,7 +258,7 @@ theorem exists_equivalenceOver_yoneda_of_isOpenSubstackCover
     𝒳 𝒰 hcover hspace
   let eT : ∀ i, StacksRepresentableCFG.EquivalenceOver
       (fullSubcategoryAlgebraicStack 𝒳 (𝒰 i).property (𝒰 i).isAlgebraic).val.val.p
-      (presheafOfCategories (yoneda.obj (T i) ⋙ typeToCat)).p := fun i => (eT' i).some
+      (CategoryTheory.presheafOfCategories (yoneda.obj (T i) ⋙ typeToCat)).p := fun i => (eT' i).some
   let inc : ∀ i, (fullSubcategoryAlgebraicStack 𝒳 (𝒰 i).property (𝒰 i).isAlgebraic) ⟶ 𝒳 :=
     fun i => fullSubcategoryInclusion 𝒳 (𝒰 i).property (𝒰 i).isAlgebraic
   -- The substacks, as open subspaces of `F`.
@@ -274,29 +277,30 @@ theorem exists_equivalenceOver_yoneda_of_isOpenSubstackCover
   -- The covering hypothesis puts every section of `F` locally in one of them.
   have hrep : F.IsRepresentable := by
     refine Space.isRepresentable_of_forall_le_schematicLocus B S hS hF (fun V s => ?_)
-    obtain ⟨z, hz, hs⟩ := PresheafOfCategories.exists_sectionOfObj e s
+    obtain ⟨z, hz, hs⟩ := CategoryTheory.PresheafOfCategories.exists_sectionOfObj e s
     obtain ⟨R, hR, hmem⟩ := hcover V ⟨z, hz⟩
     refine ⟨R, hR, fun W f hf => ?_⟩
     obtain ⟨i, hi⟩ := hmem f hf
-    set P := Functor.pullbackFiber 𝒳.val.val.p ⟨z, hz⟩ f
-    refine hle i (op W) ⟨PresheafOfCategories.sectionOfObj (eT i)
+    set P := CategoryTheory.Functor.pullbackFiber 𝒳.val.val.p ⟨z, hz⟩ f
+    refine hle i (op W) ⟨CategoryTheory.PresheafOfCategories.sectionOfObj (eT i)
       ⟨P.val, hi⟩
       P.property, ?_⟩
-    have hsec : PresheafOfCategories.sectionOfObj e
+    have hsec : CategoryTheory.PresheafOfCategories.sectionOfObj e
         P.val
         P.property = F.map f.op s := by
       rw [← hs]
-      exact PresheafOfCategories.sectionOfObj_map e hz
+      exact CategoryTheory.PresheafOfCategories.sectionOfObj_map e hz
         P.property f
         (Functor.IsPreFibered.pullbackMap hz f) inferInstance
     rw [← hsec]
     exact morphismSpaceEquiv_app_sectionOfObj B S hS
       (fullSubcategoryAlgebraicStack 𝒳 (𝒰 i).property (𝒰 i).isAlgebraic).val 𝒳.val
       (yoneda.obj (T i)) F (eT i) e
-      ⟨CatFiberedInGroupoids.homFunctor (inc i).hom,
-        CatFiberedInGroupoids.homFunctor_comp_p (inc i).hom⟩ _ _
-  exact ⟨F.reprX, ⟨e.trans (PresheafOfCategories.equivalenceOverOfIso F.reprW.symm)⟩⟩
+      ⟨CategoryTheory.CatFiberedInGroupoids.homFunctor (inc i).hom,
+        CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (inc i).hom⟩ _ _
+  exact ⟨F.reprX, ⟨e.trans (CategoryTheory.PresheafOfCategories.equivalenceOverOfIso F.reprW.symm)⟩⟩
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

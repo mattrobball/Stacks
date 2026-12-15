@@ -50,40 +50,42 @@ change to a later stage by `AlgebraicGeometry.RelationModel.eventuallyBelow_map_
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Base change and the cartesian monoidal structure -/
 
 /-- The comparison `AlgebraicGeometry.overPullbackCompIso` between iterated and direct base
 change, as a natural isomorphism of functors. -/
-def overPullbackCompNatIso {S S' T : Scheme.{u}} (p : S ⟶ T) (q : S' ⟶ S) (r : S' ⟶ T)
+def overPullbackCompNatIso {S S' T : AlgebraicGeometry.Scheme.{u}} (p : S ⟶ T) (q : S' ⟶ S) (r : S' ⟶ T)
     (h : q ≫ p = r) : Over.pullback p ⋙ Over.pullback q ≅ Over.pullback r :=
   NatIso.ofComponents (overPullbackCompIso p q r h)
     (fun f => (overPullbackCompIso_naturality p q r h f).symm)
 
 /-- The binary product of two schemes of finite presentation over `S`, in the cartesian monoidal
 structure of `Over S`, is of finite presentation over `S`. -/
-lemma finitePresentation_tensorObj_hom {S : Scheme.{u}} {X Y : Over S}
+lemma finitePresentation_tensorObj_hom {S : AlgebraicGeometry.Scheme.{u}} {X Y : Over S}
     (hX : FinitePresentation X.hom) (hY : FinitePresentation Y.hom) :
     FinitePresentation (X ⊗ Y).hom := by
   have h₁ : FinitePresentation (pullback.fst X.hom Y.hom) :=
     FinitePresentation.of_isPullback (IsPullback.of_hasPullback X.hom Y.hom).flip hY
   have h₂ := FinitePresentation.comp h₁ hX
   have := h₂.1; have := h₂.2.1; have := h₂.2.2
-  exact ⟨inferInstanceAs (LocallyOfFinitePresentation (pullback.fst X.hom Y.hom ≫ X.hom)),
-    inferInstanceAs (QuasiCompact (pullback.fst X.hom Y.hom ≫ X.hom)),
-    inferInstanceAs (QuasiSeparated (pullback.fst X.hom Y.hom ≫ X.hom))⟩
+  exact ⟨inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation (pullback.fst X.hom Y.hom ≫ X.hom)),
+    inferInstanceAs (AlgebraicGeometry.QuasiCompact (pullback.fst X.hom Y.hom ≫ X.hom)),
+    inferInstanceAs (AlgebraicGeometry.QuasiSeparated (pullback.fst X.hom Y.hom ≫ X.hom))⟩
 
 /-- The unit of the cartesian monoidal structure of `Over S` is of finite presentation over
 `S`. -/
-lemma finitePresentation_tensorUnit_hom (S : Scheme.{u}) :
+lemma finitePresentation_tensorUnit_hom (S : AlgebraicGeometry.Scheme.{u}) :
     FinitePresentation (𝟙_ (Over S)).hom :=
-  ⟨inferInstanceAs (LocallyOfFinitePresentation (𝟙 S)),
-    inferInstanceAs (QuasiCompact (𝟙 S)), inferInstanceAs (QuasiSeparated (𝟙 S))⟩
+  ⟨inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation (𝟙 S)),
+    inferInstanceAs (AlgebraicGeometry.QuasiCompact (𝟙 S)), inferInstanceAs (AlgebraicGeometry.QuasiSeparated (𝟙 S))⟩
 
 /-! ### Models of a group scheme over a stage -/
 
@@ -91,8 +93,8 @@ section Model
 
 open MonObj
 
-variable {I : Type u} [SmallCategory I] [IsCofiltered I] {D : I ⥤ Scheme.{u}} {c : Cone D}
-  [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)] [∀ i, CompactSpace (D.obj i)]
+variable {I : Type u} [SmallCategory I] [IsCofiltered I] {D : I ⥤ AlgebraicGeometry.Scheme.{u}} {c : Cone D}
+  [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)] [∀ i, CompactSpace (D.obj i)]
   [∀ i, QuasiSeparatedSpace (D.obj i)]
 
 variable (c) in
@@ -106,7 +108,7 @@ structure SchemeModel (A : Over c.pt) where
   /-- The model is of finite presentation over the stage. -/
   finitePresentation : FinitePresentation X.hom
   /-- The model is separated over the stage. -/
-  isSeparated : IsSeparated X.hom
+  isSeparated : AlgebraicGeometry.IsSeparated X.hom
   /-- The identification of the base change of the model with `A`. -/
   e : (Over.pullback (c.π.app stage)).obj X ≅ A
 
@@ -125,11 +127,11 @@ abbrev restrict {k : I} (a : k ⟶ M.stage) : SchemeModel c A where
   stage := k
   X := (Over.pullback (D.map a)).obj M.X
   finitePresentation := finitePresentation_overPullbackObj _ _ M.finitePresentation
-  isSeparated := MorphismProperty.of_isPullback (P := @IsSeparated)
+  isSeparated := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsSeparated)
     (IsPullback.of_hasPullback M.X.hom (D.map a)) M.isSeparated
   e := (M.τ a).app M.X ≪≫ M.e
 
-omit [IsCofiltered I] [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
+omit [IsCofiltered I] [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)]
   [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)] in
 /-- The identification of a restriction of a model. -/
 lemma restrict_e {k : I} (a : k ⟶ M.stage) : (M.restrict a).e = (M.τ a).app M.X ≪≫ M.e := rfl
@@ -153,43 +155,43 @@ variable [GrpObj A]
 /-- The multiplication of `A` descends to a model over a later stage. -/
 lemma exists_isMulModel (hc : IsLimit c) :
     ∃ (k : I) (a : k ⟶ M.stage) (m : (M.restrict a).X ⊗ (M.restrict a).X ⟶ (M.restrict a).X),
-      IsMulModel (Over.pullback (c.π.app k)) (M.restrict a).e m := by
+      CategoryTheory.IsMulModel (Over.pullback (c.π.app k)) (M.restrict a).e m := by
   obtain ⟨k, a, g, hg⟩ := M.exists_hom hc
     (finitePresentation_tensorObj_hom M.finitePresentation M.finitePresentation)
     M.finitePresentation ((Functor.Monoidal.μIso M.F M.X M.X).symm ≪≫ tensorIso M.e M.e) M.e
     μ[A]
   simp only [Iso.trans_hom, Iso.symm_hom, Functor.Monoidal.μIso_inv, tensorIso_hom,
     Category.assoc] at hg
-  exact ⟨k, a, _, isMulModel_of_map (M.τ a) hg⟩
+  exact ⟨k, a, _, CategoryTheory.isMulModel_of_map (M.τ a) hg⟩
 
 /-- The unit of `A` descends to a model over a later stage. -/
 lemma exists_isOneModel (hc : IsLimit c) :
     ∃ (k : I) (a : k ⟶ M.stage) (u : 𝟙_ _ ⟶ (M.restrict a).X),
-      IsOneModel (Over.pullback (c.π.app k)) (M.restrict a).e u := by
+      CategoryTheory.IsOneModel (Over.pullback (c.π.app k)) (M.restrict a).e u := by
   obtain ⟨k, a, g, hg⟩ := M.exists_hom hc (finitePresentation_tensorUnit_hom _)
     M.finitePresentation (Functor.Monoidal.εIso M.F).symm M.e η[A]
-  exact ⟨k, a, _, isOneModel_of_map (M.τ a) hg⟩
+  exact ⟨k, a, _, CategoryTheory.isOneModel_of_map (M.τ a) hg⟩
 
 /-- The inverse of `A` descends to a model over a later stage. -/
 lemma exists_isInvModel (hc : IsLimit c) :
     ∃ (k : I) (a : k ⟶ M.stage) (i : (M.restrict a).X ⟶ (M.restrict a).X),
-      IsInvModel (Over.pullback (c.π.app k)) (M.restrict a).e i := by
+      CategoryTheory.IsInvModel (Over.pullback (c.π.app k)) (M.restrict a).e i := by
   obtain ⟨k, a, g, hg⟩ := M.exists_hom hc M.finitePresentation M.finitePresentation M.e M.e ι[A]
-  exact ⟨k, a, g, isInvModel_of_map (M.τ a) (by rw [Category.assoc]; exact hg)⟩
+  exact ⟨k, a, g, CategoryTheory.isInvModel_of_map (M.τ a) (by rw [Category.assoc]; exact hg)⟩
 
 end SchemeModel
 
 /-- A separated scheme of finite presentation over the limit has a model over a stage. -/
 lemma SchemeModel.nonempty (hc : IsLimit c) (A : Over c.pt) (hA : FinitePresentation A.hom)
-    [IsSeparated A.hom] : Nonempty (SchemeModel c A) := by
+    [AlgebraicGeometry.IsSeparated A.hom] : Nonempty (SchemeModel c A) := by
   obtain ⟨j₀, X₀, hX₀, ⟨e₀⟩⟩ :=
     LimitDescent.exists_model_of_finitePresentation_of_essentiallySmall D c hc A hA
-  have : QuasiCompact X₀.hom := hX₀.2.1
-  have : QuasiSeparated X₀.hom := hX₀.2.2
-  have : CompactSpace X₀.left := QuasiCompact.compactSpace_of_compactSpace X₀.hom
-  have : QuasiSeparatedSpace X₀.left := quasiSeparatedSpace_of_quasiSeparated X₀.hom
-  have : IsSeparated ((Over.pullback (c.π.app j₀)).obj X₀).hom :=
-    prop_of_overIso (@IsSeparated) e₀ ‹_›
+  have : AlgebraicGeometry.QuasiCompact X₀.hom := hX₀.2.1
+  have : AlgebraicGeometry.QuasiSeparated X₀.hom := hX₀.2.2
+  have : CompactSpace X₀.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace X₀.hom
+  have : QuasiSeparatedSpace X₀.left := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated X₀.hom
+  have : AlgebraicGeometry.IsSeparated ((Over.pullback (c.π.app j₀)).obj X₀).hom :=
+    prop_of_overIso (@AlgebraicGeometry.IsSeparated) e₀ ‹_›
   obtain ⟨j, a, hsep⟩ := exists_isSeparated_overPullback_of_isLimit D c hc j₀ X₀
   exact ⟨{ stage := j
            X := (Over.pullback (D.map a)).obj X₀
@@ -204,10 +206,10 @@ and let `j₀` be a stage. Then there are a stage `Sₖ` with a transition morph
 commutative group scheme `𝒜` over `Sₖ`, separated and of finite presentation, and an isomorphism
 of group schemes from the base change of `𝒜` to `A`. -/
 theorem exists_grpObj_model_of_isLimit_of_hom (hc : IsLimit c) (A : Over c.pt) [GrpObj A]
-    [IsCommMonObj A] (hA : FinitePresentation A.hom) [IsSeparated A.hom] (j₀ : I) :
+    [IsCommMonObj A] (hA : FinitePresentation A.hom) [AlgebraicGeometry.IsSeparated A.hom] (j₀ : I) :
     ∃ (k : I) (_ : k ⟶ j₀) (𝒜 : Grp (Over (D.obj k))) (_ : IsCommMonObj 𝒜.X)
       (e : ((Over.pullback (c.π.app k)).mapGrp.obj 𝒜).X ≅ A),
-      FinitePresentation 𝒜.X.hom ∧ IsSeparated 𝒜.X.hom ∧ IsMonHom e.hom := by
+      FinitePresentation 𝒜.X.hom ∧ AlgebraicGeometry.IsSeparated 𝒜.X.hom ∧ IsMonHom e.hom := by
   obtain ⟨Mᵢ⟩ := SchemeModel.nonempty hc A hA
   let M₀ := Mᵢ.restrict (IsCofiltered.minToLeft Mᵢ.stage j₀)
   -- the multiplication
@@ -244,13 +246,13 @@ theorem exists_grpObj_model_of_isLimit_of_hom (hc : IsLimit c) (A : Over c.pt) [
   rw [Category.id_comp] at f₁ f₂ f₃ f₄ f₅ f₆
   -- the group scheme at the final stage
   let G := Over.pullback (D.map b)
-  let := grpObjOfMap G m₃ u₃ i₃ f₁ f₂ f₃ f₄ f₅
-  have h𝒜 : IsCommMonObj (G.obj M₃.X) := isCommMonObj_grpObjOfMap G m₃ u₃ i₃ f₁ f₂ f₃ f₄ f₅ f₆
+  let := CategoryTheory.grpObjOfMap G m₃ u₃ i₃ f₁ f₂ f₃ f₄ f₅
+  have h𝒜 : IsCommMonObj (G.obj M₃.X) := CategoryTheory.isCommMonObj_grpObjOfMap G m₃ u₃ i₃ f₁ f₂ f₃ f₄ f₅ f₆
   let 𝒜 : Grp (Over (D.obj k)) := ⟨G.obj M₃.X⟩
   let M := M₃.restrict b
   exact ⟨k, b ≫ a₃ ≫ a₂ ≫ a₁ ≫ IsCofiltered.minToRight Mᵢ.stage j₀, 𝒜, h𝒜, M.e,
     M.finitePresentation, M.isSeparated,
-    isMonHom_of_isMulModel 𝒜 (hm₃.comp (M₃.τ b)) (hu₃.comp (M₃.τ b))⟩
+    CategoryTheory.isMonHom_of_isMulModel 𝒜 (hm₃.comp (M₃.τ b)) (hu₃.comp (M₃.τ b))⟩
 
 /-- **Spreading out a commutative group scheme over a cofiltered limit.** Let `S = lim Sᵢ` be a
 cofiltered limit of quasi-compact quasi-separated schemes with affine transition morphisms, and
@@ -258,10 +260,10 @@ let `A` be a commutative group scheme over `S`, separated and of finite presenta
 are a stage `Sₖ`, a commutative group scheme `𝒜` over `Sₖ`, separated and of finite presentation,
 and an isomorphism of group schemes from the base change of `𝒜` to `A`. -/
 theorem exists_grpObj_model_of_isLimit (hc : IsLimit c) (A : Over c.pt) [GrpObj A]
-    [IsCommMonObj A] (hA : FinitePresentation A.hom) [IsSeparated A.hom] :
+    [IsCommMonObj A] (hA : FinitePresentation A.hom) [AlgebraicGeometry.IsSeparated A.hom] :
     ∃ (k : I) (𝒜 : Grp (Over (D.obj k))) (_ : IsCommMonObj 𝒜.X)
       (e : ((Over.pullback (c.π.app k)).mapGrp.obj 𝒜).X ≅ A),
-      FinitePresentation 𝒜.X.hom ∧ IsSeparated 𝒜.X.hom ∧ IsMonHom e.hom := by
+      FinitePresentation 𝒜.X.hom ∧ AlgebraicGeometry.IsSeparated 𝒜.X.hom ∧ IsMonHom e.hom := by
   obtain ⟨j₀⟩ := IsCofiltered.nonempty (C := I)
   obtain ⟨k, -, 𝒜, h𝒜, e, h⟩ := exists_grpObj_model_of_isLimit_of_hom hc A hA j₀
   exact ⟨k, 𝒜, h𝒜, e, h⟩
@@ -276,19 +278,19 @@ scheme over a field `k`, separated and of finite presentation over `k`. Then the
 scheme `𝒜` over `Spec R`, separated and of finite presentation, and an isomorphism of group
 schemes from the base change of `𝒜` along `Spec k ⟶ Spec R` to `A`. The ring `R` is the
 subring of `k` generated by a finite subset, and `ι` its inclusion. -/
-theorem exists_grpObj_model {k : Type u} [Field k] (A : Over (Spec (.of k)))
-    [GrpObj A] [IsCommMonObj A] [LocallyOfFinitePresentation A.hom] [QuasiCompact A.hom]
-    [IsSeparated A.hom] :
+theorem exists_grpObj_model {k : Type u} [Field k] (A : Over (AlgebraicGeometry.Spec (.of k)))
+    [GrpObj A] [IsCommMonObj A] [AlgebraicGeometry.LocallyOfFinitePresentation A.hom] [AlgebraicGeometry.QuasiCompact A.hom]
+    [AlgebraicGeometry.IsSeparated A.hom] :
     ∃ (R : Type u) (_ : CommRing R) (_ : IsDomain R) (_ : Algebra.FiniteType ℤ R) (ι : R →+* k)
-      (_ : Function.Injective ι) (𝒜 : Grp (Over (Spec (.of R)))) (_ : IsCommMonObj 𝒜.X)
-      (e : ((Over.pullback (Spec.map (CommRingCat.ofHom ι))).mapGrp.obj 𝒜).X ≅ A),
-      LocallyOfFinitePresentation 𝒜.X.hom ∧ QuasiCompact 𝒜.X.hom ∧ IsSeparated 𝒜.X.hom ∧
+      (_ : Function.Injective ι) (𝒜 : Grp (Over (AlgebraicGeometry.Spec (.of R)))) (_ : IsCommMonObj 𝒜.X)
+      (e : ((Over.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ι))).mapGrp.obj 𝒜).X ≅ A),
+      AlgebraicGeometry.LocallyOfFinitePresentation 𝒜.X.hom ∧ AlgebraicGeometry.QuasiCompact 𝒜.X.hom ∧ AlgebraicGeometry.IsSeparated 𝒜.X.hom ∧
         IsMonHom e.hom := by
   have hA : FinitePresentation A.hom := ⟨inferInstance, inferInstance, inferInstance⟩
   let A' : Over (specAdjoinFinsetCone k).pt := A
   let : GrpObj A' := ‹GrpObj A›
   have : IsCommMonObj A' := ‹IsCommMonObj A›
-  have : IsSeparated A'.hom := ‹IsSeparated A.hom›
+  have : AlgebraicGeometry.IsSeparated A'.hom := ‹AlgebraicGeometry.IsSeparated A.hom›
   obtain ⟨s, 𝒜, h𝒜, e, hfp, hsep, he⟩ :=
     exists_grpObj_model_of_isLimit (isLimit_specAdjoinFinsetCone k) A' hA
   let R := Algebra.adjoin ℤ ((s.unop : Finset k) : Set k)
@@ -301,19 +303,19 @@ presentation over `k`, and let `t ⊆ k` be finite. Then there are a domain `R` 
 `ℤ`, an injective ring homomorphism `ι : R →+* k` whose image contains `t`, a commutative group
 scheme `𝒜` over `Spec R`, separated and of finite presentation, and an isomorphism of group
 schemes from the base change of `𝒜` along `Spec k ⟶ Spec R` to `A`. -/
-theorem exists_grpObj_model_of_finset {k : Type u} [Field k] (A : Over (Spec (.of k)))
-    [GrpObj A] [IsCommMonObj A] [LocallyOfFinitePresentation A.hom] [QuasiCompact A.hom]
-    [IsSeparated A.hom] (t : Finset k) :
+theorem exists_grpObj_model_of_finset {k : Type u} [Field k] (A : Over (AlgebraicGeometry.Spec (.of k)))
+    [GrpObj A] [IsCommMonObj A] [AlgebraicGeometry.LocallyOfFinitePresentation A.hom] [AlgebraicGeometry.QuasiCompact A.hom]
+    [AlgebraicGeometry.IsSeparated A.hom] (t : Finset k) :
     ∃ (R : Type u) (_ : CommRing R) (_ : IsDomain R) (_ : Algebra.FiniteType ℤ R) (ι : R →+* k)
-      (_ : Function.Injective ι) (𝒜 : Grp (Over (Spec (.of R)))) (_ : IsCommMonObj 𝒜.X)
-      (e : ((Over.pullback (Spec.map (CommRingCat.ofHom ι))).mapGrp.obj 𝒜).X ≅ A),
-      LocallyOfFinitePresentation 𝒜.X.hom ∧ QuasiCompact 𝒜.X.hom ∧ IsSeparated 𝒜.X.hom ∧
+      (_ : Function.Injective ι) (𝒜 : Grp (Over (AlgebraicGeometry.Spec (.of R)))) (_ : IsCommMonObj 𝒜.X)
+      (e : ((Over.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ι))).mapGrp.obj 𝒜).X ≅ A),
+      AlgebraicGeometry.LocallyOfFinitePresentation 𝒜.X.hom ∧ AlgebraicGeometry.QuasiCompact 𝒜.X.hom ∧ AlgebraicGeometry.IsSeparated 𝒜.X.hom ∧
         IsMonHom e.hom ∧ ∀ x ∈ t, x ∈ Set.range ι := by
   have hA : FinitePresentation A.hom := ⟨inferInstance, inferInstance, inferInstance⟩
   let A' : Over (specAdjoinFinsetCone k).pt := A
   let : GrpObj A' := ‹GrpObj A›
   have : IsCommMonObj A' := ‹IsCommMonObj A›
-  have : IsSeparated A'.hom := ‹IsSeparated A.hom›
+  have : AlgebraicGeometry.IsSeparated A'.hom := ‹AlgebraicGeometry.IsSeparated A.hom›
   obtain ⟨s, hs, 𝒜, h𝒜, e, hfp, hsep, he⟩ :=
     exists_grpObj_model_of_isLimit_of_hom (isLimit_specAdjoinFinsetCone k) A' hA (.op t)
   let R := Algebra.adjoin ℤ ((s.unop : Finset k) : Set k)
@@ -322,3 +324,4 @@ theorem exists_grpObj_model_of_finset {k : Type u} [Field k] (A : Over (Spec (.o
   exact ⟨⟨x, Algebra.subset_adjoin (Finset.mem_coe.mpr (leOfHom hs.unop hx))⟩, rfl⟩
 
 end AlgebraicGeometry
+end Stacks

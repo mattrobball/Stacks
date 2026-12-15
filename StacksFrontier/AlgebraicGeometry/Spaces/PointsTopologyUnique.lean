@@ -77,15 +77,17 @@ Uniqueness is recorded both as the `∃!` of the tag and, more usably, as
 * [Stacks Project, Tag 03BX](https://stacks.math.columbia.edu/tag/03BX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The point topology of a represented presheaf -/
 
@@ -112,7 +114,7 @@ theorem isSchemeOpen_iff_exists_preimage (U : BigFppfOver B S hS)
 presheaves: by clause (1) of Tag 03BX the point topology of a represented presheaf is the
 topology of the representing scheme, and an étale morphism of schemes is open. -/
 theorem isOpenMap_pointsMap_yonedaMap_of_etale {U V : BigFppfOver B S hS} (h : U ⟶ V)
-    (hh : Etale ((BigFppfOver.toScheme B S hS).map h)) :
+    (hh : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map h)) :
     @IsOpenMap _ _ (pointTopology B S hS (yoneda.obj U))
       (pointTopology B S hS (yoneda.obj V))
       (pointsMap B S hS (yoneda.obj U) (yoneda.map h)) := by
@@ -141,11 +143,11 @@ property that its represented base changes are étale. -/
 private theorem exists_etalePullback {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {U V : BigFppfOver B S hS} {f : yoneda.obj U ⟶ F}
     (hf : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f) (a : yoneda.obj V ⟶ F) :
     ∃ (R : BigFppfOver B S hS) (toU : R ⟶ U) (toV : R ⟶ V),
       IsPullback (yoneda.map toU) (yoneda.map toV) f a ∧
-        Etale ((BigFppfOver.toScheme B S hS).map toV) := by
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map toV) := by
   obtain ⟨R, toV, fst, hpb⟩ := hf.1 a
   refine ⟨R, yoneda.preimage fst, toV, ?_, hf.2 a fst toV hpb⟩
   rwa [yoneda.map_preimage]
@@ -156,7 +158,7 @@ space is open on points, for the constructed topology
 theorem isOpenMap_pointsMap_of_etale {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F) (U : BigFppfOver B S hS) (f : yoneda.obj U ⟶ F)
     (hf : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f) :
     @IsOpenMap _ _ (pointTopology B S hS (yoneda.obj U)) (pointTopology B S hS F)
       (pointsMap B S hS (yoneda.obj U) f) := by
@@ -231,7 +233,7 @@ structure PointTopologyFamily where
   etale_isOpenMap : ∀ {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
       (hF : IsAlgebraicSpace B S hS F) (U : BigFppfOver B S hS) (f : yoneda.obj U ⟶ F),
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f →
     @IsOpenMap _ _ (topology (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U))
       (topology F hF) (pointsMap B S hS (yoneda.obj U) f)
@@ -325,3 +327,4 @@ theorem chosenPointTopologyFamily_topology_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

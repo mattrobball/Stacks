@@ -37,9 +37,10 @@ singular point of `Y` is a node of `X` lying off `X'`.
 * [Stacks Project, Tag 0E69](https://stacks.math.columbia.edu/tag/0E69)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.Curves
 open Stacks.AlgebraicGeometry.NormalizationQuotientDirectSum
   (isClosed_singleton_of_not_mem_regularLocus)
@@ -47,35 +48,36 @@ open Stacks.AlgebraicGeometry.NormalizationQuotientDirectSum
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A closed immersion that is surjective over an open `V` restricts to an isomorphism over `V`. -/
-private theorem isIso_morphismRestrict_of_subset_range {X Y : Scheme.{u}} (ι : Y ⟶ X)
-    [IsReduced X] [IsClosedImmersion ι] (V : X.Opens) (hV : (V : Set X) ⊆ Set.range ι.base) :
+private theorem isIso_morphismRestrict_of_subset_range {X Y : AlgebraicGeometry.Scheme.{u}} (ι : Y ⟶ X)
+    [AlgebraicGeometry.IsReduced X] [AlgebraicGeometry.IsClosedImmersion ι] (V : X.Opens) (hV : (V : Set X) ⊆ Set.range ι.base) :
     IsIso (ι ∣_ V) := by
-  have hsurj : Surjective (ι ∣_ V) := by
+  have hsurj : AlgebraicGeometry.Surjective (ι ∣_ V) := by
     constructor
     intro v
     obtain ⟨y', hy'⟩ := hV v.property
     exact ⟨⟨y', show ι.base y' ∈ V from hy' ▸ v.property⟩,
-      Subtype.ext ((morphismRestrict_base_coe ι V _).trans hy')⟩
-  exact isIso_of_isClosedImmersion_of_surjective (ι ∣_ V)
+      Subtype.ext ((AlgebraicGeometry.morphismRestrict_base_coe ι V _).trans hy')⟩
+  exact AlgebraicGeometry.isIso_of_isClosedImmersion_of_surjective (ι ∣_ V)
 
 /-- The restriction of `ι` over `V` followed by `V.ι` acts on points as `ι`. -/
-private theorem base_morphismRestrict_comp_ι {X Y : Scheme.{u}} (ι : Y ⟶ X) (V : X.Opens) (y : Y)
+private theorem base_morphismRestrict_comp_ι {X Y : AlgebraicGeometry.Scheme.{u}} (ι : Y ⟶ X) (V : X.Opens) (y : Y)
     (hyV : ι.base y ∈ V) : ((ι ∣_ V) ≫ V.ι).base ⟨y, hyV⟩ = ι.base y := by
-  rw [morphismRestrict_ι]
+  rw [AlgebraicGeometry.morphismRestrict_ι]
   rfl
 
 /-- **A closed immersion into a reduced scheme, surjective over an open `V`, preserves
 smoothness at points over `V`.** Over `V` the closed immersion is an isomorphism. -/
-theorem smoothAt_comp_of_isClosedImmersion_of_mem_opens {k : Type u} [Field k] {X Y : Scheme.{u}}
-    [IsReduced X] (f : X ⟶ Spec (.of k)) (ι : Y ⟶ X) [IsClosedImmersion ι] (V : X.Opens)
+theorem smoothAt_comp_of_isClosedImmersion_of_mem_opens {k : Type u} [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsReduced X] (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (ι : Y ⟶ X) [AlgebraicGeometry.IsClosedImmersion ι] (V : X.Opens)
     (hV : (V : Set X) ⊆ Set.range ι.base) (y : Y) (hyV : ι.base y ∈ V)
     (h : InfinitesimalLifting.SmoothAt f (ι.base y)) :
     InfinitesimalLifting.SmoothAt (ι ≫ f) y := by
   have := isIso_morphismRestrict_of_subset_range ι V hV
   have hcomm : (ι ⁻¹ᵁ V).ι ≫ (ι ≫ f) = ((ι ∣_ V) ≫ V.ι) ≫ f := by
-    rw [morphismRestrict_ι, Category.assoc]
+    rw [AlgebraicGeometry.morphismRestrict_ι, Category.assoc]
   have hab := base_morphismRestrict_comp_ι ι V y hyV
   rw [← hab] at h
   have h1 := InfinitesimalLifting.smoothAt_comp_of_etale ((ι ∣_ V) ≫ V.ι) f ⟨y, hyV⟩ h
@@ -84,14 +86,14 @@ theorem smoothAt_comp_of_isClosedImmersion_of_mem_opens {k : Type u} [Field k] {
 
 /-- **A closed immersion into a reduced scheme, surjective over an open `V`, reflects nodes at
 points over `V`.** -/
-theorem isNode_of_isClosedImmersion_of_mem_opens {k : Type u} [Field k] {X Y : Scheme.{u}}
-    [IsReduced X] (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (hdim : topologicalKrullDim X = 1)
-    (ι : Y ⟶ X) [IsClosedImmersion ι] (hYdim : topologicalKrullDim Y = 1) (V : X.Opens)
+theorem isNode_of_isClosedImmersion_of_mem_opens {k : Type u} [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsReduced X] (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] (hdim : topologicalKrullDim X = 1)
+    (ι : Y ⟶ X) [AlgebraicGeometry.IsClosedImmersion ι] (hYdim : topologicalKrullDim Y = 1) (V : X.Opens)
     (hV : (V : Set X) ⊆ Set.range ι.base) (y : Y) (hyV : ι.base y ∈ V)
     (h : @IsNode k _ Y ⟨ι ≫ f⟩ y) : @IsNode k _ X ⟨f⟩ (ι.base y) := by
   have := isIso_morphismRestrict_of_subset_range ι V hV
   have hcomm : (ι ⁻¹ᵁ V).ι ≫ (ι ≫ f) = ((ι ∣_ V) ≫ V.ι) ≫ f := by
-    rw [morphismRestrict_ι, Category.assoc]
+    rw [AlgebraicGeometry.morphismRestrict_ι, Category.assoc]
   have hab := base_morphismRestrict_comp_ι ι V y hyV
   have h1 : @IsNode k _ _ ⟨(ι ⁻¹ᵁ V).ι ≫ (ι ≫ f)⟩ ⟨y, hyV⟩ :=
     (isNode_iff_of_etale k Y _ (ι ≫ f) hYdim (ι ⁻¹ᵁ V).ι ⟨y, hyV⟩).1 h
@@ -101,12 +103,12 @@ theorem isNode_of_isClosedImmersion_of_mem_opens {k : Type u} [Field k] {X Y : S
   exact (isNode_iff_of_etale k X _ f hdim ((ι ∣_ V) ≫ V.ι) ⟨y, hyV⟩).2 h2
 
 /-- The complement of a closed subscheme lies in the closure of its complement. -/
-theorem compl_support_subset_support_complementaryCurveIdeal {X : Scheme.{u}} [IsReduced X]
+theorem compl_support_subset_support_complementaryCurveIdeal {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced X]
     (I : X.IdealSheafData) :
     (I.support : Set X)ᶜ ⊆ ((complementaryCurveIdeal I).support : Set X) := by
   intro x hx
-  have h := Scheme.Hom.support_ker_eq_closure_range (Scheme.Opens.ι I.support.compl)
-  rw [Scheme.Opens.range_ι] at h
+  have h := Scheme.Hom.support_ker_eq_closure_range (AlgebraicGeometry.Scheme.Opens.ι I.support.compl)
+  rw [AlgebraicGeometry.Scheme.Opens.range_ι] at h
   rw [show ((complementaryCurveIdeal I).support : Set X) =
     closure ((I.support : Set X)ᶜ) from congrArg (fun T : Closeds X => (T : Set X)) h]
   exact subset_closure hx
@@ -116,19 +118,19 @@ curve lying off the closure of the complement of the subcurve**, over a perfect 
 points of `Y ∩ X'` the subcurve is smooth ([Stacks, Tag 0E38]); off `X'` it agrees with `X`, so a
 point where `X` is smooth is a smooth point of `Y`. -/
 theorem isNode_and_notMem_of_mem_singularLocus_subscheme {k : Type u} [Field k] [PerfectField k]
-    {X : Scheme.{u}} [X.Over (Spec (.of k))] [LocallyOfFiniteType (X ↘ Spec (.of k))]
-    [IsReduced X] (hX_equidimensional : Equidimensional X)
+    {X : AlgebraicGeometry.Scheme.{u}} [X.Over (AlgebraicGeometry.Spec (.of k))] [AlgebraicGeometry.LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k))]
+    [AlgebraicGeometry.IsReduced X] (hX_equidimensional : TopologicalSpace.Equidimensional X)
     (hX_dimension : topologicalKrullDim X = 1) (hX_nodal : HasAtWorstNodalSingularities k X)
-    (I : X.IdealSheafData) [IsReduced I.subscheme]
-    (hY_equidimensional : Equidimensional I.subscheme)
+    (I : X.IdealSheafData) [AlgebraicGeometry.IsReduced I.subscheme]
+    (hY_equidimensional : TopologicalSpace.Equidimensional I.subscheme)
     (hY_dimension : topologicalKrullDim I.subscheme = 1) (y : I.subscheme)
     (hy : y ∈ singularLocus I.subscheme) :
     IsNode k X (I.subschemeι.base y) ∧
       I.subschemeι.base y ∉ ((complementaryCurveIdeal I).support : Set X) := by
-  have hloc := smoothAt_locus_eq_regular_locus k (I.subschemeι ≫ (X ↘ Spec (.of k)))
-  have hns : ¬ InfinitesimalLifting.SmoothAt (I.subschemeι ≫ (X ↘ Spec (.of k))) y := by
+  have hloc := smoothAt_locus_eq_regular_locus k (I.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k)))
+  have hns : ¬ InfinitesimalLifting.SmoothAt (I.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k))) y := by
     intro h
-    have h' : y ∈ {x | InfinitesimalLifting.SmoothAt (I.subschemeι ≫ (X ↘ Spec (.of k))) x} := h
+    have h' : y ∈ {x | InfinitesimalLifting.SmoothAt (I.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k))) x} := h
     rw [hloc] at h'
     exact hy h'
   have hnot : I.subschemeι.base y ∉ ((complementaryCurveIdeal I).support : Set X) := fun h =>
@@ -153,14 +155,14 @@ theorem isNode_and_notMem_of_mem_singularLocus_subscheme {k : Type u} [Field k] 
 
 /-- **A closed immersion into a reduced scheme, surjective over an open `V`, preserves nodes at
 points over `V`.** -/
-theorem isNode_comp_of_isClosedImmersion_of_mem_opens {k : Type u} [Field k] {X Y : Scheme.{u}}
-    [IsReduced X] (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (hdim : topologicalKrullDim X = 1)
-    (ι : Y ⟶ X) [IsClosedImmersion ι] (hYdim : topologicalKrullDim Y = 1) (V : X.Opens)
+theorem isNode_comp_of_isClosedImmersion_of_mem_opens {k : Type u} [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsReduced X] (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] (hdim : topologicalKrullDim X = 1)
+    (ι : Y ⟶ X) [AlgebraicGeometry.IsClosedImmersion ι] (hYdim : topologicalKrullDim Y = 1) (V : X.Opens)
     (hV : (V : Set X) ⊆ Set.range ι.base) (y : Y) (hyV : ι.base y ∈ V)
     (h : @IsNode k _ X ⟨f⟩ (ι.base y)) : @IsNode k _ Y ⟨ι ≫ f⟩ y := by
   have := isIso_morphismRestrict_of_subset_range ι V hV
   have hcomm : (ι ⁻¹ᵁ V).ι ≫ (ι ≫ f) = ((ι ∣_ V) ≫ V.ι) ≫ f := by
-    rw [morphismRestrict_ι, Category.assoc]
+    rw [AlgebraicGeometry.morphismRestrict_ι, Category.assoc]
   have hab := base_morphismRestrict_comp_ι ι V y hyV
   rw [← hab] at h
   have h1 : @IsNode k _ _ ⟨((ι ∣_ V) ≫ V.ι) ≫ f⟩ ⟨y, hyV⟩ :=
@@ -174,16 +176,16 @@ The number of points of the normalization above a point is the number of branche
 ([Stacks, Tag 0C1S]), which over a separably closed residue field is the number of geometric
 branches, two at a node. -/
 theorem encard_normalizationFiber_eq_two_of_isNode {k : Type u} [Field k] [IsAlgClosed k]
-    {W : Scheme.{u}} [W.Over (Spec (.of k))] [LocallyOfFiniteType (W ↘ Spec (.of k))]
+    {W : AlgebraicGeometry.Scheme.{u}} [W.Over (AlgebraicGeometry.Spec (.of k))] [AlgebraicGeometry.LocallyOfFiniteType (W ↘ AlgebraicGeometry.Spec (.of k))]
     (hdim : topologicalKrullDim W = 1)
     (hW : ∀ U : W.Opens, IsCompact (U : Set W) → (irreducibleComponents U).Finite) (w : W)
     (hnode : IsNode k W w) :
-    Set.encard {z : W.normalizationScheme hW | W.normalization hW z = w} = 2 := by
+    Set.encard {z : (AlgebraicGeometry.Scheme.normalizationScheme W hW) | (AlgebraicGeometry.Scheme.normalization W hW z) = w} = 2 := by
   rw [← numberOfBranches_eq_encard_normalizationFiber W hW w,
     numberOfBranches_eq_numberOfBranchesOfLocalRing]
   let : Algebra k (W.residueField w) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ (W ↘ Spec (.of k)).appTop ≫ W.Γevaluation w).hom.toAlgebra
-  have hbij := bijective_algebraMap_residueField_of_isClosed (W ↘ Spec (.of k)) w hnode.isClosed
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (W ↘ AlgebraicGeometry.Spec (.of k)).appTop ≫ W.Γevaluation w).hom.toAlgebra
+  have hbij := bijective_algebraMap_residueField_of_isClosed (W ↘ AlgebraicGeometry.Spec (.of k)) w hnode.isClosed
   have : IsAlgClosed (IsLocalRing.ResidueField (W.presheaf.stalk w)) :=
     IsAlgClosed.of_ringEquiv k _ (RingEquiv.ofBijective _ hbij)
   rw [numberOfBranches_eq_numberOfGeometricBranches_of_sepClosed,
@@ -195,25 +197,25 @@ theorem encard_normalizationFiber_eq_two_of_isNode {k : Type u} [Field k] [IsAlg
 dimension of its ring of global sections.** Each stalk is a reduced Artinian local ring, hence a
 field, finite over `k` and therefore equal to `k`. -/
 theorem finrank_globalSections_eq_natCard_of_isReduced (k : Type u) [Field k] [IsAlgClosed k]
-    {Y : Scheme.{u}} (g : Y ⟶ Spec (.of k)) [IsFinite g] [IsReduced Y] :
-    letI : Algebra k Γ(Y, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
+    {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsFinite g] [AlgebraicGeometry.IsReduced Y] :
+    letI : Algebra k Γ(Y, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
     Module.finrank k Γ(Y, ⊤) = Nat.card Y := by
   classical
-  let : Algebra k Γ(Y, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
+  let : Algebra k Γ(Y, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
   have := finite_of_isFinite_over_field k g
   have : Fintype Y := Fintype.ofFinite Y
   rw [finrank_globalSections_eq_finsum_finrank_stalk k g, finsum_eq_sum_of_fintype]
   have hterm : ∀ y : Y,
       (let : Algebra k (Y.presheaf.stalk y) :=
         ((Y.presheaf.germ ⊤ y (by simp)).hom.comp
-          ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom).toAlgebra
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom).toAlgebra
       Module.finrank k (Y.presheaf.stalk y)) = 1 := fun y => by
     let : Algebra k (Y.presheaf.stalk y) :=
       ((Y.presheaf.germ ⊤ y (by simp)).hom.comp
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom).toAlgebra
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom).toAlgebra
     have : Module.Finite k (Y.presheaf.stalk y) := finite_stalk_of_isFinite_over_field k g y
     have : IsArtinianRing (Y.presheaf.stalk y) := IsArtinianRing.of_finite k _
-    have : _root_.IsReduced (Y.presheaf.stalk y) := isReduced_stalk_of_isReduced Y y
+    have : _root_.IsReduced (Y.presheaf.stalk y) := AlgebraicGeometry.isReduced_stalk_of_isReduced Y y
     let : Field (Y.presheaf.stalk y) :=
       (IsArtinianRing.isField_of_isReduced_of_isLocalRing (Y.presheaf.stalk y)).toField
     have hbij : Function.Bijective (algebraMap k (Y.presheaf.stalk y)) :=
@@ -226,3 +228,4 @@ theorem finrank_globalSections_eq_natCard_of_isReduced (k : Type u) [Field k] [I
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -30,7 +30,7 @@ namespace Stacks.AlgebraicGeometry.ProjTwistPowers
 variable {S : Type u} [CommRing S] {σ : Type w} [SetLike σ S] [AddSubgroupClass σ S]
 variable (𝒜 : ℕ → σ) [GradedRing 𝒜]
 
-variable [Stacks.Ample.IsInvertibleModule (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 1)]
+variable [Stacks.Ample.IsInvertibleModule (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1)]
 
 /-- **`𝒪_X ≅ 𝒪(0)`**, for an arbitrary nonnegatively graded ring and with no generation
 hypothesis: it is the inverse of
@@ -38,7 +38,7 @@ hypothesis: it is the inverse of
 `𝒪(0)` as a section of `𝒪_X` through `HomogeneousLocalization.val` — in degree zero a local
 fraction of the twist already has numerator and denominator of equal degree. -/
 def unitModuleIsoTwistingSheafZero_unconditional :
-    Stacks.Ample.unitModule (AlgebraicGeometry.Proj 𝒜) ≅ twistingSheaf 𝒜 0 :=
+    Stacks.Ample.unitModule (AlgebraicGeometry.Proj 𝒜) ≅ ProjectiveSpectrum.Proj.twistingSheaf 𝒜 0 :=
   (Stacks.AlgebraicGeometry.ProjEulerSequence.twistingSheafZeroIsoUnit 𝒜).symm
 
 end Stacks.AlgebraicGeometry.ProjTwistPowers

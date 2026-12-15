@@ -94,11 +94,13 @@ dimension of Stacks 0DRL.
 * [Stacks Project, Tag 0DS4](https://stacks.math.columbia.edu/tag/0DS4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -110,7 +112,7 @@ theorem eq_of_add_intCast_eq_add_intCast {A B : EInt} {c : ℤ}
   le_antisymm (le_of_add_intCast_le_add_intCast h.le)
     (le_of_add_intCast_le_add_intCast h.ge)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The chart comparison of Stacks 0DS4.** Let `f : 𝒯 ⟶ 𝒵` be locally of finite type, let
 `a : 𝒱 ⟶ 𝒵` be smooth and locally of finite type, let `P` be a 2-fibre product of the cospan
@@ -132,7 +134,7 @@ theorem dimensionAtPoint_eq_add_relativeStackDimensionAt_of_chartComparison
     (h𝒵 : IsLocallyNoetherianStack.{u, w} B S hS 𝒵)
     (h𝒱 : IsLocallyNoetherianStack.{u, w} B S hS 𝒱)
     (h𝒲 : IsLocallyNoetherianStack.{u, w} B S hS 𝒲)
-    (P : Bicategory.TwoCommSq a f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq a f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (s : 𝒲 ⟶ P.pt)
     (hs : AlgebraicStacks.IsLocallyOfFiniteType B S hS s)
     (hssm : AlgebraicStacks.IsSmooth B S hS s)
@@ -155,7 +157,7 @@ theorem dimensionAtPoint_eq_add_relativeStackDimensionAt_of_chartComparison
             (pointsMap B S hS 𝒲.val.val 𝒲.val.property P.pt.val.property s.hom.hom w)) := by
   classical
   -- the swapped square, which is what makes Stacks 0DRN available at the second projection
-  have hPsw := Bicategory.isTwoFibreProduct_swap hP
+  have hPsw := CategoryTheory.Bicategory.isTwoFibreProduct_swap hP
   have hfst : AlgebraicStacks.IsLocallyOfFiniteType B S hS P.fst :=
     AlgebraicStacks.isLocallyOfFiniteType_baseChange B S hS f a P hP hf
   have hsnd : AlgebraicStacks.IsLocallyOfFiniteType B S hS P.snd :=
@@ -213,3 +215,4 @@ theorem dimensionAtPoint_eq_add_relativeStackDimensionAt_of_chartComparison
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -67,7 +67,8 @@ classically inside the proofs, so that it appears in no statement about schemes.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe v u
 
@@ -170,26 +171,27 @@ lemma isIso_map_sigmaPiComparison (M : ι → C) [HasProduct M] [HasCoproduct M]
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Locally finite families of modules on a scheme -/
 
 /-- A module all of whose modules of sections are trivial is a zero object. -/
-lemma isZero_of_subsingleton_sections {Y : Scheme.{u}} {M : Y.Modules}
+lemma isZero_of_subsingleton_sections {Y : AlgebraicGeometry.Scheme.{u}} {M : Y.Modules}
     (h : ∀ U : Y.Opens, Subsingleton (ToType Γ(M, U))) : IsZero M := by
   rw [Limits.IsZero.iff_id_eq_zero]
-  exact Scheme.Modules.hom_ext _ _ fun U ↦ ConcreteCategory.hom_ext _ _ fun _x ↦ (h U).elim _ _
+  exact AlgebraicGeometry.Scheme.Modules.hom_ext _ _ fun U ↦ ConcreteCategory.hom_ext _ _ fun _x ↦ (h U).elim _ _
 
 /-- Restriction along an open immersion preserves products of any fixed shape: its product
 comparison morphism is invertible. -/
-lemma preservesLimitsOfShape_restrictFunctor {Y : Scheme.{u}} (f : Y ⟶ X) [IsOpenImmersion f]
-    (ι : Type u) : PreservesLimitsOfShape (Discrete ι) (Scheme.Modules.restrictFunctor f) := by
+lemma preservesLimitsOfShape_restrictFunctor {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsOpenImmersion f]
+    (ι : Type u) : PreservesLimitsOfShape (Discrete ι) (AlgebraicGeometry.Scheme.Modules.restrictFunctor f) := by
   constructor
   intro K
   let _ : PreservesLimit (Discrete.functor (K.obj ∘ Discrete.mk))
-      (Scheme.Modules.restrictFunctor f) :=
-    have : IsIso (piComparison (Scheme.Modules.restrictFunctor f) (K.obj ∘ Discrete.mk)) :=
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor f) :=
+    have : IsIso (piComparison (AlgebraicGeometry.Scheme.Modules.restrictFunctor f) (K.obj ∘ Discrete.mk)) :=
       isIso_restrictPiComparison f _
     PreservesProduct.of_iso_comparison _ _
   exact preservesLimit_of_iso_diagram _ (Discrete.natIsoFunctor (F := K)).symm
@@ -200,12 +202,12 @@ theorem isIso_sigmaPiComparison_of_locallyFinite {ι : Type u} [DecidableEq ι]
     (M : ι → X.Modules) {κ : Type*} (V : κ → X.Opens) (hV : IsOpenCover V)
     (p : κ → ι → Prop) (hfin : ∀ k, Finite {i // p k i})
     (hz : ∀ (k : κ) (i : ι), ¬ p k i →
-      IsZero ((Scheme.Modules.restrictFunctor (V k).ι).obj (M i))) :
-    IsIso (sigmaPiComparison M) := by
+      IsZero ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (V k).ι).obj (M i))) :
+    IsIso (CategoryTheory.Limits.sigmaPiComparison M) := by
   refine Stacks.AlgebraicGeometry.AffineBaseChange.isIso_of_isIso_restrict _ V hV fun k ↦ ?_
   have := hfin k
   have := preservesLimitsOfShape_restrictFunctor (V k).ι ι
-  exact isIso_map_sigmaPiComparison _ M (isIso_sigmaPiComparison_of_isZero _ (p k) (hz k))
+  exact CategoryTheory.Limits.isIso_map_sigmaPiComparison _ M (CategoryTheory.Limits.isIso_sigmaPiComparison_of_isZero _ (p k) (hz k))
 
 /-! ### The generic-point contributions form a locally finite family -/
 
@@ -213,9 +215,9 @@ theorem isIso_sigmaPiComparison_of_locallyFinite {ι : Type u} [DecidableEq ι]
 module on that open set, having no sections there at all. -/
 lemma isZero_restrict_genericPointStalkModule {V : X.Opens} (η : genericPoints X)
     (hη : (η : X) ∉ V) :
-    IsZero ((Scheme.Modules.restrictFunctor V.ι).obj (genericPointStalkModule X η)) := by
+    IsZero ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj (genericPointStalkModule X η)) := by
   refine isZero_of_subsingleton_sections fun U ↦ ?_
-  have : Subsingleton Γ(Spec (X.presheaf.stalk η.val), X.fromSpecStalk η.val ⁻¹ᵁ (V.ι ''ᵁ U)) := by
+  have : Subsingleton Γ(AlgebraicGeometry.Spec (X.presheaf.stalk η.val), X.fromSpecStalk η.val ⁻¹ᵁ (V.ι ''ᵁ U)) := by
     rw [fromSpecStalk_preimage_eq_bot η.property fun hmem ↦ hη (V.ι_image_le U hmem)]
     infer_instance
   exact this
@@ -223,18 +225,18 @@ lemma isZero_restrict_genericPointStalkModule {V : X.Opens} (η : genericPoints 
 /-- The coproduct of the generic-point contributions is their product, when every quasi-compact
 open has finitely many irreducible components: on an affine open only the finitely many generic
 points lying in it contribute, the others restricting to zero objects. -/
-theorem nonempty_sigmaIsoPi_genericPointStalkModule (X : Scheme.{u})
+theorem nonempty_sigmaIsoPi_genericPointStalkModule (X : AlgebraicGeometry.Scheme.{u})
     (hfinite : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
     Nonempty ((∐ fun η : genericPoints X ↦ genericPointStalkModule X η) ≅
       ∏ᶜ fun η : genericPoints X ↦ genericPointStalkModule X η) := by
   classical
-  have : IsIso (sigmaPiComparison fun η : genericPoints X ↦ genericPointStalkModule X η) :=
+  have : IsIso (CategoryTheory.Limits.sigmaPiComparison fun η : genericPoints X ↦ genericPointStalkModule X η) :=
     isIso_sigmaPiComparison_of_locallyFinite _ (fun V : X.affineOpens ↦ (V : X.Opens))
-      (IsOpenCover.mk (iSup_affineOpens_eq_top X))
+      (IsOpenCover.mk (AlgebraicGeometry.iSup_affineOpens_eq_top X))
       (fun V η ↦ (η : X) ∈ (V : X.Opens))
       (fun V ↦ finite_genericPoints_mem_of_isCompact X _ V.property.isCompact hfinite)
       (fun _ η hη ↦ isZero_restrict_genericPointStalkModule η hη)
-  exact ⟨asIso (sigmaPiComparison fun η : genericPoints X ↦ genericPointStalkModule X η)⟩
+  exact ⟨asIso (CategoryTheory.Limits.sigmaPiComparison fun η : genericPoints X ↦ genericPointStalkModule X η)⟩
 
 /-! ### The direct sum decomposition -/
 
@@ -244,7 +246,7 @@ many irreducible components, the `𝒪_X`-module of meromorphic functions is the
 the generic points of the irreducible components of the pushed-forward structure sheaves of the
 spectra of the local rings there. -/
 @[stacks 0EMF "generic_point_decomposition"]
-theorem meromorphicFunctions_iso_coproduct_genericPointStalks (X : Scheme.{u})
+theorem meromorphicFunctions_iso_coproduct_genericPointStalks (X : AlgebraicGeometry.Scheme.{u})
     (hassoc : Stacks.Divisors.schemeWeaklyAssociatedPoints X ⊆ genericPoints X)
     (hfinite : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
     Nonempty (meromorphicFunctions X ≅
@@ -256,8 +258,8 @@ theorem meromorphicFunctions_iso_coproduct_genericPointStalks (X : Scheme.{u})
 opens have finitely many irreducible components, the `𝒪_X`-module of meromorphic functions is the
 direct sum of the generic-point contributions. -/
 @[stacks 02OW "generic-point direct sum"]
-theorem meromorphicFunctions_iso_coproduct_genericPointStalks_of_isReduced (X : Scheme.{u})
-    [IsReduced X]
+theorem meromorphicFunctions_iso_coproduct_genericPointStalks_of_isReduced (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsReduced X]
     (hfinite : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
     Nonempty (meromorphicFunctions X ≅
       ∐ fun η : genericPoints X ↦ genericPointStalkModule X η) :=
@@ -265,3 +267,4 @@ theorem meromorphicFunctions_iso_coproduct_genericPointStalks_of_isReduced (X : 
     (weaklyAssociatedPointsOfScheme_eq_genericPoints X).subset hfinite
 
 end AlgebraicGeometry
+end Stacks

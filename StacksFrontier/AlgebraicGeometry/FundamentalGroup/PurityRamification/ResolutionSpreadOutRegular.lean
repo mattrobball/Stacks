@@ -30,32 +30,34 @@ properties of the model are kept when the neighbourhood is shrunk.
   neighbourhood.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- If the base change of `b : Z ⟶ U` to `U ∩ V` is an isomorphism, so is the base change of
 `Z ×_U U'` to `U' ∩ V` for a smaller affine open neighbourhood `U'`. -/
-theorem isIso_pullback_snd_model_shrink (X : Scheme.{u}) (x : X) (V : X.Opens)
-    {j k : AffineOpenNhds X x} (h : k ⟶ j) {Z : Scheme.{u}}
+theorem isIso_pullback_snd_model_shrink (X : AlgebraicGeometry.Scheme.{u}) (x : X) (V : X.Opens)
+    {j k : AffineOpenNhds X x} (h : k ⟶ j) {Z : AlgebraicGeometry.Scheme.{u}}
     (b : Z ⟶ (affineOpenNhdsDiagram X x).obj j)
-    (hb : IsIso (pullback.snd b (Scheme.Opens.ι (X := X) j.obj.val ⁻¹ᵁ V).ι)) :
+    (hb : IsIso (pullback.snd b (AlgebraicGeometry.Scheme.Opens.ι (X := X) j.obj.val ⁻¹ᵁ V).ι)) :
     IsIso (pullback.snd (pullback.snd b ((affineOpenNhdsDiagram X x).map h))
-      (Scheme.Opens.ι (X := X) k.obj.val ⁻¹ᵁ V).ι) := by
+      (AlgebraicGeometry.Scheme.Opens.ι (X := X) k.obj.val ⁻¹ᵁ V).ι) := by
   let D := affineOpenNhdsDiagram X x
-  let Oj : (D.obj j).Opens := Scheme.Opens.ι (X := X) j.obj.val ⁻¹ᵁ V
-  let Ok : (D.obj k).Opens := Scheme.Opens.ι (X := X) k.obj.val ⁻¹ᵁ V
+  let Oj : (D.obj j).Opens := AlgebraicGeometry.Scheme.Opens.ι (X := X) j.obj.val ⁻¹ᵁ V
+  let Ok : (D.obj k).Opens := AlgebraicGeometry.Scheme.Opens.ι (X := X) k.obj.val ⁻¹ᵁ V
   have e' : (k.obj.val : X.Opens) ≤ j.obj.val := leOfHom ((affineOpenNhds X x).ι.map h)
   have hQ : D.map h ⁻¹ᵁ Oj = Ok := by
-    have h1 := Scheme.Hom.comp_preimage (X.homOfLE e') (Scheme.Opens.ι (X := X) j.obj.val) V
-    rw [Scheme.homOfLE_ι] at h1
+    have h1 := AlgebraicGeometry.Scheme.Hom.comp_preimage (X.homOfLE e') (AlgebraicGeometry.Scheme.Opens.ι (X := X) j.obj.val) V
+    rw [AlgebraicGeometry.Scheme.homOfLE_ι] at h1
     exact h1.symm
   let σ : Ok.toScheme ⟶ Oj.toScheme := (D.map h).resLE Oj Ok hQ.ge
-  have hσ : σ ≫ Oj.ι = Ok.ι ≫ D.map h := Scheme.Hom.resLE_comp_ι _ _
+  have hσ : σ ≫ Oj.ι = Ok.ι ≫ D.map h := AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _
   refine (isIso_pullback_snd_snd_iff b (D.map h) Ok.ι).mpr ?_
   refine (isIso_pullback_snd_congr b hσ).mp ?_
   refine (isIso_pullback_snd_snd_iff b Oj.ι σ).mp ?_
@@ -63,51 +65,51 @@ theorem isIso_pullback_snd_model_shrink (X : Scheme.{u}) (x : X) (V : X.Opens)
   infer_instance
 
 /-- The canonical map `Spec(𝒪_{X, x}) ⟶ U` to an open neighbourhood of `x` is flat. -/
-theorem flat_fromSpecStalkOfMem {X : Scheme.{u}} (U : X.Opens) (x : X) (hx : x ∈ U) :
-    Flat (U.fromSpecStalkOfMem x hx) := by
+theorem flat_fromSpecStalkOfMem {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) (x : X) (hx : x ∈ U) :
+    AlgebraicGeometry.Flat (U.fromSpecStalkOfMem x hx) := by
   have hsq : IsPullback (𝟙 _) (U.fromSpecStalkOfMem x hx) (U.fromSpecStalkOfMem x hx ≫ U.ι) U.ι :=
     IsPullback.of_isLimit' ⟨by rw [Category.id_comp]⟩
       (PullbackCone.IsLimit.mk _ (fun s => s.fst) (fun s => Category.comp_id _)
         (fun s => by rw [← cancel_mono U.ι, Category.assoc]; exact s.condition)
         (fun s m h₁ _ => by rw [← h₁, Category.comp_id]))
-  have h : Flat (U.fromSpecStalkOfMem x hx ≫ U.ι) := by
-    rw [Scheme.Opens.fromSpecStalkOfMem_ι]
+  have h : AlgebraicGeometry.Flat (U.fromSpecStalkOfMem x hx ≫ U.ι) := by
+    rw [AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι]
     infer_instance
-  exact MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @Flat) hsq h
+  exact MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.Flat) hsq h
 
 /-- The canonical map `Spec(𝒪_{X, x}) ⟶ U` to an open neighbourhood of `x` is a preimmersion. -/
-theorem isPreimmersion_fromSpecStalkOfMem {X : Scheme.{u}} (U : X.Opens) (x : X) (hx : x ∈ U) :
-    IsPreimmersion (U.fromSpecStalkOfMem x hx) := by
-  have : IsPreimmersion (U.fromSpecStalkOfMem x hx ≫ U.ι) := by
-    rw [Scheme.Opens.fromSpecStalkOfMem_ι]
+theorem isPreimmersion_fromSpecStalkOfMem {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) (x : X) (hx : x ∈ U) :
+    AlgebraicGeometry.IsPreimmersion (U.fromSpecStalkOfMem x hx) := by
+  have : AlgebraicGeometry.IsPreimmersion (U.fromSpecStalkOfMem x hx ≫ U.ι) := by
+    rw [AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι]
     infer_instance
-  exact IsPreimmersion.of_comp _ U.ι
+  exact AlgebraicGeometry.IsPreimmersion.of_comp _ U.ι
 
 /-- The leg `Spec(𝒪_{X, x}) ⟶ U` of the cone `specStalkCone X x` at an affine open neighbourhood
 `U` of `x` is flat. -/
-instance flat_specStalkCone_π_app (X : Scheme.{u}) (x : X) (j : AffineOpenNhds X x) :
-    Flat ((specStalkCone X x).π.app j) :=
+instance flat_specStalkCone_π_app (X : AlgebraicGeometry.Scheme.{u}) (x : X) (j : AffineOpenNhds X x) :
+    AlgebraicGeometry.Flat ((specStalkCone X x).π.app j) :=
   flat_fromSpecStalkOfMem _ _ _
 
 /-- The leg `Spec(𝒪_{X, x}) ⟶ U` of the cone `specStalkCone X x` at an affine open neighbourhood
 `U` of `x` is a preimmersion. -/
-instance isPreimmersion_specStalkCone_π_app (X : Scheme.{u}) (x : X) (j : AffineOpenNhds X x) :
-    IsPreimmersion ((specStalkCone X x).π.app j) :=
+instance isPreimmersion_specStalkCone_π_app (X : AlgebraicGeometry.Scheme.{u}) (x : X) (j : AffineOpenNhds X x) :
+    AlgebraicGeometry.IsPreimmersion ((specStalkCone X x).π.app j) :=
   isPreimmersion_fromSpecStalkOfMem _ _ _
 
 /-- A point of the model `Z` over the closed point of `Spec(𝒪_{X, x})` lies in the regular locus
 of `Z`, when the base change `W` of `Z` to `Spec(𝒪_{X, x})` is regular. -/
-private theorem mem_regularLocus_of_map_eq_closedPoint (X : Scheme.{u}) (x : X) {W : Scheme.{u}}
-    (g : W ⟶ Spec (X.presheaf.stalk x)) (hW : IsRegular W) {j : AffineOpenNhds X x}
+private theorem mem_regularLocus_of_map_eq_closedPoint (X : AlgebraicGeometry.Scheme.{u}) (x : X) {W : AlgebraicGeometry.Scheme.{u}}
+    (g : W ⟶ AlgebraicGeometry.Spec (X.presheaf.stalk x)) (hW : IsRegular W) {j : AffineOpenNhds X x}
     (Z : Over ((affineOpenNhdsDiagram X x).obj j))
     (e : Over.mk g ≅ (Over.pullback ((specStalkCone X x).π.app j)).obj Z) {y : Z.left}
     (hy : Z.hom y = (specStalkCone X x).π.app j (IsLocalRing.closedPoint _)) :
     y ∈ regularLocus Z.left := by
   let c := specStalkCone X x
-  obtain ⟨z, hz, -⟩ := Scheme.Pullback.exists_preimage_pullback y _ hy
+  obtain ⟨z, hz, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback y _ hy
   have : IsIso ((pullback.fst Z.hom (c.π.app j)).stalkMap z) :=
     isIso_stalkMap_of_flat_of_isPreimmersion _ z
-  have hP : IsRegularLocalRing ((pullback Z.hom (c.π.app j)).presheaf.stalk z) := by
+  have hP : IsRegularLocalRing ((Limits.pullback Z.hom (c.π.app j)).presheaf.stalk z) := by
     have : IsIso (e.inv.left.stalkMap z) :=
       inferInstanceAs (IsIso (((Over.forget _).mapIso e).inv.stalkMap z))
     have : IsRegularLocalRing ((Over.mk g).left.presheaf.stalk (e.inv.left z)) :=
@@ -124,19 +126,19 @@ private theorem mem_regularLocus_of_map_eq_closedPoint (X : Scheme.{u}) (x : X) 
 `g : W ⟶ Spec(𝒪_{X, x})` with `W` regular be the base change of a proper morphism `Z ⟶ U`
 locally of finite type over an affine open neighbourhood `U` of `x`. Then `Z ×_U U'` is regular
 for some smaller affine open neighbourhood `U'` of `x`. -/
-theorem exists_hom_isRegular_model (X : Scheme.{u}) [IsLocallyNoetherian X] (hJ : X.IsJ2)
-    (x : X) {W : Scheme.{u}} (g : W ⟶ Spec (X.presheaf.stalk x)) (hW : IsRegular W)
-    {j : AffineOpenNhds X x} (Z : Over ((affineOpenNhdsDiagram X x).obj j)) [IsProper Z.hom]
-    [LocallyOfFiniteType Z.hom]
+theorem exists_hom_isRegular_model (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] (hJ : (AlgebraicGeometry.Scheme.IsJ2 X))
+    (x : X) {W : AlgebraicGeometry.Scheme.{u}} (g : W ⟶ AlgebraicGeometry.Spec (X.presheaf.stalk x)) (hW : IsRegular W)
+    {j : AffineOpenNhds X x} (Z : Over ((affineOpenNhdsDiagram X x).obj j)) [AlgebraicGeometry.IsProper Z.hom]
+    [AlgebraicGeometry.LocallyOfFiniteType Z.hom]
     (e : Over.mk g ≅ (Over.pullback ((specStalkCone X x).π.app j)).obj Z) :
     ∃ (k : AffineOpenNhds X x) (h : k ⟶ j),
-      IsRegular (pullback Z.hom ((affineOpenNhdsDiagram X x).map h)) := by
+      IsRegular (Limits.pullback Z.hom ((affineOpenNhdsDiagram X x).map h)) := by
   let D := affineOpenNhdsDiagram X x
   let c := specStalkCone X x
-  let ιj : (affineOpenNhdsDiagram X x).obj j ⟶ X := Scheme.Opens.ι (X := X) j.obj.val
-  have : IsOpenImmersion ιj := inferInstanceAs (IsOpenImmersion (Scheme.Opens.ι (X := X) j.obj.val))
-  have : LocallyOfFiniteType (Z.hom ≫ ιj) := inferInstance
-  have : IsLocallyNoetherian Z.left := LocallyOfFiniteType.isLocallyNoetherian (Z.hom ≫ ιj)
+  let ιj : (affineOpenNhdsDiagram X x).obj j ⟶ X := AlgebraicGeometry.Scheme.Opens.ι (X := X) j.obj.val
+  have : AlgebraicGeometry.IsOpenImmersion ιj := inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Scheme.Opens.ι (X := X) j.obj.val))
+  have : AlgebraicGeometry.LocallyOfFiniteType (Z.hom ≫ ιj) := inferInstance
+  have : AlgebraicGeometry.IsLocallyNoetherian Z.left := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (Z.hom ≫ ιj)
   have hopen : IsOpen (regularLocus Z.left) := hJ.isOpen_regularLocus (Z.hom ≫ ιj)
   let O : (D.obj j).Opens :=
     ⟨(Z.hom '' (regularLocus Z.left)ᶜ)ᶜ, (Z.hom.isClosedMap _ hopen.isClosed_compl).isOpen_compl⟩
@@ -146,33 +148,34 @@ theorem exists_hom_isRegular_model (X : Scheme.{u}) [IsLocallyNoetherian X] (hJ 
   have hxU : x ∈ ιj ''ᵁ O := by
     refine ⟨_, hxO, ?_⟩
     change (c.π.app j ≫ ιj) _ = x
-    rw [show c.π.app j ≫ ιj = X.fromSpecStalk x from Scheme.Opens.fromSpecStalkOfMem_ι _ _ _]
-    exact Scheme.fromSpecStalk_closedPoint
+    rw [show c.π.app j ≫ ιj = X.fromSpecStalk x from AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι _ _ _]
+    exact AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint
   obtain ⟨k, hk⟩ := exists_affineOpenNhds_le (X := X) (x := x) ⟨ιj ''ᵁ O, hxU⟩
   have hkj : (k.obj.val : X.Opens) ≤ j.obj.val :=
-    hk.trans (Scheme.Hom.image_le_opensRange ιj O |>.trans (by simp [ιj]))
+    hk.trans (AlgebraicGeometry.Scheme.Hom.image_le_opensRange ιj O |>.trans (by simp [ιj]))
   let h : k ⟶ j := ObjectProperty.homMk (homOfLE (show k.obj ≤ j.obj from hkj))
-  have : IsOpenImmersion (D.map h) := inferInstanceAs (IsOpenImmersion (X.homOfLE hkj))
-  let ιk : (affineOpenNhdsDiagram X x).obj k ⟶ X := Scheme.Opens.ι (X := X) k.obj.val
-  have : IsOpenImmersion ιk := inferInstanceAs (IsOpenImmersion (Scheme.Opens.ι (X := X) k.obj.val))
-  have : LocallyOfFiniteType (pullback.snd Z.hom (D.map h) ≫ ιk) := inferInstance
-  have : IsLocallyNoetherian (pullback Z.hom (D.map h)) :=
-    LocallyOfFiniteType.isLocallyNoetherian (pullback.snd Z.hom (D.map h) ≫ ιk)
+  have : AlgebraicGeometry.IsOpenImmersion (D.map h) := inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (X.homOfLE hkj))
+  let ιk : (affineOpenNhdsDiagram X x).obj k ⟶ X := AlgebraicGeometry.Scheme.Opens.ι (X := X) k.obj.val
+  have : AlgebraicGeometry.IsOpenImmersion ιk := inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Scheme.Opens.ι (X := X) k.obj.val))
+  have : AlgebraicGeometry.LocallyOfFiniteType (pullback.snd Z.hom (D.map h) ≫ ιk) := inferInstance
+  have : AlgebraicGeometry.IsLocallyNoetherian (Limits.pullback Z.hom (D.map h)) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (pullback.snd Z.hom (D.map h) ≫ ιk)
   refine ⟨k, h, (isRegular_iff_regular_stalks _).mpr ⟨inferInstance, fun p => ?_⟩⟩
   rw [isRegularLocalRing_stalk_iff_of_isOpenImmersion (pullback.fst Z.hom (D.map h)) p]
   by_contra hreg
   have hmem : Z.hom (pullback.fst Z.hom (D.map h) p) ∉ O := fun hO => hO ⟨_, hreg, rfl⟩
   apply hmem
-  rw [← Scheme.Hom.comp_apply, pullback.condition, Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, pullback.condition, AlgebraicGeometry.Scheme.Hom.comp_apply]
   obtain ⟨q, hqO, hq⟩ := hk (pullback.snd Z.hom (D.map h) p).property
   have : D.map h (pullback.snd Z.hom (D.map h) p) = q := by
     apply ιj.isOpenEmbedding.injective
     refine Eq.trans ?_ hq.symm
     change (D.map h ≫ ιj) _ = _
-    rw [show D.map h ≫ ιj = ιk from Scheme.homOfLE_ι X hkj]
+    rw [show D.map h ≫ ιj = ιk from AlgebraicGeometry.Scheme.homOfLE_ι X hkj]
     rfl
   rwa [this]
 
 end AlgebraicGeometry
 
 end
+end Stacks

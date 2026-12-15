@@ -222,7 +222,7 @@ theorem deltaDimension_irreducibleComponents_of_isOpenImmersion (C : ChowSituati
     rw [hη.def]
     exact T.property
   have hgen : j T.property.1.genericPoint ∈ genericPoints Y :=
-    j.isOpenEmbedding.mem_genericPoints hηgen
+    (Topology.IsOpenEmbedding.mem_genericPoints j.isOpenEmbedding hηgen)
   have h := hY ⟨closure {j T.property.1.genericPoint}, hgen⟩
   rw [deltaDimension_eq_of_isGenericPoint C sY _ (j T.property.1.genericPoint)
       isGenericPoint_closure]
@@ -254,7 +254,7 @@ theorem schemeDeltaDimension_le_of_relativeDimension_le (C : ChowSituation.{u}) 
 
 /-- **A point of `Z ×_X Y` over an open `V ⊆ Y` comes from `Z ×_X V`.** -/
 theorem mem_range_bivariantBaseChangeMap_ι {Z X Y : Scheme.{u}} (i : Z ⟶ X) (g : Y ⟶ X)
-    (V : Y.Opens) {w : (pullback i g : Scheme.{u})} (hw : pullback.snd i g w ∈ V) :
+    (V : Y.Opens) {w : (Limits.pullback i g : Scheme.{u})} (hw : pullback.snd i g w ∈ V) :
     w ∈ Set.range (bivariantBaseChangeMap i g V.ι).base := by
   have sq := isPullback_bivariantBaseChangeMap i g V.ι
   obtain ⟨p, hp⟩ : w ∈ Set.range (pullback.fst (pullback.snd i g) V.ι).base := by
@@ -330,22 +330,22 @@ theorem BivariantClass.cap_fundamentalChowClass_eq_of_generators
       deltaDimension C (g ≫ sX)
         ⟨W, W.property.1, isClosed_of_mem_irreducibleComponents (W : Set Y) W.property⟩ = n)
     (hZY : schemeDeltaDimension C (pullback.snd i g ≫ (g ≫ sX)) ≤ ((n - r : ℤ) : EInt))
-    (hCM : ∀ ξ : (pullback i g : Scheme.{u}),
+    (hCM : ∀ ξ : (Limits.pullback i g : Scheme.{u}),
       relativeDimension C.dimensionFunction (g ≫ sX) ((pullback.snd i g).base ξ) = n - r →
       letI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian (g ≫ sX)
       IsCohenMacaulayLocalRing (Y.presheaf.stalk ((pullback.snd i g).base ξ)))
-    (hgen : ∀ ξ : (pullback i g : Scheme.{u}),
+    (hgen : ∀ ξ : (Limits.pullback i g : Scheme.{u}),
       relativeDimension C.dimensionFunction (g ≫ sX) ((pullback.snd i g).base ξ) = n - r →
       ∃ xs : List (Y.presheaf.stalk ((pullback.snd i g).base ξ)), xs.length = r ∧
         Ideal.ofList xs = RingHom.ker ((pullback.snd i g).stalkMap ξ).hom) :
     c.cap g n (fundamentalChowClass C (g ≫ sX) n) =
       fundamentalChowClass C (pullback.fst i g ≫ sZ) (n - r) := by
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian (g ≫ sX)
-  have hrelW : ∀ w : (pullback i g : Scheme.{u}),
+  have hrelW : ∀ w : (Limits.pullback i g : Scheme.{u}),
       relativeDimension C.dimensionFunction (pullback.fst i g ≫ sZ) w =
         relativeDimension C.dimensionFunction (g ≫ sX) ((pullback.snd i g).base w) := fun w => by
     rw [← hi, pullback.condition_assoc, relativeDimension_comp_closedImmersion]
-  have hdimW : ∀ w : (pullback i g : Scheme.{u}),
+  have hdimW : ∀ w : (Limits.pullback i g : Scheme.{u}),
       relativeDimension C.dimensionFunction (pullback.fst i g ≫ sZ) w ≤ n - r := fun w => by
     rw [hrelW]
     exact relativeDimension_le_of_schemeDeltaDimension_le C (g ≫ sX) (pullback.snd i g) hZY w
@@ -368,7 +368,7 @@ theorem BivariantClass.cap_fundamentalChowClass_eq_of_generators
   have hbase : bivariantBaseChangeMap i g V.ι ≫ (pullback.fst i g ≫ sZ) =
       pullback.fst i (V.ι ≫ g) ≫ sZ := by
     rw [← Category.assoc, bivariantBaseChangeMap_fst]
-  refine ⟨pullback i (V.ι ≫ g), pullback.fst i (V.ι ≫ g) ≫ sZ, inferInstance,
+  refine ⟨Limits.pullback i (V.ι ≫ g), pullback.fst i (V.ι ≫ g) ≫ sZ, inferInstance,
     bivariantBaseChangeMap i g V.ι, inferInstance, hbase, ?_, ?_⟩
   · -- `ξ` lies over `V`
     exact mem_range_bivariantBaseChangeMap_ι i g V hwV
@@ -391,7 +391,7 @@ theorem BivariantClass.cap_fundamentalChowClass_eq_of_generators
 `𝒪_{Y, y} ⟶ 𝒪_{Z ×_X Y, ξ}` at every point `ξ` of `Z ×_X Y` over `z` and `y`: the latter is the
 extension of the former along `𝒪_{X, i z} ⟶ 𝒪_{Y, y}`. -/
 theorem exists_ofList_eq_ker_stalkMap_pullback_snd {Z X Y : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] (g : Y ⟶ X) (ξ : (pullback i g : Scheme.{u})) {r : ℕ}
+    [IsClosedImmersion i] (g : Y ⟶ X) (ξ : (Limits.pullback i g : Scheme.{u})) {r : ℕ}
     (h : ∃ xs : List (X.presheaf.stalk (i (pullback.fst i g ξ))), xs.length = r ∧
       Ideal.ofList xs = RingHom.ker (i.stalkMap (pullback.fst i g ξ)).hom) :
     ∃ ys : List (Y.presheaf.stalk (pullback.snd i g ξ)), ys.length = r ∧
@@ -426,7 +426,7 @@ locally cut out by `r` equations
 `Stacks.Chow.BivariantClass.cap_fundamentalChowClass_eq_of_generators`. -/
 theorem BivariantClass.cap_fundamentalChowClass_eq_of_capRegularFormula
     (N : VirtualNormalBundle i)
-    (hN : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N.bundle r)
+    (hN : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N.bundle r)
     (c : BivariantClass C G sZ sX i hi (r : ℤ)) {n : ℤ}
     (hc : c.CapRegularFormula C G sZ sX i hi r n)
     {Y : Scheme.{u}} (g : Y ⟶ X) [LocallyOfFiniteType g]
@@ -434,7 +434,7 @@ theorem BivariantClass.cap_fundamentalChowClass_eq_of_capRegularFormula
       deltaDimension C (g ≫ sX)
         ⟨W, W.property.1, isClosed_of_mem_irreducibleComponents (W : Set Y) W.property⟩ = n)
     (hZY : schemeDeltaDimension C (pullback.snd i g ≫ (g ≫ sX)) ≤ ((n - r : ℤ) : EInt))
-    (hCM : ∀ ξ : (pullback i g : Scheme.{u}),
+    (hCM : ∀ ξ : (Limits.pullback i g : Scheme.{u}),
       relativeDimension C.dimensionFunction (g ≫ sX) ((pullback.snd i g).base ξ) = n - r →
       letI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian (g ≫ sX)
       IsCohenMacaulayLocalRing (Y.presheaf.stalk ((pullback.snd i g).base ξ))) :
@@ -477,7 +477,7 @@ def BivariantClass.CapCohenMacaulayFormula (c : BivariantClass C G sZ sX i hi (r
       deltaDimension C (g ≫ sX)
         ⟨W, W.property.1, isClosed_of_mem_irreducibleComponents (W : Set Y) W.property⟩ = n) →
     schemeDeltaDimension C (pullback.snd i g ≫ (g ≫ sX)) ≤ ((n - r : ℤ) : EInt) →
-    (∀ ξ : (pullback i g : Scheme.{u}),
+    (∀ ξ : (Limits.pullback i g : Scheme.{u}),
       relativeDimension C.dimensionFunction (g ≫ sX) ((pullback.snd i g).base ξ) = n - r →
       letI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian (g ≫ sX)
       IsCohenMacaulayLocalRing (Y.presheaf.stalk ((pullback.snd i g).base ξ))) →
@@ -489,7 +489,7 @@ sheaf locally free of rank `r`, a class satisfying the formula over regular base
 (`Stacks.Chow.BivariantClass.CapRegularFormula`) satisfies it over Cohen–Macaulay base changes. -/
 theorem BivariantClass.capCohenMacaulayFormula_of_capRegularFormula [IsClosedImmersion i]
     (N : VirtualNormalBundle i)
-    (hN : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N.bundle r)
+    (hN : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N.bundle r)
     (c : BivariantClass C G sZ sX i hi (r : ℤ)) {n : ℤ}
     (hc : c.CapRegularFormula C G sZ sX i hi r n) :
     c.CapCohenMacaulayFormula C G sZ sX i hi r n :=

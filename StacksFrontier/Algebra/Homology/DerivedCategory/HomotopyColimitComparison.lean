@@ -25,15 +25,17 @@ identifications `Hⁿ(h)` is the colimit of the isomorphisms `Hⁿ(αₙ)`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 universe w v u
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
   [HasColimitsOfShape ℕ C] [HasExactColimitsOfShape ℕ C]
-  [∀ n : ℤ, PreservesColimitsOfShape (Discrete ℕ) (homologyFunctor C n)]
+  [∀ n : ℤ, PreservesColimitsOfShape (Discrete ℕ) (DerivedCategory.homologyFunctor C n)]
 
 /-- **A morphism between two homotopy colimits compatible with an isomorphism of the systems is
 an isomorphism**, in the derived category of an abelian category whose cohomology functors
@@ -41,15 +43,15 @@ commute with countable direct sums and in which colimits over `ℕ` are exact. -
 theorem isIso_of_isHomotopyColimitCocone_of_iso {F F' : ℕ ⥤ DerivedCategory C}
     [HasCoproduct F.obj] [HasCoproduct F'.obj] {K K' : DerivedCategory C}
     {c : ∀ n, F.obj n ⟶ K} {c' : ∀ n, F'.obj n ⟶ K'}
-    (hc : IsHomotopyColimitCocone F c) (hc' : IsHomotopyColimitCocone F' c')
+    (hc : CategoryTheory.Pretriangulated.IsHomotopyColimitCocone F c) (hc' : CategoryTheory.Pretriangulated.IsHomotopyColimitCocone F' c')
     (α : F ≅ F') (h : K ⟶ K') (hcomm : ∀ n, c n ≫ h = α.hom.app n ≫ c' n) : IsIso h := by
   rw [DerivedCategory.isIso_iff]
   intro n
-  let H := homologyFunctor C n
+  let H := DerivedCategory.homologyFunctor C n
   obtain ⟨q, hT⟩ := hc
   obtain ⟨q', hT'⟩ := hc'
-  obtain ⟨e, he⟩ := exists_iso_colimit_of_isHomotopyColimit F H (Sigma.desc c) q hT
-  obtain ⟨e', he'⟩ := exists_iso_colimit_of_isHomotopyColimit F' H (Sigma.desc c') q' hT'
+  obtain ⟨e, he⟩ := CategoryTheory.Pretriangulated.exists_iso_colimit_of_isHomotopyColimit F H (Sigma.desc c) q hT
+  obtain ⟨e', he'⟩ := CategoryTheory.Pretriangulated.exists_iso_colimit_of_isHomotopyColimit F' H (Sigma.desc c') q' hT'
   have key : e.hom ≫ H.map h = colimMap (Functor.whiskerRight α.hom H) ≫ e'.hom := by
     refine colimit.hom_ext fun m => ?_
     rw [reassoc_of% (he m), ι_colimMap_assoc, he' m]
@@ -60,3 +62,4 @@ theorem isIso_of_isHomotopyColimitCocone_of_iso {F F' : ℕ ⥤ DerivedCategory 
   exact IsIso.of_isIso_comp_left e.hom (H.map h)
 
 end DerivedCategory
+end Stacks

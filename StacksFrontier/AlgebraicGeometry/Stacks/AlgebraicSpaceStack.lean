@@ -88,16 +88,18 @@ morphisms live over morphisms of the site.
 * [Stacks Project, Tag 03YS](https://stacks.math.columbia.edu/tag/03YS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CategoryTheory.PresheafOfCategories
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v₁ w₁ v₂ w₂ v₃ w₃
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 04SV for the stack of an algebraic space.** The category of elements of an algebraic
 space over `S`, viewed as a category fibred in groupoids over the big fppf site of `S`, is
@@ -120,7 +122,7 @@ algebraic space over `S` is a stack for the fppf topology in the sense of Stacks
 algebraic space is an fppf sheaf, so its category of elements is a stack in sets. -/
 theorem isStack_fibredCategory
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F) :
-    (fibredCategory B S hS F).val.p.IsStack (BigFppfOver.topology B S hS) :=
+    (CategoryTheory.Functor.IsStack (fibredCategory B S hS F).val.p (BigFppfOver.topology B S hS)) :=
   isStack_of_isRepresentableByAlgebraicSpace B S hS _
     (isRepresentableByAlgebraicSpace_fibredCategory B S hS F hF)
 
@@ -129,8 +131,8 @@ over `S` is a stack in groupoids for the fppf topology, at every descent univers
 space is an fppf sheaf, so its category of elements is a stack in sets. -/
 theorem isStackInGroupoids_fibredCategory
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F) :
-    (fibredCategory B S hS F).val.p.IsStackInGroupoids.{w}
-      (BigFppfOver.topology B S hS) :=
+    (CategoryTheory.Functor.IsStackInGroupoids.{w} (fibredCategory B S hS F).val.p
+      (BigFppfOver.topology B S hS)) :=
   isStackInGroupoids_of_isRepresentableByAlgebraicSpace B S hS _
     (isRepresentableByAlgebraicSpace_fibredCategory B S hS F hF)
 
@@ -144,26 +146,26 @@ The comparison is `CategoryTheory.TwoFibreProductOver.precomposeSnd`, which comm
 first projection on the nose; this is the cheap half of Stacks 0457, and it is what feeds the
 pointwise transport of Stacks 02ZW in the source. -/
 theorem nonempty_equivalenceOver_fst_of_equivalence_source
-    {𝒳' : CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
-    {𝒳 : CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)}
-    {𝒴 : CatFiberedInGroupoids.{u, v₃, u + 1, w₃} (BigFppfOver B S hS)}
+    {𝒳' : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)}
+    {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v₃, u + 1, w₃} (BigFppfOver B S hS)}
     (a : 𝒳'.val ⥤ᵇ 𝒳.val) [Functor.IsEquivalence a.toFunctor]
     (f : 𝒳.val ⥤ᵇ 𝒴.val) (V : BigFppfOver B S hS)
     (y : BigFppfOver B V.left.obj V.left.property ⥤ 𝒴.val.obj)
     (hy : y ⋙ 𝒴.val.p = Over.map V.hom) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map V.hom) 𝒳'.val.p 𝒴.val.p y
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) 𝒳'.val.p 𝒴.val.p y
         (BasedFunctor.comp a f).toFunctor)
-      (TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p 𝒴.val.p y f.toFunctor)) :=
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p 𝒴.val.p y f.toFunctor)) :=
   StacksRepresentableCFG.nonempty_equivalenceOver_of_isEquivalence
     (fst_isFiberedInGroupoids_overMap V.hom 𝒳'.val.p 𝒴.val.p y
       (BasedFunctor.comp a f).toFunctor 𝒳'.isFiberedInGroupoids 𝒴.isFiberedInGroupoids hy
       (BasedFunctor.comp a f).w)
     (fst_isFiberedInGroupoids_overMap V.hom 𝒳.val.p 𝒴.val.p y f.toFunctor
       𝒳.isFiberedInGroupoids 𝒴.isFiberedInGroupoids hy f.w)
-    (TwoFibreProductOver.precomposeSnd y f.toFunctor a.toFunctor a.w)
-    (TwoFibreProductOver.precomposeSnd_comp_fst y f.toFunctor a.toFunctor a.w)
-    (TwoFibreProductOver.isEquivalence_precomposeSnd
+    (CategoryTheory.TwoFibreProductOver.precomposeSnd y f.toFunctor a.toFunctor a.w)
+    (CategoryTheory.TwoFibreProductOver.precomposeSnd_comp_fst y f.toFunctor a.toFunctor a.w)
+    (CategoryTheory.TwoFibreProductOver.isEquivalence_precomposeSnd
       (overMap_isFiberedInGroupoids V.hom) 𝒳'.isFiberedInGroupoids
       𝒳.isFiberedInGroupoids a.w f.w)
 
@@ -212,7 +214,7 @@ Both source and target are transported to categories of elements, where
 Stacks 0457. -/
 @[stacks 02ZZ]
 theorem isRepresentableByAlgebraicSpaces_of_isRepresentableByAlgebraicSpace
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
     (f : 𝒳 ⟶ 𝒴)
     (h𝒳 : IsRepresentableByAlgebraicSpace B S hS 𝒳)
     (h𝒴 : IsRepresentableByAlgebraicSpace B S hS 𝒴) :
@@ -254,7 +256,7 @@ algebraic spaces, as soon as `𝒳` is representable by an algebraic space over 
 
 Both source and target are then representable by algebraic spaces, so this is Stacks 02ZZ. -/
 theorem isRepresentableFromSchemes_of_isRepresentableByAlgebraicSpace
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsRepresentableByAlgebraicSpace B S hS 𝒳) :
     IsRepresentableFromSchemes B S hS 𝒳 := fun U x =>
   isRepresentableByAlgebraicSpaces_of_isRepresentableByAlgebraicSpace B S hS
@@ -269,7 +271,7 @@ This is condition (3), which Stacks 02ZZ supplies, carried to condition (2) and 
 condition (1) along the equivalences of Stacks 045G. It is the diagonal condition of
 Stacks 03YS (2). -/
 theorem hasRepresentableDiagonal_of_isRepresentableByAlgebraicSpace
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsRepresentableByAlgebraicSpace B S hS 𝒳) :
     HasRepresentableDiagonal B S hS 𝒳 :=
   (hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf B S hS 𝒳).2
@@ -280,7 +282,7 @@ theorem hasRepresentableDiagonal_of_isRepresentableByAlgebraicSpace
 spelling `AlgebraicGeometry.Stack.diagonalBasedFunctor`, which is the one the fourth clause of
 `AlgebraicGeometry.Stack.IsAlgebraicStack` and Stacks 03YS (2) are stated with. -/
 theorem isRepresentableByAlgebraicSpaces_diagonalBasedFunctor
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsRepresentableByAlgebraicSpace B S hS 𝒳) :
     IsRepresentableByAlgebraicSpaces B S hS (diagonalBasedFunctor B S hS 𝒳) :=
   (hasRepresentableDiagonal_iff B S hS 𝒳).1
@@ -289,3 +291,4 @@ theorem isRepresentableByAlgebraicSpaces_diagonalBasedFunctor
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

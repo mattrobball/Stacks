@@ -129,8 +129,8 @@ def derivedOverFunctorEquiv :
     (SheafOfModules.overFunctor.{u} X.ringCatSheaf U).mapDerivedCategory ⋙
         ((Scheme.Modules.overEquiv U).functor).mapDerivedCategory ≅
       (Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory :=
-  @Functor.mapDerivedCategoryCompIsoOfCompIso _ _ _ _ _ _ _ _ _ _ _ _ _
-    (SheafOfModules.overFunctor_additive.{u, u, u, u} X.ringCatSheaf U)
+  @CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso _ _ _ _ _ _ _ _ _ _ _ _ _
+    (Root.SheafOfModules.overFunctor_additive.{u, u, u, u} X.ringCatSheaf U)
     (inferInstanceAs
       (PreservesFiniteLimits (SheafOfModules.overFunctor.{u} X.ringCatSheaf U)))
     (inferInstanceAs
@@ -138,7 +138,7 @@ def derivedOverFunctorEquiv :
     _ (overEquivFunctorAdditive U)
     (inferInstanceAs (PreservesFiniteLimits (Scheme.Modules.overEquiv U).functor))
     (inferInstanceAs (PreservesFiniteColimits (Scheme.Modules.overEquiv U).functor))
-    _ (Scheme.Modules.restrictFunctor_additive U.ι)
+    _ (AlgebraicGeometry.Scheme.Modules.restrictFunctor_additive U.ι)
     (inferInstanceAs (PreservesFiniteLimits (Scheme.Modules.restrictFunctor U.ι)))
     (inferInstanceAs (PreservesFiniteColimits (Scheme.Modules.restrictFunctor U.ι)))
     (Scheme.Modules.overFunctorEquiv U)
@@ -157,9 +157,9 @@ module documentation. -/
 def derivedSheafHomSchemeRestriction
     (K L : DerivedCategory (StructureSheafModules X.sheaf)) :
     (Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj
-        (((RingedSite.derivedSheafHomBifunctor (ringedSite X.sheaf)).obj (op K)).obj L) ≅
+        (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite X.sheaf)).obj (op K)).obj L) ≅
       ((Scheme.Modules.overEquiv U).functor).mapDerivedCategory.obj
-        (((RingedSite.derivedSheafHomBifunctor ((ringedSite X.sheaf).over U)).obj
+        (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor ((ringedSite X.sheaf).over U)).obj
             (op ((derivedRestrict X.sheaf U).obj K))).obj
           ((derivedRestrict X.sheaf U).obj L)) :=
   ((derivedOverFunctorEquiv U).app _).symm ≪≫
@@ -191,11 +191,11 @@ restriction of `f` to the slice site over `U`. -/
 theorem derivedSheafHomSchemeRestriction_natural_left
     {K K' L : DerivedCategory (StructureSheafModules X.sheaf)} (f : K' ⟶ K) :
     (Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.map
-        (((RingedSite.derivedSheafHomBifunctor (ringedSite X.sheaf)).map f.op).app L) ≫
+        (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite X.sheaf)).map f.op).app L) ≫
         (derivedSheafHomSchemeRestriction U K' L).hom =
       (derivedSheafHomSchemeRestriction U K L).hom ≫
         ((Scheme.Modules.overEquiv U).functor).mapDerivedCategory.map
-          (((RingedSite.derivedSheafHomBifunctor ((ringedSite X.sheaf).over U)).map
+          (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor ((ringedSite X.sheaf).over U)).map
               ((derivedRestrict X.sheaf U).map f).op).app
             ((derivedRestrict X.sheaf U).obj L)) :=
   restrictFunctor_map_comp_symm_trans_mapIso_hom U _ _ _ _
@@ -207,11 +207,11 @@ restriction of `g` to the slice site over `U`. -/
 theorem derivedSheafHomSchemeRestriction_natural_right
     {K L L' : DerivedCategory (StructureSheafModules X.sheaf)} (g : L ⟶ L') :
     (Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.map
-        (((RingedSite.derivedSheafHomBifunctor (ringedSite X.sheaf)).obj (op K)).map g) ≫
+        (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite X.sheaf)).obj (op K)).map g) ≫
         (derivedSheafHomSchemeRestriction U K L').hom =
       (derivedSheafHomSchemeRestriction U K L).hom ≫
         ((Scheme.Modules.overEquiv U).functor).mapDerivedCategory.map
-          (((RingedSite.derivedSheafHomBifunctor ((ringedSite X.sheaf).over U)).obj
+          (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor ((ringedSite X.sheaf).over U)).obj
               (op ((derivedRestrict X.sheaf U).obj K))).map
             ((derivedRestrict X.sheaf U).map g)) :=
   restrictFunctor_map_comp_symm_trans_mapIso_hom U _ _ _ _

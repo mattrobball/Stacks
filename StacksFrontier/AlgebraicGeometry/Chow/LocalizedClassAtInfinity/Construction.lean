@@ -139,8 +139,8 @@ def pushAtInfinity {p : ℤ}
 
 /-- The base change `E ×_{W_∞} (W_∞ ×_X T) ⟶ Z ×_X T` of `E ⟶ Z` along a test scheme `t`. -/
 def infinityPreimageBaseChange {T : Scheme.{u}} (t : T ⟶ X) :
-    pullback (preimageInclusion f b iZ) (pullback.fst (modificationProjectionAtInfinity f b) t) ⟶
-      pullback iZ t :=
+    Limits.pullback (preimageInclusion f b iZ) (pullback.fst (modificationProjectionAtInfinity f b) t) ⟶
+      Limits.pullback iZ t :=
   (pullbackRightPullbackFstIso (modificationProjectionAtInfinity f b) t
       (preimageInclusion f b iZ)).hom ≫
     (pullback.congrHom pullback.condition rfl).hom ≫
@@ -192,7 +192,7 @@ theorem pushAtInfinity_isLocalizedClassAtInfinity {p : ℤ}
       (classAtInfinityOf C f b hA sW hsW) a (pushAtInfinity C f b hA iZ sW hsW a) := by
   intro T t _ k α
   set q := preimageInclusion f b iZ ≫ modificationProjectionAtInfinity f b
-  set m : pullback q t ⟶ pullback iZ t :=
+  set m : Limits.pullback q t ⟶ Limits.pullback iZ t :=
     (pullback.congrHom pullback.condition rfl).hom ≫
       bivariantPushforwardBaseChange (preimageProjection f b iZ) iZ t with hm
   have hm₁ : m ≫ pullback.fst iZ t = pullback.fst q t ≫ preimageProjection f b iZ := by

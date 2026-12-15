@@ -89,17 +89,19 @@ of finite formal sums.
 * [Stacks Project, Tag 0F6J](https://stacks.math.columbia.edu/tag/0F6J)
 * [Stacks Project, Tag 0F6F](https://stacks.math.columbia.edu/tag/0F6F)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section OpenObjectMap
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A Zariski open of an object of the small étale site mapped by a morphism of the site into
 a Zariski open of the target induces a morphism of the corresponding objects of the site. -/
@@ -115,7 +117,7 @@ public def openObjectMap {W W' : SmallEtale B S hS} (φ : W' ⟶ W)
         (U' : Set ((SmallEtale.toScheme B S hS).obj W')) := by
       rw [← openObjectι_range B S hS W' U']
       exact ⟨y, rfl⟩
-    simpa only [Functor.map_comp, Scheme.Hom.comp_apply, Set.mem_preimage] using hU hy)
+    simpa only [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, Set.mem_preimage] using hU hy)
 
 /-- The induced morphism of objects of the small étale site is compatible with the two open
 inclusions. -/
@@ -221,10 +223,10 @@ public abbrev baseChange (V : SmallEtale B Y.obj Y.property) :
 finite over `V`. These are the supports the colimit of Stacks 0F6M is taken over. -/
 public def IsFiniteSupport (V : SmallEtale B Y.obj Y.property)
     (E : Set ((SmallEtale.toScheme B X.obj X.property).obj (baseChange B f V))) : Prop :=
-  ∃ (Z : Scheme.{u})
+  ∃ (Z : AlgebraicGeometry.Scheme.{u})
     (i : Z ⟶ (SmallEtale.toScheme B X.obj X.property).obj (baseChange B f V)),
-    IsImmersion i ∧
-      IsFinite (i ≫ B.inclusion.map (pullback.fst V.obj.hom f)) ∧
+    AlgebraicGeometry.IsImmersion i ∧
+      AlgebraicGeometry.IsFinite (i ≫ B.inclusion.map (pullback.fst V.obj.hom f)) ∧
       Set.range i.base = E
 
 /-- **Stacks 0F6M.** The partially ordered set of supports of `X_V` which are finite over
@@ -240,7 +242,7 @@ Stacks 0F6F is defined for it. -/
 public theorem finiteSupport_isLocallyClosed (V : SmallEtale B Y.obj Y.property)
     (E : FiniteSupport B f V) : IsLocallyClosed E.val := by
   obtain ⟨Z, i, hi, _, he⟩ := E.property
-  let : IsImmersion i := hi
+  let : AlgebraicGeometry.IsImmersion i := hi
   exact he ▸ i.isLocallyClosed_range
 
 /-- One support finite over `V` contained in another is closed in it. This is the relation
@@ -253,36 +255,36 @@ public theorem finiteSupport_closedWithin (V : SmallEtale B Y.obj Y.property)
     IsClosed ((Subtype.val : E'.val → _) ⁻¹' E.val) := by
   obtain ⟨Z, i, hi, hfin, hrange⟩ := E.property
   obtain ⟨Z', i', hi', hfin', hrange'⟩ := E'.property
-  let : IsImmersion i := hi
-  let : IsImmersion i' := hi'
-  let : IsFinite (i ≫ B.inclusion.map (pullback.fst V.obj.hom f)) := hfin
-  let : IsFinite (i' ≫ B.inclusion.map (pullback.fst V.obj.hom f)) := hfin'
-  have : IsImmersion (pullback.fst i i') := inferInstance
-  have : IsImmersion (pullback.snd i i') := inferInstance
+  let : AlgebraicGeometry.IsImmersion i := hi
+  let : AlgebraicGeometry.IsImmersion i' := hi'
+  let : AlgebraicGeometry.IsFinite (i ≫ B.inclusion.map (pullback.fst V.obj.hom f)) := hfin
+  let : AlgebraicGeometry.IsFinite (i' ≫ B.inclusion.map (pullback.fst V.obj.hom f)) := hfin'
+  have : AlgebraicGeometry.IsImmersion (pullback.fst i i') := inferInstance
+  have : AlgebraicGeometry.IsImmersion (pullback.snd i i') := inferInstance
   have hrange₁ : Set.range (pullback.fst i i').base = Set.univ := by
-    rw [Scheme.Pullback.range_fst]
+    rw [AlgebraicGeometry.Scheme.Pullback.range_fst]
     refine Set.eq_univ_iff_forall.mpr fun z => ?_
     rw [hrange']
     exact h (hrange ▸ Set.mem_range_self z)
-  have : IsClosedImmersion (pullback.fst i i') :=
-    IsClosedImmersion.of_isPreimmersion _ (hrange₁ ▸ isClosed_univ)
+  have : AlgebraicGeometry.IsClosedImmersion (pullback.fst i i') :=
+    AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion _ (hrange₁ ▸ isClosed_univ)
   have hcomp : pullback.fst i i' ≫ (i ≫ B.inclusion.map (pullback.fst V.obj.hom f)) =
       pullback.snd i i' ≫ (i' ≫ B.inclusion.map (pullback.fst V.obj.hom f)) := by
     rw [← Category.assoc, ← Category.assoc, pullback.condition]
-  have : IsFinite (pullback.snd i i' ≫ (i' ≫ B.inclusion.map (pullback.fst V.obj.hom f))) := by
+  have : AlgebraicGeometry.IsFinite (pullback.snd i i' ≫ (i' ≫ B.inclusion.map (pullback.fst V.obj.hom f))) := by
     rw [← hcomp]
     infer_instance
-  have : IsProper (pullback.snd i i') :=
-    IsProper.of_comp _ (i' ≫ B.inclusion.map (pullback.fst V.obj.hom f))
-  have : IsClosedImmersion (pullback.snd i i') :=
-    IsClosedImmersion.of_isPreimmersion _ (pullback.snd i i').isClosedMap.isClosed_range
+  have : AlgebraicGeometry.IsProper (pullback.snd i i') :=
+    AlgebraicGeometry.IsProper.of_comp _ (i' ≫ B.inclusion.map (pullback.fst V.obj.hom f))
+  have : AlgebraicGeometry.IsClosedImmersion (pullback.snd i i') :=
+    AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion _ (pullback.snd i i').isClosedMap.isClosed_range
   have hclosed : IsClosed (i'.base ⁻¹' E.val) := by
     have hr : Set.range (pullback.snd i i').base = i'.base ⁻¹' E.val := by
-      rw [Scheme.Pullback.range_snd, hrange]
+      rw [AlgebraicGeometry.Scheme.Pullback.range_snd, hrange]
     rw [← hr]
     exact (pullback.snd i i').isClosedEmbedding.isClosed_range
   obtain ⟨C, hC, hCeq⟩ :=
-    (Scheme.Hom.isEmbedding i').isInducing.isClosed_iff.1 hclosed
+    (AlgebraicGeometry.Scheme.Hom.isEmbedding i').isInducing.isClosed_iff.1 hclosed
   have hset : (Subtype.val : E'.val → _) ⁻¹' E.val = (Subtype.val : E'.val → _) ⁻¹' C := by
     ext x
     obtain ⟨z, hz⟩ : x.val ∈ Set.range i'.base := by rw [hrange']; exact x.property
@@ -351,10 +353,10 @@ public theorem isFiniteSupport_preimage {V V' : SmallEtale B Y.obj Y.property} (
     IsFiniteSupport B f V' (((SmallEtale.toScheme B X.obj X.property).map
       ((smallEtaleBaseChange B f).map g)).base ⁻¹' E.val) := by
   obtain ⟨Z, i, hi, hfin, hrange⟩ := E.property
-  let : IsImmersion i := hi
+  let : AlgebraicGeometry.IsImmersion i := hi
   set p := B.inclusion.map (pullback.fst V.obj.hom f) with hpdef
   set p' := B.inclusion.map (pullback.fst V'.obj.hom f) with hp'def
-  let : IsFinite (i ≫ p) := hfin
+  let : AlgebraicGeometry.IsFinite (i ≫ p) := hfin
   set k := (SmallEtale.toScheme B X.obj X.property).map
     ((smallEtaleBaseChange B f).map g) with hkdef
   set gOver := (SmallEtale.inclusion B Y.obj Y.property).map g with hgOverdef
@@ -384,7 +386,7 @@ public theorem isFiniteSupport_preimage {V V' : SmallEtale B Y.obj Y.property} (
     (IsPullback.of_hasPullback i k).paste_vert houter
   refine ⟨pullback i k, pullback.snd i k, inferInstance,
     MorphismProperty.of_isPullback hbig hfin, ?_⟩
-  rw [Scheme.Pullback.range_snd, hrange]
+  rw [AlgebraicGeometry.Scheme.Pullback.range_snd, hrange]
 
 /-- The canonical open of the inverse image support sits inside the inverse image of the
 canonical open of the original support. -/
@@ -400,7 +402,7 @@ public theorem supportOpen_preimage_subset {V V' : SmallEtale B Y.obj Y.property
         (supportOpen B X.obj X.property (baseChange B f V) E.val
           (finiteSupport_isLocallyClosed B f V E) :
           Set ((SmallEtale.toScheme B X.obj X.property).obj (baseChange B f V))) := by
-  have : Etale ((SmallEtale.toScheme B X.obj X.property).map
+  have : AlgebraicGeometry.Etale ((SmallEtale.toScheme B X.obj X.property).map
       ((smallEtaleBaseChange B f).map g)) :=
     etale_toScheme_map B X.obj X.property ((smallEtaleBaseChange B f).map g)
   have hopen : IsOpenMap ((SmallEtale.toScheme B X.obj X.property).map
@@ -475,7 +477,7 @@ public def finiteSupportBaseChange
       (openObject B X.obj X.property (baseChange B f V') U')) :
       U.ι.base (((SmallEtale.toScheme B X.obj X.property).map openMap).base x) =
         k.base (U'.ι.base x) := by
-    simpa only [Scheme.Hom.comp_apply] using congrArg (fun m => m.base x) hcomm
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun m => m.base x) hcomm
   let sectionsMap :
       supportedSections B X.obj X.property F (baseChange B f V) E.val
         (finiteSupport_isLocallyClosed B f V E) →+
@@ -544,9 +546,9 @@ public theorem finiteSupportBaseChange_sections_naturality
   have ht : (SmallEtale.toScheme B X.obj X.property).map t ≫ U.ι =
       (supportOpen B X.obj X.property (baseChange B f V) E'.val
         (finiteSupport_isLocallyClosed B f V E')).ι := by
-    rw [openObjectHomOfLE_map, Scheme.homOfLE_ι]
+    rw [openObjectHomOfLE_map, AlgebraicGeometry.Scheme.homOfLE_ι]
   have ht' : (SmallEtale.toScheme B X.obj X.property).map t' ≫ U'.ι = U''.ι := by
-    rw [openObjectHomOfLE_map, Scheme.homOfLE_ι]
+    rw [openObjectHomOfLE_map, AlgebraicGeometry.Scheme.homOfLE_ι]
   have hd : (SmallEtale.toScheme B X.obj X.property).map d.openMap ≫ U.ι = U'.ι ≫ q :=
     d.openMap_commutes
   have hd' : (SmallEtale.toScheme B X.obj X.property).map d'.openMap ≫
@@ -688,7 +690,7 @@ public theorem finiteSupportBaseChange_support_comp
       ((smallEtaleBaseChange B f).map g₁)).base
       (((SmallEtale.toScheme B X.obj X.property).map
         ((smallEtaleBaseChange B f).map g₂)).base x) ∈ E.val ↔ _
-  rw [← Scheme.Hom.comp_apply, hcomp]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hcomp]
   exact Iff.rfl
 
 /-- The induced morphisms of canonical opens compose. -/
@@ -962,7 +964,7 @@ values are the colimits `colim_Z H_Z(F)` and both of its functorial actions are 
 the colimit generators. -/
 @[stacks 0F6M "the finite-support direct image functor"]
 public def finiteSupportPushforward
-    [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
     (hsmall : ∀ V : SmallEtale B Y.obj Y.property, Small.{v} (FiniteSupport B f V)) :
     {P : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{v} ⥤
         ((SmallEtale B Y.obj Y.property)ᵒᵖ ⥤ AddCommGrpCat.{v}) //
@@ -1099,3 +1101,4 @@ end FiniteSupport
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

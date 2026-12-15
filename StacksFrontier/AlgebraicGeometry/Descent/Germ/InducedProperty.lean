@@ -39,30 +39,32 @@ point.
 * [Stacks Project, Tag 04R6](https://stacks.math.columbia.edu/tag/04R6)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace MorphismOfGerms
 
 /-- A morphism of germs has the property induced by `P` if some representative has `P`. -/
-abbrev HasRepresentativeWithProperty (P : MorphismProperty Scheme.{u})
+abbrev HasRepresentativeWithProperty (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {X Y : GermOfScheme.{u}} (f : MorphismOfGerms X Y) : Prop :=
   ∃ g : Representative X Y, mk g = f ∧ P g.hom
 
 /-- A representative has the induced property exactly when the distinguished point of its
 source lies in the largest open locus of its morphism. -/
 private theorem hasRepresentativeWithProperty_iff_mem_largestOpen
-    (P : MorphismProperty Scheme.{u})
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hP : AlgebraicGeometry.IsEtaleLocalOnSourceAndTarget P)
     {X Y : GermOfScheme.{u}} (f : Representative X Y) :
     HasRepresentativeWithProperty P (mk f) ↔
       (⟨X.point, f.mem_source⟩ : f.source.toScheme) ∈ largestOpen P f.hom := by
-  have : P.IsLocalAtSource Scheme.etalePrecoverage :=
+  have : P.IsLocalAtSource AlgebraicGeometry.Scheme.etalePrecoverage :=
     AlgebraicGeometry.IsEtaleLocalOnSourceAndTarget.isLocalAtSource_etalePrecoverage P hP
   have G := largestOpen_isGreatest_etale P f.hom
   constructor
@@ -75,14 +77,14 @@ private theorem hasRepresentativeWithProperty_iff_mem_largestOpen
     let I : X.scheme.Opens := f.source.ι ''ᵁ L
     have hIU : I = U := by
       dsimp [I, L]
-      rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι,
+      rw [AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, AlgebraicGeometry.Scheme.Opens.opensRange_ι,
         inf_eq_right.mpr hUf]
-    let e := Scheme.Hom.isoImage f.source.ι L
+    let e := AlgebraicGeometry.Scheme.Hom.isoImage f.source.ι L
     have hPL : P (L.ι ≫ f.hom) := by
       have hIUle : I ≤ U := hIU.le
       have heqmap : (e.hom ≫ X.scheme.homOfLE hIUle) ≫ X.scheme.homOfLE hUf = L.ι := by
         apply (cancel_mono f.source.ι).1
-        simp [e, Scheme.Hom.isoImage_hom_ι, Scheme.homOfLE_ι]
+        simp [e, AlgebraicGeometry.Scheme.Hom.isoImage_hom_ι, AlgebraicGeometry.Scheme.homOfLE_ι]
       rw [← heqmap]
       exact hP.precomp.precomp (e.hom ≫ X.scheme.homOfLE hIUle) (by infer_instance) _ hPfU
     exact G.2 hPL hxU
@@ -91,11 +93,11 @@ private theorem hasRepresentativeWithProperty_iff_mem_largestOpen
     let I : X.scheme.Opens := f.source.ι ''ᵁ L
     have hIle : I ≤ f.source := f.source.ι_image_le L
     have hxI : X.point ∈ I := ⟨⟨X.point, f.mem_source⟩, hx, rfl⟩
-    let e := Scheme.Hom.isoImage f.source.ι L
+    let e := AlgebraicGeometry.Scheme.Hom.isoImage f.source.ι L
     have hPI : P (X.scheme.homOfLE hIle ≫ f.hom) := by
       have heqmap : e.inv ≫ L.ι = X.scheme.homOfLE hIle := by
         apply (cancel_mono f.source.ι).1
-        simp [e, I, Scheme.homOfLE_ι]
+        simp [e, I, AlgebraicGeometry.Scheme.homOfLE_ι]
       rw [← heqmap]
       exact hP.precomp.precomp e.inv (by infer_instance) _ G.1
     refine ⟨restrictRepresentative f I hxI hIle, mk_eq_mk_iff.mpr ⟨I, hxI, le_rfl, hIle, ?_⟩,
@@ -106,7 +108,7 @@ private theorem hasRepresentativeWithProperty_iff_mem_largestOpen
 the property it induces on morphisms of germs. -/
 @[stacks 04R6]
 theorem hasRepresentativeWithProperty_isEtaleLocalOnSourceAndTarget
-    (P : MorphismProperty Scheme.{u})
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hP : AlgebraicGeometry.IsEtaleLocalOnSourceAndTarget P) :
     IsEtaleLocalOnSourceAndTarget (HasRepresentativeWithProperty P) :=
   ⟨by
@@ -115,7 +117,7 @@ theorem hasRepresentativeWithProperty_isEtaleLocalOnSourceAndTarget
         ((f.source.ι.isoImage (f.hom ⁻¹ᵁ g.source)).inv ≫ (f.hom ⁻¹ᵁ g.source).ι)
           ⟨X.point, (compRepresentative f g).mem_source⟩ = ⟨X.point, f.mem_source⟩ := by
       intro X Y Z f g
-      rw [Scheme.Opens.isoImage_ι_inv_ι]
+      rw [AlgebraicGeometry.Scheme.Opens.isoImage_ι_inv_ι]
       exact Subtype.ext (by simp)
     have hrestrict : ∀ {X Y Z : GermOfScheme.{u}} (f : Representative X Y)
         (g : Representative Y Z),
@@ -125,12 +127,12 @@ theorem hasRepresentativeWithProperty_isEtaleLocalOnSourceAndTarget
       apply Subtype.ext
       change ((f.hom ∣_ g.source) ≫ g.source.ι) ((f.source.ι.isoImage (f.hom ⁻¹ᵁ g.source)).inv
         ⟨X.point, (compRepresentative f g).mem_source⟩) = Y.point
-      rw [← f.map_point, morphismRestrict_ι]
+      rw [← f.map_point, AlgebraicGeometry.morphismRestrict_ι]
       exact congrArg f.hom (hι f g)
     rintro U' U V' V a b h' h ⟨A, rfl, hAet⟩ ⟨B, rfl, hBet⟩ hsq
     obtain ⟨H', rfl⟩ := exists_rep h'
     obtain ⟨H, rfl⟩ := exists_rep h
-    have : Etale A.hom := hAet
+    have : AlgebraicGeometry.Etale A.hom := hAet
     obtain ⟨W, hxW, hWF, hWG, hagree⟩ := mk_eq_mk_iff.mp (by simpa only [comp_mk] using hsq :
       mk (compRepresentative H' B) = mk (compRepresentative A H))
     let α := compRepresentative A H
@@ -145,22 +147,22 @@ theorem hasRepresentativeWithProperty_isEtaleLocalOnSourceAndTarget
     let r : W.toScheme ⟶ B.source.toScheme := U'.scheme.homOfLE hWF ≫ r₀
     let s : W.toScheme ⟶ H'.source.toScheme := U'.scheme.homOfLE hWF ≫ s₀
     let x' : W.toScheme := ⟨U'.point, hxW⟩
-    have : Etale q₀ := by dsimp [q₀, α, compRepresentative]; infer_instance
-    have : Etale s₀ := by dsimp [s₀, β, compRepresentative]; infer_instance
-    have hq : Etale q := by dsimp [q]; infer_instance
-    have hs : Etale s := by dsimp [s]; infer_instance
+    have : AlgebraicGeometry.Etale q₀ := by dsimp [q₀, α, compRepresentative]; infer_instance
+    have : AlgebraicGeometry.Etale s₀ := by dsimp [s₀, β, compRepresentative]; infer_instance
+    have hq : AlgebraicGeometry.Etale q := by dsimp [q]; infer_instance
+    have hs : AlgebraicGeometry.Etale s := by dsimp [s]; infer_instance
     have hsq₂ : s ≫ H'.hom = r ≫ B.source.ι := by
-      simp [s, s₀, r, r₀, β, compRepresentative, morphismRestrict_ι, Category.assoc]
+      simp [s, s₀, r, r₀, β, compRepresentative, AlgebraicGeometry.morphismRestrict_ι, Category.assoc]
     let pα : α.source.toScheme := ⟨U'.point, α.mem_source⟩
     let pβ : β.source.toScheme := ⟨U'.point, β.mem_source⟩
     have hq₀point : q₀ pα = ⟨U.point, H.mem_source⟩ := hrestrict A H
     have hs₀point : s₀ pβ = ⟨U'.point, H'.mem_source⟩ := hι H' B
     have hWpoint : ∀ {V : U'.scheme.Opens} (h : W ≤ V) (hV : U'.point ∈ V),
-        U'.scheme.homOfLE h x' = ⟨U'.point, hV⟩ := fun h _ => Scheme.homOfLE_apply' h _ hxW
+        U'.scheme.homOfLE h x' = ⟨U'.point, hV⟩ := fun h _ => AlgebraicGeometry.Scheme.homOfLE_apply' h _ hxW
     have hqpoint : q x' = ⟨U.point, H.mem_source⟩ := by
-      simpa only [q, Scheme.Hom.comp_apply, hWpoint hWG α.mem_source] using hq₀point
+      simpa only [q, AlgebraicGeometry.Scheme.Hom.comp_apply, hWpoint hWG α.mem_source] using hq₀point
     have hspoint : s.base x' = ⟨U'.point, H'.mem_source⟩ := by
-      simpa only [s, Scheme.Hom.comp_apply, hWpoint hWF β.mem_source] using hs₀point
+      simpa only [s, AlgebraicGeometry.Scheme.Hom.comp_apply, hWpoint hWF β.mem_source] using hs₀point
     have hmem₁ := mem_largestOpen_iff_of_etaleAt P hP H.hom r B.hom q hagree.symm x'
       ((etale_iff_forall_etaleAt q).mp hq x')
       ((etale_iff_forall_etaleAt B.hom).mp hBet (r.base x'))
@@ -176,3 +178,4 @@ end MorphismOfGerms
 end AlgebraicGeometry
 
 end
+end Stacks

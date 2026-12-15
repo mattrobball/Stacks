@@ -15,16 +15,18 @@ two points read on the slice `𝒮/T` instead of on the big fppf site of `T`; th
 two is the iterated-slice equivalence.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open CategoryTheory.TwoFibreProductOver.DiagonalFibre
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section RoundTrip
 
@@ -33,9 +35,9 @@ variable {C : Type*} [Category C] {X : C} (T : Over X)
 /-- The iterated-slice round trip does not change the coproduct presheaf of a presheaf on a slice.
 -/
 noncomputable def overShriekRoundTripIso (G : (Over T)ᵒᵖ ⥤ Type*) :
-    OverShriek.presheaf ((Over.iteratedSliceForward T).op ⋙ (Over.iteratedSliceBackward T).op ⋙ G) ≅
-      OverShriek.presheaf G :=
-  (OverShriek.presheafFunctorToOver ⋙ Over.forget _).mapIso
+    CategoryTheory.OverShriek.presheaf ((Over.iteratedSliceForward T).op ⋙ (Over.iteratedSliceBackward T).op ⋙ G) ≅
+      CategoryTheory.OverShriek.presheaf G :=
+  (CategoryTheory.OverShriek.presheafFunctorToOver ⋙ Over.forget _).mapIso
     ((Functor.associator (Over.iteratedSliceForward T).op (Over.iteratedSliceBackward T).op G).symm
       ≪≫ Functor.isoWhiskerRight (NatIso.op (Over.iteratedSliceEquiv T).unitIso) G ≪≫
       G.leftUnitor)
@@ -43,16 +45,16 @@ noncomputable def overShriekRoundTripIso (G : (Over T)ᵒᵖ ⥤ Type*) :
 /-- The round-trip isomorphism `overShriekRoundTripIso T G` commutes with the projections of the
 two coproduct presheaves to the Yoneda presheaf of `T`. -/
 lemma overShriekRoundTripIso_hom_comp (G : (Over T)ᵒᵖ ⥤ Type*) :
-    (overShriekRoundTripIso T G).hom ≫ OverShriek.presheafToYoneda G =
-      OverShriek.presheafToYoneda _ :=
-  Over.w ((OverShriek.presheafFunctorToOver).map
+    (overShriekRoundTripIso T G).hom ≫ CategoryTheory.OverShriek.presheafToYoneda G =
+      CategoryTheory.OverShriek.presheafToYoneda _ :=
+  Over.w ((CategoryTheory.OverShriek.presheafFunctorToOver).map
     ((Functor.associator (Over.iteratedSliceForward T).op (Over.iteratedSliceBackward T).op G).symm
       ≪≫ Functor.isoWhiskerRight (NatIso.op (Over.iteratedSliceEquiv T).unitIso) G ≪≫
       G.leftUnitor).hom)
 
 end RoundTrip
 
-variable (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
   (T : BigFppfOver B S hS) {X₁ X₂ : Over T ⥤ 𝒳.val.obj}
   (h₁ : X₁ ⋙ 𝒳.val.p = Over.forget T) (h₂ : X₂ ⋙ 𝒳.val.p = Over.forget T)
 
@@ -66,7 +68,7 @@ lemma backward_comp_of_comp {X₀ : Over T ⥤ 𝒳.val.obj} (h : X₀ ⋙ 𝒳.
 /-- The presheaf on the big fppf site of `S` of pairs `(ψ : Z ⟶ T, m)` with `m : X₁ ψ ⟶ X₂ ψ`
 vertical. -/
 noncomputable abbrev slicePairIsom : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u :=
-  OverShriek.presheaf (VertHom.presheaf 𝒳.isFiberedInGroupoids h₁ h₂)
+  CategoryTheory.OverShriek.presheaf (VertHom.presheaf 𝒳.isFiberedInGroupoids h₁ h₂)
 
 /-- The isomorphism presheaf of the two points read on the big fppf site of `T`, transported to
 the slice. -/
@@ -80,8 +82,8 @@ is represented by a quasi-affine morphism of the site.** -/
 theorem exists_slicePairIsom_representing (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (hΔ : IsQuasiAffineHom B S hS (diagonal.{u, u, u} B S hS 𝒳)) :
     ∃ (Q : BigFppfOver B S hS) (π : Q ⟶ T) (e : yoneda.obj Q ≅ slicePairIsom 𝒳 T h₁ h₂),
-      e.hom ≫ OverShriek.presheafToYoneda _ = yoneda.map π ∧
-        _root_.AlgebraicGeometry.IsQuasiAffineHom ((BigFppfOver.toScheme B S hS).map π) := by
+      e.hom ≫ CategoryTheory.OverShriek.presheafToYoneda _ = yoneda.map π ∧
+        AlgebraicGeometry.IsQuasiAffineHom ((BigFppfOver.toScheme B S hS).map π) := by
   obtain ⟨Q, π, e, he, hq⟩ := exists_pairIsomSpace_representing B S hS 𝒳 T
     (backward_comp_of_comp 𝒳 T h₁) (backward_comp_of_comp 𝒳 T h₂) h𝒳 hΔ
   refine ⟨Q, π, e ≪≫ overShriekRoundTripIso T (VertHom.presheaf 𝒳.isFiberedInGroupoids h₁ h₂),
@@ -94,3 +96,4 @@ theorem exists_slicePairIsom_representing (h𝒳 : IsAlgebraicStack.{u, w} B S h
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

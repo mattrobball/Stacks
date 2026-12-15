@@ -89,13 +89,15 @@ three hypotheses of the tag and no assumption about the site.
 * [Stacks Project, Tag 0ABM](https://stacks.math.columbia.edu/tag/0ABM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.Subfunctor
+open scoped _root_.CategoryTheory.Subfunctor
 
 /-- **Sheafification of a subfunctor commutes with inverse images.** The sieve cut out of a
 section of the source by the inverse image of `G` is the sieve cut out of its image by `G`, so
@@ -121,19 +123,20 @@ instance isIso_fromPreimage {C : Type*} [Category C] {F F' : Cᵒᵖ ⥤ Type u}
     (G : Subfunctor F) (p : F' ⟶ F) [IsIso p] : IsIso (G.fromPreimage p) := by
   have hcomp : (G.ι ≫ inv p) ≫ p = G.ι := by
     rw [Category.assoc, IsIso.inv_hom_id, Category.comp_id]
-  have hle : range (G.ι ≫ inv p) ≤ G.preimage p := by
-    rw [← image_top, image_le_iff, ← preimage_comp, hcomp, top_le_iff, preimage_eq_top_iff,
-      range_ι]
-  refine ⟨lift (G.ι ≫ inv p) hle, (cancel_mono (G.preimage p).ι).1 ?_,
+  have hle : CategoryTheory.Subfunctor.range (G.ι ≫ inv p) ≤ G.preimage p := by
+    rw [← CategoryTheory.Subfunctor.image_top, CategoryTheory.Subfunctor.image_le_iff, ← CategoryTheory.Subfunctor.preimage_comp, hcomp, top_le_iff, CategoryTheory.Subfunctor.preimage_eq_top_iff,
+      CategoryTheory.Subfunctor.range_ι]
+  refine ⟨CategoryTheory.Subfunctor.lift (G.ι ≫ inv p) hle, (cancel_mono (G.preimage p).ι).1 ?_,
     (cancel_mono G.ι).1 ?_⟩
-  · simp [fromPreimage_ι_assoc]
-  · simp [fromPreimage_ι]
+  · simp [CategoryTheory.Subfunctor.fromPreimage_ι_assoc]
+  · simp [CategoryTheory.Subfunctor.fromPreimage_ι]
 
 end CategoryTheory.Subfunctor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -157,20 +160,20 @@ theorem mem_range_pointsMap_ι_or_of_sheafify_sup_eq_top
   classical
   have hb (b : ULift.{u} Bool) :
       cond b.down V W ≤
-        Subfunctor.range (Sigma.desc fun b : ULift.{u} Bool ↦ (cond b.down V W).ι) :=
+        Subfunctor.range (Limits.Sigma.desc fun b : ULift.{u} Bool ↦ (cond b.down V W).ι) :=
     calc cond b.down V W = Subfunctor.range (cond b.down V W).ι := (Subfunctor.range_ι _).symm
       _ = Subfunctor.range (Sigma.ι (fun b : ULift.{u} Bool ↦ (cond b.down V W).toFunctor) b ≫
-            Sigma.desc fun b ↦ (cond b.down V W).ι) := by simp
+            Limits.Sigma.desc fun b ↦ (cond b.down V W).ι) := by simp
       _ ≤ _ := Subfunctor.range_comp_le _ _
   have hle : W ⊔ V ≤
-      Subfunctor.range (Sigma.desc fun b : ULift.{u} Bool ↦ (cond b.down V W).ι) :=
+      Subfunctor.range (Limits.Sigma.desc fun b : ULift.{u} Bool ↦ (cond b.down V W).ι) :=
     sup_le (hb ⟨false⟩) (hb ⟨true⟩)
   have hls : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS)
-      (Sigma.desc fun b : ULift.{u} Bool ↦ (cond b.down V W).ι) := by
+      (Limits.Sigma.desc fun b : ULift.{u} Bool ↦ (cond b.down V W).ι) := by
     rw [Presheaf.isLocallySurjective_iff_range_sheafify_eq_top']
     refine top_le_iff.1 ?_
     rw [← hsup]
-    exact Subfunctor.sheafify_le_sheafify _ hle
+    exact CategoryTheory.Subfunctor.sheafify_le_sheafify _ hle
   have hcover := points_cover_of_isLocallySurjective_sigma_desc B S hS F (ULift.{u} Bool)
     (fun b ↦ cond b.down V W) hls
   have hz : z ∈ ⋃ b : ULift.{u} Bool,
@@ -205,13 +208,13 @@ theorem exists_etale_decomposition_isFinite_point_of_isQuasiFiniteAt
     (hft : IsLocallyOfFiniteType B S hS f) (hsep : IsSeparated B S hS f)
     (hqf : IsQuasiFiniteAt B S hS f x) :
     ∃ (U : BigFppfOver B S hS) (g : yoneda.obj U ⟶ Y)
-      (u : points B S hS (yoneda.obj U)) (W V : Subfunctor (pullback g f)),
+      (u : points B S hS (yoneda.obj U)) (W V : Subfunctor (Limits.pullback g f)),
       IsEtale B S hS g ∧
       pointsMap B S hS (yoneda.obj U) g u = y ∧
       IsOpenSubspace B S hS W ∧ IsClosedSubspace B S hS W ∧
       IsOpenSubspace B S hS V ∧ IsClosedSubspace B S hS V ∧
       (W ⊔ V).sheafify (BigFppfOver.topology B S hS) = ⊤ ∧
-      W ⊓ V = (⊥ : Subfunctor (pullback g f)).sheafify (BigFppfOver.topology B S hS) ∧
+      W ⊓ V = (⊥ : Subfunctor (Limits.pullback g f)).sheafify (BigFppfOver.topology B S hS) ∧
       IsFinite B S hS (V.ι ≫ pullback.fst g f) ∧
       ∃ v : points B S hS V.toFunctor,
         pointsMap B S hS V.toFunctor (V.ι ≫ pullback.snd g f) v = x ∧
@@ -222,8 +225,8 @@ theorem exists_etale_decomposition_isFinite_point_of_isQuasiFiniteAt
   -- an étale scheme chart of `Y` through `y`
   obtain ⟨U₀, g₀, u₀, hg₀E, hg₀u⟩ := exists_etale_chart_point_of_point B S hS Y hY y
   have hU₀ : IsAlgebraicSpace B S hS (yoneda.obj U₀) := isAlgebraicSpace_yoneda B S hS U₀
-  have hP₀ : IsAlgebraicSpace B S hS (pullback g₀ f) :=
-    _root_.AlgebraicGeometry.isAlgebraicSpace_pullback B S hS g₀ f hU₀ hX hY
+  have hP₀ : IsAlgebraicSpace B S hS (Limits.pullback g₀ f) :=
+    isAlgebraicSpace_pullback B S hS g₀ f hU₀ hX hY
   -- a point of `|U₀ ×_Y X|` over the chart point and over `x`
   obtain ⟨x', hx'u, hx'x⟩ :=
     exists_points_of_isPullback B S hS (IsPullback.of_hasPullback g₀ f) u₀ x
@@ -238,14 +241,14 @@ theorem exists_etale_decomposition_isFinite_point_of_isQuasiFiniteAt
         hX hY hU₀ hft x').2 (by rw [hx'x]; exact hqf))
       (Or.inr (isDecentSpace_yoneda B S hS U₀))
   have hU₁ : IsAlgebraicSpace B S hS (yoneda.obj U₁) := isAlgebraicSpace_yoneda B S hS U₁
-  have hQ : IsAlgebraicSpace B S hS (pullback g₁ (pullback.fst g₀ f)) :=
-    _root_.AlgebraicGeometry.isAlgebraicSpace_pullback B S hS g₁ (pullback.fst g₀ f)
+  have hQ : IsAlgebraicSpace B S hS (Limits.pullback g₁ (pullback.fst g₀ f)) :=
+    isAlgebraicSpace_pullback B S hS g₁ (pullback.fst g₀ f)
       hU₁ hP₀ hU₀
-  have hR : IsAlgebraicSpace B S hS (pullback (g₁ ≫ g₀) f) :=
-    _root_.AlgebraicGeometry.isAlgebraicSpace_pullback B S hS (g₁ ≫ g₀) f hU₁ hX hY
+  have hR : IsAlgebraicSpace B S hS (Limits.pullback (g₁ ≫ g₀) f) :=
+    isAlgebraicSpace_pullback B S hS (g₁ ≫ g₀) f hU₁ hX hY
   -- the comparison of `U₁ ×_{U₀} (U₀ ×_Y X)` with `U₁ ×_Y X`
   obtain ⟨e, hefst, hesnd⟩ :
-      ∃ e : pullback g₁ (pullback.fst g₀ f) ≅ pullback (g₁ ≫ g₀) f,
+      ∃ e : Limits.pullback g₁ (pullback.fst g₀ f) ≅ Limits.pullback (g₁ ≫ g₀) f,
         e.inv ≫ pullback.fst g₁ (pullback.fst g₀ f) = pullback.fst (g₁ ≫ g₀) f ∧
           e.inv ≫ pullback.snd g₁ (pullback.fst g₀ f) ≫ pullback.snd g₀ f =
             pullback.snd (g₁ ≫ g₀) f :=
@@ -271,11 +274,11 @@ theorem exists_etale_decomposition_isFinite_point_of_isQuasiFiniteAt
     isOpenSubspace_preimage B S hS e.inv V hQ hR hVo,
     isClosedSubspace_preimage B S hS e.inv V hQ hR hVc, ?_, ?_, ?_, ?_⟩
   · have hpre : W.preimage e.inv ⊔ V.preimage e.inv = (W ⊔ V).preimage e.inv := rfl
-    have htop : (⊤ : Subfunctor (pullback g₁ (pullback.fst g₀ f))).preimage e.inv = ⊤ := rfl
-    rw [hpre, Subfunctor.preimage_sheafify, hsup, htop]
+    have htop : (⊤ : Subfunctor (Limits.pullback g₁ (pullback.fst g₀ f))).preimage e.inv = ⊤ := rfl
+    rw [hpre, CategoryTheory.Subfunctor.preimage_sheafify, hsup, htop]
   · have hpre : W.preimage e.inv ⊓ V.preimage e.inv = (W ⊓ V).preimage e.inv := rfl
-    have hbot : (⊥ : Subfunctor (pullback g₁ (pullback.fst g₀ f))).preimage e.inv = ⊥ := rfl
-    rw [hpre, hinf, ← Subfunctor.preimage_sheafify, hbot]
+    have hbot : (⊥ : Subfunctor (Limits.pullback g₁ (pullback.fst g₀ f))).preimage e.inv = ⊥ := rfl
+    rw [hpre, hinf, ← CategoryTheory.Subfunctor.preimage_sheafify, hbot]
   · have hcomm : V.fromPreimage e.inv ≫ V.ι ≫ pullback.fst g₁ (pullback.fst g₀ f) =
         ((V.preimage e.inv).ι ≫ pullback.fst (g₁ ≫ g₀) f) ≫ 𝟙 (yoneda.obj U₁) := by
       rw [Category.comp_id, Subfunctor.fromPreimage_ι_assoc, hefst]
@@ -295,3 +298,4 @@ theorem exists_etale_decomposition_isFinite_point_of_isQuasiFiniteAt
 end AlgebraicGeometry.Space
 
 end
+end Stacks

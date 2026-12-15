@@ -73,9 +73,10 @@ then `𝐏(V)` could not have larger dimension at `x` than `X` does.
 * [Stacks Project, Tag 04DG](https://stacks.math.columbia.edu/tag/04DG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
 
@@ -201,7 +202,7 @@ public theorem conormal_ne_bot [FiniteDimensional k V] [Nontrivial V] (n : ℕ)
 
 /-- A nonempty space whose dimension is less than a natural number `n` has as its dimension a
 natural number less than `n`. -/
-public theorem _root_.exists_nat_topologicalKrullDim_eq_of_lt {T : Type*} [TopologicalSpace T]
+public theorem _root_.Stacks.exists_nat_topologicalKrullDim_eq_of_lt {T : Type*} [TopologicalSpace T]
     [Nonempty T] {n : ℕ} (h : topologicalKrullDim T < (n : WithBot ℕ∞)) :
     ∃ d : ℕ, topologicalKrullDim T = (d : WithBot ℕ∞) ∧ d < n := by
   have hbot : topologicalKrullDim T ≠ ⊥ := fun hb =>
@@ -218,8 +219,8 @@ surjective closed immersion into a reduced scheme is an isomorphism; a proper cl
 irreducible space is nowhere dense, and a nowhere dense closed subset of a finite-dimensional
 Noetherian space has smaller dimension. -/
 @[ega "IV 5.2.4" "special case"]
-public theorem _root_.AlgebraicGeometry.IsClosedImmersion.topologicalKrullDim_lt
-    {Y W : Scheme.{u}} (f : Y ⟶ W) [IsClosedImmersion f] [IsReduced W] [IrreducibleSpace W]
+public theorem _root_.Stacks.AlgebraicGeometry.IsClosedImmersion.topologicalKrullDim_lt
+    {Y W : Scheme.{u}} (f : Y ⟶ W) [IsClosedImmersion f] [AlgebraicGeometry.IsReduced W] [IrreducibleSpace W]
     [NoetherianSpace W] (hf : ¬ IsIso f) (hfin : topologicalKrullDim W ≠ ⊤) :
     topologicalKrullDim Y < topologicalKrullDim W := by
   have hclosed : IsClosed (Set.range f.base) := f.isClosedEmbedding.isClosed_range
@@ -234,7 +235,7 @@ public theorem _root_.AlgebraicGeometry.IsClosedImmersion.topologicalKrullDim_lt
     exact (closure_mono interior_subset).trans hclosed.closure_subset
   rw [IsHomeomorph.topologicalKrullDim_eq _
     f.isClosedEmbedding.isEmbedding.toHomeomorph.isHomeomorph]
-  exact hnd.topologicalKrullDim_lt hclosed inferInstance hfin
+  exact (IsNowhereDense.topologicalKrullDim_lt hnd hclosed inferInstance hfin)
 
 /-- The hyperplane of degree-one forms vanishing at a closed point of `𝐏(V)` is nonzero as soon
 as `V` has dimension at least two. -/
@@ -361,12 +362,12 @@ public theorem exists_isOpen_isFinite_unramifiedAt_projection_restrict
   obtain ⟨n, hV⟩ : ∃ n, Module.finrank k V = n + 1 :=
     ⟨Module.finrank k V - 1, by have := Module.finrank_pos (R := k) (M := V); omega⟩
   have hx'c := isClosed_singleton_base i x hxc
-  have : IsReduced (projectiveSpaceOfModule k V) := isReduced_projectiveSpaceOfModule k V
+  have : AlgebraicGeometry.IsReduced (projectiveSpaceOfModule k V) := isReduced_projectiveSpaceOfModule k V
   have : IsLocallyNoetherian (projectiveSpaceOfModule k V) :=
     LocallyOfFiniteType.isLocallyNoetherian (projectiveSpaceOfModuleToSpec k V)
   have : CompactSpace (projectiveSpaceOfModule k V) :=
     QuasiCompact.compactSpace_of_compactSpace (projectiveSpaceOfModuleToSpec k V)
-  have : IsNoetherian (projectiveSpaceOfModule k V) := {}
+  have : AlgebraicGeometry.IsNoetherian (projectiveSpaceOfModule k V) := {}
   have hPdim := topologicalKrullDim_projectiveSpaceOfModule_of_finrank_eq hV
   have hdim : topologicalKrullDim X < (n : WithBot ℕ∞) := by
     rw [← hPdim]
@@ -665,3 +666,4 @@ end Core
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

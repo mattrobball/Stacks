@@ -104,11 +104,11 @@ written out.
 
 @[expose] public noncomputable section
 
-attribute [local implicit_reducible] PresheafOfModules.tensorObj
+attribute [local implicit_reducible] Stacks.PresheafOfModules.tensorObj
   Stacks.SheafOfModules.Tensor.ringSheaf
 
 open CategoryTheory AlgebraicGeometry TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.RingedSpace
 open PresheafOfModules (Hom)
 open scoped TensorProduct
@@ -279,11 +279,11 @@ theorem comparisonTranspose_comp_structureUnitorRight
     (PresheafOfModules.tensorObj_hom_ext fun U x y => ?_)
   have key : ∀ (x : ToType (A.val.obj U)) (y : ToType ((structureModule X).val.obj U)),
       Hom.app (structureUnitorRight ((pullbackFunctor f).obj A)).hom.val
-          ((opensMap f).op.obj U)
+          ((RingedSpaceModuleAdjunction.opensMap f).op.obj U)
           (Hom.app (((Functor.uncurry.obj
             (Stacks.SheafOfModules.Tensor.sheafTensor.{u', u', u', u', u'} Z.sheaf))).map
               (𝟙 ((pullbackFunctor f).obj A) ×ₘ pullbackStructureComparison f)).val
-            ((opensMap f).op.obj U)
+            ((RingedSpaceModuleAdjunction.opensMap f).op.obj U)
             (Hom.app (comparisonTranspose f A (structureModule X)).val U
               (Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction X.sheaf).unit.app
                 (PresheafOfModules.tensorObj (O := (X).presheaf) (A).val ((structureModule X)).val))
@@ -300,29 +300,29 @@ theorem comparisonTranspose_comp_structureUnitorRight
             U (x ⊗ₜ y))
         = Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction Z.sheaf).unit.app
             (PresheafOfModules.tensorObj (O := (Z).presheaf) (((pullbackFunctor f).obj A)).val
-              (((pullbackFunctor f).obj (structureModule X))).val)) ((opensMap f).op.obj U)
+              (((pullbackFunctor f).obj (structureModule X))).val)) ((RingedSpaceModuleAdjunction.opensMap f).op.obj U)
             (pullbackUnit f A U x ⊗ₜ pullbackUnit f (structureModule X) U y) :=
       comparisonTranspose_unit_tmul f A (structureModule X) U x y
     have a2 : Hom.app (((Functor.uncurry.obj
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u', u', u', u', u'} Z.sheaf))).map
             (𝟙 ((pullbackFunctor f).obj A) ×ₘ pullbackStructureComparison f)).val
-          ((opensMap f).op.obj U)
+          ((RingedSpaceModuleAdjunction.opensMap f).op.obj U)
           (Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction Z.sheaf).unit.app
             (PresheafOfModules.tensorObj (O := (Z).presheaf) (((pullbackFunctor f).obj A)).val
-              (((pullbackFunctor f).obj (structureModule X))).val)) ((opensMap f).op.obj U)
+              (((pullbackFunctor f).obj (structureModule X))).val)) ((RingedSpaceModuleAdjunction.opensMap f).op.obj U)
             (pullbackUnit f A U x ⊗ₜ pullbackUnit f (structureModule X) U y))
         = Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction Z.sheaf).unit.app
             (PresheafOfModules.tensorObj (O := (Z).presheaf) (((pullbackFunctor f).obj A)).val
               ((structureModule Z)).val))
-            ((opensMap f).op.obj U)
+            ((RingedSpaceModuleAdjunction.opensMap f).op.obj U)
             (pullbackUnit f A U x ⊗ₜ
-              Hom.app (pullbackStructureComparison f).val ((opensMap f).op.obj U)
+              Hom.app (pullbackStructureComparison f).val ((RingedSpaceModuleAdjunction.opensMap f).op.obj U)
                 (pullbackUnit f (structureModule X) U y)) :=
       tensorSheaf_map_unit_tmul Z (𝟙 ((pullbackFunctor f).obj A))
-        (pullbackStructureComparison f) ((opensMap f).op.obj U) _ _
+        (pullbackStructureComparison f) ((RingedSpaceModuleAdjunction.opensMap f).op.obj U) _ _
     have a3 := structureUnitorRight_tensorSheafUnit_tmul ((pullbackFunctor f).obj A)
-      ((opensMap f).op.obj U) (sharp f U y) (pullbackUnit f A U x)
-      (Hom.app (pullbackStructureComparison f).val ((opensMap f).op.obj U)
+      ((RingedSpaceModuleAdjunction.opensMap f).op.obj U) (sharp f U y) (pullbackUnit f A U x)
+      (Hom.app (pullbackStructureComparison f).val ((RingedSpaceModuleAdjunction.opensMap f).op.obj U)
         (pullbackUnit f (structureModule X) U y))
       (pullbackStructureComparison_pullbackUnit f U y)
     have a4 := structureUnitorRight_tensorSheafUnit_tmul A U
@@ -397,7 +397,7 @@ theorem projectionFormulaMap_comp_structureUnitorRight
 /-- **`f^*𝒪_X ⟶ 𝒪_Z` is an isomorphism for an arbitrary morphism of ringed spaces**, because
 `Opens.map f` is final, being representably flat. -/
 instance isIso_pullbackStructureComparison : IsIso (pullbackStructureComparison f) := by
-  have : (opensMap f).Final := CategoryTheory.final_of_representablyFlat _
+  have : (RingedSpaceModuleAdjunction.opensMap f).Final := CategoryTheory.final_of_representablyFlat _
   exact inferInstanceAs (IsIso (SheafOfModules.pullbackObjUnitToUnit (structureSheafHom f)))
 
 /-- **The projection formula at `ℋ = 𝒪_X`, for an arbitrary morphism of ringed spaces and with

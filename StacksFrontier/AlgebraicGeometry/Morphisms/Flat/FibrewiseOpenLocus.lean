@@ -52,7 +52,7 @@ the inclusion of the subspace `Supp(F)`.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -62,11 +62,11 @@ namespace Stacks.Flatness
 the intermediate scheme, by base change along `Y_s ⟶ Y`. -/
 private theorem isFlatOverAt_fiber_of_isFlatOverAt {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
     (F : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) [F.IsQuasicoherent] (x : X)
-    (hf : IsFlatOverAt f.toLRSHom.toShHom F x) :
-    IsFlatOverAt (fiberHom f g (g (f x))).toLRSHom.toShHom
+    (hf : AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F x) :
+    AlgebraicGeometry.IsFlatOverAt (fiberHom f g (g (f x))).toLRSHom.toShHom
       ((modulePullback ((f ≫ g).fiberι (g (f x))).toLRSHom.toShHom).obj F)
       ((f ≫ g).asFiber x) :=
-  modulePullback_isFlatOverAt (isPullback_fiberHom f g (g (f x))).flip F ((f ≫ g).asFiber x)
+  AlgebraicGeometry.modulePullback_isFlatOverAt (isPullback_fiberHom f g (g (f x))).flip F ((f ≫ g).asFiber x)
     (((f ≫ g).fiberι_asFiber x).symm ▸ hf)
 
 /-- **Stacks Project, Tag 05VI.** The set of points of the support of `F` at which both
@@ -78,8 +78,8 @@ public theorem setOf_isFlatOverBaseAndFiberAt_and_isFlatOverIntermediateAt {X Y 
     [LocallyOfFinitePresentation (f ≫ g)] [F.IsFinitePresentation] [LocallyOfFiniteType g] :
     {x : SheafOfModules.supp F |
         IsFlatOverBaseAndFiberAt f g F x.val ∧ IsFlatOverIntermediateAt f g F x.val} =
-      Subtype.val ⁻¹' ({x : X | IsFlatOverAt (f ≫ g).toLRSHom.toShHom F x} ∩
-        {x : X | IsFlatOverAt f.toLRSHom.toShHom F x}) := by
+      Subtype.val ⁻¹' ({x : X | AlgebraicGeometry.IsFlatOverAt (f ≫ g).toLRSHom.toShHom F x} ∩
+        {x : X | AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F x}) := by
   ext x
   refine ⟨fun h => ⟨h.1.1, h.2.2⟩, fun h => ?_⟩
   have h₁ : IsFlatOverBaseAndFiberAt f g F x.val :=
@@ -97,13 +97,13 @@ public theorem isOpen_isFlatOverBaseAndFiberAt {X Y S : Scheme.{u}}
     IsOpen {x : SheafOfModules.supp F |
       IsFlatOverBaseAndFiberAt f g F x.val ∧ IsFlatOverIntermediateAt f g F x.val} := by
   have hqc : F.IsQuasicoherent := inferInstance
-  have hbase : IsOpen {x : X | IsFlatOverAt (f ≫ g).toLRSHom.toShHom F x} := by
+  have hbase : IsOpen {x : X | AlgebraicGeometry.IsFlatOverAt (f ≫ g).toLRSHom.toShHom F x} := by
     let F₀ : X.Modules := F
     have : F₀.IsQuasicoherent := hqc
     have : F₀.IsFinitePresentation := ‹F.IsFinitePresentation›
-    exact isOpen_setOf_flatOverAt (f ≫ g) F₀
-  have hinter : IsOpen {x : X | IsFlatOverAt f.toLRSHom.toShHom F x} :=
-    isOpen_setOf_isFlatOverAt_of_locallyOfFiniteType f g F
+    exact AlgebraicGeometry.isOpen_setOf_flatOverAt (f ≫ g) F₀
+  have hinter : IsOpen {x : X | AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F x} :=
+    AlgebraicGeometry.isOpen_setOf_isFlatOverAt_of_locallyOfFiniteType f g F
   rw [setOf_isFlatOverBaseAndFiberAt_and_isFlatOverIntermediateAt f g F]
   exact (hbase.inter hinter).preimage continuous_subtypeVal
 

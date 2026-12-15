@@ -62,24 +62,24 @@ attribute [local instance] HasDerivedCategory.standard
 module on projective `n`-space over an affine base vanishes in every degree outside `0, …, n`. -/
 @[stacks 01YS "assertion (2)", ega "III 2.2.2" "(ii), P^n case"]
 theorem isZero_cohomology_of_lt_zero_or_dim_lt (n : ℕ) (S : Scheme.{u}) [IsAffine S]
-    (F : (projectiveSpaceOver n S).Modules) [F.IsQuasicoherent] (i : ℤ)
+    (F : (AlgebraicGeometry.projectiveSpaceOver n S).Modules) [F.IsQuasicoherent] (i : ℤ)
     (hi : i < 0 ∨ (n : ℤ) < i) :
-    IsZero (((sectionsFunctor (projectiveSpaceOver n S) ⊤).rightDerivedPlus i).obj F) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (sectionsFunctor (AlgebraicGeometry.projectiveSpaceOver n S) ⊤) i)).obj F) := by
   rcases hi with hi | hi
   · exact Stacks.RightDerivedPlus.isZero_rightDerivedPlus_obj _ i hi F
   obtain ⟨k, rfl⟩ := Int.eq_ofNat_of_zero_le (show (0 : ℤ) ≤ i by omega)
   rw [Stacks.DerivedIndexing.isZero_rightDerivedPlus_obj_iff
-    (sectionsFunctor (projectiveSpaceOver n S) ⊤) rfl F]
-  have hAb : IsZero (((sectionsFunctor (projectiveSpaceOver n S) ⊤ ⋙
-      forget₂ (ModuleCat.{u} Γ(projectiveSpaceOver n S, ⊤))
+    (sectionsFunctor (AlgebraicGeometry.projectiveSpaceOver n S) ⊤) rfl F]
+  have hAb : IsZero (((sectionsFunctor (AlgebraicGeometry.projectiveSpaceOver n S) ⊤ ⋙
+      forget₂ (ModuleCat.{u} Γ(AlgebraicGeometry.projectiveSpaceOver n S, ⊤))
         AddCommGrpCat.{u}).rightDerived k).obj F) :=
     Stacks.Cohomology.AffineCover.isZero_cohomology_of_finite_affine_cover
-      (projectiveSpaceOver n S) (AlgebraicGeometry.ProjectiveSpace.standardOpen n S)
+      (AlgebraicGeometry.projectiveSpaceOver n S) (AlgebraicGeometry.ProjectiveSpace.standardOpen n S)
       (AlgebraicGeometry.ProjectiveSpace.isAffineOpen_standardOpen n S)
       (AlgebraicGeometry.ProjectiveSpace.iSup_standardOpen_eq_top n S) F k (by omega)
   exact ModuleCat.isZero_iff_subsingleton.mpr (AddCommGrpCat.subsingleton_of_isZero
-    (hAb.of_iso (((sectionsFunctor (projectiveSpaceOver n S) ⊤).rightDerivedCompIso
-      (forget₂ (ModuleCat.{u} Γ(projectiveSpaceOver n S, ⊤)) AddCommGrpCat.{u}) k).app F).symm))
+    (hAb.of_iso (((CategoryTheory.Functor.rightDerivedCompIso (sectionsFunctor (AlgebraicGeometry.projectiveSpaceOver n S) ⊤)
+      (forget₂ (ModuleCat.{u} Γ(AlgebraicGeometry.projectiveSpaceOver n S, ⊤)) AddCommGrpCat.{u}) k)).app F).symm))
 
 end Stacks.ProjectiveSpace.Cohomology
 

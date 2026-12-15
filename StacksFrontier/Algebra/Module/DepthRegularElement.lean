@@ -29,6 +29,7 @@ stated in `StacksFrontier/RingTheory/Depth/Nakayama.lean` and is not repeated he
 * [Stacks Project, Tag 00LK](https://stacks.math.columbia.edu/tag/00LK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open RingTheory.Sequence
@@ -49,3 +50,4 @@ public lemma Module.exists_mem_isSMulRegular_of_depth_ne_zero
       hc ⟨a, hrs.1 a (List.mem_cons_self ..), hreg⟩
 
 end
+end Stacks

@@ -36,6 +36,7 @@ and the cohomology of a lift is the lift of the cohomology, naturally
   is the isomorphism defined by the system of quotient maps.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
@@ -45,13 +46,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.Cohomology.SiteModules
 open scoped IsMulCommutative
 
 universe u w s t r v a
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Transport of the bounds along equivalences of towers -/
 
@@ -153,7 +155,7 @@ theorem exists_adicQuotient_iso (n : ℕ) {Q : SheafOfModules.{max s t r v} O} (
   have h1 : idealSmulHom O (mapIdealPow O φ I n) F ≫ q = 0 := by
     refine Sigma.hom_ext _ _ fun b => ?_
     rw [← Category.assoc, comp_zero]
-    change (Sigma.ι _ b ≫ Sigma.desc fun a => globalSmul O a.down.val F) ≫ q = 0
+    change (Sigma.ι _ b ≫ Limits.Sigma.desc fun a => globalSmul O a.down.val F) ≫ q = 0
     rw [Sigma.ι_comp_desc]
     exact globalSmul_comp_eq_zero_of_mem_map O φ q (I ^ n) hq b.down.property
   let k₁ : adicQuotient O φ I F n ⟶ Q := cokernel.desc _ q h1
@@ -285,26 +287,26 @@ end SiteAdicCohomology
 
 section SpaceLift
 
-variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (Spec (.of A))}
-  (X : AlgebraicSpaces B (Spec (.of A)) hA)
+variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
+  (X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA)
 
 /-- The universe lift of the sections, `Modules.{u, u} ⥤ Modules.{u, max (u + 1) w}`. -/
 abbrev moduleLiftFunctor :=
   SheafOfModules.uliftForPresentationFunctor.{u + 1, u, u, u, max (u + 1) w}
     (R := Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B (Spec (.of A)) hA X.obj X.property).O)
+      (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property).O)
 
 /-- The universe lift commutes with multiplication by global functions. -/
 theorem moduleLiftFunctor_map_globalSmul
     (a : ↥(GlobalSectionRing (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B (Spec (.of A)) hA X.obj X.property).O)))
-    (M : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property) :
+      (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property).O)))
+    (M : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property) :
     (moduleLiftFunctor.{u, w} X).map (globalSmul _ a M) =
       globalSmul _ a ((moduleLiftFunctor.{u, w} X).obj M) := by
   ext U x
   rfl
 
-variable (M : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property) (J : Ideal A)
+variable (M : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property) (J : Ideal A)
 
 /-- After the universe lift, multiplication by `φ(a)` with `a ∈ J` composed with the lift of the
 quotient map `M ⟶ M / J M` is zero. -/
@@ -320,9 +322,9 @@ theorem moduleLiftFunctor_globalSmul_comp_idealQuotientπ {a : A} (ha : a ∈ J)
 theorem preservesColimitsOfSize_moduleLiftFunctor :
     PreservesColimitsOfSize.{u, u} (moduleLiftFunctor.{u, w} X) := by
   have := site_hasSheafify_addCommGrp.{u + 1, u, w}
-    (J := (smallEtaleRingedSite B (Spec (.of A)) hA X.obj X.property).J)
+    (J := (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property).J)
   have := site_wEqualsLocallyBijective_addCommGrp.{u + 1, u, w}
-    (J := (smallEtaleRingedSite B (Spec (.of A)) hA X.obj X.property).J)
+    (J := (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property).J)
   exact SheafOfModules.preservesColimitsOfSize_uliftForPresentationFunctor.{u + 1, u, u, u,
     max (u + 1) w}
 
@@ -342,7 +344,7 @@ theorem epi_moduleLiftFunctor_map_idealQuotientπ :
 /-- A morphism out of the universe lift of `M` which kills multiplication by the functions `φ(a)`,
 `a ∈ J`, factors through the universe lift of the quotient map `M ⟶ M / J M`. -/
 theorem exists_moduleLiftFunctor_map_idealQuotientπ_comp
-    {T : Modules.{u, max (u + 1) w} B (Spec (.of A)) hA X.obj X.property}
+    {T : Modules.{u, max (u + 1) w} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property}
     (h : (moduleLiftFunctor.{u, w} X).obj M ⟶ T)
     (hh : ∀ a ∈ J, globalSmul _ (baseRingHom A B hA X.obj X.property a)
       ((moduleLiftFunctor.{u, w} X).obj M) ≫ h = 0) :
@@ -371,8 +373,8 @@ theorem exists_moduleLiftFunctor_map_idealQuotientπ_comp
 /-- **Stacks 08AY, clauses (1) and (3), for a module that is the universe lift of one at the
 universe of the structure rings**, transported from the bounds of the latter. -/
 theorem isAdicCohomologyBound_of_moduleLift
-    (F : Modules.{u, max (u + 1) w} B (Spec (.of A)) hA X.obj X.property)
-    (M : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property)
+    (F : Modules.{u, max (u + 1) w} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property)
+    (M : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property)
     (e : (moduleLiftFunctor.{u, w} X).obj M ≅ F) (I : Ideal A) (p c : ℕ)
     (h1 : ∀ n : ℕ,
         c ≤ n → LinearMap.ker (adicCohomologyProj (baseRingHom A B hA X.obj X.property) M I p n) ≤
@@ -382,17 +384,17 @@ theorem isAdicCohomologyBound_of_moduleLift
           LinearMap.range (adicCohomologyProj (baseRingHom A B hA X.obj X.property) M I p n)) :
     SiteAdicCohomology.IsAdicCohomologyBound.{u + 1, u, u, max (u + 1) w}
       (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B (Spec (.of A)) hA X.obj X.property).O)
+          (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property).O)
       (baseRingHom A B hA X.obj X.property) I F p c := by
-  have := enoughInjectives_modules B (Spec (.of A)) hA X.obj X.property
-  have := hasSeparator_modules_ringUniverse B (Spec (.of A)) hA X.obj X.property
+  have := enoughInjectives_modules B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property
+  have := hasSeparator_modules_ringUniverse B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property
   have := site_hasSheafify_addCommGrp.{u + 1, u, w}
-    (J := (smallEtaleRingedSite B (Spec (.of A)) hA X.obj X.property).J)
+    (J := (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property).J)
   have := site_wEqualsLocallyBijective_addCommGrp.{u + 1, u, w}
-    (J := (smallEtaleRingedSite B (Spec (.of A)) hA X.obj X.property).J)
+    (J := (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property).J)
   have := moduleSheavesEnoughInjectives.{u + 1, u, u, w}
     (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of A)) hA X.obj X.property).O)
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property).O)
   exact SiteAdicCohomology.isAdicCohomologyBound_of_uliftForPresentation _
     (baseRingHom A B hA X.obj X.property) I F p c M
     (fun n => idealQuotient (baseRingHom A B hA X.obj X.property) M (I ^ n))
@@ -417,7 +419,7 @@ open SiteAdicCohomology
 /-- The structure morphism of Situation 08AV is the morphism to the terminal object, so it is
 proper in the form [Stacks, Tag 08AX] and the bounds of this file take. -/
 theorem isProper_toBase (S : FormalFunctionsSituation.{u, max (u + 1) w}) :
-    IsProper S.site (Spec (.of S.ring)) S.containsBase
+    IsProper S.site (AlgebraicGeometry.Spec (.of S.ring)) S.containsBase
       ((isTerminal_yoneda_obj_base S.site _ S.containsBase).from S.space.obj) := by
   have h : (isTerminal_yoneda_obj_base S.site _ S.containsBase).from S.space.obj =
       S.structureMorphism := (isTerminal_yoneda_obj_base _ _ _).hom_ext _ _
@@ -434,7 +436,7 @@ situation, transported by
 theorem exists_is08AYBound (S : FormalFunctionsSituation.{u, max (u + 1) w}) (p : ℕ) :
     ∃ c, Is08AYBound S p c := by
   obtain ⟨M, hM, ⟨e⟩⟩ := exists_iso_uliftForPresentation_of_isCoherent.{u, w} S.site
-    (Spec (.of S.ring)) S.containsBase S.space.obj S.space.property S.coefficients
+    (AlgebraicGeometry.Spec (.of S.ring)) S.containsBase S.space.obj S.space.property S.coefficients
   have := hM
   obtain ⟨c, h1, h3⟩ := exists_adicCohomology_bounds S.space (isProper_toBase S) M S.ideal p
   exact ⟨c, isAdicCohomologyBound_of_moduleLift.{u, w} S.space S.coefficients M e S.ideal p c h1 h3⟩
@@ -463,3 +465,4 @@ end FormalFunctionsSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

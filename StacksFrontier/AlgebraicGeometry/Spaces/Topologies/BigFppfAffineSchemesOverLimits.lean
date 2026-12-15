@@ -31,15 +31,17 @@ the algebraic space represented by an affine scheme `V₀`, the affine schemes o
   over such an object `V` are finitary extensive.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S)
 
 attribute [local instance] BigFppfSite.hasPullbacks_schemes
 
@@ -49,7 +51,7 @@ instance hasFiniteLimits_schemes : HasFiniteLimits T.schemeSite.Schemes :=
 
 /-- The property of a scheme over `Ŵ` that its underlying scheme is affine. -/
 def isAffineOverScheme (Ŵ : T.Schemes) : ObjectProperty (Over Ŵ) :=
-  fun Y ↦ IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj Y.left)
+  fun Y ↦ AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj Y.left)
 
 variable {T}
 
@@ -63,9 +65,9 @@ instance isAffineOverScheme_isClosedUnderIsomorphisms (Ŵ : T.Schemes) :
 /-- A fibre product of affine schemes over `Ŵ` is affine. -/
 lemma isAffineOverScheme_pullback {Ŵ : T.Schemes} {Y₀ Y₁ Y₂ : Over Ŵ} (f : Y₁ ⟶ Y₀)
     (g : Y₂ ⟶ Y₀) (h₀ : isAffineOverScheme T Ŵ Y₀) (h₁ : isAffineOverScheme T Ŵ Y₁)
-    (h₂ : isAffineOverScheme T Ŵ Y₂) : isAffineOverScheme T Ŵ (pullback f g) := by
+    (h₂ : isAffineOverScheme T Ŵ Y₂) : isAffineOverScheme T Ŵ (Limits.pullback f g) := by
   have key {Y : Over Ŵ} (h : isAffineOverScheme T Ŵ Y) :
-      IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj ((Over.forget Ŵ).obj Y)) :=
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj ((Over.forget Ŵ).obj Y)) :=
     h
   have := key h₀
   have := key h₁
@@ -89,7 +91,7 @@ instance isAffineOverScheme_isClosedUnderFiniteCoproducts (Ŵ : T.Schemes) :
   refine .of_isClosedUnderColimitsOfShape fun J _ ↦ .mk' ?_
   rintro _ ⟨F, hF⟩
   let G := Over.forget Ŵ ⋙ BigFppfOver.toScheme T.schemeSite S T.scheme_mem
-  have : ∀ j, IsAffine ((F ⋙ G).obj ⟨j⟩) := fun j => hF ⟨j⟩
+  have : ∀ j, AlgebraicGeometry.IsAffine ((F ⋙ G).obj ⟨j⟩) := fun j => hF ⟨j⟩
   have e : G.obj (colimit F) ≅ ∐ fun j => (F ⋙ G).obj ⟨j⟩ :=
     preservesColimitIso G F ≪≫ HasColimit.isoOfNatIso (Discrete.natIsoFunctor (F := F ⋙ G))
   exact .of_isIso e.hom
@@ -109,7 +111,7 @@ instance finitaryExtensive_isAffineOverScheme (Ŵ : T.Schemes) :
 
 /-- The identity of an affine scheme `Ŵ` is a terminal affine scheme over `Ŵ`. -/
 noncomputable def isTerminalAffineOverScheme {Ŵ : T.Schemes}
-    (hŴ : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj Ŵ)) :
+    (hŴ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj Ŵ)) :
     IsTerminal (⟨Over.mk (𝟙 Ŵ), hŴ⟩ : (isAffineOverScheme T Ŵ).FullSubcategory) :=
   IsTerminal.ofUniqueHom (fun Y => ObjectProperty.homMk (Over.homMk Y.obj.hom))
     (fun Y f => ObjectProperty.hom_ext _ (Over.OverMorphism.ext (by
@@ -117,7 +119,7 @@ noncomputable def isTerminalAffineOverScheme {Ŵ : T.Schemes}
 
 /-- The affine schemes over an affine scheme `Ŵ` have finite limits. -/
 instance hasFiniteLimits_isAffineOverScheme {Ŵ : T.Schemes}
-    [hŴ : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj Ŵ)] :
+    [hŴ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj Ŵ)] :
     HasFiniteLimits (isAffineOverScheme T Ŵ).FullSubcategory :=
   haveI : HasTerminal (isAffineOverScheme T Ŵ).FullSubcategory :=
     (isTerminalAffineOverScheme hŴ).hasTerminal
@@ -167,7 +169,7 @@ instance toAffineOverScheme_isEquivalence : (toAffineOverScheme V₀ e).IsEquiva
 include e in
 /-- The affine schemes over an object identified with an affine scheme have finite limits. -/
 theorem hasFiniteLimits
-    (hV₀ : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj V₀)) :
+    (hV₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj V₀)) :
     HasFiniteLimits (AffineSchemesOver T V) :=
   ⟨fun _ _ _ => Adjunction.hasLimitsOfShape_of_equivalence (toAffineOverScheme V₀ e)⟩
 
@@ -175,7 +177,7 @@ include e in
 /-- **The affine schemes over an object identified with an affine scheme are finitary
 extensive.** -/
 theorem finitaryExtensive
-    (hV₀ : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj V₀)) :
+    (hV₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj V₀)) :
     FinitaryExtensive (AffineSchemesOver T V) :=
   have := hasFiniteLimits V₀ e hV₀
   have : HasFiniteCoproducts (AffineSchemesOver T V) :=
@@ -187,3 +189,4 @@ end AffineSchemesOver
 end AlgebraicGeometry.BigFppfSpaceSite
 
 end
+end Stacks

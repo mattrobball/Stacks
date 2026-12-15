@@ -77,7 +77,7 @@ namespace Stacks.LocalCohomology
 /-- **Every open of `Spec A` is the complement of the zero locus of an ideal.** The complement of
 the open is closed, hence the zero locus of its vanishing ideal. -/
 theorem exists_eq_zeroLocusCompl (R : CommRingCat.{u}) (V : (Spec R).Opens) :
-    ∃ I : Ideal (ToType R), V = zeroLocusCompl I := by
+    ∃ I : Ideal (ToType R), V = AlgebraicGeometry.zeroLocusCompl I := by
   obtain ⟨I, hI⟩ := (PrimeSpectrum.isClosed_iff_zeroLocus_ideal
       ((V : Set (Spec R))ᶜ)).mp (isClosed_compl_iff.mpr V.isOpen)
   exact ⟨I, TopologicalSpace.Opens.ext ((compl_compl _).symm.trans (congrArg compl hI))⟩
@@ -85,7 +85,7 @@ theorem exists_eq_zeroLocusCompl (R : CommRingCat.{u}) (V : (Spec R).Opens) :
 /-- **The preimage of the complement of a zero locus is the complement of the zero locus of the
 extended ideal.** -/
 theorem preimage_zeroLocusCompl {R S : CommRingCat.{u}} (f : R ⟶ S) (I : Ideal (ToType R)) :
-    Spec.map f ⁻¹ᵁ zeroLocusCompl I = zeroLocusCompl (I.map f.hom) := by
+    Spec.map f ⁻¹ᵁ AlgebraicGeometry.zeroLocusCompl I = AlgebraicGeometry.zeroLocusCompl (I.map f.hom) := by
   have h1 : PrimeSpectrum.comap f.hom ⁻¹' (PrimeSpectrum.zeroLocus (I : Set (ToType R))) =
       PrimeSpectrum.zeroLocus ((I.map f.hom : Ideal (ToType S)) : Set (ToType S)) :=
     (PrimeSpectrum.preimage_comap_zeroLocus f.hom _).trans
@@ -98,23 +98,23 @@ theorem preimage_zeroLocusCompl {R S : CommRingCat.{u}} (f : R ⟶ S) (I : Ideal
 `Ã` is `𝒪_{Spec A}` and the zeroth right derived functor of the left exact direct image is the
 direct image itself. -/
 private def rightDerivedZeroTildeSelfIso (R : CommRingCat.{u}) (I : Ideal (ToType R)) :
-    (((Scheme.Modules.pushforward (zeroLocusCompl I).ι).rightDerived 0).obj
-        ((tilde (ModuleCat.of (ToType R) (ToType R))).restrict (zeroLocusCompl I).ι)) ≅
-      (Scheme.Modules.pushforward (zeroLocusCompl I).ι).obj
-        (SheafOfModules.unit (zeroLocusCompl I).toScheme.ringCatSheaf) :=
-  ((Scheme.Modules.pushforward (zeroLocusCompl I).ι).rightDerived 0).mapIso
+    (((Scheme.Modules.pushforward (AlgebraicGeometry.zeroLocusCompl I).ι).rightDerived 0).obj
+        ((tilde (ModuleCat.of (ToType R) (ToType R))).restrict (AlgebraicGeometry.zeroLocusCompl I).ι)) ≅
+      (Scheme.Modules.pushforward (AlgebraicGeometry.zeroLocusCompl I).ι).obj
+        (SheafOfModules.unit (AlgebraicGeometry.zeroLocusCompl I).toScheme.ringCatSheaf) :=
+  ((Scheme.Modules.pushforward (AlgebraicGeometry.zeroLocusCompl I).ι).rightDerived 0).mapIso
       (tildeSelfRestrictUnitIso I) ≪≫
     (Functor.rightDerivedZeroIsoSelf
-      (Scheme.Modules.pushforward (zeroLocusCompl I).ι)).app _
+      (Scheme.Modules.pushforward (AlgebraicGeometry.zeroLocusCompl I).ι)).app _
 
 /-- Coherence of `R⁰j_*(Ã|_U)` is coherence of `j_*𝒪_U`. -/
 private theorem isCoherent_rightDerivedZero_tildeSelf_iff (R : CommRingCat.{u})
     (I : Ideal (ToType R)) :
-    (((Scheme.Modules.pushforward (zeroLocusCompl I).ι).rightDerived 0).obj
+    (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward (AlgebraicGeometry.zeroLocusCompl I).ι).rightDerived 0).obj
         ((tilde (ModuleCat.of (ToType R) (ToType R))).restrict
-          (zeroLocusCompl I).ι)).IsCoherent ↔
-      ((Scheme.Modules.pushforward (zeroLocusCompl I).ι).obj
-        (SheafOfModules.unit (zeroLocusCompl I).toScheme.ringCatSheaf)).IsCoherent :=
+          (AlgebraicGeometry.zeroLocusCompl I).ι))) ↔
+      (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (AlgebraicGeometry.zeroLocusCompl I).ι).obj
+        (SheafOfModules.unit (AlgebraicGeometry.zeroLocusCompl I).toScheme.ringCatSheaf))) :=
   ⟨fun h => by
     have := h
     exact Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso
@@ -127,9 +127,9 @@ private theorem isCoherent_rightDerivedZero_tildeSelf_iff (R : CommRingCat.{u})
 /-- Finiteness of the sections over `U = Spec A ∖ V(I)` is coherence of `j_*𝒪_U`. -/
 private theorem module_finite_sections_zeroLocusCompl_iff_isCoherent (R : CommRingCat.{u})
     [IsNoetherianRing R] (I : Ideal (ToType R)) :
-    Module.Finite (ToType R) Γ(Spec R, zeroLocusCompl I) ↔
-      ((Scheme.Modules.pushforward (zeroLocusCompl I).ι).obj
-        (SheafOfModules.unit (zeroLocusCompl I).toScheme.ringCatSheaf)).IsCoherent :=
+    Module.Finite (ToType R) Γ(Spec R, AlgebraicGeometry.zeroLocusCompl I) ↔
+      (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (AlgebraicGeometry.zeroLocusCompl I).ι).obj
+        (SheafOfModules.unit (AlgebraicGeometry.zeroLocusCompl I).toScheme.ringCatSheaf))) :=
   ⟨isCoherent_pushforward_structureSheaf_of_module_finite_sections R _,
     module_finite_sections_of_isCoherent R _⟩
 
@@ -159,7 +159,7 @@ by its (b) ⟺ (c); and the two models of local cohomology agree over a Noetheri
 [Stacks, Tag 0955]. -/
 theorem module_finite_sections_zeroLocusCompl_iff (R : CommRingCat.{u}) [IsNoetherianRing R]
     (I : Ideal (ToType R)) :
-    Module.Finite (ToType R) Γ(Spec R, zeroLocusCompl I) ↔
+    Module.Finite (ToType R) Γ(Spec R, AlgebraicGeometry.zeroLocusCompl I) ↔
       Module.Finite (ToType R) (localCohomologyModule (ToType R) I
         (Ideal.fg_of_isNoetherianRing I) (ModuleCat.of (ToType R) (ToType R)) 1) := by
   have hfinA : Module.Finite R (ModuleCat.of (ToType R) (ToType R)) :=
@@ -238,14 +238,14 @@ may be *applied* at a concrete localization even though they cannot be *stated* 
 theorem isCoherent_pushforward_structureSheaf_of_forall_localization (R : CommRingCat.{u})
     [IsNoetherianRing R] (V : (Spec R).Opens)
     (h : ∀ p : PrimeSpectrum (ToType R),
-      ((Scheme.Modules.pushforward
+      (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward
           (Spec.map (CommRingCat.ofHom
               (algebraMap (ToType R) (Localization.AtPrime p.asIdeal))) ⁻¹ᵁ V).ι).obj
         (SheafOfModules.unit.{u} (Spec.map (CommRingCat.ofHom
             (algebraMap (ToType R) (Localization.AtPrime p.asIdeal))) ⁻¹ᵁ
-          V).toScheme.ringCatSheaf)).IsCoherent) :
-    ((Scheme.Modules.pushforward V.ι).obj
-      (SheafOfModules.unit.{u} V.toScheme.ringCatSheaf)).IsCoherent := by
+          V).toScheme.ringCatSheaf)))) :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward V.ι).obj
+      (SheafOfModules.unit.{u} V.toScheme.ringCatSheaf))) := by
   obtain ⟨I, rfl⟩ := exists_eq_zeroLocusCompl R V
   refine (module_finite_sections_zeroLocusCompl_iff_isCoherent R I).mp ?_
   rw [module_finite_sections_zeroLocusCompl_iff R I]

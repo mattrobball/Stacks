@@ -68,26 +68,28 @@ morphism, and the restriction to the open lying over `U` is the instance of inte
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace DescentDatum
 
 section BaseRestriction
 
-variable {S X : Scheme.{u}}
+variable {S X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The pullback of descent data along the restriction of `f : X ⟶ S` to an open `U ⊆ S`: the
 Cartesian square with vertical arrows `f` and `f ∣_ U` and horizontal arrows the open immersions
 `f^{-1}(U) ⟶ X` and `U ⟶ S`. -/
 def baseOpenPullbackFunctor (f : X ⟶ S) (U : S.Opens) :
-    DescentData.PullbackFunctor f (f ∣_ U) U.ι (f ⁻¹ᵁ U).ι (morphismRestrict_ι f U).symm :=
-  DescentData.pullbackFunctor f (f ∣_ U) U.ι (f ⁻¹ᵁ U).ι (morphismRestrict_ι f U).symm
+    DescentData.PullbackFunctor f (f ∣_ U) U.ι (f ⁻¹ᵁ U).ι (AlgebraicGeometry.morphismRestrict_ι f U).symm :=
+  DescentData.pullbackFunctor f (f ∣_ U) U.ι (f ⁻¹ᵁ U).ι (AlgebraicGeometry.morphismRestrict_ι f U).symm
 
 variable {f : X ⟶ S} (D : DescentDatum f) (U : S.Opens)
 
@@ -128,7 +130,7 @@ theorem restrictBaseOpenProj_comp_over_hom :
 immersion `W ⟶ V` and the restriction of `V ⟶ X` exhibit it as one. -/
 theorem isPullback_preimage_base_ι :
     IsPullback ((D.over.hom ≫ f) ⁻¹ᵁ U).ι (D.over.hom ∣_ (f ⁻¹ᵁ U)) D.over.hom (f ⁻¹ᵁ U).ι :=
-  (isPullback_morphismRestrict D.over.hom (f ⁻¹ᵁ U)).flip
+  (AlgebraicGeometry.isPullback_morphismRestrict D.over.hom (f ⁻¹ᵁ U)).flip
 
 /-- The identification of the open of `V` lying over `U` with the scheme carried by the
 base-restricted datum: both are fibre products of `V ⟶ X` along `f^{-1}(U) ⟶ X`. -/
@@ -146,8 +148,8 @@ lemma restrictBaseOpenIso_hom_comp_proj :
 
 /-- The structure morphism of the base-restricted datum is affine as soon as that of `D` is,
 being its base change along the open immersion `f^{-1}(U) ⟶ X`. -/
-theorem isAffineHom_restrictBaseOpen_over_hom [IsAffineHom D.over.hom] :
-    IsAffineHom (D.restrictBaseOpen U).over.hom :=
+theorem isAffineHom_restrictBaseOpen_over_hom [AlgebraicGeometry.IsAffineHom D.over.hom] :
+    AlgebraicGeometry.IsAffineHom (D.restrictBaseOpen U).over.hom :=
   MorphismProperty.of_isPullback (D.isPullback_restrictBaseOpenProj U) inferInstance
 
 /-! ### The gluing isomorphism of the base-restricted datum -/
@@ -233,12 +235,12 @@ theorem isPullback_restrictBaseOpenCompare :
       (pullback.snd ((D.restrictBaseOpen U).over.hom ≫ f ∣_ U) (f ∣_ U) ≫ (f ⁻¹ᵁ U).ι)
       (D'.over.hom ≫ f) f := by
   refine ((IsPullback.of_hasPullback ((D.restrictBaseOpen U).over.hom ≫ f ∣_ U)
-      (f ∣_ U)).flip.paste_horiz (isPullback_morphismRestrict f U).flip).flip.of_iso
+      (f ∣_ U)).flip.paste_horiz (AlgebraicGeometry.isPullback_morphismRestrict f U).flip).flip.of_iso
     (Iso.refl _) e.symm (Iso.refl _) (Iso.refl _) (by simp) (by simp) ?_ (by simp)
   simp only [Iso.refl_hom, Category.comp_id, Iso.symm_hom]
   calc ((D.restrictBaseOpen U).over.hom ≫ f ∣_ U) ≫ U.ι
       = (D.restrictBaseOpen U).over.hom ≫ (f ⁻¹ᵁ U).ι ≫ f := by
-        rw [Category.assoc, morphismRestrict_ι]
+        rw [Category.assoc, AlgebraicGeometry.morphismRestrict_ι]
     _ = (e.inv ≫ D'.over.hom) ≫ f := by
         rw [← Category.assoc, ← D.restrictBaseOpenCompare_inv_comp_over_hom U i e he]
     _ = e.inv ≫ D'.over.hom ≫ f := Category.assoc _ _ _
@@ -258,7 +260,7 @@ theorem restrictBaseOpenCompare_comp_homSourceMap :
 
 section Mono
 
-variable [IsOpenImmersion (i.hom ()).left]
+variable [AlgebraicGeometry.IsOpenImmersion (i.hom ()).left]
 
 include he in
 /-- **The gluing isomorphism of the open sub-datum, followed by the projection of `X ×_S W` to
@@ -304,7 +306,7 @@ def Descended.ofRestrictBaseOpenOfIso (Q : (D.restrictBaseOpen U).Descended) : D
   base := Over.mk (Q.base.hom ≫ U.ι)
   proj := e.hom ≫ Q.proj
   isPullback :=
-    ((Q.isPullback.flip.paste_vert (isPullback_morphismRestrict f U)).of_iso' e (Iso.refl _)
+    ((Q.isPullback.flip.paste_vert (AlgebraicGeometry.isPullback_morphismRestrict f U)).of_iso' e (Iso.refl _)
       (Iso.refl _) (Iso.refl _) (by simp)
       (by
         simp only [Iso.refl_hom, Category.comp_id]
@@ -339,19 +341,19 @@ to the case of an affine base.** If every descent datum with affine structure mo
 to a surjective, flat, quasi-compact morphism onto an *affine* base is effective, then so is
 every such datum over an arbitrary base. -/
 theorem isEffective_of_isAffineHom_of_affineBaseCase
-    {S X : Scheme.{u}} {f : X ⟶ S} [Surjective f] [Flat f] [QuasiCompact f]
-    (H : ∀ (S' X' : Scheme.{u}) (f' : X' ⟶ S') [IsAffine S'] [Surjective f'] [Flat f']
-      [QuasiCompact f'] (D' : DescentDatum f'), IsAffineHom (D'.obj ()).hom →
+    {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f]
+    (H : ∀ (S' X' : AlgebraicGeometry.Scheme.{u}) (f' : X' ⟶ S') [AlgebraicGeometry.IsAffine S'] [AlgebraicGeometry.Surjective f'] [AlgebraicGeometry.Flat f']
+      [AlgebraicGeometry.QuasiCompact f'] (D' : DescentDatum f'), AlgebraicGeometry.IsAffineHom (D'.obj ()).hom →
       DescentData.IsEffective D')
-    (D : DescentDatum f) (haff : IsAffineHom D.over.hom) :
+    (D : DescentDatum f) (haff : AlgebraicGeometry.IsAffineHom D.over.hom) :
     DescentData.IsEffective D := by
   have := haff
   refine isEffective_of_forall_exists_restrictOpen D fun v ↦ ?_
   obtain ⟨U, hU, hvU, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (X := S) (x := (D.over.hom ≫ f).base v) (U := ⊤) trivial
   refine ⟨(D.over.hom ≫ f) ⁻¹ᵁ U, D.isTransitionInvariant_preimage_base U, hvU, ?_⟩
-  have : IsAffine U.toScheme := hU
-  have : Surjective (f ∣_ U) := IsZariskiLocalAtTarget.restrict (P := @Surjective) ‹_› U
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
+  have : AlgebraicGeometry.Surjective (f ∣_ U) := AlgebraicGeometry.IsZariskiLocalAtTarget.restrict (P := @AlgebraicGeometry.Surjective) ‹_› U
   obtain ⟨Q⟩ := nonempty_descended_of_isEffective
     (H U.toScheme (f ⁻¹ᵁ U).toScheme (f ∣_ U) (D.restrictBaseOpen U)
       (D.isAffineHom_restrictBaseOpen_over_hom U))
@@ -362,3 +364,4 @@ end DescentDatum
 end AlgebraicGeometry
 
 end
+end Stacks

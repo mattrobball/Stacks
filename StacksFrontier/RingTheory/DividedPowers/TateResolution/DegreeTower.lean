@@ -54,9 +54,11 @@ embedding total.
 * [Stacks Project, Tag 09PN](https://stacks.math.columbia.edu/tag/09PN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe t u v w
 
@@ -182,3 +184,4 @@ public theorem towerComparison_injective (R : Type u) (P : Type v) [CommRing R] 
 end DividedPowers.TateResolution
 
 end
+end Stacks

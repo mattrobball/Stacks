@@ -67,9 +67,9 @@ theorem exists_isQuasiAffine_preimage_eq_preimage (hL : Stacks.Ample.IsAmple X L
     (t₁ t₂ t₃ : X₃ ⟶ X) (h₁₂₁ : σ₁₂ ≫ ρ₁ = t₁) (h₁₂₂ : σ₁₂ ≫ ρ₂ = t₂)
     (h₂₃₁ : σ₂₃ ≫ ρ₁ = t₂) (h₂₃₂ : σ₂₃ ≫ ρ₂ = t₃) (h₁₃₁ : σ₁₃ ≫ ρ₁ = t₁)
     (h₁₃₂ : σ₁₃ ≫ ρ₂ = t₃) (hk₁₂ : σ₁₂ ≫ k₁ = k₃) (hk₁₃ : σ₁₃ ≫ k₁ = k₃)
-    (hcoc : pullHom (F := modulePullbackPseudofunctor) κ.hom σ₁₂ t₁ t₂ h₁₂₁ h₁₂₂ ≫
-        pullHom (F := modulePullbackPseudofunctor) κ.hom σ₂₃ t₂ t₃ h₂₃₁ h₂₃₂ =
-      pullHom (F := modulePullbackPseudofunctor) κ.hom σ₁₃ t₁ t₃ h₁₃₁ h₁₃₂)
+    (hcoc : pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor) κ.hom σ₁₂ t₁ t₂ h₁₂₁ h₁₂₂ ≫
+        pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor) κ.hom σ₂₃ t₂ t₃ h₂₃₁ h₂₃₂ =
+      pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor) κ.hom σ₁₃ t₁ t₃ h₁₃₁ h₁₃₂)
     (x : X) :
     ∃ T : X.Opens, x ∈ T ∧ (T : Scheme.{u}).IsQuasiAffine ∧ ρ₁ ⁻¹ᵁ T = ρ₂ ⁻¹ᵁ T := by
   classical
@@ -88,11 +88,11 @@ theorem exists_isQuasiAffine_preimage_eq_preimage (hL : Stacks.Ample.IsAmple X L
         (Stacks.AmpleProjectiveImmersion.tensorPowerModule X L (d : ℤ)) ≅
       (Scheme.Modules.pullback ρ₂).obj
         (Stacks.AmpleProjectiveImmersion.tensorPowerModule X L (d : ℤ)) :=
-    Scheme.Modules.tensorPowerTransfer ρ₁ ρ₂ L κ d
-  have hcocd : pullHom (F := modulePullbackPseudofunctor) κd.hom σ₁₂ t₁ t₂ h₁₂₁ h₁₂₂ ≫
-        pullHom (F := modulePullbackPseudofunctor) κd.hom σ₂₃ t₂ t₃ h₂₃₁ h₂₃₂ =
-      pullHom (F := modulePullbackPseudofunctor) κd.hom σ₁₃ t₁ t₃ h₁₃₁ h₁₃₂ :=
-    Scheme.Modules.pullHom_tensorPowerTransfer_cocycle κ σ₁₂ σ₂₃ σ₁₃ t₁ t₂ t₃ h₁₂₁ h₁₂₂ h₂₃₁ h₂₃₂
+    AlgebraicGeometry.Scheme.Modules.tensorPowerTransfer ρ₁ ρ₂ L κ d
+  have hcocd : pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor) κd.hom σ₁₂ t₁ t₂ h₁₂₁ h₁₂₂ ≫
+        pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor) κd.hom σ₂₃ t₂ t₃ h₂₃₁ h₂₃₂ =
+      pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor) κd.hom σ₁₃ t₁ t₃ h₁₃₁ h₁₃₂ :=
+    AlgebraicGeometry.Scheme.Modules.pullHom_tensorPowerTransfer_cocycle κ σ₁₂ σ₂₃ σ₁₃ t₁ t₂ t₃ h₁₂₁ h₁₂₂ h₂₃₁ h₂₃₂
       h₁₃₁ h₁₃₂ hcoc d
   -- an invariant section through `x`
   have hxm : x ∈ nonvanishingLocus (Stacks.AmpleProjectiveImmersion.tensorPowerModule X L (d : ℤ))

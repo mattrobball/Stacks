@@ -94,7 +94,7 @@ private theorem ker_localRingHom_of_surjective {R S : Type*} [CommRing R] [CommR
 private theorem stalk_eq_ker_stalkMap_of_isAffineOpen
     {X : Scheme.{u}} (I : X.IdealSheafData) (y : I.subscheme) (U : X.affineOpens)
     (hxU : I.subschemeι y ∈ U.val) :
-    IdealSheafData.stalk I (I.subschemeι y) = RingHom.ker (I.subschemeι.stalkMap y).hom := by
+    AlgebraicGeometry.IdealSheafData.stalk I (I.subschemeι y) = RingHom.ker (I.subschemeι.stalkMap y).hom := by
   let x : X := I.subschemeι y
   have hU : IsAffineOpen U.val := U.property
   let V : I.subscheme.Opens := I.subschemeι ⁻¹ᵁ U.val
@@ -130,22 +130,22 @@ private theorem stalk_eq_ker_stalkMap_of_isAffineOpen
   have hkerLoc : RingHom.ker g =
       (RingHom.ker f).map (algebraMap Γ(X, U.val) (Localization.AtPrime p.asIdeal)) :=
     ker_localRingHom_of_surjective f hf _ _ _
-  have hstalkMap : (IdealSheafData.stalk I x).map eR.toRingHom =
+  have hstalkMap : (AlgebraicGeometry.IdealSheafData.stalk I x).map eR.toRingHom =
       (I.ideal U).map (algebraMap Γ(X, U.val) (Localization.AtPrime p.asIdeal)) := by
-    rw [IdealSheafData.stalk_eq_map_germ I x U hxU, Ideal.map_map]
+    rw [AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ I x U hxU, Ideal.map_map]
     congr 1
     ext a
     exact (IsLocalization.algEquiv p.asIdeal.primeCompl (X.presheaf.stalk x)
       (Localization.AtPrime p.asIdeal)).commutes a
   apply eR.idealComapOrderIso.symm.injective
-  change (IdealSheafData.stalk I x).map eR.toRingHom =
+  change (AlgebraicGeometry.IdealSheafData.stalk I x).map eR.toRingHom =
     (RingHom.ker (I.subschemeι.stalkMap y).hom).map eR.toRingHom
   rw [hstalkMap, map_ker_eq_ker_of_comp_eq _ _ eR eS hcomm, hkerLoc, hfker]
 
 private theorem stalk_eq_ker_stalkMap
     {X : Scheme.{u}} (I : X.IdealSheafData) (x : X)
     (y : I.subscheme) (h : I.subschemeι.base y = x) :
-    IdealSheafData.stalk I x =
+    AlgebraicGeometry.IdealSheafData.stalk I x =
       RingHom.ker (idealSheafStalkMap I y x h) := by
   subst x
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, _⟩ :=
@@ -156,24 +156,24 @@ private theorem stalk_eq_ker_stalkMap
 private theorem length_idealStalk_quotient_eq_subschemeStalk
     {X : Scheme.{u}} (I : X.IdealSheafData) (y : I.subscheme) :
     Module.length (X.presheaf.stalk (I.subschemeι y))
-      (X.presheaf.stalk (I.subschemeι y) ⧸ IdealSheafData.stalk I (I.subschemeι y)) =
+      (X.presheaf.stalk (I.subschemeι y) ⧸ AlgebraicGeometry.IdealSheafData.stalk I (I.subschemeι y)) =
     Module.length (I.subscheme.presheaf.stalk y) (I.subscheme.presheaf.stalk y) := by
   let x : X := I.subschemeι y
   let φ : X.presheaf.stalk x →+* I.subscheme.presheaf.stalk y :=
     (I.subschemeι.stalkMap y).hom
   have hsurj : Function.Surjective φ := I.subschemeι.stalkMap_surjective y
-  have hker : RingHom.ker φ = IdealSheafData.stalk I x :=
+  have hker : RingHom.ker φ = AlgebraicGeometry.IdealSheafData.stalk I x :=
     ((stalk_eq_ker_stalkMap I x y rfl).trans
       (congrArg RingHom.ker (idealSheafStalkMap_rfl I y))).symm
   let : Algebra (X.presheaf.stalk x) (I.subscheme.presheaf.stalk y) := φ.toAlgebra
-  let eLin : (X.presheaf.stalk x ⧸ IdealSheafData.stalk I x) ≃ₗ[X.presheaf.stalk x]
+  let eLin : (X.presheaf.stalk x ⧸ AlgebraicGeometry.IdealSheafData.stalk I x) ≃ₗ[X.presheaf.stalk x]
       I.subscheme.presheaf.stalk y := by
     rw [← hker]
     exact LinearMap.quotKerEquivOfSurjective
       (Algebra.linearMap (X.presheaf.stalk x) (I.subscheme.presheaf.stalk y)) hsurj
   calc
     Module.length (X.presheaf.stalk x)
-        (X.presheaf.stalk x ⧸ IdealSheafData.stalk I x) =
+        (X.presheaf.stalk x ⧸ AlgebraicGeometry.IdealSheafData.stalk I x) =
       Module.length (X.presheaf.stalk x) (I.subscheme.presheaf.stalk y) := eLin.length_eq
     _ = Module.length (I.subscheme.presheaf.stalk y) (I.subscheme.presheaf.stalk y) :=
       Module.length_eq_of_surjective (S := X.presheaf.stalk x)
@@ -275,7 +275,7 @@ public theorem length_globalSections_ge_sum_length_stalkQuotient
       ((Scheme.ΓSpecIso (.of A)).inv ≫ (I.subschemeι ≫ f).appTop).hom.toAlgebra
     (∑ x ∈ T,
       Module.length (X.presheaf.stalk x)
-        ((X.presheaf.stalk x) ⧸ IdealSheafData.stalk I x)) ≤
+        ((X.presheaf.stalk x) ⧸ AlgebraicGeometry.IdealSheafData.stalk I x)) ≤
       Module.length A Γ(I.subscheme, ⊤) := by
   classical
   let : Algebra A Γ(I.subscheme, ⊤) :=
@@ -293,7 +293,7 @@ public theorem length_globalSections_ge_sum_length_stalkQuotient
   let : Fintype T := Fintype.ofFinite _
   let targetLength : X → ℕ∞ := fun x =>
     Module.length (X.presheaf.stalk x)
-      (X.presheaf.stalk x ⧸ IdealSheafData.stalk I x)
+      (X.presheaf.stalk x ⧸ AlgebraicGeometry.IdealSheafData.stalk I x)
   let localLength : PrimeSpectrum Γ(I.subscheme, ⊤) → ℕ∞ := fun p =>
     Module.length (Localization p.asIdeal.primeCompl) (Localization p.asIdeal.primeCompl)
   have htermZ (z : I.subscheme) :

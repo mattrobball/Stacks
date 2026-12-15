@@ -20,9 +20,11 @@ the product `𝒮 1 · 𝒮 n`: every element of it is a finite sum `∑ aⱼ b�
 * [Stacks Project, Tag 01YS](https://stacks.math.columbia.edu/tag/01YS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AlgebraicGeometry.ProjectiveSpectrum.Proj
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.ProjectiveSpectrum _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 universe u w
 
@@ -50,3 +52,4 @@ theorem exists_sum_degreeOne_mul (hgen : Algebra.adjoin (𝒮 0) (𝒮 1 : Set S
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 end
+end Stacks

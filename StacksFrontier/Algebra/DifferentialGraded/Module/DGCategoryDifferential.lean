@@ -33,7 +33,7 @@ statement.
 * [Stacks Project, Tag 09LC](https://stacks.math.columbia.edu/tag/09LC)
 -/
 
-add_to_stacks 09LC "hom_differential" DifferentialGradedModule.homogeneousMapDifferential
-add_to_stacks 09LC "hom_differential" DGCategory.d_add
-add_to_stacks 09LC "hom_differential" DGCategory.d_smul
-add_to_stacks 09LC "hom_differential" DGCategory.d_d
+add_to_stacks 09LC "hom_differential" Stacks.DifferentialGradedModule.homogeneousMapDifferential
+add_to_stacks 09LC "hom_differential" Stacks.DGCategory.d_add
+add_to_stacks 09LC "hom_differential" Stacks.DGCategory.d_smul
+add_to_stacks 09LC "hom_differential" Stacks.DGCategory.d_d

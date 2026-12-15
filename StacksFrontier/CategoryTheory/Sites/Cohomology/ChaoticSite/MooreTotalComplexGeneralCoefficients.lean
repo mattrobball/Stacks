@@ -66,7 +66,7 @@ reproduced here.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicTopology
-open StacksDraft.TotalComplexQuasiIso
+open _root_.Stacks.StacksDraft.TotalComplexQuasiIso
 
 namespace Stacks.ChaoticSite.GeneralValued
 

@@ -15,9 +15,10 @@ a bijective evaluation `x ↦ T.map x ≫ c` is invertible.
 * `CategoryTheory.isIso_of_isIso_map_comp_of_iso`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory MonoidalCategory
 
 namespace CategoryTheory.MonoidalCategory
 
@@ -68,3 +69,4 @@ theorem CategoryTheory.isIso_of_isIso_map_comp_of_iso {C D : Type*} [Category C]
   infer_instance
 
 end
+end Stacks

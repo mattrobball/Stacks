@@ -162,18 +162,18 @@ let `k : M ⟶ R` exhibit `M` as the kernel of `α` on underlying sheaves of set
 pullback of the zero section of `R'` along `α`. Then `Φ M` is, in the same sense, the kernel of
 the inverse image `Φ⁻¹α`. -/
 theorem isPullback_map_pullbackRingSheafMap {R R' : Sheaf K RingCat.{ww'}} (a : R ⟶ R')
-    {M : Sheaf K (Type ww')} (k : M ⟶ Sheaf.ringSheaf R)
+    {M : Sheaf K (Type ww')} (k : M ⟶ CategoryTheory.Sheaf.ringSheaf R)
     (hk : IsPullback k (terminal.from M) ((sheafCompose K (forget RingCat.{ww'})).map a)
-      (Sheaf.ringZeroHom R')) :
+      (CategoryTheory.Sheaf.ringZeroHom R')) :
     IsPullback (Φ.map k) (terminal.from (Φ.obj M))
       ((sheafCompose J (forget RingCat.{ww})).map (pullbackRingSheafMap J Φ a))
-      (Sheaf.ringZeroHom (pullbackRingSheaf J Φ R')) := by
+      (CategoryTheory.Sheaf.ringZeroHom (pullbackRingSheaf J Φ R')) := by
   refine (Functor.map_isPullback (F := Φ) hk).of_iso (Iso.refl _) (Iso.refl _)
     (asIso (terminalComparison Φ)) (Iso.refl _) (by simp) ?_ ?_ ?_
   · exact (Category.id_comp _).symm.trans
       (Subsingleton.elim (α := Φ.obj M ⟶ ⊤_ (Sheaf J (Type ww))) _ _)
   · exact (Category.comp_id _).trans ((Category.id_comp _).symm.trans
-      (congrArg (fun m ↦ 𝟙 (Φ.obj (Sheaf.ringSheaf R)) ≫ m)
+      (congrArg (fun m ↦ 𝟙 (Φ.obj (CategoryTheory.Sheaf.ringSheaf R)) ≫ m)
         (ringSheafMap_pullbackRingSheafMap J Φ a).symm))
   · exact (Category.comp_id _).trans ((ringZero_map_aux J Φ R').trans
       (congrArg (fun m ↦ terminalComparison Φ ≫ m) (Category.comp_id _)))
@@ -194,14 +194,14 @@ as the kernel of `α` on underlying sheaves of sets. Then `Φ M` is, in the same
 of the inverse image `Φ⁻¹α`. -/
 theorem isPullback_map_pullbackCommRingSheafMap {O O' : Sheaf K CommRingCat.{ww'}} (a : O ⟶ O')
     {M : Sheaf K (Type ww')}
-    (k : M ⟶ Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := K)) O))
+    (k : M ⟶ CategoryTheory.Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := K)) O))
     (hk : IsPullback k (terminal.from M)
       ((sheafCompose K (forget RingCat.{ww'})).map ((Stacks.forgetCommRingSheaf K).map a))
-      (Sheaf.ringZeroHom ((Stacks.SheafOfModules.Tensor.ringSheaf (J := K)) O'))) :
+      (CategoryTheory.Sheaf.ringZeroHom ((Stacks.SheafOfModules.Tensor.ringSheaf (J := K)) O'))) :
     IsPullback (Φ.map k) (terminal.from (Φ.obj M))
       ((sheafCompose J (forget RingCat.{ww})).map
         ((Stacks.forgetCommRingSheaf J).map (pullbackCommRingSheafMap J Φ a)))
-      (Sheaf.ringZeroHom
+      (CategoryTheory.Sheaf.ringZeroHom
         (pullbackRingSheaf J Φ ((Stacks.SheafOfModules.Tensor.ringSheaf (J := K)) O'))) := by
   rw [forgetCommRingSheaf_map_pullbackCommRingSheafMap]
   exact isPullback_map_pullbackRingSheafMap J Φ ((Stacks.forgetCommRingSheaf K).map a) k hk
@@ -239,34 +239,34 @@ variable [J.HasSheafCompose (forget RingCat.{ww})] [K.HasSheafCompose (forget Ri
 /-- In the situation of `Stacks.Sheaves.ToposPullback.isPullback_map_pullbackRingSheafMap`, a
 section of the inverse image `Φ⁻¹R` killed by `Φ⁻¹α` comes from a unique section of `Φ M`. -/
 theorem existsUnique_sections_of_isPullback {R R' : Sheaf K RingCat.{ww'}} (a : R ⟶ R')
-    {M : Sheaf K (Type ww')} (k : M ⟶ Sheaf.ringSheaf R)
+    {M : Sheaf K (Type ww')} (k : M ⟶ CategoryTheory.Sheaf.ringSheaf R)
     (hk : IsPullback k (terminal.from M) ((sheafCompose K (forget RingCat.{ww'})).map a)
-      (Sheaf.ringZeroHom R'))
-    (X : Cᵒᵖ) (x : (Sheaf.sectionsFunctor J X).obj (Sheaf.ringSheaf (pullbackRingSheaf J Φ R)))
-    (hx : (Sheaf.sectionsFunctor J X).map
+      (CategoryTheory.Sheaf.ringZeroHom R'))
+    (X : Cᵒᵖ) (x : (CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.ringSheaf (pullbackRingSheaf J Φ R)))
+    (hx : (CategoryTheory.Sheaf.sectionsFunctor J X).map
         ((sheafCompose J (forget RingCat.{ww})).map (pullbackRingSheafMap J Φ a)) x = 0) :
-    ∃! m : (Sheaf.sectionsFunctor J X).obj (Φ.obj M),
-      (Sheaf.sectionsFunctor J X).map (Φ.map k) m = x := by
-  exact existsUnique_of_isPullback_types (Functor.map_isPullback (F := Sheaf.sectionsFunctor J X)
-    (isPullback_map_pullbackRingSheafMap J Φ a k hk)) (Sheaf.terminalSheafSection J X) (x := x)
-    (hx.trans (Sheaf.sectionsFunctor_map_ringZeroHom (pullbackRingSheaf J Φ R') X
-      (Sheaf.terminalSheafSection J X)).symm)
+    ∃! m : (CategoryTheory.Sheaf.sectionsFunctor J X).obj (Φ.obj M),
+      (CategoryTheory.Sheaf.sectionsFunctor J X).map (Φ.map k) m = x := by
+  exact existsUnique_of_isPullback_types (Functor.map_isPullback (F := CategoryTheory.Sheaf.sectionsFunctor J X)
+    (isPullback_map_pullbackRingSheafMap J Φ a k hk)) (CategoryTheory.Sheaf.terminalSheafSection J X) (x := x)
+    (hx.trans (CategoryTheory.Sheaf.sectionsFunctor_map_ringZeroHom (pullbackRingSheaf J Φ R') X
+      (CategoryTheory.Sheaf.terminalSheafSection J X)).symm)
 
 /-- In the situation of
 `Stacks.Sheaves.ToposPullback.isPullback_map_pullbackRingSheafMap`, every section of `Φ M` maps
 into the kernel of `Φ⁻¹α`. -/
 theorem sections_comp_eq_zero_of_isPullback {R R' : Sheaf K RingCat.{ww'}} (a : R ⟶ R')
-    {M : Sheaf K (Type ww')} (k : M ⟶ Sheaf.ringSheaf R)
+    {M : Sheaf K (Type ww')} (k : M ⟶ CategoryTheory.Sheaf.ringSheaf R)
     (hk : IsPullback k (terminal.from M) ((sheafCompose K (forget RingCat.{ww'})).map a)
-      (Sheaf.ringZeroHom R'))
-    (X : Cᵒᵖ) (m : (Sheaf.sectionsFunctor J X).obj (Φ.obj M)) :
-    (Sheaf.sectionsFunctor J X).map
+      (CategoryTheory.Sheaf.ringZeroHom R'))
+    (X : Cᵒᵖ) (m : (CategoryTheory.Sheaf.sectionsFunctor J X).obj (Φ.obj M)) :
+    (CategoryTheory.Sheaf.sectionsFunctor J X).map
         ((sheafCompose J (forget RingCat.{ww})).map (pullbackRingSheafMap J Φ a))
-      ((Sheaf.sectionsFunctor J X).map (Φ.map k) m) = 0 := by
-  have h := congrArg (fun n ↦ (Sheaf.sectionsFunctor J X).map n m)
+      ((CategoryTheory.Sheaf.sectionsFunctor J X).map (Φ.map k) m) = 0 := by
+  have h := congrArg (fun n ↦ (CategoryTheory.Sheaf.sectionsFunctor J X).map n m)
     (isPullback_map_pullbackRingSheafMap J Φ a k hk).w
-  simp only [(Sheaf.sectionsFunctor J X).map_comp_apply] at h
-  exact h.trans (Sheaf.sectionsFunctor_map_ringZeroHom (pullbackRingSheaf J Φ R') X _)
+  simp only [(CategoryTheory.Sheaf.sectionsFunctor J X).map_comp_apply] at h
+  exact h.trans (CategoryTheory.Sheaf.sectionsFunctor_map_ringZeroHom (pullbackRingSheaf J Φ R') X _)
 
 end KernelSections
 
@@ -315,14 +315,14 @@ theorem isLocallySurjective_inverseImageCommRingFunctor_map
 morphism of topoi is the inverse image of the kernel. -/
 theorem isPullback_inverseImageCommRingFunctor_map {O O' : Sheaf K CommRingCat.{ww'}}
     (a : O ⟶ O') {M : Sheaf K (Type ww')}
-    (k : M ⟶ Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := K)) O))
+    (k : M ⟶ CategoryTheory.Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := K)) O))
     (hk : IsPullback k (terminal.from M)
       ((sheafCompose K (forget RingCat.{ww'})).map ((Stacks.forgetCommRingSheaf K).map a))
-      (Sheaf.ringZeroHom ((Stacks.SheafOfModules.Tensor.ringSheaf (J := K)) O'))) :
+      (CategoryTheory.Sheaf.ringZeroHom ((Stacks.SheafOfModules.Tensor.ringSheaf (J := K)) O'))) :
     IsPullback (f.inverseImage.map k) (terminal.from (f.inverseImage.obj M))
       ((sheafCompose J (forget RingCat.{ww})).map
         ((Stacks.forgetCommRingSheaf J).map ((inverseImageCommRingFunctor f).map a)))
-      (Sheaf.ringZeroHom
+      (CategoryTheory.Sheaf.ringZeroHom
         (pullbackRingSheaf J f.inverseImage
           ((Stacks.SheafOfModules.Tensor.ringSheaf (J := K)) O'))) :=
   isPullback_map_pullbackCommRingSheafMap J f.inverseImage a k hk

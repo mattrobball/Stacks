@@ -48,15 +48,17 @@ schemes.
 * [Stacks Project, Tag 09ZU](https://stacks.math.columbia.edu/tag/09ZU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The universal first-order thickening over an étale chart is a scheme-level one.** Let
 `j : Z ⟶ W` be a morphism of the big fppf category over `S` whose underlying morphism of schemes
@@ -73,7 +75,7 @@ theorem isUniversalFirstOrderThickening_scheme_of_etaleChart
     (y : schemeSpace W ⟶ X')
     (huniv : IsUniversalFirstOrderThickening B S hS (Subfunctor.range (yoneda.map j)) y)
     (v : yoneda.obj V' ⟶ X'.obj)
-    (hv : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hv : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf v)
     (b : WV ⟶ W) (gV : WV ⟶ V') (hWV : IsPullback (yoneda.map b) (yoneda.map gV) y.hom v)
     (a : ZV ⟶ Z) (jV : ZV ⟶ WV) (hZV : IsPullback jV a b j) :
@@ -120,3 +122,4 @@ theorem isUniversalFirstOrderThickening_scheme_of_etaleChart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

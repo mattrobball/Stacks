@@ -68,17 +68,19 @@ which is what makes the recursive scalar actions and powers available.
 * [Stacks Project, Tag 03BZ](https://stacks.math.columbia.edu/tag/03BZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Empty
 
@@ -98,15 +100,15 @@ def homOfOpenSubspaceOfPointsEmpty {Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hQ : Presieve.IsSheaf (BigFppfOver.topology B S hS) Q) :
     (openSubspaceOfPoints B S hS F ∅).toFunctor ⟶ Q where
   app A := ↾fun x =>
-    (hQ.nonempty_obj_of_bot_mem (BigFppfOver.topology B S hS)
+    ((CategoryTheory.Presieve.IsSheaf.nonempty_obj_of_bot_mem (hA := hQ) (BigFppfOver.topology B S hS)
       (BigFppfOver.bot_mem_topology A.unop
-        (isEmpty_of_mem_openSubspaceOfPoints_empty B S hS x.property))).some
+        (isEmpty_of_mem_openSubspaceOfPoints_empty B S hS x.property)))).some
   naturality := by
     intro A A' k
     ext x
-    have := hQ.subsingleton_obj_of_bot_mem (BigFppfOver.topology B S hS)
+    have := (CategoryTheory.Presieve.IsSheaf.subsingleton_obj_of_bot_mem (hA := hQ) (BigFppfOver.topology B S hS)
       (BigFppfOver.bot_mem_topology A'.unop (isEmpty_of_mem_openSubspaceOfPoints_empty B S hS
-        ((openSubspaceOfPoints B S hS F ∅).toFunctor.map k x).property))
+        ((openSubspaceOfPoints B S hS F ∅).toFunctor.map k x).property)))
     exact Subsingleton.elim _ _
 
 /-- Two morphisms from the empty open subspace to a sheaf are equal. -/
@@ -114,9 +116,9 @@ theorem hom_ext_openSubspaceOfPointsEmpty {Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Ty
     (hQ : Presieve.IsSheaf (BigFppfOver.topology B S hS) Q)
     (m₁ m₂ : (openSubspaceOfPoints B S hS F ∅).toFunctor ⟶ Q) : m₁ = m₂ := by
   ext A x
-  have := hQ.subsingleton_obj_of_bot_mem (BigFppfOver.topology B S hS)
+  have := (CategoryTheory.Presieve.IsSheaf.subsingleton_obj_of_bot_mem (hA := hQ) (BigFppfOver.topology B S hS)
     (BigFppfOver.bot_mem_topology A.unop
-      (isEmpty_of_mem_openSubspaceOfPoints_empty B S hS x.property))
+      (isEmpty_of_mem_openSubspaceOfPoints_empty B S hS x.property)))
   exact Subsingleton.elim _ _
 
 /-- **The empty open subspace has finite projection to anything.** It is the initial object
@@ -149,7 +151,7 @@ point at all, whose projection to `T` is finite because the empty open subspace 
 coproduct of the empty family. -/
 @[stacks 04PI "zero_as_a_section_over_any_base"]
 def zeroFibre (a : T ⟶ Y) : FinitePartFibre B S hS f a where
-  subspace := openSubspaceOfPoints B S hS (pullback a.hom f.hom) ∅
+  subspace := openSubspaceOfPoints B S hS (Limits.pullback a.hom f.hom) ∅
   isOpen := isOpenSubspace_openSubspaceOfPoints B S hS
     (isAlgebraicSpace_ambient B S hS f a) ∅ isOpen_empty
   finite_projection := isFinite_ι_openSubspaceOfPoints_empty B S hS
@@ -158,7 +160,7 @@ def zeroFibre (a : T ⟶ Y) : FinitePartFibre B S hS f a where
 /-- The set of points of the zero section `zeroFibre a` is empty. -/
 @[simp]
 theorem pointSet_zeroFibre :
-    (zeroFibre (B := B) (f := f) a).pointSet = (∅ : Set (points B S hS (pullback a.hom f.hom))) :=
+    (zeroFibre (B := B) (f := f) a).pointSet = (∅ : Set (points B S hS (Limits.pullback a.hom f.hom))) :=
   range_pointsMap_ι_openSubspaceOfPoints B S hS _
 
 /-- **Stacks 04PI.** The zero section produced from any section of the finite part is the
@@ -365,3 +367,4 @@ end FinitePartFibre
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -104,9 +104,10 @@ cases of the lemma.
 * [Stacks Project, Tag 0DSN](https://stacks.math.columbia.edu/tag/0DSN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.Stack
 
@@ -254,7 +255,7 @@ theorem exists_isOpenImmersion_forall_nonempty_hom_iff_automorphismLocus
       ∀ T : BigFppfOver B U.left.obj U.left.property,
         Nonempty (T ⟶ V) ↔ automorphismLocus B S hS P 𝒳 (y.obj T) := by
   let p := 𝒳.val.val.p
-  let x₀ : p.Fiber U := Functor.sliceValue p U y hy
+  let x₀ : p.Fiber U := CategoryTheory.Functor.sliceValue p U y hy
   let W₀ := W U x₀
   have hrel := (hWopen U x₀).2
   let g : yoneda.obj (⊤_ (BigFppfOver B U.left.obj U.left.property)) ⟶
@@ -276,16 +277,16 @@ theorem exists_isOpenImmersion_forall_nonempty_hom_iff_automorphismLocus
   refine ⟨V, isOpenImmersion_hom_of_isOpenImmersion_toScheme_map B snd (hrel.property_snd g),
     fun T => (hmem T).trans ?_⟩
   -- Compare the section at `T` with the section at the base of `y(T)`.
-  let φ : y.obj T ⟶ x₀.val := y.map (Functor.toMkId U T)
+  let φ : y.obj T ⟶ x₀.val := y.map (CategoryTheory.Functor.toMkId U T)
   rw [automorphismLocus_iff_mem B S hS P 𝒳 W hWmem x₀ φ]
   have hl : (Over.mk (p.map φ ≫ eqToHom x₀.property).left : BigFppfOver B U.left.obj
       U.left.property) = T := by
-    have h := Functor.congr_hom hy (Functor.toMkId U T)
+    have h := Functor.congr_hom hy (CategoryTheory.Functor.toMkId U T)
     simp only [Functor.comp_map] at h
-    change Over.mk (p.map (y.map (Functor.toMkId U T)) ≫ eqToHom x₀.property).left = T
-    rw [h, Functor.overMap_map_toMkId]
+    change Over.mk (p.map (y.map (CategoryTheory.Functor.toMkId U T)) ≫ eqToHom x₀.property).left = T
+    rw [h, CategoryTheory.Functor.overMap_map_toMkId]
     have aux : ∀ {A : BigFppfOver B S hS} (e : A = (Over.map U.hom).obj T),
-        (Over.mk (eqToHom e ≫ Functor.structHom U T).left : BigFppfOver B U.left.obj
+        (Over.mk (eqToHom e ≫ CategoryTheory.Functor.structHom U T).left : BigFppfOver B U.left.obj
             U.left.property) =
           T := by
       rintro A rfl
@@ -319,7 +320,7 @@ representable by algebraic spaces into an algebraic stack is one (**Stacks 05UM*
 theorem isAlgebraicStack_automorphismLocus :
     IsAlgebraicStack.{u, w} B S hS (fullSubcategoryBased 𝒳 (automorphismLocus B S hS P 𝒳)) :=
   isAlgebraicStack_source_of_isRepresentableByAlgebraicSpaces B S hS
-    (𝒳 := CatFiberedInGroupoids.mk (fullSubcategoryBased 𝒳 (automorphismLocus B S hS P 𝒳))
+    (𝒳 := CategoryTheory.CatFiberedInGroupoids.mk (fullSubcategoryBased 𝒳 (automorphismLocus B S hS P 𝒳))
       (isFiberedInGroupoids_fullSubcategoryBased 𝒳
         (fun φ hx => automorphismLocus_of_hom B S hS P 𝒳 W hWmem hx φ))) (𝒴 := 𝒳.val)
     (Bicategory.InducedBicategory.mkHom
@@ -439,7 +440,7 @@ private theorem forall_holdsOnEveryEtaleChart_isomSpaceOver_hom_iff_forall_autom
 automorphism locus. -/
 theorem isAbsolutelyDM_iff_forall_automorphismLocus :
     AlgebraicStacks.IsAbsolutelyDM B S hS hZ 𝒳 ↔
-      ∀ x, automorphismLocus B S hS (@_root_.AlgebraicGeometry.Unramified) 𝒳 x := by
+      ∀ x, automorphismLocus B S hS (@Unramified) 𝒳 x := by
   rw [AlgebraicStacks.isAbsolutelyDM_iff_isDMOver, isDMOver_iff_forall_isUnramified_isomSpaceOver]
   exact forall_holdsOnEveryEtaleChart_isomSpaceOver_hom_iff_forall_automorphismLocus B S hS 𝒳 _
 
@@ -497,7 +498,7 @@ theorem dmLocus_apply_iff_isUnramifiedAutomorphismGroupSpace
     ((exists_openSubstack_iff_automorphismLocus B S hS _ 𝒳 _
       (isAbsolutelyDM_iff_forall_automorphismLocus B S hS hZ) _
       (unramifiedLocus_spec B S hS 𝒳).1 (unramifiedLocus_spec B S hS 𝒳).2 x.obj).trans
-      (automorphismLocus_obj_iff B S hS 𝒳 (@_root_.AlgebraicGeometry.Unramified) x))
+      (automorphismLocus_obj_iff B S hS 𝒳 (@Unramified) x))
 
 /-- **Stacks 0DSN, part (2).** A field-valued point of an algebraic stack lies in its
 quasi-Deligne–Mumford locus exactly when its automorphism group algebraic space is locally
@@ -520,3 +521,4 @@ theorem quasiDMLocus_apply_iff_isLocallyQuasiFiniteAutomorphismGroupSpace
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

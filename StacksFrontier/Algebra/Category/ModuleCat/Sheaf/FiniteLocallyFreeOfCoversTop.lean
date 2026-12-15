@@ -22,6 +22,7 @@ closed pieces of the base.
 * [Stacks Project, Tag 0E1J](https://stacks.math.columbia.edu/tag/0E1J)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -59,3 +60,4 @@ theorem isFiniteLocallyFree_of_coversTop {ι : Type u₁} {V : ι → C} (hV : J
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

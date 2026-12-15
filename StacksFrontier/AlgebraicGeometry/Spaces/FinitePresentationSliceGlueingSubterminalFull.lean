@@ -48,9 +48,10 @@ would make a subterminal `Z` terminal, and the generalisation would be empty.
 * [Stacks Project, Tag 0E91](https://stacks.math.columbia.edu/tag/0E91)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
@@ -181,10 +182,11 @@ end PullbackSections
 end CategoryTheory
 
 namespace AlgebraicGeometry.FinitePresentationSpacesOver
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] BigFppfOver.hasSheafify_type
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {Z U W V : BigFppfOver B S hS} (hZ : IsSubterminal Z) (hU : IsSubterminal U)
   (hW : IsSubterminal W) {jU : U ⟶ Z} {jW : W ⟶ Z} {iU : V ⟶ U} {iW : V ⟶ W}
   (hV : IsPullback iU iW jU jW)
@@ -268,11 +270,11 @@ theorem pullbackSectionsMapOfIsSubterminal_prod_naturality {U' : BigFppfOver B S
     (m : (Over.pullback (yoneda.map jU')).obj X ⟶ (Over.pullback (yoneda.map jU')).obj Y)
     {T T' : (BigFppfOver B S hS)ᵒᵖ} (g : T ⟶ T') (x : X.left.obj T) :
     Y.left.map (prod.map (𝟙 U') g.unop).op
-        (Over.pullbackSectionsMapOfIsSubterminal hZ jU' hU' m ⟨prod.fst⟩
+        (CategoryTheory.Over.pullbackSectionsMapOfIsSubterminal hZ jU' hU' m ⟨prod.fst⟩
           (X.left.map (prod.snd : U' ⨯ T.unop ⟶ T.unop).op x)) =
-      Over.pullbackSectionsMapOfIsSubterminal hZ jU' hU' m ⟨prod.fst⟩
+      CategoryTheory.Over.pullbackSectionsMapOfIsSubterminal hZ jU' hU' m ⟨prod.fst⟩
         (X.left.map (prod.snd : U' ⨯ T'.unop ⟶ T'.unop).op (X.left.map g x)) := by
-  rw [Over.pullbackSectionsMapOfIsSubterminal_naturality hZ jU' hU' m
+  rw [CategoryTheory.Over.pullbackSectionsMapOfIsSubterminal_naturality hZ jU' hU' m
       (prod.map (𝟙 U') g.unop) ⟨prod.fst⟩ ⟨prod.fst⟩,
     map_prod_snd_op_comp B S hS X.left g x]
 
@@ -283,15 +285,15 @@ over `V ⨯ T`.** This is
 subterminal base. -/
 theorem pullbackSectionsMapOfIsSubterminal_restrict_eq
     (hcomm : (Over.pullback (yoneda.map iU)).map mU ≫
-        (Over.pullbackSquareObjIso (yoneda_map_comm hV.w) Y).hom =
-      (Over.pullbackSquareObjIso (yoneda_map_comm hV.w) X).hom ≫
+        (CategoryTheory.Over.pullbackSquareObjIso (CategoryTheory.yoneda_map_comm hV.w) Y).hom =
+      (CategoryTheory.Over.pullbackSquareObjIso (CategoryTheory.yoneda_map_comm hV.w) X).hom ≫
         (Over.pullback (yoneda.map iW)).map mW)
     (T : BigFppfOver B S hS) (x : X.left.obj (op T)) :
     Y.left.map (prod.map iU (𝟙 T)).op
-        (Over.pullbackSectionsMapOfIsSubterminal hZ jU hU mU ⟨prod.fst⟩
+        (CategoryTheory.Over.pullbackSectionsMapOfIsSubterminal hZ jU hU mU ⟨prod.fst⟩
           (X.left.map (prod.snd : U ⨯ T ⟶ T).op x)) =
       Y.left.map (prod.map iW (𝟙 T)).op
-        (Over.pullbackSectionsMapOfIsSubterminal hZ jW hW mW ⟨prod.fst⟩
+        (CategoryTheory.Over.pullbackSectionsMapOfIsSubterminal hZ jW hW mW ⟨prod.fst⟩
           (X.left.map (prod.snd : W ⨯ T ⟶ T).op x)) := by
   have hres : ∀ {U' : BigFppfOver B S hS} (f : V ⟶ U'),
       X.left.map (prod.map f (𝟙 T)).op (X.left.map (prod.snd : U' ⨯ T ⟶ T).op x) =
@@ -299,18 +301,18 @@ theorem pullbackSectionsMapOfIsSubterminal_restrict_eq
     intro U' f
     have h : prod.map f (𝟙 T) ≫ (prod.snd : U' ⨯ T ⟶ T) = (prod.snd : V ⨯ T ⟶ T) := by simp
     simp only [← Functor.map_comp_apply, ← op_comp, h]
-  rw [Over.pullbackSectionsMapOfIsSubterminal_naturality hZ jU hU mU
+  rw [CategoryTheory.Over.pullbackSectionsMapOfIsSubterminal_naturality hZ jU hU mU
       (prod.map iU (𝟙 T)) ⟨prod.fst⟩ ⟨(prod.fst : V ⨯ T ⟶ V) ≫ iU⟩,
-    Over.pullbackSectionsMapOfIsSubterminal_naturality hZ jW hW mW
+    CategoryTheory.Over.pullbackSectionsMapOfIsSubterminal_naturality hZ jW hW mW
       (prod.map iW (𝟙 T)) ⟨prod.fst⟩ ⟨(prod.fst : V ⨯ T ⟶ V) ≫ iW⟩,
     hres iU, hres iW]
-  exact Over.pullbackSectionsMapOfIsSubterminal_eq_of_comm hZ hU hW (hV.isSubterminal hU hW)
-    (yoneda_map_comm hV.w) hcomm prod.fst _
+  exact CategoryTheory.Over.pullbackSectionsMapOfIsSubterminal_eq_of_comm hZ hU hW ((CategoryTheory.IsPullback.isSubterminal hV hU hW))
+    (CategoryTheory.yoneda_map_comm hV.w) hcomm prod.fst _
 
 variable (hY : Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y.left)
   (hcomm : (Over.pullback (yoneda.map iU)).map mU ≫
-      (Over.pullbackSquareObjIso (yoneda_map_comm hV.w) Y).hom =
-    (Over.pullbackSquareObjIso (yoneda_map_comm hV.w) X).hom ≫
+      (CategoryTheory.Over.pullbackSquareObjIso (CategoryTheory.yoneda_map_comm hV.w) Y).hom =
+    (CategoryTheory.Over.pullbackSquareObjIso (CategoryTheory.yoneda_map_comm hV.w) X).hom ≫
       (Over.pullback (yoneda.map iW)).map mW)
 
 include hZ hU hW hV hcov hY hcomm in
@@ -324,9 +326,9 @@ structure morphism of `X`, a morphism `T ⟶ Z`. This is
 noncomputable def glueingFullHomOfIsSubterminal : X.left ⟶ Y.left where
   app T := ↾fun x =>
     glueProdOfHom B S hS hZ hU hW hV hcov hY ⟨(X.hom.app T x : T.unop ⟶ Z)⟩
-      (Over.pullbackSectionsMapOfIsSubterminal hZ jU hU mU ⟨prod.fst⟩
+      (CategoryTheory.Over.pullbackSectionsMapOfIsSubterminal hZ jU hU mU ⟨prod.fst⟩
         (X.left.map (prod.snd : U ⨯ T.unop ⟶ T.unop).op x))
-      (Over.pullbackSectionsMapOfIsSubterminal hZ jW hW mW ⟨prod.fst⟩
+      (CategoryTheory.Over.pullbackSectionsMapOfIsSubterminal hZ jW hW mW ⟨prod.fst⟩
         (X.left.map (prod.snd : W ⨯ T.unop ⟶ T.unop).op x))
       (pullbackSectionsMapOfIsSubterminal_restrict_eq B S hS hZ hU hW hV mU mW hcomm T.unop x)
   naturality T T' g := ConcreteCategory.hom_ext _ _ fun x => by
@@ -346,9 +348,9 @@ theorem glueingFullHomOfIsSubterminal_app_apply (T : (BigFppfOver B S hS)ᵒᵖ)
     (x : X.left.obj T) :
     (glueingFullHomOfIsSubterminal B S hS hZ hU hW hV hcov mU mW hY hcomm).app T x =
       glueProdOfHom B S hS hZ hU hW hV hcov hY ⟨(X.hom.app T x : T.unop ⟶ Z)⟩
-        (Over.pullbackSectionsMapOfIsSubterminal hZ jU hU mU ⟨prod.fst⟩
+        (CategoryTheory.Over.pullbackSectionsMapOfIsSubterminal hZ jU hU mU ⟨prod.fst⟩
           (X.left.map (prod.snd : U ⨯ T.unop ⟶ T.unop).op x))
-        (Over.pullbackSectionsMapOfIsSubterminal hZ jW hW mW ⟨prod.fst⟩
+        (CategoryTheory.Over.pullbackSectionsMapOfIsSubterminal hZ jW hW mW ⟨prod.fst⟩
           (X.left.map (prod.snd : W ⨯ T.unop ⟶ T.unop).op x))
         (pullbackSectionsMapOfIsSubterminal_restrict_eq B S hS hZ hU hW hV mU mW hcomm T.unop
           x) :=
@@ -359,17 +361,17 @@ include hZ hU hW hV hcov hY hcomm in
 theorem glueingFullHomOfIsSubterminal_app_eq_left (T : (BigFppfOver B S hS)ᵒᵖ)
     (hT : Nonempty (T.unop ⟶ U)) (x : X.left.obj T) :
     (glueingFullHomOfIsSubterminal B S hS hZ hU hW hV hcov mU mW hY hcomm).app T x =
-      Over.pullbackSectionsMapOfIsSubterminal hZ jU hU mU hT x := by
+      CategoryTheory.Over.pullbackSectionsMapOfIsSubterminal hZ jU hU mU hT x := by
   obtain ⟨q⟩ := hT
   refine sheafSection_ext_prod_of_hom B S hS hZ hU hW hV hcov hY ⟨q ≫ jU⟩ ?_ ?_
   · rw [glueingFullHomOfIsSubterminal_app_apply, map_prod_snd_op_glueProdOfHom_left,
-      Over.pullbackSectionsMapOfIsSubterminal_naturality hZ jU hU mU
+      CategoryTheory.Over.pullbackSectionsMapOfIsSubterminal_naturality hZ jU hU mU
         (prod.snd : U ⨯ T.unop ⟶ T.unop) ⟨q⟩ ⟨prod.fst⟩]
   · rw [glueingFullHomOfIsSubterminal_app_apply, map_prod_snd_op_glueProdOfHom_right,
-      Over.pullbackSectionsMapOfIsSubterminal_naturality hZ jU hU mU
+      CategoryTheory.Over.pullbackSectionsMapOfIsSubterminal_naturality hZ jU hU mU
         (prod.snd : W ⨯ T.unop ⟶ T.unop) ⟨q⟩ ⟨(prod.snd : W ⨯ T.unop ⟶ T.unop) ≫ q⟩]
-    exact (Over.pullbackSectionsMapOfIsSubterminal_eq_of_comm hZ hU hW
-      (hV.isSubterminal hU hW) (yoneda_map_comm hV.w) hcomm
+    exact (CategoryTheory.Over.pullbackSectionsMapOfIsSubterminal_eq_of_comm hZ hU hW
+      ((CategoryTheory.IsPullback.isSubterminal hV hU hW)) (CategoryTheory.yoneda_map_comm hV.w) hcomm
       (hV.lift ((prod.snd : W ⨯ T.unop ⟶ T.unop) ≫ q) prod.fst (hZ _ _)) _).symm
 
 include hZ hU hW hV hcov hY hcomm in
@@ -377,17 +379,17 @@ include hZ hU hW hV hcov hY hcomm in
 theorem glueingFullHomOfIsSubterminal_app_eq_right (T : (BigFppfOver B S hS)ᵒᵖ)
     (hT : Nonempty (T.unop ⟶ W)) (x : X.left.obj T) :
     (glueingFullHomOfIsSubterminal B S hS hZ hU hW hV hcov mU mW hY hcomm).app T x =
-      Over.pullbackSectionsMapOfIsSubterminal hZ jW hW mW hT x := by
+      CategoryTheory.Over.pullbackSectionsMapOfIsSubterminal hZ jW hW mW hT x := by
   obtain ⟨q⟩ := hT
   refine sheafSection_ext_prod_of_hom B S hS hZ hU hW hV hcov hY ⟨q ≫ jW⟩ ?_ ?_
   · rw [glueingFullHomOfIsSubterminal_app_apply, map_prod_snd_op_glueProdOfHom_left,
-      Over.pullbackSectionsMapOfIsSubterminal_naturality hZ jW hW mW
+      CategoryTheory.Over.pullbackSectionsMapOfIsSubterminal_naturality hZ jW hW mW
         (prod.snd : U ⨯ T.unop ⟶ T.unop) ⟨q⟩ ⟨(prod.snd : U ⨯ T.unop ⟶ T.unop) ≫ q⟩]
-    exact Over.pullbackSectionsMapOfIsSubterminal_eq_of_comm hZ hU hW
-      (hV.isSubterminal hU hW) (yoneda_map_comm hV.w) hcomm
+    exact CategoryTheory.Over.pullbackSectionsMapOfIsSubterminal_eq_of_comm hZ hU hW
+      ((CategoryTheory.IsPullback.isSubterminal hV hU hW)) (CategoryTheory.yoneda_map_comm hV.w) hcomm
       (hV.lift prod.fst ((prod.snd : U ⨯ T.unop ⟶ T.unop) ≫ q) (hZ _ _)) _
   · rw [glueingFullHomOfIsSubterminal_app_apply, map_prod_snd_op_glueProdOfHom_right,
-      Over.pullbackSectionsMapOfIsSubterminal_naturality hZ jW hW mW
+      CategoryTheory.Over.pullbackSectionsMapOfIsSubterminal_naturality hZ jW hW mW
         (prod.snd : W ⨯ T.unop ⟶ T.unop) ⟨q⟩ ⟨prod.fst⟩]
 
 include hZ hU hW hV hcov hY hcomm in
@@ -396,14 +398,14 @@ subterminal base: the compatibility is automatic, that presheaf being subtermina
 `CategoryTheory.IsSubterminal.yonedaObj`. -/
 noncomputable def glueingFullOverHomOfIsSubterminal : X ⟶ Y :=
   Over.homMk (glueingFullHomOfIsSubterminal B S hS hZ hU hW hV hcov mU mW hY hcomm)
-    (hZ.yonedaObj _ _)
+    ((CategoryTheory.IsSubterminal.yonedaObj hZ _ _))
 
 include hZ hU hW hV hcov hY hcomm in
 /-- **The base change to `U` of the glued morphism is the first datum.** -/
 theorem pullback_map_glueingFullOverHomOfIsSubterminal_left :
     (Over.pullback (yoneda.map jU)).map
         (glueingFullOverHomOfIsSubterminal B S hS hZ hU hW hV hcov mU mW hY hcomm) = mU :=
-  pullback_map_eq_of_forall_app_eq hZ jU hU _ _ fun T hT x =>
+  CategoryTheory.pullback_map_eq_of_forall_app_eq hZ jU hU _ _ fun T hT x =>
     glueingFullHomOfIsSubterminal_app_eq_left B S hS hZ hU hW hV hcov mU mW hY hcomm T hT x
 
 include hZ hU hW hV hcov hY hcomm in
@@ -411,7 +413,7 @@ include hZ hU hW hV hcov hY hcomm in
 theorem pullback_map_glueingFullOverHomOfIsSubterminal_right :
     (Over.pullback (yoneda.map jW)).map
         (glueingFullOverHomOfIsSubterminal B S hS hZ hU hW hV hcov mU mW hY hcomm) = mW :=
-  pullback_map_eq_of_forall_app_eq hZ jW hW _ _ fun T hT x =>
+  CategoryTheory.pullback_map_eq_of_forall_app_eq hZ jW hW _ _ fun T hT x =>
     glueingFullHomOfIsSubterminal_app_eq_right B S hS hZ hU hW hV hcov mU mW hY hcomm T hT x
 
 end Full
@@ -437,7 +439,7 @@ theorem full_glueingFunctor_of_isSubterminal : (glueingFunctor B S hS hV.w).Full
             ((ObjectProperty.ι (IsFinitePresentationSpaceOver B S hS W)).map m.hom.right) :=
       (ObjectProperty.ι (IsFinitePresentationSpaceOver B S hS V)).congr_map m.hom.w
     rw [baseChangeSquareIso_hom_app_left, baseChangeSquareIso_hom_app_left,
-      Over.pullbackSquareIso_hom_app, Over.pullbackSquareIso_hom_app] at hw
+      CategoryTheory.Over.pullbackSquareIso_hom_app, CategoryTheory.Over.pullbackSquareIso_hom_app] at hw
     refine ⟨ObjectProperty.homMk (glueingFullOverHomOfIsSubterminal B S hS hZ hU hW hV hcov
       ((ObjectProperty.ι (IsFinitePresentationSpaceOver B S hS U)).map m.hom.left)
       ((ObjectProperty.ι (IsFinitePresentationSpaceOver B S hS W)).map m.hom.right)
@@ -457,3 +459,4 @@ theorem full_glueingFunctor_of_isSubterminal : (glueingFunctor B S hS hV.w).Full
 end AlgebraicGeometry.FinitePresentationSpacesOver
 
 end
+end Stacks

@@ -96,7 +96,7 @@ namespace Stacks.ProjectiveBundle
 
 open Stacks.SymGraded Stacks.AlgebraicGeometry.ProjPresentation
 open Stacks.AlgebraicGeometry.RelativeProjGlue (relativeProj relativeProjToBase chart)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 variable {X : Scheme.{u}} (E : X.Modules) [E.IsQuasicoherent] (hqc : IsQuasicoherentPieces E)
 
@@ -113,9 +113,9 @@ def pullbackTwistOfChartFactor {S : Scheme.{u}}
     {f : AlgebraicGeometry.Proj 𝒮 ⟶ (Stacks.AlgebraicGeometry.RelativeProj.relativeProj A).scheme}
     (hf : f = AlgebraicGeometry.Proj.map φ hφ ≫
       (Stacks.AlgebraicGeometry.RelativeProj.relativeProj A).chart U hU) :
-    (Scheme.Modules.pullback f).obj (D.algebra.piece 1) ≅ twistingSheaf 𝒮 1 :=
+    (Scheme.Modules.pullback f).obj (D.algebra.piece 1) ≅ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 1 :=
   letI := D.chartData.chart_isOpenImmersion U hU
-  Scheme.Modules.pullbackIsoOfRestrictIso _ (D.chartData.chartIso U hU 1) _ hf ≪≫
+  AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso _ (D.chartData.chartIso U hU 1) _ hf ≪≫
     asIso (Stacks.ProjTwistComparison.twistMap φ hφ 1)
 
 /-- The chart identification of the twisting sheaf of a situation, in inverse-image form. -/
@@ -123,7 +123,7 @@ def situationChartTwistIso (s : Stacks.RelativeProj.Situation.{u}) (W : s.base.a
     (n : ℤ) :
     (Scheme.Modules.pullback (Stacks.RelativeProj.Situation.relativeProjChart s W)).obj
         (Stacks.RelativeProj.Situation.twistSheaf s n) ≅
-      twistingSheaf (s.sectionRingGrading W.val) n :=
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (s.sectionRingGrading W.val) n :=
   Stacks.RelativeProj.Situation.twistSheafPullbackChartIso s n W (𝟙 _) (Category.id_comp _).symm ≪≫
     (Scheme.Modules.pullbackId _).app _
 

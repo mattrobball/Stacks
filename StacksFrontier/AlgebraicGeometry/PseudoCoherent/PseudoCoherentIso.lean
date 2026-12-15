@@ -79,9 +79,10 @@ hypotheses with independent universes.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
 
 namespace CategoryTheory
 
@@ -269,10 +270,11 @@ public theorem isIso_homologyMap_of_isIso_Q_map {C : Type u₁} [Category.{v₁}
 end CategoryTheory
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 universe u d d'
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-! ### Restriction from an open subspace to a smaller one -/
 
@@ -282,7 +284,7 @@ being opens of `X`.
 It is defined through the slices of the site of opens of `X`: an `𝒪_U`-module is viewed as a
 sheaf of modules over `Over U`, pushed forward along `Over.map` to `Over V`, and viewed again as
 an `𝒪_V`-module. -/
-public def restrictModulesOfLE (X : RingedSpace.{u, u}) {U V : Opens X.carrier} (h : V ≤ U) :
+public def restrictModulesOfLE (X : AlgebraicGeometry.RingedSpace.{u, u}) {U V : Opens X.carrier} (h : V ≤ U) :
     OXMod.{u, u} (X.restrict U.isOpenEmbedding) ⥤
       OXMod.{u, u} (X.restrict V.isOpenEmbedding) :=
   (U.sheafOfModulesEquivOver (structureSheafOfRings X)).inverse ⋙
@@ -290,13 +292,13 @@ public def restrictModulesOfLE (X : RingedSpace.{u, u}) {U V : Opens X.carrier} 
       (V.sheafOfModulesEquivOver (structureSheafOfRings X)).functor
 
 /-- Restriction to a smaller open subspace is additive. -/
-public instance restrictModulesOfLE_additive (X : RingedSpace.{u, u}) {U V : Opens X.carrier}
+public instance restrictModulesOfLE_additive (X : AlgebraicGeometry.RingedSpace.{u, u}) {U V : Opens X.carrier}
     (h : V ≤ U) : (restrictModulesOfLE X h).Additive where
   map_add := by intros; ext _ _; rfl
 
 /-- Pushing a sheaf of modules over the slice `Over U` forward to a smaller slice `Over V`
 preserves finite limits. -/
-public theorem overMap_preservesFiniteLimits (X : RingedSpace.{u, u}) {U V : Opens X.carrier}
+public theorem overMap_preservesFiniteLimits (X : AlgebraicGeometry.RingedSpace.{u, u}) {U V : Opens X.carrier}
     (h : V ≤ U) :
     PreservesFiniteLimits
       (SheafOfModules.overMap.{u} (structureSheafOfRings X) (homOfLE h)) := by
@@ -308,7 +310,7 @@ public theorem overMap_preservesFiniteLimits (X : RingedSpace.{u, u}) {U V : Ope
       (Opposite.op ((Over.map (homOfLE h)).obj W.unop))) hc
 
 /-- Restriction to a smaller open subspace preserves finite limits. -/
-public instance restrictModulesOfLE_preservesFiniteLimits (X : RingedSpace.{u, u})
+public instance restrictModulesOfLE_preservesFiniteLimits (X : AlgebraicGeometry.RingedSpace.{u, u})
     {U V : Opens X.carrier} (h : V ≤ U) :
     PreservesFiniteLimits (restrictModulesOfLE.{u} X h) := by
   have : PreservesFiniteLimits
@@ -320,7 +322,7 @@ public instance restrictModulesOfLE_preservesFiniteLimits (X : RingedSpace.{u, u
       (V.sheafOfModulesEquivOver.{u} (structureSheafOfRings X)).functor))
 
 /-- Restriction to a smaller open subspace preserves finite colimits. -/
-public instance restrictModulesOfLE_preservesFiniteColimits (X : RingedSpace.{u, u})
+public instance restrictModulesOfLE_preservesFiniteColimits (X : AlgebraicGeometry.RingedSpace.{u, u})
     {U V : Opens X.carrier} (h : V ≤ U) :
     PreservesFiniteColimits (restrictModulesOfLE.{u} X h) := by
   have : (SheafOfModules.overMap.{u} (structureSheafOfRings X) (homOfLE h)).IsLeftAdjoint :=
@@ -331,7 +333,7 @@ public instance restrictModulesOfLE_preservesFiniteColimits (X : RingedSpace.{u,
       (V.sheafOfModulesEquivOver.{u} (structureSheafOfRings X)).functor))
 
 /-- Restricting `𝒪_X`-modules to `U` and then to `V ≤ U` is restricting them to `V`. -/
-public def restrictModulesOfLECompIso (X : RingedSpace.{u, u}) {U V : Opens X.carrier}
+public def restrictModulesOfLECompIso (X : AlgebraicGeometry.RingedSpace.{u, u}) {U V : Opens X.carrier}
     (h : V ≤ U) : restrictModules X U ⋙ restrictModulesOfLE X h ≅ restrictModules X V := by
   let R := structureSheafOfRings X
   let EU := U.sheafOfModulesEquivOver.{u} R
@@ -356,7 +358,7 @@ public def restrictModulesOfLECompIso (X : RingedSpace.{u, u}) {U V : Opens X.ca
 
 /-- Restricting a complex of `𝒪_X`-modules to `U` and then to `V ≤ U` gives its restriction
 to `V`. -/
-public def restrictComplexOfLEIso (X : RingedSpace.{u, u}) {U V : Opens X.carrier} (h : V ≤ U)
+public def restrictComplexOfLEIso (X : AlgebraicGeometry.RingedSpace.{u, u}) {U V : Opens X.carrier} (h : V ≤ U)
     (A : CochainComplex (OXMod.{u, u} X) ℤ) :
     ((restrictModulesOfLE X h).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (restrictComplex A U) ≅ restrictComplex A V :=
@@ -375,7 +377,7 @@ public theorem isIso_homologyMap_restrictComplexMap {A B : CochainComplex (OXMod
     (g : A ⟶ B) (U : Opens X.carrier) (j : ℤ)
     (h : IsIso (HomologicalComplex.homologyMap g j)) :
     IsIso (HomologicalComplex.homologyMap (restrictComplexMap g U) j) :=
-  isIso_homologyMap_mapHomologicalComplex (restrictModules X U) g j h
+  CategoryTheory.isIso_homologyMap_mapHomologicalComplex (restrictModules X U) g j h
 
 /-- Restriction to an open subspace preserves being an epimorphism on cohomology in a given
 degree, since it is exact. -/
@@ -383,10 +385,10 @@ public theorem epi_homologyMap_restrictComplexMap {A B : CochainComplex (OXMod.{
     (g : A ⟶ B) (U : Opens X.carrier) (j : ℤ)
     (h : Epi (HomologicalComplex.homologyMap g j)) :
     Epi (HomologicalComplex.homologyMap (restrictComplexMap g U) j) :=
-  epi_homologyMap_mapHomologicalComplex (restrictModules X U) g j h
+  CategoryTheory.epi_homologyMap_mapHomologicalComplex (restrictModules X U) g j h
 
 /-- Restriction to a smaller open subspace takes `𝒪_U` to `𝒪_V`. -/
-public def restrictModulesOfLEUnitIso (X : RingedSpace.{u, u}) {U V : Opens X.carrier}
+public def restrictModulesOfLEUnitIso (X : AlgebraicGeometry.RingedSpace.{u, u}) {U V : Opens X.carrier}
     (h : V ≤ U) :
     (restrictModulesOfLE X h).obj (structureModule (X.restrict U.isOpenEmbedding)) ≅
       structureModule (X.restrict V.isOpenEmbedding) :=
@@ -409,8 +411,8 @@ public theorem isDirectSummandOfFiniteFree_restrictModulesOfLE {U V : Opens X.ca
   obtain ⟨n, ⟨ρ⟩⟩ := (isDirectSummandOfFiniteFree_iff_retract _).mp hA
   exact (isDirectSummandOfFiniteFree_iff_retract _).mpr
     ⟨n, ⟨(ρ.map (restrictModulesOfLE X h)).trans
-      (((restrictModulesOfLE X h).retractMapBiproduct
-          (fun _ : Fin n => structureModule (X.restrict U.isOpenEmbedding))).trans
+      (((CategoryTheory.Functor.retractMapBiproduct (restrictModulesOfLE X h)
+          (fun _ : Fin n => structureModule (X.restrict U.isOpenEmbedding)))).trans
         (Retract.ofIso (biproduct.mapIso fun _ => restrictModulesOfLEUnitIso X h)))⟩⟩
 
 /-- The restriction of a strictly perfect complex of `𝒪_U`-modules to a smaller open subspace is
@@ -655,15 +657,15 @@ public theorem exists_local_strictlyPerfect_approximation {K : CochainComplex (O
     (fun j _ => hf j) (by have := hf a; exact IsIso.epi_of_iso _) x hxU
   refine ⟨W, hxW, ((restrictModulesOfLE X hWU).mapHomologicalComplex (ComplexShape.up ℤ)).obj P,
     isStrictlyPerfect_restrictModulesOfLE hWU hP, β ≫ (restrictComplexOfLEIso X hWU K).hom, ?_, ?_⟩
-  · exact fun j hj => isIso_homologyMap_comp _ _ j
-      (isIso_homologyMap_of_homotopy H j
-        (isIso_homologyMap_mapHomologicalComplex _ f j (hf j))
-        (isIso_homologyMap_mapHomologicalComplex _ α j (hα j hj)))
+  · exact fun j hj => CategoryTheory.isIso_homologyMap_comp _ _ j
+      (CategoryTheory.isIso_homologyMap_of_homotopy H j
+        (CategoryTheory.isIso_homologyMap_mapHomologicalComplex _ f j (hf j))
+        (CategoryTheory.isIso_homologyMap_mapHomologicalComplex _ α j (hα j hj)))
       inferInstance
-  · exact epi_homologyMap_comp _ _ m
-      (epi_homologyMap_of_homotopy H m
-        (isIso_homologyMap_mapHomologicalComplex _ f m (hf m))
-        (epi_homologyMap_mapHomologicalComplex _ α m hα₀))
+  · exact CategoryTheory.epi_homologyMap_comp _ _ m
+      (CategoryTheory.epi_homologyMap_of_homotopy H m
+        (CategoryTheory.isIso_homologyMap_mapHomologicalComplex _ f m (hf m))
+        (CategoryTheory.epi_homologyMap_mapHomologicalComplex _ α m hα₀))
       (IsIso.epi_of_iso _)
 
 variable [HasDerivedCategory.{d} (OXMod.{u, u} X)]
@@ -680,16 +682,16 @@ public theorem isPseudoCoherentComplexFrom_of_iso (E : DerivedCategory (OXMod.{u
     rw [← (IsIso.eq_comp_inv _).1 hfac]
     infer_instance
   have hγ : ∀ j : ℤ, IsIso (HomologicalComplex.homologyMap γ j) := fun j =>
-    isIso_homologyMap_of_isIso_Q_map γ hγiso j
+    CategoryTheory.isIso_homologyMap_of_isIso_Q_map γ hγiso j
   have hfq : ∀ j : ℤ, IsIso (HomologicalComplex.homologyMap f j) := fun j =>
-    isIso_homologyMap_of_isIso_Q_map f hf j
+    CategoryTheory.isIso_homologyMap_of_isIso_Q_map f hf j
   intro x
   obtain ⟨U, hxU, P, hP, α, hα, hα₀⟩ := hK' x
   have hαG : ∀ j : ℤ, m < j →
       IsIso (HomologicalComplex.homologyMap (α ≫ restrictComplexMap γ U) j) := fun j hj =>
-    isIso_homologyMap_comp _ _ j (hα j hj) (isIso_homologyMap_restrictComplexMap γ U j (hγ j))
+    CategoryTheory.isIso_homologyMap_comp _ _ j (hα j hj) (isIso_homologyMap_restrictComplexMap γ U j (hγ j))
   have hαG₀ : Epi (HomologicalComplex.homologyMap (α ≫ restrictComplexMap γ U) m) :=
-    epi_homologyMap_comp _ _ m hα₀
+    CategoryTheory.epi_homologyMap_comp _ _ m hα₀
       (by have := isIso_homologyMap_restrictComplexMap γ U m (hγ m); exact IsIso.epi_of_iso _)
   exact exists_local_strictlyPerfect_approximation (K := K) hP m
     (α ≫ restrictComplexMap γ U) hαG hαG₀ (restrictComplexMap f U)
@@ -717,10 +719,11 @@ public theorem isPseudoCoherentFrom_of_local_derived_approximation
   obtain ⟨U, hxU, P, hP, α, hα, hα₀⟩ := h x
   obtain ⟨G, γ, f, hf, hfac⟩ := DerivedCategory.left_fac α
   exact exists_local_strictlyPerfect_approximation (K := K) hP m γ
-    (fun j hj => isIso_homologyMap_of_left_fac α γ f hf hfac j (hα j hj))
-    (epi_homologyMap_of_left_fac α γ f hf hfac m hα₀) f
-    (fun j => isIso_homologyMap_of_isIso_Q_map f hf j) x hxU
+    (fun j hj => CategoryTheory.isIso_homologyMap_of_left_fac α γ f hf hfac j (hα j hj))
+    (CategoryTheory.epi_homologyMap_of_left_fac α γ f hf hfac m hα₀) f
+    (fun j => CategoryTheory.isIso_homologyMap_of_isIso_Q_map f hf j) x hxU
 
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

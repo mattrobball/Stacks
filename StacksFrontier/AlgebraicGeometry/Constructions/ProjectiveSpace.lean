@@ -50,6 +50,7 @@ rather than as a separate definition.
 
 @[expose] public section
 
+namespace Stacks
 open AlgebraicGeometry CategoryTheory Limits
 
 namespace AlgebraicGeometry
@@ -182,3 +183,4 @@ public noncomputable abbrev projectiveSpaceOverRing (n : ℕ) (R : CommRingCat.{
   projectiveSpaceOver n (Spec R)
 
 end AlgebraicGeometry
+end Stacks

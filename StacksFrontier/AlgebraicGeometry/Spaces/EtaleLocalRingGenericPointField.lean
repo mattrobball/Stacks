@@ -75,17 +75,19 @@ dimension zero is a field outright.
 * [Stacks Project, Tag 0EPB](https://stacks.math.columbia.edu/tag/0EPB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **The étale local ring of a reduced algebraic space at a codimension-zero point is a
@@ -97,7 +99,7 @@ image of `x̄`, hence zero; by Stacks 0BGS and Stacks 0E01 the ring `𝒪_{X, x�
 reduced local ring of Krull dimension zero is a field. -/
 theorem isField_etaleLocalRing_of_localRingDimension_eq_zero
     (hX : IsAlgebraicSpace B S hS X)
-    (hred : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} => IsReduced Y))
+    (hred : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y))
     (xbar : GeometricPoint B S hS X)
     (hdim : localRingDimension B S hS xbar.image = 0) :
     IsField (etaleLocalRing B S hS X xbar) := by
@@ -116,7 +118,7 @@ space at a generic point of an irreducible component of `|X|` has dimension zero
 `AlgebraicGeometry.Space.isField_etaleLocalRing_of_localRingDimension_eq_zero`. -/
 theorem isField_etaleLocalRing_of_mem_genericPoints
     (hX : IsAlgebraicSpace B S hS X)
-    (hred : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} => IsReduced Y))
+    (hred : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y))
     (hdec : IsDecentSpace B S hS X)
     (xbar : GeometricPoint B S hS X)
     (hgen : xbar.image ∈ genericPoints (points B S hS X)) :
@@ -175,3 +177,4 @@ end Length
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -50,7 +50,7 @@ def ExistsElementaryFibrationNeighbourhood : Prop :=
   ∀ (X : Scheme.{u}) (p : X ⟶ Spec (.of k)) (d : ℕ) [SmoothOfRelativeDimension d p]
     [IrreducibleSpace X], 1 ≤ d → ∀ x : X, IsClosed ({x} : Set X) →
     ∃ (U : X.Opens) (S : Scheme.{u}) (q : S ⟶ Spec (.of k)) (f : U.toScheme ⟶ S),
-      x ∈ U ∧ IsElementaryFibration f ∧ SmoothOfRelativeDimension (d - 1) q ∧
+      x ∈ U ∧ AlgebraicGeometry.IsElementaryFibration f ∧ SmoothOfRelativeDimension (d - 1) q ∧
         IsAffine S ∧ IrreducibleSpace S ∧ f ≫ q = U.ι ≫ p
 
 variable {k}

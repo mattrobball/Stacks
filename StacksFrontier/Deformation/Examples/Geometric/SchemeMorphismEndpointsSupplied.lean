@@ -39,9 +39,10 @@ condition on `Def_{X ⟶ Y}`, which
 * [Stacks Project, Tag 0DY8](https://stacks.math.columbia.edu/tag/0DY8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -251,3 +252,4 @@ end TargetForgetful
 end Deformation.Examples
 
 end
+end Stacks

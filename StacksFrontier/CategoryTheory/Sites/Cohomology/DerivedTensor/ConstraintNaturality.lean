@@ -108,15 +108,15 @@ end Stacks.SheafOfModules
 
 attribute [local instance] HasDerivedCategory.standard
 
-attribute [local instance] _root_.SheafOfModules.monoidalCategorySheafTensor
-  _root_.SheafOfModules.symmetricCategorySheafTensor
-  _root_.SheafOfModules.monoidalPreadditiveSheafTensor
-  _root_.SheafOfModules.monoidalClosedSheafTensor
-  _root_.SheafOfModules.preservesColimit_tensorRight_sheafTensor
+attribute [local instance] Stacks.SheafOfModules.monoidalCategorySheafTensor
+  Stacks.SheafOfModules.symmetricCategorySheafTensor
+  Stacks.SheafOfModules.monoidalPreadditiveSheafTensor
+  Stacks.SheafOfModules.monoidalClosedSheafTensor
+  Stacks.SheafOfModules.preservesColimit_tensorRight_sheafTensor
 
 namespace Stacks.DerivedTensor.RingedSite
 
-variable (X : RingedSite.{u, u, u})
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
@@ -192,16 +192,16 @@ lemma rightUnitTrans_app_Q (K : CochainComplex (Modules X.O) ℤ) :
 `Stacks.DerivedTensor.RingedSite.DerivedTensorProduct.rightUnitTrans` at that object.** -/
 lemma rightUnitIso_hom_eq (A : DerivedModules X.O) :
     (T.rightUnitIso X A).hom = (rightUnitTrans X T).app A := by
-  have hnat := (rightUnitTrans X T).naturality (RingedSite.kFlatModelIso X A).hom
+  have hnat := (rightUnitTrans X T).naturality (AlgebraicGeometry.RingedSite.kFlatModelIso X A).hom
   rw [rightUnitTrans_app_Q] at hnat
   have hR : (T.rightUnitIso X A).hom =
-      ((T.tensor.mapIso (RingedSite.kFlatModelIso X A)).app (unitObject X)).inv ≫
-        (T.comparisonRight (RingedSite.kFlatModel X A) (unitComplex X)
+      ((T.tensor.mapIso (AlgebraicGeometry.RingedSite.kFlatModelIso X A)).app (unitObject X)).inv ≫
+        (T.comparisonRight (AlgebraicGeometry.RingedSite.kFlatModel X A) (unitComplex X)
             (Stacks.SheafOfModules.isKFlat_single_unit X.O)).hom ≫
           DerivedCategory.Q.map (Stacks.SheafOfModules.tensorComplexUnitIso X.O
-              (RingedSite.kFlatModel X A)).hom ≫
-            (RingedSite.kFlatModelIso X A).hom := rfl
-  refine (cancel_epi ((T.tensor.mapIso (RingedSite.kFlatModelIso X A)).app
+              (AlgebraicGeometry.RingedSite.kFlatModel X A)).hom ≫
+            (AlgebraicGeometry.RingedSite.kFlatModelIso X A).hom := rfl
+  refine (cancel_epi ((T.tensor.mapIso (AlgebraicGeometry.RingedSite.kFlatModelIso X A)).app
     (unitObject X)).hom).1 ?_
   rw [hR, Iso.hom_inv_id_assoc, ← Category.assoc]
   exact hnat.symm
@@ -327,24 +327,24 @@ objects.** -/
 lemma braidingIso_hom_eq (A B : DerivedModules X.O) :
     (T.braidingIso X A B).hom = ((braidingTrans X T).app A).app B := by
   have key := flipTrans_naturality_pair T.tensor (braidingTrans X T)
-    (RingedSite.kFlatModelIso X A).hom (RingedSite.kFlatModelIso X B).hom
-  rw [braidingTrans_app_app X T (RingedSite.kFlatModel X A) (RingedSite.kFlatModel X B)
-    (RingedSite.isKFlat_kFlatModel X A) (RingedSite.isKFlat_kFlatModel X B)] at key
+    (AlgebraicGeometry.RingedSite.kFlatModelIso X A).hom (AlgebraicGeometry.RingedSite.kFlatModelIso X B).hom
+  rw [braidingTrans_app_app X T (AlgebraicGeometry.RingedSite.kFlatModel X A) (AlgebraicGeometry.RingedSite.kFlatModel X B)
+    (AlgebraicGeometry.RingedSite.isKFlat_kFlatModel X A) (AlgebraicGeometry.RingedSite.isKFlat_kFlatModel X B)] at key
   have hB : (T.braidingIso X A B).hom =
-      ((T.tensor.mapIso (RingedSite.kFlatModelIso X A)).app B).inv ≫
-        ((T.tensor.obj (DerivedCategory.Q.obj (RingedSite.kFlatModel X A))).mapIso
-            (RingedSite.kFlatModelIso X B)).inv ≫
-          (T.comparison (RingedSite.kFlatModel X A) (RingedSite.kFlatModel X B)
-              (RingedSite.isKFlat_kFlatModel X A)
-              (RingedSite.isKFlat_kFlatModel X B)).hom ≫
+      ((T.tensor.mapIso (AlgebraicGeometry.RingedSite.kFlatModelIso X A)).app B).inv ≫
+        ((T.tensor.obj (DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.kFlatModel X A))).mapIso
+            (AlgebraicGeometry.RingedSite.kFlatModelIso X B)).inv ≫
+          (T.comparison (AlgebraicGeometry.RingedSite.kFlatModel X A) (AlgebraicGeometry.RingedSite.kFlatModel X B)
+              (AlgebraicGeometry.RingedSite.isKFlat_kFlatModel X A)
+              (AlgebraicGeometry.RingedSite.isKFlat_kFlatModel X B)).hom ≫
             DerivedCategory.Q.map (Stacks.SheafOfModules.Tensor.tensorComplexFlipIso X.O
-                (RingedSite.kFlatModel X A) (RingedSite.kFlatModel X B)).hom ≫
-              (T.comparison (RingedSite.kFlatModel X B) (RingedSite.kFlatModel X A)
-                  (RingedSite.isKFlat_kFlatModel X B)
-                  (RingedSite.isKFlat_kFlatModel X A)).inv ≫
-                (T.tensor.obj (DerivedCategory.Q.obj (RingedSite.kFlatModel X B))).map
-                    (RingedSite.kFlatModelIso X A).hom ≫
-                  (T.tensor.map (RingedSite.kFlatModelIso X B).hom).app A := rfl
+                (AlgebraicGeometry.RingedSite.kFlatModel X A) (AlgebraicGeometry.RingedSite.kFlatModel X B)).hom ≫
+              (T.comparison (AlgebraicGeometry.RingedSite.kFlatModel X B) (AlgebraicGeometry.RingedSite.kFlatModel X A)
+                  (AlgebraicGeometry.RingedSite.isKFlat_kFlatModel X B)
+                  (AlgebraicGeometry.RingedSite.isKFlat_kFlatModel X A)).inv ≫
+                (T.tensor.obj (DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.kFlatModel X B))).map
+                    (AlgebraicGeometry.RingedSite.kFlatModelIso X A).hom ≫
+                  (T.tensor.map (AlgebraicGeometry.RingedSite.kFlatModelIso X B).hom).app A := rfl
   refine Eq.symm ?_
   rw [hB, Iso.eq_inv_comp, Iso.eq_inv_comp]
   simp only [Category.assoc] at key ⊢

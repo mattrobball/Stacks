@@ -76,11 +76,13 @@ composite of the two `pageInfinityIso`s.
   two of Mathlib's presentations of a spectral sequence, not a statement of the Stacks project.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Category Limits ComplexShape HomologicalComplex
+open _root_.CategoryTheory Category Limits _root_.ComplexShape _root_.HomologicalComplex
 
 namespace CategoryTheory.SpectralSequence
+open scoped _root_.CategoryTheory.SpectralSequence
 
 variable {C : Type*} [Category C] [Abelian C] {E : E₂CohomologicalSpectralSequence C}
 
@@ -88,7 +90,7 @@ variable {C : Type*} [Category C] [Abelian C] {E : E₂CohomologicalSpectralSequ
 into `pq` on the page `r` vanishes as soon as `pq.1 < r`: the source of such a differential is
 `(pq.1 - r, pq.2 + r - 1)`, whose first coordinate is negative, so the page vanishes there. -/
 lemma IsFirstQuadrant.hasEdgeMonoAt (hE : IsFirstQuadrant E) (pq : ℤ × ℤ) (r : ℤ) (hr : 2 ≤ r)
-    (hp : pq.1 < r) : E.HasEdgeMonoAt pq r where
+    (hp : pq.1 < r) : (HasEdgeMonoAt E pq r) where
   le := hr
   zero pq' := by
     by_cases h : (ComplexShape.up' ((r, 1 - r) : ℤ × ℤ)).Rel pq' pq
@@ -104,7 +106,7 @@ out of `pq` on the page `r` vanishes as soon as `pq.2 + 1 < r`: the target of su
 is `(pq.1 + r, pq.2 + 1 - r)`, whose second coordinate is negative, so the page vanishes
 there. -/
 lemma IsFirstQuadrant.hasEdgeEpiAt (hE : IsFirstQuadrant E) (pq : ℤ × ℤ) (r : ℤ) (hr : 2 ≤ r)
-    (hq : pq.2 + 1 < r) : E.HasEdgeEpiAt pq r where
+    (hq : pq.2 + 1 < r) : (HasEdgeEpiAt E pq r) where
   le := hr
   zero pq' := by
     by_cases h : (ComplexShape.up' ((r, 1 - r) : ℤ × ℤ)).Rel pq pq'
@@ -119,7 +121,7 @@ lemma IsFirstQuadrant.hasEdgeEpiAt (hE : IsFirstQuadrant E) (pq : ℤ × ℤ) (r
 every position: the differentials into `pq` vanish from the page `max 2 (pq.1 + 1)` on, and those
 out of `pq` from the page `max 2 (pq.2 + 2)` on. -/
 lemma IsFirstQuadrant.hasPageInfinityAt (hE : IsFirstQuadrant E) (pq : ℤ × ℤ) :
-    E.HasPageInfinityAt pq where
+    (HasPageInfinityAt E pq) where
   nonempty_hasEdgeMonoSet :=
     ⟨max 2 (pq.1 + 1), le_max_left _ _, fun r hr =>
       hE.hasEdgeMonoAt pq r (by omega) (by omega)⟩
@@ -130,14 +132,14 @@ lemma IsFirstQuadrant.hasPageInfinityAt (hE : IsFirstQuadrant E) (pq : ℤ × �
 /-- In a first quadrant cohomological spectral sequence indexed by `ℤ × ℤ`, all the differentials
 into `pq` vanish from the page `r` on as soon as `pq.1 + 1 ≤ r`. -/
 lemma IsFirstQuadrant.hasEdgeMonoAtFrom (hE : IsFirstQuadrant E) (pq : ℤ × ℤ) (r : ℤ) (hr : 2 ≤ r)
-    (hp : pq.1 + 1 ≤ r) [E.HasPageInfinityAt pq] : E.HasEdgeMonoAtFrom pq r where
-  le := E.rToMin_LE pq r ⟨hr, fun r' hr' => hE.hasEdgeMonoAt pq r' (by omega) (by omega)⟩
+    (hp : pq.1 + 1 ≤ r) [(HasPageInfinityAt E pq)] : (HasEdgeMonoAtFrom E pq r) where
+  le := (rToMin_LE E pq r ⟨hr, fun r' hr' => hE.hasEdgeMonoAt pq r' (by omega) (by omega)⟩)
 
 /-- In a first quadrant cohomological spectral sequence indexed by `ℤ × ℤ`, all the differentials
 out of `pq` vanish from the page `r` on as soon as `pq.2 + 2 ≤ r`. -/
 lemma IsFirstQuadrant.hasEdgeEpiAtFrom (hE : IsFirstQuadrant E) (pq : ℤ × ℤ) (r : ℤ) (hr : 2 ≤ r)
-    (hq : pq.2 + 2 ≤ r) [E.HasPageInfinityAt pq] : E.HasEdgeEpiAtFrom pq r where
-  le := E.rFromMin_LE pq r ⟨hr, fun r' hr' => hE.hasEdgeEpiAt pq r' (by omega) (by omega)⟩
+    (hq : pq.2 + 2 ≤ r) [(HasPageInfinityAt E pq)] : (HasEdgeEpiAtFrom E pq r) where
+  le := (rFromMin_LE E pq r ⟨hr, fun r' hr' => hE.hasEdgeEpiAt pq r' (by omega) (by omega)⟩)
 
 /-- A term of a page of the `ℕ × ℕ`-indexed repackaging *is* the corresponding term of the page
 of the original `ℤ × ℤ`-indexed spectral sequence: this identification is `Iso.refl`, the two
@@ -164,44 +166,44 @@ both sides, which by `IsFirstQuadrant.hasEdgeMonoAtFrom`, `IsFirstQuadrant.hasEd
 noncomputable def firstQuadrantNatPageInfinityIsoOfLE (E : E₂CohomologicalSpectralSequence C)
     (hE : IsFirstQuadrant E) (pq : ℕ × ℕ) (r : ℤ) (hp : (pq.1 : ℤ) + 1 ≤ r)
     (hq : (pq.2 : ℤ) + 2 ≤ r) :
-    (firstQuadrantNat E hE).pageInfinity pq ≅ E.pageInfinity ((pq.1 : ℤ), (pq.2 : ℤ)) :=
+    (SpectralSequence.pageInfinity (firstQuadrantNat E hE) pq) ≅ (SpectralSequence.pageInfinity E ((pq.1 : ℤ), (pq.2 : ℤ))) :=
   haveI hr : (2 : ℤ) ≤ r := by omega
-  haveI : E.HasPageInfinityAt ((pq.1 : ℤ), (pq.2 : ℤ)) := hE.hasPageInfinityAt _
-  haveI : E.HasEdgeMonoAtFrom ((pq.1 : ℤ), (pq.2 : ℤ)) r :=
+  haveI : (HasPageInfinityAt E ((pq.1 : ℤ), (pq.2 : ℤ))) := hE.hasPageInfinityAt _
+  haveI : (HasEdgeMonoAtFrom E ((pq.1 : ℤ), (pq.2 : ℤ)) r) :=
     hE.hasEdgeMonoAtFrom _ r hr (by change (pq.1 : ℤ) + 1 ≤ r; omega)
-  haveI : E.HasEdgeEpiAtFrom ((pq.1 : ℤ), (pq.2 : ℤ)) r :=
+  haveI : (HasEdgeEpiAtFrom E ((pq.1 : ℤ), (pq.2 : ℤ)) r) :=
     hE.hasEdgeEpiAtFrom _ r hr (by change (pq.2 : ℤ) + 2 ≤ r; omega)
-  haveI : (firstQuadrantNat E hE).HasEdgeMonoAtFrom pq r :=
+  haveI : (HasEdgeMonoAtFrom (firstQuadrantNat E hE) pq r) :=
     CohomologicalSpectralSequenceNat.hasEdgeMonoAtFrom _ pq r hp hr
-  haveI : (firstQuadrantNat E hE).HasEdgeEpiAtFrom pq r :=
+  haveI : (HasEdgeEpiAtFrom (firstQuadrantNat E hE) pq r) :=
     CohomologicalSpectralSequenceNat.hasEdgeEpiAtFrom _ pq r hq hr
-  (firstQuadrantNat E hE).pageInfinityIso pq r ≪≫
-    (E.pageInfinityIso ((pq.1 : ℤ), (pq.2 : ℤ)) r).symm
+  (pageInfinityIso (firstQuadrantNat E hE)) pq r ≪≫
+    ((pageInfinityIso E ((pq.1 : ℤ), (pq.2 : ℤ)) r)).symm
 
 section
 
 variable (E : E₂CohomologicalSpectralSequence C) (hE : IsFirstQuadrant E) (pq : ℕ × ℕ) (r : ℤ)
   (hp : (pq.1 : ℤ) + 1 ≤ r) (hq : (pq.2 : ℤ) + 2 ≤ r)
-  [E.HasPageInfinityAt ((pq.1 : ℤ), (pq.2 : ℤ))]
-  [E.HasEdgeMonoAtFrom ((pq.1 : ℤ), (pq.2 : ℤ)) r] [E.HasEdgeEpiAtFrom ((pq.1 : ℤ), (pq.2 : ℤ)) r]
-  [(firstQuadrantNat E hE).HasEdgeMonoAtFrom pq r]
-  [(firstQuadrantNat E hE).HasEdgeEpiAtFrom pq r]
+  [(HasPageInfinityAt E ((pq.1 : ℤ), (pq.2 : ℤ)))]
+  [(HasEdgeMonoAtFrom E ((pq.1 : ℤ), (pq.2 : ℤ)) r)] [(HasEdgeEpiAtFrom E ((pq.1 : ℤ), (pq.2 : ℤ)) r)]
+  [(HasEdgeMonoAtFrom (firstQuadrantNat E hE) pq r)]
+  [(HasEdgeEpiAtFrom (firstQuadrantNat E hE) pq r)]
 
 /-- Nothing is transported: the comparison of the two infinity pages is the composite
 `E_∞ ≅ E_r = E_r ≅ E_∞` of the two `pageInfinityIso`s, the middle equality being the identity on
 one and the same object. -/
 lemma firstQuadrantNatPageInfinityIsoOfLE_hom :
     (firstQuadrantNatPageInfinityIsoOfLE E hE pq r hp hq).hom =
-      ((firstQuadrantNat E hE).pageInfinityIso pq r).hom ≫
-        (E.pageInfinityIso ((pq.1 : ℤ), (pq.2 : ℤ)) r).inv := by
+      ((pageInfinityIso (firstQuadrantNat E hE) pq r)).hom ≫
+        ((pageInfinityIso E ((pq.1 : ℤ), (pq.2 : ℤ)) r)).inv := by
   rfl
 
 /-- The inverse of the comparison of the two infinity pages, as a composite of the two
 `pageInfinityIso`s. -/
 lemma firstQuadrantNatPageInfinityIsoOfLE_inv :
     (firstQuadrantNatPageInfinityIsoOfLE E hE pq r hp hq).inv =
-      (E.pageInfinityIso ((pq.1 : ℤ), (pq.2 : ℤ)) r).hom ≫
-        ((firstQuadrantNat E hE).pageInfinityIso pq r).inv := by
+      ((pageInfinityIso E ((pq.1 : ℤ), (pq.2 : ℤ)) r)).hom ≫
+        ((pageInfinityIso (firstQuadrantNat E hE) pq r)).inv := by
   rfl
 
 end
@@ -211,7 +213,7 @@ the original spectral sequence at the image of `pq` in `ℤ × ℤ`, computed on
 `max (pq.1 + 1) (pq.2 + 2)` on which both sides have stabilised. -/
 noncomputable def firstQuadrantNatPageInfinityIso (E : E₂CohomologicalSpectralSequence C)
     (hE : IsFirstQuadrant E) (pq : ℕ × ℕ) :
-    (firstQuadrantNat E hE).pageInfinity pq ≅ E.pageInfinity ((pq.1 : ℤ), (pq.2 : ℤ)) :=
+    (SpectralSequence.pageInfinity (firstQuadrantNat E hE) pq) ≅ (SpectralSequence.pageInfinity E ((pq.1 : ℤ), (pq.2 : ℤ))) :=
   firstQuadrantNatPageInfinityIsoOfLE E hE pq (max ((pq.1 : ℤ) + 1) ((pq.2 : ℤ) + 2))
     (le_max_left _ _) (le_max_right _ _)
 
@@ -226,3 +228,4 @@ lemma firstQuadrantNatPageInfinityIso_eq (E : E₂CohomologicalSpectralSequence 
 end CategoryTheory.SpectralSequence
 
 end
+end Stacks

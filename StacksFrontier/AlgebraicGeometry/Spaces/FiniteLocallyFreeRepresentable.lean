@@ -129,15 +129,17 @@ identification the source leaves implicit, not one of its citations.
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-! ### The two implications of Stacks 03ZU, each granted one half of the chart comparison -/
@@ -162,7 +164,7 @@ theorem isFiniteLocallyFree_of_presheaf_of_chartComparison_at (f : X ⟶ Y)
           (smallEtaleRingedSite B S hS Y.obj Y.property).O).over V)
         ((pushforwardStructureModule B S hS f).over V))
     (h : (MorphismProperty.inverseImage
-      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f.hom) :
     IsFiniteLocallyFree B S hS f :=
   (isFiniteLocallyFree_iff_over_of_isSurjective B S hS f V hV).2
@@ -190,7 +192,7 @@ theorem presheaf_of_isFiniteLocallyFree_of_chartComparison_at (f : X ⟶ Y)
         ((BigFppfOver.toScheme B S hS).map (hf.snd V.obj.hom)))
     (h : IsFiniteLocallyFree B S hS f) :
     (MorphismProperty.inverseImage
-      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f.hom :=
   (isFiniteLocallyFree_presheaf_iff_of_etaleChart_surjectiveOnPoints
       B S hS X.property Y.property hf V.property hV).2
@@ -224,7 +226,7 @@ theorem presheaf_iff_isFiniteLocallyFree_of_chartComparison_at (f : X ⟶ Y)
       Stacks.Morphisms.IsFiniteLocallyFree
         ((BigFppfOver.toScheme B S hS).map (hf.snd V.obj.hom))) :
     (MorphismProperty.inverseImage
-        (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+        (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf f.hom ↔
       IsFiniteLocallyFree B S hS f :=
   ⟨isFiniteLocallyFree_of_presheaf_of_chartComparison_at B S hS f hf V hV hcross.2,
@@ -257,7 +259,7 @@ theorem presheaf_iff_isFiniteLocallyFree_iff_chartComparison (f : X ⟶ Y)
     (hf : yoneda.relativelyRepresentable f.hom)
     (V : (smallEtaleRingedSite B S hS Y.obj Y.property).C) (hV : IsSurjective B S hS V.obj.hom) :
     (((MorphismProperty.inverseImage
-          (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+          (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf f.hom ↔
         IsFiniteLocallyFree B S hS f) ↔
       (Stacks.Morphisms.IsFiniteLocallyFree
@@ -324,3 +326,4 @@ theorem presheaf_iff_isFiniteLocallyFreeOfRank_iff_chartComparison (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

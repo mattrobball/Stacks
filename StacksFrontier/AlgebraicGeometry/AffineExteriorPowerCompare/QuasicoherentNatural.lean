@@ -58,16 +58,16 @@ universe t a v₁ u₁ u
 namespace SheafOfModules.GradedAlgebra.IsUniversal
 
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
-  {M N : SheafOfModules.{a} R} {A E A' E' : GradedAlgebra.{t, a} R}
-  {P : ∀ B : GradedAlgebra.{t, a} R, (M ⟶ B.piece 1) → Prop}
-  {Q : ∀ B : GradedAlgebra.{t, a} R, (N ⟶ B.piece 1) → Prop}
+  {M N : SheafOfModules.{a} R} {A E A' E' : Stacks.SheafOfModules.GradedAlgebra.{t, a} R}
+  {P : ∀ B : Stacks.SheafOfModules.GradedAlgebra.{t, a} R, (M ⟶ B.piece 1) → Prop}
+  {Q : ∀ B : Stacks.SheafOfModules.GradedAlgebra.{t, a} R, (N ⟶ B.piece 1) → Prop}
   {ιA : M ⟶ A.piece 1} {ιE : M ⟶ E.piece 1} {ιA' : N ⟶ A'.piece 1} {ιE' : N ⟶ E'.piece 1}
 
 /-- The canonical comparison of a universal graded algebra with itself is the identity: the
 `desc` of its own generator is the identity homomorphism. -/
-theorem pieceIso_self (hA : IsUniversal P A ιA) (n : ℤ) :
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.IsUniversal.pieceIso_self (hA : Stacks.SheafOfModules.GradedAlgebra.IsUniversal P A ιA) (n : ℤ) :
     hA.pieceIso hA n = Iso.refl (A.piece n) :=
-  Iso.ext (congrArg (fun k : UnitalHom A A => k.app n) (hA.eq_id (hA.desc_extends A ιA hA.1)))
+  Iso.ext (congrArg (fun k : Stacks.SheafOfModules.GradedAlgebra.UnitalHom A A => k.app n) (hA.eq_id (hA.desc_extends A ιA hA.1)))
 
 /-- **The canonical comparison between two graded algebras universal for the same property is
 natural.** Let `A`, `E` both be universal for `P` over `M` and `A'`, `E'` both universal for `Q`
@@ -77,22 +77,22 @@ over `N`. A morphism `u : M ⟶ N` together with unital homomorphisms `h : A ⟶
 `A.piece n ⟶ E.piece n ⟶ E'.piece n = A.piece n ⟶ A'.piece n ⟶ E'.piece n`
 
 commute, the horizontal maps being the canonical comparisons. -/
-theorem pieceIso_naturality (hA : IsUniversal P A ιA) (hE : IsUniversal P E ιE)
-    (hA' : IsUniversal Q A' ιA') (hE' : IsUniversal Q E' ιE') {u : M ⟶ N}
-    (hu : P E' (u ≫ ιE')) {h : UnitalHom A A'} {g : UnitalHom E E'}
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.IsUniversal.pieceIso_naturality (hA : Stacks.SheafOfModules.GradedAlgebra.IsUniversal P A ιA) (hE : Stacks.SheafOfModules.GradedAlgebra.IsUniversal P E ιE)
+    (hA' : Stacks.SheafOfModules.GradedAlgebra.IsUniversal Q A' ιA') (hE' : Stacks.SheafOfModules.GradedAlgebra.IsUniversal Q E' ιE') {u : M ⟶ N}
+    (hu : P E' (u ≫ ιE')) {h : Stacks.SheafOfModules.GradedAlgebra.UnitalHom A A'} {g : Stacks.SheafOfModules.GradedAlgebra.UnitalHom E E'}
     (hh : ιA ≫ h.app 1 = u ≫ ιA') (hg : ιE ≫ g.app 1 = u ≫ ιE') (n : ℤ) :
     (hA.pieceIso hE n).hom ≫ g.app n = h.app n ≫ (hA'.pieceIso hE' n).hom := by
   have key : (hA.desc E ιE hE.1).comp g = h.comp (hA'.desc E' ιE' hE'.1) := by
     refine hA.hom_ext hu ?_ ?_
-    · rw [UnitalHom.comp_app, ← Category.assoc, hA.desc_extends, hg]
-    · rw [UnitalHom.comp_app, ← Category.assoc, hh, Category.assoc, hA'.desc_extends]
-  simpa using congrArg (fun k : UnitalHom A E' => k.app n) key
+    · rw [Stacks.SheafOfModules.GradedAlgebra.UnitalHom.comp_app, ← Category.assoc, hA.desc_extends, hg]
+    · rw [Stacks.SheafOfModules.GradedAlgebra.UnitalHom.comp_app, ← Category.assoc, hh, Category.assoc, hA'.desc_extends]
+  simpa using congrArg (fun k : Stacks.SheafOfModules.GradedAlgebra.UnitalHom A E' => k.app n) key
 
 end SheafOfModules.GradedAlgebra.IsUniversal
 
 namespace Stacks.AffineExteriorPower
 
-open SheafOfModules.GradedAlgebra (IsExteriorAlgebra SquareZero UnitalHom)
+open _root_.Stacks.SheafOfModules.GradedAlgebra (IsExteriorAlgebra SquareZero UnitalHom)
 
 variable {R : CommRingCat.{u}} {F G : (Spec R).Modules} [F.IsQuasicoherent] [G.IsQuasicoherent]
 
@@ -119,9 +119,9 @@ theorem isExteriorAlgebra_tildeΓ {E : SheafOfModules.GradedAlgebra.{u} (Spec R)
 `Γ(F)~`, in degree `n`. -/
 noncomputable def tildeΓPieceIso {E : SheafOfModules.GradedAlgebra.{u} (Spec R).ringCatSheaf}
     {gen : F ⟶ E.piece 1} (hE : E.IsExteriorAlgebra gen) (n : ℕ) :
-    (specTildeAlgebras R (moduleSpecΓFunctor.obj F)).exteriorPower n ≅ E.piece (n : ℤ) :=
+    (AlgebraicGeometry.specTildeAlgebras R (moduleSpecΓFunctor.obj F)).exteriorPower n ≅ E.piece (n : ℤ) :=
   SheafOfModules.GradedAlgebra.IsUniversal.pieceIso
-    (specTildeAlgebras R (moduleSpecΓFunctor.obj F)).exterior_isExteriorAlgebra.isUniversal
+    (AlgebraicGeometry.specTildeAlgebras R (moduleSpecΓFunctor.obj F)).exterior_isExteriorAlgebra.isUniversal
     (isExteriorAlgebra_tildeΓ hE).isUniversal (n : ℤ)
 
 /-- **The quasi-coherent comparison factors through the comparison for `Γ(F)~`.** Written on the
@@ -133,14 +133,14 @@ theorem quasicoherentExteriorPowerΓIso_inv_eq
     (hE : E.IsExteriorAlgebra gen) (n : ℕ) :
     (quasicoherentExteriorPowerΓIso F hE n).inv =
       (exteriorPowerΓIso (moduleSpecΓFunctor.obj F)
-            (specTildeAlgebras R (moduleSpecΓFunctor.obj F)) n).inv ≫
+            (AlgebraicGeometry.specTildeAlgebras R (moduleSpecΓFunctor.obj F)) n).inv ≫
         moduleSpecΓFunctor.map (tildeΓPieceIso hE n).hom := by
   have hself : (SheafOfModules.TensorExteriorSymmetricAlgebras.exteriorAlgebraIso
-        (specTildeAlgebras R (moduleSpecΓFunctor.obj F))
-        (specTildeAlgebras R (moduleSpecΓFunctor.obj F)) (n : ℤ)).hom =
-      𝟙 ((specTildeAlgebras R (moduleSpecΓFunctor.obj F)).exteriorPower n) :=
+        (AlgebraicGeometry.specTildeAlgebras R (moduleSpecΓFunctor.obj F))
+        (AlgebraicGeometry.specTildeAlgebras R (moduleSpecΓFunctor.obj F)) (n : ℤ)).hom =
+      𝟙 ((AlgebraicGeometry.specTildeAlgebras R (moduleSpecΓFunctor.obj F)).exteriorPower n) :=
     congrArg Iso.hom (SheafOfModules.GradedAlgebra.IsUniversal.pieceIso_self
-      (specTildeAlgebras R (moduleSpecΓFunctor.obj F)).exterior_isExteriorAlgebra.isUniversal
+      (AlgebraicGeometry.specTildeAlgebras R (moduleSpecΓFunctor.obj F)).exterior_isExteriorAlgebra.isUniversal
       (n : ℤ))
   have hcomp := (congrArg (fun k => (AlgebraicGeometry.tildeExteriorPowerIso R
     (moduleSpecΓFunctor.obj F) n).hom ≫ k) hself).trans (Category.comp_id _)
@@ -148,7 +148,7 @@ theorem quasicoherentExteriorPowerΓIso_inv_eq
     (AlgebraicGeometry.tildeExteriorPowerIso R (moduleSpecΓFunctor.obj F) n).hom
     (tildeΓPieceIso hE n).hom
   have h2 : (exteriorPowerΓIso (moduleSpecΓFunctor.obj F)
-          (specTildeAlgebras R (moduleSpecΓFunctor.obj F)) n).inv =
+          (AlgebraicGeometry.specTildeAlgebras R (moduleSpecΓFunctor.obj F)) n).inv =
       (tilde.toTildeΓNatIso.app (ModuleCat.of ↥R ↥(⋀[↥R]^n ↥(moduleSpecΓFunctor.obj F)))).hom ≫
         moduleSpecΓFunctor.map
           (AlgebraicGeometry.tildeExteriorPowerIso R (moduleSpecΓFunctor.obj F) n).hom :=
@@ -157,7 +157,7 @@ theorem quasicoherentExteriorPowerΓIso_inv_eq
           (ModuleCat.of ↥R ↥(⋀[↥R]^n ↥(moduleSpecΓFunctor.obj F)))).hom ≫
         moduleSpecΓFunctor.map k)
         ((tildeExteriorPowerIso_hom (moduleSpecΓFunctor.obj F)
-          (specTildeAlgebras R (moduleSpecΓFunctor.obj F)) n).trans hcomp))
+          (AlgebraicGeometry.specTildeAlgebras R (moduleSpecΓFunctor.obj F)) n).trans hcomp))
   refine Eq.trans (congrArg (fun k => (tilde.toTildeΓNatIso.app
     (ModuleCat.of ↥R ↥(⋀[↥R]^n ↥(moduleSpecΓFunctor.obj F)))).hom ≫ k) hmc) ?_
   exact (Category.assoc _ _ _).symm.trans
@@ -183,27 +183,27 @@ theorem quasicoherentExteriorPowerΓIso_inv_natural (φ : F ⟶ G)
       (quasicoherentExteriorPowerΓIso F hE n).inv ≫
         moduleSpecΓFunctor.map (g.app (n : ℤ)) := by
   have hsheaf := exteriorPowerΓIso_inv_natural (moduleSpecΓFunctor.map φ) n
-    (specTildeAlgebras R (moduleSpecΓFunctor.obj F))
-    (specTildeAlgebras R (moduleSpecΓFunctor.obj G))
-    ((specTildeAlgebras R (moduleSpecΓFunctor.obj F)).exterior_isExteriorAlgebra.map
-      (specTildeAlgebras R (moduleSpecΓFunctor.obj G)).exterior_isExteriorAlgebra
+    (AlgebraicGeometry.specTildeAlgebras R (moduleSpecΓFunctor.obj F))
+    (AlgebraicGeometry.specTildeAlgebras R (moduleSpecΓFunctor.obj G))
+    ((AlgebraicGeometry.specTildeAlgebras R (moduleSpecΓFunctor.obj F)).exterior_isExteriorAlgebra.map
+      (AlgebraicGeometry.specTildeAlgebras R (moduleSpecΓFunctor.obj G)).exterior_isExteriorAlgebra
       (tilde.map (moduleSpecΓFunctor.map φ)))
-    ((specTildeAlgebras R (moduleSpecΓFunctor.obj F)).exterior_isExteriorAlgebra.map_app_one
-      (specTildeAlgebras R (moduleSpecΓFunctor.obj G)).exterior_isExteriorAlgebra
+    ((AlgebraicGeometry.specTildeAlgebras R (moduleSpecΓFunctor.obj F)).exterior_isExteriorAlgebra.map_app_one
+      (AlgebraicGeometry.specTildeAlgebras R (moduleSpecΓFunctor.obj G)).exterior_isExteriorAlgebra
       (tilde.map (moduleSpecΓFunctor.map φ)))
   have hpiece : (tildeΓPieceIso hE n).hom ≫ g.app (n : ℤ) =
-      ((specTildeAlgebras R (moduleSpecΓFunctor.obj F)).exterior_isExteriorAlgebra.map
-          (specTildeAlgebras R (moduleSpecΓFunctor.obj G)).exterior_isExteriorAlgebra
+      ((AlgebraicGeometry.specTildeAlgebras R (moduleSpecΓFunctor.obj F)).exterior_isExteriorAlgebra.map
+          (AlgebraicGeometry.specTildeAlgebras R (moduleSpecΓFunctor.obj G)).exterior_isExteriorAlgebra
           (tilde.map (moduleSpecΓFunctor.map φ))).app (n : ℤ) ≫
         (tildeΓPieceIso hE' n).hom :=
     SheafOfModules.GradedAlgebra.IsUniversal.pieceIso_naturality
-      (specTildeAlgebras R (moduleSpecΓFunctor.obj F)).exterior_isExteriorAlgebra.isUniversal
+      (AlgebraicGeometry.specTildeAlgebras R (moduleSpecΓFunctor.obj F)).exterior_isExteriorAlgebra.isUniversal
       (isExteriorAlgebra_tildeΓ hE).isUniversal
-      (specTildeAlgebras R (moduleSpecΓFunctor.obj G)).exterior_isExteriorAlgebra.isUniversal
+      (AlgebraicGeometry.specTildeAlgebras R (moduleSpecΓFunctor.obj G)).exterior_isExteriorAlgebra.isUniversal
       (isExteriorAlgebra_tildeΓ hE').isUniversal
       ((isExteriorAlgebra_tildeΓ hE').1.comp (tilde.map (moduleSpecΓFunctor.map φ)))
-      ((specTildeAlgebras R (moduleSpecΓFunctor.obj F)).exterior_isExteriorAlgebra.map_app_one
-        (specTildeAlgebras R (moduleSpecΓFunctor.obj G)).exterior_isExteriorAlgebra
+      ((AlgebraicGeometry.specTildeAlgebras R (moduleSpecΓFunctor.obj F)).exterior_isExteriorAlgebra.map_app_one
+        (AlgebraicGeometry.specTildeAlgebras R (moduleSpecΓFunctor.obj G)).exterior_isExteriorAlgebra
         (tilde.map (moduleSpecΓFunctor.map φ)))
       ((Category.assoc _ _ _).trans
         (((congrArg (fun k => (tildeΓIso F).hom ≫ k) hg).trans

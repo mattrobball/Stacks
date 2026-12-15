@@ -31,9 +31,11 @@ is an `n` with `dim_F Vⁿ = 1` and `Vᵐ = 0` for `m ≠ n`, that is `∑ᵢ di
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.GradedObject.Monoidal
+open scoped _root_.CategoryTheory _root_.CategoryTheory.GradedObject _root_.CategoryTheory.GradedObject.Monoidal
 
-open CategoryTheory Limits MonoidalCategory GradedObject
+open CategoryTheory _root_.CategoryTheory Limits _root_.CategoryTheory.MonoidalCategory GradedObject
 open scoped TensorProduct
 
 universe uF
@@ -42,7 +44,7 @@ variable {F : Type uF} [Field F] (V W : GradedObject ℤ (ModuleCat.{uF} F))
 
 /-- The inclusion of a summand `Vᵖ ⊗_F W^q` into `(V ⊗ W)^{p+q}` is injective. -/
 lemma ιTensorObj_injective (p q n : ℤ) (h : p + q = n) :
-    Function.Injective (ιTensorObj V W p q n h).hom := by
+    Function.Injective (Monoidal.ιTensorObj V W p q n h).hom := by
   intro x y hxy
   have := congrArg (πTensorObj V W p q n h).hom hxy
   rwa [← ModuleCat.comp_apply, ← ModuleCat.comp_apply, ιTensorObj_πTensorObj_self,
@@ -67,12 +69,12 @@ single degree `n`: `dim_F Vⁿ = 1` and `Vᵐ = 0` for `m ≠ n`. -/
 theorem exists_finrank_eq_one_of_tensorObj_iso_tensorUnit (e : V ⊗ W ≅ 𝟙_ _) :
     ∃ n : ℤ, Module.finrank F (V n) = 1 ∧ ∀ m, m ≠ n → IsZero (V m) := by
   have e₀ : (V ⊗ W) 0 ≅ 𝟙_ (ModuleCat.{uF} F) :=
-    (GradedObject.eval 0).mapIso e ≪≫ tensorUnit₀ (I := ℤ) (C := ModuleCat.{uF} F)
+    (GradedObject.eval 0).mapIso e ≪≫ Monoidal.tensorUnit₀ (I := ℤ) (C := ModuleCat.{uF} F)
   have hrank₀ : Module.finrank F ((V ⊗ W) 0) = 1 :=
     e₀.toLinearEquiv.finrank_eq.trans (Module.finrank_self F)
   have hzero : ∀ m, m ≠ 0 → Subsingleton ((V ⊗ W) m) := fun m hm =>
     ModuleCat.subsingleton_of_isZero
-      (((isInitialTensorUnitApply (I := ℤ) (C := ModuleCat.{uF} F) m hm).isZero).of_iso
+      (((Monoidal.isInitialTensorUnitApply (I := ℤ) (C := ModuleCat.{uF} F) m hm).isZero).of_iso
         ((GradedObject.eval m).mapIso e))
   have : Module.Finite F ((V ⊗ W) 0) := Module.finite_of_finrank_eq_succ hrank₀
   have : Nontrivial ((V ⊗ W) 0) := Module.nontrivial_of_finrank_eq_succ hrank₀
@@ -103,9 +105,10 @@ theorem exists_finrank_eq_one_of_tensorObj_iso_tensorUnit (e : V ⊗ W ≅ 𝟙_
 
 /-- An invertible graded `F`-vector space is one dimensional and concentrated in a single
 degree `n`: `dim_F Vⁿ = 1` and `Vᵐ = 0` for `m ≠ n`. -/
-theorem exists_finrank_eq_one_of_isInvertible (hV : IsInvertible V) :
+theorem exists_finrank_eq_one_of_isInvertible (hV : MonoidalCategory.IsInvertible V) :
     ∃ n : ℤ, Module.finrank F (V n) = 1 ∧ ∀ m, m ≠ n → IsZero (V m) :=
   let ⟨h⟩ := hV
   exists_finrank_eq_one_of_tensorObj_iso_tensorUnit V h.inv h.isoLeft
 
 end CategoryTheory.GradedObject.Monoidal
+end Stacks

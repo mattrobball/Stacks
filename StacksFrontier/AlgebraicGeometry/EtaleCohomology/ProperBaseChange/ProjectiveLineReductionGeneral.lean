@@ -64,11 +64,11 @@ projection `ℙ¹_T ×_T B ⟶ B` is `ℙ¹_B ⟶ B` up to the isomorphism
 `AlgebraicGeometry.ProjectiveSpace.baseChangeIso`, which is finite. -/
 public theorem cohomologyCommutesWithBaseChange_pullback_snd_projectiveLine
     (hline : ∀ S : Scheme.{u},
-      CohomologyCommutesWithBaseChange.{u, v} (ProjectiveSpace 1 S ↘ S))
+      CohomologyCommutesWithBaseChange.{u, v} (AlgebraicGeometry.ProjectiveSpace 1 S ↘ S))
     {T B : Scheme.{u}} (k : B ⟶ T) :
-    CohomologyCommutesWithBaseChange.{u, v} (pullback.snd (ProjectiveSpace 1 T ↘ T) k) :=
-  cohomologyCommutesWithBaseChange_of_isFinite_comp_eq (ProjectiveSpace.baseChangeIso 1 k).hom
-    (ProjectiveSpace.baseChangeIso_hom_over 1 k) (hline B)
+    CohomologyCommutesWithBaseChange.{u, v} (pullback.snd (AlgebraicGeometry.ProjectiveSpace 1 T ↘ T) k) :=
+  cohomologyCommutesWithBaseChange_of_isFinite_comp_eq (AlgebraicGeometry.ProjectiveSpace.baseChangeIso 1 k).hom
+    (AlgebraicGeometry.ProjectiveSpace.baseChangeIso_hom_over 1 k) (hline B)
 
 /-- **Cohomology commutes with base change for every base change of the projection of the
 `n`-fold power of the projective line.** Induction on `n`: the projection of the `(n+1)`-st stage
@@ -77,17 +77,17 @@ base change of that composite is, up to the pasting isomorphism of pullbacks, a 
 projective line followed by a base change of the `n`-th projection. -/
 public theorem cohomologyCommutesWithBaseChange_pullback_snd_projectiveLineTowerHom
     (hline : ∀ S : Scheme.{u},
-      CohomologyCommutesWithBaseChange.{u, v} (ProjectiveSpace 1 S ↘ S))
+      CohomologyCommutesWithBaseChange.{u, v} (AlgebraicGeometry.ProjectiveSpace 1 S ↘ S))
     (S : Scheme.{u}) (n : ℕ) {B : Scheme.{u}} (h : B ⟶ S) :
-    CohomologyCommutesWithBaseChange.{u, v} (pullback.snd (projectiveLineTowerHom S n) h) := by
+    CohomologyCommutesWithBaseChange.{u, v} (pullback.snd (AlgebraicGeometry.projectiveLineTowerHom S n) h) := by
   induction n generalizing B with
   | zero =>
-      have : IsIso (pullback.snd (projectiveLineTowerHom S 0) h) :=
+      have : IsIso (pullback.snd (AlgebraicGeometry.projectiveLineTowerHom S 0) h) :=
         inferInstanceAs (IsIso (pullback.snd (𝟙 S) h))
       exact cohomologyCommutesWithBaseChange_of_isFinite_general _
   | succ n ih =>
-      let π := ProjectiveSpace 1 (projectiveLineTower S n) ↘ projectiveLineTower S n
-      let t := projectiveLineTowerHom S n
+      let π := AlgebraicGeometry.ProjectiveSpace 1 (AlgebraicGeometry.projectiveLineTower S n) ↘ AlgebraicGeometry.projectiveLineTower S n
+      let t := AlgebraicGeometry.projectiveLineTowerHom S n
       let e := pullbackRightPullbackFstIso t h π
       exact cohomologyCommutesWithBaseChange_of_isFinite_comp_eq e.inv
         (pullbackRightPullbackFstIso_inv_snd_snd t h π)
@@ -98,15 +98,15 @@ public theorem cohomologyCommutesWithBaseChange_pullback_snd_projectiveLineTower
 projective line**, the base change of that projection along the identity. -/
 public theorem cohomologyCommutesWithBaseChange_projectiveLineTowerHom_unconditional
     (hline : ∀ S : Scheme.{u},
-      CohomologyCommutesWithBaseChange.{u, v} (ProjectiveSpace 1 S ↘ S))
+      CohomologyCommutesWithBaseChange.{u, v} (AlgebraicGeometry.ProjectiveSpace 1 S ↘ S))
     (S : Scheme.{u}) (n : ℕ) :
-    CohomologyCommutesWithBaseChange.{u, v} (projectiveLineTowerHom S n) := by
-  have hiso : IsIso (pullback.fst (projectiveLineTowerHom S n) (𝟙 S)) := inferInstance
-  have hw : pullback.fst (projectiveLineTowerHom S n) (𝟙 S) ≫ projectiveLineTowerHom S n =
-      pullback.snd (projectiveLineTowerHom S n) (𝟙 S) := by
+    CohomologyCommutesWithBaseChange.{u, v} (AlgebraicGeometry.projectiveLineTowerHom S n) := by
+  have hiso : IsIso (pullback.fst (AlgebraicGeometry.projectiveLineTowerHom S n) (𝟙 S)) := inferInstance
+  have hw : pullback.fst (AlgebraicGeometry.projectiveLineTowerHom S n) (𝟙 S) ≫ AlgebraicGeometry.projectiveLineTowerHom S n =
+      pullback.snd (AlgebraicGeometry.projectiveLineTowerHom S n) (𝟙 S) := by
     rw [pullback.condition, Category.comp_id]
   exact cohomologyCommutesWithBaseChange_of_isFinite_comp_eq
-    (inv (pullback.fst (projectiveLineTowerHom S n) (𝟙 S)))
+    (inv (pullback.fst (AlgebraicGeometry.projectiveLineTowerHom S n) (𝟙 S)))
     (by rw [← hw, IsIso.inv_hom_id_assoc])
     (cohomologyCommutesWithBaseChange_pullback_snd_projectiveLineTowerHom hline S n _)
 
@@ -116,13 +116,13 @@ the separated projection to `T`, and the second projection `T ×_S ℙⁿ_S ⟶ 
 the projection of the tower. -/
 public theorem cohomologyCommutesWithBaseChange_of_comp_eq_projectiveLineTowerHom
     (hline : ∀ S : Scheme.{u},
-      CohomologyCommutesWithBaseChange.{u, v} (ProjectiveSpace 1 S ↘ S))
-    (S : Scheme.{u}) (n : ℕ) (c : projectiveLineTower S n ⟶ ProjectiveSpace n S)
-    (hc : c ≫ (ProjectiveSpace n S ↘ S) = projectiveLineTowerHom S n) :
+      CohomologyCommutesWithBaseChange.{u, v} (AlgebraicGeometry.ProjectiveSpace 1 S ↘ S))
+    (S : Scheme.{u}) (n : ℕ) (c : AlgebraicGeometry.projectiveLineTower S n ⟶ AlgebraicGeometry.ProjectiveSpace n S)
+    (hc : c ≫ (AlgebraicGeometry.ProjectiveSpace n S ↘ S) = AlgebraicGeometry.projectiveLineTowerHom S n) :
     CohomologyCommutesWithBaseChange.{u, v} c := by
-  let t := projectiveLineTowerHom S n
-  let p := ProjectiveSpace n S ↘ S
-  let γ : projectiveLineTower S n ⟶ pullback t p :=
+  let t := AlgebraicGeometry.projectiveLineTowerHom S n
+  let p := AlgebraicGeometry.ProjectiveSpace n S ↘ S
+  let γ : AlgebraicGeometry.projectiveLineTower S n ⟶ Limits.pullback t p :=
     pullback.lift (𝟙 _) c (by rw [Category.id_comp, hc])
   have hγfst : γ ≫ pullback.fst t p = 𝟙 _ := pullback.lift_fst _ _ _
   have hγsnd : γ ≫ pullback.snd t p = c := pullback.lift_snd _ _ _
@@ -136,12 +136,12 @@ projective line covers `ℙⁿ_S` by a surjective morphism over `S`, so the cond
 projection of that power descends to `ℙⁿ_S ⟶ S`. -/
 public theorem cohomologyCommutesWithBaseChange_projectiveSpace_unconditional
     (hline : ∀ S : Scheme.{u},
-      CohomologyCommutesWithBaseChange.{u, v} (ProjectiveSpace 1 S ↘ S))
+      CohomologyCommutesWithBaseChange.{u, v} (AlgebraicGeometry.ProjectiveSpace 1 S ↘ S))
     (n : ℕ) (S : Scheme.{u}) :
-    CohomologyCommutesWithBaseChange.{u, v} (ProjectiveSpace n S ↘ S) := by
-  obtain ⟨c, hcsurj, hctri⟩ := exists_surjective_projectiveLineTower S n
-  have : IsProper (c ≫ (ProjectiveSpace n S ↘ S)) := hctri ▸ inferInstance
-  have : IsProper c := IsProper.of_comp c (ProjectiveSpace n S ↘ S)
+    CohomologyCommutesWithBaseChange.{u, v} (AlgebraicGeometry.ProjectiveSpace n S ↘ S) := by
+  obtain ⟨c, hcsurj, hctri⟩ := AlgebraicGeometry.exists_surjective_projectiveLineTower S n
+  have : IsProper (c ≫ (AlgebraicGeometry.ProjectiveSpace n S ↘ S)) := hctri ▸ inferInstance
+  have : IsProper c := IsProper.of_comp c (AlgebraicGeometry.ProjectiveSpace n S ↘ S)
   have : Surjective c := hcsurj
   refine CohomologyCommutesWithBaseChange.of_comp_of_surjective c _
     (cohomologyCommutesWithBaseChange_of_comp_eq_projectiveLineTowerHom hline S n c hctri) ?_
@@ -156,33 +156,33 @@ projective space to give the condition for `X' ⟶ Y` and for `π`, and the cond
 follows by descent along `π`. -/
 public theorem cohomologyCommutesWithBaseChange_of_isAffine_unconditional
     (hline : ∀ S : Scheme.{u},
-      CohomologyCommutesWithBaseChange.{u, v} (ProjectiveSpace 1 S ↘ S))
+      CohomologyCommutesWithBaseChange.{u, v} (AlgebraicGeometry.ProjectiveSpace 1 S ↘ S))
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsAffine Y] [IsProper f] :
     CohomologyCommutesWithBaseChange.{u, v} f := by
   obtain ⟨n, X', π, i, hπ, hπsurj, hi, hcomm⟩ :=
-    hasChowModification_of_compactSpace_quasiSeparatedSpace f
+    AlgebraicGeometry.hasChowModification_of_compactSpace_quasiSeparatedSpace f
   have : IsProper π := hπ
   have : IsImmersion i := hi
   -- `X' ⟶ ℙⁿ_Y` is proper, hence a closed immersion, hence finite.
-  have : IsProper (i ≫ (ProjectiveSpace n Y ↘ Y)) := hcomm ▸ inferInstance
-  have : IsFinite i := isFinite_of_isImmersion_of_isProper_comp i (ProjectiveSpace n Y ↘ Y)
+  have : IsProper (i ≫ (AlgebraicGeometry.ProjectiveSpace n Y ↘ Y)) := hcomm ▸ inferInstance
+  have : IsFinite i := isFinite_of_isImmersion_of_isProper_comp i (AlgebraicGeometry.ProjectiveSpace n Y ↘ Y)
   -- hence cohomology commutes with base change for `X' ⟶ Y`.
   have hXY : CohomologyCommutesWithBaseChange.{u, v} (π ≫ f) :=
     cohomologyCommutesWithBaseChange_of_isFinite_comp_eq i hcomm.symm
       (cohomologyCommutesWithBaseChange_projectiveSpace_unconditional hline n Y)
   -- the induced morphism `X' ⟶ ℙⁿ_X = X ×_Y ℙⁿ_Y` is proper, hence finite by the same route.
-  set j : X' ⟶ pullback (ProjectiveSpace n Y ↘ Y) f := pullback.lift i π hcomm.symm with hj
-  have hjfst : j ≫ pullback.fst (ProjectiveSpace n Y ↘ Y) f = i := pullback.lift_fst _ _ _
-  have hjsnd : j ≫ pullback.snd (ProjectiveSpace n Y ↘ Y) f = π := pullback.lift_snd _ _ _
-  have : IsImmersion (j ≫ pullback.fst (ProjectiveSpace n Y ↘ Y) f) := hjfst ▸ ‹IsImmersion i›
+  set j : X' ⟶ Limits.pullback (AlgebraicGeometry.ProjectiveSpace n Y ↘ Y) f := pullback.lift i π hcomm.symm with hj
+  have hjfst : j ≫ pullback.fst (AlgebraicGeometry.ProjectiveSpace n Y ↘ Y) f = i := pullback.lift_fst _ _ _
+  have hjsnd : j ≫ pullback.snd (AlgebraicGeometry.ProjectiveSpace n Y ↘ Y) f = π := pullback.lift_snd _ _ _
+  have : IsImmersion (j ≫ pullback.fst (AlgebraicGeometry.ProjectiveSpace n Y ↘ Y) f) := hjfst ▸ ‹IsImmersion i›
   have : IsImmersion j := IsImmersion.of_comp j (pullback.fst _ _)
-  have : IsProper (j ≫ pullback.snd (ProjectiveSpace n Y ↘ Y) f) := hjsnd ▸ ‹IsProper π›
+  have : IsProper (j ≫ pullback.snd (AlgebraicGeometry.ProjectiveSpace n Y ↘ Y) f) := hjsnd ▸ ‹IsProper π›
   have : IsFinite j := isFinite_of_isImmersion_of_isProper_comp j (pullback.snd _ _)
   -- the second projection of that pullback is `ℙⁿ_X ⟶ X` up to the canonical isomorphism.
   have hsnd : CohomologyCommutesWithBaseChange.{u, v}
-      (pullback.snd (ProjectiveSpace n Y ↘ Y) f) :=
-    cohomologyCommutesWithBaseChange_of_isFinite_comp_eq (ProjectiveSpace.baseChangeIso n f).hom
-      (ProjectiveSpace.baseChangeIso_hom_over n f)
+      (pullback.snd (AlgebraicGeometry.ProjectiveSpace n Y ↘ Y) f) :=
+    cohomologyCommutesWithBaseChange_of_isFinite_comp_eq (AlgebraicGeometry.ProjectiveSpace.baseChangeIso n f).hom
+      (AlgebraicGeometry.ProjectiveSpace.baseChangeIso_hom_over n f)
       (cohomologyCommutesWithBaseChange_projectiveSpace_unconditional hline n X)
   have hπbc : CohomologyCommutesWithBaseChange.{u, v} π :=
     cohomologyCommutesWithBaseChange_of_isFinite_comp_eq j hjsnd hsnd
@@ -196,7 +196,7 @@ if cohomology commutes with base change for every `ℙ¹_S ⟶ S`, then it does 
 @[stacks 0A4F]
 public theorem cohomologyCommutesWithBaseChange_of_projectiveLine_unconditional
     (hline : ∀ S : Scheme.{u},
-      CohomologyCommutesWithBaseChange.{u, v} (ProjectiveSpace 1 S ↘ S))
+      CohomologyCommutesWithBaseChange.{u, v} (AlgebraicGeometry.ProjectiveSpace 1 S ↘ S))
     {X Y : Scheme.{u}} (f : X ⟶ Y) (hf : IsProper f) :
     CohomologyCommutesWithBaseChange.{u, v} f := by
   have := hf

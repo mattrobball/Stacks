@@ -41,10 +41,11 @@ and `W` may be taken affine — transports back to `CRIS(X/S)`.  This is how the
 * [Stacks Project, Tag 07I9](https://stacks.math.columbia.edu/tag/07I9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -231,3 +232,4 @@ end GlobalCrystallineSituation
 end Crystalline
 
 end
+end Stacks

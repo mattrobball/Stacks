@@ -55,6 +55,7 @@ bounds), since a directed set is by definition nonempty.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits
 
 /--
@@ -702,3 +703,4 @@ theorem integral_isColimit_directed_finite_of_finiteType
     change RingHom.Finite (CommRingCat.ofHom (SubalgebraSystem.fRingHom a)).hom
     rw [CommRingCat.hom_ofHom]
     exact SubalgebraSystem.fRingHom_finite a
+end Stacks

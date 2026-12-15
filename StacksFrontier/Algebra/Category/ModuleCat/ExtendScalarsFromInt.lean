@@ -37,6 +37,7 @@ is needed: `R ⊗[ℤ] M` is a left `R`-module through the left factor, and its 
 `TensorProduct.AlgebraTensorModule.lift`, which allows the left ring to be noncommutative.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Limits
@@ -45,6 +46,7 @@ open scoped TensorProduct
 universe v r
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable (R : Type r) [Ring R]
 
@@ -110,3 +112,4 @@ theorem mono_extendScalarsFromInt_map (S : ShortComplex AddCommGrpCat.{max r v})
 end ModuleCat
 
 end
+end Stacks

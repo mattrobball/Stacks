@@ -9,7 +9,9 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.EtalePermanence
 public import StacksFrontier.AlgebraicGeometry.Spaces.AffineHomTfaeComplete
 public import StacksFrontier.AlgebraicGeometry.Spaces.GrothendieckExistence.EquivalencePort.Pushouts.ThickeningAffineAtlasOfChartLift
 
+namespace Stacks
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 
 /-!
@@ -31,14 +33,15 @@ Stacks 05ZR. This file proves that implication
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-open _root_.AlgebraicGeometry.Space.C1573
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+open _root_.Stacks.AlgebraicGeometry.Space.C1573
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Étale scheme charts lift along thickenings of algebraic spaces: for a thickening
 `j : Z ⟶ Q` and a scheme `U` étale over `Z`, there is a scheme `U'` étale over `Q` with
@@ -180,3 +183,4 @@ theorem C1573.hasThickeningAffineAtlases_of_schemeChartLift
 end AlgebraicGeometry.Space
 
 end
+end Stacks

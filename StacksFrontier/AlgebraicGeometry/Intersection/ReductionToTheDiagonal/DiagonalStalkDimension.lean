@@ -66,10 +66,10 @@ over a field `k` and a point `ξ` of `X`,
 
 Equivalently the diagonal has codimension `dim X` at `Δ(ξ)`. Nonsingularity is not needed. -/
 theorem ringKrullDim_stalk_pullback_diagonal {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsVariety k f] (ξ : X) :
-    ringKrullDim ((pullback f f).presheaf.stalk (pullback.diagonal f ξ)) =
+    (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k f] (ξ : X) :
+    ringKrullDim ((Limits.pullback f f).presheaf.stalk (pullback.diagonal f ξ)) =
       topologicalKrullDim X + ringKrullDim (X.presheaf.stalk ξ) := by
-  set Z := (pullback f f : Scheme.{u}) with hZ
+  set Z := (Limits.pullback f f : Scheme.{u}) with hZ
   set p : Z ⟶ Spec (.of k) := pullback.fst f f ≫ f with hp
   set z : Z := pullback.diagonal f ξ with hz
   have : IsClosedImmersion (pullback.diagonal f) := inferInstance
@@ -82,14 +82,14 @@ theorem ringKrullDim_stalk_pullback_diagonal {k : Type u} [Field k] {X : Scheme.
     ((Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop ≫ Z.Γevaluation z).hom.toAlgebra
   have hstalkZ := ringKrullDim_stalk_eq_coheight z
   have hstalkX := ringKrullDim_stalk_eq_coheight ξ
-  have hzπ : ∀ π : (pullback f f : Scheme.{u}) ⟶ X, pullback.diagonal f ≫ π = 𝟙 X → π z = ξ :=
+  have hzπ : ∀ π : (Limits.pullback f f : Scheme.{u}) ⟶ X, pullback.diagonal f ≫ π = 𝟙 X → π z = ξ :=
     fun π h => congrArg (fun g => g ξ) h
   have hAt : topologicalKrullDimAt Z z =
       topologicalKrullDimAt X ξ + topologicalKrullDimAt X ξ := by
-    rw [topologicalKrullDimAt_pullback k f f z, hzπ _ (pullback.diagonal_fst f),
+    rw [AlgebraicGeometry.topologicalKrullDimAt_pullback k f f z, hzπ _ (pullback.diagonal_fst f),
       hzπ _ (pullback.diagonal_snd f)]
-  have hformZ := topologicalKrullDimAt_eq_trdeg_add_krullDim_stalk k Z p z
-  have hformX := topologicalKrullDimAt_eq_trdeg_add_krullDim_stalk k X g ξ
+  have hformZ := AlgebraicGeometry.topologicalKrullDimAt_eq_trdeg_add_krullDim_stalk k Z p z
+  have hformX := AlgebraicGeometry.topologicalKrullDimAt_eq_trdeg_add_krullDim_stalk k X g ξ
   have htr : Algebra.trdeg k (Z.residueField z) = Algebra.trdeg k (X.residueField ξ) :=
     trdeg_residueField_eq_of_isClosedImmersion_of_eq p (pullback.diagonal f) ξ rfl
   set t : ℕ∞ := Cardinal.toENat (Algebra.trdeg k (X.residueField ξ)) with ht
@@ -113,7 +113,7 @@ theorem ringKrullDim_stalk_pullback_diagonal {k : Type u} [Field k] {X : Scheme.
     WithTop.add_left_cancel htne hE'
   have hdimX : topologicalKrullDim X =
       (t : WithBot ℕ∞) + (Order.coheight ξ : WithBot ℕ∞) :=
-    (topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k X f ξ).trans hX'.symm
+    (AlgebraicGeometry.topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k X f ξ).trans hX'.symm
   rw [hstalkZ, hstalkX, hdimX, hcancel, WithBot.coe_add, WithBot.coe_add]
   exact add_comm _ _
 
@@ -121,9 +121,9 @@ theorem ringKrullDim_stalk_pullback_diagonal {k : Type u} [Field k] {X : Scheme.
 natural number `n`: `dim 𝒪_{X ×ₖ X, Δ(ξ)} = n + dim 𝒪_{X, ξ}` with `dim X = n`. This is the form
 in which `n` is compared with the length of the regular sequence cutting out the diagonal. -/
 theorem exists_ringKrullDim_stalk_pullback_diagonal_eq_add {k : Type u} [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsVariety k f] (ξ : X) :
+    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k f] (ξ : X) :
     ∃ n : ℕ, topologicalKrullDim X = (n : WithBot ℕ∞) ∧
-      ringKrullDim ((pullback f f).presheaf.stalk (pullback.diagonal f ξ)) =
+      ringKrullDim ((Limits.pullback f f).presheaf.stalk (pullback.diagonal f ξ)) =
         (n : WithBot ℕ∞) + ringKrullDim (X.presheaf.stalk ξ) := by
   obtain ⟨n, hn⟩ := exists_topologicalKrullDim_eq_natCast f
   exact ⟨n, hn, (ringKrullDim_stalk_pullback_diagonal f ξ).trans (by rw [hn])⟩

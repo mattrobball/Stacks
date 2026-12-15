@@ -55,15 +55,16 @@ the comparison maps are isomorphisms.
 * [Stacks Project, Tag 0G0P](https://stacks.math.columbia.edu/tag/0G0P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
 
 attribute [local instance] HasDerivedCategory.standard
 
 universe u uI
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 namespace Koszul
 
@@ -189,7 +190,7 @@ theorem nonempty_koszul_derived_baseChange_iso {A B : Type u} [CommRing A] [Comm
   let D := derivedExtensionScalarsGeneral.{u, u, u} (algebraMap A B)
   have hc : IsIso (D.comparison.app P) := D.comparison_isIso_of_projective P 0
   let F := ModuleCat.extendScalars (algebraMap A B)
-  let e₁ := F.mapExtendIso (Koszul.seqComplex f) ComplexShape.embeddingDownNat
+  let e₁ := (CategoryTheory.Functor.mapExtendIso F (Koszul.seqComplex f) ComplexShape.embeddingDownNat)
   obtain ⟨e₂⟩ := Koszul.nonempty_seqComplex_extendScalars_iso (algebraMap A B) f
   exact ⟨asIso (D.comparison.app P) ≪≫
     DerivedCategory.Q.mapIso
@@ -558,3 +559,4 @@ theorem exists_away_koszul_description {R S : Type u} [CommRing R] [CommRing S] 
 end StacksDraft.Perfect
 
 end
+end Stacks

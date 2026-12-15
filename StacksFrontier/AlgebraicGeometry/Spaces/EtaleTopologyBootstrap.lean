@@ -40,15 +40,17 @@ presheaf ([Stacks, Tag 03FF]).
 * [Stacks Project, Tag 03FF](https://stacks.math.columbia.edu/tag/03FF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### A smooth chart is flat and locally of finite presentation -/
 
@@ -113,3 +115,4 @@ theorem isAlgebraicSpace_of_etaleSheaf_of_smooth_surjection
 end AlgebraicGeometry.Space
 
 end
+end Stacks

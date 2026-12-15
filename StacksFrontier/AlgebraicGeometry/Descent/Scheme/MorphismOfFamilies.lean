@@ -38,20 +38,22 @@ the corresponding coproducts of schemes exist.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The data of a morphism from a family of schemes over `S'` to a family of
 schemes over `S`: a map `h : S' ⟶ S`, a map of index types, and compatible
 component morphisms. -/
 structure MorphismOfSchemeFamilies where
   /-- The base of the source family. -/
-  sourceBase : Scheme.{u}
+  sourceBase : AlgebraicGeometry.Scheme.{u}
   /-- The base of the target family. -/
-  targetBase : Scheme.{u}
+  targetBase : AlgebraicGeometry.Scheme.{u}
   /-- The family over `sourceBase`. -/
   sourceFamily : PreZeroHypercover.{u} sourceBase
   /-- The family over `targetBase`. -/
@@ -59,14 +61,14 @@ structure MorphismOfSchemeFamilies where
   /-- The morphism of base schemes. -/
   baseHom : sourceBase ⟶ targetBase
   /-- The morphism of families lying over `baseHom`. -/
-  familyHom : sourceFamily.HomOver targetFamily baseHom
+  familyHom : (CategoryTheory.PreZeroHypercover.HomOver sourceFamily targetFamily baseHom)
 
 namespace MorphismOfSchemeFamilies
 
 /-- A morphism of families of schemes with fixed target, bundled together with its two families
 and its morphism of base schemes. -/
-abbrev ofHomOver {R T : Scheme.{u}} (𝒳 : PreZeroHypercover.{u} R) (𝒴 : PreZeroHypercover.{u} T)
-    (g : R ⟶ T) (φ : 𝒳.HomOver 𝒴 g) : MorphismOfSchemeFamilies.{u} where
+abbrev ofHomOver {R T : AlgebraicGeometry.Scheme.{u}} (𝒳 : PreZeroHypercover.{u} R) (𝒴 : PreZeroHypercover.{u} T)
+    (g : R ⟶ T) (φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒳 𝒴 g)) : MorphismOfSchemeFamilies.{u} where
   sourceBase := R
   targetBase := T
   sourceFamily := 𝒳
@@ -75,11 +77,11 @@ abbrev ofHomOver {R T : Scheme.{u}} (𝒳 : PreZeroHypercover.{u} R) (𝒴 : Pre
   familyHom := φ
 
 /-- The disjoint union of the schemes in the source family. -/
-noncomputable abbrev sourceCoproduct (F : MorphismOfSchemeFamilies.{u}) : Scheme.{u} :=
+noncomputable abbrev sourceCoproduct (F : MorphismOfSchemeFamilies.{u}) : AlgebraicGeometry.Scheme.{u} :=
   ∐ fun i ↦ F.sourceFamily.X i
 
 /-- The disjoint union of the schemes in the target family. -/
-noncomputable abbrev targetCoproduct (F : MorphismOfSchemeFamilies.{u}) : Scheme.{u} :=
+noncomputable abbrev targetCoproduct (F : MorphismOfSchemeFamilies.{u}) : AlgebraicGeometry.Scheme.{u} :=
   ∐ fun j ↦ F.targetFamily.X j
 
 /-- The morphism between disjoint unions induced componentwise by a morphism
@@ -100,3 +102,4 @@ lemma coproductHom_comp (F : MorphismOfSchemeFamilies.{u}) :
 end MorphismOfSchemeFamilies
 
 end AlgebraicGeometry
+end Stacks

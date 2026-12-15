@@ -41,15 +41,17 @@ bijection across two bijections, by
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **A morphism of `𝒪_F`-modules cartesian on affine charts which is bijective on the sections
@@ -62,7 +64,7 @@ the smaller chart into the base change of the map on the sections over the large
 a bijection is one. -/
 theorem bijective_val_app_of_bijective_of_cartesian {P Q : Modules.{u, m} B S hS F hF}
     (j : P ⟶ Q) (hP : IsCartesianOnAffineCharts P) (hQ : IsCartesianOnAffineCharts Q)
-    {U W : SmallEtale B S hS F} (hU : IsAffine (chartScheme U)) (hW : IsAffine (chartScheme W))
+    {U W : SmallEtale B S hS F} (hU : AlgebraicGeometry.IsAffine (chartScheme U)) (hW : AlgebraicGeometry.IsAffine (chartScheme W))
     (f : W ⟶ U) (h : Function.Bijective (j.val.app (op U))) :
     Function.Bijective (j.val.app (op W)) := by
   let _ := chartAlgebra (hF := hF) f
@@ -74,3 +76,4 @@ theorem bijective_val_app_of_bijective_of_cartesian {P Q : Modules.{u, m} B S hS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

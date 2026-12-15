@@ -49,9 +49,10 @@ coreflection and `derivedHomologyFunctorLinear` for the homology functor.
   condition on local cohomology.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
   Dualizing.hasProductsOfShape_nat_derivedCategory
@@ -160,3 +161,4 @@ theorem isFiniteLength_range_homologyMap_localCohomology_of_isFiniteLength_range
 end Dualizing.LocalDuality
 
 end
+end Stacks

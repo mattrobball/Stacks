@@ -27,9 +27,10 @@ Exposé XI, Proposition 3.3.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.Opposite _root_.TopologicalSpace
 open Stacks.Ample Stacks.ProjectiveFromSections Stacks.SectionsVanishingOnSubscheme Stacks.Chow
 
 universe u
@@ -316,7 +317,7 @@ theorem existsGoodSections (k : Type u) [Field k] [IsAlgClosed k] : ExistsGoodSe
       hsupp2]
     have : IsFinite (Ix.subschemeι ≫ p) :=
       isFinite_subschemeι_comp_of_coe_support_eq_pair k p Ix hx hx hsupp2
-    have : IsReduced Ix.subscheme := Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
+    have : AlgebraicGeometry.IsReduced Ix.subscheme := Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
     have : Subsingleton Ix.subscheme := ⟨fun a b => Ix.subschemeι.isClosedEmbedding.injective
       ((hIx _ (subschemeι_mem_support Ix a)).trans (hIx _ (subschemeι_mem_support Ix b)).symm)⟩
     have : Finite Ix.subscheme := Finite.of_subsingleton
@@ -407,3 +408,4 @@ theorem existsGoodSections (k : Type u) [Field k] [IsAlgClosed k] : ExistsGoodSe
 end AlgebraicGeometry.GoodNeighbourhood
 
 end
+end Stacks

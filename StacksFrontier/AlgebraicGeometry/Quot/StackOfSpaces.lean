@@ -53,11 +53,13 @@ first along it.
 * [Stacks Project, Tag 0D1D](https://stacks.math.columbia.edu/tag/0D1D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 universe v u
 
@@ -69,8 +71,8 @@ variable {C : Type u} [Category.{v} C] (W : MorphismProperty C) [W.IsMultiplicat
 subcategory on `W` of `Q.FullSubcategory`. -/
 def wideιOfLE (h : P ≤ Q) :
     WideSubcategory (W.inverseImage P.ι) ⥤ WideSubcategory (W.inverseImage Q.ι) where
-  obj X := ⟨(ιOfLE h).obj X.obj⟩
-  map f := ⟨(ιOfLE h).map f.hom, f.property⟩
+  obj X := ⟨(ObjectProperty.ιOfLE h).obj X.obj⟩
+  map f := ⟨(ObjectProperty.ιOfLE h).map f.hom, f.property⟩
   map_id _ := rfl
   map_comp _ _ := rfl
 
@@ -89,7 +91,7 @@ theorem wideιOfLE_map_hom (h : P ≤ Q) {X Y : WideSubcategory (W.inverseImage 
 subcategory between objects of the smaller one is a morphism of the smaller one, with no further
 condition. -/
 def fullyFaithfulWideιOfLE (h : P ≤ Q) : (wideιOfLE W h).FullyFaithful where
-  preimage f := ⟨homMk f.hom.hom, f.property⟩
+  preimage f := ⟨ObjectProperty.homMk f.hom.hom, f.property⟩
   map_preimage _ := rfl
   preimage_map _ := rfl
 
@@ -111,10 +113,11 @@ theorem wideιOfLE_comp_inclusion (h : P ≤ Q) :
 end CategoryTheory.ObjectProperty
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A family of algebraic spaces whose structure morphism is of finite presentation, flat and
 proper is in particular of finite type. -/
@@ -129,7 +132,7 @@ both taken with cartesian morphisms only. -/
 @[stacks 0D1D "the subcategory of finitely presented, flat and proper families"]
 abbrev cartesianProperFlatInclusion :
     CartesianProperFlatSpaces B S hS ⥤ CartesianFiniteTypeSpaces B S hS :=
-  ObjectProperty.wideιOfLE (stronglyCartesianOver (spacesProjection B S hS))
+  CategoryTheory.ObjectProperty.wideιOfLE (stronglyCartesianOver (spacesProjection B S hS))
     (isProperFlatSpace_le_isFiniteTypeSpace B S hS)
 
 /-- **Stacks 0D1D.** The subcategory `Spaces'_{fp, flat, proper}` of `Spaces'_{ft}` is *full*:
@@ -138,7 +141,7 @@ flat and proper is a morphism of `Spaces'_{fp, flat, proper}`, with no further c
 @[stacks 0D1D "the subcategory is full"]
 def fullyFaithfulCartesianProperFlatInclusion :
     (cartesianProperFlatInclusion B S hS).FullyFaithful :=
-  ObjectProperty.fullyFaithfulWideιOfLE (stronglyCartesianOver (spacesProjection B S hS))
+  CategoryTheory.ObjectProperty.fullyFaithfulWideιOfLE (stronglyCartesianOver (spacesProjection B S hS))
     (isProperFlatSpace_le_isFiniteTypeSpace B S hS)
 
 /-- **Stacks 0D1D.** The projection `p'_{fp, flat, proper}` is the restriction of the projection
@@ -169,3 +172,4 @@ add_to_stacks 0D1D "the projection of the subcategory to the big fppf site"
   AlgebraicGeometry.cartesianProperFlatProjection
 
 end
+end Stacks

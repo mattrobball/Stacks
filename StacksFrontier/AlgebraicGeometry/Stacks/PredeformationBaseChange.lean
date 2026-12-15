@@ -52,22 +52,24 @@ factorization through `g`, and an arrow of `𝒳` over an arrow of schemes over 
 * [Stacks Project, Tag 04T2](https://stacks.math.columbia.edu/tag/04T2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS ⟶ B.obj hS') (𝒳 : AlgebraicStacks.{u, w} B S' hS')
 
 /-- The square defining the base change of `𝒳` along `g : S ⟶ S'`: the canonical 2-fibre product
 of the structure morphisms of the stack represented by `S/S'` and of `𝒳`, in the 2-category of
 algebraic stacks over `S'`. -/
 abbrev algebraicStackBaseChangeSquare :
-    Bicategory.TwoCommSq (structureMorphism B S' hS' (schemeStack.{u, w} B S' hS' (Over.mk g)))
+    CategoryTheory.Bicategory.TwoCommSq (structureMorphism B S' hS' (schemeStack.{u, w} B S' hS' (Over.mk g)))
       (structureMorphism B S' hS' 𝒳) :=
   twoFibreProductSquareAlgebraicStacks B S' hS' _ _
 
@@ -150,7 +152,7 @@ end AlgebraicGeometry.Stack
 
 namespace Deformation.Artin
 
-open AlgebraicGeometry
+open AlgebraicGeometry _root_.AlgebraicGeometry
 
 universe u₁ v₁ u₂ v₂
 
@@ -380,25 +382,26 @@ end Deformation.Artin
 /-! ### The predeformation categories of the base change -/
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open Deformation Deformation.Artin
 
 /-- An object of a slice equal to another has structure morphism the other's, after identifying
 the sources. -/
-theorem _root_.CategoryTheory.Over.hom_eq_eqToHom_comp_hom_of_eq {C : Type*} [Category C] {Z : C}
+theorem _root_.Stacks.CategoryTheory.Over.hom_eq_eqToHom_comp_hom_of_eq {C : Type*} [Category C] {Z : C}
     {A A' : Over Z} (h : A = A') : A.hom = eqToHom (congrArg Over.left h) ≫ A'.hom := by
   subst h
   simp
 
 /-- Precomposing the structure morphism by an `eqToHom` does not change the object of the slice
 up to equality. -/
-theorem _root_.CategoryTheory.Over.mk_eqToHom_comp {C : Type*} [Category C] {Z : C} {A A' : C}
+theorem _root_.Stacks.CategoryTheory.Over.mk_eqToHom_comp {C : Type*} [Category C] {Z : C} {A A' : C}
     (h : A = A') (f : A' ⟶ Z) : Over.mk (eqToHom h ≫ f) = Over.mk f := by
   subst h
   simp
 
 /-- Conjugating `P = e₁ ≫ X ≫ e₂` by further canonical casts gives `X` conjugated by casts. -/
-theorem _root_.CategoryTheory.eqToHom_comp_comp_eqToHom_eq_of_eq {C : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.eqToHom_comp_comp_eqToHom_eq_of_eq {C : Type*} [Category C]
     {a b c d e f : C} (X : c ⟶ d) (P : b ⟶ e) (f₁ : b = c) (f₂ : d = e)
     (hP : P = eqToHom f₁ ≫ X ≫ eqToHom f₂) (e₁ : a = b) (e₂ : e = f) (e₃ : a = c) (e₄ : d = f) :
     eqToHom e₁ ≫ P ≫ eqToHom e₂ = eqToHom e₃ ≫ X ≫ eqToHom e₄ := by
@@ -406,7 +409,7 @@ theorem _root_.CategoryTheory.eqToHom_comp_comp_eqToHom_eq_of_eq {C : Type*} [Ca
   simp
 
 /-- A square whose two sides are a morphism and its conjugate by canonical casts commutes. -/
-theorem _root_.CategoryTheory.comp_eq_comp_of_eq_eqToHom {C : Type*} [Category C] {b c d e : C}
+theorem _root_.Stacks.CategoryTheory.comp_eq_comp_of_eq_eqToHom {C : Type*} [Category C] {b c d e : C}
     (X : c ⟶ d) (P : b ⟶ e) (f₁ : b = c) (f₂ : d = e) (hP : P = eqToHom f₁ ≫ X ≫ eqToHom f₂)
     (I : c ⟶ b) (J : d ⟶ e) (ea : c = b) (eb : d = e) (hI : I = eqToHom ea)
     (hJ : J = eqToHom eb) : X ≫ J = I ≫ P := by
@@ -415,7 +418,7 @@ theorem _root_.CategoryTheory.comp_eq_comp_of_eq_eqToHom {C : Type*} [Category C
 
 /-- A morphism of a slice which is a canonical cast composed with an identity has a canonical cast
 as its underlying morphism. -/
-theorem _root_.CategoryTheory.Over.left_eq_eqToHom_of_eq_eqToHom_comp_id_comp_eqToHom
+theorem _root_.Stacks.CategoryTheory.Over.left_eq_eqToHom_of_eq_eqToHom_comp_id_comp_eqToHom
     {C : Type*} [Category C] {Z : C} {A M B : Over Z} (u : A ⟶ B) (e₁ : A = M) (e₂ : M = B)
     (hu : u = eqToHom e₁ ≫ 𝟙 M ≫ eqToHom e₂) :
     u.left = eqToHom (congrArg Over.left (e₁.trans e₂)) := by
@@ -423,7 +426,7 @@ theorem _root_.CategoryTheory.Over.left_eq_eqToHom_of_eq_eqToHom_comp_id_comp_eq
   simp
 
 /-- The underlying morphism of a morphism of a full subcategory conjugated by canonical casts. -/
-theorem _root_.CategoryTheory.ObjectProperty.hom_eqToHom_comp_homMk_comp_eqToHom {C : Type*}
+theorem _root_.Stacks.CategoryTheory.ObjectProperty.hom_eqToHom_comp_homMk_comp_eqToHom {C : Type*}
     [Category C] {P : ObjectProperty C} {X Y Z W : P.FullSubcategory} (e₁ : X = Y)
     (f : Y.obj ⟶ Z.obj) (e₂ : Z = W) :
     (eqToHom e₁ ≫ ObjectProperty.homMk f ≫ eqToHom e₂).hom =
@@ -432,7 +435,7 @@ theorem _root_.CategoryTheory.ObjectProperty.hom_eqToHom_comp_homMk_comp_eqToHom
   subst e₁ e₂
   simp
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS ⟶ B.obj hS') (𝒳 : AlgebraicStacks.{u, w} B S' hS')
 
 /-- The projection `𝒳_S ⥤ 𝒳` of the base change: the second leg of the defining square. -/
@@ -454,7 +457,7 @@ theorem algebraicStackBaseChangeProjection_comp :
       = (P.fst.hom.hom.toFunctor ⋙ Over.forget (Over.mk g)) ⋙ Over.post B.inclusion := by
         rw [← Functor.assoc, h1, h2]
     _ = _ := congrArg (· ⋙ Over.post B.inclusion)
-      (Over.comp_iteratedSliceForward_comp_map g P.fst.hom.hom.toFunctor).symm
+      (CategoryTheory.Over.comp_iteratedSliceForward_comp_map g P.fst.hom.hom.toFunctor).symm
 
 /-- The object of the base change `𝒳_S` given by an object `x` of `𝒳` together with a
 factorization through `g` of the morphism of its base to `S'`. -/
@@ -495,7 +498,7 @@ def algebraicStackBaseChangeFactor (y : 𝒳.val.val.obj) (T : Over S)
     rw [Functor.map_comp]
     change (eqToHom (congrArg Over.left hT) ≫ T.hom) ≫ B.inclusion.map g =
       ((𝒳.val.val.p ⋙ Over.post B.inclusion).obj y).hom
-    rw [Over.hom_eq_eqToHom_comp_hom_of_eq hT, Category.assoc]
+    rw [CategoryTheory.Over.hom_eq_eqToHom_comp_hom_of_eq hT, Category.assoc]
     rfl)
 
 /-- The lift of `y` along `AlgebraicGeometry.Stack.algebraicStackBaseChangeFactor` lies over
@@ -506,7 +509,7 @@ theorem algebraicStackBaseChangeLift_factor_post (y : 𝒳.val.val.obj) (T : Ove
       (algebraicStackBaseChangeLift B S S' hS hS' g 𝒳 y
         (algebraicStackBaseChangeFactor B S S' hS hS' g 𝒳 y T hT)) = T := by
   rw [algebraicStackBaseChangeLift_post]
-  exact Over.mk_eqToHom_comp _ _
+  exact CategoryTheory.Over.mk_eqToHom_comp _ _
 
 /-- Every object of `𝒳` with a factorization through `g` of its scheme, read over `S'`, is the
 projection of an object of `𝒳_S` over that factorization. -/
@@ -549,7 +552,7 @@ theorem liftsCompEqCompMap_algebraicStackBaseChangeProjection :
       eqToHom (congrArg Over.left (ξa.hy.trans ξa.hx.symm)) ≫ ObjectProperty.homMk γ.left ≫
         eqToHom (congrArg Over.left (ξb.hy.trans ξb.hx.symm)).symm := by
     apply ObjectProperty.hom_ext
-    exact hγ.trans (ObjectProperty.hom_eqToHom_comp_homMk_comp_eqToHom _ _ _).symm
+    exact hγ.trans (CategoryTheory.ObjectProperty.hom_eqToHom_comp_homMk_comp_eqToHom _ _ _).symm
   let aL : ξa.x.left ⟶ ξb.x.left := Over.homMk (ObjectProperty.homMk γ.left) (by
     apply B.inclusion.map_injective
     have hwa := Over.w ξa.x.hom
@@ -560,16 +563,16 @@ theorem liftsCompEqCompMap_algebraicStackBaseChangeProjection :
   have hw : aL ≫ ξb.x.hom = ξa.x.hom :=
     Over.OverMorphism.ext (B.inclusion.map_injective (Over.w γ))
   let a : ξa.x ⟶ ξb.x := Over.homMk aL hw
-  refine ⟨TwoFibreProductOver.Hom.mk' a β ?_ ?_, rfl, ?_⟩
+  refine ⟨CategoryTheory.TwoFibreProductOver.Hom.mk' a β ?_ ?_, rfl, ?_⟩
   · apply Over.OverMorphism.ext
     simp only [Over.comp_left, Over.eqToHom_left]
-    exact eqToHom_comp_comp_eqToHom_eq_of_eq _ _ _ _ hγB _ _ _ _
+    exact CategoryTheory.eqToHom_comp_comp_eqToHom_eq_of_eq _ _ _ _ hγB _ _ _ _
   · have k := fun ξ : (algebraicStackBaseChange B S S' hS hS' g 𝒳).val.val.obj =>
       have := ξ.vertical
-      Over.left_eq_eqToHom_of_eq_eqToHom_comp_id_comp_eqToHom _ _ _ (IsHomLift.fac'
+      CategoryTheory.Over.left_eq_eqToHom_of_eq_eqToHom_comp_id_comp_eqToHom _ _ _ (IsHomLift.fac'
         (schemeStack.{u, w} B S' hS' (Over.mk (𝟙 (B.obj hS')))).val.val.p (𝟙 ξ.base) ξ.iso.hom)
     exact Over.OverMorphism.ext <| Over.OverMorphism.ext <|
-      comp_eq_comp_of_eq_eqToHom (ObjectProperty.homMk γ.left) (𝒳.val.val.p.map β).left _ _
+      CategoryTheory.comp_eq_comp_of_eq_eqToHom (ObjectProperty.homMk γ.left) (𝒳.val.val.p.map β).left _ _
         hγB _ _ _ _ (k ξa) (k ξb)
   · rfl
 
@@ -579,13 +582,13 @@ corresponding object of `𝒳_S = 𝒳 ×_{S'} S`. If `x₀'` lies over `Spec k 
 `x₀` over `Spec k ⟶ Spec Λ ⟶ S ⟶ S'`), the predeformation category of `x₀'` over `𝒞_Λ` for the
 stack `𝒳_S` over `S` is unobstructed exactly when that of `x₀` for the stack `𝒳` over `S'` is. -/
 theorem isSmooth_baseProjection_algebraicStackBaseChange_iff {Λ k : Type u} [CommRing Λ] [Field k]
-    [Algebra Λ k] (iS : Spec (.of Λ) ⟶ S) (x₀ : 𝒳.val.val.obj)
+    [Algebra Λ k] (iS : AlgebraicGeometry.Spec (.of Λ) ⟶ S) (x₀ : 𝒳.val.val.obj)
     (φ₀ : 𝒳.val.val.p.obj x₀ ⟶ Over.mk g)
     (hx₀' : ((algebraicStackBaseChange B S S' hS hS' g 𝒳).val.val.p ⋙ Over.post B.inclusion).obj
       (algebraicStackBaseChangeLift B S S' hS hS' g 𝒳 x₀ φ₀) =
-        Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iS))
+        Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iS))
     (hx₀ : (𝒳.val.val.p ⋙ Over.post B.inclusion).obj x₀ =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iS ≫ B.inclusion.map g)) :
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iS ≫ B.inclusion.map g)) :
     letI := (predeformationCategory iS
       ((algebraicStackBaseChange B S S' hS hS' g 𝒳).val.val.p ⋙ Over.post B.inclusion)
       (algebraicStackBaseChangeLift B S S' hS hS' g 𝒳 x₀ φ₀) hx₀').category
@@ -605,3 +608,4 @@ theorem isSmooth_baseProjection_algebraicStackBaseChange_iff {Λ k : Type u} [Co
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -29,13 +29,15 @@ surjective for `K ∈ Quot^P(T)`:
 * [Stacks Project, Tag 01BJ](https://stacks.math.columbia.edu/tag/01BJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ProjectiveQuot
+open scoped _root_.AlgebraicGeometry
 
 /-- **The counit at `M` is an epimorphism once some `F(B) ⟶ M` is**: every morphism
 `F(B) ⟶ M` factors through the counit `F(G(M)) ⟶ M`. -/
@@ -73,25 +75,26 @@ theorem epi_τ₁_of_exact {C : Type*} [Category* C] [Abelian C] {S₁ S₂ : Sh
 /-- **Nakayama's lemma along the fibres of `f : X ⟶ S`.** Let `X_s ⟶ X`, `s ∈ S`, be the fibres
 of `f` (any cartesian squares over `Spec κ(s) ⟶ S`). A morphism of modules on `X` whose target is
 of finite type is an epimorphism as soon as its inverse image on every fibre is. -/
-theorem epi_of_forall_epi_pullback_fibre {X S : Scheme.{u}} (f : X ⟶ S) {M N : X.Modules}
-    (φ : M ⟶ N) (hN : N.IsFiniteType) (Xs : S → Scheme.{u}) (ι : ∀ s, Xs s ⟶ X)
-    (p : ∀ s, Xs s ⟶ Spec (S.residueField s))
+theorem epi_of_forall_epi_pullback_fibre {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {M N : X.Modules}
+    (φ : M ⟶ N) (hN : N.IsFiniteType) (Xs : S → AlgebraicGeometry.Scheme.{u}) (ι : ∀ s, Xs s ⟶ X)
+    (p : ∀ s, Xs s ⟶ AlgebraicGeometry.Spec (S.residueField s))
     (hpb : ∀ s, IsPullback (ι s) (p s) f (S.fromSpecResidueField s))
-    (h : ∀ s, Epi ((Scheme.Modules.pullback (ι s)).map φ)) : Epi φ := by
+    (h : ∀ s, Epi ((AlgebraicGeometry.Scheme.Modules.pullback (ι s)).map φ)) : Epi φ := by
   refine Scheme.Modules.epi_of_forall_epi_pullback_fromSpecResidueField φ hN fun x => ?_
   let s := f.base x
-  let ℓ : Spec (X.residueField x) ⟶ Xs s :=
-    (hpb s).lift (X.fromSpecResidueField x) (Spec.map (f.residueFieldMap x))
-      (Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField f x).symm
-  let E : Scheme.Modules.pullback (ι s) ⋙ Scheme.Modules.pullback ℓ ≅
-      Scheme.Modules.pullback (X.fromSpecResidueField x) :=
-    Scheme.Modules.pullbackComp ℓ (ι s) ≪≫ Scheme.Modules.pullbackCongr ((hpb s).lift_fst _ _ _)
+  let ℓ : AlgebraicGeometry.Spec (X.residueField x) ⟶ Xs s :=
+    (hpb s).lift (X.fromSpecResidueField x) (AlgebraicGeometry.Spec.map (f.residueFieldMap x))
+      (AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField f x).symm
+  let E : AlgebraicGeometry.Scheme.Modules.pullback (ι s) ⋙ AlgebraicGeometry.Scheme.Modules.pullback ℓ ≅
+      AlgebraicGeometry.Scheme.Modules.pullback (X.fromSpecResidueField x) :=
+    AlgebraicGeometry.Scheme.Modules.pullbackComp ℓ (ι s) ≪≫ AlgebraicGeometry.Scheme.Modules.pullbackCongr ((hpb s).lift_fst _ _ _)
   have := h s
-  have : Epi (E.hom.app M ≫ (Scheme.Modules.pullback (X.fromSpecResidueField x)).map φ) := by
+  have : Epi (E.hom.app M ≫ (AlgebraicGeometry.Scheme.Modules.pullback (X.fromSpecResidueField x)).map φ) := by
     rw [← E.hom.naturality φ]
-    exact epi_comp ((Scheme.Modules.pullback ℓ).map ((Scheme.Modules.pullback (ι s)).map φ)) _
+    exact epi_comp ((AlgebraicGeometry.Scheme.Modules.pullback ℓ).map ((AlgebraicGeometry.Scheme.Modules.pullback (ι s)).map φ)) _
   exact epi_of_epi (E.hom.app M) _
 
 end AlgebraicGeometry.ProjectiveQuot
 
 end
+end Stacks

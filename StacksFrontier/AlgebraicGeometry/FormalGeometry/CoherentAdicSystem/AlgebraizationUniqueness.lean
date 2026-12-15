@@ -52,7 +52,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
@@ -105,7 +105,7 @@ consumes.** Let `(F_n)` be a coherent adic system along `ℐ`, let `G` be a cohe
 by a power of `ℐ`, identifications of `(F_n)` with their completions, and the common
 factorization. Then there is an isomorphism `e : F ≅ F'` with `e ≫ a' = a` and
 `β ≫ e ^∧ = β'`. -/
-public theorem exists_iso_of_algebraization_comparison [IsNoetherian X] (I : X.IdealSheafData)
+public theorem exists_iso_of_algebraization_comparison [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData)
     (G : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
     (Fsys : CoherentAdicSystems I)
     {F F' : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf}
@@ -151,9 +151,9 @@ public theorem exists_iso_of_algebraization_comparison [IsNoetherian X] (I : X.I
     huniq F' a' ((ObjectProperty.ι (IsCoherentAdicSystem I)).mapIso β')
       (congrArg (fun φ : Fsys ⟶ (completionFunctor X I).obj G => φ.hom) hcomp) hk' hc'
   let d₁ := (ObjectProperty.ι
-    (fun P : _root_.SheafOfModules.{u} X.ringCatSheaf => P.IsCoherent)).mapIso d₁'
+    (fun P : _root_.SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent P))).mapIso d₁'
   let d₂ := (ObjectProperty.ι
-    (fun P : _root_.SheafOfModules.{u} X.ringCatSheaf => P.IsCoherent)).mapIso d₂'
+    (fun P : _root_.SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent P))).mapIso d₂'
   have hd₁a : d₁.hom ≫ a.hom = a₀.hom := congrArg (fun k => k.hom) hd₁a'
   have hd₂a : d₂.hom ≫ a'.hom = a₀.hom := congrArg (fun k => k.hom) hd₂a'
   have hd₁l : d₁.hom ≫ (completionToLimit X I F ≫ limMap (C := X.Modules)
@@ -165,7 +165,7 @@ public theorem exists_iso_of_algebraization_comparison [IsNoetherian X] (I : X.I
         completionToLimit X I F₀ ≫ limMap (C := X.Modules) β₀.inv :=
     (Stacks.Algebraization.completionMap_comp_eq_iff_limMap I d₂'.hom β₀ _).1 hd₂β
   refine ⟨(ObjectProperty.fullyFaithfulι
-      (fun P : _root_.SheafOfModules.{u} X.ringCatSheaf => P.IsCoherent)).preimageIso
+      (fun P : _root_.SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent P))).preimageIso
     (d₁.symm ≪≫ d₂), ObjectProperty.hom_ext _ ?_, ObjectProperty.hom_ext _ ?_⟩
   · exact (congrArg (d₁.inv ≫ ·) (hd₂a.trans hd₁a.symm)).trans (d₁.inv_hom_id_assoc _)
   · refine completion_map_hom_comp_eq_of_completionToLimit I Fsys
@@ -181,7 +181,7 @@ coherent adic systems along `ℐ`, let `α : (F_n) ⟶ (H_n)` and `α' : (F'_n) 
 whose termwise kernels and cokernels are annihilated by powers of `𝒦`, and suppose the towers of
 `𝒦`-completions of the terms of `(F_n)` and `(F'_n)` are identified compatibly with `α` and
 `α'`. Then `(F'_n) ≅ (F_n)`. -/
-public theorem nonempty_iso_of_completion_iso_over_power_annihilated [IsNoetherian X]
+public theorem nonempty_iso_of_completion_iso_over_power_annihilated [AlgebraicGeometry.IsNoetherian X]
     (I K : X.IdealSheafData) {F F' H : CoherentAdicSystems I} (α : F ⟶ H) (α' : F' ⟶ H)
     (hαk : ∀ n : ℕ, IsPowerAnnihilated K
       (kernel (C := X.Modules) (((coherentAdicTerms I).map α).app (op n)).hom))

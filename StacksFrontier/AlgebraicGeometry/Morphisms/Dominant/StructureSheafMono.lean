@@ -49,6 +49,7 @@ and a natural transformation of presheaves is a monomorphism as soon as each of 
 is, which for abelian groups is injectivity.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -56,14 +57,15 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {A B : Scheme.{u}} (h : A ⟶ B)
+variable {A B : AlgebraicGeometry.Scheme.{u}} (h : A ⟶ B)
 
 /-- The morphism `𝒪_B ⟶ h_* 𝒪_A` of `𝒪_B`-modules acts on the sections over an open `U` as the
 ring map `h.app U`. -/
 @[simp]
 theorem app_unitToPushforwardObjUnit (U : B.Opens) (a : Γ(B, U)) :
-    Modules.Hom.app (SheafOfModules.unitToPushforwardObjUnit h.toRingCatSheafHom) U a =
+    AlgebraicGeometry.Scheme.Modules.Hom.app (SheafOfModules.unitToPushforwardObjUnit h.toRingCatSheafHom) U a =
       h.app U a :=
   rfl
 
@@ -72,22 +74,22 @@ theorem app_unitToPushforwardObjUnit (U : B.Opens) (a : Γ(B, U)) :
 theorem mono_unitToPushforwardObjUnit_of_app_injective
     (hh : ∀ U : B.Opens, Function.Injective (h.app U)) :
     Mono (C := B.Modules) (SheafOfModules.unitToPushforwardObjUnit h.toRingCatSheafHom) := by
-  have hmono : ∀ U, Mono (((Modules.toPresheaf B).map
+  have hmono : ∀ U, Mono (((AlgebraicGeometry.Scheme.Modules.toPresheaf B).map
       (SheafOfModules.unitToPushforwardObjUnit h.toRingCatSheafHom)).app U) := by
     intro U
     rw [AddCommGrpCat.mono_iff_injective]
     intro s t hst
     exact hh U.unop hst
-  exact (Modules.toPresheaf B).mono_of_mono_map (NatTrans.mono_of_mono_app _)
+  exact (AlgebraicGeometry.Scheme.Modules.toPresheaf B).mono_of_mono_map (NatTrans.mono_of_mono_app _)
 
-variable [IsSchemeTheoreticallyDominant h] [QuasiCompact h]
+variable [AlgebraicGeometry.IsSchemeTheoreticallyDominant h] [AlgebraicGeometry.QuasiCompact h]
 
 /-- For a quasi-compact scheme-theoretically dominant morphism, `𝒪_B ⟶ h_* 𝒪_A` is injective on
 the sections over every open: that map is the ring map `h.app U`, which is injective because the
 kernel ideal sheaf of `h` vanishes. -/
 theorem injective_app_unitToPushforwardObjUnit (U : B.Opens) :
     Function.Injective
-      (Modules.Hom.app (SheafOfModules.unitToPushforwardObjUnit h.toRingCatSheafHom) U) :=
+      (AlgebraicGeometry.Scheme.Modules.Hom.app (SheafOfModules.unitToPushforwardObjUnit h.toRingCatSheafHom) U) :=
   h.app_injective U
 
 /-- **A quasi-compact scheme-theoretically dominant morphism embeds the structure sheaf of its
@@ -95,7 +97,7 @@ target into the direct image of the structure sheaf of its source**: the morphis
 `𝒪_B ⟶ h_* 𝒪_A` of `𝒪_B`-modules is a monomorphism. -/
 theorem mono_unitToPushforwardObjUnit :
     Mono (C := B.Modules) (SheafOfModules.unitToPushforwardObjUnit h.toRingCatSheafHom) :=
-  h.mono_unitToPushforwardObjUnit_of_app_injective fun U ↦ h.app_injective U
+  (mono_unitToPushforwardObjUnit_of_app_injective h) fun U ↦ h.app_injective U
 
 /-- The components of the forward map of a natural isomorphism are monomorphisms. -/
 private theorem mono_hom_app_of_iso {C D : Type*} [Category C] [Category D] {F G : C ⥤ D}
@@ -105,27 +107,28 @@ private theorem mono_hom_app_of_iso {C D : Type*} [Category C] [Category D] {F G
 /-- **The embedding of structure sheaves stays a monomorphism after a further direct image.**
 For `g : B ⟶ S` arbitrary, the comparison `g_* 𝒪_B ⟶ (h ≫ g)_* 𝒪_A` of `𝒪_S`-modules is a
 monomorphism, since `g_*` is a right adjoint and so preserves monomorphisms. -/
-theorem mono_pushforward_map_unitToPushforwardObjUnit {S : Scheme.{u}} (g : B ⟶ S) :
-    Mono (C := S.Modules) ((Modules.pushforward g).map
+theorem mono_pushforward_map_unitToPushforwardObjUnit {S : AlgebraicGeometry.Scheme.{u}} (g : B ⟶ S) :
+    Mono (C := S.Modules) ((AlgebraicGeometry.Scheme.Modules.pushforward g).map
         (SheafOfModules.unitToPushforwardObjUnit h.toRingCatSheafHom) ≫
-      (Modules.pushforwardComp h g).hom.app (SheafOfModules.unit.{u} A.ringCatSheaf)) :=
-  have hmap : Mono (C := S.Modules) ((Modules.pushforward g).map
+      (AlgebraicGeometry.Scheme.Modules.pushforwardComp h g).hom.app (SheafOfModules.unit.{u} A.ringCatSheaf)) :=
+  have hmap : Mono (C := S.Modules) ((AlgebraicGeometry.Scheme.Modules.pushforward g).map
       (SheafOfModules.unitToPushforwardObjUnit h.toRingCatSheafHom)) :=
-    @Functor.map_mono _ _ _ _ (Modules.pushforward g) inferInstance _ _ _
-      h.mono_unitToPushforwardObjUnit
+    @Functor.map_mono _ _ _ _ (AlgebraicGeometry.Scheme.Modules.pushforward g) inferInstance _ _ _
+      (Hom.mono_unitToPushforwardObjUnit h)
   @mono_comp _ _ _ _ _ _ hmap _ (mono_hom_app_of_iso _ _)
 
 /-- **A dominant factorization embeds the structure sheaf of the intermediate scheme.** If
 `h : A ⟶ B` is quasi-compact and scheme-theoretically dominant and `h ≫ g = p`, then `g_* 𝒪_B`
 is a submodule of `p_* 𝒪_A` as an `𝒪_S`-module. -/
-theorem exists_mono_pushforward_unit_of_comp_eq {S : Scheme.{u}} (g : B ⟶ S) (p : A ⟶ S)
+theorem exists_mono_pushforward_unit_of_comp_eq {S : AlgebraicGeometry.Scheme.{u}} (g : B ⟶ S) (p : A ⟶ S)
     (hp : h ≫ g = p) :
-    ∃ φ : (Modules.pushforward g).obj (SheafOfModules.unit.{u} B.ringCatSheaf) ⟶
-        (Modules.pushforward p).obj (SheafOfModules.unit.{u} A.ringCatSheaf),
+    ∃ φ : (AlgebraicGeometry.Scheme.Modules.pushforward g).obj (SheafOfModules.unit.{u} B.ringCatSheaf) ⟶
+        (AlgebraicGeometry.Scheme.Modules.pushforward p).obj (SheafOfModules.unit.{u} A.ringCatSheaf),
       Mono (C := S.Modules) φ :=
-  ⟨_, @mono_comp _ _ _ _ _ _ (h.mono_pushforward_map_unitToPushforwardObjUnit g) _
-    (mono_hom_app_of_iso (Modules.pushforwardCongr hp) _)⟩
+  ⟨_, @mono_comp _ _ _ _ _ _ ((Hom.mono_pushforward_map_unitToPushforwardObjUnit h g)) _
+    (mono_hom_app_of_iso (AlgebraicGeometry.Scheme.Modules.pushforwardCongr hp) _)⟩
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

@@ -108,15 +108,17 @@ section being a monomorphism which the lift splits.
 * [Stacks Project, Tag 0AN3](https://stacks.math.columbia.edu/tag/0AN3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Clause (2) in the value universe of the formal algebraic spaces -/
 
@@ -137,10 +139,10 @@ abbrev HasAffineIntersectionsULift (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u +
   ∀ (U V Q : BigFppfOver B S hS)
     (a : (uliftYoneda.{u + 1}).obj U ⟶ X) (b : (uliftYoneda.{u + 1}).obj V ⟶ X)
     (p : Q ⟶ U) (q : Q ⟶ V),
-    IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
-    IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
     IsPullback ((uliftYoneda.{u + 1}).map p) ((uliftYoneda.{u + 1}).map q) a b →
-    IsAffine ((BigFppfOver.toScheme B S hS).obj Q) ∧
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Q) ∧
       Function.Surjective (globalSectionsTensorLift ((BigFppfOver.toScheme B S hS).map p)
         ((BigFppfOver.toScheme B S hS).map q))
 
@@ -200,7 +202,7 @@ private theorem injective_hom_app_of_isReduction {X Xr : FppfSheaf B S hS} {i : 
   obtain ⟨b, snd, fst, sq⟩ :=
     hi.representable (uliftYonedaEquiv.{u + 1}.symm (i.hom.app (Opposite.op T) a₁))
   obtain ⟨hclosed, -⟩ := hi.thickening _ fst snd sq
-  have _ : IsClosedImmersion ((BigFppfOver.toScheme B S hS).map snd) := hclosed
+  have _ : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map snd) := hclosed
   have _ : Mono snd := (BigFppfOver.toScheme B S hS).mono_of_mono_map inferInstance
   have hw : ∀ a, i.hom.app (Opposite.op T) a = i.hom.app (Opposite.op T) a₁ →
       uliftYonedaEquiv.{u + 1}.symm a ≫ i.hom
@@ -223,7 +225,7 @@ theorem mono_hom_of_isReduction {X Xr : FppfSheaf B S hS} {i : Xr ⟶ X}
 
 /-! ### Stacks 0AJ6, the implication (2) ⟹ (1) -/
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **Stacks 0AJ6, the implication (2) ⟹ (1).** Let `X` be a formal algebraic space over `S`
 and let `i : X_red ⟶ X` be a reduction of `X`, presented by a presheaf `Xred` of `Type u`
@@ -271,3 +273,4 @@ theorem isAbsolutelySeparated_reduction_of_hasAffineIntersectionsULift
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

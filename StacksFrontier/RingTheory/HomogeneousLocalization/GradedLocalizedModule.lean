@@ -78,7 +78,7 @@ namespace LocalizedModule
 variable {S : Type u} [CommRing S] {M : Type v} [AddCommGroup M] [Module S M]
 
 /-- A finite sum of fractions with a common denominator is the fraction of the sum. -/
-theorem sum_mk {ι : Type*} {P : Submonoid S} (t : Finset ι) (g : ι → M) (s : P) :
+theorem _root_.Stacks.LocalizedModule.sum_mk {ι : Type*} {P : Submonoid S} (t : Finset ι) (g : ι → M) (s : P) :
     (∑ i ∈ t, LocalizedModule.mk (g i) s) = LocalizedModule.mk (∑ i ∈ t, g i) s := by
   classical
   induction t using Finset.induction with
@@ -88,7 +88,7 @@ theorem sum_mk {ι : Type*} {P : Submonoid S} (t : Finset ι) (g : ι → M) (s 
       exact LocalizedModule.mk_cancel_common_left s s _
 
 /-- A fraction whose numerator is annihilated by a power of `f` vanishes in `M_f`. -/
-theorem mk_eq_zero_of_pow_smul_eq_zero {f : S} {n k : ℕ} {x : M} (h : (f ^ k) • x = 0) :
+theorem _root_.Stacks.LocalizedModule.mk_eq_zero_of_pow_smul_eq_zero {f : S} {n k : ℕ} {x : M} (h : (f ^ k) • x = 0) :
     LocalizedModule.mk x (⟨f ^ n, ⟨n, rfl⟩⟩ : Submonoid.powers f) = 0 := by
   rw [← LocalizedModule.zero_mk (⟨f ^ n, ⟨n, rfl⟩⟩ : Submonoid.powers f)]
   refine LocalizedModule.mk_eq.2 ⟨⟨f ^ k, ⟨k, rfl⟩⟩, ?_⟩
@@ -96,7 +96,7 @@ theorem mk_eq_zero_of_pow_smul_eq_zero {f : S} {n k : ℕ} {x : M} (h : (f ^ k) 
   rw [mul_comm, ← smul_smul, h, smul_zero]
 
 /-- Conversely, the numerator of a vanishing fraction is annihilated by a power of `f`. -/
-theorem exists_pow_smul_eq_zero_of_mk_eq_zero {f : S} {n : ℕ} {x : M}
+theorem _root_.Stacks.LocalizedModule.exists_pow_smul_eq_zero_of_mk_eq_zero {f : S} {n : ℕ} {x : M}
     (h : LocalizedModule.mk x (⟨f ^ n, ⟨n, rfl⟩⟩ : Submonoid.powers f) = 0) :
     ∃ k : ℕ, (f ^ k) • x = 0 := by
   rw [← LocalizedModule.zero_mk (⟨f ^ n, ⟨n, rfl⟩⟩ : Submonoid.powers f)] at h
@@ -112,7 +112,7 @@ end LocalizedModule
 
 /-- The grading action of a non-negative ring degree on an integer module degree: the degree of
 `a • x` is `deg a + deg x`. -/
-local instance instVAddNatIntGradedLocalizedModule : VAdd ℕ ℤ where
+local instance _root_.Stacks.instVAddNatIntGradedLocalizedModule : VAdd ℕ ℤ where
   vadd n z := (n : ℤ) + z
 
 namespace Stacks.GradedLocalization

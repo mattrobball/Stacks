@@ -96,15 +96,17 @@ cases are applied to.
 * [Stacks Project, Tag 03KN](https://stacks.math.columbia.edu/tag/03KN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Morphisms of represented presheaves with affine underlying schemes -/
 
@@ -117,13 +119,13 @@ quasi-compactness holds for it by
 implies condition (2) turns that into quasi-compactness in the sense of Stacks 03HE. -/
 theorem isQuasiCompact_yoneda_of_isAffine {W V : BigFppfOver B S hS}
     (a : yoneda.obj W ⟶ yoneda.obj V)
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
     IsQuasiCompact B S hS a := by
   obtain ⟨q, rfl⟩ := (yoneda (C := BigFppfOver B S hS)).map_surjective a
   exact isQuasiCompact_of_presheaf_quasiCompact B S hS
     ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u}) q).2
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) q).2
       (have := hW; have := hV; inferInstance))
 
 /-- **A morphism out of a presheaf represented by an affine object of the site is
@@ -135,7 +137,7 @@ affine object has quasi-compact relative diagonal in the represented reading
 reading implies Stacks 03HL, part (3).  No hypothesis on the target is needed. -/
 theorem isQuasiSeparated_yoneda_of_isAffine {W V : BigFppfOver B S hS}
     (a : yoneda.obj W ⟶ yoneda.obj V)
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W)) :
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)) :
     IsQuasiSeparated B S hS a := by
   obtain ⟨q, rfl⟩ := (yoneda (C := BigFppfOver B S hS)).map_surjective a
   exact isQuasiSeparated_of_diagonalProp_quasiCompact B S hS
@@ -174,12 +176,12 @@ and the consumer that does — the exact sequence of Stacks 03M8 — takes them 
 existence statement. -/
 theorem exists_affine_chart_relation_quasiCompact_quasiSeparated (f : X ⟶ Y)
     (V : SmallEtale B S hS Y.obj)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V)))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V)))
     (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom) :
     ∃ (W : BigFppfOver B S hS)
       (p : yoneda.obj W ⟶
         ((SpacesEtale.toSpaces B S hS X).obj (chartBaseChange B S hS f V)).obj),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
       IsQuasiCompact B S hS (p ≫ (chartBaseChangeProjection B S hS f V).hom) ∧
       IsQuasiSeparated B S hS (p ≫ (chartBaseChangeProjection B S hS f V).hom) ∧
       IsQuasiCompact B S hS
@@ -206,3 +208,4 @@ theorem exists_affine_chart_relation_quasiCompact_quasiSeparated (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

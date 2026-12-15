@@ -50,7 +50,7 @@ written as the existence of a nonzero summand.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -64,7 +64,7 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsPro
 
 /-- A scheme proper over a field is Noetherian. -/
 private theorem isNoetherian_of_isProper_over_field (f : X ⟶ Spec (.of k)) [IsProper f] :
-    IsNoetherian X :=
+    AlgebraicGeometry.IsNoetherian X :=
   have := LocallyOfFiniteType.isLocallyNoetherian f
   have := QuasiCompact.compactSpace_of_compactSpace f
   {}
@@ -95,12 +95,12 @@ theorem le_zero_and_le_dim_of_not_isZero_homology_of_isProper (i : ℤ)
 @[stacks 0FVV "part (2): ω_X is a coherent (S₂)-module supported on the components of dimension \
 dim X"]
 theorem relativeDualizingModule_of_isProper :
-    (relativeDualizingModule f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
-        (DerivedPushforward.derivedStructureSheaf (Spec (.of k)))).IsCoherent ∧
-    SheafHasPropertySk X (relativeDualizingModule f
+    (Root.SheafOfModules.IsCoherent (relativeDualizingModule f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
+        (DerivedPushforward.derivedStructureSheaf (Spec (.of k))))) ∧
+    AlgebraicGeometry.SheafHasPropertySk X (relativeDualizingModule f
         (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
         (DerivedPushforward.derivedStructureSheaf (Spec (.of k)))) 2 ∧
-    _root_.SheafOfModules.supp (relativeDualizingModule f
+    SheafOfModules.supp (relativeDualizingModule f
         (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
         (DerivedPushforward.derivedStructureSheaf (Spec (.of k)))) =
       ⋃₀ {C ∈ irreducibleComponents X | topologicalKrullDim C = topologicalKrullDim X} :=
@@ -111,7 +111,7 @@ theorem relativeDualizingModule_of_isProper :
 (and is empty for `i > 0`). -/
 @[stacks 0FVV "part (3): dim Supp H^i(ω_X^•) ≤ -i"]
 theorem topologicalKrullDim_supp_homology_le_of_isProper (i : ℤ) :
-    topologicalKrullDim (_root_.SheafOfModules.supp
+    topologicalKrullDim (SheafOfModules.supp
         ((DerivedCategory.homologyFunctor X.Modules i).obj
           (relativeDualizingComplex f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
             (DerivedPushforward.derivedStructureSheaf (Spec (.of k)))).obj)) ≤
@@ -148,10 +148,10 @@ isomorphism `Hom_X(F, ω_X) ≅ Hom_k(H^{dim X}(X, F), k)`, natural in `F`
 (`Stacks.Duality.dualizingModuleHomEquivOfIsProper_comp`). -/
 @[stacks 0FVV "part (6): Hom(F, ω_X) = Hom_k(H^{dim X}(X, F), k) for F quasi-coherent"]
 def dualizingModuleHomEquivOfIsProper (F : X.Modules) [F.IsQuasicoherent] :
-    letI := Scheme.linearOver f
+    letI := AlgebraicGeometry.Scheme.linearOver f
     (F ⟶ relativeDualizingModule f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
         (DerivedPushforward.derivedStructureSheaf (Spec (CommRingCat.of k)))) ≃ₗ[k]
-      (cohomologyOverField k f F (ENat.toNat ((topologicalKrullDim X).getD 0)) →ₗ[k] k) :=
+      (AlgebraicGeometry.cohomologyOverField k f F (ENat.toNat ((topologicalKrullDim X).getD 0)) →ₗ[k] k) :=
   dualizingModuleHomEquiv f (isZero_homology_of_lt_of_isProper f) F
 
 /-- **[Stacks, Tag 0FVV], part (6), functoriality.** The isomorphisms of part (6) are natural in
@@ -161,11 +161,11 @@ theorem dualizingModuleHomEquivOfIsProper_comp {F G : X.Modules} [F.IsQuasicoher
     [G.IsQuasicoherent] (φ : F ⟶ G)
     (v : G ⟶ relativeDualizingModule f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
         (DerivedPushforward.derivedStructureSheaf (Spec (CommRingCat.of k))))
-    (x : cohomologyOverField k f F (ENat.toNat ((topologicalKrullDim X).getD 0))) :
-    letI := Scheme.linearOver f
+    (x : AlgebraicGeometry.cohomologyOverField k f F (ENat.toNat ((topologicalKrullDim X).getD 0))) :
+    letI := AlgebraicGeometry.Scheme.linearOver f
     dualizingModuleHomEquivOfIsProper f F (φ ≫ v) x =
       dualizingModuleHomEquivOfIsProper f G v
-        ((cohomologyOverFieldFunctor k f (ENat.toNat ((topologicalKrullDim X).getD 0))).map
+        ((AlgebraicGeometry.cohomologyOverFieldFunctor k f (ENat.toNat ((topologicalKrullDim X).getD 0))).map
           φ x) :=
   dualizingModuleHomEquiv_comp f (isZero_homology_of_lt_of_isProper f) φ v x
 

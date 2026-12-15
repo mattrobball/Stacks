@@ -138,7 +138,7 @@ the finite-cover statement has no analogue in that generality.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open Stacks.Ample AlgebraicGeometry.SheafOfModules
+open Stacks.Ample _root_.Stacks.AlgebraicGeometry.SheafOfModules
 open scoped Stacks.ModuleStalk
 
 universe u

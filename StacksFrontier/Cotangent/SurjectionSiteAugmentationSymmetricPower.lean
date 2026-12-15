@@ -297,31 +297,31 @@ variable (A : Type u) [CommRing A] (B : CommAlgCat.{u} A) (κ : Cardinal.{u})
 /-- **Multiplication in `Ō(U)`**, as a `B`-algebra map `Sym_B(𝒦(U)) → Ō(U)`: the algebra map
 extending the inclusion of the sections of `𝒦` into those of `Ō`. On a product of `n` degree-one
 generators it is the product of the corresponding `n` elements of `𝒦(U)`. -/
-def smallPolynomialAugmentationSymProd (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
+def _root_.Stacks.CommAlgCat.smallPolynomialAugmentationSymProd (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
     SymmetricAlgebra (B : Type u)
-        ↥(smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X) →ₐ[(B : Type u)]
-      ((smallPolynomialQuotientAlgebra A B κ).obj X : Type u) :=
-  SymmetricAlgebra.lift (smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X).subtype
+        ↥(Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X) →ₐ[(B : Type u)]
+      ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).obj X : Type u) :=
+  SymmetricAlgebra.lift (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X).subtype
 
 /-- Multiplication sends a degree-one generator of `Sym_B(𝒦(U))` to the corresponding element of
 `𝒦(U)`. -/
 @[simp]
-lemma smallPolynomialAugmentationSymProd_ι (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ))
-    (y : ↥(smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X)) :
-    smallPolynomialAugmentationSymProd A B κ X
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationSymProd_ι (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ))
+    (y : ↥(Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X)) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationSymProd A B κ X
         (SymmetricAlgebra.ι (B : Type u) _ y) = (y : _) :=
   SymmetricAlgebra.lift_ι_apply _ _
 
 /-- Multiplication carries the degree-`n` part of `Sym_B(𝒦(U))` into `𝒦ⁿ(U)`: a product of `n`
 elements of the ideal lies in its `n`-th power. -/
-lemma smallPolynomialAugmentationSymProd_mem_pow
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) (n : ℕ)
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationSymProd_mem_pow
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) (n : ℕ)
     {x : SymmetricAlgebra (B : Type u)
-      ↥(smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X)}
-    (hx : x ∈ SymPow.symmetricPower n (B : Type u)
-      ↥(smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X)) :
-    smallPolynomialAugmentationSymProd A B κ X x ∈
-      smallPolynomialAugmentationIdeal A B κ X ^ n := by
+      ↥(Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X)}
+    (hx : x ∈ Stacks.SymPow.symmetricPower n (B : Type u)
+      ↥(Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X)) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationSymProd A B κ X x ∈
+      Stacks.CommAlgCat.smallPolynomialAugmentationIdeal A B κ X ^ n := by
   induction hx using Submodule.pow_induction_on_left' with
   | algebraMap r =>
     rw [pow_zero, Ideal.one_eq_top]
@@ -331,34 +331,34 @@ lemma smallPolynomialAugmentationSymProd_mem_pow
     exact Ideal.add_mem _ ihx ihy
   | mem_mul m hm i x hx ih =>
     obtain ⟨y, rfl⟩ := hm
-    have hy : (y : ((smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) ∈
-        smallPolynomialAugmentationIdeal A B κ X := by
-      have : (y : ((smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) ∈
-          smallPolynomialAugmentationIdeal A B κ X ^ 1 := y.property
+    have hy : (y : ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) ∈
+        Stacks.CommAlgCat.smallPolynomialAugmentationIdeal A B κ X := by
+      have : (y : ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) ∈
+          Stacks.CommAlgCat.smallPolynomialAugmentationIdeal A B κ X ^ 1 := y.property
       rwa [pow_one] at this
     rw [map_mul, pow_succ']
     refine Ideal.mul_mem_mul ?_ ih
-    rw [smallPolynomialAugmentationSymProd_ι]
+    rw [Stacks.CommAlgCat.smallPolynomialAugmentationSymProd_ι]
     exact hy
 
 /-- **Multiplication as a map of sections `Sym^n_B(𝒦(U)) → 𝒦ⁿ(U)`.** -/
-def smallPolynomialAugmentationSymPowToPow (n : ℕ)
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
-    ↥(SymPow.symmetricPower n (B : Type u)
-        ↥(smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X)) →ₗ[(B : Type u)]
-      ↥(smallPolynomialAugmentationIdealPowSubmodule A B κ n X) :=
-  LinearMap.restrict (smallPolynomialAugmentationSymProd A B κ X).toLinearMap
-    (fun _ hx => smallPolynomialAugmentationSymProd_mem_pow A B κ X n hx)
+def _root_.Stacks.CommAlgCat.smallPolynomialAugmentationSymPowToPow (n : ℕ)
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
+    ↥(Stacks.SymPow.symmetricPower n (B : Type u)
+        ↥(Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X)) →ₗ[(B : Type u)]
+      ↥(Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ n X) :=
+  LinearMap.restrict (Stacks.CommAlgCat.smallPolynomialAugmentationSymProd A B κ X).toLinearMap
+    (fun _ hx => Stacks.CommAlgCat.smallPolynomialAugmentationSymProd_mem_pow A B κ X n hx)
 
 /-- The map `Sym^n_B(𝒦(U)) → 𝒦ⁿ(U)`, read in `Ō(U)`, is multiplication. -/
 @[simp]
-lemma coe_smallPolynomialAugmentationSymPowToPow (n : ℕ)
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ))
-    (x : ↥(SymPow.symmetricPower n (B : Type u)
-      ↥(smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X))) :
-    (smallPolynomialAugmentationSymPowToPow A B κ n X x :
-        ((smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) =
-      smallPolynomialAugmentationSymProd A B κ X x :=
+lemma _root_.Stacks.CommAlgCat.coe_smallPolynomialAugmentationSymPowToPow (n : ℕ)
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ))
+    (x : ↥(Stacks.SymPow.symmetricPower n (B : Type u)
+      ↥(Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X))) :
+    (Stacks.CommAlgCat.smallPolynomialAugmentationSymPowToPow A B κ n X x :
+        ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) =
+      Stacks.CommAlgCat.smallPolynomialAugmentationSymProd A B κ X x :=
   rfl
 
 /-- **The sections of the graded piece `𝒦ⁿ/𝒦ⁿ⁺¹`** over an object of the site: the quotient of
@@ -368,78 +368,78 @@ This is a name for the value of `CommAlgCat.smallPolynomialAugmentationGraded`, 
 spelling of it: the module structure of the presheaf's value is the one carried by the
 `ModuleCat` object, and writing the quotient out instead makes every elaboration below rederive
 it. -/
-abbrev smallPolynomialAugmentationGradedSections (n : ℕ)
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) : Type u :=
-  ↥((smallPolynomialAugmentationGraded A B κ n).obj X)
+abbrev _root_.Stacks.CommAlgCat.smallPolynomialAugmentationGradedSections (n : ℕ)
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) : Type u :=
+  ↥((Stacks.CommAlgCat.smallPolynomialAugmentationGraded A B κ n).obj X)
 
 /-- The projection `𝒦(U) → 𝒦(U)/𝒦²(U)` onto the sections of the first graded piece. -/
-abbrev smallPolynomialAugmentationGradedOneπ
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
-    ↥(smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X) →ₗ[(B : Type u)]
-      smallPolynomialAugmentationGradedSections A B κ 1 X :=
-  (Submodule.comap (smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X).subtype
-    (smallPolynomialAugmentationIdealPowSubmodule A B κ 2 X)).mkQ
+abbrev _root_.Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
+    ↥(Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X) →ₗ[(B : Type u)]
+      Stacks.CommAlgCat.smallPolynomialAugmentationGradedSections A B κ 1 X :=
+  (Submodule.comap (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X).subtype
+    (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ 2 X)).mkQ
 
 /-- **Multiplication as a map of sections `Sym^n_B(𝒦(U)) → 𝒦ⁿ(U)/𝒦ⁿ⁺¹(U)`.** -/
-def smallPolynomialAugmentationSymPowToGraded (n : ℕ)
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
-    ↥(SymPow.symmetricPower n (B : Type u)
-        ↥(smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X)) →ₗ[(B : Type u)]
-      smallPolynomialAugmentationGradedSections A B κ n X :=
-  (Submodule.comap (smallPolynomialAugmentationIdealPowSubmodule A B κ n X).subtype
-      (smallPolynomialAugmentationIdealPowSubmodule A B κ (n + 1) X)).mkQ ∘ₗ
-    smallPolynomialAugmentationSymPowToPow A B κ n X
+def _root_.Stacks.CommAlgCat.smallPolynomialAugmentationSymPowToGraded (n : ℕ)
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
+    ↥(Stacks.SymPow.symmetricPower n (B : Type u)
+        ↥(Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X)) →ₗ[(B : Type u)]
+      Stacks.CommAlgCat.smallPolynomialAugmentationGradedSections A B κ n X :=
+  (Submodule.comap (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ n X).subtype
+      (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ (n + 1) X)).mkQ ∘ₗ
+    Stacks.CommAlgCat.smallPolynomialAugmentationSymPowToPow A B κ n X
 
 /-! ### The factorization through the symmetric powers of `𝒦/𝒦²` -/
 
 /-- Taking `n`-th symmetric powers of the projection `𝒦(U) → 𝒦(U)/𝒦²(U)` is surjective. -/
-lemma surjective_symMap_smallPolynomialAugmentationGradedOneπ (n : ℕ)
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
+lemma _root_.Stacks.CommAlgCat.surjective_symMap_smallPolynomialAugmentationGradedOneπ (n : ℕ)
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
     Function.Surjective
-      (SymPow.symMap n (smallPolynomialAugmentationGradedOneπ A B κ X)) :=
-  SymPow.symMap_surjective n _ (Submodule.mkQ_surjective _)
+      (Stacks.SymPow.symMap n (Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ A B κ X)) :=
+  Stacks.SymPow.symMap_surjective n _ (Submodule.mkQ_surjective _)
 
 /-- `𝒦²(U)`, as a `B`-submodule of `𝒦(U)`: the kernel of the projection onto `𝒦(U)/𝒦²(U)`. -/
-abbrev smallPolynomialAugmentationIdealSqSubmodule
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
-    Submodule (B : Type u) ↥(smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X) :=
-  Submodule.comap (smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X).subtype
-    (smallPolynomialAugmentationIdealPowSubmodule A B κ 2 X)
+abbrev _root_.Stacks.CommAlgCat.smallPolynomialAugmentationIdealSqSubmodule
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
+    Submodule (B : Type u) ↥(Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X) :=
+  Submodule.comap (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X).subtype
+    (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ 2 X)
 
 /-- The kernel of the projection `𝒦(U) → 𝒦(U)/𝒦²(U)` is `𝒦²(U)`. -/
-lemma ker_smallPolynomialAugmentationGradedOneπ
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
-    LinearMap.ker (smallPolynomialAugmentationGradedOneπ A B κ X) =
-      smallPolynomialAugmentationIdealSqSubmodule A B κ X :=
+lemma _root_.Stacks.CommAlgCat.ker_smallPolynomialAugmentationGradedOneπ
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
+    LinearMap.ker (Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ A B κ X) =
+      Stacks.CommAlgCat.smallPolynomialAugmentationIdealSqSubmodule A B κ X :=
   Submodule.ker_mkQ _
 
 /-- A product of `n + 1` elements of `𝒦(U)` one of which lies in `𝒦²(U)` lies in `𝒦ⁿ⁺²(U)`, so
 multiplication kills the image of `𝒦²(U) ⊗ Sym^n_B(𝒦(U))`. This is the vanishing which lets
 multiplication factor through the symmetric powers of `𝒦(U)/𝒦²(U)`. -/
-lemma smallPolynomialAugmentationSymPowToGraded_symMulMap (n : ℕ)
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ))
-    (t : ↥(smallPolynomialAugmentationIdealSqSubmodule A B κ X) ⊗[(B : Type u)]
-      ↥(SymPow.symmetricPower n (B : Type u)
-        ↥(smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X))) :
-    smallPolynomialAugmentationSymPowToGraded A B κ (n + 1) X
-        (SymPow.symMulMap n
-          (smallPolynomialAugmentationIdealSqSubmodule A B κ X).subtype t) = 0 := by
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationSymPowToGraded_symMulMap (n : ℕ)
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ))
+    (t : ↥(Stacks.CommAlgCat.smallPolynomialAugmentationIdealSqSubmodule A B κ X) ⊗[(B : Type u)]
+      ↥(Stacks.SymPow.symmetricPower n (B : Type u)
+        ↥(Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X))) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationSymPowToGraded A B κ (n + 1) X
+        (Stacks.SymPow.symMulMap n
+          (Stacks.CommAlgCat.smallPolynomialAugmentationIdealSqSubmodule A B κ X).subtype t) = 0 := by
   induction t using TensorProduct.inductionOn with
   | add a b ha hb => rw [map_add, map_add, ha, hb, add_zero]
   | tmul m y =>
     refine (Submodule.Quotient.mk_eq_zero _).2 ?_
-    have hm : ((m : ↥(smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X)) :
-        ((smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) ∈
-        smallPolynomialAugmentationIdeal A B κ X ^ 2 := m.property
-    have hy : smallPolynomialAugmentationSymProd A B κ X y ∈
-        smallPolynomialAugmentationIdeal A B κ X ^ n :=
-      smallPolynomialAugmentationSymProd_mem_pow A B κ X n y.property
-    change smallPolynomialAugmentationSymProd A B κ X
+    have hm : ((m : ↥(Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X)) :
+        ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) ∈
+        Stacks.CommAlgCat.smallPolynomialAugmentationIdeal A B κ X ^ 2 := m.property
+    have hy : Stacks.CommAlgCat.smallPolynomialAugmentationSymProd A B κ X y ∈
+        Stacks.CommAlgCat.smallPolynomialAugmentationIdeal A B κ X ^ n :=
+      Stacks.CommAlgCat.smallPolynomialAugmentationSymProd_mem_pow A B κ X n y.property
+    change Stacks.CommAlgCat.smallPolynomialAugmentationSymProd A B κ X
         (SymmetricAlgebra.ι (B : Type u) _
-          ((smallPolynomialAugmentationIdealSqSubmodule A B κ X).subtype m) *
+          ((Stacks.CommAlgCat.smallPolynomialAugmentationIdealSqSubmodule A B κ X).subtype m) *
           (y : SymmetricAlgebra (B : Type u) _)) ∈
-      smallPolynomialAugmentationIdeal A B κ X ^ (n + 1 + 1)
-    rw [map_mul, smallPolynomialAugmentationSymProd_ι,
+      Stacks.CommAlgCat.smallPolynomialAugmentationIdeal A B κ X ^ (n + 1 + 1)
+    rw [map_mul, Stacks.CommAlgCat.smallPolynomialAugmentationSymProd_ι,
       show n + 1 + 1 = 2 + n from by omega, pow_add]
     exact Ideal.mul_mem_mul hm hy
 
@@ -450,29 +450,29 @@ identifies that kernel with the image of `𝒦²(U) ⊗ Sym^{n-1}_B(𝒦(U))`. F
 zero: the degree-zero symmetric power of any module is the image of `B`, on which the map is the
 identity, and `B` injects into the symmetric algebra because the zero linear map lifts to an
 algebra map splitting the structure map. -/
-lemma ker_symMap_le_ker_smallPolynomialAugmentationSymPowToGraded (n : ℕ)
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
-    LinearMap.ker (SymPow.symMap n (smallPolynomialAugmentationGradedOneπ A B κ X)) ≤
-      LinearMap.ker (smallPolynomialAugmentationSymPowToGraded A B κ n X) := by
+lemma _root_.Stacks.CommAlgCat.ker_symMap_le_ker_smallPolynomialAugmentationSymPowToGraded (n : ℕ)
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
+    LinearMap.ker (Stacks.SymPow.symMap n (Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ A B κ X)) ≤
+      LinearMap.ker (Stacks.CommAlgCat.smallPolynomialAugmentationSymPowToGraded A B κ n X) := by
   cases n with
   | zero =>
     intro x hx
     have hx1 : (x : SymmetricAlgebra (B : Type u)
-        ↥(smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X)) ∈
+        ↥(Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X)) ∈
         (1 : Submodule (B : Type u) (SymmetricAlgebra (B : Type u)
-          ↥(smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X))) := by
-      have hle : SymPow.symmetricPower 0 (B : Type u)
-          ↥(smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X) ≤ 1 := le_of_eq (pow_zero _)
+          ↥(Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X))) := by
+      have hle : Stacks.SymPow.symmetricPower 0 (B : Type u)
+          ↥(Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X) ≤ 1 := le_of_eq (pow_zero _)
       exact hle x.property
     obtain ⟨r, hr⟩ := Submodule.mem_one.mp hx1
     have hzero : (algebraMap (B : Type u) (SymmetricAlgebra (B : Type u)
-        (smallPolynomialAugmentationGradedSections A B κ 1 X))) r = 0 := by
+        (Stacks.CommAlgCat.smallPolynomialAugmentationGradedSections A B κ 1 X))) r = 0 := by
       have h := Subtype.ext_iff.mp (LinearMap.mem_ker.mp hx)
-      rw [SymPow.symMap_coe, ← hr, AlgHom.commutes] at h
+      rw [Stacks.SymPow.symMap_coe, ← hr, AlgHom.commutes] at h
       exact h
     have hr0 : r = 0 := by
       have h := congrArg (SymmetricAlgebra.lift
-        (0 : smallPolynomialAugmentationGradedSections A B κ 1 X →ₗ[(B : Type u)]
+        (0 : Stacks.CommAlgCat.smallPolynomialAugmentationGradedSections A B κ 1 X →ₗ[(B : Type u)]
           (B : Type u))) hzero
       simpa using h
     have hx0 : x = 0 := Subtype.ext (by rw [← hr, hr0, map_zero]; rfl)
@@ -480,629 +480,629 @@ lemma ker_symMap_le_ker_smallPolynomialAugmentationSymPowToGraded (n : ℕ)
     exact Submodule.zero_mem _
   | succ k =>
     intro x hx
-    obtain ⟨t, rfl⟩ := symmetric_ker_le_im_alpha
-      (smallPolynomialAugmentationIdealSqSubmodule A B κ X).subtype
-      (smallPolynomialAugmentationGradedOneπ A B κ X) (Submodule.mkQ_surjective _)
-      (by rw [ker_smallPolynomialAugmentationGradedOneπ, Submodule.range_subtype]) k hx
-    exact smallPolynomialAugmentationSymPowToGraded_symMulMap A B κ k X t
+    obtain ⟨t, rfl⟩ := Stacks.symmetric_ker_le_im_alpha
+      (Stacks.CommAlgCat.smallPolynomialAugmentationIdealSqSubmodule A B κ X).subtype
+      (Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ A B κ X) (Submodule.mkQ_surjective _)
+      (by rw [Stacks.CommAlgCat.ker_smallPolynomialAugmentationGradedOneπ, Submodule.range_subtype]) k hx
+    exact Stacks.CommAlgCat.smallPolynomialAugmentationSymPowToGraded_symMulMap A B κ k X t
 
 /-- **Multiplication from the symmetric power of `𝒦/𝒦²`**: the map of sections
 `Sym^n_B(𝒦(U)/𝒦²(U)) → 𝒦ⁿ(U)/𝒦ⁿ⁺¹(U)` induced by multiplication in `Ō(U)`. -/
-def smallPolynomialAugmentationSymMulApp (n : ℕ)
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
-    ↥(SymPow.symmetricPower n (B : Type u)
-        (smallPolynomialAugmentationGradedSections A B κ 1 X)) →ₗ[(B : Type u)]
-      smallPolynomialAugmentationGradedSections A B κ n X :=
-  (Submodule.liftQ _ (smallPolynomialAugmentationSymPowToGraded A B κ n X)
-      (ker_symMap_le_ker_smallPolynomialAugmentationSymPowToGraded A B κ n X)).comp
+def _root_.Stacks.CommAlgCat.smallPolynomialAugmentationSymMulApp (n : ℕ)
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
+    ↥(Stacks.SymPow.symmetricPower n (B : Type u)
+        (Stacks.CommAlgCat.smallPolynomialAugmentationGradedSections A B κ 1 X)) →ₗ[(B : Type u)]
+      Stacks.CommAlgCat.smallPolynomialAugmentationGradedSections A B κ n X :=
+  (Submodule.liftQ _ (Stacks.CommAlgCat.smallPolynomialAugmentationSymPowToGraded A B κ n X)
+      (Stacks.CommAlgCat.ker_symMap_le_ker_smallPolynomialAugmentationSymPowToGraded A B κ n X)).comp
     (LinearMap.quotKerEquivOfSurjective _
-      (surjective_symMap_smallPolynomialAugmentationGradedOneπ A B κ n X)).symm.toLinearMap
+      (Stacks.CommAlgCat.surjective_symMap_smallPolynomialAugmentationGradedOneπ A B κ n X)).symm.toLinearMap
 
 /-- **The characterising equation of `CommAlgCat.smallPolynomialAugmentationSymMulApp`**: it is
 multiplication, read on the classes of `n` elements of `𝒦(U)`. -/
-lemma smallPolynomialAugmentationSymMulApp_symMap (n : ℕ)
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ))
-    (x : ↥(SymPow.symmetricPower n (B : Type u)
-      ↥(smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X))) :
-    smallPolynomialAugmentationSymMulApp A B κ n X
-        (SymPow.symMap n (smallPolynomialAugmentationGradedOneπ A B κ X) x) =
-      smallPolynomialAugmentationSymPowToGraded A B κ n X x := by
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationSymMulApp_symMap (n : ℕ)
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ))
+    (x : ↥(Stacks.SymPow.symmetricPower n (B : Type u)
+      ↥(Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X))) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationSymMulApp A B κ n X
+        (Stacks.SymPow.symMap n (Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ A B κ X) x) =
+      Stacks.CommAlgCat.smallPolynomialAugmentationSymPowToGraded A B κ n X x := by
   have h : (LinearMap.quotKerEquivOfSurjective
-        (SymPow.symMap n (smallPolynomialAugmentationGradedOneπ A B κ X))
-        (surjective_symMap_smallPolynomialAugmentationGradedOneπ A B κ n X)).symm
-        (SymPow.symMap n (smallPolynomialAugmentationGradedOneπ A B κ X) x) =
+        (Stacks.SymPow.symMap n (Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ A B κ X))
+        (Stacks.CommAlgCat.surjective_symMap_smallPolynomialAugmentationGradedOneπ A B κ n X)).symm
+        (Stacks.SymPow.symMap n (Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ A B κ X) x) =
       Submodule.Quotient.mk x :=
     LinearMap.quotKerEquivOfSurjective_symm_apply _ _ x
-  exact (congrArg (fun z => Submodule.liftQ (LinearMap.ker (SymPow.symMap n
-      (smallPolynomialAugmentationGradedOneπ A B κ X)))
-      (smallPolynomialAugmentationSymPowToGraded A B κ n X)
-      (ker_symMap_le_ker_smallPolynomialAugmentationSymPowToGraded A B κ n X) z) h).trans
+  exact (congrArg (fun z => Submodule.liftQ (LinearMap.ker (Stacks.SymPow.symMap n
+      (Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ A B κ X)))
+      (Stacks.CommAlgCat.smallPolynomialAugmentationSymPowToGraded A B κ n X)
+      (Stacks.CommAlgCat.ker_symMap_le_ker_smallPolynomialAugmentationSymPowToGraded A B κ n X) z) h).trans
     (Submodule.liftQ_apply _ _ x)
 
 /-! ### Naturality of multiplication -/
 
 /-- The transition map of the filtration step `𝒦ⁿ`, read as a map between the submodules of
 sections rather than between the values of the presheaf. -/
-def smallPolynomialAugmentationIdealPowRestrict (n : ℕ)
-    {X Y : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)} (f : X ⟶ Y) :
-    ↥(smallPolynomialAugmentationIdealPowSubmodule A B κ n X) →ₗ[(B : Type u)]
-      ↥(smallPolynomialAugmentationIdealPowSubmodule A B κ n Y) :=
-  LinearMap.restrict ((smallPolynomialQuotientAlgebra A B κ).map f).hom.toLinearMap
-    (fun x hx => smallPolynomialAugmentationIdealPow_map_mem A B κ n f x hx)
+def _root_.Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowRestrict (n : ℕ)
+    {X Y : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)} (f : X ⟶ Y) :
+    ↥(Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ n X) →ₗ[(B : Type u)]
+      ↥(Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ n Y) :=
+  LinearMap.restrict ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).map f).hom.toLinearMap
+    (fun x hx => Stacks.CommAlgCat.smallPolynomialAugmentationIdealPow_map_mem A B κ n f x hx)
 
 /-- The transition map of the presheaf `𝒦ⁿ` is the restriction of that of `Ō` to the submodules
 of sections. -/
-lemma hom_smallPolynomialAugmentationIdealPow_map (n : ℕ)
-    {X Y : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)} (f : X ⟶ Y) :
-    ((smallPolynomialAugmentationIdealPow A B κ n).map f).hom =
-      smallPolynomialAugmentationIdealPowRestrict A B κ n f :=
+lemma _root_.Stacks.CommAlgCat.hom_smallPolynomialAugmentationIdealPow_map (n : ℕ)
+    {X Y : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)} (f : X ⟶ Y) :
+    ((Stacks.CommAlgCat.smallPolynomialAugmentationIdealPow A B κ n).map f).hom =
+      Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowRestrict A B κ n f :=
   rfl
 
 /-- **Multiplication is natural**: the transition maps of `Ō` are ring maps, so they commute with
 the `n`-fold products of sections of `𝒦`. -/
-lemma smallPolynomialAugmentationSymProd_naturality
-    {X Y : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)} (f : X ⟶ Y) :
-    (((smallPolynomialQuotientAlgebra A B κ).map f).hom).comp
-        (smallPolynomialAugmentationSymProd A B κ X) =
-      (smallPolynomialAugmentationSymProd A B κ Y).comp
-        (SymPow.symAlgMap (smallPolynomialAugmentationIdealPowRestrict A B κ 1 f)) := by
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationSymProd_naturality
+    {X Y : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)} (f : X ⟶ Y) :
+    (((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).map f).hom).comp
+        (Stacks.CommAlgCat.smallPolynomialAugmentationSymProd A B κ X) =
+      (Stacks.CommAlgCat.smallPolynomialAugmentationSymProd A B κ Y).comp
+        (Stacks.SymPow.symAlgMap (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowRestrict A B κ 1 f)) := by
   refine SymmetricAlgebra.algHom_ext (LinearMap.ext fun y => ?_)
-  change ((smallPolynomialQuotientAlgebra A B κ).map f).hom
-      (smallPolynomialAugmentationSymProd A B κ X (SymmetricAlgebra.ι (B : Type u) _ y)) =
-    smallPolynomialAugmentationSymProd A B κ Y
-      (SymPow.symAlgMap (smallPolynomialAugmentationIdealPowRestrict A B κ 1 f)
+  change ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).map f).hom
+      (Stacks.CommAlgCat.smallPolynomialAugmentationSymProd A B κ X (SymmetricAlgebra.ι (B : Type u) _ y)) =
+    Stacks.CommAlgCat.smallPolynomialAugmentationSymProd A B κ Y
+      (Stacks.SymPow.symAlgMap (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowRestrict A B κ 1 f)
         (SymmetricAlgebra.ι (B : Type u) _ y))
-  rw [SymPow.symAlgMap_ι, smallPolynomialAugmentationSymProd_ι,
-    smallPolynomialAugmentationSymProd_ι]
+  rw [Stacks.SymPow.symAlgMap_ι, Stacks.CommAlgCat.smallPolynomialAugmentationSymProd_ι,
+    Stacks.CommAlgCat.smallPolynomialAugmentationSymProd_ι]
   rfl
 
 /-- Naturality of multiplication, read on the sections of `𝒦ⁿ`. -/
-lemma smallPolynomialAugmentationSymPowToPow_naturality (n : ℕ)
-    {X Y : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)} (f : X ⟶ Y)
-    (x : ↥(SymPow.symmetricPower n (B : Type u)
-      ↥(smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X))) :
-    smallPolynomialAugmentationSymPowToPow A B κ n Y
-        (SymPow.symMap n (smallPolynomialAugmentationIdealPowRestrict A B κ 1 f) x) =
-      smallPolynomialAugmentationIdealPowRestrict A B κ n f
-        (smallPolynomialAugmentationSymPowToPow A B κ n X x) := by
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationSymPowToPow_naturality (n : ℕ)
+    {X Y : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)} (f : X ⟶ Y)
+    (x : ↥(Stacks.SymPow.symmetricPower n (B : Type u)
+      ↥(Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X))) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationSymPowToPow A B κ n Y
+        (Stacks.SymPow.symMap n (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowRestrict A B κ 1 f) x) =
+      Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowRestrict A B κ n f
+        (Stacks.CommAlgCat.smallPolynomialAugmentationSymPowToPow A B κ n X x) := by
   refine Subtype.ext ?_
-  change smallPolynomialAugmentationSymProd A B κ Y
-      (SymPow.symAlgMap (smallPolynomialAugmentationIdealPowRestrict A B κ 1 f)
+  change Stacks.CommAlgCat.smallPolynomialAugmentationSymProd A B κ Y
+      (Stacks.SymPow.symAlgMap (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowRestrict A B κ 1 f)
         (x : SymmetricAlgebra (B : Type u) _)) =
-    ((smallPolynomialQuotientAlgebra A B κ).map f).hom
-      (smallPolynomialAugmentationSymProd A B κ X (x : SymmetricAlgebra (B : Type u) _))
-  exact (DFunLike.congr_fun (smallPolynomialAugmentationSymProd_naturality A B κ f)
+    ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).map f).hom
+      (Stacks.CommAlgCat.smallPolynomialAugmentationSymProd A B κ X (x : SymmetricAlgebra (B : Type u) _))
+  exact (DFunLike.congr_fun (Stacks.CommAlgCat.smallPolynomialAugmentationSymProd_naturality A B κ f)
     (x : SymmetricAlgebra (B : Type u) _)).symm
 
 /-- Naturality of multiplication, read on the sections of the graded piece `𝒦ⁿ/𝒦ⁿ⁺¹`. -/
-lemma smallPolynomialAugmentationSymPowToGraded_naturality (n : ℕ)
-    {X Y : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)} (f : X ⟶ Y)
-    (x : ↥(SymPow.symmetricPower n (B : Type u)
-      ↥(smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X))) :
-    smallPolynomialAugmentationSymPowToGraded A B κ n Y
-        (SymPow.symMap n (smallPolynomialAugmentationIdealPowRestrict A B κ 1 f) x) =
-      ((smallPolynomialAugmentationGraded A B κ n).map f).hom
-        (smallPolynomialAugmentationSymPowToGraded A B κ n X x) :=
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationSymPowToGraded_naturality (n : ℕ)
+    {X Y : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)} (f : X ⟶ Y)
+    (x : ↥(Stacks.SymPow.symmetricPower n (B : Type u)
+      ↥(Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X))) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationSymPowToGraded A B κ n Y
+        (Stacks.SymPow.symMap n (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowRestrict A B κ 1 f) x) =
+      ((Stacks.CommAlgCat.smallPolynomialAugmentationGraded A B κ n).map f).hom
+        (Stacks.CommAlgCat.smallPolynomialAugmentationSymPowToGraded A B κ n X x) :=
   congrArg (Submodule.Quotient.mk (p := Submodule.comap
-      (smallPolynomialAugmentationIdealPowSubmodule A B κ n Y).subtype
-      (smallPolynomialAugmentationIdealPowSubmodule A B κ (n + 1) Y)))
-    (smallPolynomialAugmentationSymPowToPow_naturality A B κ n f x)
+      (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ n Y).subtype
+      (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ (n + 1) Y)))
+    (Stacks.CommAlgCat.smallPolynomialAugmentationSymPowToPow_naturality A B κ n f x)
 
 /-- The projection `𝒦 ⟶ 𝒦/𝒦²` is natural, read on sections. -/
-lemma smallPolynomialAugmentationGradedOneπ_naturality
-    {X Y : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)} (f : X ⟶ Y) :
-    (((smallPolynomialAugmentationGraded A B κ 1).map f).hom).comp
-        (smallPolynomialAugmentationGradedOneπ A B κ X) =
-      (smallPolynomialAugmentationGradedOneπ A B κ Y).comp
-        (smallPolynomialAugmentationIdealPowRestrict A B κ 1 f) :=
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ_naturality
+    {X Y : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)} (f : X ⟶ Y) :
+    (((Stacks.CommAlgCat.smallPolynomialAugmentationGraded A B κ 1).map f).hom).comp
+        (Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ A B κ X) =
+      (Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ A B κ Y).comp
+        (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowRestrict A B κ 1 f) :=
   LinearMap.ext fun _ => rfl
 
 /-- **Multiplication from the symmetric power of `𝒦/𝒦²` is natural.** Every section of
 `Sym^n_B(𝒦(U)/𝒦²(U))` is the image of one of `Sym^n_B(𝒦(U))`, where the statement is the
 naturality of multiplication, `CommAlgCat.smallPolynomialAugmentationSymPowToGraded_naturality`. -/
-lemma smallPolynomialAugmentationSymMulApp_naturality (n : ℕ)
-    {X Y : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)} (f : X ⟶ Y)
-    (z : ↥(SymPow.symmetricPower n (B : Type u)
-      (smallPolynomialAugmentationGradedSections A B κ 1 X))) :
-    smallPolynomialAugmentationSymMulApp A B κ n Y
-        (SymPow.symMap n ((smallPolynomialAugmentationGraded A B κ 1).map f).hom z) =
-      ((smallPolynomialAugmentationGraded A B κ n).map f).hom
-        (smallPolynomialAugmentationSymMulApp A B κ n X z) := by
-  obtain ⟨x, rfl⟩ := surjective_symMap_smallPolynomialAugmentationGradedOneπ A B κ n X z
-  rw [Stacks.ChaoticSite.symMap_comp_apply, smallPolynomialAugmentationGradedOneπ_naturality,
-    ← Stacks.ChaoticSite.symMap_comp_apply, smallPolynomialAugmentationSymMulApp_symMap,
-    smallPolynomialAugmentationSymMulApp_symMap]
-  exact smallPolynomialAugmentationSymPowToGraded_naturality A B κ n f x
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationSymMulApp_naturality (n : ℕ)
+    {X Y : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)} (f : X ⟶ Y)
+    (z : ↥(Stacks.SymPow.symmetricPower n (B : Type u)
+      (Stacks.CommAlgCat.smallPolynomialAugmentationGradedSections A B κ 1 X))) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationSymMulApp A B κ n Y
+        (Stacks.SymPow.symMap n ((Stacks.CommAlgCat.smallPolynomialAugmentationGraded A B κ 1).map f).hom z) =
+      ((Stacks.CommAlgCat.smallPolynomialAugmentationGraded A B κ n).map f).hom
+        (Stacks.CommAlgCat.smallPolynomialAugmentationSymMulApp A B κ n X z) := by
+  obtain ⟨x, rfl⟩ := Stacks.CommAlgCat.surjective_symMap_smallPolynomialAugmentationGradedOneπ A B κ n X z
+  rw [Stacks.ChaoticSite.symMap_comp_apply, Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ_naturality,
+    ← Stacks.ChaoticSite.symMap_comp_apply, Stacks.CommAlgCat.smallPolynomialAugmentationSymMulApp_symMap,
+    Stacks.CommAlgCat.smallPolynomialAugmentationSymMulApp_symMap]
+  exact Stacks.CommAlgCat.smallPolynomialAugmentationSymPowToGraded_naturality A B κ n f x
 
 /-- **Multiplication in `Ō`, as a map of presheaves `Sym^n_{B̲}(𝒦/𝒦²) ⟶ 𝒦ⁿ/𝒦ⁿ⁺¹`.** -/
-def smallPolynomialAugmentationSymMul (n : ℕ) :
-    Stacks.ChaoticSite.symmetricPowerDiagram (smallBoundedPolynomialSite A B κ) (B : Type u)
-        (smallPolynomialAugmentationGraded A B κ 1) n ⟶
-      smallPolynomialAugmentationGraded A B κ n where
-  app X := ModuleCat.ofHom (smallPolynomialAugmentationSymMulApp A B κ n X)
+def _root_.Stacks.CommAlgCat.smallPolynomialAugmentationSymMul (n : ℕ) :
+    Stacks.ChaoticSite.symmetricPowerDiagram (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ) (B : Type u)
+        (Stacks.CommAlgCat.smallPolynomialAugmentationGraded A B κ 1) n ⟶
+      Stacks.CommAlgCat.smallPolynomialAugmentationGraded A B κ n where
+  app X := ModuleCat.ofHom (Stacks.CommAlgCat.smallPolynomialAugmentationSymMulApp A B κ n X)
   naturality _ _ f := ModuleCat.hom_ext (LinearMap.ext fun z =>
-    smallPolynomialAugmentationSymMulApp_naturality A B κ n f z)
+    Stacks.CommAlgCat.smallPolynomialAugmentationSymMulApp_naturality A B κ n f z)
 
 /-! ### The conormal map `Ω ⟶ 𝒦/𝒦²` -/
 
 /-- **The conormal map `P → Ō(U)`**, `p ↦ 1 ⊗ p - α(p) ⊗ 1`: the conormal map of the augmented
 algebra naming the object, read as a map into the sections of `Ō`. -/
-def smallPolynomialAugmentationDiff (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ))
-    (p : (((smallSiteToOver A B κ).obj X).left : Type u)) :
-    ((smallPolynomialQuotientAlgebra A B κ).obj X : Type u) :=
-  Stacks.augDiff (smallSiteAug A B κ X) p
+def _root_.Stacks.CommAlgCat.smallPolynomialAugmentationDiff (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ))
+    (p : (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).left : Type u)) :
+    ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).obj X : Type u) :=
+  Stacks.augDiff (Stacks.CommAlgCat.smallSiteAug A B κ X) p
 
 /-- The conormal map `P → Ō(U)` is additive. -/
-lemma smallPolynomialAugmentationDiff_add (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ))
-    (p q : (((smallSiteToOver A B κ).obj X).left : Type u)) :
-    smallPolynomialAugmentationDiff A B κ X (p + q) =
-      smallPolynomialAugmentationDiff A B κ X p +
-        smallPolynomialAugmentationDiff A B κ X q :=
-  Stacks.augDiff_add (smallSiteAug A B κ X) p q
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationDiff_add (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ))
+    (p q : (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).left : Type u)) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationDiff A B κ X (p + q) =
+      Stacks.CommAlgCat.smallPolynomialAugmentationDiff A B κ X p +
+        Stacks.CommAlgCat.smallPolynomialAugmentationDiff A B κ X q :=
+  Stacks.augDiff_add (Stacks.CommAlgCat.smallSiteAug A B κ X) p q
 
 /-- The conormal map `P → Ō(U)` is `A`-linear, `A` acting on `Ō(U)` through `B`. -/
-lemma smallPolynomialAugmentationDiff_smul (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) (a : A)
-    (p : (((smallSiteToOver A B κ).obj X).left : Type u)) :
-    smallPolynomialAugmentationDiff A B κ X (a • p) =
-      (algebraMap A (B : Type u) a) • smallPolynomialAugmentationDiff A B κ X p :=
-  Stacks.augDiff_smul (smallSiteAug A B κ X) a p
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationDiff_smul (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) (a : A)
+    (p : (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).left : Type u)) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationDiff A B κ X (a • p) =
+      (algebraMap A (B : Type u) a) • Stacks.CommAlgCat.smallPolynomialAugmentationDiff A B κ X p :=
+  Stacks.augDiff_smul (Stacks.CommAlgCat.smallSiteAug A B κ X) a p
 
 /-- **The Leibniz defect of the conormal map** over an object is the product of two of its
 values, which is why the conormal class map becomes a derivation modulo `𝒦²`. -/
-lemma smallPolynomialAugmentationDiff_mul (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ))
-    (p q : (((smallSiteToOver A B κ).obj X).left : Type u)) :
-    smallPolynomialAugmentationDiff A B κ X (p * q) =
-      smallSiteAug A B κ X p • smallPolynomialAugmentationDiff A B κ X q +
-        smallSiteAug A B κ X q • smallPolynomialAugmentationDiff A B κ X p +
-        smallPolynomialAugmentationDiff A B κ X p *
-          smallPolynomialAugmentationDiff A B κ X q :=
-  Stacks.augDiff_mul (smallSiteAug A B κ X) p q
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationDiff_mul (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ))
+    (p q : (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).left : Type u)) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationDiff A B κ X (p * q) =
+      Stacks.CommAlgCat.smallSiteAug A B κ X p • Stacks.CommAlgCat.smallPolynomialAugmentationDiff A B κ X q +
+        Stacks.CommAlgCat.smallSiteAug A B κ X q • Stacks.CommAlgCat.smallPolynomialAugmentationDiff A B κ X p +
+        Stacks.CommAlgCat.smallPolynomialAugmentationDiff A B κ X p *
+          Stacks.CommAlgCat.smallPolynomialAugmentationDiff A B κ X q :=
+  Stacks.augDiff_mul (Stacks.CommAlgCat.smallSiteAug A B κ X) p q
 
 /-- The conormal map lands in the augmentation ideal. -/
-lemma smallPolynomialAugmentationDiff_mem (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ))
-    (p : (((smallSiteToOver A B κ).obj X).left : Type u)) :
-    smallPolynomialAugmentationDiff A B κ X p ∈
-      smallPolynomialAugmentationIdeal A B κ X :=
-  Stacks.augDiff_mem_ker (smallSiteAug A B κ X) (smallPolynomialQuotientAug A B κ X)
-    (smallPolynomialQuotientAug_tmul A B κ X) p
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationDiff_mem (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ))
+    (p : (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).left : Type u)) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationDiff A B κ X p ∈
+      Stacks.CommAlgCat.smallPolynomialAugmentationIdeal A B κ X :=
+  Stacks.augDiff_mem_ker (Stacks.CommAlgCat.smallSiteAug A B κ X) (Stacks.CommAlgCat.smallPolynomialQuotientAug A B κ X)
+    (Stacks.CommAlgCat.smallPolynomialQuotientAug_tmul A B κ X) p
 
 /-- The conormal map is natural: the transition maps of `Ō` are ring maps over the
 augmentations. -/
-lemma smallPolynomialAugmentationDiff_naturality
-    {X Y : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)} (f : X ⟶ Y)
-    (p : (((smallSiteToOver A B κ).obj X).left : Type u)) :
-    ((smallPolynomialQuotientAlgebra A B κ).map f).hom
-        (smallPolynomialAugmentationDiff A B κ X p) =
-      smallPolynomialAugmentationDiff A B κ Y
-        (((smallSiteToOver A B κ).map f).left.hom p) :=
-  Stacks.augDiff_map (smallSiteAug A B κ X) (smallSiteAug A B κ Y)
-    (((smallSiteToOver A B κ).map f).left.hom)
-    (((smallPolynomialQuotientAlgebra A B κ).map f).hom) (fun _ _ => rfl)
-    (fun q => smallSiteAug_naturality A B κ f q) p
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationDiff_naturality
+    {X Y : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)} (f : X ⟶ Y)
+    (p : (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).left : Type u)) :
+    ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).map f).hom
+        (Stacks.CommAlgCat.smallPolynomialAugmentationDiff A B κ X p) =
+      Stacks.CommAlgCat.smallPolynomialAugmentationDiff A B κ Y
+        (((Stacks.CommAlgCat.smallSiteToOver A B κ).map f).left.hom p) :=
+  Stacks.augDiff_map (Stacks.CommAlgCat.smallSiteAug A B κ X) (Stacks.CommAlgCat.smallSiteAug A B κ Y)
+    (((Stacks.CommAlgCat.smallSiteToOver A B κ).map f).left.hom)
+    (((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).map f).hom) (fun _ _ => rfl)
+    (fun q => Stacks.CommAlgCat.smallSiteAug_naturality A B κ f q) p
 
 /-- The conormal map, read as a map into the sections of `𝒦`. -/
-def smallPolynomialAugmentationDiffSection (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ))
-    (p : (((smallSiteToOver A B κ).obj X).left : Type u)) :
-    ↥(smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X) :=
-  ⟨smallPolynomialAugmentationDiff A B κ X p, by
-    change smallPolynomialAugmentationDiff A B κ X p ∈
-      smallPolynomialAugmentationIdeal A B κ X ^ 1
+def _root_.Stacks.CommAlgCat.smallPolynomialAugmentationDiffSection (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ))
+    (p : (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).left : Type u)) :
+    ↥(Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X) :=
+  ⟨Stacks.CommAlgCat.smallPolynomialAugmentationDiff A B κ X p, by
+    change Stacks.CommAlgCat.smallPolynomialAugmentationDiff A B κ X p ∈
+      Stacks.CommAlgCat.smallPolynomialAugmentationIdeal A B κ X ^ 1
     rw [pow_one]
-    exact smallPolynomialAugmentationDiff_mem A B κ X p⟩
+    exact Stacks.CommAlgCat.smallPolynomialAugmentationDiff_mem A B κ X p⟩
 
 /-- The conormal section of `𝒦`, read in `Ō(U)`, is the conormal map. -/
 @[simp]
-lemma coe_smallPolynomialAugmentationDiffSection
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ))
-    (p : (((smallSiteToOver A B κ).obj X).left : Type u)) :
-    (smallPolynomialAugmentationDiffSection A B κ X p :
-        ((smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) =
-      smallPolynomialAugmentationDiff A B κ X p :=
+lemma _root_.Stacks.CommAlgCat.coe_smallPolynomialAugmentationDiffSection
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ))
+    (p : (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).left : Type u)) :
+    (Stacks.CommAlgCat.smallPolynomialAugmentationDiffSection A B κ X p :
+        ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) =
+      Stacks.CommAlgCat.smallPolynomialAugmentationDiff A B κ X p :=
   rfl
 
 /-- The conormal map into the sections of `𝒦` is additive. -/
-lemma smallPolynomialAugmentationDiffSection_add
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ))
-    (p q : (((smallSiteToOver A B κ).obj X).left : Type u)) :
-    smallPolynomialAugmentationDiffSection A B κ X (p + q) =
-      smallPolynomialAugmentationDiffSection A B κ X p +
-        smallPolynomialAugmentationDiffSection A B κ X q :=
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationDiffSection_add
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ))
+    (p q : (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).left : Type u)) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationDiffSection A B κ X (p + q) =
+      Stacks.CommAlgCat.smallPolynomialAugmentationDiffSection A B κ X p +
+        Stacks.CommAlgCat.smallPolynomialAugmentationDiffSection A B κ X q :=
   Subtype.ext (by
-    rw [AddMemClass.coe_add, coe_smallPolynomialAugmentationDiffSection,
-      coe_smallPolynomialAugmentationDiffSection,
-      coe_smallPolynomialAugmentationDiffSection,
-      smallPolynomialAugmentationDiff_add])
+    rw [AddMemClass.coe_add, Stacks.CommAlgCat.coe_smallPolynomialAugmentationDiffSection,
+      Stacks.CommAlgCat.coe_smallPolynomialAugmentationDiffSection,
+      Stacks.CommAlgCat.coe_smallPolynomialAugmentationDiffSection,
+      Stacks.CommAlgCat.smallPolynomialAugmentationDiff_add])
 
 /-- The conormal map into the sections of `𝒦` is `A`-linear, `A` acting through `B`. -/
-lemma smallPolynomialAugmentationDiffSection_smul
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) (a : A)
-    (p : (((smallSiteToOver A B κ).obj X).left : Type u)) :
-    smallPolynomialAugmentationDiffSection A B κ X (a • p) =
-      (algebraMap A (B : Type u) a) • smallPolynomialAugmentationDiffSection A B κ X p :=
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationDiffSection_smul
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) (a : A)
+    (p : (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).left : Type u)) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationDiffSection A B κ X (a • p) =
+      (algebraMap A (B : Type u) a) • Stacks.CommAlgCat.smallPolynomialAugmentationDiffSection A B κ X p :=
   Subtype.ext (by
-    rw [SetLike.val_smul, coe_smallPolynomialAugmentationDiffSection,
-      coe_smallPolynomialAugmentationDiffSection, smallPolynomialAugmentationDiff_smul])
+    rw [SetLike.val_smul, Stacks.CommAlgCat.coe_smallPolynomialAugmentationDiffSection,
+      Stacks.CommAlgCat.coe_smallPolynomialAugmentationDiffSection, Stacks.CommAlgCat.smallPolynomialAugmentationDiff_smul])
 
 /-- The coercion of the Leibniz defect of the conormal class map to a section of `Ō`. -/
-lemma coe_smallPolynomialConormalDefect (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ))
-    (p q : (((smallSiteToOver A B κ).obj X).left : Type u)) :
-    ((smallPolynomialAugmentationDiffSection A B κ X (p * q) -
-        (smallSiteAug A B κ X p • smallPolynomialAugmentationDiffSection A B κ X q +
-          smallSiteAug A B κ X q • smallPolynomialAugmentationDiffSection A B κ X p) :
-        ↥(smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X)) :
-        ((smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) =
-      smallPolynomialAugmentationDiff A B κ X p *
-        smallPolynomialAugmentationDiff A B κ X q := by
+lemma _root_.Stacks.CommAlgCat.coe_smallPolynomialConormalDefect (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ))
+    (p q : (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).left : Type u)) :
+    ((Stacks.CommAlgCat.smallPolynomialAugmentationDiffSection A B κ X (p * q) -
+        (Stacks.CommAlgCat.smallSiteAug A B κ X p • Stacks.CommAlgCat.smallPolynomialAugmentationDiffSection A B κ X q +
+          Stacks.CommAlgCat.smallSiteAug A B κ X q • Stacks.CommAlgCat.smallPolynomialAugmentationDiffSection A B κ X p) :
+        ↥(Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X)) :
+        ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) =
+      Stacks.CommAlgCat.smallPolynomialAugmentationDiff A B κ X p *
+        Stacks.CommAlgCat.smallPolynomialAugmentationDiff A B κ X q := by
   rw [AddSubgroupClass.coe_sub, AddMemClass.coe_add, SetLike.val_smul, SetLike.val_smul,
-    coe_smallPolynomialAugmentationDiffSection, coe_smallPolynomialAugmentationDiffSection,
-    coe_smallPolynomialAugmentationDiffSection, smallPolynomialAugmentationDiff_mul,
+    Stacks.CommAlgCat.coe_smallPolynomialAugmentationDiffSection, Stacks.CommAlgCat.coe_smallPolynomialAugmentationDiffSection,
+    Stacks.CommAlgCat.coe_smallPolynomialAugmentationDiffSection, Stacks.CommAlgCat.smallPolynomialAugmentationDiff_mul,
     add_sub_cancel_left]
 
 /-- **The conormal class map modulo `𝒦²` satisfies the Leibniz rule**: the defect of the conormal
 map is a product of two elements of `𝒦(U)`, hence lies in `𝒦²(U)`. -/
-lemma smallPolynomialConormalClass_mul (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ))
-    (p q : (((smallSiteToOver A B κ).obj X).left : Type u)) :
-    smallPolynomialAugmentationGradedOneπ A B κ X
-        (smallPolynomialAugmentationDiffSection A B κ X (p * q)) =
-      smallSiteAug A B κ X p • smallPolynomialAugmentationGradedOneπ A B κ X
-          (smallPolynomialAugmentationDiffSection A B κ X q) +
-        smallSiteAug A B κ X q • smallPolynomialAugmentationGradedOneπ A B κ X
-          (smallPolynomialAugmentationDiffSection A B κ X p) := by
+lemma _root_.Stacks.CommAlgCat.smallPolynomialConormalClass_mul (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ))
+    (p q : (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).left : Type u)) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ A B κ X
+        (Stacks.CommAlgCat.smallPolynomialAugmentationDiffSection A B κ X (p * q)) =
+      Stacks.CommAlgCat.smallSiteAug A B κ X p • Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ A B κ X
+          (Stacks.CommAlgCat.smallPolynomialAugmentationDiffSection A B κ X q) +
+        Stacks.CommAlgCat.smallSiteAug A B κ X q • Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ A B κ X
+          (Stacks.CommAlgCat.smallPolynomialAugmentationDiffSection A B κ X p) := by
   rw [← map_smul, ← map_smul, ← map_add]
   refine (Submodule.Quotient.eq _).2 (Submodule.mem_comap.2 ?_)
-  rw [Submodule.subtype_apply, coe_smallPolynomialConormalDefect]
-  change smallPolynomialAugmentationDiff A B κ X p *
-      smallPolynomialAugmentationDiff A B κ X q ∈
-    smallPolynomialAugmentationIdeal A B κ X ^ 2
+  rw [Submodule.subtype_apply, Stacks.CommAlgCat.coe_smallPolynomialConormalDefect]
+  change Stacks.CommAlgCat.smallPolynomialAugmentationDiff A B κ X p *
+      Stacks.CommAlgCat.smallPolynomialAugmentationDiff A B κ X q ∈
+    Stacks.CommAlgCat.smallPolynomialAugmentationIdeal A B κ X ^ 2
   rw [pow_two]
-  exact Ideal.mul_mem_mul (smallPolynomialAugmentationDiff_mem A B κ X p)
-    (smallPolynomialAugmentationDiff_mem A B κ X q)
+  exact Ideal.mul_mem_mul (Stacks.CommAlgCat.smallPolynomialAugmentationDiff_mem A B κ X p)
+    (Stacks.CommAlgCat.smallPolynomialAugmentationDiff_mem A B κ X q)
 
 /-- The conormal map into the sections of `𝒦` is natural: the transition map of `𝒦` carries the
 conormal section of `p` to that of its image. -/
-lemma smallPolynomialAugmentationDiffSection_naturality
-    {X Y : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)} (f : X ⟶ Y)
-    (p : (((smallSiteToOver A B κ).obj X).left : Type u)) :
-    smallPolynomialAugmentationIdealPowRestrict A B κ 1 f
-        (smallPolynomialAugmentationDiffSection A B κ X p) =
-      smallPolynomialAugmentationDiffSection A B κ Y
-        (((smallSiteToOver A B κ).map f).left.hom p) :=
-  Subtype.ext (smallPolynomialAugmentationDiff_naturality A B κ f p)
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationDiffSection_naturality
+    {X Y : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)} (f : X ⟶ Y)
+    (p : (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).left : Type u)) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowRestrict A B κ 1 f
+        (Stacks.CommAlgCat.smallPolynomialAugmentationDiffSection A B κ X p) =
+      Stacks.CommAlgCat.smallPolynomialAugmentationDiffSection A B κ Y
+        (((Stacks.CommAlgCat.smallSiteToOver A B κ).map f).left.hom p) :=
+  Subtype.ext (Stacks.CommAlgCat.smallPolynomialAugmentationDiff_naturality A B κ f p)
 
 section Conormal
 
 /-- The augmentation makes the sections of `𝒦/𝒦²` over an object a module over the polynomial
 algebra naming that object: the module structure restricted along `α : P → B`. -/
-local instance moduleSiteOfAugmentation (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
-    Module (((smallSiteToOver A B κ).obj X).left : Type u)
-      (smallPolynomialAugmentationGradedSections A B κ 1 X) :=
-  Module.compHom _ (augmentationRingHom ((smallSiteToOver A B κ).obj X))
+local instance _root_.Stacks.CommAlgCat.moduleSiteOfAugmentation (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
+    Module (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).left : Type u)
+      (Stacks.CommAlgCat.smallPolynomialAugmentationGradedSections A B κ 1 X) :=
+  Module.compHom _ (Stacks.CommAlgCat.augmentationRingHom ((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X))
 
 /-- The `A`-module structure on the sections of `𝒦/𝒦²` obtained from the previous one by
 restriction along `A → P`. -/
-local instance moduleBaseOfAugmentation (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
-    Module A (smallPolynomialAugmentationGradedSections A B κ 1 X) :=
-  Module.compHom _ (algebraMap A (((smallSiteToOver A B κ).obj X).left : Type u))
+local instance _root_.Stacks.CommAlgCat.moduleBaseOfAugmentation (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
+    Module A (Stacks.CommAlgCat.smallPolynomialAugmentationGradedSections A B κ 1 X) :=
+  Module.compHom _ (algebraMap A (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).left : Type u))
 
 /-- The actions of `A` and of the polynomial algebra on the sections of `𝒦/𝒦²` form a scalar
 tower. -/
-local instance isScalarTowerOfAugmentation (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
-    IsScalarTower A (((smallSiteToOver A B κ).obj X).left : Type u)
-      (smallPolynomialAugmentationGradedSections A B κ 1 X) :=
+local instance _root_.Stacks.CommAlgCat.isScalarTowerOfAugmentation (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
+    IsScalarTower A (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).left : Type u)
+      (Stacks.CommAlgCat.smallPolynomialAugmentationGradedSections A B κ 1 X) :=
   IsScalarTower.of_algebraMap_smul fun _ _ => rfl
 
 /-- The conormal class map `p ↦ [1 ⊗ p - α(p)]`, as an `A`-linear map `P → 𝒦(U)/𝒦²(U)`. -/
-def smallPolynomialConormalLinearMap (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
-    (((smallSiteToOver A B κ).obj X).left : Type u) →ₗ[A]
-      smallPolynomialAugmentationGradedSections A B κ 1 X where
-  toFun p := smallPolynomialAugmentationGradedOneπ A B κ X
-    (smallPolynomialAugmentationDiffSection A B κ X p)
+def _root_.Stacks.CommAlgCat.smallPolynomialConormalLinearMap (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
+    (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).left : Type u) →ₗ[A]
+      Stacks.CommAlgCat.smallPolynomialAugmentationGradedSections A B κ 1 X where
+  toFun p := Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ A B κ X
+    (Stacks.CommAlgCat.smallPolynomialAugmentationDiffSection A B κ X p)
   map_add' p q := by
-    rw [smallPolynomialAugmentationDiffSection_add, map_add]
+    rw [Stacks.CommAlgCat.smallPolynomialAugmentationDiffSection_add, map_add]
   map_smul' a p := by
-    change smallPolynomialAugmentationGradedOneπ A B κ X
-        (smallPolynomialAugmentationDiffSection A B κ X (a • p)) =
-      (smallSiteAug A B κ X
-          (algebraMap A (((smallSiteToOver A B κ).obj X).left : Type u) a)) •
-        smallPolynomialAugmentationGradedOneπ A B κ X
-          (smallPolynomialAugmentationDiffSection A B κ X p)
-    rw [AlgHom.commutes, smallPolynomialAugmentationDiffSection_smul, map_smul]
+    change Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ A B κ X
+        (Stacks.CommAlgCat.smallPolynomialAugmentationDiffSection A B κ X (a • p)) =
+      (Stacks.CommAlgCat.smallSiteAug A B κ X
+          (algebraMap A (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).left : Type u) a)) •
+        Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ A B κ X
+          (Stacks.CommAlgCat.smallPolynomialAugmentationDiffSection A B κ X p)
+    rw [AlgHom.commutes, Stacks.CommAlgCat.smallPolynomialAugmentationDiffSection_smul, map_smul]
 
 /-- **The conormal derivation** `p ↦ [1 ⊗ p - α(p)]` of `P` into `𝒦(U)/𝒦²(U)`, the latter read as
 a `P`-module through the augmentation. The Leibniz rule holds because its defect is a product of
 two elements of `𝒦(U)`, hence lies in `𝒦²(U)`
 (`CommAlgCat.smallPolynomialConormalClass_mul`). -/
-def smallPolynomialConormalDerivation (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
-    Derivation A (((smallSiteToOver A B κ).obj X).left : Type u)
-      (smallPolynomialAugmentationGradedSections A B κ 1 X) :=
-  Derivation.mk' (smallPolynomialConormalLinearMap A B κ X)
-    fun p q => smallPolynomialConormalClass_mul A B κ X p q
+def _root_.Stacks.CommAlgCat.smallPolynomialConormalDerivation (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
+    Derivation A (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).left : Type u)
+      (Stacks.CommAlgCat.smallPolynomialAugmentationGradedSections A B κ 1 X) :=
+  Derivation.mk' (Stacks.CommAlgCat.smallPolynomialConormalLinearMap A B κ X)
+    fun p q => Stacks.CommAlgCat.smallPolynomialConormalClass_mul A B κ X p q
 
 /-- The `P`-linear map `Ω[P⁄A] → 𝒦(U)/𝒦²(U)` the conormal derivation lifts to, which is the
 adjoint of the conormal map `Ω(U) → 𝒦(U)/𝒦²(U)`. -/
-def smallPolynomialConormalAdjoint (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
-    ModuleCat.of (((smallSiteToOver A B κ).obj X).left : Type u)
-        (KaehlerDifferential A (((smallSiteToOver A B κ).obj X).left : Type u)) ⟶
+def _root_.Stacks.CommAlgCat.smallPolynomialConormalAdjoint (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
+    ModuleCat.of (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).left : Type u)
+        (KaehlerDifferential A (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).left : Type u)) ⟶
       (ModuleCat.restrictScalars
-          (augmentationRingHom ((smallSiteToOver A B κ).obj X))).obj
-        ((smallPolynomialAugmentationGraded A B κ 1).obj X) :=
+          (Stacks.CommAlgCat.augmentationRingHom ((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X))).obj
+        ((Stacks.CommAlgCat.smallPolynomialAugmentationGraded A B κ 1).obj X) :=
   ModuleCat.ofHom
-    (Derivation.liftKaehlerDifferential (smallPolynomialConormalDerivation A B κ X))
+    (Derivation.liftKaehlerDifferential (Stacks.CommAlgCat.smallPolynomialConormalDerivation A B κ X))
 
 /-- The adjoint of the conormal map sends `d p` to the class of `1 ⊗ p - α(p)`. -/
-lemma smallPolynomialConormalAdjoint_D (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ))
-    (p : (((smallSiteToOver A B κ).obj X).left : Type u)) :
-    (smallPolynomialConormalAdjoint A B κ X).hom
-        (KaehlerDifferential.D A (((smallSiteToOver A B κ).obj X).left : Type u) p) =
-      smallPolynomialAugmentationGradedOneπ A B κ X
-        (smallPolynomialAugmentationDiffSection A B κ X p) :=
-  Derivation.liftKaehlerDifferential_comp_D (smallPolynomialConormalDerivation A B κ X) p
+lemma _root_.Stacks.CommAlgCat.smallPolynomialConormalAdjoint_D (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ))
+    (p : (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).left : Type u)) :
+    (Stacks.CommAlgCat.smallPolynomialConormalAdjoint A B κ X).hom
+        (KaehlerDifferential.D A (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).left : Type u) p) =
+      Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ A B κ X
+        (Stacks.CommAlgCat.smallPolynomialAugmentationDiffSection A B κ X p) :=
+  Derivation.liftKaehlerDifferential_comp_D (Stacks.CommAlgCat.smallPolynomialConormalDerivation A B κ X) p
 
 end Conormal
 
 /-- **The pure differential `1 ⊗ d p`** as a section of `Ω` over an object of the site. -/
-def smallPolynomialCotangentMk (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ))
-    (p : (((smallSiteToOver A B κ).obj X).left : Type u)) :
-    ((smallPolynomialCotangentModulePresheaf A B κ).obj X : Type u) :=
-  overDifferentialsMk ((smallSiteToOver A B κ).obj X) p
+def _root_.Stacks.CommAlgCat.smallPolynomialCotangentMk (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ))
+    (p : (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).left : Type u)) :
+    ((Stacks.CommAlgCat.smallPolynomialCotangentModulePresheaf A B κ).obj X : Type u) :=
+  Stacks.CommAlgCat.overDifferentialsMk ((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X) p
 
 /-- Two maps out of `Ω(U)` agreeing on the pure differentials are equal. -/
-lemma smallPolynomialCotangent_hom_ext {X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)}
+lemma _root_.Stacks.CommAlgCat.smallPolynomialCotangent_hom_ext {X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)}
     {N : ModuleCat.{u} (B : Type u)}
-    (a b : (smallPolynomialCotangentModulePresheaf A B κ).obj X ⟶ N)
-    (h : ∀ p, a (smallPolynomialCotangentMk A B κ X p) =
-      b (smallPolynomialCotangentMk A B κ X p)) : a = b :=
-  overDifferentials_hom_ext a b h
+    (a b : (Stacks.CommAlgCat.smallPolynomialCotangentModulePresheaf A B κ).obj X ⟶ N)
+    (h : ∀ p, a (Stacks.CommAlgCat.smallPolynomialCotangentMk A B κ X p) =
+      b (Stacks.CommAlgCat.smallPolynomialCotangentMk A B κ X p)) : a = b :=
+  Stacks.CommAlgCat.overDifferentials_hom_ext a b h
 
 /-- The transition maps of `Ω` on the pure differentials: `1 ⊗ d p ↦ 1 ⊗ d (g p)`. -/
-lemma smallPolynomialCotangentModulePresheaf_map_mk
-    {X Y : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)} (f : X ⟶ Y)
-    (p : (((smallSiteToOver A B κ).obj X).left : Type u)) :
-    (smallPolynomialCotangentModulePresheaf A B κ).map f
-        (smallPolynomialCotangentMk A B κ X p) =
-      smallPolynomialCotangentMk A B κ Y (((smallSiteToOver A B κ).map f).left.hom p) :=
-  overDifferentialsPush_mk _
-    (augmentationRingHom_comp ((smallSiteToOver A B κ).map f)) p
+lemma _root_.Stacks.CommAlgCat.smallPolynomialCotangentModulePresheaf_map_mk
+    {X Y : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)} (f : X ⟶ Y)
+    (p : (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).left : Type u)) :
+    (Stacks.CommAlgCat.smallPolynomialCotangentModulePresheaf A B κ).map f
+        (Stacks.CommAlgCat.smallPolynomialCotangentMk A B κ X p) =
+      Stacks.CommAlgCat.smallPolynomialCotangentMk A B κ Y (((Stacks.CommAlgCat.smallSiteToOver A B κ).map f).left.hom p) :=
+  Stacks.CommAlgCat.overDifferentialsPush_mk _
+    (Stacks.CommAlgCat.augmentationRingHom_comp ((Stacks.CommAlgCat.smallSiteToOver A B κ).map f)) p
 
 /-- **The conormal map `Ω(U) → 𝒦(U)/𝒦²(U)`** over an object of the site: the `B`-linear map
 sending the pure differential `1 ⊗ d p` to the class of `1 ⊗ p - α(p)`. -/
-def smallPolynomialCotangentToGradedApp (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
-    (smallPolynomialCotangentModulePresheaf A B κ).obj X ⟶
-      (smallPolynomialAugmentationGraded A B κ 1).obj X :=
+def _root_.Stacks.CommAlgCat.smallPolynomialCotangentToGradedApp (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
+    (Stacks.CommAlgCat.smallPolynomialCotangentModulePresheaf A B κ).obj X ⟶
+      (Stacks.CommAlgCat.smallPolynomialAugmentationGraded A B κ 1).obj X :=
   ModuleCat.ExtendRestrictScalarsAdj.HomEquiv.fromExtendScalars
-    (augmentationRingHom ((smallSiteToOver A B κ).obj X))
-    (smallPolynomialConormalAdjoint A B κ X)
+    (Stacks.CommAlgCat.augmentationRingHom ((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X))
+    (Stacks.CommAlgCat.smallPolynomialConormalAdjoint A B κ X)
 
 /-- **The characterising equation of the conormal map**: it sends the pure differential
 `1 ⊗ d p` to the class of `1 ⊗ p - α(p)`. -/
-lemma smallPolynomialCotangentToGradedApp_mk
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ))
-    (p : (((smallSiteToOver A B κ).obj X).left : Type u)) :
-    smallPolynomialCotangentToGradedApp A B κ X (smallPolynomialCotangentMk A B κ X p) =
-      smallPolynomialAugmentationGradedOneπ A B κ X
-        (smallPolynomialAugmentationDiffSection A B κ X p) := by
-  refine Eq.trans (ModuleCat.ExtendRestrictScalarsAdj.HomEquiv.fromExtendScalars_tmul
-    (augmentationRingHom ((smallSiteToOver A B κ).obj X))
-    (smallPolynomialConormalAdjoint A B κ X) (1 : (B : Type u))
-    (KaehlerDifferential.D A (((smallSiteToOver A B κ).obj X).left : Type u) p)) ?_
+lemma _root_.Stacks.CommAlgCat.smallPolynomialCotangentToGradedApp_mk
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ))
+    (p : (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).left : Type u)) :
+    Stacks.CommAlgCat.smallPolynomialCotangentToGradedApp A B κ X (Stacks.CommAlgCat.smallPolynomialCotangentMk A B κ X p) =
+      Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ A B κ X
+        (Stacks.CommAlgCat.smallPolynomialAugmentationDiffSection A B κ X p) := by
+  refine Eq.trans (Stacks.ModuleCat.ExtendRestrictScalarsAdj.HomEquiv.fromExtendScalars_tmul
+    (Stacks.CommAlgCat.augmentationRingHom ((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X))
+    (Stacks.CommAlgCat.smallPolynomialConormalAdjoint A B κ X) (1 : (B : Type u))
+    (KaehlerDifferential.D A (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).left : Type u) p)) ?_
   rw [one_smul]
-  exact smallPolynomialConormalAdjoint_D A B κ X p
+  exact Stacks.CommAlgCat.smallPolynomialConormalAdjoint_D A B κ X p
 
 /-- **The conormal map is natural.** Both sides send the pure differential `1 ⊗ d p` to the class
 of `1 ⊗ g(p) - α(g(p))`, by `CommAlgCat.smallPolynomialAugmentationDiff_naturality`, and a map
 out of `Ω(U)` is determined by its values on the pure differentials. -/
-lemma smallPolynomialCotangentToGradedApp_naturality
-    {X Y : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)} (f : X ⟶ Y) :
-    (smallPolynomialCotangentModulePresheaf A B κ).map f ≫
-        smallPolynomialCotangentToGradedApp A B κ Y =
-      smallPolynomialCotangentToGradedApp A B κ X ≫
-        (smallPolynomialAugmentationGraded A B κ 1).map f := by
-  refine smallPolynomialCotangent_hom_ext A B κ _ _ fun p => ?_
+lemma _root_.Stacks.CommAlgCat.smallPolynomialCotangentToGradedApp_naturality
+    {X Y : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)} (f : X ⟶ Y) :
+    (Stacks.CommAlgCat.smallPolynomialCotangentModulePresheaf A B κ).map f ≫
+        Stacks.CommAlgCat.smallPolynomialCotangentToGradedApp A B κ Y =
+      Stacks.CommAlgCat.smallPolynomialCotangentToGradedApp A B κ X ≫
+        (Stacks.CommAlgCat.smallPolynomialAugmentationGraded A B κ 1).map f := by
+  refine Stacks.CommAlgCat.smallPolynomialCotangent_hom_ext A B κ _ _ fun p => ?_
   rw [ConcreteCategory.comp_apply, ConcreteCategory.comp_apply,
-    smallPolynomialCotangentModulePresheaf_map_mk,
-    smallPolynomialCotangentToGradedApp_mk, smallPolynomialCotangentToGradedApp_mk,
-    ← smallPolynomialAugmentationDiffSection_naturality]
-  exact (DFunLike.congr_fun (smallPolynomialAugmentationGradedOneπ_naturality A B κ f)
-    (smallPolynomialAugmentationDiffSection A B κ X p)).symm
+    Stacks.CommAlgCat.smallPolynomialCotangentModulePresheaf_map_mk,
+    Stacks.CommAlgCat.smallPolynomialCotangentToGradedApp_mk, Stacks.CommAlgCat.smallPolynomialCotangentToGradedApp_mk,
+    ← Stacks.CommAlgCat.smallPolynomialAugmentationDiffSection_naturality]
+  exact (DFunLike.congr_fun (Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ_naturality A B κ f)
+    (Stacks.CommAlgCat.smallPolynomialAugmentationDiffSection A B κ X p)).symm
 
 /-- **The conormal map `Ω ⟶ 𝒦/𝒦²`** of presheaves of `B`-modules on the small model of the
 polynomial site. -/
-def smallPolynomialCotangentToGraded :
-    smallPolynomialCotangentModulePresheaf A B κ ⟶
-      smallPolynomialAugmentationGraded A B κ 1 where
-  app X := smallPolynomialCotangentToGradedApp A B κ X
-  naturality _ _ f := smallPolynomialCotangentToGradedApp_naturality A B κ f
+def _root_.Stacks.CommAlgCat.smallPolynomialCotangentToGraded :
+    Stacks.CommAlgCat.smallPolynomialCotangentModulePresheaf A B κ ⟶
+      Stacks.CommAlgCat.smallPolynomialAugmentationGraded A B κ 1 where
+  app X := Stacks.CommAlgCat.smallPolynomialCotangentToGradedApp A B κ X
+  naturality _ _ f := Stacks.CommAlgCat.smallPolynomialCotangentToGradedApp_naturality A B κ f
 
 /-! ### The sections in coordinates, and bijectivity of the conormal map -/
 
 /-- The `s`-th variable of the polynomial algebra naming an object of the small model. -/
-def smallSiteVar (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) (s : ↥(X.unop.unop.1)) :
-    (((smallSiteToOver A B κ).obj X).left : Type u) :=
+def _root_.Stacks.CommAlgCat.smallSiteVar (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) (s : ↥(X.unop.unop.1)) :
+    (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).left : Type u) :=
   MvPolynomial.X s
 
 /-- **The conormal map at a variable, in coordinates**: under `Ō(U) = B[S]` the section
 `1 ⊗ X s - α(X s)` is the standard generator `X s - C (g s)` of the augmentation ideal. -/
-lemma smallPolynomialQuotientAlgEquiv_smallPolynomialAugmentationDiff_var
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) (s : ↥(X.unop.unop.1)) :
-    smallPolynomialQuotientAlgEquiv A B κ X
-        (smallPolynomialAugmentationDiff A B κ X (smallSiteVar A B κ X s)) =
-      MvPolynomial.X s - MvPolynomial.C (smallSitePoint A B κ X s) :=
-  Stacks.algebraTensorAlgEquiv_augDiff_X (smallSitePoint A B κ X) s
+lemma _root_.Stacks.CommAlgCat.smallPolynomialQuotientAlgEquiv_smallPolynomialAugmentationDiff_var
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) (s : ↥(X.unop.unop.1)) :
+    Stacks.CommAlgCat.smallPolynomialQuotientAlgEquiv A B κ X
+        (Stacks.CommAlgCat.smallPolynomialAugmentationDiff A B κ X (Stacks.CommAlgCat.smallSiteVar A B κ X s)) =
+      MvPolynomial.X s - MvPolynomial.C (Stacks.CommAlgCat.smallSitePoint A B κ X s) :=
+  Stacks.algebraTensorAlgEquiv_augDiff_X (Stacks.CommAlgCat.smallSitePoint A B κ X) s
 
 /-- The identification of the sections of `𝒦ⁿ` with the `n`-th power of the augmentation ideal
 of `B[S]` is the restriction of the identification `Ō(U) = B[S]`. -/
-lemma coe_smallPolynomialAugmentationIdealPowLinearEquiv (n : ℕ)
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ))
-    (x : ↥(smallPolynomialAugmentationIdealPowSubmodule A B κ n X)) :
-    (smallPolynomialAugmentationIdealPowLinearEquiv A B κ n X x :
+lemma _root_.Stacks.CommAlgCat.coe_smallPolynomialAugmentationIdealPowLinearEquiv (n : ℕ)
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ))
+    (x : ↥(Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ n X)) :
+    (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowLinearEquiv A B κ n X x :
         MvPolynomial ↥(X.unop.unop.1) (B : Type u)) =
-      smallPolynomialQuotientAlgEquiv A B κ X
-        (x : ((smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) :=
+      Stacks.CommAlgCat.smallPolynomialQuotientAlgEquiv A B κ X
+        (x : ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) :=
   rfl
 
 /-- The identification `Ō(U) = B[S]` carries the section of `𝒦ⁿ` corresponding to an element of
 the `n`-th power of the augmentation ideal back to that element. -/
-lemma smallPolynomialQuotientAlgEquiv_coe_symm (n : ℕ)
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ))
+lemma _root_.Stacks.CommAlgCat.smallPolynomialQuotientAlgEquiv_coe_symm (n : ℕ)
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ))
     (z : ↥(Submodule.restrictScalars (B : Type u)
-      (MvPolynomial.augmentationIdeal (smallSitePoint A B κ X) ^ n))) :
-    smallPolynomialQuotientAlgEquiv A B κ X
-        (((smallPolynomialAugmentationIdealPowLinearEquiv A B κ n X).symm z :
-          ((smallPolynomialQuotientAlgebra A B κ).obj X : Type u))) =
+      (Stacks.MvPolynomial.augmentationIdeal (Stacks.CommAlgCat.smallSitePoint A B κ X) ^ n))) :
+    Stacks.CommAlgCat.smallPolynomialQuotientAlgEquiv A B κ X
+        (((Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowLinearEquiv A B κ n X).symm z :
+          ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).obj X : Type u))) =
       (z : MvPolynomial ↥(X.unop.unop.1) (B : Type u)) := by
-  rw [← coe_smallPolynomialAugmentationIdealPowLinearEquiv, LinearEquiv.apply_symm_apply]
+  rw [← Stacks.CommAlgCat.coe_smallPolynomialAugmentationIdealPowLinearEquiv, LinearEquiv.apply_symm_apply]
 
 /-- The identification of the sections of `𝒦ⁿ` with the `n`-th power of the augmentation ideal of
 `B[S]` carries the sections of `𝒦ⁿ⁺¹` onto the next step of that filtration. -/
-lemma map_smallPolynomialAugmentationIdealPowLinearEquiv_step (n : ℕ)
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
-    Submodule.map (smallPolynomialAugmentationIdealPowLinearEquiv A B κ n X).toLinearMap
-        (Submodule.comap (smallPolynomialAugmentationIdealPowSubmodule A B κ n X).subtype
-          (smallPolynomialAugmentationIdealPowSubmodule A B κ (n + 1) X)) =
-      MvPolynomial.augmentationFiltrationStep (smallSitePoint A B κ X) n := by
+lemma _root_.Stacks.CommAlgCat.map_smallPolynomialAugmentationIdealPowLinearEquiv_step (n : ℕ)
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
+    Submodule.map (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowLinearEquiv A B κ n X).toLinearMap
+        (Submodule.comap (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ n X).subtype
+          (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ (n + 1) X)) =
+      Stacks.MvPolynomial.augmentationFiltrationStep (Stacks.CommAlgCat.smallSitePoint A B κ X) n := by
   refine le_antisymm ?_ fun z hz => ?_
   · rintro _ ⟨x, hx, rfl⟩
     refine Submodule.mem_comap.2 ?_
     rw [Submodule.subtype_apply]
-    change (smallPolynomialAugmentationIdealPowLinearEquiv A B κ n X x :
+    change (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowLinearEquiv A B κ n X x :
         MvPolynomial ↥(X.unop.unop.1) (B : Type u)) ∈
-      MvPolynomial.augmentationIdeal (smallSitePoint A B κ X) ^ (n + 1)
-    rw [coe_smallPolynomialAugmentationIdealPowLinearEquiv]
-    have hx' : (x : ((smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) ∈
-        smallPolynomialAugmentationIdeal A B κ X ^ (n + 1) := hx
-    rw [smallPolynomialAugmentationIdeal_pow_eq_comap] at hx'
+      Stacks.MvPolynomial.augmentationIdeal (Stacks.CommAlgCat.smallSitePoint A B κ X) ^ (n + 1)
+    rw [Stacks.CommAlgCat.coe_smallPolynomialAugmentationIdealPowLinearEquiv]
+    have hx' : (x : ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) ∈
+        Stacks.CommAlgCat.smallPolynomialAugmentationIdeal A B κ X ^ (n + 1) := hx
+    rw [Stacks.CommAlgCat.smallPolynomialAugmentationIdeal_pow_eq_comap] at hx'
     exact hx'
-  · refine ⟨(smallPolynomialAugmentationIdealPowLinearEquiv A B κ n X).symm z, ?_,
-      (smallPolynomialAugmentationIdealPowLinearEquiv A B κ n X).apply_symm_apply z⟩
+  · refine ⟨(Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowLinearEquiv A B κ n X).symm z, ?_,
+      (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowLinearEquiv A B κ n X).apply_symm_apply z⟩
     refine Submodule.mem_comap.2 ?_
     rw [Submodule.subtype_apply]
-    change ((smallPolynomialAugmentationIdealPowLinearEquiv A B κ n X).symm z :
-        ((smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) ∈
-      smallPolynomialAugmentationIdeal A B κ X ^ (n + 1)
-    rw [smallPolynomialAugmentationIdeal_pow_eq_comap, Ideal.mem_comap,
-      smallPolynomialQuotientAlgEquiv_coe_symm]
+    change ((Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowLinearEquiv A B κ n X).symm z :
+        ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) ∈
+      Stacks.CommAlgCat.smallPolynomialAugmentationIdeal A B κ X ^ (n + 1)
+    rw [Stacks.CommAlgCat.smallPolynomialAugmentationIdeal_pow_eq_comap, Ideal.mem_comap,
+      Stacks.CommAlgCat.smallPolynomialQuotientAlgEquiv_coe_symm]
     exact hz
 
 /-- **The sections of `𝒦ⁿ/𝒦ⁿ⁺¹` in coordinates**: the `n`-th graded piece of the augmentation
 filtration of the polynomial ring `B[S]` at the point naming the object. -/
-def smallPolynomialAugmentationGradedSectionsEquiv (n : ℕ)
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
-    smallPolynomialAugmentationGradedSections A B κ n X ≃ₗ[(B : Type u)]
-      MvPolynomial.augmentationGraded (smallSitePoint A B κ X) n :=
-  Submodule.Quotient.equiv _ _ (smallPolynomialAugmentationIdealPowLinearEquiv A B κ n X)
-    (map_smallPolynomialAugmentationIdealPowLinearEquiv_step A B κ n X)
+def _root_.Stacks.CommAlgCat.smallPolynomialAugmentationGradedSectionsEquiv (n : ℕ)
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationGradedSections A B κ n X ≃ₗ[(B : Type u)]
+      Stacks.MvPolynomial.augmentationGraded (Stacks.CommAlgCat.smallSitePoint A B κ X) n :=
+  Submodule.Quotient.equiv _ _ (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowLinearEquiv A B κ n X)
+    (Stacks.CommAlgCat.map_smallPolynomialAugmentationIdealPowLinearEquiv_step A B κ n X)
 
 /-- In coordinates, the class of a section of `𝒦ⁿ` is the class of the corresponding element of
 the `n`-th power of the augmentation ideal of `B[S]`. -/
-lemma smallPolynomialAugmentationGradedSectionsEquiv_mk (n : ℕ)
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ))
-    (x : ↥(smallPolynomialAugmentationIdealPowSubmodule A B κ n X)) :
-    smallPolynomialAugmentationGradedSectionsEquiv A B κ n X (Submodule.Quotient.mk x) =
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationGradedSectionsEquiv_mk (n : ℕ)
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ))
+    (x : ↥(Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ n X)) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationGradedSectionsEquiv A B κ n X (Submodule.Quotient.mk x) =
       Submodule.Quotient.mk
-        (smallPolynomialAugmentationIdealPowLinearEquiv A B κ n X x) :=
+        (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowLinearEquiv A B κ n X x) :=
   rfl
 
 /-- **The sections of `𝒦/𝒦²` are free on the variables**: the conormal module of the polynomial
 ring `B[S]` at the point naming the object. -/
-def smallPolynomialAugmentationGradedOneSectionsEquiv
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
-    smallPolynomialAugmentationGradedSections A B κ 1 X ≃ₗ[(B : Type u)]
+def _root_.Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneSectionsEquiv
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationGradedSections A B κ 1 X ≃ₗ[(B : Type u)]
       (↥(X.unop.unop.1) →₀ (B : Type u)) :=
-  (smallPolynomialAugmentationGradedSectionsEquiv A B κ 1 X).trans
-    (MvPolynomial.augmentationGradedOneEquiv (smallSitePoint A B κ X))
+  (Stacks.CommAlgCat.smallPolynomialAugmentationGradedSectionsEquiv A B κ 1 X).trans
+    (Stacks.MvPolynomial.augmentationGradedOneEquiv (Stacks.CommAlgCat.smallSitePoint A B κ X))
 
 /-- The class of the conormal section at a variable corresponds to the basis vector of that
 variable. -/
-lemma smallPolynomialAugmentationGradedOneSectionsEquiv_diff_var
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) (s : ↥(X.unop.unop.1)) :
-    smallPolynomialAugmentationGradedOneSectionsEquiv A B κ X
-        (smallPolynomialAugmentationGradedOneπ A B κ X
-          (smallPolynomialAugmentationDiffSection A B κ X (smallSiteVar A B κ X s))) =
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneSectionsEquiv_diff_var
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) (s : ↥(X.unop.unop.1)) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneSectionsEquiv A B κ X
+        (Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ A B κ X
+          (Stacks.CommAlgCat.smallPolynomialAugmentationDiffSection A B κ X (Stacks.CommAlgCat.smallSiteVar A B κ X s))) =
       Finsupp.single s 1 := by
-  have hgen : (MvPolynomial.X s - MvPolynomial.C (smallSitePoint A B κ X s) :
+  have hgen : (MvPolynomial.X s - MvPolynomial.C (Stacks.CommAlgCat.smallSitePoint A B κ X s) :
       MvPolynomial ↥(X.unop.unop.1) (B : Type u)) ∈
-      MvPolynomial.augmentationIdeal (smallSitePoint A B κ X) ^ 1 :=
-    (pow_one (MvPolynomial.augmentationIdeal (smallSitePoint A B κ X))).ge
-      ((MvPolynomial.mem_augmentationIdeal (smallSitePoint A B κ X)).2 (by simp))
-  have hstep : smallPolynomialAugmentationIdealPowLinearEquiv A B κ 1 X
-      (smallPolynomialAugmentationDiffSection A B κ X (smallSiteVar A B κ X s)) =
-      ⟨MvPolynomial.X s - MvPolynomial.C (smallSitePoint A B κ X s), hgen⟩ :=
-    Subtype.ext ((coe_smallPolynomialAugmentationIdealPowLinearEquiv A B κ 1 X
-        (smallPolynomialAugmentationDiffSection A B κ X (smallSiteVar A B κ X s))).trans
-      (smallPolynomialQuotientAlgEquiv_smallPolynomialAugmentationDiff_var A B κ X s))
-  exact (congrArg (fun z => MvPolynomial.augmentationGradedOneEquiv
-        (smallSitePoint A B κ X) z) (congrArg Submodule.Quotient.mk hstep)).trans
-    (MvPolynomial.augmentationGradedOneEquiv_mk (smallSitePoint A B κ X) s hgen)
+      Stacks.MvPolynomial.augmentationIdeal (Stacks.CommAlgCat.smallSitePoint A B κ X) ^ 1 :=
+    (pow_one (Stacks.MvPolynomial.augmentationIdeal (Stacks.CommAlgCat.smallSitePoint A B κ X))).ge
+      ((Stacks.MvPolynomial.mem_augmentationIdeal (Stacks.CommAlgCat.smallSitePoint A B κ X)).2 (by simp))
+  have hstep : Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowLinearEquiv A B κ 1 X
+      (Stacks.CommAlgCat.smallPolynomialAugmentationDiffSection A B κ X (Stacks.CommAlgCat.smallSiteVar A B κ X s)) =
+      ⟨MvPolynomial.X s - MvPolynomial.C (Stacks.CommAlgCat.smallSitePoint A B κ X s), hgen⟩ :=
+    Subtype.ext ((Stacks.CommAlgCat.coe_smallPolynomialAugmentationIdealPowLinearEquiv A B κ 1 X
+        (Stacks.CommAlgCat.smallPolynomialAugmentationDiffSection A B κ X (Stacks.CommAlgCat.smallSiteVar A B κ X s))).trans
+      (Stacks.CommAlgCat.smallPolynomialQuotientAlgEquiv_smallPolynomialAugmentationDiff_var A B κ X s))
+  exact (congrArg (fun z => Stacks.MvPolynomial.augmentationGradedOneEquiv
+        (Stacks.CommAlgCat.smallSitePoint A B κ X) z) (congrArg Submodule.Quotient.mk hstep)).trans
+    (Stacks.MvPolynomial.augmentationGradedOneEquiv_mk (Stacks.CommAlgCat.smallSitePoint A B κ X) s hgen)
 
 /-- The basis of `𝒦(U)/𝒦²(U)` given by the classes of the conormal sections of the variables. -/
-def smallPolynomialAugmentationGradedOneBasis
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
+def _root_.Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneBasis
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
     Module.Basis ↥(X.unop.unop.1) (B : Type u)
-      (smallPolynomialAugmentationGradedSections A B κ 1 X) :=
-  Finsupp.basisSingleOne.map (smallPolynomialAugmentationGradedOneSectionsEquiv A B κ X).symm
+      (Stacks.CommAlgCat.smallPolynomialAugmentationGradedSections A B κ 1 X) :=
+  Finsupp.basisSingleOne.map (Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneSectionsEquiv A B κ X).symm
 
 /-- The basis vector of `𝒦(U)/𝒦²(U)` at a variable is the class of its conormal section. -/
-lemma smallPolynomialAugmentationGradedOneBasis_apply
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) (s : ↥(X.unop.unop.1)) :
-    smallPolynomialAugmentationGradedOneBasis A B κ X s =
-      smallPolynomialAugmentationGradedOneπ A B κ X
-        (smallPolynomialAugmentationDiffSection A B κ X (smallSiteVar A B κ X s)) :=
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneBasis_apply
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) (s : ↥(X.unop.unop.1)) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneBasis A B κ X s =
+      Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ A B κ X
+        (Stacks.CommAlgCat.smallPolynomialAugmentationDiffSection A B κ X (Stacks.CommAlgCat.smallSiteVar A B κ X s)) :=
   Stacks.basisSingleOne_map_symm_apply
-    (smallPolynomialAugmentationGradedOneSectionsEquiv A B κ X) s _
-    (smallPolynomialAugmentationGradedOneSectionsEquiv_diff_var A B κ X s)
+    (Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneSectionsEquiv A B κ X) s _
+    (Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneSectionsEquiv_diff_var A B κ X s)
 
 /-- The basis of `Ω(U) = B ⊗_P Ω[P⁄A]` given by the differentials of the variables. -/
-def smallPolynomialCotangentBasis (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
+def _root_.Stacks.CommAlgCat.smallPolynomialCotangentBasis (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
     Module.Basis ↥(X.unop.unop.1) (B : Type u)
-      ↥((smallPolynomialCotangentModulePresheaf A B κ).obj X) := by
-  letI : Algebra (((smallSiteToOver A B κ).obj X).left : Type u) (B : Type u) :=
-    (augmentationRingHom ((smallSiteToOver A B κ).obj X)).toAlgebra
-  exact (KaehlerDifferential.basisOfMvPolynomialAlgEquiv (A := A)
-    (AlgEquiv.refl : (((smallSiteToOver A B κ).obj X).left : Type u) ≃ₐ[A]
+      ↥((Stacks.CommAlgCat.smallPolynomialCotangentModulePresheaf A B κ).obj X) := by
+  letI : Algebra (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).left : Type u) (B : Type u) :=
+    (Stacks.CommAlgCat.augmentationRingHom ((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X)).toAlgebra
+  exact (Stacks.KaehlerDifferential.basisOfMvPolynomialAlgEquiv (A := A)
+    (AlgEquiv.refl : (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).left : Type u) ≃ₐ[A]
       MvPolynomial ↥(X.unop.unop.1) A)).baseChange (B : Type u)
 
 /-- The basis vector of `Ω(U)` at a variable is the pure differential `1 ⊗ d (X s)`. -/
-lemma smallPolynomialCotangentBasis_apply (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ))
+lemma _root_.Stacks.CommAlgCat.smallPolynomialCotangentBasis_apply (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ))
     (s : ↥(X.unop.unop.1)) :
-    smallPolynomialCotangentBasis A B κ X s =
-      smallPolynomialCotangentMk A B κ X (smallSiteVar A B κ X s) := by
-  let : Algebra (((smallSiteToOver A B κ).obj X).left : Type u) (B : Type u) :=
-    (augmentationRingHom ((smallSiteToOver A B κ).obj X)).toAlgebra
+    Stacks.CommAlgCat.smallPolynomialCotangentBasis A B κ X s =
+      Stacks.CommAlgCat.smallPolynomialCotangentMk A B κ X (Stacks.CommAlgCat.smallSiteVar A B κ X s) := by
+  let : Algebra (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).left : Type u) (B : Type u) :=
+    (Stacks.CommAlgCat.augmentationRingHom ((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X)).toAlgebra
   exact Stacks.baseChange_basisOfMvPolynomialAlgEquiv_apply (B : Type u)
-    (AlgEquiv.refl : (((smallSiteToOver A B κ).obj X).left : Type u) ≃ₐ[A]
+    (AlgEquiv.refl : (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).left : Type u) ≃ₐ[A]
       MvPolynomial ↥(X.unop.unop.1) A) s
 
 /-- **The conormal map is bijective over every object.** It carries the basis of `Ω(U)` given by
 the differentials of the variables to the basis of `𝒦(U)/𝒦²(U)` given by the classes of the
 generators `X s - g(s)` of the augmentation ideal. -/
-lemma bijective_smallPolynomialCotangentToGradedApp
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
-    Function.Bijective (smallPolynomialCotangentToGradedApp A B κ X).hom :=
-  Stacks.bijective_of_basis_eq (smallPolynomialCotangentBasis A B κ X)
-    (smallPolynomialAugmentationGradedOneBasis A B κ X)
-    (smallPolynomialCotangentToGradedApp A B κ X).hom fun s =>
-      ((congrArg (fun z => (smallPolynomialCotangentToGradedApp A B κ X).hom z)
-            (smallPolynomialCotangentBasis_apply A B κ X s)).trans
-          (smallPolynomialCotangentToGradedApp_mk A B κ X (smallSiteVar A B κ X s))).trans
-        (smallPolynomialAugmentationGradedOneBasis_apply A B κ X s).symm
+lemma _root_.Stacks.CommAlgCat.bijective_smallPolynomialCotangentToGradedApp
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
+    Function.Bijective (Stacks.CommAlgCat.smallPolynomialCotangentToGradedApp A B κ X).hom :=
+  Stacks.bijective_of_basis_eq (Stacks.CommAlgCat.smallPolynomialCotangentBasis A B κ X)
+    (Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneBasis A B κ X)
+    (Stacks.CommAlgCat.smallPolynomialCotangentToGradedApp A B κ X).hom fun s =>
+      ((congrArg (fun z => (Stacks.CommAlgCat.smallPolynomialCotangentToGradedApp A B κ X).hom z)
+            (Stacks.CommAlgCat.smallPolynomialCotangentBasis_apply A B κ X s)).trans
+          (Stacks.CommAlgCat.smallPolynomialCotangentToGradedApp_mk A B κ X (Stacks.CommAlgCat.smallSiteVar A B κ X s))).trans
+        (Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneBasis_apply A B κ X s).symm
 
 /-- **`Ω ≅ 𝒦/𝒦²`.** The conormal map `CommAlgCat.smallPolynomialCotangentToGraded` is an
 isomorphism of presheaves of `B`-modules: it is natural, being the canonical conormal map, and
 bijective over each object, both sides being free on the variables of that object. -/
-def smallPolynomialCotangentGradedIso :
-    smallPolynomialCotangentModulePresheaf A B κ ≅
-      smallPolynomialAugmentationGraded A B κ 1 :=
+def _root_.Stacks.CommAlgCat.smallPolynomialCotangentGradedIso :
+    Stacks.CommAlgCat.smallPolynomialCotangentModulePresheaf A B κ ≅
+      Stacks.CommAlgCat.smallPolynomialAugmentationGraded A B κ 1 :=
   NatIso.ofComponents
     (fun X => (LinearEquiv.ofBijective _
-      (bijective_smallPolynomialCotangentToGradedApp A B κ X)).toModuleIso)
-    (fun f => smallPolynomialCotangentToGradedApp_naturality A B κ f)
+      (Stacks.CommAlgCat.bijective_smallPolynomialCotangentToGradedApp A B κ X)).toModuleIso)
+    (fun f => Stacks.CommAlgCat.smallPolynomialCotangentToGradedApp_naturality A B κ f)
 
 /-- The component of the isomorphism `Ω ≅ 𝒦/𝒦²` at an object is the conormal map. -/
 @[simp]
-lemma smallPolynomialCotangentGradedIso_hom_app
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
-    (smallPolynomialCotangentGradedIso A B κ).hom.app X =
-      smallPolynomialCotangentToGradedApp A B κ X :=
+lemma _root_.Stacks.CommAlgCat.smallPolynomialCotangentGradedIso_hom_app
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
+    (Stacks.CommAlgCat.smallPolynomialCotangentGradedIso A B κ).hom.app X =
+      Stacks.CommAlgCat.smallPolynomialCotangentToGradedApp A B κ X :=
   rfl
 
 /-! ### Multiplication is an isomorphism -/
@@ -1110,300 +1110,300 @@ lemma smallPolynomialCotangentGradedIso_hom_app
 /-- The map `Sym^n_B(𝒦(U)) → 𝒦ⁿ(U)` sends a product of `n` degree-one generators to the
 product of the corresponding elements of `𝒦(U)`. -/
 @[simp]
-lemma coe_smallPolynomialAugmentationSymPowToPow_prod_ι (n : ℕ)
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ))
-    (y : Fin n → ↥(smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X)) :
-    (smallPolynomialAugmentationSymPowToPow A B κ n X
+lemma _root_.Stacks.CommAlgCat.coe_smallPolynomialAugmentationSymPowToPow_prod_ι (n : ℕ)
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ))
+    (y : Fin n → ↥(Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X)) :
+    (Stacks.CommAlgCat.smallPolynomialAugmentationSymPowToPow A B κ n X
         ⟨∏ i, SymmetricAlgebra.ι (B : Type u) _ (y i),
-          MvPolynomial.prod_ι_mem_symmetricPower n y⟩ :
-        ((smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) =
-      ∏ i, (y i : ((smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) := by
-  rw [coe_smallPolynomialAugmentationSymPowToPow]
-  change smallPolynomialAugmentationSymProd A B κ X
+          Stacks.MvPolynomial.prod_ι_mem_symmetricPower n y⟩ :
+        ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) =
+      ∏ i, (y i : ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) := by
+  rw [Stacks.CommAlgCat.coe_smallPolynomialAugmentationSymPowToPow]
+  change Stacks.CommAlgCat.smallPolynomialAugmentationSymProd A B κ X
       (∏ i, SymmetricAlgebra.ι (B : Type u) _ (y i)) = _
   rw [map_prod]
-  exact Finset.prod_congr rfl fun i _ => smallPolynomialAugmentationSymProd_ι A B κ X (y i)
+  exact Finset.prod_congr rfl fun i _ => Stacks.CommAlgCat.smallPolynomialAugmentationSymProd_ι A B κ X (y i)
 
 /-- **Multiplication on a product of `n` classes** is the class of the product of `n` lifts. -/
-lemma smallPolynomialAugmentationSymMulApp_prod_ι (n : ℕ)
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ))
-    (y : Fin n → ↥(smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X)) :
-    smallPolynomialAugmentationSymMulApp A B κ n X
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationSymMulApp_prod_ι (n : ℕ)
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ))
+    (y : Fin n → ↥(Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X)) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationSymMulApp A B κ n X
         ⟨∏ i, SymmetricAlgebra.ι (B : Type u)
-            (smallPolynomialAugmentationGradedSections A B κ 1 X)
-            (smallPolynomialAugmentationGradedOneπ A B κ X (y i)),
-          MvPolynomial.prod_ι_mem_symmetricPower n fun i =>
-            smallPolynomialAugmentationGradedOneπ A B κ X (y i)⟩ =
-      smallPolynomialAugmentationSymPowToGraded A B κ n X
+            (Stacks.CommAlgCat.smallPolynomialAugmentationGradedSections A B κ 1 X)
+            (Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ A B κ X (y i)),
+          Stacks.MvPolynomial.prod_ι_mem_symmetricPower n fun i =>
+            Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ A B κ X (y i)⟩ =
+      Stacks.CommAlgCat.smallPolynomialAugmentationSymPowToGraded A B κ n X
         ⟨∏ i, SymmetricAlgebra.ι (B : Type u) _ (y i),
-          MvPolynomial.prod_ι_mem_symmetricPower n y⟩ := by
+          Stacks.MvPolynomial.prod_ι_mem_symmetricPower n y⟩ := by
   have hstep : (⟨∏ i, SymmetricAlgebra.ι (B : Type u)
-        (smallPolynomialAugmentationGradedSections A B κ 1 X)
-        (smallPolynomialAugmentationGradedOneπ A B κ X (y i)),
-      MvPolynomial.prod_ι_mem_symmetricPower n fun i =>
-        smallPolynomialAugmentationGradedOneπ A B κ X (y i)⟩ :
-      ↥(SymPow.symmetricPower n (B : Type u)
-        (smallPolynomialAugmentationGradedSections A B κ 1 X))) =
-      SymPow.symMap n (smallPolynomialAugmentationGradedOneπ A B κ X)
+        (Stacks.CommAlgCat.smallPolynomialAugmentationGradedSections A B κ 1 X)
+        (Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ A B κ X (y i)),
+      Stacks.MvPolynomial.prod_ι_mem_symmetricPower n fun i =>
+        Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ A B κ X (y i)⟩ :
+      ↥(Stacks.SymPow.symmetricPower n (B : Type u)
+        (Stacks.CommAlgCat.smallPolynomialAugmentationGradedSections A B κ 1 X))) =
+      Stacks.SymPow.symMap n (Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ A B κ X)
         ⟨∏ i, SymmetricAlgebra.ι (B : Type u) _ (y i),
-          MvPolynomial.prod_ι_mem_symmetricPower n y⟩ := by
+          Stacks.MvPolynomial.prod_ι_mem_symmetricPower n y⟩ := by
     refine Subtype.ext ?_
-    rw [SymPow.symMap_coe]
+    rw [Stacks.SymPow.symMap_coe]
     change ∏ i, SymmetricAlgebra.ι (B : Type u)
-          (smallPolynomialAugmentationGradedSections A B κ 1 X)
-          (smallPolynomialAugmentationGradedOneπ A B κ X (y i)) =
-        SymPow.symAlgMap (smallPolynomialAugmentationGradedOneπ A B κ X)
+          (Stacks.CommAlgCat.smallPolynomialAugmentationGradedSections A B κ 1 X)
+          (Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ A B κ X (y i)) =
+        Stacks.SymPow.symAlgMap (Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ A B κ X)
           (∏ i, SymmetricAlgebra.ι (B : Type u)
-            ↥(smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X) (y i))
+            ↥(Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X) (y i))
     rw [map_prod]
     exact Finset.prod_congr rfl fun i _ =>
-      (SymPow.symAlgMap_ι (smallPolynomialAugmentationGradedOneπ A B κ X) (y i)).symm
-  rw [hstep, smallPolynomialAugmentationSymMulApp_symMap]
+      (Stacks.SymPow.symAlgMap_ι (Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ A B κ X) (y i)).symm
+  rw [hstep, Stacks.CommAlgCat.smallPolynomialAugmentationSymMulApp_symMap]
 
 /-- A product of `n` sections of `𝒦`, read in `B[S]`, lies in the `n`-th power of the
 augmentation ideal. -/
-lemma prod_mem_augmentationIdeal_pow (n : ℕ)
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ))
-    (y : Fin n → ↥(smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X)) :
-    ∏ i, smallPolynomialQuotientAlgEquiv A B κ X
-        ((y i : ((smallPolynomialQuotientAlgebra A B κ).obj X : Type u))) ∈
-      MvPolynomial.augmentationIdeal (smallSitePoint A B κ X) ^ n := by
+lemma _root_.Stacks.CommAlgCat.prod_mem_augmentationIdeal_pow (n : ℕ)
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ))
+    (y : Fin n → ↥(Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X)) :
+    ∏ i, Stacks.CommAlgCat.smallPolynomialQuotientAlgEquiv A B κ X
+        ((y i : ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).obj X : Type u))) ∈
+      Stacks.MvPolynomial.augmentationIdeal (Stacks.CommAlgCat.smallSitePoint A B κ X) ^ n := by
   refine Stacks.prod_mem_pow _ n _ fun i => ?_
-  have h : (y i : ((smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) ∈
-      smallPolynomialAugmentationIdeal A B κ X ^ 1 := (y i).property
-  rw [pow_one, smallPolynomialAugmentationIdeal_eq_comap, Ideal.mem_comap] at h
+  have h : (y i : ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) ∈
+      Stacks.CommAlgCat.smallPolynomialAugmentationIdeal A B κ X ^ 1 := (y i).property
+  rw [pow_one, Stacks.CommAlgCat.smallPolynomialAugmentationIdeal_eq_comap, Ideal.mem_comap] at h
   exact h
 
 /-- **Multiplication in coordinates**: the product of the classes of `n` sections of `𝒦` is the
 class of the product of those sections, read in the polynomial ring `B[S]`. -/
-lemma smallPolynomialAugmentationGradedSectionsEquiv_symMul_prod_ι (n : ℕ)
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ))
-    (y : Fin n → ↥(smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X)) :
-    smallPolynomialAugmentationGradedSectionsEquiv A B κ n X
-        (smallPolynomialAugmentationSymMulApp A B κ n X
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationGradedSectionsEquiv_symMul_prod_ι (n : ℕ)
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ))
+    (y : Fin n → ↥(Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X)) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationGradedSectionsEquiv A B κ n X
+        (Stacks.CommAlgCat.smallPolynomialAugmentationSymMulApp A B κ n X
           ⟨∏ i, SymmetricAlgebra.ι (B : Type u)
-              (smallPolynomialAugmentationGradedSections A B κ 1 X)
-              (smallPolynomialAugmentationGradedOneπ A B κ X (y i)),
-            MvPolynomial.prod_ι_mem_symmetricPower n fun i =>
-              smallPolynomialAugmentationGradedOneπ A B κ X (y i)⟩) =
-      Submodule.Quotient.mk ⟨∏ i, smallPolynomialQuotientAlgEquiv A B κ X
-        ((y i : ((smallPolynomialQuotientAlgebra A B κ).obj X : Type u))),
-        prod_mem_augmentationIdeal_pow A B κ n X y⟩ := by
-  rw [smallPolynomialAugmentationSymMulApp_prod_ι]
+              (Stacks.CommAlgCat.smallPolynomialAugmentationGradedSections A B κ 1 X)
+              (Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ A B κ X (y i)),
+            Stacks.MvPolynomial.prod_ι_mem_symmetricPower n fun i =>
+              Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ A B κ X (y i)⟩) =
+      Submodule.Quotient.mk ⟨∏ i, Stacks.CommAlgCat.smallPolynomialQuotientAlgEquiv A B κ X
+        ((y i : ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).obj X : Type u))),
+        Stacks.CommAlgCat.prod_mem_augmentationIdeal_pow A B κ n X y⟩ := by
+  rw [Stacks.CommAlgCat.smallPolynomialAugmentationSymMulApp_prod_ι]
   refine congrArg Submodule.Quotient.mk (Subtype.ext ?_)
-  refine (coe_smallPolynomialAugmentationIdealPowLinearEquiv A B κ n X
-    (smallPolynomialAugmentationSymPowToPow A B κ n X
+  refine (Stacks.CommAlgCat.coe_smallPolynomialAugmentationIdealPowLinearEquiv A B κ n X
+    (Stacks.CommAlgCat.smallPolynomialAugmentationSymPowToPow A B κ n X
       ⟨∏ i, SymmetricAlgebra.ι (B : Type u) _ (y i),
-        MvPolynomial.prod_ι_mem_symmetricPower n y⟩)).trans ?_
-  refine (congrArg (fun z => smallPolynomialQuotientAlgEquiv A B κ X z)
-    (coe_smallPolynomialAugmentationSymPowToPow_prod_ι A B κ n X y)).trans ?_
-  exact map_prod (smallPolynomialQuotientAlgEquiv A B κ X)
-    (fun i => (y i : ((smallPolynomialQuotientAlgebra A B κ).obj X : Type u))) Finset.univ
+        Stacks.MvPolynomial.prod_ι_mem_symmetricPower n y⟩)).trans ?_
+  refine (congrArg (fun z => Stacks.CommAlgCat.smallPolynomialQuotientAlgEquiv A B κ X z)
+    (Stacks.CommAlgCat.coe_smallPolynomialAugmentationSymPowToPow_prod_ι A B κ n X y)).trans ?_
+  exact map_prod (Stacks.CommAlgCat.smallPolynomialQuotientAlgEquiv A B κ X)
+    (fun i => (y i : ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).obj X : Type u))) Finset.univ
 
 /-- **Multiplication on the product of the classes of `n` variables**, in coordinates: the class
 of the product of the corresponding generators `X s - g(s)` of the augmentation ideal. -/
-lemma smallPolynomialAugmentationSymMul_prod_var (n : ℕ)
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) (σ : Fin n → ↑(X.unop.unop.1))
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationSymMul_prod_var (n : ℕ)
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) (σ : Fin n → ↑(X.unop.unop.1))
     (hprod : ∏ i, (MvPolynomial.X (σ i) -
-        MvPolynomial.C (smallSitePoint A B κ X (σ i)) :
+        MvPolynomial.C (Stacks.CommAlgCat.smallSitePoint A B κ X (σ i)) :
         MvPolynomial ↑(X.unop.unop.1) (B : Type u)) ∈
-      MvPolynomial.augmentationIdeal (smallSitePoint A B κ X) ^ n) :
-    smallPolynomialAugmentationGradedSectionsEquiv A B κ n X
-        (smallPolynomialAugmentationSymMulApp A B κ n X
+      Stacks.MvPolynomial.augmentationIdeal (Stacks.CommAlgCat.smallSitePoint A B κ X) ^ n) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationGradedSectionsEquiv A B κ n X
+        (Stacks.CommAlgCat.smallPolynomialAugmentationSymMulApp A B κ n X
           ⟨∏ i, SymmetricAlgebra.ι (B : Type u)
-              (smallPolynomialAugmentationGradedSections A B κ 1 X)
-              (smallPolynomialAugmentationGradedOneπ A B κ X
-                (smallPolynomialAugmentationDiffSection A B κ X
-                  (smallSiteVar A B κ X (σ i)))),
-            MvPolynomial.prod_ι_mem_symmetricPower n fun i =>
-              smallPolynomialAugmentationGradedOneπ A B κ X
-                (smallPolynomialAugmentationDiffSection A B κ X
-                  (smallSiteVar A B κ X (σ i)))⟩) =
+              (Stacks.CommAlgCat.smallPolynomialAugmentationGradedSections A B κ 1 X)
+              (Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ A B κ X
+                (Stacks.CommAlgCat.smallPolynomialAugmentationDiffSection A B κ X
+                  (Stacks.CommAlgCat.smallSiteVar A B κ X (σ i)))),
+            Stacks.MvPolynomial.prod_ι_mem_symmetricPower n fun i =>
+              Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ A B κ X
+                (Stacks.CommAlgCat.smallPolynomialAugmentationDiffSection A B κ X
+                  (Stacks.CommAlgCat.smallSiteVar A B κ X (σ i)))⟩) =
       Submodule.Quotient.mk ⟨∏ i, (MvPolynomial.X (σ i) -
-        MvPolynomial.C (smallSitePoint A B κ X (σ i))), hprod⟩ :=
-  (smallPolynomialAugmentationGradedSectionsEquiv_symMul_prod_ι A B κ n X
-      fun i => smallPolynomialAugmentationDiffSection A B κ X
-        (smallSiteVar A B κ X (σ i))).trans
+        MvPolynomial.C (Stacks.CommAlgCat.smallSitePoint A B κ X (σ i))), hprod⟩ :=
+  (Stacks.CommAlgCat.smallPolynomialAugmentationGradedSectionsEquiv_symMul_prod_ι A B κ n X
+      fun i => Stacks.CommAlgCat.smallPolynomialAugmentationDiffSection A B κ X
+        (Stacks.CommAlgCat.smallSiteVar A B κ X (σ i))).trans
     (congrArg Submodule.Quotient.mk (Subtype.ext
-      (show ∏ i, smallPolynomialQuotientAlgEquiv A B κ X
-            ((smallPolynomialAugmentationDiffSection A B κ X
-              (smallSiteVar A B κ X (σ i)) :
-              ((smallPolynomialQuotientAlgebra A B κ).obj X : Type u))) =
+      (show ∏ i, Stacks.CommAlgCat.smallPolynomialQuotientAlgEquiv A B κ X
+            ((Stacks.CommAlgCat.smallPolynomialAugmentationDiffSection A B κ X
+              (Stacks.CommAlgCat.smallSiteVar A B κ X (σ i)) :
+              ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).obj X : Type u))) =
           ∏ i, (MvPolynomial.X (σ i) -
-            MvPolynomial.C (smallSitePoint A B κ X (σ i)) :
+            MvPolynomial.C (Stacks.CommAlgCat.smallSitePoint A B κ X (σ i)) :
             MvPolynomial ↑(X.unop.unop.1) (B : Type u)) from
         Finset.prod_congr rfl fun i _ =>
-          smallPolynomialQuotientAlgEquiv_smallPolynomialAugmentationDiff_var A B κ X (σ i))))
+          Stacks.CommAlgCat.smallPolynomialQuotientAlgEquiv_smallPolynomialAugmentationDiff_var A B κ X (σ i))))
 
 /-- The monomial basis of `𝒦ⁿ(U)/𝒦ⁿ⁺¹(U)`: the classes of the monomials of degree `n` in the
 generators `X s - g(s)` of the augmentation ideal of `B[S]`. -/
-def smallPolynomialAugmentationGradedBasis (n : ℕ)
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
+def _root_.Stacks.CommAlgCat.smallPolynomialAugmentationGradedBasis (n : ℕ)
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
     Module.Basis {d : ↥(X.unop.unop.1) →₀ ℕ | d.degree = n} (B : Type u)
-      (smallPolynomialAugmentationGradedSections A B κ n X) :=
-  (SymPow.basisSymmetricPower
+      (Stacks.CommAlgCat.smallPolynomialAugmentationGradedSections A B κ n X) :=
+  (Stacks.SymPow.basisSymmetricPower
     (Finsupp.basisSingleOne : Module.Basis ↥(X.unop.unop.1) (B : Type u)
       (↥(X.unop.unop.1) →₀ (B : Type u))) n).map
-    ((MvPolynomial.symmetricPowerEquivAugmentationGraded (smallSitePoint A B κ X) n).trans
-      (smallPolynomialAugmentationGradedSectionsEquiv A B κ n X).symm)
+    ((Stacks.MvPolynomial.symmetricPowerEquivAugmentationGraded (Stacks.CommAlgCat.smallSitePoint A B κ X) n).trans
+      (Stacks.CommAlgCat.smallPolynomialAugmentationGradedSectionsEquiv A B κ n X).symm)
 
 /-- The monomial basis of `𝒦ⁿ(U)/𝒦ⁿ⁺¹(U)`, read on a basis vector whose multidegree has been
 enumerated by a tuple of variables. -/
-lemma smallPolynomialAugmentationGradedBasis_apply_of_prod (n : ℕ)
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ))
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationGradedBasis_apply_of_prod (n : ℕ)
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ))
     (d : {d : ↑(X.unop.unop.1) →₀ ℕ | d.degree = n}) (σ : Fin n → ↑(X.unop.unop.1))
     (hsym : ∏ i, SymmetricAlgebra.ι (B : Type u) (↑(X.unop.unop.1) →₀ (B : Type u))
         (Finsupp.single (σ i) 1) ∈
-      SymPow.symmetricPower n (B : Type u) (↑(X.unop.unop.1) →₀ (B : Type u)))
+      Stacks.SymPow.symmetricPower n (B : Type u) (↑(X.unop.unop.1) →₀ (B : Type u)))
     (hprod : ∏ i, (MvPolynomial.X (σ i) -
-        MvPolynomial.C (smallSitePoint A B κ X (σ i)) :
+        MvPolynomial.C (Stacks.CommAlgCat.smallSitePoint A B κ X (σ i)) :
         MvPolynomial ↑(X.unop.unop.1) (B : Type u)) ∈
-      MvPolynomial.augmentationIdeal (smallSitePoint A B κ X) ^ n)
-    (hb : ((SymPow.basisSymmetricPower
+      Stacks.MvPolynomial.augmentationIdeal (Stacks.CommAlgCat.smallSitePoint A B κ X) ^ n)
+    (hb : ((Stacks.SymPow.basisSymmetricPower
           (Finsupp.basisSingleOne : Module.Basis ↑(X.unop.unop.1) (B : Type u)
             (↑(X.unop.unop.1) →₀ (B : Type u))) n) d :
         SymmetricAlgebra (B : Type u) (↑(X.unop.unop.1) →₀ (B : Type u))) =
       ∏ i, SymmetricAlgebra.ι (B : Type u) (↑(X.unop.unop.1) →₀ (B : Type u))
         (Finsupp.single (σ i) 1)) :
-    smallPolynomialAugmentationGradedBasis A B κ n X d =
-      (smallPolynomialAugmentationGradedSectionsEquiv A B κ n X).symm
+    Stacks.CommAlgCat.smallPolynomialAugmentationGradedBasis A B κ n X d =
+      (Stacks.CommAlgCat.smallPolynomialAugmentationGradedSectionsEquiv A B κ n X).symm
         (Submodule.Quotient.mk ⟨∏ i, (MvPolynomial.X (σ i) -
-          MvPolynomial.C (smallSitePoint A B κ X (σ i))), hprod⟩) :=
-  congrArg (fun z => (smallPolynomialAugmentationGradedSectionsEquiv A B κ n X).symm z)
-    ((congrArg (fun z => MvPolynomial.symmetricPowerEquivAugmentationGraded
-          (smallSitePoint A B κ X) n z)
-        (Subtype.ext hb : _ = (⟨_, hsym⟩ : ↥(SymPow.symmetricPower n (B : Type u)
+          MvPolynomial.C (Stacks.CommAlgCat.smallSitePoint A B κ X (σ i))), hprod⟩) :=
+  congrArg (fun z => (Stacks.CommAlgCat.smallPolynomialAugmentationGradedSectionsEquiv A B κ n X).symm z)
+    ((congrArg (fun z => Stacks.MvPolynomial.symmetricPowerEquivAugmentationGraded
+          (Stacks.CommAlgCat.smallSitePoint A B κ X) n z)
+        (Subtype.ext hb : _ = (⟨_, hsym⟩ : ↥(Stacks.SymPow.symmetricPower n (B : Type u)
           (↑(X.unop.unop.1) →₀ (B : Type u)))))).trans
-      (MvPolynomial.symmetricPowerEquivAugmentationGraded_prod_ι
-        (smallSitePoint A B κ X) n σ hsym hprod))
+      (Stacks.MvPolynomial.symmetricPowerEquivAugmentationGraded_prod_ι
+        (Stacks.CommAlgCat.smallSitePoint A B κ X) n σ hsym hprod))
 
 /-- Multiplication, read on a basis vector of `Sym^n_B(𝒦(U)/𝒦²(U))` whose multidegree has been
 enumerated by a tuple of variables. -/
-lemma smallPolynomialAugmentationSymMulApp_basis_of_prod (n : ℕ)
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ))
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationSymMulApp_basis_of_prod (n : ℕ)
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ))
     (d : {d : ↑(X.unop.unop.1) →₀ ℕ | d.degree = n}) (σ : Fin n → ↑(X.unop.unop.1))
     (hprod : ∏ i, (MvPolynomial.X (σ i) -
-        MvPolynomial.C (smallSitePoint A B κ X (σ i)) :
+        MvPolynomial.C (Stacks.CommAlgCat.smallSitePoint A B κ X (σ i)) :
         MvPolynomial ↑(X.unop.unop.1) (B : Type u)) ∈
-      MvPolynomial.augmentationIdeal (smallSitePoint A B κ X) ^ n)
-    (hb : ((SymPow.basisSymmetricPower
-          (smallPolynomialAugmentationGradedOneBasis A B κ X) n) d :
+      Stacks.MvPolynomial.augmentationIdeal (Stacks.CommAlgCat.smallSitePoint A B κ X) ^ n)
+    (hb : ((Stacks.SymPow.basisSymmetricPower
+          (Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneBasis A B κ X) n) d :
         SymmetricAlgebra (B : Type u)
-          (smallPolynomialAugmentationGradedSections A B κ 1 X)) =
+          (Stacks.CommAlgCat.smallPolynomialAugmentationGradedSections A B κ 1 X)) =
       ∏ i, SymmetricAlgebra.ι (B : Type u)
-        (smallPolynomialAugmentationGradedSections A B κ 1 X)
-        (smallPolynomialAugmentationGradedOneπ A B κ X
-          (smallPolynomialAugmentationDiffSection A B κ X
-            (smallSiteVar A B κ X (σ i))))) :
-    smallPolynomialAugmentationGradedSectionsEquiv A B κ n X
-        (smallPolynomialAugmentationSymMulApp A B κ n X
-          ((SymPow.basisSymmetricPower
-            (smallPolynomialAugmentationGradedOneBasis A B κ X) n) d)) =
+        (Stacks.CommAlgCat.smallPolynomialAugmentationGradedSections A B κ 1 X)
+        (Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ A B κ X
+          (Stacks.CommAlgCat.smallPolynomialAugmentationDiffSection A B κ X
+            (Stacks.CommAlgCat.smallSiteVar A B κ X (σ i))))) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationGradedSectionsEquiv A B κ n X
+        (Stacks.CommAlgCat.smallPolynomialAugmentationSymMulApp A B κ n X
+          ((Stacks.SymPow.basisSymmetricPower
+            (Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneBasis A B κ X) n) d)) =
       Submodule.Quotient.mk ⟨∏ i, (MvPolynomial.X (σ i) -
-        MvPolynomial.C (smallSitePoint A B κ X (σ i))), hprod⟩ :=
-  (congrArg (fun z => smallPolynomialAugmentationGradedSectionsEquiv A B κ n X
-        (smallPolynomialAugmentationSymMulApp A B κ n X z))
-      (Subtype.ext hb : _ = (⟨_, MvPolynomial.prod_ι_mem_symmetricPower n fun i =>
-        smallPolynomialAugmentationGradedOneπ A B κ X
-          (smallPolynomialAugmentationDiffSection A B κ X
-            (smallSiteVar A B κ X (σ i)))⟩ : ↥(SymPow.symmetricPower n (B : Type u)
-        (smallPolynomialAugmentationGradedSections A B κ 1 X))))).trans
-    (smallPolynomialAugmentationSymMul_prod_var A B κ n X σ hprod)
+        MvPolynomial.C (Stacks.CommAlgCat.smallSitePoint A B κ X (σ i))), hprod⟩ :=
+  (congrArg (fun z => Stacks.CommAlgCat.smallPolynomialAugmentationGradedSectionsEquiv A B κ n X
+        (Stacks.CommAlgCat.smallPolynomialAugmentationSymMulApp A B κ n X z))
+      (Subtype.ext hb : _ = (⟨_, Stacks.MvPolynomial.prod_ι_mem_symmetricPower n fun i =>
+        Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ A B κ X
+          (Stacks.CommAlgCat.smallPolynomialAugmentationDiffSection A B κ X
+            (Stacks.CommAlgCat.smallSiteVar A B κ X (σ i)))⟩ : ↥(Stacks.SymPow.symmetricPower n (B : Type u)
+        (Stacks.CommAlgCat.smallPolynomialAugmentationGradedSections A B κ 1 X))))).trans
+    (Stacks.CommAlgCat.smallPolynomialAugmentationSymMul_prod_var A B κ n X σ hprod)
 
 /-- The generator `X s - g(s)` of the augmentation ideal of `B[S]`. -/
-lemma smallSiteGen_mem_augmentationIdeal (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ))
+lemma _root_.Stacks.CommAlgCat.smallSiteGen_mem_augmentationIdeal (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ))
     (s : ↑(X.unop.unop.1)) :
-    (MvPolynomial.X s - MvPolynomial.C (smallSitePoint A B κ X s) :
+    (MvPolynomial.X s - MvPolynomial.C (Stacks.CommAlgCat.smallSitePoint A B κ X s) :
       MvPolynomial ↑(X.unop.unop.1) (B : Type u)) ∈
-      MvPolynomial.augmentationIdeal (smallSitePoint A B κ X) :=
-  (MvPolynomial.mem_augmentationIdeal (smallSitePoint A B κ X)).2 (by simp)
+      Stacks.MvPolynomial.augmentationIdeal (Stacks.CommAlgCat.smallSitePoint A B κ X) :=
+  (Stacks.MvPolynomial.mem_augmentationIdeal (Stacks.CommAlgCat.smallSitePoint A B κ X)).2 (by simp)
 
 /-- **Multiplication carries the monomial basis of `Sym^n_B(𝒦(U)/𝒦²(U))` to the monomial basis
 of `𝒦ⁿ(U)/𝒦ⁿ⁺¹(U)`**, given an enumeration of the multidegree by a tuple of variables which
 computes the two basis vectors. -/
-lemma smallPolynomialAugmentationSymMulApp_basis_aux (n : ℕ)
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ))
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationSymMulApp_basis_aux (n : ℕ)
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ))
     (d : {d : ↑(X.unop.unop.1) →₀ ℕ | d.degree = n}) (σ : Fin n → ↑(X.unop.unop.1))
-    (h₁ : ((SymPow.basisSymmetricPower
-          (smallPolynomialAugmentationGradedOneBasis A B κ X) n) d :
+    (h₁ : ((Stacks.SymPow.basisSymmetricPower
+          (Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneBasis A B κ X) n) d :
         SymmetricAlgebra (B : Type u)
-          (smallPolynomialAugmentationGradedSections A B κ 1 X)) =
+          (Stacks.CommAlgCat.smallPolynomialAugmentationGradedSections A B κ 1 X)) =
       ∏ i, SymmetricAlgebra.ι (B : Type u)
-        (smallPolynomialAugmentationGradedSections A B κ 1 X)
-        (smallPolynomialAugmentationGradedOneπ A B κ X
-          (smallPolynomialAugmentationDiffSection A B κ X
-            (smallSiteVar A B κ X (σ i)))))
-    (h₂ : ((SymPow.basisSymmetricPower
+        (Stacks.CommAlgCat.smallPolynomialAugmentationGradedSections A B κ 1 X)
+        (Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ A B κ X
+          (Stacks.CommAlgCat.smallPolynomialAugmentationDiffSection A B κ X
+            (Stacks.CommAlgCat.smallSiteVar A B κ X (σ i)))))
+    (h₂ : ((Stacks.SymPow.basisSymmetricPower
           (Finsupp.basisSingleOne : Module.Basis ↑(X.unop.unop.1) (B : Type u)
             (↑(X.unop.unop.1) →₀ (B : Type u))) n) d :
         SymmetricAlgebra (B : Type u) (↑(X.unop.unop.1) →₀ (B : Type u))) =
       ∏ i, SymmetricAlgebra.ι (B : Type u) (↑(X.unop.unop.1) →₀ (B : Type u))
         (Finsupp.single (σ i) 1)) :
-    smallPolynomialAugmentationSymMulApp A B κ n X
-        ((SymPow.basisSymmetricPower
-          (smallPolynomialAugmentationGradedOneBasis A B κ X) n) d) =
-      smallPolynomialAugmentationGradedBasis A B κ n X d := by
+    Stacks.CommAlgCat.smallPolynomialAugmentationSymMulApp A B κ n X
+        ((Stacks.SymPow.basisSymmetricPower
+          (Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneBasis A B κ X) n) d) =
+      Stacks.CommAlgCat.smallPolynomialAugmentationGradedBasis A B κ n X d := by
   have hprod : ∏ i, (MvPolynomial.X (σ i) -
-      MvPolynomial.C (smallSitePoint A B κ X (σ i)) :
+      MvPolynomial.C (Stacks.CommAlgCat.smallSitePoint A B κ X (σ i)) :
       MvPolynomial ↑(X.unop.unop.1) (B : Type u)) ∈
-      MvPolynomial.augmentationIdeal (smallSitePoint A B κ X) ^ n :=
-    Stacks.prod_mem_pow _ n _ fun i => smallSiteGen_mem_augmentationIdeal A B κ X (σ i)
+      Stacks.MvPolynomial.augmentationIdeal (Stacks.CommAlgCat.smallSitePoint A B κ X) ^ n :=
+    Stacks.prod_mem_pow _ n _ fun i => Stacks.CommAlgCat.smallSiteGen_mem_augmentationIdeal A B κ X (σ i)
   have hsym : ∏ i, SymmetricAlgebra.ι (B : Type u) (↑(X.unop.unop.1) →₀ (B : Type u))
       (Finsupp.single (σ i) 1) ∈
-      SymPow.symmetricPower n (B : Type u) (↑(X.unop.unop.1) →₀ (B : Type u)) :=
-    MvPolynomial.prod_ι_mem_symmetricPower n _
-  have hlhs := smallPolynomialAugmentationSymMulApp_basis_of_prod A B κ n X d σ hprod h₁
-  have hrhs := smallPolynomialAugmentationGradedBasis_apply_of_prod A B κ n X d σ hsym hprod h₂
-  refine (smallPolynomialAugmentationGradedSectionsEquiv A B κ n X).injective ?_
+      Stacks.SymPow.symmetricPower n (B : Type u) (↑(X.unop.unop.1) →₀ (B : Type u)) :=
+    Stacks.MvPolynomial.prod_ι_mem_symmetricPower n _
+  have hlhs := Stacks.CommAlgCat.smallPolynomialAugmentationSymMulApp_basis_of_prod A B κ n X d σ hprod h₁
+  have hrhs := Stacks.CommAlgCat.smallPolynomialAugmentationGradedBasis_apply_of_prod A B κ n X d σ hsym hprod h₂
+  refine (Stacks.CommAlgCat.smallPolynomialAugmentationGradedSectionsEquiv A B κ n X).injective ?_
   refine hlhs.trans (Eq.symm ?_)
-  exact (congrArg (fun z => smallPolynomialAugmentationGradedSectionsEquiv A B κ n X z)
+  exact (congrArg (fun z => Stacks.CommAlgCat.smallPolynomialAugmentationGradedSectionsEquiv A B κ n X z)
     hrhs).trans
-    ((smallPolynomialAugmentationGradedSectionsEquiv A B κ n X).apply_symm_apply _)
+    ((Stacks.CommAlgCat.smallPolynomialAugmentationGradedSectionsEquiv A B κ n X).apply_symm_apply _)
 
 /-- **Multiplication carries the monomial basis of `Sym^n_B(𝒦(U)/𝒦²(U))` to the monomial basis
 of `𝒦ⁿ(U)/𝒦ⁿ⁺¹(U)`.** -/
-lemma smallPolynomialAugmentationSymMulApp_basis (n : ℕ)
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ))
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationSymMulApp_basis (n : ℕ)
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ))
     (d : {d : ↑(X.unop.unop.1) →₀ ℕ | d.degree = n}) :
-    smallPolynomialAugmentationSymMulApp A B κ n X
-        ((SymPow.basisSymmetricPower
-          (smallPolynomialAugmentationGradedOneBasis A B κ X) n) d) =
-      smallPolynomialAugmentationGradedBasis A B κ n X d := by
-  obtain ⟨σ, hσ⟩ := SymPow.exists_prod_ι_eq_coe_basisSymmetricPower_uniform n d
+    Stacks.CommAlgCat.smallPolynomialAugmentationSymMulApp A B κ n X
+        ((Stacks.SymPow.basisSymmetricPower
+          (Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneBasis A B κ X) n) d) =
+      Stacks.CommAlgCat.smallPolynomialAugmentationGradedBasis A B κ n X d := by
+  obtain ⟨σ, hσ⟩ := Stacks.SymPow.exists_prod_ι_eq_coe_basisSymmetricPower_uniform n d
   have key : ∀ {M : Type u} [AddCommGroup M] [Module (B : Type u) M]
       (b : Module.Basis ↑(X.unop.unop.1) (B : Type u) M) (m : ↑(X.unop.unop.1) → M),
       (∀ s, b s = m s) →
-      ((SymPow.basisSymmetricPower b n d : SymPow.symmetricPower n (B : Type u) M) :
+      ((Stacks.SymPow.basisSymmetricPower b n d : Stacks.SymPow.symmetricPower n (B : Type u) M) :
         SymmetricAlgebra (B : Type u) M) =
       ∏ i, SymmetricAlgebra.ι (B : Type u) M (m (σ i)) := fun b m hm =>
     (hσ b).symm.trans (Finset.prod_congr rfl fun i _ => by rw [hm])
-  exact smallPolynomialAugmentationSymMulApp_basis_aux A B κ n X d σ
-    (key _ (fun s => smallPolynomialAugmentationGradedOneπ A B κ X
-      (smallPolynomialAugmentationDiffSection A B κ X (smallSiteVar A B κ X s)))
-      (smallPolynomialAugmentationGradedOneBasis_apply A B κ X))
+  exact Stacks.CommAlgCat.smallPolynomialAugmentationSymMulApp_basis_aux A B κ n X d σ
+    (key _ (fun s => Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneπ A B κ X
+      (Stacks.CommAlgCat.smallPolynomialAugmentationDiffSection A B κ X (Stacks.CommAlgCat.smallSiteVar A B κ X s)))
+      (Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneBasis_apply A B κ X))
     (key Finsupp.basisSingleOne (fun s => Finsupp.single s 1)
       fun s => congrFun Finsupp.coe_basisSingleOne s)
 
 /-- **Multiplication is bijective over every object.** -/
-lemma bijective_smallPolynomialAugmentationSymMulApp (n : ℕ)
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
-    Function.Bijective (smallPolynomialAugmentationSymMulApp A B κ n X) :=
+lemma _root_.Stacks.CommAlgCat.bijective_smallPolynomialAugmentationSymMulApp (n : ℕ)
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
+    Function.Bijective (Stacks.CommAlgCat.smallPolynomialAugmentationSymMulApp A B κ n X) :=
   Stacks.bijective_of_basis_eq
-    (SymPow.basisSymmetricPower (smallPolynomialAugmentationGradedOneBasis A B κ X) n)
-    (smallPolynomialAugmentationGradedBasis A B κ n X)
-    (smallPolynomialAugmentationSymMulApp A B κ n X)
-    (smallPolynomialAugmentationSymMulApp_basis A B κ n X)
+    (Stacks.SymPow.basisSymmetricPower (Stacks.CommAlgCat.smallPolynomialAugmentationGradedOneBasis A B κ X) n)
+    (Stacks.CommAlgCat.smallPolynomialAugmentationGradedBasis A B κ n X)
+    (Stacks.CommAlgCat.smallPolynomialAugmentationSymMulApp A B κ n X)
+    (Stacks.CommAlgCat.smallPolynomialAugmentationSymMulApp_basis A B κ n X)
 
 /-- **`Sym^n_{B̲}(𝒦/𝒦²) ≅ 𝒦ⁿ/𝒦ⁿ⁺¹`**: multiplication in `Ō` is an isomorphism of presheaves of
 `B`-modules. -/
-def smallPolynomialAugmentationSymMulIso (n : ℕ) :
-    Stacks.ChaoticSite.symmetricPowerDiagram (smallBoundedPolynomialSite A B κ) (B : Type u)
-        (smallPolynomialAugmentationGraded A B κ 1) n ≅
-      smallPolynomialAugmentationGraded A B κ n :=
+def _root_.Stacks.CommAlgCat.smallPolynomialAugmentationSymMulIso (n : ℕ) :
+    Stacks.ChaoticSite.symmetricPowerDiagram (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ) (B : Type u)
+        (Stacks.CommAlgCat.smallPolynomialAugmentationGraded A B κ 1) n ≅
+      Stacks.CommAlgCat.smallPolynomialAugmentationGraded A B κ n :=
   NatIso.ofComponents
     (fun X => (LinearEquiv.ofBijective _
-      (bijective_smallPolynomialAugmentationSymMulApp A B κ n X)).toModuleIso)
-    (fun f => (smallPolynomialAugmentationSymMul A B κ n).naturality f)
+      (Stacks.CommAlgCat.bijective_smallPolynomialAugmentationSymMulApp A B κ n X)).toModuleIso)
+    (fun f => (Stacks.CommAlgCat.smallPolynomialAugmentationSymMul A B κ n).naturality f)
 
 /-- **`𝒦ⁿ/𝒦ⁿ⁺¹ ≅ Sym^n_{B̲}(Ω)`.** The graded pieces of the augmentation filtration of
 `Ō = 𝒪 ⊗_A B̲` are the symmetric powers of `Ω = i^*Ω_{𝒪/A}`, as presheaves of `B`-modules on the
@@ -1411,12 +1411,12 @@ small model of the polynomial site. This is the identification the `E₁`-page o
 spectral sequence rests on in the proof of [Stacks, Tag 08RF].
 
 No hypothesis on `A → B` is needed. -/
-def smallPolynomialAugmentationGradedSymmetricPowerIso (n : ℕ) :
-    smallPolynomialAugmentationGraded A B κ n ≅
-      Stacks.ChaoticSite.symmetricPowerDiagram (smallBoundedPolynomialSite A B κ) (B : Type u)
-        (smallPolynomialCotangentModulePresheaf A B κ) n :=
-  (smallPolynomialAugmentationSymMulIso A B κ n).symm ≪≫
-    (Stacks.symPowDiagramMapIso (smallPolynomialCotangentGradedIso A B κ) n).symm
+def _root_.Stacks.CommAlgCat.smallPolynomialAugmentationGradedSymmetricPowerIso (n : ℕ) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationGraded A B κ n ≅
+      Stacks.ChaoticSite.symmetricPowerDiagram (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ) (B : Type u)
+        (Stacks.CommAlgCat.smallPolynomialCotangentModulePresheaf A B κ) n :=
+  (Stacks.CommAlgCat.smallPolynomialAugmentationSymMulIso A B κ n).symm ≪≫
+    (Stacks.symPowDiagramMapIso (Stacks.CommAlgCat.smallPolynomialCotangentGradedIso A B κ) n).symm
 
 /-! ### The short exact sequence `0 → 𝒦ⁿ⁺¹ → 𝒦ⁿ → Sym^n_{B̲}(Ω) → 0` -/
 
@@ -1424,38 +1424,38 @@ def smallPolynomialAugmentationGradedSymmetricPowerIso (n : ℕ) :
 /-- **The short complex `𝒦ⁿ⁺¹ → 𝒦ⁿ → Sym^n_{B̲}(Ω)`** of presheaves of `B`-modules: the inclusion
 of the next step of the augmentation filtration, followed by the projection onto the graded piece
 read through `CommAlgCat.smallPolynomialAugmentationGradedSymmetricPowerIso`. -/
-def smallPolynomialAugmentationSymmetricPowerShortComplex (n : ℕ) :
-    ShortComplex ((smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ ModuleCat.{u} (B : Type u)) :=
-  ShortComplex.mk (smallPolynomialAugmentationIdealPowIncl A B κ n)
-    (smallPolynomialAugmentationGradedπ A B κ n ≫
-      (smallPolynomialAugmentationGradedSymmetricPowerIso A B κ n).hom)
-    (by rw [← Category.assoc, smallPolynomialAugmentationIdealPowIncl_comp_gradedπ, zero_comp])
+def _root_.Stacks.CommAlgCat.smallPolynomialAugmentationSymmetricPowerShortComplex (n : ℕ) :
+    ShortComplex ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ ModuleCat.{u} (B : Type u)) :=
+  ShortComplex.mk (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowIncl A B κ n)
+    (Stacks.CommAlgCat.smallPolynomialAugmentationGradedπ A B κ n ≫
+      (Stacks.CommAlgCat.smallPolynomialAugmentationGradedSymmetricPowerIso A B κ n).hom)
+    (by rw [← Category.assoc, Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowIncl_comp_gradedπ, zero_comp])
 
 /-- **`0 → 𝒦ⁿ⁺¹ → 𝒦ⁿ → Sym^n_{B̲}(Ω) → 0` is exact.** Exactness of a sequence of presheaves of
 modules is objectwise; over an object the first map is the inclusion of one submodule of the
 sections of `Ō` into another, and the second is the projection onto the quotient, whose kernel is
 exactly the first submodule (`CommAlgCat.ker_smallPolynomialAugmentationGradedπ`), composed with
 an isomorphism. -/
-lemma smallPolynomialAugmentationSymmetricPowerShortComplex_shortExact (n : ℕ) :
-    (smallPolynomialAugmentationSymmetricPowerShortComplex A B κ n).ShortExact :=
-  ShortComplex.shortExact_of_app _ fun X => by
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationSymmetricPowerShortComplex_shortExact (n : ℕ) :
+    (Stacks.CommAlgCat.smallPolynomialAugmentationSymmetricPowerShortComplex A B κ n).ShortExact :=
+  Stacks.CategoryTheory.ShortComplex.shortExact_of_app _ fun X => by
     have hbij : Function.Bijective
-        (((smallPolynomialAugmentationGradedSymmetricPowerIso A B κ n).app X).hom) :=
+        (((Stacks.CommAlgCat.smallPolynomialAugmentationGradedSymmetricPowerIso A B κ n).app X).hom) :=
       (ConcreteCategory.isIso_iff_bijective _).1 inferInstance
     refine ShortComplex.ShortExact.mk' ((ShortComplex.moduleCat_exact_iff _).2 ?_) ?_ ?_
     · intro x₂ hx₂
-      have h1 : (smallPolynomialAugmentationGradedπ A B κ n).app X x₂ = 0 :=
+      have h1 : (Stacks.CommAlgCat.smallPolynomialAugmentationGradedπ A B κ n).app X x₂ = 0 :=
         hbij.1 (hx₂.trans (map_zero _).symm)
       have hker : x₂ ∈ LinearMap.ker
-          ((smallPolynomialAugmentationGradedπ A B κ n).app X).hom := h1
-      rw [ker_smallPolynomialAugmentationGradedπ] at hker
-      exact ⟨⟨(smallPolynomialAugmentationIdealPowSubmodule A B κ n X).subtype x₂,
+          ((Stacks.CommAlgCat.smallPolynomialAugmentationGradedπ A B κ n).app X).hom := h1
+      rw [Stacks.CommAlgCat.ker_smallPolynomialAugmentationGradedπ] at hker
+      exact ⟨⟨(Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ n X).subtype x₂,
         Submodule.mem_comap.1 hker⟩, rfl⟩
     · rw [ModuleCat.mono_iff_injective]
       exact Submodule.inclusion_injective
-        (smallPolynomialAugmentationIdealPowSubmodule_antitone A B κ (Nat.le_succ n) X)
+        (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule_antitone A B κ (Nat.le_succ n) X)
     · rw [ModuleCat.epi_iff_surjective]
-      exact hbij.2.comp (surjective_smallPolynomialAugmentationGradedπ A B κ n X)
+      exact hbij.2.comp (Stacks.CommAlgCat.surjective_smallPolynomialAugmentationGradedπ A B κ n X)
 
 end CommAlgCat
 

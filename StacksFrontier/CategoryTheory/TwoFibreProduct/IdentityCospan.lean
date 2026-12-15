@@ -37,11 +37,13 @@ the comparison into this one is the second leg of `Z` itself.
 * [Stacks Project, Tag 003Q](https://stacks.math.columbia.edu/tag/003Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Bicategory
+open scoped _root_.CategoryTheory.Bicategory
 
 universe w v u
 
@@ -88,13 +90,13 @@ theorem rel_toIdCospan {g : y ⟶ z} {Z : TwoCommSq (𝟙 z) g}
         (F.hom ◁ ((ρ_ g).hom ≫ (λ_ g).inv))) ≫
           ((α_ F.hom (𝟙 y) g).inv ≫ (F.isoSnd.inv ▷ g)) := by
     rw [← hc]
-    simp [← comp_whiskerRight]
+    simp [← Bicategory.comp_whiskerRight]
   refine ⟨(ρ_ F.hom).symm ≪≫ F.isoSnd.symm, ?_, ?_⟩
   · change F.isoFst.hom ≫ (((ρ_ F.hom).inv ≫ F.isoSnd.inv) ▷ g) = (ρ_ Z.fst).inv ≫ Z.iso.hom
     rw [hZ]
     bicategory
   · change F.isoSnd.hom ≫ (((ρ_ F.hom).inv ≫ F.isoSnd.inv) ▷ (𝟙 y)) = (ρ_ Z.snd).inv
-    simp [whiskerRight_id]
+    simp [Bicategory.whiskerRight_id]
 
 /-- The square `CategoryTheory.Bicategory.TwoCommSq.idCospan g` is a 2-fibre product of the
 cospan `(𝟙 z, g)`. -/
@@ -107,3 +109,4 @@ noncomputable def isTwoFibreProduct_idCospan (g : y ⟶ z) :
 end CategoryTheory.Bicategory
 
 end
+end Stacks

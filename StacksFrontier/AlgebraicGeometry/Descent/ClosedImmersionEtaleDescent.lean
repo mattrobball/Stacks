@@ -45,15 +45,17 @@ cofinality.
 * [Stacks Project, Tag 03I2](https://stacks.math.columbia.edu/tag/03I2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The source of a monomorphism into an object of the big fppf site of `S` is an object of
 that site.** The size cutoff of the site is closed under powersets, so
@@ -64,7 +66,7 @@ This is the closed- and locally-closed-subscheme analogue of
 `AlgebraicGeometry.exists_restrict_bigFppfOver`, and unlike that statement it returns the given
 morphism of schemes on the nose rather than only its image, which is what a subobject which is
 not determined by its image needs. -/
-theorem exists_mono_bigFppfOver (X : BigFppfOver B S hS) {Z : Scheme.{u}}
+theorem exists_mono_bigFppfOver (X : BigFppfOver B S hS) {Z : AlgebraicGeometry.Scheme.{u}}
     (j : Z ⟶ (BigFppfOver.toScheme B S hS).obj X) (hj : Mono j) :
     ∃ (Y : BigFppfOver B S hS) (g : Y ⟶ X)
       (ε : (BigFppfOver.toScheme B S hS).obj Y ≅ Z),
@@ -79,11 +81,11 @@ theorem exists_mono_bigFppfOver (X : BigFppfOver B S hS) {Z : Scheme.{u}}
 `Spec.map g.appTop` whenever it is carried by a morphism `g` of affine schemes: the two differ by
 the canonical isomorphisms `AlgebraicGeometry.Scheme.isoSpec`, by
 `AlgebraicGeometry.Scheme.isoSpec_hom_naturality`. -/
-theorem property_specMap_appTop {P : MorphismProperty Scheme.{u}} [P.RespectsIso]
-    {V W : Scheme.{u}} [IsAffine V] [IsAffine W] (g : V ⟶ W) (hg : P g) :
-    P (Spec.map g.appTop) := by
-  rw [show Spec.map g.appTop = V.isoSpec.inv ≫ g ≫ W.isoSpec.hom from
-    (Iso.eq_inv_comp _).2 (Scheme.isoSpec_hom_naturality g)]
+theorem property_specMap_appTop {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [P.RespectsIso]
+    {V W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine V] [AlgebraicGeometry.IsAffine W] (g : V ⟶ W) (hg : P g) :
+    P (AlgebraicGeometry.Spec.map g.appTop) := by
+  rw [show AlgebraicGeometry.Spec.map g.appTop = V.isoSpec.inv ≫ g ≫ W.isoSpec.hom from
+    (Iso.eq_inv_comp _).2 (AlgebraicGeometry.Scheme.isoSpec_hom_naturality g)]
   exact MorphismProperty.RespectsIso.precomp _ _ _
     (MorphismProperty.RespectsIso.postcomp _ _ _ hg)
 
@@ -104,10 +106,10 @@ theorem isAlgebraicSpace_and_isClosedImmersion_of_surjectiveEtaleChart
     (hY : IsAlgebraicSpace B S hS Y)
     {U : BigFppfOver B S hS} {g : yoneda.obj U ⟶ Y}
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) g)
     (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) g)
     (hV : IsClosedImmersion B S hS (pullback.snd f g)) :
     IsAlgebraicSpace B S hS X ∧ IsClosedImmersion B S hS f :=
@@ -121,3 +123,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

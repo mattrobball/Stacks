@@ -19,6 +19,7 @@ Let `K` be a field, `L` a finite-dimensional `K`-algebra and `R` a subring of `K
 
 @[expose] public section
 
+namespace Stacks
 open Polynomial
 
 /-- Over a field `K`, the trace of a finite-dimensional `K`-algebra `L` carries an element
@@ -58,3 +59,4 @@ theorem Algebra.isIntegral_trace_of_finiteDimensional
       exact ⟨p, hp, hmem⟩
     rw [← isIntegral_algebraMap_iff (B := C), ← hMtrace, Matrix.trace_eq_sum_roots_charpoly]
     exact IsIntegral.multiset_sum hroot
+end Stacks

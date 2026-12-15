@@ -38,7 +38,8 @@ a root extension.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Stacks
+open CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -55,8 +56,9 @@ of finite type and this is [Stacks, Tag 000R] (9)(b).
 No hypothesis on `p` is needed; in particular the quadratic unit extension
 `X ^ 2 - C b * X + 1` of [Stacks, Tag 06V5] is covered. -/
 public theorem size_lt_of_spec_adjoinRoot (R : Type u) [CommRing R] (p : Polynomial R)
-    (hR : (Spec (CommRingCat.of R)).size < κ) :
-    (Spec (CommRingCat.of (AdjoinRoot p))).size < κ :=
-  Scheme.size_Spec_lt_of_finiteType hκ hsl R (AdjoinRoot p) hR
+    (hR : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of R))) < κ) :
+    (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of (AdjoinRoot p)))) < κ :=
+  AlgebraicGeometry.Scheme.size_Spec_lt_of_finiteType hκ hsl R (AdjoinRoot p) hR
 
 end AdequateFunctor
+end Stacks

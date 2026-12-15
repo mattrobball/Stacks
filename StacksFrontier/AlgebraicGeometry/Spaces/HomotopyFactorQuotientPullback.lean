@@ -48,19 +48,21 @@ sheaves of modules it unfolds the construction of an inverse image, and elaborat
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtale_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y Z : AlgebraicSpaces B S hS}
 
 /-- **The contraction `g^* ⋙ f^* ≅ k^*` on homotopy categories, read backwards at the image of a
@@ -80,3 +82,4 @@ theorem smallEtalePullbackMapHomotopyFactorIso_inv_app_quotient (f : X ⟶ Y) (g
 end AlgebraicGeometry.Space
 
 end
+end Stacks

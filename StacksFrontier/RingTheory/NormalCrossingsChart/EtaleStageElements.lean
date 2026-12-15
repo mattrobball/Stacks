@@ -30,9 +30,10 @@ their naturality in the second variable, which is checked on pure tensors.
 * [Stacks Project, Tag 04GP](https://stacks.math.columbia.edu/tag/04GP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -70,3 +71,4 @@ public theorem exists_etale_algHom_forall_eq {C Λ : Type u} [CommRing C] [CommR
 end StacksDraft
 
 end
+end Stacks

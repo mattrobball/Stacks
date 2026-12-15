@@ -100,14 +100,14 @@ namespace HasRingHomProperty
 
 This is Mathlib's own instance, restated as a theorem so that it can be supplied as a *term*:
 instance resolution does not find it at a concrete property such as `@Flat`. -/
-theorem isZariskiLocalAtTarget (P : MorphismProperty Scheme.{u}) {Q}
+theorem _root_.Stacks.AlgebraicGeometry.HasRingHomProperty.isZariskiLocalAtTarget (P : MorphismProperty Scheme.{u}) {Q}
     [HasRingHomProperty P Q] : IsZariskiLocalAtTarget P := inferInstance
 
 variable {P : MorphismProperty Scheme.{u}} {Q} [HasRingHomProperty P Q]
 
 /-- If the ring map on sections over an open `W` whose preimage and whose own total space are
 affine has `Q`, then the restriction of `f` to `W` has `P`. -/
-theorem of_app_morphismRestrict (f : X ⟶ Y) (W : Y.Opens) [IsAffine W.toScheme]
+theorem _root_.Stacks.AlgebraicGeometry.HasRingHomProperty.of_app_morphismRestrict (f : X ⟶ Y) (W : Y.Opens) [IsAffine W.toScheme]
     [IsAffine (f ⁻¹ᵁ W).toScheme] (h : Q (f.app W).hom) : P (f ∣_ W) := by
   rw [HasRingHomProperty.iff_of_isAffine (P := P) (Q := Q), Scheme.Hom.appTop,
     morphismRestrict_app']
@@ -117,16 +117,16 @@ theorem of_app_morphismRestrict (f : X ⟶ Y) (W : Y.Opens) [IsAffine W.toScheme
 
 /-- The variant of `AlgebraicGeometry.HasRingHomProperty.of_app_morphismRestrict` whose
 hypothesis is about an open `V` of the source that is merely *equal* to the preimage of `W`. -/
-theorem of_appLE_morphismRestrict (f : X ⟶ Y) (W : Y.Opens) [IsAffine W.toScheme]
+theorem _root_.Stacks.AlgebraicGeometry.HasRingHomProperty.of_appLE_morphismRestrict (f : X ⟶ Y) (W : Y.Opens) [IsAffine W.toScheme]
     [IsAffine (f ⁻¹ᵁ W).toScheme] {V : X.Opens} (hV : V = f ⁻¹ᵁ W) (e : V ≤ f ⁻¹ᵁ W)
     (h : Q (f.appLE W V e).hom) : P (f ∣_ W) := by
-  refine of_app_morphismRestrict f W ?_
+  refine Stacks.AlgebraicGeometry.HasRingHomProperty.of_app_morphismRestrict f W ?_
   rw [← Scheme.Hom.appLE_eq_app]
   exact (Scheme.Hom.appLE_congr f e rfl hV fun g => Q g.hom).mp h
 
 /-- If `Q` holds for the map of away localizations at `r : Γ(Y, U)` induced by `f` on an affine
 open `U` with affine preimage, then `P` holds for the restriction of `f` to `Y.basicOpen r`. -/
-theorem of_away_map (f : X ⟶ Y) {U : Y.Opens} (hU : IsAffineOpen U)
+theorem _root_.Stacks.AlgebraicGeometry.HasRingHomProperty.of_away_map (f : X ⟶ Y) {U : Y.Opens} (hU : IsAffineOpen U)
     (hV : IsAffineOpen (f ⁻¹ᵁ U)) (r : Γ(Y, U))
     (h : let e : f ⁻¹ᵁ U ≤ f ⁻¹ᵁ U := le_rfl
          let _ := hU.isLocalization_basicOpen r
@@ -141,7 +141,7 @@ theorem of_away_map (f : X ⟶ Y) {U : Y.Opens} (hU : IsAffineOpen U)
     rw [Scheme.preimage_basicOpen, Scheme.Hom.appLE_eq_app]
   have : IsAffine (Y.basicOpen r).toScheme := hU.basicOpen r
   have : IsAffine (f ⁻¹ᵁ Y.basicOpen r).toScheme := hpre ▸ hV.basicOpen _
-  refine of_appLE_morphismRestrict f (Y.basicOpen r) hpre (le_of_eq hpre) ?_
+  refine Stacks.AlgebraicGeometry.HasRingHomProperty.of_appLE_morphismRestrict f (Y.basicOpen r) hpre (le_of_eq hpre) ?_
   rwa [hU.appLE_eq_away_map f hV e r]
 
 end HasRingHomProperty
@@ -150,7 +150,7 @@ namespace IsZariskiLocalAtTarget
 
 /-- A property local at the target holds for the restriction of `f` to `U` as soon as it holds
 for the restrictions to a family of opens contained in `U` which covers `U`. -/
-theorem of_le_iSup {P : MorphismProperty Scheme.{u}} [IsZariskiLocalAtTarget P] {f : X ⟶ Y}
+theorem _root_.Stacks.AlgebraicGeometry.IsZariskiLocalAtTarget.of_le_iSup {P : MorphismProperty Scheme.{u}} [IsZariskiLocalAtTarget P] {f : X ⟶ Y}
     {U : Y.Opens} {ι : Type*} (V : ι → Y.Opens) (hVU : ∀ i, V i ≤ U) (hU : U ≤ ⨆ i, V i)
     (h : ∀ i, P (f ∣_ V i)) : P (f ∣_ U) := by
   refine IsZariskiLocalAtTarget.of_forall_exists_morphismRestrict fun x => ?_
@@ -169,7 +169,7 @@ end AlgebraicGeometry
 
 namespace Stacks.GenericFlatness
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 variable {X Y : Scheme.{u}}
 
@@ -202,11 +202,11 @@ private theorem flat_and_locallyOfFinitePresentation_iSup {ι : Type*} (f : X �
     (V : ι → Y.Opens) (hflat : ∀ i, Flat (f ∣_ V i))
     (hfp : ∀ i, LocallyOfFinitePresentation (f ∣_ V i)) :
     Flat (f ∣_ ⨆ i, V i) ∧ LocallyOfFinitePresentation (f ∣_ ⨆ i, V i) := by
-  have hzf := HasRingHomProperty.isZariskiLocalAtTarget @Flat (Q := RingHom.Flat)
-  have hzp := HasRingHomProperty.isZariskiLocalAtTarget @LocallyOfFinitePresentation
+  have hzf := AlgebraicGeometry.HasRingHomProperty.isZariskiLocalAtTarget @Flat (Q := RingHom.Flat)
+  have hzp := AlgebraicGeometry.HasRingHomProperty.isZariskiLocalAtTarget @LocallyOfFinitePresentation
     (Q := RingHom.FinitePresentation)
-  exact ⟨IsZariskiLocalAtTarget.of_le_iSup V (le_iSup V) le_rfl hflat,
-    IsZariskiLocalAtTarget.of_le_iSup V (le_iSup V) le_rfl hfp⟩
+  exact ⟨AlgebraicGeometry.IsZariskiLocalAtTarget.of_le_iSup V (le_iSup V) le_rfl hflat,
+    AlgebraicGeometry.IsZariskiLocalAtTarget.of_le_iSup V (le_iSup V) le_rfl hfp⟩
 
 /-- The assembly step of the chart-level statement: a set `T` of sections over an affine open `U`
 whose basic opens carry flatness and finite presentation, and whose basic opens in
@@ -238,7 +238,7 @@ theorem exists_subset_closure_flat_of_isAffineOpen' (f : X ⟶ Y) {U : Y.Opens}
 /-- **The chart-level case `ℱ = 𝒪_X` of Stacks 052B.** Over an affine open `U` of a reduced base
 whose preimage under a morphism locally of finite type is affine, there is an open `U' ≤ U`, dense
 in `U`, over which the morphism is flat and locally of finite presentation. -/
-theorem exists_subset_closure_flat_of_isAffineOpen (f : X ⟶ Y) [IsReduced Y]
+theorem exists_subset_closure_flat_of_isAffineOpen (f : X ⟶ Y) [AlgebraicGeometry.IsReduced Y]
     [LocallyOfFiniteType f] {U : Y.Opens} (hU : IsAffineOpen U)
     (hV : IsAffineOpen (f ⁻¹ᵁ U)) :
     ∃ U' : Y.Opens, U' ≤ U ∧ (U : Set Y) ⊆ closure (U' : Set Y) ∧
@@ -262,8 +262,8 @@ theorem exists_subset_closure_flat_of_isAffineOpen (f : X ⟶ Y) [IsReduced Y]
         RingHom.algebraMap_toAlgebra, ← CommRingCat.hom_comp, Scheme.Hom.appLE_map]
     obtain ⟨hflat, hfpr⟩ := flat_and_finitePresentation_away_map r Γ(Y, Y.basicOpen r)
       Γ(X, X.basicOpen (f.appLE U (f ⁻¹ᵁ U) e r)) hr
-    exact ⟨HasRingHomProperty.of_away_map f hU hV r hflat,
-      HasRingHomProperty.of_away_map f hU hV r hfpr⟩
+    exact ⟨AlgebraicGeometry.HasRingHomProperty.of_away_map f hU hV r hflat,
+      AlgebraicGeometry.HasRingHomProperty.of_away_map f hU hV r hfpr⟩
   obtain ⟨W, -, hWdense, hW⟩ := Algebra.exists_isOpen_dense_isFinitePresentationFreeAway
     (R := Γ(Y, U)) (S := Γ(X, f ⁻¹ᵁ U)) (M := Γ(X, f ⁻¹ᵁ U))
   refine exists_subset_closure_flat_of_isAffineOpen' f hU
@@ -279,7 +279,7 @@ the base.
 
 The general statement of Stacks 052B additionally covers a finite type module and a non-affine
 source; see the implementation notes of this file. -/
-theorem exists_dense_flat (f : X ⟶ Y) [IsAffineHom f] [IsReduced Y] [LocallyOfFiniteType f] :
+theorem exists_dense_flat (f : X ⟶ Y) [IsAffineHom f] [AlgebraicGeometry.IsReduced Y] [LocallyOfFiniteType f] :
     ∃ U : Y.Opens, Dense (U : Set Y) ∧ Flat (f ∣_ U) ∧ LocallyOfFinitePresentation (f ∣_ U) := by
   choose U' hle hcl hflat hfp using fun V : Y.affineOpens =>
     exists_subset_closure_flat_of_isAffineOpen f V.property (V.property.preimage f)

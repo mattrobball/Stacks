@@ -56,9 +56,10 @@ equivalence of Stacks 0D7I for sheaves of sets; no declaration in this file carr
 * [Stacks Project, Tag 09WF](https://stacks.math.columbia.edu/tag/09WF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped Simplicial
 
 universe u
@@ -370,3 +371,4 @@ instance cartesianPairFunctor_full : S.cartesianPairFunctor.Full where
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

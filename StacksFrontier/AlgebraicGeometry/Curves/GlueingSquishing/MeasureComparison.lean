@@ -168,7 +168,7 @@ This is the clause `μ q < μ f` of the splitting hypothesis `hsplit` of
 by `Stacks.GlueSquishFactor.exists_isFinite_subalg_mem_supp_cokernel_both`. -/
 theorem sumSheafMultiplicity_cokernel_structureUnitHom_relativeSpecToBase_lt {k : Type u}
     [Field k] {X' X : Scheme.{u}} (f : X' ⟶ X) (π : X ⟶ Spec (.of k)) [LocallyOfFiniteType π]
-    (hcoh : (cokernel (structureUnitHom f)).IsCoherent) (U : X.Opens) [IsIso (f ∣_ U)]
+    (hcoh : (Root.SheafOfModules.IsCoherent (cokernel (structureUnitHom f)))) (U : X.Opens) [IsIso (f ∣_ U)]
     (hUfin : Set.Finite ((U : Set X)ᶜ)) (hmono : Mono (pushforwardAlgebra f).hom)
     (C : AlgebraSheaf.Subalg (pushforwardAlgebra f))
     [AlgebraSheaf.IsQuasicoherent (AlgebraSheaf.Subalg.toAlgebraSheaf C)] {x₀ : X}
@@ -311,7 +311,7 @@ is needed: the second bad point does the work the branch did. So a splitting of
 branch of the dichotomy is needed only when it has exactly one. -/
 theorem exists_isFinite_subalg_mem_supp_cokernel_both_of_ne {X' X : Scheme.{u}} (f : X' ⟶ X)
     [IsFinite f] [IsLocallyNoetherian X] [AlgebraSheaf.IsQuasicoherent (pushforwardAlgebra f)]
-    [(AlgebraSheaf.underlyingModule (pushforwardAlgebra f) : X.Modules).IsCoherent]
+    [(Root.SheafOfModules.IsCoherent (AlgebraSheaf.underlyingModule (pushforwardAlgebra f) : X.Modules))]
     (hmono : Mono (pushforwardAlgebra f).hom) {x y : X} (hxy : x ≠ y)
     (hcly : IsClosed ({y} : Set X))
     (hbadx : letI : Algebra (X.presheaf.stalk x) ((f.base _* X'.presheaf).stalk x) :=

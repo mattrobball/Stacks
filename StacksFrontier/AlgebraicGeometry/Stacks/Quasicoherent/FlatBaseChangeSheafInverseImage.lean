@@ -70,13 +70,15 @@ decided on the arguments. No statement depends on the attribute.
 * [Stacks Project, Tag 075D](https://stacks.math.columbia.edu/tag/075D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w v' w' m
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type*} [Category C] {D : Type*} [Category D] {F : C ⥤ D}
   {R : Dᵒᵖ ⥤ RingCat.{u}} {S : Cᵒᵖ ⥤ RingCat.{u}}
@@ -94,9 +96,9 @@ modules, whose right adjoints start from sheaves. -/
 theorem isIso_homEquiv_symm_iff_of_pushforward_eq_comp {φ ψ : S ⟶ F.op ⋙ R} (hφψ : φ = ψ)
     {D' : Type*} [Category D'] (G : D' ⥤ PresheafOfModules.{m} R)
     {L₁ L₂ : PresheafOfModules.{m} S ⥤ D'}
-    (adj₁ : L₁ ⊣ G ⋙ pushforward.{m} φ) (adj₂ : L₂ ⊣ G ⋙ pushforward.{m} ψ)
+    (adj₁ : L₁ ⊣ G ⋙ _root_.PresheafOfModules.pushforward.{m} φ) (adj₂ : L₂ ⊣ G ⋙ _root_.PresheafOfModules.pushforward.{m} ψ)
     {M : PresheafOfModules.{m} S} {N : D'}
-    (w : M ⟶ (pushforward.{m} φ).obj (G.obj N)) (w' : M ⟶ (pushforward.{m} ψ).obj (G.obj N))
+    (w : M ⟶ (_root_.PresheafOfModules.pushforward.{m} φ).obj (G.obj N)) (w' : M ⟶ (_root_.PresheafOfModules.pushforward.{m} ψ).obj (G.obj N))
     (hw : ∀ (X : C) (t : M.obj (Opposite.op X)),
       w.app (Opposite.op X) t = w'.app (Opposite.op X) t) :
     IsIso ((adj₁.homEquiv M N).symm w) ↔ IsIso ((adj₂.homEquiv M N).symm w') := by
@@ -104,7 +106,7 @@ theorem isIso_homEquiv_symm_iff_of_pushforward_eq_comp {φ ψ : S ⟶ F.op ⋙ R
   obtain rfl : w = w' := by
     refine PresheafOfModules.hom_ext fun X => ?_
     exact ModuleCat.hom_ext (LinearMap.ext (hw X.unop))
-  exact Adjunction.isIso_homEquiv_symm_iff_of_rightAdjointEq adj₁ adj₂ w
+  exact CategoryTheory.Adjunction.isIso_homEquiv_symm_iff_of_rightAdjointEq adj₁ adj₂ w
 
 end PresheafOfModules
 
@@ -114,7 +116,7 @@ variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p)
 
 /-- `Stacks.CategoryTheory.homEquiv_symm_comp_apply` with the morphism typed into
@@ -134,7 +136,7 @@ theorem isIso_homEquiv_symm_iff_of_conj {C D : Type*} [Category C] [Category D]
     (β : Y₁ ≅ Y₂) (u : X₁ ⟶ R.obj Y₁) :
     IsIso ((adj.homEquiv X₁ Y₁).symm u) ↔
       IsIso ((adj.homEquiv X₂ Y₂).symm (α.inv ≫ u ≫ R.map β.hom)) :=
-  Adjunction.isIso_homEquiv_symm_iff_of_isoSquare adj α β u _ (by simp)
+  CategoryTheory.Adjunction.isIso_homEquiv_symm_iff_of_isoSquare adj α β u _ (by simp)
 
 variable [UnivLE.{u, m}]
 
@@ -204,7 +206,7 @@ theorem isIso_restrictSheafPullbackComparison_modulePullback_iff
           (etaleTopology_le_topology B)).obj F)) ↔
       IsIso (restrictSheafPullbackComparison B E h S hS q hq (f.map φ) F) := by
   subst hf
-  have hf' : (f ⋙ q).IsFibredOneMorphism q f := hq.isFibredOneMorphism rfl
+  have hf' : (CategoryTheory.Functor.IsFibredOneMorphism (f ⋙ q) q f) := hq.isFibredOneMorphism rfl
   have hcmp := smallEtaleStructureComparison_eq_of_comp B E h S hS (etaleTopology B)
     (etaleTopology_le_topology B) q hq f hp φ
   have hGs : Presheaf.IsSheaf (associatedTopology B S hS (f ⋙ q) (etaleTopology B))
@@ -280,3 +282,4 @@ theorem hasFlatBaseChangePropertySheaf_modulePullback
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

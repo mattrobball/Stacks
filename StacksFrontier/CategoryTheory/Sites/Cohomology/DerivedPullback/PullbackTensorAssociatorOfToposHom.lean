@@ -65,7 +65,7 @@ attribute [local instance]
 
 section Routes
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -219,7 +219,7 @@ section AbstractBridges
 attribute [local instance] monoidalModules symmetricModules
   monoidalPreadditiveModules monoidalClosedModules hasTensorModules monoidalComplexes
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -312,7 +312,7 @@ end AbstractBridges
 
 section Models
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -611,7 +611,7 @@ theorem derivedPullbackTensorIso_hom_app_comp_comparisonPair_left
     (hfL : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.O) (L.X i))
     (hfM : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.O) (M.X i)) :
     ModelIdentificationLeft f K L M hK hL hM hfK hfL hfM :=
-  bifunctor_comparison_model_comp_left (uncurriedDerivedTensor Y) (uncurriedDerivedTensor X)
+  CategoryTheory.bifunctor_comparison_model_comp_left (uncurriedDerivedTensor Y) (uncurriedDerivedTensor X)
     (derivedPullbackTensorIso f).hom
     (derivedPullbackTensorIso_hom_app_comp_comparisonPair f
       ((Stacks.Cohomology.DerivedPullbackTensor.totalComplexPair
@@ -672,7 +672,7 @@ theorem derivedPullbackTensorIso_hom_app_comp_comparisonPair_right
     (hfL : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.O) (L.X i))
     (hfM : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.O) (M.X i)) :
     ModelIdentificationRight f K L M hK hL hM hfK hfL hfM :=
-  bifunctor_comparison_model_comp_right (uncurriedDerivedTensor Y) (uncurriedDerivedTensor X)
+  CategoryTheory.bifunctor_comparison_model_comp_right (uncurriedDerivedTensor Y) (uncurriedDerivedTensor X)
     (derivedPullbackTensorIso f).hom
     (derivedPullbackTensorIso_hom_app_comp_comparisonPair f K
       ((Stacks.Cohomology.DerivedPullbackTensor.totalComplexPair
@@ -785,7 +785,7 @@ def AssocLaws
     (hfL : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.O) (L.X i))
     (hfM : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.O) (M.X i)) :
     Prop :=
-  AssocModelLaws (derivedPullback f) (uncurriedDerivedTensor Y) (uncurriedDerivedTensor X)
+  CategoryTheory.AssocModelLaws (derivedPullback f) (uncurriedDerivedTensor Y) (uncurriedDerivedTensor X)
     (canonicalAssociatorHom Y.O (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)
       (DerivedCategory.Q.obj M))
     (canonicalAssociatorHom X.O (DerivedCategory.Q.obj ((pullbackComplex f).obj K))
@@ -862,7 +862,7 @@ def AssocPairs
     (hfL : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.O) (L.X i))
     (hfM : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.O) (M.X i)) :
     Prop :=
-  AssocModelPairs (derivedPullback f) (uncurriedDerivedTensor Y) (uncurriedDerivedTensor X)
+  CategoryTheory.AssocModelPairs (derivedPullback f) (uncurriedDerivedTensor Y) (uncurriedDerivedTensor X)
     (derivedPullbackTensorIso f).hom
     (pullbackComparisonQ f K) (pullbackComparisonQ f L) (pullbackComparisonQ f M)
     (comparisonPair Y K L hK hL) (comparisonPair Y L M hL hM)
@@ -898,7 +898,7 @@ def AssocTripleLeft
     (hfL : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.O) (L.X i))
     (hfM : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.O) (M.X i)) :
     Prop :=
-  AssocModelTripleLeft (derivedPullback f) (uncurriedDerivedTensor Y) (uncurriedDerivedTensor X)
+  CategoryTheory.AssocModelTripleLeft (derivedPullback f) (uncurriedDerivedTensor Y) (uncurriedDerivedTensor X)
     (derivedPullbackTensorIso f).hom
     (pullbackComparisonQ f M)
     (comparisonPair Y
@@ -942,7 +942,7 @@ def AssocTripleRight
     (hfL : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.O) (L.X i))
     (hfM : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.O) (M.X i)) :
     Prop :=
-  AssocModelTripleRight (derivedPullback f) (uncurriedDerivedTensor Y) (uncurriedDerivedTensor X)
+  CategoryTheory.AssocModelTripleRight (derivedPullback f) (uncurriedDerivedTensor Y) (uncurriedDerivedTensor X)
     (derivedPullbackTensorIso f).hom
     (pullbackComparisonQ f K)
     (comparisonPair Y K
@@ -980,7 +980,7 @@ total tensor complexes upstairs with the one downstairs. -/
 def AssocLink
     (K L M : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ) :
     Prop :=
-  AssocModelLink (derivedPullback f)
+  CategoryTheory.AssocModelLink (derivedPullback f)
     (DerivedCategory.Q.map (complexAssociatorPair Y K L M))
     (DerivedCategory.Q.map (complexAssociatorPair X ((pullbackComplex f).obj K)
       ((pullbackComplex f).obj L) ((pullbackComplex f).obj M)))
@@ -1014,7 +1014,7 @@ theorem derivedPullbackTensorIso_associator_app_of_kFlat
   have hK' := (Stacks.SheafOfModules.KFlat.kFlat_iff_kFlatBifunctor Y.O K).mpr hK
   have hL' := (Stacks.SheafOfModules.KFlat.kFlat_iff_kFlatBifunctor Y.O L).mpr hL
   have hM' := (Stacks.SheafOfModules.KFlat.kFlat_iff_kFlatBifunctor Y.O M).mpr hM
-  bifunctor_comparison_assoc_of_bundles
+  CategoryTheory.bifunctor_comparison_assoc_of_bundles
     (mono_modelCorner f K L M hK' hL' hM' hfK hfL hfM)
     (assocModelLaws f K L M hK' hL' hM' hfK hfL hfM)
     (assocModelPairs f K L M hK' hL' hM' hfK hfL hfM)
@@ -1028,7 +1028,7 @@ end Models
 
 section Law
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]

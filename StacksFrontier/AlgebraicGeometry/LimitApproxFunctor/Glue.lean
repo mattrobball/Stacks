@@ -103,21 +103,23 @@ not proved, and no tag attribute is attached to anything in this file.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 section Points
 
-variable {W X Y : Scheme.{u}} (f : W ⟶ X) (g : W ⟶ Y) [IsOpenImmersion f] [IsOpenImmersion g]
+variable {W X Y : AlgebraicGeometry.Scheme.{u}} (f : W ⟶ X) (g : W ⟶ Y) [AlgebraicGeometry.IsOpenImmersion f] [AlgebraicGeometry.IsOpenImmersion g]
 
 /-- A point of the first leg of a glueing is a point of the second leg exactly when both come
 from one point of the common open subscheme. -/
 lemma gluePairInl_eq_gluePairInr_iff {p : X} {q : Y} :
     gluePairInl f g p = gluePairInr f g q ↔ ∃ z : W, f z = p ∧ g z = q := by
-  rw [IsLocallyDirected.ι_eq_ι_iff]
+  rw [AlgebraicGeometry.Scheme.IsLocallyDirected.ι_eq_ι_iff]
   constructor
   · rintro ⟨k, fi, fj, z, hzi, hzj⟩
     cases fi <;> cases fj
@@ -130,8 +132,8 @@ end Points
 
 section Map
 
-variable {W X Y W' X' Y' : Scheme.{u}} {f : W ⟶ X} {g : W ⟶ Y} {f' : W' ⟶ X'} {g' : W' ⟶ Y'}
-  [IsOpenImmersion f] [IsOpenImmersion g] [IsOpenImmersion f'] [IsOpenImmersion g']
+variable {W X Y W' X' Y' : AlgebraicGeometry.Scheme.{u}} {f : W ⟶ X} {g : W ⟶ Y} {f' : W' ⟶ X'} {g' : W' ⟶ Y'}
+  [AlgebraicGeometry.IsOpenImmersion f] [AlgebraicGeometry.IsOpenImmersion g] [AlgebraicGeometry.IsOpenImmersion f'] [AlgebraicGeometry.IsOpenImmersion g']
   (w : W ⟶ W') (x : X ⟶ X') (y : Y ⟶ Y')
 
 /-- The morphism of glueings induced by a triple of morphisms commuting with the two pairs of
@@ -159,19 +161,19 @@ lemma gluePairInr_gluePairMap :
 of `x p`. -/
 lemma gluePairInl_gluePairMap_apply (p : X) :
     gluePairMap w x y hx hy (gluePairInl f g p) = gluePairInl f' g' (x p) := by
-  rw [← Scheme.Hom.comp_apply, gluePairInl_gluePairMap, Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, gluePairInl_gluePairMap, AlgebraicGeometry.Scheme.Hom.comp_apply]
 
 /-- The induced morphism of glueings sends the image of a point `q` of the second leg to the image
 of `y q`. -/
 lemma gluePairInr_gluePairMap_apply (q : Y) :
     gluePairMap w x y hx hy (gluePairInr f g q) = gluePairInr f' g' (y q) := by
-  rw [← Scheme.Hom.comp_apply, gluePairInr_gluePairMap, Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, gluePairInr_gluePairMap, AlgebraicGeometry.Scheme.Hom.comp_apply]
 
 /-- If `y ⁻¹ᵁ U` is the image of `g` and the image of `q` under `φ` lies in the range of `a'`,
 then `q` lies in the image of `g`. -/
-private lemma exists_eq_of_apply_mem_opensRange {W B B' G G' A' : Scheme.{u}} {g : W ⟶ B}
-    {U : B'.Opens} {y : B ⟶ B'} {b : B ⟶ G} {b' : B' ⟶ G'} {a' : A' ⟶ G'} [IsOpenImmersion a']
-    [IsOpenImmersion g] (φ : G ⟶ G') (hU : y ⁻¹ᵁ U = g.opensRange)
+private lemma exists_eq_of_apply_mem_opensRange {W B B' G G' A' : AlgebraicGeometry.Scheme.{u}} {g : W ⟶ B}
+    {U : B'.Opens} {y : B ⟶ B'} {b : B ⟶ G} {b' : B' ⟶ G'} {a' : A' ⟶ G'} [AlgebraicGeometry.IsOpenImmersion a']
+    [AlgebraicGeometry.IsOpenImmersion g] (φ : G ⟶ G') (hU : y ⁻¹ᵁ U = g.opensRange)
     (hpre : ∀ r, b' r ∈ a'.opensRange → r ∈ U) (q : B) (hφ : φ (b q) = b' (y q))
     (h : φ (b q) ∈ a'.opensRange) : ∃ z, g z = q :=
   hU.le (show q ∈ y ⁻¹ᵁ U from hpre _ (hφ ▸ h))
@@ -215,13 +217,13 @@ lemma preimage_opensRange_gluePairInr_gluePairMap
 /-- **The first legs form a cartesian square.** -/
 lemma isPullback_gluePairInl_gluePairMap (hg : y ⁻¹ᵁ g'.opensRange = g.opensRange) :
     IsPullback x (gluePairInl f g) (gluePairInl f' g') (gluePairMap w x y hx hy) :=
-  IsOpenImmersion.isPullback _ _ _ _ (gluePairInl_gluePairMap w x y hx hy)
+  AlgebraicGeometry.IsOpenImmersion.isPullback _ _ _ _ (gluePairInl_gluePairMap w x y hx hy)
     (preimage_opensRange_gluePairInl_gluePairMap w x y hx hy hg)
 
 /-- **The second legs form a cartesian square.** -/
 lemma isPullback_gluePairInr_gluePairMap (hf : x ⁻¹ᵁ f'.opensRange = f.opensRange) :
     IsPullback y (gluePairInr f g) (gluePairInr f' g') (gluePairMap w x y hx hy) :=
-  IsOpenImmersion.isPullback _ _ _ _ (gluePairInr_gluePairMap w x y hx hy)
+  AlgebraicGeometry.IsOpenImmersion.isPullback _ _ _ _ (gluePairInr_gluePairMap w x y hx hy)
     (preimage_opensRange_gluePairInr_gluePairMap w x y hx hy hf)
 
 section Affine
@@ -231,23 +233,23 @@ attribute [local implicit_reducible] CategoryTheory.MorphismProperty
 
 /-- The restriction of a morphism to the image of an open immersion is affine as soon as the
 second leg of a cartesian square over that open immersion is. -/
-private lemma isAffineHom_morphismRestrict_of_isPullback {A B A' B' : Scheme.{u}} {m : A ⟶ B}
-    {iB : B' ⟶ B} [IsOpenImmersion iB] {iA : A' ⟶ A} {m' : A' ⟶ B'}
-    (h : IsPullback iA m' m iB) [IsAffineHom m'] : IsAffineHom (m ∣_ iB.opensRange) := by
+private lemma isAffineHom_morphismRestrict_of_isPullback {A B A' B' : AlgebraicGeometry.Scheme.{u}} {m : A ⟶ B}
+    {iB : B' ⟶ B} [AlgebraicGeometry.IsOpenImmersion iB] {iA : A' ⟶ A} {m' : A' ⟶ B'}
+    (h : IsPullback iA m' m iB) [AlgebraicGeometry.IsAffineHom m'] : AlgebraicGeometry.IsAffineHom (m ∣_ iB.opensRange) := by
   have : HasPullback m iB := h.hasPullback
-  refine (MorphismProperty.arrow_mk_iso_iff (P := @IsAffineHom)
-    (morphismRestrictOpensRange m iB)).mpr ?_
+  refine (MorphismProperty.arrow_mk_iso_iff (P := @AlgebraicGeometry.IsAffineHom)
+    (AlgebraicGeometry.morphismRestrictOpensRange m iB)).mpr ?_
   rw [← h.isoPullback_inv_snd,
-    MorphismProperty.cancel_left_of_respectsIso (P := @IsAffineHom)]
+    MorphismProperty.cancel_left_of_respectsIso (P := @AlgebraicGeometry.IsAffineHom)]
   infer_instance
 
 /-- **A morphism of glueings is affine as soon as its two legs are.**  Affineness is local on
 the target and the two legs of the target glueing cover it; over each of them the morphism is,
 by the two cartesian squares, the corresponding leg of the triple. -/
-lemma isAffineHom_gluePairMap [IsAffineHom x] [IsAffineHom y]
+lemma isAffineHom_gluePairMap [AlgebraicGeometry.IsAffineHom x] [AlgebraicGeometry.IsAffineHom y]
     (hf : x ⁻¹ᵁ f'.opensRange = f.opensRange) (hg : y ⁻¹ᵁ g'.opensRange = g.opensRange) :
-    IsAffineHom (gluePairMap w x y hx hy) := by
-  refine IsZariskiLocalAtTarget.of_iSup_eq_top
+    AlgebraicGeometry.IsAffineHom (gluePairMap w x y hx hy) := by
+  refine AlgebraicGeometry.IsZariskiLocalAtTarget.of_iSup_eq_top
     (fun b : Bool ↦ cond b (gluePairInl f' g').opensRange (gluePairInr f' g').opensRange)
     (iSup_bool_eq.trans (gluePair_opensRange_sup f' g')) fun b ↦ ?_
   cases b with
@@ -264,7 +266,7 @@ end Map
 
 section Identities
 
-variable {W X Y : Scheme.{u}} (f : W ⟶ X) (g : W ⟶ Y) [IsOpenImmersion f] [IsOpenImmersion g]
+variable {W X Y : AlgebraicGeometry.Scheme.{u}} (f : W ⟶ X) (g : W ⟶ Y) [AlgebraicGeometry.IsOpenImmersion f] [AlgebraicGeometry.IsOpenImmersion g]
 
 /-- The morphism of glueings induced by identities is the identity. -/
 @[simp]
@@ -276,10 +278,10 @@ end Identities
 
 section Comp
 
-variable {W X Y W' X' Y' W'' X'' Y'' : Scheme.{u}} {f : W ⟶ X} {g : W ⟶ Y} {f' : W' ⟶ X'}
+variable {W X Y W' X' Y' W'' X'' Y'' : AlgebraicGeometry.Scheme.{u}} {f : W ⟶ X} {g : W ⟶ Y} {f' : W' ⟶ X'}
   {g' : W' ⟶ Y'} {f'' : W'' ⟶ X''} {g'' : W'' ⟶ Y''}
-  [IsOpenImmersion f] [IsOpenImmersion g] [IsOpenImmersion f'] [IsOpenImmersion g']
-  [IsOpenImmersion f''] [IsOpenImmersion g'']
+  [AlgebraicGeometry.IsOpenImmersion f] [AlgebraicGeometry.IsOpenImmersion g] [AlgebraicGeometry.IsOpenImmersion f'] [AlgebraicGeometry.IsOpenImmersion g']
+  [AlgebraicGeometry.IsOpenImmersion f''] [AlgebraicGeometry.IsOpenImmersion g'']
   {w : W ⟶ W'} {x : X ⟶ X'} {y : Y ⟶ Y'} {w' : W' ⟶ W''} {x' : X' ⟶ X''} {y' : Y' ⟶ Y''}
 
 /-- The morphism of glueings induced by composite triples is the composite of the induced
@@ -294,3 +296,4 @@ lemma gluePairMap_comp (hx : f ≫ x = w ≫ f') (hy : g ≫ y = w ≫ g')
 end Comp
 
 end AlgebraicGeometry.Scheme
+end Stacks

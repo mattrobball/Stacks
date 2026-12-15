@@ -50,26 +50,28 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 084T](https://stacks.math.columbia.edu/tag/084T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
 
 /-- **Affineness is carried along a change of base.** The lower-shriek extension carries the
 presheaf represented by an object of the big fppf category over `S` to the presheaf represented by
 the same scheme read over `S'`. -/
 theorem isAffineSpace_relocalize (g : B.obj hS ⟶ B.obj hS')
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAffineSpace B S hS F) :
-    IsAffineSpace B S' hS' ((OverShriek.relocalizePresheafFunctor g).obj F) := by
+    IsAffineSpace B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F) := by
   obtain ⟨T, hT, ⟨e⟩⟩ := hF
   exact ⟨(Over.map g).obj T, hT,
-    ⟨(OverShriek.relocalizePresheafFunctor g).mapIso e ≪≫
-      (OverShriek.relocalizeYonedaIso g).app T⟩⟩
+    ⟨(CategoryTheory.OverShriek.relocalizePresheafFunctor g).mapIso e ≪≫
+      (CategoryTheory.OverShriek.relocalizeYonedaIso g).app T⟩⟩
 
 /-- **Affineness is reflected by a change of base.** If the lower-shriek extension of a presheaf
 on the big fppf site of `S` is an affine algebraic space over `S'`, then the presheaf is an affine
@@ -80,19 +82,20 @@ representable presheaf over `S`, with the same underlying scheme, and relocaliza
 isomorphisms. -/
 theorem isAffineSpace_of_isAffineSpace_relocalize (g : B.obj hS ⟶ B.obj hS')
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (hF : IsAffineSpace B S' hS' ((OverShriek.relocalizePresheafFunctor g).obj F)) :
+    (hF : IsAffineSpace B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F)) :
     IsAffineSpace B S hS F := by
   obtain ⟨W, hW, ⟨e⟩⟩ := hF
-  obtain ⟨ψ, hψ, σ, hσ⟩ := OverShriek.exists_eq_relocalizeYonedaFactorIso_comp g e.inv
-  have hmap : (OverShriek.relocalizePresheafFunctor g).map σ =
-      (OverShriek.relocalizeYonedaFactorIso g hψ).inv ≫ e.inv := by
+  obtain ⟨ψ, hψ, σ, hσ⟩ := CategoryTheory.OverShriek.exists_eq_relocalizeYonedaFactorIso_comp g e.inv
+  have hmap : (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map σ =
+      (CategoryTheory.OverShriek.relocalizeYonedaFactorIso g hψ).inv ≫ e.inv := by
     rw [hσ, Iso.inv_hom_id_assoc]
-  have : IsIso ((OverShriek.relocalizePresheafFunctor g).map σ) := by
+  have : IsIso ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map σ) := by
     rw [hmap]
     infer_instance
-  have : IsIso σ := OverShriek.isIso_of_isIso_map_relocalizePresheafFunctor g σ
+  have : IsIso σ := CategoryTheory.OverShriek.isIso_of_isIso_map_relocalizePresheafFunctor g σ
   exact ⟨Over.mk ψ, hW, ⟨(asIso σ).symm⟩⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -127,17 +127,17 @@ of the derivation. -/
 theorem nonempty_torsionBy_addEquiv_pi_zmod_of_abelianVariety {k : Type u} [Field k]
     [IsAlgClosed k] {P : Type v} [AddCommGroup P] (degree : P →+ ℤ)
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    (A : Over (Spec (.of k))) [GrpObj A] [IsAbelianVariety k A]
-    (hdim : Stacks.Groupoids.abelianVarietyDimension A = genus f)
+    (A : Over (Spec (.of k))) [GrpObj A] [AlgebraicGeometry.IsAbelianVariety k A]
+    (hdim : Stacks.Groupoids.abelianVarietyDimension A = AlgebraicGeometry.genus f)
     (hker : letI : IsCommMonObj A := isCommMonObj_of_isProper_of_geometricallyIntegral A
       degree.ker ≃+ Additive (𝟙_ (Over (Spec (.of k))) ⟶ A))
     (n : ℕ) (hn : 1 ≤ n) (hnk : IsUnit (n : k))
     (hdeg : ∀ d : ℕ, d ∣ n →
       Nat.card {p : 𝟙_ (Over (Spec (.of k))) ⟶ A // p ≫ (𝟙 A : A ⟶ A) ^ (d : ℤ) = η[A]}
         = d ^ (2 * Stacks.Groupoids.abelianVarietyDimension A)) :
-    Nonempty (Submodule.torsionBy ℤ P (n : ℤ) ≃+ (Fin (2 * genus f) → ZMod n)) := by
+    Nonempty (Submodule.torsionBy ℤ P (n : ℤ) ≃+ (Fin (2 * AlgebraicGeometry.genus f) → ZMod n)) := by
   let : IsCommMonObj A := isCommMonObj_of_isProper_of_geometricallyIntegral A
-  obtain ⟨e⟩ := IsAbelianVariety.nonempty_torsionBy_points_addEquiv_pi_zmod A n hn hnk hdeg
+  obtain ⟨e⟩ := AlgebraicGeometry.IsAbelianVariety.nonempty_torsionBy_points_addEquiv_pi_zmod A n hn hnk hdeg
   have hnz : (n : ℤ) ≠ 0 := by exact_mod_cast Nat.one_le_iff_ne_zero.mp hn
   rw [← hdim]
   exact ⟨(torsionByDegreeKerAddEquiv degree hker hnz).trans e⟩
@@ -158,8 +158,8 @@ for the source of the derivation. -/
 theorem exists_rank_nonempty_torsionBy_prime_pow_addEquiv_pi_zmod_of_abelianVariety
     {k : Type u} [Field k] [IsAlgClosed k] {P : Type v} [AddCommGroup P] (degree : P →+ ℤ)
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    (A : Over (Spec (.of k))) [GrpObj A] [IsAbelianVariety k A]
-    (hdim : Stacks.Groupoids.abelianVarietyDimension A = genus f)
+    (A : Over (Spec (.of k))) [GrpObj A] [AlgebraicGeometry.IsAbelianVariety k A]
+    (hdim : Stacks.Groupoids.abelianVarietyDimension A = AlgebraicGeometry.genus f)
     (hker : letI : IsCommMonObj A := isCommMonObj_of_isProper_of_geometricallyIntegral A
       degree.ker ≃+ Additive (𝟙_ (Over (Spec (.of k))) ⟶ A))
     (p : ℕ) [CharP k p] (hp : 0 < p)
@@ -167,7 +167,7 @@ theorem exists_rank_nonempty_torsionBy_prime_pow_addEquiv_pi_zmod_of_abelianVari
       ∃ r : ℕ, r ≤ Stacks.Groupoids.abelianVarietyDimension A ∧ ∀ m : ℕ, 1 ≤ m →
         Nonempty (Submodule.torsionBy ℤ (Additive (𝟙_ (Over (Spec (.of k))) ⟶ A))
           ((p : ℤ) ^ m) ≃+ (Fin r → ZMod (p ^ m)))) :
-    ∃ r : ℕ, r ≤ genus f ∧ ∀ m : ℕ, 1 ≤ m →
+    ∃ r : ℕ, r ≤ AlgebraicGeometry.genus f ∧ ∀ m : ℕ, 1 ≤ m →
       Nonempty (Submodule.torsionBy ℤ P ((p : ℤ) ^ m) ≃+ (Fin r → ZMod (p ^ m))) := by
   let : IsCommMonObj A := isCommMonObj_of_isProper_of_geometricallyIntegral A
   obtain ⟨r, hr, h⟩ := htors

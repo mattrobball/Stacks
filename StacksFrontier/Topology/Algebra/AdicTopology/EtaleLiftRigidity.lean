@@ -39,9 +39,11 @@ reduce to the fixed étale `B ⧸ J₀`-algebra `A₀`.
 * [Stacks Project, Tag 04D1](https://stacks.math.columbia.edu/tag/04D1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Algebra.Etale
+open scoped _root_.Algebra _root_.Algebra.Etale
 
 variable {R S T : Type*} [CommRing R] [CommRing S] [CommRing T] [Algebra R S] [Algebra R T]
 
@@ -111,3 +113,4 @@ theorem existsUnique_algEquiv_of_isWeakIdealOfDefinition {J₀ J : Ideal R}
 end TopologicalRing
 
 end
+end Stacks

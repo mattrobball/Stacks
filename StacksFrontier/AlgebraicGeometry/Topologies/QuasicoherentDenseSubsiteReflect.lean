@@ -54,8 +54,8 @@ theorem hasGlobalPresentation_of_restriction
     [HasSheafify K AddCommGrpCat.{max u v r m}]
     [K.WEqualsLocallyBijective AddCommGrpCat.{max u v r m}]
     (M : SheafOfModules.{m} R)
-    (h : ((moduleRestrictionRaised.{r, m} K J v R).obj M).HasGlobalPresentation) :
-    M.HasGlobalPresentation := by
+    (h : (SheafOfModules.HasGlobalPresentation ((moduleRestrictionRaised.{r, m} K J v R).obj M))) :
+    (SheafOfModules.HasGlobalPresentation M) := by
   classical
   set S : Sheaf K RingCat.{r} := ringRestriction K J v R with hS
   set F := moduleRestrictionRaised.{r, max u v r m} K J v R with hF
@@ -78,20 +78,20 @@ theorem hasGlobalPresentation_of_restriction
     exact isIso_of_reflects_iso _ (_root_.SheafOfModules.toSheaf S)
   have := hunit (𝟙 S)
   obtain ⟨I, L, P', Q', ι', κ', ⟨hP'⟩, ⟨hQ'⟩, a', b', hab', ⟨hc'⟩⟩ := h
-  set UR := _root_.SheafOfModules.uliftForPresentation.{u, v, r, r, max u v m}
+  set UR := uliftForPresentation.{u, v, r, r, max u v m}
     (_root_.SheafOfModules.unit R) with hUR
-  set UM := _root_.SheafOfModules.uliftForPresentation.{u, v, r, m, max u v r} M with hUM
-  have η₁ : F.obj UR ≅ _root_.SheafOfModules.uliftForPresentation.{u, v, r, r, max u v m}
+  set UM := uliftForPresentation.{u, v, r, m, max u v r} M with hUM
+  have η₁ : F.obj UR ≅ uliftForPresentation.{u, v, r, r, max u v m}
       (_root_.SheafOfModules.unit S) :=
     (pushforwardUliftForPresentationIso.{u, v, r, r, max u v m} (𝟙 S)
         (_root_.SheafOfModules.unit R)).trans
-      (_root_.SheafOfModules.uliftForPresentationMapIso
+      (uliftForPresentationMapIso
         (asIso (_root_.SheafOfModules.unitToPushforwardObjUnit (𝟙 S))).symm)
-  have ηM : F.obj UM ≅ _root_.SheafOfModules.uliftForPresentation.{u, v, r, m, max u v r}
+  have ηM : F.obj UM ≅ uliftForPresentation.{u, v, r, m, max u v r}
       ((moduleRestrictionRaised.{r, m} K J v R).obj M) :=
     pushforwardUliftForPresentationIso.{u, v, r, m, max u v r} (𝟙 S) M
   have mkIso : ∀ (T : Type (max u v r m)) (Z : _root_.SheafOfModules.{max u v r m} S)
-      (ζ : ∀ _ : T, _root_.SheafOfModules.uliftForPresentation.{u, v, r, r, max u v m}
+      (ζ : ∀ _ : T, uliftForPresentation.{u, v, r, r, max u v m}
         (_root_.SheafOfModules.unit S) ⟶ Z),
       IsColimit (Cofan.mk Z ζ) → (F.obj (∐ (fun _ : T => UR)) ≅ Z) := by
     intro T Z ζ hZ
@@ -153,19 +153,19 @@ quasi-coherent in the sense of Stacks 03DL (6), then `𝓜` is quasi-coherent. -
 theorem isQuasicoherentOnSite_of_restriction [v.Full] [v.Faithful]
     [∀ W : D, (Over.post (X := W) v).IsCocontinuous (K.over W) (J.over (v.obj W))]
     (M : SheafOfModules.{m} R)
-    (hM : ((moduleRestrictionRaised.{r, m} K J v R).obj M).IsQuasicoherentOnSite) :
-    M.IsQuasicoherentOnSite := by
+    (hM : (SheafOfModules.IsQuasicoherentOnSite ((moduleRestrictionRaised.{r, m} K J v R).obj M))) :
+    (SheafOfModules.IsQuasicoherentOnSite M) := by
   classical
   have := Functor.IsDenseSubsite.isCoverDense K J v
   have hstep : ∀ W : D,
-      (((moduleRestrictionRaised.{r, m} K J v R).obj M).over W).HasGlobalPresentation →
-        (M.over (v.obj W)).HasGlobalPresentation := by
+      (SheafOfModules.HasGlobalPresentation (((moduleRestrictionRaised.{r, m} K J v R).obj M).over W)) →
+        (SheafOfModules.HasGlobalPresentation (M.over (v.obj W))) := by
     intro W hW
     have := Stacks.Sites.overPost_isDenseSubsite (J := K) (K := J) v W
     have inst : ∀ (E : Type (max u v)) [Category.{v} E] (L : GrothendieckTopology E),
         HasSheafify L AddCommGrpCat.{max u v r m} ∧
           L.WEqualsLocallyBijective AddCommGrpCat.{max u v r m} := fun E _ L =>
-      ⟨GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v r m, v, max u v} L,
+      ⟨CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v r m, v, max u v} L,
         AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v r m,
           max u v, v} L⟩
     have := (inst _ (J.over (v.obj W))).1
@@ -176,7 +176,7 @@ theorem isQuasicoherentOnSite_of_restriction [v.Full] [v.Faithful]
       (Over.post (X := W) v) (R.over (v.obj W)) (M.over (v.obj W)) hW
   refine ⟨fun X => ?_⟩
   choose Idx Vv ff hcov hpres using fun Y : D =>
-    _root_.SheafOfModules.IsQuasicoherentOnSite.locally_hasGlobalPresentation
+    SheafOfModules.IsQuasicoherentOnSite.locally_hasGlobalPresentation
       (M := (moduleRestrictionRaised.{r, m} K J v R).obj M) Y
   refine ⟨Σ (Y : D) (_ : v.obj Y ⟶ X), Idx Y,
     fun l => v.obj (Vv l.1 l.2.2), fun l => v.map (ff l.1 l.2.2) ≫ l.2.1, ?_,

@@ -52,7 +52,7 @@ turns it into a retraction of `Ω^•_{X/S} ⟶ Rb_*Ω^•_{X'/S}`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u
@@ -61,7 +61,7 @@ attribute [-instance] CategoryTheory.catToReflQuiver
 
 -- The statements mix the `Modules` and `ModuleSheaves` spellings of the categories of modules,
 -- which agree only at default transparency; these make them agree for unification.
-attribute [local implicit_reducible] AlgebraicGeometry.RingedSpace.inverseImage
+attribute [local implicit_reducible] Stacks.AlgebraicGeometry.RingedSpace.inverseImage
 
 namespace Stacks.DeRham.BlowupTriangle
 
@@ -165,7 +165,7 @@ theorem exists_retraction_toBlowUp_of_section
     (hδ : δ ≫ inclusionUnit f i = (derivedPushforward (coefficientInclusion f i)).map θ) :
     ∃ r : blowUpDeRham f i ⟶ deRham f, toBlowUp f i ≫ r = 𝟙 _ := by
   obtain ⟨w, hw⟩ := exists_distTriang f i
-  exact exists_retraction_of_distTriang_of_factorisations
+  exact CategoryTheory.Pretriangulated.exists_retraction_of_distTriang_of_factorisations
     (derivedPushforward (coefficientBlowup f i)) (derivedPushforward (coefficientCentre f i))
     (derivedPushforward (coefficientInclusion f i)) (derivedPushforward (coefficientProjection f i))
     (exceptionalPushforwardIso f i) (fun φ => pushforwardSquareIso_hom_naturality _ φ) _ _ _ _

@@ -151,7 +151,7 @@ public theorem flat_and_flat_quotient_smul_top_iff {R A B M : Type*} [CommRing R
     [AddCommGroup M] [Module R M] [Module A M] [Module B M]
     [IsScalarTower R A M] [IsScalarTower A B M]
     [Algebra.EssFiniteType R A] [Module.FinitePresentation B M] [Nontrivial M]
-    (hRB : (algebraMap R B).EssentiallyOfFinitePresentation) :
+    (hRB : (RingHom.EssentiallyOfFinitePresentation (algebraMap R B))) :
     (Module.Flat R M ∧
         Module.Flat (A ⧸ (maximalIdeal R).map (algebraMap R A))
           (M ⧸ ((maximalIdeal R).map (algebraMap R A) • (⊤ : Submodule A M))))
@@ -229,7 +229,7 @@ public theorem flat_and_flat_fibre_stalk_iff {X Y S : Scheme.{u}} (f : X ⟶ Y) 
     exact LocallyOfFiniteType.stalkMap g (f x)
   refine flat_and_flat_quotient_smul_top_iff (B := X.presheaf.stalk x) ?_
   rw [hRB]
-  exact LocallyOfFinitePresentation.essentiallyOfFinitePresentation_stalkMap (f ≫ g) x
+  exact AlgebraicGeometry.LocallyOfFinitePresentation.essentiallyOfFinitePresentation_stalkMap (f ≫ g) x
 
 /-- For morphisms of schemes `f : X ⟶ Y` and `g : Y ⟶ S`, an `𝒪_X`-module flat over `Y` at `x`
 is flat over `S` at `x` as soon as `g` is flat at `f x`. This is

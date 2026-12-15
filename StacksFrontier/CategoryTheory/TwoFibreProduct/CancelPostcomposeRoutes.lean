@@ -68,9 +68,10 @@ comparisons between objects those tags provide, and the `02XD` tag stays on
 * [Stacks Project, Tag 02XD](https://stacks.math.columbia.edu/tag/02XD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory CategoryTheory.Limits
 
 namespace CategoryTheory.CatFiberedInGroupoids
 
@@ -235,3 +236,4 @@ def cancelFstPostcomposeSndPreHom (bb' : 𝒱' ⟶ 𝒴) (bb : 𝒱 ⟶ 𝒴) (c
 end CategoryTheory.CatFiberedInGroupoids
 
 end
+end Stacks

@@ -100,11 +100,13 @@ differential graded modules is Grothendieck abelian (Tag 0FS9) and where it has 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 /-! ### Filtered colimits of quasi-isomorphisms of cochain complexes -/
 
@@ -501,3 +503,4 @@ theorem exists_quasiIso_gradedInjective_isKInjective
 end Resolution
 
 end SheafOfModules.DifferentialGradedModule
+end Stacks

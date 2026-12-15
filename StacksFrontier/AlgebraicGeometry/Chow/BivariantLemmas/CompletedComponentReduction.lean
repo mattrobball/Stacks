@@ -112,8 +112,8 @@ variable (C : ChowSituation.{u}) {Z X : Scheme.{u}} (sZ : Z ⟶ C.S) [LocallyOfF
 `U_a ⊆ X` of a connected component `Z_a` of `Z`, whose preimage in `Z` is `Z_a`. -/
 def componentTestIso {T : Scheme.{u}} (h : T ⟶ componentNeighbourhood i a) (t : T ⟶ X)
     (ht : h ≫ (componentNeighbourhood i a).ι = t) :
-    pullback (componentRestriction i a) h ≅ pullback i t where
-  hom := pullback.lift (pullback.fst _ h ≫ (Z.connectedComponentOpens a).ι) (pullback.snd _ h)
+    Limits.pullback (componentRestriction i a) h ≅ Limits.pullback i t where
+  hom := pullback.lift (pullback.fst _ h ≫ ((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι) (pullback.snd _ h)
     (by rw [Category.assoc, ← componentRestriction_ι, ← Category.assoc, pullback.condition,
       Category.assoc, ht])
   inv := pullback.lift ((isPullback_componentRestriction i a).lift (pullback.snd i t ≫ h)
@@ -139,7 +139,7 @@ by the inclusion `Z_a ⟶ Z`. -/
 theorem componentTestIso_hom_fst {T : Scheme.{u}} (h : T ⟶ componentNeighbourhood i a)
     (t : T ⟶ X) (ht : h ≫ (componentNeighbourhood i a).ι = t) :
     (componentTestIso i a h t ht).hom ≫ pullback.fst i t =
-      pullback.fst _ h ≫ (Z.connectedComponentOpens a).ι :=
+      pullback.fst _ h ≫ ((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι :=
   pullback.lift_fst _ _ _
 
 /-- The second projection of `componentTestIso` is the second projection of `Z_a ×_{U_a} T`. -/
@@ -195,18 +195,18 @@ component.** Let `Z_a` be a connected component of `Z`, on which `𝒩` has rank
 caps, after restriction to the open `Z_a ×_{U_a} T = Z ×_X T`, as `c(Z_a ⟶ U_a, 𝒩|_{Z_a})`. -/
 theorem chowGroupRestrict_completedVirtualNormalGysinClass_cap (m : ℕ)
     (hm : componentRank 𝒩.bundle a = m)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.toComponent i a).bundle m]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.toComponent i a).bundle m]
     {T : Scheme.{u}} (t : T ⟶ componentNeighbourhood i a) [LocallyOfFiniteType t] (k : ℤ)
     (β : chowGroup C (t ≫ ((componentNeighbourhood i a).ι ≫ sX)) k) :
     chowGroupRestrict C (pullback.fst i (t ≫ (componentNeighbourhood i a).ι) ≫ sZ)
-        (pullback.fst (componentRestriction i a) t ≫ ((Z.connectedComponentOpens a).ι ≫ sZ))
+        (pullback.fst (componentRestriction i a) t ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι ≫ sZ))
         (componentTestIso i a t _ rfl).hom (by rw [componentTestIso_hom_fst_assoc])
         (k - (m : ℤ))
         ((completedBivariantSequenceOfInvertible C sZ sX i hi
             (completedVirtualNormalGysinClass C sZ sX i hi 𝒩) (m : ℤ)).cap
           (t ≫ (componentNeighbourhood i a).ι) k
           (chowGroupCongr C (Category.assoc _ _ _).symm k β)) =
-      (virtualNormalBundleClass C ((Z.connectedComponentOpens a).ι ≫ sZ)
+      (virtualNormalBundleClass C (((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι ≫ sZ)
         ((componentNeighbourhood i a).ι ≫ sX) (componentRestriction i a)
         (componentRestriction_comp_structureMorphism C sZ sX i hi a) (𝒩.toComponent i a)
         m).cap t k β := by
@@ -227,17 +227,17 @@ theorem chowGroupRestrict_completedVirtualNormalGysinClass_cap (m : ℕ)
       (componentRank 𝒩.bundle a : ℤ) (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C)
       (completedBivariantSequenceOfInvertible C sZ sX i hi
         (completedVirtualNormalGysinClass C sZ sX i hi 𝒩) (componentRank 𝒩.bundle a)) a =
-      BivariantClass.copy C (gysinSystemOfInvertible C) ((Z.connectedComponentOpens a).ι ≫ sZ)
-        ((X.connectedComponentOpens (i.continuous.connectedComponentsMap a)).ι ≫ sX)
+      BivariantClass.copy C (gysinSystemOfInvertible C) (((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι ≫ sZ)
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens X (i.continuous.connectedComponentsMap a))).ι ≫ sX)
         (componentRestriction_comp_componentInclusion i a) _
-        (i.resConnectedComponent_comp_ι_comp hi a) (by simp)
-        (openImmersionComposite C ((Z.connectedComponentOpens a).ι ≫ sZ)
+        ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp i) hi a) (by simp)
+        (openImmersionComposite C (((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι ≫ sZ)
           ((componentNeighbourhood i a).ι ≫ sX)
-          ((X.connectedComponentOpens (i.continuous.connectedComponentsMap a)).ι ≫ sX)
+          (((AlgebraicGeometry.Scheme.connectedComponentOpens X (i.continuous.connectedComponentsMap a))).ι ≫ sX)
           (componentRestriction i a) (componentInclusion i a)
           (componentRestriction_comp_structureMorphism C sZ sX i hi a)
           (by rw [← Category.assoc, Scheme.homOfLE_ι]) (componentRank 𝒩.bundle a : ℤ)
-          (virtualNormalBundleClass C ((Z.connectedComponentOpens a).ι ≫ sZ)
+          (virtualNormalBundleClass C (((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι ≫ sZ)
             ((componentNeighbourhood i a).ι ≫ sX) (componentRestriction i a)
             (componentRestriction_comp_structureMorphism C sZ sX i hi a) (𝒩.toComponent i a)
             (componentRank 𝒩.bundle a))) := by
@@ -245,27 +245,27 @@ theorem chowGroupRestrict_completedVirtualNormalGysinClass_cap (m : ℕ)
       DirectSum.of_eq_same]
   -- (B) the cap operation of that restriction at `t ≫ (U_a ⟶ X_b)`
   have hs : (t ≫ componentInclusion i a) ≫
-      (X.connectedComponentOpens (i.continuous.connectedComponentsMap a)).ι =
+      ((AlgebraicGeometry.Scheme.connectedComponentOpens X (i.continuous.connectedComponentsMap a))).ι =
       t ≫ (componentNeighbourhood i a).ι := by
     rw [Category.assoc, Scheme.homOfLE_ι]
   have hβ : t ≫ (componentNeighbourhood i a).ι ≫ sX = (t ≫ componentInclusion i a) ≫
-      (X.connectedComponentOpens (i.continuous.connectedComponentsMap a)).ι ≫ sX := by
+      ((AlgebraicGeometry.Scheme.connectedComponentOpens X (i.continuous.connectedComponentsMap a))).ι ≫ sX := by
     rw [Category.assoc, ← Category.assoc (componentInclusion i a), Scheme.homOfLE_ι]
-  have hwfst : ((openRestrictionPullbackIso (i.resConnectedComponent a) (componentRestriction i a)
+  have hwfst : ((openRestrictionPullbackIso ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent i a)) (componentRestriction i a)
         (componentInclusion i a) (componentRestriction_comp_componentInclusion i a) t).inv ≫
         (componentTestIso i a t _ rfl).hom) ≫ pullback.fst i (t ≫ (componentNeighbourhood i a).ι) =
-      pullback.fst (i.resConnectedComponent a) (t ≫ componentInclusion i a) ≫
-        (Z.connectedComponentOpens a).ι := by
+      pullback.fst ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent i a)) (t ≫ componentInclusion i a) ≫
+        ((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι := by
     rw [Category.assoc, componentTestIso_hom_fst, ← Category.assoc,
-      ← openRestrictionPullbackIso_hom_fst (i.resConnectedComponent a) (componentRestriction i a)
+      ← openRestrictionPullbackIso_hom_fst ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent i a)) (componentRestriction i a)
         (componentInclusion i a) (componentRestriction_comp_componentInclusion i a) t,
       Iso.inv_hom_id_assoc]
-  have hwsnd : ((openRestrictionPullbackIso (i.resConnectedComponent a) (componentRestriction i a)
+  have hwsnd : ((openRestrictionPullbackIso ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent i a)) (componentRestriction i a)
         (componentInclusion i a) (componentRestriction_comp_componentInclusion i a) t).inv ≫
         (componentTestIso i a t _ rfl).hom) ≫ pullback.snd i (t ≫ (componentNeighbourhood i a).ι) =
-      pullback.snd (i.resConnectedComponent a) (t ≫ componentInclusion i a) := by
+      pullback.snd ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent i a)) (t ≫ componentInclusion i a) := by
     rw [Category.assoc, componentTestIso_hom_snd,
-      ← openRestrictionPullbackIso_hom_snd (i.resConnectedComponent a) (componentRestriction i a)
+      ← openRestrictionPullbackIso_hom_snd ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent i a)) (componentRestriction i a)
         (componentInclusion i a) (componentRestriction_comp_componentInclusion i a) t,
       Iso.inv_hom_id_assoc]
   have hB : (bivariantConnectedComponentRestriction C (gysinSystemOfInvertible C) sZ sX i hi
@@ -274,9 +274,9 @@ theorem chowGroupRestrict_completedVirtualNormalGysinClass_cap (m : ℕ)
         (completedVirtualNormalGysinClass C sZ sX i hi 𝒩) (componentRank 𝒩.bundle a)) a).cap
         (t ≫ componentInclusion i a) k (chowGroupCongr C hβ k β) =
       chowGroupRestrict C (pullback.fst i (t ≫ (componentNeighbourhood i a).ι) ≫ sZ)
-        (pullback.fst (i.resConnectedComponent a) (t ≫ componentInclusion i a) ≫
-          ((Z.connectedComponentOpens a).ι ≫ sZ))
-        ((openRestrictionPullbackIso (i.resConnectedComponent a) (componentRestriction i a)
+        (pullback.fst ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent i a)) (t ≫ componentInclusion i a) ≫
+          (((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι ≫ sZ))
+        ((openRestrictionPullbackIso ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent i a)) (componentRestriction i a)
           (componentInclusion i a) (componentRestriction_comp_componentInclusion i a) t).inv ≫
           (componentTestIso i a t _ rfl).hom)
         (by rw [← Category.assoc, hwfst, Category.assoc]) (k - (componentRank 𝒩.bundle a : ℤ))
@@ -284,26 +284,26 @@ theorem chowGroupRestrict_completedVirtualNormalGysinClass_cap (m : ℕ)
             (completedVirtualNormalGysinClass C sZ sX i hi 𝒩) (componentRank 𝒩.bundle a)).cap
           (t ≫ (componentNeighbourhood i a).ι) k
           (chowGroupCongr C (Category.assoc _ _ _).symm k β)) := by
-    have : @IsOpenImmersion (pullback (pieceMap i Z.connectedComponentOpens
-        X.connectedComponentOpens i.continuous.connectedComponentsMap
-        i.connectedComponentOpens_le_preimage a) (t ≫ componentInclusion i a))
-        (pullback i (t ≫ (componentNeighbourhood i a).ι))
-        ((openRestrictionPullbackIso (i.resConnectedComponent a)
+    have : @IsOpenImmersion (Limits.pullback (pieceMap i (AlgebraicGeometry.Scheme.connectedComponentOpens Z)
+        (AlgebraicGeometry.Scheme.connectedComponentOpens X) i.continuous.connectedComponentsMap
+        (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage i) a) (t ≫ componentInclusion i a))
+        (Limits.pullback i (t ≫ (componentNeighbourhood i a).ι))
+        ((openRestrictionPullbackIso ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent i a))
         (componentRestriction i a) (componentInclusion i a)
         (componentRestriction_comp_componentInclusion i a) t).inv ≫
         (componentTestIso i a t _ rfl).hom) :=
       @IsOpenImmersion.of_isIso _ _ _ (Iso.isIso_hom ((openRestrictionPullbackIso
-        (i.resConnectedComponent a) (componentRestriction i a) (componentInclusion i a)
+        ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent i a)) (componentRestriction i a) (componentInclusion i a)
         (componentRestriction_comp_componentInclusion i a) t).symm ≪≫
         componentTestIso i a t _ rfl))
     have hB0 := bivariantPieceRestrictionCap_eq C (gysinSystemOfInvertible C) sZ sX i hi
-      (componentRank 𝒩.bundle a : ℤ) Z.connectedComponentOpens X.connectedComponentOpens
-      i.continuous.connectedComponentsMap i.connectedComponentOpens_le_preimage a
+      (componentRank 𝒩.bundle a : ℤ) (AlgebraicGeometry.Scheme.connectedComponentOpens Z) (AlgebraicGeometry.Scheme.connectedComponentOpens X)
+      i.continuous.connectedComponentsMap (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage i) a
       (completedBivariantSequenceOfInvertible C sZ sX i hi
         (completedVirtualNormalGysinClass C sZ sX i hi 𝒩) (componentRank 𝒩.bundle a))
       (t ≫ componentInclusion i a) (t ≫ (componentNeighbourhood i a).ι) hs
       (by rw [← hβ, Category.assoc])
-      ((openRestrictionPullbackIso (i.resConnectedComponent a) (componentRestriction i a)
+      ((openRestrictionPullbackIso ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent i a)) (componentRestriction i a)
           (componentInclusion i a) (componentRestriction_comp_componentInclusion i a) t).inv ≫
         (componentTestIso i a t _ rfl).hom) hwfst hwsnd k
       ((Category.assoc _ _ _).symm.trans ((congrArg (· ≫ sZ) hwfst).trans
@@ -313,10 +313,10 @@ theorem chowGroupRestrict_completedVirtualNormalGysinClass_cap (m : ℕ)
   rw [hA, copy_openImmersionComposite_cap] at hB
   -- (D) the cap operation of `c(Z_a ⟶ U_a, 𝒩|_{Z_a})` at `U_a ×_{X_b} T ⟶ U_a`
   have hD := BivariantClass.cap_chowGroupRestrict C (gysinSystemOfInvertible C)
-    ((Z.connectedComponentOpens a).ι ≫ sZ) ((componentNeighbourhood i a).ι ≫ sX)
+    (((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι ≫ sZ) ((componentNeighbourhood i a).ι ≫ sX)
     (componentRestriction i a) (componentRestriction_comp_structureMorphism C sZ sX i hi a)
     (componentRank 𝒩.bundle a : ℤ)
-    (virtualNormalBundleClass C ((Z.connectedComponentOpens a).ι ≫ sZ)
+    (virtualNormalBundleClass C (((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι ≫ sZ)
       ((componentNeighbourhood i a).ι ≫ sX) (componentRestriction i a)
       (componentRestriction_comp_structureMorphism C sZ sX i hi a) (𝒩.toComponent i a)
       (componentRank 𝒩.bundle a)) t
@@ -328,14 +328,14 @@ theorem chowGroupRestrict_completedVirtualNormalGysinClass_cap (m : ℕ)
     (by rw [testBaseChangeIso_hom_fst_assoc]) β
   rw [chowGroupRestrict_chowGroupCongr, ← hD,
     ← chowGroupRestrict_comp C _ (pullback.fst (componentRestriction i a) t ≫
-      ((Z.connectedComponentOpens a).ι ≫ sZ)) (componentTestIso i a t _ rfl).hom
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι ≫ sZ)) (componentTestIso i a t _ rfl).hom
       (by rw [componentTestIso_hom_fst_assoc]) _ _ _ (by
-        rw [← Category.assoc, ← openRestrictionPullbackIso_hom_fst (i.resConnectedComponent a)
+        rw [← Category.assoc, ← openRestrictionPullbackIso_hom_fst ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent i a))
           (componentRestriction i a) (componentInclusion i a)
           (componentRestriction_comp_componentInclusion i a) t, Iso.inv_hom_id_assoc])] at hB
   case hv => rw [← Category.assoc, hσ]
   -- the identifications compose to the identity of `Z_a ×_{U_a} T`
-  have hE : (openRestrictionPullbackIso (i.resConnectedComponent a) (componentRestriction i a)
+  have hE : (openRestrictionPullbackIso ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent i a)) (componentRestriction i a)
       (componentInclusion i a) (componentRestriction_comp_componentInclusion i a) t).hom ≫
       ((pullbackRightPullbackFstIso (componentInclusion i a) (t ≫ componentInclusion i a)
         (componentRestriction i a)) ≪≫
@@ -353,8 +353,8 @@ theorem chowGroupRestrict_completedVirtualNormalGysinClass_cap (m : ℕ)
       simp [testBaseChangeIso]
   rw [chowPushforwardOfIso_hom_eq_chowGroupRestrict, chowGroupRestrict_comp] at hB
   have h2 := congrArg (chowGroupRestrict C _ (pullback.fst (componentRestriction i a) t ≫
-    ((Z.connectedComponentOpens a).ι ≫ sZ)) (openRestrictionPullbackIso
-      (i.resConnectedComponent a) (componentRestriction i a) (componentInclusion i a)
+    (((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι ≫ sZ)) (openRestrictionPullbackIso
+      ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent i a)) (componentRestriction i a) (componentInclusion i a)
       (componentRestriction_comp_componentInclusion i a) t).hom
     (by rw [← Category.assoc, openRestrictionPullbackIso_hom_fst])
     (k - (componentRank 𝒩.bundle a : ℤ))) hB
@@ -366,18 +366,18 @@ theorem chowGroupRestrict_completedVirtualNormalGysinClass_cap (m : ℕ)
 component**, for a test morphism `t' : T ⟶ X` presented by an equality `t ≫ (U_a ⟶ X) = t'`. -/
 theorem chowGroupRestrict_completedVirtualNormalGysinClass_cap_of_eq (m : ℕ)
     (hm : componentRank 𝒩.bundle a = m)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.toComponent i a).bundle m]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.toComponent i a).bundle m]
     {T : Scheme.{u}} (t : T ⟶ componentNeighbourhood i a) [LocallyOfFiniteType t] (t' : T ⟶ X)
     [LocallyOfFiniteType t'] (ht : t ≫ (componentNeighbourhood i a).ι = t') (k : ℤ)
     (β : chowGroup C (t ≫ ((componentNeighbourhood i a).ι ≫ sX)) k) :
     chowGroupRestrict C (pullback.fst i t' ≫ sZ)
-        (pullback.fst (componentRestriction i a) t ≫ ((Z.connectedComponentOpens a).ι ≫ sZ))
+        (pullback.fst (componentRestriction i a) t ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι ≫ sZ))
         (componentTestIso i a t t' ht).hom (by rw [componentTestIso_hom_fst_assoc])
         (k - (m : ℤ))
         ((completedBivariantSequenceOfInvertible C sZ sX i hi
             (completedVirtualNormalGysinClass C sZ sX i hi 𝒩) (m : ℤ)).cap t' k
           (chowGroupCongr C (by rw [← ht, Category.assoc]) k β)) =
-      (virtualNormalBundleClass C ((Z.connectedComponentOpens a).ι ≫ sZ)
+      (virtualNormalBundleClass C (((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι ≫ sZ)
         ((componentNeighbourhood i a).ι ≫ sX) (componentRestriction i a)
         (componentRestriction_comp_structureMorphism C sZ sX i hi a) (𝒩.toComponent i a)
         m).cap t k β := by
@@ -410,14 +410,14 @@ include sq in
 /-- The open of `Z' = Z ×_X Y` over the connected component `Z_a` of `Z` is the preimage of the
 open `g⁻¹(U_a)` of `Y`, since `i⁻¹(U_a) = Z_a`. -/
 theorem preimage_preimage_componentNeighbourhood :
-    i' ⁻¹ᵁ (g ⁻¹ᵁ componentNeighbourhood i a) = g' ⁻¹ᵁ Z.connectedComponentOpens a := by
+    i' ⁻¹ᵁ (g ⁻¹ᵁ componentNeighbourhood i a) = g' ⁻¹ᵁ (AlgebraicGeometry.Scheme.connectedComponentOpens Z) a := by
   rw [← preimage_componentNeighbourhood i a, ← Scheme.Hom.comp_preimage,
     ← Scheme.Hom.comp_preimage, sq.w]
 
 /-- The projection `Z'_a ⟶ Z_a` of the piece `Z'_a = i'⁻¹(g⁻¹(U_a))` of `Z' = Z ×_X Y` over the
 connected component `Z_a`. -/
 abbrev pieceProjection : (i' ⁻¹ᵁ (g ⁻¹ᵁ componentNeighbourhood i a) : Scheme.{u}) ⟶
-    (Z.connectedComponentOpens a : Scheme.{u}) :=
+    ((AlgebraicGeometry.Scheme.connectedComponentOpens Z a) : Scheme.{u}) :=
   g'.resLE _ _ (preimage_preimage_componentNeighbourhood sq a).le
 
 /-- **The piece of the cartesian square over a connected component is cartesian**: `Z'_a` is the
@@ -487,9 +487,9 @@ theorem eq_of_chowGroupRestrict_piece_eq [IsLocallyNoetherian Z] [IsLocallyNoeth
     x = y := by
   have hdec : IsClopenDecomposition fun a ↦ i' ⁻¹ᵁ (g ⁻¹ᵁ componentNeighbourhood i a) := by
     have h₀ := IsClopenDecomposition.preimage
-      (Scheme.isClopenDecomposition_connectedComponentOpens Z) g'
+      (AlgebraicGeometry.Scheme.isClopenDecomposition_connectedComponentOpens Z) g'
     have hfam : (fun a ↦ i' ⁻¹ᵁ (g ⁻¹ᵁ componentNeighbourhood i a)) =
-        fun a ↦ g' ⁻¹ᵁ Z.connectedComponentOpens a :=
+        fun a ↦ g' ⁻¹ᵁ (AlgebraicGeometry.Scheme.connectedComponentOpens Z) a :=
       funext fun a ↦ preimage_preimage_componentNeighbourhood sq a
     rw [hfam]
     exact h₀
@@ -523,7 +523,7 @@ cap operation commutes with restricting the test scheme to an open
 theorem chowGroupRestrict_piece_completedVirtualNormalGysinClass_cap [IsLocallyNoetherian Z]
     [IsLocallyNoetherian X] (a : _root_.ConnectedComponents Z) (m : ℕ)
     (hm : componentRank 𝒩.bundle a = m)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.toComponent i a).bundle m]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.toComponent i a).bundle m]
     (n : ℤ) (α : chowGroup C (g ≫ sX) n) :
     chowGroupRestrict C (pullback.fst i g ≫ sZ)
         ((i' ⁻¹ᵁ (g ⁻¹ᵁ componentNeighbourhood i a)).ι ≫ sZ')
@@ -533,17 +533,17 @@ theorem chowGroupRestrict_piece_completedVirtualNormalGysinClass_cap [IsLocallyN
           (completedVirtualNormalGysinClass C sZ sX i hi 𝒩) (m : ℤ)).cap g n α) =
       chowGroupRestrict C
         (pullback.fst (componentRestriction i a) (g ∣_ componentNeighbourhood i a) ≫
-          ((Z.connectedComponentOpens a).ι ≫ sZ))
+          (((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι ≫ sZ))
         ((i' ⁻¹ᵁ (g ⁻¹ᵁ componentNeighbourhood i a)).ι ≫ sZ')
         (isPullback_pieceProjection sq a).flip.isoPullback.hom
-        (isoPullback_hom_comp_structureMorphism C ((Z.connectedComponentOpens a).ι ≫ sZ)
+        (isoPullback_hom_comp_structureMorphism C (((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι ≫ sZ)
           ((componentNeighbourhood i a).ι ≫ sX) (isPullback_pieceProjection sq a)
           (componentRestriction_comp_structureMorphism C sZ sX i hi a)
           ((i' ⁻¹ᵁ (g ⁻¹ᵁ componentNeighbourhood i a)).ι ≫ sZ')
           (by rw [← Category.assoc (g ∣_ _), morphismRestrict_ι, Category.assoc, ← Category.assoc,
             morphismRestrict_ι, Category.assoc, hi']))
         (n - m)
-        ((virtualNormalBundleClass C ((Z.connectedComponentOpens a).ι ≫ sZ)
+        ((virtualNormalBundleClass C (((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι ≫ sZ)
           ((componentNeighbourhood i a).ι ≫ sX) (componentRestriction i a)
           (componentRestriction_comp_structureMorphism C sZ sX i hi a) (𝒩.toComponent i a) m).cap
           (g ∣_ componentNeighbourhood i a) n
@@ -595,7 +595,7 @@ theorem chowGroupRestrict_piece_completedVirtualNormalGysinClass_cap [IsLocallyN
     apply pullback.hom_ext
     · simp
     · simp [morphismRestrict_ι]
-  have hθ := isoPullback_hom_comp_structureMorphism C ((Z.connectedComponentOpens a).ι ≫ sZ)
+  have hθ := isoPullback_hom_comp_structureMorphism C (((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι ≫ sZ)
     ((componentNeighbourhood i a).ι ≫ sX) (isPullback_pieceProjection sq a)
     (componentRestriction_comp_structureMorphism C sZ sX i hi a)
     ((i' ⁻¹ᵁ (g ⁻¹ᵁ componentNeighbourhood i a)).ι ≫ sZ') hi'a
@@ -604,7 +604,7 @@ theorem chowGroupRestrict_piece_completedVirtualNormalGysinClass_cap [IsLocallyN
       baseChangeMapOfEq i g (g ⁻¹ᵁ componentNeighbourhood i a).ι _ rfl) ≫
         (pullback.fst i g ≫ sZ) =
       pullback.fst (componentRestriction i a) (g ∣_ componentNeighbourhood i a) ≫
-        ((Z.connectedComponentOpens a).ι ≫ sZ) := by
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι ≫ sZ) := by
     rw [Category.assoc, baseChangeMapOfEq_comp_structure, componentTestIso_hom_fst_assoc]
   rw [← chowGroupRestrict_congr C (pullback.fst i g ≫ sZ)
       ((i' ⁻¹ᵁ (g ⁻¹ᵁ componentNeighbourhood i a)).ι ≫ sZ') _
@@ -643,7 +643,7 @@ end Pieces
 section TopChern
 
 variable (C : ChowSituation.{u}) {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
-  (E : X.Modules) [SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] (U : X.Opens)
+  (E : X.Modules) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] (U : X.Opens)
 
 /-- The restriction of the cap product with the degree `e` top Chern class to an open subscheme
 is the operation of that Chern class on the open. -/
@@ -663,7 +663,7 @@ module has rank `e`**, is the cap product with the `e`-th Chern class of Stacks 
 restricted module: `c_top(E) ∩ α` restricts to `c_e(E|_U) ∩ α|_U` (Stacks 0B76 (2) for the
 degree-`e` part of `c_top(E)`, with `Stacks.Chow.idRule_topChernTotalClass_self`). -/
 theorem chowGroupRestrict_topChernCap (e : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} ((Scheme.Modules.pullback U.ι).obj E) e]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} ((Scheme.Modules.pullback U.ι).obj E) e]
     (k : ℤ) (α : chowGroup C sX k) :
     chowGroupRestrict C sX (U.ι ≫ sX) U.ι rfl (k - e) (topChernCap C sX E k e α) =
       GenuineChern.chernCap C e (U.ι ≫ sX) ((Scheme.Modules.pullback U.ι).obj E) k (Fin.last e)
@@ -694,22 +694,22 @@ connected component of `X` both modules have the same constant rank `s`, and the
 product with the degree-`e` part of `c_top` is `c_s ∩ -` if `e = s` and zero otherwise; for
 isomorphic modules of constant rank these agree (`Stacks.Chow.GenuineChern.chernCap_congr`). A
 Chow class is determined by its restrictions to the connected components (Stacks 0FDZ). -/
-theorem topChernCap_congr {E E' : X.Modules} [SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
-    [SheafOfModules.IsFiniteLocallyFree.{u, u, u} E'] (φ : E ≅ E') (k : ℤ) (e : ℕ)
+theorem topChernCap_congr {E E' : X.Modules} [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E'] (φ : E ≅ E') (k : ℤ) (e : ℕ)
     (α : chowGroup C sX k) : topChernCap C sX E k e α = topChernCap C sX E' k e α := by
-  have hdec := Scheme.isClopenDecomposition_connectedComponentOpens X
+  have hdec := AlgebraicGeometry.Scheme.isClopenDecomposition_connectedComponentOpens X
   apply (chowGroupClopenEquiv C sX hdec (k - e)
     (rationalEquivalenceDecomposes_of_isClopenDecomposition C sX hdec (k - e))).injective
   funext a
   rw [chowGroupClopenEquiv_apply, chowGroupClopenEquiv_apply,
     chowGroupClopenRestrict_eq_chowGroupRestrict, chowGroupClopenRestrict_eq_chowGroupRestrict]
   have := isFiniteLocallyFreeOfRank_componentRank E a
-  have φa := (Scheme.Modules.pullback (X.connectedComponentOpens a).ι).mapIso φ
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback (X.connectedComponentOpens a).ι).obj E') (componentRank E a) :=
+  have φa := (Scheme.Modules.pullback ((AlgebraicGeometry.Scheme.connectedComponentOpens X a)).ι).mapIso φ
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      ((Scheme.Modules.pullback ((AlgebraicGeometry.Scheme.connectedComponentOpens X a)).ι).obj E') (componentRank E a) :=
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u} φa inferInstance
   obtain ⟨x, hx⟩ := _root_.ConnectedComponents.surjective_coe a
-  have hxa : x ∈ X.connectedComponentOpens a := (Scheme.mem_connectedComponentOpens X).2 hx
+  have hxa : x ∈ (AlgebraicGeometry.Scheme.connectedComponentOpens X a) := (AlgebraicGeometry.Scheme.mem_connectedComponentOpens X).2 hx
   by_cases he : e = componentRank E a
   · subst he
     rw [chowGroupRestrict_topChernCap C sX E _ (componentRank E a) k α,
@@ -717,10 +717,10 @@ theorem topChernCap_congr {E E' : X.Modules} [SheafOfModules.IsFiniteLocallyFree
     exact GenuineChern.chernCap_congr C _ _ φa _ _ _
   · rw [chowGroupRestrict_topChernCap_of_ne C sX E _ (componentRank E a) e
         (fun y hy ↦ mem_rankLocus_of_isFiniteLocallyFreeOfRank_pullback E
-          (X.connectedComponentOpens a).ι _ inferInstance ⟨y, hy⟩) he k α,
+          ((AlgebraicGeometry.Scheme.connectedComponentOpens X a)).ι _ inferInstance ⟨y, hy⟩) he k α,
       chowGroupRestrict_topChernCap_of_ne C sX E' _ (componentRank E a) e
         (fun y hy ↦ mem_rankLocus_of_isFiniteLocallyFreeOfRank_pullback E'
-          (X.connectedComponentOpens a).ι _ inferInstance ⟨y, hy⟩) he k α]
+          ((AlgebraicGeometry.Scheme.connectedComponentOpens X a)).ι _ inferInstance ⟨y, hy⟩) he k α]
 
 end TopChernCongr
 

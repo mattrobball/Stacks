@@ -31,6 +31,7 @@ topoi of algebraic spaces and the derived pullback
 * [Stacks Project, Tag 08G5](https://stacks.math.columbia.edu/tag/08G5)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
@@ -39,15 +40,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-- The morphism of chart spaces induced by a morphism of the underlying objects of two étale
 charts of different algebraic spaces. -/
@@ -90,7 +92,7 @@ theorem isPerfect_smallEtaleDerivedModulePullback (f : X ⟶ Y)
       exists_chart_pullback B S hS f V₁ q₁ hq₁ (m' ≫ m'') z₁ w hw.symm
     refine ⟨T', π ≫ π₁, Sieve.le_generate R _ _ (show R (π ≫ π₁) from ⟨W', p', hp',
       (hR₀mod m'' hm'').chartRestriction m'⟩), w', ?_⟩
-    rw [Functor.map_comp, Functor.map_comp, Scheme.Hom.comp_apply, hw'₁, hz₁]
+    rw [Functor.map_comp, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hw'₁, hz₁]
   · exact (hW.smallEtaleDerivedModulePullback_obj (chartSpaceHom q)).of_iso
       ((smallEtaleDerivedModulePullbackCompIso B S hS (chartSpaceHom q)
           (chartToSpace B S hS Y W)).app E ≪≫
@@ -121,10 +123,11 @@ theorem isPerfect_unit (X : AlgebraicSpaces B S hS) :
         (DerivedCategory.singleFunctorIsoCompQ _ 0).app _⟩⟩
     by_cases hj : j = 0
     · subst hj
-      exact (isRetractOfFiniteFree_self _).of_iso
+      exact (CategoryTheory.isRetractOfFiniteFree_self _).of_iso
         (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 _).symm
     · exact ⟨0, 0, 0, (HomologicalComplex.isZero_single_obj_X _ 0 _ j hj).eq_of_src _ _⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

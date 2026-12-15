@@ -70,15 +70,15 @@ theorem supp_pullback_fiberι_baseChange (f : X ⟶ S) (g : S' ⟶ S) (F : X.Mod
     [F.IsFiniteType] (t : S') :
     SheafOfModules.supp ((Scheme.Modules.pullback ((pullback.snd f g).fiberι t)).obj
         ((Scheme.Modules.pullback (pullback.fst f g)).obj F)) =
-      restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t ⁻¹'
+      AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t ⁻¹'
         SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (g t))).obj F) := by
   have hpoint : ∀ y : (pullback.snd f g).fiber t,
-      f.fiberι (g t) (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
+      f.fiberι (g t) (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
           pullback.condition t y) =
         pullback.fst f g ((pullback.snd f g).fiberι t y) := fun y => by
     simpa only [Scheme.Hom.comp_apply] using
       congrArg (fun q : (pullback.snd f g).fiber t ⟶ X => q y)
-        (restrictedFiberMap_fiberι f (pullback.snd f g) (pullback.fst f g) g
+        (AlgebraicGeometry.restrictedFiberMap_fiberι f (pullback.snd f g) (pullback.fst f g) g
           pullback.condition t)
   rw [SheafOfModules.supp_pullback, SheafOfModules.supp_pullback, SheafOfModules.supp_pullback]
   ext y
@@ -89,7 +89,7 @@ theorem supp_pullback_fiberι_baseChange (f : X ⟶ S) (g : S' ⟶ S) (F : X.Mod
 isomorphism on the residue field at `t`. -/
 private theorem isIso_restrictedFiberMap_baseChange (f : X ⟶ S) [LocallyOfFiniteType f]
     (g : S' ⟶ S) (t : S') (hres : IsIso (g.residueFieldMap t)) :
-    IsIso (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t) :=
+    IsIso (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t) :=
   @AlgebraicGeometry.isIso_baseChangeFiberMap _ _ _ f g t hres
 
 /-- The multiplicity of the base-changed module at a point of a fibre of `X ×_S S' ⟶ S'` is the
@@ -102,16 +102,16 @@ theorem sheafMultiplicity_pullback_fiberι_baseChange (f : X ⟶ S) [LocallyOfFi
     sheafMultiplicity ((Scheme.Modules.pullback ((pullback.snd f g).fiberι t)).obj
           ((Scheme.Modules.pullback (pullback.fst f g)).obj F)) x =
       sheafMultiplicity ((Scheme.Modules.pullback (f.fiberι (g t))).obj F)
-        (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t x) := by
+        (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t x) := by
   have := isIso_restrictedFiberMap_baseChange f g t hres
   have e : (Scheme.Modules.pullback ((pullback.snd f g).fiberι t)).obj
         ((Scheme.Modules.pullback (pullback.fst f g)).obj F) ≅
-      (Scheme.Modules.pullback (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
+      (Scheme.Modules.pullback (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
           pullback.condition t)).obj ((Scheme.Modules.pullback (f.fiberι (g t))).obj F) :=
     (Scheme.Modules.pullbackComp ((pullback.snd f g).fiberι t) (pullback.fst f g)).app F ≪≫
-      (Scheme.Modules.pullbackCongr (restrictedFiberMap_fiberι f (pullback.snd f g)
+      (Scheme.Modules.pullbackCongr (AlgebraicGeometry.restrictedFiberMap_fiberι f (pullback.snd f g)
           (pullback.fst f g) g pullback.condition t).symm).app F ≪≫
-        ((Scheme.Modules.pullbackComp (restrictedFiberMap f (pullback.snd f g)
+        ((Scheme.Modules.pullbackComp (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g)
           (pullback.fst f g) g pullback.condition t) (f.fiberι (g t))).app F).symm
   exact (sheafMultiplicity_eq_of_iso e x).trans
     (sheafMultiplicity_pullback_of_isOpenImmersion _ _ x)
@@ -134,7 +134,7 @@ theorem supportDimension_le_of_baseChange (f : X ⟶ S) [LocallyOfFiniteType f] 
   have := isIso_restrictedFiberMap_baseChange f g t (hres t)
   rw [supp_pullback_fiberι_baseChange f g F t]
   refine le_trans ?_ (hdim (g t))
-  exact ((((restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
+  exact ((((AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
     pullback.condition t).isEmbedding.isInducing).comp
       Topology.IsInducing.subtypeVal).codRestrict fun y => y.property).topologicalKrullDim_le
 
@@ -162,7 +162,7 @@ theorem familyAssociatedToModule_baseChange (f : X ⟶ S) [LocallyOfFiniteType f
   have hresIso : IsIso (Spec.map (g.residueFieldMap t)) :=
     have : IsIso (g.residueFieldMap t) := hres t
     inferInstance
-  let m := restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t
+  let m := AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t
   let sX := (pullback.snd f g).fiberToSpecResidueField t
   let sY := f.fiberToSpecResidueField (g t)
   let Cx := fieldChowSituation (S'.residueField t)
@@ -177,7 +177,7 @@ theorem familyAssociatedToModule_baseChange (f : X ⟶ S) [LocallyOfFiniteType f
     rw [fieldChowSituation_dimensionFunction_eq_zero,
       fieldChowSituation_dimensionFunction_eq_zero]
   have hdimRel := relativeDimension_eq_of_openImmersion_over_iso m sX sY eRes
-    (restrictedFiberMap_comp_fiberToSpecResidueField f (pullback.snd f g) (pullback.fst f g) g
+    (AlgebraicGeometry.restrictedFiberMap_comp_fiberToSpecResidueField f (pullback.snd f g) (pullback.fst f g) g
       pullback.condition t).symm Cx.dimensionFunction Cy.dimensionFunction hδ x
   have hsupp : x ∈ SheafOfModules.supp N ↔ m x ∈ SheafOfModules.supp M := by
     rw [supp_pullback_fiberι_baseChange f g F t]

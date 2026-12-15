@@ -55,6 +55,7 @@ algebra `⋀_{Rₛ}(M')` as a whole; only the individual homogeneous pieces are 
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open scoped TensorProduct
@@ -108,3 +109,4 @@ instance IsLocalization.isLocalizedModule_exteriorPowerMap (S : Submonoid R)
     (IsLocalization.exteriorPowerMap_ιMulti Rₛ f n)
 
 end
+end Stacks

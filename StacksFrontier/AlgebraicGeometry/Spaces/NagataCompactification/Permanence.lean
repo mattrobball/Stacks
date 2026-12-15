@@ -46,17 +46,19 @@ algebraic spaces.
 * [Stacks Project, Tag 04WP](https://stacks.math.columbia.edu/tag/04WP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace HasCompactification
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Compactifiability is unchanged by precomposing with an isomorphism**: the composite of an
 isomorphism with a quasi-compact open immersion is a quasi-compact open immersion. -/
@@ -101,18 +103,18 @@ theorem of_isPullback {X Y X' Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {q : X
   obtain ⟨Xc, j, p, hXc, hj, hjqc, hp, rfl⟩ := hf
   have hbot : IsPullback (pullback.fst p g) (pullback.snd p g) p g :=
     IsPullback.of_hasPullback p g
-  have hP : IsAlgebraicSpace B S hS (pullback p g) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback p g) :=
     isAlgebraicSpace_pullback B S hS p g hXc hY' hY
   have hp' : IsProper B S hS (pullback.snd p g) :=
     isProper_of_isPullback B S hS hP hXc hY' hY hbot hp
-  let ℓ : X' ⟶ pullback p g := pullback.lift (q ≫ j) f' ((Category.assoc _ _ _).trans sq.w)
+  let ℓ : X' ⟶ Limits.pullback p g := pullback.lift (q ≫ j) f' ((Category.assoc _ _ _).trans sq.w)
   have hℓsnd : ℓ ≫ pullback.snd p g = f' := pullback.lift_snd _ _ _
   have htop : IsPullback q ℓ j (pullback.fst p g) :=
     IsPullback.of_bot (by rwa [hℓsnd]) (pullback.lift_fst _ _ _).symm hbot
   have hℓ : IsOpenImmersion B S hS ℓ :=
     (MorphismProperty.relative_isStableUnderBaseChange
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))).of_isPullback htop hj
   have hℓqc : IsQuasiCompact B S hS ℓ := isQuasiCompact_of_isPullback B S hS htop hjqc
   exact of_eq hℓsnd (of_isOpenImmersion_isProper ℓ _ hP hℓ hℓqc hp')
@@ -122,3 +124,4 @@ end HasCompactification
 end AlgebraicGeometry.Space
 
 end
+end Stacks

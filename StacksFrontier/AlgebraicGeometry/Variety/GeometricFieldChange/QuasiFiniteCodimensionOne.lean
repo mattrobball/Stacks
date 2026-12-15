@@ -47,13 +47,15 @@ is quasi-finite. Restriction of a morphism over an open subscheme is Mathlib's `
 * [Stacks Project, Tag 0AB7](https://stacks.math.columbia.edu/tag/0AB7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private lemma eq_of_specializes_genericPoint
     {T : Type*} [TopologicalSpace T] [T0Space T] [QuasiSober T]
@@ -63,7 +65,7 @@ private lemma eq_of_specializes_genericPoint
       (specializes_iff_closure_subset.mp h)))).eq
 
 private lemma quasiFiniteAt_of_genericPoint_of_isAlgebraic
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] (η : X)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] (η : X)
     (hη : η ∈ genericPoints X)
     (hηalg : letI := (f.residueFieldMap η).hom.toAlgebra
       Algebra.IsAlgebraic (Y.residueField (f η)) (X.residueField η)) :
@@ -72,10 +74,10 @@ private lemma quasiFiniteAt_of_genericPoint_of_isAlgebraic
       ¬ ∃ z : f.fiber (f η), z ≠ f.asFiber η ∧ z ⤳ f.asFiber η := by
     rintro ⟨z, hzne, hspec⟩
     have hspec' : Specializes (f.fiberι (f η) z) η := by
-      simpa only [Scheme.Hom.fiberι_asFiber] using
+      simpa only [AlgebraicGeometry.Scheme.Hom.fiberι_asFiber] using
         hspec.map (f.fiberι (f η)).continuous
     exact hzne ((f.fiberι (f η)).isEmbedding.injective (by
-      rw [Scheme.Hom.fiberι_asFiber]
+      rw [AlgebraicGeometry.Scheme.Hom.fiberι_asFiber]
       exact eq_of_specializes_genericPoint hη hspec'))
   have hchar := (quasiFiniteAt_tfae f η).out 3 1
   exact hchar.mp ⟨isClosed_asFiber_of_isAlgebraic_residueField f η hηalg,
@@ -98,13 +100,13 @@ public lemma genericPoints_mem_dense_open {Y : Type*} [TopologicalSpace Y]
 Noetherian scheme need not be a Noetherian space, so
 `AlgebraicGeometry.genericPoints_mem_dense_open` is applied on an affine open containing the
 point, which is Noetherian and in which the point is still a generic point. -/
-public lemma scheme_genericPoints_mem_dense_open (Y : Scheme.{u})
-    [IsLocallyNoetherian Y] {D : Set Y} (hD : IsOpen D)
+public lemma scheme_genericPoints_mem_dense_open (Y : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsLocallyNoetherian Y] {D : Set Y} (hD : IsOpen D)
     (hd : Dense D) {y : Y} (hy : y ∈ genericPoints Y) : y ∈ D := by
   obtain ⟨_, ⟨V : Y.Opens, hV, rfl⟩, hyV, -⟩ :=
     Y.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ y) isOpen_univ
   have : CompactSpace V := isCompact_iff_compactSpace.mp hV.isCompact
-  have : IsNoetherian V := { __ := isLocallyNoetherian_of_isOpenImmersion V.ι }
+  have : AlgebraicGeometry.IsNoetherian V := { __ := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion V.ι }
   let v : V := ⟨y, hyV⟩
   have hcomp : V.ι ⁻¹' closure ({y} : Set Y) ∈ irreducibleComponents V :=
     preimage_mem_irreducibleComponents hy V.ι.isOpenEmbedding
@@ -123,12 +125,12 @@ public lemma scheme_genericPoints_mem_dense_open (Y : Scheme.{u})
   simpa [v] using hvD
 
 private lemma quasiFiniteAt_of_genericPoint_of_isLocallyNoetherian_dense
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f]
-    (hY : IsLocallyNoetherian Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f]
+    (hY : AlgebraicGeometry.IsLocallyNoetherian Y)
     (hD : Dense {x : X | quasiFiniteAt f x})
     (η : X) (hη : η ∈ genericPoints X) : quasiFiniteAt f η := by
-  have : IsLocallyNoetherian Y := hY
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian Y := hY
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   exact (mem_quasiFiniteLocus_iff f η).mp
     (scheme_genericPoints_mem_dense_open X (quasiFiniteLocus f).is_open'
       (hD.mono fun x hx => (mem_quasiFiniteLocus_iff f x).mpr hx) hη)
@@ -136,13 +138,13 @@ private lemma quasiFiniteAt_of_genericPoint_of_isLocallyNoetherian_dense
 /-- The scheme-theoretic fibre of a morphism locally of finite type is locally
 Noetherian, being of finite type over a field. -/
 @[sga "6 X 7.16" "partial"]
-private lemma fiber_isLocallyNoetherian {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (s : Y) : IsLocallyNoetherian (f.fiber s) :=
-  inferInstanceAs (IsLocallyNoetherian (pullback f (Y.fromSpecResidueField s)))
+private lemma fiber_isLocallyNoetherian {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (s : Y) : AlgebraicGeometry.IsLocallyNoetherian (f.fiber s) :=
+  inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (pullback f (Y.fromSpecResidueField s)))
 
 /-- Quasi-finiteness at `x` is zero-dimensionality of the fibre at `x`. -/
-private lemma quasiFiniteAt_iff_topologicalKrullDimAt_fiber_eq_zero {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [LocallyOfFiniteType f] (x : X) :
+private lemma quasiFiniteAt_iff_topologicalKrullDimAt_fiber_eq_zero {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) :
     quasiFiniteAt f x ↔ topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = 0 := by
   have := fiber_isLocallyNoetherian f (f x)
   rw [topologicalKrullDimAt_eq_zero_iff_isIsolatedPoint]
@@ -155,7 +157,7 @@ specialize to the chosen point, or alternatively to assume quasi-finiteness at e
 point or on a dense set over a locally Noetherian target. -/
 @[stacks 0AB6]
 theorem quasiFiniteAt_of_target_stalk_dimension_le_one
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] (y : Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] (y : Y)
     (hyNoetherian : IsNoetherianRing (Y.presheaf.stalk y))
     (hyDimension : ringKrullDim (Y.presheaf.stalk y) ≤ 1)
     (hgeneric :
@@ -166,7 +168,7 @@ theorem quasiFiniteAt_of_target_stalk_dimension_le_one
         letI := (f.residueFieldMap η).hom.toAlgebra
         Algebra.IsAlgebraic (Y.residueField (f η)) (X.residueField η)) ∨
       (∀ η : X, η ∈ genericPoints X → quasiFiniteAt f η) ∨
-      (IsLocallyNoetherian Y ∧ Dense {x : X | quasiFiniteAt f x})) :
+      (AlgebraicGeometry.IsLocallyNoetherian Y ∧ Dense {x : X | quasiFiniteAt f x})) :
     ∀ x : X, f x = y → quasiFiniteAt f x := by
   intro x hx
   have hdim : topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = 0 := by
@@ -188,7 +190,7 @@ theorem quasiFiniteAt_of_target_stalk_dimension_le_one
 /-- **Stacks Project, Tag 0AB7.** A proper morphism which is generically quasi-finite is finite
 over a neighbourhood of a point whose local ring is Noetherian of dimension at most one. -/
 @[stacks 0AB7] theorem exists_isFinite_morphismRestrict_of_ringKrullDim_stalk_le_one
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f] (y : Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsProper f] (y : Y)
     [IsNoetherianRing (Y.presheaf.stalk y)] (hy : ringKrullDim (Y.presheaf.stalk y) ≤ 1)
     (h : (∀ (η : X), η ∈ genericPoints X → letI := (f.residueFieldMap η).hom.toAlgebra
         Algebra.IsAlgebraic (Y.residueField (f η)) (X.residueField η)) ∨
@@ -196,16 +198,17 @@ over a neighbourhood of a point whose local ring is Noetherian of dimension at m
           letI := (f.residueFieldMap η).hom.toAlgebra
           Algebra.IsAlgebraic (Y.residueField (f η)) (X.residueField η)) ∨
         ((∀ (η : X), η ∈ genericPoints X → quasiFiniteAt f η) ∨
-          (IsLocallyNoetherian Y ∧ Dense {x : X | quasiFiniteAt f x})))) :
-    ∃ V : Y.Opens, y ∈ V ∧ IsFinite (f ∣_ V) := by
-  refine exists_isFinite_morphismRestrict_of_finite_preimage_singleton f y
+          (AlgebraicGeometry.IsLocallyNoetherian Y ∧ Dense {x : X | quasiFiniteAt f x})))) :
+    ∃ V : Y.Opens, y ∈ V ∧ AlgebraicGeometry.IsFinite (f ∣_ V) := by
+  refine AlgebraicGeometry.exists_isFinite_morphismRestrict_of_finite_preimage_singleton f y
     ((f.isCompact_preimage_singleton y).finite ?_)
   rw [isDiscrete_iff_discreteTopology, discreteTopology_iff_isOpen_singleton]
   rintro ⟨x, rfl⟩
   rw [← (f.fiberHomeo (f x)).symm.isOpen_image, Set.image_singleton]
-  exact Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber.mp
+  exact AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber.mp
     (quasiFiniteAt_of_target_stalk_dimension_le_one f (f x) inferInstance hy h x rfl).2
 
 end AlgebraicGeometry
 
 end
+end Stacks

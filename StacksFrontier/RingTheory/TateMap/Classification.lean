@@ -115,7 +115,7 @@ theorem isLocalization_lciOfQuot :
       (localizedCompleteIntersection A n h f) := by
   let := (lciOfQuot h f).toRingHom.toAlgebra
   have hloc := isLocalization_away_localizedQuotient A n h f
-  let e := localizedQuotientEquiv A n h f
+  let e := Discriminant.localizedQuotientEquiv A n h f
   have he : ∀ x : MvPolynomial (Fin n) A ⧸ Ideal.span (Set.range f),
       e.toRingEquiv (algebraMap _ (localizedQuotient A n h f) x) =
         algebraMap _ (localizedCompleteIntersection A n h f) x := by
@@ -527,7 +527,7 @@ theorem exists_classification {A : Type u} [CommRing A] {n : ℕ} (h : MvPolynom
       Algebra.QuasiFinite (univBase.{u} n d) (univChart n d k) ∧
       algebraMap (MvPolynomial (Fin n) A) (localizedCompleteIntersection A n h f)
         (MvPolynomial.map φ k) ∉ q := by
-  obtain ⟨d, hd, φ₀, hφ₀⟩ := exists_universalCoefficientSpecialization n f
+  obtain ⟨d, hd, φ₀, hφ₀⟩ := AlgebraicGeometry.exists_universalCoefficientSpecialization n f
   let φ : univBase.{u} n d →+* A := φ₀.comp (univBaseEquiv.{u} n d).toRingHom
   have hf : ∀ i, MvPolynomial.map φ (univPoly n d i) = f i := by
     intro i

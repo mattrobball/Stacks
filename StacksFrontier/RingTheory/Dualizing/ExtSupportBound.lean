@@ -42,7 +42,8 @@ inequality also records the required vanishing of Ext.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 open Pointwise
 
 attribute [local instance] HasDerivedCategory.standard
@@ -55,7 +56,7 @@ private lemma extPrecomp_lsmul_zero
     {A : Type u} [CommRing A]
     (M : Type (max v u)) [AddCommGroup M] [Module A M]
     (K : DerivedCategory (ModuleCat.{max v u} A)) (a : A)
-    (x : DerivedCategory.Ext
+    (x : CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj (ModuleCat.of A M)) K 0) :
     extPrecomp (LinearMap.lsmul A M a) K 0 x = a • x := by
   have hmap : (DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).map
@@ -75,9 +76,9 @@ private noncomputable def extRestrictionLinear
     {A : Type u} [CommRing A] [IsLocalRing A]
     (M : Type (max v u)) [AddCommGroup M] [Module A M]
     (K : DerivedCategory (ModuleCat.{max v u} A)) (i : ℤ) :
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj (ModuleCat.of A M)) K i →ₗ[A]
-      DerivedCategory.Ext
+      CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
           (ModuleCat.of A (maximalIdealPowerTorsion (A := A) M))) K i where
   toFun := extRestriction M K i
@@ -89,10 +90,10 @@ private noncomputable def extComparisonLinear
     {A : Type u} [CommRing A] [IsLocalRing A]
     (M : Type (max v u)) [AddCommGroup M] [Module A M]
     (K : DerivedCategory (ModuleCat.{max v u} A)) (i : ℤ) :
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
         (ModuleCat.of A (quotientMaximalIdealPowerTorsion (A := A) M))) K i →ₗ[A]
-      DerivedCategory.Ext
+      CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj (ModuleCat.of A M)) K i where
   toFun := extComparison M K i
   map_add' := (extComparison M K i).map_add
@@ -161,7 +162,7 @@ private lemma support_subset_of_ext_zero
     [Module A M] [Module.Finite A M]
     (K : DerivedCategory (ModuleCat.{max v u} A)) :
     Module.support A
-      (DerivedCategory.Ext
+      (CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj (ModuleCat.of A M)) K 0) ⊆
       Module.support A M := by
   intro p hp
@@ -180,14 +181,14 @@ private lemma ext_zero_subsingleton_of_depth_pos
     (K : DerivedCategory (ModuleCat.{max v u} A))
     (hK : IsNormalizedDualizingComplex K)
     (hdepth : 0 < Module.depth A (IsLocalRing.maximalIdeal A) M) :
-    Subsingleton (DerivedCategory.Ext
+    Subsingleton (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj (ModuleCat.of A M)) K 0) := by
   obtain ⟨δ, hleast, hdepthEq⟩ :=
     depth_eq_least_nonzero_negative_ext
       (A := A) (M := M) K hK ‹Nontrivial M›
   by_contra hsub
   have hzero : 0 ∈ {j : ℕ | Nontrivial
-      (DerivedCategory.Ext
+      (CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj (ModuleCat.of A M))
         K (-(j : ℤ)))} := by
     simpa using not_subsingleton_iff_nontrivial.mp hsub
@@ -201,7 +202,7 @@ private noncomputable def naturalMatlisLinearEquiv
     (K : DerivedCategory (ModuleCat.{max v u} A))
     (c : NaturalMatlisExtComparison A K E)
     (hM : IsFiniteLength A M) :
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj (ModuleCat.of A M)) K 0 ≃ₗ[A]
       (M →ₗ[A] E) :=
   (c.equiv M hM).toLinearEquiv fun a x => by
@@ -242,7 +243,7 @@ private lemma supportDim_ext_zero_le_zero
     (M : Type (max v u)) [AddCommGroup M] [Module A M]
     [Module.Finite A M] [Nontrivial M] :
     Module.supportDim A
-      (DerivedCategory.Ext
+      (CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
           (ModuleCat.of A M)) K 0) ≤ 0 := by
   obtain ⟨d, hd⟩ := exists_supportDim_eq_nat (A := A) M
@@ -294,14 +295,14 @@ private lemma supportDim_ext_le_nonpos_of_neg
     (ih : ∀ m < d, ∀ (N : Type (max v u)) [AddCommGroup N] [Module A N] [Module.Finite A N]
       [Nontrivial N], Module.supportDim A N = (m : WithBot ℕ∞) → ∀ j : ℤ, j ≤ 0 →
       Module.supportDim A
-        (DerivedCategory.Ext
+        (CategoryTheory.DerivedCategory.Ext
           ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj (ModuleCat.of A N)) K j) ≤
         (((Int.toNat (-j) : ℕ) : ℕ∞) : WithBot ℕ∞)) :
     Module.supportDim A
-      (DerivedCategory.Ext
+      (CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj (ModuleCat.of A M)) K i) ≤
       (((Int.toNat (-i) : ℕ) : ℕ∞) : WithBot ℕ∞) := by
-  let X := DerivedCategory.Ext
+  let X := CategoryTheory.DerivedCategory.Ext
     ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj (ModuleCat.of A M)) K i
   rcases subsingleton_or_nontrivial X with _ | _
   · exact (Module.supportDim_eq_bot_of_subsingleton A X).trans_le bot_le
@@ -341,7 +342,7 @@ private theorem supportDim_ext_le_nonpos
     (hd : Module.supportDim A M = (d : WithBot ℕ∞))
     (i : ℤ) (hi : i ≤ 0) :
     Module.supportDim A
-      (DerivedCategory.Ext
+      (CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj (ModuleCat.of A M)) K i) ≤
       (((Int.toNat (-i) : ℕ) : ℕ∞) : WithBot ℕ∞) := by
   induction d using Nat.strong_induction_on generalizing M i with
@@ -360,14 +361,14 @@ public theorem supportDim_ext_le_neg_degree
     [AddCommGroup M] [Module A M] [Module.Finite A M] [Nontrivial M]
     (hK : IsNormalizedDualizingComplex K) (i : ℤ) :
     Module.supportDim A
-        (DerivedCategory.Ext
+        (CategoryTheory.DerivedCategory.Ext
           ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
             (ModuleCat.of A M)) K i) ≤
       if i ≤ 0 then (((Int.toNat (-i) : ℕ) : ℕ∞) : WithBot ℕ∞) else ⊥ := by
   obtain ⟨d, hd⟩ := exists_supportDim_eq_nat (A := A) M
   by_cases hi : i ≤ 0
   · simpa [hi] using supportDim_ext_le_nonpos K hK d M hd i hi
-  · let X := DerivedCategory.Ext
+  · let X := CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj (ModuleCat.of A M)) K i
     rcases subsingleton_or_nontrivial X with _ | _
     · rw [Module.supportDim_eq_bot_of_subsingleton]
@@ -375,3 +376,4 @@ public theorem supportDim_ext_le_neg_degree
     · exact absurd (ext_degree_mem_Icc_of_nontrivial K hK d hd i ‹_›).2 hi
 
 end Dualizing
+end Stacks

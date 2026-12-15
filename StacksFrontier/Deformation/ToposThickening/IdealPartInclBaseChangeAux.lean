@@ -73,11 +73,12 @@ comparison carries the first unit to the unit of `Deformation.ComplexLift.extend
 * [Stacks Project, Tag 05V4](https://stacks.math.columbia.edu/tag/05V4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe v' u u'
 
@@ -274,3 +275,4 @@ theorem idealPartIncl_app_pureTensorClass_unit
 end Deformation.ComplexLift
 
 end
+end Stacks

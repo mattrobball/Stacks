@@ -31,18 +31,20 @@ local Krull dimension of an étale scheme chart at a point above it (Stacks 04N5
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **An immersion of algebraic spaces does not raise the dimension at a point.** If
 `f : F ⟶ G` is an immersion of algebraic spaces over `S` and `x ∈ |F|`, then
 `dim_x(F) ≤ dim_{f(x)}(G)`. -/
-theorem dimensionAtPoint_le_of_isImmersion (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem dimensionAtPoint_le_of_isImmersion (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (f : F ⟶ G) (hf : IsImmersion B S hS f) (x : points B S hS F) :
@@ -57,7 +59,7 @@ theorem dimensionAtPoint_le_of_isImmersion (B : BigFppfSite.{u}) (S : Scheme.{u}
   have hci : AlgebraicGeometry.IsImmersion
       ((BigFppfOver.toScheme B S hS).map j) := hf.property_snd a
   have hEt : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (hf.rep.fst a) :=
     (isEtale_iff_presheaf_of_yoneda B S hS (hf.rep.fst a)).1
       (isEtale_of_isPullback_yoneda B S hS hsq.flip
@@ -79,7 +81,7 @@ theorem dimensionAtPoint_le_of_isImmersion (B : BigFppfSite.{u}) (S : Scheme.{u}
 /-- **A closed immersion of algebraic spaces does not raise the dimension at a point.** If
 `f : F ⟶ G` is a closed immersion of algebraic spaces over `S` and `x ∈ |F|`, then
 `dim_x(F) ≤ dim_{f(x)}(G)`. -/
-theorem dimensionAtPoint_le_of_isClosedImmersion (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem dimensionAtPoint_le_of_isClosedImmersion (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (f : F ⟶ G) (hf : IsClosedImmersion B S hS f) (x : points B S hS F) :
@@ -91,3 +93,4 @@ theorem dimensionAtPoint_le_of_isClosedImmersion (B : BigFppfSite.{u}) (S : Sche
 end AlgebraicGeometry.Space
 
 end
+end Stacks

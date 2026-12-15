@@ -33,15 +33,17 @@ rational function `f`, and their Weil divisors differ by the principal divisor o
 * [Stacks Project, Tag 0BE3](https://stacks.math.columbia.edu/tag/0BE3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### A regular meromorphic section has nonzero generic value -/
 
@@ -58,7 +60,7 @@ theorem injective_sheafIso_hom_app {Y : TopCat.{u}} {F G : TopCat.Sheaf CommRing
 
 /-- On an integral scheme the unit of the ring of meromorphic functions on the whole space is
 nonzero. -/
-theorem one_ne_zero_totalQuotientSheaf_top (X : Scheme.{u}) [IsIntegral X] :
+theorem one_ne_zero_totalQuotientSheaf_top (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] :
     (1 : (totalQuotientSheaf X.sheaf).obj.obj (op (⊤ : X.Opens))) ≠ 0 := by
   intro h
   have hiso := injective_sheafIso_hom_app (totalQuotientSheafIsoConstant X).val
@@ -72,19 +74,19 @@ theorem one_ne_zero_totalQuotientSheaf_top (X : Scheme.{u}) [IsIntegral X] :
       ⟨⟨genericPoint X, trivial⟩⟩).injective (by rw [map_one, map_zero, h0]))
 
 /-- A regular meromorphic section on an integral scheme is nonzero on the whole space. -/
-theorem val_top_ne_zero_of_isRegularMeromorphicSection [IsIntegral X] (L : X.Modules)
+theorem val_top_ne_zero_of_isRegularMeromorphicSection [AlgebraicGeometry.IsIntegral X] (L : X.Modules)
     (s : MeromorphicSection X.sheaf L) (hs : IsRegularMeromorphicSection X.sheaf L s) :
     s.val (op (⊤ : X.Opens)) ≠ 0 := by
   intro h
   refine one_ne_zero_totalQuotientSheaf_top X
-    (SheafOfModules.app_injective_of_mono hs (op (⊤ : X.Opens)) ?_)
+    (CategoryTheory.SheafOfModules.app_injective_of_mono hs (op (⊤ : X.Opens)) ?_)
   have h1 := SheafOfModules.unitHomEquiv_apply_coe (meromorphicSectionSheaf X.sheaf L)
     ((meromorphicSectionSheaf X.sheaf L).unitHomEquiv.symm s) (op (⊤ : X.Opens))
   rw [Equiv.apply_symm_apply] at h1
   exact (h1.symm.trans h).trans (map_zero _).symm
 
 /-- The element of the generic stalk representing a regular meromorphic section is nonzero. -/
-theorem ne_zero_of_isRegularMeromorphicSection [IsIntegral X] (L : X.Modules)
+theorem ne_zero_of_isRegularMeromorphicSection [AlgebraicGeometry.IsIntegral X] (L : X.Modules)
     [L.IsQuasicoherent] (s : MeromorphicSection X.sheaf L)
     (hs : IsRegularMeromorphicSection X.sheaf L s)
     {v : L.presheaf.stalk (genericPoint X)}
@@ -111,7 +113,7 @@ variable (X)
 
 /-- A regular meromorphic section is the constant section of a unique element of the generic
 stalk, and that element is nonzero. -/
-private theorem exists_ne_zero_unique_eq_constantGenericStalkModuleSection [IsIntegral X]
+private theorem exists_ne_zero_unique_eq_constantGenericStalkModuleSection [AlgebraicGeometry.IsIntegral X]
     (L : X.Modules) [L.IsQuasicoherent] (s : MeromorphicSection X.sheaf L)
     (hs : IsRegularMeromorphicSection X.sheaf L s) :
     ∃ m : L.presheaf.stalk (genericPoint X),
@@ -128,7 +130,7 @@ private theorem exists_ne_zero_unique_eq_constantGenericStalkModuleSection [IsIn
 a quasi-coherent module `L` when `s = f · s'` read in the generic stalk: elements `m` and `m'` of
 `L_η` representing `s` and `s'` under the comparison isomorphism of Tag 01X5 part (2) exist, and
 any two such satisfy `m = f · m'`. -/
-def IsMeromorphicSectionRatio [IsIntegral X] (L : X.Modules)
+def IsMeromorphicSectionRatio [AlgebraicGeometry.IsIntegral X] (L : X.Modules)
     (s s' : MeromorphicSection X.sheaf L) (f : (Stacks.Chow.rationalFunctions X)ˣ) : Prop :=
   ∃ _ : L.IsQuasicoherent,
     (∃ m m' : L.presheaf.stalk (genericPoint X),
@@ -144,7 +146,7 @@ def IsMeromorphicSectionRatio [IsIntegral X] (L : X.Modules)
             m = (Stacks.Chow.rationalFunctionsEquivFunctionField X).val
               (f : Stacks.Chow.rationalFunctions X) • m'
 
-variable [IsIntegral X] (L : X.Modules)
+variable [AlgebraicGeometry.IsIntegral X] (L : X.Modules)
   [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
   (s s' : MeromorphicSection X.sheaf L)
 
@@ -191,7 +193,7 @@ theorem isMeromorphicSectionRatio_meromorphicSectionRatio
 
 /-- The order of vanishing of a regular meromorphic section `s` along a prime divisor is that of
 `s'` plus the order of vanishing of the ratio of `s` and `s'`. -/
-theorem orderOfVanishingMeromorphic_eq_add_ord [IsLocallyNoetherian X]
+theorem orderOfVanishingMeromorphic_eq_add_ord [AlgebraicGeometry.IsLocallyNoetherian X]
     (hs : IsRegularMeromorphicSection X.sheaf L s)
     (hs' : IsRegularMeromorphicSection X.sheaf L s')
     {f : (Stacks.Chow.rationalFunctions X)ˣ} (hf : IsMeromorphicSectionRatio X L s s' f)
@@ -233,13 +235,13 @@ theorem orderOfVanishingMeromorphic_eq_add_ord [IsLocallyNoetherian X]
       (s := a • (L.presheaf.stalkSpecializes
         ((genericPoint_spec X).specializes trivial)) n)).unique rfl
       (by rw [mul_smul, ← hb, ← hmc, ← hmn])
-  rw [horder, horder', hab, Scheme.ord_mul hc_ne hb_ne]
+  rw [horder, horder', hab, AlgebraicGeometry.Scheme.ord_mul hc_ne hb_ne]
   ring
 
 /-- The Weil divisors of two regular meromorphic sections of an invertible
 module on a locally Noetherian integral scheme differ by the principal divisor of their ratio. -/
 @[stacks 02SH "divisor identity"]
-theorem meromorphicWeilDivisor_eq_add_principalDivisor [IsLocallyNoetherian X]
+theorem meromorphicWeilDivisor_eq_add_principalDivisor [AlgebraicGeometry.IsLocallyNoetherian X]
     (hs : IsRegularMeromorphicSection X.sheaf L s)
     (hs' : IsRegularMeromorphicSection X.sheaf L s') :
     weilDivisorOfMeromorphicSection X L s hs =
@@ -254,3 +256,4 @@ theorem meromorphicWeilDivisor_eq_add_principalDivisor [IsLocallyNoetherian X]
 end AlgebraicGeometry
 
 end
+end Stacks

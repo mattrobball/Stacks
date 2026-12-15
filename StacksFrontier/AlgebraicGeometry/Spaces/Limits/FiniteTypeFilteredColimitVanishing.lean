@@ -27,19 +27,21 @@ type and the colimit is zero, then some `D_l` is zero.
 * [Stacks Project, Tag 03H6](https://stacks.math.columbia.edu/tag/03H6)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.SheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.SheafOfModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- Finitely many sections over affine charts which die in a filtered colimit die at one common
@@ -47,7 +49,7 @@ stage. -/
 private theorem exists_map_eq_zero_of_isColimit_of_finite {K : Type u} [SmallCategory K]
     [IsFiltered K] {D : K ⥤ Modules.{u, u} B S hS F hF} {c : Cocone D} (hc : IsColimit c)
     {T : Type*} [Finite T] {U : T → SmallEtale B S hS F}
-    (hU : ∀ t, IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj
+    (hU : ∀ t, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj
       (U t))))
     (k : K) (y : ∀ t, (D.obj k).val.obj (op (U t)))
     (hy : ∀ t, (c.ι.app k).val.app (op (U t)) (y t) = 0) :
@@ -163,3 +165,4 @@ theorem exists_isZero_of_isColimit_of_epi_of_isZero
 end AlgebraicGeometry.Space
 
 end
+end Stacks

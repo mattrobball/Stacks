@@ -106,15 +106,17 @@ separatedness. This is the same situation as for the corresponding implications 
 * [Stacks Project, Tag 0BGR](https://stacks.math.columbia.edu/tag/0BGR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Locality on the source along a family -/
 
@@ -143,19 +145,19 @@ theorem isRepresentableByAlgebraicSpacesULift_of_etaleFamily {X Y : FppfSheaf B 
     (hp : ∀ i, IsRepresentableEtale B S hS (p i))
     (hcov : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc p))
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc p))
     (hrep : ∀ i, Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS (p i ≫ f).hom) :
     Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS f.hom := by
   let _ : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   intro T ξ
-  have hEsheaf : Presheaf.IsSheaf (BigFppfOver.topology B S hS) (pullback ξ f.hom) :=
-    Presheaf.isSheaf_pullback _ ξ f.hom
+  have hEsheaf : Presheaf.IsSheaf (BigFppfOver.topology B S hS) (Limits.pullback ξ f.hom) :=
+    CategoryTheory.Presheaf.isSheaf_pullback _ ξ f.hom
       (Space.isAlgebraicSpaceULift_uliftYoneda.{u + 1} B S hS T).isSheaf X.property Y.property
   choose Zt β hβS hβE hge using fun i =>
     exists_memberChart_pullback B S hS f (p i) (hp i) (hrep i) T ξ
   obtain ⟨W', t, ht⟩ := exists_representable_locallySurjective_pullback B S hS f hX hY T ξ
   obtain ⟨Z, q, hqs, hqe, -⟩ := exists_chart_of_etaleChartFamily B S hS
-    (E := (⟨pullback ξ f.hom, hEsheaf⟩ : FppfSheaf B S hS)) t ht
+    (E := (⟨Limits.pullback ξ f.hom, hEsheaf⟩ : FppfSheaf B S hS)) t ht
     (fun i => β i ≫ pullback.fst (pullback.snd ξ f.hom) (p i).hom) hge
     (imageSieve_iSup_mem_comp (BigFppfOver.topology B S hS)
       (fun i => pullback.fst (pullback.snd ξ f.hom) (p i).hom) β
@@ -205,7 +207,7 @@ theorem isRepresentableOnFactoredAtlas_of_afterTargetCover {X Y : FppfSheaf B S 
       ((hUcover ji.1).2.1 ji.2)
       (isRepresentableEtale_pullback_snd B S hS (v ji.1) f (hVcover.2.1 ji.1)),
     isLocallySurjective_sigmaDesc_comp' B S hS (fun j ↦ pullback.snd (v j) f) w
-      (Sheaf.isLocallySurjective_sigmaDesc_pullback_snd f v hVcover.2.2)
+      (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd f v hVcover.2.2)
       fun j ↦ (hUcover j).2.2⟩, fun ji ↦ ?_⟩
   refine ⟨V ji.1, v ji.1, w ji.1 ji.2 ≫ pullback.fst (v ji.1) f, hVcover.1 ji.1,
     (hVcover.2.1 ji.1).1, ?_, hUrep ji.1 ji.2⟩
@@ -231,3 +233,4 @@ theorem isRepresentable_of_onFactoredAtlas {X Y : FppfSheaf B S hS} (f : X ⟶ Y
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

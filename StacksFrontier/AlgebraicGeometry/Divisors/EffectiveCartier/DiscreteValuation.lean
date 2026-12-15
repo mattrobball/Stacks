@@ -24,20 +24,22 @@ valuation ring.
 * [Stacks Project, Tag 0AG9](https://stacks.math.columbia.edu/tag/0AG9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Divisors
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Divisors
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Let `X` be a locally Noetherian scheme and `D ⊆ X` an integral closed subscheme which is an
 effective Cartier divisor. The local ring of `X` at the generic point of `D` is a discrete
 valuation ring; in particular it is a domain. -/
 @[stacks 0AG9, ega "IV 3.4.6" "partial"]
-theorem isDiscreteValuationRing_stalk_genericPoint {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (I : X.IdealSheafData) [IsIntegral I.subscheme] (hI : IsEffectiveCartierDivisor I) :
+theorem isDiscreteValuationRing_stalk_genericPoint {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
+    (I : X.IdealSheafData) [AlgebraicGeometry.IsIntegral I.subscheme] (hI : IsEffectiveCartierDivisor I) :
     ∃ _ : IsDomain (X.presheaf.stalk (I.subschemeι (_root_.genericPoint I.subscheme))),
       IsDiscreteValuationRing
         (X.presheaf.stalk (I.subschemeι (_root_.genericPoint I.subscheme))) := by
@@ -47,38 +49,38 @@ theorem isDiscreteValuationRing_stalk_genericPoint {X : Scheme.{u}} [IsLocallyNo
     rw [← I.range_subschemeι]
     exact Set.mem_range_self η
   have hx : x ∈ I.supportSet :=
-    Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mpr hxsupp
+    AlgebraicGeometry.Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mpr hxsupp
   obtain ⟨U, hU, hxU, f, hf, e, he⟩ :=
     (isEffectiveCartierDivisor_iff_affineLocal I).mp hI x hx
   have hηrange : η ∈ (pullback.fst I.subschemeι U.ι).opensRange := by
-    rw [Scheme.Hom.opensRange_pullbackFst]
+    rw [AlgebraicGeometry.Scheme.Hom.opensRange_pullbackFst]
     simpa using hxU
   have _ : Nonempty ↥(pullback I.subschemeι U.ι) :=
     ⟨(pullback.fst I.subschemeι U.ι).isoOpensRange.inv ⟨η, hηrange⟩⟩
-  have _ : IsIntegral (pullback I.subschemeι U.ι) :=
-    isIntegral_of_isOpenImmersion (pullback.fst I.subschemeι U.ι)
-  have _ : IsIntegral (Spec (.of (Γ(X, U) ⧸ Ideal.span {f}))) := IsIntegral.of_isIso e.hom
+  have _ : AlgebraicGeometry.IsIntegral (pullback I.subschemeι U.ι) :=
+    AlgebraicGeometry.isIntegral_of_isOpenImmersion (pullback.fst I.subschemeι U.ι)
+  have _ : AlgebraicGeometry.IsIntegral (AlgebraicGeometry.Spec (.of (Γ(X, U) ⧸ Ideal.span {f}))) := AlgebraicGeometry.IsIntegral.of_isIso e.hom
   have _ : IsDomain (Γ(X, U) ⧸ Ideal.span {f}) :=
-    (affine_isIntegral_iff (.of (Γ(X, U) ⧸ Ideal.span {f}))).mp inferInstance
+    (AlgebraicGeometry.affine_isIntegral_iff (.of (Γ(X, U) ⧸ Ideal.span {f}))).mp inferInstance
   have hgenW : pullback.fst I.subschemeι U.ι
       (_root_.genericPoint ↥(pullback I.subschemeι U.ι)) = η :=
-    genericPoint_eq_of_isOpenImmersion _
+    AlgebraicGeometry.genericPoint_eq_of_isOpenImmersion _
   have hgenZ : e.hom (_root_.genericPoint ↥(pullback I.subschemeι U.ι)) =
-      _root_.genericPoint ↥(Spec (.of (Γ(X, U) ⧸ Ideal.span {f}))) :=
-    genericPoint_eq_of_isOpenImmersion e.hom
+      _root_.genericPoint ↥(AlgebraicGeometry.Spec (.of (Γ(X, U) ⧸ Ideal.span {f}))) :=
+    AlgebraicGeometry.genericPoint_eq_of_isOpenImmersion e.hom
   have hsz : pullback.snd I.subschemeι U.ι
       (_root_.genericPoint ↥(pullback I.subschemeι U.ι)) = ⟨x, hxU⟩ := by
     refine Subtype.ext ?_
     have hc := congrArg (fun g => g (_root_.genericPoint ↥(pullback I.subschemeι U.ι)))
       (pullback.condition (f := I.subschemeι) (g := U.ι))
-    simp only [Scheme.Hom.comp_apply, hgenW] at hc
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_apply, hgenW] at hc
     exact hc.symm
-  have heval := congrArg (fun g : pullback I.subschemeι U.ι ⟶ Spec (.of (Γ(X, U))) =>
+  have heval := congrArg (fun g : pullback I.subschemeι U.ι ⟶ AlgebraicGeometry.Spec (.of (Γ(X, U))) =>
     g (_root_.genericPoint ↥(pullback I.subschemeι U.ι))) he
-  simp only [Scheme.Hom.comp_apply] at heval
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_apply] at heval
   have hpoint : hU.primeIdealOf ⟨x, hxU⟩ =
       PrimeSpectrum.comap (Ideal.Quotient.mk (Ideal.span {f})) ⊥ := by
-    rwa [hsz, hgenZ, genericPoint_eq_bot_of_affine] at heval
+    rwa [hsz, hgenZ, AlgebraicGeometry.genericPoint_eq_bot_of_affine] at heval
   have hpideal : (hU.primeIdealOf ⟨x, hxU⟩).asIdeal = Ideal.span {f} := by
     rw [hpoint, PrimeSpectrum.comap_asIdeal]
     exact Ideal.mk_ker
@@ -109,3 +111,4 @@ theorem isDiscreteValuationRing_stalk_genericPoint {X : Scheme.{u}} [IsLocallyNo
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -139,8 +139,8 @@ variable {X : Scheme.{u}}
 on a locally Noetherian scheme is coherent: `F` is of finite presentation, the structure sheaf
 is coherent, and the internal hom between such modules is coherent by [Stacks, Tag 01CQ]. -/
 public lemma isCoherent_dualSheaf [IsLocallyNoetherian X] (F : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] :
-    _root_.SheafOfModules.IsCoherent (dualSheaf F) :=
+    [Root.SheafOfModules.IsCoherent F] :
+    Root.SheafOfModules.IsCoherent (dualSheaf F) :=
   @Stacks.SheafOfModules.InternalHom.isCoherent_sheafInternalHom'.{u} X inferInstance X.sheaf F
     (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
       (Stacks.SheafOfModules.InternalHom.spaceRingedSite X.sheaf).O))
@@ -152,15 +152,15 @@ on a locally Noetherian scheme is coherent.  This is the coherence half of the h
 [Stacks, Tag 0EBH]. -/
 @[stacks 0EBH "hull"]
 public lemma isCoherent_doubleDual [IsLocallyNoetherian X] (F : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] :
-    _root_.SheafOfModules.IsCoherent (dualSheaf (dualSheaf F)) :=
+    [Root.SheafOfModules.IsCoherent F] :
+    Root.SheafOfModules.IsCoherent (dualSheaf (dualSheaf F)) :=
   have := isCoherent_dualSheaf F
   isCoherent_dualSheaf (dualSheaf F)
 
 /-- The restriction of a coherent module to an open subscheme is coherent. -/
 public lemma isCoherent_restrict [IsLocallyNoetherian X] (U : X.Opens) (F : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] :
-    _root_.SheafOfModules.IsCoherent (F.restrict U.ι) :=
+    [Root.SheafOfModules.IsCoherent F] :
+    Root.SheafOfModules.IsCoherent (F.restrict U.ι) :=
   have _hUnoeth : IsLocallyNoetherian U.toScheme := isLocallyNoetherian_of_isOpenImmersion U.ι
   have _hpull := AlgebraicGeometry.isCoherent_pullback U.ι F
   have hresfp : (F.restrict U.ι).IsFinitePresentation :=
@@ -298,7 +298,7 @@ public noncomputable def stalkLinearEquivOfIso {F G : X.Modules} (e : F ≅ G) (
 /-- On a locally Noetherian scheme, a coherent module with reflexive stalk at `x` has the map
 induced on that stalk by `toDoubleDual F` an isomorphism. -/
 private theorem isIso_stalkMapOfHom_toDoubleDual_of_isCoherent [IsLocallyNoetherian X]
-    (F : X.Modules) [_root_.SheafOfModules.IsCoherent F] (x : X)
+    (F : X.Modules) [Root.SheafOfModules.IsCoherent F] (x : X)
     (h : Module.IsReflexive (X.presheaf.stalk x) (F.presheaf.stalk x)) :
     IsIso (stalkMapOfHom (toDoubleDual F) x) :=
   have _hFP : F.IsFinitePresentation := isFinitePresentation_of_isCoherent F
@@ -307,7 +307,7 @@ private theorem isIso_stalkMapOfHom_toDoubleDual_of_isCoherent [IsLocallyNoether
 
 /-- The stalks of a reflexive coherent module on a locally Noetherian scheme are reflexive. -/
 private theorem isReflexive_stalk_of_isReflexive_of_isCoherent [IsLocallyNoetherian X]
-    (F : X.Modules) [_root_.SheafOfModules.IsCoherent F] (hF : IsReflexive F) (x : X) :
+    (F : X.Modules) [Root.SheafOfModules.IsCoherent F] (hF : IsReflexive F) (x : X) :
     Module.IsReflexive (X.presheaf.stalk x) (F.presheaf.stalk x) :=
   have _hFP : F.IsFinitePresentation := isFinitePresentation_of_isCoherent F
   have _hFD : (dualSheaf F).IsFinitePresentation := isFinitePresentation_dualSheaf F
@@ -318,7 +318,7 @@ locally Noetherian scheme is a condition on its stalks, by the two implications 
 [Stacks, Tag 0AY3] between (1) and (2), and an isomorphism induces linear equivalences of
 stalks. -/
 public theorem isReflexive_of_iso [IsLocallyNoetherian X] {F G : X.Modules}
-    [_root_.SheafOfModules.IsCoherent F] [_root_.SheafOfModules.IsCoherent G] (e : F ≅ G)
+    [Root.SheafOfModules.IsCoherent F] [Root.SheafOfModules.IsCoherent G] (e : F ≅ G)
     (hF : IsReflexive F) : IsReflexive G :=
   isIso_of_forall_isIso_stalkMapOfHom _ fun x =>
     have := isReflexive_stalk_of_isReflexive_of_isCoherent F hF x
@@ -460,7 +460,7 @@ isomorphism.** Reflexivity of `F|_U` gives reflexive stalks of `F|_U` by [Stacks
 (1) ⇒ (2), hence reflexive stalks of `F` at the points of `U`, hence bijectivity of the stalk
 maps of `toDoubleDual F` there. -/
 public theorem isIso_restrict_toDoubleDual [IsLocallyNoetherian X] (U : X.Opens)
-    (F : X.Modules) [_root_.SheafOfModules.IsCoherent F]
+    (F : X.Modules) [Root.SheafOfModules.IsCoherent F]
     (hF : IsReflexive (F.restrict U.ι)) :
     IsIso ((Scheme.Modules.restrictFunctor U.ι).map (toDoubleDual F)) := by
   have hUnoeth : IsLocallyNoetherian U.toScheme := isLocallyNoetherian_of_isOpenImmersion U.ι
@@ -498,7 +498,7 @@ complement ([Stacks, Tag 0EBJ]) and the coherence–reflexivity clause of [Stack
 reduce to the situation over `U`.  For `F` coherent and reflexive both depth hypotheses are
 supplied by [Stacks, Tag 0EBI] part (1), `depth_stalk_ge_two_of_isReflexive`. -/
 public theorem isReflexive_of_isReflexive_restrict [IsLocallyNoetherian X] (U : X.Opens)
-    (F : X.Modules) [_root_.SheafOfModules.IsCoherent F]
+    (F : X.Modules) [Root.SheafOfModules.IsCoherent F]
     (hFU : IsReflexive (F.restrict U.ι))
     (hFdepth : ∀ x : X, x ∉ (U : Set X) →
       (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
@@ -508,7 +508,7 @@ public theorem isReflexive_of_isReflexive_restrict [IsLocallyNoetherian X] (U : 
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
         ((dualSheaf (dualSheaf F)).presheaf.stalk x)) :
     IsReflexive F :=
-  have : _root_.SheafOfModules.IsCoherent (dualSheaf (dualSheaf F)) := isCoherent_doubleDual F
+  have : Root.SheafOfModules.IsCoherent (dualSheaf (dualSheaf F)) := isCoherent_doubleDual F
   isIso_of_restrict_of_isIso_unit U (toDoubleDual F)
     (AlgebraicGeometry.isIso_unit_restrict_pushforward_of_depth_ge_two X F U hFdepth)
     (AlgebraicGeometry.isIso_unit_restrict_pushforward_of_depth_ge_two X
@@ -524,7 +524,7 @@ the stalk of `F` by [Stacks, Tag 01CP] (`dualStalkEquiv`), and the depth of a mo
 maps into a module of depth at least two is at least two
 (`one_le_depth_and_two_le_depth_linearMap`, which is [Stacks, Tag 0AV5]). -/
 public theorem two_le_depth_dualSheaf_stalk [IsLocallyNoetherian X] (F : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] (x : X)
+    [Root.SheafOfModules.IsCoherent F] (x : X)
     (hx : (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
       (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x)) :
     (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
@@ -542,13 +542,13 @@ public theorem two_le_depth_dualSheaf_stalk [IsLocallyNoetherian X] (F : X.Modul
 `isReflexive_of_isReflexive_restrict`, and supplying it this way is what lets the descent run
 without the general internal-hom depth statement of [Stacks, Tag 0EBC]. -/
 public theorem two_le_depth_doubleDual_stalk [IsLocallyNoetherian X] (F : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] (x : X)
+    [Root.SheafOfModules.IsCoherent F] (x : X)
     (hx : (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
       (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x)) :
     (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
       (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
       ((dualSheaf (dualSheaf F)).presheaf.stalk x) :=
-  have : _root_.SheafOfModules.IsCoherent (dualSheaf F) := isCoherent_dualSheaf F
+  have : Root.SheafOfModules.IsCoherent (dualSheaf F) := isCoherent_dualSheaf F
   two_le_depth_dualSheaf_stalk (dualSheaf F) x hx
 
 /-- **Reflexivity of the reflexive hull, across a depth-two complement.** If `F` is coherent on
@@ -559,16 +559,16 @@ Both depth hypotheses of `isReflexive_of_isReflexive_restrict` are discharged he
 `two_le_depth_doubleDual_stalk`, applied to `F` and to `F^∨∨`; the restriction of `F^∨∨` to `U`
 is reflexive because `isIso_restrict_toDoubleDual` makes it isomorphic to `F|_U`. -/
 public theorem isReflexive_doubleDual_of_isReflexive_restrict [IsLocallyNoetherian X]
-    (U : X.Opens) (F : X.Modules) [_root_.SheafOfModules.IsCoherent F]
+    (U : X.Opens) (F : X.Modules) [Root.SheafOfModules.IsCoherent F]
     (hFU : IsReflexive (F.restrict U.ι))
     (hdepth : ∀ x : X, x ∉ (U : Set X) →
       (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x)) :
     IsReflexive (dualSheaf (dualSheaf F)) := by
-  have hH : _root_.SheafOfModules.IsCoherent (dualSheaf (dualSheaf F)) := isCoherent_doubleDual F
+  have hH : Root.SheafOfModules.IsCoherent (dualSheaf (dualSheaf F)) := isCoherent_doubleDual F
   have hUnoeth : IsLocallyNoetherian U.toScheme := isLocallyNoetherian_of_isOpenImmersion U.ι
-  have hFres : _root_.SheafOfModules.IsCoherent (F.restrict U.ι) := isCoherent_restrict U F
-  have hHres : _root_.SheafOfModules.IsCoherent ((dualSheaf (dualSheaf F)).restrict U.ι) :=
+  have hFres : Root.SheafOfModules.IsCoherent (F.restrict U.ι) := isCoherent_restrict U F
+  have hHres : Root.SheafOfModules.IsCoherent ((dualSheaf (dualSheaf F)).restrict U.ι) :=
     isCoherent_restrict U (dualSheaf (dualSheaf F))
   have _hrestr : IsIso ((Scheme.Modules.restrictFunctor U.ι).map (toDoubleDual F)) :=
     isIso_restrict_toDoubleDual U F hFU

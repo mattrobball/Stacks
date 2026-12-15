@@ -43,9 +43,10 @@ These are the source's own `ω` and `η` for `r = 1`, the case treated by the tw
 * [Stacks Project, Tag 07LK](https://stacks.math.columbia.edu/tag/07LK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Crystalline
 
@@ -475,3 +476,4 @@ end AffineSpaceCrystallineSetup
 end Crystalline
 
 end
+end Stacks

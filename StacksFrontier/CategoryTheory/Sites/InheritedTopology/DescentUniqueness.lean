@@ -23,16 +23,19 @@ sieve of `U`; effectiveness, condition (3), is its existence half.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂
 
-attribute [local implicit_reducible] Fiber Fiber.fiberInclusion
+attribute [local implicit_reducible] CategoryTheory.Functor.Fiber CategoryTheory.Functor.Fiber.fiberInclusion
 
-variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
-variable (p : 𝒳 ⥤ 𝒮) [p.IsFibered] {U : 𝒮} {R : Sieve U}
+variable {𝒮 : Type u₁} [CategoryTheory.Category.{v₁} 𝒮] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
+variable (p : 𝒳 ⥤ 𝒮) [p.IsFibered] {U : 𝒮} {R : CategoryTheory.Sieve U}
 
 namespace SieveDescentDatum
 
@@ -45,9 +48,9 @@ def Descends (D : SieveDescentDatum p R) (a : p.Fiber U)
   (∀ ⦃V : 𝒮⦄ (f : V ⟶ U) (hf : R.arrows f), p.IsCartesian f (ζ f hf)) ∧
     ∀ ⦃V W Z : 𝒮⦄ ⦃f : V ⟶ U⦄ (hf : R.arrows f) ⦃g : W ⟶ U⦄ (hg : R.arrows g)
       (ε : Z ⟶ V) (ε' : Z ⟶ W) (heq : ε ≫ f = ε' ≫ g),
-      Fiber.fiberInclusion.map (D.iso hf hg ε ε' heq).hom ≫
-          IsPreFibered.pullbackMap (D.obj g hg).property ε' ≫ ζ g hg =
-        IsPreFibered.pullbackMap (D.obj f hf).property ε ≫ ζ f hf
+      CategoryTheory.Functor.Fiber.fiberInclusion.map (D.iso hf hg ε ε' heq).hom ≫
+          CategoryTheory.Functor.IsPreFibered.pullbackMap (D.obj g hg).property ε' ≫ ζ g hg =
+        CategoryTheory.Functor.IsPreFibered.pullbackMap (D.obj f hf).property ε ≫ ζ f hf
 
 /-- Effectiveness of a descent datum is exactly the existence of an object of the fibre over `U`
 to which it descends. -/
@@ -65,8 +68,8 @@ noncomputable def descendsIso {D : SieveDescentDatum p R} {a : p.Fiber U}
     {ζ : ∀ ⦃V : 𝒮⦄ (f : V ⟶ U) (hf : R.arrows f), (D.obj f hf).val ⟶ a.val}
     (h : D.Descends p a ζ) ⦃V : 𝒮⦄ (f : V ⟶ U) (hf : R.arrows f) :
     pullbackFiber p a f ≅ D.obj f hf :=
-  fiberIsoOfCartesian f (IsPreFibered.pullbackMap a.property f) (ζ f hf)
-    (IsPreFibered.pullbackMap.IsCartesian _ _) (h.1 f hf)
+  fiberIsoOfCartesian f (CategoryTheory.Functor.IsPreFibered.pullbackMap a.property f) (ζ f hf)
+    (CategoryTheory.Functor.IsPreFibered.pullbackMap.IsCartesian _ _) (h.1 f hf)
 
 /-- `CategoryTheory.Functor.SieveDescentDatum.descendsIso` is compatible with the two cartesian
 morphisms over `f` that define it: composing its `hom` with the morphism `ζ f hf` of the
@@ -75,8 +78,8 @@ descending family gives the chosen cartesian lift of `f` at `a`. -/
 lemma descendsIso_hom_fac {D : SieveDescentDatum p R} {a : p.Fiber U}
     {ζ : ∀ ⦃V : 𝒮⦄ (f : V ⟶ U) (hf : R.arrows f), (D.obj f hf).val ⟶ a.val}
     (h : D.Descends p a ζ) ⦃V : 𝒮⦄ (f : V ⟶ U) (hf : R.arrows f) :
-    Fiber.fiberInclusion.map (descendsIso h f hf).hom ≫ ζ f hf =
-      IsPreFibered.pullbackMap a.property f :=
+    CategoryTheory.Functor.Fiber.fiberInclusion.map (descendsIso h f hf).hom ≫ ζ f hf =
+      CategoryTheory.Functor.IsPreFibered.pullbackMap a.property f :=
   fiberIsoOfCartesian_hom_fac _ _ _ _ _
 
 /-- The inverse form of the factorization: composing the `inv` of
@@ -86,7 +89,7 @@ lemma descendsIso_hom_fac {D : SieveDescentDatum p R} {a : p.Fiber U}
 lemma descendsIso_inv_fac {D : SieveDescentDatum p R} {a : p.Fiber U}
     {ζ : ∀ ⦃V : 𝒮⦄ (f : V ⟶ U) (hf : R.arrows f), (D.obj f hf).val ⟶ a.val}
     (h : D.Descends p a ζ) ⦃V : 𝒮⦄ (f : V ⟶ U) (hf : R.arrows f) :
-    Fiber.fiberInclusion.map (descendsIso h f hf).inv ≫ IsPreFibered.pullbackMap a.property f =
+    CategoryTheory.Functor.Fiber.fiberInclusion.map (descendsIso h f hf).inv ≫ CategoryTheory.Functor.IsPreFibered.pullbackMap a.property f =
       ζ f hf :=
   fiberIsoOfCartesian_inv_fac _ _ _ _ _
 
@@ -96,7 +99,7 @@ pullback along the identity. -/
 noncomputable def isoAlong (D : SieveDescentDatum p R) ⦃V W : 𝒮⦄ {f : V ⟶ U}
     (hf : R.arrows f) (γ : W ⟶ V) {b : W ⟶ U} (hb : γ ≫ f = b) (hb' : R.arrows b) :
     pullbackFiber p (D.obj f hf) γ ≅ D.obj b hb' :=
-  D.iso hf hb' γ (𝟙 W) (by rw [Category.id_comp]; exact hb) ≪≫
+  D.iso hf hb' γ (𝟙 W) (by rw [CategoryTheory.Category.id_comp]; exact hb) ≪≫
     pullbackFiberIdIso (D.obj b hb')
 
 -- The chosen pullbacks and the inclusion of a fibre are semireducible, so the endpoints of the
@@ -108,11 +111,11 @@ lemma isoAlong_comp {D : SieveDescentDatum p R} {a : p.Fiber U}
     {ζ : ∀ ⦃V : 𝒮⦄ (f : V ⟶ U) (hf : R.arrows f), (D.obj f hf).val ⟶ a.val}
     (h : D.Descends p a ζ) ⦃V W : 𝒮⦄ {f : V ⟶ U} (hf : R.arrows f) (γ : W ⟶ V) {b : W ⟶ U}
     (hb : γ ≫ f = b) (hb' : R.arrows b) :
-    Fiber.fiberInclusion.map (D.isoAlong hf γ hb hb').hom ≫ ζ b hb' =
-      IsPreFibered.pullbackMap (D.obj f hf).property γ ≫ ζ f hf := by
-  have hcompat := h.2 hf hb' γ (𝟙 W) (by rw [Category.id_comp]; exact hb)
+    CategoryTheory.Functor.Fiber.fiberInclusion.map (D.isoAlong hf γ hb hb').hom ≫ ζ b hb' =
+      CategoryTheory.Functor.IsPreFibered.pullbackMap (D.obj f hf).property γ ≫ ζ f hf := by
+  have hcompat := h.2 hf hb' γ (𝟙 W) (by rw [CategoryTheory.Category.id_comp]; exact hb)
   rw [isoAlong]
-  simp only [Iso.trans_hom, Functor.map_comp, Category.assoc, pullbackFiberIdIso_hom_fac]
+  simp only [CategoryTheory.Iso.trans_hom, CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc, pullbackFiberIdIso_hom_fac]
   exact hcompat
 
 -- The chosen pullbacks and the inclusion of a fibre are semireducible, so the endpoints of the
@@ -127,7 +130,7 @@ the members of the sieve; that they are compatible with base change is proved by
 with the gluing isomorphism `CategoryTheory.Functor.SieveDescentDatum.isoAlong`, using
 `CategoryTheory.Functor.SieveDescentDatum.isoAlong_comp` for each of the two families; and
 `CategoryTheory.Functor.exists_fiberIso_of_locally` then glues them. -/
-theorem nonempty_iso_of_descends {J : GrothendieckTopology 𝒮}
+theorem nonempty_iso_of_descends {J : CategoryTheory.GrothendieckTopology 𝒮}
     (hmor : ∀ (c d : p.Fiber U), IsMorSheaf p J U c d) (hR : R ∈ J U)
     {D : SieveDescentDatum p R} {a₁ a₂ : p.Fiber U}
     {ζ : ∀ ⦃V : 𝒮⦄ (f : V ⟶ U) (hf : R.arrows f), (D.obj f hf).val ⟶ a₁.val}
@@ -142,9 +145,9 @@ theorem nonempty_iso_of_descends {J : GrothendieckTopology 𝒮}
       descendsIso hζ b hb' = (pullbackFiberCompIso' a₁ f γ b hb).symm ≪≫
         pullbackFiberIso (descendsIso hζ f hf) γ ≪≫ D.isoAlong hf γ hb hb' := by
     intro V W f hf γ b hb hb'
-    refine Iso.ext (fiber_hom_ext_of_cartesian b (ζ b hb') (hζ.1 b hb') _ _ ?_)
-    simp [Iso.trans_hom, Iso.symm_hom, pullbackFiberIso_hom, Functor.map_comp,
-      Category.assoc, isoAlong_comp hζ hf γ hb hb', pullbackFiberHom_fac_assoc,
+    refine CategoryTheory.Iso.ext (fiber_hom_ext_of_cartesian b (ζ b hb') (hζ.1 b hb') _ _ ?_)
+    simp [CategoryTheory.Iso.trans_hom, CategoryTheory.Iso.symm_hom, pullbackFiberIso_hom, CategoryTheory.Functor.map_comp,
+      CategoryTheory.Category.assoc, isoAlong_comp hζ hf γ hb hb', pullbackFiberHom_fac_assoc,
       descendsIso_hom_fac, pullbackFiberCompIso'_inv_fac]
   -- The local comparisons, and their compatibility with base change.
   have hcompat : ∀ ⦃V W : 𝒮⦄ (f : V ⟶ U) (hf : R.arrows f) (γ : W ⟶ V) (b : W ⟶ U)
@@ -154,11 +157,11 @@ theorem nonempty_iso_of_descends {J : GrothendieckTopology 𝒮}
           pullbackFiberHom (descendsIso hζ f hf ≪≫ (descendsIso hξ f hf).symm).hom γ ≫
           (pullbackFiberCompIso' a₂ f γ b hb).hom := by
     intro V W f hf γ b hb hb'
-    refine fiber_hom_ext_of_cartesian b (IsPreFibered.pullbackMap a₂.property b)
-      (IsPreFibered.pullbackMap.IsCartesian _ _) _ _ ?_
+    refine fiber_hom_ext_of_cartesian b (CategoryTheory.Functor.IsPreFibered.pullbackMap a₂.property b)
+      (CategoryTheory.Functor.IsPreFibered.pullbackMap.IsCartesian _ _) _ _ ?_
     rw [hfactor hf γ hb hb']
-    simp [Iso.trans_hom, Iso.symm_hom, pullbackFiberIso_hom, Functor.map_comp,
-      Category.assoc, descendsIso_inv_fac, pullbackFiberCompIso'_hom_fac,
+    simp [CategoryTheory.Iso.trans_hom, CategoryTheory.Iso.symm_hom, pullbackFiberIso_hom, CategoryTheory.Functor.map_comp,
+      CategoryTheory.Category.assoc, descendsIso_inv_fac, pullbackFiberCompIso'_hom_fac,
       pullbackFiberHom_fac_assoc, isoAlong_comp hξ hf γ hb hb']
   obtain ⟨e, -⟩ := exists_fiberIso_of_locally p hmor hR
     (fun {_V} f hf => descendsIso hζ f hf ≪≫ (descendsIso hξ f hf).symm) hcompat
@@ -169,3 +172,4 @@ end SieveDescentDatum
 end Functor
 
 end CategoryTheory
+end Stacks

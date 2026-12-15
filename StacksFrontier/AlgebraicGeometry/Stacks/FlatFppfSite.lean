@@ -71,20 +71,22 @@ and the one for a 2-fibre product, neither of which applies to
 * [Stacks Project, Tag 0H14](https://stacks.math.columbia.edu/tag/0H14)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0H14.** An object `x` of a category fibred in groupoids over the big fppf category
 of `S` is *flat* when the 1-morphism it names under the 2-Yoneda lemma, from the category
 represented by the scheme it lies over, is a flat 1-morphism in the sense of **Stacks 06PW**. -/
-abbrev flatObject (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+abbrev flatObject (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (x : 𝒳.val.obj) : Prop :=
   HasPropertyOnSomeSmoothDiagram B S hS
     (fun _ _ g => Space.IsFlat B S hS g)
@@ -131,3 +133,4 @@ end FlatFppf
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

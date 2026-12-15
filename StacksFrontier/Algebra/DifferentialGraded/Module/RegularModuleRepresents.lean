@@ -49,9 +49,10 @@ natural in `X`.
   homotopy-category form.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -245,3 +246,4 @@ theorem cohomologyLinearEquivHomRegular_map_cohomologyEquivDerivedCohomology (k 
 end DifferentialGradedModule
 
 end
+end Stacks

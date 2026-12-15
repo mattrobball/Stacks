@@ -111,7 +111,7 @@ theorem isCartierOver_infinityCentreIdeal_blowupAtInfinityComap :
 `X'` which is the inverse image of `ℐ`: the classifying morphism of `W' ⟶ 𝐏¹_{X'} ⟶ 𝐏¹_X`, along
 which the centre `∞(Z)` pulls back to the exceptional divisor of `W'`. -/
 def blowupAtInfinityComap : blowupAtInfinity ℐ' ⟶ blowupAtInfinity ℐ :=
-  blowUpLift (infinityCentreIdeal ℐ) (blowupAtInfinityToLine ℐ' ≫ projectiveLineBaseChange f)
+  AlgebraicGeometry.blowUpLift (infinityCentreIdeal ℐ) (blowupAtInfinityToLine ℐ' ≫ projectiveLineBaseChange f)
     (isCartierOver_infinityCentreIdeal_blowupAtInfinityComap f ℐ ℐ' h)
 
 /-- The comparison `W' ⟶ W` lies over `𝐏¹_{X'} ⟶ 𝐏¹_X`. -/
@@ -119,7 +119,7 @@ def blowupAtInfinityComap : blowupAtInfinity ℐ' ⟶ blowupAtInfinity ℐ :=
 theorem blowupAtInfinityComap_comp :
     blowupAtInfinityComap f ℐ ℐ' h ≫ blowupAtInfinityToLine ℐ =
       blowupAtInfinityToLine ℐ' ≫ projectiveLineBaseChange f :=
-  blowUpLift_comp _ _ _
+  AlgebraicGeometry.blowUpLift_comp _ _ _
 
 /-- The comparison `W' ⟶ W` lies over `X' ⟶ X`. -/
 @[reassoc]
@@ -200,7 +200,7 @@ theorem projectiveLineBaseChange_comp_relativeProjectiveLineIsoProjectiveLinePro
 change of the blowup at infinity of `X`, over `𝐏¹_{X'}`. -/
 def blowupAtInfinityToRestrictedModification :
     blowupAtInfinity ℐ' ⟶
-      pullback (blowupAtInfinityToProjectiveLineProduct ℐ sX) (familyBaseChange sX f) :=
+      Limits.pullback (blowupAtInfinityToProjectiveLineProduct ℐ sX) (familyBaseChange sX f) :=
   pullback.lift (blowupAtInfinityComap f ℐ ℐ' h)
     (blowupAtInfinityToProjectiveLineProduct ℐ' (f ≫ sX)) (by
       rw [blowupAtInfinityToProjectiveLineProduct, blowupAtInfinityComap_comp_assoc,

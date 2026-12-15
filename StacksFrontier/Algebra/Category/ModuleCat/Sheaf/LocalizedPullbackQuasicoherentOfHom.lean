@@ -82,7 +82,7 @@ namespace Stacks.Sheaves.LocalizedPullback
 
 universe u ww
 
-variable {X Y : RingedSite.{u, u, u}} (f : RingedSite.Hom X Y)
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : AlgebraicGeometry.RingedSite.Hom X Y)
   [HasWeakSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ U : X.C, HasWeakSheafify (X.J.over U) AddCommGrpCat.{u}]
   [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -116,7 +116,7 @@ quasi-coherent data is quasi-coherent on the site, provided the family of images
 the final object of the source site. -/
 theorem isQuasicoherentOnSite_pullbackTopos_of_quasicoherentData_ofHom_of_coversTop
     (hu : X.J.CoversTop f.u.obj) (q : M.QuasicoherentData.{ww}) :
-    (f.toRingedToposSiteHom.pullbackTopos.obj M).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (f.toRingedToposSiteHom.pullbackTopos.obj M)) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_of_mapData
     (localizedPullbackMapData_ofHom_of_coversTop f hu q)
 
@@ -127,8 +127,8 @@ sheaf of `O'`-modules is quasi-coherent on the site, so is its pullback. This is
 `hu` weakened to `X.J.CoversTop f.u.obj`. -/
 theorem isQuasicoherentOnSite_pullbackTopos_ofHom_of_coversTop
     [∀ W : Y.C, EssentiallySmall.{u} (Over W)]
-    (hu : X.J.CoversTop f.u.obj) (hM : M.IsQuasicoherentOnSite) :
-    (f.toRingedToposSiteHom.pullbackTopos.obj M).IsQuasicoherentOnSite :=
+    (hu : X.J.CoversTop f.u.obj) (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
+    (SheafOfModules.IsQuasicoherentOnSite (f.toRingedToposSiteHom.pullbackTopos.obj M)) :=
   isQuasicoherentOnSite_pullbackTopos_of_quasicoherentData_ofHom_of_coversTop f hu
     (Stacks.SheafOfModules.nonempty_quasicoherentData_of_isQuasicoherentOnSite M hM).some
 
@@ -164,7 +164,7 @@ presentations assemble into quasi-coherence on the site by
 `Stacks.SheafOfModules.isQuasicoherentOnSite_of_mapData`. -/
 theorem isQuasicoherentOnSite_pullbackTopos_of_quasicoherentData_ofHom
     (hu : ∀ A : X.C, ∃ T : Y.C, Nonempty (A ⟶ f.u.obj T)) (q : M.QuasicoherentData.{ww}) :
-    (f.toRingedToposSiteHom.pullbackTopos.obj M).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (f.toRingedToposSiteHom.pullbackTopos.obj M)) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_of_mapData
     (localizedPullbackMapData_ofHom f hu q)
 
@@ -179,8 +179,8 @@ sections, which is what
 recover a `SheafOfModules.Presentation` from the `SheafOfModules.HasGlobalPresentation` that
 `SheafOfModules.IsQuasicoherentOnSite` records. -/
 theorem isQuasicoherentOnSite_pullbackTopos_ofHom [∀ W : Y.C, EssentiallySmall.{u} (Over W)]
-    (hu : ∀ A : X.C, ∃ T : Y.C, Nonempty (A ⟶ f.u.obj T)) (hM : M.IsQuasicoherentOnSite) :
-    (f.toRingedToposSiteHom.pullbackTopos.obj M).IsQuasicoherentOnSite :=
+    (hu : ∀ A : X.C, ∃ T : Y.C, Nonempty (A ⟶ f.u.obj T)) (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
+    (SheafOfModules.IsQuasicoherentOnSite (f.toRingedToposSiteHom.pullbackTopos.obj M)) :=
   isQuasicoherentOnSite_pullbackTopos_ofHom_of_coversTop f
     (Stacks.CategoryTheory.coversTop_obj_of_forall_exists_hom f.u hu) hM
 

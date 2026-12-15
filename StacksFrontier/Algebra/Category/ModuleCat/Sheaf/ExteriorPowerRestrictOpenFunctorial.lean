@@ -72,16 +72,18 @@ here.
 * [Stacks Project, Section 0FMK](https://stacks.math.columbia.edu/tag/0FMK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.TopologicalSpace Opposite
 open Stacks.SheafOfModules.PushforwardSheafification
 
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
-open _root_.SheafOfModules.GradedAlgebra
+open _root_.Stacks.SheafOfModules.GradedAlgebra
 
 variable {X : RingedSpace.{u, u}} (U : Opens X.carrier)
 
@@ -109,8 +111,8 @@ It is `SheafOfModules.GradedAlgebra.UnitalHom.sitePushforward` along the slice s
 `Stacks.SheafOfModules.openSubspaceUnitalHom`, which is the factorization
 `SheafOfModules.openSubspaceAlg` itself is built along, so no transport appears. -/
 def UnitalHom.openSubspace (g : UnitalHom A B) :
-    UnitalHom (_root_.SheafOfModules.openSubspaceAlg A U)
-      (_root_.SheafOfModules.openSubspaceAlg B U) :=
+    UnitalHom (openSubspaceAlg A U)
+      (openSubspaceAlg B U) :=
   Stacks.SheafOfModules.openSubspaceUnitalHom U
     (g.sitePushforward (𝟙 ((structureSheafRing X).over U)))
 
@@ -119,7 +121,7 @@ component, the pieces of the restricted algebra being the restrictions of the pi
 @[simp]
 theorem UnitalHom.openSubspace_app (g : UnitalHom A B) (n : ℤ) :
     (g.openSubspace U).app n =
-      (_root_.SheafOfModules.openSubspaceRestriction U).map (g.app n) :=
+      (SheafOfModules.openSubspaceRestriction U).map (g.app n) :=
   rfl
 
 end GradedAlgebra
@@ -243,3 +245,4 @@ theorem openSubspaceRestriction_map_pieceMap_comp_exteriorRestrictOpenSubspaceIs
 end SheafOfModules
 
 end
+end Stacks

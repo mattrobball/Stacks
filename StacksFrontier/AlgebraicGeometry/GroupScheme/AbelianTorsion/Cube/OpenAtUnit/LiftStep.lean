@@ -34,7 +34,7 @@ open Stacks.Algebraization
 open Stacks.Cohomology.FormalFunctions (baseIdealSheaf)
 open Stacks.Coherent (baseSectionHom baseIdealSheaf_ideal_eq_map)
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 universe u
 
@@ -160,7 +160,7 @@ theorem gradedSC_shortExact
     (gradedSC g I G r hr).ShortExact := by
   have := isIso_gradedDesc g I G r hr hflat hspan hind
   refine ShortComplex.shortExact_of_iso ?_
-    (ShortComplex.shortExact_mk_kernel_ι (quoDrop g I G (n + 1)))
+    (CategoryTheory.ShortComplex.shortExact_mk_kernel_ι (quoDrop g I G (n + 1)))
   refine ShortComplex.isoMk (asIso (gradedDesc g I G r hr)).symm (Iso.refl _) (Iso.refl _) ?_ ?_
   · simp [gradedSC]
   · simp [gradedSC]

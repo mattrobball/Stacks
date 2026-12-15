@@ -38,6 +38,7 @@ adjoint identified with the exact direct image through `rightDerivedIsoOfFactors
 * [Stacks Project, Tag 0DIM](https://stacks.math.columbia.edu/tag/0DIM)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.SeparatedDerivedExistenceSystem.hasProduct_spaceTower
 attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
@@ -48,12 +49,13 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace SeparatedDerivedExistenceSystem
 
@@ -174,7 +176,7 @@ def derivedLimit : spaceDerivedCategory D.B (limitBase D.system) D.containsLimit
   D.exists_isDerivedLimit_spaceTower.choose
 
 /-- `derivedLimit` is a derived limit of the tower `(Rjₙ,* Kₙ)`. -/
-theorem isDerivedLimit_derivedLimit : IsDerivedLimit D.spaceTower D.derivedLimit :=
+theorem isDerivedLimit_derivedLimit : CategoryTheory.Pretriangulated.IsDerivedLimit D.spaceTower D.derivedLimit :=
   D.exists_isDerivedLimit_spaceTower.choose_spec
 
 /-- The map `R lim Kₙ ⟶ ∏ Rjₙ,* Kₙ` of the chosen derived limit triangle. -/
@@ -262,3 +264,5 @@ abbrev stageDerivedPullback (n : ℕ) :
 end DerivedExistenceSystem
 
 end AlgebraicGeometry.Space
+end
+end Stacks

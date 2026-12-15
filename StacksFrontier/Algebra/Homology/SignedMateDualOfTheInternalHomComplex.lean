@@ -51,13 +51,15 @@ sheaf-theoretic consumer `Stacks.SheafOfModules.Strict.ihomUnitXIso` already use
 * [Stacks Project, Tag 0FP9](https://stacks.math.columbia.edu/tag/0FP9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Category Limits MonoidalCategory MonoidalClosed GradedObject
+open _root_.CategoryTheory CategoryTheory.Category Limits MonoidalCategory MonoidalClosed GradedObject
 
 universe v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 noncomputable section
 
@@ -133,12 +135,12 @@ theorem isSignedMateDual_internalHomComplex (K : CochainComplex A ℤ) (D : ℤ 
       (internalHomComplex K ((HomologicalComplex.single A (ComplexShape.up ℤ) 0).obj (𝟙_ A)))
       (fun n => @exactPairingCongrRight A _ _ (K.X n) _ _
         (@exactPairingCongrRight A _ _ (K.X n) _ _ (pd n)
-          (rightDualIsoIhomUnit (K.X n) (D n)).symm)
+          (CategoryTheory.rightDualIsoIhomUnit (K.X n) (D n)).symm)
         (internalHomComplexSingleIso K (𝟙_ A) n)) := by
   intro n
-  rw [ExactPairing.mate_exactPairingCongrRight, ExactPairing.mate_eq_pre_app _ _
-    (@ExactPairing.evaluation_exactPairingRightDualIhomUnit A _ _ _ _ (K.X n) (D n) (pd n))
-    (@ExactPairing.evaluation_exactPairingRightDualIhomUnit A _ _ _ _ (K.X (n + 1)) (D (n + 1))
+  rw [CategoryTheory.ExactPairing.mate_exactPairingCongrRight, CategoryTheory.ExactPairing.mate_eq_pre_app _ _
+    (@CategoryTheory.ExactPairing.evaluation_exactPairingRightDualIhomUnit A _ _ _ _ (K.X n) (D n) (pd n))
+    (@CategoryTheory.ExactPairing.evaluation_exactPairingRightDualIhomUnit A _ _ _ _ (K.X (n + 1)) (D (n + 1))
       (pd (n + 1)))]
   exact internalHomComplex_single_d K (𝟙_ A) n
 
@@ -147,3 +149,4 @@ end
 end CochainComplex
 
 end
+end Stacks

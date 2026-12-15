@@ -154,7 +154,7 @@ abbrev sheafHomModule : Module Λᵐᵒᵖ (toAb K G ⟶ F) :=
 /-- Restriction of a morphism of abelian sheaves to the slice over `T`. -/
 def restrictToTerminal : letI := sheafHomModule K G F
     (toAb K G ⟶ F) →ₗ[Λᵐᵒᵖ]
-      ((sheafSections K (ModuleCat.{max u v} Λᵐᵒᵖ)).obj (op T)).obj (homOpSheaf K G F) :=
+      ((sheafSections K (ModuleCat.{max u v} Λᵐᵒᵖ)).obj (Opposite.op T)).obj (homOpSheaf K G F) :=
   letI := sheafHomModule K G F
   { toFun := fun φ => Functor.whiskerLeft (Over.forget T).op φ.hom
     map_add' := fun _ _ => rfl
@@ -175,7 +175,7 @@ lemma bijective_restrictToTerminal : Function.Bijective (restrictToTerminal (T :
 /-- **The sections of `ℋom_ℤ(G, F)` over a terminal object are the `Λᵐᵒᵖ`-module of morphisms
 of abelian sheaves `G ⟶ F`**, a section being the restriction of a morphism to the slice. -/
 def homOpSectionsIso :
-    ((sheafSections K (ModuleCat.{max u v} Λᵐᵒᵖ)).obj (op T)).obj (homOpSheaf K G F) ≅
+    ((sheafSections K (ModuleCat.{max u v} Λᵐᵒᵖ)).obj (Opposite.op T)).obj (homOpSheaf K G F) ≅
       (letI := sheafHomModule K G F; ModuleCat.of Λᵐᵒᵖ (toAb K G ⟶ F)) :=
   letI := sheafHomModule K G F
   (LinearEquiv.ofBijective _ (bijective_restrictToTerminal K G hT F)).toModuleIso.symm

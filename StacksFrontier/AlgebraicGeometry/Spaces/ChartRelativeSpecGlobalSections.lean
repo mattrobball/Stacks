@@ -131,48 +131,48 @@ namespace AlgebraicGeometry.Space
 
 section TopOpen
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- **The inclusion of the étale chart cut out by the top open is an isomorphism.**  Its
 underlying morphism of schemes is the inclusion of the top open, which is
 `AlgebraicGeometry.Scheme.topIso`, and the passage from charts to schemes reflects
 isomorphisms. -/
-theorem isIso_openChartInclusion_top (V : SmallEtale B S hS F) :
-    IsIso (openChartInclusion B S hS F V ⊤) := by
-  have : IsIso ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).map
-      (openChartInclusion B S hS F V ⊤)) := by
-    rw [show (SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).map
-          (openChartInclusion B S hS F V ⊤) = (⊤ : (chartScheme V).Opens).ι from
-        toScheme_map_toOver_map_openChartInclusion B S hS F V ⊤,
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_openChartInclusion_top (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F) :
+    IsIso (Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS F V ⊤) := by
+  have : IsIso ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
+      (Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS F V ⊤)) := by
+    rw [show (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
+          (Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS F V ⊤) = (⊤ : (Stacks.AlgebraicGeometry.Space.chartScheme V).Opens).ι from
+        Stacks.AlgebraicGeometry.Space.toScheme_map_toOver_map_openChartInclusion B S hS F V ⊤,
       ← Scheme.topIso_hom]
     exact Iso.isIso_hom _
-  exact isIso_of_reflects_iso _ (SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS)
+  exact isIso_of_reflects_iso _ (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)
 
 /-- **The étale chart cut out of `V` by the top open of `chartScheme V` is `V` itself.** -/
-def openChartTopIso (V : SmallEtale B S hS F) : openChart B S hS F V ⊤ ≅ V :=
-  haveI := isIso_openChartInclusion_top B S hS F V
-  asIso (openChartInclusion B S hS F V ⊤)
+def _root_.Stacks.AlgebraicGeometry.Space.openChartTopIso (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F) : Stacks.AlgebraicGeometry.Space.openChart B S hS F V ⊤ ≅ V :=
+  haveI := Stacks.AlgebraicGeometry.Space.isIso_openChartInclusion_top B S hS F V
+  asIso (Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS F V ⊤)
 
 /-- The forward map of `openChartTopIso` is the inclusion of the chart cut out by the top open. -/
 @[simp]
-theorem openChartTopIso_hom (V : SmallEtale B S hS F) :
-    (openChartTopIso B S hS F V).hom = openChartInclusion B S hS F V ⊤ :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.openChartTopIso_hom (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F) :
+    (Stacks.AlgebraicGeometry.Space.openChartTopIso B S hS F V).hom = Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS F V ⊤ :=
   rfl
 
 /-- The restriction of a morphism of charts to the top opens.  The preimage of the top open is
 the top open, and `AlgebraicGeometry.Space.openChart` is semireducible, so the coercion is
 isolated in this type ascription; see the implementation notes. -/
-def openChartRestrictTop {U V : SmallEtale B S hS F} (g : V ⟶ U) :
-    openChart B S hS F V ⊤ ⟶ openChart B S hS F U ⊤ :=
-  openChartRestrict B S hS F g ⊤
+def _root_.Stacks.AlgebraicGeometry.Space.openChartRestrictTop {U V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F} (g : V ⟶ U) :
+    Stacks.AlgebraicGeometry.Space.openChart B S hS F V ⊤ ⟶ Stacks.AlgebraicGeometry.Space.openChart B S hS F U ⊤ :=
+  Stacks.AlgebraicGeometry.Space.openChartRestrict B S hS F g ⊤
 
 /-- **The chart cut out by the top open is `V` itself, naturally in `V`.**  This is
 `AlgebraicGeometry.Space.openChartRestrict_comp_openChartInclusion` at the top open. -/
-theorem openChartRestrictTop_comp_openChartTopIso_hom {U V : SmallEtale B S hS F} (g : V ⟶ U) :
-    openChartRestrictTop B S hS F g ≫ (openChartTopIso B S hS F U).hom =
-      (openChartTopIso B S hS F V).hom ≫ g :=
-  openChartRestrict_comp_openChartInclusion B S hS F g ⊤
+theorem _root_.Stacks.AlgebraicGeometry.Space.openChartRestrictTop_comp_openChartTopIso_hom {U V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F} (g : V ⟶ U) :
+    Stacks.AlgebraicGeometry.Space.openChartRestrictTop B S hS F g ≫ (Stacks.AlgebraicGeometry.Space.openChartTopIso B S hS F U).hom =
+      (Stacks.AlgebraicGeometry.Space.openChartTopIso B S hS F V).hom ≫ g :=
+  Stacks.AlgebraicGeometry.Space.openChartRestrict_comp_openChartInclusion B S hS F g ⊤
 
 end TopOpen
 
@@ -180,8 +180,8 @@ end TopOpen
 
 section Sections
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (X : AlgebraicSpaces B S hS) (A : AlgebraSheaf.{u, u} B S hS X.obj X.property)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS X.obj X.property)
     (hA : A.IsQuasicoherent)
 
 /-- **Stacks 01LX (3) at the top open**: the global sections of the relative spectrum of `A` over
@@ -190,26 +190,26 @@ a chart are the sections of `A` over the chart that the top open cuts out.
 The source is spelled as the sections of `A`, which is the same object as the sections of the
 chart restriction over the top open at reducible transparency but not syntactically; the coercion
 is isolated here.  See the implementation notes. -/
-def chartRelativeSpecTopSectionsIso (V : SmallEtale B S hS X.obj) :
-    Scheme.Γ.obj (op (chartRelativeSpec B S hS X A hA V)) ≅
-      A.right.obj.obj (op (openChart B S hS X.obj V ⊤)) :=
+def _root_.Stacks.AlgebraicGeometry.Space.chartRelativeSpecTopSectionsIso (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    Scheme.Γ.obj (op (Stacks.AlgebraicGeometry.Space.chartRelativeSpec B S hS X A hA V)) ≅
+      A.right.obj.obj (op (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj V ⊤)) :=
   Stacks.RelativeSpec.AlgebraSheaf.sectionsIso
-    (chartRelativeSpecPushforwardIso B S hS X A hA V) ⊤
+    (Stacks.AlgebraicGeometry.Space.chartRelativeSpecPushforwardIso B S hS X A hA V) ⊤
 
 /-- The forward map of `chartRelativeSpecTopSectionsIso` is the component at the top open of
 `chartRelativeSpecPushforwardIso`. -/
 @[simp]
-theorem chartRelativeSpecTopSectionsIso_hom (V : SmallEtale B S hS X.obj) :
-    (chartRelativeSpecTopSectionsIso B S hS X A hA V).hom =
-      (chartRelativeSpecPushforwardIso B S hS X A hA V).hom.right.hom.app (op ⊤) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartRelativeSpecTopSectionsIso_hom (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    (Stacks.AlgebraicGeometry.Space.chartRelativeSpecTopSectionsIso B S hS X A hA V).hom =
+      (Stacks.AlgebraicGeometry.Space.chartRelativeSpecPushforwardIso B S hS X A hA V).hom.right.hom.app (op ⊤) :=
   rfl
 
 /-- The inverse map of `chartRelativeSpecTopSectionsIso` is the component at the top open of the
 inverse of `chartRelativeSpecPushforwardIso`. -/
 @[simp]
-theorem chartRelativeSpecTopSectionsIso_inv (V : SmallEtale B S hS X.obj) :
-    (chartRelativeSpecTopSectionsIso B S hS X A hA V).inv =
-      (chartRelativeSpecPushforwardIso B S hS X A hA V).inv.right.hom.app (op ⊤) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartRelativeSpecTopSectionsIso_inv (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    (Stacks.AlgebraicGeometry.Space.chartRelativeSpecTopSectionsIso B S hS X A hA V).inv =
+      (Stacks.AlgebraicGeometry.Space.chartRelativeSpecPushforwardIso B S hS X A hA V).inv.right.hom.app (op ⊤) :=
   rfl
 
 /-- **The global-sections map of the morphism of relative spectra over a morphism of charts is
@@ -221,55 +221,55 @@ open: `AlgebraicGeometry.Space.chartRelativeSpecChartMap_eq` exhibits the morphi
 spectra as `Stacks.AffineAlgebraEquivalence.relativeSpecMapOverBase` of the algebra map
 `AlgebraicGeometry.Space.chartSchemeAlgebraPushforwardHom`, whose sections over a Zariski open
 are the restriction maps of `A`. -/
-theorem Γ_map_chartRelativeSpecChartMap {V' V : SmallEtale B S hS X.obj} (h : V' ⟶ V) :
-    Scheme.Γ.map (chartRelativeSpecChartMap B S hS X A hA h).op =
-      (chartRelativeSpecTopSectionsIso B S hS X A hA V).hom ≫
-        A.right.obj.map (openChartRestrictTop B S hS X.obj h).op ≫
-          (chartRelativeSpecTopSectionsIso B S hS X A hA V').inv := by
-  have := isQuasicoherent_chartSchemeAlgebra B S hS X A hA V
-  have := isQuasicoherent_chartSchemeAlgebra B S hS X A hA V'
-  have hleft : (relativeSpecOverBaseHom (chartSchemeMap h) (chartSchemeAlgebra B S hS X A V)
-        (chartSchemeAlgebra B S hS X A V')
-        (chartSchemeAlgebraPushforwardHom B S hS X A h)).left =
-      chartRelativeSpecChartMap B S hS X A hA h :=
-    (chartRelativeSpecChartMap_eq B S hS X A hA h).symm
-  have hmap : (pushforwardAlgebraMap (relativeSpecOverBaseHom (chartSchemeMap h)
-          (chartSchemeAlgebra B S hS X A V) (chartSchemeAlgebra B S hS X A V')
-          (chartSchemeAlgebraPushforwardHom B S hS X A h))).right.hom.app
-        (op (⊤ : (chartScheme V).Opens)) =
-      (chartRelativeSpecChartMap B S hS X A hA h).appTop :=
-    ((pushforwardAlgebraMap_app (relativeSpecOverBaseHom (chartSchemeMap h)
-        (chartSchemeAlgebra B S hS X A V) (chartSchemeAlgebra B S hS X A V')
-        (chartSchemeAlgebraPushforwardHom B S hS X A h)) ⊤ (by simp)).trans
+theorem _root_.Stacks.AlgebraicGeometry.Space.Γ_map_chartRelativeSpecChartMap {V' V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj} (h : V' ⟶ V) :
+    Scheme.Γ.map (Stacks.AlgebraicGeometry.Space.chartRelativeSpecChartMap B S hS X A hA h).op =
+      (Stacks.AlgebraicGeometry.Space.chartRelativeSpecTopSectionsIso B S hS X A hA V).hom ≫
+        A.right.obj.map (Stacks.AlgebraicGeometry.Space.openChartRestrictTop B S hS X.obj h).op ≫
+          (Stacks.AlgebraicGeometry.Space.chartRelativeSpecTopSectionsIso B S hS X A hA V').inv := by
+  have := Stacks.AlgebraicGeometry.Space.isQuasicoherent_chartSchemeAlgebra B S hS X A hA V
+  have := Stacks.AlgebraicGeometry.Space.isQuasicoherent_chartSchemeAlgebra B S hS X A hA V'
+  have hleft : (relativeSpecOverBaseHom (Stacks.AlgebraicGeometry.Space.chartSchemeMap h) (Stacks.AlgebraicGeometry.Space.chartSchemeAlgebra B S hS X A V)
+        (Stacks.AlgebraicGeometry.Space.chartSchemeAlgebra B S hS X A V')
+        (Stacks.AlgebraicGeometry.Space.chartSchemeAlgebraPushforwardHom B S hS X A h)).left =
+      Stacks.AlgebraicGeometry.Space.chartRelativeSpecChartMap B S hS X A hA h :=
+    (Stacks.AlgebraicGeometry.Space.chartRelativeSpecChartMap_eq B S hS X A hA h).symm
+  have hmap : (pushforwardAlgebraMap (relativeSpecOverBaseHom (Stacks.AlgebraicGeometry.Space.chartSchemeMap h)
+          (Stacks.AlgebraicGeometry.Space.chartSchemeAlgebra B S hS X A V) (Stacks.AlgebraicGeometry.Space.chartSchemeAlgebra B S hS X A V')
+          (Stacks.AlgebraicGeometry.Space.chartSchemeAlgebraPushforwardHom B S hS X A h))).right.hom.app
+        (op (⊤ : (Stacks.AlgebraicGeometry.Space.chartScheme V).Opens)) =
+      (Stacks.AlgebraicGeometry.Space.chartRelativeSpecChartMap B S hS X A hA h).appTop :=
+    ((pushforwardAlgebraMap_app (relativeSpecOverBaseHom (Stacks.AlgebraicGeometry.Space.chartSchemeMap h)
+        (Stacks.AlgebraicGeometry.Space.chartSchemeAlgebra B S hS X A V) (Stacks.AlgebraicGeometry.Space.chartSchemeAlgebra B S hS X A V')
+        (Stacks.AlgebraicGeometry.Space.chartSchemeAlgebraPushforwardHom B S hS X A h)) ⊤ (by simp)).trans
       (Scheme.Hom.appLE_eq_app _)).trans (congrArg Scheme.Hom.appTop hleft)
   have halg := congrArg
     (fun m : Stacks.AffineAlgebraEquivalence.pushforwardAlgebra
-          (relativeSpecToBase (chartSchemeAlgebra B S hS X A V)) ⟶
+          (relativeSpecToBase (Stacks.AlgebraicGeometry.Space.chartSchemeAlgebra B S hS X A V)) ⟶
         Stacks.AffineAlgebraEquivalence.pushforwardAlgebra
-          (relativeSpecToBase (chartSchemeAlgebra B S hS X A V') ≫
-            chartSchemeMap h) => m.right.hom.app (op (⊤ : (chartScheme V).Opens)))
-    ((pushforwardAlgebraMap_relativeSpecOverBaseHom (chartSchemeMap h)
-      (chartSchemeAlgebra B S hS X A V) (chartSchemeAlgebra B S hS X A V')
-      (chartSchemeAlgebraPushforwardHom B S hS X A h)).trans
-      (relativeSpecOverBaseAlgebraHom_eq (chartSchemeMap h) (chartSchemeAlgebra B S hS X A V)
-        (chartSchemeAlgebra B S hS X A V') (chartSchemeAlgebraPushforwardHom B S hS X A h)))
-  have hmid : (chartSchemeAlgebraPushforwardHom B S hS X A h).right.hom.app
-        (op (⊤ : (chartScheme V).Opens)) =
-      A.right.obj.map (openChartRestrictTop B S hS X.obj h).op :=
-    congrArg (fun r => r.hom.app (op (⊤ : (chartScheme V).Opens)))
-      (chartSchemeAlgebraPushforwardHom_right B S hS X A h)
+          (relativeSpecToBase (Stacks.AlgebraicGeometry.Space.chartSchemeAlgebra B S hS X A V') ≫
+            Stacks.AlgebraicGeometry.Space.chartSchemeMap h) => m.right.hom.app (op (⊤ : (Stacks.AlgebraicGeometry.Space.chartScheme V).Opens)))
+    ((pushforwardAlgebraMap_relativeSpecOverBaseHom (Stacks.AlgebraicGeometry.Space.chartSchemeMap h)
+      (Stacks.AlgebraicGeometry.Space.chartSchemeAlgebra B S hS X A V) (Stacks.AlgebraicGeometry.Space.chartSchemeAlgebra B S hS X A V')
+      (Stacks.AlgebraicGeometry.Space.chartSchemeAlgebraPushforwardHom B S hS X A h)).trans
+      (relativeSpecOverBaseAlgebraHom_eq (Stacks.AlgebraicGeometry.Space.chartSchemeMap h) (Stacks.AlgebraicGeometry.Space.chartSchemeAlgebra B S hS X A V)
+        (Stacks.AlgebraicGeometry.Space.chartSchemeAlgebra B S hS X A V') (Stacks.AlgebraicGeometry.Space.chartSchemeAlgebraPushforwardHom B S hS X A h)))
+  have hmid : (Stacks.AlgebraicGeometry.Space.chartSchemeAlgebraPushforwardHom B S hS X A h).right.hom.app
+        (op (⊤ : (Stacks.AlgebraicGeometry.Space.chartScheme V).Opens)) =
+      A.right.obj.map (Stacks.AlgebraicGeometry.Space.openChartRestrictTop B S hS X.obj h).op :=
+    congrArg (fun r => r.hom.app (op (⊤ : (Stacks.AlgebraicGeometry.Space.chartScheme V).Opens)))
+      (Stacks.AlgebraicGeometry.Space.chartSchemeAlgebraPushforwardHom_right B S hS X A h)
   refine hmap.symm.trans (halg.trans ?_)
-  exact congrArg (fun m => (chartRelativeSpecTopSectionsIso B S hS X A hA V).hom ≫
-    m ≫ (chartRelativeSpecTopSectionsIso B S hS X A hA V').inv) hmid
+  exact congrArg (fun m => (Stacks.AlgebraicGeometry.Space.chartRelativeSpecTopSectionsIso B S hS X A hA V).hom ≫
+    m ≫ (Stacks.AlgebraicGeometry.Space.chartRelativeSpecTopSectionsIso B S hS X A hA V').inv) hmid
 
 /-- **The global sections of the relative spectrum of `A` over a chart are the sections of `A`
 over that chart.**  This is Stacks 01LX (3) at the top open, composed with the identification
 `AlgebraicGeometry.Space.openChartTopIso` of the chart cut out by the top open with the chart
 itself. -/
-def chartRelativeSpecSectionsIso (V : SmallEtale B S hS X.obj) :
-    A.right.obj.obj (op V) ≅ Scheme.Γ.obj (op (chartRelativeSpec B S hS X A hA V)) :=
-  A.right.obj.mapIso (openChartTopIso B S hS X.obj V).op ≪≫
-    (chartRelativeSpecTopSectionsIso B S hS X A hA V).symm
+def _root_.Stacks.AlgebraicGeometry.Space.chartRelativeSpecSectionsIso (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    A.right.obj.obj (op V) ≅ Scheme.Γ.obj (op (Stacks.AlgebraicGeometry.Space.chartRelativeSpec B S hS X A hA V)) :=
+  A.right.obj.mapIso (Stacks.AlgebraicGeometry.Space.openChartTopIso B S hS X.obj V).op ≪≫
+    (Stacks.AlgebraicGeometry.Space.chartRelativeSpecTopSectionsIso B S hS X A hA V).symm
 
 /-- **The identification of the global sections of the relative spectrum over a chart with the
 sections of `A` is natural in the chart.**
@@ -277,19 +277,19 @@ sections of `A` is natural in the chart.**
 This is `AlgebraicGeometry.Space.Γ_map_chartRelativeSpecChartMap` together with the naturality
 `AlgebraicGeometry.Space.openChartRestrictTop_comp_openChartTopIso_hom` of the top-open
 comparison. -/
-theorem chartRelativeSpecSectionsIso_naturality {V' V : SmallEtale B S hS X.obj} (h : V' ⟶ V) :
-    A.right.obj.map h.op ≫ (chartRelativeSpecSectionsIso B S hS X A hA V').hom =
-      (chartRelativeSpecSectionsIso B S hS X A hA V).hom ≫
-        Scheme.Γ.map (chartRelativeSpecChartMap B S hS X A hA h).op := by
-  have hsq : openChartRestrictTop B S hS X.obj h ≫ (openChartTopIso B S hS X.obj V).hom =
-      (openChartTopIso B S hS X.obj V').hom ≫ h :=
-    openChartRestrictTop_comp_openChartTopIso_hom B S hS X.obj h
-  change A.right.obj.map h.op ≫ A.right.obj.map (openChartTopIso B S hS X.obj V').hom.op ≫
-        (chartRelativeSpecTopSectionsIso B S hS X A hA V').inv =
-      (A.right.obj.map (openChartTopIso B S hS X.obj V).hom.op ≫
-          (chartRelativeSpecTopSectionsIso B S hS X A hA V).inv) ≫
-        Scheme.Γ.map (chartRelativeSpecChartMap B S hS X A hA h).op
-  rw [Γ_map_chartRelativeSpecChartMap B S hS X A hA h, Category.assoc,
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartRelativeSpecSectionsIso_naturality {V' V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj} (h : V' ⟶ V) :
+    A.right.obj.map h.op ≫ (Stacks.AlgebraicGeometry.Space.chartRelativeSpecSectionsIso B S hS X A hA V').hom =
+      (Stacks.AlgebraicGeometry.Space.chartRelativeSpecSectionsIso B S hS X A hA V).hom ≫
+        Scheme.Γ.map (Stacks.AlgebraicGeometry.Space.chartRelativeSpecChartMap B S hS X A hA h).op := by
+  have hsq : Stacks.AlgebraicGeometry.Space.openChartRestrictTop B S hS X.obj h ≫ (Stacks.AlgebraicGeometry.Space.openChartTopIso B S hS X.obj V).hom =
+      (Stacks.AlgebraicGeometry.Space.openChartTopIso B S hS X.obj V').hom ≫ h :=
+    Stacks.AlgebraicGeometry.Space.openChartRestrictTop_comp_openChartTopIso_hom B S hS X.obj h
+  change A.right.obj.map h.op ≫ A.right.obj.map (Stacks.AlgebraicGeometry.Space.openChartTopIso B S hS X.obj V').hom.op ≫
+        (Stacks.AlgebraicGeometry.Space.chartRelativeSpecTopSectionsIso B S hS X A hA V').inv =
+      (A.right.obj.map (Stacks.AlgebraicGeometry.Space.openChartTopIso B S hS X.obj V).hom.op ≫
+          (Stacks.AlgebraicGeometry.Space.chartRelativeSpecTopSectionsIso B S hS X A hA V).inv) ≫
+        Scheme.Γ.map (Stacks.AlgebraicGeometry.Space.chartRelativeSpecChartMap B S hS X A hA h).op
+  rw [Stacks.AlgebraicGeometry.Space.Γ_map_chartRelativeSpecChartMap B S hS X A hA h, Category.assoc,
     Iso.inv_hom_id_assoc, ← Category.assoc, ← Category.assoc, ← A.right.obj.map_comp,
     ← A.right.obj.map_comp, ← op_comp, ← op_comp, hsq]
 

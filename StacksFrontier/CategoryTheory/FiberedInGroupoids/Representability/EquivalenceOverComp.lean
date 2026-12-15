@@ -36,9 +36,10 @@ one of them that is an equality on the nose.
   1-morphism of an equivalence over `C` is an equivalence of the underlying categories.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace StacksRepresentableCFG
 
@@ -146,7 +147,7 @@ def EquivalenceOver.trans {D₁ : Type u₁} [Category.{v₁} D₁] {D₂ : Type
     intro x
     have he := e.isHomLift_unitIso_hom_app x
     have hf := f.isHomLift_unitIso_hom_app (e.hom.functor.obj x)
-    have hf' := Functor.isHomLift_map_of_comp_eq e.inv.w
+    have hf' := CategoryTheory.Functor.isHomLift_map_of_comp_eq e.inv.w
       (𝟙 (p₂.obj (e.hom.functor.obj x))) (f.unitIso.hom.app (e.hom.functor.obj x))
     have hh : p₁.IsHomLift (𝟙 (p₁.obj x))
         (e.inv.functor.map (f.unitIso.hom.app (e.hom.functor.obj x))) :=
@@ -159,7 +160,7 @@ def EquivalenceOver.trans {D₁ : Type u₁} [Category.{v₁} D₁] {D₂ : Type
     intro x
     have he := e.isHomLift_counitIso_hom_app (f.inv.functor.obj x)
     have hf := f.isHomLift_counitIso_hom_app x
-    have he' := Functor.isHomLift_map_of_comp_eq f.hom.w
+    have he' := CategoryTheory.Functor.isHomLift_map_of_comp_eq f.hom.w
       (𝟙 (p₂.obj (f.inv.functor.obj x))) (e.counitIso.hom.app (f.inv.functor.obj x))
     have hh : p₃.IsHomLift (𝟙 (p₃.obj x))
         (f.hom.functor.map (e.counitIso.hom.app (f.inv.functor.obj x))) :=
@@ -240,3 +241,4 @@ end CompRight
 end StacksRepresentableCFG
 
 end
+end Stacks

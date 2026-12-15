@@ -47,24 +47,26 @@ topologies with the fppf topology are proved first.
 * [Stacks Project, Tag 049B](https://stacks.math.columbia.edu/tag/049B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The action of the `T`-points of a group scheme on the `T`-points of a scheme it acts on. -/
-noncomputable def sectionAction (S : Scheme.{u}) (G X : Over S) [GrpObj G] [ModObj G X]
+noncomputable def sectionAction (S : AlgebraicGeometry.Scheme.{u}) (G X : Over S) [GrpObj G] [ModObj G X]
     (T : Over S) (g : (yoneda.obj G).obj (op T)) (x : (yoneda.obj X).obj (op T)) :
     (yoneda.obj X).obj (op T) :=
   (show T ⟶ G from g) • (show T ⟶ X from x)
 
 /-- The functor of points of a scheme acted on by a group scheme is a torsor on a topology over
 the base, for the functor of points of the group scheme acting by `sectionAction`. -/
-def IsSiteTorsor (S : Scheme.{u}) (J : GrothendieckTopology (Over S)) (G X : Over S)
+def IsSiteTorsor (S : AlgebraicGeometry.Scheme.{u}) (J : GrothendieckTopology (Over S)) (G X : Over S)
     [GrpObj G] [ModObj G X] : Prop :=
   ∃ (H : SheafOfGroups J) (F : PseudoTorsor H) (eG : H.presheaf ≅ yoneda.obj G)
     (eX : F.presheaf ≅ yoneda.obj X),
@@ -75,7 +77,7 @@ def IsSiteTorsor (S : Scheme.{u}) (J : GrothendieckTopology (Over S)) (G X : Ove
 
 /-- The functor of points of a group scheme, as a sheaf of groups for a subcanonical
 topology. -/
-noncomputable def representedGroupSheaf (S : Scheme.{u}) (J : GrothendieckTopology (Over S))
+noncomputable def representedGroupSheaf (S : AlgebraicGeometry.Scheme.{u}) (J : GrothendieckTopology (Over S))
     [J.Subcanonical] (G : Over S) [GrpObj G] : SheafOfGroups J where
   presheaf := yoneda.obj G
   isSheaf := (isSheaf_iff_isSheaf_of_type J (yoneda.obj G)).2
@@ -93,7 +95,7 @@ noncomputable def representedGroupSheaf (S : Scheme.{u}) (J : GrothendieckTopolo
 
 /-- The functor of points of a scheme carrying a pseudo-torsor action, as a pseudo-torsor for
 the functor of points of the group scheme. -/
-noncomputable def representedPseudoTorsor (S : Scheme.{u}) (J : GrothendieckTopology (Over S))
+noncomputable def representedPseudoTorsor (S : AlgebraicGeometry.Scheme.{u}) (J : GrothendieckTopology (Over S))
     [J.Subcanonical] (G X : Over S) [GrpObj G] [ModObj G X] (hP : IsPseudoTorsor G X) :
     PseudoTorsor (representedGroupSheaf S J G) where
   presheaf := yoneda.obj X
@@ -119,7 +121,7 @@ noncomputable def representedPseudoTorsor (S : Scheme.{u}) (J : GrothendieckTopo
 
 /-- A site torsor whose sheaf of groups and whose torsor are the functors of points of a group
 scheme and of a scheme it acts on arises from a pseudo-torsor action. -/
-theorem isPseudoTorsor_of_siteTorsorData (S : Scheme.{u}) (J : GrothendieckTopology (Over S))
+theorem isPseudoTorsor_of_siteTorsorData (S : AlgebraicGeometry.Scheme.{u}) (J : GrothendieckTopology (Over S))
     (G X : Over S) [GrpObj G] [ModObj G X] (H : SheafOfGroups J) (F : PseudoTorsor H)
     (eG : H.presheaf ≅ yoneda.obj G) (eX : F.presheaf ≅ yoneda.obj X)
     (hact : ∀ (T : Over S) (g : H.presheaf.obj (op T)) (x : F.presheaf.obj (op T)),
@@ -152,25 +154,25 @@ theorem isPseudoTorsor_of_siteTorsorData (S : Scheme.{u}) (J : GrothendieckTopol
 
 /-- A torsor trivialized by a covering of a class of morphisms gives a torsor on the
 corresponding big site over the base. -/
-theorem isSiteTorsor_of_isTorsorFor (S : Scheme.{u}) (P : MorphismProperty Scheme.{u})
-    [((Scheme.precoverage P).toGrothendieck).Subcanonical] (G X : Over S) [GrpObj G]
-    [ModObj G X] (h : IsTorsorFor S G X (Scheme.precoverage P)) :
-    IsSiteTorsor S ((Scheme.precoverage P).toGrothendieck.over S) G X := by
+theorem isSiteTorsor_of_isTorsorFor (S : AlgebraicGeometry.Scheme.{u}) (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [((AlgebraicGeometry.Scheme.precoverage P).toGrothendieck).Subcanonical] (G X : Over S) [GrpObj G]
+    [ModObj G X] (h : IsTorsorFor S G X (AlgebraicGeometry.Scheme.precoverage P)) :
+    IsSiteTorsor S ((AlgebraicGeometry.Scheme.precoverage P).toGrothendieck.over S) G X := by
   obtain ⟨hP, I, T, f, hcover, hsections⟩ := h
-  let H := representedGroupSheaf S ((Scheme.precoverage P).toGrothendieck.over S) G
-  let F := representedPseudoTorsor S ((Scheme.precoverage P).toGrothendieck.over S) G X hP
+  let H := representedGroupSheaf S ((AlgebraicGeometry.Scheme.precoverage P).toGrothendieck.over S) G
+  let F := representedPseudoTorsor S ((AlgebraicGeometry.Scheme.precoverage P).toGrothendieck.over S) G X hP
   let U₀ : Over S := Over.mk (𝟙 S)
   let Ti (i : I) : Over S := Over.mk (f i)
   let R₀ : Sieve U₀ := Sieve.ofArrows Ti fun i => Over.homMk (f i) (Category.comp_id (f i))
-  have hR₀ : R₀ ∈ ((Scheme.precoverage P).toGrothendieck.over S) U₀ := by
+  have hR₀ : R₀ ∈ ((AlgebraicGeometry.Scheme.precoverage P).toGrothendieck.over S) U₀ := by
     rw [GrothendieckTopology.mem_over_iff, Sieve.overEquiv_ofArrows]
-    change Sieve.generate (Presieve.ofArrows T f) ∈ (Scheme.precoverage P).toGrothendieck S
+    change Sieve.generate (Presieve.ofArrows T f) ∈ (AlgebraicGeometry.Scheme.precoverage P).toGrothendieck S
     exact Precoverage.generate_mem_toGrothendieck hcover
   have hFt : F.IsTorsor := by
     intro U
     let q : U ⟶ U₀ := Over.homMk U.hom (Category.comp_id U.hom)
     refine ⟨R₀.pullback q,
-      ((Scheme.precoverage P).toGrothendieck.over S).pullback_stable q hR₀, fun V g hg => ?_⟩
+      ((AlgebraicGeometry.Scheme.precoverage P).toGrothendieck.over S).pullback_stable q hR₀, fun V g hg => ?_⟩
     rw [Sieve.pullback_apply] at hg
     obtain ⟨i, a, -⟩ := Sieve.ofArrows.exists hg
     obtain ⟨s⟩ := hsections i
@@ -180,19 +182,19 @@ theorem isSiteTorsor_of_isTorsorFor (S : Scheme.{u}) (P : MorphismProperty Schem
 
 /-- A torsor on the big site of a class of morphisms over the base is trivialized by a
 covering of that class. -/
-theorem isTorsorFor_of_isSiteTorsor (S : Scheme.{u}) (P : MorphismProperty Scheme.{u})
+theorem isTorsorFor_of_isSiteTorsor (S : AlgebraicGeometry.Scheme.{u}) (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.IsStableUnderBaseChange] [P.IsMultiplicative] (G X : Over S) [GrpObj G]
-    [ModObj G X] (h : IsSiteTorsor S ((Scheme.precoverage P).toGrothendieck.over S) G X) :
-    IsTorsorFor S G X (Scheme.precoverage P) := by
+    [ModObj G X] (h : IsSiteTorsor S ((AlgebraicGeometry.Scheme.precoverage P).toGrothendieck.over S) G X) :
+    IsTorsorFor S G X (AlgebraicGeometry.Scheme.precoverage P) := by
   obtain ⟨H, F, eG, eX, hFT, hact⟩ := h
   let U₀ : Over S := Over.mk (𝟙 S)
   obtain ⟨R, hR, hRloc⟩ := hFT U₀
-  have hbase : (Sieve.overEquiv U₀ R) ∈ (Scheme.precoverage P).toGrothendieck S := by
+  have hbase : (Sieve.overEquiv U₀ R) ∈ (AlgebraicGeometry.Scheme.precoverage P).toGrothendieck S := by
     rwa [GrothendieckTopology.mem_over_iff] at hR
-  obtain ⟨𝒰, h𝒰⟩ := Scheme.exists_cover_of_mem_grothendieckTopology hbase
+  obtain ⟨𝒰, h𝒰⟩ := AlgebraicGeometry.Scheme.exists_cover_of_mem_grothendieckTopology hbase
   refine ⟨isPseudoTorsor_of_siteTorsorData S _ G X H F eG eX hact, ULift.{u + 1, u} 𝒰.I₀,
     fun i => 𝒰.X i.down, fun i => 𝒰.f i.down, ?_, fun i => ?_⟩
-  · refine (Scheme.ofArrows_mem_precoverage_iff P).2 ⟨fun x => ?_, fun i => 𝒰.map_prop i.down⟩
+  · refine (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff P).2 ⟨fun x => ?_, fun i => 𝒰.map_prop i.down⟩
     obtain ⟨y, hy⟩ := 𝒰.covers x
     exact ⟨⟨𝒰.idx x⟩, y, hy⟩
   · let Ti : Over S := Over.mk (𝒰.f i.down)
@@ -206,48 +208,48 @@ theorem isTorsorFor_of_isSiteTorsor (S : Scheme.{u}) (P : MorphismProperty Schem
 base-change-stable class of morphisms, an action of a group scheme is a torsor trivialized by
 a covering of that class exactly when its functor of points is a torsor on the corresponding
 big site over the base. -/
-theorem isTorsorFor_iff_isSiteTorsor (S : Scheme.{u}) (P : MorphismProperty Scheme.{u})
+theorem isTorsorFor_iff_isSiteTorsor (S : AlgebraicGeometry.Scheme.{u}) (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.IsStableUnderBaseChange] [P.IsMultiplicative]
-    [((Scheme.precoverage P).toGrothendieck).Subcanonical] (G X : Over S) [GrpObj G]
+    [((AlgebraicGeometry.Scheme.precoverage P).toGrothendieck).Subcanonical] (G X : Over S) [GrpObj G]
     [ModObj G X] :
-    IsTorsorFor S G X (Scheme.precoverage P) ↔
-      IsSiteTorsor S ((Scheme.precoverage P).toGrothendieck.over S) G X :=
+    IsTorsorFor S G X (AlgebraicGeometry.Scheme.precoverage P) ↔
+      IsSiteTorsor S ((AlgebraicGeometry.Scheme.precoverage P).toGrothendieck.over S) G X :=
   ⟨isSiteTorsor_of_isTorsorFor S P G X, isTorsorFor_of_isSiteTorsor S P G X⟩
 
 /-! ### Comparison of the smaller topologies with the fppf topology -/
 
 /-- A topology generated by flat morphisms locally of finite presentation is coarser than the
 fppf topology. -/
-private theorem toGrothendieck_le_fppfTopology {P : MorphismProperty Scheme.{u}}
-    (h : P ≤ (@Flat ⊓ @LocallyOfFinitePresentation : MorphismProperty Scheme.{u})) :
-    (Scheme.precoverage P).toGrothendieck ≤ Scheme.fppfTopology :=
-  Precoverage.toGrothendieck_mono (Scheme.precoverage_mono h)
+private theorem toGrothendieck_le_fppfTopology {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    (h : P ≤ (@AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u})) :
+    (AlgebraicGeometry.Scheme.precoverage P).toGrothendieck ≤ AlgebraicGeometry.Scheme.fppfTopology :=
+  Precoverage.toGrothendieck_mono (AlgebraicGeometry.Scheme.precoverage_mono h)
 
 /-- The étale topology is coarser than the fppf topology. -/
-theorem etaleTopology_le_fppfTopology : Scheme.etaleTopology ≤ Scheme.fppfTopology :=
+theorem etaleTopology_le_fppfTopology : AlgebraicGeometry.Scheme.etaleTopology ≤ AlgebraicGeometry.Scheme.fppfTopology :=
   toGrothendieck_le_fppfTopology fun _ _ _ _ => ⟨inferInstance, inferInstance⟩
 
 /-- The smooth topology is coarser than the fppf topology. -/
 theorem smoothTopology_le_fppfTopology :
-    (Scheme.precoverage @Smooth).toGrothendieck ≤ Scheme.fppfTopology :=
+    (AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Smooth).toGrothendieck ≤ AlgebraicGeometry.Scheme.fppfTopology :=
   toGrothendieck_le_fppfTopology fun _ _ _ _ => ⟨inferInstance, inferInstance⟩
 
 /-- The syntomic topology is coarser than the fppf topology. -/
 theorem syntomicTopology_le_fppfTopology :
-    (Scheme.precoverage @Syntomic).toGrothendieck ≤ Scheme.fppfTopology :=
+    (AlgebraicGeometry.Scheme.precoverage @Syntomic).toGrothendieck ≤ AlgebraicGeometry.Scheme.fppfTopology :=
   toGrothendieck_le_fppfTopology fun _ _ _ hf => ⟨flat hf, locallyOfFinitePresentation hf⟩
 
 /-- Smooth morphisms are closed under composition and contain the identities. -/
 local instance smooth_isMultiplicative :
-    MorphismProperty.IsMultiplicative (@Smooth : MorphismProperty Scheme.{u}) where
+    MorphismProperty.IsMultiplicative (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u}) where
   id_mem _ := by infer_instance
   comp_mem _ _ hf hg := by
-    let _ : Smooth _ := hf
-    let _ : Smooth _ := hg
+    let _ : AlgebraicGeometry.Smooth _ := hf
+    let _ : AlgebraicGeometry.Smooth _ := hg
     infer_instance
 
 /-- The identity morphism of a scheme is syntomic. -/
-theorem syntomic_id (X : Scheme.{u}) : Syntomic (𝟙 X) := by
+theorem syntomic_id (X : AlgebraicGeometry.Scheme.{u}) : Syntomic (𝟙 X) := by
   intro x
   rw [syntomicAt_iff]
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, _⟩ :=
@@ -255,10 +257,10 @@ theorem syntomic_id (X : Scheme.{u}) : Syntomic (𝟙 X) := by
   let U' : X.affineOpens := ⟨U, hU⟩
   have hUU : (U' : X.Opens) ≤ (𝟙 X) ⁻¹ᵁ (U' : X.Opens) := by simp
   refine ⟨U', hxU, U', hUU, ?_⟩
-  let e := Scheme.Hom.appLE (𝟙 X) U' U' hUU
+  let e := AlgebraicGeometry.Scheme.Hom.appLE (𝟙 X) U' U' hUU
   have hId : e = 𝟙 Γ(X, U') := by
-    change Scheme.Hom.app (𝟙 X) U' ≫ X.presheaf.map (homOfLE hUU).op = _
-    rw [Scheme.Hom.id_app]
+    change AlgebraicGeometry.Scheme.Hom.app (𝟙 X) U' ≫ X.presheaf.map (homOfLE hUU).op = _
+    rw [AlgebraicGeometry.Scheme.Hom.id_app]
     change 𝟙 Γ(X, U') ≫ X.presheaf.map (𝟙 U').op = _
     rw [Category.id_comp]
     exact X.presheaf.map_id _
@@ -271,7 +273,7 @@ theorem syntomic_id (X : Scheme.{u}) : Syntomic (𝟙 X) := by
 
 /-- Syntomic morphisms are closed under composition and contain the identities. -/
 local instance syntomic_isMultiplicative :
-    MorphismProperty.IsMultiplicative (@Syntomic : MorphismProperty Scheme.{u}) where
+    MorphismProperty.IsMultiplicative (@Syntomic : MorphismProperty AlgebraicGeometry.Scheme.{u}) where
   id_mem := syntomic_id
   comp_mem _ _ hf hg := syntomic_isStableUnderComposition.comp_mem _ _ hf hg
 
@@ -279,15 +281,15 @@ local instance syntomic_isMultiplicative :
 identities. -/
 local instance locallyOfFinitePresentation_isMultiplicative :
     MorphismProperty.IsMultiplicative
-      (@LocallyOfFinitePresentation : MorphismProperty Scheme.{u}) where
+      (@AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u}) where
   id_mem _ := by infer_instance
-  comp_mem _ _ hf hg := locallyOfFinitePresentation_comp _ _
+  comp_mem _ _ hf hg := AlgebraicGeometry.locallyOfFinitePresentation_comp _ _
 
 /-- Flat morphisms locally of finite presentation are closed under composition and contain the
 identities. -/
 local instance fppf_isMultiplicative :
     MorphismProperty.IsMultiplicative
-      ((@Flat ⊓ @LocallyOfFinitePresentation) : MorphismProperty Scheme.{u}) :=
+      ((@AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   MorphismProperty.IsMultiplicative.inf
 
 /-- Syntomic morphisms are stable under base change. -/
@@ -297,86 +299,87 @@ alias syntomic_isStableUnderBaseChange' := AlgebraicGeometry.syntomic_isStableUn
 @[ega "IV 1.4.3" "(iii), special case", sga "3 III 0.13" "special case"]
 local instance fppf_isStableUnderBaseChange :
     MorphismProperty.IsStableUnderBaseChange
-      ((@Flat ⊓ @LocallyOfFinitePresentation) : MorphismProperty Scheme.{u}) :=
+      ((@AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   MorphismProperty.IsStableUnderBaseChange.inf
 
 /-- The étale topology is subcanonical. -/
-local instance etaleTopology_subcanonical : Scheme.etaleTopology.Subcanonical :=
+local instance etaleTopology_subcanonical : AlgebraicGeometry.Scheme.etaleTopology.Subcanonical :=
   GrothendieckTopology.Subcanonical.of_le etaleTopology_le_fppfTopology
 
 /-- The smooth topology is subcanonical. -/
 local instance smoothTopology_subcanonical :
-    ((Scheme.precoverage @Smooth).toGrothendieck).Subcanonical :=
+    ((AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Smooth).toGrothendieck).Subcanonical :=
   GrothendieckTopology.Subcanonical.of_le smoothTopology_le_fppfTopology
 
 /-- The syntomic topology is subcanonical. -/
 local instance syntomicTopology_subcanonical :
-    ((Scheme.precoverage @Syntomic).toGrothendieck).Subcanonical :=
+    ((AlgebraicGeometry.Scheme.precoverage @Syntomic).toGrothendieck).Subcanonical :=
   GrothendieckTopology.Subcanonical.of_le syntomicTopology_le_fppfTopology
 
 /-- The fppf topology, presented through the class of flat morphisms locally of finite
 presentation, is subcanonical. -/
 local instance fppfPrecoverage_subcanonical :
-    ((Scheme.precoverage (@Flat ⊓ @LocallyOfFinitePresentation)).toGrothendieck).Subcanonical :=
-  inferInstanceAs Scheme.fppfTopology.Subcanonical
+    ((AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)).toGrothendieck).Subcanonical :=
+  inferInstanceAs AlgebraicGeometry.Scheme.fppfTopology.Subcanonical
 
 /-- Being trivialized by a syntomic covering is being trivialized by a covering in the
 precoverage of syntomic morphisms. -/
-theorem isSyntomicTorsor_iff_isTorsorFor (S : Scheme.{u}) (G X : Over S) [GrpObj G]
+theorem isSyntomicTorsor_iff_isTorsorFor (S : AlgebraicGeometry.Scheme.{u}) (G X : Over S) [GrpObj G]
     [ModObj G X] :
-    IsSyntomicTorsor S G X ↔ IsTorsorFor S G X (Scheme.precoverage @Syntomic) := by
+    IsSyntomicTorsor S G X ↔ IsTorsorFor S G X (AlgebraicGeometry.Scheme.precoverage @Syntomic) := by
   constructor
   · rintro ⟨hP, I, T, f, ⟨hmap, hsurj⟩, hs⟩
-    refine ⟨hP, I, T, f, (Scheme.ofArrows_mem_precoverage_iff _).2 ⟨fun x => ?_, hmap⟩, hs⟩
+    refine ⟨hP, I, T, f, (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).2 ⟨fun x => ?_, hmap⟩, hs⟩
     have hx : x ∈ ⋃ i, Set.range (f i) := hsurj ▸ Set.mem_univ x
     simpa only [Set.mem_iUnion, Set.mem_range] using hx
   · rintro ⟨hP, I, T, f, hc, hs⟩
-    obtain ⟨hcov, hmap⟩ := (Scheme.ofArrows_mem_precoverage_iff _).1 hc
+    obtain ⟨hcov, hmap⟩ := (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).1 hc
     refine ⟨hP, I, T, f, ⟨hmap, Set.eq_univ_iff_forall.mpr fun x => ?_⟩, hs⟩
     simpa only [Set.mem_iUnion, Set.mem_range] using hcov x
 
 /-- **Stacks Project, Tag 049B.** Zariski torsors under group schemes are exactly the torsors
 of their functors of points on the big Zariski site. -/
 @[stacks 049B "Zariski"]
-theorem isZariskiTorsor_iff_isSiteTorsor (S : Scheme.{u}) (G X : Over S) [GrpObj G]
+theorem isZariskiTorsor_iff_isSiteTorsor (S : AlgebraicGeometry.Scheme.{u}) (G X : Over S) [GrpObj G]
     [ModObj G X] :
-    IsZariskiTorsor S G X ↔ IsSiteTorsor S (Scheme.zariskiTopology.over S) G X :=
-  isTorsorFor_iff_isSiteTorsor S @IsOpenImmersion G X
+    IsZariskiTorsor S G X ↔ IsSiteTorsor S (AlgebraicGeometry.Scheme.zariskiTopology.over S) G X :=
+  isTorsorFor_iff_isSiteTorsor S @AlgebraicGeometry.IsOpenImmersion G X
 
 /-- **Stacks Project, Tag 049B.** Étale torsors under group schemes are exactly the torsors of
 their functors of points on the big étale site. -/
 @[stacks 049B "étale"]
-theorem isEtaleTorsor_iff_isSiteTorsor (S : Scheme.{u}) (G X : Over S) [GrpObj G]
+theorem isEtaleTorsor_iff_isSiteTorsor (S : AlgebraicGeometry.Scheme.{u}) (G X : Over S) [GrpObj G]
     [ModObj G X] :
-    IsEtaleTorsor S G X ↔ IsSiteTorsor S (Scheme.etaleTopology.over S) G X :=
-  isTorsorFor_iff_isSiteTorsor S @Etale G X
+    IsEtaleTorsor S G X ↔ IsSiteTorsor S (AlgebraicGeometry.Scheme.etaleTopology.over S) G X :=
+  isTorsorFor_iff_isSiteTorsor S @AlgebraicGeometry.Etale G X
 
 /-- **Stacks Project, Tag 049B.** Smooth torsors under group schemes are exactly the torsors of
 their functors of points on the big smooth site. -/
 @[stacks 049B "smooth"]
-theorem isSmoothTorsor_iff_isSiteTorsor (S : Scheme.{u}) (G X : Over S) [GrpObj G]
+theorem isSmoothTorsor_iff_isSiteTorsor (S : AlgebraicGeometry.Scheme.{u}) (G X : Over S) [GrpObj G]
     [ModObj G X] :
     IsSmoothTorsor S G X ↔
-      IsSiteTorsor S ((Scheme.precoverage @Smooth).toGrothendieck.over S) G X :=
-  isTorsorFor_iff_isSiteTorsor S @Smooth G X
+      IsSiteTorsor S ((AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Smooth).toGrothendieck.over S) G X :=
+  isTorsorFor_iff_isSiteTorsor S @AlgebraicGeometry.Smooth G X
 
 /-- **Stacks Project, Tag 049B.** Syntomic torsors under group schemes are exactly the torsors
 of their functors of points on the big syntomic site. -/
 @[stacks 049B "syntomic"]
-theorem isSyntomicTorsor_iff_isSiteTorsor (S : Scheme.{u}) (G X : Over S) [GrpObj G]
+theorem isSyntomicTorsor_iff_isSiteTorsor (S : AlgebraicGeometry.Scheme.{u}) (G X : Over S) [GrpObj G]
     [ModObj G X] :
     IsSyntomicTorsor S G X ↔
-      IsSiteTorsor S ((Scheme.precoverage @Syntomic).toGrothendieck.over S) G X :=
+      IsSiteTorsor S ((AlgebraicGeometry.Scheme.precoverage @Syntomic).toGrothendieck.over S) G X :=
   (isSyntomicTorsor_iff_isTorsorFor S G X).trans (isTorsorFor_iff_isSiteTorsor S @Syntomic G X)
 
 /-- **Stacks Project, Tag 049B.** Fppf torsors under group schemes are exactly the torsors of
 their functors of points on the big fppf site. -/
 @[stacks 049B "fppf"]
-theorem isFppfTorsor_iff_isSiteTorsor (S : Scheme.{u}) (G X : Over S) [GrpObj G]
+theorem isFppfTorsor_iff_isSiteTorsor (S : AlgebraicGeometry.Scheme.{u}) (G X : Over S) [GrpObj G]
     [ModObj G X] :
-    IsFppfTorsor S G X ↔ IsSiteTorsor S (Scheme.fppfTopology.over S) G X :=
-  isTorsorFor_iff_isSiteTorsor S (@Flat ⊓ @LocallyOfFinitePresentation) G X
+    IsFppfTorsor S G X ↔ IsSiteTorsor S (AlgebraicGeometry.Scheme.fppfTopology.over S) G X :=
+  isTorsorFor_iff_isSiteTorsor S (@AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) G X
 
 end AlgebraicGeometry
 
 end
+end Stacks

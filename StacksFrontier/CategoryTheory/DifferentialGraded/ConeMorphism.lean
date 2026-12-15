@@ -31,6 +31,7 @@ provides an actual cocycle between the chosen cones rather than merely its homot
 
 @[expose] public section
 
+namespace Stacks
 namespace DGCategory
 
 open CategoryTheory
@@ -407,3 +408,4 @@ theorem id_cone_homotopic_zero (S : ConeSituation A) (x : A.Obj) :
   ConeSituationIso.id_cone_homotopic_zero S.toConeSituationIso x
 
 end DGCategory
+end Stacks

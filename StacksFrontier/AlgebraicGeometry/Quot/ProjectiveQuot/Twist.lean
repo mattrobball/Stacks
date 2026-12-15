@@ -38,23 +38,25 @@ twisting commutes with base change `ℙⁿ_{T'} ⟶ ℙⁿ_T`.
 * [Stacks Project, Tag 01MN](https://stacks.math.columbia.edu/tag/01MN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ProjectiveQuot
+open scoped _root_.AlgebraicGeometry
 
 variable {n : ℕ}
 
 variable (n) in
 /-- The twisting sheaf `𝒪(d)` on `ℙⁿ_T`, pulled back from the integral model. -/
-abbrev twistingSheaf (T : Scheme.{u}) (d : ℤ) : (projectiveSpaceOver n T).Modules :=
+abbrev twistingSheaf (T : AlgebraicGeometry.Scheme.{u}) (d : ℤ) : (projectiveSpaceOver n T).Modules :=
   Stacks.AlgebraicGeometry.ProjTwistTensorPow.twistOver n T d
 
 /-- **The twist `ℱ(d) = ℱ ⊗ 𝒪(d)` of a module on `ℙⁿ_T`.** -/
-abbrev twist {T : Scheme.{u}} (d : ℤ) (F : (projectiveSpaceOver n T).Modules) :
+abbrev twist {T : AlgebraicGeometry.Scheme.{u}} (d : ℤ) (F : (projectiveSpaceOver n T).Modules) :
     (projectiveSpaceOver n T).Modules :=
   (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
     ⟨(projectiveSpaceOver n T).toSheafedSpace.presheaf,
@@ -67,12 +69,12 @@ theorem twist_spec (R : Type u) [CommRing R] (d : ℤ)
   rfl
 
 /-- The twist is the tensor product `AlgebraicGeometry.Scheme.Modules.tensorObj` with `𝒪(d)`. -/
-theorem twist_eq_tensorObj {T : Scheme.{u}} (d : ℤ) (F : (projectiveSpaceOver n T).Modules) :
+theorem twist_eq_tensorObj {T : AlgebraicGeometry.Scheme.{u}} (d : ℤ) (F : (projectiveSpaceOver n T).Modules) :
     twist d F = Scheme.Modules.tensorObj F (twistingSheaf n T d) :=
   rfl
 
 /-- **Twisting preserves finite presentation.** -/
-theorem isFinitePresentation_twist {T : Scheme.{u}} (d : ℤ) (F : (projectiveSpaceOver n T).Modules)
+theorem isFinitePresentation_twist {T : AlgebraicGeometry.Scheme.{u}} (d : ℤ) (F : (projectiveSpaceOver n T).Modules)
     (hF : F.IsFinitePresentation) : (twist d F).IsFinitePresentation :=
   Stacks.AlgebraicGeometry.ModuleLimits.isFinitePresentation_tensorSheaf _ F _ hF
     (Stacks.ModuleDescent.isFinitePresentation_of_isInvertible _ _
@@ -81,7 +83,7 @@ theorem isFinitePresentation_twist {T : Scheme.{u}} (d : ℤ) (F : (projectiveSp
 
 /-- **Twisting preserves flatness over any morphism**: the stalk of `ℱ(d)` at a point is linearly
 isomorphic to that of `ℱ`, the stalks of `𝒪(d)` being free of rank one. -/
-theorem isFlatOver_twist {S T : Scheme.{u}} (f : projectiveSpaceOver n T ⟶ S) (d : ℤ)
+theorem isFlatOver_twist {S T : AlgebraicGeometry.Scheme.{u}} (f : projectiveSpaceOver n T ⟶ S) (d : ℤ)
     (F : (projectiveSpaceOver n T).Modules) (hF : IsFlatOver f.toLRSHom.toShHom F) :
     IsFlatOver f.toLRSHom.toShHom (twist d F) := by
   have : AlgebraicGeometry.SheafOfModules.IsInvertible (projectiveSpaceOver n T).sheaf.obj
@@ -112,31 +114,31 @@ theorem isFlatOver_twist {S T : Scheme.{u}} (f : projectiveSpaceOver n T ⟶ S) 
 variable (n) in
 /-- The pullback of `𝒪(d)` along `ℙⁿ_{T'} ⟶ ℙⁿ_T` is `𝒪(d)`: both are pulled back from the integral
 model, and `ℙⁿ_{T'} ⟶ ℙⁿ_T` lies over the identity of the integral model. -/
-def twistingSheafPullbackIso {T' T : Scheme.{u}} (g : T' ⟶ T) (d : ℤ) :
-    (Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj (twistingSheaf n T d) ≅
+def twistingSheafPullbackIso {T' T : AlgebraicGeometry.Scheme.{u}} (g : T' ⟶ T) (d : ℤ) :
+    (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj (twistingSheaf n T d) ≅
       twistingSheaf n T' d :=
-  (Scheme.Modules.pullbackComp (projectiveSpaceOverMap n g)
+  (AlgebraicGeometry.Scheme.Modules.pullbackComp (projectiveSpaceOverMap n g)
       (projectiveSpaceOver.toIntegralAtUniverse n T)).app _ ≪≫
-    (Scheme.Modules.pullbackCongr (projectiveSpaceOverMap_snd n g)).app _
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr (projectiveSpaceOverMap_snd n g)).app _
 
 /-- **Twisting commutes with base change**: `(g^* ℱ)(d) ≅ g^*(ℱ(d))` for the base change
 `ℙⁿ_{T'} ⟶ ℙⁿ_T` of `g : T' ⟶ T` (Stacks 01CD for the tensor product). The pair at which the
 comparison is read is written out. -/
-def twistPullbackIso {T' T : Scheme.{u}} (g : T' ⟶ T) (d : ℤ)
+def twistPullbackIso {T' T : AlgebraicGeometry.Scheme.{u}} (g : T' ⟶ T) (d : ℤ)
     (F : (projectiveSpaceOver n T).Modules) :
-    twist d ((Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj F) ≅
-      (Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj (twist d F) :=
+    twist d ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj F) ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj (twist d F) :=
   (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨(projectiveSpaceOver n T').toSheafedSpace.presheaf,
         (projectiveSpaceOver n T').toSheafedSpace.IsSheaf⟩)).mapIso
-      (Iso.prod (Iso.refl ((Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj F))
+      (Iso.prod (Iso.refl ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj F))
         (twistingSheafPullbackIso n g d).symm) ≪≫
     ((Stacks.RingedSpace.comparisonBifunctorIso
         (projectiveSpaceOverMap n g).toLRSHom.toShHom).app
       (F, twistingSheaf n T d)).symm
 
 /-- The twist `φ(d) : ℱ(d) ⟶ 𝒢(d)` of a morphism of modules on `ℙⁿ_T`. -/
-abbrev twistMap {T : Scheme.{u}} (d : ℤ) {F G : (projectiveSpaceOver n T).Modules} (φ : F ⟶ G) :
+abbrev twistMap {T : AlgebraicGeometry.Scheme.{u}} (d : ℤ) {F G : (projectiveSpaceOver n T).Modules} (φ : F ⟶ G) :
     twist d F ⟶ twist d G :=
   (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
     ⟨(projectiveSpaceOver n T).toSheafedSpace.presheaf,
@@ -153,30 +155,30 @@ private theorem bifunctor_map_comm {C D E : Type*} [Category* C] [Category* D] [
   exact Prod.ext (by simp) (by simp)
 
 /-- **`AlgebraicGeometry.ProjectiveQuot.twistPullbackIso` is natural in the module.** -/
-theorem twistPullbackIso_hom_naturality {T' T : Scheme.{u}} (g : T' ⟶ T) (d : ℤ)
+theorem twistPullbackIso_hom_naturality {T' T : AlgebraicGeometry.Scheme.{u}} (g : T' ⟶ T) (d : ℤ)
     {F G : (projectiveSpaceOver n T).Modules} (φ : F ⟶ G) :
-    twistMap d ((Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map φ) ≫
+    twistMap d ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map φ) ≫
         (twistPullbackIso g d G).hom =
       (twistPullbackIso g d F).hom ≫
-        (Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map (twistMap d φ) := by
+        (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map (twistMap d φ) := by
   have nat := ((Stacks.RingedSpace.comparisonBifunctorIso
     (projectiveSpaceOverMap n g).toLRSHom.toShHom).inv.naturality
       ((φ, 𝟙 (twistingSheaf n T d)) : (F, twistingSheaf n T d) ⟶ (G, twistingSheaf n T d)))
   have nat' : (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨(projectiveSpaceOver n T').toSheafedSpace.presheaf,
         (projectiveSpaceOver n T').toSheafedSpace.IsSheaf⟩)).map
-        (((Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map φ,
-          𝟙 ((Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj (twistingSheaf n T d))) :
-          ((Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj F,
-            (Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj (twistingSheaf n T d)) ⟶
-          ((Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj G,
-            (Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj (twistingSheaf n T d))) ≫
+        (((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map φ,
+          𝟙 ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj (twistingSheaf n T d))) :
+          ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj F,
+            (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj (twistingSheaf n T d)) ⟶
+          ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj G,
+            (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj (twistingSheaf n T d))) ≫
         (Stacks.RingedSpace.comparisonBifunctorIso
           (projectiveSpaceOverMap n g).toLRSHom.toShHom).inv.app (G, twistingSheaf n T d) =
       (Stacks.RingedSpace.comparisonBifunctorIso
           (projectiveSpaceOverMap n g).toLRSHom.toShHom).inv.app (F, twistingSheaf n T d) ≫
-        (Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map (twistMap d φ) := by
-    rw [← CategoryTheory.Functor.map_id (Scheme.Modules.pullback (projectiveSpaceOverMap n g))]
+        (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map (twistMap d φ) := by
+    rw [← CategoryTheory.Functor.map_id (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g))]
     exact nat
   change _ ≫ (_ ≫ _) = (_ ≫ _) ≫ _
   exact (Category.assoc _ _ _).symm.trans
@@ -186,3 +188,4 @@ theorem twistPullbackIso_hom_naturality {T' T : Scheme.{u}} (g : T' ⟶ T) (d : 
 end AlgebraicGeometry.ProjectiveQuot
 
 end
+end Stacks

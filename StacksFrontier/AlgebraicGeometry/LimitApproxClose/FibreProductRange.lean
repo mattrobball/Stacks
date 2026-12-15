@@ -79,7 +79,7 @@ variable {B R B' R' : Type u} [CommRing B] [CommRing R] [CommRing B'] [CommRing 
 include hcart
 
 /-- A cartesian square of rings commutes on elements. -/
-lemma apply_comm_of_isPullback (b : B') : s (p b) = t (r b) :=
+lemma _root_.Stacks.AlgebraicGeometry.apply_comm_of_isPullback (b : B') : s (p b) = t (r b) :=
   congrArg (fun k : B' →+* R ↦ k b)
     (by simpa using congrArg CommRingCat.Hom.hom hcart.w)
 
@@ -87,11 +87,11 @@ lemma apply_comm_of_isPullback (b : B') : s (p b) = t (r b) :=
 the form `RingFibreProduct.isPullback_localization_away`: localizing a cartesian
 square at an element of the upper left corner is again cartesian, so the side opposite to a
 bijective one is bijective. -/
-lemma bijective_awayMap_of_isPullback (b : B')
+lemma _root_.Stacks.AlgebraicGeometry.bijective_awayMap_of_isPullback (b : B')
     (hloc : Function.Bijective (Localization.awayMap s (p b))) :
     Function.Bijective (Localization.awayMap r b) := by
-  have hlocPB := RingFibreProduct.isPullback_localization_away s t p r hcart b (p b)
-    (r b) rfl rfl (apply_comm_of_isPullback s p r t hcart b)
+  have hlocPB := Stacks.RingFibreProduct.isPullback_localization_away s t p r hcart b (p b)
+    (r b) rfl rfl (Stacks.AlgebraicGeometry.apply_comm_of_isPullback s p r t hcart b)
   have hs : IsIso (CommRingCat.ofHom (Localization.awayMap s (p b))) :=
     (ConcreteCategory.isIso_iff_bijective _).2 hloc
   have haway := hlocPB.isIso_snd_of_isIso
@@ -111,24 +111,24 @@ which is Tag 01Z9 — *with image exactly the union of the standard opens of the
 
 The lifts `q` are data here; in the application they are explicit, an element of a fibre
 product being a compatible pair. -/
-theorem opensRange_iSup_basicOpen_comp_SpecMap_of_isPullback {n : ℕ} (q : Fin n → B')
+theorem _root_.Stacks.AlgebraicGeometry.opensRange_iSup_basicOpen_comp_SpecMap_of_isPullback {n : ℕ} (q : Fin n → B')
     (hloc : ∀ i, Function.Bijective (Localization.awayMap s (p (q i)))) :
-    haveI := isOpenImmersion_iSup_basicOpen_comp_SpecMap_of_isPullback s p r t hcart
+    haveI := Stacks.AlgebraicGeometry.isOpenImmersion_iSup_basicOpen_comp_SpecMap_of_isPullback s p r t hcart
       (fun i ↦ r (q i)) (fun i ↦ p (q i))
-      (fun i ↦ (apply_comm_of_isPullback s p r t hcart (q i)).symm) hloc
+      (fun i ↦ (Stacks.AlgebraicGeometry.apply_comm_of_isPullback s p r t hcart (q i)).symm) hloc
     ((⨆ i, PrimeSpectrum.basicOpen (r (q i)) : (Spec (.of R')).Opens).ι ≫
         Spec.map (CommRingCat.ofHom r)).opensRange =
       (⨆ i, PrimeSpectrum.basicOpen (q i) : (Spec (.of B')).Opens) := by
-  have hoi := isOpenImmersion_iSup_basicOpen_comp_SpecMap_of_isPullback s p r t hcart
+  have hoi := Stacks.AlgebraicGeometry.isOpenImmersion_iSup_basicOpen_comp_SpecMap_of_isPullback s p r t hcart
     (fun i ↦ r (q i)) (fun i ↦ p (q i))
-    (fun i ↦ (apply_comm_of_isPullback s p r t hcart (q i)).symm) hloc
+    (fun i ↦ (Stacks.AlgebraicGeometry.apply_comm_of_isPullback s p r t hcart (q i)).symm) hloc
   refine le_antisymm (fun y hy ↦ ?_) (iSup_le fun i y hy ↦ ?_)
   · obtain ⟨x, rfl⟩ := Scheme.Hom.mem_opensRange.mp hy
     obtain ⟨i, hi⟩ := Opens.mem_iSup.mp x.property
     exact Opens.mem_iSup.mpr ⟨i, (SpecMap_preimage_basicOpen (CommRingCat.ofHom r) (q i)).ge hi⟩
-  · have hbij := bijective_awayMap_of_isPullback s p r t hcart (q i) (hloc i)
-    have hoi' := isOpenImmersion_basicOpen_ι_comp_SpecMap r (q i) hbij
-    rw [← opensRange_basicOpen_ι_comp_SpecMap r (q i) hbij] at hy
+  · have hbij := Stacks.AlgebraicGeometry.bijective_awayMap_of_isPullback s p r t hcart (q i) (hloc i)
+    have hoi' := Stacks.AlgebraicGeometry.isOpenImmersion_basicOpen_ι_comp_SpecMap r (q i) hbij
+    rw [← Stacks.AlgebraicGeometry.opensRange_basicOpen_ι_comp_SpecMap r (q i) hbij] at hy
     obtain ⟨z, rfl⟩ := Scheme.Hom.mem_opensRange.mp hy
     have hle : (PrimeSpectrum.basicOpen (r (q i)) : (Spec (.of R')).Opens) ≤
         (⨆ i, PrimeSpectrum.basicOpen (r (q i)) : (Spec (.of R')).Opens) :=
@@ -152,7 +152,7 @@ This is the form the one-affine-open step of Tag 07RN consumes: it discharges th
 hypotheses of `AlgebraicGeometry.exists_isFiniteTypeOpenModel_opensRange_eq` at the level of the
 fibre-product ring, namely that the standard opens of the charting family lie inside the image of
 the model of the overlap and cover it. -/
-theorem opensRange_iSup_basicOpen_comp_SpecMap_snd {B R R' : CommRingCat.{u}} (s : B ⟶ R)
+theorem _root_.Stacks.AlgebraicGeometry.opensRange_iSup_basicOpen_comp_SpecMap_snd {B R R' : CommRingCat.{u}} (s : B ⟶ R)
     (t : R' ⟶ R) {n : ℕ} (g : Fin n → B) (f : Fin n → R') (hf : ∀ l, s (g l) = t (f l))
     (hloc : ∀ l, Function.Bijective (Localization.awayMap s.hom (g l)))
     (_hoi : IsOpenImmersion ((⨆ l, PrimeSpectrum.basicOpen (f l) : (Spec R').Opens).ι ≫
@@ -165,7 +165,7 @@ theorem opensRange_iSup_basicOpen_comp_SpecMap_snd {B R R' : CommRingCat.{u}} (s
       (CommRingCat.ofHom (Stacks.FibreProduct.snd s t).hom)
       (CommRingCat.ofHom s.hom) (CommRingCat.ofHom t.hom) := by
     simpa using Stacks.FibreProduct.isPullback s t
-  simpa using opensRange_iSup_basicOpen_comp_SpecMap_of_isPullback s.hom
+  simpa using Stacks.AlgebraicGeometry.opensRange_iSup_basicOpen_comp_SpecMap_of_isPullback s.hom
     (Stacks.FibreProduct.fst s t).hom (Stacks.FibreProduct.snd s t).hom t.hom hcart
     (fun l ↦ Stacks.FibreProduct.mk s t (g l) (f l) (hf l)) (fun l ↦ hloc l)
 

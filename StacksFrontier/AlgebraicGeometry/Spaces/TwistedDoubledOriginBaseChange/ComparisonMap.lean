@@ -21,13 +21,15 @@ module
 docstring describes the whole argument.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.TwistedDoubledOrigin
+open scoped _root_.AlgebraicGeometry
 
 variable (k K : Type u) [Field k] [Field K] [Algebra k K]
 
@@ -44,7 +46,7 @@ abbrev doubledOverBase : Over (base k) :=
 
 /-- Two copies of the chart, as the charts of the gluing datum defining the glued scheme of
 part (6). -/
-abbrev doubledChartsScheme (k K : Type u) [Field k] [Field K] [Algebra k K] : Scheme.{u} :=
+abbrev doubledChartsScheme (k K : Type u) [Field k] [Field K] [Algebra k K] : AlgebraicGeometry.Scheme.{u} :=
   cover K ⨿ cover K
 
 /-- The map from two copies of the chart to the glued scheme, sending each copy to its
@@ -106,12 +108,12 @@ theorem range_doubledChartsToGlued_eq_univ :
 an open immersion, hence flat and locally of finite presentation, and the two charts are
 jointly surjective since they cover the glued scheme. -/
 theorem doubledChartsToGlued_fppf :
-    Flat (doubledChartsToGlued k K) ∧ LocallyOfFinitePresentation (doubledChartsToGlued k K) ∧
-      Surjective (doubledChartsToGlued k K) := by
-  have h1 : IsOpenImmersion
+    AlgebraicGeometry.Flat (doubledChartsToGlued k K) ∧ AlgebraicGeometry.LocallyOfFinitePresentation (doubledChartsToGlued k K) ∧
+      AlgebraicGeometry.Surjective (doubledChartsToGlued k K) := by
+  have h1 : AlgebraicGeometry.IsOpenImmersion
       ((Stacks.Examples.doubleSectionCover (cover K) (puncturedCover K)).chart true) :=
     (Stacks.Examples.doubleSectionCover (cover K) (puncturedCover K)).isOpenImmersion_chart true
-  have h2 : IsOpenImmersion
+  have h2 : AlgebraicGeometry.IsOpenImmersion
       ((Stacks.Examples.doubleSectionCover (cover K) (puncturedCover K)).chart false) :=
     (Stacks.Examples.doubleSectionCover (cover K) (puncturedCover K)).isOpenImmersion_chart
       false
@@ -178,7 +180,7 @@ theorem relationInr_relationSecond (σ : K ≃ₐ[k] K) :
 /-- Two morphisms out of a binary product in the slice over the base agree as soon as their
 composites with the two projections do, read in schemes: the product is the fibre product over
 the base, whose two projections are jointly monic. -/
-private theorem prodLeft_hom_ext {A B : Over (base k)} {W : Scheme.{u}}
+private theorem prodLeft_hom_ext {A B : Over (base k)} {W : AlgebraicGeometry.Scheme.{u}}
     {x y : W ⟶ (A ⨯ B).left}
     (hfst : x ≫ (prod.fst (X := A) (Y := B)).left =
       y ≫ (prod.fst (X := A) (Y := B)).left)
@@ -282,10 +284,10 @@ private def relationPullbackCoprodIso :
       (coprodIsoSigma_inv_comp_coprodDesc (coverMap k K)
         ((puncturedCover K).ι ≫ coverMap k K)).symm ≪≫
     asIso (pullback.map (coverMap k K)
-      ((coprodIsoSigma (cover K) (puncturedCover K).toScheme).inv ≫
+      ((AlgebraicGeometry.coprodIsoSigma (cover K) (puncturedCover K).toScheme).inv ≫
         coprod.desc (coverMap k K) ((puncturedCover K).ι ≫ coverMap k K))
       (coverMap k K) (relationOverBase k K).hom (𝟙 (cover K))
-      (coprodIsoSigma (cover K) (puncturedCover K).toScheme).inv (𝟙 (base k))
+      (AlgebraicGeometry.coprodIsoSigma (cover K) (puncturedCover K).toScheme).inv (𝟙 (base k))
       (by simp) (by simp))
 
 /-- The first summand's inclusion into `U ×_S R`, read through `relationPullbackCoprodIso` as
@@ -319,7 +321,7 @@ private theorem sigmaι_left_comp_relationPullbackCoprodIso_hom :
       IsPullback.isoPullback_hom_fst]
   · simp [Category.assoc, relationPullbackCoprodIso, Iso.trans_hom, asIso_hom,
       pullback.congrHom_hom, relationPullbackInl,
-      ι_left_coprodIsoSigma_inv]
+      AlgebraicGeometry.ι_left_coprodIsoSigma_inv]
 
 omit [FiniteDimensional k K] [IsGalois k K] in
 /-- The `⟨WalkingPair.right⟩` component of `relationPullbackCoprodIso` is
@@ -335,14 +337,14 @@ private theorem sigmaι_right_comp_relationPullbackCoprodIso_hom :
       IsPullback.isoPullback_hom_fst]
   · simp [Category.assoc, relationPullbackCoprodIso, Iso.trans_hom, asIso_hom,
       pullback.congrHom_hom, relationPullbackInr,
-      ι_right_coprodIsoSigma_inv]
+      AlgebraicGeometry.ι_right_coprodIsoSigma_inv]
 
 omit [FiniteDimensional k K] [IsGalois k K] in
 /-- **Jointly-epic pair recognising `U ×_S R`.** Two morphisms out of `U ×_S R` agree as soon
 as they agree after precomposing with `relationPullbackInl` and `relationPullbackInr`: these
 are, up to the isomorphism `relationPullbackCoprodIso`, the two inclusions of a binary
 coproduct into itself. -/
-private theorem pullback_relationOverBase_hom_ext {T : Scheme.{u}}
+private theorem pullback_relationOverBase_hom_ext {T : AlgebraicGeometry.Scheme.{u}}
     {u v : pullback (coverMap k K) (relationOverBase k K).hom ⟶ T}
     (hl : relationPullbackInl k K ≫ u = relationPullbackInl k K ≫ v)
     (hr : relationPullbackInr k K ≫ u = relationPullbackInr k K ≫ v) : u = v := by
@@ -391,7 +393,7 @@ and `g : U' ⟶ M`, a kernel-pair fact for `g` with legs `t ≫ kiso.hom`/`s ≫
 This is the tool used to move the kernel-pair computation of `doubledSelfProductToGlued`, whose
 underlying scheme map factors as `(coverSelfProductIso ...).hom ≫ doubledChartsToGlued k K`,
 across to the untwisted map `doubledChartsToGlued k K` alone. -/
-private theorem isPullback_comp_iso_self {R U U' M : Scheme.{u}} (t s : R ⟶ U) (kiso : U ≅ U')
+private theorem isPullback_comp_iso_self {R U U' M : AlgebraicGeometry.Scheme.{u}} (t s : R ⟶ U) (kiso : U ≅ U')
     (g : U' ⟶ M) (H : IsPullback (t ≫ kiso.hom) (s ≫ kiso.hom) g g) :
     IsPullback t s (kiso.hom ≫ g) (kiso.hom ≫ g) :=
   H.of_iso' (Iso.refl R) kiso kiso (Iso.refl M) (by simp) (by simp) (by simp) (by simp)
@@ -519,7 +521,7 @@ private theorem prodMap_relation_hom_ext {T : Over (base k)}
 /-- A morphism into the self-product of the chart (read in schemes) is determined by its two
 coordinates read through the splitting `coverSelfProductIso`. -/
 private theorem comp_coverSelfProductIso_hom_eq (hdegree : Module.finrank k K = 2)
-    (σ : K ≃ₐ[k] K) (hσ : σ ≠ 1) {Z : Scheme.{u}}
+    (σ : K ≃ₐ[k] K) (hσ : σ ≠ 1) {Z : AlgebraicGeometry.Scheme.{u}}
     {x : Z ⟶ (coverOverBase k K ⨯ coverOverBase k K).left} {y : Z ⟶ cover K ⨿ cover K}
     (hfst : x ≫ (prod.fst (X := coverOverBase k K) (Y := coverOverBase k K)).left =
       y ≫ (coverFiberProductSplitIso k K hdegree σ hσ).inv ≫
@@ -698,3 +700,4 @@ theorem doubledRelation_comp_doubledSelfProductToGlued (hdegree : Module.finrank
 end AlgebraicGeometry.TwistedDoubledOrigin
 
 end
+end Stacks

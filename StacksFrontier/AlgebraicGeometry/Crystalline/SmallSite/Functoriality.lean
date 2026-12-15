@@ -106,9 +106,10 @@ only when the divided power structure of `S'` is induced from that of `S`.
 * [Stacks Project, Tag 04H1](https://stacks.math.columbia.edu/tag/04H1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -351,7 +352,7 @@ Zariski topologies of the small crystalline sites. -/
 @[stacks 07KL "the functor is cocontinuous"]
 instance smallChangeBase_isCocontinuous :
     (smallChangeBase S S' f g h).IsCocontinuous (smallTopology S) (smallTopology S') :=
-  Functor.isCocontinuous_toGrothendieck _ _ _ fun A _ p R hR ↦ by
+  CategoryTheory.Functor.isCocontinuous_toGrothendieck _ _ _ fun A _ p R hR ↦ by
     obtain ⟨E, rfl, hE⟩ := hR
     exact smallChangeBase_functorPullback_pullback_mem_smallTopology p E hE
 
@@ -367,10 +368,10 @@ noncomputable def smallChangeBaseMorphism (S S' : GlobalCrystallineSituation.{u}
     MorphismOfTopoi (smallTopos S) (smallTopos S') where
   pushforward := (smallChangeBase S S' f g h).sheafPushforwardCocontinuous
     (Type (u + 1)) (smallTopology S) (smallTopology S')
-  inverseImage := (smallChangeBase S S' f g h).sheafPullbackCocontinuous
-    (Type (u + 1)) (smallTopology S) (smallTopology S')
-  adj := (smallChangeBase S S' f g h).sheafAdjunctionPullbackCocontinuous
-    (Type (u + 1)) (smallTopology S) (smallTopology S')
+  inverseImage := (CategoryTheory.Functor.sheafPullbackCocontinuous (smallChangeBase S S' f g h)
+    (Type (u + 1)) (smallTopology S) (smallTopology S'))
+  adj := (CategoryTheory.Functor.sheafAdjunctionPullbackCocontinuous (smallChangeBase S S' f g h)
+    (Type (u + 1)) (smallTopology S) (smallTopology S'))
   preservesFiniteLimits := inferInstance
 
 /-- **Change of divided power base is full on the small crystalline sites as soon as the morphism
@@ -560,3 +561,4 @@ end EssentialImage
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

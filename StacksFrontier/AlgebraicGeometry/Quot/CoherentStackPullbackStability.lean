@@ -66,17 +66,19 @@ closedness of a subset is a proposition.
 * [Stacks Project, Tag 0CZJ](https://stacks.math.columbia.edu/tag/0CZJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Finite presentation of an inverse image -/
 
@@ -109,7 +111,7 @@ image of a quasi-coherent module flat over the target is flat over the new targe
 theorem modulePullbackStability
     (hflat : ∀ {X Y X' Y' : AlgebraicSpaces B S hS} {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y}
       {g : Y' ⟶ Y}, IsPullback g' f' f g → ∀ F : Modules.{u, u} B S hS X.obj X.property,
-        F.IsQuasicoherentOnSite → IsFlatOver B S hS X.property f.hom F →
+        (SheafOfModules.IsQuasicoherentOnSite F) → IsFlatOver B S hS X.property f.hom F →
         IsFlatOver B S hS X'.property f'.hom ((modulePullback B S hS g').obj F)) :
     ModulePullbackStability B S hS where
   finitePresentation := fun g F hF => isFinitePresentationOnSite_modulePullback B S hS g F hF
@@ -121,3 +123,4 @@ end AlgebraicGeometry.Space
 
 end
 
+end Stacks

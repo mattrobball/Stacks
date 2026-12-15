@@ -59,13 +59,15 @@ with `R`.  Reusing it avoids redoing the dependent-type bookkeeping of the sigma
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Equivalence
 
@@ -263,7 +265,7 @@ abbrev liftTestAlong (T : SchemesOver Y) {V : BigFppfOver B S hS} (g : V ⟶ T.l
   CostructuredArrow.homMk g rfl
 
 /-- Pushing a presieve forward along a composite of functors is pushing it forward twice. -/
-theorem _root_.CategoryTheory.Presieve.map_comp_functor {C D E : Type*} [Category* C]
+theorem _root_.Stacks.CategoryTheory.Presieve.map_comp_functor {C D E : Type*} [Category* C]
     [Category* D] [Category* E] (F : C ⥤ D) (G : D ⥤ E) {X : C} (R : Presieve X) :
     R.map (F ⋙ G) = (R.map F).map G := by
   refine le_antisymm (fun _ _ ⟨h⟩ => Presieve.map_map (Presieve.map_map h)) ?_
@@ -280,14 +282,14 @@ theorem map_functorPullback_testProj (T : SchemesOver Y) (P : Presieve T.left) :
 /-- **A family of the big fppf site whose underlying schemes form an fpqc covering lifts to a
 covering sieve of the test schemes over `Y`.** -/
 theorem generate_functorPullback_mem_fpqcTopology (T : SchemesOver Y) {P : Presieve T.left}
-    (hP : P ∈ (Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)) T.left) :
+    (hP : P ∈ (AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)) T.left) :
     (Sieve.generate P).functorPullback (SchemesOver.proj Y) ∈ fpqcTopology Y T := by
   refine (fpqcTopology Y).superset_covering ?_
     (Precoverage.generate_mem_toGrothendieck (R := P.functorPullback (SchemesOver.proj Y)) ?_)
   · rintro V g ⟨W, h, k, hk, rfl⟩
     exact ⟨_, h.left, (SchemesOver.proj Y).map k, hk, rfl⟩
   · rw [Precoverage.mem_comap_iff] at hP ⊢
-    have h := Presieve.map_comp_functor (SchemesOver.proj Y) (BigFppfOver.toScheme B S hS)
+    have h := CategoryTheory.Presieve.map_comp_functor (SchemesOver.proj Y) (BigFppfOver.toScheme B S hS)
       (P.functorPullback (SchemesOver.proj Y))
     rw [map_functorPullback_testProj] at h
     exact h ▸ hP
@@ -304,10 +306,10 @@ attribute [local instance] hasPullbacks_bigFppfOver' preservesLimitsOfShape_walk
 the fpqc topologies. -/
 theorem testProj_cocontinuous_fpqc {T : SchemesOver Y} {S' : Sieve T.left}
     (hS' : S' ∈
-      (Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck T.left) :
+      (AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck T.left) :
     S'.functorPullback (SchemesOver.proj Y) ∈ fpqcTopology Y T := by
   suffices H : ∀ (V : BigFppfOver B S hS) (R : Sieve V),
-      (Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).Saturate V R →
+      (AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).Saturate V R →
       ∀ (X : SchemesOver Y) (g : X.left ⟶ V),
         (R.pullback g).functorPullback (SchemesOver.proj Y) ∈ fpqcTopology Y X by
     simpa using H _ S' hS' T (𝟙 _)
@@ -338,7 +340,7 @@ theorem functorPullback_testProj_mem_fpqcTopology {T : SchemesOver Y} {S' : Siev
     (hS' : S' ∈ BigFppfOver.topology B S hS T.left) :
     S'.functorPullback (SchemesOver.proj Y) ∈ fpqcTopology Y T :=
   testProj_cocontinuous_fpqc ((show BigFppfOver.topology B S hS ≤
-      (Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck from
+      (AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck from
     BigFppfSite.topology_over_le_fpqcPrecoverage_comap_toGrothendieck B (B.obj hS)) _ hS')
 
 /-- **A presheaf over `Y` whose points over `Y` form an fpqc sheaf on the test schemes over `Y`
@@ -380,3 +382,4 @@ theorem isSheaf_of_isSheaf_presheafPointsOver {H : (BigFppfOver B S hS)ᵒᵖ �
 end Sheaf
 
 end AlgebraicGeometry.Space
+end Stacks

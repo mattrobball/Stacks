@@ -84,7 +84,7 @@ universe u v w
 /-- Two elements of a trivial square-zero extension whose first components vanish multiply to
 zero. -/
 @[ega "0 18.2.3" "square-zero kernel of f"]
-theorem mul_eq_zero_of_fst_eq_zero {R : Type u} {M : Type v} [CommRing R] [AddCommGroup M]
+theorem _root_.Stacks.TrivSqZeroExt.mul_eq_zero_of_fst_eq_zero {R : Type u} {M : Type v} [CommRing R] [AddCommGroup M]
     [Module R M] [Module Rᵐᵒᵖ M] {x y : TrivSqZeroExt R M} (hx : x.fst = 0) (hy : y.fst = 0) :
     x * y = 0 := by
   refine TrivSqZeroExt.ext ?_ ?_
@@ -97,63 +97,63 @@ variable {R : Type u} {M : Type v} {N : Type w} [CommRing R] [AddCommGroup M] [A
 
 /-- The underlying function of `TrivSqZeroExt.mapRingHom`: apply the linear map to the module
 component and leave the ring component alone. -/
-def mapFun (f : M →ₗ[R] N) (x : TrivSqZeroExt R M) : TrivSqZeroExt R N :=
+def _root_.Stacks.TrivSqZeroExt.mapFun (f : M →ₗ[R] N) (x : TrivSqZeroExt R M) : TrivSqZeroExt R N :=
   inl x.fst + inr (f x.snd)
 
 omit [Module Rᵐᵒᵖ M] [Module Rᵐᵒᵖ N] [IsCentralScalar R M] [IsCentralScalar R N] in
 /-- The ring component of `TrivSqZeroExt.mapFun f x` is that of `x`. -/
 @[simp]
-theorem fst_mapFun (f : M →ₗ[R] N) (x : TrivSqZeroExt R M) : (mapFun f x).fst = x.fst := by
-  rw [mapFun, fst_add, fst_inl, fst_inr, add_zero]
+theorem _root_.Stacks.TrivSqZeroExt.fst_mapFun (f : M →ₗ[R] N) (x : TrivSqZeroExt R M) : (Stacks.TrivSqZeroExt.mapFun f x).fst = x.fst := by
+  rw [Stacks.TrivSqZeroExt.mapFun, fst_add, fst_inl, fst_inr, add_zero]
 
 omit [Module Rᵐᵒᵖ M] [Module Rᵐᵒᵖ N] [IsCentralScalar R M] [IsCentralScalar R N] in
 /-- The module component of `TrivSqZeroExt.mapFun f x` is `f` applied to that of `x`. -/
 @[simp]
-theorem snd_mapFun (f : M →ₗ[R] N) (x : TrivSqZeroExt R M) : (mapFun f x).snd = f x.snd := by
-  rw [mapFun, snd_add, snd_inl, snd_inr, zero_add]
+theorem _root_.Stacks.TrivSqZeroExt.snd_mapFun (f : M →ₗ[R] N) (x : TrivSqZeroExt R M) : (Stacks.TrivSqZeroExt.mapFun f x).snd = f x.snd := by
+  rw [Stacks.TrivSqZeroExt.mapFun, snd_add, snd_inl, snd_inr, zero_add]
 
 /-- A linear map of modules induces a ring homomorphism of their trivial square-zero extensions,
 acting as the identity on the ring component. -/
 @[ega "0 18.2.9"]
-def mapRingHom (f : M →ₗ[R] N) : TrivSqZeroExt R M →+* TrivSqZeroExt R N where
-  toFun := mapFun f
-  map_one' := TrivSqZeroExt.ext (by rw [fst_mapFun, fst_one, fst_one])
-    (by rw [snd_mapFun, snd_one, map_zero, snd_one])
+def _root_.Stacks.TrivSqZeroExt.mapRingHom (f : M →ₗ[R] N) : TrivSqZeroExt R M →+* TrivSqZeroExt R N where
+  toFun := Stacks.TrivSqZeroExt.mapFun f
+  map_one' := TrivSqZeroExt.ext (by rw [Stacks.TrivSqZeroExt.fst_mapFun, fst_one, fst_one])
+    (by rw [Stacks.TrivSqZeroExt.snd_mapFun, snd_one, map_zero, snd_one])
   map_mul' x y := TrivSqZeroExt.ext
-    (by rw [fst_mapFun, fst_mul, fst_mul, fst_mapFun, fst_mapFun])
+    (by rw [Stacks.TrivSqZeroExt.fst_mapFun, fst_mul, fst_mul, Stacks.TrivSqZeroExt.fst_mapFun, Stacks.TrivSqZeroExt.fst_mapFun])
     (by
-      rw [snd_mapFun, snd_mul, snd_mul, fst_mapFun, fst_mapFun, snd_mapFun, snd_mapFun, map_add,
+      rw [Stacks.TrivSqZeroExt.snd_mapFun, snd_mul, snd_mul, Stacks.TrivSqZeroExt.fst_mapFun, Stacks.TrivSqZeroExt.fst_mapFun, Stacks.TrivSqZeroExt.snd_mapFun, Stacks.TrivSqZeroExt.snd_mapFun, map_add,
         op_smul_eq_smul, op_smul_eq_smul, map_smul, map_smul])
-  map_zero' := TrivSqZeroExt.ext (by rw [fst_mapFun, fst_zero, fst_zero])
-    (by rw [snd_mapFun, snd_zero, map_zero, snd_zero])
+  map_zero' := TrivSqZeroExt.ext (by rw [Stacks.TrivSqZeroExt.fst_mapFun, fst_zero, fst_zero])
+    (by rw [Stacks.TrivSqZeroExt.snd_mapFun, snd_zero, map_zero, snd_zero])
   map_add' x y := TrivSqZeroExt.ext
-    (by rw [fst_mapFun, fst_add, fst_add, fst_mapFun, fst_mapFun])
-    (by rw [snd_mapFun, snd_add, snd_add, snd_mapFun, snd_mapFun, map_add])
+    (by rw [Stacks.TrivSqZeroExt.fst_mapFun, fst_add, fst_add, Stacks.TrivSqZeroExt.fst_mapFun, Stacks.TrivSqZeroExt.fst_mapFun])
+    (by rw [Stacks.TrivSqZeroExt.snd_mapFun, snd_add, snd_add, Stacks.TrivSqZeroExt.snd_mapFun, Stacks.TrivSqZeroExt.snd_mapFun, map_add])
 
 /-- The ring component of `TrivSqZeroExt.mapRingHom f x` is that of `x`. -/
 @[simp, ega "0 18.2.9" "partial"]
-theorem fst_mapRingHom (f : M →ₗ[R] N) (x : TrivSqZeroExt R M) :
-    (mapRingHom f x).fst = x.fst := fst_mapFun f x
+theorem _root_.Stacks.TrivSqZeroExt.fst_mapRingHom (f : M →ₗ[R] N) (x : TrivSqZeroExt R M) :
+    (Stacks.TrivSqZeroExt.mapRingHom f x).fst = x.fst := Stacks.TrivSqZeroExt.fst_mapFun f x
 
 /-- The module component of `TrivSqZeroExt.mapRingHom f x` is `f` applied to that of `x`. -/
 @[simp, ega "0 18.2.9" "partial"]
-theorem snd_mapRingHom (f : M →ₗ[R] N) (x : TrivSqZeroExt R M) :
-    (mapRingHom f x).snd = f x.snd := snd_mapFun f x
+theorem _root_.Stacks.TrivSqZeroExt.snd_mapRingHom (f : M →ₗ[R] N) (x : TrivSqZeroExt R M) :
+    (Stacks.TrivSqZeroExt.mapRingHom f x).snd = f x.snd := Stacks.TrivSqZeroExt.snd_mapFun f x
 
 /-- The induced ring homomorphism is surjective when the linear map is. -/
-theorem surjective_mapRingHom {f : M →ₗ[R] N} (hf : Function.Surjective f) :
-    Function.Surjective (mapRingHom f) := by
+theorem _root_.Stacks.TrivSqZeroExt.surjective_mapRingHom {f : M →ₗ[R] N} (hf : Function.Surjective f) :
+    Function.Surjective (Stacks.TrivSqZeroExt.mapRingHom f) := by
   intro y
   obtain ⟨m, hm⟩ := hf y.snd
   refine ⟨inl y.fst + inr m, TrivSqZeroExt.ext ?_ ?_⟩
-  · rw [fst_mapRingHom, fst_add, fst_inl, fst_inr, add_zero]
-  · rw [snd_mapRingHom, snd_add, snd_inl, snd_inr, zero_add, hm]
+  · rw [Stacks.TrivSqZeroExt.fst_mapRingHom, fst_add, fst_inl, fst_inr, add_zero]
+  · rw [Stacks.TrivSqZeroExt.snd_mapRingHom, snd_add, snd_inl, snd_inr, zero_add, hm]
 
 end TrivSqZeroExt
 
 namespace Stacks.Coherent
 
-open TrivSqZeroExt
+open _root_.TrivSqZeroExt
 
 universe u
 
@@ -166,31 +166,31 @@ space. -/
 abbrev Lam (I : Type u) [LinearOrder I] [WellFoundedLT I] := TrivSqZeroExt ℚ (Amb I)
 
 /-- The surjection of the fixed presenting ring onto a stage ring. -/
-def lamProj (b : I) : Lam I →+* StageRing b := mapRingHom (van b).mkQ
+def lamProj (b : I) : Lam I →+* StageRing b := Stacks.TrivSqZeroExt.mapRingHom (van b).mkQ
 
 /-- The transition map of the target system, untwisted. -/
-def stageRingMap {a b : I} (h : b ≤ a) : StageRing a →+* StageRing b := mapRingHom (stageMap h)
+def stageRingMap {a b : I} (h : b ≤ a) : StageRing a →+* StageRing b := Stacks.TrivSqZeroExt.mapRingHom (stageMap h)
 
 omit [WellFoundedLT I] in
 /-- The ring component of `stageRingMap h x` is that of `x`. -/
 @[simp]
 theorem fst_stageRingMap {a b : I} (h : b ≤ a) (x : StageRing a) :
-    (stageRingMap h x).fst = x.fst := fst_mapRingHom _ x
+    (stageRingMap h x).fst = x.fst := Stacks.TrivSqZeroExt.fst_mapRingHom _ x
 
 omit [WellFoundedLT I] in
 /-- The module component of `stageRingMap h x` is `stageMap h` applied to that of `x`. -/
 @[simp]
 theorem snd_stageRingMap {a b : I} (h : b ≤ a) (x : StageRing a) :
-    (stageRingMap h x).snd = stageMap h x.snd := snd_mapRingHom _ x
+    (stageRingMap h x).snd = stageMap h x.snd := Stacks.TrivSqZeroExt.snd_mapRingHom _ x
 
 /-- The fixed presenting ring surjects onto every stage ring. -/
 theorem lamProj_surjective (b : I) : Function.Surjective (lamProj b) :=
-  surjective_mapRingHom (van b).mkQ_surjective
+  Stacks.TrivSqZeroExt.surjective_mapRingHom (van b).mkQ_surjective
 
 omit [WellFoundedLT I] in
 /-- The transition maps of the target system are surjective. -/
 theorem stageRingMap_surjective {a b : I} (h : b ≤ a) : Function.Surjective (stageRingMap h) :=
-  surjective_mapRingHom (stageMap_surjective h)
+  Stacks.TrivSqZeroExt.surjective_mapRingHom (stageMap_surjective h)
 
 /-- **The surjections from the fixed ring are compatible.** With `lamProj_surjective` this is
 McQuillan's criterion for the target: one fixed ring surjects compatibly onto every stage of its
@@ -198,8 +198,8 @@ presentation. -/
 theorem stageRingMap_comp_lamProj {a b : I} (h : b ≤ a) (x : Lam I) :
     stageRingMap h (lamProj a x) = lamProj b x := by
   refine TrivSqZeroExt.ext ?_ ?_
-  · rw [fst_stageRingMap, lamProj, lamProj, fst_mapRingHom, fst_mapRingHom]
-  · rw [snd_stageRingMap, lamProj, lamProj, snd_mapRingHom, snd_mapRingHom, stageMap_mk]
+  · rw [fst_stageRingMap, lamProj, lamProj, Stacks.TrivSqZeroExt.fst_mapRingHom, Stacks.TrivSqZeroExt.fst_mapRingHom]
+  · rw [snd_stageRingMap, lamProj, lamProj, Stacks.TrivSqZeroExt.snd_mapRingHom, Stacks.TrivSqZeroExt.snd_mapRingHom, stageMap_mk]
 
 omit [WellFoundedLT I] in
 /-- The transition maps of the target system compose. -/
@@ -229,7 +229,7 @@ omit [WellFoundedLT I] in
 /-- **Two elements killed by a transition of the target system multiply to zero.** -/
 theorem mul_eq_zero_of_stageRingMap_eq_zero {a b : I} (h : b ≤ a) (x y : StageRing a)
     (hx : stageRingMap h x = 0) (hy : stageRingMap h y = 0) : x * y = 0 := by
-  exact mul_eq_zero_of_fst_eq_zero (fst_eq_zero_of_mem_ker_stageRingMap (RingHom.mem_ker.mpr hx))
+  exact Stacks.TrivSqZeroExt.mul_eq_zero_of_fst_eq_zero (fst_eq_zero_of_mem_ker_stageRingMap (RingHom.mem_ker.mpr hx))
     (fst_eq_zero_of_mem_ker_stageRingMap (RingHom.mem_ker.mpr hy))
 
 /-- The kernel of a ring homomorphism is square zero if any two elements of it multiply to zero. -/
@@ -250,7 +250,7 @@ theorem nilpotent_ker_stageRingMap {a b : I} (h : b ≤ a) :
 omit [WellFoundedLT I] in
 /-- The transitions of the target system have locally nilpotent kernels. -/
 theorem locallyNilpotent_ker_stageRingMap {a b : I} (h : b ≤ a) :
-    (RingHom.ker (stageRingMap h)).LocallyNilpotent :=
+    (Ideal.LocallyNilpotent (RingHom.ker (stageRingMap h))) :=
   (nilpotent_ker_stageRingMap h).locallyNilpotent
 
 /-! ### The twisted map is semilinear -/

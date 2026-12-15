@@ -123,7 +123,7 @@ open Stacks.Conormal (gradedPullback gradedPullback_mul_comm)
 open Stacks.AlgebraicGeometry.FiniteTypeDominating
 
 variable {Z Y : Scheme.{u}} (g : Z ⟶ Y)
-  (𝓐 : _root_.SheafOfModules.GradedAlgebra.{u, u} Y.ringCatSheaf)
+  (𝓐 : SheafOfModules.GradedAlgebra.{u, u} Y.ringCatSheaf)
   (hA : ∀ (i j : ℤ) (W : (Opens ↥Y)ᵒᵖ) (a : (𝓐.piece i).val.obj W)
     (b : (𝓐.piece j).val.obj W), HEq ((𝓐.mul i j).app W a b) ((𝓐.mul j i).app W b a))
 

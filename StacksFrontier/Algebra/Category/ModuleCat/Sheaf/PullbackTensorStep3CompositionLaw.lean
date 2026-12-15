@@ -68,7 +68,7 @@ transport along an equality of morphisms of topoi is needed.
 @[expose] public noncomputable section
 
 open CategoryTheory Limits AlgebraicGeometry CategoryTheory.Sheaf
-open AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 namespace Stacks.SheafOfModules
@@ -77,8 +77,8 @@ universe w w' w'' v u v' u' v'' u''
 
 section Step3
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
-  {Z : RingedSite.{u'', v'', w''}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
+  {Z : AlgebraicGeometry.RingedSite.{u'', v'', w''}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{w''} RingCat.{w''})]
@@ -117,33 +117,33 @@ The implementation notes record why this is the honest shape of the law, and in 
 it is *not* an equation between step 3 for `ψ` followed by step 3 for `φ`. -/
 theorem pullbackTensorStep3_comp
     (F G : SheafOfModules.{w''} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))
-    (p : { p : moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) F ⨯
-          moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) G ⟶
-        moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)
+    (p : { p : CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) F ⨯
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) G ⟶
+        CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)
           ((Stacks.Sheaves.RingedToposModules.pushforwardModules
             (ψ.comp φ).toModulesHom).obj N) //
       IsBilinearPairing (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) p }) :
     (pullbackTensorStep3 (ψ.comp φ).toModulesHom F G N p).val =
       (PreservesLimitPair.iso φ.toToposHom.inverseImage
             (ψ.toToposHom.inverseImage.obj
-              (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) F))
+              (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) F))
             (ψ.toToposHom.inverseImage.obj
-              (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) G))).inv ≫
+              (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) G))).inv ≫
         (φ.toToposHom.adj.homEquiv
             (ψ.toToposHom.inverseImage.obj
-                (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) F) ⨯
+                (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) F) ⨯
               ψ.toToposHom.inverseImage.obj
-                (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) G))
-            (moduleSheaf (inverseImageRingSheaf (ψ.toToposHom.comp φ.toToposHom)
+                (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) G))
+            (CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf (ψ.toToposHom.comp φ.toToposHom)
               (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) (step3CompValues φ ψ N))).symm
           ((PreservesLimitPair.iso ψ.toToposHom.inverseImage
-                (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) F)
-                (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) G)).inv ≫
+                (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) F)
+                (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) G)).inv ≫
             (ψ.toToposHom.adj.homEquiv
-                (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) F ⨯
-                  moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) G)
+                (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) F ⨯
+                  CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) G)
                 (φ.toToposHom.pushforward.obj
-                  (moduleSheaf (inverseImageRingSheaf (ψ.toToposHom.comp φ.toToposHom)
+                  (CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf (ψ.toToposHom.comp φ.toToposHom)
                     (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))
                     (step3CompValues φ ψ N)))).symm p.val) :=
   inverseImageBilinearEquiv_symm_comp φ.toToposHom ψ.toToposHom

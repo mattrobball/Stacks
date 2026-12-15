@@ -37,7 +37,8 @@ automorphism space `Isom(x, x)` of `x`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 namespace Deformation.Artin
 
@@ -47,7 +48,7 @@ attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
 universe v₁ v₂ u₁ u₂
 
 variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
-  (p : 𝒳 ⥤ 𝒞) (hp : p.IsFiberedInGroupoids) [p.IsFibered] {V : 𝒞} (x : p.Fiber V)
+  (p : 𝒳 ⥤ 𝒞) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) [p.IsFibered] {V : 𝒞} (x : p.Fiber V)
 
 section Transport
 
@@ -57,7 +58,7 @@ variable {z : 𝒳} {R : 𝒞} {t : R ⟶ V} (c : z ⟶ x.val) [p.IsHomLift t c]
 /-- The comparison arrow from an object `z` with an arrow `c : z ⟶ x` over `t : R ⟶ V` to the
 chosen pullback of `x` along `W ⟶ V`, lying over an arrow `ι : R ⟶ W` compatible with the maps
 to `V`. -/
-noncomputable def cartesianCmp : z ⟶ (pullbackFiber p x W.hom).val :=
+noncomputable def cartesianCmp : z ⟶ (CategoryTheory.Functor.pullbackFiber p x W.hom).val :=
   IsStronglyCartesian.map p W.hom (IsPreFibered.pullbackMap x.property W.hom) hι.symm c
 
 /-- The comparison arrow `z ⟶ W^* x` lies over `ι`. -/
@@ -89,15 +90,15 @@ vertical endomorphism of the chosen pullback. -/
 theorem isHomLift_cartesianCmp_conj [IsIso ι] (θ : z ⟶ z) [p.IsHomLift (𝟙 R) θ]
     [IsIso (cartesianCmp p x c W ι hι)] :
     p.IsHomLift (𝟙 W.left)
-      (inv (cartesianCmp p x c W ι hι) ≫ θ ≫ cartesianCmp p x c W ι hι) := by
-  exact isHomLift_comp₃ p (f₁ := inv ι) (f₂ := 𝟙 R) (f₃ := ι) _ _ _ (by simp)
+      (CategoryTheory.inv (cartesianCmp p x c W ι hι) ≫ θ ≫ cartesianCmp p x c W ι hι) := by
+  exact isHomLift_comp₃ p (f₁ := CategoryTheory.inv ι) (f₂ := 𝟙 R) (f₃ := ι) _ _ _ (by simp)
 
 /-- **The transport of a vertical endomorphism.** A vertical endomorphism `θ` of `z`, conjugated
 by the comparison `z ≅ W^* x`, as a section of `Mor(x, x)` over `W`. -/
 noncomputable def cartesianCmpEnd [IsIso ι] (θ : z ⟶ z) [p.IsHomLift (𝟙 R) θ] :
-    pullbackFiber p x W.hom ⟶ pullbackFiber p x W.hom :=
+    CategoryTheory.Functor.pullbackFiber p x W.hom ⟶ CategoryTheory.Functor.pullbackFiber p x W.hom :=
   haveI := isIso_cartesianCmp p hp x c W ι hι
-  ⟨inv (cartesianCmp p x c W ι hι) ≫ θ ≫ cartesianCmp p x c W ι hι,
+  ⟨CategoryTheory.inv (cartesianCmp p x c W ι hι) ≫ θ ≫ cartesianCmp p x c W ι hι,
     isHomLift_cartesianCmp_conj p x c W ι hι θ⟩
 
 /-- The comparison arrow `z ≅ W^* x` intertwines `θ` with its transport. -/
@@ -105,18 +106,18 @@ theorem cartesianCmpEnd_spec [IsIso ι] (θ : z ⟶ z) [p.IsHomLift (𝟙 R) θ]
     θ ≫ cartesianCmp p x c W ι hι =
       cartesianCmp p x c W ι hι ≫ Fiber.fiberInclusion.map (cartesianCmpEnd p hp x c W ι hι θ) := by
   have := isIso_cartesianCmp p hp x c W ι hι
-  change _ = _ ≫ inv (cartesianCmp p x c W ι hι) ≫ θ ≫ cartesianCmp p x c W ι hι
+  change _ = _ ≫ CategoryTheory.inv (cartesianCmp p x c W ι hι) ≫ θ ≫ cartesianCmp p x c W ι hι
   simp
 
 /-- The transport of `θ` is the only section of `Mor(x, x)` over `W` conjugate to `θ` under the
 comparison `z ≅ W^* x`. -/
 theorem eq_cartesianCmpEnd_iff [IsIso ι] (θ : z ⟶ z) [p.IsHomLift (𝟙 R) θ]
-    (g : pullbackFiber p x W.hom ⟶ pullbackFiber p x W.hom) :
+    (g : CategoryTheory.Functor.pullbackFiber p x W.hom ⟶ CategoryTheory.Functor.pullbackFiber p x W.hom) :
     g = cartesianCmpEnd p hp x c W ι hι θ ↔
       θ ≫ cartesianCmp p x c W ι hι = cartesianCmp p x c W ι hι ≫ Fiber.fiberInclusion.map g := by
   have := isIso_cartesianCmp p hp x c W ι hι
   refine ⟨fun hg ↦ hg ▸ cartesianCmpEnd_spec p hp x c W ι hι θ, fun h ↦ Fiber.hom_ext ?_⟩
-  change Fiber.fiberInclusion.map g = inv (cartesianCmp p x c W ι hι) ≫ θ ≫ _
+  change Fiber.fiberInclusion.map g = CategoryTheory.inv (cartesianCmp p x c W ι hι) ≫ θ ≫ _
   rw [h]
   simp
 
@@ -142,22 +143,22 @@ theorem cartesianCmpEnd_injective [IsIso ι] (θ θ' : z ⟶ z) [p.IsHomLift (�
 
 /-- The vertical endomorphism of `z` conjugate to a section `g` of `Mor(x, x)` over `W`. -/
 noncomputable def cartesianCmpEndInv [IsIso ι]
-    (g : pullbackFiber p x W.hom ⟶ pullbackFiber p x W.hom) : z ⟶ z :=
+    (g : CategoryTheory.Functor.pullbackFiber p x W.hom ⟶ CategoryTheory.Functor.pullbackFiber p x W.hom) : z ⟶ z :=
   haveI := isIso_cartesianCmp p hp x c W ι hι
-  cartesianCmp p x c W ι hι ≫ Fiber.fiberInclusion.map g ≫ inv (cartesianCmp p x c W ι hι)
+  cartesianCmp p x c W ι hι ≫ Fiber.fiberInclusion.map g ≫ CategoryTheory.inv (cartesianCmp p x c W ι hι)
 
 /-- The endomorphism of `z` conjugate to a section of `Mor(x, x)` over `W` is vertical. -/
 theorem cartesianCmpEndInv_isHomLift [IsIso ι]
-    (g : pullbackFiber p x W.hom ⟶ pullbackFiber p x W.hom) :
+    (g : CategoryTheory.Functor.pullbackFiber p x W.hom ⟶ CategoryTheory.Functor.pullbackFiber p x W.hom) :
     p.IsHomLift (𝟙 R) (cartesianCmpEndInv p hp x c W ι hι g) := by
   have := isIso_cartesianCmp p hp x c W ι hι
   have : p.IsHomLift (𝟙 W.left) (Fiber.fiberInclusion.map g) := g.property
   unfold cartesianCmpEndInv
-  exact isHomLift_comp₃ p (f₁ := ι) (f₂ := 𝟙 W.left) (f₃ := inv ι) _ _ _ (by simp)
+  exact isHomLift_comp₃ p (f₁ := ι) (f₂ := 𝟙 W.left) (f₃ := CategoryTheory.inv ι) _ _ _ (by simp)
 
 /-- The transport of the endomorphism conjugate to a section `g` is `g` itself. -/
 theorem cartesianCmpEnd_cartesianCmpEndInv [IsIso ι]
-    (g : pullbackFiber p x W.hom ⟶ pullbackFiber p x W.hom) :
+    (g : CategoryTheory.Functor.pullbackFiber p x W.hom ⟶ CategoryTheory.Functor.pullbackFiber p x W.hom) :
     haveI := cartesianCmpEndInv_isHomLift p hp x c W ι hι g
     cartesianCmpEnd p hp x c W ι hι (cartesianCmpEndInv p hp x c W ι hι g) = g := by
   have := cartesianCmpEndInv_isHomLift p hp x c W ι hι g
@@ -182,14 +183,14 @@ include hk hH in
 the two comparisons. -/
 theorem pullbackFiberMap_eq_cartesianCmp :
     haveI := isIso_cartesianCmp p hp x c₁ W₁ ι₁ hι₁
-    pullbackFiberMap p x H =
-      inv (cartesianCmp p x c₁ W₁ ι₁ hι₁) ≫ k ≫ cartesianCmp p x c₂ W₂ ι₂ hι₂ := by
+    CategoryTheory.Functor.pullbackFiberMap p x H =
+      CategoryTheory.inv (cartesianCmp p x c₁ W₁ ι₁ hι₁) ≫ k ≫ cartesianCmp p x c₂ W₂ ι₂ hι₂ := by
   have := isIso_cartesianCmp p hp x c₁ W₁ ι₁ hι₁
   have hl : p.IsHomLift H.left
-      (inv (cartesianCmp p x c₁ W₁ ι₁ hι₁) ≫ k ≫ cartesianCmp p x c₂ W₂ ι₂ hι₂) :=
-    isHomLift_comp₃ p (f₁ := inv ι₁) (f₃ := ι₂) _ _ _ (by rw [← hH, IsIso.inv_hom_id_assoc])
+      (CategoryTheory.inv (cartesianCmp p x c₁ W₁ ι₁ hι₁) ≫ k ≫ cartesianCmp p x c₂ W₂ ι₂ hι₂) :=
+    isHomLift_comp₃ p (f₁ := CategoryTheory.inv ι₁) (f₃ := ι₂) _ _ _ (by rw [← hH, IsIso.inv_hom_id_assoc])
   refine IsStronglyCartesian.ext p W₂.hom (IsPreFibered.pullbackMap x.property W₂.hom) H.left ?_
-  rw [pullbackFiberMap_fac, Category.assoc, Category.assoc, cartesianCmp_fac, hk,
+  rw [CategoryTheory.Functor.pullbackFiberMap_fac, Category.assoc, Category.assoc, cartesianCmp_fac, hk,
     IsIso.eq_inv_comp, cartesianCmp_fac]
 
 include hk hH in
@@ -198,19 +199,20 @@ include hk hH in
 transport of `θ₂` in `Mor(x, x)`. -/
 theorem morRestrict_cartesianCmpEnd (θ₁ : z₁ ⟶ z₁) (θ₂ : z₂ ⟶ z₂) [p.IsHomLift (𝟙 R₁) θ₁]
     [p.IsHomLift (𝟙 R₂) θ₂] (hθ : θ₁ ≫ k = k ≫ θ₂) :
-    morRestrict p x x H (cartesianCmpEnd p hp x c₂ W₂ ι₂ hι₂ θ₂) =
+    CategoryTheory.Functor.morRestrict p x x H (cartesianCmpEnd p hp x c₂ W₂ ι₂ hι₂ θ₂) =
       cartesianCmpEnd p hp x c₁ W₁ ι₁ hι₁ θ₁ := by
   have := isIso_cartesianCmp p hp x c₁ W₁ ι₁ hι₁
   have := isIso_cartesianCmp p hp x c₂ W₂ ι₂ hι₂
   symm
-  refine morRestrict_uniq p x x H _ _ ?_
+  refine CategoryTheory.Functor.morRestrict_uniq p x x H _ _ ?_
   rw [pullbackFiberMap_eq_cartesianCmp p hp x c₁ c₂ ι₁ ι₂ hι₁ hι₂ k hk H hH]
-  change (inv (cartesianCmp p x c₁ W₁ ι₁ hι₁) ≫ θ₁ ≫ cartesianCmp p x c₁ W₁ ι₁ hι₁) ≫ _ =
-    (inv (cartesianCmp p x c₁ W₁ ι₁ hι₁) ≫ k ≫ cartesianCmp p x c₂ W₂ ι₂ hι₂) ≫
-      (inv (cartesianCmp p x c₂ W₂ ι₂ hι₂) ≫ θ₂ ≫ cartesianCmp p x c₂ W₂ ι₂ hι₂) ≫ _
+  change (CategoryTheory.inv (cartesianCmp p x c₁ W₁ ι₁ hι₁) ≫ θ₁ ≫ cartesianCmp p x c₁ W₁ ι₁ hι₁) ≫ _ =
+    (CategoryTheory.inv (cartesianCmp p x c₁ W₁ ι₁ hι₁) ≫ k ≫ cartesianCmp p x c₂ W₂ ι₂ hι₂) ≫
+      (CategoryTheory.inv (cartesianCmp p x c₂ W₂ ι₂ hι₂) ≫ θ₂ ≫ cartesianCmp p x c₂ W₂ ι₂ hι₂) ≫ _
   simp only [Category.assoc, cartesianCmp_fac, IsIso.hom_inv_id_assoc]
   rw [← reassoc_of% hθ, hk]
 
 end Naturality
 
 end Deformation.Artin
+end Stacks

@@ -50,6 +50,7 @@ are stated here at the source's hypothesis, with the left adjoint of [Stacks, Ta
 * [Stacks Project, Tag 099F](https://stacks.math.columbia.edu/tag/099F)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -58,9 +59,10 @@ attribute [local instance] AlgebraicGeometry.RingedSite.isFiniteType_idealX
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -123,3 +125,5 @@ theorem exists_not_isIso_derivedCompletionComparison :
       not_isIso_derivedCompletionComparison_shiftIdealization (ULift.{u} ℤ) htri c⟩
 
 end AlgebraicGeometry.RingedSite
+end
+end Stacks

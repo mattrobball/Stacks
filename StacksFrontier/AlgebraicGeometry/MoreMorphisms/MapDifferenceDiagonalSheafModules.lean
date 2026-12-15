@@ -65,7 +65,7 @@ the only other way past it is to raise `maxHeartbeats`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry RingedSpaceModuleAdjunction
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open Opposite
 
 universe u
@@ -89,9 +89,9 @@ non-variable `a`. -/
 theorem homEquiv_diagonalConormalSheafMap_d_modules [IsImmersion i] (hq : b' ≫ q = a' ≫ q)
     (comm_a : i ≫ a' = a) (comm_b : i ≫ b' = a) (V : Y.Opens) (s : Γ(Y, V)) :
     (Scheme.Modules.Hom.app ((Scheme.Modules.pullbackPushforwardAdjunction a).homEquiv
-          (Scheme.Hom.relativeDifferentials q) (conormalModules i)
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q) (conormalModules i)
           (diagonalConormalSheafMap hq comm_a comm_b)) V).hom
-        (q.universalRelativeDerivation.d s) =
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation q).d s) =
       conormalClass i (liftPairOpen a' b' V) (le_preimage_liftPairOpen comm_a comm_b V)
         (liftDiffSection a' b' V s) (app_liftDiffSection comm_a comm_b V s) :=
   homEquiv_diagonalConormalSheafMap_d hq comm_a comm_b V s

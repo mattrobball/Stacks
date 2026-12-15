@@ -54,13 +54,15 @@ scheme, as in `AlgebraicGeometry.isGScheme_tfae_cover` and `AlgebraicGeometry.Sc
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- An excellent scheme is quasi-excellent. -/
 theorem IsExcellentScheme.isQuasiExcellentScheme (h : IsExcellentScheme X) :
@@ -84,18 +86,18 @@ theorem isExcellentScheme_of_iSup_eq_top {ι : Type*} {S : ι → X.affineOpens}
 
 /-- A quasi-excellent scheme is locally Noetherian. -/
 theorem IsQuasiExcellentScheme.isLocallyNoetherian (h : IsQuasiExcellentScheme X) :
-    IsLocallyNoetherian X :=
-  isLocallyNoetherian_of_affine_cover (S := fun x => (h x).choose)
+    AlgebraicGeometry.IsLocallyNoetherian X :=
+  AlgebraicGeometry.isLocallyNoetherian_of_affine_cover (S := fun x => (h x).choose)
     (eq_top_iff.mpr fun x _ => Opens.mem_iSup.mpr ⟨x, (h x).choose_spec.1⟩)
     fun x => (h x).choose_spec.2.1
 
 /-- An excellent scheme is locally Noetherian. -/
 theorem IsExcellentScheme.isLocallyNoetherian (h : IsExcellentScheme X) :
-    IsLocallyNoetherian X :=
+    AlgebraicGeometry.IsLocallyNoetherian X :=
   h.isQuasiExcellentScheme.isLocallyNoetherian
 
 /-- A G-scheme is locally Noetherian. -/
-theorem IsGScheme.isLocallyNoetherian (h : IsGScheme X) : IsLocallyNoetherian X := by
+theorem IsGScheme.isLocallyNoetherian (h : IsGScheme X) : AlgebraicGeometry.IsLocallyNoetherian X := by
   have e := (isGScheme_tfae X).out 1 2
   exact (e.mp h).1
 
@@ -129,7 +131,7 @@ theorem isQuasiExcellentScheme_iff_exists_isGScheme_isJ2 :
   ⟨fun h => ⟨h.isGScheme, h.isJ2⟩, fun ⟨hG, hJ⟩ => hG.isQuasiExcellentScheme hJ⟩
 
 /-- A locally Noetherian scheme is quasi-excellent if and only if it is a G-scheme and J-2. -/
-theorem isQuasiExcellentScheme_iff_isGScheme_and_isJ2 [IsLocallyNoetherian X] :
+theorem isQuasiExcellentScheme_iff_isGScheme_and_isJ2 [AlgebraicGeometry.IsLocallyNoetherian X] :
     IsQuasiExcellentScheme X ↔ IsGScheme X ∧ Scheme.IsJ2 X :=
   isQuasiExcellentScheme_iff_exists_isGScheme_isJ2.trans exists_prop
 
@@ -169,7 +171,7 @@ theorem isExcellentScheme_iff_exists_isQuasiExcellentScheme_isUniversallyCatenar
 /-- A locally Noetherian scheme is excellent if and only if it is quasi-excellent and
 universally catenary. -/
 theorem isExcellentScheme_iff_isQuasiExcellentScheme_and_isUniversallyCatenary
-    [IsLocallyNoetherian X] :
+    [AlgebraicGeometry.IsLocallyNoetherian X] :
     IsExcellentScheme X ↔ IsQuasiExcellentScheme X ∧ Scheme.IsUniversallyCatenary X :=
   isExcellentScheme_iff_exists_isQuasiExcellentScheme_isUniversallyCatenary.trans exists_prop
 
@@ -185,7 +187,7 @@ theorem IsQuasiExcellentScheme.restrict (h : IsQuasiExcellentScheme X) (U : X.Op
 quasi-excellent, if and only if it is quasi-excellent on the members of one affine open covering,
 if and only if the scheme has an open covering by quasi-excellent open subschemes. -/
 @[stacks 0HAB "equivalent conditions, quasi-excellent case"]
-theorem isQuasiExcellentScheme_tfae (X : Scheme.{u}) :
+theorem isQuasiExcellentScheme_tfae (X : AlgebraicGeometry.Scheme.{u}) :
     List.TFAE [
       IsQuasiExcellentScheme X,
       ∀ U : X.affineOpens, IsQuasiExcellent Γ(X, U),
@@ -198,8 +200,8 @@ theorem isQuasiExcellentScheme_tfae (X : Scheme.{u}) :
     let := h.isLocallyNoetherian
     have eG := (isGScheme_tfae_cover X).out 1 2
     have eJ := (Scheme.isJ2_tfae X).out 1 3
-    exact ⟨IsLocallyNoetherian.component_noetherian U, eG.mp h.isGScheme U, eJ.mp h.isJ2 U⟩
-  tfae_have 2 → 3 := fun h => ⟨X.affineOpens, id, iSup_affineOpens_eq_top X, h⟩
+    exact ⟨AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U, eG.mp h.isGScheme U, eJ.mp h.isJ2 U⟩
+  tfae_have 2 → 3 := fun h => ⟨X.affineOpens, id, AlgebraicGeometry.iSup_affineOpens_eq_top X, h⟩
   tfae_have 3 → 1 := fun ⟨_, _, hS, hS'⟩ => isQuasiExcellentScheme_of_iSup_eq_top hS hS'
   tfae_have 1 → 4 := fun h => ⟨PUnit.{u + 1}, fun _ => ⊤, by simp, fun _ => h.restrict ⊤⟩
   tfae_have 4 → 1 := by
@@ -223,7 +225,7 @@ theorem IsExcellentScheme.restrict (h : IsExcellentScheme X) (U : X.Opens) :
 if and only if it is excellent on the members of one affine open covering, if and only if the
 scheme has an open covering by excellent open subschemes. -/
 @[stacks 0HAB "equivalent conditions, excellent case"]
-theorem isExcellentScheme_tfae (X : Scheme.{u}) :
+theorem isExcellentScheme_tfae (X : AlgebraicGeometry.Scheme.{u}) :
     List.TFAE [
       IsExcellentScheme X,
       ∀ U : X.affineOpens, IsExcellent Γ(X, U),
@@ -237,7 +239,7 @@ theorem isExcellentScheme_tfae (X : Scheme.{u}) :
     have e := (isQuasiExcellentScheme_tfae X).out 1 2
     exact ⟨e.mp h.isQuasiExcellentScheme U,
       Scheme.ringIsUniversallyCatenary_of_isUniversallyCatenary h.isUniversallyCatenary U⟩
-  tfae_have 2 → 3 := fun h => ⟨X.affineOpens, id, iSup_affineOpens_eq_top X, h⟩
+  tfae_have 2 → 3 := fun h => ⟨X.affineOpens, id, AlgebraicGeometry.iSup_affineOpens_eq_top X, h⟩
   tfae_have 3 → 1 := fun ⟨_, _, hS, hS'⟩ => isExcellentScheme_of_iSup_eq_top hS hS'
   tfae_have 1 → 4 := fun h => ⟨PUnit.{u + 1}, fun _ => ⊤, by simp, fun _ => h.restrict ⊤⟩
   tfae_have 4 → 1 := by
@@ -250,3 +252,4 @@ theorem isExcellentScheme_tfae (X : Scheme.{u}) :
   tfae_finish
 
 end AlgebraicGeometry
+end Stacks

@@ -24,6 +24,7 @@ The small-model sheafification is obtained from
 inclusion for the induced topology.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -31,6 +32,7 @@ open CategoryTheory CategoryTheory.Limits
 universe v v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 /-- Sheaves with values in a Grothendieck abelian category on an essentially small site which
 admits sheafification form a Grothendieck abelian category. -/
@@ -46,8 +48,9 @@ theorem isGrothendieckAbelian_of_essentiallySmall_of_hasSheafify
     infer_instance
   have : HasSheafify K A :=
     Functor.IsDenseSubsite.hasSheafify_of_isEquivalence J K (equivSmallModel C).functor
-  exact isGrothendieckAbelian_of_essentiallySmall J A
+  exact Sheaf.isGrothendieckAbelian_of_essentiallySmall J A
 
 end CategoryTheory.Sheaf
 
 end
+end Stacks

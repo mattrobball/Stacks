@@ -408,13 +408,13 @@ theorem exists_stage_finiteOpenFactorization {A : Type u} [CommRing A] (R₀ : S
     [Algebra.IsPushout R₀ A S₀ B]
     (F : FiniteOpenFactorization.{u, u, w} A B) [Algebra T₀ F.middle]
     [IsScalarTower R₀ T₀ F.middle] [Algebra.IsPushout R₀ A T₀ F.middle] :
-    ∃ (i : Index R₀) (F₀ : FiniteOpenFactorization.{u, u, u} (Base R₀ i) (Ring R₀ S₀ i))
+    ∃ (i : Index R₀) (F₀ : FiniteOpenFactorization.{u, u, u} (Base R₀ i) (Stacks.Algebra.FiniteTypeSystem.Ring R₀ S₀ i))
       (r : A ⊗[Base R₀ i] F₀.middle ≃ₐ[A] F.middle),
       haveI := ringToRing_isPushout R₀ S₀ (S := B) i
       ∀ x, algebraMap F.middle B (r x) =
-        Algebra.IsPushout.equiv (Base R₀ i) A (Ring R₀ S₀ i) B
+        Algebra.IsPushout.equiv (Base R₀ i) A (Stacks.Algebra.FiniteTypeSystem.Ring R₀ S₀ i) B
           (algebraMap (FiniteOpenFactorization.baseChange F₀ A).middle
-            (A ⊗[Base R₀ i] Ring R₀ S₀ i) x) := by
+            (A ⊗[Base R₀ i] Stacks.Algebra.FiniteTypeSystem.Ring R₀ S₀ i) x) := by
   classical
   have hcolS := ring_colimit R₀ S₀ (S := B)
   have hcolT := ring_colimit R₀ T₀ (S := F.middle)
@@ -423,7 +423,7 @@ theorem exists_stage_finiteOpenFactorization {A : Type u} [CommRing A] (R₀ : S
     ((IsScalarTower.toAlgHom A F.middle B).restrictScalars R₀).comp
       (IsScalarTower.toAlgHom R₀ T₀ F.middle)
   obtain ⟨i₁, ψ₁, hψ₁⟩ := AlgHom.exists_comp_eq_of_finitePresentation
-    (G := Ring R₀ S₀) (fun _ _ h ↦ ringMap R₀ S₀ h) (fun i ↦ ringToRing R₀ S₀ (S := B) i)
+    (G := Stacks.Algebra.FiniteTypeSystem.Ring R₀ S₀) (fun _ _ h ↦ ringMap R₀ S₀ h) (fun i ↦ ringToRing R₀ S₀ (S := B) i)
     (fun _ _ h x ↦ ring_cocone R₀ S₀ h x) hcolS.1
     (fun i x hx ↦ hcolS.2 i x 0 (hx.trans (map_zero _).symm) |>.imp fun _ ⟨h, e⟩ ↦
       ⟨h, e.trans (map_zero _)⟩) w
@@ -435,14 +435,14 @@ theorem exists_stage_finiteOpenFactorization {A : Type u} [CommRing A] (R₀ : S
   have h12 : i₁ ≤ i₂ := hi₂ _ (Finset.mem_insert_self _ _)
   have hjc (t : ι) : jc t ≤ i₂ := hi₂ _ (by simp)
   have hja (t : ι) : ja t ≤ i₂ := hi₂ _ (by simp)
-  let ψ : T₀ →ₐ[R₀] Ring R₀ S₀ i₂ := (ringMap R₀ S₀ h12).comp ψ₁
-  have hψ (t : T₀) : algebraMap (Ring R₀ S₀ i₂) B (ψ t) =
+  let ψ : T₀ →ₐ[R₀] Stacks.Algebra.FiniteTypeSystem.Ring R₀ S₀ i₂ := (ringMap R₀ S₀ h12).comp ψ₁
+  have hψ (t : T₀) : algebraMap (Stacks.Algebra.FiniteTypeSystem.Ring R₀ S₀ i₂) B (ψ t) =
       algebraMap F.middle B (algebraMap T₀ F.middle t) := by
     change ringToRing R₀ S₀ i₂ (ringMap R₀ S₀ h12 (ψ₁ t)) = _
     rw [ring_cocone]
     exact DFunLike.congr_fun hψ₁ t
-  let γ' (t : ι) : Ring R₀ T₀ i₂ := ringMap R₀ T₀ (hjc t) (γ t)
-  let α' (t : ι) : Ring R₀ S₀ i₂ := ringMap R₀ S₀ (hja t) (α t)
+  let γ' (t : ι) : Stacks.Algebra.FiniteTypeSystem.Ring R₀ T₀ i₂ := ringMap R₀ T₀ (hjc t) (γ t)
+  let α' (t : ι) : Stacks.Algebra.FiniteTypeSystem.Ring R₀ S₀ i₂ := ringMap R₀ S₀ (hja t) (α t)
   have hγ' (t : ι) : ringToRing R₀ T₀ (S := F.middle) i₂ (γ' t) = c t := by
     rw [ring_cocone, hγ]
   have hα' (t : ι) : ringToRing R₀ S₀ (S := B) i₂ (α' t) = a t := by
@@ -456,8 +456,8 @@ theorem exists_stage_finiteOpenFactorization {A : Type u} [CommRing A] (R₀ : S
   obtain ⟨i₃, h23, hi₃⟩ := hcolS.2 i₂ _ _ hrel
   -- local bijectivity descends
   have hct (t : ι) : Function.Bijective (Localization.awayMap (algebraMap F.middle B)
-      (algebraMap (Ring R₀ T₀ i₂) F.middle (γ' t))) := by
-    rw [show algebraMap (Ring R₀ T₀ i₂) F.middle (γ' t) = c t from hγ' t]
+      (algebraMap (Stacks.Algebra.FiniteTypeSystem.Ring R₀ T₀ i₂) F.middle (γ' t))) := by
+    rw [show algebraMap (Stacks.Algebra.FiniteTypeSystem.Ring R₀ T₀ i₂) F.middle (γ' t) = c t from hγ' t]
     exact F.awayMap_bijective (c t) (hc t)
   have hloc (t : ι) := exists_forall_bijective_awayMap R₀ T₀ S₀ (C := F.middle) (B := B)
     i₂ ψ hψ (γ' t) (hct t)
@@ -466,18 +466,18 @@ theorem exists_stage_finiteOpenFactorization {A : Type u} [CommRing A] (R₀ : S
   have h3k : i₃ ≤ k := hk _ (Finset.mem_insert_self _ _)
   have h2k : i₂ ≤ k := h23.trans h3k
   have hik (t : ι) : i' t ≤ k := hk _ (by simp)
-  let : Algebra (Ring R₀ T₀ k) (Ring R₀ S₀ k) := (stageMap R₀ ψ h2k).toRingHom.toAlgebra
-  have : IsScalarTower (Base R₀ k) (Ring R₀ T₀ k) (Ring R₀ S₀ k) :=
+  let : Algebra (Stacks.Algebra.FiniteTypeSystem.Ring R₀ T₀ k) (Stacks.Algebra.FiniteTypeSystem.Ring R₀ S₀ k) := (stageMap R₀ ψ h2k).toRingHom.toAlgebra
+  have : IsScalarTower (Base R₀ k) (Stacks.Algebra.FiniteTypeSystem.Ring R₀ T₀ k) (Stacks.Algebra.FiniteTypeSystem.Ring R₀ S₀ k) :=
     IsScalarTower.of_algebraMap_eq fun x ↦ ((stageMap R₀ ψ h2k).commutes x).symm
   have H := FiniteOpenFactorization.forall_exists_awayMap_bijective_of_span_eq_top
-    (B := Ring R₀ S₀ k) (Set.range fun t ↦ ringMap R₀ T₀ h2k (γ' t)) ?_ ?_
+    (B := Stacks.Algebra.FiniteTypeSystem.Ring R₀ S₀ k) (Set.range fun t ↦ ringMap R₀ T₀ h2k (γ' t)) ?_ ?_
   · let F₀ := FiniteOpenFactorization.ofLocalData (A := Base R₀ k) H
     have := ringToRing_isPushout R₀ T₀ (S := F.middle) k
     have := ringToRing_isPushout R₀ S₀ (S := B) k
-    refine ⟨k, F₀, Algebra.IsPushout.equiv (Base R₀ k) A (Ring R₀ T₀ k) F.middle, fun x ↦ ?_⟩
+    refine ⟨k, F₀, Algebra.IsPushout.equiv (Base R₀ k) A (Stacks.Algebra.FiniteTypeSystem.Ring R₀ T₀ k) F.middle, fun x ↦ ?_⟩
     have key : ((IsScalarTower.toAlgHom A F.middle B).comp
-        (Algebra.IsPushout.equiv (Base R₀ k) A (Ring R₀ T₀ k) F.middle).toAlgHom) =
-        (Algebra.IsPushout.equiv (Base R₀ k) A (Ring R₀ S₀ k) B).toAlgHom.comp
+        (Algebra.IsPushout.equiv (Base R₀ k) A (Stacks.Algebra.FiniteTypeSystem.Ring R₀ T₀ k) F.middle).toAlgHom) =
+        (Algebra.IsPushout.equiv (Base R₀ k) A (Stacks.Algebra.FiniteTypeSystem.Ring R₀ S₀ k) B).toAlgHom.comp
           (Algebra.TensorProduct.map (AlgHom.id A A) (stageMap R₀ ψ h2k)) := by
       refine Algebra.TensorProduct.ext (AlgHom.ext fun x ↦ ?_) (AlgHom.ext fun y ↦ ?_)
       · simp [Algebra.IsPushout.equiv_tmul, ← IsScalarTower.algebraMap_apply]
@@ -488,7 +488,7 @@ theorem exists_stage_finiteOpenFactorization {A : Type u} [CommRing A] (R₀ : S
         exact (ringToRing_stageMap R₀ ψ hψ h2k y).symm
     exact DFunLike.congr_fun key x
   · rw [Ideal.eq_top_iff_one]
-    have h1 : (1 : Ring R₀ S₀ k) =
+    have h1 : (1 : Stacks.Algebra.FiniteTypeSystem.Ring R₀ S₀ k) =
         ∑ t, ringMap R₀ S₀ h2k (α' t) * stageMap R₀ ψ h2k (ringMap R₀ T₀ h2k (γ' t)) := by
       have := congrArg (ringMap R₀ S₀ h3k) hi₃
       simp only [map_one, ringMap_ringMap, map_sum] at this
@@ -514,27 +514,27 @@ theorem exists_linearEquiv_traceCandidate_of_algEquiv (A : Type u) [CommRing A] 
   obtain ⟨i, F₀, r, hr⟩ := exists_stage_finiteOpenFactorization R₀ T₀
     (localizedCompleteIntersection R₀ n h₀ f₀) F
   have : IsNoetherianRing (Base R₀ i) := Algebra.FiniteType.isNoetherianRing ℤ _
-  have : IsScalarTower R₀ (Base R₀ i) (Ring R₀ (localizedCompleteIntersection R₀ n h₀ f₀) i) :=
+  have : IsScalarTower R₀ (Base R₀ i) (Stacks.Algebra.FiniteTypeSystem.Ring R₀ (localizedCompleteIntersection R₀ n h₀ f₀) i) :=
     IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   have : IsScalarTower R₀ (localizedCompleteIntersection R₀ n h₀ f₀)
-      (Ring R₀ (localizedCompleteIntersection R₀ n h₀ f₀) i) :=
+      (Stacks.Algebra.FiniteTypeSystem.Ring R₀ (localizedCompleteIntersection R₀ n h₀ f₀) i) :=
     IsScalarTower.of_algebraMap_eq fun r ↦ by
       change algebraMap R₀ (Base R₀ i) r ⊗ₜ (1 : localizedCompleteIntersection R₀ n h₀ f₀) =
         (1 : Base R₀ i) ⊗ₜ algebraMap R₀ (localizedCompleteIntersection R₀ n h₀ f₀) r
       rw [Algebra.algebraMap_eq_smul_one, Algebra.algebraMap_eq_smul_one, TensorProduct.smul_tmul]
   have := flat_of_isPushout_localizedCompleteIntersection (R := R₀) (n := n) (h := h₀) (f := f₀)
-    (A₀ := Base R₀ i) (B₀ := Ring R₀ (localizedCompleteIntersection R₀ n h₀ f₀) i) F₀
+    (A₀ := Base R₀ i) (B₀ := Stacks.Algebra.FiniteTypeSystem.Ring R₀ (localizedCompleteIntersection R₀ n h₀ f₀) i) F₀
   have : Module.FinitePresentation (Base R₀ i) F₀.middle :=
     Module.finitePresentation_of_finite _ _
   obtain ⟨ε₀, hε₀⟩ := exists_linearEquiv_traceCandidate_of_isPushout (R := R₀) (n := n) (h := h₀)
-    (f := f₀) (A₀ := Base R₀ i) (B₀ := Ring R₀ (localizedCompleteIntersection R₀ n h₀ f₀) i) F₀
+    (f := f₀) (A₀ := Base R₀ i) (B₀ := Stacks.Algebra.FiniteTypeSystem.Ring R₀ (localizedCompleteIntersection R₀ n h₀ f₀) i) F₀
   have := ringToRing_isPushout R₀ (localizedCompleteIntersection R₀ n h₀ f₀) (S := B) i
   obtain ⟨ε, hε⟩ := dualizingModule.exists_linearEquiv_traceCandidate_of_baseChange F₀ _ ε₀ hε₀
     (Algebra.IsPushout.equiv (Base R₀ i) A _ B) F r hr
   refine ⟨ε, ?_⟩
   rw [← hε, Algebra.IsPushout.equiv_tmul, map_one, one_mul, ← hdet,
     IsScalarTower.algebraMap_apply (localizedCompleteIntersection R₀ n h₀ f₀)
-      (Ring R₀ (localizedCompleteIntersection R₀ n h₀ f₀) i) B]
+      (Stacks.Algebra.FiniteTypeSystem.Ring R₀ (localizedCompleteIntersection R₀ n h₀ f₀) i) B]
 
 
 /-- **Stacks Project, Tag 0BWH.** Let `A` be a ring, let `h, f_1, …, f_n` be polynomials in `n`

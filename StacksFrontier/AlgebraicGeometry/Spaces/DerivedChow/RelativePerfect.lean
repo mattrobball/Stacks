@@ -49,6 +49,7 @@ affine base changes of `X`, in particular to its fibres, are locally bounded bel
 * [Stacks Project, Tag 0GFL](https://stacks.math.columbia.edu/tag/0GFL)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAffineSections
 attribute [local instance] AlgebraicGeometry.Space.derivedModulePushforward_commShift
 attribute [local instance] AlgebraicGeometry.Space.hasRightDerivedFunctor_representedAffineSections
@@ -66,12 +67,13 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open AlgebraicGeometry.Space.DerivedChow
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preservesFilteredColimits
@@ -80,12 +82,12 @@ attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqual
 
 section Affine
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Morphisms out of the structure sheaf of an affine space are detected in one degree.** For
 `U` affine and `N ∈ D(𝒪_U)` with `Hᵠ(RΓ(U, N)) = 0`, every morphism `𝒪_U ⟶ N[q]` is zero. -/
 theorem eq_zero_of_isZero_homology_representedAffineDerivedSections (U : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     (N : DerivedCategory (Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)))
     {q : ℤ} (hN : IsZero ((DerivedCategory.homologyFunctor _ q).obj
       ((representedAffineDerivedSections B S hS U).obj N)))
@@ -108,7 +110,7 @@ theorem eq_zero_of_isZero_homology_representedAffineDerivedSections (U : BigFppf
 end Affine
 
 /-- A perfect object of `D(R)` is bounded below. -/
-theorem _root_.StacksDraft.Perfect.IsPerfect.exists_isGE {R : Type u} [Ring R]
+theorem _root_.Stacks.StacksDraft.Perfect.IsPerfect.exists_isGE {R : Type u} [Ring R]
     {K : DerivedCategory (ModuleCat.{u} R)} (hK : StacksDraft.Perfect.IsPerfect K) :
     ∃ a : ℤ, K.IsGE a := by
   obtain ⟨P, a, b, hPa, -, -, -, ⟨e⟩⟩ := hK
@@ -116,11 +118,11 @@ theorem _root_.StacksDraft.Perfect.IsPerfect.exists_isGE {R : Type u} [Ring R]
 
 section BaseChange
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A finitely presented space over an affine scheme is quasi-compact and quasi-separated. -/
 private theorem qcqs_of_isFinitePresentation_of_isAffine {T : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] {X : AlgebraicSpaces B S hS}
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] {X : AlgebraicSpaces B S hS}
     {f : X ⟶ representedSpace T} (hfp : IsFinitePresentation B S hS f.hom) :
     IsQuasiCompactSpace B S hS X.obj ∧
       IsAbsolutelyQuasiSeparated B S hS B.contains_terminal X.obj :=
@@ -142,8 +144,8 @@ of finite presentation with `T` affine, let `X' = X ×_T T'` for an affine `T'`,
 `K ∈ D_QCoh(𝒪_X)` be such that `RΓ(T, Rf_*(E ⊗^𝐋 K))` is perfect for every perfect `E`. Then
 the derived pullback of `K` to `X'` is locally bounded below. -/
 theorem isLocallyBoundedBelow_smallEtaleDerivedModulePullback_of_isPerfect_derivedSections_tensor
-    {T T' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+    {T T' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
     {X Y : AlgebraicSpaces B S hS} {f : X ⟶ representedSpace T} {ι : Y ⟶ X}
     {f' : Y ⟶ representedSpace T'} {g : T' ⟶ T}
     (sq : IsPullback ι.hom f'.hom f.hom (yoneda.map g))
@@ -217,7 +219,7 @@ theorem isLocallyBoundedBelow_smallEtaleDerivedModulePullback_of_isPerfect_deriv
     (isQuasiCompact_of_isAffineHom_hom _ hgaff) (isQuasiSeparated_of_isAffineHom_hom _ hgaff) _ hfN
   have hbc := isIso_affineBaseDerivedSectionsBaseChangeMap B S hS g f f' ι sqA
     hfp.2.1 hfp.2.2 (torIndependent_of_isFlat_left f (representedSpaceMap B S hS g) hfl) H hHq
-  have := Functor.isGE_obj_mapDerivedCategory
+  have := CategoryTheory.Functor.isGE_obj_mapDerivedCategory
     (ModuleCat.restrictScalars.{u} ((B.inclusion.map g.left).app ⊤).hom) _ a ha
   have hbd : ((representedAffineDerivedSections B S hS T).obj
       ((derivedModulePushforward B S hS f).obj
@@ -242,13 +244,13 @@ theorem isLocallyBoundedBelow_smallEtaleDerivedModulePullback_of_isPerfect_deriv
 
 end BaseChange
 
-variable (B : BigFppfSite.{u}) {A : Type u} [CommRing A] (hA : B.Contains (Spec (CommRingCat.of A)))
+variable (B : BigFppfSite.{u}) {A : Type u} [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
 
 /-- **`K` is bounded below.** Let `X` be an algebraic space of finite presentation over a ring
 `A` and `K ∈ D_QCoh(𝒪_X)` such that `RΓ(X, E ⊗^𝐋 K)` is perfect in `D(A)` for every perfect
 `E`. Then `K` is locally bounded below. -/
 theorem isLocallyBoundedBelow_of_isPerfect_derivedSections_tensor
-    {X : AlgebraicSpaces B (Spec (CommRingCat.of A)) hA}
+    {X : AlgebraicSpaces B (AlgebraicGeometry.Spec (CommRingCat.of A)) hA}
     (hfp : IsFinitePresentation B _ hA (toBase B _ hA X).hom)
     (K : DerivedCategory (Modules.{u, u} B _ hA X.obj X.property)) (hK : QcohDerived B _ hA X K)
     (h : ∀ E : DerivedCategory (Modules.{u, u} B _ hA X.obj X.property),
@@ -280,7 +282,7 @@ attribute [local instance] AlgebraicGeometry.Space.sheafTensor_additive_inverseI
 presentation and flat over `A`. Let `K ∈ D_QCoh(𝒪_X)`. If `RΓ(X, E ⊗^𝐋 K)` is perfect in `D(A)`
 for every perfect `E ∈ D(𝒪_X)`, then `K` is `Spec(A)`-perfect. -/
 theorem isPerfectRelativeToCanonical_of_isPerfect_derivedSections_tensor
-    {X : AlgebraicSpaces B (Spec (CommRingCat.of A)) hA}
+    {X : AlgebraicSpaces B (AlgebraicGeometry.Spec (CommRingCat.of A)) hA}
     (hsep : IsSeparated B _ hA (toBase B _ hA X).hom)
     (hfp : IsFinitePresentation B _ hA (toBase B _ hA X).hom)
     (hfl : IsFlat B _ hA (toBase B _ hA X).hom)
@@ -317,7 +319,7 @@ Here `K` is an object of the full subcategory `D_QCoh(𝒪_X)` of `D(𝒪_X)` (S
 `f : X ⟶ Spec A`. -/
 @[stacks 0GFL]
 theorem QuasicoherentDerivedCategory.isPerfectRelativeToCanonical_of_isPerfect_derivedSections
-    {X : AlgebraicSpaces B (Spec (CommRingCat.of A)) hA}
+    {X : AlgebraicSpaces B (AlgebraicGeometry.Spec (CommRingCat.of A)) hA}
     (hsep : IsSeparated B _ hA (toBase B _ hA X).hom)
     (hfp : IsFinitePresentation B _ hA (toBase B _ hA X).hom)
     (hfl : IsFlat B _ hA (toBase B _ hA X).hom)
@@ -335,3 +337,4 @@ theorem QuasicoherentDerivedCategory.isPerfectRelativeToCanonical_of_isPerfect_d
 end AlgebraicGeometry.Space
 
 end
+end Stacks

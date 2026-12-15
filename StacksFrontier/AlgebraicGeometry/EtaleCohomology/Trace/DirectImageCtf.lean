@@ -43,7 +43,7 @@ namespace Stacks.EtaleCohomology
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
   etaleModules_ab5OfSize
 attribute [local instance high] smallEtale_hasSheafify_moduleCat_of_type
-  hasWeakSheafify_over_moduleCat_type isRightAdjoint_smallEtalePushforward_moduleCat_type
+  AlgebraicGeometry.hasWeakSheafify_over_moduleCat_type AlgebraicGeometry.isRightAdjoint_smallEtalePushforward_moduleCat_type
 
 /-- **The characteristic of a finite coefficient ring of order prime to `q` is invertible on a
 scheme over `𝔽_q`**: for a finite ring `Λ` with `#Λ` prime to `#k`, `k` a finite field, the
@@ -67,7 +67,7 @@ theorem isUnit_ringChar_cast_appTop_of_coprime (Λ : Type) [Ring Λ] [Finite Λ]
 finite coefficient ring `Λ` of order prime to `#k`: the statement
 `Stacks.EtaleCohomology.DirectImagePreservesCtf` holds. -/
 theorem directImagePreservesCtf
-    (B : BigEtaleSite.{u}) (Λ : Type) [Ring Λ] [Finite Λ] (k : Type u) [Field k] [Fintype k]
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type) [Ring Λ] [Finite Λ] (k : Type u) [Field k] [Fintype k]
     (hcop : Nat.Coprime (Nat.card Λ) (Fintype.card k)) :
     DirectImagePreservesCtf B Λ k := by
   intro X Y U fY hfYp h _ hhfY jU _ hfib K₀ hK₀ J ψ hψ hJ
@@ -78,7 +78,7 @@ theorem directImagePreservesCtf
   have : LocallyOfFiniteType fY := hfYp.toLocallyOfFiniteType
   have hXl : IsLocallyNoetherian X.obj := LocallyOfFiniteType.isLocallyNoetherian (h ≫ fY)
   have hYl : IsLocallyNoetherian Y.obj := LocallyOfFiniteType.isLocallyNoetherian fY
-  have : IsNoetherian X.obj := { }
+  have : AlgebraicGeometry.IsNoetherian X.obj := { }
   have : TopologicalSpace.NoetherianSpace U.obj := jU.isOpenEmbedding.isEmbedding.noetherianSpace
   have : QuasiCompact jU := quasiCompact_of_noetherianSpace_source jU
   have : QuasiSeparatedSpace Y.obj := IsLocallyNoetherian.quasiSeparatedSpace

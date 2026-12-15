@@ -72,13 +72,15 @@ conditional on its two geometric inputs.
 * [Stacks Project, Tag 04MU](https://stacks.math.columbia.edu/tag/04MU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /- `natCast_ne_top_withBot` was re-proved here. It is public in
 `StacksFrontier/Data/ENat/WithBotNatCast.lean:23`, the module that exists for exactly this --
@@ -107,8 +109,8 @@ theorem exists_natCast_le_of_ne_top {x : WithBot ℕ∞} (hx : x ≠ ⊤) :
 /-- **The local ring at a point of an affine open has Krull dimension at most that of the ring
 of sections of that open.** The local ring is the localization of `Γ(X, U)` at the prime
 corresponding to the point, so its dimension is the height of that prime. -/
-theorem ringKrullDim_stalk_le_of_isAffineOpen {X : Scheme.{u}} {U : X.Opens}
-    (hU : IsAffineOpen U) (x : U) :
+theorem ringKrullDim_stalk_le_of_isAffineOpen {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) (x : U) :
     ringKrullDim (X.presheaf.stalk (x : X)) ≤ ringKrullDim Γ(X, U) := by
   have := hU.isLocalization_stalk x
   rw [IsLocalization.AtPrime.ringKrullDim_eq_height (hU.primeIdealOf x).asIdeal
@@ -117,19 +119,19 @@ theorem ringKrullDim_stalk_le_of_isAffineOpen {X : Scheme.{u}} {U : X.Opens}
 
 /-- **The ring of sections of an affine open of a scheme locally of finite type over a field is
 a finitely generated algebra over that field**, so its Krull dimension is finite. -/
-theorem ringKrullDim_ne_top_of_locallyOfFiniteType (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (V : X.affineOpens) :
+theorem ringKrullDim_ne_top_of_locallyOfFiniteType (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] (V : X.affineOpens) :
     ringKrullDim Γ(X, (V : X.Opens)) ≠ ⊤ := by
-  let : Field Γ(Spec (.of k), ⊤) :=
-    ((Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv.toMulEquiv.isField
+  let : Field Γ(AlgebraicGeometry.Spec (.of k), ⊤) :=
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv.toMulEquiv.isField
       (Field.toIsField k)).toField
-  let : Algebra (Γ(Spec (.of k), ⊤)) (Γ(X, (V : X.Opens))) :=
+  let : Algebra (Γ(AlgebraicGeometry.Spec (.of k), ⊤)) (Γ(X, (V : X.Opens))) :=
     (f.appLE ⊤ (V : X.Opens) (by simp)).hom.toAlgebra
   have hft : (f.appLE ⊤ (V : X.Opens) (by simp)).hom.FiniteType :=
-    f.finiteType_appLE (isAffineOpen_top _) V.property (by simp)
-  let : Algebra.FiniteType (Γ(Spec (.of k), ⊤)) (Γ(X, (V : X.Opens))) :=
+    f.finiteType_appLE (AlgebraicGeometry.isAffineOpen_top _) V.property (by simp)
+  let : Algebra.FiniteType (Γ(AlgebraicGeometry.Spec (.of k), ⊤)) (Γ(X, (V : X.Opens))) :=
     (RingHom.finiteType_algebraMap).mp hft
-  exact ringKrullDim_ne_top_of_finiteType (κ := Γ(Spec (.of k), ⊤))
+  exact ringKrullDim_ne_top_of_finiteType (κ := Γ(AlgebraicGeometry.Spec (.of k), ⊤))
 
 /-- **A quasi-compact scheme locally of finite type over a field has finite dimension.** The
 dimension is the supremum of the Krull dimensions of the local rings, each of which is bounded
@@ -137,10 +139,10 @@ by the dimension of the ring of sections of an affine open containing the point;
 affine opens cover a quasi-compact scheme, so the supremum is bounded by the largest of those
 finitely many dimensions. -/
 theorem topologicalKrullDim_ne_top_of_locallyOfFiniteType (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [CompactSpace X] :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] [CompactSpace X] :
     topologicalKrullDim X ≠ ⊤ := by
   classical
-  obtain ⟨s, hs, hcov⟩ := isCompact_iff_finite_and_eq_biUnion_affineOpens.mp
+  obtain ⟨s, hs, hcov⟩ := AlgebraicGeometry.isCompact_iff_finite_and_eq_biUnion_affineOpens.mp
     (show IsCompact ((⊤ : X.Opens) : Set X) by simpa using isCompact_univ (X := X))
   have key : ∀ V : X.affineOpens, ∃ n : ℕ,
       ringKrullDim Γ(X, (V : X.Opens)) ≤ (n : WithBot ℕ∞) := fun V =>
@@ -163,15 +165,15 @@ theorem topologicalKrullDim_ne_top_of_locallyOfFiniteType (k : Type u) [Field k]
 
 /-- **A scheme proper over a field has finite dimension.** A proper morphism is quasi-compact
 and locally of finite type, and the spectrum of a field is quasi-compact. -/
-theorem topologicalKrullDim_ne_top_of_isProper (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] : topologicalKrullDim X ≠ ⊤ :=
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+theorem topologicalKrullDim_ne_top_of_isProper (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] : topologicalKrullDim X ≠ ⊤ :=
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
   topologicalKrullDim_ne_top_of_locallyOfFiniteType k f
 
 /-- **The support of a sheaf of modules on a scheme proper over a field has finite dimension**,
 being a subspace of the scheme. -/
-theorem topologicalKrullDim_supp_ne_top (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] (F : X.Modules) :
+theorem topologicalKrullDim_supp_ne_top (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (F : X.Modules) :
     topologicalKrullDim (SheafOfModules.supp F) ≠ ⊤ :=
   ne_top_of_le_ne_top (topologicalKrullDim_ne_top_of_isProper k f)
     (topologicalKrullDim_subspace_le X (SheafOfModules.supp F))
@@ -181,13 +183,13 @@ induction of [Stacks, Tag 0BEM] descends on. The value on empty support is `0`, 
 the dimension of the empty space is `⊥` — and is never used: the empty-support case of the tag
 is closed separately by
 `AlgebraicGeometry.exists_eulerPolynomial_twistedSheaf_of_supp_eq_empty`. -/
-noncomputable def natDimSupp {X : Scheme.{u}} (F : X.Modules) : ℕ :=
+noncomputable def natDimSupp {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) : ℕ :=
   ((topologicalKrullDim (SheafOfModules.supp F)).unbotD 0).toNat
 
 /-- **On nonempty support the measure is the dimension of the support.** This is the hypothesis
 `hdim` of `AlgebraicGeometry.exists_eulerPolynomial_twistedSheaf`, discharged. -/
-theorem coe_natDimSupp_eq (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [IsProper f] (F : X.Modules) (hF : SheafOfModules.supp F ≠ ∅) :
+theorem coe_natDimSupp_eq (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsProper f] (F : X.Modules) (hF : SheafOfModules.supp F ≠ ∅) :
     ((natDimSupp F : ℕ) : WithBot ℕ∞) = topologicalKrullDim (SheafOfModules.supp F) :=
   coe_unbotD_toNat_eq (fun h => hF ((topologicalKrullDim_supp_eq_bot_iff F).1 h))
     (topologicalKrullDim_supp_ne_top k f F)
@@ -202,17 +204,17 @@ What remains are exactly the source's own two geometric inputs, one per paragrap
 obtains from a regular meromorphic section of `𝓛_i` and its ideal of denominators. Everything
 else in Tag 0BEM is discharged. -/
 theorem exists_eulerPolynomial_twistedSheaf_of_natDimSupp (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] {r : ℕ} (L : Fin r → X.Modules)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] {r : ℕ} (L : Fin r → X.Modules)
     [∀ i, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)]
-    (hbase : ∀ (G : X.Modules) (hG : SheafOfModules.IsCoherent G), natDimSupp G = 0 →
+    (hbase : ∀ (G : X.Modules) (hG : Root.SheafOfModules.IsCoherent G), natDimSupp G = 0 →
       ∃ P : MvPolynomial (Fin r) ℚ, P.totalDegree ≤ 0 ∧
         ∀ n : Fin r → ℤ, MvPolynomial.eval (fun j => (n j : ℚ)) P
           = (@eulerCharacteristic k _ X f _ (twistedSheaf G L n)
               (@twistedSheaf_isCoherent X r G L _ hG n) : ℚ))
-    (hstep : ∀ (G : X.Modules) (hG : SheafOfModules.IsCoherent G), natDimSupp G ≠ 0 →
+    (hstep : ∀ (G : X.Modules) (hG : Root.SheafOfModules.IsCoherent G), natDimSupp G ≠ 0 →
       ∀ i : Fin r,
-      ∃ (G₁ G₂ : X.Modules) (hG₁ : SheafOfModules.IsCoherent G₁)
-        (hG₂ : SheafOfModules.IsCoherent G₂),
+      ∃ (G₁ G₂ : X.Modules) (hG₁ : Root.SheafOfModules.IsCoherent G₁)
+        (hG₂ : Root.SheafOfModules.IsCoherent G₂),
         natDimSupp G₁ < natDimSupp G ∧ natDimSupp G₂ < natDimSupp G ∧
         ∀ n : Fin r → ℤ,
           (@eulerCharacteristic k _ X f _ (twistedSheaf G L (Function.update n i (n i + 1)))
@@ -223,7 +225,7 @@ theorem exists_eulerPolynomial_twistedSheaf_of_natDimSupp (k : Type u) [Field k]
                 (@twistedSheaf_isCoherent X r G₁ L _ hG₁ n) : ℚ)
               - (@eulerCharacteristic k _ X f _ (twistedSheaf G₂ L n)
                   (@twistedSheaf_isCoherent X r G₂ L _ hG₂ n) : ℚ))
-    (F : X.Modules) (hF : SheafOfModules.IsCoherent F) :
+    (F : X.Modules) (hF : Root.SheafOfModules.IsCoherent F) :
     ∃ P : MvPolynomial (Fin r) ℚ,
       (P = 0 ∨ (P.totalDegree : WithBot ℕ∞) ≤
         topologicalKrullDim (SheafOfModules.supp F)) ∧
@@ -236,3 +238,4 @@ theorem exists_eulerPolynomial_twistedSheaf_of_natDimSupp (k : Type u) [Field k]
 end AlgebraicGeometry
 
 end
+end Stacks

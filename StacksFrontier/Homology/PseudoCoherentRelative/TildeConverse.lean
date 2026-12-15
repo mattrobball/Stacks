@@ -178,7 +178,7 @@ theorem isPseudoCoherentFrom_localizationAway_of_approximation (g : R)
       (Scheme.Modules.restrictFunctorCongr (basicOpenIsoSpecAway_inv_ι g))
       (ComplexShape.up ℤ)).app (tildeComplex M) ≪≫
     restrictTildeComplexIso (localizationAwayHom g) M
-  obtain ⟨Q, hQ, γ, hγ, hγ₀⟩ := Scheme.Modules.exists_approximation_restrictFunctor
+  obtain ⟨Q, hQ, γ, hγ, hγ₀⟩ := AlgebraicGeometry.Scheme.Modules.exists_approximation_restrictFunctor
     (basicOpenIsoSpecAway g).inv hcomp m hP β hβ hβ₀
   exact isPseudoCoherentFrom_of_strictlyPerfect_approximation _ m Q hQ γ hγ hγ₀
 

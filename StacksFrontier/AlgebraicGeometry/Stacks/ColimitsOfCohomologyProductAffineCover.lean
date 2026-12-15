@@ -115,9 +115,10 @@ base as well (`CategoryTheory.Functor.TwoYoneda.liftBased`), so it carries that 
 * [Stacks Project, Tag 0GQV](https://stacks.math.columbia.edu/tag/0GQV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.ColimitsOfCohomology
 
 attribute [local instance] essentiallySmall_join hasSheafify_ab_join enoughInjectives_sheaf_join
@@ -137,14 +138,15 @@ local instance {C : Type u₀} [Category.{v₀} C] (J : GrothendieckTopology C) 
   Sheaf.instHasColimitsOfSize
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Dictionary
 
-variable (𝒞 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (𝒞 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
 
 /-- **The 2-Yoneda functor of an object of the fppf site is strictly over the big fppf category
 over `S`.** This is the structural equality of the based functor
@@ -152,10 +154,10 @@ over `S`.** This is the structural equality of the based functor
 `CategoryTheory.Functor.TwoYoneda.liftFunctor` that the quadruples of
 `AlgebraicGeometry.Stack.twoFibreProductObjects` are stated with. -/
 theorem twoYonedaLiftFunctor_comp_p (x : 𝒞.val.obj) :
-    Functor.TwoYoneda.liftFunctor 𝒞.val.p 𝒞.isFiberedInGroupoids (𝒞.val.p.obj x)
+    CategoryTheory.Functor.TwoYoneda.liftFunctor 𝒞.val.p 𝒞.isFiberedInGroupoids (𝒞.val.p.obj x)
         (fibreObj B S hS 𝒞 x) ⋙ 𝒞.val.p =
       Over.forget (𝒞.val.p.obj x) :=
-  (Functor.TwoYoneda.liftBased 𝒞.val.p 𝒞.isFiberedInGroupoids (𝒞.val.p.obj x)
+  (CategoryTheory.Functor.TwoYoneda.liftBased 𝒞.val.p 𝒞.isFiberedInGroupoids (𝒞.val.p.obj x)
     (fibreObj B S hS 𝒞 x)).w
 
 variable {x x' : 𝒞.val.obj}
@@ -175,24 +177,24 @@ morphism of quadruples lying over `k` lies over `k` in the slice; and the 2-Yone
 is strictly over the base, so it carries that lift to a lift of `k` in the fppf site of `𝒞`. -/
 theorem isHomLift_quadMap {P P' : twoFibreProductObjects B S hS 𝒞 x x'} (ψ : P ⟶ P')
     {T T' : BigFppfOver B S hS} (k : T ⟶ T')
-    (h : (TwoFibreProductOver.structureFunctor (Over.forget (𝒞.val.p.obj x))
+    (h : (CategoryTheory.TwoFibreProductOver.structureFunctor (Over.forget (𝒞.val.p.obj x))
       (Over.forget (𝒞.val.p.obj x')) 𝒞.val.p
-      (Functor.TwoYoneda.liftFunctor 𝒞.val.p 𝒞.isFiberedInGroupoids (𝒞.val.p.obj x)
+      (CategoryTheory.Functor.TwoYoneda.liftFunctor 𝒞.val.p 𝒞.isFiberedInGroupoids (𝒞.val.p.obj x)
         (fibreObj B S hS 𝒞 x))
-      (Functor.TwoYoneda.liftFunctor 𝒞.val.p 𝒞.isFiberedInGroupoids (𝒞.val.p.obj x')
+      (CategoryTheory.Functor.TwoYoneda.liftFunctor 𝒞.val.p 𝒞.isFiberedInGroupoids (𝒞.val.p.obj x')
         (fibreObj B S hS 𝒞 x'))).IsHomLift k ψ) :
     𝒞.val.p.IsHomLift k (quadMap B S hS 𝒞 ψ) := by
   have := h
   have hfst : (Over.forget (𝒞.val.p.obj x)).IsHomLift k ψ.a :=
-    Functor.isHomLift_map_of_comp_eq
-      (TwoFibreProductOver.fst_comp_eq (p𝒳 := Over.forget (𝒞.val.p.obj x))
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq
+      (CategoryTheory.TwoFibreProductOver.fst_comp_eq (p𝒳 := Over.forget (𝒞.val.p.obj x))
         (p𝒴 := Over.forget (𝒞.val.p.obj x')) (p𝒮 := 𝒞.val.p)
-        (F := Functor.TwoYoneda.liftFunctor 𝒞.val.p 𝒞.isFiberedInGroupoids (𝒞.val.p.obj x)
+        (F := CategoryTheory.Functor.TwoYoneda.liftFunctor 𝒞.val.p 𝒞.isFiberedInGroupoids (𝒞.val.p.obj x)
           (fibreObj B S hS 𝒞 x))
-        (G := Functor.TwoYoneda.liftFunctor 𝒞.val.p 𝒞.isFiberedInGroupoids (𝒞.val.p.obj x')
+        (G := CategoryTheory.Functor.TwoYoneda.liftFunctor 𝒞.val.p 𝒞.isFiberedInGroupoids (𝒞.val.p.obj x')
           (fibreObj B S hS 𝒞 x'))) k ψ
   have := hfst
-  exact Functor.isHomLift_map_of_comp_eq (twoYonedaLiftFunctor_comp_p B S hS 𝒞 x) k ψ.a
+  exact CategoryTheory.Functor.isHomLift_map_of_comp_eq (twoYonedaLiftFunctor_comp_p B S hS 𝒞 x) k ψ.a
 
 end Dictionary
 
@@ -316,14 +318,14 @@ theorem exists_quadruple_dominating
     AlgebraicStacks.isFlat_of_isSmooth B S hS f hsm
   have hlfp : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS f :=
     AlgebraicStacks.isLocallyOfFinitePresentation_of_isSmooth B S hS f hsm
-  set F := CatFiberedInGroupoids.homFunctor f.hom with hF
+  set F := CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom with hF
   have hw : F ⋙ 𝒬.val.val.p = (schemeFibredCategory B S hS U₀).val.p := f.hom.hom.w
   -- The dominating quadruple is the image of the terminal object of the slice over `U₀`.
   refine ⟨F.obj (Over.mk (𝟙 U₀)), ?_, ?_⟩
   · have hproj : 𝒳.val.val.p.obj (quadObj B S hS 𝒳.val (F.obj (Over.mk (𝟙 U₀)))) = U₀ :=
       (obj_quadObj B S hS 𝒳.val (F.obj (Over.mk (𝟙 U₀)))).trans
         (Functor.congr_obj hw (Over.mk (𝟙 U₀)))
-    change IsAffine ((BigFppfOver.toScheme B S hS).obj
+    change AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       (𝒳.val.val.p.obj (quadObj B S hS 𝒳.val (F.obj (Over.mk (𝟙 U₀))))))
     rw [hproj]
     exact hU₀
@@ -400,8 +402,8 @@ theorem exists_fin_affineObjects_isLocallySurjective_prodLift
         (∀ i, V i ∈ affineObjects B S hS 𝒳.val) ∧
           ∃ (p : ∀ i, V i ⟶ U) (q : ∀ i, V i ⟶ U'),
             Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
-              prod.lift ((Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map (p i))
-                ((Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map (q i))) := by
+              prod.lift ((CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map (p i))
+                ((CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map (q i))) := by
   intro U hU U' hU'
   obtain ⟨V, hVaff, p, q, hcond⟩ :=
     exists_affineObject_exists_covering_hom_pair B S hS 𝒳 hqsS h𝒳 U hU U' hU'
@@ -443,11 +445,11 @@ theorem isIso_colimit_post_rightDerived_globalSections_fppf_of_isQuasiSeparatedO
           ∃ (p : ∀ i, V i ⟶ U) (hp : ∀ i, p i ≫ a = p i ≫ b),
           Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
             equalizer.lift
-              (f := (Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map a)
-              (g := (Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map b)
-              ((Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map (p i)) (by
+              (f := (CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map a)
+              (g := (CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map b)
+              ((CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map (p i)) (by
                 simpa only [Functor.map_comp] using
-                  congrArg (Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map (hp i))))
+                  congrArg (CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map (hp i))))
     (p : ℕ) {I : Type (u + 1)} [SmallCategory I] [IsFiltered I]
     (F : I ⥤ Sheaf (fppfTopology B S hS 𝒳.val) Ab.{u + 1}) :
     IsIso (colimit.post F
@@ -460,3 +462,4 @@ end AffineQuadruple
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

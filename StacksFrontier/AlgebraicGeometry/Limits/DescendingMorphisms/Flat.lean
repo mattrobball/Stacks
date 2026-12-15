@@ -37,25 +37,27 @@ objects and morphisms may otherwise be independent.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe w v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Flatness on affine charts -/
 
 /-- For affine schemes, flatness of the map on global sections gives flatness of the scheme
 morphism. This is the final step when applying the algebraic descent theorem to affine charts. -/
-private lemma flat_of_appTop {X Y : Scheme.{u}} (f : X ⟶ Y) [IsAffine X] [IsAffine Y]
-    (hf : f.appTop.hom.Flat) : Flat f :=
-  (HasRingHomProperty.iff_of_isAffine (P := @Flat)).2 hf
+private lemma flat_of_appTop {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
+    (hf : f.appTop.hom.Flat) : AlgebraicGeometry.Flat f :=
+  (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Flat)).2 hf
 
 /-- Local finite presentation passes to the maps in the base-change diagram. -/
 @[ega "IV 21.15.9" "partial"]
-private lemma locallyOfFinitePresentation_baseChangeMap {S T : Scheme.{u}} (g : T ⟶ S)
-    (X Y : Over S) (f : X ⟶ Y) [LocallyOfFinitePresentation f.left] :
-    LocallyOfFinitePresentation (baseChangeMap g X Y f) :=
+private lemma locallyOfFinitePresentation_baseChangeMap {S T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S)
+    (X Y : Over S) (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFinitePresentation f.left] :
+    AlgebraicGeometry.LocallyOfFinitePresentation (baseChangeMap g X Y f) :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (baseChangeMap_isPullback g X Y f).flip inferInstance
 
@@ -161,34 +163,34 @@ private lemma eventually_flat_of_ring_cocones {α : Type u} [PartialOrder α]
 
 /-- Flatness descends for an arrow between affine schemes over the fixed stage. -/
 private lemma exists_flat_affine_baseChange {I : Type v} [Category.{w} I] [EssentiallySmall.{u} I]
-    [IsCofiltered I] (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c) (i₀ : I)
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
-    (X Y : Over (D.obj i₀)) [IsAffine X.left] [IsAffine Y.left] (f : X ⟶ Y)
-    [LocallyOfFinitePresentation f.left]
-    [Flat ((Over.pullback (c.π.app i₀)).map f).left] :
-    ∃ (i : I) (g : i ⟶ i₀), Flat ((Over.pullback (D.map g)).map f).left := by
+    [IsCofiltered I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c) (i₀ : I)
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
+    (X Y : Over (D.obj i₀)) [AlgebraicGeometry.IsAffine X.left] [AlgebraicGeometry.IsAffine Y.left] (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFinitePresentation f.left]
+    [AlgebraicGeometry.Flat ((Over.pullback (c.π.app i₀)).map f).left] :
+    ∃ (i : I) (g : i ⟶ i₀), AlgebraicGeometry.Flat ((Over.pullback (D.map g)).map f).left := by
   classical
-  have hriF : MorphismProperty.RespectsIso (@Flat : MorphismProperty Scheme.{u}) :=
+  have hriF : MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   obtain ⟨α, _, _, _, e, he⟩ := exists_directed_cofinal_over (I := I) i₀
   let FX := baseChangeDiagram D i₀ X
   let FY := baseChangeDiagram D i₀ Y
   let cX : Cone FX := baseChangeCone D c i₀ X
   let cY : Cone FY := baseChangeCone D c i₀ Y
-  let rX := (Scheme.Γ.mapCocone cX.op).whisker e
-  let rY := (Scheme.Γ.mapCocone cY.op).whisker e
-  have haff (Z : Over (D.obj i₀)) [IsAffine Z.left] (a : Over i₀) :
-      IsAffine (pullback (D.map a.hom) Z.hom) := isAffine_baseChangeDiagram_obj D i₀ Z a
-  have (Z : Over (D.obj i₀)) [IsAffine Z.left] (a : αᵒᵖ) :
-      IsAffine ((e.leftOp ⋙ baseChangeDiagram D i₀ Z).obj a) := haff Z _
-  have (Z : Over (D.obj i₀)) [IsAffine Z.left] (a : (Over i₀)ᵒᵖ) :
-      IsAffine ((baseChangeDiagram D i₀ Z).op.obj a).unop := haff Z _
-  have hcol (Z : Over (D.obj i₀)) [IsAffine Z.left] :
-      IsColimit ((Scheme.Γ.mapCocone (baseChangeCone D c i₀ Z).op).whisker e) :=
+  let rX := (AlgebraicGeometry.Scheme.Γ.mapCocone cX.op).whisker e
+  let rY := (AlgebraicGeometry.Scheme.Γ.mapCocone cY.op).whisker e
+  have haff (Z : Over (D.obj i₀)) [AlgebraicGeometry.IsAffine Z.left] (a : Over i₀) :
+      AlgebraicGeometry.IsAffine (pullback (D.map a.hom) Z.hom) := isAffine_baseChangeDiagram_obj D i₀ Z a
+  have (Z : Over (D.obj i₀)) [AlgebraicGeometry.IsAffine Z.left] (a : αᵒᵖ) :
+      AlgebraicGeometry.IsAffine ((e.leftOp ⋙ baseChangeDiagram D i₀ Z).obj a) := haff Z _
+  have (Z : Over (D.obj i₀)) [AlgebraicGeometry.IsAffine Z.left] (a : (Over i₀)ᵒᵖ) :
+      AlgebraicGeometry.IsAffine ((baseChangeDiagram D i₀ Z).op.obj a).unop := haff Z _
+  have hcol (Z : Over (D.obj i₀)) [AlgebraicGeometry.IsAffine Z.left] :
+      IsColimit ((AlgebraicGeometry.Scheme.Γ.mapCocone (baseChangeCone D c i₀ Z).op).whisker e) :=
     (Functor.Final.isColimitWhiskerEquiv e _).symm
       (Classical.choice (nonempty_isColimit_sections_baseChange D c hc i₀ Z))
-  have haffLim (Z : Over (D.obj i₀)) [IsAffine Z.left] : IsAffine (pullback (c.π.app i₀) Z.hom) :=
-    Scheme.isAffine_of_isLimit ((baseChangeCone D c i₀ Z).whisker e.leftOp)
+  have haffLim (Z : Over (D.obj i₀)) [AlgebraicGeometry.IsAffine Z.left] : AlgebraicGeometry.IsAffine (pullback (c.π.app i₀) Z.hom) :=
+    AlgebraicGeometry.Scheme.isAffine_of_isLimit ((baseChangeCone D c i₀ Z).whisker e.leftOp)
       ((Functor.Initial.isLimitWhiskerEquiv e.leftOp _).symm (baseChangeConeIsLimit D hc i₀ Z))
   have hcX : IsColimit rX := hcol X
   have hcY : IsColimit rY := hcol Y
@@ -196,27 +198,27 @@ private lemma exists_flat_affine_baseChange {I : Type v} [Category.{w} I] [Essen
   have := haffLim Y
   let t := baseChangeDiagramMap D i₀ f
   let tLimit := baseChangeMap (c.π.app i₀) X Y f
-  let GY := e ⋙ FY.op ⋙ Scheme.Γ
-  let GX := e ⋙ FX.op ⋙ Scheme.Γ
-  let τ : GY ⟶ GX := Functor.whiskerLeft e (Functor.whiskerRight (NatTrans.op t) Scheme.Γ)
+  let GY := e ⋙ FY.op ⋙ AlgebraicGeometry.Scheme.Γ
+  let GX := e ⋙ FX.op ⋙ AlgebraicGeometry.Scheme.Γ
+  let τ : GY ⟶ GX := Functor.whiskerLeft e (Functor.whiskerRight (NatTrans.op t) AlgebraicGeometry.Scheme.Γ)
   let φ : rY.pt ⟶ rX.pt := tLimit.appTop
   have hφ : ∀ a, τ.app a ≫ rX.ι.app a = rY.ι.app a ≫ φ := fun a =>
     congrArg (fun q : cX.pt ⟶ FY.obj (e.obj a).unop => q.appTop)
       (baseChangeCone_π_isPullback D i₀ f c (e.obj a).unop).w
   have hfp : φ.hom.FinitePresentation := by
-    have : LocallyOfFinitePresentation tLimit :=
+    have : AlgebraicGeometry.LocallyOfFinitePresentation tLimit :=
       locallyOfFinitePresentation_baseChangeMap (c.π.app i₀) X Y f
-    exact Scheme.Hom.finitePresentation_appTop tLimit
+    exact AlgebraicGeometry.Scheme.Hom.finitePresentation_appTop tLimit
   have hflat : φ.hom.Flat := by
-    have h : Flat tLimit := (baseChangeMap_prop_iff (@Flat) (c.π.app i₀) X Y f).2 inferInstance
-    exact (HasRingHomProperty.iff_of_isAffine (P := @Flat)).1 h
+    have h : AlgebraicGeometry.Flat tLimit := (baseChangeMap_prop_iff (@AlgebraicGeometry.Flat) (c.π.app i₀) X Y f).2 inferInstance
+    exact (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Flat)).1 h
   have hfpStage : ∀ a, (τ.app a).hom.FinitePresentation := by
     intro a
     let A := (e.obj a).unop
-    have : LocallyOfFinitePresentation (baseChangeMap (D.map A.hom) X Y f) :=
+    have : AlgebraicGeometry.LocallyOfFinitePresentation (baseChangeMap (D.map A.hom) X Y f) :=
       locallyOfFinitePresentation_baseChangeMap (D.map A.hom) X Y f
     change (baseChangeMap (D.map A.hom) X Y f).appTop.hom.FinitePresentation
-    exact Scheme.Hom.finitePresentation_appTop _
+    exact AlgebraicGeometry.Scheme.Hom.finitePresentation_appTop _
   have hpush : ∀ a b (h : a ≤ b),
       IsPushout (GY.map (homOfLE h)) (τ.app a) (τ.app b) (GX.map (homOfLE h)) := by
     intro a b h
@@ -224,7 +226,7 @@ private lemma exists_flat_affine_baseChange {I : Type v} [Category.{w} I] [Essen
     let B := (e.obj b).unop
     let k : B ⟶ A := (e.map (homOfLE h)).unop
     have hg : D.map k.left ≫ D.map A.hom = D.map B.hom := by rw [← D.map_comp, k.w]
-    exact isPushout_appTop_of_isPullback
+    exact AlgebraicGeometry.isPushout_appTop_of_isPullback
       (baseChangeTransition_isPullback (D.map A.hom) (D.map B.hom) (D.map k.left) hg X Y f)
   obtain ⟨a, ha⟩ := eventually_flat_of_ring_cocones GY GX τ rY rX hcY hcX φ hφ hfp hflat
     hfpStage hpush
@@ -232,7 +234,7 @@ private lemma exists_flat_affine_baseChange {I : Type v} [Category.{w} I] [Essen
   refine ⟨A.left, A.hom, ?_⟩
   have hf : (τ.app a).hom.Flat := ha a le_rfl
   change (baseChangeMap (D.map A.hom) X Y f).appTop.hom.Flat at hf
-  exact (baseChangeMap_prop_iff (@Flat) (D.map A.hom) X Y f).1 (flat_of_appTop _ hf)
+  exact (baseChangeMap_prop_iff (@AlgebraicGeometry.Flat) (D.map A.hom) X Y f).1 (flat_of_appTop _ hf)
 
 /-! ### Descending flatness -/
 
@@ -241,39 +243,39 @@ becomes flat over the inverse limit is flat at some later stage. -/
 @[stacks 04AI]
 lemma exists_flat_baseChange_of_limitBaseChange
     {I : Type v} [Category.{w} I] [EssentiallySmall.{u} I]
-    (D : Functor I Scheme.{u}) (c : Cone D) (i₀ : I)
+    (D : CategoryTheory.Functor I AlgebraicGeometry.Scheme.{u}) (c : Cone D) (i₀ : I)
     (X₀ Y₀ : Over (D.obj i₀)) (f₀ : X₀ ⟶ Y₀)
     [IsCofiltered I]
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
     [CompactSpace (D.obj i₀)] [QuasiSeparatedSpace (D.obj i₀)]
     [CompactSpace X₀.left] [QuasiSeparatedSpace X₀.left]
     [CompactSpace Y₀.left] [QuasiSeparatedSpace Y₀.left]
-    [LocallyOfFinitePresentation f₀.left]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f₀.left]
     (hc : IsLimit c)
-    [Flat ((Over.pullback (c.π.app i₀)).map f₀).left] :
-    ∃ (i : I) (g : i ⟶ i₀), Flat ((Over.pullback (D.map g)).map f₀).left := by
+    [AlgebraicGeometry.Flat ((Over.pullback (c.π.app i₀)).map f₀).left] :
+    ∃ (i : I) (g : i ⟶ i₀), AlgebraicGeometry.Flat ((Over.pullback (D.map g)).map f₀).left := by
   classical
-  have hriF : MorphismProperty.RespectsIso (@Flat : MorphismProperty Scheme.{u}) :=
+  have hriF : MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have hriP : MorphismProperty.RespectsIso
-      (@LocallyOfFinitePresentation : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hzls : IsZariskiLocalAtSource (@Flat : MorphismProperty Scheme.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Flat)
+  have hzls : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Flat)
   have hopF : MorphismProperty.HasOfPostcompProperty
-      (@Flat : MorphismProperty Scheme.{u}) @IsOpenImmersion :=
-    hasOfPostcompProperty_isOpenImmersion_of_morphismRestrict _
-      (fun g _ (_ : Flat g) ↦ inferInstance)
+      (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) @AlgebraicGeometry.IsOpenImmersion :=
+    AlgebraicGeometry.hasOfPostcompProperty_isOpenImmersion_of_morphismRestrict _
+      (fun g _ (_ : AlgebraicGeometry.Flat g) ↦ inferInstance)
   have hopP : MorphismProperty.HasOfPostcompProperty
-      (@LocallyOfFinitePresentation : MorphismProperty Scheme.{u}) @IsOpenImmersion :=
-    hasOfPostcompProperty_isOpenImmersion_of_morphismRestrict _
-      (fun g _ (_ : LocallyOfFinitePresentation g) ↦ inferInstance)
+      (@AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u}) @AlgebraicGeometry.IsOpenImmersion :=
+    AlgebraicGeometry.hasOfPostcompProperty_isOpenImmersion_of_morphismRestrict _
+      (fun g _ (_ : AlgebraicGeometry.LocallyOfFinitePresentation g) ↦ inferInstance)
   obtain ⟨C, hCfinite, hCaffine, V, b, p, hVaffine, hb, hp⟩ :=
     exists_finite_affine_charts f₀.left
   have : Finite C.I₀ := hCfinite
-  have (j : C.I₀) : IsAffine (C.X j) := hCaffine j
-  have (j : C.I₀) : IsAffine (V j) := hVaffine j
-  have (j : C.I₀) : IsOpenImmersion (b j) := hb j
+  have (j : C.I₀) : AlgebraicGeometry.IsAffine (C.X j) := hCaffine j
+  have (j : C.I₀) : AlgebraicGeometry.IsAffine (V j) := hVaffine j
+  have (j : C.I₀) : AlgebraicGeometry.IsOpenImmersion (b j) := hb j
   let UX (j : C.I₀) : Over (D.obj i₀) := Over.mk (C.f j ≫ X₀.hom)
   let VY (j : C.I₀) : Over (D.obj i₀) := Over.mk (b j ≫ Y₀.hom)
   let a (j : C.I₀) : UX j ⟶ X₀ := Over.homMk (C.f j)
@@ -281,15 +283,15 @@ lemma exists_flat_baseChange_of_limitBaseChange
   let p₀ (j : C.I₀) : UX j ⟶ VY j := Over.homMk (p j) (by
     change p j ≫ (b j ≫ Y₀.hom) = C.f j ≫ X₀.hom
     rw [← Category.assoc, hp, Category.assoc, Over.w])
-  have (j : C.I₀) : IsAffine (UX j).left := hCaffine j
-  have (j : C.I₀) : IsAffine (VY j).left := hVaffine j
-  have hoa (j : C.I₀) : IsOpenImmersion (a j).left := C.map_prop j
-  have hob (j : C.I₀) : IsOpenImmersion (b₀ j).left := hb j
+  have (j : C.I₀) : AlgebraicGeometry.IsAffine (UX j).left := hCaffine j
+  have (j : C.I₀) : AlgebraicGeometry.IsAffine (VY j).left := hVaffine j
+  have hoa (j : C.I₀) : AlgebraicGeometry.IsOpenImmersion (a j).left := C.map_prop j
+  have hob (j : C.I₀) : AlgebraicGeometry.IsOpenImmersion (b₀ j).left := hb j
   have hp₀ (j : C.I₀) : p₀ j ≫ b₀ j = a j ≫ f₀ := by
     ext
     exact hp j
-  have hfp (j : C.I₀) : LocallyOfFinitePresentation (p₀ j).left := by
-    have hcomp : LocallyOfFinitePresentation ((a j).left ≫ f₀.left) := by
+  have hfp (j : C.I₀) : AlgebraicGeometry.LocallyOfFinitePresentation (p₀ j).left := by
+    have hcomp : AlgebraicGeometry.LocallyOfFinitePresentation ((a j).left ≫ f₀.left) := by
       have := hoa j
       infer_instance
     have heq : (p₀ j).left ≫ (b₀ j).left = (a j).left ≫ f₀.left :=
@@ -298,34 +300,35 @@ lemma exists_flat_baseChange_of_limitBaseChange
     exact MorphismProperty.HasOfPostcompProperty.of_postcomp (p₀ j).left (b₀ j).left
       (hob j) hcomp
   have hchart : ∀ j : C.I₀, ∃ (i : I) (g : i ⟶ i₀),
-      Flat ((Over.pullback (D.map g)).map (p₀ j)).left := by
+      AlgebraicGeometry.Flat ((Over.pullback (D.map g)).map (p₀ j)).left := by
     intro j
     have := hoa j
     have := hob j
     have := hfp j
-    have hs : Flat ((Over.pullback (c.π.app i₀)).map (p₀ j)).left :=
-      prop_overPullback_chart (@Flat) (c.π.app i₀) X₀ Y₀ (UX j) (VY j) f₀ (a j) (b₀ j)
+    have hs : AlgebraicGeometry.Flat ((Over.pullback (c.π.app i₀)).map (p₀ j)).left :=
+      prop_overPullback_chart (@AlgebraicGeometry.Flat) (c.π.app i₀) X₀ Y₀ (UX j) (VY j) f₀ (a j) (b₀ j)
         (p₀ j) (hp₀ j) inferInstance
     exact exists_flat_affine_baseChange D c hc i₀ (UX j) (VY j) (p₀ j)
-  obtain ⟨i', g, hg⟩ := common_stage_of_finite_prop (@Flat) D i₀ UX VY p₀ hchart
+  obtain ⟨i', g, hg⟩ := common_stage_of_finite_prop (@AlgebraicGeometry.Flat) D i₀ UX VY p₀ hchart
   refine ⟨i', g, ?_⟩
-  have hoa' : ∀ j, IsOpenImmersion (a j).left := hoa
-  have hob' : ∀ j, IsOpenImmersion (b₀ j).left := hob
-  exact prop_overPullback_of_charts (@Flat) (fun q hq => by have := hq; infer_instance)
+  have hoa' : ∀ j, AlgebraicGeometry.IsOpenImmersion (a j).left := hoa
+  have hob' : ∀ j, AlgebraicGeometry.IsOpenImmersion (b₀ j).left := hob
+  exact prop_overPullback_of_charts (@AlgebraicGeometry.Flat) (fun q hq => by have := hq; infer_instance)
     (D.map g) X₀ Y₀ f₀ UX VY a b₀ p₀ hp₀ C.exists_eq hg
 
 /-- Flatness of the base change of the morphism from an object of an overcategory to its terminal
 object is flatness of the base-changed structure morphism. This is how
 `AlgebraicGeometry.exists_flat_baseChange_of_limitBaseChange`, a statement about morphisms over a
 stage, is read as a statement about one structure morphism. -/
-lemma flat_overPullback_terminal_iff {S T : Scheme.{u}} (b : T ⟶ S) (Z : Over S) :
-    Flat ((Over.pullback b).map (Over.homMk Z.hom : Z ⟶ Over.mk (𝟙 S))).left ↔
-      Flat ((Over.pullback b).obj Z).hom := by
-  have : MorphismProperty.RespectsIso (@Flat : MorphismProperty Scheme.{u}) :=
+lemma flat_overPullback_terminal_iff {S T : AlgebraicGeometry.Scheme.{u}} (b : T ⟶ S) (Z : Over S) :
+    AlgebraicGeometry.Flat ((Over.pullback b).map (Over.homMk Z.hom : Z ⟶ Over.mk (𝟙 S))).left ↔
+      AlgebraicGeometry.Flat ((Over.pullback b).obj Z).hom := by
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   rw [← MorphismProperty.cancel_right_of_respectsIso
-    (P := (@Flat : MorphismProperty Scheme.{u})) _ (pullback.snd (𝟙 S) b)]
+    (P := (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u})) _ (pullback.snd (𝟙 S) b)]
   simp only [Over.pullback_map_left, Over.pullback_obj_hom, Over.homMk_left,
     Over.mk_hom, pullback.lift_snd]
 
 end AlgebraicGeometry
+end Stacks

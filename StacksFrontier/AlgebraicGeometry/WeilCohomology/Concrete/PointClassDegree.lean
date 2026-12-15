@@ -91,7 +91,7 @@ smooth projective schemes over `k`, both equidimensional of dimension `d`, and l
 `f_*[i] = [κ(i(*)) : κ(j(*))] [j]` in `CH^d(T)`. -/
 theorem equidimensionalPushforward_closedSubschemeClass_specField
     {S T : (SmoothProjectiveScheme k).FullSubcategory} (f : S ⟶ T) {d : ℕ}
-    (hS : RelativeDimension S.obj.hom d) (hT : RelativeDimension T.obj.hom d)
+    (hS : AlgebraicGeometry.RelativeDimension S.obj.hom d) (hT : AlgebraicGeometry.RelativeDimension T.obj.hom d)
     {L L' : Type u} [Field L] [Field L'] (i : Spec (.of L) ⟶ S.obj.left) [IsClosedImmersion i]
     (j : Spec (.of L') ⟶ T.obj.left) [IsClosedImmersion j]
     (hi : relativeDimension (fieldChowSituation k).dimensionFunction S.obj.hom
@@ -168,7 +168,7 @@ end Pushforward
 /-- **An irreducible scheme smooth over `S` has a relative dimension**: it is one of its parts of
 constant dimension, which are open and closed (Stacks 02NM). -/
 theorem exists_relativeDimension_of_irreducibleSpace {X S : Scheme.{u}} (sX : X ⟶ S) [Smooth sX]
-    [IrreducibleSpace X] : ∃ d : ℕ, RelativeDimension sX d := by
+    [IrreducibleSpace X] : ∃ d : ℕ, AlgebraicGeometry.RelativeDimension sX d := by
   obtain ⟨x⟩ := (IrreducibleSpace.toNonempty : Nonempty X)
   obtain ⟨d, hd⟩ := (isClopenDecomposition_dimPart sX).exists_mem x
   refine ⟨d, (relativeDimension_iff_forall_mem_dimPart sX d).2 fun y ↦ ?_⟩
@@ -180,10 +180,10 @@ section OverExtension
 
 variable {k' : Type u} [Field k'] [Algebra k k'] [FiniteDimensional k k']
   [Algebra.IsSeparable k k'] {X : Scheme.{u}} (p : X ⟶ (fieldChowSituation k').S) [Smooth p]
-  (hp : IsProjectiveMorphism p)
+  (hp : AlgebraicGeometry.IsProjectiveMorphism p)
 
 /-- A scheme of relative dimension `d` over `k'` has relative dimension `d` over `k`. -/
-theorem isNonemptyEquidimensional_ofOverField [Nonempty X] {d : ℕ} (hd : RelativeDimension p d) :
+theorem isNonemptyEquidimensional_ofOverField [Nonempty X] {d : ℕ} (hd : AlgebraicGeometry.RelativeDimension p d) :
     IsNonemptyEquidimensional (ofOverField (k := k) p hp) d where
   nonempty := ‹_›
   relativeDimension := by
@@ -232,7 +232,7 @@ theorem exists_finiteSeparable_algHom_algHom (K₀ L₁ L₂ : Type u) [Field K�
 /-- A `k'`-embedding `κ(z) ⟶ K` of the residue field at a point `z` of a scheme over `k'` gives a
 `K`-valued point `Spec K ⟶ Spec κ(z) ⟶ X` lying over `Spec K ⟶ Spec k'`. -/
 theorem specMap_comp_fromSpecResidueField_comp {k' : Type u} [Field k'] {X : Scheme.{u}}
-    (p : X ⟶ Spec (.of k')) [Smooth p] (hp : IsProjectiveMorphism p) (z : X) {K : Type u}
+    (p : X ⟶ Spec (.of k')) [Smooth p] (hp : AlgebraicGeometry.IsProjectiveMorphism p) (z : X) {K : Type u}
     [Field K] [Algebra k' K] (σ : X.residueField z →+* K)
     (hσ : σ.comp ((Scheme.ΓSpecIso (.of k')).inv ≫ p.appTop ≫ X.Γevaluation z).hom =
       algebraMap k' K) :
@@ -255,7 +255,7 @@ private theorem residueDegree_genericPoint_ne_zero {k' K : Type u} [Field k'] [F
     rw [show ({genericPoint (Spec (.of K))} : Set (Spec (.of K))) = Set.univ from
       Set.eq_univ_of_forall fun z ↦ Subsingleton.elim z _]
     exact isClosed_univ
-  exact residueDegree_ne_zero_of_finite k' g _ (residueField_finite_of_closed_point k' g _ hcl)
+  exact residueDegree_ne_zero_of_finite k' g _ (AlgebraicGeometry.residueField_finite_of_closed_point k' g _ hcl)
 
 namespace WeilData
 
@@ -266,8 +266,8 @@ variable {k' : Type u} [Field k'] [Algebra k k'] [FiniteDimensional k k']
 /-- **The rational-point step of Stacks 0FHV, in the dimension of `X`.** -/
 theorem cycleClass_rationalPointClass_eq_of_relativeDimension [CharZero F]
     (hA : W.PoincareDuality) (hB : W.Kunneth) (hC : W.CycleClassAxiom hA.perfectPairing)
-    {X : Scheme.{u}} (p : X ⟶ (fieldChowSituation k').S) [Smooth p] [GeometricallyIrreducible p]
-    (hp : IsProjectiveMorphism p) {d : ℕ} (hd : RelativeDimension p d)
+    {X : Scheme.{u}} (p : X ⟶ (fieldChowSituation k').S) [Smooth p] [AlgebraicGeometry.GeometricallyIrreducible p]
+    (hp : AlgebraicGeometry.IsProjectiveMorphism p) {d : ℕ} (hd : AlgebraicGeometry.RelativeDimension p d)
     (x x' : (fieldChowSituation k').S ⟶ X) (hx : x ≫ p = 𝟙 _) (hx' : x' ≫ p = 𝟙 _) :
     W.cycleClass (ofOverField p hp) d (rationalPointClass p hp x hx d) =
       W.cycleClass (ofOverField p hp) d (rationalPointClass p hp x' hx' d) := by
@@ -293,7 +293,7 @@ theorem cycleClass_rationalPointClass_eq_of_relativeDimension [CharZero F]
   have := etale_of_isSeparable (k := k) K
   let g := (fieldExtensionBaseChangeSituation k' K).g
   let pK := pullback.snd p g
-  have hpKproj : IsProjectiveMorphism pK := hp.baseChange _
+  have hpKproj : AlgebraicGeometry.IsProjectiveMorphism pK := hp.baseChange _
   let y : (fieldChowSituation K).S ⟶ Limits.pullback p g :=
     pullback.lift (g ≫ x) (𝟙 _) (by rw [Category.assoc, hx, Category.comp_id, Category.id_comp])
   let y' : (fieldChowSituation K).S ⟶ Limits.pullback p g :=
@@ -376,8 +376,8 @@ same cycle class; by (C)(b) along the projection `X_K ⟶ X`, which carries the 
 point to `[K : k']` times the class of its image, `γ(x) = γ(x')`. -/
 theorem cycleClass_rationalPointClass_eq [CharZero F]
     (hA : W.PoincareDuality) (hB : W.Kunneth) (hC : W.CycleClassAxiom hA.perfectPairing)
-    {X : Scheme.{u}} (p : X ⟶ (fieldChowSituation k').S) [Smooth p] [GeometricallyIrreducible p]
-    (hp : IsProjectiveMorphism p) (x x' : (fieldChowSituation k').S ⟶ X) (hx : x ≫ p = 𝟙 _)
+    {X : Scheme.{u}} (p : X ⟶ (fieldChowSituation k').S) [Smooth p] [AlgebraicGeometry.GeometricallyIrreducible p]
+    (hp : AlgebraicGeometry.IsProjectiveMorphism p) (x x' : (fieldChowSituation k').S ⟶ X) (hx : x ≫ p = 𝟙 _)
     (hx' : x' ≫ p = 𝟙 _) :
     (fun i : ℤ ↦ W.cycleClass (ofOverField p hp) i (rationalPointClass p hp x hx i)) =
       fun i : ℤ ↦ W.cycleClass (ofOverField p hp) i (rationalPointClass p hp x' hx' i) := by
@@ -412,8 +412,8 @@ classes agree by the rational-point step, and the projection `X_K ⟶ X` carries
 `[K : κ(xᵢ)] [xᵢ]`, so (C)(b) gives `[K : κ(x₀)] γ([x₀]) = [K : κ(x₁)] γ([x₁])`. -/
 theorem residueDegree_smul_cycleClass_closedPointClass [CharZero F]
     (hA : W.PoincareDuality) (hB : W.Kunneth) (hC : W.CycleClassAxiom hA.perfectPairing)
-    {X : Scheme.{u}} (p : X ⟶ (fieldChowSituation k').S) [Smooth p] [GeometricallyIrreducible p]
-    (hp : IsProjectiveMorphism p) {d : ℕ} (hd : RelativeDimension p d) {x₀ x₁ : X}
+    {X : Scheme.{u}} (p : X ⟶ (fieldChowSituation k').S) [Smooth p] [AlgebraicGeometry.GeometricallyIrreducible p]
+    (hp : AlgebraicGeometry.IsProjectiveMorphism p) {d : ℕ} (hd : AlgebraicGeometry.RelativeDimension p d) {x₀ x₁ : X}
     (h₀ : IsClosed ({x₀} : Set X)) (h₁ : IsClosed ({x₁} : Set X))
     (hs₀ : HasSeparableResidueField k' p x₀) (hs₁ : HasSeparableResidueField k' p x₁) :
     (p.residueDegree x₁ : ℤ) • W.cycleClass (ofOverField p hp) d (closedPointClass p hp h₀ d) =
@@ -423,8 +423,8 @@ theorem residueDegree_smul_cycleClass_closedPointClass [CharZero F]
     ((Scheme.ΓSpecIso (.of k')).inv ≫ p.appTop ≫ X.Γevaluation x₀).hom.toAlgebra
   let : Algebra k' (X.residueField x₁) :=
     ((Scheme.ΓSpecIso (.of k')).inv ≫ p.appTop ≫ X.Γevaluation x₁).hom.toAlgebra
-  have : Module.Finite k' (X.residueField x₀) := residueField_finite_of_closed_point k' p x₀ h₀
-  have : Module.Finite k' (X.residueField x₁) := residueField_finite_of_closed_point k' p x₁ h₁
+  have : Module.Finite k' (X.residueField x₀) := AlgebraicGeometry.residueField_finite_of_closed_point k' p x₀ h₀
+  have : Module.Finite k' (X.residueField x₁) := AlgebraicGeometry.residueField_finite_of_closed_point k' p x₁ h₁
   have : Algebra.IsSeparable k' (X.residueField x₀) := hs₀
   have : Algebra.IsSeparable k' (X.residueField x₁) := hs₁
   obtain ⟨K, _, _, _, _, ⟨σ₀⟩, ⟨σ₁⟩⟩ :=
@@ -438,8 +438,8 @@ theorem residueDegree_smul_cycleClass_closedPointClass [CharZero F]
   have : Subsingleton (Spec (.of K)) := inferInstanceAs (Subsingleton (PrimeSpectrum K))
   let g := (fieldExtensionBaseChangeSituation k' K).g
   let pK := pullback.snd p g
-  have hpKproj : IsProjectiveMorphism pK := hp.baseChange _
-  have hdK : RelativeDimension pK d := hd.of_isPullback (IsPullback.of_hasPullback p g)
+  have hpKproj : AlgebraicGeometry.IsProjectiveMorphism pK := hp.baseChange _
+  have hdK : AlgebraicGeometry.RelativeDimension pK d := hd.of_isPullback (IsPullback.of_hasPullback p g)
   -- the `K`-rational points over `x₀` and `x₁`
   have hlift : ∀ (z : X) (σ : X.residueField z →+* K),
       σ.comp ((Scheme.ΓSpecIso (.of k')).inv ≫ p.appTop ≫ X.Γevaluation z).hom = algebraMap k' K →
@@ -552,10 +552,10 @@ rational-point step (Stacks 0FH7, Stacks 0FHU, (C)(b)) and (C)(b) along `X_K ⟶
   axioms (A), (B), (C) over the actual category of smooth projective k-schemes"]
 theorem exists_cycleClass_comp_eq_comp_chowDegree [CharZero F]
     (hA : W.PoincareDuality) (hB : W.Kunneth) (hC : W.CycleClassAxiom hA.perfectPairing)
-    {X : Scheme.{u}} (p : X ⟶ (fieldChowSituation k').S) [Smooth p] [GeometricallyIrreducible p]
-    (hp : IsProjectiveMorphism p) {d : ℕ} (hd : topologicalKrullDim X = d)
+    {X : Scheme.{u}} (p : X ⟶ (fieldChowSituation k').S) [Smooth p] [AlgebraicGeometry.GeometricallyIrreducible p]
+    (hp : AlgebraicGeometry.IsProjectiveMorphism p) {d : ℕ} (hd : topologicalKrullDim X = d)
     (s : (fieldChowSituation k').S) :
-    haveI := isProper_of_isProjectiveMorphism p hp
+    haveI := AlgebraicGeometry.isProper_of_isProjectiveMorphism p hp
     haveI : LocallyOfFiniteType
         (show (ofOverField (k := k) p hp).obj.left ⟶ (fieldChowSituation k').S from p) :=
       inferInstanceAs (LocallyOfFiniteType p)
@@ -564,7 +564,7 @@ theorem exists_cycleClass_comp_eq_comp_chowDegree [CharZero F]
           (zeroCycleToCodimensionOfExtension (ofOverField p hp) p rfl d) =
         φ.comp (chowDegree (fieldChowSituation k') (fieldChowSituation_dimensionFunction k') p
           s) := by
-  have := isProper_of_isProjectiveMorphism p hp
+  have := AlgebraicGeometry.isProper_of_isProjectiveMorphism p hp
   have : LocallyOfFiniteType
       (show (ofOverField (k := k) p hp).obj.left ⟶ (fieldChowSituation k').S from p) :=
     inferInstanceAs (LocallyOfFiniteType p)
@@ -573,7 +573,7 @@ theorem exists_cycleClass_comp_eq_comp_chowDegree [CharZero F]
   have : Nonempty X := IrreducibleSpace.toNonempty
   obtain ⟨r, hr⟩ := exists_relativeDimension_of_irreducibleSpace p
   obtain rfl : d = r := by
-    have h := topologicalKrullDim_eq_of_relativeDimension (d := r) p hr
+    have h := AlgebraicGeometry.topologicalKrullDim_eq_of_relativeDimension (d := r) p hr
     rw [hd] at h
     exact_mod_cast h
   -- the class and the degree of a closed point
@@ -655,7 +655,7 @@ theorem exists_cycleClass_comp_eq_comp_chowDegree [CharZero F]
   by_cases hex : ∃ x : X, IsClosed ({x} : Set X) ∧ HasSeparableResidueField k' p x
   · obtain ⟨x₁, h₁, hs₁⟩ := hex
     have ha₁ : (p.residueDegree x₁ : F) ≠ 0 := Nat.cast_ne_zero.mpr
-      (residueDegree_ne_zero_of_finite k' p x₁ (residueField_finite_of_closed_point k' p x₁ h₁))
+      (residueDegree_ne_zero_of_finite k' p x₁ (AlgebraicGeometry.residueField_finite_of_closed_point k' p x₁ h₁))
     refine ⟨zmultiplesHom _ ((p.residueDegree x₁ : F)⁻¹ •
       W.cycleClass (ofOverField p hp) d (closedPointClass p hp h₁ d)), hfac _ ?_⟩
     intro x hx hsx

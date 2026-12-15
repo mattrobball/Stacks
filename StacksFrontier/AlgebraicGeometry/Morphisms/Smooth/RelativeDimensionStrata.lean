@@ -17,17 +17,19 @@ are Cohen–Macaulay) are those on which `g` is smooth of relative dimension `d`
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {P Y : Scheme.{u}} (g : P ⟶ Y) [Smooth g]
+variable {P Y : AlgebraicGeometry.Scheme.{u}} (g : P ⟶ Y) [AlgebraicGeometry.Smooth g]
 
 /-- **A smooth morphism is smooth of relative dimension `d` on its `d`-dimensional locus.** -/
 theorem smoothOfRelativeDimension_relativeDimensionOpen (d : ℕ) :
-    SmoothOfRelativeDimension d
+    AlgebraicGeometry.SmoothOfRelativeDimension d
       ((relativeDimensionOpen g (isCohenMacaulay_fiber_of_smooth g) d).ι ≫ g) := by
   refine Stacks.Smooth.smoothOfRelativeDimension_of_fiberDimensionAt_eq _ d fun x => ?_
   rw [fiberDimensionAt_eq_of_open_square
@@ -39,3 +41,4 @@ theorem smoothOfRelativeDimension_relativeDimensionOpen (d : ℕ) :
     ((mem_relativeDimensionOpen g (isCohenMacaulay_fiber_of_smooth g) d x.val).1 x.property)
 
 end AlgebraicGeometry
+end Stacks

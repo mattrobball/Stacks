@@ -61,9 +61,10 @@ with the derived-completion unit they give the local duality map
 * [Stacks Project, Tag 0G3E](https://stacks.math.columbia.edu/tag/0G3E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -261,7 +262,7 @@ private noncomputable def homologyDerivedHomLinearEquiv {A : Type u} [CommRing A
 
 section
 
-open HomologicalComplex
+open _root_.HomologicalComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -406,7 +407,7 @@ end
 
 section SourceLinearity
 
-open CochainComplex CategoryTheory.MonoidalCategory
+open _root_.CochainComplex _root_.CategoryTheory.MonoidalCategory
 
 variable (A : Type u) [CommRing A]
 
@@ -561,7 +562,7 @@ end SourceLinearity
 
 section InjectiveDetection
 
-open HomologicalComplex
+open _root_.HomologicalComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory C]
 
@@ -782,7 +783,7 @@ public theorem nonempty_adicCompletion_ext_linearEquiv_linearMap_localCohomology
     [Mono ι] (hι : Module.IsInjectiveHull ι) (i : ℤ) :
     Nonempty
       (AdicCompletion (IsLocalRing.maximalIdeal A)
-          (DerivedCategory.Ext K ω (-i)) ≃ₗ[A]
+          (CategoryTheory.DerivedCategory.Ext K ω (-i)) ≃ₗ[A]
         ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).obj
             ((derivedPowerTorsionProperty A (IsLocalRing.maximalIdeal A)
                 (IsNoetherian.noetherian _)).ι.obj
@@ -1060,3 +1061,4 @@ end ModuleLocalDuality
 end Dualizing.LocalDuality
 
 end
+end Stacks

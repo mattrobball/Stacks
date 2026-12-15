@@ -81,7 +81,7 @@ open AlgebraicGeometry AlgebraicGeometry.Scheme
 
 universe u v u₀ v₀
 
-attribute [local instance] AlgebraicGeometry.Etale.isStableUnderComposition
+attribute [local instance] Stacks.AlgebraicGeometry.Etale.isStableUnderComposition
   AlgebraicGeometry.Etale.instIsMultiplicativeScheme
 
 namespace AlgebraicGeometry.Scheme.Etale
@@ -96,12 +96,12 @@ and then base changing along `f : Y ⟶ X` is isomorphic to base changing along 
 On an object `V` of the small étale site of `U` the two sides are `V ×_X Y` and
 `V ×_U (U ×_X Y)`, and the comparison is the canonical isomorphism of the two cartesian
 squares. -/
-def smallEtaleComposeBaseChangeIso :
-    smallEtaleCompose j ⋙ Stacks.EtaleCohomology.smallEtaleBaseChange f ≅
+def _root_.Stacks.AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeIso :
+    Stacks.AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j ⋙ Stacks.EtaleCohomology.smallEtaleBaseChange f ≅
       Stacks.EtaleCohomology.smallEtaleBaseChange (pullback.fst j f) ⋙
-        smallEtaleCompose (pullback.snd j f) := by
+        Stacks.AlgebraicGeometry.Scheme.Etale.smallEtaleCompose (pullback.snd j f) := by
   apply Functor.fullyFaithfulCancelRight (Scheme.Etale.forget Y)
-  calc (smallEtaleCompose j ⋙ Stacks.EtaleCohomology.smallEtaleBaseChange f) ⋙
+  calc (Stacks.AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j ⋙ Stacks.EtaleCohomology.smallEtaleBaseChange f) ⋙
         Scheme.Etale.forget Y
       = Scheme.Etale.forget U ⋙
           (CategoryTheory.Over.map j ⋙ CategoryTheory.Over.pullback f) := rfl
@@ -109,16 +109,16 @@ def smallEtaleComposeBaseChangeIso :
           (CategoryTheory.Over.pullback (pullback.fst j f) ⋙
             CategoryTheory.Over.map (pullback.snd j f)) :=
         Functor.isoWhiskerLeft _
-          (overPullbackBaseChangeIso (pullback.snd j f) (pullback.fst j f) f j
+          (Stacks.CategoryTheory.overPullbackBaseChangeIso (pullback.snd j f) (pullback.fst j f) f j
             (IsPullback.of_hasPullback j f).flip)
     _ = (Stacks.EtaleCohomology.smallEtaleBaseChange (pullback.fst j f) ⋙
-          smallEtaleCompose (pullback.snd j f)) ⋙ Scheme.Etale.forget Y := rfl
+          Stacks.AlgebraicGeometry.Scheme.Etale.smallEtaleCompose (pullback.snd j f)) ⋙ Scheme.Etale.forget Y := rfl
 
 end AlgebraicGeometry.Scheme.Etale
 
 namespace Stacks.EtaleCohomology
 
-open AlgebraicGeometry.Scheme.Etale
+open _root_.AlgebraicGeometry.Scheme.Etale
 
 variable {U X Y : Scheme.{u}} (j : U ⟶ X) [Etale j] (f : Y ⟶ X)
 
@@ -132,20 +132,20 @@ both sides are the direct image along a composite of continuous site functors an
 composites are identified by
 `AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeIso`. -/
 def smallEtaleRestrictionPushforwardBaseChangeIso (A : Type u₀) [Category.{v₀} A] :
-    (smallEtaleCompose (pullback.snd j f)).sheafPushforwardContinuous A
+    (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose (pullback.snd j f)).sheafPushforwardContinuous A
         (smallEtaleTopology (pullback j f)) (smallEtaleTopology Y) ⋙
       (smallEtaleBaseChange (pullback.fst j f)).sheafPushforwardContinuous A
         (smallEtaleTopology U) (smallEtaleTopology (pullback j f)) ≅
     (smallEtaleBaseChange f).sheafPushforwardContinuous A
         (smallEtaleTopology X) (smallEtaleTopology Y) ⋙
-      (smallEtaleCompose j).sheafPushforwardContinuous A
+      (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).sheafPushforwardContinuous A
         (smallEtaleTopology U) (smallEtaleTopology X) := by
-  have := Functor.isContinuous_comp (smallEtaleCompose j) (smallEtaleBaseChange f)
+  have := Functor.isContinuous_comp (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j) (smallEtaleBaseChange f)
     (smallEtaleTopology U) (smallEtaleTopology X) (smallEtaleTopology Y)
   exact Functor.sheafPushforwardContinuousComp'
-      (smallEtaleComposeBaseChangeIso j f).symm A
+      (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeIso j f).symm A
       (smallEtaleTopology U) (smallEtaleTopology (pullback j f)) (smallEtaleTopology Y) ≪≫
-    (Functor.sheafPushforwardContinuousComp (smallEtaleCompose j) (smallEtaleBaseChange f) A
+    (Functor.sheafPushforwardContinuousComp (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j) (smallEtaleBaseChange f) A
       (smallEtaleTopology U) (smallEtaleTopology X) (smallEtaleTopology Y)).symm
 
 /-- **Stacks Project, Tag 03S6** for abelian sheaves. Extension by zero of abelian étale
@@ -158,15 +158,15 @@ those two right adjoints agree by
 `Stacks.EtaleCohomology.smallEtaleRestrictionPushforwardBaseChangeIso`; the isomorphism is the
 mate of that agreement. -/
 def extensionByZeroBaseChangeIso :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (pullback j f)
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (pullback j f)
     etaleAbelianInverseImage.{u, v} (pullback.fst j f) ⋙
         extensionByZero.{u, v} (pullback.snd j f) ≅
       extensionByZero.{u, v} j ⋙ etaleAbelianInverseImage.{u, v} f :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (pullback j f)
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (pullback j f)
   Adjunction.leftAdjointCompIso
     (Functor.sheafPullbackConstruction.sheafAdjunctionContinuous
       (smallEtaleBaseChange (pullback.fst j f)) AddCommGrpCat.{max (u + 1) v}

@@ -126,11 +126,12 @@ for tag 0BD7 is withheld from all of them.
 * [Stacks Project, Tag 0BD7](https://stacks.math.columbia.edu/tag/0BD7)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
-open Algebra TensorProduct
+open _root_.Algebra _root_.TensorProduct _root_.Algebra.TensorProduct
 
 namespace Algebra.TensorProduct
 
@@ -176,6 +177,7 @@ theorem IsLocalization.baseTensorAlgEquiv_apply
   (AlgEquiv.symm_apply_eq _).mpr (one_smul R a).symm
 
 namespace Ideal
+open scoped _root_.Ideal
 
 /-- **The residue field at a prime of a localization is the residue field of its
 contraction.** The map `κ(𝔭 ∩ T) → κ(𝔭)` is always injective, and it is surjective because a
@@ -365,7 +367,7 @@ theorem not_isDomain_fiber_localizationAway_of_mem {T : Type u} [CommRing T] (t 
     exact (IsLocalization.map_units (M := Submonoid.powers t) _
       ⟨t, Submonoid.mem_powers _⟩).map _
   have hz : algebraMap T (q.Fiber (Localization.Away t)) t = 0 := by
-    rw [Algebra.TensorProduct.algebraMap_apply, algebraMap_residueField_eq_zero.2 ht,
+    rw [Algebra.TensorProduct.algebraMap_apply, _root_.Ideal.algebraMap_residueField_eq_zero.2 ht,
       TensorProduct.zero_tmul]
   exact not_isUnit_zero (hz ▸ hu)
 
@@ -394,13 +396,14 @@ theorem isDomain_fiberBot_of_isDomain_fiberBot_of_isLocalization
 end Ideal
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Every fibre ring of the map of local rings induced by a flat morphism is nonzero.** The
 map `𝒪_{Y, f x} → 𝒪_{X, x}` is faithfully flat
 (`AlgebraicGeometry.Flat.faithfullyFlat_stalkMap`), so `Ideal.Fiber 𝔭 𝒪_{X, x}` is nonzero for
 every prime `𝔭`. This is the nonvanishing input of obstruction (i) of Stacks Tag 0BD7, and it is
 surjectivity of `Spec 𝒪_{X, x} → Spec 𝒪_{Y, y}` read on rings. -/
-theorem nontrivial_fiber_stalkMap_of_flat {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] (x : X)
+theorem nontrivial_fiber_stalkMap_of_flat {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Flat f] (x : X)
     (p : Ideal (Y.presheaf.stalk (f x))) [p.IsPrime] :
     letI : Algebra (Y.presheaf.stalk (f x)) (X.presheaf.stalk x) := (f.stalkMap x).hom.toAlgebra
     Nontrivial (p.Fiber (X.presheaf.stalk x)) := by
@@ -412,3 +415,4 @@ theorem nontrivial_fiber_stalkMap_of_flat {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat
 end AlgebraicGeometry
 
 end
+end Stacks

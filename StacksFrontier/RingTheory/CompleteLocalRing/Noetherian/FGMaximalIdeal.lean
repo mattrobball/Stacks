@@ -18,6 +18,7 @@ finitely generated maximal ideal is Noetherian (`complete_local_ring_noetherian`
 
 @[expose] public section
 
+namespace Stacks
 open IsLocalRing
 
 attribute [local instance] MvPolynomial.gradedAlgebra
@@ -548,3 +549,4 @@ theorem complete_local_ring_noetherian
   intro J
   obtain ⟨r, a, d, hstep⟩ := leadingTerm_data_exists R hfg J
   exact ideal_fg_of_adicComplete R hcomplete hstep
+end Stacks

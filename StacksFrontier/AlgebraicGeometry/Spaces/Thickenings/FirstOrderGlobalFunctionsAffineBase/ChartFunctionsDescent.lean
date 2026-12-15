@@ -23,15 +23,17 @@ every chart; the kernel pair is what makes the pulled back function match on the
   descended compatible family, characterized by its pullbacks along lifts through `w`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.FirstOrderGlobalFunctions
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {W R : BigFppfOver B S hS}
   {w : yoneda.obj W ⟶ U} {s t : R ⟶ W}
 
@@ -39,11 +41,11 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 to the same function.**  The pair factors through the kernel pair `R`. -/
 theorem gamma_eq_of_comp_eq (hR : IsPullback (yoneda.map s) (yoneda.map t) w w)
     (a : Γ((BigFppfOver.toScheme B S hS).obj W, ⊤))
-    (ha : (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map s).op).hom a =
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map t).op).hom a)
+    (ha : (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map s).op).hom a =
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map t).op).hom a)
     {Z : BigFppfOver B S hS} (g₁ g₂ : Z ⟶ W) (h : yoneda.map g₁ ≫ w = yoneda.map g₂ ≫ w) :
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g₁).op).hom a =
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g₂).op).hom a := by
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g₁).op).hom a =
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g₂).op).hom a := by
   obtain ⟨z, hz⟩ := Yoneda.fullyFaithful.map_surjective (hR.lift (yoneda.map g₁) (yoneda.map g₂) h)
   have h₁ : z ≫ s = g₁ := yoneda.map_injective (by
     rw [Functor.map_comp, hz, hR.lift_fst])
@@ -57,20 +59,20 @@ def IsDescent (a : Γ((BigFppfOver.toScheme B S hS).obj W, ⊤)) (j : Costructur
     (v : Γ((BigFppfOver.toScheme B S hS).obj j.left, ⊤)) : Prop :=
   ∀ ⦃Z : BigFppfOver B S hS⦄ (φ : Z ⟶ j.left) (ψ : Z ⟶ W),
     yoneda.map ψ ≫ w = yoneda.map φ ≫ j.hom →
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map φ).op).hom v =
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map ψ).op).hom a
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map φ).op).hom v =
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map ψ).op).hom a
 
-variable (hwE : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+variable (hwE : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf w)
-  (hwS : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  (hwS : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf w)
 include hwE hwS
 
 /-- **The descended function on a chart exists and is unique.** -/
 theorem existsUnique_isDescent (hR : IsPullback (yoneda.map s) (yoneda.map t) w w)
     (a : Γ((BigFppfOver.toScheme B S hS).obj W, ⊤))
-    (ha : (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map s).op).hom a =
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map t).op).hom a)
+    (ha : (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map s).op).hom a =
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map t).op).hom a)
     (j : CostructuredArrow yoneda U) :
     ∃! v, IsDescent (w := w) a j v := by
   classical
@@ -82,8 +84,8 @@ theorem existsUnique_isDescent (hR : IsPullback (yoneda.map s) (yoneda.map t) w 
   let _ : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS) :=
     comp_preservesLimitsOfShape _ _
   obtain ⟨P, α, p, hpb⟩ := hwE.1 j.hom
-  have hαE : Etale (F.map α) := hwE.2 j.hom p α hpb
-  have hαS : Surjective (F.map α) := hwS.2 j.hom p α hpb
+  have hαE : AlgebraicGeometry.Etale (F.map α) := hwE.2 j.hom p α hpb
+  have hαS : AlgebraicGeometry.Surjective (F.map α) := hwS.2 j.hom p α hpb
   obtain ⟨pHom, rfl⟩ := Yoneda.fullyFaithful.map_surjective p
   -- the square `hpb` expressed on the level of morphisms of charts
   have key : ∀ {Z : BigFppfOver B S hS} (x : Z ⟶ P),
@@ -91,15 +93,15 @@ theorem existsUnique_isDescent (hR : IsPullback (yoneda.map s) (yoneda.map t) w 
     simp [hpb.w]
   -- the descended value along the base change of the chart
   obtain ⟨v, hv, -⟩ := existsUnique_gamma_of_etale_surjection B S hS α hαS hαE
-    ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map pHom).op).hom a)
+    ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map pHom).op).hom a)
     (by
       intro Z g₁ g₂ h
       rw [gamma_map_comp, gamma_map_comp, ← Functor.map_comp, ← Functor.map_comp]
       exact gamma_eq_of_comp_eq hR a ha _ _ (by rw [key, key, h]))
   -- any function with the descent property restricts along `α` to `pHom^* a`
   have hchar : ∀ v', IsDescent (w := w) a j v' →
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map α).op).hom v' =
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map pHom).op).hom a := fun v' hv' =>
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map α).op).hom v' =
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map pHom).op).hom a := fun v' hv' =>
     hv' α pHom hpb.w
   refine ⟨v, ?_, fun v' hv' => gamma_injective_of_etale_surjection B S hS α hαS hαE
     ((hchar v' hv').trans hv.symm)⟩
@@ -110,8 +112,8 @@ theorem existsUnique_isDescent (hR : IsPullback (yoneda.map s) (yoneda.map t) w 
   have hsq : IsPullback (F.map qZ) (F.map qP) (F.map φ) (F.map α) :=
     (IsPullback.of_hasPullback φ α).map F
   have hcond : qZ ≫ φ = qP ≫ α := pullback.condition
-  have hqE : Etale (F.map qZ) := MorphismProperty.of_isPullback hsq.flip hαE
-  have hqS : Surjective (F.map qZ) := MorphismProperty.of_isPullback hsq.flip hαS
+  have hqE : AlgebraicGeometry.Etale (F.map qZ) := MorphismProperty.of_isPullback hsq.flip hαE
+  have hqS : AlgebraicGeometry.Surjective (F.map qZ) := MorphismProperty.of_isPullback hsq.flip hαS
   refine gamma_injective_of_etale_surjection B S hS qZ hqS hqE ?_
   rw [gamma_map_comp, gamma_map_comp, ← Functor.map_comp, ← Functor.map_comp,
     hcond, Functor.map_comp, ← gamma_map_comp, hv, gamma_map_comp,
@@ -125,8 +127,8 @@ family on all scheme charts.**  Its value on a chart `j` pulls back along any `�
 lifting through `w` by `ψ : Z ⟶ W` to `ψ^*a`. -/
 theorem exists_chartFunctions_of_kernelPair (hR : IsPullback (yoneda.map s) (yoneda.map t) w w)
     (a : Γ((BigFppfOver.toScheme B S hS).obj W, ⊤))
-    (ha : (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map s).op).hom a =
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map t).op).hom a) :
+    (ha : (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map s).op).hom a =
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map t).op).hom a) :
     ∃ e : chartFunctions B S hS U, ∀ j : CostructuredArrow yoneda U,
       IsDescent (w := w) a j (e.val (op j)) := by
   classical
@@ -138,8 +140,8 @@ theorem exists_chartFunctions_of_kernelPair (hR : IsPullback (yoneda.map s) (yon
   intro j k f
   refine (existsUnique_isDescent hwE hwS hR a ha k.unop).unique ?_ (hval k.unop)
   intro Z φ ψ hψ
-  change (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map φ).op).hom
-    ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map f.unop.left).op).hom (val j)) = _
+  change (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map φ).op).hom
+    ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map f.unop.left).op).hom (val j)) = _
   rw [gamma_map_comp, ← Functor.map_comp]
   refine hval j.unop _ ψ ?_
   rw [hψ, Functor.map_comp, Category.assoc, CostructuredArrow.w]
@@ -147,3 +149,4 @@ theorem exists_chartFunctions_of_kernelPair (hR : IsPullback (yoneda.map s) (yon
 end AlgebraicGeometry.Space.FirstOrderGlobalFunctions
 
 end
+end Stacks

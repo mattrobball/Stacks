@@ -97,15 +97,17 @@ only that the condition passes to the reduction of an object of the site.
 * [Stacks Project, Tag 0AJ5](https://stacks.math.columbia.edu/tag/0AJ5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The intersection condition in the value universe of the formal algebraic spaces -/
 
@@ -123,7 +125,7 @@ representing the fibre product `U ×_X V` has quasi-compact underlying scheme.
 
 Clause (2) of Stacks 0AJ5 is this with `P` quasi-compactness of the underlying scheme and
 clause (3) is this with `P` affineness of it. -/
-abbrev HasQuasiCompactIntersectionsULift (P : Scheme.{u} → Prop)
+abbrev HasQuasiCompactIntersectionsULift (P : AlgebraicGeometry.Scheme.{u} → Prop)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)) : Prop :=
   ∀ (U V Q : BigFppfOver B S hS)
     (a : (uliftYoneda.{u + 1}).obj U ⟶ X) (b : (uliftYoneda.{u + 1}).obj V ⟶ X)
@@ -137,7 +139,7 @@ abbrev HasQuasiCompactIntersectionsULift (P : Scheme.{u} → Prop)
 stays cartesian after composing both its legs with a monomorphism, so a representing object of
 a fibre product over the source of the monomorphism represents the fibre product over its
 target. -/
-theorem hasQuasiCompactIntersectionsULift_of_mono (P : Scheme.{u} → Prop)
+theorem hasQuasiCompactIntersectionsULift_of_mono (P : AlgebraicGeometry.Scheme.{u} → Prop)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)} (m : F ⟶ G) [Mono m]
     (h : HasQuasiCompactIntersectionsULift B S hS P G) :
     HasQuasiCompactIntersectionsULift B S hS P F := fun U V Q a b p q hU hV sq ↦
@@ -160,7 +162,7 @@ site of `S` is the intersection condition of Stacks 0AHR for that presheaf: the 
 of presheaves is fully faithful and preserves fibre products, and it carries the Yoneda
 embedding to the universe-lifted one, so the cartesian squares the two conditions quantify over
 correspond. -/
-theorem hasQuasiCompactIntersectionsULift_comp_uliftFunctor_iff (P : Scheme.{u} → Prop)
+theorem hasQuasiCompactIntersectionsULift_comp_uliftFunctor_iff (P : AlgebraicGeometry.Scheme.{u} → Prop)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
     HasQuasiCompactIntersectionsULift B S hS P (F ⋙ uliftFunctor.{u + 1}) ↔
       Space.HasQuasiCompactIntersections B S hS P F := by
@@ -196,7 +198,7 @@ of the reductions over the reduction of the space is the fibre product over the 
 because the inclusion of a reduction is a monomorphism, and that fibre product maps to the
 original one by a composition of two base changes of the thickenings `U_red ⟶ U` and
 `V_red ⟶ V`, hence by a thickening, which does not change quasi-compactness. -/
-theorem hasQuasiCompactIntersectionsULift_of_isReduction (P : Scheme.{u} → Prop)
+theorem hasQuasiCompactIntersectionsULift_of_isReduction (P : AlgebraicGeometry.Scheme.{u} → Prop)
     (hPred : ∀ T : BigFppfOver B S hS, P ((BigFppfOver.toScheme B S hS).obj T) →
       P ((BigFppfOver.toScheme B S hS).obj (siteReduction B S hS T)))
     {X Xr : FppfSheaf B S hS} {i : Xr ⟶ X} (hi : IsReduction B S hS X Xr i)
@@ -244,17 +246,17 @@ theorem exists_comp_uliftFunctor_iso_of_isReduction {X Xr : FppfSheaf B S hS} {i
       IsAlgebraicSpace B S hS Xred ∧ Nonempty (Xred ⋙ uliftFunctor.{u + 1} ≅ Xr.obj) :=
   Space.exists_comp_uliftFunctor_iso_of_isAlgebraicSpaceULift B S hS hi.algebraic
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- The reduction of a quasi-compact object of the big fppf site of `S` is quasi-compact: a
 closed immersion is a quasi-compact morphism. -/
 theorem compactSpace_toScheme_obj_siteReduction (T : BigFppfOver B S hS)
     (hT : CompactSpace ((BigFppfOver.toScheme B S hS).obj T : Type u)) :
     CompactSpace ((BigFppfOver.toScheme B S hS).obj (siteReduction B S hS T) : Type u) := by
-  have _ : IsClosedImmersion
+  have _ : AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map (siteReductionMap B S hS T)) :=
     (isThickening_toScheme_map_siteReductionMap B S hS T).1
-  exact QuasiCompact.compactSpace_of_compactSpace
+  exact AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace
     ((BigFppfOver.toScheme B S hS).map (siteReductionMap B S hS T))
 
 /-- **Stacks 0AJ5.** Let `X` be a formal algebraic space over `S` and let `i : X_red ⟶ X` be a
@@ -286,8 +288,8 @@ theorem isAbsolutelyQuasiSeparated_reduction_tfae
     List.TFAE
       [ Space.IsAbsolutelyQuasiSeparated B S hS hZ Xred,
         HasQuasiCompactIntersectionsULift B S hS
-          (fun Z : Scheme.{u} ↦ CompactSpace (Z : Type u)) X.obj,
-        HasQuasiCompactIntersectionsULift B S hS (fun Z : Scheme.{u} ↦ IsAffine Z) X.obj ] := by
+          (fun Z : AlgebraicGeometry.Scheme.{u} ↦ CompactSpace (Z : Type u)) X.obj,
+        HasQuasiCompactIntersectionsULift B S hS (fun Z : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsAffine Z) X.obj ] := by
   have _ : Mono i.hom :=
     mono_of_isRepresentableThickeningULift B S hS hi.isRepresentableThickening
   have halg : IsAlgebraicSpace B S hS Xred :=
@@ -301,7 +303,7 @@ theorem isAbsolutelyQuasiSeparated_reduction_tfae
         ((hasQuasiCompactIntersectionsULift_comp_uliftFunctor_iff B S hS _ Xred).mpr
           ((h0AHR.out 1 2).mp hqs)))
   tfae_have 2 → 3 := fun h U V Q a b p q _ _ sq ↦
-    h U V Q a b p q (Scheme.compactSpace_of_isAffine _) (Scheme.compactSpace_of_isAffine _) sq
+    h U V Q a b p q (AlgebraicGeometry.Scheme.compactSpace_of_isAffine _) (AlgebraicGeometry.Scheme.compactSpace_of_isAffine _) sq
   tfae_have 3 → 1 := fun h ↦
     (h0AHR.out 1 3).mpr
       ((hasQuasiCompactIntersectionsULift_comp_uliftFunctor_iff B S hS _ Xred).mp
@@ -312,3 +314,4 @@ theorem isAbsolutelyQuasiSeparated_reduction_tfae
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

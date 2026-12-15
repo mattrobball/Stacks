@@ -99,14 +99,14 @@ open Stacks.SheafOfModules
 
 section Iso
 
-variable (X : RingedSite.{u, v, w})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w})
   [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{w}]
   [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
 
 /-- **Perfectness of a complex is invariant under isomorphism**: a quasi-isomorphism from a
 strictly perfect complex to the restriction of one complex, followed by the restriction of an
 isomorphism, is one to the restriction of the other. -/
-theorem isPerfectComplex_of_iso
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isPerfectComplex_of_iso
     {E E' : CochainComplex (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ}
     (eE : E ≅ E') (hE : X.IsPerfectComplex E) : X.IsPerfectComplex E' := by
   intro U
@@ -121,7 +121,7 @@ end Iso
 
 section Reindex
 
-variable (X : RingedSite.{u, v, w}) {C' : Type u} [Category.{v} C'] (J' : GrothendieckTopology C')
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}) {C' : Type u} [Category.{v} C'] (J' : GrothendieckTopology C')
   (e : C' ≌ X.C) [e.functor.IsContinuous J' X.J] [e.inverse.IsContinuous X.J J']
   [e.inverse.IsDenseSubsite X.J J']
   [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{w}]
@@ -132,7 +132,7 @@ variable (X : RingedSite.{u, v, w}) {C' : Type u} [Category.{v} C'] (J' : Grothe
 /-- **A strictly perfect local model over an object of the reindexed ringed site** is one over
 its image: the restriction of the reindexing to `V` is the reindexing, along the localized
 equivalence, of the restriction to `e.functor.obj V`. -/
-theorem hasStrictlyPerfectQuasiIso_reindex_iff
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.hasStrictlyPerfectQuasiIso_reindex_iff
     (K : CochainComplex (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
     (V : C') :
     (X.reindex J' e).HasStrictlyPerfectQuasiIso
@@ -147,7 +147,7 @@ theorem hasStrictlyPerfectQuasiIso_reindex_iff
 /-- **Perfectness of a complex is invariant under an equivalence of ringed sites** (Stacks 08G5).
 A complex of `O`-modules on `X` is perfect exactly when its reindexing along an equivalence of
 sites `e : C' ≌ X.C` is perfect on the reindexed ringed site. -/
-theorem isPerfectComplex_reindex_iff
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isPerfectComplex_reindex_iff
     (K : CochainComplex (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) :
     (X.reindex J' e).IsPerfectComplex
         (((reindexEquivalence.{w, w} (J' := J') e
@@ -163,14 +163,14 @@ theorem isPerfectComplex_reindex_iff
     · rintro W g ⟨W', a, f', hf', -⟩
       exact X.hasStrictlyPerfectQuasiIso_of_hom K
         ((e.counitIso.app W).inv ≫ e.functor.map a)
-        ((hasStrictlyPerfectQuasiIso_reindex_iff X J' e K W').1 (hdata' f' hf'))
+        ((Stacks.AlgebraicGeometry.RingedSite.hasStrictlyPerfectQuasiIso_reindex_iff X J' e K W').1 (hdata' f' hf'))
   · intro h U'
     obtain ⟨S, hS, hdata⟩ := h (e.functor.obj U')
     refine ⟨((Sieve.generate S).functorPullback e.functor).arrows, ?_, ?_⟩
     · rw [Sieve.generate_sieve]
       exact e.functor.cover_lift J' X.J hS
     · rintro W' g ⟨W, a, f, hf, -⟩
-      exact (hasStrictlyPerfectQuasiIso_reindex_iff X J' e K W').2
+      exact (Stacks.AlgebraicGeometry.RingedSite.hasStrictlyPerfectQuasiIso_reindex_iff X J' e K W').2
         (X.hasStrictlyPerfectQuasiIso_of_hom K a (hdata f hf))
 
 end Reindex

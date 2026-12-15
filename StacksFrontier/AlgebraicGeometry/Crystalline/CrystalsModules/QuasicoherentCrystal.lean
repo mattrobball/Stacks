@@ -96,9 +96,10 @@ implication for the small site is
 * [Stacks Project, Tag 03DE](https://stacks.math.columbia.edu/tag/03DE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
@@ -403,7 +404,7 @@ morphisms being Cartesian open immersions, so the `f`-map cocycle
   the implication (1) ⇒ (2)(a) on each of the two sites, carry this tag separately.  The converse
   (2) ⇒ (1) is a separate statement"]
 theorem isSheafCrystal_of_isQuasicoherentOnSite
-    (M : SheafOfModules.{u} (crystallineStructureSheaf S)) (hM : M.IsQuasicoherentOnSite) :
+    (M : SheafOfModules.{u} (crystallineStructureSheaf S)) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) :
     IsSheafCrystal M := by
   choose V hxV hV using exists_hasGlobalPresentation_restrictOpen M hM
   intro A B g
@@ -428,3 +429,4 @@ theorem isSheafCrystal_of_isQuasicoherentOnSite
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

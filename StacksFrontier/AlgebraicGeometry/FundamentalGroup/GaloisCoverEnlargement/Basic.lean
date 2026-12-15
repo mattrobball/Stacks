@@ -37,23 +37,25 @@ compatible Galois structure, which is the last step of the enlargement in the pr
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Restriction to a dense open of a normal locally Noetherian scheme is fully faithful** on
 finite étale covers: [Stacks, Tag 0BQG], the punctured spectra of the strict henselizations of
 the normal local rings outside the open being connected. -/
 @[sga "7 II 2.3.1" "partial"]
-theorem nonempty_fullyFaithful_finiteEtaleBaseChange_of_isNormal {X : Scheme.{u}}
-    [IsLocallyNoetherian X] [IsNormal X] (U : X.Opens) (hdense : Dense (U : Set X)) :
+theorem nonempty_fullyFaithful_finiteEtaleBaseChange_of_isNormal {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X] (U : X.Opens) (hdense : Dense (U : Set X)) :
     Nonempty (finiteEtaleBaseChange U.ι).FullyFaithful := by
   have hfinite : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite := by
     intro V hV
     have : CompactSpace V.toScheme := isCompact_iff_compactSpace.mp hV
-    have : IsNoetherian V.toScheme := ⟨⟩
+    have : AlgebraicGeometry.IsNoetherian V.toScheme := ⟨⟩
     exact TopologicalSpace.NoetherianSpace.finite_irreducibleComponents (α := V.toScheme)
   refine fullyFaithful_finiteEtaleBaseChange_of_finite_irreducibleComponents _ _ hfinite hdense ?_
   intro p hp
@@ -65,8 +67,8 @@ theorem nonempty_fullyFaithful_finiteEtaleBaseChange_of_isNormal {X : Scheme.{u}
 
 /-- **Restriction along an open immersion with dense image into a normal locally Noetherian
 scheme is fully faithful** on finite étale covers. -/
-theorem nonempty_fullyFaithful_finiteEtaleBaseChange_of_isOpenImmersion {X V : Scheme.{u}}
-    [IsLocallyNoetherian X] [IsNormal X] (j : V ⟶ X) [IsOpenImmersion j]
+theorem nonempty_fullyFaithful_finiteEtaleBaseChange_of_isOpenImmersion {X V : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X] (j : V ⟶ X) [AlgebraicGeometry.IsOpenImmersion j]
     (hdense : Dense (Set.range j)) :
     Nonempty (finiteEtaleBaseChange j).FullyFaithful := by
   obtain ⟨h⟩ := nonempty_fullyFaithful_finiteEtaleBaseChange_of_isNormal j.opensRange
@@ -79,11 +81,11 @@ theorem nonempty_fullyFaithful_finiteEtaleBaseChange_of_isOpenImmersion {X V : S
       ((finiteEtaleBaseChangeComp e.hom e.inv (𝟙 _) e.hom_inv_id.symm).symm ≪≫
         finiteEtaleBaseChangeId)).isEquivalence_functor
   exact ⟨(h.comp (Functor.FullyFaithful.ofFullyFaithful (finiteEtaleBaseChange e.hom))).ofIso
-    (finiteEtaleBaseChangeComp e.hom j.opensRange.ι j (Scheme.Hom.isoOpensRange_hom_ι j).symm).symm⟩
+    (finiteEtaleBaseChangeComp e.hom j.opensRange.ι j (AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι j).symm).symm⟩
 
 namespace Abhyankar
 
-variable {S X : Scheme.{u}} (f : X ⟶ S) [IsIntegral S]
+variable {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsIntegral S]
 
 /-- For opens `U ≤ U'` of `S` containing the generic point, the map from the generic fibre into
 `f⁻¹(U)` followed by the inclusion `f⁻¹(U) ⟶ f⁻¹(U')` is the map from the generic fibre into
@@ -92,31 +94,31 @@ variable {S X : Scheme.{u}} (f : X ⟶ S) [IsIntegral S]
 lemma genericFiberToPreimage_homOfLE {U U' : S.Opens} (hUU' : U ≤ U') (hη : genericPoint S ∈ U) :
     genericFiberToPreimage f U hη ≫ X.homOfLE (f.preimage_mono hUU') =
       genericFiberToPreimage f U' (hUU' hη) := by
-  rw [← cancel_mono (f ⁻¹ᵁ U').ι, Category.assoc, Scheme.homOfLE_ι, genericFiberToPreimage_ι,
+  rw [← cancel_mono (f ⁻¹ᵁ U').ι, Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι, genericFiberToPreimage_ι,
     genericFiberToPreimage_ι]
 
 /-- For `f` flat onto an integral scheme and `U ∋ η`, every point of `f⁻¹(U')` generizes into
 `f⁻¹(U)`. -/
-lemma exists_specializes_mem_preimage [Flat f] {U U' : S.Opens} (hUU' : U ≤ U')
+lemma exists_specializes_mem_preimage [AlgebraicGeometry.Flat f] {U U' : S.Opens} (hUU' : U ≤ U')
     (hη : genericPoint S ∈ U) (x : (f ⁻¹ᵁ U').toScheme) :
     ∃ y ∈ Set.range (X.homOfLE (f.preimage_mono hUU')), y ⤳ x := by
-  obtain ⟨x', hx'x, hfx'⟩ := Flat.generalizingMap f (genericPoint_specializes (f x.val))
+  obtain ⟨x', hx'x, hfx'⟩ := AlgebraicGeometry.Flat.generalizingMap f (genericPoint_specializes (f x.val))
   have hx'U' : x' ∈ f ⁻¹ᵁ U' := hx'x.mem_open (f ⁻¹ᵁ U').isOpen x.property
   have hx'U : x' ∈ f ⁻¹ᵁ U := by
     change f x' ∈ U
     rwa [hfx']
-  exact ⟨⟨x', hx'U'⟩, ⟨⟨x', hx'U⟩, Scheme.homOfLE_apply' _ _ _⟩,
+  exact ⟨⟨x', hx'U'⟩, ⟨⟨x', hx'U⟩, AlgebraicGeometry.Scheme.homOfLE_apply' _ _ _⟩,
     Topology.IsInducing.subtypeVal.specializes_iff.mp hx'x⟩
 
 /-- The part of a flat scheme over `f⁻¹(U')` lying over `f⁻¹(U)` is dense. -/
-lemma dense_range_fst_homOfLE [Flat f] {U U' : S.Opens} (hUU' : U ≤ U')
-    (hη : genericPoint S ∈ U) {Y : Scheme.{u}} (p : Y ⟶ (f ⁻¹ᵁ U').toScheme) [Flat p] :
+lemma dense_range_fst_homOfLE [AlgebraicGeometry.Flat f] {U U' : S.Opens} (hUU' : U ≤ U')
+    (hη : genericPoint S ∈ U) {Y : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ (f ⁻¹ᵁ U').toScheme) [AlgebraicGeometry.Flat p] :
     Dense (Set.range (pullback.fst p (X.homOfLE (f.preimage_mono hUU')))) := by
   intro y
   obtain ⟨x', ⟨x'', rfl⟩, hx'⟩ := exists_specializes_mem_preimage f hUU' hη (p y)
-  obtain ⟨y', hy'y, hpy'⟩ := Flat.generalizingMap p hx'
+  obtain ⟨y', hy'y, hpy'⟩ := AlgebraicGeometry.Flat.generalizingMap p hx'
   refine hy'y.mem_closed isClosed_closure (subset_closure ?_)
-  rw [Scheme.Pullback.range_fst]
+  rw [AlgebraicGeometry.Scheme.Pullback.range_fst]
   exact ⟨x'', hpy'.symm⟩
 
 variable {G : Type v} [Group G] [Finite G] (Z : FiniteEtaleGaloisCover (f.fiber (genericPoint S)) G)
@@ -126,7 +128,7 @@ source. If `Z` extends over `U` by the Galois cover `Y` of `f⁻¹(U)`, and `Y` 
 a finite étale cover `F` of `f⁻¹(U')` for some `U' ⊇ U`, then `Z` extends over `U'`: `F` is
 connected and carries a compatible Galois structure, because restriction from `f⁻¹(U')` to the
 dense open `f⁻¹(U)` is fully faithful. -/
-theorem galoisExtendsOver_of_extension [Flat f] [IsLocallyNoetherian X] [IsNormal X]
+theorem galoisExtendsOver_of_extension [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X]
     {U U' : S.Opens} (hUU' : U ≤ U') (hη : genericPoint S ∈ U)
     (Y : FiniteEtaleGaloisCover (f ⁻¹ᵁ U).toScheme G)
     (e : (finiteEtaleBaseChange (genericFiberToPreimage f U hη)).obj Y.obj ≅ Z.obj)
@@ -137,15 +139,15 @@ theorem galoisExtendsOver_of_extension [Flat f] [IsLocallyNoetherian X] [IsNorma
     GaloisExtendsOver f Z U' := by
   let j := X.homOfLE (f.preimage_mono hUU')
   have hj : Dense (Set.range j) := by
-    simpa [Scheme.Pullback.range_fst] using dense_range_fst_homOfLE f hUU' hη (𝟙 _)
+    simpa [AlgebraicGeometry.Scheme.Pullback.range_fst] using dense_range_fst_homOfLE f hUU' hη (𝟙 _)
   obtain ⟨hff⟩ := nonempty_fullyFaithful_finiteEtaleBaseChange_of_isOpenImmersion j hj
-  have : Etale F.hom := F.prop.2
+  have : AlgebraicGeometry.Etale F.hom := F.prop.2
   have hconn : ConnectedSpace F.left := by
     have : ConnectedSpace Y.obj.left := Y.connected
     let eL : ((finiteEtaleBaseChange j).obj F).left ≅ Y.obj.left :=
       (MorphismProperty.Over.forget finiteEtale ⊤ _ ⋙ Over.forget _).mapIso eF
     have hs : Function.Surjective eL.inv := fun y ↦
-      ⟨eL.hom y, by rw [← Scheme.Hom.comp_apply, Iso.hom_inv_id]; rfl⟩
+      ⟨eL.hom y, by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Iso.hom_inv_id]; rfl⟩
     have : ConnectedSpace ((finiteEtaleBaseChange j).obj F).left :=
       hs.connectedSpace eL.inv.continuous
     have hd : DenseRange (finiteEtaleBaseChangeProj j F) :=
@@ -166,3 +168,4 @@ theorem galoisExtendsOver_of_extension [Flat f] [IsLocallyNoetherian X] [IsNorma
 end Abhyankar
 
 end AlgebraicGeometry
+end Stacks

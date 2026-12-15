@@ -56,14 +56,14 @@ only up to the propositional equality `Stacks.Gysin.equationsClosedSet_eq_range`
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.SupportedComplexes
 
 namespace Stacks.DeRham.CohomologicalGysin
 
 universe u
 
-open DerivedCategory
+open _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance high]
@@ -77,7 +77,7 @@ local instance moduleSheavesHasDerivedCategory' (X : RingedSpace.{u, u}) :
 
 section HodgeGeneral
 
-open AlgebraicGeometry.Scheme.Hom
+open _root_.AlgebraicGeometry.Scheme.Hom
 open scoped AlgebraicGeometry
 
 variable {Z X S : Scheme.{u}}
@@ -139,40 +139,40 @@ The quasi-coherence of `Ω^p_{Z/S}` needed by [Stacks, Tag 089W] is
 def gysinHodgeFormsMap (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) (c p : ℕ)
     (hvan : ∀ j : ℤ, j < (c : ℤ) → IsZero (localCohomologySheafOfComplex X.toRingedSpace
       (Set.range i.base) i.isClosedEmbedding.isClosed_range j
-      ((singleFunctor _ (0 : ℤ)).obj (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))))
-    (γ : (Scheme.Modules.pushforward i).obj (relativeDifferentialForms (i ≫ π) (p : ℤ)) ⟶
+      ((singleFunctor _ (0 : ℤ)).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))))
+    (γ : (Scheme.Modules.pushforward i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ)) ⟶
       (modulePushforward (closedSubsetInclusion X.toRingedSpace (Set.range i.base))).obj
         (localCohomologySheafOfComplex X.toRingedSpace (Set.range i.base)
           i.isClosedEmbedding.isClosed_range (c : ℤ) ((singleFunctor _ (0 : ℤ)).obj
-            (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))))
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))))
     (q : ℕ) :
-    Hgroup Z.ringCatSheaf ⊤ q (relativeDifferentialForms (i ≫ π) (p : ℤ)) ⟶
-      Hgroup X.ringCatSheaf ⊤ (q + c) (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) :=
-  gysinHodgeMap i c (relativeDifferentialForms (i ≫ π) (p : ℤ))
-    (isQuasicoherent_relativeDifferentialForms (i ≫ π) p)
-    (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) hvan γ q
+    Hgroup Z.ringCatSheaf ⊤ q (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ)) ⟶
+      Hgroup X.ringCatSheaf ⊤ (q + c) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) :=
+  gysinHodgeMap i c (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ))
+    (AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms (i ≫ π) p)
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) hvan γ q
 
 /-- **The Gysin map of a global family of equations on Hodge cohomology is the general
 construction applied to that family's sheaf-level Gysin map**,
 `AlgebraicGeometry.Scheme.Hom.gysinMapOfFormKernel`; the two sides are definitionally equal. -/
 theorem equationGysinHodgeMap_eq (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) {c : ℕ}
     (f : Fin c → Γ(X, ⊤)) (p : ℕ)
-    [(relativeDifferentialForms π ((p : ℤ) + (c : ℤ))).IsQuasicoherent]
+    [(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))).IsQuasicoherent]
     (hcut : Stacks.Gysin.IsCutOutByEquations i f)
     (hvan : ∀ j : ℤ, j < (c : ℤ) →
       IsZero (localCohomologySheafOfComplex X.toRingedSpace
         (Stacks.Perfect.CechDerivedSupport.equationsClosedSet f)
         (Stacks.Perfect.CechDerivedSupport.isClosed_equationsClosedSet f) j
         ((singleFunctor _ (0 : ℤ)).obj
-          (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))))
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))))
     (q : ℕ) :
     equationGysinHodgeMap i π f p hcut hvan q =
       gysinHodgeMapOfClosed i (Stacks.Perfect.CechDerivedSupport.equationsClosedSet f)
         (Stacks.Perfect.CechDerivedSupport.isClosed_equationsClosedSet f) c
-        (relativeDifferentialForms (i ≫ π) (p : ℤ))
-        (isQuasicoherent_relativeDifferentialForms (i ≫ π) p) _ hvan
-        (gysinMapOfFormKernel i π f p
-          (formKernelGeneratedByEquations_of_isCutOutByEquations i π hcut p)) q :=
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ))
+        (AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms (i ≫ π) p) _ hvan
+        (AlgebraicGeometry.Scheme.Hom.gysinMapOfFormKernel i π f p
+          (AlgebraicGeometry.Scheme.Hom.formKernelGeneratedByEquations_of_isCutOutByEquations i π hcut p)) q :=
   rfl
 
 end HodgeGeneral

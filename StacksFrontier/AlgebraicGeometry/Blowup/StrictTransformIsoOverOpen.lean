@@ -33,38 +33,40 @@ transform is an isomorphism over the inverse image of `U`.
 * [Stacks Project, Tag 081S](https://stacks.math.columbia.edu/tag/081S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A base change of a morphism which is an isomorphism over an open subscheme is an isomorphism
 over the inverse image of that open. -/
-theorem isIso_pullbackSnd_morphismRestrict {X S T : Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S)
+theorem isIso_pullbackSnd_morphismRestrict {X S T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S)
     (U : S.Opens) [IsIso (f ∣_ U)] : IsIso (pullback.snd f g ∣_ (g ⁻¹ᵁ U)) := by
   have : IsIso (pullback.snd f U.ι) := by
-    rw [← pullbackRestrictIsoRestrict_hom_morphismRestrict f U]
+    rw [← AlgebraicGeometry.pullbackRestrictIsoRestrict_hom_morphismRestrict f U]
     infer_instance
   have : IsIso (pullback.snd f ((g ⁻¹ᵁ U).ι ≫ g)) := by
-    rw [← morphismRestrict_ι, ← isIso_comp_left_iff (pullbackLeftPullbackSndIso f U.ι (g ∣_ U)).hom,
+    rw [← AlgebraicGeometry.morphismRestrict_ι, ← isIso_comp_left_iff (pullbackLeftPullbackSndIso f U.ι (g ∣_ U)).hom,
       pullbackLeftPullbackSndIso_hom_snd]
     infer_instance
-  rw [← isIso_comp_left_iff (pullbackRestrictIsoRestrict (pullback.snd f g) (g ⁻¹ᵁ U)).hom,
-    pullbackRestrictIsoRestrict_hom_morphismRestrict,
+  rw [← isIso_comp_left_iff (AlgebraicGeometry.pullbackRestrictIsoRestrict (pullback.snd f g) (g ⁻¹ᵁ U)).hom,
+    AlgebraicGeometry.pullbackRestrictIsoRestrict_hom_morphismRestrict,
     ← pullbackLeftPullbackSndIso_hom_snd f g (g ⁻¹ᵁ U).ι]
   infer_instance
 
 /-- The inverse image of an open disjoint from the centre avoids the exceptional divisor. -/
-theorem preimage_le_compl_support_exceptionalIdeal {S : Scheme.{u}} (I : S.IdealSheafData)
+theorem preimage_le_compl_support_exceptionalIdeal {S : AlgebraicGeometry.Scheme.{u}} (I : S.IdealSheafData)
     {U : S.Opens} (h : Disjoint (U : Set S) (I.support : Set S)) :
     blowUpToBase I ⁻¹ᵁ U ≤ (exceptionalIdeal I).support.compl := by
   have hsupp : ((exceptionalIdeal I).support : Set (blowUp I)) =
       (blowUpToBase I).base ⁻¹' (I.support : Set S) := by
     change ((I.comap (blowUpToBase I)).support : Set (blowUp I)) = _
-    rw [Scheme.IdealSheafData.support_comap]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
     rfl
   intro y hy
   change y ∉ ((exceptionalIdeal I).support : Set (blowUp I))
@@ -73,7 +75,7 @@ theorem preimage_le_compl_support_exceptionalIdeal {S : Scheme.{u}} (I : S.Ideal
 
 /-- The inverse image in the base change of an open of the blowup disjoint from the exceptional
 divisor lies in the complement of the inverse image of the exceptional divisor. -/
-theorem preimage_le_exceptionalComplement {X S : Scheme.{u}} (f : X ⟶ S)
+theorem preimage_le_exceptionalComplement {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (I : S.IdealSheafData) {U : S.Opens}
     (h : Disjoint (U : Set S) (I.support : Set S)) :
     pullback.snd f (blowUpToBase I) ⁻¹ᵁ (blowUpToBase I ⁻¹ᵁ U) ≤
@@ -82,7 +84,7 @@ theorem preimage_le_exceptionalComplement {X S : Scheme.{u}} (f : X ⟶ S)
 
 /-- The strict transform along a `U`-admissible centre of a morphism which is an isomorphism over
 `U` is an isomorphism over the inverse image of `U`. -/
-theorem isIso_strictTransformToBlowUp_morphismRestrict {X S : Scheme.{u}} (f : X ⟶ S)
+theorem isIso_strictTransformToBlowUp_morphismRestrict {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (I : S.IdealSheafData) (U : S.Opens) [IsIso (f ∣_ U)]
     (h : Disjoint (U : Set S) (I.support : Set S)) :
     IsIso (strictTransformToBlowUp f I ∣_ (blowUpToBase I ⁻¹ᵁ U)) := by
@@ -96,39 +98,40 @@ theorem isIso_strictTransformToBlowUp_morphismRestrict {X S : Scheme.{u}} (f : X
   change IsIso (((Stacks.StrictTransform.ideal f (blowUpToBase I)
     (exceptionalIdeal I)).subschemeι ≫ pullback.snd f (blowUpToBase I)) ∣_
       (blowUpToBase I ⁻¹ᵁ U))
-  rw [morphismRestrict_comp]
+  rw [AlgebraicGeometry.morphismRestrict_comp]
   exact IsIso.comp_isIso' h1 h2
 
 /-- The strict transform of a separated morphism is separated over the blowup. -/
-theorem isSeparated_strictTransformToBlowUp {X S : Scheme.{u}} (f : X ⟶ S) [IsSeparated f]
-    (I : S.IdealSheafData) : IsSeparated (strictTransformToBlowUp f I) := by
-  change IsSeparated ((Stacks.StrictTransform.ideal f (blowUpToBase I)
+theorem isSeparated_strictTransformToBlowUp {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsSeparated f]
+    (I : S.IdealSheafData) : AlgebraicGeometry.IsSeparated (strictTransformToBlowUp f I) := by
+  change AlgebraicGeometry.IsSeparated ((Stacks.StrictTransform.ideal f (blowUpToBase I)
     (exceptionalIdeal I)).subschemeι ≫ pullback.snd f (blowUpToBase I))
   infer_instance
 
 /-- The strict transform of a morphism locally of finite type is locally of finite type over the
 blowup. -/
-theorem locallyOfFiniteType_strictTransformToBlowUp {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (I : S.IdealSheafData) :
-    LocallyOfFiniteType (strictTransformToBlowUp f I) := by
-  change LocallyOfFiniteType ((Stacks.StrictTransform.ideal f (blowUpToBase I)
+theorem locallyOfFiniteType_strictTransformToBlowUp {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (I : S.IdealSheafData) :
+    AlgebraicGeometry.LocallyOfFiniteType (strictTransformToBlowUp f I) := by
+  change AlgebraicGeometry.LocallyOfFiniteType ((Stacks.StrictTransform.ideal f (blowUpToBase I)
     (exceptionalIdeal I)).subschemeι ≫ pullback.snd f (blowUpToBase I))
   infer_instance
 
 /-- The strict transform of a quasi-compact morphism is quasi-compact over the blowup. -/
-theorem quasiCompact_strictTransformToBlowUp {X S : Scheme.{u}} (f : X ⟶ S) [QuasiCompact f]
-    (I : S.IdealSheafData) : QuasiCompact (strictTransformToBlowUp f I) := by
-  change QuasiCompact ((Stacks.StrictTransform.ideal f (blowUpToBase I)
+theorem quasiCompact_strictTransformToBlowUp {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.QuasiCompact f]
+    (I : S.IdealSheafData) : AlgebraicGeometry.QuasiCompact (strictTransformToBlowUp f I) := by
+  change AlgebraicGeometry.QuasiCompact ((Stacks.StrictTransform.ideal f (blowUpToBase I)
     (exceptionalIdeal I)).subschemeι ≫ pullback.snd f (blowUpToBase I))
   infer_instance
 
 /-- The strict transform of a quasi-separated morphism is quasi-separated over the blowup. -/
-theorem quasiSeparated_strictTransformToBlowUp {X S : Scheme.{u}} (f : X ⟶ S) [QuasiSeparated f]
-    (I : S.IdealSheafData) : QuasiSeparated (strictTransformToBlowUp f I) := by
-  change QuasiSeparated ((Stacks.StrictTransform.ideal f (blowUpToBase I)
+theorem quasiSeparated_strictTransformToBlowUp {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.QuasiSeparated f]
+    (I : S.IdealSheafData) : AlgebraicGeometry.QuasiSeparated (strictTransformToBlowUp f I) := by
+  change AlgebraicGeometry.QuasiSeparated ((Stacks.StrictTransform.ideal f (blowUpToBase I)
     (exceptionalIdeal I)).subschemeι ≫ pullback.snd f (blowUpToBase I))
   infer_instance
 
 end AlgebraicGeometry
 
 end
+end Stacks

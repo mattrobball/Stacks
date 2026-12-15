@@ -36,6 +36,7 @@ definitionally that morphism leaves the two functors to be unified under a metav
 fails.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -43,6 +44,7 @@ open CategoryTheory
 universe w v₁ v₂ u₁ u₂
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- **A ring is the free module of rank one over any isomorphic ring.**  For an isomorphism
 `i : A ≅ B` of rings, the `B`-module `B` read as an `A`-module along `i` is the `A`-module `A`,
@@ -63,6 +65,7 @@ def restrictScalarsSelfEquiv {A B : RingCat.{w}} (i : A ≅ B) :
 end ModuleCat
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 
@@ -71,17 +74,18 @@ one to the free presheaf of modules of rank one.**  Objectwise this is
 `ModuleCat.restrictScalarsSelfEquiv`, and the naturality is that of the inverse of the
 isomorphism of presheaves of rings. -/
 def restrictScalarsUnitIso {R S : Cᵒᵖ ⥤ RingCat.{w}} (φ : S ⟶ R) [IsIso φ] :
-    (restrictScalars.{w} φ).obj (unit R) ≅ unit S :=
-  isoMk (fun X ↦ (ModuleCat.restrictScalarsSelfEquiv ((asIso φ).app X)).toModuleIso)
+    (PresheafOfModules.restrictScalars.{w} φ).obj (PresheafOfModules.unit R) ≅ PresheafOfModules.unit S :=
+  PresheafOfModules.isoMk (fun X ↦ (ModuleCat.restrictScalarsSelfEquiv ((asIso φ).app X)).toModuleIso)
     (fun {_ _} f ↦ by ext x; exact congr($((asIso φ).inv.naturality f) x))
 
 /-- **The pushforward of the free presheaf of modules of rank one along an isomorphic change of
 scalars is the free presheaf of modules of rank one.** -/
 def pushforwardUnitIso {G : C ⥤ D} {R : Dᵒᵖ ⥤ RingCat.{w}} {S : Cᵒᵖ ⥤ RingCat.{w}}
     (φ : S ⟶ G.op ⋙ R) [IsIso φ] :
-    (pushforward.{w} φ).obj (unit R) ≅ unit S :=
+    (PresheafOfModules.pushforward.{w} φ).obj (PresheafOfModules.unit R) ≅ PresheafOfModules.unit S :=
   restrictScalarsUnitIso φ
 
 end PresheafOfModules
 
 end
+end Stacks

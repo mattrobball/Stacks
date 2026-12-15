@@ -30,13 +30,15 @@ characterization of the comparison maps by the traces.
 * [Stacks Project, Tag 0E5R](https://stacks.math.columbia.edu/tag/0E5R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {CX CY CX' CY' : Type*} [Category CX] [Category CY] [Category CX'] [Category CY']
   {R : CX ⥤ CY} {R' : CX' ⥤ CY'} {P : CY ⥤ CX} {P' : CY' ⥤ CX'}
@@ -125,8 +127,9 @@ theorem comparison_baseChange_unit (OY : CY) (OY' : CY') (ε : G.obj OY ⟶ OY')
 end CategoryTheory.Adjunction
 
 namespace AlgebraicGeometry.Space.PullbackComparisonData
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y X' Y' : AlgebraicSpaces B S hS} {f : X ⟶ Y} {f' : X' ⟶ Y'}
   [HasSheafify (smallEtaleRingedSite B S hS X.obj X.property).J AddCommGrpCat.{u}]
   [(smallEtaleRingedSite B S hS X.obj X.property).J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -188,3 +191,4 @@ theorem compareWithPullbackTensor_baseChange
 end AlgebraicGeometry.Space.PullbackComparisonData
 
 end
+end Stacks

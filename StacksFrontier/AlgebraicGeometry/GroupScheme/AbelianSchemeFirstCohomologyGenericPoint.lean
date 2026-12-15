@@ -90,17 +90,19 @@ the source statement and are kept so that the statement is the source's.
 * [Stacks Project, Tag 0AF9](https://stacks.math.columbia.edu/tag/0AF9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped CategoryTheory.MonObj
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The presheaf of points of a commutative group scheme over `W`, written multiplicatively. -/
-public def pointsCommGrpPresheaf {W : Scheme.{u}} (G : Over W) [GrpObj G] [IsCommMonObj G] :
+public def pointsCommGrpPresheaf {W : AlgebraicGeometry.Scheme.{u}} (G : Over W) [GrpObj G] [IsCommMonObj G] :
     (Over W)ᵒᵖ ⥤ CommGrpCat.{u} where
   obj T := CommGrpCat.of (T.unop ⟶ G)
   map φ := CommGrpCat.ofHom ((yonedaGrpObj G).map φ).hom
@@ -109,15 +111,15 @@ public def pointsCommGrpPresheaf {W : Scheme.{u}} (G : Over W) [GrpObj G] [IsCom
 
 /-- An abelian scheme over `W` is a commutative flat proper group scheme of finite presentation
 over `W` all of whose fibres are abelian varieties. -/
-public class IsAbelianScheme {W : Scheme.{u}} (G : Over W) [GrpObj G] : Prop extends
-    IsCommMonObj G, Flat G.hom, IsProper G.hom, LocallyOfFinitePresentation G.hom where
+public class IsAbelianScheme {W : AlgebraicGeometry.Scheme.{u}} (G : Over W) [GrpObj G] : Prop extends
+    IsCommMonObj G, AlgebraicGeometry.Flat G.hom, AlgebraicGeometry.IsProper G.hom, AlgebraicGeometry.LocallyOfFinitePresentation G.hom where
   /-- The fibre over a point is an abelian variety over the residue field of that point. -/
   fibre_isAbelianVariety (x : W) :
     @IsAbelianVariety (W.residueField x) _
       ((Over.pullback (W.fromSpecResidueField x)).mapGrp.obj (.mk G)).X
       ((Over.pullback (W.fromSpecResidueField x)).mapGrp.obj (.mk G)).grp
 
-variable (B : BigFppfSite.{u}) (W : Scheme.{u}) (hW : B.Contains W)
+variable (B : BigFppfSite.{u}) (W : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W)
 
 /-- The abelian presheaf of points of a commutative group scheme over `W` on the big fppf site
 over `W`. -/
@@ -161,13 +163,13 @@ public def pointsSheaf (G : Over W) [GrpObj G] [IsCommMonObj G] (hG : B.Contains
 /-- The spectrum of the function field of an irreducible `W`, as an object of the big fppf site
 over `W`. -/
 public def genericPointObj [IrreducibleSpace W]
-    (hK : B.Contains (Spec W.functionField)) : BigFppfOver B W hW :=
+    (hK : B.Contains (AlgebraicGeometry.Spec W.functionField)) : BigFppfOver B W hW :=
   Over.mk (ObjectProperty.homMk (W.fromSpecStalk (genericPoint W)) : B.obj hK ⟶ B.obj hW)
 
 /-- The canonical morphism `Spec K ⟶ W` in the big fppf site over `W`, the structure morphism
 of `Spec K` as an object over `W`. -/
 public def genericPointToBase [IrreducibleSpace W]
-    (hK : B.Contains (Spec W.functionField)) :
+    (hK : B.Contains (AlgebraicGeometry.Spec W.functionField)) :
     genericPointObj B W hW hK ⟶ Over.mk (𝟙 (B.obj hW)) :=
   Over.mkIdTerminal.from (genericPointObj B W hW hK)
 
@@ -180,9 +182,9 @@ abelian scheme `G` in `AlgebraicGeometry.isTrivial_of_nonempty_sections_genericP
 unconditional Stacks 0AF9 is
 `AlgebraicGeometry.fppfH1_restriction_genericPoint_injective_of_dim_two`. -/
 public theorem fppfH1_restriction_genericPoint_injective
-    [IsIntegral W] [AlgebraicGeometry.IsNoetherian W] (_hreg : IsRegular W)
+    [AlgebraicGeometry.IsIntegral W] [AlgebraicGeometry.IsNoetherian W] (_hreg : IsRegular W)
     (_hdim : topologicalKrullDim (W : Type u) = (2 : WithBot ℕ∞))
-    (hK : B.Contains (Spec W.functionField))
+    (hK : B.Contains (AlgebraicGeometry.Spec W.functionField))
     (G : Over W) [GrpObj G] [IsAbelianScheme G] (hG : B.Contains G.left)
     [HasSheafify (BigFppfOver.topology B W hW) AddCommGrpCat.{u}]
     [HasExt.{w} (Sheaf (BigFppfOver.topology B W hW) AddCommGrpCat.{u})]
@@ -196,3 +198,4 @@ public theorem fppfH1_restriction_genericPoint_injective
 end AlgebraicGeometry
 
 end
+end Stacks

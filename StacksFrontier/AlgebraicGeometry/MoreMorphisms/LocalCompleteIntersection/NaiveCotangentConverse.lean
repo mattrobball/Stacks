@@ -70,13 +70,15 @@ at `Scheme.Hom.appTop` of the restriction `f|_V^U`; the two are converted into o
 * [Stacks Project, Lemma 36.10.7 (08EB)](https://stacks.math.columbia.edu/tag/08EB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -90,20 +92,20 @@ the same condition on the global sections of the restriction `f|_V^U`.
 This is the converse of `isLocalCompleteIntersection_appLE_of_appTop`, and is proved the same
 way: `Scheme.Hom.resLE_appLE` identifies the sections of the restriction over the two total
 opens with the sections of `f` over the images of those opens, which are `U` and `V`. -/
-theorem isLocalCompleteIntersection_appTop_of_appLE {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem isLocalCompleteIntersection_appTop_of_appLE {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     {U : Y.Opens} {V : X.Opens} (hVU : V ≤ f ⁻¹ᵁ U)
     (h : RingHom.IsLocalCompleteIntersection ((f.appLE U V hVU).hom)) :
     RingHom.IsLocalCompleteIntersection ((f.resLE U V hVU).appTop.hom) := by
   have h1 : RingHom.IsLocalCompleteIntersection
       (((f.resLE U V hVU).appLE ⊤ ⊤ le_top).hom) := by
-    rw [Scheme.Hom.resLE_appLE f hVU ⊤ ⊤ le_top]
+    rw [AlgebraicGeometry.Scheme.Hom.resLE_appLE f hVU ⊤ ⊤ le_top]
     exact isLocalCompleteIntersection_appLE_congr f U.ι_image_top.symm V.ι_image_top.symm h
-  rw [Scheme.Hom.appTop, ← Scheme.Hom.appLE_eq_app]
+  rw [AlgebraicGeometry.Scheme.Hom.appTop, ← AlgebraicGeometry.Scheme.Hom.appLE_eq_app]
   exact isLocalCompleteIntersection_appLE_congr _ rfl (by simp) h1
 
 /-! ### The affine-local computation, read backwards -/
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) {U : Y.Opens} {V : X.Opens} (hVU : V ≤ f ⁻¹ᵁ U)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {U : Y.Opens} {V : X.Opens} (hVU : V ≤ f ⁻¹ᵁ U)
 
 /-- **Tor amplitude of `NL_{X/Y}` descends to `NL_{Γ(X, V)/Γ(Y, U)}`.** For `V` an affine open of
 `X` lying over an affine open `U` of `Y`, Tor amplitude in `[-1, 0]` of `NL_{X/Y}` gives Tor
@@ -122,17 +124,17 @@ complete intersection homomorphism: the two rings are Noetherian because `X` and
 Noetherian, and the map is perfect because `f` is, that being the defining condition of
 Stacks 0687. -/
 theorem isLocalCompleteIntersection_appLE_of_hasTorAmplitude
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [Perfect f]
-    (hU : IsAffineOpen U) (hV : IsAffineOpen V)
+    [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y] [Perfect f]
+    (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V)
     (hamp : Stacks.Cohomology.TorAmplitude.HasTorAmplitude X.toRingedSpace
       (DerivedCategory.Q.obj (Scheme.naiveCotangentComplex f)) (-1) 0) :
     RingHom.IsLocalCompleteIntersection ((f.appLE U V hVU).hom) := by
   let := Stacks.NaiveCotangentAffineStalk.algebraAppLE f hVU
-  have _hA : IsNoetherianRing Γ(Y, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
-  have _hB : IsNoetherianRing Γ(X, V) := IsLocallyNoetherian.component_noetherian ⟨V, hV⟩
+  have _hA : IsNoetherianRing Γ(Y, U) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
+  have _hB : IsNoetherianRing Γ(X, V) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨V, hV⟩
   -- Perfectness of `Γ(Y, U) → Γ(X, V)`: the chart property of Stacks 0687.
   have : Algebra.Perfect Γ(Y, U) Γ(X, V) :=
-    RingHom.perfect_algebraMap.mp (HasRingHomProperty.appLE @Perfect f ‹_› ⟨U, hU⟩ ⟨V, hV⟩ hVU)
+    RingHom.perfect_algebraMap.mp (AlgebraicGeometry.HasRingHomProperty.appLE @Perfect f ‹_› ⟨U, hU⟩ ⟨V, hV⟩ hVU)
   -- Condition (1) of Stacks 0FJT is Tor amplitude at the three fields of the canonical
   -- certificate; both it and `HasTorAmplitudeCanonical` are read off a bounded flat
   -- representative, by Stacks 0654.
@@ -161,7 +163,7 @@ it suffices to check it on the restrictions `f|_V^U` for `V` an affine open of `
 affine open `U` of `Y` covering `X`; by Stacks 07DB that is the condition on `Γ(Y, U) → Γ(X, V)`
 supplied by Stacks 0FJT. -/
 theorem isLocalCompleteIntersectionMorphism_of_hasTorAmplitude_naiveCotangentComplex_of_perfect
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [Perfect f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y] [Perfect f]
     (hamp : Stacks.Cohomology.TorAmplitude.HasTorAmplitude X.toRingedSpace
       (DerivedCategory.Q.obj (Scheme.naiveCotangentComplex f)) (-1) 0) :
     IsLocalCompleteIntersectionMorphism f := by
@@ -173,19 +175,19 @@ theorem isLocalCompleteIntersectionMorphism_of_hasTorAmplitude_naiveCotangentCom
       (Opens.mem_top (f.base x))
     obtain ⟨V, hV, hxV, hVU⟩ := Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens
       (show x ∈ f ⁻¹ᵁ U from hxU)
-    have _hUaff : IsAffine (U : Scheme.{u}) := hU
-    have _hVaff : IsAffine (V : Scheme.{u}) := hV
+    have _hUaff : AlgebraicGeometry.IsAffine (U : AlgebraicGeometry.Scheme.{u}) := hU
+    have _hVaff : AlgebraicGeometry.IsAffine (V : AlgebraicGeometry.Scheme.{u}) := hV
     have h1 : IsLocalCompleteIntersectionMorphism (f.resLE U V hVU) :=
       (isLocalCompleteIntersectionMorphism_iff_appTop (f.resLE U V hVU)).2
         (isLocalCompleteIntersection_appTop_of_appLE f hVU
           (isLocalCompleteIntersection_appLE_of_hasTorAmplitude f hVU hU hV hamp))
-    have h2 : IsLocalCompleteIntersectionMorphism (f.resLE U V hVU ≫ Scheme.Opens.ι U) :=
-      isLocalCompleteIntersectionMorphism_comp (f.resLE U V hVU) (Scheme.Opens.ι U) h1
-        (isLocalCompleteIntersectionMorphism_of_isOpenImmersion (Scheme.Opens.ι U))
-    rw [Scheme.Hom.resLE_comp_ι f hVU] at h2
+    have h2 : IsLocalCompleteIntersectionMorphism (f.resLE U V hVU ≫ AlgebraicGeometry.Scheme.Opens.ι U) :=
+      isLocalCompleteIntersectionMorphism_comp (f.resLE U V hVU) (AlgebraicGeometry.Scheme.Opens.ι U) h1
+        (isLocalCompleteIntersectionMorphism_of_isOpenImmersion (AlgebraicGeometry.Scheme.Opens.ι U))
+    rw [AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hVU] at h2
     exact ⟨V, hxV, h2⟩
   choose W hxW hW using hchart
-  exact IsZariskiLocalAtSource.of_iSup_eq_top (P := @IsLocalCompleteIntersectionMorphism.{u}) W
+  exact AlgebraicGeometry.IsZariskiLocalAtSource.of_iSup_eq_top (P := @IsLocalCompleteIntersectionMorphism.{u}) W
     (top_le_iff.mp fun x _ => Opens.mem_iSup.mpr ⟨x, hxW x⟩) hW
 
 /-- **Stacks 0FK2, the implication (3) ⇒ (1).** If `f : X ⟶ Y` is a perfect morphism of locally
@@ -193,7 +195,7 @@ Noetherian schemes and `NL_{X/Y}` is perfect with Tor amplitude in `[-1, 0]`, th
 complete intersection morphism. Perfectness of the complex is discarded: the implication is
 (3) ⇒ (2) followed by (2) ⇒ (1). -/
 theorem isLocalCompleteIntersectionMorphism_of_isPerfect_of_hasTorAmplitude
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [Perfect f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y] [Perfect f]
     (h : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace)
         (DerivedCategory.Q.obj (Scheme.naiveCotangentComplex f)) ∧
       Stacks.Cohomology.TorAmplitude.HasTorAmplitude X.toRingedSpace
@@ -220,8 +222,8 @@ ringed space of `X`, with the standard derived category, as they are for Stacks 
 Rendered on sections over a compatible pair of affine opens the statement is Stacks 0FJT; the
 translation is Stacks 07DB and Stacks 0D0I together with Stacks 08E9 and Stacks 08EB. -/
 @[stacks 0FK2, sga "6 VIII 2.4" "partial", sga "6 XIV 2.1" "(1) ⇒ (3), special case"]
-theorem naiveCotangentComplex_tfae_isLocalCompleteIntersectionMorphism {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [Perfect f] :
+theorem naiveCotangentComplex_tfae_isLocalCompleteIntersectionMorphism {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y] [Perfect f] :
     List.TFAE
       [IsLocalCompleteIntersectionMorphism f,
         Stacks.Cohomology.TorAmplitude.HasTorAmplitude X.toRingedSpace
@@ -239,3 +241,4 @@ theorem naiveCotangentComplex_tfae_isLocalCompleteIntersectionMorphism {X Y : Sc
 end AlgebraicGeometry
 
 end
+end Stacks

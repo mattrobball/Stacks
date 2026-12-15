@@ -65,7 +65,7 @@ variable {R : Type*} [CommRing R] [IsDomain R] {M M' : Type*}
 omit [IsDomain R] in
 /-- **Over a domain a functional kills a torsion element.** The scalar witnessing the torsion
 is a nonzerodivisor, and it annihilates the value of the functional. -/
-public theorem dual_apply_eq_zero_of_mem_torsion (phi : Module.Dual R M) {m : M}
+public theorem _root_.Stacks.dual_apply_eq_zero_of_mem_torsion (phi : Module.Dual R M) {m : M}
     (hm : m ∈ Submodule.torsion R M) : phi m = 0 := by
   obtain ⟨s, hs⟩ := hm
   have h : (s : R) * phi m = 0 := by
@@ -75,27 +75,27 @@ public theorem dual_apply_eq_zero_of_mem_torsion (phi : Module.Dual R M) {m : M}
   exact (mem_nonZeroDivisors_iff.mp s.property).1 (phi m) h
 
 /-- **Over a domain the canonical map to the double dual kills exactly the torsion.** -/
-public theorem ker_dualEval_eq_torsion [Module.Finite R M] :
+public theorem _root_.Stacks.ker_dualEval_eq_torsion [Module.Finite R M] :
     LinearMap.ker (Module.Dual.eval R M) = Submodule.torsion R M := by
   have htor : Module.IsTorsion R (LinearMap.ker (Module.Dual.eval R M)) :=
-    ((isTorsionFree_of_isReflexive_and_dualEval_isTorsion_and_injective_iff
+    ((Stacks.isTorsionFree_of_isReflexive_and_dualEval_isTorsion_and_injective_iff
       (R := R) (M := M)).2.1 inferInstance).1
   refine le_antisymm (fun m hm => ?_) (fun m hm => ?_)
   · obtain ⟨s, hs⟩ := @htor ⟨m, hm⟩
     exact ⟨s, Subtype.ext_iff.mp hs⟩
   · exact LinearMap.ext fun phi => by
-      simpa using dual_apply_eq_zero_of_mem_torsion phi hm
+      simpa using Stacks.dual_apply_eq_zero_of_mem_torsion phi hm
 
 omit [IsDomain R] in
 /-- **The transpose of a surjection whose kernel is torsion is bijective.** Injectivity is
 `LinearMap.dualMap_injective_of_surjective`; for surjectivity, a functional on the source kills
 the kernel, so it descends along the surjection. -/
-public theorem bijective_dualMap_of_surjective_of_ker_le_torsion {u : M →ₗ[R] M'}
+public theorem _root_.Stacks.bijective_dualMap_of_surjective_of_ker_le_torsion {u : M →ₗ[R] M'}
     (hu : Function.Surjective u) (hker : LinearMap.ker u ≤ Submodule.torsion R M) :
     Function.Bijective u.dualMap := by
   refine ⟨LinearMap.dualMap_injective_of_surjective hu, fun phi => ?_⟩
   have hkphi : LinearMap.ker u ≤ LinearMap.ker phi := fun m hm =>
-    dual_apply_eq_zero_of_mem_torsion phi (hker hm)
+    Stacks.dual_apply_eq_zero_of_mem_torsion phi (hker hm)
   refine ⟨(Submodule.liftQ _ phi hkphi).comp
     (LinearMap.quotKerEquivOfSurjective u hu).symm.toLinearMap, LinearMap.ext fun m => ?_⟩
   have hmk : (LinearMap.quotKerEquivOfSurjective u hu).symm (u m)
@@ -109,22 +109,22 @@ public theorem bijective_dualMap_of_surjective_of_ker_le_torsion {u : M →ₗ[R
 omit [IsDomain R] in
 /-- **The double transpose of a surjection whose kernel is torsion is bijective**, and in
 particular surjective — which the double transpose of a bare surjection need not be. -/
-public theorem bijective_dualMap_dualMap_of_surjective_of_ker_le_torsion {u : M →ₗ[R] M'}
+public theorem _root_.Stacks.bijective_dualMap_dualMap_of_surjective_of_ker_le_torsion {u : M →ₗ[R] M'}
     (hu : Function.Surjective u) (hker : LinearMap.ker u ≤ Submodule.torsion R M) :
     Function.Bijective u.dualMap.dualMap :=
   (LinearEquiv.ofBijective u.dualMap
-    (bijective_dualMap_of_surjective_of_ker_le_torsion hu hker)).dualMap.bijective
+    (Stacks.bijective_dualMap_of_surjective_of_ker_le_torsion hu hker)).dualMap.bijective
 
 /-- **Over a Dedekind domain the double dual of a finite module is its torsion-free quotient.**
 The canonical map is surjective by [Stacks, Tag 0B36] and has kernel the torsion submodule. -/
-public def torsionQuotientDualEquiv [IsDedekindDomain R] [Module.Finite R M] :
+public def _root_.Stacks.torsionQuotientDualEquiv [IsDedekindDomain R] [Module.Finite R M] :
     (M ⧸ Submodule.torsion R M) ≃ₗ[R] Module.Dual R (Module.Dual R M) :=
-  (Submodule.quotEquivOfEq _ _ ker_dualEval_eq_torsion.symm).trans
-    (LinearMap.quotKerEquivOfSurjective _ (surjective_dualEval_of_finite R M))
+  (Submodule.quotEquivOfEq _ _ Stacks.ker_dualEval_eq_torsion.symm).trans
+    (LinearMap.quotKerEquivOfSurjective _ (Stacks.surjective_dualEval_of_finite R M))
 
 /-- The identification sends the class of `m` to evaluation at `m`. -/
-public theorem torsionQuotientDualEquiv_mk [IsDedekindDomain R] [Module.Finite R M] (m : M) :
-    torsionQuotientDualEquiv (Submodule.Quotient.mk m : M ⧸ Submodule.torsion R M)
+public theorem _root_.Stacks.torsionQuotientDualEquiv_mk [IsDedekindDomain R] [Module.Finite R M] (m : M) :
+    Stacks.torsionQuotientDualEquiv (Submodule.Quotient.mk m : M ⧸ Submodule.torsion R M)
       = Module.Dual.eval R M m := rfl
 
 namespace Stacks.OrderOfVanishing

@@ -37,37 +37,39 @@ point.
 * [Stacks Project, Tag 05J1](https://stacks.math.columbia.edu/tag/05J1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- A morphism from a reduced scheme whose image lies in a closed subset factors through the
 reduced induced closed subscheme on that subset. -/
 @[ega "I 5.5.4" "partial", sga "3 VIB 7.1" "partial"]
-private theorem exists_lift_vanishingIdeal {X Y : Scheme.{u}} [IsReduced Y] (Z : Closeds X)
+private theorem exists_lift_vanishingIdeal {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced Y] (Z : Closeds X)
     (f : Y ⟶ X) (hf : Set.range f.base ⊆ (Z : Set X)) :
-    ∃ g : Y ⟶ (Scheme.IdealSheafData.vanishingIdeal Z).subscheme,
-      g ≫ (Scheme.IdealSheafData.vanishingIdeal Z).subschemeι = f := by
-  have hker : Scheme.IdealSheafData.vanishingIdeal Z ≤ f.ker := by
-    rw [f.ker_eq_vanishingIdeal_closure_range]
-    exact Scheme.IdealSheafData.vanishingIdeal_antimono (Closeds.closure_le.mpr hf)
-  exact ⟨IsClosedImmersion.lift _ f (by rwa [Scheme.IdealSheafData.ker_subschemeι]),
-    IsClosedImmersion.lift_fac _ _ _⟩
+    ∃ g : Y ⟶ (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).subscheme,
+      g ≫ (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).subschemeι = f := by
+  have hker : AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z ≤ f.ker := by
+    rw [(AlgebraicGeometry.Scheme.Hom.ker_eq_vanishingIdeal_closure_range f)]
+    exact AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_antimono (Closeds.closure_le.mpr hf)
+  exact ⟨AlgebraicGeometry.IsClosedImmersion.lift _ f (by rwa [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι]),
+    AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _⟩
 
 /-- Equal morphisms of schemes have equal values at every point. -/
-private theorem hom_congr_apply {X Y : Scheme.{u}} {f g : X ⟶ Y} (h : f = g) (x : X) :
+private theorem hom_congr_apply {X Y : AlgebraicGeometry.Scheme.{u}} {f g : X ⟶ Y} (h : f = g) (x : X) :
     f x = g x := by rw [h]
 
 /-- A point of the reduced induced closed subscheme on the closure of a point maps into that
 closure. -/
-private theorem subschemeι_mem_closure {X : Scheme.{u}} (x : X)
-    (z : (Scheme.IdealSheafData.vanishingIdeal
+private theorem subschemeι_mem_closure {X : AlgebraicGeometry.Scheme.{u}} (x : X)
+    (z : (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨closure ({x} : Set X), isClosed_closure⟩ : Closeds X)).subscheme) :
-    (Scheme.IdealSheafData.vanishingIdeal
+    (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨closure ({x} : Set X), isClosed_closure⟩ : Closeds X)).subschemeι z ∈
         closure ({x} : Set X) := by
   have h := Scheme.IdealSheafData.range_subschemeι_vanishingIdeal
@@ -75,8 +77,8 @@ private theorem subschemeι_mem_closure {X : Scheme.{u}} (x : X)
   exact h.subset ⟨z, rfl⟩
 
 /-- The reduced induced closed subscheme on the closure of a point is irreducible. -/
-private theorem irreducibleSpace_subscheme_closure {X : Scheme.{u}} (x : X) :
-    IrreducibleSpace (Scheme.IdealSheafData.vanishingIdeal
+private theorem irreducibleSpace_subscheme_closure {X : AlgebraicGeometry.Scheme.{u}} (x : X) :
+    IrreducibleSpace (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨closure ({x} : Set X), isClosed_closure⟩ : Closeds X)).subscheme :=
   Scheme.IdealSheafData.irreducibleSpace_subscheme X _ (by
     rw [Scheme.IdealSheafData.range_subschemeι_vanishingIdeal]
@@ -88,7 +90,7 @@ private theorem nonempty_genericPoints_of_isLocallyClosed {Y : Type*} [Topologic
     [QuasiSober Y] {A : Set Y} (hA : IsLocallyClosed A) (hne : A.Nonempty) :
     Nonempty (genericPoints A) := by
   obtain ⟨a, ha⟩ := hne
-  have : QuasiSober A := hA.quasiSober
+  have : QuasiSober A := (Stacks.IsLocallyClosed.quasiSober hA)
   exact ⟨genericPoints.ofComponent ⟨irreducibleComponent (⟨a, ha⟩ : A),
     irreducibleComponent_mem_irreducibleComponents _⟩⟩
 
@@ -104,38 +106,38 @@ private theorem specializes_of_isGenericPoint_component {Y : Type*} [Topological
 
 /-- The canonical morphism from the spectrum of the tensor product of residue fields attached to
 a point of a fibre product is a preimmersion. -/
-private theorem isPreimmersion_specTensorTo {X Y S : Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S}
-    (T : Scheme.Pullback.Triplet f g) : IsPreimmersion T.SpecTensorTo := by
+private theorem isPreimmersion_specTensorTo {X Y S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S}
+    (T : AlgebraicGeometry.Scheme.Pullback.Triplet f g) : AlgebraicGeometry.IsPreimmersion T.SpecTensorTo := by
   let a := X.fromSpecResidueField T.x
   let b := Y.fromSpecResidueField T.y
   let i := S.fromSpecResidueField T.s
-  let u := Spec.map ((S.residueFieldCongr T.hx).inv ≫ f.residueFieldMap T.x)
-  let v := Spec.map ((S.residueFieldCongr T.hy).inv ≫ g.residueFieldMap T.y)
+  let u := AlgebraicGeometry.Spec.map ((S.residueFieldCongr T.hx).inv ≫ f.residueFieldMap T.x)
+  let v := AlgebraicGeometry.Spec.map ((S.residueFieldCongr T.hy).inv ≫ g.residueFieldMap T.y)
   have hu : u ≫ i = a ≫ f := by
     dsimp [u, i, a]
-    rw [Spec.map_comp, Category.assoc, Scheme.residueFieldCongr_fromSpecResidueField T.hx.symm]
-    exact Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField f T.x
+    rw [AlgebraicGeometry.Spec.map_comp, Category.assoc, AlgebraicGeometry.Scheme.residueFieldCongr_fromSpecResidueField T.hx.symm]
+    exact AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField f T.x
   have hv : v ≫ i = b ≫ g := by
     dsimp [v, i, b]
-    rw [Spec.map_comp, Category.assoc, Scheme.residueFieldCongr_fromSpecResidueField T.hy.symm]
-    exact Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField g T.y
+    rw [AlgebraicGeometry.Spec.map_comp, Category.assoc, AlgebraicGeometry.Scheme.residueFieldCongr_fromSpecResidueField T.hy.symm]
+    exact AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField g T.y
   have hD := T.isPullback_SpecMap_tensor
-  have hS : IsPullback (Spec.map T.tensorInl) (Spec.map T.tensorInr) (a ≫ f) (b ≫ g) := by
+  have hS : IsPullback (AlgebraicGeometry.Spec.map T.tensorInl) (AlgebraicGeometry.Spec.map T.tensorInr) (a ≫ f) (b ≫ g) := by
     rw [← hu, ← hv]
     exact IsPullback.of_isLimit <|
       PullbackCone.isLimitOfCompMono u v i
-        (PullbackCone.mk (Spec.map T.tensorInl) (Spec.map T.tensorInr) hD.w) hD.isLimit
+        (PullbackCone.mk (AlgebraicGeometry.Spec.map T.tensorInl) (AlgebraicGeometry.Spec.map T.tensorInr) hD.w) hD.isLimit
   let e := hS.isoPullback
   let m := pullback.map (a ≫ f) (b ≫ g) f g a b (𝟙 _) (by simp) (by simp)
-  have hm : IsPreimmersion m := by
-    have : MorphismProperty.IsStableUnderBaseChange @IsPreimmersion := inferInstance
-    have : MorphismProperty.IsStableUnderComposition @IsPreimmersion :=
-      ⟨fun f g hf hg => IsPreimmersion.comp f g⟩
-    exact MorphismProperty.pullbackMap (P := @IsPreimmersion)
-      (inferInstance : IsPreimmersion a) (inferInstance : IsPreimmersion b) rfl rfl
-  have hefst : e.hom ≫ pullback.fst (a ≫ f) (b ≫ g) = Spec.map T.tensorInl := by
+  have hm : AlgebraicGeometry.IsPreimmersion m := by
+    have : MorphismProperty.IsStableUnderBaseChange @AlgebraicGeometry.IsPreimmersion := inferInstance
+    have : MorphismProperty.IsStableUnderComposition @AlgebraicGeometry.IsPreimmersion :=
+      ⟨fun f g hf hg => AlgebraicGeometry.IsPreimmersion.comp f g⟩
+    exact MorphismProperty.pullbackMap (P := @AlgebraicGeometry.IsPreimmersion)
+      (inferInstance : AlgebraicGeometry.IsPreimmersion a) (inferInstance : AlgebraicGeometry.IsPreimmersion b) rfl rfl
+  have hefst : e.hom ≫ pullback.fst (a ≫ f) (b ≫ g) = AlgebraicGeometry.Spec.map T.tensorInl := by
     simp [e]
-  have hesnd : e.hom ≫ pullback.snd (a ≫ f) (b ≫ g) = Spec.map T.tensorInr := by
+  have hesnd : e.hom ≫ pullback.snd (a ≫ f) (b ≫ g) = AlgebraicGeometry.Spec.map T.tensorInr := by
     simp [e]
   have hcomp : e.hom ≫ m = T.SpecTensorTo := by
     apply pullback.hom_ext
@@ -152,40 +154,40 @@ private theorem isPreimmersion_specTensorTo {X Y S : Scheme.{u}} {f : X ⟶ S} {
 `Z ×_k K` which is minimal among the points with its image in `Z` admits, for every
 specialization of that image, a specialization lying over it. -/
 private theorem exists_specializes_of_baseChange_field (k K : Type u) [Field k] [Field K]
-    [Algebra k K] {Z : Scheme.{u}} (q : Z ⟶ Spec (.of k)) (α : Spec (.of K) ⟶ Spec (.of k))
-    (hα : α = Spec.map (CommRingCat.ofHom (algebraMap k K)))
-    (p : ↑(pullback (C := Scheme.{u}) q α)) (y : Z)
+    [Algebra k K] {Z : AlgebraicGeometry.Scheme.{u}} (q : Z ⟶ AlgebraicGeometry.Spec (.of k)) (α : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k))
+    (hα : α = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
+    (p : ↑(Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) q α)) (y : Z)
     (hpy : pullback.fst q α p ⤳ y)
-    (hmin : ∀ r : ↑(pullback (C := Scheme.{u}) q α), r ⤳ p →
+    (hmin : ∀ r : ↑(Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) q α), r ⤳ p →
       pullback.fst q α r = pullback.fst q α p → p ⤳ r) :
-    ∃ r : ↑(pullback (C := Scheme.{u}) q α), p ⤳ r ∧ pullback.fst q α r = y := by
+    ∃ r : ↑(Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) q α), p ⤳ r ∧ pullback.fst q α r = y := by
   classical
   subst hα
-  let α := Spec.map (CommRingCat.ofHom (algebraMap k K))
+  let α := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
   let π := pullback.fst q α
-  let I := Scheme.IdealSheafData.vanishingIdeal
+  let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
     (⟨closure ({π p} : Set Z), isClosed_closure⟩ : Closeds Z)
   let j := I.subschemeι
   have hj : Set.range j = closure ({π p} : Set Z) :=
     Scheme.IdealSheafData.range_subschemeι_vanishingIdeal _
   let qc := j ≫ q
   let πc := pullback.fst qc α
-  let m : pullback qc α ⟶ pullback q α :=
+  let m : Limits.pullback qc α ⟶ Limits.pullback q α :=
     pullback.map qc α q α j (𝟙 _) (𝟙 _) (by simp [qc]) (by simp)
   have hm : m ≫ π = πc ≫ j := by
     simp only [m, π, πc, pullback.map, pullback.lift_fst]
   obtain ⟨pc, hpc⟩ : p ∈ Set.range m := by
-    rw [Scheme.Pullback.range_map]
+    rw [AlgebraicGeometry.Scheme.Pullback.range_map]
     refine ⟨?_, ⟨_, rfl⟩⟩
     rw [hj]
     exact subset_closure rfl
-  let comp : irreducibleComponents ↑(pullback (C := Scheme.{u}) qc α) :=
+  let comp : irreducibleComponents ↑(Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) qc α) :=
     ⟨irreducibleComponent pc, irreducibleComponent_mem_irreducibleComponents pc⟩
   let r := genericPoints.ofComponent comp
-  have hr : IsGenericPoint r.val (comp : Set ↑(pullback (C := Scheme.{u}) qc α)) :=
+  have hr : IsGenericPoint r.val (comp : Set ↑(Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) qc α)) :=
     genericPoints.isGenericPoint_ofComponent comp
   have : IrreducibleSpace I.subscheme := irreducibleSpace_subscheme_closure (π p)
-  have hcomp : πc '' (comp : Set ↑(pullback (C := Scheme.{u}) qc α)) = Set.univ := by
+  have hcomp : πc '' (comp : Set ↑(Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) qc α)) = Set.univ := by
     simpa only [irreducibleComponents_eq_singleton, Set.mem_singleton_iff] using
       mapsTo_irreducibleComponents_baseChange k K I.subscheme qc comp.property
   have hmr : m r.val ⤳ p := by
@@ -198,7 +200,7 @@ private theorem exists_specializes_of_baseChange_field (k K : Type u) [Field k] 
   obtain ⟨yc, hyc⟩ : y ∈ Set.range j := by
     rw [hj]
     exact hpy.mem_closure
-  obtain ⟨rc, hrc, hrcy⟩ : yc ∈ πc '' (comp : Set ↑(pullback (C := Scheme.{u}) qc α)) := by
+  obtain ⟨rc, hrc, hrcy⟩ : yc ∈ πc '' (comp : Set ↑(Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) qc α)) := by
     rw [hcomp]
     trivial
   refine ⟨m rc, (hmin (m r.val) hmr hrbase).trans ((hr.specializes hrc).map m.continuous), ?_⟩
@@ -209,50 +211,50 @@ private theorem exists_specializes_of_baseChange_field (k K : Type u) [Field k] 
 /-- A point of a fibre product whose point in the spectrum of the tensor product of residue
 fields is generic in an irreducible component is minimal among the points with its two
 images. -/
-private theorem specializes_of_specializes_of_isGenericPoint_tensor {X Y S : Scheme.{u}}
-    {f : X ⟶ S} {g : Y ⟶ S} (p q : ↑(pullback (C := Scheme.{u}) f g))
-    (hp : ∃ C ∈ irreducibleComponents (Spec (Scheme.Pullback.Triplet.ofPoint p).tensor),
-      IsGenericPoint (Scheme.Pullback.SpecOfPoint p) C)
+private theorem specializes_of_specializes_of_isGenericPoint_tensor {X Y S : AlgebraicGeometry.Scheme.{u}}
+    {f : X ⟶ S} {g : Y ⟶ S} (p q : ↑(Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) f g))
+    (hp : ∃ C ∈ irreducibleComponents (AlgebraicGeometry.Spec (AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint p).tensor),
+      IsGenericPoint (AlgebraicGeometry.Scheme.Pullback.SpecOfPoint p) C)
     (hqp : q ⤳ p) (hx : pullback.fst f g q = pullback.fst f g p)
     (hy : pullback.snd f g q = pullback.snd f g p) : p ⤳ q := by
-  let T := Scheme.Pullback.Triplet.ofPoint p
-  have hT : Scheme.Pullback.Triplet.ofPoint q = T := Scheme.Pullback.Triplet.ext hx hy
+  let T := AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint p
+  have hT : AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint q = T := AlgebraicGeometry.Scheme.Pullback.Triplet.ext hx hy
   obtain ⟨w, hw⟩ : q ∈ Set.range T.SpecTensorTo := by
     rw [← hT]
-    exact ⟨Scheme.Pullback.SpecOfPoint q, Scheme.Pullback.SpecTensorTo_SpecOfPoint q⟩
+    exact ⟨AlgebraicGeometry.Scheme.Pullback.SpecOfPoint q, AlgebraicGeometry.Scheme.Pullback.SpecTensorTo_SpecOfPoint q⟩
   obtain ⟨C, hC, hpC⟩ := hp
-  have : IsPreimmersion T.SpecTensorTo := isPreimmersion_specTensorTo T
-  have hspec : w ⤳ Scheme.Pullback.SpecOfPoint p := by
+  have : AlgebraicGeometry.IsPreimmersion T.SpecTensorTo := isPreimmersion_specTensorTo T
+  have hspec : w ⤳ AlgebraicGeometry.Scheme.Pullback.SpecOfPoint p := by
     apply T.SpecTensorTo.isEmbedding.isInducing.specializes_iff.mp
-    simpa only [hw, T, Scheme.Pullback.SpecTensorTo_SpecOfPoint] using hqp
-  simpa only [T, Scheme.Pullback.SpecTensorTo_SpecOfPoint, hw] using
+    simpa only [hw, T, AlgebraicGeometry.Scheme.Pullback.SpecTensorTo_SpecOfPoint] using hqp
+  simpa only [T, AlgebraicGeometry.Scheme.Pullback.SpecTensorTo_SpecOfPoint, hw] using
     (specializes_of_isGenericPoint_component hC hpC hspec).map T.SpecTensorTo.continuous
 
 /-- A point of a fibre product whose point in the spectrum of the tensor product of residue
 fields is generic in an irreducible component specializes to a point lying over any
 specialization of its second coordinate inside the fibre of its first coordinate. -/
-private theorem exists_specializes_of_isGenericPoint_tensor {X Y S : Scheme.{u}}
-    {f : X ⟶ S} {g : Y ⟶ S} (p : ↑(pullback (C := Scheme.{u}) f g))
-    (hp : ∃ C ∈ irreducibleComponents (Spec (Scheme.Pullback.Triplet.ofPoint p).tensor),
-      IsGenericPoint (Scheme.Pullback.SpecOfPoint p) C)
+private theorem exists_specializes_of_isGenericPoint_tensor {X Y S : AlgebraicGeometry.Scheme.{u}}
+    {f : X ⟶ S} {g : Y ⟶ S} (p : ↑(Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) f g))
+    (hp : ∃ C ∈ irreducibleComponents (AlgebraicGeometry.Spec (AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint p).tensor),
+      IsGenericPoint (AlgebraicGeometry.Scheme.Pullback.SpecOfPoint p) C)
     (y : Y) (hpy : pullback.snd f g p ⤳ y) (hgy : g y = f (pullback.fst f g p)) :
-    ∃ q : ↑(pullback (C := Scheme.{u}) f g), p ⤳ q ∧ pullback.snd f g q = y := by
+    ∃ q : ↑(Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) f g), p ⤳ q ∧ pullback.snd f g q = y := by
   classical
   let x := pullback.fst f g p
   let s := f x
   let : Algebra ↥(S.residueField s) ↥(X.residueField x) := (f.residueFieldMap x).hom.toAlgebra
-  let α := Spec.map (CommRingCat.ofHom (algebraMap ↥(S.residueField s) ↥(X.residueField x)))
+  let α := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ↥(S.residueField s) ↥(X.residueField x)))
   let b := g.fiberToSpecResidueField s
   let j := X.fromSpecResidueField x
   have ha : α ≫ S.fromSpecResidueField s = j ≫ f :=
-    Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField f x
+    AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField f x
   let π := pullback.fst b α
   let ρ := pullback.snd b α
   have hfib : IsPullback (g.fiberι s) b g (S.fromSpecResidueField s) :=
     IsPullback.of_hasPullback _ _
   have hsq : IsPullback (π ≫ g.fiberι s) ρ g (j ≫ f) :=
     ha ▸ (IsPullback.of_hasPullback b α).paste_horiz hfib
-  let m : pullback b α ⟶ pullback f g :=
+  let m : Limits.pullback b α ⟶ Limits.pullback f g :=
     pullback.lift (ρ ≫ j) (π ≫ g.fiberι s) ((Category.assoc _ _ _).trans hsq.w.symm)
   have hmfst : m ≫ pullback.fst f g = ρ ≫ j := pullback.lift_fst _ _ _
   have hmsnd : m ≫ pullback.snd f g = π ≫ g.fiberι s := pullback.lift_snd _ _ _
@@ -264,11 +266,11 @@ private theorem exists_specializes_of_isGenericPoint_tensor {X Y S : Scheme.{u}}
     refine IsPullback.of_right (h₁₂ := pullback.snd f g) ?_ hmfst
       (IsPullback.of_hasPullback f g).flip
     rwa [hmsnd]
-  have : IsPreimmersion m := MorphismProperty.of_isPullback hL.flip inferInstance
+  have : AlgebraicGeometry.IsPreimmersion m := MorphismProperty.of_isPullback hL.flip inferInstance
   obtain ⟨o, ho⟩ : pullback.fst f g p ∈ Set.range j := by
-    rw [Scheme.range_fromSpecResidueField]
+    rw [AlgebraicGeometry.Scheme.range_fromSpecResidueField]
     rfl
-  obtain ⟨w, hmw, -⟩ := Scheme.exists_preimage_of_isPullback hL p o ho.symm
+  obtain ⟨w, hmw, -⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback hL p o ho.symm
   have hmwsnd : pullback.snd f g p = g.fiberι s (π w) := by rw [← hmw, hsnd]
   let y' : g.fiber s := (g.fiberHomeo s).symm ⟨y, hgy⟩
   have hy' : g.fiberι s y' = y := g.fiberι_fiberHomeo_symm s _
@@ -282,7 +284,7 @@ private theorem exists_specializes_of_isGenericPoint_tensor {X Y S : Scheme.{u}}
     refine specializes_of_specializes_of_isGenericPoint_tensor p (m r) hp
       (by simpa only [hmw] using hr.map m.continuous) ?_ ?_
     · rw [hfst]
-      exact Scheme.fromSpecResidueField_apply x _
+      exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply x _
     · rw [hsnd, hπr, ← hmwsnd])
   refine ⟨m w', by simpa only [hmw] using hww'.map m.continuous, ?_⟩
   rw [hsnd, hw'y, hy']
@@ -300,21 +302,21 @@ theorem ImpurityDiagram.apply_ne_of_isImpurity (P : PrePureSituation.{u}) (D : I
     (hD : IsImpurity P D) : D.g.base D.t' ≠ P.s := by
   intro heq
   let e := D.isPullback.isoPullback
-  let F' := (Scheme.Modules.pullback (pullback.fst P.f D.g)).obj P.F
-  have : LocallyOfFiniteType D.toT := MorphismProperty.of_isPullback D.isPullback inferInstance
-  have : LocallyOfFiniteType (pullback.snd P.f D.g) :=
+  let F' := (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst P.f D.g)).obj P.F
+  have : AlgebraicGeometry.LocallyOfFiniteType D.toT := MorphismProperty.of_isPullback D.isPullback inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType (pullback.snd P.f D.g) :=
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback P.f D.g) inferInstance
-  let ei : D.pulledBack P ≅ (Scheme.Modules.pullback e.hom).obj F' :=
-    (Scheme.Modules.pullbackCongr D.isPullback.isoPullback_hom_fst.symm).app P.F ≪≫
-      (Scheme.Modules.pullbackComp e.hom (pullback.fst P.f D.g)).symm.app P.F
+  let ei : D.pulledBack P ≅ (AlgebraicGeometry.Scheme.Modules.pullback e.hom).obj F' :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr D.isPullback.isoPullback_hom_fst.symm).app P.F ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp e.hom (pullback.fst P.f D.g)).symm.app P.F
   have h1 : D.xi ∈ Stacks.Divisors.relativeAssassin (e.hom ≫ pullback.snd P.f D.g)
-      ((Scheme.Modules.pullback e.hom).obj F') := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback e.hom).obj F') := by
     rw [D.isPullback.isoPullback_hom_snd, ← relativeAssassin_eq_of_moduleIso D.toT ei]
     exact hD.1
   have hcan := mem_relativeAssassin_map_of_isIso e.hom (pullback.snd P.f D.g) F' h1
   have hgen := ((mem_relativeAssassin_pullback_iff P.f D.g P.F (e.hom D.xi)).mp hcan).2
   have hsnd : pullback.snd P.f D.g (e.hom D.xi) = D.t' := by
-    rw [← Scheme.Hom.comp_apply, D.isPullback.isoPullback_hom_snd]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, D.isPullback.isoPullback_hom_snd]
     exact D.xi_liesOver
   have hbase : D.g.base D.t = P.f (pullback.fst P.f D.g (e.hom D.xi)) := by
     rw [D.mapsToChosenPoint, ← heq, ← hsnd]
@@ -334,22 +336,22 @@ theorem ImpurityDiagram.apply_ne_of_isImpurity (P : PrePureSituation.{u}) (D : I
 pre-pure situation above the chosen point of the base can be witnessed by an impurity whose test
 family is quasi-finite over the base at its specialized point. -/
 @[stacks 05J1]
-theorem exists_isImpurity_quasiFiniteAt (P : PrePureSituation.{u}) [IsLocallyNoetherian P.S]
+theorem exists_isImpurity_quasiFiniteAt (P : PrePureSituation.{u}) [AlgebraicGeometry.IsLocallyNoetherian P.S]
     (h : ∃ D : ImpurityDiagram P, IsImpurity P D) :
     ∃ D : ImpurityDiagram P, IsImpurity P D ∧ quasiFiniteAt D.g D.t := by
   classical
   obtain ⟨D, hD, hfp, t_fib, ht_fib, ht_closed⟩ :=
     exists_impurity_locallyOfFinitePresentation_closedPoint P h
-  have : LocallyOfFinitePresentation D.g := hfp
-  have : LocallyOfFiniteType D.g := inferInstance
-  have : LocallyOfFiniteType D.toT := MorphismProperty.of_isPullback D.isPullback inferInstance
-  have : QuasiCompact D.toT := MorphismProperty.of_isPullback D.isPullback inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation D.g := hfp
+  have : AlgebraicGeometry.LocallyOfFiniteType D.g := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType D.toT := MorphismProperty.of_isPullback D.isPullback inferInstance
+  have : AlgebraicGeometry.QuasiCompact D.toT := MorphismProperty.of_isPullback D.isPullback inferInstance
   let F := D.pulledBack P
   obtain ⟨V, hVopen, hVnonempty, hVass⟩ :=
     Stacks.RelativeAssassin.exists_open_closure_genericPoints_fibre_mem_relativeAssassin
       D.toT F D.xi hD.1
   let CT : Closeds D.T := ⟨closure ({D.t'} : Set D.T), isClosed_closure⟩
-  let I_T := Scheme.IdealSheafData.vanishingIdeal CT
+  let I_T := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal CT
   let j := I_T.subschemeι
   have hjRange : Set.range j.base = closure ({D.t'} : Set D.T) :=
     Scheme.IdealSheafData.range_subschemeι_vanishingIdeal CT
@@ -367,15 +369,15 @@ theorem exists_isImpurity_quasiFiniteAt (P : PrePureSituation.{u}) [IsLocallyNoe
     change D.g (j t₀) = P.s
     rw [ht₀]
     exact D.mapsToChosenPoint
-  have : IsLocallyNoetherian D.T := LocallyOfFiniteType.isLocallyNoetherian D.g
-  have : IsLocallyNoetherian I_T.subscheme := LocallyOfFiniteType.isLocallyNoetherian j
+  have : AlgebraicGeometry.IsLocallyNoetherian D.T := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian D.g
+  have : AlgebraicGeometry.IsLocallyNoetherian I_T.subscheme := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian j
   have : IrreducibleSpace I_T.subscheme := irreducibleSpace_subscheme_closure D.t'
   have hgenT₀ : IsGenericPoint t₀' (Set.univ : Set I_T.subscheme) := by
     refine isGenericPoint_iff_specializes.mpr fun y => ⟨fun _ => by simp, fun _ => ?_⟩
     apply j.isClosedEmbedding.isInducing.specializes_iff.mp
     simpa [ht₀'] using isGenericPoint_closure.specializes (subschemeι_mem_closure D.t' y)
   let CX : Closeds D.X_T := ⟨closure ({D.xi} : Set D.X_T), isClosed_closure⟩
-  let I_X := Scheme.IdealSheafData.vanishingIdeal CX
+  let I_X := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal CX
   have hXrange : Set.range I_X.subschemeι.base = closure ({D.xi} : Set D.X_T) :=
     Scheme.IdealSheafData.range_subschemeι_vanishingIdeal CX
   let fX := I_X.subschemeι ≫ D.toT
@@ -387,10 +389,10 @@ theorem exists_isImpurity_quasiFiniteAt (P : PrePureSituation.{u}) [IsLocallyNoe
       simpa [D.xi_liesOver] using hspec.map D.toT.continuous
     exact hspecT.mem_closure
   obtain ⟨f₀, hf₀⟩ := exists_lift_vanishingIdeal CT fX hfXrange
-  have : LocallyOfFiniteType (f₀ ≫ j) := by rw [hf₀]; infer_instance
-  have : LocallyOfFiniteType f₀ := locallyOfFiniteType_of_comp f₀ j
-  have : QuasiCompact (f₀ ≫ j) := by rw [hf₀]; infer_instance
-  have : QuasiCompact f₀ := QuasiCompact.of_comp f₀ j
+  have : AlgebraicGeometry.LocallyOfFiniteType (f₀ ≫ j) := by rw [hf₀]; infer_instance
+  have : AlgebraicGeometry.LocallyOfFiniteType f₀ := AlgebraicGeometry.locallyOfFiniteType_of_comp f₀ j
+  have : AlgebraicGeometry.QuasiCompact (f₀ ≫ j) := by rw [hf₀]; infer_instance
+  have : AlgebraicGeometry.QuasiCompact f₀ := AlgebraicGeometry.QuasiCompact.of_comp f₀ j
   have hxiGeneric :
       IsGenericPoint (⟨D.xi, subset_closure rfl⟩ : closure ({D.xi} : Set D.X_T)) Set.univ := by
     refine isGenericPoint_iff_specializes.mpr fun y => ⟨fun _ => by simp, fun _ => ?_⟩
@@ -422,11 +424,11 @@ theorem exists_isImpurity_quasiFiniteAt (P : PrePureSituation.{u}) [IsLocallyNoe
   have hfiberV : Nonempty (fV.fiber t₀') := by
     rw [← hfa₀]
     exact ⟨fV.asFiber a₀⟩
-  have : IsLocallyNoetherian D.X_T := LocallyOfFiniteType.isLocallyNoetherian D.toT
-  have : IsLocallyNoetherian I_X.subscheme :=
-    LocallyOfFiniteType.isLocallyNoetherian I_X.subschemeι
-  have : LocallyOfFiniteType fV := inferInstance
-  have : QuasiCompact fV := inferInstance
+  have : AlgebraicGeometry.IsLocallyNoetherian D.X_T := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian D.toT
+  have : AlgebraicGeometry.IsLocallyNoetherian I_X.subscheme :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian I_X.subschemeι
+  have : AlgebraicGeometry.LocallyOfFiniteType fV := inferInstance
+  have : AlgebraicGeometry.QuasiCompact fV := inferInstance
   obtain ⟨W, hWnonempty, hWsurjective⟩ :=
     exists_nonempty_open_surjective_baseChange fV t₀' hgenT₀ hfiberV
   let tFib : D.g.fiber P.s := (D.g.fiberHomeo P.s).symm ⟨D.t, D.mapsToChosenPoint⟩
@@ -439,7 +441,7 @@ theorem exists_isImpurity_quasiFiniteAt (P : PrePureSituation.{u}) [IsLocallyNoe
     (D.g.fiberHomeo P.s).symm ⟨j (g₀.fiberι (g₀ t₀) y), by
       change D.g (j (g₀.fiberι (g₀ t₀) y)) = P.s
       rw [show D.g (j (g₀.fiberι (g₀ t₀) y)) = g₀ (g₀.fiberι (g₀ t₀) y) from rfl,
-        g₀.apply_fiberι (g₀ t₀) y]
+        (AlgebraicGeometry.Scheme.Hom.apply_fiberι g₀ (g₀ t₀) y)]
       exact hchosen₀⟩
   have hk (y : g₀.fiber (g₀ t₀)) : D.g.fiberι P.s (k y) = j (g₀.fiberι (g₀ t₀) y) :=
     D.g.fiberι_fiberHomeo_symm P.s _
@@ -458,11 +460,11 @@ theorem exists_isImpurity_quasiFiniteAt (P : PrePureSituation.{u}) [IsLocallyNoe
         have h2 : g₀.fiberι (g₀ t₀) y = t₀ :=
           j.isClosedEmbedding.injective (by rw [h1, ht₀])
         exact (g₀.fiberι (g₀ t₀)).isEmbedding.injective (by
-          rw [h2, Scheme.Hom.fiberι_asFiber])
+          rw [h2, AlgebraicGeometry.Scheme.Hom.fiberι_asFiber])
       · intro hy
         subst hy
         apply (D.g.fiberι P.s).isEmbedding.injective
-        rw [hk, htFib, Scheme.Hom.fiberι_asFiber, ht₀]
+        rw [hk, htFib, AlgebraicGeometry.Scheme.Hom.fiberι_asFiber, ht₀]
     rw [← hkpre]
     exact htClosed.preimage hkcont
   have ht₀'W : t₀' ∈ W.carrier :=
@@ -505,22 +507,22 @@ theorem exists_isImpurity_quasiFiniteAt (P : PrePureSituation.{u}) [IsLocallyNoe
   obtain ⟨etaE⟩ := nonempty_genericPoints_of_isLocallyClosed hEloc ⟨xF, hxFE⟩
   let eta : D.toT.fiber sZ := etaE.val.val
   let etaX : D.X_T := D.toT.fiberι sZ eta
-  have hetaBase : D.toT etaX = sZ := D.toT.apply_fiberι sZ eta
+  have hetaBase : D.toT etaX = sZ := (AlgebraicGeometry.Scheme.Hom.apply_fiberι D.toT sZ eta)
   have hetaXV : etaX ∈ (Subtype.val '' V : Set D.X_T) := etaE.val.property
   have hetaAss : etaX ∈ Stacks.Divisors.relativeAssassin D.toT F :=
     hVass sZ ⟨etaX, hetaXV, hetaBase⟩ etaE
   let kT := i ≫ j
   obtain ⟨b₀, hb₀, hc₀⟩ :=
-    Scheme.Pullback.exists_preimage_pullback (f := D.toT) (g := kT) etaX zZ
+    AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := D.toT) (g := kT) etaX zZ
       (by simpa [kT] using hetaBase)
-  let Tr : Scheme.Pullback.Triplet D.toT kT := Scheme.Pullback.Triplet.ofPoint b₀
-  let comp : irreducibleComponents (Spec Tr.tensor) :=
-    ⟨irreducibleComponent (Scheme.Pullback.SpecOfPoint b₀),
+  let Tr : AlgebraicGeometry.Scheme.Pullback.Triplet D.toT kT := AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint b₀
+  let comp : irreducibleComponents (AlgebraicGeometry.Spec Tr.tensor) :=
+    ⟨irreducibleComponent (AlgebraicGeometry.Scheme.Pullback.SpecOfPoint b₀),
       irreducibleComponent_mem_irreducibleComponents _⟩
   let p := genericPoints.ofComponent comp
   let r := pullback.fst D.toT kT
   let q := pullback.snd D.toT kT
-  let xi₁ : ↑(pullback (C := Scheme.{u}) D.toT kT) := Tr.SpecTensorTo p.val
+  let xi₁ : ↑(Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) D.toT kT) := Tr.SpecTensorTo p.val
   have hrxi : r xi₁ = etaX :=
     (Tr.fst_SpecTensorTo_apply p.val).trans (by simpa [Tr] using hb₀)
   have hqxi : q xi₁ = zZ :=
@@ -533,7 +535,7 @@ theorem exists_isImpurity_quasiFiniteAt (P : PrePureSituation.{u}) [IsLocallyNoe
         t := xZ
         specializes := hzspec
         mapsToChosenPoint := ?_
-        X_T := pullback D.toT kT
+        X_T := Limits.pullback D.toT kT
         toX := r ≫ D.toX
         toT := q
         isPullback := (IsPullback.of_hasPullback D.toT kT).paste_horiz D.isPullback
@@ -543,19 +545,19 @@ theorem exists_isImpurity_quasiFiniteAt (P : PrePureSituation.{u}) [IsLocallyNoe
     rw [hix, ht₀]
     exact D.mapsToChosenPoint
   have hxiNested : xi₁ ∈ Stacks.Divisors.relativeAssassin q
-      ((Scheme.Modules.pullback r).obj F) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback r).obj F) := by
     rw [mem_relativeAssassin_pullback_iff]
     refine ⟨by rw [show r xi₁ = etaX from hrxi]; exact hetaAss, ?_⟩
-    have he : (⟨Scheme.Pullback.Triplet.ofPoint xi₁, Scheme.Pullback.SpecOfPoint xi₁⟩ :
-        Σ T : Scheme.Pullback.Triplet D.toT kT, Spec T.tensor) = ⟨Tr, p.val⟩ :=
-      (Scheme.Pullback.carrierEquiv (f := D.toT) (g := kT)).apply_symm_apply ⟨Tr, p.val⟩
-    let Good : (Σ T : Scheme.Pullback.Triplet D.toT kT, Spec T.tensor) → Prop := fun w =>
-      ∃ C ∈ irreducibleComponents (Spec w.1.tensor), IsGenericPoint w.2 C
-    change Good ⟨Scheme.Pullback.Triplet.ofPoint xi₁, Scheme.Pullback.SpecOfPoint xi₁⟩
+    have he : (⟨AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint xi₁, AlgebraicGeometry.Scheme.Pullback.SpecOfPoint xi₁⟩ :
+        Σ T : AlgebraicGeometry.Scheme.Pullback.Triplet D.toT kT, AlgebraicGeometry.Spec T.tensor) = ⟨Tr, p.val⟩ :=
+      (AlgebraicGeometry.Scheme.Pullback.carrierEquiv (f := D.toT) (g := kT)).apply_symm_apply ⟨Tr, p.val⟩
+    let Good : (Σ T : AlgebraicGeometry.Scheme.Pullback.Triplet D.toT kT, AlgebraicGeometry.Spec T.tensor) → Prop := fun w =>
+      ∃ C ∈ irreducibleComponents (AlgebraicGeometry.Spec w.1.tensor), IsGenericPoint w.2 C
+    change Good ⟨AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint xi₁, AlgebraicGeometry.Scheme.Pullback.SpecOfPoint xi₁⟩
     exact he.symm ▸ (show Good ⟨Tr, p.val⟩ from
       ⟨comp, comp.property, genericPoints.isGenericPoint_ofComponent comp⟩)
-  let eQ : D₁.pulledBack P ≅ (Scheme.Modules.pullback r).obj F :=
-    (Scheme.Modules.pullbackComp r D.toX).symm.app P.F
+  let eQ : D₁.pulledBack P ≅ (AlgebraicGeometry.Scheme.Modules.pullback r).obj F :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp r D.toX).symm.app P.F
   have hxiAss₁ : xi₁ ∈ Stacks.Divisors.relativeAssassin q (D₁.pulledBack P) := by
     rw [relativeAssassin_eq_of_moduleIso q eQ]
     exact hxiNested
@@ -563,7 +565,7 @@ theorem exists_isImpurity_quasiFiniteAt (P : PrePureSituation.{u}) [IsLocallyNoe
     obtain ⟨v, hv, hvEta⟩ := hetaXV
     rw [← hvEta]
     exact specializes_iff_mem_closure.mpr v.property
-  have hdisj : closure ({xi₁} : Set ↑(pullback (C := Scheme.{u}) D.toT kT)) ∩
+  have hdisj : closure ({xi₁} : Set ↑(Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) D.toT kT)) ∩
       Set.range (q.fiberι xZ) = ∅ := by
     refine Set.eq_empty_iff_forall_notMem.mpr fun y hy => ?_
     have hspec : xi₁ ⤳ y := specializes_iff_mem_closure.mpr hy.1
@@ -590,3 +592,4 @@ theorem exists_isImpurity_quasiFiniteAt (P : PrePureSituation.{u}) [IsLocallyNoe
 end AlgebraicGeometry
 
 end
+end Stacks

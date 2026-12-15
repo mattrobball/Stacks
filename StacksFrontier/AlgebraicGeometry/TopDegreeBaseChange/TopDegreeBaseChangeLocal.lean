@@ -55,7 +55,7 @@ attribute is placed: what is proved is a reduction step of (c), not (c).
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open DerivedCategory
 
 universe u
@@ -86,7 +86,7 @@ theorem isIso_homologyFunctor_map_derivedPullback_map_iff {U Z : Scheme.{u}} (j 
   refine (NatIso.isIso_map_iff (Functor.isoWhiskerRight
     (Stacks.Cohomology.DerivedOpenImmersion.derivedPullbackOpenImmersionIso j.toLRSHom.toShHom)
     (homologyFunctor U.Modules d)) φ).trans ?_
-  exact @Functor.isIso_homologyFunctor_map_mapDerivedCategory_map_iff _ _ _ _ _ _
+  exact @CategoryTheory.Functor.isIso_homologyFunctor_map_mapDerivedCategory_map_iff _ _ _ _ _ _
     (modulePullback j.toLRSHom.toShHom) hadd hlim inferInstance _ _ _ _ φ d
 
 variable {X'' Y'' : Scheme.{u}}

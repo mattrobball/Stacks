@@ -64,6 +64,7 @@ closed fibre of a module-finite algebra; Hensel factorization over `R` and the l
 idempotents along `m·B` for `B` module-finite over `R`.
 -/
 
+namespace Stacks
 section
 
 universe u
@@ -808,3 +809,4 @@ theorem hensel_idempotent_lift_of_finite (R : Type) [CommRing R] [HenselianLocal
 
 end
 end
+end Stacks

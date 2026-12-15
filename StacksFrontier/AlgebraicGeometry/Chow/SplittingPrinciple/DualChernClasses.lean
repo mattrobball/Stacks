@@ -119,7 +119,7 @@ by Stacks 0B8K — then `c₁(ℳ) ∩ α = -(c₁(ℒ) ∩ α)` in `A_k(X)` for
 theorem firstChernClassCapOfInvertible_eq_neg_of_tensorObj_iso_unit (k : ℤ) (L M : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property M]
-    (e : Scheme.Modules.tensorObj L M ≅ SheafOfModules.unit X.ringCatSheaf)
+    (e : AlgebraicGeometry.Scheme.Modules.tensorObj L M ≅ SheafOfModules.unit X.ringCatSheaf)
     (α : CycleGroup C p (k + 1)) :
     firstChernClassCapOfInvertible C p k M α = -firstChernClassCapOfInvertible C p k L α := by
   rw [eq_neg_iff_add_eq_zero, add_comm, firstChernClassCapOfInvertible_tensorObj C p k L M α,
@@ -135,7 +135,7 @@ theorem firstChernClassCapOnChow_eq_neg_of_tensorObj_iso_unit (k : ℤ) (L M : X
       (firstChernComponentCycleRule C p k L))
     (hM : FirstChernClassCapFactorsThroughRationalEquivalence C p k
       (firstChernComponentCycleRule C p k M))
-    (e : Scheme.Modules.tensorObj L M ≅ SheafOfModules.unit X.ringCatSheaf) :
+    (e : AlgebraicGeometry.Scheme.Modules.tensorObj L M ≅ SheafOfModules.unit X.ringCatSheaf) :
     firstChernClassCapOnChow C p k (firstChernComponentCycleRule C p k M) hM =
       -firstChernClassCapOnChow C p k (firstChernComponentCycleRule C p k L) hL := by
   refine QuotientAddGroup.addMonoidHom_ext _ (AddMonoidHom.ext fun α ↦ ?_)
@@ -152,7 +152,7 @@ theorem firstChernCapStep_eq_neg_of_tensorObj_iso_unit (n : ℤ) (L M : X.Module
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property M]
     (hfacL : InvertibleChernCapDescends C p L) (hfacM : InvertibleChernCapDescends C p M)
-    (e : Scheme.Modules.tensorObj L M ≅ SheafOfModules.unit X.ringCatSheaf) (i : ℕ) :
+    (e : AlgebraicGeometry.Scheme.Modules.tensorObj L M ≅ SheafOfModules.unit X.ringCatSheaf) (i : ℕ) :
     firstChernCapStep C p n M hfacM i = -firstChernCapStep C p n L hfacL i := by
   have h := firstChernClassCapOnChow_eq_neg_of_tensorObj_iso_unit C p
     (n - ((i + 1 : ℕ) : ℤ)) L M (hfacL _) (hfacM _) e
@@ -246,7 +246,7 @@ tensor inverse rather than as Stacks.SheafOfModules.dualSheaf; by Stacks 0B8K th
 to isomorphism and c_1 depends only on the isomorphism class \
 (firstChernClassCapOfInvertible_congr), so this is a change of spelling and not a weakening"]
 theorem chernClassCapExt_eq_zsmul_of_dualFiltration
-    (hdual : ∀ j, Scheme.Modules.tensorObj (L j) (M j) ≅ SheafOfModules.unit X.ringCatSheaf)
+    (hdual : ∀ j, AlgebraicGeometry.Scheme.Modules.tensorObj (L j) (M j) ≅ SheafOfModules.unit X.ringCatSheaf)
     (E EDual : ℕ → X.Modules)
     (sub : ∀ j : Fin r, L j ⟶ E ((j : ℕ) + 1)) (proj : ∀ j : Fin r, E ((j : ℕ) + 1) ⟶ E (j : ℕ))
     (hzero : ∀ j : Fin r, sub j ≫ proj j = 0)

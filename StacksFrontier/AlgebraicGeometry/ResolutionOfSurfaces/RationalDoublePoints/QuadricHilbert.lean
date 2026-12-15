@@ -53,6 +53,7 @@ it is only one half of the identification: what remains is the graded surjection
 * [Stacks Project, Tag 00K3](https://stacks.math.columbia.edu/tag/00K3)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Stacks.HilbertFunction.PolynomialQuotient
@@ -225,3 +226,4 @@ public theorem exists_isHomogeneous_eq_span_singleton_of_hilbertFunction
 end AlgebraicGeometry
 
 end
+end Stacks

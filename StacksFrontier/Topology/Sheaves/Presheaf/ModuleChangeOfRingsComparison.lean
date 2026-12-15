@@ -19,6 +19,7 @@ to restriction of scalars.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 open CategoryTheory
@@ -34,3 +35,4 @@ noncomputable def tensorPresheafIsoTensorPresheafFunctor {X : TopCat.{u}}
   (tensorPresheafAdj α).leftAdjointUniq
     ((Stacks.Sheafify.ChangeOfRingsAdjunction.tensorPresheafAdjunction 𝒪₁ 𝒪₂ α).ofNatIsoRight
       (Iso.refl _))
+end Stacks

@@ -31,9 +31,10 @@ deformation.
 * [Stacks Project, Tag 0D18](https://stacks.math.columbia.edu/tag/0D18)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Functor.Fiber.fiberInclusion
@@ -48,12 +49,12 @@ section TrivialLiftConjugation
 
 attribute [local instance] PredeformationConstruction.category
 
-open Functor
+open _root_.Functor _root_.CategoryTheory.Functor
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
   (iΛ : Spec (.of Λ) ⟶ S) (toS : Spec (.of k) ⟶ S) (hk : B.Contains (Spec (.of k)))
-  {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (x₀ : X)
   (hx₀ : (p ⋙ Over.post B.inclusion).obj x₀ =
     Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
@@ -154,7 +155,7 @@ public theorem exists_trivialLift_conjugation
         ∀ c : k, ∃ δ : t ⟶ t,
           δ.val.right ≫ η.inv ≫ (D.morphisms yε.val yε.val
               (P.map (tangentScaling (p := D.projection) (x := y.val) c))).arrow ≫ η.hom =
-            (letI := underPost_isFibered p hp x₀; Functor.pullbackFiberMap (Under.post p)
+            (letI := underPost_isFibered p hp x₀; CategoryTheory.Functor.pullbackFiberMap (Under.post p)
               (liftId k B S hS toS hk p x₀ hx) (liftBaseOverMap k B S hS toS hk p x₀ hx
                 ((fgSiteModule B hk).map (c • 𝟙 (FGModuleCat.of k k))))).right := by
   intro D yε t
@@ -230,3 +231,4 @@ end TrivialLiftConjugation
 end Deformation.Artin
 
 end
+end Stacks

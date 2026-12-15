@@ -99,13 +99,15 @@ schemes, whereas the statements below leave the universe of the module sections 
 * [Stacks Project, Tag 06WY](https://stacks.math.columbia.edu/tag/06WY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w' z w v u r m
 
 namespace CategoryTheory.Presieve
+open scoped _root_.CategoryTheory.Presieve
 
 /-- **Separatedness for a family of arrows is injectivity of the joint restriction map.**  Two
 amalgamations of a family of elements have the same restriction along each arrow of the family,
@@ -118,12 +120,13 @@ between separatedness for a covering family and injectivity of restriction to it
 theorem isSeparatedFor_ofArrows_of_injective {C : Type u} [Category.{v} C] {F : Cᵒᵖ ⥤ Type w}
     {X : C} {I : Type w'} {Y : I → C} (g : ∀ i, Y i ⟶ X)
     (hinj : Function.Injective fun s : F.obj (Opposite.op X) => fun i => F.map (g i).op s) :
-    IsSeparatedFor F (Presieve.ofArrows Y g) := fun _ _t₁ _t₂ ht₁ ht₂ =>
-  hinj (funext fun i => (ht₁ (g i) (ofArrows.mk i)).trans (ht₂ (g i) (ofArrows.mk i)).symm)
+    CategoryTheory.Presieve.IsSeparatedFor F (Presieve.ofArrows Y g) := fun _ _t₁ _t₂ ht₁ ht₂ =>
+  hinj (funext fun i => (ht₁ (g i) (CategoryTheory.Presieve.ofArrows.mk i)).trans (ht₂ (g i) (CategoryTheory.Presieve.ofArrows.mk i)).symm)
 
 end CategoryTheory.Presieve
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{r}}
   {Q P N : SheafOfModules.{m} R}
@@ -184,7 +187,7 @@ theorem surjective_val_app_of_forall_exists_isSheafFor_arrows (a : Q ⟶ P) (b :
             (cokernel.desc a.val b.val hab').app (op (Y i)) s = N.val.map (g i).op n) :
     Function.Surjective (b.val.app (op W)) :=
   surjective_val_app_of_surjective_app_cokernelDesc a b hab' (op W)
-    (Presheaf.surjective_app_of_forall_exists_isSheafFor_arrows
+    (CategoryTheory.Presheaf.surjective_app_of_forall_exists_isSheafFor_arrows
       (F := (cokernel a.val).presheaf ⋙ CategoryTheory.forget AddCommGrpCat.{m})
       (G := N.val.presheaf ⋙ CategoryTheory.forget AddCommGrpCat.{m})
       (Functor.whiskerRight ((PresheafOfModules.toPresheaf R.obj).map
@@ -192,13 +195,14 @@ theorem surjective_val_app_of_forall_exists_isSheafFor_arrows (a : Q ⟶ P) (b :
       (fun Z s t hst => hloc Z s t hst)
       fun n => by
         obtain ⟨I, Y, g, hpb, hsh, hcov, hsep, hn⟩ := h n
-        exact ⟨I, Y, g, hpb, hsh, (N.isSheafFor_ofArrows g hcov).isSeparatedFor, hsep, hn⟩)
+        exact ⟨I, Y, g, hpb, hsh, ((isSheafFor_ofArrows N g hcov)).isSeparatedFor, hsep, hn⟩)
 
 end SheafOfModules
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
 
 /-- **The fibre product of two affine objects of a slice of the associated fppf site over an
@@ -208,7 +212,7 @@ functor both carry the fibre product square to a fibre product square, the first
 is a connected shape and the second because every morphism of a category fibred in groupoids is
 strongly cartesian; and the functor to schemes preserves fibre products.  So the scheme underlying
 the fibre product is the fibre product of three affine schemes, which is affine. -/
-theorem isAffineOver_pullback (hp : p.IsFiberedInGroupoids) {x : 𝒳} {W Y Z : Over x}
+theorem isAffineOver_pullback (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x : 𝒳} {W Y Z : Over x}
     (f : Y ⟶ W) (g : Z ⟶ W) (hW : IsAffineOver B S hS (p.obj W.left))
     (hY : IsAffineOver B S hS (p.obj Y.left)) (hZ : IsAffineOver B S hS (p.obj Z.left)) :
     haveI : HasPullbacks 𝒳 := BigFppfOver.hasPullbacks_of_isFiberedInGroupoids B S hS p hp
@@ -217,12 +221,12 @@ theorem isAffineOver_pullback (hp : p.IsFiberedInGroupoids) {x : 𝒳} {W Y Z : 
   have h1 : IsPullback (CategoryTheory.Limits.pullback.fst f g).left
       (CategoryTheory.Limits.pullback.snd f g).left f.left g.left :=
     (IsPullback.of_hasPullback f g).map (Over.forget x)
-  have h2 := (Functor.IsFiberedInGroupoids.map_isPullback p hp f.left g.left _ _ h1).map
+  have h2 := (CategoryTheory.Functor.IsFiberedInGroupoids.map_isPullback p hp f.left g.left _ _ h1).map
     (BigFppfOver.toScheme B S hS)
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj W.left)) := hW
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj Y.left)) := hY
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj Z.left)) := hZ
-  exact IsAffine.of_isIso h2.isoPullback.hom
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj W.left)) := hW
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj Y.left)) := hY
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj Z.left)) := hZ
+  exact AlgebraicGeometry.IsAffine.of_isIso h2.isoPullback.hom
 
 /-- **Separatedness of a presheaf for every covering sieve of an affine object of a slice of the
 associated fppf site follows from injectivity of restriction to the members of the finite
@@ -239,7 +243,7 @@ This is the form in which separatedness of a presheaf cokernel is proved: there 
 no topology left in the hypothesis, only injectivity of a restriction map between the sections
 over two affine objects, which is what a base-change comparison along a faithfully flat covering
 morphism supplies. -/
-theorem isSeparatedFor_affine_of_injective_map (hp : p.IsFiberedInGroupoids) {x : 𝒳}
+theorem isSeparatedFor_affine_of_injective_map (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x : 𝒳}
     (F : (Over x)ᵒᵖ ⥤ Type z)
     (hinj : ∀ (Z : Over x), IsAffineOver B S hS (p.obj Z.left) →
       ∀ (k : ℕ) (Y : Fin k → Over x) (g : ∀ i, Y i ⟶ Z),
@@ -251,12 +255,12 @@ theorem isSeparatedFor_affine_of_injective_map (hp : p.IsFiberedInGroupoids) {x 
     Presieve.IsSeparatedFor F (T : Presieve Z) := by
   obtain ⟨k, Y, g, hYaff, hgT, hgcov⟩ :=
     exists_finite_affine_ofArrows_le_over B S hS p hp Z.hom hZ T hT
-  exact Presheaf.isSeparatedFor_of_exists_isSeparatedFor_le F T g hgT
-    (Presieve.isSeparatedFor_ofArrows_of_injective g (hinj Z hZ k Y g hYaff hgcov))
+  exact CategoryTheory.Presheaf.isSeparatedFor_of_exists_isSeparatedFor_le F T g hgT
+    (CategoryTheory.Presieve.isSeparatedFor_ofArrows_of_injective g (hinj Z hZ k Y g hYaff hgcov))
 
 section Presentation
 
-variable (hp : p.IsFiberedInGroupoids) {x : 𝒳}
+variable (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x : 𝒳}
   {R : Sheaf ((BigFppfOver.associatedTopology B S hS p .fppf).over x) RingCat.{r}}
   [HasSheafify ((BigFppfOver.associatedTopology B S hS p .fppf).over x) AddCommGrpCat.{m}]
   [((BigFppfOver.associatedTopology B S hS p .fppf).over x).WEqualsLocallyBijective
@@ -417,3 +421,4 @@ end Presentation
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

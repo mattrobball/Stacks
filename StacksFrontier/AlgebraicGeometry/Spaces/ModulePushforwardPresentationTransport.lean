@@ -125,9 +125,10 @@ nothing here proves it.
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Limits
 
@@ -155,10 +156,11 @@ noncomputable def isLimitForkMapComp {C : Type u} {D : Type u₂} [Category.{v} 
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {R U X Y : AlgebraicSpaces B S hS}
 
 /-! ### The preservation instance, named -/
@@ -274,3 +276,4 @@ theorem modulePushforwardPresentationForkApp (f : X ⟶ Y) (τ : U ⟶ X) (t s :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

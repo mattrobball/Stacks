@@ -24,6 +24,7 @@ the Tor-dimension clause in the proof of Stacks 0DKJ.
 * [Stacks Project, Tag 0DKJ](https://stacks.math.columbia.edu/tag/0DKJ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
@@ -38,18 +39,19 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] smallEtaleRingedSite_essentiallySmall
   Stacks.hasSheafCompose_forget₂_commRingCat
   RingedSite.sliceHasSheafify RingedSite.sliceWEqualsLocallyBijective pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
 
 /-- The derived category of the modules on a slice of the small étale site, built from the abelian
 structure named in `AlgebraicGeometry.Space.smallEtaleRingedSite_over_abelian`. -/
@@ -104,3 +106,4 @@ theorem hasFiniteTorDimension_derivedScalarRestriction_derivedTensor (f : X ⟶ 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

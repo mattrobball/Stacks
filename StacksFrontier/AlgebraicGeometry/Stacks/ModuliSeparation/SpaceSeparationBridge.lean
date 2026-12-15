@@ -17,15 +17,17 @@ public import StacksFrontier.AlgebraicGeometry.Stacks.StructureMorphism
 public import StacksFrontier.AlgebraicGeometry.Spaces.SeparatedTfae
 public import StacksFrontier.CategoryTheory.FiberedCategory.SliceAsElements
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An algebraic space is separated over `S` when the relative diagonal of the structure
 morphism of an algebraic stack it represents is universally closed.** Let `𝓝` be an algebraic
@@ -44,7 +46,7 @@ theorem isSeparatedOver_of_universallyClosed_relativeDiagonal_of_equivalenceOver
     {𝓝 : AlgebraicStacks.{u, w} B S hS}
     {N : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hN : IsAlgebraicSpace B S hS N)
     (eF : StacksRepresentableCFG.EquivalenceOver 𝓝.val.val.p
-      (presheafOfCategories (N ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (N ⋙ typeToCat)).p)
     (h : AlgebraicStacks.UniversallyClosed B S hS (relativeDiagonalAlgebraicStacks B S hS
       (structureMorphism B S hS 𝓝))) :
     Space.IsSeparatedOver B S hS N := by
@@ -64,8 +66,8 @@ theorem isSeparatedOver_of_universallyClosed_relativeDiagonal_of_equivalenceOver
     ((isSeparated_relativeDiagonal_tfae B S hS p hrep).out 4 1).1 h04XB
   let G := yoneda.obj X
   let eG : StacksRepresentableCFG.EquivalenceOver (schemeStack.{u, w} B S hS X).val.val.p
-      (presheafOfCategories (G ⋙ typeToCat)).p :=
-    PresheafOfCategories.sliceElementsEquivalenceOver X
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p :=
+    CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver X
   let r := representingMap B S hS 𝓝.val (schemeStack.{u, w} B S hS X).val N G eF eG p.hom
   have hloc : (Space.separatedProperty B S hS).IsLocalAtTarget
       (Space.Topology.fppf.precoverage.{u, u} B S hS) :=
@@ -91,3 +93,4 @@ theorem isSeparatedOver_of_universallyClosed_relativeDiagonal
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

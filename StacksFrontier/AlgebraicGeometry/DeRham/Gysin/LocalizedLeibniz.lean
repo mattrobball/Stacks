@@ -124,16 +124,18 @@ here.
 * [Stacks Project, Tag 0G74](https://stacks.math.columbia.edu/tag/0G74)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.SheafOfModules
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
 
 /-! ### Bookkeeping
@@ -354,6 +356,7 @@ theorem d_smul_formProduct_prodDegOne_of_mul_eq_one (p c : ℕ) (U : (Opens X.ca
 end AlgebraicGeometry.SheafOfModules
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- **`(f₁ ⋯ f_c)⁻¹`, over the principal open on which the product of the equations is
 invertible.** For global functions `f₁, …, f_c` on a scheme `X`, the restriction of `f₁ ⋯ f_c` to
@@ -361,13 +364,13 @@ invertible.** For global functions `f₁, …, f_c` on a scheme `X`, the restric
 `AlgebraicGeometry.RingedSpace.isUnit_res_basicOpen`, and this is its inverse. It is the
 denominator of the Gysin fraction of [Stacks, Tag 0G83], inverted on the largest open set on
 which that is possible. -/
-def equationsProductInv {X : Scheme.{u}} {c : ℕ} (f : Fin c → Γ(X, ⊤)) :
+def equationsProductInv {X : AlgebraicGeometry.Scheme.{u}} {c : ℕ} (f : Fin c → Γ(X, ⊤)) :
     X.toRingedSpace.sheaf.obj.obj (op (X.basicOpen (∏ j, f j))) :=
   (X.toRingedSpace.isUnit_res_basicOpen (∏ j, f j)).unit⁻¹.val
 
 /-- `AlgebraicGeometry.Scheme.equationsProductInv` is an inverse of the restriction of
 `f₁ ⋯ f_c` to the principal open of that product. -/
-theorem mul_equationsProductInv {X : Scheme.{u}} {c : ℕ} (f : Fin c → Γ(X, ⊤))
+theorem mul_equationsProductInv {X : AlgebraicGeometry.Scheme.{u}} {c : ℕ} (f : Fin c → Γ(X, ⊤))
     (g : X.toRingedSpace.sheaf.obj.obj (op (X.basicOpen (∏ j, f j))))
     (hg : g = X.presheaf.map (homOfLE (le_top : X.basicOpen (∏ j, f j) ≤ ⊤)).op (∏ j, f j)) :
     g * equationsProductInv f = 1 := by
@@ -377,8 +380,9 @@ theorem mul_equationsProductInv {X : Scheme.{u}} {c : ℕ} (f : Fin c → Γ(X, 
 end AlgebraicGeometry.Scheme
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Differentiating the Gysin fraction of a morphism of schemes differentiates its numerator
 alone.** For `π : X ⟶ S`, global functions `f₁, …, f_c` on `X`, an open set `U` on which the
@@ -441,3 +445,4 @@ theorem d_smul_equationsWedge_basicOpen (π : X ⟶ S) {c : ℕ} (f : Fin c → 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

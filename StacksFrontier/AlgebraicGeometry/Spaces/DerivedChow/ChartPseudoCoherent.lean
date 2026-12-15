@@ -22,6 +22,7 @@ source reads as "`K|_W` is pseudo-coherent relative to `A`".
 * `DerivedChowDatum.isPseudoCoherent_restrictScalars_representedAffineDerivedSections`
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -33,7 +34,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.AlgebraicGeometry.ProjPolyChart (polyGrading projToSpecCoeff)
 open AlgebraicGeometry.Space.DerivedChow
 
@@ -42,16 +43,17 @@ universe u
 attribute [local instance] MvPolynomial.gradedAlgebra
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
   SmallEtale.instHasSheafifyOver SmallEtale.instWEqualsLocallyBijectiveOver
 
-variable (B : BigFppfSite.{u}) {A : Type u} [CommRing A] (hA : B.Contains (Spec (CommRingCat.of A)))
+variable (B : BigFppfSite.{u}) {A : Type u} [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
 
 /-- Pseudo-coherence of an object of `D(𝒪_X)` is invariant under isomorphism. -/
 private theorem isPseudoCoherent_of_iso_smallEtale {S : Type u} [CommRing S]
-    {hS : B.Contains (Spec (CommRingCat.of S))} {X : AlgebraicSpaces B _ hS}
+    {hS : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of S))} {X : AlgebraicSpaces B _ hS}
     {E E' : DerivedCategory (Modules.{u, u} B _ hS X.obj X.property)}
     (h : (smallEtaleRingedSite B _ hS X.obj X.property).IsPseudoCoherent E) (e : E' ≅ E) :
     (smallEtaleRingedSite B _ hS X.obj X.property).IsPseudoCoherent E' :=
@@ -65,7 +67,7 @@ affine scheme `U₀`, with `g : U₀ ⟶ V₀` the morphism `W ⟶ V`. Under the
 `AlgebraicGeometry.Space.DerivedChowDatum.isPseudoCoherent_derivedPushforward_productSnd`,
 `RΓ(U₀, K|_{U₀})`, with scalars restricted along `Γ(V₀) ⟶ Γ(U₀)`, is pseudo-coherent. -/
 theorem DerivedChowDatum.isPseudoCoherent_restrictScalars_representedAffineDerivedSections
-    {X : AlgebraicSpaces B (Spec (CommRingCat.of A)) hA}
+    {X : AlgebraicSpaces B (AlgebraicGeometry.Spec (CommRingCat.of A)) hA}
     (hfp : IsFinitePresentation B _ hA (toBase B _ hA X).hom)
     (K : DerivedCategory (Modules.{u, u} B _ hA X.obj X.property)) (hK : QcohDerived B _ hA X K)
     (h : ∀ E : DerivedCategory (Modules.{u, u} B _ hA X.obj X.property),
@@ -75,9 +77,9 @@ theorem DerivedChowDatum.isPseudoCoherent_restrictScalars_representedAffineDeriv
             ((derivedModulePushforward B _ hA (toBase B _ hA X)).obj
               (((smallEtaleDerivedTensor B _ hA X).obj E).obj K))))
     {x : points B _ hA X.obj} (D : DerivedChowDatum X x)
-    {U₀ V₀ : BigFppfOver B (Spec (CommRingCat.of A)) hA}
-    [IsAffine ((BigFppfOver.toScheme B _ hA).obj U₀)]
-    [IsAffine ((BigFppfOver.toScheme B _ hA).obj V₀)]
+    {U₀ V₀ : BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of A)) hA}
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ hA).obj U₀)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ hA).obj V₀)]
     (eV : D.V ≅ schemeSpace V₀) (eW : schemeSpace U₀ ≅ overOpen D.i D.v)
     (g : U₀ ⟶ V₀)
     (hg : representedSpaceMap B _ hA g = eW.hom ≫ overOpenToOpen D.i D.v ≫ eV.hom) :
@@ -140,3 +142,4 @@ theorem DerivedChowDatum.isPseudoCoherent_restrictScalars_representedAffineDeriv
 end AlgebraicGeometry.Space
 
 end
+end Stacks

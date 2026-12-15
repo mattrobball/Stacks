@@ -129,15 +129,17 @@ the neighbourhood produced here *is* a chart.
 * [Stacks Project, Tag 05VQ](https://stacks.math.columbia.edu/tag/05VQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### From a free Zariski chart module to freeness on the chart space -/
 
@@ -153,7 +155,7 @@ scheme, the comparison of a representable algebraic space with its scheme
 (`AlgebraicGeometry.Space.isFiniteFree_representedSmallEtaleModule_iff`), and the identification
 of the result with the inverse image of Stacks 03LU. -/
 theorem isFiniteFree_modulePullback_chartToSpace (X : AlgebraicSpaces B S hS)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hqc : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hqc : (SheafOfModules.IsQuasicoherentOnSite F))
     (A : SmallEtale B S hS X.obj)
     (h : SheafOfModules.IsFiniteFree (chartScheme A).ringCatSheaf
       (chartSchemeModule B S hS X F hqc A)) :
@@ -163,7 +165,7 @@ theorem isFiniteFree_modulePullback_chartToSpace (X : AlgebraicSpaces B S hS)
         (chartSpace B S hS X A).property).O)
       ((modulePullback B S hS (chartToSpace B S hS X A)).obj F) := by
   have := isQuasicoherent_chartSchemeModule B S hS X F hqc A
-  have h3 := (_root_.AlgebraicGeometry.SmallEtale.isFiniteFree_associatedModule_iff
+  have h3 := (SmallEtale.isFiniteFree_associatedModule_iff
     (associatedBigEtaleSite B) (chartScheme A)
     ((SmallEtale.toOver B S hS X.obj).obj A).left.property
     (chartSchemeModule B S hS X F hqc A)).2 h
@@ -197,7 +199,7 @@ module on the open subscheme by
 `AlgebraicGeometry.Space.isFiniteFree_modulePullback_chartToSpace` carries it to the chart
 space. -/
 theorem isFreeModule_chartOpenNeighborhood (X : AlgebraicSpaces B S hS)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hqc : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hqc : (SheafOfModules.IsQuasicoherentOnSite F))
     {xbar : GeometricPoint B S hS X.obj} (N : SmallEtaleNeighborhood xbar)
     (W : (chartScheme N.chart).Opens) (hw : chartPoint B S hS X.obj N ∈ W) {r : ℕ}
     (e : (restrictToChart B S hS X.property F N.chart).over W ≅
@@ -208,7 +210,7 @@ theorem isFreeModule_chartOpenNeighborhood (X : AlgebraicSpaces B S hS)
   have iso : restrictToChart B S hS X.property F (chartOpenNeighborhood B S hS N W hw).chart ≅
       SheafOfModules.free (ULift.{u} (Fin r)) :=
     (nonempty_over_restrictToChart_chartOpenNeighborhood B S hS X F hqc N W hw).some.symm ≪≫
-      (Scheme.Modules.overEquiv W).functor.mapIso e ≪≫
+      (AlgebraicGeometry.Scheme.Modules.overEquiv W).functor.mapIso e ≪≫
       Scheme.Modules.overEquivFunctorObjFree W (ULift.{u} (Fin r))
   have hff : SheafOfModules.IsFiniteFree
       (chartScheme (chartOpenNeighborhood B S hS N W hw).chart).ringCatSheaf
@@ -267,7 +269,7 @@ space of that open, which is an étale neighbourhood of algebraic spaces contain
 point by `AlgebraicGeometry.Space.chartFieldValuedPoint_pointsMap`. -/
 theorem mem_etaleFreeLocus_of_flat_geometricFibreModuleStalk
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hqc : F.IsQuasicoherentOnSite) (hf : IsLocallyOfFinitePresentation B S hS f.hom)
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite F)) (hf : IsLocallyOfFinitePresentation B S hS f.hom)
     (hfp : IsFinitePresentationOnCharts B S hS X.property F)
     (xbar : GeometricPoint B S hS X.obj)
     (hflat : IsFlatOverAtGeometricPoint B S hS f F xbar)
@@ -328,7 +330,7 @@ type."]
 theorem etaleFreeLocus_modulePullback_eq
     {X Y X' Y' : AlgebraicSpaces B S hS} {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y} {g : Y' ⟶ Y}
     (hpb : IsPullback g' f' f g) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hqc : F.IsQuasicoherentOnSite) (hf : IsLocallyOfFinitePresentation B S hS f.hom)
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite F)) (hf : IsLocallyOfFinitePresentation B S hS f.hom)
     (hfp : SheafOfModules.IsFinitePresentationOnSite F)
     (hflat : IsFlatOver B S hS X.property f.hom F) :
     etaleFreeLocus B S hS ((modulePullback B S hS g').obj F) =
@@ -349,3 +351,4 @@ theorem etaleFreeLocus_modulePullback_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -151,10 +151,10 @@ generic point, and then the obstruction of [Stacks, Tag 0AWC] at the open immers
 integral locally Noetherian schemes would contradict that coherence. -/
 theorem two_le_ringKrullDim_quotient_adicCompletion_stalk_pointClosure {U X : Scheme.{u}}
     [IsLocallyNoetherian U] [IsLocallyNoetherian X] (j : U ⟶ X) [IsOpenImmersion j] (x : U)
-    (h : ((Scheme.Modules.pushforward ((Scheme.IdealSheafData.vanishingIdeal
+    (h : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward ((Scheme.IdealSheafData.vanishingIdeal
           (Closeds.closure ({x} : Set U))).subschemeι ≫ j)).obj
         (SheafOfModules.unit.{u} (Scheme.IdealSheafData.vanishingIdeal
-          (Closeds.closure ({x} : Set U))).subscheme.ringCatSheaf)).IsCoherent)
+          (Closeds.closure ({x} : Set U))).subscheme.ringCatSheaf))))
     {w : (Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({j x} : Set X))).subscheme}
     (hw : (Scheme.IdealSheafData.vanishingIdeal
@@ -177,23 +177,23 @@ theorem two_le_ringKrullDim_quotient_adicCompletion_stalk_pointClosure {U X : Sc
         (Closeds.closure ({j x} : Set X))).subscheme.presheaf.stalk w))
       ((Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure ({j x} : Set X))).subscheme.presheaf.stalk w) ⧸ p) := by
-  obtain ⟨j', hj', hcomm⟩ := Scheme.IdealSheafData.exists_isOpenImmersion_pointClosure j x
-  have : IsIntegral (Scheme.IdealSheafData.vanishingIdeal
+  obtain ⟨j', hj', hcomm⟩ := AlgebraicGeometry.Scheme.IdealSheafData.exists_isOpenImmersion_pointClosure j x
+  have : AlgebraicGeometry.IsIntegral (Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({x} : Set U))).subscheme :=
-    Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x
-  have : IsIntegral (Scheme.IdealSheafData.vanishingIdeal
+    AlgebraicGeometry.Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x
+  have : AlgebraicGeometry.IsIntegral (Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({j x} : Set X))).subscheme :=
-    Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure (j x)
+    AlgebraicGeometry.Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure (j x)
   have : IsLocallyNoetherian (Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({j x} : Set X))).subscheme :=
-    Scheme.IdealSheafData.isLocallyNoetherian_subscheme _
+    AlgebraicGeometry.Scheme.IdealSheafData.isLocallyNoetherian_subscheme _
   have := h
   -- `j_* i_{W,*} 𝒪_W` is coherent, hence so is `j'_* 𝒪_W`.
-  have hiter : ((Scheme.Modules.pushforward j).obj
+  have hiter : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj
       ((Scheme.Modules.pushforward (Scheme.IdealSheafData.vanishingIdeal
           (Closeds.closure ({x} : Set U))).subschemeι).obj
         (SheafOfModules.unit.{u} (Scheme.IdealSheafData.vanishingIdeal
-          (Closeds.closure ({x} : Set U))).subscheme.ringCatSheaf))).IsCoherent :=
+          (Closeds.closure ({x} : Set U))).subscheme.ringCatSheaf)))) :=
     isCoherent_of_iso
       ((Scheme.Modules.pushforwardComp (Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure ({x} : Set U))).subschemeι j).app _)
@@ -230,18 +230,18 @@ theorem isCoherent_pushforward_pointClosure_of_isCoherent_pushforward_closure {U
         (Closeds.closure ({j x} : Set X))).subschemeι =
       (Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure ({x} : Set U))).subschemeι ≫ j)
-    (h : ((Scheme.Modules.pushforward j').obj
+    (h : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j').obj
       (SheafOfModules.unit.{u} (Scheme.IdealSheafData.vanishingIdeal
-        (Closeds.closure ({x} : Set U))).subscheme.ringCatSheaf)).IsCoherent) :
-    ((Scheme.Modules.pushforward ((Scheme.IdealSheafData.vanishingIdeal
+        (Closeds.closure ({x} : Set U))).subscheme.ringCatSheaf)))) :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward ((Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure ({x} : Set U))).subschemeι ≫ j)).obj
       (SheafOfModules.unit.{u} (Scheme.IdealSheafData.vanishingIdeal
-        (Closeds.closure ({x} : Set U))).subscheme.ringCatSheaf)).IsCoherent := by
+        (Closeds.closure ({x} : Set U))).subscheme.ringCatSheaf))) := by
   -- Stated at the composite functor, which is where the isomorphism below asks for it.
-  have : ((Scheme.Modules.pushforward (Scheme.IdealSheafData.vanishingIdeal
+  have : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure ({x} : Set U))).subschemeι ⋙ Scheme.Modules.pushforward j).obj
       (SheafOfModules.unit.{u} (Scheme.IdealSheafData.vanishingIdeal
-        (Closeds.closure ({x} : Set U))).subscheme.ringCatSheaf)).IsCoherent :=
+        (Closeds.closure ({x} : Set U))).subscheme.ringCatSheaf))) :=
     (isCoherent_pushforward_pointClosure_iff j x j' comm).mpr h
   exact isCoherent_of_iso
     ((Scheme.Modules.pushforwardComp (Scheme.IdealSheafData.vanishingIdeal
@@ -267,14 +267,14 @@ attached. Everything else the criterion needs is proved: the forward implication
 [Stacks, Tag 0BK1] is stated at. -/
 theorem isCoherent_pushforward_iff_forall_two_le_ringKrullDim_of_pointClosure {U X : Scheme.{u}}
     [IsLocallyNoetherian U] [IsLocallyNoetherian X] (j : U ⟶ X) [IsOpenImmersion j]
-    (F : U.Modules) [F.IsCoherent]
-    (hBJZ : ((Scheme.Modules.pushforward j).obj F).IsCoherent ↔
+    (F : U.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    (hBJZ : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj F)) ↔
       ∀ x : U, x ∈ Stacks.Divisors.associatedPoints F →
-        ((Scheme.Modules.pushforward ((Scheme.IdealSheafData.vanishingIdeal
+        (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward ((Scheme.IdealSheafData.vanishingIdeal
             (Closeds.closure ({x} : Set U))).subschemeι ≫ j)).obj
           (SheafOfModules.unit.{u} (Scheme.IdealSheafData.vanishingIdeal
-            (Closeds.closure ({x} : Set U))).subscheme.ringCatSheaf)).IsCoherent)
-    (hBK1 : ∀ (W Z : Scheme.{u}) (j' : W ⟶ Z), IsOpenImmersion j' → IsIntegral Z →
+            (Closeds.closure ({x} : Set U))).subscheme.ringCatSheaf))))
+    (hBK1 : ∀ (W Z : Scheme.{u}) (j' : W ⟶ Z), IsOpenImmersion j' → AlgebraicGeometry.IsIntegral Z →
       IsLocallyNoetherian Z → Nonempty W →
       (∀ z : Z, z ∉ Set.range j'.base →
         ∀ q : Ideal (AdicCompletion (maximalIdeal (Z.presheaf.stalk z)) (Z.presheaf.stalk z)),
@@ -283,9 +283,9 @@ theorem isCoherent_pushforward_iff_forall_two_le_ringKrullDim_of_pointClosure {U
             (AdicCompletion (maximalIdeal (Z.presheaf.stalk z)) (Z.presheaf.stalk z)) q →
           (2 : WithBot ℕ∞) ≤ ringKrullDim
             (AdicCompletion (maximalIdeal (Z.presheaf.stalk z)) (Z.presheaf.stalk z) ⧸ q)) →
-      ((Scheme.Modules.pushforward j').obj
-        (SheafOfModules.unit.{u} W.ringCatSheaf)).IsCoherent) :
-    ((Scheme.Modules.pushforward j).obj F).IsCoherent ↔
+      (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j').obj
+        (SheafOfModules.unit.{u} W.ringCatSheaf)))) :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj F)) ↔
       ∀ x : U, x ∈ Stacks.Divisors.associatedPoints F →
         ∀ w : (Scheme.IdealSheafData.vanishingIdeal
           (Closeds.closure ({j x} : Set X))).subscheme,
@@ -312,16 +312,16 @@ theorem isCoherent_pushforward_iff_forall_two_le_ringKrullDim_of_pointClosure {U
   refine ⟨fun hF x hx w hw p hp =>
       two_le_ringKrullDim_quotient_adicCompletion_stalk_pointClosure j x (hBJZ.mp hF x hx) hw hp,
     fun hdim => hBJZ.mpr fun x hx => ?_⟩
-  obtain ⟨j', hj', hcomm⟩ := Scheme.IdealSheafData.exists_isOpenImmersion_pointClosure j x
-  have : IsIntegral (Scheme.IdealSheafData.vanishingIdeal
+  obtain ⟨j', hj', hcomm⟩ := AlgebraicGeometry.Scheme.IdealSheafData.exists_isOpenImmersion_pointClosure j x
+  have : AlgebraicGeometry.IsIntegral (Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({x} : Set U))).subscheme :=
-    Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x
-  have : IsIntegral (Scheme.IdealSheafData.vanishingIdeal
+    AlgebraicGeometry.Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x
+  have : AlgebraicGeometry.IsIntegral (Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({j x} : Set X))).subscheme :=
-    Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure (j x)
+    AlgebraicGeometry.Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure (j x)
   have : IsLocallyNoetherian (Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({j x} : Set X))).subscheme :=
-    Scheme.IdealSheafData.isLocallyNoetherian_subscheme _
+    AlgebraicGeometry.Scheme.IdealSheafData.isLocallyNoetherian_subscheme _
   exact isCoherent_pushforward_pointClosure_of_isCoherent_pushforward_closure j x j' hcomm
     (hBK1 _ _ j' hj' inferInstance inferInstance inferInstance fun w hw p hp =>
       hdim x hx w ((notMem_range_pointClosure_iff j x j' hcomm w).mp hw) p hp)

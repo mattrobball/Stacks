@@ -36,19 +36,21 @@ locally Noetherian, and let `u ∈ U` be a point such that `dim(𝒪_{U, u'}) �
 * [Stacks Project, Tag 03LO](https://stacks.math.columbia.edu/tag/03LO)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Stacks.Groupoids
+open _root_.CategoryTheory _root_.TopologicalSpace Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidScheme
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- The `R`-orbit of a point `u` of the object scheme of a groupoid scheme, namely the set of
 points reached by an arrow with source `u`, is finite as soon as the source map is finite. -/
-theorem finite_setOf_exists_arrow_source_eq (G : GroupoidScheme S) [IsFinite G.source.left]
+theorem finite_setOf_exists_arrow_source_eq (G : GroupoidScheme S) [AlgebraicGeometry.IsFinite G.source.left]
     (u : G.objects.left) :
     {u' : G.objects.left |
       ∃ r : G.arrows.left, G.source.left.base r = u ∧ G.target.left.base r = u'}.Finite := by
@@ -86,21 +88,21 @@ separated and locally Noetherian, and let `u` be a point of the object scheme wh
 consists of points with stalks of Krull dimension at most one. Then `u` lies in an invariant open
 of the object scheme which is contained in an affine open. -/
 theorem exists_isInvariantOpen_mem_le_isAffineOpen_of_krullDimLE_one
-    (G : GroupoidScheme S) [IsFinite G.source.left] [IsFinite G.target.left]
-    [G.objects.left.IsSeparated] [IsLocallyNoetherian G.objects.left]
+    (G : GroupoidScheme S) [AlgebraicGeometry.IsFinite G.source.left] [AlgebraicGeometry.IsFinite G.target.left]
+    [G.objects.left.IsSeparated] [AlgebraicGeometry.IsLocallyNoetherian G.objects.left]
     (u : G.objects.left)
     (hdim : ∀ u' : G.objects.left,
       (∃ r : G.arrows.left, G.source.left.base r = u ∧ G.target.left.base r = u') →
         Ring.KrullDimLE 1 (G.objects.left.presheaf.stalk u')) :
     ∃ V U' : G.objects.left.Opens,
-      IsInvariantOpen G V ∧ IsAffineOpen U' ∧ u ∈ V ∧ V ≤ U' := by
+      IsInvariantOpen G V ∧ AlgebraicGeometry.IsAffineOpen U' ∧ u ∈ V ∧ V ≤ U' := by
   classical
   set Orb : Set G.objects.left := {u' : G.objects.left |
     ∃ r : G.arrows.left, G.source.left.base r = u ∧ G.target.left.base r = u'}
   have : Finite Orb := (finite_setOf_exists_arrow_source_eq G u).to_subtype
   obtain ⟨U', hU'aff, hU'mem⟩ :=
     exists_isAffineOpen_containing_of_stalk_krullDimLE_one_of_finite_components
-      G.objects.left (_root_.AlgebraicGeometry.finite_irreducibleComponents_of_isCompact
+      G.objects.left (finite_irreducibleComponents_of_isCompact
         G.objects.left)
       (fun z : Orb => (z : G.objects.left)) (fun _ => inferInstance)
       (fun z => hdim (z : G.objects.left) z.property)
@@ -123,13 +125,13 @@ point of the orbit of `u` has a stalk of Krull dimension at most one. Then `u` l
 invariant affine open of the object scheme. -/
 @[stacks 0ABI]
 theorem exists_isInvariantOpen_isAffineOpen_mem_of_krullDimLE_one
-    (G : GroupoidScheme S) [IsFinite G.source.left] [IsFinite G.target.left]
-    [G.objects.left.IsSeparated] [IsLocallyNoetherian G.objects.left]
+    (G : GroupoidScheme S) [AlgebraicGeometry.IsFinite G.source.left] [AlgebraicGeometry.IsFinite G.target.left]
+    [G.objects.left.IsSeparated] [AlgebraicGeometry.IsLocallyNoetherian G.objects.left]
     (u : G.objects.left)
     (hdim : ∀ u' : G.objects.left,
       (∃ r : G.arrows.left, G.source.left.base r = u ∧ G.target.left.base r = u') →
         Ring.KrullDimLE 1 (G.objects.left.presheaf.stalk u')) :
-    ∃ W : G.objects.left.Opens, IsInvariantOpen G W ∧ IsAffineOpen W ∧ u ∈ W := by
+    ∃ W : G.objects.left.Opens, IsInvariantOpen G W ∧ AlgebraicGeometry.IsAffineOpen W ∧ u ∈ W := by
   obtain ⟨V, U', hVinv, hU'aff, huV, hVU'⟩ :=
     exists_isInvariantOpen_mem_le_isAffineOpen_of_krullDimLE_one G u hdim
   exact exists_isInvariantOpen_isAffineOpen_mem_of_le_isAffineOpen
@@ -138,3 +140,4 @@ theorem exists_isInvariantOpen_isAffineOpen_mem_of_krullDimLE_one
 end AlgebraicGeometry.GroupoidScheme
 
 end
+end Stacks

@@ -22,12 +22,14 @@ of a morphism `ψ : L⟦-1⟧ ⟶ E`, with `ι : E ⟶ M` the inclusion `mapping
 * [Stacks Project, Tag 0FPV](https://stacks.math.columbia.edu/tag/0FPV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
-  CategoryTheory.Pretriangulated
+open _root_.CategoryTheory CategoryTheory.Category CategoryTheory.Limits
+  _root_.CategoryTheory.Pretriangulated
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 universe w v u
 
@@ -51,7 +53,7 @@ theorem exists_splice_triangle_mappingCone (E L : CochainComplex A ℤ) (m : ℤ
       (∀ i : ℤ, m ≤ i → IsIso (ι.f i)) ∧ (∀ i : ℤ, i < m → IsIso (π.f i)) ∧
       Triangle.mk (DerivedCategory.Q.map ι) (DerivedCategory.Q.map π) g ∈
         distTriang (DerivedCategory A) ∧
-      ∃ (ψ : L⟦(-1 : ℤ)⟧ ⟶ E) (e : M ≅ mappingCone ψ), ι ≫ e.hom = mappingCone.inr ψ := by
+      ∃ (ψ : L⟦(-1 : ℤ)⟧ ⟶ E) (e : M ≅ _root_.CochainComplex.mappingCone ψ), ι ≫ e.hom = _root_.CochainComplex.mappingCone.inr ψ := by
   have hFLE : (L⟦(-1 : ℤ)⟧).IsStrictlyLE m := L.isStrictlyLE_shift (m - 1) (-1) m (by lia)
   have eC : ((L⟦(-1 : ℤ)⟧)⟦(1 : ℤ)⟧) ≅ L :=
     (shiftFunctorCompIsoId (CochainComplex A ℤ) (-1 : ℤ) (1 : ℤ) (by lia)).app L
@@ -64,12 +66,12 @@ theorem exists_splice_triangle_mappingCone (E L : CochainComplex A ℤ) (m : ℤ
   obtain ⟨γ, hγ⟩ :=
     (CategoryTheory.shiftFunctor (DerivedCategory A) (1 : ℤ)).map_surjective (-(e.inv ≫ g))
   obtain ⟨ψ, hψ⟩ := exists_hom_Q_map_eq (L⟦(-1 : ℤ)⟧) E m γ
-  obtain ⟨p₃, hp₃⟩ : ∃ p₃ : mappingCone ψ ⟶ (L⟦(-1 : ℤ)⟧)⟦(1 : ℤ)⟧,
-      p₃ = (mappingCone.triangle ψ).mor₃ := ⟨_, rfl⟩
-  have hdist : (DerivedCategory.Q.mapTriangle.obj (mappingCone.triangle ψ)).rotate ∈
+  obtain ⟨p₃, hp₃⟩ : ∃ p₃ : _root_.CochainComplex.mappingCone ψ ⟶ (L⟦(-1 : ℤ)⟧)⟦(1 : ℤ)⟧,
+      p₃ = (_root_.CochainComplex.mappingCone.triangle ψ).mor₃ := ⟨_, rfl⟩
+  have hdist : (DerivedCategory.Q.mapTriangle.obj (_root_.CochainComplex.mappingCone.triangle ψ)).rotate ∈
       distTriang (DerivedCategory A) :=
     rot_of_distTriang _ (DerivedCategory.mappingCone_triangle_distinguished ψ)
-  refine ⟨mappingCone ψ, mappingCone.inr ψ, p₃ ≫ eC.hom, ?_, ?_, ?_, ψ, Iso.refl _,
+  refine ⟨_root_.CochainComplex.mappingCone ψ, _root_.CochainComplex.mappingCone.inr ψ, p₃ ≫ eC.hom, ?_, ?_, ?_, ψ, Iso.refl _,
     Category.comp_id _⟩
   · intro i hi
     refine mappingCone.isIso_inr_f ψ i ?_
@@ -86,13 +88,13 @@ theorem exists_splice_triangle_mappingCone (E L : CochainComplex A ℤ) (m : ℤ
     exact IsIso.comp_isIso' h₂ h₃
   · refine isomorphic_distinguished _ hdist _ ?_
     refine Triangle.isoMk _ _ (Iso.refl (DerivedCategory.Q.obj E))
-      (Iso.refl (DerivedCategory.Q.obj (mappingCone ψ))) e ?_ ?_ ?_
-    · exact (comp_id (DerivedCategory.Q.map (mappingCone.inr ψ))).trans (id_comp _).symm
+      (Iso.refl (DerivedCategory.Q.obj (_root_.CochainComplex.mappingCone ψ))) e ?_ ?_ ?_
+    · exact (comp_id (DerivedCategory.Q.map (_root_.CochainComplex.mappingCone.inr ψ))).trans (id_comp _).symm
     · have hcancel : DerivedCategory.Q.map eC.hom ≫ DerivedCategory.Q.map eC.inv =
           𝟙 (DerivedCategory.Q.obj ((L⟦(-1 : ℤ)⟧)⟦(1 : ℤ)⟧)) := by
         rw [← DerivedCategory.Q.map_comp, Iso.hom_inv_id, DerivedCategory.Q.map_id]
       have key : DerivedCategory.Q.map (p₃ ≫ eC.hom) ≫ e.hom =
-          DerivedCategory.Q.map (mappingCone.triangle ψ).mor₃ ≫
+          DerivedCategory.Q.map (_root_.CochainComplex.mappingCone.triangle ψ).mor₃ ≫
             (DerivedCategory.Q.commShiftIso (1 : ℤ)).hom.app (L⟦(-1 : ℤ)⟧) := by
         rw [DerivedCategory.Q.map_comp, he]
         simp only [assoc]
@@ -108,3 +110,4 @@ end Splice
 end CochainComplex
 
 end
+end Stacks

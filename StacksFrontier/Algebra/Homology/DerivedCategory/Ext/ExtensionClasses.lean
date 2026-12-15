@@ -39,13 +39,15 @@ The declaration stating the definition of 010K is `CategoryTheory.Abelian.Yoneda
 * [Stacks Project, Tag 010K](https://stacks.math.columbia.edu/tag/010K)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u
 
 namespace CategoryTheory.Abelian
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Abelian
 
-open CategoryTheory Limits
+open CategoryTheory _root_.CategoryTheory Limits
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -109,7 +111,7 @@ variable [HasExt.{w} C]
 
 /-- The map `Ext_𝒜(B, A) → Ext^1_𝒜(B, A)` sending the class of an extension to its derived
 extension class `ShortComplex.ShortExact.extClass`. -/
-noncomputable def toExt : YonedaExt B A → Ext.{w} B A 1 :=
+noncomputable def toExt : YonedaExt B A → Abelian.Ext.{w} B A 1 :=
   _root_.Quotient.lift (fun E : Extension B A => E.shortExact.extClass) fun E F h =>
     ((Ext.extClass_surjective_and_eq_iff_iso_and_baerSum C B A).2.1 E.X F.X E.f E.g E.zero F.f F.g
       F.zero E.shortExact F.shortExact).2 (Extension.isIsomorphic_iff.1 h)
@@ -130,7 +132,7 @@ lemma toExt_bijective : Function.Bijective (toExt.{w} (B := B) (A := A)) := by
 /-- **`Ext_𝒜(B, A)` is the derived `Ext^1_𝒜(B, A)`.** The class map of short exact sequences
 induces a bijection from the isomorphism classes of extensions of `B` by `A` onto
 `CategoryTheory.Abelian.Ext B A 1`. -/
-noncomputable def equivExt (B A : C) : YonedaExt B A ≃ Ext.{w} B A 1 :=
+noncomputable def equivExt (B A : C) : YonedaExt B A ≃ Abelian.Ext.{w} B A 1 :=
   Equiv.ofBijective toExt toExt_bijective
 
 @[simp]
@@ -143,3 +145,4 @@ end YonedaExt
 end CategoryTheory.Abelian
 
 end
+end Stacks

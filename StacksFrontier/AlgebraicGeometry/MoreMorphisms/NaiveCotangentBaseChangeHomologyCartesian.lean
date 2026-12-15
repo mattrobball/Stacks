@@ -103,11 +103,11 @@ open Stacks.SheafOfModules (ringedSpaceStructureMap inverseImageBaseRing inverse
   inverseImageFirstRingMap)
 open Stacks.Sheaves.RingedSpaceDifferentials (inverseImageSheaf)
 open Stacks.RelativeDifferentialStalk (algebraStalk)
-open AlgebraicGeometry.BaseChangeStalk
+open _root_.Stacks.AlgebraicGeometry.BaseChangeStalk
 open Stacks.NaiveCotangentFlatBaseChange (baseChangeMapOfComparison isZero_pulledComplex_X)
 open Stacks.NaiveCotangentFlatBaseChangeStalk (stalkFunctor_map_baseRingComparison_eq
   exists_isLocalization_tensor_congr)
-open AlgebraicGeometry.SheafOfModules (stalkFunctor)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (stalkFunctor)
 open Stacks.Sites.Conormal (stalkIsScalarTowerSquareBase stalkIsScalarTowerSquareTarget)
 
 universe u

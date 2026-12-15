@@ -40,9 +40,10 @@ does not see through that.
 * [Stacks Project, Tag 01LX](https://stacks.math.columbia.edu/tag/01LX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.AffineAlgebraEquivalence
 open Stacks.RelativeSpec
 open Stacks.RelativeSpec (AlgebraSheaf)
@@ -50,51 +51,52 @@ open Stacks.RelativeSpec (AlgebraSheaf)
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Quasi-compactness of a morphism of schemes respects isomorphisms, being stable under base
 change. -/
 private instance respectsIso_quasiCompact :
-    MorphismProperty.RespectsIso (@QuasiCompact.{u}) :=
+    MorphismProperty.RespectsIso (@AlgebraicGeometry.QuasiCompact.{u}) :=
   MorphismProperty.IsStableUnderBaseChange.respectsIso
 
 /-- Quasi-compactness is Zariski-local at the target, at the affine-target property "the source
 is a compact space". -/
 private instance zariskiLocalAtTarget_quasiCompact :
-    IsZariskiLocalAtTarget (@QuasiCompact : MorphismProperty Scheme.{u}) :=
-  @HasAffineProperty.instIsZariskiLocalAtTarget _ _
-    instHasAffinePropertyQuasiCompactCompactSpaceCarrierCarrierCommRingCat
+    AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.QuasiCompact : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+  @AlgebraicGeometry.HasAffineProperty.instIsZariskiLocalAtTarget _ _
+    AlgebraicGeometry.instHasAffinePropertyQuasiCompactCompactSpaceCarrierCarrierCommRingCat
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- A scheme is quasi-affine if and only if the canonical morphism to the spectrum of its global
 sections is a quasi-compact open immersion. -/
-theorem Scheme.isQuasiAffine_iff_toSpecΓ (X : Scheme.{u}) :
-    X.IsQuasiAffine ↔ IsOpenImmersion X.toSpecΓ ∧ QuasiCompact X.toSpecΓ := by
+theorem Scheme.isQuasiAffine_iff_toSpecΓ (X : AlgebraicGeometry.Scheme.{u}) :
+    X.IsQuasiAffine ↔ AlgebraicGeometry.IsOpenImmersion X.toSpecΓ ∧ AlgebraicGeometry.QuasiCompact X.toSpecΓ := by
   refine ⟨fun hX ↦ have := hX; ⟨inferInstance, inferInstance⟩, fun ⟨hi, hc⟩ ↦ ?_⟩
   have := hc
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace X.toSpecΓ
-  have : IsImmersion X.toSpecΓ := have := hi; inferInstance
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace X.toSpecΓ
+  have : AlgebraicGeometry.IsImmersion X.toSpecΓ := have := hi; inferInstance
   constructor
 
 /-- An open subscheme is quasi-affine if and only if the canonical morphism to the spectrum of
 its sections in the ambient scheme is a quasi-compact open immersion. -/
-theorem Scheme.Opens.isQuasiAffine_iff_toSpecΓ {X : Scheme.{u}} (U : X.Opens) :
-    Scheme.IsQuasiAffine U.toScheme ↔ IsOpenImmersion U.toSpecΓ ∧ QuasiCompact U.toSpecΓ := by
-  have h : U.toSpecΓ = U.toScheme.toSpecΓ ≫ Spec.map U.topIso.inv := rfl
+theorem Scheme.Opens.isQuasiAffine_iff_toSpecΓ {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) :
+    AlgebraicGeometry.Scheme.IsQuasiAffine U.toScheme ↔ AlgebraicGeometry.IsOpenImmersion U.toSpecΓ ∧ AlgebraicGeometry.QuasiCompact U.toSpecΓ := by
+  have h : U.toSpecΓ = U.toScheme.toSpecΓ ≫ AlgebraicGeometry.Spec.map U.topIso.inv := rfl
   rw [h, Scheme.isQuasiAffine_iff_toSpecΓ,
-    MorphismProperty.cancel_right_of_respectsIso (P := @IsOpenImmersion),
-    MorphismProperty.cancel_right_of_respectsIso (P := @QuasiCompact)]
+    MorphismProperty.cancel_right_of_respectsIso (P := @AlgebraicGeometry.IsOpenImmersion),
+    MorphismProperty.cancel_right_of_respectsIso (P := @AlgebraicGeometry.QuasiCompact)]
 
 section
 
-variable (f : X ⟶ S) [QuasiCompact f] [QuasiSeparated f]
+variable (f : X ⟶ S) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
 
 /-- The chart of `Spec_S(f_* 𝒪_X)` over an affine open `U` of the base, with the spectrum of the
 sections of `f_* 𝒪_X` over `U` spelled as the spectrum of the sections of `𝒪_X` over `f⁻¹(U)`:
 the identification of `Spec Γ(X, f⁻¹(U))` with the inverse image of `U` in the relative
 spectrum. -/
 noncomputable def chartPreimageIsoSpecΓ (U : S.affineOpens) :
-    Spec Γ(X, f ⁻¹ᵁ U.val) ≅ ((pushforwardSpectrum f).toBase ⁻¹ᵁ U.val).toScheme :=
+    AlgebraicGeometry.Spec Γ(X, f ⁻¹ᵁ U.val) ≅ ((pushforwardSpectrum f).toBase ⁻¹ᵁ U.val).toScheme :=
   (pushforwardSpectrum f).chartIsoPreimage U
 
 /-- Over an affine open `U` of the base, the restriction of the canonical morphism
@@ -114,22 +116,22 @@ noncomputable def arrowIsoMorphismRestrictCanonicalMorphism (U : S.affineOpens) 
       (Category.assoc _ _ _).trans (ι_toRelativeSpec_eq_chartIsoPreimage f U).symm
     rw [← cancel_mono ((pushforwardSpectrum f).toBase ⁻¹ᵁ U.val).ι]
     simp only [Arrow.mk_hom, Iso.refl_hom, Category.comp_id]
-    rw [Category.assoc, h₂, ← Category.assoc, h₁, morphismRestrict_ι]
+    rw [Category.assoc, h₂, ← Category.assoc, h₁, AlgebraicGeometry.morphismRestrict_ι]
 
 /-- Over an affine open `U` of the base, the restriction of the canonical morphism
 `can : X ⟶ Spec_S(f_* 𝒪_X)` to the inverse image of `U` is a quasi-compact open immersion
 exactly when `f⁻¹(U)` is a quasi-affine scheme. -/
 theorem isQuasiAffine_preimage_iff_morphismRestrict_canonicalMorphism (U : S.affineOpens) :
-    Scheme.IsQuasiAffine (f ⁻¹ᵁ U.val).toScheme ↔
-      IsOpenImmersion (canonicalMorphism f ∣_ ((pushforwardSpectrum f).toBase ⁻¹ᵁ U.val)) ∧
-        QuasiCompact (canonicalMorphism f ∣_ ((pushforwardSpectrum f).toBase ⁻¹ᵁ U.val)) := by
+    AlgebraicGeometry.Scheme.IsQuasiAffine (f ⁻¹ᵁ U.val).toScheme ↔
+      AlgebraicGeometry.IsOpenImmersion (canonicalMorphism f ∣_ ((pushforwardSpectrum f).toBase ⁻¹ᵁ U.val)) ∧
+        AlgebraicGeometry.QuasiCompact (canonicalMorphism f ∣_ ((pushforwardSpectrum f).toBase ⁻¹ᵁ U.val)) := by
   have e := arrowIsoMorphismRestrictCanonicalMorphism f U
-  have key (P : MorphismProperty Scheme.{u}) [P.RespectsIso] :
+  have key (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso] :
       P (canonicalMorphism f ∣_ ((pushforwardSpectrum f).toBase ⁻¹ᵁ U.val)) ↔
         P (f ⁻¹ᵁ U.val).toSpecΓ :=
     (MorphismProperty.arrow_mk_iso_iff P e).trans
       (MorphismProperty.cancel_right_of_respectsIso P _ _)
-  rw [key @IsOpenImmersion, key @QuasiCompact]
+  rw [key @AlgebraicGeometry.IsOpenImmersion, key @AlgebraicGeometry.QuasiCompact]
   exact Scheme.Opens.isQuasiAffine_iff_toSpecΓ (f ⁻¹ᵁ U.val)
 
 /-- A morphism of schemes which is quasi-compact and quasi-separated — so that `f_* 𝒪_X` is a
@@ -139,19 +141,19 @@ is quasi-affine if and only if that canonical morphism is a quasi-compact open i
 hypotheses that make `f_* 𝒪_X` quasi-coherent", ega "II 5.1.2" "more general", ega "II 5.1.6"]
 theorem isQuasiAffineHom_iff_canonicalMorphism :
     IsQuasiAffineHom f ↔
-      IsOpenImmersion (canonicalMorphism f) ∧ QuasiCompact (canonicalMorphism f) := by
+      AlgebraicGeometry.IsOpenImmersion (canonicalMorphism f) ∧ AlgebraicGeometry.QuasiCompact (canonicalMorphism f) := by
   have hcover : ⨆ U : S.affineOpens, (pushforwardSpectrum f).toBase ⁻¹ᵁ U.val = ⊤ :=
-    Scheme.Hom.iSup_preimage_eq_top _ (iSup_affineOpens_eq_top S)
+    AlgebraicGeometry.Scheme.Hom.iSup_preimage_eq_top _ (AlgebraicGeometry.iSup_affineOpens_eq_top S)
   constructor
   · intro hf
     have h U := (isQuasiAffine_preimage_iff_morphismRestrict_canonicalMorphism f U).mp
       (hf.isQuasiAffine_preimage U.val U.property)
-    exact ⟨IsZariskiLocalAtTarget.of_iSup_eq_top _ hcover fun U ↦ (h U).1,
-      IsZariskiLocalAtTarget.of_iSup_eq_top _ hcover fun U ↦ (h U).2⟩
+    exact ⟨AlgebraicGeometry.IsZariskiLocalAtTarget.of_iSup_eq_top _ hcover fun U ↦ (h U).1,
+      AlgebraicGeometry.IsZariskiLocalAtTarget.of_iSup_eq_top _ hcover fun U ↦ (h U).2⟩
   · rintro ⟨hoi, hqc⟩
     refine ⟨fun U hU ↦ ?_⟩
     exact (isQuasiAffine_preimage_iff_morphismRestrict_canonicalMorphism f ⟨U, hU⟩).mpr
-      ⟨IsZariskiLocalAtTarget.restrict hoi _, IsZariskiLocalAtTarget.restrict hqc _⟩
+      ⟨AlgebraicGeometry.IsZariskiLocalAtTarget.restrict hoi _, AlgebraicGeometry.IsZariskiLocalAtTarget.restrict hqc _⟩
 
 end
 
@@ -159,14 +161,14 @@ end
 the pushed-forward structure sheaf is an open immersion. -/
 @[stacks 01SM "(1) ⇒ (4), the open-immersion half"]
 instance isOpenImmersion_canonicalMorphism (f : X ⟶ S) [IsQuasiAffineHom f] :
-    IsOpenImmersion (canonicalMorphism f) :=
+    AlgebraicGeometry.IsOpenImmersion (canonicalMorphism f) :=
   ((isQuasiAffineHom_iff_canonicalMorphism f).mp ‹IsQuasiAffineHom f›).1
 
 /-- The canonical morphism from the source of a quasi-affine morphism to the relative spectrum of
 the pushed-forward structure sheaf is quasi-compact. -/
 @[stacks 01SM "(1) ⇒ (4), the quasi-compactness half"]
 instance quasiCompact_canonicalMorphism (f : X ⟶ S) [IsQuasiAffineHom f] :
-    QuasiCompact (canonicalMorphism f) :=
+    AlgebraicGeometry.QuasiCompact (canonicalMorphism f) :=
   ((isQuasiAffineHom_iff_canonicalMorphism f).mp ‹IsQuasiAffineHom f›).2
 
 /-- A morphism of schemes `f : X ⟶ S` is quasi-affine if and only if there is a quasi-coherent
@@ -176,7 +178,7 @@ theorem isQuasiAffineHom_iff_exists_relativeSpec (f : X ⟶ S) :
     IsQuasiAffineHom f ↔
       ∃ (A : AlgebraSheaf S) (hA : AlgebraSheaf.IsQuasicoherent A)
         (g : X ⟶ @relativeSpec S A hA),
-        IsOpenImmersion g ∧ QuasiCompact g ∧ g ≫ @relativeSpecToBase S A hA = f := by
+        AlgebraicGeometry.IsOpenImmersion g ∧ AlgebraicGeometry.QuasiCompact g ∧ g ≫ @relativeSpecToBase S A hA = f := by
   constructor
   · exact fun _ ↦ ⟨pushforwardAlgebra f, AlgebraSheaf.isQuasicoherent_pushforwardAlgebra f,
       canonicalMorphism f, isOpenImmersion_canonicalMorphism f,
@@ -184,21 +186,22 @@ theorem isQuasiAffineHom_iff_exists_relativeSpec (f : X ⟶ S) :
   · rintro ⟨A, hA, g, hg, hgc, hgf⟩
     have := hA
     refine ⟨fun U hU ↦ ?_⟩
-    have hV : IsAffineOpen (relativeSpecToBase A ⁻¹ᵁ U) :=
+    have hV : AlgebraicGeometry.IsAffineOpen (relativeSpecToBase A ⁻¹ᵁ U) :=
       isAffineOpen_preimage_relativeSpecToBase A ⟨U, hU⟩
     have hpre : g ⁻¹ᵁ (relativeSpecToBase A ⁻¹ᵁ U) = f ⁻¹ᵁ U := by
-      rw [← Scheme.Hom.comp_preimage, hgf]
-    have hgoi : IsOpenImmersion (g ∣_ (relativeSpecToBase A ⁻¹ᵁ U)) :=
-      IsZariskiLocalAtTarget.restrict hg _
-    have hgqc : QuasiCompact (g ∣_ (relativeSpecToBase A ⁻¹ᵁ U)) :=
-      IsZariskiLocalAtTarget.restrict hgc _
-    have : IsAffine (relativeSpecToBase A ⁻¹ᵁ U).toScheme := hV
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, hgf]
+    have hgoi : AlgebraicGeometry.IsOpenImmersion (g ∣_ (relativeSpecToBase A ⁻¹ᵁ U)) :=
+      AlgebraicGeometry.IsZariskiLocalAtTarget.restrict hg _
+    have hgqc : AlgebraicGeometry.QuasiCompact (g ∣_ (relativeSpecToBase A ⁻¹ᵁ U)) :=
+      AlgebraicGeometry.IsZariskiLocalAtTarget.restrict hgc _
+    have : AlgebraicGeometry.IsAffine (relativeSpecToBase A ⁻¹ᵁ U).toScheme := hV
     have : CompactSpace (g ⁻¹ᵁ (relativeSpecToBase A ⁻¹ᵁ U)).toScheme :=
-      QuasiCompact.compactSpace_of_compactSpace (g ∣_ (relativeSpecToBase A ⁻¹ᵁ U))
-    have : Scheme.IsQuasiAffine (g ⁻¹ᵁ (relativeSpecToBase A ⁻¹ᵁ U)).toScheme :=
-      Scheme.IsQuasiAffine.of_isImmersion (g ∣_ (relativeSpecToBase A ⁻¹ᵁ U))
+      AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (g ∣_ (relativeSpecToBase A ⁻¹ᵁ U))
+    have : AlgebraicGeometry.Scheme.IsQuasiAffine (g ⁻¹ᵁ (relativeSpecToBase A ⁻¹ᵁ U)).toScheme :=
+      AlgebraicGeometry.Scheme.IsQuasiAffine.of_isImmersion (g ∣_ (relativeSpecToBase A ⁻¹ᵁ U))
     rwa [hpre] at this
 
 end AlgebraicGeometry
 
 end
+end Stacks

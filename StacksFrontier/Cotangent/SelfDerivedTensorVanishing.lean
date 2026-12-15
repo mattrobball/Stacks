@@ -47,9 +47,10 @@ complex vanishes in positive degrees, `L_{B/A}` is acyclic, hence zero in `D(B)`
 * [Stacks Project, Tag 08QH](https://stacks.math.columbia.edu/tag/08QH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped TensorProduct
 
 universe u
@@ -57,6 +58,7 @@ universe u
 attribute [local instance] HasDerivedCategory.standard
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-- `B` is a polynomial algebra over itself, on the empty set of variables. -/
 theorem isPolynomialAlgebra_self (B : Type u) [CommRing B] :
@@ -112,3 +114,4 @@ theorem isZero_cotangentComplex_of_derivedTensor_self (A : Type u) [CommRing A]
 end CommAlgCat
 
 end
+end Stacks

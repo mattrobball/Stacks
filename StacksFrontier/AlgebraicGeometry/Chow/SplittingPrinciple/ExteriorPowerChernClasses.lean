@@ -385,8 +385,8 @@ theorem homPart_alternatingProd_of_roots {r : ℕ} (hr : r ≠ 0)
     rw [Function.comp_apply, map_zpow, hfac n (Finset.mem_range.2 (List.mem_range.1 hn))]
   -- regrouping over all subsets of `Fin r`
   have hcu : #(Finset.univ : Finset (Fin r)) = r := by simp
-  set Qe : (chernBicommutant C sX)ˣ := ∏ I ∈ evenCardSubsets r, w I with hQe
-  set Qo : (chernBicommutant C sX)ˣ := ∏ I ∈ oddCardSubsets r, w I with hQo
+  set Qe : (chernBicommutant C sX)ˣ := ∏ I ∈ AlgebraicGeometry.evenCardSubsets r, w I with hQe
+  set Qo : (chernBicommutant C sX)ˣ := ∏ I ∈ AlgebraicGeometry.oddCardSubsets r, w I with hQo
   have hregroup : P * Qo = Qe := by
     have h1 : P = ∏ I : Finset (Fin r), w I ^ ((-1 : ℤ) ^ #I) := by
       rw [hPdef]
@@ -399,7 +399,7 @@ theorem homPart_alternatingProd_of_roots {r : ℕ} (hr : r ≠ 0)
       exact Finset.prod_congr rfl fun I hI => by rw [(Finset.mem_powersetCard.1 hI).2]
     rw [h1, ← Finset.prod_filter_mul_prod_filter_not Finset.univ
         (fun I : Finset (Fin r) => Even #I),
-      hQe, hQo, evenCardSubsets, oddCardSubsets, mul_assoc, ← Finset.prod_mul_distrib]
+      hQe, hQo, AlgebraicGeometry.evenCardSubsets, AlgebraicGeometry.oddCardSubsets, mul_assoc, ← Finset.prod_mul_distrib]
     have h2 : ∏ I ∈ Finset.univ.filter (fun I : Finset (Fin r) => ¬ Even #I),
         w I ^ ((-1 : ℤ) ^ #I) * w I = 1 := by
       refine Finset.prod_eq_one fun I hI => ?_
@@ -422,7 +422,7 @@ theorem homPart_alternatingProd_of_roots {r : ℕ} (hr : r ≠ 0)
   have hhalf : ∀ (p : Finset (Finset (Fin r))) (n : ℕ), TotalChowClass.homComponent n
       (((∏ I ∈ p, w I : (chernBicommutant C sX)ˣ) : chernBicommutant C sX) :
         TotalChowClass C sX) =
-        ((subsetSumEsymm t p n : chernBicommutant C sX) : TotalChowClass C sX) := fun p n => by
+        ((AlgebraicGeometry.subsetSumEsymm t p n : chernBicommutant C sX) : TotalChowClass C sX) := fun p n => by
     rw [hcoeQ]
     exact homPart_coe_prod_one_add p s hsh n
   set e : TotalChowClass C sX :=
@@ -432,19 +432,19 @@ theorem homPart_alternatingProd_of_roots {r : ℕ} (hr : r ≠ 0)
   set p : TotalChowClass C sX :=
     (((P : (chernBicommutant C sX)ˣ) : chernBicommutant C sX) : TotalChowClass C sX)
   have hΔ : ∀ n, TotalChowClass.homComponent n (e - o) =
-      ((subsetSumEsymm t (evenCardSubsets r) n - subsetSumEsymm t (oddCardSubsets r) n :
+      ((AlgebraicGeometry.subsetSumEsymm t (AlgebraicGeometry.evenCardSubsets r) n - AlgebraicGeometry.subsetSumEsymm t (AlgebraicGeometry.oddCardSubsets r) n :
         chernBicommutant C sX) : TotalChowClass C sX) := fun n => by
     rw [map_sub, he, ho, hQe, hQo, hhalf, hhalf]
     exact (AddSubgroupClass.coe_sub _ _).symm
   have hΔlt : ∀ n < r, TotalChowClass.homComponent n (e - o) = 0 := fun n hn => by
-    simp [hΔ, subsetSumEsymm_even_eq_odd t hn]
+    simp [hΔ, AlgebraicGeometry.subsetSumEsymm_even_eq_odd t hn]
   have hmul : e - o = (p - 1) * o := by
     have h := congrArg (fun z : (chernBicommutant C sX)ˣ =>
       ((z : chernBicommutant C sX) : TotalChowClass C sX)) hregroup
     simp only [Units.val_mul, Subring.coe_mul] at h
     rw [he, ← h, sub_mul, one_mul]
   have ho0 : TotalChowClass.homComponent 0 o = 1 := by
-    rw [ho, hQo, hhalf, subsetSumEsymm_zero, Subring.coe_one]
+    rw [ho, hQo, hhalf, AlgebraicGeometry.subsetSumEsymm_zero, Subring.coe_one]
   have hW : ∀ n ≤ r,
       TotalChowClass.homComponent n (p - 1) = TotalChowClass.homComponent n (e - o) := by
     intro n
@@ -461,7 +461,7 @@ theorem homPart_alternatingProd_of_roots {r : ℕ} (hr : r ≠ 0)
       TotalChowClass.homComponent n p = TotalChowClass.homComponent n (e - o) := fun n hn0 hn => by
     rw [← hW n hn, map_sub, isHomogeneous_one.homPart_of_ne hn0, sub_zero]
   refine ⟨fun n hn0 hnr => by rw [hp n (by omega) hnr.le, hΔlt n hnr], ?_⟩
-  rw [hp r hr le_rfl, hΔ, subsetSumEsymm_even_sub_odd t hr]
+  rw [hp r hr le_rfl, hΔ, AlgebraicGeometry.subsetSumEsymm_even_sub_odd t hr]
   push_cast
   rfl
 
@@ -479,21 +479,21 @@ compared with and the one the twist formula is stated for, with the factors exch
 private def tensorSheafSwapIso (L N : T.Modules) :
     @Iso T.Modules _ (((Stacks.SheafOfModules.Tensor.sheafTensor T.sheaf).obj L).obj N)
       (((Stacks.SheafOfModules.Tensor.sheafTensor T.sheaf).obj N).obj L) :=
-  (Scheme.Modules.ofSiteModules T).mapIso (Stacks.SheafOfModules.tensorSheafCommIso _ L N)
+  (AlgebraicGeometry.Scheme.Modules.ofSiteModules T).mapIso (Stacks.SheafOfModules.tensorSheafCommIso _ L N)
 
 /-- The total Chern class of `⋀⁰ ℰ ≅ 𝒪_T` is `1`. -/
 theorem totalChern_exteriorPower_zero (E : T.Modules) (r : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] :
-    haveI := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower E r 0
-    totalChern C sT (Scheme.Modules.exteriorPower E ((0 : ℕ) : ℤ)) (r.choose 0) = 1 := by
-  have := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower E r 0
-  have e0 : @Iso T.Modules _ (Scheme.Modules.exteriorPower E ((0 : ℕ) : ℤ))
+    haveI := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower E r 0
+    totalChern C sT (AlgebraicGeometry.Scheme.Modules.exteriorPower E ((0 : ℕ) : ℤ)) (r.choose 0) = 1 := by
+  have := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower E r 0
+  have e0 : @Iso T.Modules _ (AlgebraicGeometry.Scheme.Modules.exteriorPower E ((0 : ℕ) : ℤ))
       (SheafOfModules.unit T.ringCatSheaf) :=
-    (_root_.SheafOfModules.algebras _ E).exteriorPieceIso_zero
+    (SheafOfModules.algebras _ E).exteriorPieceIso_zero
   have h1 : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (Scheme.Modules.exteriorPower E ((0 : ℕ) : ℤ)) 1 := by
+      (AlgebraicGeometry.Scheme.Modules.exteriorPower E ((0 : ℕ) : ℤ)) 1 := by
     simpa only [Nat.choose_zero_right] using
-      Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower E r 0
+      AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower E r 0
   rw [totalChern_congr C sT (Iso.refl _) (Nat.choose_zero_right r)]
   exact totalChern_eq_one_of_iso_unit C sT _ e0
 
@@ -525,16 +525,16 @@ theorem totalChern_exteriorPower_succ_of_shortExact {L E Q : T.Modules} (f : L �
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1] (m : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} Q m]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (m + 1)] (k : ℕ) :
-    haveI := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower E (m + 1) (k + 1)
-    haveI := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower Q m k
-    haveI := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower Q m (k + 1)
-    totalChern C sT (Scheme.Modules.exteriorPower E ((k + 1 : ℕ) : ℤ)) ((m + 1).choose (k + 1)) =
+    haveI := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower E (m + 1) (k + 1)
+    haveI := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower Q m k
+    haveI := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower Q m (k + 1)
+    totalChern C sT (AlgebraicGeometry.Scheme.Modules.exteriorPower E ((k + 1 : ℕ) : ℤ)) ((m + 1).choose (k + 1)) =
       twist (m.choose k : ℤ) (TotalChowClass.homComponent 1 (totalChern C sT L 1))
-          (totalChern C sT (Scheme.Modules.exteriorPower Q (k : ℤ)) (m.choose k)) *
-        totalChern C sT (Scheme.Modules.exteriorPower Q ((k + 1 : ℕ) : ℤ)) (m.choose (k + 1)) := by
-  have := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower E (m + 1) (k + 1)
-  have := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower Q m k
-  have := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower Q m (k + 1)
+          (totalChern C sT (AlgebraicGeometry.Scheme.Modules.exteriorPower Q (k : ℤ)) (m.choose k)) *
+        totalChern C sT (AlgebraicGeometry.Scheme.Modules.exteriorPower Q ((k + 1 : ℕ) : ℤ)) (m.choose (k + 1)) := by
+  have := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower E (m + 1) (k + 1)
+  have := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower Q m k
+  have := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower Q m (k + 1)
   have hLi : AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj T.ringCatSheaf.property L :=
     GenuineChern.isInvertible_of_isFiniteLocallyFreeOfRank_one L
   have hx : (TotalChowClass.homComponent 1 (totalChern C sT L 1)).IsHomogeneous 1 :=
@@ -545,10 +545,10 @@ theorem totalChern_exteriorPower_succ_of_shortExact {L E Q : T.Modules} (f : L �
       GenuineChern.isFiniteLocallyFreeOfRank_of_shortExact _ hS 1 m ‹_› ‹_›
     have hW : totalChern C sT E (1 + m) = totalChern C sT L 1 * totalChern C sT Q m :=
       totalChern_eq_mul_of_shortExact C sT (ShortComplex.mk f g w) hS 1 m
-    have eE : @Iso T.Modules _ (Scheme.Modules.exteriorPower E ((0 + 1 : ℕ) : ℤ)) E :=
-      (_root_.SheafOfModules.algebras _ E).exteriorPowerOneIso
-    have eQ : @Iso T.Modules _ (Scheme.Modules.exteriorPower Q ((0 + 1 : ℕ) : ℤ)) Q :=
-      (_root_.SheafOfModules.algebras _ Q).exteriorPowerOneIso
+    have eE : @Iso T.Modules _ (AlgebraicGeometry.Scheme.Modules.exteriorPower E ((0 + 1 : ℕ) : ℤ)) E :=
+      (SheafOfModules.algebras _ E).exteriorPowerOneIso
+    have eQ : @Iso T.Modules _ (AlgebraicGeometry.Scheme.Modules.exteriorPower Q ((0 + 1 : ℕ) : ℤ)) Q :=
+      (SheafOfModules.algebras _ Q).exteriorPowerOneIso
     rw [totalChern_congr C sT eE ((Nat.choose_one_right (m + 1)).trans (Nat.add_comm m 1)), hW,
       totalChern_congr C sT eQ (Nat.choose_one_right m),
       show ((m.choose 0 : ℕ) : ℤ) = 1 by rw [Nat.choose_zero_right, Nat.cast_one],
@@ -556,13 +556,13 @@ theorem totalChern_exteriorPower_succ_of_shortExact {L E Q : T.Modules} (f : L �
       ← totalChern_eq_one_add_homPart_one C sT L]
   · -- the short exact sequence `0 ⟶ ℒ ⊗ ⋀^{k+1} 𝒬 ⟶ ⋀^{k+2} ℰ ⟶ ⋀^{k+2} 𝒬 ⟶ 0`
     obtain ⟨S, hSS, ⟨e₁⟩, ⟨e₂⟩, ⟨e₃⟩⟩ :=
-      Scheme.Modules.exists_shortExact_exteriorPower_of_rank_one f g w hS m k
+      AlgebraicGeometry.Scheme.Modules.exists_shortExact_exteriorPower_of_rank_one f g w hS m k
     have hT : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
         (R := T.ringCatSheaf) (((Stacks.SheafOfModules.Tensor.sheafTensor T.sheaf).obj
-          (Scheme.Modules.exteriorPower Q ((k + 1 : ℕ) : ℤ))).obj L) (m.choose (k + 1)) :=
+          (AlgebraicGeometry.Scheme.Modules.exteriorPower Q ((k + 1 : ℕ) : ℤ))).obj L) (m.choose (k + 1)) :=
       GenuineChern.isFiniteLocallyFreeOfRank_sheafTensor _ _ L
     let e₁' : @Iso T.Modules _ S.X₁ (((Stacks.SheafOfModules.Tensor.sheafTensor T.sheaf).obj
-        (Scheme.Modules.exteriorPower Q ((k + 1 : ℕ) : ℤ))).obj L) :=
+        (AlgebraicGeometry.Scheme.Modules.exteriorPower Q ((k + 1 : ℕ) : ℤ))).obj L) :=
       e₁ ≪≫ tensorSheafSwapIso L _
     have h₁ : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} S.X₁
         (m.choose (k + 1)) :=
@@ -570,7 +570,7 @@ theorem totalChern_exteriorPower_succ_of_shortExact {L E Q : T.Modules} (f : L �
     have h₃ : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} S.X₃
         (m.choose (k + 1 + 1)) :=
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u} e₃.symm
-        (Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower Q m (k + 1 + 1))
+        (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower Q m (k + 1 + 1))
     have hW := totalChern_eq_mul_of_shortExact C sT S hSS (m.choose (k + 1)) (m.choose (k + 1 + 1))
     have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} S.X₂
         (m.choose (k + 1) + m.choose (k + 1 + 1)) :=
@@ -596,8 +596,8 @@ the subsets avoiding it (`Stacks.Chow.prod_powersetCard_succ_cons`). -/
 theorem exists_chernRoots_exteriorPower {r : ℕ} {M : T.Modules}
     (h : Stacks.WeilCohomology.HasInvertibleFiltration T M r) :
     ∃ t : Fin r → chernBicommutant C sT, (∀ i, (t i : TotalChowClass C sT).IsHomogeneous 1) ∧
-      ∀ n : ℕ, @totalChern C T sT _ (Scheme.Modules.exteriorPower M (n : ℤ)) (r.choose n)
-          (@Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower T M r n
+      ∀ n : ℕ, @totalChern C T sT _ (AlgebraicGeometry.Scheme.Modules.exteriorPower M (n : ℤ)) (r.choose n)
+          (@AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower T M r n
             h.isFiniteLocallyFreeOfRank) =
         ((∏ I ∈ (Finset.univ : Finset (Fin r)).powersetCard n, (1 + ∑ i ∈ I, t i) :
           chernBicommutant C sT) : TotalChowClass C sT) := by
@@ -608,7 +608,7 @@ theorem exists_chernRoots_exteriorPower {r : ℕ} {M : T.Modules}
     rcases n with _ | n
     · rw [totalChern_exteriorPower_zero C sT M 0, Finset.powersetCard_zero, Finset.prod_singleton,
         Finset.sum_empty, add_zero, Subring.coe_one]
-    · have := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower M 0 (n + 1)
+    · have := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower M 0 (n + 1)
       rw [totalChern_eq_one_of_rank_eq_zero C sT _ _ (Nat.choose_eq_zero_of_lt (Nat.succ_pos n)),
         Finset.powersetCard_eq_empty.2 (by simp), Finset.prod_empty, Subring.coe_one]
   | succ r ih =>
@@ -636,14 +636,14 @@ theorem exists_chernRoots_exteriorPower {r : ℕ} {M : T.Modules}
 theorem totalChern_eq_coe_prod_of_chernRoots {r : ℕ} (M : T.Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M r]
     (t : Fin r → chernBicommutant C sT)
-    (h1 : @totalChern C T sT _ (Scheme.Modules.exteriorPower M ((1 : ℕ) : ℤ)) (r.choose 1)
-        (Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower M r 1) =
+    (h1 : @totalChern C T sT _ (AlgebraicGeometry.Scheme.Modules.exteriorPower M ((1 : ℕ) : ℤ)) (r.choose 1)
+        (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower M r 1) =
       ((∏ I ∈ (Finset.univ : Finset (Fin r)).powersetCard 1, (1 + ∑ i ∈ I, t i) :
         chernBicommutant C sT) : TotalChowClass C sT)) :
     totalChern C sT M r = ((∏ i, (1 + t i) : chernBicommutant C sT) : TotalChowClass C sT) := by
-  have := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower M r 1
-  have e : @Iso T.Modules _ (Scheme.Modules.exteriorPower M ((1 : ℕ) : ℤ)) M :=
-    (_root_.SheafOfModules.algebras _ M).exteriorPowerOneIso
+  have := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower M r 1
+  have e : @Iso T.Modules _ (AlgebraicGeometry.Scheme.Modules.exteriorPower M ((1 : ℕ) : ℤ)) M :=
+    (SheafOfModules.algebras _ M).exteriorPowerOneIso
   rw [← totalChern_congr C sT e (Nat.choose_one_right r), h1, Finset.powersetCard_one,
     Finset.prod_map]
   refine congrArg Subtype.val (Finset.prod_congr rfl fun i _ => ?_)
@@ -666,8 +666,8 @@ def altExteriorTotalChern (E : X.Modules) (r : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] :
     (TotalChowClass C sX)ˣ :=
   ((List.range (r + 1)).map fun n : ℕ =>
-    @totalChernUnit C X sX _ (Scheme.Modules.exteriorPower E (n : ℤ)) (r.choose n)
-      (Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower E r n) ^ ((-1 : ℤ) ^ n)).prod
+    @totalChernUnit C X sX _ (AlgebraicGeometry.Scheme.Modules.exteriorPower E (n : ℤ)) (r.choose n)
+      (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower E r n) ^ ((-1 : ℤ) ^ n)).prod
 
 /-- **Restriction of the alternating product**: for `h : Y ⟶ X` the restriction of
 `∏ c(⋀ⁿ ℰ)^{(-1)ⁿ}` is `∏ c(⋀ⁿ h^*ℰ)^{(-1)ⁿ}`, the exterior powers commuting with pullback
@@ -688,14 +688,14 @@ theorem res_altExteriorTotalChern {Y : Scheme.{u}} {sY : Y ⟶ C.S} [LocallyOfFi
     (congrArg List.prod (List.map_congr_left fun n _ => ?_))
   rw [Function.comp_apply, map_zpow]
   refine congrArg (· ^ ((-1 : ℤ) ^ n)) (Units.ext ?_)
-  have := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower E r n
+  have := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower E r n
   let := pullbackPreservesRank_of_isFiniteLocallyFreeOfRank
-    (Scheme.Modules.exteriorPower E (n : ℤ)) (r.choose n) h
-  have := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower
+    (AlgebraicGeometry.Scheme.Modules.exteriorPower E (n : ℤ)) (r.choose n) h
+  have := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower
     ((Scheme.Modules.pullback h).obj E) r n
   rw [Units.coe_map, MonoidHom.coe_ofClass, val_totalChernUnit, val_totalChernUnit,
     TotalChowClass.res_totalChern]
-  exact totalChern_congr C sY (Scheme.Modules.exteriorPowerPullbackIso h E (n : ℤ)) rfl
+  exact totalChern_congr C sY (AlgebraicGeometry.Scheme.Modules.exteriorPowerPullbackIso h E (n : ℤ)) rfl
 
 /-- **Stacks 0FEE.** Let `ℰ` be a finite locally free `𝒪_X`-module of rank `r ≥ 1`. Then
 
@@ -744,8 +744,8 @@ theorem homPart_altExteriorTotalChern (E : X.Modules) {r : ℕ}
       totalChern_eq_coe_prod_of_chernRoots C sT _ t (hroots 1),
       homPart_coe_prod_one_add_univ t ht]
     exact homPart_alternatingProd_of_roots hr t ht (fun n =>
-      @totalChernUnit C T sT _ (Scheme.Modules.exteriorPower ((Scheme.Modules.pullback h).obj E)
-        (n : ℤ)) (r.choose n) (Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower _ r n))
+      @totalChernUnit C T sT _ (AlgebraicGeometry.Scheme.Modules.exteriorPower ((Scheme.Modules.pullback h).obj E)
+        (n : ℤ)) (r.choose n) (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower _ r n))
       fun n _ => hroots n
   refine ⟨fun n hn0 hnr => ?_, ?_⟩
   · refine TotalChowClass.eq_of_res_eq_of_hasInvertibleFiltration (I := Unit) (fun _ => E)

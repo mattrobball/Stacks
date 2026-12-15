@@ -52,10 +52,10 @@ def vecHom (a b : C) : MvPolynomial (Fin (1 + 1)) (ULift.{u} ℤ) →+* C :=
   eval₂Hom ((Int.castRingHom C).comp ULift.ringEquiv.toRingHom) ![a, b]
 
 /-- `vecHom C a b` sends `S₀` to `a`. -/
-@[simp] theorem vecHom_X_zero (a b : C) : vecHom C a b (X 0) = a := by simp [vecHom]
+@[simp] theorem vecHom_X_zero (a b : C) : vecHom C a b (_root_.MvPolynomial.X 0) = a := by simp [vecHom]
 
 /-- `vecHom C a b` sends `S₁` to `b`. -/
-@[simp] theorem vecHom_X_one (a b : C) : vecHom C a b (X 1) = b := by simp [vecHom]
+@[simp] theorem vecHom_X_one (a b : C) : vecHom C a b (_root_.MvPolynomial.X 1) = b := by simp [vecHom]
 
 /-- `vecHom` is natural in the ring of values. -/
 theorem comp_vecHom {D : Type u} [CommRing D] (g : C →+* D) (a b : C) :
@@ -84,11 +84,11 @@ theorem vecHom_mul (μ a b : C) {n : ℕ} {p : MvPolynomial (Fin (1 + 1)) (ULift
 
 /-- **Two points `[a : b]`, `[a' : b']` of `ℙ¹` agree when `a b' = a' b`.** -/
 theorem point_vecHom_eq_of_mul_eq {a b a' b' : C} (h : a * b' = a' * b) (s s' : Fin 2)
-    (hu : IsUnit (vecHom C a b (X s))) (hu' : IsUnit (vecHom C a' b' (X s'))) :
+    (hu : IsUnit (vecHom C a b (_root_.MvPolynomial.X s))) (hu' : IsUnit (vecHom C a' b' (_root_.MvPolynomial.X s'))) :
     ProjPoint.point (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading (ULift.{u} ℤ) 1)
-        (vecHom C a b) (X s) (X_mem _ s) one_pos hu =
+        (vecHom C a b) (_root_.MvPolynomial.X s) (X_mem _ s) one_pos hu =
       ProjPoint.point (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading (ULift.{u} ℤ) 1)
-        (vecHom C a' b') (X s') (X_mem _ s') one_pos hu' := by
+        (vecHom C a' b') (_root_.MvPolynomial.X s') (X_mem _ s') one_pos hu' := by
   have key : ∀ {a b a' b' : C}, a * b' = a' * b → IsUnit a → IsUnit a' →
       ∃ μ : Cˣ, a' = μ * a ∧ b' = μ * b := by
     intro a b a' b' h hu hu'
@@ -112,8 +112,8 @@ theorem point_vecHom_eq_of_mul_eq {a b a' b' : C} (h : a * b' = a' * b) (s s' : 
   have hscale := ProjPoint.point_eq_of_scale
     (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading (ULift.{u} ℤ) 1) μ
     (φ := vecHom C a b) (φ' := vecHom C (μ * a) (μ * b))
-    (fun n p hp => vecHom_mul C μ a b hp) (X s') (X_mem _ s') one_pos
-  have hus' : IsUnit (vecHom C a b (X s')) := by
+    (fun n p hp => vecHom_mul C μ a b hp) (_root_.MvPolynomial.X s') (X_mem _ s') one_pos
+  have hus' : IsUnit (vecHom C a b (_root_.MvPolynomial.X s')) := by
     have := (μ⁻¹).isUnit.mul hu'
     rwa [vecHom_mul C μ a b (X_mem _ s'), pow_one, ← mul_assoc, Units.inv_mul, one_mul] at this
   rw [← hscale hus' hu']
@@ -146,8 +146,8 @@ abbrev conicConst : MvPolynomial (Fin 3) R ⧸ conicIdeal π := Ideal.Quotient.m
 theorem conic_relation :
     conicCoord π 1 * conicCoord π 2 = conicConst π * conicCoord π 0 ^ 2 := by
   rw [← sub_eq_zero]
-  change Ideal.Quotient.mk (conicIdeal π) (X 1) * Ideal.Quotient.mk (conicIdeal π) (X 2) -
-    Ideal.Quotient.mk (conicIdeal π) (C π) * Ideal.Quotient.mk (conicIdeal π) (X 0) ^ 2 = 0
+  change Ideal.Quotient.mk (conicIdeal π) (_root_.MvPolynomial.X 1) * Ideal.Quotient.mk (conicIdeal π) (_root_.MvPolynomial.X 2) -
+    Ideal.Quotient.mk (conicIdeal π) (C π) * Ideal.Quotient.mk (conicIdeal π) (_root_.MvPolynomial.X 0) ^ 2 = 0
   rw [← map_mul, ← map_pow, ← map_mul, ← map_sub, Ideal.Quotient.eq_zero_iff_mem]
   exact Ideal.subset_span rfl
 
@@ -263,14 +263,14 @@ theorem conic_relation_loc (i j : Fin 3) :
 `[aⱼ : bⱼ]` on `D₊(Tⱼ)` agree on the overlap when their cross products agree there. -/
 theorem compat_of_cross {i j : Fin 3} (ai bi : Away (conicGrading π) (conicCoord π i))
     (aj bj : Away (conicGrading π) (conicCoord π j)) (si sj : Fin 2)
-    (hui : IsUnit (vecHom _ ai bi (X si))) (huj : IsUnit (vecHom _ aj bj (X sj)))
+    (hui : IsUnit (vecHom _ ai bi (_root_.MvPolynomial.X si))) (huj : IsUnit (vecHom _ aj bj (_root_.MvPolynomial.X sj)))
     (hcross : (leftMap π i j ai * rightMap π i j bj) = (rightMap π i j aj * leftMap π i j bi)) :
     Spec.map (CommRingCat.ofHom (leftMap π i j)) ≫
         ProjPoint.point (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading (ULift.{u} ℤ) 1)
-          (vecHom _ ai bi) (X si) (X_mem _ si) one_pos hui =
+          (vecHom _ ai bi) (_root_.MvPolynomial.X si) (X_mem _ si) one_pos hui =
       Spec.map (CommRingCat.ofHom (rightMap π i j)) ≫
         ProjPoint.point (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading (ULift.{u} ℤ) 1)
-          (vecHom _ aj bj) (X sj) (X_mem _ sj) one_pos huj := by
+          (vecHom _ aj bj) (_root_.MvPolynomial.X sj) (X_mem _ sj) one_pos huj := by
   rw [ProjPoint.SpecMap_comp_point, ProjPoint.SpecMap_comp_point,
     ProjPoint.point_congr_ringHom _ (comp_vecHom _ (leftMap π i j) ai bi) _ _ _ _
       (by rw [← comp_vecHom, RingHom.comp_apply]; exact hui.map (leftMap π i j)),
@@ -304,14 +304,14 @@ def firstS : Fin 3 → Fin 2 := ![0, 1, 0]
 
 /-- The coordinate `firstS i` of the first projection is a unit on `D₊(Tᵢ)`. -/
 theorem isUnit_first (i : Fin 3) :
-    IsUnit (vecHom _ (firstA π i) (firstB π i) (X (firstS i))) := by
+    IsUnit (vecHom _ (firstA π i) (firstB π i) (_root_.MvPolynomial.X (firstS i))) := by
   fin_cases i <;> simp [firstA, firstB, firstS]
 
 /-- The first projection on the chart `D₊(Tᵢ)`. -/
 def firstChart (i : Fin 3) :
     Spec (.of (Away (conicGrading π) (conicCoord π i))) ⟶
       AlgebraicGeometry.Proj (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading (ULift.{u} ℤ) 1) :=
-  ProjPoint.point _ (vecHom _ (firstA π i) (firstB π i)) (X (firstS i)) (X_mem _ _) one_pos
+  ProjPoint.point _ (vecHom _ (firstA π i) (firstB π i)) (_root_.MvPolynomial.X (firstS i)) (X_mem _ _) one_pos
     (isUnit_first π i)
 
 variable {π}
@@ -403,14 +403,14 @@ def secondS : Fin 3 → Fin 2 := ![1, 1, 0]
 
 /-- The coordinate `secondS i` of the second projection is a unit on `D₊(Tᵢ)`. -/
 theorem isUnit_second (i : Fin 3) :
-    IsUnit (vecHom _ (secondA π i) (secondB π i) (X (secondS i))) := by
+    IsUnit (vecHom _ (secondA π i) (secondB π i) (_root_.MvPolynomial.X (secondS i))) := by
   fin_cases i <;> simp [secondA, secondB, secondS]
 
 /-- The second projection on the chart `D₊(Tᵢ)`. -/
 def secondChart (i : Fin 3) :
     Spec (.of (Away (conicGrading π) (conicCoord π i))) ⟶
       AlgebraicGeometry.Proj (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading (ULift.{u} ℤ) 1) :=
-  ProjPoint.point _ (vecHom _ (secondA π i) (secondB π i)) (X (secondS i)) (X_mem _ _) one_pos
+  ProjPoint.point _ (vecHom _ (secondA π i) (secondB π i)) (_root_.MvPolynomial.X (secondS i)) (X_mem _ _) one_pos
     (isUnit_second π i)
 
 variable {π}
@@ -491,33 +491,33 @@ section Glued
 variable {R : Type u} [CommRing R] (π : R)
 
 /-- **The first projection `[T₀ : T₁]` of the conic**, to the integral model of `ℙ¹`. -/
-def firstProjectionZ : conicScheme π ⟶ projectiveSpaceAtUniverse.{u} 1 :=
+def firstProjectionZ : conicScheme π ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} 1 :=
   ProjPoint.glue (conicGrading π) (conicCoord π) (conicCoord_mem π) (fun _ => one_pos)
     (irrelevant_le_span_mk_X _) (firstChart π)
     (fun i j => compat_of_cross _ _ _ _ _ _ _ _ (first_cross i j))
 
 /-- **The second projection `[T₂ : T₀]` of the conic**, to the integral model of `ℙ¹`. -/
-def secondProjectionZ : conicScheme π ⟶ projectiveSpaceAtUniverse.{u} 1 :=
+def secondProjectionZ : conicScheme π ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} 1 :=
   ProjPoint.glue (conicGrading π) (conicCoord π) (conicCoord_mem π) (fun _ => one_pos)
     (irrelevant_le_span_mk_X _) (secondChart π)
     (fun i j => compat_of_cross _ _ _ _ _ _ _ _ (second_cross i j))
 
 /-- **The first projection `X ⟶ ℙ¹_R`**, over `R`. -/
-def firstProjection : conicScheme π ⟶ projectiveSpaceOverRing 1 (.of R) :=
+def firstProjection : conicScheme π ⟶ AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) :=
   pullback.lift (conicToSpec π) (firstProjectionZ π) (terminal.hom_ext _ _)
 
 /-- **The second projection `X ⟶ ℙ¹_R`**, over `R`. -/
-def secondProjection : conicScheme π ⟶ projectiveSpaceOverRing 1 (.of R) :=
+def secondProjection : conicScheme π ⟶ AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) :=
   pullback.lift (conicToSpec π) (secondProjectionZ π) (terminal.hom_ext _ _)
 
 /-- The first projection is a morphism over `Spec R`. -/
 @[simp] theorem firstProjection_comp_structure :
-    firstProjection π ≫ (projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R)) = conicToSpec π :=
+    firstProjection π ≫ (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R)) = conicToSpec π :=
   pullback.lift_fst _ _ _
 
 /-- The second projection is a morphism over `Spec R`. -/
 @[simp] theorem secondProjection_comp_structure :
-    secondProjection π ≫ (projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R)) = conicToSpec π :=
+    secondProjection π ≫ (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R)) = conicToSpec π :=
   pullback.lift_fst _ _ _
 
 end Glued
@@ -541,10 +541,10 @@ theorem point_comp_conicToSpec (χ : MvPolynomial (Fin 3) R ⧸ conicIdeal π �
 
 /-- A point on a chart, followed by the projection glued from local descriptions `[Aᵢ : Bᵢ]`. -/
 private theorem point_comp_lift_glue (A B : (i : Fin 3) → Away (conicGrading π) (conicCoord π i))
-    (S : Fin 3 → Fin 2) (hU : ∀ i, IsUnit (vecHom _ (A i) (B i) (X (S i))))
+    (S : Fin 3 → Fin 2) (hU : ∀ i, IsUnit (vecHom _ (A i) (B i) (_root_.MvPolynomial.X (S i))))
     (ch : (i : Fin 3) → Spec (.of (Away (conicGrading π) (conicCoord π i))) ⟶
       AlgebraicGeometry.Proj (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading (ULift.{u} ℤ) 1))
-    (hch : ∀ i, ch i = ProjPoint.point _ (vecHom _ (A i) (B i)) (X (S i)) (X_mem _ _) one_pos
+    (hch : ∀ i, ch i = ProjPoint.point _ (vecHom _ (A i) (B i)) (_root_.MvPolynomial.X (S i)) (X_mem _ _) one_pos
       (hU i))
     (hc : ∀ i j, Spec.map (CommRingCat.ofHom (leftMap π i j)) ≫ ch i =
       Spec.map (CommRingCat.ofHom (rightMap π i j)) ≫ ch j)
@@ -554,7 +554,7 @@ private theorem point_comp_lift_glue (A B : (i : Fin 3) → Away (conicGrading �
         (pullback.lift (conicToSpec π)
           (ProjPoint.glue (conicGrading π) (conicCoord π) (conicCoord_mem π) (fun _ => one_pos)
             (irrelevant_le_span_mk_X _) ch hc) (terminal.hom_ext _ _) :
-          conicScheme π ⟶ projectiveSpaceOverRing 1 (.of R)) =
+          conicScheme π ⟶ AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R)) =
       pullback.lift
         (Spec.map (CommRingCat.ofHom (χ.comp ((Ideal.Quotient.mk (conicIdeal π)).comp C))))
         (intPointOf (vecHom L (ProjPoint.awayEval _ χ _ hu (A s))

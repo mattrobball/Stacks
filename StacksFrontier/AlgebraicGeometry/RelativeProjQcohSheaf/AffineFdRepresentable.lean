@@ -106,7 +106,7 @@ relative statement is the glueing problem described in the "What is not here" se
 
 open CategoryTheory Opposite TopologicalSpace
 open AlgebraicGeometry Stacks.RingedSpace
-open AlgebraicGeometry.Proj (degreeOpen)
+open _root_.Stacks.AlgebraicGeometry.Proj (degreeOpen)
 open Stacks.AlgebraicGeometry.CoherentMulSections (powCompare powCompare_hom_app_inv_app
   powCompare_inv_app_hom_app)
 open Stacks.AlgebraicGeometry.MorphismToProjUniversal (psiSection)

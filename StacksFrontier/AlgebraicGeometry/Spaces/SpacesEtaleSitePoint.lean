@@ -37,15 +37,17 @@ the colimit of sections over all étale neighbourhoods of `x` in the sense of St
 * [Stacks Project, Tag 04JZ](https://stacks.math.columbia.edu/tag/04JZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : AlgebraicSpaces B S hS} (x : GeometricPoint B S hS X.obj)
 
 /-- The functor of lifts of a geometric point of `X` into the algebraic spaces étale over `X`:
@@ -129,7 +131,7 @@ theorem spacesGeometricFiber_jointly_surjective {V : SpacesEtale B S hS X} (R : 
 of `X` determined by a geometric point of `X`. Its fibre functor is the functor of lifts of the
 geometric point into the algebraic spaces étale over `X`. -/
 noncomputable def spacesEtaleSitePoint : (SpacesEtale.topology B S hS X).Point.{u} :=
-  GrothendieckTopology.Point.ofPrecoverage (spacesGeometricFiber x)
+  CategoryTheory.GrothendieckTopology.Point.ofPrecoverage (spacesGeometricFiber x)
     (fun R hR v => spacesGeometricFiber_jointly_surjective x R hR v)
 
 /-- The fibre functor of the point of the spaces-étale site is the functor of lifts, on the
@@ -204,3 +206,4 @@ noncomputable def spacesEtaleSitePointStalkIso :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

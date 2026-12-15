@@ -25,11 +25,12 @@ This file proves the Example's assertion that `ξ` is **versal**.
 * [Stacks Project, Tag 06HR](https://stacks.math.columbia.edu/tag/06HR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Deformation.Artin.GRingCounterexample
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 universe u v w
 
@@ -90,3 +91,4 @@ end Versal
 end Deformation.Artin.GRingCounterexample
 
 end
+end Stacks

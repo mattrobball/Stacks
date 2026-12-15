@@ -189,7 +189,7 @@ theorem exactMapDerivedCategoryPlusSingle_comp_inv_app (Y : C₀) :
     (DerivedCategory.Plus.singleFunctor C₂ 0).map (c.hom.app Y) ≫
         (exactMapDerivedCategoryPlusSingle U 0).inv.app Y =
       (exactMapDerivedCategoryPlusSingle U₂ 0).inv.app (U₁.obj Y) ≫
-        U₂.mapDerivedCategoryPlus.map
+        (CategoryTheory.Functor.mapDerivedCategoryPlus U₂).map
             ((exactMapDerivedCategoryPlusSingle U₁ 0).inv.app Y) ≫
           (mapDerivedCategoryPlusCompNatTrans U₁ U₂ U c).app
             ((DerivedCategory.Plus.singleFunctor C₀ 0).obj Y) := by
@@ -215,7 +215,7 @@ theorem exactMapDerivedCategoryPlusSingle_comp_inv_app (Y : C₀) :
     rfl
   have hR : DerivedCategory.Plus.ι.map
         ((exactMapDerivedCategoryPlusSingle U₂ 0).inv.app (U₁.obj Y) ≫
-          U₂.mapDerivedCategoryPlus.map
+          (CategoryTheory.Functor.mapDerivedCategoryPlus U₂).map
               ((exactMapDerivedCategoryPlusSingle U₁ 0).inv.app Y) ≫
             (mapDerivedCategoryPlusCompNatTrans U₁ U₂ U c).app
               ((DerivedCategory.Plus.singleFunctor C₀ 0).obj Y)) =
@@ -269,7 +269,7 @@ theorem exactSingleFunctorRightDerivedPlusIso_comp (Y : C₀) :
       (exactSingleFunctorRightDerivedPlusIso U₂ 0).hom.app (U₁.obj Y) ≫
         U₂.rightDerivedFunctorPlus.map
             ((exactSingleFunctorRightDerivedPlusIso U₁ 0).hom.app Y) ≫
-          (Functor.rightDerivedFunctorPlusCompIsoOfExact U₁ U₂ U c).hom.app
+          (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact U₁ U₂ U c).hom.app
             ((DerivedCategory.Plus.singleFunctor C₀ 0).obj Y) := by
   have eσU : (exactSingleFunctorRightDerivedPlusIso U 0).hom.app Y =
       (exactMapDerivedCategoryPlusSingle U 0).inv.app Y ≫

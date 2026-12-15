@@ -97,7 +97,7 @@ theorem isInjectiveAfterBaseChange_of_flat_hom (D : ModuleMapBaseChangeSituation
   have hq : Flat (D.baseChangeTransition g) := D.baseChangeTransition_flat g hg
   have hmap : Mono
       ((Scheme.Modules.pullback (D.baseChangeTransition g)).map (D.baseChangeMap T)) :=
-    Scheme.Modules.mono_pullback_map_of_flat (D.baseChangeTransition g) (D.baseChangeMap T) h
+    AlgebraicGeometry.Scheme.Modules.mono_pullback_map_of_flat (D.baseChangeTransition g) (D.baseChangeMap T) h
   have hiso : IsIso ((D.baseChangeTransitionIso g).hom.app D.G) := inferInstance
   have hcomp : Mono ((D.baseChangeTransitionIso g).hom.app D.F ≫ D.baseChangeMap T') := by
     rw [D.baseChangeMap_transition_naturality g]

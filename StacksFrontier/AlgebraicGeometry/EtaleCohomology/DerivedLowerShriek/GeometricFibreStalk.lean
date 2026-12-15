@@ -109,13 +109,13 @@ geometric fibre `RΓ_c(X_ȳ, -)` is computed through the base change of `j`.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.CompactificationOf
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.CompactificationOf
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -146,9 +146,9 @@ instance preservesFiniteColimits_sheafFiber_etaleModule {Z : Scheme.{u}}
 /-- **The derived stalk at a geometric point**, `M ↦ M_ȳ`, from `D(Y_étale, Λ)` to `D(Λ)`: the
 stalk functor of the point `AlgebraicGeometry.Scheme.pointSmallEtale` of the small étale site
 defined by `ȳ`, which is exact, applied degreewise. -/
-abbrev etaleModuleDerivedStalk {Y : Scheme.{u}} (y : GeometricPoint Y) :
+abbrev etaleModuleDerivedStalk {Y : Scheme.{u}} (y : AlgebraicGeometry.GeometricPoint Y) :
     DerivedCategory (EtaleModules.{u, r} Λ Y) ⥤ DerivedCategory (ModuleCat.{max (u + 1) r} Λ) :=
-  (((pointSmallEtale y.hom).ulift.{max (u + 1) r}).sheafFiber
+  (((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (pointSmallEtale y.hom))).sheafFiber
     (A := ModuleCat.{max (u + 1) r} Λ)).mapDerivedCategory
 
 end Stalk
@@ -163,7 +163,7 @@ variable (Ω : Type u) [Field Ω] [IsSepClosed Ω]
 sheaves of `Λ`-modules: both are evaluation at the final object of the small étale site of
 `Spec Ω`, the stalk because the identity lift is an initial étale neighbourhood. -/
 def etaleModuleSheafFiberUliftIdIsoGlobalSections :
-    ((pointSmallEtale (𝟙 (Spec (.of Ω)))).ulift.{max (u + 1) r}).sheafFiber
+    ((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (pointSmallEtale (𝟙 (Spec (.of Ω)))))).sheafFiber
         (A := ModuleCat.{max (u + 1) r} Λ) ≅
       etaleModuleGlobalSections.{u, r} Λ (Spec (.of Ω)) :=
   (Functor.isoWhiskerLeft
@@ -180,7 +180,7 @@ the pullback followed by the stalk at the canonical point of `Spec Ω` is the st
 `𝟙 ≫ s = s`, and that stalk is global sections. -/
 def etaleModuleInverseImageGlobalSectionsIsoSheafFiber :
     etaleModuleInverseImage.{u, r} Λ s ⋙ etaleModuleGlobalSections.{u, r} Λ (Spec (.of Ω)) ≅
-      ((pointSmallEtale s).ulift.{max (u + 1) r}).sheafFiber
+      ((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (pointSmallEtale s))).sheafFiber
         (A := ModuleCat.{max (u + 1) r} Λ) :=
   Functor.isoWhiskerLeft _ (etaleModuleSheafFiberUliftIdIsoGlobalSections.{u, r} Λ Ω).symm ≪≫
     etaleModuleInverseImageSheafFiberIso.{u, r} Λ s (𝟙 (Spec (.of Ω))) ≪≫
@@ -195,7 +195,7 @@ composite of the exact functors `s⁻¹` and `Γ(Spec Ω, -)` is the stalk at `s
 def etaleModuleDerivedInverseImageGlobalSectionsIsoDerivedStalk :
     etaleModuleRingDerivedInverseImage.{u, r} Λ s ⋙
         etaleModuleDerivedGlobalSectionsUnbounded.{u, r} Λ (Spec (.of Ω)) ≅
-      (((pointSmallEtale s).ulift.{max (u + 1) r}).sheafFiber
+      (((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (pointSmallEtale s))).sheafFiber
         (A := ModuleCat.{max (u + 1) r} Λ)).mapDerivedCategory :=
   haveI := isEquivalence_etaleModuleGlobalSections_of_isSepClosed.{u, r} Λ Ω
   Functor.isoWhiskerLeft _ (etaleModuleDerivedGlobalSectionsUnboundedIsoOfIsSepClosed.{u, r} Λ Ω) ≪≫
@@ -210,7 +210,7 @@ end AlternativeStalk
 section GeometricFibre
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f)) (y : GeometricPoint Y)
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (y : AlgebraicGeometry.GeometricPoint Y)
 
 /-- **[Stacks, Tag 0GK0] for `K` bounded below with torsion cohomology, granted the proper base
 change theorem.** Let `f : X ⟶ Y` be a separated morphism of finite type with a compactification

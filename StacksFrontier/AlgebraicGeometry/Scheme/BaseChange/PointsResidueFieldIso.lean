@@ -51,17 +51,19 @@ lemma, in `StacksFrontier.AlgebraicGeometry.Scheme.BaseChange.Points`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Pullback
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Pullback
 
-variable {X Z S : Scheme.{u}} {f : X ⟶ S} {g : Z ⟶ S}
+variable {X Z S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : Z ⟶ S}
 
 /-- If the residue field map of `g` at `T.y` is an isomorphism, then so is the canonical map
 `κ(T.x) ⟶ κ(T.x) ⊗_{κ(T.s)} κ(T.y)`, being a pushout of an isomorphism. -/
-private lemma isIso_tensorInl (T : Triplet f g) (hres : IsIso (g.residueFieldMap T.y)) :
+private lemma isIso_tensorInl (T : AlgebraicGeometry.Scheme.Pullback.Triplet f g) (hres : IsIso (g.residueFieldMap T.y)) :
     IsIso T.tensorInl := by
   have := hres
   have : IsIso ((S.residueFieldCongr T.hy).inv ≫ g.residueFieldMap T.y) := inferInstance
@@ -71,8 +73,8 @@ private lemma isIso_tensorInl (T : Triplet f g) (hres : IsIso (g.residueFieldMap
 
 /-- If the residue field map of `g` at `T.y` is an isomorphism, then `κ(T.x) ⊗_{κ(T.s)} κ(T.y)`
 has a unique prime, so the points of the fibre product above `(T.x, T.y)` are unique. -/
-private lemma subsingleton_spec_tensor (T : Triplet f g)
-    (hres : IsIso (g.residueFieldMap T.y)) : Subsingleton ↥(Spec T.tensor) := by
+private lemma subsingleton_spec_tensor (T : AlgebraicGeometry.Scheme.Pullback.Triplet f g)
+    (hres : IsIso (g.residueFieldMap T.y)) : Subsingleton ↥(AlgebraicGeometry.Spec T.tensor) := by
   have := isIso_tensorInl T hres
   exact (PrimeSpectrum.comap_injective_of_surjective (T.tensorInl).hom
     (ConcreteCategory.bijective_of_isIso T.tensorInl).2).subsingleton
@@ -81,58 +83,59 @@ private lemma subsingleton_spec_tensor (T : Triplet f g)
 residue field map of `g` is an isomorphism, and let `x : X` be a point with `f x = g z`. Then
 `X ×_S Z` has exactly one point above `x` and `z`. -/
 public theorem exists_unique_point_of_isIso_residueFieldMap
-    {X Z S : Scheme.{u}} (f : X ⟶ S) (g : Z ⟶ S) (x : X) (z : Z)
+    {X Z S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Z ⟶ S) (x : X) (z : Z)
     (hxz : f x = g z) (hres : IsIso (g.residueFieldMap z)) :
     ∃! w : ↥(pullback f g), pullback.fst f g w = x ∧ pullback.snd f g w = z := by
-  obtain ⟨w, hw₁, hw₂⟩ := exists_preimage_pullback x z hxz
+  obtain ⟨w, hw₁, hw₂⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback x z hxz
   subst hw₁ hw₂
   -- `(carrierEquiv w).fst` is the triple `(x, z, f x)`, so its tensor product is `κ(x)`.
-  have : Subsingleton ↥(Spec (carrierEquiv w).fst.tensor) := subsingleton_spec_tensor _ hres
-  refine ⟨w, ⟨rfl, rfl⟩, fun v hv ↦ carrierEquiv.injective (carrierEquiv_eq_iff.mpr ?_)⟩
-  exact ⟨Triplet.ext hv.1 hv.2, Subsingleton.elim _ _⟩
+  have : Subsingleton ↥(AlgebraicGeometry.Spec (AlgebraicGeometry.Scheme.Pullback.carrierEquiv w).fst.tensor) := subsingleton_spec_tensor _ hres
+  refine ⟨w, ⟨rfl, rfl⟩, fun v hv ↦ AlgebraicGeometry.Scheme.Pullback.carrierEquiv.injective (AlgebraicGeometry.Scheme.Pullback.carrierEquiv_eq_iff.mpr ?_)⟩
+  exact ⟨AlgebraicGeometry.Scheme.Pullback.Triplet.ext hv.1 hv.2, Subsingleton.elim _ _⟩
 
 /-- Let `f : X ⟶ S` and `g : Z ⟶ S` be morphisms of schemes and let `z : Z` be a point at which
 the residue field map of `g` is an isomorphism. Then at a point `w` of `X ×_S Z` above `x : X`
 and `z`, the residue field map `κ(x) ⟶ κ(w)` of `pullback.fst f g` is an isomorphism. -/
 public theorem isIso_residueFieldMap_fst_of_isIso_residueFieldMap
-    {X Z S : Scheme.{u}} (f : X ⟶ S) (g : Z ⟶ S) (x : X) (z : Z)
+    {X Z S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Z ⟶ S) (x : X) (z : Z)
     (hres : IsIso (g.residueFieldMap z)) (w : ↥(pullback f g))
     (hw₁ : pullback.fst f g w = x) (hw₂ : pullback.snd f g w = z) :
     IsIso ((pullback.fst f g).residueFieldMap w) := by
   subst hw₂
   cases hw₁
-  obtain ⟨ι, -, hι⟩ := (isIso_tensorInl (Triplet.ofPoint w) hres).out
-  have hfac : (Triplet.ofPoint w).tensorInl ≫ ofPointTensor w =
+  obtain ⟨ι, -, hι⟩ := (isIso_tensorInl (AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint w) hres).out
+  have hfac : (AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint w).tensorInl ≫ AlgebraicGeometry.Scheme.Pullback.ofPointTensor w =
       (pullback.fst f g).residueFieldMap w :=
-    pushout.inl_desc _ _ (residueFieldCongr_inv_residueFieldMap_ofPoint w)
+    pushout.inl_desc _ _ (AlgebraicGeometry.Scheme.Pullback.residueFieldCongr_inv_residueFieldMap_ofPoint w)
   -- The canonical morphism from `Spec κ(x)` to the fibre product through the tensor product.
-  have htri : Spec.map ((Triplet.ofPoint w).tensorInl ≫ ofPointTensor w) ≫
-      Spec.map ι ≫ (Triplet.ofPoint w).SpecTensorTo =
+  have htri : AlgebraicGeometry.Spec.map ((AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint w).tensorInl ≫ AlgebraicGeometry.Scheme.Pullback.ofPointTensor w) ≫
+      AlgebraicGeometry.Spec.map ι ≫ (AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint w).SpecTensorTo =
       (pullback f g).fromSpecResidueField w := by
-    rw [Spec.map_comp, Category.assoc,
-      ← Category.assoc (Spec.map (Triplet.ofPoint w).tensorInl), ← Spec.map_comp, hι,
-      Spec.map_id, Category.id_comp, ofPointTensor_SpecTensorTo]
+    rw [AlgebraicGeometry.Spec.map_comp, Category.assoc,
+      ← Category.assoc (AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint w).tensorInl), ← AlgebraicGeometry.Spec.map_comp, hι,
+      AlgebraicGeometry.Spec.map_id, Category.id_comp, AlgebraicGeometry.Scheme.Pullback.ofPointTensor_SpecTensorTo]
   -- A map of fields into a residue field whose `Spec` factors the canonical morphism from that
   -- residue field is an isomorphism: it is injective, and the factorization splits it.
   have key : ∀ {K : Type u} [Field K] (ψ : CommRingCat.of K ⟶ (pullback f g).residueField w)
-      (a : Spec (CommRingCat.of K) ⟶ pullback f g),
-      Spec.map ψ ≫ a = (pullback f g).fromSpecResidueField w → IsIso ψ := by
+      (a : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ pullback f g),
+      AlgebraicGeometry.Spec.map ψ ≫ a = (pullback f g).fromSpecResidueField w → IsIso ψ := by
     intro K _ ψ a h
-    obtain ⟨⟨y, k⟩, rfl⟩ := (Scheme.SpecToEquivOfField K (pullback f g)).symm.surjective a
-    simp only [Scheme.SpecToEquivOfField_symm_apply] at h
+    obtain ⟨⟨y, k⟩, rfl⟩ := (AlgebraicGeometry.Scheme.SpecToEquivOfField K (pullback f g)).symm.surjective a
+    simp only [AlgebraicGeometry.Scheme.SpecToEquivOfField_symm_apply] at h
     have hy : y = w := by
-      have h₁ : (pullback f g).fromSpecResidueField y (Spec.map k (Spec.map ψ default)) =
+      have h₁ : (pullback f g).fromSpecResidueField y (AlgebraicGeometry.Spec.map k (AlgebraicGeometry.Spec.map ψ default)) =
           (pullback f g).fromSpecResidueField w default :=
-        congrArg (fun m : Spec ((pullback f g).residueField w) ⟶ pullback f g ↦ m default) h
+        congrArg (fun m : AlgebraicGeometry.Spec ((pullback f g).residueField w) ⟶ pullback f g ↦ m default) h
       simpa using h₁
     subst y
     have : Mono ψ := ConcreteCategory.mono_of_injective ψ ψ.hom.injective
     have : IsSplitEpi ψ := ⟨⟨k, by
-      simpa only [← Spec.map_inj, Spec.map_comp, Spec.map_id,
+      simpa only [← AlgebraicGeometry.Spec.map_inj, AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_id,
         ← cancel_mono ((pullback f g).fromSpecResidueField w), Category.assoc,
         Category.id_comp] using h⟩⟩
     exact isIso_of_mono_of_isSplitEpi ψ
   exact key _ _ (.trans (congrArg
-    (fun u ↦ Spec.map u ≫ Spec.map ι ≫ (Triplet.ofPoint w).SpecTensorTo) hfac.symm) htri)
+    (fun u ↦ AlgebraicGeometry.Spec.map u ≫ AlgebraicGeometry.Spec.map ι ≫ (AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint w).SpecTensorTo) hfac.symm) htri)
 
 end AlgebraicGeometry.Scheme.Pullback
+end Stacks

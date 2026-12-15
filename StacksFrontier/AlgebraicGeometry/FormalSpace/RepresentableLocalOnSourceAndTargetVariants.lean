@@ -16,32 +16,34 @@ by the size of the object.
   object.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The affine opens of an object of the big fppf site of `S`, as a family of objects of the
 site covering it by open immersions, together with the bound on the index type and on the
 members by the size of the object. -/
 theorem exists_affineOpens_cover_site' (T : BigFppfOver B S hS) :
     ∃ (I : Type u) (X : I → BigFppfOver B S hS) (g : ∀ i, X i ⟶ T),
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (X i))) ∧
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (X i))) ∧
       (∀ i, _root_.AlgebraicGeometry.IsOpenImmersion
         ((BigFppfOver.toScheme B S hS).map (g i))) ∧
       (∀ x : (BigFppfOver.toScheme B S hS).obj T,
         ∃ i, x ∈ Set.range ((BigFppfOver.toScheme B S hS).map (g i))) ∧
-      Cardinal.mk I ≤ ((BigFppfOver.toScheme B S hS).obj T).size ∧
-      ∀ i, ((BigFppfOver.toScheme B S hS).obj (X i)).size ≤
-        ((BigFppfOver.toScheme B S hS).obj T).size := by
+      Cardinal.mk I ≤ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T)) ∧
+      ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (X i))) ≤
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T)) := by
   classical
-  set W : Scheme.{u} := (BigFppfOver.toScheme B S hS).obj T with hWdef
-  let hU (i : W.affineOpens) : B.Contains (i.val : Scheme.{u}) :=
+  set W : AlgebraicGeometry.Scheme.{u} := (BigFppfOver.toScheme B S hS).obj T with hWdef
+  let hU (i : W.affineOpens) : B.Contains (i.val : AlgebraicGeometry.Scheme.{u}) :=
     Scheme.size_lt_of_isOpenImmersion i.val.ι T.left.property
   let fO (i : W.affineOpens) : B.obj (hU i) ⟶ T.left :=
     B.inclusion.preimage
@@ -55,7 +57,7 @@ theorem exists_affineOpens_cover_site' (T : BigFppfOver B S hS) :
   · rw [hfmap i]
     infer_instance
   · obtain ⟨i, hxi⟩ := TopologicalSpace.Opens.mem_iSup.mp
-      ((iSup_affineOpens_eq_top W).ge (Set.mem_univ x))
+      ((AlgebraicGeometry.iSup_affineOpens_eq_top W).ge (Set.mem_univ x))
     refine ⟨i, ⟨x, hxi⟩, ?_⟩
     rw [hfmap i]
     rfl
@@ -63,3 +65,4 @@ theorem exists_affineOpens_cover_site' (T : BigFppfOver B S hS) :
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

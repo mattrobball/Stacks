@@ -17,15 +17,17 @@ the base file is unchanged: 2 declaration(s) that the base file does not have, w
 variables, namespaces and options they are stated in.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-! ### The chart restriction before sheafification is already a sheaf -/
 
@@ -75,3 +77,4 @@ noncomputable def restrictToChartTopSectionsEquiv (M : Modules.{u, u} B S hS X.o
 end AlgebraicGeometry.Space
 
 end
+end Stacks

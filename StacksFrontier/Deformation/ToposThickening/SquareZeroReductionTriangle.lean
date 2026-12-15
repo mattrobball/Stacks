@@ -54,9 +54,10 @@ whichever resolution is at hand: `Deformation.ComplexLift.flatReduction_triangle
 * [Stacks Project, Tag 0794](https://stacks.math.columbia.edu/tag/0794)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open StacksDraft.UnboundedLeftDerivedFunctor
 
 universe d d₀ v' u u'
@@ -749,3 +750,4 @@ end Triangle
 end Deformation.ComplexLift
 
 end
+end Stacks

@@ -41,8 +41,9 @@ between stalks of higher direct images and cohomology over the strict henselizat
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 universe u
 
@@ -102,7 +103,7 @@ theorem isZero_stalk_rightDerived_of_not_mem_closure
     (BigEtaleSite.containing M.Y) (BigEtaleSite.contains_containing M.Y) M.j s hs
   have : ((Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange
       (BigEtaleSite.containing M.Y) (BigEtaleSite.contains_containing M.Y) M.j s))
-      Ab.{u + 1}).rightDerived q).Additive := Functor.additive_rightDerived _ q
+      Ab.{u + 1}).rightDerived q).Additive := CategoryTheory.Functor.additive_rightDerived _ q
   refine IsZero.of_iso (Functor.map_isZero _ ?_) (M.stalkRightDerivedIsoStrictHenselization F q s)
   refine isZero_of_forall_isZero_sections.{u, u + 1} _ fun V ↦
     isZero_sections_of_isEmpty.{u, u + 1} _ V ⟨fun x ↦ IsEmpty.elim ‹_› (V.hom x)⟩
@@ -127,3 +128,4 @@ theorem stalkZeroOffClosure : StalkZeroOffClosure.{u} := by
   rwa [Scheme.Hom.comp_apply, Subsingleton.elim (π _) (default : Spec (.of Ω))]
 
 end AlgebraicGeometry.Scheme.ZariskiRiemann
+end Stacks

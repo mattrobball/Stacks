@@ -147,7 +147,7 @@ open Stacks.SheafOfModules Stacks.SheafOfModules.Invertible
 
 /-- The global-sections map of `Spec K ⟶ Spec A`, for `K` the fraction field of a domain `A`,
 is injective. -/
-public theorem fraction_appTop_injective (A K : Type u)
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.fraction_appTop_injective (A K : Type u)
     [CommRing A] [IsDomain A] [Field K] [Algebra A K] [IsFractionRing A K] :
     Function.Injective (Spec.map (CommRingCat.ofHom (algebraMap A K))).appTop := by
   intro a b hab
@@ -159,7 +159,7 @@ public theorem fraction_appTop_injective (A K : Type u)
 
 /-- Two equal morphisms of schemes have the same `appLE` map, for any two proofs of the
 inclusion of opens. -/
-private theorem appLE_congr_hom {X Z : Scheme.{u}} {k₁ k₂ : Z ⟶ X} (hk : k₁ = k₂)
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.appLE_congr_hom {X Z : Scheme.{u}} {k₁ k₂ : Z ⟶ X} (hk : k₁ = k₂)
     (V : X.Opens) (W : Z.Opens) (p : W ≤ k₁ ⁻¹ᵁ V) (q : W ≤ k₂ ⁻¹ᵁ V) :
     k₁.appLE V W p = k₂.appLE V W q := by
   subst hk
@@ -168,12 +168,12 @@ private theorem appLE_congr_hom {X Z : Scheme.{u}} {k₁ k₂ : Z ⟶ X} (hk : k
 /-- **The key step of Tag 01PY.**  Let `f, g : Y ⟶ X` agree after precomposition with a
 morphism `i : Z ⟶ Y` whose global-sections map is injective, and suppose the image of `f` lies
 in `X_s` and the image of `g` in `X_t`.  Then the image of `g` lies in `X_s` as well. -/
-private theorem image_nonvanishing_of_generic_eq {X Y Z : Scheme.{u}}
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.image_nonvanishing_of_generic_eq {X Y Z : Scheme.{u}}
     (i : Z ⟶ Y) (hi : Function.Injective i.appTop) (f g : Y ⟶ X)
     (hfg : i ≫ f = i ≫ g)
-    (L : _root_.SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
+    (L : _root_.SheafOfModules.{u} (Stacks.structureSheafRing X.toRingedSpace))
     [IsInvertible X.toRingedSpace.presheaf
-      (structureSheafRing X.toRingedSpace).property L]
+      (Stacks.structureSheafRing X.toRingedSpace).property L]
     (s t : L.sections)
     (hf : ∀ y, f y ∈ nonvanishingOpen (X := X.toRingedSpace) L s)
     (hg : ∀ y, g y ∈ nonvanishingOpen (X := X.toRingedSpace) L t) :
@@ -215,7 +215,7 @@ private theorem image_nonvanishing_of_generic_eq {X Y Z : Scheme.{u}}
     exact congrArg (fun e => e c) (Scheme.Hom.appLE_comp_appLE i h O ⊤ ⊤ h1 (by simp))
   have hib : i.appTop bY = (i ≫ f).appLE V ⊤ hkV b :=
     (hiapp g V hgV (hfg ▸ hkV) b).trans
-      (congrArg (fun e => e b) (appLE_congr_hom hfg.symm V ⊤ _ hkV))
+      (congrArg (fun e => e b) (Stacks.AlgebraicGeometry.Scheme.Modules.appLE_congr_hom hfg.symm V ⊤ _ hkV))
   have hWa : (i ≫ f).appLE W ⊤ hkW aW = (i ≫ f).appLE U ⊤ hkU a :=
     congrArg (fun e => e a) ((i ≫ f).map_appLE hkW (homOfLE inf_le_left).op)
   have hWb : (i ≫ f).appLE W ⊤ hkW bW = (i ≫ f).appLE V ⊤ hkV b :=
@@ -233,7 +233,7 @@ private theorem image_nonvanishing_of_generic_eq {X Y Z : Scheme.{u}}
   exact fun y => hbs (hbasic.ge (Opens.mem_top y))
 
 /-- `Spec K ⟶ Spec A` is dominant for `K` the fraction field of a domain `A`. -/
-public theorem specMap_fraction_isDominant (A K : Type u)
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.specMap_fraction_isDominant (A K : Type u)
     [CommRing A] [IsDomain A] [Field K] [Algebra A K] [IsFractionRing A K] :
     IsDominant (Spec.map (CommRingCat.ofHom (algebraMap A K))) := by
   constructor
@@ -244,7 +244,7 @@ public theorem specMap_fraction_isDominant (A K : Type u)
 
 /-- **Two morphisms `Spec A ⟶ X` landing in one affine open and agreeing on `Spec K` are
 equal.**  Here `A` is a domain with fraction field `K`. -/
-private theorem specHom_eq_of_fraction_eq_of_affineOpen
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.specHom_eq_of_fraction_eq_of_affineOpen
     (A K : Type u) [CommRing A] [IsDomain A] [Field K] [Algebra A K] [IsFractionRing A K]
     {X : Scheme.{u}} (U : X.Opens) (hU : IsAffineOpen U)
     (f g : Spec (.of A) ⟶ X)
@@ -261,7 +261,7 @@ private theorem specHom_eq_of_fraction_eq_of_affineOpen
     apply (cancel_mono U.ι).mp
     simpa [Category.assoc, IsOpenImmersion.lift_fac] using hfg
   have _ : IsDominant (Spec.map (CommRingCat.ofHom (algebraMap A K))) :=
-    specMap_fraction_isDominant A K
+    Stacks.AlgebraicGeometry.Scheme.Modules.specMap_fraction_isDominant A K
   have _ : IsAffine U.toScheme := hU
   have hfgg : IsOpenImmersion.lift U.ι f hfr = IsOpenImmersion.lift U.ι g hgr :=
     ext_of_isDominant_of_isSeparated (terminal.from U.toScheme) (by simp)
@@ -270,7 +270,7 @@ private theorem specHom_eq_of_fraction_eq_of_affineOpen
 
 /-- A morphism out of the spectrum of a local ring lands in any open containing the image of
 the closed point. -/
-private theorem specMap_image_subset_of_closedPoint_mem
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.specMap_image_subset_of_closedPoint_mem
     (A : Type u) [CommRing A] [IsLocalRing A] {X : Scheme.{u}}
     (f : Spec (.of A) ⟶ X) (U : X.Opens)
     (hx : f (IsLocalRing.closedPoint A) ∈ U) : ∀ x : Spec (.of A), f x ∈ U :=
@@ -280,11 +280,11 @@ private theorem specMap_image_subset_of_closedPoint_mem
 morphisms `Spec A ⟶ X` from the spectrum of a local domain that agree over its fraction field,
 with the closed point landing in `X_u` for one and in `X_v` for the other and `X_u` affine, are
 equal. -/
-private theorem spec_eq_of_affine_nonvanishing {X : Scheme.{u}} (A K : Type u)
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.spec_eq_of_affine_nonvanishing {X : Scheme.{u}} (A K : Type u)
     [CommRing A] [IsLocalRing A] [IsDomain A] [Field K] [Algebra A K] [IsFractionRing A K]
-    (M : _root_.SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
+    (M : _root_.SheafOfModules.{u} (Stacks.structureSheafRing X.toRingedSpace))
     [Stacks.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
-      (structureSheafRing X.toRingedSpace).property M]
+      (Stacks.structureSheafRing X.toRingedSpace).property M]
     (f g : Spec (.of A) ⟶ X)
     (hfg : Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ f =
       Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ g)
@@ -295,43 +295,43 @@ private theorem spec_eq_of_affine_nonvanishing {X : Scheme.{u}} (A K : Type u)
       nonvanishingOpen (X := X.toRingedSpace) M v)
     (hUaff : IsAffineOpen (nonvanishingOpen (X := X.toRingedSpace) M u)) : f = g := by
   have hf : ∀ y, f y ∈ nonvanishingOpen (X := X.toRingedSpace) M u :=
-    specMap_image_subset_of_closedPoint_mem A f _ hfu
+    Stacks.AlgebraicGeometry.Scheme.Modules.specMap_image_subset_of_closedPoint_mem A f _ hfu
   have hg : ∀ y, g y ∈ nonvanishingOpen (X := X.toRingedSpace) M v :=
-    specMap_image_subset_of_closedPoint_mem A g _ hgv
-  have hg' := image_nonvanishing_of_generic_eq
+    Stacks.AlgebraicGeometry.Scheme.Modules.specMap_image_subset_of_closedPoint_mem A g _ hgv
+  have hg' := Stacks.AlgebraicGeometry.Scheme.Modules.image_nonvanishing_of_generic_eq
     (Spec.map (CommRingCat.ofHom (algebraMap A K)))
-    (fraction_appTop_injective A K) f g hfg M u v hf hg
-  exact specHom_eq_of_fraction_eq_of_affineOpen A K
+    (Stacks.AlgebraicGeometry.Scheme.Modules.fraction_appTop_injective A K) f g hfg M u v hf hg
+  exact Stacks.AlgebraicGeometry.Scheme.Modules.specHom_eq_of_fraction_eq_of_affineOpen A K
     (nonvanishingOpen (X := X.toRingedSpace) M u) hUaff f g hf hg' hfg
 
 variable (X : Scheme.{u}) (L : X.Modules)
-  [AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
-    (structureSheafRing X.toRingedSpace).property L]
+  [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
+    (Stacks.structureSheafRing X.toRingedSpace).property L]
 
 /-- **A scheme covered by affine nonvanishing opens is quasi-separated.**  If every point of `X`
 lies in an affine nonvanishing open of a global section of some positive tensor power of `L`,
 then `X` is quasi-separated. -/
-private theorem quasiSeparatedSpace_of_affine_nonvanishingOpen_cover
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.quasiSeparatedSpace_of_affine_nonvanishingOpen_cover
     (h : ∀ x : X, ∃ n : ℕ, 1 ≤ n ∧
       ∃ s : (tensorPower X.toRingedSpace.presheaf
-        (structureSheafRing X.toRingedSpace).property L (n : ℤ)).sections,
+        (Stacks.structureSheafRing X.toRingedSpace).property L (n : ℤ)).sections,
         x ∈ nonvanishingOpen (X := X.toLocallyRingedSpace.toRingedSpace)
           (tensorPower X.toRingedSpace.presheaf
-            (structureSheafRing X.toRingedSpace).property L (n : ℤ)) s ∧
+            (Stacks.structureSheafRing X.toRingedSpace).property L (n : ℤ)) s ∧
         IsAffineOpen (nonvanishingOpen (X := X.toLocallyRingedSpace.toRingedSpace)
           (tensorPower X.toRingedSpace.presheaf
-            (structureSheafRing X.toRingedSpace).property L (n : ℤ)) s)) :
+            (Stacks.structureSheafRing X.toRingedSpace).property L (n : ℤ)) s)) :
     QuasiSeparatedSpace X := by
   let I := {p : Σ n : ℕ, (tensorPower X.toRingedSpace.presheaf
-    (structureSheafRing X.toRingedSpace).property L (n : ℤ)).sections //
+    (Stacks.structureSheafRing X.toRingedSpace).property L (n : ℤ)).sections //
       1 ≤ p.1 ∧ IsAffineOpen (nonvanishingOpen
         (X := X.toLocallyRingedSpace.toRingedSpace)
         (tensorPower X.toRingedSpace.presheaf
-          (structureSheafRing X.toRingedSpace).property L (p.1 : ℤ)) p.2)}
+          (Stacks.structureSheafRing X.toRingedSpace).property L (p.1 : ℤ)) p.2)}
   let U : I → X.Opens := fun i => nonvanishingOpen
     (X := X.toLocallyRingedSpace.toRingedSpace)
     (tensorPower X.toRingedSpace.presheaf
-      (structureSheafRing X.toRingedSpace).property L (i.val.1 : ℤ)) i.val.2
+      (Stacks.structureSheafRing X.toRingedSpace).property L (i.val.1 : ℤ)) i.val.2
   have hcov : IsOpenCover U := by
     apply IsOpenCover.mk
     ext x
@@ -341,26 +341,26 @@ private theorem quasiSeparatedSpace_of_affine_nonvanishingOpen_cover
   refine Scheme.quasiSeparatedSpace_of_isOpenCover U hcov (fun i => i.property.2) fun i j => ?_
   have hij : IsAffineOpen (U i ⊓ U j) := by
     rw [inf_comm]
-    exact isAffineOpen_inf_nonvanishingOpen _ i.val.2 (U j) j.property.2
+    exact Stacks.AlgebraicGeometry.Scheme.Modules.isAffineOpen_inf_nonvanishingOpen _ i.val.2 (U j) j.property.2
   exact hij.isCompact
 
 /-- **Stacks Project, Tag 01PY.** A scheme carrying an invertible sheaf of modules such that
 every point lies in an *affine* nonvanishing open of a global section of some positive tensor
 power is separated. -/
 @[stacks 01PY]
-public theorem isSeparated_of_affine_nonvanishingOpen_cover
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isSeparated_of_affine_nonvanishingOpen_cover
     (h : ∀ x : X, ∃ n : ℕ, 1 ≤ n ∧
       ∃ s : (tensorPower X.toRingedSpace.presheaf
-        (structureSheafRing X.toRingedSpace).property L (n : ℤ)).sections,
+        (Stacks.structureSheafRing X.toRingedSpace).property L (n : ℤ)).sections,
         x ∈ nonvanishingOpen (X := X.toLocallyRingedSpace.toRingedSpace)
           (tensorPower X.toRingedSpace.presheaf
-            (structureSheafRing X.toRingedSpace).property L (n : ℤ)) s ∧
+            (Stacks.structureSheafRing X.toRingedSpace).property L (n : ℤ)) s ∧
         IsAffineOpen (nonvanishingOpen (X := X.toLocallyRingedSpace.toRingedSpace)
           (tensorPower X.toRingedSpace.presheaf
-            (structureSheafRing X.toRingedSpace).property L (n : ℤ)) s)) :
+            (Stacks.structureSheafRing X.toRingedSpace).property L (n : ℤ)) s)) :
     Scheme.IsSeparated X := by
   have _ : QuasiSeparatedSpace X :=
-    quasiSeparatedSpace_of_affine_nonvanishingOpen_cover X L h
+    Stacks.AlgebraicGeometry.Scheme.Modules.quasiSeparatedSpace_of_affine_nonvanishingOpen_cover X L h
   apply Scheme.IsSeparated.mk
   apply IsSeparated.of_valuativeCriterion
   intro S
@@ -371,25 +371,25 @@ public theorem isSeparated_of_affine_nonvanishingOpen_cover
       Spec.map (CommRingCat.ofHom (algebraMap S.R S.K)) ≫ g := hf₁.trans hg₁.symm
   obtain ⟨n, hn, s, hfs, hUs⟩ := h (f (IsLocalRing.closedPoint S.R))
   obtain ⟨m, hm, t, hgt, hVt⟩ := h (g (IsLocalRing.closedPoint S.R))
-  obtain ⟨s', hs'⟩ := exists_section_power_nonvanishingOpen_eq L n s m hm
-  obtain ⟨t', ht'⟩ := exists_section_power_nonvanishingOpen_eq L m t n hn
+  obtain ⟨s', hs'⟩ := Stacks.AlgebraicGeometry.exists_section_power_nonvanishingOpen_eq L n s m hm
+  obtain ⟨t', ht'⟩ := Stacks.AlgebraicGeometry.exists_section_power_nonvanishingOpen_eq L m t n hn
   have hcomm : ((m * n : ℕ) : ℤ) = ((n * m : ℕ) : ℤ) := by rw [Nat.mul_comm]
   have ht'' : nonvanishingOpen (X := X.toRingedSpace)
         (tensorPower X.toRingedSpace.presheaf
-          (structureSheafRing X.toRingedSpace).property L ((n * m : ℕ) : ℤ))
+          (Stacks.structureSheafRing X.toRingedSpace).property L ((n * m : ℕ) : ℤ))
         (SheafOfModules.sectionsMap (tensorPowerReindex X.toRingedSpace.presheaf
-          (structureSheafRing X.toRingedSpace).property L hcomm).hom t') =
+          (Stacks.structureSheafRing X.toRingedSpace).property L hcomm).hom t') =
       nonvanishingOpen (X := X.toRingedSpace)
         (tensorPower X.toRingedSpace.presheaf
-          (structureSheafRing X.toRingedSpace).property L (m : ℤ)) t :=
+          (Stacks.structureSheafRing X.toRingedSpace).property L (m : ℤ)) t :=
     (Opens.ext (nonvanishingLocus_sectionsMap (X := X.toRingedSpace)
       (tensorPowerReindex X.toRingedSpace.presheaf
-        (structureSheafRing X.toRingedSpace).property L hcomm) t')).trans ht'
-  exact spec_eq_of_affine_nonvanishing S.R S.K
+        (Stacks.structureSheafRing X.toRingedSpace).property L hcomm) t')).trans ht'
+  exact Stacks.AlgebraicGeometry.Scheme.Modules.spec_eq_of_affine_nonvanishing S.R S.K
     (tensorPower X.toRingedSpace.presheaf
-      (structureSheafRing X.toRingedSpace).property L ((n * m : ℕ) : ℤ)) f g hfg s'
+      (Stacks.structureSheafRing X.toRingedSpace).property L ((n * m : ℕ) : ℤ)) f g hfg s'
     (SheafOfModules.sectionsMap (tensorPowerReindex X.toRingedSpace.presheaf
-      (structureSheafRing X.toRingedSpace).property L hcomm).hom t')
+      (Stacks.structureSheafRing X.toRingedSpace).property L hcomm).hom t')
     (by rwa [hs']) (by rwa [ht'']) (by rwa [hs'])
 
 end AlgebraicGeometry.Scheme.Modules

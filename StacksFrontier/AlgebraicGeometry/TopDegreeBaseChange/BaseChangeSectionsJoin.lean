@@ -131,7 +131,7 @@ theorem upstairs_inv_comp_targetSections_hom :
       eqToHom (congrArg (fun ψ : (S.restrictBase V).affineBaseRing →+*
             Γ((f'' ⁻¹ᵁ W : Scheme), ⊤) =>
           (ModuleCat.restrictScalars ψ).obj
-            (((moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)).rightDerivedPlus (S.d : ℤ)).obj
+            (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)) (S.d : ℤ))).obj
               ((Scheme.Modules.restrictFunctor (f'' ⁻¹ᵁ W).ι).obj
                 ((Scheme.Modules.pullback h').obj F'))))
           (appTop_comp_eq_appTop_comp_algebraMap S h' f'' h hsq hWV).symm) ≫
@@ -159,7 +159,7 @@ geometric identity that remains, and the conclusion is what
 
 Neither `Y'` nor `Y''` carries a hypothesis; only the two opens are affine. -/
 theorem baseChangeSectionsMap_one_tmul_eq_app_pullbackSection_of_join
-    (join : ∀ a : Γ(((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F', V),
+    (join : ∀ a : Γ(((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F', V),
       (((affineOpenCohomologyIsoSectionsOf S.f' S.quasiCompact_f' S.quasiSeparated_f'
               (‹IsAffine (V : Scheme)› : IsAffineOpen V) F' inferInstance S.d).inv ≫
             (affineOpenCohomologyIsoRestrictBaseTopDegreeCohomology S V F').hom) ≫
@@ -177,20 +177,20 @@ theorem baseChangeSectionsMap_one_tmul_eq_app_pullbackSection_of_join
                 (topDegreeFunctorObjIsoTargetSections S F' h' f'' h hsq hWV).hom) ≫
           (ModuleCat.restrictScalarsCongr (appLE_eq_comp_topIso S h hWV).symm).hom.app
             (ModuleCat.of Γ(Y'', W)
-              Γ(((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
+              Γ(((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).obj
                 ((Scheme.Modules.pullback h').obj F'), W))) a =
         (topDirectImageBaseChangeMapPlus S F' h' f'' h
             (toShHom_comm_of_isPullback h' f'' h hsq)).val.app (op W)
           (Scheme.Modules.pullbackSection h
-            (((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F')
+            (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F')
             V W hWV a))
-    (a : Γ(((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F', V)) :
+    (a : Γ(((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F', V)) :
     baseChangeSectionsMap S F' h' f'' h hsq hWV
         ((1 : Γ(Y'', W)) ⊗ₜ[Γ(S.Y', V), (h.appLE V W hWV).hom] a) =
       (topDirectImageBaseChangeMapPlus S F' h' f'' h
           (toShHom_comm_of_isPullback h' f'' h hsq)).val.app (op W)
         (Scheme.Modules.pullbackSection h
-          (((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F')
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F')
           V W hWV a) :=
   (baseChangeSectionsMap_one_tmul S F' h' f'' h hsq hWV a).trans (join a)
 

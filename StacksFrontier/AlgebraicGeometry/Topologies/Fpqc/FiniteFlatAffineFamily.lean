@@ -24,21 +24,23 @@ by reindexing along an equivalence with `Fin m`, which does not change the presi
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A **standard fpqc covering** indexed by an arbitrary finite type is an fpqc covering family: a
 finite, jointly surjective family of flat morphisms from affine schemes to an affine scheme belongs
 to `AlgebraicGeometry.Scheme.fpqcPrecoverage`. This is
 `AlgebraicGeometry.Scheme.ofArrows_mem_fpqcPrecoverage_of_finite` after reindexing the family along
 an equivalence of its index type with `Fin m`. -/
-theorem Scheme.ofArrows_mem_fpqcPrecoverage_of_finite_index {T : Scheme.{u}} (hT : IsAffine T)
-    {ι : Type*} [Finite ι] (Y : ι → Scheme.{u}) (q : ∀ i, Y i ⟶ T) (hY : ∀ i, IsAffine (Y i))
-    (hq : ∀ i, Flat (q i)) (hcov : ∀ x : T, ∃ i, x ∈ Set.range (q i)) :
-    Presieve.ofArrows Y q ∈ Scheme.fpqcPrecoverage T := by
+theorem Scheme.ofArrows_mem_fpqcPrecoverage_of_finite_index {T : AlgebraicGeometry.Scheme.{u}} (hT : AlgebraicGeometry.IsAffine T)
+    {ι : Type*} [Finite ι] (Y : ι → AlgebraicGeometry.Scheme.{u}) (q : ∀ i, Y i ⟶ T) (hY : ∀ i, AlgebraicGeometry.IsAffine (Y i))
+    (hq : ∀ i, AlgebraicGeometry.Flat (q i)) (hcov : ∀ x : T, ∃ i, x ∈ Set.range (q i)) :
+    Presieve.ofArrows Y q ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage T := by
   let e : Fin (Nat.card ι) ≃ ι := (Finite.equivFin ι).symm
   rw [← Presieve.ofArrows_comp_eq_of_surjective q e.surjective]
   exact Scheme.ofArrows_mem_fpqcPrecoverage_of_finite hT (fun j ↦ Y (e j))
@@ -48,3 +50,4 @@ theorem Scheme.ofArrows_mem_fpqcPrecoverage_of_finite_index {T : Scheme.{u}} (hT
       exact ⟨j, hi⟩
 
 end AlgebraicGeometry
+end Stacks

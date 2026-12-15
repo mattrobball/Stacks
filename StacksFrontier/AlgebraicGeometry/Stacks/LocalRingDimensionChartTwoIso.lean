@@ -69,11 +69,13 @@ whiskerings genuinely cancel against each other; neither does on its own.
 * [Stacks Project, Tag 0DSA](https://stacks.math.columbia.edu/tag/0DSA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The compatibility square of Stacks 003O under reindexing both legs of a cospan -/
 
@@ -112,10 +114,10 @@ end Compat
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : AlgebraicStacks.{u, w} B S hS} (V : BigFppfOver B S hS)
   {g g' : schemeStack.{u, w} B S hS V ⟶ 𝒳} (η : g ≅ g')
-  (T : Bicategory.TwoCommSq g g)
+  (T : CategoryTheory.Bicategory.TwoCommSq g g)
 
 /-- **A mediating morphism giving the diagonal, read at a 2-isomorphic chart.** A morphism `δ` of
 2-commutative squares from the tautological square of `g` into a presented self-intersection `T`
@@ -123,8 +125,8 @@ of `g` is also one from the tautological square of `g'` into the doubly-reindexe
 `(T.reindexFst η).reindexSnd η` over the cospan `(g', g')`, with the same underlying 1-morphism
 and the same two comparison 2-cells. -/
 def selfIntersectionDiagonalPreHomCongrTwoIso
-    (δ : Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS V g) T) :
-    Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS V g')
+    (δ : CategoryTheory.Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS V g) T) :
+    CategoryTheory.Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS V g')
       ((T.reindexFst η).reindexSnd η) where
   hom := δ.hom
   isoFst := δ.isoFst
@@ -144,31 +146,32 @@ The point of the chart does not move, and neither does the comparison equivalenc
 chart: a 2-isomorphism of the chart's 1-morphism leaves `V`, and hence the presheaf it
 represents, alone. -/
 theorem hasRelationLocalRingDimension_congr_twoIso
-    (hT : Bicategory.IsTwoFibreProduct T)
-    (T' : Bicategory.TwoCommSq g' g') (hT' : Bicategory.IsTwoFibreProduct T')
+    (hT : CategoryTheory.Bicategory.IsTwoFibreProduct T)
+    (T' : CategoryTheory.Bicategory.TwoCommSq g' g') (hT' : CategoryTheory.Bicategory.IsTwoFibreProduct T')
     (Q Q' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eV : StacksRepresentableCFG.EquivalenceOver
       (schemeStack.{u, w} B S hS V).val.val.p
-      (presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (CategoryTheory.yoneda.obj V ⋙ typeToCat)).p)
     (eQ : StacksRepresentableCFG.EquivalenceOver
-      T.pt.val.val.p (presheafOfCategories (Q ⋙ typeToCat)).p)
+      T.pt.val.val.p (CategoryTheory.presheafOfCategories (Q ⋙ typeToCat)).p)
     (eQ' : StacksRepresentableCFG.EquivalenceOver
-      T'.pt.val.val.p (presheafOfCategories (Q' ⋙ typeToCat)).p)
-    (δ : Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS V g) T)
-    (δ' : Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS V g') T')
-    (ν : Space.points B S hS (yoneda.obj V)) (d : ℤ) :
+      T'.pt.val.val.p (CategoryTheory.presheafOfCategories (Q' ⋙ typeToCat)).p)
+    (δ : CategoryTheory.Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS V g) T)
+    (δ' : CategoryTheory.Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS V g') T')
+    (ν : Space.points B S hS (CategoryTheory.yoneda.obj V)) (d : ℤ) :
     HasRelationLocalRingDimension B S hS V g T Q eV eQ
-        (Space.pointsMap B S hS (yoneda.obj V)
+        (Space.pointsMap B S hS (CategoryTheory.yoneda.obj V)
           (selfIntersectionDiagonalMap B S hS V g T Q eV eQ δ) ν) d ↔
       HasRelationLocalRingDimension B S hS V g' T' Q' eV eQ'
-        (Space.pointsMap B S hS (yoneda.obj V)
+        (Space.pointsMap B S hS (CategoryTheory.yoneda.obj V)
           (selfIntersectionDiagonalMap B S hS V g' T' Q' eV eQ' δ') ν) d :=
   (Iff.rfl.trans
     (hasRelationLocalRingDimension_transport_twoFibreProduct B S hS V g'
       ((T.reindexFst η).reindexSnd η) T' Q Q' eV eQ eQ'
-      (Bicategory.isTwoFibreProduct_reindexSnd η (Bicategory.isTwoFibreProduct_reindexFst η hT))
+      (CategoryTheory.Bicategory.isTwoFibreProduct_reindexSnd η (CategoryTheory.Bicategory.isTwoFibreProduct_reindexFst η hT))
       hT' (selfIntersectionDiagonalPreHomCongrTwoIso B S hS V η T δ) δ' ν d))
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

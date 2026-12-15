@@ -88,15 +88,17 @@ and the fibre condition (**Stacks 03XJ**, part (1)), so
 * [Stacks Project, Tag 0CPL](https://stacks.math.columbia.edu/tag/0CPL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The bridge of Stacks 04XB at local quasi-finiteness.** Let `a : 𝒜 ⟶ 𝒞` be a 1-morphism
 representable by algebraic spaces between two categories fibred in groupoids over the big fppf
@@ -109,13 +111,13 @@ This is `AlgebraicGeometry.Stack.prop_representingMap_of_relativeProperty` at lo
 quasi-finiteness, whose testability hypothesis is discharged by the fppf locality of
 **Stacks 0427** through `AlgebraicGeometry.Space.prop_homMk_of_forall_yoneda`. -/
 theorem isLocallyQuasiFinite_representingMap
-    {𝒜 𝒞 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (a : 𝒜 ⟶ 𝒞)
+    {𝒜 𝒞 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (a : 𝒜 ⟶ 𝒞)
     (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      𝒜.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+      𝒜.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver
-      𝒞.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
+      𝒞.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (ha : IsRepresentableByAlgebraicSpaces B S hS a.hom)
     (hqf : IsLocallyQuasiFinite.{u, u, u + 1} B S hS a) :
     Space.IsLocallyQuasiFinite B S hS (representingMap B S hS 𝒜 𝒞 F G eF eG a) :=
@@ -169,10 +171,10 @@ theorem isLocallyQuasiFinite_representingMap_mapBase (x₁ : 𝒯₁ ⟶ 𝒵) (
     (hP : IsAlgebraicSpace B S hS P) (hQ : IsAlgebraicSpace B S hS Q)
     (eP : StacksRepresentableCFG.EquivalenceOver
       (AlgebraicStacks.twoFibreProduct B S hS x₁ x₂).val.val.p
-      (presheafOfCategories (P ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p)
     (eQ : StacksRepresentableCFG.EquivalenceOver
       (AlgebraicStacks.twoFibreProduct B S hS (x₁ ≫ h) (x₂ ≫ h)).val.val.p
-      (presheafOfCategories (Q ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (Q ⋙ typeToCat)).p)
     (hh : AlgebraicStacks.IsQuasiDM B S hS h) :
     Space.IsLocallyQuasiFinite B S hS
       (representingMap B S hS (AlgebraicStacks.twoFibreProduct B S hS x₁ x₂).val
@@ -201,10 +203,10 @@ theorem dimensionAtPoint_le_dimensionAtPoint_representingMap_mapBase
     (hP : IsAlgebraicSpace B S hS P) (hQ : IsAlgebraicSpace B S hS Q)
     (eP : StacksRepresentableCFG.EquivalenceOver
       (AlgebraicStacks.twoFibreProduct B S hS x₁ x₂).val.val.p
-      (presheafOfCategories (P ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p)
     (eQ : StacksRepresentableCFG.EquivalenceOver
       (AlgebraicStacks.twoFibreProduct B S hS (x₁ ≫ h) (x₂ ≫ h)).val.val.p
-      (presheafOfCategories (Q ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (Q ⋙ typeToCat)).p)
     (hh : AlgebraicStacks.IsQuasiDM B S hS h)
     {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (k : Space.FieldValuedPoint B S hS G)
     (g : Q ⟶ yoneda.obj (k.siteObject B S hS G))
@@ -224,3 +226,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

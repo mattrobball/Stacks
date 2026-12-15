@@ -64,13 +64,15 @@ agree on the nose, which is why the naturality field is `rfl` after a `change`.
 * [Stacks Project, Tag 0098](https://stacks.math.columbia.edu/tag/0098)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 /-- The morphism of sheaves of rings underlying a homomorphism of sheaves of commutative
 rings. -/
@@ -296,3 +298,4 @@ theorem inverseImageRestrictScalarsIso_unit_apply (U : (Opens X)ᵒᵖ) (m : M.v
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

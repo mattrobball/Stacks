@@ -85,15 +85,17 @@ the one induced by a morphism of the site as soon as the two have the same repre
 * [Stacks Project, Tag 0DN5](https://stacks.math.columbia.edu/tag/0DN5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The uniqueness clause of Stacks 04SW for the algebraic stacks of two schemes of the site.**
 A 1-morphism `Φ` between the categories fibred in groupoids of two objects `U`, `V` of the big
@@ -103,14 +105,14 @@ private theorem nonempty_twoIso_schemeFibredCategoryMap {U V : BigFppfOver B S h
     (Φ : schemeFibredCategory B S hS U ⟶ schemeFibredCategory B S hS V) (k : U ⟶ V)
     (h : representingMap B S hS (schemeFibredCategory B S hS U)
       (schemeFibredCategory B S hS V) (yoneda.obj U) (yoneda.obj V)
-      (PresheafOfCategories.sliceElementsEquivalenceOver U)
-      (PresheafOfCategories.sliceElementsEquivalenceOver V) Φ = yoneda.map k) :
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V) Φ = yoneda.map k) :
     Nonempty (Φ ≅ schemeFibredCategoryMap B S hS k) := by
   obtain ⟨hu⟩ := nonempty_unique_twoIso_of_representingMap_eq B S hS
     (schemeFibredCategory B S hS U) (schemeFibredCategory B S hS V)
     (yoneda.obj U) (yoneda.obj V)
-    (PresheafOfCategories.sliceElementsEquivalenceOver U)
-    (PresheafOfCategories.sliceElementsEquivalenceOver V)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V)
     (h.trans (representingMap_schemeFibredCategoryMap B S hS k).symm)
   exact ⟨hu.default⟩
 
@@ -127,7 +129,7 @@ theorem exists_valuationRing_extension_lift_of_isFlat
     (A : Type u) [CommRing A] [IsDomain A] [ValuationRing A]
     {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (hf : IsFlat B S hS f)
     (V : BigFppfOver B S hS)
-    (e : (BigFppfOver.toScheme B S hS).obj V ≅ Spec (.of A))
+    (e : (BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec (.of A))
     (g : schemeStack.{u, w} B S hS V ⟶ 𝒴)
     (p : Space.FieldValuedPoint B S hS (yoneda.obj V))
     (hp : e.hom ((BigFppfOver.toScheme B S hS).map p.value
@@ -139,10 +141,10 @@ theorem exists_valuationRing_extension_lift_of_isFlat
     ∃ (A' : Type u) (_ : CommRing A') (_ : IsDomain A') (_ : ValuationRing A') (ι : A →+* A'),
       ValuationRing.IsExtension ι ∧
       ∃ (V' : BigFppfOver B S hS)
-        (e' : (BigFppfOver.toScheme B S hS).obj V' ≅ Spec (.of A'))
+        (e' : (BigFppfOver.toScheme B S hS).obj V' ≅ AlgebraicGeometry.Spec (.of A'))
         (j : V' ⟶ V) (lift : schemeStack.{u, w} B S hS V' ⟶ 𝒳),
         (BigFppfOver.toScheme B S hS).map j ≫ e.hom =
-            e'.hom ≫ Spec.map (CommRingCat.ofHom ι) ∧
+            e'.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom ι) ∧
           Nonempty (lift ≫ f ≅ schemeStackMap.{u, w} B S hS j ≫ g) := by
   classical
   obtain ⟨x, hx⟩ := himage
@@ -150,7 +152,7 @@ theorem exists_valuationRing_extension_lift_of_isFlat
     (schemeRepChart B S hS V) (p.class B S hS (yoneda.obj V)) with hpV
   -- Base change along `Spec A ⟶ 𝒴`, and a point of the base change over the closed point.
   set P := twoFibreProductSquareAlgebraicStacks B S hS g f with hPdef
-  have hP : Bicategory.IsTwoFibreProduct P :=
+  have hP : CategoryTheory.Bicategory.IsTwoFibreProduct P :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS g f
   have hflatP : IsFlat B S hS P.fst := isFlat_baseChange B S hS f g P hP hf
   obtain ⟨z, hzP, -⟩ := exists_point_of_isTwoFibreProduct B S hS P hP pV x hx.symm
@@ -162,27 +164,27 @@ theorem exists_valuationRing_extension_lift_of_isFlat
   -- The chart, read as a morphism of the representing algebraic spaces.
   set chartMap := representingMap B S hS (schemeFibredCategory B S hS U)
     (schemeFibredCategory B S hS V) (yoneda.obj U) (yoneda.obj V)
-    (PresheafOfCategories.sliceElementsEquivalenceOver U)
-    (PresheafOfCategories.sliceElementsEquivalenceOver V) (atlas ≫ P.fst).hom with hchartMap
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V) (atlas ≫ P.fst).hom with hchartMap
   have hflatSpace : Space.IsFlat B S hS chartMap :=
     (hasPropertyOnSomeSmoothDiagram_iff_represented B S hS
       (fun _ _ k => Space.IsFlat B S hS k) (Space.isSmoothLocalOnSourceAndTarget_flat B S hS)
       (isAlgebraicStack_schemeFibredCategory.{u, w} B S hS U)
       (isAlgebraicStack_schemeFibredCategory.{u, w} B S hS V) (yoneda.obj U) (yoneda.obj V)
       (isAlgebraicSpace_yoneda B S hS U) (isAlgebraicSpace_yoneda B S hS V)
-      (PresheafOfCategories.sliceElementsEquivalenceOver U)
-      (PresheafOfCategories.sliceElementsEquivalenceOver V)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V)
       (atlas ≫ P.fst).hom).1
       ((isFlat_iff_hasPropertyOnSomeSmoothDiagram B S hS (atlas ≫ P.fst)).1 hflatChart)
   -- A point of the representing algebraic space of the chart over the closed point.
   obtain ⟨zU, hzU⟩ := hatlasSurj z
   obtain ⟨y, hy⟩ := (bijective_spacePointMap_representing B S hS (yoneda.obj U)
     (schemeFibredCategory B S hS U)
-    (PresheafOfCategories.sliceElementsEquivalenceOver U)).surjective zU
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)).surjective zU
   have hyV : Space.pointsMap B S hS (yoneda.obj U) chartMap y = p.class B S hS (yoneda.obj V) := by
     refine (bijective_spacePointMap_representing B S hS (yoneda.obj V)
       (schemeFibredCategory B S hS V)
-      (PresheafOfCategories.sliceElementsEquivalenceOver V)).injective ?_
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V)).injective ?_
     have hnat : spacePointMap B S hS (yoneda.obj V) (schemeFibredCategory B S hS V)
           (schemeRepChart B S hS V) (Space.pointsMap B S hS (yoneda.obj U) chartMap y) =
         pointsMap B S hS (atlas ≫ P.fst)
@@ -190,8 +192,8 @@ theorem exists_valuationRing_extension_lift_of_isFlat
             (schemeRepChart B S hS U) y) :=
       spacePointMap_representing_naturality B S hS (yoneda.obj U) (yoneda.obj V)
         (schemeFibredCategory B S hS U) (schemeFibredCategory B S hS V)
-        (PresheafOfCategories.sliceElementsEquivalenceOver U)
-        (PresheafOfCategories.sliceElementsEquivalenceOver V) (atlas ≫ P.fst).hom y
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V) (atlas ≫ P.fst).hom y
     rw [hnat, hy, pointsMap_comp, Function.comp_apply, hzU, hzP]
   -- The lifting statement for algebraic spaces.
   obtain ⟨A', hring, hdomain, hvaluation, ι, hι, V', e', j, lift₀, hj, hlift⟩ :=
@@ -216,9 +218,9 @@ theorem exists_valuationRing_extension_lift_of_isFlat
       rw [representingMap_comp (𝒜 := schemeFibredCategory B S hS V')
         (ℬ := schemeFibredCategory B S hS U) (𝒞 := schemeFibredCategory B S hS V) B S hS
         (yoneda.obj V') (yoneda.obj U) (yoneda.obj V)
-        (PresheafOfCategories.sliceElementsEquivalenceOver V')
-        (PresheafOfCategories.sliceElementsEquivalenceOver U)
-        (PresheafOfCategories.sliceElementsEquivalenceOver V),
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V')
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V),
         representingMap_schemeFibredCategoryMap, representingMap_schemeFibredCategoryMap,
         ← yoneda.map_comp, hlj])
   refine ⟨A', hring, hdomain, hvaluation, ι, hι, V', e', j,
@@ -241,3 +243,4 @@ theorem exists_valuationRing_extension_lift_of_isFlat
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

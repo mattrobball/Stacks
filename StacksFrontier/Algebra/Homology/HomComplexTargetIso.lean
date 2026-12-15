@@ -30,11 +30,13 @@ be an isomorphism except the inverse, so the construction is an `AddEquiv` in ea
 the isomorphism of complexes is assembled by `HomologicalComplex.Hom.isoOfComponents`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
 
 namespace CochainComplex.HomComplex
+open scoped _root_.CochainComplex _root_.CochainComplex.HomComplex
 
 universe v u
 
@@ -43,9 +45,9 @@ variable {V : Type u} [Category.{v} V] [Preadditive V] (K : CochainComplex V ℤ
 
 /-- Postcomposition with an isomorphism `e : M ≅ M'` of the target, on the homogeneous cochains
 of degree `n` from `K`. -/
-def cochainTargetEquiv (e : M ≅ M') (n : ℤ) : Cochain K M n ≃+ Cochain K M' n where
-  toFun z := z.comp (Cochain.ofHom e.hom) (add_zero n)
-  invFun z := z.comp (Cochain.ofHom e.inv) (add_zero n)
+def cochainTargetEquiv (e : M ≅ M') (n : ℤ) : CochainComplex.HomComplex.Cochain K M n ≃+ CochainComplex.HomComplex.Cochain K M' n where
+  toFun z := z.comp (CochainComplex.HomComplex.Cochain.ofHom e.hom) (add_zero n)
+  invFun z := z.comp (CochainComplex.HomComplex.Cochain.ofHom e.inv) (add_zero n)
   left_inv z := by
     ext
     simp [← HomologicalComplex.comp_f]
@@ -62,16 +64,16 @@ def targetIso (e : M ≅ M') : K.HomComplex M ≅ K.HomComplex M' :=
   HomologicalComplex.Hom.isoOfComponents (fun n => (cochainTargetEquiv K e n).toAddCommGrpIso)
     fun _ m _ => by
       ext z
-      exact δ_comp_ofHom z e.hom m
+      exact CochainComplex.HomComplex.δ_comp_ofHom z e.hom m
 
 /-- In degree `n`, `targetIso` sends a cochain `z` to its composition with `e.hom`. -/
-theorem targetIso_hom_apply (e : M ≅ M') (n : ℤ) (z : Cochain K M n) :
+theorem targetIso_hom_apply (e : M ≅ M') (n : ℤ) (z : CochainComplex.HomComplex.Cochain K M n) :
     AddCommGrpCat.Hom.hom ((targetIso K e).hom.f n) z =
-      z.comp (Cochain.ofHom e.hom) (add_zero n) :=
+      z.comp (CochainComplex.HomComplex.Cochain.ofHom e.hom) (add_zero n) :=
   rfl
 
 /-- `targetIso` postcomposes each local component of a cochain with `e`. -/
-theorem targetIso_hom_apply_v (e : M ≅ M') (n : ℤ) (z : Cochain K M n)
+theorem targetIso_hom_apply_v (e : M ≅ M') (n : ℤ) (z : CochainComplex.HomComplex.Cochain K M n)
     (p q : ℤ) (hpq : p + n = q) :
     (AddCommGrpCat.Hom.hom ((targetIso K e).hom.f n) z).v p q hpq =
       z.v p q hpq ≫ e.hom.f q := by
@@ -81,3 +83,4 @@ theorem targetIso_hom_apply_v (e : M ≅ M') (n : ℤ) (z : Cochain K M n)
 end CochainComplex.HomComplex
 
 end
+end Stacks

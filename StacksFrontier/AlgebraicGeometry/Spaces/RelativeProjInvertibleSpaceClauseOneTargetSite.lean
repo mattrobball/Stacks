@@ -32,15 +32,17 @@ and the naturality of a natural transformation, never by unfolding
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The left unit law of [Stacks Project, Tag 03LU], read at a module**: the comparison
 `v^*((𝟙)^*M) ≅ (𝟙 ≫ v)^*M = v^*M` of Stacks 03LU is the unit law `(𝟙)^* ≅ 𝟭` at `v^*M`.
@@ -92,3 +94,4 @@ theorem modulePullbackIdIso_hom_app_square {R Y : AlgebraicSpaces B S hS} (v : R
 end AlgebraicGeometry.Space
 
 end
+end Stacks

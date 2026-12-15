@@ -33,6 +33,7 @@ Grothendieck abelianness of both categories of modules — is found at these uni
 * [Stacks Project, Tag 08PC](https://stacks.math.columbia.edu/tag/08PC)
 -/
 
+namespace Stacks
 attribute [local instance]
   Stacks.Sites.FibredCategory.FibredCategorySituation.hasSheafifyBaseTopology
 attribute [local instance] Stacks.Sites.FibredCategory.FibredCategorySituation.hasSheafifyTopology
@@ -45,14 +46,15 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.Cohomology.DerivedLowerShriek
+open _root_.CategoryTheory Stacks.Cohomology.DerivedLowerShriek
 
 universe u
 
 namespace AlgebraicGeometry.PolynomialChart
+open scoped _root_.AlgebraicGeometry
 
-variable (Λ : Type u) [CommRing Λ] (X : Scheme.{u})
-    (structureMap : X ⟶ Spec (CommRingCat.of Λ))
+variable (Λ : Type u) [CommRing Λ] (X : AlgebraicGeometry.Scheme.{u})
+    (structureMap : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of Λ))
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -71,3 +73,4 @@ theorem nonempty_chartDerivedModuleLowerShriekAdjunction :
 end AlgebraicGeometry.PolynomialChart
 
 end
+end Stacks

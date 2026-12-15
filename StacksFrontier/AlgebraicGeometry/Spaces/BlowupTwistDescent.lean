@@ -71,15 +71,17 @@ Stacks 085T is registered; no `stacks` attribute is attached to anything here.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A closed immersion `f : E ⟶ T` is isomorphic, over an isomorphism `β : T ≅ T'`, to the closed
 subscheme of `T'` cut out by the inverse image along `β⁻¹` of the kernel of `f`. -/
-def closedImmersionIsoComapSubscheme {E T T' : Scheme.{u}} (f : E ⟶ T) [IsClosedImmersion f]
+def closedImmersionIsoComapSubscheme {E T T' : AlgebraicGeometry.Scheme.{u}} (f : E ⟶ T) [AlgebraicGeometry.IsClosedImmersion f]
     (β : T ≅ T') : E ≅ (f.ker.comap β.inv).subscheme :=
   haveI : IsIso (pullback.snd β.inv f.ker.subschemeι) :=
     (IsPullback.of_hasPullback β.inv f.ker.subschemeι).isIso_snd_of_isIso
@@ -87,8 +89,8 @@ def closedImmersionIsoComapSubscheme {E T T' : Scheme.{u}} (f : E ⟶ T) [IsClos
     (f.ker.comapIso β.inv).symm
 
 /-- The isomorphism `AlgebraicGeometry.closedImmersionIsoComapSubscheme` lies over `β`. -/
-theorem closedImmersionIsoComapSubscheme_hom_comp {E T T' : Scheme.{u}} (f : E ⟶ T)
-    [IsClosedImmersion f] (β : T ≅ T') :
+theorem closedImmersionIsoComapSubscheme_hom_comp {E T T' : AlgebraicGeometry.Scheme.{u}} (f : E ⟶ T)
+    [AlgebraicGeometry.IsClosedImmersion f] (β : T ≅ T') :
     (closedImmersionIsoComapSubscheme f β).hom ≫ (f.ker.comap β.inv).subschemeι = f ≫ β.hom := by
   have : IsIso (pullback.snd β.inv f.ker.subschemeι) :=
     (IsPullback.of_hasPullback β.inv f.ker.subschemeι).isIso_snd_of_isIso
@@ -100,16 +102,16 @@ theorem closedImmersionIsoComapSubscheme_hom_comp {E T T' : Scheme.{u}} (f : E �
       _ = pullback.snd β.inv f.ker.subschemeι ≫ f.ker.subschemeι ≫ β.hom := by
         rw [← Category.assoc, pullback.condition, Category.assoc]
   simp only [closedImmersionIsoComapSubscheme, Iso.trans_hom, Iso.symm_hom, asIso_hom,
-    asIso_inv, Category.assoc, Scheme.IdealSheafData.comapIso_inv_subschemeι]
-  rw [h1, ← Category.assoc, Scheme.Hom.toImage_imageι]
+    asIso_inv, Category.assoc, AlgebraicGeometry.Scheme.IdealSheafData.comapIso_inv_subschemeι]
+  rw [h1, ← Category.assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι]
 
 /-- A square `f ≫ β = ε ≫ ι_J` onto the closed subscheme of a sheaf of ideals `J` gives one onto
 the closed subscheme of any `J'` equal to `J`, through the identification of the two
 subschemes. -/
-theorem comp_eq_trans_eqToIso_subschemeι {E T T' : Scheme.{u}} {J J' : T'.IdealSheafData}
+theorem comp_eq_trans_eqToIso_subschemeι {E T T' : AlgebraicGeometry.Scheme.{u}} {J J' : T'.IdealSheafData}
     (h : J = J') (f : E ⟶ T) (β : T ≅ T') (ε : E ≅ J.subscheme)
     (hsq : f ≫ β.hom = ε.hom ≫ J.subschemeι) :
-    f ≫ β.hom = (ε ≪≫ eqToIso (congrArg Scheme.IdealSheafData.subscheme h)).hom ≫
+    f ≫ β.hom = (ε ≪≫ eqToIso (congrArg AlgebraicGeometry.Scheme.IdealSheafData.subscheme h)).hom ≫
       J'.subschemeι := by
   subst h
   simpa using hsq
@@ -117,10 +119,11 @@ theorem comp_eq_trans_eqToIso_subschemeι {E T T' : Scheme.{u}} {J J' : T'.Ideal
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Transport
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : AlgebraicSpaces B S hS} {G : GroupoidInAlgebraicSpaces B S hS A}
 
 /-- **A quasi-coherent module on a groupoid, carried along an isomorphism of its underlying
@@ -157,7 +160,7 @@ def transportedQuasicoherentModuleIso (Y : QuasicoherentModule B S hS G)
 
 end Transport
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : AlgebraicSpaces B S hS} [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
   (Z : ClosedSubspaces B S hS X.obj) (P : Presentation B S hS X.obj X.property)
   (hcU : B.Contains (reesChartSituation (centreIdeal Z)
@@ -225,7 +228,7 @@ def blowUpChartTwistOneIsoIdealSheaf :
           (isClosedImmersion_exceptionalDivisor_snd_chart Z P hcU hcR heq)
           (Stacks.Blowup.reesSituationBlowUpIso
             (reesChartIdeal (centreIdeal Z) (isCartesianOnAffineCharts_centreIdeal Z) P)) ≪≫
-        eqToIso (congrArg Scheme.IdealSheafData.subscheme
+        eqToIso (congrArg AlgebraicGeometry.Scheme.IdealSheafData.subscheme
           (comap_ker_rep_snd_chart_exceptionalDivisor Z P hcU hcR heq)))
       (AlgebraicGeometry.exceptionalIdeal
         (reesChartIdeal (centreIdeal Z) (isCartesianOnAffineCharts_centreIdeal Z) P)).subschemeι
@@ -263,8 +266,8 @@ def blowUpChartTwistOneAssociatedIso :
 
 /-- The module associated with `𝒪_{P_U}(1)` is quasi-coherent on the small étale site of `P_U`. -/
 theorem isQuasicoherentOnSite_blowUpChartTwistOneAssociated :
-    ((presentationObjectsFunctor (blowUpPresentation Z P hcU hcR heq)).obj
-        (blowUpChartTwistOne Z P hcU hcR heq)).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((presentationObjectsFunctor (blowUpPresentation Z P hcU hcR heq)).obj
+        (blowUpChartTwistOne Z P hcU hcR heq))) :=
   (SheafOfModules.isQuasicoherentOnSite _).prop_of_iso
     (blowUpChartTwistOneAssociatedIso Z P hcU hcR heq).symm
     (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ _
@@ -398,3 +401,4 @@ def blowUpTwistSpaceNegOneIso :
   blowUpTwistSpaceIso Z P hcU hcR heq (-1)
 
 end AlgebraicGeometry.Space
+end Stacks

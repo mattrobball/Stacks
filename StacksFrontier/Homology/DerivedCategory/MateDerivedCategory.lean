@@ -77,9 +77,10 @@ Nothing here is a result of the Stacks project: it is the compatibility of the m
 correspondence with passing to derived categories.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Category _root_.CategoryTheory.Limits
 
 open Stacks.DerivedCategoryComparisons (mapDerivedCategoryCompIso
   mapDerivedCategoryCompIso_hom_app_Q mapDerivedCategoryCompIso_inv_app_Q)
@@ -111,7 +112,7 @@ of the original 2-square at the object `K.X i`. -/
 theorem TwoSquare.mapHomologicalComplex_app_f {T : A ⥤ B} {L : A ⥤ C} {R : B ⥤ D} {Bo : C ⥤ D}
     [T.Additive] [L.Additive] [R.Additive] [Bo.Additive] (α : TwoSquare T L R Bo)
     {ι : Type*} (c : ComplexShape ι) (K : HomologicalComplex A c) (i : ι) :
-    ((α.mapHomologicalComplex c).app K).f i = α.app (K.X i) :=
+    (((mapHomologicalComplex α c)).app K).f i = α.app (K.X i) :=
   rfl
 
 variable {G : A ⥤ C} {H : B ⥤ D} {L₁ : A ⥤ B} {R₁ : B ⥤ A} {L₂ : C ⥤ D} {R₂ : D ⥤ C}
@@ -122,11 +123,11 @@ degreewise adjunction are degreewise, so the equation of
 `CategoryTheory.mateEquiv_counit` which pins down the mate holds degreewise. -/
 theorem mateEquiv_mapHomologicalComplex (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂)
     (α : TwoSquare G L₁ L₂ H) {ι : Type*} (c : ComplexShape ι) :
-    mateEquiv (adj₁.mapHomologicalComplex c) (adj₂.mapHomologicalComplex c)
-        (α.mapHomologicalComplex c) =
-      (mateEquiv adj₁ adj₂ α).mapHomologicalComplex c :=
-  (eq_mateEquiv_of_counit (adj₁.mapHomologicalComplex c) (adj₂.mapHomologicalComplex c)
-    (α.mapHomologicalComplex c) ((mateEquiv adj₁ adj₂ α).mapHomologicalComplex c) fun K => by
+    mateEquiv ((Adjunction.mapHomologicalComplex adj₁ c)) ((Adjunction.mapHomologicalComplex adj₂ c))
+        ((CategoryTheory.TwoSquare.mapHomologicalComplex α c)) =
+      (CategoryTheory.TwoSquare.mapHomologicalComplex (mateEquiv adj₁ adj₂ α) c) :=
+  (eq_mateEquiv_of_counit ((Adjunction.mapHomologicalComplex adj₁ c)) ((Adjunction.mapHomologicalComplex adj₂ c))
+    ((CategoryTheory.TwoSquare.mapHomologicalComplex α c)) ((CategoryTheory.TwoSquare.mapHomologicalComplex (mateEquiv adj₁ adj₂ α) c)) fun K => by
       ext i
       exact mateEquiv_counit adj₁ adj₂ α (K.X i)).symm
 
@@ -190,8 +191,8 @@ theorem TwoSquare.mapDerivedCategory_app_Q {T : A ⥤ B} {L : A ⥤ C} {R : B �
     R.mapDerivedCategoryFactors.inv.app
           ((T.mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ≫
         R.mapDerivedCategory.map (T.mapDerivedCategoryFactors.inv.app K) ≫
-        α.mapDerivedCategory.app (DerivedCategory.Q.obj K) =
-      DerivedCategory.Q.map ((α.mapHomologicalComplex (ComplexShape.up ℤ)).app K) ≫
+        (mapDerivedCategory α).app (DerivedCategory.Q.obj K) =
+      DerivedCategory.Q.map (((mapHomologicalComplex α (ComplexShape.up ℤ))).app K) ≫
         Bo.mapDerivedCategoryFactors.inv.app
           ((L.mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ≫
         Bo.mapDerivedCategory.map (L.mapDerivedCategoryFactors.inv.app K) := by
@@ -231,25 +232,26 @@ abelian categories with derived categories whose horizontal edges are adjunction
 derived adjunctions. -/
 theorem mateEquiv_mapDerivedCategory (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂)
     (α : TwoSquare G L₁ L₂ H) :
-    mateEquiv adj₁.mapDerivedCategory adj₂.mapDerivedCategory α.mapDerivedCategory =
-      (mateEquiv adj₁ adj₂ α).mapDerivedCategory := by
+    mateEquiv (Adjunction.mapDerivedCategory adj₁) (Adjunction.mapDerivedCategory adj₂) (CategoryTheory.TwoSquare.mapDerivedCategory α) =
+      (CategoryTheory.TwoSquare.mapDerivedCategory (mateEquiv adj₁ adj₂ α)) := by
   refine (mateEquiv_localization
     DerivedCategory.Q (HomologicalComplex.quasiIso A (ComplexShape.up ℤ))
     DerivedCategory.Q (HomologicalComplex.quasiIso C (ComplexShape.up ℤ))
     DerivedCategory.Q (HomologicalComplex.quasiIso B (ComplexShape.up ℤ))
     DerivedCategory.Q (HomologicalComplex.quasiIso D (ComplexShape.up ℤ))
-    (adj₁.mapHomologicalComplex (ComplexShape.up ℤ))
-    (adj₂.mapHomologicalComplex (ComplexShape.up ℤ))
-    adj₁.mapDerivedCategory adj₂.mapDerivedCategory rfl rfl
-    (α.mapHomologicalComplex (ComplexShape.up ℤ)) α.mapDerivedCategory
-    (mateEquiv adj₁ adj₂ α).mapDerivedCategory
-    (fun K => α.mapDerivedCategory_app_Q K) ?_).symm
+    ((Adjunction.mapHomologicalComplex adj₁ (ComplexShape.up ℤ)))
+    ((Adjunction.mapHomologicalComplex adj₂ (ComplexShape.up ℤ)))
+    (Adjunction.mapDerivedCategory adj₁) (Adjunction.mapDerivedCategory adj₂) rfl rfl
+    ((CategoryTheory.TwoSquare.mapHomologicalComplex α (ComplexShape.up ℤ))) (CategoryTheory.TwoSquare.mapDerivedCategory α)
+    (CategoryTheory.TwoSquare.mapDerivedCategory (mateEquiv adj₁ adj₂ α))
+    (fun K => (CategoryTheory.TwoSquare.mapDerivedCategory_app_Q α K)) ?_).symm
   intro K
   rw [mateEquiv_mapHomologicalComplex adj₁ adj₂ α (ComplexShape.up ℤ)]
-  exact (mateEquiv adj₁ adj₂ α).mapDerivedCategory_app_Q K
+  exact (CategoryTheory.TwoSquare.mapDerivedCategory_app_Q (mateEquiv adj₁ adj₂ α) K)
 
 end Derived
 
 end CategoryTheory
 
 end
+end Stacks

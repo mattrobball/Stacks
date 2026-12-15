@@ -198,7 +198,7 @@ theorem fracHom_X (i j : σ) :
 private theorem algebraMap_C_away (i : σ) (r : R) :
     algebraMap (MvPolynomial σ R) (Localization.Away (X i : MvPolynomial σ R)) (C r)
       = algebraMap R _ r := by
-  rw [IsScalarTower.algebraMap_apply R (MvPolynomial σ R) _ r, algebraMap_eq]
+  rw [IsScalarTower.algebraMap_apply R (MvPolynomial σ R) _ r, _root_.MvPolynomial.algebraMap_eq]
 
 /-- The value of `fracHom` on a monomial: each of the `∑ dⱼ` variables contributes one factor
 `1 / Xᵢ`. -/
@@ -398,7 +398,7 @@ def gradeZeroRingEquiv (R : Type u) [CommRing R] (σ : Type v) :
     R ≃+* (homogeneousSubmodule σ R 0) :=
   RingEquiv.ofBijective (algebraMap R (homogeneousSubmodule σ R 0))
     ⟨fun r r' h => C_injective σ R (by
-        simpa only [SetLike.GradeZero.coe_algebraMap, algebraMap_eq] using congrArg Subtype.val h),
+        simpa only [SetLike.GradeZero.coe_algebraMap, _root_.MvPolynomial.algebraMap_eq] using congrArg Subtype.val h),
       fun x => by
         have hx : (x : MvPolynomial σ R) ∈ (1 : Submodule R (MvPolynomial σ R)) := by
           rw [← homogeneousSubmodule_zero]

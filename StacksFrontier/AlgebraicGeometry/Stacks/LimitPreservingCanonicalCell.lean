@@ -42,20 +42,22 @@ colimit. With that, `η` is the stagewise 2-cell
 * [Stacks Project, Tag 07XL](https://stacks.math.columbia.edu/tag/07XL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w uX vX
 
 attribute [local implicit_reducible] Bicategory.InducedBicategory Functor.Fiber
-  Functor.Fiber.fiberInclusion Functor.SplitFiber.restrict Deformation.Artin.fiberCocone
-  Deformation.Artin.fiberDiagram Functor.splitPresheaf Cat.asSmallFunctor
+  Functor.Fiber.fiberInclusion CategoryTheory.Functor.SplitFiber.restrict Deformation.Artin.fiberCocone
+  Deformation.Artin.fiberDiagram CategoryTheory.Functor.splitPresheaf Cat.asSmallFunctor
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 𝒴 : CatFiberedInGroupoids.{u, vX, u + 1, uX} (BigFppfOver B S hS)}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, vX, u + 1, uX} (BigFppfOver B S hS)}
   {I : Type v} [Category.{w} I]
 
 /-- **The colimit of `AlgebraicGeometry.Stack.fiberDiagramMap` intertwines the two restriction
@@ -103,7 +105,7 @@ noncomputable def canonicalTwoCell (f : 𝒳 ⟶ 𝒴) (E : I ⥤ BigFppfOver B 
     letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
     letI : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
     Deformation.Artin.colimitComparison 𝒳.val.p E d ⋙
-        Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p f) d.pt ≅
+        CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) d.pt ≅
       (colimMap (fiberDiagramMap B S hS f E)).toFunctor ⋙
         Deformation.Artin.colimitComparison 𝒴.val.p E d :=
   letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
@@ -133,7 +135,7 @@ noncomputable def canonicalTwoCellUp (f : 𝒳 ⟶ 𝒴) (E : I ⥤ BigFppfOver 
     (Deformation.Artin.colimitComparison 𝒳.val.p E d ⋙
         AsSmall.up.{vX, uX, max v w vX (u + 1) uX u}) ⋙
         AsSmall.down.{vX, uX, max v w vX (u + 1) uX u} ⋙
-        Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p f) d.pt ⋙
+        CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) d.pt ⋙
           AsSmall.up.{vX, uX, max v w vX (u + 1) uX u} ≅
       (colimMap (fiberDiagramMap B S hS f E)).toFunctor ⋙
         Deformation.Artin.colimitComparison 𝒴.val.p E d ⋙
@@ -146,7 +148,7 @@ noncomputable def canonicalTwoCellUp (f : 𝒳 ⟶ 𝒴) (E : I ⥤ BigFppfOver 
 /-- **The third pinning condition of Stacks 0CMR.** On every colimit generator the 2-cell `η` is
 the canonical base-change comparison of the fibred 1-morphism underlying `f`. -/
 lemma canonicalTwoCellUp_app_ι (f : 𝒳 ⟶ 𝒴) (E : I ⥤ BigFppfOver B S hS) (d : Cone E) (i : I)
-    (x : 𝒳.val.p.SplitFiber (E.obj i)) :
+    (x : (CategoryTheory.Functor.SplitFiber 𝒳.val.p (E.obj i))) :
     letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
     letI : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
     HEq
@@ -163,7 +165,7 @@ lemma canonicalTwoCellUp_app_ι (f : 𝒳 ⟶ 𝒴) (E : I ⥤ BigFppfOver B S h
           (Deformation.Artin.fiberCocone 𝒳.val.p E d)).toFunctor.obj
         ((colimit.ι (Deformation.Artin.fiberDiagram 𝒳.val.p E) (op i)).toFunctor.obj
           (AsSmall.up.{vX, max (u + 1) uX, max v w}.obj x))) =
-      (Functor.SplitFiber.restrict 𝒳.val.p (d.π.app i)).obj x :=
+      (CategoryTheory.Functor.SplitFiber.restrict 𝒳.val.p (d.π.app i)).obj x :=
     congrArg AsSmall.down.{vX, max (u + 1) uX, max v w}.obj
       (Functor.congr_obj
         (congrArg Cat.Hom.toFunctor
@@ -180,9 +182,9 @@ pieces of data `T`, `H`, `η` the pinned ones. -/
 noncomputable def canonicalSquare (f : 𝒳 ⟶ 𝒴) (E : I ⥤ BigFppfOver B S hS) (d : Cone E) :
     letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
     letI : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
-    Bicategory.TwoCommSq
+    CategoryTheory.Bicategory.TwoCommSq
       (AsSmall.down.{vX, uX, max v w vX (u + 1) uX u} ⋙
-        Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p f) d.pt ⋙
+        CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) d.pt ⋙
         AsSmall.up.{vX, uX, max v w vX (u + 1) uX u}).toCatHom
       (Deformation.Artin.colimitComparison 𝒴.val.p E d ⋙
         AsSmall.up.{vX, uX, max v w vX (u + 1) uX u}).toCatHom :=
@@ -201,7 +203,7 @@ theorem isLimitPreserving_of_canonicalSquare (f : 𝒳 ⟶ 𝒴)
     (h : ∀ (I : Type v) [Category.{w} I] [IsCofiltered I]
       (D : I ⥤ BigAffineFppf B S hS) (c : Cone D),
       IsLimit ((BigAffineFppf.toScheme B S hS).mapCone c) →
-      Nonempty (Bicategory.IsTwoFibreProduct
+      Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct
         (canonicalSquare.{u, v, w, uX, vX} B S hS f (D ⋙ BigAffineFppf.inclusion B S hS)
           ((BigAffineFppf.inclusion B S hS).mapCone c)))) :
     IsLimitPreserving.{u, v, w, uX, vX} B S hS f := by
@@ -216,10 +218,10 @@ theorem isFullyFaithfulOnAffineLimits_of_canonicalSquare (f : 𝒳 ⟶ 𝒴)
     (h : ∀ (I : Type v) [Category.{w} I] [IsCofiltered I]
       (D : I ⥤ BigAffineFppf B S hS) (c : Cone D),
       IsLimit ((BigAffineFppf.toScheme B S hS).mapCone c) →
-      (Cat.toCategoricalPullbackFunctor
+      (CategoryTheory.Cat.toCategoricalPullbackFunctor
           (canonicalSquare.{u, v, w, uX, vX} B S hS f (D ⋙ BigAffineFppf.inclusion B S hS)
             ((BigAffineFppf.inclusion B S hS).mapCone c))).Full ∧
-        (Cat.toCategoricalPullbackFunctor
+        (CategoryTheory.Cat.toCategoricalPullbackFunctor
           (canonicalSquare.{u, v, w, uX, vX} B S hS f (D ⋙ BigAffineFppf.inclusion B S hS)
             ((BigAffineFppf.inclusion B S hS).mapCone c))).Faithful) :
     IsFullyFaithfulOnAffineLimits.{u, v, w, uX, vX} B S hS f := by
@@ -230,3 +232,4 @@ theorem isFullyFaithfulOnAffineLimits_of_canonicalSquare (f : 𝒳 ⟶ 𝒴)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -67,18 +67,20 @@ remainder of the source's argument goes through with `N` in place of
 * [B. Conrad, M. Lieblich, M. Olsson, *Nagata compactification for algebraic spaces*][CLO]
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
 local instance (priority := high) hasPullback_presheaf_EtaleSquareGluing
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -88,20 +90,21 @@ quasi-compact, quasi-separated algebraic space `Y` of finite type over `Spec ℤ
 separated and of finite type over `Y` and let `(U₂ ⊆ U, f₁ : U₁ ⟶ U)` be an elementary
 distinguished square such that `U₁` and `U₂` have compactifications over `Y` and
 `U₁ ×_U U₂ ⟶ U` has dense image. Then `U` has a compactification over `Y`. -/
-def Stmt0F4B {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    (hZ : B.Contains (⊤_ Scheme.{u})) : Prop :=
+def Stmt0F4B {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) : Prop :=
   ∀ {U Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hU : IsAlgebraicSpace B S hS U),
     IsAlgebraicSpace B S hS Y → IsQuasiCompactSpace B S hS Y →
     IsAbsolutelyQuasiSeparated B S hS hZ Y →
-    IsFiniteType B (⊤_ Scheme.{u}) hZ (terminal.from (viewOverIntegers B S hS hZ Y)) →
+    IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (terminal.from (viewOverIntegers B S hS hZ Y)) →
     ∀ p : U ⟶ Y, IsSeparated B S hS p → IsFiniteType B S hS p →
     ∀ (U₂ : Subfunctor U) {U₁ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f₁ : U₁ ⟶ U),
       IsElementaryDistinguishedSquare B S hS hU U₂ f₁ →
       HasCompactification B S hS (f₁ ≫ p) → HasCompactification B S hS (U₂.ι ≫ p) →
       (letI := pointTopology B S hS U
-       DenseRange (pointsMap B S hS (pullback f₁ U₂.ι) (pullback.fst f₁ U₂.ι ≫ f₁))) →
+       DenseRange (pointsMap B S hS (Limits.pullback f₁ U₂.ι) (pullback.fst f₁ U₂.ι ≫ f₁))) →
       HasCompactification B S hS p
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

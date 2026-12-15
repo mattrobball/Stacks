@@ -50,7 +50,8 @@ of the categorical fibre product of [Stacks, Tag 0EXD] comes from the model.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -72,17 +73,17 @@ include hγ in
 compatible with the iterated comparisons. -/
 theorem iterObjIso_hom_comp_stageIso (n : ℕ) : ∀ (k : ℕ) (E : C),
     (P.iterObjIso n k E).hom ≫ (γ n).hom.app E =
-      (γ (n + k)).hom.app ((F.endoIter k).obj E) ≫ (Q.iterObjIso n k E).hom
+      (γ (n + k)).hom.app (((Functor.endoIter F k)).obj E) ≫ (Q.iterObjIso n k E).hom
   | 0, E => by simp [iterObjIso]
   | k + 1, E => by
       rw [iterObjIso_succ_hom, iterObjIso_succ_hom, Category.assoc,
         iterObjIso_hom_comp_stageIso n k E]
-      exact (reassoc_of% (hγ (n + k) ((F.endoIter k).obj E))) _
+      exact (reassoc_of% (hγ (n + k) (((Functor.endoIter F k)).obj E))) _
 
 include hγ in
 /-- The inverse form of `iterObjIso_hom_comp_stageIso`. -/
 theorem iterObjIso_inv_comp_stageIso (n k : ℕ) (E : C) :
-    (P.iterObjIso n k E).inv ≫ (γ (n + k)).hom.app ((F.endoIter k).obj E) =
+    (P.iterObjIso n k E).inv ≫ (γ (n + k)).hom.app (((Functor.endoIter F k)).obj E) =
       (γ n).hom.app E ≫ (Q.iterObjIso n k E).inv := by
   rw [Iso.inv_comp_eq, ← Category.assoc, iterObjIso_hom_comp_stageIso γ hγ n k E,
     Category.assoc, Iso.hom_inv_id, Category.comp_id]
@@ -97,7 +98,7 @@ include hγ in
 /-- A family of isomorphisms of stage functors compatible with the comparisons commutes with the
 morphisms induced by presented morphisms. -/
 theorem mapAt_comp_stageIso (n m a b : ℕ) (h : n + a = m + b) {E G : C}
-    (f : (F.endoIter a).obj E ⟶ (F.endoIter b).obj G) :
+    (f : ((Functor.endoIter F a)).obj E ⟶ ((Functor.endoIter F b)).obj G) :
     P.mapAt n m a b h f ≫ (γ m).hom.app G = (γ n).hom.app E ≫ Q.mapAt n m a b h f := by
   simp only [mapAt, Category.assoc]
   rw [iterObjIso_hom_comp_stageIso γ hγ m b G, reassoc_of% (stageHom_app_comp_stageIso γ h _),
@@ -138,12 +139,12 @@ theorem whisker_iterObjIso (n : ℕ) : ∀ (k : ℕ) (X : C),
 theorem whisker_stageHom_app {N N' : ℕ} (h : N = N') (X : C) :
     ((P.whisker Θ).stageHom h).app X = Θ.map ((P.stageHom h).app X) := by
   subst h
-  simp only [stageHom_refl, NatTrans.id_app, Functor.map_id]
+  simp only [stageHom_refl, NatTrans.id_app, CategoryTheory.Functor.map_id]
   rfl
 
 /-- The morphism a whiskered pseudo-cocone induces is the whiskered one. -/
 theorem whisker_mapAt (n m a b : ℕ) (h : n + a = m + b) {X Y : C}
-    (f : (F.endoIter a).obj X ⟶ (F.endoIter b).obj Y) :
+    (f : ((Functor.endoIter F a)).obj X ⟶ ((Functor.endoIter F b)).obj Y) :
     (P.whisker Θ).mapAt n m a b h f = Θ.map (P.mapAt n m a b h f) := by
   simp only [mapAt, whisker_iterObjIso, whisker_stageHom_app, Functor.map_comp,
     Functor.mapIso_inv, Functor.mapIso_hom]
@@ -233,6 +234,7 @@ theorem Pseudococone.descCompIso_hom_app (A : EndoColim F) :
 end CategoryTheory.EndoColim
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Frobenius
 
@@ -244,7 +246,7 @@ the model `colim_F Vect(-)` of [Stacks, Tag 0EXA] the transition functor along `
 `colim_F 𝒪`-modules it is `AlgebraicGeometry.frobeniusColimitVectorBundlesPullback`.  This is the
 morphism of pseudo-cocones `(frobeniusStageFunctor n, frobeniusStageFunctorPullbackIso n)`
 read on the functors out of the colimit categories. -/
-def frobeniusColimitVectComparisonPullbackIso {X Y : Scheme.{u}} (f : X ⟶ Y)
+def frobeniusColimitVectComparisonPullbackIso {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p) :
     frobeniusColimitVectComparison Y p hY ⋙ frobeniusColimitVectorBundlesPullback p f hX hY ≅
       OneGeneratorSquare.colimVectPullback p hX hY f ⋙ frobeniusColimitVectComparison X p hX :=
@@ -256,16 +258,16 @@ def frobeniusColimitVectComparisonPullbackIso {X Y : Scheme.{u}} (f : X ⟶ Y)
 /-- The component of `AlgebraicGeometry.frobeniusColimitVectComparisonPullbackIso` at `(E, n)` is
 the commutation `AlgebraicGeometry.frobeniusStageFunctorPullbackIso` of the stage functor with the
 transition functor. -/
-theorem frobeniusColimitVectComparisonPullbackIso_hom_app {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem frobeniusColimitVectComparisonPullbackIso_hom_app {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p)
     (A : frobeniusColimitVectModel Y p hY) :
     (frobeniusColimitVectComparisonPullbackIso p f hX hY).hom.app A =
       (frobeniusStageFunctorPullbackIso p f hX hY A.stage).hom.app A.obj :=
-  EndoColim.Pseudococone.descCompIso_hom_app _ _ _ _ _ _ _ A
+  CategoryTheory.EndoColim.Pseudococone.descCompIso_hom_app _ _ _ _ _ _ _ A
 
 section Cospan
 
-variable {XZ XM XE : Scheme.{u}} (e : XE ⟶ XZ) (d : XE ⟶ XM)
+variable {XZ XM XE : AlgebraicGeometry.Scheme.{u}} (e : XE ⟶ XZ) (d : XE ⟶ XM)
   (hZ : IsInCharacteristic XZ p) (hM : IsInCharacteristic XM p)
   (hE : IsInCharacteristic XE p)
 
@@ -291,12 +293,12 @@ of [Stacks, Tag 0EXB] are equivalences. -/
 theorem essSurj_mapCospan_frobeniusColimitVectCospanTransform
     [CompactSpace XZ] [QuasiSeparatedSpace XZ] [CompactSpace XM] [QuasiSeparatedSpace XM]
     [CompactSpace XE] [QuasiSeparatedSpace XE] :
-    (CategoricalPullback.mapCospan
+    (CategoryTheory.Limits.CategoricalPullback.mapCospan
       (frobeniusColimitVectCospanTransform p e d hZ hM hE)).EssSurj := by
   have := isEquivalence_frobeniusColimitVectComparison XZ p hZ
   have := isEquivalence_frobeniusColimitVectComparison XM p hM
   have := isEquivalence_frobeniusColimitVectComparison XE p hE
-  exact CategoricalPullback.essSurj_mapCospan _
+  exact CategoryTheory.Limits.CategoricalPullback.essSurj_mapCospan _
     (inferInstanceAs (frobeniusColimitVectComparison XZ p hZ).EssSurj)
     (inferInstanceAs (frobeniusColimitVectComparison XM p hM).EssSurj)
     (inferInstanceAs (frobeniusColimitVectComparison XE p hE).Full)
@@ -305,3 +307,4 @@ theorem essSurj_mapCospan_frobeniusColimitVectCospanTransform
 end Cospan
 
 end AlgebraicGeometry
+end Stacks

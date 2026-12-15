@@ -120,17 +120,19 @@ a presheaf depends on it only up to isomorphism
 * [Stacks Project, Tag 0H01](https://stacks.math.columbia.edu/tag/0H01)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.FormalSpace.DependentProduct
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A representable thickening stays one after precomposition with an isomorphism: the property
 is stable under base change, hence respects isomorphisms, and an isomorphism of fppf sheaves is
@@ -139,7 +141,7 @@ theorem isRepresentableThickeningULift_iso_comp {Z Z' X : FppfSheaf B S hS} (e :
     {i : Z ⟶ X} (hi : Space.IsRepresentableThickeningULift.{u + 1} B S hS i.hom) :
     Space.IsRepresentableThickeningULift.{u + 1} B S hS (e.hom ≫ i).hom := by
   have _ : ((MorphismProperty.inverseImage
-      (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+      (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative
         (uliftYoneda.{u + 1} (C := BigFppfOver B S hS))).RespectsIso :=
     (MorphismProperty.relative_isStableUnderBaseChange _).respectsIso
@@ -151,7 +153,7 @@ theorem isRepresentableThickeningULift_iso_comp {Z Z' X : FppfSheaf B S hS} (e :
 section FullyFaithful
 
 variable {B S hS} {X : FppfSheaf B S hS} {V : BigFppfOver B S hS}
-    {i : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X}
+    {i : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X}
 
 /-- The projection of a base change of a chart to the source of the chart is a representable
 thickening, being a base change of one. -/
@@ -163,7 +165,7 @@ theorem AffineEtaleBaseChange.isRepresentableThickening_fst
     (dY.isPullback.flip.map (sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1)))) hi
 
 variable (hX : IsAffineFormalAlgebraicSpace B S hS X)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (hi : Space.IsRepresentableThickeningULift.{u + 1} B S hS i.hom)
 
 include hi in
@@ -196,7 +198,7 @@ theorem full_affineEtaleComparison :
       apply Yoneda.fullyFaithful.map_injective
       rw [Functor.map_comp]
       exact CostructuredArrow.w φ.hom.hom
-    have hw : ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map m ≫ dZ.fst)
+    have hw : ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map m ≫ dZ.fst)
         ≫ Z.obj.hom = dY.fst ≫ Y.obj.hom := by
       rw [Category.assoc, dZ.isPullback.w, ← Category.assoc, ← Functor.map_comp, hproj,
         dY.isPullback.w]
@@ -218,14 +220,14 @@ the site. An isomorphism of charts over `V` is an isomorphism of the affine éta
 theorem mem_essImage_affineEtaleComparison (Z : Space.AffineEtale B S hS (yoneda.obj V))
     (Y : AffineEtaleFormalCharts B S hS X) {q : Z.obj.obj.left ⟶ V}
     (hq : yoneda.map q = Z.obj.obj.hom)
-    {s : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj Z.obj.obj.left ⟶
+    {s : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj Z.obj.obj.left ⟶
       Y.obj.left}
-    (hs : IsPullback s ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q)
+    (hs : IsPullback s ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q)
       Y.obj.hom i) :
     (affineEtaleComparison B S hS hX V hV i).essImage Z := by
   refine ⟨Y, ⟨?_⟩⟩
   set dY := affineEtaleBaseChangeData B S hS hX V hV i Y
-  have hθ : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+  have hθ : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((sheafifiedYonedaFF B S hS).preimageIso
           (dY.isPullback.isoIsPullback _ _ hs)).hom
       = (dY.isPullback.isoIsPullback _ _ hs).hom :=
@@ -248,7 +250,7 @@ end FullyFaithful
 /-- The universe lift of an étale morphism of the site is representable by algebraic spaces and
 étale. -/
 private theorem isRepresentableEtale_liftSheafMap_schemeSpaceMap {V W : BigFppfOver B S hS}
-    (q : W ⟶ V) (hq : Etale ((BigFppfOver.toScheme B S hS).map q)) :
+    (q : W ⟶ V) (hq : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q)) :
     IsRepresentableEtale B S hS (liftSheafMap B S hS (schemeSpaceMap q)) :=
   isRepresentableEtale_liftSheafMap B S hS (schemeSpaceMap q)
     ((Space.isEtale_iff_presheaf_of_yoneda B S hS (yoneda.map q)).2
@@ -283,11 +285,11 @@ while their coproduct is not. Here the base `W` is a single affine object of the
 dependent product is affine on the nose. -/
 theorem isAffineFormalAlgebraicSpace_liftAlong_of_affine
     {X : FppfSheaf B S hS} (hX : IsAffineFormalAlgebraicSpace B S hS X)
-    {V W : BigFppfOver B S hS} (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W))
+    {V W : BigFppfOver B S hS} (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W))
     {i : liftSheaf B S hS (schemeSpace V) ⟶ X}
     (hi : Space.IsRepresentableThickeningULift.{u + 1} B S hS i.hom)
-    {q : W ⟶ V} (hq : Etale ((BigFppfOver.toScheme B S hS).map q)) :
+    {q : W ⟶ V} (hq : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q)) :
     IsAffineFormalAlgebraicSpace B S hS
       (liftAlong B S hS i (liftSheafMap B S hS (schemeSpaceMap q))) := by
   classical
@@ -302,22 +304,22 @@ theorem isAffineFormalAlgebraicSpace_liftAlong_of_affine
     isRepresentableEtale_liftSheafMap_schemeSpaceMap B S hS q hq
   -- the stages of the presentation of `X`, as objects of the site
   set Xs : Λ → BigFppfOver B S hS := fun ν ↦ (BigAffineFppf.inclusion B S hS).obj (D.obj ν)
-  have hXsaff : ∀ ν, IsAffine ((BigFppfOver.toScheme B S hS).obj (Xs ν)) := fun ν ↦
+  have hXsaff : ∀ ν, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Xs ν)) := fun ν ↦
     BigAffineFppf.isAffine_toScheme_obj B S hS (D.obj ν)
   have εs : ∀ ν : Λ, liftSheaf B S hS (schemeSpace (Xs ν))
-      ≅ (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (Xs ν) := fun ν ↦
+      ≅ (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (Xs ν) := fun ν ↦
     liftSheafYonedaSpaceIsoSheafifiedYoneda B S hS (Xs ν)
   set σ : ∀ ν, liftSheaf B S hS (schemeSpace (Xs ν)) ⟶ X := fun ν ↦
     (εs ν).hom ≫ colimit.ι (presentationDiagram D) ν ≫ eX'.inv
   -- the stage of the thickening over each stage of `X`
   choose Ts kk jj hkkthick hTsq using
     fun ν ↦ exists_isPullback_point_of_isRepresentableThickening hi (σ ν)
-  have hTsaff : ∀ ν, IsAffine ((BigFppfOver.toScheme B S hS).obj (Ts ν)) := by
+  have hTsaff : ∀ ν, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Ts ν)) := by
     intro ν
     have _ := hXsaff ν
     have _ : _root_.AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map (kk ν)) := (hkkthick ν).1
-    exact isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map (kk ν))
+    exact AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map (kk ν))
   refine isAffineFormalAlgebraicSpace_of_affine_stages D hDthick eX' hXset
     (liftAlongBase B S hS i p)
     (isRepresentableEtale_liftAlongBase B S hS hi hpet).1 fun ν ↦ ?_
@@ -329,14 +331,14 @@ theorem isAffineFormalAlgebraicSpace_liftAlong_of_affine
     exact hTsq ν
   -- the base change of `q` to that stage is an affine object of the site étale over it
   have hsqA := (IsPullback.of_hasPullback q π).map (BigFppfOver.toScheme B S hS)
-  have hAaff : IsAffine ((BigFppfOver.toScheme B S hS).obj (Limits.pullback q π)) := by
+  have hAaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Limits.pullback q π)) := by
     have _ := hW
     have _ := hV
     have _ := hTsaff ν
-    have _ : IsAffine (Limits.pullback ((BigFppfOver.toScheme B S hS).map q)
+    have _ : AlgebraicGeometry.IsAffine (Limits.pullback ((BigFppfOver.toScheme B S hS).map q)
         ((BigFppfOver.toScheme B S hS).map π)) := inferInstance
-    exact IsAffine.of_isIso hsqA.isoPullback.hom
-  have hAet : Etale ((BigFppfOver.toScheme B S hS).map (Limits.pullback.snd q π)) :=
+    exact AlgebraicGeometry.IsAffine.of_isIso hsqA.isoPullback.hom
+  have hAet : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (Limits.pullback.snd q π)) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hsqA hq
   obtain ⟨ε, hε⟩ := exists_iso_pullback_liftSheafMap q π
   obtain ⟨V', -, hV'aff, -, e, -⟩ :=
@@ -359,9 +361,9 @@ theorem isAffineFormalAlgebraicSpace_liftAlong_of_affine
 section EssSurj
 
 variable {B S hS} {X : FppfSheaf B S hS} {V : BigFppfOver B S hS}
-    {i : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X}
+    {i : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X}
     (hX : IsAffineFormalAlgebraicSpace B S hS X)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (hi : Space.IsRepresentableThickeningULift.{u + 1} B S hS i.hom)
 
 include hi in
@@ -384,11 +386,11 @@ theorem essSurj_affineEtaleComparison :
       ⟨Yoneda.fullyFaithful.preimage Z.obj.obj.hom,
         Yoneda.fullyFaithful.map_preimage Z.obj.obj.hom⟩
     have hchart : (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map q) := by
       rw [hq]
       exact Z.obj.property
-    have hqet : Etale ((BigFppfOver.toScheme B S hS).map q) :=
+    have hqet : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) :=
       (Space.presheaf_yoneda_map_etale_iff B S hS q).1 hchart
     -- the thickening and the chart, read through the universe lift of the represented space
     have hi' : Space.IsRepresentableThickeningULift.{u + 1} B S hS
@@ -405,12 +407,12 @@ theorem essSurj_affineEtaleComparison :
     have hnat : liftSheafMap B S hS (schemeSpaceMap q) ≫
           (liftSheafYonedaSpaceIsoSheafifiedYoneda B S hS V).hom
         = (liftSheafYonedaSpaceIsoSheafifiedYoneda B S hS Z.obj.obj.left).hom
-          ≫ (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q :=
+          ≫ (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q :=
       (yonedaSpaceCompLiftSheafFunctorIsoSheafifiedYoneda B S hS).hom.naturality q
     have hsec : IsPullback
         ((liftSheafYonedaSpaceIsoSheafifiedYoneda B S hS Z.obj.obj.left).inv ≫
           liftAlongSection B S hS hinj (p := liftSheafMap B S hS (schemeSpaceMap q)))
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q)
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q)
         (liftAlongBase B S hS ((liftSheafYonedaSpaceIsoSheafifiedYoneda B S hS V).hom ≫ i)
           (liftSheafMap B S hS (schemeSpaceMap q))) i :=
       (isPullback_liftAlongSection B S hS hinj
@@ -433,7 +435,7 @@ end EssSurj
 section Equivalence
 
 variable {B S hS} {X : FppfSheaf B S hS} {V : BigFppfOver B S hS}
-    {i : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X}
+    {i : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X}
 
 /-- **The comparison functor of Stacks 0DEE is an equivalence**, for an arbitrary object `V` of
 the site with affine underlying scheme and an arbitrary *representable thickening* `i` out of
@@ -442,7 +444,7 @@ the content of the source's remark that `X_{red, affine, étale} = X_{λ, affine
 every stage `X_λ` of a presentation. -/
 theorem affineEtaleComparison_isEquivalence
     (hX : IsAffineFormalAlgebraicSpace B S hS X)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (hi : Space.IsRepresentableThickeningULift.{u + 1} B S hS i.hom) :
     (affineEtaleComparison B S hS hX V hV i).IsEquivalence where
   faithful := faithful_affineEtaleComparison hX hV hi
@@ -553,3 +555,4 @@ end Equivalence
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

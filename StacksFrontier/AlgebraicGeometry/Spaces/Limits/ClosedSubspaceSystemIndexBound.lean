@@ -40,15 +40,17 @@ Nothing here is registered.
 * [Stacks Project, Tag 086X](https://stacks.math.columbia.edu/tag/086X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### A closed subspace is determined on one surjective étale chart -/
 
@@ -56,9 +58,9 @@ section Chart
 
 variable (X : AlgebraicSpaces B S hS) {U : BigFppfOver B S hS} (f : yoneda.obj U ⟶ X.obj)
   (hfS : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) f)
+    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) f)
   (hfE : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) f)
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) f)
 
 include hfS hfE in
 /-- **A closed subspace is recovered from its ideal sheaf on one surjective étale chart.** If
@@ -115,9 +117,9 @@ because the cutoff is a strong limit. The count is made in the universe of the s
 theorem exists_mk_lt_cutoff_closedSubspaces (X : AlgebraicSpaces B S hS) :
     ∃ (U : BigFppfOver B S hS) (f : yoneda.obj U ⟶ X.obj),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) f ∧
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) f ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) f ∧
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) f ∧
       Function.Injective (fun Z : ClosedSubspaces B S hS X.obj => chartKer B S hS X Z f) ∧
       #((BigFppfOver.toScheme B S hS).obj U).IdealSheafData < B.cutoff := by
   obtain ⟨U, f, hfS, hfE⟩ := X.property.exists_atlas
@@ -209,3 +211,4 @@ theorem exists_mk_lt_cutoff_isLimit_closedSubspaces (Y : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

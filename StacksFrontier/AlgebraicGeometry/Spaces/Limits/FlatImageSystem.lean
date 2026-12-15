@@ -74,15 +74,17 @@ the source's assertion for each such `k`, and it is what makes the statement non
 * [Stacks Project, Tag 0CP4](https://stacks.math.columbia.edu/tag/0CP4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -123,7 +125,7 @@ variable {J : Type u} [Category.{u} J] (Ys : J ⥤ ((BigFppfOver B S hS)ᵒᵖ �
 /-- The base changes `Y_l ×_{Y_m} U` of a morphism `u : U ⟶ Y_m` to the stages `l` over `m` of
 an inverse system `(Y_l)`. -/
 noncomputable abbrev baseChangeSystem : Over m ⥤ ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) where
-  obj l := pullback (Ys.map l.hom) u
+  obj l := Limits.pullback (Ys.map l.hom) u
   map {l l'} a := pullback.lift (pullback.fst _ _ ≫ Ys.map a.left) (pullback.snd _ _) (by
     rw [Category.assoc, ← Ys.map_comp, Over.w a, pullback.condition])
   map_id l := pullback.hom_ext (by simp) (by simp)
@@ -132,7 +134,7 @@ noncomputable abbrev baseChangeSystem : Over m ⥤ ((BigFppfOver B S hS)ᵒᵖ �
 /-- The cone on the system of base changes whose vertex is the base change `Y ×_{Y_m} U` to the
 vertex of a cone on the system. -/
 noncomputable abbrev baseChangeCone (c : Cone Ys) : Cone (baseChangeSystem Ys m u) where
-  pt := pullback (c.π.app m) u
+  pt := Limits.pullback (c.π.app m) u
   π :=
     { app l := pullback.lift (pullback.fst _ _ ≫ c.π.app l.left) (pullback.snd _ _) (by
         rw [Category.assoc, c.w l.hom, pullback.condition])
@@ -219,7 +221,7 @@ namespace GoodDiagram
 
 section Tail
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
   [IsDirectedOrder I] {D : NoetherianLimitSystem B S hS hZ I}
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {pX : X ⟶ D.limitCone.pt}
   (G : GoodDiagram B S hS hZ D pX) {i₀ : I} (le : G.index ≤ i₀)
@@ -283,7 +285,7 @@ lemma tailSystem_map_isAffineHom {j k : Over (op i₀)} (a : j ⟶ k) :
 /-- Each member `X_i` of the restricted image system is locally Noetherian. -/
 lemma tailSystem_isLocallyNoetherian (j : Over (op i₀)) :
     HasEtaleLocalProperty B S hS ((tailSystem G le).obj j)
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
   imageSystem_isLocallyNoetherian G _
 
 /-- A member `X_i` of the image system is locally of finite type over its stage `B_i`. -/
@@ -331,7 +333,7 @@ end Tail
 
 namespace SystemMorphism
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
   [IsDirectedOrder I] {D : NoetherianLimitSystem B S hS hZ I}
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {pX : X ⟶ D.limitCone.pt} {pY : Y ⟶ D.limitCone.pt}
 
@@ -380,10 +382,10 @@ theorem exists_flat_model (algX : IsAlgebraicSpace B S hS X)
     · simp
     · simp [← heY]
   let k := m.left.unop
-  let E : (Set.Ici k)ᵒᵖ ⥤ Over (op k) := iciOpToOverOp k
+  let E : (Set.Ici k)ᵒᵖ ⥤ Over (op k) := CategoryTheory.iciOpToOverOp k
   let M : Over (op k) ⥤ Over (op i₀) := Over.map m.hom
   let base : (Set.Ici k)ᵒᵖ ⥤ ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := E ⋙ M ⋙ Yr
-  have : E.Initial := inferInstanceAs (iciOpEquivalenceOverOp k).functor.Initial
+  have : E.Initial := inferInstanceAs (CategoryTheory.iciOpEquivalenceOverOp k).functor.Initial
   have hcB : IsLimit (cY.whisker (E ⋙ M)) :=
     (Functor.Initial.isLimitWhiskerEquiv (E ⋙ M) cY).symm hcY
   let eB : Y ≅ limit base := hcB.conePointUniqueUpToIso (limit.isLimit base)
@@ -420,15 +422,15 @@ theorem exists_flat_model (algX : IsAlgebraicSpace B S hS X)
     have sq' : IsPullback (f ≫ eB.hom) toU π0 u :=
       IsPullback.of_iso sqU.flip (Iso.refl _) eB (Iso.refl _) (Iso.refl _) (by simp) (by simp)
         (by simp only [Iso.refl_hom, Category.comp_id]; exact (heB (op i0)).symm) (by simp)
-    have algP : IsAlgebraicSpace B S hS (pullback π0 u) := Dm.sourceLimit_isAlgebraicSpace
-    have algP' : IsAlgebraicSpace B S hS (pullback π0 (𝟙 (Yr.obj m))) :=
+    have algP : IsAlgebraicSpace B S hS (Limits.pullback π0 u) := Dm.sourceLimit_isAlgebraicSpace
+    have algP' : IsAlgebraicSpace B S hS (Limits.pullback π0 (𝟙 (Yr.obj m))) :=
       Dm.targetLimit_isAlgebraicSpace
     have hfst : IsFlat B S hS (pullback.fst π0 u) := by
       rw [← sq'.isoPullback_inv_fst]
       exact isFlat_comp B S hS algP algX Dm.limit_isAlgebraicSpace _ _ (isFlat_of_isIso _ algX)
         (isFlat_comp B S hS algX algY Dm.limit_isAlgebraicSpace _ _ flat
           (isFlat_of_isIso _ Dm.limit_isAlgebraicSpace))
-    let ml : pullback π0 u ⟶ pullback π0 (𝟙 (Yr.obj m)) := Dm.mapLimit
+    let ml : Limits.pullback π0 u ⟶ Limits.pullback π0 (𝟙 (Yr.obj m)) := Dm.mapLimit
     have h1 : ml ≫ pullback.fst π0 (𝟙 (Yr.obj m)) = pullback.fst π0 u := Dm.mapLimit_fst
     have h3 : (ml ≫ pullback.fst π0 (𝟙 (Yr.obj m))) ≫
         inv (pullback.fst π0 (𝟙 (Yr.obj m))) = ml := by
@@ -441,17 +443,17 @@ theorem exists_flat_model (algX : IsAlgebraicSpace B S hS X)
   let m1 : Over m := Over.mk (M.map (E.map (homOfLE le1).op))
   have flatM1 : IsFlat B S hS (pullback.fst (Yr.map m1.hom) u) := by
     let g1 : Yr.obj ((E ⋙ M).obj (op i1)) ⟶ Yr.obj m := Dm.baseAtToInitial i1 le1
-    let ma : pullback g1 u ⟶ pullback g1 (𝟙 (Yr.obj m)) := Dm.mapAt i1 le1
+    let ma : Limits.pullback g1 u ⟶ Limits.pullback g1 (𝟙 (Yr.obj m)) := Dm.mapAt i1 le1
     have h1 : ma ≫ pullback.fst g1 (𝟙 (Yr.obj m)) = pullback.fst g1 u := Dm.mapAt_fst i1 le1
-    have algA : IsAlgebraicSpace B S hS (pullback g1 u) := Dm.sourceAt_isAlgebraicSpace i1 le1
-    have algB : IsAlgebraicSpace B S hS (pullback g1 (𝟙 (Yr.obj m))) :=
+    have algA : IsAlgebraicSpace B S hS (Limits.pullback g1 u) := Dm.sourceAt_isAlgebraicSpace i1 le1
+    have algB : IsAlgebraicSpace B S hS (Limits.pullback g1 (𝟙 (Yr.obj m))) :=
       Dm.targetAt_isAlgebraicSpace i1 le1
     have := isFlat_comp B S hS algA algB (aYr _) ma _ flat1
       (isFlat_of_isIso (pullback.fst g1 (𝟙 (Yr.obj m))) (aYr _))
     rwa [h1] at this
   have sqR : IsPullback (pullback.snd (Yr.map m1.hom) u) (pullback.fst (Yr.map m1.hom) u) u
       (Yr.map m1.hom) := (IsPullback.of_hasPullback (Yr.map m1.hom) u).flip
-  refine ⟨m1.left, pullback (Yr.map m1.hom) u,
+  refine ⟨m1.left, Limits.pullback (Yr.map m1.hom) u,
     isAlgebraicSpace_pullback B S hS _ _ (aYr _) algU (aYr _), pullback.fst _ _,
     pullback.lift (f ≫ cY.π.app m1.left) toU ?_, flatM1,
     isFinitePresentation_of_isPullback B S hS (isAlgebraicSpace_pullback B S hS _ _ (aYr _)
@@ -527,7 +529,7 @@ structure FlatComparison (F : SystemMorphism GX GY f i₀ leX leY) where
   /-- The stage `l₀` lies above `p`. -/
   c₀ : l₀.left ⟶ p
   /-- The morphism `Y_{l₀} ×_{Y_n} U ⟶ X_p`. -/
-  s₀ : pullback ((tailSystem GY leY).map l₀.hom) u ⟶ (tailSystem GX leX).obj p
+  s₀ : Limits.pullback ((tailSystem GY leY).map l₀.hom) u ⟶ (tailSystem GX leX).obj p
   /-- The morphism `Y_{l₀} ×_{Y_n} U ⟶ X_p` restricts to `X ⟶ X_p`. -/
   s₀_lim : pullback.lift (pullback.fst _ _ ≫ (tailCone GY leY).π.app l₀.left) (pullback.snd _ _)
       (by rw [Category.assoc, (tailCone GY leY).w l₀.hom, pullback.condition]) ≫ s₀ =
@@ -575,10 +577,10 @@ theorem nonempty_flatComparison (algX : IsAlgebraicSpace B S hS X)
   have ht₀u : t₀ ≫ u = Xr.map hp ≫ F.maps.app n := ht2
   clear ht1 ht2
   have hcU : IsLimit (baseChangeCone Yr n u cY) := isLimitBaseChangeCone Yr n u hcY
-  let e : X ≅ pullback (cY.π.app n) u := sqU.flip.isoPullback
+  let e : X ≅ Limits.pullback (cY.π.app n) u := sqU.flip.isoPullback
   have hefst : e.inv ≫ f = pullback.fst (cY.π.app n) u := by
     rw [← sqU.flip.isoPullback_hom_fst, Iso.inv_hom_id_assoc]
-  have algP : IsAlgebraicSpace B S hS (pullback (cY.π.app n) u) :=
+  have algP : IsAlgebraicSpace B S hS (Limits.pullback (cY.π.app n) u) :=
     isAlgebraicSpace_pullback B S hS _ _ algY algU (aYr n)
   have aUs : ∀ l, IsAlgebraicSpace B S hS ((baseChangeSystem Yr n u).obj l) :=
     fun l => isAlgebraicSpace_pullback B S hS _ _ (aYr _) algU (aYr n)
@@ -631,7 +633,7 @@ noncomputable abbrev pr (l : Over M.n) : M.Us.obj l ⟶ (tailSystem GY leY).obj 
   pullback.fst ((tailSystem GY leY).map l.hom) M.u
 
 /-- The identification `X ≅ Y ×_{Y_n} U`. -/
-noncomputable abbrev e : X ≅ pullback ((tailCone GY leY).π.app M.n) M.u := M.sq.flip.isoPullback
+noncomputable abbrev e : X ≅ Limits.pullback ((tailCone GY leY).π.app M.n) M.u := M.sq.flip.isoPullback
 
 /-- The morphism `X ⟶ U_l`. -/
 noncomputable abbrev d (l : Over M.n) : X ⟶ M.Us.obj l := M.e.hom ≫ M.cU.π.app l
@@ -727,7 +729,7 @@ lemma s_tailBase (l : Over M.n) (c : l ⟶ M.l₀) (w : l.left ⟶ M.p) :
 /-- The morphism `q_l : U_l ⟶ B_l ×_{B_{i₁}} W` into the base-changed model of `GX`, whose
 first component is `U_l ⟶ Y_l ⟶ B_l` and whose second is `U_l ⟶ X_p ⟶ W`. -/
 noncomputable def q (l : Over M.n) (c : l ⟶ M.l₀) :
-    M.Us.obj l ⟶ pullback (D.system.map ((Over.map (homOfLE leX).op).obj l.left).hom)
+    M.Us.obj l ⟶ Limits.pullback (D.system.map ((Over.map (homOfLE leX).op).obj l.left).hom)
       GX.modelMap :=
   pullback.lift (M.pr l ≫ tailBase GY leY l.left)
     (M.s l c ≫ (stageImage GX ((Over.map (homOfLE leX).op).obj M.p)).ι ≫ pullback.snd _ _) (by
@@ -1061,3 +1063,4 @@ end GoodDiagram
 end AlgebraicGeometry.Space
 
 end
+end Stacks

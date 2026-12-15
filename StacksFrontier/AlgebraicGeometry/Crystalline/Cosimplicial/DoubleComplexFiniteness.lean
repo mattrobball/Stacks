@@ -25,7 +25,8 @@ identification of the columns with the extended Moore complexes.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicTopology ComplexShape
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicTopology _root_.ComplexShape _root_.Stacks.CategoryTheory.ComplexShape
 
 universe v u
 
@@ -117,3 +118,4 @@ theorem isZero_homology_total_of_bounded (D m : ℕ) (hD : ∀ a, D < a → IsZe
     · exact isZero_column_homology_of_neg_fst K (by omega) q
 
 end Crystalline.CosimplicialDoubleComplex
+end Stacks

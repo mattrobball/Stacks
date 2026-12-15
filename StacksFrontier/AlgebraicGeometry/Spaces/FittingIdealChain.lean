@@ -74,9 +74,10 @@ that the conventions of Stacks 0CZ3 use, under which the Fitting ideals are defi
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u v w m
 
@@ -104,8 +105,9 @@ theorem Ideal.mem_of_map_mem_pi_faithfullyFlat {A : Type u} [CommRing A]
   exact (Ideal.comap_map_eq_self_of_faithfullyFlat (A := A) (B := ∀ i, R i) I) ▸ hmem
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-! ### Base change of the chartwise Fitting ideals -/
@@ -120,9 +122,9 @@ theorem fittingIdealChart_baseChange (G : Modules.{u, m} B S hS F hF) (k : ℤ)
     [Module.Finite (chartRing B S hS F hF U) (G.val.obj (op U))]
     [Module.Finite (chartRing B S hS F hF V) (G.val.obj (op V))]
     (hf : Function.Bijective (sectionsBaseChange G f)) :
-    _root_.fittingIdeal (R := chartRing B S hS F hF V) (M := G.val.obj (op V)) k =
+    Stacks.fittingIdeal (R := chartRing B S hS F hF V) (M := G.val.obj (op V)) k =
       Ideal.map (chartRestrict f)
-        (_root_.fittingIdeal (R := chartRing B S hS F hF U) (M := G.val.obj (op U)) k) := by
+        (Stacks.fittingIdeal (R := chartRing B S hS F hF U) (M := G.val.obj (op U)) k) := by
   rcases lt_or_ge k 0 with hk | hk
   · rw [fittingIdeal_eq_bot_of_lt_zero hk, fittingIdeal_eq_bot_of_lt_zero hk, Ideal.map_bot]
   · obtain ⟨j, rfl⟩ : ∃ j : ℕ, k = (j : ℤ) := ⟨k.toNat, by omega⟩
@@ -133,13 +135,13 @@ affine charts, in every integer degree. -/
 theorem fittingIdealChart_baseChange_of_isCartesianOnAffineCharts
     (G : Modules.{u, m} B S hS F hF) (hG : IsCartesianOnAffineCharts G) (k : ℤ)
     {U V : SmallEtale B S hS F}
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V))
     (f : V ⟶ U) [Module.Finite (chartRing B S hS F hF U) (G.val.obj (op U))] :
     letI := module_finite_sections_of_bijective_chartBaseChange G f (hG U V hU hV f)
-    _root_.fittingIdeal (R := chartRing B S hS F hF V) (M := G.val.obj (op V)) k =
+    Stacks.fittingIdeal (R := chartRing B S hS F hF V) (M := G.val.obj (op V)) k =
       Ideal.map (chartRestrict f)
-        (_root_.fittingIdeal (R := chartRing B S hS F hF U) (M := G.val.obj (op U)) k) := by
+        (Stacks.fittingIdeal (R := chartRing B S hS F hF U) (M := G.val.obj (op U)) k) := by
   have _ := module_finite_sections_of_bijective_chartBaseChange G f (hG U V hU hV f)
   exact fittingIdealChart_baseChange G k f (hG U V hU hV f)
 
@@ -149,7 +151,7 @@ theorem fittingIdealChart_baseChange_of_isCartesianOnAffineCharts
 ideal over every affine étale chart below it. -/
 noncomputable def chartFittingSubpresheaf (G : Modules.{u, m} B S hS F hF)
     (hfin : ∀ W : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
         Module.Finite (chartRing B S hS F hF W) (G.val.obj (op W)))
     (k : ℤ) :
     (SheafOfModules.unit
@@ -157,15 +159,15 @@ noncomputable def chartFittingSubpresheaf (G : Modules.{u, m} B S hS F hF)
         (smallEtaleRingedSite B S hS F hF).O))).val.Submodule where
   obj X :=
     { carrier := {a | ∀ (W : SmallEtale B S hS F)
-        (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
+        (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
         (g : W ⟶ X.unop),
           chartRestrict (hF := hF) g a ∈
-            @_root_.fittingIdeal (chartRing B S hS F hF W) _ (G.val.obj (op W)) _ _ (hfin W hW) k}
+            @Stacks.fittingIdeal (chartRing B S hS F hF W) _ (G.val.obj (op W)) _ _ (hfin W hW) k}
       add_mem' := fun {x y} ha hb W hW g => by
         let x' : chartRing B S hS F hF X.unop := x
         let y' : chartRing B S hS F hF X.unop := y
         have hgoal : chartRestrict (hF := hF) g (x' + y') ∈
-            @_root_.fittingIdeal (chartRing B S hS F hF W) _ (G.val.obj (op W)) _ _
+            @Stacks.fittingIdeal (chartRing B S hS F hF W) _ (G.val.obj (op W)) _ _
               (hfin W hW) k := by
           rw [map_add (chartRestrict (hF := hF) g) x' y']
           exact Ideal.add_mem _ (ha W hW g) (hb W hW g)
@@ -178,7 +180,7 @@ noncomputable def chartFittingSubpresheaf (G : Modules.{u, m} B S hS F hF)
         let c' : chartRing B S hS F hF X.unop := c
         let x' : chartRing B S hS F hF X.unop := x
         have hgoal : chartRestrict (hF := hF) g (c' * x') ∈
-            @_root_.fittingIdeal (chartRing B S hS F hF W) _ (G.val.obj (op W)) _ _
+            @Stacks.fittingIdeal (chartRing B S hS F hF W) _ (G.val.obj (op W)) _ _
               (hfin W hW) k := by
           rw [map_mul (chartRestrict (hF := hF) g) c' x']
           exact Ideal.mul_mem_left _ _ (ha W hW g)
@@ -192,7 +194,7 @@ faithfully flat family of affine charts already lies in the chartwise Fitting id
 theorem chartFittingIdeal_isSheaf_aux (G : Modules.{u, m} B S hS F hF)
     (hG : IsCartesianOnAffineCharts G)
     (hfin : ∀ W : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
         Module.Finite (chartRing B S hS F hF W) (G.val.obj (op W)))
     (k : ℤ) {X : SmallEtale B S hS F} (a : chartRing B S hS F hF X)
     (hcov : (chartFittingSubpresheaf G hfin k).toSubfunctor.sieveOfSection a ∈
@@ -208,17 +210,17 @@ theorem chartFittingIdeal_isSheaf_aux (G : Modules.{u, m} B S hS F hF)
   have _ := hfin (z i) (hzaff i)
   have hres : chartRestrict (hF := hF) (𝟙 (z i))
       (chartRestrict (hF := hF) (φ i ≫ g) a) ∈
-      @_root_.fittingIdeal (chartRing B S hS F hF (z i)) _ (G.val.obj (op (z i))) _ _
+      @Stacks.fittingIdeal (chartRing B S hS F hF (z i)) _ (G.val.obj (op (z i))) _ _
         (hfin (z i) (hzaff i)) k :=
     hzT i (z i) (hzaff i) (𝟙 (z i))
   have key : chartRestrict (hF := hF) (φ i ≫ g) a ∈
-      @_root_.fittingIdeal (chartRing B S hS F hF (z i)) _ (G.val.obj (op (z i))) _ _
+      @Stacks.fittingIdeal (chartRing B S hS F hF (z i)) _ (G.val.obj (op (z i))) _ _
         (hfin (z i) (hzaff i)) k := by
     rwa [chartRestrict_id, RingHom.id_apply] at hres
-  have hbc : @_root_.fittingIdeal (chartRing B S hS F hF (z i)) _ (G.val.obj (op (z i))) _ _
+  have hbc : @Stacks.fittingIdeal (chartRing B S hS F hF (z i)) _ (G.val.obj (op (z i))) _ _
       (hfin (z i) (hzaff i)) k =
       Ideal.map (chartRestrict (hF := hF) (φ i))
-        (@_root_.fittingIdeal (chartRing B S hS F hF W) _ (G.val.obj (op W)) _ _ (hfin W hW) k) :=
+        (@Stacks.fittingIdeal (chartRing B S hS F hF W) _ (G.val.obj (op W)) _ _ (hfin W hW) k) :=
     fittingIdealChart_baseChange_of_isCartesianOnAffineCharts G hG k hW (hzaff i) (φ i)
   have heq : chartRestrict (hF := hF) (φ i ≫ g) a =
       chartRestrict (hF := hF) (φ i) (chartRestrict (hF := hF) g a) :=
@@ -231,7 +233,7 @@ ideals.** -/
 noncomputable def chartFittingIdeal (G : Modules.{u, m} B S hS F hF)
     (hG : IsCartesianOnAffineCharts G)
     (hfin : ∀ W : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
         Module.Finite (chartRing B S hS F hF W) (G.val.obj (op W)))
     (k : ℤ) :
     (SheafOfModules.unit
@@ -245,13 +247,13 @@ exactly the chartwise Fitting ideal. -/
 theorem mem_chartFittingIdeal_affine_iff (G : Modules.{u, m} B S hS F hF)
     (hG : IsCartesianOnAffineCharts G)
     (hfin : ∀ W : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
         Module.Finite (chartRing B S hS F hF W) (G.val.obj (op W)))
     (k : ℤ) {U : SmallEtale B S hS F}
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
     (a : chartRing B S hS F hF U) :
     a ∈ (chartFittingIdeal G hG hfin k).toSubmodule.obj (op U) ↔
-      a ∈ @_root_.fittingIdeal (chartRing B S hS F hF U) _ (G.val.obj (op U)) _ _
+      a ∈ @Stacks.fittingIdeal (chartRing B S hS F hF U) _ (G.val.obj (op U)) _ _
         (hfin U hU) k := by
   refine ⟨fun ha => ?_, fun ha W hW g => ?_⟩
   · have h := ha U hU (𝟙 U)
@@ -278,10 +280,10 @@ noncomputable def fittingIdealInt (G : Modules.{u, m} B S hS F hF) (k : ℤ) :
         (smallEtaleRingedSite B S hS F hF).O))).Submodule := by
   classical
   exact sInf { I | ∀ U : SmallEtale B S hS F,
-    IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
+    AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
     ∀ a : chartRing B S hS F hF U, (if h : Module.Finite
         (chartRing B S hS F hF U) (G.val.obj (op U)) then
-        a ∈ @_root_.fittingIdeal (chartRing B S hS F hF U) _ (G.val.obj (op U)) _ _ h k
+        a ∈ @Stacks.fittingIdeal (chartRing B S hS F hF U) _ (G.val.obj (op U)) _ _ h k
       else False) → a ∈ I.toSubmodule.obj (op U) }
 
 variable {B S hS F hF}
@@ -292,10 +294,10 @@ theorem fittingIdealInt_le (G : Modules.{u, m} B S hS F hF) (k : ℤ)
     {I : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).Submodule}
     (hI : ∀ V : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V) →
       ∀ (b : chartRing B S hS F hF V)
         (h : Module.Finite (chartRing B S hS F hF V) (G.val.obj (op V))),
-        b ∈ @_root_.fittingIdeal (chartRing B S hS F hF V) _ (G.val.obj (op V)) _ _ h k →
+        b ∈ @Stacks.fittingIdeal (chartRing B S hS F hF V) _ (G.val.obj (op V)) _ _ h k →
           b ∈ I.toSubmodule.obj (op V)) :
     fittingIdealInt B S hS F hF G k ≤ I := by
   classical
@@ -309,10 +311,10 @@ theorem fittingIdealInt_le (G : Modules.{u, m} B S hS F hF) (k : ℤ)
 `Fit_k(G)` over that chart. -/
 theorem mem_fittingIdealInt_of_mem_chart (G : Modules.{u, m} B S hS F hF) (k : ℤ)
     (U : SmallEtale B S hS F)
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
     [h : Module.Finite (chartRing B S hS F hF U) (G.val.obj (op U))]
     (a : chartRing B S hS F hF U)
-    (ha : a ∈ _root_.fittingIdeal (R := chartRing B S hS F hF U) (M := G.val.obj (op U)) k) :
+    (ha : a ∈ Stacks.fittingIdeal (R := chartRing B S hS F hF U) (M := G.val.obj (op U)) k) :
     a ∈ (fittingIdealInt B S hS F hF G k).toSubmodule.obj (op U) := by
   classical
   refine (SheafOfModules.Submodule.mem_sInf_obj
@@ -329,14 +331,14 @@ theorem mem_fittingIdealInt_of_mem_chart (G : Modules.{u, m} B S hS F hF) (k : �
 private theorem obj_le_fittingIdeal_of_le_chartFittingIdeal (G : Modules.{u, m} B S hS F hF)
     (hG : IsCartesianOnAffineCharts G)
     (hfin : ∀ W : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
         Module.Finite (chartRing B S hS F hF W) (G.val.obj (op W)))
     (k : ℤ) {I : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).Submodule}
     (hle : I ≤ chartFittingIdeal G hG hfin k) {U : SmallEtale B S hS F}
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     I.toSubmodule.obj (op U) ≤
-      @_root_.fittingIdeal (chartRing B S hS F hF U) _ (G.val.obj (op U)) _ _ (hfin U hU) k :=
+      @Stacks.fittingIdeal (chartRing B S hS F hF U) _ (G.val.obj (op U)) _ _ (hfin U hU) k :=
   fun a ha => (mem_chartFittingIdeal_affine_iff G hG hfin k hU a).mp
     ((PresheafOfModules.Submodule.le_iff.mp (SheafOfModules.Submodule.le_iff.mp hle)) (op U) ha)
 
@@ -350,12 +352,12 @@ ideals containing them, so the infimum is below it. -/
 theorem fittingIdealInt_obj_eq (G : Modules.{u, m} B S hS F hF)
     (hG : IsCartesianOnAffineCharts G)
     (hfin : ∀ W : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
         Module.Finite (chartRing B S hS F hF W) (G.val.obj (op W)))
     (k : ℤ) {U : SmallEtale B S hS F}
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     (fittingIdealInt B S hS F hF G k).toSubmodule.obj (op U) =
-      @_root_.fittingIdeal (chartRing B S hS F hF U) _ (G.val.obj (op U)) _ _ (hfin U hU) k := by
+      @Stacks.fittingIdeal (chartRing B S hS F hF U) _ (G.val.obj (op U)) _ _ (hfin U hU) k := by
   have hle : fittingIdealInt B S hS F hF G k ≤ chartFittingIdeal G hG hfin k :=
     fittingIdealInt_le G k fun V hV b hbfin hb => by
       exact (mem_chartFittingIdeal_affine_iff G hG hfin k hV b).mpr hb
@@ -371,10 +373,10 @@ sections of `AlgebraicGeometry.Space.fittingIdeal` are exactly the chartwise Fit
 theorem fittingIdeal_obj_eq_fittingIdealOnChart (G : Modules.{u, m} B S hS F hF)
     (hG : IsCartesianOnAffineCharts G)
     (hfin : ∀ W : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
         Module.Finite (chartRing B S hS F hF W) (G.val.obj (op W)))
     (r : ℕ) {U : SmallEtale B S hS F}
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     (fittingIdeal B S hS F hF G r).toSubmodule.obj (op U) =
       @fittingIdealOnChart B S hS F hF G r U (hfin U hU) := by
   have hle : fittingIdeal B S hS F hF G r ≤ chartFittingIdeal G hG hfin (r : ℤ) :=
@@ -419,10 +421,10 @@ theorem fittingIdealInt_neg_one (G : Modules.{u, m} B S hS F hF) :
 theorem fittingIdealInt_obj_eq_bot_of_lt_zero (G : Modules.{u, m} B S hS F hF)
     (hG : IsCartesianOnAffineCharts G)
     (hfin : ∀ W : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
         Module.Finite (chartRing B S hS F hF W) (G.val.obj (op W)))
     {k : ℤ} (hk : k < 0) {U : SmallEtale B S hS F}
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     (fittingIdealInt B S hS F hF G k).toSubmodule.obj (op U) = ⊥ := by
   rw [fittingIdealInt_obj_eq G hG hfin k hU]
   exact @fittingIdeal_eq_bot_of_lt_zero (chartRing B S hS F hF U) _
@@ -458,17 +460,17 @@ used by the conventions of Stacks 0CZ3, under which the Fitting ideals are defin
 @[stacks 0CZ3]
 theorem fittingIdealInt_chain (X : AlgebraicSpaces B S hS) (G : Modules.{u, u} B S hS X.obj
     X.property)
-    (hG : G.IsQuasicoherentOnSite)
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (hfin : ∀ W : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W) →
         Module.Finite (chartRing B S hS X.obj X.property W) (G.val.obj (op W))) :
     fittingIdealInt B S hS X.obj X.property G (-1) = ⊥ ∧
       Monotone (fun k : ℤ => fittingIdealInt B S hS X.obj X.property G k) ∧
       (∀ k : ℤ, fittingIdealInt B S hS X.obj X.property G k ≤ ⊤) ∧
       ∀ (k : ℤ) (U : SmallEtale B S hS X.obj)
-        (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U)),
+        (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U)),
         (fittingIdealInt B S hS X.obj X.property G k).toSubmodule.obj (op U) =
-          @_root_.fittingIdeal (chartRing B S hS X.obj X.property U) _ (G.val.obj (op U)) _ _
+          @Stacks.fittingIdeal (chartRing B S hS X.obj X.property U) _ (G.val.obj (op U)) _ _
             (hfin U hU) k := by
   have hcart : IsCartesianOnAffineCharts G :=
     isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS X.obj X.property G hG
@@ -479,3 +481,4 @@ theorem fittingIdealInt_chain (X : AlgebraicSpaces B S hS) (G : Modules.{u, u} B
 end AlgebraicGeometry.Space
 
 end
+end Stacks

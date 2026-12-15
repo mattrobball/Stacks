@@ -68,13 +68,15 @@ noncommutative ring such as the group ring `(ℤ/ℓⁿℤ)[G]` of a finite grou
 * [Stacks Project, Tag 0657](https://stacks.math.columbia.edu/tag/0657)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -111,7 +113,7 @@ instance etaleModuleStalkFunctor_additive (s : GeometricPoint X.obj) :
     (etaleModuleStalkFunctor B X Λ s).Additive :=
   have : (etaleStalkPresheafFunctor B X.obj X.property s (ModuleCat.{w} Λ)).Additive :=
     inferInstanceAs
-      (elementColimit (geometricPointFiber B X.obj X.property s) (ModuleCat.{w} Λ)).Additive
+      (CategoryTheory.elementColimit (geometricPointFiber B X.obj X.property s) (ModuleCat.{w} Λ)).Additive
   inferInstanceAs (sheafToPresheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ) ⋙
     etaleStalkPresheafFunctor B X.obj X.property s (ModuleCat.{w} Λ)).Additive
 
@@ -224,3 +226,4 @@ public theorem derivedEtaleModuleStalk_isPerfect_of_isRepresentedByConstructible
 end AlgebraicGeometry
 
 end
+end Stacks

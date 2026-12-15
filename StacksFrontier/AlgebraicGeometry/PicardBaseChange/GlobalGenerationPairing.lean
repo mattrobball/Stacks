@@ -30,17 +30,19 @@ of `ℒ` has `s t ≠ 0` in `Γ(X, 𝒪_X)`, the product being the canonical mul
 * [Stacks Project, Tag 01AN](https://stacks.math.columbia.edu/tag/01AN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules (tensorPairing nonvanishingLocus nonvanishingOpen)
 open Stacks.SheafOfModules.Invertible (tensorPowerModule globalSectionsMulNegOne mulNegOneIso)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The nonvanishing loci of a generating family of global sections of an invertible module
 cover `X`. -/
@@ -100,3 +102,4 @@ theorem exists_globalSectionsMulNegOne_ne_zero (L : X.Modules)
 end AlgebraicGeometry
 
 end
+end Stacks

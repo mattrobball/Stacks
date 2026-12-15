@@ -36,9 +36,11 @@ applied to `A`, `B` and `A'` lying in three different universes.
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 universe uA uB uA'
 
@@ -132,3 +134,4 @@ end AlgebraicGeometry.ProEtale
 
 add_to_stacks 096F "local_isomorphism_base_change" Algebra.IsLocalIso.instTensorProduct
 add_to_ega "I 4.5.5" "(iii), special case" Algebra.IsLocalIso.instTensorProduct
+end Stacks

@@ -271,16 +271,16 @@ namespace AlgebraicGeometry
 
 section Lift
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) (x : GeometricPoint X)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) (x : Stacks.AlgebraicGeometry.GeometricPoint X)
 
 /-- The canonical lift of a geometric point to its strict henselization hits the closed point:
 evaluation of étale germs in the residue field of the geometric point is a local homomorphism. -/
-theorem geometricPointToStrictHenselization_closedPoint :
-    geometricPointToStrictHenselization B X hX x (closedPoint x.residueField) =
-      closedPoint (CommRingCat.of ↥(etaleLocalRing B X hX x)) := by
+theorem _root_.Stacks.AlgebraicGeometry.geometricPointToStrictHenselization_closedPoint :
+    Stacks.AlgebraicGeometry.geometricPointToStrictHenselization B X hX x (closedPoint x.residueField) =
+      closedPoint (CommRingCat.of ↥(Stacks.AlgebraicGeometry.etaleLocalRing B X hX x)) := by
   let : IsLocalHom
-      (CommRingCat.ofHom (structureSheafStalkToGeometricField B X hX x)).hom :=
-    isLocalHom_structureSheafStalkToGeometricField B X hX x
+      (CommRingCat.ofHom (Stacks.AlgebraicGeometry.structureSheafStalkToGeometricField B X hX x)).hom :=
+    Stacks.AlgebraicGeometry.isLocalHom_structureSheafStalkToGeometricField B X hX x
   exact Spec_closedPoint
 
 variable (W : X.Etale) (v : (Scheme.pointSmallEtale x.hom).fiber.obj W)
@@ -292,54 +292,54 @@ chosen lift of `x` in `W`.
 
 An étale morphism is weakly étale and the étale local ring is strictly henselian, so this is the
 unique lifting property `AlgebraicGeometry.exists_lift_of_strictlyHenselian_of_weaklyEtale`. -/
-theorem existsUnique_strictHenselizationNeighborhoodLift :
-    ∃! r : strictHenselization B X hX x ⟶ W.left,
-      r ≫ W.hom = strictHenselizationToBase B X hX x ∧
-        geometricPointToStrictHenselization B X hX x ≫ r = v.left :=
-  exists_lift_of_strictlyHenselian_of_weaklyEtale W.hom
-    (strictHenselizationToBase B X hX x) (geometricPointToStrictHenselization B X hX x)
-    (geometricPointToStrictHenselization_closedPoint B X hX x) v.left
-    ((Over.w v).trans (geometricPointToStrictHenselization_comp B X hX x).symm)
+theorem _root_.Stacks.AlgebraicGeometry.existsUnique_strictHenselizationNeighborhoodLift :
+    ∃! r : Stacks.AlgebraicGeometry.strictHenselization B X hX x ⟶ W.left,
+      r ≫ W.hom = Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x ∧
+        Stacks.AlgebraicGeometry.geometricPointToStrictHenselization B X hX x ≫ r = v.left :=
+  Stacks.AlgebraicGeometry.exists_lift_of_strictlyHenselian_of_weaklyEtale W.hom
+    (Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x) (Stacks.AlgebraicGeometry.geometricPointToStrictHenselization B X hX x)
+    (Stacks.AlgebraicGeometry.geometricPointToStrictHenselization_closedPoint B X hX x) v.left
+    ((Over.w v).trans (Stacks.AlgebraicGeometry.geometricPointToStrictHenselization_comp B X hX x).symm)
 
 /-- The unique morphism from the strict henselization at a geometric point to an étale
 neighbourhood of that point, over `X` and compatible with the geometric point. -/
-def strictHenselizationNeighborhoodLift : strictHenselization B X hX x ⟶ W.left :=
-  (existsUnique_strictHenselizationNeighborhoodLift B X hX x W v).exists.choose
+def _root_.Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift : Stacks.AlgebraicGeometry.strictHenselization B X hX x ⟶ W.left :=
+  (Stacks.AlgebraicGeometry.existsUnique_strictHenselizationNeighborhoodLift B X hX x W v).exists.choose
 
 /-- The morphism from the strict henselization into an étale neighbourhood lies over `X`. -/
-theorem strictHenselizationNeighborhoodLift_comp :
-    strictHenselizationNeighborhoodLift B X hX x W v ≫ W.hom =
-      strictHenselizationToBase B X hX x :=
-  (existsUnique_strictHenselizationNeighborhoodLift B X hX x W v).exists.choose_spec.1
+theorem _root_.Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift_comp :
+    Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B X hX x W v ≫ W.hom =
+      Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x :=
+  (Stacks.AlgebraicGeometry.existsUnique_strictHenselizationNeighborhoodLift B X hX x W v).exists.choose_spec.1
 
 /-- The morphism from the strict henselization into an étale neighbourhood carries the canonical
 geometric point to the chosen lift of `x`. -/
-theorem geometricPointToStrictHenselization_comp_neighborhoodLift :
-    geometricPointToStrictHenselization B X hX x ≫
-        strictHenselizationNeighborhoodLift B X hX x W v = v.left :=
-  (existsUnique_strictHenselizationNeighborhoodLift B X hX x W v).exists.choose_spec.2
+theorem _root_.Stacks.AlgebraicGeometry.geometricPointToStrictHenselization_comp_neighborhoodLift :
+    Stacks.AlgebraicGeometry.geometricPointToStrictHenselization B X hX x ≫
+        Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B X hX x W v = v.left :=
+  (Stacks.AlgebraicGeometry.existsUnique_strictHenselizationNeighborhoodLift B X hX x W v).exists.choose_spec.2
 
 /-- Any morphism from the strict henselization into an étale neighbourhood which lies over `X`
 and is compatible with the geometric point is the canonical one. -/
-theorem strictHenselizationNeighborhoodLift_eq
-    (r : strictHenselization B X hX x ⟶ W.left)
-    (hr : r ≫ W.hom = strictHenselizationToBase B X hX x)
-    (hv : geometricPointToStrictHenselization B X hX x ≫ r = v.left) :
-    r = strictHenselizationNeighborhoodLift B X hX x W v :=
-  (existsUnique_strictHenselizationNeighborhoodLift B X hX x W v).unique ⟨hr, hv⟩
-    ⟨strictHenselizationNeighborhoodLift_comp B X hX x W v,
-      geometricPointToStrictHenselization_comp_neighborhoodLift B X hX x W v⟩
+theorem _root_.Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift_eq
+    (r : Stacks.AlgebraicGeometry.strictHenselization B X hX x ⟶ W.left)
+    (hr : r ≫ W.hom = Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x)
+    (hv : Stacks.AlgebraicGeometry.geometricPointToStrictHenselization B X hX x ≫ r = v.left) :
+    r = Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B X hX x W v :=
+  (Stacks.AlgebraicGeometry.existsUnique_strictHenselizationNeighborhoodLift B X hX x W v).unique ⟨hr, hv⟩
+    ⟨Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift_comp B X hX x W v,
+      Stacks.AlgebraicGeometry.geometricPointToStrictHenselization_comp_neighborhoodLift B X hX x W v⟩
 
 /-- The morphisms from the strict henselization into étale neighbourhoods are compatible with
 morphisms of neighbourhoods, by their uniqueness. -/
-theorem strictHenselizationNeighborhoodLift_comp_left {V : X.Etale} (m : W ⟶ V) :
-    strictHenselizationNeighborhoodLift B X hX x W v ≫ m.left =
-      strictHenselizationNeighborhoodLift B X hX x V
+theorem _root_.Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift_comp_left {V : X.Etale} (m : W ⟶ V) :
+    Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B X hX x W v ≫ m.left =
+      Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B X hX x V
         ((Scheme.pointSmallEtale x.hom).fiber.map m v) :=
-  strictHenselizationNeighborhoodLift_eq B X hX x V _ _
+  Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift_eq B X hX x V _ _
     (by rw [Category.assoc, MorphismProperty.Over.w m,
-      strictHenselizationNeighborhoodLift_comp])
-    (by rw [← Category.assoc, geometricPointToStrictHenselization_comp_neighborhoodLift]; rfl)
+      Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift_comp])
+    (by rw [← Category.assoc, Stacks.AlgebraicGeometry.geometricPointToStrictHenselization_comp_neighborhoodLift]; rfl)
 
 end Lift
 
@@ -349,82 +349,82 @@ section Underived
 
 open Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) (x : GeometricPoint X)
-  {T : Scheme.{u}} (q : T ⟶ strictHenselization B X hX x)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) (x : Stacks.AlgebraicGeometry.GeometricPoint X)
+  {T : Scheme.{u}} (q : T ⟶ Stacks.AlgebraicGeometry.strictHenselization B X hX x)
 
 /-- The germ-level map: the restriction of a section of an abelian étale sheaf over an étale
 neighbourhood `W` of `x` to a global section over `T` of its inverse image, along the composite
 `T ⟶ Spec 𝒪^{sh}_{X,x} ⟶ W`. -/
-def etaleStalkSectionsStage (F : Sheaf (smallEtaleTopology X) Ab.{u + 1}) (W : X.Etale)
+def _root_.Stacks.AlgebraicGeometry.etaleStalkSectionsStage (F : Sheaf (smallEtaleTopology X) Ab.{u + 1}) (W : X.Etale)
     (v : (Scheme.pointSmallEtale x.hom).fiber.obj W) :
     F.obj.obj (op W) ⟶
-      (smallEtalePullbackAb (q ≫ strictHenselizationToBase B X hX x) ⋙
+      (smallEtalePullbackAb (q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x) ⋙
         Sheaf.Γ (smallEtaleTopology T) Ab.{u + 1}).obj F :=
-  (smallEtaleSectionsPullbackAb (q ≫ strictHenselizationToBase B X hX x) W
-    (q ≫ strictHenselizationNeighborhoodLift B X hX x W v)
-    (by rw [Category.assoc, strictHenselizationNeighborhoodLift_comp])).app F
+  (smallEtaleSectionsPullbackAb (q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x) W
+    (q ≫ Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B X hX x W v)
+    (by rw [Category.assoc, Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift_comp])).app F
 
 /-- The germ-level maps are compatible with restriction along a morphism of étale
 neighbourhoods. -/
-theorem map_comp_etaleStalkSectionsStage
+theorem _root_.Stacks.AlgebraicGeometry.map_comp_etaleStalkSectionsStage
     (F : Sheaf (smallEtaleTopology X) Ab.{u + 1}) {W V : X.Etale} (m : W ⟶ V)
     (v : (Scheme.pointSmallEtale x.hom).fiber.obj W) :
-    F.obj.map m.op ≫ etaleStalkSectionsStage B X hX x q F W v =
-      etaleStalkSectionsStage B X hX x q F V
+    F.obj.map m.op ≫ Stacks.AlgebraicGeometry.etaleStalkSectionsStage B X hX x q F W v =
+      Stacks.AlgebraicGeometry.etaleStalkSectionsStage B X hX x q F V
         ((Scheme.pointSmallEtale x.hom).fiber.map m v) := by
-  have hlift : (q ≫ strictHenselizationNeighborhoodLift B X hX x W v) ≫ m.left =
-      q ≫ strictHenselizationNeighborhoodLift B X hX x V
+  have hlift : (q ≫ Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B X hX x W v) ≫ m.left =
+      q ≫ Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B X hX x V
         ((Scheme.pointSmallEtale x.hom).fiber.map m v) := by
-    rw [Category.assoc, strictHenselizationNeighborhoodLift_comp_left]
+    rw [Category.assoc, Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift_comp_left]
   have hr : ∀ (U : X.Etale) (u : (Scheme.pointSmallEtale x.hom).fiber.obj U),
-      (q ≫ strictHenselizationNeighborhoodLift B X hX x U u) ≫ U.hom =
-        q ≫ strictHenselizationToBase B X hX x := fun U u => by
-    rw [Category.assoc, strictHenselizationNeighborhoodLift_comp]
-  have hrm : ((q ≫ strictHenselizationNeighborhoodLift B X hX x W v) ≫ m.left) ≫ V.hom =
-      q ≫ strictHenselizationToBase B X hX x := by
+      (q ≫ Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B X hX x U u) ≫ U.hom =
+        q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x := fun U u => by
+    rw [Category.assoc, Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift_comp]
+  have hrm : ((q ≫ Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B X hX x W v) ≫ m.left) ≫ V.hom =
+      q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x := by
     rw [hlift]
     exact hr _ _
-  have h := map_comp_smallEtaleSectionsPullbackAb (q ≫ strictHenselizationToBase B X hX x) W
-    (q ≫ strictHenselizationNeighborhoodLift B X hX x W v) m (hr W v) hrm
+  have h := map_comp_smallEtaleSectionsPullbackAb (q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x) W
+    (q ≫ Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B X hX x W v) m (hr W v) hrm
   exact congrArg (fun σ => NatTrans.app σ F)
-    (h.trans (smallEtaleSectionsPullbackAb_congr (q ≫ strictHenselizationToBase B X hX x) V
-      ((q ≫ strictHenselizationNeighborhoodLift B X hX x W v) ≫ m.left) hrm (hr V _) hlift))
+    (h.trans (smallEtaleSectionsPullbackAb_congr (q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x) V
+      ((q ≫ Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B X hX x W v) ≫ m.left) hrm (hr V _) hlift))
 
 /-- The naturality in the sheaf of the germ-level maps, which is the naturality of restriction of
 sections. -/
-theorem etaleStalkSectionsStage_naturality
+theorem _root_.Stacks.AlgebraicGeometry.etaleStalkSectionsStage_naturality
     {F G : Sheaf (smallEtaleTopology X) Ab.{u + 1}} (α : F ⟶ G) (W : X.Etale)
     (v : (Scheme.pointSmallEtale x.hom).fiber.obj W) :
-    α.hom.app (op W) ≫ etaleStalkSectionsStage B X hX x q G W v =
-      etaleStalkSectionsStage B X hX x q F W v ≫
-        (smallEtalePullbackAb (q ≫ strictHenselizationToBase B X hX x) ⋙
+    α.hom.app (op W) ≫ Stacks.AlgebraicGeometry.etaleStalkSectionsStage B X hX x q G W v =
+      Stacks.AlgebraicGeometry.etaleStalkSectionsStage B X hX x q F W v ≫
+        (smallEtalePullbackAb (q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x) ⋙
           Sheaf.Γ (smallEtaleTopology T) Ab.{u + 1}).map α :=
-  (smallEtaleSectionsPullbackAb (q ≫ strictHenselizationToBase B X hX x) W
-    (q ≫ strictHenselizationNeighborhoodLift B X hX x W v)
-    (by rw [Category.assoc, strictHenselizationNeighborhoodLift_comp])).naturality α
+  (smallEtaleSectionsPullbackAb (q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x) W
+    (q ≫ Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B X hX x W v)
+    (by rw [Category.assoc, Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift_comp])).naturality α
 
 /-- The map `F_x ⟶ Γ(T, g⁻¹F)` on abelian sheaves of the small étale site of `X`, for a scheme
 `T` over the strict henselization at the geometric point `x` with structure morphism
 `g : T ⟶ X`. On the germ of a section over an étale neighbourhood of `x` it is restriction of
 that section along the composite `T ⟶ Spec 𝒪^{sh}_{X,x} ⟶ W`. -/
-def etaleStalkToSectionsAb :
+def _root_.Stacks.AlgebraicGeometry.etaleStalkToSectionsAb :
     smallEtaleStalkAb x.hom ⟶
-      smallEtalePullbackAb (q ≫ strictHenselizationToBase B X hX x) ⋙
+      smallEtalePullbackAb (q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x) ⋙
         Sheaf.Γ (smallEtaleTopology T) Ab.{u + 1} :=
-  smallEtaleStalkDesc x.hom _ (etaleStalkSectionsStage B X hX x q)
-    (fun F _ _ m v => map_comp_etaleStalkSectionsStage B X hX x q F m v)
-    (fun α W v => etaleStalkSectionsStage_naturality B X hX x q α W v)
+  smallEtaleStalkDesc x.hom _ (Stacks.AlgebraicGeometry.etaleStalkSectionsStage B X hX x q)
+    (fun F _ _ m v => Stacks.AlgebraicGeometry.map_comp_etaleStalkSectionsStage B X hX x q F m v)
+    (fun α W v => Stacks.AlgebraicGeometry.etaleStalkSectionsStage_naturality B X hX x q α W v)
 
 /-- On the germ at `x` of a section over an étale neighbourhood `W`, the map on sheaves is
 restriction of that section along the composite `T ⟶ Spec 𝒪^{sh}_{X,x} ⟶ W`. Germs over all
 étale neighbourhoods of `x` generate the stalk, so this determines the map. -/
-theorem etaleStalkToSectionsAb_toPresheafFiber
+theorem _root_.Stacks.AlgebraicGeometry.etaleStalkToSectionsAb_toPresheafFiber
     (F : Sheaf (smallEtaleTopology X) Ab.{u + 1}) (W : X.Etale)
     (v : (Scheme.pointSmallEtale x.hom).fiber.obj W) :
     (Scheme.pointSmallEtale x.hom).toPresheafFiber W v F.obj ≫
-        (etaleStalkToSectionsAb B X hX x q).app F =
-      etaleStalkSectionsStage B X hX x q F W v :=
-  toPresheafFiber_comp_smallEtaleStalkDesc x.hom _ (etaleStalkSectionsStage B X hX x q) _ _ F W v
+        (Stacks.AlgebraicGeometry.etaleStalkToSectionsAb B X hX x q).app F =
+      Stacks.AlgebraicGeometry.etaleStalkSectionsStage B X hX x q F W v :=
+  toPresheafFiber_comp_smallEtaleStalkDesc x.hom _ (Stacks.AlgebraicGeometry.etaleStalkSectionsStage B X hX x q) _ _ F W v
 
 end Underived
 
@@ -436,8 +436,8 @@ attribute [local instance] HasDerivedCategory.standard
 
 open Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) (x : GeometricPoint X)
-  {T : Scheme.{u}} (q : T ⟶ strictHenselization B X hX x)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) (x : Stacks.AlgebraicGeometry.GeometricPoint X)
+  {T : Scheme.{u}} (q : T ⟶ Stacks.AlgebraicGeometry.strictHenselization B X hX x)
   [((Sheaf.Γ (smallEtaleTopology T) Ab.{u + 1}).mapHomotopyCategory (.up ℤ) ⋙
       DerivedCategory.Qh).HasRightDerivedFunctor
       (HomotopyCategory.quasiIso (Sheaf (smallEtaleTopology T) Ab.{u + 1}) (.up ℤ))]
@@ -458,17 +458,17 @@ along `T ⟶ Spec 𝒪^{sh}_{X,x}` gives the map `etaleStalkToSectionsAb` on abe
 stalk functor is exact, so its action on unbounded derived categories is a right derived functor
 of itself, and the map on sheaves extends uniquely to one of derived categories. -/
 @[stacks 0GJN "for an arbitrary scheme over the strict henselization"]
-def vanishingCyclesMap :
+def _root_.Stacks.AlgebraicGeometry.vanishingCyclesMap :
     smallEtaleDerivedStalkAb x.hom ⟶
       smallEtaleDerivedPullbackAb
-          (q ≫ strictHenselizationToBase B X hX x) ⋙
+          (q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x) ⋙
         smallEtaleDerivedGlobalSections T :=
   Stacks.DerivedFunctor.exactDerivedDesc (smallEtaleStalkAb x.hom)
-    (smallEtalePullbackAb (q ≫ strictHenselizationToBase B X hX x))
+    (smallEtalePullbackAb (q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x))
     (Sheaf.Γ (smallEtaleTopology T) Ab.{u + 1})
     (smallEtaleDerivedGlobalSections T)
     (smallEtaleDerivedGlobalSectionsUnit T)
-    (etaleStalkToSectionsAb B X hX x q)
+    (Stacks.AlgebraicGeometry.etaleStalkToSectionsAb B X hX x q)
 
 /-- **Stacks 0GJN.** On every complex of abelian sheaves on the small étale site of `X`, the
 canonical map to the derived global sections over `T` factors the degreewise map on sheaves
@@ -478,29 +478,29 @@ degreewise actions of the stalk and of inverse image with their actions on deriv
 Since the degreewise action of the stalk functor is a right derived functor of itself, this
 property determines the map. -/
 @[stacks 0GJN "the derived map factors the map on abelian sheaves"]
-theorem vanishingCyclesMap_fac_app
+theorem _root_.Stacks.AlgebraicGeometry.vanishingCyclesMap_fac_app
     (J : HomotopyCategory (Sheaf (smallEtaleTopology X) Ab.{u + 1}) (.up ℤ)) :
     (smallEtaleStalkAb x.hom).mapDerivedCategoryFactorsh.inv.app J ≫
-        (vanishingCyclesMap B X hX x q).app (DerivedCategory.Qh.obj J) =
+        (Stacks.AlgebraicGeometry.vanishingCyclesMap B X hX x q).app (DerivedCategory.Qh.obj J) =
       DerivedCategory.Qh.map ((Stacks.DerivedFunctor.mapHomotopyCategoryOfComp
           (smallEtaleStalkAb x.hom)
           (smallEtalePullbackAb
-            (q ≫ strictHenselizationToBase B X hX x))
+            (q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x))
           (Sheaf.Γ (smallEtaleTopology T) Ab.{u + 1})
-          (etaleStalkToSectionsAb B X hX x q)).app J) ≫
+          (Stacks.AlgebraicGeometry.etaleStalkToSectionsAb B X hX x q)).app J) ≫
         (smallEtaleDerivedGlobalSectionsUnit T).app
             (((smallEtalePullbackAb
-              (q ≫ strictHenselizationToBase B X hX x)).mapHomotopyCategory (.up ℤ)).obj J) ≫
+              (q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x)).mapHomotopyCategory (.up ℤ)).obj J) ≫
           (smallEtaleDerivedGlobalSections T).map
             ((smallEtalePullbackAb
-              (q ≫ strictHenselizationToBase B X hX x)).mapDerivedCategoryFactorsh.inv.app J) :=
+              (q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x)).mapDerivedCategoryFactorsh.inv.app J) :=
   Stacks.DerivedFunctor.exactDerivedDesc_fac_app
     (smallEtaleStalkAb x.hom)
-    (smallEtalePullbackAb (q ≫ strictHenselizationToBase B X hX x))
+    (smallEtalePullbackAb (q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x))
     (Sheaf.Γ (smallEtaleTopology T) Ab.{u + 1})
     (smallEtaleDerivedGlobalSections T)
     (smallEtaleDerivedGlobalSectionsUnit T)
-    (etaleStalkToSectionsAb B X hX x q) J
+    (Stacks.AlgebraicGeometry.etaleStalkToSectionsAb B X hX x q) J
 
 end Derived
 
@@ -512,14 +512,14 @@ attribute [local instance] HasDerivedCategory.standard
 
 open Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
-  (f : X ⟶ S) (x : GeometricPoint X)
-  (t : GeometricPoint (strictHenselization B S hS (x.map f)))
-  [((Sheaf.Γ (smallEtaleTopology (vanishingCyclesFibre B hX hS f x t))
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
+  (f : X ⟶ S) (x : Stacks.AlgebraicGeometry.GeometricPoint X)
+  (t : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.strictHenselization B S hS (x.map f)))
+  [((Sheaf.Γ (smallEtaleTopology (Stacks.AlgebraicGeometry.vanishingCyclesFibre B hX hS f x t))
         Ab.{u + 1}).mapHomotopyCategory (.up ℤ) ⋙
       DerivedCategory.Qh).HasRightDerivedFunctor
       (HomotopyCategory.quasiIso
-        (Sheaf (smallEtaleTopology (vanishingCyclesFibre B hX hS f x t)) Ab.{u + 1}) (.up ℤ))]
+        (Sheaf (smallEtaleTopology (Stacks.AlgebraicGeometry.vanishingCyclesFibre B hX hS f x t)) Ab.{u + 1}) (.up ℤ))]
 
 /-- **Stacks 0GJN.** The canonical map
 
@@ -534,19 +534,19 @@ The stalk of `K` at `x` is the derived sections of `K` over the strictly henseli
 `Spec 𝒪^{sh}_{X,x}`, and the map is pullback of cohomology along the projection
 `F_{x,t} ⟶ Spec 𝒪^{sh}_{X,x}`. -/
 @[stacks 0GJN]
-def vanishingCyclesFibreMap :
+def _root_.Stacks.AlgebraicGeometry.vanishingCyclesFibreMap :
     smallEtaleDerivedStalkAb x.hom ⟶
-      smallEtaleDerivedPullbackAb (vanishingCyclesFibreToSource B hX hS f x t) ⋙
-        smallEtaleDerivedGlobalSections (vanishingCyclesFibre B hX hS f x t) :=
-  vanishingCyclesMap B X hX x (vanishingCyclesFibreToStrictHenselization B hX hS f x t)
+      smallEtaleDerivedPullbackAb (Stacks.AlgebraicGeometry.vanishingCyclesFibreToSource B hX hS f x t) ⋙
+        smallEtaleDerivedGlobalSections (Stacks.AlgebraicGeometry.vanishingCyclesFibre B hX hS f x t) :=
+  Stacks.AlgebraicGeometry.vanishingCyclesMap B X hX x (Stacks.AlgebraicGeometry.vanishingCyclesFibreToStrictHenselization B hX hS f x t)
 
 /-- The displayed map of the source is the general construction for the projection of the variety
 of vanishing cycles to the strict henselization at `x`; in particular
 `AlgebraicGeometry.vanishingCyclesMap_fac_app` describes it on every complex. -/
-theorem vanishingCyclesFibreMap_eq :
-    vanishingCyclesFibreMap B hX hS f x t =
-      vanishingCyclesMap B X hX x
-        (vanishingCyclesFibreToStrictHenselization B hX hS f x t) :=
+theorem _root_.Stacks.AlgebraicGeometry.vanishingCyclesFibreMap_eq :
+    Stacks.AlgebraicGeometry.vanishingCyclesFibreMap B hX hS f x t =
+      Stacks.AlgebraicGeometry.vanishingCyclesMap B X hX x
+        (Stacks.AlgebraicGeometry.vanishingCyclesFibreToStrictHenselization B hX hS f x t) :=
   rfl
 
 end VanishingCycles

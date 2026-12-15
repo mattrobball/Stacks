@@ -174,7 +174,7 @@ theorem Situation.laurentFormsPushforward_sections (p : ℤ) (U : D.X.Opens) :
 universal relative derivation followed by the degree-one generator of the exterior algebra. -/
 def Situation.laurentDifferential (V : D.laurentSpectrum.Opens)
     (b : D.laurentSpectrum.sheaf.obj.obj (op V)) : (D.laurentForms 1).val.obj (op V) :=
-  (Scheme.Modules.exteriorGenerator
+  (AlgebraicGeometry.Scheme.Modules.exteriorGenerator
       (AlgebraicGeometry.Scheme.Hom.relativeDifferentials D.laurentToBase)).val.app (op V)
     (((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation D.laurentToBase).app (op V)).d b)
 
@@ -191,7 +191,7 @@ theorem Situation.isQuasicoherent_laurentForms (p : ℕ) :
   have : (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
       D.laurentToBase).IsQuasicoherent :=
     AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentials D.laurentToBase
-  Scheme.Modules.isQuasicoherent_exteriorPower
+  AlgebraicGeometry.Scheme.Modules.isQuasicoherent_exteriorPower
     (AlgebraicGeometry.Scheme.Hom.relativeDifferentials D.laurentToBase) p
 
 /-- **The pushforward `(L^⋆ → X)_* Ω^p_{L^⋆/S}` is a quasi-coherent `𝒪_X`-module**: the

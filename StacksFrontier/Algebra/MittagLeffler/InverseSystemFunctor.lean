@@ -33,6 +33,7 @@ conditions agree. It is the bridge along which statements about `DirInvSystem.Is
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite
 
 universe u v
@@ -86,3 +87,4 @@ theorem nonempty_sections_functor [Countable I] [Nonempty I] [IsDirected I (· �
   exact ⟨fun j ↦ a j.unop, fun {_ _} f ↦ ha (leOfHom f.unop)⟩
 
 end DirInvSystem
+end Stacks

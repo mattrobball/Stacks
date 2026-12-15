@@ -53,15 +53,17 @@ existence of a geometric point above a prescribed point,
 * [Stacks Project, Tag 0AHA](https://stacks.math.columbia.edu/tag/0AHA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 04KF and 06LN.** The étale local ring of an algebraic space at a geometric point
@@ -109,7 +111,7 @@ private theorem exists_smallEtaleNeighborhood_of_liesOver (hF : IsAlgebraicSpace
 equivalent: `F` is regular at `x`; the étale local ring of `F` is a regular local ring at every
 geometric point above `x`; and it is a regular local ring at some geometric point above `x`. -/
 @[stacks 0AHA]
-theorem isRegularAt_tfae (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem isRegularAt_tfae (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (x : points B S hS F) :
     List.TFAE
@@ -138,3 +140,4 @@ theorem isRegularAt_tfae (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains
 end AlgebraicGeometry.Space
 
 end
+end Stacks

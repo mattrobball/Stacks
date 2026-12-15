@@ -78,22 +78,24 @@ of every quasi-coherent sheaf vanishes, because that is the shape in which
 * [Stacks Project, Tag 02O6](https://stacks.math.columbia.edu/tag/02O6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 open Stacks.AlgebraicGeometry.CurveEulerBridge
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **The Euler characteristic of a sheaf on the empty scheme is zero.** A sheaf of modules on a
 scheme with no points has every stalk zero, hence is a zero object, and the Euler
 characteristic of a zero object vanishes. -/
-public theorem eulerCharacteristic_eq_zero_of_isEmpty [IsProper f] [IsEmpty X] (G : X.Modules)
-    (hG : SheafOfModules.IsCoherent G) : @eulerCharacteristic k _ X f _ G hG = 0 :=
+public theorem eulerCharacteristic_eq_zero_of_isEmpty [AlgebraicGeometry.IsProper f] [IsEmpty X] (G : X.Modules)
+    (hG : Root.SheafOfModules.IsCoherent G) : @eulerCharacteristic k _ X f _ G hG = 0 :=
   eulerCharacteristic_eq_zero_of_isZero k f G hG
     (isZero_of_forall_isZero_stalk G fun x => isEmptyElim x)
 
@@ -105,20 +107,20 @@ dimension at most one, `deg(ℰ₂) = deg(ℰ₁) + deg(ℰ₃)`.
 On a nonempty scheme the proof is additivity of the Euler characteristic together with
 `r₂ = r₁ + r₃` at any point; on the empty scheme the Euler characteristic of the structure
 sheaf is zero, so rank additivity is not needed. -/
-public theorem curveDegree_add_of_shortExact_of_finiteDimensional [IsProper f]
+public theorem curveDegree_add_of_shortExact_of_finiteDimensional [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (S : ShortComplex X.Modules) (hS : S.ShortExact)
     (r₁ r₂ r₃ : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} S.X₁ r₁]
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} S.X₂ r₂]
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} S.X₃ r₃]
-    (hfin₁ : ∀ n < X.affineCoverNum ⊤, FiniteDimensional k (cohomologyOverField k f S.X₁ n))
-    (hfin₃ : ∀ n < X.affineCoverNum ⊤, FiniteDimensional k (cohomologyOverField k f S.X₃ n)) :
+    (hfin₁ : ∀ n < (AlgebraicGeometry.Scheme.affineCoverNum X) ⊤, FiniteDimensional k (cohomologyOverField k f S.X₁ n))
+    (hfin₃ : ∀ n < (AlgebraicGeometry.Scheme.affineCoverNum X) ⊤, FiniteDimensional k (cohomologyOverField k f S.X₃ n)) :
     curveDegree k f hdim S.X₂ r₂ =
       curveDegree k f hdim S.X₁ r₁ + curveDegree k f hdim S.X₃ r₃ := by
-  have : S.X₁.IsCoherent := isCoherent_of_isFiniteLocallyFreeOfRank k f S.X₁ r₁
-  have : S.X₂.IsCoherent := isCoherent_of_isFiniteLocallyFreeOfRank k f S.X₂ r₂
-  have : S.X₃.IsCoherent := isCoherent_of_isFiniteLocallyFreeOfRank k f S.X₃ r₃
-  have : (SheafOfModules.unit X.ringCatSheaf).IsCoherent := isCoherent_unit k f
+  have : (Root.SheafOfModules.IsCoherent S.X₁) := isCoherent_of_isFiniteLocallyFreeOfRank k f S.X₁ r₁
+  have : (Root.SheafOfModules.IsCoherent S.X₂) := isCoherent_of_isFiniteLocallyFreeOfRank k f S.X₂ r₂
+  have : (Root.SheafOfModules.IsCoherent S.X₃) := isCoherent_of_isFiniteLocallyFreeOfRank k f S.X₃ r₃
+  have : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)) := isCoherent_unit k f
   simp only [curveDegree_eq_eulerCharacteristic_sub]
   rw [eulerCharacteristic_add_of_shortExact_of_finiteDimensional' k f hS hfin₁ hfin₃]
   rcases isEmpty_or_nonempty X with _ | ⟨⟨x⟩⟩
@@ -130,3 +132,4 @@ public theorem curveDegree_add_of_shortExact_of_finiteDimensional [IsProper f]
 end AlgebraicGeometry
 
 end
+end Stacks

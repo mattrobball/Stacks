@@ -47,15 +47,17 @@ chart-level adjunction `Δ^* ⊣ (- ×_{X ×_Y X} X)` is a split epimorphism at 
 * [Stacks Project, Tag 02YU](https://stacks.math.columbia.edu/tag/02YU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-! ### Representability of the diagonal -/
@@ -162,3 +164,4 @@ noncomputable def counitSplitEpiOfSplitEpiChartUnit (f : X ⟶ Y) (het : IsEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

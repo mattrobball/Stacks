@@ -75,6 +75,7 @@ P3 of the route to Stacks 0E6F, `AlgebraicGeometry.C1590Private.FibreDivisorShea
 * [Stacks Project, Tag 03DU](https://stacks.math.columbia.edu/tag/03DU)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
@@ -82,9 +83,10 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory Opposite Stacks.SheafOfModules.RingedToposPullback
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory _root_.Opposite Stacks.SheafOfModules.RingedToposPullback
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 universe w w' v u v' u'
 
@@ -152,7 +154,7 @@ section SpaceLevel
 
 attribute [local instance] Stacks.SheafOfModules.Strict.monoidalUnderlyingRingSheaf
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The strict monoidal structure of Tag 01CA on the modules of an algebraic space. -/
 @[instance_reducible]
@@ -409,20 +411,20 @@ theorem schemeSpaceIdeal_closedSubspaceOfIdeal :
 invertible. -/
 theorem isInvertible_unitSubmodule (hE : Stacks.Divisors.IsEffectiveCartierDivisor E) :
     Stacks.SheafOfModules.IsInvertible ((BigFppfOver.toScheme B S hS).obj V).presheaf
-      (AlgebraicGeometry.SmallEtale.zariskiStructureIsSheaf _) E.unitSubmodule.toSheafOfModules :=
+      (AlgebraicGeometry.SmallEtale.zariskiStructureIsSheaf _) (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule E).toSheafOfModules :=
           by
   have : Stacks.SheafOfModules.IsInvertible ((BigFppfOver.toScheme B S hS).obj V).presheaf
       (AlgebraicGeometry.SmallEtale.zariskiStructureIsSheaf _)
       (Stacks.ClosedImmersion.idealSheaf E.subschemeι.toLRSHom.toShHom) :=
     Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry _ _ _ hE
-  exact Stacks.SheafOfModules.isInvertible_of_iso _ _ (E.unitSubmoduleIsoIdealSheaf).symm
+  exact Stacks.SheafOfModules.isInvertible_of_iso _ _ ((AlgebraicGeometry.Scheme.IdealSheafData.unitSubmoduleIsoIdealSheaf E)).symm
 
 variable (hF : IsAlgebraicSpace B S hS (yoneda.obj V))
 
 /-- **`Φ` of the sheaf of ideals of `E` is the defining ideal sheaf of the closed subspace of
 `h_V` that `E` cuts out**, compatibly with the two inclusions into the structure sheaves. -/
 theorem exists_representedIdealIso :
-    ∃ γ : (Space.representedAssociatedModule B S hS V hF).obj E.unitSubmodule.toSheafOfModules ≅
+    ∃ γ : (Space.representedAssociatedModule B S hS V hF).obj (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule E).toSheafOfModules ≅
       (Space.definingIdealSheaf B S hS ⟨yoneda.obj V, hF⟩
         (Space.closedSubspaceOfIdeal V E)).toSheafOfModules,
       γ.hom ≫ (Space.definingIdealSheaf B S hS ⟨yoneda.obj V, hF⟩
@@ -432,7 +434,7 @@ theorem exists_representedIdealIso :
   have key : ∀ (Z : Space.ClosedSubspaces B S hS (yoneda.obj V))
       (I : ((BigFppfOver.toScheme B S hS).obj V).IdealSheafData),
       Space.schemeSpaceIdeal B S hS V Z = I →
-      ∃ γ : (Space.representedAssociatedModule B S hS V hF).obj I.unitSubmodule.toSheafOfModules ≅
+      ∃ γ : (Space.representedAssociatedModule B S hS V hF).obj (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).toSheafOfModules ≅
         (Space.definingIdealSheaf B S hS ⟨yoneda.obj V, hF⟩ Z).toSheafOfModules,
         γ.hom ≫ (Space.definingIdealSheaf B S hS ⟨yoneda.obj V, hF⟩ Z).ι =
           (Space.representedAssociatedModule B S hS V hF).map (Stacks.ClosedSubscheme.idealIota I) ≫
@@ -454,9 +456,9 @@ theorem isInvertibleModule_definingIdealSheaf_closedSubspaceOfIdeal
       (schemeSpace V).property).obj (Space.structureRingPresheaf_isSheaf B S hS (schemeSpace V).obj
         (schemeSpace V).property)
       ((Space.representedAssociatedModule B S hS V (isAlgebraicSpace_yoneda B S hS V)).obj
-        E.unitSubmodule.toSheafOfModules) :=
+        (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule E).toSheafOfModules) :=
     Space.isInvertible_representedSmallEtaleModuleEquivalence_functor_obj_associatedModule B S hS V
-      E.unitSubmodule.toSheafOfModules (isInvertible_unitSubmodule B S hS V E hE)
+      (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule E).toSheafOfModules (isInvertible_unitSubmodule B S hS V E hE)
   exact Stacks.SheafOfModules.isInvertible_of_iso _ _ γ
 
 end Ideal
@@ -511,12 +513,12 @@ end PulledIdeal
 section Charts
 
 /-- Pulling back a function along a composite of scheme morphisms, through `appLE`. -/
-theorem appTop_appLE_eq {X X' Y : Scheme.{u}} (g : X' ⟶ X) (φ : X ⟶ Y) (O : Y.Opens)
+theorem appTop_appLE_eq {X X' Y : AlgebraicGeometry.Scheme.{u}} (g : X' ⟶ X) (φ : X ⟶ Y) (O : Y.Opens)
     (hU : ⊤ ≤ φ ⁻¹ᵁ O) (ψ : X' ⟶ Y) (hψ : ψ = g ≫ φ) (h' : ⊤ ≤ ψ ⁻¹ᵁ O) (f : Γ(Y, O)) :
     g.appTop (φ.appLE O ⊤ hU f) = ψ.appLE O ⊤ h' f := by
   subst hψ
-  have h2 := Scheme.Hom.appLE_comp_appLE g φ O ⊤ (g ⁻¹ᵁ ⊤) hU le_rfl
-  have h1 := Scheme.Hom.appLE_eq_app g (U := ⊤)
+  have h2 := AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE g φ O ⊤ (g ⁻¹ᵁ ⊤) hU le_rfl
+  have h1 := AlgebraicGeometry.Scheme.Hom.appLE_eq_app g (U := ⊤)
   rw [h1] at h2
   exact ConcreteCategory.congr_hom h2 f
 
@@ -534,7 +536,7 @@ theorem top_le_preimage_of_hom {U U' : Space.SmallEtale B S hS (yoneda.obj V)} (
     {O : ((BigFppfOver.toScheme B S hS).obj V).Opens}
     (hU : ⊤ ≤ (BigFppfOver.toScheme B S hS).map (yoneda.preimage U.obj.hom) ⁻¹ᵁ O) :
     ⊤ ≤ (BigFppfOver.toScheme B S hS).map (yoneda.preimage U'.obj.hom) ⁻¹ᵁ O := by
-  rw [yoneda_preimage_hom_eq_comp B S hS V q, Functor.map_comp, Scheme.Hom.comp_preimage]
+  rw [yoneda_preimage_hom_eq_comp B S hS V q, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_preimage]
   exact fun x _ => hU (Set.mem_univ _)
 
 /-- The restriction map of the structure sheaf of `h_V` along a morphism of étale charts carries
@@ -558,7 +560,7 @@ section Zariski
 
 open Stacks.Divisors
 
-variable {X : Scheme.{u}} (E : X.IdealSheafData)
+variable {X : AlgebraicGeometry.Scheme.{u}} (E : X.IdealSheafData)
 
 /-- The global section of `𝒪_X(E)` with a prescribed value over `⊤`. -/
 def divisorSheafSectionOfTop (t : Γ(divisorSheaf E, ⊤)) : (invertibleSheaf' E).sections :=
@@ -625,24 +627,24 @@ theorem divisorSectionHom_app_eq_mul (t : Γ(divisorSheaf E, ⊤)) (f : Γ(X, E.
 
 /-- The morphism `I ⟶ 𝒪_X` of the sheaf of ideals of `E` which a global section of `𝒪_X(E)` is. -/
 def divisorSectionIdealHom (t : Γ(divisorSheaf E, ⊤)) :
-    E.unitSubmodule.toSheafOfModules ⟶ SheafOfModules.unit X.ringCatSheaf :=
-  (E.unitSubmoduleIsoIdealSheaf).hom ≫ divisorSectionHom E t
+    (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule E).toSheafOfModules ⟶ SheafOfModules.unit X.ringCatSheaf :=
+  ((AlgebraicGeometry.Scheme.IdealSheafData.unitSubmoduleIsoIdealSheaf E)).hom ≫ divisorSectionHom E t
 
 /-- `divisorSectionIdealHom` is multiplication by `f` on every open contained in `X ∖ E`. -/
 theorem divisorSectionIdealHom_app_eq_mul (t : Γ(divisorSheaf E, ⊤)) (f : Γ(X, E.support.compl))
     (ht : (divisorSheaf E).presheaf.map (homOfLE (le_top : E.support.compl ≤ ⊤)).op t =
       f • (divisorSheaf E).presheaf.map (homOfLE (le_top : E.support.compl ≤ ⊤)).op
         (divisorSheafGlobalSection E))
-    (W : X.Opens) (hW : W ≤ E.support.compl) (x : E.unitSubmodule.toSheafOfModules.val.obj (op W)) :
+    (W : X.Opens) (hW : W ≤ E.support.compl) (x : (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule E).toSheafOfModules.val.obj (op W)) :
     (show Γ(X, W) from (divisorSectionIdealHom E t).val.app (op W) x) =
       X.presheaf.map (homOfLE hW).op f *
         (show Γ(X, W) from (Stacks.ClosedSubscheme.idealIota E).val.app (op W) x) := by
   have h := divisorSectionHom_app_eq_mul E t f ht W hW
-    (((E.unitSubmoduleIsoIdealSheaf).hom.val.app (op W)).hom x)
+    ((((AlgebraicGeometry.Scheme.IdealSheafData.unitSubmoduleIsoIdealSheaf E)).hom.val.app (op W)).hom x)
   refine h.trans ?_
   refine congrArg (fun z => X.presheaf.map (homOfLE hW).op f * z) ?_
-  exact congrArg (fun m : E.unitSubmodule.toSheafOfModules ⟶ SheafOfModules.unit X.ringCatSheaf =>
-    (m.val.app (op W)).hom x) (E.unitSubmoduleIsoIdealSheaf_hom_comp_idealSheafι)
+  exact congrArg (fun m : (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule E).toSheafOfModules ⟶ SheafOfModules.unit X.ringCatSheaf =>
+    (m.val.app (op W)).hom x) ((AlgebraicGeometry.Scheme.IdealSheafData.unitSubmoduleIsoIdealSheaf_hom_comp_idealSheafι E))
 
 end Zariski
 
@@ -653,7 +655,7 @@ open Stacks.Cohomology.SiteModules (globalSectionsFunctor)
 attribute [local instance] Stacks.SheafOfModules.Strict.monoidalUnderlyingRingSheaf
 attribute [local instance] spaceStrictMonoidal
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The pullback of the ideal sheaf of an effective Cartier divisor is invertible. -/
 private theorem isInvertible_modulePullback_idealSheafOfModules {Y W : AlgebraicSpaces B S hS}
@@ -800,10 +802,10 @@ theorem nonempty_pulledInvertibleSheafIso (Y : AlgebraicSpaces B S hS) (V : BigF
       ⟨((BigFppfOver.toScheme B S hS).obj V).presheaf, Presheaf.isSheaf_of_isSheaf_comp _ _
         (forget₂ CommRingCat RingCat)
         (structureSheafRing ((BigFppfOver.toScheme B S hS).obj V).toRingedSpace).property⟩).obj
-        (Stacks.Divisors.divisorSheaf E)).obj E.unitSubmodule.toSheafOfModules ≅
+        (Stacks.Divisors.divisorSheaf E)).obj (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule E).toSheafOfModules ≅
       SheafOfModules.unit (structureSheafRing ((BigFppfOver.toScheme B S hS).obj V).toRingedSpace)
           :=
-    tensorProductIso _ _ (Iso.refl _) E.unitSubmoduleIsoIdealSheaf ≪≫
+    tensorProductIso _ _ (Iso.refl _) (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmoduleIsoIdealSheaf E) ≪≫
       Stacks.SheafOfModules.Scheme.evaluationIso _ (Stacks.Divisors.negativeTwist' E)
   let evN : ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
       ⟨Space.structureCommRings B S hS (schemeSpace V), Presheaf.isSheaf_of_isSheaf_comp _ _
@@ -818,7 +820,7 @@ theorem nonempty_pulledInvertibleSheafIso (Y : AlgebraicSpaces B S hS) (V : BigF
     tensorProductIso (Space.structureCommRings B S hS (schemeSpace V))
         (Space.structureRingSheaf B S hS (schemeSpace V)).property (Iso.refl _) (e1 ≪≫ γ.symm) ≪≫
       (Space.representedAssociatedModuleTensorIso B S hS V (Stacks.Divisors.divisorSheaf E)
-        E.unitSubmodule.toSheafOfModules).symm ≪≫
+        (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule E).toSheafOfModules).symm ≪≫
       (Space.representedAssociatedModule B S hS V (isAlgebraicSpace_yoneda B S hS V)).mapIso evE ≪≫
       Space.representedAssociatedModuleObjUnitIso B S hS V (isAlgebraicSpace_yoneda B S hS V)
   obtain ⟨φ, -⟩ := exists_iso_of_tensorPairing (Space.structureCommRings B S hS (schemeSpace V))
@@ -874,3 +876,5 @@ theorem fibreDivisorSheafComparison : FibreDivisorSheafComparison B hZ :=
 end Final
 
 end AlgebraicGeometry.C1590Private
+end
+end Stacks

@@ -81,15 +81,17 @@ out as explicit terms in `AlgebraicGeometry.Space.isSeparated_of_isClosedImmersi
 * [Stacks Project, Tag 04XZ](https://stacks.math.columbia.edu/tag/04XZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### A closed immersion is separated -/
@@ -99,7 +101,7 @@ immersion is a monomorphism: a closed immersion of schemes is a monomorphism and
 `AlgebraicGeometry.BigFppfOver.toScheme` is faithful. -/
 theorem inverseImage_isClosedImmersion_le_monomorphisms :
     MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS) ≤
       MorphismProperty.monomorphisms (BigFppfOver B S hS) := by
   intro U V h hh
@@ -124,29 +126,29 @@ theorem isSeparated_of_isClosedImmersion (f : X ⟶ Y) (hf : IsClosedImmersion B
     IsSeparated B S hS f := by
   have hmono : Mono f := mono_of_isClosedImmersion B S hS f hf
   have hC₁ : MorphismProperty.ContainsIdentities
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}) :=
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsMultiplicative.toContainsIdentities
   have hC₂ : MorphismProperty.RespectsIso
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}) :=
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     _root_.AlgebraicGeometry.IsClosedImmersion.respectsIso
   have hI₁ : MorphismProperty.ContainsIdentities
       (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) :=
     MorphismProperty.ContainsIdentities.inverseImage (BigFppfOver.toScheme B S hS)
   have hI₂ : MorphismProperty.RespectsIso
       (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) :=
     MorphismProperty.RespectsIso.inverseImage _ (BigFppfOver.toScheme B S hS)
-  exact MorphismProperty.presheaf_of_isIso _ (pullback.diagonal f)
+  exact CategoryTheory.MorphismProperty.presheaf_of_isIso _ (pullback.diagonal f)
 
 /-! ### A closed immersion is of finite type -/
 
 /-- A closed immersion of algebraic spaces over `S` has every represented base change in any
 property of schemes satisfied by all closed immersions. -/
-private theorem presheaf_inverseImage_of_isClosedImmersion {P : MorphismProperty Scheme.{u}}
-    (hP : (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}) ≤ P)
+private theorem presheaf_inverseImage_of_isClosedImmersion {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    (hP : (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ≤ P)
     (f : X ⟶ Y) (hf : IsClosedImmersion B S hS f) :
     (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf f :=
   MorphismProperty.relative_monotone
@@ -161,7 +163,7 @@ theorem isLocallyOfFiniteType_of_isClosedImmersion (f : X ⟶ Y)
     IsLocallyOfFiniteType B S hS f :=
   presheafImpliesHoldsOnEveryEtaleChart_locallyOfFiniteType B S hS f
     (presheaf_inverseImage_of_isClosedImmersion B S hS
-      (P := @LocallyOfFiniteType.{u}) (fun _ _ _ _ ↦ inferInstance) f hf)
+      (P := @AlgebraicGeometry.LocallyOfFiniteType.{u}) (fun _ _ _ _ ↦ inferInstance) f hf)
 
 /-- **A closed immersion of algebraic spaces over `S` is of finite type.** It is locally of
 finite type, and quasi-compact by Tag 04CG. -/
@@ -179,7 +181,7 @@ precisely the closed-map condition after an arbitrary base change. -/
 theorem universallyClosed_of_presheafIsClosedMap
     (_hX : IsAlgebraicSpace B S hS X) (_hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (hf : (MorphismProperty.inverseImage
-      (topologically @IsClosedMap : MorphismProperty Scheme.{u})
+      (AlgebraicGeometry.topologically @IsClosedMap : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) :
     UniversallyClosed B S hS f :=
   fun _ _ g ↦ isClosedMap_pointsMap_pullback_fst_of_presheafIsClosedMap B S hS f hf g
@@ -193,7 +195,7 @@ theorem universallyClosed_of_isClosedImmersion
     UniversallyClosed B S hS f := by
   exact universallyClosed_of_presheafIsClosedMap B S hS hX hY f
     (presheaf_inverseImage_of_isClosedImmersion B S hS
-      (P := topologically @IsClosedMap) (fun _ _ _ h ↦ h.isClosedEmbedding.isClosedMap) f hf)
+      (P := AlgebraicGeometry.topologically @IsClosedMap) (fun _ _ _ h ↦ h.isClosedEmbedding.isClosedMap) f hf)
 
 /-! ### Properness -/
 
@@ -211,3 +213,4 @@ end AlgebraicGeometry.Space
 
 end
 
+end Stacks

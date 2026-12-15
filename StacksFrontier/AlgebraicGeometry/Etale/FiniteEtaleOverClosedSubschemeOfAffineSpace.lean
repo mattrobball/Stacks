@@ -149,7 +149,7 @@ namespace AlgebraicGeometry
 
 /-- A morphism `i : Z ⟶ Spec R` from an affine scheme factors as `Z ≅ Spec Γ(Z, ⊤)` followed by
 the spectrum of the ring map `R ⟶ Γ(Z, ⊤)` it induces. -/
-private theorem isoSpec_hom_comp_Spec_map_ΓSpecIso_inv_comp_appTop {R : CommRingCat.{u}}
+private theorem _root_.Stacks.AlgebraicGeometry.isoSpec_hom_comp_Spec_map_ΓSpecIso_inv_comp_appTop {R : CommRingCat.{u}}
     {Z : Scheme.{u}} [IsAffine Z] (i : Z ⟶ Spec R) :
     Z.isoSpec.hom ≫ Spec.map ((Scheme.ΓSpecIso R).inv ≫ i.appTop) = i :=
   calc
@@ -163,7 +163,7 @@ private theorem isoSpec_hom_comp_Spec_map_ΓSpecIso_inv_comp_appTop {R : CommRin
 subscheme of affine space is an open-and-closed part of the restriction of a finite étale cover
 of affine space. -/
 @[stacks 0G1H]
-theorem exists_finiteEtale_openClosed_pullback
+theorem _root_.Stacks.AlgebraicGeometry.exists_finiteEtale_openClosed_pullback
     (k : Type u) [Field k] (p : ℕ) [CharP k p] (hp : 0 < p) (n : ℕ)
     {Z : Scheme.{u}}
     (i : Z ⟶ Spec (.of (MvPolynomial (Fin n) k))) [IsClosedImmersion i]
@@ -201,7 +201,7 @@ theorem exists_finiteEtale_openClosed_pullback
     have hβscheme : Y.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom β) = g ≫ Z.isoSpec.hom := by
       simpa [β] using Scheme.isoSpec_hom_naturality g
     have hαscheme : Z.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom α) = i :=
-      isoSpec_hom_comp_Spec_map_ΓSpecIso_inv_comp_appTop i
+      Stacks.AlgebraicGeometry.isoSpec_hom_comp_Spec_map_ΓSpecIso_inv_comp_appTop i
     calc
       q ≫ f = Y.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom (τ₀.comp ψ)) := by
         rw [Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
@@ -221,7 +221,7 @@ theorem exists_finiteEtale_openClosed_pullback
   have : Mono j := by
     rw [IsClosedImmersion.iff_isFinite_and_mono] at hjclosed
     exact hjclosed.2
-  exact ⟨_, f, hfinitef, hetalef, j, isOpenImmersion_of_etale_universallyInjective j, hjclosed,
+  exact ⟨_, f, hfinitef, hetalef, j, Stacks.AlgebraicGeometry.isOpenImmersion_of_etale_universallyInjective j, hjclosed,
     hjsnd⟩
 
 end AlgebraicGeometry

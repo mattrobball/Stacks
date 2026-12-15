@@ -53,9 +53,10 @@ The signs of the glueing complex alternate as in a total complex: the second com
 
 @[expose] public section
 
+namespace Stacks
 namespace FormalGlueing
 
-open CategoryTheory TensorProduct Cech
+open CategoryTheory TensorProduct Cech _root_.Stacks.Root.Cech
 
 universe u v w
 
@@ -333,3 +334,4 @@ public theorem glueingComplex_exact_fourth
     rw [map_sub, hv, sub_zero, hw]
 
 end FormalGlueing
+end Stacks

@@ -47,40 +47,40 @@ variable {X : Type u} [TopologicalSpace X]
 
 /-- The two coherence predicates on sheaves of modules over a ringed space have the same two
 fields, so they agree. -/
-theorem isCoherent_iff (M : SheafOfModules.{u} R) :
-    M.IsCoherent ↔ Stacks.SheafOfModules.IsCoherent M :=
+theorem _root_.Stacks.SheafOfModules.isCoherent_iff (M : SheafOfModules.{u} R) :
+    (Stacks.Root.SheafOfModules.IsCoherent M) ↔ Stacks.SheafOfModules.IsCoherent M :=
   ⟨fun h => ⟨h.isFiniteType, h.kernel_isFiniteType⟩,
     fun h => ⟨h.isFiniteType, h.kernel_isFiniteType⟩⟩
 
 /-- A kernel of a morphism of coherent sheaves of modules is coherent. -/
 @[stacks 01BY "kernel_coherent", ega "0 5.3.4" "Ker(u) coherent"]
-instance kernel_isCoherent {F G : SheafOfModules.{u} R} [F.IsCoherent] [G.IsCoherent]
-    (f : F ⟶ G) : (kernel f).IsCoherent := by
-  have hF := (isCoherent_iff F).mp ‹F.IsCoherent›
-  have hG := (isCoherent_iff G).mp ‹G.IsCoherent›
-  exact (isCoherent_iff _).mpr (Stacks.SheafOfModules.isCoherent_kernel f)
+instance _root_.Stacks.SheafOfModules.kernel_isCoherent {F G : SheafOfModules.{u} R} [(Stacks.Root.SheafOfModules.IsCoherent F)] [(Stacks.Root.SheafOfModules.IsCoherent G)]
+    (f : F ⟶ G) : (Stacks.Root.SheafOfModules.IsCoherent (kernel f)) := by
+  have hF := (Stacks.SheafOfModules.isCoherent_iff F).mp ‹(Stacks.Root.SheafOfModules.IsCoherent F)›
+  have hG := (Stacks.SheafOfModules.isCoherent_iff G).mp ‹(Stacks.Root.SheafOfModules.IsCoherent G)›
+  exact (Stacks.SheafOfModules.isCoherent_iff _).mpr (Stacks.SheafOfModules.isCoherent_kernel f)
 
 /-- The cokernel of a morphism of coherent sheaves of modules is coherent. -/
 @[stacks 01BY "cokernel_coherent", instance, ega "0 5.3.4" "Coker(u) coherent"]
-theorem cokernel_isCoherent {F G : SheafOfModules.{u} R} [F.IsCoherent] [G.IsCoherent]
-    (f : F ⟶ G) : (cokernel f).IsCoherent := by
-  have hF := (isCoherent_iff F).mp ‹F.IsCoherent›
-  have hG := (isCoherent_iff G).mp ‹G.IsCoherent›
-  exact (isCoherent_iff _).mpr
+theorem _root_.Stacks.SheafOfModules.cokernel_isCoherent {F G : SheafOfModules.{u} R} [(Stacks.Root.SheafOfModules.IsCoherent F)] [(Stacks.Root.SheafOfModules.IsCoherent G)]
+    (f : F ⟶ G) : (Stacks.Root.SheafOfModules.IsCoherent (cokernel f)) := by
+  have hF := (Stacks.SheafOfModules.isCoherent_iff F).mp ‹(Stacks.Root.SheafOfModules.IsCoherent F)›
+  have hG := (Stacks.SheafOfModules.isCoherent_iff G).mp ‹(Stacks.Root.SheafOfModules.IsCoherent G)›
+  exact (Stacks.SheafOfModules.isCoherent_iff _).mpr
     (ObjectProperty.prop_cokernel (P := fun M => Stacks.SheafOfModules.IsCoherent M) f hF hG)
 
 /-- The two coherence predicates are equal as object properties. -/
-theorem coherentModules_eq :
-    (fun M : SheafOfModules.{u} R => M.IsCoherent) =
+theorem _root_.Stacks.SheafOfModules.coherentModules_eq :
+    (fun M : SheafOfModules.{u} R => (Stacks.Root.SheafOfModules.IsCoherent M)) =
       (fun M : SheafOfModules.{u} R => Stacks.SheafOfModules.IsCoherent M) := by
   funext M
-  exact propext (isCoherent_iff M)
+  exact propext (Stacks.SheafOfModules.isCoherent_iff M)
 
 /-- **Stacks Project, Tag 01BY (5).** Coherent sheaves of modules on a ringed space form a weak
 Serre subcategory of all sheaves of modules. -/
-instance coherentModules_isWeakSerreClass :
-    ObjectProperty.IsWeakSerreClass (fun M : SheafOfModules.{u} R => M.IsCoherent) :=
-  (coherentModules_eq (X := X) (R := R)) ▸
+instance _root_.Stacks.Root.SheafOfModules.coherentModules_isWeakSerreClass :
+    Stacks.CategoryTheory.ObjectProperty.IsWeakSerreClass (fun M : SheafOfModules.{u} R => (Stacks.Root.SheafOfModules.IsCoherent M)) :=
+  (Stacks.SheafOfModules.coherentModules_eq (X := X) (R := R)) ▸
     (Stacks.SheafOfModules.coherentModules_isWeakSerreClass (X := X) (R := R))
 
 end SheafOfModules

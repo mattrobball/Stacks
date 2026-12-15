@@ -68,7 +68,7 @@ theorem topologicalKrullDim_relativeProjectiveLine_spec :
 
 /-- The structure morphism of the projective line over a field is H-projective. -/
 theorem isProjectiveMorphism_relativeProjectiveLine_spec :
-    IsProjectiveMorphism (relativeProjectiveLine (Spec (.of k)) ↘ Spec (.of k)) :=
+    AlgebraicGeometry.IsProjectiveMorphism (relativeProjectiveLine (Spec (.of k)) ↘ Spec (.of k)) :=
   Stacks.HQuasiProjectiveDimensionOne.isProjectiveMorphism_of_isProper_of_topologicalKrullDim_le_one
     _ (topologicalKrullDim_relativeProjectiveLine_spec k).le
 
@@ -92,7 +92,7 @@ theorem relativeDimension_relativeProjectiveLine_spec :
       (relativeProjectiveLine (Spec (.of k)) ↘ Spec (.of k)) 1 := by
   intro s _
   have : IsIso ((Spec (CommRingCat.of k)).fromSpecResidueField s) :=
-    isIso_fromSpecResidueField_spec_field k s
+    AlgebraicGeometry.isIso_fromSpecResidueField_spec_field k s
   have hiso : IsIso ((relativeProjectiveLine (Spec (.of k)) ↘ Spec (.of k)).fiberι s) := by
     change IsIso (pullback.fst (relativeProjectiveLine (Spec (.of k)) ↘ Spec (.of k))
       ((Spec (CommRingCat.of k)).fromSpecResidueField s))

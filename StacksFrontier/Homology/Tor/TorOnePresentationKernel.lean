@@ -35,11 +35,13 @@ variable along multiplication by the image of `p ∈ P` is `A ⊗_R (p · -)` on
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 variable {R : Type u} [CommRing R] (A : Type u) [CommRing A] [Algebra R A]
   {B : Type u} [CommRing B] [Algebra R B] {X T : Type u} (P : Algebra.Presentation R B X T)
@@ -76,7 +78,7 @@ zero left derived functor identified with `A ⊗_R -`. -/
 def presentationTorKerMap :
     ((extA R A).leftDerived 1).obj (ModuleCat.of R B) ⟶
       (extA R A).obj (ModuleCat.of R (presentationKer P)) :=
-  (extA R A).leftDerivedδ (presentationShortComplex_shortExact P) 0 ≫
+  (CategoryTheory.Functor.leftDerivedδ (extA R A) (presentationShortComplex_shortExact P) 0) ≫
     ((extA R A).leftDerivedZeroIsoSelf).hom.app _
 
 /-- The connecting map `L_1(A ⊗_R -)(B) → A ⊗_R I` is injective. -/
@@ -84,10 +86,10 @@ theorem presentationTorKerMap_injective :
     Function.Injective (presentationTorKerMap A P).hom := by
   have hz : IsZero (((extA R A).leftDerived (0 + 1)).obj (ModuleCat.of R P.Ring)) :=
     (extA R A).isZero_leftDerived_obj_projective_succ 0 _
-  have hex := (extA R A).leftDerived_exact_δ₁ (presentationShortComplex_shortExact P) 0
-  have hmono : Mono ((extA R A).leftDerivedδ (presentationShortComplex_shortExact P) 0) :=
-    (ShortComplex.mk _ _ ((extA R A).leftDerived_map_g_comp_δ
-      (presentationShortComplex_shortExact P) 0)).exact_iff_mono (hz.eq_of_src _ _) |>.1 hex
+  have hex := (CategoryTheory.Functor.leftDerived_exact_δ₁ (extA R A) (presentationShortComplex_shortExact P) 0)
+  have hmono : Mono ((CategoryTheory.Functor.leftDerivedδ (extA R A) (presentationShortComplex_shortExact P) 0)) :=
+    (ShortComplex.mk _ _ ((CategoryTheory.Functor.leftDerived_map_g_comp_δ (extA R A)
+      (presentationShortComplex_shortExact P) 0))).exact_iff_mono (hz.eq_of_src _ _) |>.1 hex
   rw [← ModuleCat.mono_iff_injective]
   exact @mono_comp _ _ _ _ _ _ hmono _ (IsIso.mono_of_iso
     (((extA R A).leftDerivedZeroIsoSelf).app _).hom)
@@ -97,15 +99,15 @@ theorem presentationTorKerMap_injective :
 theorem range_presentationTorKerMap :
     LinearMap.range (presentationTorKerMap A P).hom =
       LinearMap.ker ((extA R A).map (presentationShortComplex P).f).hom := by
-  have hex := (extA R A).leftDerived_exact_δ₂ (presentationShortComplex_shortExact P) 0
+  have hex := (CategoryTheory.Functor.leftDerived_exact_δ₂ (extA R A) (presentationShortComplex_shortExact P) 0)
   let e := ((extA R A).leftDerivedZeroIsoSelf)
   have hnat := e.hom.naturality (presentationShortComplex P).f
-  let φ : ShortComplex.mk _ _ ((extA R A).leftDerivedδ_comp_map_f
-      (presentationShortComplex_shortExact P) 0) ⟶
+  let φ : ShortComplex.mk _ _ ((CategoryTheory.Functor.leftDerivedδ_comp_map_f (extA R A)
+      (presentationShortComplex_shortExact P) 0)) ⟶
       ShortComplex.mk (presentationTorKerMap A P) ((extA R A).map (presentationShortComplex P).f)
         ((Category.assoc _ _ _).trans ((whisker_eq _ hnat.symm).trans
-          ((Category.assoc _ _ _).symm.trans ((eq_whisker ((extA R A).leftDerivedδ_comp_map_f
-            (presentationShortComplex_shortExact P) 0) _).trans zero_comp)))) :=
+          ((Category.assoc _ _ _).symm.trans ((eq_whisker ((CategoryTheory.Functor.leftDerivedδ_comp_map_f (extA R A)
+            (presentationShortComplex_shortExact P) 0)) _).trans zero_comp)))) :=
     { τ₁ := 𝟙 _
       τ₂ := e.hom.app _
       τ₃ := e.hom.app _
@@ -145,9 +147,9 @@ theorem presentationTorKerMap_mul (p : P.Ring) :
     ((extA R A).leftDerived 1).map (presentationShortComplexMul P p).τ₃ ≫
         presentationTorKerMap A P =
       presentationTorKerMap A P ≫ (extA R A).map (presentationKerMul P p) :=
-  (Category.assoc _ _ _).symm.trans ((eq_whisker ((extA R A).leftDerivedδ_naturality
+  (Category.assoc _ _ _).symm.trans ((eq_whisker ((CategoryTheory.Functor.leftDerivedδ_naturality (extA R A)
     (presentationShortComplex_shortExact P) (presentationShortComplex_shortExact P)
-    (presentationShortComplexMul P p) 0) _).trans ((Category.assoc _ _ _).trans
+    (presentationShortComplexMul P p) 0)) _).trans ((Category.assoc _ _ _).trans
     ((whisker_eq _ (((extA R A).leftDerivedZeroIsoSelf).hom.naturality
       (presentationShortComplexMul P p).τ₁)).trans (Category.assoc _ _ _).symm)))
 
@@ -242,3 +244,4 @@ theorem torOnePresentationKerEquiv_mul (p : P.Ring) (y : TorChangeOfRings.torObj
   exact (congrArg _ h').trans hδ
 
 end RingTheory.TorIndependence
+end Stacks

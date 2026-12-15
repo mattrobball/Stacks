@@ -80,7 +80,7 @@ private theorem isGorensteinLocalRing_quotientMap_iff {B C : Type*} [CommRing B]
   let E := C ⧸ J
   let F := C ⧸ K
   let γ : D →+* E := algebraMap D E
-  let _ : Module.Flat D E := flat_quotient_map I
+  let _ : Module.Flat D E := Root.flat_quotient_map I
   let qB : B →+* D := Ideal.Quotient.mk I
   let qC : C →+* E := Ideal.Quotient.mk J
   let _ : IsLocalHom qB := IsLocalHom.of_surjective qB Ideal.Quotient.mk_surjective
@@ -118,7 +118,7 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 /-- In a composite of scheme morphisms whose first factor is flat at a point, flatness of the
 composite at that point descends to the second factor at the image point. -/
-private theorem stalkMap_flat_right_of_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (x : X)
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.stalkMap_flat_right_of_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (x : X)
     (hβ : (f.stalkMap x).hom.Flat) (hcomp : ((f ≫ g).stalkMap x).hom.Flat) :
     (g.stalkMap (f x)).hom.Flat := by
   let α := (g.stalkMap (f x)).hom
@@ -138,20 +138,20 @@ private theorem stalkMap_flat_right_of_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (
   have : Flat (pβ ≫ pα) := by
     rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
     exact Flat.SpecMap_iff.mpr hγ
-  exact Flat.SpecMap_iff.mp (AlgebraicGeometry.flat_of_comp_of_surjective_flat pβ pα)
+  exact Flat.SpecMap_iff.mp (Stacks.AlgebraicGeometry.flat_of_comp_of_surjective_flat pβ pα)
 
 /-- **Pointwise composition, in unfolded form.** For `f` flat at `x`, the composite is Gorenstein
 at `x` exactly when `f` is Gorenstein at `x` and `g` is Gorenstein at `f x`. -/
-private theorem isGorensteinAt_comp_iff_of_flatAt {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isGorensteinAt_comp_iff_of_flatAt {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (hf : ∀ y : Y, IsLocallyNoetherian (f.fiber y))
     (hg : ∀ z : Z, IsLocallyNoetherian (g.fiber z))
     (hfg : ∀ z : Z, IsLocallyNoetherian ((f ≫ g).fiber z)) (x : X)
-    (hflat : IsFlatAt f.toLRSHom.toShHom x) :
-    IsGorensteinAt (f ≫ g) hfg x ↔ IsGorensteinAt f hf x ∧ IsGorensteinAt g hg (f x) := by
+    (hflat : Stacks.AlgebraicGeometry.IsFlatAt f.toLRSHom.toShHom x) :
+    Stacks.AlgebraicGeometry.Scheme.Hom.IsGorensteinAt (f ≫ g) hfg x ↔ Stacks.AlgebraicGeometry.Scheme.Hom.IsGorensteinAt f hf x ∧ Stacks.AlgebraicGeometry.Scheme.Hom.IsGorensteinAt g hg (f x) := by
   let _ : IsLocallyNoetherian (f.fiber (f x)) := hf (f x)
   let _ : IsLocallyNoetherian (g.fiber (g (f x))) := hg (g (f x))
   let _ : IsLocallyNoetherian ((f ≫ g).fiber ((f ≫ g) x)) := hfg ((f ≫ g) x)
-  unfold IsGorensteinAt
+  unfold Stacks.AlgebraicGeometry.Scheme.Hom.IsGorensteinAt
   let A := Z.presheaf.stalk (g (f x))
   let B := Y.presheaf.stalk (f x)
   let C := X.presheaf.stalk x
@@ -160,9 +160,9 @@ private theorem isGorensteinAt_comp_iff_of_flatAt {X Y Z : Scheme.{u}} (f : X �
   let I := Ideal.map α (IsLocalRing.maximalIdeal A)
   let J := I.map β
   let K := (IsLocalRing.maximalIdeal B).map β
-  let eG := quotientStalkEquivFiberStalk g (f x)
-  let eF := quotientStalkEquivFiberStalk f x
-  let eC₀ := quotientStalkEquivFiberStalk (f ≫ g) x
+  let eG := Stacks.AlgebraicGeometry.quotientStalkEquivFiberStalk g (f x)
+  let eF := Stacks.AlgebraicGeometry.quotientStalkEquivFiberStalk f x
+  let eC₀ := Stacks.AlgebraicGeometry.quotientStalkEquivFiberStalk (f ≫ g) x
   let _ : IsLocalRing (B ⧸ I) := eG.symm.isLocalRing
   let _ : IsNoetherianRing (B ⧸ I) := isNoetherianRing_of_ringEquiv _ eG.symm
   let _ : IsLocalRing (C ⧸ K) := eF.symm.isLocalRing
@@ -181,21 +181,21 @@ private theorem isGorensteinAt_comp_iff_of_flatAt {X Y Z : Scheme.{u}} (f : X �
   let _ : Module.Flat B C := RingHom.flat_algebraMap_iff.mpr hflat
   have hI : I ≤ IsLocalRing.maximalIdeal B := IsLocalRing.map_maximalIdeal_le α
   have hCrit := Stacks.Duality.isGorensteinLocalRing_quotientMap_iff (B := B) (C := C) I hI
-  have hGG : Dualizing.IsGorensteinLocalRing (B ⧸ I) ↔
-      Dualizing.IsGorensteinLocalRing
+  have hGG : Stacks.Dualizing.IsGorensteinLocalRing (B ⧸ I) ↔
+      Stacks.Dualizing.IsGorensteinLocalRing
         ((g.fiber (g (f x))).presheaf.stalk (g.asFiber (f x))) :=
     Stacks.Duality.isGorensteinLocalRing_ringEquiv_iff eG
-  have hGF : Dualizing.IsGorensteinLocalRing (C ⧸ K) ↔
-      Dualizing.IsGorensteinLocalRing ((f.fiber (f x)).presheaf.stalk (f.asFiber x)) :=
+  have hGF : Stacks.Dualizing.IsGorensteinLocalRing (C ⧸ K) ↔
+      Stacks.Dualizing.IsGorensteinLocalRing ((f.fiber (f x)).presheaf.stalk (f.asFiber x)) :=
     Stacks.Duality.isGorensteinLocalRing_ringEquiv_iff eF
-  have hGC : Dualizing.IsGorensteinLocalRing (C ⧸ J) ↔
-      Dualizing.IsGorensteinLocalRing
+  have hGC : Stacks.Dualizing.IsGorensteinLocalRing (C ⧸ J) ↔
+      Stacks.Dualizing.IsGorensteinLocalRing
         (((f ≫ g).fiber ((f ≫ g) x)).presheaf.stalk ((f ≫ g).asFiber x)) :=
     Stacks.Duality.isGorensteinLocalRing_ringEquiv_iff eC
   constructor
   · rintro ⟨hflatComp, hGcomp⟩
     obtain ⟨hGbase, hGclosed⟩ := hCrit.mp (hGC.mpr hGcomp)
-    exact ⟨⟨hflat, hGF.mp hGclosed⟩, stalkMap_flat_right_of_comp f g x hflat hflatComp,
+    exact ⟨⟨hflat, hGF.mp hGclosed⟩, Stacks.AlgebraicGeometry.Scheme.Hom.stalkMap_flat_right_of_comp f g x hflat hflatComp,
       hGG.mp hGbase⟩
   · rintro ⟨⟨_, hGf⟩, ⟨hflatG, hGg⟩⟩
     refine ⟨?_, hGC.mp (hCrit.mpr ⟨hGG.mpr hGg, hGF.mpr hGf⟩)⟩
@@ -205,67 +205,67 @@ private theorem isGorensteinAt_comp_iff_of_flatAt {X Y Z : Scheme.{u}} (f : X �
 
 /-- Gorensteinness at a point is preserved by composition. -/
 @[stacks 0C11 "part (1)"]
-public theorem isGorensteinAt_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isGorensteinAt_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (hf : ∀ y : Y, IsLocallyNoetherian (f.fiber y))
     (hg : ∀ z : Z, IsLocallyNoetherian (g.fiber z))
     (hfg : ∀ z : Z, IsLocallyNoetherian ((f ≫ g).fiber z)) (x : X)
-    (hfx : IsGorensteinAt f hf x) (hgy : IsGorensteinAt g hg (f x)) :
-    IsGorensteinAt (f ≫ g) hfg x := by
-  exact (isGorensteinAt_comp_iff_of_flatAt f g hf hg hfg x hfx.1).mpr ⟨hfx, hgy⟩
+    (hfx : Stacks.AlgebraicGeometry.Scheme.Hom.IsGorensteinAt f hf x) (hgy : Stacks.AlgebraicGeometry.Scheme.Hom.IsGorensteinAt g hg (f x)) :
+    Stacks.AlgebraicGeometry.Scheme.Hom.IsGorensteinAt (f ≫ g) hfg x := by
+  exact (Stacks.AlgebraicGeometry.Scheme.Hom.isGorensteinAt_comp_iff_of_flatAt f g hf hg hfg x hfx.1).mpr ⟨hfx, hgy⟩
 
 /-- The composite of Gorenstein morphisms is Gorenstein. -/
 @[stacks 0C11 "part (2)"]
-public theorem isGorenstein_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isGorenstein_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (hf : ∀ y : Y, IsLocallyNoetherian (f.fiber y))
     (hg : ∀ z : Z, IsLocallyNoetherian (g.fiber z))
     (hfg : ∀ z : Z, IsLocallyNoetherian ((f ≫ g).fiber z))
-    (hF : IsGorenstein f hf) (hG : IsGorenstein g hg) :
-    IsGorenstein (f ≫ g) hfg := fun x =>
-  isGorensteinAt_comp f g hf hg hfg x (hF x) (hG (f x))
+    (hF : Stacks.AlgebraicGeometry.Scheme.Hom.IsGorenstein f hf) (hG : Stacks.AlgebraicGeometry.Scheme.Hom.IsGorenstein g hg) :
+    Stacks.AlgebraicGeometry.Scheme.Hom.IsGorenstein (f ≫ g) hfg := fun x =>
+  Stacks.AlgebraicGeometry.Scheme.Hom.isGorensteinAt_comp f g hf hg hfg x (hF x) (hG (f x))
 
 /-- If a composite is Gorenstein at a point and the first map is flat there, then the first map is
 Gorenstein at that point. -/
 @[stacks 0C11 "part (3), first morphism"]
-public theorem isGorensteinAt_left_of_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isGorensteinAt_left_of_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (hf : ∀ y : Y, IsLocallyNoetherian (f.fiber y))
     (hg : ∀ z : Z, IsLocallyNoetherian (g.fiber z))
     (hfg : ∀ z : Z, IsLocallyNoetherian ((f ≫ g).fiber z)) (x : X)
-    (hcomp : IsGorensteinAt (f ≫ g) hfg x)
-    (hflat : IsFlatAt f.toLRSHom.toShHom x) :
-    IsGorensteinAt f hf x := by
-  exact ((isGorensteinAt_comp_iff_of_flatAt f g hf hg hfg x hflat).mp hcomp).1
+    (hcomp : Stacks.AlgebraicGeometry.Scheme.Hom.IsGorensteinAt (f ≫ g) hfg x)
+    (hflat : Stacks.AlgebraicGeometry.IsFlatAt f.toLRSHom.toShHom x) :
+    Stacks.AlgebraicGeometry.Scheme.Hom.IsGorensteinAt f hf x := by
+  exact ((Stacks.AlgebraicGeometry.Scheme.Hom.isGorensteinAt_comp_iff_of_flatAt f g hf hg hfg x hflat).mp hcomp).1
 
 /-- If a composite is Gorenstein at a point and the first map is flat there, then the second map is
 Gorenstein at the image point. -/
 @[stacks 0C11 "part (3), second morphism"]
-public theorem isGorensteinAt_right_of_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isGorensteinAt_right_of_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (hf : ∀ y : Y, IsLocallyNoetherian (f.fiber y))
     (hg : ∀ z : Z, IsLocallyNoetherian (g.fiber z))
     (hfg : ∀ z : Z, IsLocallyNoetherian ((f ≫ g).fiber z)) (x : X)
-    (hcomp : IsGorensteinAt (f ≫ g) hfg x)
-    (hflat : IsFlatAt f.toLRSHom.toShHom x) :
-    IsGorensteinAt g hg (f x) := by
-  exact ((isGorensteinAt_comp_iff_of_flatAt f g hf hg hfg x hflat).mp hcomp).2
+    (hcomp : Stacks.AlgebraicGeometry.Scheme.Hom.IsGorensteinAt (f ≫ g) hfg x)
+    (hflat : Stacks.AlgebraicGeometry.IsFlatAt f.toLRSHom.toShHom x) :
+    Stacks.AlgebraicGeometry.Scheme.Hom.IsGorensteinAt g hg (f x) := by
+  exact ((Stacks.AlgebraicGeometry.Scheme.Hom.isGorensteinAt_comp_iff_of_flatAt f g hf hg hfg x hflat).mp hcomp).2
 
 /-- If the composite is Gorenstein and the first map is flat, the first map is Gorenstein. -/
 @[stacks 0C11 "part (4), first morphism"]
-public theorem isGorenstein_left_of_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isGorenstein_left_of_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (hf : ∀ y : Y, IsLocallyNoetherian (f.fiber y))
     (hg : ∀ z : Z, IsLocallyNoetherian (g.fiber z))
     (hfg : ∀ z : Z, IsLocallyNoetherian ((f ≫ g).fiber z))
-    (hcomp : IsGorenstein (f ≫ g) hfg) (hflat : Flat f) :
-    IsGorenstein f hf := fun x =>
-  isGorensteinAt_left_of_comp f g hf hg hfg x (hcomp x) (Flat.stalkMap f x)
+    (hcomp : Stacks.AlgebraicGeometry.Scheme.Hom.IsGorenstein (f ≫ g) hfg) (hflat : Flat f) :
+    Stacks.AlgebraicGeometry.Scheme.Hom.IsGorenstein f hf := fun x =>
+  Stacks.AlgebraicGeometry.Scheme.Hom.isGorensteinAt_left_of_comp f g hf hg hfg x (hcomp x) (Flat.stalkMap f x)
 
 /-- If the composite is Gorenstein and the first map is flat, the second map is Gorenstein at each
 point in the image of the first. -/
 @[stacks 0C11 "part (4), second morphism on the image"]
-public theorem isGorensteinAt_image_of_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isGorensteinAt_image_of_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (hf : ∀ y : Y, IsLocallyNoetherian (f.fiber y))
     (hg : ∀ z : Z, IsLocallyNoetherian (g.fiber z))
     (hfg : ∀ z : Z, IsLocallyNoetherian ((f ≫ g).fiber z))
-    (hcomp : IsGorenstein (f ≫ g) hfg) (hflat : Flat f) (x : X) :
-    IsGorensteinAt g hg (f x) :=
-  isGorensteinAt_right_of_comp f g hf hg hfg x (hcomp x) (Flat.stalkMap f x)
+    (hcomp : Stacks.AlgebraicGeometry.Scheme.Hom.IsGorenstein (f ≫ g) hfg) (hflat : Flat f) (x : X) :
+    Stacks.AlgebraicGeometry.Scheme.Hom.IsGorensteinAt g hg (f x) :=
+  Stacks.AlgebraicGeometry.Scheme.Hom.isGorensteinAt_right_of_comp f g hf hg hfg x (hcomp x) (Flat.stalkMap f x)
 
 end AlgebraicGeometry.Scheme.Hom

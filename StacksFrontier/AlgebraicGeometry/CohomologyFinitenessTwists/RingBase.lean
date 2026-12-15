@@ -111,13 +111,14 @@ the compositions below need no bridge.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
+open _root_.AlgebraicGeometry
 open Stacks.Cohomology.AffineBase
 open Stacks.AlgebraicGeometry.ProperCohomologyFinite
 
@@ -173,19 +174,19 @@ preserves zero objects — and both sides are subsingletons. -/
 theorem nonempty_cohomology_ringBase_biprodPow_linearEquiv (G : X.Modules) (n : ℕ) :
     ∀ r : ℕ, Nonempty
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
-          (((moduleGlobalSections X).rightDerived n).obj (G.biprodPow r)) ≃ₗ[A]
+          (((moduleGlobalSections X).rightDerived n).obj ((AlgebraicGeometry.Scheme.Modules.biprodPow G r))) ≃ₗ[A]
         (Fin r → (ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
           (((moduleGlobalSections X).rightDerived n).obj G)))
   | 0 => by
     have hz : IsZero
         ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
-          (((moduleGlobalSections X).rightDerived n).obj (G.biprodPow 0))) :=
+          (((moduleGlobalSections X).rightDerived n).obj ((AlgebraicGeometry.Scheme.Modules.biprodPow G 0)))) :=
       (ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).map_isZero
         (((moduleGlobalSections X).rightDerived n).map_isZero
-          (show IsZero (G.biprodPow 0) from isZero_zero X.Modules))
+          (show IsZero ((AlgebraicGeometry.Scheme.Modules.biprodPow G 0)) from isZero_zero X.Modules))
     have : Subsingleton
         ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
-          (((moduleGlobalSections X).rightDerived n).obj (G.biprodPow 0))) :=
+          (((moduleGlobalSections X).rightDerived n).obj ((AlgebraicGeometry.Scheme.Modules.biprodPow G 0)))) :=
       ModuleCat.subsingleton_of_isZero hz
     have : Subsingleton
         (Fin 0 → (ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
@@ -193,7 +194,7 @@ theorem nonempty_cohomology_ringBase_biprodPow_linearEquiv (G : X.Modules) (n : 
       ⟨fun a b => funext fun i => i.elim0⟩
     exact ⟨LinearEquiv.ofSubsingleton _ _⟩
   | (r + 1) => by
-    obtain ⟨e⟩ := nonempty_cohomology_ringBase_biprod_linearEquiv A f G (G.biprodPow r) n
+    obtain ⟨e⟩ := nonempty_cohomology_ringBase_biprod_linearEquiv A f G ((AlgebraicGeometry.Scheme.Modules.biprodPow G r)) n
     obtain ⟨e'⟩ := nonempty_cohomology_ringBase_biprodPow_linearEquiv G n r
     exact ⟨e.trans (((LinearEquiv.refl A _).prodCongr e').trans
       (Fin.consLinearEquiv A (fun _ : Fin (r + 1) =>
@@ -210,7 +211,7 @@ theorem moduleFinite_cohomology_ringBase_biprodPow (G : X.Modules) (n : ℕ)
         (((moduleGlobalSections X).rightDerived n).obj G))) (r : ℕ) :
     Module.Finite A
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
-        (((moduleGlobalSections X).rightDerived n).obj (G.biprodPow r))) := by
+        (((moduleGlobalSections X).rightDerived n).obj ((AlgebraicGeometry.Scheme.Modules.biprodPow G r)))) := by
   obtain ⟨e⟩ := nonempty_cohomology_ringBase_biprodPow_linearEquiv A f G n r
   have := h
   exact Module.Finite.equiv e.symm
@@ -227,7 +228,7 @@ of which the crossing uses. -/
 theorem moduleFinitePlus_cohomology_ringBase_iff (G : X.Modules) (n : ℕ) :
     Module.Finite A
         ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
-          (((moduleGlobalSections X).rightDerivedPlus (n : ℤ)).obj G)) ↔
+          (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections X) (n : ℤ))).obj G)) ↔
       Module.Finite A
         ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
           (((moduleGlobalSections X).rightDerived n).obj G)) :=
@@ -242,14 +243,14 @@ both occurrences in the `CategoryTheory.Functor.rightDerivedPlus` indexing that 
 statements and the dévissage development use. -/
 theorem forall_moduleFinitePlus_cohomology_ringBase_of_exists_epi [IsNoetherianRing A]
     [IsProper f]
-    (hgen : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
-      ∃ E : X.Modules, SheafOfModules.IsCoherent E ∧
+    (hgen : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
+      ∃ E : X.Modules, Root.SheafOfModules.IsCoherent E ∧
         (∀ n : ℕ, Module.Finite A
           ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
-            (((moduleGlobalSections X).rightDerivedPlus (n : ℤ)).obj E))) ∧ ∃ φ : E ⟶ G, Epi φ) :
-    ∀ G : X.Modules, SheafOfModules.IsCoherent G → ∀ n : ℕ, Module.Finite A
+            (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections X) (n : ℤ))).obj E))) ∧ ∃ φ : E ⟶ G, Epi φ) :
+    ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G → ∀ n : ℕ, Module.Finite A
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
-        (((moduleGlobalSections X).rightDerivedPlus (n : ℤ)).obj G)) := by
+        (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections X) (n : ℤ))).obj G)) := by
   intro G hG n
   refine (moduleFinitePlus_cohomology_ringBase_iff A f G n).2 ?_
   refine forall_moduleFinite_cohomology_ringBase_of_exists_epi A f (fun E hE => ?_) G hG n
@@ -270,17 +271,17 @@ coherence of the power is `AlgebraicGeometry.SheafOfModules.isCoherent_biprodPow
 finiteness of its cohomology is `moduleFinite_cohomology_ringBase_biprodPow` above in place of
 `AlgebraicGeometry.finiteDimensional_cohomologyOverField_biprodPow`. -/
 theorem exists_isCoherent_and_forall_moduleFinite_and_epi_of_epi_biprodPow
-    (hTcoh : ∀ d : ℕ, SheafOfModules.IsCoherent (T d))
+    (hTcoh : ∀ d : ℕ, Root.SheafOfModules.IsCoherent (T d))
     (hTfin : ∀ d n : ℕ, Module.Finite A
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
         (((moduleGlobalSections X).rightDerived n).obj (T d))))
-    (G : X.Modules) (hG : ∃ d r : ℕ, ∃ φ : (T d).biprodPow r ⟶ G, Epi φ) :
-    ∃ E : X.Modules, SheafOfModules.IsCoherent E ∧
+    (G : X.Modules) (hG : ∃ d r : ℕ, ∃ φ : (AlgebraicGeometry.Scheme.Modules.biprodPow (T d) r) ⟶ G, Epi φ) :
+    ∃ E : X.Modules, Root.SheafOfModules.IsCoherent E ∧
       (∀ n : ℕ, Module.Finite A
         ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
           (((moduleGlobalSections X).rightDerived n).obj E))) ∧ ∃ φ : E ⟶ G, Epi φ := by
   obtain ⟨d, r, φ, hφ⟩ := hG
-  exact ⟨(T d).biprodPow r, SheafOfModules.isCoherent_biprodPow (T d) (hTcoh d) r,
+  exact ⟨(AlgebraicGeometry.Scheme.Modules.biprodPow (T d) r), SheafOfModules.isCoherent_biprodPow (T d) (hTcoh d) r,
     fun n => moduleFinite_cohomology_ringBase_biprodPow A f (T d) n (hTfin d n) r, φ, hφ⟩
 
 /-! ### [Stacks, Tag 02O6] over a Noetherian ring from a family of twists -/
@@ -291,16 +292,16 @@ analogue of
 `AlgebraicGeometry.forall_finiteDimensional_cohomologyOverField_of_epi_biprodPow_of_le`. -/
 theorem forall_moduleFinite_cohomology_ringBase_of_epi_biprodPow_of_le [IsNoetherianRing A]
     (N : ℕ)
-    (hN : ∀ G : X.Modules, SheafOfModules.IsCoherent G → ∀ n : ℕ, N ≤ n → Module.Finite A
+    (hN : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G → ∀ n : ℕ, N ≤ n → Module.Finite A
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
         (((moduleGlobalSections X).rightDerived n).obj G)))
-    (hTcoh : ∀ d : ℕ, SheafOfModules.IsCoherent (T d))
+    (hTcoh : ∀ d : ℕ, Root.SheafOfModules.IsCoherent (T d))
     (hTfin : ∀ d n : ℕ, Module.Finite A
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
         (((moduleGlobalSections X).rightDerived n).obj (T d))))
-    (hgen : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
-      ∃ d r : ℕ, ∃ φ : (T d).biprodPow r ⟶ G, Epi φ) :
-    ∀ G : X.Modules, SheafOfModules.IsCoherent G → ∀ n : ℕ, Module.Finite A
+    (hgen : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
+      ∃ d r : ℕ, ∃ φ : (AlgebraicGeometry.Scheme.Modules.biprodPow (T d) r) ⟶ G, Epi φ) :
+    ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G → ∀ n : ℕ, Module.Finite A
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
         (((moduleGlobalSections X).rightDerived n).obj G)) :=
   forall_moduleFinite_cohomology_ringBase_of_exists_epi_of_le A f N hN
@@ -320,13 +321,13 @@ the ring-level twist bridge above unlocks: the hypotheses are the Čech computat
 base rather than only over a field. -/
 theorem forall_moduleFinite_cohomology_ringBase_of_epi_biprodPow [IsNoetherianRing A]
     [IsProper f]
-    (hTcoh : ∀ d : ℕ, SheafOfModules.IsCoherent (T d))
+    (hTcoh : ∀ d : ℕ, Root.SheafOfModules.IsCoherent (T d))
     (hTfin : ∀ d n : ℕ, Module.Finite A
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
         (((moduleGlobalSections X).rightDerived n).obj (T d))))
-    (hgen : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
-      ∃ d r : ℕ, ∃ φ : (T d).biprodPow r ⟶ G, Epi φ) :
-    ∀ G : X.Modules, SheafOfModules.IsCoherent G → ∀ n : ℕ, Module.Finite A
+    (hgen : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
+      ∃ d r : ℕ, ∃ φ : (AlgebraicGeometry.Scheme.Modules.biprodPow (T d) r) ⟶ G, Epi φ) :
+    ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G → ∀ n : ℕ, Module.Finite A
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
         (((moduleGlobalSections X).rightDerived n).obj G)) :=
   forall_moduleFinite_cohomology_ringBase_of_exists_epi A f
@@ -338,15 +339,15 @@ spelling.** The same theorem as `forall_moduleFinite_cohomology_ringBase_of_epi_
 both occurrences of the cohomology in the `CategoryTheory.Functor.rightDerivedPlus` indexing. -/
 theorem forall_moduleFinitePlus_cohomology_ringBase_of_epi_biprodPow [IsNoetherianRing A]
     [IsProper f]
-    (hTcoh : ∀ d : ℕ, SheafOfModules.IsCoherent (T d))
+    (hTcoh : ∀ d : ℕ, Root.SheafOfModules.IsCoherent (T d))
     (hTfin : ∀ d n : ℕ, Module.Finite A
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
-        (((moduleGlobalSections X).rightDerivedPlus (n : ℤ)).obj (T d))))
-    (hgen : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
-      ∃ d r : ℕ, ∃ φ : (T d).biprodPow r ⟶ G, Epi φ) :
-    ∀ G : X.Modules, SheafOfModules.IsCoherent G → ∀ n : ℕ, Module.Finite A
+        (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections X) (n : ℤ))).obj (T d))))
+    (hgen : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
+      ∃ d r : ℕ, ∃ φ : (AlgebraicGeometry.Scheme.Modules.biprodPow (T d) r) ⟶ G, Epi φ) :
+    ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G → ∀ n : ℕ, Module.Finite A
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
-        (((moduleGlobalSections X).rightDerivedPlus (n : ℤ)).obj G)) := by
+        (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections X) (n : ℤ))).obj G)) := by
   intro G hG n
   refine (moduleFinitePlus_cohomology_ringBase_iff A f G n).2 ?_
   exact forall_moduleFinite_cohomology_ringBase_of_epi_biprodPow A f T hTcoh
@@ -360,14 +361,14 @@ theorem forall_moduleFinitePlus_cohomology_ringBase_of_epi_biprodPow [IsNoetheri
 (`ProperCohomologyFinite.moduleFinite_cohomology_ringBase_iff_isCoherent`), so the two tags are
 one obligation over an affine base and the family of twists discharges it. -/
 theorem forall_isCoherent_rightDerived_of_epi_biprodPow [IsNoetherianRing A] [IsProper f]
-    (hTcoh : ∀ d : ℕ, SheafOfModules.IsCoherent (T d))
+    (hTcoh : ∀ d : ℕ, Root.SheafOfModules.IsCoherent (T d))
     (hTfin : ∀ d n : ℕ, Module.Finite A
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
         (((moduleGlobalSections X).rightDerived n).obj (T d))))
-    (hgen : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
-      ∃ d r : ℕ, ∃ φ : (T d).biprodPow r ⟶ G, Epi φ) :
-    ∀ G : X.Modules, SheafOfModules.IsCoherent G →
-      ∀ n : ℕ, (((Scheme.Modules.pushforward f).rightDerived n).obj G).IsCoherent :=
+    (hgen : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
+      ∃ d r : ℕ, ∃ φ : (AlgebraicGeometry.Scheme.Modules.biprodPow (T d) r) ⟶ G, Epi φ) :
+    ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
+      ∀ n : ℕ, (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward f).rightDerived n).obj G)) :=
   forall_isCoherent_rightDerived_of_exists_epi A f
     fun G hG => exists_isCoherent_and_forall_moduleFinite_and_epi_of_epi_biprodPow
       A f T hTcoh hTfin G (hgen G hG)
@@ -379,14 +380,14 @@ theorem forall_isCoherent_rightDerived_of_epi_biprodPow [IsNoetherianRing A] [Is
 uses for the same pair of spellings, the elided prefix being
 `Stacks.AlgebraicGeometry`. -/
 theorem forall_isCoherent_rightDerivedPlus_of_epi_biprodPow [IsNoetherianRing A] [IsProper f]
-    (hTcoh : ∀ d : ℕ, SheafOfModules.IsCoherent (T d))
+    (hTcoh : ∀ d : ℕ, Root.SheafOfModules.IsCoherent (T d))
     (hTfin : ∀ d n : ℕ, Module.Finite A
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
         (((moduleGlobalSections X).rightDerived n).obj (T d))))
-    (hgen : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
-      ∃ d r : ℕ, ∃ φ : (T d).biprodPow r ⟶ G, Epi φ) :
-    ∀ G : X.Modules, SheafOfModules.IsCoherent G →
-      ∀ n : ℕ, (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj G).IsCoherent := by
+    (hgen : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
+      ∃ d r : ℕ, ∃ φ : (AlgebraicGeometry.Scheme.Modules.biprodPow (T d) r) ⟶ G, Epi φ) :
+    ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
+      ∀ n : ℕ, (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj G)) := by
   intro G hG n
   have := forall_isCoherent_rightDerived_of_epi_biprodPow A f T hTcoh hTfin hgen G hG n
   exact Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso
@@ -395,3 +396,4 @@ theorem forall_isCoherent_rightDerivedPlus_of_epi_biprodPow [IsNoetherianRing A]
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -55,15 +55,15 @@ variable {X : Scheme.{u}}
 point at which the structure sheaf has depth at least two. -/
 @[stacks 0EBI "part (1)"]
 theorem two_le_depth_stalk_of_isCoherent_of_isReflexive [IsLocallyNoetherian X]
-    (G : X.Modules) (hc : G.IsCoherent) (hr : IsReflexive G) (x : X)
+    (G : X.Modules) (hc : (Root.SheafOfModules.IsCoherent G)) (hr : IsReflexive G) (x : X)
     (hx : (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
       (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x)) :
     (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
       (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
       (TopCat.Presheaf.stalk (C := Ab.{u}) G.val.presheaf x) := by
-  have : G.IsCoherent := hc
+  have : (Root.SheafOfModules.IsCoherent G) := hc
   have : G.IsFinitePresentation := CoherentTFAE.isFinitePresentation_of_isCoherent' G
-  have : (dualSheaf G).IsCoherent := InternalHomLocalKernel.isCoherent_dualSheaf G hc
+  have : (Root.SheafOfModules.IsCoherent (dualSheaf G)) := InternalHomLocalKernel.isCoherent_dualSheaf G hc
   have : (dualSheaf G).IsFinitePresentation :=
     CoherentTFAE.isFinitePresentation_of_isCoherent' (dualSheaf G)
   have : G.IsFiniteType := StalkFiniteType.isFiniteType_of_isFinitePresentation G
@@ -83,8 +83,8 @@ theorem two_le_depth_stalk_of_isCoherent_of_isReflexive [IsLocallyNoetherian X]
 
 /-- On an integral locally Noetherian scheme, a coherent reflexive module has depth at least two
 at every point at which the structure sheaf has depth at least two. -/
-example {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
-    (F : X.Modules) [F.IsCoherent] (hF : IsReflexive F) (x : X)
+example {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (hF : IsReflexive F) (x : X)
     (hx : (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
       (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x)) :
     letI : Module (X.presheaf.stalk x)
@@ -94,7 +94,7 @@ example {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
     (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
       (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
       (TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf x) :=
-  two_le_depth_stalk_of_isCoherent_of_isReflexive F ‹F.IsCoherent› hF x hx
+  two_le_depth_stalk_of_isCoherent_of_isReflexive F ‹(Root.SheafOfModules.IsCoherent F)› hF x hx
 
 /-- On a locally Noetherian scheme `X`, every coherent reflexive module has depth at least two
 at every point where the structure sheaf does, in the form
@@ -107,10 +107,10 @@ open `U`, restriction to `U` is an equivalence of the coherent reflexive modules
 image as inverse. It takes as hypothesis `hpush`: direct image along `U.ι` preserves coherence
 and reflexivity. -/
 noncomputable def depthTwoExtension_of_pushforwardPreservation (X : Scheme.{u}) (U : X.Opens)
-    [IsIntegral X] [IsLocallyNoetherian X]
+    [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
     (hdepth : StructureDepthTwoOff X U)
-    (hpush : ∀ G : U.toScheme.Modules, G.IsCoherent → IsReflexive G →
-      ((Scheme.Modules.pushforward U.ι).obj G).IsCoherent ∧
+    (hpush : ∀ G : U.toScheme.Modules, (Root.SheafOfModules.IsCoherent G) → IsReflexive G →
+      (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward U.ι).obj G)) ∧
         IsReflexive ((Scheme.Modules.pushforward U.ι).obj G)) :
     ReflexiveExtensionGate.DepthTwoExtension X U :=
   depthTwoExtension_of_pushforward X U hdepth reflexiveDepthTwo hpush

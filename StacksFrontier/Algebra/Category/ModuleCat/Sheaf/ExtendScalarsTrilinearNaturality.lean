@@ -75,7 +75,7 @@ auxiliary of Tag 03EL and not a tagged statement of the source, exactly as for
 @[expose] public noncomputable section
 
 open CategoryTheory Limits AlgebraicGeometry MonoidalCategory CategoryTheory.Sheaf
-open AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
 open Stacks.Sheaves.ToposPullback
 
 universe w v u
@@ -94,40 +94,40 @@ omit [J.HasSheafCompose (forget RingCat.{w})] in
 /-- The value on a triple of local sections of a triple pairing composed with a morphism of
 sheaves of modules: apply the morphism to the value of the original pairing. -/
 lemma pairingApp₃_comp
-    (p : (moduleSheaf R A ⨯ moduleSheaf R B) ⨯ moduleSheaf R D ⟶ moduleSheaf R N)
-    (k : N ⟶ N') (U : Cᵒᵖ) (a : (sectionsFunctor J U).obj (moduleSheaf R A))
-    (b : (sectionsFunctor J U).obj (moduleSheaf R B))
-    (c : (sectionsFunctor J U).obj (moduleSheaf R D)) :
-    pairingApp₃ R (p ≫ (moduleSheafFunctor R).map k) U a b c =
-      (sectionsFunctor J U).map ((moduleSheafFunctor R).map k) (pairingApp₃ R p U a b c) :=
-  (sectionsFunctor J U).map_comp_apply p ((moduleSheafFunctor R).map k) _
+    (p : (CategoryTheory.Sheaf.moduleSheaf R A ⨯ CategoryTheory.Sheaf.moduleSheaf R B) ⨯ CategoryTheory.Sheaf.moduleSheaf R D ⟶ CategoryTheory.Sheaf.moduleSheaf R N)
+    (k : N ⟶ N') (U : Cᵒᵖ) (a : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.moduleSheaf R A))
+    (b : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.moduleSheaf R B))
+    (c : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.moduleSheaf R D)) :
+    pairingApp₃ R (p ≫ (CategoryTheory.Sheaf.moduleSheafFunctor R).map k) U a b c =
+      (CategoryTheory.Sheaf.sectionsFunctor J U).map ((CategoryTheory.Sheaf.moduleSheafFunctor R).map k) (pairingApp₃ R p U a b c) :=
+  (CategoryTheory.Sheaf.sectionsFunctor J U).map_comp_apply p ((CategoryTheory.Sheaf.moduleSheafFunctor R).map k) _
 
 /-- A trilinear pairing composed with a morphism of sheaves of modules is trilinear, because a
 morphism of sheaves of modules is additive and linear on sections. This is the action of
 `Trilin_O(A × B × D, -)` on morphisms, and the three-variable form of
 `Stacks.SheafOfModules.IsBilinearPairing.comp`. -/
 lemma IsTrilinearPairing.comp
-    {p : (moduleSheaf R A ⨯ moduleSheaf R B) ⨯ moduleSheaf R D ⟶ moduleSheaf R N}
+    {p : (CategoryTheory.Sheaf.moduleSheaf R A ⨯ CategoryTheory.Sheaf.moduleSheaf R B) ⨯ CategoryTheory.Sheaf.moduleSheaf R D ⟶ CategoryTheory.Sheaf.moduleSheaf R N}
     (hp : IsTrilinearPairing R p) (k : N ⟶ N') :
-    IsTrilinearPairing R (p ≫ (moduleSheafFunctor R).map k) where
+    IsTrilinearPairing R (p ≫ (CategoryTheory.Sheaf.moduleSheafFunctor R).map k) where
   add_left U a a' b c := by
     rw [pairingApp₃_comp, pairingApp₃_comp, pairingApp₃_comp, hp.add_left,
-      sectionsFunctor_map_moduleSheafFunctor_map_add]
+      CategoryTheory.Sheaf.sectionsFunctor_map_moduleSheafFunctor_map_add]
   add_mid U a b b' c := by
     rw [pairingApp₃_comp, pairingApp₃_comp, pairingApp₃_comp, hp.add_mid,
-      sectionsFunctor_map_moduleSheafFunctor_map_add]
+      CategoryTheory.Sheaf.sectionsFunctor_map_moduleSheafFunctor_map_add]
   add_right U a b c c' := by
     rw [pairingApp₃_comp, pairingApp₃_comp, pairingApp₃_comp, hp.add_right,
-      sectionsFunctor_map_moduleSheafFunctor_map_add]
+      CategoryTheory.Sheaf.sectionsFunctor_map_moduleSheafFunctor_map_add]
   smul_left U r a b c := by
     rw [pairingApp₃_comp, pairingApp₃_comp, hp.smul_left,
-      sectionsFunctor_map_moduleSheafFunctor_map_smul]
+      CategoryTheory.Sheaf.sectionsFunctor_map_moduleSheafFunctor_map_smul]
   smul_mid U r a b c := by
     rw [pairingApp₃_comp, pairingApp₃_comp, hp.smul_mid,
-      sectionsFunctor_map_moduleSheafFunctor_map_smul]
+      CategoryTheory.Sheaf.sectionsFunctor_map_moduleSheafFunctor_map_smul]
   smul_right U r a b c := by
     rw [pairingApp₃_comp, pairingApp₃_comp, hp.smul_right,
-      sectionsFunctor_map_moduleSheafFunctor_map_smul]
+      CategoryTheory.Sheaf.sectionsFunctor_map_moduleSheafFunctor_map_smul]
 
 end Comp
 
@@ -145,8 +145,8 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 natural in the sheaf of values. The three-variable form of
 `Stacks.SheafOfModules.tensorHomOfPairing_comp`. -/
 lemma tensorHomOfPairing₃_comp
-    {p : (moduleSheaf (commRingSheaf J O hO) A ⨯ moduleSheaf (commRingSheaf J O hO) B) ⨯
-      moduleSheaf (commRingSheaf J O hO) D ⟶ moduleSheaf (commRingSheaf J O hO) N}
+    {p : (CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) A ⨯ CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) B) ⨯
+      CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) D ⟶ CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) N}
     (hp : IsTrilinearPairing (commRingSheaf J O hO) p) (k : N ⟶ N') :
     tensorHomOfPairing₃ (hp.comp k) = tensorHomOfPairing₃ hp ≫ k.val := by
   refine PresheafOfModules.hom_ext fun U ↦ ?_
@@ -156,12 +156,12 @@ lemma tensorHomOfPairing₃_comp
 /-- **The universal property of the double objectwise tensor product is natural in the sheaf of
 values.** -/
 lemma trilinearEquivPresheafTensorHom_naturality
-    (p : { p : (moduleSheaf (commRingSheaf J O hO) A ⨯
-        moduleSheaf (commRingSheaf J O hO) B) ⨯ moduleSheaf (commRingSheaf J O hO) D ⟶
-          moduleSheaf (commRingSheaf J O hO) N //
+    (p : { p : (CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) A ⨯
+        CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) B) ⨯ CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) D ⟶
+          CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) N //
       IsTrilinearPairing (commRingSheaf J O hO) p }) (k : N ⟶ N') :
     trilinearEquivPresheafTensorHom
-        ⟨p.val ≫ (moduleSheafFunctor (commRingSheaf J O hO)).map k, p.property.comp k⟩ =
+        ⟨p.val ≫ (CategoryTheory.Sheaf.moduleSheafFunctor (commRingSheaf J O hO)).map k, p.property.comp k⟩ =
       trilinearEquivPresheafTensorHom p ≫ k.val :=
   tensorHomOfPairing₃_comp p.property k
 
@@ -224,11 +224,11 @@ lemma doubleTensorSheafHomEquivPresheafTensorHom_symm_naturality
 values.** The three-variable form of
 `Stacks.SheafOfModules.bilinearEquivTensorSheafHom_naturality`. -/
 lemma trilinearEquivTensorSheafHom_naturality
-    (p : { p : (moduleSheaf (commRingSheaf J A hA) F ⨯ moduleSheaf (commRingSheaf J A hA) G) ⨯
-        moduleSheaf (commRingSheaf J A hA) H ⟶ moduleSheaf (commRingSheaf J A hA) N //
+    (p : { p : (CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A hA) F ⨯ CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A hA) G) ⨯
+        CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A hA) H ⟶ CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A hA) N //
       IsTrilinearPairing (commRingSheaf J A hA) p }) (k : N ⟶ N') :
     trilinearEquivTensorSheafHom (A := A) (hA := hA)
-        ⟨p.val ≫ (moduleSheafFunctor (commRingSheaf J A hA)).map k, p.property.comp k⟩ =
+        ⟨p.val ≫ (CategoryTheory.Sheaf.moduleSheafFunctor (commRingSheaf J A hA)).map k, p.property.comp k⟩ =
       trilinearEquivTensorSheafHom (A := A) (hA := hA) p ≫ k :=
   (congrArg (fun t ↦ (doubleTensorSheafHomEquivPresheafTensorHom (A := A) (hA := hA)
         (F := F) (G := G) (H := H) (N := N')).symm t)
@@ -248,13 +248,13 @@ lemma trilinearEquivTensorSheafHom_symm_naturality
         (N := N')).symm (t ≫ k) =
       ⟨((trilinearEquivTensorSheafHom (A := A) (hA := hA) (F := F) (G := G) (H := H)
           (N := N)).symm t).val ≫
-          (moduleSheafFunctor (commRingSheaf J A hA)).map k,
+          (CategoryTheory.Sheaf.moduleSheafFunctor (commRingSheaf J A hA)).map k,
         ((trilinearEquivTensorSheafHom (A := A) (hA := hA)
           (F := F) (G := G) (H := H) (N := N)).symm t).property.comp k⟩ := by
   exact symm_apply_comp_of_apply_comp
     (trilinearEquivTensorSheafHom (A := A) (hA := hA) (F := F) (G := G) (H := H) (N := N))
     (trilinearEquivTensorSheafHom (A := A) (hA := hA) (F := F) (G := G) (H := H) (N := N'))
-    (fun x ↦ ⟨x.val ≫ (moduleSheafFunctor (commRingSheaf J A hA)).map k, x.property.comp k⟩) (· ≫ k)
+    (fun x ↦ ⟨x.val ≫ (CategoryTheory.Sheaf.moduleSheafFunctor (commRingSheaf J A hA)).map k, x.property.comp k⟩) (· ≫ k)
     (fun u ↦ trilinearEquivTensorSheafHom_naturality u k) t
 
 end TensorSheaf
@@ -286,17 +286,17 @@ equal. -/
 lemma extendScalarsTrilinearEquiv_naturality
     (F G H : SheafOfModules.{w} (commRingSheaf J A₁ h₁))
     {N N' : SheafOfModules.{w} (commRingSheaf J A₂ h₂)} (k : N ⟶ N')
-    (q : { q : (moduleSheaf (commRingSheaf J A₁ h₁) F ⨯
-        moduleSheaf (commRingSheaf J A₁ h₁) G) ⨯ moduleSheaf (commRingSheaf J A₁ h₁) H ⟶
-          moduleSheaf (commRingSheaf J A₁ h₁)
+    (q : { q : (CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A₁ h₁) F ⨯
+        CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A₁ h₁) G) ⨯ CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A₁ h₁) H ⟶
+          CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A₁ h₁)
             ((SheafOfModules.restrictScalars (commRingSheafMap J θ h₁ h₂)).obj N) //
       IsTrilinearPairing (commRingSheaf J A₁ h₁) q }) :
     extendScalarsTrilinearEquiv θ h₁ h₂ F G H N'
-        ⟨q.val ≫ (moduleSheafFunctor (commRingSheaf J A₁ h₁)).map
+        ⟨q.val ≫ (CategoryTheory.Sheaf.moduleSheafFunctor (commRingSheaf J A₁ h₁)).map
             ((SheafOfModules.restrictScalars (commRingSheafMap J θ h₁ h₂)).map k),
           q.property.comp _⟩ =
       ⟨(extendScalarsTrilinearEquiv θ h₁ h₂ F G H N q).val ≫
-          (moduleSheafFunctor (commRingSheaf J A₂ h₂)).map k,
+          (CategoryTheory.Sheaf.moduleSheafFunctor (commRingSheaf J A₂ h₂)).map k,
         (extendScalarsTrilinearEquiv θ h₁ h₂ F G H N q).property.comp k⟩ :=
   (congrArg (fun t ↦ (trilinearEquivTensorSheafHom (A := A₂) (hA := h₂)
         (F := (extendScalars J θ h₁ h₂).obj F) (G := (extendScalars J θ h₁ h₂).obj G)

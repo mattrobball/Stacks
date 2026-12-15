@@ -40,7 +40,8 @@ morphisms between them attached to morphisms of lifts.
 * [Stacks Project, Tag 0D4F](https://stacks.math.columbia.edu/tag/0D4F)
 -/
 
-open CategoryTheory AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.ProjectiveDeformation.PolarizedFamily (AdmissibleDeformation)
 
 universe u
@@ -471,3 +472,4 @@ theorem liftAlgebraHom_comp_toSpecialFiber (f : V ⟶ W) (yV : LiftFiber B hS hT
 end AlgebraicGeometry.PolarizedDeformation
 
 end
+end Stacks

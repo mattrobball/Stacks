@@ -150,13 +150,13 @@ irreducible closed subsets, and each curve inside `T`, being irreducible, lies i
 and therefore equals it by
 `Stacks.ResolutionOfSurfaces.eq_of_not_finite_of_subset_of_ne_univ`. -/
 public theorem finite_fibreCurves {A B : Scheme.{u}} (hA : IsIntegralRegularSurface A)
-    (hB : IsIntegralRegularSurface B) (g : B ⟶ A) (hp : IsProper g) (hb : IsBirational g) :
+    (hB : IsIntegralRegularSurface B) (g : B ⟶ A) (hp : IsProper g) (hb : AlgebraicGeometry.IsBirational g) :
     (fibreCurves g).Finite := by
   have hAnoe := hA.isNoetherian
   have hAint := hA.isIntegral
   have hBint := hB.isIntegral
   have hBnoe := hB.isNoetherian
-  have hAnormal : IsNormal A := isNormal_of_isRegular A hA.isRegular
+  have hAnormal : AlgebraicGeometry.IsNormal A := AlgebraicGeometry.isNormal_of_isRegular A hA.isRegular
   obtain ⟨U, hUiso, -, -, -, hUgen⟩ :=
     exists_finite_exceptional_set g hb (le_of_eq hA.topologicalKrullDim_eq)
   have hUne : ((U : Set A)).Nonempty := by
@@ -204,33 +204,33 @@ isomorphism away from its centre — so the blowup would be an isomorphism, its 
 an effective Cartier divisor, and part (2) of [Stacks, Tag 0BCN] would give the local ring at the
 point dimension one. -/
 public theorem not_finite_preimage_singleton_blowUpToBase_vanishingIdeal {A : Scheme.{u}}
-    [AlgebraicGeometry.IsNoetherian A] [AlgebraicGeometry.IsIntegral A] [IsNormal A]
+    [AlgebraicGeometry.IsNoetherian A] [AlgebraicGeometry.IsIntegral A] [AlgebraicGeometry.IsNormal A]
     (hdim : topologicalKrullDim A = 2) {a : A} (ha : IsClosed ({a} : Set A))
     (hstalk : ringKrullDim (A.presheaf.stalk a) = 2) :
-    ¬ ((blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))) ⁻¹' {a} :
-      Set (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A)))).Finite := by
+    ¬ ((AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))) ⁻¹' {a} :
+      Set (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A)))).Finite := by
   intro hfin
   set M : A.IdealSheafData :=
     Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A) with hM
   have hMbot : M ≠ ⊥ := vanishingIdeal_singleton_ne_bot hdim a ha
-  have hBint : AlgebraicGeometry.IsIntegral (blowUp M) := isIntegral_blowUp M hMbot
+  have hBint : AlgebraicGeometry.IsIntegral (AlgebraicGeometry.blowUp M) := AlgebraicGeometry.isIntegral_blowUp M hMbot
   have hLN : IsLocallyNoetherian A := AlgebraicGeometry.IsNoetherian.toIsLocallyNoetherian
-  have hbir : IsBirational (blowUpToBase M) := isBirational_blowUpToBase M hMbot
+  have hbir : AlgebraicGeometry.IsBirational (AlgebraicGeometry.blowUpToBase M) := AlgebraicGeometry.isBirational_blowUpToBase M hMbot
   have hsupp : (M.support : Set A) = {a} := by
     rw [hM, Scheme.IdealSheafData.coe_support_vanishingIdeal]
     rfl
-  have hall : ∀ x : A, ((blowUpToBase M) ⁻¹' {x}).Finite := by
+  have hall : ∀ x : A, ((AlgebraicGeometry.blowUpToBase M) ⁻¹' {x}).Finite := by
     intro x
     by_cases hxa : x = a
     · subst hxa
       exact hfin
-    · refine finite_fiber_of_isIso_restrict (blowUpToBase M) M.support.compl inferInstance ?_
+    · refine finite_fiber_of_isIso_restrict (AlgebraicGeometry.blowUpToBase M) M.support.compl inferInstance ?_
       change x ∈ ((M.support : Set A)ᶜ)
       rw [hsupp]
       simpa using hxa
-  have hiso : IsIso (blowUpToBase M) := isIso_of_finite_fibres (blowUpToBase M) hbir hall
+  have hiso : IsIso (AlgebraicGeometry.blowUpToBase M) := isIso_of_finite_fibres (AlgebraicGeometry.blowUpToBase M) hbir hall
   have hcart : Stacks.Divisors.IsEffectiveCartierDivisor M :=
-    isEffectiveCartierDivisor_of_isIso_blowUpToBase M
+    AlgebraicGeometry.isEffectiveCartierDivisor_of_isIso_blowUpToBase M
   have hmem : a ∈ Set.range M.subschemeι := by
     rw [M.range_subschemeι, hsupp]
     rfl
@@ -246,7 +246,7 @@ public theorem not_finite_preimage_singleton_blowUpToBase_vanishingIdeal {A : Sc
     refine ⟨⟨Set.univ, huniv ▸ isIrreducible_singleton, fun s hs _ => Set.subset_univ s⟩, ?_⟩
     change closure ({ξ} : Set M.subscheme) = Set.univ
     rw [huniv, closure_univ]
-  have h1 := ringKrullDim_stalk_eq_one_of_isEffectiveCartierDivisor M hcart ξ hcomp
+  have h1 := AlgebraicGeometry.ringKrullDim_stalk_eq_one_of_isEffectiveCartierDivisor M hcart ξ hcomp
   rw [hξ, hstalk] at h1
   norm_num at h1
 
@@ -271,20 +271,20 @@ because this file reaches the private lemmas of `DominateByNormalizedBlowUps/Bas
 `FactorizationBirationalMapsDimTwo.lean` would do — makes those private names invisible here. -/
 public theorem fibreCurveCount_lt_of_comp_eq_blowUpToBase_vanishingIdeal {A B : Scheme.{u}}
     (g : B ⟶ A) (hA : IsIntegralRegularSurface A) (hB : IsIntegralRegularSurface B)
-    (hp : IsProper g) (hb : IsBirational g) {a : A} (ha : IsClosed ({a} : Set A))
+    (hp : IsProper g) (hb : AlgebraicGeometry.IsBirational g) {a : A} (ha : IsClosed ({a} : Set A))
     (hstalk : ringKrullDim (A.presheaf.stalk a) = 2)
     (hA' : IsIntegralRegularSurface
-      (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))))
-    (ψ : B ⟶ blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A)))
-    (hpψ : IsProper ψ) (hbψ : IsBirational ψ)
-    (hψ : ψ ≫ blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A)) = g) :
-    fibreCurveCount (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))) B ψ <
+      (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))))
+    (ψ : B ⟶ AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A)))
+    (hpψ : IsProper ψ) (hbψ : AlgebraicGeometry.IsBirational ψ)
+    (hψ : ψ ≫ AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A)) = g) :
+    fibreCurveCount (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))) B ψ <
       fibreCurveCount A B g := by
   have hAnoe := hA.isNoetherian
   have hAint := hA.isIntegral
   have hBint := hB.isIntegral
   have hBnoe := hB.isNoetherian
-  have hAnormal : IsNormal A := isNormal_of_isRegular A hA.isRegular
+  have hAnormal : AlgebraicGeometry.IsNormal A := AlgebraicGeometry.isNormal_of_isRegular A hA.isRegular
   -- the instances that make `ψ` surjective (used in `himg`)
   have hA'int := hA'.isIntegral
   have hA'noe := hA'.isNoetherian
@@ -295,12 +295,12 @@ public theorem fibreCurveCount_lt_of_comp_eq_blowUpToBase_vanishingIdeal {A B : 
     not_finite_preimage_singleton_blowUpToBase_vanishingIdeal hA.topologicalKrullDim_eq ha hstalk
   -- `ψ` carries the fibre of `g` over `a` onto it
   have hpre : (g ⁻¹' {a} : Set B) = ψ ⁻¹'
-      ((blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))) ⁻¹' {a}) := by
+      ((AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))) ⁻¹' {a}) := by
     ext c
     simp [← hψ]
   have himg : ψ '' (g ⁻¹' {a}) =
-      ((blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))) ⁻¹' {a} :
-        Set (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A)))) := by
+      ((AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))) ⁻¹' {a} :
+        Set (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A)))) := by
     rw [hpre, Set.image_preimage_eq _ ψ.surjective]
   -- decompose the fibre of `g` over `a`
   obtain ⟨S, hSfin, hScl, hSirr, hSU⟩ :=

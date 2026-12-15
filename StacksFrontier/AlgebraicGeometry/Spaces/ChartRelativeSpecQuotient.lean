@@ -90,13 +90,15 @@ below hold under exactly the hypotheses of Stacks 02WW.
 * [Stacks Project, Tag 0822](https://stacks.math.columbia.edu/tag/0822)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Naturality of the restricted functor of points -/
 
@@ -105,7 +107,7 @@ namespace AlgebraicGeometry.Space
 `AlgebraicGeometry.Space.pointsYonedaIso_inv_comp_whiskerLeft` at a morphism which is itself an
 image, written in the direction the universal property of a quotient sheaf consumes. -/
 theorem whiskerLeft_yoneda_map_comp_pointsYonedaIso_hom {C : Type v} [Category.{u} C]
-    {S : Scheme.{u}} (F : C ⥤ Over S) [F.Full] [F.Faithful] {V W : C} (g : V ⟶ W) :
+    {S : AlgebraicGeometry.Scheme.{u}} (F : C ⥤ Over S) [F.Full] [F.Faithful] {V W : C} (g : V ⟶ W) :
     F.op.whiskerLeft (yoneda.map (F.map g)) ≫ (pointsYonedaIso F W).hom =
       (pointsYonedaIso F V).hom ≫ yoneda.map g := by
   have h := pointsYonedaIso_inv_comp_whiskerLeft F (F.map g)
@@ -116,7 +118,7 @@ theorem whiskerLeft_yoneda_map_comp_pointsYonedaIso_hom {C : Type v} [Category.{
 
 section ToSpace
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (A : AlgebraSheaf.{u, u} B S hS X.obj X.property)
     (hA : A.IsQuasicoherent)
 
@@ -150,7 +152,7 @@ end ToSpace
 
 section Quotient
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (A : AlgebraSheaf.{u, u} B S hS X.obj X.property)
     (hA : A.IsQuasicoherent) {V' V₂ : SmallEtale B S hS X.obj} (pr₁ pr₂ : V' ⟶ V₂)
     (hsq : IsPullback (yoneda.map ((SmallEtale.toOver B S hS X.obj).map pr₁))
@@ -274,3 +276,4 @@ end Quotient
 end AlgebraicGeometry.Space
 
 end
+end Stacks

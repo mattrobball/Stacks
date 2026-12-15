@@ -81,11 +81,12 @@ that the already-available values of the structural maps on the standard generat
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace Koszul
 
 universe u
 
-open scoped ExteriorAlgebra TensorProduct
+open scoped _root_.ExteriorAlgebra TensorProduct
 
 open DifferentialGradedAlgebra DividedPowers.TateResolution
 
@@ -384,3 +385,4 @@ theorem comparisonToTensor_comp_koszulToComparisonX (f : R) {N n t : ℕ} (h : t
 end Restrictions
 
 end Koszul
+end Stacks

@@ -38,17 +38,20 @@ directly: 1-morphisms are based functors preserving strongly cartesian morphisms
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Bicategory
+open _root_.CategoryTheory.Bicategory
 
 universe v₁ v₂ u₁ u₂
 
-variable {𝒮 : Type u₁} [Category.{v₁} 𝒮]
+variable {𝒮 : Type u₁} [CategoryTheory.Category.{v₁} 𝒮]
 
 namespace BasedFunctor
+open scoped _root_.CategoryTheory.BasedFunctor
 
-variable {𝒳 𝒴 𝒵 : BasedCategory.{v₂, u₂} 𝒮}
+variable {𝒳 𝒴 𝒵 : CategoryTheory.BasedCategory.{v₂, u₂} 𝒮}
 
 /-- A based functor `G : 𝒳 ⥤ᵇ 𝒴` *preserves strongly cartesian morphisms* if it carries every
 strongly cartesian morphism of `𝒳` over a morphism `f` of the base to a strongly cartesian
@@ -58,15 +61,15 @@ def PreservesStronglyCartesian (G : 𝒳 ⥤ᵇ 𝒴) : Prop :=
     𝒳.p.IsStronglyCartesian f φ → 𝒴.p.IsStronglyCartesian f (G.map φ)
 
 /-- The identity based functor preserves strongly cartesian morphisms. -/
-lemma preservesStronglyCartesian_id : (BasedFunctor.id 𝒳).PreservesStronglyCartesian :=
+lemma preservesStronglyCartesian_id : (BasedFunctor.PreservesStronglyCartesian (CategoryTheory.BasedFunctor.id 𝒳)) :=
   fun _ _ _ _ _ _ h ↦ h
 
 /-- A composition of based functors preserving strongly cartesian morphisms preserves strongly
 cartesian morphisms. -/
 @[sga "1 VI 5.3" "(iii)"]
 lemma PreservesStronglyCartesian.comp {G : 𝒳 ⥤ᵇ 𝒴} {H : 𝒴 ⥤ᵇ 𝒵}
-    (hG : G.PreservesStronglyCartesian) (hH : H.PreservesStronglyCartesian) :
-    (BasedFunctor.comp G H).PreservesStronglyCartesian :=
+    (hG : (BasedFunctor.PreservesStronglyCartesian G)) (hH : (BasedFunctor.PreservesStronglyCartesian H)) :
+    (BasedFunctor.PreservesStronglyCartesian (CategoryTheory.BasedFunctor.comp G H)) :=
   fun _ _ _ _ f φ h ↦ hH f _ (hG f φ h)
 
 end BasedFunctor
@@ -82,11 +85,11 @@ end BasedFunctor
 
 The hom-category `𝒳 ⟶ 𝒴` is the source's `Mor_{Fib/𝒮}(𝒳, 𝒴)`. -/
 @[stacks 02XP]
-structure CatFibered (𝒮 : Type u₁) [Category.{v₁} 𝒮] where
+structure CatFibered (𝒮 : Type u₁) [CategoryTheory.Category.{v₁} 𝒮] where
   /-- Bundle a category over `𝒮` with a proof that its structure functor is a fibred category. -/
   ofBasedCategory ::
   /-- The underlying category over `𝒮`. -/
-  toBasedCategory : BasedCategory.{v₂, u₂} 𝒮
+  toBasedCategory : CategoryTheory.BasedCategory.{v₂, u₂} 𝒮
   /-- The structure functor of the underlying category over `𝒮` is a fibred category. -/
   toBasedCategory_isFibered : toBasedCategory.p.IsFibered
 
@@ -94,11 +97,11 @@ namespace CatFibered
 
 /-- A category over `𝒮` whose structure functor is a fibred category, viewed as an object of the
 2-category of fibred categories over `𝒮`. -/
-abbrev mk (𝒳 : BasedCategory.{v₂, u₂} 𝒮) (h : 𝒳.p.IsFibered) : CatFibered.{v₁, v₂, u₁, u₂} 𝒮 :=
+abbrev mk (𝒳 : CategoryTheory.BasedCategory.{v₂, u₂} 𝒮) (h : 𝒳.p.IsFibered) : CatFibered.{v₁, v₂, u₁, u₂} 𝒮 :=
   ⟨𝒳, h⟩
 
 /-- The category over `𝒮` underlying an object of the 2-category of fibred categories over `𝒮`. -/
-abbrev val (𝒳 : CatFibered.{v₁, v₂, u₁, u₂} 𝒮) : BasedCategory.{v₂, u₂} 𝒮 := 𝒳.toBasedCategory
+abbrev val (𝒳 : CatFibered.{v₁, v₂, u₁, u₂} 𝒮) : CategoryTheory.BasedCategory.{v₂, u₂} 𝒮 := 𝒳.toBasedCategory
 
 /-- The structure functor of an object of the 2-category of fibred categories over `𝒮` is a
 fibred category. -/
@@ -112,15 +115,15 @@ structure Hom (𝒳 𝒴 : CatFibered.{v₁, v₂, u₁, u₂} 𝒮) where
   /-- The underlying functor over `𝒮`. -/
   hom : 𝒳.val ⥤ᵇ 𝒴.val
   /-- The underlying functor preserves strongly cartesian morphisms. -/
-  preservesStronglyCartesian : hom.PreservesStronglyCartesian
+  preservesStronglyCartesian : (BasedFunctor.PreservesStronglyCartesian hom)
 
 /-- Composition of 1-morphisms is composition of the underlying functors over `𝒮`, and the
 identity 1-morphism is the identity functor. -/
 @[simps id_hom comp_hom]
-instance categoryStruct : CategoryStruct (CatFibered.{v₁, v₂, u₁, u₂} 𝒮) where
+instance categoryStruct : CategoryTheory.CategoryStruct (CatFibered.{v₁, v₂, u₁, u₂} 𝒮) where
   Hom 𝒳 𝒴 := Hom 𝒳 𝒴
-  id 𝒳 := ⟨BasedFunctor.id 𝒳.val, BasedFunctor.preservesStronglyCartesian_id⟩
-  comp u v := ⟨BasedFunctor.comp u.hom v.hom,
+  id 𝒳 := ⟨CategoryTheory.BasedFunctor.id 𝒳.val, BasedFunctor.preservesStronglyCartesian_id⟩
+  comp u v := ⟨CategoryTheory.BasedFunctor.comp u.hom v.hom,
       u.preservesStronglyCartesian.comp v.preservesStronglyCartesian⟩
 
 /-- Extensionality for 1-morphisms: a 1-morphism is determined by its underlying functor over
@@ -143,7 +146,7 @@ structure Hom₂ (f g : 𝒳 ⟶ 𝒴) where
 objects are the 1-morphisms and its morphisms are the 2-morphisms, composed as in the 2-category
 of categories over `𝒮`. -/
 @[simps!]
-instance Hom.category (𝒳 𝒴 : CatFibered.{v₁, v₂, u₁, u₂} 𝒮) : Category (𝒳 ⟶ 𝒴) where
+instance Hom.category (𝒳 𝒴 : CatFibered.{v₁, v₂, u₁, u₂} 𝒮) : CategoryTheory.Category (𝒳 ⟶ 𝒴) where
   Hom f g := Hom₂ f g
   id f := ⟨𝟙 f.hom⟩
   comp u v := ⟨u.hom ≫ v.hom⟩
@@ -169,23 +172,23 @@ variable {𝒵 : CatFibered.{v₁, v₂, u₁, u₂} 𝒮}
 /-- Left whiskering in the 2-category of fibred categories over `𝒮`, taken over from the
 2-category of categories over `𝒮`. -/
 def whiskerLeft (F : 𝒳 ⟶ 𝒴) {G H : 𝒴 ⟶ 𝒵} (η : G ⟶ H) : F ≫ G ⟶ F ≫ H :=
-  Hom₂.mk (BasedCategory.whiskerLeft F.hom η.hom)
+  Hom₂.mk (CategoryTheory.BasedCategory.whiskerLeft F.hom η.hom)
 
 /-- The 2-morphism of the 2-category of categories over `𝒮` underlying a left whiskering. -/
 @[simp]
 lemma whiskerLeft_hom (F : 𝒳 ⟶ 𝒴) {G H : 𝒴 ⟶ 𝒵} (η : G ⟶ H) :
-    (whiskerLeft F η).hom = BasedCategory.whiskerLeft F.hom η.hom :=
+    (whiskerLeft F η).hom = CategoryTheory.BasedCategory.whiskerLeft F.hom η.hom :=
   rfl
 
 /-- Right whiskering in the 2-category of fibred categories over `𝒮`, taken over from the
 2-category of categories over `𝒮`. -/
 def whiskerRight {F G : 𝒳 ⟶ 𝒴} (η : F ⟶ G) (H : 𝒴 ⟶ 𝒵) : F ≫ H ⟶ G ≫ H :=
-  Hom₂.mk (BasedCategory.whiskerRight η.hom H.hom)
+  Hom₂.mk (CategoryTheory.BasedCategory.whiskerRight η.hom H.hom)
 
 /-- The 2-morphism of the 2-category of categories over `𝒮` underlying a right whiskering. -/
 @[simp]
 lemma whiskerRight_hom {F G : 𝒳 ⟶ 𝒴} (η : F ⟶ G) (H : 𝒴 ⟶ 𝒵) :
-    (whiskerRight η H).hom = BasedCategory.whiskerRight η.hom H.hom :=
+    (whiskerRight η H).hom = CategoryTheory.BasedCategory.whiskerRight η.hom H.hom :=
   rfl
 
 end Whiskering
@@ -193,54 +196,54 @@ end Whiskering
 /-- The 2-category of fibred categories over `𝒮` (Stacks 02XP), with all of its structural data
 taken over from the 2-category `BasedCategory 𝒮` of categories over `𝒮`. Since the latter is
 strict, the associator and the unitors are identities. -/
-instance bicategory : Bicategory (CatFibered.{v₁, v₂, u₁, u₂} 𝒮) where
+instance bicategory : CategoryTheory.Bicategory (CatFibered.{v₁, v₂, u₁, u₂} 𝒮) where
   whiskerLeft := fun {_ _ _} F {_ _} η ↦ CatFibered.whiskerLeft F η
   whiskerRight := fun {_ _ _} {_ _} η H ↦ CatFibered.whiskerRight η H
-  associator _ _ _ := isoMk (Iso.refl _)
-  leftUnitor _ := isoMk (Iso.refl _)
-  rightUnitor _ := isoMk (Iso.refl _)
+  associator _ _ _ := isoMk (CategoryTheory.Iso.refl _)
+  leftUnitor _ := isoMk (CategoryTheory.Iso.refl _)
+  rightUnitor _ := isoMk (CategoryTheory.Iso.refl _)
   whiskerLeft_id := by
     intro a b c F G
-    exact hom₂_ext (Bicategory.whiskerLeft_id (B := BasedCategory.{v₂, u₂} 𝒮) F.hom G.hom)
+    exact hom₂_ext (whiskerLeft_id (B := CategoryTheory.BasedCategory.{v₂, u₂} 𝒮) F.hom G.hom)
   whiskerLeft_comp := by
     intro a b c F G H I η θ
-    exact hom₂_ext (Bicategory.whiskerLeft_comp (B := BasedCategory.{v₂, u₂} 𝒮)
+    exact hom₂_ext (whiskerLeft_comp (B := CategoryTheory.BasedCategory.{v₂, u₂} 𝒮)
       F.hom (Hom₂.hom η) (Hom₂.hom θ))
   id_whiskerLeft := by
     intro a b F G η
-    exact hom₂_ext (Bicategory.id_whiskerLeft (B := BasedCategory.{v₂, u₂} 𝒮) (Hom₂.hom η))
+    exact hom₂_ext (id_whiskerLeft (B := CategoryTheory.BasedCategory.{v₂, u₂} 𝒮) (Hom₂.hom η))
   comp_whiskerLeft := by
     intro a b c d F G H H' η
-    exact hom₂_ext (Bicategory.comp_whiskerLeft (B := BasedCategory.{v₂, u₂} 𝒮)
+    exact hom₂_ext (comp_whiskerLeft (B := CategoryTheory.BasedCategory.{v₂, u₂} 𝒮)
       F.hom G.hom (Hom₂.hom η))
   id_whiskerRight := by
     intro a b c F G
-    exact hom₂_ext (Bicategory.id_whiskerRight (B := BasedCategory.{v₂, u₂} 𝒮) F.hom G.hom)
+    exact hom₂_ext (id_whiskerRight (B := CategoryTheory.BasedCategory.{v₂, u₂} 𝒮) F.hom G.hom)
   comp_whiskerRight := by
     intro a b c F G H η θ I
-    exact hom₂_ext (Bicategory.comp_whiskerRight (B := BasedCategory.{v₂, u₂} 𝒮)
+    exact hom₂_ext (comp_whiskerRight (B := CategoryTheory.BasedCategory.{v₂, u₂} 𝒮)
       (Hom₂.hom η) (Hom₂.hom θ) I.hom)
   whiskerRight_id := by
     intro a b F G η
-    exact hom₂_ext (Bicategory.whiskerRight_id (B := BasedCategory.{v₂, u₂} 𝒮) (Hom₂.hom η))
+    exact hom₂_ext (whiskerRight_id (B := CategoryTheory.BasedCategory.{v₂, u₂} 𝒮) (Hom₂.hom η))
   whiskerRight_comp := by
     intro a b c d F F' η G H
-    exact hom₂_ext (Bicategory.whiskerRight_comp (B := BasedCategory.{v₂, u₂} 𝒮)
+    exact hom₂_ext (whiskerRight_comp (B := CategoryTheory.BasedCategory.{v₂, u₂} 𝒮)
       (Hom₂.hom η) G.hom H.hom)
   whisker_assoc := by
     intro a b c d F G G' η H
-    exact hom₂_ext (Bicategory.whisker_assoc (B := BasedCategory.{v₂, u₂} 𝒮)
+    exact hom₂_ext (whisker_assoc (B := CategoryTheory.BasedCategory.{v₂, u₂} 𝒮)
       F.hom (Hom₂.hom η) H.hom)
   whisker_exchange := by
     intro a b c F G H I η θ
-    exact hom₂_ext (Bicategory.whisker_exchange (B := BasedCategory.{v₂, u₂} 𝒮)
+    exact hom₂_ext (whisker_exchange (B := CategoryTheory.BasedCategory.{v₂, u₂} 𝒮)
       (Hom₂.hom η) (Hom₂.hom θ))
   pentagon := by
     intro a b c d e F G H I
-    exact hom₂_ext (Bicategory.pentagon (B := BasedCategory.{v₂, u₂} 𝒮) F.hom G.hom H.hom I.hom)
+    exact hom₂_ext (pentagon (B := CategoryTheory.BasedCategory.{v₂, u₂} 𝒮) F.hom G.hom H.hom I.hom)
   triangle := by
     intro a b c F G
-    exact hom₂_ext (Bicategory.triangle (B := BasedCategory.{v₂, u₂} 𝒮) F.hom G.hom)
+    exact hom₂_ext (triangle (B := CategoryTheory.BasedCategory.{v₂, u₂} 𝒮) F.hom G.hom)
 
 /-- The 2-category of fibred categories over `𝒮` is strict, as the 2-category of categories over
 `𝒮` is. -/
@@ -262,7 +265,7 @@ lemma homFunctor_comp_p (G : 𝒳 ⟶ 𝒴) : homFunctor G ⋙ 𝒴.val.p = 𝒳
 /-- A 2-morphism `G ⟶ H` is precisely a morphism of the underlying functors all of whose
 components lie over an identity of `𝒮`, i.e. a `BasedNatTrans` between the underlying based
 functors. -/
-def homEquivBasedNatTrans (G H : 𝒳 ⟶ 𝒴) : (G ⟶ H) ≃ BasedNatTrans G.hom H.hom where
+def homEquivBasedNatTrans (G H : 𝒳 ⟶ 𝒴) : (G ⟶ H) ≃ CategoryTheory.BasedNatTrans G.hom H.hom where
   toFun t := t.hom
   invFun t := Hom₂.mk t
   left_inv _ := rfl
@@ -276,3 +279,4 @@ lemma isHomLift_app {G H : 𝒳 ⟶ 𝒴} (t : G ⟶ H) (x : 𝒳.val.obj) :
 end CatFibered
 
 end CategoryTheory
+end Stacks

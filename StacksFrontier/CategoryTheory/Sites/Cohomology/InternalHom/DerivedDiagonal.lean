@@ -137,9 +137,10 @@ see the implementation notes of
 * [Stacks Project, Tag 06YS](https://stacks.math.columbia.edu/tag/06YS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 namespace AlgebraicGeometry.RingedSite
 
@@ -174,7 +175,7 @@ end
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits AlgebraicGeometry _root_.AlgebraicGeometry Opposite
 
 namespace AlgebraicGeometry.RingedSite
 
@@ -439,7 +440,7 @@ private lemma diagonalTargetIso_natural_source
     (tensorTotal X (kFlatModel X K) (kInjectiveModel X L))
   unfold diagonalTargetIso
   simp only [Iso.trans_hom, Iso.app_hom, Functor.mapIso_hom, Iso.op_hom]
-  exact square_comp sq1 (square_comp sq2 sq3)
+  exact CategoryTheory.square_comp sq1 (CategoryTheory.square_comp sq2 sq3)
 
 /-- The comparison of `K ⊗_O^L L` with the total tensor product of the chosen representatives
 intertwines a morphism of `D(O)` in the second variable with the morphism of total tensor
@@ -477,7 +478,7 @@ private lemma diagonalTensorModelIso_natural_tensor
       (isKFlat_kFlatModel X K) (𝟙 (kFlatModel X K)) g
   unfold diagonalTensorModelIso
   simp only [Iso.trans_hom, Iso.app_hom, Functor.mapIso_hom, Iso.symm_hom]
-  exact square_comp sq1 (square_comp sq2 sq3)
+  exact CategoryTheory.square_comp sq1 (CategoryTheory.square_comp sq2 sq3)
 
 /-- The target comparison intertwines a morphism of `D(O)` in the tensor factor coming from the
 second variable with the morphism of internal Hom complexes induced by the resolution of its
@@ -512,7 +513,7 @@ private lemma diagonalTargetIso_natural_tensor
     (tensorTotalMap X (𝟙 (kFlatModel X K)) g)
   unfold diagonalTargetIso
   simp only [Iso.trans_hom, Iso.app_hom, Functor.mapIso_hom, Iso.op_hom]
-  exact square_comp sq1 (square_comp sq2 sq3)
+  exact CategoryTheory.square_comp sq1 (CategoryTheory.square_comp sq2 sq3)
 
 /-- **Stacks 0A99: the canonical morphism is functorial in `L`.** For a morphism `l : L' ⟶ L` of
 `D(O)` the square
@@ -680,7 +681,7 @@ private lemma diagonalTensorModelIso_natural_left
       (kInjectiveModelIso X L).inv).symm
   unfold diagonalTensorModelIso
   simp only [Iso.trans_hom, Iso.app_hom, Functor.mapIso_hom, Iso.symm_hom]
-  exact square_comp sq1 (square_comp sq2
+  exact CategoryTheory.square_comp sq1 (CategoryTheory.square_comp sq2
     (diagonalRoofComparison X hP hsr hfac (kInjectiveModel X L) hσ))
 
 include hP hsr hfac in
@@ -721,7 +722,7 @@ private lemma diagonalTargetIso_natural_left
     (kInjectiveModelIso X N).hom.op).naturality σ
   unfold diagonalTargetIso
   simp only [Iso.trans_hom, Iso.app_hom, Functor.mapIso_hom, Iso.op_hom]
-  exact square_comp sq1 (square_comp sq2
+  exact CategoryTheory.square_comp sq1 (CategoryTheory.square_comp sq2
     (diagonalRoofResolutionComparison X hP hsr L N hσ hτ))
 
 include hsr hfac in
@@ -819,3 +820,4 @@ end DiagonalTensorVariable
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

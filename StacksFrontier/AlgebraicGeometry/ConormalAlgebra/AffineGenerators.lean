@@ -96,7 +96,7 @@ of the adjunction directly, the two being identified by
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction Opposite
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction Opposite
 open TopologicalSpace
 open scoped TensorProduct ChangeOfRings
 
@@ -249,11 +249,11 @@ private theorem eq_mp_baseChangeIso_inv_pullbackSection {X Y : Scheme.{u}} (f : 
     (a : Γ(F, U)) :
     (pf.mp (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso f F hU hV
           (le_refl (f ⁻¹ᵁ U)))).inv.hom
-        (Scheme.Modules.pullbackSection f F U (f ⁻¹ᵁ U) le_rfl a)
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection f F U (f ⁻¹ᵁ U) le_rfl a)
       = (1 : Γ(Y, f ⁻¹ᵁ U)) ⊗ₜ[Γ(X, U), (f.app U).hom] a := by
   refine (congrArg _ (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso_one_tmul f F hU hV
     (le_refl (f ⁻¹ᵁ U)) a).symm).trans ?_
-  rw [← eq_mp_iso_hom_one_tmul (Scheme.Hom.appLE_preimage_self f U) pf _ a]
+  rw [← eq_mp_iso_hom_one_tmul (AlgebraicGeometry.Scheme.Hom.appLE_preimage_self f U) pf _ a]
   exact ConcreteCategory.congr_hom
     (pf.mp (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso f F hU hV
       (le_refl (f ⁻¹ᵁ U)))).hom_inv_id _
@@ -290,7 +290,7 @@ theorem affineIdealPullbackIsoCotangent_hom_pullbackSection {Z C : Scheme.{u}} (
     (hsurj : Function.Surjective (a.app W).hom)
     (y : (Stacks.ClosedImmersion.idealSheaf a.toLRSHom.toShHom).val.obj (op W)) :
     (affineIdealPullbackIsoCotangent a W hW hV hsurj).hom.hom
-        (Scheme.Modules.pullbackSection a
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection a
           (Stacks.ClosedImmersion.idealSheaf a.toLRSHom.toShHom) W (a ⁻¹ᵁ W) le_rfl y)
       = (RingHom.ker (a.app W).hom).toCotangent
           ((idealSheafSectionsIso a W).hom.hom y) := by
@@ -331,17 +331,17 @@ open. -/
 theorem pullbackSection_restrict_target {Z C : Scheme.{u}} (a : Z ⟶ C) (F : C.Modules)
     (U : C.Opens) (V V' : Z.Opens) (h : V ≤ a ⁻¹ᵁ U) (h' : V' ≤ V) (s : Γ(F, U)) :
     ((Scheme.Modules.pullback a).obj F).val.map (homOfLE h').op
-        (Scheme.Modules.pullbackSection a F U V h s)
-      = Scheme.Modules.pullbackSection a F U V' (h'.trans h) s :=
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection a F U V h s)
+      = AlgebraicGeometry.Scheme.Modules.pullbackSection a F U V' (h'.trans h) s :=
   (PresheafOfModules.map_comp_apply (((Scheme.Modules.pullback a).obj F).val)
     (homOfLE h).op (homOfLE h').op _).symm
 
 /-- Pulling back a section is compatible with restricting it on the target first. -/
 theorem pullbackSection_restrict_source {Z C : Scheme.{u}} (a : Z ⟶ C) (F : C.Modules)
     (U U' : C.Opens) (hU : U' ≤ U) (V : Z.Opens) (h : V ≤ a ⁻¹ᵁ U') (s : Γ(F, U)) :
-    Scheme.Modules.pullbackSection a F U V (h.trans (a.preimage_mono hU)) s
-      = Scheme.Modules.pullbackSection a F U' V h (F.val.map (homOfLE hU).op s) := by
-  unfold Scheme.Modules.pullbackSection
+    AlgebraicGeometry.Scheme.Modules.pullbackSection a F U V (h.trans (a.preimage_mono hU)) s
+      = AlgebraicGeometry.Scheme.Modules.pullbackSection a F U' V h (F.val.map (homOfLE hU).op s) := by
+  unfold AlgebraicGeometry.Scheme.Modules.pullbackSection
   have hn := PresheafOfModules.naturality_apply
     ((Scheme.Modules.pullbackPushforwardAdjunction a).unit.app F).val (homOfLE hU).op s
   dsimp only [Functor.id_obj] at hn
@@ -386,7 +386,7 @@ private theorem factoredAffineConormalIsoCotangent_hom_pullbackSection_comp
     (hx : (C.ι.app U).hom (b : Γ(X, U)) =
       ((idealSheafSectionsIso a (C.ι ⁻¹ᵁ U)).hom.hom x : Γ(C.toScheme, C.ι ⁻¹ᵁ U))) :
     (factoredAffineConormalIsoCotangent C a (a ≫ C.ι) rfl U hUC hU I hV hker hsurj).hom.hom
-        (Scheme.Modules.pullbackSection a
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection a
           (Stacks.ClosedImmersion.idealSheaf a.toLRSHom.toShHom)
           (C.ι ⁻¹ᵁ U) ((a ≫ C.ι) ⁻¹ᵁ U) hle x)
       = I.toCotangent b := by
@@ -413,7 +413,7 @@ private theorem factoredAffineConormalIsoCotangent_hom_pullbackSection_comp
       ((cotangentComapIso (asIso (C.ι.app U))
           (RingHom.ker (a.app (C.ι ⁻¹ᵁ U)).hom)).inv.hom
         ((affineIdealPullbackIsoCotangent a (C.ι ⁻¹ᵁ U) hW hV hsurj').hom.hom
-          (Scheme.Modules.pullbackSection a
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection a
             (Stacks.ClosedImmersion.idealSheaf a.toLRSHom.toShHom)
             (C.ι ⁻¹ᵁ U) (a ⁻¹ᵁ (C.ι ⁻¹ᵁ U)) le_rfl x))) = _
   rw [affineIdealPullbackIsoCotangent_hom_pullbackSection a (C.ι ⁻¹ᵁ U) hW hV hsurj' x,
@@ -498,7 +498,7 @@ theorem factoredAffineConormalIsoCotangent_hom_pullbackSection
     (hx : (C.ι.app U).hom (b : Γ(X, U)) =
       ((idealSheafSectionsIso a (C.ι ⁻¹ᵁ U)).hom.hom x : Γ(C.toScheme, C.ι ⁻¹ᵁ U))) :
     (factoredAffineConormalIsoCotangent C a i hfac U hUC hU I hV hker hsurj).hom.hom
-        (Scheme.Modules.pullbackSection a
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection a
           (Stacks.ClosedImmersion.idealSheaf a.toLRSHom.toShHom)
           (C.ι ⁻¹ᵁ U) (i ⁻¹ᵁ U) hle x)
       = I.toCotangent b := by
@@ -525,7 +525,7 @@ theorem affineConormalIsoCotangent_hom_pullbackSection
         (structureSheafHom i.liftCoborder.toLRSHom.toShHom))).val.app
           (op (i.coborderRange.ι ⁻¹ᵁ U)) x) :
     (affineConormalIsoCotangent i U hU I e he).hom.hom
-        (Scheme.Modules.pullbackSection i.liftCoborder
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection i.liftCoborder
           (Stacks.ClosedImmersion.idealSheaf i.liftCoborder.toLRSHom.toShHom)
           (i.coborderRange.ι ⁻¹ᵁ U) (i ⁻¹ᵁ U) hle x)
       = I.toCotangent b :=
@@ -596,9 +596,9 @@ theorem conormalSheafIsoNegativeTwist_apply {X : Scheme.{u}} (D : X.IdealSheafDa
     (Scheme.Hom.liftCoborder_ι D.subschemeι) U
     (Stacks.Conormal.le_coborderRange_of_affineModel D.subschemeι U hU I e he) hU I
     (Stacks.Conormal.isAffineOpen_preimage_of_affineModel D.subschemeι U I e)
-    (by rw [← Scheme.Hom.appLE_preimage_self D.subschemeι U]
+    (by rw [← AlgebraicGeometry.Scheme.Hom.appLE_preimage_self D.subschemeι U]
         exact Stacks.Conormal.ker_appLE_eq_of_affineModel D.subschemeι U hU I e he)
-    (by rw [← Scheme.Hom.appLE_preimage_self D.subschemeι U]
+    (by rw [← AlgebraicGeometry.Scheme.Hom.appLE_preimage_self D.subschemeι U]
         exact Stacks.Conormal.surjective_appLE_of_affineModel D.subschemeι U hU I e he)
     _ x hx
 

@@ -79,9 +79,10 @@ coercion.
 * [Stacks Project, Tag 0A8Z](https://stacks.math.columbia.edu/tag/0A8Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite CategoryTheory.Limits CochainComplex.HomComplex
+open _root_.CategoryTheory Opposite CategoryTheory.Limits CochainComplex.HomComplex
 
 universe m u v w i
 
@@ -1066,3 +1067,4 @@ def sheafHomComplexSectionHomologyEquivHomotopyCategory
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

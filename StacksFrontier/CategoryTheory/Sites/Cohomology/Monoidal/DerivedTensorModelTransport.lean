@@ -47,9 +47,10 @@ never left to instance search, for the reason recorded in
 * [Stacks Project, Tag 079Q](https://stacks.math.columbia.edu/tag/079Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe u d d₁ d₂
 
@@ -104,13 +105,13 @@ open Stacks.SheafOfModules.DerivedMonoidal
 variable {C : Type u} [SmallCategory.{u} C] {J : GrothendieckTopology C}
   (R : Sheaf J CommRingCat.{u})
   [HasSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (i₁ : HasDerivedCategory.{d₁} (Mod R)) (i₂ : HasDerivedCategory.{d₂} (Mod R))
-  (G : @DerivedCategory (Mod R) _ _ i₁ ⥤ @DerivedCategory (Mod R) _ _ i₂)
-  (hQ : @DerivedCategory.Q (Mod R) _ _ i₁ ⋙ G ≅ @DerivedCategory.Q (Mod R) _ _ i₂)
+  (i₁ : HasDerivedCategory.{d₁} (SheafOfModules.DerivedMonoidal.Mod R)) (i₂ : HasDerivedCategory.{d₂} (SheafOfModules.DerivedMonoidal.Mod R))
+  (G : @DerivedCategory (SheafOfModules.DerivedMonoidal.Mod R) _ _ i₁ ⥤ @DerivedCategory (SheafOfModules.DerivedMonoidal.Mod R) _ _ i₂)
+  (hQ : @DerivedCategory.Q (SheafOfModules.DerivedMonoidal.Mod R) _ _ i₁ ⋙ G ≅ @DerivedCategory.Q (SheafOfModules.DerivedMonoidal.Mod R) _ _ i₂)
 
 /-- The bifunctor of a derived tensor product in the sense of Tag 06YU at the model `i`, with the
 model passed explicitly. -/
-abbrev tensorAt (i : HasDerivedCategory.{d} (Mod R))
+abbrev tensorAt (i : HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod R))
     (T : @Stacks.DerivedTensor.RingedSite.DerivedTensorProduct C _ J R _ _ i _ _ _) :=
   @Stacks.DerivedTensor.RingedSite.DerivedTensorProduct.tensor C _ J R _ _ i _ _ _ T
 
@@ -154,7 +155,7 @@ def derivedTensorModelIso
 def derivedTensorModelIsoApp
     (T₁ : @Stacks.DerivedTensor.RingedSite.DerivedTensorProduct C _ J R _ _ i₁ _ _ _)
     (T₂ : @Stacks.DerivedTensor.RingedSite.DerivedTensorProduct C _ J R _ _ i₂ _ _ _)
-    (A B : @DerivedCategory (Mod R) _ _ i₁) :
+    (A B : @DerivedCategory (SheafOfModules.DerivedMonoidal.Mod R) _ _ i₁) :
     G.obj (((tensorAt R i₁ T₁).obj A).obj B) ≅
       ((tensorAt R i₂ T₂).obj (G.obj A)).obj (G.obj B) :=
   ((derivedTensorModelIso R i₁ i₂ G hQ T₁ T₂).app A).app B
@@ -165,7 +166,7 @@ images under `G`. -/
 theorem derivedTensorModelIsoApp_naturality
     (T₁ : @Stacks.DerivedTensor.RingedSite.DerivedTensorProduct C _ J R _ _ i₁ _ _ _)
     (T₂ : @Stacks.DerivedTensor.RingedSite.DerivedTensorProduct C _ J R _ _ i₂ _ _ _)
-    {A A' B B' : @DerivedCategory (Mod R) _ _ i₁} (x : A ⟶ A') (y : B ⟶ B') :
+    {A A' B B' : @DerivedCategory (SheafOfModules.DerivedMonoidal.Mod R) _ _ i₁} (x : A ⟶ A') (y : B ⟶ B') :
     G.map (((tensorAt R i₁ T₁).map x).app B ≫ ((tensorAt R i₁ T₁).obj A').map y) ≫
         (derivedTensorModelIsoApp R i₁ i₂ G hQ T₁ T₂ A' B').hom =
       (derivedTensorModelIsoApp R i₁ i₂ G hQ T₁ T₂ A B).hom ≫
@@ -184,3 +185,4 @@ end DerivedTensor
 end StacksDraft.DerivedModel
 
 end
+end Stacks

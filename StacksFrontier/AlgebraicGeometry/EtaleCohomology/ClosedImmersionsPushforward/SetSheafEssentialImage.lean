@@ -92,7 +92,7 @@ public instance isCoverDense_smallEtaleBaseChange {Z X : Scheme.{u}} (i : Z ⟶ 
   refine ⟨fun V ↦ ?_⟩
   have hV : Etale (V.hom : V.left ⟶ Z) := V.prop
   obtain ⟨I, W, q, g, hq, hg, hcov⟩ :=
-    exists_etale_zariskiCover_baseChange_of_isClosedImmersion i (V.hom : V.left ⟶ Z)
+    AlgebraicGeometry.exists_etale_zariskiCover_baseChange_of_isClosedImmersion i (V.hom : V.left ⟶ Z)
   let A : I → X.Etale := fun j ↦ MorphismProperty.Over.mk ⊤ (q j) (hq j)
   let G : ∀ j, (smallEtaleBaseChange i).obj (A j) ⟶ V := fun j ↦
     MorphismProperty.Over.homMk (g j) (hg j) trivial
@@ -115,7 +115,7 @@ public instance isLocallyFull_smallEtaleBaseChange {Z X : Scheme.{u}} (i : Z ⟶
   have hU : Etale (U.hom : U.left ⟶ X) := U.prop
   have hV : Etale (V.hom : V.left ⟶ X) := V.prop
   obtain ⟨W, a, b, hab, hW, e, hehom, hh⟩ :=
-    exists_span_baseChange_iso i (U.hom : U.left ⟶ X) (V.hom : V.left ⟶ X) h.left
+    AlgebraicGeometry.exists_span_baseChange_iso i (U.hom : U.left ⟶ X) (V.hom : V.left ⟶ X) h.left
       (MorphismProperty.Over.w h)
   let A : X.Etale := MorphismProperty.Over.mk ⊤ (a ≫ (U.hom : U.left ⟶ X)) hW
   let iA : A ⟶ U := MorphismProperty.Over.homMk a rfl trivial

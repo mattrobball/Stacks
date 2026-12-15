@@ -49,24 +49,26 @@ a 2-fibre product is equivalent to the 2-fibre product of Construction A
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u v w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS ⟶ B.obj hS')
 
 /-- **Universal closedness in the sense of Stacks 04XB descends along Construction A.** -/
 theorem universallyClosed_of_changeBaseHom
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
     (h : UniversallyClosed B S' hS' (changeBaseHom B S S' hS hS' g f)) :
     UniversallyClosed B S hS f := by
   rintro U y hy F hF ⟨E⟩
   have key := h ((Over.map g).obj U) y
     (comp_changeBase_p_eq_map B S S' hS hS' g 𝒴.val U y hy) F hF
-    ⟨TwoFibreProductOver.unrelocalizeFstEquivalenceOver_trans g hy f.hom.w E⟩
+    ⟨CategoryTheory.TwoFibreProductOver.unrelocalizeFstEquivalenceOver_trans g hy f.hom.w E⟩
   exact Space.universallyClosed_spacesOverSmallerBaseFunctor_of B U.left.obj S U.left.property hS
     U.hom S' hS' g (U.hom ≫ g) rfl F hF key
 
@@ -167,7 +169,7 @@ theorem isLocallyOfFiniteType_of_changeBase (φ : 𝒜 ⟶ 𝒳)
     (changeBaseAlgebraicStacks.{u, w, w} B S S' hS hS' g 𝒳).property
     (changeBaseHomAlgebraicStacks.{u, w, w} B S S' hS hS' g φ).hom hφ').1 h
   have hrel : HasEtaleChartProperty B S hS
-      (@AlgebraicGeometry.LocallyOfFiniteType : MorphismProperty Scheme.{u}) φ.hom :=
+      (@AlgebraicGeometry.LocallyOfFiniteType : MorphismProperty AlgebraicGeometry.Scheme.{u}) φ.hom :=
     (holdsOnEveryEtaleChart_changeBaseHom_iff B S S' hS hS' g _ φ.hom).1 hrel'
   exact (Stack.hasPropertyOnEverySmoothDiagram_iff_relative.{u, u, w} B S hS
     (fun _ _ k => Space.IsLocallyOfFiniteType B S hS k)
@@ -188,3 +190,4 @@ theorem isProper_of_changeBase (φ : 𝒜 ⟶ 𝒳)
 end AlgebraicStacks
 
 end AlgebraicGeometry.Stack
+end Stacks

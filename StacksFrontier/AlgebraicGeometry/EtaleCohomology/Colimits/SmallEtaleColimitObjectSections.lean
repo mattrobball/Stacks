@@ -88,8 +88,8 @@ Tags covered: none.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -142,7 +142,7 @@ theorem map_eqToHom_congrArg_op {A A' : Type*} [Category* A] [Category* A'] (Ψ 
 
 section Bounded
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **An abelian sheaf on Mathlib's small étale site of a scheme of `B`, read on the size-bounded
 small étale site of [Stacks, Tag 021B].** Restriction along
@@ -151,15 +151,15 @@ lost; this is the ambient sheaf `G'` respectively `H_n` of
 `Stacks.WeakSites.ColimitGlobalSections.sectionOver_colimit_of_oneHypercoverOf_ab` at the
 geometry of [Stacks, Tag 09YQ]. -/
 def boundedEtaleRestrictAb (G : Sheaf (Scheme.smallEtaleTopology S) AddCommGrpCat.{u + 1}) :
-    Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{u + 1} :=
-  ((SmallEtale.toEtaleSite B S hS).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
-    (SmallEtale.topology B S hS) (Scheme.smallEtaleTopology S)).obj G
+    Sheaf (AlgebraicGeometry.SmallEtale.topology B S hS) AddCommGrpCat.{u + 1} :=
+  ((AlgebraicGeometry.SmallEtale.toEtaleSite B S hS).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
+    (AlgebraicGeometry.SmallEtale.topology B S hS) (Scheme.smallEtaleTopology S)).obj G
 
 /-- Reading an abelian sheaf on the size-bounded site does not change its sections: the underlying
 presheaf is restriction along the embedding, on the nose. -/
 theorem boundedEtaleRestrictAb_obj
     (G : Sheaf (Scheme.smallEtaleTopology S) AddCommGrpCat.{u + 1}) :
-    (boundedEtaleRestrictAb B S hS G).obj = (SmallEtale.toEtaleSite B S hS).op ⋙ G.obj :=
+    (boundedEtaleRestrictAb B S hS G).obj = (AlgebraicGeometry.SmallEtale.toEtaleSite B S hS).op ⋙ G.obj :=
   rfl
 
 /-- **An open subscheme of `S` as an object of the size-bounded small étale site.** An open
@@ -168,13 +168,13 @@ belongs to it ([Stacks, Tag 000R] (3)), so no affineness and no quasi-compactnes
 is `Stacks.EtaleCohomology.QcqsLimitCohomology.objOfAffineOpen` with the affineness dropped and
 the small *affine* étale site replaced by the small étale site, which is where the object of a
 merely quasi-compact open has to live. -/
-def opensEtaleObj (V : S.Opens) : SmallEtale B S hS :=
-  mkObj B hS (V : Scheme.{u}) V.ι (Scheme.size_lt_of_isOpenImmersion V.ι hS) inferInstance
+def opensEtaleObj (V : S.Opens) : AlgebraicGeometry.SmallEtale B S hS :=
+  mkObj B hS (V : Scheme.{u}) V.ι (AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion V.ι hS) inferInstance
 
 /-- The image of the object of an open subscheme in Mathlib's small étale site is the object that
 open is there. -/
 theorem toEtaleSite_opensEtaleObj (V : S.Opens) :
-    (SmallEtale.toEtaleSite B S hS).obj (opensEtaleObj B S hS V) = (opensToEtale S).obj V :=
+    (AlgebraicGeometry.SmallEtale.toEtaleSite B S hS).obj (opensEtaleObj B S hS V) = (AlgebraicGeometry.opensToEtale S).obj V :=
   rfl
 
 /-- The structure morphism of the object of an open subscheme is a monomorphism, being an open
@@ -187,14 +187,14 @@ theorem mono_hom_opensEtaleObj (V : S.Opens) :
 `CompactSpace` that `Stacks.EtaleCohomology.QcSeparatedColimit.exists_oneHypercoverOf_datum`
 requires of `V₀`. -/
 theorem compactSpace_opensEtaleObj (V : S.Opens) (hV : IsCompact (V : Set S)) :
-    CompactSpace ((SmallEtale.toScheme B S hS).obj (opensEtaleObj B S hS V)) :=
+    CompactSpace ((AlgebraicGeometry.SmallEtale.toScheme B S hS).obj (opensEtaleObj B S hS V)) :=
   isCompact_iff_compactSpace.mp hV
 
 /-- An open subscheme of a quasi-separated scheme is quasi-separated: the instance
 `QuasiSeparatedSpace` that `exists_oneHypercoverOf_datum` requires of `V₀`. It is inherited from
 the ambient scheme and is not an extra hypothesis on the open. -/
 theorem quasiSeparatedSpace_opensEtaleObj [QuasiSeparatedSpace S] (V : S.Opens) :
-    QuasiSeparatedSpace ((SmallEtale.toScheme B S hS).obj (opensEtaleObj B S hS V)) :=
+    QuasiSeparatedSpace ((AlgebraicGeometry.SmallEtale.toScheme B S hS).obj (opensEtaleObj B S hS V)) :=
   QuasiSeparatedSpace.of_isOpenEmbedding V.ι.isOpenEmbedding
 
 end Bounded
@@ -207,7 +207,7 @@ open Stacks.EtaleCohomology.SmallEtaleLimitCohomology (conePi transportLeg)
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
   (D : Iᵒᵖ ⥤ Scheme.{max u v}) (c : Cone D)
-  (B : BigEtaleSite.{max u v})
+  (B : AlgebraicGeometry.BigEtaleSite.{max u v})
   (hD : ∀ i, B.Contains (D.obj i)) (hX : B.Contains c.pt) (hc : IsLimit c)
   [∀ {i j : Iᵒᵖ} (a : i ⟶ j), IsAffineHom (D.map a)]
 
@@ -279,11 +279,11 @@ def DatumPinned
     (G : Sheaf (AffineEtaleModel.precoverage B c.pt hX).toGrothendieck Ab.{max u v + 1})
     (ι : ∀ n, (M.obj n).obj ⟶ (toLimitSmall D c B hD hX hc n).op ⋙ G.obj)
     {i₀ : (sys D c B hD hX hc).I}
-    {V₀ : SmallEtale B (D.obj (levelIndex D c B hD hX hc i₀)) (hD _)}
-    (G' : Sheaf (SmallEtale.topology B c.pt hX) Ab.{max u v + 1})
+    {V₀ : AlgebraicGeometry.SmallEtale B (D.obj (levelIndex D c B hD hX hc i₀)) (hD _)}
+    (G' : Sheaf (AlgebraicGeometry.SmallEtale.topology B c.pt hX) Ab.{max u v + 1})
     (e₀ : (limitToSmallEtale D c B hX).op ⋙ G'.obj ≅ G.obj)
     (Hs : ∀ n : (sys D c B hD hX hc).I,
-      Sheaf (SmallEtale.topology B (D.obj (levelIndex D c B hD hX hc n)) (hD _))
+      Sheaf (AlgebraicGeometry.SmallEtale.topology B (D.obj (levelIndex D c B hD hX hc n)) (hD _))
         Ab.{max u v + 1})
     (en : ∀ n, (levelToSmallEtale D c B hD hX hc n).op ⋙ (Hs n).obj ≅ (M.obj n).obj)
     (E : OneHypercoverDatum D c B hD hX hc i₀ V₀)
@@ -311,10 +311,10 @@ def DatumIsColimit
     (M : InverseSystemOfFiniteSites.AbelianCocycleSystem.{v, v, max u v + 1, max u v + 1}
       (sys D c B hD hX hc))
     {i₀ : (sys D c B hD hX hc).I}
-    {V₀ : SmallEtale B (D.obj (levelIndex D c B hD hX hc i₀)) (hD _)}
-    (G' : Sheaf (SmallEtale.topology B c.pt hX) Ab.{max u v + 1})
+    {V₀ : AlgebraicGeometry.SmallEtale B (D.obj (levelIndex D c B hD hX hc i₀)) (hD _)}
+    (G' : Sheaf (AlgebraicGeometry.SmallEtale.topology B c.pt hX) Ab.{max u v + 1})
     (Hs : ∀ n : (sys D c B hD hX hc).I,
-      Sheaf (SmallEtale.topology B (D.obj (levelIndex D c B hD hX hc n)) (hD _))
+      Sheaf (AlgebraicGeometry.SmallEtale.topology B (D.obj (levelIndex D c B hD hX hc n)) (hD _))
         Ab.{max u v + 1})
     (en : ∀ n, (levelToSmallEtale D c B hD hX hc n).op ⋙ (Hs n).obj ≅ (M.obj n).obj)
     (E : OneHypercoverDatum D c B hD hX hc i₀ V₀)
@@ -371,15 +371,15 @@ structure DatumRealization
     (G : Sheaf (AffineEtaleModel.precoverage B c.pt hX).toGrothendieck Ab.{max u v + 1})
     (ι : ∀ n, (M.obj n).obj ⟶ (toLimitSmall D c B hD hX hc n).op ⋙ G.obj)
     {i₀ : (sys D c B hD hX hc).I}
-    {V₀ : SmallEtale B (D.obj (levelIndex D c B hD hX hc i₀)) (hD _)}
+    {V₀ : AlgebraicGeometry.SmallEtale B (D.obj (levelIndex D c B hD hX hc i₀)) (hD _)}
     (E : OneHypercoverDatum D c B hD hX hc i₀ V₀) where
   /-- The ambient abelian sheaf on the size-bounded small étale site of the limit. -/
-  G' : Sheaf (SmallEtale.topology B c.pt hX) Ab.{max u v + 1}
+  G' : Sheaf (AlgebraicGeometry.SmallEtale.topology B c.pt hX) Ab.{max u v + 1}
   /-- Its restriction to the raised small affine étale site is `𝒢`. -/
   e₀ : (limitToSmallEtale D c B hX).op ⋙ G'.obj ≅ G.obj
   /-- The ambient abelian sheaves on the size-bounded small étale sites of the stages. -/
   Hs : ∀ n : (sys D c B hD hX hc).I,
-    Sheaf (SmallEtale.topology B (D.obj (levelIndex D c B hD hX hc n)) (hD _))
+    Sheaf (AlgebraicGeometry.SmallEtale.topology B (D.obj (levelIndex D c B hD hX hc n)) (hD _))
       Ab.{max u v + 1}
   /-- Their restrictions to the levels are the data. -/
   en : ∀ n, (levelToSmallEtale D c B hD hX hc n).op ⋙ (Hs n).obj ≅ (M.obj n).obj
@@ -400,7 +400,7 @@ def DatumRealizationIsColimit
     (G : Sheaf (AffineEtaleModel.precoverage B c.pt hX).toGrothendieck Ab.{max u v + 1})
     (ι : ∀ n, (M.obj n).obj ⟶ (toLimitSmall D c B hD hX hc n).op ⋙ G.obj)
     {i₀ : (sys D c B hD hX hc).I}
-    {V₀ : SmallEtale B (D.obj (levelIndex D c B hD hX hc i₀)) (hD _)}
+    {V₀ : AlgebraicGeometry.SmallEtale B (D.obj (levelIndex D c B hD hX hc i₀)) (hD _)}
     (E : OneHypercoverDatum D c B hD hX hc i₀ V₀)
     (R : DatumRealization D c B hD hX hc M G ι E) : Prop :=
   DatumIsColimit D c B hD hX hc M R.G' R.Hs R.en E R.ρ
@@ -433,7 +433,7 @@ theorem datumIsColimit_of_realization
     (ι : ∀ n, (M.obj n).obj ⟶ (toLimitSmall D c B hD hX hc n).op ⋙ G.obj)
     (h : LevelSectionsColimit D c B hD hX hc M G ι)
     {i₀ : (sys D c B hD hX hc).I}
-    {V₀ : SmallEtale B (D.obj (levelIndex D c B hD hX hc i₀)) (hD _)}
+    {V₀ : AlgebraicGeometry.SmallEtale B (D.obj (levelIndex D c B hD hX hc i₀)) (hD _)}
     (E : OneHypercoverDatum D c B hD hX hc i₀ V₀)
     (R : DatumRealization D c B hD hX hc M G ι E) :
     DatumRealizationIsColimit D c B hD hX hc M G ι E R := by
@@ -458,7 +458,7 @@ variable (F : Stacks.EtaleCohomology.EtaleSheafSystem D AddCommGrpCat.{max u v +
 size-bounded small étale site of [Stacks, Tag 021B]. This is the `H_n` of
 `Stacks.WeakSites.ColimitGlobalSections.sectionOver_colimit_of_oneHypercoverOf_ab`. -/
 def levelAmbientSheaf (n : (sys D c B hD hX hc).I) :
-    Sheaf (SmallEtale.topology B (D.obj (levelIndex D c B hD hX hc n)) (hD _))
+    Sheaf (AlgebraicGeometry.SmallEtale.topology B (D.obj (levelIndex D c B hD hX hc n)) (hD _))
       AddCommGrpCat.{max u v + 1} :=
   boundedEtaleRestrictAb B (D.obj (levelIndex D c B hD hX hc n)) (hD _)
     (F.obj (levelIndex D c B hD hX hc n))
@@ -557,7 +557,7 @@ the identification `toLimitBaseChangeEtaleObjIso` of `V_X` with the base change 
 projection of the cone. This is the `ρ` of
 `Stacks.WeakSites.ColimitGlobalSections.sectionOver_colimit_of_oneHypercoverOf_ab`. -/
 def objectSectionsLeg {i₀ : (sys D c B hD hX hc).I}
-    (V₀ : SmallEtale B (D.obj (levelIndex D c B hD hX hc i₀)) (hD _))
+    (V₀ : AlgebraicGeometry.SmallEtale B (D.obj (levelIndex D c B hD hX hc i₀)) (hD _))
     (n : (sys D c B hD hX hc).I) (a : n ⟶ i₀)
     (t : ToType ((levelAmbientSheaf D c B hD hX hc F n).obj.obj
       (op (transitionBaseChangeEtaleObj D c B hD hX hc V₀ a)))) :
@@ -566,7 +566,7 @@ def objectSectionsLeg {i₀ : (sys D c B hD hX hc).I}
   𝓕.obj.map (toLimitBaseChangeEtaleObjIso D c B hD hX hc V₀ a).hom.op
     (Stacks.EtaleCohomology.etaleTransposeSection.{max u v + 1, max u v}
       (conePi c (levelIndex D c B hD hX hc n)) (ιe (levelIndex D c B hD hX hc n))
-      ((SmallEtale.toEtaleSite B (D.obj (levelIndex D c B hD hX hc n)) (hD _)).obj
+      ((AlgebraicGeometry.SmallEtale.toEtaleSite B (D.obj (levelIndex D c B hD hX hc n)) (hD _)).obj
         (transitionBaseChangeEtaleObj D c B hD hX hc V₀ a)) t)
 
 /-- **The pinning condition on `objectSectionsLeg`, with the two restriction isomorphisms
@@ -585,7 +585,7 @@ of the datum read in Mathlib's site, and the square
 and applied by `exact`. -/
 theorem objectSectionsLeg_app_eq
     {i₀ : (sys D c B hD hX hc).I}
-    {V₀ : SmallEtale B (D.obj (levelIndex D c B hD hX hc i₀)) (hD _)}
+    {V₀ : AlgebraicGeometry.SmallEtale B (D.obj (levelIndex D c B hD hX hc i₀)) (hD _)}
     (hV₀ : Mono (B.inclusion.map V₀.obj.hom))
     (E : OneHypercoverDatum D c B hD hX hc i₀ V₀)
     (n : (sys D c B hD hX hc).I) (a : n ⟶ i₀)
@@ -603,14 +603,14 @@ theorem objectSectionsLeg_app_eq
           ((levelAmbientSheaf D c B hD hX hc F n).obj.map (E.fVn n a k).op t)) := by
   have hpin := levelPullbackLeg_app_apply D c B hD hX hc F 𝓕 ιe n
     (((sys D c B hD hX hc).u a).obj (E.W₀ k))
-    ((SmallEtale.toEtaleSite B (D.obj (levelIndex D c B hD hX hc n)) (hD _)).map
+    ((AlgebraicGeometry.SmallEtale.toEtaleSite B (D.obj (levelIndex D c B hD hX hc n)) (hD _)).map
       (E.fVn n a k)) t
   have hkey := Stacks.EtaleCohomology.eq_eqToHom_comp_of_map_map_comp_eq
-    (limitToSmallEtale D c B hX) (SmallEtale.toEtaleSite B c.pt hX)
+    (limitToSmallEtale D c B hX) (AlgebraicGeometry.SmallEtale.toEtaleSite B c.pt hX)
     (Functor.congr_obj (toLimitSmall_transition D c B hD hX hc a) (E.W₀ k)) _ _
     (toEtaleSite_map_fV_comp_toLimitBaseChangeEtaleObjIso_hom D c B hD hX hc hV₀ E a k)
   have hEq := Stacks.EtaleCohomology.map_eqToHom_congrArg_op
-    (limitToSmallEtale D c B hX ⋙ SmallEtale.toEtaleSite B c.pt hX) 𝓕.obj
+    (limitToSmallEtale D c B hX ⋙ AlgebraicGeometry.SmallEtale.toEtaleSite B c.pt hX) 𝓕.obj
     (Functor.congr_obj (toLimitSmall_transition D c B hD hX hc a) (E.W₀ k))
   refine Eq.trans ?_ (congrArg
     (((AffineEtaleModel.modelRestrict B c.pt hX).obj
@@ -625,7 +625,7 @@ theorem objectSectionsLeg_app_eq
 `levelAmbientIso` written in; both are `Iso.refl`, so nothing is transported. -/
 theorem objectSectionsLeg_pinned
     {i₀ : (sys D c B hD hX hc).I}
-    {V₀ : SmallEtale B (D.obj (levelIndex D c B hD hX hc i₀)) (hD _)}
+    {V₀ : AlgebraicGeometry.SmallEtale B (D.obj (levelIndex D c B hD hX hc i₀)) (hD _)}
     (hV₀ : Mono (B.inclusion.map V₀.obj.hom))
     (E : OneHypercoverDatum D c B hD hX hc i₀ V₀) :
     DatumPinned D c B hD hX hc (levelCocycleSystem D c B hD hX hc F)
@@ -643,7 +643,7 @@ isomorphisms are `Iso.refl`, the map on sections is `objectSectionsLeg` and the 
 `objectSectionsLeg_pinned`. -/
 def datumRealization
     {i₀ : (sys D c B hD hX hc).I}
-    {V₀ : SmallEtale B (D.obj (levelIndex D c B hD hX hc i₀)) (hD _)}
+    {V₀ : AlgebraicGeometry.SmallEtale B (D.obj (levelIndex D c B hD hX hc i₀)) (hD _)}
     (hV₀ : Mono (B.inclusion.map V₀.obj.hom))
     (E : OneHypercoverDatum D c B hD hX hc i₀ V₀) :
     DatumRealization D c B hD hX hc (levelCocycleSystem D c B hD hX hc F)
@@ -675,7 +675,7 @@ This is the surjectivity half of `datumIsColimit_of_realization` at the realizat
 theorem exists_objectSectionsLeg_eq
     (h : EtaleLevelSectionsColimit D c B hD hX hc F 𝓕 (transportLeg F 𝓕 ιe))
     {i₀ : (sys D c B hD hX hc).I}
-    {V₀ : SmallEtale B (D.obj (levelIndex D c B hD hX hc i₀)) (hD _)}
+    {V₀ : AlgebraicGeometry.SmallEtale B (D.obj (levelIndex D c B hD hX hc i₀)) (hD _)}
     (hV₀ : Mono (B.inclusion.map V₀.obj.hom))
     (E : OneHypercoverDatum D c B hD hX hc i₀ V₀)
     (s : ToType ((boundedEtaleRestrictAb B c.pt hX 𝓕).obj.obj

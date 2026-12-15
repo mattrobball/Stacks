@@ -58,10 +58,11 @@ indicated open subscheme, written with `Scheme.Hom.resLE`.
 * [Stacks Project, Tag 0E7U](https://stacks.math.columbia.edu/tag/0E7U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
-open scoped TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -514,3 +515,4 @@ public theorem exists_nonempty_open_smooth_projection
 end Deformation.Examples.Smoothing
 
 end
+end Stacks

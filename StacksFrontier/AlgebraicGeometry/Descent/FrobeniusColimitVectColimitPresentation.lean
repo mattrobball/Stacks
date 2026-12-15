@@ -32,15 +32,17 @@ scheme, by Stacks Tag 0EXB itself.
 * [Stacks Project, Tag 0EXE](https://stacks.math.columbia.edu/tag/0EXE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.Frobenius
+open _root_.CategoryTheory Stacks.Frobenius
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (X : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
+variable (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
 
 /-- **Over a quasi-compact quasi-separated scheme in characteristic `p`, the stage pseudo-cocone
 of Stacks Tag 0EXB presents the finite locally free `colim_F 𝒪_X`-modules as the colimit of the
@@ -52,9 +54,10 @@ theorem isColimitPresentation_frobeniusColimitVectPseudococone [CompactSpace X]
     full_frobeniusColimitVectComparison X p hX
   have : (frobeniusColimitVectPseudococone X p hX).desc.Faithful :=
     faithful_frobeniusColimitVectComparison X p hX
-  exact EndoColim.Pseudococone.isColimitPresentation_of_desc _
+  exact CategoryTheory.EndoColim.Pseudococone.isColimitPresentation_of_desc _
     (exists_frobeniusStageFunctor_obj_iso X p hX)
 
 end AlgebraicGeometry
 
 end
+end Stacks

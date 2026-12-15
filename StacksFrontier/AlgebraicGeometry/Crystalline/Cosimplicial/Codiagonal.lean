@@ -68,9 +68,10 @@ No tag attribute is placed: the codiagonal is a construction inside the proof of
 * [Stacks Project, Tag 07J8](https://stacks.math.columbia.edu/tag/07J8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite Simplicial
+open _root_.CategoryTheory Opposite Simplicial
 
 universe u v w
 
@@ -322,3 +323,4 @@ end Completed
 end Crystalline
 
 end
+end Stacks

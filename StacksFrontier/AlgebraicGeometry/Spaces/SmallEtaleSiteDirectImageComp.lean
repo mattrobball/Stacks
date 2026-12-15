@@ -69,17 +69,19 @@ projecting the transport decides nothing about the functor.
 * [Stacks Project, Tag 0736](https://stacks.math.columbia.edu/tag/0736)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 open Stacks.Sheaves.RingedToposModules (pushforwardModules)
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The direct image of `𝒪`-modules along a morphism of algebraic spaces, in the shape the base
 change map of **Stacks 0736** consumes: the direct image of **Stacks 03D6**, part (1) of the
@@ -103,7 +105,7 @@ of **Stacks 0736** consumes: `AlgebraicGeometry.Space.pushforwardModulesCompAt` 
 `AlgebraicGeometry.Space.ringedDirectImageIso`. -/
 def ringedDirectImageComp (f : X ⟶ Y) (g : Y ⟶ Z) :
     ringedDirectImage f ⋙ ringedDirectImage g ≅ ringedDirectImage (f ≫ g) :=
-  compConj (ringedDirectImageIso f) (ringedDirectImageIso g) (ringedDirectImageIso (f ≫ g))
+  CategoryTheory.Functor.compConj (ringedDirectImageIso f) (ringedDirectImageIso g) (ringedDirectImageIso (f ≫ g))
     (pushforwardModulesCompAt B S hS f g)
 
 /-- `AlgebraicGeometry.Space.ringedDirectImageComp` is its own definition, as a rewrite rule.
@@ -112,7 +114,7 @@ kernel does not check the two spellings against one another inside the pentagon;
 this equation of isomorphisms first keeps that check at the size of an isomorphism. -/
 theorem ringedDirectImageComp_def (f : X ⟶ Y) (g : Y ⟶ Z) :
     ringedDirectImageComp f g =
-      compConj (ringedDirectImageIso f) (ringedDirectImageIso g) (ringedDirectImageIso (f ≫ g))
+      CategoryTheory.Functor.compConj (ringedDirectImageIso f) (ringedDirectImageIso g) (ringedDirectImageIso (f ≫ g))
         (pushforwardModulesCompAt B S hS f g) := rfl
 
 /-- The same comparison with the composite carried as a named morphism together with an
@@ -150,7 +152,7 @@ theorem ringedDirectImageComp_assoc_app (f : T ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z
         (ringedDirectImageComp f (g ≫ h)).hom.app M := by
   rw [ringedDirectImageComp_def f g, ringedDirectImageComp_def (f ≫ g) h,
     ringedDirectImageComp_def g h, ringedDirectImageComp_def f (g ≫ h)]
-  exact compConj_cocycle_app (ringedDirectImageIso f) (ringedDirectImageIso g)
+  exact CategoryTheory.Functor.compConj_cocycle_app (ringedDirectImageIso f) (ringedDirectImageIso g)
     (ringedDirectImageIso h) (ringedDirectImageIso (f ≫ g)) (ringedDirectImageIso (g ≫ h))
     (ringedDirectImageIso (f ≫ g ≫ h)) (pushforwardModulesCompAt B S hS f g)
     (pushforwardModulesCompAt B S hS g h) (pushforwardModulesCompAt B S hS (f ≫ g) h)
@@ -160,3 +162,4 @@ theorem ringedDirectImageComp_assoc_app (f : T ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -42,15 +42,17 @@ bundles, and the square it forms with the two charts is cartesian, so it is a cl
 * [Stacks Project, Tag 0ERW](https://stacks.math.columbia.edu/tag/0ERW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 section ChartModuleMap
 
@@ -80,8 +82,8 @@ theorem epi_chartModuleMap (u : E ⟶ E') (σ : E' ⟶ E) (hσ : σ ≫ u = 𝟙
 
 end ChartModuleMap
 
-variable (E E' : Modules.{u, u} B S hS X.obj X.property) [hE : E.IsQuasicoherentOnSite]
-  [hE' : E'.IsQuasicoherentOnSite] (u : E ⟶ E') (σ : E' ⟶ E) (hσ : σ ≫ u = 𝟙 E')
+variable (E E' : Modules.{u, u} B S hS X.obj X.property) [hE : (SheafOfModules.IsQuasicoherentOnSite E)]
+  [hE' : (SheafOfModules.IsQuasicoherentOnSite E')] (u : E ⟶ E') (σ : E' ⟶ E) (hσ : σ ≫ u = 𝟙 E')
 
 /-- The readings of `u` on two charts are intertwined by the identifications of the chart
 modules, in the form `Stacks.RelativeProj.projectiveBundleMapOfEpi_comp_projectiveBundleBaseChange`
@@ -90,7 +92,7 @@ theorem chartModuleMap_comp_chartBundleModuleIso_hom {V V' : SmallEtale B S hS X
     (h : V' ⟶ V) :
     chartModuleMap u V' ≫ (chartBundleModuleIso E' h).hom =
       (chartBundleModuleIso E h).hom ≫
-        (Scheme.Modules.pullback (chartSchemeMapOfSite h)).map (chartModuleMap u V) := by
+        (AlgebraicGeometry.Scheme.Modules.pullback (chartSchemeMapOfSite h)).map (chartModuleMap u V) := by
   have nat := schemeReadingPullbackIso_hom_naturality ((SmallEtale.toOver B S hS X.obj).map h)
     (representedSpaceMap_toOver_map_comp_chartToSpace h) hE hE' u
   change chartModuleMap u V' ≫ (schemeReadingPullbackIso E' hE' _ _).inv =
@@ -218,3 +220,4 @@ theorem projectiveBundleChart_app_mem_range_iff {b : BigFppfOver B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

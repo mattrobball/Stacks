@@ -63,15 +63,17 @@ underlying it by `AlgebraicGeometry.Stack.pointsHomeomorphScheme_pointsMap`.
 * [Stacks Project, Tag 0H20](https://stacks.math.columbia.edu/tag/0H20)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The factorization of a quasi-compact 1-morphism through its scheme theoretic image is
 dominant on points.** For `f : 𝒯 ⟶ 𝒳` quasi-compact and `P` cutting out the scheme theoretic
@@ -117,3 +119,4 @@ theorem dense_range_pointsMap_substackFactorizationHom
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

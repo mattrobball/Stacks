@@ -61,10 +61,11 @@ checked on étale charts (Stacks 083C), where it is
 * [Stacks Project, Tag 083C](https://stacks.math.columbia.edu/tag/083C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open scoped TensorProduct nonZeroDivisors
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
+open scoped _root_.TensorProduct nonZeroDivisors
 
 universe u v w
 
@@ -99,9 +100,9 @@ attribute [local instance] MorphismProperty.IsStableUnderBaseChange.respectsIso
 private theorem relocalize_map_comp_counit
     {C : Type v} [Category.{w, v} C] {U V : C} (g : V ⟶ U)
     {G : (Over V)ᵒᵖ ⥤ Type w} {F : (Over U)ᵒᵖ ⥤ Type w}
-    (φ : G ⟶ (OverShriek.relocalizeRestrict g).obj F) :
-    (OverShriek.relocalizePresheafFunctor g).map φ ≫
-      OverShriek.relocalizeOfRestricted g (𝟙 _) = OverShriek.relocalizeOfRestricted g φ := by
+    (φ : G ⟶ (CategoryTheory.OverShriek.relocalizeRestrict g).obj F) :
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map φ ≫
+      CategoryTheory.OverShriek.relocalizeOfRestricted g (𝟙 _) = CategoryTheory.OverShriek.relocalizeOfRestricted g φ := by
   ext W ⟨⟨ψ, s⟩, hψ⟩
   rfl
 
@@ -112,30 +113,30 @@ open Opposite
 variable {C : Type u} [Category.{v} C] {U V : C} (c : V ⟶ U)
 
 private theorem relocalize_preservesPullbacks :
-    PreservesLimitsOfShape WalkingCospan (OverShriek.relocalizePresheafFunctor c) := by
-  let : (OverShriek.presheafFunctorToOver (U := V)).IsEquivalence :=
-    (OverShriek.presheafEquivalence (U := V)).isEquivalence_functor
-  let : (OverShriek.fiberFunctor (𝟙 (yoneda.obj U))).IsEquivalence :=
-    (OverShriek.presheafEquivalence (U := U)).isEquivalence_inverse
+    PreservesLimitsOfShape WalkingCospan (CategoryTheory.OverShriek.relocalizePresheafFunctor c) := by
+  let : (CategoryTheory.OverShriek.presheafFunctorToOver (U := V)).IsEquivalence :=
+    (CategoryTheory.OverShriek.presheafEquivalence (U := V)).isEquivalence_functor
+  let : (CategoryTheory.OverShriek.fiberFunctor (𝟙 (yoneda.obj U))).IsEquivalence :=
+    (CategoryTheory.OverShriek.presheafEquivalence (U := U)).isEquivalence_inverse
   have : PreservesLimitsOfShape WalkingCospan (Over.map (yoneda.map c)) := by
     have : PreservesLimitsOfShape WalkingCospan
         (Over.map (yoneda.map c) ⋙ Over.forget (yoneda.obj U)) :=
       show PreservesLimitsOfShape WalkingCospan (Over.forget (yoneda.obj V)) from inferInstance
     exact preservesLimitsOfShape_of_reflects_of_preserves
       (Over.map (yoneda.map c)) (Over.forget (yoneda.obj U))
-  dsimp [OverShriek.relocalizePresheafFunctor]
+  dsimp [CategoryTheory.OverShriek.relocalizePresheafFunctor]
   infer_instance
 
 private theorem sigma_yoneda_ext {T : Over V} {W : C}
     {a b : Σ ψ : W ⟶ V, Over.mk ψ ⟶ T} (h : a.2.left = b.2.left) : a = b := by
   rcases a with ⟨ψ, a⟩
   rcases b with ⟨φ, b⟩
-  have hh := OverShriek.sigmaMk_eq (yoneda.obj T) (𝟙 T) a b h
+  have hh := CategoryTheory.OverShriek.sigmaMk_eq (yoneda.obj T) (𝟙 T) a b h
   change (⟨ψ, a ≫ 𝟙 T⟩ : Σ ψ : W ⟶ V, Over.mk ψ ⟶ T) = ⟨φ, b ≫ 𝟙 T⟩ at hh
   simpa only [Category.comp_id] using hh
 
 private def relocalizedYonedaRepresentableBy (T : Over V) :
-    ((OverShriek.relocalizePresheafFunctor c).obj (yoneda.obj T)).RepresentableBy
+    ((CategoryTheory.OverShriek.relocalizePresheafFunctor c).obj (yoneda.obj T)).RepresentableBy
       ((Over.map c).obj T) := by
   refine ⟨?_, ?_⟩
   · intro W
@@ -160,23 +161,23 @@ private def relocalizedYonedaRepresentableBy (T : Over V) :
 
 private def relocalizedYonedaIso (T : Over V) :
     yoneda.obj ((Over.map c).obj T) ≅
-      (OverShriek.relocalizePresheafFunctor c).obj (yoneda.obj T) :=
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor c).obj (yoneda.obj T) :=
   Functor.representableByEquiv (relocalizedYonedaRepresentableBy c T)
 
 private theorem relocalizedYonedaIso_naturality {T T' : Over V} (f : T ⟶ T') :
     yoneda.map ((Over.map c).map f) ≫ (relocalizedYonedaIso c T').hom =
       (relocalizedYonedaIso c T).hom ≫
-        (OverShriek.relocalizePresheafFunctor c).map (yoneda.map f) := by
+        (CategoryTheory.OverShriek.relocalizePresheafFunctor c).map (yoneda.map f) := by
   ext W g
   apply Subtype.ext
   apply sigma_yoneda_ext
   rfl
 
 private theorem relocalize_factors {F : (Over V)ᵒᵖ ⥤ Type v}
-    {T : Over U} (a : yoneda.obj T ⟶ (OverShriek.relocalizePresheafFunctor c).obj F) :
+    {T : Over U} (a : yoneda.obj T ⟶ (CategoryTheory.OverShriek.relocalizePresheafFunctor c).obj F) :
     ∃ (T' : Over V) (e : T ≅ (Over.map c).obj T') (b : yoneda.obj T' ⟶ F),
       a = yoneda.map e.hom ≫ (relocalizedYonedaIso c T').hom ≫
-        (OverShriek.relocalizePresheafFunctor c).map b := by
+        (CategoryTheory.OverShriek.relocalizePresheafFunctor c).map b := by
   let x := yonedaEquiv a
   let T' : Over V := Over.mk x.val.1
   let e : T ≅ (Over.map c).obj T' := Over.isoMk (Iso.refl _) (by
@@ -189,12 +190,12 @@ private theorem relocalize_factors {F : (Over V)ᵒᵖ ⥤ Type v}
   apply Subtype.ext
   dsimp [yonedaEquiv, e, relocalizedYonedaIso, Functor.representableByEquiv,
     relocalizedYonedaRepresentableBy]
-  exact (OverShriek.sigmaMk_eq_self F x.val.2 _
+  exact (CategoryTheory.OverShriek.sigmaMk_eq_self F x.val.2 _
       (by change 𝟙 T.left ≫ 𝟙 T.left = 𝟙 T.left; simp)).symm
 
 private theorem relocalize_source_factors {F : (Over V)ᵒᵖ ⥤ Type v}
     {T : Over U}
-    (a : yoneda.obj T ⟶ (OverShriek.relocalizePresheafFunctor c).obj F) :
+    (a : yoneda.obj T ⟶ (CategoryTheory.OverShriek.relocalizePresheafFunctor c).obj F) :
     ∃ ψ : T.left ⟶ V, ψ ≫ c = T.hom := by
   obtain ⟨T', e, _, _⟩ := relocalize_factors c a
   refine ⟨e.hom.left ≫ T'.hom, ?_⟩
@@ -203,8 +204,8 @@ private theorem relocalize_source_factors {F : (Over V)ᵒᵖ ⥤ Type v}
 private theorem presheaf_relocalize (P : MorphismProperty (Over U)) [P.RespectsIso]
     {F G : (Over V)ᵒᵖ ⥤ Type v} (f : F ⟶ G)
     (hf : (P.inverseImage (Over.map c)).presheaf f) :
-    P.presheaf ((OverShriek.relocalizePresheafFunctor c).map f) := by
-  let L := OverShriek.relocalizePresheafFunctor c
+    P.presheaf ((CategoryTheory.OverShriek.relocalizePresheafFunctor c).map f) := by
+  let L := CategoryTheory.OverShriek.relocalizePresheafFunctor c
   let J := Over.map c
   have : PreservesLimitsOfShape WalkingCospan L := relocalize_preservesPullbacks c
   apply MorphismProperty.relative.of_exists
@@ -226,7 +227,7 @@ private theorem presheaf_relocalize (P : MorphismProperty (Over U)) [P.RespectsI
       simp only [iT, Iso.trans_inv, Functor.mapIso_inv,
         Iso.hom_inv_id_assoc]
       change (relocalizedYonedaIso c R).hom ≫
-        (OverShriek.relocalizePresheafFunctor c).map (yoneda.map s) ≫
+        (CategoryTheory.OverShriek.relocalizePresheafFunctor c).map (yoneda.map s) ≫
         (relocalizedYonedaIso c T').inv ≫ yoneda.map e.inv = _
       rw [← reassoc_of% (relocalizedYonedaIso_naturality c s)]
       simp [J]
@@ -253,14 +254,14 @@ private theorem isEtale_of_presheaf
   exact MorphismProperty.comp_mem Q.presheaf a f ha hf
 
 private def relocalizeToBase (F : (Over V)ᵒᵖ ⥤ Type v) :
-    (OverShriek.relocalizePresheafFunctor c).obj F ⟶ yoneda.obj (Over.mk c) where
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor c).obj F ⟶ yoneda.obj (Over.mk c) where
   app W := ↾fun s => Over.homMk s.val.1 s.property
   naturality W W' f := by ext s; rfl
 
 private theorem relocalizeRestriction_isPullback (F : (Over U)ᵒᵖ ⥤ Type v)
     (p : F ⟶ yoneda.obj (Over.mk (𝟙 U))) :
-    IsPullback (OverShriek.relocalizeOfRestricted c (𝟙 _))
-      (relocalizeToBase c ((OverShriek.relocalizeRestrict c).obj F))
+    IsPullback (CategoryTheory.OverShriek.relocalizeOfRestricted c (𝟙 _))
+      (relocalizeToBase c ((CategoryTheory.OverShriek.relocalizeRestrict c).obj F))
       p (yoneda.map (Over.homMk c : Over.mk c ⟶ Over.mk (𝟙 U))) := by
   apply IsPullback.of_forall_isPullback_app
   intro W
@@ -290,8 +291,8 @@ private theorem relocalizeRestriction_isPullback (F : (Over U)ᵒᵖ ⥤ Type v)
       rfl
 
 private theorem relocalizeCounit_mono [Mono c] (F : (Over U)ᵒᵖ ⥤ Type v) :
-    Mono (OverShriek.relocalizeOfRestricted c
-      (𝟙 ((OverShriek.relocalizeRestrict c).obj F))) := by
+    Mono (CategoryTheory.OverShriek.relocalizeOfRestricted c
+      (𝟙 ((CategoryTheory.OverShriek.relocalizeRestrict c).obj F))) := by
   rw [NatTrans.mono_iff_mono_app]
   intro W
   apply (mono_iff_injective _).2
@@ -307,21 +308,21 @@ private theorem relocalizeCounit_mono [Mono c] (F : (Over U)ᵒᵖ ⥤ Type v) :
 
 private theorem relocalizeRestrict_range_ofRestricted [Mono c]
     {F : (Over U)ᵒᵖ ⥤ Type v}
-    (D : Subfunctor ((OverShriek.relocalizeRestrict c).obj F)) :
-    Subfunctor.range ((OverShriek.relocalizeRestrict c).map
-      (OverShriek.relocalizeOfRestricted c D.ι)) = D := by
+    (D : Subfunctor ((CategoryTheory.OverShriek.relocalizeRestrict c).obj F)) :
+    Subfunctor.range ((CategoryTheory.OverShriek.relocalizeRestrict c).map
+      (CategoryTheory.OverShriek.relocalizeOfRestricted c D.ι)) = D := by
   ext W x
   constructor
   · rintro ⟨⟨⟨ψ, y⟩, hψ⟩, hy⟩
     have he : ψ = W.unop.hom := (cancel_mono c).1 hψ
     subst ψ
     have hval : (y.val : F.obj ((Over.map c).op.obj W)) = x := by
-      change OverShriek.relocalizeDescend c D.ι rfl y = x at hy
-      exact (OverShriek.relocalizeDescend_self c D.ι W.unop.hom y).symm.trans hy
+      change CategoryTheory.OverShriek.relocalizeDescend c D.ι rfl y = x at hy
+      exact (CategoryTheory.OverShriek.relocalizeDescend_self c D.ι W.unop.hom y).symm.trans hy
     exact hval ▸ y.property
   · intro hx
     refine ⟨⟨⟨W.unop.hom, ⟨x, hx⟩⟩, rfl⟩, ?_⟩
-    exact OverShriek.relocalizeDescend_self c D.ι W.unop.hom ⟨x, hx⟩
+    exact CategoryTheory.OverShriek.relocalizeDescend_self c D.ι W.unop.hom ⟨x, hx⟩
 
 end Relocalization
 
@@ -426,7 +427,7 @@ private noncomputable def relocalizeRestrictYonedaIso
     (hS : B.Contains S) (hS' : B.Contains S')
     (g : B.obj hS ⟶ B.obj hS')
     (U : BigFppfOver B S' hS') :
-    (OverShriek.relocalizeRestrict g).obj (yoneda.obj U) ≅
+    (CategoryTheory.OverShriek.relocalizeRestrict g).obj (yoneda.obj U) ≅
       yoneda.obj ((Over.pullback g).obj U) := by
   let adj := Over.mapPullbackAdj g
   exact NatIso.ofComponents (fun X => Equiv.toIso (adj.homEquiv _ _))
@@ -439,7 +440,7 @@ private theorem relocalizeRestrictYonedaIso_naturality
     (hS : B.Contains S) (hS' : B.Contains S')
     (g : B.obj hS ⟶ B.obj hS')
     {U V : BigFppfOver B S' hS'} (j : U ⟶ V) :
-    (OverShriek.relocalizeRestrict g).map (yoneda.map j) ≫
+    (CategoryTheory.OverShriek.relocalizeRestrict g).map (yoneda.map j) ≫
         (relocalizeRestrictYonedaIso B S S' hS hS' g V).hom =
       (relocalizeRestrictYonedaIso B S S' hS hS' g U).hom ≫
         yoneda.map ((Over.pullback g).map j) := by
@@ -452,8 +453,8 @@ private theorem mem_range_relocalizeRestrict_subfunctor
     (g : B.obj hS ⟶ B.obj hS')
     {F : (BigFppfOver B S' hS')ᵒᵖ ⥤ Type u}
     (Z : Subfunctor F) (W : (BigFppfOver B S hS)ᵒᵖ)
-    (x : ((OverShriek.relocalizeRestrict g).obj F).obj W) :
-    x ∈ (Subfunctor.range ((OverShriek.relocalizeRestrict g).map Z.ι)).obj W ↔
+    (x : ((CategoryTheory.OverShriek.relocalizeRestrict g).obj F).obj W) :
+    x ∈ (Subfunctor.range ((CategoryTheory.OverShriek.relocalizeRestrict g).map Z.ι)).obj W ↔
       x ∈ Z.obj ((Over.map g).op.obj W) := by
   constructor
   · rintro ⟨y, rfl⟩
@@ -471,10 +472,10 @@ private theorem preimage_relocalizeRestrict_eq_range_pullback
     (hpre : Z.preimage a = Subfunctor.range (yoneda.map j)) :
     let eU := relocalizeRestrictYonedaIso B S S' hS hS' g U
     let jK := (Over.pullback g).map j
-    (Subfunctor.range ((OverShriek.relocalizeRestrict g).map Z.ι)).preimage
-        (eU.inv ≫ (OverShriek.relocalizeRestrict g).map a) =
+    (Subfunctor.range ((CategoryTheory.OverShriek.relocalizeRestrict g).map Z.ι)).preimage
+        (eU.inv ≫ (CategoryTheory.OverShriek.relocalizeRestrict g).map a) =
       Subfunctor.range (yoneda.map jK) := by
-  let R := OverShriek.relocalizeRestrict g
+  let R := CategoryTheory.OverShriek.relocalizeRestrict g
   let eU := relocalizeRestrictYonedaIso B S S' hS hS' g U
   let eV := relocalizeRestrictYonedaIso B S S' hS hS' g V
   let jK := (Over.pullback g).map j
@@ -573,20 +574,20 @@ private theorem schemeTheoreticImage_restrict_eq
     (g : B.obj hS ⟶ B.obj hS') [Mono g]
     (X : AlgebraicSpaces B S' hS')
     (D : Space.ClosedSubspaces B S hS
-      ((OverShriek.relocalizeRestrict g).obj X.obj))
+      ((CategoryTheory.OverShriek.relocalizeRestrict g).obj X.obj))
     (hj : Space.IsFlat B S' hS'
-      (OverShriek.relocalizeOfRestricted g
-        (𝟙 ((OverShriek.relocalizeRestrict g).obj X.obj))))
+      (CategoryTheory.OverShriek.relocalizeOfRestricted g
+        (𝟙 ((CategoryTheory.OverShriek.relocalizeRestrict g).obj X.obj))))
     (hi : Space.IsQuasiCompact B S' hS'
-      (OverShriek.relocalizeOfRestricted g D.val.ι)) :
-    Subfunctor.range ((OverShriek.relocalizeRestrict g).map
+      (CategoryTheory.OverShriek.relocalizeOfRestricted g D.val.ι)) :
+    Subfunctor.range ((CategoryTheory.OverShriek.relocalizeRestrict g).map
       (Space.schemeTheoreticImageSubfunctor B S' hS'
-        (OverShriek.relocalizeOfRestricted g D.val.ι)).ι) = D.val := by
-  let L := OverShriek.relocalizePresheafFunctor g
-  let R := OverShriek.relocalizeRestrict g
+        (CategoryTheory.OverShriek.relocalizeOfRestricted g D.val.ι)).ι) = D.val := by
+  let L := CategoryTheory.OverShriek.relocalizePresheafFunctor g
+  let R := CategoryTheory.OverShriek.relocalizeRestrict g
   let XK := R.obj X.obj
-  let j := OverShriek.relocalizeOfRestricted g (𝟙 XK)
-  let i := OverShriek.relocalizeOfRestricted g D.val.ι
+  let j := CategoryTheory.OverShriek.relocalizeOfRestricted g (𝟙 XK)
+  let i := CategoryTheory.OverShriek.relocalizeOfRestricted g D.val.ι
   have hjmono : Mono j := relocalizeCounit_mono g X.obj
   let d := L.map D.val.ι
   have hdmono : Mono d := by
@@ -624,7 +625,7 @@ private theorem schemeTheoreticImage_restrict_eq
     let a : (L.obj XK).obj ((Over.map g).op.obj W) :=
       ⟨⟨W.unop.hom, z.val⟩, rfl⟩
     have haeval : j.app ((Over.map g).op.obj W) a = z.val :=
-      OverShriek.relocalizeDescend_self g (F := X.obj) (𝟙 XK) W.unop.hom z.val
+      CategoryTheory.OverShriek.relocalizeDescend_self g (F := X.obj) (𝟙 XK) W.unop.hom z.val
     have ha : a ∈ (Z.preimage j).obj ((Over.map g).op.obj W) := by
       change j.app ((Over.map g).op.obj W) a ∈ Z.obj ((Over.map g).op.obj W)
       rw [haeval]
@@ -654,8 +655,8 @@ private theorem presheaf_relocalizeCounit
     (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
     (hg : P (B.inclusion.map g)) :
     (P.inverseImage (BigFppfOver.toScheme B S' hS')).presheaf
-      (OverShriek.relocalizeOfRestricted g
-        (𝟙 ((OverShriek.relocalizeRestrict g).obj F))) := by
+      (CategoryTheory.OverShriek.relocalizeOfRestricted g
+        (𝟙 ((CategoryTheory.OverShriek.relocalizeRestrict g).obj F))) := by
   let h : Over.mk g ⟶ Over.mk (𝟙 (B.obj hS')) := Over.homMk g
   let Q := P.inverseImage (BigFppfOver.toScheme B S' hS')
   let : Q.IsStableUnderBaseChange :=
@@ -710,7 +711,7 @@ private theorem isQuasiCompact_of_presheaf
 
 /-- The morphism `Spec K ⟶ Spec R` of the big fppf site induced by the structure map of an
 `R`-algebra `K`. -/
-abbrev _root_.AlgebraicGeometry.Space.specAlgebraMapHom (B : BigFppfSite.{u}) (R K : Type u)
+abbrev _root_.Stacks.AlgebraicGeometry.Space.specAlgebraMapHom (B : BigFppfSite.{u}) (R K : Type u)
     [CommRing R] [CommRing K]
     [Algebra R K] (hR : B.Contains (Spec (.of R))) (hK : B.Contains (Spec (.of K))) :
     B.obj hK ⟶ B.obj hR :=
@@ -749,8 +750,8 @@ private theorem isFlat_relocalizeCounit
     (f : X.obj ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS'))))
     (hg : Flat (B.inclusion.map g)) :
     Space.IsFlat B S' hS'
-      (OverShriek.relocalizeOfRestricted g
-        (𝟙 ((OverShriek.relocalizeRestrict g).obj X.obj))) := by
+      (CategoryTheory.OverShriek.relocalizeOfRestricted g
+        (𝟙 ((CategoryTheory.OverShriek.relocalizeRestrict g).obj X.obj))) := by
   have hj := presheaf_relocalizeCounit B S S' hS hS' g X.obj f (@Flat.{u}) hg
   exact (Space.isFlat_iff_presheaf B S' hS'
     (isAlgebraicSpace_viewOver B S S' hS hS' g _
@@ -765,13 +766,13 @@ private theorem presheaf_relocalize_closedSubspace
     (f : X.obj ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS'))))
     (hg : QuasiCompact (B.inclusion.map g))
     (D : Space.ClosedSubspaces B S hS
-      ((OverShriek.relocalizeRestrict g).obj X.obj)) :
+      ((CategoryTheory.OverShriek.relocalizeRestrict g).obj X.obj)) :
     (MorphismProperty.inverseImage (@QuasiCompact.{u})
       (BigFppfOver.toScheme B S' hS')).presheaf
-      (OverShriek.relocalizeOfRestricted g D.val.ι) := by
-  let L := OverShriek.relocalizePresheafFunctor g
-  let j := OverShriek.relocalizeOfRestricted g
-    (𝟙 ((OverShriek.relocalizeRestrict g).obj X.obj))
+      (CategoryTheory.OverShriek.relocalizeOfRestricted g D.val.ι) := by
+  let L := CategoryTheory.OverShriek.relocalizePresheafFunctor g
+  let j := CategoryTheory.OverShriek.relocalizeOfRestricted g
+    (𝟙 ((CategoryTheory.OverShriek.relocalizeRestrict g).obj X.obj))
   let Q := MorphismProperty.inverseImage (@QuasiCompact.{u})
     (BigFppfOver.toScheme B S' hS')
   have hj : Q.presheaf j := presheaf_relocalizeCounit B S S' hS hS' g X.obj f _ hg
@@ -801,9 +802,9 @@ private theorem isQuasiCompact_relocalize_closedSubspace
     (f : X.obj ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS'))))
     (hg : QuasiCompact (B.inclusion.map g))
     (D : Space.ClosedSubspaces B S hS
-      ((OverShriek.relocalizeRestrict g).obj X.obj)) :
+      ((CategoryTheory.OverShriek.relocalizeRestrict g).obj X.obj)) :
     Space.IsQuasiCompact B S' hS'
-      (OverShriek.relocalizeOfRestricted g D.val.ι) :=
+      (CategoryTheory.OverShriek.relocalizeOfRestricted g D.val.ι) :=
   isQuasiCompact_of_presheaf B S' hS'
     (isAlgebraicSpace_viewOver B S S' hS hS' g _ D.property.1) X.property _
     (presheaf_relocalize_closedSubspace B S S' hS hS' g X f hg D)
@@ -933,7 +934,7 @@ private theorem ideal_eq_ker_snd_of_schemeTheoreticImage_eq
     (hchart : Space.schemeTheoreticImageSubfunctor B S hS (pullback.snd i a) =
       Subfunctor.range (yoneda.map jV)) :
     I = ((BigFppfOver.toScheme B S hS).map (hi.rep.snd a)).ker := by
-  let e : yoneda.obj (hi.rep.pullback a) ≅ pullback i a := (hi.rep.isPullback a).isoPullback
+  let e : yoneda.obj (hi.rep.pullback a) ≅ Limits.pullback i a := (hi.rep.isPullback a).isoPullback
   have hrange : Subfunctor.range (yoneda.map (hi.rep.snd a)) =
       Subfunctor.range (pullback.snd i a) := by
     have he : yoneda.map (hi.rep.snd a) = e.hom ≫ pullback.snd i a :=
@@ -958,21 +959,21 @@ along `CategoryTheory.OverShriek.relocalizeRestrict`, and `D'_K` is the base cha
 closed subspace `D'`, `CategoryTheory.OverShriek.relocalizeRestrictSubfunctor`, a closed subspace
 of `X_K`. The divisor `D'` is the scheme-theoretic image of `D → X_K → X`. -/
 @[stacks 0DMC]
-theorem _root_.AlgebraicGeometry.Space.exists_isEffectiveCartierDivisor_genericFibre_eq
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_isEffectiveCartierDivisor_genericFibre_eq
     {R : Type u} [CommRing R] [IsDomain R] [ValuationRing R]
     {K : Type u} [Field K] [Algebra R K] [IsFractionRing R K]
     (B : BigFppfSite.{u}) (hR : B.Contains (Spec (.of R))) (hK : B.Contains (Spec (.of K)))
     (X : AlgebraicSpaces B (Spec (.of R)) hR)
     (hX : Space.IsSmooth B (Spec (.of R)) hR (Space.toBaseSiteMap B (Spec (.of R)) hR X.obj))
     (D : Space.ClosedSubspaces B (Spec (.of K)) hK
-      ((OverShriek.relocalizeRestrict (Space.specAlgebraMapHom B R K hR hK)).obj X.obj))
+      ((CategoryTheory.OverShriek.relocalizeRestrict (Space.specAlgebraMapHom B R K hR hK)).obj X.obj))
     (hD : Space.IsEffectiveCartierDivisor B (Spec (.of K)) hK
-      ⟨(OverShriek.relocalizeRestrict (Space.specAlgebraMapHom B R K hR hK)).obj X.obj,
+      ⟨(CategoryTheory.OverShriek.relocalizeRestrict (Space.specAlgebraMapHom B R K hR hK)).obj X.obj,
         isAlgebraicSpace_relocalizeRestrict B (Spec (.of K)) (Spec (.of R)) hK hR
           (Space.specAlgebraMapHom B R K hR hK) X.obj X.property⟩ D) :
     ∃ D' : Space.ClosedSubspaces B (Spec (.of R)) hR X.obj,
       Space.IsEffectiveCartierDivisor B (Spec (.of R)) hR X D' ∧
-        OverShriek.relocalizeRestrictSubfunctor (Space.specAlgebraMapHom B R K hR hK) D'.val =
+        CategoryTheory.OverShriek.relocalizeRestrictSubfunctor (Space.specAlgebraMapHom B R K hR hK) D'.val =
           D.val := by
   let f := Space.toBaseSiteMap B (Spec (.of R)) hR X.obj
   let hf := hX
@@ -982,19 +983,19 @@ theorem _root_.AlgebraicGeometry.Space.exists_isEffectiveCartierDivisor_genericF
   let hDalgR := isAlgebraicSpace_viewOver B
     (Spec (.of K)) (Spec (.of R)) hK hR g
     D.val.toFunctor hDalg
-  let i : (OverShriek.relocalizePresheafFunctor g).obj D.val.toFunctor ⟶ X.obj :=
-    OverShriek.relocalizeOfRestricted g D.val.ι
-  let XK := (OverShriek.relocalizeRestrict g).obj X.obj
-  let j : (OverShriek.relocalizePresheafFunctor g).obj XK ⟶ X.obj :=
-    OverShriek.relocalizeOfRestricted g (𝟙 XK)
-  have hi : (OverShriek.relocalizePresheafFunctor g).map D.val.ι ≫ j = i :=
+  let i : (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj D.val.toFunctor ⟶ X.obj :=
+    CategoryTheory.OverShriek.relocalizeOfRestricted g D.val.ι
+  let XK := (CategoryTheory.OverShriek.relocalizeRestrict g).obj X.obj
+  let j : (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj XK ⟶ X.obj :=
+    CategoryTheory.OverShriek.relocalizeOfRestricted g (𝟙 XK)
+  have hi : (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map D.val.ι ≫ j = i :=
     relocalize_map_comp_counit g D.val.ι
   let Z := Space.schemeTheoreticImage B (Spec (.of R)) hR i X.property
   have hgQC : QuasiCompact (B.inclusion.map g) := by
     change QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap R K)))
     infer_instance
   have hDglobal :
-      Subfunctor.range ((OverShriek.relocalizeRestrict g).map Z.val.ι) = D.val := by
+      Subfunctor.range ((CategoryTheory.OverShriek.relocalizeRestrict g).map Z.val.ι) = D.val := by
     have : Mono g := specAlgebraMapHom_mono B hR hK
     apply schemeTheoreticImage_restrict_eq B (Spec (.of K))
       (Spec (.of R)) hK hR g X D
@@ -1040,18 +1041,18 @@ theorem _root_.AlgebraicGeometry.Space.exists_isEffectiveCartierDivisor_genericF
       hjV hchartImageRange
     let W : BigFppfOver B (Spec (.of K)) hK :=
       (Over.pullback g).obj U
-    let eW : (OverShriek.relocalizeRestrict g).obj (yoneda.obj U) ≅
+    let eW : (CategoryTheory.OverShriek.relocalizeRestrict g).obj (yoneda.obj U) ≅
         yoneda.obj W :=
       relocalizeRestrictYonedaIso B (Spec (.of K))
         (Spec (.of R)) hK hR g U
     let aK : yoneda.obj W ⟶ XK :=
-      eW.inv ≫ (OverShriek.relocalizeRestrict g).map a
+      eW.inv ≫ (CategoryTheory.OverShriek.relocalizeRestrict g).map a
     let QE := MorphismProperty.inverseImage (@Etale.{u})
       (BigFppfOver.toScheme B (Spec (.of K)) hK)
     let : MorphismProperty.RespectsIso (@Etale.{u} : MorphismProperty Scheme.{u}) :=
       @MorphismProperty.IsStableUnderBaseChange.respectsIso _ _ _
         Etale.etale_isStableUnderBaseChange
-    have hRae : QE.presheaf ((OverShriek.relocalizeRestrict g).map a) :=
+    have hRae : QE.presheaf ((CategoryTheory.OverShriek.relocalizeRestrict g).map a) :=
       Space.presheaf_restrict B (Spec (.of R))
         (Spec (.of K)) hR hK g (@Etale.{u}) a
         (by simpa using haEtale)
@@ -1113,8 +1114,8 @@ theorem _root_.AlgebraicGeometry.Space.exists_isEffectiveCartierDivisor_genericF
     apply Stacks.Divisors.isEffectiveCartierDivisor_of_generic_kernel (B.inclusion.map U.hom)
       p q H bS t (H.lift_fst _ _ _) I hIker
     rwa [← hJcomap]
-  · rw [← Subfunctor.range_ι (OverShriek.relocalizeRestrictSubfunctor g Z.val),
-      OverShriek.ι_relocalizeRestrictSubfunctor]
+  · rw [← Subfunctor.range_ι (CategoryTheory.OverShriek.relocalizeRestrictSubfunctor g Z.val),
+      CategoryTheory.OverShriek.ι_relocalizeRestrictSubfunctor]
     exact hDglobal
 
 end AlgebraicGeometry.GenericFibreExtension
@@ -1279,8 +1280,8 @@ theorem exists_isEffectiveCartierDivisor_preimage_eq_of_isPullback
     infer_instance
   have hIker := GenericFibreExtension.ideal_eq_ker_snd_of_schemeTheoreticImage_eq B S hS a jV
     hiPres I eV hjV hchartImageRange
-  let pr₁ : pullback u g ⟶ U := pullback.fst u g
-  let pr₂ : pullback u g ⟶ TK := pullback.snd u g
+  let pr₁ : Limits.pullback u g ⟶ U := pullback.fst u g
+  let pr₂ : Limits.pullback u g ⟶ TK := pullback.snd u g
   let tK : T ⟶ TK := Yoneda.fullyFaithful.preimage
     (hiPres.rep.fst a ≫ D.val.ι ≫ πKR)
   have htK : b ≫ u = tK ≫ g := by
@@ -1289,12 +1290,12 @@ theorem exists_isEffectiveCartierDivisor_preimage_eq_of_isPullback
       ← Category.assoc, ← (hiPres.rep.isPullback a).w, Category.assoc, Category.assoc,
       Category.assoc]
     exact congrArg (fun φ => hiPres.rep.fst a ≫ D.val.ι ≫ φ) hsq.w
-  let t' : T ⟶ pullback u g := pullback.lift b tK htK
+  let t' : T ⟶ Limits.pullback u g := pullback.lift b tK htK
   have hW : IsPullback (yoneda.map pr₁) (yoneda.map pr₂) (yoneda.map u) (yoneda.map g) :=
     (IsPullback.of_hasPullback u g).map yoneda
   have hcomm : (yoneda.map pr₁ ≫ a) ≫ πR = yoneda.map pr₂ ≫ yoneda.map g := by
     rw [Category.assoc, ← hu, ← yoneda.map_comp, ← yoneda.map_comp, pullback.condition]
-  let aK : yoneda.obj (pullback u g) ⟶ YK.obj :=
+  let aK : yoneda.obj (Limits.pullback u g) ⟶ YK.obj :=
     hsq.lift (yoneda.map pr₁ ≫ a) (yoneda.map pr₂) hcomm
   have haKj : aK ≫ j.hom = yoneda.map pr₁ ≫ a := hsq.lift_fst _ _ _
   have haKπ : aK ≫ πKR = yoneda.map pr₂ := hsq.lift_snd _ _ _
@@ -1311,7 +1312,7 @@ theorem exists_isEffectiveCartierDivisor_preimage_eq_of_isPullback
   have haK : Space.IsEtale B S hS aK := GenericFibreExtension.isEtale_of_presheaf B S hS aK haKpre
   obtain ⟨J, E, jE, eE, hJCartier, hjE, hpreE⟩ :=
     Space.hasEffectiveCartierEtalePullbacks_of_isEffectiveCartier B S hS YK D hD _ aK haK
-  let jVK : pullback jV pr₁ ⟶ pullback u g := pullback.snd jV pr₁
+  let jVK : Limits.pullback jV pr₁ ⟶ Limits.pullback u g := pullback.snd jV pr₁
   have hpreK : D.val.preimage aK = Subfunctor.range (yoneda.map jVK) := by
     rw [← preimage_range_yoneda_map_of_isPullback (IsPullback.of_hasPullback jV pr₁), ← hpre,
       ← hDglobal]
@@ -1354,3 +1355,4 @@ theorem exists_isEffectiveCartierDivisor_preimage_eq_of_isPullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

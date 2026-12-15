@@ -62,11 +62,13 @@ morphism factors through `α`, so it was zero in `cokernel α` all along.
 * [Stacks Project, Tag 08AG](https://stacks.math.columbia.edu/tag/08AG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace CategoryTheory.ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 variable {C : Type*} [Category* C] [Abelian C]
 
@@ -92,7 +94,7 @@ theorem mono_cokernel_map_of_exact (hfg : f ≫ g = 0)
   have hstep : (x' ≫ T.f) ≫ cokernel.π β = 0 := by
     rw [Category.assoc, ← hπα, ← reassoc_of% hx', hx, comp_zero]
   obtain ⟨A₂, π₂, hπ₂, (y : A₂ ⟶ Y₂), (hy : π₂ ≫ x' ≫ T.f = y ≫ β)⟩ :=
-    (cokernelSequence_exact β).exact_up_to_refinements (x' ≫ T.f) hstep
+    (CategoryTheory.ShortComplex.cokernelSequence_exact β).exact_up_to_refinements (x' ≫ T.f) hstep
   have hyg : y ≫ g = 0 := zero_of_comp_mono γ (by
     rw [Category.assoc, ← hcomm₂, ← reassoc_of% hy]
     simp)
@@ -124,14 +126,15 @@ The three assertions are `CategoryTheory.ShortComplex.mono_cokernel_map_of_exact
 `CategoryTheory.ShortComplex.epi_cokernel_map_of_epi`. -/
 theorem shortExact_cokernelShortComplex (hfg : f ≫ g = 0)
     (hS : (ShortComplex.mk f g hfg).ShortExact) (hT : T.ShortExact) [Mono γ] :
-    (T.cokernelShortComplex comm₁ comm₂).ShortExact :=
+    ((cokernelShortComplex T comm₁ comm₂)).ShortExact :=
   have := hS.epi_g
   have := hT.mono_f
   have := hT.epi_g
-  { exact := hT.exact.exact_cokernelShortComplex comm₁ comm₂
+  { exact := (CategoryTheory.ShortComplex.Exact.exact_cokernelShortComplex (hT := hT.exact) comm₁ comm₂)
     mono_f := mono_cokernel_map_of_exact T comm₁ hfg hS.exact comm₂
     epi_g := epi_cokernel_map_of_epi T comm₂ }
 
 end CategoryTheory.ShortComplex
 
 end
+end Stacks

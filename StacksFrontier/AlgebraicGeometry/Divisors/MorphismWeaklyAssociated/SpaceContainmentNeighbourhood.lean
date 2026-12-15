@@ -92,13 +92,15 @@ silently and that this development carries; see
 * [Stacks Project, Tag 0CW2](https://stacks.math.columbia.edu/tag/0CW2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Topology
+open _root_.CategoryTheory _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A neighbourhood of a point contains every generalization of that point.** A set which is a
 neighbourhood of `x` contains an open set containing `x`, and a point specializing to `x` lies
@@ -109,7 +111,7 @@ No constructibility is needed, and this is the direction of
 is recorded because it is what makes the generalization hypothesis of Morphisms 05LW no weaker
 than 05LW's conclusion. -/
 @[sga "1 IV 6.3" "necessity"]
-theorem specializes_subset_of_mem_nhds {X : Scheme.{u}} {E : Set X} {x : X} (hE : E ∈ 𝓝 x) :
+theorem specializes_subset_of_mem_nhds {X : AlgebraicGeometry.Scheme.{u}} {E : Set X} {x : X} (hE : E ∈ 𝓝 x) :
     {x' : X | x' ⤳ x} ⊆ E := by
   obtain ⟨W, hWE, hWopen, hxW⟩ := mem_nhds_iff.1 hE
   exact fun _ hx' ↦ hWE (hx'.mem_open hWopen hxW)
@@ -126,7 +128,7 @@ hypothesis is worth: for a locally constructible `E` it is worth exactly the con
 proof that assumes it has assumed what it set out to prove. -/
 @[sga "1 IV 6.3" "special case", sga "3 XV 3.3" "partial"]
 theorem mem_nhds_iff_specializes_subset_of_isLocallyConstructible
-    {X : Scheme.{u}} {E : Set X} {x : X} (hE : IsLocallyConstructible E) :
+    {X : AlgebraicGeometry.Scheme.{u}} {E : Set X} {x : X} (hE : IsLocallyConstructible E) :
     E ∈ 𝓝 x ↔ {x' : X | x' ⤳ x} ⊆ E :=
   ⟨specializes_subset_of_mem_nhds,
     mem_nhds_of_isLocallyConstructible_of_specializes_subset hE⟩
@@ -135,7 +137,7 @@ namespace Space
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0CVV composed with Morphisms 05LW: the assassin containment locus is a
 neighbourhood of any point all of whose generalizations it contains.** In the situation of
@@ -154,7 +156,7 @@ specialized to the containment locus, not a reduction of it; see the module docs
 theorem mem_nhds_relativeAssassinContainmentLocus_of_specializes_subset
     {X : AlgebraicSpaces B S hS} (V : BigFppfOver B S hS)
     (f : X ⟶ schemeSpace V) (hf : IsFinitePresentation B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (hFfp : SheafOfModules.IsFinitePresentationOnSite F)
     (U : Subfunctor X.obj) (hU : IsOpenSubspace B S hS U)
     (hUqc : IsQuasiCompact B S hS (U.ι ≫ f.hom))
@@ -176,7 +178,7 @@ of the dévissage's shrinking step are the same statement. -/
 theorem mem_nhds_relativeAssassinContainmentLocus_iff_specializes_subset
     {X : AlgebraicSpaces B S hS} (V : BigFppfOver B S hS)
     (f : X ⟶ schemeSpace V) (hf : IsFinitePresentation B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (hFfp : SheafOfModules.IsFinitePresentationOnSite F)
     (U : Subfunctor X.obj) (hU : IsOpenSubspace B S hS U)
     (hUqc : IsQuasiCompact B S hS (U.ι ≫ f.hom))
@@ -199,7 +201,7 @@ condition. The same remark applies: `hspec` is equivalent to the conclusion. -/
 theorem exists_isOpen_forall_relativeWeaklyAssociatedPoints_mem_of_specializes_subset
     {X : AlgebraicSpaces B S hS} (V : BigFppfOver B S hS)
     (f : X ⟶ schemeSpace V) (hf : IsFinitePresentation B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (hFfp : SheafOfModules.IsFinitePresentationOnSite F)
     (U : Subfunctor X.obj) (hU : IsOpenSubspace B S hS U)
     (hUqc : IsQuasiCompact B S hS (U.ι ≫ f.hom))
@@ -270,7 +272,7 @@ must come from instead. -/
 theorem mem_nhds_relativeAssassinContainmentLocus_of_specStalkBaseChange_image_subset
     {X : AlgebraicSpaces B S hS} (V : BigFppfOver B S hS)
     (f : X ⟶ schemeSpace V) (hf : IsFinitePresentation B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (hFfp : SheafOfModules.IsFinitePresentationOnSite F)
     (U : Subfunctor X.obj) (hU : IsOpenSubspace B S hS U)
     (hUqc : IsQuasiCompact B S hS (U.ι ≫ f.hom))
@@ -358,7 +360,7 @@ containment of the fibre over the closed point — none of which is a containmen
 theorem mem_nhds_relativeAssassinContainmentLocus_iff_specStalkBaseChange_image_subset
     {X : AlgebraicSpaces B S hS} (V : BigFppfOver B S hS)
     (f : X ⟶ schemeSpace V) (hf : IsFinitePresentation B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (hFfp : SheafOfModules.IsFinitePresentationOnSite F)
     (U : Subfunctor X.obj) (hU : IsOpenSubspace B S hS U)
     (hUqc : IsQuasiCompact B S hS (U.ι ≫ f.hom))
@@ -381,3 +383,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

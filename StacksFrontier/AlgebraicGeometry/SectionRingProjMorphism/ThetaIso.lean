@@ -63,7 +63,7 @@ open Stacks.AmpleProjectiveImmersion (tensorPowerModule)
 open Stacks.NonvanishingLocusRestrict (nonvanishingLocusOn)
 open Stacks.TensorPowerTrivialize (resTop)
 open Stacks.GradedLocalization (gradedPiece)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading)
 open Stacks.AlgebraicGeometry.ProjChartGradedTheta (twistM)
 open Stacks.AlgebraicGeometry.ProjChartGradedThetaBuild (laurentRestrict)
 open Stacks.AlgebraicGeometry.SectionsBaseChange (pullbackUnitSections)
@@ -196,7 +196,7 @@ def intPowFraction (hf : f ∈ 𝒜 d) (m : ℤ) :
         rw [nsmul_eq_mul, ← toNat_mul_add_mul d m]; push_cast; ring]
       rw [AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading_natCast,
         AlgebraicGeometry.ProjectiveSpectrum.Proj.mem_homogeneousSubmodule]
-      exact pow_mem hf m.toNat)⟩
+      exact MorphismToProj.HomogeneousRatios.pow_mem hf m.toNat)⟩
 
 /-- **The chart value of `f ^ m⁺ / f ^ m⁻` does not vanish anywhere on `T_{ψ(f)}`**, in every
 integer degree `d m`. -/
@@ -207,7 +207,7 @@ theorem le_nonvanishingLocusOn_intChartSection_intPowFraction (hd : 0 < d) (m : 
           (intPowFraction hf m)) :=
   le_nonvanishingLocusOn_intChartSection ψ hf (ψ.chartOpen_eq hf hd).le hd ((d : ℤ) * m)
     (intPowFraction hf m) ((-m).toNat) (m.toNat * d) (toNat_mul_add_mul d m)
-    (pow_mem hf m.toNat) rfl
+    (MorphismToProj.HomogeneousRatios.pow_mem hf m.toNat) rfl
     (ψ.le_nonvanishingOpen_pow hf (ψ.chartOpen_eq hf hd).le m.toNat)
 
 end IntPow
@@ -299,7 +299,7 @@ theorem isIso_pullback_theta_app_mul {d : ℕ} (hd : 0 < d) {f : A} (hf : f ∈ 
     ((ψ.le_nonvanishingOpen_pow hf hV m).trans
       (le_iSup (fun g : 𝒜 (m * d) =>
         nonvanishingOpen T (natTensorPow L (m * d)) (ψ.toFun (m * d) g))
-        ⟨f ^ m, pow_mem hf m⟩)) hVU
+        ⟨f ^ m, MorphismToProj.HomogeneousRatios.pow_mem hf m⟩)) hVU
 
 /-! ### `θ` in every integer multiple of one degree, on one chart -/
 
@@ -442,11 +442,11 @@ private theorem exists_nvOpen_mem_le_coveringOpen {x : X}
 component of `Stacks.SectionRingProjMorphism.Theta.projTheta`, pulled back along the inclusion of
 `V` into the open `⋃_a X_a`. -/
 theorem isIso_pullback_projTheta_app_mul {e : ℕ} (s : powSections L e) (he : 0 < e)
-    (hf : DirectSum.of (powSections L) e s ∈ grading L e) {V : X.Opens} (hV : V ≤ nvOpen L s)
+    (hf : DirectSum.of (powSections L) e s ∈ AmpleFiniteAvoidance.grading L e) {V : X.Opens} (hV : V ≤ nvOpen L s)
     (hVU : V ≤ (canonicalSections L).coveringOpen) {m : ℕ} (hm : 0 < m) :
     IsIso ((Scheme.Modules.pullback (X.homOfLE hVU)).map
       ((projTheta L).app ((m * e : ℕ) : ℤ))) :=
-  Stacks.AlgebraicGeometry.ProjChartGradedThetaIso.isIso_pullback_theta_app_mul (grading L)
+  Stacks.AlgebraicGeometry.ProjChartGradedThetaIso.isIso_pullback_theta_app_mul (AmpleFiniteAvoidance.grading L)
     (canonicalSections L) he hf
     (hV.trans (le_of_eq (nonvanishingOpen_canonicalSections_of L e s hf).symm)) hVU hm
 
@@ -468,10 +468,10 @@ over `X_s` for **every** `n : ℤ`, where `s` is a homogeneous element of `Γ_*(
 `e ≥ 1`. The map is the degree-`e n` component of `Stacks.SectionRingProjMorphism.Theta.projTheta`,
 pulled back along the inclusion of `V` into the open `⋃_a X_a`. -/
 theorem isIso_pullback_projTheta_app_intMul {e : ℕ} (s : powSections L e) (he : 0 < e)
-    (hf : DirectSum.of (powSections L) e s ∈ grading L e) {V : X.Opens} (hV : V ≤ nvOpen L s)
+    (hf : DirectSum.of (powSections L) e s ∈ AmpleFiniteAvoidance.grading L e) {V : X.Opens} (hV : V ≤ nvOpen L s)
     (hVU : V ≤ (canonicalSections L).coveringOpen) (n : ℤ) :
     IsIso ((Scheme.Modules.pullback (X.homOfLE hVU)).map ((projTheta L).app ((e : ℤ) * n))) :=
-  Stacks.AlgebraicGeometry.ProjChartGradedThetaIso.isIso_pullback_theta_app_intMul (grading L)
+  Stacks.AlgebraicGeometry.ProjChartGradedThetaIso.isIso_pullback_theta_app_intMul (AmpleFiniteAvoidance.grading L)
     (canonicalSections L) he hf
     (hV.trans (le_of_eq (nonvanishingOpen_canonicalSections_of L e s hf).symm)) hVU n
 

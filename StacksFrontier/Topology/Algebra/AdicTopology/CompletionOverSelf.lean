@@ -29,6 +29,7 @@ rings.
 * [Stacks Project, Tag 0AI3](https://stacks.math.columbia.edu/tag/0AI3)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -136,3 +137,4 @@ end Main
 end TopologicalRing
 
 end
+end Stacks

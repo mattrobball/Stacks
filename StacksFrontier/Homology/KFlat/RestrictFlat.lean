@@ -20,9 +20,11 @@ is acyclic because `S` is flat, so `P ⊗_R N` is acyclic.  Hence `P`, read over
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory MonoidalCategory
 
 namespace CochainComplex.KFlat
+open scoped _root_.CochainComplex
 
 universe u
 
@@ -64,3 +66,4 @@ theorem kFlat_restrictScalarsLarge_of_flat (φ : R →+* S) (hφ : φ.Flat)
     ((CochainComplex.restrictScalarsLarge_acyclic_iff.{u} φ _).2 hT)
 
 end CochainComplex.KFlat
+end Stacks

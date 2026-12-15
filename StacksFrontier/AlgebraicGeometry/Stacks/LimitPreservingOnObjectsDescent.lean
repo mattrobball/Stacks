@@ -24,9 +24,11 @@ stage.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open GlueKernel BigAffineFppf
 
@@ -35,7 +37,7 @@ universe u
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Functor.Fiber.fiberInclusion CategoryTheory.Bicategory.InducedBicategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Limit preservation on objects through a covering family of lifts.** Let `f : 𝒳 ⟶ 𝒴` be a
 1-morphism of stacks in groupoids over the big fppf site of `S` satisfying relative descent of
@@ -44,10 +46,10 @@ morphisms and of equalities along cofiltered limits of affine schemes, and let `
 morphism `T ⟶ U` locally of finite presentation. If `a ≫ f` is limit preserving on objects, then
 so is `f`. -/
 theorem isLimitPreservingOnObjects_of_comp_of_singleCover_lift
-    {𝒲 𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒲 𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (a : 𝒲 ⟶ 𝒳) (f : 𝒳 ⟶ 𝒴)
-    (h𝒳 : 𝒳.val.p.IsStack (BigFppfOver.topology B S hS))
-    (h𝒴 : 𝒴.val.p.IsStack (BigFppfOver.topology B S hS))
+    (h𝒳 : (CategoryTheory.Functor.IsStack 𝒳.val.p (BigFppfOver.topology B S hS)))
+    (h𝒴 : (CategoryTheory.Functor.IsStack 𝒴.val.p (BigFppfOver.topology B S hS)))
     (hHom : ∀ {J : Type u} [Category.{u} J] [IsCofiltered J] (D : J ⥤ BigAffineFppf B S hS)
       (c : Cone D), IsLimit ((BigAffineFppf.toScheme B S hS).mapCone c) →
         RelativeDescentHom.{u, u, u, u, u} B S hS f D c)
@@ -55,9 +57,9 @@ theorem isLimitPreservingOnObjects_of_comp_of_singleCover_lift
       (c : Cone D), IsLimit ((BigAffineFppf.toScheme B S hS).mapCone c) →
         RelativeDescentEq.{u, u, u, u, u} B S hS f D c)
     (H : ∀ (U : BigFppfOver B S hS) (y : 𝒳.val.p.Fiber U),
-      ∃ (T : B.Schemes) (m : T ⟶ U.left), Flat (B.inclusion.map m) ∧
-        LocallyOfFinitePresentation (B.inclusion.map m) ∧ Surjective (B.inclusion.map m) ∧
-        ∃ (z : 𝒲.val.obj) (φ : (CatFiberedInGroupoids.homFunctor a).obj z ⟶ y.val),
+      ∃ (T : B.Schemes) (m : T ⟶ U.left), AlgebraicGeometry.Flat (B.inclusion.map m) ∧
+        AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map m) ∧ AlgebraicGeometry.Surjective (B.inclusion.map m) ∧
+        ∃ (z : 𝒲.val.obj) (φ : (CategoryTheory.CatFiberedInGroupoids.homFunctor a).obj z ⟶ y.val),
           𝒳.val.p.IsHomLift
             (Over.homMk m rfl : (Over.mk (m ≫ U.hom) : BigFppfOver B S hS) ⟶ U) φ)
     (hLP : BigFppfOver.IsLimitPreservingOnObjects.{u, u, u} B S hS 𝒲 𝒴 (a ≫ f)) :
@@ -67,13 +69,13 @@ theorem isLimitPreservingOnObjects_of_comp_of_singleCover_lift
   let : 𝒲.val.p.IsFibered := 𝒲.property.isFibered
   let : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
   let : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
-  have hp : 𝒳.val.p.IsFiberedInGroupoids := 𝒳.property
-  have hq : 𝒴.val.p.IsFiberedInGroupoids := 𝒴.property
+  have hp : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.val.p) := 𝒳.property
+  have hq : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.val.p) := 𝒴.property
   let ι := BigAffineFppf.inclusion B S hS
-  let Fa := CatFiberedInGroupoids.homFunctor a
-  let Ff := CatFiberedInGroupoids.homFunctor f
-  have hFa : Fa ⋙ 𝒳.val.p = 𝒲.val.p := CatFiberedInGroupoids.homFunctor_comp_p a
-  have hFf : Ff ⋙ 𝒴.val.p = 𝒳.val.p := CatFiberedInGroupoids.homFunctor_comp_p f
+  let Fa := CategoryTheory.CatFiberedInGroupoids.homFunctor a
+  let Ff := CategoryTheory.CatFiberedInGroupoids.homFunctor f
+  have hFa : Fa ⋙ 𝒳.val.p = 𝒲.val.p := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p a
+  have hFf : Ff ⋙ 𝒴.val.p = 𝒳.val.p := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f
   -- a single-member covering of a stage over whose base change `x` lifts to `𝒲`
   obtain ⟨i₀, s₀, W₀, hW₀, w, hcov, z, φ, hφ⟩ := exists_singleCover_lift B S hS a H D c hc i x
   refine exists_descent_of_singleCover B S hS 𝒳.val.p 𝒴.val.p Ff hp hq hFf h𝒳 h𝒴
@@ -96,7 +98,7 @@ theorem isLimitPreservingOnObjects_of_comp_of_singleCover_lift
   let j₀ : Over i₀ := Over.mk (𝟙 i₀)
   obtain ⟨t₀, ht₀⟩ : ∃ t : V.obj j₀ ⟶ ι.obj (D.obj i),
       t = Vs.app j₀ ≫ ι.map (D.map (j₀.hom ≫ s₀)) := ⟨_, rfl⟩
-  let y' : 𝒴.val.p.Fiber (V.obj j₀) := pullbackFiber 𝒴.val.p y t₀
+  let y' : 𝒴.val.p.Fiber (V.obj j₀) := CategoryTheory.Functor.pullbackFiber 𝒴.val.p y t₀
   obtain ⟨π, hπ⟩ : ∃ π : y'.val ⟶ y.val, π = IsPreFibered.pullbackMap y.property t₀ := ⟨_, rfl⟩
   have iπ : 𝒴.val.p.IsHomLift t₀ π := by
     rw [hπ]
@@ -149,5 +151,7 @@ theorem isLimitPreservingOnObjects_of_comp_of_singleCover_lift
     exact (Category.assoc _ _ _).symm.trans (congrArg (· ≫ γ) (Ff.map_comp _ _).symm)
 
 end Stack
+open scoped _root_.AlgebraicGeometry
 
 end AlgebraicGeometry
+end Stacks

@@ -74,15 +74,17 @@ instance, so they are equal only by proof irrelevance, which `rw` does not see.
 * [Stacks Project, Tag 071N](https://stacks.math.columbia.edu/tag/071N)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 variable {C : Type*} [Category C] [HasPullbacks C] {X Y Z : C} (v : Z ⟶ Y) (a : X ⟶ Y)
 
@@ -118,10 +120,11 @@ theorem pullbackFstCompMapSndIso_hom_app_left (T : Over Z) :
 end CategoryTheory.Over
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Reindexing
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : SmallEtale B S hS)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : SmallEtale B S hS)
 
 /-- The reindexing of modules along the localization equivalence is additive. -/
 instance additive_objRestrictFunctor : (objRestrictFunctor B S hS U).Additive where
@@ -157,8 +160,8 @@ def postcomposeBaseChangeIso :
       postcompose B Y.obj Y.property V ⋙ smallEtaleBaseChange B a :=
   Functor.fullyFaithfulCancelRight (SmallEtale.inclusion B X.obj X.property)
     (NatIso.ofComponents
-      (fun T ↦ (Over.pullbackFstCompMapSndIso V.obj.hom a).app T.obj)
-      (fun {_T _T'} k ↦ (Over.pullbackFstCompMapSndIso V.obj.hom a).hom.naturality k.hom))
+      (fun T ↦ (CategoryTheory.Over.pullbackFstCompMapSndIso V.obj.hom a).app T.obj)
+      (fun {_T _T'} k ↦ (CategoryTheory.Over.pullbackFstCompMapSndIso V.obj.hom a).hom.naturality k.hom))
 
 /-- The comparison of `AlgebraicGeometry.SmallEtale.postcomposeBaseChangeIso`, read on the
 underlying objects of the big étale slice:  it is the pasting comparison
@@ -167,7 +170,7 @@ theorem inclusion_map_postcomposeBaseChangeIso_hom_app
     (T : SmallEtale B V.obj.left.obj V.obj.left.property) :
     (SmallEtale.inclusion B X.obj X.property).map
         ((postcomposeBaseChangeIso B a V).hom.app T) =
-      (Over.pullbackFstCompMapSndIso V.obj.hom a).hom.app T.obj := by
+      (CategoryTheory.Over.pullbackFstCompMapSndIso V.obj.hom a).hom.app T.obj := by
   simp only [postcomposeBaseChangeIso, Functor.fullyFaithfulCancelRight_hom_app,
     Functor.map_preimage]
   rfl
@@ -177,7 +180,7 @@ inclusion of the small étale category spelled out as the `hom` field. -/
 theorem postcomposeBaseChangeIso_hom_app_hom
     (T : SmallEtale B V.obj.left.obj V.obj.left.property) :
     ((postcomposeBaseChangeIso B a V).hom.app T).hom =
-      (Over.pullbackFstCompMapSndIso V.obj.hom a).hom.app T.obj :=
+      (CategoryTheory.Over.pullbackFstCompMapSndIso V.obj.hom a).hom.app T.obj :=
   inclusion_map_postcomposeBaseChangeIso_hom_app B a V T
 
 /-- The comparison of `AlgebraicGeometry.SmallEtale.postcomposeBaseChangeIso` on underlying
@@ -308,7 +311,7 @@ theorem comparisonComp_sliceBaseChangeLocalizationIso :
   refine NatTrans.ext (funext fun T => ?_)
   induction T with | op T => ?_
   let G : ∀ {P Q : B.Scheme}, (P ⟶ Q) → _ := fun m ↦
-    (forget₂ CommRingCat.{u} RingCat.{u}).map (Scheme.Γ.map (op (B.inclusion.map m)))
+    (forget₂ CommRingCat.{u} RingCat.{u}).map (AlgebraicGeometry.Scheme.Γ.map (op (B.inclusion.map m)))
   have hG : ∀ {P Q R : B.Scheme} (f : P ⟶ Q) (g : Q ⟶ R), G g ≫ G f = G (f ≫ g) := by
     intro P Q R f g
     simp [G, ← Functor.map_comp]
@@ -366,11 +369,11 @@ def rightDerivedLocalizedPushforwardObjIso
         ((objRestrictFunctor B X.obj X.property ((smallEtaleBaseChange B a).obj V)).obj M) :=
   haveI hacyc : Stacks.RightDerivedComp.acyclic
       (objRestrictFunctor B X.obj X.property ((smallEtaleBaseChange B a).obj V)) M := fun q hq ↦
-    Functor.isZero_rightDerived_of_exactFunctor _
+    CategoryTheory.Functor.isZero_rightDerived_of_exactFunctor _
       ((exactFunctor_iff _).2 ⟨inferInstance, inferInstance⟩) M q hq
-  ((Functor.rightDerivedCompIso (localizedPushforwardBaseChange B a V)
+  ((CategoryTheory.Functor.rightDerivedCompIso (localizedPushforwardBaseChange B a V)
       (objRestrictFunctor B Y.obj Y.property V) n).app M).symm ≪≫
-    (Functor.rightDerivedIsoOfNatIso (localizedPushforwardBaseChangeIso B a V) n).app M ≪≫
+    (CategoryTheory.Functor.rightDerivedIsoOfNatIso (localizedPushforwardBaseChangeIso B a V) n).app M ≪≫
     Stacks.RightDerivedComp.objIso
       (objRestrictFunctor B X.obj X.property ((smallEtaleBaseChange B a).obj V))
       (injectiveResolution M) hacyc
@@ -388,23 +391,23 @@ quasi-coherent**, for `a` quasi-compact and separated and `𝓕` quasi-coherent 
 every degree. -/
 theorem
   isQuasicoherentOnSite_over_rightDerived_pushforward_of_isAffine_of_quasiCompact_of_isSeparatedHom
-    [QuasiCompact (schemeHom B a)] [IsSeparated (schemeHom B a)]
+    [AlgebraicGeometry.QuasiCompact (schemeHom B a)] [AlgebraicGeometry.IsSeparated (schemeHom B a)]
     (V : SmallEtale B Y.obj Y.property)
     (hV : AlgebraicGeometry.IsAffine (objScheme B Y.obj Y.property V))
     (𝓕 : SheafOfModules.{u} (structureSheaf B X.obj X.property))
-    (h𝓕 : 𝓕.IsQuasicoherentOnSite) (n : ℕ) :
-    ((((SheafOfModules.pushforward.{u}
+    (h𝓕 : (SheafOfModules.IsQuasicoherentOnSite 𝓕)) (n : ℕ) :
+    (SheafOfModules.IsQuasicoherentOnSite ((((SheafOfModules.pushforward.{u}
         (smallEtaleStructureMapRing B a)).rightDerived n).obj 𝓕).over
-      V).IsQuasicoherentOnSite := by
+      V)) := by
   have := hV
-  have : QuasiCompact (schemeHom B (objBaseChangeHom B a V)) :=
+  have : AlgebraicGeometry.QuasiCompact (schemeHom B (objBaseChangeHom B a V)) :=
     quasiCompact_smallEtaleBaseChange_proj B a V
-  have : IsSeparated (schemeHom B (objBaseChangeHom B a V)) :=
+  have : AlgebraicGeometry.IsSeparated (schemeHom B (objBaseChangeHom B a V)) :=
     MorphismProperty.of_isPullback
       ((IsPullback.of_hasPullback V.obj.hom a).map B.inclusion).flip inferInstance
-  have hqcW : ((objRestrictFunctor B X.obj X.property
+  have hqcW : (SheafOfModules.IsQuasicoherentOnSite ((objRestrictFunctor B X.obj X.property
       ((smallEtaleBaseChange B a).obj V)).obj
-        (𝓕.over ((smallEtaleBaseChange B a).obj V))).IsQuasicoherentOnSite :=
+        (𝓕.over ((smallEtaleBaseChange B a).obj V)))) :=
     (isQuasicoherentOnSite_objRestrict_iff B X.obj X.property
       ((smallEtaleBaseChange B a).obj V) 𝓕).2
       (Stacks.SheafOfModules.isQuasicoherent_over 𝓕 h𝓕 _)
@@ -412,13 +415,13 @@ theorem
       (objScheme B Y.obj Y.property V) (contains_objScheme B Y.obj Y.property V) _).2
     (isCartesianOnAffines_rightDerived_pushforward_of_isAffine_of_quasiCompact_of_isSeparatedHom
       B (objBaseChangeHom B a V) _ hqcW n)
-  have hiff : ((objRestrictFunctor B Y.obj Y.property V).obj
+  have hiff : (SheafOfModules.IsQuasicoherentOnSite ((objRestrictFunctor B Y.obj Y.property V).obj
         ((((SheafOfModules.pushforward.{u}
           (smallEtaleStructureMapRing B a)).rightDerived n).obj 𝓕).over
-            V)).IsQuasicoherentOnSite ↔
-      ((((SheafOfModules.pushforward.{u}
+            V))) ↔
+      (SheafOfModules.IsQuasicoherentOnSite ((((SheafOfModules.pushforward.{u}
         (smallEtaleStructureMapRing B a)).rightDerived n).obj 𝓕).over
-          V).IsQuasicoherentOnSite :=
+          V)) :=
     Stacks.SheafOfModules.isQuasicoherentOnSite_reindex_iff
       (localizationEquivalence B Y.obj Y.property V)
       ((structureSheaf B Y.obj Y.property).over V) _
@@ -433,9 +436,9 @@ theorem
 `a`:** for `𝓕` quasi-coherent on the site, `R ⁿ (ε_a)_*(𝓕)` is cartesian between the affine
 objects of `Y_étale` in every degree. -/
 theorem isCartesianOnAffines_rightDerived_pushforward_of_quasiCompact_of_isSeparatedHom
-    [QuasiCompact (schemeHom B a)] [IsSeparated (schemeHom B a)]
+    [AlgebraicGeometry.QuasiCompact (schemeHom B a)] [AlgebraicGeometry.IsSeparated (schemeHom B a)]
     (𝓕 : SheafOfModules.{u} (structureSheaf B X.obj X.property))
-    (h𝓕 : 𝓕.IsQuasicoherentOnSite) (n : ℕ) :
+    (h𝓕 : (SheafOfModules.IsQuasicoherentOnSite 𝓕)) (n : ℕ) :
     IsCartesianOnAffines B Y.obj Y.property
       (((SheafOfModules.pushforward.{u}
         (smallEtaleStructureMapRing B a)).rightDerived n).obj 𝓕) :=
@@ -446,11 +449,11 @@ theorem isCartesianOnAffines_rightDerived_pushforward_of_quasiCompact_of_isSepar
 /-- **The higher direct images along `ε_a` of a module quasi-coherent on the site are
 quasi-coherent on the site**, for `a` quasi-compact and separated, in every degree. -/
 theorem isQuasicoherentOnSite_rightDerived_pushforward_of_quasiCompact_of_isSeparatedHom
-    [QuasiCompact (schemeHom B a)] [IsSeparated (schemeHom B a)]
+    [AlgebraicGeometry.QuasiCompact (schemeHom B a)] [AlgebraicGeometry.IsSeparated (schemeHom B a)]
     (𝓕 : SheafOfModules.{u} (structureSheaf B X.obj X.property))
-    (h𝓕 : 𝓕.IsQuasicoherentOnSite) (n : ℕ) :
-    (((SheafOfModules.pushforward.{u}
-      (smallEtaleStructureMapRing B a)).rightDerived n).obj 𝓕).IsQuasicoherentOnSite :=
+    (h𝓕 : (SheafOfModules.IsQuasicoherentOnSite 𝓕)) (n : ℕ) :
+    (SheafOfModules.IsQuasicoherentOnSite (((SheafOfModules.pushforward.{u}
+      (smallEtaleStructureMapRing B a)).rightDerived n).obj 𝓕)) :=
   (isQuasicoherentOnSite_iff_isCartesianOnAffines B Y.obj Y.property _).2
     (isCartesianOnAffines_rightDerived_pushforward_of_quasiCompact_of_isSeparatedHom B a 𝓕 h𝓕 n)
 
@@ -459,3 +462,4 @@ end GeneralBase
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

@@ -20,9 +20,11 @@ public import StacksFrontier.AlgebraicGeometry.MoreMorphisms.ThickeningMorphism.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -33,12 +35,12 @@ namespace CurveFamily
 /-- The points of the total space of a family of curves over the spectrum of a field have local
 rings of dimension at most one. -/
 theorem localRingDimension_le_one_of_base_eq (x : CurveFamily B hZ) {K : Type u} [Field K]
-    (hK : (BigFppfOver.toScheme B integerBase hZ).obj x.base = Spec (.of K))
+    (hK : (BigFppfOver.toScheme B integerBase hZ).obj x.base = AlgebraicGeometry.Spec (.of K))
     (y : Space.points B integerBase hZ x.total.obj) :
     Space.localRingDimension B integerBase hZ y ≤ 1 := by
   obtain ⟨base, total, toBase, hflat, hproper, hfp, hdim⟩ := x
   obtain ⟨⟨T₀, hT₀⟩, ⟨⟨⟩⟩, t⟩ := base
-  change T₀ = Spec (.of K) at hK
+  change T₀ = AlgebraicGeometry.Spec (.of K) at hK
   subst hK
   let p : Space.FieldValuedPoint B integerBase hZ (yoneda.obj (Over.mk t)) :=
     { carrier := K
@@ -66,12 +68,12 @@ separated and locally Noetherian, being proper over a field, and its local rings
 most one; so every point lies in a representable open subspace (Stacks 0ADD), and an algebraic
 space covered by representable open subspaces is representable (Stacks 03JH). -/
 theorem isRepresentable_total_of_base_eq (x : CurveFamily B hZ) {K : Type u} [Field K]
-    (hK : (BigFppfOver.toScheme B integerBase hZ).obj x.base = Spec (.of K)) :
+    (hK : (BigFppfOver.toScheme B integerBase hZ).obj x.base = AlgebraicGeometry.Spec (.of K)) :
     x.total.obj.IsRepresentable := by
   have hX := x.total.property
-  have haff : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj x.base) := by
+  have haff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj x.base) := by
     rw [hK]; infer_instance
-  have hnoethBase : IsLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj x.base) := by
+  have hnoethBase : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj x.base) := by
     rw [hK]; infer_instance
   have hsep := Space.isAbsolutelySeparated_of_isSeparated_to_affine B integerBase hZ
     B.contains_terminal x.base haff x.toBase.hom x.proper.1
@@ -88,8 +90,8 @@ theorem isRepresentable_total_of_base_eq (x : CurveFamily B hZ) {K : Type u} [Fi
 /-- **A thickening of a scheme is a scheme** (Stacks 05ZR), for algebraic spaces over the
 big fppf site of the integers: the closed-immersion case of Stacks 07VS supplies the affine case
 of the reduction to it. -/
-theorem _root_.AlgebraicGeometry.Space.isRepresentable_target_of_isThickeningHom
-    {S : Scheme.{u}} {hS : B.Contains S} {X X' : AlgebraicSpaces B S hS} (i : X ⟶ X')
+theorem _root_.Stacks.AlgebraicGeometry.Space.isRepresentable_target_of_isThickeningHom
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X X' : AlgebraicSpaces B S hS} (i : X ⟶ X')
     (hi : Space.IsThickeningHom B S hS i) (hX : X.obj.IsRepresentable) :
     X'.obj.IsRepresentable :=
   Space.isRepresentable_of_isThickeningHom_of_affineCase B S hS i hi hX
@@ -114,3 +116,4 @@ theorem isRepresentable_total_of_hom {x y : CurveFamily B hZ} (φ : x ⟶ y)
 end CurveFamily
 
 end AlgebraicGeometry
+end Stacks

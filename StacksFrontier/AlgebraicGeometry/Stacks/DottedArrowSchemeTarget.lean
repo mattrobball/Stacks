@@ -40,15 +40,17 @@ hypothesis of Stacks 0E95 in that form.
 * [Stacks Project, Tag 0E9A](https://stacks.math.columbia.edu/tag/0E9A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace ValuativeSquare
 
@@ -65,7 +67,7 @@ theorem isSetoidCategory_dottedArrow_of_schemeTarget (q : ValuativeSquare B S hS
   refine ⟨fun _ => inferInstance, fun a θ => ?_⟩
   apply CategoryTheory.DottedArrow.Hom.ext
   change θ.θ = 𝟙 a.a
-  have hαiso : IsIso a.α := (CatFiberedInGroupoids.homGroupoid _ _).all_isIso a.α
+  have hαiso : IsIso a.α := (CategoryTheory.CatFiberedInGroupoids.homGroupoid _ _).all_isIso a.α
   refine hinj a.a a.α θ.θ ?_
   apply (cancel_mono a.α).1
   simpa using θ.cond_α.symm
@@ -77,7 +79,7 @@ theorem nonempty_iso_dottedArrow_of_schemeTarget (q : ValuativeSquare B S hS f)
     (hext : ∀ (a a' : schemeFibredCategory B S hS (siteObject B S hS q.ring_mem q.base) ⟶ 𝒳.val),
       (q.j ≫ a ⟶ q.x) → ∀ e : q.j ≫ a ⟶ q.j ≫ a', ∃ θ : a ⟶ a', q.j ◁ θ = e)
     (d d' : CategoryTheory.DottedArrow q.x q.j f.hom q.y q.γ) : Nonempty (d ≅ d') := by
-  have hαiso : IsIso d'.α := (CatFiberedInGroupoids.homGroupoid _ _).all_isIso d'.α
+  have hαiso : IsIso d'.α := (CategoryTheory.CatFiberedInGroupoids.homGroupoid _ _).all_isIso d'.α
   obtain ⟨θ, hθ⟩ := hext d.a d'.a d.α (d.α ≫ inv d'.α)
   let t : d ⟶ d' :=
     { θ := θ
@@ -98,7 +100,7 @@ private theorem isHomLift_map_mkIdTerminal_map
     (a : schemeFibredCategory B S hS U ⟶ 𝒳'.val) :
     𝒳'.val.val.p.IsHomLift g
       (a.hom.map (Over.mkIdTerminal.from ((Over.map g).obj (Over.mk (𝟙 UK))))) := by
-  have hc := Functor.TwoYoneda.isHomLift_map_slice 𝒳'.val.val.p (G := a.hom)
+  have hc := CategoryTheory.Functor.TwoYoneda.isHomLift_map_slice 𝒳'.val.val.p (G := a.hom)
     (Over.mkIdTerminal.from ((Over.map g).obj (Over.mk (𝟙 UK))))
   simpa using hc
 
@@ -117,16 +119,16 @@ theorem eq_id_of_whiskerLeft_eq_id_of_fibre (hj : j.hom.toFunctor = Over.map g)
   obtain ⟨⟨F, w⟩⟩ := j
   change F = Over.map g at hj
   subst hj
-  apply (CatFiberedInGroupoids.homEquivBasedNatTrans a a).injective
-  refine Functor.TwoYoneda.hom_ext_of_app_unit 𝒳'.val.val.p 𝒳'.val.isFiberedInGroupoids _ _ ?_
+  apply (CategoryTheory.CatFiberedInGroupoids.homEquivBasedNatTrans a a).injective
+  refine CategoryTheory.Functor.TwoYoneda.hom_ext_of_app_unit 𝒳'.val.val.p 𝒳'.val.isFiberedInGroupoids _ _ ?_
   let o := Over.mk (𝟙 UK)
   have h₁ : θ.hom.toNatTrans.app ((Over.map g).obj o) = 𝟙 _ :=
     congrArg (fun η => η.hom.toNatTrans.app o) hθ
   have hnat := θ.hom.toNatTrans.naturality (Over.mkIdTerminal.from ((Over.map g).obj o))
   rw [h₁, Category.id_comp] at hnat
   exact hF _ (α.hom.toNatTrans.app o) (isHomLift_map_mkIdTerminal_map B S hS g a)
-    (CatFiberedInGroupoids.isHomLift_app α o) _
-    (CatFiberedInGroupoids.isHomLift_app θ (Over.mk (𝟙 _))) hnat
+    (CategoryTheory.CatFiberedInGroupoids.isHomLift_app α o) _
+    (CategoryTheory.CatFiberedInGroupoids.isHomLift_app θ (Over.mk (𝟙 _))) hnat
 
 /-- **Extension of 2-morphisms along `j = Over.map g`, read in the fibres.** If for all objects
 `ξ`, `ξ'` of `𝒳` over `U`, arrows `c : η ⟶ ξ` and `c' : η' ⟶ ξ'` over `g` and every arrow
@@ -148,27 +150,27 @@ theorem exists_whiskerLeft_eq_of_fibre (hj : j.hom.toFunctor = Over.map g)
   subst hj
   let o := Over.mk (𝟙 UK)
   have hr : 𝒳'.val.val.p.IsHomLift (𝟙 UK) (α.hom.toNatTrans.app o) :=
-    CatFiberedInGroupoids.isHomLift_app α o
+    CategoryTheory.CatFiberedInGroupoids.isHomLift_app α o
   have hs : 𝒳'.val.val.p.IsHomLift (𝟙 UK) (e.hom.toNatTrans.app o) :=
-    CatFiberedInGroupoids.isHomLift_app e o
+    CategoryTheory.CatFiberedInGroupoids.isHomLift_app e o
   obtain ⟨t, ht, htc⟩ := hF _ _ (e.hom.toNatTrans.app o) (α.hom.toNatTrans.app o)
     (isHomLift_map_mkIdTerminal_map B S hS g a) (isHomLift_map_mkIdTerminal_map B S hS g a') hs hr
-  let θ : a ⟶ a' := (CatFiberedInGroupoids.homEquivBasedNatTrans a a').symm
-    (Functor.TwoYoneda.homOfUnitHom 𝒳'.val.val.p 𝒳'.val.isFiberedInGroupoids t ht)
+  let θ : a ⟶ a' := (CategoryTheory.CatFiberedInGroupoids.homEquivBasedNatTrans a a').symm
+    (CategoryTheory.Functor.TwoYoneda.homOfUnitHom 𝒳'.val.val.p 𝒳'.val.isFiberedInGroupoids t ht)
   refine ⟨θ, ?_⟩
-  apply (CatFiberedInGroupoids.homEquivBasedNatTrans _ _).injective
-  refine Functor.TwoYoneda.hom_ext_of_app_unit 𝒳'.val.val.p 𝒳'.val.isFiberedInGroupoids _ _ ?_
-  change Functor.TwoYoneda.unitHomApp 𝒳'.val.val.p 𝒳'.val.isFiberedInGroupoids t ht
+  apply (CategoryTheory.CatFiberedInGroupoids.homEquivBasedNatTrans _ _).injective
+  refine CategoryTheory.Functor.TwoYoneda.hom_ext_of_app_unit 𝒳'.val.val.p 𝒳'.val.isFiberedInGroupoids _ _ ?_
+  change CategoryTheory.Functor.TwoYoneda.unitHomApp 𝒳'.val.val.p 𝒳'.val.isFiberedInGroupoids t ht
     ((Over.map g).obj o) = e.hom.toNatTrans.app o
-  have hcart := Functor.TwoYoneda.isStronglyCartesian_map_from_mkIdTerminal 𝒳'.val.val.p
+  have hcart := CategoryTheory.Functor.TwoYoneda.isStronglyCartesian_map_from_mkIdTerminal 𝒳'.val.val.p
     𝒳'.val.isFiberedInGroupoids _ a'.hom ((Over.map g).obj o)
-  have h₁ := Functor.TwoYoneda.isHomLift_unitHomApp 𝒳'.val.val.p 𝒳'.val.isFiberedInGroupoids
+  have h₁ := CategoryTheory.Functor.TwoYoneda.isHomLift_unitHomApp 𝒳'.val.val.p 𝒳'.val.isFiberedInGroupoids
     t ht ((Over.map g).obj o)
   have hs' : 𝒳'.val.val.p.IsHomLift (𝟙 ((Over.map g).obj o).left) (e.hom.toNatTrans.app o) := hs
   refine @Functor.IsStronglyCartesian.ext _ _ _ _ 𝒳'.val.val.p _ _ _ _ ((Over.map g).obj o).hom
     (a'.hom.map (Over.mkIdTerminal.from ((Over.map g).obj o))) hcart _ _
     (𝟙 ((Over.map g).obj o).left) _ _ h₁ hs'
-    ((Functor.TwoYoneda.unitHomApp_fac 𝒳'.val.val.p 𝒳'.val.isFiberedInGroupoids t ht
+    ((CategoryTheory.Functor.TwoYoneda.unitHomApp_fac 𝒳'.val.val.p 𝒳'.val.isFiberedInGroupoids t ht
       ((Over.map g).obj o)).trans htc)
 
 end Restriction
@@ -189,29 +191,29 @@ theorem denseTestUniqueness_of_fibre {𝒰 : AlgebraicStacks.{u, w} B S hS} (h :
     (hinj : ∀ q : ValuativeSquare B S hS f, IsDiscreteValuationRing q.R →
       (∃ u : schemeFibredCategory B S hS
           (siteObject B S hS q.field_mem
-            (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶ 𝒰.val,
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶ 𝒰.val,
         q.x = u ≫ h.hom) →
       ∀ {ξ η : 𝒳.val.val.obj} (c : η ⟶ ξ)
         (r : η ⟶ q.x.hom.toFunctor.obj (Over.mk (𝟙 (siteObject B S hS q.field_mem
-          (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base))))),
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base))))),
         𝒳.val.val.p.IsHomLift q.genericMap c →
         𝒳.val.val.p.IsHomLift (𝟙 (siteObject B S hS q.field_mem
-          (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base))) r →
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base))) r →
       ∀ t : ξ ⟶ ξ, 𝒳.val.val.p.IsHomLift (𝟙 (siteObject B S hS q.ring_mem q.base)) t →
         c ≫ t = c → t = 𝟙 ξ)
     (hext : ∀ q : ValuativeSquare B S hS f, IsDiscreteValuationRing q.R →
       (∃ u : schemeFibredCategory B S hS
           (siteObject B S hS q.field_mem
-            (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶ 𝒰.val,
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶ 𝒰.val,
         q.x = u ≫ h.hom) →
       ∀ {ξ ξ' η η' : 𝒳.val.val.obj} (c : η ⟶ ξ) (c' : η' ⟶ ξ') (s : η ⟶ η')
         (r : η ⟶ q.x.hom.toFunctor.obj (Over.mk (𝟙 (siteObject B S hS q.field_mem
-          (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base))))),
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base))))),
         𝒳.val.val.p.IsHomLift q.genericMap c → 𝒳.val.val.p.IsHomLift q.genericMap c' →
         𝒳.val.val.p.IsHomLift (𝟙 (siteObject B S hS q.field_mem
-          (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base))) s →
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base))) s →
         𝒳.val.val.p.IsHomLift (𝟙 (siteObject B S hS q.field_mem
-          (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base))) r →
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base))) r →
           ∃ t : ξ ⟶ ξ', 𝒳.val.val.p.IsHomLift (𝟙 (siteObject B S hS q.ring_mem q.base)) t ∧
             c ≫ t = s ≫ c') :
     ValuativeCriterion.DenseTestUniqueness B S hS h f := by
@@ -228,3 +230,4 @@ end ValuativeSquare
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

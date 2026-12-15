@@ -90,15 +90,17 @@ because the two presheaves of rings are the same.
 * [Stacks Project, Tag 060Q](https://stacks.math.columbia.edu/tag/060Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 variable {B S hS F} in
@@ -131,7 +133,7 @@ theorem openSubSchemeHomOfLE_comp_left (A : BigFppfOver B S hS)
       (BigFppfOver.toScheme B S hS).map (openSubHom A O)
   rw [toScheme_map_openSubHom, toScheme_map_openSubHom,
     inclusion_map_openSubSchemeHomOfLE]
-  exact Scheme.homOfLE_ι _ h
+  exact AlgebraicGeometry.Scheme.homOfLE_ι _ h
 
 variable {B S hS F} in
 /-- An inclusion of Zariski opens of the scheme underlying an object `A` of the big fppf site
@@ -158,7 +160,7 @@ theorem openSubHomOfLE_refl (A : BigFppfOver B S hS)
     openSubHomOfLE A (le_refl O) = 𝟙 (openSub A O) := by
   apply Over.OverMorphism.ext
   apply ObjectProperty.hom_ext
-  exact Scheme.homOfLE_rfl _ O
+  exact AlgebraicGeometry.Scheme.homOfLE_rfl _ O
 
 variable {B S hS F} in
 /-- `AlgebraicGeometry.Space.openSubHomOfLE` is compatible with composition of inclusions. -/
@@ -167,7 +169,7 @@ theorem openSubHomOfLE_trans (A : BigFppfOver B S hS)
     openSubHomOfLE A (h.trans h') = openSubHomOfLE A h ≫ openSubHomOfLE A h' := by
   apply Over.OverMorphism.ext
   apply ObjectProperty.hom_ext
-  exact (Scheme.homOfLE_homOfLE _ h h').symm
+  exact (AlgebraicGeometry.Scheme.homOfLE_homOfLE _ h h').symm
 
 /-- An inclusion of Zariski opens of the scheme underlying an étale chart `U` of `F` induces a
 morphism of the étale charts of `F` that they define. -/
@@ -219,7 +221,7 @@ noncomputable def chartSchemeRestrictionRingHom (U : SmallEtale B S hS F) :
     (chartScheme U).ringCatSheaf.obj ⟶
       (openChartFunctor B S hS F U).op ⋙
         (structurePresheaf B S hS F ⋙ forget₂ CommRingCat RingCat) :=
-  Functor.whiskerRight (Scheme.restrictFunctorΓ (X := chartScheme U)).inv
+  Functor.whiskerRight (AlgebraicGeometry.Scheme.restrictFunctorΓ (X := chartScheme U)).inv
     (forget₂ CommRingCat RingCat)
 
 /-- The restriction of an `𝒪_F`-module to the scheme underlying an étale chart of `F`: restrict
@@ -285,3 +287,4 @@ noncomputable abbrev restrictToChartSchemeModules (hF : IsAlgebraicSpace B S hS 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

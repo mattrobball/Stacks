@@ -52,7 +52,7 @@ generator of a nonzero maximal ideal is not in its square, which is the chart co
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -68,7 +68,7 @@ public theorem ker_stalkMap_subschemeι_genericPoint {X : Scheme.{u}} (D : X.Ide
       IsLocalRing.maximalIdeal
         (X.presheaf.stalk (D.subschemeι.base (genericPoint D.subscheme))) := by
   let _ : Field (ToType (D.subscheme.presheaf.stalk (genericPoint D.subscheme))) :=
-    (isField_stalk_genericPoint D.subscheme).toField
+    (AlgebraicGeometry.isField_stalk_genericPoint D.subscheme).toField
   exact IsLocalRing.ker_eq_maximalIdeal _
     (D.subschemeι.stalkMap_surjective (genericPoint D.subscheme))
 
@@ -76,7 +76,7 @@ public theorem ker_stalkMap_subschemeι_genericPoint {X : Scheme.{u}} (D : X.Ide
 maximal ideal of the local ring of `X` at the generic point of `D`. -/
 public theorem map_germ_eq_maximalIdeal_of_affineModel {X : Scheme.{u}} (D : X.IdealSheafData)
     [AlgebraicGeometry.IsIntegral D.subscheme] (U : X.Opens) (hU : IsAffineOpen U)
-    (I : Ideal Γ(X, U)) (e : pullback D.subschemeι U.ι ≅ Spec (.of (Γ(X, U) ⧸ I)))
+    (I : Ideal Γ(X, U)) (e : Limits.pullback D.subschemeι U.ι ≅ Spec (.of (Γ(X, U) ⧸ I)))
     (he : pullback.snd D.subschemeι U.ι ≫ hU.isoSpec.hom =
       e.hom ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))
     (hmem : D.subschemeι.base (genericPoint D.subscheme) ∈ U) :
@@ -105,7 +105,7 @@ public theorem span_germ_eq_maximalIdeal_of_ideal_eq_span {Y : Scheme.{u}} (D : 
   have hJ : J = Ideal.span {f} := by
     rw [← hfspan, ← AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι_app D ⟨V, hV⟩,
       ← ker_appLE_eq_of_affineModel D.subschemeι V hV J eJ heJ,
-      Scheme.Hom.appLE_preimage_self]
+      AlgebraicGeometry.Scheme.Hom.appLE_preimage_self]
   have hmap := map_germ_eq_maximalIdeal_of_affineModel D V hV J eJ heJ hy
   rw [hJ, Ideal.map_span, Set.image_singleton] at hmap
   exact hmap
@@ -155,7 +155,7 @@ public theorem ne_zero_immersionConormalSheafMap_of_isIso_stalkMap {X' Y' : Sche
     simp only [CommRingCat.comp_apply] at hn
     rw [hn, app_app_eq_zero_of_square hsq V f hf0, map_zero]
   have haI : (X'.presheaf.map (homOfLE hUV).op).hom ((g'.app V).hom f) ∈ I := by
-    rw [← ker_appLE_eq_of_affineModel D.subschemeι U hU I e he, Scheme.Hom.appLE_preimage_self]
+    rw [← ker_appLE_eq_of_affineModel D.subschemeι U hU I e he, AlgebraicGeometry.Scheme.Hom.appLE_preimage_self]
     exact ha'
   have hYspan := span_germ_eq_maximalIdeal_of_ideal_eq_span D' V hV f hfspan
     (g'.base (D.subschemeι.base (genericPoint D.subscheme))) hgV hw

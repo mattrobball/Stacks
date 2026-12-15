@@ -202,9 +202,9 @@ end Aux
 to a smaller open is a nonzerodivisor there. -/
 theorem isRegularSectionOn_iff_forall_le (X : LocallyRingedSpace.{u}) (U : Opens X)
     (s : X.presheaf.obj (op U)) :
-    IsRegularSectionOn X U s ↔ ∀ (W : Opens X) (h : W ≤ U),
+    AlgebraicGeometry.IsRegularSectionOn X U s ↔ ∀ (W : Opens X) (h : W ≤ U),
       IsSMulRegular (X.presheaf.obj (op W)) (X.presheaf.map (homOfLE h).op s) := by
-  refine Iff.trans (isRegularSection_iff_forall_isSMulRegular
+  refine Iff.trans (AlgebraicGeometry.isRegularSection_iff_forall_isSMulRegular
     (X.restrict U.isOpenEmbedding).toSheafedSpace _) ?_
   constructor
   · intro h W hW
@@ -221,7 +221,7 @@ open exactly when its germ at every point of that open is a nonzerodivisor. -/
 @[ega "IV 20.1.3" "partial"]
 theorem isRegularSectionOn_iff_germ (X : LocallyRingedSpace.{u}) (U : Opens X)
     (s : X.presheaf.obj (op U)) :
-    IsRegularSectionOn X U s ↔ ∀ (x : X) (hx : x ∈ U),
+    AlgebraicGeometry.IsRegularSectionOn X U s ↔ ∀ (x : X) (hx : x ∈ U),
       IsSMulRegular (X.presheaf.stalk x) (X.presheaf.germ U x hx s) :=
   (isRegularSectionOn_iff_forall_le X U s).trans (Aux.forall_le_iff_germ X.sheaf U s)
 
@@ -230,7 +230,7 @@ are regular there. -/
 theorem mem_denominators_iff (X : LocallyRingedSpace.{u}) (U : Opens X)
     (s : X.presheaf.obj (op U)) :
     s ∈ (X.presheaf.submonoidPresheafOfStalk fun x => (X.presheaf.stalk x)⁰).obj (op U) ↔
-      IsRegularSectionOn X U s := by
+      AlgebraicGeometry.IsRegularSectionOn X U s := by
   rw [isRegularSectionOn_iff_germ]
   simp only [TopCat.Presheaf.submonoidPresheafOfStalk_obj, Submonoid.mem_iInf,
     Submonoid.mem_comap]
@@ -241,9 +241,9 @@ variable {X Y : LocallyRingedSpace.{u}} (f : X ⟶ Y)
 
 /-- When pullbacks of meromorphic functions are defined for `f`, the pullback of a section
 regular on `V` is regular on the whole of `f ⁻¹ V`. -/
-theorem isRegularSectionOn_appPullback (hf : PullbacksMeromorphicSections f)
-    (V : Opens Y) (s : Y.presheaf.obj (op V)) (hs : IsRegularSectionOn Y V s) :
-    IsRegularSectionOn X ((Opens.map f.base).obj V) (f.c.app (op V) s) := by
+theorem isRegularSectionOn_appPullback (hf : AlgebraicGeometry.PullbacksMeromorphicSections f)
+    (V : Opens Y) (s : Y.presheaf.obj (op V)) (hs : AlgebraicGeometry.IsRegularSectionOn Y V s) :
+    AlgebraicGeometry.IsRegularSectionOn X ((Opens.map f.base).obj V) (f.c.app (op V) s) := by
   have h := hf ((Opens.map f.base).obj V) V le_rfl s hs
   rw [isRegularSectionOn_iff_germ] at h ⊢
   intro x hx
@@ -256,7 +256,7 @@ theorem isRegularSectionOn_appPullback (hf : PullbacksMeromorphicSections f)
 /-- The pullback comparison on presheaves of total quotient rings: a fraction `a / s` over `V`
 goes to `f^*(a) / f^*(s)` over `f ⁻¹ V`, which makes sense because `f^*(s)` is again a
 denominator. -/
-noncomputable def totalQuotientPresheafPullback (hf : PullbacksMeromorphicSections f) :
+noncomputable def totalQuotientPresheafPullback (hf : AlgebraicGeometry.PullbacksMeromorphicSections f) :
     Y.presheaf.totalQuotientPresheaf ⟶
       (TopCat.Presheaf.pushforward CommRingCat.{u} f.base).obj
         (AlgebraicGeometry.totalQuotientSheaf X.sheaf).presheaf :=
@@ -287,7 +287,7 @@ noncomputable def totalQuotientPresheafPullback (hf : PullbacksMeromorphicSectio
 
 /-- **The pullback morphism on sheaves of meromorphic functions**, `𝒦_Y ⟶ f_* 𝒦_X`, available
 whenever pullbacks of meromorphic functions are defined for `f` (Stacks Tag 02OT). -/
-noncomputable def totalQuotientSheafPullback (hf : PullbacksMeromorphicSections f) :
+noncomputable def totalQuotientSheafPullback (hf : AlgebraicGeometry.PullbacksMeromorphicSections f) :
     AlgebraicGeometry.totalQuotientSheaf Y.sheaf ⟶
       (TopCat.Sheaf.pushforward CommRingCat.{u} f.base).obj
         (AlgebraicGeometry.totalQuotientSheaf X.sheaf) :=
@@ -298,7 +298,7 @@ noncomputable def totalQuotientSheafPullback (hf : PullbacksMeromorphicSections 
         (AlgebraicGeometry.totalQuotientSheaf X.sheaf)).property)
 
 /-- The underlying morphism of presheaves of the pullback morphism. -/
-lemma totalQuotientSheafPullback_hom (hf : PullbacksMeromorphicSections f) :
+lemma totalQuotientSheafPullback_hom (hf : AlgebraicGeometry.PullbacksMeromorphicSections f) :
     (totalQuotientSheafPullback f hf).hom =
       sheafifyLift _
         (totalQuotientPresheafPullback f hf)
@@ -308,7 +308,7 @@ lemma totalQuotientSheafPullback_hom (hf : PullbacksMeromorphicSections f) :
 /-- The pullback morphism on meromorphic functions restricts to the pullback of regular
 functions: the square against the localization maps `𝒪 ⟶ 𝒦` commutes. -/
 lemma toTotalQuotientSheaf_comp_totalQuotientSheafPullback
-    (hf : PullbacksMeromorphicSections f) :
+    (hf : AlgebraicGeometry.PullbacksMeromorphicSections f) :
     (AlgebraicGeometry.toTotalQuotientSheaf Y.sheaf).hom ≫
         (totalQuotientSheafPullback f hf).hom =
       f.c ≫ (TopCat.Presheaf.pushforward CommRingCat.{u} f.base).map
@@ -327,7 +327,7 @@ lemma toTotalQuotientSheaf_comp_totalQuotientSheafPullback
 
 /-- `f^*(g)`: a meromorphic function on `V ⊆ Y` pulled back to `f ⁻¹ V ⊆ X`. This is the
 operation the submodule `𝒩 ⊂ 𝒦_Y` of Stacks Tag 0BD7 is defined by. -/
-noncomputable abbrev pullbackMeromorphic (hf : PullbacksMeromorphicSections f) (V : Opens Y)
+noncomputable abbrev pullbackMeromorphic (hf : AlgebraicGeometry.PullbacksMeromorphicSections f) (V : Opens Y)
     (g : (AlgebraicGeometry.totalQuotientSheaf Y.sheaf).presheaf.obj (op V)) :
     (AlgebraicGeometry.totalQuotientSheaf X.sheaf).presheaf.obj
       (op ((Opens.map f.base).obj V)) :=
@@ -335,7 +335,7 @@ noncomputable abbrev pullbackMeromorphic (hf : PullbacksMeromorphicSections f) (
 
 /-- Pulling back a regular function and then viewing it as a meromorphic function agrees with
 viewing it as a meromorphic function and then pulling back. -/
-lemma pullbackMeromorphic_toTotalQuotientSheaf (hf : PullbacksMeromorphicSections f)
+lemma pullbackMeromorphic_toTotalQuotientSheaf (hf : AlgebraicGeometry.PullbacksMeromorphicSections f)
     (V : Opens Y) (a : Y.presheaf.obj (op V)) :
     pullbackMeromorphic f hf V
         (((AlgebraicGeometry.toTotalQuotientSheaf Y.sheaf).hom.app (op V)).hom a) =
@@ -350,8 +350,8 @@ schemes**, `𝒦_Y ⟶ φ_* 𝒦_X`. Flatness supplies the hypothesis of Stacks 
 no hypothesis has to be carried. This is the input to the scheme-level half of Tag 0BD7. -/
 noncomputable def Scheme.totalQuotientSheafPullbackOfFlat
     {X Y : Scheme.{u}} (φ : X ⟶ Y) [Flat φ] :
-    Y.totalQuotientSheaf ⟶
-      (TopCat.Sheaf.pushforward CommRingCat.{u} φ.base).obj X.totalQuotientSheaf :=
-  totalQuotientSheafPullback φ.toLRSHom (pullbacksMeromorphicSections_of_flat φ)
+    (AlgebraicGeometry.Scheme.totalQuotientSheaf Y) ⟶
+      (TopCat.Sheaf.pushforward CommRingCat.{u} φ.base).obj (AlgebraicGeometry.Scheme.totalQuotientSheaf X) :=
+  totalQuotientSheafPullback φ.toLRSHom (AlgebraicGeometry.pullbacksMeromorphicSections_of_flat φ)
 
 end Stacks.Meromorphic

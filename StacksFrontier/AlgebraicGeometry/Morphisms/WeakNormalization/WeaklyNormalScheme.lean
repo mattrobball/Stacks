@@ -48,62 +48,65 @@ can use the underlying data and the isomorphism condition directly.
 * [Stacks Project, Tag 0H3S](https://stacks.math.columbia.edu/tag/0H3S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- The normalization morphism of a scheme is dominant: it is the second leg of the
 canonical morphism from the generic-point residue fields, which is dominant. -/
-public theorem normalization_isDominant (X : Scheme.{u})
+public theorem normalization_isDominant (X : AlgebraicGeometry.Scheme.{u})
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
-    IsDominant (normalization X hX) := by
+    AlgebraicGeometry.IsDominant (normalization X hX) := by
   let := quasiCompactFromGenericPointResidueFields X hX
   let := quasiSeparatedFromGenericPointResidueFields X
   let f := fromGenericPointResidueFields X
-  have : IsDominant f := inferInstance
-  have : IsDominant (f.toNormalization ≫ f.fromNormalization) := by
-    rw [Scheme.Hom.toNormalization_fromNormalization]
+  have : AlgebraicGeometry.IsDominant f := inferInstance
+  have : AlgebraicGeometry.IsDominant (f.toNormalization ≫ f.fromNormalization) := by
+    rw [AlgebraicGeometry.Scheme.Hom.toNormalization_fromNormalization]
     infer_instance
-  exact IsDominant.of_comp f.toNormalization f.fromNormalization
+  exact AlgebraicGeometry.IsDominant.of_comp f.toNormalization f.fromNormalization
 
 /-- The weak normalization of `X` in its normalization, as a factorization. -/
 @[stacks 0H3R]
-public noncomputable abbrev weakNormalizationFactorization (X : Scheme.{u})
+public noncomputable abbrev weakNormalizationFactorization (X : AlgebraicGeometry.Scheme.{u})
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
     UniversalHomeomorphismFactorization (normalization X hX) :=
   letI := quasiCompactFromGenericPointResidueFields X hX
   letI := quasiSeparatedFromGenericPointResidueFields X
-  letI : IsDominant (normalization X hX) := normalization_isDominant X hX
-  _root_.AlgebraicGeometry.weakNormalizationFactorization (normalization X hX)
+  letI : AlgebraicGeometry.IsDominant (normalization X hX) := normalization_isDominant X hX
+  AlgebraicGeometry.weakNormalizationFactorization (normalization X hX)
 
 /-- The underlying scheme of the weak normalization. -/
-public noncomputable abbrev weakNormalizationScheme (X : Scheme.{u})
+public noncomputable abbrev weakNormalizationScheme (X : AlgebraicGeometry.Scheme.{u})
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
-    Scheme.{u} :=
+    AlgebraicGeometry.Scheme.{u} :=
   (weakNormalizationFactorization X hX).middle
 
 /-- The canonical morphism from the normalization to the weak normalization. -/
-public noncomputable abbrev weakNormalizationFromNormalization (X : Scheme.{u})
+public noncomputable abbrev weakNormalizationFromNormalization (X : AlgebraicGeometry.Scheme.{u})
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
     normalizationScheme X hX ⟶ weakNormalizationScheme X hX :=
   (weakNormalizationFactorization X hX).toMiddle
 
 /-- The weak normalization morphism. -/
-public noncomputable abbrev weakNormalization (X : Scheme.{u})
+public noncomputable abbrev weakNormalization (X : AlgebraicGeometry.Scheme.{u})
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
     weakNormalizationScheme X hX ⟶ X :=
   (weakNormalizationFactorization X hX).toBase
 
 /-- A scheme is weakly normal if its weak normalization morphism is an isomorphism. -/
 @[stacks 0H3S]
-public abbrev IsWeaklyNormal (X : Scheme.{u})
+public abbrev IsWeaklyNormal (X : AlgebraicGeometry.Scheme.{u})
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) : Prop :=
   IsIso (weakNormalization X hX)
 
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

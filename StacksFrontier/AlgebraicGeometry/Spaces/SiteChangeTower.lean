@@ -32,6 +32,7 @@ same as a compatible family of morphisms `i_n^* G ⟶ i_n^* F`
 * [Stacks Project, Tag 04SG](https://stacks.math.columbia.edu/tag/04SG)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.isEquivalence_siteChangeModules
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
@@ -40,15 +41,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {R : Type u} [CommRing R]
-  {hR : B.Contains (Spec (.of R))} {h : B.obj hR ⟶ B.obj hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {R : Type u} [CommRing R]
+  {hR : B.Contains (AlgebraicGeometry.Spec (.of R))} {h : B.obj hR ⟶ B.obj hS}
 
 /-- **A tower of thickenings of a space over `Spec R`**: base changes `i_n : Z_n ⟶ X` of the
 thickenings `Spec(R / I^{n+1}) ⟶ Spec R` along `π : X ⟶ Spec R`, with transitions
@@ -93,15 +95,15 @@ theorem thickIso_spec (n : ℕ) :
   (𝒯.iso n).choose_spec
 
 /-- The thickenings `T_n` are affine. -/
-theorem isAffine (n : ℕ) : IsAffine ((BigFppfOver.toScheme B S hS).obj (T n)) :=
-  IsAffine.of_isIso (𝒯.thickIso n).hom
+theorem isAffine (n : ℕ) : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (T n)) :=
+  AlgebraicGeometry.IsAffine.of_isIso (𝒯.thickIso n).hom
 
 /-- The maps `ι_n : T_n ⟶ Spec R` are closed immersions. -/
 theorem isClosedImmersion_toScheme_map (n : ℕ) :
     AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map (ι n)) := by
   rw [𝒯.thickIso_spec n]
   have : AlgebraicGeometry.IsClosedImmersion (adicThickeningι R I n) :=
-    IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
+    AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
   infer_instance
 
 /-- The maps `ι_n : T_n ⟶ Spec R` are surjective on global sections. -/
@@ -111,7 +113,7 @@ theorem surjective (n : ℕ) :
 
 /-- The kernel of `ι_n` on global sections is the image of `I^{n+1}`. -/
 theorem ker (n : ℕ) :
-    siteMapKer B S hS (ι n) = Ideal.map (Scheme.ΓSpecIso (.of R)).inv.hom (I ^ (n + 1)) :=
+    siteMapKer B S hS (ι n) = Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv.hom (I ^ (n + 1)) :=
   (ker_appTop_of_eq_comp_adicThickeningι R I n _ (𝒯.thickIso n) (𝒯.thickIso_spec n)).trans
     (ker_appTop_adicThickeningι R I n)
 
@@ -126,7 +128,7 @@ section Quotients
 def thickeningIso (N : Modules.{u, u} B S hS X.obj X.property) (n : ℕ) :
     (siteChangeModules B X π).obj
         ((modulePushforward B S hS (i n)).obj ((modulePullback B S hS (i n)).obj N)) ≅
-      idealPowerQuotient B (Spec (.of R)) hR (siteChangeSpace B X π).obj (siteChangeSpace B X
+      idealPowerQuotient B (AlgebraicGeometry.Spec (.of R)) hR (siteChangeSpace B X π).obj (siteChangeSpace B X
           π).property
         (C1573.baseIdealSubmodule (siteChangeSpace B X π).obj (siteChangeSpace B X π).property
             I) (n + 1)
@@ -141,7 +143,7 @@ quotient map `Ψ N ⟶ Ψ N / I^{n+1} Ψ N`. -/
 theorem map_unit_thickeningIso_hom (N : Modules.{u, u} B S hS X.obj X.property) (n : ℕ) :
     (siteChangeModules B X π).map ((modulePullbackAdjunction B S hS (i n)).unit.app N) ≫
         (𝒯.thickeningIso N n).hom =
-      cokernel.π (idealPowerMultiple B (Spec (.of R)) hR (siteChangeSpace B X π).obj
+      cokernel.π (idealPowerMultiple B (AlgebraicGeometry.Spec (.of R)) hR (siteChangeSpace B X π).obj
         (siteChangeSpace B X π).property
         (C1573.baseIdealSubmodule (siteChangeSpace B X π).obj (siteChangeSpace B X π).property
             I) (n + 1)
@@ -160,7 +162,7 @@ def tri (n : ℕ) :
 proper over `Spec R`, a family of morphisms `α_n : i_n^* G ⟶ i_n^* F` compatible with the
 comparisons `i_n^* ≅ s_n^* i_{n+1}^*` comes from a unique morphism `G ⟶ F`. -/
 theorem existsUnique_hom_of_compatible [IsNoetherianRing R] [IsAdicComplete I R]
-    [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     (hπ : IsLocallyOfFiniteType B S hS π.hom) (F G : Modules.{u, u} B S hS X.obj X.property)
     (hF : IsCoherent B S hS X.obj X.property F) (hG : IsCoherent B S hS X.obj X.property G)
     (hFp : HasProperSupport B S hS X.property (schemeSpace (Over.mk h)).property π.hom hπ
@@ -176,13 +178,13 @@ theorem existsUnique_hom_of_compatible [IsNoetherianRing R] [IsAdicComplete I R]
   have hft := isFiniteTypeOnSite_of_isCoherent X
   let Q := fun n => (modulePushforward B S hS (i n)).obj ((modulePullback B S hS (i n)).obj F)
   let t : ∀ n, Q (n + 1) ⟶ Q n := fun n =>
-    Adjunction.pushTransition (adj n) (adj (n + 1)) (𝒯.tri n)
+    CategoryTheory.Adjunction.pushTransition (adj n) (adj (n + 1)) (𝒯.tri n)
       ((modulePullback B S hS (i (n + 1))).obj F) ((𝒯.tri n).inv.app F)
   have ht : ∀ n, (adj (n + 1)).unit.app F ≫ t n = (adj n).unit.app F := fun n =>
-    Adjunction.unit_comp_pushTransition (adj n) (adj (n + 1)) (𝒯.tri n) F
+    CategoryTheory.Adjunction.unit_comp_pushTransition (adj n) (adj (n + 1)) (𝒯.tri n) F
   let c : ∀ n, G ⟶ Q n := fun n => (adj n).homEquiv G _ (α n)
   have hc : ∀ n, c (n + 1) ≫ t n = c n := fun n => by
-    refine (Adjunction.homEquiv_comp_pushTransition (adj n) (adj (n + 1)) (𝒯.tri n)
+    refine (CategoryTheory.Adjunction.homEquiv_comp_pushTransition (adj n) (adj (n + 1)) (𝒯.tri n)
       ((𝒯.tri n).inv.app F) (α (n + 1))).trans (congrArg ((adj n).homEquiv G _) ?_)
     rw [← Category.assoc, ← hα n, Category.assoc, Iso.hom_inv_id_app, Category.comp_id]
   obtain ⟨d, hd, hdu⟩ := existsUnique_hom_of_compatible_siteChange X π I hf G F
@@ -245,7 +247,7 @@ support proper over `Spec R` and identifications `ρ_n : i_n^* F ≅ L_n`, `μ_n
 compatible with transitions `τ_n : s_n^* L_{n+1} ⟶ L_n`, there is a unique `ψ : G ⟶ F` with
 `i_n^* ψ ≫ ρ_n = μ_n`. -/
 theorem existsUnique_hom_of_compatible_levels [IsNoetherianRing R] [IsAdicComplete I R]
-    [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     (hπ : IsLocallyOfFiniteType B S hS π.hom) (F G : Modules.{u, u} B S hS X.obj X.property)
     (hF : IsCoherent B S hS X.obj X.property F) (hG : IsCoherent B S hS X.obj X.property G)
     (hFp : HasProperSupport B S hS X.property (schemeSpace (Over.mk h)).property π.hom hπ
@@ -299,22 +301,22 @@ section Quotients
 
 /-- `I^{n+1} Ψ(i_{n*} F_n) = 0`. -/
 theorem idealPowerMultiple_push_eq_bot (n : ℕ) :
-    idealPowerMultiple B (Spec (.of R)) hR (siteChangeSpace B X π).obj (siteChangeSpace B X
+    idealPowerMultiple B (AlgebraicGeometry.Spec (.of R)) hR (siteChangeSpace B X π).obj (siteChangeSpace B X
         π).property
       (C1573.baseIdealSubmodule (siteChangeSpace B X π).obj (siteChangeSpace B X π).property
           I) (n + 1)
       ((siteChangeModules B X π).obj (push i F n)) = ⊥ := by
   have := 𝒯.isIso_unit_push F n
-  have : IsIso (cokernel.π (idealPowerMultiple B (Spec (.of R)) hR (siteChangeSpace B X π).obj
+  have : IsIso (cokernel.π (idealPowerMultiple B (AlgebraicGeometry.Spec (.of R)) hR (siteChangeSpace B X π).obj
       (siteChangeSpace B X π).property
       (C1573.baseIdealSubmodule (siteChangeSpace B X π).obj (siteChangeSpace B X π).property I)
       (n + 1) ((siteChangeModules B X π).obj (push i F n))).ι) := by
     rw [← 𝒯.map_unit_thickeningIso_hom (push i F n) n]
     infer_instance
   have _hm := @IsIso.mono_of_iso _ _ _ _ _ this
-  refine (submodule_ι_eq_zero_iff B (Spec (.of R)) hR (siteChangeSpace B X π).obj
+  refine (submodule_ι_eq_zero_iff B (AlgebraicGeometry.Spec (.of R)) hR (siteChangeSpace B X π).obj
     (siteChangeSpace B X π).property _).1 ?_
-  exact (cancel_mono (cokernel.π (idealPowerMultiple B (Spec (.of R)) hR
+  exact (cancel_mono (cokernel.π (idealPowerMultiple B (AlgebraicGeometry.Spec (.of R)) hR
     (siteChangeSpace B X π).obj (siteChangeSpace B X π).property
     (C1573.baseIdealSubmodule (siteChangeSpace B X π).obj (siteChangeSpace B X π).property
         I) (n + 1)
@@ -324,13 +326,13 @@ theorem idealPowerMultiple_push_eq_bot (n : ℕ) :
 /-- **The system `(Ψ(i_{n*} F_n))_n` is a coherent adic system**, for transitions which are the
 unit followed by the direct image of an isomorphism. -/
 theorem isCoherentAdicSystem_ofOpSequence
-    [hX : Fact (HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    [hX : Fact (HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     (hF : ∀ n, IsCoherent B S hS (Z n).obj (Z n).property (F n))
     (τ : ∀ n, push i F (n + 1) ⟶ push i F n)
     (hτ : ∀ n, ∃ l : (modulePullback B S hS (i n)).obj (push i F (n + 1)) ⟶ F n, IsIso l ∧
       τ n = (modulePullbackAdjunction B S hS (i n)).unit.app (push i F (n + 1)) ≫
         (modulePushforward B S hS (i n)).map l) :
-    IsCoherentAdicSystem B (Spec (.of R)) hR (siteChangeSpace B X π).obj (siteChangeSpace B X
+    IsCoherentAdicSystem B (AlgebraicGeometry.Spec (.of R)) hR (siteChangeSpace B X π).obj (siteChangeSpace B X
         π).property
       (C1573.baseIdealSubmodule (siteChangeSpace B X π).obj (siteChangeSpace B X π).property I)
       (Functor.ofOpSequence (X := fun n => (siteChangeModules B X π).obj (push i F n))
@@ -340,7 +342,7 @@ theorem isCoherentAdicSystem_ofOpSequence
         (𝒯.isClosedImmersion_i n) (F n) (hF n)),
     fun n => 𝒯.idealPowerMultiple_push_eq_bot F n, fun n => ?_⟩
   obtain ⟨l, hl, hτl⟩ := hτ n
-  have key : cokernel.π (idealPowerMultiple B (Spec (.of R)) hR (siteChangeSpace B X π).obj
+  have key : cokernel.π (idealPowerMultiple B (AlgebraicGeometry.Spec (.of R)) hR (siteChangeSpace B X π).obj
       (siteChangeSpace B X π).property
       (C1573.baseIdealSubmodule (siteChangeSpace B X π).obj (siteChangeSpace B X π).property I)
       (n + 1) ((siteChangeModules B X π).obj (push i F (n + 1)))).ι ≫
@@ -366,12 +368,12 @@ theorem exists_iso_of_adicQuotientSystem_iso
         (modulePullbackAdjunction B S hS (i n)).homEquiv G (F n)
           ((𝒯.tri n).hom.app G ≫ (modulePullback B S hS (s n)).map α ≫ φ n))
     (N : Modules.{u, u} B S hS X.obj X.property)
-    (θ : ∀ n, idealPowerQuotient B (Spec (.of R)) hR (siteChangeSpace B X π).obj
+    (θ : ∀ n, idealPowerQuotient B (AlgebraicGeometry.Spec (.of R)) hR (siteChangeSpace B X π).obj
       (siteChangeSpace B X π).property
       (C1573.baseIdealSubmodule (siteChangeSpace B X π).obj (siteChangeSpace B X π).property
           I) (n + 1)
       ((siteChangeModules B X π).obj N) ≅ (siteChangeModules B X π).obj (push i F n))
-    (hθ : ∀ n, idealPowerQuotientMapOfLE B (Spec (.of R)) hR (siteChangeSpace B X π).obj
+    (hθ : ∀ n, idealPowerQuotientMapOfLE B (AlgebraicGeometry.Spec (.of R)) hR (siteChangeSpace B X π).obj
       (siteChangeSpace B X π).property
       (C1573.baseIdealSubmodule (siteChangeSpace B X π).obj (siteChangeSpace B X π).property I)
       (Nat.le_succ (n + 1)) ((siteChangeModules B X π).obj N) ≫ (θ n).hom =
@@ -382,12 +384,12 @@ theorem exists_iso_of_adicQuotientSystem_iso
   obtain ⟨hΨ⟩ : Nonempty (siteChangeModules B X π).FullyFaithful :=
     ⟨Functor.FullyFaithful.ofFullyFaithful _⟩
   obtain ⟨pN, hpN⟩ : ∃ pN : ∀ n, (siteChangeModules B X π).obj N ⟶
-      idealPowerQuotient B (Spec (.of R)) hR (siteChangeSpace B X π).obj (siteChangeSpace B X
+      idealPowerQuotient B (AlgebraicGeometry.Spec (.of R)) hR (siteChangeSpace B X π).obj (siteChangeSpace B X
           π).property
         (C1573.baseIdealSubmodule (siteChangeSpace B X π).obj (siteChangeSpace B X π).property
             I) (n + 1)
         ((siteChangeModules B X π).obj N),
-      ∀ n, pN n = cokernel.π (idealPowerMultiple B (Spec (.of R)) hR (siteChangeSpace B X π).obj
+      ∀ n, pN n = cokernel.π (idealPowerMultiple B (AlgebraicGeometry.Spec (.of R)) hR (siteChangeSpace B X π).obj
         (siteChangeSpace B X π).property (C1573.baseIdealSubmodule (siteChangeSpace B X π).obj
           (siteChangeSpace B X π).property I) (n + 1) ((siteChangeModules B X π).obj N)).ι :=
     ⟨_, fun _ => rfl⟩
@@ -443,7 +445,7 @@ and `π` separated of finite type.  A family of coherent modules `F_n` on the `Z
 restrictions of a coherent `𝒪_X`-module with support proper over `Spec R`, compatibly with the
 given identifications. -/
 theorem exists_of_compatible [IsNoetherianRing R] [IsAdicComplete I R]
-    [hX : Fact (HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    [hX : Fact (HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     (hπ : IsFiniteType B S hS π.hom) (hsep : IsSeparated B S hS π.hom)
     (hF : ∀ n, IsCoherent B S hS (Z n).obj (Z n).property (F n))
     (φ : ∀ n, (modulePullback B S hS (s n)).obj (F (n + 1)) ≅ F n)
@@ -456,9 +458,9 @@ theorem exists_of_compatible [IsNoetherianRing R] [IsAdicComplete I R]
       (ψ : ∀ n, (modulePullback B S hS (i n)).obj G ≅ F n),
       ∀ n, (𝒯.tri n).hom.app G ≫ (modulePullback B S hS (s n)).map (ψ (n + 1)).hom ≫
         (φ n).hom = (ψ n).hom := by
-  have hf'ft : IsFiniteType B (Spec (.of R)) hR (siteChangeStructure X π).hom :=
+  have hf'ft : IsFiniteType B (AlgebraicGeometry.Spec (.of R)) hR (siteChangeStructure X π).hom :=
     (isFiniteType_siteChangeStructure_iff X π).2 hπ
-  have hf'sep : IsSeparated B (Spec (.of R)) hR (siteChangeStructure X π).hom :=
+  have hf'sep : IsSeparated B (AlgebraicGeometry.Spec (.of R)) hR (siteChangeStructure X π).hom :=
     isSeparated_siteChangeStructure X π hsep
   let := C1573.fact_isLocallyNoetherian_of_baseObject (siteChangeSpace B X π)
     (siteChangeStructure X π) hf'ft.1
@@ -473,23 +475,23 @@ theorem exists_of_compatible [IsNoetherianRing R] [IsAdicComplete I R]
       ∀ n, ∃ l : (modulePullback B S hS (i n)).obj (push i F (n + 1)) ⟶ F n, IsIso l ∧
         τ n = (modulePullbackAdjunction B S hS (i n)).unit.app (push i F (n + 1)) ≫
           (modulePushforward B S hS (i n)).map l :=
-    ⟨fun n => Adjunction.pushTransition (modulePullbackAdjunction B S hS (i n))
+    ⟨fun n => CategoryTheory.Adjunction.pushTransition (modulePullbackAdjunction B S hS (i n))
         (modulePullbackAdjunction B S hS (i (n + 1))) (𝒯.tri n) (F (n + 1)) (φ n).hom,
-      fun n _ α => Adjunction.homEquiv_comp_pushTransition _ _ _ _ α,
+      fun n _ α => CategoryTheory.Adjunction.homEquiv_comp_pushTransition _ _ _ _ α,
       fun n => by
         have := isIso_modulePullbackAdjunction_counit B S hS (i (n + 1))
           (𝒯.isClosedImmersion_i (n + 1)) (F (n + 1))
-        exact Adjunction.exists_isIso_pushTransition _ _ _ _ _⟩
+        exact CategoryTheory.Adjunction.exists_isIso_pushTransition _ _ _ _ _⟩
   have hE0coh := isCoherent_modulePushforward_of_isClosedImmersion B S hS hX.out (i 0)
     (𝒯.isClosedImmersion_i 0) (F 0) (hF 0)
   have hE0 := (hasProperSupport_siteChangeModules_iff X π hπ.1 (push i F 0)
     hE0coh.toIsQuasicoherentOnSite (hft _ hE0coh)).2
       (𝒯.hasProperSupport_modulePushforward_zero hπ.1 (F 0) hftZ hp hF₀p)
-  let Eobj : CoherentAdicSystemsProperOver B (Spec (.of R)) hR (siteChangeSpace B X π).property
+  let Eobj : CoherentAdicSystemsProperOver B (AlgebraicGeometry.Spec (.of R)) hR (siteChangeSpace B X π).property
       (schemeSpace (baseObject R B hR)).property (siteChangeStructure X π).hom hf'ft.1
       (C1573.baseIdealSubmodule (siteChangeSpace B X π).obj (siteChangeSpace B X π).property I) :=
     ⟨⟨_, 𝒯.isCoherentAdicSystem_ofOpSequence F hF τ hτl⟩, hE0⟩
-  let Φ := completionFunctorProperOver B (Spec (.of R)) hR (siteChangeSpace B X π).obj
+  let Φ := completionFunctorProperOver B (AlgebraicGeometry.Spec (.of R)) hR (siteChangeSpace B X π).obj
     (schemeSpace (baseObject R B hR)).obj (siteChangeSpace B X π).property
     (schemeSpace (baseObject R B hR)).property (siteChangeStructure X π).hom hf'ft.1
     (C1573.baseIdealSubmodule (siteChangeSpace B X π).obj (siteChangeSpace B X π).property I)
@@ -501,16 +503,16 @@ theorem exists_of_compatible [IsNoetherianRing R] [IsAdicComplete I R]
   obtain ⟨G', ⟨eG⟩⟩ := Functor.EssSurj.mem_essImage (F := Φ) Eobj
   obtain ⟨N, ⟨eN⟩⟩ := Functor.EssSurj.mem_essImage (F := siteChangeModules B X π) G'.obj.obj
   have hNcoh : IsCoherent B S hS X.obj X.property N := (isCoherent_siteChangeModules_iff X π N).1
-    (isCoherent_of_iso B (Spec (.of R)) hR (siteChangeSpace B X π).property eN.symm G'.obj.property)
+    (isCoherent_of_iso B (AlgebraicGeometry.Spec (.of R)) hR (siteChangeSpace B X π).property eN.symm G'.obj.property)
   have hNp := (hasProperSupport_siteChangeModules_iff X π hπ.1 N hNcoh.toIsQuasicoherentOnSite
       (hft N hNcoh)).1 (hasProperSupport_of_iso _ _ _ eN.symm G'.property)
-  let θ : adicQuotientSystem B (Spec (.of R)) hR (siteChangeSpace B X π).obj
+  let θ : adicQuotientSystem B (AlgebraicGeometry.Spec (.of R)) hR (siteChangeSpace B X π).obj
       (siteChangeSpace B X π).property
       (C1573.baseIdealSubmodule (siteChangeSpace B X π).obj (siteChangeSpace B X π).property I)
       ((siteChangeModules B X π).obj N) ≅
         Functor.ofOpSequence (X := fun n => (siteChangeModules B X π).obj (push i F n))
           (fun n => (siteChangeModules B X π).map (τ n)) :=
-    (adicQuotientFunctor B (Spec (.of R)) hR (siteChangeSpace B X π).obj
+    (adicQuotientFunctor B (AlgebraicGeometry.Spec (.of R)) hR (siteChangeSpace B X π).obj
         (siteChangeSpace B X π).property
       (C1573.baseIdealSubmodule (siteChangeSpace B X π).obj (siteChangeSpace B X π).property
           I)).mapIso eN ≪≫
@@ -530,3 +532,4 @@ end SiteChangeTower
 end AlgebraicGeometry.Space
 
 end
+end Stacks

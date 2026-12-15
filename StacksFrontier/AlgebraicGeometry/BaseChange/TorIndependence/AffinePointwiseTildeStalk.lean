@@ -40,7 +40,7 @@ variable {A A₁ : Type u} [CommRing A] [CommRing A₁] [Algebra A A₁] (S : Su
 
 /-- A localization `X ⟶ X₁` over a localization `A ⟶ A₁`, as an identification
 `A₁ ⊗_A X ≅ X₁`. -/
-def baseChangeEquivOfIsLocalizedModule {X : ModuleCat.{u} A} {X₁ : ModuleCat.{u} A₁}
+def _root_.Stacks.RingTheory.TorIndependence.baseChangeEquivOfIsLocalizedModule {X : ModuleCat.{u} A} {X₁ : ModuleCat.{u} A₁}
     (μ : X ⟶ (ModuleCat.restrictScalars (algebraMap A A₁)).obj X₁)
     (hμ : IsLocalizedModule S μ.hom) : A₁ ⊗[A] X ≃ₗ[A₁] X₁ :=
   letI : Module A X₁ := Module.compHom X₁ (algebraMap A A₁)
@@ -48,43 +48,43 @@ def baseChangeEquivOfIsLocalizedModule {X : ModuleCat.{u} A} {X₁ : ModuleCat.{
   ((isLocalizedModule_iff_isBaseChange S A₁ (show X →ₗ[A] X₁ from μ.hom)).1 hμ).equiv
 
 /-- The identification `A₁ ⊗_A X ≅ X₁` sends `b ⊗ x` to `b • μ x`. -/
-theorem baseChangeEquivOfIsLocalizedModule_tmul {X : ModuleCat.{u} A} {X₁ : ModuleCat.{u} A₁}
+theorem _root_.Stacks.RingTheory.TorIndependence.baseChangeEquivOfIsLocalizedModule_tmul {X : ModuleCat.{u} A} {X₁ : ModuleCat.{u} A₁}
     (μ : X ⟶ (ModuleCat.restrictScalars (algebraMap A A₁)).obj X₁)
     (hμ : IsLocalizedModule S μ.hom) (b : A₁) (x : X) :
-    baseChangeEquivOfIsLocalizedModule S μ hμ (b ⊗ₜ[A] x) = b • (show X₁ from μ.hom x) := by
+    Stacks.RingTheory.TorIndependence.baseChangeEquivOfIsLocalizedModule S μ hμ (b ⊗ₜ[A] x) = b • (show X₁ from μ.hom x) := by
   let : Module A X₁ := Module.compHom X₁ (algebraMap A A₁)
   have : IsScalarTower A A₁ X₁ := ⟨fun a b x => by rw [Algebra.smul_def, mul_smul]; rfl⟩
   exact IsBaseChange.equiv_tmul _ b x
 
 /-- A map of complexes `M ⟶ M₁` over a localization `A ⟶ A₁` which is a localization in every
 degree gives `A₁ ⊗_A M ≅ M₁`. -/
-def baseChangeComplexIsoOfIsLocalizedModule {M : CochainComplex (ModuleCat.{u} A) ℤ}
+def _root_.Stacks.RingTheory.TorIndependence.baseChangeComplexIsoOfIsLocalizedModule {M : CochainComplex (ModuleCat.{u} A) ℤ}
     {M₁ : CochainComplex (ModuleCat.{u} A₁) ℤ}
     (μ : M ⟶ ((ModuleCat.restrictScalars (algebraMap A A₁)).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj M₁)
     (hμ : ∀ p, IsLocalizedModule S (μ.f p).hom) :
-    ((baseChangeFunctor A A₁).mapHomologicalComplex (ComplexShape.up ℤ)).obj M ≅ M₁ :=
+    ((Stacks.RingTheory.TorIndependence.baseChangeFunctor A A₁).mapHomologicalComplex (ComplexShape.up ℤ)).obj M ≅ M₁ :=
   HomologicalComplex.Hom.isoOfComponents
-    (fun p => (baseChangeEquivOfIsLocalizedModule S (μ.f p) (hμ p)).toModuleIso)
+    (fun p => (Stacks.RingTheory.TorIndependence.baseChangeEquivOfIsLocalizedModule S (μ.f p) (hμ p)).toModuleIso)
     fun p q _ => by
-      apply baseChangeFunctor_hom_ext
+      apply Stacks.RingTheory.TorIndependence.baseChangeFunctor_hom_ext
       intro b x
-      change (M₁.d p q).hom (baseChangeEquivOfIsLocalizedModule S (μ.f p) (hμ p) (b ⊗ₜ[A] x)) =
-        baseChangeEquivOfIsLocalizedModule S (μ.f q) (hμ q) (b ⊗ₜ[A] (M.d p q).hom x)
-      rw [baseChangeEquivOfIsLocalizedModule_tmul, baseChangeEquivOfIsLocalizedModule_tmul,
+      change (M₁.d p q).hom (Stacks.RingTheory.TorIndependence.baseChangeEquivOfIsLocalizedModule S (μ.f p) (hμ p) (b ⊗ₜ[A] x)) =
+        Stacks.RingTheory.TorIndependence.baseChangeEquivOfIsLocalizedModule S (μ.f q) (hμ q) (b ⊗ₜ[A] (M.d p q).hom x)
+      rw [Stacks.RingTheory.TorIndependence.baseChangeEquivOfIsLocalizedModule_tmul, Stacks.RingTheory.TorIndependence.baseChangeEquivOfIsLocalizedModule_tmul,
         map_smul]
       congr 1
       exact congrArg (fun φ => φ.hom x) (μ.comm p q)
 
 /-- In each degree `p`, the identification `A₁ ⊗_A M ≅ M₁` sends `1 ⊗ x` to `μ x`. -/
-theorem baseChangeComplexIsoOfIsLocalizedModule_hom_f_tmul
+theorem _root_.Stacks.RingTheory.TorIndependence.baseChangeComplexIsoOfIsLocalizedModule_hom_f_tmul
     {M : CochainComplex (ModuleCat.{u} A) ℤ} {M₁ : CochainComplex (ModuleCat.{u} A₁) ℤ}
     (μ : M ⟶ ((ModuleCat.restrictScalars (algebraMap A A₁)).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj M₁)
     (hμ : ∀ p, IsLocalizedModule S (μ.f p).hom) (p : ℤ) (x : M.X p) :
-    ((baseChangeComplexIsoOfIsLocalizedModule S μ hμ).hom.f p).hom ((1 : A₁) ⊗ₜ[A] x) =
+    ((Stacks.RingTheory.TorIndependence.baseChangeComplexIsoOfIsLocalizedModule S μ hμ).hom.f p).hom ((1 : A₁) ⊗ₜ[A] x) =
       (μ.f p).hom x :=
-  (baseChangeEquivOfIsLocalizedModule_tmul S (μ.f p) (hμ p) 1 x).trans (one_smul _ _)
+  (Stacks.RingTheory.TorIndependence.baseChangeEquivOfIsLocalizedModule_tmul S (μ.f p) (hμ p) 1 x).trans (one_smul _ _)
 
 end RingTheory.TorIndependence
 

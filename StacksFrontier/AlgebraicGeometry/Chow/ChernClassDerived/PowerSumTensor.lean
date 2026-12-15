@@ -70,7 +70,7 @@ theorem powerSumOfFiniteLocallyFree_sheafTensor (p : ℕ) :
         (R := X.ringCatSheaf) _ :=
         isFiniteLocallyFree_tensor hE hF
     powerSumOfFiniteLocallyFree C sX (((sheafTensor X.sheaf).obj E).obj F) p =
-      ∑ q ∈ antidiagonal p, (p.choose q.1 : ℤ) •
+      ∑ q ∈ HasAntidiagonal.antidiagonal p, (p.choose q.1 : ℤ) •
         (powerSumOfFiniteLocallyFree C sX E q.1 * powerSumOfFiniteLocallyFree C sX F q.2) := by
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (R := X.ringCatSheaf) _ :=
@@ -102,7 +102,7 @@ theorem powerSumClassOfFiniteLocallyFree_sheafTensor (p : ℕ) :
         (R := X.ringCatSheaf) _ :=
         isFiniteLocallyFree_tensor hE hF
     powerSumClassOfFiniteLocallyFree C sX (((sheafTensor X.sheaf).obj E).obj F) p =
-      ∑ q ∈ antidiagonal p, (p.choose q.1 : ℤ) •
+      ∑ q ∈ HasAntidiagonal.antidiagonal p, (p.choose q.1 : ℤ) •
         (powerSumOfFiniteLocallyFree C sX E q.1 * powerSumOfFiniteLocallyFree C sX F q.2) p := by
   refine (congrArg (fun c : TotalChowClass C sX ↦ c p)
     (powerSumOfFiniteLocallyFree_sheafTensor C sX E F p)).trans ?_

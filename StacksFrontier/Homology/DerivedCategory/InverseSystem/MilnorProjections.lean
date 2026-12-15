@@ -27,9 +27,10 @@ sequence is the comparison map of the cone because the presenting triangle is th
 * [Stacks Project, Tag 0EEW](https://stacks.math.columbia.edu/tag/0EEW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u
 
@@ -139,3 +140,4 @@ theorem IsDerivedLimitWithProjections.isIso_lift_mapCone_homology_of_epi
 end NoetherianAdicCompletion
 
 end
+end Stacks

@@ -43,6 +43,7 @@ an open ideal being open and the topological nilpotence being inherited.
 * [Stacks Project, Tag 0AN6](https://stacks.math.columbia.edu/tag/0AN6)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing.CompletionOver
@@ -91,3 +92,4 @@ public theorem exists_ker_projection_le_of_isWeakIdealOfDefinition
 end TopologicalRing.CompletionOver
 
 end
+end Stacks

@@ -46,21 +46,23 @@ of groups.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits CartesianMonoidalCategory Opposite
 open scoped CategoryTheory.MonObj CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Stacks Project, Tag 022S** (1). A group scheme over `S`: a scheme `G` over `S` together
 with a multiplication morphism `m : G ×_S G ⟶ G` of schemes over `S`, such that for every
 scheme `T` over `S` the induced multiplication makes the set of `T`-valued points
 `G(T) = Hom_{Over S}(T, G)` into a group. -/
 @[stacks_fixed 022S "a group scheme over S"]
-structure GroupSchemeOverPoints (S : Scheme.{u}) where
+structure GroupSchemeOverPoints (S : AlgebraicGeometry.Scheme.{u}) where
   /-- The underlying scheme over `S`. -/
   obj : Over S
   /-- The multiplication morphism `m : G ×_S G ⟶ G`. -/
@@ -199,3 +201,4 @@ noncomputable def GrpObj.toGroupSchemeOverPoints (G : Over S) [GrpObj G] :
   mul_eq _ a b := CategoryTheory.Hom.mul_def a b
 
 end AlgebraicGeometry
+end Stacks

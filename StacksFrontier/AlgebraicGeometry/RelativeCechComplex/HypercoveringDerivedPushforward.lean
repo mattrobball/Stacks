@@ -110,7 +110,7 @@ higher right derived functors of the composite at `M` are those of `(U.ι ≫ f)
 vanish because `U.ι ≫ f` is affine and `M|_U` is quasi-coherent. -/
 theorem rightAcyclic_pullback_comp_pushforward (U : X.Opens) (f : X ⟶ S)
     [IsAffineHom (U.ι ≫ f)] (M : X.Modules) [M.IsQuasicoherent] :
-    (Scheme.Modules.pullback U.ι ⋙ Scheme.Modules.pushforward (U.ι ≫ f)).rightAcyclic M := by
+    (CategoryTheory.Functor.rightAcyclic (Scheme.Modules.pullback U.ι ⋙ Scheme.Modules.pushforward (U.ι ≫ f)) M) := by
   have := AlgebraicGeometry.pullback_preservesFiniteLimits_of_isOpenImmersion U.ι
   have : ((Scheme.Modules.pullback U.ι).obj M).IsQuasicoherent :=
     Stacks.Modules.isQuasicoherent_pullback _ M inferInstance
@@ -176,7 +176,7 @@ theorem rightAcyclic_rowFunctor (f : X ⟶ S)
     (hK : ∀ (n : ℕ) (i : (K.obj (op ⦋n⦌)).I),
       IsAffineHom (Scheme.Opens.ι (X := X) ((K.obj (op ⦋n⦌)).obj i).left ≫ f))
     (M : X.Modules) [M.IsQuasicoherent] (n : ℕ) :
-    (rowFunctor (hypercoveringPushforwardComplexAll f K) (n : ℤ)).rightAcyclic M := by
+    (CategoryTheory.Functor.rightAcyclic (rowFunctor (hypercoveringPushforwardComplexAll f K) (n : ℤ)) M) := by
   classical
   have := Fintype.ofFinite (K.obj (op ⦋n⦌)).I
   have : ∀ i, PreservesFiniteLimits (memberFunctor f K n i) := fun i ↦ by
@@ -205,7 +205,7 @@ private theorem comp_whiskeringLeft_obj {I J J' B : Type*} [Category* I] [Catego
 image, restricted to the opens of `X`. -/
 theorem pushforwardPresheafAll_obj_eq_relativeMonad (f : X ⟶ S) (M : X.Modules) :
     (pushforwardPresheafAll f).obj M =
-      (opensOverTop X).op ⋙ ((relativeMonad X).flip.obj M ⋙ pushforward f) :=
+      (opensOverTop X).op ⋙ ((relativeMonad X).flip.obj M ⋙ AlgebraicGeometry.Scheme.Modules.pushforward f) :=
   (comp_whiskeringLeft_obj _ _ M).trans
     (congrArg (fun P ↦ (opensOverTop X).op ⋙ P) (flip_comp_whiskeringRight_obj _ _ M))
 
@@ -220,7 +220,7 @@ theorem pushforwardPresheaf_obj_eq_pushforwardPresheafAll (f : X ⟶ S)
     (F : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory) :
     (pushforwardPresheaf f).obj F = (pushforwardPresheafAll f).obj F.obj :=
   (Stacks.AlgebraicGeometry.HypercoveringBaseChange.pushforwardPresheaf_obj_eq f F).trans
-    ((congrArg (fun M ↦ (opensOverTop X).op ⋙ ((relativeMonad X).flip.obj M ⋙ pushforward f))
+    ((congrArg (fun M ↦ (opensOverTop X).op ⋙ ((relativeMonad X).flip.obj M ⋙ AlgebraicGeometry.Scheme.Modules.pushforward f))
       (qcohModule_eq F)).trans (pushforwardPresheafAll_obj_eq_relativeMonad f F.obj).symm)
 
 /-- **On a quasi-coherent module the two complexes agree**:  `hypercoveringPushforwardComplex`

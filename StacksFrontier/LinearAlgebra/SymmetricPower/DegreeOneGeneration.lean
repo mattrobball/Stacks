@@ -28,9 +28,11 @@ with for an arbitrary module `M`.
 * [Stacks Project, Tag 01CH](https://stacks.math.columbia.edu/tag/01CH)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace SymmetricAlgebra
+open scoped _root_.SymmetricAlgebra
 
 variable (R M : Type*) [CommRing R] [AddCommGroup M] [Module R M]
 
@@ -56,3 +58,4 @@ theorem adjoin_symmetricPower_one_eq_top :
 end SymmetricAlgebra
 
 end
+end Stacks

@@ -87,7 +87,7 @@ quasi-compact or of finite type.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -148,7 +148,7 @@ inclusion of `Z` into its first-order infinitesimal neighbourhood, read on under
 spaces. -/
 theorem toShHom_inclusion_universalThickeningIsoFirstOrderNeighbourhood :
     (universalFirstOrderThickening i).inclusion.toLRSHom.toShHom ≫
-        (RingedSpace.ringedSpaceIso (universalThickeningIsoFirstOrderNeighbourhood i)).hom =
+        (AlgebraicGeometry.RingedSpace.ringedSpaceIso (universalThickeningIsoFirstOrderNeighbourhood i)).hom =
       (Iso.refl Z.toLocallyRingedSpace.toRingedSpace).hom ≫
         (nthOrderInclusion i 1).toLRSHom.toShHom :=
   (congrArg (fun p : Z ⟶ firstOrderInfinitesimalNeighbourhood i => p.toLRSHom.toShHom)
@@ -169,7 +169,7 @@ def universalConormalSheafIsoFirstOrderNeighbourhood :
   (Stacks.Immersion.conormalSheafSelfIso (universalFirstOrderThickening i).inclusion).symm ≪≫
     Stacks.ClosedImmersion.conormalSheafIsoOfSquare
       (Iso.refl Z.toLocallyRingedSpace.toRingedSpace)
-      (RingedSpace.ringedSpaceIso (universalThickeningIsoFirstOrderNeighbourhood i))
+      (AlgebraicGeometry.RingedSpace.ringedSpaceIso (universalThickeningIsoFirstOrderNeighbourhood i))
       (universalFirstOrderThickening i).inclusion.toLRSHom.toShHom
       (nthOrderInclusion i 1).toLRSHom.toShHom
       (toShHom_inclusion_universalThickeningIsoFirstOrderNeighbourhood i) ≪≫

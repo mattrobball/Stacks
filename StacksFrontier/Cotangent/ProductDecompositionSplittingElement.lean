@@ -85,13 +85,15 @@ element, and `A[x]` only supplies one.
 * [Stacks Project, Tag 08SC](https://stacks.math.columbia.edu/tag/08SC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace Polynomial
+open scoped _root_.Polynomial
 
 /-- **The product `A[x]`-algebra structure.** Sending `x` to a pair is the pair of the two
 structures sending `x` to its components. For `[Stacks, Tag 08SC]` over the base `A[x]` this says
@@ -107,6 +109,7 @@ theorem aeval_prodMk {A B C : Type u} [CommRing A] [CommRing B] [CommRing C] [Al
 end Polynomial
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable {R : Type u} [CommRing R] {x : R} (R' : Type u) [CommRing R'] [Algebra R R']
   [IsLocalization.Away x R']
@@ -309,3 +312,4 @@ end SplittingElement
 end CommAlgCat
 
 end
+end Stacks

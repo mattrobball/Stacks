@@ -84,30 +84,32 @@ with the weak Serre property of `𝒜` (part (2) of **Stacks 0771**). Given thos
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
   wEqualsLocallyBijective_fppfAssociatedTopology_succ
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S) {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
   [HasDerivedCategory.{u + 2} (fppfModulesUnivLE.{u, w, u + 1} B S hS 𝒳)]
   [HasDerivedCategory.{u + 2} (fppfModulesUnivLE.{u, w, u + 1} B S hS 𝒴)]
-  [(lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS
-    𝒳).IsWeakSerreClass]
-  [(lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS
-    𝒴).IsWeakSerreClass]
+  [(CategoryTheory.ObjectProperty.IsWeakSerreClass (lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS
+    𝒳))]
+  [(CategoryTheory.ObjectProperty.IsWeakSerreClass (lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS
+    𝒴))]
   (f : 𝒳 ⟶ 𝒴)
   (h𝒜 : ∀ M, lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS
       𝒳 M → ∀ p : ℕ,
     lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS 𝒴
       ((moduleSheafHigherDirectImage.{u, u + 1, u, u + 1, u} B S hS 𝒳.val.val.p
         𝒴.val.val.p 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-        (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
         (B.baseTopology .fppf) (B.baseTopology_le_topology .fppf) p).obj M))
 
 /-! ### The two preservation clauses -/
@@ -127,10 +129,10 @@ theorem derivedCategoryB_sheafFlatBaseChange_fppfDerivedPushforwardPlus_obj
 
 omit [HasDerivedCategory.{u + 2} (fppfModulesUnivLE.{u, w, u + 1} B S hS 𝒳)]
   [HasDerivedCategory.{u + 2} (fppfModulesUnivLE.{u, w, u + 1} B S hS 𝒴)]
-  [(lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS
-    𝒳).IsWeakSerreClass]
-  [(lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS
-    𝒴).IsWeakSerreClass] in
+  [(CategoryTheory.ObjectProperty.IsWeakSerreClass (lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS
+    𝒳))]
+  [(CategoryTheory.ObjectProperty.IsWeakSerreClass (lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS
+    𝒴))] in
 include h𝒜 in
 /-- **The higher direct images carry `Parasitic ∩ LQCoh^fbc(𝒪_𝒳)` into
 `Parasitic ∩ LQCoh^fbc(𝒪_𝒴)`**, for the class of the source, as soon as they carry
@@ -144,7 +146,7 @@ theorem parasiticSheafFlatBaseChange_moduleSheafHigherDirectImage
       lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS 𝒴)
       ((moduleSheafHigherDirectImage.{u, u + 1, u, u + 1, u} B S hS 𝒳.val.val.p
         𝒴.val.val.p 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-        (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
         (B.baseTopology .fppf) (B.baseTopology_le_topology .fppf) p).obj M) :=
   ⟨isParasitic_moduleSheafHigherDirectImage f .fppf (Or.inr rfl) M hM.1 p, h𝒜 M hM.2 p⟩
 
@@ -263,10 +265,10 @@ def derivedPushforwardPlusParasiticSheafFlatBaseChangeCompιIso :
 
 omit [HasDerivedCategory.{u + 2} (fppfModulesUnivLE.{u, w, u + 1} B S hS 𝒳)]
   [HasDerivedCategory.{u + 2} (fppfModulesUnivLE.{u, w, u + 1} B S hS 𝒴)]
-  [(lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS
-    𝒳).IsWeakSerreClass]
-  [(lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS
-    𝒴).IsWeakSerreClass] in
+  [(CategoryTheory.ObjectProperty.IsWeakSerreClass (lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS
+    𝒳))]
+  [(CategoryTheory.ObjectProperty.IsWeakSerreClass (lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS
+    𝒴))] in
 /-- `D⁺_{Parasitic ∩ LQCoh^fbc}(𝒪_𝒵) ⊆ D⁺_{LQCoh^fbc}(𝒪_𝒵)`: the horizontal arrows of the left
 square of the diagram of **Stacks 07BC**. -/
 theorem derivedCategoryBInPlus_parasiticSheafFlatBaseChange_le (𝒵 : AlgebraicStacks.{u, w} B S hS)
@@ -373,10 +375,10 @@ def derivedPushforwardQuasicoherentPlusCompIso {C : Type*} [Category* C]
 
 omit [HasDerivedCategory.{u + 2} (fppfModulesUnivLE.{u, w, u + 1} B S hS 𝒳)]
   [HasDerivedCategory.{u + 2} (fppfModulesUnivLE.{u, w, u + 1} B S hS 𝒴)]
-  [(lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS
-    𝒳).IsWeakSerreClass]
-  [(lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS
-    𝒴).IsWeakSerreClass] in
+  [(CategoryTheory.ObjectProperty.IsWeakSerreClass (lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS
+    𝒳))]
+  [(CategoryTheory.ObjectProperty.IsWeakSerreClass (lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS
+    𝒴))] in
 /-- The `i`-th cohomology module `D⁺_{LQCoh^fbc}(𝒪_𝒵) ⥤ LQCoh^fbc(𝒪_𝒵)`, for the class of the
 source: the cohomology modules of an object of `D⁺_{LQCoh^fbc}(𝒪_𝒵)` lie in `LQCoh^fbc(𝒪_𝒵)` by
 definition. -/
@@ -393,16 +395,16 @@ def sheafFlatBaseChangeHomologyFunctor (𝒵 : AlgebraicStacks.{u, w} B S hS)
 
 omit [HasDerivedCategory.{u + 2} (fppfModulesUnivLE.{u, w, u + 1} B S hS 𝒳)]
   [HasDerivedCategory.{u + 2} (fppfModulesUnivLE.{u, w, u + 1} B S hS 𝒴)]
-  [(lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS
-    𝒳).IsWeakSerreClass]
-  [(lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS
-    𝒴).IsWeakSerreClass] in
+  [(CategoryTheory.ObjectProperty.IsWeakSerreClass (lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS
+    𝒳))]
+  [(CategoryTheory.ObjectProperty.IsWeakSerreClass (lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS
+    𝒴))] in
 /-- The degree-zero embedding `LQCoh^fbc(𝒪_𝒵) ⥤ D⁺_{LQCoh^fbc}(𝒪_𝒵)`, `M ↦ M[0]`, for the class
 of the source, which is a weak Serre class (**Stacks 0771** part (2)). -/
 def sheafFlatBaseChangeSingleFunctor (𝒵 : AlgebraicStacks.{u, w} B S hS)
     [HasDerivedCategory.{u + 2} (fppfModulesUnivLE.{u, w, u + 1} B S hS 𝒵)]
-    [(lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS
-      𝒵).IsWeakSerreClass] :
+    [(CategoryTheory.ObjectProperty.IsWeakSerreClass (lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS
+      𝒵))] :
     (lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS
         𝒵).FullSubcategory ⥤
       (DerivedCategoryB.derivedCategoryBInPlus
@@ -414,10 +416,10 @@ def sheafFlatBaseChangeSingleFunctor (𝒵 : AlgebraicStacks.{u, w} B S hS)
 
 omit [HasDerivedCategory.{u + 2} (fppfModulesUnivLE.{u, w, u + 1} B S hS 𝒳)]
   [HasDerivedCategory.{u + 2} (fppfModulesUnivLE.{u, w, u + 1} B S hS 𝒴)]
-  [(lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS
-    𝒳).IsWeakSerreClass]
-  [(lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS
-    𝒴).IsWeakSerreClass] in
+  [(CategoryTheory.ObjectProperty.IsWeakSerreClass (lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS
+    𝒳))]
+  [(CategoryTheory.ObjectProperty.IsWeakSerreClass (lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS
+    𝒴))] in
 /-- The higher direct image `Rᵖf_* : LQCoh^fbc(𝒪_𝒳) ⥤ LQCoh^fbc(𝒪_𝒴)`, for the class of the
 source: the middle slot of the composite by which **Stacks 077A** defines `Rᵖf_{QCoh,*}`. -/
 def sheafFlatBaseChangeHigherDirectImage (p : ℕ) :
@@ -428,24 +430,24 @@ def sheafFlatBaseChangeHigherDirectImage (p : ℕ) :
   ObjectProperty.lift _
     (ObjectProperty.ι _ ⋙ moduleSheafHigherDirectImage.{u, u + 1, u, u + 1, u} B S hS
       𝒳.val.val.p 𝒴.val.val.p 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-      (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
       (B.baseTopology .fppf) (B.baseTopology_le_topology .fppf) p)
     fun M => h𝒜 M.obj M.property p
 
 omit [HasDerivedCategory.{u + 2} (fppfModulesUnivLE.{u, w, u + 1} B S hS 𝒳)]
   [HasDerivedCategory.{u + 2} (fppfModulesUnivLE.{u, w, u + 1} B S hS 𝒴)]
-  [(lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS
-    𝒳).IsWeakSerreClass]
-  [(lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS
-    𝒴).IsWeakSerreClass] in
+  [(CategoryTheory.ObjectProperty.IsWeakSerreClass (lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS
+    𝒳))]
+  [(CategoryTheory.ObjectProperty.IsWeakSerreClass (lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS
+    𝒴))] in
 /-- **The cohomology functor of Stacks 07B7 read on `D⁺_QCoh(𝒪_𝒵)`.** A functor `Hⁿ` on the
 unbounded quotient `D_QCoh(𝒪_𝒵)` with its defining identity `Hⁿ ∘ q = Φ ∘ Hⁿ` gives, through
 `D⁺_QCoh(𝒪_𝒵) ⥤ D_QCoh(𝒪_𝒵)`, a functor on the bounded below quotient with the same defining
 identity. -/
 def plusSerreQuotientCohomologyFac (𝒵 : AlgebraicStacks.{u, w} B S hS)
     [HasDerivedCategory.{u + 2} (fppfModulesUnivLE.{u, w, u + 1} B S hS 𝒵)]
-    [(lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS
-      𝒵).IsWeakSerreClass] (n : ℤ) {C : Type*} [Category* C]
+    [(CategoryTheory.ObjectProperty.IsWeakSerreClass (lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS
+      𝒵))] (n : ℤ) {C : Type*} [Category* C]
     (Φ : (lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS
       𝒵).FullSubcategory ⥤ C)
     (Hn : (DerivedCategoryB.serreQuotientW
@@ -530,3 +532,4 @@ def singleCompDerivedPushforwardQuasicoherentPlusCompIso (i : ℕ) {C : Type*} [
       Φ
 
 end AlgebraicGeometry.Stack
+end Stacks

@@ -89,21 +89,23 @@ but a statement of its own, and it is
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Sheaf Opposite PresheafOfModules Stacks Stacks.GradedAlgebra
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf Opposite _root_.PresheafOfModules Stacks Stacks.GradedAlgebra
 
-open scoped ExteriorAlgebra
+open scoped _root_.ExteriorAlgebra
 
 universe v u w
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  (F : SheafOfModules.{w} (toRingCat J Osharp))
+  (F : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp))
   (φ : PresheafOfModules.ExteriorFunctional.{v, u, w, w} F.val)
 
 /-- **The Koszul differential does not see a transport of its source along an equality of
@@ -121,7 +123,7 @@ theorem koszulD_gradedCast {p p' q : ℤ} (hp : p' = p) (h : q + 1 = p) (h' : q 
 sheaves of modules.** Degree `n` is the exterior piece of degree `-n`, so that the Koszul
 differential, which lowers the exterior degree by one, raises the degree of the complex by one. -/
 noncomputable def koszulCochainComplex :
-    CochainComplex (SheafOfModules.{w} (toRingCat J Osharp)) ℤ :=
+    CochainComplex (SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) ℤ :=
   CochainComplex.of (fun n => (sheafifiedExteriorAlgebra J F).piece (-n))
     (fun n => koszulD J F φ (show -(n + 1) + 1 = -n by ring))
     (fun n => koszulD_comp_koszulD J F φ _ _)
@@ -191,7 +193,7 @@ tag 0FRF's notion and carries no commutativity axiom, and graded commutativity o
 space, which is the generality the tag is stated in. -/
 @[stacks 062K, sga "3 III 4.6.1" "Koszul complex"]
 noncomputable def koszulDifferentialGradedAlgebra :
-    DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp) where
+    DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp) where
   complex := koszulCochainComplex J F φ
   mul n i := (sheafifiedExteriorAlgebra J F).negate.mul n i
   one := (sheafifiedExteriorAlgebra J F).negate.one
@@ -275,16 +277,16 @@ read at the degree `1 + m`. -/
 theorem koszulD_eq_on_exteriorUnit
     (hgen : ∀ (U : Cᵒᵖ) (e : F.val.obj U),
       (D 1 0 (by norm_num)).val.app U
-          (exteriorUnit J F 1 U (PresheafOfModules.Hom.app (exteriorAlgebraGen F.val) U e)) =
+          (exteriorUnit J F 1 U (PresheafOfModules.Hom.app (PresheafOfModules.exteriorAlgebraGen F.val) U e)) =
         (koszulD J F φ (show (0 : ℤ) + 1 = 1 by norm_num)).val.app U
-          (exteriorUnit J F 1 U (PresheafOfModules.Hom.app (exteriorAlgebraGen F.val) U e)))
+          (exteriorUnit J F 1 U (PresheafOfModules.Hom.app (PresheafOfModules.exteriorAlgebraGen F.val) U e)))
     (hleib : IsKoszulDerivation J F D) (U : Cᵒᵖ) (m : ℕ)
     {z : ExteriorAlgebra ((Osharp.obj ⋙ forget₂ CommRingCat.{w} RingCat.{w}).obj U)
       (F.val.obj U)}
     (hz : z ∈ ⋀[((Osharp.obj ⋙ forget₂ CommRingCat.{w} RingCat.{w}).obj U)]^m (F.val.obj U)) :
     ∀ (pp qq : ℤ), pp = (m : ℤ) → ∀ (hh : qq + 1 = pp)
-      (s : (exteriorAlgebraPiece pp F.val).obj U),
-      exteriorAlgebraPieceVal pp F.val U s = z →
+      (s : (PresheafOfModules.exteriorAlgebraPiece pp F.val).obj U),
+      PresheafOfModules.exteriorAlgebraPieceVal pp F.val U s = z →
       (D pp qq hh).val.app U (exteriorUnit J F pp U s) =
         (koszulD J F φ hh).val.app U (exteriorUnit J F pp U s) := by
   induction hz using Submodule.pow_induction_on_left' with
@@ -294,11 +296,11 @@ theorem koszulD_eq_on_exteriorUnit
   | add x y i hx hy ihx ihy =>
     intro pp qq hpp hh s hs
     subst hpp
-    have hsplit : s = (⟨x, hx⟩ : (exteriorAlgebraPiece ((i : ℕ) : ℤ) F.val).obj U) + ⟨y, hy⟩ :=
-      exteriorAlgebraPieceVal_injective _ F.val U hs
+    have hsplit : s = (⟨x, hx⟩ : (PresheafOfModules.exteriorAlgebraPiece ((i : ℕ) : ℤ) F.val).obj U) + ⟨y, hy⟩ :=
+      PresheafOfModules.exteriorAlgebraPieceVal_injective _ F.val U hs
     subst hsplit
     have hadd : exteriorUnit J F ((i : ℕ) : ℤ) U
-          ((⟨x, hx⟩ : (exteriorAlgebraPiece ((i : ℕ) : ℤ) F.val).obj U) + ⟨y, hy⟩) =
+          ((⟨x, hx⟩ : (PresheafOfModules.exteriorAlgebraPiece ((i : ℕ) : ℤ) F.val).obj U) + ⟨y, hy⟩) =
         exteriorUnit J F ((i : ℕ) : ℤ) U ⟨x, hx⟩ + exteriorUnit J F ((i : ℕ) : ℤ) U ⟨y, hy⟩ :=
       map_add _ _ _
     rw [hadd, map_add, map_add,
@@ -307,23 +309,23 @@ theorem koszulD_eq_on_exteriorUnit
     intro pp qq hpp hh s hs
     obtain ⟨e, rfl⟩ := hmm
     obtain rfl : pp = 1 + (i : ℤ) := by omega
-    have hsplit : s = ((exteriorAlgebraGradedAlgebra F.val).mul 1 ((i : ℕ) : ℤ)).app U
-        (PresheafOfModules.Hom.app (exteriorAlgebraGen F.val) U e) ⟨x, hx⟩ :=
-      exteriorAlgebraPieceVal_injective _ F.val U (by
-        rw [hs, exteriorAlgebraGradedAlgebra_mul,
-          exteriorAlgebraPieceVal_mul F.val 1 ((i : ℕ) : ℤ) U
-            (PresheafOfModules.Hom.app (exteriorAlgebraGen F.val) U e) ⟨x, hx⟩,
-          exteriorAlgebraPieceVal_gen F.val U e])
+    have hsplit : s = ((PresheafOfModules.exteriorAlgebraGradedAlgebra F.val).mul 1 ((i : ℕ) : ℤ)).app U
+        (PresheafOfModules.Hom.app (PresheafOfModules.exteriorAlgebraGen F.val) U e) ⟨x, hx⟩ :=
+      PresheafOfModules.exteriorAlgebraPieceVal_injective _ F.val U (by
+        rw [hs, PresheafOfModules.exteriorAlgebraGradedAlgebra_mul,
+          PresheafOfModules.exteriorAlgebraPieceVal_mul F.val 1 ((i : ℕ) : ℤ) U
+            (PresheafOfModules.Hom.app (PresheafOfModules.exteriorAlgebraGen F.val) U e) ⟨x, hx⟩,
+          PresheafOfModules.exteriorAlgebraPieceVal_gen F.val U e])
     subst hsplit
     have hunit : exteriorUnit J F (1 + ((i : ℕ) : ℤ)) U
-          (((exteriorAlgebraGradedAlgebra F.val).mul 1 ((i : ℕ) : ℤ)).app U
-            (PresheafOfModules.Hom.app (exteriorAlgebraGen F.val) U e) ⟨x, hx⟩) =
+          (((PresheafOfModules.exteriorAlgebraGradedAlgebra F.val).mul 1 ((i : ℕ) : ℤ)).app U
+            (PresheafOfModules.Hom.app (PresheafOfModules.exteriorAlgebraGen F.val) U e) ⟨x, hx⟩) =
         ((sheafifiedExteriorAlgebra J F).mul 1 ((i : ℕ) : ℤ)).app U
-          (exteriorUnit J F 1 U (PresheafOfModules.Hom.app (exteriorAlgebraGen F.val) U e))
+          (exteriorUnit J F 1 U (PresheafOfModules.Hom.app (PresheafOfModules.exteriorAlgebraGen F.val) U e))
           (exteriorUnit J F ((i : ℕ) : ℤ) U ⟨x, hx⟩) :=
-      ((exteriorAlgebraGradedAlgebra F.val).sheafify_mul_unit
-        (𝟙 (toRingCat J Osharp).obj) 1 ((i : ℕ) : ℤ) U
-        (PresheafOfModules.Hom.app (exteriorAlgebraGen F.val) U e) ⟨x, hx⟩).symm
+      ((PresheafOfModules.exteriorAlgebraGradedAlgebra F.val).sheafify_mul_unit
+        (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) 1 ((i : ℕ) : ℤ) U
+        (PresheafOfModules.Hom.app (PresheafOfModules.exteriorAlgebraGen F.val) U e) ⟨x, hx⟩).symm
     have hp0 : (0 : ℤ) + 1 = 1 := by norm_num
     have hqi : ((i : ℕ) : ℤ) - 1 + 1 = ((i : ℕ) : ℤ) := by ring
     have hA : (0 : ℤ) + ((i : ℕ) : ℤ) = qq := by omega
@@ -348,9 +350,9 @@ theorem koszulD_unique
     D p q h = koszulD J F φ h := by
   have hgen' : ∀ (U : Cᵒᵖ) (e : F.val.obj U),
       (D 1 0 (by norm_num)).val.app U
-          (exteriorUnit J F 1 U (PresheafOfModules.Hom.app (exteriorAlgebraGen F.val) U e)) =
+          (exteriorUnit J F 1 U (PresheafOfModules.Hom.app (PresheafOfModules.exteriorAlgebraGen F.val) U e)) =
         (koszulD J F φ (show (0 : ℤ) + 1 = 1 by norm_num)).val.app U
-          (exteriorUnit J F 1 U (PresheafOfModules.Hom.app (exteriorAlgebraGen F.val) U e)) := by
+          (exteriorUnit J F 1 U (PresheafOfModules.Hom.app (PresheafOfModules.exteriorAlgebraGen F.val) U e)) := by
     intro U e
     have hinj : ∀ a b : ((sheafifiedExteriorAlgebra J F).piece 0).val.obj U,
         (sheafifiedExteriorPieceZeroIso J F).hom.val.app U a =
@@ -366,7 +368,7 @@ theorem koszulD_unique
       ModuleCat.hom_ext (LinearMap.ext fun s => ?_))
     exact eq_of_neg_sheafifiedExteriorAlgebra J F (by omega) U _ _
   · obtain ⟨k, rfl⟩ : ∃ k : ℕ, p = (k : ℤ) := ⟨p.toNat, (Int.toNat_of_nonneg hp).symm⟩
-    refine sheafification_hom_ext_apply (𝟙 (toRingCat J Osharp).obj) fun U s => ?_
+    refine PresheafOfModules.sheafification_hom_ext_apply (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) fun U s => ?_
     exact koszulD_eq_on_exteriorUnit J F φ D hgen' hleib U k
       (s : ↥(ExteriorAlgebra.intPiece _ _ ((k : ℕ) : ℤ))).property ((k : ℕ) : ℤ) q rfl h s rfl
 
@@ -398,7 +400,7 @@ theorem existsUnique_koszulDerivation :
 
 section RingedSpace
 
-open AlgebraicGeometry TopologicalSpace RingedSpaceModuleAdjunction
+open _root_.AlgebraicGeometry TopologicalSpace RingedSpaceModuleAdjunction
 
 /-- **The Koszul complex of a functional on a sheaf of modules on a ringed space**, as a sheaf of
 differential graded algebras. Stacks tag 062K is stated for a ringed space; this is the previous
@@ -416,3 +418,4 @@ end RingedSpace
 end SheafOfModules
 
 end
+end Stacks

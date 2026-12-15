@@ -38,18 +38,20 @@ gives flatness of `h₀`.
 * [Stacks Project, Tag 05VY](https://stacks.math.columbia.edu/tag/05VY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 05VY at the structure sheaf.** If `f : X ⟶ Y` is a surjective flat morphism of
 algebraic spaces over `S` and the composite `f ≫ g` is flat, then `g` is flat. -/
 theorem isFlat_of_comp_of_isSurjective_of_isFlat
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (f : X ⟶ Y) (g : Y ⟶ Z)
@@ -64,7 +66,7 @@ theorem isFlat_of_comp_of_isSurjective_of_isFlat
   have hP : IsAlgebraicSpace B S hS (pullback f a₀) :=
     isAlgebraicSpace_pullback B S hS f a₀ hX hU₀ hY
   have hfstE : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (pullback.fst f a₀) :=
     presheaf_of_isPullback B S hS (IsPullback.of_hasPullback f a₀).flip ha₀
   have hsndFlat : IsFlat B S hS (pullback.snd f a₀) :=
@@ -77,7 +79,7 @@ theorem isFlat_of_comp_of_isSurjective_of_isFlat
     yoneda.map_preimage _
   set k : U₁ ⟶ U₀ := yoneda.preimage (p ≫ pullback.snd f a₀)
   -- `k` is flat, being the scheme morphism of a chart square for the flat `P ⟶ U₀`.
-  have hkFlat : Flat ((BigFppfOver.toScheme B S hS).map k) :=
+  have hkFlat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map k) :=
     hsndFlat U₁ U₀ p (𝟙 (yoneda.obj U₀)) k hpE (hmul.id_mem (yoneda.obj U₀))
       (by rw [Category.comp_id, hk])
   -- `k` is surjective, because it is surjective on points of the represented presheaves.
@@ -85,11 +87,11 @@ theorem isFlat_of_comp_of_isSurjective_of_isFlat
     Functor.relativelyRepresentable.of_diag hP.diagonal_representable p
   have hpSurj : IsSurjective B S hS p :=
     (surjective_iff_pointsMap_surjective_of_representable B S hS p hprep).1 hpS
-  have hkSurj : Surjective ((BigFppfOver.toScheme B S hS).map k) :=
+  have hkSurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map k) :=
     surjective_of_surjective_pointsMap_yoneda_map B S hS k
       (by rw [hk]; exact isSurjective_comp B S hS hpSurj hsndSurj)
   -- `(U₁, V₀)` is a chart square for `f ≫ g` over `k ≫ h₀`, so `k ≫ h₀` is flat.
-  have hcompFlat : Flat ((BigFppfOver.toScheme B S hS).map (k ≫ h₀)) := by
+  have hcompFlat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (k ≫ h₀)) := by
     refine hcomp U₁ V₀ (p ≫ pullback.fst f a₀) b₀ (k ≫ h₀)
       (MorphismProperty.comp_mem _ p (pullback.fst f a₀) hpE hfstE) hb₀ ?_
     calc yoneda.map (k ≫ h₀) ≫ b₀
@@ -99,9 +101,9 @@ theorem isFlat_of_comp_of_isSurjective_of_isFlat
       _ = p ≫ (pullback.fst f a₀ ≫ f) ≫ g := by rw [pullback.condition]
       _ = (p ≫ pullback.fst f a₀) ≫ f ≫ g := by simp
   rw [Functor.map_comp] at hcompFlat
-  have : Surjective ((BigFppfOver.toScheme B S hS).map k) := hkSurj
-  have : Flat ((BigFppfOver.toScheme B S hS).map k) := hkFlat
-  have : Flat ((BigFppfOver.toScheme B S hS).map k ≫
+  have : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map k) := hkSurj
+  have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map k) := hkFlat
+  have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map k ≫
     (BigFppfOver.toScheme B S hS).map h₀) := hcompFlat
   exact flat_of_comp_of_surjective_flat ((BigFppfOver.toScheme B S hS).map k)
     ((BigFppfOver.toScheme B S hS).map h₀)
@@ -109,3 +111,4 @@ theorem isFlat_of_comp_of_isSurjective_of_isFlat
 end AlgebraicGeometry.Space
 
 end
+end Stacks

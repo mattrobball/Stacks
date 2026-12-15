@@ -81,9 +81,10 @@ of `CategoryTheory.GrothendieckTopology.preservesColimits_overPullback` at those
 * [Stacks Project, Tag 0EXE](https://stacks.math.columbia.edu/tag/0EXE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Frobenius
 
 universe v u v' u'
@@ -184,30 +185,32 @@ end OverPullback
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **`colim_F 𝒪_X` commutes with restriction to an open.** The restriction to `U` of the colimit
 of the structure sheaf along Frobenius is the colimit along the restriction of Frobenius, which by
 `AlgebraicGeometry.overPullback_frobeniusRingSheafOnOpensHom_app` is again the `p`-th power map on
 sections. -/
-noncomputable def frobeniusColimitRingSheafOverIso (X : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+noncomputable def frobeniusColimitRingSheafOverIso (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hX : IsInCharacteristic X p) (U : Opens (X : TopCat)) :
     (frobeniusColimitRingSheaf X p hX).over U ≅
-      ringSheafEndoColimit
+      CategoryTheory.Limits.ringSheafEndoColimit
         (((Opens.grothendieckTopology (X : TopCat)).overPullback RingCat.{u} U).map
           (frobeniusRingSheafOnOpensHom X p hX)) :=
-  ringSheafEndoColimitOverIso (frobeniusRingSheafOnOpensHom X p hX) U
+  CategoryTheory.Limits.ringSheafEndoColimitOverIso (frobeniusRingSheafOnOpensHom X p hX) U
 
 /-- **The restriction to an open of the Frobenius endomorphism of `𝒪_X` is again the `p`-th power
 map on sections**, so the endomorphism whose colimit the right-hand side of
 `AlgebraicGeometry.frobeniusColimitRingSheafOverIso` takes is Frobenius again. -/
-lemma overPullback_frobeniusRingSheafOnOpensHom_app (X : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+lemma overPullback_frobeniusRingSheafOnOpensHom_app (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hX : IsInCharacteristic X p) (U : Opens (X : TopCat)) (V : (Over U)ᵒᵖ)
     (g : Γ(X, V.unop.left)) :
     RingCat.Hom.hom ((((Opens.grothendieckTopology (X : TopCat)).overPullback RingCat.{u} U).map
       (frobeniusRingSheafOnOpensHom X p hX)).hom.app V) g = g ^ p := by
-  rw [overPullback_map_hom_app]
+  rw [CategoryTheory.Limits.overPullback_map_hom_app]
   exact frobeniusPresheafHom_app_apply X p hX V.unop.left g
 
 end AlgebraicGeometry
 
 end
+end Stacks

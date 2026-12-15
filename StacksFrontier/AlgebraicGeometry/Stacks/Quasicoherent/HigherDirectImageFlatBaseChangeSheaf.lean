@@ -49,16 +49,18 @@ criterion at that reading as hypotheses.
 * [Stacks Project, Tag 076Z](https://stacks.math.columbia.edu/tag/076Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u t
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The criterion of Stacks 076Z at the rule `LQCoh^fbc`, from the affine case.**  Hypotheses
 (1), (2) and (3) of the criterion hold for `LQCoh^fbc`; given hypothesis (4), the higher direct
@@ -78,7 +80,7 @@ theorem preservesHigherDirectImages_locallyQuasicoherentFlatBaseChangeSheafRule_
 between algebraic stacks representable by affine schemes and `i > 0`, the higher direct image
 `Rⁱf_*ℱ` of a member `ℱ` of `LQCoh^fbc` is zero, hence a member. -/
 theorem preservedBy_locallyQuasicoherentFlatBaseChangeSheafRule_of_affine_of_pos
-    (X Y : BigFppfOver B S hS) (hX : IsAffine X.left.obj) (hY : IsAffine Y.left.obj)
+    (X Y : BigFppfOver B S hS) (hX : AlgebraicGeometry.IsAffine X.left.obj) (hY : AlgebraicGeometry.IsAffine Y.left.obj)
     (f : schemeStack.{u, t} B S hS X ⟶ schemeStack.{u, t} B S hS Y) (i : ℕ) (hi : 0 < i) :
     StackEtaleModuleRule.PreservedBy B S hS
       (locallyQuasicoherentFlatBaseChangeSheafRule B E h S hS) f i := by
@@ -99,34 +101,34 @@ theorem preservedBy_locallyQuasicoherentFlatBaseChangeSheafRule_of_affine_of_pos
 between algebraic stacks representable by affine schemes, `R⁰f_*ℱ = f_*ℱ` of a member `ℱ` of
 `LQCoh^fbc` is a member. -/
 theorem preservedBy_locallyQuasicoherentFlatBaseChangeSheafRule_of_affine_zero
-    (X Y : BigFppfOver B S hS) (hX : IsAffine X.left.obj) (hY : IsAffine Y.left.obj)
+    (X Y : BigFppfOver B S hS) (hX : AlgebraicGeometry.IsAffine X.left.obj) (hY : AlgebraicGeometry.IsAffine Y.left.obj)
     (f : schemeStack.{u, t} B S hS X ⟶ schemeStack.{u, t} B S hS Y) :
     StackEtaleModuleRule.PreservedBy B S hS
       (locallyQuasicoherentFlatBaseChangeSheafRule B E h S hS) f 0 := by
   intro F hF
   let := hasSheafify_associatedTopology_of_category_succ B S hS
-    (CatFiberedInGroupoids.homFunctor f.hom ⋙ (schemeStack.{u, t} B S hS Y).val.val.p)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ (schemeStack.{u, t} B S hS Y).val.val.p)
   let := wEqualsLocallyBijective_associatedTopology_of_category_succ B S hS
-    (CatFiberedInGroupoids.homFunctor f.hom ⋙ (schemeStack.{u, t} B S hS Y).val.val.p)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ (schemeStack.{u, t} B S hS Y).val.val.p)
   let := hasSheafify_associatedTopology_of_category_succ B S hS
     (schemeStack.{u, t} B S hS Y).val.val.p
   let := wEqualsLocallyBijective_associatedTopology_of_category_succ B S hS
     (schemeStack.{u, t} B S hS Y).val.val.p
   let := isContinuous_rightAdjoint_of_adjunction B S hS (schemeStack.{u, t} B S hS Y).val.val.p
-    (CatFiberedInGroupoids.homFunctor f.hom) (isFiberedInGroupoids_homFunctor_comp B S hS f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (isFiberedInGroupoids_homFunctor_comp B S hS f.hom)
     (schemeStack.{u, t} B S hS Y).val.isFiberedInGroupoids (schemeStackAdjunction B S hS f)
     (etaleTopology B)
   have hN := locallyQuasicoherentFlatBaseChangeSheafRule_pushforward_schemeStack B S hS E h hX hY
     f F hF
   let e := (moduleSheafHigherDirectImageZeroIso.{u, u + 1, u, u + 1, u} B S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ (schemeStack.{u, t} B S hS Y).val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ (schemeStack.{u, t} B S hS Y).val.val.p)
       (schemeStack.{u, t} B S hS Y).val.val.p
       (isFiberedInGroupoids_homFunctor_comp B S hS f.hom)
       (schemeStack.{u, t} B S hS Y).val.isFiberedInGroupoids
-      (CatFiberedInGroupoids.homFunctor f.hom) rfl (etaleTopology B)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) rfl (etaleTopology B)
       (etaleTopology_le_topology B)).app F ≪≫
     (moduleSheafPushforwardIsoOfRightAdjoint B S hS (schemeStack.{u, t} B S hS Y).val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom) (isFiberedInGroupoids_homFunctor_comp B S hS f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (isFiberedInGroupoids_homFunctor_comp B S hS f.hom)
       (schemeStack.{u, t} B S hS Y).val.isFiberedInGroupoids (schemeStackAdjunction B S hS f)
       (etaleTopology B) (etaleTopology_le_topology B)).app F
   have := isWeakSerre_locallyQuasicoherentFlatBaseChangeSheafRule.{u, t} B E h S hS
@@ -188,28 +190,28 @@ theorem hasFlatBaseChangePropertySheaf_moduleSheafHigherDirectImage
     {𝒳 𝒴 : AlgebraicStacks.{u, t} B S hS} (f : 𝒳 ⟶ 𝒴)
     (hqc : IsQuasiCompactMorphism B S hS f) (hqs : AlgebraicStacks.IsQuasiSeparated B S hS f)
     (F : SheafOfModules.{u + 1} (ringStructureSheafCore B S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) (etaleTopology B)
       (etaleTopology_le_topology B)))
     (hlqc : IsLocallyQuasicoherent B E h S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) F.val)
     (hfbc : HasFlatBaseChangePropertySheafUnivLE.{u, u + 1, u, u + 1} B E h S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) F)
     (i : ℕ) :
     letI := hasSheafify_associatedTopology_of_category_succ B S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
     letI := wEqualsLocallyBijective_associatedTopology_of_category_succ B S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
     letI := hasSheafify_associatedTopology_of_category_succ B S hS 𝒴.val.val.p
     letI := wEqualsLocallyBijective_associatedTopology_of_category_succ B S hS 𝒴.val.val.p
     HasFlatBaseChangePropertySheafUnivLE.{u, u + 1, u, u + 1} B E h S hS 𝒴.val.val.p
       𝒴.val.isFiberedInGroupoids
       ((moduleSheafHigherDirectImage.{u, u + 1, u, u + 1, u} B S hS
-        (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p) 𝒴.val.val.p
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p) 𝒴.val.val.p
         (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) 𝒴.val.isFiberedInGroupoids
-        (CatFiberedInGroupoids.homFunctor f.hom) rfl (etaleTopology B)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) rfl (etaleTopology B)
         (etaleTopology_le_topology B) i).obj F) :=
   (preservesHigherDirectImages_locallyQuasicoherentFlatBaseChangeSheafRule B E h S hS f hqc hqs i
     F ⟨hlqc, F.isSheaf, fun _ => hfbc⟩).2.2 _
@@ -217,3 +219,4 @@ theorem hasFlatBaseChangePropertySheaf_moduleSheafHigherDirectImage
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -113,7 +113,7 @@ that isomorphism with `ℒ` carries `ℒ ⊗ ℳ ≅ 𝒪_X` to `ℒ ⊗ ℒ^∨
 @[ega "0 5.4.3" "partial", sga "6 VIII 3.5" "Sheaf-level clause"]
 theorem nonempty_tensorObj_dualSheaf_iso_unit (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L] :
-    Nonempty (Scheme.Modules.tensorObj L (dualSheaf L) ≅
+    Nonempty (AlgebraicGeometry.Scheme.Modules.tensorObj L (dualSheaf L) ≅
       SheafOfModules.unit X.ringCatSheaf) := by
   let hL : Stacks.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L :=
     Stacks.InvertibleBridge.stacksIsInvertible_of_algebraicGeometryIsInvertible

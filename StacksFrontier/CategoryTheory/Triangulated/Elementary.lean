@@ -105,11 +105,12 @@ only where it is used, namely for the nine diagram.
 * [Stacks, Tag 0FWZ](https://stacks.math.columbia.edu/tag/0FWZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v v' u u'
 
-open CategoryTheory Category Limits Preadditive Pretriangulated
+open _root_.CategoryTheory Category Limits Preadditive Pretriangulated
 
 add_to_stacks 05SQ CategoryTheory.Functor.map_distinguished_iff
 
@@ -605,6 +606,7 @@ end CategoryTheory.Pretriangulated
 /-! ### The nine diagram -/
 
 namespace CategoryTheory.Triangulated
+open scoped _root_.CategoryTheory.Triangulated
 
 open Triangulated
 
@@ -695,6 +697,7 @@ end
 end CategoryTheory.Triangulated
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-! ### A homological functor composed with a `δ`-functor -/
 
@@ -703,7 +706,7 @@ namespace DeltaFunctorStructure
 section Biproducts
 
 variable {𝒜 : Type*} [Category 𝒜] [Preadditive 𝒜] [HasBinaryBiproducts 𝒜]
-  {ℬ : Type*} [Category ℬ] [Preadditive ℬ] [HasBinaryBiproducts ℬ] [Balanced ℬ]
+  {ℬ : Type*} [Category ℬ] [Preadditive ℬ] [HasBinaryBiproducts ℬ] [CategoryTheory.Balanced ℬ]
 
 /-- If `0 ⟶ F(X₁) ⟶ F(X₁ ⊞ X₂) ⟶ F(X₂)` is exact, then `F` preserves the biproduct
 `X₁ ⊞ X₂`. -/
@@ -825,7 +828,7 @@ section
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Pretriangulated CategoryTheory.Limits
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Pretriangulated _root_.CategoryTheory.Pretriangulated CategoryTheory.Limits
 
 universe v u
 
@@ -854,7 +857,7 @@ section
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Pretriangulated CategoryTheory.Limits
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Pretriangulated _root_.CategoryTheory.Pretriangulated CategoryTheory.Limits
 
 /-- If `(f, g)` is a retract of a pair `(f', g')` in which every `w` with `w ≫ g' = 0` factors
 through `f'`, then every `x` with `x ≫ g = 0` factors through `f`. -/
@@ -969,7 +972,7 @@ section
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated _root_.CategoryTheory.Pretriangulated
 
 section Sketch
 
@@ -1132,3 +1135,4 @@ theorem hasKernel_iff_hasCokernel_iff_split (C : Type*) [Category C] [HasZeroObj
 end
 
 end
+end Stacks

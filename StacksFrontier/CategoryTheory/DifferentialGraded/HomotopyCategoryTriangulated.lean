@@ -54,12 +54,13 @@ is automatic, so each declaration has a strict form at the end of the file.
 
 @[expose] public section
 
+namespace Stacks
 namespace DGCategory
 
 open CategoryTheory
 open CategoryTheory.Limits
 open CategoryTheory.Preadditive
-open GradedSplitShortExact (comp_connectingHom comp_zero connectingHom connectingHom_comp)
+open _root_.Stacks.DGCategory.GradedSplitShortExact (comp_connectingHom comp_zero connectingHom connectingHom_comp)
 
 universe u v w
 
@@ -621,7 +622,7 @@ private theorem split_map_inverse {R : Type w} [CommRing R]
       (A.comp (by omega : (0 : ℤ) + 0 = 0) U.a.val T.π +
         A.comp (by omega : (0 : ℤ) + 0 = 0) U.s
           (A.comp (by omega : (0 : ℤ) + 0 = 0) q T.b.val)) = A.id y := by
-  have hUb := comp_zero U
+  have hUb := Stacks.DGCategory.GradedSplitShortExact.comp_zero U
   simp only [A.comp_add_left, A.comp_add_right]
   rw [← comp_assoc_zero T.a.val U.π _, comp_assoc_zero U.π U.a.val T.π,
     U.π_a, A.id_comp]
@@ -735,8 +736,8 @@ private theorem exists_cone_identification (hS : S.shift.RoundTripCoherent)
   let v : A.Cocycle (S.cone f) y := ⟨vVal, hvClosed⟩
   have hqqRaw : A.comp (by omega : (0 : ℤ) + 0 = 0) qinv.val q.val = A.id z :=
     congrArg Subtype.val (Sh.reshiftIso z).inv_hom_id
-  have hEba := comp_zero E
-  have hFba := comp_zero F
+  have hEba := Stacks.DGCategory.GradedSplitShortExact.comp_zero E
+  have hFba := Stacks.DGCategory.GradedSplitShortExact.comp_zero F
   have hvuRaw : A.comp (by omega : (0 : ℤ) + 0 = 0) vVal uVal = A.id y :=
     split_map_inverse E F q.val qinv.val hqqRaw
   have huvRaw : A.comp (by omega : (0 : ℤ) + 0 = 0) uVal vVal = A.id (S.cone f) :=
@@ -1441,3 +1442,4 @@ public theorem homotopyCategory_isTriangulated :
 end Strict
 
 end DGCategory
+end Stacks

@@ -104,11 +104,12 @@ transported from the small étale site through the chart restriction.
 * [Stacks Project, Tag 01NZ](https://stacks.math.columbia.edu/tag/01NZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
-open AlgebraicGeometry Stacks.RingedSpace
+open _root_.AlgebraicGeometry Stacks.RingedSpace
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf
 
 universe u
@@ -211,3 +212,4 @@ end GradedAlgebraPoints
 end AlgebraicGeometry.Space
 
 end
+end Stacks

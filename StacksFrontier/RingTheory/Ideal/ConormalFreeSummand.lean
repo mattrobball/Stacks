@@ -66,14 +66,16 @@ circular.
 * [Stacks Project, Tag 0FJR](https://stacks.math.columbia.edu/tag/0FJR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped Pointwise
 
 universe u
 
 namespace Ideal
+open scoped _root_.Ideal
 
 private theorem exists_isRegular_of_basis_fin_zero
     {R : Type u} [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
@@ -1184,3 +1186,4 @@ theorem exists_isRegular_generator_of_isCompl_cotangent
 end Ideal
 
 end
+end Stacks

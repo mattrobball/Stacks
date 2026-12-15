@@ -28,7 +28,8 @@ fibres over the other three corners is an equivalence of categories.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w
 
@@ -54,7 +55,7 @@ public theorem specMap_appTop_surjective {R T : CommRingCat.{u}} (f : R ⟶ T)
 square to the two-fibre product of the fibres over the other three corners. -/
 @[implicit_reducible] public noncomputable def fiberSquareComparison
     {C : Type u} [Category.{v} C] {X : Type w} [Category X]
-    (p : X ⥤ C) (c : p.ChoiceOfPullbacks)
+    (p : X ⥤ C) (c : (CategoryTheory.Functor.ChoiceOfPullbacks p))
     {U V W Z : C} (f : U ⟶ V) (g : U ⟶ W)
     (i : V ⟶ Z) (j : W ⟶ Z) (h : f ≫ i = g ≫ j) :
     p.Fiber Z ⥤
@@ -73,22 +74,23 @@ over the pullback algebra to the two-fibre product of the other three fibres is 
 equivalence. -/
 @[stacks 07Y8]
 public abbrev SatisfiesRSStar
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X : Type w} [Category X]
-    (p : X ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids) : Prop :=
+    (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) : Prop :=
   letI : p.IsFibered := hp.isFibered
-  let C := BigAffineFppf B S hS
-  let ι := BigAffineFppf.inclusion B S hS
-  let T := BigAffineFppf.toScheme B S hS
+  let C := AlgebraicGeometry.BigAffineFppf B S hS
+  let ι := AlgebraicGeometry.BigAffineFppf.inclusion B S hS
+  let T := AlgebraicGeometry.BigAffineFppf.toScheme B S hS
   ∀ (U V W Z : C) (f : U ⟶ V) (g : U ⟶ W)
       (i : V ⟶ Z) (j : W ⟶ Z) (h : f ≫ i = g ≫ j),
     IsPullback (T.map i).appTop (T.map j).appTop
       (T.map f).appTop (T.map g).appTop →
     Function.Surjective ((T.map g).appTop.hom) →
       (RingHom.ker ((T.map g).appTop.hom)) ^ 2 = ⊥ →
-        (fiberSquareComparison p (Functor.chosenPullbacks p)
+        (fiberSquareComparison p (CategoryTheory.Functor.chosenPullbacks p)
           (ι.map f) (ι.map g) (ι.map i) (ι.map j)
           (by simpa only [Functor.map_comp] using congrArg ι.map h)).IsEquivalence
 
 end Deformation.Artin
+end Stacks

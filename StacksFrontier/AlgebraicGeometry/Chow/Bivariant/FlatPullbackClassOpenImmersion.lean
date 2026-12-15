@@ -81,7 +81,7 @@ cap operation of Stacks 0B78 along an open immersion: restriction to the open su
 with proper pushforward. This is `Stacks.Chow.chowGroupRestrict_properChowPushforward`. -/
 theorem flatPullbackBivariantCap_proper_naturality_of_isOpenImmersion {T T' : Scheme.{u}}
     (g : T ⟶ Y) [LocallyOfFiniteType g] (h : T' ⟶ T) [IsProper h]
-    (h' : pullback f (h ≫ g) ⟶ pullback f g) [IsProper h']
+    (h' : Limits.pullback f (h ≫ g) ⟶ Limits.pullback f g) [IsProper h']
     (sq : IsPullback (pullback.snd f (h ≫ g)) h' h (pullback.snd f g))
     (hfst : h' ≫ pullback.fst f g = pullback.fst f (h ≫ g)) (k : ℤ)
     (hfac : ProperPushforwardFactorsThroughRationalEquivalence C ((h ≫ g) ≫ sY) (g ≫ sY) h
@@ -121,33 +121,33 @@ theorem flatPullbackBivariantCap_gysin_naturality_of_isOpenImmersion
     (hgysR : G.IsNaturalUnderOpensRestriction)
     {T : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] (L : T.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj T.ringCatSheaf.property L]
-    [AlgebraicGeometry.SheafOfModules.IsInvertible (pullback f g).sheaf.obj
-      (pullback f g).ringCatSheaf.property
+    [AlgebraicGeometry.SheafOfModules.IsInvertible (Limits.pullback f g).sheaf.obj
+      (Limits.pullback f g).ringCatSheaf.property
       ((Scheme.Modules.pullback (pullback.snd f g)).obj L)]
     (s : Γ(L, ⊤)) (k : ℤ)
-    (e : pullback f ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g) ≅
-      (Stacks.Divisors.zeroScheme (pullback f g)
+    (e : Limits.pullback f ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g) ≅
+      (Stacks.Divisors.zeroScheme (Limits.pullback f g)
         ((Scheme.Modules.pullback (pullback.snd f g)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s)).subscheme)
-    (he : e.hom ≫ (Stacks.Divisors.zeroScheme (pullback f g)
+    (he : e.hom ≫ (Stacks.Divisors.zeroScheme (Limits.pullback f g)
         ((Scheme.Modules.pullback (pullback.snd f g)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s)).subschemeι =
       bivariantBaseChangeMap f g (Stacks.Divisors.zeroScheme T L s).subschemeι)
-    (hbase : e.hom ≫ ((Stacks.Divisors.zeroScheme (pullback f g)
+    (hbase : e.hom ≫ ((Stacks.Divisors.zeroScheme (Limits.pullback f g)
         ((Scheme.Modules.pullback (pullback.snd f g)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s)).subschemeι ≫
         pullback.fst f g ≫ sX) =
       pullback.fst f ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g) ≫ sX)
     (hfac : ProperPushforwardFactorsThroughRationalEquivalence C
       (pullback.fst f ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g) ≫ sX)
-      ((Stacks.Divisors.zeroScheme (pullback f g)
+      ((Stacks.Divisors.zeroScheme (Limits.pullback f g)
         ((Scheme.Modules.pullback (pullback.snd f g)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s)).subschemeι ≫
         pullback.fst f g ≫ sX) e.hom hbase (k - -((0 : ℕ) : ℤ)))
     (α : chowGroup C (g ≫ sY) (k + 1)) :
     properChowPushforward C
         (pullback.fst f ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g) ≫ sX)
-        ((Stacks.Divisors.zeroScheme (pullback f g)
+        ((Stacks.Divisors.zeroScheme (Limits.pullback f g)
           ((Scheme.Modules.pullback (pullback.snd f g)).obj L)
           (AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s)).subschemeι ≫
           pullback.fst f g ≫ sX) e.hom hbase (k - -((0 : ℕ) : ℤ)) hfac
@@ -164,7 +164,7 @@ theorem flatPullbackBivariantCap_gysin_naturality_of_isOpenImmersion
   have hdeg : k = k - -((0 : ℕ) : ℤ) := by simp
   have hjsq : (e.inv ≫ pullback.snd f ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g)) ≫
         (Stacks.Divisors.zeroScheme T L s).subschemeι =
-      (Stacks.Divisors.zeroScheme (pullback f g)
+      (Stacks.Divisors.zeroScheme (Limits.pullback f g)
         ((Scheme.Modules.pullback (pullback.snd f g)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s)).subschemeι ≫
         pullback.snd f g := by
@@ -176,7 +176,7 @@ theorem flatPullbackBivariantCap_gysin_naturality_of_isOpenImmersion
     rw [Category.assoc, h1, ← he, Category.assoc, Iso.inv_hom_id_assoc]
   have hjbase : (e.inv ≫ pullback.snd f ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g)) ≫
         ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ (g ≫ sY)) =
-      (Stacks.Divisors.zeroScheme (pullback f g)
+      (Stacks.Divisors.zeroScheme (Limits.pullback f g)
         ((Scheme.Modules.pullback (pullback.snd f g)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s)).subschemeι ≫
         (pullback.fst f g ≫ sX) := by
@@ -189,14 +189,14 @@ theorem flatPullbackBivariantCap_gysin_naturality_of_isOpenImmersion
     pullbackSnd_comp_structureMorphism hf ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g)
   have hfac0 : ProperPushforwardFactorsThroughRationalEquivalence C
       (pullback.fst f ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g) ≫ sX)
-      ((Stacks.Divisors.zeroScheme (pullback f g)
+      ((Stacks.Divisors.zeroScheme (Limits.pullback f g)
         ((Scheme.Modules.pullback (pullback.snd f g)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s)).subschemeι ≫
         pullback.fst f g ≫ sX) e.hom hbase k :=
     properPushforwardFactorsThroughRationalEquivalence C _ _ e.hom hbase k
   have hL : ∀ β, properChowPushforward C
         (pullback.fst f ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g) ≫ sX)
-        ((Stacks.Divisors.zeroScheme (pullback f g)
+        ((Stacks.Divisors.zeroScheme (Limits.pullback f g)
           ((Scheme.Modules.pullback (pullback.snd f g)).obj L)
           (AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s)).subschemeι ≫
           pullback.fst f g ≫ sX) e.hom hbase k hfac0
@@ -204,7 +204,7 @@ theorem flatPullbackBivariantCap_gysin_naturality_of_isOpenImmersion
           (pullback.fst f ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g) ≫ sX)
           (pullback.snd f ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g)) hv''base k β) =
       chowGroupRestrict C ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ (g ≫ sY))
-        ((Stacks.Divisors.zeroScheme (pullback f g)
+        ((Stacks.Divisors.zeroScheme (Limits.pullback f g)
           ((Scheme.Modules.pullback (pullback.snd f g)).obj L)
           (AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s)).subschemeι ≫
           (pullback.fst f g ≫ sX))

@@ -45,22 +45,24 @@ morphisms to `F` factor.
 * [Stacks Project, Tag 0AHV](https://stacks.math.columbia.edu/tag/0AHV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 instance hasPullbacks_presheaf_LocallyQuasiFiniteFromScheme (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 instance (priority := high) hasPullback_presheaf_LocallyQuasiFiniteFromScheme
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -68,7 +70,7 @@ instance (priority := high) hasPullback_presheaf_LocallyQuasiFiniteFromScheme
 /-- Binary products of presheaves on the big fppf site (instance search times out without
 this shortcut). -/
 instance (priority := high) hasBinaryProducts_presheaf_LocallyQuasiFiniteFromScheme
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasBinaryProducts ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 /-- The comparison from a fibre product to the product of its two factors, taken in the order
@@ -89,7 +91,7 @@ along a scheme-valued point of `F` is a locally quasi-finite morphism of algebra
 over `S`. -/
 @[stacks 0AHV]
 theorem relativelyRepresentable_of_isLocallyQuasiFinite_of_schemeSource
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : BigFppfOver B S hS) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (a : yoneda.obj X ⟶ F)
     (ha : IsRepresentableByAlgebraicSpaces B S hS a)
@@ -98,17 +100,17 @@ theorem relativelyRepresentable_of_isLocallyQuasiFinite_of_schemeSource
     yoneda.relativelyRepresentable a := by
   have _ : HasBinaryProducts (BigFppfOver B S hS) :=
     hasBinaryProducts_of_hasTerminal_and_pullbacks _
-  rw [yoneda_relativelyRepresentable_iff_pullback_representable]
+  rw [CategoryTheory.yoneda_relativelyRepresentable_iff_pullback_representable]
   intro U ξ₀
   set ξ : yoneda.obj U ⟶ F := yonedaEquiv.symm ξ₀ with hξ
-  have hP : IsAlgebraicSpace B S hS (pullback ξ a) := ha U ξ
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback ξ a) := ha U ξ
   have hU : IsAlgebraicSpace B S hS (yoneda.obj U) := isAlgebraicSpace_yoneda B S hS U
   have hV : IsAlgebraicSpace B S hS (yoneda.obj (X ⨯ U)) :=
     isAlgebraicSpace_yoneda B S hS (X ⨯ U)
   -- The comparison of the fibre product `h_U ×_F h_X` with the absolute product `h_{X ⨯ U}`.
   have hcmono : Mono (prod.lift (pullback.snd ξ a) (pullback.fst ξ a)) :=
     mono_prodLift_pullback_swap ξ a
-  set f : pullback ξ a ⟶ yoneda.obj (X ⨯ U) :=
+  set f : Limits.pullback ξ a ⟶ yoneda.obj (X ⨯ U) :=
     prod.lift (pullback.snd ξ a) (pullback.fst ξ a) ≫ (PreservesLimitPair.iso yoneda X U).inv
       with hf
   have hfmono : Mono f := by
@@ -126,3 +128,4 @@ theorem relativelyRepresentable_of_isLocallyQuasiFinite_of_schemeSource
 end AlgebraicGeometry.Space
 
 end
+end Stacks

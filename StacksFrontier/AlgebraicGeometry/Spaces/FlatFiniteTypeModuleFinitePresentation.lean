@@ -65,15 +65,17 @@ the site-level forms of the results.
 * [Stacks Project, Tag 02X1](https://stacks.math.columbia.edu/tag/02X1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Xs Ys : AlgebraicSpaces B S hS}
 
 /-! ### The flat locus of a flat module -/
@@ -93,7 +95,7 @@ whole point space of the source.  The converse direction is the chart independen
 Stacks 05VU. -/
 theorem flatLocus_eq_univ_iff_isFlatOver (f : Xs ⟶
     Ys) (F : Modules.{u, u} B S hS Xs.obj Xs.property)
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     flatLocus B S hS Xs.property f.hom F = Set.univ ↔ IsFlatOver B S hS Xs.property f.hom F := by
   refine ⟨fun h d u => ?_, flatLocus_eq_univ_of_isFlatOver f F⟩
   have hu : pointOfEtaleChart B S hS d.U u ∈ flatLocus B S hS Xs.property f.hom F :=
@@ -119,11 +121,11 @@ theorem isIso_flatLocusSpaceι_hom_of_isFlatOver (f : Xs ⟶ Ys)
 
 /-- An open of a scheme equal to the whole scheme, on which a quasi-coherent module restricts to
 a module of finite presentation, forces the module itself to be of finite presentation. -/
-private theorem isFinitePresentation_of_restrict_eq_top {X : Scheme.{u}} (M : X.Modules)
+private theorem isFinitePresentation_of_restrict_eq_top {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules)
     [M.IsQuasicoherent] (Z : X.Opens) (h : (M.restrict Z.ι).IsFinitePresentation) (hZ : Z = ⊤) :
     M.IsFinitePresentation := by
   subst hZ
-  exact _root_.AlgebraicGeometry.isFinitePresentation_of_restrict_top M h
+  exact isFinitePresentation_of_restrict_top M h
 
 /-- **A quasi-coherent module of finite type flat over the target is of finite presentation.**
 Let `f : X ⟶ Y` be a morphism of algebraic spaces locally of finite presentation, let `F` be a
@@ -136,7 +138,7 @@ This is Stacks 0DLR at a module whose flat locus is all of `X`: the hypotheses a
 presentation assertion is read on the charts of `X`, where the preimage of the flat locus is
 the whole chart. -/
 theorem isFinitePresentationOnCharts_of_isFlatOver (f : Xs ⟶ Ys)
-    (F : Modules.{u, u} B S hS Xs.obj Xs.property) [hqc : F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS Xs.obj Xs.property) [hqc : (SheafOfModules.IsQuasicoherentOnSite F)]
     (hf : IsLocallyOfFinitePresentation B S hS f.hom)
     (hft : SheafOfModules.IsFiniteTypeOnSite F) (V₀ : SmallEtale B S hS Ys.obj)
     (hV₀ : IsSurjectiveChart B S hS V₀)
@@ -183,7 +185,7 @@ theorem isSurjectiveChart_selfChart (W : BigFppfOver B S hS) :
   presheaf_id_of_iso B S hS _ (fun {_ _} g hg => by
     have : IsIso ((BigFppfOver.toScheme B S hS).map g) := by
       let _ := hg; infer_instance
-    change Surjective ((BigFppfOver.toScheme B S hS).map g)
+    change AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map g)
     infer_instance) W
 
 /-- **A quasi-coherent module of finite type flat over the spectrum of a domain is of finite
@@ -196,18 +198,18 @@ This is the step of the proof of Stacks 0DM0 citing Stacks 0DLR: `Spec R` is int
 weakly associated points, a single generic point, are finite. -/
 theorem isFinitePresentationOnCharts_of_isFlatOver_of_isDomain {R : Type u} [CommRing R]
     [IsDomain R] {W : BigFppfOver B S hS}
-    (e : (BigFppfOver.toScheme B S hS).obj W ≅ Spec (CommRingCat.of R))
+    (e : (BigFppfOver.toScheme B S hS).obj W ≅ AlgebraicGeometry.Spec (CommRingCat.of R))
     {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace W)
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
     (hf : IsLocallyOfFinitePresentation B S hS f.hom)
     (hft : SheafOfModules.IsFiniteTypeOnSite F) (hflat : IsFlatOver B S hS X.property f.hom F) :
     IsFinitePresentationOnCharts B S hS X.property F := by
   have : Nonempty ((BigFppfOver.toScheme B S hS).obj W) :=
     ⟨e.inv.base (Nonempty.some inferInstance)⟩
-  have : IsIntegral ((BigFppfOver.toScheme B S hS).obj W) := isIntegral_of_isOpenImmersion e.hom
+  have : AlgebraicGeometry.IsIntegral ((BigFppfOver.toScheme B S hS).obj W) := AlgebraicGeometry.isIntegral_of_isOpenImmersion e.hom
   refine isFinitePresentationOnCharts_of_isFlatOver f F hf hft (selfChart B S hS W)
     (isSurjectiveChart_selfChart W) (fun _ => ⟨⊤, trivial, ?_⟩) hflat
-  exact (_root_.AlgebraicGeometry.schemeWeaklyAssociatedPoints_finite_of_isIntegral
+  exact (schemeWeaklyAssociatedPoints_finite_of_isIntegral
     ((BigFppfOver.toScheme B S hS).obj W)).subset Set.inter_subset_left
 
 /-- **A torsion free module of finite type over a valuation ring is flat and of finite
@@ -222,9 +224,9 @@ These are the two properties the proof of Stacks 0DM0 needs of the finite type s
 and then finite presentation by Stacks 0DLR. -/
 theorem isFlatOver_and_isFinitePresentationOnCharts_of_isTorsionFreeOver {R : Type u}
     [CommRing R] [IsDomain R] [ValuationRing R] {W : BigFppfOver B S hS}
-    (e : (BigFppfOver.toScheme B S hS).obj W ≅ Spec (CommRingCat.of R))
+    (e : (BigFppfOver.toScheme B S hS).obj W ≅ AlgebraicGeometry.Spec (CommRingCat.of R))
     {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace W)
-    (F : Modules.{u, u} B S hS X.obj X.property) [hqc : F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS X.obj X.property) [hqc : (SheafOfModules.IsQuasicoherentOnSite F)]
     (hf : IsLocallyOfFinitePresentation B S hS f.hom)
     (hft : SheafOfModules.IsFiniteTypeOnSite F) (htf : IsTorsionFreeOver B S hS X.property
         f.hom F) :
@@ -236,7 +238,7 @@ theorem isFlatOver_and_isFinitePresentationOnCharts_of_isTorsionFreeOver {R : Ty
 /-- **A quasi-coherent module of finite type flat over the target is of finite presentation on
 the small étale site.** -/
 theorem isFinitePresentationOnSite_of_isFlatOver (f : Xs ⟶ Ys)
-    (F : Modules.{u, u} B S hS Xs.obj Xs.property) [hqc : F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS Xs.obj Xs.property) [hqc : (SheafOfModules.IsQuasicoherentOnSite F)]
     (hf : IsLocallyOfFinitePresentation B S hS f.hom)
     (hft : SheafOfModules.IsFiniteTypeOnSite F) (V₀ : SmallEtale B S hS Ys.obj)
     (hV₀ : IsSurjectiveChart B S hS V₀)
@@ -261,9 +263,9 @@ Stacks 0DM0 verifies for the finite type submodules of `j_*F_K`, in the form
 `AlgebraicGeometry.Space.CoherentSituation.ExtendsOverValuationRings` asks for them. -/
 theorem isFlatOver_and_isFinitePresentationOnSite_of_isTorsionFreeOver {R : Type u}
     [CommRing R] [IsDomain R] [ValuationRing R] {W : BigFppfOver B S hS}
-    (e : (BigFppfOver.toScheme B S hS).obj W ≅ Spec (CommRingCat.of R))
+    (e : (BigFppfOver.toScheme B S hS).obj W ≅ AlgebraicGeometry.Spec (CommRingCat.of R))
     {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace W)
-    (F : Modules.{u, u} B S hS X.obj X.property) [hqc : F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS X.obj X.property) [hqc : (SheafOfModules.IsQuasicoherentOnSite F)]
     (hf : IsLocallyOfFinitePresentation B S hS f.hom)
     (hft : SheafOfModules.IsFiniteTypeOnSite F) (htf : IsTorsionFreeOver B S hS X.property
         f.hom F) :
@@ -275,3 +277,4 @@ theorem isFlatOver_and_isFinitePresentationOnSite_of_isTorsionFreeOver {R : Type
 end AlgebraicGeometry.Space
 
 end
+end Stacks

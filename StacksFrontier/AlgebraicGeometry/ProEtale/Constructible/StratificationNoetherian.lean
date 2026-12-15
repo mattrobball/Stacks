@@ -24,23 +24,25 @@ them open in it.
   stratification is refined by one with connected strata, each an open subscheme of a stratum.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.ConstructibleStratification
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable {X : Scheme.{u}} {U : X.Opens}
+variable {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens}
 
 private noncomputable def connectedComponentRepresentative
-    (Y : Type*) [TopologicalSpace Y] [Finite (ConnectedComponents Y)]
+    (Y : Type*) [TopologicalSpace Y] [Finite (_root_.ConnectedComponents Y)]
     (c : _root_.ConnectedComponents Y) : Y :=
   Classical.choose (ConnectedComponents.surjective_coe c)
 
 private theorem connectedComponentRepresentative_spec
-    (Y : Type*) [TopologicalSpace Y] [Finite (ConnectedComponents Y)]
+    (Y : Type*) [TopologicalSpace Y] [Finite (_root_.ConnectedComponents Y)]
     (c : _root_.ConnectedComponents Y) :
     _root_.ConnectedComponents.mk (connectedComponentRepresentative Y c) = c :=
   Classical.choose_spec (ConnectedComponents.surjective_coe c)
@@ -49,7 +51,7 @@ private noncomputable def connectedComponentOpen
     (Y : Type*) [TopologicalSpace Y] [Finite (_root_.ConnectedComponents Y)]
     (c : _root_.ConnectedComponents Y) : TopologicalSpace.Opens Y :=
   ⟨connectedComponent (connectedComponentRepresentative Y c),
-    (isClopen_connectedComponent_of_finite_connectedComponents _).2⟩
+    (TopologicalSpace.isClopen_connectedComponent_of_finite_connectedComponents _).2⟩
 
 private theorem connectedSpace_connectedComponentOpen
     (Y : Type*) [TopologicalSpace Y] [Finite (_root_.ConnectedComponents Y)]
@@ -68,16 +70,16 @@ private theorem mk_eq_of_mem_connectedComponentOpen
 /-- **A stratification is refined by one with connected strata.** On a Noetherian scheme, each
 stratum has finitely many connected components, which are open in it; they form a stratification
 each of whose strata is an open subscheme of a stratum of the given one. -/
-theorem exists_connectedSpace_refines [IsNoetherian X] (s : ConstructibleStratification X U) :
+theorem exists_connectedSpace_refines [AlgebraicGeometry.IsNoetherian X] (s : ConstructibleStratification X U) :
     ∃ t : ConstructibleStratification X U,
       (∀ j : Fin t.n, ConnectedSpace (t.piece j)) ∧
       ∀ j : Fin t.n, ∃ i : Fin s.n, ∃ q : t.piece j ⟶ s.piece i,
-        IsOpenImmersion q ∧ q ≫ s.inclusion i = t.inclusion j := by
-  let (i : Fin s.n) : IsImmersion (s.inclusion i) := s.isImmersion i
+        AlgebraicGeometry.IsOpenImmersion q ∧ q ≫ s.inclusion i = t.inclusion j := by
+  let (i : Fin s.n) : AlgebraicGeometry.IsImmersion (s.inclusion i) := s.isImmersion i
   let (i : Fin s.n) : TopologicalSpace.NoetherianSpace (s.piece i) :=
     (s.inclusion i).isEmbedding.noetherianSpace
   let : ∀ i : Fin s.n, Finite (_root_.ConnectedComponents (s.piece i)) := fun i =>
-    NoetherianSpace.finite_connectedComponents (s.piece i)
+    TopologicalSpace.NoetherianSpace.finite_connectedComponents (s.piece i)
   let J := Σ i : Fin s.n, _root_.ConnectedComponents (s.piece i)
   let : Finite J := inferInstance
   let : Fintype J := Fintype.ofFinite J
@@ -91,13 +93,13 @@ theorem exists_connectedSpace_refines [IsNoetherian X] (s : ConstructibleStratif
     n := Fintype.card J
     piece := fun j => (g (e.symm j)).toScheme
     inclusion := fun j => f (e.symm j)
-    isImmersion := fun _ => IsImmersion.comp _ _
+    isImmersion := fun _ => AlgebraicGeometry.IsImmersion.comp _ _
     contained := fun j => (hsub (e.symm j)).trans (s.contained _)
     constructible := by
       intro j
       let : TopologicalSpace.NoetherianSpace U := Topology.IsInducing.subtypeVal.noetherianSpace
       exact AlgebraicGeometry.isConstructible_of_isLocallyClosed
-        ((f (e.symm j)).isLocallyClosed_range.preimage (Scheme.Hom.continuous U.ι))
+        ((f (e.symm j)).isLocallyClosed_range.preimage (AlgebraicGeometry.Scheme.Hom.continuous U.ι))
     pairwise_disjoint := by
       intro j k hjk
       have hpair : ∀ a b : J, a ≠ b → Disjoint
@@ -134,16 +136,16 @@ theorem exists_connectedSpace_refines [IsNoetherian X] (s : ConstructibleStratif
 
 /-- The restriction of a stratification of a Noetherian scheme `X` to an open subscheme `U`: the
 strata are the preimages of `U` in the strata of `X`. -/
-def restrict [IsNoetherian X] (s : ConstructibleStratification X ⊤) (U : X.Opens) :
+def restrict [AlgebraicGeometry.IsNoetherian X] (s : ConstructibleStratification X ⊤) (U : X.Opens) :
     ConstructibleStratification X U := by
   let V (i : Fin s.n) : (s.piece i).Opens := (s.inclusion i) ⁻¹ᵁ U
   let f (i : Fin s.n) : (V i).toScheme ⟶ X := (V i).ι ≫ s.inclusion i
-  have (i : Fin s.n) : IsImmersion (s.inclusion i) := s.isImmersion i
+  have (i : Fin s.n) : AlgebraicGeometry.IsImmersion (s.inclusion i) := s.isImmersion i
   exact {
     n := s.n
     piece := fun i => (V i).toScheme
     inclusion := f
-    isImmersion := fun _ => IsImmersion.comp _ _
+    isImmersion := fun _ => AlgebraicGeometry.IsImmersion.comp _ _
     contained := by
       rintro i _ ⟨y, rfl⟩
       change (s.inclusion i).base ((V i).ι.base y) ∈ U
@@ -152,7 +154,7 @@ def restrict [IsNoetherian X] (s : ConstructibleStratification X ⊤) (U : X.Ope
       intro i
       let : TopologicalSpace.NoetherianSpace U := Topology.IsInducing.subtypeVal.noetherianSpace
       exact AlgebraicGeometry.isConstructible_of_isLocallyClosed
-        ((f i).isLocallyClosed_range.preimage (Scheme.Hom.continuous U.ι))
+        ((f i).isLocallyClosed_range.preimage (AlgebraicGeometry.Scheme.Hom.continuous U.ι))
     pairwise_disjoint := fun i j hij => by
       refine Set.disjoint_left.mpr fun x hx hx' => ?_
       have hxI : x ∈ Set.range (s.inclusion i).base := by
@@ -182,3 +184,4 @@ def restrict [IsNoetherian X] (s : ConstructibleStratification X ⊤) (U : X.Ope
 end AlgebraicGeometry.Scheme.ConstructibleStratification
 
 end
+end Stacks

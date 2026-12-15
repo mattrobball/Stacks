@@ -109,15 +109,18 @@ The lattice-theoretic input is the image/preimage calculus of `Subobject.exists`
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 variable {C : Type*} [Category* C] {I : Type*} [Category* I]
 
 namespace FilteredObject
+open scoped _root_.CategoryTheory.FilteredObject
 
-variable {A B : FilteredObject C I}
+variable {A B : CategoryTheory.FilteredObject C I}
 
 section Pullback
 
@@ -125,52 +128,52 @@ variable [HasPullbacks C]
 
 /-- Mathlib's `IsStrictHom` is exactly the condition `f⁻¹(F^iB) = F^iA` for all `i`. -/
 theorem isStrictHom_iff (f : A ⟶ B) :
-    IsStrictHom f ↔ ∀ i, (Subobject.pullback f.hom).obj (B.subobject i) = A.subobject i := by
-  refine ⟨fun h i => Subobject.pullback_obj_mk (h.isPullback i), fun h => ⟨fun i => ?_⟩⟩
-  have hP := Subobject.isPullback f.hom (B.subobject i)
-  refine hP.of_iso (Subobject.isoOfEqMk _ _ (h i)) (Subobject.underlyingIso _) (Iso.refl _)
-    (Iso.refl _) ?_ ?_ ?_ ?_
-  · rw [← cancel_mono (B.filtration.ι.app i), Category.assoc, Category.assoc,
-      Subobject.underlyingIso_hom_comp_eq_mk, hP.w, Hom.comm, Subobject.isoOfEqMk_hom,
-      ← Category.assoc, Subobject.ofLEMk_comp]
-  all_goals simp [Subobject.underlyingIso_hom_comp_eq_mk]
+    CategoryTheory.FilteredObject.IsStrictHom f ↔ ∀ i, (CategoryTheory.Subobject.pullback f.hom).obj ((subobject B i)) = (subobject A i) := by
+  refine ⟨fun h i => CategoryTheory.Subobject.pullback_obj_mk (h.isPullback i), fun h => ⟨fun i => ?_⟩⟩
+  have hP := CategoryTheory.Subobject.isPullback f.hom ((subobject B i))
+  refine hP.of_iso (CategoryTheory.Subobject.isoOfEqMk _ _ (h i)) (CategoryTheory.Subobject.underlyingIso _) (CategoryTheory.Iso.refl _)
+    (CategoryTheory.Iso.refl _) ?_ ?_ ?_ ?_
+  · rw [← CategoryTheory.cancel_mono (B.filtration.ι.app i), CategoryTheory.Category.assoc, CategoryTheory.Category.assoc,
+      CategoryTheory.Subobject.underlyingIso_hom_comp_eq_mk, hP.w, CategoryTheory.FilteredObject.Hom.comm, CategoryTheory.Subobject.isoOfEqMk_hom,
+      ← CategoryTheory.Category.assoc, CategoryTheory.Subobject.ofLEMk_comp]
+  all_goals simp [CategoryTheory.Subobject.underlyingIso_hom_comp_eq_mk]
 
 /-- Mathlib's `IsStrictHom f` says that the filtration on `A` is the one induced from `B`
 along `f`. -/
 theorem isStrictHom_iff_subobject_eq_pullback (f : A ⟶ B) :
-    IsStrictHom f ↔ ∀ i, A.subobject i = (B.filtration.pullback f.hom).subobject i := by
+    CategoryTheory.FilteredObject.IsStrictHom f ↔ ∀ i, (subobject A i) = (Filtration.subobject ((Filtration.pullback B.filtration f.hom)) i) := by
   rw [isStrictHom_iff]
   refine forall_congr' fun i => ?_
   rw [Filtration.subobject_pullback]
   exact eq_comm
 
 /-- A cartesian morphism identifies its source with the pullback filtration on it, over `B`. -/
-noncomputable def isoPullbackObj (f : A ⟶ B) [IsStrictHom f] : A ≅ pullbackObj B f.hom :=
-  isoMk (Iso.refl _) (fun i => (IsStrictHom.isPullback f i).isoPullback)
-    (fun _ => (IsPullback.isoPullback_hom_snd _).trans (Category.comp_id _).symm)
+noncomputable def isoPullbackObj (f : A ⟶ B) [CategoryTheory.FilteredObject.IsStrictHom f] : A ≅ pullbackObj B f.hom :=
+  CategoryTheory.FilteredObject.isoMk (CategoryTheory.Iso.refl _) (fun i => (CategoryTheory.FilteredObject.IsStrictHom.isPullback f i).isoPullback)
+    (fun _ => (CategoryTheory.IsPullback.isoPullback_hom_snd _).trans (CategoryTheory.Category.comp_id _).symm)
 
 /-- The isomorphism `isoPullbackObj f` followed by the projection of the pullback filtration is
 `f`. -/
 @[reassoc (attr := simp)]
-lemma isoPullbackObj_hom_pullbackHom (f : A ⟶ B) [IsStrictHom f] :
+lemma isoPullbackObj_hom_pullbackHom (f : A ⟶ B) [CategoryTheory.FilteredObject.IsStrictHom f] :
     (isoPullbackObj f).hom ≫ pullbackHom B f.hom = f :=
-  hom_ext (Category.id_comp _)
+  CategoryTheory.FilteredObject.hom_ext (CategoryTheory.Category.id_comp _)
 
 /-- The underlying morphism of `isoPullbackObj f` is the identity. -/
-@[simp] lemma isoPullbackObj_hom_hom (f : A ⟶ B) [IsStrictHom f] :
+@[simp] lemma isoPullbackObj_hom_hom (f : A ⟶ B) [CategoryTheory.FilteredObject.IsStrictHom f] :
     (isoPullbackObj f).hom.hom = 𝟙 _ := rfl
 
 /-- The underlying morphism of the inverse of `isoPullbackObj f` is the identity. -/
-@[simp] lemma isoPullbackObj_inv_hom (f : A ⟶ B) [IsStrictHom f] :
+@[simp] lemma isoPullbackObj_inv_hom (f : A ⟶ B) [CategoryTheory.FilteredObject.IsStrictHom f] :
     (isoPullbackObj f).inv.hom = 𝟙 _ := rfl
 
 variable [HasZeroMorphisms C] [HasKernels C] in
 /-- Mathlib's cartesian condition forces `Ker(f) ⊆ F^iA` for all `i`: `Ker f ≤ f⁻¹(F^iB) = F^iA`.
 This needs no abelian hypothesis. -/
-lemma kernelSubobject_le_of_isStrictHom (f : A ⟶ B) [IsStrictHom f] (i : I) :
-    kernelSubobject f.hom ≤ A.subobject i := by
+lemma kernelSubobject_le_of_isStrictHom (f : A ⟶ B) [CategoryTheory.FilteredObject.IsStrictHom f] (i : I) :
+    kernelSubobject f.hom ≤ (subobject A i) := by
   rw [← (isStrictHom_iff f).1 ‹_› i]
-  exact Subobject.le_pullback_of_comm f.hom 0 (by simp)
+  exact CategoryTheory.Subobject.le_pullback_of_comm f.hom 0 (by simp)
 
 end Pullback
 
@@ -181,8 +184,8 @@ variable [HasImages C]
 /-- `f(F^iA)` as the image functor `Subobject.exists f.hom` applied to `F^iA`. -/
 lemma imageSubobject_ι_comp_eq_exists (f : A ⟶ B) (i : I) :
     imageSubobject (A.filtration.ι.app i ≫ f.hom) =
-      (Subobject.exists f.hom).obj (A.subobject i) :=
-  (Subobject.exists_mk_eq_imageSubobject (A.filtration.ι.app i) f.hom).symm
+      (CategoryTheory.Subobject.«exists» f.hom).obj ((subobject A i)) :=
+  (CategoryTheory.Subobject.exists_mk_eq_imageSubobject (A.filtration.ι.app i) f.hom).symm
 
 end Image
 
@@ -195,12 +198,12 @@ variable [HasImages C] [HasPullbacks C]
 @[stacks 0123 "for filtered objects of any category with images and pullbacks"]
 class IsStrict (f : A ⟶ B) : Prop where
   imageSubobject_eq (i : I) :
-    imageSubobject (A.filtration.ι.app i ≫ f.hom) = imageSubobject f.hom ⊓ B.subobject i
+    imageSubobject (A.filtration.ι.app i ≫ f.hom) = imageSubobject f.hom ⊓ (subobject B i)
 
 /-- Strictness in terms of the image functor `Subobject.exists f.hom`. -/
 lemma isStrict_iff_exists_eq (f : A ⟶ B) :
     IsStrict f ↔
-      ∀ i, (Subobject.exists f.hom).obj (A.subobject i) = imageSubobject f.hom ⊓ B.subobject i :=
+      ∀ i, (CategoryTheory.Subobject.«exists» f.hom).obj ((subobject A i)) = imageSubobject f.hom ⊓ (subobject B i) :=
   ⟨fun h i => by rw [← imageSubobject_ι_comp_eq_exists]; exact h.imageSubobject_eq i,
     fun h => ⟨fun i => by rw [imageSubobject_ι_comp_eq_exists]; exact h i⟩⟩
 
@@ -209,58 +212,58 @@ every `i` the image of `F^iA ⟶ F^iB` is the induced subobject `F^iB ∩ f(A)` 
 the preimage of `Im f` under `F^iB ⟶ B`. -/
 theorem isStrict_iff_imageSubobject_natTrans_app_eq (f : A ⟶ B) :
     IsStrict f ↔ ∀ i, imageSubobject (f.natTrans.app i) =
-      (Subobject.pullback (B.filtration.ι.app i)).obj (imageSubobject f.hom) := by
-  have h₁ (i : I) : (Subobject.map (B.filtration.ι.app i)).obj
+      (CategoryTheory.Subobject.pullback (B.filtration.ι.app i)).obj (imageSubobject f.hom) := by
+  have h₁ (i : I) : (CategoryTheory.Subobject.map (B.filtration.ι.app i)).obj
       (imageSubobject (f.natTrans.app i)) = imageSubobject (A.filtration.ι.app i ≫ f.hom) := by
-    rw [← f.comm i, Subobject.imageSubobject_comp_eq_exists, Subobject.exists_iso_map]
-  have h₂ (i : I) : (Subobject.map (B.filtration.ι.app i)).obj
-      ((Subobject.pullback (B.filtration.ι.app i)).obj (imageSubobject f.hom)) =
-      imageSubobject f.hom ⊓ B.subobject i := by
-    rw [← Subobject.exists_iso_map, Subobject.exists_pullback_eq_inf_of_mono]
-  exact ⟨fun h i => Subobject.map_obj_injective _ (by rw [h₁, h₂, h.imageSubobject_eq]),
+    rw [← f.comm i, Subobject.imageSubobject_comp_eq_exists, CategoryTheory.Subobject.exists_iso_map]
+  have h₂ (i : I) : (CategoryTheory.Subobject.map (B.filtration.ι.app i)).obj
+      ((CategoryTheory.Subobject.pullback (B.filtration.ι.app i)).obj (imageSubobject f.hom)) =
+      imageSubobject f.hom ⊓ (subobject B i) := by
+    rw [← CategoryTheory.Subobject.exists_iso_map, CategoryTheory.Subobject.exists_pullback_eq_inf_of_mono]
+  exact ⟨fun h i => CategoryTheory.Subobject.map_obj_injective _ (by rw [h₁, h₂, h.imageSubobject_eq]),
     fun h => ⟨fun i => by rw [← h₁, h i, h₂]⟩⟩
 
 variable (C I) in
 /-- Stacks-strictness as a morphism property of `Fil(𝒜)`. -/
-abbrev isStrict : MorphismProperty (FilteredObject C I) := fun _ _ f => IsStrict f
+abbrev isStrict : CategoryTheory.MorphismProperty (CategoryTheory.FilteredObject C I) := fun _ _ f => IsStrict f
 
 /-- An isomorphism of filtered objects maps each step onto the corresponding step. -/
-lemma exists_obj_subobject_eq_of_isIso (φ : A ⟶ B) [IsIso φ] (i : I) :
-    (Subobject.exists φ.hom).obj (A.subobject i) = B.subobject i := by
+lemma exists_obj_subobject_eq_of_isIso (φ : A ⟶ B) [CategoryTheory.IsIso φ] (i : I) :
+    (CategoryTheory.Subobject.«exists» φ.hom).obj ((subobject A i)) = (subobject B i) := by
   have := isIso_hom_of_isIso φ
-  rw [← (isStrictHom_iff φ).1 inferInstance i, Subobject.exists_pullback_eq_inf_of_mono,
-    Subobject.mk_eq_top_of_isIso, inf_top_eq]
+  rw [← (isStrictHom_iff φ).1 inferInstance i, CategoryTheory.Subobject.exists_pullback_eq_inf_of_mono,
+    CategoryTheory.Subobject.mk_eq_top_of_isIso, inf_top_eq]
 
 /-- Strictness is invariant under precomposition with an isomorphism. -/
-lemma isStrict_isIso_comp_iff {X : FilteredObject C I} (φ : X ⟶ A) [IsIso φ] (u : A ⟶ B) :
+lemma isStrict_isIso_comp_iff {X : CategoryTheory.FilteredObject C I} (φ : X ⟶ A) [CategoryTheory.IsIso φ] (u : A ⟶ B) :
     IsStrict (φ ≫ u) ↔ IsStrict u := by
   have := isIso_hom_of_isIso φ
-  simp [isStrict_iff_exists_eq, comp_hom, Subobject.exists_comp, exists_obj_subobject_eq_of_isIso,
+  simp [isStrict_iff_exists_eq, CategoryTheory.FilteredObject.comp_hom, CategoryTheory.Subobject.exists_comp, exists_obj_subobject_eq_of_isIso,
     Subobject.imageSubobject_iso_comp']
 
 /-- Strictness is invariant under postcomposition with an isomorphism. -/
-lemma isStrict_comp_isIso_iff {Z : FilteredObject C I} (u : A ⟶ B) (φ : B ⟶ Z) [IsIso φ] :
+lemma isStrict_comp_isIso_iff {Z : CategoryTheory.FilteredObject C I} (u : A ⟶ B) (φ : B ⟶ Z) [CategoryTheory.IsIso φ] :
     IsStrict (u ≫ φ) ↔ IsStrict u := by
   have := isIso_hom_of_isIso φ
-  simp [isStrict_iff_exists_eq, comp_hom, Subobject.exists_comp,
+  simp [isStrict_iff_exists_eq, CategoryTheory.FilteredObject.comp_hom, CategoryTheory.Subobject.exists_comp,
     Subobject.imageSubobject_comp_eq_exists, ← exists_obj_subobject_eq_of_isIso φ,
     ← Subobject.exists_obj_inf_of_isIso, Subobject.exists_obj_eq_exists_obj_iff_of_mono]
 
 /-- Strictness respects isomorphisms. -/
 instance : (isStrict C I).RespectsIso :=
-  MorphismProperty.RespectsIso.mk _ (fun e f hf => (isStrict_isIso_comp_iff e.hom f).2 hf)
+  CategoryTheory.MorphismProperty.RespectsIso.mk _ (fun e f hf => (isStrict_isIso_comp_iff e.hom f).2 hf)
     (fun e f hf => (isStrict_comp_isIso_iff f e.hom).2 hf)
 
 /-- For a monomorphism of filtered objects, Stacks-strictness and Mathlib's cartesian
 condition coincide. -/
-theorem isStrict_iff_isStrictHom_of_mono (f : A ⟶ B) [Mono f.hom] :
-    IsStrict f ↔ IsStrictHom f := by
+theorem isStrict_iff_isStrictHom_of_mono (f : A ⟶ B) [CategoryTheory.Mono f.hom] :
+    IsStrict f ↔ CategoryTheory.FilteredObject.IsStrictHom f := by
   rw [isStrictHom_iff]
   have key : ∀ i, imageSubobject (A.filtration.ι.app i ≫ f.hom) =
-      imageSubobject f.hom ⊓ B.subobject i ↔
-      (Subobject.pullback f.hom).obj (B.subobject i) = A.subobject i := fun i => by
-    rw [← Subobject.exists_mk_eq_imageSubobject, imageSubobject_mono, inf_comm,
-      ← Subobject.exists_pullback_eq_inf_of_mono, eq_comm]
+      imageSubobject f.hom ⊓ (subobject B i) ↔
+      (CategoryTheory.Subobject.pullback f.hom).obj ((subobject B i)) = (subobject A i) := fun i => by
+    rw [← CategoryTheory.Subobject.exists_mk_eq_imageSubobject, imageSubobject_mono, inf_comm,
+      ← CategoryTheory.Subobject.exists_pullback_eq_inf_of_mono, eq_comm]
     exact Subobject.exists_obj_eq_exists_obj_iff_of_mono _ _ _
   exact ⟨fun h i => (key i).1 (h.imageSubobject_eq i), fun h => ⟨fun i => (key i).2 (h i)⟩⟩
 
@@ -268,15 +271,15 @@ theorem isStrict_iff_isStrictHom_of_mono (f : A ⟶ B) [Mono f.hom] :
 if and only if the filtration on `A` is the induced filtration `F^iA = A ∩ F^iB`. This holds in
 any category with images and pullbacks. -/
 @[stacks 0124 "the injective case: `u` is strict iff the filtration on `A` is the induced one"]
-theorem isStrict_iff_subobject_eq_pullback_of_mono (f : A ⟶ B) [Mono f.hom] :
-    IsStrict f ↔ ∀ i, A.subobject i = (B.filtration.pullback f.hom).subobject i := by
+theorem isStrict_iff_subobject_eq_pullback_of_mono (f : A ⟶ B) [CategoryTheory.Mono f.hom] :
+    IsStrict f ↔ ∀ i, (subobject A i) = (Filtration.subobject ((Filtration.pullback B.filtration f.hom)) i) := by
   rw [isStrict_iff_isStrictHom_of_mono, isStrictHom_iff_subobject_eq_pullback]
 
 /-- Stacks 0124, the injective case, as an isomorphism over `B`: a strict monomorphism is a
 subobject with the induced filtration. -/
-noncomputable def isoPullbackObjOfIsStrict (f : A ⟶ B) [IsStrict f] [Mono f.hom] :
+noncomputable def isoPullbackObjOfIsStrict (f : A ⟶ B) [IsStrict f] [CategoryTheory.Mono f.hom] :
     A ≅ pullbackObj B f.hom :=
-  have : IsStrictHom f := (isStrict_iff_isStrictHom_of_mono f).1 ‹_›
+  have : CategoryTheory.FilteredObject.IsStrictHom f := (isStrict_iff_isStrictHom_of_mono f).1 ‹_›
   isoPullbackObj f
 
 /-- Stacks 05SJ (2), as an equivalence: if `g : B ⟶ D` is a strict monomorphism, then `f ≫ g` is
@@ -284,21 +287,21 @@ strict if and only if `f` is. Indeed `g` preserves intersections, so
 `g(f(F^iA)) = g(f(A)) ∩ F^iD` unwinds to `g(f(F^iA)) = g(f(A) ∩ F^iB)`, and `g` is injective on
 subobjects. This holds in any category with images and pullbacks. -/
 @[stacks 05SJ "(2) as an equivalence: for a strict monomorphism `g`, `f ≫ g` is strict iff `f` is"]
-theorem isStrict_comp_iff_of_mono {D : FilteredObject C I} (f : A ⟶ B) (g : B ⟶ D) [IsStrict g]
-    [Mono g.hom] : IsStrict (f ≫ g) ↔ IsStrict f := by
-  have key (i : I) : imageSubobject (f.hom ≫ g.hom) ⊓ D.subobject i =
-      (Subobject.exists g.hom).obj (imageSubobject f.hom ⊓ B.subobject i) := by
-    rw [Subobject.exists_iso_map, Subobject.inf_map, ← Subobject.exists_iso_map,
+theorem isStrict_comp_iff_of_mono {D : CategoryTheory.FilteredObject C I} (f : A ⟶ B) (g : B ⟶ D) [IsStrict g]
+    [CategoryTheory.Mono g.hom] : IsStrict (f ≫ g) ↔ IsStrict f := by
+  have key (i : I) : imageSubobject (f.hom ≫ g.hom) ⊓ (subobject D i) =
+      (CategoryTheory.Subobject.«exists» g.hom).obj (imageSubobject f.hom ⊓ (subobject B i)) := by
+    rw [CategoryTheory.Subobject.exists_iso_map, CategoryTheory.Subobject.inf_map, ← CategoryTheory.Subobject.exists_iso_map,
       ← Subobject.imageSubobject_comp_eq_exists, (isStrict_iff_exists_eq g).1 ‹_› i, ← inf_assoc,
       inf_eq_left.2 (imageSubobject_comp_le f.hom g.hom)]
   rw [isStrict_iff_exists_eq, isStrict_iff_exists_eq]
-  simp [Subobject.exists_comp, key, Subobject.exists_obj_eq_exists_obj_iff_of_mono]
+  simp [CategoryTheory.Subobject.exists_comp, key, Subobject.exists_obj_eq_exists_obj_iff_of_mono]
 
 /-- Stacks 05SJ (2): the composite of two strict morphisms is strict when the second one is a
 monomorphism. -/
 @[stacks 05SJ "(2): `g ∘ f` is strict for strict `f`, `g` with `g` a monomorphism"]
-instance IsStrict.comp_of_mono {D : FilteredObject C I} (f : A ⟶ B) (g : B ⟶ D) [IsStrict f]
-    [IsStrict g] [Mono g.hom] : IsStrict (f ≫ g) :=
+instance IsStrict.comp_of_mono {D : CategoryTheory.FilteredObject C I} (f : A ⟶ B) (g : B ⟶ D) [IsStrict f]
+    [IsStrict g] [CategoryTheory.Mono g.hom] : IsStrict (f ≫ g) :=
   (isStrict_comp_iff_of_mono f g).2 ‹_›
 
 end IsStrict
@@ -310,71 +313,71 @@ variable [HasPullbacks C] [HasStrongEpiMonoFactorisations C]
 /-- A morphism of filtered objects which is a strong epimorphism on every step is strict:
 `u(F^iX) = F^iY`, and `F^iY = u(F^iX) ⊆ u(X)` forces `u(X) ∩ F^iY = F^iY`. No hypothesis on
 `u.hom`. This needs only pullbacks and strong epi-mono factorisations in `C`. -/
-theorem isStrict_of_forall_strongEpi_natTrans_app {X Y : FilteredObject C I} (u : X ⟶ Y)
-    (h : ∀ i, StrongEpi (u.natTrans.app i)) : IsStrict u where
+theorem isStrict_of_forall_strongEpi_natTrans_app {X Y : CategoryTheory.FilteredObject C I} (u : X ⟶ Y)
+    (h : ∀ i, CategoryTheory.StrongEpi (u.natTrans.app i)) : IsStrict u where
   imageSubobject_eq i := by
     have := h i
-    have key : imageSubobject (X.filtration.ι.app i ≫ u.hom) = Y.subobject i := by
+    have key : imageSubobject (X.filtration.ι.app i ≫ u.hom) = (subobject Y i) := by
       rw [← u.comm i, imageSubobject_comp_of_strongEpi, imageSubobject_mono]
     rw [key, eq_comm, inf_eq_right, ← key]
     exact imageSubobject_comp_le _ _
 
-variable [StrongEpiCategory C]
+variable [CategoryTheory.StrongEpiCategory C]
 
 /-- A morphism of filtered objects which is an epimorphism on every step is strict, in any
 strong-epi category (for instance any abelian category) with pullbacks and strong epi-mono
 factorisations. No hypothesis on `u.hom`. -/
-theorem isStrict_of_forall_epi_natTrans_app {X Y : FilteredObject C I} (u : X ⟶ Y)
-    (h : ∀ i, Epi (u.natTrans.app i)) : IsStrict u :=
-  isStrict_of_forall_strongEpi_natTrans_app u fun i => have := h i; strongEpi_of_epi _
+theorem isStrict_of_forall_epi_natTrans_app {X Y : CategoryTheory.FilteredObject C I} (u : X ⟶ Y)
+    (h : ∀ i, CategoryTheory.Epi (u.natTrans.app i)) : IsStrict u :=
+  isStrict_of_forall_strongEpi_natTrans_app u fun i => have := h i; CategoryTheory.strongEpi_of_epi _
 
 end StrictOfEpi
 
 section Biproducts
 
-variable [Preadditive C] [HasBinaryBiproducts C] {D : FilteredObject C I}
+variable [CategoryTheory.Preadditive C] [HasBinaryBiproducts C] {D : CategoryTheory.FilteredObject C I}
 
 /-- Cartesian morphisms are stable under pairing into the explicit direct sum `biprodObj B D`. -/
-instance isStrictHom_biprodObjLift (f : A ⟶ B) (g : A ⟶ D) [IsStrictHom f] :
-    IsStrictHom (biprodObjLift f g) where
-  isPullback i := (IsStrictHom.isPullback f i).biprod_lift (g.comm i)
+instance isStrictHom_biprodObjLift (f : A ⟶ B) (g : A ⟶ D) [CategoryTheory.FilteredObject.IsStrictHom f] :
+    CategoryTheory.FilteredObject.IsStrictHom (biprodObjLift f g) where
+  isPullback i := (IsPullback.biprod_lift (CategoryTheory.FilteredObject.IsStrictHom.isPullback f i) (g.comm i))
 
 /-- Cartesian morphisms are stable under pairing: if `f : A ⟶ B` is cartesian, then so is
 `(f, g) : A ⟶ B ⊕ D` for every `g : A ⟶ D`. -/
-instance isStrictHom_biprod_lift (f : A ⟶ B) (g : A ⟶ D) [IsStrictHom f] :
-    IsStrictHom (biprod.lift f g) := by
+instance isStrictHom_biprod_lift (f : A ⟶ B) (g : A ⟶ D) [CategoryTheory.FilteredObject.IsStrictHom f] :
+    CategoryTheory.FilteredObject.IsStrictHom (biprod.lift f g) := by
   rw [biprod_lift_eq]; infer_instance
 
 /-- The cartesian analogue of Stacks 05SL fails: `𝟙 A` is a cartesian epimorphism, but the fold
 map `𝟙 ⊕ 𝟙 : A ⊕ A ⟶ A` (out of the explicit direct sum) is cartesian if and only if every step
 of `A` is all of `A`. -/
-theorem isStrictHom_biprodObjDesc_id_iff (A : FilteredObject C I) :
-    IsStrictHom (biprodObjDesc (𝟙 A) (𝟙 A)) ↔ ∀ i, IsIso (A.filtration.ι.app i) :=
-  ⟨fun _ i => (isPullback_biprod_desc_id_iff _).1
-      (IsStrictHom.isPullback (biprodObjDesc (𝟙 A) (𝟙 A)) i),
-    fun h => ⟨fun i => (isPullback_biprod_desc_id_iff (A.filtration.ι.app i)).2 (h i)⟩⟩
+theorem isStrictHom_biprodObjDesc_id_iff (A : CategoryTheory.FilteredObject C I) :
+    CategoryTheory.FilteredObject.IsStrictHom (biprodObjDesc (𝟙 A) (𝟙 A)) ↔ ∀ i, CategoryTheory.IsIso (A.filtration.ι.app i) :=
+  ⟨fun _ i => (Limits.isPullback_biprod_desc_id_iff _).1
+      (CategoryTheory.FilteredObject.IsStrictHom.isPullback (biprodObjDesc (𝟙 A) (𝟙 A)) i),
+    fun h => ⟨fun i => (Limits.isPullback_biprod_desc_id_iff (A.filtration.ι.app i)).2 (h i)⟩⟩
 
 /-- The cartesian analogue of Stacks 05SL fails for Mathlib's `biprod.desc (𝟙 A) (𝟙 A)`: it is
 cartesian if and only if every step of `A` is all of `A`. -/
-theorem isStrictHom_biprod_desc_id_iff (A : FilteredObject C I) :
-    IsStrictHom (biprod.desc (𝟙 A) (𝟙 A)) ↔ ∀ i, A.subobject i = ⊤ := by
-  have key : IsStrictHom (biprod.desc (𝟙 A) (𝟙 A)) ↔
-      IsStrictHom (biprodObjDesc (𝟙 A) (𝟙 A)) :=
+theorem isStrictHom_biprod_desc_id_iff (A : CategoryTheory.FilteredObject C I) :
+    CategoryTheory.FilteredObject.IsStrictHom (biprod.desc (𝟙 A) (𝟙 A)) ↔ ∀ i, (subobject A i) = ⊤ := by
+  have key : CategoryTheory.FilteredObject.IsStrictHom (biprod.desc (𝟙 A) (𝟙 A)) ↔
+      CategoryTheory.FilteredObject.IsStrictHom (biprodObjDesc (𝟙 A) (𝟙 A)) :=
     ⟨fun _ => by
-      rw [← (Iso.inv_comp_eq _).2 (biprod_desc_eq (𝟙 A) (𝟙 A))]
+      rw [← (CategoryTheory.Iso.inv_comp_eq _).2 (biprod_desc_eq (𝟙 A) (𝟙 A))]
       infer_instance,
     fun _ => by
       rw [biprod_desc_eq]
       infer_instance⟩
   rw [key, isStrictHom_biprodObjDesc_id_iff]
-  exact forall_congr' fun i => Subobject.isIso_iff_mk_eq_top _
+  exact forall_congr' fun i => CategoryTheory.Subobject.isIso_iff_mk_eq_top _
 
 end Biproducts
 
 section StrictBiproducts
 
-variable [Preadditive C] [HasBinaryBiproducts C] [HasImages C] [HasPullbacks C]
-  {D : FilteredObject C I}
+variable [CategoryTheory.Preadditive C] [HasBinaryBiproducts C] [HasImages C] [HasPullbacks C]
+  {D : CategoryTheory.FilteredObject C I}
 
 /-- Stacks 05SK, strictness: if `f : A ⟶ B` is a strict monomorphism of filtered objects and
 `g : A ⟶ D` is any morphism of filtered objects, then `(f, g) : A ⟶ B ⊕ D` is strict. For a
@@ -382,33 +385,33 @@ monomorphism, strictness is the cartesian condition (0124), which is stable unde
 (`isStrictHom_biprod_lift`); this needs only preadditivity, binary biproducts, images and pullbacks
 in `𝒜`. -/
 @[stacks 05SK "`(f, g)` is strict, for any additive `𝒜` with images and pullbacks and any `I`"]
-instance IsStrict.biprod_lift (f : A ⟶ B) (g : A ⟶ D) [Mono f.hom] [IsStrict f] :
+instance IsStrict.biprod_lift (f : A ⟶ B) (g : A ⟶ D) [CategoryTheory.Mono f.hom] [IsStrict f] :
     IsStrict (biprod.lift f g) :=
-  have : IsStrictHom f := (isStrict_iff_isStrictHom_of_mono f).1 ‹_›
-  have : Mono (biprod.lift f g).hom :=
-    mono_of_mono_fac (show (biprod.lift f g).hom ≫ (biprod.fst : B ⊞ D ⟶ B).hom = f.hom from
-      congrArg Hom.hom (biprod.lift_fst f g))
+  have : CategoryTheory.FilteredObject.IsStrictHom f := (isStrict_iff_isStrictHom_of_mono f).1 ‹_›
+  have : CategoryTheory.Mono (biprod.lift f g).hom :=
+    CategoryTheory.mono_of_mono_fac (show (biprod.lift f g).hom ≫ (biprod.fst : B ⊞ D ⟶ B).hom = f.hom from
+      congrArg CategoryTheory.FilteredObject.Hom.hom (biprod.lift_fst f g))
   (isStrict_iff_isStrictHom_of_mono _).2 inferInstance
 
 /-- Stacks 05SK: if `f : A ⟶ B` is a strict monomorphism of filtered objects and `g : A ⟶ D` is
 any morphism of filtered objects, then `(f, g) : A ⟶ B ⊕ D` is a strict monomorphism. -/
 @[stacks 05SK "for any additive `𝒜` with images and pullbacks, and any index category `I`"]
-theorem isStrict_and_mono_biprod_lift (f : A ⟶ B) (g : A ⟶ D) [Mono f.hom] [IsStrict f] :
-    IsStrict (biprod.lift f g) ∧ Mono (biprod.lift f g) :=
+theorem isStrict_and_mono_biprod_lift (f : A ⟶ B) (g : A ⟶ D) [CategoryTheory.Mono f.hom] [IsStrict f] :
+    IsStrict (biprod.lift f g) ∧ CategoryTheory.Mono (biprod.lift f g) :=
   ⟨inferInstance, have := mono_of_mono_hom f; inferInstance⟩
 
 end StrictBiproducts
 
 section Balanced
 
-variable [HasImages C] [HasPullbacks C] [Balanced C]
+variable [HasImages C] [HasPullbacks C] [CategoryTheory.Balanced C]
 
 /-- Stacks 0124, the surjective case: an epimorphism `u : A ⟶ B` of filtered objects is strict
 if and only if the filtration on `B` is the quotient filtration `F^iB = u(F^iA)`. This holds in
 any balanced category with images and pullbacks. -/
 @[stacks 0124 "the surjective case: `u` is strict iff the filtration on `B` is the quotient one"]
-theorem isStrict_iff_subobject_eq_pushforward_of_epi (f : A ⟶ B) [Epi f.hom] :
-    IsStrict f ↔ ∀ i, B.subobject i = (A.filtration.pushforward f.hom).subobject i := by
+theorem isStrict_iff_subobject_eq_pushforward_of_epi (f : A ⟶ B) [CategoryTheory.Epi f.hom] :
+    IsStrict f ↔ ∀ i, (subobject B i) = (Filtration.subobject ((Filtration.pushforward A.filtration f.hom)) i) := by
   rw [isStrict_iff_exists_eq]
   refine forall_congr' fun i => ?_
   rw [Filtration.subobject_pushforward, Subobject.imageSubobject_eq_top_of_epi, top_inf_eq]
@@ -416,81 +419,81 @@ theorem isStrict_iff_subobject_eq_pushforward_of_epi (f : A ⟶ B) [Epi f.hom] :
 
 /-- Stacks 0124, the surjective case, as an isomorphism under `A`: a strict epimorphism is a
 quotient with the quotient filtration. -/
-noncomputable def isoPushforwardObjOfIsStrict (f : A ⟶ B) [IsStrict f] [Epi f.hom] :
+noncomputable def isoPushforwardObjOfIsStrict (f : A ⟶ B) [IsStrict f] [CategoryTheory.Epi f.hom] :
     B ≅ pushforwardObj A f.hom :=
-  isoMk (Iso.refl _)
-    (fun i => Subobject.isoOfMkEqMk _ _
+  CategoryTheory.FilteredObject.isoMk (CategoryTheory.Iso.refl _)
+    (fun i => CategoryTheory.Subobject.isoOfMkEqMk _ _
       ((isStrict_iff_subobject_eq_pushforward_of_epi f).1 ‹_› i))
     (fun i => by
-      rw [Subobject.isoOfMkEqMk_hom, Subobject.ofMkLEMk_comp, Iso.refl_hom]
-      exact (Category.comp_id _).symm)
+      rw [CategoryTheory.Subobject.isoOfMkEqMk_hom, CategoryTheory.Subobject.ofMkLEMk_comp, CategoryTheory.Iso.refl_hom]
+      exact (CategoryTheory.Category.comp_id _).symm)
 
 /-- The morphism `f` followed by the isomorphism `isoPushforwardObjOfIsStrict f` is the canonical
 morphism `A ⟶ pushforwardObj A f.hom`. -/
 @[reassoc (attr := simp)]
-lemma comp_isoPushforwardObjOfIsStrict_hom (f : A ⟶ B) [IsStrict f] [Epi f.hom] :
+lemma comp_isoPushforwardObjOfIsStrict_hom (f : A ⟶ B) [IsStrict f] [CategoryTheory.Epi f.hom] :
     f ≫ (isoPushforwardObjOfIsStrict f).hom = pushforwardHom A f.hom :=
-  hom_ext (Category.comp_id _)
+  CategoryTheory.FilteredObject.hom_ext (CategoryTheory.Category.comp_id _)
 
 /-- A strict epimorphism of filtered objects is an epimorphism on every step, in any balanced
 category with images, pullbacks and strong epi images. -/
 theorem epi_natTrans_app_of_isStrict_of_epi [HasStrongEpiImages C] (e : B ⟶ A) [IsStrict e]
-    [Epi e.hom] (i : I) :
-    Epi (e.natTrans.app i) := by
-  have : Epi ((pushforwardHom B e.hom).natTrans.app i) :=
-    inferInstanceAs (Epi (factorThruImage (B.filtration.ι.app i ≫ e.hom)))
-  have : IsIso ((isoPushforwardObjOfIsStrict e).inv.natTrans.app i) :=
+    [CategoryTheory.Epi e.hom] (i : I) :
+    CategoryTheory.Epi (e.natTrans.app i) := by
+  have : CategoryTheory.Epi ((pushforwardHom B e.hom).natTrans.app i) :=
+    inferInstanceAs (CategoryTheory.Epi (factorThruImage (B.filtration.ι.app i ≫ e.hom)))
+  have : CategoryTheory.IsIso ((isoPushforwardObjOfIsStrict e).inv.natTrans.app i) :=
     ((isIso_iff _).1 inferInstance).2 i
-  rw [(Iso.eq_comp_inv _).2 (comp_isoPushforwardObjOfIsStrict_hom e), comp_natTrans,
-    NatTrans.comp_app]
+  rw [(CategoryTheory.Iso.eq_comp_inv _).2 (comp_isoPushforwardObjOfIsStrict_hom e), CategoryTheory.FilteredObject.comp_natTrans,
+    CategoryTheory.NatTrans.comp_app]
   infer_instance
 
 /-- Stacks 05SJ (3), as an equivalence: if `f : A ⟶ B` is a strict epimorphism, then `f ≫ g` is
 strict if and only if `g` is. Indeed `f(F^iA) = F^iB` and `g(f(A)) = g(B)`. This holds in any
 balanced category with images and pullbacks. -/
 @[stacks 05SJ "(3) as an equivalence: for a strict epimorphism `f`, `f ≫ g` is strict iff `g` is"]
-theorem isStrict_comp_iff_of_epi {D : FilteredObject C I} (f : A ⟶ B) (g : B ⟶ D) [IsStrict f]
-    [Epi f.hom] : IsStrict (f ≫ g) ↔ IsStrict g := by
+theorem isStrict_comp_iff_of_epi {D : CategoryTheory.FilteredObject C I} (f : A ⟶ B) (g : B ⟶ D) [IsStrict f]
+    [CategoryTheory.Epi f.hom] : IsStrict (f ≫ g) ↔ IsStrict g := by
   rw [isStrict_iff_exists_eq, isStrict_iff_exists_eq]
-  simp [Subobject.exists_comp, (isStrict_iff_exists_eq f).1 ‹_›,
+  simp [CategoryTheory.Subobject.exists_comp, (isStrict_iff_exists_eq f).1 ‹_›,
     Subobject.imageSubobject_eq_top_of_epi f.hom,
     Subobject.imageSubobject_comp_eq_exists f.hom g.hom, Subobject.exists_obj_top]
 
 /-- Stacks 05SJ (3): the composite of two strict morphisms is strict when the first one is an
 epimorphism. -/
 @[stacks 05SJ "(3): `g ∘ f` is strict for strict `f`, `g` with `f` an epimorphism"]
-instance IsStrict.comp_of_epi {D : FilteredObject C I} (f : A ⟶ B) (g : B ⟶ D) [IsStrict f]
-    [IsStrict g] [Epi f.hom] : IsStrict (f ≫ g) :=
+instance IsStrict.comp_of_epi {D : CategoryTheory.FilteredObject C I} (f : A ⟶ B) (g : B ⟶ D) [IsStrict f]
+    [IsStrict g] [CategoryTheory.Epi f.hom] : IsStrict (f ≫ g) :=
   (isStrict_comp_iff_of_epi f g).2 ‹_›
 
-variable [Preadditive C] [HasBinaryBiproducts C]
+variable [CategoryTheory.Preadditive C] [HasBinaryBiproducts C]
 
 /-- If `f : B ⟶ A` is a strict epimorphism and `g : D ⟶ A` is any morphism, then `f ⊕ g` out of
 the explicit direct sum `biprodObj B D` is strict: by 0124 it suffices that
 `(f ⊕ g)(F^iB ⊕ F^iD) = F^iA`, and already `f(F^iB) = F^iA`. -/
-instance isStrict_biprodObjDesc {D : FilteredObject C I} (f : B ⟶ A) (g : D ⟶ A) [Epi f.hom]
+instance isStrict_biprodObjDesc {D : CategoryTheory.FilteredObject C I} (f : B ⟶ A) (g : D ⟶ A) [CategoryTheory.Epi f.hom]
     [IsStrict f] : IsStrict (biprodObjDesc f g) := by
-  have : Epi (biprodObjDesc f g).hom := inferInstanceAs (Epi (biprod.desc f.hom g.hom))
+  have : CategoryTheory.Epi (biprodObjDesc f g).hom := inferInstanceAs (CategoryTheory.Epi (biprod.desc f.hom g.hom))
   refine (isStrict_iff_subobject_eq_pushforward_of_epi _).2 fun i => ?_
   rw [Filtration.subobject_pushforward]
   refine le_antisymm ?_ (exists_subobject_le (biprodObjDesc f g) i)
   rw [(isStrict_iff_subobject_eq_pushforward_of_epi f).1 ‹_› i, Filtration.subobject_pushforward,
-    ← biprod.inl_desc f.hom g.hom, Subobject.exists_comp]
-  exact (Subobject.exists _).monotone (exists_subobject_le (biprodBicone B D).inl i)
+    ← biprod.inl_desc f.hom g.hom, CategoryTheory.Subobject.exists_comp]
+  exact (CategoryTheory.Subobject.«exists» _).monotone (exists_subobject_le (biprodBicone B D).inl i)
 
 /-- Stacks 05SL, strictness: if `f : B ⟶ A` is a strict epimorphism of filtered objects and
 `g : D ⟶ A` is any morphism of filtered objects, then `f ⊕ g : B ⊕ D ⟶ A` is strict. This needs
 only a balanced additive `𝒜` with images and pullbacks. -/
 @[stacks 05SL "`f ⊕ g` is strict, for any balanced additive `𝒜` with images and pullbacks"]
-instance IsStrict.biprod_desc {D : FilteredObject C I} (f : B ⟶ A) (g : D ⟶ A) [Epi f.hom]
+instance IsStrict.biprod_desc {D : CategoryTheory.FilteredObject C I} (f : B ⟶ A) (g : D ⟶ A) [CategoryTheory.Epi f.hom]
     [IsStrict f] : IsStrict (biprod.desc f g) := by
   rw [biprod_desc_eq, isStrict_isIso_comp_iff]; infer_instance
 
 /-- Stacks 05SL: if `f : B ⟶ A` is a strict epimorphism of filtered objects and `g : D ⟶ A` is any
 morphism of filtered objects, then `f ⊕ g : B ⊕ D ⟶ A` is a strict epimorphism. -/
 @[stacks 05SL "for any balanced additive `𝒜` with images and pullbacks, and any `I`"]
-theorem isStrict_and_epi_biprod_desc {D : FilteredObject C I} (f : B ⟶ A) (g : D ⟶ A) [Epi f.hom]
-    [IsStrict f] : IsStrict (biprod.desc f g) ∧ Epi (biprod.desc f g) :=
+theorem isStrict_and_epi_biprod_desc {D : CategoryTheory.FilteredObject C I} (f : B ⟶ A) (g : D ⟶ A) [CategoryTheory.Epi f.hom]
+    [IsStrict f] : IsStrict (biprod.desc f g) ∧ CategoryTheory.Epi (biprod.desc f g) :=
   ⟨inferInstance, have := epi_of_epi_hom f; inferInstance⟩
 
 end Balanced
@@ -499,15 +502,15 @@ section InducedQuotient
 
 /-- A subobject with the induced filtration is a strict monomorphism. -/
 @[stacks 0129 "`X → A`, `Y → A`: a subobject with the induced filtration is strict"]
-instance isStrict_pullbackHom [HasPullbacks C] [HasImages C] (A : FilteredObject C I) {Y : C}
-    (m : Y ⟶ A.X) [Mono m] : IsStrict (pullbackHom A m) :=
-  have : Mono (pullbackHom A m).hom := inferInstanceAs (Mono m)
+instance isStrict_pullbackHom [HasPullbacks C] [HasImages C] (A : CategoryTheory.FilteredObject C I) {Y : C}
+    (m : Y ⟶ A.X) [CategoryTheory.Mono m] : IsStrict (pullbackHom A m) :=
+  have : CategoryTheory.Mono (pullbackHom A m).hom := inferInstanceAs (CategoryTheory.Mono m)
   (isStrict_iff_isStrictHom_of_mono _).2 inferInstance
 
 /-- The image filtration makes `e` a strict morphism, for any `e`: `e(F^iA) ⊆ e(A)`. For an
 epimorphism `e` this says that a quotient with the quotient filtration is a strict epimorphism. -/
 @[stacks 0129 "`Y → Y/X`: a quotient with the quotient filtration is strict"]
-instance isStrict_pushforwardHom [HasPullbacks C] [HasImages C] (A : FilteredObject C I)
+instance isStrict_pushforwardHom [HasPullbacks C] [HasImages C] (A : CategoryTheory.FilteredObject C I)
     {Z : C} (e : A.X ⟶ Z) : IsStrict (pushforwardHom A e) where
   imageSubobject_eq _ := (inf_eq_right.2 (imageSubobject_comp_le _ _)).symm
 
@@ -532,24 +535,24 @@ end KernelCokernel
 
 section Abelian
 
-variable [Abelian C]
+variable [CategoryTheory.Abelian C]
 
 /-- The remark after Stacks 0123: `f` is strict if and only if `f⁻¹(F^iB) = F^iA + Ker(f)`
 for all `i`. -/
 @[stacks 0123 "the equivalent condition `f⁻¹(F^iB) = F^iA + Ker(f)` of the following remark"]
 theorem isStrict_iff_pullback_eq_sup (f : A ⟶ B) :
-    IsStrict f ↔ ∀ i, (Subobject.pullback f.hom).obj (B.subobject i) =
-      A.subobject i ⊔ kernelSubobject f.hom := by
+    IsStrict f ↔ ∀ i, (CategoryTheory.Subobject.pullback f.hom).obj ((subobject B i)) =
+      (subobject A i) ⊔ kernelSubobject f.hom := by
   rw [isStrict_iff_exists_eq]
   refine forall_congr' fun i => ⟨fun h => ?_, fun h => ?_⟩
-  · rw [← Abelian.Subobject.pullback_exists_eq_sup f.hom, h, Subobject.inf_pullback,
+  · rw [← Abelian.Subobject.pullback_exists_eq_sup f.hom, h, CategoryTheory.Subobject.inf_pullback,
       Subobject.pullback_imageSubobject_eq_top, top_inf_eq]
-  · rw [← sup_bot_eq ((Subobject.exists f.hom).obj (A.subobject i)),
-      ← Subobject.exists_kernelSubobject f.hom, ← (Subobject.existsPullbackAdj f.hom).gc.l_sup,
+  · rw [← sup_bot_eq ((CategoryTheory.Subobject.«exists» f.hom).obj ((subobject A i))),
+      ← Subobject.exists_kernelSubobject f.hom, ← (CategoryTheory.Subobject.existsPullbackAdj f.hom).gc.l_sup,
       ← h, Abelian.Subobject.exists_pullback_eq_inf, inf_comm]
 
 /-- Mathlib's strict (cartesian) morphisms are strict in the sense of Stacks 0123. -/
-instance IsStrictHom.isStrict (f : A ⟶ B) [IsStrictHom f] : IsStrict f := by
+instance IsStrictHom.isStrict (f : A ⟶ B) [CategoryTheory.FilteredObject.IsStrictHom f] : IsStrict f := by
   rw [isStrict_iff_pullback_eq_sup]
   intro i
   rw [(isStrictHom_iff f).1 ‹_› i, sup_eq_left.2 (kernelSubobject_le_of_isStrictHom f i)]
@@ -557,7 +560,7 @@ instance IsStrictHom.isStrict (f : A ⟶ B) [IsStrictHom f] : IsStrict f := by
 /-- Mathlib's cartesian condition `IsStrictHom f` is Stacks-strictness together with
 `Ker(f) ⊆ F^iA` for all `i`. -/
 theorem isStrictHom_iff_isStrict_and_kernelSubobject_le (f : A ⟶ B) :
-    IsStrictHom f ↔ IsStrict f ∧ ∀ i, kernelSubobject f.hom ≤ A.subobject i := by
+    CategoryTheory.FilteredObject.IsStrictHom f ↔ IsStrict f ∧ ∀ i, kernelSubobject f.hom ≤ (subobject A i) := by
   refine ⟨fun _ => ⟨inferInstance, kernelSubobject_le_of_isStrictHom f⟩, fun ⟨h, hK⟩ => ?_⟩
   rw [isStrict_iff_pullback_eq_sup] at h
   exact (isStrictHom_iff f).2 fun i => by rw [h i, sup_eq_left.2 (hK i)]
@@ -566,30 +569,30 @@ theorem isStrictHom_iff_isStrict_and_kernelSubobject_le (f : A ⟶ B) :
 `coimageIso` and `imageIso` to the explicit models `coimageObj f` and `imageObj f`. Its
 underlying morphism is the comparison of `f.hom` (`coimageImageComparisonObj_hom`). -/
 noncomputable def coimageImageComparisonObj (f : A ⟶ B) : coimageObj f ⟶ imageObj f :=
-  (coimageIso f).inv ≫ Abelian.coimageImageComparison f ≫ (imageIso f).hom
+  (coimageIso f).inv ≫ CategoryTheory.Abelian.coimageImageComparison f ≫ (imageIso f).hom
 
 /-- The underlying morphism of `coimageImageComparisonObj f` is the coimage-image comparison of
 `f.hom` in `𝒜`. -/
 @[simp]
 lemma coimageImageComparisonObj_hom (f : A ⟶ B) :
-    (coimageImageComparisonObj f).hom = Abelian.coimageImageComparison f.hom := by
+    (coimageImageComparisonObj f).hom = CategoryTheory.Abelian.coimageImageComparison f.hom := by
   have h : cokernelπ (kernelι f) ≫ coimageImageComparisonObj f ≫ kernelι (cokernelπ f) = f := by
-    simp only [coimageImageComparisonObj, Category.assoc, imageIso_hom_kernelι,
+    simp only [coimageImageComparisonObj, CategoryTheory.Category.assoc, imageIso_hom_kernelι,
       cokernelπ_coimageIso_inv_assoc]
-    exact Abelian.coimage_image_factorisation f
-  exact unique_factorThru f.hom _ (by simpa using congrArg Hom.hom h)
+    exact CategoryTheory.Abelian.coimage_image_factorisation f
+  exact unique_factorThru f.hom _ (by simpa using congrArg CategoryTheory.FilteredObject.Hom.hom h)
 
 /-- The underlying morphism of the comparison is an isomorphism, `𝒜` being abelian. -/
 instance isIso_coimageImageComparisonObj_hom (f : A ⟶ B) :
-    IsIso (coimageImageComparisonObj f).hom := by
+    CategoryTheory.IsIso (coimageImageComparisonObj f).hom := by
   rw [coimageImageComparisonObj_hom]; infer_instance
 
 /-- Whether the comparison `Coim(f) ⟶ Im(f)` in `Fil(𝒜)` is an isomorphism can be tested on the
 explicit models. -/
 lemma isIso_coimageImageComparison_iff (f : A ⟶ B) :
-    IsIso (Abelian.coimageImageComparison f) ↔ IsIso (coimageImageComparisonObj f) := by
+    CategoryTheory.IsIso (CategoryTheory.Abelian.coimageImageComparison f) ↔ CategoryTheory.IsIso (coimageImageComparisonObj f) := by
   refine ⟨fun _ => by unfold coimageImageComparisonObj; infer_instance, fun _ => ?_⟩
-  have : Abelian.coimageImageComparison f =
+  have : CategoryTheory.Abelian.coimageImageComparison f =
       (coimageIso f).hom ≫ coimageImageComparisonObj f ≫ (imageIso f).inv := by
     simp [coimageImageComparisonObj]
   rw [this]; infer_instance
@@ -600,40 +603,41 @@ isomorphism. The comparison is always an isomorphism in `𝒜`; the content is t
 filtration on `Coim(f)` and the induced filtration on `Im(f)` agree. -/
 @[stacks 05SI "for an arbitrary index category `I`"]
 theorem isStrict_iff_isIso_coimageImageComparison (f : A ⟶ B) :
-    IsStrict f ↔ IsIso (Abelian.coimageImageComparison f) := by
+    IsStrict f ↔ CategoryTheory.IsIso (CategoryTheory.Abelian.coimageImageComparison f) := by
   rw [isIso_coimageImageComparison_iff, isIso_iff_isStrictHom,
     and_iff_right (isIso_coimageImageComparisonObj_hom f), isStrictHom_iff, isStrict_iff_exists_eq]
   refine forall_congr' fun i => ?_
-  rw [imageObj_subobject, coimageObj_subobject, ← Subobject.pullback_comp,
+  rw [imageObj_subobject, coimageObj_subobject, ← CategoryTheory.Subobject.pullback_comp,
     coimageImageComparisonObj_hom, Abelian.coimageImageComparison_comp_image_ι]
-  have := Subobject.exists_comp_eq_inf_iff (Abelian.coimage.π f.hom)
-    (Abelian.factorThruCoimage f.hom) (A.subobject i) (B.subobject i)
-  rw [Abelian.coimage.fac] at this
+  have := Subobject.exists_comp_eq_inf_iff (CategoryTheory.Abelian.coimage.π f.hom)
+    (CategoryTheory.Abelian.factorThruCoimage f.hom) ((subobject A i)) ((subobject B i))
+  rw [CategoryTheory.Abelian.coimage.fac] at this
   exact this.trans eq_comm
 
 /-- The underlying morphism of the comparison `Coim f ⟶ Im f` computed in `Fil(𝒜)` is an
 isomorphism. -/
 instance isIso_coimageImageComparison_hom (f : A ⟶ B) :
-    IsIso (Abelian.coimageImageComparison f).hom :=
-  (Arrow.isIso_iff_isIso_of_isIso
-    (Abelian.PreservesCoimageImageComparison.iso (forget (C := C) (I := I)) f).hom).2 inferInstance
+    CategoryTheory.IsIso (CategoryTheory.Abelian.coimageImageComparison f).hom :=
+  (CategoryTheory.Arrow.isIso_iff_isIso_of_isIso
+    (CategoryTheory.Abelian.PreservesCoimageImageComparison.iso (CategoryTheory.FilteredObject.forget (C := C) (I := I)) f).hom).2 inferInstance
 
 /-- A strict morphism `f : A ⟶ B` of filtered objects factors as a strict epimorphism
 `e : A ⟶ Im f` followed by a strict monomorphism `m : Im f ⟶ B`, namely
 `e = coimage.π f ≫ coimageImageComparison f` and `m = image.ι f`, computed in `Fil(𝒜)`. -/
 theorem exists_isStrict_epi_comp_isStrict_mono (f : A ⟶ B) [IsStrict f] :
-    ∃ (M : FilteredObject C I) (e : A ⟶ M) (m : M ⟶ B),
-      IsStrict e ∧ Epi e.hom ∧ IsStrict m ∧ Mono m.hom ∧ e ≫ m = f := by
+    ∃ (M : CategoryTheory.FilteredObject C I) (e : A ⟶ M) (m : M ⟶ B),
+      IsStrict e ∧ CategoryTheory.Epi e.hom ∧ IsStrict m ∧ CategoryTheory.Mono m.hom ∧ e ≫ m = f := by
   have := (isStrict_iff_isIso_coimageImageComparison f).1 ‹_›
-  have : Epi (Abelian.coimage.π f).hom := (forget (C := C) (I := I)).map_epi _
-  refine ⟨_, Abelian.coimage.π f ≫ Abelian.coimageImageComparison f, Abelian.image.ι f,
+  have : CategoryTheory.Epi (CategoryTheory.Abelian.coimage.π f).hom := (CategoryTheory.FilteredObject.forget (C := C) (I := I)).map_epi _
+  refine ⟨_, CategoryTheory.Abelian.coimage.π f ≫ CategoryTheory.Abelian.coimageImageComparison f, CategoryTheory.Abelian.image.ι f,
     (isStrict_comp_isIso_iff _ _).2 inferInstance, ?_, inferInstance,
-    (forget (C := C) (I := I)).map_mono _, ?_⟩
-  · rw [comp_hom]; infer_instance
-  · rw [Category.assoc]; exact Abelian.coimage_image_factorisation f
+    (CategoryTheory.FilteredObject.forget (C := C) (I := I)).map_mono _, ?_⟩
+  · rw [CategoryTheory.FilteredObject.comp_hom]; infer_instance
+  · rw [CategoryTheory.Category.assoc]; exact CategoryTheory.Abelian.coimage_image_factorisation f
 
 end Abelian
 
 end FilteredObject
 
 end CategoryTheory
+end Stacks

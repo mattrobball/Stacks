@@ -76,14 +76,14 @@ formula is restated at its witnesses `cupEdgeLeft` and `cupEdgeRight`, with the 
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory
 open scoped TensorProduct Stacks.StandardDerivedModel CategoryTheory.Prod
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.GlobalKunneth
 open Stacks.Cohomology.KunnethCupWithClass (pullbackSections)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
@@ -158,8 +158,8 @@ theorem injective_homology_map_tensor_top (n : ℤ) (K N : DerivedCategory (Modu
   have : ∀ i, Projective (Q₀.X i) := hQ
   have : P.IsKProjective := CochainComplex.isKProjective_of_projective P n
   have : Q₀.IsKProjective := CochainComplex.isKProjective_of_projective Q₀ n
-  have hPf : P.KFlat := CochainComplex.DerivedTensor.kFlat_of_projective_isStrictlyLE P n hP
-  have hQf : Q₀.KFlat := CochainComplex.DerivedTensor.kFlat_of_projective_isStrictlyLE Q₀ n hQ
+  have hPf : (CochainComplex.KFlat P) := CochainComplex.DerivedTensor.kFlat_of_projective_isStrictlyLE P n hP
+  have hQf : (CochainComplex.KFlat Q₀) := CochainComplex.DerivedTensor.kFlat_of_projective_isStrictlyLE Q₀ n hQ
   have : (DerivedCategory.Q.obj P).IsLE n := DerivedCategory.TStructure.t.isLE_of_iso eK n
   have : (DerivedCategory.Q.obj Q₀).IsLE n := DerivedCategory.TStructure.t.isLE_of_iso eN n
   let T := CochainComplex.DerivedTensor.canonicalDerivedTensorProductFunctor R
@@ -372,10 +372,10 @@ section Cup
 open Stacks.DeRham.CohomologicalGysin Stacks.DeRham.GysinCupHodge
 open Stacks.SheafOfModules.Tensor (sheafTensor)
 open Stacks.Cohomology.DerivedGlobalCupProduct (cohomologyModule)
-open AlgebraicGeometry.SheafOfModules (moduleDerived canonicalPairingModule tensorBifunctorNat
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleDerived canonicalPairingModule tensorBifunctorNat
   baseRingedSpace multiplicationInt)
 open Stacks.DerivedTensor.RingedSite (canonicalDerivedTensorProduct)
-open _root_.Stacks.DerivedCategory _root_.AlgebraicGeometry.DerivedCategory
+open _root_.Stacks.DerivedCategory _root_.Stacks.AlgebraicGeometry.DerivedCategory
   _root_.CategoryTheory.DerivedCategory
 
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
@@ -539,7 +539,7 @@ end Cup
 
 section Forms
 
-open AlgebraicGeometry.Scheme.Hom
+open _root_.AlgebraicGeometry.Scheme.Hom
 open Stacks.DeRham.CohomologicalGysin Stacks.DeRham.GysinCupHodge
 
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
@@ -558,7 +558,7 @@ abbrev topFormsSections (n : ℕ) : ModuleCat.{u} (baseRing (Spec (.of A)).toRin
   (DerivedCategory.homologyFunctor _ (n : ℤ)).obj
     ((Stacks.Cohomology.GlobalKunneth.sectionsOverBase f.toLRSHom.toShHom).obj
       ((DerivedCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
-        (((0 : ℕ) : ℤ))).obj (relativeDifferentialForms f (n : ℤ))))
+        (((0 : ℕ) : ℤ))).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ))))
 
 /-- An element of the underlying group, read in the module. -/
 abbrev asTopForms (n : ℕ)
@@ -569,17 +569,17 @@ abbrev asTopForms (n : ℕ)
 `Hⁿ(X, Ωⁿ_{X/A})` is a multiple of `ξ`, read in `Hⁿ(RΓ_S(X, Ωⁿ))`, then
 `x ↦ p₂^*x ∪ p₁^*ξ`, `Hⁿ(X, Ωⁿ) ⟶ H^{2n}(X ×_A X, p₂^*Ωⁿ ⊗ p₁^*Ωⁿ)`, is injective. -/
 def PullbackCupTopInjective (n : ℕ)
-    (ξ : Hgroup (structureSheafRing X.toRingedSpace) ⊤ n (relativeDifferentialForms f (n : ℤ))) :
+    (ξ : Hgroup (structureSheafRing X.toRingedSpace) ⊤ n (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ))) :
     Prop :=
-  (∀ x : Hgroup (structureSheafRing X.toRingedSpace) ⊤ n (relativeDifferentialForms f (n : ℤ)),
+  (∀ x : Hgroup (structureSheafRing X.toRingedSpace) ⊤ n (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ)),
     ∃ r : baseRing (Spec (.of A)).toRingedSpace,
       asTopForms f n ((hgroupSectionsOverBaseIso f.toLRSHom.toShHom
-        (relativeDifferentialForms f (n : ℤ)) 0 n n (by simp)).hom x) =
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ)) 0 n n (by simp)).hom x) =
       r • asTopForms f n ((hgroupSectionsOverBaseIso f.toLRSHom.toShHom
-        (relativeDifferentialForms f (n : ℤ)) 0 n n (by simp)).hom ξ)) →
-  ∀ x : Hgroup (structureSheafRing X.toRingedSpace) ⊤ n (relativeDifferentialForms f (n : ℤ)),
-    pullbackCup (pullback.snd f f) (pullback.fst f f) (relativeDifferentialForms f (n : ℤ))
-        (relativeDifferentialForms f (n : ℤ)) n n
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ)) 0 n n (by simp)).hom ξ)) →
+  ∀ x : Hgroup (structureSheafRing X.toRingedSpace) ⊤ n (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ)),
+    pullbackCup (pullback.snd f f) (pullback.fst f f) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ))
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ)) n n
         ((unitPullback (pullback.snd f f) _ n).hom x)
         ((unitPullback (pullback.fst f f) _ n).hom ξ) = 0 →
       x = 0
@@ -633,22 +633,22 @@ theorem eq_zero_of_cohomologyMapOfSingleHom_eq_zero [IsProper f] [Smooth f] [IsI
         ((0 : ℕ) : ℤ)).obj F)
       ((DerivedCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
         ((0 : ℕ) : ℤ)).obj F)))
-    (P : SheafOfModules.{u} (structureSheafRing (pullback f f).toRingedSpace))
+    (P : SheafOfModules.{u} (structureSheafRing (Limits.pullback f f).toRingedSpace))
     (Φ : (DerivedCategory.singleFunctor
-        (SheafOfModules.{u} (structureSheafRing (pullback f f).toRingedSpace)) (n : ℤ)).obj
+        (SheafOfModules.{u} (structureSheafRing (Limits.pullback f f).toRingedSpace)) (n : ℤ)).obj
         ((Scheme.Modules.pullback (pullback.snd f f)).obj F) ⟶
       (DerivedCategory.singleFunctor
-        (SheafOfModules.{u} (structureSheafRing (pullback f f).toRingedSpace)) ((0 : ℕ) : ℤ)).obj P)
+        (SheafOfModules.{u} (structureSheafRing (Limits.pullback f f).toRingedSpace)) ((0 : ℕ) : ℤ)).obj P)
     (Θ : (derivedPullback (pullback.snd f f).toLRSHom.toShHom).obj
         ((DerivedCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
           (n : ℤ)).obj F) ⟶
-      ((derivedTensorProductFunctor (pullback f f).sheaf).obj
+      ((derivedTensorProductFunctor (Limits.pullback f f).sheaf).obj
         ((derivedPullback (pullback.snd f f).toLRSHom.toShHom).obj
           ((DerivedCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
             ((0 : ℕ) : ℤ)).obj F))).obj
         ((derivedPullback (pullback.fst f f).toLRSHom.toShHom).obj (unitInDegree X n)))
     (hΘ : IsIso Θ)
-    (Ξ : ((derivedTensorProductFunctor (pullback f f).sheaf).obj
+    (Ξ : ((derivedTensorProductFunctor (Limits.pullback f f).sheaf).obj
         ((derivedPullback (pullback.snd f f).toLRSHom.toShHom).obj
           ((DerivedCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
             ((0 : ℕ) : ℤ)).obj F))).obj
@@ -656,17 +656,17 @@ theorem eq_zero_of_cohomologyMapOfSingleHom_eq_zero [IsProper f] [Smooth f] [IsI
           ((DerivedCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
             ((0 : ℕ) : ℤ)).obj F)) ⟶
       (DerivedCategory.singleFunctor
-        (SheafOfModules.{u} (structureSheafRing (pullback f f).toRingedSpace)) ((0 : ℕ) : ℤ)).obj P)
+        (SheafOfModules.{u} (structureSheafRing (Limits.pullback f f).toRingedSpace)) ((0 : ℕ) : ℤ)).obj P)
     (hΞ : IsIso Ξ)
     (hΦ : singleDegreePullbackComparison (pullback.snd f f).toLRSHom.toShHom F (n : ℤ) ≫ Φ =
-      Θ ≫ ((derivedTensorProductFunctor (pullback f f).sheaf).obj
+      Θ ≫ ((derivedTensorProductFunctor (Limits.pullback f f).sheaf).obj
         ((derivedPullback (pullback.snd f f).toLRSHom.toShHom).obj
           ((DerivedCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
             ((0 : ℕ) : ℤ)).obj F))).map
           ((derivedPullback (pullback.fst f f).toLRSHom.toShHom).map t)
         ≫ Ξ)
     (x : Hgroup (structureSheafRing X.toRingedSpace) ⊤ n F)
-    (hx : cohomologyMapOfSingleHom (pullback f f).toRingedSpace _ P n n Φ
+    (hx : cohomologyMapOfSingleHom (Limits.pullback f f).toRingedSpace _ P n n Φ
       ((unitPullback (pullback.snd f f) F n).hom x) = 0) : x = 0 := by
   -- the pullback in the degree of the module
   have hpe : unitPullback (pullback.snd f f) F n =
@@ -753,7 +753,7 @@ theorem eq_zero_of_cohomologyMapOfSingleHom_eq_zero [IsProper f] [Smooth f] [IsI
     (pullbackSections (pullback.snd f f ≫ f).toLRSHom.toShHom
       (sectionFst f σ hσ).toLRSHom.toShHom
       ((sectionFst f σ hσ).toLRSHom.toShHom ≫ (pullback.snd f f ≫ f).toLRSHom.toShHom) rfl
-      (((derivedTensorProductFunctor (pullback f f).sheaf).obj
+      (((derivedTensorProductFunctor (Limits.pullback f f).sheaf).obj
         ((derivedPullback (pullback.snd f f).toLRSHom.toShHom).obj
           ((DerivedCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
             ((0 : ℕ) : ℤ)).obj F))).obj
@@ -787,70 +787,70 @@ theorem eq_zero_of_cohomologyMapOfSingleHom_eq_zero [IsProper f] [Smooth f] [IsI
 theorem pullbackCupTopInjective_of_isIso [IsNoetherianRing A] [IsProper f] (n : ℕ)
     [SmoothOfRelativeDimension n f] [IsIso f.appTop] (σ : Spec (.of A) ⟶ X)
     (hσ : σ ≫ f = 𝟙 _)
-    (ξ : Hgroup (structureSheafRing X.toRingedSpace) ⊤ n (relativeDifferentialForms f (n : ℤ)))
+    (ξ : Hgroup (structureSheafRing X.toRingedSpace) ⊤ n (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ)))
     (hκW : IsIso (kunnethGlobalMapCanonical f.toLRSHom.toShHom f.toLRSHom.toShHom
       (pullback.snd f f).toLRSHom.toShHom (pullback.fst f f).toLRSHom.toShHom
       (pullback.snd f f ≫ f).toLRSHom.toShHom rfl (by rw [← pullback.condition]; rfl)
       ((DerivedCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
-        ((0 : ℕ) : ℤ)).obj (relativeDifferentialForms f (n : ℤ)))
+        ((0 : ℕ) : ℤ)).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ)))
       (unitInDegree X n)))
     (hκK : IsIso (kunnethGlobalMapCanonical f.toLRSHom.toShHom f.toLRSHom.toShHom
       (pullback.snd f f).toLRSHom.toShHom (pullback.fst f f).toLRSHom.toShHom
       (pullback.snd f f ≫ f).toLRSHom.toShHom rfl (by rw [← pullback.condition]; rfl)
       ((DerivedCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
-        ((0 : ℕ) : ℤ)).obj (relativeDifferentialForms f (n : ℤ)))
+        ((0 : ℕ) : ℤ)).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ)))
       ((DerivedCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
-        ((0 : ℕ) : ℤ)).obj (relativeDifferentialForms f (n : ℤ))))) :
+        ((0 : ℕ) : ℤ)).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ))))) :
     PullbackCupTopInjective f n ξ := by
   intro hgen x hx
   have : Smooth f := SmoothOfRelativeDimension.smooth n f
   -- `ξ` is represented by `t : 𝒪_X[-n] ⟶ Ωⁿ[0]`, and `p₁^*ξ` by its derived pullback
-  obtain ⟨t, ht⟩ := classRepresented (relativeDifferentialForms f (n : ℤ)) n ξ
-  have hpb := pullbackRepresented (pullback.fst f f) (relativeDifferentialForms f (n : ℤ)) n t
+  obtain ⟨t, ht⟩ := classRepresented (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ)) n ξ
+  have hpb := pullbackRepresented (pullback.fst f f) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ)) n t
   have h₁ := hgroupModuleShiftIso_unitPullback_eq (pullback.fst f f)
-    (relativeDifferentialForms f (n : ℤ)) n (0 + n) n (Nat.zero_add n).symm (by simp) (by simp)
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ)) n (0 + n) n (Nat.zero_add n).symm (by simp) (by simp)
     ξ _ ht
   rw [hpb] at h₁
   -- the cup product is the action of `cupEdgeLeft ≫ (G[0] ⊗^𝐋 eL) ≫ cupEdgeRight`
-  have hcup := cup_eq_cohomologyMapOfSingleHom_cupEdge (X := (pullback f f).toRingedSpace)
-    ((Scheme.Modules.pullback (pullback.snd f f)).obj (relativeDifferentialForms f (n : ℤ)))
-    ((Scheme.Modules.pullback (pullback.fst f f)).obj (relativeDifferentialForms f (n : ℤ))) n
+  have hcup := cup_eq_cohomologyMapOfSingleHom_cupEdge (X := (Limits.pullback f f).toRingedSpace)
+    ((Scheme.Modules.pullback (pullback.snd f f)).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ)))
+    ((Scheme.Modules.pullback (pullback.fst f f)).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ))) n
     (unitPullbackComparison (pullback.fst f f) n ≫
       (derivedPullback (pullback.fst f f).toLRSHom.toShHom).map t ≫
       ((derivedPullback (pullback.fst f f).toLRSHom.toShHom).map
           ((DerivedCategory.singleFunctorIsoCompQ _ 0).hom.app
-            (relativeDifferentialForms f (n : ℤ))) ≫
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ))) ≫
         Stacks.Cohomology.GlobalKunneth.pullbackSingleComparison
-          (pullback.fst f f).toLRSHom.toShHom (relativeDifferentialForms f (n : ℤ)) ≫
+          (pullback.fst f f).toLRSHom.toShHom (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ)) ≫
         (DerivedCategory.singleFunctorIsoCompQ _ 0).inv.app
-          ((Scheme.Modules.pullback (pullback.fst f f)).obj (relativeDifferentialForms f (n : ℤ)))))
-    ((unitPullback (pullback.snd f f) (relativeDifferentialForms f (n : ℤ)) n).hom x)
+          ((Scheme.Modules.pullback (pullback.fst f f)).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ)))))
+    ((unitPullback (pullback.snd f f) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ)) n).hom x)
   rw [← h₁] at hcup
   have h₄ := iso_hom_eq_zero _ ((smul_eq_zero_iff_eq _).1 (hcup.symm.trans hx))
   -- flatness of the forms and of their pullback
   have hΩ : AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.sheaf)
-      (relativeDifferentialForms f (n : ℤ)) :=
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ)) :=
     AlgebraicGeometry.SheafOfModules.isFlat_of_isFiniteLocallyFree _
       (AlgebraicGeometry.ProperSmoothDeRham.isFiniteLocallyFree_relativeDifferentialForms f n)
-  have hL : AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := (pullback f f).sheaf)
-      ((Scheme.Modules.pullback (pullback.fst f f)).obj (relativeDifferentialForms f (n : ℤ))) :=
+  have hL : AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := (Limits.pullback f f).sheaf)
+      ((Scheme.Modules.pullback (pullback.fst f f)).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ))) :=
     isFlat_modulePullback (pullback.fst f f).toLRSHom.toShHom _ hΩ
   -- the amplitude of `RΓ(X, Ωⁿ)`
   have := isLE_sectionsOverBase_singleFunctor_forms f n n
   -- `Hⁿ(RΓ(X, t))` reaches the generator `ξ`
   have hspan : Submodule.span (baseRing (Spec (.of A)).toRingedSpace)
       {asTopForms f n ((hgroupSectionsOverBaseIso f.toLRSHom.toShHom
-        (relativeDifferentialForms f (n : ℤ)) 0 n n (by simp)).hom ξ)} = ⊤ := by
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ)) 0 n n (by simp)).hom ξ)} = ⊤ := by
     rw [eq_top_iff]
     intro w _
     obtain ⟨r, hr⟩ := hgen ((hgroupSectionsOverBaseIso f.toLRSHom.toShHom
-      (relativeDifferentialForms f (n : ℤ)) 0 n n (by simp)).inv.hom w)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ)) 0 n n (by simp)).inv.hom w)
     rw [Iso.inv_hom_id_apply] at hr
     exact Submodule.mem_span_singleton.2 ⟨r, hr.symm⟩
   have hD := hgroupSectionsOverBaseIso_eq_of_eq f.toLRSHom.toShHom
-    (relativeDifferentialForms f (n : ℤ)) n (0 + n) (zero_add n) ξ _ ht
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ)) n (0 + n) (zero_add n) ξ _ ht
   have hC := hgroupSectionsOverBaseIso_cohomologyMapOfSingleHom f.toLRSHom.toShHom
-    (unitModule X.toRingedSpace) (relativeDifferentialForms f (n : ℤ)) n 0 (n : ℤ) (by simp)
+    (unitModule X.toRingedSpace) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ)) n 0 (n : ℤ) (by simp)
     (by simp) t (sectionClass unitSection)
   have hz : Submodule.span (baseRing (Spec (.of A)).toRingedSpace)
       {((DerivedCategory.homologyFunctor _ (n : ℤ)).map
@@ -862,68 +862,68 @@ theorem pullbackCupTopInjective_of_isIso [IsNoetherianRing A] [IsProper f] (n : 
           ((hgroupSectionsOverBaseIso f.toLRSHom.toShHom (unitModule X.toRingedSpace) n 0 (n : ℤ)
             (by simp)).hom (sectionClass unitSection)) =
         asTopForms f n ((hgroupSectionsOverBaseIso f.toLRSHom.toShHom
-          (relativeDifferentialForms f (n : ℤ)) 0 n n (by simp)).hom ξ) :=
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ)) 0 n n (by simp)).hom ξ) :=
       hC.symm.trans hD.symm
     rw [e]
     exact hspan
   -- the comparison `Lp₂^*(Ωⁿ[0]) ≅ G[0]` and its spelling at the single complex
-  have hν : ∀ g : pullback f f ⟶ X,
-      IsIso (singlePullbackComparison g (relativeDifferentialForms f (n : ℤ))) := fun g => by
+  have hν : ∀ g : Limits.pullback f f ⟶ X,
+      IsIso (singlePullbackComparison g (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ))) := fun g => by
     rw [singlePullbackComparison_eq]
     exact isIso_singleDegreePullbackComparison _ _ hΩ _
   obtain ⟨μ, hμ⟩ : ∃ μ : (derivedPullback (pullback.snd f f).toLRSHom.toShHom).obj
         ((DerivedCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
-          ((0 : ℕ) : ℤ)).obj (relativeDifferentialForms f (n : ℤ))) ≅
-      AlgebraicGeometry.SheafOfModules.moduleDerived (A := (pullback f f).sheaf)
+          ((0 : ℕ) : ℤ)).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ))) ≅
+      AlgebraicGeometry.SheafOfModules.moduleDerived (A := (Limits.pullback f f).sheaf)
         (singleNat ((Scheme.Modules.pullback (pullback.snd f f)).obj
-          (relativeDifferentialForms f (n : ℤ))) 0),
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ))) 0),
       μ = (@asIso _ _ _ _ (singlePullbackComparison (pullback.snd f f)
-        (relativeDifferentialForms f (n : ℤ))) (hν _) ≪≫
-        (moduleDerivedSingleIso (X := (pullback f f).toRingedSpace)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ))) (hν _) ≪≫
+        (moduleDerivedSingleIso (X := (Limits.pullback f f).toRingedSpace)
           ((Scheme.Modules.pullback (pullback.snd f f)).obj
-            (relativeDifferentialForms f (n : ℤ))) 0).symm) := ⟨_, rfl⟩
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ))) 0).symm) := ⟨_, rfl⟩
   have hcU : IsIso (unitPullbackComparison (pullback.fst f f) n) := by
     unfold unitPullbackComparison
     exact @IsIso.inv_isIso _ _ _ _ _
       (isIso_derivedPullbackUnitComparison (pullback.fst f f).toLRSHom.toShHom n)
   have hcF : IsIso ((derivedPullback (pullback.fst f f).toLRSHom.toShHom).map
           ((DerivedCategory.singleFunctorIsoCompQ _ 0).hom.app
-            (relativeDifferentialForms f (n : ℤ))) ≫
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ))) ≫
         Stacks.Cohomology.GlobalKunneth.pullbackSingleComparison
-          (pullback.fst f f).toLRSHom.toShHom (relativeDifferentialForms f (n : ℤ)) ≫
+          (pullback.fst f f).toLRSHom.toShHom (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ)) ≫
         (DerivedCategory.singleFunctorIsoCompQ _ 0).inv.app
           ((Scheme.Modules.pullback (pullback.fst f f)).obj
-            (relativeDifferentialForms f (n : ℤ)))) :=
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ)))) :=
     hν (pullback.fst f f)
-  refine eq_zero_of_cohomologyMapOfSingleHom_eq_zero f σ hσ n (relativeDifferentialForms f (n : ℤ))
+  refine eq_zero_of_cohomologyMapOfSingleHom_eq_zero f σ hσ n (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ))
     t _ hz hκW hκK _ _ _ ?_ _ ?_
     ((whisker_eq (singleDegreePullbackComparison (pullback.snd f f).toLRSHom.toShHom
-        (relativeDifferentialForms f (n : ℤ)) (n : ℤ))
-      (comp_bifunctor_map_eq (derivedTensorProductFunctor (pullback f f).sheaf) μ
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ)) (n : ℤ))
+      (comp_bifunctor_map_eq (derivedTensorProductFunctor (Limits.pullback f f).sheaf) μ
         (cupEdgeLeft ((Scheme.Modules.pullback (pullback.snd f f)).obj
-          (relativeDifferentialForms f (n : ℤ))) n)
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ))) n)
         (unitPullbackComparison (pullback.fst f f) n)
         ((derivedPullback (pullback.fst f f).toLRSHom.toShHom).map t)
         ((derivedPullback (pullback.fst f f).toLRSHom.toShHom).map
             ((DerivedCategory.singleFunctorIsoCompQ _ 0).hom.app
-              (relativeDifferentialForms f (n : ℤ))) ≫
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ))) ≫
           Stacks.Cohomology.GlobalKunneth.pullbackSingleComparison
-            (pullback.fst f f).toLRSHom.toShHom (relativeDifferentialForms f (n : ℤ)) ≫
+            (pullback.fst f f).toLRSHom.toShHom (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ)) ≫
           (DerivedCategory.singleFunctorIsoCompQ _ 0).inv.app
             ((Scheme.Modules.pullback (pullback.fst f f)).obj
-              (relativeDifferentialForms f (n : ℤ))))
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ))))
         (cupEdgeRight ((Scheme.Modules.pullback (pullback.snd f f)).obj
-            (relativeDifferentialForms f (n : ℤ)))
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ)))
           ((Scheme.Modules.pullback (pullback.fst f f)).obj
-            (relativeDifferentialForms f (n : ℤ)))))).trans
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ)))))).trans
       (Category.assoc _ _ _).symm)
     x (by subst hμ; exact h₄)
   · refine IsIso.comp_isIso' (isIso_singleDegreePullbackComparison _ _ hΩ _)
       (IsIso.comp_isIso' (isIso_cupEdgeLeft _ n) (IsIso.comp_isIso'
         (Functor.mapIso _ (@asIso _ _ _ _ _ hcU)).isIso_hom
-        (Iso.isIso_inv (((derivedTensorProductFunctor (pullback f f).sheaf).mapIso μ).app _))))
+        (Iso.isIso_inv (((derivedTensorProductFunctor (Limits.pullback f f).sheaf).mapIso μ).app _))))
   · exact IsIso.comp_isIso'
-      (Iso.isIso_hom (((derivedTensorProductFunctor (pullback f f).sheaf).mapIso μ).app _))
+      (Iso.isIso_hom (((derivedTensorProductFunctor (Limits.pullback f f).sheaf).mapIso μ).app _))
       (IsIso.comp_isIso' (Functor.mapIso _ (@asIso _ _ _ _ _ hcF)).isIso_hom
         (isIso_cupEdgeRight _ _ hL))
 
@@ -934,17 +934,17 @@ for `f : X ⟶ Spec A` proper and smooth of relative dimension `n` over a Noethe
 theorem pullbackCupTopInjective [IsNoetherianRing A] [IsProper f] (n : ℕ)
     [SmoothOfRelativeDimension n f] [IsIso f.appTop] (σ : Spec (.of A) ⟶ X)
     (hσ : σ ≫ f = 𝟙 _)
-    (ξ : Hgroup (structureSheafRing X.toRingedSpace) ⊤ n (relativeDifferentialForms f (n : ℤ))) :
+    (ξ : Hgroup (structureSheafRing X.toRingedSpace) ⊤ n (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ))) :
     PullbackCupTopInjective f n ξ := by
   have : Smooth f := SmoothOfRelativeDimension.smooth n f
-  have := Scheme.Hom.isQuasicoherent_relativeDifferentialForms f n
+  have := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms f n
   have := AlgebraicGeometry.ProperSmoothDeRham.isFiniteLocallyFree_relativeDifferentialForms f n
   exact pullbackCupTopInjective_of_isIso f n σ hσ ξ
     (isIso_kunnethGlobalMapCanonical_forms f n n (pullback.snd f f) (pullback.fst f f)
       pullback.condition.symm (pullbackSymmetry f f) (pullbackSymmetry_hom_comp_fst f f)
       (pullbackSymmetry_hom_comp_snd f f))
-    (kunnethSingleIso f f (relativeDifferentialForms f (n : ℤ))
-      (relativeDifferentialForms f (n : ℤ))
+    (kunnethSingleIso f f (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ))
       (AlgebraicGeometry.VectorBundleCodimensionOne.isFlatOver_of_isFiniteLocallyFree f _) 0 0
       (pullback.snd f f) (pullback.fst f f) (pullbackSymmetry f f)
       (pullbackSymmetry_hom_comp_fst f f) (pullbackSymmetry_hom_comp_snd f f)

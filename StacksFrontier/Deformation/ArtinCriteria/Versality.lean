@@ -49,7 +49,8 @@ that the composites of its conclusion sit on a single instance path.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory TopologicalSpace
 
 /-
 The points of `Spec R` are the primes of `R`, but the chain of definitions realizing that
@@ -599,3 +600,4 @@ public theorem smoothAt_iff_isVersalAt
     exact (hcrit.out 4 1).mp hres
 
 end Deformation.Artin
+end Stacks

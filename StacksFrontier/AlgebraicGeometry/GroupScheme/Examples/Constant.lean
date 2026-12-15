@@ -71,6 +71,7 @@ scheme in `Scheme.{u}`; any abstract group is allowed by taking a sufficiently l
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
   CategoryTheory.CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
@@ -78,20 +79,21 @@ open scoped CategoryTheory.MonObj
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The scheme `G_{Spec ℤ}`, before equipping it with its group structure. -/
 @[stacks 03YW "constant_group_scheme_construction"]
-abbrev constantSchemeOverIntegers (G : Type v) [Small.{u} G] : Scheme.{u} :=
-  ∐ fun _ : G ↦ ⊤_ Scheme.{u}
+abbrev constantSchemeOverIntegers (G : Type v) [Small.{u} G] : AlgebraicGeometry.Scheme.{u} :=
+  ∐ fun _ : G ↦ ⊤_ AlgebraicGeometry.Scheme.{u}
 
 /-- The coproduct of copies of `Spec ℤ`, regarded as a scheme over `Spec ℤ`. -/
-abbrev constantSchemeOverIntegersObj (G : Type v) [Small.{u} G] : Over (⊤_ Scheme.{u}) :=
+abbrev constantSchemeOverIntegersObj (G : Type v) [Small.{u} G] : Over (⊤_ AlgebraicGeometry.Scheme.{u}) :=
   Over.mk (terminal.from (constantSchemeOverIntegers G))
 
 /-- The inclusion of the component indexed by `g`, as a morphism over `Spec ℤ`. -/
 abbrev constantComponent (G : Type v) [Small.{u} G] (g : G) :
-    Over.mk (𝟙 (⊤_ Scheme.{u})) ⟶ constantSchemeOverIntegersObj G :=
-  Over.homMk (Sigma.ι (fun _ : G ↦ ⊤_ Scheme.{u}) g)
+    Over.mk (𝟙 (⊤_ AlgebraicGeometry.Scheme.{u})) ⟶ constantSchemeOverIntegersObj G :=
+  Over.homMk (Sigma.ι (fun _ : G ↦ ⊤_ AlgebraicGeometry.Scheme.{u}) g)
 
 /-- A group-object structure on the coproduct is the constant one if multiplication on components
 is induced by multiplication in the indexing group. -/
@@ -105,65 +107,65 @@ abbrev IsConstantGroupSchemeStructure (G : Type v) [Small.{u} G] [Group G]
 namespace ConstantGroupScheme
 
 /-- The terminal scheme, regarded as a scheme over itself. -/
-abbrev unitObj : Over (⊤_ Scheme.{u}) := Over.mk (𝟙 _)
+abbrev unitObj : Over (⊤_ AlgebraicGeometry.Scheme.{u}) := Over.mk (𝟙 _)
 
 /-- A family of points of an `S`-scheme indexed by `A` describes a morphism out of the
 coproduct of copies of the terminal scheme indexed by `A`. -/
-def componentDesc {A : Type v} [Small.{u} A] {X : Over (⊤_ Scheme.{u})}
+def componentDesc {A : Type v} [Small.{u} A] {X : Over (⊤_ AlgebraicGeometry.Scheme.{u})}
     (f : A → (unitObj ⟶ X)) : constantSchemeOverIntegersObj A ⟶ X :=
   Over.homMk (Sigma.desc fun a ↦ (f a).left) (Subsingleton.elim _ _)
 
 /-- The morphism out of the coproduct determined by a family of points restricts to the point
 `f a` on the component indexed by `a`. -/
 @[reassoc (attr := simp)]
-lemma component_desc {A : Type v} [Small.{u} A] {X : Over (⊤_ Scheme.{u})}
+lemma component_desc {A : Type v} [Small.{u} A] {X : Over (⊤_ AlgebraicGeometry.Scheme.{u})}
     (f : A → (unitObj ⟶ X)) (a : A) :
     constantComponent A a ≫ componentDesc f = f a :=
   Over.OverMorphism.ext (Sigma.ι_comp_desc _ _)
 
 /-- Two morphisms out of the coproduct agree as soon as they agree on every component. -/
-lemma component_hom_ext {A : Type v} [Small.{u} A] {X : Over (⊤_ Scheme.{u})}
+lemma component_hom_ext {A : Type v} [Small.{u} A] {X : Over (⊤_ AlgebraicGeometry.Scheme.{u})}
     (f g : constantSchemeOverIntegersObj A ⟶ X)
     (h : ∀ a, constantComponent A a ≫ f = constantComponent A a ≫ g) : f = g :=
   Over.OverMorphism.ext (Sigma.hom_ext _ _ fun a ↦ congrArg Over.Hom.left (h a))
 
 /-- A pair of components is an open immersion into the product of two coproducts. -/
 lemma component_pair_open {A B : Type v} [Small.{u} A] [Small.{u} B] (a : A) (b : B) :
-    IsOpenImmersion (lift (constantComponent A a) (constantComponent B b)).left := by
+    AlgebraicGeometry.IsOpenImmersion (lift (constantComponent A a) (constantComponent B b)).left := by
   have heq : lift (constantComponent A a) (constantComponent B b) =
       (λ_ unitObj).inv ≫ (constantComponent A a ⊗ₘ constantComponent B b) := by
     apply CartesianMonoidalCategory.hom_ext
     · simp only [lift_fst, Category.assoc, tensorHom_fst, leftUnitor_inv_fst_assoc]
-      change constantComponent A a = toUnit (𝟙_ (Over (⊤_ Scheme.{u}))) ≫ _
+      change constantComponent A a = toUnit (𝟙_ (Over (⊤_ AlgebraicGeometry.Scheme.{u}))) ≫ _
       simp
     · simp
   have : IsIso (λ_ unitObj.{u}).inv.left :=
-    (Over.forget (⊤_ Scheme.{u})).map_isIso (λ_ unitObj.{u}).inv
+    (Over.forget (⊤_ AlgebraicGeometry.Scheme.{u})).map_isIso (λ_ unitObj.{u}).inv
   rw [heq, Over.comp_left, Over.tensorHom_left]
   simp only [constantComponent, Over.homMk, CostructuredArrow.homMk_left]
   exact MorphismProperty.comp_mem _ _ _ inferInstance
-    (MorphismProperty.pullbackMap (P := @IsOpenImmersion)
+    (MorphismProperty.pullbackMap (P := @AlgebraicGeometry.IsOpenImmersion)
       inferInstance inferInstance (terminal.hom_ext _ _) (terminal.hom_ext _ _))
 
 /-- The components of a product of two coproducts cover it. -/
 lemma component_pair_iso {A B : Type v} [Small.{u} A] [Small.{u} B] :
-    IsIso (Sigma.desc (f := fun _ : A × B ↦ ⊤_ Scheme.{u}) fun p : A × B ↦
+    IsIso (Sigma.desc (f := fun _ : A × B ↦ ⊤_ AlgebraicGeometry.Scheme.{u}) fun p : A × B ↦
       (lift (constantComponent A p.1) (constantComponent B p.2)).left) := by
-  let f : A × B → (⊤_ Scheme.{u} ⟶
+  let f : A × B → (⊤_ AlgebraicGeometry.Scheme.{u} ⟶
       pullback (constantSchemeOverIntegersObj A).hom
         (constantSchemeOverIntegersObj B).hom) := fun p ↦
     (lift (constantComponent A p.1) (constantComponent B p.2)).left
-  have (p : A × B) : IsOpenImmersion (f p) := component_pair_open p.1 p.2
+  have (p : A × B) : AlgebraicGeometry.IsOpenImmersion (f p) := component_pair_open p.1 p.2
   have hfst (p : A × B) : f p ≫ pullback.fst (constantSchemeOverIntegersObj A).hom
-      (constantSchemeOverIntegersObj B).hom = Sigma.ι (fun _ : A ↦ ⊤_ Scheme.{u}) p.1 :=
+      (constantSchemeOverIntegersObj B).hom = Sigma.ι (fun _ : A ↦ ⊤_ AlgebraicGeometry.Scheme.{u}) p.1 :=
     congrArg Over.Hom.left
       (CartesianMonoidalCategory.lift_fst (constantComponent A p.1) (constantComponent B p.2))
   have hsnd (p : A × B) : f p ≫ pullback.snd (constantSchemeOverIntegersObj A).hom
-      (constantSchemeOverIntegersObj B).hom = Sigma.ι (fun _ : B ↦ ⊤_ Scheme.{u}) p.2 :=
+      (constantSchemeOverIntegersObj B).hom = Sigma.ι (fun _ : B ↦ ⊤_ AlgebraicGeometry.Scheme.{u}) p.2 :=
     congrArg Over.Hom.left
       (CartesianMonoidalCategory.lift_snd (constantComponent A p.1) (constantComponent B p.2))
-  have hdesc : IsOpenImmersion (Sigma.desc f) := by
-    apply isOpenImmersion_sigmaDesc
+  have hdesc : AlgebraicGeometry.IsOpenImmersion (Sigma.desc f) := by
+    apply AlgebraicGeometry.isOpenImmersion_sigmaDesc
     intro p q hpq
     change Disjoint (Set.range (f p)) (Set.range (f q))
     rw [Set.disjoint_left]
@@ -173,42 +175,42 @@ lemma component_pair_iso {A B : Type v} [Small.{u} A] [Small.{u} B] :
       (constantSchemeOverIntegersObj B).hom) hxy
     have h₂ := congrArg (pullback.snd (constantSchemeOverIntegersObj A).hom
       (constantSchemeOverIntegersObj B).hom) hxy
-    simp only [← Scheme.Hom.comp_apply, hfst, hsnd] at h₁ h₂
-    exact Prod.ext (congrArg Sigma.fst ((sigmaι_eq_iff _ _ _ _ _).mp h₁)).symm
-      (congrArg Sigma.fst ((sigmaι_eq_iff _ _ _ _ _).mp h₂)).symm
-  have : IsOpenImmersion (Sigma.desc (f := fun _ : A × B ↦ ⊤_ Scheme.{u})
+    simp only [← AlgebraicGeometry.Scheme.Hom.comp_apply, hfst, hsnd] at h₁ h₂
+    exact Prod.ext (congrArg Sigma.fst ((AlgebraicGeometry.sigmaι_eq_iff _ _ _ _ _).mp h₁)).symm
+      (congrArg Sigma.fst ((AlgebraicGeometry.sigmaι_eq_iff _ _ _ _ _).mp h₂)).symm
+  have : AlgebraicGeometry.IsOpenImmersion (Sigma.desc (f := fun _ : A × B ↦ ⊤_ AlgebraicGeometry.Scheme.{u})
       fun p : A × B ↦ (lift (constantComponent A p.1) (constantComponent B p.2)).left) := hdesc
-  apply isIso_of_isOpenImmersion_of_opensRange_eq_top
+  apply AlgebraicGeometry.isIso_of_isOpenImmersion_of_opensRange_eq_top
   apply top_unique
   intro z _
-  let U := Scheme.Pullback.openCoverOfLeftRight
-    (sigmaOpenCover (fun _ : A ↦ ⊤_ Scheme.{u}))
-    (sigmaOpenCover (fun _ : B ↦ ⊤_ Scheme.{u}))
+  let U := AlgebraicGeometry.Scheme.Pullback.openCoverOfLeftRight
+    (AlgebraicGeometry.sigmaOpenCover (fun _ : A ↦ ⊤_ AlgebraicGeometry.Scheme.{u}))
+    (AlgebraicGeometry.sigmaOpenCover (fun _ : B ↦ ⊤_ AlgebraicGeometry.Scheme.{u}))
     (constantSchemeOverIntegersObj A).hom (constantSchemeOverIntegersObj B).hom
   obtain ⟨p, x, hx⟩ := U.exists_eq z
   change A × B at p
   have hfac : U.f p = terminal.from (U.X p) ≫ f p := by
-    rw [Scheme.Pullback.openCoverOfLeftRight_f
-      (sigmaOpenCover (fun _ : A ↦ ⊤_ Scheme.{u}))
-      (sigmaOpenCover (fun _ : B ↦ ⊤_ Scheme.{u}))
+    rw [AlgebraicGeometry.Scheme.Pullback.openCoverOfLeftRight_f
+      (AlgebraicGeometry.sigmaOpenCover (fun _ : A ↦ ⊤_ AlgebraicGeometry.Scheme.{u}))
+      (AlgebraicGeometry.sigmaOpenCover (fun _ : B ↦ ⊤_ AlgebraicGeometry.Scheme.{u}))
       (constantSchemeOverIntegersObj A).hom (constantSchemeOverIntegersObj B).hom p]
     apply pullback.hom_ext
     · exact (pullback.lift_fst _ _ _).trans
-        ((congrArg (fun t => t ≫ Sigma.ι (fun _ : A ↦ ⊤_ Scheme.{u}) p.1)
+        ((congrArg (fun t => t ≫ Sigma.ι (fun _ : A ↦ ⊤_ AlgebraicGeometry.Scheme.{u}) p.1)
             (terminal.hom_ext _ _)).trans
           ((Category.assoc _ _ _).trans
             (congrArg (fun t => terminal.from (U.X p) ≫ t) (hfst p))).symm)
     · exact (pullback.lift_snd _ _ _).trans
-        ((congrArg (fun t => t ≫ Sigma.ι (fun _ : B ↦ ⊤_ Scheme.{u}) p.2)
+        ((congrArg (fun t => t ≫ Sigma.ι (fun _ : B ↦ ⊤_ AlgebraicGeometry.Scheme.{u}) p.2)
             (terminal.hom_ext _ _)).trans
           ((Category.assoc _ _ _).trans
             (congrArg (fun t => terminal.from (U.X p) ≫ t) (hsnd p))).symm)
-  refine ⟨Sigma.ι (fun _ : A × B ↦ ⊤_ Scheme.{u}) p (terminal.from (U.X p) x), ?_⟩
-  change (Sigma.desc f) (Sigma.ι (fun _ : A × B ↦ ⊤_ Scheme.{u}) p
+  refine ⟨Sigma.ι (fun _ : A × B ↦ ⊤_ AlgebraicGeometry.Scheme.{u}) p (terminal.from (U.X p) x), ?_⟩
+  change (Sigma.desc f) (Sigma.ι (fun _ : A × B ↦ ⊤_ AlgebraicGeometry.Scheme.{u}) p
     (terminal.from (U.X p) x)) = z
-  rw [← Scheme.Hom.comp_apply (Sigma.ι (fun _ : A × B ↦ ⊤_ Scheme.{u}) p)
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply (Sigma.ι (fun _ : A × B ↦ ⊤_ AlgebraicGeometry.Scheme.{u}) p)
     (Sigma.desc f), Sigma.ι_comp_desc]
-  rw [hfac, Scheme.Hom.comp_apply] at hx
+  rw [hfac, AlgebraicGeometry.Scheme.Hom.comp_apply] at hx
   exact hx
 
 /-- The coproduct indexed by `A × B` is the product of the coproducts indexed by `A` and
@@ -217,7 +219,7 @@ def componentProductIso (A B : Type v) [Small.{u} A] [Small.{u} B] :
     constantSchemeOverIntegersObj (A × B) ≅
       constantSchemeOverIntegersObj A ⊗ constantSchemeOverIntegersObj B := by
   have := component_pair_iso.{u, v} (A := A) (B := B)
-  exact Over.isoMk (asIso (Sigma.desc (f := fun _ : A × B ↦ ⊤_ Scheme.{u}) fun p : A × B ↦
+  exact Over.isoMk (asIso (Sigma.desc (f := fun _ : A × B ↦ ⊤_ AlgebraicGeometry.Scheme.{u}) fun p : A × B ↦
     (lift (constantComponent A p.1) (constantComponent B p.2)).left))
     (Subsingleton.elim _ _)
 
@@ -232,7 +234,7 @@ lemma component_product_hom (A B : Type v) [Small.{u} A] [Small.{u} B] (a : A) (
 
 /-- Two morphisms out of a product of coproducts agree as soon as they agree on every pair of
 components. -/
-lemma pair_hom_ext {A B : Type v} [Small.{u} A] [Small.{u} B] {X : Over (⊤_ Scheme.{u})}
+lemma pair_hom_ext {A B : Type v} [Small.{u} A] [Small.{u} B] {X : Over (⊤_ AlgebraicGeometry.Scheme.{u})}
     (f g : constantSchemeOverIntegersObj A ⊗ constantSchemeOverIntegersObj B ⟶ X)
     (h : ∀ a b, lift (constantComponent A a) (constantComponent B b) ≫ f =
       lift (constantComponent A a) (constantComponent B b) ≫ g) : f = g := by
@@ -244,7 +246,7 @@ lemma pair_hom_ext {A B : Type v} [Small.{u} A] [Small.{u} B] {X : Over (⊤_ Sc
 /-- Two morphisms out of a triple product of coproducts agree as soon as they agree on every
 triple of components. -/
 lemma triple_hom_ext {A B C : Type v} [Small.{u} A] [Small.{u} B] [Small.{u} C]
-    {X : Over (⊤_ Scheme.{u})}
+    {X : Over (⊤_ AlgebraicGeometry.Scheme.{u})}
     (f g : (constantSchemeOverIntegersObj A ⊗ constantSchemeOverIntegersObj B) ⊗
       constantSchemeOverIntegersObj C ⟶ X)
     (h : ∀ a b c, lift (lift (constantComponent A a) (constantComponent B b))
@@ -350,13 +352,13 @@ instance constantSchemeOverIntegersGrpObj (G : Type v) [Small.{u} G] [Group G] :
 
 /-- The constant group scheme `G_S`, obtained by base-changing `G_{Spec ℤ}` to `S`. -/
 @[stacks 03YW "constant_group_scheme_construction", sga "3 VIII 1.0.3"]
-abbrev constantGroupScheme (G : Type v) [Small.{u} G] [Group G] (S : Scheme.{u}) :
+abbrev constantGroupScheme (G : Type v) [Small.{u} G] [Group G] (S : AlgebraicGeometry.Scheme.{u}) :
     Grp (Over S) :=
   (Over.pullback (terminal.from S)).mapGrp.obj ⟨constantSchemeOverIntegersObj G⟩
 
 /-- The group-valued functor sending a scheme `T` to the group of locally constant maps
 `T → G`. Its action on a morphism is precomposition. -/
-def locallyConstantMaps (G : Type v) [Group G] : Scheme.{u}ᵒᵖ ⥤ GrpCat.{max u v} where
+def locallyConstantMaps (G : Type v) [Group G] : AlgebraicGeometry.Scheme.{u}ᵒᵖ ⥤ GrpCat.{max u v} where
   obj T := GrpCat.of (LocallyConstant T.unop G)
   map f := GrpCat.ofHom (LocallyConstant.comapMonoidHom f.unop.base.hom)
   map_id T := by
@@ -368,8 +370,8 @@ def locallyConstantMaps (G : Type v) [Group G] : Scheme.{u}ᵒᵖ ⥤ GrpCat.{ma
 
 /-- The group-valued functor taking an `S`-scheme to its group of locally constant maps to
 `G`, with pullback of functions on morphisms. -/
-def locallyConstantMapsOver (G : Type v) [Group G] (S : Scheme.{u}) :
-    Functor (Over S)ᵒᵖ GrpCat.{max u v} where
+def locallyConstantMapsOver (G : Type v) [Group G] (S : AlgebraicGeometry.Scheme.{u}) :
+    CategoryTheory.Functor (Over S)ᵒᵖ GrpCat.{max u v} where
   obj T := GrpCat.of (LocallyConstant T.unop.left G)
   map f := GrpCat.ofHom
     (LocallyConstant.comapMonoidHom ⟨f.unop.left, f.unop.left.continuous⟩)
@@ -382,40 +384,40 @@ def locallyConstantMapsOver (G : Type v) [Group G] (S : Scheme.{u}) :
 
 /-- Locally constant maps, viewed on schemes over the terminal scheme. -/
 abbrev locallyConstantMapsOverIntegers (G : Type v) [Group G] :
-    (Over (⊤_ Scheme.{u}))ᵒᵖ ⥤ GrpCat.{max u v} :=
-  locallyConstantMapsOver G (⊤_ Scheme.{u})
+    (Over (⊤_ AlgebraicGeometry.Scheme.{u}))ᵒᵖ ⥤ GrpCat.{max u v} :=
+  locallyConstantMapsOver G (⊤_ AlgebraicGeometry.Scheme.{u})
 
 /-- The open subset of `T` on which a locally constant map takes the value `g`. -/
-def fiberOpen (G : Type v) [Group G] {T : Scheme.{u}} (f : LocallyConstant T G) (g : G) :
+def fiberOpen (G : Type v) [Group G] {T : AlgebraicGeometry.Scheme.{u}} (f : LocallyConstant T G) (g : G) :
     T.Opens :=
   ⟨{x | f x = g}, f.isLocallyConstant.isOpen_fiber g⟩
 
 /-- The open cover of `T` by the fibres of a locally constant map. -/
-def fiberCover (G : Type v) [Group G] {T : Scheme.{u}} (f : LocallyConstant T G) :
+def fiberCover (G : Type v) [Group G] {T : AlgebraicGeometry.Scheme.{u}} (f : LocallyConstant T G) :
     T.OpenCover where
   I₀ := G
   X g := fiberOpen G f g
   f g := (fiberOpen G f g).ι
   mem₀ := by
-    rw [Scheme.presieve₀_mem_precoverage_iff]
+    rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
     refine ⟨fun x ↦ ?_, inferInstance⟩
     exact ⟨f x, ⟨x, rfl⟩, rfl⟩
 
 /-- The locally constant map attached to a morphism into the coproduct, sending a point to the
 index of the component it lands in. -/
-def indexMap (G : Type v) [Small.{u} G] [Group G] {T : Scheme.{u}}
+def indexMap (G : Type v) [Small.{u} G] [Group G] {T : AlgebraicGeometry.Scheme.{u}}
     (f : T ⟶ constantSchemeOverIntegers G) : LocallyConstant T G where
-  toFun x := (sigmaOpenCover (fun _ : G ↦ (⊤_ Scheme.{u}))).idx (f x)
+  toFun x := (AlgebraicGeometry.sigmaOpenCover (fun _ : G ↦ (⊤_ AlgebraicGeometry.Scheme.{u}))).idx (f x)
   isLocallyConstant := by
     refine IsLocallyConstant.iff_isOpen_fiber.mpr (fun g ↦ ?_)
-    let 𝒰 := sigmaOpenCover (fun _ : G ↦ (⊤_ Scheme.{u}))
-    have : IsOpenImmersion (𝒰.f g) := 𝒰.map_prop g
+    let 𝒰 := AlgebraicGeometry.sigmaOpenCover (fun _ : G ↦ (⊤_ AlgebraicGeometry.Scheme.{u}))
+    have : AlgebraicGeometry.IsOpenImmersion (𝒰.f g) := 𝒰.map_prop g
     have heq (y : 𝒰.X g) : 𝒰.idx (𝒰.f g y) = g := by
       obtain ⟨z, hz⟩ := 𝒰.covers (𝒰.f g y)
-      have hh : Sigma.ι (fun _ : G ↦ (⊤_ Scheme.{u})) (𝒰.idx (𝒰.f g y)) z =
-          Sigma.ι (fun _ : G ↦ (⊤_ Scheme.{u})) g y := by
-        convert hz using 1 <;> simp only [𝒰, sigmaOpenCover_f] <;> rfl
-      exact congrArg Sigma.fst ((sigmaι_eq_iff (fun _ : G ↦ (⊤_ Scheme.{u})) _ _ _ _).mp hh)
+      have hh : Sigma.ι (fun _ : G ↦ (⊤_ AlgebraicGeometry.Scheme.{u})) (𝒰.idx (𝒰.f g y)) z =
+          Sigma.ι (fun _ : G ↦ (⊤_ AlgebraicGeometry.Scheme.{u})) g y := by
+        convert hz using 1 <;> simp only [𝒰, AlgebraicGeometry.sigmaOpenCover_f] <;> rfl
+      exact congrArg Sigma.fst ((AlgebraicGeometry.sigmaι_eq_iff (fun _ : G ↦ (⊤_ AlgebraicGeometry.Scheme.{u})) _ _ _ _).mp hh)
     have hU : {y : constantSchemeOverIntegers G | 𝒰.idx y = g} = (𝒰.f g).opensRange := by
       ext y
       constructor
@@ -432,13 +434,13 @@ namespace ConstantGroupScheme
 
 /-- On the fibre where a locally constant map takes the value `g`, the gluing datum is the
 inclusion of the component indexed by `g`. -/
-def fiberι (G : Type v) [Small.{u} G] [Group G] {T : Scheme.{u}}
+def fiberι (G : Type v) [Small.{u} G] [Group G] {T : AlgebraicGeometry.Scheme.{u}}
     (f : LocallyConstant T G) (g : G) :
     (fiberCover G f).X g ⟶ constantSchemeOverIntegers G :=
-  terminal.from _ ≫ Sigma.ι (fun _ : G ↦ (⊤_ Scheme.{u})) g
+  terminal.from _ ≫ Sigma.ι (fun _ : G ↦ (⊤_ AlgebraicGeometry.Scheme.{u})) g
 
 /-- The morphisms `fiberι G f` agree on the overlaps of the open cover `fiberCover G f`. -/
-lemma fiberι_compat (G : Type v) [Small.{u} G] [Group G] {T : Scheme.{u}}
+lemma fiberι_compat (G : Type v) [Small.{u} G] [Group G] {T : AlgebraicGeometry.Scheme.{u}}
     (f : LocallyConstant T G) (g h : G) :
     pullback.fst ((fiberCover G f).f g) ((fiberCover G f).f h) ≫ fiberι G f g =
       pullback.snd _ _ ≫ fiberι G f h := by
@@ -446,8 +448,8 @@ lemma fiberι_compat (G : Type v) [Small.{u} G] [Group G] {T : Scheme.{u}}
   by_cases e : g = h
   · subst h
     simpa only [fiberι, Category.assoc] using congrArg
-      (fun q : pullback (𝒰.f g) (𝒰.f g) ⟶ (⊤_ Scheme.{u}) ↦
-        q ≫ Sigma.ι (fun _ : G ↦ (⊤_ Scheme.{u})) g)
+      (fun q : pullback (𝒰.f g) (𝒰.f g) ⟶ (⊤_ AlgebraicGeometry.Scheme.{u}) ↦
+        q ≫ Sigma.ι (fun _ : G ↦ (⊤_ AlgebraicGeometry.Scheme.{u})) g)
       (Subsingleton.elim
         (pullback.fst (𝒰.f g) (𝒰.f g) ≫ terminal.from _)
         (pullback.snd (𝒰.f g) (𝒰.f g) ≫ terminal.from _))
@@ -463,53 +465,53 @@ lemma fiberι_compat (G : Type v) [Small.{u} G] [Group G] {T : Scheme.{u}}
       have hh : f ((𝒰.f h) ((pullback.snd (𝒰.f g) (𝒰.f h)) x)) = h :=
         ((pullback.snd (𝒰.f g) (𝒰.f h)) x).property
       exact hg.symm.trans ((congrArg f hx).trans hh)
-    exact (isInitialOfIsEmpty (X := pullback (𝒰.f g) (𝒰.f h))).hom_ext _ _
+    exact (AlgebraicGeometry.isInitialOfIsEmpty (X := pullback (𝒰.f g) (𝒰.f h))).hom_ext _ _
 
 end ConstantGroupScheme
 
 /-- The morphism into the coproduct attached to a locally constant map, obtained by gluing the
 component inclusions over the fibres. -/
-def ofIndexMap (G : Type v) [Small.{u} G] [Group G] {T : Scheme.{u}}
+def ofIndexMap (G : Type v) [Small.{u} G] [Group G] {T : AlgebraicGeometry.Scheme.{u}}
     (f : LocallyConstant T G) : T ⟶ constantSchemeOverIntegers G :=
   (fiberCover G f).glueMorphisms (ConstantGroupScheme.fiberι G f)
     (ConstantGroupScheme.fiberι_compat G f)
 
 /-- Every point of the component indexed by `g` has index `g`. -/
-lemma indexMap_component (G : Type v) [Small.{u} G] [Group G] (g : G) (x : (⊤_ Scheme.{u})) :
-    indexMap G (Sigma.ι (fun _ : G ↦ (⊤_ Scheme.{u})) g) x = g := by
-  let 𝒰 := sigmaOpenCover (fun _ : G ↦ (⊤_ Scheme.{u}))
-  change 𝒰.idx ((Sigma.ι (fun _ : G ↦ (⊤_ Scheme.{u})) g) x) = g
-  obtain ⟨z, hz⟩ := 𝒰.covers ((Sigma.ι (fun _ : G ↦ (⊤_ Scheme.{u})) g) x)
-  have hh : Sigma.ι (fun _ : G ↦ (⊤_ Scheme.{u}))
-      (𝒰.idx ((Sigma.ι (fun _ : G ↦ (⊤_ Scheme.{u})) g) x)) z =
-      Sigma.ι (fun _ : G ↦ (⊤_ Scheme.{u})) g x := by
+lemma indexMap_component (G : Type v) [Small.{u} G] [Group G] (g : G) (x : (⊤_ AlgebraicGeometry.Scheme.{u})) :
+    indexMap G (Sigma.ι (fun _ : G ↦ (⊤_ AlgebraicGeometry.Scheme.{u})) g) x = g := by
+  let 𝒰 := AlgebraicGeometry.sigmaOpenCover (fun _ : G ↦ (⊤_ AlgebraicGeometry.Scheme.{u}))
+  change 𝒰.idx ((Sigma.ι (fun _ : G ↦ (⊤_ AlgebraicGeometry.Scheme.{u})) g) x) = g
+  obtain ⟨z, hz⟩ := 𝒰.covers ((Sigma.ι (fun _ : G ↦ (⊤_ AlgebraicGeometry.Scheme.{u})) g) x)
+  have hh : Sigma.ι (fun _ : G ↦ (⊤_ AlgebraicGeometry.Scheme.{u}))
+      (𝒰.idx ((Sigma.ι (fun _ : G ↦ (⊤_ AlgebraicGeometry.Scheme.{u})) g) x)) z =
+      Sigma.ι (fun _ : G ↦ (⊤_ AlgebraicGeometry.Scheme.{u})) g x := by
     convert hz using 1
     rfl
-  exact congrArg Sigma.fst ((sigmaι_eq_iff (fun _ : G ↦ (⊤_ Scheme.{u})) _ _ _ _).mp hh)
+  exact congrArg Sigma.fst ((AlgebraicGeometry.sigmaι_eq_iff (fun _ : G ↦ (⊤_ AlgebraicGeometry.Scheme.{u})) _ _ _ _).mp hh)
 
 /-- The locally constant map attached to `ofIndexMap G f` is `f`. -/
-lemma indexMap_ofIndexMap (G : Type v) [Small.{u} G] [Group G] {T : Scheme.{u}}
+lemma indexMap_ofIndexMap (G : Type v) [Small.{u} G] [Group G] {T : AlgebraicGeometry.Scheme.{u}}
     (f : LocallyConstant T G) : indexMap G (ofIndexMap G f) = f := by
   ext x
   let 𝒰 := fiberCover G f
   obtain ⟨g, y, rfl⟩ := 𝒰.exists_eq x
   have hcomp : 𝒰.f g ≫ ofIndexMap G f =
-      terminal.from _ ≫ Sigma.ι (fun _ : G ↦ (⊤_ Scheme.{u})) g :=
+      terminal.from _ ≫ Sigma.ι (fun _ : G ↦ (⊤_ AlgebraicGeometry.Scheme.{u})) g :=
     𝒰.ι_glueMorphisms (ConstantGroupScheme.fiberι G f)
       (ConstantGroupScheme.fiberι_compat G f) g
   rw [show f ((𝒰.f g) y) = g from y.property]
-  change (sigmaOpenCover (fun _ : G ↦ (⊤_ Scheme.{u}))).idx
+  change (AlgebraicGeometry.sigmaOpenCover (fun _ : G ↦ (⊤_ AlgebraicGeometry.Scheme.{u}))).idx
     ((ofIndexMap G f) ((𝒰.f g) y)) = g
-  rw [← Scheme.Hom.comp_apply, hcomp, Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hcomp, AlgebraicGeometry.Scheme.Hom.comp_apply]
   exact indexMap_component G g _
 
 /-- A point `x` has index `g` under `F` if and only if `F x` lies in the component indexed
 by `g`. -/
-lemma indexMap_eq_iff_mem_range (G : Type v) [Small.{u} G] [Group G] {T : Scheme.{u}}
+lemma indexMap_eq_iff_mem_range (G : Type v) [Small.{u} G] [Group G] {T : AlgebraicGeometry.Scheme.{u}}
     (F : T ⟶ constantSchemeOverIntegers G) (g : G) (x : T) :
-    indexMap G F x = g ↔ F x ∈ (Sigma.ι (fun _ : G ↦ (⊤_ Scheme.{u})) g).opensRange := by
-  let 𝒰 := sigmaOpenCover (fun _ : G ↦ (⊤_ Scheme.{u}))
-  change 𝒰.idx (F x) = g ↔ F x ∈ (Sigma.ι (fun _ : G ↦ (⊤_ Scheme.{u})) g).opensRange
+    indexMap G F x = g ↔ F x ∈ (Sigma.ι (fun _ : G ↦ (⊤_ AlgebraicGeometry.Scheme.{u})) g).opensRange := by
+  let 𝒰 := AlgebraicGeometry.sigmaOpenCover (fun _ : G ↦ (⊤_ AlgebraicGeometry.Scheme.{u}))
+  change 𝒰.idx (F x) = g ↔ F x ∈ (Sigma.ι (fun _ : G ↦ (⊤_ AlgebraicGeometry.Scheme.{u})) g).opensRange
   constructor
   · rintro rfl
     obtain ⟨z, hz⟩ := 𝒰.covers (F x)
@@ -521,22 +523,22 @@ lemma indexMap_eq_iff_mem_range (G : Type v) [Small.{u} G] [Group G] {T : Scheme
     exact indexMap_component G g z
 
 /-- The morphism glued from the locally constant map `indexMap G F` is `F`. -/
-lemma ofIndexMap_indexMap (G : Type v) [Small.{u} G] [Group G] {T : Scheme.{u}}
+lemma ofIndexMap_indexMap (G : Type v) [Small.{u} G] [Group G] {T : AlgebraicGeometry.Scheme.{u}}
     (F : T ⟶ constantSchemeOverIntegers G) : ofIndexMap G (indexMap G F) = F := by
   let f := indexMap G F
   let 𝒰 := fiberCover G f
   apply 𝒰.hom_ext
   intro g
   have hR : Set.range (𝒰.f g ≫ F) ⊆
-      (Sigma.ι (fun _ : G ↦ (⊤_ Scheme.{u})) g).opensRange := by
+      (Sigma.ι (fun _ : G ↦ (⊤_ AlgebraicGeometry.Scheme.{u})) g).opensRange := by
     rintro y ⟨x, rfl⟩
     exact (indexMap_eq_iff_mem_range G F g ((𝒰.f g) x)).mp x.property
-  let ψ := IsOpenImmersion.lift
-    (Sigma.ι (fun _ : G ↦ (⊤_ Scheme.{u})) g) (𝒰.f g ≫ F) hR
+  let ψ := AlgebraicGeometry.IsOpenImmersion.lift
+    (Sigma.ι (fun _ : G ↦ (⊤_ AlgebraicGeometry.Scheme.{u})) g) (𝒰.f g ≫ F) hR
   have hF : 𝒰.f g ≫ F = ConstantGroupScheme.fiberι G f g := by
     calc
-      _ = ψ ≫ Sigma.ι (fun _ : G ↦ (⊤_ Scheme.{u})) g :=
-        (IsOpenImmersion.lift_fac _ _ hR).symm
+      _ = ψ ≫ Sigma.ι (fun _ : G ↦ (⊤_ AlgebraicGeometry.Scheme.{u})) g :=
+        (AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ hR).symm
       _ = ConstantGroupScheme.fiberι G f g := by
         dsimp only [ConstantGroupScheme.fiberι]
         congr 1
@@ -572,7 +574,7 @@ def inducedGroupStructure (G : Type v) [Small.{u} G] [Group G] :
 to the constant map with value `g`. -/
 lemma overRepresentableBy_component (G : Type v) [Small.{u} G] [Group G] (g : G) :
     (overRepresentableBy G).homEquiv (constantComponent G g) =
-      LocallyConstant.const (⊤_ Scheme.{u}) g := by
+      LocallyConstant.const (⊤_ AlgebraicGeometry.Scheme.{u}) g := by
   change indexMap G (constantComponent G g).left = _
   ext x
   exact indexMap_component G g x
@@ -580,7 +582,7 @@ lemma overRepresentableBy_component (G : Type v) [Small.{u} G] [Group G] (g : G)
 /-- Under `overRepresentableBy G`, the product of two points for `inducedGroupStructure G`
 corresponds to the pointwise product of the associated locally constant maps. -/
 lemma overRepresentableBy_homEquiv_mul (G : Type v) [Small.{u} G] [Group G]
-    {T : Over (⊤_ Scheme.{u})}
+    {T : Over (⊤_ AlgebraicGeometry.Scheme.{u})}
     (f g : T ⟶ constantSchemeOverIntegersObj G) :
     (overRepresentableBy G).homEquiv (lift f g ≫ (inducedGroupStructure G).toMonObj.mul) =
       (overRepresentableBy G).homEquiv f * (overRepresentableBy G).homEquiv g := by
@@ -623,16 +625,16 @@ lemma inducedGroupStructure_eq_constant (G : Type v) [Small.{u} G] [Group G] :
   apply (overRepresentableBy G).homEquiv.injective
   rw [overRepresentableBy_homEquiv_mul]
   simp only [overRepresentableBy_component]
-  change (LocallyConstant.const (⊤_ Scheme.{u}) g *
-      LocallyConstant.const (⊤_ Scheme.{u}) h) =
-    LocallyConstant.const (⊤_ Scheme.{u}) (g * h)
+  change (LocallyConstant.const (⊤_ AlgebraicGeometry.Scheme.{u}) g *
+      LocallyConstant.const (⊤_ AlgebraicGeometry.Scheme.{u}) h) =
+    LocallyConstant.const (⊤_ AlgebraicGeometry.Scheme.{u}) (g * h)
   ext x
   rfl
 
 /-- The group-valued functor-of-points isomorphism for the coproduct over the terminal
 scheme. -/
 def actualPointsIso (G : Type v) [Small.{u} G] [Group G] :
-    (yonedaGrp.obj (⟨constantSchemeOverIntegersObj G⟩ : Grp (Over (⊤_ Scheme.{u}))) ⋙
+    (yonedaGrp.obj (⟨constantSchemeOverIntegersObj G⟩ : Grp (Over (⊤_ AlgebraicGeometry.Scheme.{u}))) ⋙
       GrpCat.uliftFunctor.{v}) ≅ locallyConstantMapsOverIntegers G := by
   let X := constantSchemeOverIntegersObj G
   letI : GrpObj X := constantSchemeOverIntegersGrpObj G
@@ -663,7 +665,7 @@ over `Spec ℤ`. -/
   sga "3 VIII 1.3" "special case",
   sga "3 VIII 1.4" "special case"]
 def constantSchemeOverIntegersPointsIsoLocallyConstantMaps (G : Type v) [Small.{u} G] [Group G] :
-    (yonedaGrp.obj (⟨constantSchemeOverIntegersObj G⟩ : Grp (Over (⊤_ Scheme.{u}))) ⋙
+    (yonedaGrp.obj (⟨constantSchemeOverIntegersObj G⟩ : Grp (Over (⊤_ AlgebraicGeometry.Scheme.{u}))) ⋙
       GrpCat.uliftFunctor.{v}) ≅ locallyConstantMapsOverIntegers G :=
   actualPointsIso G
 
@@ -673,9 +675,9 @@ constant function with value `g`. -/
 theorem constantSchemeOverIntegersPointsIsoLocallyConstantMaps_component
     (G : Type v) [Small.{u} G] [Group G] (g : G) :
     ((constantSchemeOverIntegersPointsIsoLocallyConstantMaps G).hom.app
-      (Opposite.op (Over.mk (𝟙 (⊤_ Scheme.{u})))))
-        (ULift.up (constantComponent G g)) = LocallyConstant.const (⊤_ Scheme.{u}) g := by
-  change (actualPointsIso G).hom.app (Opposite.op (Over.mk (𝟙 (⊤_ Scheme.{u}))))
+      (Opposite.op (Over.mk (𝟙 (⊤_ AlgebraicGeometry.Scheme.{u})))))
+        (ULift.up (constantComponent G g)) = LocallyConstant.const (⊤_ AlgebraicGeometry.Scheme.{u}) g := by
+  change (actualPointsIso G).hom.app (Opposite.op (Over.mk (𝟙 (⊤_ AlgebraicGeometry.Scheme.{u}))))
       (ULift.up (constantComponent G g)) = _
   exact overRepresentableBy_component G g
 
@@ -699,18 +701,18 @@ theorem locallyConstantMaps_representableBy_constantSchemeOverIntegers
 
 /-- The pullback adjunction identifies maps into the base changed constant scheme. -/
 private def baseChangeHomEquiv (G : Type v) [Small.{u} G] [Group G]
-    (S : Scheme.{u}) (T : Over S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (T : Over S) :
     (T ⟶ (constantGroupScheme G S).X) ≃
       ((Over.map (terminal.from S)).obj T ⟶ constantSchemeOverIntegersObj G) :=
   ((Over.mapPullbackAdj (terminal.from S)).homEquiv T
     (constantSchemeOverIntegersObj G)).symm
 
 private lemma baseChangeHomEquiv_left (G : Type v) [Small.{u} G] [Group G]
-    (S : Scheme.{u}) (T : Over S) (f : T ⟶ (constantGroupScheme G S).X) :
+    (S : AlgebraicGeometry.Scheme.{u}) (T : Over S) (f : T ⟶ (constantGroupScheme G S).X) :
     (baseChangeHomEquiv G S T f).left = f.left ≫ pullback.fst _ _ := rfl
 
 private lemma baseChangeHomEquiv_mul (G : Type v) [Small.{u} G] [Group G]
-    (S : Scheme.{u}) (T : Over S) (f g : T ⟶ (constantGroupScheme G S).X) :
+    (S : AlgebraicGeometry.Scheme.{u}) (T : Over S) (f g : T ⟶ (constantGroupScheme G S).X) :
     baseChangeHomEquiv G S T (f * g) =
       baseChangeHomEquiv G S T f * baseChangeHomEquiv G S T g := by
   let A := constantSchemeOverIntegersObj G
@@ -758,7 +760,7 @@ private lemma baseChangeHomEquiv_mul (G : Type v) [Small.{u} G] [Group G]
 
 /-- The underlying bijection of points obtained from representability and base change. -/
 @[sga "3 I 4.1" "special case"]
-private def constantPointsSetEquiv (G : Type v) [Small.{u} G] [Group G] (S : Scheme.{u})
+private def constantPointsSetEquiv (G : Type v) [Small.{u} G] [Group G] (S : AlgebraicGeometry.Scheme.{u})
     (T : Over S) :
     ULift.{v} (T ⟶ (constantGroupScheme G S).X) ≃ LocallyConstant T.left G :=
   (Equiv.ulift.trans (baseChangeHomEquiv G S T)).trans
@@ -767,7 +769,7 @@ private def constantPointsSetEquiv (G : Type v) [Small.{u} G] [Group G] (S : Sch
         ((constantSchemeOverIntegersPointsIsoLocallyConstantMaps G).app
           (Opposite.op ((Over.map (terminal.from S)).obj T)))).toEquiv))
 
-private lemma constantPointsSetEquiv_mul (G : Type v) [Small.{u} G] [Group G] (S : Scheme.{u})
+private lemma constantPointsSetEquiv_mul (G : Type v) [Small.{u} G] [Group G] (S : AlgebraicGeometry.Scheme.{u})
     (T : Over S) (x y : ULift.{v} (T ⟶ (constantGroupScheme G S).X)) :
     constantPointsSetEquiv G S T (x * y) =
       constantPointsSetEquiv G S T x * constantPointsSetEquiv G S T y := by
@@ -781,7 +783,7 @@ private lemma constantPointsSetEquiv_mul (G : Type v) [Small.{u} G] [Group G] (S
   exact e.map_mul (ULift.up (baseChangeHomEquiv G S T x.down))
     (ULift.up (baseChangeHomEquiv G S T y.down))
 
-private def constantPointsMulEquiv (G : Type v) [Small.{u} G] [Group G] (S : Scheme.{u})
+private def constantPointsMulEquiv (G : Type v) [Small.{u} G] [Group G] (S : AlgebraicGeometry.Scheme.{u})
     (T : Over S) :
     ULift.{v} (T ⟶ (constantGroupScheme G S).X) ≃* LocallyConstant T.left G where
   toEquiv := constantPointsSetEquiv G S T
@@ -789,7 +791,7 @@ private def constantPointsMulEquiv (G : Type v) [Small.{u} G] [Group G] (S : Sch
 
 @[sga "3 I 4.1" "special case"]
 private lemma constantPointsSetEquiv_naturality (G : Type v) [Small.{u} G] [Group G]
-    (S : Scheme.{u}) {T T' : Over S} (f : T' ⟶ T)
+    (S : AlgebraicGeometry.Scheme.{u}) {T T' : Over S} (f : T' ⟶ T)
     (x : ULift.{v} (T ⟶ (constantGroupScheme G S).X)) :
     constantPointsSetEquiv G S T' ⟨f ≫ x.down⟩ =
       ((locallyConstantMaps G).map f.left.op).hom (constantPointsSetEquiv G S T x) := by
@@ -797,7 +799,7 @@ private lemma constantPointsSetEquiv_naturality (G : Type v) [Small.{u} G] [Grou
   let U' := (Over.map (terminal.from S)).obj T'
   let fbar := (Over.map (terminal.from S)).map f
   let R := constantSchemeOverIntegersPointsIsoLocallyConstantMaps G
-  let ρ (V : Over (⊤_ Scheme.{u})) :=
+  let ρ (V : Over (⊤_ AlgebraicGeometry.Scheme.{u})) :=
     (CategoryTheory.Iso.groupIsoToMulEquiv (R.app (Opposite.op V))).toEquiv
   have hadj := (Over.mapPullbackAdj (terminal.from S)).homEquiv_naturality_left_symm f x.down
   change baseChangeHomEquiv G S T' (f ≫ x.down) =
@@ -817,7 +819,7 @@ multiplication is pointwise multiplication of functions. -/
   sga "3 VIII 1.3" "partial",
   sga "3 VIII 1.4" "partial"]
 def constantGroupSchemePointsIsoLocallyConstantMaps (G : Type v) [Small.{u} G] [Group G]
-    (S : Scheme.{u}) :
+    (S : AlgebraicGeometry.Scheme.{u}) :
     (yonedaGrp.obj (constantGroupScheme G S) ⋙ GrpCat.uliftFunctor.{v}) ≅
       locallyConstantMapsOver G S :=
   Classical.choice (by
@@ -828,3 +830,4 @@ def constantGroupSchemePointsIsoLocallyConstantMaps (G : Type v) [Small.{u} G] [
     exact constantPointsSetEquiv_naturality G S f.unop x)
 
 end AlgebraicGeometry
+end Stacks

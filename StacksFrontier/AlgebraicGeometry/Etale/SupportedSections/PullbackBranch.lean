@@ -21,38 +21,40 @@ restricted section, and the separation and gluing of sections over a jointly sur
 family of étale maps in the small étale site.
 -/
 
+namespace Stacks
 public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- In the pullback of a closed immersion along an étale morphism, a section
 whose composite is also a closed immersion selects an open-and-closed branch. -/
-private theorem pullback_section_range_isClopen {X Y Z : Scheme.{u}}
-    (f : X ⟶ Y) (g : Z ⟶ Y) [Etale f] [IsClosedImmersion g]
-    (i : Z ⟶ X) (h : i ≫ f = g) [IsClosedImmersion i] :
+private theorem pullback_section_range_isClopen {X Y Z : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) (g : Z ⟶ Y) [AlgebraicGeometry.Etale f] [AlgebraicGeometry.IsClosedImmersion g]
+    (i : Z ⟶ X) (h : i ≫ f = g) [AlgebraicGeometry.IsClosedImmersion i] :
     IsClopen (Set.range
       (pullback.lift i (𝟙 Z) (by simpa [h])).base) := by
   let j : Z ⟶ pullback f g := pullback.lift i (𝟙 Z) (by simp [h])
   have hjf : j ≫ pullback.fst f g = i := pullback.lift_fst _ _ _
   have hjs : j ≫ pullback.snd f g = 𝟙 Z := pullback.lift_snd _ _ _
-  have hopen : IsOpenImmersion j := AlgebraicGeometry.Unramified.section_isOpenImmersion
+  have hopen : AlgebraicGeometry.IsOpenImmersion j := AlgebraicGeometry.Unramified.section_isOpenImmersion
     (pullback.snd f g) j hjs
-  have hclosed : IsClosedImmersion j := by
-    have : IsClosedImmersion (j ≫ pullback.fst f g) := by
+  have hclosed : AlgebraicGeometry.IsClosedImmersion j := by
+    have : AlgebraicGeometry.IsClosedImmersion (j ≫ pullback.fst f g) := by
       rw [hjf]
       infer_instance
-    exact IsClosedImmersion.of_comp j (pullback.fst f g)
+    exact AlgebraicGeometry.IsClosedImmersion.of_comp j (pullback.fst f g)
   exact ⟨hclosed.isClosedEmbedding.isClosed_range, hopen.isOpen_range⟩
 
 /-- The other part of the inverse image of a closed support is closed in the
 étale source. -/
-private theorem pullback_extra_branch_isClosed {X Y Z : Scheme.{u}}
-    (f : X ⟶ Y) (g : Z ⟶ Y) [Etale f] [IsClosedImmersion g]
-    (i : Z ⟶ X) (h : i ≫ f = g) [IsClosedImmersion i] :
+private theorem pullback_extra_branch_isClosed {X Y Z : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) (g : Z ⟶ Y) [AlgebraicGeometry.Etale f] [AlgebraicGeometry.IsClosedImmersion g]
+    (i : Z ⟶ X) (h : i ≫ f = g) [AlgebraicGeometry.IsClosedImmersion i] :
     IsClosed (Set.range (pullback.fst f g).base \ Set.range i.base) := by
   let j : Z ⟶ pullback f g := pullback.lift i (𝟙 Z) (by simp [h])
   have hjf : j ≫ pullback.fst f g = i := pullback.lift_fst _ _ _
@@ -75,15 +77,15 @@ private theorem pullback_extra_branch_isClosed {X Y Z : Scheme.{u}}
       intro hx
       rw [← hrange] at hx
       obtain ⟨z, hz, hzy⟩ := hx
-      exact hy ((IsClosedImmersion.isClosedEmbedding (pullback.fst f g)).injective hzy ▸ hz)
+      exact hy ((AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding (pullback.fst f g)).injective hzy ▸ hz)
   rw [hdiff]
-  exact (IsClosedImmersion.isClosedEmbedding (pullback.fst f g)).isClosedMap
+  exact (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding (pullback.fst f g)).isClosedMap
     _ hclopen.2.isClosed_compl
 
 /-- Restricting a section along an arrow of the small étale site shrinks its support into the
 inverse image of the original support. -/
 public theorem supportSection_restrict_subset_preimage
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
     (U U' : SmallEtale B S hS) (f : U' ⟶ U) (s : F.obj.obj (op U)) :
     supportSection B S hS F U'
@@ -107,8 +109,8 @@ public theorem supportSection_restrict_subset_preimage
     let j := openObjectι B S hS U' W
     have hjmap : (SmallEtale.toScheme B S hS).map j = W.ι :=
       openObjectι_map B S hS U' W
-    have : IsOpenImmersion ((SmallEtale.toScheme B S hS).map j) :=
-      hjmap ▸ (inferInstance : IsOpenImmersion W.ι)
+    have : AlgebraicGeometry.IsOpenImmersion ((SmallEtale.toScheme B S hS).map j) :=
+      hjmap ▸ (inferInstance : AlgebraicGeometry.IsOpenImmersion W.ι)
     have hjrange : Set.range ((SmallEtale.toScheme B S hS).map j).base = W :=
       openObjectι_range B S hS U' W
     have hcompImage : Set.range (((SmallEtale.toScheme B S hS).map (j ≫ f)).base) ⊆
@@ -159,23 +161,23 @@ private theorem presieve_map_injective_of_injective_obj
   exact propext ⟨key h, key h.symm⟩
 
 private theorem smallEtale_cover_of_jointlySurjective_etale
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : SmallEtale B S hS} {I : Type (u + 1)}
     (Y : I → SmallEtale B S hS) (f : ∀ i, Y i ⟶ X)
     (hcover : ∀ x : ((SmallEtale.toScheme B S hS).obj X),
       ∃ i y, ((SmallEtale.toScheme B S hS).map (f i)).base y = x)
-    (hetale : ∀ i, Etale ((SmallEtale.toScheme B S hS).map (f i))) :
+    (hetale : ∀ i, AlgebraicGeometry.Etale ((SmallEtale.toScheme B S hS).map (f i))) :
     Sieve.generate (Presieve.ofArrows Y f) ∈
       SmallEtale.topology B S hS X := by
   let E : PreZeroHypercover X := ⟨I, Y, f⟩
   let H₀ := SmallEtale.inclusion B S hS ⋙ Over.forget (B.obj S hS)
-  let H : SmallEtale B S hS ⥤ Scheme.{u} :=
+  let H : SmallEtale B S hS ⥤ AlgebraicGeometry.Scheme.{u} :=
     SmallEtale.inclusion B S hS ⋙ Over.forget (B.obj S hS) ⋙ B.inclusion
   have hscheme : (E.map H).presieve₀ ∈
-      Scheme.etalePrecoverage (H.obj X) := by
-    change Presieve.ofArrows _ _ ∈ Scheme.precoverage (fun _ _ f => Etale f) (H.obj X)
-    rw [Scheme.ofArrows_mem_precoverage_iff
-      (P := fun _ _ f => Etale f)]
+      AlgebraicGeometry.Scheme.etalePrecoverage (H.obj X) := by
+    change Presieve.ofArrows _ _ ∈ AlgebraicGeometry.Scheme.precoverage (fun _ _ f => AlgebraicGeometry.Etale f) (H.obj X)
+    rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
+      (P := fun _ _ f => AlgebraicGeometry.Etale f)]
     exact ⟨hcover, hetale⟩
   let ECover : Covering.{u + 1, u, u + 1} B.Scheme :=
     ⟨(Over.forget (B.obj S hS)).obj ((SmallEtale.inclusion B S hS).obj X), E.map H₀⟩
@@ -185,13 +187,13 @@ private theorem smallEtale_cover_of_jointlySurjective_etale
   obtain ⟨hXV, hcomb⟩ := hcomb
   cases hXV
   have hVmem : (Vfamily.map B.inclusion).presieve₀ ∈
-      Scheme.etalePrecoverage (B.inclusion.obj (H₀.obj X)) := hV.1
-  have hVEtale (i : Vfamily.I₀) : Etale (B.inclusion.map (Vfamily.f i)) :=
-    ((Scheme.ofArrows_mem_precoverage_iff (P := fun _ _ f => Etale f)).mp hVmem).2 i
+      AlgebraicGeometry.Scheme.etalePrecoverage (B.inclusion.obj (H₀.obj X)) := hV.1
+  have hVEtale (i : Vfamily.I₀) : AlgebraicGeometry.Etale (B.inclusion.map (Vfamily.f i)) :=
+    ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := fun _ _ f => AlgebraicGeometry.Etale f)).mp hVmem).2 i
   let E' : PreZeroHypercover X :=
       ⟨Vfamily.I₀,
       fun i => ⟨Over.mk (Vfamily.f i ≫ X.obj.hom), by
-        change Etale (B.inclusion.map (Vfamily.f i ≫ X.obj.hom))
+        change AlgebraicGeometry.Etale (B.inclusion.map (Vfamily.f i ≫ X.obj.hom))
         rw [Functor.map_comp]
         let := hVEtale i
         let := X.property
@@ -226,7 +228,7 @@ private theorem smallEtale_cover_of_jointlySurjective_etale
       ext <;> rfl
     have hbase : (E'.map H₀).presieve₀ = (E.map H₀).presieve₀ := by
       rw [hE'map]
-      exact (PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb).symm
+      exact (CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb).symm
     simpa [H₀, Functor.comp_map, PreZeroHypercover.presieve₀_map,
       Presieve.map_ofArrows] using
       congrArg (fun R : Presieve (H₀.obj X) => R.map B.inclusion) hbase
@@ -242,13 +244,13 @@ private theorem smallEtale_cover_of_jointlySurjective_etale
   simpa [E, PreZeroHypercover.presieve₀] using hgen
 
 private theorem section_eq_of_restrict_eq_on_cover
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
     {U : SmallEtale B S hS} {I : Type (u + 1)}
     (V : I → SmallEtale B S hS) (g : ∀ i, V i ⟶ U)
     (hcover : ∀ x : ((SmallEtale.toScheme B S hS).obj U),
       ∃ i y, ((SmallEtale.toScheme B S hS).map (g i)).base y = x)
-    (hetale : ∀ i, Etale ((SmallEtale.toScheme B S hS).map (g i)))
+    (hetale : ∀ i, AlgebraicGeometry.Etale ((SmallEtale.toScheme B S hS).map (g i)))
     (s t : F.obj.obj (op U))
     (hrestr : ∀ i, F.obj.map (g i).op s = F.obj.map (g i).op t) : s = t := by
   let E := AddCommGrpCat.of (FreeAddCommGroup (ULift.{0, v} PUnit))
@@ -271,7 +273,7 @@ private theorem section_eq_of_restrict_eq_on_cover
   simpa only [FreeAddCommGroup.lift_apply_of] using hgen
 
 private theorem section_exists_of_compatible_cover
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
     {U : SmallEtale B S hS} {I : Type (u + 1)}
     (V : I → SmallEtale B S hS) (g : ∀ i, V i ⟶ U)
@@ -307,7 +309,7 @@ private theorem section_exists_of_compatible_cover
   rwa [FreeAddCommGroup.lift_apply_of] at hki
 
 private theorem section_restrict_zero_of_disjoint_support
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
     (U V : SmallEtale B S hS) (f : V ⟶ U) (s : F.obj.obj (op U))
     (hdisj : Disjoint (Set.range ((SmallEtale.toScheme B S hS).map f).base)
@@ -320,23 +322,23 @@ private theorem section_restrict_zero_of_disjoint_support
     exact Set.disjoint_left.mp hdisj hx hs
   simpa [supportSection] using hnot
 
-private theorem pullback_extra_branch_isClosed_in_source {X Y Z : Scheme.{u}}
-    (f : X ⟶ Y) (g : Z ⟶ Y) [Etale f] [IsClosedImmersion g]
-    (i : Z ⟶ X) (h : i ≫ f = g) [IsClosedImmersion i] :
+private theorem pullback_extra_branch_isClosed_in_source {X Y Z : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) (g : Z ⟶ Y) [AlgebraicGeometry.Etale f] [AlgebraicGeometry.IsClosedImmersion g]
+    (i : Z ⟶ X) (h : i ≫ f = g) [AlgebraicGeometry.IsClosedImmersion i] :
     IsClosed (f.base ⁻¹' Set.range g.base \ Set.range i.base) := by
-  simpa only [Scheme.Pullback.range_fst] using
+  simpa only [AlgebraicGeometry.Scheme.Pullback.range_fst] using
     (pullback_extra_branch_isClosed f g i h)
 
-private noncomputable def selectedBranchOpen {X Y Z : Scheme.{u}}
-    (f : X ⟶ Y) (hf : Etale f) (g : Z ⟶ Y) [IsClosedImmersion g]
-    (i : Z ⟶ X) (h : i ≫ f = g) [IsClosedImmersion i] : X.Opens := by
-  let : Etale f := hf
+private noncomputable def selectedBranchOpen {X Y Z : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) (hf : AlgebraicGeometry.Etale f) (g : Z ⟶ Y) [AlgebraicGeometry.IsClosedImmersion g]
+    (i : Z ⟶ X) (h : i ≫ f = g) [AlgebraicGeometry.IsClosedImmersion i] : X.Opens := by
+  let : AlgebraicGeometry.Etale f := hf
   let E := f.base ⁻¹' Set.range g.base \ Set.range i.base
   exact ⟨Eᶜ, (pullback_extra_branch_isClosed_in_source f g i h).isOpen_compl⟩
 
-private theorem selectedBranchOpen_inter_preimage {X Y Z : Scheme.{u}}
-    (f : X ⟶ Y) (hf : Etale f) (g : Z ⟶ Y) [IsClosedImmersion g]
-    (i : Z ⟶ X) (h : i ≫ f = g) [IsClosedImmersion i] :
+private theorem selectedBranchOpen_inter_preimage {X Y Z : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) (hf : AlgebraicGeometry.Etale f) (g : Z ⟶ Y) [AlgebraicGeometry.IsClosedImmersion g]
+    (i : Z ⟶ X) (h : i ≫ f = g) [AlgebraicGeometry.IsClosedImmersion i] :
     ((selectedBranchOpen f hf g i h : Set X) ∩
         (f.base ⁻¹' Set.range g.base)) =
       Set.range i.base := by
@@ -352,7 +354,7 @@ private theorem selectedBranchOpen_inter_preimage {X Y Z : Scheme.{u}}
   · exact fun hxrange => ⟨fun hxextra => hxextra.2 hxrange, hsubset hxrange⟩
 
 private theorem pullback_point_in_diagonal_of_mem_closed_branch
-    {X Y Z W : Scheme.{u}} (q : X ⟶ Y) (i : Z ⟶ X) (g : Z ⟶ Y)
+    {X Y Z W : AlgebraicGeometry.Scheme.{u}} (q : X ⟶ Y) (i : Z ⟶ X) (g : Z ⟶ Y)
     (hg : i ≫ q = g) [Mono g] (O : X.Opens)
     (hbranch : (O : Set X) ∩ q.base ⁻¹' Set.range g.base = Set.range i.base)
     (a b : W ⟶ X) (_ha : ∀ x, a.base x ∈ (O : Set X))
@@ -364,10 +366,10 @@ private theorem pullback_point_in_diagonal_of_mem_closed_branch
   let k := pullback.lift a b hab
   obtain ⟨z, hz⟩ := hax
   have hqeq : q.base (a.base x) = q.base (b.base x) := by
-    simpa only [← Scheme.Hom.comp_apply] using
+    simpa only [← AlgebraicGeometry.Scheme.Hom.comp_apply] using
       congrArg (fun f : W ⟶ Y => f.base x) hab
   have hqg : q.base (i.base z) = g.base z := by
-    simpa only [← Scheme.Hom.comp_apply] using
+    simpa only [← AlgebraicGeometry.Scheme.Hom.comp_apply] using
       congrArg (fun f : Z ⟶ Y => f.base z) hg
   have hbin : b.base x ∈ q.base ⁻¹' Set.range g.base := by
     refine ⟨z, ?_⟩
@@ -383,14 +385,14 @@ private theorem pullback_point_in_diagonal_of_mem_closed_branch
   have hfst : (pullback.fst q q).base (k.base x) ∈ Set.range i.base := by
     refine ⟨z, ?_⟩
     have hkfst : k ≫ pullback.fst q q = a := pullback.lift_fst a b hab
-    simpa only [← Scheme.Hom.comp_apply, hkfst] using hz
+    simpa only [← AlgebraicGeometry.Scheme.Hom.comp_apply, hkfst] using hz
   have hsnd : (pullback.snd q q).base (k.base x) ∈ Set.range i.base := by
     obtain ⟨z, hz⟩ := hbi
     refine ⟨z, ?_⟩
     have hksnd : k ≫ pullback.snd q q = b := pullback.lift_snd a b hab
-    simpa only [← Scheme.Hom.comp_apply, hksnd] using hz
+    simpa only [← AlgebraicGeometry.Scheme.Hom.comp_apply, hksnd] using hz
   have hkin : k.base x ∈ Set.range m.base := by
-    rw [Scheme.Pullback.range_map]
+    rw [AlgebraicGeometry.Scheme.Pullback.range_map]
     exact ⟨hfst, hsnd⟩
   have hmfst : m ≫ pullback.fst q q = pullback.fst g g ≫ i := by
     change pullback.lift (pullback.fst g g ≫ i) (pullback.snd g g ≫ i) _ ≫
@@ -425,13 +427,14 @@ private theorem pullback_point_in_diagonal_of_mem_closed_branch
   exact hmr hkin
 
 /-- A morphism into `X ×_Y X` landing in the open diagonal equalizes the two projections. -/
-private theorem comp_fst_eq_comp_snd_of_range_subset_diagonal {X Y W : Scheme.{u}} (q : X ⟶ Y)
-    [IsOpenImmersion (pullback.diagonal q)] (k : W ⟶ pullback q q)
+private theorem comp_fst_eq_comp_snd_of_range_subset_diagonal {X Y W : AlgebraicGeometry.Scheme.{u}} (q : X ⟶ Y)
+    [AlgebraicGeometry.IsOpenImmersion (pullback.diagonal q)] (k : W ⟶ pullback q q)
     (h : Set.range k.base ⊆ Set.range (pullback.diagonal q).base) :
     k ≫ pullback.fst q q = k ≫ pullback.snd q q := by
-  obtain ⟨l, rfl⟩ : ∃ l, l ≫ pullback.diagonal q = k := ⟨_, IsOpenImmersion.lift_fac _ _ h⟩
+  obtain ⟨l, rfl⟩ : ∃ l, l ≫ pullback.diagonal q = k := ⟨_, AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ h⟩
   simp
 
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

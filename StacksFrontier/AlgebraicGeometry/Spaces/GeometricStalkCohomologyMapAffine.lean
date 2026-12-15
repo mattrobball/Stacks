@@ -41,7 +41,7 @@ maps are compatible with the stalk maps of morphisms of affine representables.
 * `AlgebraicGeometry.Space.stalkStructureMap_comp_representedStalkGerm`: the same for germs.
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_representedAffineAssociated
+attribute [local instance] Stacks.AlgebraicGeometry.Space.preservesFiniteLimits_representedAffineAssociated
 
 @[expose] public noncomputable section
 
@@ -238,96 +238,96 @@ end Stacks.ExtendScalarsComparison
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The germ of global functions at a geometric point -/
 
 section Germ
 
-variable (U : BigFppfOver B S hS)
+variable (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
 
 /-- The lift of a geometric point of `yoneda.obj U` into the identity chart: the geometric point
 itself. -/
-def selfChartFiberPoint (x : GeometricPoint B S hS (yoneda.obj U)) :
-    GeometricFiber B S hS (yoneda.obj U) x (selfChart B S hS U) :=
+def _root_.Stacks.AlgebraicGeometry.Space.selfChartFiberPoint (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS (yoneda.obj U)) :
+    Stacks.AlgebraicGeometry.Space.GeometricFiber B S hS (yoneda.obj U) x (Stacks.AlgebraicGeometry.Space.selfChart B S hS U) :=
   ⟨x.val.value, rfl⟩
 
 /-- The germ map `Γ(U, 𝒪) ⟶ 𝒪_{yoneda.obj U, x̄}` sending a global function on the scheme
 underlying `U` to its germ at `x̄`, read over the identity chart. -/
-def representedStalkGerm (x : GeometricPoint B S hS (yoneda.obj U)) :
-    Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) ⟶
-      geometricStalkRing B S hS (X := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩) x :=
-  (etaleSitePoint B S hS (yoneda.obj U) x (isAlgebraicSpace_yoneda B S hS U)).toPresheafFiber
-    (selfChart B S hS U) (selfChartFiberPoint B S hS U x)
-    (smallEtaleRingedTopos B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩).O.obj
+def _root_.Stacks.AlgebraicGeometry.Space.representedStalkGerm (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS (yoneda.obj U)) :
+    Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤) ⟶
+      Stacks.AlgebraicGeometry.Space.geometricStalkRing B S hS (X := ⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩) x :=
+  (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS (yoneda.obj U) x (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U)).toPresheafFiber
+    (Stacks.AlgebraicGeometry.Space.selfChart B S hS U) (Stacks.AlgebraicGeometry.Space.selfChartFiberPoint B S hS U x)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩).O.obj
 
 end Germ
 
 /-- The germ maps form a commutative square with the stalk map: for `g : P ⟶ U` and a
 geometric point `x̄'` of `yoneda.obj P`, the germ at `x̄'` of the pullback of a global function
 on `U` is the image under the stalk map of `g` of its germ at `g(x̄')`. -/
-theorem stalkStructureMap_comp_representedStalkGerm {P U : BigFppfOver B S hS} (g : P ⟶ U)
-    (x : GeometricPoint B S hS (yoneda.obj P)) :
-    representedStalkGerm B S hS U (geometricPointMap (representedSpaceMap B S hS g).hom x) ≫
-        stalkStructureMap B S hS (representedSpaceMap B S hS g) x =
-      Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map g) ≫
-        representedStalkGerm B S hS P x := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.stalkStructureMap_comp_representedStalkGerm {P U : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (g : P ⟶ U)
+    (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS (yoneda.obj P)) :
+    Stacks.AlgebraicGeometry.Space.representedStalkGerm B S hS U (Stacks.AlgebraicGeometry.Space.geometricPointMap (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g).hom x) ≫
+        Stacks.AlgebraicGeometry.Space.stalkStructureMap B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) x =
+      Scheme.Hom.appTop ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g) ≫
+        Stacks.AlgebraicGeometry.Space.representedStalkGerm B S hS P x := by
   ext s
-  exact stalkStructureMap_toPresheafFiber B S hS (representedSpaceMap B S hS g) x
-    ⟨selfChart B S hS P, selfChart B S hS U, g,
+  exact Stacks.AlgebraicGeometry.Space.stalkStructureMap_toPresheafFiber B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) x
+    ⟨Stacks.AlgebraicGeometry.Space.selfChart B S hS P, Stacks.AlgebraicGeometry.Space.selfChart B S hS U, g,
       (Category.id_comp _).trans (Category.comp_id _).symm⟩
-    (selfChartFiberPoint B S hS P x)
-    (selfChartFiberPoint B S hS U (geometricPointMap (representedSpaceMap B S hS g).hom x)) rfl s
+    (Stacks.AlgebraicGeometry.Space.selfChartFiberPoint B S hS P x)
+    (Stacks.AlgebraicGeometry.Space.selfChartFiberPoint B S hS U (Stacks.AlgebraicGeometry.Space.geometricPointMap (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g).hom x)) rfl s
 
 /-! ### The geometric stalk of an associated module -/
 
 section Stalk
 
-variable (U : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  (x : GeometricPoint B S hS (yoneda.obj U))
+variable (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS) [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)]
+  (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS (yoneda.obj U))
 
 /-- The geometric stalk at `x̄` of the associated module: `M ↦ (M^~)_{x̄}`, from `A`-modules to
 modules over `𝒪_{yoneda.obj U, x̄}`. -/
-abbrev representedAffineStalk :
-    ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) ⥤
-      ModuleCat.{u} (geometricStalkRing B S hS
-        (X := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩) x) :=
-  representedAffineAssociated B S hS U ⋙
+abbrev _root_.Stacks.AlgebraicGeometry.Space.representedAffineStalk :
+    ModuleCat.{u} Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤) ⥤
+      ModuleCat.{u} (Stacks.AlgebraicGeometry.Space.geometricStalkRing B S hS
+        (X := ⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩) x) :=
+  Stacks.AlgebraicGeometry.Space.representedAffineAssociated B S hS U ⋙
     Stacks.sheafModuleFiberOfCommRing
-      (etaleSitePoint B S hS (yoneda.obj U) x (isAlgebraicSpace_yoneda B S hS U))
-      (smallEtaleRingedTopos B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩).O
+      (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS (yoneda.obj U) x (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩).O
 
 /-- The geometric stalk of the associated module is additive. -/
-instance additive_representedAffineStalk : (representedAffineStalk B S hS U x).Additive where
+instance _root_.Stacks.AlgebraicGeometry.Space.additive_representedAffineStalk : (Stacks.AlgebraicGeometry.Space.representedAffineStalk B S hS U x).Additive where
   map_add {M N f g} := by
-    have := additive_representedAffineAssociated B S hS U
+    have := Stacks.AlgebraicGeometry.Space.additive_representedAffineAssociated B S hS U
     have := Stacks.instAdditiveSheafModuleFiberOfCommRing
-      (etaleSitePoint B S hS (yoneda.obj U) x (isAlgebraicSpace_yoneda B S hS U))
-      (smallEtaleRingedTopos B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩).O
+      (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS (yoneda.obj U) x (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩).O
     exact (congrArg (Stacks.sheafModuleFiberOfCommRing
-      (etaleSitePoint B S hS (yoneda.obj U) x (isAlgebraicSpace_yoneda B S hS U))
-      (smallEtaleRingedTopos B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩).O).map
-        ((representedAffineAssociated B S hS U).map_add (f := f) (g := g))).trans
+      (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS (yoneda.obj U) x (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩).O).map
+        ((Stacks.AlgebraicGeometry.Space.representedAffineAssociated B S hS U).map_add (f := f) (g := g))).trans
       (Functor.map_add _)
 
 /-- The stalk of `A^~` is free of rank one: `A^~ ≅ 𝒪` and the stalk of `𝒪` is `𝒪_{x̄}`. -/
-def representedAffineStalkUnitIso :
-    (representedAffineStalk B S hS U x).obj (ModuleCat.of Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)
-        Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) ≅
-      ModuleCat.of (geometricStalkRing B S hS
-          (X := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩) x)
-        (geometricStalkRing B S hS (X := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩) x) :=
+def _root_.Stacks.AlgebraicGeometry.Space.representedAffineStalkUnitIso :
+    (Stacks.AlgebraicGeometry.Space.representedAffineStalk B S hS U x).obj (ModuleCat.of Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)
+        Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)) ≅
+      ModuleCat.of (Stacks.AlgebraicGeometry.Space.geometricStalkRing B S hS
+          (X := ⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩) x)
+        (Stacks.AlgebraicGeometry.Space.geometricStalkRing B S hS (X := ⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩) x) :=
   (Stacks.sheafModuleFiberOfCommRing
-      (etaleSitePoint B S hS (yoneda.obj U) x (isAlgebraicSpace_yoneda B S hS U))
-      (smallEtaleRingedTopos B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩).O).mapIso
-      (representedAffineAssociatedObjUnitIso B S hS U) ≪≫
+      (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS (yoneda.obj U) x (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩).O).mapIso
+      (Stacks.AlgebraicGeometry.Space.representedAffineAssociatedObjUnitIso B S hS U) ≪≫
     Stacks.unitModuleStalkIso
-      (etaleSitePoint B S hS (yoneda.obj U) x (isAlgebraicSpace_yoneda B S hS U))
-      (smallEtaleRingedTopos B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩).O
+      (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS (yoneda.obj U) x (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩).O
 
 /-- An endomorphism of a commutative ring, as a module over itself, is multiplication by its
 value at `1`. -/
-private theorem endo_eq_smul_id {R : Type u} [CommRing R]
+private theorem _root_.Stacks.AlgebraicGeometry.Space.endo_eq_smul_id {R : Type u} [CommRing R]
     (f : ModuleCat.of R R ⟶ ModuleCat.of R R) : f = f.hom 1 • 𝟙 _ := by
   refine ModuleCat.hom_ext (LinearMap.ext fun t => ?_)
   change f.hom t = f.hom 1 * t
@@ -337,135 +337,135 @@ private theorem endo_eq_smul_id {R : Type u} [CommRing R]
 
 /-- The scalar by which `a ∈ A` acts on the stalk of `A^~`, read through
 `representedAffineStalkUnitIso`. -/
-def representedAffineStalkScalarFun (a : Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) :
-    geometricStalkRing B S hS (X := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩) x :=
-  (representedAffineStalkUnitIso B S hS U x).hom.hom
-    (((representedAffineStalk B S hS U x).map
-        (a • 𝟙 (ModuleCat.of Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)
-          Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)))).hom
-      ((representedAffineStalkUnitIso B S hS U x).inv.hom 1))
+def _root_.Stacks.AlgebraicGeometry.Space.representedAffineStalkScalarFun (a : Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)) :
+    Stacks.AlgebraicGeometry.Space.geometricStalkRing B S hS (X := ⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩) x :=
+  (Stacks.AlgebraicGeometry.Space.representedAffineStalkUnitIso B S hS U x).hom.hom
+    (((Stacks.AlgebraicGeometry.Space.representedAffineStalk B S hS U x).map
+        (a • 𝟙 (ModuleCat.of Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)
+          Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)))).hom
+      ((Stacks.AlgebraicGeometry.Space.representedAffineStalkUnitIso B S hS U x).inv.hom 1))
 
 /-- Multiplication by `a` on `A`, after taking the stalk of the associated module, is
 multiplication by `representedAffineStalkScalarFun a`. -/
-theorem representedAffineStalk_map_smul_id_unit (a : Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) :
-    (representedAffineStalk B S hS U x).map
-        (a • 𝟙 (ModuleCat.of Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)
-          Γ((BigFppfOver.toScheme B S hS).obj U, ⊤))) =
-      representedAffineStalkScalarFun B S hS U x a • 𝟙 _ := by
-  set e := representedAffineStalkUnitIso B S hS U x
-  set f := (representedAffineStalk B S hS U x).map
-    (a • 𝟙 (ModuleCat.of Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)
-      Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)))
-  have h := endo_eq_smul_id (e.inv ≫ f ≫ e.hom)
-  have h1 : (e.inv ≫ f ≫ e.hom).hom 1 = representedAffineStalkScalarFun B S hS U x a := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedAffineStalk_map_smul_id_unit (a : Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)) :
+    (Stacks.AlgebraicGeometry.Space.representedAffineStalk B S hS U x).map
+        (a • 𝟙 (ModuleCat.of Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)
+          Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤))) =
+      Stacks.AlgebraicGeometry.Space.representedAffineStalkScalarFun B S hS U x a • 𝟙 _ := by
+  set e := Stacks.AlgebraicGeometry.Space.representedAffineStalkUnitIso B S hS U x
+  set f := (Stacks.AlgebraicGeometry.Space.representedAffineStalk B S hS U x).map
+    (a • 𝟙 (ModuleCat.of Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)
+      Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)))
+  have h := Stacks.AlgebraicGeometry.Space.endo_eq_smul_id (e.inv ≫ f ≫ e.hom)
+  have h1 : (e.inv ≫ f ≫ e.hom).hom 1 = Stacks.AlgebraicGeometry.Space.representedAffineStalkScalarFun B S hS U x a := rfl
   rw [h1] at h
   calc f = e.hom ≫ (e.inv ≫ f ≫ e.hom) ≫ e.inv := by simp
     _ = _ := by rw [h, Linear.smul_comp, Linear.comp_smul, Category.id_comp, e.hom_inv_id]
 
 /-- Two scalars acting in the same way on the stalk of `A^~` are equal. -/
-theorem representedAffineStalkScalar_unique
-    {c d : geometricStalkRing B S hS (X := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩) x}
-    (h : c • 𝟙 ((representedAffineStalk B S hS U x).obj
-        (ModuleCat.of Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)
-          Γ((BigFppfOver.toScheme B S hS).obj U, ⊤))) = d • 𝟙 _) : c = d := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedAffineStalkScalar_unique
+    {c d : Stacks.AlgebraicGeometry.Space.geometricStalkRing B S hS (X := ⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩) x}
+    (h : c • 𝟙 ((Stacks.AlgebraicGeometry.Space.representedAffineStalk B S hS U x).obj
+        (ModuleCat.of Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)
+          Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤))) = d • 𝟙 _) : c = d := by
   simpa using congrArg (fun f => f.hom 1) (Stacks.ExtendScalarsComparison.smul_id_transport
-    (representedAffineStalkUnitIso B S hS U x) h)
+    (Stacks.AlgebraicGeometry.Space.representedAffineStalkUnitIso B S hS U x) h)
 
 /-- The ring map `A ⟶ 𝒪_{yoneda.obj U, x̄}` through which `A` acts on the geometric stalk at `x̄`
 of the associated module of `A`. -/
-def representedAffineGlobalStalkRingHom :
-    Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) →+*
-      geometricStalkRing B S hS (X := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩) x where
-  toFun := representedAffineStalkScalarFun B S hS U x
+def _root_.Stacks.AlgebraicGeometry.Space.representedAffineGlobalStalkRingHom :
+    Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤) →+*
+      Stacks.AlgebraicGeometry.Space.geometricStalkRing B S hS (X := ⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩) x where
+  toFun := Stacks.AlgebraicGeometry.Space.representedAffineStalkScalarFun B S hS U x
   map_one' := by
-    refine representedAffineStalkScalar_unique B S hS U x ?_
-    rw [← representedAffineStalk_map_smul_id_unit, one_smul, one_smul,
+    refine Stacks.AlgebraicGeometry.Space.representedAffineStalkScalar_unique B S hS U x ?_
+    rw [← Stacks.AlgebraicGeometry.Space.representedAffineStalk_map_smul_id_unit, one_smul, one_smul,
       CategoryTheory.Functor.map_id]
   map_mul' a b := by
-    refine representedAffineStalkScalar_unique B S hS U x ?_
-    have hc : a • b • 𝟙 (ModuleCat.of Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)
-        Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) =
+    refine Stacks.AlgebraicGeometry.Space.representedAffineStalkScalar_unique B S hS U x ?_
+    have hc : a • b • 𝟙 (ModuleCat.of Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)
+        Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)) =
         (b • 𝟙 _) ≫ (a • 𝟙 _) := by
       rw [Linear.comp_smul, Category.comp_id]
-    rw [← representedAffineStalk_map_smul_id_unit, mul_smul, hc, CategoryTheory.Functor.map_comp,
-      representedAffineStalk_map_smul_id_unit, representedAffineStalk_map_smul_id_unit,
+    rw [← Stacks.AlgebraicGeometry.Space.representedAffineStalk_map_smul_id_unit, mul_smul, hc, CategoryTheory.Functor.map_comp,
+      Stacks.AlgebraicGeometry.Space.representedAffineStalk_map_smul_id_unit, Stacks.AlgebraicGeometry.Space.representedAffineStalk_map_smul_id_unit,
       Linear.comp_smul, Category.comp_id, mul_smul]
   map_zero' := by
-    refine representedAffineStalkScalar_unique B S hS U x ?_
-    rw [← representedAffineStalk_map_smul_id_unit, zero_smul, zero_smul,
+    refine Stacks.AlgebraicGeometry.Space.representedAffineStalkScalar_unique B S hS U x ?_
+    rw [← Stacks.AlgebraicGeometry.Space.representedAffineStalk_map_smul_id_unit, zero_smul, zero_smul,
       CategoryTheory.Functor.map_zero]
   map_add' a b := by
-    refine representedAffineStalkScalar_unique B S hS U x ?_
-    rw [← representedAffineStalk_map_smul_id_unit, add_smul, add_smul,
+    refine Stacks.AlgebraicGeometry.Space.representedAffineStalkScalar_unique B S hS U x ?_
+    rw [← Stacks.AlgebraicGeometry.Space.representedAffineStalk_map_smul_id_unit, add_smul, add_smul,
       CategoryTheory.Functor.map_add,
-      representedAffineStalk_map_smul_id_unit, representedAffineStalk_map_smul_id_unit]
+      Stacks.AlgebraicGeometry.Space.representedAffineStalk_map_smul_id_unit, Stacks.AlgebraicGeometry.Space.representedAffineStalk_map_smul_id_unit]
 
 /-- Multiplication by `a` on `A`, after taking the stalk of the associated module, is
 multiplication by `representedAffineGlobalStalkRingHom a`. -/
-theorem representedAffineStalk_map_smul_id_unit' (a : Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) :
-    (representedAffineStalk B S hS U x).map
-        (a • 𝟙 (ModuleCat.of Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)
-          Γ((BigFppfOver.toScheme B S hS).obj U, ⊤))) =
-      representedAffineGlobalStalkRingHom B S hS U x a • 𝟙 _ :=
-  representedAffineStalk_map_smul_id_unit B S hS U x a
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedAffineStalk_map_smul_id_unit' (a : Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)) :
+    (Stacks.AlgebraicGeometry.Space.representedAffineStalk B S hS U x).map
+        (a • 𝟙 (ModuleCat.of Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)
+          Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤))) =
+      Stacks.AlgebraicGeometry.Space.representedAffineGlobalStalkRingHom B S hS U x a • 𝟙 _ :=
+  Stacks.AlgebraicGeometry.Space.representedAffineStalk_map_smul_id_unit B S hS U x a
 
 /-- `a ∈ A` acts on the generator of the stalk of `A^~` through
 `representedAffineGlobalStalkRingHom`. -/
-theorem representedAffineStalk_map_smul_id_generator
-    (a : Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) :
-    ((representedAffineStalk B S hS U x).map
-        (a • 𝟙 (ModuleCat.of Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)
-          Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)))).hom
-        ((representedAffineStalkUnitIso B S hS U x).inv.hom 1) =
-      representedAffineGlobalStalkRingHom B S hS U x a •
-        (representedAffineStalkUnitIso B S hS U x).inv.hom 1 := by
-  rw [representedAffineStalk_map_smul_id_unit']
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedAffineStalk_map_smul_id_generator
+    (a : Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)) :
+    ((Stacks.AlgebraicGeometry.Space.representedAffineStalk B S hS U x).map
+        (a • 𝟙 (ModuleCat.of Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)
+          Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)))).hom
+        ((Stacks.AlgebraicGeometry.Space.representedAffineStalkUnitIso B S hS U x).inv.hom 1) =
+      Stacks.AlgebraicGeometry.Space.representedAffineGlobalStalkRingHom B S hS U x a •
+        (Stacks.AlgebraicGeometry.Space.representedAffineStalkUnitIso B S hS U x).inv.hom 1 := by
+  rw [Stacks.AlgebraicGeometry.Space.representedAffineStalk_map_smul_id_unit']
   rfl
 
 /-- The geometric stalk of the associated module preserves colimits. -/
-instance preservesColimitsOfSize_representedAffineStalk :
-    PreservesColimitsOfSize.{u, u} (representedAffineStalk B S hS U x) := by
-  have h1 : PreservesColimitsOfSize.{u, u} (representedAffineAssociated B S hS U) :=
-    (representedAffineAssociatedAdjunction B S hS U).leftAdjoint_preservesColimits
+instance _root_.Stacks.AlgebraicGeometry.Space.preservesColimitsOfSize_representedAffineStalk :
+    PreservesColimitsOfSize.{u, u} (Stacks.AlgebraicGeometry.Space.representedAffineStalk B S hS U x) := by
+  have h1 : PreservesColimitsOfSize.{u, u} (Stacks.AlgebraicGeometry.Space.representedAffineAssociated B S hS U) :=
+    (Stacks.AlgebraicGeometry.Space.representedAffineAssociatedAdjunction B S hS U).leftAdjoint_preservesColimits
   have h2 := Stacks.preservesColimitsOfSize_sheafModuleFiberOfCommRing
-    (etaleSitePoint B S hS (yoneda.obj U) x (isAlgebraicSpace_yoneda B S hS U))
-    (smallEtaleRingedTopos B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩).O
+    (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS (yoneda.obj U) x (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩).O
   exact @comp_preservesColimits _ _ _ _ _ _ _ _ h1 h2
 
 /-- The geometric stalk of an associated module: for an `A`-module `M` and a geometric point
 `x̄` of `yoneda.obj U`, `(M^~)_{x̄} ≅ 𝒪_{x̄} ⊗_A M`, naturally in `M`, where `A ⟶ 𝒪_{x̄}` is
 `representedAffineGlobalStalkRingHom`. -/
-def representedAffineStalkIso :
-    ModuleCat.extendScalars.{u, u, u} (representedAffineGlobalStalkRingHom B S hS U x) ≅
-      representedAffineStalk B S hS U x :=
+def _root_.Stacks.AlgebraicGeometry.Space.representedAffineStalkIso :
+    ModuleCat.extendScalars.{u, u, u} (Stacks.AlgebraicGeometry.Space.representedAffineGlobalStalkRingHom B S hS U x) ≅
+      Stacks.AlgebraicGeometry.Space.representedAffineStalk B S hS U x :=
   have := Stacks.ExtendScalarsComparison.isIso_natTrans
-    (representedAffineGlobalStalkRingHom B S hS U x)
-    (representedAffineStalk B S hS U x) ((representedAffineStalkUnitIso B S hS U x).inv.hom 1)
-    (representedAffineStalk_map_smul_id_generator B S hS U x)
-    (representedAffineStalkUnitIso B S hS U x)
+    (Stacks.AlgebraicGeometry.Space.representedAffineGlobalStalkRingHom B S hS U x)
+    (Stacks.AlgebraicGeometry.Space.representedAffineStalk B S hS U x) ((Stacks.AlgebraicGeometry.Space.representedAffineStalkUnitIso B S hS U x).inv.hom 1)
+    (Stacks.AlgebraicGeometry.Space.representedAffineStalk_map_smul_id_generator B S hS U x)
+    (Stacks.AlgebraicGeometry.Space.representedAffineStalkUnitIso B S hS U x)
     (by rw [← ModuleCat.comp_apply, Iso.inv_hom_id]; rfl)
-  asIso (Stacks.ExtendScalarsComparison.natTrans (representedAffineGlobalStalkRingHom B S hS U x)
-    (representedAffineStalk B S hS U x) ((representedAffineStalkUnitIso B S hS U x).inv.hom 1)
-    (representedAffineStalk_map_smul_id_generator B S hS U x))
+  asIso (Stacks.ExtendScalarsComparison.natTrans (Stacks.AlgebraicGeometry.Space.representedAffineGlobalStalkRingHom B S hS U x)
+    (Stacks.AlgebraicGeometry.Space.representedAffineStalk B S hS U x) ((Stacks.AlgebraicGeometry.Space.representedAffineStalkUnitIso B S hS U x).inv.hom 1)
+    (Stacks.AlgebraicGeometry.Space.representedAffineStalk_map_smul_id_generator B S hS U x))
 
 /-- The geometric stalk ring is flat over the ring of global functions. -/
-theorem flat_representedAffineStalkRingHom :
-    (representedAffineGlobalStalkRingHom B S hS U x).Flat := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.flat_representedAffineStalkRingHom :
+    (Stacks.AlgebraicGeometry.Space.representedAffineGlobalStalkRingHom B S hS U x).Flat := by
   refine Stacks.ChangeOfRings.flat_of_preservesMonomorphisms_extendScalars _ ?_
-  have h1 : PreservesFiniteLimits (representedAffineAssociated B S hS U) := inferInstance
+  have h1 : PreservesFiniteLimits (Stacks.AlgebraicGeometry.Space.representedAffineAssociated B S hS U) := inferInstance
   have h2 : PreservesFiniteLimits (Stacks.sheafModuleFiberOfCommRing
-      (etaleSitePoint B S hS (yoneda.obj U) x (isAlgebraicSpace_yoneda B S hS U))
-      (smallEtaleRingedTopos B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩).O) :=
+      (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS (yoneda.obj U) x (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩).O) :=
     Stacks.preservesFiniteLimits_sheafModuleFiberOfCommRing
-      (etaleSitePoint B S hS (yoneda.obj U) x (isAlgebraicSpace_yoneda B S hS U))
-      (smallEtaleRingedTopos B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩).O
-  have h3 : PreservesFiniteLimits (representedAffineStalk B S hS U x) :=
+      (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS (yoneda.obj U) x (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩).O
+  have h3 : PreservesFiniteLimits (Stacks.AlgebraicGeometry.Space.representedAffineStalk B S hS U x) :=
     @comp_preservesFiniteLimits _ _ _ _ _ _ _ _ h1 h2
-  have : (representedAffineStalk B S hS U x).PreservesMonomorphisms := inferInstance
-  exact Functor.PreservesMonomorphisms.of_iso (representedAffineStalkIso B S hS U x).symm
+  have : (Stacks.AlgebraicGeometry.Space.representedAffineStalk B S hS U x).PreservesMonomorphisms := inferInstance
+  exact Functor.PreservesMonomorphisms.of_iso (Stacks.AlgebraicGeometry.Space.representedAffineStalkIso B S hS U x).symm
 
 /-- A natural isomorphism of functors carries an equation of scalar endomorphisms. -/
-private theorem map_eq_smul_of_iso {C : Type*} [Category* C] {T : Type u} [CommRing T]
+private theorem _root_.Stacks.AlgebraicGeometry.Space.map_eq_smul_of_iso {C : Type*} [Category* C] {T : Type u} [CommRing T]
     {F₁ F₂ : C ⥤ ModuleCat.{u} T} (e : F₁ ≅ F₂) {X : C} (f : X ⟶ X) (r : T)
     (h : F₂.map f = r • 𝟙 _) : F₁.map f = r • 𝟙 _ := by
   have hn := e.hom.naturality f
@@ -475,109 +475,109 @@ private theorem map_eq_smul_of_iso {C : Type*} [Category* C] {T : Type u} [CommR
 
 /-- The stalk of the associated module turns multiplication by `a` on any `A`-module into
 multiplication by its image in the stalk ring. -/
-theorem representedAffineStalk_map_smul_id
-    (M : ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤))
-    (a : Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) :
-    (representedAffineStalk B S hS U x).map (a • 𝟙 M) =
-      representedAffineGlobalStalkRingHom B S hS U x a • 𝟙 _ := by
-  refine map_eq_smul_of_iso (representedAffineStalkIso B S hS U x).symm _ _ ?_
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedAffineStalk_map_smul_id
+    (M : ModuleCat.{u} Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤))
+    (a : Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)) :
+    (Stacks.AlgebraicGeometry.Space.representedAffineStalk B S hS U x).map (a • 𝟙 M) =
+      Stacks.AlgebraicGeometry.Space.representedAffineGlobalStalkRingHom B S hS U x a • 𝟙 _ := by
+  refine Stacks.AlgebraicGeometry.Space.map_eq_smul_of_iso (Stacks.AlgebraicGeometry.Space.representedAffineStalkIso B S hS U x).symm _ _ ?_
   exact Stacks.ExtendScalarsComparison.extendScalars_map_smul_id _ _ _
 
 end Stalk
 
 section Square
 
-variable {P U : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] [IsAffine ((BigFppfOver.toScheme B S hS).obj P)]
-  (g : P ⟶ U) (x : GeometricPoint B S hS (yoneda.obj P))
+variable {P U : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+  [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)] [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj P)]
+  (g : P ⟶ U) (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS (yoneda.obj P))
 
 /-- `M ↦ (g^*(M^~))_{x̄'}`, from `A`-modules to modules over `𝒪_{yoneda.obj P, x̄'}`. -/
-abbrev representedAffinePullbackStalk :
-    ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) ⥤
-      ModuleCat.{u} (geometricStalkRing B S hS
-        (X := ⟨yoneda.obj P, isAlgebraicSpace_yoneda B S hS P⟩) x) :=
-  representedAffineAssociated B S hS U ⋙
+abbrev _root_.Stacks.AlgebraicGeometry.Space.representedAffinePullbackStalk :
+    ModuleCat.{u} Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤) ⥤
+      ModuleCat.{u} (Stacks.AlgebraicGeometry.Space.geometricStalkRing B S hS
+        (X := ⟨yoneda.obj P, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS P⟩) x) :=
+  Stacks.AlgebraicGeometry.Space.representedAffineAssociated B S hS U ⋙
     Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules
-      (X := smallEtaleRingedTopos B S hS _) (Y := smallEtaleRingedTopos B S hS _)
-      (smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS g)).toModulesHom ⋙
+      (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS _) (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS _)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g)).toModulesHom ⋙
     Stacks.sheafModuleFiberOfCommRing
-      (etaleSitePoint B S hS (yoneda.obj P) x (isAlgebraicSpace_yoneda B S hS P))
-      (smallEtaleRingedTopos B S hS ⟨yoneda.obj P, isAlgebraicSpace_yoneda B S hS P⟩).O
+      (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS (yoneda.obj P) x (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS P))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨yoneda.obj P, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS P⟩).O
 
 /-- Through Stacks 05V5, `(g^*(M^~))_{x̄'}` is `𝒪_{x̄'} ⊗ (M^~)_{g(x̄')}`. -/
-def representedAffinePullbackStalkIso :
-    representedAffinePullbackStalk B S hS g x ≅
-      representedAffineStalk B S hS U (geometricPointMap (representedSpaceMap B S hS g).hom x) ⋙
+def _root_.Stacks.AlgebraicGeometry.Space.representedAffinePullbackStalkIso :
+    Stacks.AlgebraicGeometry.Space.representedAffinePullbackStalk B S hS g x ≅
+      Stacks.AlgebraicGeometry.Space.representedAffineStalk B S hS U (Stacks.AlgebraicGeometry.Space.geometricPointMap (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g).hom x) ⋙
         ModuleCat.extendScalars.{u, u, u}
-          (smallEtaleStalkPullbackRingMap B S hS (representedSpaceMap B S hS g) x) :=
-  Functor.isoWhiskerLeft (representedAffineAssociated B S hS U)
-    (pullbackStalkFunctorIso (representedSpaceMap B S hS g) x)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleStalkPullbackRingMap B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) x) :=
+  Functor.isoWhiskerLeft (Stacks.AlgebraicGeometry.Space.representedAffineAssociated B S hS U)
+    (Stacks.AlgebraicGeometry.Space.pullbackStalkFunctorIso (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) x)
 
 /-- Through the affine base change of the associated module, `(g^*(M^~))_{x̄'}` is
 `((A' ⊗_A M)^~)_{x̄'}`. -/
-def representedAffinePullbackStalkIso' :
-    representedAffinePullbackStalk B S hS g x ≅
-      ModuleCat.extendScalars.{u, u, u} (representedAffineCommRingCatHom B S hS g).hom ⋙
-        representedAffineStalk B S hS P x :=
-  Functor.isoWhiskerRight (representedAffineAssociatedPullbackIso B S hS g)
+def _root_.Stacks.AlgebraicGeometry.Space.representedAffinePullbackStalkIso' :
+    Stacks.AlgebraicGeometry.Space.representedAffinePullbackStalk B S hS g x ≅
+      ModuleCat.extendScalars.{u, u, u} (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g).hom ⋙
+        Stacks.AlgebraicGeometry.Space.representedAffineStalk B S hS P x :=
+  Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.Space.representedAffineAssociatedPullbackIso B S hS g)
       (Stacks.sheafModuleFiberOfCommRing
-        (etaleSitePoint B S hS (yoneda.obj P) x (isAlgebraicSpace_yoneda B S hS P))
-        (smallEtaleRingedTopos B S hS ⟨yoneda.obj P, isAlgebraicSpace_yoneda B S hS P⟩).O)
+        (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS (yoneda.obj P) x (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS P))
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨yoneda.obj P, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS P⟩).O)
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj P)] in
+omit [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj P)] in
 /-- Multiplication by `a ∈ A` on `A`, after taking `(g^*(-^~))_{x̄'}`, is multiplication by the
 image of `a` under `A ⟶ 𝒪_{g(x̄')} ⟶ 𝒪_{x̄'}`. -/
-theorem representedAffinePullbackStalk_map_smul_id₁
-    (a : Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) :
-    (representedAffinePullbackStalk B S hS g x).map
-        (a • 𝟙 (ModuleCat.of Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)
-          Γ((BigFppfOver.toScheme B S hS).obj U, ⊤))) =
-      (stalkStructureMap B S hS (representedSpaceMap B S hS g) x).hom
-          (representedAffineGlobalStalkRingHom B S hS U
-            (geometricPointMap (representedSpaceMap B S hS g).hom x) a) • 𝟙 _ := by
-  rw [stalkStructureMap_hom_eq_smallEtaleStalkPullbackRingMap_derived]
-  refine map_eq_smul_of_iso (representedAffinePullbackStalkIso B S hS g x) _ _ ?_
-  rw [Functor.comp_map, representedAffineStalk_map_smul_id]
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedAffinePullbackStalk_map_smul_id₁
+    (a : Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)) :
+    (Stacks.AlgebraicGeometry.Space.representedAffinePullbackStalk B S hS g x).map
+        (a • 𝟙 (ModuleCat.of Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)
+          Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤))) =
+      (Stacks.AlgebraicGeometry.Space.stalkStructureMap B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) x).hom
+          (Stacks.AlgebraicGeometry.Space.representedAffineGlobalStalkRingHom B S hS U
+            (Stacks.AlgebraicGeometry.Space.geometricPointMap (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g).hom x) a) • 𝟙 _ := by
+  rw [Stacks.AlgebraicGeometry.Space.stalkStructureMap_hom_eq_smallEtaleStalkPullbackRingMap_derived]
+  refine Stacks.AlgebraicGeometry.Space.map_eq_smul_of_iso (Stacks.AlgebraicGeometry.Space.representedAffinePullbackStalkIso B S hS g x) _ _ ?_
+  rw [Functor.comp_map, Stacks.AlgebraicGeometry.Space.representedAffineStalk_map_smul_id]
   exact Stacks.ExtendScalarsComparison.extendScalars_map_smul_id
-    (smallEtaleStalkPullbackRingMap B S hS (representedSpaceMap B S hS g) x) _ _
+    (Stacks.AlgebraicGeometry.Space.smallEtaleStalkPullbackRingMap B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) x) _ _
 
 /-- Multiplication by `a ∈ A` on `A`, after taking `(g^*(-^~))_{x̄'}`, is multiplication by the
 image of `a` under `A ⟶ A' ⟶ 𝒪_{x̄'}`. -/
-theorem representedAffinePullbackStalk_map_smul_id₂
-    (a : Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) :
-    (representedAffinePullbackStalk B S hS g x).map
-        (a • 𝟙 (ModuleCat.of Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)
-          Γ((BigFppfOver.toScheme B S hS).obj U, ⊤))) =
-      representedAffineGlobalStalkRingHom B S hS P x
-          ((representedAffineCommRingCatHom B S hS g).hom a) • 𝟙 _ := by
-  refine map_eq_smul_of_iso (representedAffinePullbackStalkIso' B S hS g x) _ _ ?_
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedAffinePullbackStalk_map_smul_id₂
+    (a : Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)) :
+    (Stacks.AlgebraicGeometry.Space.representedAffinePullbackStalk B S hS g x).map
+        (a • 𝟙 (ModuleCat.of Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)
+          Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤))) =
+      Stacks.AlgebraicGeometry.Space.representedAffineGlobalStalkRingHom B S hS P x
+          ((Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g).hom a) • 𝟙 _ := by
+  refine Stacks.AlgebraicGeometry.Space.map_eq_smul_of_iso (Stacks.AlgebraicGeometry.Space.representedAffinePullbackStalkIso' B S hS g x) _ _ ?_
   rw [Functor.comp_map, Stacks.ExtendScalarsComparison.extendScalars_map_smul_id,
-    representedAffineStalk_map_smul_id]
+    Stacks.AlgebraicGeometry.Space.representedAffineStalk_map_smul_id]
   rfl
 
 /-- The stalk ring maps of affine representables form a commutative square with the ring map
 of global functions: for `g : P ⟶ U` of affine objects and a geometric point `x̄'` of
 `yoneda.obj P`, the stalk map of `g` at `x̄'` restricted along `A ⟶ 𝒪_{g(x̄')}` is
 `A ⟶ A' ⟶ 𝒪_{x̄'}`. -/
-theorem stalkStructureMap_representedAffineStalkRingHom
-    (a : Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) :
-    (stalkStructureMap B S hS (representedSpaceMap B S hS g) x).hom
-        (representedAffineGlobalStalkRingHom B S hS U
-          (geometricPointMap (representedSpaceMap B S hS g).hom x) a) =
-      representedAffineGlobalStalkRingHom B S hS P x
-        ((representedAffineCommRingCatHom B S hS g).hom a) := by
-  have h := (representedAffinePullbackStalk_map_smul_id₁ B S hS g x a).symm.trans
-    (representedAffinePullbackStalk_map_smul_id₂ B S hS g x a)
-  have χ : (representedAffinePullbackStalk B S hS g x).obj
-      (ModuleCat.of Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)
-        Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) ≅
-      (representedAffineStalk B S hS P x).obj
-        (ModuleCat.of Γ((BigFppfOver.toScheme B S hS).obj P, ⊤)
-          Γ((BigFppfOver.toScheme B S hS).obj P, ⊤)) :=
-    (representedAffinePullbackStalkIso' B S hS g x).app _ ≪≫
-      (representedAffineStalk B S hS P x).mapIso
-        (ModuleCat.ExtendScalars.objSelfIso (representedAffineCommRingCatHom B S hS g).hom)
-  exact representedAffineStalkScalar_unique B S hS P x
+theorem _root_.Stacks.AlgebraicGeometry.Space.stalkStructureMap_representedAffineStalkRingHom
+    (a : Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)) :
+    (Stacks.AlgebraicGeometry.Space.stalkStructureMap B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) x).hom
+        (Stacks.AlgebraicGeometry.Space.representedAffineGlobalStalkRingHom B S hS U
+          (Stacks.AlgebraicGeometry.Space.geometricPointMap (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g).hom x) a) =
+      Stacks.AlgebraicGeometry.Space.representedAffineGlobalStalkRingHom B S hS P x
+        ((Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g).hom a) := by
+  have h := (Stacks.AlgebraicGeometry.Space.representedAffinePullbackStalk_map_smul_id₁ B S hS g x a).symm.trans
+    (Stacks.AlgebraicGeometry.Space.representedAffinePullbackStalk_map_smul_id₂ B S hS g x a)
+  have χ : (Stacks.AlgebraicGeometry.Space.representedAffinePullbackStalk B S hS g x).obj
+      (ModuleCat.of Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)
+        Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)) ≅
+      (Stacks.AlgebraicGeometry.Space.representedAffineStalk B S hS P x).obj
+        (ModuleCat.of Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj P, ⊤)
+          Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj P, ⊤)) :=
+    (Stacks.AlgebraicGeometry.Space.representedAffinePullbackStalkIso' B S hS g x).app _ ≪≫
+      (Stacks.AlgebraicGeometry.Space.representedAffineStalk B S hS P x).mapIso
+        (Stacks.ModuleCat.ExtendScalars.objSelfIso (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g).hom)
+  exact Stacks.AlgebraicGeometry.Space.representedAffineStalkScalar_unique B S hS P x
     (Stacks.ExtendScalarsComparison.smul_id_transport χ h)
 
 end Square

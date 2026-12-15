@@ -47,15 +47,17 @@ This gives the space `W₁` of the repaired proof of Stacks 0F4B.
 * [Stacks Project, Tag 0F4B](https://stacks.math.columbia.edu/tag/0F4B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
@@ -71,8 +73,8 @@ theorem exists_isSeparated_isPushout_of_isClosedMap_offDiagonal {Y U N : Algebra
     (hj : IsOpenImmersion B S hS j) {f : U₁ ⟶ U.obj} (hf : IsEtale B S hS f)
     (hfsep : IsSeparated B S hS f) {qU : U.obj ⟶ Y.obj} {qN : N.obj ⟶ Y.obj}
     (hqU : IsSeparated B S hS qU) (hqN : IsSeparated B S hS qN) (hcomm : f ≫ qU = j ≫ qN)
-    (hUV : IsClosedMorphism B S hS (pullback.lift f j hcomm : U₁ ⟶ pullback qU qN))
-    (hO : ∀ K : Set (points B S hS (pullback f f)), IsClosed K →
+    (hUV : IsClosedMorphism B S hS (pullback.lift f j hcomm : U₁ ⟶ Limits.pullback qU qN))
+    (hO : ∀ K : Set (points B S hS (Limits.pullback f f)), IsClosed K →
       Disjoint K (Set.range (pointsMap B S hS U₁ (pullback.diagonal f))) →
       IsClosed (pointsMap B S hS _ (pullback.map f f qN qN j j qU hcomm hcomm) '' K)) :
     ∃ (W : AlgebraicSpaces B S hS) (Uw : Subfunctor W.obj) (e : U.obj ≅ Uw.toFunctor)
@@ -162,11 +164,11 @@ theorem isClosedMorphism_pullbackLift_openSubspaceOfPoints (hV : IsAlgebraicSpac
     (hjN : jN ≫ (openSubspaceOfPoints B S hS X Nset).ι = j ≫ ι)
     (hcomm : (j ≫ ψ) ≫ q = jN ≫ (openSubspaceOfPoints B S hS X Nset).ι ≫ π) :
     IsClosedMorphism B S hS (pullback.lift (j ≫ ψ) jN hcomm :
-      U₁ ⟶ pullback q ((openSubspaceOfPoints B S hS X Nset).ι ≫ π)) := by
+      U₁ ⟶ Limits.pullback q ((openSubspaceOfPoints B S hS X Nset).ι ≫ π)) := by
   have : Mono ι := mono_of_presheaf_isOpenImmersion hι
   have : Mono j := mono_of_presheaf_isOpenImmersion hj
   have hΓ := isProper_pullbackLift_of_isProper B S hS hV hU hX hY hψ hπ h
-  have hP : IsAlgebraicSpace B S hS (pullback q π) := isAlgebraicSpace_pullback B S hS q π hU hX hY
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback q π) := isAlgebraicSpace_pullback B S hS q π hU hX hY
   have hΓcl : IsClosedMap (pointsMap B S hS V (pullback.lift ψ ι h)) :=
     isClosedMap_pointsMap_of_pullback_fst_id B S hS _ (hΓ.2.2 _ hP (𝟙 _))
   let ιN := pullback.map q ((openSubspaceOfPoints B S hS X Nset).ι ≫ π) q π (𝟙 U)
@@ -220,8 +222,8 @@ theorem isClosed_image_pullbackMap_openSubspaceOfPoints (hX : IsAlgebraicSpace B
     {jN : U₁ ⟶ (openSubspaceOfPoints B S hS X Nset).toFunctor}
     (hjN : jN ≫ (openSubspaceOfPoints B S hS X Nset).ι = e)
     (hcomm : f ≫ q = jN ≫ (openSubspaceOfPoints B S hS X Nset).ι ≫ π)
-    {K : Set (points B S hS (pullback f f))}
-    (hK : ∀ ρ : pullback f f ⟶ pullback π π, ρ ≫ pullback.fst π π = pullback.fst f f ≫ e →
+    {K : Set (points B S hS (Limits.pullback f f))}
+    (hK : ∀ ρ : Limits.pullback f f ⟶ Limits.pullback π π, ρ ≫ pullback.fst π π = pullback.fst f f ≫ e →
       ρ ≫ pullback.snd π π = pullback.snd f f ≫ e →
       closure (pointsMap B S hS _ ρ '' K) ∩
           (pointsMap B S hS _ (pullback.fst π π) ⁻¹' Nset ∩
@@ -284,7 +286,7 @@ proper over a Noetherian `Y`, `ι : V ⟶ X` an open immersion, `ψ : V ⟶ U` p
 are a proper `b : X' ⟶ X` with a lift `ι'` of `ι`, an open subspace `N` of `X'` containing `U₁`
 and the closure of `f⁻¹ Z` and meeting `V` only in `U₁`, and the pushout `W = U ⊔_{U₁} N` of
 Stacks 0DVJ, which is separated over `Y`. -/
-theorem exists_isSeparated_pushout_offDiagonal_chart (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_isSeparated_pushout_offDiagonal_chart (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hπ : IsProper B S hS π.hom) (hYN : IsNoetherian B S hS hZ Y.obj)
     (hV : IsAlgebraicSpace B S hS V) (hU : IsAlgebraicSpace B S hS U)
     (hU₁ : IsAlgebraicSpace B S hS U₁) (hψ : IsProper B S hS ψ) (hq : IsSeparated B S hS q)
@@ -373,7 +375,7 @@ theorem exists_isSeparated_pushout_of_isOpenImmersion (hπ : IsSeparated B S hS 
       (isOpenMap_pointsMap_of_isOpenImmersion B S hS _ hj).isOpen_range
     have hιemb := isOpenEmbedding_pointsMap_of_openImmersion hι
     rintro _ ⟨y, rfl⟩ hy
-    obtain ⟨v, hv, hve⟩ := (hιemb.closure_image_inter_range hjopen.isClosed_compl).subset
+    obtain ⟨v, hv, hve⟩ := ((Topology.IsOpenEmbedding.closure_image_inter_range hιemb hjopen.isClosed_compl)).subset
       ⟨hy, pointsMap B S hS _ j y, by rw [pointsMap_comp_apply]⟩
     exact hv ⟨y, hιinj (by rw [hve, pointsMap_comp_apply])⟩
   obtain ⟨jN, hjN, hjNo⟩ := exists_openImmersion_lift_openSubspaceOfPoints
@@ -400,3 +402,4 @@ end Gluing
 end AlgebraicGeometry.Space
 
 end
+end Stacks

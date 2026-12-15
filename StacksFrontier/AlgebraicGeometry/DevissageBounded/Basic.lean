@@ -110,7 +110,7 @@ geometric content of 01YH sits in `hdev`.
 
 noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits SheafOfModules
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits SheafOfModules _root_.Stacks.AlgebraicGeometry.SheafOfModules
 open Stacks.AlgebraicGeometry.CoherentDevissage
 
 universe u
@@ -144,7 +144,7 @@ theorem not_hasIdealDevissage_of_isEmpty (hX : IsEmpty X) (F : X.Modules) :
 isomorphic to the direct image of a quasi-coherent ideal sheaf on an integral closed subscheme
 of `X`. -/
 def IsIdealPushforward (M : X.Modules) : Prop :=
-  ∃ (Z : Scheme.{u}) (ι : Z ⟶ X) (_ : IsClosedImmersion ι) (_ : IsIntegral Z)
+  ∃ (Z : Scheme.{u}) (ι : Z ⟶ X) (_ : IsClosedImmersion ι) (_ : AlgebraicGeometry.IsIntegral Z)
     (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
     I.toSheafOfModules.IsQuasicoherent ∧
       Nonempty (M ≅ (Scheme.Modules.pushforward ι).obj I.toSheafOfModules)
@@ -158,8 +158,8 @@ be padded with identity maps. This is the shape of the finite filtration
 `0 = F_0 ⊂ F_1 ⊂ … ⊂ F_m = F` that [Stacks, Tag 01YF] produces. -/
 def HasDevissageWith (Q : X.Modules → Prop) (F : X.Modules) : Prop :=
   ∃ (n : ℕ) (G : ℕ → X.Modules) (f : ∀ i, G i ⟶ G (i + 1)),
-    (∀ i, i < n → Mono (f i)) ∧ IsZero (G 0) ∧ (∀ i, i ≤ n → (G i).IsCoherent) ∧
-      (∀ i, i < n → (cokernel (f i)).IsCoherent) ∧ Nonempty (G n ≅ F) ∧
+    (∀ i, i < n → Mono (f i)) ∧ IsZero (G 0) ∧ (∀ i, i ≤ n → (Root.SheafOfModules.IsCoherent (G i))) ∧
+      (∀ i, i < n → (Root.SheafOfModules.IsCoherent (cokernel (f i)))) ∧ Nonempty (G n ≅ F) ∧
       ∀ i, i < n → Q (cokernel (f i))
 
 /-- **The conclusion of [Stacks, Tag 01YF] for a single module.** `F` carries a finite filtration
@@ -203,11 +203,11 @@ This is `Stacks.AlgebraicGeometry.CoherentDevissage.property_of_monoChain` with 
 restricted to the indices the filtration actually uses. -/
 theorem property_of_monoChain_le (hzero : P (⊤_ X.Modules))
     (hext : ∀ S : ShortComplex X.Modules, S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent → P S.X₁ → P S.X₃ → P S.X₂)
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) → P S.X₁ → P S.X₃ → P S.X₂)
     (n : ℕ) (G : ℕ → X.Modules) (f : ∀ i, G i ⟶ G (i + 1))
     (hmono : ∀ i, i < n → Mono (f i)) (hzeroG : IsZero (G 0))
-    (hcoh : ∀ i, i ≤ n → (G i).IsCoherent)
-    (hcoker : ∀ i, i < n → (cokernel (f i)).IsCoherent)
+    (hcoh : ∀ i, i ≤ n → (Root.SheafOfModules.IsCoherent (G i)))
+    (hcoker : ∀ i, i < n → (Root.SheafOfModules.IsCoherent (cokernel (f i))))
     (hP : ∀ i, i < n → P (cokernel (f i))) :
     ∀ i, i ≤ n → P (G i) := by
   intro i
@@ -229,8 +229,8 @@ module, is stable under extensions of coherent modules, and holds on every coher
 class `Q`, then it holds on every module that `Q` filters. -/
 theorem property_of_hasDevissageWith (hzero : P (⊤_ X.Modules))
     (hext : ∀ S : ShortComplex X.Modules, S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent → P S.X₁ → P S.X₃ → P S.X₂)
-    {Q : X.Modules → Prop} (hQ : ∀ M : X.Modules, Q M → M.IsCoherent → P M)
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) → P S.X₁ → P S.X₃ → P S.X₂)
+    {Q : X.Modules → Prop} (hQ : ∀ M : X.Modules, Q M → (Root.SheafOfModules.IsCoherent M) → P M)
     (F : X.Modules) (hF : HasDevissageWith Q F) : P F := by
   obtain ⟨n, G, f, hmono, hzeroG, hcoh, hcoker, ⟨e⟩, hquot⟩ := hF
   exact property_of_iso P hzero hext e (hcoh n le_rfl)
@@ -241,12 +241,12 @@ theorem property_of_hasDevissageWith (hzero : P (⊤_ X.Modules))
 of the class `IsIdealPushforward`. -/
 private theorem property_of_isIdealPushforward (hzero : P (⊤_ X.Modules))
     (hext : ∀ S : ShortComplex X.Modules, S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent → P S.X₁ → P S.X₃ → P S.X₂)
-    (hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) → P S.X₁ → P S.X₃ → P S.X₂)
+    (hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
       (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
       I.toSheafOfModules.IsQuasicoherent →
       P ((Scheme.Modules.pushforward i).obj I.toSheafOfModules))
-    {M : X.Modules} (hM : IsIdealPushforward M) (hc : M.IsCoherent) : P M := by
+    {M : X.Modules} (hM : IsIdealPushforward M) (hc : (Root.SheafOfModules.IsCoherent M)) : P M := by
   obtain ⟨Z, ι, hι, hZ, I, hI, ⟨e⟩⟩ := hM
   have := hc
   exact property_of_iso P hzero hext e.symm (isCoherent_of_iso e.symm) (hideal ι I hI)
@@ -261,15 +261,15 @@ the hypothesis of `property_of_forall_hasIdealDevissage`, it is satisfiable on e
 `not_hasIdealDevissage_of_isEmpty` and `hasIdealDevissageLt_of_isZero`. The `[IsNoetherian X]` of
 Tag 01YG is used by the source only to obtain `hdev`, so it is not assumed here. -/
 theorem property_of_forall_hasIdealDevissageLt
-    (hdev : ∀ F : X.Modules, F.IsCoherent → HasIdealDevissageLt F)
+    (hdev : ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → HasIdealDevissageLt F)
     (hzero : P (⊤_ X.Modules))
     (hext : ∀ S : ShortComplex X.Modules, S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent → P S.X₁ → P S.X₃ → P S.X₂)
-    (hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) → P S.X₁ → P S.X₃ → P S.X₂)
+    (hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
       (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
       I.toSheafOfModules.IsQuasicoherent →
       P ((Scheme.Modules.pushforward i).obj I.toSheafOfModules)) :
-    ∀ F : X.Modules, F.IsCoherent → P F := by
+    ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → P F := by
   exact fun F hF => property_of_hasDevissageWith P hzero hext
     (fun _ => property_of_isIdealPushforward P hzero hext hideal) F (hdev F hF)
 
@@ -292,20 +292,20 @@ the filtration form, and `property_of_forall_isIdealDevissable` shows it is alre
 conclude [Stacks, Tag 01YG]. -/
 inductive IsIdealDevissable : X.Modules → Prop
   /-- A zero coherent module is ideal-dévissable. -/
-  | zero {F : X.Modules} (hF : IsZero F) (hc : F.IsCoherent) : IsIdealDevissable F
+  | zero {F : X.Modules} (hF : IsZero F) (hc : (Root.SheafOfModules.IsCoherent F)) : IsIdealDevissable F
   /-- The direct image of a quasi-coherent ideal sheaf on an integral closed subscheme is
   ideal-dévissable. -/
-  | ideal {F : X.Modules} (hF : IsIdealPushforward F) (hc : F.IsCoherent) :
+  | ideal {F : X.Modules} (hF : IsIdealPushforward F) (hc : (Root.SheafOfModules.IsCoherent F)) :
       IsIdealDevissable F
   /-- An extension of ideal-dévissable coherent modules is ideal-dévissable. -/
   | ext (S : ShortComplex X.Modules) (hS : S.ShortExact)
-      (h₁ : S.X₁.IsCoherent) (h₂ : S.X₂.IsCoherent) (h₃ : S.X₃.IsCoherent)
+      (h₁ : (Root.SheafOfModules.IsCoherent S.X₁)) (h₂ : (Root.SheafOfModules.IsCoherent S.X₂)) (h₃ : (Root.SheafOfModules.IsCoherent S.X₃))
       (hd₁ : IsIdealDevissable S.X₁) (hd₃ : IsIdealDevissable S.X₃) :
       IsIdealDevissable S.X₂
 
 /-- An ideal-dévissable module is coherent. -/
 theorem IsIdealDevissable.isCoherent {F : X.Modules} (hF : IsIdealDevissable F) :
-    F.IsCoherent := by
+    (Root.SheafOfModules.IsCoherent F) := by
   induction hF with
   | zero _ hc => exact hc
   | ideal _ hc => exact hc
@@ -329,8 +329,8 @@ theorem isIdealDevissable_of_hasIdealDevissageLt {F : X.Modules}
 `IsIdealDevissable` read as the dévissage principle. -/
 theorem property_of_isIdealDevissable (hzero : P (⊤_ X.Modules))
     (hext : ∀ S : ShortComplex X.Modules, S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent → P S.X₁ → P S.X₃ → P S.X₂)
-    (hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) → P S.X₁ → P S.X₃ → P S.X₂)
+    (hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
       (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
       I.toSheafOfModules.IsQuasicoherent →
       P ((Scheme.Modules.pushforward i).obj I.toSheafOfModules))
@@ -346,15 +346,15 @@ is the weakest of the three conditional forms of 01YG in this repository: its hy
 implied by that of `property_of_forall_hasIdealDevissageLt`, which is in turn implied by that of
 the original `property_of_forall_hasIdealDevissage`. -/
 theorem property_of_forall_isIdealDevissable
-    (hdev : ∀ F : X.Modules, F.IsCoherent → IsIdealDevissable F)
+    (hdev : ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → IsIdealDevissable F)
     (hzero : P (⊤_ X.Modules))
     (hext : ∀ S : ShortComplex X.Modules, S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent → P S.X₁ → P S.X₃ → P S.X₂)
-    (hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) → P S.X₁ → P S.X₃ → P S.X₂)
+    (hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
       (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
       I.toSheafOfModules.IsQuasicoherent →
       P ((Scheme.Modules.pushforward i).obj I.toSheafOfModules)) :
-    ∀ F : X.Modules, F.IsCoherent → P F :=
+    ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → P F :=
   fun F hF => property_of_isIdealDevissable P hzero hext hideal (hdev F hF)
 
 /-! ### The two-out-of-three hypothesis of [Stacks, Tag 01YH] -/
@@ -366,10 +366,10 @@ yields `P` on the zero module, so Tag 01YG's `hzero` is redundant in the presenc
 hypotheses rather than an extra assumption. -/
 theorem property_terminal_of_twoOutOfThree
     (hexact : ∀ S : ShortComplex X.Modules, S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent →
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) →
       ((P S.X₁ ∧ P S.X₂ → P S.X₃) ∧ (P S.X₁ ∧ P S.X₃ → P S.X₂) ∧
         (P S.X₂ ∧ P S.X₃ → P S.X₁)))
-    (G : X.Modules) (hG : G.IsCoherent) (hPG : P G) : P (⊤_ X.Modules) := by
+    (G : X.Modules) (hG : (Root.SheafOfModules.IsCoherent G)) (hPG : P G) : P (⊤_ X.Modules) := by
   have := hG
   refine (hexact (ShortComplex.mk (𝟙 G) (0 : G ⟶ ⊤_ X.Modules) (by simp))
     (ShortComplex.ShortExact.mk' ((ShortComplex.exact_iff_epi _ rfl).2 inferInstance)
@@ -380,11 +380,11 @@ theorem property_terminal_of_twoOutOfThree
 second clause. -/
 theorem ext_of_twoOutOfThree
     (hexact : ∀ S : ShortComplex X.Modules, S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent →
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) →
       ((P S.X₁ ∧ P S.X₂ → P S.X₃) ∧ (P S.X₁ ∧ P S.X₃ → P S.X₂) ∧
         (P S.X₂ ∧ P S.X₃ → P S.X₁))) :
     ∀ S : ShortComplex X.Modules, S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent → P S.X₁ → P S.X₃ → P S.X₂ :=
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) → P S.X₁ → P S.X₃ → P S.X₂ :=
   fun S hS h₁ h₂ h₃ hP₁ hP₃ => (hexact S hS h₁ h₂ h₃).2.1 ⟨hP₁, hP₃⟩
 
 /-- **[Stacks, Tag 01YH], conditional on a filtration with `P`-quotients.** Tag 01YH's
@@ -400,13 +400,13 @@ this repository. -/
 theorem property_of_irreducible_support_of_devissage
     (Z₀ : Set X)
     (hexact : ∀ S : ShortComplex X.Modules, S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent →
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) →
       ((P S.X₁ ∧ P S.X₂ → P S.X₃) ∧ (P S.X₁ ∧ P S.X₃ → P S.X₂) ∧
         (P S.X₂ ∧ P S.X₃ → P S.X₁)))
-    (G : X.Modules) (hG : G.IsCoherent) (hPG : P G)
-    (hdev : ∀ F : X.Modules, F.IsCoherent → SheafOfModules.supp F ⊆ Z₀ →
+    (G : X.Modules) (hG : (Root.SheafOfModules.IsCoherent G)) (hPG : P G)
+    (hdev : ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → SheafOfModules.supp F ⊆ Z₀ →
       HasDevissageWith P F) :
-    ∀ F : X.Modules, F.IsCoherent → SheafOfModules.supp F ⊆ Z₀ → P F :=
+    ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → SheafOfModules.supp F ⊆ Z₀ → P F :=
   fun F hF hsupp =>
     property_of_hasDevissageWith P
       (property_terminal_of_twoOutOfThree P hexact G hG hPG)

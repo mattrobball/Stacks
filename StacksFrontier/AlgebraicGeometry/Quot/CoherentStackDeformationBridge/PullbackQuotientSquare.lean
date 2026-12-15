@@ -27,16 +27,18 @@ which the extensions attached to lifts are written
 * [Stacks Project, Tag 08KB](https://stacks.math.columbia.edu/tag/08KB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The sheaves of rings of the small étale ringed topos of an algebraic space compose with the
 forgetful functor to sets (instance search reaches this only slowly through
@@ -102,7 +104,7 @@ theorem unit_comp_map_comp_pushforwardModulesIsoModulePushforward {X Y : Algebra
       (smallEtaleRingedToposHom B S hS f).pushforwardModules.map φ) ≫
       (pushforwardModulesIsoModulePushforward B S hS f).hom.app N =
     (modulePullbackAdjunction B S hS f).unit.app M ≫ (modulePushforward B S hS f).map φ :=
-  transport_comp_map (pushforwardModulesIsoModulePushforward B S hS f) _ _ φ
+  CategoryTheory.transport_comp_map (pushforwardModulesIsoModulePushforward B S hS f) _ _ φ
     (viaComparison_unit_app_comp_pushforwardModulesIsoModulePushforward f M)
 
 /-- The unit of the small étale ringed topoi followed by a direct image and by the
@@ -144,10 +146,11 @@ theorem unit_comp_map_comp_pushforwardModulesCompAt_comp {X₀ X₂ X₁ : Algeb
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
   {ξ : CoherentObject D} {T' T'₂ : SchemesOver D.Y} {h : ξ.T ⟶ T'} {h₂ : ξ.T ⟶ T'₂}
 
 /-- The reduction of a lift, read through the identification of the two direct images along
@@ -262,3 +265,4 @@ theorem ThickeningLift.unit_comp_map_pullback_toThickened (g : T'₂ ⟶ T') (hg
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

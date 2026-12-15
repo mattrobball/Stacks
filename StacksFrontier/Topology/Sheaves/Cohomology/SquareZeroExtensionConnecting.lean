@@ -54,12 +54,12 @@ two use the same sign convention (the Čech coboundary of the local lifts).
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace CechCochains
+open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace _root_.Stacks.CechCochains
 open Stacks.Cohomology.CechOne Stacks.Cohomology.CechBoundary
 
 universe u

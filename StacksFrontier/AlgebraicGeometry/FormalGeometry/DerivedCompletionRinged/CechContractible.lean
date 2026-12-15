@@ -89,9 +89,10 @@ No `@[stacks]` attribute is attached here. This is the contractibility step in t
 * [Stacks Project, Tag 0G6F](https://stacks.math.columbia.edu/tag/0G6F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -487,6 +488,7 @@ end Derived
 end CategoryTheory.AlternatingCech
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {R A B : Sheaf J RingCat.{w}}
@@ -510,11 +512,12 @@ theorem isIso_unitRestrictScalarsMap {αA : R ⟶ A} {αB : R ⟶ B} (β : A ⟶
 end SheafOfModules
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory.AlternatingCech
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- An endomorphism of `𝒪_{f_S}` fixing the map `𝒪 ⟶ 𝒪_{f_S}` is the identity. -/
 private theorem eq_id_of_toAwaySheaf_comp_eq (S : Finset (Fin r))
@@ -581,7 +584,7 @@ there is contractible. -/
 def homotopyIdZero_extendedAlternatingCech (j : Fin r)
     (hj : ∀ U : X.Cᵒᵖ, IsUnit (globalSectionVal (f j) U)) :
     Homotopy (𝟙 (extendedAlternatingCech X f)) 0 :=
-  AlternatingCech.homotopyIdZero (awayLocalizationFunctor X f) j
+  CategoryTheory.AlternatingCech.homotopyIdZero (awayLocalizationFunctor X f) j
     fun hST hTS ↦ isIso_awayModuleTransition_of_subset_insert X f j hj hST hTS
 
 /-- **The extended alternating Čech complex of `f_1, …, f_r` is a zero object of `D(𝒪)` when one
@@ -589,7 +592,7 @@ of the sections is a unit.** -/
 theorem isZero_Q_extendedAlternatingCech_of_isUnit (j : Fin r)
     (hj : ∀ U : X.Cᵒᵖ, IsUnit (globalSectionVal (f j) U)) :
     IsZero (DerivedCategory.Q.obj (extendedAlternatingCech X f)) :=
-  AlternatingCech.isZero_Q_obj_of_homotopy_id_zero _
+  CategoryTheory.AlternatingCech.isZero_Q_obj_of_homotopy_id_zero _
     (homotopyIdZero_extendedAlternatingCech X f j hj)
 
 end Derived
@@ -597,3 +600,4 @@ end Derived
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -42,7 +42,7 @@ and `H_0(G, M)` is, naturally in `M`, the module of coinvariants `M_G`
 
 open CategoryTheory CategoryTheory.Limits Stacks.GroupCohomology
 
-open scoped CharacterModule.MulOppositeAction
+open scoped _root_.Stacks.CharacterModule.MulOppositeAction
 
 universe w
 

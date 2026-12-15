@@ -69,9 +69,9 @@ theorem killFirst_right_mem (r : MvPowerSeries (Fin n) Λ)
       exact Ideal.mem_span_singleton_self _
     · rintro _ ⟨i, rfl⟩
       rw [SetLike.mem_coe, Ideal.mem_comap]
-      change killFirst Λ n (right Λ n (X i)) ∈ _
-      have h : killFirst Λ n (right Λ n (X i)) = 0 := by
-        change killCompl _ (rename _ (X i)) = 0
+      change killFirst Λ n (right Λ n (_root_.MvPowerSeries.X i)) ∈ _
+      have h : killFirst Λ n (right Λ n (_root_.MvPowerSeries.X i)) = 0 := by
+        change killCompl _ (rename _ (_root_.MvPowerSeries.X i)) = 0
         rw [rename_X]
         exact killCompl_X_eq_zero (by simp)
       rw [h]

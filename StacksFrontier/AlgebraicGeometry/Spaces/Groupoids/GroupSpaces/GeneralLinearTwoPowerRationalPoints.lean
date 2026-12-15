@@ -55,13 +55,15 @@ is fullness of the Yoneda embedding.
 * [Stacks Project, Tag 0AEM](https://stacks.math.columbia.edu/tag/0AEM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CommRingCat
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CommRingCat
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The tuple of matrices named by a retraction -/
 
@@ -153,15 +155,15 @@ end Ring
 converse of `AlgebraicGeometry.specMap_comp_specMap_eq_id`: `Spec` is fully faithful on affine
 spectra, so the triangle of schemes is the triangle of rings. -/
 theorem comp_eq_id_of_specMap_comp_specMap_eq_id {R A : CommRingCat.{u}} (α : R ⟶ A) (γ : A ⟶ R)
-    (h : Spec.map γ ≫ Spec.map α = 𝟙 (Spec R)) : α ≫ γ = 𝟙 R :=
-  Spec.map_injective (by rwa [Spec.map_comp, Spec.map_id])
+    (h : AlgebraicGeometry.Spec.map γ ≫ AlgebraicGeometry.Spec.map α = 𝟙 (AlgebraicGeometry.Spec R)) : α ≫ γ = 𝟙 R :=
+  AlgebraicGeometry.Spec.map_injective (by rwa [AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_id])
 
 /-! ### The `k`-points of the site object and of the functor of points -/
 
 namespace Space
 
 variable (k : Type u) [Field k] (B : BigFppfSite.{u})
-  (hk : B.Contains (Spec (CommRingCat.of k))) (m : ℕ)
+  (hk : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of k))) (m : ℕ)
 
 /-- **Every section of the structure morphism of the site object `(GL₂)^m` is the `k`-point named
 by an `m`-tuple of invertible two-by-two matrices.**
@@ -171,14 +173,14 @@ ring map, and the triangle over `Spec k` says that this ring map is a retraction
 map of the coordinate ring; so
 `AlgebraicGeometry.exists_eq_generalLinearTwoPowerPoint` applies. -/
 theorem exists_eq_generalLinearTwoPowerSitePoint
-    (ξ : (Over.mk (𝟙 (B.obj hk)) : BigFppfOver B (Spec (CommRingCat.of k)) hk) ⟶
+    (ξ : (Over.mk (𝟙 (B.obj hk)) : BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk) ⟶
       generalLinearTwoPowerSiteObject k B hk m) :
     ∃ M : Fin m → Matrix.GeneralLinearGroup (Fin 2) k,
       generalLinearTwoPowerSitePoint k B hk m M = ξ := by
-  have hw : ξ.left.hom ≫ Spec.map (generalLinearTwoPowerStructureMap k m) =
-      𝟙 (Spec (CommRingCat.of k)) :=
+  have hw : ξ.left.hom ≫ AlgebraicGeometry.Spec.map (generalLinearTwoPowerStructureMap k m) =
+      𝟙 (AlgebraicGeometry.Spec (CommRingCat.of k)) :=
     congrArg (fun t : B.obj hk ⟶ B.obj hk => t.hom) (Over.w ξ)
-  obtain ⟨γ, hγ⟩ := Spec.map_surjective ξ.left.hom
+  obtain ⟨γ, hγ⟩ := AlgebraicGeometry.Spec.map_surjective ξ.left.hom
   rw [← hγ] at hw
   have hret : γ.hom.comp (algebraMap k (generalLinearTwoPowerCoordinateRing k m)) =
       RingHom.id k := by
@@ -187,7 +189,7 @@ theorem exists_eq_generalLinearTwoPowerSitePoint
   obtain ⟨M, hM⟩ := exists_eq_generalLinearTwoPowerPoint k m γ.hom hret
   refine ⟨M, Over.OverMorphism.ext ?_⟩
   apply ObjectProperty.hom_ext
-  change Spec.map (CommRingCat.ofHom (generalLinearTwoPowerPoint k m M)) = ξ.left.hom
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (generalLinearTwoPowerPoint k m M)) = ξ.left.hom
   rwa [hM, CommRingCat.ofHom_hom]
 
 /-- **Every rational point of the functor of points of `(GL₂)^m` is the `k`-point named by an
@@ -206,3 +208,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

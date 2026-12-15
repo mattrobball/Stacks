@@ -128,7 +128,7 @@ with this statement the strict drop of the measure at the upper end is available
 subalgebra the spreading-out produces. -/
 theorem exists_isFinite_subalg_mem_supp_cokernel {X' X : Scheme.{u}} (f : X' ⟶ X) [IsFinite f]
     [IsLocallyNoetherian X] [AlgebraSheaf.IsQuasicoherent (pushforwardAlgebra f)]
-    [(AlgebraSheaf.underlyingModule (pushforwardAlgebra f) : X.Modules).IsCoherent]
+    [(Root.SheafOfModules.IsCoherent (AlgebraSheaf.underlyingModule (pushforwardAlgebra f) : X.Modules))]
     {U : X.Opens} (hU : IsAffineOpen U) {x : X} (hx : x ∈ U) (hcl : IsClosed ({x} : Set X))
     (hne : letI : Algebra (X.presheaf.stalk x) ((f.base _* X'.presheaf).stalk x) :=
         ((TopCat.Presheaf.stalkFunctor CommRingCat.{u} x).map f.c).hom.toAlgebra
@@ -232,7 +232,7 @@ The two clauses are the hypotheses of
 `hb` already witnesses `𝒪_{X,x} ≠ (f_*𝒪_{X'})_x`. -/
 theorem exists_isFinite_subalg_mem_supp_cokernel_both {X' X : Scheme.{u}} (f : X' ⟶ X)
     [IsFinite f] [IsLocallyNoetherian X] [AlgebraSheaf.IsQuasicoherent (pushforwardAlgebra f)]
-    [(AlgebraSheaf.underlyingModule (pushforwardAlgebra f) : X.Modules).IsCoherent]
+    [(Root.SheafOfModules.IsCoherent (AlgebraSheaf.underlyingModule (pushforwardAlgebra f) : X.Modules))]
     (hmono : Mono (pushforwardAlgebra f).hom)
     {U : X.Opens} (hU : IsAffineOpen U) {x : X} (hx : x ∈ U) (hcl : IsClosed ({x} : Set X))
     (hb : letI : Algebra (X.presheaf.stalk x) ((f.base _* X'.presheaf).stalk x) :=

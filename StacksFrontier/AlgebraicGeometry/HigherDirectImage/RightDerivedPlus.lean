@@ -58,7 +58,7 @@ noncomputable def unitTargetIso (RF : Plus A ⥤ Plus B) :
     (HomotopyCategory.Plus.singleFunctor A 0 ⋙ Plus.Qh ⋙ RF) ⋙ Plus.homologyFunctor B 0 ≅
       Plus.singleFunctor A 0 ⋙ RF ⋙ Plus.homologyFunctor B 0 :=
   Functor.isoWhiskerRight ((Functor.associator _ _ _).symm ≪≫
-      Functor.isoWhiskerRight (Functor.singleFunctorPlusIsoCompQh (A := A) 0).symm RF)
+      Functor.isoWhiskerRight (CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).symm RF)
       (Plus.homologyFunctor B 0) ≪≫
     Functor.associator _ _ _
 
@@ -66,9 +66,9 @@ noncomputable def unitTargetIso (RF : Plus A ⥤ Plus B) :
 
 This is the object-level form of part (1) of [Stacks, Tag 05TD]. -/
 theorem isZero_rightDerivedPlus_obj (i : ℤ) (hi : i < 0) (X : A) :
-    IsZero ((F.rightDerivedPlus i).obj X) :=
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus F i)).obj X) :=
   (Functor.isZero_iff _).1
-    ((Functor.isZero_and_preservesFiniteLimits_and_isIso_iff_preservesFiniteLimits
+    ((CategoryTheory.Functor.isZero_and_preservesFiniteLimits_and_isIso_iff_preservesFiniteLimits
       F F.rightDerivedFunctorPlus F.rightDerivedFunctorPlusUnith).1 i hi) X
 
 /-- **A left exact functor is its own zeroth right derived functor**: `R ⁰ F ≅ F`.
@@ -76,11 +76,11 @@ theorem isZero_rightDerivedPlus_obj (i : ℤ) (hi : i < 0) (X : A) :
 The isomorphism is `H ⁰` of the unit of `F.rightDerivedFunctorPlus` at the complexes `X[0]`,
 which is invertible by part (3) of [Stacks, Tag 05TD]. -/
 noncomputable def rightDerivedPlusZeroIso [PreservesFiniteLimits F] :
-    F.rightDerivedPlus 0 ≅ F :=
+    (CategoryTheory.Functor.rightDerivedPlus F 0) ≅ F :=
   have _happ : ∀ X : A, IsIso ((Functor.whiskerRight (Functor.whiskerLeft
       (HomotopyCategory.Plus.singleFunctor A 0) F.rightDerivedFunctorPlusUnith)
         (Plus.homologyFunctor B 0)).app X) := fun X =>
-    (Functor.isZero_and_preservesFiniteLimits_and_isIso_iff_preservesFiniteLimits
+    (CategoryTheory.Functor.isZero_and_preservesFiniteLimits_and_isIso_iff_preservesFiniteLimits
       F F.rightDerivedFunctorPlus F.rightDerivedFunctorPlusUnith).2.2.2 inferInstance X
   have : IsIso (Functor.whiskerRight (Functor.whiskerLeft
       (HomotopyCategory.Plus.singleFunctor A 0) F.rightDerivedFunctorPlusUnith)
@@ -94,7 +94,7 @@ noncomputable def rightDerivedPlusZeroIso [PreservesFiniteLimits F] :
 /-- The value of `rightDerivedPlusZeroIso` at an object: `R ⁰ F (X) ≅ F (X)` for left exact
 `F`. -/
 noncomputable def rightDerivedPlusZeroObjIso [PreservesFiniteLimits F] (X : A) :
-    (F.rightDerivedPlus 0).obj X ≅ F.obj X :=
+    ((CategoryTheory.Functor.rightDerivedPlus F 0)).obj X ≅ F.obj X :=
   (rightDerivedPlusZeroIso F).app X
 
 end Stacks.RightDerivedPlus

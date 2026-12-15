@@ -71,7 +71,7 @@ instance search would otherwise choose the locally small model for sheaves of mo
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -104,8 +104,8 @@ theorem isZero_restrict_of_isZero_restrict {X Z : Scheme.{u}} (U : X.Opens) (G :
 
 /-- `Spec k` is a Gorenstein scheme: its only affine open `⊤` has a field of sections. -/
 theorem isGorenstein_spec_field (k : Type u) [Field k] :
-    IsGorenstein (Spec (CommRingCat.of k)) := by
-  refine isGorenstein_of_isRegular _ fun _ => ⟨⟨⊤, isAffineOpen_top _⟩, trivial, ?_⟩
+    AlgebraicGeometry.IsGorenstein (Spec (CommRingCat.of k)) := by
+  refine AlgebraicGeometry.isGorenstein_of_isRegular _ fun _ => ⟨⟨⊤, isAffineOpen_top _⟩, trivial, ?_⟩
   exact IsRegularRing.of_ringEquiv
     (Scheme.ΓSpecIso (CommRingCat.of k)).symm.commRingCatIsoToRingEquiv
 
@@ -127,8 +127,8 @@ neighbourhood `W` such that for every open immersion `i : Z ⟶ V` with image in
 restriction of `ω = g^!𝒪_{Spec k}` along `i` is `𝒪_Z` placed in degree `-1`. -/
 theorem exists_restrict_upperShriek_iso_single {V : Scheme.{u}}
     (g : V ⟶ Spec (CommRingCat.of k)) [IsSeparated g] [LocallyOfFiniteType g] [QuasiCompact g]
-    (hg : SyntomicOfRelativeDimension 1 g)
-    (j : CompactificationOf (Over.mk (ftsHomToBase g).left)) (x : V) :
+    (hg : AlgebraicGeometry.SyntomicOfRelativeDimension 1 g)
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (ftsHomToBase g).left)) (x : V) :
     ∃ W : V.Opens, x ∈ W ∧ ∀ {Z : Scheme.{u}} (i : Z ⟶ V) [IsOpenImmersion i],
       Set.range i ⊆ (W : Set V) →
       Nonempty ((Scheme.Modules.restrictFunctor i).mapDerivedCategory.obj
@@ -138,13 +138,13 @@ theorem exists_restrict_upperShriek_iso_single {V : Scheme.{u}}
   classical
   let φ := ftsHomToBase g
   let ω := relativeDualizingComplexObj φ j
-  have hsyn : Syntomic g := hg.1
+  have hsyn : AlgebraicGeometry.Syntomic g := hg.1
   have : Flat φ.left := AlgebraicGeometry.flat hsyn
   have : LocallyOfFinitePresentation φ.left := AlgebraicGeometry.locallyOfFinitePresentation hsyn
   have : IsLocallyNoetherian V := LocallyOfFiniteType.isLocallyNoetherian g
-  have hGk : IsGorenstein (Spec (CommRingCat.of k)) := isGorenstein_spec_field k
-  have hG : IsGorenstein V := isGorenstein_of_isLocalCompleteIntersectionMorphism g
-    (isLocalCompleteIntersectionMorphism_of_syntomic hsyn) hGk
+  have hGk : AlgebraicGeometry.IsGorenstein (Spec (CommRingCat.of k)) := isGorenstein_spec_field k
+  have hG : AlgebraicGeometry.IsGorenstein V := AlgebraicGeometry.isGorenstein_of_isLocalCompleteIntersectionMorphism g
+    (AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_syntomic hsyn) hGk
   -- `ω` is a dualizing complex
   have h0 : IsDualizingComplex
       (DerivedPushforward.derivedStructureSheaf (Spec (CommRingCat.of k))).obj :=
@@ -154,7 +154,7 @@ theorem exists_restrict_upperShriek_iso_single {V : Scheme.{u}}
     exists_stalk_homology_concentrated_free_of_isGorensteinLocalRing hω x
       (hG.isGorensteinLocalRing x)
   -- the cohomology sheaves of `ω` are coherent
-  have hcoh : ∀ i : ℤ, _root_.SheafOfModules.IsCoherent
+  have hcoh : ∀ i : ℤ, Root.SheafOfModules.IsCoherent
       ((DerivedCategory.homologyFunctor V.Modules i).obj ω) := fun i =>
     (derivedCategoryBBounded_upperShriek_derivedStructureSheaf φ j (fun y => by
       obtain ⟨_, ⟨B, hB, rfl⟩, hyB, -⟩ :=
@@ -167,12 +167,12 @@ theorem exists_restrict_upperShriek_iso_single {V : Scheme.{u}}
       let p := (Dualizing.nonempty_polynomialPresentation _ hft).some
       exact ⟨A, hA, B, hB, hAB, hyA, p, upperShriekStructureSheafCharts φ j B hB A hA hAB p⟩)).2 i
   -- `H^n(ω)` is free of rank one near `x`
-  obtain ⟨W₁, hxW₁, ⟨eW₁⟩⟩ := Scheme.Modules.exists_free_restrict_of_stalk_basis _ (hcoh n) x
+  obtain ⟨W₁, hxW₁, ⟨eW₁⟩⟩ := AlgebraicGeometry.Scheme.Modules.exists_free_restrict_of_stalk_basis _ (hcoh n) x
     ((Module.Basis.singleton (Fin 1) (V.presheaf.stalk x)).map e.toLinearEquiv.symm)
   -- near `x` the cohomology sheaves of `ω` vanish outside degree `-1`
-  have hCM : φ.left.IsCohenMacaulay (isLocallyNoetherian_fiber_left φ) :=
-    isCohenMacaulay_of_syntomic hsyn _
-  have : IsAffine (FTS.mk (𝟙 (Spec (CommRingCat.of k)))).left :=
+  have hCM : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay φ.left (isLocallyNoetherian_fiber_left φ)) :=
+    AlgebraicGeometry.isCohenMacaulay_of_syntomic hsyn _
+  have : IsAffine (AlgebraicGeometry.FTS.mk (𝟙 (Spec (CommRingCat.of k)))).left :=
     inferInstanceAs (IsAffine (Spec (CommRingCat.of k)))
   obtain ⟨U, hU, -, hxU, hUW₁, N, -, -, hNz, -, he⟩ :=
     exists_chart_homology_of_isCohenMacaulayAt (upperShriekStructureSheafCharts φ j) x
@@ -238,9 +238,9 @@ theorem nonempty_restrict_standard_iso_single {V Z : Scheme.{u}} (i : Z ⟶ V) [
   let e₁ := (Stacks.Injectives.mapDerivedCategoryTargetModelIso.{u} Z.Modules
     (hd₁ := HasDerivedCategory.standard V.Modules) F).app ω
   let e₂ := Stacks.Injectives.mapDerivedCategoryObjIso.{u} V.Modules
-    (hd₂ := Scheme.Modules.hasDerivedCategory Z) F ω
+    (hd₂ := AlgebraicGeometry.Scheme.Modules.hasDerivedCategory Z) F ω
   let e₄ := (@DerivedCategory.singleFunctorIsoCompQ Z.Modules _ _
-      (Scheme.Modules.hasDerivedCategory Z) n).app O ≪≫
+      (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory Z) n).app O ≪≫
     E.functor.mapIso ((@DerivedCategory.singleFunctorIsoCompQ Z.Modules _ _
       (HasDerivedCategory.standard Z.Modules) n).app O).symm
   exact ⟨E.fullyFaithfulFunctor.preimageIso (e₁ ≪≫ e₂ ≪≫ e ≪≫ e₄)⟩
@@ -256,12 +256,12 @@ variable {k : Type u} [Field k]
 
 /-- A morphism syntomic of relative dimension `d` is flat. -/
 theorem flat_of_syntomicOfRelativeDimension {d : ℕ} {X S : Scheme.{u}} {f : X ⟶ S}
-    (hf : SyntomicOfRelativeDimension d f) : Flat f :=
+    (hf : AlgebraicGeometry.SyntomicOfRelativeDimension d f) : Flat f :=
   AlgebraicGeometry.flat hf.1
 
 /-- A morphism syntomic of relative dimension `d` is locally of finite presentation. -/
 theorem locallyOfFinitePresentation_of_syntomicOfRelativeDimension {d : ℕ} {X S : Scheme.{u}}
-    {f : X ⟶ S} (hf : SyntomicOfRelativeDimension d f) : LocallyOfFinitePresentation f :=
+    {f : X ⟶ S} (hf : AlgebraicGeometry.SyntomicOfRelativeDimension d f) : LocallyOfFinitePresentation f :=
   AlgebraicGeometry.locallyOfFinitePresentation hf.1
 
 /-- **A relative dualizing complex of a syntomic curve over a field is locally `𝒪[1]`.** Let
@@ -274,22 +274,22 @@ On an affine open `V ∋ x` the restriction of `(K, ξ)` is a relative dualizing
 `V ⟶ Spec k`, as is `f_V^!𝒪_{Spec k}` (Stacks 0E9W), so the two agree (Stacks 0E2W), and
 `f_V^!𝒪_{Spec k}` is `𝒪[1]` near `x` by `exists_restrict_upperShriek_iso_single`. -/
 theorem exists_derivedPullback_iso_single {U : Scheme.{u}} (f : U ⟶ Spec (CommRingCat.of k))
-    (hf : SyntomicOfRelativeDimension 1 f) (D : f.DiagonalOpen)
-    (K : @DerivedCategory (_root_.StrictlyPerfect.OXMod.{u, u} U.toRingedSpace) _ _
+    (hf : AlgebraicGeometry.SyntomicOfRelativeDimension 1 f) (D : (AlgebraicGeometry.Scheme.Hom.DiagonalOpen f))
+    (K : @DerivedCategory (StrictlyPerfect.OXMod.{u, u} U.toRingedSpace) _ _
       (HasDerivedCategory.standard _))
     (ξ : D.diagonalObject ⟶ D.derivedPullbackProj K)
-    (hK : letI := HasDerivedCategory.standard (_root_.StrictlyPerfect.OXMod.{u, u}
-        ((Spec (CommRingCat.of k)).toRingedSpace.inverseImage f.base))
+    (hK : letI := HasDerivedCategory.standard (StrictlyPerfect.OXMod.{u, u}
+        ((AlgebraicGeometry.RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace f.base)))
       letI := fun W : Opens
-          ((Spec (CommRingCat.of k)).toRingedSpace.inverseImage f.base).carrier =>
-        HasDerivedCategory.standard (_root_.StrictlyPerfect.OXMod.{u, u}
-          (((Spec (CommRingCat.of k)).toRingedSpace.inverseImage f.base).restrict
+          ((AlgebraicGeometry.RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace f.base)).carrier =>
+        HasDerivedCategory.standard (StrictlyPerfect.OXMod.{u, u}
+          (((AlgebraicGeometry.RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace f.base)).restrict
             W.isOpenEmbedding))
       haveI := flat_of_syntomicOfRelativeDimension hf
       haveI := locallyOfFinitePresentation_of_syntomicOfRelativeDimension hf
-      Scheme.Hom.IsRelativeDualizingComplex.{u + 1, u} f
-        (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-          (RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace f.base)) D K ξ)
+      AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex.{u + 1, u} f
+        (AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+          (AlgebraicGeometry.RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace f.base)) D K ξ)
     (x : U) :
     ∃ U' : U.Opens, x ∈ U' ∧
       Nonempty ((@Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback _ _
@@ -304,7 +304,7 @@ theorem exists_derivedPullback_iso_single {U : Scheme.{u}} (f : U ⟶ Spec (Comm
   let V : U.Opens := V₀
   have : IsAffine V.toScheme := hV
   let g := V.ι ≫ f
-  have hg : SyntomicOfRelativeDimension 1 g := syntomicOfRelativeDimension_one_comp_etale f V.ι hf
+  have hg : AlgebraicGeometry.SyntomicOfRelativeDimension 1 g := AlgebraicGeometry.syntomicOfRelativeDimension_one_comp_etale f V.ι hf
   have : IsSeparated g := inferInstance
   have : LocallyOfFiniteType g := inferInstance
   have : QuasiCompact g := inferInstance
@@ -332,34 +332,34 @@ theorem exists_derivedPullback_iso_single {U : Scheme.{u}} (f : U ⟶ Spec (Comm
     exact hw
   obtain ⟨eA⟩ := hW i hiW
   obtain ⟨eS⟩ := nonempty_restrict_standard_iso_single i _ (-1) ⟨eA⟩
-  exact ⟨U', hxU', ⟨Scheme.derivedPullbackCongrObj hfac.symm K ≪≫
-    (Scheme.derivedPullbackCompObj i V.ι K).symm ≪≫
+  exact ⟨U', hxU', ⟨AlgebraicGeometry.Scheme.derivedPullbackCongrObj hfac.symm K ≪≫
+    (AlgebraicGeometry.Scheme.derivedPullbackCompObj i V.ι K).symm ≪≫
     (@Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback _ _
       i.toLRSHom.toShHom (HasDerivedCategory.standard _) (HasDerivedCategory.standard _)
       _).mapIso α ≪≫
-    ((Scheme.Modules.derivedRestrictIsoDerivedPullback i).app _).symm ≪≫ eS⟩⟩
+    ((AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback i).app _).symm ≪≫ eS⟩⟩
 
 /-- **The cohomology sheaves of a relative dualizing complex of a syntomic curve over a field,
 locally.** In the situation of `exists_derivedPullback_iso_single`, every point `x` of `U` has an
 open neighbourhood `U'` on which each cohomology sheaf `H^m(K)` (at the standard model) is the
 cohomology sheaf `H^m(𝒪_{U'}[1])`. -/
 theorem exists_restrict_homology_iso {U : Scheme.{u}} (f : U ⟶ Spec (CommRingCat.of k))
-    (hf : SyntomicOfRelativeDimension 1 f) (D : f.DiagonalOpen)
-    (K : @DerivedCategory (_root_.StrictlyPerfect.OXMod.{u, u} U.toRingedSpace) _ _
+    (hf : AlgebraicGeometry.SyntomicOfRelativeDimension 1 f) (D : (AlgebraicGeometry.Scheme.Hom.DiagonalOpen f))
+    (K : @DerivedCategory (StrictlyPerfect.OXMod.{u, u} U.toRingedSpace) _ _
       (HasDerivedCategory.standard _))
     (ξ : D.diagonalObject ⟶ D.derivedPullbackProj K)
-    (hK : letI := HasDerivedCategory.standard (_root_.StrictlyPerfect.OXMod.{u, u}
-        ((Spec (CommRingCat.of k)).toRingedSpace.inverseImage f.base))
+    (hK : letI := HasDerivedCategory.standard (StrictlyPerfect.OXMod.{u, u}
+        ((AlgebraicGeometry.RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace f.base)))
       letI := fun W : Opens
-          ((Spec (CommRingCat.of k)).toRingedSpace.inverseImage f.base).carrier =>
-        HasDerivedCategory.standard (_root_.StrictlyPerfect.OXMod.{u, u}
-          (((Spec (CommRingCat.of k)).toRingedSpace.inverseImage f.base).restrict
+          ((AlgebraicGeometry.RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace f.base)).carrier =>
+        HasDerivedCategory.standard (StrictlyPerfect.OXMod.{u, u}
+          (((AlgebraicGeometry.RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace f.base)).restrict
             W.isOpenEmbedding))
       haveI := flat_of_syntomicOfRelativeDimension hf
       haveI := locallyOfFinitePresentation_of_syntomicOfRelativeDimension hf
-      Scheme.Hom.IsRelativeDualizingComplex.{u + 1, u} f
-        (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-          (RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace f.base)) D K ξ)
+      AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex.{u + 1, u} f
+        (AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+          (AlgebraicGeometry.RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace f.base)) D K ξ)
     (x : U) :
     ∃ U' : U.Opens, x ∈ U' ∧
       letI := HasDerivedCategory.standard U.Modules
@@ -376,27 +376,27 @@ theorem exists_restrict_homology_iso {U : Scheme.{u}} (f : U ⟶ Spec (CommRingC
   exact ⟨((StacksDraft.DerivedCategoryHomology.mapDerivedCategoryHomologyIso
       (Scheme.Modules.restrictFunctor U'.ι) m).app K).symm ≪≫
     (DerivedCategory.homologyFunctor U'.toScheme.Modules m).mapIso
-      ((Scheme.Modules.derivedRestrictIsoDerivedPullback U'.ι).app K ≪≫ e)⟩
+      ((AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback U'.ι).app K ≪≫ e)⟩
 
 /-- **A relative dualizing complex of a syntomic curve over a field has cohomology only in degree
 `-1`.** In the situation of `exists_derivedPullback_iso_single`, `H^m(K) = 0` for `m ≠ -1`. -/
 theorem isZero_homology_of_ne {U : Scheme.{u}} (f : U ⟶ Spec (CommRingCat.of k))
-    (hf : SyntomicOfRelativeDimension 1 f) (D : f.DiagonalOpen)
-    (K : @DerivedCategory (_root_.StrictlyPerfect.OXMod.{u, u} U.toRingedSpace) _ _
+    (hf : AlgebraicGeometry.SyntomicOfRelativeDimension 1 f) (D : (AlgebraicGeometry.Scheme.Hom.DiagonalOpen f))
+    (K : @DerivedCategory (StrictlyPerfect.OXMod.{u, u} U.toRingedSpace) _ _
       (HasDerivedCategory.standard _))
     (ξ : D.diagonalObject ⟶ D.derivedPullbackProj K)
-    (hK : letI := HasDerivedCategory.standard (_root_.StrictlyPerfect.OXMod.{u, u}
-        ((Spec (CommRingCat.of k)).toRingedSpace.inverseImage f.base))
+    (hK : letI := HasDerivedCategory.standard (StrictlyPerfect.OXMod.{u, u}
+        ((AlgebraicGeometry.RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace f.base)))
       letI := fun W : Opens
-          ((Spec (CommRingCat.of k)).toRingedSpace.inverseImage f.base).carrier =>
-        HasDerivedCategory.standard (_root_.StrictlyPerfect.OXMod.{u, u}
-          (((Spec (CommRingCat.of k)).toRingedSpace.inverseImage f.base).restrict
+          ((AlgebraicGeometry.RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace f.base)).carrier =>
+        HasDerivedCategory.standard (StrictlyPerfect.OXMod.{u, u}
+          (((AlgebraicGeometry.RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace f.base)).restrict
             W.isOpenEmbedding))
       haveI := flat_of_syntomicOfRelativeDimension hf
       haveI := locallyOfFinitePresentation_of_syntomicOfRelativeDimension hf
-      Scheme.Hom.IsRelativeDualizingComplex.{u + 1, u} f
-        (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-          (RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace f.base)) D K ξ)
+      AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex.{u + 1, u} f
+        (AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+          (AlgebraicGeometry.RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace f.base)) D K ξ)
     (m : ℤ) (hm : m ≠ -1) :
     IsZero ((@DerivedCategory.homologyFunctor U.Modules _ _ (HasDerivedCategory.standard _) m).obj
       K) := by
@@ -419,26 +419,26 @@ a field is finite locally free of rank one.** In the situation of
 `exists_derivedPullback_iso_single`, `H^{-1}(K)` is finite locally free of rank one. -/
 theorem isFiniteLocallyFreeOfRank_homology_neg_one {U : Scheme.{u}}
     (f : U ⟶ Spec (CommRingCat.of k))
-    (hf : SyntomicOfRelativeDimension 1 f) (D : f.DiagonalOpen)
-    (K : @DerivedCategory (_root_.StrictlyPerfect.OXMod.{u, u} U.toRingedSpace) _ _
+    (hf : AlgebraicGeometry.SyntomicOfRelativeDimension 1 f) (D : (AlgebraicGeometry.Scheme.Hom.DiagonalOpen f))
+    (K : @DerivedCategory (StrictlyPerfect.OXMod.{u, u} U.toRingedSpace) _ _
       (HasDerivedCategory.standard _))
     (ξ : D.diagonalObject ⟶ D.derivedPullbackProj K)
-    (hK : letI := HasDerivedCategory.standard (_root_.StrictlyPerfect.OXMod.{u, u}
-        ((Spec (CommRingCat.of k)).toRingedSpace.inverseImage f.base))
+    (hK : letI := HasDerivedCategory.standard (StrictlyPerfect.OXMod.{u, u}
+        ((AlgebraicGeometry.RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace f.base)))
       letI := fun W : Opens
-          ((Spec (CommRingCat.of k)).toRingedSpace.inverseImage f.base).carrier =>
-        HasDerivedCategory.standard (_root_.StrictlyPerfect.OXMod.{u, u}
-          (((Spec (CommRingCat.of k)).toRingedSpace.inverseImage f.base).restrict
+          ((AlgebraicGeometry.RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace f.base)).carrier =>
+        HasDerivedCategory.standard (StrictlyPerfect.OXMod.{u, u}
+          (((AlgebraicGeometry.RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace f.base)).restrict
             W.isOpenEmbedding))
       haveI := flat_of_syntomicOfRelativeDimension hf
       haveI := locallyOfFinitePresentation_of_syntomicOfRelativeDimension hf
-      Scheme.Hom.IsRelativeDualizingComplex.{u + 1, u} f
-        (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-          (RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace f.base)) D K ξ) :
+      AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex.{u + 1, u} f
+        (AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+          (AlgebraicGeometry.RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace f.base)) D K ξ) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((@DerivedCategory.homologyFunctor U.Modules _ _ (HasDerivedCategory.standard _) (-1)).obj
         K) 1 := by
-  refine Scheme.Modules.isFiniteLocallyFreeOfRank_of_forall_restrictIso _ 1 fun x => ?_
+  refine AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_of_forall_restrictIso _ 1 fun x => ?_
   obtain ⟨U', hx, h⟩ := exists_restrict_homology_iso f hf D K ξ hK x
   let := HasDerivedCategory.standard U'.toScheme.Modules
   exact ⟨U', hx, ULift.{u} (Fin 1), ⟨Equiv.ulift⟩, ⟨(h (-1)).some ≪≫

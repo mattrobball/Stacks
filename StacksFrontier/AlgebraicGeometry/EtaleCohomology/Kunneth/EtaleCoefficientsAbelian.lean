@@ -121,7 +121,7 @@ direct image of abelian sheaves on the small étale sites** (the acyclicity behi
 @[sga "4 XVII 4.1.2" "special case"]
 theorem rightAcyclic_smallEtalePushforwardAb_etaleToSheaf
     (I : SheafOfModules.{u + 1} (etaleRing Λ X)) (hI : Injective I) :
-    (smallEtalePushforwardAb f).rightAcyclic ((etaleToSheaf Λ X).obj I) := by
+    (CategoryTheory.Functor.rightAcyclic (smallEtalePushforwardAb f) ((etaleToSheaf Λ X).obj I)) := by
   have := (smallEtaleAdjunctionAb f).rightAdjoint_preservesLimits
   refine (Stacks.Cohomology.LerayDegreewise.rightAcyclic_iff_isZero_rightDerived _ _).2 ?_
   intro p hp
@@ -142,7 +142,7 @@ variable (X) in
 abbrev forgetDerivedPlus :
     DerivedCategory.Plus (SheafOfModules.{u + 1} (etaleRing Λ X)) ⥤
       DerivedCategory.Plus (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) :=
-  (etaleToSheaf Λ X).mapDerivedCategoryPlus
+  (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleToSheaf Λ X))
 
 /-- **Forgetting the module structure commutes with derived direct images on `D⁺`**:
 `R⁺f_*` of sheaves of `Λ̲`-modules followed by the underlying complex of abelian sheaves is the
@@ -153,7 +153,7 @@ image (`rightAcyclic_smallEtalePushforwardAb_etaleToSheaf`), so
 def pushforwardPlusForgetIso :
     (ringedToposHom Λ f).pushforwardTopos.rightDerivedFunctorPlus ⋙ forgetDerivedPlus Λ Y ≅
       forgetDerivedPlus Λ X ⋙ (smallEtalePushforwardAb f).rightDerivedFunctorPlus :=
-  Functor.rightDerivedFunctorPlusExactSquareIso (pushforwardEtaleToSheafIso Λ f)
+  CategoryTheory.Functor.rightDerivedFunctorPlusExactSquareIso (pushforwardEtaleToSheafIso Λ f)
     (rightAcyclic_smallEtalePushforwardAb_etaleToSheaf Λ f)
 
 /-- **For `K ∈ D⁺(X_étale, Λ)`, the underlying complex of abelian sheaves of `Rf_*K` is `R⁺f_*`
@@ -167,7 +167,7 @@ def pushforwardForgetPlusIso :
         DerivedCategory.Plus.ι :=
   (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight
-      (Functor.boundedDerivedIso (ringedToposHom Λ f).pushforwardTopos (pushforward Λ f)
+      (CategoryTheory.Functor.boundedDerivedIso (ringedToposHom Λ f).pushforwardTopos (pushforward Λ f)
         (derivedPushforwardUnit (ringedToposHom Λ f))
         (exists_quasiIso_isKInjective (ringedTopos Λ X))).symm
       (forgetDerived Λ Y) ≪≫

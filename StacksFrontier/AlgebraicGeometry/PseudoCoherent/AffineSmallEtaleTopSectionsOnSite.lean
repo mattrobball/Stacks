@@ -107,8 +107,8 @@ and Stacks 09VA composed, and the bare attribute for each sits on its own statem
 * [Stacks Project, Tag 0DII](https://stacks.math.columbia.edu/tag/0DII)
 -/
 
-attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_hasSheafify_over
-attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocallyBijective_over
+attribute [local instance] Stacks.AlgebraicGeometry.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance] Stacks.AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
@@ -156,17 +156,17 @@ universe u
 invertible at a complex of `𝒪_T`-modules with quasi-coherent cohomology — which is Stacks 071Q in
 the direction that recovers `E₀` from its image — so `E₀ ≅ Rε_*ε^*E₀`, and the given isomorphism
 carries the right-hand side to `Rε_*F`. -/
-public def SmallEtale.derivedRestrictModuleObjIso (B : BigEtaleSite.{u}) (T : Scheme.{u})
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.derivedRestrictModuleObjIso (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (T : Scheme.{u})
     (hT : B.Contains T)
     (F : DerivedCategory (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B T hT).O)))
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.smallEtaleRingedSite B T hT).O)))
     (E₀ : DerivedCategory (SheafOfModules.{u} T.ringCatSheaf))
     (hE₀ : ∀ i : ℤ, ((DerivedCategory.homologyFunctor T.Modules i).obj E₀).IsQuasicoherent)
-    (e : (SmallEtale.associatedModuleOfSheaf B T hT).mapDerivedCategory.obj E₀ ≅ F) :
-    (SmallEtale.derivedRestrictModule.{u + 1, u + 1} B T hT).obj F ≅ E₀ :=
-  haveI := SmallEtale.isIso_derivedAssociatedModuleAdjunction_unit_app B T hT E₀ hE₀
-  ((SmallEtale.derivedRestrictModule.{u + 1, u + 1} B T hT).mapIso e).symm ≪≫
-    (asIso ((SmallEtale.derivedAssociatedModuleAdjunction B T hT).unit.app E₀)).symm
+    (e : (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleOfSheaf B T hT).mapDerivedCategory.obj E₀ ≅ F) :
+    (Stacks.AlgebraicGeometry.SmallEtale.derivedRestrictModule.{u + 1, u + 1} B T hT).obj F ≅ E₀ :=
+  haveI := Stacks.AlgebraicGeometry.SmallEtale.isIso_derivedAssociatedModuleAdjunction_unit_app B T hT E₀ hE₀
+  ((Stacks.AlgebraicGeometry.SmallEtale.derivedRestrictModule.{u + 1, u + 1} B T hT).mapIso e).symm ≪≫
+    (asIso ((Stacks.AlgebraicGeometry.SmallEtale.derivedAssociatedModuleAdjunction B T hT).unit.app E₀)).symm
 
 /-- **Derived sections at the whole of `T` on the small étale site are `RΓ(T, E₀)`, as far as
 pseudo-coherence can tell.**  Let `T` be a scheme in a big étale site, let `F` be an object of the
@@ -178,44 +178,44 @@ quasi-coherent cohomology together with an isomorphism `ε^*E₀ ≅ F`.  Then t
 No affineness is needed: this is the comparison of the two derived-sections functors across `ε` at
 the final object, and nothing about pseudo-coherence on a site enters.  See "How it is proved" in
 the module documentation. -/
-public theorem isPseudoCoherentFrom_derivedSectionsOverTop_iff_derivedSectionsUnbounded
-    (B : BigEtaleSite.{u}) (T : Scheme.{u}) (hT : B.Contains T)
+public theorem _root_.Stacks.AlgebraicGeometry.isPseudoCoherentFrom_derivedSectionsOverTop_iff_derivedSectionsUnbounded
+    (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (T : Scheme.{u}) (hT : B.Contains T)
     (F : DerivedCategory (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B T hT).O)))
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.smallEtaleRingedSite B T hT).O)))
     (E₀ : DerivedCategory (SheafOfModules.{u} T.ringCatSheaf))
     (hE₀ : ∀ i : ℤ, ((DerivedCategory.homologyFunctor T.Modules i).obj E₀).IsQuasicoherent)
-    (e : (SmallEtale.associatedModuleOfSheaf B T hT).mapDerivedCategory.obj E₀ ≅ F) (m : ℤ) :
-    StacksDraft.PseudoCoherence.IsPseudoCoherentFrom
+    (e : (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleOfSheaf B T hT).mapDerivedCategory.obj E₀ ≅ F) (m : ℤ) :
+    Stacks.StacksDraft.PseudoCoherence.IsPseudoCoherentFrom
         ((Stacks.DerivedFunctor.totalRightDerived
           (SheafOfModules.evaluation.{u}
-            (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B T hT).O)
-            (op (SmallEtale.opensObj B T hT ⊤)))).obj F) m ↔
-      StacksDraft.PseudoCoherence.IsPseudoCoherentFrom
-        ((derivedSectionsUnbounded T ⊤).obj E₀) m := by
+            (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.smallEtaleRingedSite B T hT).O)
+            (op (Stacks.AlgebraicGeometry.SmallEtale.opensObj B T hT ⊤)))).obj F) m ↔
+      Stacks.StacksDraft.PseudoCoherence.IsPseudoCoherentFrom
+        ((Stacks.AlgebraicGeometry.derivedSectionsUnbounded T ⊤).obj E₀) m := by
   have hiso :
       (ModuleCat.restrictScalars.{u}
-            ((SmallEtale.structureMap B T hT).hom.app
+            ((Stacks.AlgebraicGeometry.SmallEtale.structureMap B T hT).hom.app
               (op (⊤ : T.Opens))).hom).mapDerivedCategory.obj
           ((Stacks.DerivedFunctor.totalRightDerived
             (SheafOfModules.evaluation.{u}
-              (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B T hT).O)
-              (op (SmallEtale.opensObj B T hT ⊤)))).obj F) ≅
-        (derivedSectionsUnbounded T ⊤).obj E₀ :=
+              (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.smallEtaleRingedSite B T hT).O)
+              (op (Stacks.AlgebraicGeometry.SmallEtale.opensObj B T hT ⊤)))).obj F) ≅
+        (Stacks.AlgebraicGeometry.derivedSectionsUnbounded T ⊤).obj E₀ :=
     (Stacks.DerivedFunctor.totalRightDerivedRestrictScalarsIso
-        (SheafOfModules.evaluation.{u} (SmallEtale.structureSheaf B T hT)
-          (op ((SmallEtale.opensToSmallEtale B T hT).obj ⊤)))
-        ((SmallEtale.structureMap B T hT).hom.app (op (⊤ : T.Opens))).hom).app F ≪≫
-      (SmallEtale.derivedModuleSectionsRestrictModuleIso B T hT ⊤).app F ≪≫
-      (derivedSectionsUnbounded T ⊤).mapIso
-        (SmallEtale.derivedRestrictModuleObjIso B T hT F E₀ hE₀ e)
-  refine Iff.trans ((StacksDraft.PseudoCoherence.pseudoCoherent_iff_of_ringEquiv.{u, u, u}
-    (RingEquiv.ofBijective _ (SmallEtale.bijective_structureMap_hom_app B T hT ⊤))
+        (SheafOfModules.evaluation.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B T hT)
+          (op ((Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale B T hT).obj ⊤)))
+        ((Stacks.AlgebraicGeometry.SmallEtale.structureMap B T hT).hom.app (op (⊤ : T.Opens))).hom).app F ≪≫
+      (Stacks.AlgebraicGeometry.SmallEtale.derivedModuleSectionsRestrictModuleIso B T hT ⊤).app F ≪≫
+      (Stacks.AlgebraicGeometry.derivedSectionsUnbounded T ⊤).mapIso
+        (Stacks.AlgebraicGeometry.SmallEtale.derivedRestrictModuleObjIso B T hT F E₀ hE₀ e)
+  refine Iff.trans ((Stacks.PseudoCoherence.pseudoCoherent_iff_of_ringEquiv.{u, u, u}
+    (RingEquiv.ofBijective _ (Stacks.AlgebraicGeometry.SmallEtale.bijective_structureMap_hom_app B T hT ⊤))
     ((Stacks.DerivedFunctor.totalRightDerived
       (SheafOfModules.evaluation.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B T hT).O)
-        (op (SmallEtale.opensObj B T hT ⊤)))).obj F)).1 m) ?_
-  exact ⟨fun h => StacksDraft.PseudoCoherence.IsPseudoCoherentFrom.ofIso h hiso,
-    fun h => StacksDraft.PseudoCoherence.IsPseudoCoherentFrom.ofIso h hiso.symm⟩
+        (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.smallEtaleRingedSite B T hT).O)
+        (op (Stacks.AlgebraicGeometry.SmallEtale.opensObj B T hT ⊤)))).obj F)).1 m) ?_
+  exact ⟨fun h => Stacks.StacksDraft.PseudoCoherence.IsPseudoCoherentFrom.ofIso h hiso,
+    fun h => Stacks.StacksDraft.PseudoCoherence.IsPseudoCoherentFrom.ofIso h hiso.symm⟩
 
 /-- **On one affine scheme, pseudo-coherence on the small étale site is pseudo-coherence of derived
 sections at the site's final object, in a fixed degree.**  Let `T` be an affine scheme in a big
@@ -233,21 +233,21 @@ with `AlgebraicGeometry.isPseudoCoherentFrom_derivedSectionsOverTop_iff_derivedS
 the object `E₀` of `D_QCoh(𝒪_T)` and the isomorphism `ε^*E₀ ≅ F` that both of them take being
 supplied by `AlgebraicGeometry.exists_derived_associatedModuleOfSheaf_iso` — Stacks 071Q as
 essential surjectivity of `ε^*` — from quasi-coherence of `F` alone. -/
-public theorem isPseudoCoherentFrom_derivedSectionsOverTop_iff
-    (B : BigEtaleSite.{u}) (T : Scheme.{u}) (hT : B.Contains T) [IsAffine T]
+public theorem _root_.Stacks.AlgebraicGeometry.isPseudoCoherentFrom_derivedSectionsOverTop_iff
+    (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (T : Scheme.{u}) (hT : B.Contains T) [IsAffine T]
     (F : DerivedCategory (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B T hT).O)))
-    (hF : DerivedCategoryB.derivedCategoryB (SmallEtale.qcohOnSite B T hT) F) (m : ℤ) :
-    StacksDraft.PseudoCoherence.IsPseudoCoherentFrom
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.smallEtaleRingedSite B T hT).O)))
+    (hF : Stacks.DerivedCategoryB.derivedCategoryB (Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B T hT) F) (m : ℤ) :
+    Stacks.StacksDraft.PseudoCoherence.IsPseudoCoherentFrom
         ((Stacks.DerivedFunctor.totalRightDerived
           (SheafOfModules.evaluation.{u}
-            (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B T hT).O)
-            (op (SmallEtale.opensObj B T hT ⊤)))).obj F) m ↔
-      (smallEtaleRingedSite B T hT).IsPseudoCoherentFrom F m := by
-  obtain ⟨E₀, hE₀, ⟨e⟩⟩ := exists_derived_associatedModuleOfSheaf_iso B T hT F hF
-  exact (isPseudoCoherentFrom_derivedSectionsOverTop_iff_derivedSectionsUnbounded
+            (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.smallEtaleRingedSite B T hT).O)
+            (op (Stacks.AlgebraicGeometry.SmallEtale.opensObj B T hT ⊤)))).obj F) m ↔
+      (Stacks.AlgebraicGeometry.smallEtaleRingedSite B T hT).IsPseudoCoherentFrom F m := by
+  obtain ⟨E₀, hE₀, ⟨e⟩⟩ := Stacks.AlgebraicGeometry.exists_derived_associatedModuleOfSheaf_iso B T hT F hF
+  exact (Stacks.AlgebraicGeometry.isPseudoCoherentFrom_derivedSectionsOverTop_iff_derivedSectionsUnbounded
       B T hT F E₀ hE₀ e m).trans
-    (isPseudoCoherentFrom_iff_derivedSectionsUnbounded_top_of_iso B T hT F E₀ hE₀ e m).symm
+    (Stacks.AlgebraicGeometry.isPseudoCoherentFrom_iff_derivedSectionsUnbounded_top_of_iso B T hT F E₀ hE₀ e m).symm
 
 end AlgebraicGeometry
 

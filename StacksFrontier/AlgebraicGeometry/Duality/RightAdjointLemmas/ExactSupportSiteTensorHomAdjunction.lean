@@ -89,7 +89,7 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedProjectionFormula
 open Stacks.DerivedTensor.RingedSite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -104,7 +104,7 @@ variable (S : ClosedQuotientMorphismOfRingedSpaces.{u})
 /-- The structure sheaf of `Z` in degree zero, at the ringed site of opens of `Z`. -/
 abbrev derivedStructureSheafZ :
     DerivedCategory (SheafOfModules.{u} (structureSheafRing S.Z)) :=
-  RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite S.Z.sheaf)
+  AlgebraicGeometry.RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite S.Z.sheaf)
 
 /-- **[Stacks, Tag 0FPT], the unit constraint on the left on `Z`, as an isomorphism of
 functors**: `𝒪_Z[0] ⊗^𝐋_{𝒪_Z} - ≅ 𝟭 D(𝒪_Z)`. This is
@@ -243,7 +243,7 @@ theorem tensorSheafHomAdjunctionAtPushforwardStructureSheaf_homEquiv
           (S.derivedModulePushforwardSheafHomExactSupportAdjunction.homEquiv _ _
             ((tensorPushforwardStructureSheafNatIso S).inv.app A ≫ f)) ≫
         S.derivedSheafHomExactSupportPushforwardNatIso.hom.app B :=
-  Adjunction.homEquiv_ofNatIsoLeft_ofNatIsoRight_comp
+  CategoryTheory.Adjunction.homEquiv_ofNatIsoLeft_ofNatIsoRight_comp
     (derivedPullbackModulePushforwardAdjunction S)
     S.derivedModulePushforwardSheafHomExactSupportAdjunction
     (tensorPushforwardStructureSheafNatIso S).symm

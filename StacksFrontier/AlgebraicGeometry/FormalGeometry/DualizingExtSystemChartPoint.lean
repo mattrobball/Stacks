@@ -138,14 +138,14 @@ public theorem flat_algebraMap_pointCompletion : (algebraMap B (pointCompletion 
     AdicCompletion.flat_of_isNoetherian _
   exact Module.Flat.trans B (Localization.AtPrime q.asIdeal) (pointCompletion IB q)
 
-open CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars) in
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars) in
 /-- The dualizing complex `ω_B` transported to `B_𝔮`. -/
 public abbrev pointLocalComplex (ωB : DerivedCategory (ModuleCat.{u} B)) :
     DerivedCategory (ModuleCat.{u} (Localization.AtPrime q.asIdeal)) :=
   (totalDerivedExtensionScalars.{u, u, u}
     (algebraMap B (Localization.AtPrime q.asIdeal))).functor.obj ωB
 
-open CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars) in
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars) in
 /-- The dualizing complex `ω_B` transported to `(B_𝔮)^∧`. -/
 public abbrev pointCompletionComplex (ωB : DerivedCategory (ModuleCat.{u} B)) :
     DerivedCategory (ModuleCat.{u} (pointCompletion IB q)) :=
@@ -167,7 +167,7 @@ private theorem isIso_dualizingExtFunctorBaseChange_app_totalDerived {A S : Type
   exact @isIso_dualizingExtFunctorBaseChange_app A S _ _ _ D.functor D.comparison D.isLeftDerived
     _ hf ω hωge i K inferInstance
 
-open CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars) in
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars) in
 /-- The base change comparison along `B → B_𝔮` is invertible at a finite module. -/
 public theorem isIso_pointLocalBaseChange_app (ωB : DerivedCategory (ModuleCat.{u} B))
     (hωB : Dualizing.IsDualizingComplex ωB) (i : ℤ) (K : ModuleCat.{u} B) [Module.Finite B K] :
@@ -176,7 +176,7 @@ public theorem isIso_pointLocalBaseChange_app (ωB : DerivedCategory (ModuleCat.
     (RingHom.flat_algebraMap_iff.mpr (IsLocalization.flat _ q.asIdeal.primeCompl)) ωB
     (exists_isGE_of_isDualizingComplex ωB hωB) i K
 
-open CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars) in
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars) in
 /-- The base change comparison along `B_𝔮 → (B_𝔮)^∧` is invertible at a finite module. -/
 public theorem isIso_pointCompletionBaseChange_app (ωB : DerivedCategory (ModuleCat.{u} B))
     (hωB : Dualizing.IsDualizingComplex ωB) (i : ℤ)

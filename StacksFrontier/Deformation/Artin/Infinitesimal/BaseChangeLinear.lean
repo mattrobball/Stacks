@@ -63,7 +63,8 @@ The `A`-module structure on `T_y(N)`, which is a `C`-module, is restriction of s
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w
 
@@ -77,16 +78,16 @@ attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
 
 section Composition
 
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 
 variable {A C : Type u} [CommRing A] [CommRing C] (f : A →+* C)
-  (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
   (toSC : Spec (.of C) ⟶ S) (hC : B.Contains (Spec (.of C)))
-  {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x y : X)
+  {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x y : X)
   (hx : p.obj x = algebraOver A B S hS toS hA)
   (hy : p.obj y = algebraOver C B S hS toSC hC)
-  (φ₀ : y ⟶ x) (hp : p.IsFiberedInGroupoids)
+  (φ₀ : y ⟶ x) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- A morphism over `f₁`, a morphism over an identity and a morphism over `f₂` compose to a
 morphism over `f₁ ≫ f₂`. -/
@@ -125,9 +126,9 @@ public theorem isSiteSquareZeroLiftBaseChange_comp_target
   · change TrivSqZeroExt.map χ.hom.hom (e₁ z) = _
     rw [he₁ z]
     exact TrivSqZeroExt.ext (TrivSqZeroExt.fst_map _ _) (TrivSqZeroExt.snd_map _ _)
-  · have hmap : (BigFppfOver.toScheme B S hS).map (squareZeroOverMap C B S hS toSC χ) =
+  · have hmap : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (squareZeroOverMap C B S hS toSC χ) =
         Spec.map (CommRingCat.ofHom (TrivSqZeroExt.map χ.hom.hom).toRingHom) := rfl
-    rw [(BigFppfOver.toScheme B S hS).map_comp, hge₁, hmap]
+    rw [(AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_comp, hge₁, hmap]
     exact (Spec.map_comp _ _).symm.trans (congrArg Spec.map (CommRingCat.ofHom_comp _ _).symm)
   · rw [← Category.assoc, hcc₂, ← Category.assoc, hwi, hcc₁]
 
@@ -160,9 +161,9 @@ public theorem isSiteSquareZeroLiftBaseChange_comp_source
     rw [he₁ (TrivSqZeroExt.map ξ.hom.hom z)]
     exact TrivSqZeroExt.ext (congrArg f (TrivSqZeroExt.fst_map _ _))
       (congrArg ψ (TrivSqZeroExt.snd_map _ _))
-  · have hmap : (BigFppfOver.toScheme B S hS).map (squareZeroOverMap A B S hS toS ξ) =
+  · have hmap : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (squareZeroOverMap A B S hS toS ξ) =
         Spec.map (CommRingCat.ofHom (TrivSqZeroExt.map ξ.hom.hom).toRingHom) := rfl
-    rw [(BigFppfOver.toScheme B S hS).map_comp, hge₁, hmap]
+    rw [(AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_comp, hge₁, hmap]
     exact (Spec.map_comp _ _).symm.trans (congrArg Spec.map (CommRingCat.ofHom_comp _ _).symm)
   · have hcompat : a₃.val.hom ≫ α.hom.val.right ≫ φξ = a₁.val.hom := by
       rw [← Category.assoc, hwh, hcca]
@@ -179,7 +180,7 @@ universe z₁ z₂ uR
 /-- The product of two site modules is a biproduct: the two projections followed by the two
 inclusions sum to the identity. -/
 public theorem siteModuleFst_comp_inl_add_snd_comp_inr {A : Type u} [CommRing A]
-    (B : BigFppfSite.{u}) (hA : B.Contains (Spec (.of A))) (M N : SiteModule A B) :
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (hA : B.Contains (Spec (.of A))) (M N : SiteModule A B) :
     siteModuleFst A B hA M N ≫ siteModuleInl A B hA M N +
         siteModuleSnd A B hA M N ≫ siteModuleInr A B hA M N =
       𝟙 (siteModuleProd A B hA M N) := by
@@ -191,7 +192,7 @@ public theorem siteModuleFst_comp_inl_add_snd_comp_inr {A : Type u} [CommRing A]
 
 /-- Every value of an additive functor at a product of site modules is the sum of the images of
 its two components. -/
-public theorem eq_add_of_siteModuleProd {A : Type u} [CommRing A] (B : BigFppfSite.{u})
+public theorem eq_add_of_siteModuleProd {A : Type u} [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u})
     (hA : B.Contains (Spec (.of A))) (F : SiteModule A B ⥤ ModuleCat.{z₁} A) [F.Additive]
     (M N : SiteModule A B) (b : (F.obj (siteModuleProd A B hA M N) : Type z₁)) :
     b = F.map (siteModuleInl A B hA M N) (F.map (siteModuleFst A B hA M N) b) +
@@ -221,7 +222,7 @@ argument of Tag 06I7 with the two functors allowed to live over different rings 
 different categories of coefficient modules, which is what the transition of Remark 07YA along
 a ring map needs. -/
 public theorem add_of_natural_siteModuleProd {A C : Type u} [CommRing A] [CommRing C]
-    (B : BigFppfSite.{u}) (hA : B.Contains (Spec (.of A))) (hC : B.Contains (Spec (.of C)))
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (hA : B.Contains (Spec (.of A))) (hC : B.Contains (Spec (.of C)))
     (F : SiteModule A B ⥤ ModuleCat.{z₁} A) [F.Additive]
     (G : SiteModule C B ⥤ ModuleCat.{z₂} C) [G.Additive]
     (M : SiteModule A B) (N : SiteModule C B)
@@ -272,19 +273,19 @@ end ProdSplit
 
 section Transition
 
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 
 variable {A C : Type u} [CommRing A] [CommRing C] (f : A →+* C)
-  (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
   (toSC : Spec (.of C) ⟶ S) (hC : B.Contains (Spec (.of C)))
   (hf : Spec.map (CommRingCat.ofHom f) ≫ toS = toSC)
-  {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x y : X)
+  {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x y : X)
   (hx : p.obj x = algebraOver A B S hS toS hA)
   (hy : p.obj y = algebraOver C B S hS toSC hC)
   (φ₀ : y ⟶ x)
   (hφ₀ : p.IsHomLift (algebraOverMapOfRingHom f B S hS toS toSC hA hC hf) φ₀)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 include hf hφ₀ hp in
 /-- **The transition of Remark 07YA on isomorphism classes of lifts.** Pullback along the
@@ -495,3 +496,4 @@ public def tangentBaseChangeLinearMap {M : SiteModule A B} {N : SiteModule C B}
 end Transition
 
 end Deformation.Artin
+end Stacks

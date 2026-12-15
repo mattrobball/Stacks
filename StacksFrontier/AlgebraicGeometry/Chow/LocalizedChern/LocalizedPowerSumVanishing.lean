@@ -152,7 +152,7 @@ end Preparation
 section Graph
 
 variable (C : ChowSituation.{u}) {X Z : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f]
-  (E : DerivedCategory X.Modules) (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E)
+  (E : DerivedCategory X.Modules) (hE : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) E)
   (z : Z ⟶ X) [IsClosedImmersion z] (hQ : HasDefinedChernClasses (graphObject f E hE))
 
 /-- **`P_p(Z ⟶ X, E) = 0` for large `p` when `X` is quasi-compact**, for the class of the graph

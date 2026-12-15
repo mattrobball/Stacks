@@ -43,12 +43,12 @@ variable {Λ : Type} [Ring Λ] (Y : Scheme.{u})
 
 /-- **`res_ℤ` keeps `Γ`-acyclic sheaves acyclic**: `Hⁱ(Y, res_ℤ N) ≅ res_ℤ Hⁱ(Y, N)`. -/
 theorem rightAcyclic_restrictScalarsInt_of_rightAcyclic (N : EtaleModules.{u, 0} Λ Y)
-    (hN : (etaleModuleGlobalSections.{u, 0} Λ Y).rightAcyclic N) :
-    (etaleModuleGlobalSections.{u, 0} ℤ Y).rightAcyclic
-      ((etaleModuleRestrictScalars (Int.castRingHom Λ) Y).obj N) := by
-  refine ((Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus _ _).2 inferInstance).2
+    (hN : (CategoryTheory.Functor.rightAcyclic (etaleModuleGlobalSections.{u, 0} Λ Y) N)) :
+    (CategoryTheory.Functor.rightAcyclic (etaleModuleGlobalSections.{u, 0} ℤ Y)
+      ((etaleModuleRestrictScalars (Int.castRingHom Λ) Y).obj N)) := by
+  refine ((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus _ _).2 inferInstance).2
     fun i hi => ?_
-  have h := ((Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus _ _).2 inferInstance).1
+  have h := ((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus _ _).2 inferInstance).1
     hN i hi
   exact ((ModuleCat.restrictScalars.{u + 1} (Int.castRingHom Λ)).map_isZero h).of_iso
     (rightDerivedPlusRestrictScalarsIntIso Y N i).symm
@@ -98,7 +98,7 @@ theorem complexHomologyIso_inv_app_homologyMap_homologyπ
         S.mapHomologyIso rM)
   have hπ : rM.map S.homologyπ ≫ (S.mapHomologyIso rM).inv =
       (S.mapCyclesIso rM).inv ≫ (S.map rM).homologyπ := by
-    rw [Iso.comp_inv_eq, Category.assoc, ShortComplex.homologyπ_comp_mapHomologyIso_hom,
+    rw [Iso.comp_inv_eq, Category.assoc, CategoryTheory.ShortComplex.homologyπ_comp_mapHomologyIso_hom,
       Iso.inv_hom_id_assoc]
   let y : ((rM.mapHomologicalComplex _).obj K).cycles m := ((S.mapCyclesIso rM).inv).hom x
   have hy : (HomologicalComplex.cyclesMap φ m).hom y = x' := by
@@ -128,7 +128,7 @@ end HomologyElement
 section Model
 
 variable {Λ : Type} [Ring Λ] {k : Type u} [Field k] {X : Scheme.{u}}
-  {f : X ⟶ Spec (.of k)} {j : CompactificationOf (Over.mk f)}
+  {f : X ⟶ Spec (.of k)} {j : AlgebraicGeometry.CompactificationOf (Over.mk f)}
   (kbar : Type u) [Field kbar] [Algebra k kbar] [Algebra.IsSeparable k kbar]
 
 /-- The terms of `res_ℤ I|_{X̄_k̄}` are `Γ_ℤ(X̄_k̄, -)`-acyclic. -/
@@ -136,12 +136,12 @@ theorem rightAcyclic_restrictScalarsInt_compactSupportResolutionRestriction
     (F : EtaleModules.{u, 0} Λ X)
     (I : CochainComplex.InjectiveResolution ((CochainComplex.singleFunctor _ 0).obj
       ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj F))) (n : ℤ) :
-    (etaleModuleGlobalSections.{u, 0} ℤ (fieldBaseChange (Over.mk j.toBase) kbar)).rightAcyclic
+    (CategoryTheory.Functor.rightAcyclic (etaleModuleGlobalSections.{u, 0} ℤ (fieldBaseChange (Over.mk j.toBase) kbar))
       (((etaleModuleRestrictScalars (Int.castRingHom Λ)
         (fieldBaseChange (Over.mk j.toBase) kbar)).mapCochainComplexPlus.obj
           ((etaleModuleInverseImage.{u, 0} Λ
             (fieldBaseChangeProj (Over.mk j.toBase) kbar)).mapCochainComplexPlus.obj
-              I.cocomplexPlus)).obj.X n) :=
+              I.cocomplexPlus)).obj.X n)) :=
   rightAcyclic_restrictScalarsInt_of_rightAcyclic _ _
     (rightAcyclic_compactSupportResolutionRestriction F I n)
 
@@ -170,7 +170,7 @@ def compactSupportResolutionIntAugmentation (F : EtaleModules.{u, 0} Λ X)
       ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj F))) :
     (Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj
         ((etaleModuleRestrictScalars (Int.castRingHom Λ)
-            (pullback j.toBase (specAlgebraMap k kbar))).obj
+            (Limits.pullback j.toBase (specAlgebraMap k kbar))).obj
           ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
             ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj F))) ⟶
       (etaleModuleRestrictScalars (Int.castRingHom Λ)
@@ -179,7 +179,7 @@ def compactSupportResolutionIntAugmentation (F : EtaleModules.{u, 0} Λ X)
             (fieldBaseChangeProj (Over.mk j.toBase) kbar)).mapCochainComplexPlus.obj
               I.cocomplexPlus) :=
   (mapCochainComplexPlusSinglePlusIso (etaleModuleRestrictScalars (Int.castRingHom Λ)
-      (pullback j.toBase (specAlgebraMap k kbar))) _).inv ≫
+      (Limits.pullback j.toBase (specAlgebraMap k kbar))) _).inv ≫
     (etaleModuleRestrictScalars (Int.castRingHom Λ)
       (fieldBaseChange (Over.mk j.toBase) kbar)).mapCochainComplexPlus.map
         (compactSupportResolutionAugmentation kbar F I)
@@ -223,7 +223,7 @@ def compactSupportResolutionIntSingleIso (F : EtaleModules.{u, 0} Λ X)
       ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj F))) :
     (DerivedCategory.Plus.singleFunctor _ 0).obj
         ((etaleModuleRestrictScalars (Int.castRingHom Λ)
-            (pullback j.toBase (specAlgebraMap k kbar))).obj
+            (Limits.pullback j.toBase (specAlgebraMap k kbar))).obj
           ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
             ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj F))) ≅
       DerivedCategory.Plus.Q.obj ((etaleModuleRestrictScalars (Int.castRingHom Λ)
@@ -231,15 +231,15 @@ def compactSupportResolutionIntSingleIso (F : EtaleModules.{u, 0} Λ X)
           ((etaleModuleInverseImage.{u, 0} Λ
             (fieldBaseChangeProj (Over.mk j.toBase) kbar)).mapCochainComplexPlus.obj
               I.cocomplexPlus)) :=
-  ((etaleModuleRestrictScalars (Int.castRingHom Λ)
-      (fieldBaseChange (Over.mk j.toBase) kbar)).mapDerivedCategoryPlusObjSingleIso
+  ((CategoryTheory.Functor.mapDerivedCategoryPlusObjSingleIso (etaleModuleRestrictScalars (Int.castRingHom Λ)
+      (fieldBaseChange (Over.mk j.toBase) kbar))
         ((etaleModuleInverseImage.{u, 0} Λ
           (fieldBaseChangeProj (Over.mk j.toBase) kbar)).obj
-            ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj F))).symm ≪≫
-    (etaleModuleRestrictScalars (Int.castRingHom Λ)
-      (fieldBaseChange (Over.mk j.toBase) kbar)).mapDerivedCategoryPlus.mapIso
+            ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj F)))).symm ≪≫
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars (Int.castRingHom Λ)
+      (fieldBaseChange (Over.mk j.toBase) kbar))).mapIso
       (compactSupportResolutionSingleIso kbar F I) ≪≫
-    (Functor.mapDerivedCategoryPlusQIso (etaleModuleRestrictScalars (Int.castRingHom Λ)
+    (CategoryTheory.Functor.mapDerivedCategoryPlusQIso (etaleModuleRestrictScalars (Int.castRingHom Λ)
       (fieldBaseChange (Over.mk j.toBase) kbar))).app
         ((etaleModuleInverseImage.{u, 0} Λ
           (fieldBaseChangeProj (Over.mk j.toBase) kbar)).mapCochainComplexPlus.obj
@@ -253,7 +253,7 @@ lemma compactSupportResolutionIntSingleIso_hom (F : EtaleModules.{u, 0} Λ X)
       ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj F))) :
     (compactSupportResolutionIntSingleIso kbar F I).hom =
       DerivedCategory.Plus.Q.map (compactSupportResolutionIntAugmentation kbar F I) :=
-  Functor.mapDerivedCategoryPlusObjSingleIso_symm_trans_mapIso_trans_hom _ _ _ _
+  CategoryTheory.Functor.mapDerivedCategoryPlusObjSingleIso_symm_trans_mapIso_trans_hom _ _ _ _
     (compactSupportResolutionSingleIso_hom kbar F I)
 
 /-- **The resolution model of `Hᵐ_c(X_k̄, F)` read over `ℤ`**: through
@@ -268,7 +268,7 @@ theorem
     (ModuleCat.restrictScalars.{u + 1} (Int.castRingHom Λ)).map
         ((galoisCompactSupportResolutionIso (f := f) kbar F I m ≪≫
           galoisCompactSupportSingleIso f j kbar Λ F m).hom) ≫
-      (rightDerivedPlusRestrictScalarsIntIso (pullback j.toBase (specAlgebraMap k kbar))
+      (rightDerivedPlusRestrictScalarsIntIso (Limits.pullback j.toBase (specAlgebraMap k kbar))
         ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
           ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj F)) m).hom =
       (Stacks.DerivedFunctor.complexHomologyIso
@@ -284,18 +284,18 @@ theorem
               (((etaleModuleInverseImage.{u, 0} Λ
                 (fieldBaseChangeProj (Over.mk j.toBase) kbar)).mapHomologicalComplex _).obj
                   I.cocomplex)) m ≫
-        ((etaleModuleGlobalSections.{u, 0} ℤ
-          (fieldBaseChange (Over.mk j.toBase) kbar)).homologyIsoRightDerivedPlusOfResolution
+        ((CategoryTheory.Functor.homologyIsoRightDerivedPlusOfResolution (etaleModuleGlobalSections.{u, 0} ℤ
+          (fieldBaseChange (Over.mk j.toBase) kbar))
           ((etaleModuleRestrictScalars (Int.castRingHom Λ)
             (fieldBaseChange (Over.mk j.toBase) kbar)).mapCochainComplexPlus.obj
               ((etaleModuleInverseImage.{u, 0} Λ
                 (fieldBaseChangeProj (Over.mk j.toBase) kbar)).mapCochainComplexPlus.obj
                   I.cocomplexPlus))
           (rightAcyclic_restrictScalarsInt_compactSupportResolutionRestriction kbar F I)
-          (compactSupportResolutionIntSingleIso kbar F I) m).hom := by
+          (compactSupportResolutionIntSingleIso kbar F I) m)).hom := by
   rw [galoisCompactSupportResolutionIso_trans_singleIso_hom,
     rightDerivedPlusRestrictScalarsIntIso_eq]
-  exact Functor.rightDerivedPlusRestrictionIso_resolution _ _ _ _ _ _ _
+  exact CategoryTheory.Functor.rightDerivedPlusRestrictionIso_resolution _ _ _ _ _ _ _
     (rightAcyclic_compactSupportResolutionRestriction F I) _ _ m
 
 /-- The chase computing a class through `res_ℤ(r ≫ s) ≫ t = a ≫ b ≫ c`, on abstract morphisms. -/
@@ -348,11 +348,11 @@ theorem galoisCompactSupportResolutionIso_homologyπ_eq_restrictScalarsMapOfBar 
     (K₀ : CochainComplex.InjectiveResolution ((CochainComplex.singleFunctor _ 0).obj
       ((etaleModuleExtensionByZero.{u, 0} R j.immersion).obj G)))
     (θ : (etaleModuleRestrictScalars (Int.castRingHom Λ)
-          (pullback j.toBase (specAlgebraMap k kbar))).obj
+          (Limits.pullback j.toBase (specAlgebraMap k kbar))).obj
         ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
           ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj F)) ⟶
       (etaleModuleRestrictScalars (Int.castRingHom R)
-          (pullback j.toBase (specAlgebraMap k kbar))).obj
+          (Limits.pullback j.toBase (specAlgebraMap k kbar))).obj
         ((etaleModuleInverseImage.{u, 0} R (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
           ((etaleModuleExtensionByZero.{u, 0} R j.immersion).obj G)))
     (g : (etaleModuleRestrictScalars (Int.castRingHom Λ)
@@ -420,7 +420,7 @@ theorem galoisCompactSupportResolutionIso_homologyπ_eq_restrictScalarsMapOfBar 
   have E1G :=
     restrictScalars_galoisCompactSupportResolutionIso_trans_rightDerivedPlusRestrictScalarsIntIso
       kbar G K₀ ((2 : ℕ) : ℤ)
-  have L2 := Functor.homologyIsoRightDerivedPlusOfResolution_hom_naturality
+  have L2 := CategoryTheory.Functor.homologyIsoRightDerivedPlusOfResolution_hom_naturality
     (etaleModuleGlobalSections.{u, 0} ℤ (fieldBaseChange (Over.mk j.toBase) kbar)) θ g
     (rightAcyclic_restrictScalarsInt_compactSupportResolutionRestriction kbar F I)
     (rightAcyclic_restrictScalarsInt_compactSupportResolutionRestriction kbar G K₀)
@@ -467,32 +467,32 @@ theorem galoisCompactSupportResolutionIso_homologyπ_eq_restrictScalarsMapOfBar 
       Functor.mapHomologicalComplex_map_f, ModuleCat.hom_comp, LinearMap.comp_apply]
     exact hxz
   have elF := complexHomologyIso_inv_app_homologyMap_homologyπ _ _ ψF ((2 : ℕ) : ℤ) x z' h2
-  let modelF := (etaleModuleGlobalSections.{u, 0} ℤ
-    (fieldBaseChange (Over.mk j.toBase) kbar)).homologyIsoRightDerivedPlusOfResolution
+  let modelF := (CategoryTheory.Functor.homologyIsoRightDerivedPlusOfResolution (etaleModuleGlobalSections.{u, 0} ℤ
+    (fieldBaseChange (Over.mk j.toBase) kbar))
       ((etaleModuleRestrictScalars (Int.castRingHom Λ)
         (fieldBaseChange (Over.mk j.toBase) kbar)).mapCochainComplexPlus.obj
           ((etaleModuleInverseImage.{u, 0} Λ
             (fieldBaseChangeProj (Over.mk j.toBase) kbar)).mapCochainComplexPlus.obj
               I.cocomplexPlus))
       (rightAcyclic_restrictScalarsInt_compactSupportResolutionRestriction kbar F I)
-      (compactSupportResolutionIntSingleIso kbar F I) ((2 : ℕ) : ℤ)
-  let modelG := (etaleModuleGlobalSections.{u, 0} ℤ
-    (fieldBaseChange (Over.mk j.toBase) kbar)).homologyIsoRightDerivedPlusOfResolution
+      (compactSupportResolutionIntSingleIso kbar F I) ((2 : ℕ) : ℤ))
+  let modelG := (CategoryTheory.Functor.homologyIsoRightDerivedPlusOfResolution (etaleModuleGlobalSections.{u, 0} ℤ
+    (fieldBaseChange (Over.mk j.toBase) kbar))
       ((etaleModuleRestrictScalars (Int.castRingHom R)
         (fieldBaseChange (Over.mk j.toBase) kbar)).mapCochainComplexPlus.obj
           ((etaleModuleInverseImage.{u, 0} R
             (fieldBaseChangeProj (Over.mk j.toBase) kbar)).mapCochainComplexPlus.obj
               K₀.cocomplexPlus))
       (rightAcyclic_restrictScalarsInt_compactSupportResolutionRestriction kbar G K₀)
-      (compactSupportResolutionIntSingleIso kbar G K₀) ((2 : ℕ) : ℤ)
+      (compactSupportResolutionIntSingleIso kbar G K₀) ((2 : ℕ) : ℤ))
   let cF := (Stacks.DerivedFunctor.complexHomologyIso
     (ModuleCat.restrictScalars.{u + 1} (Int.castRingHom Λ)) (ComplexShape.up ℤ)
       ((2 : ℕ) : ℤ)).inv.app (((etaleModuleGlobalSections.{u, 0} Λ
     (fieldBaseChange (Over.mk j.toBase) kbar)).mapHomologicalComplex _).obj
       (((etaleModuleInverseImage.{u, 0} Λ
         (fieldBaseChangeProj (Over.mk j.toBase) kbar)).mapHomologicalComplex _).obj I.cocomplex))
-  let R2θ := ((etaleModuleGlobalSections.{u, 0} ℤ
-    (fieldBaseChange (Over.mk j.toBase) kbar)).rightDerivedPlus ((2 : ℕ) : ℤ)).map θ
+  let R2θ := ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} ℤ
+    (fieldBaseChange (Over.mk j.toBase) kbar)) ((2 : ℕ) : ℤ))).map θ
   let Hg := HomologicalComplex.homologyMap (((etaleModuleGlobalSections.{u, 0} ℤ
     (fieldBaseChange (Over.mk j.toBase) kbar)).mapHomologicalComplex _).map g.hom) ((2 : ℕ) : ℤ)
   have key1 := resolution_class_chase _ _ _ _ _ _ E1G elG
@@ -505,7 +505,7 @@ theorem galoisCompactSupportResolutionIso_homologyπ_eq_restrictScalarsMapOfBar 
           ((2 : ℕ) : ℤ)).hom x))).trans
     (resolution_class_naturality_chase _ _ _ _ _ _ _ _ _ _ E1F L2
       (HomologicalComplex.homologyMap_comp _ _ _) elF)
-  have key3 : (rightDerivedPlusRestrictScalarsIntIso (pullback j.toBase (specAlgebraMap k kbar))
+  have key3 : (rightDerivedPlusRestrictScalarsIntIso (Limits.pullback j.toBase (specAlgebraMap k kbar))
       ((etaleModuleInverseImage.{u, 0} R (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
         ((etaleModuleExtensionByZero.{u, 0} R j.immersion).obj G)) ((2 : ℕ) : ℤ)).hom.hom
         ((galoisCompactSupportSingleIso f j kbar R G ((2 : ℕ) : ℤ)).hom.hom
@@ -515,7 +515,7 @@ theorem galoisCompactSupportResolutionIso_homologyπ_eq_restrictScalarsMapOfBar 
           (((etaleModuleInverseImage.{u, 0} R
             (fieldBaseChangeProj (Over.mk j.toBase) kbar)).mapHomologicalComplex _).obj
               K₀.cocomplex)) ((2 : ℕ) : ℤ)).hom z))) =
-      (rightDerivedPlusRestrictScalarsIntIso (pullback j.toBase (specAlgebraMap k kbar))
+      (rightDerivedPlusRestrictScalarsIntIso (Limits.pullback j.toBase (specAlgebraMap k kbar))
       ((etaleModuleInverseImage.{u, 0} R (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
         ((etaleModuleExtensionByZero.{u, 0} R j.immersion).obj G)) ((2 : ℕ) : ℤ)).hom.hom
         ((galoisCompactSupportSingleIso f j kbar R G ((2 : ℕ) : ℤ)).hom.hom
@@ -529,7 +529,7 @@ theorem galoisCompactSupportResolutionIso_homologyπ_eq_restrictScalarsMapOfBar 
               I.cocomplex)) ((2 : ℕ) : ℤ)).hom x)))) :=
     key1.trans key2.symm
   refine eq_of_restrictScalars_iso_chase (galoisCompactSupportSingleIso f j kbar R G ((2 : ℕ) : ℤ))
-    (rightDerivedPlusRestrictScalarsIntIso (pullback j.toBase (specAlgebraMap k kbar))
+    (rightDerivedPlusRestrictScalarsIntIso (Limits.pullback j.toBase (specAlgebraMap k kbar))
       ((etaleModuleInverseImage.{u, 0} R (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
         ((etaleModuleExtensionByZero.{u, 0} R j.immersion).obj G)) ((2 : ℕ) : ℤ)) ?_
   exact key3

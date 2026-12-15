@@ -65,11 +65,12 @@ are identified at the level of isomorphisms
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u m
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
 
@@ -82,7 +83,7 @@ attribute [local irreducible] CategoryTheory.yoneda
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {X Pa : AlgebraicSpaces B S hS} (p : Pa ⟶ X)
   (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS X))
-  (hA : ∀ n, (A.piece n).IsQuasicoherentOnSite)
+  (hA : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (A.piece n)))
   {Q U : BigFppfOver B S hS}
   (a : (⟨yoneda.obj Q, isAlgebraicSpace_yoneda B S hS Q⟩ : AlgebraicSpaces B S hS) ⟶ Pa)
   (q : Q ⟶ U) (x : yoneda.obj U ⟶ X.obj)
@@ -152,10 +153,10 @@ theorem modulePullback_map_pointChainPullbackIso_hom_comp₂_eq (n : ℤ)
       quasicoherentPullbackObj B S hS q' (zariskiReadingQcoh V
           ((etalePointAlgebra A V x').piece n)
           (isQuasicoherentOnSite_etalePointAlgebra_piece A hA x' n)))
-    (hch : ch = comp₂ (quasicoherentPullbackCompIso B S hS y q
+    (hch : ch = CategoryTheory.comp₂ (quasicoherentPullbackCompIso B S hS y q
         (zariskiReadingQcoh U ((etalePointAlgebra A U x).piece n)
           (isQuasicoherentOnSite_etalePointAlgebra_piece A hA x n))).hom
-      (comp₂ (eqToHom (congrArg (fun g => quasicoherentPullbackObj B S hS g
+      (CategoryTheory.comp₂ (eqToHom (congrArg (fun g => quasicoherentPullbackObj B S hS g
           (zariskiReadingQcoh U ((etalePointAlgebra A U x).piece n)
           (isQuasicoherentOnSite_etalePointAlgebra_piece A hA x n))) e :
           quasicoherentPullbackObj B S hS (y ≫ q)
@@ -164,7 +165,7 @@ theorem modulePullback_map_pointChainPullbackIso_hom_comp₂_eq (n : ℤ)
             quasicoherentPullbackObj B S hS (q' ≫ k)
                 (zariskiReadingQcoh U ((etalePointAlgebra A U x).piece n)
           (isQuasicoherentOnSite_etalePointAlgebra_piece A hA x n))))
-        (comp₂ (quasicoherentPullbackCompIso B S hS q' k
+        (CategoryTheory.comp₂ (quasicoherentPullbackCompIso B S hS q' k
             (zariskiReadingQcoh U ((etalePointAlgebra A U x).piece n)
           (isQuasicoherentOnSite_etalePointAlgebra_piece A hA x n))).inv
           (quasicoherentPullbackMap B S hS q'
@@ -174,7 +175,7 @@ theorem modulePullback_map_pointChainPullbackIso_hom_comp₂_eq (n : ℤ)
           (isQuasicoherentOnSite_etalePointAlgebra_piece A hA x n)) ⟶
               (zariskiReadingQcoh V ((etalePointAlgebra A V x').piece n)
           (isQuasicoherentOnSite_etalePointAlgebra_piece A hA x' n))))))) :
-    comp₂ ((modulePullback B S hS (representedSpaceMap B S hS y)).map (Iso.hom (X :=
+    CategoryTheory.comp₂ ((modulePullback B S hS (representedSpaceMap B S hS y)).map (Iso.hom (X :=
         (modulePullback B S hS (X := (⟨yoneda.obj Q,
       isAlgebraicSpace_yoneda B S hS Q⟩ : AlgebraicSpaces B S hS))
           a).obj ((modulePullback B S hS
@@ -185,23 +186,23 @@ theorem modulePullback_map_pointChainPullbackIso_hom_comp₂_eq (n : ℤ)
                 ((etalePointAlgebra A U x).piece n)
           (isQuasicoherentOnSite_etalePointAlgebra_piece A hA x n)))).obj)
         σ))
-      (comp₂ (modulePullbackRepresentedQuasicoherentIso B S hS y (quasicoherentPullbackObj B S hS
+      (CategoryTheory.comp₂ (modulePullbackRepresentedQuasicoherentIso B S hS y (quasicoherentPullbackObj B S hS
           q (zariskiReadingQcoh U
               ((etalePointAlgebra A U x).piece n)
           (isQuasicoherentOnSite_etalePointAlgebra_piece A hA x n)))).hom
         ((representedQuasicoherentSchemeEquivalence B S hS Q').functor.map ch).hom) =
-    comp₂ (comp₂ ((modulePullbackCompIso B S hS (Z := Pa)
+    CategoryTheory.comp₂ (CategoryTheory.comp₂ ((modulePullbackCompIso B S hS (Z := Pa)
         (representedSpaceMap B S hS y) a).hom.app
             ((modulePullback B S hS p).obj (A.piece n)))
-        (comp₂ ((modulePullbackCompIso B S hS (Y := Pa)
+        (CategoryTheory.comp₂ ((modulePullbackCompIso B S hS (Y := Pa)
             (CategoryStruct.comp (obj := AlgebraicSpaces B S hS) (Z :=
                 Pa) (representedSpaceMap B S hS y)
                     a) p).hom.app
             (A.piece n))
           (pullbackTransport (A.piece n) ht)))
-      (comp₂ ((modulePullbackCompIso B S hS (representedSpaceMap B S hS q') (pointHom x')).inv.app
+      (CategoryTheory.comp₂ ((modulePullbackCompIso B S hS (representedSpaceMap B S hS q') (pointHom x')).inv.app
           (A.piece n))
-        (comp₂ ((modulePullback B S hS (representedSpaceMap B S hS q')).map
+        (CategoryTheory.comp₂ ((modulePullback B S hS (representedSpaceMap B S hS q')).map
             (zariskiReadingQuasicoherentIso V
                 ((etalePointAlgebra A V x').piece n)
           (isQuasicoherentOnSite_etalePointAlgebra_piece A hA x' n)).hom)
@@ -420,14 +421,14 @@ theorem comp_comp_eq_of_psi_squares {C : Type*} [Category C]
     (he : Le ≫ oyc = ppc) (hppc : ppc = pSH2 ≫ Yκ ≫ m2 ≫ EΘA)
     (hnat1 : Lh ≫ pSH2 = pSH1 ≫ Yψ) (hchart : Yψ ≫ Yκ = YσU ≫ YEψU)
     (hnat2 : YEψU ≫ m2 = m1 ≫ EψU) (hbA : EψU ≫ EΘA = EchA ≫ Ec2 ≫ Eψ')
-    (hG2A : comp₂ YσU (comp₂ m1 EchA) = comp₂ (comp₂ cA (comp₂ c2A trA)) (comp₂ b1 (comp₂ b2 b3)))
+    (hG2A : CategoryTheory.comp₂ YσU (CategoryTheory.comp₂ m1 EchA) = CategoryTheory.comp₂ (CategoryTheory.comp₂ cA (CategoryTheory.comp₂ c2A trA)) (CategoryTheory.comp₂ b1 (CategoryTheory.comp₂ b2 b3)))
     (hpSH1 : pSH1 = cH' ≫ tr ≫ cAinv) (hcH : cH' = cH) (hcA : cAinv ≫ cA = 𝟙 _)
     (htr : tr ≫ c2A ≫ trA = c2B ≫ trB) (hoyc : oyc = m3 ≫ EΘB') (hEΘB : EΘB' = EΘB)
     (hnat3 : REψ ≫ m3 = m4 ≫ EψT) (hbB : EψT ≫ EΘB = EchB ≫ Ec2 ≫ Eψ')
-    (hG2B : comp₂ Rσ (comp₂ m4 EchB) = comp₂ (comp₂ cH (comp₂ c2B trB)) (comp₂ b1 (comp₂ b2 b3))) :
+    (hG2B : CategoryTheory.comp₂ Rσ (CategoryTheory.comp₂ m4 EchB) = CategoryTheory.comp₂ (CategoryTheory.comp₂ cH (CategoryTheory.comp₂ c2B trB)) (CategoryTheory.comp₂ b1 (CategoryTheory.comp₂ b2 b3))) :
     (Lh ≫ Le) ≫ oyc = (Rσ ≫ REψ) ≫ oyc := by
   subst hcH hEΘB
-  simp only [comp₂_eq, Category.assoc] at hG2A hG2B
+  simp only [CategoryTheory.comp₂_eq, Category.assoc] at hG2A hG2B
   have hL : (Lh ≫ Le) ≫ oyc = cH' ≫ c2B ≫ trB ≫ b1 ≫ b2 ≫ b3 ≫ Ec2 ≫ Eψ' := by
     rw [Category.assoc, he, hppc, reassoc_of% hnat1, reassoc_of% hchart, reassoc_of% hnat2, hbA,
       reassoc_of% hG2A, hpSH1, Category.assoc, Category.assoc, reassoc_of% hcA,
@@ -1371,3 +1372,4 @@ end RelativeProjSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

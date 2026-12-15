@@ -8,6 +8,7 @@ import StacksCore.Tactic.StacksAttribute
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 09GD Complex.instFiniteDimensionalReal
 
 open Cardinal IntermediateField
@@ -19,3 +20,4 @@ theorem Complex.cardinalMk_of_adjoin_Rat_eq_top {s : Set ℂ} (hs : adjoin ℚ s
   have := cardinalMk_adjoin_le ℚ s
   rw [hs, ← SetLike.coe_sort_coe] at this
   simpa [not_le_of_gt aleph0_lt_continuum]
+end Stacks

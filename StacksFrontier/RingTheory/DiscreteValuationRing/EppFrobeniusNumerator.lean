@@ -808,7 +808,7 @@ theorem isUnit_sum_pow_of_isUnit_coeff_zero {A : Type*} [CommRing A] [IsLocalRin
 
 section Dichotomy
 
-open IsDiscreteValuationRing
+open _root_.IsDiscreteValuationRing
 
 /-- **The chain, end to end: a Frobenius-numerator presentation excludes the ferocious case.**
 
@@ -865,13 +865,13 @@ theorem trivial_or_unramified_or_totallyRamified_of_frobeniusNumerator
   rcases hend with ⟨c, hc⟩ | ⟨N', n', β, b', hn', hNn', hu, hnd, hξ'⟩
   · -- The pole is gone: the integral clause of the ramification case analysis applies.
     obtain ⟨hfin, -, -, hintegral, -, -⟩ :=
-      isGalois_and_ramification_cases_of_adjoin_root_artinSchreier
+      IsDiscreteValuationRing.isGalois_and_ramification_cases_of_adjoin_root_artinSchreier
         A K L p hp ξ' z' hz' hgen' π hπ
     refine ⟨hfin, ?_⟩
     let _ := hfin
     exact (hintegral ⟨c, hc⟩).elim Or.inl (fun h => Or.inr (Or.inl h))
   · -- Terminal: unit numerator and pole order prime to `p` are exactly the variant's hypotheses.
-    refine artinSchreier_trivial_or_unramified_or_totallyRamified_of_unit_numerator
+    refine IsDiscreteValuationRing.artinSchreier_trivial_or_unramified_or_totallyRamified_of_unit_numerator
       A K L p hp ξ' z' hz' hgen' π hπ n' _ b' hξ' hn' hnd ?_
     exact isUnit_sum_pow_of_isUnit_coeff_zero p N' n' hn' π hπ.not_isUnit β hu
 
@@ -909,7 +909,7 @@ reduction and terminates with a unit numerator and pole order prime to `p`, and
 this wrapper is superseded for the constant branch; it is retained because its hypotheses are
 genuinely weaker in the one respect that it needs no depth bound `n ≤ N`, only a `p ^ N`-th root of
 the numerator's residue together with minimality. -/
-theorem not_dvd_poleOrder_of_constant_numerator_of_pow
+theorem _root_.Stacks.IsDiscreteValuationRing.not_dvd_poleOrder_of_constant_numerator_of_pow
     {A B L M : Type*} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
     [CommRing B] [Field L] [Field M]
     [Algebra A B] [Algebra A L] [Algebra B L] [Algebra L M]
@@ -923,7 +923,7 @@ theorem not_dvd_poleOrder_of_constant_numerator_of_pow
     (hmin : ∀ (m : ℕ) (η : L) (w : M),
       w ^ p - w = algebraMap L M η → Algebra.adjoin L {w} = ⊤ →
       algebraMap A L π ^ m * η ∈ (algebraMap B L).range → n ≤ m) : ¬p ∣ n :=
-  not_dvd_poleOrder_of_constant_numerator_of_root p π hπ ht n hn a b ξ z
+  Stacks.IsDiscreteValuationRing.not_dvd_poleOrder_of_constant_numerator_of_root p π hπ ht n hn a b ξ z
     (y ^ (p ^ (N - 1)))
     (by rw [← pow_mul, ← pow_succ, Nat.sub_add_cancel hN]; exact hy)
     hz hgen hξ hmin

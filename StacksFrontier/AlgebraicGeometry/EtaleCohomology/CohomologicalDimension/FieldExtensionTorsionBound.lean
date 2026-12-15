@@ -168,10 +168,10 @@ morphisms. If `d` bounds the cohomology of every `X_i` with coefficients killed 
 that of `X`: the direct image `f_{i,*}𝓖` of a sheaf killed by `n` along the projection
 `f_i : X ⟶ X_i` is killed by `n`, and the vanishing at every level transports to `X`
 (`subsingleton_sheafH_of_isLimit_of_forall_subsingleton`, Tags 0EYN and 09YQ). -/
-theorem isTorsionVanishingBound_of_isLimit_of_isDirected (hc : IsLimit c) {n : ℕ}
-    {d : WithBot ℕ∞} (h : ∀ i, IsTorsionVanishingBound (D.obj i) n d) :
-    IsTorsionVanishingBound c.pt n d :=
-  fun G hG p hp => subsingleton_sheafH_of_isLimit_of_forall_subsingleton D hc G p fun i =>
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.isTorsionVanishingBound_of_isLimit_of_isDirected (hc : IsLimit c) {n : ℕ}
+    {d : WithBot ℕ∞} (h : ∀ i, Stacks.AlgebraicGeometry.Scheme.IsTorsionVanishingBound (D.obj i) n d) :
+    Stacks.AlgebraicGeometry.Scheme.IsTorsionVanishingBound c.pt n d :=
+  fun G hG p hp => Stacks.AlgebraicGeometry.Scheme.subsingleton_sheafH_of_isLimit_of_forall_subsingleton D hc G p fun i =>
     h i _ (fun _ x => hG _ x) p hp
 
 end Limit
@@ -180,26 +180,26 @@ end Limit
 morphism.** For `f : X ⟶ Y` integral and `𝓖` an abelian sheaf on `X_ét` killed by `n`,
 `H^p(X, 𝓖) = H^p(Y, f_*𝓖)` (`Stacks.EtaleCohomology.sheafHSmallEtalePushforwardAddEquiv`) and
 `f_*𝓖` is killed by `n`. -/
-theorem IsTorsionVanishingBound.of_isIntegralHom {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsIntegralHom f] {n : ℕ} {d : WithBot ℕ∞} (h : IsTorsionVanishingBound Y n d) :
-    IsTorsionVanishingBound X n d :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IsTorsionVanishingBound.of_isIntegralHom {X Y : Scheme.{u}} (f : X ⟶ Y)
+    [IsIntegralHom f] {n : ℕ} {d : WithBot ℕ∞} (h : Stacks.AlgebraicGeometry.Scheme.IsTorsionVanishingBound Y n d) :
+    Stacks.AlgebraicGeometry.Scheme.IsTorsionVanishingBound X n d :=
   fun G hG p hp => (sheafHSmallEtalePushforwardAddEquiv f G p).toEquiv.subsingleton_congr.2
     (h _ (fun _ x => hG _ x) p hp)
 
 /-- A vanishing bound passes from the `Spec` of the stages of a directed diagram of commutative
 rings to the `Spec` of its colimit. -/
-private theorem isTorsionVanishingBound_spec_of_isColimit {J : Type u} [Preorder J]
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.isTorsionVanishingBound_spec_of_isColimit {J : Type u} [Preorder J]
     [IsDirected J (· ≤ ·)] [Nonempty J] {F : J ⥤ CommRingCat.{u}} {T : Cocone F}
     (hT : IsColimit T) {n : ℕ} {d : WithBot ℕ∞}
-    (h : ∀ j, IsTorsionVanishingBound (Spec (F.obj j)) n d) :
-    IsTorsionVanishingBound (Spec T.pt) n d := by
+    (h : ∀ j, Stacks.AlgebraicGeometry.Scheme.IsTorsionVanishingBound (Spec (F.obj j)) n d) :
+    Stacks.AlgebraicGeometry.Scheme.IsTorsionVanishingBound (Spec T.pt) n d := by
   have : ∀ {i j : Jᵒᵖ} (a : i ⟶ j), IsAffineHom ((F.op ⋙ Scheme.Spec).map a) :=
     fun a => inferInstanceAs (IsAffineHom (Spec.map _))
   have : ∀ i : Jᵒᵖ, CompactSpace ((F.op ⋙ Scheme.Spec).obj i) :=
     fun i => inferInstanceAs (CompactSpace (Spec _))
   have : ∀ i : Jᵒᵖ, QuasiSeparatedSpace ((F.op ⋙ Scheme.Spec).obj i) :=
     fun i => inferInstanceAs (QuasiSeparatedSpace (Spec _))
-  exact isTorsionVanishingBound_of_isLimit_of_isDirected (F.op ⋙ Scheme.Spec)
+  exact Stacks.AlgebraicGeometry.Scheme.isTorsionVanishingBound_of_isLimit_of_isDirected (F.op ⋙ Scheme.Spec)
     (c := Scheme.Spec.mapCone T.op) (isLimitOfPreserves Scheme.Spec hT.op) fun j => h j.unop
 
 /-- **A bound on the finitely generated subalgebras is a bound on the algebra.** For a
@@ -207,22 +207,22 @@ private theorem isTorsionVanishingBound_spec_of_isColimit {J : Type u} [Preorder
 `Spec K[s]`, `s` a finite subset of `L`, then it bounds that of `Spec L`: `Spec L` is the
 directed limit of the `Spec K[s]` (`Stacks.EtaleCohomology.finsetSubalgebraIsColimit`), with
 affine transition morphisms. -/
-theorem isTorsionVanishingBound_spec_of_forall_adjoin (K L : Type u) [CommRing K] [CommRing L]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.isTorsionVanishingBound_spec_of_forall_adjoin (K L : Type u) [CommRing K] [CommRing L]
     [Algebra K L] {n : ℕ} {d : WithBot ℕ∞}
-    (h : ∀ s : Finset L, IsTorsionVanishingBound (Spec (.of (Algebra.adjoin K (s : Set L)))) n d) :
-    IsTorsionVanishingBound (Spec (.of L)) n d := by
-  exact isTorsionVanishingBound_spec_of_isColimit
+    (h : ∀ s : Finset L, Stacks.AlgebraicGeometry.Scheme.IsTorsionVanishingBound (Spec (.of (Algebra.adjoin K (s : Set L)))) n d) :
+    Stacks.AlgebraicGeometry.Scheme.IsTorsionVanishingBound (Spec (.of L)) n d := by
+  exact Stacks.AlgebraicGeometry.Scheme.isTorsionVanishingBound_spec_of_isColimit
     (finsetSubalgebraIsColimit (A := K) (B := L)) h
 
 /-- **An algebraic extension keeps a vanishing bound with coefficients killed by `n`.** For
 `L/K` algebraic, each finitely generated subalgebra `K[s]` of `L` is integral over `K`, so
 `Spec K[s] ⟶ Spec K` is integral (`IsTorsionVanishingBound.of_isIntegralHom`), and `Spec L` is
 the limit of the `Spec K[s]` (`isTorsionVanishingBound_spec_of_forall_adjoin`). -/
-theorem isTorsionVanishingBound_spec_of_isAlgebraic (K L : Type u) [Field K] [Field L]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.isTorsionVanishingBound_spec_of_isAlgebraic (K L : Type u) [Field K] [Field L]
     [Algebra K L] [Algebra.IsAlgebraic K L] {n : ℕ} {d : WithBot ℕ∞}
-    (hK : IsTorsionVanishingBound (Spec (.of K)) n d) :
-    IsTorsionVanishingBound (Spec (.of L)) n d := by
-  refine isTorsionVanishingBound_spec_of_forall_adjoin K L fun s => ?_
+    (hK : Stacks.AlgebraicGeometry.Scheme.IsTorsionVanishingBound (Spec (.of K)) n d) :
+    Stacks.AlgebraicGeometry.Scheme.IsTorsionVanishingBound (Spec (.of L)) n d := by
+  refine Stacks.AlgebraicGeometry.Scheme.isTorsionVanishingBound_spec_of_forall_adjoin K L fun s => ?_
   let A := Algebra.adjoin K (s : Set L)
   have : Algebra.IsAlgebraic K A := Algebra.IsAlgebraic.of_injective A.val Subtype.val_injective
   have : Algebra.IsIntegral K A := Algebra.IsAlgebraic.isIntegral
@@ -235,30 +235,30 @@ theorem isTorsionVanishingBound_spec_of_isAlgebraic (K L : Type u) [Field K] [Fi
 `isTorsionVanishingBound_add_trdeg_of_le_one_add`, a field extension `L/K` with
 `trdeg_K(L) ≤ m` finite takes a bound `c` on `Spec K` to the bound `c + m` on `Spec L`: by
 induction on `m`, through `K ⊂ K(x) ⊂ L` with `x` transcendental over `K`. -/
-theorem isTorsionVanishingBound_add_of_trdeg_le_of_le_one_add {n : ℕ}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.isTorsionVanishingBound_add_of_trdeg_le_of_le_one_add {n : ℕ}
     (h : ∀ (K L : Type u) [Field K] [Field L] [Algebra K L], IsUnit (n : K) →
       Algebra.trdeg K L ≤ 1 → ∀ c : WithBot ℕ∞,
-        IsTorsionVanishingBound (Spec (.of K)) n c →
-          IsTorsionVanishingBound (Spec (.of L)) n (1 + c))
+        Stacks.AlgebraicGeometry.Scheme.IsTorsionVanishingBound (Spec (.of K)) n c →
+          Stacks.AlgebraicGeometry.Scheme.IsTorsionVanishingBound (Spec (.of L)) n (1 + c))
     (m : ℕ) : ∀ (K L : Type u) [Field K] [Field L] [Algebra K L], IsUnit (n : K) →
       (Algebra.trdeg K L).toENat ≤ m → ∀ c : WithBot ℕ∞,
-        IsTorsionVanishingBound (Spec (.of K)) n c →
-          IsTorsionVanishingBound (Spec (.of L)) n (c + ((m : ℕ∞) : WithBot ℕ∞)) := by
+        Stacks.AlgebraicGeometry.Scheme.IsTorsionVanishingBound (Spec (.of K)) n c →
+          Stacks.AlgebraicGeometry.Scheme.IsTorsionVanishingBound (Spec (.of L)) n (c + ((m : ℕ∞) : WithBot ℕ∞)) := by
   induction m with
   | zero =>
     intro K L _ _ _ _ hm c hK
     have h0 : Algebra.trdeg K L = 0 := by simpa using hm
     have : Algebra.IsAlgebraic K L := trdeg_eq_zero_iff.mp h0
-    simpa using isTorsionVanishingBound_spec_of_isAlgebraic K L hK
+    simpa using Stacks.AlgebraicGeometry.Scheme.isTorsionVanishingBound_spec_of_isAlgebraic K L hK
   | succ m ih =>
     intro K L _ _ _ hn hm c hK
     by_cases halg : Algebra.IsAlgebraic K L
-    · refine (isTorsionVanishingBound_spec_of_isAlgebraic K L hK).mono ?_
+    · refine (Stacks.AlgebraicGeometry.Scheme.isTorsionVanishingBound_spec_of_isAlgebraic K L hK).mono ?_
       exact le_add_of_nonneg_right (by exact_mod_cast Nat.zero_le (m + 1))
     obtain ⟨x, hx⟩ := Algebra.transcendental_def.mp
       (Algebra.transcendental_iff_not_isAlgebraic.mpr halg)
     let M := IntermediateField.adjoin K ({x} : Set L)
-    have hM1 : Algebra.trdeg K M ≤ 1 := Algebra.trdeg_adjoin_simple_le_one K L x
+    have hM1 : Algebra.trdeg K M ≤ 1 := Stacks.Algebra.trdeg_adjoin_simple_le_one K L x
     have hMx : Transcendental K (IntermediateField.AdjoinSimple.gen K x) :=
       (transcendental_algebraMap_iff (FaithfulSMul.algebraMap_injective M L)).mp hx
     have hM0 : 1 ≤ Algebra.trdeg K M :=
@@ -294,16 +294,16 @@ of its subfields `K(s)` generated by finite subsets `s`
 over `K` and so of finite transcendence degree at most `trdeg_K(L)`; `Spec L` is the directed limit
 of the `Spec K(s)` (`isTorsionVanishingBound_of_isLimit_of_isDirected`). This also covers `c = ⊥`
 with infinite transcendence degree, where the bound `c + trdeg_K(L)` is `⊥`. -/
-theorem isTorsionVanishingBound_add_trdeg_of_le_one_add {n : ℕ}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.isTorsionVanishingBound_add_trdeg_of_le_one_add {n : ℕ}
     (h : ∀ (K L : Type u) [Field K] [Field L] [Algebra K L], IsUnit (n : K) →
       Algebra.trdeg K L ≤ 1 → ∀ c : WithBot ℕ∞,
-        IsTorsionVanishingBound (Spec (.of K)) n c →
-          IsTorsionVanishingBound (Spec (.of L)) n (1 + c))
+        Stacks.AlgebraicGeometry.Scheme.IsTorsionVanishingBound (Spec (.of K)) n c →
+          Stacks.AlgebraicGeometry.Scheme.IsTorsionVanishingBound (Spec (.of L)) n (1 + c))
     (K L : Type u) [Field K] [Field L] [Algebra K L] (hn : IsUnit (n : K)) (c : WithBot ℕ∞)
-    (hK : IsTorsionVanishingBound (Spec (.of K)) n c) :
-    IsTorsionVanishingBound (Spec (.of L)) n
+    (hK : Stacks.AlgebraicGeometry.Scheme.IsTorsionVanishingBound (Spec (.of K)) n c) :
+    Stacks.AlgebraicGeometry.Scheme.IsTorsionVanishingBound (Spec (.of L)) n
       (c + (Cardinal.toENat (Algebra.trdeg K L) : WithBot ℕ∞)) := by
-  refine isTorsionVanishingBound_spec_of_isColimit
+  refine Stacks.AlgebraicGeometry.Scheme.isTorsionVanishingBound_spec_of_isColimit
     (finsetIntermediateFieldIsColimit (K := K) (L := L)) fun s => ?_
   let M := IntermediateField.adjoin K ((s : Finset L) : Set L)
   have : Algebra.EssFiniteType K M :=
@@ -312,7 +312,7 @@ theorem isTorsionVanishingBound_add_trdeg_of_le_one_add {n : ℕ}
     rw [Ne, Cardinal.toENat_eq_top, not_le]
     exact trdeg_lt_aleph0 K M
   obtain ⟨m, hm⟩ := ENat.ne_top_iff_exists.mp hfin
-  have hM := isTorsionVanishingBound_add_of_trdeg_le_of_le_one_add h m K M hn hm.symm.le c hK
+  have hM := Stacks.AlgebraicGeometry.Scheme.isTorsionVanishingBound_add_of_trdeg_le_of_le_one_add h m K M hn hm.symm.le c hK
   refine hM.mono ?_
   have hle : Algebra.trdeg K M ≤ Algebra.trdeg K L :=
     trdeg_le_of_injective M.val M.val.toRingHom.injective

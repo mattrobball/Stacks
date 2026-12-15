@@ -90,20 +90,22 @@ steps of its proof.
 * [Stacks Project, Tag 03M1](https://stacks.math.columbia.edu/tag/03M1)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isQuasicoherentOnSite_intTensorPowModule
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 attribute [local instance] Stacks.SheafInternalHom.schemeMonoidalCategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
   (L : Modules.{u, u} B S hS X.obj X.property) [IsInvertibleModule X L]
 
 /-! ### The module theory of a twist by a tensor power -/
@@ -118,10 +120,10 @@ of two quasi-coherent modules is quasi-coherent by
 `AlgebraicGeometry.Space.isQuasicoherentOnSite_tensorObj`, and
 `AlgebraicGeometry.Space.modulesTensorObjIso` identifies that tensor product with this one. -/
 theorem isQuasicoherentOnSite_sheafTensor_intTensorPowModule
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite] (n : ℤ) :
-    (((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)] (n : ℤ) :
+    (SheafOfModules.IsQuasicoherentOnSite (((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
       (structureSheaf B S hS X.obj X.property)).obj F).obj
-        (intTensorPowModule B S hS X L n)).IsQuasicoherentOnSite :=
+        (intTensorPowModule B S hS X L n))) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso
     (modulesTensorObjIso B S hS X.obj X.property F (intTensorPowModule B S hS X L n))
     (isQuasicoherentOnSite_tensorObj B S hS X.obj X.property F (intTensorPowModule B S hS X L n))
@@ -149,7 +151,7 @@ This is `AlgebraicGeometry.Space.chartRestrictionSchemeModuleTensorPowModuleIso`
 followed by `AlgebraicGeometry.Space.restrictToChart_eq_restrictToChartScheme`, which identifies
 the two parallel restrictions of a module to the chart's scheme. -/
 def restrictToChartSchemeSheafTensorIntTensorPowModuleIso (A : SmallEtale B S hS X.obj)
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite] (n : ℤ) :
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)] (n : ℤ) :
     (chartRestrictionSchemeModule B S hS X F A ⊗
         Stacks.Ample.tensorPowModule (chartScheme A)
           (chartRestrictionSchemeModule B S hS X L A) n) ≅
@@ -181,14 +183,14 @@ the sections over the chart are re-chosen from the global sections of the chart 
 theorem exists_chartSections_hgen_sheafTensor_intTensorPowModule_of_isAmple
     (A : SmallEtale B S hS X.obj)
     (hamp : Stacks.Ample.IsAmple (chartScheme A) (chartRestrictionSchemeModule B S hS X L A))
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
     (hFft : SheafOfModules.IsFiniteTypeOnSite F) :
     ∃ n₀ : ℤ, ∀ n : ℤ, n₀ ≤ n →
       ∃ (I : Type u) (_ : Finite I)
         (a : I → (((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
           (structureSheaf B S hS X.obj X.property)).obj F).obj
             (intTensorPowModule B S hS X L n)).val.obj (op A)),
-        ∀ O : (chartScheme A).Opens, IsAffineOpen O →
+        ∀ O : (chartScheme A).Opens, AlgebraicGeometry.IsAffineOpen O →
           ∀ y : (restrictToChartScheme B S hS X.obj X.property
               (((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
                 (structureSheaf B S hS X.obj X.property)).obj F).obj
@@ -247,3 +249,4 @@ theorem epi_sheafTensorIntTensorPowUntwistMap (F G : Modules.{u, u} B S hS X.obj
 end AlgebraicGeometry.Space
 
 end
+end Stacks

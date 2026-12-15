@@ -22,13 +22,15 @@ subset of a topological space is nowhere dense exactly when its complement is de
 * [Stacks Project, Tag 054X](https://stacks.math.columbia.edu/tag/054X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The complement of an open set is nowhere dense exactly when that open set is dense. -/
 public theorem isNowhereDense_compl_iff {α : Type*} [TopologicalSpace α] {W : Set α}
@@ -39,8 +41,8 @@ public theorem isNowhereDense_compl_iff {α : Type*} [TopologicalSpace α] {W : 
 /-- An open subscheme whose trace on the generic fibre of a finite type morphism onto an
 irreducible base is dense there has dense trace on every fibre over some nonempty open subset
 of the base. -/
-public theorem exists_open_dense_fiber_preimage {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IrreducibleSpace Y] [LocallyOfFiniteType f] [QuasiCompact f] (U : X.Opens) (η : Y)
+public theorem exists_open_dense_fiber_preimage {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [IrreducibleSpace Y] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (U : X.Opens) (η : Y)
     (hη : IsGenericPoint η Set.univ)
     (hηU : Dense ((f.fiberι η ⁻¹ᵁ U : (f.fiber η).Opens) : Set ↥(f.fiber η))) :
     ∃ V : Set Y, IsOpen V ∧ V.Nonempty ∧
@@ -56,3 +58,4 @@ public theorem exists_open_dense_fiber_preimage {X Y : Scheme.{u}} (f : X ⟶ Y)
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -42,7 +42,7 @@ members of a basis contained in an open, compatible on members, glues uniquely.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 /-! ### Glueing sections of a sheaf of abelian groups over a basis -/
 
@@ -172,22 +172,22 @@ theorem exists_unique_restrictDerivedHom_of_isBasis
       derivedPreimageHomPresheafValueEquiv f K L V'
           (((derivedPreimageCohomologyPresheaf f (homSheafObject X.sheaf K L)
               0).presheaf.map hV.hom.op) s) =
-        RingedSite.restrictDerivedHom (ringedSite X.sheaf) ((opensMap f).map hV.hom) K L
+        AlgebraicGeometry.RingedSite.restrictDerivedHom (ringedSite X.sheaf) ((opensMap f).map hV.hom) K L
           (derivedPreimageHomPresheafValueEquiv f K L V s))
     (V₀ : Opens Y.carrier)
     (φ : ∀ V ∈ B, V ≤ V₀ → ((preimageRestrict f V).obj K ⟶ (preimageRestrict f V).obj L))
     (hφ : ∀ (V V' : Opens Y.carrier) (hV : V ∈ B) (hV' : V' ∈ B) (hle : V' ≤ V) (hVV₀ : V ≤ V₀),
-      RingedSite.restrictDerivedHom (ringedSite X.sheaf) ((opensMap f).map hle.hom) K L
+      AlgebraicGeometry.RingedSite.restrictDerivedHom (ringedSite X.sheaf) ((opensMap f).map hle.hom) K L
           (φ V hV hVV₀) = φ V' hV' (hle.trans hVV₀)) :
     ∃! ψ : (preimageRestrict f V₀).obj K ⟶ (preimageRestrict f V₀).obj L,
       ∀ (V : Opens Y.carrier) (hV : V ∈ B) (hVV₀ : V ≤ V₀),
-        RingedSite.restrictDerivedHom (ringedSite X.sheaf) ((opensMap f).map hVV₀.hom) K L ψ =
+        AlgebraicGeometry.RingedSite.restrictDerivedHom (ringedSite X.sheaf) ((opensMap f).map hVV₀.hom) K L ψ =
           φ V hV hVV₀ :=
   Stacks.Cohomology.BasisGluing.exists_unique_gluing_of_isBasis_equiv
     (derivedPreimageCohomologyPresheaf f (homSheafObject X.sheaf K L) 0).presheaf
     (isSheaf_derivedPreimageHomPresheaf hB f K L hExt) hB
     (fun V => (derivedPreimageHomPresheafValueEquiv f K L V).toEquiv)
-    (fun _ _ h => RingedSite.restrictDerivedHom (ringedSite X.sheaf) ((opensMap f).map h.hom) K L)
+    (fun _ _ h => AlgebraicGeometry.RingedSite.restrictDerivedHom (ringedSite X.sheaf) ((opensMap f).map h.hom) K L)
     (fun V V' h s => hmap V V' h s) φ hφ
 
 end Stacks.Cohomology.UnboundedHigherDirectImage

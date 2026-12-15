@@ -71,9 +71,10 @@ structure built here lives in the same category as `extOnePulledNaiveCotangent`.
 * [Stacks Project, Tag 0GQ3](https://stacks.math.columbia.edu/tag/0GQ3).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DerivedPullback.Composition (derivedPullbackComparisonOnComplex)
@@ -143,3 +144,4 @@ theorem kFlatComplex_naiveCotangentComplex_of_hasTorAmplitude {V W : Scheme.{u}}
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

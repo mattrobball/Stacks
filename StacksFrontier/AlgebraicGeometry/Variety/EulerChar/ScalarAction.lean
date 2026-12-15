@@ -33,15 +33,17 @@ The statement is `Stacks.Cohomology.AffineComparison.rightDerived_map_baseSmul_h
 those agree by `AlgebraicGeometry.Scheme.Hom.app_eq_appLE`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **The `k`-action on `Hⁿ(X, F)` is `Hⁿ(X, -)` of multiplication by the scalar.** For `X` over a
 field `k` and `a ∈ k`, multiplying a class of `Hⁿ(X, F)` by `a` is applying
@@ -54,10 +56,11 @@ theorem cohomologyOverField_smul_eq (F : X.Modules) (n : ℕ) (a : k)
       (a • 𝟙 F)).hom x := by
   let : Linear k X.Modules := modulesLinear k (Over.mk f)
   have h := Stacks.Cohomology.AffineComparison.rightDerived_map_baseSmul_hom (Over.mk f) F n a x
-  have e : (Over.mk f).hom.appTop = f.appLE ⊤ ⊤ (by simp) := Scheme.Hom.app_eq_appLE f
+  have e : (Over.mk f).hom.appTop = f.appLE ⊤ ⊤ (by simp) := AlgebraicGeometry.Scheme.Hom.app_eq_appLE f
   rw [e] at h
   exact h.symm
 
 end AlgebraicGeometry
 
 end
+end Stacks

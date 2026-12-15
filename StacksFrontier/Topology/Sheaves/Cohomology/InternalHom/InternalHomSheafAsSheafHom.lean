@@ -70,7 +70,7 @@ over every open `U` with the `O_U`-module maps `F|_U ⟶ G|_U`, and the two axio
 identification is compatible with restriction and with the action of the structure sheaf. -/
 @[ega "0 4.1.5" "special case"]
 def internalHomSheafHom : SheafHom Rc F G where
-  obj := RingedSite.internalHomSheaf (ringedSite Rc) F G
+  obj := AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) F G
   sectionsEquiv U := by
     change ((restrFun Rc.obj U).obj F.val ⟶ (restrFun Rc.obj U).obj G.val) ≃+
       (F.over U ⟶ G.over U)
@@ -101,14 +101,14 @@ def internalHomSheafHom : SheafHom Rc F G where
 /-- The underlying sheaf of modules of `internalHomSheafHom` is the internal Hom sheaf of the
 ringed site of `X`. -/
 theorem internalHomSheafHom_obj :
-    (internalHomSheafHom Rc F G).obj = RingedSite.internalHomSheaf (ringedSite Rc) F G :=
+    (internalHomSheafHom Rc F G).obj = AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) F G :=
   rfl
 
 /-- The identification of sections of `internalHomSheafHom` is the identity on the underlying
 natural families: the morphism `F|_U ⟶ G|_U` named by a section `s` over `U` has, at the identity
 of `U`, the component of `s` at the identity of `U`. -/
 theorem internalHomSheafHom_sectionsEquiv_app {U : Opens X}
-    (s : (RingedSite.internalHomSheaf (ringedSite Rc) F G).val.obj (op U))
+    (s : (AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) F G).val.obj (op U))
     (m : (commVal (Rc := Rc) F).obj (op U)) :
     ((internalHomSheafHom Rc F G).sectionsEquiv U s).val.app (op (Over.mk (𝟙 U))) m
       = s.app (op (Over.mk (𝟙 U))) m :=
@@ -121,7 +121,7 @@ of finite presentation, the stalk of `Hom_{O_X}(F, G)` at a point `x` is the mod
 `O_{X,x}`-linear maps `F_x →ₗ G_x`. -/
 @[ega "0 5.2.6"]
 def internalHomSheafStalkEquiv (x : X) :
-    modStalk (RingedSite.internalHomSheaf (ringedSite Rc) F G) x ≃ₗ[ringStalk Rc x]
+    modStalk (AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) F G) x ≃ₗ[ringStalk Rc x]
       (modStalk F x →ₗ[ringStalk Rc x] modStalk G x) :=
   (sheafHomStalkLinearEquivOfFinitePresentation (internalHomSheafHom Rc F G) x).equiv
 
@@ -129,10 +129,10 @@ def internalHomSheafStalkEquiv (x : X) :
 `x` of a local homomorphism `s`, evaluated at the germ at `x` of a local section `m`, to the germ
 at `x` of the value of `s` on `m`. -/
 theorem internalHomSheafStalkEquiv_germ (x : X) (U : Opens X) (hxU : x ∈ U)
-    (s : (RingedSite.internalHomSheaf (ringedSite Rc) F G).val.obj (op U))
+    (s : (AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) F G).val.obj (op U))
     (m : (commVal (Rc := Rc) F).obj (op U)) :
     internalHomSheafStalkEquiv Rc F G x
-        (germAt (RingedSite.internalHomSheaf (ringedSite Rc) F G) U x hxU s)
+        (germAt (AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) F G) U x hxU s)
         (germAt F U x hxU m)
       = germAt G U x hxU (s.app (op (Over.mk (𝟙 U))) m) :=
   (sheafHomStalkLinearEquivOfFinitePresentation (internalHomSheafHom Rc F G) x).germ_apply

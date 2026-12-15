@@ -61,9 +61,10 @@ section and conjugates by the comparison isomorphisms between the chosen pullbac
 * [Stacks Project, Tag 0CPJ](https://stacks.math.columbia.edu/tag/0CPJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CartesianMonoidalCategory MonoidalCategory MonObj
 
 universe u
@@ -83,22 +84,22 @@ variable {𝒞 : Type*} [Category 𝒞] {𝒜 ℬ : Type*} [Category.{u} 𝒜] [
 
 /-- The map of morphism presheaves induced by a 1-morphism of fibred categories carries the
 identity section to the identity section. -/
-private theorem morPresheafMap_app_id (hG : Functor.IsFibredOneMorphism p r G) {W : 𝒞}
+private theorem morPresheafMap_app_id (hG : CategoryTheory.Functor.IsFibredOneMorphism p r G) {W : 𝒞}
     (a : p.Fiber W) (g : (Over W)ᵒᵖ) :
-    (hG.morPresheafMap a a).app g (𝟙 (p.pullbackFiber a g.unop.hom)) = 𝟙 _ := by
-  rw [Functor.IsFibredOneMorphism.morPresheafMap_app]
+    (hG.morPresheafMap a a).app g (𝟙 ((CategoryTheory.Functor.pullbackFiber p a g.unop.hom))) = 𝟙 _ := by
+  rw [CategoryTheory.Functor.IsFibredOneMorphism.morPresheafMap_app]
   simp
 
 /-- The map of morphism presheaves induced by a 1-morphism of fibred categories respects
 composition of sections. -/
-private theorem morPresheafMap_app_comp (hG : Functor.IsFibredOneMorphism p r G) {W : 𝒞}
+private theorem morPresheafMap_app_comp (hG : CategoryTheory.Functor.IsFibredOneMorphism p r G) {W : 𝒞}
     (a : p.Fiber W) (g : (Over W)ᵒᵖ)
-    (m n : p.pullbackFiber a g.unop.hom ⟶ p.pullbackFiber a g.unop.hom) :
+    (m n : (CategoryTheory.Functor.pullbackFiber p a g.unop.hom) ⟶ (CategoryTheory.Functor.pullbackFiber p a g.unop.hom)) :
     (hG.morPresheafMap a a).app g (m ≫ n) =
       (hG.morPresheafMap a a).app g m ≫ (hG.morPresheafMap a a).app g n := by
-  rw [Functor.IsFibredOneMorphism.morPresheafMap_app,
-    Functor.IsFibredOneMorphism.morPresheafMap_app,
-    Functor.IsFibredOneMorphism.morPresheafMap_app, CategoryTheory.Functor.map_comp]
+  rw [CategoryTheory.Functor.IsFibredOneMorphism.morPresheafMap_app,
+    CategoryTheory.Functor.IsFibredOneMorphism.morPresheafMap_app,
+    CategoryTheory.Functor.IsFibredOneMorphism.morPresheafMap_app, CategoryTheory.Functor.map_comp]
   simp
 
 end General
@@ -115,25 +116,25 @@ def subfunctorLift {D : Type*} [Category D] {X P : D ⥤ Type u}
     exact NatTrans.naturality_apply φ i z
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+  (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
   (F : 𝒳.val ⥤ᵇ 𝒴.val) (U : BigFppfOver B S hS)
 
 /-- A 1-morphism of categories fibred in groupoids over the big fppf site is a 1-morphism of
 fibred categories. -/
 theorem isFibredOneMorphism_basedFunctor :
-    Functor.IsFibredOneMorphism 𝒳.val.p 𝒴.val.p F.toFunctor where
+    CategoryTheory.Functor.IsFibredOneMorphism 𝒳.val.p 𝒴.val.p F.toFunctor where
   comp_eq := F.w
   map_isStronglyCartesian := by
     intro R T f a b φ h
     have := h
     have : 𝒴.val.p.IsHomLift f (F.toFunctor.map φ) :=
-      Functor.isHomLift_map_of_comp_eq F.w f φ
+      CategoryTheory.Functor.isHomLift_map_of_comp_eq F.w f φ
     exact 𝒴.isFiberedInGroupoids.isStronglyCartesian_homLift f (F.toFunctor.map φ)
 
 /-- The image `f(x)` of an object of the fibre category of `𝒳` over `U`, as an object of the
 fibre category of `𝒴` over `U`. -/
 abbrev imageFiberObj (x : 𝒳.val.p.Fiber U) : 𝒴.val.p.Fiber U :=
-  (Functor.fiberFunctorOfCompEq (isFibredOneMorphism_basedFunctor B S hS 𝒳 𝒴 F).comp_eq U).obj x
+  (CategoryTheory.Functor.fiberFunctorOfCompEq (isFibredOneMorphism_basedFunctor B S hS 𝒳 𝒴 F).comp_eq U).obj x
 
 /-- The object of the category of schemes over `U` attached to a scheme `V` of the big fppf site
 of `U`. -/
@@ -142,28 +143,28 @@ abbrev sliceObj (V : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ) : Over U 
 
 /-- The functor induced by `f` on the fibre categories over an object of the big fppf site. -/
 abbrev fibreFunctor (W : BigFppfOver B S hS) : 𝒳.val.p.Fiber W ⥤ 𝒴.val.p.Fiber W :=
-  Functor.fiberFunctorOfCompEq (isFibredOneMorphism_basedFunctor B S hS 𝒳 𝒴 F).comp_eq W
+  CategoryTheory.Functor.fiberFunctorOfCompEq (isFibredOneMorphism_basedFunctor B S hS 𝒳 𝒴 F).comp_eq W
 
 /-- The map `Isom_𝒳(x, y) ⟶ Isom_𝒴(f(x), f(y))` on presheaves of isomorphisms over `𝒞/U`,
 the restriction of the map of morphism presheaves induced by `f`. -/
 def isomPresheafMap (x y : 𝒳.val.p.Fiber U) :
     letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
     letI : 𝒴.val.p.IsFibered := 𝒴.isFiberedInGroupoids.isFibered
-    𝒳.val.p.isomPresheaf x y ⟶
-      𝒴.val.p.isomPresheaf (imageFiberObj B S hS 𝒳 𝒴 F U x)
-        (imageFiberObj B S hS 𝒳 𝒴 F U y) := by
+    (CategoryTheory.Functor.isomPresheaf 𝒳.val.p x y) ⟶
+      (CategoryTheory.Functor.isomPresheaf 𝒴.val.p (imageFiberObj B S hS 𝒳 𝒴 F U x)
+        (imageFiberObj B S hS 𝒳 𝒴 F U y)) := by
   letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   letI : 𝒴.val.p.IsFibered := 𝒴.isFiberedInGroupoids.isFibered
   exact
   { app := fun g => TypeCat.ofHom fun m =>
       ⟨((isFibredOneMorphism_basedFunctor B S hS 𝒳 𝒴 F).morPresheafMap x y).app g m.val, by
         have hm : IsIso m.val :=
-          (Functor.mem_isomSubpresheaf_obj (p := 𝒳.val.p) (U := U) x y m.val).mp m.property
+          (CategoryTheory.Functor.mem_isomSubpresheaf_obj (p := 𝒳.val.p) (U := U) x y m.val).mp m.property
         have hiso : IsIso
             (((isFibredOneMorphism_basedFunctor B S hS 𝒳 𝒴 F).morPresheafMap x y).app g m.val) := by
-          rw [Functor.IsFibredOneMorphism.morPresheafMap_app]
+          rw [CategoryTheory.Functor.IsFibredOneMorphism.morPresheafMap_app]
           infer_instance
-        exact (Functor.mem_isomSubpresheaf_obj (p := 𝒴.val.p) (U := U) _ _ _).mpr hiso⟩
+        exact (CategoryTheory.Functor.mem_isomSubpresheaf_obj (p := 𝒴.val.p) (U := U) _ _ _).mpr hiso⟩
     naturality _ _ h := by
       ext m
       apply Subtype.ext
@@ -208,8 +209,8 @@ def relativeIsomSubfunctor (x : 𝒳.val.p.Fiber U) :
       (isomSpaceMap_app_val_eq_id_iff B S hS 𝒳 𝒴 F U x V₁ m).2 hm
     refine (isomSpaceMap_app_val_eq_id_iff B S hS 𝒳 𝒴 F U x V₂ _).1 ?_
     rw [NatTrans.naturality_apply (isomSpaceMap B S hS 𝒳 𝒴 F U x x) i m]
-    change Functor.morRestrict 𝒴.val.p _ _ _ ((isomSpaceMap B S hS 𝒳 𝒴 F U x x).app V₁ m).val = _
-    rw [hker, Functor.morRestrict_id_hom]
+    change CategoryTheory.Functor.morRestrict 𝒴.val.p _ _ _ ((isomSpaceMap B S hS 𝒳 𝒴 F U x x).app V₁ m).val = _
+    rw [hker, CategoryTheory.Functor.morRestrict_id_hom]
 
 /-- The relative automorphism sheaf `Isom_{𝒳/𝒴}(x, x)`, as a sheaf on the big fppf site of `U` in
 its own right. -/
@@ -242,7 +243,7 @@ def relativeIsomSpaceGrpObj (x : 𝒳.val.p.Fiber U) :
       ((relativeIsomSubfunctor B S hS 𝒳 𝒴 F U x).ι ≫ GrpObj.inv) (by
         intro V a
         have hiso : IsIso a.val.val :=
-          (Functor.mem_isomSubpresheaf_obj (p := 𝒳.val.p) (U := U) x x a.val.val).mp a.val.property
+          (CategoryTheory.Functor.mem_isomSubpresheaf_obj (p := 𝒳.val.p) (U := U) x x a.val.val).mp a.val.property
         change (fibreFunctor B S hS 𝒳 𝒴 F (sliceObj B S hS U V).left).map
           (CategoryTheory.inv a.val.val) = 𝟙 _
         rw [CategoryTheory.Functor.map_inv]
@@ -262,12 +263,12 @@ def relativeIsomSpaceGrpObj (x : 𝒳.val.p.Fiber U) :
     left_inv := by
       ext V z
       have hiso : IsIso z.val.val :=
-        (Functor.mem_isomSubpresheaf_obj (p := 𝒳.val.p) (U := U) x x z.val.val).mp z.val.property
+        (CategoryTheory.Functor.mem_isomSubpresheaf_obj (p := 𝒳.val.p) (U := U) x x z.val.val).mp z.val.property
       exact Subtype.ext (Subtype.ext (IsIso.hom_inv_id z.val.val))
     right_inv := by
       ext V z
       have hiso : IsIso z.val.val :=
-        (Functor.mem_isomSubpresheaf_obj (p := 𝒳.val.p) (U := U) x x z.val.val).mp z.val.property
+        (CategoryTheory.Functor.mem_isomSubpresheaf_obj (p := 𝒳.val.p) (U := U) x x z.val.val).mp z.val.property
       exact Subtype.ext (Subtype.ext (IsIso.inv_hom_id z.val.val)) }
 
 /-- The group law of `Isom_{𝒳/𝒴}(x, x)` is composition of local automorphisms, in the order of
@@ -344,3 +345,4 @@ theorem relativeIsom_exact (x : 𝒳.val.p.Fiber U)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

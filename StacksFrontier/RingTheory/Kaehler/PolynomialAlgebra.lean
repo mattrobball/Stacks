@@ -31,6 +31,7 @@ transport is `KaehlerDifferential.basisOfMvPolynomialAlgEquiv`, which combines
 * [Stacks Project, Tag 08SA](https://stacks.math.columbia.edu/tag/08SA).
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -52,3 +53,4 @@ public theorem KaehlerDifferential.projective_of_isPolynomialAlgebra {A : Type u
   Module.Projective.of_free
 
 end
+end Stacks

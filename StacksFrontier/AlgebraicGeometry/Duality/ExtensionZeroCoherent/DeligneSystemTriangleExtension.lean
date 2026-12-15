@@ -114,9 +114,10 @@ statement, because the Deligne systems this file builds are built field by field
 * [Stacks Project, Tag 0FDB](https://stacks.math.columbia.edu/tag/0FDB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 open Stacks.AlgebraicGeometry.IdealPower
 
 attribute [local instance] CategoryTheory.uliftCategory
@@ -125,8 +126,9 @@ attribute [local instance 10000] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry.DeligneTriangle
+open scoped _root_.AlgebraicGeometry
 
-variable {U X : Scheme.{u}}
+variable {U X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Ideal powers as an additive functor -/
 
@@ -307,10 +309,10 @@ public lemma idealPowerComplex_bounds (I : X.IdealSheafData)
 
 /-- **The ideal-power subcomplexes of a complex of coherent modules have coherent terms.** Each
 term is a quasi-coherent submodule of a coherent module on a locally Noetherian scheme. -/
-public lemma isCoherent_idealPowerComplex_X [IsLocallyNoetherian X] (I : X.IdealSheafData)
-    (F : CochainComplex X.Modules ℤ) (hF : ∀ i : ℤ, (F.X i).IsCoherent) (n : ℕ) (i : ℤ) :
-    (((idealPowerComplexSystem I F).complex n).X i).IsCoherent := by
-  have hc : (F.X i).IsCoherent := hF i
+public lemma isCoherent_idealPowerComplex_X [AlgebraicGeometry.IsLocallyNoetherian X] (I : X.IdealSheafData)
+    (F : CochainComplex X.Modules ℤ) (hF : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent (F.X i))) (n : ℕ) (i : ℤ) :
+    (Root.SheafOfModules.IsCoherent (((idealPowerComplexSystem I F).complex n).X i)) := by
+  have hc : (Root.SheafOfModules.IsCoherent (F.X i)) := hF i
   have hq : (F.X i).IsQuasicoherent := isQuasicoherent_of_isCoherent (F.X i)
   exact Stacks.AlgebraicGeometry.IdealPowerSmul.isCoherent_of_isQuasicoherent_submodule
     (F.X i) (idealPowerMultiple I n (F.X i))
@@ -322,9 +324,9 @@ bounds give the cohomological boundedness, and the cohomology sheaves are cohere
 coherence is a weak Serre class, [Stacks, Tag 01BY]. -/
 public lemma mem_boundedCoherentDerived_Q_obj (F : CochainComplex X.Modules ℤ)
     (hFge : ∃ a : ℤ, F.IsStrictlyGE a) (hFle : ∃ b : ℤ, F.IsStrictlyLE b)
-    (hFcoh : ∀ i : ℤ, (F.X i).IsCoherent) :
+    (hFcoh : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent (F.X i))) :
     boundedCoherentDerived X (DerivedCategory.Q.obj F) := by
-  let P : ObjectProperty X.Modules := fun N => N.IsCoherent
+  let P : ObjectProperty X.Modules := fun N => (Root.SheafOfModules.IsCoherent N)
   refine ⟨⟨?_, ?_⟩, ?_⟩
   · obtain ⟨a, ha⟩ := hFge
     have := ha
@@ -348,11 +350,11 @@ public lemma mem_boundedCoherentDerived_Q_obj (F : CochainComplex X.Modules ℤ)
 /-- **The Deligne system `(𝓘^n𝓕^•)` of a bounded complex `𝓕^•` of coherent `𝒪_X`-modules**, for a
 quasi-coherent sheaf of ideals `𝓘` cutting out `X ∖ U`. This is the construction of
 [Stacks, Tag 0G4L] (2) once the complex has been chosen. -/
-public def deligneSystemOfComplex (j : U ⟶ X) [IsOpenImmersion j] [IsNoetherian X]
+public def deligneSystemOfComplex (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) (hI : (I.support : Set X) = (Set.range j.base)ᶜ)
     (F : CochainComplex X.Modules ℤ)
     (hFge : ∃ a : ℤ, F.IsStrictlyGE a) (hFle : ∃ b : ℤ, F.IsStrictlyLE b)
-    (hFcoh : ∀ i : ℤ, (F.X i).IsCoherent) :
+    (hFcoh : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent (F.X i))) :
     DeligneSystem j where
   idealSheaf := I
   support_idealSheaf := hI
@@ -673,9 +675,9 @@ public def idealPowerConeTriangle_π₃Iso (I : X.IdealSheafData)
 /-- **The cone of a morphism of bounded complexes of coherent modules has coherent terms.** In
 each degree it is a biproduct of two coherent modules, and coherence is a weak Serre class. -/
 public lemma isCoherent_mappingCone_X {F G : CochainComplex X.Modules ℤ} (f : F ⟶ G)
-    (hF : ∀ i, (F.X i).IsCoherent) (hG : ∀ i, (G.X i).IsCoherent) (i : ℤ) :
-    ((CochainComplex.mappingCone f).X i).IsCoherent := by
-  let P : ObjectProperty X.Modules := fun M => M.IsCoherent
+    (hF : ∀ i, (Root.SheafOfModules.IsCoherent (F.X i))) (hG : ∀ i, (Root.SheafOfModules.IsCoherent (G.X i))) (i : ℤ) :
+    (Root.SheafOfModules.IsCoherent ((CochainComplex.mappingCone f).X i)) := by
+  let P : ObjectProperty X.Modules := fun M => (Root.SheafOfModules.IsCoherent M)
   exact P.prop_of_iso (HomologicalComplex.homotopyCofiber.XIsoBiprod f i (i + 1) rfl).symm
     (P.prop_biprod (hF _) (hG _))
 
@@ -707,12 +709,12 @@ public lemma mappingCone_bounded {C : Type*} [Category C] [Preadditive C] [HasBi
 /-- **The Deligne system of the cone**: the inverse system `(C(α_n)^•)`, which by the identity
 `C(α_n)^• = 𝓘^nC(α^•)` is the system of ideal-power subcomplexes of the single bounded complex
 `C(α^•)` of coherent modules. -/
-public def deligneSystemOfMappingCone (j : U ⟶ X) [IsOpenImmersion j] [IsNoetherian X]
+public def deligneSystemOfMappingCone (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) (hI : (I.support : Set X) = (Set.range j.base)ᶜ)
     {F G : CochainComplex X.Modules ℤ} (f : F ⟶ G)
     (hFge : ∃ a : ℤ, F.IsStrictlyGE a) (hFle : ∃ b : ℤ, F.IsStrictlyLE b)
     (hGge : ∃ a : ℤ, G.IsStrictlyGE a) (hGle : ∃ b : ℤ, G.IsStrictlyLE b)
-    (hF : ∀ i, (F.X i).IsCoherent) (hG : ∀ i, (G.X i).IsCoherent) :
+    (hF : ∀ i, (Root.SheafOfModules.IsCoherent (F.X i))) (hG : ∀ i, (Root.SheafOfModules.IsCoherent (G.X i))) :
     DeligneSystem j where
   idealSheaf := I
   support_idealSheaf := hI
@@ -744,10 +746,10 @@ public def deligneSystemOfMappingCone (j : U ⟶ X) [IsOpenImmersion j] [IsNoeth
 /-- **Away from the support of `𝓘` the inclusion `𝓘^nM ⟶ M` restricts to an isomorphism.** The
 ideal is the unit ideal on every affine open disjoint from its support, so `𝓘^nM` has all the
 sections of `M` over any open inside the range of `j`. -/
-public lemma isIso_restrict_idealPowerMultiple_ι (j : U ⟶ X) [IsOpenImmersion j]
+public lemma isIso_restrict_idealPowerMultiple_ι (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j]
     (I : X.IdealSheafData) (hI : (I.support : Set X) = (Set.range j.base)ᶜ)
     (M : X.Modules) [M.IsQuasicoherent] (n : ℕ) :
-    IsIso ((Scheme.Modules.restrictFunctor j).map (idealPowerMultiple I n M).ι) := by
+    IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j).map (idealPowerMultiple I n M).ι) := by
   have htop : ∀ V : U.Opens,
       (idealPowerMultiple I n M).toSubmodule.obj (op (j ''ᵁ V)) = ⊤ := by
     intro V
@@ -757,8 +759,8 @@ public lemma isIso_restrict_idealPowerMultiple_ι (j : U ⟶ X) [IsOpenImmersion
     change j.base y ∈ ((I.support : Set X)ᶜ)
     rw [hI]
     exact fun h => h ⟨y, rfl⟩
-  set q := (Scheme.Modules.restrictFunctor j).map (idealPowerMultiple I n M).ι with hq
-  have happ : ∀ V, IsIso (((Scheme.Modules.toPresheaf U).map q).app V) := by
+  set q := (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).map (idealPowerMultiple I n M).ι with hq
+  have happ : ∀ V, IsIso (((AlgebraicGeometry.Scheme.Modules.toPresheaf U).map q).app V) := by
     intro V
     apply (ConcreteCategory.isIso_iff_bijective _).2
     change Function.Bijective
@@ -766,21 +768,21 @@ public lemma isIso_restrict_idealPowerMultiple_ι (j : U ⟶ X) [IsOpenImmersion
     refine ⟨Subtype.val_injective, fun x => ⟨⟨x, ?_⟩, rfl⟩⟩
     rw [htop V.unop]
     exact Submodule.mem_top
-  have := NatIso.isIso_of_isIso_app ((Scheme.Modules.toPresheaf U).map q)
-  exact isIso_of_reflects_iso q (Scheme.Modules.toPresheaf U)
+  have := NatIso.isIso_of_isIso_app ((AlgebraicGeometry.Scheme.Modules.toPresheaf U).map q)
+  exact isIso_of_reflects_iso q (AlgebraicGeometry.Scheme.Modules.toPresheaf U)
 
 /-- **The inclusion `𝓘^n𝓕^• ⟶ 𝓕^•` becomes an isomorphism of `D(𝒪_U)` after restriction.** -/
-public lemma isIso_restrict_idealPowerComplex_inclusion [IsLocallyNoetherian X] (j : U ⟶ X)
-    [IsOpenImmersion j]
+public lemma isIso_restrict_idealPowerComplex_inclusion [AlgebraicGeometry.IsLocallyNoetherian X] (j : U ⟶ X)
+    [AlgebraicGeometry.IsOpenImmersion j]
     (I : X.IdealSheafData) (hI : (I.support : Set X) = (Set.range j.base)ᶜ)
-    (F : CochainComplex X.Modules ℤ) (hFcoh : ∀ i : ℤ, (F.X i).IsCoherent) (n : ℕ) :
-    IsIso ((Scheme.Modules.restrictFunctor j).mapDerivedCategory.map
+    (F : CochainComplex X.Modules ℤ) (hFcoh : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent (F.X i))) (n : ℕ) :
+    IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory.map
       (DerivedCategory.Q.map ((idealPowerComplexSystem I F).inclusion n))) := by
-  set R := Scheme.Modules.restrictFunctor j with hR
+  set R := AlgebraicGeometry.Scheme.Modules.restrictFunctor j with hR
   set i := (idealPowerComplexSystem I F).inclusion n with hi
   have hcomp : ∀ k, IsIso (((R.mapHomologicalComplex (ComplexShape.up ℤ)).map i).f k) := by
     intro k
-    have hc : (F.X k).IsCoherent := hFcoh k
+    have hc : (Root.SheafOfModules.IsCoherent (F.X k)) := hFcoh k
     have hq : (F.X k).IsQuasicoherent := isQuasicoherent_of_isCoherent (F.X k)
     exact isIso_restrict_idealPowerMultiple_ι j I hI (F.X k) n
   set q := (R.mapHomologicalComplex (ComplexShape.up ℤ)).map i with hqdef
@@ -800,17 +802,17 @@ public lemma isIso_restrict_idealPowerComplex_inclusion [IsLocallyNoetherian X] 
 /-- **The restriction of the system of cone triangles to `U` is constant.** The two outer
 vertices restrict to the cone triangle of `α^•` because the inclusions of the ideal-power
 subcomplexes become isomorphisms, and the third follows by the five lemma. -/
-public lemma nonempty_conePowerRestrictIsoConst [IsLocallyNoetherian X] (j : U ⟶ X)
-    [IsOpenImmersion j]
+public lemma nonempty_conePowerRestrictIsoConst [AlgebraicGeometry.IsLocallyNoetherian X] (j : U ⟶ X)
+    [AlgebraicGeometry.IsOpenImmersion j]
     (I : X.IdealSheafData) (hI : (I.support : Set X) = (Set.range j.base)ᶜ)
     {F G : CochainComplex X.Modules ℤ} (f : F ⟶ G)
-    (hF : ∀ i : ℤ, (F.X i).IsCoherent) (hG : ∀ i : ℤ, (G.X i).IsCoherent) :
+    (hF : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent (F.X i))) (hG : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent (G.X i))) :
     Nonempty ((idealPowerConeTriangleFunctor I f ⋙ DerivedCategory.Q.mapTriangle ⋙
-        (Scheme.Modules.restrictFunctor j).mapDerivedCategory.mapTriangle) ≅
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory.mapTriangle) ≅
       (Functor.const ℕᵒᵖ).obj
-        ((Scheme.Modules.restrictFunctor j).mapDerivedCategory.mapTriangle.obj
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory.mapTriangle.obj
           (DerivedCategory.Q.mapTriangle.obj (CochainComplex.mappingCone.triangle f)))) := by
-  set R := (Scheme.Modules.restrictFunctor j).mapDerivedCategory with hR
+  set R := (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory with hR
   set H := DerivedCategory.Q.mapTriangle ⋙ R.mapTriangle with hH
   set inc := conePowerTriangleInclusion I f with hinc
   have hi : ∀ n : ℕᵒᵖ, IsIso (H.map (inc.app n)) := by
@@ -841,7 +843,7 @@ public lemma nonempty_triangle_iso_of_mor₁ {C : Type*} [Category C] [HasZeroOb
     (e₁ : S.obj₁ ≅ T.obj₁) (e₂ : S.obj₂ ≅ T.obj₂)
     (h : S.mor₁ ≫ e₂.hom = e₁.hom ≫ T.mor₁) : Nonempty (S ≅ T) := by
   obtain ⟨c, hc₂, hc₃⟩ :=
-    complete_distinguished_triangle_morphism S T hS hT e₁.hom e₂.hom h
+    Pretriangulated.complete_distinguished_triangle_morphism S T hS hT e₁.hom e₂.hom h
   set q : S ⟶ T := Triangle.homMk _ _ e₁.hom e₂.hom c h hc₂ hc₃ with hqdef
   have hq₁ : IsIso q.hom₁ := by
     change IsIso e₁.hom
@@ -864,7 +866,7 @@ construction begins: `K` and `L` are extended to objects of `D^b_{Coh}(𝒪_X)` 
 [Stacks, Tag 0G4L] (2), resting on [Stacks, Tag 0G48]; the morphism `α` is the restriction of a
 morphism of `D^b_{Coh}(𝒪_X)` by [Stacks, Tag 0G2H]; and that morphism is represented by a
 morphism of bounded complexes of coherent modules by [Stacks, Tag 0FDB]. -/
-public structure CoherentComplexModel (j : U ⟶ X) [IsOpenImmersion j]
+public structure CoherentComplexModel (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j]
     {K L : BoundedCoherentDerived U} (α : K ⟶ L) where
   /-- A complex of `𝒪_X`-modules restricting to `K`. -/
   source : CochainComplex X.Modules ℤ
@@ -881,20 +883,21 @@ public structure CoherentComplexModel (j : U ⟶ X) [IsOpenImmersion j]
   /-- The target vanishes in high degrees. -/
   exists_isStrictlyLE_target : ∃ b : ℤ, target.IsStrictlyLE b
   /-- The terms of the source are coherent. -/
-  isCoherent_source : ∀ i : ℤ, (source.X i).IsCoherent
+  isCoherent_source : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent (source.X i))
   /-- The terms of the target are coherent. -/
-  isCoherent_target : ∀ i : ℤ, (target.X i).IsCoherent
+  isCoherent_target : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent (target.X i))
   /-- The restriction of the source to `U` is `K`. -/
-  sourceIso : (Scheme.Modules.restrictFunctor j).mapDerivedCategory.obj
+  sourceIso : (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory.obj
     (DerivedCategory.Q.obj source) ≅ (boundedCoherentDerived U).ι.obj K
   /-- The restriction of the target to `U` is `L`. -/
-  targetIso : (Scheme.Modules.restrictFunctor j).mapDerivedCategory.obj
+  targetIso : (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory.obj
     (DerivedCategory.Q.obj target) ≅ (boundedCoherentDerived U).ι.obj L
   /-- Under those identifications the restriction of the morphism of complexes is `α`. -/
-  restrict_map : (Scheme.Modules.restrictFunctor j).mapDerivedCategory.map
+  restrict_map : (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory.map
       (DerivedCategory.Q.map map) ≫ targetIso.hom =
     sourceIso.hom ≫ (boundedCoherentDerived U).ι.map α
 
 end AlgebraicGeometry.DeligneTriangle
 
 end
+end Stacks

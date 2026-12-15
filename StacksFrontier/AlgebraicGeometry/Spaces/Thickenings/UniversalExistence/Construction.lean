@@ -190,7 +190,7 @@ theorem exists_universalFirstOrderThickening_with_spec
     exact bridge_jointlyMono_scheme_of_over
       ((Over.post B.inclusion).map α) ((Over.post B.inclusion).map β)
       ⟨E.right_cancellation⟩
-  have : IsClosedImmersion
+  have : AlgebraicGeometry.IsClosedImmersion
       ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map iV) := hfirstV.1
   have : Mono ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map iV) := inferInstance
   have hJointScheme : JointlyMono₂
@@ -216,7 +216,7 @@ theorem exists_universalFirstOrderThickening_with_spec
   have hJointOver : JointlyMono₂
       ((Over.post B.inclusion).map s') ((Over.post B.inclusion).map t') :=
     bridge_jointlyMono_over_of_scheme _ _ hJointScheme
-  have : IsClosedImmersion
+  have : AlgebraicGeometry.IsClosedImmersion
       ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map iR) := hfirstR.1
   have : Mono iR := (AlgebraicGeometry.BigFppfOver.toScheme B S hS).mono_of_mono_map
     (inferInstance : Mono ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map iR))
@@ -388,11 +388,11 @@ theorem exists_universalFirstOrderThickening_with_spec
       _ = D.sourceChart ≫ h.hom := D.comm
   let Tsite := AlgebraicGeometry.BigFppfOver.toScheme B S hS
   have : Mono (Tsite.map iV) := by
-    have : IsClosedImmersion (Tsite.map iV) := hfirstV.1
+    have : AlgebraicGeometry.IsClosedImmersion (Tsite.map iV) := hfirstV.1
     infer_instance
   let A : Subobject (Tsite.obj V') := Subobject.mk (Tsite.map iV)
   have hAclosed : _root_.AlgebraicGeometry.IsClosedImmersion A.arrow := by
-    change IsClosedImmersion (Subobject.mk (Tsite.map iV)).arrow
+    change AlgebraicGeometry.IsClosedImmersion (Subobject.mk (Tsite.map iV)).arrow
     rw [← Subobject.underlyingIso_hom_comp_eq_mk (Tsite.map iV)]
     infer_instance
   have hAsub : (Subobject.pullback (Tsite.map s')).obj A =

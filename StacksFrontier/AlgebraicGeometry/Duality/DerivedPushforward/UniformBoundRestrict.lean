@@ -66,14 +66,14 @@ spellings are definitionally equal, and so are their locally small instances, bo
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open StacksDraft.PseudoCoherence (mapDerivedCategoryCompHomologyFunctorIso)
+open _root_.Stacks.StacksDraft.PseudoCoherence (mapDerivedCategoryCompHomologyFunctorIso)
 
 universe u
 
@@ -130,7 +130,7 @@ theorem exists_isLE_derivedPushforwardPullback_obj_locallySmall
   let e : derivedPushforward f ⋙ Rj ≅ Ri ⋙ derivedPushforward g :=
     @Stacks.Cohomology.derivedPushforwardRestrictIso _ _ _ _
       f.toLRSHom.toShHom i.toLRSHom.toShHom j.toLRSHom.toShHom g.toLRSHom.toShHom
-      _ _ (isPullback_toShHom i g f j (IsPullback.of_hasPullback f j)) _ _ _ _
+      _ _ (AlgebraicGeometry.isPullback_toShHom i g f j (IsPullback.of_hasPullback f j)) _ _ _ _
       (derivedPushforward f) (derivedPushforward g) Ri Rj
       (derivedPushforwardUnit f) (derivedPushforwardUnit g) αi αj hfR hgR hiR hjR
   obtain ⟨N, hN⟩ := exists_isLE_derivedPushforward_obj_anyModel g

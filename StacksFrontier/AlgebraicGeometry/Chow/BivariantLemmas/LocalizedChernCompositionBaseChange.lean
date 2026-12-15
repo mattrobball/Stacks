@@ -51,7 +51,7 @@ of conormal sheaves (Stacks 04G2).
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ReflexiveModules Stacks.Immersion Stacks.Thickenings
 
 universe u
@@ -117,7 +117,7 @@ theorem ConormalCompatibleVirtualNormalBundles.isShortExactSequenceOfModules_bas
   obtain ⟨h, hse⟩ := D.shortExact
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (dualSheaf D.bundleZY.bundle) := D.bundleZY.isFiniteLocallyFree_dualSheaf
-  have hse' := Scheme.Modules.shortExact_map_pullback_of_isFiniteLocallyFree gZ _ hse
+  have hse' := AlgebraicGeometry.Scheme.Modules.shortExact_map_pullback_of_isFiniteLocallyFree gZ _ hse
   exact isShortExactSequenceOfModules_conjugate _ hse' (D.baseChangeLeftIso i' gZ gY sqZ)
     (Stacks.FundamentalGroup.pullbackDualSheafIso gZ D.bundleZX.bundle inferInstance)
     (Stacks.FundamentalGroup.pullbackDualSheafIso gZ D.bundleZY.bundle inferInstance)

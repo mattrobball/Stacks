@@ -96,11 +96,13 @@ by `rw`: `ιTotal_totalToHomComplexX` is the `rfl`-lemma used instead.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 namespace HomBicomplex
 
@@ -135,7 +137,7 @@ lemma sign_succ_left (a b : ℤ) : sign (a + 1) b = (a + b + 1).negOnePow * sign
 
 variable {C : Type u} [Category.{v} C] [Abelian C] (K I : CochainComplex C ℤ)
 
-open HomComplex
+open _root_.CochainComplex.HomComplex
 
 /-- `Cochain.single` is additive in the morphism it is built from. -/
 lemma single_add {p q : ℤ} (f g : K.X p ⟶ I.X q) (n : ℤ) :
@@ -206,12 +208,12 @@ lemma signedSingleAddHom_signedEvalAddHom (p n : ℤ) (z : Cochain K I n) :
 
 /-- The `(a, b)` summand of the degreewise comparison map. -/
 noncomputable def summandTo (a b n : ℤ) :
-    ((homBicomplex K I).X a).X b ⟶ (HomComplex K I).X n :=
+    ((homBicomplex K I).X a).X b ⟶ (_root_.CochainComplex.HomComplex K I).X n :=
   AddCommGrpCat.ofHom (signedSingleAddHom K I a b n)
 
 /-- The `(p, n - p)` summand of the degreewise inverse comparison map. -/
 noncomputable def summandFrom (p n : ℤ) :
-    (HomComplex K I).X n ⟶ ((homBicomplex K I).X p).X (n - p) :=
+    (_root_.CochainComplex.HomComplex K I).X n ⟶ ((homBicomplex K I).X p).X (n - p) :=
   AddCommGrpCat.ofHom (signedEvalAddHom K I p n)
 
 /-- `summandFrom K I p n` is a left inverse of `summandTo K I p (n - p) n`. -/
@@ -259,9 +261,9 @@ lemma eq_zero_of_notMem (a b : ℤ) [K.IsStrictlyLE a] [I.IsStrictlyGE b] (n p :
     (hp : p ∉ Finset.Icc (-a) (n - b)) (f : K.X (-p) ⟶ I.X (n - p)) : f = 0 := by
   simp only [Finset.mem_Icc, not_and, not_le] at hp
   rcases lt_or_ge p (-a) with h | h
-  · exact (isZero_of_isStrictlyLE K a (-p) (by omega)).eq_of_src _ _
+  · exact (_root_.CochainComplex.isZero_of_isStrictlyLE K a (-p) (by omega)).eq_of_src _ _
   · have h2 := hp h
-    exact (isZero_of_isStrictlyGE I b (n - p) (by omega)).eq_of_tgt _ _
+    exact (_root_.CochainComplex.isZero_of_isStrictlyGE I b (n - p) (by omega)).eq_of_tgt _ _
 
 /-- The hypothesis under which the degree-`n` comparison between the total Hom bicomplex and
 the Hom complex is an isomorphism: all the summands outside the finite set `s` of
@@ -323,7 +325,7 @@ variable [(homBicomplex K I).HasTotal (ComplexShape.up ℤ)]
 
 /-- The degree `n` part of the comparison map from the total Hom bicomplex to the Hom complex. -/
 noncomputable def totalToHomComplexX (n : ℤ) :
-    ((homBicomplex K I).total (ComplexShape.up ℤ)).X n ⟶ (HomComplex K I).X n :=
+    ((homBicomplex K I).total (ComplexShape.up ℤ)).X n ⟶ (_root_.CochainComplex.HomComplex K I).X n :=
   (homBicomplex K I).totalDesc (fun a b _ => summandTo K I a b n)
 
 /-- The restriction of `totalToHomComplexX K I n` to the `(a, b)` summand is
@@ -338,7 +340,7 @@ lemma ιTotal_totalToHomComplexX (a b n : ℤ)
 /-- The degreewise comparison maps commute with the differentials of the total complex and of
 the Hom complex. -/
 lemma totalToHomComplexX_comm (n : ℤ) :
-    totalToHomComplexX K I n ≫ (HomComplex K I).d n (n + 1) =
+    totalToHomComplexX K I n ≫ (_root_.CochainComplex.HomComplex K I).d n (n + 1) =
       ((homBicomplex K I).total (ComplexShape.up ℤ)).d n (n + 1) ≫
         totalToHomComplexX K I (n + 1) := by
   apply HomologicalComplex₂.total.hom_ext
@@ -353,7 +355,7 @@ lemma totalToHomComplexX_comm (n : ℤ) :
 
 /-- The comparison morphism of complexes from the total Hom bicomplex to the Hom complex. -/
 noncomputable def totalToHomComplex :
-    (homBicomplex K I).total (ComplexShape.up ℤ) ⟶ HomComplex K I where
+    (homBicomplex K I).total (ComplexShape.up ℤ) ⟶ _root_.CochainComplex.HomComplex K I where
   f := totalToHomComplexX K I
   comm' n m h := by
     obtain rfl : n + 1 = m := h
@@ -368,7 +370,7 @@ lemma totalToHomComplex_f (n : ℤ) :
 /-- The degree `n` part of the inverse comparison map, assembled from the summands indexed by
 a finite set `s` of first-degrees. -/
 noncomputable def homComplexXToTotalOfSupport (s : Finset ℤ) (n : ℤ) :
-    (HomComplex K I).X n ⟶ ((homBicomplex K I).total (ComplexShape.up ℤ)).X n :=
+    (_root_.CochainComplex.HomComplex K I).X n ⟶ ((homBicomplex K I).total (ComplexShape.up ℤ)).X n :=
   ∑ p ∈ s, summandFrom K I p n ≫
     (homBicomplex K I).ιTotal (ComplexShape.up ℤ) p (n - p) n (by simp [ComplexShape.π_def])
 
@@ -407,7 +409,7 @@ lemma homComplexXToTotalOfSupport_totalToHomComplexX {s : Finset ℤ} {n : ℤ}
 complex, whenever all summands outside a fixed finite set of first-degrees vanish. -/
 noncomputable def totalIsoHomComplexOfSupport (s : Finset ℤ)
     (hs : ∀ n, HasVanishingSummands K I s n) :
-    (homBicomplex K I).total (ComplexShape.up ℤ) ≅ HomComplex K I :=
+    (homBicomplex K I).total (ComplexShape.up ℤ) ≅ _root_.CochainComplex.HomComplex K I :=
   HomologicalComplex.Hom.isoOfComponents
     (fun n =>
       { hom := totalToHomComplexX K I n
@@ -428,7 +430,7 @@ lemma totalIsoHomComplexOfSupport_hom (s : Finset ℤ)
 /-- The degree `n` part of the inverse comparison map, for `K` bounded above by `a` and `I`
 bounded below by `b`. -/
 noncomputable def homComplexXToTotal (a b n : ℤ) :
-    (HomComplex K I).X n ⟶ ((homBicomplex K I).total (ComplexShape.up ℤ)).X n :=
+    (_root_.CochainComplex.HomComplex K I).X n ⟶ ((homBicomplex K I).total (ComplexShape.up ℤ)).X n :=
   homComplexXToTotalOfSupport K I (Finset.Icc (-a) (n - b)) n
 
 /-- For `K` bounded above by `a` and `I` bounded below by `b`, `homComplexXToTotal K I a b n`
@@ -446,7 +448,7 @@ lemma homComplexXToTotal_totalToHomComplexX (a b : ℤ) [K.IsStrictlyLE a] [I.Is
 /-- The comparison isomorphism between the total complex of the Hom bicomplex and the Hom
 complex, for `K` bounded above by `a` and `I` bounded below by `b`. -/
 noncomputable def totalIsoHomComplex (a b : ℤ) [K.IsStrictlyLE a] [I.IsStrictlyGE b] :
-    (homBicomplex K I).total (ComplexShape.up ℤ) ≅ HomComplex K I :=
+    (homBicomplex K I).total (ComplexShape.up ℤ) ≅ _root_.CochainComplex.HomComplex K I :=
   HomologicalComplex.Hom.isoOfComponents
     (fun n =>
       { hom := totalToHomComplexX K I n
@@ -462,10 +464,10 @@ complex, for `K` bounded above by `a` and `I` bounded below by `b`. -/
 noncomputable def totalHomologyAddEquivCohomologyClass (a b : ℤ)
     [K.IsStrictlyLE a] [I.IsStrictlyGE b] (n : ℤ) :
     (((homBicomplex K I).total (ComplexShape.up ℤ)).homology n) ≃+
-      HomComplex.CohomologyClass K I n :=
+      CohomologyClass K I n :=
   ((HomologicalComplex.homologyFunctor AddCommGrpCat.{v} (ComplexShape.up ℤ) n).mapIso
       (totalIsoHomComplex K I a b)).addCommGroupIsoToAddEquiv.trans
-    (HomComplex.homologyAddEquiv K I n)
+    (homologyAddEquiv K I n)
 
 end HomBicomplex
 
@@ -474,7 +476,7 @@ complex `I` is the group of degree `n` cohomology classes of the Hom complex. -/
 noncomputable def homBicomplexTotalHomologyAddEquivCohomologyClass
     {C : Type u} [Category.{v} C] [Abelian C] (K I : CochainComplex C ℤ)
     (hK : CochainComplex.minus C K) (hI : CochainComplex.plus C I) (n : ℤ) :
-    (homBicomplexTotal K I hK hI).homology n ≃+ HomComplex.CohomologyClass K I n :=
+    (homBicomplexTotal K I hK hI).homology n ≃+ _root_.CochainComplex.HomComplex.CohomologyClass K I n :=
   let : K.IsStrictlyLE ((CochainComplex.minus_iff _ K).1 hK).choose :=
     ((CochainComplex.minus_iff _ K).1 hK).choose_spec
   let : I.IsStrictlyGE ((CochainComplex.plus_iff C I).1 hI).choose :=
@@ -521,7 +523,7 @@ noncomputable def extAddEquivOfInjectiveResolution (X Y J : CochainComplex C ℤ
     {f : Y ⟶ J} (hf : ExtByResolutions.IsInjectiveResolution f) :
     ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj X ⟶
         ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj J)⟦i⟧) ≃+
-      (DerivedCategory.Ext (DerivedCategory.Q.obj X) (DerivedCategory.Q.obj Y) i) :=
+      (CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj X) (DerivedCategory.Q.obj Y) i) :=
   have := hf.quasiIso
   AddEquiv.ofBijective (canAddHom X Y J i f)
     (ExtByResolutions.ext_via_injective_resolution_bijective X Y J i hf)
@@ -533,7 +535,7 @@ injective resolution in the sense of `ExtByResolutions.IsInjectiveResolution`. -
 lemma isInjectiveResolution_injectiveResolutionSingle [EnoughInjectives C] (F : C) :
     ExtByResolutions.IsInjectiveResolution (injectiveResolutionSingle F).ι where
   quasiIso := (injectiveResolutionSingle F).quasiIso
-  bddBelow := (plus_iff C _).1 (injectiveResolutionSingle F).boundedBelow
+  bddBelow := (_root_.CochainComplex.plus_iff C _).1 (injectiveResolutionSingle F).boundedBelow
   injective := (injectiveResolutionSingle F).injective
 
 end HomBicomplex
@@ -547,10 +549,10 @@ noncomputable def homBicomplexTotalHomologyAddEquivExt [HasDerivedCategory C]
     (n : ℤ) :
     (homBicomplexTotal K (injectiveResolutionSingle F).cocomplex hK
         (injectiveResolutionSingle F).boundedBelow).homology n ≃+
-      DerivedCategory.Ext (DerivedCategory.Q.obj K)
+      CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj K)
         (DerivedCategory.Q.obj ((CochainComplex.singleFunctor C 0).obj F)) n :=
   (homBicomplexTotalHomologyAddEquivCohomologyClass K _ hK _ n).trans <|
-    HomComplex.CohomologyClass.homAddEquiv.trans <|
+    _root_.CochainComplex.HomComplex.CohomologyClass.homAddEquiv.trans <|
       (HomBicomplex.postcompAddEquiv
           (((HomotopyCategory.quotient C (ComplexShape.up ℤ)).commShiftIso n).app
             (injectiveResolutionSingle F).cocomplex)).trans <|
@@ -560,3 +562,4 @@ noncomputable def homBicomplexTotalHomologyAddEquivExt [HasDerivedCategory C]
 end Ext
 
 end CochainComplex
+end Stacks

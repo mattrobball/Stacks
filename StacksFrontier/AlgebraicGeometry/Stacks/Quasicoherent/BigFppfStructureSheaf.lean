@@ -60,13 +60,15 @@ is needed and the sheaf condition is established directly from the definition.
 * [Stacks Project, Tag 03DU](https://stacks.math.columbia.edu/tag/03DU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfSite
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u})
 
@@ -74,19 +76,20 @@ variable (B : BigFppfSite.{u})
 the fppf topology of the big site to the fpqc topology, because each selected covering family
 is an fppf covering of schemes and fppf coverings are fpqc coverings. -/
 public theorem coverPreserving_inclusion :
-    CoverPreserving B.topology Scheme.fpqcTopology.{u} B.inclusion := by
-  refine coverPreserving_of_generators B.inclusion B.precoverage _ ?_
+    CoverPreserving B.topology AlgebraicGeometry.Scheme.fpqcTopology.{u} B.inclusion := by
+  refine CategoryTheory.coverPreserving_of_generators B.inclusion B.precoverage _ ?_
   intro X R hR
   obtain ⟨E, rfl, hE⟩ := hR
   rw [← Sieve.generate_map_eq_functorPushforward]
   exact Precoverage.generate_mem_toGrothendieck
-    (Scheme.fppfPrecoverage_le_fpqcPrecoverage _ (B.isFppfCovering_of_isCovering hE))
+    (AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage _ (B.isFppfCovering_of_isCovering hE))
 
 end AlgebraicGeometry.BigFppfSite
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The canonical functor from the big fppf category over `S` to all schemes preserves fibre
 products: the slice projection does, and the inclusion of the chosen category of schemes
@@ -99,7 +102,7 @@ public instance preservesPullbacks_toScheme :
 compatible-preserving: a cospan of the slice is completed by its fibre product there, and the
 fibre product of its image is the image of that fibre product. -/
 public theorem compatiblePreserving_toScheme :
-    CompatiblePreserving.{u} Scheme.fpqcTopology.{u} (toScheme B S hS) := by
+    CompatiblePreserving.{u} AlgebraicGeometry.Scheme.fpqcTopology.{u} (toScheme B S hS) := by
   refine Stacks.Sites.compatiblePreserving_of_lift _ _ ?_
   intro Y₁ Y₂ Z g₁ g₂ T f₁ f₂ e
   have h : IsPullback ((toScheme B S hS).map (pullback.fst g₁ g₂))
@@ -112,7 +115,7 @@ public theorem compatiblePreserving_toScheme :
 /-- The canonical functor from the big fppf category over `S` to all schemes is cover
 preserving from the localized fppf topology to the fpqc topology. -/
 public theorem coverPreserving_toScheme :
-    CoverPreserving (topology B S hS) Scheme.fpqcTopology.{u} (toScheme B S hS) := by
+    CoverPreserving (topology B S hS) AlgebraicGeometry.Scheme.fpqcTopology.{u} (toScheme B S hS) := by
   refine ⟨fun {X R} hR => ?_⟩
   rw [GrothendieckTopology.mem_over_iff] at hR
   have key : R.functorPushforward (toScheme B S hS) =
@@ -132,3 +135,4 @@ public theorem isSheaf_globalSections :
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

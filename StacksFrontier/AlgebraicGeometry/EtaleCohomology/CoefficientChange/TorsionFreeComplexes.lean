@@ -135,7 +135,7 @@ theorem quasiIso_map_etaleAbelianSheafExtend_of_isTorsionFree
     QuasiIso (((etaleAbelianSheafExtend.{u, r} Λ X).mapHomologicalComplex (.up ℤ)).map q) :=
   haveI := etaleAbelianSheaves_hasSheafify.{u, r} X
   by
-  apply Functor.quasiIso_of_acyclic_mappingCone
+  apply CategoryTheory.Functor.quasiIso_of_acyclic_mappingCone
   -- The terms of the mapping cone are sectionwise torsion-free, being biproducts of terms of `K`
   -- and `L`.  The comparison isomorphism is named, with its source spelled as a term of
   -- `CochainComplex.mappingCone q`: `HomologicalComplex.homotopyCofiber.XIsoBiprod` states it
@@ -150,7 +150,7 @@ theorem quasiIso_map_etaleAbelianSheafExtend_of_isTorsionFree
     exact ModuleSheafCohomology.isTorsionFree_of_mono X.smallEtaleTopology e.hom
       (isTorsionFree_biprod.{u, r} X (K.X (i + 1)) (L.X i) (hK (i + 1)) (hL i)) V
   have h := acyclic_map_etaleAbelianSheafExtend_of_isTorsionFree.{u, r} Λ X
-    (CochainComplex.mappingCone q) (Functor.acyclic_mappingCone q inferInstance) htf
+    (CochainComplex.mappingCone q) (CategoryTheory.Functor.acyclic_mappingCone q inferInstance) htf
   intro i
   exact (exactAt_iff_of_quasiIsoAt
     (CochainComplex.mappingCone.mapHomologicalComplexIso q

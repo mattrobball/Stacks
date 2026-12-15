@@ -60,14 +60,16 @@ identification is assembled from `Algebra.TensorProduct.piRight`,
 * [Stacks Project, Tag 023O](https://stacks.math.columbia.edu/tag/023O)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 open scoped MonoidalCategory TensorProduct
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-- The `n`-fold tensor power of a commutative `R`-algebra `A` over `R`, built as an iterated
 binary cofan in `CommAlgCat R`, with the empty power equal to `R`. -/
@@ -175,6 +177,7 @@ noncomputable def cechConerveTensorPowEquiv (R : Type u) [CommRing R]
 end CommAlgCat
 
 namespace Localization
+open scoped _root_.Localization
 
 /-- The tensor product of the localizations away from `a` and from `b` is the localization away
 from `a * b`. -/
@@ -194,6 +197,7 @@ noncomputable def awayTensorAwayEquiv (R : Type u) [CommRing R] (a b : R) :
 end Localization
 
 namespace AlgEquiv
+open scoped _root_.AlgEquiv
 
 /-- Currying a doubly indexed product of `R`-algebras. -/
 def piProdCurry (R : Type u) [CommRing R] {I J : Type*}
@@ -210,6 +214,7 @@ def piProdCurry (R : Type u) [CommRing R] {I J : Type*}
 end AlgEquiv
 
 namespace Fin
+open scoped _root_.Fin
 
 /-- Prepending an index: a function on `Fin (n + 1)` is a value together with a function on
 `Fin n`. -/
@@ -222,6 +227,7 @@ def consFunEquiv (n m : ℕ) : Fin m × (Fin n → Fin m) ≃ (Fin (n+1) → Fin
 end Fin
 
 namespace PrimeSpectrum
+open scoped _root_.PrimeSpectrum
 
 variable (R : Type u) [CommRing R] {m : ℕ} (f : Fin m → R)
 
@@ -342,3 +348,4 @@ add_to_stacks 023O "Čech cohomology vanishing"
 end PrimeSpectrum
 
 end
+end Stacks

@@ -89,7 +89,7 @@ public theorem restrictScalars_smul_eq_self {A B : RingCat.{w}} (f : A ⟶ B)
   rw [ModuleCat.restrictScalars.smul_def, hr, one_smul]
 
 /-- A scalar killed by a ring map acts as zero on a restriction of scalars along it. -/
-public theorem _root_.ModuleCat.restrictScalars.smul_eq_zero_of_map_eq_zero {R : Type*}
+public theorem _root_.Stacks.ModuleCat.restrictScalars.smul_eq_zero_of_map_eq_zero {R : Type*}
     {S : Type*} [Ring R] [Ring S] (f : R →+* S) {M : ModuleCat S} (r : R) (hr : f r = 0)
     (m : (ModuleCat.restrictScalars f).obj M) : r • m = 0 := by
   rw [ModuleCat.restrictScalars.smul_def, hr, zero_smul]

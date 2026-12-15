@@ -58,32 +58,34 @@ which is stronger than an abstract isomorphism of the underlying modules.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open AlgebraicGeometry.Scheme.Modules
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry.Scheme.Modules
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- Quasi-coherence is affine-local: a module whose restriction to every affine open is
 quasi-coherent is quasi-coherent. -/
-theorem isQuasicoherent_of_restrict_isAffineOpen {X : Scheme.{u}} (M : X.Modules)
-    (h : ∀ U : X.Opens, IsAffineOpen U → (M.restrict U.ι).IsQuasicoherent) :
+theorem isQuasicoherent_of_restrict_isAffineOpen {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules)
+    (h : ∀ U : X.Opens, AlgebraicGeometry.IsAffineOpen U → (M.restrict U.ι).IsQuasicoherent) :
     M.IsQuasicoherent := by
   refine Stacks.AlgebraicGeometry.AffinePushforward.isQuasicoherent_of_presentations M
-    (fun V : X.affineOpens ↦ (V : X.Opens)) (IsOpenCover.mk (iSup_affineOpens_eq_top X))
+    (fun V : X.affineOpens ↦ (V : X.Opens)) (IsOpenCover.mk (AlgebraicGeometry.iSup_affineOpens_eq_top X))
     fun V ↦ ?_
   obtain ⟨V, hV⟩ := V
   have : (M.restrict (V : X.Opens).ι).IsQuasicoherent := h V hV
   exact (Stacks.AlgebraicGeometry.AffinePushforward.nonempty_presentation_of_isoSpec
     hV.isoSpec _).some
 
-variable {U X : Scheme.{u}} (j : U ⟶ X)
+variable {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X)
   (F : X.Modules) (G : U.Modules)
-  (φ : G ⟶ (Scheme.Modules.pullback j).obj F)
+  (φ : G ⟶ (AlgebraicGeometry.Scheme.Modules.pullback j).obj F)
 
 /-- The kernel of `(𝟙, -f) : A ⊞ B ⟶ A` is `B`, embedded as the graph of `f`. -/
-noncomputable def standardGraphKernelIso {Y : Scheme.{u}} {A B : Y.Modules} (f : B ⟶ A) :
+noncomputable def standardGraphKernelIso {Y : AlgebraicGeometry.Scheme.{u}} {A B : Y.Modules} (f : B ⟶ A) :
     kernel (biprod.desc (𝟙 A) (-f)) ≅ B := by
   let d : A ⊞ B ⟶ A := biprod.desc (𝟙 A) (-f)
   let s : B ⟶ A ⊞ B := biprod.lift f (𝟙 B)
@@ -109,55 +111,55 @@ open subscheme to the restriction of a quasi-coherent module extends to a morphi
 quasi-coherent modules on the whole scheme. -/
 @[stacks 01PE "extend_quasicoherent_morphism"]
 lemma exists_quasicoherent_extension
-    {U X : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j] [QuasiCompact j]
+    {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.QuasiCompact j]
     (F : X.Modules) [F.IsQuasicoherent]
     (G : U.Modules) [G.IsQuasicoherent] (φ : G ⟶ F.restrict j) :
     ∃ (H : X.Modules) (_ : H.IsQuasicoherent)
       (ψ : H ⟶ F) (e : H.restrict j ≅ G),
-      e.hom ≫ φ = (Scheme.Modules.restrictFunctor j).map ψ := by
-  let φ' : G ⟶ (Scheme.Modules.pullback j).obj F :=
-    φ ≫ (Scheme.Modules.restrictFunctorIsoPullback j).hom.app F
-  let H : X.Modules := graphKernel j F G φ'
-  let ψ : H ⟶ F := graphKernelProjection j F G φ'
+      e.hom ≫ φ = (restrictFunctor j).map ψ := by
+  let φ' : G ⟶ (AlgebraicGeometry.Scheme.Modules.pullback j).obj F :=
+    φ ≫ (restrictFunctorIsoPullback j).hom.app F
+  let H : X.Modules := AlgebraicGeometry.Scheme.Modules.graphKernel j F G φ'
+  let ψ : H ⟶ F := AlgebraicGeometry.Scheme.Modules.graphKernelProjection j F G φ'
   let e : H.restrict j ≅ G :=
-    (Scheme.Modules.restrictFunctorIsoPullback j).app H ≪≫ graphKernelPullbackIso j F G φ'
+    (restrictFunctorIsoPullback j).app H ≪≫ AlgebraicGeometry.Scheme.Modules.graphKernelPullbackIso j F G φ'
   refine ⟨H, inferInstance, ψ, e, ?_⟩
-  apply (cancel_mono ((Scheme.Modules.restrictFunctorIsoPullback j).hom.app F)).1
+  apply (cancel_mono ((restrictFunctorIsoPullback j).hom.app F)).1
   calc
-    (e.hom ≫ φ) ≫ (Scheme.Modules.restrictFunctorIsoPullback j).hom.app F =
-        (Scheme.Modules.restrictFunctorIsoPullback j).hom.app H ≫
-          (graphKernelPullbackIso j F G φ').hom ≫ φ' := by
+    (e.hom ≫ φ) ≫ (restrictFunctorIsoPullback j).hom.app F =
+        (restrictFunctorIsoPullback j).hom.app H ≫
+          (AlgebraicGeometry.Scheme.Modules.graphKernelPullbackIso j F G φ').hom ≫ φ' := by
             simp [e, φ', Category.assoc]
-    _ = (Scheme.Modules.restrictFunctorIsoPullback j).hom.app H ≫
-          (Scheme.Modules.pullback j).map ψ := by
-            rw [graphKernelPullbackIso_hom_comp]
-    _ = (Scheme.Modules.restrictFunctor j).map ψ ≫
-          (Scheme.Modules.restrictFunctorIsoPullback j).hom.app F :=
-            ((Scheme.Modules.restrictFunctorIsoPullback j).hom.naturality ψ).symm
+    _ = (restrictFunctorIsoPullback j).hom.app H ≫
+          (AlgebraicGeometry.Scheme.Modules.pullback j).map ψ := by
+            rw [AlgebraicGeometry.Scheme.Modules.graphKernelPullbackIso_hom_comp]
+    _ = (restrictFunctor j).map ψ ≫
+          (restrictFunctorIsoPullback j).hom.app F :=
+            ((restrictFunctorIsoPullback j).hom.naturality ψ).symm
 
 /-- **Stacks Project, Tag 01PE.** A quasi-coherent submodule of the restriction of a
 quasi-coherent module to a quasi-compact open subscheme extends to a quasi-coherent submodule
 of the ambient module. -/
 @[stacks 01PE "extend_quasicoherent_subsheaf"]
-theorem exists_quasicoherentSubobject_restrict {U X : Scheme.{u}}
-    (j : U ⟶ X) [IsOpenImmersion j] [QuasiCompact j]
+theorem exists_quasicoherentSubobject_restrict {U X : AlgebraicGeometry.Scheme.{u}}
+    (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.QuasiCompact j]
     (F : X.Modules) [F.IsQuasicoherent]
     (G : Subobject (F.restrict j)) (hG : (G : U.Modules).IsQuasicoherent) :
     ∃ H : Subobject F, (H : X.Modules).IsQuasicoherent ∧
       ∃ e : (H : X.Modules).restrict j ≅ (G : U.Modules),
         e.hom ≫ G.arrow = (restrictFunctor j).map H.arrow := by
-  let t := (Scheme.Modules.restrictFunctorIsoPullback j).app F
+  let t := (restrictFunctorIsoPullback j).app F
   let φ := G.arrow ≫ t.hom
-  let K := graphKernel j F (G : U.Modules) φ
-  let p := graphKernelProjection j F (G : U.Modules) φ
+  let K := AlgebraicGeometry.Scheme.Modules.graphKernel j F (G : U.Modules) φ
+  let p := AlgebraicGeometry.Scheme.Modules.graphKernelProjection j F (G : U.Modules) φ
   have : Mono φ := by
     dsimp [φ]
     infer_instance
-  have : Mono p := graphKernelProjection_mono j F (G : U.Modules) φ
+  have : Mono p := AlgebraicGeometry.Scheme.Modules.graphKernelProjection_mono j F (G : U.Modules) φ
   let q := Subobject.underlyingIso p
-  let e₀ := graphKernelPullbackIso j F (G : U.Modules) φ
+  let e₀ := AlgebraicGeometry.Scheme.Modules.graphKernelPullbackIso j F (G : U.Modules) φ
   let s := (restrictFunctor j).mapIso q
-  let e := s ≪≫ (Scheme.Modules.restrictFunctorIsoPullback j).app K ≪≫ e₀
+  let e := s ≪≫ (restrictFunctorIsoPullback j).app K ≪≫ e₀
   have : (G : U.Modules).IsQuasicoherent := hG
   refine ⟨Subobject.mk p, ?_, ?_⟩
   · exact (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_iso q.symm
@@ -166,18 +168,19 @@ theorem exists_quasicoherentSubobject_restrict {U X : Scheme.{u}}
     apply (cancel_mono t.hom).1
     calc
       e.hom ≫ G.arrow ≫ t.hom =
-          s.hom ≫ (Scheme.Modules.restrictFunctorIsoPullback j).hom.app K ≫
+          s.hom ≫ (restrictFunctorIsoPullback j).hom.app K ≫
             (e₀.hom ≫ φ) := by simp [e, φ, Category.assoc]
       _ =
-          s.hom ≫ (Scheme.Modules.restrictFunctorIsoPullback j).hom.app K ≫
-            (Scheme.Modules.pullback j).map p := by
-          rw [graphKernelPullbackIso_hom_comp]
+          s.hom ≫ (restrictFunctorIsoPullback j).hom.app K ≫
+            (AlgebraicGeometry.Scheme.Modules.pullback j).map p := by
+          rw [AlgebraicGeometry.Scheme.Modules.graphKernelPullbackIso_hom_comp]
       _ = s.hom ≫ ((restrictFunctor j).map p ≫ t.hom) := by
           congr 1
-          exact (Scheme.Modules.restrictFunctorIsoPullback j).hom.naturality p |>.symm
+          exact (restrictFunctorIsoPullback j).hom.naturality p |>.symm
       _ = ((restrictFunctor j).map q.hom ≫ (restrictFunctor j).map p) ≫ t.hom := by
           simp [s, Category.assoc]
       _ = (restrictFunctor j).map (Subobject.mk p).arrow ≫ t.hom := by
           rw [← Functor.map_comp, Subobject.underlyingIso_hom_comp_eq_mk]
 
 end AlgebraicGeometry
+end Stacks

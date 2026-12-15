@@ -137,9 +137,10 @@ cokernels in the two categories; neither restates anything **Stacks 07B2** asser
 * [Stacks Project, Tag 07BA](https://stacks.math.columbia.edu/tag/07BA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe vA uA vC uC vD uD u w
 
@@ -385,3 +386,4 @@ end Quotient
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

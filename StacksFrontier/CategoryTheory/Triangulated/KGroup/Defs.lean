@@ -23,11 +23,13 @@ triangle `X ⟶ Y ⟶ Z ⟶ X⟦1⟧`. Equivalently, `K₀(C)` is presented by
 * [Stacks, Tag 0FCN](https://stacks.math.columbia.edu/tag/0FCN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Pretriangulated
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 universe v u
 
@@ -39,8 +41,8 @@ each distinguished triangle `X ⟶ Y ⟶ Z ⟶ X⟦1⟧` of `C`. The class of an
   are the objects of `C` and there is one relation `[Y] - [X] - [Z] = 0` for each distinguished \
   triangle `X ⟶ Y ⟶ Z ⟶ X⟦1⟧`, as in Stacks",
   sga "6 I 6.3" "triangulated case", sga "6 IV 1.1" "the group k(C)"]
-abbrev K0 (C : Type u) [Category.{v} C] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
-    [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive] [Pretriangulated C] : Type u :=
+abbrev K0 (C : Type u) [CategoryTheory.Category.{v} C] [HasZeroObject C] [CategoryTheory.HasShift C ℤ] [CategoryTheory.Preadditive C]
+    [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive] [CategoryTheory.Pretriangulated C] : Type u :=
   FreeAddCommGroup C ⧸
     AddSubgroup.closure
       {x | ∃ T ∈ distTriang C,
@@ -49,3 +51,4 @@ abbrev K0 (C : Type u) [Category.{v} C] [HasZeroObject C] [HasShift C ℤ] [Prea
 end CategoryTheory.Pretriangulated
 
 end
+end Stacks

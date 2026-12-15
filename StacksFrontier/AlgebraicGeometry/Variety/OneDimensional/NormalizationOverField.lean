@@ -60,13 +60,15 @@ this identification both readings are carried by the same two declarations.
 * [Stacks Project, Tag 0GK4](https://stacks.math.columbia.edu/tag/0GK4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 add_to_stacks 0BXR "finite_normal_components" AlgebraicGeometry.isFinite_normalizationOverField
 add_to_stacks 0BXR "finite_normal_components" AlgebraicGeometry.isDominant_normalizationOverField
@@ -79,12 +81,12 @@ field is a coproduct of normal irreducible schemes, each locally of finite type 
 via its induced structure morphism. -/
 @[stacks 0BXR "finite_normal_components"]
 public theorem exists_iso_normalizationSchemeOverField_coproduct_normal_irreducible
-    (k : Type u) [Field k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p] :
-    ∃ (I : Type u) (Z : I → Scheme.{u})
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p] :
+    ∃ (I : Type u) (Z : I → AlgebraicGeometry.Scheme.{u})
       (_ : ∀ i, IrreducibleSpace (Z i)) (_ : ∀ i, IsNormal (Z i))
       (e : normalizationSchemeOverField k p ≅ ∐ Z),
-      ∀ i, LocallyOfFiniteType (Sigma.ι Z i ≫ e.inv ≫ normalizationOverField k p ≫ p) := by
-  let : IsFinite (normalizationOverField k p) := isFinite_normalizationOverField k p
+      ∀ i, AlgebraicGeometry.LocallyOfFiniteType (Sigma.ι Z i ≫ e.inv ≫ normalizationOverField k p ≫ p) := by
+  let : AlgebraicGeometry.IsFinite (normalizationOverField k p) := isFinite_normalizationOverField k p
   have hnorm : IsNormal (normalizationSchemeOverField k p) :=
     Scheme.isNormal_normalizationScheme X
       (finite_irreducibleComponents_of_locallyOfFiniteType k p)
@@ -98,16 +100,16 @@ public theorem exists_iso_normalizationSchemeOverField_coproduct_normal_irreduci
 /-- **Stacks Project, Tag 0BXR.** The normalization of a variety is a variety over the same
 field. -/
 @[stacks 0BXR "normalization_of_variety"]
-public instance isVariety_normalizationOverField (k : Type u) [Field k] {X : Scheme.{u}}
-    (p : X ⟶ Spec (.of k)) [IsVariety k p] :
+public instance isVariety_normalizationOverField (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsVariety k p] :
     IsVariety k (normalizationOverField k p ≫ p) := by
   let hX := finite_irreducibleComponents_of_locallyOfFiniteType k p
   have hbir : IsBirational (normalizationOverField k p) :=
     Scheme.isBirational_normalization X hX
-  let : IsFinite (normalizationOverField k p) := isFinite_normalizationOverField k p
-  let : IsReduced (normalizationSchemeOverField k p) := Scheme.isReduced_normalizationScheme X hX
+  let : AlgebraicGeometry.IsFinite (normalizationOverField k p) := isFinite_normalizationOverField k p
+  let : AlgebraicGeometry.IsReduced (normalizationSchemeOverField k p) := Scheme.isReduced_normalizationScheme X hX
   let : IrreducibleSpace X :=
-    ((isIntegral_iff_irreducibleSpace_and_isReduced X).mp inferInstance).1
+    ((AlgebraicGeometry.isIntegral_iff_irreducibleSpace_and_isReduced X).mp inferInstance).1
   have : IrreducibleSpace (normalizationSchemeOverField k p) := by
     obtain ⟨η, hη, _⟩ := hbir.bijOn.2.2 (by simp [genericPoints_eq_singleton] :
       genericPoint X ∈ genericPoints X)
@@ -122,8 +124,8 @@ public instance isVariety_normalizationOverField (k : Type u) [Field k] {X : Sch
     change IsIrreducible (Set.univ : Set (normalizationSchemeOverField k p))
     rw [← genericPoints.closure (α := normalizationSchemeOverField k p), hsingle]
     exact isIrreducible_singleton.closure
-  let : IsIntegral (normalizationSchemeOverField k p) :=
-    isIntegral_of_irreducibleSpace_of_isReduced _
+  let : AlgebraicGeometry.IsIntegral (normalizationSchemeOverField k p) :=
+    AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced _
   exact {}
 
 /-- The normalization of a proper scheme over a field is proper over that field.
@@ -131,10 +133,10 @@ public instance isVariety_normalizationOverField (k : Type u) [Field k] {X : Sch
 This is the first of the two assertions of [Stacks, Tag 0GK4]. The tag itself is carried by
 `AlgebraicGeometry.isProper_and_isProjective_normalizationOverField`, which states both
 assertions. -/
-public theorem isProper_normalizationOverField_comp (k : Type u) [Field k] {X : Scheme.{u}}
-    (p : X ⟶ Spec (.of k)) [IsProper p] :
-    IsProper (normalizationOverField k p ≫ p) := by
-  let : LocallyOfFiniteType p := IsProper.toLocallyOfFiniteType
+public theorem isProper_normalizationOverField_comp (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p] :
+    AlgebraicGeometry.IsProper (normalizationOverField k p ≫ p) := by
+  let : AlgebraicGeometry.LocallyOfFiniteType p := AlgebraicGeometry.IsProper.toLocallyOfFiniteType
   let := isFinite_normalizationOverField k p
   infer_instance
 
@@ -143,29 +145,30 @@ over a field in a reduced scheme locally of finite type over the same field is f
 the morphism between them is quasi-compact. -/
 @[stacks 0BXS]
 public theorem isFinite_fromNormalization_of_locallyOfFiniteType_over_field
-    (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k))
+    (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k))
     (f : Y ⟶ X) (hf : f ≫ pX = pY)
-    [LocallyOfFiniteType pX] [LocallyOfFiniteType pY]
-    [QuasiCompact f] [IsReduced Y] :
-    letI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian pY
-    letI : QuasiSeparated f := QuasiSeparated.of_comp f (terminal.from X)
-    IsFinite f.fromNormalization := by
+    [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.LocallyOfFiniteType pY]
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.IsReduced Y] :
+    letI : AlgebraicGeometry.IsLocallyNoetherian Y := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian pY
+    letI : AlgebraicGeometry.QuasiSeparated f := AlgebraicGeometry.QuasiSeparated.of_comp f (terminal.from X)
+    AlgebraicGeometry.IsFinite f.fromNormalization := by
   subst pY
-  let : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian (f ≫ pX)
-  let : QuasiSeparated f := QuasiSeparated.of_comp f (terminal.from X)
+  let : AlgebraicGeometry.IsLocallyNoetherian Y := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (f ≫ pX)
+  let : AlgebraicGeometry.QuasiSeparated f := AlgebraicGeometry.QuasiSeparated.of_comp f (terminal.from X)
   apply isFinite_fromNormalization f (isNagataScheme_of_locallyOfFiniteType_over_field k pX)
   · intro U hU
     let : CompactSpace U := isCompact_iff_compactSpace.mp hU
-    let : IsNoetherian U := AlgebraicGeometry.IsNoetherian.mk
-    exact finite_irreducibleComponents_of_isNoetherian
+    let : AlgebraicGeometry.IsNoetherian U := AlgebraicGeometry.IsNoetherian.mk
+    exact AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian
   · intro x
     let := (f.residueFieldMap x.val).hom.toAlgebra
     rw [IntermediateField.fg_top_iff]
     apply RingHom.EssFiniteType.of_comp (pX.residueFieldMap (f x.val)).hom
-    rw [← CommRingCat.hom_comp, ← Scheme.residueFieldMap_comp]
-    exact (LocallyOfFiniteType.stalkMap (f ≫ pX) x.val).residueFieldMap
+    rw [← CommRingCat.hom_comp, ← AlgebraicGeometry.Scheme.residueFieldMap_comp]
+    exact (AlgebraicGeometry.LocallyOfFiniteType.stalkMap (f ≫ pX) x.val).residueFieldMap
 
 end AlgebraicGeometry
 
 end
+end Stacks

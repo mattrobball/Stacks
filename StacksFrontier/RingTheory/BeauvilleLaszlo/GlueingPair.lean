@@ -20,6 +20,7 @@ public import StacksFrontier.RingTheory.AdicCompletion.Flat
 public import StacksFrontier.RingTheory.AdicCompletion.ShortExact
 public import StacksFrontier.RingTheory.BeauvilleLaszlo.Covering
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -96,7 +97,7 @@ polynomial rings.
 namespace BeauvilleLaszlo
 section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 
 universe u v
@@ -162,7 +163,7 @@ end
 
 section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 
 universe u
@@ -179,7 +180,7 @@ end
 
 section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 
 universe u v
@@ -232,7 +233,7 @@ end
 
 section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
@@ -459,7 +460,7 @@ section
 
 
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 end
 
@@ -467,7 +468,7 @@ section
 
 
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 
 /-- A nonzerodivisor of `R` stays a nonzerodivisor in the `(f)`-adic completion of `R`. -/
@@ -539,14 +540,14 @@ end
 
 section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 end
 
 section
 
-open scoped TensorProduct
-open CategoryTheory
+open scoped _root_.TensorProduct
+open _root_.CategoryTheory
 
 universe u
 
@@ -689,7 +690,7 @@ public theorem adicCompletion_isGlueingPair_of_flat {R : Type u} [CommRing R] (f
         change (f ^ n * c) * x.val = 0
         rw [mul_comm (f ^ n) c, mul_assoc, hxT x, mul_zero]
       have hmk :=
-        (_root_.tensorProduct_mk_bijective_of_ideal_power_torsion.{u, u, u}
+        (tensorProduct_mk_bijective_of_ideal_power_torsion.{u, u, u}
           R (Ideal.span {f}) T hM).2 (Submodule.fg_span_singleton f)
       have hcanon : ∀ x : T,
           a (TensorProduct.mk R T S x 1) = φ x.val := by
@@ -1386,3 +1387,4 @@ end
 end BeauvilleLaszlo
 
 end
+end Stacks

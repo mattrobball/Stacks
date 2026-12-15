@@ -29,19 +29,21 @@ Q ×_{X'} X`, together with a morphism `P ⟶ U₀` restricting to the two chart
 * [Stacks Project, Tag 07WN](https://stacks.math.columbia.edu/tag/07WN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack.ThickeningPushout
+open scoped _root_.AlgebraicGeometry
 
-open AlgebraicGeometry.Space.C1573 (SchemeChartLiftProperty ThickeningRepresentableProperty
+open _root_.Stacks.AlgebraicGeometry.Space.C1573 (SchemeChartLiftProperty ThickeningRepresentableProperty
   isEtale_of_isPullback_presheaf isThickeningHom_of_isPullback_yoneda
   exists_desc_of_isPushout_toScheme schemeChartLiftProperty_of_thickeningRepresentable)
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The local chart data -/
 
@@ -52,10 +54,10 @@ obtained by gluing a scheme `V₁` smooth over `Y` and a scheme `U'₁` smooth o
 their common base change `U₁` to `X`, a morphism `cP : P ⟶ U₀` to the atlas, and morphisms from
 the images under the atlas of the two restrictions of `cP` to `y` and to `x'`, compatible over
 `U₁` through `α`. -/
-structure LocalChartData (𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+structure LocalChartData (𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     {U₀ : BigFppfOver B S hS} (f₀ : schemeFibredCategory B S hS U₀ ⟶ 𝒵)
     {X X' Y Y' : BigFppfOver B S hS} (i : X ⟶ X') (f : X ⟶ Y) (a : X' ⟶ Y') (b : Y ⟶ Y')
-    (c : 𝒵.val.p.ChoiceOfPullbacks) (y : 𝒵.val.p.Fiber Y) (x' : 𝒵.val.p.Fiber X')
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks 𝒵.val.p)) (y : 𝒵.val.p.Fiber Y) (x' : 𝒵.val.p.Fiber X')
     (α : c.obj f y ≅ c.obj i x') where
   /-- The chart over `Y`. -/
   V₁ : BigFppfOver B S hS
@@ -88,9 +90,9 @@ structure LocalChartData (𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (Big
   hu₁ : IsPullback u₁ t' q a
   hu₂ : IsPullback u₂ t q b
   /-- The morphism `q` is smooth. -/
-  smooth_q : Smooth ((BigFppfOver.toScheme B S hS).map q)
+  smooth_q : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map q)
   /-- The morphism `q` is surjective. -/
-  surjective_q : Surjective ((BigFppfOver.toScheme B S hS).map q)
+  surjective_q : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q)
   hkg : k ≫ u₁ = g ≫ u₂
   /-- The morphism to `y`. -/
   ψY : f₀.hom.obj (Over.mk (u₂ ≫ cP)) ⟶ y.val
@@ -121,7 +123,7 @@ private lemma map_app_id_eq_of_yoneda_map_comp_eq.{v, w} {C : Type w} [Category.
 
 /-- **Stacks 07WN, the construction of a local preimage on charts.** -/
 theorem nonempty_localChartData (hlift : SchemeChartLiftProperty B S hS)
-    (𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     {U₀ : BigFppfOver B S hS} (f₀ : schemeFibredCategory B S hS U₀ ⟶ 𝒵)
     (hf₀ : IsRepresentableByAlgebraicSpaces B S hS f₀.hom)
     (hsm : HasRelativeProperty.{u, u, u + 1, u} B S hS (Space.smoothMorphismProperty B S hS) f₀
@@ -130,11 +132,11 @@ theorem nonempty_localChartData (hlift : SchemeChartLiftProperty B S hS)
       f₀ hf₀)
     {X X' Y Y' : BigFppfOver B S hS} (i : X ⟶ X') (f : X ⟶ Y) (a : X' ⟶ Y') (b : Y ⟶ Y')
     (hi : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map i))
-    [IsAffineHom ((BigFppfOver.toScheme B S hS).map f)]
+    [AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map f)]
     (hsq : IsPushout ((BigFppfOver.toScheme B S hS).map i)
       ((BigFppfOver.toScheme B S hS).map f) ((BigFppfOver.toScheme B S hS).map a)
       ((BigFppfOver.toScheme B S hS).map b))
-    (c : 𝒵.val.p.ChoiceOfPullbacks) (y : 𝒵.val.p.Fiber Y) (x' : 𝒵.val.p.Fiber X')
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks 𝒵.val.p)) (y : 𝒵.val.p.Fiber Y) (x' : 𝒵.val.p.Fiber X')
     (α : c.obj f y ≅ c.obj i x') :
     Nonempty (LocalChartData 𝒵 f₀ i f a b c y x' α) := by
   set Φs := BigFppfOver.toScheme B S hS
@@ -147,8 +149,8 @@ theorem nonempty_localChartData (hlift : SchemeChartLiftProperty B S hS)
   obtain ⟨hsmQ, -⟩ := chartFst_smooth_surjective hf₀ hsm hsu x' hFQ eQ
   set ρY := chartFst eV
   set ρX' := chartFst eQ
-  set Z := Presheaf.fibreProduct ρY (yoneda.map f)
-  have hZpb := Presheaf.isPullback_fibreProduct ρY (yoneda.map f)
+  set Z := CategoryTheory.Presheaf.fibreProduct ρY (yoneda.map f)
+  have hZpb := CategoryTheory.Presheaf.isPullback_fibreProduct ρY (yoneda.map f)
   -- the comparison `V ×_Y X ≅ Q ×_{X'} X`
   set Ψ := chartComparison hp hf₀w c f i y x' α eV eQ ρY ρX' (chartFst_app_tripSection eV)
     (chartFst_app_tripSection eQ) with hΨ
@@ -156,9 +158,9 @@ theorem nonempty_localChartData (hlift : SchemeChartLiftProperty B S hS)
     isAlgebraicSpace_of_isPullback hFV (isAlgebraicSpace_yoneda B S hS X)
       (isAlgebraicSpace_yoneda B S hS Y).isSheaf
       (isAlgebraicSpace_yoneda B S hS Y).diagonal_representable hZpb
-  set jZ : Z ⟶ FQ := Ψ.hom ≫ Presheaf.fibreProductFst ρX' (yoneda.map i) with hjZ
-  have hjpb : IsPullback jZ (Presheaf.fibreProductSnd ρY (yoneda.map f)) ρX' (yoneda.map i) :=
-    IsPullback.of_iso (Presheaf.isPullback_fibreProduct ρX' (yoneda.map i)) Ψ.symm (Iso.refl _)
+  set jZ : Z ⟶ FQ := Ψ.hom ≫ CategoryTheory.Presheaf.fibreProductFst ρX' (yoneda.map i) with hjZ
+  have hjpb : IsPullback jZ (CategoryTheory.Presheaf.fibreProductSnd ρY (yoneda.map f)) ρX' (yoneda.map i) :=
+    IsPullback.of_iso (CategoryTheory.Presheaf.isPullback_fibreProduct ρX' (yoneda.map i)) Ψ.symm (Iso.refl _)
       (Iso.refl _) (Iso.refl _) (by simp [hjZ]) (by
         rw [Iso.symm_hom, Iso.refl_hom, Category.comp_id, Iso.eq_inv_comp, hΨ]
         exact chartComparison_hom_snd hp hf₀w c f i y x' α eV eQ ρY ρX'
@@ -168,17 +170,17 @@ theorem nonempty_localChartData (hlift : SchemeChartLiftProperty B S hS)
     isThickeningHom_of_isPullback_yoneda B S hS _ _ ρX' i hi hjpb
   -- the chart `U₁ = V₁ ×_Y X` and its étale morphism to `V ×_Y X`
   have hpbU := IsPullback.of_hasPullback τ.1 f
-  set U₁ := pullback τ.1 f
+  set U₁ := Limits.pullback τ.1 f
   set g : U₁ ⟶ V₁ := pullback.fst τ.1 f with hg
   set r : U₁ ⟶ X := pullback.snd τ.1 f with hr
   have hgr : yoneda.map g ≫ aV ≫ ρY = yoneda.map r ≫ yoneda.map f := by
     rw [← hmapτ, ← yoneda.map_comp, ← yoneda.map_comp, pullback.condition]
-  set m : yoneda.obj U₁ ⟶ Z := Presheaf.fibreProductLift ρY (yoneda.map f)
+  set m : yoneda.obj U₁ ⟶ Z := CategoryTheory.Presheaf.fibreProductLift ρY (yoneda.map f)
     (yoneda.map g ≫ aV) (yoneda.map r) (by rw [Category.assoc, hgr])
-  have hm₂ : m ≫ Presheaf.fibreProductSnd ρY (yoneda.map f) = yoneda.map r := rfl
-  have hmpb : IsPullback (yoneda.map g) m aV (Presheaf.fibreProductFst ρY (yoneda.map f)) := by
-    refine (IsPullback.of_right (h₁₁ := m) (h₁₂ := Presheaf.fibreProductSnd ρY (yoneda.map f))
-      (v₁₁ := yoneda.map g) (v₁₂ := Presheaf.fibreProductFst ρY (yoneda.map f))
+  have hm₂ : m ≫ CategoryTheory.Presheaf.fibreProductSnd ρY (yoneda.map f) = yoneda.map r := rfl
+  have hmpb : IsPullback (yoneda.map g) m aV (CategoryTheory.Presheaf.fibreProductFst ρY (yoneda.map f)) := by
+    refine (IsPullback.of_right (h₁₁ := m) (h₁₂ := CategoryTheory.Presheaf.fibreProductSnd ρY (yoneda.map f))
+      (v₁₁ := yoneda.map g) (v₁₂ := CategoryTheory.Presheaf.fibreProductFst ρY (yoneda.map f))
       (v₁₃ := yoneda.map f) (h₂₁ := aV) (h₂₂ := ρY) ?_ rfl hZpb.flip).flip
     rw [hm₂, ← hmapτ]
     exact (hpbU.map yoneda).flip
@@ -195,7 +197,7 @@ theorem nonempty_localChartData (hlift : SchemeChartLiftProperty B S hS)
     change τ'.1 = ρX'.app (op U'₁) (m'.app (op U'₁) (𝟙 U'₁))
     rw [← hτ']
     exact (chartFst_app_tripSection eQ τ').symm
-  have ht'sm : Smooth (Φs.map τ'.1) := by
+  have ht'sm : AlgebraicGeometry.Smooth (Φs.map τ'.1) := by
     refine (Space.holdsOnEveryEtaleChart_yoneda_map_iff B S hS
       Smooth.isEtaleLocalOnSourceAndTarget τ'.1).1 ?_
     rw [hmapτ']
@@ -212,8 +214,8 @@ theorem nonempty_localChartData (hlift : SchemeChartLiftProperty B S hS)
   obtain ⟨P, u₁, u₂, q, hpush, hq₁, hq₂, hpb₁, hpb₂, hsmq, -, hsuq⟩ :=
     exists_gluedChart B S hS hi hsq (hk.map Φs) (hpbU.map Φs)
   -- the two triples agree over `U₁`, through `α`
-  have hwY := TwoYoneda.liftFunctor_w 𝒵.val.p hp Y y
-  have hwX := TwoYoneda.liftFunctor_w 𝒵.val.p hp X' x'
+  have hwY := CategoryTheory.Functor.TwoYoneda.liftFunctor_w 𝒵.val.p hp Y y
+  have hwX := CategoryTheory.Functor.TwoYoneda.liftFunctor_w 𝒵.val.p hp X' x'
   set τg := τ.restrict hp hf₀w hwY g
   have hgτ : τg.1 = r ≫ f := by
     simp [τg, hg, hr, pullback.condition]
@@ -294,26 +296,26 @@ lemma isHomLift_comp_of_eq {R S : 𝒮} {a b c : 𝒳} {f₁ : R ⟶ S} {T : �
 fibre products. -/
 noncomputable def localPreimageOfCharts (hf₀w : F₀ ⋙ p = Over.forget U₀)
     {X X' Y Y' : 𝒮} {i : X ⟶ X'} {f : X ⟶ Y} {a : X' ⟶ Y'} {b : Y ⟶ Y'} (w : f ≫ b = i ≫ a)
-    (e : CategoricalPullback (p.chosenPullbacks.pullbackFunctor f)
-      (p.chosenPullbacks.pullbackFunctor i))
+    (e : CategoricalPullback ((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor f)
+      ((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor i))
     {V₁ U'₁ U₁ P : 𝒮} {t : V₁ ⟶ Y} {t' : U'₁ ⟶ X'} {r : U₁ ⟶ X} {g : U₁ ⟶ V₁} {k : U₁ ⟶ U'₁}
     {u₁ : U'₁ ⟶ P} {u₂ : V₁ ⟶ P} {q : P ⟶ Y'} (cP : P ⟶ U₀)
     (hk : IsPullback k r t' i) (hg : IsPullback g r t f) (hu₁ : IsPullback u₁ t' q a)
     (hu₂ : IsPullback u₂ t q b) (hkg : k ≫ u₁ = g ≫ u₂)
     (ψY : F₀.obj (Over.mk (u₂ ≫ cP)) ⟶ e.fst.val) (hψY : p.IsHomLift t ψY)
     (ψX' : F₀.obj (Over.mk (u₁ ≫ cP)) ⟶ e.snd.val) (hψX' : p.IsHomLift t' ψX')
-    (lam : F₀.obj (Over.mk (g ≫ u₂ ≫ cP)) ⟶ (p.chosenPullbacks.obj f e.fst).val)
+    (lam : F₀.obj (Over.mk (g ≫ u₂ ≫ cP)) ⟶ ((CategoryTheory.Functor.chosenPullbacks p).obj f e.fst).val)
     (hlam : p.IsHomLift r lam)
-    (lam_fac : lam ≫ p.chosenPullbacks.map f e.fst =
+    (lam_fac : lam ≫ (CategoryTheory.Functor.chosenPullbacks p).map f e.fst =
       F₀.map (Over.homMk g rfl : Over.mk (g ≫ u₂ ≫ cP) ⟶ Over.mk (u₂ ≫ cP)) ≫ ψY)
-    (lam_iso : lam ≫ e.iso.hom.val ≫ p.chosenPullbacks.map i e.snd =
+    (lam_iso : lam ≫ e.iso.hom.val ≫ (CategoryTheory.Functor.chosenPullbacks p).map i e.snd =
       F₀.map (Over.homMk k (by simp only [Over.mk_hom, ← Category.assoc, hkg]) :
         Over.mk (g ≫ u₂ ≫ cP) ⟶ Over.mk (u₁ ≫ cP)) ≫ ψX') :
     Deformation.Artin.LocalPreimage (p := p) (f := f) (i := i) (b := b) (a := a) w e q := by
-  let ι : pullback b q ⟶ V₁ := hu₂.flip.isoPullback.inv
+  let ι : Limits.pullback b q ⟶ V₁ := hu₂.flip.isoPullback.inv
   have hιt : ι ≫ t = pullback.fst b q := hu₂.flip.isoPullback_inv_fst
   have hιu : ι ≫ u₂ = pullback.snd b q := hu₂.flip.isoPullback_inv_snd
-  let ι' : pullback a q ⟶ U'₁ := hu₁.flip.isoPullback.inv
+  let ι' : Limits.pullback a q ⟶ U'₁ := hu₁.flip.isoPullback.inv
   have hι't : ι' ≫ t' = pullback.fst a q := hu₁.flip.isoPullback_inv_fst
   have hι'u : ι' ≫ u₁ = pullback.snd a q := hu₁.flip.isoPullback_inv_snd
   let bL := Deformation.Artin.baseChangeLeft f b q
@@ -322,7 +324,7 @@ noncomputable def localPreimageOfCharts (hf₀w : F₀ ⋙ p = Over.forget U₀)
   have hbT : bT ≫ pullback.snd a q = pullback.snd (f ≫ b) q := pullback.lift_snd _ _ _
   have hbLf : bL ≫ pullback.fst b q = pullback.fst (f ≫ b) q ≫ f := pullback.lift_fst _ _ _
   have hbTf : bT ≫ pullback.fst a q = pullback.fst (f ≫ b) q ≫ i := pullback.lift_fst _ _ _
-  let ιX : pullback (f ≫ b) q ⟶ U₁ := hg.lift (bL ≫ ι) (pullback.fst (f ≫ b) q)
+  let ιX : Limits.pullback (f ≫ b) q ⟶ U₁ := hg.lift (bL ≫ ι) (pullback.fst (f ≫ b) q)
     (by rw [Category.assoc, hιt, hbLf])
   have hιXg : ιX ≫ g = bL ≫ ι := hg.lift_fst _ _ _
   have hιXr : ιX ≫ r = pullback.fst (f ≫ b) q := hg.lift_snd _ _ _
@@ -384,13 +386,13 @@ end Generic
 `cP : P ⟶ U₀`; its restrictions to `Y ×_{Y'} P` and `X' ×_{Y'} P` are identified with those of
 `y` and `x'` through the cartesian squares of the chart data. -/
 noncomputable def LocalChartData.localPreimage
-    {𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} [𝒵.val.p.IsFibered]
+    {𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} [𝒵.val.p.IsFibered]
     {U₀ : BigFppfOver B S hS} {f₀ : schemeFibredCategory B S hS U₀ ⟶ 𝒵}
     {X X' Y Y' : BigFppfOver B S hS} {i : X ⟶ X'} {f : X ⟶ Y} {a : X' ⟶ Y'} {b : Y ⟶ Y'}
     (w : f ≫ b = i ≫ a)
-    (e : CategoricalPullback (𝒵.val.p.chosenPullbacks.pullbackFunctor f)
-      (𝒵.val.p.chosenPullbacks.pullbackFunctor i))
-    (D : LocalChartData 𝒵 f₀ i f a b 𝒵.val.p.chosenPullbacks e.fst e.snd e.iso) :
+    (e : CategoricalPullback ((CategoryTheory.Functor.chosenPullbacks 𝒵.val.p).pullbackFunctor f)
+      ((CategoryTheory.Functor.chosenPullbacks 𝒵.val.p).pullbackFunctor i))
+    (D : LocalChartData 𝒵 f₀ i f a b (CategoryTheory.Functor.chosenPullbacks 𝒵.val.p) e.fst e.snd e.iso) :
     Deformation.Artin.LocalPreimage (p := 𝒵.val.p) (f := f) (i := i) (b := b) (a := a) w e D.q :=
   localPreimageOfCharts 𝒵.val.p f₀.hom.toFunctor f₀.hom.w w e D.cP D.hk D.hg D.hu₁
     D.hu₂ D.hkg
@@ -406,23 +408,24 @@ theorem fiberSquareComparison_isEquivalence_of_schemeChartLift.{w'}
     {X X' Y Y' : BigFppfOver B S hS} (i : X ⟶ X') (f : X ⟶ Y) (a : X' ⟶ Y') (b : Y ⟶ Y')
     (w : i ≫ a = f ≫ b)
     (hi : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map i))
-    [IsAffineHom ((BigFppfOver.toScheme B S hS).map f)]
+    [AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map f)]
     (hsq : IsPushout ((BigFppfOver.toScheme B S hS).map i)
       ((BigFppfOver.toScheme B S hS).map f) ((BigFppfOver.toScheme B S hS).map a)
       ((BigFppfOver.toScheme B S hS).map b)) :
     letI : 𝒵.p.IsFibered := (Classical.choose h𝒵).isFibered
-    (Deformation.Artin.fiberSquareComparison 𝒵.p 𝒵.p.chosenPullbacks f i b a
+    (Deformation.Artin.fiberSquareComparison 𝒵.p (CategoryTheory.Functor.chosenPullbacks 𝒵.p) f i b a
       w.symm).IsEquivalence := by
   let : 𝒵.p.IsFibered := (Classical.choose h𝒵).isFibered
   refine fiberSquareComparison_isEquivalence_of_isAlgebraicStack_of_localPreimage 𝒵 h𝒵
     w hi hsq (fun e => ?_)
   obtain ⟨U₀, f₀, hf₀, hsm, hsu⟩ := exists_atlas_of_isAlgebraicStack 𝒵 h𝒵
   obtain ⟨D⟩ := nonempty_localChartData hlift _ f₀ hf₀ hsm hsu i f a b hi hsq
-    𝒵.p.chosenPullbacks e.fst e.snd e.iso
+    (CategoryTheory.Functor.chosenPullbacks 𝒵.p) e.fst e.snd e.iso
   have := D.smooth_q
   exact ⟨D.P, D.q, D.surjective_q, inferInstance, inferInstance,
-    ⟨D.localPreimage (𝒵 := CatFiberedInGroupoids.mk 𝒵 (Classical.choose h𝒵)) w.symm e⟩⟩
+    ⟨D.localPreimage (𝒵 := CategoryTheory.CatFiberedInGroupoids.mk 𝒵 (Classical.choose h𝒵)) w.symm e⟩⟩
 
 end AlgebraicGeometry.Stack.ThickeningPushout
 
 end
+end Stacks

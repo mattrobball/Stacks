@@ -77,7 +77,7 @@ universe v u
 
 namespace Stacks.AlgebraicGeometry.ModuleLimits
 
-open Scheme.Modules
+open _root_.AlgebraicGeometry.Scheme.Modules
 
 /-! ### The stages of the diagram of preimages of an open of a stage -/
 
@@ -627,7 +627,7 @@ end Main
 
 section IndexHomUniverse
 
-open CategoryTheory.Functor CategoryTheory.Functor.FullImage
+open _root_.CategoryTheory.Functor CategoryTheory.Functor.FullImage
 
 /-- Transport of the conclusion of Tag 01ZR (2) along an equality of the transition morphism. -/
 private theorem isCanonicalBaseChange_congr {W Z X : Scheme.{u}} (q : W ⟶ Z) {g g' : Z ⟶ X}
@@ -651,11 +651,11 @@ universe unrestricted.  This is `hasCanonicalDescent_of_isLimit` applied to
 schemes and which carries all the hypotheses. -/
 theorem hasCanonicalDescent_of_isLimit' (hc : IsLimit c) : HasCanonicalDescent D c := by
   intro i F G hF hG φ
-  obtain ⟨j, gm, φj, hφj⟩ := @hasCanonicalDescent_of_isLimit (FullImage D) _ _ (ι D) _
+  obtain ⟨j, gm, φj, hφj⟩ := @hasCanonicalDescent_of_isLimit (CategoryTheory.Functor.FullImage D) _ _ (ι D) _
     (cone D c) _ _ (isLimitCone D hc) ⟨i⟩ F G hF hG φ
-  refine ⟨j.as, hom D gm, ?_⟩
+  refine ⟨j.as, CategoryTheory.Functor.FullImage.hom D gm, ?_⟩
   exact isCanonicalBaseChange_congr (c.π.app j.as) (map_hom D gm) (c.π.app i)
-    (c.w (hom D gm)) ((cone D c).w gm) F G φ ⟨φj, hφj⟩
+    (c.w (CategoryTheory.Functor.FullImage.hom D gm)) ((cone D c).w gm) F G φ ⟨φj, hφj⟩
 
 end IndexHomUniverse
 

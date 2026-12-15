@@ -75,14 +75,16 @@ scalars. The other two are removed in
 * [Stacks Project, Tag 08QX](https://stacks.math.columbia.edu/tag/08QX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicTopology Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.AlgebraicTopology Opposite Simplicial
 
 universe u v wB wC
 
 namespace ComplexShape.Embedding
+open scoped _root_.ComplexShape _root_.ComplexShape.Embedding
 
 /-- **Applying an additive functor degreewise commutes with the extension functor** of an
 embedding of complex shapes. This is `Stacks.DerivedIndexing.mapExtendNatIsoSymm`, for a functor
@@ -113,7 +115,7 @@ def alternatingFaceMapCochainComplexCompMapHomologicalComplexIso {V W : Type*} [
       (SimplicialObject.whiskering V W).obj F ⋙ alternatingFaceMapCochainComplex W :=
   Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft (alternatingFaceMapComplex V)
-      ((ComplexShape.embeddingUpIntLE (0 : ℤ)).extendFunctorCompMapHomologicalComplexIso F) ≪≫
+      ((Stacks.ComplexShape.Embedding.extendFunctorCompMapHomologicalComplexIso (ComplexShape.embeddingUpIntLE (0 : ℤ)) F)) ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight (eqToIso (map_alternatingFaceMapComplex F))
       ((ComplexShape.embeddingUpIntLE (0 : ℤ)).extendFunctor W) ≪≫
@@ -122,6 +124,7 @@ def alternatingFaceMapCochainComplexCompMapHomologicalComplexIso {V W : Type*} [
 end AlgebraicTopology
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-- **The first vertex of the triangle of Tag 08SD is the derived base change of `L_{B/A}`.**
 
@@ -145,7 +148,7 @@ theorem nonempty_derivedExtensionScalars_cotangentTriangle_obj₁_iso (A : Type 
   obtain ⟨e⟩ := nonempty_derivedExtensionScalars_cotangentComplex_iso.{u, v, wB, wC} A
     (B : Type (max u v)) (C : Type (max u v))
   exact ⟨e ≪≫ DerivedCategory.Q.mapIso
-    ((alternatingFaceMapCochainComplexCompMapHomologicalComplexIso
+    ((AlgebraicTopology.alternatingFaceMapCochainComplexCompMapHomologicalComplexIso
       (ModuleCat.extendScalars f.hom.toRingHom)).app (cotangentSimplicialModule A B).object)⟩
 
 /-- **Stacks Project, Tag 08SD, with the derived base change as first vertex.**
@@ -184,9 +187,10 @@ theorem exists_distinguished_derivedBaseChange_cotangentTriangle (A : Type u) [C
       (cotangentTriangle A f hf).obj₂ := eqToIso (cotangentTriangle_obj₂ A f hf).symm
   refine ⟨e.hom ≫ (cotangentTriangle A f hf).mor₁ ≫ e₂.inv,
     e₂.hom ≫ (cotangentTriangle A f hf).mor₂, ?_⟩
-  exact exists_distinguished_of_iso _ _ _ (cotangentTriangle_distinguished A f hf) e e₂
+  exact CategoryTheory.Pretriangulated.exists_distinguished_of_iso _ _ _ (cotangentTriangle_distinguished A f hf) e e₂
     (Iso.refl _) (by simp) (by simp)
 
 end CommAlgCat
 
 end
+end Stacks

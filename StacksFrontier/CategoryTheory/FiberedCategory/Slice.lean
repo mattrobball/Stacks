@@ -19,9 +19,11 @@ fibred category.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type*} [Category C] {S : Type*} [Category S] (U : C) (p' : S ⥤ Over U)
 
@@ -75,13 +77,13 @@ private lemma isStronglyCartesian_of_comp_forget'
     (hp : (p' ⋙ Over.forget U).IsStronglyCartesian ((Over.forget U).map g) φ) :
     p'.IsStronglyCartesian g φ := by
   have : p'.IsHomLift g φ := isHomLift_of_comp_forget' U p' g φ hp.toIsHomLift
-  refine @IsStronglyCartesian.mk _ _ _ _ _ _ _ _ _ _ _ ‹_› ?_
+  refine @Functor.IsStronglyCartesian.mk _ _ _ _ _ _ _ _ _ _ _ ‹_› ?_
   intro a' g' φ' hφ'
   obtain rfl : R = p'.obj a := domain_eq_of_comp_forget U p' g φ hp.toIsHomLift
   have : (p' ⋙ Over.forget U).IsHomLift ((Over.forget U).map (g' ≫ g)) φ' :=
     isHomLift_comp_forget_of_isHomLift U p' (g' ≫ g) φ' hφ'
   obtain ⟨χ, ⟨hχ_lift, hχ_comp⟩, hχ_uniq⟩ :=
-    IsStronglyCartesian.universal_property
+    Functor.IsStronglyCartesian.universal_property
       (p := p' ⋙ Over.forget U) (f := (Over.forget U).map g) (φ := φ)
       (g := (Over.forget U).map g') (f' := (Over.forget U).map (g' ≫ g)) (by simp) φ'
   refine ⟨χ, ⟨isHomLift_of_comp_forget' U p' g' χ hχ_lift, hχ_comp⟩, ?_⟩
@@ -95,13 +97,14 @@ theorem IsFibered.of_comp_over (p : S ⥤ C)
     [p.IsFibered] (h : p' ⋙ Over.forget U = p) :
     p'.IsFibered := by
   subst h
-  apply IsFibered.of_exists_isStronglyCartesian
+  apply Functor.IsFibered.of_exists_isStronglyCartesian
   intro a R g
   obtain ⟨b, φ, hpc⟩ :=
-    IsPreFibered.exists_isCartesian' (p := p' ⋙ Over.forget U)
+    Functor.IsPreFibered.exists_isCartesian' (p := p' ⋙ Over.forget U)
       ((Over.forget U).map g)
   have : (p' ⋙ Over.forget U).IsCartesian ((Over.forget U).map g) φ := hpc
   exact ⟨b, φ, isStronglyCartesian_of_comp_forget' U p' g φ
-    (IsFibered.isStronglyCartesian_of_isCartesian _ _ _)⟩
+    (Functor.IsFibered.isStronglyCartesian_of_isCartesian _ _ _)⟩
 
 end CategoryTheory.Functor
+end Stacks

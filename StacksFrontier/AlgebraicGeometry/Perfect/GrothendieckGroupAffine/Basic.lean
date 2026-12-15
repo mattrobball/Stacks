@@ -99,7 +99,7 @@ field by field. The primed side of the name is the root-level one. -/
 theorem isCoherent_iff_isCoherent' {X : Type u} [TopologicalSpace X]
     {R : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{u}}
     (M : SheafOfModules.{u} R) :
-    Stacks.SheafOfModules.IsCoherent M ↔ _root_.SheafOfModules.IsCoherent M :=
+    Stacks.SheafOfModules.IsCoherent M ↔ Root.SheafOfModules.IsCoherent M :=
   ⟨fun h => ⟨h.isFiniteType, h.kernel_isFiniteType⟩,
     fun h => ⟨h.isFiniteType, h.kernel_isFiniteType⟩⟩
 
@@ -127,7 +127,7 @@ def coherentModulesEquivCoherentQuasicoherent (R : Type u) [CommRing R] :
     fun F => Stacks.SheafOfModules.IsCoherent F.obj
   let F₁ : ObjectProperty.FullSubcategory C ⥤ ObjectProperty.FullSubcategory Cq :=
     Cq.lift (Q.lift C.ι (fun F => by
-      have : _root_.SheafOfModules.IsCoherent F.obj :=
+      have : Root.SheafOfModules.IsCoherent F.obj :=
         (isCoherent_iff_isCoherent' F.obj).mp F.property
       exact isQuasicoherent_of_isCoherent F.obj))
       (fun F => F.property)
@@ -343,7 +343,7 @@ theorem affineCoherentKZeroEquiv_mk (R : Type u) [CommRing R] [IsNoetherianRing 
     (tilde_isCoherent_iff R (ModuleCat.of (CommRingCat.of R) M.carrier)).mpr M.finite
   let qF : AffineQuasicoherentModules R :=
     ⟨F.obj, by
-      have : _root_.SheafOfModules.IsCoherent F.obj :=
+      have : Root.SheafOfModules.IsCoherent F.obj :=
         (isCoherent_iff_isCoherent' F.obj).mp F.property
       exact isQuasicoherent_of_isCoherent F.obj⟩
   let qM : AffineQuasicoherentModules R :=

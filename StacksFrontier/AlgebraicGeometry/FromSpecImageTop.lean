@@ -16,17 +16,20 @@ whole of `Spec Γ(X, U)` is `U`.
   `Spec Γ(X, U)` under `fromSpec` is `U`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry.IsAffineOpen
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.IsAffineOpen
 
 /-- The image of the whole of `Spec Γ(X, U)` under `fromSpec` is the affine open `U`. -/
-public theorem fromSpec_image_top {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U) :
-    hU.fromSpec ''ᵁ (⊤ : (Spec Γ(X, U)).Opens) = U :=
-  (Scheme.Hom.image_top_eq_opensRange _).trans hU.opensRange_fromSpec
+public theorem fromSpec_image_top {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
+    hU.fromSpec ''ᵁ (⊤ : (AlgebraicGeometry.Spec Γ(X, U)).Opens) = U :=
+  (AlgebraicGeometry.Scheme.Hom.image_top_eq_opensRange _).trans hU.opensRange_fromSpec
 
 end AlgebraicGeometry.IsAffineOpen
 
 end
+end Stacks

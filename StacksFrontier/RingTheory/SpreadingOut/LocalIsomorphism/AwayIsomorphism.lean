@@ -586,7 +586,7 @@ and let `q ⊆ S`, `q' ⊆ S'` be primes. If the local rings `S_q` and `S'_{q'}`
 `R`-algebras, then there are `g ∈ S`, `g ∉ q` and `g' ∈ S'`, `g' ∉ q'` such that `S_g` and
 `S'_{g'}` are isomorphic as `R`-algebras. The isomorphism can be chosen compatible with the given
 one, see `exists_algEquiv_localizationAway_awayLift_eq_of_algEquiv_atPrime`. -/
-public theorem exists_algEquiv_localizationAway_of_algEquiv_atPrime {R : Type u} [CommRing R]
+public theorem _root_.Stacks.Algebra.FinitePresentation.exists_algEquiv_localizationAway_of_algEquiv_atPrime {R : Type u} [CommRing R]
     {S : Type v} [CommRing S] [Algebra R S] [Algebra.FinitePresentation R S] {S' : Type v'}
     [CommRing S'] [Algebra R S'] [Algebra.FinitePresentation R S'] (q : Ideal S) [q.IsPrime]
     (q' : Ideal S') [q'.IsPrime] (Sq : Type w) [CommRing Sq] [Algebra S Sq]
@@ -607,7 +607,7 @@ the composite `R → S → Sq`), and `S_g`, `S'_{g'}` are the models `Localizati
 `Localization.Away g'`, which by uniqueness of localizations costs no generality. Besides the
 isomorphism `S_g ≅ S'_{g'}` of the statement, the theorem records that it is compatible with the
 given isomorphism `S_q ≅ S'_{q'}`, which the proof in the source produces."]
-public theorem exists_algEquiv_localizationAway_awayLift_eq_of_algEquiv_atPrime {R : Type u}
+public theorem _root_.Stacks.Algebra.FinitePresentation.exists_algEquiv_localizationAway_awayLift_eq_of_algEquiv_atPrime {R : Type u}
     [CommRing R] {S : Type v} [CommRing S] [Algebra R S] [Algebra.FinitePresentation R S]
     {S' : Type v'} [CommRing S'] [Algebra R S'] [Algebra.FinitePresentation R S'] (q : Ideal S)
     [q.IsPrime] (q' : Ideal S') [q'.IsPrime] (Sq : Type w) [CommRing Sq] [Algebra S Sq]

@@ -87,11 +87,11 @@ universe constraint with no solution.
 * [Stacks Project, Tag 071X](https://stacks.math.columbia.edu/tag/071X)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public section
 
@@ -161,8 +161,8 @@ universe u
 
 section Slices
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (X : AlgebraicSpaces B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
 
 /-- **The kernel clause of Stacks 03M1 on a slice of the small étale site of an algebraic
 space**, with no hypothesis: on the localization of the small étale site of `X` at a chart `U`,
@@ -173,21 +173,21 @@ same structure sheaf, by Stacks 04M0; there the clause is
 `AlgebraicGeometry.Space.isClosedUnderKernels`, one universe above the universe of the schemes,
 and it descends to the universe of the schemes because limits of sheaves of modules are
 computed on sections. -/
-theorem isClosedUnderKernels_over (U : SmallEtale B S hS X.obj) :
-    (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-      ((structureRingSheaf B S hS X).over U)).IsClosedUnderKernels := by
-  have hchart : (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-      (chartStructureRingSheaf B S hS X U)).IsClosedUnderKernels :=
-    SheafOfModules.isClosedUnderKernels_isQuasicoherentOnSite_of_ulift.{u + 1, u, u, u}
-      (isClosedUnderKernels.{u, u} B S hS (chartSpace B S hS X U).obj
-        (chartSpace B S hS X U).property)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isClosedUnderKernels_over (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+      ((Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).over U)).IsClosedUnderKernels := by
+  have hchart : (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+      (Stacks.AlgebraicGeometry.Space.chartStructureRingSheaf B S hS X U)).IsClosedUnderKernels :=
+    Stacks.SheafOfModules.isClosedUnderKernels_isQuasicoherentOnSite_of_ulift.{u + 1, u, u, u}
+      (Stacks.AlgebraicGeometry.Space.isClosedUnderKernels.{u, u} B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X U).obj
+        (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X U).property)
   exact @Stacks.SheafOfModules.isClosedUnderKernels_of_reindex _ _ _ _ _ _
-    (SmallEtale.chartLocalizationEquivalence B S hS X.obj U)
-    (isContinuous_chartLocalization_chartSpace B S hS X U)
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.chartLocalizationEquivalence B S hS X.obj U)
+    (Stacks.AlgebraicGeometry.Space.isContinuous_chartLocalization_chartSpace B S hS X U)
     (@Functor.IsDenseSubsite.instIsContinuous _ _ _ _ _ _ _
-      (isDenseSubsite_chartLocalizationEquivalence_inverse B S hS X U))
-    ((structureRingSheaf B S hS X).over U)
-    (isDenseSubsite_chartLocalizationEquivalence_inverse B S hS X U) hchart
+      (Stacks.AlgebraicGeometry.Space.isDenseSubsite_chartLocalizationEquivalence_inverse B S hS X U))
+    ((Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).over U)
+    (Stacks.AlgebraicGeometry.Space.isDenseSubsite_chartLocalizationEquivalence_inverse B S hS X U) hchart
 
 /-- **The cokernel clause of Stacks 03M1 on a slice of the small étale site of an algebraic
 space**, with no hypothesis: on the localization of the small étale site of `X` at a chart `U`,
@@ -197,20 +197,20 @@ The slice at `U` is the small étale site of the algebraic space represented by 
 same structure sheaf, by Stacks 04M0; there the clause is
 `AlgebraicGeometry.Space.isClosedUnderCokernels_quasicoherentSheaves`, already at the universe
 of the schemes. -/
-theorem isClosedUnderCokernels_over (U : SmallEtale B S hS X.obj) :
-    (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-      ((structureRingSheaf B S hS X).over U)).IsClosedUnderCokernels := by
-  have hchart : (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-      (chartStructureRingSheaf B S hS X U)).IsClosedUnderCokernels :=
-    isClosedUnderCokernels_quasicoherentSheaves B S hS (chartSpace B S hS X U).obj
-      (chartSpace B S hS X U).property
+theorem _root_.Stacks.AlgebraicGeometry.Space.isClosedUnderCokernels_over (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+      ((Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).over U)).IsClosedUnderCokernels := by
+  have hchart : (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+      (Stacks.AlgebraicGeometry.Space.chartStructureRingSheaf B S hS X U)).IsClosedUnderCokernels :=
+    Stacks.AlgebraicGeometry.Space.isClosedUnderCokernels_quasicoherentSheaves B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X U).obj
+      (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X U).property
   exact @Stacks.SheafOfModules.isClosedUnderCokernels_of_reindex _ _ _ _ _ _
-    (SmallEtale.chartLocalizationEquivalence B S hS X.obj U)
-    (isContinuous_chartLocalization_chartSpace B S hS X U)
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.chartLocalizationEquivalence B S hS X.obj U)
+    (Stacks.AlgebraicGeometry.Space.isContinuous_chartLocalization_chartSpace B S hS X U)
     (@Functor.IsDenseSubsite.instIsContinuous _ _ _ _ _ _ _
-      (isDenseSubsite_chartLocalizationEquivalence_inverse B S hS X U))
-    ((structureRingSheaf B S hS X).over U)
-    (isDenseSubsite_chartLocalizationEquivalence_inverse B S hS X U) hchart
+      (Stacks.AlgebraicGeometry.Space.isDenseSubsite_chartLocalizationEquivalence_inverse B S hS X U))
+    ((Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).over U)
+    (Stacks.AlgebraicGeometry.Space.isDenseSubsite_chartLocalizationEquivalence_inverse B S hS X U) hchart
 
 end Slices
 
@@ -218,8 +218,8 @@ section PseudoCoherent
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F)
 
 /-- The `𝒪_F`-modules with sections in the universe of the schemes form an abelian category.
 
@@ -231,12 +231,12 @@ with the module universe left as the join of the universes of the site, the ring
 that join is never the universe `u` of the schemes, and a search reaching it first ends in a
 universe constraint with no solution rather than in a failure it can recover from. -/
 @[instance_reducible]
-noncomputable def modules_abelian :
-    Abelian (Modules.{u, u} B S hS F hF) :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.modules_abelian :
+    Abelian (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF) :=
   SheafOfModules.instAbelian
-    ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))
+    ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O))
 
-attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance 10000] Stacks.AlgebraicGeometry.Space.modules_abelian
 
 /-- **Stacks 08JL, first assertion.**  Let `S` be a scheme, let `F` be an algebraic space over
 `S` and let `E` be an object of `D(𝒪_F)`.  If `E` is `n`-pseudo-coherent, then `Hⁱ(E)` is a
@@ -250,22 +250,22 @@ its two closure hypotheses discharged by
 `AlgebraicGeometry.Space.isClosedUnderKernels_over` and
 `AlgebraicGeometry.Space.isClosedUnderCokernels_over`. -/
 @[stacks 08JL "cohomology above the approximation degree"]
-theorem isQuasicoherentOnSite_homology_of_isPseudoCoherentFrom_unconditional
-    (E : DerivedCategory (Modules.{u, u} B S hS F hF)) (n i : ℤ)
-    (hE : (smallEtaleRingedSite B S hS F hF).IsPseudoCoherentFrom E n) (hi : n < i) :
-    ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS F hF) i).obj E).IsQuasicoherentOnSite := by
-  have hker : ∀ V : (smallEtaleRingedSite B S hS F hF).C,
-      (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+theorem _root_.Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_homology_of_isPseudoCoherentFrom_unconditional
+    (E : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF)) (n i : ℤ)
+    (hE : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).IsPseudoCoherentFrom E n) (hi : n < i) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF) i).obj E)) := by
+  have hker : ∀ V : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C,
+      (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
         (((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS F hF).O)).over V)).IsClosedUnderKernels :=
-    fun V => isClosedUnderKernels_over B S hS ⟨F, hF⟩ V
-  have hcok : ∀ V : (smallEtaleRingedSite B S hS F hF).C,
-      (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over V)).IsClosedUnderKernels :=
+    fun V => Stacks.AlgebraicGeometry.Space.isClosedUnderKernels_over B S hS ⟨F, hF⟩ V
+  have hcok : ∀ V : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C,
+      (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
         (((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS F hF).O)).over V)).IsClosedUnderCokernels :=
-    fun V => isClosedUnderCokernels_over B S hS ⟨F, hF⟩ V
-  exact isQuasicoherentOnSite_homology_of_isPseudoCoherentFrom B S hS F hF E n i hE hi
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over V)).IsClosedUnderCokernels :=
+    fun V => Stacks.AlgebraicGeometry.Space.isClosedUnderCokernels_over B S hS ⟨F, hF⟩ V
+  exact Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_homology_of_isPseudoCoherentFrom B S hS F hF E n i hE hi
 
 /-- **Stacks 08JL, second assertion.**  Let `S` be a scheme, let `F` be an algebraic space over
 `S` and let `E` be an object of `D(𝒪_F)`.  If `E` is pseudo-coherent, then `E` lies in
@@ -279,15 +279,15 @@ first assertion of the tag is
 Apply the first assertion in degree `i` using a strictly perfect approximation from degree
 `i - 1`. -/
 @[stacks 08JL "pseudo-coherent objects lie in the quasi-coherent derived category"]
-theorem derivedCategoryB_of_isPseudoCoherent_unconditional
-    (E : DerivedCategory (Modules.{u, u} B S hS F hF))
-    (hE : (smallEtaleRingedSite B S hS F hF).IsPseudoCoherent E) :
-    DerivedCategoryB.derivedCategoryB
-      (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-        ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))) E := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.derivedCategoryB_of_isPseudoCoherent_unconditional
+    (E : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF))
+    (hE : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).IsPseudoCoherent E) :
+    Stacks.DerivedCategoryB.derivedCategoryB
+      (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+        ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O))) E := by
   obtain ⟨K, hK, ⟨e⟩⟩ := hE
   intro i
-  exact isQuasicoherentOnSite_homology_of_isPseudoCoherentFrom_unconditional B S hS F hF E
+  exact Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_homology_of_isPseudoCoherentFrom_unconditional B S hS F hF E
     (i - 1) i ⟨K, hK (i - 1), ⟨e⟩⟩ (by omega)
 
 end PseudoCoherent

@@ -67,7 +67,7 @@ abbrev cechFaceProjection {X Y : Scheme.{u}} (f : X ⟶ Y)
 theorem cechFaceProjection_comp {X Y : Scheme.{u}} (f : X ⟶ Y)
     (n : ℕ) (i : Fin (n + 2)) :
     cechFaceProjection f n i ≫ cechProjection f n = cechProjection f (n + 1) := by
-  have : (Arrow.mk f).HasCechPullbacks := ⟨fun _ => inferInstance⟩
-  exact Arrow.cechNerve_map_base (Arrow.mk f) (SimplexCategory.δ i).op
+  have : (CategoryTheory.Arrow.HasCechPullbacks (Arrow.mk f)) := ⟨fun _ => inferInstance⟩
+  exact CategoryTheory.Arrow.cechNerve_map_base (Arrow.mk f) (SimplexCategory.δ i).op
 
 end Stacks.EtaleCohomology

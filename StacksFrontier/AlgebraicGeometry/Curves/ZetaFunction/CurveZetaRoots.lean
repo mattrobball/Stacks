@@ -46,7 +46,7 @@ universe u
 namespace Stacks.Zeta
 
 variable {Ω : Type u} [Field Ω] [IsAlgClosed Ω] (p : ℕ) [hp : Fact p.Prime] [CharP Ω p]
-  {C : Scheme.{u}} (g : C ⟶ Spec (.of Ω)) [IsProper g] [Smooth g] [IsCurve Ω g]
+  {C : Scheme.{u}} (g : C ⟶ Spec (.of Ω)) [IsProper g] [Smooth g] [AlgebraicGeometry.IsCurve Ω g]
 
 /-- The closed points of `C` fixed by `Ψ ^ m` correspond to the points of `ClosedPoint C` fixed by
 `σ ^ m`. -/
@@ -61,18 +61,18 @@ theorem natCard_setOf_iterate_closedPointPerm (Ψ : C ≅ C) (m : ℕ) :
       left_inv := fun y => rfl
       right_inv := fun x => rfl }
 
-omit [IsAlgClosed Ω] [IsProper g] [Smooth g] [IsCurve Ω g] in
+omit [IsAlgClosed Ω] [IsProper g] [Smooth g] [AlgebraicGeometry.IsCurve Ω g] in
 /-- **A twisted Frobenius is semilinear.** If `φ` is an endomorphism of `C` over `Ω` and
 `Ψ ≫ φ = F ^ f`, `F` the absolute Frobenius of `C`, then `Ψ` is `p ^ f`-semilinear:
 `Ψ ≫ g = g ≫ Spec (c ↦ c ^ p ^ f)`. -/
 theorem hom_comp_eq_of_hom_comp_eq_absoluteFrobeniusPow (φ : C ⟶ C) (w : φ ≫ g = g)
     (hC : Stacks.Frobenius.IsInCharacteristic C p) (f : ℕ) (Ψ : C ≅ C)
-    (hΨ : Ψ.hom ≫ φ = absoluteFrobeniusPow C p hC f) :
+    (hΨ : Ψ.hom ≫ φ = AlgebraicGeometry.absoluteFrobeniusPow C p hC f) :
     Ψ.hom ≫ g = g ≫ Spec.map (CommRingCat.ofHom (iterateFrobenius Ω p f)) := by
   have hS : Stacks.Frobenius.IsInCharacteristic (Spec (.of Ω)) p :=
-    isInCharacteristic_spec Ω p (CharP.cast_eq_zero Ω p)
-  rw [specMap_eq_absoluteFrobeniusPow (iterateFrobenius Ω p f) p f hS (fun a => rfl),
-    ← absoluteFrobeniusPow_naturality g p hC hS f, ← hΨ, Category.assoc, w]
+    AlgebraicGeometry.isInCharacteristic_spec Ω p (CharP.cast_eq_zero Ω p)
+  rw [AlgebraicGeometry.specMap_eq_absoluteFrobeniusPow (iterateFrobenius Ω p f) p f hS (fun a => rfl),
+    ← AlgebraicGeometry.absoluteFrobeniusPow_naturality g p hC hS f, ← hΨ, Category.assoc, w]
 
 variable (f : ℕ) (hf : 0 < f) (Ψ : C ≅ C)
   (hΨ : Ψ.hom ≫ g = g ≫ Spec.map (CommRingCat.ofHom (iterateFrobenius Ω p f)))
@@ -90,7 +90,7 @@ theorem exists_zeta_roots_of_isCurve
     (∀ m, 0 < m → Finite {c : Stacks.Picard.ofScheme C //
       Stacks.Picard.picardDegree g (topologicalKrullDim_le_one g) c = 0 ∧
       (Stacks.Picard.schemePullbackClassHom Ψ.hom)^[m] c = c}) ∧
-    ∃ (r : ℕ) (α : Fin r → AlgebraicClosure ℚ), r ≤ 2 * genus g ∧ (∀ i, IsIntegral ℤ (α i)) ∧
+    ∃ (r : ℕ) (α : Fin r → AlgebraicClosure ℚ), r ≤ 2 * AlgebraicGeometry.genus g ∧ (∀ i, _root_.IsIntegral ℤ (α i)) ∧
       ∀ m, 0 < m →
         (Nat.card {x : C | IsClosed ({x} : Set C) ∧ Ψ.hom.base^[m] x = x} :
             AlgebraicClosure ℚ) =
@@ -99,9 +99,9 @@ theorem exists_zeta_roots_of_isCurve
             Stacks.Picard.picardDegree g (topologicalKrullDim_le_one g) c = 0 ∧
             (Stacks.Picard.schemePullbackClassHom Ψ.hom)^[m] c = c} : AlgebraicClosure ℚ) =
           ∏ i, (1 - α i ^ m) ∧
-        ((p ^ f : ℕ) : AlgebraicClosure ℚ) ^ (m * (2 * genus g - r)) *
+        ((p ^ f : ℕ) : AlgebraicClosure ℚ) ^ (m * (2 * AlgebraicGeometry.genus g - r)) *
             ∏ i, (((p ^ f : ℕ) : AlgebraicClosure ℚ) ^ m - α i ^ m) =
-          ((p ^ f : ℕ) : AlgebraicClosure ℚ) ^ (m * genus g) *
+          ((p ^ f : ℕ) : AlgebraicClosure ℚ) ^ (m * AlgebraicGeometry.genus g) *
             (Nat.card {c : Stacks.Picard.ofScheme C //
               Stacks.Picard.picardDegree g (topologicalKrullDim_le_one g) c = 0 ∧
               (Stacks.Picard.schemePullbackClassHom Ψ.hom)^[m] c = c} : AlgebraicClosure ℚ) := by
@@ -128,10 +128,10 @@ theorem exists_zeta_roots_of_isCurve
   have key : ∀ m, 0 < m →
       Finite {c : Stacks.Picard.ofScheme C // deg c = 0 ∧ P^[m] c = c} ∧
       ∃ δ : ℕ, 0 < δ ∧ ∀ d : ℕ, (¬ δ ∣ d → invariantCount (σ ^ m) d = 0) ∧
-        (δ ∣ d → 2 * genus g ≤ d + 1 →
+        (δ ∣ d → 2 * AlgebraicGeometry.genus g ≤ d + 1 →
           (((p ^ f : ℕ) : ℤ) ^ m - 1) * invariantCount (σ ^ m) d =
             Nat.card {c : Stacks.Picard.ofScheme C // deg c = 0 ∧ P^[m] c = c} *
-              ((((p ^ f : ℕ) : ℤ) ^ m) ^ (d + 1 - genus g) - 1)) := by
+              ((((p ^ f : ℕ) : ℤ) ^ m) ^ (d + 1 - AlgebraicGeometry.genus g) - 1)) := by
     intro m hm
     have hper := exists_iterate_closedPointPerm_eq g p (f * m) (Ψm m) (hΨm m) halg ⟨x₀, hx₀⟩
     obtain ⟨hfin, δ, hδ, hR⟩ := exists_period_invariantCount g p (f * m) (Nat.mul_pos hf hm)
@@ -155,7 +155,7 @@ theorem exists_zeta_roots_of_isCurve
   refine ⟨hfinNC, hfinH, ?_⟩
   have hq2 : 2 ≤ p ^ f := Nat.one_lt_pow hf.ne' hp.out.one_lt
   set δ' : ℕ → ℕ := fun m => if hm : 0 < m then δ m hm else 1
-  have := exists_zeta_roots (p ^ f) hq2 (genus g)
+  have := exists_zeta_roots (p ^ f) hq2 (AlgebraicGeometry.genus g)
     (fun m => Nat.card {x : C | IsClosed ({x} : Set C) ∧ Ψ.hom.base^[m] x = x}) δ'
     (fun m => Nat.card {c : Stacks.Picard.ofScheme C // deg c = 0 ∧ P^[m] c = c})
     (fun m d => invariantCount (σ ^ m) d)
@@ -184,12 +184,12 @@ conclusion of `Stacks.Zeta.exists_zeta_roots_of_isCurve` holds for `Ψ` and `q =
 theorem exists_zeta_roots_of_twistedFrobenius
     (halg : letI := ZMod.algebra Ω p; Algebra.IsAlgebraic (ZMod p) Ω) (φ : C ⟶ C)
     (w : φ ≫ g = g) (hC : Stacks.Frobenius.IsInCharacteristic C p) (Ψ : C ≅ C)
-    (hΨ : Ψ.hom ≫ φ = absoluteFrobeniusPow C p hC f) :
+    (hΨ : Ψ.hom ≫ φ = AlgebraicGeometry.absoluteFrobeniusPow C p hC f) :
     (∀ m, 0 < m → {x : C | IsClosed ({x} : Set C) ∧ Ψ.hom.base^[m] x = x}.Finite) ∧
     (∀ m, 0 < m → Finite {c : Stacks.Picard.ofScheme C //
       Stacks.Picard.picardDegree g (topologicalKrullDim_le_one g) c = 0 ∧
       (Stacks.Picard.schemePullbackClassHom Ψ.hom)^[m] c = c}) ∧
-    ∃ (r : ℕ) (α : Fin r → AlgebraicClosure ℚ), r ≤ 2 * genus g ∧ (∀ i, IsIntegral ℤ (α i)) ∧
+    ∃ (r : ℕ) (α : Fin r → AlgebraicClosure ℚ), r ≤ 2 * AlgebraicGeometry.genus g ∧ (∀ i, _root_.IsIntegral ℤ (α i)) ∧
       ∀ m, 0 < m →
         (Nat.card {x : C | IsClosed ({x} : Set C) ∧ Ψ.hom.base^[m] x = x} :
             AlgebraicClosure ℚ) =
@@ -198,9 +198,9 @@ theorem exists_zeta_roots_of_twistedFrobenius
             Stacks.Picard.picardDegree g (topologicalKrullDim_le_one g) c = 0 ∧
             (Stacks.Picard.schemePullbackClassHom Ψ.hom)^[m] c = c} : AlgebraicClosure ℚ) =
           ∏ i, (1 - α i ^ m) ∧
-        ((p ^ f : ℕ) : AlgebraicClosure ℚ) ^ (m * (2 * genus g - r)) *
+        ((p ^ f : ℕ) : AlgebraicClosure ℚ) ^ (m * (2 * AlgebraicGeometry.genus g - r)) *
             ∏ i, (((p ^ f : ℕ) : AlgebraicClosure ℚ) ^ m - α i ^ m) =
-          ((p ^ f : ℕ) : AlgebraicClosure ℚ) ^ (m * genus g) *
+          ((p ^ f : ℕ) : AlgebraicClosure ℚ) ^ (m * AlgebraicGeometry.genus g) *
             (Nat.card {c : Stacks.Picard.ofScheme C //
               Stacks.Picard.picardDegree g (topologicalKrullDim_le_one g) c = 0 ∧
               (Stacks.Picard.schemePullbackClassHom Ψ.hom)^[m] c = c} : AlgebraicClosure ℚ) :=

@@ -40,9 +40,10 @@ differentials `Ω_{T/S}` is a sheaf for the Zariski topology on `CategoryTheory.
 * [Stacks Project, Tag 03O2](https://stacks.math.columbia.edu/tag/03O2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite TopologicalSpace
 open Scheme.Modules
 open Stacks.Sites
 
@@ -332,3 +333,4 @@ theorem relativeDifferentialsPresheaf_isSheaf_zariski (S : Scheme.{u}) :
 end AlgebraicGeometry
 
 end
+end Stacks

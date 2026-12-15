@@ -53,13 +53,15 @@ maps into it (**Stacks 050B**).
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A residual space at a point of a decent or locally Noetherian algebraic space through which
 every reduced algebraic space over the point factors (Stacks 0H1T, Stacks 0H1S).** Let `F` be an
@@ -73,11 +75,11 @@ residual space (**Stacks 06QZ**), and the factorization is **Stacks 0H1S**. -/
 theorem exists_isResidualSpaceAt_forall_factorization
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F) (x : points B S hS F)
     (hcase : IsDecentSpace B S hS F ∨
-      HasEtaleLocalProperty B S hS F (fun T : Scheme.{u} => IsLocallyNoetherian T)) :
+      HasEtaleLocalProperty B S hS F (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)) :
     ∃ (Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (i : Z ⟶ F), IsResidualSpaceAt B S hS F x i ∧
       ∀ (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_hY : IsAlgebraicSpace B S hS Y) (f : Y ⟶ F),
         Set.range (pointsMap B S hS Y f) ⊆ {x} →
-        HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsReduced T) →
+        HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) →
         ∃ g : Y ⟶ Z, g ≫ i = f := by
   rcases hcase with hdec | hN
   · obtain ⟨p, hpx, hmono, hqc⟩ := hdec x
@@ -92,18 +94,19 @@ theorem exists_isResidualSpaceAt_forall_factorization
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The algebraic stack of a locally Noetherian algebraic space is locally Noetherian.** Its
 identity 1-morphism is a smooth surjective algebraic-space atlas whose source has the étale-local
 property, which is the algebraic-space form of the criterion of **Stacks 04YF**. -/
 theorem isLocallyNoetherianStack_algebraicSpaceStack
     (Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hZ : IsAlgebraicSpace B S hS Z)
-    (h : Space.HasEtaleLocalProperty B S hS Z (fun T : Scheme.{u} => IsLocallyNoetherian T)) :
+    (h : Space.HasEtaleLocalProperty B S hS Z (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)) :
     IsLocallyNoetherianStack B S hS (algebraicSpaceStack.{u, w} B S hS Z hZ) := by
-  have : ObjectProperty.IsLocal (fun T : Scheme.{u} => IsLocallyNoetherian T)
-      (Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u})) :=
+  have : ObjectProperty.IsLocal (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)
+      (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
     ObjectProperty.IsLocal.of_le Scheme.smoothPrecoverage_le_fppfPrecoverage
   exact (exists_scheme_atlas_iff_exists_space_atlas B S hS _ _).2
     ⟨Z, hZ, 𝟙 _, isSurjective_id B S hS _, AlgebraicStacks.isSmooth_id B S hS _, h⟩
@@ -145,7 +148,7 @@ on points of the representing algebraic space. -/
 theorem range_pointsMap_representingMap_subset_singleton {𝒴 𝒱 : AlgebraicStacks.{u, w} B S hS}
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eF : StacksRepresentableCFG.EquivalenceOver 𝒱.val.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (U : BigFppfOver B S hS) (b : schemeStack.{u, w} B S hS U ⟶ 𝒴) (f : 𝒴 ⟶ 𝒱)
     (x : Space.points B S hS F) (v : AlgebraicStacks.points B S hS 𝒱)
     (hx : spacePointMap B S hS F 𝒱.val (representingEquivalence B S hS F 𝒱.val eF).functor x = v)
@@ -211,14 +214,14 @@ descends. -/
 theorem exists_lift_of_isMonomorphism_of_forall_factorization
     {𝒴 𝒦 𝒱 : AlgebraicStacks.{u, w} B S hS} (Z F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eZ : StacksRepresentableCFG.EquivalenceOver 𝒦.val.val.p
-      (presheafOfCategories (Z ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (Z ⋙ typeToCat)).p)
     (eF : StacksRepresentableCFG.EquivalenceOver 𝒱.val.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (i : Z ⟶ F) (a : 𝒦 ⟶ 𝒱) (ha : AlgebraicStacks.IsMonomorphism B S hS a)
     (ha' : representingMap B S hS 𝒦.val 𝒱.val Z F eZ eF a.hom = i) (x : Space.points B S hS F)
     (hfac : ∀ (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_hY : IsAlgebraicSpace B S hS Y)
       (f : Y ⟶ F), Set.range (Space.pointsMap B S hS Y f) ⊆ {x} →
-        Space.HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsReduced T) →
+        Space.HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) →
         ∃ g : Y ⟶ Z, g ≫ i = f)
     (v : AlgebraicStacks.points B S hS 𝒱)
     (hx : spacePointMap B S hS F 𝒱.val (representingEquivalence B S hS F 𝒱.val eF).functor x = v)
@@ -229,7 +232,7 @@ theorem exists_lift_of_isMonomorphism_of_forall_factorization
   obtain ⟨g', hg'⟩ := hfac (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U) _
     (range_pointsMap_representingMap_subset_singleton B S hS F eF U b f x v hx hf)
     ((Space.exists_atlas_iff_of_representable B S hS (yoneda.obj U)
-      (fun T : Scheme.{u} => IsReduced T) U (Iso.refl _)).mpr hUred)
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) U (Iso.refl _)).mpr hUred)
   obtain ⟨c', hc'⟩ := exists_oneMorphism_representingMap_eq' B S hS
     (schemeStack.{u, w} B S hS U).val 𝒦.val (yoneda.obj U) Z (representedChart B S hS U) eZ g'
   let c : schemeStack.{u, w} B S hS U ⟶ 𝒦 := Bicategory.InducedBicategory.mkHom c'
@@ -265,9 +268,9 @@ theorem exists_cover_factorization_of_isGerbeOver
     (hπ : AlgebraicStacks.IsGerbeOver B S hS π)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (eF : StacksRepresentableCFG.EquivalenceOver 𝒱.val.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (hcase : Space.IsDecentSpace B S hS F ∨
-      Space.HasEtaleLocalProperty B S hS F (fun T : Scheme.{u} => IsLocallyNoetherian T))
+      Space.HasEtaleLocalProperty B S hS F (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (u : AlgebraicStacks.points B S hS 𝒰) (g : 𝒴 ⟶ 𝒰)
     (hg : ∀ y, AlgebraicStacks.pointsMap B S hS g y = u) (hred : IsReducedStack B S hS 𝒴) :
     ∃ (𝒲 : AlgebraicStacks.{u, w} B S hS) (h : 𝒲 ⟶ 𝒰),
@@ -284,7 +287,7 @@ theorem exists_cover_factorization_of_isGerbeOver
   -- The algebraic stack of `Z` and the monomorphism `a` inducing `i`.
   set 𝒦 : AlgebraicStacks.{u, w} B S hS := algebraicSpaceStack.{u, w} B S hS Z hZ
   let eZ : StacksRepresentableCFG.EquivalenceOver 𝒦.val.val.p
-    (presheafOfCategories (Z ⋙ typeToCat)).p := StacksRepresentableCFG.EquivalenceOver.refl _
+    (CategoryTheory.presheafOfCategories (Z ⋙ typeToCat)).p := StacksRepresentableCFG.EquivalenceOver.refl _
   obtain ⟨a', ha'⟩ := exists_oneMorphism_representingMap_eq' B S hS 𝒦.val 𝒱.val Z F eZ eF i
   let a : 𝒦 ⟶ 𝒱 := Bicategory.InducedBicategory.mkHom a'
   have ha : AlgebraicStacks.IsMonomorphism B S hS a :=
@@ -302,9 +305,9 @@ theorem exists_cover_factorization_of_isGerbeOver
     (fun y => by rw [AlgebraicStacks.pointsMap_comp, Function.comp_apply, hg]) hred
   -- The lift of `g` to the base change `𝒰 ×_𝒱 𝒦`.
   set P := twoFibreProductSquareAlgebraicStacks B S hS π a with hPdef
-  have hP : Bicategory.IsTwoFibreProduct P :=
+  have hP : CategoryTheory.Bicategory.IsTwoFibreProduct P :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS π a
-  let L := Bicategory.twoFibreProductPreHom hP
+  let L := CategoryTheory.Bicategory.twoFibreProductPreHom hP
     { pt := 𝒴, fst := g, snd := g₁, iso := η₁.symm }
   -- The base change is a gerbe over `𝒦`: one point, over `u`, and locally Noetherian.
   have hsnd : AlgebraicStacks.IsGerbeOver B S hS P.snd :=
@@ -324,3 +327,4 @@ theorem exists_cover_factorization_of_isGerbeOver
   · exact (Bicategory.associator l j P.fst).symm ≪≫ eqToIso (by rw [hl]) ≪≫ L.isoFst.symm
 
 end AlgebraicGeometry.Stack
+end Stacks

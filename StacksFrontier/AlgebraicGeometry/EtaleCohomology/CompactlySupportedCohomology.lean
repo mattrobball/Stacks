@@ -65,7 +65,7 @@ namespace Stacks.EtaleCohomology
 attached to a compactification `j : X ⟶ Xbar` of `X` over `Y`, on bounded below derived
 categories of sheaves of `Λ`-modules for the small étale topologies. -/
 abbrev derivedLowerShriek {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (j : CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ] :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ] :
     DerivedCategory.Plus (EtaleModules.{u, r} Λ X) ⥤
       DerivedCategory.Plus (EtaleModules.{u, r} Λ Y) :=
   etaleModuleDerivedExtensionByZero.{u, r} Λ j.immersion ⋙
@@ -99,7 +99,7 @@ variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 `RΓ_c(X, K) = RΓ(Spec k, Rf_! K)` of a bounded below complex of sheaves of `Λ`-modules on the
 small étale site of a separated finite type `k`-scheme `X`, through a compactification `j`. -/
 @[stacks 0GJZ "RΓ_c(X, K) = RΓ(Spec k, Rf_! K)", sga "7 XXII 3.4"]
-abbrev compactlySupportedCohomology (j : CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ] :
+abbrev compactlySupportedCohomology (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ] :
     DerivedCategory.Plus (EtaleModules.{u, r} Λ X) ⥤
       DerivedCategory.Plus (ModuleCat.{max (u + 1) r} Λ) :=
   derivedLowerShriek.{u, r} f j Λ ⋙ etaleModuleDerivedGlobalSections.{u, r} Λ (Spec (.of k))
@@ -108,7 +108,7 @@ abbrev compactlySupportedCohomology (j : CompactificationOf (Over.mk f)) (Λ : T
 `D⁺_tors(X_étale, Λ)` of bounded below complexes with torsion cohomology sheaves, which is the
 domain the source states the definition on. -/
 @[stacks 0GJZ "RΓ_c on D⁺_tors"]
-abbrev compactlySupportedCohomologyTorsion (j : CompactificationOf (Over.mk f))
+abbrev compactlySupportedCohomologyTorsion (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (Λ : Type r) [Ring Λ] :
     (isTorsionPlus.{u, r} Λ X).FullSubcategory ⥤
       DerivedCategory.Plus (ModuleCat.{max (u + 1) r} Λ) :=
@@ -117,7 +117,7 @@ abbrev compactlySupportedCohomologyTorsion (j : CompactificationOf (Over.mk f))
 /-- **Stacks Project, Tag 0GJZ.** The compactly supported cohomology module
 `H^i_c(X, K) = H^i(RΓ_c(X, K))`. -/
 @[stacks 0GJZ "H^i_c(X, K) = H^i(RΓ_c(X, K))"]
-abbrev compactlySupportedCohomologyGroup (j : CompactificationOf (Over.mk f))
+abbrev compactlySupportedCohomologyGroup (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (Λ : Type r) [Ring Λ] (i : ℤ) :
     DerivedCategory.Plus (EtaleModules.{u, r} Λ X) ⥤ ModuleCat.{max (u + 1) r} Λ :=
   compactlySupportedCohomology.{u, r} k f j Λ ⋙

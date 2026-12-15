@@ -58,11 +58,12 @@ declaration is then sealed with an unproved placeholder and no error is reported
 * [Stacks Project, Tag 0F9Q](https://stacks.math.columbia.edu/tag/0F9Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v₁ v₂ v₃
 
@@ -72,7 +73,7 @@ namespace BeauvilleLaszlo.Space
 
 section SiteIso
 
-variable {R₀ : Type u} [CommRing R₀] (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of R₀)))
+variable {R₀ : Type u} [CommRing R₀] (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (Spec (.of R₀)))
 
 /-- Two `R₀`-algebra maps with the same `Spec` are equal. -/
 private theorem algHom_eq_of_spec_map_eq {A₁ A₂ : Type u} [CommRing A₁] [Algebra R₀ A₁]
@@ -93,9 +94,9 @@ theorem specSiteHomEquiv_comp {A₁ A₂ A₃ : Type u} [CommRing A₁] [Algebra
     AlgebraicGeometry.Space.specSiteHomEquiv B hS hA₁ hA₃ (w ≫ w') =
       (AlgebraicGeometry.Space.specSiteHomEquiv B hS hA₁ hA₂ w).comp
         (AlgebraicGeometry.Space.specSiteHomEquiv B hS hA₂ hA₃ w') := by
-  have h4 : (BigFppfOver.toScheme B (Spec (.of R₀)) hS).map (w ≫ w') =
-      (BigFppfOver.toScheme B (Spec (.of R₀)) hS).map w ≫
-        (BigFppfOver.toScheme B (Spec (.of R₀)) hS).map w' := Functor.map_comp _ _ _
+  have h4 : (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of R₀)) hS).map (w ≫ w') =
+      (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of R₀)) hS).map w ≫
+        (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of R₀)) hS).map w' := Functor.map_comp _ _ _
   rw [AlgebraicGeometry.Space.specSiteHomEquiv_apply_eq B hS hA₁ hA₃,
     AlgebraicGeometry.Space.specSiteHomEquiv_apply_eq B hS hA₁ hA₂,
     AlgebraicGeometry.Space.specSiteHomEquiv_apply_eq B hS hA₂ hA₃] at h4
@@ -107,7 +108,7 @@ theorem specSiteHomEquiv_id {A₁ : Type u} [CommRing A₁] [Algebra R₀ A₁]
     (hA₁ : B.Contains (Spec (.of A₁))) :
     AlgebraicGeometry.Space.specSiteHomEquiv B hS hA₁ hA₁
         (𝟙 (AlgebraicGeometry.Space.specSite B hS hA₁)) = AlgHom.id R₀ A₁ := by
-  have h4 : (BigFppfOver.toScheme B (Spec (.of R₀)) hS).map
+  have h4 : (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of R₀)) hS).map
       (𝟙 (AlgebraicGeometry.Space.specSite B hS hA₁)) = 𝟙 _ :=
     CategoryTheory.Functor.map_id _ _
   rw [AlgebraicGeometry.Space.specSiteHomEquiv_apply_eq B hS hA₁ hA₁] at h4
@@ -133,7 +134,7 @@ theorem toScheme_map_hom_eq_specSiteAlgEquivOfIso {A₁ A₂ : Type u} [CommRing
     (hA₁ : B.Contains (Spec (.of A₁))) (hA₂ : B.Contains (Spec (.of A₂)))
     (e : AlgebraicGeometry.Space.specSite B hS hA₁ ≅
       AlgebraicGeometry.Space.specSite B hS hA₂) :
-    (BigFppfOver.toScheme B (Spec (.of R₀)) hS).map e.hom =
+    (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of R₀)) hS).map e.hom =
       Spec.map (CommRingCat.ofHom (specSiteAlgEquivOfIso B hS hA₁ hA₂ e).toAlgHom.toRingHom) :=
   AlgebraicGeometry.Space.specSiteHomEquiv_apply_eq B hS hA₁ hA₂ e.hom
 
@@ -141,21 +142,21 @@ end SiteIso
 
 /-- **An isomorphism of representable algebraic spaces comes from an isomorphism of the site.**
 -/
-noncomputable def siteIsoOfSpaceIso (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) {W W' : BigFppfOver B S hS}
-    (hW : IsAlgebraicSpace B S hS (yoneda.obj W))
-    (hW' : IsAlgebraicSpace B S hS (yoneda.obj W'))
+noncomputable def siteIsoOfSpaceIso (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) {W W' : AlgebraicGeometry.BigFppfOver B S hS}
+    (hW : AlgebraicGeometry.IsAlgebraicSpace B S hS (yoneda.obj W))
+    (hW' : AlgebraicGeometry.IsAlgebraicSpace B S hS (yoneda.obj W'))
     (e : spaceOfSite B S hS W hW ≅ spaceOfSite B S hS W' hW') : W ≅ W' :=
-  (schemeSpaceFunctor B S hS).preimageIso e
+  (AlgebraicGeometry.schemeSpaceFunctor B S hS).preimageIso e
 
 /-- The isomorphism of algebraic spaces `BeauvilleLaszlo.Space.siteIsoOfSpaceIso` comes from. -/
-theorem schemeSpaceMap_siteIsoOfSpaceIso_hom (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) {W W' : BigFppfOver B S hS}
-    (hW : IsAlgebraicSpace B S hS (yoneda.obj W))
-    (hW' : IsAlgebraicSpace B S hS (yoneda.obj W'))
+theorem schemeSpaceMap_siteIsoOfSpaceIso_hom (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) {W W' : AlgebraicGeometry.BigFppfOver B S hS}
+    (hW : AlgebraicGeometry.IsAlgebraicSpace B S hS (yoneda.obj W))
+    (hW' : AlgebraicGeometry.IsAlgebraicSpace B S hS (yoneda.obj W'))
     (e : spaceOfSite B S hS W hW ≅ spaceOfSite B S hS W' hW') :
-    schemeSpaceMap (siteIsoOfSpaceIso B S hS hW hW' e).hom = e.hom :=
-  (schemeSpaceFunctor B S hS).map_preimage e.hom
+    AlgebraicGeometry.schemeSpaceMap (siteIsoOfSpaceIso B S hS hW hW' e).hom = e.hom :=
+  (AlgebraicGeometry.schemeSpaceFunctor B S hS).map_preimage e.hom
 
 /-- A cast of objects of a full subcategory of presheaves acts on sections as a cast of
 types. -/
@@ -169,26 +170,26 @@ theorem eqToHom_app_eq_cast {C : Type v₁} [Category.{v₂} C]
 
 /-- A section of the algebraic space of an object of the site, cast along an equality of the
 objects it is a section over, is read as the same morphism of the site up to the induced cast. -/
-theorem schemeSpaceIso_hom_app_cast_left {B : BigFppfSite.{u}} {S : Scheme.{u}}
-    {hS : B.Contains S} {W X₁ X₂ : BigFppfOver B S hS} (q : X₁ = X₂)
-    (h : (schemeSpace W).obj.obj (Opposite.op X₁) = (schemeSpace W).obj.obj (Opposite.op X₂))
-    (t : (schemeSpace W).obj.obj (Opposite.op X₁)) :
-    ((schemeSpaceIso W).hom.app (Opposite.op X₂) (cast h t)).left =
+theorem schemeSpaceIso_hom_app_cast_left {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}}
+    {hS : B.Contains S} {W X₁ X₂ : AlgebraicGeometry.BigFppfOver B S hS} (q : X₁ = X₂)
+    (h : (AlgebraicGeometry.schemeSpace W).obj.obj (Opposite.op X₁) = (AlgebraicGeometry.schemeSpace W).obj.obj (Opposite.op X₂))
+    (t : (AlgebraicGeometry.schemeSpace W).obj.obj (Opposite.op X₁)) :
+    ((AlgebraicGeometry.schemeSpaceIso W).hom.app (Opposite.op X₂) (cast h t)).left =
       eqToHom (congrArg CategoryTheory.Over.left q).symm ≫
-        ((schemeSpaceIso W).hom.app (Opposite.op X₁) t).left := by
+        ((AlgebraicGeometry.schemeSpaceIso W).hom.app (Opposite.op X₁) t).left := by
   subst q
   simp
 
 /-- A canonical cast between the two iterated base changes of a representable algebraic space
 along the two sides of a commutative square does not change the underlying morphism of schemes
 of a section, read through `AlgebraicGeometry.schemeSpaceIso`. -/
-theorem eqToHom_baseChange_two_app_left (B : BigFppfSite.{u}) (X S₁ S₂ T : Scheme.{u})
+theorem eqToHom_baseChange_two_app_left (B : AlgebraicGeometry.BigFppfSite.{u}) (X S₁ S₂ T : Scheme.{u})
     (hX : B.Contains X) (hU : B.Contains S₁) (hX' : B.Contains S₂) (hU' : B.Contains T)
     (gU : B.obj hU' ⟶ B.obj hU) (jU : B.obj hU ⟶ B.obj hX)
     (gX' : B.obj hU' ⟶ B.obj hX') (jX' : B.obj hX' ⟶ B.obj hX)
     (hk : gU ≫ jU = gX' ≫ jX')
-    (W : BigFppfOver B X hX) (hW : IsAlgebraicSpace B X hX (yoneda.obj W))
-    (V : BigFppfOver B T hU')
+    (W : AlgebraicGeometry.BigFppfOver B X hX) (hW : AlgebraicGeometry.IsAlgebraicSpace B X hX (yoneda.obj W))
+    (V : AlgebraicGeometry.BigFppfOver B T hU')
     (p : (baseChange B T S₁ hU' hU gU).obj
         ((baseChange B S₁ X hU hX jU).obj (spaceOfSite B X hX W hW)) =
       (baseChange B T S₂ hU' hX' gX').obj
@@ -196,10 +197,10 @@ theorem eqToHom_baseChange_two_app_left (B : BigFppfSite.{u}) (X S₁ S₂ T : S
     (t : ((baseChange B T S₁ hU' hU gU).obj
       ((baseChange B S₁ X hU hX jU).obj (spaceOfSite B X hX W hW))).obj.obj
       (Opposite.op V)) :
-    ((schemeSpaceIso W).hom.app
+    ((AlgebraicGeometry.schemeSpaceIso W).hom.app
         (Opposite.op ((CategoryTheory.Over.map jX').obj ((CategoryTheory.Over.map gX').obj V)))
         (((eqToHom p).hom.app (Opposite.op V)) t)).left =
-      ((schemeSpaceIso W).hom.app
+      ((AlgebraicGeometry.schemeSpaceIso W).hom.app
         (Opposite.op ((CategoryTheory.Over.map jU).obj ((CategoryTheory.Over.map gU).obj V)))
         t).left := by
   have hq : (CategoryTheory.Over.map jU).obj ((CategoryTheory.Over.map gU).obj V) =
@@ -207,7 +208,7 @@ theorem eqToHom_baseChange_two_app_left (B : BigFppfSite.{u}) (X S₁ S₂ T : S
     change CategoryTheory.Over.mk ((V.hom ≫ gU) ≫ jU) =
       CategoryTheory.Over.mk ((V.hom ≫ gX') ≫ jX')
     exact congrArg CategoryTheory.Over.mk (by rw [Category.assoc, hk, Category.assoc])
-  refine (congrArg (fun z ↦ ((schemeSpaceIso W).hom.app
+  refine (congrArg (fun z ↦ ((AlgebraicGeometry.schemeSpaceIso W).hom.app
       (Opposite.op ((CategoryTheory.Over.map jX').obj ((CategoryTheory.Over.map gX').obj V)))
       z).left) (eqToHom_app_eq_cast p (Opposite.op V) t)).trans ?_
   refine Eq.trans (schemeSpaceIso_hom_app_cast_left hq _ t) ?_
@@ -221,12 +222,12 @@ spellings are identified here, where nothing else is in scope: asking the kernel
 them anywhere a cast between the two iterated base changes is also present makes it attempt the
 reduction of that cast, which it does not finish. -/
 theorem eqToHom_baseChange_two_specSpace_app_left {R₀ A : Type u} [CommRing R₀]
-    [CommRing A] [Algebra R₀ A] (B : BigFppfSite.{u}) (S₁ S₂ T : Scheme.{u})
+    [CommRing A] [Algebra R₀ A] (B : AlgebraicGeometry.BigFppfSite.{u}) (S₁ S₂ T : Scheme.{u})
     (hX : B.Contains (Spec (.of R₀))) (hU : B.Contains S₁) (hX' : B.Contains S₂)
     (hU' : B.Contains T) (hA : B.Contains (Spec (.of A)))
     (gU : B.obj hU' ⟶ B.obj hU) (jU : B.obj hU ⟶ B.obj hX)
     (gX' : B.obj hU' ⟶ B.obj hX') (jX' : B.obj hX' ⟶ B.obj hX)
-    (hk : gU ≫ jU = gX' ≫ jX') (V : BigFppfOver B T hU')
+    (hk : gU ≫ jU = gX' ≫ jX') (V : AlgebraicGeometry.BigFppfOver B T hU')
     (p : (baseChange B T S₁ hU' hU gU).obj
         ((baseChange B S₁ (Spec (.of R₀)) hU hX jU).obj (specSpace B hX hA)) =
       (baseChange B T S₂ hU' hX' gX').obj
@@ -234,15 +235,15 @@ theorem eqToHom_baseChange_two_specSpace_app_left {R₀ A : Type u} [CommRing R�
     (t : ((baseChange B T S₁ hU' hU gU).obj
       ((baseChange B S₁ (Spec (.of R₀)) hU hX jU).obj (specSpace B hX hA))).obj.obj
       (Opposite.op V)) :
-    ((schemeSpaceIso (AlgebraicGeometry.Space.specSite B hX hA)).hom.app
+    ((AlgebraicGeometry.schemeSpaceIso (AlgebraicGeometry.Space.specSite B hX hA)).hom.app
         (Opposite.op ((CategoryTheory.Over.map jX').obj ((CategoryTheory.Over.map gX').obj V)))
         (((eqToHom p).hom.app (Opposite.op V)) t)).left =
-      ((schemeSpaceIso (AlgebraicGeometry.Space.specSite B hX hA)).hom.app
+      ((AlgebraicGeometry.schemeSpaceIso (AlgebraicGeometry.Space.specSite B hX hA)).hom.app
         (Opposite.op ((CategoryTheory.Over.map jU).obj ((CategoryTheory.Over.map gU).obj V)))
         t).left :=
   eqToHom_baseChange_two_app_left B (Spec (.of R₀)) S₁ S₂ T hX hU hX' hU' gU jU gX' jX' hk
     (AlgebraicGeometry.Space.specSite B hX hA)
-    (isAlgebraicSpace_yoneda B (Spec (.of R₀)) hX _) V p t
+    (AlgebraicGeometry.isAlgebraicSpace_yoneda B (Spec (.of R₀)) hX _) V p t
 
 /-! ### Comparison of a glueing triple with affine components -/
 
@@ -253,7 +254,7 @@ variable {R S₁ S₂ T : Type u} [CommRing R] [CommRing S₁] [CommRing S₂] [
   {A A₁ A' C₁ C₂ : Type u} [CommRing A] [CommRing A₁] [CommRing A'] [CommRing C₁] [CommRing C₂]
   [Algebra R A] [Algebra S₁ A₁] [Algebra S₂ A'] [Algebra T C₁] [Algebra T C₂]
   [Algebra A A₁] [Algebra A A'] [Algebra A₁ C₁] [Algebra A' C₂]
-  (B : BigFppfSite.{u}) (hX : B.Contains (Spec (.of R)))
+  (B : AlgebraicGeometry.BigFppfSite.{u}) (hX : B.Contains (Spec (.of R)))
   (hU : B.Contains (Spec (.of S₁))) (hX' : B.Contains (Spec (.of S₂)))
   (hU' : B.Contains (Spec (.of T)))
   (hA : B.Contains (Spec (.of A))) (hA₁ : B.Contains (Spec (.of A₁)))
@@ -270,12 +271,12 @@ variable {R S₁ S₂ T : Type u} [CommRing R] [CommRing S₁] [CommRing S₂] [
       (AlgebraicGeometry.Space.specSite B hU hU').hom
       (AlgebraicGeometry.Space.specSite B hX' hU').hom).obj Z ≅
     spaceOfSite B (Spec (.of S₁)) hU (AlgebraicGeometry.Space.specSite B hU hA₁)
-      (isAlgebraicSpace_yoneda B (Spec (.of S₁)) hU _))
+      (AlgebraicGeometry.isAlgebraicSpace_yoneda B (Spec (.of S₁)) hU _))
   (eW : (overX' B (Spec (.of T)) (Spec (.of S₁)) (Spec (.of S₂)) hU' hU hX'
       (AlgebraicGeometry.Space.specSite B hU hU').hom
       (AlgebraicGeometry.Space.specSite B hX' hU').hom).obj Z ≅
     spaceOfSite B (Spec (.of S₂)) hX' (AlgebraicGeometry.Space.specSite B hX' hA')
-      (isAlgebraicSpace_yoneda B (Spec (.of S₂)) hX' _))
+      (AlgebraicGeometry.isAlgebraicSpace_yoneda B (Spec (.of S₂)) hX' _))
 
 /-- The identification of the restriction to `Spec T` of the `Spec S₁`-component of `Z` with the
 representable `Spec C₁`. -/
@@ -286,7 +287,7 @@ noncomputable def kappaOne :
         (AlgebraicGeometry.Space.specSite B hU hU').hom
         (AlgebraicGeometry.Space.specSite B hX' hU').hom).obj Z) ≅
       spaceOfSite B (Spec (.of T)) hU' (AlgebraicGeometry.Space.specSite B hU' hC₁)
-        (isAlgebraicSpace_yoneda B (Spec (.of T)) hU' _) :=
+        (AlgebraicGeometry.isAlgebraicSpace_yoneda B (Spec (.of T)) hU' _) :=
   (baseChange B (Spec (.of T)) (Spec (.of S₁)) hU' hU
       (AlgebraicGeometry.Space.specSite B hU hU').hom).mapIso eV ≪≫
     specSpaceBaseChangeIso B hU hU' (algebraMap A₁ C₁) hp₂ hA₁ hC₁
@@ -300,7 +301,7 @@ noncomputable def kappaTwo :
         (AlgebraicGeometry.Space.specSite B hU hU').hom
         (AlgebraicGeometry.Space.specSite B hX' hU').hom).obj Z) ≅
       spaceOfSite B (Spec (.of T)) hU' (AlgebraicGeometry.Space.specSite B hU' hC₂)
-        (isAlgebraicSpace_yoneda B (Spec (.of T)) hU' _) :=
+        (AlgebraicGeometry.isAlgebraicSpace_yoneda B (Spec (.of T)) hU' _) :=
   (baseChange B (Spec (.of T)) (Spec (.of S₂)) hU' hX'
       (AlgebraicGeometry.Space.specSite B hX' hU').hom).mapIso eW ≪≫
     specSpaceBaseChangeIso B hX' hU' (algebraMap A' C₂) hp₄ hA' hC₂
@@ -309,9 +310,9 @@ noncomputable def kappaTwo :
 representables over `Spec T`. -/
 noncomputable def chiIso :
     spaceOfSite B (Spec (.of T)) hU' (AlgebraicGeometry.Space.specSite B hU' hC₁)
-        (isAlgebraicSpace_yoneda B (Spec (.of T)) hU' _) ≅
+        (AlgebraicGeometry.isAlgebraicSpace_yoneda B (Spec (.of T)) hU' _) ≅
       spaceOfSite B (Spec (.of T)) hU' (AlgebraicGeometry.Space.specSite B hU' hC₂)
-        (isAlgebraicSpace_yoneda B (Spec (.of T)) hU' _) :=
+        (AlgebraicGeometry.isAlgebraicSpace_yoneda B (Spec (.of T)) hU' _) :=
   haveI : IsIso Z.obj.left.hom := Z.property.1
   haveI : IsIso Z.obj.hom := Z.property.2
   (kappaOne (B := B) (hU := hU) (hX' := hX') (hU' := hU') (hA₁ := hA₁) (hC₁ := hC₁)
@@ -336,23 +337,23 @@ noncomputable def glueingPsi : C₂ ≃ₐ[T] C₁ :=
 /-- Restriction of a section of a two-step base change of a representable algebraic space is
 composition with the underlying morphism of schemes, once the section is read as a morphism of
 the site through `AlgebraicGeometry.schemeSpaceIso`. -/
-theorem baseChange_two_map_left (B : BigFppfSite.{u}) (S₀ S S' : Scheme.{u})
+theorem baseChange_two_map_left (B : AlgebraicGeometry.BigFppfSite.{u}) (S₀ S S' : Scheme.{u})
     (h₀ : B.Contains S₀) (hS : B.Contains S) (hS' : B.Contains S')
     (k₁ : B.obj hS ⟶ B.obj h₀) (k₂ : B.obj hS' ⟶ B.obj hS)
-    (W : BigFppfOver B S₀ h₀) (hW : IsAlgebraicSpace B S₀ h₀ (yoneda.obj W))
-    {V V' : BigFppfOver B S' hS'} (s : V' ⟶ V)
+    (W : AlgebraicGeometry.BigFppfOver B S₀ h₀) (hW : AlgebraicGeometry.IsAlgebraicSpace B S₀ h₀ (yoneda.obj W))
+    {V V' : AlgebraicGeometry.BigFppfOver B S' hS'} (s : V' ⟶ V)
     (t : ((baseChange B S' S hS' hS k₂).obj
       ((baseChange B S S₀ hS h₀ k₁).obj (spaceOfSite B S₀ h₀ W hW))).obj.obj
       (Opposite.op V)) :
-    ((schemeSpaceIso W).hom.app
+    ((AlgebraicGeometry.schemeSpaceIso W).hom.app
         (Opposite.op ((CategoryTheory.Over.map k₁).obj ((CategoryTheory.Over.map k₂).obj V')))
         ((((baseChange B S' S hS' hS k₂).obj
           ((baseChange B S S₀ hS h₀ k₁).obj (spaceOfSite B S₀ h₀ W hW))).obj.map
         (Opposite.op s)) t)).left =
-      s.left ≫ ((schemeSpaceIso W).hom.app
+      s.left ≫ ((AlgebraicGeometry.schemeSpaceIso W).hom.app
         (Opposite.op ((CategoryTheory.Over.map k₁).obj ((CategoryTheory.Over.map k₂).obj V)))
         t).left :=
-  congrArg CategoryTheory.Over.Hom.left (NatTrans.naturality_apply (schemeSpaceIso W).hom
+  congrArg CategoryTheory.Over.Hom.left (NatTrans.naturality_apply (AlgebraicGeometry.schemeSpaceIso W).hom
     ((CategoryTheory.Over.map k₁).map ((CategoryTheory.Over.map k₂).map s)).op t :)
 
 /-- `BeauvilleLaszlo.Space.chiIso` is induced by the underlying isomorphism of the site. -/
@@ -360,7 +361,7 @@ theorem chiIso_hom_eq :
     (chiIso (B := B) (hU := hU) (hX' := hX') (hU' := hU') (hA₁ := hA₁)
       (hA' := hA') (hC₁ := hC₁) (hC₂ := hC₂) (hp₂ := hp₂) (hp₄ := hp₄)
       (Z := Z) (eV := eV) (eW := eW)).hom =
-      schemeSpaceMap (chiSiteIso (B := B) (hU := hU) (hX' := hX') (hU' := hU') (hA₁ := hA₁)
+      AlgebraicGeometry.schemeSpaceMap (chiSiteIso (B := B) (hU := hU) (hX' := hX') (hU' := hU') (hA₁ := hA₁)
         (hA' := hA') (hC₁ := hC₁) (hC₂ := hC₂) (hp₂ := hp₂) (hp₄ := hp₄)
         (Z := Z) (eV := eV) (eW := eW)).hom :=
   (schemeSpaceMap_siteIsoOfSpaceIso_hom B (Spec (.of T)) hU' _ _
@@ -394,12 +395,12 @@ theorem chi_comp_twoStep_inv_left
         (Z := Z) (eV := eV) (eW := eW)
         (algebraMap A' C₂ (algebraMap A A' x)) =
       algebraMap A₁ C₁ (algebraMap A A₁ x)) :
-    ((schemeSpaceIso (AlgebraicGeometry.Space.specSite B hX hA)).hom.app
+    ((AlgebraicGeometry.schemeSpaceIso (AlgebraicGeometry.Space.specSite B hX hA)).hom.app
         (Opposite.op ((CategoryTheory.Over.map
           (AlgebraicGeometry.Space.specSite B hX hX').hom).obj
           ((CategoryTheory.Over.map (AlgebraicGeometry.Space.specSite B hX' hU').hom).obj
             (AlgebraicGeometry.Space.specSite B hU' hC₁))))
-        (schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hC₁) _
+        (AlgebraicGeometry.schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hC₁) _
           ((chiIso (B := B) (hU := hU) (hX' := hX') (hU' := hU') (hA₁ := hA₁)
             (hA' := hA') (hC₁ := hC₁) (hC₂ := hC₂) (hp₂ := hp₂) (hp₄ := hp₄)
             (Z := Z) (eV := eV) (eW := eW)).hom ≫
@@ -407,25 +408,25 @@ theorem chi_comp_twoStep_inv_left
               hp₃ hp₄).inv))).left =
       (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom
         ((algebraMap A₁ C₁).comp (algebraMap A A₁)))) : B.obj hC₁ ⟶ B.obj hA) := by
-  have hpt := (congrArg (fun φ ↦ schemeSpacePointEquiv
+  have hpt := (congrArg (fun φ ↦ AlgebraicGeometry.schemeSpacePointEquiv
       (AlgebraicGeometry.Space.specSite B hU' hC₁) _
       (φ ≫ (twoStepBaseChangeIso B hX hX' hU' hA hA' hC₂ (algebraMap A A') (algebraMap A' C₂)
         hp₃ hp₄).inv)) (chiIso_hom_eq (B := B) (hU := hU) (hX' := hX') (hU' := hU') (hA₁ := hA₁)
       (hA' := hA') (hC₁ := hC₁) (hC₂ := hC₂) (hp₂ := hp₂) (hp₄ := hp₄)
       (Z := Z) (eV := eV) (eW := eW))).trans
-    (schemeSpacePointEquiv_schemeSpaceMap_comp
+    (AlgebraicGeometry.schemeSpacePointEquiv_schemeSpaceMap_comp
       (chiSiteIso (B := B) (hU := hU) (hX' := hX') (hU' := hU') (hA₁ := hA₁)
       (hA' := hA') (hC₁ := hC₁) (hC₂ := hC₂) (hp₂ := hp₂) (hp₄ := hp₄)
       (Z := Z) (eV := eV) (eW := eW)).hom
       (twoStepBaseChangeIso B hX hX' hU' hA hA' hC₂ (algebraMap A A') (algebraMap A' C₂)
         hp₃ hp₄).inv)
-  refine (congrArg (fun z ↦ ((schemeSpaceIso (AlgebraicGeometry.Space.specSite B hX hA)).hom.app
+  refine (congrArg (fun z ↦ ((AlgebraicGeometry.schemeSpaceIso (AlgebraicGeometry.Space.specSite B hX hA)).hom.app
       (Opposite.op ((CategoryTheory.Over.map
         (AlgebraicGeometry.Space.specSite B hX hX').hom).obj
         ((CategoryTheory.Over.map (AlgebraicGeometry.Space.specSite B hX' hU').hom).obj
           (AlgebraicGeometry.Space.specSite B hU' hC₁)))) z).left) hpt).trans ?_
   refine (baseChange_two_map_left B _ _ _ hX hX' hU' _ _ _
-    (isAlgebraicSpace_yoneda _ _ _ _) _ _).trans ?_
+    (AlgebraicGeometry.isAlgebraicSpace_yoneda _ _ _ _) _ _).trans ?_
   refine (congrArg₂ (· ≫ ·)
     (chiSiteIso_hom_left (B := B) (hU := hU) (hX' := hX') (hU' := hU') (hA₁ := hA₁)
       (hA' := hA') (hC₁ := hC₁) (hC₂ := hC₂) (hp₂ := hp₂) (hp₄ := hp₄)
@@ -477,16 +478,16 @@ theorem castSectionEq
       algebraMap A₁ C₁ (algebraMap A A₁ x))
     :
     (eqToHom p).hom.app (Opposite.op (AlgebraicGeometry.Space.specSite B hU' hC₁))
-        (schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hC₁) _
+        (AlgebraicGeometry.schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hC₁) _
           (twoStepBaseChangeIso B hX hU hU' hA hA₁ hC₁ (algebraMap A A₁) (algebraMap A₁ C₁)
           hp₁ hp₂).inv) =
       (twoStepBaseChangeIso B hX hX' hU' hA hA' hC₂ (algebraMap A A') (algebraMap A' C₂)
           hp₃ hp₄).inv.hom.app (Opposite.op (AlgebraicGeometry.Space.specSite B hU' hC₁))
-        (schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hC₁) _
+        (AlgebraicGeometry.schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hC₁) _
           (chiIso (B := B) (hU := hU) (hX' := hX') (hU' := hU') (hA₁ := hA₁)
             (hA' := hA') (hC₁ := hC₁) (hC₂ := hC₂) (hp₂ := hp₂) (hp₄ := hp₄)
             (Z := Z) (eV := eV) (eW := eW)).hom) :=
-  ((schemeSpaceIso (AlgebraicGeometry.Space.specSite B hX hA)).app
+  ((AlgebraicGeometry.schemeSpaceIso (AlgebraicGeometry.Space.specSite B hX hA)).app
       (Opposite.op ((CategoryTheory.Over.map
         (AlgebraicGeometry.Space.specSite B hX hX').hom).obj
         ((CategoryTheory.Over.map (AlgebraicGeometry.Space.specSite B hX' hU').hom).obj
@@ -500,12 +501,12 @@ theorem castSectionEq
       (chi_comp_twoStep_inv_left (B := B) (hU := hU) (hX' := hX') (hU' := hU')
         (hA₁ := hA₁) (hA' := hA') (hC₁ := hC₁) (hC₂ := hC₂) (hp₂ := hp₂) (hp₄ := hp₄)
         (Z := Z) (eV := eV) (eW := eW) (hX := hX) (hA := hA) (hp₃ := hp₃) (he := he)).symm.trans
-      (congrArg (fun z ↦ ((schemeSpaceIso (AlgebraicGeometry.Space.specSite B hX hA)).hom.app
+      (congrArg (fun z ↦ ((AlgebraicGeometry.schemeSpaceIso (AlgebraicGeometry.Space.specSite B hX hA)).hom.app
         (Opposite.op ((CategoryTheory.Over.map
           (AlgebraicGeometry.Space.specSite B hX hX').hom).obj
           ((CategoryTheory.Over.map (AlgebraicGeometry.Space.specSite B hX' hU').hom).obj
             (AlgebraicGeometry.Space.specSite B hU' hC₁)))) z).left)
-        (schemeSpacePointEquiv_comp _ _)))
+        (AlgebraicGeometry.schemeSpacePointEquiv_comp _ _)))
 
 end Cast
 
@@ -533,12 +534,12 @@ variable
 identification is the inverse of the first one followed by the comparison `kappa`. -/
 theorem chiKeyEq
     (hsec : kappa.hom.app (Opposite.op (AlgebraicGeometry.Space.specSite B hU' hC₁))
-          (schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hC₁) _
+          (AlgebraicGeometry.schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hC₁) _
           (twoStepBaseChangeIso B hX hU hU' hA hA₁ hC₁ (algebraMap A A₁) (algebraMap A₁ C₁)
             hp₁ hp₂).inv) =
         (twoStepBaseChangeIso B hX hX' hU' hA hA' hC₂ (algebraMap A A') (algebraMap A' C₂)
             hp₃ hp₄).inv.hom.app (Opposite.op (AlgebraicGeometry.Space.specSite B hU' hC₁))
-          (schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hC₁) _
+          (AlgebraicGeometry.schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hC₁) _
           (chiIso (B := B) (hU := hU) (hX' := hX') (hU' := hU') (hA₁ := hA₁)
               (hA' := hA') (hC₁ := hC₁) (hC₂ := hC₂) (hp₂ := hp₂) (hp₄ := hp₄)
               (Z := Z) (eV := eV) (eW := eW)).hom))
@@ -558,12 +559,12 @@ transported to the two representables `Spec C₁` and `Spec C₂`, is the compar
 two presentations of the base change of `Spec A` to `Spec T`. -/
 theorem heartEq
     (hsec : kappa.hom.app (Opposite.op (AlgebraicGeometry.Space.specSite B hU' hC₁))
-          (schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hC₁) _
+          (AlgebraicGeometry.schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hC₁) _
           (twoStepBaseChangeIso B hX hU hU' hA hA₁ hC₁ (algebraMap A A₁) (algebraMap A₁ C₁)
             hp₁ hp₂).inv) =
         (twoStepBaseChangeIso B hX hX' hU' hA hA' hC₂ (algebraMap A A') (algebraMap A' C₂)
             hp₃ hp₄).inv.hom.app (Opposite.op (AlgebraicGeometry.Space.specSite B hU' hC₁))
-          (schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hC₁) _
+          (AlgebraicGeometry.schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hC₁) _
           (chiIso (B := B) (hU := hU) (hX' := hX') (hU' := hU') (hA₁ := hA₁)
               (hA' := hA') (hC₁ := hC₁) (hC₂ := hC₂) (hp₂ := hp₂) (hp₄ := hp₄)
               (Z := Z) (eV := eV) (eW := eW)).hom))
@@ -734,12 +735,12 @@ of those two identifications with the two glueing isomorphisms that
 `BeauvilleLaszlo.Space.glueingDataIsoMk_of_compare` asks for. -/
 noncomputable def glueingDataIsoOfGlued
     (hsec : kappa.hom.app (Opposite.op (AlgebraicGeometry.Space.specSite B hU' hC₁))
-          (schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hC₁) _
+          (AlgebraicGeometry.schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hC₁) _
           (twoStepBaseChangeIso B hX hU hU' hA hA₁ hC₁ (algebraMap A A₁) (algebraMap A₁ C₁)
             hp₁ hp₂).inv) =
         (twoStepBaseChangeIso B hX hX' hU' hA hA' hC₂ (algebraMap A A') (algebraMap A' C₂)
             hp₃ hp₄).inv.hom.app (Opposite.op (AlgebraicGeometry.Space.specSite B hU' hC₁))
-          (schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hC₁) _
+          (AlgebraicGeometry.schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hC₁) _
           (chiIso (B := B) (hU := hU) (hX' := hX') (hU' := hU') (hA₁ := hA₁)
               (hA' := hA') (hC₁ := hC₁) (hC₂ := hC₂) (hp₂ := hp₂) (hp₄ := hp₄)
               (Z := Z) (eV := eV) (eW := eW)).hom))
@@ -846,3 +847,4 @@ end BeauvilleLaszlo.Space
 
 end
 
+end Stacks

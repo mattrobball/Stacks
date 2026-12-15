@@ -77,11 +77,11 @@ universe t
 /-- **The linear form of the `j`-th standard basis vector is the `j`-th coordinate projection.**
 The form of a sequence `f` sends `v` to `∑ i, vᵢ fᵢ`, and for `f` the `j`-th standard basis vector
 only the `j`-th summand survives. -/
-theorem seqDual_single_eq_proj {R : Type t} [CommRing R] {r : ℕ} (j : Fin r) :
-    Koszul.seqDual (Pi.single j (1 : R)) = LinearMap.proj j := by
+theorem _root_.Stacks.Koszul.seqDual_single_eq_proj {R : Type t} [CommRing R] {r : ℕ} (j : Fin r) :
+    Stacks.Koszul.seqDual (Pi.single j (1 : R)) = LinearMap.proj j := by
   classical
   refine LinearMap.ext fun v => ?_
-  rw [Koszul.seqDual_apply,
+  rw [Stacks.Koszul.seqDual_apply,
     Finset.sum_eq_single j (fun b _ hb => by rw [Pi.single_eq_of_ne hb, mul_zero])
       (fun hj => absurd (Finset.mem_univ j) hj),
     Pi.single_eq_same, mul_one]
@@ -98,7 +98,7 @@ variable {C : Type u} [Category.{v} C] {O : Cᵒᵖ ⥤ CommRingCat.{w}}
 
 /-- **Two functionals on a presheaf of modules with the same linear forms are equal.** The
 remaining field is the naturality of those forms, which is a proposition. -/
-theorem ext_dual {φ ψ : ExteriorFunctional.{v, u, w, a} F} (h : φ.dual = ψ.dual) : φ = ψ := by
+theorem _root_.Stacks.PresheafOfModules.ExteriorFunctional.ext_dual {φ ψ : Stacks.PresheafOfModules.ExteriorFunctional.{v, u, w, a} F} (h : φ.dual = ψ.dual) : φ = ψ := by
   obtain ⟨d₁, n₁⟩ := φ
   obtain ⟨d₂, n₂⟩ := ψ
   cases h
@@ -121,7 +121,7 @@ functional.** The two have the same linear forms by
 `Stacks.SheafOfModules.coordExteriorFunctional_dual_eq_freeProj`, and a functional is determined by
 its forms. -/
 theorem unitExteriorFunctional_freeProj (j : ι) :
-    unitExteriorFunctional (freeProj (S := toRingCat J Osharp) j) =
+    unitExteriorFunctional (freeProj (S := CategoryTheory.Sheaf.toRingCat J Osharp) j) =
       coordExteriorFunctional (Osharp := Osharp) j :=
   PresheafOfModules.ExteriorFunctional.ext_dual
     (funext fun U => LinearMap.ext fun e =>
@@ -140,24 +140,24 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify J AddCommGrpCat.{w}]
   {ι : Type w} [DecidableEq ι] [Finite ι]
-  (A : TensorExteriorSymmetricAlgebras J (SheafOfModules.free (R := toRingCat J Osharp) ι))
+  (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras J (SheafOfModules.free (R := Stacks.CategoryTheory.Sheaf.toRingCat J Osharp) ι))
 
 /-- **The coordinate contraction between the exterior powers of adjacent nonnegative degrees**,
 `δⱼ : ⋀^{n+1}(F) ⟶ ⋀ⁿ(F)`. The integer degrees are the casts of `n + 1` and `n`. -/
-def coordKoszulDNat (j : ι) (n : ℕ) : A.exteriorPower (n + 1) ⟶ A.exteriorPower n :=
+def _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.coordKoszulDNat (j : ι) (n : ℕ) : A.exteriorPower (n + 1) ⟶ A.exteriorPower n :=
   A.coordKoszulD j (show ((n : ℕ) : ℤ) + 1 = ((n + 1 : ℕ) : ℤ) by push_cast; ring)
 
 /-- **The coordinate chain data's differential at independently named degrees is the coordinate
 contraction.** -/
-theorem coordKoszulChainData_dOf (j : ι) {p q : ℤ} (h : q + 1 = p) :
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.coordKoszulChainData_dOf (j : ι) {p q : ℤ} (h : q + 1 = p) :
     (A.coordKoszulChainData j).dOf h = A.coordKoszulD j h := by
   rw [Stacks.RegularSequence.KoszulChainData.dOf_eq_koszulD,
-    Stacks.SheafOfModules.unitExteriorFunctional_freeProj, coordKoszulD_eq_koszulD]
+    Stacks.SheafOfModules.unitExteriorFunctional_freeProj, Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.coordKoszulD_eq_koszulD]
 
 /-- **In adjacent nonnegative degrees the coordinate chain data's differential is the coordinate
 contraction.** The transport along `((n + 1 : ℕ) : ℤ) - 1 = ((n : ℕ) : ℤ)` that separates the two
 indexings is absorbed. -/
-theorem coordKoszulChainData_dNat (j : ι) (n : ℕ) :
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.coordKoszulChainData_dNat (j : ι) (n : ℕ) :
     (A.coordKoszulChainData j).dNat n =
       A.coordKoszulD j (show ((n : ℕ) : ℤ) + 1 = ((n + 1 : ℕ) : ℤ) by push_cast; ring) :=
   A.coordKoszulChainData_dOf j _
@@ -172,25 +172,25 @@ variable {X : TopCat.{u'}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) Com
   [HasSheafify (Opens.grothendieckTopology ↥X) AddCommGrpCat.{u'}]
   [(Opens.grothendieckTopology ↥X).WEqualsLocallyBijective AddCommGrpCat.{u'}]
   {r : ℕ}
-  (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X)
+  (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X)
     (Stacks.RegularSequence.koszulFreeSheaf Osharp r))
 
 /-- The global sections defining the `j`-th coordinate projection are the `j`-th standard basis
 vector. -/
-theorem freeHomEquiv_freeProj_val (j k : Fin r) :
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.freeHomEquiv_freeProj_val (j k : Fin r) :
     ((SheafOfModules.unit
-          (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).freeHomEquiv
+          (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).freeHomEquiv
         (Stacks.SheafOfModules.freeProj
-          (S := toRingCat (Opens.grothendieckTopology ↥X) Osharp) (ULift.up j))
+          (S := Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) (ULift.up j))
         (ULift.up k)).val (op (⊤ : Opens ↥X)) =
       (Pi.single j (1 : ToType (Osharp.obj.obj (op (⊤ : Opens ↥X))))
         : Fin r → ToType (Osharp.obj.obj (op (⊤ : Opens ↥X)))) k := by
   classical
   have h : (SheafOfModules.unit
-        (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).freeHomEquiv
+        (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).freeHomEquiv
       (Stacks.SheafOfModules.freeProj
-        (S := toRingCat (Opens.grothendieckTopology ↥X) Osharp) (ULift.up j)) (ULift.up k) =
-    (SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).unitHomEquiv
+        (S := Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) (ULift.up j)) (ULift.up k) =
+    (SheafOfModules.unit (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).unitHomEquiv
       (if (ULift.up k : ULift.{u'} (Fin r)) = ULift.up j then 𝟙 _ else 0) := by
     rw [Stacks.SheafOfModules.freeProj, Equiv.apply_symm_apply]
   rw [h, Pi.single_apply]
@@ -212,20 +212,20 @@ projection, whose defining sequence of global sections is the `j`-th standard ba
 stalk identification of the differential of a Koszul chain complex is the ring-level Koszul
 differential of the germs of that sequence, and the linear form of the `j`-th standard basis
 vector is `LinearMap.proj j`. -/
-theorem exteriorKoszulStalkEquiv_stalkLin_coordKoszulD (j : Fin r) (n : ℕ) (x : ↥X)
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.exteriorKoszulStalkEquiv_stalkLin_coordKoszulD (j : Fin r) (n : ℕ) (x : ↥X)
     (m : ↑(TopCat.Presheaf.stalk (A.exteriorPower (n + 1)).val.presheaf x)) :
     Stacks.SheafOfModules.exteriorKoszulStalkEquiv A n x
         (Stacks.RegularSequence.stalkLin (A.coordKoszulDNat (ULift.up j) n).val x m) =
-      Koszul.d (LinearMap.proj j) n
+      Stacks.Koszul.d (LinearMap.proj j) n
         (Stacks.SheafOfModules.exteriorKoszulStalkEquiv A (n + 1) x m) := by
   classical
-  have hseq : (Koszul.seqDual fun k : Fin r =>
+  have hseq : (Stacks.Koszul.seqDual fun k : Fin r =>
         TopCat.Presheaf.germ Osharp.obj (⊤ : Opens ↥X) x (Opens.mem_top x)
           ((Pi.single j (1 : ToType (Osharp.obj.obj (op (⊤ : Opens ↥X))))
             : Fin r → ToType (Osharp.obj.obj (op (⊤ : Opens ↥X)))) k)) =
       LinearMap.proj j := by
-    refine Eq.trans (congrArg Koszul.seqDual (funext fun k => ?_))
-      (Koszul.seqDual_single_eq_proj j)
+    refine Eq.trans (congrArg Stacks.Koszul.seqDual (funext fun k => ?_))
+      (Stacks.Koszul.seqDual_single_eq_proj j)
     exact (Pi.apply_single (fun _ => TopCat.Presheaf.germ Osharp.obj (⊤ : Opens ↥X) x
       (Opens.mem_top x)) (fun _ => map_zero _) j 1 k).trans (by rw [map_one])
   have hd : A.coordKoszulDNat (ULift.up j) n = (A.coordKoszulChainData (ULift.up j)).dNat n :=
@@ -235,7 +235,7 @@ theorem exteriorKoszulStalkEquiv_stalkLin_coordKoszulD (j : Fin r) (n : ℕ) (x 
     (A.coordKoszulChainData (ULift.up j))
     (fun k => (Pi.single j (1 : ToType (Osharp.obj.obj (op (⊤ : Opens ↥X))))
       : Fin r → ToType (Osharp.obj.obj (op (⊤ : Opens ↥X)))) k)
-    (fun k => freeHomEquiv_freeProj_val (Osharp := Osharp) j k) n x m
+    (fun k => Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.freeHomEquiv_freeProj_val (Osharp := Osharp) j k) n x m
 
 end Stalk
 

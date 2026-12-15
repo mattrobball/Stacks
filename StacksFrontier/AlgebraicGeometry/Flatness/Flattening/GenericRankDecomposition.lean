@@ -82,46 +82,48 @@ coproduct taken in Zariski sheaves, is proved in
 * [Stacks Project, Tag 080Q](https://stacks.math.columbia.edu/tag/080Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The fibre of a smooth morphism over a point with geometrically irreducible fibre is an
 irreducible space. -/
-private theorem irreducibleSpace_fiber_of_geometricallyIrreducible {X S : Scheme.{u}}
-    (f : X ⟶ S) [Smooth f] (s : S)
-    (hgs : GeometricallyIrreducible (f.fiberToSpecResidueField s)) :
+private theorem irreducibleSpace_fiber_of_geometricallyIrreducible {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.Smooth f] (s : S)
+    (hgs : AlgebraicGeometry.GeometricallyIrreducible (f.fiberToSpecResidueField s)) :
     IrreducibleSpace (f.fiber s) :=
-  GeometricallyIrreducible.irreducibleSpace (f := f.fiberToSpecResidueField s)
+  AlgebraicGeometry.GeometricallyIrreducible.irreducibleSpace (f := f.fiberToSpecResidueField s)
     (f.fiberToSpecResidueField s).isOpenMap
 
 /-- For a smooth family with geometrically irreducible fibres, the restriction of any module to
 a fibre has flat stalk at the fibre's generic point: the fibre is smooth over a field and
 irreducible, hence integral, so its local ring there is the function field. -/
-private theorem flat_fiber_stalk_isGenericPoint {X S : Scheme.{u}} (f : X ⟶ S) [Smooth f]
+private theorem flat_fiber_stalk_isGenericPoint {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Smooth f]
     (x : X) (hξ : IsGenericPoint (f.asFiber x) (Set.univ : Set (f.fiber (f x))))
-    (hgeom : GeometricallyIrreducible (f.fiberToSpecResidueField (f x))) (F : X.Modules) :
+    (hgeom : AlgebraicGeometry.GeometricallyIrreducible (f.fiberToSpecResidueField (f x))) (F : X.Modules) :
     letI := Stacks.Flatness.stalkModule
-      ((Scheme.Modules.pullback (f.fiberι (f x))).obj F) (f.asFiber x)
+      ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F) (f.asFiber x)
     Module.Flat (ToType ((f.fiber (f x)).presheaf.stalk (f.asFiber x)))
       (ToType (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u})
-        ((Scheme.Modules.pullback (f.fiberι (f x))).obj F).val.presheaf (f.asFiber x))) := by
+        ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F).val.presheaf (f.asFiber x))) := by
   let Y := f.fiber (f x)
   let g := f.fiberToSpecResidueField (f x)
-  let G := (Scheme.Modules.pullback (f.fiberι (f x))).obj F
+  let G := (AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F
   let y := f.asFiber x
   have : IrreducibleSpace Y := irreducibleSpace_fiber_of_geometricallyIrreducible f (f x) hgeom
-  have hSmooth : Smooth g := by
-    change Smooth (pullback.snd f (S.fromSpecResidueField (f x)))
+  have hSmooth : AlgebraicGeometry.Smooth g := by
+    change AlgebraicGeometry.Smooth (pullback.snd f (S.fromSpecResidueField (f x)))
     exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (IsPullback.of_hasPullback f (S.fromSpecResidueField (f x))) ‹Smooth f›
-  have : IsReduced Y :=
+      (IsPullback.of_hasPullback f (S.fromSpecResidueField (f x))) ‹AlgebraicGeometry.Smooth f›
+  have : AlgebraicGeometry.IsReduced Y :=
     (geometricallyReduced_of_smooth g).geometrically_isReduced
-      (y := 𝟙 (Spec (.of (S.residueField (f x))))) (fst := 𝟙 Y) (snd := g) IsPullback.of_id_fst
+      (y := 𝟙 (AlgebraicGeometry.Spec (.of (S.residueField (f x))))) (fst := 𝟙 Y) (snd := g) IsPullback.of_id_fst
   let A := ToType (Y.presheaf.stalk y)
   let M := ToType (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) G.val.presheaf y)
   let _ : Module A M := Stacks.Flatness.stalkModule G y
@@ -158,15 +160,15 @@ private theorem topologicalKrullDim_lt_of_isClosed_notMem {T : Type*} [Topologic
   have hlen : (q.snoc whole hlast).length = p.length + 1 := by simp [q]
   omega
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- **The content of Stacks Project, Tag 05UE.** Let `f : X ⟶ S` be a smooth morphism of finite
 presentation whose fibres are geometrically irreducible of dimension `d`, and let `F` be an
 `𝒪_X`-module of finite presentation which is flat over `S` in dimensions `≥ d`. Then `F` is
 free of some finite rank on a neighbourhood of the generic point of every fibre. -/
-theorem exists_freeAtPointOfRank_of_isFlatOverInDimensionsGE [Smooth f]
+theorem exists_freeAtPointOfRank_of_isFlatOverInDimensionsGE [AlgebraicGeometry.Smooth f]
     (hf : FinitePresentation f)
-    (hirr : ∀ s : S, GeometricallyIrreducible (f.fiberToSpecResidueField s)) {d : ℕ}
+    (hirr : ∀ s : S, AlgebraicGeometry.GeometricallyIrreducible (f.fiberToSpecResidueField s)) {d : ℕ}
     (hd : RelativeDimension f d) (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
     [F.IsFinitePresentation] (hflat : IsFlatOverInDimensionsGE f F d) (s : S) (ξ : f.fiber s)
     (hξ : IsGenericPoint ξ (Set.univ : Set (f.fiber s))) :
@@ -202,13 +204,13 @@ theorem exists_freeAtPointOfRank_of_isFlatOverInDimensionsGE [Smooth f]
 /-- A module which is free of finite rank near a point of the source of a smooth morphism is
 flat over the base at that point: it is finite locally free there and a smooth morphism is
 flat. -/
-theorem isFlatOverAt_of_freeAtPointOfRank [Smooth f] (F : X.Modules) [F.IsQuasicoherent]
+theorem isFlatOverAt_of_freeAtPointOfRank [AlgebraicGeometry.Smooth f] (F : X.Modules) [F.IsQuasicoherent]
     (x : X) (r : ℕ) (hfree : FreeAtPointOfRank F x r) :
     IsFlatOverAt f.toLRSHom.toShHom F x := by
   obtain ⟨U, hxU, hRank⟩ := hfree
   have h1 : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (F.restrict U.ι) r :=
     SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
-      ((Scheme.Modules.restrictFunctorIsoPullback U.ι).app F).symm
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback U.ι).app F).symm
       { exists_isFiniteLocallyFreeOfRankData := hRank.exists_isFiniteLocallyFreeOfRankData }
   have h2 : SheafOfModules.IsFiniteLocallyFree.{u, u, u} (F.restrict U.ι) :=
     SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree (F.restrict U.ι) r
@@ -219,8 +221,8 @@ theorem isFlatOverAt_of_freeAtPointOfRank [Smooth f] (F : X.Modules) [F.IsQuasic
 /-- The converse half of Stacks Project, Tag 05UE: if `F` is free of some finite rank near the
 generic point of every fibre of a smooth morphism with geometrically irreducible fibres of
 dimension `d`, then `F` is flat over the base in dimensions `≥ d`. -/
-theorem isFlatOverInDimensionsGE_of_forall_exists_freeAtPointOfRank [Smooth f]
-    (hirr : ∀ s : S, GeometricallyIrreducible (f.fiberToSpecResidueField s)) {d : ℕ}
+theorem isFlatOverInDimensionsGE_of_forall_exists_freeAtPointOfRank [AlgebraicGeometry.Smooth f]
+    (hirr : ∀ s : S, AlgebraicGeometry.GeometricallyIrreducible (f.fiberToSpecResidueField s)) {d : ℕ}
     (hd : RelativeDimension f d) (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
     [F.IsFinitePresentation]
     (h : ∀ (s : S) (ξ : f.fiber s), IsGenericPoint ξ (Set.univ : Set (f.fiber s)) →
@@ -247,8 +249,8 @@ of Stacks 05MP is freeness of the fixed rank `p` near every fibre's generic poin
 neither the bound `c` nor the disjointness nor the decomposition over other schemes `T` over
 `S`; the complete statement of Stacks 05UE is
 `FreeAtGenericPointsSituation.exists_isSheaf_flatDimensionFunctor_and_iso_coproduct`. -/
-theorem isFlatOverInDimensionsGE_iff_forall_exists_freeAtPointOfRank [IsAffine X] [IsAffine S]
-    [Smooth f] (hirr : ∀ s : S, GeometricallyIrreducible (f.fiberToSpecResidueField s)) {d : ℕ}
+theorem isFlatOverInDimensionsGE_iff_forall_exists_freeAtPointOfRank [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S]
+    [AlgebraicGeometry.Smooth f] (hirr : ∀ s : S, AlgebraicGeometry.GeometricallyIrreducible (f.fiberToSpecResidueField s)) {d : ℕ}
     (hd : RelativeDimension f d) (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
     [F.IsFinitePresentation] :
     IsFlatOverInDimensionsGE f F d ↔
@@ -261,3 +263,4 @@ theorem isFlatOverInDimensionsGE_iff_forall_exists_freeAtPointOfRank [IsAffine X
 end AlgebraicGeometry
 
 end
+end Stacks

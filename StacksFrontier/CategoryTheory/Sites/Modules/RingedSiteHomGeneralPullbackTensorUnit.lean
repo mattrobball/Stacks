@@ -41,15 +41,17 @@ All names are in the namespace `AlgebraicGeometry.RingedSite`.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 open Stacks.Sheaves.RingedToposModules Stacks.PresheafOfModules.ChangeOfRings
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe uX vX uY vY w
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules
 
@@ -184,3 +186,4 @@ theorem HomGeneral.pullbackTensorIso_hom_val_app_unit_tmul (V : Y.Cᵒᵖ)
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

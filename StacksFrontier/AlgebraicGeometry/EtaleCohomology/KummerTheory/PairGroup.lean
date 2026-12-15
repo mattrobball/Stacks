@@ -101,9 +101,10 @@ abstract symmetric monoidal category, where no object carries a projection of a 
 * [Stacks Project, Tag 040Q](https://stacks.math.columbia.edu/tag/040Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory Opposite
 open Stacks.AlgebraicGeometry.ReflexiveModules (schemeRingedSite)
 open Stacks.Cohomology.Torsors.Generators
 open Stacks.SheafOfModules (IsInvertible terminalSectionToEnd)
@@ -113,6 +114,7 @@ open Stacks.SheafOfModules.Invertible (tensorPower tensorPowerSuccIso tensorProd
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 -- The tensor product sheaf of Tag 01CA and its symmetry constraint, as a monoidal and a
 -- symmetric structure on the modules of a ringed site.  Both instances are `local` where they
@@ -158,7 +160,7 @@ scheme. The two statements are the same proposition, because `(schemeRingedSite 
 `ringSheafCond S` by `rfl`; what the
 retyping buys is that instance resolution, which does not unfold the projections of the ringed
 site, can find it. -/
-local instance isInvertible_schemeRingedSite (S : Scheme.{u})
+local instance isInvertible_schemeRingedSite (S : AlgebraicGeometry.Scheme.{u})
     (L : SheafOfModules.{u} (ringSheaf S)) [h : IsInvertible S.presheaf (ringSheafCond S) L] :
     IsInvertible (schemeRingedSite S).O.obj
       (Stacks.SheafOfModules.Tensor.ringSheaf (schemeRingedSite S).O).property L :=
@@ -167,7 +169,7 @@ local instance isInvertible_schemeRingedSite (S : Scheme.{u})
 /-- **The tensor product of two pairs**: the tensor product of the two invertible sheaves,
 trivialized by `Stacks.Cohomology.Torsors.Generators.tensorTriv`, whose value on a tensor
 product of sections is the product of the two trivialization values. -/
-def tensorPair (S : Scheme.{u}) (n : ℕ) (P Q : TrivializedPower S n) :
+def tensorPair (S : AlgebraicGeometry.Scheme.{u}) (n : ℕ) (P Q : TrivializedPower S n) :
     TrivializedPower S n :=
   letI := P.invertible
   letI := Q.invertible
@@ -178,13 +180,13 @@ def tensorPair (S : Scheme.{u}) (n : ℕ) (P Q : TrivializedPower S n) :
       P.trivialization Q.trivialization }
 
 /-- The invertible sheaf of a tensor product of two pairs is the tensor product sheaf. -/
-theorem tensorPair_sheaf (S : Scheme.{u}) (n : ℕ) (P Q : TrivializedPower S n) :
+theorem tensorPair_sheaf (S : AlgebraicGeometry.Scheme.{u}) (n : ℕ) (P Q : TrivializedPower S n) :
     (tensorPair S n P Q).sheaf =
       tensorSheafOfModules (schemeRingedSite S) P.sheaf Q.sheaf := rfl
 
 /-- The trivialization of a tensor product of two pairs is the tensor product of the two
 trivializations. -/
-theorem tensorPair_trivialization (S : Scheme.{u}) (n : ℕ) (P Q : TrivializedPower S n) :
+theorem tensorPair_trivialization (S : AlgebraicGeometry.Scheme.{u}) (n : ℕ) (P Q : TrivializedPower S n) :
     letI := P.invertible
     letI := Q.invertible
     (tensorPair S n P Q).trivialization =
@@ -195,7 +197,7 @@ theorem tensorPair_trivialization (S : Scheme.{u}) (n : ℕ) (P Q : TrivializedP
 
 /-- The tensor product of two identity isomorphisms is the identity: it is the tensor product
 bifunctor applied to an identity. -/
-theorem tensorProductIso_refl (S : Scheme.{u}) (L M : SheafOfModules.{u} (ringSheaf S)) :
+theorem tensorProductIso_refl (S : AlgebraicGeometry.Scheme.{u}) (L M : SheafOfModules.{u} (ringSheaf S)) :
     tensorProductIso S.presheaf (ringSheafCond S) (Iso.refl L) (Iso.refl M) =
       Iso.refl _ := by
   let B := tensorProductBifunctor S.presheaf (ringSheafCond S)
@@ -210,7 +212,7 @@ stated over `Stacks.SheafOfModules.Tensor.ringSheaf` while the tensor powers are
 `Stacks.SheafOfModules.TensorSheafification.structureSheaf`; the two rings are the same sheaf but
 both names are plain `def`s, so the agreement is invisible at `implicit` transparency and the
 `Iso.refl` cancellation below has no pattern to match until they are made reducible. -/
-theorem tensorPowerMap_refl (S : Scheme.{u}) (L : SheafOfModules.{u} (ringSheaf S))
+theorem tensorPowerMap_refl (S : AlgebraicGeometry.Scheme.{u}) (L : SheafOfModules.{u} (ringSheaf S))
     [IsInvertible S.presheaf (ringSheafCond S) L] (n : ℕ) :
     tensorPowerMap S (Iso.refl L) n =
       Iso.refl (tensorPower S.presheaf (ringSheafCond S) L (n : ℤ)) := by
@@ -220,7 +222,7 @@ theorem tensorPowerMap_refl (S : Scheme.{u}) (L : SheafOfModules.{u} (ringSheaf 
     simp only [tensorPowerMap, ih, tensorProductIso_refl, Iso.refl_trans, Iso.symm_self_id]
 
 /-- **The tensor power of an inverse isomorphism is the inverse of the tensor power.** -/
-theorem tensorPowerMap_symm (S : Scheme.{u}) {L M : SheafOfModules.{u} (ringSheaf S)}
+theorem tensorPowerMap_symm (S : AlgebraicGeometry.Scheme.{u}) {L M : SheafOfModules.{u} (ringSheaf S)}
     [IsInvertible S.presheaf (ringSheafCond S) L]
     [IsInvertible S.presheaf (ringSheafCond S) M]
     (e : L ≅ M) (n : ℕ) :
@@ -241,7 +243,7 @@ theorem tensorPowerMap_symm (S : Scheme.{u}) {L M : SheafOfModules.{u} (ringShea
 
 /-- **Isomorphism of pairs is reflexive**: the identity isomorphism of the invertible sheaf is
 compatible with the trivialization, because its tensor power is the identity. -/
-def pairIsoRefl {S : Scheme.{u}} {n : ℕ} (P : TrivializedPower S n) : PairIso P P where
+def pairIsoRefl {S : AlgebraicGeometry.Scheme.{u}} {n : ℕ} (P : TrivializedPower S n) : PairIso P P where
   sheafIso := Iso.refl P.sheaf
   compatible :=
     letI := P.invertible
@@ -250,7 +252,7 @@ def pairIsoRefl {S : Scheme.{u}} {n : ℕ} (P : TrivializedPower S n) : PairIso 
 
 /-- **Isomorphism of pairs is symmetric**: the inverse isomorphism of the invertible sheaf is
 compatible with the trivializations, because the tensor power of an inverse is an inverse. -/
-def pairIsoSymm {S : Scheme.{u}} {n : ℕ} {P Q : TrivializedPower S n} (φ : PairIso P Q) :
+def pairIsoSymm {S : AlgebraicGeometry.Scheme.{u}} {n : ℕ} {P Q : TrivializedPower S n} (φ : PairIso P Q) :
     PairIso Q P where
   sheafIso := φ.sheafIso.symm
   compatible := by
@@ -261,7 +263,7 @@ def pairIsoSymm {S : Scheme.{u}} {n : ℕ} {P Q : TrivializedPower S n} (φ : Pa
 /-- **Isomorphism of pairs is transitive**: a composite of isomorphisms of the invertible sheaves
 is compatible with the trivializations, because the tensor power of a composite is a
 composite. -/
-def pairIsoTrans {S : Scheme.{u}} {n : ℕ} {P Q R : TrivializedPower S n}
+def pairIsoTrans {S : AlgebraicGeometry.Scheme.{u}} {n : ℕ} {P Q R : TrivializedPower S n}
     (φ : PairIso P Q) (ψ : PairIso Q R) : PairIso P R where
   sheafIso := φ.sheafIso ≪≫ ψ.sheafIso
   compatible := by
@@ -274,7 +276,7 @@ def pairIsoTrans {S : Scheme.{u}} {n : ℕ} {P Q R : TrivializedPower S n}
 
 /-- **The setoid of isomorphism of pairs**: two pairs are equivalent when an isomorphism of pairs
 between them exists. -/
-def pairSetoid (S : Scheme.{u}) (n : ℕ) : Setoid (TrivializedPower S n) where
+def pairSetoid (S : AlgebraicGeometry.Scheme.{u}) (n : ℕ) : Setoid (TrivializedPower S n) where
   r P Q := Nonempty (PairIso P Q)
   iseqv :=
     { refl := fun P => ⟨pairIsoRefl P⟩
@@ -283,15 +285,15 @@ def pairSetoid (S : Scheme.{u}) (n : ℕ) : Setoid (TrivializedPower S n) where
 
 /-- **The isomorphism classes of pairs** on a scheme: the set that Tag 040Q identifies with a
 Kummer-theoretic cohomology group. -/
-def PairClasses (S : Scheme.{u}) (n : ℕ) : Type (u + 1) :=
-  Quotient (pairSetoid S n)
+def PairClasses (S : AlgebraicGeometry.Scheme.{u}) (n : ℕ) : Type (u + 1) :=
+  _root_.Quotient (pairSetoid S n)
 
 /-- The isomorphism class of a pair. -/
-def pairClass {S : Scheme.{u}} {n : ℕ} (P : TrivializedPower S n) : PairClasses S n :=
+def pairClass {S : AlgebraicGeometry.Scheme.{u}} {n : ℕ} (P : TrivializedPower S n) : PairClasses S n :=
   Quotient.mk (pairSetoid S n) P
 
 /-- Two pairs have the same class exactly when they are isomorphic. -/
-theorem pairClass_eq_iff {S : Scheme.{u}} {n : ℕ} (P Q : TrivializedPower S n) :
+theorem pairClass_eq_iff {S : AlgebraicGeometry.Scheme.{u}} {n : ℕ} (P Q : TrivializedPower S n) :
     pairClass P = pairClass Q ↔ Nonempty (PairIso P Q) :=
   Quotient.eq (r := pairSetoid S n)
 
@@ -300,7 +302,7 @@ theorem pairClass_eq_iff {S : Scheme.{u}} {n : ℕ} (P Q : TrivializedPower S n)
 /-- The two recursions for the tensor power of an isomorphism agree: `tensorPowerMap` associates
 its three constituents to the right and `Stacks.Cohomology.Torsors.Generators.powerMap` to the
 left, so they are not definitionally equal, but one reassociation per step identifies them. -/
-theorem tensorPowerMap_eq_powerMap (S : Scheme.{u}) {L M : SheafOfModules.{u} (ringSheaf S)}
+theorem tensorPowerMap_eq_powerMap (S : AlgebraicGeometry.Scheme.{u}) {L M : SheafOfModules.{u} (ringSheaf S)}
     [IsInvertible S.presheaf (ringSheafCond S) L]
     [IsInvertible S.presheaf (ringSheafCond S) M]
     (e : L ≅ M) (n : ℕ) :
@@ -384,7 +386,7 @@ theorem tensorTriv_congr (X : RingedSite.{u, u, u})
         rw [hmul]
 
 /-- **The tensor product of two pairs respects isomorphism in both arguments.** -/
-def pairIsoTensorPair {S : Scheme.{u}} {n : ℕ} {P P' Q Q' : TrivializedPower S n}
+def pairIsoTensorPair {S : AlgebraicGeometry.Scheme.{u}} {n : ℕ} {P P' Q Q' : TrivializedPower S n}
     (φ : PairIso P P') (ψ : PairIso Q Q') :
     PairIso (tensorPair S n P Q) (tensorPair S n P' Q') where
   sheafIso := tensorIsoOfModules (schemeRingedSite S) φ.sheafIso ψ.sheafIso
@@ -420,7 +422,7 @@ def pairIsoTensorPair {S : Scheme.{u}} {n : ℕ} {P P' Q Q' : TrivializedPower S
       φ.sheafIso ψ.sheafIso he hf
 
 /-- **The class of a tensor product of pairs depends only on the two classes.** -/
-theorem pairClass_tensorPair_congr {S : Scheme.{u}} {n : ℕ} {P P' Q Q' : TrivializedPower S n}
+theorem pairClass_tensorPair_congr {S : AlgebraicGeometry.Scheme.{u}} {n : ℕ} {P P' Q Q' : TrivializedPower S n}
     (hP : pairClass P = pairClass P') (hQ : pairClass Q = pairClass Q') :
     pairClass (tensorPair S n P Q) = pairClass (tensorPair S n P' Q') := by
   obtain ⟨φ⟩ := (pairClass_eq_iff P P').1 hP
@@ -428,7 +430,7 @@ theorem pairClass_tensorPair_congr {S : Scheme.{u}} {n : ℕ} {P P' Q Q' : Trivi
   exact (pairClass_eq_iff _ _).2 ⟨pairIsoTensorPair φ ψ⟩
 
 /-- **The tensor product of pairs, as an operation on isomorphism classes.** -/
-def tensorPairClass (S : Scheme.{u}) (n : ℕ) :
+def tensorPairClass (S : AlgebraicGeometry.Scheme.{u}) (n : ℕ) :
     PairClasses S n → PairClasses S n → PairClasses S n :=
   Quotient.map₂ (tensorPair S n) (by
     intro P P' hP Q Q' hQ
@@ -437,7 +439,7 @@ def tensorPairClass (S : Scheme.{u}) (n : ℕ) :
     exact ⟨pairIsoTensorPair φ ψ⟩)
 
 /-- The operation on classes is the class of the tensor product. -/
-theorem tensorPairClass_pairClass (S : Scheme.{u}) (n : ℕ) (P Q : TrivializedPower S n) :
+theorem tensorPairClass_pairClass (S : AlgebraicGeometry.Scheme.{u}) (n : ℕ) (P Q : TrivializedPower S n) :
     tensorPairClass S n (pairClass P) (pairClass Q) = pairClass (tensorPair S n P Q) := rfl
 
 /-! ### The monoidal coherences behind the unit pair
@@ -684,7 +686,7 @@ theorem tensorTriv_unit (X : RingedSite.{u, u, u})
   exact (Category.assoc _ _ _).symm
 
 /-- Multiplication by two global units, composed, is multiplication by their product. -/
-theorem scalarIso_trans_mul (S : Scheme.{u}) (f g : (Scheme.Γ.obj (Opposite.op S))ˣ)
+theorem scalarIso_trans_mul (S : AlgebraicGeometry.Scheme.{u}) (f g : (AlgebraicGeometry.Scheme.Γ.obj (Opposite.op S))ˣ)
     (M : SheafOfModules (ringSheaf S)) :
     scalarIso S g M ≪≫ scalarIso S f M = scalarIso S (f * g) M :=
   Iso.ext (by
@@ -697,7 +699,7 @@ theorem scalarIso_trans_mul (S : Scheme.{u}) (f g : (Scheme.Γ.obj (Opposite.op 
 
 /-- The trivialization of the unit pair at the unit of the global units is the canonical
 trivialization of the tensor powers of the structure sheaf. -/
-theorem unitPair_one_trivialization (S : Scheme.{u}) (n : ℕ) :
+theorem unitPair_one_trivialization (S : AlgebraicGeometry.Scheme.{u}) (n : ℕ) :
     (unitPair S n 1).trivialization = structureSheafTensorPowerIso S n :=
   have hone : scalarIso S 1 (SheafOfModules.unit (ringSheaf S)) = Iso.refl _ := by
     have h := scalarIso_trans_mul S 1 1 (SheafOfModules.unit (ringSheaf S))
@@ -712,7 +714,7 @@ theorem unitPair_one_trivialization (S : Scheme.{u}) (n : ℕ) :
 /-- **The unit pair is a right unit for the tensor product of pairs**, up to isomorphism of
 pairs: the isomorphism of invertible sheaves is the right unit constraint, and its compatibility
 with the trivializations is `AlgebraicGeometry.tensorTriv_unit`. -/
-def pairIsoTensorPairUnit {S : Scheme.{u}} {n : ℕ} (P : TrivializedPower S n) :
+def pairIsoTensorPairUnit {S : AlgebraicGeometry.Scheme.{u}} {n : ℕ} (P : TrivializedPower S n) :
     PairIso (tensorPair S n P (unitPair S n 1)) P where
   sheafIso := tensorProductRightUnitor S.presheaf (ringSheafCond S) P.sheaf
   compatible := by
@@ -784,8 +786,8 @@ The isomorphism of invertible sheaves is the right unit constraint of the struct
 compatibility is `AlgebraicGeometry.tensorTriv_unit` followed by
 `AlgebraicGeometry.tensorTriv_scalar`, which turns the two trivializing units into their
 product. -/
-def pairIsoTensorPairUnitPair {S : Scheme.{u}} {n : ℕ}
-    (f g : (Scheme.Γ.obj (Opposite.op S))ˣ) :
+def pairIsoTensorPairUnitPair {S : AlgebraicGeometry.Scheme.{u}} {n : ℕ}
+    (f g : (AlgebraicGeometry.Scheme.Γ.obj (Opposite.op S))ˣ) :
     PairIso (tensorPair S n (unitPair S n f) (unitPair S n g)) (unitPair S n (f * g)) where
   sheafIso := tensorProductRightUnitor S.presheaf (ringSheafCond S)
     (SheafOfModules.unit (ringSheaf S))
@@ -834,21 +836,21 @@ and the trivialization multiplied by the unit. The scaling is composed on the *r
 trivialization: a trivialization is an isomorphism onto the structure sheaf and
 `AlgebraicGeometry.scalarIso` is an automorphism of the structure sheaf, so this is the only one
 of the two orders that type-checks. -/
-def twistPair (S : Scheme.{u}) (n : ℕ) (P : TrivializedPower S n)
-    (g : (Scheme.Γ.obj (Opposite.op S))ˣ) : TrivializedPower S n where
+def twistPair (S : AlgebraicGeometry.Scheme.{u}) (n : ℕ) (P : TrivializedPower S n)
+    (g : (AlgebraicGeometry.Scheme.Γ.obj (Opposite.op S))ˣ) : TrivializedPower S n where
   sheaf := P.sheaf
   invertible := P.invertible
   trivialization :=
     P.trivialization ≪≫ scalarIso S g (SheafOfModules.unit (ringSheaf S))
 
 /-- The invertible sheaf of a twisted pair is the invertible sheaf of the original pair. -/
-theorem twistPair_sheaf (S : Scheme.{u}) (n : ℕ) (P : TrivializedPower S n)
-    (g : (Scheme.Γ.obj (Opposite.op S))ˣ) :
+theorem twistPair_sheaf (S : AlgebraicGeometry.Scheme.{u}) (n : ℕ) (P : TrivializedPower S n)
+    (g : (AlgebraicGeometry.Scheme.Γ.obj (Opposite.op S))ˣ) :
     (twistPair S n P g).sheaf = P.sheaf := rfl
 
 /-- The trivialization of a twisted pair is the original trivialization scaled by the unit. -/
-theorem twistPair_trivialization (S : Scheme.{u}) (n : ℕ) (P : TrivializedPower S n)
-    (g : (Scheme.Γ.obj (Opposite.op S))ˣ) :
+theorem twistPair_trivialization (S : AlgebraicGeometry.Scheme.{u}) (n : ℕ) (P : TrivializedPower S n)
+    (g : (AlgebraicGeometry.Scheme.Γ.obj (Opposite.op S))ˣ) :
     (twistPair S n P g).trivialization =
       P.trivialization ≪≫ scalarIso S g (SheafOfModules.unit (ringSheaf S)) := rfl
 
@@ -861,8 +863,8 @@ move it back into the second factor, where the trivialization of the unit pair c
 interpolates between `AlgebraicGeometry.pairIsoTensorPairUnit`, which is the case `g = 1`, and
 `AlgebraicGeometry.pairIsoTensorPairUnitPair`, which is the case of a unit pair in the first
 factor as well. -/
-def pairIsoTensorPairUnitTwist {S : Scheme.{u}} {n : ℕ} (P : TrivializedPower S n)
-    (g : (Scheme.Γ.obj (Opposite.op S))ˣ) :
+def pairIsoTensorPairUnitTwist {S : AlgebraicGeometry.Scheme.{u}} {n : ℕ} (P : TrivializedPower S n)
+    (g : (AlgebraicGeometry.Scheme.Γ.obj (Opposite.op S))ˣ) :
     PairIso (tensorPair S n P (unitPair S n g)) (twistPair S n P g) where
   sheafIso := tensorProductRightUnitor S.presheaf (ringSheafCond S) P.sheaf
   compatible := by
@@ -908,8 +910,8 @@ itself.** `AlgebraicGeometry.trivializationRatio S n α β` is defined by
 `scalarIso (ratio) = β⁻¹ ∘ α`, so the twisted trivialization has to be taken as the *first*
 argument: then the original trivialization cancels and exactly the scaling is left. In the other
 order the ratio is `g⁻¹`. -/
-theorem trivializationRatio_twistPair {S : Scheme.{u}} {n : ℕ} (P : TrivializedPower S n)
-    (g : (Scheme.Γ.obj (Opposite.op S))ˣ) :
+theorem trivializationRatio_twistPair {S : AlgebraicGeometry.Scheme.{u}} {n : ℕ} (P : TrivializedPower S n)
+    (g : (AlgebraicGeometry.Scheme.Γ.obj (Opposite.op S))ˣ) :
     letI := P.invertible
     trivializationRatio S n (L := P.sheaf) (twistPair S n P g).trivialization
       P.trivialization = g := by
@@ -933,3 +935,4 @@ theorem trivializationRatio_twistPair {S : Scheme.{u}} {n : ℕ} (P : Trivialize
 end AlgebraicGeometry
 
 end
+end Stacks

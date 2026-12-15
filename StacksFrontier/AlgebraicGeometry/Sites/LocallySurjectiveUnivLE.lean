@@ -50,6 +50,7 @@ universe-restricted versions live: the same names there would be duplicate fully
 and the two modules could not be imported together.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -109,3 +110,4 @@ theorem isLocallyInjective_toSheafify
 end AlgebraicGeometry
 
 end
+end Stacks
